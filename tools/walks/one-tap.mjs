@@ -27,7 +27,7 @@ const opens = async (w) => {
 const holds = async (w, secs, idle = false) => {
   const end = Date.now() + secs * 1000; let s = await now(w), locks = 0;
   while (s.phase === 'runs' && Date.now() < end) {
-    if (s.lock && !idle && Math.hypot(s.lock.x - TAP[0], s.lock.z - TAP[1]) < 4) { locks++; await w.e.walk(s.lock.x, s.lock.z, 1.3, 4); await w.e.free(); for (let i = 0; i < 4; i++) { await w.p.mouse.down(); await w.wait(60); await w.p.mouse.up(); await w.wait(220); } }
+    if (s.lock?.k && !idle) { locks++; if (Math.hypot(s.x - TAP[0], s.z - TAP[1]) > 2) await w.e.walk(...on(-65.4, 35.8), 0.6, 3); await w.e.free(); const v = await w.is(); if (v.use === 'Pull him off the tap') await w.key('KeyE'); else w.say('   no button at the tap', w.text(v)); await w.wait(200); }
     else if (s.men) await w.e.fight(3); else if (Math.hypot(s.x - TX, s.z - TZ) > 3) { await w.e.walk(TX, TZ, 1.2, 5); await w.e.free(); } else await w.wait(200);
     s = await now(w);
   }
@@ -43,7 +43,7 @@ export default [
     s = await until(w, (q) => q.filled >= 200, 60); w.check('the water runs on to the last can, and nobody fights', s.filled >= 200 && s.men === 0 && s.been?.how === 'won', text(s));
   }],
   ['away', 170, async (w) => { await until(w, (q) => q.men === 0, 20); await w.arrives('west-market/stop'); await w.arrives('the-well/stop'); const s = await until(w, (q) => q.stage === 'won', 20); w.check('back again: the tap is red, with a bench and an awning', s.stage === 'won' && ['red', 'bench', 'roof'].every((n) => s.shows.split(' ').includes(n)) && s.who === 2, text(s)); w.check('and it does not come again at once', !s.on, text(s)); }],
-  ['again', 120, async (w) => { await w.put(at(-58, 35.9), -1.2); await w.again('near the red tap'); await watches(w); const s = await until(w, (q) => q.stage === 'won', 20); w.check('the page opened again: it is still red', s.stage === 'won', text(s)); }],
+  ['again', 120, async (w) => { await w.put(at(-68, 35.9), 1.2, 4000); await w.again('near the red tap'); await watches(w); const s = await until(w, (q) => q.stage === 'won', 20); w.check('the page opened again: it is still red', s.stage === 'won', text(s)); }],
   ['lost', 240, async (w) => {
     await w.put(at(-1, 37), 0); if (!await anew(w) || !await opens(w)) return; let s = await holds(w, 120, true); s = await until(w, (q) => q.been, 5); if (!w.check('nobody stops him: the padlock is on', s.been?.how === 'lost' && s.shows.split(' ').includes('chain'), text(s))) return;
     await until(w, () => false, 9); await w.e.walk(TX, TZ, 0.7, 10); await w.e.free(); await w.p.keyboard.down('KeyE'); s = await until(w, (q) => !q.shows.split(' ').includes('chain'), 6); await w.p.keyboard.up('KeyE'); w.check('he breaks it', !s.shows.split(' ').includes('chain'), text(s));

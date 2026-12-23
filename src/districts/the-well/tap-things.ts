@@ -8,10 +8,10 @@ import { on } from './where';
 
 type RGB = readonly [number, number, number];
 export const CANS = 100, /** cans in one slice of a row, and degrees from slice to slice */ SLICE = 6, STEP = 0.36;
-const TINTS: readonly (readonly RGB[])[] = [[[0.29, 0.61, 0.72], [0.4, 0.72, 0.66], [0.9, 0.9, 0.86], [0.2, 0.42, 0.46]], [[1.08, 0.36, 0.22], [1.12, 0.83, 0.25], [0.9, 0.9, 0.86], [0.7, 0.24, 0.14]]];
+const TINTS: readonly (readonly RGB[])[] = [[[0.5, 1.5, 1.6], [0.7, 1.6, 1.3], [1.7, 1.7, 1.55], [0.35, 1.0, 1.1]], [[2.0, 0.62, 0.36], [2.1, 1.35, 0.4], [1.7, 1.7, 1.55], [1.5, 0.42, 0.26]]];
 /** an oil can that has carried water for years: worn paint, a wooden grip */
 export function can(s: Shape, tint: RGB, grip = true): void {
-  const w = 0.112; s.box([-w, 0, -w], [w, 0.355, w], { scan: 'metal-sheet', tint: [...tint], grime: 0.9, wet: 0.4 }, { bevel: 0.014 }); if (grip) s.tube([[-w * 0.7, 0.35, 0], [-w * 0.7, 0.42, 0], [w * 0.7, 0.42, 0], [w * 0.7, 0.35, 0]], 0.011, P.wood, 5);
+  const w = 0.112; s.box([-w, 0, -w], [w, 0.355, w], { scan: 'metal-flaking', tint: [...tint], grime: 0.55, wet: 0.35 }, { bevel: 0.014 }); if (grip) s.tube([[-w * 0.7, 0.35, 0], [-w * 0.7, 0.42, 0], [w * 0.7, 0.42, 0], [w * 0.7, 0.35, 0]], 0.011, P.wood, 5);
 }
 export const canTint = (side: Side, k: number): RGB => TINTS[side]![Math.floor(hash2(k + side * 300, 8) * 4)]!;
 /** One street's hundred, two wide and three high, the front of the row first and the topmost before what it stands on: so a row grows shorter from its
@@ -25,11 +25,12 @@ export const upBy = (side: Side, gone: number): number => -ROWS[side].way * STEP
 /** where the first of a row stands, and where the two set theirs down among the others' */
 export const FRONT = { mine: [-63.3 - 0.45, 37.5], theirs: [-67.1 + 0.5, 33.62] } as const;
 
-/** the line down the middle; `bold`: it was painted over again, and again */
+/** The line down the middle, drawn by somebody who walked backwards with a lump of chalk: it wavers, thins out and stops where the lump broke. `bold`: painted over again, and again */
 export const chalk = (bold: boolean) => (s: Shape): void => {
-  const n = 34, dust: Paint = { scan: 'plain', wet: 0 }; for (let c = 0; c < (bold ? 3 : 1); c++) for (let i = 0; i < n; i++) {
-    if (!bold && hash2(i, 71) < 0.22) continue; const a = CHALK.from + ((CHALK.to - CHALK.from) * (i + hash2(i, 72 + c) * 0.15)) / n, b = CHALK.from + ((CHALK.to - CHALK.from) * (i + 0.93)) / n, off = (c - 1) * (bold ? 0.035 : 0) + (hash2(i, 75 + c) - 0.5) * 0.02, w = bold ? 0.032 : 0.022, k = 0.75 + hash2(i, 79 + c) * 0.25;
-    s.quad(on(a, CHALK.r + off - w, 0), on(b, CHALK.r + off - w, 0), on(b, CHALK.r + off + w, 0), on(a, CHALK.r + off + w, 0), { ...dust, tint: [0.62 * k, 0.61 * k, 0.56 * k] }, { normal: [0, 1, 0] });
+  const n = 96, soft = (i: number, q: number): number => { const a = Math.floor(i / 9), t = (i / 9) % 1, k = t * t * (3 - 2 * t); return hash2(a, q) * (1 - k) + hash2(a + 1, q) * k - 0.5; };
+  for (let c = 0; c < (bold ? 4 : 1); c++) for (let i = 0; i < n; i++) {
+    const worn = hash2(i, 71 + c * 7); if (worn < (bold ? 0.03 : 0.09) || (!bold && Math.floor(i / 5) % 9 === 6)) continue; const deg = (q: number): number => CHALK.from + ((CHALK.to - CHALK.from) * q) / n, off = (q: number): number => CHALK.r + soft(q, 75 + c * 5) * 0.09 + (bold ? (c - 1.5) * 0.028 : 0), wide = (q: number): number => (bold ? 0.028 : 0.017) * (0.75 + soft(q, 81 + c) * 0.7), k = (bold ? 0.62 : 0.4) * (0.7 + worn * 0.3);
+    const [a, b] = [i, i + 1]; s.quad(on(deg(a), off(a) - wide(a), 0), on(deg(b), off(b) - wide(b), 0), on(deg(b), off(b) + wide(b), 0), on(deg(a), off(a) + wide(a), 0), { scan: 'plain', tint: [k, k * 0.98, k * 0.9], wet: 0 }, { normal: [0, 1, 0] });
   }
 };
 /** All of these stand at the tap and look to the street (z) */
@@ -50,5 +51,5 @@ export function bench(s: Shape): void {
   const wood: Paint = { ...P.planks, tint: [1.15, 0.72, 0.26], grime: 0.35 }; for (const z of [-0.15, 0.01, 0.17]) s.box([-0.8, 0.41, z - 0.072], [0.8, 0.45, z + 0.072], wood, { bevel: 0.01 }); for (const x of [-0.62, 0.62]) { s.box([x - 0.035, 0, -0.19], [x + 0.035, 0.41, -0.12], P.wood, { bevel: 0.006 }); s.box([x - 0.035, 0, 0.13], [x + 0.035, 0.41, 0.2], P.wood, { bevel: 0.006 }); s.box([x - 0.03, 0.34, -0.2], [x + 0.03, 0.41, 0.21], P.wood); }
 }
 /** this street's awning, green-blue as theirs, over the tap and the bench */
-export const roof = (s: Shape): void => { awning(s, { wide: 4.2, out: 1.35, drop: 0.42, tint: [0.16, 0.5, 0.5] }); for (const x of [-2.05, 2.05]) s.tube([[x, -0.75, 0.03], [x, -0.36, 1.25]], 0.016, P.iron, 6); };
+export const roof = (s: Shape): void => { awning(s, { wide: 4.2, out: 1.35, drop: 0.42, tint: [0.45, 1.25, 1.2] }); for (const x of [-2.05, 2.05]) s.tube([[x, -0.75, 0.03], [x, -0.36, 1.25]], 0.016, P.iron, 6); };
 export { TAPS };

@@ -67,6 +67,8 @@ export class Queues {
     // (once they are one street, whoever was served here goes to the end of the other row)
     w.goes([...(to === side ? q.back.map(([d, r]) => at(d, r)) : [at(q.back[0][0], q.back[0][1]), at(-65.3, 35.6), at(QUEUE[to].back[1][0], QUEUE[to].back[1][1])]), tail.at], tail.facing); end.push(w); this.rows[side].forEach((x, n) => { if (x === w || x.way.length > 1) return; const p = n ? placeOf(side, n, x.who.seed) : served(side); x.goes([p.at], p.facing); });
   }
+  /** Not one of them moves any more: whoever was on the way stands in the row again. `now`: at once, for the picture changes in the same moment */
+  hushes(now: boolean): void { this.hush = true; for (const side of [0, 1] as const) this.rows[side].forEach((w, n) => { const p = placeOf(side, n, w.who.seed); w.laden = false; if (now) w.put(p); else w.goes([p.at], p.facing); }); }
   /** everybody round the tap, both streets by turns */
   closes(): void {
     this.closed = this.hush = true; const left = ([0, 1] as const).map((side) => this.all.filter((w) => w.side === side)); let next = 0;

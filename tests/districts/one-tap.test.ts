@@ -59,6 +59,10 @@ it('goes the same way without the film, and when it is passed over', async () =>
   const s = await toPeace(false); expect(s.go(12, () => !s.big.on)).toBe(true); expect(s.save.been['one-tap']?.how).toBe('won');
   const t = await toPeace(true); t.go(1); t.played()!.skip!(); t.go(0.2); expect(t.big.on).toBe(false); expect(t.save.been['one-tap']?.how).toBe('won');
 }, 120000);
+it('he can be pulled off the tap in the middle of a fight, and the water runs again', async () => {
+  const s = await place(); s.go(6, () => s.big.on); s.hero.teleport(at(-65.4, 35.6, 0.05), 0); s.go(0.3); s.use()!.press(); const lock = () => s.foes().find((f) => f.den.endsWith('.1'));
+  expect(s.go(60, () => { for (const f of s.foes()) if (!f.den.endsWith('.1')) f.overboard(); return s.use()?.word === 'Pull him off the tap'; })).toBe(true); expect(lock()!.awake).toBe(false); const was = s.tap.filled; s.use()!.press(); expect(lock()!.awake).toBe(true); s.go(0.5); lock()?.overboard(); s.go(2); expect(s.tap.filled).toBeGreaterThan(was + 1); expect(s.use()?.word).toBeUndefined();
+}, 60000);
 it('a man with a padlock shuts it if nobody stops him, and the padlock can be broken', async () => {
   const s = await place(); s.go(6, () => s.big.on); s.hero.teleport(at(-65.4, 35.6, 0.05), 0); s.go(0.3); s.use()!.press();
   // (all others are beaten; he isn't)
