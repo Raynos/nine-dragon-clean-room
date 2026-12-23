@@ -13,7 +13,7 @@ import { Green } from '../../look/green/green';
 import { M } from '../../metrics';
 import { says } from '../cabin';
 import { once } from '../m2/talks';
-import { Standing, shot } from '../standing';
+import { headed, Standing, shot } from '../standing';
 import { ward } from './night';
 import { PING } from './staged';
 import { WARD } from './trail';
@@ -35,7 +35,8 @@ const BOY: GangRole = { seed: 1461, params: { sex: 0, age: 11, height: 1.36, bui
 const HELP = [['officer', SERGEANT, 11], ['dentist', WHO.dentist, 12], ['pupil', WHO.pupil, 15], ['midwife', WHO.midwife, 10], ['coughs', WHO.coughs, 14]] as const;
 export const crew = once((game: Game) => {
   const put = (role: GangRole, x: number, z: number, facing: number): Standing => { const s = new Standing(game.scene, role, { x, z, facing }); game.extras.add(s); return s; }, by = (i: number): readonly [number, number] => [WARD.beds[i].x - Math.sign(WARD.beds[i].x) * 0.5, WARD.beds[i].z + 0.8];
-  return { sister: put(WHO.sister, 0.35, BED.z + 0.5, Math.PI / 2), ping: put(PING, 0.3, BED.z - 1.15, Math.PI / 2), boy: put(BOY, BED.x - side * 1.5, BED.z - 0.2, side * Math.PI / 2), help: HELP.map(([, role, i]) => put(role, ...by(i), FACE)) };
+  const sister = put(WHO.sister, 0.35, BED.z + 0.5, Math.PI / 2), ping = put(PING, 0.3, BED.z - 1.15, Math.PI / 2); if (typeof document !== 'undefined') { void headed(ping.body, 'ping'); void headed(sister.body, 'ward-sister'); }
+  return { sister, ping, boy: put(BOY, BED.x - side * 1.5, BED.z - 0.2, side * Math.PI / 2), help: HELP.map(([, role, i]) => put(role, ...by(i), FACE)) };
 });
 /** a black rubber bag for everybody who squeezes, and one for him */
 export const rubber = once((game: Game) => {

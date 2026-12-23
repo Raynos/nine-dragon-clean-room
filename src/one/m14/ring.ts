@@ -25,7 +25,7 @@ import { Less } from '../../kit/less';
 import type { Shape } from '../../look/parts/shape';
 import { once } from '../m2/talks';
 import type { Goes } from '../plain';
-import { Standing, shot } from '../standing';
+import { headed, Standing, shot } from '../standing';
 import { arms } from './arms';
 import { bound } from './grip';
 import { PING } from './staged';
@@ -94,6 +94,7 @@ export const folk = once((game: Game) => {
   torch(game);
   const put = (role: GangRole, m: Mark, y = 0): Standing => { const s = new Standing(game.scene, role, { x: m.at.x, y: m.at.y - 0.05 + y, z: m.at.z, facing: m.facing }); game.extras.add(s); return s; };
   const all = { dentist: put(WHO.dentist, mark(9, 0.35, -2.4, -100)), midwife: put(WHO.midwife, mark(1, -1.2, -0.9, 0)), 'ward-sister': put(WHO.sister, mark(5, 1.15, -4.1, 0)), officer: put(SERGEANT, mark(0, -1.7, 1.25, 0)), pupil: put(WHO.pupil, mark(5, -2.2, 0.72, 0)), coughs: put(WHO.coughs, mark(5, -1, 0.72, 0)), ping: put(PING, mark(5, 0.9, 1.1, 20)) };
+  if (typeof document !== 'undefined') { void headed(all.ping.body, 'ping'); void headed(all['ward-sister'].body, 'ward-sister'); }
   for (const s of [all.pupil, all.coughs]) { s.st.mode = 'sit'; s.st.seat = 0.46; } all.pupil.st.tied = true; return all;
 });
 const only = (game: Game, ...names: (keyof ReturnType<typeof folk>)[]): ReturnType<typeof folk> => { const f = folk(game); for (const [k, s] of Object.entries(f)) s.hide(!names.includes(k as never)); return f; };
