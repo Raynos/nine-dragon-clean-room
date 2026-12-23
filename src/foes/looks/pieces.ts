@@ -98,3 +98,7 @@ export function chain(W: Wardrobe, x: number, col: RGB): void {
     cord(g, Array.from({ length: 7 }, (_, i) => { const a = (i / 6) * Math.PI * 2; return c.clone().addScaledVector(t, Math.cos(a) * 0.043 * s).addScaledVector(side, Math.sin(a) * 0.026 * s); }), 0.0098 * s, MAT.metal, dim(col, k % 2 ? 1 : 0.8), skin, 3);
   }
 }
+/** the coat's collar stays under his scarf, all round */
+export function under(W: Wardrobe): void {
+  const { gear: g } = W, top = W.B.rig.m.neckY - 0.012 * W.B.s; for (let v = 0; v < g.verts; v++) if (g.mat[v] === MAT.cloth && g.pos[v * 3 + 1]! > top) g.pos[v * 3 + 1] = top;
+}

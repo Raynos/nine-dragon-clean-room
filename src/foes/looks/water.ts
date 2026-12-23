@@ -33,7 +33,7 @@ function straw(W: Wardrobe): void {
   pad(g, laid(W).chest(0, y, 0.036 * s), { w: 0.017 * s, h: 0.013 * s, n: 2.4, thick: 0.014 * s, mat: MAT.wool, col: hex(0x8f2f24), skin: trunk(W), seg: 8 });
 }
 const ferryman: Wearer = {
-  seed: 1711, params: { sex: 0, age: 74, neck: 0.012, height: 1.77, build: 0.15, muscle: 0.8, skin: 0.6, legRatio: 0, face: { jawWidth: 0.1, chin: 0.3, cheek: 0.9, noseLen: 0.4, noseWidth: 0.5, eyeSize: -0.5, lips: -0.8, brow: 0.6, browTilt: 1.9, fat: -1.1 } }, feels: { squint: 0.4, smileL: 0.3, smileR: 0.12, press: 0.15 },
+  seed: 1711, params: { sex: 0, age: 74, neck: 0.012, height: 1.77, build: 0.15, muscle: 0.8, skin: 0.6, legRatio: 0, face: { jawWidth: 0.1, chin: 0.3, cheek: 0.9, noseLen: 0.4, noseWidth: 0.5, eyeSize: -0.5, lips: -0.8, brow: 0.6, browTilt: -0.4, fat: -1.1 } }, feels: { squint: 0.4, smile: 0.35, smileL: 0.25, press: 0.1 },
   outfit: { ...base, coat: { col: hex(0x3f5a5c), trim: hex(0x2c4042), hem: 0.86, flare: 0.02, sleeve: 1.55, wide: 0.9, sash: null, belt: null }, trousers: hex(0x3a4448), legs: { end: 1.32, wide: 0.02, roll: true }, boots: { col: hex(0x4b3a26), top: 1.94, sole: 0.02 }, hat: { col: hex(0xa88d58), radius: 0.3, height: 0.13, tilt: 0.06 }, hair: { col: INK, style: 'short', cut: 'crop', grey: 0.95 } },
   fittings: straw,
 };
@@ -41,7 +41,7 @@ const ferryman: Wearer = {
 // ---- Goodnight Bridge: the net man. A net rolled over one shoulder and across the breast, orange floats on it, a dark smock, a knitted cap, a pole with a hook
 const WOOL = hex(0xb23a2c);
 const netman: Wearer = {
-  seed: 1712, params: { sex: 0, age: 52, neck: 0.012, height: 1.84, build: 0.3, muscle: 0.8, skin: 0.48, legRatio: 0.1, face: { jawWidth: 0.8, chin: 0.9, cheek: 0.4, noseLen: 0.7, noseBridge: 0.7, eyeSize: -0.3, eyeSpace: 0.2, lips: -0.2, brow: 0.8, browTilt: 2.4, fat: -0.3 } }, feels: { smileR: 0.5, browUpR: 0.5, browDown: 0.2, squint: 0.2 },
+  seed: 1712, params: { sex: 0, age: 52, neck: 0.012, height: 1.84, build: 0.3, muscle: 0.8, skin: 0.48, legRatio: 0.1, face: { jawWidth: 0.8, chin: 0.9, cheek: 0.4, noseLen: 0.7, noseBridge: 0.7, eyeSize: -0.3, eyeSpace: 0.2, lips: -0.2, brow: 0.8, browTilt: 0.1, fat: -0.3 } }, feels: { smile: 0.32, smileR: 0.45, browUpR: 0.5, browDown: 0.2, squint: 0.2 },
   outfit: { ...base, coat: { col: hex(0x3b4756), trim: hex(0x28313c), hem: 0.7, flare: 0.05, sleeve: 1.72, wide: 1, sash: null, belt: HIDE }, trousers: hex(0x2f3338), boots: { col: hex(0x23262a), top: 1.12, sole: 0.034 }, gloves: hex(0x8b6b45), hair: { col: INK, style: 'short', cut: 'crop', under: true } },
   fittings: (W) => { beanie(W, WOOL); net(W, [-0.95, -0.35, 0.3, 0.95, 2.3, 3.1, 3.9]); },
 };
@@ -63,7 +63,7 @@ function drum(W: Wardrobe): void {
   for (const u of [0.2, 0.82]) turned([[at(u) - 0.017 * s, R + 0.002], [at(u) - 0.016 * s, R + 0.009], [at(u) + 0.016 * s, R + 0.009], [at(u) + 0.017 * s, R + 0.002]], MAT.leather, () => HIDE, 20, 0, 0, false);
 }
 const carrier: Wearer = {
-  seed: 1713, params: { sex: 0, age: 41, neck: 0.02, height: 1.82, build: 1, muscle: 1, skin: 0.56, legRatio: -0.25, face: { jawWidth: 1.2, chin: 0.1, cheek: 0, noseLen: -0.4, noseWidth: 1, noseBridge: -0.4, eyeSize: -0.5, eyeSpace: 0.4, lips: 0.4, mouthWidth: 0.5, brow: 1.1, browTilt: 2.9, fat: 0.6 } }, feels: { browDown: 0.55, press: 0.4, puff: 0.12, smile: 0.2 },
+  seed: 1713, params: { sex: 0, age: 41, neck: 0.02, height: 1.82, build: 1, muscle: 1, skin: 0.56, legRatio: -0.25, face: { jawWidth: 1.2, chin: 0.1, cheek: 0, noseLen: -0.4, noseWidth: 1, noseBridge: -0.4, eyeSize: -0.5, eyeSpace: 0.4, lips: 0.4, mouthWidth: 0.5, brow: 1.1, browTilt: 0.6, fat: 0.6 } }, feels: { browDown: 0.55, press: 0.4, puff: 0.12, smile: 0.4 },
   outfit: { ...base, coat: { col: LINEN, trim: LINEN, hem: 0.9, flare: 0, sleeve: 0.2, sash: hex(0x2f5f6d), belt: null }, stripped: true, trousers: hex(0x4a4e46), boots: { col: hex(0x2a221c), top: 1.5, sole: 0.026 }, band: hex(0x2f5f6d), hair: { col: INK, style: 'short', cut: 'crop' } },
   fittings: (W) => {
     const { B, gear: g } = W; singlet(W, LINEN);

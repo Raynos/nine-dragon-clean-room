@@ -15,19 +15,19 @@ import { FENCERS, KNIFERS } from '../clips/hired';
 import { SLINGERS, TORCHES } from '../clips/lampless';
 import { HOOKMEN } from '../clips/winch';
 import type { Dress, Look, Wearer } from './index';
-import { base, beanie, BRONZE, chain, dim, goggles, hex, HIDE, INK, net, PITCH, RUBBED, STEEL, straps, trunk, wound } from './pieces';
+import { base, beanie, BRONZE, chain, dim, goggles, hex, HIDE, INK, net, PITCH, RUBBED, STEEL, straps, trunk, under, wound } from './pieces';
 
 /** the men of each kind, as they are everywhere */
 const MEN = { cleaver: GANG.cleaver_boy, runner: GANG.runner, tollgun: GANG.toll_shooter, docker: DOCKERS, hookman: HOOKMEN, spear: SPEARS, dashsword: FENCERS, knives: KNIFERS, slinger: SLINGERS, torch: TORCHES, baton: CREW, shield: SHIELDS, rifle: GUNNERS } as const satisfies Record<string, readonly Wearer[]>;
 type Kind = keyof typeof MEN;
 type Wear = (kind: Kind, n: number) => { outfit: Partial<Outfit> & Pick<Outfit, 'coat' | 'trousers' | 'boots'>; /** over it */ on?: (W: Wardrobe) => void; /** what his kind wears over his clothes stays: the winch on a hook man's back, the bottle on a torch man's */ keeps?: boolean };
-/** what they think of him, from one man to the next: sullen, amused, hard, bored */
-const MIENS: readonly FacePose[] = [{ browDown: 0.45, press: 0.3, squint: 0.15, smile: 0.1 }, { smileR: 0.5, smile: 0.1, browUpL: 0.35, squint: 0.2 }, { browDown: 0.6, squint: 0.3, smile: 0.12 }, { shut: 0.25, browUp: 0.3, smile: 0.15, press: 0.15 }];
+/** what they think of him, from one man to the next: sullen, amused, hard, bored. (With no smile at all a mouth hangs: a third of one lays its corners level) */
+const MIENS: readonly FacePose[] = [{ browDown: 0.45, press: 0.2, squint: 0.15, smile: 0.34 }, { smileR: 0.45, smile: 0.32, browUpL: 0.35, squint: 0.2 }, { browDown: 0.6, squint: 0.3, smile: 0.34 }, { shut: 0.25, browUp: 0.3, smile: 0.36, press: 0.1 }];
 /** two men of each kind in the crew's clothes. `step`: no other crew has these faces */
 const crew = (step: number, kinds: readonly Kind[], wear: Wear): Readonly<Record<string, Dress>> => Object.fromEntries(kinds.map((kind) => [kind, {
   roles: (MEN[kind] as readonly Wearer[]).slice(0, 2).map((man, n): Wearer => {
     const { outfit, on, keeps } = wear(kind, n);
-    return { seed: man.seed + step, params: { ...man.params, face: { ...man.params.face, /* (his brows are painted falling outwards: this lays them level) */ browTilt: 2.4 } }, feels: MIENS[(man.seed + kind.length + n) % 4], outfit: { ...base, hair: man.outfit.hair, held: man.outfit.held ?? null, ...outfit }, fittings: (W) => { if (keeps) man.fittings?.(W); on?.(W); } };
+    return { seed: man.seed + step, params: { ...man.params, face: { ...man.params.face, browTilt: 0.1 } }, feels: MIENS[(man.seed + kind.length + n) % 4], outfit: { ...base, hair: man.outfit.hair, held: man.outfit.held ?? null, ...outfit }, fittings: (W) => { if (keeps) man.fittings?.(W); on?.(W); } };
   }),
 }]));
 const coat = (col: RGB, more: Partial<Outfit['coat']>): Outfit['coat'] => ({ col, trim: dim(col, 0.62), hem: 0.86, flare: 0.03, sleeve: 1.85, sash: null, belt: null, ...more });
@@ -63,8 +63,7 @@ function hung(W: Wardrobe, side: 1 | -1): void {
 }
 const ropes: Wear = (kind, n) => ({
   outfit: { coat: coat(n % 2 ? hex(0x5b6149) : hex(0x6a5a48), { hem: 0.9, sleeve: kind === 'cleaver' ? 0.2 : 1.4, belt: HIDE }), trousers: hex(0x3f4038), legs: { end: 1.5, wide: 0.02 }, boots: { col: hex(0x2a2320), top: 1.94, sole: 0.012 }, wraps: hex(0xa89a7e), scarf: { col: REDS[n % 2]!, tail: 0.95 } },
-  // (the coat's collar stays under the scarf)
-  on: (W) => { const { gear: g } = W, top = W.B.rig.m.neckY - 0.012 * W.B.s; for (let v = 0; v < g.verts; v++) if (g.mat[v] === MAT.cloth && g.pos[v * 3 + 1]! > top) g.pos[v * 3 + 1] = top; hung(W, 1); hung(W, -1); },
+  on: (W) => { under(W); hung(W, 1); hung(W, -1); },
 });
 
 // ---- Under Sparrow Town: the night carriers. Nearly black, a cloth over the mouth; a carrying frame with three sacks on it, higher than the head
@@ -83,7 +82,7 @@ function rack(W: Wardrobe): void {
   for (const x of [-0.1, 0.1]) band(g, B, overShoulder(B, x, 0.12, 0.12, 0.02, 6), 0.019, 0.006, 6, trunk(W), () => HIDE);
 }
 const night: Wear = (kind, n) => ({
-  outfit: { coat: coat(n % 2 ? hex(0x2d2c38) : hex(0x33302f), { hem: 0.84, sleeve: 1.88, wide: 0.8, sash: hex(0x4a4552) }), trousers: hex(0x232326), boots: { col: PITCH, top: 1.5, sole: 0.02 }, gloves: PITCH, band: hex(0x4a4552), ...(kind === 'torch' && { apron: { col: HIDE, edge: hex(0x6b4e36) } }) }, keeps: kind === 'torch',
+  outfit: { coat: coat(n % 2 ? hex(0x4b4a60) : hex(0x55504c), { hem: 0.84, sleeve: 1.88, wide: 0.8, sash: hex(0x4a4552) }), trousers: hex(0x38383e), boots: { col: PITCH, top: 1.5, sole: 0.02 }, gloves: PITCH, band: hex(0x4a4552), ...(kind === 'torch' && { apron: { col: HIDE, edge: hex(0x6b4e36) } }) }, keeps: kind === 'torch',
   on: (W) => { neck(W, { knit: hex(0x3d3a47), up: true }); if (kind !== 'torch') rack(W); },
 });
 
@@ -106,12 +105,12 @@ function folded(W: Wardrobe, paper: RGB): void {
   band(g, B, overShoulder(B, 0.09, 0.1, 0.16, 0.014, 6), 0.013, 0.005, 6, trunk(W), () => HIDE);
 }
 const cutters: Wear = (_kind, n) => ({
-  outfit: { coat: coat(n % 2 ? hex(0x2f2b33) : hex(0x272c38), { hem: 0.86, sleeve: 1.6, wide: 0.7, sash: hex(0x4b4f5c) }), trousers: hex(0x23252d), boots: { col: hex(0x1a1a1e), top: 1.35, sole: 0.014 }, wraps: hex(0x8d8671), band: n % 2 ? hex(0x4f6f8f) : hex(0xa8332a) },
+  outfit: { coat: coat(n % 2 ? hex(0x6c6468) : hex(0x5f676b), { hem: 0.86, sleeve: 1.6, wide: 0.7, sash: hex(0x4b4f5c) }), trousers: hex(0x45433f), boots: { col: hex(0x2a2624), top: 1.35, sole: 0.014 }, wraps: hex(0x8d8671), band: n % 2 ? hex(0x4f6f8f) : hex(0xa8332a) },
   on: (W) => { folded(W, n % 2 ? hex(0x3d6a94) : hex(0xb3301f)); },
 });
 
 // ---- The Four Towers: the house guard. The doorman's green to the knee, his flat cap, a bronze strap across the breast; no plates, no helmets
-const GREEN = hex(0x18312a), DEEP = hex(0x0f1d19);
+const GREEN = hex(0x26503f), DEEP = hex(0x18322a);
 /** a flat strap from his right shoulder to the left hip and round the back */
 function strap(W: Wardrobe, col: RGB): void {
   const { B, gear: g } = W, s = B.s, low = beltY(B) + 0.02 * s, high = B.rig.m.shY + 0.004 * s, n = 22, m = g.mark(), at = (i: number, off: number): Vector3 => { const a = (i / n) * Math.PI * 2; return g.ringPoint(coatRing(B, low + (high - low) * (0.5 - 0.5 * Math.sin(a))), a, off * s, new Vector3()); }, skin = trunk(W);
@@ -143,7 +142,7 @@ export const GANGS: Readonly<Record<string, Look>> = {
   climbers: { outline: 'a long scarf in the wind, a coil of rope at either hip, bare calves', by: crew(4300, ['cleaver', 'spear', 'knives', 'runner'], ropes) },
   'sack-carriers': { outline: 'dark, under a frame with three sacks higher than the head', by: crew(4400, ['docker', 'hookman', 'torch', 'cleaver'], night) },
   smocks: { outline: 'smocks, knitted caps, boots over the knee, a rolled net or a winch on the back', by: crew(4500, ['hookman', 'docker', 'spear', 'knives'], nets) },
-  'folded-kites': { outline: 'dark and narrow, a folded kite slanting over one shoulder, open like a fan above the head', by: crew(4600, ['spear', 'dashsword', 'knives'], cutters) },
+  'folded-kites': { outline: 'grey and narrow, a folded kite slanting over one shoulder, open like a fan above the head', by: crew(4600, ['spear', 'dashsword', 'knives'], cutters) },
   'gate-hands': { outline: 'a leather apron over grey, bare forearms, a chain hung over the right shoulder, 14 on the back', by: crew(4800, ['docker', 'baton', 'hookman'], hands) },
   'green-coats': { outline: 'green coats to the knee, flat caps, a bronze strap across the breast', by: crew(4700, ['baton', 'shield', 'dashsword', 'spear', 'rifle'], house) },
 };

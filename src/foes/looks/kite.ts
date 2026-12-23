@@ -10,7 +10,7 @@ import { shortSword } from '../bosses/sung-body';
 import type { Look } from './index';
 import { base, dim, hex, HIDE, INK, trunk } from './pieces';
 
-const BAMBOO = hex(0xd8b878), LINE = hex(0xc3301f), DARK = hex(0x2a2d3a), PAPER = hex(0xe7ddc4);
+const BAMBOO = hex(0xd8b878), LINE = hex(0xc3301f), DARK = hex(0x66696c), PAPER = hex(0xe7ddc4);
 function frame(W: Wardrobe): void {
   const { B, gear: g } = W, s = B.s, M = B.rig.m, id = B.rig.id.chest, on = (_p: Vector3, o: Skin): void => { o.one(id); }, back = coatRing(B, M.shY - 0.1 * s), z = back.c.z - (back.rzb ?? back.rz) - 0.035 * s, y0 = M.shY - 0.06 * s;
   const at = (x: number, y: number, dz = 0): Vector3 => new Vector3(x * s, y0 + y * s, z - dz * s), spar = (pts: Vector3[], r: number): void => { cord(g, pts, r * s, MAT.polish, BAMBOO, on, 6); }, tight = (pts: Vector3[], col = LINE): void => { cord(g, pts, 0.0032 * s, MAT.wool, col, on, 4); };
@@ -38,10 +38,10 @@ const knife = (s: number): Mesh => { const k = shortSword(s, 0.24); k.rotation.x
 
 export const KITE: Readonly<Record<string, Look>> = {
   'kite-cutter': {
-    outline: 'narrow and dark under the bare bamboo frame of a kite, taller than he is; a reel at the hip, two short knives',
+    outline: 'narrow, in faded grey under the bare bamboo frame of a kite, taller than he is; a reel at the hip, two short knives',
     by: { knives: { holds: { right: knife, left: knife }, roles: [{
-      seed: 1721, params: { sex: 0, age: 25, neck: 0.012, height: 1.75, build: -0.3, muscle: 0.7, skin: 0.46, legRatio: 0.2, face: { jawWidth: -0.3, chin: 0.5, cheek: 1, noseLen: 0.2, noseWidth: -0.4, eyeSize: 0.3, eyeTilt: 0.8, eyeSpace: -0.1, lips: -0.1, brow: -0.1, browTilt: 2.5, fat: -0.7 } }, feels: { smileR: 0.45, squint: 0.2, browDown: 0.2, browUpL: 0.35 },
-      outfit: { ...base, coat: { col: DARK, trim: hex(0x1c1e27), hem: 0.88, flare: 0.02, sleeve: 1.6, wide: 0.6, sash: hex(0x4b4f5c), belt: null }, trousers: hex(0x23252d), boots: { col: hex(0x1a1a1e), top: 1.3, sole: 0.014 }, wraps: hex(0x8d8671), hair: { col: INK, style: 'short', cut: 'tail' } },
+      seed: 1721, params: { sex: 0, age: 25, neck: 0.012, height: 1.75, build: -0.3, muscle: 0.7, skin: 0.46, legRatio: 0.2, face: { jawWidth: -0.3, chin: 0.5, cheek: 1, noseLen: 0.2, noseWidth: -0.4, eyeSize: 0.3, eyeTilt: 0.8, eyeSpace: -0.1, lips: -0.1, brow: -0.1, browTilt: 0.2, fat: -0.7 } }, feels: { smile: 0.32, smileR: 0.45, squint: 0.2, browDown: 0.2, browUpL: 0.35 },
+      outfit: { ...base, coat: { col: DARK, trim: hex(0x43464a), hem: 0.88, flare: 0.02, sleeve: 1.6, wide: 0.6, sash: LINE, belt: null }, trousers: hex(0x48453f), boots: { col: hex(0x2a2624), top: 1.3, sole: 0.014 }, wraps: hex(0x8d8671), hair: { col: INK, style: 'short', cut: 'tail' } },
       fittings: (W) => { frame(W); reel(W); },
     }] } },
   },
