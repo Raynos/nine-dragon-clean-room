@@ -24,6 +24,7 @@ import { Moves } from '../../moves/moves';
 
 const DT = M.tick, THIRD = 1 / 3;
 export const LO = {
+  /** she stops so far from him in a blow, middle to middle (m) */ stands: 1.1,
   /** a blade out of the fire is soft for so long (s), and hard after that */ soft: 8.5,
   /** so many folded, or so many gone dull, and the first part is over */ folds: 3, dulls: 2,
   /** she walks (m/s): to the rack, at him, and round him in the steam; and picks the next one out so long (s) */ pace: 1.9, comes: 2.5, round: 2.6, picks: 1.1,
@@ -180,9 +181,12 @@ export class LoFight {
     this.foe.wake(); this.ground();
   }
   tell(e: LoEvent): void { this.o.on?.(e); }
-  private ground(): void { this.foe.change(Object.values(CUTS).map((a) => ({ ...a, mul: a.mul * this.ease, wind: a.wind * this.waits })).map((a) => Object.defineProperty(a, 'does', { enumerable: true, get: () => this.answers(a.id) })), LO.comes, Math.ceil(this.foe.maxHp * (1 - this.stage * THIRD)) || 1); }
+  private ground(): void { this.foe.change(Object.values(CUTS).map((a) => ({ ...a, mul: a.mul * this.ease, wind: a.wind * this.waits })).map((a) => Object.defineProperty(a, 'does', { enumerable: true, get: () => this.answers(a.id) })).map((a) => { const far = a.lunge ?? 0; return Object.defineProperty(a, 'lunge', { enumerable: true, get: () => this.steps(far) }); }), LO.comes, Math.ceil(this.foe.maxHp * (1 - this.stage * THIRD)) || 1); }
   /** What the sign over her head tells him to do (`Attack.does`), read anew for every blow, for it hangs on the iron. Bright iron has no such word: that one is
    *  folded, and `offer` says so. Nothing helps against the black edge that wants his sword and not him */
+  /** a blow carries her so far, but never into him: what is free between them when it begins. (Her three in a row make 3.5 m, and she begins them 3.4 m off) */
+  private steps(far: number): number { const { act, pos } = this.foe; if (!act) { this.stride = null; return far; } if (this.stride?.act !== act) this.stride = { act, free: Math.max(0, flat(this.fight.hero.pos, pos) - LO.stands) }; return Math.min(far, this.stride.free); }
+  private stride: { act: object; free: number } | null = null;
   private answers(id: string): Attack['does'] { return id === 'edge' || this.mind?.look.iron === 'soft' ? undefined : id === 'push' ? 'dodge' : 'parry'; }
   private costs(share: number): void { const { foe } = this; foe.hp = Math.max(foe.hp - foe.maxHp * share, Math.ceil(foe.maxHp * (1 - this.stage * THIRD)) || 1); }
   /** what to press, while it would do something and he hasn't learned it yet, or has forgotten it */

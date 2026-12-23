@@ -40,6 +40,13 @@ it("tells the truth about Master Lo's blows", async () => {
   console.log(JSON.stringify(tally)); for (const id of ['one', 'two', 'three', 'black', 'flick', 'push']) expect(Object.keys(tally).some((k) => k.startsWith(id)), id).toBe(true);
   for (const [k, { seen, hurt }] of Object.entries(tally)) expect(hurt / seen, k).toBeLessThan(0.11);
 });
+it('never carries her through a man who stands still', async () => {
+  for (const stage of [1, 2, 3]) for (const seed of [1, 2]) {
+    const s = await open(room, seed), hand = new Hand(), look = { yaw: 0, pitch: 0 }, w = new LoFight(s.fight, WHERE); if (stage > 1) w.breaks(); if (stage > 2) w.takes(); let least = 9; const blows = new Set<string>();
+    for (let t = 0; t < 25; t += M.tick) { const h = s.hero.pos, f = w.foe; s.fight.fighter.hp = s.fight.fighter.maxHp; look.yaw = Math.atan2(h.x - f.pos.x, h.z - f.pos.z); hand.now += M.tick; s.fight.tick(hand, look); w.tick(); if (f.act) { blows.add(f.act.a.id); least = Math.min(least, Math.hypot(h.x - f.pos.x, h.z - f.pos.z)); } }
+    expect(blows.size, `part ${stage}`).toBeGreaterThan(0); expect(least, `part ${stage}, ${[...blows]}`).toBeGreaterThan(2 * M.bodyRadius); w.stop();
+  }
+});
 it('says nothing about bright iron: that is folded', async () => {
   const s = await open(room, 1), w = new LoFight(s.fight, WHERE), { attacks } = w.foe as unknown as { attacks: Attack[] }, blow = attacks.find((a) => a.id === 'one')!; w.mind.look.iron = 'soft'; expect(blow.does).toBe(undefined); w.mind.look.iron = 'dull'; expect(blow.does).toBe('parry'); expect(attacks.find((a) => a.id === 'edge')!.does).toBe(undefined); w.stop();
 });
