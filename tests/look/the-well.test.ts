@@ -41,6 +41,10 @@ describe('The Well', () => {
     const taken = (well.rails as number[][]).filter(([ax, ay, az, bx, by, bz, high, across]) => { const r = Math.hypot(bx! - ax!, by! - ay!, bz! - az!, across!) / 2; return card.gone!.some((b) => inside({ x: AT.x + (ax! + bx!) / 2, y: AT.y + (ay! + by!) / 2, z: AT.z + (az! + bz!) / 2, hx: r, hy: high! / 2, hz: r }, b)); });
     expect(taken.map((b) => b[6])).toEqual([0.3, 0.3]); expect((well.rails as number[][]).filter((b) => braced(b))).toEqual(taken);
   });
+  it('lets him get up far from the toll men, with room for himself and the lens', () => {
+    const { at } = card.spots.rise!; for (const c of zone.camps) for (const f of c.bands.flat()) expect(Math.hypot(f.at.x - at.x, f.at.z - at.z)).toBeGreaterThan(40);
+    for (let d = 0; d <= 4; d += 0.5) expect.soft([d, blocked({ ...at, z: at.z + d }, 0.5)]).toEqual([d, undefined]);
+  });
   it('leaves Mrs Yiu’s column free from top to bottom', () => { for (const r of ROPES) expect(Math.hypot(r.at[0], r.at[2])).toBeGreaterThan(LIFT.half * 2); });
   it('moves what hangs on its ropes smoothly, and never out of its reach', () => {
     for (const r of ROPES) for (let t = 0, was = heightOf(r, 0); t < 200; t += 0.05) { const y = heightOf(r, t); expect(y).toBeGreaterThanOrEqual(r.low - 1e-6); expect(y).toBeLessThanOrEqual(r.high + 1e-6); expect(Math.abs(y - was)).toBeLessThan(r.pace * 0.05 * 1.3); was = y; }
