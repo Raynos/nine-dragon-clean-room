@@ -9,9 +9,9 @@ import type { Box, Card } from '../../src/zone/city/district';
 import type { Row } from '../../src/zone/city/edges';
 
 /** m: with less behind it a railing may be leapt over */
-const DROP = 6, /** m so high over a railing he is held, if nothing is over it */ HOLDS = 8;
+const DROP = 6, /** m, half of it: thicker than this it is a railing no more but a parapet, a stone rail or a planter; and thicker than that he walks on it */ THIN = .16, THICK = .75, /** m so high over a railing he is held, if nothing is over it */ HOLDS = 8;
 type V = readonly [number, number, number];
-export interface Rail { x: number; /** the floor he runs on */ foot: number; z: number; /** which way the drop lies */ out: readonly [number, number]; /** m he can run at it */ run: number; /** a district's own edge stands there already */ held: boolean; edge: Row }
+export interface Rail { x: number; /** the floor he runs on */ foot: number; z: number; /** which way the drop lies */ out: readonly [number, number]; /** m he can run at it */ run: number; /** a district's own edge stands there already */ held: boolean; edge: Row; /** m, how thick it is */ thick: number }
 const within = (p: { x: number; y: number; z: number }, { min, max }: Box): boolean => p.x > min.x && p.x < max.x && p.y > min.y && p.y < max.y && p.z > min.z && p.z < max.z;
 /** all that is the district's: its box, and the ways it lets him walk beyond that */
 export const areasOf = (card: Card): readonly Box[] => [card.box, ...(card.walk ?? [])];
@@ -21,27 +21,28 @@ function axis({ rot: q = { x: 0, y: 0, z: 0, w: 1 } }: Solid, k: 0 | 2): V {
 }
 const round = (v: number): number => Math.round(v * 100) / 100;
 
-export function railsIn(card: Card, all: readonly Solid[], { phys }: Place, nav: TileNav): Rail[] {
+/** `thick`: only what is thicker than a railing (parapets, stone rails, planters), however far down it goes */
+export function railsIn(card: Card, all: readonly Solid[], { phys }: Place, nav: TileNav, thick = false): Rail[] {
   const areas = areasOf(card), out: Rail[] = [], seen = new Set<string>(), edges = all.filter((b) => b.edge);
   const ray = (x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number): number => phys.cast(x, y, z, dx, dy, dz, max, G_WORLD | G_PLATFORM)?.t ?? Infinity;
   const held = (x: number, y: number, z: number, ox: number, oz: number): boolean => edges.some((e) => { const u = axis(e, 0), v = axis(e, 2), dx = x - e.x, dz = z - e.z; return Math.abs(y - e.y) < e.hy && Math.abs(dx * u[0] + dz * u[2]) < e.hx + .1 && Math.abs(dx * v[0] + dz * v[2]) < .8 && (v[0] * ox + v[2] * oz) * e.edge! > .7; });
   for (const b of all) {
-    const thin = Math.min(b.hx, b.hz), long = Math.max(b.hx, b.hz); if (b.edge || thin > .16 || long < .3 || b.hy > .8) continue;
+    const thin = Math.min(b.hx, b.hz), long = Math.max(b.hx, b.hz); if (b.edge || long < .3 || (thick ? thin <= THIN && b.hy <= .8 || thin > THICK : thin > THIN || b.hy > .8)) continue; const more = Math.max(0, thin - THIN);
     const [ax, ay, az] = axis(b, b.hx >= b.hz ? 0 : 2), flat = Math.hypot(ax, az); if (flat < .7) continue;
     const nx = az / flat, nz = -ax / flat, n = Math.max(1, Math.round(long * 2 / 2.5)), half = long / n;
     for (let i = 0; i < n; i++) {
       const t = ((i + .5) / n * 2 - 1) * long, x = b.x + ax * t, y = b.y + ay * t + b.hy / flat, z = b.z + az * t; if (!areas.some((q) => within({ x, y, z }, q))) continue;
       for (const s of [1, -1]) {
-        const ox = nx * s, oz = nz * s, foot = y + .3 - ray(x - ox * .6, y + .3, z - oz * .6, 0, -1, 0, 2.2); if (!(y - foot > .6 && y - foot < 1.5)) continue;
-        if ([.6, 1.4].some((d) => ray(x + ox * d, y + .3, z + oz * d, 0, -1, 0, y + .3 - foot + DROP) < Infinity)) continue;
+        const ox = nx * s, oz = nz * s, foot = y + .3 - ray(x - ox * (.6 + more), y + .3, z - oz * (.6 + more), 0, -1, 0, 2.2); if (!(y - foot > .6 && y - foot < 1.5)) continue;
+        if ([.6 + more, 1.4 + more].some((d) => ray(x + ox * d, y + .3, z + oz * d, 0, -1, 0, y + .3 - foot + DROP) < Infinity)) continue;
         // (a wall right behind it: nobody gets over there. And only where he walks: `nav`)
-        if (ray(x + ox * .2, foot + 1.6, z + oz * .2, ox, 0, oz, 1.5) < Infinity || !nav.nearest({ x: x - ox * .7, y: foot, z: z - oz * .7 }, 1.2)) continue;
+        if (ray(x + ox * .2, foot + 1.6, z + oz * .2, ox, 0, oz, 1.5 + more) < Infinity || !nav.nearest({ x: x - ox * (.7 + more), y: foot, z: z - oz * (.7 + more) }, 1.2)) continue;
         // (as far back as there is room and floor: a stair is 1.5 m wide)
-        const room = Math.min(2.4, ray(x - ox * .3, foot + .9, z - oz * .3, -ox, 0, -oz, 2.6) - .2); let run = .5; while (run + .2 <= room && ray(x - ox * (run + .4), foot + 1, z - oz * (run + .4), 0, -1, 0, 2) < Infinity) run += .2; if (run < .7) continue;
+        const room = Math.min(2.4 + more, ray(x - ox * (.3 + more), foot + .9, z - oz * (.3 + more), -ox, 0, -oz, 2.6) - .2 + more); let run = .5 + more; while (run + .2 <= room && ray(x - ox * (run + .4), foot + 1, z - oz * (run + .4), 0, -1, 0, 2) < Infinity) run += .2; if (run < .7 + more) continue;
         const key = [x, foot, z, Math.atan2(ox, oz) * 2].map(Math.round).join(); if (seen.has(key) || card.leaps?.some((q) => within({ x, y: foot + 1, z }, q))) continue; seen.add(key);
         // (not through a floor that goes on outwards above it: there somebody walks. An awning or a beam does not end it. On a slope it begins where the railing is lowest)
         const over = [.9, 1.5].map((d) => ray(x + ox * d, y + .4, z + oz * d, 0, 1, 0, HOLDS)), low = Math.abs(ay) * half, floor = Math.max(...over) < HOLDS && Math.abs(over[0]! - over[1]!) < .5 && !!nav.nearest({ x: x + ox * 1.2, y: y + .8 + over[0]!, z: z + oz * 1.2 }, 1), up = floor ? over[0]! + .3 : HOLDS;
-        out.push({ x, foot, z, out: [ox, oz], run, held: held(x, foot + 2, z, ox, oz), edge: [round(x), round(y - low), round(z), round(half * flat + .08), round(up + low), Math.round(Math.atan2(ox, oz) * 1800 / Math.PI) / 10] });
+        out.push({ x, foot, z, out: [ox, oz], run, thick: thin * 2, held: held(x, foot + 2, z, ox, oz), edge: [round(x), round(y - low), round(z), round(half * flat + .08), round(up + low), Math.round(Math.atan2(ox, oz) * 1800 / Math.PI) / 10] });
       }
     }
   }

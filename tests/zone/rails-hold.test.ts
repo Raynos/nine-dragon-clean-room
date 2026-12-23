@@ -6,6 +6,7 @@
 // Where a leap is meant, the card names the box (`leaps`). It needs the city's file, which is not in the repository (.vite/films, or CITY=<path>): without it nothing is
 // tried. ONLY=<id>,<id> tries these cards alone, open or not; ALL=1 every piece; BARE=1 without the edges of the file; SAYS=1 counts.
 // LIST=1 (node tools/zone/rails.mjs --bare) tries nothing, and lists where a floor ends over such a drop with no railing at all: there something one sees has to stand.
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import * as THREE from 'three/webgpu';
@@ -21,11 +22,13 @@ import { Climber } from '../../src/move/climber';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
-import { CARDS, looksOf, type Box, type Card } from '../../src/zone/city/district';
+import { CARDS, looksOf, spread, type Box, type Card } from '../../src/zone/city/district';
 import { edge, type Row } from '../../src/zone/city/edges';
 import { shuts } from '../../src/zone/city/edge';
 import { unpackLand, type Land } from '../../src/zone/city/land';
 import { undress } from '../../src/zone/city/undress';
+import { dropsIn, type Drop } from '../../tools/zone/find-drops';
+import { drawnFloors, floorsIn, spotsOf, type Hole } from '../../tools/zone/find-floors';
 import { areasOf, bareIn, railsIn, type Bare, type Rail } from '../../tools/zone/find-rails';
 
 vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
@@ -33,13 +36,22 @@ vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Te
 const LEAPS = 3;
 /** Open, and their edges are not laid yet: said aloud, and not red. Whoever lays them takes the name out; a name too many does no harm */
 const OWED: readonly string[] = [];
+/** Open, and somewhere a floor is drawn that holds nobody (23 December 2026, first count): said, and not red. Whoever mends the last place of one takes its name out */
+const HOLLOW: readonly string[] = ['dragon-gate', 'drowned-market', 'hanging-village', 'kitchen-line', 'red-door', 'sparrow-town', 'station-road-bridge', 'the-well', 'west-market'];
 /** m round the district's box that stand as well */
 const ROUND = 25, { env } = process, path = env.CITY ?? `.vite/films/${now.file.split('/').pop()!}`, EDGES = 'src/zone/city/edges', DIR = `${EDGES}/${now.city}`, only = env.ONLY?.split(',');
 const rows: Record<string, readonly Row[]> = Object.fromEntries((existsSync(DIR) ? readdirSync(DIR) : []).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as Row[]]));
 const zipped = (file: string): ArrayBuffer => new Uint8Array(gunzipSync(readFileSync(file))).buffer;
 /** (a district that opens after a mission is open for whoever has finished it) */
 const isOpen = (c: Card): boolean => !!(c.open || c.after?.card.open), tried = CARDS.filter((c) => (only ? only.includes(c.id) : isOpen(c)));
-let solids: Solid[] = [], land: Land, nav: TileNav; const own = new Map<string, Solid[]>();
+const meet = (a: Box, b: Box): boolean => (['x', 'y', 'z'] as const).every((k) => a.min[k] - ROUND < b.max[k] && b.min[k] < a.max[k] + ROUND);
+const round = (card: Card): Card[] => CARDS.filter((c) => c === card || (isOpen(c) && areasOf(card).some((a) => areasOf(c).some((b) => meet(a, b)))));
+/** Here a district is tried again only when its own files, its edges, or those of an open neighbour have changed since it last passed on this machine: to load them all takes two minutes. On the server all are, every time */
+const KEPT = '.vite/rails-passed.json', always = !!(env.CI || env.ALL || env.BAKE || env.BARE || env.LIST || env.FLOORS || env.DROPS || only), kept: Record<string, string> = !always && existsSync(KEPT) ? JSON.parse(readFileSync(KEPT, 'utf8')) as Record<string, string> : {};
+const filesIn = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir, { recursive: true }) as string[] : []).filter((f) => /\.(ts|json)$/.test(f)).sort().map((f) => `${dir}/${f}`), text = new Map<string, string>(), printOf = (files: readonly string[]): string => { const h = createHash('sha256'); for (const f of files) { let t = text.get(f); if (t === undefined) text.set(f, t = existsSync(f) ? readFileSync(f, 'utf8') : ''); h.update(f).update(t); } return h.digest('hex').slice(0, 16); };
+const prints = new Map(tried.map((c) => [c.id, printOf(['pages/city/now.json', 'tests/zone/rails-hold.test.ts', 'tools/zone/find-rails.ts', 'tools/zone/find-floors.ts', 'src/zone/city/edges.ts', 'src/core/physics.ts', ...round(c).flatMap(({ id }) => [...filesIn(`src/districts/${id}`), `${DIR}/${id}.json`])])])), due = (c: Card): boolean => always || kept[c.id] !== prints.get(c.id);
+const passes = (c: Card): void => { if (always) return; const now = existsSync(KEPT) ? JSON.parse(readFileSync(KEPT, 'utf8')) as Record<string, string> : {}; mkdirSync('.vite', { recursive: true }); writeFileSync(KEPT, JSON.stringify({ ...now, [c.id]: prints.get(c.id) }, null, 1)); };
+let solids: Solid[] = [], land: Land, nav: TileNav; const own = new Map<string, Solid[]>(), softs = new Map<string, Box[]>(), drawn = new Map<string, Float32Array>();
 beforeAll(() => {
   // (a look is loaded whole, as in the game, for what is solid in it. Its shapes come off the disk; what it paints and its pictures are nothing here)
   const web = globalThis.fetch, nothing: unknown = new Proxy(() => {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator || k === 'then' ? undefined : nothing), apply: () => nothing, set: () => true });
@@ -48,22 +60,22 @@ beforeAll(() => {
   vi.stubGlobal('addEventListener', () => {}); vi.stubGlobal('document', { createElement: canvas, createElementNS: canvas, addEventListener: () => {}, fonts: { load: async () => [], ready: Promise.resolve(), add: () => {} } });
   vi.stubGlobal('fetch', async (what: string | URL | Request, how?: RequestInit) => { const at = String(what instanceof Request ? what.url : what); return at.startsWith('/') ? new Response(readFileSync(`.${at.split('?')[0]!}`)) : web(what, how); });
   vi.spyOn(THREE.ImageLoader.prototype, 'load').mockImplementation((_, done) => { const c = canvas() as HTMLImageElement; done?.(c); return c; });
-  if (!existsSync(path)) return;
+  if (!existsSync(path) || !tried.some(due)) return;
   const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file); solids = builtCity(file, places as never).geo.solids as Solid[];
   land = unpackLand(zipped(`src/zone/city/land/${now.city}.land`)); const ways = new Ways(zipped(`src/zone/city/ways/${now.city}.ways`)); nav = new TileNav(); for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
 }, 240_000);
 
 /** what a district has set into the city */
 async function solidsOf({ id }: Card): Promise<Solid[]> {
-  const had = own.get(id); if (had) return had; const { at = { x: 0, y: 0, z: 0 }, ground } = await looksOf(id, { phone: false, done: () => true });
+  const had = own.get(id); if (had) return had; const looks = await looksOf(id, { phone: false, done: () => true }), { at = { x: 0, y: 0, z: 0 }, ground } = looks; if (!env.DROPS && tried.some((c) => c.id === id && due(c))) drawn.set(id, drawnFloors(looks));
+  softs.set(id, (ground?.softs ?? []).map((b) => { const { hx, hy, hz } = spread(b); return { min: { x: b.x + at.x - hx, y: b.y + at.y - hy, z: b.z + at.z - hz }, max: { x: b.x + at.x + hx, y: b.y + at.y + hy, z: b.z + at.z + hz } }; }));
   const all = (ground?.solids ?? []).map((b): Solid => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z })); own.set(id, all); return all;
 }
 const near = (b: Solid, areas: readonly Box[]): boolean => { const e = Math.hypot(b.hx, b.hy, b.hz) + ROUND; return areas.some(({ min, max }) => b.x + e > min.x && b.x - e < max.x && b.y + e > min.y && b.y - e < max.y && b.z + e > min.z && b.z - e < max.z); };
-const meet = (a: Box, b: Box): boolean => (['x', 'y', 'z'] as const).every((k) => a.min[k] - ROUND < b.max[k] && b.min[k] < a.max[k] + ROUND);
 /** the city round a district, with all that this one and its open neighbours have set there */
 async function placeOf(card: Card): Promise<{ place: Place; all: Solid[] }> {
   const areas = areasOf(card), s = M.cellSize / 2, all = solids.filter((b) => near(b, areas));
-  for (const c of CARDS) if (c === card || (isOpen(c) && areas.some((a) => areasOf(c).some((b) => meet(a, b))))) all.push(...(await solidsOf(c)).filter((b) => near(b, areas)));
+  for (const c of round(card)) all.push(...(await solidsOf(c)).filter((b) => near(b, areas)));
   const place = new Place(await Physics.create(), { solids: all, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } });
   for (const [id, tris] of land) { const { x, y, z } = cellMid(id); if (areas.some((a) => meet(a, { min: { x: x - s, y: y - s, z: z - s }, max: { x: x + s, y: y + s, z: z + s } }))) place.phys.addStatic([], tris); }
   place.phys.step(); place.phys.refreshQueries(); return { place, all };
@@ -84,12 +96,50 @@ test('every file of edges is one district\'s own', () => {
 });
 test('there are open districts', () => { expect(tried.length).toBeGreaterThan(only ? 0 : 5); });
 // (once it was taken from 256 m away, and no rock stood where he leapt. A triangle belongs to its middle's cell, and may stick out of it by 28 m)
-test.skipIf(!existsSync(path))('the land lies in the cells it is named after', () => {
+test.skipIf(!existsSync(path) || !tried.some(due))('the land lies in the cells it is named after', () => {
   const s = M.cellSize, wrong = [...land].filter(([id, { verts }]) => { const { x, y, z } = cellMid(id), mid = [x, y, z]; for (let i = 0; i < verts.length; i++) if (Math.abs(verts[i]! - mid[i % 3]!) > s) return true; return false; }); expect(wrong.map(([id]) => id)).toEqual([]);
 });
-for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST)(`${card.id}: a leap at a railing does not take him over it`, async () => {
+/** parapets, stone rails and planters by a drop, which a railing's own test leaves out: all are leapt at, as things are with every edge laid */
+function thickOf(card: Card, place: Place, all: readonly Solid[]): void {
+  const laid = Object.values(rows).flat().map(edge).filter((b) => near(b, areasOf(card))), thin = railsIn(card, all, place, nav), those = railsIn(card, [...all, ...laid], place, nav, true); place.phys.addStatic(laid); place.phys.step(); place.phys.refreshQueries();
+  const over = those.filter((r) => [false, true].some((twice) => falls(place, r, twice) > 3)); console.log(`THICK ${card.id}: railings tried ${thin.length}, left out ${those.length}, ${over.length} of them let him over`);
+  const runs = new Map<string, Rail[]>(); for (const r of over) { const k = [Math.round(r.foot * 2), ...r.out.map((q) => q.toFixed(1)), Math.round((r.x * r.out[0] + r.z * r.out[1]) * 2)].join(); runs.set(k, [...runs.get(k) ?? [], r]); }
+  for (const run of [...runs.values()].sort((a, b) => b.length - a.length)) { const [a, b] = [run[0]!, run.at(-1)!], p = (r: Rail): string => `${r.x.toFixed(1)}, ${r.foot.toFixed(1)}, ${r.z.toFixed(1)}`; console.log(`OVER ${card.id}: ${run.length} pieces from ${p(a)} to ${p(b)}, ${(a.thick * 100).toFixed(0)} cm thick, the drop towards ${a.out.map((q) => q.toFixed(1)).join(' ')}`); }
+}
+/** He runs at the edge and leaps just before it: at a walk and once, or at a run and twice. How far below that floor he comes, how far he got at all (whoever does not
+ *  move has tried nothing), and whether a net or an awning took him */
+function leapsAt(place: Place, { p, out: [ox, oz], run }: Drop, hard: boolean, nets: readonly Box[]): { fell: number; moved: number; net: boolean } {
+  const h = new Climber(place, { x: p.x - ox * run, y: p.y + .1, z: p.z - oz * run }, 0), pad = new CodePad(), look = { yaw: Math.atan2(ox, oz) + Math.PI, pitch: 0 }, from = { ...h.pos }; let low = p.y, moved = 0, leapt = 0, net = false;
+  for (let t = 0, n = 0; t < 3.2; t += M.tick, n++) {
+    pad.now += M.tick; if (n > 4) pad.world(ox, oz, look); if (hard && n === 5) pad.press('dodge');
+    const left = (p.x - h.pos.x) * ox + (p.z - h.pos.z) * oz; if (!leapt && n > 6 && (left < .15 || t > .8)) { pad.press('jump'); leapt = n; } else if (leapt && n === leapt + 4) pad.release('jump'); else if (hard && leapt && n === leapt + 18) pad.press('jump'); else if (hard && leapt && n === leapt + 22) pad.release('jump');
+    h.tick(pad, look); place.phys.step(); const { x, y, z } = h.pos; low = Math.min(low, y); moved = Math.max(moved, Math.hypot(x - from.x, z - from.z)); net ||= nets.some(({ min, max }) => x > min.x && x < max.x && z > min.z && z < max.z && y > min.y - .5 && y < max.y + .6);
+    if (net || p.y - y > 9 || (leapt && n > leapt + 70 && h.grounded)) break;
+  }
+  return { fell: p.y - low, moved, net };
+}
+/** every edge with a drop in the districts asked for: a table, and each place where he comes down more than 6 m below */
+for (const card of tried) test.skipIf(!existsSync(path) || !env.DROPS)(`${card.id}: leaps at every edge of a floor`, async () => {
+  const { place, all } = await placeOf(card), laid = Object.values(rows).flat().map(edge).filter((b) => near(b, areasOf(card))); place.phys.addStatic(laid); place.phys.step(); place.phys.refreshQueries();
+  const by = `drops ${card.id}`; for (const b of await solidsOf(card)) { if (b.edge) continue; const { min, max } = shuts(b); if (max.y > min.y) nav.close(min, max, by); }
+  const { all: edges, edges: many, skipped } = dropsIn(card, place, nav, spotsOf(card)), nets = [...softs.values()].flat(), over: (Drop & { fell: number })[] = [], stuck: Drop[] = []; nav.open(by); let some = 0, caught = 0; const t0 = Date.now();
+  for (const d of edges) { let fell = 0, moved = 0; for (const hard of [false, true]) { const r = leapsAt(place, d, hard, nets); if (r.net) caught++; else fell = Math.max(fell, r.fell); moved = Math.max(moved, r.moved); if (fell > 6) break; } if (fell > 6) over.push({ ...d, fell }); else if (moved < .5) stuck.push(d); else if (fell > 2) some++; }
+  console.log(`DROPS ${card.id} | edges ${many} | leapt at ${edges.length} | over ${over.length} | comes down 2 to 6 m ${some} | did not move ${stuck.length} | in a net ${caught} | not tried: house wall ${skipped.wall}, less than 2 m down ${skipped.shallow}, meant ${skipped.meant} | ${all.length} solids, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  const tell = (word: string, list: readonly (Drop & { fell?: number })[]): void => {
+    const left = new Set(list), runs: (Drop & { fell?: number })[][] = []; for (const first of left) { left.delete(first); const run = [first]; for (const r of run) for (const q of left) if (q.out[0] === r.out[0] && q.out[1] === r.out[1] && q.what === r.what && Math.hypot(q.p.x - r.p.x, q.p.z - r.p.z) < 3.5 && Math.abs(q.p.y - r.p.y) < 1.5) { left.delete(q); run.push(q); } runs.push(run); }
+    for (const run of runs.sort((a, b) => b.length - a.length)) { const [ox, oz] = run[0]!.out, k = ox ? 'z' : 'x', o = [...run].sort((a, b) => a.p[k] - b.p[k]), w = ({ p }: Drop): string => `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`; console.log(`${word} ${card.id} | ${run.length} | ${w(o[0]!)}${run.length > 1 ? ` to ${w(o.at(-1)!)}` : ''} | towards ${ox ? (ox > 0 ? '+x' : '-x') : oz > 0 ? '+z' : '-z'} | ${run[0]!.what}${run[0]!.fell ? ` | ${Math.max(...run.map((q) => q.fell!)).toFixed(0)} m or more` : ''}`); }
+  }; tell('WENT', over); tell('STILL', stuck);
+}, 900_000);
+/** he is put down there: is he half a metre lower after a second? */
+function sinks(place: Place, { x, y, z }: Hole['at']): boolean { const h = new Climber(place, { x, y: y + .05, z }, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; for (let t = 0; t < 1; t += M.tick) { pad.now += M.tick; h.tick(pad, look); place.phys.step(); if (h.pos.y < y - .5) return true; } return false; }
+/** the holes in what it draws as a floor, each in words */
+function floorsOf(card: Card, place: Place): string[] {
+  const points = drawn.get(card.id) ?? new Float32Array(), { level, away, holes } = floorsIn(points, place, nav, spotsOf(card), areasOf(card)), told = holes.filter((h) => sinks(place, h.at)).map(({ size, at, wide, deep }) => `${size.toFixed(1)} m2 round ${at.x.toFixed(1)}, ${at.y.toFixed(2)}, ${at.z.toFixed(1)}, ${wide.toFixed(1)} by ${deep.toFixed(1)} m`);
+  if (env.SAYS || env.FLOORS) { console.log(`FLOORS ${card.id}: ${level ? told.length || 'none' : 'NOT JUDGED, nothing it draws lies level with a floor he walks on'} (${points.length / 3} points drawn, ${level} by a floor${away ? `, ${away.toFixed(1)} m2 more where he does not get to on foot` : ''})`); for (const t of told) console.log(`HOLE ${card.id}: ${t}`); } return told;
+}
+for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.DROPS || !due(card))(`${card.id}: a leap at a railing does not take him over it, and there is a floor where one is drawn`, async () => {
   // (the railings are found before the file's edges stand: which of them need one is then its own question)
-  const { place, all } = await placeOf(card), rails = railsIn(card, all, place, nav); if (env.BAKE) rows[card.id] = rails.filter((r) => !r.held).map((r) => r.edge);
+  const { place, all } = await placeOf(card), floors = env.BAKE || env.BARE ? null : floorsOf(card, place); if (env.FLOORS) { thickOf(card, place, all); return; } const rails = railsIn(card, all, place, nav); if (env.BAKE) rows[card.id] = rails.filter((r) => !r.held).map((r) => r.edge);
   const laid = Object.values(rows).flat().map(edge).filter((b) => near(b, areasOf(card)));
   // (all of them, not only those that he leaps at)
   const bare = railsIn(card, [...all, ...laid], place, nav).filter((r) => !r.held);
@@ -98,8 +148,10 @@ for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST)(`${card.i
   if (!env.BARE) { place.phys.addStatic(laid); place.phys.step(); place.phys.refreshQueries(); }
   const n = Math.min(LEAPS, rails.length), at = env.ALL ? rails : Array.from({ length: n }, (_, i) => rails[Math.floor(i * rails.length / n)]!);
   const over = at.flatMap((r) => [false, true].filter((twice) => falls(place, r, twice) > 3).slice(0, 1).map((twice) => `${r.x.toFixed(1)}, ${r.foot.toFixed(1)}, ${r.z.toFixed(1)}, towards ${r.out.map((q) => q.toFixed(1)).join(' ')}${twice ? ', with two leaps' : ''}`));
+  // (said on every run: a count of nothing over is worth no more than what was tried)
+  const wide = env.BAKE || env.BARE ? [] : railsIn(card, [...all, ...laid], place, nav, true); if (wide.length) console.warn(`LEFT OUT ${card.id}: tried ${at.length} of ${rails.length}, left out ${wide.length} for their thickness: node tools/zone/rails.mjs --floors ${card.id}`);
   if (env.SAYS) console.log(`RAILS ${card.id}: ${rails.length} pieces, ${rails.filter((r) => r.held).length} with an edge of the district's own, ${at.length} tried, ${over.length} let him over`);
-  expect(over).toEqual([]);
+  expect(over).toEqual([]); if (floors?.length && HOLLOW.includes(card.id)) { console.warn(`OWED ${card.id}: ${floors.length} floors are drawn and hold nobody: node tools/zone/rails.mjs --floors ${card.id}`); return; } expect(floors ?? [], `floors that are drawn and hold nobody: node tools/zone/rails.mjs --floors ${card.id}`).toEqual([]); passes(card);
 }, 240_000);
 test.skipIf(!env.BAKE)('the edges are written', () => {
   mkdirSync(DIR, { recursive: true });
