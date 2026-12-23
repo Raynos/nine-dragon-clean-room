@@ -28,6 +28,8 @@ export const LEDGE = [-29.9, 0.2] as const;
 /** where the floor ends at the gorge, along the hollow */
 const EDGE = [[-35.2, 3.3], [-29.4, 4.66], [-23.5, 5.7], [-17.6, 6.4], [-11.6, 6.83], [-5.6, 7.05], [-3, 6.9], [12, 6.9], [16, 5.5], [24, 5.1], [28, 4.3], [32, 3.6], [40, 3], [44, 2.3], [48, 1.6], [56, 1.4]] as const;
 export const edge = (s: number): number => { const i = Math.max(1, EDGE.findIndex(([z]) => z >= s)), [z0, q0] = EDGE[i - 1]!, [z1, q1] = EDGE[i]!; return q0 + ((q1 - q0) * (s - z0)) / (z1 - z0); };
+/** Over to Lady Sung's street (../riverside-street): its terrace lies a metre off the shelf, as high as this. The rail opens there, and a slab lies across */
+export const OVER = { south: -25.95, north: -28.65, /** the terrace's edge at both */ far: [6.5, 5.85] } as const;
 /** the table with paper gifts, against the gold beater's side: its middle, front to the south */
 export const GIFTS = { q: -5, s: 10.8 } as const;
 /** The urn for whoever has no wall to put a stick at: bronze, full of ash, between two columns with the gorge behind it */

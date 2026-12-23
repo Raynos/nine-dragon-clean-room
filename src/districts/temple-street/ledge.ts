@@ -7,7 +7,7 @@ import { rail } from '../../look/parts/parts';
 import { LOFT } from './loft';
 import { lantern, votives } from './paper';
 import { fringe } from './round';
-import { LEDGE, edge } from './where';
+import { LEDGE, OVER, edge } from './where';
 
 const STONE: Paint = { scan: 'concrete-cast', tint: [0.72, 0.68, 0.6], grime: 0.7, wet: 0 }, BLACK: Paint = { scan: 'plain', tint: [0.035, 0.032, 0.03], wet: 0 }, BAMBOO: Paint = { scan: 'plain', tint: [0.36, 0.23, 0.09], wet: 0.1 }, PASTE: Paint = { scan: 'plain', tint: [0.46, 0.27, 0.08], wet: 0 }, WARM = [1, 0.66, 0.34] as const;
 const REDS: readonly Paint[] = [[0.5, 0.025, 0.03], [0.62, 0.05, 0.03], [0.5, 0.02, 0.09], [0.66, 0.24, 0.02]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 })), CLOTHS: readonly Paint[] = [[0.42, 0.03, 0.025], [0.5, 0.25, 0.04], [0.05, 0.2, 0.19], [0.42, 0.03, 0.025], [0.36, 0.05, 0.1]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 }));
@@ -95,8 +95,6 @@ function awnings(s: Shape): void {
     fringe(s, Array.from({ length: n + 1 }, (_, k) => at(k, 3)), 0.23, hue); for (const k of [0, 6, 12]) { const [x, y, z] = at(k, 3); s.tube([[x, 0, z], [x, y + 0.03, z]], 0.032, BAMBOO, 6, true); s.tube([[x, y, z], [-0.18, 4.05, z]], 0.02, BAMBOO, 5); }
   }
 }
-/** Over to Lady Sung's street (../riverside-street): its terrace lies a metre off the shelf, as high as this. The rail opens there, and a slab lies across */
-export const OVER = { south: -25.95, north: -28.65, /** the terrace's edge at both */ far: [6.5, 5.85] } as const;
 const post = (z: number): V3 => [edge(z) - 0.42, 0.16, z];
 /** the rail goes on from the hollow's (s 0.4) to where the wall stair's landing begins; at the slab it turns out along its two sides */
 export const RAILS: readonly (readonly V3[])[] = [[...[0.4, -2.8, -6, -9.2, -12.4, -15.6, -18.8, -22, -25.2, OVER.south].map(post), [OVER.far[0], 0.16, OVER.south]], [[OVER.far[1], 0.16, OVER.north], ...[OVER.north, LEDGE[0]].map(post)]];

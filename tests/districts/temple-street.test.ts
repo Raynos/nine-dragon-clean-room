@@ -10,7 +10,7 @@ import { card } from '../../src/districts/temple-street/card';
 import { people } from '../../src/districts/temple-street/people';
 import { LEANS, held } from '../../src/districts/temple-street/rail';
 import { shapes } from '../../src/districts/temple-street/shapes';
-import { AT, LEDGE, edge, toCity, toHollow } from '../../src/districts/temple-street/where';
+import { AT, LEDGE, OVER, edge, toCity, toHollow } from '../../src/districts/temple-street/where';
 import { zone } from '../../src/districts/temple-street/zone';
 import { CARDS } from '../../src/zone/city/district';
 import { Edge, closed, shuts } from '../../src/zone/city/edge';
@@ -18,6 +18,7 @@ import { Edge, closed, shuts } from '../../src/zone/city/edge';
 const feet = [...people.stands.map((s) => ({ id: s.id, p: s.at })), ...people.rounds.flatMap((r) => r.along.map((p, i) => ({ id: `${r.id} ${i}`, p })))].map(({ id, p }) => ({ id, ...toHollow(p) }));
 test('the rail holds whoever is in the air over it, and lets him go along it, back, and out on his hook', () => {
   for (let s = -29; s < 53; s += 2) for (const y of [0, 1.5, 4]) {
+    if (s > OVER.north && s < OVER.south) continue;
     const to = held(toCity(edge(s) - 0.3, y, s))!, at = toHollow(to); expect(at.q, `s ${s}`).toBeCloseTo(edge(s) - LEANS); expect(at.s).toBeCloseTo(s); expect(at.y).toBeCloseTo(y);
     expect(held(to)).toBeNull(); expect(held(toCity(edge(s) - 1.5, y, s))).toBeNull(); expect(held(toCity(edge(s) + 1, y, s))).toBeNull();
   }
@@ -42,6 +43,10 @@ async function feetOn(q: number, s: number) {
 test('he walks from the hollow through the court to the end of the shelf, into the arcade, and to every find on the ledge', async () => {
   const { to, here } = await feetOn(3.5, 6); for (const [q, s] of [[3.2, -1], [2.6, -9], [2, -14], [2.2, -28.2], [2.4, -17], [-3.4, -17], [-3.4, -14.3], [-2.4, -12.4]] as const) expect(to(q, s), `to ${q}, ${s}: he is at ${JSON.stringify(here())}`).toBe(true);
 }, 30000);
+test('the street\'s own hold at the rail lets him over the slab, and nowhere beside it', () => {
+  for (let s = OVER.north + .3; s < OVER.south - .3; s += .1) for (let q = 3.5; q < 6.6; q += .1) expect(held(toCity(q, 0.1, s)), `${q}, ${s}`).toBeNull();
+  for (const s of [LEDGE[0] + .2, OVER.south + .3, -18, 0]) expect(held(toCity(edge(s) - 0.5, 0.1, s)), `${s}`).not.toBeNull();
+});
 test('over the slab he comes to Lady Sung\'s terrace and back, and beside it the rail holds him', async () => {
   const { to, here } = await feetOn(3, -27.3); expect(to(6.4, -27.3), JSON.stringify(here())).toBe(true); expect(to(2.4, -27.3)).toBe(true);
   for (const s of [-29.3, -18]) { const it = await feetOn(edge(s) - 1, s); it.to(edge(s) + 2, s, 2); expect(it.here().q, `${s}`).toBeLessThan(edge(s) - 0.2); }
