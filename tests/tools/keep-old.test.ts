@@ -24,7 +24,7 @@ it('keeps the files of earlier builds beside the new ones, until they are too ol
   expect(await keepOld(two, home, { now: H })).toMatchObject({ kept: 1, lost: 0 }); live = two;
   expect(readFileSync(join(two, 'next/assets/wreck-AAAAAAAA.js'), 'utf8')).toBe('first');
   const three = build('three', { 'wreck-CCCCCCCC.js': 'third' });
-  await keepOld(three, home, { now: 6.5 * H });
+  await keepOld(three, home, { now: 24.5 * H });
   expect([has(three, 'wreck-AAAAAAAA.js'), has(three, 'wreck-BBBBBBBB.js'), has(three, 'same-SSSSSSSS.js')]).toEqual([false, true, true]);
 });
 
@@ -35,4 +35,9 @@ it('stays below its limit, the youngest first, and goes on without a file that i
   expect([has(slim, 'big-AAAAAAAA.js'), has(slim, 'big-BBBBBBBB.js')]).toEqual([false, true]);
   rmSync(join(mid, 'next/assets/big-BBBBBBBB.js'));
   expect(await keepOld(build('gap', { 'big-DDDDDDDD.js': 'z' }), home, { now: 2 })).toMatchObject({ kept: 1, lost: 1 });
+});
+
+it('takes them out of the stored site too, as many as there are', async () => {
+  const many = Object.fromEntries(Array.from({ length: 3200 }, (_, i) => [`part-${String(i).padStart(8, '0')}.js`, `${i}`])), last = build('last', many); live = ''; await keepOld(last, home, { now: 0 });
+  const next = build('next', { 'part-NNNNNNNN.js': 'new' }); expect(await keepOld(next, last, { now: H })).toMatchObject({ kept: 3200, lost: 0, hours: 1 }); expect(readFileSync(join(next, 'next/assets/part-00003199.js'), 'utf8')).toBe('3199');
 });

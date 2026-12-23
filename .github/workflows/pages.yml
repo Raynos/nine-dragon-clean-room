@@ -34,10 +34,18 @@ jobs:
     # This machine and this Node built the public Dead Drop. Others round its baked heads differently,
     # and tools/site.mjs then refuses to publish.
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      actions: read
     outputs:
       pages: ${{ steps.changed.outputs.pages }}
     steps:
       - uses: actions/checkout@v4
+      # The site as it is public now, for the files of earlier builds: it comes while the new one is built.
+      - run: node tools/keep-old.mjs --fetch "$RUNNER_TEMP/last"
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -54,12 +62,14 @@ jobs:
       - run: node tools/site.mjs dist-site
       - run: node tools/films.mjs dist-site/next/films
       # Whoever plays while a new version goes out still needs the files of his own.
-      - run: node tools/keep-old.mjs dist-site https://raynos.github.io/nine-dragon-clean-room/
+      - run: node tools/keep-old.mjs dist-site "$RUNNER_TEMP/last" https://raynos.github.io/nine-dragon-clean-room/
         continue-on-error: true
-      # GitHub Pages takes a site of 1 GB. The biggest folders are named, and from 800 MB on it warns.
+      # Which version is public: an open page that misses a file asks for it.
+      - run: echo "{\"commit\":\"$GITHUB_SHA\"}" > dist-site/next/version.json
+      # GitHub Pages takes a site of 1 GB. The biggest folders are named, and from 900 MB on it warns.
       - run: |
           du -sm dist-site dist-site/* dist-site/next/* | sort -rn | head -12
-          size=$(du -sm dist-site | cut -f1); [ "$size" -lt 800 ] || echo "::warning title=The site is $size MB::GitHub Pages takes 1000. Look at tools/keep-old.mjs first, then at the newest art"
+          size=$(du -sm dist-site | cut -f1); [ "$size" -lt 900 ] || echo "::warning title=The site is $size MB::GitHub Pages takes 1000. Look at tools/keep-old.mjs first, then at the newest art"
       # What holds back publishing: the types, the site's own tests, and the two jobs after this one.
       # The full tests run beside this in tests.yml, and do not hold it back.
       - run: npx tsc --noEmit
