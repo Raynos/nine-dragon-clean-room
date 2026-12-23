@@ -17,7 +17,7 @@ export const out: Beat = ({ game, fresh, tries }) => {
     get prompt() { return outside() && hero.pos.z < ledge.end + 9 ? { press: 'jump' as const, text: 'Off the end of it' } : found.prompt; },
     tick(dt) {
       if (fight.fighter.down) return 'lost'; t += dt; found.tick(); if (men.length < BLADES.after && t > 1.2 + men.length * BLADES.every) { const f = fight.spawn('cleaver_boy', BLADES.level, V(PALACE.kitchen.x0 + 3.1, 0.02, PALACE.back + 1), { own: OWN[men.length % 2 ? 'dashsword' : 'knives'], facing: PI, committed: true }); f.wake(); men.push(f); }
-      if (!birds && Math.abs(hero.pos.z - duct) < 2) { birds = true; game.sound('rustle', V(ledge.x0 + 1, 1.6, duct)); } return hero.pos.z < ledge.end - 0.2 && hero.pos.y < -1.2 ? 'done' : 'on';
+      if (!birds && Math.abs(hero.pos.z - duct) < 2) { birds = true; game.sound('rustle', V(ledge.x0 + 1, 1.6, duct)); } const over = hero.pos.z < ledge.end - 0.2 && hero.pos.y < -1.2; if (over) game.mark('card', 'left'); /* (only if he has not taken it) */ return over ? 'done' : 'on';
     },
     stop() { cook.looks = null; for (const f of men) if (!f.gone) fight.remove(f); },
   };

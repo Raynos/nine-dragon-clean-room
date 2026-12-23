@@ -29,7 +29,7 @@ export const litter = once((game: Game) => { const it = { stool: stool(), phone:
 /** the white card down there, if he wants it: in the fight only when nobody is near him, and on his way out */
 export function lies(game: Game): { readonly prompt: Playing['prompt']; tick(): void } {
   const it = litter(game).card, may = (): boolean => it.visible && flat(game.hero.pos, DINING.card) < DINING.takes && !game.fight.foes.some((f) => f.alive && !f.gone && flat(f.pos, game.hero.pos) < 5);
-  return { get prompt() { return may() ? { press: 'interact' as const, text: 'Take the card' } : null; }, tick() { if (may() && game.hand.consume('interact')) { it.visible = false; game.sound('pickup', DINING.card); } } };
+  return { get prompt() { return may() ? { press: 'interact' as const, text: 'Take the card' } : null; }, tick() { if (may() && game.hand.consume('interact')) { it.visible = false; game.mark('card', 'taken'); game.sound('pickup', DINING.card); } } };
 }
 
 /** what goes on behind the bars, by its own clock: nobody there can be helped, and none of it hurts him */

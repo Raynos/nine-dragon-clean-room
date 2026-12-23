@@ -9,5 +9,6 @@
     { "id": "chopsticks", "text": "Put the chopsticks down when you're ready. Mrs Fong has sold you", "goal": { "do": "press", "at": "fong-round-table", "ask": { "button": "interact", "times": 4, "how": "knock" } }, "from": "6. Finish your fish" },
     { "id": "out", "text": "Get out alive", "goal": { "do": "count", "line": "out", "to": 1 }, "from": "8. Out" }
   ],
-  "marks": [ { "id": "eight", "options": [ "seen", "unseen" ], "by": "has he looked at the eight men at the next table for a full second" } ]
+  "marks": [ { "id": "eight", "options": [ "seen", "unseen" ], "by": "has he looked at the eight men at the next table for a full second" },
+    { "id": "card", "options": [ "taken", "left" ], "by": "does he take the white card at Fong's table: with it he comes into the ballroom of m17 by the front door" } ]
 }
