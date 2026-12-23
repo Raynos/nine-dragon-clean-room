@@ -140,7 +140,7 @@ export class Roof implements Extra {
       this.crack = crack(); this.things.add(cart, this.trunk, this.crack); scene.add(this.things);
       this.ho = Cast.of(game).take('ho', this, { x: 1.7, z: 1.9, facing: -2.2 }); this.ho.looks = () => this.him;
     }
-    const h = game.hero.pos, y = game.hero.facing; if (this.trunk) { if (this.carried) this.trunk.position.set(h.x + Math.sin(y) * 0.55, h.y + 0.82, h.z + Math.cos(y) * 0.55); else if (this.helped > 0) this.trunk.position.set(1.5, 0, 0.4); else this.trunk.position.set(this.load.x, 0, this.load.z); }
+    const h = game.hero.pos, y = game.hero.facing; if (this.trunk) { /* across his arms, whichever way he goes */ this.trunk.rotation.y = this.carried ? y : 0; if (this.carried) this.trunk.position.set(h.x + Math.sin(y) * 0.47, h.y + 0.82, h.z + Math.cos(y) * 0.47); else if (this.helped > 0) this.trunk.position.set(1.5, 0, 0.4); else this.trunk.position.set(this.load.x, 0, this.load.z); }
     this.crack!.visible = this.cracked; if (this.inDoor && this.mode === 'works') this.ho!.goes(0.35, 1.45, Math.PI); else this.ho!.goes(1.7, 1.9, -2.2); this.ho!.tick(dt); this.ho!.draw(dt);
     if (this.leavers) this.goes(this.leavers, dt); one.draw(dt, between);
   }
