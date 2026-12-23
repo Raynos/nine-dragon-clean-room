@@ -390,7 +390,7 @@ export class Mover {
     // toward the stick, or drifting where the camera looks
     if (wl > 0.1) this.face(wx, wz, M.glideTurn); else this.face(-Math.sin(look.yaw), -Math.cos(look.yaw), M.glideTurn);
     const air = this.place.rising(this.pos), rests = air?.keeps !== undefined && wl <= 0.1;
-    // (the stick at rest: a column that holds him does so up to its top, and carries him more and more gently, or he shoots out of it and flies where the camera looks)
+    // (the stick at rest: a column that holds him does so up to its top. It carries him more and more gently there: at full lift he bobs out over its rim and slides up to 2.5 m aside)
     const lift = !air ? 0 : rests ? air.lift * clamp((air.y1 - 1 - this.pos.y) / air.keeps!, 0.001, 1) : air.lift;
     if (air?.keeps !== undefined && (rests || this.pos.y < air.y1 - air.keeps)) {
       // (held: the thumb sways it, and the steam brings it back; nor does it tire anybody)
