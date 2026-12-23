@@ -9,7 +9,7 @@ const RAD = Math.PI / 180;
 /** where the rail of the street is open, and the flap below: from and to along the street */
 export const OPEN = { from: 1.4, to: 2.7 } as const, FLAP = { from: 8.7, to: 10.3, high: 2.4 } as const;
 /** the steps: from where, how many, how deep and high each; their two sides; the lower landing: how far it goes along the street and out to her deck */
-const DOWN = 6, STEPS = 30, FROM = 2.75, RUN = 7.7 / STEPS, RISE = DOWN / STEPS, IN = 2.95, OUTER = 4.2, END = FROM + (STEPS - 1) * RUN, LOW = { from: 8.4, to: 11.7, far: 7 } as const, TOP = 1.3;
+const DOWN = 6, STEPS = 30, FROM = 2.75, RUN = 7.7 / STEPS, RISE = DOWN / STEPS, IN = 2.95, OUTER = 4.2, END = FROM + (STEPS - 1) * RUN, LOW = { from: 8.4, to: 11.7, far: 7 } as const, /** where the tarpaulin hangs */ CLOTH = 6.5, TOP = 1.3;
 const PLATE: Paint = { ...IRON, tint: [0.5, 0.48, 0.47] }, EDGE: Paint = { scan: 'plain', tint: [0.75, 0.5, 0.06], grime: 0.5 };
 /** a box of the street's own metres; `turn`: degrees more, for one that looks along the street */
 export const solid = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, more: Partial<Solid> = {}): Solid => { const [x, y, z] = spot((x0 + x1) / 2, (z0 + z1) / 2, (y0 + y1) / 2), half = (OUT * RAD) / 2; return { tone: 'wall', x, y, z, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, rot: { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) }, ...more }; };
@@ -33,7 +33,7 @@ export function solidsOfWay(): Solid[] {
   for (let i = 0; i < STEPS - 1; i++) { const { x, y } = step(i); floor(x, x + RUN, y, IN, OUTER); along(x, x + RUN, y, IN, -1); along(x, x + RUN, y, OUTER, 1); }
   floor(END, LOW.to, -DOWN, IN, OUTER + 0.05); floor(LOW.from, LOW.to, -DOWN, OUTER + 0.05, LOW.far); along(END, LOW.to, -DOWN, IN, -1); over(LOW.to, -DOWN, IN, LOW.far - 0.08, 1); over(LOW.from, -DOWN, OUTER + 0.05, LOW.far - 0.08, -1); along(LOW.from, END, -DOWN, OUTER + 0.05, -1);
   // (beside the flap hangs the tarpaulin: nobody goes through that from here either)
-  along(LOW.from, FLAP.from, -DOWN, LOW.far - 0.12, 1); along(FLAP.to, LOW.to, -DOWN, LOW.far - 0.12, 1);
+  along(LOW.from, FLAP.from, -DOWN, CLOTH - 0.05, 1); along(FLAP.to, LOW.to, -DOWN, CLOTH - 0.05, 1);
   return out;
 }
 /** a flat bar on its edge between two points of any height */
@@ -57,5 +57,5 @@ export function wayDown(s: Shape): void {
   for (const [x, z] of [[END, IN + 0.03], [LOW.to - 0.03, IN + 0.03], [LOW.to - 0.03, 4.9], [LOW.to - 0.03, LOW.far - 0.2], [LOW.from + 0.03, OUTER + 0.08], [LOW.from + 0.03, LOW.far - 0.2], [END, OUTER + 0.08]] as const) foot(x, -DOWN, z);
   for (const x of [6, LOW.to - 0.1]) { const y = x < END ? -((x - FROM) / RUN) * RISE - 0.1 : -DOWN; beam(s, [x, -0.62, HALF], [x, -0.62, OUTER + 0.2], 0.24, 0.14, RED); for (const z of [IN - 0.03, OUTER + 0.03]) rod(s, x, z, y, -0.62, 0.018, DARK); }
   // what one finds the way by when it is dark: a tin at the head of the steps, one at the flap
-  tin(s, [TOP + 0.2, 0.016, OUTER - 0.25], 12); tin(s, [LOW.to - 0.3, -DOWN + 0.004, LOW.far - 0.35], 16);
+  tin(s, [TOP + 0.2, 0.016, OUTER - 0.25], 12); tin(s, [LOW.to - 0.35, -DOWN + 0.004, CLOTH - 0.45], 26);
 }
