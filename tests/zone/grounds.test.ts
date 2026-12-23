@@ -22,6 +22,8 @@ import { ring } from '../combat/ring';
 
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 const man = (x: number, z: number) => ({ kind: 'cleaver_boy' as const, own: OWN.baton, at: { x, y: 0, z } });
+/** the level he comes to that street with */
+const haulLevel = 3;
 /** a camp of two in front of him, a rare behind him, and two contracts */
 const at = (p: { x: number; y: number; z: number }): Ground => ({
   id: 'g', name: 'Somewhere', levels: [3, 4],
@@ -29,9 +31,9 @@ const at = (p: { x: number; y: number; z: number }): Ground => ({
   rares: [{ id: 'g-rare', name: 'Rare', from: 0, to: 24, days: 10, at: ['a'], level: 4, foe: { kind: 'cleaver_boy', variant: 'night_porter' }, spots: { a: { ...p, z: p.z + 9.5 } } }],
   jobs: [{ id: 'g.two', name: 'Two', text: 'Beat two', of: 2, counts: (f) => f.den === 'g.camp', at: p }, { id: 'g.rest', name: 'More', text: 'Beat nine', of: 9, counts: () => true, at: p }],
 });
-async function open(s = shelf()) {
+async function open(s = shelf(), like: Partial<Ground> = {}) {
   const visit = new Visit(new City(s), s), haul = new Haul(visit, visit.quests.book.get('m3')!), mmo = new Mmo(), notes: Note[] = [], r = await ring({ level: 3 }), writes = board(haul, mmo); mmo.on((n) => notes.push(n));
-  const g = new Grounds(at({ ...r.hero.pos }), r.fight, visit, haul, mmo); haul.joins(r.fight);
+  const g = new Grounds({ ...at({ ...r.hero.pos }), ...like }, r.fight, visit, haul, mmo); haul.joins(r.fight);
   const run = (secs: number) => r.run(secs, () => { r.fighter.hp = r.fighter.maxHp; haul.tick(1 / 60); visit.city.tick(1 / 60); g.tick(1 / 60); writes(); return false; }), camp = (): readonly Foe[] => r.fight.dens.of('g.camp');
   const falls = (f: Foe): void => { f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 } as never); };
   return { s, visit, haul, mmo, notes, r, g, run, camp, falls };
@@ -51,6 +53,11 @@ describe('the street once its mission is over', () => {
     const one = await open(); one.run(0.5); one.falls(one.camp()[0]); for (const f of [...one.r.fight.foes]) if (f.rare) one.falls(f); one.run(0.2); one.visit.keep();
     expect(one.visit.won.rares).toEqual(['g-rare']); const two = await open(one.s); two.run(0.5);
     expect(two.camp().length).toBe(1); expect(two.mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 1, of: 2 }, { text: 'Level 3, 2 of them' }] }); expect(two.r.fight.foes.some((f) => f.rare)).toBe(false); expect(two.mmo.marks.map((m) => m.kind)).toEqual(['camp']);
+  });
+  it('brings a contract far above him without its large sign, with the level in red, and the sign once he is near enough', async () => {
+    const { mmo, notes, run, haul, visit } = await open(shelf(), { fixed: true, camps: at({ x: 0, y: 0, z: 0 }).camps.map((c) => ({ ...c, level: haulLevel + 4 })) }), news = (): string[] => notes.flatMap((n) => (n.type === 'task' && n.what === 'new' ? [n.name] : [])); run(0.5);
+    expect(haul.level).toBe(haulLevel); expect(news()).toEqual([]); expect(mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ of: 2 }, { text: `Level ${haulLevel + 4}, 2 of them`, above: true }] });
+    visit.earner.person.level++; run(0.5); expect(haul.level).toBe(haulLevel + 1); expect(news()).toEqual(['Two']); expect(mmo.tasks[0]!.lines[1]!.above).toBeUndefined(); run(1); expect(news(), 'once').toEqual(['Two']);
   });
   it('leaves a gang away that has no floor to stand on, and says so once', async () => {
     const { r, run, camp, mmo, visit } = await open(), warn = console.warn, said: string[] = []; console.warn = (x: string) => { said.push(x); };

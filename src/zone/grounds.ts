@@ -81,6 +81,8 @@ const PLAIN = 0.22;
 const AGAIN = 600;
 const clock = (s: number): string => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
 
+/** a contract whose enemies are more levels above him than this comes without its large sign, and says its level in red. The sign comes once he is near enough */
+const ABOVE = 3;
 /** every so many contracts he gets a thing as well */
 const PRIZE = 3;
 /** Measured with the ordinary test player: in a camp that isn't a hard one, no strong man comes for somebody below level 4, and at 4 he has one plain man with him */
@@ -186,12 +188,17 @@ export class Grounds {
   choices(): { job: Job; says: string }[] {
     const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j) && (!j.in || !on[j.in]) && (j.when?.(this.haul.level) ?? true)).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && to?.c.roof)); return all.sort((a, b) => (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3).map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
   }
-  take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle || this.rests(job)) return; on[this.key(job)] = { id, have: 0 }; this.t = 0; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
+  /** the level of a contract that is still too much for him, or 0. (Without a camp it is as hard as the way there: a place that keeps its levels has them all round) */
+  private above(j: Job): number { const to = this.camp(j), { ground, haul } = this, level = to ? this.level(to.c.level, to.c.hard) : ground.fixed ? ground.levels[0] : 0; return level > haul.level + ABOVE ? level : 0; }
+  /** the large sign over a new one, or none yet */
+  private signs(j: Job): void { if (this.above(j)) this.unsaid = j.id; else { this.unsaid = null; this.mmo.note({ type: 'task', name: j.name, what: 'new' }); } }
+  private unsaid: string | null = null;
+  take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle || this.rests(job)) return; on[this.key(job)] = { id, have: 0 }; this.t = 0; this.signs(job); this.soon(); }
   /** where a camp is now: a patrol is where it walks */
   private where(c: Camp): Vec { const one = c.walks && this.fight.dens.of(c.id).find((f) => f.alive); return one ? { ...one.pos } : c.mark; }
   private about({ c, back }: { c: Camp; back: number }): string { if (back === Infinity) { const who = this.holder(c.id, c.mark); return who ? `First beat: ${who}` : 'They wait until you move on'; } const n = this.save.bands[c.id] ?? 0, half = this.fresh && !c.hard ? this.half(c) : null, now = half?.men.length ?? 0;
     if (back > 0) return half && !half.after && n % 2 ? `${now} more ${now > 1 ? 'come' : 'comes'} in ${clock(back)}` : `They come back in ${clock(back)}`; if (half?.after) return `Level ${this.level(c.level, c.hard)}, ${now} now and ${half.after} after ${now > 1 ? 'them' : 'him'}`; const men = this.dens.find((d) => d.id === c.id)!.foes; return `Level ${this.level(c.level, c.hard)}, ${men.length} of them${men.some(eliteOf) ? ', one of them hard' : ''}`; }
-  private takes(): void { const { save: { on }, job } = this; if (!job || this.on(job) || this.hurt || this.idle) return; on[this.key(job)] = { id: job.id, have: 0 }; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
+  private takes(): void { const { save: { on }, job } = this; /* (also one he brought along from another visit) */ if (job && this.on(job)) { if (this.above(job)) this.unsaid = job.id; else if (this.unsaid === job.id) this.signs(job); } if (!job || this.on(job) || this.hurt || this.idle) return; on[this.key(job)] = { id: job.id, have: 0 }; this.signs(job); this.soon(); }
   private fell(f: Foe): void {
     const { visit, job } = this;
     for (const [id, { den }] of this.out) if (f.den === den) { visit.city.takeRare(id); if (!visit.won.rares.includes(id)) visit.won.rares.push(id); this.out.delete(id); this.soon(); }
@@ -231,9 +238,9 @@ export class Grounds {
     if (this.idle) return [{ id: 'board', kind: 'contract', name: 'Look for work', lines: [{ text: this.hurt ? 'You are hurt. Rest or eat first.' : 'Contracts hang at the playbills' }], at: this.ground.board }];
     if (!job) return []; const on = this.on(job), base = { id: job.id, kind: 'contract' as const, name: job.name };
     if (!on) return this.hurt && !this.fight.fighting ? [{ ...base, lines: [{ text: 'You are hurt. Rest or eat first.' }] }] : [];
-    if (job.work) return this.doing?.id === job.id ? [{ ...base, lines: this.doing.lines, ...(this.doing.at ? { at: this.doing.at } : {}) }] : [];
+    const above = this.above(job); if (job.work) return this.doing?.id === job.id ? [{ ...base, lines: [...this.doing.lines, ...(above ? [{ text: `Level ${above}`, above: true }] : [])], ...(this.doing.at ? { at: this.doing.at } : {}) }] : [];
     const to = this.camp(job), line = { text: job.text, have: on.have, of: job.of }; if (!to) return [{ ...base, lines: [line, ...(job.way ? [{ text: job.way }] : [])], at: job.at }];
-    return [{ ...base, lines: [line, { text: this.about(to) }], ...(to.back > 0 ? {} : { at: this.where(to.c) }) }];
+    return [{ ...base, lines: [line, { text: this.about(to), ...(above ? { above: true } : {}) }], ...(to.back > 0 ? {} : { at: this.where(to.c) }) }];
   }
   tick(dt: number): void {
     const { ground, fight, visit, mmo } = this, { fighter } = fight; this.calm = fight.fighting ? 0 : this.calm + dt; if (this.haul.level <= REST.level && fighter.alive && this.calm > 0 && this.calm < RULES.restAfter) fighter.hp = Math.min(fighter.maxHp, fighter.hp + fighter.maxHp * REST.rate * dt); if (!this.told) { this.told = true; mmo.zone = ground.name; /* (the place may have been named already, by whoever keeps the map: in the city that is the district he stands in, and the city's own name would come over it) */ if (!mmo.area) mmo.note({ type: 'zone', name: ground.name, ...(ground.camps.length ? { levels: [this.level(Math.min(...ground.camps.map((c) => c.level))), this.level(ground.levels[1], true)] as const } : {}) }); }
