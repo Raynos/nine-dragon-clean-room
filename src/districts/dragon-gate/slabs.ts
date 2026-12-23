@@ -6,7 +6,9 @@ import { DECK, isHole } from './plan';
 /** the scan `paving-slabs` repeats every 3 m, in three rows. For each: where it begins and ends in the picture, and where its slabs do (m; the last one runs on into the next repeat) */
 const REPEAT = 3, ROWS = [{ from: .03, to: 1.035, joints: [.207, 1.328, 2.11, 3.207] }, { from: 1.035, to: 2.031, joints: [.258, 1.195, 2.18, 3.258] }, { from: 2.031, to: 3.03, joints: [.02, 1.016, 1.887, 3.02] }] as const;
 /** where people have walked for fifty years */
-const WAYS = [[[13, 83.4], [1.6, 89], [-5, 94.4], [-11.4, 99.6], [-11.5, 127]], [[-9.2, 82.8], [-7.6, 88], [-5.59, 92.95]]] as const, HALF = 1.5, BRASS = .05;
+const WAYS = [[[13, 83.4], [1.6, 89], [-5, 94.4], [-11.4, 99.6], [-11.5, 127]], [[-9.2, 82.8], [-7.6, 88], [-5.59, 92.95]]] as const, HALF = 1.5, BRASS = .035;
+/** Worn slabs where the last rain still stands, each before something that shines in it: the tea house, the pharmacy's neon, the clock and the tree, the lanterns by the opening. Nobody fights on the square */
+export const LEFTOVER = [[-4.7, 89.2, 1.5], [-1.9, 85.7, 1.3], [1.9, 91, 1.5], [6.4, 96.8, 1.4], [-9.2, 90, 1.3]] as const;
 /** The lamps whose light lies in the damp paving as long coloured lines: those before the deck's north half, the coloured ones first, no two within 2.5 m */
 export function shines(lamps: readonly Lamp[], most = 16): (Lamp & { wide: number })[] {
   const colour = (l: Lamp): number => { const [r, g, b] = l.colour; return (Math.max(r, g, b) - Math.min(r, g, b)) / Math.max(r, g, b); }, out: Lamp[] = [];

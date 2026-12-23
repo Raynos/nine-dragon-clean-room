@@ -5,8 +5,8 @@ import { each, type Job } from '../../zone/grounds';
 import { card } from './card';
 import { FLOOR } from './plan';
 
-/** the stand with the playbills: left before him where every new player begins, beside the way the porter goes. `turn` in degrees, `half` m */
-export const STAND = { x: -5.4, z: 90.6, turn: 145, half: .48 } as const;
+/** the stand with the playbills: before him at the right, 5.5 m from where every new player begins, so that no word stands across his first picture. `turn` in degrees, `half` m */
+export const STAND = { x: -7.5, z: 93.5, turn: 145, half: .48 } as const;
 /** where he reads them */
 export const board = { x: STAND.x + .7, y: FLOOR + .05, z: STAND.z - 1 };
 const down = () => ({ in: 'stair-street', way: 'In the stair street, past the Night Market', at: card.spots.stair!.at, counts: () => false });

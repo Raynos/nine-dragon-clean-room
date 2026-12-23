@@ -13,9 +13,9 @@ import { DECK, FLOOR, HOUSES, KIOSKS, NECK, PLAIN_SIDES, PLAN, RING, STAIR, WELL
 import { slabs, wayPieces } from './slabs';
 
 /** cool slate; and what single slabs are (slabs.ts) */
-const BRASS: Paint = { scan: 'plain', tint: [.95, .6, .2], metal: .6, wet: .2, grime: .2 };
+const BRASS: Paint = { scan: 'plain', tint: [.17, .12, .075], metal: .3, wet: .3, grime: .3 };
 /** the paving of the deck is this many times lighter while the lamps burn (look.ts), or it is black under them */ export const STONE = 3;
-const NECKS: Paint = { scan: 'paving-slabs', tint: [1, 1.1, 1.42], wet: .3, grime: .28 }, SLABS: Paint = { ...NECKS, tint: [.83, .99, 1.61] }, WAY: Paint = { ...SLABS, tint: [1.67, 1.46, 1.36], wet: .18, grime: .12 }, CLAY: Paint = { ...SLABS, tint: [1.58, .99, .97], grime: .3 }, KERB: Paint = { scan: 'paving-granite', tint: [.52, .5, .47], wet: .3, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
+const NECKS: Paint = { scan: 'paving-slabs', tint: [1, 1.1, 1.42], wet: .3, grime: .28 }, SLABS: Paint = { ...NECKS, tint: [.83, .99, 1.61] }, WAY: Paint = { ...SLABS, tint: [1.22, 1.19, 1.42], wet: .2, grime: .12 }, CLAY: Paint = { ...SLABS, tint: [1.58, .99, .97], grime: .3 }, KERB: Paint = { scan: 'paving-granite', tint: [.52, .5, .47], wet: .3, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
 const RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .5 }, WARM = [1, .62, .3] as const;
 
 /** the deck in fields of about 4 m, round its two holes, with a band of granite along each edge */

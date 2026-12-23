@@ -22,7 +22,7 @@ const GREEN = [['tea', 'e', 6.1, 7.2, 1.5, 1.6], ['tea', 'e', 2.9, 4.2, 1.6, 1.2
 /** and for windows with a curtain drawn and a lamp behind it: which cloth */
 const CURTAINS = [['tea', 'e', 1.75, 4.9, [.95, .1, .24]], ['w3', 'e', 7.4, 8.2, [.8, .05, .035]], ['w4', 'e', 5.8, 7.7, [.95, .13, .2]]] as const;
 /** bulbs on the house fronts, over the washing, so that cloth and leaves are seen by evening: house, side, along, up, how strong */
-const BULBS = [['tea', 'e', 4.2, 6.7, 14], ['tea', 'e', .9, 5.9, 8], ['tea', 'n', 1.6, 5.9, 8], ['w3', 'e', 5.4, 11, 34], ['w3', 'e', 4, 6.8, 26], ['w4', 'e', 4.6, 11.8, 34], ['w5', 'e', 1.7, 9.5, 30], ['w1', 'e', 5.9, 6.4, 17]] as const;
+const BULBS = [['tea', 'e', 4.2, 6.7, 9], ['tea', 'e', .9, 5.9, 5], ['tea', 'n', 1.6, 5.9, 5], ['w3', 'e', 5.4, 11, 34], ['w3', 'e', 4, 6.8, 26], ['w4', 'e', 4.6, 11.8, 34], ['w5', 'e', 1.7, 9.5, 30], ['w1', 'e', 5.9, 6.4, 17]] as const;
 
 /** its leaves are dark green, or a bulb a metre off turns them to lime */ const LEAF: V3 = [.4, .5, .36];
 const CLAY_BOX: Paint = { scan: 'plain', tint: [.42, .17, .1], wet: .3, grime: .5 }, FRAME: Paint = { scan: 'wood-dark', tint: [1.1, .7, .5], wet: .4, grime: .4 }, BULB: Paint = { scan: 'plain', tint: [1, .74, .42], glow: 1 };
