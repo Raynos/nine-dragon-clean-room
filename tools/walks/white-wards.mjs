@@ -12,18 +12,23 @@ const gang = async (w) => {
 };
 
 export default [
+  // (the gangs are back after 75 to 90 s, and with one of them near nothing can be opened: so each find comes right behind the fight before it)
   ['arrive', 150, (w) => w.arrives(`${ID}/travel`)],
   ['tea', 40, (w) => w.counter(at(2, -0.6, 0.45), face(2, 180), 'tea counter')],
   ['gang', 170, gang],
+  ['yard', 30, (w) => w.find(at(12, 1.35, -4), face(12, 180), 'bag in the yard')],
+  ['door', 30, (w) => w.find(at(13, 1.3, -1.7), face(13, 140), 'box before the white door')],
   ['again', 90, (w) => w.again('in the street')],
   ['other', 170, gang],
-  // (they are back after 90 s: porch and bridge come right behind them)
+  ['pumps', 30, (w) => w.find(at(-9, 0, -4.5), face(-9, 180), 'parcels behind the pumps')],
+  ['west', 30, (w) => w.find(at(-12, 1.6, -5.2), face(-12, 150), 'bundle at the west bridge')],
   ['watch', 120, async (w) => {
     const den = `${ID}.bridge`, where = () => w.p.evaluate((id) => window.one.game.fight.dens.of(id).map((m) => ({ kind: m.own?.id ?? m.kind, x: m.pos.x, y: m.pos.y, z: m.pos.z, alive: m.alive })), den);
     await w.put(at(4, -1.4, 3.2), face(4, 90), 1500); const way = []; for (let i = 0; i < 12; i++) { const all = await where(); if (all[0]) way.push(all.map((m) => `${m.x.toFixed(1)} ${m.y.toFixed(1)} ${m.z.toFixed(1)}`).join(' and ')); await w.wait(2000); }
     const zs = way.map((q) => +q.split(' ')[2]); w.say('   their round:', way.join(' | ')); w.check('the two walk their round', way.length > 8 && Math.max(...zs) - Math.min(...zs) > 7, `${way.length} looks, z ${Math.min(...zs)} to ${Math.max(...zs)}`);
     await w.gang(den, at(6, -1.6, 3.4), face(6, 180), { men: 2, pays: false });
   }],
+  ['satchel', 30, (w) => w.find([-5.4, 338, -111.6], w.WEST, 'satchel in the porch')],
   ['porch', 60, async (w) => {
     for (const [what, f] of [['west', w.WEST], ['east', w.EAST], ['south', w.SOUTH]]) {
       await w.put([-3.9, 338, -110.6], f, 900); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(140); await w.key('Space', 60); await w.wait(350); await w.key('Space', 60);
@@ -31,15 +36,12 @@ export default [
       await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(700); w.check(`two leaps in the porch to the ${what} end on its floor`, low > 337, `lowest ${low.toFixed(1)}: ${way.join(' | ')}`);
     }
   }],
-  ['satchel', 30, (w) => w.find([-5.4, 338, -111.6], w.WEST, 'satchel in the porch')],
   ['bridge', 110, async (w) => {
     const go = async (what, way) => { for (const z of way) { await w.e.walk(-3.9, z, 0.8, 9, { flat: true }); const v = await w.is(); if (Math.hypot(v.x + 3.9, v.z - z) > 1.5 || Math.abs(v.y - 337.8) > 1) return w.check(what, false, `before z ${z}: ${w.text(v)}`); } return w.check(what, true, w.text(await w.is())); };
     await w.put(at(6, 0, 2.2), face(6, 180), 900); if (await go('on foot through the arch and over the covered way', [-118, -113, -109.5, -106, -100, -94, -86, -78])) { w.say('   it says:', await w.words(300)); await go('and home again', [-86, -94, -100, -106, -109.5, -113, -118]); }
   }],
-  ['yard', 30, (w) => w.find(at(12, 1.35, -4), face(12, 180), 'bag in the yard')],
-  ['pumps', 30, (w) => w.find(at(-9, 0, -4.5), face(-9, 180), 'parcels behind the pumps')],
-  ['west', 30, (w) => w.find(at(-12, 1.6, -5.2), face(-12, 150), 'bundle at the west bridge')],
-  ['door', 30, (w) => w.find(at(13, 1.3, -1.7), face(13, 140), 'box before the white door')],
+  // (the parts of a district begin anew when he comes back into it: how long until there is something to press again)
+  ['home', 45, async (w) => { const was = await w.is(); await w.put(at(2, -0.6, 0.45), face(2, 180), 200); const v = await w.until((q) => q.use, 30); w.check('back from the next district, the tea counter serves him', !!v.use, w.text(v)); const t = await w.is(); w.say('   hp', was.hp, 'then', t.hp); }],
   ['view', 45, async (w) => {
     const was = await w.is(); await w.put(at(6, -1.4, 3.7), face(6, 0), 1000); let v = await w.until((q) => q.use, 4); if (!w.check('the view is offered', !!v.use, w.text(v))) return;
     await w.key('KeyE'); v = await w.until((q) => q.xp > was.xp || q.level > was.level, 25); w.check('the view is his', v.xp > was.xp || v.level > was.level, `xp ${was.xp} to ${v.xp}`);

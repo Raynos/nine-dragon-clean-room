@@ -7,7 +7,7 @@ import { balcony, cooler, pipes, wallWith, window, type Hole } from '../../look/
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { P } from '../../one/m4/paints';
 import { L, W } from './paint';
-import { RAD, STEP, floorOf, on, turnOf } from './where';
+import { HALF, RAD, STEP, floorOf, on, turnOf } from './where';
 import tower from './tower.json';
 
 type Row = readonly [x: number, y: number, z: number, long: number, high: number, wide: number, turn: number];
@@ -31,13 +31,24 @@ function homes(s: Shape, light: Turned[]): void {
       s.at([0, 0, w / 2], 0, () => {
         wallWith(s, [-l / 2, 0, l / 2, h], holes.map((q) => q.hole), rim ? W.wall : paint, 0.2);
         for (const { hole: [a, b, c, d], n } of holes) {
-          window(s, { at: [a, b], wide: c - a, tall: d - b, lit: k(n + 20) < 0.55 ? 0.5 + k(n + 21) * 0.4 : 0, room: rooms[Math.floor(k(n + 22) * 4)]!, panes: far ? 2 : undefined, tint: [1.9, 1.85, 1.7] });
+          window(s, { at: [a, b], wide: c - a, tall: d - b, lit: k(n + 20) < (rim ? 0.55 : 0.74) ? 0.5 + k(n + 21) * 0.4 : 0, room: rooms[Math.floor(k(n + 22) * 4)]!, panes: far ? 2 : undefined, tint: [1.9, 1.85, 1.7] });
           if (!rim && k(n + 30) < 0.4) s.at([(a + c) / 2, b - 0.75, 0.01], 0, () => balcony(s, { wide: c - a + 0.6, out: 0.7, kind: k(n + 31) < 0.5 ? 'cage' : 'rail', plants: far ? 0 : 1 + Math.floor(k(n + 32) * 2), seed: i * 7 + Math.round(n) })); else if (!rim && k(n + 33) < 0.35) s.at([(a + c) / 2, b - 0.8, 0], 0, () => cooler(s));
         }
         if (!rim && h > 6) s.at([l / 2 - 0.35, 0, 0], 0, () => pipes(s, { from: Math.max(0, from), to: h, count: 2, radius: 0.045 }));
       });
     });
   }
+}
+/** Under the street some bays have no home at all, only a black hole eleven metres high, and whoever arrives looks straight into six of them: a wall with windows there, too */
+const HOMED = new Set((tower.homes as unknown as Row[]).filter(([x, , z]) => Math.hypot(x, z) < 24).flatMap(([x, y, z, , h]) => { const b = bayOf(x, y - h / 2, z); return y + h / 2 - floorOf(b) > TOP + 6 ? [b] : []; }));
+export const HOLES: readonly number[] = Array.from({ length: 24 }, (_, i) => i - 24).filter((b) => !HOMED.has(b));
+function fills(s: Shape): void {
+  const rooms = [ROOMS.living, ROOMS.bedroom, ROOMS.kitchen, ROOMS.corridor], high = 21.9 - TOP, w = HALF + 0.1;
+  for (const [i, bay] of HOLES.entries()) s.at(on(bay, 0, TOP, -0.4), turnOf(bay), () => {
+    const k = (n: number): number => hash2(bay + 500, n), holes = [0, 1, 2].flatMap((q) => [-1.2, 1.2].map((x, j) => ({ n: q * 2 + j, hole: [x - 0.62, 0.8 + q * 3.4, x + 0.62, 2.35 + q * 3.4] as Hole }))); wallWith(s, [-w, 0, w, high], holes.map((h) => h.hole), HOMES[(i * 5 + 1) % HOMES.length]!, 0.2);
+    for (const { n, hole: [a, b, c, d] } of holes) { window(s, { at: [a, b], wide: c - a, tall: d - b, lit: k(n) < 0.7 ? 0.55 + k(n + 9) * 0.35 : 0, room: rooms[Math.floor(k(n + 20) * 4)]!, panes: 2, tint: [1.9, 1.85, 1.7] }); if (k(n + 30) < 0.3) s.at([(a + c) / 2, b - 0.8, 0], 0, () => cooler(s)); }
+    if (i % 2) s.lamp({ at: [0, 4.2, 1.8], colour: L.home, power: 10, reach: 8, kind: 'lamp' });
+  });
 }
 export function walls(s: Shape, light: Turned[]): void {
   for (const q of tower.boxes as unknown as (readonly number[])[]) {
@@ -82,4 +93,4 @@ export function rail(s: Shape, bay: number, far = false): void {
     for (const [zz, a] of [[3.35, -0.55], [0.45, 0.35]] as const) { const b = a + 1.55; s.tube([[a, 0, zz], [a, 0.92, zz], [b, 0.92 + STEP, zz], [b, STEP, zz]], 0.024, W.chrome, 7); }
   });
 }
-export const clothe = (s: Shape, light: Turned[]): void => { walls(s, light); homes(s, light); };
+export const clothe = (s: Shape, light: Turned[]): void => { walls(s, light); homes(s, light); fills(s); };

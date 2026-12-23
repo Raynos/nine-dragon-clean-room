@@ -9,7 +9,7 @@ import { BEDS, liftOf, machineOf } from './beds';
 import { bare, cabinet, hose, sleeper } from './room';
 import { eye, foot, tooth, type Glow } from './signs';
 import { TOP } from './tower';
-import { HALF, LEVEL, STEP, aside, on, turnOf } from './where';
+import { HALF, LEVEL, RAD, STEP, aside, on, turnOf } from './where';
 
 export type Kind = 'gate' | 'glass' | 'open' | 'door' | 'shut' | 'pane' | 'yard';
 export interface Front { bay: number; kind: Kind; /** over the ground floor: how many cells of windows */ cells?: 1 | 2; cloth?: RGB; /** the room behind a pane */ room?: number; seed: number }
@@ -80,7 +80,13 @@ const OCHRE: Paint = { scan: 'plain', tint: [1.3, 0.82, 0.12], wet: 0.12 }, BOAR
 const KETTLE: Paint = { scan: 'plain', tint: [0.66, 0.42, 0.17], metal: 1, wet: 0.6 };
 const INSIDE: Readonly<Record<number, (k: Kit) => void>> = {
   // the head of the bridge: two pillars of tile, the board of the ring over them
-  [-1]: ({ s }) => { s.at([0, 4.75, 0.16], 0, () => signBoard(s, 'clinic', { wide: 0.8, tall: 1.6, glow: 0.7, light: L.cold })); },
+  [-1]: ({ s, glow }) => {
+    s.at([0, 4.75, 0.16], 0, () => signBoard(s, 'clinic', { wide: 0.8, tall: 1.6, glow: 0.7, light: L.cold }));
+    // its two long walls in the street's own tiles, and on the uphill one, which fills half of what he sees as he arrives, the clinic's air goes by in two pipes
+    const long = 6.1 / Math.cos(7.5 * RAD); for (const q of [1, -1]) s.at([q * (aside(-3.35) + 0.05), 0, -3.35], -q * 97.5, () => { s.box([-long / 2, 0, 0], [long / 2, 1.28, 0.03], W.jade, { skip: 'z' }); s.box([-long / 2, 1.28, 0], [long / 2, 1.33, 0.038], W.line, { skip: 'z' }); s.box([-long / 2, 1.33, 0], [long / 2, 4.6, 0.03], W.tile, { skip: 'z' }); });
+    const glass: Paint = { scan: 'plain', tint: [1, 1, 1] }, by = (z: number, y: number): V3 => [aside(z) - 0.09, y, z]; for (const [y, z] of [[2.62, -0.75], [2.84, -0.53]] as const) glow.air.tube([by(z, 4.6), by(z, y + 0.1), by(z - 0.1, y), by(-6.3, y)], 0.036, glass, 8); for (const z of [-1.5, -3.4, -5.3]) { const [x] = by(z, 0); s.box([x - 0.05, 2.54, z - 0.03], [x + 0.13, 2.92, z + 0.03], W.chrome); }
+    for (const z of [-1.7, -4.6]) s.lamp({ at: [aside(z) - 0.95, 2.75, z], colour: [0.5, 1, 0.82], power: 6.5, reach: 6.5, kind: 'room', inside: true });
+  },
   // the chemist: a counter of enamel, two walls of bottles
   2: ({ s, glow }) => {
     bare(s, glow.cold, { deep: 4.2 }); /* (at the very front, so that he drinks out in the street: inside, a wall fills half the picture) */ s.box([-2.05, 0.03, -0.6], [0.5, 0.94, -0.1], W.jade, { bevel: 0.02 }); s.box([-2.07, 0.94, -0.67], [0.53, 0.99, -0.03], W.chrome, { bevel: 0.012 });
