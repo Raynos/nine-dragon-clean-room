@@ -15,7 +15,7 @@ interface Page { game: Now['g'] & { line: string | null }; playing: Now['p'] | n
 /** From now on he plays, picture by picture. Gives back how to ask him, and how to make him stop */
 export function plays(mission: 10 | 11 | 16): { told(): Told; stop(): void } {
   const thinks = ({ 10: thinks10, 11: thinks11, 16: thinks16 }[mission]) as Partial<Record<string, (n: Now) => () => void>>, one = (): Page => (window as unknown as { one: Page }).one, want = new Set<string>(), down = new Set<string>(), taps: string[] = [], tries: Record<string, number> = {}, took: Record<string, number> = {};
-  let now: Now | null = null, was: unknown = null, own: Hand | null = null, talk = 0, keys = 0, broke: string | null = null, going = true; const code = (a: Action): string => CODE[a] ?? '';
+  let now: Now | null = null, was: unknown = null, own: Hand | null = null, talk = 0, turn = false, keys = 0, broke: string | null = null, going = true; const code = (a: Action): string => CODE[a] ?? '';
   const hand = { now: 0, move: { x: 0, y: 0 }, press: (a: Action) => { want.add(code(a)); }, release: (a: Action) => { want.delete(code(a)); }, tap: (a: Action) => { taps.push(code(a)); }, isHeld: (a: Action) => want.has(code(a)), heldFor: () => 0, consume: () => false };
   const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); keys++; };
   const flush = (): void => { const m = hand.move, all = new Set(want), t = taps.splice(0); if (m.y > 0.3) all.add('KeyW'); if (m.y < -0.3) all.add('KeyS'); if (m.x > 0.3) all.add('KeyD'); if (m.x < -0.3) all.add('KeyA'); for (const c of [...down]) if (!all.has(c) || t.includes(c)) key(c, false); for (const c of [...all, ...t]) if (c) key(c, true); };
@@ -29,7 +29,7 @@ export function plays(mission: 10 | 11 | 16): { told(): Told; stop(): void } {
       now = { id, g: seen, p, t: 0, tries: tries[id] - 1, think: null, pressed: -9, path: [], looked: -9 }; now.think = thinks[id]?.(now) ?? null;
     }
     const n = now!; n.t += DT; hand.now += DT; hand.move.x = hand.move.y = 0; took[n.id] = (took[n.id] ?? 0) + DT;
-    if (o.words.talking && (p.hands ?? 'all') !== 'all') { talk += DT; if (talk > 1.6) { talk = 0; taps.push('KeyE', 'Digit1'); /* (a talk that waits for a deed of his takes only its number) */ } } else if (n.think) n.think(); else plain(n);
+    if (o.words.talking && (p.hands ?? 'all') !== 'all') { talk += DT; if (talk > 1.6) { talk = 0; taps.push((turn = !turn) ? 'KeyE' : 'Digit1'); /* (a talk that waits for a deed of his takes only its number, and nothing right after another key) */ } } else if (n.think) n.think(); else plain(n);
     if (own) { const q = own as Hand; hand.move.x = q.move.x; hand.move.y = q.move.y; for (const a of ['jump', 'interact'] as const) if (q.isHeld(a)) want.add(code(a)); else want.delete(code(a)); }
     flush();
   }
