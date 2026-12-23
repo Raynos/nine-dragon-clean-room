@@ -101,7 +101,8 @@ export const tassel: Beat = ({ game, fresh, tries }) => {
   const sword = swordOf(game), mid = { x: (she.x + hero.pos.x) / 2, z: (she.z + hero.pos.z) / 2 }, d = Math.hypot(hero.pos.x - she.x, hero.pos.z - she.z) || 1, fx = (hero.pos.x - she.x) / d, fz = (hero.pos.z - she.z) / d; let t = 0, by: 'he' | 'she' | null = null, down = 0, left = false; sword.visible = true; hero.rooted = true; game.sound('duel_roll', she);
   const playing: Playing & { readonly by: 'he' | 'she' | null } = {
     get by() { return by; }, hands: 'walk', get prompt() { return by ? null : { text: 'Catch it', press: 'interact' as const }; }, skip() { by ??= 'she'; left = true; },
-    lens(): Lens { const k = clamp(t / 2.4, 0, 1); return shot({ x: mid.x - fz * 1.9 * inwards(mid, fx, fz), y: 0.95 - 0.3 * k, z: mid.z + fx * 1.9 * inwards(mid, fx, fz) }, { x: mid.x, y: 0.75 - 0.35 * k, z: mid.z }, 48, game.camera.aspect); },
+    // (from inside the rail, or its bars stand across the one thing one has to see; low, and so near that the sword falls through the whole picture)
+    lens(): Lens { const k = clamp(t / 2.4, 0, 1), from = at(degOf(mid), RING.rail + 0.17, 0.8 - 0.25 * k); return shot(from, { x: mid.x, y: 0.78 - 0.36 * k, z: mid.z }, 66, game.camera.aspect); },
     body(): HeroState | null { if (!by) return null; const k = Math.min(1, down / 0.4); return { pos: { ...hero.pos, y: hero.pos.y - M.bodySkin }, facing: hero.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true, action: null, clip: null, blow: null, ...(by === 'he' ? { contact: { weight: k, right: { x: sword.position.x, y: sword.position.y + 0.1, z: sword.position.z, curl: 1 }, lean: 0.6 * k } } : {}) } as HeroState; },
     tick(dt) {
       t += dt; const k = clamp(t / QUIET.falls, 0, 1), y = 1.45 - 1.05 * k * k; if (!by) { sword.position.set(mid.x, y, mid.z); if (game.hand.consume('interact')) by = 'he'; else if (k >= 1) by = 'she'; if (by) game.sound('duel_touch', sword.position); }
@@ -110,8 +111,6 @@ export const tassel: Beat = ({ game, fresh, tries }) => {
   };
   return playing;
 };
-/** the side from which the well is seen behind them, and not the wall in front of the lens */
-const inwards = (m: { x: number; z: number }, fx: number, fz: number): number => (Math.hypot(m.x - fz, m.z + fx) > Math.hypot(m.x + fz, m.z - fx) ? -1 : 1);
 /** her sword when nobody holds it: blade down from its middle, the tassel up */
 export const swordOf = once((game: Game) => { const own = bodyOf(game)?.sword, g = new THREE.Group(); if (own) { const c = own.clone(true); c.position.set(0, 0.2, 0); c.rotation.set(Math.PI, 0, 0); c.visible = true; g.add(c); } g.visible = false; g.name = 'her sword, on its own'; game.scene.add(g); return g; });
 /** and where it lies from then on: outside the sixth door, along the wall */

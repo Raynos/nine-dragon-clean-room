@@ -35,7 +35,7 @@ export interface Roof {
 const made = new Map<string, Roof>();
 export const roofOf = (game: Pick<Game, 'id'>): Roof => { const r = made.get(game.id); if (!r) throw new Error(`${game.id} is not the roof`); return r; };
 
-const FLOOR: Paint = { scan: 'concrete-plain', tint: [0.42, 0.42, 0.41], wet: 0.3, grime: 0.35 }, WALL: Paint = { scan: 'concrete-plain', tint: [0.55, 0.53, 0.49], wet: 0.2, grime: 0.3 }, IRON: Paint = { scan: 'plain', tint: [0.14, 0.14, 0.14], metal: 0.7, wet: 0.45, grime: 0.4 }, BRONZE: Paint = { scan: 'plain', tint: [0.27, 0.19, 0.11], metal: 0.85, wet: 0.45, grime: 0.3 }, RED: Paint = { scan: 'plain', tint: [0.45, 0.05, 0.03], wet: 0.4, grime: 0.3 }, MASS: Paint = { scan: 'plain', tint: [0.012, 0.014, 0.02], wet: 0.1 }, HOT: Paint = { scan: 'plain', tint: [1, 0.7, 0.4], glow: 1 };
+const FLOOR: Paint = { scan: 'concrete-plain', tint: [0.42, 0.42, 0.41], wet: 0.3, grime: 0.35 }, WALL: Paint = { scan: 'concrete-plain', tint: [0.55, 0.53, 0.49], wet: 0.2, grime: 0.3 }, IRON: Paint = { scan: 'plain', tint: [0.14, 0.14, 0.14], metal: 0.7, wet: 0.45, grime: 0.4 }, BRONZE: Paint = { scan: 'plain', tint: [0.27, 0.19, 0.11], metal: 0.85, wet: 0.45, grime: 0.3 }, RED: Paint = { scan: 'plain', tint: [0.2, 0.024, 0.016], wet: 0.45, grime: 0.5 }, MASS: Paint = { scan: 'plain', tint: [0.012, 0.014, 0.02], wet: 0.1 }, HOT: Paint = { scan: 'plain', tint: [1, 0.7, 0.4], glow: 1 };
 const angle = (k: number): number => { const { up, down, catch: end } = ROOF.lever; return k <= 1 ? up + (down - up) * k : down + (end - down) * Math.min(1, k - 1); };
 const grip = (k: number): Vec => { const { x, y, z, long } = ROOF.lever, a = angle(k); return V(x - Math.sin(a) * long * 0.92, y + Math.cos(a) * long * 0.92, z); };
 
@@ -46,7 +46,12 @@ function valley(look: RoofLook): { mass: Shape; upper: Shape; lower: Shape; cand
   for (let i = 0; i < 84; i++) {
     const a = (i * 2.39996) % (Math.PI * 2), r = 62 + 205 * Math.sqrt((i + 0.5) / 84), w = 8 + 9 * die(), h = -200 + r * 0.42 + 70 * die(), turn = (a * 180) / Math.PI + 180 + 24 * (die() - 0.5), foot: V3 = [Math.sin(a) * r, 0, Math.cos(a) * r], tall = Math.min(h, -14 + r * 0.1);
     mass.at(foot, turn, () => mass.box([-w, -ROOF.over, -w], [w, tall, w], MASS, { skip: 'yz' }));
-    for (let y = -ROOF.over + 6; y < tall - 3; y += 4.2) for (let x = -w + 1.6; x < w - 1; x += 2.9) { const on = die(), high = y > middle, to = on < (high ? top : low) ? (high ? upper : lower) : !high && on < low + wax ? candles : null; if (!to) continue; const s = to === candles ? 0.28 : 0.75, t = to === candles ? 0.4 : 1.1; to.at(foot, turn, () => to.quad([x - s, y, w + 0.05], [x + s, y, w + 0.05], [x + s, y + t * 1.5, w + 0.05], [x - s, y + t * 1.5, w + 0.05], HOT)); }
+    for (let y = -ROOF.over + 6; y < tall - 3; y += 4.2) for (let x = -w + 1.6; x < w - 1; x += 2.9) { const on = die(), high = y > middle, to = on < (high ? top : low) ? (high ? upper : lower) : !high && on < low + wax ? candles : null; if (!to) continue; const s = to === candles ? 0.3 : 0.95, t = to === candles ? 0.4 : 1.35; to.at(foot, turn, () => to.quad([x - s, y, w + 0.05], [x + s, y, w + 0.05], [x + s, y + t * 1.5, w + 0.05], [x - s, y + t * 1.5, w + 0.05], HOT)); }
+  }
+  // the slopes round the valley, higher than this roof: without them its low wall hid the city from every lens on it, and nobody saw it go dark and come back
+  for (let i = 0; i < 150; i++) {
+    const a = ((i + 0.6 * die()) / 150) * Math.PI * 2 * 5, r = 176 + 24 * Math.floor(i / 30) + 12 * die(), w = 9 + 7 * die(), tall = -13 + (r - 176) * 0.4 + 9 * die(), turn = (a * 180) / Math.PI + 180 + 14 * (die() - 0.5), foot: V3 = [Math.sin(a) * r, 0, Math.cos(a) * r], k = r / 175;
+    mass.at(foot, turn, () => mass.box([-w, -110, -6], [w, tall, 6], MASS, { skip: 'yz' })); for (let y = tall - 2.6 * k; y > -64; y -= 3.7 * k) for (let x = -w + 1.4; x < w - 1; x += 2.5 * k) if (die() < top * 0.8) upper.at(foot, turn, () => upper.quad([x - 0.62 * k, y, 6.05], [x + 0.62 * k, y, 6.05], [x + 0.62 * k, y + 1.5 * k, 6.05], [x - 0.62 * k, y + 1.5 * k, 6.05], HOT));
   }
   return { mass, upper, lower, candles };
 }
@@ -78,8 +83,8 @@ export const roof = (look: RoofLook = {}, id = 'roof'): BuildPlace => () => {
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.045, lever.long, 12).translate(0, lever.long / 2, 0), iron), knob = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.62, 12).rotateX(Math.PI / 2).translate(0, lever.long * 0.92, 0), red); for (const m of [bar, knob]) { m.castShadow = true; arm.add(m); } arm.position.set(lever.x, lever.y, lever.z); arm.name = 'the lever'; const face = seen ? clockFace(look.says ?? '11:59') : null;
   const own: Roof = { upper, lower, candles, turns: 0.5, grip, lever(k) { arm.rotation.z = angle(k); }, says(t) { face?.says(t); } }; own.lever(0); made.set(id, own); const wheels = engines(() => own), all = new THREE.Mesh(town.mass.build(), new THREE.MeshBasicNodeMaterial({ color: 0x07090e })); all.name = 'the valley'; all.frustumCulled = false;
   return {
-    look: { shapes: { all: shape } }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, ...(water > 0 ? { wet: water } : {}), lights: { place: 'car', clock: look.clock ?? 23.98, faces: 0.7, ...look.lights },
-    things: seen ? [all, upper.mesh(town.upper, [1.15, 0.72, 0.36], 'the upper city'), lower.mesh(town.lower, [1.05, 0.66, 0.34], 'the lower city'), candles.mesh(town.candles, [0.55, 0.3, 0.1], 'candles'), wheels, arm, face!.mesh] : [arm],
+    look: { shapes: { all: shape } }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, ...(water > 0 ? { wet: water } : {}), /* (never `place: 'car'`: that is always the evening, whatever the clock says) */ lights: { clock: look.clock ?? 23.98, faces: 0.7, ...look.lights },
+    things: seen ? [all, upper.mesh(town.upper, [2.9, 1.85, 0.95], 'the upper city'), lower.mesh(town.lower, [2.6, 1.65, 0.85], 'the lower city'), candles.mesh(town.candles, [1.2, 0.62, 0.2], 'candles'), wheels, arm, face!.mesh] : [arm],
     draw(dt) { (wheels.userData.turn as (dt: number) => void)(dt); }, gone: -8,
     marks: { start: { at: V(-7.6, 0.02, 4), facing: Math.PI / 2 }, stairhead: { at: V(stair.x1 + 0.3, 0.02, stair.z0 + 0.5), facing: Math.PI / 2 }, middle: { at: V(0, 0.02, 0), facing: Math.PI / 2 }, lever: { at: V(lever.x - 1.05, 0.02, lever.z), facing: Math.PI / 2 }, ...look.marks }, box: { min: V(-hx, -1, -hz), max: V(hx, 2, hz) },
   };

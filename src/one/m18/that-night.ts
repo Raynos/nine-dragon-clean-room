@@ -61,12 +61,12 @@ export const thatNight: Beat = ({ game }) => {
     const { n, k } = pictureAt(t), a = game.camera.aspect, face = V(S.slot.x + 0.1, S.slot.y, S.slot.z);
     if (n === 1) return shot(V(-13 - k * 0.15, 6.4, 10.5), V(5, 0.4, -1.5), 58, a); if (n === 2) return k > 4.6 ? shot(V(face.x + 1.5, 0.62, face.z - 0.6), V(face.x, face.y + 0.05, face.z), 34, a) : shot(V(4.4 + 0.08 * k, 1.35, 6.9), V(4.4, 1.05, 1), 42, a);
     if (n === 3) return k > C4.slot ? shot(V(face.x + 1.5, 0.62, face.z - 0.6), V(face.x, face.y + 0.05, face.z), 34, a) : shot(V(3.1, 1.25, 4.6 - 0.05 * k), V(4.2, 0.95, 1.1), 40, a); if (n === 4) return shot(V(3.2, 1.9, 4.9), V(L.x - 0.7, 1.05, L.z - 0.5), 48, a);
-    if (n === 5) return shot(V(HER.x - 1.7, 1.72, HER.z + 0.62), V(L.x, 1.15, L.z), 44, a); if (n === 6) return shot(V(2.4, 2.4, 8.2), V(6.8, 0.8, 0.6), 50, a); return shot(V(S.x1 - 1.2, 1.55, S.z0 - 1.7), V(3.5, 1.15, 1), 46, a);
+    if (n === 5) return shot(V(HER.x - 1.7, 1.72, HER.z + 0.62), V(L.x, 1.15, L.z), 44, a); if (n === 6) return shot(V(2.4, 2.4, 8.2), V(6.8, 0.8, 0.6), 50, a); /* (past his shoulder: he is in it, and she is small behind him) */ return shot(V(S.x1 - 1.3, 1.6, S.z0 - 2.3), V(3.5, 1.15, 1), 46, a);
   };
   const playing: Playing & { readonly picture: number } = {
     film: true, hands: 'none', get picture() { return pictureAt(t).n; }, skip() { out = true; }, lens: lenses,
     // Tao: at the slot in the wall below them, then running, then at the stairhead, out of breath, his hat still whole
-    body(): HeroState | null { const { n, k } = pictureAt(t), up = n === 7, there = n === 2 || (n === 3 && k < C4.slot); return { pos: up ? { x: S.x1 - 0.35 + 0.02 * Math.sin(k * 6), y: -M.bodySkin, z: S.z0 - 0.35 } : { x: S.slot.x - 0.62, y: there ? S.slot.y - 1.58 : -9, z: S.slot.z }, facing: Math.PI / 2, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, lookAt: up ? { ...HIM, y: 0.4 } : { ...HER, y: 1.2 }, action: null, clip: null, blow: null } as HeroState; },
+    body(): HeroState | null { const { n, k } = pictureAt(t), up = n === 7, there = n === 2 || (n === 3 && k < C4.slot); return { pos: up ? { x: S.x1 + 1 + 0.02 * Math.sin(k * 6), y: -M.bodySkin, z: S.z0 - 1.5 } : { x: S.slot.x - 0.62, y: there ? S.slot.y - 1.58 : -9, z: S.slot.z }, facing: Math.PI / 2, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, lookAt: up ? { ...HIM, y: 0.4 } : { ...HER, y: 1.2 }, action: null, clip: null, blow: null } as HeroState; },
     tick(dt) { was = t; t += dt; step(); void was; return out || t >= C4.ends.at(-1)! ? 'done' : 'on'; },
     stop() { her.clipAt(null); her.stop(); ren.hide(true); ren.st.clip = null; for (const g of [right, left, his, c.comb]) g.visible = false; roof.upper.power.value = 1; game.hat?.(false); },
   };
