@@ -36,6 +36,6 @@ export const people: People = {
   // the others: before the corner shop's fruit, at the tea stand, and up and down the boards. None of them in the gust, at the brake or where the gang stands
   crowd: { places: [
     { does: 'stands', along: way([-226.95, -125.2], [-226.95, -123.3]), facing: W * RAD, many: 2 },
-    { does: 'walks', along: way([-225.7, -160], [-225.7, -146], [-225.5, -133], [-225.4, -122]), many: 2 },
+    { does: 'walks', along: way([-225.7, -160], [-225.7, -146], [-225.5, -133], [-225.4, -122]), many: 1 },
   ], phone: 3 },
 };

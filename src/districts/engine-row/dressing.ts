@@ -46,19 +46,19 @@ function clothes(b: Block, a: V3, to: V3): void {
   for (const [i, [piece, dye]] of LINE.entries()) {
     // (the kit chooses its own colour by the seed: here each point of a piece is dyed on its way into the cloth)
     const c = b.washing, dyed = { point: (...[p, n, u, v, t, ...more]: Parameters<Green['point']>) => c.point(p, n, u, v, [t[0] * dye[0], t[1] * dye[1], t[2] * dye[2]], ...more), tri: (...p: Parameters<Green['tri']>) => c.tri(...p) } as unknown as Green;
-    const wide = hang(dyed, piece, [a[0] + x, high(x + .35), a[2]], { seed: 71 + i * 5, near: b.distant ? 0 : 1, smooth: .75 }); for (const q of [.08, .92]) b.walls.box([a[0] + x + wide * q - .008, high(x + wide * q) - .045, a[2] - .014], [a[0] + x + wide * q + .008, high(x + wide * q) + .025, a[2] + .014], WOOD); x += wide + .07;
+    const wide = hang(dyed, piece, [a[0] + x, high(x + .35), a[2]], { seed: 71 + i * 5, near: b.distant ? 0 : 1, smooth: .3 }); for (const q of [.08, .92]) b.walls.box([a[0] + x + wide * q - .008, high(x + wide * q) - .045, a[2] - .014], [a[0] + x + wide * q + .008, high(x + wide * q) + .025, a[2] + .014], WOOD); x += wide + .07;
   }
 }
 /** a rusty drum with three hoops at the rail, and a thick rope laid down beside it in uneven rings */
 function drum(s: Shape): void {
-  s.at([DRUM.x, ROAD, DRUM.z], 30, () => { s.tube([[0, 0, 0], [0, .9, 0]], .3, { scan: 'metal-flaking', tint: [.5, .62, .56], grime: .9 }, 18, true); for (const y of [.04, .32, .6, .88]) s.tube([[0, y - .018, 0], [0, y + .018, 0]], .316, { scan: 'metal-flaking', tint: [.72, .4, .26], grime: .8 }, 18, true); });
-  const r = dice(9), rope: Paint = { scan: 'wood-planks', tint: [1.15, .84, .5], grime: .4 };
+  s.at([DRUM.x, ROAD, DRUM.z], 30, () => { s.tube([[0, 0, 0], [0, .9, 0]], .3, { scan: 'metal-flaking', tint: [.8, 1.25, 1.2], grime: .55 }, 18, true); for (const y of [.04, .32, .6, .88]) s.tube([[0, y - .018, 0], [0, y + .018, 0]], .316, { scan: 'metal-flaking', tint: [1.5, .72, .4], grime: .6 }, 18, true); });
+  const r = dice(9), rope: Paint = { scan: 'wood-planks', tint: [2.1, 1.5, .85], grime: .2 };
   for (let i = 0; i < 7; i++) { const wide = .33 - (i % 3) * .05 + r() * .03, ox = (r() - .5) * .07, oz = (r() - .5) * .07, y = ROAD + .035 + i * .045, ring: V3[] = Array.from({ length: 17 }, (_, k): V3 => { const a = k / 16 * Math.PI * 2 + i; return [-223.72 + ox + Math.cos(a) * wide, y + Math.sin(a * 2 + i) * .008, -128.36 + oz + Math.sin(a) * wide * .92]; }); s.tube(ring, .026, rope, 5); }
 }
 /** What one sees of the tea stand from down the street: a striped cloth on two posts, wider than the stand, with a scalloped edge at the front and at the end that
  *  faces the stop; two lanterns; and a counter across that end with kettles and cups in their light */
 export const AWNING = { x0: -228.92, x1: -226.72, z0: -126.55, z1: -122.6, high: 3.02, low: 2.5 } as const;
-const STRIPES: readonly Paint[] = [{ scan: 'plain', tint: [.37, .035, .022], wet: .1 }, { scan: 'plain', tint: [.56, .44, .28], wet: .1 }], BRASS: Paint = { scan: 'plain', tint: [.72, .4, .1], metal: 1, wet: .75 }, CUP: Paint = { scan: 'plain', tint: [.72, .69, .62], wet: .7 }, BOARD: Paint = { scan: 'wood-planks', tint: [.85, .42, .28], wet: .3, grime: .3 };
+const STRIPES: readonly Paint[] = [{ scan: 'plain', tint: [.37, .035, .022], wet: .1 }, { scan: 'plain', tint: [.56, .44, .28], wet: .1 }], BRASS: Paint = { scan: 'plain', tint: [.3, .15, .035], metal: 1, wet: .4, grime: .7 }, CUP: Paint = { scan: 'plain', tint: [.72, .69, .62], wet: .7 }, BOARD: Paint = { scan: 'wood-planks', tint: [.85, .42, .28], wet: .3, grime: .3 };
 function tea(s: Shape): void {
   const { x0, x1, z0, z1, high, low } = AWNING, n = 13, wide = (z1 - z0) / n, at = (x: number): number => ROAD + high + (low - high) * (x - x0) / (x1 - x0);
   // each strip from above and from below, its hem a half round
@@ -92,7 +92,7 @@ export function byHand(b: Block): void {
   // two ochre lines along the doors, trodden off in places: what stands outside must stay behind them
   { const r = dice(41), OLD: Paint = { scan: 'plain', tint: [.27, .17, .05], wet: .1, grime: 1 }; for (const x of [-227.36, -227.18]) for (let z = -159; z < -111;) { const long = .35 + r() * 1.5, z1 = Math.min(-111, z + long), a = x - .045 + r() * .035, c = x + .045 - r() * .035, k = .6 + r() * .5; s.quad([a, ROAD + .03, z1], [c, ROAD + .03, z1], [x + .045 - r() * .03, ROAD + .03, z], [x - .045 + r() * .03, ROAD + .03, z], { ...OLD, tint: [.27 * k, .17 * k, .05 * k] }); z = z1 + (r() < .45 ? .25 + r() * 1.3 : .05); } }
   // grease that never comes out
-  for (const [x, z, q] of [[-226.2, -122.6, .34], [-225.8, -122.9, .2], [-226.9, -131.4, .26], [-225.1, -136.8, .3], [-226.4, -149.2, .36], [-226.8, -149.6, .2], [-227.6, -119.2, .4]] as const) s.tube([[x, ROAD + .01, z], [x, ROAD + .026, z]], q, { scan: 'plain', tint: [.035, .028, .022], wet: .7 }, 14, true);
+  for (const [x, z, q] of [[-226.2, -122.6, .34], [-225.8, -122.9, .2], [-226.9, -131.4, .26], [-225.1, -136.8, .3], [-226.4, -149.2, .36], [-226.8, -149.6, .2], [-227.6, -119.2, .4]] as const) s.tube([[x, ROAD + .01, z], [x, ROAD + .026, z]], q, { scan: 'plain', tint: [.035, .028, .022], wet: .3 }, 14, true);
   tea(s);
   drum(s);
   // the barred gangway
