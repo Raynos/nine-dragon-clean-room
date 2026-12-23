@@ -133,16 +133,17 @@ export class Dress {
       const q: In = { first: -1, card, looks, group, body, own, moves, thin: [], seen: true, awake: true, fresh: card.unseen ? FRESH : 0, culled: [], entering: slowly ? new Entering(group) : null }; this.city.scene.add(group); this.all.set(card.id, q); this.tiles.push(...tiles.map((tile) => ({ q, tile }))); void this.order(); if (!slowly) this.city.hides(card, true); else { this.took[card.id] = Math.round(performance.now() - t); await turn(); if (this.all.get(card.id) !== q) return; } this.relit(); this.took[card.id] = Math.round(performance.now() - t);
     } catch (e) { console.warn(`the city goes on without the look of ${card.id}:`, e); this.all.set(card.id, 'broken'); } finally { this.busy = false; }
   }
-  /** One tile after the other, as long as there are any. If one fails, it stays whole, and so do the rest */
+  /** One tile after the other, as long as there are any. One that fails stays whole, and the next one comes */
   private async order(): Promise<void> {
     if (this.orders || typeof Worker === 'undefined') return; this.orders = true;
     try {
       for (let next = this.tiles.shift(); next; next = this.tiles.shift()) {
         const { q, tile } = next, here = (): boolean => !this.ended && this.all.get(q.card.id) === q; if (!here()) continue;
-        const order = await ordered(tile.geometry, tile.many); if (!here()) { order.geometry.dispose(); continue; }
+        let order: Ordered; try { order = await ordered(tile.geometry, tile.many); } catch (e) { if (this.ended) return; console.warn(`${q.card.id}: a tile of ${tile.geometry.attributes.position?.count} corners and ${tile.geometry.index?.count} indices is drawn whole at every distance:`, e); continue; }
+        if (!here()) { order.geometry.dispose(); continue; }
         const { x, y, z } = q.looks.at ?? { x: 0, y: 0, z: 0 }, { min, max } = order.geometry.boundingBox!; q.thin.push({ order, low: [min.x + x, min.y + y, min.z + z], high: [max.x + x, max.y + y, max.z + z], part: tile.puts(order) });
       }
-    } catch (e) { this.tiles.length = 0; if (!this.ended) console.warn('the districts are drawn whole at every distance:', e); } finally { this.orders = false; }
+    } finally { this.orders = false; }
   }
   /** A district may be there before the hero is: its nets go to him as soon as both are */
   private nets(q: In): void {

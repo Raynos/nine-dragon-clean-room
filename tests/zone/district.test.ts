@@ -1,6 +1,6 @@
 // What a district covers and how far off it is (src/zone/city/district.ts), and that the cards which exist name themselves rightly.
 import { expect, test } from 'vitest';
-import { CARDS, FAR, NEAR, SPOTS, away, inside, seen, settle, settles, type Box, type Card } from '../../src/zone/city/district';
+import { CARDS, FAR, NEAR, SPOTS, away, inside, seen, settle, settles, whose, type Box, type Card } from '../../src/zone/city/district';
 import { closed } from '../../src/zone/city/edge';
 import { FIRST, spot } from '../../src/zone/city/marks';
 
@@ -43,4 +43,9 @@ test('a hall is not drawn from the deck over it, but is from the edge of a hole 
 });
 test('whoever comes into the city for the first time stands at the square\'s start, not where one gets up there after a defeat', () => {
   const square = CARDS.find((c) => c.id === 'dragon-gate')!; expect(square.open).toBe(true); expect(FIRST.at).toEqual(square.spots.start!.at); expect(FIRST.at).not.toEqual(square.spots.rise!.at);
+});
+test('at the edge of a district he is still in it for a few steps, but not up on the roof that is the next one\'s ground', () => {
+  const at = (id: string, min: Box['min'], max: Box['max']): Card => ({ id, number: 1, name: '', open: true, box: { min, max }, spots: {} }), hall = at('hall', { x: 0, y: 0, z: 0 }, { x: 10, y: 5, z: 10 }), square = at('square', { x: -20, y: 5, z: -20 }, { x: 30, y: 20, z: 30 }), all = [hall, square];
+  const is = (x: number, y: number, was: string | null): string | undefined => whose({ x, y, z: 5 }, was, all)?.id;
+  expect(is(5, 2, null)).toBe('hall'); expect(is(12, 2, 'hall')).toBe('hall'); expect(is(12, 2, null)).toBeUndefined(); expect(is(5, 5.2, 'hall')).toBe('square'); expect(is(5, 2, 'square')).toBe('hall');
 });

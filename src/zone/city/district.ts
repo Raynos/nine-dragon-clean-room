@@ -90,9 +90,10 @@ export const codeOf = async (id: string): Promise<void> => { await looks[`../../
 const KEEPS = 3;
 const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * (max.z - min.z);
 /** The district he is in, for its name and for all that goes on in it: of the boxes round him an open district's before one's that is still shut
- *  (its box may lie across an open street), and then the smallest. `was`: the id of the one he was in a moment ago */
+ *  (its box may lie across an open street), and then the smallest. `was`: the id of the one he was in a moment ago. Over and under him nothing is kept:
+ *  the square's deck is the roof of the market's hall, and there he is on the square */
 export const whose = (p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null =>
-  all.filter((c) => away(p, c.box) <= (c.id === was ? KEEPS : 0)).sort((a, b) => Number(!!b.open) - Number(!!a.open) || size(a.box) - size(b.box))[0] ?? null;
+  all.filter((c) => { const { min, max } = c.box; return away(p, c.box) <= (c.id === was && p.y >= min.y && p.y <= max.y ? KEEPS : 0); }).sort((a, b) => Number(!!b.open) - Number(!!a.open) || size(a.box) - size(b.box))[0] ?? null;
 const kept = new Map<string, Looks>();
 /** looks begun before their city stood; each is handed on once */
 const begun = new Map<string, Promise<Looks>>();
