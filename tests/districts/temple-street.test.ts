@@ -1,20 +1,24 @@
+import type { BoxCol } from '../../src/core/physics';
+import { LOFT } from '../../src/districts/temple-street/loft';
+import { ring } from '../combat/ring';
 import { afterEach, expect, test } from 'vitest';
 import { card } from '../../src/districts/temple-street/card';
 import { people } from '../../src/districts/temple-street/people';
 import { LEANS, held } from '../../src/districts/temple-street/rail';
-import { edge, toCity, toHollow } from '../../src/districts/temple-street/where';
+import { shapes } from '../../src/districts/temple-street/shapes';
+import { AT, LEDGE, edge, toCity, toHollow } from '../../src/districts/temple-street/where';
 import { zone } from '../../src/districts/temple-street/zone';
 import { CARDS, settle } from '../../src/zone/city/district';
 import { Edge, closed } from '../../src/zone/city/edge';
 
 const feet = [...people.stands.map((s) => ({ id: s.id, p: s.at })), ...people.rounds.flatMap((r) => r.along.map((p, i) => ({ id: `${r.id} ${i}`, p })))].map(({ id, p }) => ({ id, ...toHollow(p) }));
 test('the rail holds whoever is in the air over it, and lets him go along it, back, and out on his hook', () => {
-  for (let s = 1; s < 53; s += 2) for (const y of [0, 1.5, 4]) {
+  for (let s = -29; s < 53; s += 2) for (const y of [0, 1.5, 4]) {
     const to = held(toCity(edge(s) - 0.3, y, s))!, at = toHollow(to); expect(at.q, `s ${s}`).toBeCloseTo(edge(s) - LEANS); expect(at.s).toBeCloseTo(s); expect(at.y).toBeCloseTo(y);
     expect(held(to)).toBeNull(); expect(held(toCity(edge(s) - 1.5, y, s))).toBeNull(); expect(held(toCity(edge(s) + 1, y, s))).toBeNull();
   }
 });
-test('nobody walks through a gate or over the rail', () => { for (const { id, q, s } of feet) { expect(s, id).toBeGreaterThan(4.4); expect(s, id).toBeLessThan(50.6); expect(q, id).toBeLessThan(edge(s) - 0.6); } });
+test('nobody walks through a gate or over the rail', () => { for (const { id, q, s } of feet) { expect(s, id).toBeGreaterThan(LEDGE[0] + 1.2); expect(s, id).toBeLessThan(50.6); expect(q, id).toBeLessThan(edge(s) - 0.6); } });
 test('nobody lives in the robbers\' bay', () => { const { min, max } = zone.camps[0]!.box; for (const { p, id } of people.stands.map((v) => ({ id: v.id, p: v.at }))) expect(p.x > min.x && p.x < max.x && p.z > min.z && p.z < max.z && (({ q, s }) => q > -8.4 && q < 3 && s > 27.6 && s < 36.2)(toHollow(p)), id).toBe(false); });
 
 afterEach(() => settle(() => false));
@@ -24,3 +28,18 @@ test('it opens after mission 6: every spot is inside then, and both ends are shu
   for (const [k, { at }] of Object.entries(mine.spots)) expect(e.inside(at), k).toBe(true); expect(closed([mine], () => true).length).toBe(3);
   expect(e.inside(toCity(0, -20, 20))).toBe(false); expect(e.inside(toCity(-3, 0, 70))).toBe(false);
 });
+
+/** the ledge with all that is solid on it, over a bare floor, and he on his own feet */
+async function feetOn(q: number, s: number) {
+  const { ground } = shapes({ phone: false }) as unknown as { ground: { solids: BoxCol[] } }, mid = toCity(-2, 0, -12), solids = ground.solids.map((b) => ({ ...b, x: b.x + AT.x, y: b.y + AT.y, z: b.z + AT.z }));
+  const r = await ring({ level: 8, boxes: [{ x: mid.x, y: mid.y - 0.5, z: mid.z, hx: 40, hy: 0.5, hz: 40 }, ...solids], at: toCity(q, 0.1, s) }), here = () => toHollow(r.hero.pos);
+  const to = (q1: number, s1: number, secs = 12, each?: () => void): boolean => { const goal = toCity(q1, 0, s1); r.hand.move.y = 1; const there = r.run(secs, () => { const { pos } = r.hero; r.look.yaw = Math.atan2(goal.x - pos.x, goal.z - pos.z) + Math.PI; each?.(); return Math.hypot(goal.x - pos.x, goal.z - pos.z) < 0.35; }); r.hand.move.y = 0; return there; };
+  return { r, here, to };
+}
+test('he walks from the hollow through the court to the end of the shelf, into the arcade, and to every find on the ledge', async () => {
+  const { to, here } = await feetOn(3.5, 6); for (const [q, s] of [[3.2, -1], [2.6, -9], [2, -14], [2.2, -28.2], [2.4, -17], [-3.4, -17], [-3.4, -14.3], [-2.4, -12.4]] as const) expect(to(q, s), `to ${q}, ${s}: he is at ${JSON.stringify(here())}`).toBe(true);
+}, 30000);
+test('the loft takes two leaps: one does not get him up, and he comes down again by himself', async () => {
+  const up = async (second: boolean) => { const { r, here, to } = await feetOn(-1.2, -12); let t = 0; r.hand.press('jump'); to(-7, -12, 2.2, () => { t++; if (t === 14) r.hand.release('jump'); if (second && t === 22) r.hand.press('jump'); if (t === 44) r.hand.release('jump'); }); r.run(1); return { ...here(), to }; };
+  expect((await up(false)).y).toBeLessThan(LOFT.y - 0.3); const on = await up(true); expect(on.y).toBeGreaterThan(LOFT.y - 0.1); expect(on.q).toBeLessThan(LOFT.front); const { to } = on; expect(to(0.8, -11.6, 6)).toBe(true);
+}, 30000);

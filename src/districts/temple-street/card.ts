@@ -8,39 +8,45 @@
 //   Runs it    Brother Shek, who keeps the burials. Nobody is turned away, and nobody's name is on a stone.
 //   People     coil makers, gold beaters, paper folders, whoever has somebody to bury.
 //   Trouble    they come for the gold leaf, and for what is buried with the dead.
+//   North      a court where incense dries in red fans, and the candle makers' arcade, open to the gorge.
 //   Only here  ash falls like snow. The wall of stone doors, all of them blank. Hang a coil, and it burns for an hour of real time.
 //   Sound      by day the gold beaters' hammers, two and two; by evening only a bell, and ash that makes no sound.
 import type { Card } from '../../zone/city/district';
+import { LOFT } from './loft';
 import { after } from './m6';
-import { BACK, BURIAL, FRONT, HOUSES, TURN, toCity } from './where';
+import { BACK, BURIAL, FRONT, HOUSES, LEDGE, TURN, edge, toCity } from './where';
 
 /** `turn`: 0 looks along the hollow to the south, 90 out to the gorge, 180 north, -90 to the rock */
 const mark = (q: number, s: number, turn: number) => ({ at: toCity(q, 0.05, s), facing: ((TURN + turn) * Math.PI) / 180 });
 const about = (q: number, s: number, hx: number, hz: number, low: number, high: number) => { const { x, y, z } = toCity(q, 0, s); return { min: { x: x - hx, y: y + low, z: z - hz }, max: { x: x + hx, y: y + high, z: z + hz } }; };
-/** where he may be: the hollow from gate to gate, in short pieces, for it lies across the city's axes */
-const walk = Array.from({ length: 6 }, (_, i) => {
-  const s0 = 3.4 + i * 8.1, ends = [[-12, s0], [7, s0], [-12, s0 + 8.1], [7, s0 + 8.1]].map(([q, s]) => toCity(q!, 0, s!)), x = ends.map((p) => p.x), z = ends.map((p) => p.z);
+/** where he may be: the ledge and the hollow from gate to gate, in short pieces, for they lie across the city's axes */
+const PART = (52 - LEDGE[0]) / 10, walk = Array.from({ length: 10 }, (_, i) => {
+  const s0 = LEDGE[0] + i * PART, ends = [[-12, s0], [7, s0], [-12, s0 + PART], [7, s0 + PART]].map(([q, s]) => toCity(q!, 0, s!)), x = ends.map((p) => p.x), z = ends.map((p) => p.z);
   return { min: { x: Math.min(...x), y: 109.2, z: Math.min(...z) }, max: { x: Math.max(...x), y: 131, z: Math.max(...z) } };
 });
 export const card: Card = {
-  id: 'temple-street', number: 9, name: 'Temple Street', box: { min: { x: -156, y: 104, z: -12 }, max: { x: -108, y: 140.2, z: 48 } },
+  id: 'temple-street', number: 9, name: 'Temple Street', box: { min: { x: -156, y: 104, z: -30 }, max: { x: -97, y: 140.2, z: 48 } },
   covers: [
     ...[...FRONT, ...BACK].map(([q, s]) => about(q, s, 2.35, 2.35, -1.2, 21.7)), ...HOUSES.map((h) => about(-6.9, h.s, 5.2, 4.9, -1.45, 9.7)), about(BURIAL.q, BURIAL.s, 2.6, 2.6, -0.1, 5.5),
+    // the rooms behind the arcade, whose fronts are new
+    ...[-16.16, -19.59, -23.51, -26.94].map((s) => about(-8.06, s, 3.7, 3.4, -0.1, 8.1)),
     // ribs, beams and ceiling 
     { min: { x: -162, y: 131.5, z: -8 }, max: { x: -112, y: 140.1, z: 50 } },
   ],
-  unpainted: [{ min: { x: -161, y: 108, z: -8 }, max: { x: -113, y: 131, z: 47 } }],
+  unpainted: [{ min: { x: -161, y: 108, z: -8 }, max: { x: -113, y: 131, z: 47 } }, { min: { x: -121, y: 108, z: -29 }, max: { x: -98, y: 118, z: -5 } }],
   after, stops: { stop: 'Temple Street' }, walk,
-  // both ends, between the columns: the ledge to the north, the great roof to the south. Neither is dressed yet
+  // both ends: the wall stair to the north, in the arcade and out on the shelf, and the great roof to the south. Neither is dressed yet
   ways: [
-    { ...mark(-4.95, 3.7, 180), wide: 6.5, high: 4.4, over: 6, to: 'temple-ledge' }, { ...mark(4.2, 3.9, 180), wide: 5.7, high: 4.4, over: 6, to: 'temple-ledge' },
+    { ...mark(-3.85, -29.4, 180), wide: 2.9, high: 4.4, over: 3.7, to: 'temple-stair' }, { ...mark(2.25, -29.4, 180), wide: 5, high: 4.4, over: 6, to: 'temple-stair' },
     { ...mark(-5.05, 51.6, 12), wide: 6.4, high: 4.4, over: 6, to: 'temple-yard' },
   ],
   spots: {
     // where one arrives, the counter at the gold beater's, who gives work, something hidden
-    stop: mark(2.7, 12.9, -90), rise: mark(-2.6, 13, 0), trader: mark(-2.85, 6.5, -90), 'trader-keeper': mark(-5.35, 6.5, 90), contract: mark(-5.2, 17.3, -90), 'find 1': mark(-9.75, 31.2, 90),
+    stop: mark(2.7, 12.9, -90), rise: mark(-2.6, 13, 0), trader: mark(-2.85, 6.5, -90), 'trader-keeper': mark(-5.35, 6.5, 90), contract: mark(-5.2, 17.3, -90), 'find 1': mark(-9.75, 31.2, 90), 'find 2': mark(-2.9, -12.4, 90), 'find 3': mark(-10.2, 12.6, 90), 'find 4': mark(-7.35, 10.35, 0), 'find 5': mark(-8.2, 44.4, 90), 'find 6': { ...mark(-7.7, -11.9, 90), at: toCity(-7.7, LOFT.y + 0.05, -11.9) },
+    // where the ledge is most open: the telescope
+    lookout: mark(edge(-7.9) - 1.05, -7.9, 90),
     // a coil he lights at the candle rack; the flame stands under the hook
     coil: mark(-6.05, 11.85, -90), 'coil-hook': mark(-7.0, 11.85, 90),
-    north: mark(-2.6, 5.4, 0), hollow: mark(-2.6, 15, 0), burial: mark(-6.4, BURIAL.s, -90), south: mark(-2.6, 49.4, 180), paper: mark(-1.9, 36.6, -90), view: mark(2.6, 15.4, 90),
+    court: mark(1.5, -1, 180), arcade: mark(1.2, -15.5, 180), /* on foot: the landing of the wall stair, inside its shutter */ north: mark(2.25, -28.4, 0), hollow: mark(-2.6, 15, 0), burial: mark(-6.4, BURIAL.s, -90), south: mark(-2.6, 49.4, 180), paper: mark(-1.9, 36.6, -90), view: mark(2.6, 15.4, 90),
   },
 };

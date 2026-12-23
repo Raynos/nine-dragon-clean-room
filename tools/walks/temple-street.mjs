@@ -1,0 +1,43 @@
+// Temple Street, for somebody of level 8 after mission 6: he comes by the travel stop, beats the grave robbers and is paid, has tea, beats
+// the coffin thieves and the patrol, walks on his own feet from the
+// hollow over the ledge to the shutters at its end, looks out at the viewpoint, opens all six finds, gets up on the loft with two leaps and not with one,
+// and leaps at the rail in three places. On the ledge the page is closed and opened again.
+export const save = 'after-mission-6', as = { level: 8, coins: 200 };
+
+/** the street's own metres (src/districts/temple-street/where.ts): q across, + is to the gorge; s along, + is to the south. `turn`: 0 south, 90 the gorge, 180 north */
+const T = (-31.34 * Math.PI) / 180, C = Math.cos(T), S = Math.sin(T), at = (q, s, y = 0.1) => [-119 + q * C + s * S, 110 + y, -q * S + s * C], face = (turn) => T + (turn * Math.PI) / 180;
+const own = (v) => ({ q: (v.x + 119) * C - v.z * S, s: (v.x + 119) * S + v.z * C, y: v.y - 110 }), say = (v) => { const { q, s, y } = own(v); return `q ${q.toFixed(1)}, s ${s.toFixed(1)}, ${y.toFixed(2)} m up`; };
+/** on foot, by the keys, from one place to the next */
+const goes = async (w, way) => { for (const [q, s] of way) { const [x, , z] = at(q, s); await w.e.walk(x, z, 0.8, 14); const v = await w.is(); if (!w.check(`on foot to q ${q}, s ${s}`, Math.hypot(v.x - x, v.z - z) < 1.3 && v.hp > 0, say(v))) return false; } return true; };
+
+export default [
+  ['arrive', 150, (w) => w.arrives('temple-street/stop')],
+  ['trade', 25, (w) => w.counter(at(-2.85, 6.5), face(-90), 'gold beater\'s')],
+  ['gang', 120, (w) => w.gang('temple-street.robbers', at(-3, 25.4), face(0), { men: 3 })],
+  // ['tea', 25, (w) => w.counter(at(-6.05, 3.4), face(0), 'tea table')],
+  ['thieves', 120, (w) => w.gang('temple-street.coffins', at(-2.6, 42.6), face(0), { men: 3, pays: false })],
+  ['patrol', 120, async (w) => { await w.put(at(2, -4), face(180)); await goes(w, [[2.8, -8]]); await w.gang('temple-street.papers', at(2.6, -8.4), face(180), { men: 3, pays: false }); }],
+  ['ledge', 90, async (w) => {
+    await w.put(at(-2.6, 7), face(180)); await goes(w, [[-3.6, 3], [2.8, -1.5], [3, -9], [2.4, -14], [2.4, -27.6]]);
+    // (nobody comes through the shutter)
+    await w.p.keyboard.down('KeyW'); await w.wait(1500); await w.p.keyboard.up('KeyW'); const v = await w.is(); w.check('the shutter to the wall stair holds', own(v).s > -30.4, say(v)); await goes(w, [[2.4, -21.5], [2.2, -17], [-3.3, -17]]);
+    await w.again('in the arcade');
+  }],
+  ['view', 40, async (w) => {
+    const v0 = await w.is(); await w.put(at(5.6, -7.9), face(90), 1200); let v = await w.until((q) => q.use, 5); if (!w.check('there is something to do at the viewpoint', !!v.use, w.text(v))) return;
+    await w.key('KeyE'); await w.wait(2500); w.say('   it says:', await w.words(400)); await w.wait(9000); v = await w.is(); w.check('he has looked out, and it counts', v.xp > v0.xp || v.level > v0.level, `xp ${v0.xp} to ${v.xp}`);
+  }],
+  ['finds', 110, async (w) => {
+    for (const [q, s, turn, what] of [[-8.9, 31.2, -90, 'satchel behind the burner'], [-2, -12.4, -90, 'satchel by the bamboo'], [-9.3, 12.9, -90, 'box in the ash'], [-7.3, 11.4, 180, 'parcels behind the gifts'], [-7.2, 44.4, -90, 'case between the shops']]) await w.find(at(q, s), face(turn), what);
+  }],
+  ['loft', 60, async (w) => {
+    const up = async (twice) => {
+      await w.put(at(-0.9, -12), face(-90), 700); await w.p.keyboard.down('KeyW'); await w.wait(60); await w.p.keyboard.down('Space'); await w.wait(240); await w.p.keyboard.up('Space'); if (twice) { await w.wait(110); await w.p.keyboard.down('Space'); await w.wait(180); await w.p.keyboard.up('Space'); }
+      await w.wait(700); await w.p.keyboard.up('KeyW'); await w.wait(900); return w.is();
+    };
+    let v = await up(false); w.check('one leap does not take him up', own(v).y < 3.7, say(v)); v = await up(true); if (!w.check('two leaps do', own(v).y > 3.9 && own(v).q < -4.4, say(v))) return;
+    const was = v; const [x, , z] = at(-6.6, -11.9); await w.e.walk(x, z, 0.5, 5); v = await w.until((q) => q.use, 4); if (!w.check('the chest up there can be opened', !!v.use, w.text(v))) return; await w.key('KeyE'); v = await w.until((q) => q.xp > was.xp || q.level > was.level, 6); w.check('it gives something', v.xp > was.xp || v.level > was.level, `xp ${was.xp} to ${v.xp}`);
+    await goes(w, [[1, -11.4]]); v = await w.is(); w.check('and he is down again', own(v).y < 0.4 && v.hp > 0, say(v));
+  }],
+  ['leaps', 60, async (w) => { for (const [what, q, s] of [['the rail of the court', 3.6, -1.5], ['the rail of the shelf', 3, -13], ['the rail at its end', 2, -27.4], ['the rail of the hollow', 2.4, 21.5]]) await w.leaps(what, at(q, s), face(90), 109); }],
+];

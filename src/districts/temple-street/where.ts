@@ -23,8 +23,10 @@ export const BURIAL = { q: -10.5, s: 14.05, wide: 2.2, high: 2.7 } as const;
 export const HOUSES = [{ s: 7.73, front: -3.5, half: 2, high: 9.6, sign: 'gold-leaf' }, { s: 23.41, front: -3.5, half: 2.18, high: 9.6, sign: 'incense-coils' }, { s: 39.64, front: -3.6, half: 2.37, high: 9.6, sign: 'paper-offerings' }, { s: 48.19, front: -3.7, half: 2.57, high: 9.6, sign: 'coffins' }] as const;
 /** dressed from here to here along the hollow */
 export const PIECE = [1.8, 53.4] as const;
+/** and the ledge north of it, up to the wall stair's landing */
+export const LEDGE = [-29.9, 0.2] as const;
 /** where the floor ends at the gorge, along the hollow */
-const EDGE = [[-3, 6.9], [12, 6.9], [16, 5.5], [24, 5.1], [28, 4.3], [32, 3.6], [40, 3], [44, 2.3], [48, 1.6], [56, 1.4]] as const;
+const EDGE = [[-35.2, 3.3], [-29.4, 4.66], [-23.5, 5.7], [-17.6, 6.4], [-11.6, 6.83], [-5.6, 7.05], [-3, 6.9], [12, 6.9], [16, 5.5], [24, 5.1], [28, 4.3], [32, 3.6], [40, 3], [44, 2.3], [48, 1.6], [56, 1.4]] as const;
 export const edge = (s: number): number => { const i = Math.max(1, EDGE.findIndex(([z]) => z >= s)), [z0, q0] = EDGE[i - 1]!, [z1, q1] = EDGE[i]!; return q0 + ((q1 - q0) * (s - z0)) / (z1 - z0); };
 /** the table with paper gifts, against the gold beater's side: its middle, front to the south */
 export const GIFTS = { q: -5, s: 10.8 } as const;
