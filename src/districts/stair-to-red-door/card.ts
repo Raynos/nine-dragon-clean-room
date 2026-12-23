@@ -7,7 +7,7 @@ import { GATE, PIER, ROAD, TOP, Y } from './where';
 const spot = (x: number, y: number, z: number, degrees: number): Mark => ({ at: { x, y: y + .1, z }, facing: degrees * Math.PI / 180 }), F = PIER.foot + .1;
 export const card: Card = {
   id: 'stair-to-red-door', partOf: 'station-road', number: 24, name: 'Station Road',
-  stops: {},
+  open: true, stops: {},
   // (it ends a metre under the road: from there up it would take Station Road's own street, which lies over it)
   box: { min: { x: 117, y: Y - 3, z: -51 }, max: { x: 161, y: TOP - 1, z: -4.4 } },
   walk: [{ min: { x: 118, y: Y - 1, z: -44 }, max: { x: 161, y: Y + 9, z: -3.6 } }, { min: { x: 119, y: Y - 1, z: -47.5 }, max: { x: 140, y: TOP + 7, z: -30 } }, { min: { x: 128, y: TOP - 2, z: -52 }, max: { x: 137, y: TOP + 7, z: -42 } }],
