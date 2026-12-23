@@ -34,5 +34,6 @@ export interface Story {
   /** by step */ acts?: Readonly<Record<string, (t: Tools) => Act>>;
   /** not to be begun while one of these is running: both need the same ground */ apart?: readonly string[]; /** what the quest log says of it meanwhile */ kept?: string;
   /** it is over, and he is there: what they say and do now */ after?(t: Tools, /** it ended a moment ago */ fresh: boolean): Act;
+  /** what one may press there whatever the step is: a paper to read. Not while somebody speaks */ beside?(t: Tools): readonly Offer[];
   /** how it hurts nobody to leave: what it changed in the place is put back */ end?(t: Tools): void;
 }
