@@ -7,6 +7,7 @@ import { Run } from '../stories/run';
 import type { Story } from '../stories/story';
 
 const files = import.meta.glob<{ story: Story }>('../../one/stories/*/*.ts');
+/** also those that nobody has played through yet (Story.untried) */ const ALL = /[?&]stories=all\b/.test(globalThis.location?.search ?? '');
 export default {
   id: 'stories',
   async begin(o) {
@@ -16,7 +17,7 @@ export default {
     const next = async (): Promise<void> => {
       if (makes) return; makes = true; for (const run of [...later]) if (run.wanted && !over) { later.splice(later.indexOf(run), 1); try { await run.begin(); if (over) run.end(); else runs.push(run); } catch (e) { run.end(); without(run.quest.id, e); } } makes = false;
     };
-    void (async () => { for (const [path, get] of mine) try { const { story } = await get(); /* (he may have left while it was loading: whoever is made now, nobody ends) */ if (over) return; later.push(new Run(o, story)); } catch (e) { without(path, e); } await next(); })();
+    void (async () => { for (const [path, get] of mine) try { const { story } = await get(); /* (he may have left while it was loading: whoever is made now, nobody ends) */ if (over) return; if (story.untried && !ALL) continue; later.push(new Run(o, story)); } catch (e) { without(path, e); } await next(); })();
     o.mmo.follows = (id) => { quests.track(id); said = ''; o.soon(); };
     return {
       tick(dt) {

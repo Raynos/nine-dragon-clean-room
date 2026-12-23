@@ -142,14 +142,14 @@ function lift(t: Tools): Act {
   const leansBy = (g: THREE.Group, z: number): void => { t.props.group.add(g); g.scale.setScalar(1); leans(g, z); };
   // (he sits on it when somebody comes back to the place in the middle of this)
   rests({ ...TUNG, y: TUNG.y + 0.42 }); d.rotation.set(-PI / 2 + 0.46, 0, 0, 'YXZ');
-  const offer = { id: 'lift', at: lies, reach: 2.4, word: 'Lift', press: () => { if (hero.take({ id: 'door', kilos: 30, how: 'back' })) { has = true; up = 0; game.armed = false; game.sound('door', hero.pos); tung.goes(-2.6, 3.6, PI, 1.5); } } };
+  const offer = { id: 'lift', at: lies, reach: 2.4, word: 'Lift', press: () => { if (hero.take({ id: 'door', kilos: 30, how: 'back', flat: true })) { has = true; up = 0; game.armed = false; game.sound('door', hero.pos); tung.goes(-2.6, 3.6, PI, 1.5); } } };
   return {
     tick(dt) {
       if (t.quiet) gone += dt; if (gone > 0.5 && t.cast.has('tung') && !tung.walking) { if (tung.pos.z > 4) tung.goes(-2.6, 3.6, PI, 1.4); else if (tung.pos.z > 0.95) tung.goes(1.4, 0.9, PI, 1.4); else t.cast.hide('tung'); }
       if (!has) return; up = Math.min(1, up + dt * 2.2); if (hero.dead || game.fight.fighter.down || !hero.people.length || game.fight.fighting) { leave(); return; }
       if (Math.hypot(hero.pos.x - TO.x, hero.pos.z - TO.z) < 1.7 && hero.pos.y > -0.4) { has = false; hero.empty(); game.armed = true; t.props.group.add(d); d.scale.setScalar(1); brought(d); game.sound('door', d.position); t.done(); }
     },
-    draw() { if (!has) return; const b = him.sockets.back; if (d.parent !== b) { b.add(d); } const s = 1; d.scale.setScalar(s); d.position.set(0, -0.95 * up - 0.4 * (1 - up), 0.02); d.rotation.set(0.05, PI, 0); },
+    draw() { if (!has) return; const b = him.sockets.back; if (d.parent !== b) { b.add(d); } const s = 1; d.scale.setScalar(s); d.position.set(0, -0.95 * up - 0.4 * (1 - up), -0.1); d.rotation.set(0.1, PI, 0); },
     /* (at once: Tung talks on while he lifts it) */ offers: () => (has ? [] : [offer]), to: () => (has ? TO : lies),
     end() { if (has) { hero.empty(); has = false; game.armed = true; } if (d.parent !== t.props.group) t.props.group.add(d); },
   };

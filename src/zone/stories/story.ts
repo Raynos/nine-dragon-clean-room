@@ -20,6 +20,7 @@ export interface Tools {
   /** nothing of it is left to say */ readonly quiet: boolean;
 }
 export interface Story {
+  /** nobody has played it through on the page yet: only whoever says `?stories=all` in the address meets it */ untried?: true;
   quest: string;
   /** whoever has it to give: a name in `roles` */ giver: string;
   roles: Readonly<Record<string, Role>>;
