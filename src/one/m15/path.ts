@@ -94,19 +94,36 @@ export const walk: Beat = ({ game, fresh }) => {
 };
 
 const HEARD: Partial<Record<SzeEvent['type'], readonly [string, 'hers' | 'his']>> = { whirr: ['wind_rush', 'hers'], lands: ['land_heavy', 'his'], loose: ['hit_metal', 'hers'], falls: ['step_wood', 'his'], wound: ['grapple_hit', 'his'], hauled: ['grapple_zip', 'hers'], dragged: ['land', 'his'], swings: ['grapple_zip', 'hers'] };
-/** Neither can throw the other off and stay on. It ends when he no longer climbs back; then they hang there, side by side, and talk */
-export const sze: Beat = ({ game, tries }) => {
-  sits(game).hide(true); game.put('fight'); game.light.reset(); whole(game); const { hero, him, scene } = game; let talk: Playing | null = null; const who = (): string | null => says('m15/good-rope', game.line);
-  const fight = new SzeFight(game.fight, hero, { path: PATH, she: 0, tries, on: (e) => { const s = HEARD[e.type]; if (s) game.sound(s[0], s[1] === 'hers' ? fight.foe.pos : hero.pos); if (e.type === 'part' && e.part === 2) game.cue('stage-2'); } });
+/** the two of them on their line, with everything that is drawn for it; `ends` takes all of it off again */
+interface Tied { fight: SzeFight; draw(dt: number): void; ends(): void }
+function tied(game: Game, tries: number): Tied {
+  const { hero, him, scene } = game, fight = new SzeFight(game.fight, hero, { path: PATH, she: 0, tries, on: (e) => { const s = HEARD[e.type]; if (s) game.sound(s[0], s[1] === 'hers' ? fight.foe.pos : hero.pos); if (e.type === 'part' && e.part === 2) game.cue('stage-2'); } });
   // (her body, his on the rope, and the line itself; all three off again on every way out)
   const before = new Set(scene.children), view = new SzeView(game, fight), drawn = typeof document === 'undefined' ? null : new LinesView({ rope: fight.rope }, { hero, fight: game.fight, place: game.fight.place }, scene), update = Object.hasOwn(him, 'update') ? him.update : null; game.wears(fight.foe as Foe, view); game.light.edge?.on(view.group); const more = scene.children.filter((o) => !before.has(o)); drawn?.wears(null, him); drawn?.wears(fight.foe as Foe, view.body.body);
+  return { fight, draw(dt) { drawn?.draw(dt, hero.pos, game.camera); }, ends() { fight.stop(); view.stop(); if (update) him.update = update; else if (drawn) delete (him as { update?: unknown }).update; for (const o of more) o.removeFromParent(); whole(game); } };
+}
+/** the fight hands them on to the talk as they hang there: nothing is taken off and put on again between the two */
+const hang = new WeakMap<Game, Tied>();
+/** Neither can throw the other off and stay on. It ends when he no longer climbs back */
+export const sze: Beat = ({ game, tries }) => {
+  sits(game).hide(true); game.put('fight'); game.light.reset(); whole(game); const on = tied(game, tries), { fight } = on;
   const playing: Playing = {
-    duel: true, get hands() { return talk ? 'none' as const : 'all' as const; }, skip() { talk?.skip?.(); },
-    get prompt() { if (talk) return null; if (fight.winds >= 0) return { press: 'grapple' as const, text: 'Haul', hold: SZE.haul, far: fight.hauled }; const { rope } = fight; return rope.has && !rope.up && !rope.comes ? { press: 'jump' as const, text: 'Climb back' } : null; },
-    lens(): Lens | null { if (!talk) return null; const h = hero.pos, f = fight.foe.pos, z = (h.z + f.z) / 2, k = game.camera.aspect, by = who() === 'tao' ? h : who() === 'sze' ? f : null; return by ? shot(V(3.6, by.y + 1.75, by.z + (by === h ? 0.7 : -0.7)), V(by.x, by.y + 1.5, by.z), 34, k) : shot(V(5.4, h.y + 1.5, z + 1.6), V(1.8, h.y + 1.3, z), 46, k); },
-    tick(dt) { fight.tick(!talk && game.hand.isHeld('grapple')); if (fight.state === 'lost') return 'lost'; if (fight.state === 'won') talk ??= game.talk('good-rope'); return talk ? talk.tick(dt) : 'on'; },
-    draw(dt, k) { talk?.draw?.(dt, k); drawn?.draw(dt, hero.pos, game.camera); },
-    stop() { talk?.stop(); fight.stop(); view.stop(); if (update) him.update = update; else if (drawn) delete (him as { update?: unknown }).update; for (const o of more) o.removeFromParent(); whole(game); },
+    duel: true, hands: 'all',
+    get prompt() { if (fight.winds >= 0) return { press: 'grapple' as const, text: 'Haul', hold: SZE.haul, far: fight.hauled }; const { rope } = fight; return rope.has && !rope.up && !rope.comes ? { press: 'jump' as const, text: 'Climb back' } : null; },
+    tick() { fight.tick(game.hand.isHeld('grapple')); if (fight.state === 'won') { hang.set(game, on); return 'done'; } return fight.state === 'lost' ? 'lost' : 'on'; },
+    draw: (dt) => on.draw(dt), stop() { if (hang.get(game) !== on) on.ends(); },
+  };
+  return Object.assign(playing, { sze: fight });
+};
+/** They hang there, side by side, and talk. Whoever comes back to it hangs beside her at once, and has not to beat her twice */
+export const rope: Beat = ({ game }) => {
+  let on = hang.get(game); hang.delete(game); if (!on) { sits(game).hide(true); game.put('fight'); game.light.reset(); whole(game); on = tied(game, 0); on.fight.ends(); }
+  const { hero } = game, both = on, { fight } = both; let talk: Playing | null = null; const who = (): string | null => says('m15/good-rope', game.line);
+  const playing: Playing = {
+    duel: true, hands: 'none', skip() { talk?.skip?.(); },
+    lens(): Lens { const h = hero.pos, f = fight.foe.pos, z = (h.z + f.z) / 2, k = game.camera.aspect, by = who() === 'tao' ? h : who() === 'sze' ? f : null; return by ? shot(V(3.6, by.y + 1.75, by.z + (by === h ? 0.7 : -0.7)), V(by.x, by.y + 1.5, by.z), 34, k) : shot(V(5.4, h.y + 1.5, z + 1.6), V(1.8, h.y + 1.3, z), 46, k); },
+    tick(dt) { fight.tick(); if (fight.state === 'won') talk ??= game.talk('good-rope'); return talk ? talk.tick(dt) : 'on'; },
+    draw(dt, k) { talk?.draw?.(dt, k); both.draw(dt); }, stop() { talk?.stop(); both.ends(); },
   };
   return Object.assign(playing, { sze: fight });
 };

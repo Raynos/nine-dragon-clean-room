@@ -149,9 +149,11 @@ export class SzeFight {
     // ---- at the end the plank he stands on is the last one
     if (rope.comes && rope.has && !rope.over && rope.t > 0.3) rope.sends();
     if (rope.comes && !rope.has && hero.grounded && rope.rel(hero.pos).o < rope.path.wide && (this.lastT += DT) > 1.2) { this.lastT = 0; this.over = 0.35; }
-    this.beside = rope.has && rope.over && !rope.up ? this.beside + DT : 0; if (this.beside > SZE.hangs) { this.state = 'won'; this.tell({ type: 'won' }); }
+    this.beside = rope.both > 0 && !rope.up ? this.beside + DT : 0; if (this.beside > this.rests) { this.state = 'won'; this.tell({ type: 'won' }); }
   }
-  /** s that they hang there side by side, and he does not climb */ beside = 0; private was = false; private over = 0; private lastT = 0;
+  /** her fight is over already: both go down on the rope, and it is won as soon as they hang there. For whoever comes back to the talk */
+  ends(): void { this.part = 3; this.hauls = 1; this.foe.change(this.all, SZE.backs, this.floor()); this.foe.hold(1); this.rope.comes = true; this.over = 0.35; this.rests = 0.4; }
+  private rests: number = SZE.hangs; /** s that they hang there side by side, and he does not climb */ beside = 0; private was = false; private over = 0; private lastT = 0;
   /** off his feet and out: whoever is only shoved stops at a deadly edge (src/move/climber.ts, guardEdge) */
   private heaves(): void { const { hero, rope: { path } } = this; hero.drive(path.out.x * 7, path.out.z * 7, hero.grounded ? 3.2 : undefined); }
   /** that plank goes down */
