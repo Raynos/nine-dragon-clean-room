@@ -22,7 +22,7 @@ async function open(s: Shelf, option: string, paid: readonly string[]) {
   const zone = await Open.begin(base, [{ id: 'one', async begin(o) { run = new Run(o, story); await run.begin(); return { tick(dt) { run.tick(dt); run.cast.tick(dt); o.offers(run.offers()); }, end: () => run.end() }; } }]);
   /** (there is no floor of the hall in here: he is where he is put) */
   const stands = (x: number, z: number): void => { Object.assign(r.hero.pos, { x, y: 7.25, z }); }, go = (secs: number): void => { for (let i = 0; i < secs * 60; i++) zone.tick(1 / 60); }, press = (): string | undefined => { const use = zone.playing.use?.(); use?.press(); go(0.1); return use?.word; };
-  return { visit, quests, heard, cues, run, go, press, stands, fighter: r.fight.fighter, /** the button, held down so long */ holds(secs: number) { down = true; go(secs); down = false; }, step: () => quests.step(ID)?.id ?? null, end: () => zone.end() };
+  return { visit, quests, heard, cues, run, go, press, stands, fighter: r.fight.fighter, draws() { for (const x of game.extras) x.draw?.(0.1); }, /** the button, held down so long */ holds(secs: number) { down = true; go(secs); down = false; }, step: () => quests.step(ID)?.id ?? null, end: () => zone.end() };
 }
 const TWO = ['first-station.table', 'first-station.tag'], AT = [-51.45, -53.9] as const, BUNK = [-77.1, -10] as const;
 
@@ -38,10 +38,10 @@ describe('one bed, two men', () => {
     one.visit.file.hero.get(jobsPart).paid = {}; one.visit.keep(); one.end();
     const two = await open(s, option, []); two.stands(BUNK[0], -18); two.go(0.5); two.holds(1.5); expect(two.cues).toContain('guards-cap'); expect(two.step()).toBe('bunks'); two.stands(BUNK[0], -12); two.go(0.5); two.holds(1.5); expect(two.step()).toBe('bunks');
     two.stands(...BUNK); two.go(0.5); two.holds(1.5); expect(two.cues).toContain('looks-at-the-third'); two.go(12); expect(two.heard).toEqual([`${ID}/kau`]); expect(two.step()).toBe('men'); two.visit.keep(); two.end();
-    const three = await open(s, option, []); three.stands(...AT); three.go(0.2); expect(three.press()).toBe('Talk'); three.go(1); expect(three.heard).toEqual([`${ID}/table`, `${ID}/${option}`]); expect(three.quests.done(ID)).toBe(true); expect(three.quests.chose(ID, 'men')).toBe(option);
+    const three = await open(s, option, []); three.stands(...AT); three.go(0.2); expect(three.press()).toBe('Talk'); three.go(4); /* (told: five seconds in which nobody says anything) */ expect(three.heard.length).toBe(option === 'told' ? 1 : 2); three.go(2); expect(three.heard).toEqual([`${ID}/table`, `${ID}/${option}`]); expect(three.quests.done(ID)).toBe(true); expect(three.quests.chose(ID, 'men')).toBe(option);
     three.go(25); const { cast } = three.run; expect(cast.has('kau')).toBe(true); expect(cast.has('shum')).toBe(option === 'told'); if (option === 'told') expect(Math.abs(cast.get('shum').pos.x - cast.get('kau').pos.x)).toBeGreaterThan(0.35); three.visit.keep(); three.end();
     // a week later, and his own bunk
-    const four = await open(s, option, []); if (option === 'told') four.stands(...BUNK); else four.stands(...AT); four.go(1); expect(four.cues).toContain(option === 'told' ? 'eight-in-the-morning' : 'passing-by'); four.stands(...BUNK); four.go(0.2);
+    const four = await open(s, option, []); if (option === 'told') four.stands(...BUNK); else four.stands(...AT); four.go(1); expect(four.cues).toContain(option === 'told' ? 'eight-in-the-morning' : 'passing-by'); if (option === 'told') { four.go(20); four.draws(); expect(four.run.cast.get('shum').st.mode).toBe('down'); /* (nobody else moves him) */ expect(four.run.cast.has('shum')).toBe(false); expect(four.run.cast.get('kau').st.mode).toBe('sit'); } four.stands(...BUNK); four.go(0.2);
     four.fighter.hp = 5; expect(four.press()).toBe('Lie down'); await new Promise((r) => { setTimeout(r, 1500); }); expect(four.fighter.hp).toBe(four.fighter.maxHp); four.end();
   }, 90000);
 });
