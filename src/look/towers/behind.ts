@@ -12,6 +12,6 @@ export async function behind<K extends string>(url: string, list: Parameters<typ
   if (typeof document === 'undefined') return [];
   try {
     const all = await opened(url, list), h = hourAt(clock), k = 2 / Math.PI * sky, v = (c: readonly number[], by = k) => uniform(new THREE.Vector3(c[0] * by, c[1] * by, c[2] * by));
-    return (Object.keys(lamps) as K[]).map((id) => { const [lit, power] = lamps[id], m = towersOf(all[id], { place: (at, own) => own.add(at.xyz), far: (c) => c, air: { lit: uniform(lit), power: uniform(power), sky: v(h.sky), ground: v(h.sky, 0.3 * k), sun: v([0, 0, 0]), way: v([0, 1, 0], 1), rim: uniform(1e4) } }); m.name = `the city behind: ${id}`; return m; });
+    return (Object.keys(lamps) as K[]).filter((id) => all[id]?.length /* (a list may be empty: no home there sleeps) */).map((id) => { const [lit, power] = lamps[id], m = towersOf(all[id], { place: (at, own) => own.add(at.xyz), far: (c) => c, air: { lit: uniform(lit), power: uniform(power), sky: v(h.sky), ground: v(h.sky, 0.3 * k), sun: v([0, 0, 0]), way: v([0, 1, 0], 1), rim: uniform(1e4) } }); m.name = `the city behind: ${id}`; return m; });
   } catch (e) { console.warn('no city behind this place:', e); return []; }
 }
