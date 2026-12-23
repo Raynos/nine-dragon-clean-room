@@ -19,7 +19,7 @@ export default {
     const rows = (shut: () => void): Row[] => {
       const out: Row[] = []; for (const [id, p] of all.places) { const n = kept.filter((k) => k.place === id && !k.view).length, v = kept.filter((k) => k.place === id && k.view).length; if (n || v) out.push({ text: `${p.name}: ${n} of ${p.hidden} hidden things${p.views.length ? `, ${v} of ${p.views.length} views` : ''}` }); }
       if (!out.length) out.push({ text: 'Nothing here yet. What you find in the city stands on this shelf.' });
-      for (const { race, medal } of medals) out.push({ text: `${all.races.get(race) ?? 'A race'}: ${NAMES[medal]}${races.best[race] === undefined ? '' : `, ${races.best[race]!.toFixed(1)} s`}`, quiet: true });
+      for (const { race, medal } of medals) { const of = all.races.get(race), best = races.best[race]; out.push({ text: `${of?.name ?? 'Another game'}: ${NAMES[medal]}${best === undefined || !of?.best ? '' : `, ${of.best(best)}`}`, quiet: true }); }
       return [...out, { act: 'Back', main: true, do: shut }];
     };
     o.offers([{ id: 'home', at: home.look, reach: 1.6, word: home.word, press: () => o.menu((shut) => ({ id: 'home', title: 'What you have found', back: shut, rows: () => rows(shut) })) }]);
