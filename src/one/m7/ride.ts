@@ -9,6 +9,7 @@ import { CrowdView } from '../../crowd/view';
 import type { Foe } from '../../foes/foe';
 import { eyeBody } from '../../foes/eye-body';
 import { send } from '../../foes/kinds';
+import type { OwnKind } from '../../foes/mind';
 import type { HookMan } from '../../foes/kinds/hookman';
 import { kind as WINCHMAN, type Winchman } from '../../foes/kinds/winchman';
 import { PASSENGERS } from '../../hero/lift';
@@ -38,8 +39,11 @@ const TAKEN = new Set<number>(); for (const [x, z] of NAMED) { let best = -1, fa
 export const calm = (c: number): number => { const v = [c >> 16, (c >> 8) & 255, c & 255] as const, y = 0.3 * v[0] + 0.55 * v[1] + 0.15 * v[2]; return v.reduce<number>((n, q) => (n << 8) | Math.round(Math.min(255, (q + (y - q) * 0.4) * 1.15)), 0); };
 
 /** The last one of this mission is more than the same man in a gang: a player who goes by the signs needs 60 to 90 s for him, up here alone with him, and comes out of it alive.
- *  (Health alone doesn't do it: with 4.8, 5.6 and 7.5 times as much he fell after 48 to 59 s, at the third finishing blow, for each took two fifths of whatever he had) */
-const FOREMAN = { ...WINCHMAN, hp: WINCHMAN.hp * 8, ends: .1, dmg: .65 };
+ *  (Health alone doesn't do it: each finishing blow took two fifths of whatever he had. And with 86 times a common man's health the screen said 18,389 and 2,574, where
+ *  everybody else has 200: he has as much as the strongest bosses, and a hide that lets half of a cut through. As many blows as before.
+ *  With 0.65 of the harm the ordinary test player won 2 of 5; the story must go on here, so he does half, and that player wins at least 4 of 5: tests/one/m7-roof.test.ts) */
+const HIDE = 0.5;
+export const FOREMAN: OwnKind = { ...WINCHMAN, hp: 18, ends: 0.07, dmg: 0.5, mind: (f, b) => { const own = WINCHMAN.mind!(f, b), was = own.blow?.bind(own); own.blow = (x) => ({ amount: x.amount * HIDE, ...was?.(x) }); return own; } };
 /** where each side of the roof is: over the edge there he comes */
 const FROM: Record<Side, Vec> = { left: { x: 0, y: 0.05, z: -2.4 }, right: { x: 0, y: 0.05, z: 2.4 }, open: { x: -3.4, y: 0.05, z: 0 }, rails: { x: 3.4, y: 0.05, z: 0 }, 'walk-left': { x: 0, y: 0.05, z: -CAR.z - WALK.off }, 'walk-right': { x: 0, y: 0.05, z: CAR.z + WALK.off } };
 

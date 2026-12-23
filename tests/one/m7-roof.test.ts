@@ -11,6 +11,7 @@ import { OWN_IDS, send } from '../../src/foes/kinds';
 import type { HookMan } from '../../src/foes/kinds/hookman';
 import type { Winchman } from '../../src/foes/kinds/winchman';
 import { GridNav } from '../../src/foes/nav';
+import { FOREMAN } from '../../src/one/m7/ride';
 import { LEVEL, MOST, Roof, WALK, waves, type Side, type Wave } from '../../src/one/m7/roof-fight';
 import { box } from '../bot';
 import { Ring } from '../combat/ring';
@@ -30,7 +31,7 @@ async function bridge(n: Wave['bridge'], skill: Skill, seed: number, marked = fa
     if (r.hero.pos.y < Y - 4) { over++; r.fighter.hp -= r.fighter.maxHp * 0.08; r.hero.teleport({ x: 2.4, y: Y, z: 1 }); }
     const live = up.filter((f) => f.alive && !f.yielded), men = live.filter((f) => !drone(f)).length; most = Math.max(most, men);
     if (fight.markedBy) plan.marked = true;
-    for (const c of plan.tick(1 / 60, { men, drones: live.length - men, braked: !!boss?.braked })) { const f = send(fight, c.kind, LEVEL, { ...FROM[c.from] }); f.wake(); up.push(f); if (c.from.startsWith('walk-')) (f.mind as HookMan).across = true; if (c.kind === 'winchman') { boss = f.mind as Winchman; boss.brake = { x: 3.4, y: Y, z: 0 }; } }
+    for (const c of plan.tick(1 / 60, { men, drones: live.length - men, braked: !!boss?.braked })) { const f = c.kind === 'winchman' ? fight.spawn('cleaver_boy', LEVEL, { ...FROM[c.from] }, { own: FOREMAN }) : send(fight, c.kind, LEVEL, { ...FROM[c.from] }); f.wake(); up.push(f); if (c.from.startsWith('walk-')) (f.mind as HookMan).across = true; if (c.kind === 'winchman') { boss = f.mind as Winchman; boss.brake = { x: 3.4, y: Y, z: 0 }; } }
     return r.fighter.hp <= 0 || r.fighter.down || (plan.out && up.length > 0 && up.every((f) => !f.alive || f.yielded || (drone(f) && up.length > 1)));
   });
   return { won: done && !r.fighter.down && r.fighter.hp > 0, t: fight.time - t0, hp: r.fighter.hp / r.fighter.maxHp, over, gone, most, braked: !!(boss as Winchman | null)?.braked, came: up.length, marked: plan.marked };
@@ -58,9 +59,9 @@ describe('the roof of the lift', () => {
   });
   it('can be held by an ordinary player, bridge by bridge', { timeout: 100_000 }, async () => {
     const short: string[] = []; for (const w of waves) for (const [who, skill] of [['ordinary', ORDINARY], ['careless', CARELESS]] as [string, Skill][]) {
-      const all: Awaited<ReturnType<typeof bridge>>[] = []; for (let s = 1; s <= 3; s++) all.push(await bridge(w.bridge, skill, s, w.bridge === 3 && s === 3));
+      const all: Awaited<ReturnType<typeof bridge>>[] = []; for (let s = 1; s <= (w.bridge === 4 && who === 'ordinary' ? 5 : 3); s++) all.push(await bridge(w.bridge, skill, s, w.bridge === 3 && s === 3));
       if (process.env.SAY) process.stdout.write(`ROOF ${w.bridge} ${who}: ${all.map((x) => `${x.won ? 'won' : 'lost'} ${x.t.toFixed(0)}s hp ${(x.hp * 100).toFixed(0)} men ${x.came} over ${x.over} gone ${x.gone}${x.braked ? ' BRAKED' : ''}${x.marked ? ' marked' : ''}`).join(' | ')}\n`);
-      for (const x of all) expect(x.most).toBeLessThanOrEqual(MOST.men); if (who === 'ordinary' && (all.filter((x) => x.won).length < 2 || (w.bridge < 3 && all.some((x) => x.t > 45)))) short.push(`bridge ${w.bridge}`);
+      for (const x of all) expect(x.most).toBeLessThanOrEqual(MOST.men); if (who === 'ordinary' && (all.filter((x) => x.won).length < (w.bridge === 4 ? 4 : 2) || (w.bridge === 4 && all.some((x) => x.won && (x.t < 45 || x.t > 100))) || (w.bridge < 3 && all.some((x) => x.t > 45)))) short.push(`bridge ${w.bridge}`);
     }
     expect(short).toEqual([]);
   });
