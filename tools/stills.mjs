@@ -10,6 +10,8 @@
 //   wait=2                 so many seconds of the clock
 //   press=KeyE             a key          js='one.run.beat.id'   something to do there; what it gives back is printed
 //   shot=/path/a.png       a picture (.png or .jpg)
+//   save=/path/a.json      the page opens with this save. Without it with none: every opening begins with an empty store. The file: what js='JSON.stringify({...localStorage})'
+//                          printed, or Playwright's storageState
 //
 // A picture is taken only when the page has uncovered itself; if a beat holds it dark on purpose, that is said.
 // It ends when your pictures are there, with what the page said and its faults: 0 for well, 1 when something failed. Wishes without
@@ -36,12 +38,18 @@ const folder = join(process.env.STILLS_DIR ?? join(temp, 'nine-dragon-stills'), 
 const laneOf = (n) => join(folder, `lane-${n}.json`), others = () => [0, 1, 2, 3].map((n) => read(laneOf(n))).filter((l) => l && l.pid !== process.pid && alive(l.pid));
 const PLAIN = new Set(['go', 'shot']);
 
+/** a save handed over: { key: value }, from what a page printed or from Playwright's storageState */
+export function saveOf(text) {
+  let is = JSON.parse(text); if (typeof is === 'string') is = JSON.parse(is); if (Array.isArray(is?.origins)) is = Object.fromEntries(is.origins.flatMap((o) => o.localStorage ?? []).map((x) => [x.name, x.value]));
+  if (!is || typeof is !== 'object' || Array.isArray(is) || !Object.values(is).every((x) => typeof x === 'string')) throw new Error("save= needs a file with { key: text }, as js='JSON.stringify({...localStorage})' prints it"); return is;
+}
+
 /** what is asked for, from the words of the command */
 export function wishOf(words) {
   const wish = { page: null, view: '1280x720', steps: [] };
   for (const word of words) {
     const at = word.indexOf('='), what = word.slice(0, at), how = word.slice(at + 1);
-    if (what === 'page') wish.page = how; else if (what === 'view') wish.view = how; else if (what === 'alone') wish.alone = how !== '0';
+    if (what === 'page') wish.page = how; else if (what === 'view') wish.view = how; else if (what === 'alone') wish.alone = how !== '0'; else if (what === 'save') wish.save = saveOf(readFileSync(how, 'utf8'));
     else if (what === 'go' || what === 'wait') { if (!(Number(how) >= 0)) throw new Error(`${what} needs seconds: ${word}`); wish.steps.push([what, Number(how)]); }
     else if (what === 'press' || what === 'js') wish.steps.push([what, how]);
     else if (what === 'shot') { if (!/\.(png|jpe?g)$/.test(how)) throw new Error(`a picture ends in .png or .jpg: ${word}`); wish.steps.push([what, resolve(how)]); }
@@ -64,7 +72,7 @@ export function addressOf(page, port = PORT) {
 export function rounds(wishes, port = PORT) {
   const out = [];
   for (const one of wishes) {
-    const url = addressOf(one.page, port), plain = one.steps.every(([what]) => PLAIN.has(what)), same = plain && out.find((o) => o.plain && o.url === url && o.view === one.view);
+    const url = addressOf(one.page, port), plain = !one.save && one.steps.every(([what]) => PLAIN.has(what)), same = plain && out.find((o) => o.plain && o.url === url && o.view === one.view);
     if (same) same.wishes.push(one); else out.push({ url, view: one.view, plain, wishes: [one] });
   }
   for (const o of out) {
@@ -127,6 +135,11 @@ async function browser(n = 0) {
   const DO = {
     async set(_, w, h) { await send('Emulation.setDeviceMetricsOverride', { width: Number(w), height: Number(h), deviceScaleFactor: 1, mobile: false }); return ''; },
     async open(url) { const done = new Promise((yes) => { load = yes; }), is = await send('Page.navigate', { url }); if (is.errorText) throw new Error(`${url}: ${is.errorText}`); await Promise.race([done, pause(60)]); return ''; },
+    /** an empty store for that address, and the save in it that was handed over: all helpers' pages share this browser's (22 December: pictures opened in the place another had saved) */
+    async empty(url, save) {
+      await send('Storage.clearDataForOrigin', { origin: new URL(url).origin, storageTypes: 'local_storage,indexeddb,cache_storage,service_workers,websql' });
+      return save ? (await send('Page.addScriptToEvaluateOnNewDocument', { source: `if(location.origin===${JSON.stringify(new URL(url).origin)}&&!localStorage.length)for(const [k,v] of Object.entries(${JSON.stringify(save)}))localStorage.setItem(k,v)` })).identifier : '';
+    },
     async eval(code) { const is = await send('Runtime.evaluate', { expression: code, returnByValue: true, awaitPromise: true, userGesture: true }); if (is.exceptionDetails) throw new Error(is.exceptionDetails.exception?.description ?? is.exceptionDetails.text); return JSON.stringify(is.result?.value) ?? ''; },
     async press(code) { const key = /^Key[A-Z]$/.test(code) ? code[3].toLowerCase() : /^Digit\d$/.test(code) ? code[5] : code === 'Space' ? ' ' : code.length === 1 ? code : code.replace(/(Left|Right)$/, (x) => (/^Arrow/.test(code) ? x : '')), word = code.length === 1 && /[a-z]/i.test(code) ? `Key${code.toUpperCase()}` : code, windowsVirtualKeyCode = KEYS[code] ?? key.toUpperCase().charCodeAt(0);
       for (const type of ['keyDown', 'keyUp']) { await send('Input.dispatchKeyEvent', { type, key, code: word, windowsVirtualKeyCode, ...(type === 'keyDown' && key.length === 1 ? { text: key } : {}) }); if (type === 'keyDown') await pause(.06); } return ''; },
@@ -155,7 +168,7 @@ export const clean = (steps) => steps.every(([what, how]) => what !== 'press' &&
 /** May this wish go on in the page the last one left open? Opening is 15 s of a wish's 25. Only for the same address and window, only on the city's page, and only
  *  if it says itself where he stands (put) before its first picture: a mission's page has played on, and another helper's changes are not to be seen in it: another helper's wish goes on
  *  only after wishes that changed nothing (clean), and only if it was asked before the page was opened, so that the page holds what he had written by then. `alone=1` forbids it. */
-export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && last.ok && (last.who === whose(w) || (!!last.clean && w.at <= last.opened)) && last.view === w.view && same(last.url) === same(addressOf(w.page)) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
+export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && !w.save && !last.save && last.ok && (last.who === whose(w) || (!!last.clean && w.at <= last.opened)) && last.view === w.view && same(last.url) === same(addressOf(w.page)) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
   && w.steps.slice(0, first).some(([what, how]) => what === 'js' && /\bput\(/.test(how)); };
 /** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare (the line lets a page run in from 50 % and its 3 GB). A
  *  page of the city holds 5 GB: so both begin while the others hold under 12, and what is `up` goes on until all hold 16; at 20 the line would stop the run. The third begins at 60 % free and goes on to 56 (the lead,
@@ -205,7 +218,7 @@ async function take() {
       // (what goes on after the limit has no browser any more: `hers` refuses, and the one that slept is closed)
       let late = false, bell; const limit = new Promise((_, no) => { bell = setTimeout(() => { late = true; no(new Error(`given up after ${MOST} s, so that others get their turn (${shown ? 'the page was open' : 'the page had not opened'}). Ask for one place and one look at a time; go and wait are in seconds`)); }, MOST * 1000); });
       const work = async (ab) => {
-        const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); if (!next) { await answered(round.url, 30); await ab('open', round.url); }
+        const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); if (!next) { await answered(round.url, 30); await ab('empty', round.url, round.wishes[0].save); await ab('open', round.url); }
         const mission = /\/one\/?\?/.test(round.url), from = Date.now();
         if (mission) { const is = await uncovered(ab, 60); if (is === 'no game' || is === 'covered') throw new Late(`the page had not uncovered itself after 60 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
         shown = Date.now(); all(next ? `in a page that is open already, ${kept.who === whose(round.wishes[0]) ? 'yours' : `${kept.who}'s, who only stood and looked there`} (alone=1 opens it anew): ${round.url}` : `open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
@@ -235,7 +248,7 @@ async function take() {
       for (const w of round.wishes) { rmSync(join(folder, `wish-${w.id}.json`), { force: true }); write(join(folder, `done-${w.id}.json`), { ok, said: said[w.id], shared: round.wishes.length }); busy.delete(w.id); }
       at([]); last = Date.now(); going.delete(n);
       try { appendFileSync(join(folder, 'costs.txt'), `${JSON.stringify({ at: new Date().toTimeString().slice(0, 8), n, who: whose(round.wishes[0]), url: round.url.slice(0, 120), view: round.view, open: ((shown || last) - began) / 1000, steps: shown ? (last - shown) / 1000 : 0, asked: round.steps.reduce((t, x) => t + (x.what === 'go' || x.what === 'wait' ? x.how : 0), 0), kept: !!next, other: !!next && kept.who !== whose(round.wishes[0]), shots: round.steps.filter((x) => x.what === 'shot').length, ok, waited: (began - round.wishes[0].at) / 1000, wait: some.length })}\n`); } catch { /* only a note */ }
-      kept = { url: round.url, view: round.view, who: whose(round.wishes[0]), ok: ok && !faults && (round.wishes.length === 1 || round.plain), times: next ? kept.times + 1 : 1, opened: next ? kept.opened : began, clean: (!next || kept.clean) && round.wishes.every((w) => clean(w.steps)) };
+      kept = { url: round.url, view: round.view, who: whose(round.wishes[0]), ok: ok && !faults && (round.wishes.length === 1 || round.plain), times: next ? kept.times + 1 : 1, opened: next ? kept.opened : began, save: !!round.wishes[0].save, clean: (!next || kept.clean) && round.wishes.every((w) => clean(w.steps)) };
     }
   } finally { await ab('close').catch(() => ''); rmSync(laneOf(n), { force: true }); } };
   try { await Promise.all([0, 1, 2, 3].map(lane)); renew(); } finally { clearInterval(look); if (!next && read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }

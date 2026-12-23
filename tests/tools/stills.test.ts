@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, clean, follows, heavy, helps, home, most, portOf, queue, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, clean, follows, heavy, helps, home, most, portOf, queue, rounds, saveOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -15,6 +15,12 @@ test('begins a browser anew over 5 GB each, and keeps to two while a page run wa
   const at = mkdtempSync(join(tmpdir(), 'stills-line-')), says = (pid: number, o: object) => writeFileSync(join(at, `${pid}.json`), JSON.stringify(o)); expect(most(at)).toBe(4);
   says(1, { state: 'in', kind: 'pages', what: 'a walk' }); says(2, { state: 'waits', kind: 'types', what: 'types' }); says(3, { state: 'waits', kind: 'whole', was: 'pages', what: 'stills for everybody, kept open' }); expect(most(at)).toBe(4);
   says(4, { state: 'waits', kind: 'whole', was: 'pages', what: 'the walk' }); expect(most(at)).toBe(2); writeFileSync(join(at, 'wants.txt'), '[1000, 7]'); expect([most(at, 1_010_000), most(at, 1_030_000)]).toEqual([1, 2]);
+});
+
+test('takes a save as a page prints it or as Playwright keeps it, and shares no opening with it', () => {
+  const plain = '{"a":"1"}'; expect([saveOf(plain), saveOf(JSON.stringify(plain)), saveOf('{"origins":[{"origin":"x","localStorage":[{"name":"a","value":"1"}]}]}')]).toEqual([{ a: '1' }, { a: '1' }, { a: '1' }]);
+  expect(() => saveOf('[1]')).toThrow(/save=/); expect(() => saveOf('{"a":1}')).toThrow(/save=/);
+  const one = wish('1', 'page=/x', 'shot=/a.png'), two = { ...wish('2', 'page=/x', 'shot=/b.png'), save: { a: '1' } }; expect(rounds([one, two, wish('3', 'page=/x', 'shot=/c.png')]).map((r: { wishes: object[] }) => r.wishes.length)).toEqual([2, 1]);
 });
 
 test('puts a caller\'s third wish behind everybody\'s first two', () => {
