@@ -4,15 +4,16 @@ import type { Block } from '../../look/kit/block';
 import type { Paint } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
-import { plain } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
+import { stool } from '../../zone/stories/things';
 import { again, Paving, railSolid, ROOF, RUST, STAINED, WALL } from './again';
 import bodies from './bodies.json';
+import { arrows, booth, boothSolids, edgeLine, lineMap, mapSolid } from './booth';
 import { FOOT } from './card';
 import { PLAN, TOPS } from './plan';
 import { station, stationSolids } from './station';
 import { tap, tapSolid } from './tap';
-import { at, NORTH, PIER, ROOFS, STALLS, STANDS, TABLES } from './where';
+import { at, NORTH, PIER, ROOFS, STALLS, STANDS, stoolsOf, TABLES } from './where';
 
 const RAD = Math.PI / 180;
 
@@ -58,13 +59,13 @@ function also(b: Block): void {
   // round the legs of the high trestle: whoever waits there for the evening's first bowl
   for (const [name, x, z, turn, seed] of [['cart', -156.2, -46.6, 90, 14], ['crates', -153.2, -50, 20, 15], ['pot', -153.4, -48, 0, 16], ['gas', -158.6, -47.2, 0, 17], ['basket', -160.4, -43.6, 0, 18], ['carton', -159.4, -42.4, 30, 19]] as const) b.draw(name, [x, FOOT, z], turn, { seed });
   b.draw('lanterns', [-156, 256, -47.6], 0, { seed: 31, to: [-3, -0.4, 17], open: true });
-  // the platform's yellow line along the gorge's railing, worn and chipped, half a metre in
-  for (const { left: [x, z], right: [x1, z1] } of PLAN.fronts.filter((f) => f.id.startsWith('edge '))) {
-    const long = Math.hypot(x1 - x, z1 - z), dx = (x1 - x) / long, dz = (z1 - z) / long, n = Math.max(1, Math.round(long / 0.9)), piece = long / n;
-    for (let i = 0; i < n; i++) { const r = Math.abs(Math.sin(x * 7 + i * 5.3)), at = i * piece, wide = 0.05 + (r > 0.8 ? -0.018 : 0.01); if (r < 0.1) continue; b.walls.at([x + dx * at - dz * 0.55, FOOT, z + dz * at + dx * 0.55], Math.atan2(dx, dz) / RAD, () => b.walls.box([-wide, 0, r * 0.07], [wide, 0.007, piece - (1 - r) * 0.09], LINE, { skip: 'y' })); }
-  }
+  // the platform's yellow line along the gorge's railing, worn by feet, two arrows to the barrier, and the wall with the line map
+  for (const { left, right } of PLAN.fronts.filter((f) => f.id.startsWith('edge '))) edgeLine(b, left, right);
+  arrows(b); lineMap(b);
   // light that reaches the ground: before the shops, in the gate, and in the lane under the rails
   for (const [x, y, z, power] of [[-157, 2.7, -20.2, 34], [-175, 2.7, 8, 34], [-175, 2.7, 13.6, 34], [-184.2, 2.7, 8, 30], [-184.2, 2.7, 13.6, 30], [-184.2, 2.7, -12, 30], [-168.6, 4.4, -14.6, 44], [-169.8, 4.4, -9.4, 44], [-174, 3.4, -3, 34], [-180, 3.4, -1.6, 34], [-162.4, 3.2, -27.4, 34], [-157, 3.2, -31.4, 34], [-152.6, 3.4, -41.6, 38], [-158, 3.2, -40, 34]] as const) b.walls.lamp({ at: [x, FOOT + y, z], colour: [1, 0.7, 0.4], power, reach: 11, kind: 'lamp' });
+  // a knee-high wall where the low roofs end over a drop
+  for (const [x0, z0, x1, z1] of PARAPETS) { const l = Math.hypot(x1 - x0, z1 - z0), turn = Math.atan2(-(z1 - z0), x1 - x0) / RAD; b.walls.at([(x0 + x1) / 2, TOPS.low, (z0 + z1) / 2], turn, () => { b.walls.box([-l / 2, 0, -0.09], [l / 2, 0.5, 0.09], WALL, { bevel: 0.03 }); b.walls.box([-l / 2, 0.5, -0.13], [l / 2, 0.57, 0.13], STAINED, { bevel: 0.02 }); }); }
   // two bulbs under an enamel shade: on a bracket over the stools by the noodle wall, and on a post by the round tank on the gate's roof
   for (const [[x, y, z], [u, w], power] of BULBS) {
     b.walls.tube([[x, y, z], [u, y + 0.12, w]], 0.022, RUST, 6); b.walls.tube([[u, y + 0.12, w], [u, y, w]], 0.05, RUST, 8, true); b.walls.tube([[u, y, w], [u, y - 0.08, w]], 0.19, SHADE, 12, true); b.walls.tube([[u, y - 0.18, w], [u, y - 0.08, w]], 0.055, { scan: 'plain', tint: [1, 0.74, 0.42], glow: 0.9 }, 7, true);
@@ -82,12 +83,12 @@ function also(b: Block): void {
     b.draw('gas', at(s, s.wide / 2 + 0.3, 0.3), s.turn, { seed }); b.draw(i % 2 ? 'crates' : 'basket', at(s, -s.wide / 2 - 0.45, 0.45), s.turn + 10, { seed });
   }
   for (const [i, s] of STALLS.entries()) {
-    const seed = 140 + i * 9; b.draw('stall', at(s, 0, 0), s.turn, { seed, wide: s.wide, bare: true, out: 1.05 }); b.draw('awning', at(s, 0, -0.25, 2.9), s.turn, { seed, wide: s.wide + 0.7, reach: 2.3 }); const [x, y, z] = at(s, -1.7, 1.7, 2.5), [u, , w] = at(s, 1.7, 1.7);
-    b.draw('lanterns', [x, y, z], 0, { seed, to: [u - x, 0, w - z], open: true }); b.walls.lamp({ at: at(s, 0, 0.9, 2.1), colour: [1, 0.66, 0.34], power: 34, reach: 10, kind: 'lamp' }); b.draw('gas', at(s, s.wide / 2 + 0.3, 0.3), s.turn, { seed }); b.draw('basket', at(s, -s.wide / 2 - 0.45, 0.45), s.turn, { seed });
+    const seed = 140 + i * 9; b.draw('stall', at(s, 0, 0), s.turn, { seed, wide: s.wide, bare: true, out: 1.05 }); booth(b, s, i); for (const [q, p] of stoolsOf(s, i).entries()) b.walls.at(p, s.turn + q * 17 - 12, () => stool(b.walls));
+    if (i) b.draw('basket', at(s, -s.wide / 2 - 0.55, 0.45), s.turn, { seed }); else b.draw('gas', at(s, s.wide / 2 + 0.5, 0.3), s.turn, { seed });
   }
   // the homes under the stair's head, whose wall one looks at from the railing; and the southern block's wall by the deck
   facade(b, { left: [-140.1, -41.3], right: [-131.4, -32.6], from: 233.4, top: 249.9, seed: 43, bare: true }); facade(b, { left: [-152.45, 4.5], right: [-161.5, 4.5], from: 251.35, top: TOPS.low, seed: 44 });
-  for (const [x, y, z, power] of [[-141.4, 253.2, -33.6, 60], [-136.4, 246, -31.4, 70], /* and over the deck, under its lanterns */ [-157.4, 253.6, -1, 60], [-153, 253.2, -0.6, 44]] as const) b.walls.lamp({ at: [x, y, z], colour: [1, 0.74, 0.5], power, reach: 15, kind: 'lamp' });
+  for (const [x, y, z, power] of [[-141.4, 253.2, -33.6, 34], [-136.4, 246, -31.4, 70], /* and over the deck, under its lanterns */ [-157.4, 253.6, -1, 60], [-153, 253.2, -0.6, 44]] as const) b.walls.lamp({ at: [x, y, z], colour: [1, 0.74, 0.5], power, reach: 15, kind: 'lamp' });
   b.draw('lanterns', [-157, 255.6, -5.9], 0, { seed: 157, to: [1.6, 0.2, 10.4], open: true });
   // bowls that somebody has taken from the cooks, on the deck east of the square
   for (const [name, x, z, turn, seed] of [['crates', -152.4, -4.4, 10, 21], ['crates', -153.1, -5, 80, 22], ['basket', -152.2, 2.9, 0, 23], ['basket', -152.9, 3.3, 0, 24], ['carton', -153.6, -4.6, 20, 25], ['cart', -151.6, 0.6, 5, 27]] as const) b.draw(name, [x, FOOT, z], turn, { seed });
@@ -96,17 +97,17 @@ function also(b: Block): void {
   for (const [name, x, z, turn, seed] of [['cart', -162, -36.4, 40, 2], ['cart', -188.2, -1.2, 80, 5], ['crates', -172.2, 1.6, 0, 4], ['crates', -174.6, -19.8, 20, 7], ['pot', -161.9, -19.2, 0, 3], ['pot', -152, -19.2, 0, 6], ['carton', -188.6, 3.4, 30, 9], ['gas', -164.6, 3.7, 0, 8]] as const) b.draw(name, [x, FOOT, z], turn, { seed });
 }
 
-const LINE = plain([0.62, 0.31, 0.05], { grime: 0.75, wet: 0.3 });
 /** Nobody walks there, but everybody looks there: the ground past the railing by the Conductor and beyond the shutter on the road north, up to the edge.
  *  Four corners each, as Paving.quad takes them, and what stands on it: part, x, z, turn, seed */
 const BEYOND = [[[-147.2, -36.6], [-139.4, -39.2], [-132.2, -46.6], [-140.6, -57.4]], [[-132.2, -46.6], [-119, -62.6], [-126.4, -73.4], [-140.6, -57.4]], [[-119, -62.6], [-105.4, -76.6], [-111.6, -88], [-126.4, -73.4]], [[-139.5, -64], [-124.4, -75.6], [-128.6, -80], [-142, -79.6]], [[-150.6, -70.5], [-139.5, -64], [-142, -79.6], [-151.6, -78.6]]] as const;
 const LEFT = [['lampPost', -132.6, -50.6, 215, 6], ['lampPost', -121.8, -62.4, 215, 3], ['cart', -130.2, -54.4, 40, 14], ['crates', -134.4, -49.4, 45, 2], ['crates', -128.4, -55.8, 60, 5], ['gas', -133.2, -49.8, 0, 7], ['basket', -129.2, -56.9, 0, 12], ['carton', -127.2, -57.2, 20, 9], ['cistern', -124.6, -60, 45, 4], ['cistern', -126.4, -58.4, 45, 11], ['pot', -122.6, -61.4, 0, 6], ['crates', -138.8, -76.8, 0, 4], ['pot', -129.4, -77, 0, 9]] as const;
 const SHADE: Paint = { scan: 'metal-green', tint: [0.9, 1, 0.9], grime: 0.6, wet: 0.5 };
+/** from, to (x, z) */ const PARAPETS = [[-173, -17.88, -164, -17.88], [-172.88, -17.9, -172.88, -16.9], [-173, -6.12, -164, -6.12], [-173, 16.38, -164, 16.38], [-172.88, 16.4, -172.88, 15.4]] as const;
 /** the post by the tank on the gate's roof: x, z */ const MAST = [-171.6, -13.6] as const;
 /** a bracket's foot, where its lamp hangs (x, z), and how bright */
 const BULBS = [[[-169.5, FOOT + 2.9, 4.75], [-169.5, 2.9], 40], [[MAST[0], TOPS.low + 3.2, MAST[1]], [-169.9, -14.3], 60]] as const;
 /** lamp posts: x, z, turn, seed */
-const POSTS = [[-149.4, -47.4, 62, 6], [-139.6, -44.8, 200, 6], [-159.2, -21.9, -118, 3], [-154.6, -29.3, -125, 3], [-157.2, 3.8, 180, 5], [-186.2, 19.4, 130, 3]] as const;
+const POSTS = [[-149.4, -47.4, 62, 6], [-139.4, -43.3, 200, 6], [-159.2, -21.9, -118, 3], [-154.6, -29.3, -125, 3], [-157.2, 3.8, 180, 5], [-186.2, 19.4, 130, 3]] as const;
 export const shapes: Shapes = () => {
   const { look, solids, lamps, prints } = streetShapes(PLAN, also), floor = new Paving();
   look.wet = floor.shape; floor.strip(PLAN.way.map((p) => [p.at[0], p.at[2]] as const), 4.4, 4.4, FOOT);
@@ -121,6 +122,7 @@ export const shapes: Shapes = () => {
   for (const s of STANDS.slice(0, 4)) { const [x, , z] = at(s, 0.2, -2.1), h = s.turn * RAD / 2; stalls.push({ x, y: FOOT + 0.6, z, hx: 1.4, hy: 0.6, hz: 0.38, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }); }
   for (const [x, z] of TABLES) stalls.push({ x, y: FOOT + 0.4, z, hx: 0.36, hy: 0.4, hz: 0.36, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   for (const [x, z] of POSTS) stalls.push({ x, y: FOOT + 1.6, z, hx: 0.14, hy: 1.6, hz: 0.14, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
+  for (const [x0, z0, x1, z1] of PARAPETS) stalls.push({ x: (x0 + x1) / 2, y: TOPS.low + 0.28, z: (z0 + z1) / 2, hx: Math.abs(x1 - x0) / 2 + 0.1, hy: 0.28, hz: Math.abs(z1 - z0) / 2 + 0.1, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   stalls.push({ x: MAST[0], y: TOPS.low + 1.6, z: MAST[1], hx: 0.06, hy: 1.6, hz: 0.06, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   // (the cooks on the roofs)
   for (const [x, z, turn] of ROOFS) { const h = turn * RAD / 2; stalls.push({ x: x + Math.sin(turn * RAD) * 0.5, y: TOPS.low + 0.52, z: z + Math.cos(turn * RAD) * 0.5, hx: 1.5, hy: 0.5, hz: 0.5, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }); }
@@ -129,5 +131,5 @@ export const shapes: Shapes = () => {
   // (the gate's east wall stands 1.1 m further in than in the city's file of 910b377b: so it is drawn since then)
   const gate = { x: -165.12, y: FOOT + 2.5, z: -10.4, hx: 4.6, hy: 2.6, hz: 0.68, rot: { x: 0, y: Math.sin(65 * RAD / 2), z: 0, w: Math.cos(65 * RAD / 2) }, tone: 'wall' as const };
   const north = NORTH.map((f) => { const h = f.turn * RAD / 2; return { x: f.x + Math.sin(h * 2) * 0.17, y: FOOT + 1.8, z: f.z + Math.cos(h * 2) * 0.17, hx: 1.82, hy: 1.8, hz: 0.17, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }; });
-  return { look, lamps, prints, solids, ground: { solids: [...floor.solids, ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => railSolid(f, FOOT)), ...stalls, ...houses, ...north, gate, tapSolid, ...stationSolids()] } };
+  return { look, lamps, prints, solids, ground: { solids: [...floor.solids, ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => railSolid(f, FOOT)), ...stalls, ...houses, ...north, gate, tapSolid, mapSolid, ...boothSolids(STALLS), ...stationSolids()] } };
 };

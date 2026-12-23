@@ -3,6 +3,7 @@
 import { PROPS, type PropFacts } from '../../look/catalogue/catalogue';
 import { STATION } from '../../look/catalogue/station';
 import type { Block } from '../../look/kit/block';
+import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
@@ -12,6 +13,8 @@ import { FRONTS, NOTCH, PLAN } from './plan';
 import { CARTS, EDGE, out, ROWS, SEATS, STANDS, TABLES } from './where';
 
 const DEG = 180 / Math.PI;
+/** the bulbs' enamel */
+const SHADE: Paint = { scan: 'metal-green', tint: [0.9, 1, 0.9], grime: 0.6, wet: 0.5 };
 const CORNER = [[-191.7, 23.2], [-188, 16.8]] as const;
 
 function also(b: Block): void {
@@ -25,7 +28,9 @@ function also(b: Block): void {
   for (const s of ROWS) for (const o of [9, 15]) { const p = beside(s + 5, o); b.walls.lamp({ at: [p.x, TERRACE + 3.6, p.z], colour: [1, 0.72, 0.42], power: 34, reach: 11, kind: 'lamp' }); }
   // the cooks
   for (const s of STANDS) {
-    b.draw('stall', s.at, s.turn, { seed: s.seed, wide: s.wide, bare: true, out: 1.05 }); b.draw('awning', out(s, 0, -0.25, 2.9), s.turn, { seed: s.seed, wide: s.wide + 0.7, reach: 2.3 }); b.walls.lamp({ at: out(s, 0, 0.9, 2.1), colour: [1, 0.66, 0.34], power: 26, reach: 8, kind: 'lamp' });
+    b.draw('stall', s.at, s.turn, { seed: s.seed, wide: s.wide, bare: true, out: 1.05 }); b.draw('awning', out(s, 0, -0.25, 2.9), s.turn, { seed: s.seed, wide: s.wide + 0.7, reach: 2.3 }); b.walls.lamp({ at: out(s, 0, 0.9, 2.1), colour: [1, 0.66, 0.34], power: 36, reach: 8, kind: 'lamp' });
+    // (two bulbs under each awning that glow by themselves: from West Market, too far for the lamp, the stalls looked switched off)
+    for (const x of [-0.8, 0.8]) { const p = (y: number): V3 => out(s, x, 0.75, y); b.walls.tube([p(2.75), p(2.42)], 0.012, RUST, 4); b.walls.tube([p(2.42), p(2.34)], 0.15, SHADE, 10, true); b.walls.tube([p(2.24), p(2.34)], 0.055, { scan: 'plain', tint: [1, 0.74, 0.42], glow: 0.9 }, 7, true); }
     b.draw(s.seed % 2 ? 'gas' : 'crates', out(s, s.wide / 2 + 0.35, 0.3), s.turn, { seed: s.seed }); if (s.seed % 3 === 0) b.draw('basket', out(s, -s.wide / 2 - 0.45, 0.45), s.turn, { seed: s.seed });
   }
   // lanterns over each row, from post to post

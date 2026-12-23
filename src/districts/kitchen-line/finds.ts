@@ -13,7 +13,7 @@ export const finds: Finds = {
   ],
   hidden: [
     // up on the roofs, one on each side of the railway, behind the sheds (on the card's own two places stand the city's)
-    { id: 'cistern', look: 'red-chest', ...roof(-172.7, -12.6, 0), holds: { base: 'reed-hat', grade: 2 } }, { id: 'south-roof', look: 'parcels', ...roof(-171.5, 15.5, EAST), holds: { pockets: 7 } },
+    { id: 'cistern', look: 'red-chest', ...roof(-172.5, -17.2, 0), holds: { base: 'reed-hat', grade: 2 } }, { id: 'south-roof', look: 'parcels', ...roof(-171.5, 15.5, EAST), holds: { pockets: 7 } },
     // on the street: under the high trestle, behind the last cook, in the lane by the station, at the gate's foot
     { id: 'trestle', look: 'kitbag', paint: 'olive', on: spots['find 3']!, holds: { base: 'step-boots', grade: 1 } }, { id: 'last-cook', look: 'keepsake-box', on: spots['find 4']!, holds: { pockets: 5 } },
     { id: 'station-lane', look: 'suitcase', paint: 'brown', on: spots['find 5']!, holds: { pockets: 5 } }, { id: 'gate', look: 'bundle', paint: 'red', on: spots['find 6']!, holds: { pockets: 4 } },
