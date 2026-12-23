@@ -225,16 +225,16 @@ Boss names are the locked story's. Art names in the
 |------|-------------------------------------|--------|-----------|--------|
 | D1   | Dragon Gate Square, home, no boss   | 1–3    | O4        | Done   |
 | D2   | West Market (Luk)                   | 1–3    | O4        | Done   |
-| D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Live   |
+| D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Done   |
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Live   |
-| D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Live   |
-| D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Live   |
-| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Live   |
-| D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Live   |
-| D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Live   |
-| D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Live   |
-| D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Live   |
-| D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Live   |
+| D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Done   |
+| D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Done   |
+| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Done   |
+| D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Done   |
+| D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Done   |
+| D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Done   |
+| D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Done   |
+| D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Done   |
 | D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Live   |
 | D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Live   |
 | D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Live   |
