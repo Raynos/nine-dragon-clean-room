@@ -1,6 +1,6 @@
 // The Wall, its first part, by keys: from the quay's stop into the yard, up by the iron, along the wires on the roof, over the edge into the caged balcony, along
 // the ledge to the bricks, and whom he hears there. Then he is paid, the log says nothing more of it, and the page opened again finds him the same.
-export const save = 'after-mission-6', as = { level: 8, coins: 600 }, opens = ['riverside'], url = '?city=city';
+export const save = 'after-mission-6', as = { level: 8, coins: 600 }, opens = ['riverside'], url = '?city=city&stories=all';
 const ID = 'the-wall', KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** (src/districts/riverside/end-wall.ts, in the city's metres) */
 const YARD = [-73.23, -67.02], IRON = [-72.66, -70.93], ROOF = 77, LEDGE = 73.8, WINDOWS = [[-71.88, -74.62], [-71.17, -79.89]], DRAIN = [-76.34, -73.03], CAGE = [-75.85, -71.55], SHELF = [-77.25, -71.67], HERE = [-79.36, -72.04];

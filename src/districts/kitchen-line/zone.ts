@@ -8,6 +8,7 @@ import { each, workOf, type Camp, type Ground, type Job } from '../../zone/groun
 import { card, FOOT } from './card';
 import { finds } from './finds';
 import { people } from './people';
+import { TOPS } from './plan';
 import { at, STANDS } from './where';
 
 const RAD = Math.PI / 180, stall = STANDS[2]!, mark = (a: number, out: number, turn: number) => { const [x, , z] = at(stall, a, out); return { at: { x, y: FOOT + 0.02, z }, facing: (stall.turn + turn) * RAD }; };
@@ -17,6 +18,7 @@ const TAP = 'kitchen-line.tap', post = card.spots.camp!, man = (id: string, x: n
 const BOWLS = 'kitchen-line.bowls', deck = { x: -156.4, z: -0.7 }, PATROL = 'kitchen-line.patrol', beat = { x: -156, z: -31.6 }, TO = { x: -7.6, y: 0, z: 11.6 };
 const DECK = { min: { x: -166, y: FOOT - 1.5, z: -6 }, max: { x: -150.4, y: FOOT + 2.5, z: 4.6 } };
 const by = (m: { x: number; z: number }, facing: number) => (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: m.x + x, y: FOOT + 0.05, z: m.z + z }, facing }), thief = by(deck, -Math.PI / 2), guard = by(beat, Math.atan2(TO.x, TO.z)), from = (den: string) => (f: Foe): boolean => f.den === den;
+const ROOF = TOPS.low, LIFT = { x: -165.6, y: ROOF + 0.95, z: -5.4 };
 /** who stands there, by his name in people.ts */
 const who = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const zone: Ground = {
@@ -39,5 +41,8 @@ export const zone: Ground = {
     'kitchen-line.badge': (id) => ({ id, name: 'No badge in the yard', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: { x: beat.x, y: FOOT + 0.05, z: beat.z } }),
     'kitchen-line.open': (id) => ({ id, name: 'Keep the tap open', text: 'Beat them and those who come after', of: 6, counts: (f) => f.den === TAP, at: { x: post.at.x, y: FOOT + 0.05, z: post.at.z } }),
   }),
-  spots: { /** between two stools at the third stall of the yard, and the cook behind it */ noodles: mark(-0.24, 1.4, 180), 'noodles-keeper': mark(-0.35, -0.55, 0), /** where the lens stands while he eats: past the awning's posts */ 'noodles-lens': mark(1.21, 2.95, 180) },
+  // from the roof over the gate up to the edge of the railway bridge, where a boy takes the bowls for the train (people.ts, `takes-bowls`)
+  hoists: [{ id: 'kitchen-line.bowls-up', name: 'Bowls for the train', word: 'Pull up bowls for the train', start: { x: LIFT.x, y: ROOF + 0.06, z: LIFT.z - 1.5 }, facing: 0, tray: LIFT, window: 8.6, pulley: 10.4, post: { far: 0.95, from: 7.55 }, secs: 45,
+    loads: ['rice', 'soup', 'buns', 'rice', 'buns', 'soup'], medals: { bronze: 4, silver: 6, gold: 9 }, eye: { x: LIFT.x + 3.4, y: ROOF + 1.9, z: LIFT.z - 5.6 }, to: { x: LIFT.x, y: ROOF + 3, z: LIFT.z + 0.3 } }],
+  spots: { /** between two stools at the third stall of the yard, and the cook behind it */ noodles: mark(-0.24, 1.4, 180), 'noodles-keeper': mark(-0.35, -0.55, 0), /** where the lens stands while he eats: past the awning's posts */ 'noodles-lens': mark(1.21, 2.95, 180), /** the mender before the repair shop at the northern end. (A step to his side: right before him one asks about the key) */ bench: { at: { x: -149.93, y: FOOT + 0.02, z: -42.66 }, facing: -2.34 }, 'bench-keeper': { at: who('mender'), facing: 10 * RAD } },
 };

@@ -27,11 +27,26 @@ const way = (from: number, to: number, by: number): Vec[] => { const step = to >
 /** once the gang at the tap is beaten: one draws water, and two wait behind with what they carry */
 const tapAt = (out: number, side: number): Vec => { const a = TAP.turn * RAD; return { x: TAP.x + Math.sin(a) * out + Math.cos(a) * side, y: FOOT + 0.02, z: TAP.z + Math.cos(a) * out - Math.sin(a) * side }; };
 const queue = (['wash', 'pole', 'bag'] as const).map((does, i): Stands => ({ id: `tap-${i}`, at: tapAt(1.05 + i * 0.95, i * 0.14), facing: (TAP.turn + 180) * RAD, does, role: 'watcher', wears: i === 1 ? PORTER : COOK, beaten: ['kitchen-line.tap', 60] }));
+/** one of the street through their day: the same body and voice in every place, by the name */
+const day = (name: string, voice: NonNullable<Stands['voice']>, hours: readonly (readonly [from: number, to: number, at: Omit<Stands, 'id'> & { id: string }])[]): Stands[] => hours.map(([from, to, s]) => ({ ...s, name, voice, dry: true, hours: [from, to] as const }));
+/** the third stool of a round table, the one nobody else has */
+const freeAt = (t: number): { at: Vec; facing: number } => { const [x, z] = TABLES[t]!, a = ((t + 2) % 3) * 2.1 + x, p = { x: x + Math.cos(a) * 0.8, y: FOOT + 0.02, z: z + Math.sin(a) * 0.8 }; return { at: p, facing: look(p, x, z) }; };
+/** a stool before one of the stalls, by its number among the three, and a place on foot before it */
+const stool = (i: number, q: number): { at: Vec; facing: number } => ({ at: on(stoolsOf(STANDS[i]!, i)[q]!), facing: (STANDS[i]!.turn + 180) * RAD }), before = (i: number, a: number, out: number): { at: Vec; facing: number } => ({ at: on(at(STANDS[i]!, a, out)), facing: (STANDS[i]!.turn + 180) * RAD });
+/** Three with a day. The signalman is on the platform for the first train and the late ones, eats at noon with the porters, and has his soup by the pier when his shift is over. The bowl
+ *  washer scrubs behind the yard's stalls while the city eats, sits down when nobody does, and folds the cloths at night. The bone buyer haggles for the stock pots' bones before the
+ *  city is up, sleeps the noon away over a table, and at night waits for the train with the full bag */
+const DAYS: readonly Stands[] = [
+  ...day('Signalman', 'porter', [[5, 11, { id: 'signal-early', at: { x: -193.7, y: FOOT + 0.02, z: -6.2 }, facing: 1.35, does: 'over', role: 'watcher' }], [11, 14, { id: 'signal-noon', ...freeAt(1), does: 'bowl', role: 'sitter', seat: 0.3 }], [14, 20, { id: 'signal-late', at: { x: -193.2, y: FOOT + 0.02, z: 4.6 }, facing: 1.8, does: 'calls', role: 'watcher' }], [20, 24, { id: 'signal-soup', ...stool(5, 0), does: 'cup', role: 'sitter', seat: 0.3 }]]),
+  ...day('Bowl washer', 'granny', [[6, 14, { id: 'washes', ...before(2, 1.95, 0.35), does: 'wash', role: 'vendor' }], [14, 17, { id: 'washer-sits', ...stool(3, 0), does: 'cup', role: 'sitter', seat: 0.3 }], [17, 22, { id: 'washes-late', ...before(2, 1.95, 0.35), does: 'wash', role: 'vendor' }], [22, 1, { id: 'washer-folds', ...freeAt(3), does: 'fold', role: 'sitter', seat: 0.3 }]]),
+  ...day('Bone buyer', 'tiles', [[4, 10, { id: 'bones-early', ...before(0, 0.9, 1.05), does: 'haggles', role: 'customer' }], [10, 16, { id: 'bones-noon', ...freeAt(4), does: 'old', role: 'sitter', seat: 0.3 }], [16, 21, { id: 'bones-pier', ...before(6, 0.95, 1.05), does: 'haggles', role: 'customer' }], [21, 4, { id: 'bones-train', at: { x: -193.5, y: FOOT + 0.02, z: -0.4 }, facing: 1.5, does: 'bag', role: 'watcher' }]]),
+];
 export const people: People = {
   stands: [
-    ...cooks.slice(0, 5), ...guests.slice(0, 6), ...round.slice(0, 3), ...cooks.slice(5), roofs[0]!, ...guests.slice(6), ...round.slice(3), ...roofs.slice(1),
+    ...DAYS, ...cooks.slice(0, 5), ...guests.slice(0, 6), ...round.slice(0, 3), ...cooks.slice(5), roofs[0]!, ...guests.slice(6), ...round.slice(3), ...roofs.slice(1),
     { id: 'hair-waits', at: { x: -153.9, y: FOOT + 0.02, z: -41.9 }, facing: 34.3 * RAD, does: 'phone', role: 'watcher' }, { id: 'mender', at: { x: -150.9, y: FOOT + 0.02, z: -43.6 }, facing: 10 * RAD, does: 'calls', role: 'vendor', wears: COOK },
     { id: 'waits-train', at: { x: -193.4, y: FOOT + 0.02, z: -3 }, facing: 1.2, does: 'phone', role: 'watcher' }, { id: 'waits-bag', at: { x: -192.9, y: FOOT + 0.02, z: 1.7 }, facing: 1.9, does: 'bag', role: 'watcher' },
+    /* on the edge of the railway bridge, over the roofs: he takes the bowls off the lift (zone.ts, hoists) */ { id: 'takes-bowls', at: { x: -165.2, y: 278.03, z: -4.25 }, facing: Math.PI, does: 'over', role: 'watcher', dry: true, wears: COOK },
     ...north, ...queue,
   ],
   // (they turn round before the bend to the long tables, where a camp stands, and pass the Conductor's place at the northern end with 3 m between)
