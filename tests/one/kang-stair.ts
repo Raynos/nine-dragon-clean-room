@@ -11,24 +11,30 @@ import { M } from '../../src/metrics';
 import { Climber } from '../../src/move/climber';
 import { Moves } from '../../src/moves/moves';
 import { kangOn, type Kang } from '../../src/one/m3/kang';
+import { Doorway } from '../../src/one/m3/where';
+import type { Solid } from '../../src/core/place';
 import { yard } from '../move/hands';
 
 const STAIR = [block(-3.8, 3.8, -1, 0, 0, 3.2, 'floor'), block(-3.8, 3.8, 0, 6, -0.4, 0), ...steps(0, -5.1, 3.2 + 30 * 0.34, '-z', 30, 0.17, 0.34, 3.8), block(-3.8, 3.8, -6.1, -5.1, 13.4, 20.4, 'floor'), block(-4.2, -3.8, -6, 6, -0.4, 20.4), block(3.8, 4.2, -6, 6, -0.4, 20.4)];
-const MARKS = { kang: { at: { x: 0, y: 0, z: 0.62 }, facing: 0 }, 'before-kang': { at: { x: 0, y: 0, z: 2.4 }, facing: Math.PI } };
+/** the red door as it hangs in the city, on five steps of its own before a flat terrace; turned as the wall is (tests/one/m3-where.test.ts asks the city's plan for both) */
+export const RED = new Doorway({ x: 171.154, y: 192.7, z: 47.549 }, -47.194 * Math.PI / 180);
+const FRONT = [block(-8, 8, -1.2, -0.7, 0, 12, 'floor'), ...[0, 1, 2, 3, 4].map((i) => block(-1.6, 1.6, -0.8, -0.14 * i, 0, 1.16 + i * 0.36, 'floor')), block(-8, -1.15, -1, 5, -0.5, 0), block(1.15, 8, -1, 5, -0.5, 0), block(-1.15, 1.15, -1, 5, -0.6, -0.4)];
+const turned = (all: readonly Solid[], d: Doorway): Solid[] => all.map((b) => ({ ...b, ...d.to(b.x, b.y, b.z), rot: { x: 0, y: Math.sin(d.out / 2), z: 0, w: Math.cos(d.out / 2) } }));
+const marks = (d: Doorway) => ({ kang: { at: d.to(0, 0, 0.62), facing: d.out }, 'before-kang': { at: d.at.y ? d.to(0, -0.65, 3.2) : { x: 0, y: 0, z: 2.4 }, facing: Math.PI + d.out } });
 export type Now = { hand: Hand; t: number; n: number; /** to him (m) */ d: number; /** till his blow lands (s) */ left: number; /** it stands on the screen */ told: boolean; /** an empty breath */ breathes: boolean; tick: number };
 export type Way = (s: Now) => void;
-export async function fights(way: Way, o: { cap?: number; tries?: number; knows?: boolean; each?: (k: Kang) => void } = {}) {
-  const place = await yard(STAIR), hero = new Climber(place, { x: 0, y: 0.05, z: 2.4 }, Math.PI), fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(place.phys, { min: { x: -4, y: -6, z: -1 }, max: { x: 4, y: 3, z: 21 } }) });
+export async function fights(way: Way, o: { cap?: number; tries?: number; knows?: boolean; door?: Doorway; each?: (k: Kang) => void } = {}) {
+  const door = o.door ?? new Doorway(), MARKS = marks(door), place = await yard(o.door ? turned(FRONT, door) : STAIR), hero = new Climber(place, o.door ? door.to(0, -0.55, 3.2) : { x: 0, y: 0.05, z: 2.4 }, Math.PI + door.out), fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(place.phys, o.door ? { min: { x: door.at.x - 12, y: door.at.y - 2, z: door.at.z - 4 }, max: { x: door.at.x + 4, y: door.at.y + 3, z: door.at.z + 12 } } : { min: { x: -4, y: -6, z: -1 }, max: { x: 4, y: 3, z: 21 } }) });
   if (o.knows === false) fight.moves = new Moves(fight, { does: () => false });
   const shown: string[] = [], sounds: string[] = [], cues: string[] = [], hand = new Hand(), look = { yaw: 0, pitch: -0.12 };
   const game = { id: 'stair', scene: new THREE.Scene(), hero, fight, marks: MARKS, wears: () => {}, sound: (s: string) => sounds.push(s), cue: (s: string) => cues.push(s), show: (n: string, h: string) => { shown.push(`${n} ${h}`); return true; }, put: (m: keyof typeof MARKS) => { hero.teleport(MARKS[m].at as Vec, MARKS[m].facing); } } as unknown as Game;
-  const { kang, playing } = kangOn({ game, fresh: true, tries: o.tries ?? 0 } as unknown as Cue); let hurts = 0, least = 9, low = 0, began = -1; fight.on((e) => { if (e.type === 'hurt' || e.type === 'scathed') hurts++; });
+  const { kang, playing } = kangOn({ game, fresh: true, tries: o.tries ?? 0 } as unknown as Cue, door); let hurts = 0, least = 9, low = 0, began = -1; fight.on((e) => { if (e.type === 'hurt' || e.type === 'scathed') hurts++; });
   const end = (is: string, t: number) => { playing.stop(); return { is, t, heel: kang.heel, tried: kang.tried, hurts, hp: fight.fighter.hp / fight.fighter.maxHp, least, low, began, shown, cues, sounds, throws: sounds.filter((s) => s === 'land_heavy').length, left: fight.foes.length }; };
   for (let n = 0; n < (o.cap ?? 180) * 60; n++) {
     const f = kang.f, a = f.act, t = n / 60; hand.now += M.tick; hand.move.x = hand.move.y = 0;
     look.yaw = Math.atan2(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z) - Math.PI;
     way({ hand, t, n, d: Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z), left: a && !a.tell.struck && !a.tell.attack.feint ? a.tell.strikeAt - fight.time : Infinity, told: !!playing.prompt, breathes: !!a?.tell.attack.feint, tick: n });
-    fight.tick(hand, look); o.each?.(kang); if (fight.fighter.alive) least = Math.min(least, hero.pos.z); low = Math.max(low, hero.pos.z); if (began < 0 && kang.strikes) began = t;
+    fight.tick(hand, look); o.each?.(kang); const { z } = door.from(hero.pos); if (fight.fighter.alive) least = Math.min(least, z); low = Math.max(low, z); if (began < 0 && kang.strikes) began = t;
     const is = playing.tick(M.tick); if (is !== 'on') return end(is, t);
   }
   return end('on', o.cap ?? 180);

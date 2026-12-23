@@ -13,6 +13,7 @@ import { M } from '../../metrics';
 import { Moves } from '../../moves/moves';
 import { cut } from '../../moves/page/people';
 import { KANG } from './kang-look';
+import { Doorway } from './where';
 
 export const RULES = {
   /** where he stands (m, out from the sill), and where he is once his heel is over it; so many inches between the two */
@@ -73,7 +74,9 @@ export class Kang implements Mind {
   t = 0; private rest = 1.2; private z: number = RULES.stands; private openT = 0; private missed = 0; private empty = 0; private was: Foe['act'] = null; private eased = -1;
   /** how far down the stair he has to go (z, m), how long he has been on his way, and how long this stretch of it takes (s) */
   private sends: { to: number; t: number; next: number } | null = null;
-  constructor(readonly f: Foe, private readonly b: Grip, private readonly at: { x: number; y: number }, private readonly tells: (e: KangEvent) => void, private readonly weight: number = RULES.weighs[0]) {}
+  constructor(readonly f: Foe, private readonly b: Grip, private readonly at: { x: number; y: number }, private readonly tells: (e: KangEvent) => void, private readonly weight: number = RULES.weighs[0], /** where the sill lies; all numbers here are measured from it */ private readonly door = new Doorway()) {}
+  private puts(x: number, y: number, z: number): void { this.f.fight.hero.teleport(this.door.to(x, y, z)); }
+  private drivesOut(): void { const d = this.door.dir(0, RULES.thrown.pace); this.f.fight.hero.drive(d.x, d.z); }
   /** inches he has given */
   get heel(): number { return Math.max(0, this.stood - 1); }
   get over(): boolean { return this.heel >= RULES.inches; }
@@ -85,37 +88,37 @@ export class Kang implements Mind {
   get spot(): number { return RULES.stands + ((RULES.over - RULES.stands) * this.heel) / RULES.inches; }
 
   tick(): void {
-    const { f } = this, { fighter, hero } = f.fight, h = hero.pos;
+    const { f, door } = this, { fighter, hero } = f.fight, h = door.from(hero.pos), me = door.from(f.pos);
     this.t += DT; this.openT -= DT; f.hookRest = 9; // (nothing moves him: no hook either)
     if (this.over) return;
     if (!this.strikes && (this.tried >= RULES.tries || this.t > RULES.waits)) { this.strikes = true; this.rest = 0.9; }
     // past him, over him, or in a dash right at him: the bar comes down like a gate
-    const near = Math.hypot(h.x - f.pos.x, h.z - f.pos.z), dashes = hero.st === 'dodge' && (this.breathes ? near < 3.4 : near < 1.5 && h.z < f.pos.z + 1.4);
+    const near = Math.hypot(h.x - me.x, h.z - me.z), dashes = hero.st === 'dodge' && (this.breathes ? near < 3.4 : near < 1.5 && h.z < me.z + 1.4);
     if (!this.sends && fighter.alive && (h.z < RULES.gate || dashes)) this.throws(this.breathes ? RULES.thrown.cut : RULES.thrown.dash);
     this.drives();
     // (and whatever he was in the middle of, a wall or a leap: not one step further than this)
-    if (fighter.alive && h.z < RULES.gate - 0.02) { hero.teleport({ x: h.x, y: h.y, z: RULES.gate }); hero.drive(0, RULES.thrown.pace); }
+    if (fighter.alive && h.z < RULES.gate - 0.02) { this.puts(h.x, h.y, RULES.gate); this.drivesOut(); }
     const a = f.act; if (a && a !== this.was) this.tells('swings');
     if (!a && this.was?.tell.attack.feint) { this.empty++; this.rest = RULES.breath; }
     this.was = a;
   }
   /** in short stretches, as soon as his feet are on something: a long one would end over the edge of the first step */
   private drives(): void {
-    const s = this.sends, { fighter, hero } = this.f.fight, h = hero.pos; if (!s) return;
+    const s = this.sends, { fighter, hero } = this.f.fight, h = this.door.from(hero.pos); if (!s) return;
     const left = s.to - h.z;
     if ((s.t += DT) > 2.5 || left < 0.2 || !fighter.alive) { this.sends = null; return; }
     // over him, or up the wall beside the door: off it, and out through the air till there is something under his feet
-    if (hero.st !== 'move' && hero.st !== 'stun') hero.teleport({ x: h.x, y: h.y, z: Math.max(h.z, RULES.gate) });
-    if (!hero.grounded) { hero.drive(0, RULES.thrown.pace); return; }
+    if (hero.st !== 'move' && hero.st !== 'stun') this.puts(h.x, h.y, Math.max(h.z, RULES.gate));
+    if (!hero.grounded) { this.drivesOut(); return; }
     if (s.t < s.next) return;
     const far = Math.min(1.1, left), secs = far / RULES.thrown.pace;
-    if (fighter.step(Math.atan2(clamp(this.at.x - h.x, -1, 1), left), far, secs)) s.next = s.t + secs;
+    if (fighter.step(this.door.out + Math.atan2(clamp(this.at.x - h.x, -1, 1), left), far, secs)) s.next = s.t + secs;
   }
   private throws(steps: number, costs = true): void {
     if (this.sends) return;
     this.sends = { to: RULES.thrown.from + steps * RULES.thrown.run, t: 0, next: 0 }; if (!this.strikes) this.tried++;
     this.thrown++; this.tells('click'); this.tells('throws');
-    if (costs) this.f.fight.fighter.scathe('the iron bar', RULES.costs, { x: 0, y: 0, z: 1 }, 0, 'stagger');
+    if (costs) this.f.fight.fighter.scathe('the iron bar', RULES.costs, { y: 0, ...this.door.dir(0, 1) }, 0, 'stagger');
   }
   fight(): boolean {
     const { b, f } = this;
@@ -150,36 +153,36 @@ export class Kang implements Mind {
   move(): boolean {
     const { f, b } = this;
     this.z += (this.spot - this.z) * (1 - Math.exp(-9 * DT));
-    b.put({ x: this.at.x, y: this.at.y + M.bodySkin, z: this.z }); f.grounded = true;
+    b.put(this.door.to(this.at.x, this.at.y + M.bodySkin, this.z)); f.grounded = true;
     return true;
   }
 }
 
 /** low beside the sill: his heel, the brass, and what is left between the two. The gap is the picture, so it stands in the middle of it */
-export const shoes = (z: number, side = 1): Lens => {
+export const shoes = (z: number, side = 1, door = new Doorway()): Lens => {
   const mid = z / 2, eye = { x: 1.12 * side, y: 0.21, z: mid + 0.5 }, at = { x: 0, y: 0.1, z: mid }, dx = at.x - eye.x, dz = at.z - eye.z;
-  return { eye, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(at.y - eye.y, Math.hypot(dx, dz)) }, fov: 40, near: 0.05 };
+  return { eye: door.to(eye.x, eye.y, eye.z), look: { yaw: door.out + Math.atan2(-dx, -dz), pitch: Math.atan2(at.y - eye.y, Math.hypot(dx, dz)) }, fov: 40, near: 0.05 };
 };
-const kind = (made: (m: Kang) => void, at: { x: number; y: number }, tells: (e: KangEvent) => void, weight: number): OwnKind => ({
+const kind = (made: (m: Kang) => void, at: { x: number; y: number }, tells: (e: KangEvent) => void, weight: number, door: Doorway): OwnKind => ({
   id: 'sergeant', family: 'gang', name: 'Kang', zh: '', levels: [1, 20], outline: '', asks: 'Stand still, and hold your blade up.', /* (so many that the screen shows neither a bar nor a number: `endless`, src/mmo/hud/target.ts) */ hp: 1e5, speed: 0, keep: 2, poise: 1e4, radius: 0.36, height: 1.76, elite: true,
-  attacks: [BLOWS[0].a], mind: (f: Foe, b: Grip) => { const m = new Kang(f, b, at, tells, weight); made(m); return m; },
+  attacks: [BLOWS[0].a], mind: (f: Foe, b: Grip) => { const m = new Kang(f, b, at, tells, weight, door); made(m); return m; },
 } as OwnKind);
 
 /** the quest's own words for it */
 const TASK = quest.steps.find((s) => s.id === 'one-step')!.text;
 /** the fight as the page plays it, and `kang` for a test that wants to look at him */
-export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tries'>): { kang: Kang; playing: Playing } {
+export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tries'>, door = new Doorway()): { kang: Kang; playing: Playing } {
   const { fight, marks } = game; if (fresh) game.put('before-kang');
   fight.moves ??= new Moves(fight, { does: (id) => id === 'stop' });
-  const at = marks.kang?.at ?? { x: 0, y: 0, z: RULES.stands }; let mind!: Kang, look = 0, side = 1, left: number = RULES.after, on = true;
-  const f = fight.spawn('cleaver_boy', fight.fighter.level, { x: at.x, y: at.y, z: RULES.stands }, { own: kind((m) => { mind = m; }, at, (e) => {
+  const at = marks.kang ? door.from(marks.kang.at) : { x: 0, y: 0, z: RULES.stands }; let mind!: Kang, look = 0, side = 1, left: number = RULES.after, on = true;
+  const f = fight.spawn('cleaver_boy', fight.fighter.level, door.to(at.x, at.y, RULES.stands), { own: kind((m) => { mind = m; }, at, (e) => {
     if (e === 'click') game.sound('table_tap', f.chest);
     // (his own words for it, "Feet first.": the page has them for a new try, and says them then by itself)
     if (e === 'throws' && !tries && !mind.stood && mind.thrown === RULES.says) game.cue('again');
     if (e === 'throws') game.sound('land_heavy', f.pos);
-    if (e === 'inch' || e === 'over') { look = RULES.shoes * (e === 'over' ? 1.5 : 1); side = fight.hero.pos.x > 0 ? -1 : 1; game.sound('step_stone', f.pos); }
+    if (e === 'inch' || e === 'over') { look = RULES.shoes * (e === 'over' ? 1.5 : 1); side = door.from(fight.hero.pos).x > 0 ? -1 : 1; game.sound('step_stone', f.pos); }
     if (e === 'over') { fight.slow(0.35, 0.6); game.show('door', 'down'); }
-  }, RULES.weighs[Math.min(tries, RULES.weighs.length - 1)]), facing: 0, committed: true });
+  }, RULES.weighs[Math.min(tries, RULES.weighs.length - 1)], door), facing: door.out, committed: true });
   f.wake();
   // (the sergeant's stick has a live tip: this is a plain bar)
   for (const o of dressed(game, f, KANG).body.sockets.gripR.children) if (o instanceof THREE.Mesh) o.material = IRON;
@@ -190,9 +193,11 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
     // (the task alone, and under it as his bar what is left of the way to the sill)
     hands: 'all', duel: true, only: true, get todo() { return { text: TASK, share: 1 - mind.heel / RULES.inches }; },
     tick(dt: number) { if (fight.fighter.down || game.hero.dead) return 'lost' as const; if (!mind.over) return 'on' as const; return (left -= dt) <= 0 ? 'done' as const : 'on' as const; },
-    lens(dt: number) { return (look -= dt) > 0 ? shoes(mind.spot, side) : null; },
+    lens(dt: number) { return (look -= dt) > 0 ? shoes(mind.spot, side, door) : null; },
     get prompt() { return mind.hints ? { press: 'parry' as const, text: 'Stand still. Block.' } : null; },
     stop() { on = false; if (!f.gone) fight.remove(f); },
   } as Playing & { only: true; todo: { text: string; share: number } } };
 }
 export const kang: Beat = (c) => kangOn(c).playing;
+/** the same in the city, before a door that looks some other way */
+export const kangAt = (door: Doorway): Beat => (c) => kangOn(c, door).playing;
