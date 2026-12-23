@@ -10,7 +10,7 @@ import { bridge } from './bridge';
 import drum from './drum.json';
 import { furnish, loose, market, pillars, type Left } from './furnish';
 import { hung } from './hung';
-import { home, ring } from './ring';
+import { home, homes, ring } from './ring';
 import { AT, TURN, round } from './where';
 
 type Row = readonly (number | readonly number[])[];
@@ -74,9 +74,15 @@ function shell(s: Set4): void {
   }
 }
 const turned = (b: Solid): Solid => { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }, h = (TURN * RAD) / 2, a = Math.atan2(q.y, q.w) + h; return { ...b, x: b.z, z: -b.x, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; };
+/** what it is made of, in the order of building */
+const PARTS: readonly ((s: Set4) => void)[] = [
+  (s) => { walls(s); shell(s); gates(s); }, (s) => { market(s, true); pillars(s); lights(s); }, trade, (s) => { ring(s); bridge(s); }, ...[0, 1, 2, 3].map((k) => (s: Set4) => homes(s, k)), hung,
+];
+/** Every part has a shape of its own, with a pause after it: all in one go held the game up for seconds as he came near */
+const pause = (): Promise<void> => new Promise((done) => { setTimeout(done, 16); });
 export async function load(_: Asked): Promise<Looks> {
-  let left: Left = { tables: [], loads: [] }; const s = new Set4(), all = new THREE.Group(); all.rotation.y = TURN * RAD;
-  s.shape.at([0, 0, 0], TURN, () => { walls(s); shell(s); gates(s); left = furnish(s); market(s, true); pillars(s); trade(s); lights(s); ring(s); bridge(s); hung(s); }); s.wet.at([0, 0, 0], TURN, () => water(s));
-  all.add(...await loose(left));
-  return { at: AT, look: { shapes: { all: s.shape }, wet: s.wet }, things: [all], lamps: s.shape.lamps, solids: s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD })), ground: { solids: s.solids.map(turned) } };
+  let left: Left = { tables: [], loads: [] }; const all = new THREE.Group(), sets: Set4[] = [], floor = new Set4(); all.rotation.y = TURN * RAD;
+  for (const part of [(s: Set4): void => { left = furnish(s); }, ...PARTS]) { const s = new Set4(); s.shape.at([0, 0, 0], TURN, () => part(s)); sets.push(s); await pause(); }
+  floor.wet.at([0, 0, 0], TURN, () => water(floor)); all.add(...await loose(left));
+  return { at: AT, look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])), wet: floor.wet }, things: [all], lamps: sets.flatMap((s) => s.shape.lamps), solids: sets.flatMap((s) => s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD }))), ground: { solids: sets.flatMap((s) => s.solids.map(turned)) } };
 }

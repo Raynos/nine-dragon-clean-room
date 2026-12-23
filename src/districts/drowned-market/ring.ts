@@ -46,10 +46,13 @@ function bays(s: Set4): void {
   lamp(THROUGH, 33.5, 1, WARM); lamp(THROUGH, 39.5, -1, COLD);
   const [x, z] = round(THROUGH, 41.5); shape.at([x, y, z], THROUGH + 180, () => { shape.at([0, 3.7, 0.16], 0, () => neonSign(shape, '茶', { size: 0.9, colour: TEAL, power: 10 })); for (const side of [-1, 1]) shape.at([side * 2.5, 0, 0.05], 0, () => pipes(shape, { from: 0, to: 9, count: 3, radius: 0.05 })); });
 }
-/** the whole ring: homes, the rail at its edge, what is laid on its floor */
+/** a quarter of the homes, every fourth one: they are the most work, so look.ts builds them in turns */
+export function homes(s: Set4, turn: number): void {
+  const { y, front, bay } = RING; for (const [i, [deg, high]] of HOMES.entries()) { if (i % 4 !== turn) continue; const [x, z] = round(deg, front); s.shape.at([x, y, z], deg + 180, () => home(s, deg, high, i)); if (i % 4 === 1) net(s, deg - bay / 2, y + 4.6, i); }
+}
+/** the ring but for its homes: the bays without one, the piers, the rail at its edge, what is laid on its floor */
 export function ring(s: Set4): void {
   const { shape } = s, { y, front, edge, bay } = RING;
-  for (const [i, [deg, high]] of HOMES.entries()) { const [x, z] = round(deg, front); shape.at([x, y, z], deg + 180, () => home(s, deg, high, i)); if (i % 4 === 1) net(s, deg - bay / 2, y + 4.6, i); }
   bays(s);
   for (let k = 0; k < 32; k++) {
     const deg = k * bay, r = (n: number): number => hash2(k + 500, n), [px, pz] = round(deg, front - 0.05);

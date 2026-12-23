@@ -34,7 +34,7 @@ export function furnish(s: Set4): Left {
   // (the sign is teal, and pink where it is broken, as in picture 11: the only colours in here, on the pillars and in the water)
   shape.lamp({ at: [-2.5, 2.9, -Z + 0.7], colour: TEAL, power: 18, reach: 15, kind: 'sign' }); shape.lamp({ at: [-0.3, 3, -Z + 0.6], colour: [1, 0.14, 0.38], power: 13, reach: 13, kind: 'sign' });
   // (and a warm one before the counter: whoever sits there has a face, and the sign only an edge of her)
-  shape.lamp({ at: [0.7, 1.42, -Z + 3.7], colour: [1, 0.86, 0.88], power: 9, reach: 6, kind: 'room' });
+  shape.lamp({ at: [0.7, 1.8, -Z + 3.6], colour: [1, 0.86, 0.88], power: 8, reach: 4.5, kind: 'room' });
   // lamps at the height of a knee, under black shades: the water is lit, and nothing above a belt
   for (const [x, z] of [[-6.6, -7], [6.6, -7], [-7.6, 0], [7.6, 0.4], [-6, 6.8], [6, 6.6], [0, -10.6], [-2.4, 11.6], [2.6, 17]] as const) knee(s, x, z);
   const tables: Table[] = [], loads: Load[] = [];
@@ -44,7 +44,7 @@ export function furnish(s: Set4): Left {
     s.solids.push({ x, y: 0.4, z, hx: 1, hy: 0.4, hz: 0.45, rot: turn('y', a), tone: 'wall' }); tables.push({ x, z, a });
   }
   for (let k = 0; k < 12; k++) if (k % 6) { const deg = k * 30, [x, z] = round(deg, 14); shape.at([x, TOP, z], deg + 180, () => goods(s, k)); loads.push(...laid(k)); }
-  loads.push(...afloat(), ...hungThings()); return { tables, loads };
+  loads.push(...afloat(), ...sold(), ...hungThings()); return { tables, loads };
 }
 /** what is a thing and no box: stools, the painted sign, her poster */
 export const loose = async ({ tables, loads }: Left): Promise<THREE.Object3D[]> => [
@@ -64,12 +64,12 @@ function laid(k: number): Load[] {
   return out;
 }
 /** two more boats, tied up where the stairs are high over the water */
-const BOATS = [{ deg: 100 }, { deg: 262 }] as const;
+const BOATS = [{ deg: 100, name: 'goods-boat' }, { deg: 262, name: 'noodle-boat' }] as const;
 /** the boat between two pillars with its pole, and what stands in the water by the counters and the stalls along the wall */
 function afloat(): Load[] {
   const out: Load[] = [], stand = (name: Load['name'], deg: number, r: number, y: number, turned: number): void => { const [x, z] = round(deg, r); out.push({ name, at: [x, y, z], turn: turned }); };
   stand('market-boat', 30, 24.2, -0.1, 120); stand('boat-pole', 29, 24.4, 0.36, 34); stand('eel-trap', 33, 24.1, -0.02, 118); stand('buckets', 27, 24.3, -0.02, 40);
-  for (const { deg } of BOATS) { stand('market-boat', deg, 24.2, -0.1, deg + 90); stand('boat-pole', deg - 1, 24.4, 0.36, deg + 4); stand('buckets', deg + 3, 24.3, -0.02, deg); }
+  for (const { deg, name } of BOATS) { stand(name, deg, 24.2, -0.1, deg + 90); stand('boat-pole', deg - 1, 24.4, 0.36, deg + 4); stand('buckets', deg + 3, 24.3, -0.02, deg); }
   for (const [i, deg] of [46, 98, 131, 164, 205, 254, 287, 312].entries()) { stand('buckets', deg, 17, 0, i * 70); if (i % 2) stand('eel-trap', deg + 2.4, 16.8, 0, deg + 80); }
   stand('diving-gear', 60.5, 20.2, 0.76, 151); stand('diving-gear', 240.8, 20.2, 0.76, 330); stand('lifebuoy', 45, 17.02, 1.5, 225);
   return out;
@@ -109,20 +109,34 @@ function signs({ shape }: Set4): void {
   for (const [deg, text, size, colour, y] of [[146.25, '海鮮', 1.5, GOLD, 4.6], [213.75, '冰', 1.9, COLD, 5.4], [281.25, '酒', 1.6, GOLD, 5], [67.5, '冰', 1.5, COLD, 5.2]] as const) { const [x, z] = round(deg, 30.2); shape.at([x, y, z], deg + 180, () => { neonSign(shape, text, { size, colour, upright: true, power: 13, glow: colour === COLD ? 0.3 : 0.5, board: P.iron }); }); }
 }
 const CANVAS: readonly (readonly [number, number, number])[] = [[0.26, 0.28, 0.18], [0.42, 0.22, 0.13], [0.42, 0.36, 0.22], [0.2, 0.22, 0.24], [0.3, 0.2, 0.14]];
+/** has this bay of the wall a stall? (free: where he comes in from the two stairs and through the three arches; every third is a shop's) */
+const kept = (k: number): boolean => k % 3 !== 2 && ![0, 180, 61.9, -118.1, -129.4].some((a) => Math.abs(((k * 11.25 + 5.6 - a + 540) % 360) - 180) < 11);
+/** what is sold on the stalls along the wall: fish and shellfish on ice, dried things on a bar, crates beside them, turn about */
+function sold(): Load[] {
+  const out: Load[] = []; let n = 0;
+  for (let k = 0; k < 32; k++) {
+    if (!kept(k)) continue; const deg = k * 11.25 + 5.6, a = (deg + 180) * RAD, [mx, mz] = round(deg, 29.6), put = (name: Load['name'], x: number, y: number, z: number, turned = 0): void => { out.push({ name, at: [mx + x * Math.cos(a) + z * Math.sin(a), y, mz - x * Math.sin(a) + z * Math.cos(a)], turn: deg + 180 + turned }); };
+    const kinds = (['ice-fish', 'dried-stall', 'ice-shells', 'ice-fish', 'ice-shells'] as const), first = kinds[n % 5]!, side = n % 2 ? 1 : -1; put(first, side * -0.8, 0.91, 0.2);
+    if (n % 3 === 0) put(first === 'ice-fish' ? 'ice-shells' : 'ice-fish', side * 0.82, 0.91, 0.2); else { put('fish-crate', side * 0.6, 0.91, 0.1, 6); put('fish-crate', side * 1.2, 0.91, 0.15, -9); if (n % 2) put('fish-crate', side * 0.9, 1.22, 0.1, 14); }
+    n++;
+  }
+  for (const deg of [22, 38, 94, 106, 256, 268]) { const [x, z] = round(deg, 25.4); out.push({ name: 'mooring-post', at: [x, 0, z], turn: deg * 3 }); }
+  return out;
+}
 /** In the dark along the wall: more of the same blocks, smaller, each with a low lamp before it and an awning over it;
  *  and flat boats, tied up between the pillars. `open`: the market is held, and a paper lantern burns under every awning. In mission 4 it is not */
 export function market(s: Set4, open = false): void {
   const { shape } = s; signs(s); hanging(s, open);
   for (let k = 0; k < 32; k++) {
     // (free: where he comes in from the two stairs and through the three arches)
-    const deg = k * 11.25 + 5.6, off = (a: number): number => Math.abs(((deg - a + 540) % 360) - 180); if (k % 3 === 2 || [0, 180, 61.9, -118.1, -129.4].some((a) => off(a) < 11)) continue;
+    const deg = k * 11.25 + 5.6; if (!kept(k)) continue;
     const [x, z] = round(deg, 29.6), [a, b] = round(deg + 3, 27); stall(s, x, 0.45, z, 3.4, 0.9, 1.5, deg + 180);
     shape.at([x, 0.45, z], deg + 180, () => shape.box([-1.7, -0.45, -0.75], [1.7, 0.45, 0.75], P.counter, { bevel: 0.03 })); s.solids.push({ x, y: 0.45, z, hx: 1.75, hy: 0.45, hz: 0.8, rot: turn('y', deg * RAD), tone: 'wall' });
-    knee(s, a, b, 11);
+    knee(s, a, b, open ? 6 : 11);
     shape.at([x, 0, z], deg + 180, () => {
       const tint = CANVAS[k % CANVAS.length]!; shape.at([0, 2.75, -0.7], 0, () => awning(shape, { wide: 3.5, out: 1.9, drop: 0.45, tin: k % 4 === 0, tint: k % 4 ? tint : undefined })); for (const u of [-1.7, 1.7]) shape.tube([[u, 0, 1.1], [u, 2.3, 1.1]], 0.03, P.iron, 5);
       shape.box([-1.75, 0.9, -0.82], [1.75, 2.75, -0.78], { ...P.cloth, tint: [tint[0] * 0.6, tint[1] * 0.6, tint[2] * 0.6] });
-      if (open) { const u = k % 2 ? 0.8 : -0.8; shape.at([u, 1.86, 0.3], 0, () => lantern(shape, { size: 0.3 })); shape.lamp({ at: [u, 1.8, 0.7], colour: WARM, power: 8, reach: 7, kind: 'lamp' }); }
+      if (open) { const u = k % 2 ? 0.8 : -0.8; shape.at([u, 1.86, 0.3], 0, () => lantern(shape, { size: 0.3 })); shape.lamp({ at: [u, 1.8, 0.7], colour: WARM, power: 4.5, reach: 6, kind: 'lamp' }); }
     });
   }
   for (const { deg } of BOATS) { const [u, v] = round(deg, 24.2); if (open) shape.at([u, 0, v], deg + 90, () => boat(s)); s.solids.push({ x: u, y: 0.24, z: v, hx: 0.76, hy: 0.24, hz: 2.6, rot: turn('y', (deg + 90) * RAD), tone: 'wall' }); }
