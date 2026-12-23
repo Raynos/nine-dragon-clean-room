@@ -15,23 +15,25 @@
 // while (a sun's shadow, a meter's first reading) has to be drawn again after it. WebGL2 is left as it is.
 import type * as THREE from 'three/webgpu';
 import { works } from '../core/works';
+import { Later, type Drawing, type Item } from './later';
 
 type Promises = Promise<unknown>[];
 /** three counts who needs it, and throws a finished shader away with the last one. One more is counted here: what the graphics chip has made once stays for as long as the page, and the next place finds it */
 interface Used { usedTimes: number }
 /** what three asks before it draws a thing */
-interface Pipelines { isReady(item: { object: THREE.Object3D }): boolean }
+interface Pipelines { isReady(item: Item): boolean }
 interface Backend { isWebGPUBackend?: boolean; createRenderPipeline(item: unknown, promises: Promises | null): void }
 export interface Ready {
   /** shaders asked for, and those of them that are there */ readonly asked: number; readonly here: number;
   /** whose shaders they are, in the order they were asked for. What comes in here during play was missing from a picture: show it once before */ readonly names: readonly string[];
   /** ends when nothing is on its way and two pictures in a row have asked for nothing. `pictures`: how many were drawn so far */
   all(pictures: () => number): Promise<void>;
+  /** what comes only after the cover has lifted (later.ts); null: WebGL2, there all is written at once */ readonly later: Later | null;
   /** ends when no part of whoever this is has been missing for two pictures */ stands(person: THREE.Object3D, pictures: () => number): Promise<void>;
 }
 
 /** whom a thing belongs to: the outermost group round it that holds a skinned mesh itself. A finished head has skin of its own and hangs in the body's group */
-function personOf(o: THREE.Object3D): THREE.Object3D | null {
+export function personOf(o: THREE.Object3D): THREE.Object3D | null {
   let is: THREE.Object3D | null = null; for (let at = o.parent; at && !(at as THREE.Scene).isScene; at = at.parent) if (at.children.some((c) => (c as THREE.SkinnedMesh).isSkinnedMesh)) is = at; return is;
 }
 
@@ -54,7 +56,9 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
     if (!whole.has(person)) { /* (his other parts are asked for in the same picture, after this one: a picture is drawn in one go, so what is put off comes after the last of them) */ if (!met.has(person)) { void Promise.resolve().then(() => met.add(person)); return true; } if (misses(person)) return true; whole.add(person); }
     whose.set(o, null); return false;
   };
-  const { _pipelines: lines } = renderer as unknown as { _pipelines?: Pipelines }; if (backend.isWebGPUBackend && lines) { const is = lines.isReady; lines.isReady = function (item) { return !waits(item.object) && is.call(this, item); }; }
+  const { _pipelines: lines } = renderer as unknown as { _pipelines?: Pipelines }; const late = (o: THREE.Object3D, yes: boolean): void => { const n = (coming.get(o) ?? 0) + (yes ? 1 : -1); if (n > 0) coming.set(o, n); else coming.delete(o); };
+  const later = backend.isWebGPUBackend && lines && '_nodes' in renderer ? new Later(renderer as unknown as Drawing, late, undefined, (o) => !!personOf(o)) : null;
+  if (backend.isWebGPUBackend && lines) { const is = lines.isReady; lines.isReady = function (item) { return !later?.leaves(item) && !waits(item.object) && is.call(this, item); }; }
   if (backend.isWebGPUBackend) backend.createRenderPipeline = function (item, promises) {
     const mine: Promises = promises ?? []; const from = mine.length;
     was.call(this, item, mine); asked++; works(); const { pipeline: p } = item as { pipeline?: Used & { vertexProgram?: Used; fragmentProgram?: Used } }; for (const x of [p, p?.vertexProgram, p?.fragmentProgram]) if (x) x.usedTimes++;
@@ -63,7 +67,7 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
     void Promise.allSettled(mine.slice(from)).then(() => { here++; if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); });
   };
   return {
-    get asked() { return asked; }, get here() { return here; }, names,
+    get asked() { return asked; }, get here() { return here; }, names, later,
     async stands(person, pictures) { for (let from = pictures(); pictures() < from + 2 || misses(person);) { if (misses(person)) from = pictures(); await new Promise((done) => setTimeout(done, 8)); } },
     async all(pictures) {
       for (let seen = -1, since = 0; ;) {

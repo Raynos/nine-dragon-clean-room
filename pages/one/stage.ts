@@ -18,7 +18,7 @@ import { dirtPictures, scanMaterial } from '../../src/look/scans/material';
 import { SCANS, Scans } from '../../src/look/scans/scans';
 import type { OneLight, PlaceParts } from './types';
 
-export interface Scenery { /** the flash of steel on steel (src/yard/contact.ts), there from the start: a lamp that comes in with him would have every shader of the place written again */ flash?: THREE.PointLight; /** whoever is in it now belongs to it. And he leaves, and it stays for his next visit (kept.ts): everything stands as it did when that was said, and nobody who came later is in it */ settles?(/** and these don't: he himself, and what goes with him */ but?: readonly THREE.Object3D[]): void; rests?(): void; /** bodies that wait here for the next visit */ bodies?: unknown[]; /** the shaders of something that is not in the picture yet, made between the pictures and not in one: it stands there at once when it is wanted. Give it its cold edge first */ makes(o: THREE.Object3D): Promise<void>; /** the shaders of the whole place, while another one is being played: what is there by the time he comes, he does not wait for (ahead.ts) */ prepares?(): Promise<void>; anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
+export interface Scenery { /** before its first picture, again and again: the light of its lamps is worked out for somebody who stands there */ lights?(at: { x: number; y: number; z: number }): void; /** the flash of steel on steel (src/yard/contact.ts), there from the start: a lamp that comes in with him would have every shader of the place written again */ flash?: THREE.PointLight; /** whoever is in it now belongs to it. And he leaves, and it stays for his next visit (kept.ts): everything stands as it did when that was said, and nobody who came later is in it */ settles?(/** and these don't: he himself, and what goes with him */ but?: readonly THREE.Object3D[]): void; rests?(): void; /** bodies that wait here for the next visit */ bodies?: unknown[]; /** the shaders of something that is not in the picture yet, made between the pictures and not in one: it stands there at once when it is wanted. Give it its cold edge first */ makes(o: THREE.Object3D): Promise<void>; /** the shaders of the whole place, while another one is being played: what is there by the time he comes, he does not wait for (ahead.ts) */ prepares?(): Promise<void>; anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
 
 export interface Wear { readonly scans: Scans; readonly dirt: Awaited<ReturnType<typeof dirtPictures>>; readonly rooms: Awaited<ReturnType<typeof roomPictures>> }
 export class Screen {
@@ -66,7 +66,7 @@ export class Screen {
     /** what belongs to it, where it stood and whether it was seen, when he came in the first time */
     let base = new Set(scene.children); const stands = new Map<THREE.Object3D, { seen: boolean; at: THREE.Vector3; turn: THREE.Quaternion; size: THREE.Vector3 }>();
     /** those of the last visit, whose shaders the next one's still find */ let last: THREE.Object3D[] = []; const shed = (l: THREE.Object3D[]): void => { for (const x of l) x.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); };
-    let seconds = 0, drawn = 0; const lamps = new SameLamps();
+    let seconds = 0, drawn = 0; /* (how much of its mirror is seen, and since how many pictures nothing in it has waited) */ let glass = 0, still = 0; const { later } = screen.shaders; const lamps = new SameLamps();
     // three.js makes them a slice at a time if it is asked beforehand, and all in one picture if not (Zhen's first in C2: 1.4 s). It works for the
     // target that is set when it is called, and between two slices it sets that one again: the page's pictures would then go into the pass and not on
     // to the screen, and all is black. So after every slice the page's own target is put back
@@ -85,8 +85,10 @@ export class Screen {
       bodies: [], flash, scene, light, get ready() { return light.ready; },
       draw(dt) {
         seconds += dt; for (const b of blown) b.wind(light.air.storm); for (const { v, name } of movers) { v.at(seconds, m); pieces.move(name, m); }
-        light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++; lamps.look((renderer.lighting as unknown as { getNode(s: THREE.Scene): { getLights(): THREE.Light[] } }).getNode(scene).getLights());
+        if (glass < 1) { if (!later || !light.air.mirror) glass = 1; else { still = later.hides(scene) || later.mirrored ? 0 : still + 1; if (still > 3) glass = Math.min(1, glass + dt); } light.air.mirror?.shows(glass); }
+        later?.picture(); light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++; lamps.look((renderer.lighting as unknown as { getNode(s: THREE.Scene): { getLights(): THREE.Light[] } }).getNode(scene).getLights());
       },
+      lights({ x, y, z }) { camera.position.set(x, y + 1.9, z); light.frame(0, drift.gone); },
       makes: (o) => made(o, false), prepares: () => made(scene, true),
       /** drawn whole again: what is only drawn when it is asked for was drawn while shaders were still missing */ anew() { light.air.hours.sun.shadow.needsUpdate = true; light.dark.anew(); },
       // (what is shared between places stays: the scans, the dirt, the rooms and the painted sheets, look/sheet.ts)
