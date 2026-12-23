@@ -13,7 +13,7 @@
 //   Sound      wind over an open edge, the deck's hum, the show from below, a saw.
 import type { Card } from '../../zone/city/district';
 import type { Mark } from '../../../pages/one/types';
-import { COVERED, DECK, DRAWN, EAST, FROM, MID, NET, SQUARE, TO, WARD, WARDS, WEST, spot } from './where';
+import { COVERED, DECK, DRAWN, EAST, FROM, MID, NET, NETS, SQUARE, TO, WARD, WARDS, WEST, spot } from './where';
 const RAD = Math.PI / 180, mark = (x: number, q: number, turn: number): Mark => { const [a, y, z] = spot(x, q, .05); return { at: { x: a, y, z }, facing: turn * RAD }; };
 export const card: Card = {
   id: 'goodnight-bridge', number: 22, name: 'Goodnight Bridge',
@@ -30,6 +30,8 @@ export const card: Card = {
   gone: [{ min: { x: -91, y: DECK - .1, z: -70.7 }, max: { x: -80.9, y: 344.45, z: -64.1 } }, { min: { x: -82.2, y: 344.1, z: -65.7 }, max: { x: -77.1, y: 345.3, z: -56.3 } }],
   // the bare city's stalls, beams and signs would stand among ours, some of them in the way
   unpainted: [{ min: { x: DRAWN, y: DECK - .3, z: -72 }, max: { x: TO + .5, y: 392, z: -50 } }],
+  // over the railing into a net: meant. Past the net's rim nobody gets (edges.ts)
+  leaps: NETS.map(({ side, x0, x1 }) => ({ min: { x: x0, y: DECK - 1.6, z: MID + side * 11.4 - 2 }, max: { x: x1, y: DECK + 3, z: MID + side * 11.4 + 2 } })),
   stops: { stop: 'Goodnight Bridge' },
   spots: { stop: mark(-47.6, -2.6, EAST), rise: mark(-46, 0, EAST), gap: mark(-42, 0, SQUARE), edge: mark(-42, 9, SQUARE), hall: mark(-31, 0, EAST), window: mark(-5.6, 8.7, SQUARE), wards: mark(WARDS.x, -8.9, WARD), east: mark(31, 0, WEST), gate: mark(-62, 0, EAST) },
 };
