@@ -16,11 +16,11 @@ export const FLIGHTS: readonly Flight[] = [
   { from: [-54.55, 51, 109.3], to: [-54.55, 54.6, 115.1], n: 20, wide: 1.4 },
   { from: [-56, 54.6, 115.1], to: [-56, 56.4, 112.6], n: 10, wide: 1.4 },
   { from: [-57.4, 56.4, 112.05], to: [-61.7, 59.7, 112.05], n: 17, wide: 1.2 },
-  { from: [-61.7, 59.7, 114.5], to: [-57.3, 63, 114.5], n: 17, wide: 1.2 },
-  { from: [-56.6, 63, 114], to: [-56.6, 65.03, 111.3], n: 11, wide: 1.4 },
+  /* (0.3 m lower than the lid would let him stand: whoever steps up needs half a metre of air over his head, and at y 63 one in six stuck a step before the hole) */ { from: [-61.7, 59.7, 114.5], to: [-57.3, 62.7, 114.5], n: 17, wide: 1.2 },
+  { from: [-56.6, 62.7, 114], to: [-56.6, 65.03, 111.3], n: 12, wide: 1.4 },
 ];
 export const LANDINGS: readonly Landing[] = [
-  { x: [-56.7, -53.85], z: [115.1, 116.5], y: 54.6 }, { x: [-57.4, -55.3], z: [111.2, 112.6], y: 56.4 }, { x: [-63.1, -61.7], z: [111.45, 115.1], y: 59.7 }, { x: [-57.3, -55.9], z: [114, 115.3], y: 63 },
+  { x: [-56.7, -53.85], z: [115.1, 116.5], y: 54.6 }, { x: [-57.4, -55.3], z: [111.2, 112.6], y: 56.4 }, { x: [-63.1, -61.7], z: [111.45, 115.1], y: 59.7 }, { x: [-57.3, -55.9], z: [114, 115.3], y: 62.7 },
 ];
 /** the hole in the lid, as agreed with the Foundry's builder: he steps out at its north side */
 export const HOLE = { x: [-57.3, -55.9], z: [111.3, 115.4], y: 65.03 } as const;

@@ -29,6 +29,6 @@ export default [
     await goes(w, [[-54.6, 108.4], [-52.2, 108.2]]); v = await w.is(); return w.check('and he is in the street', at(v, Y) && v.x > -53.5, w.text(v));
   }],
   ['leaps', 90, async (w) => {
-    for (const [what, x, y, z, facing] of [['the first turn', -55, 54.65, 115.8, 0], ['the first turn, to the river', -55, 54.65, 115.8, Math.PI / 2], ['the second landing', -56.3, 56.45, 111.9, Math.PI], ['the third', -62.4, 59.75, 113, -Math.PI / 2], ['the last turn', -56.6, 63.05, 114.6, 0]]) await w.leaps(what, [x, y, z], facing, y - 9);
+    for (const [what, x, y, z, facing] of [['the first turn', -55, 54.65, 115.8, 0], ['the first turn, to the river', -55, 54.65, 115.8, Math.PI / 2], ['the second landing', -56.3, 56.45, 111.9, Math.PI], ['the third', -62.4, 59.75, 113, -Math.PI / 2], ['the last turn', -56.6, 62.75, 114.6, 0]]) await w.leaps(what, [x, y, z], facing, y - 9);
   }],
 ];
