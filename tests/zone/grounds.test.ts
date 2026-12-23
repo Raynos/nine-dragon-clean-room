@@ -52,6 +52,10 @@ describe('the street once its mission is over', () => {
     expect(one.visit.won.rares).toEqual(['g-rare']); const two = await open(one.s); two.run(0.5);
     expect(two.camp().length).toBe(1); expect(two.mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 1, of: 2 }, { text: 'Level 3, 2 of them' }] }); expect(two.r.fight.foes.some((f) => f.rare)).toBe(false); expect(two.mmo.marks.map((m) => m.kind)).toEqual(['camp']);
   });
+  it('lets something fall for certain the first time that he beats the strong one of a gang, and not every time', async () => {
+    const { r, haul, run, visit } = await open(); run(0.5); let prizes = 0; haul.prize = () => { prizes++; }; const kill = (den: string, rank: string): void => { r.fight.emit({ type: 'kill', foe: { den, rank, place: -1, level: 3, pos: { ...r.hero.pos }, kind: { name: 'x', family: 'gang' } } as never, cause: 'hero', credited: true, xp: 0 }); };
+    kill('g.camp', 'common'); expect(prizes).toBe(0); kill('g.camp', 'elite'); expect(prizes).toBe(1); kill('g.camp', 'elite'); expect(prizes).toBe(1); kill('g.other', 'elite'); expect(prizes).toBe(2); expect(visit.file.hero.get(jobsPart).bands['g.camp.strong']).toBe(1);
+  });
   it('takes nothing on in a place of peace, and keeps what he has elsewhere', async () => {
     const one = await open(); one.run(0.5); one.falls(one.camp()[0]); one.run(0.1); one.visit.keep(); const visit = new Visit(new City(one.s), one.s), r = await ring({ level: 3 }), mmo = new Mmo(), notes: Note[] = []; mmo.on((n) => notes.push(n));
     const g = new Grounds({ id: 'peace', name: 'Peace', levels: [1, 1], camps: [], rares: [], jobs: [] }, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo); for (let i = 0; i < 60; i++) g.tick(1 / 60);
