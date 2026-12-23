@@ -191,7 +191,7 @@ export class Keeper implements Player {
     if (how === 'leaves') { hand.to(h.pos, 7, -5, look); return; }
     // a blow in front of him that he has had a fifth of a second to see
     const near = fight.director.tells.filter((t) => !t.struck && !t.cancelled && !t.attack.feint && t.attack.mul > 0 && t.foe.open && Math.hypot(t.foe.pos.x - h.pos.x, t.foe.pos.z - h.pos.z) < 5.4).filter((t) => { const at = this.seen.get(t) ?? fight.time; this.seen.set(t, at); return fight.time - at > 0.2; }).sort((a, b) => a.strikeAt - b.strikeAt)[0], left = near ? near.strikeAt - fight.time : 9;
-    if (how !== 'mashes' && left < 0.32 && fight.fighter.act === null) { hand.press('parry'); return; }
+    if (how !== 'mashes' && left < 0.32 && (fight.fighter.act === null || near?.attack.heavy)) { hand.press('parry'); return; }
     if (hand.isHeld('parry')) { hand.release('parry'); return; }
     const to = this.spot(), far = Math.hypot(to.x - h.pos.x, to.z - h.pos.z), foe = fight.foes.filter((f) => f.open && f.alive).sort((a, b) => Math.hypot(a.pos.x - h.pos.x, a.pos.z - h.pos.z) - Math.hypot(b.pos.x - h.pos.x, b.pos.z - h.pos.z))[0], d = foe ? Math.hypot(foe.pos.x - h.pos.x, foe.pos.z - h.pos.z) : 9;
     if (foe) look.yaw = Math.atan2(foe.pos.x - h.pos.x, foe.pos.z - h.pos.z) + Math.PI;

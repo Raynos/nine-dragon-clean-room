@@ -228,7 +228,7 @@ export const RULES = {
 
   /** nothing lands on the hero this long into a dodge, or this long after a hit: two foes are never one blow */
   dodgeSafe: 0.3,
-  /** the right answer to a blow that says what to do against it (`does`, foes/data.ts) holds until that blow is over, if he gave it no longer than this before it (s):
+  /** the right answer to a blow, the one the sign over him gives, holds until that blow is over, if he gave it no longer than this before it (s):
    *  whoever follows the sign as soon as it lights is never too early */
   sure: 0.5,
   mercy: 0.5,

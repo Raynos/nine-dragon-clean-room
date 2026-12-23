@@ -9,12 +9,13 @@ import type { Controls, Look, Mover, MoveAction } from '../actors/mover';
 import type { Anchor, Vec } from '../core/hook';
 import type { Action } from '../core/input';
 import { angDiff, clamp, TAU } from '../core/rng';
+import type { Attack } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
 import { bite, foeHit, heroHit, heroHp } from './balance';
 import { COUNTER, FINISHER, isRanged, MELEE_IDS, RANGED_IDS, RULES, WEAPONS, weaponLevel, type Melee, type MeleeId, type Move, type Ranged, type RangedId, type WeaponId } from './data';
 import { eased, fullFor } from './ease';
-import type { Hit, Tell } from './events';
+import { tellLive, type Hit, type Tell } from './events';
 import type { Fight } from './fight';
 import { fallWay, HURT, reactionTo, type Reaction } from './hurt';
 import { fullMagazines, readWeapons, type WeaponSave } from './loadout';
@@ -47,6 +48,8 @@ export function stepPace(far: number, t: number, over: number): number {
 }
 
 type Reply = 'parry' | 'dodge' | 'jump';
+/** is that an answer to this blow? What is written on it goes first; else as with every blow: nothing heavy can be parried, only what is low goes under a jump */
+const helps = (a: Attack, by: Reply): boolean => a.does ? a.does === by || (a.does === 'hold' && by === 'parry') : a.mul > 0 && (by === 'dodge' || (by === 'parry' ? !a.heavy : !!a.low));
 export class Fighter {
   private readonly arts = new Techniques();
   readonly cooldowns = this.arts.left;
@@ -148,13 +151,15 @@ export class Fighter {
   /** nothing can land now */
   get safe(): boolean { return this.plunge !== null || this.landT > 0 || !!this.act?.kill || (this.hero.dodging >= 0 && this.hero.dodging < RULES.dodgeSafe); }
 
-  /** the right answer he has given to a blow that says what to do against it: it holds until that blow is over (RULES.sure) */
+  /** the right answer he has given to a blow: it holds until that blow is over (RULES.sure) */
   private sure: { tell: Tell; by: Reply } | null = null;
   private up = false;
   /** the next blow, near enough, that is answered so */
   private asks(by: Reply): Tell | null {
+    // (under a scene's own rules the sign names no key unless the blow does: a false one of Sung's takes whoever answers it)
+    const { moves } = this.fight, own = !!moves && moves.fences === undefined && !('knows' in moves);
     let next: Tell | null = null;
-    for (const t of this.fight.director.tells) { const { does } = t.attack; if (does && !t.struck && !t.done && !t.cancelled && (does === by || (does === 'hold' && by === 'parry')) && t.strikeAt - this.fight.time <= RULES.sure && (!next || t.strikeAt < next.strikeAt)) next = t; }
+    for (const t of this.fight.director.tells) { if (!t.struck && !t.done && !t.cancelled && (t.attack.does || !own) && helps(t.attack, by) && t.strikeAt - this.fight.time <= RULES.sure && (!next || t.strikeAt < next.strikeAt)) next = t; }
     return next;
   }
   private replies(by: Reply): void { const tell = this.asks(by); if (tell) this.sure = { tell, by }; }
@@ -163,7 +168,7 @@ export class Fighter {
     if (h.dodging >= 0 && h.dodging < 2 * DT) this.replies('dodge'); else if (up && !this.up) this.replies('jump');
     this.up = up;
     const { sure } = this; if (!sure) return;
-    if (sure.tell.done || sure.tell.cancelled) this.sure = null; else if (sure.by === 'parry' && !sure.tell.struck) this.parrying = Math.max(this.parrying, 2 * DT);
+    if (sure.tell.cancelled || !tellLive(sure.tell)) this.sure = null; else if (sure.by === 'parry') this.parrying = Math.max(this.parrying, 2 * DT);
   }
 
   private parryRest = 0;
@@ -221,8 +226,8 @@ export class Fighter {
     const may = (b: MoveAction): boolean => {
       if (this.plunge || this.landT > RULES.dropEnd / 2 || this.paired) return false;
       if (this.floored && (b !== 'dodge' || this.floored.t < HURT.roll)) return false;
-      if (b === 'dodge') return this.flinch <= 0 && !(a?.move.commit && !this.asks('dodge') && t >= a.move.commit[0] && t < a.move.commit[1]);
-      return this.flinch <= 0 && (struck || (b === 'jump' && !!this.asks('jump')));
+      if (b === 'dodge') return this.flinch <= 0 && !(a?.move.commit && !this.asks('dodge')?.attack.does && t >= a.move.commit[0] && t < a.move.commit[1]);
+      return this.flinch <= 0 && (struck || (b === 'jump' && !!this.asks('jump')?.attack.does));
     };
     // Out of a cut or a parry he dodges the way the stick points. (It was taken from him until the act was over, and the dodge
     // with no stick to go by went straight back, whatever he had pressed.)
@@ -470,6 +475,7 @@ export class Fighter {
     const { foe } = tell, near = tell.attack.strike !== 'shot' && tell.attack.strike !== 'pull', h = this.hero, c = foe.chest, p = { x: h.pos.x, y: h.pos.y + 1.2, z: h.pos.z };
     const x = c.x - p.x, y = c.y - p.y, z = c.z - p.z, l = Math.hypot(x, y, z) || 1, d = { x: x / l, y: y / l, z: z / l }, at = { x: p.x + d.x * 0.6, y: p.y, z: p.z + d.z * 0.6 };
     h.facing = Math.atan2(x, z);
+    if (near && this.sure?.tell === tell) this.sure = null;
     this.parrying = near ? 0.1 : RULES.parryShots; this.parryRest = 0; this.counter = RULES.counter; this.quiet = 0;
     h.stamina = Math.min(M.staminaMax, h.stamina + RULES.parryStamina);
     this.fight.freeze(near ? RULES.parryStop : 2, near ? foe : undefined);

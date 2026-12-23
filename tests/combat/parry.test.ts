@@ -24,9 +24,9 @@ describe('the parry', () => {
     expect(r.of('hit')[0].hit).toMatchObject({ move: COUNTER.id, crit: true, heavy: true });
     expect(r.fighter.counter).toBeLessThanOrEqual(0);
   });
-  it('too early it is no use, and nothing else may follow at once', async () => {
+  it('before the sign over them lights it is no use, and nothing else may follow at once', async () => {
     const r = await ring(), f = still(r, 1.8);
-    strike(r, f, 'chop', 0.36);
+    strike(r, f, 'chop', 0.56);
     expect(r.of('parry').length).toBe(0); expect(r.of('hurt').length).toBe(1);
   });
   it('does not stop a heavy blow', async () => {
