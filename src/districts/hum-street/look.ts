@@ -5,6 +5,7 @@ import { openHumStreet, type HumStreetName } from '../../look/catalogue/hum-stre
 import { openRoofs, type RoofName } from '../../look/catalogue/roofs';
 import { openWorkshop, type WorkshopName } from '../../look/catalogue/workshop';
 import { Green } from '../../look/green/green';
+import { lines, strongest } from '../../look/light/lines';
 import type { V3 } from '../../look/parts/shape';
 import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
@@ -45,5 +46,7 @@ export async function load({ phone }: Asked): Promise<Looks> {
     for (const [name, at, turn] of POWER) w.at(ORIGIN, TURN, () => w.at(at, turn, () => power.put(w, name, { dirt: .55 }))); for (const [name, at, turn, lean = 0] of SET) w.at(ORIGIN, TURN, () => w.at(at, turn, () => power.put(w, name, { dirt: .45 }), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), lean * RAD))); for (const m of [roofs.mesh(g), shop.mesh(t), power.mesh(w)]) { /* (small things: the walls and the rib throw the street's shadow) */ m.castShadow = false; things.push(m); } things.push(signs.mesh); ends.push(signs.end);
     const fans = running(INTO_CITY); things.push(fans.mesh); ends.push(fans.end); draw = fans.draw;
   }
-  return { ...drawn, things, zone, draw, end: () => { for (const f of ends) f(); } };
+  // (gold lines in the landing's damp ground: of its own lamps, and of the signs at the street's mouth. Whole, or with the counters' lamps too, the paving burned out white)
+  const near = (to: number) => drawn.lamps.filter((l) => l.at[2] < ORIGIN[2] + to), shines = [...strongest(near(1.6), 7), ...strongest(near(20).filter((l) => l.kind === 'sign' && l.at[2] >= ORIGIN[2] + 1.6), 5)].map((l) => ({ ...l, power: l.power * .6, colour: [l.colour[0], l.colour[1] * .82, l.colour[2] * .55] as typeof l.colour }));
+  return { ...drawn, look: { ...drawn.look, damp: lines(shines) }, things, zone, draw, end: () => { for (const f of ends) f(); } };
 }

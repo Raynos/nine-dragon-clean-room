@@ -18,7 +18,9 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crow
     // the repair counter: she has a radio open, he waits for it
     stand('radio-mender', 3.6, -.95, DROP, 'sell', 'vendor', MENDER), stand('radio-waits', 3.1, .5, SHOP, 'haggles', 'customer'),
     // where one waits for the way over: he sits on the bench under the tin roof, she has had enough of sitting
-    waits('bench-sits', -4.44, 6.95, BRIDGE, 'chats', 'sitter', .48), waits('bench-stands', -4.42, 5, STAIR, 'rail', 'watcher'),
+    waits('bench-sits', -4.44, 6.95, BRIDGE, 'chats', 'sitter', .48), waits('bench-stands', -5.15, 7.5, SHOP, 'fold', 'watcher'),
+    // before the first counters, which one sees from the landing: one argues about the price, one waits his turn, one points at what she wants
+    stand('battery-buys', .7, .5, SHOP, 'haggles', 'customer', MENDER), stand('battery-waits', 1.55, .78, SHOP, 'pockets', 'customer'), stand('radio-asks', 2.4, .55, SHOP, 'points', 'customer'),
     // the four stools of the food counter, and who cooks there
     stand('cook', 16.4, -1, DROP, 'pot', 'vendor'), stand('eats-1', 15.2, .42, SHOP, 'bowl', 'sitter', MENDER), stand('eats-2', 16.64, .42, SHOP, 'eat', 'sitter', MENDER),
     stand('lamp-seller', 12.2, -1, DROP, 'calls', 'vendor'), stand('lamp-buys', 11.7, .5, SHOP, 'over', 'customer'), stand('meter-mender', 21, -.95, DROP, 'sell', 'vendor', MENDER), stand('fan-mender', 8.6, -.95, DROP, 'haggles', 'vendor', MENDER),

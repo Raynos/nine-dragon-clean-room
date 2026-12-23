@@ -9,26 +9,26 @@ import { BLACK, BRASS, INOX, IRON, RUBBER, can, p, plain, turned, wire, workLamp
 import { IN, LANDING } from './where';
 
 const { from: S0, to: S1, near: Q0, far: Q1 } = LANDING;
-const JOINT: Paint = p('concrete-dark', [.2, .19, .17], { grime: 1, wet: .5 }), STONE: V3 = [.95, .9, .8], PLATE: Paint = p('metal-flaking', [.34, .36, .37], { wet: .45, grime: .6 }), CAST: Paint = p('metal-flaking', [.2, .2, .2], { wet: .5, grime: .5 }), STUD: Paint = p('metal-flaking', [.62, .62, .6], { wet: .5, grime: .3 });
-const TEAL: Paint = painted([.05, .17, .15], { grime: .9 }), OCHRE: Paint = painted([.3, .2, .012], { grime: .9 }), CREAM: Paint = plain([.62, .55, .42], { grime: .5, wet: .4 }), RED: Paint = plain([.5, .05, .03], { grime: .4, wet: .4 }), /* (enamel out in the open, which no lamp here looks at: it keeps a little of the evening for itself) */ BLUE: Paint = plain([.018, .1, .125], { grime: .6, wet: .7, glow: .035 }), WHITE: Paint = plain([.6, .53, .4], { grime: .5, wet: .5, glow: .06 }), WAY: Paint = plain([.6, .07, .035], { grime: .5, wet: .5, glow: .06 }), LINE: V3 = [1.5, .86, .1];
+const JOINT: Paint = p('concrete-dark', [.2, .19, .17], { grime: 1, wet: .5 }), STONE: V3 = [2.05, 1.46, 1], PLATE: Paint = p('metal-flaking', [.34, .36, .37], { wet: .45, grime: .6 }), CAST: Paint = p('metal-flaking', [.2, .2, .2], { wet: .5, grime: .5 }), STUD: Paint = p('metal-flaking', [.62, .62, .6], { wet: .5, grime: .3 });
+const TEAL: Paint = plain([.045, .17, .15], { grime: .55, wet: .4 }), OCHRE: Paint = plain([.44, .21, .035], { grime: .55, wet: .4 }), CREAM: Paint = plain([.62, .55, .42], { grime: .5, wet: .4 }), RED: Paint = plain([.5, .05, .03], { grime: .4, wet: .4 }), /* (enamel out in the open, which no lamp here looks at: it keeps a little of the evening for itself) */ BLUE: Paint = plain([.018, .1, .125], { grime: .6, wet: .7, glow: .035 }), WHITE: Paint = plain([.6, .53, .4], { grime: .5, wet: .5, glow: .06 }), WAY: Paint = plain([.6, .07, .035], { grime: .5, wet: .5, glow: .06 }), LINE: V3 = [1.35, .56, .05], HIDE: Paint = plain([.2, .085, .035], { grime: .5, wet: .35 }), HIDE_DARK: Paint = plain([.12, .05, .022], { grime: .4, wet: .4 }), SHEET: Paint = plain([.62, .56, .42], { grime: .3 }), INK: Paint = plain([.12, .11, .1]), RUST: Paint = p('metal-flaking', [.62, .24, .09], { grime: .5, wet: .25 });
 
 /** a plate laid over a hole in the floor, with a bolt in each corner */
 const patch = (s: Shape, x: number, z: number, l: number, w: number, turn: number): void => s.at([x, .008, z], turn, () => { s.box([-l / 2, 0, -w / 2], [l / 2, .009, w / 2], PLATE, { bevel: .004, skip: 'y' }); for (const i of [-1, 1]) for (const k of [-1, 1]) can(s, [i * (l / 2 - .06), .009, k * (w / 2 - .06)], .016, .008, INOX, 6); });
 
 export function floor(s: Shape, wet: Shape): void {
-  const r = dice(911), rows = 9, d = (S1 - S0) / rows, gap = .009;
+  const r = dice(911), rows = 8, d = (S1 - S0) / rows, gap = .009;
   wet.quad([S0, .001, Q1], [S1, .001, Q1], [S1, .001, Q0], [S0, .001, Q0], JOINT, { u0: S0, v0: Q0 });
-  // (the longer side lies across his way in, half a slab further on in every second row)
-  for (let j = 0; j < rows; j++) { const x = S0 + j * d + gap / 2; for (let q = Q0 - (j % 2) * .6; q < Q1; q += 1.2) {
-    const a = Math.max(Q0, q + gap / 2), c = Math.min(Q1, q + 1.2 - gap / 2), k = .74 + r() * .46, w = r(); if (c - a < .06) continue;
-    wet.quad([x, .008, c], [x + d - gap, .008, c], [x + d - gap, .008, a], [x, .008, a], { ...p(w < .3 ? 'concrete-stained' : 'concrete-plain', [STONE[0] * k, STONE[1] * k, STONE[2] * k]), wet: .4 + r() * .45, grime: .55 + r() * .45 }, { u0: r() * 3, v0: r() * 3 });
+  // (square slabs, half of one further on in every second row; quiet, warm, and no two alike)
+  for (let j = 0; j < rows; j++) { const x = S0 + j * d + gap / 2; for (let q = Q0 - (j % 2) * d / 2; q < Q1; q += d) {
+    const a = Math.max(Q0, q + gap / 2), c = Math.min(Q1, q + d - gap / 2), k = .8 + r() * .28, w = r(); if (c - a < .06) continue;
+    wet.quad([x, .008, c], [x + d - gap, .008, c], [x + d - gap, .008, a], [x, .008, a], { ...p(w < .3 ? 'concrete-stained' : 'concrete-plain', [STONE[0] * k, STONE[1] * k, STONE[2] * k]), wet: .5 + r() * .4, grime: .15 + r() * .3 }, { u0: r() * 3, v0: r() * 3 });
   } }
   for (const [x, z, l, w, turn] of [[-5.1, 3.7, .8, .55, 4], [-6.9, 3.15, 1.05, .62, -3], [-7.5, 6.6, 1.1, .75, 2], [-6.35, 7.35, .7, .42, 90], [-8.9, 1.15, .9, .6, 3], [-5.7, 9, .85, .5, -2]] as const) patch(s, x, z, l, w, turn);
   // two covers: a square one with a chequered lid, a round one with rings and studs
   s.at([-6.75, .008, 1.55], 1, () => { s.box([-.5, 0, -.5], [.5, .01, .5], CAST, { bevel: .004, skip: 'y' }); s.box([-.44, .01, -.44], [.44, .014, .44], PLATE, { skip: 'y' }); for (let i = 0; i < 9; i++) for (let k = 0; k < 9; k++) s.at([-.38 + i * .095, .014, -.38 + k * .095], (i + k) % 2 ? 45 : -45, () => s.box([-.034, 0, -.007], [.034, .006, .007], STUD, { skip: 'y' })); for (const k of [-1, 1]) s.box([k * .3 - .05, .013, -.012], [k * .3 + .05, .0205, .012], BLACK, { skip: 'y' }); });
   s.at([-6.2, .008, 5.7], 0, () => { turned(s, [0, 0, 0], [[.46, 0], [.46, .01], [.4, .012], [.395, .006], [.385, .006], [.38, .012], [0, .012]], CAST, 28); for (const [n, q] of [[8, .12], [16, .22], [24, .31]] as const) for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; s.at([Math.cos(a) * q, .012, -Math.sin(a) * q], a * 180 / Math.PI, () => s.box([-.028, 0, -.009], [.028, .005, .009], STUD, { skip: 'y' })); } });
   // the line: feet have taken pieces out of it, most where he steps onto the grating
-  for (let x = S0 + .35; x < S1 - .1; x += .115) { if (r() < .1 + .16 * Math.max(0, (x - S1 + 2.2) / 2.2)) continue; const k = .75 + r() * .45, e = IN.near + .14, l = r() * .02, w = r() * .02; wet.quad([x, .0095, e + .12 - w], [x + .1155, .0095, e + .12 - r() * .02], [x + .1155, .0095, e + l], [x, .0095, e + r() * .02], { ...p('concrete-plain', [LINE[0] * 2 * k, LINE[1] * 2 * k, LINE[2] * 2 * k]), wet: .35, grime: .6 }, { u0: x, v0: e }); }
+  for (let x = S0 + .35; x < S1 - .1; x += .115) { if (r() < .05 + .12 * Math.max(0, (x - S1 + 2.2) / 2.2)) continue; const k = .95 + r() * .35, e = IN.near + .14, l = r() * .02, w = r() * .02; wet.quad([x, .0095, e + .17 - w], [x + .1155, .0095, e + .17 - r() * .02], [x + .1155, .0095, e + l], [x, .0095, e + r() * .02], { ...p('concrete-plain', [LINE[0] * 2 * k, LINE[1] * 2 * k, LINE[2] * 2 * k]), wet: .35, grime: .2, glow: .012 }, { u0: x, v0: e }); }
 }
 
 /** a steel box on the wall: its leaf with slits, two hinges, a handle; `at` is its lower left corner */
@@ -36,6 +36,11 @@ function box(s: Shape, [x, y]: readonly [number, number], w: number, h: number, 
   s.at([x, y, 0], 0, () => {
     s.box([0, 0, 0], [w, h, d], paint, { bevel: .014 }); s.box([.03, .03, d], [w - .03, h - .03, d + .014], paint, { bevel: .006 }); for (const k of [.16, .8]) s.box([.012, h * k, d], [.04, h * k + .09, d + .026], IRON, { bevel: .004 });
     for (let i = 0; i < slits; i++) s.box([w * .24, h * .72 + i * .05, d + .014], [w * .76, h * .72 + i * .05 + .018, d + .022], BLACK, { skip: 'xXy' }); s.box([w - .11, h * .46, d + .014], [w - .08, h * .46 + .12, d + .034], INOX, { bevel: .004 }); s.box([-.02, h, -.0], [w + .02, h + .025, d + .05], paint, { bevel: .006 });
+    // (rain has been at it: rust along the foot of the leaf, eaten in unevenly, and running down from the hinges and out of the slits)
+    const r = dice(Math.round(w * 1000)), z = d + .0148, bit = (a: number, b: number, c: number, e: number, lean = 0): void => s.quad([a + lean, b, z], [c + lean, b, z], [c, e, z], [a, e, z], RUST);
+    for (let q = .032; q < w - .05; ) { const l = .012 + r() * .04; if (r() < .78) bit(q, .032, Math.min(w - .032, q + l), .04 + r() * r() * .1); q += l; }
+    for (const k of [.16, .8]) for (let i = 0; i < 3; i++) { const q = .042 + i * .011; bit(q, h * k - .04 - r() * .12, q + .005 + r() * .006, h * k + .03, r() * .004); } for (let i = 0; i < slits; i++) { const q = w * (.26 + r() * .46); bit(q, h * .72 - .03 - r() * .14, q + .005 + r() * .008, h * .72); }
+    for (let i = 0; i < 5; i++) { const q = w * (.12 + r() * .7), y = h * (.12 + r() * .8), l = .008 + r() * .02; bit(q, y, q + l, y + l * (.5 + r()), r() * .01); }
   });
 }
 /** a china plate with round fuses screwed into it */
@@ -46,13 +51,15 @@ export function feeds(s: Shape): void {
   const wall = p('concrete-stained', [.5, .5, .48], { grime: 1, wet: .5 }), r = dice(77); for (let y = -2.4; y < 7.4; y += 1.4) for (let x = -4.62; x < -.1; x += 1.51) { const k = .8 + r() * .35; s.box([x, y, -4], [x + 1.5, y + 1.39, -3.8], { ...wall, tint: [.5 * k, .5 * k, .47 * k] }, { bevel: .012, skip: 'z' }); }
   s.box([-.17, -2.4, -3.85], [-.01, 7.4, -3.25], wall, { bevel: .01 });
   for (const [x, q, paint] of [[-3.9, .06, IRON], [-3.72, .035, INOX], [-1.1, .045, RUBBER]] as const) { s.tube([[x, 7.2, -3.72], [x, -2.2, -3.72]], q, paint, 8); for (const y of [.6, 2.9, 5.2]) s.box([x - .1, y, -3.8], [x + .1, y + .05, -3.72 + q + .01], IRON, { bevel: .005 }); }
-  s.tube([[-.1, 3.62, -2.3], [-.75, 3.72, -2.3], [-1.05, 3.66, -2.3]], .02, IRON, 6); workLamp(s, [-1.05, 3.68, -2.3], .22, { power: 30, reach: 6, q: .19 });
+  /* (well out from the wall: close to it, it only left a yellow stain over the boxes) */ s.tube([[-.1, 3.42, -2.1], [-1, 3.56, -2.1], [-1.55, 3.46, -2.1]], .02, IRON, 6); workLamp(s, [-1.55, 3.48, -2.1], .22, { power: 18, reach: 4.5, q: .19 });
   s.at([-.06, 0, 0], -90, () => {
     box(s, [-3.12, 1.05], .8, 1.32, .26, TEAL, 6); box(s, [-2.14, .86], .6, 1.16, .22, OCHRE, 0); box(s, [-1.36, .72], .42, .62, .16, TEAL, 3); fuses(s, -1.36, 1.72, 2); fuses(s, -2.12, 2.24, 1);
     s.at([-1.84, 1.5, .24], 0, () => { for (const [a, c] of [[[-.1, 0], [.1, 0]], [[.1, 0], [0, .18]], [[0, .18], [-.1, 0]]] as const) s.tube([[a[0], a[1], 0], [c[0], c[1], 0]], .008, BLACK, 4); s.tube([[.012, .13, 0], [-.014, .078, 0], [.014, .076, 0], [-.006, .025, 0]], .006, BLACK, 4); });
-    // the cables: down from the trays over the street, from box to box, and in loops underneath
-    for (const [a, c, sag, q] of [[[-2.95, 4.6], [-2.9, 2.4], .0, .022], [[-2.75, 4.6], [-2.72, 2.4], .0, .022], [[-3.2, 3.3], [-2.02, 2.56], .3, .018], [[-3.2, 3.42], [-1.22, 2.04], .12, .018], [[-1.1, 4.6], [-1.12, 2.04], .0, .02], [[-2.75, 1.05], [-1.9, .86], .32, .02], [[-2.9, 1.05], [-1.7, .86], .42, .016], [[-1.16, 1.72], [-1.16, 1.34], .0, .018]] as const) wire(s, [a[0], a[1], .05], [c[0], c[1], .07], sag, q, RUBBER, 12);
-    for (const [x, y] of [[-2.93, 3.6], [-2.74, 3.6], [-1.11, 3.4], [-1.11, 2.6], [-2.92, 2.9], [-2.73, 2.9]] as const) s.box([x - .05, y, 0], [x + .05, y + .035, .085], INOX, { bevel: .004 });
+    // the cables: from the trays over the street straight down into each box, side by side; and from box to box in loops underneath, none across another
+    const down = (x: number, to: number): void => { s.tube([[x, 4.6, .06], [x, to, .06]], .0125, RUBBER, 6); }, runs = [[-2.94, 2.4], [-2.86, 2.4], [-2.78, 2.4], [-1.94, 2.6], [-1.86, 2.6], [-1.2, 2.06], [-1.12, 2.06], [-1.04, 2.06]] as const; for (const [x, to] of runs) down(x, to);
+    for (const [a, c, y, low] of [[-2.72, -1.96, 1.05, .56], [-2.62, -1.88, 1.05, .49], [-1.72, -1.26, .86, .42], [-1.64, -1.18, .86, .35]] as const) { const to = c < -1.5 ? .86 : .72, q = .13; s.tube([[a, y, .08], [a, low + q, .08], [a + q * .3, low + q * .3, .08], [a + q, low, .08], [c - q, low, .08], [c - q * .3, low + q * .3, .08], [c, low + q, .08], [c, to, .08]], .0125, RUBBER, 6); }
+    for (const x of [-1.2, -1.12]) s.tube([[x, 1.72, .06], [x, 1.34, .06]], .0125, RUBBER, 6);
+    for (const [x0, x1, y] of [[-2.99, -2.73, 3.9], [-2.99, -2.73, 3], [-1.99, -1.81, 3.9], [-1.99, -1.81, 3.1], [-1.25, -.99, 3.9], [-1.25, -.99, 2.9]] as const) s.box([x0, y, 0], [x1, y + .035, .08], INOX, { bevel: .004 });
     // notices the sun has eaten
     for (const [x, y, w, h, turn] of [[-3.05, .42, .42, .5, 0], [-2.5, .28, .3, .4, 0], [-.62, 1.02, .22, .32, 0], [-.6, .62, .24, .3, 0]] as const) s.at([x, y, .02], turn, () => { s.box([0, 0, 0], [w, h, .003], plain([.36, .32, .24], { grime: .9 })); for (let i = 0; i < 5; i++) s.box([w * .14, h * (.2 + i * .14), .003], [w * (.86 - (i % 3) * .14), h * (.2 + i * .14) + .012, .004], plain([.14, .12, .1])); });
   });
@@ -73,10 +80,15 @@ export function over(s: Shape, s0: number, roof: number): void {
 
 /** On the roof where one waits (its own frame, as in ends.ts): an enamel plate with the line's way drawn on it, and bands on the two front posts */
 export function shelter(s: Shape): void {
-  s.at([-.86, 2.92, .15], -90, () => {
-    s.box([-.74, 0, 0], [.74, .38, .025], BLUE, { bevel: .01 }); for (const y of [.014, .354]) s.box([-.725, y, .025], [.725, y + .012, .028], WHITE); for (const x of [-.725, .713]) s.box([x, .014, .025], [x + .012, .366, .028], WHITE); for (const x of [-.67, .67]) for (const y of [.055, .32]) can(s, [x, y - .006, .029], .013, .01, INOX, 6);
-    const way = (line: readonly (readonly [number, number])[], paint: Paint): void => { s.tube(line.map(([x, y]): V3 => [x, y, .028]), .009, paint, 5); for (const [x, y] of [line[0]!, line.at(-1)!]) { s.box([x - .03, y - .03, .025], [x + .03, y + .03, .037], paint, { bevel: .012 }); s.box([x - .014, y - .014, .037], [x + .014, y + .014, .039], BLUE); } };
-    way([[-.53, .25], [.08, .25]], WHITE); way([[-.27, .13], [.16, .13], [.28, .25], [.57, .25]], WAY); for (const x of [-.55, .55]) { s.box([x - .02, .34, -.16], [x + .02, .37, .01], IRON); s.box([x - .02, -.1, -.05], [x + .02, .02, 0], IRON); }
+  // (long and low, across the roof's edge; the stops are rings)
+  s.at([-.86, 2.5, .15], -90, () => {
+    s.box([-1.15, 0, 0], [1.15, .38, .025], BLUE, { bevel: .01 }); for (const y of [.012, .356]) s.box([-1.135, y, .025], [1.135, y + .012, .029], BRASS); for (const x of [-1.135, 1.123]) s.box([x, .012, .025], [x + .012, .368, .029], BRASS); for (const x of [-1.08, 1.08]) for (const y of [.055, .32]) can(s, [x, y - .006, .029], .014, .01, INOX, 6);
+    const round = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2), stop = ([x, y]: readonly [number, number], paint: Paint): void => { s.at([x, y, .025], 0, () => { can(s, [0, 0, 0], .045, .013, paint, 18); can(s, [0, .013, 0], .024, .003, BLUE, 14); }, round); };
+    const way = (line: readonly (readonly [number, number])[], stops: readonly (readonly [number, number])[], paint: Paint): void => { s.tube(line.map(([x, y]): V3 => [x, y, .028]), .0095, paint, 5); for (const at of stops) stop(at, paint); };
+    way([[-.86, .25], [.1, .25]], [[-.86, .25], [-.4, .25], [.1, .25]], WHITE); way([[-.5, .12], [.24, .12], [.42, .25], [.9, .25]], [[-.5, .12], [.9, .25]], WAY); for (const x of [-.9, .9]) s.box([x - .02, .02, -.09], [x + .02, .3, 0], IRON);
   });
+  // beside whoever sits there: his satchel, and the paper he has read
+  s.at([.3, .48, -.62], 14, () => { s.box([-.19, 0, -.075], [.19, .27, .075], HIDE, { bevel: .035 }); s.box([-.195, .11, .06], [.195, .285, .092], HIDE_DARK, { bevel: .018 }); for (const x of [-.1, .1]) { s.box([x - .014, .06, .088], [x + .014, .2, .098], HIDE); can(s, [x, .07, .094], .012, .008, BRASS, 6); } s.tube([[-.17, .25, 0], [-.19, .33, -.03], [0, .37, -.07], [.19, .33, -.03], [.17, .25, 0]], .011, HIDE_DARK, 5); });
+  s.at([.33, .482, .98], -8, () => { s.box([-.14, 0, -.19], [.14, .008, .19], SHEET, { bevel: .002 }); s.box([-.13, .008, -.19], [.14, .013, .17], SHEET); for (let i = 0; i < 6; i++) s.box([-.1 + i * .036, .013, -.15 + (i % 2) * .02], [-.088 + i * .036, .0135, .13], INK); });
   for (const z of [-1.5, 1.5]) for (const [y, paint] of [[1.2, CREAM], [1.34, RED], [1.48, CREAM]] as const) s.box([-.6, y, z - .05], [-.5, y + .139, z + .05], paint);
 }
