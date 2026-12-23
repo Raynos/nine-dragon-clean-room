@@ -44,3 +44,9 @@ it('leads him round a railing\'s end, where his body needs more room than the fl
   }
   for (const id of nav.loaded) nav.drop(id); expect(t, JSON.stringify(pos)).toBeLessThan(6);
 });
+// (on The Well's terrace, 5 m over the street, the arrow pointed through the houses at the next gate, 23 December 2026)
+it('leads him down from a roof by a leap, where there is no way on foot', async () => {
+  const pos = { x: -9.5, y: 216.4, z: 37.7 }, goal = spot('dragon-gate', 'stop'), mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
+  const round = new Wide(nav, ways); while (!round.tick(pos)); const run = await part.begin({ game: { hero: { pos, grounded: true } }, mmo, fight: { nav }, visit: { quests: { done: () => false } } } as never);
+  for (let i = 0; i < 12; i++) { run!.tick!(0.25); nav.work(1e6); } for (const id of nav.loaded) nav.drop(id); const { at } = mmo.roads[0]!; expect(gap(pos, at), JSON.stringify(at)).toBeLessThan(12); expect(at.y).toBeGreaterThan(210);
+});
