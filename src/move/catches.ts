@@ -8,7 +8,7 @@ import { landing, throughAwning, type Landing } from './falls';
 import { N } from './numbers';
 
 /** an upright face with holds on it: its middle on the wall, the way out of the wall, half its width, and from where to where */
-export interface HoldFace { id: string; x: number; z: number; nx: number; nz: number; half: number; y0: number; y1: number; /** m: a wet rope. It gives so much under him each time he takes hold, and then it holds */ slides?: number }
+export interface HoldFace { id: string; /** the body of a ride it is on (its handle): that takes him along, and whoever runs the ride moves the face */ on?: number; x: number; z: number; nx: number; nz: number; half: number; y0: number; y1: number; /** m: a wet rope. It gives so much under him each time he takes hold, and then it holds */ slides?: number }
 /** awning: also a stall roof. sign: a big one. Both break under a long fall and carry him else. net: takes any fall and holds */
 export interface Soft extends BoxCol { id: string; kind: 'awning' | 'sign' | 'net' }
 /** Deep enough (N.waterDeep) it takes any fall; else it is ground with water on it. `yaw`: the box is turned so far about its own

@@ -248,6 +248,9 @@ export class Ride {
   }
   releaseDoor(): void { this.jammed = null; }
   isJammed(car: number, door: number): boolean { return this.jammed?.car === car && this.jammed.door === door; }
+  private readonly out = new Set<BoxCol>();
+  /** One solid piece of a car's `own` (a hatch, a door that a story opens) is there, or is not */
+  stands(car: number, piece: BoxCol, there: boolean): void { const i = this.boxes[car]!.findIndex((x) => x.b === piece); if (i < 0) return; if (there) this.out.delete(piece); else this.out.add(piece); this.cars[car]!.body.collider(i).setEnabled(there); }
   /** standing at a stop, a train goes on no sooner, or no later, than this many seconds from now */
   dwell(o: { least?: number; most?: number }): void {
     if (o.least !== undefined) this.wait = Math.min(this.wait, M.railDwell - o.least);
@@ -527,7 +530,7 @@ export class Ride {
         const l = toCar(pose, c);
         for (const { b, shape, door, r } of this.boxes[k]) {
           if (Math.hypot(l.x - b.x, l.y - b.y, l.z - b.z) > r + 1) continue;
-          if (door === LID ? !this.lidOn[k] : door >= 0 && this.doorOpen[k]?.[door]) continue;
+          if (door === LID ? !this.lidOn[k] : door >= 0 && this.doorOpen[k]?.[door]) continue; if (this.out.has(b)) continue;
           const hit = whole.contactShape(c, up, shape, fromCar(pose, b), b.rot ? times(pose.rot, b.rot) : pose.rot, M.bodySkin);
           // anything but a floor keeps half a skin off, or the controller wrestles with it
           const least = hit && hit.normal2.y > 0.7 ? under : M.bodySkin / 2;

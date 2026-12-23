@@ -20,9 +20,9 @@ export const NINE = CARS - 1;
 
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): BoxCol => ({ x, y, z, hx, hy, hz });
 /** One solid car: nobody is inside. The plate before it goes over the gap to the car ahead, so that nothing can fall between them */
-export function coach(): CarShape {
+export function coach(/** what is solid of the last one, instead of a block: somebody goes into it (car-nine.ts) */ nine?: readonly BoxCol[]): CarShape {
   const { hx, hz, roof, gap } = CAR, plate = box(0, roof - 0.06, hz + gap / 2, hx - 0.25, 0.04, gap / 2 + 0.12);
-  return { boxes: [box(0, roof / 2, 0, hx, roof / 2, hz)], doors: [], hx, hz, roof, own: Array.from({ length: CARS }, (_, i) => (i ? [plate] : [])) };
+  const block = box(0, roof / 2, 0, hx, roof / 2, hz); return { boxes: nine ? [] : [block], doors: [], hx, hz, roof, own: Array.from({ length: CARS }, (_, i) => [...(nine ? i === NINE ? nine : [block] : []), ...(i ? [plate] : [])]) };
 }
 export function trainSpec(course: Course, speed: () => number): RideSpec {
   const at = (s: number): Vec => ({ ...course.points[Math.round(s)] });
@@ -70,20 +70,20 @@ export class Roofs implements Nav {
 
 /** Everybody and everything of a fight that the ride does not take along by itself: once a tick, right after the rides have moved. */
 export class RoofFight {
-  constructor(readonly fight: Fight, readonly roofs: Roofs) {}
+  constructor(readonly fight: Fight, readonly roofs: Roofs, /** the room of one of its cars */ readonly room?: Nav & { on(p: Vec, before?: boolean, rim?: number): boolean }) {}
   /** is he on it? Then the whole fight is moved together, at the end of its tick (FightSetup.aboard) */
   get aboard(): boolean { return this.roofs.ride.aboard !== null; }
   moved(): void {
-    const { fight, roofs } = this, { ride } = roofs;
+    const { fight, roofs, room } = this, { ride } = roofs;
     if (ride.cars[0].prev === ride.cars[0].pose) return;
     const go = (i: number) => (p: Vec): Vec => fromCar(ride.cars[i].pose, toCar(ride.cars[i].prev, p)), turn = (i: number): number => angDiff(ride.cars[i].prev.yaw, ride.cars[i].pose.yaw);
     if (ride.aboard !== null) {
       if (!fight.hero.grounded) Object.assign(fight.heroGround, go(ride.aboard)(fight.heroGround));
       if (fight.fighter.act) fight.fighter.act.yaw += turn(ride.aboard);
     }
-    for (const f of fight.foes) if (!f.gone && f.nav === roofs && roofs.on(f.pos, true, 0.3)) { const { i } = carAt(ride, f.pos, true); f.carry(go(i), turn(i)); }
+    for (const f of fight.foes) if (!f.gone && (f.nav === roofs ? roofs.on(f.pos, true, 0.3) : room && f.nav === room && room.on(f.pos, true, 0.3))) { const { i } = carAt(ride, f.pos, true); f.carry(go(i), turn(i)); }
     for (const s of fight.shots.live) {
-      if (!roofs.on(s.p, true, 0.4)) continue;
+      if (!roofs.on(s.p, true, 0.4) && !room?.on(s.p, true)) continue;
       const move = go(carAt(ride, s.p, true).i), tip = move({ x: s.p.x + s.d.x, y: s.p.y + s.d.y, z: s.p.z + s.d.z });
       s.p = move(s.p); s.d = { x: tip.x - s.p.x, y: tip.y - s.p.y, z: tip.z - s.p.z };
     }

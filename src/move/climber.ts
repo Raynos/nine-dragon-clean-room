@@ -124,7 +124,9 @@ export class Climber extends Mover {
   /** hands or feet on something that does not fall */
   get heldFast(): boolean { return this.grounded || this.st === 'hang' || this.st === 'mantle' || this.st === 'climb' || this.st === 'swim'; }
 
-  override get holdsOn(): number | null { return this.lip && (this.st === 'hang' || this.st === 'mantle') ? this.lip.collider.parent()?.handle ?? null : null; }
+  override get holdsOn(): number | null { return this.st === 'climb' ? this.hold?.on ?? null : this.lip && (this.st === 'hang' || this.st === 'mantle') ? this.lip.collider.parent()?.handle ?? null : null; }
+  /** for so long (s) his hands take hold of nothing: he lets himself down through an opening */
+  dropsIn(secs: number): void { if (this.st === 'move') this.noHands = Math.max(this.noHands, secs); }
   /** a ride takes him along: what his hands hold, and his way over it, go with him */
   override carry(to: Vec, turned: number): void {
     const from = { ...this.pos }, c = Math.cos(turned), s = Math.sin(turned);

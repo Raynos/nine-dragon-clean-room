@@ -4,6 +4,7 @@
 import type { Fight } from '../combat/fight';
 import { G_WORLD, type Physics, type RayHit } from '../core/physics';
 import { Ride, type Rides, type RideSpec } from '../core/rides';
+import { CarNine, hollow } from './car-nine';
 import { CAR, CARS, coach, PITCH, RoofFight, Roofs } from './train';
 
 /** the track in the city's metres: its middle, the top of its rails, and the two cliffs it comes out of */
@@ -28,17 +29,17 @@ export type End = 'west' | 'east';
 
 const spec = (speed: () => number): RideSpec => ({
   id: 'city-train', kind: 'rail', loop: false, corners: [{ x: WEST, y: FLOOR, z: TRACK.z }, { x: EAST, y: FLOOR, z: TRACK.z }],
-  stops: [{ id: 'west', at: { x: WEST + AHEAD + PITCH, y: FLOOR, z: TRACK.z } }, { id: 'east', at: { x: EAST - AHEAD - PITCH, y: FLOOR, z: TRACK.z } }], car: coach(), cars: CARS, pitch: PITCH, speed,
+  stops: [{ id: 'west', at: { x: WEST + AHEAD + PITCH, y: FLOOR, z: TRACK.z } }, { id: 'east', at: { x: EAST - AHEAD - PITCH, y: FLOOR, z: TRACK.z } }], car: coach(hollow()), cars: CARS, pitch: PITCH, speed,
 });
 
 export class CityTrain {
-  readonly ride: Ride; readonly roofs: Roofs; private readonly all: RoofFight;
+  readonly ride: Ride; readonly roofs: Roofs; /** inside the last one */ readonly nine: CarNine; private readonly all: RoofFight;
   /** m/s that it is to go; 0: a signal is against it */ private pace = 0;
   /** where the middle of the train is to stand (x); null: it goes on */ private signal: number | null = null;
   private way: End = 'west';
   /** `x`: the middle of the train as it begins, standing */
   constructor(private readonly phys: Physics, private readonly rides: Rides, readonly fight: Fight, x: number = AT_PLATFORM) {
-    this.ride = new Ride(phys, spec(() => this.may())); this.roofs = new Roofs(this.ride); this.all = new RoofFight(fight, this.roofs); rides.rides.push(this.ride); this.stands(x);
+    this.ride = new Ride(phys, spec(() => this.may())); this.roofs = new Roofs(this.ride); this.nine = new CarNine(this.ride); this.all = new RoofFight(fight, this.roofs, this.nine); rides.rides.push(this.ride); this.stands(x);
   }
   /** the middle of the train */
   get x(): number { return WEST + this.ride.s; }
@@ -67,7 +68,7 @@ export class CityTrain {
     for (const x of standing) { const hit = this.phys.cast(x, FLOOR + CAR.roof + 0.4, TRACK.z, 0, -1, 0, 0.8, G_WORLD)?.collider; if (hit && Math.abs(hit.translation().x - x) < 0.05) { hit.setEnabled(false); this.off.add(hit); } }
   }
   /** right after the rides have moved: whoever fights on it, and their shots, go along */
-  moved(): void { this.all.moved(); }
+  moved(): void { this.all.moved(); this.nine.moved(); }
   end(): void {
     for (const c of this.off) if (c.isValid()) c.setEnabled(true); this.off.clear();
 const i = this.rides.rides.indexOf(this.ride); if (i >= 0) this.rides.rides.splice(i, 1); this.ride.aboard = null; for (const c of this.ride.cars) { this.phys.platforms.delete(c.body); this.phys.removeBody(c.body); } }
