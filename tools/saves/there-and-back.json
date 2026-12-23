@@ -1,5 +1,5 @@
 {
-  "what": "Mission 6 is done, and he travels between the stair street and the city, there and back twice",
+  "what": "Mission 6 is done, and he travels between two districts of the city, there and back twice",
   "like": "after-mission-6",
-  "journeys": ["west-market/stop", "stair-street/foot", "west-market/stop", "stair-street/foot"]
+  "journeys": ["west-market/stop", "temple-street/stop", "west-market/stop", "temple-street/stop"]
 }
