@@ -12,20 +12,30 @@ const PAST = [at(-44.6, 37.6), at(-46.1, 38.2), at(-48, 38.75), at(-50.2, 38.15)
 const arc = (from: number, to: number, r: number): Vec[] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 5.5)); return Array.from({ length: n + 1 }, (_, i) => at(from + ((to - from) * i) / n, r)); };
 const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}): Goes => ({ id, along, pace, dry: true, ...more });
 
+/** three with a day of their own; each wears the same colours at every hour */
+const WINCH: Partial<Stands> = { is: 'winch-man', name: 'Winch man', voice: 'porter', dye: { coat: [0.05, 0.1, 0.16], trim: [0.3, 0.22, 0.1], legs: [0.06, 0.055, 0.05] } };
+const COOK: Partial<Stands> = { is: 'basket-cook', name: 'Basket cook', voice: 'granny', dye: { coat: [0.42, 0.34, 0.24], trim: [0.4, 0.07, 0.05], legs: [0.07, 0.07, 0.08] } };
+const BINDS: Partial<Stands> = { is: 'basket-porter', name: 'Basket porter', voice: 'tiles', dye: { coat: [0.34, 0.1, 0.05], trim: [0.1, 0.09, 0.08], legs: [0.05, 0.06, 0.08] } };
+
 export const people: People = {
   stands: [
     // the counter's own guest; the porter who ties the dinner basket, and the one who holds the sacks off the rail
-    stand('eats', -8.9, 37.4, 0, 'eat', 'customer', { by: -0.4 }), stand('ties-dinner', -3.4, 35, 90, 'strap', 'watcher'), stand('sacks', -3.5, 33.9, 180, 'up', 'watcher'),
+    stand('eats', -8.9, 37.4, 0, 'eat', 'customer', { by: -0.4 }), stand('ties-dinner', -3.4, 35, 90, 'strap', 'watcher', { ...BINDS, hours: [11, 21] }), stand('sacks', -3.5, 33.9, 180, 'up', 'watcher'),
     stand('rope-seller', -15.7, 39.45, 180, 'sell', 'vendor', { by: 0.45 }), stand('rope-buyer', -15.7, 37.6, 0, 'haggles', 'customer', { by: -1 }), stand('tea-seller', -26, 37.8, 180, 'sell', 'vendor', { by: -1.1 }),
     // at the winch: the man at the brake, one who listens for the bell; on the bench they wait for the lift
-    stand('brake', -41.6, 37.7, 180, 'lean', 'watcher'), stand('hears-bell', -34, 34.6, 0, 'hears', 'watcher'), stand('waits-1', -55.7, 37.9, 180, 'tells', 'sitter'), stand('waits-2', -56.9, 37.9, 180, 'fan', 'sitter', { voice: 'granny' }),
+    stand('brake', -41.6, 37.7, 180, 'lean', 'watcher', { ...WINCH, hours: [6, 20] }), stand('brake-night', -41.6, 37.7, 180, 'lean', 'watcher', { hours: [20, 6] }), stand('hears-bell', -34, 34.6, 0, 'hears', 'watcher'), stand('waits-1', -55.7, 37.9, 180, 'tells', 'sitter'), stand('waits-2', -56.9, 37.9, 180, 'fan', 'sitter', { voice: 'granny' }),
     stand('mends', -52.75, 37.7, 180, 'fold', 'vendor', { by: 1 }), stand('looks', -18.8, 33.75, 180, 'rail', 'watcher'), stand('child', -53.6, 34.4, 180, 'wave', 'watcher', { child: true }), stand('looks-2', -65, 33.75, 180, 'rail', 'watcher'), stand('bridge', -100.5, 34.6, 180, 'phone', 'watcher'),
+    // where those three are at other hours. The winch man eats when his turn is over, and listens at the rail at night whether the rope holds. The basket cook buys tea before she
+    // carries her pots up, and looks down after her baskets when the last one has gone. The basket porter hauls up what comes in the morning, and rests on the deck at night
+    stand('winch-eats', -8.9, 37.4, 0, 'bowl', 'watcher', { by: 0.5, ...WINCH, hours: [20, 23] }), stand('winch-listens', -38.6, 33.8, 180, 'rail', 'watcher', { ...WINCH, hours: [23, 6] }),
+    stand('cook-buys', -26, 37.45, 0, 'haggles', 'watcher', { by: -0.4, ...COOK, hours: [5, 10] }), { id: 'cook-looks', at: toCity(...on(-31, 31.2, 5.44, -1.2)), facing: (-31 + 180) * RAD, does: 'rail', role: 'watcher', dry: true, ...COOK, hours: [21, 1] },
+    stand('binds-hauls', -6.6, 33.9, 180, 'up', 'watcher', { ...BINDS, hours: [5, 11] }), { id: 'binds-rests', at: toCity(1.75, 0.03, 66.4), facing: 90 * RAD, does: 'fan', role: 'sitter', dry: true, ...BINDS, hours: [21, 5] },
     // the deck: two porters at rest, one who counts what goes over the scale
-    { id: 'deck-rests', at: toCity(1.75, 0.03, 66.4), facing: 90 * RAD, does: 'fan', role: 'sitter', dry: true }, { id: 'deck-counts', at: toCity(6.9, 0.03, 60.2), facing: 90 * RAD, does: 'phone', role: 'watcher', dry: true }, { id: 'deck-ties', at: toCity(2.9, 0.03, 57), facing: -90 * RAD, does: 'strap', role: 'watcher', dry: true },
+    { id: 'deck-rests', at: toCity(1.75, 0.03, 66.4), facing: 90 * RAD, does: 'fan', role: 'sitter', dry: true, hours: [5, 21] }, { id: 'deck-counts', at: toCity(6.9, 0.03, 60.2), facing: 90 * RAD, does: 'phone', role: 'watcher', dry: true }, { id: 'deck-ties', at: toCity(2.9, 0.03, 57), facing: -90 * RAD, does: 'strap', role: 'watcher', dry: true },
     // the hall at the deck's far end: two cooks behind their counters, a guest, a woman at the pots under the tin roof
     { id: 'hall-cook', at: toCity(1.3, 0.03, 90.75), facing: Math.PI, does: 'cook', role: 'vendor', dry: true }, { id: 'hall-roast', at: toCity(6, 0.03, 90.75), facing: Math.PI, does: 'sell', role: 'vendor', dry: true }, { id: 'hall-eats', at: toCity(2, 0.03, 88.95), facing: 0, does: 'eat', role: 'customer', dry: true }, { id: 'hall-pots', at: toCity(0.15, 0.03, 82.6), facing: 90 * RAD, does: 'pot', role: 'vendor', dry: true },
     // on the terrace, over everybody's heads
-    { id: 'terrace-cook', at: toCity(...on(-31, 34.7, 5.44, -3.6)), facing: -31 * RAD, does: 'pot', role: 'watcher', dry: true }, { id: 'terrace-pulls', at: toCity(...on(-31, 30.3, 5.44, 0.4)), facing: (-31 + 180) * RAD, does: 'up', role: 'watcher', dry: true },
+    { id: 'terrace-cook', at: toCity(...on(-31, 34.7, 5.44, -3.6)), facing: -31 * RAD, does: 'pot', role: 'watcher', dry: true, ...COOK, hours: [10, 21] }, { id: 'terrace-pulls', at: toCity(...on(-31, 30.3, 5.44, 0.4)), facing: (-31 + 180) * RAD, does: 'up', role: 'watcher', dry: true },
   ],
   // who else is out: two pairs along the edge between the round table and the winch, one coming, one going; and by the noodle shop three who come toward whoever gets out at the stop
   crowd: { places: [{ does: 'walks', along: arc(-22.5, -36, 35.4), many: 2 }, { does: 'walks', along: arc(-37, -23, 34.9), many: 2 }, { does: 'walks', along: arc(-23, -3, 36.3), many: 3 }, { does: 'walks', along: arc(-3, -21, 36.85), many: 1 }] },
