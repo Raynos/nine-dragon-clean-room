@@ -17,6 +17,12 @@ test('the rag is over the hand that throws next: the winchman throws the left ho
   const { b, shows, all } = make('winchman'), from = (lines: [{ x: number; y: number; z: number } | null, null]): number => { for (let i = 0; i < 15; i++) shows({ stance: 'rag', lines }, 1 / 60); b.group.updateMatrixWorld(true); return all.children[0].position.distanceTo(b.group.worldToLocal(b.sockets.gripR.getWorldPosition(new THREE.Vector3()))); };
   expect(from([null, null])).toBeGreaterThan(0.2); expect(from([{ x: 1.5, y: 1.2, z: 5 }, null])).toBeLessThan(0.01);
 });
+test('the rag comes down as soon as the hook it stood for is out of the fist', () => {
+  const at = { x: 1.5, y: 1.2, z: 5 }, rag = (all: THREE.Object3D): boolean => all.children[0].visible, w = make('winchman'), h = make('hookman');
+  w.shows({ stance: 'rag', gone: [false, false] }); expect(rag(w.all)).toBe(true); w.shows({ stance: 'rag', gone: [true, false] }); expect(rag(w.all)).toBe(false);
+  w.shows({ stance: 'rag', gone: [true, false], lines: [at, null] }); expect(rag(w.all), 'now for the right').toBe(true); w.shows({ stance: 'rag', gone: [true, true], lines: [at, null] }); expect(rag(w.all)).toBe(false);
+  h.shows({ stance: 'rag' }); expect(rag(h.all)).toBe(true); h.shows({ stance: 'rag', spent: true }); expect(rag(h.all)).toBe(false);
+});
 test('the hook is out of his left fist while it flies', () => {
   const { shows, hook } = make('hookman'); expect(hook('L')!.visible).toBe(true); shows({ spent: true }); expect(hook('L')!.visible).toBe(false); shows({ spent: false }); expect(hook('L')!.visible).toBe(true);
 });
