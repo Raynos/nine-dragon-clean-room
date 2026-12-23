@@ -32,6 +32,8 @@ export const WAITS = new Doorway({ x: LIES.x + 13.8, y: LIES.y, z: LIES.z - 1.5 
 const TOWER: Vec = { x: 124, y: 268, z: 140 }, DARK: Vec = { x: -53, y: 24, z: 118 };
 /** where the two look at it from: by the road's railing, 20 m on from where the wall ends, for there no leg of the line stands before the tower */
 const VIEW = { tao: { x: 159.45, y: 250.15, z: -19.75 }, yun: { x: 160.1, y: 250.12, z: -18.7 }, first: { x: 162.2, y: 253.4, z: -20.8 }, then: { x: 160, y: 252.3, z: -23.8 } } as const;
+/** what a beat sounds like (src/one/beds.ts), where it isn't on the wall */
+const PLACE: Readonly<Record<string, string>> = { drop: 'station', thieves: 'nine', 'one-minute': 'nine', king: 'roof', 'six-forty': 'roof', bag: 'nine', envelope: 'nine', off: 'station' };
 /** and where he has his hands again */
 export const ROADSIDE: Mark = { at: { ...VIEW.tao }, facing: 1.1 };
 /** Mrs Fong on the last stool but one of the tea counter behind the hall, and he beside her; Fei half behind the post on the footbridge; and the woman with the soup, whom he passes on his way to the counter */
@@ -78,7 +80,7 @@ const waits = (it: Here, yes: boolean): void => { const folk = Folk.of(it.hall.g
 function plays(t: Tools, it: Here): void {
   const { visit: { quests, file }, game } = t.o; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at, rides = RIDE.includes(quests.step(ID)?.id ?? '');
   /* (the steps before the beat he goes on with are behind him) */ const list = rides ? it.aboard.parts() : parts(t, it, kept[ID]); for (const p of list.slice(0, Math.max(0, list.findIndex((x) => x.id === kept[ID])))) if (p.step) quests.did(ID, p.step);
-  const beats: Beats = new Beats(list, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { if (rides) t.done(); else quests.came(ID, step); }, fell: () => game.hero.dead, left: () => !rides && !game.hero.dead && it.cliff.on && FRONT.from(game.hero.pos).y < OFF });
+  const beats: Beats = new Beats(list, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id, place: PLACE[id] ?? 'wall' }); t.o.soon(); }, done: (step) => { if (rides) t.done(); else quests.came(ID, step); }, fell: () => game.hero.dead, left: () => !rides && !game.hero.dead && it.cliff.on && FRONT.from(game.hero.pos).y < OFF });
   const over = (how: string): void => { it.beats = null; t.scene(null); t.o.hears?.(null); if (how !== 'done') { /* (beaten or fallen he goes on by himself; where the wall did not come he is still in the hall, and Yun waits) */ if (rides ? !it.aboard.broke : it.cliff.on) it.again = true; else delete kept[AMID]; return; } delete kept[AMID]; if (rides) stand(t, quests.step(ID)?.id ?? null); else { it.cliff.stands(false); game.put(ROADSIDE); } t.o.soon(); };
   if (t.o.plays(beats.playing, over)) { it.beats = beats; waits(it, false); } else { beats.playing.stop(); return; } kept[AMID] = 'yes';
 }

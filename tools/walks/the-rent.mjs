@@ -63,7 +63,7 @@ export default [
   ['footbridge', 170, async (w) => {
     const up = [0, 1, 2, 3, 4].flatMap((n) => { const y = 251.4 + n * 5.54; return [[198, y, 11.9], [198, y + 2.77, 17.8], [200, y + 2.77, 17.8], [200, y + 5.54, 11.9]]; });
     if (!(await along(w, "he climbs the porters' stair to the platform", [[202.2, 251, 14.6], [202.1, 251, 13.4], [201.6, 251, 12.2], [200, 251.4, 11.9], ...up, [198, 279.1, 11.9], [192.5, 279.1, 11.9]]))) return;
-    if (!(await along(w, 'and by the iron stair on to the footbridge', [[192.5, 279.1, 16.9], [189.4, 279.1, 16.9], [187, 279.1, 16.2], [187, 285, 5.2], [187, 285, -3.4]]))) return;
+    if (!(await along(w, 'and by the iron stair on to the footbridge', [[192.5, 279.1, 16.9], [189.4, 279.1, 16.9], [187, 279.1, 16.2], [187, 285, 5.2], [187, 285, -4]]))) return;
     const v = await w.until((q) => /Talk/.test(q.use ?? ''), 10); if (w.check('Fei can be spoken to', /Talk/.test(v.use ?? ''), w.text(v))) await speaks(w, 'Fei', 'train');
   }],
   ['the drop', 90, async (w) => {

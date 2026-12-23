@@ -12,6 +12,7 @@ export type Bed = readonly [Mix, secs: number];
 const at = (mix: Mix, secs = 2.5): Bed => [mix, secs];
 /** the stair street and the theatre's steps in heavy rain; `house`: how much of the audience comes out through the door */
 const RAIN: Mix = { rain: 0.55, wind: 0.1, below: 0.1 }, door = (house: number, rain = 0.45, secs = 4): Bed => at({ ...RAIN, rain, house }, secs);
+/** the stair street before the red door, wet and dripping, with the market under it */ const STAIR: Mix = { town: 0.7, market: 0.2, drips: 0.3, below: 0.1 };
 /** high outside, over the city */ const HIGH: Mix = { wind: 0.28, town: 0.6, hum: 0.1, below: 0.1 };
 /** a dry terrace over the gorge towards evening, with a stall on it */ const EVENING: Mix = { town: 0.75, market: 0.22, wind: 0.14, hum: 0.12, below: 0.1 };
 /** the theatre's stairwell and the flats on it, with their neighbours behind the walls */ const HOUSE: Mix = { inside: 0.35, town: 0.2, hum: 0.12, below: 0.12 };
@@ -19,9 +20,9 @@ const RAIN: Mix = { rain: 0.55, wind: 0.1, below: 0.1 }, door = (house: number, 
 
 /** a mission's places and beats; a beat goes before its place */
 export const BEDS: Readonly<Record<string, Readonly<Record<string, Bed>>>> = {
-  m2: { wall: at({ ...HIGH, wet: 0.3 }), station: at({ town: 0.9, market: 0.3, wind: 0.2, below: 0.12 }), nine: at(NONE), roof: at(NONE), market: at({ hum: 0.18, market: 0.7, hush: 0.4, below: 0.12 }) },
-  // (when the new door hangs, the rain has eased, and the audience goes in past him)
-  m3: { stair: at(RAIN), gate: at({ drips: 0.55, below: 0.22, wind: 0.12, rain: 0.12 }), queue: door(0.15, 0.5), uniform: door(0.2, 0.4), hang: door(0.25, 0.35), knock: door(0.1, 0.35) },
+  m2: { wall: at({ ...HIGH, wet: 0.3 }), station: at({ town: 0.9, market: 0.3, wind: 0.2, below: 0.12 }), nine: at(NONE), /* (the car's rolling is the train's own: m2/aboard.ts) */ roof: at({ wind: 0.4, town: 0.45, below: 0.08 }), market: at({ hum: 0.18, market: 0.7, hush: 0.4, below: 0.12 }) },
+  // (no rain is seen there in the city, so none is heard: wet stairs, the market below, and more and more of the audience behind the door)
+  m3: { stair: at(STAIR), gate: at({ drips: 0.55, below: 0.22, wind: 0.12 }), queue: at({ ...STAIR, house: 0.15 }, 4), uniform: at({ ...STAIR, house: 0.2 }, 4), hang: at({ ...STAIR, house: 0.25 }, 4), knock: at({ ...STAIR, house: 0.1 }, 4) },
   m4: {
     roof: at({ ...HIGH, wet: 0.5 }), queue: at({ rain: 0.5, market: 0.3, drips: 0.2, below: 0.12 }),
     // (she is found by ear: the drip, his breath and hers, and nothing else that could be a step)

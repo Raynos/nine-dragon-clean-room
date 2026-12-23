@@ -26,7 +26,7 @@ export const ROLES: Readonly<Record<string, Role>> = {
   'rail-king': { ...RAIL_KING, face: 'rail-king' }, runner: { ...THIEVES[1]!, face: 'runner' }, third: { ...THIEVES[0]!, face: 'porter' },
 };
 /** m/s: past the bridge so slowly that he can choose a roof; from far off; and with a fight in car nine */
-const SLOW = 5, FAST = 16, ROLLS = 3;
+const SLOW = 5, FAST = 16, ROLLS = 3; /** how loud it rolls at its fastest */ const LOUD = .5;
 /** the middle of the train (x): whole in the rock at either end; so far on that it slows down for the bridge; where car nine is when it gets light in it, close to where he jumped; and with car nine at the platform */
 const WEST = TRACK.from - AHEAD - 12, EAST = TRACK.to + AHEAD + 12, NEARS = 120 - AHEAD, BEGINS = 165 + AHEAD, HOME = 192 + AHEAD;
 /** nobody has to beat them: after so long (s) the King comes in anyway. And the first has so much more health */
@@ -41,10 +41,15 @@ export class Aboard {
   private get game() { return this.t.o.game; }
   /** It takes the place of the one at the platform, on the same spot */
   makes(): Promise<void> {
-    return (this.made ??= (async () => { const six = (this.six = new SixTen(this.game)); this.game.extras.add((this.extra = { draw: (dt) => { six.draw(dt); }, stop() {} })); await six.readies(); })());
+    return (this.made ??= (async () => { const six = (this.six = new SixTen(this.game)); this.game.extras.add((this.extra = { draw: (dt) => { six.draw(dt); this.rolls(six); }, stop() {} })); await six.readies(); })());
+  }
+  /** what is heard of its wheels: the faster the louder and the higher, and from the bridge or the platform the less the further off it is */
+  private rolls({ train, roofs }: SixTen): void {
+    const { pos } = this.game.hero, to = roofs.nearest(pos), far = train.aboard || !to ? 0 : Math.hypot(pos.x - to.x, pos.y - to.y, pos.z - to.z), fast = Math.min(1, train.v / FAST);
+    this.t.o.audio?.loop('monorail', LOUD * Math.min(1, train.v / 2.5) * (.55 + .45 * fast) / (1 + (far / 14) ** 2), .62 + .4 * fast);
   }
   /** it goes, and the one at the platform stands there as before */
-  ends(): void { const { six, extra } = this; this.king = null; if (extra) this.game.extras.delete(extra); six?.stop(); this.six = this.made = this.extra = null; }
+  ends(): void { const { six, extra } = this; if (six) this.t.o.audio?.loop('monorail', 0, 1); this.king = null; if (extra) this.game.extras.delete(extra); six?.stop(); this.six = this.made = this.extra = null; }
 
   // ---------------------------------------------------------------- the drop
   /** He stands over it and it pulls out under him; if he lets it go, it comes again out of the western rock. `lands`: he is on it */
