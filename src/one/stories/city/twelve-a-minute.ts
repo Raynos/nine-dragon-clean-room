@@ -83,7 +83,9 @@ function sets(t: Tools, step: string | null): void {
 }
 /** the bed in the ward, for as long as it matters */
 function ward(t: Tools, step: string | null): void {
-  const it = things.get(t)!; if (step === 'clinic') { t.cast.put(NURSE, { ...STANDS.at, facing: STANDS.facing }).bears = 'before'; it.battery = 'bed'; } else if (step === 'battery') it.battery = 'arms'; else it.battery = 'none';
+  const it = things.get(t)!;
+  // (she stays there while he goes off with it)
+  if (step === 'clinic' || step === 'battery') t.cast.put(NURSE, { ...STANDS.at, facing: STANDS.facing }).bears = 'before'; it.battery = step === 'clinic' ? 'bed' : step === 'battery' ? 'arms' : 'none';
 }
 /** and in the flat */
 function inside(t: Tools, step: string | null): void {
@@ -130,12 +132,12 @@ function knocks(t: Tools, step: string, then?: () => void, word = 'Knock'): Offe
 const from = (eye: Vec, to: Vec, fov = 46): Lens => ({ eye, look: { yaw: Math.atan2(eye.x - to.x, eye.z - to.z), pitch: Math.atan2(to.y - eye.y, Math.hypot(eye.x - to.x, eye.z - to.z)) }, fov });
 const cut = (x: number, y: number, z: number, u: number, v: number, w: number, fov: number): Lens => from(at(x, z, y), at(u, w, v), fov);
 /** Over the whole room, from beside the door; her; the boy, from the foot of his bed, for that is where he looks; Tao; Tao with the bag, and the door behind him; the door */
-const WIDE = cut(1.45, 1.95, 1.75, -.15, .85, -1.5, 58), HER = cut(.55, 1.5, .3, -1.15, 1.32, -.55, 36), BOY = cut(-1.15, 1.4, -.75, .08, 1.02, -1.6, 38), HIM = cut(-.85, 1.5, -.85, .32, 1.42, .85, 42), BAGS = cut(-.98, 1.42, -.98, .3, .98, -1.36, 56), HOLDS = cut(-1.05, 1.5, -1.45, .2, 1.28, -.55, 50), TO_DOOR = cut(.95, 1.5, -.55, -.1, 1.3, 2.15, 46), OUTSIDE = cut(.35, 1.55, -.1, -.12, 1.32, 2.5, 50), AT_DOOR = cut(-.35, 1.5, 1.0, -1.12, 1.36, -.5, 42);
+const WIDE = cut(1.45, 1.95, 1.75, -.15, .85, -1.5, 58), HER = cut(.55, 1.5, .3, -1.15, 1.32, -.55, 36), BOY = cut(-1.15, 1.4, -.75, .08, 1.02, -1.6, 38), HIM = cut(-.85, 1.5, -.85, .32, 1.42, .85, 42), BAGS = cut(-.98, 1.42, -.98, .3, .98, -1.36, 56), HOLDS = cut(-1.05, 1.5, -1.45, .2, 1.28, -.55, 50), TO_DOOR = cut(.95, 1.5, -.55, -.1, 1.3, 2.15, 46), OUTSIDE = cut(.35, 1.55, -.1, -.12, 1.32, 2.5, 50), GIVES = cut(.55, 1.5, -.4, -.8, 1.34, .12, 40), AT_DOOR = cut(-.35, 1.5, 1.0, -1.12, 1.36, -.5, 42);
 const upright = (t: Tools): boolean => t.o.game.camera.aspect < 1, shown = (t: Tools, l: Lens): Lens => (upright(t) ? { ...l, fov: Math.min(74, l.fov + 15) } : l);
 /** which cut belongs to which line of the talks. Without a line: the choice, or the breath before the first word */
 const CUTS: Readonly<Record<string, Readonly<Record<string, Lens>>>> = {
   flat: { '': WIDE, tell: HER, long: HER, know: HIM, minutes: HER, hundred: BOY, doesnt: HER, show: HIM }, knock: { '': HOLDS, stopped: TO_DOOR, tell: HER }, open: { '': OUTSIDE, twelve: AT_DOOR, listened: OUTSIDE },
-  shut: { '': TO_DOOR, plug: HER, goodnight: TO_DOOR, still: BOY, late: HER }, battery: { '': WIDE, did: HER, no: HIM },
+  shut: { '': TO_DOOR, plug: HER, goodnight: TO_DOOR, still: BOY, late: HER }, battery: { '': WIDE, did: GIVES, no: HIM },
 };
 /** Tao as he stands there, with the bag before his chest or without */
 function him(place: { x: number; y: number; z: number; facing: number }, how: Bearing | null): () => HeroState { const st: HeroState = { pos: { x: place.x, y: place.y, z: place.z }, facing: place.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }; return () => { bears(st, how, 3); return st; }; }

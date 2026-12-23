@@ -19,7 +19,7 @@ const UP = [...[6, 7, 8].flatMap((n) => { const y = 330 + n * STOREY; return [[1
 let there = false;
 const back = async (w, over, chose = null) => {
   if (!there) { if (!(await w.open())) return false; there = true; }
-  await w.p.evaluate(([id, n, door]) => { const s = window.one.visit.quests.save; s.over = s.over.filter((x) => x.id !== id && !/^m\d+$/.test(x.id)); for (let i = 1; i <= n; i++) s.over.push({ id: `m${i}`, how: 'done' }); for (let i = 1; i <= 20; i++) { delete s.on[`m${i}`]; delete s.past[`m${i}`]; } s.flags = s.flags.filter((f) => !f.startsWith(id)); for (const k of Object.keys(s.chose)) if (k.startsWith(`${id}.`)) delete s.chose[k]; delete s.on[id]; delete s.past[id]; if (door) { s.over.push({ id, how: 'done' }); s.chose[`${id}.door`] = door; } }, [ID, over, chose]); return true;
+  await w.p.evaluate(([id, n, door]) => { const s = window.one.visit.quests.save; s.over = s.over.filter((x) => x.id !== id && !/^m\d+$/.test(x.id)); for (let i = 1; i <= n; i++) s.over.push({ id: `m${i}`, how: 'done' }); for (let i = 1; i <= 20; i++) { delete s.on[`m${i}`]; delete s.past[`m${i}`]; } s.flags = s.flags.filter((f) => !f.startsWith(id)); for (const k of Object.keys(s.chose)) if (k.startsWith(`${id}.`)) delete s.chose[k]; delete s.on[id]; delete s.past[id]; if (n === 20) s.past.m20 = ['street']; if (door) { s.over.push({ id, how: 'done' }); s.chose[`${id}.door`] = door; } }, [ID, over, chose]); return true;
 };
 const plays = (key, what) => async (w) => {
   if (!(await back(w, 17))) return; await w.put([157.4, HIS, -106.4], 100 * Math.PI / 180, 2500); await w.p.evaluate(() => window.one.visit.keep()); await w.again('on the stair, before the man\'s door'); const was = await now(w);
@@ -28,12 +28,12 @@ const plays = (key, what) => async (w) => {
   if (!(await goes(w, 'three storeys up to the door with the notes', [[159.6, HIS, -106.6], ...UP, HER]))) return; v = await until(w, (q) => q.use === 'Knock', 20); if (!w.check('one can knock', v.use === 'Knock', said(v))) return;
   await w.key('KeyE'); v = await until(w, (q) => q.talk, 20); w.check('she speaks before he can ask', v.talk && v.shown.includes('mrs-tam') && v.shown.includes('hin'), said(v)); v = await hears(w, (q) => q.step === 'bag' && !q.talk); if (!w.check('Show me how', v.step === 'bag', said(v))) return;
   v = await until(w, (q) => q.holds === 'Squeeze' || q.use === 'Squeeze', 15); if (!w.check('he has the bag', v.holds === 'Squeeze' || v.use === 'Squeeze', said(v))) return;
-  await w.wait(3300); await w.key('KeyE'); await w.wait(500); await w.key('KeyE'); await heard(w, 'too quick: the boy says so', /Slower/, 5);
+  await w.wait(3300); await w.key('KeyE'); await w.wait(500); await w.key('KeyE'); if (what === 'open') await heard(w, 'too quick: the boy says so', /Slower/, 5); /* (he says it once to a page) */
   let n = 0; for (let i = 0; i < 9 && (await now(w)).step === 'bag'; i++) { await w.wait(3300); if ((await now(w)).step === 'bag') { await w.key('KeyE'); n++; } } w.say?.(`squeezed ${n} times more`);
   v = await hears(w, (q) => q.asks, 40); if (!w.check('somebody knocks, and he is asked', v.asks && v.step === 'door', said(v))) return;
   for (let i = 0; i < 3 && !v.chose; i++) { await w.wait(700); await holds(w, key, 1.8); v = await until(w, (q) => !!q.chose, 3); } if (!w.check(`his answer is kept: ${what}`, v.chose === what, said(v))) return;
   if (what === 'open') {
-    v = await hears(w, (q) => q.done, 40); w.check('six people stand on the stair', v.done && v.shown.includes('man-downstairs'), said(v)); v = await until(w, (q) => q.use === 'Go out', 40); if (!w.check('the bag is the man\'s, and he can go', v.use === 'Go out' && !v.arms, said(v))) return;
+    v = await hears(w, (q) => q.done, 40); w.check('six people stand on the stair', v.done && v.shown.includes('man-downstairs'), said(v)); await until(w, (q) => !q.talk && q.at[0] > 163.5, 30); await w.wait(7000); await goes(w, 'past them to the door', [[162.6, HERS, -109.2]], .5); v = await until(w, (q) => q.use === 'Go out', 20); if (!w.check('the bag is the man\'s, and he can go', v.use === 'Go out' && !v.arms, said(v))) return;
   } else {
     v = await hears(w, (q) => q.step === 'clinic' && !q.talk, 60); if (!w.check('the feet stop, and he has to ask at the clinic', v.step === 'clinic', said(v))) return; v = await until(w, (q) => q.use === 'Go out', 15); await w.key('KeyE'); v = await until(w, (q) => Math.abs(q.at[0] - 159.5) < 2.5, 15); w.check('he is out on the street', Math.abs(v.at[0] - 159.5) < 2.5 && Math.abs(v.at[1] - HERS) < 1, said(v));
     // (the way to the White Wards is a walk of its own)
