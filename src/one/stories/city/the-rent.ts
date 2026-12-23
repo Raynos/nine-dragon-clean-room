@@ -14,7 +14,7 @@ import { Cliff, FRONT } from '../../m2/cliff';
 import { head } from '../../m2/heads';
 import { climbOf, climbs, HANGS } from '../../m2/wall';
 import { view } from '../../m2/view';
-import { words } from '../../m2/words';
+import { meanwhile, words } from '../../m2/words';
 import { Folk } from '../../m3/folk';
 import { AtDoor, Doorway } from '../../m3/where';
 
@@ -43,9 +43,8 @@ export function parts(t: Tools, it: Here, /** the one he begins with: the city c
     return cliff.at.tells((c) => beat({ ...c, game: cliff.game, place: cliff.game }))(cue(cliff.at.game, fresh || comes));
   } });
   return [
-    { id: 'kilos', dark: true, start(fresh) { /* (her words stand on the black while the wall is put up, and the last of them until it is there) */
-      t.scene(null); const say = words('wall', ['kilos'])(cue(cliff.game, fresh)) as Playing; let there = false, last: Playing['black'] = true, broke: unknown = null; void stands().then(() => { if (!cliff.on) return; cliff.game.put('foot'); climbOf(cliff.game).anew(); there = true; }).catch((e: unknown) => { broke = e ?? new Error('the wall'); });
-      return { hands: 'none', get black() { const now = say.black ?? true; if (now !== true) last = now; return there ? now : last; }, tick(dt) { if (broke) throw broke; return say.tick(dt) !== 'on' && there ? 'done' : 'on'; }, skip: say.skip?.bind(say), stop: () => say.stop() } as Playing;
+    { id: 'kilos', dark: true, start(fresh) { /* (her words stand on the black while the wall is put up) */
+      t.scene(null); return meanwhile(words('wall', ['kilos'])(cue(cliff.game, fresh)) as Playing, stands().then(() => { if (cliff.on) { cliff.game.put('foot'); climbOf(cliff.game).anew(); } }));
     } },
     wall('carried', climbs('carried')), wall('burnt', climbs('burnt')), wall('fair', climbs('fair')),
     wall('alone', (c) => { limps(c.game.him); return climbs('alone')(c); }), wall('view', film('view', view), { step: 'climb', scene: null }),
@@ -59,7 +58,7 @@ const waits = (it: Here, yes: boolean): void => { const folk = Folk.of(it.hall.g
 function plays(t: Tools, it: Here): void {
   const { visit: { quests, file }, game } = t.o; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at;
   /* (the steps before the beat he goes on with are behind him) */ const list = parts(t, it, kept[ID]); for (const p of list.slice(0, Math.max(0, list.findIndex((x) => x.id === kept[ID])))) if (p.step) quests.did(ID, p.step);
-  const beats: Beats = new Beats(list, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { quests.did(ID, step); }, fell: () => game.hero.dead, left: () => !game.hero.dead && it.cliff.on && FRONT.from(game.hero.pos).y < OFF });
+  const beats: Beats = new Beats(list, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { quests.came(ID, step); }, fell: () => game.hero.dead, left: () => !game.hero.dead && it.cliff.on && FRONT.from(game.hero.pos).y < OFF });
   const over = (how: string): void => { it.beats = null; t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = true; return; } delete kept[AMID]; it.cliff.stands(false); game.put(ROADSIDE); t.o.soon(); };
   if (t.o.plays(beats.playing, over)) { it.beats = beats; waits(it, false); } else { beats.playing.stop(); return; } kept[AMID] = 'yes';
 }
