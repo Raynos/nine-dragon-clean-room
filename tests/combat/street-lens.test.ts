@@ -25,7 +25,7 @@ it.each([['wide', 1.6], ['upright', 0.462]] as const)('sees him wherever he figh
     if (phys.holds(0.33, { ...at, y: at.y + 0.95 }, 0xffff)) continue;
     for (let a = 0; a < 8; a++) {
       const w = (a / 8) * 2 * Math.PI, fx = x + Math.sin(w) * 1.8, fz = z + Math.cos(w) * 1.8; if (Math.abs(fx) > 3.6 || fz < 0.8 || fz > 45) continue;
-      const hero = new Climber(place, at, w), fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -4, y: at.y - 2, z: z - 3 }, max: { x: 4, y: at.y + 3, z: z + 3 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: fx, y: groundAt(fz) + 0.05, z: fz }, { committed: true }); foe.wake(); foe.begin = () => {}; foe.hold(Infinity);
+      const hero = new Climber(place, at, w), fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -4, y: at.y - 2, z: z - 3 }, max: { x: 4, y: at.y + 3, z: z + 3 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: fx, y: groundAt(fz) + 0.05, z: fz }, { committed: true }); foe.wake(); foe.begin = () => {}; foe.hold(1e6);
       const cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(), look = { yaw: 0, pitch: 0 }, dt = 1 / 30; cam.yaw = Math.atan2(x - fx, z - fz); cam.pitch = -0.12; cam.cut();
       for (let i = 0; i < 40; i++) { hand.now += dt; look.yaw = cam.yaw; fight.tick(hand, look); framing.update(dt, hero.pos, ASPECT); cam.update(dt, hero.pos, ASPECT); }
       n++; const e = [cam.eye.x, cam.eye.y, cam.eye.z], { yaw, pitch } = cam.look, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((cam.fov * Math.PI) / 360);

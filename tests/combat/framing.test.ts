@@ -19,7 +19,7 @@ const ASPECT = 402 / 874, DT = 1 / 30;
 const setup = async (aspect = ASPECT) => {
   const r = await ring({ level: 1 }), [f] = r.face(['cleaver_boy'], 3);
   // he stands there and does nothing: it is the camera that is looked at (left to himself he goes somewhere else, foes/idle.ts)
-  f.begin = () => {}; f.hold(Infinity);
+  f.begin = () => {}; f.hold(1e6);
   const cam = new SpringCamera(r.fight.phys), framing = new Framing(cam, r.fight);
   const step = () => { r.tick(); r.tick(); framing.update(DT, r.hero.pos, aspect); cam.update(DT, r.hero.pos, aspect); };
   return { r, f, cam, step };
@@ -80,7 +80,7 @@ it('so do its tilt and its climb over his head, and what they were is caught', (
 // (it climbed over his hat, came to hang right above and beside him, and looked out over him: gone for 1.2 s, and that a second after the hand was off it)
 it.each([['wide', 16 / 9, 1.6, 0], ['wide', 16 / 9, 0, 1.6], ['upright', 390 / 844, -0.9, 0.9]] as const)('with a house wall at his back he stays in the picture, turned by hand and left alone (%s, %f, %f %f)', async (_, aspect, fx, fz) => {
   const built = await (stair as unknown as () => Promise<{ ground: { solids: never[] } }>)(), at = { x: -3.6, y: -5.6, z: 22.4 }, place = await yard(built.ground.solids), hero = new Climber(place, at, 0);
-  const fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(place.phys, { min: { x: -4, y: -9, z: 0 }, max: { x: 4, y: 3, z: 40 } }) }), f = fight.spawn('cleaver_boy', 3, { x: at.x + fx, y: at.y + 0.6, z: at.z + fz }, { committed: true }); f.wake(); f.begin = () => {}; f.hold(Infinity);
+  const fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(place.phys, { min: { x: -4, y: -9, z: 0 }, max: { x: 4, y: 3, z: 40 } }) }), f = fight.spawn('cleaver_boy', 3, { x: at.x + fx, y: at.y + 0.6, z: at.z + fz }, { committed: true }); f.wake(); f.begin = () => {}; f.hold(1e6);
   const cam = new SpringCamera(place.phys), framing = new Framing(cam, fight), hand = new Hand(), look = { yaw: 0, pitch: 0 }, dt = 1 / 60; let n = 0, out = 0, row = 0, most = 0;
   for (let k = 0; k < 8; k++) for (let i = 0; i < 180; i++) {
     if (i < 40) cam.turn(k % 3 === 2 ? -0.025 : 0.025, 0);
@@ -96,14 +96,14 @@ it.each([['wide', 16 / 9, 1.6, 0], ['wide', 16 / 9, 0, 1.6], ['upright', 390 / 8
 it.each([[45, 5], [135, 4]] as const)('comes round to them out of a corner, though the camera itself would go the other way (foe at %i degrees)', async (deg, yaw) => {
   const parts = await stair({ gone: 0, speed: 0, to: 0 }), phys = await Physics.create(), place = new Place(phys, { solids: parts.ground.solids, veils: parts.lens ?? [], anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0.05, z: 2 } }), x = -4.05, z = 11.34, w = (deg * Math.PI) / 180;
   const fx = x + Math.sin(w) * 4, fz = z + Math.cos(w) * 4, hero = new Climber(place, { x, y: groundAt(z) + 0.05, z }, w), fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -4, y: -6, z: 6 }, max: { x: 4, y: 2, z: 17 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: fx, y: groundAt(fz) + 0.05, z: fz }, { committed: true });
-  foe.wake(); foe.begin = () => {}; foe.hold(Infinity); const cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(), look = { yaw: 0, pitch: 0 }; cam.yaw = yaw; cam.pitch = -0.12; cam.cut();
+  foe.wake(); foe.begin = () => {}; foe.hold(1e6); const cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(), look = { yaw: 0, pitch: 0 }; cam.yaw = yaw; cam.pitch = -0.12; cam.cut();
   for (let i = 0; i < 150; i++) { hand.now += 1 / 60; look.yaw = cam.yaw; fight.tick(hand, look); framing.update(1 / 60, hero.pos, 1.6); cam.update(1 / 60, hero.pos, 1.6); }
   expect(cam.heroShown).toBe(true); expect(Math.abs(angDiff(cam.look.yaw, Math.atan2(cam.eye.x - foe.pos.x, cam.eye.z - foe.pos.z))), 'the foe is in the picture').toBeLessThan(fight.halfView);
 }, 30_000);
 
 it.each([['wide', 16 / 9], ['upright', 0.462]] as const)('with a corner at his back it does not hang straight over his hat (%s)', { timeout: 60_000 }, async (_, aspect) => {
   const phys = await Physics.create(), at = { x: -8.3, y: 0.05, z: -8.3 }, place = new Place(phys, { solids: [block(-9, 9, -1, 0, -9, 9, 'floor'), block(-9.3, -9, 0, 5, -9, 9), block(-9, 9, 0, 5, -9.3, -9)], anchors: [], updrafts: [], labels: [], spawn: at });
-  const hero = new Climber(place, at, Math.PI / 4), fight = new Fight({ level: 8, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -9, y: -1, z: -9 }, max: { x: 9, y: 4, z: 9 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: -7.1, y: 0.05, z: -7.1 }), cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(); foe.begin = () => {}; foe.hold(Infinity); cam.yaw = -2.36;
+  const hero = new Climber(place, at, Math.PI / 4), fight = new Fight({ level: 8, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -9, y: -1, z: -9 }, max: { x: 9, y: 4, z: 9 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: -7.1, y: 0.05, z: -7.1 }), cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(); foe.begin = () => {}; foe.hold(1e6); cam.yaw = -2.36;
   for (let i = 0; i < 300; i++) { hand.now += 1 / 60; hero.teleport({ ...at }); Object.assign(foe.pos, { x: -7.1, z: -7.1 }); fight.tick(hand, { yaw: cam.yaw, pitch: cam.pitch }); fight.fighter.hp = fight.fighter.maxHp; framing.update(1 / 60, hero.pos, aspect); cam.update(1 / 60, hero.pos, aspect); }
   // (0.8 m beside him and 75 degrees down, before)
   const out = Math.hypot(cam.eye.x - at.x, cam.eye.z - at.z); expect(out).toBeGreaterThan(1.5); expect(Math.atan2(cam.eye.y - 1.1, out) * 57.3).toBeLessThan(68);
