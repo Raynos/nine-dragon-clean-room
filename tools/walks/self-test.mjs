@@ -1,4 +1,5 @@
 // The way of playing itself, in a mission's page: is its time held, do keys arrive, and does a module that a walk brings share the page's own ones?
+// And does the next page open at a beat, with the save so far?
 export const brings = ['src/core/input.ts', 'tests/one/m14-player.ts'], url = '?m=1';
 
 export default [
@@ -11,5 +12,9 @@ export default [
   ['brings', 20, async (w) => {
     const r = await w.p.evaluate(async ([input, player]) => { const a = await import(input), b = await import(player); return { same: Object.values(a).some((C) => typeof C === 'function' && C.prototype && window.one.input instanceof C), has: Object.keys(b) }; }, Object.values(w.brings));
     w.check("it is the page's own module", r.same); w.check("a test's player is there", r.has.includes('player'), r.has.join(', '));
+  }],
+  ['beat', 90, async (w) => {
+    await w.p.evaluate(() => { localStorage.setItem('walk', 'was here'); }); await w.open('?m=9&at=cup'); const v = await w.is(); w.check('a mission opens at its beat', v.beat === 'cup' && v.phase === 'on', `${v.beat} ${v.phase}`);
+    w.check('the save went along', await w.p.evaluate(() => localStorage.getItem('walk') === 'was here'));
   }],
 ];
