@@ -31,7 +31,7 @@ export const card: Card = {
   spots: { foot: spot(4.2, 0, 4.2, -Math.PI / 2), climb: spot(.5, 0, 4.2, Math.PI), top: spot(-1, UPPER - LOWER, 3.7, 0), 
     stop: road('high', -107, .75, 0), /** where he gets up after he was beaten */ rise: road('high', -104.6, .75, 0), /** where he stands before a counter, and who serves behind it */ noodles: road('low', -78.62, 1.25, -90), 'noodles-keeper': road('low', -78.62, -.75, 90), tea: road('high', -79, 1.2, -90), 'tea-keeper': road('high', -79, -.75, 90), bench: road('high', -67.63, 1.2, -90), 'bench-keeper': road('high', -67.63, -.75, 90),
     /** the landing with the 306 letterboxes, and the postman's round from there: north on the upper road, down the stair in the rock, south on the lower one, to a quiet corner right under the landing */
-    'letter-landing': road('high', -84.4, .3, -90), 'mrs-ko': road('high', -83.1, -.6, 90), 'letterbox-1': road('high', -97.6, 1.3, 90), 'letterbox-2': road('high', -114, 1.3, 90), 'letterbox-3': road('low', -112.4, 1.3, 90), 'fourth-letterbox': road('low', -84.4, 1.3, 90) },
+    'letter-landing': road('high', -84.4, .3, -90), 'landing-curtain': road('high', -83.1, -.6, 90), 'letterbox-1': road('high', -97.6, 1.3, 90), 'letterbox-2': road('high', -114, 1.3, 90), 'letterbox-3': road('low', -112.4, 1.3, 90), 'letterbox-4': road('low', -84.4, 1.3, 90) },
   stops: { stop: 'Coffin Row' },
   ways: [
     end('low', -123.9, Math.PI, 'coffin-north'), end('high', -123.9, Math.PI, 'coffin-north'), end('low', -50.5, -.17, 'coffin-south'), end('high', -50.5, -.17, 'coffin-south'),

@@ -38,7 +38,7 @@ it('a counter stands in a free gap between two racks, and nobody who serves ther
 it('every bed has its letterbox on the landing, in a gap between two racks, and the four rows stand where the postman stops', () => {
   expect(BOXES).toBe(306); expect(BOXES - BEDS, 'the top line').toBe(ACROSS);
   for (const r of RACKS) if (Math.abs(r.y - UPPER) < 1.5) expect(Math.abs(r.z - BOARD.z) - r.wide / 2, `rack at ${r.z}`).toBeGreaterThan(1.44);
-  ROWS.forEach(({ road, z }, i) => { const s = card.spots[i === 3 ? 'fourth-letterbox' : `letterbox-${i + 1}`]!; expect(Math.hypot(s.at.x - on(road, z, 2.16).x, s.at.z - z)).toBeLessThan(1.1); });
+  ROWS.forEach(({ road, z }, i) => { const s = card.spots[`letterbox-${i + 1}`]!; expect(Math.hypot(s.at.x - on(road, z, 2.16).x, s.at.z - z)).toBeLessThan(1.1); });
 });
 it('each road is shut at both ends over its whole width, and so are the stairs in the rock', () => {
   expect(card.ways).toHaveLength(9); for (const [road, z] of [['low', -123.9], ['high', -123.9], ['low', -50.5], ['high', -50.5]] as const) for (const away of [-2.3, 2.3]) {
