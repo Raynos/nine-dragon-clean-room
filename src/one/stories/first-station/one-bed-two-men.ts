@@ -60,7 +60,7 @@ function table(s: Shape): void {
   // (tin plates, stacked: supper is over)
   for (let i = 0; i < 7; i++) turned(s, [-0.42 + (i % 3) * 0.006, 0.75 + i * 0.012, 0.05], [[0.06, 0], [0.115, 0.014], [0.11, 0.016], [0.055, 0.004], [0, 0.004]], INOX, 18);
 }
-const face = (s: Shape): void => { s.tube([[0, 0, -0.12], [0, 0, 0.02]], 0.3, BRASS, 26, true); s.tube([[0, 0, 0.02], [0, 0, 0.026]], 0.265, plain([0.95, 0.8, 0.55], { glow: 0.22 }), 26, true); for (let i = 0; i < 12; i++) { const a = (i * PI) / 6, x = Math.sin(a) * 0.225, y = Math.cos(a) * 0.225, h = i % 3 ? 0.008 : 0.016; s.box([x - h, y - h, 0.026], [x + h, y + h, 0.029], plain([0.02, 0.02, 0.02])); } };
+const face = (s: Shape): void => { s.tube([[0, 0, -0.12], [0, 0, 0.02]], 0.3, BRASS, 26, true); s.tube([[0, 0, 0.02], [0, 0, 0.026]], 0.265, plain([0.8, 0.7, 0.5], { glow: 0.05 }), 26, true); for (let i = 0; i < 12; i++) { const a = (i * PI) / 6, x = Math.sin(a) * 0.225, y = Math.cos(a) * 0.225, h = i % 3 ? 0.008 : 0.016; s.box([x - h, y - h, 0.026], [x + h, y + h, 0.029], plain([0.02, 0.02, 0.02])); } };
 const hand = (long: number, wide: number, out: number) => (s: Shape): void => s.box([-wide, -0.04, out], [wide, long, out + 0.004], plain([0.015, 0.015, 0.015]));
 const mug = (s: Shape): void => { turned(s, [0, -0.045, 0], [[0.034, 0], [0.038, 0.09], [0.034, 0.09], [0.031, 0.006], [0, 0.006]], INOX, 18); s.tube([[0.037, 0.025, 0], [0.062, 0.015, 0], [0.062, -0.02, 0], [0.036, -0.028, 0]], 0.005, INOX, 6); };
 const paper = (s: Shape): void => s.box([-0.055, 0, -0.07], [0.055, 0.003, 0.07], PAPER), biscuit = (s: Shape): void => s.box([-0.032, 0.003, -0.02], [0.032, 0.014, 0.025], plain([0.36, 0.2, 0.08]), { bevel: 0.004 });
