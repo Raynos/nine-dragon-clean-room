@@ -27,12 +27,13 @@ export const bareheaded = (body: Hero): Promise<void> => Worn.on(body, 'ren-tao'
 
 type Flat = { x: number; z: number };
 /** How two of them hold each other, `p` between them, he facing `f` with `side` on his left: his left hand and her right one palm to palm, out at the side; his right one
- *  under her shoulder blade, hers on top of his shoulder. `f0` the floor. For his height (1.57 m) and hers (1.70): tests/one/m17-hold.test.ts measures it */
-export function clasp(p: Flat, f: Flat, side: Flat, f0: number): { hand: Vec; his: Required<Pick<Contact, 'left' | 'right'>>; hers: Required<Pick<Contact, 'left' | 'right'>> } {
+ *  under her shoulder blade, hers on top of his shoulder. `f0` the floor. Heights and shoulders are read from the two bodies; tests/one/m17-hold.test.ts measures where the hands come */
+export function clasp(p: Flat, f: Flat, side: Flat, f0: number, him: Hero, her: Hero): { hand: Vec; his: Required<Pick<Contact, 'left' | 'right'>>; hers: Required<Pick<Contact, 'left' | 'right'>> } {
   const on = (a: number, b: number, y: number): Vec => ({ x: p.x + f.x * a + side.x * b, y: f0 + y, z: p.z + f.z * a + side.z * b }), to = (a: number, b: number, y: number): [number, number, number] => [f.x * a + side.x * b, y, f.z * a + side.z * b];
+  const tip = (b: Hero): { x: number; y: number } => { const q = b.rig.restPos[b.rig.id.armR]; return { x: Math.abs(q.x), y: q.y }; }, a = tip(him), b = tip(her), out = 0.281 * (him.rig.m.H + her.rig.m.H) / 2, high = (a.y + b.y) / 2 - 0.03;
   return {
-    hand: on(0, 0.46, 1.3),
-    his: { left: { ...on(-0.015, 0.46, 1.3), palm: { fingers: to(0, 0.35, 0.94), back: to(-1, 0, 0) }, curl: 0.5 }, right: { ...on(0.2, -0.2, 1.15), palm: { fingers: to(0.8, 0.6, 0), back: to(0.6, -0.8, 0) }, curl: 0.2 } },
-    hers: { right: { ...on(0.015, 0.46, 1.3), palm: { fingers: to(0, 0.35, 0.94), back: to(1, 0, 0) }, curl: 0.5 }, left: { ...on(-0.24, -0.17, 1.33), palm: { fingers: to(-0.97, 0, -0.2), back: to(-0.2, 0, 0.97) }, curl: 0.25 } },
+    hand: on(0, out, high),
+    his: { left: { ...on(-0.015, out, high), palm: { fingers: to(0, 0.35, 0.94), back: to(-1, 0, 0) }, curl: 0.5 }, right: { ...on(0.2, -0.04 - b.x, b.y - 0.25), palm: { fingers: to(0.8, 0.6, 0), back: to(0.6, -0.8, 0) }, curl: 0.2 } },
+    hers: { right: { ...on(0.015, out, high), palm: { fingers: to(0, 0.35, 0.94), back: to(1, 0, 0) }, curl: 0.5 }, left: { ...on(-0.24, -0.02 - a.x, a.y + 0.08), palm: { fingers: to(-0.97, 0, -0.2), back: to(-0.2, 0, 0.97) }, curl: 0.25 } },
   };
 }

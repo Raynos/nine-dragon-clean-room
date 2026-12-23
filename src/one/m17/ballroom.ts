@@ -122,7 +122,7 @@ function dancing(from: From, until: Part | 'won', start: string[], said: Partial
       const his = V(p.x - f.x * wide, hero.pos.y, p.z - f.z * wide); hero.carry(his, 0); hero.facing = way.yaw; const lady = dance.part === 'lady', with_ = lady ? c.wife : c.kwan; c.tao.put(his.x, his.z, way.yaw); with_.put(p.x + f.x * wide, p.z + f.z * wide, way.yaw + PI);
       const glides = RING.goes; for (const q of [c.tao, with_]) q.st.vel = { x: f.x * glides, y: 0, z: f.z * glides };
       // (his left hand and her right one, at the height of their shoulders, on the lens's side; his other at her waist, hers on his shoulder)
-      const out = apart > 0.05 ? 0 : 1, both = clasp(p, f, side, F); Object.assign(hand, both.hand);
+      const out = apart > 0.05 ? 0 : 1, both = clasp(p, f, side, F, c.tao.body, with_.body); Object.assign(hand, both.hand);
       c.tao.st.contact = { weight: out, ...both.his }; const hold: HeroState['contact'] = { weight: out, ...both.hers };
       // the hand she offers: the empty one is held out, the other stays low
       if (dance.offers !== null && !lady) { const o = dance.offers, q = c.kwan.pos, give = V(q.x - f.x * 0.55 - side.x * o * 0.24, F + 1.22, q.z - f.z * 0.55 - side.z * o * 0.24); c.kwan.st.contact = { weight: 1, [o > 0 ? 'left' : 'right']: { ...give, curl: 0.1 } } as HeroState['contact']; } else with_.st.contact = hold;
