@@ -43,7 +43,7 @@ export default [
     await w.put(R(-11.08, -3, -30.9), DEEP, 1000); let v = await w.until((q) => /Roof homes/.test(q.use ?? ''), 5); if (!w.check('there is a stair to the roof homes', /Roof homes/.test(v.use ?? ''), w.text(v))) return;
     await w.key('KeyE'); v = await w.until((q) => q.y > 222, 8); if (!w.check('he comes out on the roof', v.y > 222, w.text(v))) return; await w.wait(900);
     await goes(w, 'past the coal shed', R(10.5, 2.2)); await goes(w, 'into the yard', R(1.2, 0.4)); await goes(w, 'to the iron stair', R(0.4, -2.78), 0.5); await goes(w, 'up to the gallery', R(-4.4, -2.78), 0.6); v = await w.is(); w.check('he stands before the third home', v.y > 225.6, w.text(v));
-    await w.find(R(-6.7, -5.7, 5.9), DEEP, 'chest on the third home'); await w.find(R(12.15, 6.2, 2.6), IN, 'bag on the shed'); await w.put(R(15.9, 3.6), DEEP, 1000); await w.again('up on the roof');
+    await w.find(R(-6.7, -5.7, 5.9), DEEP, 'chest on the third home'); await w.find(R(12.15, 6.2, 2.6), IN, 'bag on the shed'); await w.put(R(12, 2.25), DEEP, 1000); await w.again('up on the roof'); await goes(w, 'back to the stair', R(15.7, 3.5), 0.8);
     v = await w.until((q) => /terrace/.test(q.use ?? ''), 5); w.check('there is the stair down', /terrace/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); v = await w.until((q) => q.y < 193, 8); w.check('he is on the terrace again', v.y < 193, w.text(v));
   }],
   // (no Escape here: while he looks out it opens the menu, and the page stands)

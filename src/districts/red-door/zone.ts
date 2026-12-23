@@ -11,6 +11,7 @@ import { card } from './card';
 import { findsNow } from './finds';
 import { lampsNow } from './lamps';
 import { people } from './people';
+import { ROOF_DOWN } from './roof-homes';
 
 const TOWER = 'red-door.tower', LANE = 'red-door.lane', PATROL = 'red-door.patrol';
 /** the roof of the stair tower, 8 m past the terrace's north end: whoever climbs up to the theatre comes by here, and pays */
@@ -55,5 +56,5 @@ export const zoneNow = ({ spots } = card): Ground => ({
   lamps: lampsNow('heap-top' in spots), finds: findsNow('heap-top' in spots),
   missions: spots.door!.at, /* (all of them: the noodle cart's among them, or nobody could eat there) */ spots: { ...spots, 'red-door': spots.door! },
   keepers: ['tailor'],
-  ways: each<WayOut>('red-door', 'way out', { /* up to the homes on the roof beside the theatre, and down again */ 'to-roof': (id) => ({ id, from: spots['roof-door']!.at, name: 'Roof homes', to: 'city', spot: 'red-door/roof', within: true }), 'from-roof': (id) => ({ id, from: spots.roof!.at, name: 'the terrace', to: 'city', spot: 'red-door/roof-door', within: true }), 'to-stair-street': (id) => ({ id, from: spots.stair!.at, name: 'Stair street', to: 'stair-street', spot: 'red-door' }), /* over the theatre, so only while it stands: later his things are in the room on the stair (src/one/m3/his-room.ts) */ ...('rooms' in spots ? { 'to-rooms': (id) => ({ ...TO_ROOMS, id }) } : {}) }),
+  ways: each<WayOut>('red-door', 'way out', { /* up to the homes on the roof beside the theatre, and down again */ 'to-roof': (id) => ({ id, from: spots['roof-door']!.at, name: 'Roof homes', to: 'city', spot: 'red-door/roof', within: true }), 'from-roof': (id) => ({ id, from: ROOF_DOWN, name: 'the terrace', to: 'city', spot: 'red-door/roof-door', within: true }), 'to-stair-street': (id) => ({ id, from: spots.stair!.at, name: 'Stair street', to: 'stair-street', spot: 'red-door' }), /* over the theatre, so only while it stands: later his things are in the room on the stair (src/one/m3/his-room.ts) */ ...('rooms' in spots ? { 'to-rooms': (id) => ({ ...TO_ROOMS, id }) } : {}) }),
 });

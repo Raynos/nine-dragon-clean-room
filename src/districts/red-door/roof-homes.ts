@@ -96,13 +96,15 @@ export function roofHomes(b: Block): void {
 }
 /** the door of its stair: on the house's wall in the passage beside the theatre, on the terrace's level (31 m lower), which looks at the theatre */
 const BELOW = { x: WEST - .08, z: -3 } as const;
-export const ROOF_SPOTS = { 'roof-door': markOn(BELOW.x - .9, BELOW.z, BELOW.x - 4, BELOW.z, -31 + .05), roof: markOn(15.9, 3.6, 0, 1.4) } as const;
+export const ROOF_SPOTS = { 'roof-door': markOn(BELOW.x - .9, BELOW.z, BELOW.x - 4, BELOW.z, -31 + .05), roof: markOn(12, 2.25, 0, .9) } as const;
+/** and its door up here: he comes out some steps before it, or the lens would stand behind the stair house */
+export const ROOF_DOWN = markOn(16, 3.6, 0, 1.4).at;
 /** what the art catalogue has for it (by-hand.ts): name, x, z, turn in the house's frame, how high; and whether nothing stops at it */
 export const ROOF_PLAN = 'red-door-roof';
 export const roofThings = (): Placed[] => ([
   ['front-door', 5.3, 3.24, 180, 0, true], ['front-door', -4.4, 3.19, 180, 1.5, true], ['front-door', -4.4, -3.29, 0, 2.96, true], ['front-door', 16.83, 3.6, -90, 0, true],
   ['water-tank', .85, 5.3, 0], ['pigeon-house', -.2, -5.3, 0], ['pigeon', .5, -4.7, 40, 4.6, true], ['pigeon', -.9, -5.9, 190, 4.6, true], ['bird-cages', 9.35, 6.3, 180], ['cart', 11.1, 6.2, 90], ['house-chest', 8.2, 2.4, 100], ['radio', 8.2, 2.4, 100, .61, true], ['sofa', -9.45, -1.9, 90],
-  ['kumquat-pot', 3.75, 2.75, 0], ['bicycle', 13, 1.25, 0, 0, true], ['baskets', 11.9, 3.2, 10, 0, true], ['wood-stool', 7.4, 2.6, 30, 0, true],
+  ['kumquat-pot', 3.75, 2.75, 0], ['bicycle', 18.3, 1.2, 0, 0, true], ['baskets', 11.9, 3.2, 10, 0, true], ['wood-stool', 7.4, 2.6, 30, 0, true],
   // the last home: a table, two chairs, and a lot of washing-up
   ['square-table', 5.5, -4.6, 0], ['wood-stool', 4.55, -4.45, 80, 0, true], ['wood-stool', 6.45, -4.7, -95, 0, true], ['cabinet', 6.85, -6.2, 0], ['stove', 7.1, -6.2, 0, 1.07, true], ['rice-cooker', 6.45, -6.15, 10, 1.07, true], ['teapot', 5.7, -4.85, 30, .82, true], ['bunk-bed', 3.55, -5.5, 0], ['alarm-clock', 5.15, -4.9, 20, .82, true],
   // and the door of its stair, below in the passage
