@@ -14,7 +14,8 @@ const say = (...all) => console.log(`${((Date.now() - T0) / 1000).toFixed(1).pad
 mkdirSync(out, { recursive: true });
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core')), server = await serve(where), ORIGIN = `http://127.0.0.1:${server.address().port}`;
 const executablePath = [process.env.CHROME, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
-const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--hide-scrollbars', ...WEBGPU] });
+const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--hide-scrollbars', '--disable-gpu-watchdog' /* (it ends the chip's process when one piece of work takes long) */, ...WEBGPU, ...(wish.flags ?? [])] });
+browser.on('disconnected', () => say('the browser ended'));
 const page = await (await browser.newContext({ viewport: SMALL, deviceScaleFactor: 1 })).newPage(); page.setDefaultTimeout(600_000);
 let bad = 0; const wrong = new Set(), hears = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 400); if (!wrong.has(one)) { wrong.add(one); say('   the page:', one); } };
 page.on('pageerror', (e) => hears(e.stack ?? e)); page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') hears(m.text()); }); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) hears(`${r.status()} for ${r.url()}`); });
