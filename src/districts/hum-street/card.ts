@@ -27,7 +27,8 @@ export const card: Card = {
   // where he may be: the landing with Auntie Kiu's roof, the grating, the rib up to under the next one, and the well
   walk: [{ min: { x: 66, y: FLOOR - .2, z: -170.8 }, max: { x: 81, y: FLOOR + 9, z: -163.7 } }, { min: { x: FRONT - EDGE, y: FLOOR - .4, z: -164 }, max: { x: FRONT + .2, y: FLOOR + 6.8, z: FROM + END } }, WELL],
   // (the hall's door in the south is mission 5's, and shut)
-  ways: [{ at: { x: 65.9, y: FLOOR + LANDING.up, z: -167.27 }, facing: -67.6 * RAD, wide: 5.6, high: 4, to: 'white-wards' }],
+  // The bridge comes in at a slant (-67.6), but its shutter stands along the landing's edge, between the ends of the two railings: aslant it left a slot of .9 m
+  ways: [{ at: { x: 65.98, y: FLOOR + LANDING.up, z: FROM - 7.375 }, facing: -90 * RAD, wide: 5.3, high: 4, to: 'white-wards' }],
   stops: { stop: 'Hum Street' },
   spots: {
     /** where he gets up, and where he comes in by the map */ rise: mark(-7.4, 3.4, 0), stop: mark(-5.8, 4.6, 0), landing: mark(-7.4, 7.2, -90),

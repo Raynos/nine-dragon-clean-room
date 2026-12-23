@@ -35,6 +35,12 @@ describe('Hum Street', () => {
     for (const [a, b] of [[[-7.37, 9.6], [-7.4, 1.8]], [[-7.4, 1.8], [2, 1.8]], [[-7.4, 1.8], [-5.9, -.6]], [[-7.4, 1.8], [-8.6, -.5]]] as const) for (let u = 0; u <= 1; u += .02) { const s = a[0] + (b[0] - a[0]) * u, out = a[1] + (b[1] - a[1]) * u; if (at(s, out)) shut.push(`${s.toFixed(1)}, ${out.toFixed(1)}`); }
     expect(shut).toEqual([]); for (let out = 0; out < EDGE; out += .2) expect(at(45.2, out), `${out}`).toBe(true); expect(IN.to).toBe(0);
   });
+  it('has no slot beside the shutter of the shut bridge', async () => {
+    const solids = (await made).ground!.solids!.filter((b) => b.y + b.hy > FLOOR + .5), { at, facing, wide } = card.ways![0]!, c = Math.cos(facing), s = Math.sin(facing), man = .3, seen = new Set<string>(), next: [number, number][] = [[FRONT - 5, FROM - 7.4]]; let out = 0;
+    const free = (x: number, z: number): boolean => { const u = (x - at.x) * c - (z - at.z) * s, v = (x - at.x) * s + (z - at.z) * c; return !(Math.abs(u) < wide / 2 + man && Math.abs(v) < .25 + man) && solids.every((b) => Math.abs(b.x - x) >= b.hx + man || Math.abs(b.z - z) >= b.hz + man); };
+    while (next.length) { const [x, z] = next.pop()!, key = `${Math.round(x * 10)},${Math.round(z * 10)}`; if (seen.has(key) || x > FRONT || z < FROM + LANDING.from - 1 || z > FROM + LANDING.to + 1 || !free(x, z)) continue; seen.add(key); out = Math.max(out, FRONT - x); if (FRONT - x > LANDING.far + 1) break; next.push([x + .1, z], [x - .1, z], [x, z + .1], [x, z - .1]); }
+    expect(seen.size).toBeGreaterThan(1000); expect(out).toBeLessThan(LANDING.far + .1);
+  });
   it('lands him and lays its finds on free ground', async () => {
     const solids = (await made).ground!.solids!, bad: string[] = [];
     const looks = (id: string, { x, y, z }: { x: number; y: number; z: number }, wide: number): void => {
