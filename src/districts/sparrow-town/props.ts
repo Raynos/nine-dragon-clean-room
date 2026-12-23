@@ -21,7 +21,7 @@ export const PROPS: readonly Put[] = [
   // her plank: the forge with its bellows, tongs in the coals, rivets at hand. And his, with the cone where the rivet comes down
   ['rivet-forge', FORGE.x + .5, FORGE.z + .2, -90, FORGE.y], ['foot-bellows', FORGE.x + .5, FORGE.z - .5, -90, FORGE.y], ['tongs-bent', FORGE.x + .1, FORGE.z + .2, 0, FORGE.y + .84], ['rivet-keg', FORGE.x - 1.05, FORGE.z - .5, 20, FORGE.y], ['rivet-keg-shut', FORGE.x - 1.05, FORGE.z + .5, 0, FORGE.y],
   ['catcher-cone', CATCH.x - .58, CATCH.z, 0, CATCH.y + .72], ['rivet-keg-shut', CATCH.x + .9, CATCH.z - .4, 0, CATCH.y], ['sledge', CATCH.x + .5, CATCH.z + .5, 15, CATCH.y],
-  ['hoist', 22, GANTRY.z, 0, GANTRY.high - .5], ['hoist', 51, GANTRY.z - .1, 0, 9.3], ['dinner-tins', 18.6 + .5, LEDGE.z, 0, LEDGE.y], ['dinner-open', 20.4, LEDGE.z, 0, LEDGE.y],
+  ['hoist', 22, GANTRY.z, 0, GANTRY.high - .5], ['hoist', 51, GANTRY.z - .1, 0, 9.3], ['beam-sling', 22, GANTRY.z, 24, GANTRY.high - 2.02], ['dinner-tins', 18.6 + .5, LEDGE.z, 0, LEDGE.y], ['dinner-open', 20.4, LEDGE.z, 0, LEDGE.y],
   // hers on the gantry under the street (szeto.ts), open to the deck
   ['rivet-forge', 31.7, 9.3, -90, -6], ['foot-bellows', 31.7, 8.6, -90, -6],
   // what the trader sells, open to the street
@@ -31,12 +31,14 @@ export const PROPS: readonly Put[] = [
   ['beam-hammock', 27.1, -5.2, 0, .1], ['beam-hammock', 27.1, -5.15, 0, 1.2], ['beam-hammock', 27.1, -3.6, 0, .15], ['tool-bag', 36.9, 1.95, 200],
   // the strip crew's: their lamp, what they have cut loose, what they cut it with
   ['work-lamp', 50.6, -1.7, -90], ['plate-stack', 55.7, -1.5, 5], ['plate-stack', 55.6, -1.5, -4, .45], ['tool-bag', 54.1, -1.7, -60], ['sledge', 54.1, -1.1, 40],
+  // and what they are about to take: a cart half loaded, the railing they have sawn off, and what they cut it with
+  ['beam-cart', 52.3, -1.86, 0], ['railing-pile', 43.4, -1.84, 4], ['cutting-torch', 49.25, -1.98, 10],
   // the rope and bolt shop: a counter across it, tools on the wall
   ['tea-counter', 10.2, -3.4, 0], ['rope-coils', 9.7, -3.4, 12, 1.1], ['pegboard', 11.3, B + .02, 0, 1.75], ['wrench-rack', 8.8, B + .02, 0, 1.75], ['boots', 11.4, -3.1, 20], ['rope-coils', 8.95, -2.9, 90],
   // the soup: a stove with its pot behind the counter
   ['tea-counter', 14.4, -3.4, 0], ['noodle-stove', 13.4, -5.2, 0], ['stock-pot', 13.4, -5.2, 0, .56], ['rice-jar', 15.5, -5.3, 0], ['teacups', 14.9, -3.4, 0, 1.1], ['kettle', 13.8, -3.4, 30, 1.1],
   // before the spare forge: a vise on a bench
-  ['workbench', 18.4, B + .4, 0], ['vise', 17.6, B + .5, 0, .96], ['parts-tray', 18.8, B + .4, 10, .96], ['apron', 20.1, B + .06, 0, 1], ['repair-stool', 19.6, -2.9, 0], ['cable-coil', 24.2, -3, 0],
+  ['workbench', 18.4, B + .4, 0], ['vise', 17.6, B + .5, 0, .96], ['parts-tray', 18.8, B + .4, 10, .96], ['apron', 20.1, B + .06, 0, 1], /* (on the pillars' faces) */ ['belt-peg', 12.4, -2.46, 0, 1.15], ['belt-peg', 24.75, -2.46, 0, 1.1], ['repair-stool', 19.6, -2.9, 0], ['cable-coil', 24.2, -3, 0],
   // the ones whose name they bear, in their cages, where the hammocks are
   ['bird-cage', 25.9, -2.95, 20, 2], ['bird-cage', 28.2, -2.95, -30, 2.05], ['hamper', 28.2, -3, 0], ['boots', 26, -3, -20],
   // along the homes
