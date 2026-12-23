@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, clean, follows, heavy, helps, home, most, portOf, queue, roomy, rounds, saved, saveOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, clean, follows, heavy, helps, home, matters, most, old, placeOf, portOf, queue, roomy, rounds, saved, saveOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -35,10 +35,10 @@ test('puts a caller\'s third wish behind everybody\'s first two', () => {
   expect(queue([by('a', 1), by('a', 2), by('a', 3), by('b', 4), by('a', 5), by('c', 6)], null, false).map((w: { id: string }) => w.id)).toEqual(['a1', 'a2', 'b4', 'c6', 'a3', 'a5']);
 });
 
-test('lets another helper go on in an open page only if nothing was changed in it, and if he asked before it was opened', () => {
+test('lets another helper go on in an open page only if nothing was changed in it', () => {
   const city = 'page=http://127.0.0.1:47390/one/?city=city&fence=0', put = 'js=one.game.put({at:{x:1,y:2,z:3},facing:1})', w = { ...wish('w', 'page=http://localhost:47390/one/?fence=0&city=city', put, 'shot=/scratchpad/b/1.png'), at: 5 };
   const last = { ok: true, who: 'a', view: '1280x720', url: addressOf(city.slice(5)), clean: true, opened: 6 };
-  expect([follows(last, w), follows({ ...last, clean: false }, w), follows({ ...last, opened: 4 }, w), follows({ ...last, clean: false, opened: 4, who: 'b' }, w), follows(last, { ...w, alone: true })]).toEqual([true, false, false, true, false]);
+  expect([follows(last, w), follows({ ...last, clean: false }, w), follows({ ...last, clean: false, who: 'b' }, w), follows(last, { ...w, alone: true })]).toEqual([true, false, true, false]);
   expect(['one.game.put({at:{x:1,y:2,z:3},facing:1});one.game.cam.yaw=2;one.game.cam.pitch=-.1;1', 'new Promise(r=>setTimeout(r,500))', '(async()=>{const m=one.game.marks[\'a/b\'];await __city.dress.round(m.at);one.game.put(m);return JSON.stringify(m)})()'].map((how) => clean([['js', how]]))).toEqual([true, true, true]);
   expect(['one.game.light.sun.visible=false', 'one.game.fight.hit(3)', 'window.x??=1', 'one.game.n++', 'document.body.remove()', 'const a=1,b=one.x.y=2'].map((how) => clean([['js', how]]))).toEqual([false, false, false, false, false, false]); expect(clean([['press', 'KeyE']])).toBe(false);
 });
@@ -95,4 +95,16 @@ test('goes on in the open page only for the same helper and city page, and only 
 test('can ask whose page server is running, which every run does first', async () => { expect(typeof (await home())).toBe('string'); });
 test('reads the port its browser chose for itself', () => {
   const file = join(mkdtempSync(join(tmpdir(), 'nd-port-')), 'DevToolsActivePort'); expect(portOf(file)).toBe(0); writeFileSync(file, '51234\n/devtools/browser/x'); expect(portOf(file)).toBe(51234);
+});
+
+test('stands him at a place by its name or by metres and degrees, and lets such wishes share a page of any large window', () => {
+  expect(placeOf('west-market/stop')).toBe('west-market/stop'); const p = placeOf('1,2.5,-3,90,180,-10') as { at: object; facing: number; yaw: number; pitch: number }; expect(p.at).toEqual({ x: 1, y: 2.5, z: -3 }); expect([p.facing, p.yaw, p.pitch].map((v) => +v.toFixed(3))).toEqual([1.571, 6.283, -0.175]);
+  for (const bad of ['1,2,3', '1,2,x,4', '']) expect(() => placeOf(bad)).toThrow();
+  const city = 'page=/one/?city=city', w = wish('w', city, 'at=hum-street/stop', 'go=1', 'shot=/scratchpad/b/1.png'), last = { ok: true, who: 'a', view: '1920x1080', url: addressOf('/one/?city=city'), clean: true }; expect(clean(w.steps)).toBe(true);
+  expect([follows(last, w), follows({ ...last, view: '390x844' }, w), follows({ ...last, clean: false }, w), follows(last, { ...w, view: '844x390' })]).toEqual([true, false, false, false]);
+});
+test('knows which files of an open page are old, and leaves out those of districts nobody sees', () => {
+  const root = mkdtempSync(join(tmpdir(), 'nd-old-')), a = join(root, 'a.ts'), now = Date.now(); writeFileSync(a, 'x'); const at = (when: number, port = 5): [string, number] => [`http://localhost:${port}/@fs${a}?t=1`, when];
+  expect([old([at(now + 60_000)], root, 5), old([at(now - 60_000)], root, 5), old([[`http://localhost:5/one/page.ts`, 0]], '', 5), old([[`http://localhost:5/@fs${root}/gone.ts`, now]], root, 5)]).toEqual([[], [a], [], [join(root, 'gone.ts')]]);
+  const all = ['/r/src/districts/hum-street/look.ts', '/r/src/districts/foundry/look.ts']; expect([matters(all, ['hum-street']), matters([...all, '/r/src/look/day.ts'], []), matters(all, null)]).toEqual([[all[0]], ['/r/src/look/day.ts'], all]);
 });

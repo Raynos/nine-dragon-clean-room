@@ -6,6 +6,9 @@
 //   page=/one/?at=dark     the page, on the server for everybody (tools/pages.mjs: the working tree as it is); a whole address goes to a server of yours.
 //                          The mission page gets new, mute, still and ratio by itself, so it moves only by `go`, however busy the Mac is
 //   view=1280x720          the window (1280x720 without it), before the first picture
+//   at=west-market/stop    puts him there in the city and goes on as soon as everything round him stands: no waiting by guess, no loop of your own. Also at=x,y,z,facing[,yaw[,pitch]],
+//                          in metres and degrees (0 south, 90 east, 180 north; the lens looks the way he does unless yaw says otherwise). Wishes with at=, go=, wait= and shot= alone go on
+//                          in a page that is open already, whoever opened it: 1 s instead of 20. A page is only used again while its files are as they are on the disk
 //   go=2.5                 so many seconds of the game, frame by frame (`window.one.go`; on other pages it waits so long)
 //   wait=2                 so many seconds of the clock
 //   press=KeyE             a key          js='one.run.beat.id'   something to do there; what it gives back is printed
@@ -44,6 +47,30 @@ export function saveOf(text) {
   if (!is || typeof is !== 'object' || Array.isArray(is) || !Object.values(is).every((x) => typeof x === 'string')) throw new Error("save= needs a file with { key: text }, as js='JSON.stringify({...localStorage})' prints it"); return is;
 }
 
+/** a place in the city: the name of a mark, or metres and degrees */
+export function placeOf(how) {
+  if (/^[a-z]/i.test(how)) return how; const n = how.split(',').map(Number); if (n.length < 4 || n.length > 6 || !n.every(Number.isFinite)) throw new Error(`at= is the name of a place, or x,y,z,facing[,yaw[,pitch]] in metres and degrees: ${how}`);
+  const [x, y, z, facing, yaw, pitch] = n, turn = (d) => d * Math.PI / 180; return { at: { x, y, z }, facing: turn(facing), ...(yaw === undefined ? {} : { yaw: turn(yaw) + Math.PI }), ...(pitch === undefined ? {} : { pitch: turn(pitch) }) };
+}
+/** Runs in the page: he stands there, and what is round him is dressed. Says how long it took, or what is still missing after so many seconds */
+export const STANDS = async (to, most = 40) => {
+  const o = window.one, g = o?.game, c = window.__city, t = performance.now(), secs = () => (performance.now() - t) / 1000; if (!g || !c) throw new Error('at= is for the city: this page has none'); const m = typeof to === 'string' ? g.marks[to] : to;
+  if (!m) { const [d] = String(to).split('/'), near = Object.keys(g.marks).filter((k) => k.startsWith(`${d}/`)); throw new Error(`there is no place ${to}. ${near.length ? `There are ${near.slice(0, 40).join(', ')}` : 'No district of that name either'}`); }
+  await c.ground.round(m.at); await c.dress.round(m.at); g.put(m); if (m.yaw !== undefined) g.cam.yaw = m.yaw; if (m.pitch !== undefined) g.cam.pitch = m.pitch;
+  // (what comes to stand near him is seen; what is farther off comes too, but nobody waits for it)
+  const far = ({ min, max }) => Math.hypot(Math.max(min.x - m.at.x, 0, m.at.x - max.x), Math.max(min.y - m.at.y, 0, m.at.y - max.y), Math.max(min.z - m.at.z, 0, m.at.z - max.z)), near = c.dress.cards.filter((x) => far(x.box) < 90), waits = () => near.filter((x) => { const q = c.dress.all.get(x.id); return q !== 'broken' && (!q || q === 'comes' || q.entering); }).map((x) => x.id);
+  let still = 0; while (still < 40 && secs() < most) { o.frame(1 / 60); still = waits().length ? 0 : still + 1; await new Promise((yes) => { setTimeout(yes, still ? 0 : 30); }); }
+  const broken = near.filter((x) => c.dress.all.get(x.id) === 'broken').map((x) => x.id), late = waits(); return `${typeof to === 'string' ? to : 'there'} after ${secs().toFixed(1)} s, round him ${near.map((x) => x.id).join(', ') || 'only the city'}${late.length ? `. STILL MISSING: ${late.join(', ')}` : ''}${broken.length ? `. BROKEN: ${broken.join(', ')}` : ''}`;
+};
+/** Runs in the page: which files it was made of, and when it asked for each */
+const MADE_OF = () => performance.getEntriesByType('resource').filter((e) => /\.(ts|js|mjs|css|json|bin)(\?|$)/.test(e.name) && !e.name.includes('/node_modules/')).map((e) => [e.name, performance.timeOrigin + e.startTime]);
+/** Runs in the page: the districts one sees something of from those places */
+const ROUND = (places) => { const g = window.one.game, all = new Set(); for (const p of places) { const m = typeof p === 'string' ? g.marks[p] : p; if (!m) return null; for (const { id, box: { min, max } } of window.__city.dress.cards) if (Math.hypot(Math.max(min.x - m.at.x, 0, m.at.x - max.x), Math.max(min.y - m.at.y, 0, m.at.y - max.y), Math.max(min.z - m.at.z, 0, m.at.z - max.z)) < 130) all.add(id); } return [...all]; };
+/** The files of an open page that were changed on the disk since it read them. `made`: [address, when]. Only a page server gives the repository's files by their own path */
+export const old = (made, root, port = PORT) => made.flatMap(([name, when]) => { const u = new URL(name), path = decodeURIComponent(u.pathname), file = path.startsWith('/@fs/') ? path.slice(4) : root && Number(u.port) === port ? join(root, 'pages', path) : ''; if (!file) return []; try { return statSync(file).mtimeMs > when ? [file] : []; } catch { return path.startsWith('/@fs/') ? [file] : []; } });
+/** ... without those of districts that a wish does not see: `near`, the ones round its places. A builder saves a file of his own every minute, and nobody else's picture is another for it */
+export const matters = (files, near) => files.filter((f) => { const d = /\/src\/districts\/([^/]+)\//.exec(f)?.[1]; return !d || !near || near.includes(d); });
+
 /** what is asked for, from the words of the command */
 export function wishOf(words) {
   const wish = { page: null, view: '1280x720', steps: [] };
@@ -51,7 +78,7 @@ export function wishOf(words) {
     const at = word.indexOf('='), what = word.slice(0, at), how = word.slice(at + 1);
     if (what === 'page') wish.page = how; else if (what === 'view') wish.view = how; else if (what === 'alone') wish.alone = how !== '0'; else if (what === 'save') wish.save = saveOf(readFileSync(how, 'utf8'));
     else if (what === 'go' || what === 'wait') { if (!(Number(how) >= 0)) throw new Error(`${what} needs seconds: ${word}`); wish.steps.push([what, Number(how)]); }
-    else if (what === 'press' || what === 'js') wish.steps.push([what, how]);
+    else if (what === 'press' || what === 'js') wish.steps.push([what, how]); else if (what === 'at') wish.steps.push([what, placeOf(how)]);
     else if (what === 'shot') { if (!/\.(png|jpe?g)$/.test(how)) throw new Error(`a picture ends in .png or .jpg: ${word}`); wish.steps.push([what, resolve(how)]); }
     else throw new Error(`unknown: ${word}`);
   }
@@ -130,7 +157,7 @@ async function browser(n = 0) {
     ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { open.get(d.id)?.(d); open.delete(d.id); return; }
       if (d.method === 'Page.loadEventFired') load?.(); if (d.method === 'Page.javascriptDialogOpening') void send('Page.handleJavaScriptDialog', { accept: true }).catch(() => 0);
       if (d.method === 'Runtime.exceptionThrown') wrong.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text); };
-    await send('Runtime.enable'); await send('Page.enable');
+    await send('Runtime.enable'); await send('Page.enable'); await send('Page.addScriptToEvaluateOnNewDocument', { source: 'performance.setResourceTimingBufferSize(20000)' });
   };
   const DO = {
     async set(_, w, h) { await send('Emulation.setDeviceMetricsOverride', { width: Number(w), height: Number(h), deviceScaleFactor: 1, mobile: false }); return ''; },
@@ -167,9 +194,10 @@ export const clean = (steps) => steps.every(([what, how]) => what !== 'press' &&
   && !/(\+\+|--|\b(delete|eval|function)\b)/.test(code) && !/[^=!<>]=(?![=>])/.test(code.replace(/\b(const|let|var)\s+[\w$]+\s*=/g, ' ').replace(/\bcam\.(yaw|pitch)\s*=(?!=)/g, ' ')))(how.replace(/'[^']*'|"[^"]*"/g, "''"))));
 /** May this wish go on in the page the last one left open? Opening is 15 s of a wish's 25. Only for the same address and window, only on the city's page, and only
  *  if it says itself where he stands (put) before its first picture: a mission's page has played on, and another helper's changes are not to be seen in it: another helper's wish goes on
- *  only after wishes that changed nothing (clean), and only if it was asked before the page was opened, so that the page holds what he had written by then. `alone=1` forbids it. */
-export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && !w.save && !last.save && last.ok && (last.who === whose(w) || (!!last.clean && w.at <= last.opened)) && last.view === w.view && same(last.url) === same(addressOf(w.page)) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
-  && w.steps.slice(0, first).some(([what, how]) => what === 'js' && /\bput\(/.test(how)); };
+ *  only after wishes that changed nothing (clean). And only while the files of the page are as they are on the disk (old, matters), so that it holds what he has written by now. `alone=1` forbids it. */
+/** a computer's window: such a page may be made larger or smaller while it is open */ const large = (view) => { const [w, h] = view.split('x').map(Number); return w >= 1000 && h >= 600; };
+export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && !w.save && !last.save && last.ok && (last.who === whose(w) || !!last.clean) && (last.view === w.view || large(last.view) && large(w.view)) && same(last.url) === same(addressOf(w.page)) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
+  && w.steps.slice(0, first).some(([what, how]) => what === 'at' || what === 'js' && /\bput\(/.test(how)); };
 /** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare (the line lets a page run in from 50 % and its 3 GB). A
  *  page of the city holds 5 GB: so both begin while the others hold under 12, and what is `up` goes on until all hold 16; at 20 the line would stop the run. The third begins at 60 % free and goes on to 56 (the lead,
  *  22 December 20:32: many builders have the stills alone, and the line lets three page runs in instead of four for it) */
@@ -210,12 +238,17 @@ async function take() {
   const look = setInterval(renew, 1000);
   const lane = async (n) => { while (others().some((l) => l.n === n)) await pause(.3); const at = (wishes) => write(laneOf(n), { n, pid: process.pid, wishes }); at([]);
     const own_ = await browser(n), ab = async (...what) => { if (what[0] === 'close') { open.delete(n); renewed = Date.now(); } else if (what[0] === 'open') open.add(n); return own_(...what); }; let opened = 0, bare = true, turn = 0, kept = null, cut = false; const gives = setInterval(() => { if (n && open.has(n) && going.has(n) && !cut && now_()) { cut = true; void ab('close').catch(() => ''); } }, 1000); try {
+    /** the first of them for whom the open page is still right */ const fits = async (all) => {
+      if (!all.length) return null; const made = await ab('eval', `(${MADE_OF})()`).then(JSON.parse).catch(() => null), files = made && old(made, await home()); if (!files) return null; if (!files.length) return all[0];
+      for (const w of all.slice(0, 4)) { const places = w.steps.filter(([what]) => what === 'at').map(([, how]) => how), only = places.length && w.steps.every(([what, how]) => what !== 'js' || !/\bput\(/.test(how));
+        const near = only ? await ab('eval', `(${ROUND})(${JSON.stringify(places)})`).then(JSON.parse).catch(() => null) : null; if (near && !matters(files, near).length) return w; }
+      return null; };
     while (busy.size || others().length || Date.now() - last < IDLE * 1000) {
       if (Date.now() > ends || changed()) break;
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
       const theirs = new Set(others().flatMap((l) => l.wishes)), some = queue(waiting().filter((w) => !busy.has(w.id) && !theirs.has(w.id) && !saved(w, [...pages].filter(([k]) => k !== n).map(([, l]) => l))), read(join(folder, 'first.json')), !n && turn % 2);
       if (opened && n >= most()) { opened = 0; bare = true; kept = null; pages.delete(n); await ab('close').catch(() => ''); continue; }
-      const next = kept && kept.times < 8 && opened < 15 && roomy(holds(), open.size + others().length) ? some.find((w) => follows(kept, w)) : null; if (kept && !next) { kept = null; pages.delete(n); await ab('fresh'); continue; }
+      const next = kept && kept.times < 8 && opened < 15 && roomy(holds(), open.size + others().length) ? await fits(some.filter((w) => follows(kept, w))) : null; if (kept && !next) { kept = null; pages.delete(n); await ab('fresh'); continue; }
       if (!next && (!some.length || n >= most() || !helps(n - others().filter((l) => l.n < n).length /* (one that the run before still has does not count) */, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0, opened > 0) || (n > 1 && !opened && Date.now() - newest < 15_000))) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15 || n > 1) { opened = 0; await ab('close').catch(() => ''); } }
@@ -235,12 +268,13 @@ async function take() {
         for (const s of round.steps) {
           if (Date.now() - from > 100_000) throw new Error('over 100 s: others wait. Ask for one place and one look at a time');
           const most = Math.max(0, 101 - (Date.now() - from) / 1000);   // (a wait of 1500, meant as ms, once kept a browser from everybody for 25 minutes)
-          if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(Math.min(s.how, most)); }
+          if (s.what === 'at') said[s.for].push(JSON.parse(await ab('eval', `(${STANDS})(${JSON.stringify(s.how)})`))); else if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(Math.min(s.how, most)); }
           else if (s.what === 'wait') await pause(Math.min(s.how, most)); else if (s.what === 'press') await ab('press', s.how);
           else if (s.what === 'js') said[s.for].push(await ab('eval', s.how));
           else {
             mkdirSync(dirname(s.how), { recursive: true });
             if (mission) { const is = await uncovered(ab, 60); if (is !== 'clear') said[s.for].push(is === 'dark' ? 'black here: the beat itself holds the picture dark' : `the page was still ${is} after 60 s`); }
+            /* (Vite's notice of a mistake in anybody's file lay over whole pictures, 23 December) */ const note = JSON.parse(await ab('eval', `[...document.querySelectorAll('vite-error-overlay')].map((q)=>{const t=(q.shadowRoot?.textContent??'').replace(/\\s+/g,' ').trim().slice(0,300);q.remove();return t}).join(' | ')`)); if (note) said[s.for].push(`a file had a mistake while the page was open, so something may be missing in the picture: ${note}`);
             await same(); await ab('screenshot', s.how); await same().catch((e) => { rmSync(s.how, { force: true }); throw e; }); said[s.for].push(s.how);
           }
         }
@@ -255,7 +289,7 @@ async function take() {
       const faults = late ? '' : await ab('errors').catch(() => ''); if (faults) all(`faults of the page:\n${faults.slice(0, 1500)}`);
       for (const w of round.wishes) { rmSync(join(folder, `wish-${w.id}.json`), { force: true }); write(join(folder, `done-${w.id}.json`), { ok, said: said[w.id], shared: round.wishes.length }); busy.delete(w.id); }
       at([]); last = Date.now(); going.delete(n);
-      try { appendFileSync(join(folder, 'costs.txt'), `${JSON.stringify({ at: new Date().toTimeString().slice(0, 8), n, who: whose(round.wishes[0]), url: round.url.slice(0, 120), view: round.view, open: ((shown || last) - began) / 1000, steps: shown ? (last - shown) / 1000 : 0, asked: round.steps.reduce((t, x) => t + (x.what === 'go' || x.what === 'wait' ? x.how : 0), 0), kept: !!next, other: !!next && kept.who !== whose(round.wishes[0]), shots: round.steps.filter((x) => x.what === 'shot').length, ok, waited: (began - round.wishes[0].at) / 1000, wait: some.length })}\n`); } catch { /* only a note */ }
+      try { appendFileSync(join(folder, 'costs.txt'), `${JSON.stringify({ at: new Date().toTimeString().slice(0, 8), n, who: whose(round.wishes[0]), url: round.url.slice(0, 120), view: round.view, open: ((shown || last) - began) / 1000, steps: shown ? (last - shown) / 1000 : 0, asked: round.steps.reduce((t, x) => t + (x.what === 'go' || x.what === 'wait' ? x.how : 0), 0), kept: !!next, at: round.steps.some((x) => x.what === 'at'), other: !!next && kept.who !== whose(round.wishes[0]), shots: round.steps.filter((x) => x.what === 'shot').length, ok, waited: (began - round.wishes[0].at) / 1000, wait: some.length })}\n`); } catch { /* only a note */ }
       kept = { url: round.url, view: round.view, who: whose(round.wishes[0]), ok: ok && !faults && (round.wishes.length === 1 || round.plain), times: next ? kept.times + 1 : 1, opened: next ? kept.opened : began, save: !!round.wishes[0].save, clean: (!next || kept.clean) && round.wishes.every((w) => clean(w.steps)) };
     }
   } finally { clearInterval(gives); pages.delete(n); await ab('close').catch(() => ''); rmSync(laneOf(n), { force: true }); } };
@@ -271,7 +305,7 @@ async function ask(words) {
   process.on('exit', drop); for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
   let told = 0, tries = 0;
   for (;;) {
-    const is = read(done); if (is) { rmSync(done, { force: true }); console.log(is.said.join('\n') + (is.shared > 1 ? `\n(one opening of the page for ${is.shared} wishes)` : '')); process.exit(is.ok ? 0 : 1); }
+    const is = read(done); if (is) { rmSync(done, { force: true }); if (wish.steps.some(([what, how]) => what === 'js' && /\bput\(/.test(how)) && !wish.steps.some(([what]) => what === 'at')) console.log('(at=<place> puts him there and waits by itself until all stands: usually 10 to 20 s quicker, and it can share an open page. See the head of tools/stills.mjs)'); console.log(is.said.join('\n') + (is.shared > 1 ? `\n(one opening of the page for ${is.shared} wishes)` : '')); process.exit(is.ok ? 0 : 1); }
     const now = read(taker);
     if (!now || !alive(now.pid)) {
       if (tries >= 3) { console.error('Three runs ended without taking this picture.'); process.exit(1); }
