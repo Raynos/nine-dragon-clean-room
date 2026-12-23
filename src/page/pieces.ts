@@ -32,6 +32,8 @@ export const surfaceFloor = (n: number | undefined): Floor | undefined => (n ===
 /** and on a piece: what is painted on it, or else what it is made of. The file knows no tiles and no earth */
 /** The paint of a surface, by its number and its colour's (core/place.ts, Paint): 16 and the number of the surface; and the walls of homes 64 and how high their storeys of 3 m begin, in twelfths */
 export const paintOf = (surface: number, tint: number, foot?: number): Paint => (foot === undefined ? { as: 16 + surface, tint, ...(surface === 4 || surface === 8 ? { board: true as const } : {}) } : { as: 64 + (((Math.round(foot * 4) % 12) + 12) % 12), tint, pitch: 2.9 });
+/** Bare concrete as high as three storeys and wider than two rooms is somebody's back wall: 80, with small barred windows (pages/city/look.ts). `size`: m, along, up, across */
+export const backOf = (paint: Paint, [l, h, w]: readonly number[]): Paint => (paint.as === 16 && h! > 9 && Math.max(l!, w!) > 7 ? { ...paint, as: 80, pitch: 2.9 } : paint);
 const floorOf = (p: CityPiece): Floor => surfaceFloor(p.look?.surface) ?? (p.mat === 'steel' || p.mat === 'lattice' ? 'metal' : p.mat === 'timber' ? 'wood' : 'stone');
 
 /** A slice of an arch, upright at its sides: from x0 to x1 along, its underside at b0 and b1, its top flat. All about the piece's own middle */
@@ -58,7 +60,7 @@ function stepsOf(s: Steps): Omit<Solid, 'tone'>[] {
 }
 
 export function solidsOf(p: CityPiece, piece: number): Solid[] {
-  const tone = TONE[p.kind] ?? 'wall', floor = floorOf(p), paint = p.look?.tint === undefined ? undefined : paintOf(p.look.surface, p.look.tint, p.shape === 'homes' && p.look.surface === 1 ? p.c[1] - p.size[1] / 2 + (p.homes?.first ?? 0) : undefined);
+  const tone = TONE[p.kind] ?? 'wall', floor = floorOf(p), paint = p.look?.tint === undefined ? undefined : backOf(paintOf(p.look.surface, p.look.tint, p.shape === 'homes' && p.look.surface === 1 ? p.c[1] - p.size[1] / 2 + (p.homes?.first ?? 0) : undefined), p.shape === 'bar' || p.shape === 'arch' ? [0, 0, 0] : p.size);
   const own = { tone, of: p.g, piece, ...(floor === 'stone' ? {} : { floor }), ...(paint ? { paint } : {}) }, [l, h, w] = p.size, rot = yawed(p.yaw), turned = rot ? { rot } : {};
   if (p.shape === 'bar' && p.ends && p.thick) {
     const [a, b] = p.ends, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], flat = Math.hypot(d[0], d[2]), long = Math.hypot(flat, d[1]);

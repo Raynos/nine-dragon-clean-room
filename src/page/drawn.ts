@@ -2,7 +2,7 @@
 // piece, but he sees it and bumps into it: without it he walks through roofs and off edges that are closed. One row a part, in a
 // file beside the city's own (tools/join/drawn.py says what is left out and why).
 import type { Solid } from '../core/place';
-import { paintOf, solidsOf, startsOf, surfaceFloor, type CityBuilt, type CityFile } from './pieces';
+import { backOf, paintOf, solidsOf, startsOf, surfaceFloor, type CityBuilt, type CityFile } from './pieces';
 
 export interface DrawnFile {
   /** the city it was painted on: the same as in the city's own file */ city: string;
@@ -13,13 +13,24 @@ export interface DrawnFile {
 }
 
 const RAD = Math.PI / 180, inside = (x: number, y: number, z: number): boolean => Math.abs(x) <= 256 && Math.abs(z) <= 256 && y >= 0 && y <= 512;
+/** The market stalls' awnings hang over their counters on nothing: a counter's row (surface 8, 1.2 m high) with its stripes of cloth after it (surface 14, .6 m each). Four thin
+ *  posts from the counter's corners hold them; they stand on its own ground, so they are in nobody's way */
+export function stallPosts(file: DrawnFile): Solid[] {
+  const out: Solid[] = [], { rows } = file;
+  rows.forEach(([x, y, z, l, h, w, yaw, , surface, solid], i) => {
+    const cloth = rows[i + 1]; if (!solid || surface !== 8 || h !== 1.2 || !cloth || cloth[8] !== 14 || cloth[3] !== 0.6 || cloth[4]! > 0.2 || cloth[1]! - y < 1.5 || cloth[1]! - y > 3.5 || Math.hypot(cloth[0]! - x, cloth[2]! - z) > 2) return;
+    const a = yaw * RAD, c = Math.cos(a), s = Math.sin(a), low = y - h / 2, high = cloth[1]! - cloth[4]! / 2, rot = { x: 0, y: Math.sin(a / 2), z: 0, w: Math.cos(a / 2) };
+    for (const e of [-1, 1]) for (const d of [-1, 1]) { const u = e * (l / 2 - 0.06), v = d * (w / 2 - 0.06), at = { x: x + u * c + v * s, z: z - u * s + v * c }; if (inside(at.x, high, at.z)) out.push({ ...at, y: (low + high) / 2, hx: 0.035, hy: (high - low) / 2, hz: 0.035, tone: 'wall', near: true, rot, ...(file.tints ? { paint: paintOf(11, cloth[7]!) } : {}) }); }
+  });
+  return out;
+}
 /** The parts as solids for the cells, near him only (`near`: the far picture leaves them out), and how many could not be read. `bars`: with the round and leaning ones */
 export function drawnOf(file: DrawnFile, bars = true): { solids: Solid[]; bad: number } {
   const has = [file.rows.length, file.bars.length], says = [file.counts.rows, file.counts.bars]; if (has.join() !== says.join()) throw new Error(`the painted parts' file says ${says.join(' and ')}, and holds ${has.join(' and ')}`);
-  const solids: Solid[] = []; let bad = 0;
+  const solids: Solid[] = [...stallPosts(file)]; let bad = 0;
   for (const [x, y, z, l, h, w, yaw, tint, surface, solid, half, straight, rise] of file.rows) {
     if (![x, y, z, l, h, w, yaw].every(Number.isFinite) || Math.min(l, h, w) <= 0 || !inside(x, y, z) || (solid === 2 && !(half > 0 && straight >= 0 && rise >= 0))) { bad++; continue; }
-    if (!solid) continue; const a = (yaw * RAD) / 2, like = surfaceFloor(surface), floor = { ...(like && like !== 'stone' ? { floor: like } : {}), ...(file.tints ? { paint: paintOf(surface, tint) } : {}) };
+    if (!solid) continue; const a = (yaw * RAD) / 2, like = surfaceFloor(surface), floor = { ...(like && like !== 'stone' ? { floor: like } : {}), ...(file.tints ? { paint: solid === 2 ? paintOf(surface, tint) : backOf(paintOf(surface, tint), [l, h, w]) } : {}) };
     if (solid === 2) for (const { of: _, piece: __, ...s } of solidsOf({ id: '', kind: '', g: '', dist: 0, shape: 'arch', c: [x, y, z], size: [l, h, w], yaw, arch: [half, straight, rise] }, 0)) solids.push({ ...s, ...floor, near: true });
     else solids.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, tone: h < 0.6 && Math.min(l, w) > 0.6 ? 'floor' : 'wall', near: true, ...floor, ...(Math.abs(Math.sin(a)) > 1e-6 ? { rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } } : {}) });
   }
