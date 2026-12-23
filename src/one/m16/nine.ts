@@ -80,7 +80,7 @@ export const goes: Beat = ({ game, fresh }) => {
     get hands() { return t >= 0 && t < 1 ? 'none' as const : 'walk' as const; }, get to() { return t < 0 ? down : null; }, get black() { return t >= 0 && t < 0.7 ? true as const : undefined; }, skip() { t = 99; },
     use: () => (t < 0 && flat(hero.pos, down) < 1.8 && hero.pos.y < WALK - 1 ? { at: V(down.x - 0.8, down.y + 1.1, down.z), word: 'Climb down', press() { t = 0; } } : null),
     tick(dt) { if (t < 0) return 'on'; const was = t; t += dt; if (was < 0.35 && t >= 0.35) { game.put('back'); Object.assign(her.pos, BRIDGE[0]!); her.facing = Math.atan2(BRIDGE[1]!.x - BRIDGE[0]!.x, BRIDGE[1]!.z - BRIDGE[0]!.z); her.looks = null; } return t > 7.5 ? 'done' : 'on'; },
-    lens() { if (t < 0.35) return null; const e = ease((t - 0.7) / 6); return shot(V(BACK.x + 2.2 + 1.4 * e, BACK.y + 1.8 - 0.8 * e, BACK.z - 1.4 - e), V(BRIDGE[0]!.x - 0.4, BRIDGE[0]!.y + 1.3, BRIDGE[0]!.z), 34 - 15 * e, game.camera.aspect); },
+    lens() { if (t < 0.35) return null; const e = ease((t - 0.7) / 6); return shot(V(BACK.x - 1.4 - 1.4 * e, BACK.y + 1.7 - 0.9 * e, BACK.z), V(BRIDGE[0]!.x, BRIDGE[0]!.y + 2.2 - 0.6 * e, BRIDGE[0]!.z), 36 - 15 * e, game.camera.aspect); },
     stop() { her.stop(); },
   } as Playing;
 };
