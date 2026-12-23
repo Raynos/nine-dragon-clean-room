@@ -11,16 +11,24 @@ const way = (road: Road, from: number, to: number, out: number): Goes['along'] =
 /** the evening shift and the morning one */
 const DUSK = [16, 23] as const, DAWN = [4, 11] as const;
 
+/** one person at the hours of the day (src/zone/people.ts, name) */
+const day = (name: string, voice: NonNullable<Stands['voice']>, hours: readonly (readonly [from: number, to: number, at: Stands])[]): Stands[] => hours.map(([from, to, at]) => ({ ...at, name, voice, hours: [from, to] as const }));
+/** Three with a day of their own. The night hand drinks tea when he comes home, leans at the railing because he can't sleep, eats at dusk and is gone to work until four. She who keeps the bird
+ *  carries it up to where the air is better, and sits up with it at night. The washerwoman folds upstairs what she has washed below, and listens in the evening */
+const hand = day('Night hand', 'porter', [[4, 11, one('morning-tea', 'high', -95, 1.9, OUT, 'bowl')], [11, 16, one('leans-low', 'low', -98.2, 1.95, OUT, 'rail')], [16, 23, one('eats-1', 'high', -100.6, 1.0, SOUTH, 'eat')]]);
+const birds = day('Bird keeper', 'granny', [[5, 12, one('birds', 'low', -81.2, 1.9, OUT, 'cage')], [12, 19, one('birds-up', 'high', -83.9, 1.95, OUT, 'cage')], [19, 5, one('birds-night', 'low', -78.4, 1.9, OUT, 'old')]]);
+const washer = day('Washerwoman', 'granny', [[5, 13, one('washes', 'low', -106.5, .75, HOME, 'wash')], [13, 18, one('washes-folds', 'high', -107.6, 1.9, OUT, 'fold')], [18, 23, one('washes-hears', 'high', -113.6, 1.4, NORTH, 'hears')], [23, 5, one('washes-night', 'low', -104.4, 1.9, OUT, 'rail')]]);
+
 export const people: People = {
   stands: [
     // round the way up through the homes: she says who goes through and who takes his boots off
-    one('minds-the-climb', 'low', -93.9, 1.95, HOME, 'fan', { voice: 'granny' }), one('leans-low', 'low', -98.2, 1.95, OUT, 'rail', { voice: 'porter' }),
+    one('minds-the-climb', 'low', -93.9, 1.95, HOME, 'fan', { voice: 'granny' }), ...hand,
     // the mender behind his counter: the shops bring a keeper for noodles and tea, but none for a bench
     one('bench-keeper', 'high', -67.63, -.75, OUT, 'sell', { role: 'vendor', voice: 'shop' }),
     // supper on the upper road, bowls in hand, before their own curtains
-    one('eats-1', 'high', -100.6, 1.0, SOUTH, 'eat', { voice: 'porter', hours: DUSK }), one('eats-2', 'high', -99.4, 1.0, NORTH, 'bowl', { voice: 'tiles', hours: DUSK }),
-    one('tells', 'high', -112.4, 1.3, SOUTH, 'tells', { voice: 'tiles' }), one('hears', 'high', -111.4, 1.3, NORTH, 'hears', { voice: 'shop' }), one('washes', 'low', -106.5, .75, HOME, 'wash', { voice: 'granny' }),
-    one('looks-out', 'high', -88.4, 1.95, OUT, 'rail', { voice: 'shop' }), one('morning-tea', 'high', -95, 1.9, OUT, 'bowl', { voice: 'porter', hours: DAWN }), one('birds', 'low', -81.2, 1.9, OUT, 'cage', { voice: 'granny' }),
+    one('eats-2', 'high', -99.4, 1.0, NORTH, 'bowl', { voice: 'tiles', hours: DUSK }),
+    one('tells', 'high', -112.4, 1.3, SOUTH, 'tells', { voice: 'tiles' }), one('hears', 'high', -111.4, 1.3, NORTH, 'hears', { voice: 'shop' }), ...washer,
+    one('looks-out', 'high', -88.4, 1.95, OUT, 'rail', { voice: 'shop' }), ...birds,
     one('drinks', 'high', -76.9, 1.3, HOME, 'bowl', { voice: 'tiles' }), one('counts', 'low', -117.6, 1.1, HOME, 'phone', { voice: 'shop' }), 
     // at the foot of the climb a woman sits on the edge of her bunk, the middle one, her feet over the road
     { ...one('on-her-bunk', 'low', -95.55, 0, OUT, 'eat', { voice: 'granny' }), at: { x: -85.5, y: 150.49, z: -95.53 }, role: 'sitter', seat: .47 }, one('child', 'high', -102.8, 1.95, OUT, 'rail', { child: true }),

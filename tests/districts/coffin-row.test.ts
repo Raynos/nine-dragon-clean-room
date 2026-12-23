@@ -146,3 +146,10 @@ it('nobody stands in the way of the race: on the straight line from its start to
   for (const [p, q] of [[a, b], [c, d]] as const) for (const w of people.stands) { if (Math.abs(w.at.y - (p === a ? 150 : 158.5)) > 1) continue;
     const l = Math.hypot(q.x - p.x, q.z - p.z), t = Math.max(0, Math.min(1, ((w.at.x - p.x) * (q.x - p.x) + (w.at.z - p.z) * (q.z - p.z)) / l ** 2)), off = Math.hypot(p.x + (q.x - p.x) * t - w.at.x, p.z + (q.z - p.z) * t - w.at.z); expect(off, w.id).toBeGreaterThan(.8); }
 });
+it('three of the row have a day of their own: in three places over the day, never in two at once, and apart from the others and the gangs', () => {
+  const names = [...new Set(people.stands.flatMap((s) => s.name ?? []))]; expect(names).toEqual(expect.arrayContaining(['Night hand', 'Bird keeper', 'Washerwoman']));
+  const there = (h: number, [a, b]: readonly [number, number] = [0, 24]): boolean => (a < b ? h >= a && h < b : h >= a || h < b);
+  for (const n of names) { const all = people.stands.filter((s) => s.name === n); expect(new Set(all.map((s) => `${s.at.y} ${s.at.z}`)).size, n).toBeGreaterThan(2); expect(new Set(all.map((s) => s.voice)).size, n).toBe(1); for (let h = .5; h < 24; h++) expect(all.filter((s) => there(h, s.hours)).length, `${n} at ${h}`).toBeLessThan(2); }
+  for (let h = .5; h < 24; h++) { const now = people.stands.filter((s) => there(h, s.hours)); now.forEach((a, i) => { for (const b of now.slice(i + 1)) if (Math.abs(a.at.y - b.at.y) < 2) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id} at ${h}`).toBeGreaterThan(.8); }); }
+  for (const { id, mark } of zone.camps) for (const s of people.stands) if (s.name && Math.abs(mark.y - s.at.y) < 2) expect(Math.hypot(mark.x - s.at.x, mark.z - s.at.z), `${s.id} in ${id}`).toBeGreaterThan(5);
+});

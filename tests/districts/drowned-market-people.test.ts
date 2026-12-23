@@ -17,7 +17,7 @@ const KEEPERS: Record<string, string> = { 'shop-keeper': 'trader-keeper', 'noodl
 test('nobody stands in another, and only its keeper stands on a spot of the card', () => {
   for (const [k, id] of Object.entries(KEEPERS)) expect(people.stands.find((p) => p.id === id)?.at, id).toEqual(card.spots[k]!.at);
   const s = people.stands, keep = ['stop', 'shop', 'shop-keeper', 'noodles', 'noodles-keeper', 'story', 'contract', 'contract 2'];
-  s.forEach((p, i) => { for (const q of s.slice(i + 1)) if (Math.abs(p.at.y - q.at.y) < 2 && !(p.is && p.is === q.is && apart(p.hours, q.hours))) expect(Math.hypot(p.at.x - q.at.x, p.at.z - q.at.z), `${p.id} and ${q.id}`).toBeGreaterThan(0.6); });
+  s.forEach((p, i) => { for (const q of s.slice(i + 1)) if (Math.abs(p.at.y - q.at.y) < 2 && !(p.name && p.name === q.name && apart(p.hours, q.hours))) expect(Math.hypot(p.at.x - q.at.x, p.at.z - q.at.z), `${p.id} and ${q.id}`).toBeGreaterThan(0.6); });
   for (const { id, p } of s.map((q) => ({ id: q.id, p: q.at }))) for (const k of keep) { if (KEEPERS[k] === id) continue; const { at } = card.spots[k]!; if (Math.abs(at.y - p.y) < 2) expect(Math.hypot(at.x - p.x, at.z - p.z), `${id} at ${k}`).toBeGreaterThan(1.2); }
 });
 test('the camps have their 4 m', () => {
@@ -25,3 +25,7 @@ test('the camps have their 4 m', () => {
 });
 
 test('whoever walks round the ring turns back before the camp', () => { const c = card.spots['camp ring']!.at; for (const { id, along } of people.rounds) for (const p of along) expect(Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z), id).toBeGreaterThan(5); });
+test('three of them have a day of their own: in three places over the day, and never in two at once', () => {
+  const names = [...new Set(people.stands.flatMap((s) => s.name ?? []))]; expect(names).toEqual(expect.arrayContaining(['Net mender', 'Eel seller', 'Tub washer']));
+  for (const n of names) { const all = people.stands.filter((s) => s.name === n); expect(new Set(all.map((s) => `${s.at.x} ${s.at.z}`)).size, n).toBeGreaterThan(2); expect(new Set(all.map((s) => s.voice)).size, n).toBe(1); all.forEach((a, i) => { for (const b of all.slice(i + 1)) expect(apart(a.hours, b.hours), `${a.id} and ${b.id}`).toBe(true); }); }
+});

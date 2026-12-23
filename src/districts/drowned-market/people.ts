@@ -30,11 +30,16 @@ const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}):
 const counter = (k: number, sells: Does, buys: Does | null, by = 0.7): Stands[] => [
   stand(`ring-${k}`, on(HALL, k * 30, 16.55, by), k * 30, IN, sells, 'vendor', { wears: WET }), ...(buys ? [stand(`ring-${k}-buys`, on(HALL, k * 30, 11.45, by - 0.6), k * 30, OUT, buys, 'customer')] : []),
 ];
-/** The net mender has a day of her own: at her nets till noon and again till evening, over the water while she rests, then a cup with the two who talk */
-const MENDS = { is: 'net-mender' } as const, mender: Stands[] = [
-  stand('mends-1', on(RING.y, 34, 28.6), 34, 100, 'fold', 'sitter', { ...MENDS, hours: [6, 12] }), stand('mends-noon', on(RING.y, 45, 25.15), 45, IN, 'rail', 'watcher', { ...MENDS, hours: [12, 14] }),
-  stand('mends-late', on(RING.y, 34, 28.6), 34, 100, 'fold', 'sitter', { ...MENDS, hours: [14, 20] }), stand('mends-evening', on(RING.y, -67.4, 28.4), -67.4, -90, 'cup', 'watcher', { ...MENDS, hours: [20, 1] }),
-];
+/** one person at the hours of the day (src/zone/people.ts, name) */
+const day = (name: string, voice: NonNullable<Stands['voice']>, hours: readonly (readonly [from: number, to: number, at: Stands])[]): Stands[] => hours.map(([from, to, at]) => ({ ...at, name, voice, hours: [from, to] as const }));
+/** Three with a day of their own. The net mender: at her nets till noon and again till evening, over the water while she rests, then a cup with the two who talk. The eel seller is in the hall
+ *  before it is light, drinks when all is sold, and sits before a shutter at night. Who scrubs the tubs comes when he goes, and has his supper when the others get up */
+const mender = day('Net mender', 'granny', [
+  [6, 12, stand('mends-1', on(RING.y, 34, 28.6), 34, 100, 'fold', 'sitter')], [12, 14, stand('mends-noon', on(RING.y, 45, 25.15), 45, IN, 'rail', 'watcher')],
+  [14, 20, stand('mends-late', on(RING.y, 34, 28.6), 34, 100, 'fold', 'sitter')], [20, 1, stand('mends-evening', on(RING.y, -67.4, 28.4), -67.4, -90, 'cup', 'watcher')],
+]);
+const eels = day('Eel seller', 'shop', [[4, 15, stand('hall-eels', on(HALL, bay(7), 28.1, 1.2), bay(7), IN, 'calls', 'vendor', { wears: WET })], [15, 21, stand('eels-tea', on(RING.y, 108, 25.15), 108, IN, 'cup', 'watcher', { wears: WET })], [21, 4, stand('eels-night', on(RING.y, 118, 28.7), 118, IN, 'old', 'watcher', { wears: WET })]]);
+const tubs = day('Tub washer', 'porter', [[15, 4, stand('hall-tubs', on(HALL, bay(28), 28, 0.9), bay(28), IN, 'wash', 'vendor', { wears: WET })], [4, 9, stand('tubs-supper', on(RING.y, -34, 25.15), -34, IN, 'bowl', 'watcher', { wears: WET })], [9, 15, stand('tubs-rests', on(HALL, bay(27), 27.6), bay(27), IN, 'hears', 'watcher', { wears: WET })]]);
 /** two who came together, before a tank: one looks in, the other turns to him and talks */
 const pair = (k: number, by: number, looks: Does, talks: Does): Stands[] => [stand(`pair-${k}-looks`, on(HALL, k * 30, 11.4, by), k * 30, OUT, looks, 'customer'), stand(`pair-${k}-talks`, on(HALL, k * 30, 11.2, by + 0.95), k * 30, -62, talks, 'customer')];
 /** in a boat, on its thwart */
@@ -57,9 +62,9 @@ export const people: People = {
     ...shops.slice(5, 9).map(seller), ...shops.slice(5, 7).map(buyer),
     stand('talk-1', on(RING.y, -62, 27.9), -62, 90, 'tells', 'watcher'), stand('talk-2', on(RING.y, -64.4, 27.9), -64.4, -90, 'hears', 'watcher'),
     // the hall: three stalls that are kept, one at the noodle bar
-    stand('hall-eels', on(HALL, bay(7), 28.1, 1.2), bay(7), IN, 'calls', 'vendor', { wears: WET, hours: [4, 15] }), stand('hall-eels-buys', on(HALL, bay(7), 28, -0.5), bay(7), OUT, 'over', 'customer', { hours: [5, 14] }),
+    ...eels, stand('hall-eels-buys', on(HALL, bay(7), 28, -0.5), bay(7), OUT, 'over', 'customer', { hours: [5, 14] }),
     stand('hall-shells', on(HALL, bay(25), 28.1, 1.2), bay(25), IN, 'sell', 'vendor', { wears: WET }), stand('hall-shells-buys', on(HALL, bay(25), 28, -0.5), bay(25), OUT, 'haggles', 'customer'),
-    stand('hall-tubs', on(HALL, bay(28), 28, 0.9), bay(28), IN, 'wash', 'vendor', { wears: WET, hours: [15, 4] }), stand('hall-guest', toCity(-2.3, 0.03, -12.55), 180, 0, 'eat', 'sitter', { hours: [11, 2] }),
+    ...tubs, stand('hall-guest', toCity(-2.3, 0.03, -12.55), 180, 0, 'eat', 'sitter', { hours: [11, 2] }),
     // the cook, between the noodle bar and its sign; and trade at the counters, as one sees it from the middle
     stand('hall-cook', toCity(0.9, 0.03, -14.55), 0, 0, 'pot', 'vendor', { wears: WET }), ...counter(5, 'sell', 'haggles'), ...counter(7, 'calls', 'over', -0.6), ...counter(3, 'sell', 'over'), ...counter(9, 'wash', 'haggles', -0.8), ...counter(1, 'calls', 'over', 0.2), ...counter(11, 'sell', null), ...pair(4, -1.6, 'over', 'tells'), ...pair(8, 0.5, 'haggles', 'phone'), ...pair(10, -0.4, 'over', 'tells'),
     afloat('boat-goods', 100, 1.1, 'sell'), afloat('boat-noodles', 262, -0.9, 'pot'),
