@@ -2,12 +2,15 @@
 // You can count it. In the first two there is nobody where you strike; in the third he has all his weight on one foot, and
 // anything at all that touches him then takes the cut out of his hand: there is time for it, if you were counting. Whoever
 // was not, and swung at one or two, has shown him his blade: then he comes through on three whatever touches him.
-import { flat, way } from '../field';
+import { angDiff } from '../../core/rng';
+import { flat, pack, TOGETHER, way } from '../field';
 import type { Blow, Foe } from '../foe';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../mind';
 
 /** when each step starts, before the cut lands (s), and how long it takes */
 const STEPS = [1.65, 1.15, 0.64] as const, LONG = 0.24;
+/** among friends, from TOGETHER on: he doesn't come from where one of them stands, but so far round from him (rad), and takes so long for the way at the most (s) */
+const ROUND = 1.3, WAY = 2.6;
 
 class DashSword implements Mind {
   readonly look: Shown = { stance: 'drawn' };
@@ -18,6 +21,7 @@ class DashSword implements Mind {
   private shown = false;
   private hears = false;
   private v = { x: 0, z: 0 };
+  private walks = 0;
   constructor(private f: Foe, private b: Grip) { this.side = f.id % 2 ? 1 : -1; }
   private get through(): boolean { const { f } = this; return this.shown && this.step === 2 && f.st === 'attack' && !f.act?.tell.struck; }
   tick(): void {
@@ -31,12 +35,21 @@ class DashSword implements Mind {
     const { f, b } = this, h = f.fight.hero.pos, w = way(h, f.pos);
     this.look.stance = 'drawn';
     b.face(h, 8);
+    if (w.d > 4 && this.round(w)) return true;
     if (w.d > 4 && b.ask('steps')) return true;
     if (w.d < 2 && b.ask('flick')) return true;
     if (w.d < 5.5) { if (!b.step(w.x, w.z, 4.2)) b.step(w.z * this.side, -w.x * this.side, 4.2); } else if (w.d > 8.5) b.go(f.fight.heroGround, f.kind.speed); else b.step(w.z * this.side, -w.x * this.side, 1.5);
     return true;
   }
+  /** he is still on his way round you, to the side where nobody stands */
+  private round(w: { x: number; z: number; d: number }): boolean {
+    const { f, b } = this, h = f.fight.hero.pos; if (f.level < TOGETHER || w.d > 9 || this.walks > WAY) return false;
+    const mate = pack(f).sort((x, y) => flat(x.pos, h) - flat(y.pos, h))[0]; if (!mate) return false;
+    const m = way(h, mate.pos), off = angDiff(Math.atan2(m.x, m.z), Math.atan2(w.x, w.z)), s = off === 0 ? this.side : Math.sign(off); if (Math.abs(off) > ROUND) return false;
+    this.walks += 1 / 60; return b.step(w.z * s, -w.x * s, 4.2);
+  }
   during(act: Act, left: number): void {
+    this.walks = 0;
     if (act.a.id !== 'steps') return;
     const { f, b } = this, h = f.fight.hero.pos, n: -1 | 0 | 1 | 2 = left > STEPS[0] ? -1 : left > STEPS[1] ? 0 : left > STEPS[2] ? 1 : 2;
     if (n < 0) return;

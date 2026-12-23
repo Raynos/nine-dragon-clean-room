@@ -86,6 +86,8 @@ export function way(a: Vec, b: Vec): { x: number; z: number; d: number } {
 export function pack(f: Foe, id?: string): Foe[] {
   return f.fight.foes.filter((o) => o !== f && o.alive && o.awake && !o.yielded && !o.gone && (id === undefined || o.kind.id === id) && (f.den ? o.den === f.den : flat(o.pos, f.pos) < 30));
 }
+/** From this level on a gang works together: one more thing to think about in a fight, and neither a blow more at once nor a shorter warning */
+export const TOGETHER = 14;
 /** the hero's blade is on its way now, or he is caught after a swing */
 export const swinging = (f: Foe): boolean => { const a = f.fight.fighter.act; return !!a && a.t < a.move.wind + a.move.active; };
 /** is that friend between it and where it means to shoot? */

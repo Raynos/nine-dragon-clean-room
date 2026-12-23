@@ -5,7 +5,7 @@
 // Striking it takes one cut, meant for it, off firm feet: a blade swung on the run, or one cut on the tail of another, only
 // slides along the shaft, and whoever comes on like that runs on to the point.
 import { angDiff, TAU } from '../../core/rng';
-import { pack, way } from '../field';
+import { pack, TOGETHER, way } from '../field';
 import type { Blow, Foe } from '../foe';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../mind';
 
@@ -19,6 +19,8 @@ const BACK = 6.6;
 const ASIDE = 1.25, ABOUT = 0.8;
 /** a cut knocks it aside if there was none for so long before it (s), and he was not coming on faster than this (m/s) */
 const MEANT = 0.7, RUSH = 3;
+/** among friends, from TOGETHER on: he keeps his thrust for the moment in which one of them strikes too, for so long at the most (s) */
+const BIDES = 2.4;
 
 class Spear implements Mind {
   readonly look: Shown = { stance: 'level', spent: false };
@@ -30,6 +32,7 @@ class Spear implements Mind {
   /** how fast you are coming at him, over the last moments (m/s) */
   private rush = 0;
   private was: { x: number; z: number } | null = null;
+  private bided = 0;
   constructor(private f: Foe, private b: Grip) {}
   /** the point is on him and he is within reach of the end of it */
   private met(): boolean {
@@ -62,6 +65,11 @@ class Spear implements Mind {
     if (f.st === 'attack' && act?.tell.struck && act.a.id === 'thrust' && act.hit && act.t > 0.03) this.back();
     if (this.wide > 0 && f.st === 'fight') b.face(f.fight.hero.pos, this.wide < 0.45 ? 5 : 0.6);
   }
+  /** now, or does he wait for a friend's blow? */
+  private now(): boolean {
+    const { f } = this, mates = f.level < TOGETHER ? [] : pack(f); if (!mates.length || mates.some((m) => m.st === 'attack' && !m.act?.tell.struck)) return true;
+    return (this.bided += 1 / 60) > BIDES;
+  }
   /** as fast as you come */
   private back(): boolean {
     const { f, b } = this, w = way(f.fight.hero.pos, f.pos);
@@ -77,7 +85,7 @@ class Spear implements Mind {
     b.face(h, w.d < 5.5 ? TURN : 7);
     this.look.stance = w.d < PAST ? 'short' : 'level';
     if (w.d < PAST + 0.1 && b.ask('shaft')) return true;
-    if (w.d > 2.1 && b.ask('thrust')) return true;
+    if (w.d > 2.1 && this.now() && b.ask('thrust')) return true;
     if (this.back()) return true;
     // the other one's side is his: a quarter turn from it, so that one point is always at yours
     const mate = pack(f, 'spear')[0];
@@ -90,6 +98,7 @@ class Spear implements Mind {
   }
   /** he aims on the way back: until the thrust is fixed he keeps the length of it between you */
   during(act: Act): void {
+    this.bided = 0;
     this.look.stance = act.a.id === 'shaft' ? 'short' : 'level';
     if (act.a.id !== 'thrust') return;
     if (!act.tell.locked && (Math.abs(this.off()) > OFF || this.f.fight.hero.pos.y - this.f.pos.y > 0.7)) { this.b.drop(); this.wide = ABOUT; return; }
