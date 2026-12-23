@@ -24,6 +24,8 @@ const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}):
 const L = TABLE.lengths;
 
 export const people: People = {
+  // (40 m under a river there is no evening sky, and who eats here comes from work)
+  sky: 0.08, work: true,
   stands: [
     stand('cook-1', -67, -2.05, 0, 'pot', 'vendor'), { id: 'noodles-keeper', ...card.spots['noodles-keeper']!, does: 'pot', role: 'vendor', dry: true }, ...table(1, L[3], 0), ...table(0, L[3], 2),
     { id: 'trader-keeper', ...card.spots['trader-keeper']!, does: 'sell', role: 'vendor', dry: true }, keeper('east', 3), stand('buys-1', -57.3, -11.3, 90, 'over', 'customer'), ...table(0, L[2], 1), ...table(1, L[2], 3), keeper('east', 4), keeper('west', 2),
