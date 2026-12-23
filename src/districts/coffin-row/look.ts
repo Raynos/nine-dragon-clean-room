@@ -1,10 +1,11 @@
-// Coffin Row as the city calls it when he comes near (src/zone/city/district.ts). So far the bay of the climb; the rest of the two roads comes next, and the district is shut.
+// Coffin Row as the city calls it when he comes near (src/zone/city/district.ts). The two roads with their homes, the way up through three of them, and what stands between.
 import * as THREE from 'three/webgpu';
 import type { Solid } from '../../core/place';
 import { Shape } from '../../look/parts/shape';
 import type { Asked, Looks } from '../../zone/city/district';
 import { HOMES, RISE, STANDS } from './climb';
 import { balcony, curtain, doorLamps, insides, outsides, RAIL_GAP, WARM } from './homes-look';
+import { letters, letterSolids } from './letters';
 import { climbs, type Cut } from './life';
 import { cells, frame, RACKS } from './racks';
 import { boardSolids } from './roads';
@@ -24,7 +25,7 @@ const CURTAINS = [{ home: 0, tint: [.5, .16, .12] }, { home: 1, tint: [.16, .32,
 export async function load(_: Asked): Promise<Looks> {
   const cut: Cut = { inside: false, under: false }, inner = new Shape(), way = new Shape(), low = new Shape(), high = new Shape(), front = new Shape(), before = new Shape(), zero = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
   inner.at(BAY.at, BAY.turn, () => { insides(inner); doorLamps(inner); }); outsides(front); balcony(before);
-  roads(way); stalls(way); for (const r of RACKS) { const into = r.y > 155 ? high : low; into.at([r.x, r.y, r.z], r.turn, () => frame(into, r, !RACKS.some((q) => q.up === r.up + 1 && Math.hypot(q.x - r.x, q.z - r.z) < 1 && Math.abs(q.y - r.y) < 4))); }
+  roads(way); stalls(way); letters(way); for (const r of RACKS) { const into = r.y > 155 ? high : low; into.at([r.x, r.y, r.z], r.turn, () => frame(into, r, !RACKS.some((q) => q.up === r.up + 1 && Math.hypot(q.x - r.x, q.z - r.z) < 1 && Math.abs(q.y - r.y) < 4))); }
   const shown = (when: () => boolean) => (_s: number, m: THREE.Matrix4): void => { m.copy(INTO_CITY); if (!when()) m.scale(zero); };
   const hung = CURTAINS.map(({ home, tint }, i) => {
     const c = HOMES[home]!.cuts.find((q) => q.y[1] - q.y[0] > 1)!, s = new Shape(), at = new THREE.Vector3(c.x[0], c.y[1] - .02, HOMES[home]!.box.z[1] + .03), q = new THREE.Quaternion(), own = new THREE.Matrix4(), size = one.clone(); curtain(s, c.x[1] - c.x[0], c.y[1] - c.y[0] - .06, tint, i * 2.1);
@@ -33,6 +34,6 @@ export async function load(_: Asked): Promise<Looks> {
   });
   return {
     look: { rock: rock(142.5, 173, -126.5, -49.5), green: growth(), shapes: { 'coffin-row-homes': inner, 'coffin-row-way': way, 'coffin-row-low': low, 'coffin-row-high': high }, movers: [{ shape: front, at: shown(() => !cut.inside) }, { shape: before, at: shown(() => !cut.under) }, ...hung] },
-    things: typeof document === 'undefined' ? [] : await things(), lamps: [...inner.lamps, ...way.lamps, ...lamps()], solids: [...HOMES.map((h) => solidOf(h.box)), ...STANDS.filter((q) => q.what === 'balcony').map((b) => solidOf(b))], ground: { solids: [...rails(), ...boardSolids(), ...counters()] }, zone, begin: (game) => climbs(game, cut),
+    things: typeof document === 'undefined' ? [] : await things(), lamps: [...inner.lamps, ...way.lamps, ...lamps()], solids: [...HOMES.map((h) => solidOf(h.box)), ...STANDS.filter((q) => q.what === 'balcony').map((b) => solidOf(b))], ground: { solids: [...rails(), ...boardSolids(), ...counters(), ...letterSolids()] }, zone, begin: (game) => climbs(game, cut),
   };
 }

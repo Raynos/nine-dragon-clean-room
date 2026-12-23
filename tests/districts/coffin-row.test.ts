@@ -6,6 +6,7 @@ import { homeAt, REMARKS, Remarks } from '../../src/districts/coffin-row/remarks
 import { RACKS } from '../../src/districts/coffin-row/racks';
 import { STALLS } from '../../src/districts/coffin-row/stalls';
 import { card } from '../../src/districts/coffin-row/card';
+import { ACROSS, BEDS, BOARD, BOXES, ROWS } from '../../src/districts/coffin-row/letters';
 import { into, LOWER, on, out, UPPER } from '../../src/districts/coffin-row/where';
 
 it('no joint between two plates of a road is open, and no step in it is higher than 16 cm', () => {
@@ -33,4 +34,14 @@ it('each home has its say when he comes into it, never the same twice running, a
 });
 it('a counter stands in a free gap between two racks, and nobody who serves there stands in one', () => {
   for (const { id, road, z, wide } of STALLS) { const y = on(road, z, 0).y; for (const r of RACKS) if (Math.abs(r.y - y) < 1.5) expect(Math.abs(r.z - z) - r.wide / 2 - wide / 2, `${id} beside the rack at ${r.z}`).toBeGreaterThan(-.02); for (const n of [id, `${id}-keeper`]) expect(card.spots[n], n).toBeDefined(); }
+});
+it('every bed has its letterbox on the landing, in a gap between two racks, and the four rows stand where the postman stops', () => {
+  expect(BOXES).toBe(306); expect(BOXES - BEDS, 'the top line').toBe(ACROSS);
+  for (const r of RACKS) if (Math.abs(r.y - UPPER) < 1.5) expect(Math.abs(r.z - BOARD.z) - r.wide / 2, `rack at ${r.z}`).toBeGreaterThan(1.44);
+  ROWS.forEach(({ road, z }, i) => { const s = card.spots[i === 3 ? 'fourth-letterbox' : `letterbox-${i + 1}`]!; expect(Math.hypot(s.at.x - on(road, z, 2.16).x, s.at.z - z)).toBeLessThan(1.1); });
+});
+it('each road is shut at both ends over its whole width, and so are the stairs in the rock', () => {
+  expect(card.ways).toHaveLength(9); for (const [road, z] of [['low', -123.9], ['high', -123.9], ['low', -50.5], ['high', -50.5]] as const) for (const away of [-2.3, 2.3]) {
+    const p = on(road, z, away); expect(card.ways!.some((w) => Math.abs(w.at.y - p.y) < .1 && Math.hypot(w.at.x - p.x, w.at.z - p.z) <= w.wide / 2 + .05), `${road} ${z} ${away}`).toBe(true);
+  }
 });
