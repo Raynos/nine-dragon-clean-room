@@ -86,6 +86,8 @@ export class CityAir {
     if (light.grids.coarse.low) { hours.sees(light.opens(eye), this.seen ? dt : 0); this.seen = true; }
     hours.follow(eye); if (haze) { haze.dim.value = power.dark ? 1 : 0; haze.follow(camera, dt); } light.follow(eye, dt);
   }
+  /** Has the lamps' light come in at all? Unlike `ready` it stays true while the grids are written again, as they are whenever a lamp flickers: a cover may wait for this one */
+  get came(): boolean { const { fine, coarse } = this.light.grids; return fine.low !== null && coarse.low !== null; }
   /** Are both grids in, and wholly written? No photograph before that. */
   get ready(): boolean { const { fine, coarse } = this.light.grids; return fine.low !== null && coarse.low !== null && !fine.busy && !coarse.busy; }
 }

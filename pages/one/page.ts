@@ -8,6 +8,7 @@ import * as THREE from 'three/webgpu';
 import { listenToPage, wantsSilence, AudioEngine } from '../../src/audio/engine';
 import { EASE, type EaseId } from '../../src/combat/ease';
 import { picturesCome } from '../../src/look/plain';
+import { firstPictures } from '../../src/look/ready';
 import { headsRest } from '../../src/faces/file';
 import { Input } from '../../src/core/input';
 import { apart } from '../../src/life/shelf';
@@ -210,7 +211,7 @@ async function boot(): Promise<void> {
   const events: { type: string; id?: string; t: number }[] = []; let time = 0, offer = 0, dusk = 0, seen: string | null = null, veiled = false, behind = false, onBlack = '';
   /** black, and nothing goes on, until a place's first pictures are whole: its shaders are made beside the drawing, and what is not ready is missing from the picture */
   const cover = (): void => {
-    veiled = true; dark(true); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; step('warm'); await (game as OneGame | null)?.arrived?.(); step('heads'); await screen.shaders.all(() => screen.pictures); step('shaders'); (game as OneGame | null)?.view?.anew(); const n = screen.pictures; while (screen.pictures < n + 3) await new Promise((r) => setTimeout(r, 8)); };
+    veiled = true; dark(true); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; step('warm'); await firstPictures({ arrived: () => (game as OneGame | null)?.arrived?.(), shaders: screen.shaders, light: () => ((game as OneGame | null)?.light as { air?: { came: boolean } } | undefined)?.air?.came, anew: () => (game as OneGame | null)?.view?.anew(), pictures: () => screen.pictures, step }); };
     void Promise.race([whole(), /* (only so that nobody waits for ever: what is not ready then is missing from the picture. But never he himself: when this was 15 s, he stood there twice as a hat and a face) */ new Promise((r) => setTimeout(r, 40000)).then(() => { const him = (game as OneGame | null)?.him?.group; return him && !gone ? screen.shaders.stands(him, () => screen.pictures) : undefined; })]).then(async () => {
       if (gone) return; /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; if (chosen) { wait.textContent = ''; input.blocked = true; if (!await chosen || gone) return; input.blocked = false; }
       veiled = false; if (free) shelf?.removeItem('spot'); /* (not before he is seen standing there: who shut the page while the street was loading stood somewhere else the next time) */ if (free) await new Promise((r) => setTimeout(r, 400)); if (gone) return; /* (his camera begins in the wall behind him, and comes out of it under the cover) */ document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);

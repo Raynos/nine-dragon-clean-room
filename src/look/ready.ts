@@ -35,6 +35,16 @@ function personOf(o: THREE.Object3D): THREE.Object3D | null {
   let is: THREE.Object3D | null = null; for (let at = o.parent; at && !(at as THREE.Scene).isScene; at = at.parent) if (at.children.some((c) => (c as THREE.SkinnedMesh).isSkinnedMesh)) is = at; return is;
 }
 
+/**
+ * A place's first pictures, under its cover: ends when they are whole. The heads, the shaders, and then the light of the lamps, which is worked
+ * out beside the drawing too. At the first visit the shaders took longer than the light, and nobody missed the wait for it; on the way back they
+ * were there already, and the street stood there dark and clear, without the lamps' mist, until the light came in (22 December 2026).
+ */
+export async function firstPictures(o: { arrived(): unknown; shaders: Pick<Ready, 'all'>; /** has the lamps' light come in? undefined: there is none */ light(): boolean | undefined; /** the eye measures anew */ anew(): void; pictures(): number; step(what: string): void }): Promise<void> {
+  const rests = (): Promise<unknown> => new Promise((r) => setTimeout(r, 8)); await o.arrived(); o.step('heads'); await o.shaders.all(o.pictures); o.step('shaders'); while (o.light() === false) await rests(); o.step('light');
+  /* (the eye measures the lit place, not the dark one) */ o.anew(); const n = o.pictures(); while (o.pictures() < n + 3) await rests();
+}
+
 export function inBackground(renderer: THREE.WebGPURenderer): Ready {
   const backend = renderer.backend as unknown as Backend, was = backend.createRenderPipeline; let asked = 0, here = 0; const names: string[] = [];
   /** how many shaders are on their way for a thing */ const coming = new Map<THREE.Object3D, number>(), misses = (person: THREE.Object3D): boolean => { for (const o of coming.keys()) for (let at: THREE.Object3D | null = o; at; at = at.parent) if (at === person) return true; return false; };
