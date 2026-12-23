@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, vi } from 'vitest';
 import { card } from '../../src/districts/cloud-gardens/card';
+import { settle } from '../../src/zone/city/district';
 import { grown, shapes, solidsOf } from '../../src/districts/cloud-gardens/shapes';
 import { FLOORS, GARDEN, TEA, TOP, Y, within } from '../../src/districts/cloud-gardens/where';
 import { people } from '../../src/districts/cloud-gardens/people';
@@ -60,4 +61,8 @@ test('there is floor under all of the garden, and under every find', () => {
 });
 test('the tea seller says how he got in, once a visit and only at the counter', () => {
   const says = heard(0), at = (x: number, z: number, y = 412.03) => ({ x, y, z }); expect(says(at(211.4, -125.4), .1)).toBeNull(); expect(says(at(225.5, -127.1, 395), .1)).toBeNull(); expect(says(at(225.5, -127.1), .1)).toBe(LINES[0]); expect(says(at(225.5, -127.1), .1)).toBeNull(); expect(heard(1)(at(225.5, -127.1), .1)).toBe(LINES[1]);
+});
+test('once the round gate stands open one can walk through it, and the tea seller says nothing of it', () => {
+  const inGate = (all: ReturnType<typeof solidsOf>): number => all.filter((q) => Math.abs(q.x - 206.75) <= q.hx && Math.abs(q.z + 123.77) <= q.hz && q.y - q.hy < 413 && q.hy > .5).length, made = () => shapes({ phone: false }).ground.solids as ReturnType<typeof solidsOf>;
+  expect(inGate(made())).toBe(1); settle((id) => id === card.after!.mission); try { expect(inGate(made())).toBe(0); expect(heard(0)({ x: 225.5, y: 412.03, z: -127.1 }, .1)).toBeNull(); } finally { settle(() => false); } expect(inGate(made())).toBe(1);
 });

@@ -10,6 +10,7 @@
 //   next to    The Four Towers (over the red bridge), Kite Roofs (below)
 //   opens with mission 17. Until then the round gate is shut
 import type { Card } from '../../zone/city/district';
+import states from './states.json';
 import { BRIDGE, GARDEN, Y } from './where';
 
 const spot = (x: number, z: number, degrees: number, y: number = Y): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
@@ -23,10 +24,12 @@ export const card: Card = {
   walk: [{ min: { x: GARDEN.x0, y: Y - 1, z: GARDEN.z0 }, max: { x: GARDEN.x1, y: Y + 12, z: GARDEN.z1 } }],
   ways: [
     // the round gate: its leaves are this district's own (gate.ts)
-    { at: { x: 206.75, y: Y, z: BRIDGE.z }, facing: -Math.PI / 2, wide: 4.2, high: 4.2, to: 'four-towers', until: 'm17' },
+    { at: { x: 206.75, y: Y, z: BRIDGE.z }, facing: -Math.PI / 2, wide: 4.2, high: 4.2, to: 'four-towers', until: states.gate },
     // the footbridge to the last lawn begins on the upper landing
     { at: { x: 229.7, y: 421.6, z: -117.8 }, facing: 0, wide: 2.2, high: 3, over: 3, to: 'cloud-gardens-lawn' },
   ],
+  // from then on the round gate stands open, for everybody
+  after: { mission: states.gate, card: {} },
   stops: { stop: 'Cloud Gardens' },
   spots: {
     /** beside the way in from the round gate */ stop: spot(211.4, -125.4, 0),
