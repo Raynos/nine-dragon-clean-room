@@ -1,0 +1,6 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "left-basket", "pack": "things", "file": "left_basket.glb", "triangles": [1176], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|glaze|leather|paper)": 256, "q_": 128}, "points": 160},
+  {"name": "left-bowls", "pack": "things", "file": "left_bowls.glb", "triangles": [704], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|glaze|leather|paper)": 256, "q_": 128}, "points": 128},
+  {"name": "left-slippers", "pack": "things", "file": "left_slippers.glb", "triangles": [296], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|glaze|leather|paper)": 256, "q_": 128}, "points": 96},
+  {"name": "left-papers", "pack": "things", "file": "left_papers.glb", "triangles": [128], "most": 128, "sharp": "^q_", "mosts": {"q_(wicker|glaze|leather|paper)": 256, "q_": 128}, "wall": true, "points": 64}
+] }
