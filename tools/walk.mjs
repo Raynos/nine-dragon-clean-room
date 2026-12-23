@@ -145,11 +145,11 @@ const w = {
     let v = await w.is(den); check('he beats them all', !v.men && !felled, w.text(v)); if (!pays) return !v.men && !felled;
     v = await w.until((q) => q.coins > start.coins, 8, den); await wait(1500); v = await w.is(den); say('   it says:', await w.words()); return check('the contract is paid', v.coins > start.coins && (v.xp > start.xp || v.level > start.level), `${start.coins} to ${v.coins} coins, xp ${start.xp} to ${v.xp}, level ${start.level} to ${v.level}`);
   },
-  /** the page is closed where he is, and opened again out of its own save */
-  again: async (what = 'there') => {
-    const was = await w.is(); row = 'Continue'; if (!(await w.open())) return false;
-    let v = {}, low = Infinity, far = 0; for (let i = 0; i < 40; i++) { v = await w.is(); if (v.x !== undefined) { low = Math.min(low, v.y); far = Math.max(far, Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z)); } await wait(80); }
-    const stands = check(`${what}: he stands where he was`, far < 1.5 && v.hp > 0, `was ${w.text(was)}; is ${w.text(v)}; lowest ${low.toFixed(2)}, farthest ${far.toFixed(2)} m`); return check(`${what}: level, coins and experience are his`, v.level === was.level && v.coins === was.coins && v.xp === was.xp, `${was.level} ${was.coins} ${was.xp}, now ${v.level} ${v.coins} ${v.xp}`) && stands;
+  /** the page is closed where he is, and opened again out of its own save. `at`: where he should stand then, if that is another place */
+  again: async (what = 'there', at = null) => {
+    const was = await w.is(), to = at ? xyz(at) : was; row = 'Continue'; if (!(await w.open())) return false;
+    let v = {}, low = Infinity, far = 0; for (let i = 0; i < 40; i++) { v = await w.is(); if (v.x !== undefined) { low = Math.min(low, v.y); far = Math.max(far, Math.hypot(v.x - to.x, v.y - to.y, v.z - to.z)); } await wait(80); }
+    const stands = check(`${what}: he stands where he ${at ? 'should' : 'was'}`, far < 1.5 && v.hp > 0, `was ${w.text(was)}; is ${w.text(v)}; lowest ${low.toFixed(2)}, farthest ${far.toFixed(2)} m from there`); return check(`${what}: level, coins and experience are his`, v.level === was.level && v.coins === was.coins && v.xp === was.xp, `${was.level} ${was.coins} ${was.xp}, now ${v.level} ${v.coins} ${v.xp}`) && stands;
   },
   /** a hidden thing: it can be taken, and gives something */
   find: async (at, facing, what = 'find') => { const was = await w.is(); await w.put(at, facing, 1000); let v = await w.until((q) => q.use, 4); if (!check(`the ${what} can be opened`, !!v.use, w.text(v))) return false; await w.key('KeyE'); v = await w.until((q) => q.coins > was.coins || q.xp > was.xp || q.level > was.level, 6); return check(`the ${what} gives something`, v.coins > was.coins || v.xp > was.xp || v.level > was.level, `${was.coins} to ${v.coins} coins, xp ${was.xp} to ${v.xp}`); },
