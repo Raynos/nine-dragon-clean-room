@@ -32,7 +32,7 @@ export const card: Card = {
     ...[89.2, 91.95].map((z) => ({ min: { x: 13.45, y: 247, z: z - .06 }, max: { x: 17.75, y: 250.6, z: z + .06 } }))],
   // (the lookout in the north leads nowhere, and the stair to the Night Market ends at its door: stairway.ts)
   ways: [
-    { at: { x: 1, y: FLOOR, z: 151.9 }, facing: 0, wide: 5.4, high: 4.2, to: 'south' }, { at: { x: -33.3, y: FLOOR, z: 149.8 }, facing: -125.7 * RAD, wide: 8, high: 4, /* from the barrier he could jump onto the shutter and over it */ over: 8, to: 'west-market' },
+    { at: { x: 1, y: FLOOR, z: 151.9 }, facing: 0, wide: 5.4, high: 4.2, to: 'shutter-street' }, { at: { x: -33.3, y: FLOOR, z: 149.8 }, facing: -125.7 * RAD, wide: 8, high: 4, /* from the barrier he could jump onto the shutter and over it */ over: 8, to: 'west-market' },
     { at: { x: 34.6, y: FLOOR, z: 152.4 }, facing: 2.116, wide: 8, high: 5, to: 'new-tower' },
     // south of the bridge to the tower one walked out into the bare city
     { at: { x: 35.2, y: FLOOR, z: 156.2 }, facing: 0, wide: 6, high: 4.2, over: 8, to: 'south' },
