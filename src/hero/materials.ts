@@ -12,21 +12,21 @@ import armUrl from './arm.webp';
 import { brocade } from './brocade';
 import type { ClothGPU } from './cloth';
 
-//                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face  polished leather, matt shell
+//                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face  polished leather, matt shell, silk
 const T = {
-  layer:   [LAYER.cloth, LAYER.wool, LAYER.leather, LAYER.straw, LAYER.metal, LAYER.skin, LAYER.rough, LAYER.hair, LAYER.rough, LAYER.rough, LAYER.skin, LAYER.rough, LAYER.rough],
-  tiles:   [26,   11,   9,    11.5, 14,   20,   1,    15,   10,   1,    20, 1, 17],
-  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.57, 0.19, 0.66, 0.85, 0.4,  0.535, 0.13, 0.5],
-  roughV:  [0.1,  0.05, 0.3,  0.2,  0.25, 0.14, 0,    0.25, 0.1,  0,    0.14, 0, 0.22],
-  metal:   [0,    0,    0,    0,    1,    0,    0,    0,    0,    0,    0, 0, 0],
-  bump:    [0.64, 0.78, 0.7,  0.94, 0.35, 0.26, 0,    0.59, 0.6,  0,    0.154, 0, 0.14],
-  sheen:   [0.2,  0.3,  0,    0.12, 0,    0.18, 0,    0.10, 0,    0,    0.15, 0, 0],
-  colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05, 0, 0.14],
-  cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12, 0, 0.2],
-  wetDark: [0.62, 0.5,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03, 0, 0.05],
-  wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.46, 0.18, 0.4,  0.3,  0.4,  0.47, 0.1, 0.16],
+  layer:   [LAYER.cloth, LAYER.wool, LAYER.leather, LAYER.straw, LAYER.metal, LAYER.skin, LAYER.rough, LAYER.hair, LAYER.rough, LAYER.rough, LAYER.skin, LAYER.rough, LAYER.rough, LAYER.cloth],
+  tiles:   [26,   11,   9,    11.5, 14,   20,   1,    15,   10,   1,    20, 1, 17, 64],
+  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.57, 0.19, 0.66, 0.85, 0.4,  0.535, 0.13, 0.5, 0.43],
+  roughV:  [0.1,  0.05, 0.3,  0.2,  0.25, 0.14, 0,    0.25, 0.1,  0,    0.14, 0, 0.22, 0.06],
+  metal:   [0,    0,    0,    0,    1,    0,    0,    0,    0,    0,    0, 0, 0, 0],
+  bump:    [0.64, 0.78, 0.7,  0.94, 0.35, 0.26, 0,    0.59, 0.6,  0,    0.154, 0, 0.14, 0.16],
+  sheen:   [0.2,  0.3,  0,    0.12, 0,    0.18, 0,    0.10, 0,    0,    0.15, 0, 0, 0.55],
+  colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05, 0, 0.14, 0.05],
+  cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12, 0, 0.2, 0.16],
+  wetDark: [0.62, 0.5,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03, 0, 0.05, 0.5],
+  wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.46, 0.18, 0.4,  0.3,  0.4,  0.47, 0.1, 0.16, 0.3],
   // how deeply it folds when it hangs: heavy cloth much, knit less, hide a little
-  fold:    [1,    0.55, 0.2,  0,    0,    0,    0,    0,    0,    0,    0, 0, 0],
+  fold:    [1,    0.55, 0.2,  0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0.8],
 };
 
 export interface HeroUniforms { /** the page's one wetness (setWet): the same for everybody */ wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };

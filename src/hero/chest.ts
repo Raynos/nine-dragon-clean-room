@@ -102,7 +102,7 @@ export function band(g: Geo, B: Body, pts: readonly Vector3[], wide: number, thi
 
 /** a cotton singlet, cut like one: a round neck, deep arm holes, a hand's breadth of cloth over each shoulder; loose over the belt */
 /** how a shirt without sleeves is cut. Its edge, column by column from the middle to the side: [x, how far from its low place (0) to the top of the shoulder (1)] */
-export interface Cut { cols: readonly (readonly [number, number])[]; /** the hem under the belt (m) */ low: number; /** the low place of the neck over the breast, before and behind (m) */ neck: readonly [number, number]; /** how far out the shoulder is covered (m) */ out: number; /** it buttons down the front: a dark line there. And pale dust on the shoulders */ jacket?: boolean }
+export interface Cut { cols: readonly (readonly [number, number])[]; /** the hem under the belt (m) */ low: number; /** the low place of the neck over the breast, before and behind (m) */ neck: readonly [number, number]; /** how far out the shoulder is covered (m) */ out: number; /** it buttons down the front: a dark line there. And pale dust on the shoulders */ jacket?: boolean; /** hangs so far off him from the ribs down (m) */ loose?: number }
 const SINGLET: Cut = { cols: [[0, 0], [0.022, 0.03], [0.042, 0.15], [0.054, 0.42], [0.06, 1], [0.076, 1], [0.092, 1], [0.108, 1], [0.114, 0.5], [0.124, 0.2], [0.138, 0.04], [0.156, 0]], low: 0.045, neck: [0.045, 0.095], out: 0.108 };
 /** a labourer's jacket with its sleeves left off: close round the neck, over the whole shoulder, down over the hips */
 export const JACKET: Cut = { cols: [[0, 0], [0.006, 0.02], [0.024, 0.12], [0.044, 0.5], [0.056, 1], [0.092, 1], [0.13, 1], [0.142, 0.62], [0.15, 0.26], [0.158, 0.06], [0.166, 0]], low: 0.13, neck: [0.105, 0.14], out: 0.13, jacket: true };
@@ -115,7 +115,7 @@ export function singlet(W: Wardrobe, col: RGB, cut: Cut = SINGLET): void {
   all.forEach((c, i) => {
     const ax = Math.abs(c.x), mid = ax < 0.057, foot = mid ? B.chestY + cut.neck[c.back ? 1 : 0] * s : arm, edge = c.k ? lerp(foot, crest(Math.min(cut.out, Math.max(0.058, ax))) + 0.004 * s, c.k) : foot;
     for (let j = 0; j <= rows + 1; j++) {
-      const hem = j > rows, y = lerp(low, edge, Math.min(1, j / rows)), h = (y - yb) / s, off = (hem ? 0.001 : 0.0075 + (cut.jacket ? 0.017 * gauss(h, 0.13, 0.07) : 0.013 * gauss(h, 0.05, 0.05)) + 0.006 * ss(arm, M.shY + 0.02 * s, y) + (cut.jacket ? 0.004 * ss(0.06, 0.12, h) - 0.004 * gauss(h, 0, 0.06) + 0.012 * ss(-0.075, -0.12, h) : 0)) * s, r = trunkRing(B, y, off);
+      const hem = j > rows, y = lerp(low, edge, Math.min(1, j / rows)), h = (y - yb) / s, off = (hem ? 0.001 : 0.0075 + (cut.loose ?? 0) * ss(arm, yb + 0.06 * s, y) + (cut.jacket ? 0.017 * gauss(h, 0.13, 0.07) : 0.013 * gauss(h, 0.05, 0.05)) + 0.006 * ss(arm, M.shY + 0.02 * s, y) + (cut.jacket ? 0.004 * ss(0.06, 0.12, h) - 0.004 * gauss(h, 0, 0.06) + 0.012 * ss(-0.075, -0.12, h) : 0)) * s, r = trunkRing(B, y, off);
       const a = y <= arm ? c.a : (c.back ? Math.PI * Math.sign(c.a || 1) : 0) + (c.back ? -1 : 1) * overlap(r, 0, 0, Math.min(ax, last) * s) * Math.sign(c.x || 1);
       const crease = 0.0032 * s * Math.sin(a * 6 + 2 * Math.sin(h * 25)) * ss(0.17, 0, h) + 0.0022 * s * Math.sin(a * 4 + h * 60) * ss(0.02, 0.2, h);
       g.ringPoint(r, a, hem ? 0 : Math.max(0, relief(B, r.rx * Math.sin(a), y, !c.back, 0)) * ss(0.05, 0.3, Math.abs(Math.cos(a))) + crease, p);
@@ -128,3 +128,14 @@ export function singlet(W: Wardrobe, col: RGB, cut: Cut = SINGLET): void {
   const n = rows + 2; for (let i = 0; i + 1 < all.length; i++) for (let j = 0; j + 1 < n; j++) { const a = first + i * n + j, b = a + n; g.idx.push(a, b, b + 1, a, b + 1, a + 1); }
   g.smooth(m);
 }
+
+/** Whatever was cut of cotton in one of these colours (coat, sleeves, skirt) is of this stuff instead. For an outfit's `fittings`, first of all */
+export function madeOf(W: Wardrobe, mat: number, ...cols: readonly RGB[]): void {
+  // (folds and shade have made each point darker or lighter: the hue tells it, not the brightness)
+  const hues = cols.map((c) => { const l = Math.hypot(...c) || 1; return c.map((v) => v / l); });
+  for (const g of [W.gear, W.cloth]) for (let v = 0; v < g.mat.length; v++) {
+    if (g.mat[v] !== MAT.cloth) continue; const r = g.col[v * 4], y = g.col[v * 4 + 1], b = g.col[v * 4 + 2], l = Math.hypot(r, y, b) || 1;
+    if (hues.some((h) => (r * h[0] + y * h[1] + b * h[2]) / l > 0.9995)) g.mat[v] = mat;
+  }
+}
+export const silken = (W: Wardrobe, ...cols: readonly RGB[]): void => { madeOf(W, MAT.silk, ...cols); };

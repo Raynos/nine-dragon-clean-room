@@ -144,11 +144,11 @@ export function trousers(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, c = W.out.trousers;
   const m0 = g.mark();
   const phone = W.courier && B.q < .9, work = !!W.out.guard || (!!W.out.carp && !W.out.chrome);
-  const hid = W.courier || W.out.stripped || W.out.guard || W.out.coat.hem > 0.74 ? 0 : HID * B.s;
+  const hid = W.courier || W.out.stripped || W.out.guard || (W.out.coat.hem > 0.74 && !W.out.legs?.wide) ? 0 : HID * B.s;
   const nv = phone ? 3 : Math.round(8 * B.q), rings: Ring[] = [];
   for (let i = 0; i <= nv; i++) {
     const y = lerp(B.crotchY - 0.01, W.out.stripped ? Math.max(M.hipY + 0.14 * B.s, beltY(B) - 0.02 * B.s) : M.hipY + 0.14 * B.s, i / nv), t = B.torso(y);
-    const k = SEAT - hid + (W.out.legs?.wide ?? 0) * B.s * 0.5 * ss(M.hipY + 0.13 * B.s, M.hipY - 0.01 * B.s, y);
+    const k = SEAT - hid + (hid ? 0 : W.out.legs?.wide ?? 0) * B.s * 0.5 * ss(M.hipY + 0.13 * B.s, M.hipY - 0.01 * B.s, y);
     rings.push({ c: new Vector3(0, y, t.cz), q: ID_Q, rx: t.w + k, rz: t.f + k, rzb: t.b + k, n: t.n, v: y });
   }
   g.tube(rings, phone ? 12 : Math.round(26 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c), cap0: true });
