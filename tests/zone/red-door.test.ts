@@ -64,6 +64,10 @@ test('every find and every man of its gangs lies in its box, or he is somewhere 
   for (const h of looks.zone!.finds!.hidden) expect([h.id, typeof h.on === 'string' || holds(h.on!.at)]).toEqual([h.id, true]);
   for (const c of looks.zone!.camps) for (const f of c.bands.flat()) expect([c.id, holds(f.at)]).toEqual([c.id, true]);
 });
+test('12 m round where a stair from another district comes out nobody waits for him', () => {
+  const stairs = card.ways!.filter((w) => w.to !== 'red-door-behind'); expect(stairs.length).toBe(2);
+  for (const { to, at } of stairs) for (const c of looks.zone!.camps) for (const f of c.bands.flat()) for (const k of [0, 1]) expect([c.id, to, Math.hypot(f.at.x + (c.walks?.by.x ?? 0) * k - at.x, f.at.z + (c.walks?.by.z ?? 0) * k - at.z) > 11.8]).toEqual([c.id, to, true]);
+});
 test('nobody stands behind a shut gate, and its gates face away from him', () => {
   for (const w of card.ways!) for (const { at } of Object.values(card.spots)) expect((at.x - w.at.x) * Math.sin(w.facing) + (at.z - w.at.z) * Math.cos(w.facing) < -1 || Math.hypot(at.x - w.at.x, at.z - w.at.z) > 6, JSON.stringify([w.at, at])).toBe(true);
 });

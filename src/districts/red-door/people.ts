@@ -14,8 +14,8 @@ const vec = ([x, y, z]: readonly [number, number, number]) => ({ x, y, z }), at 
 const PAINTER = { name: 'Mask painter', voice: 'tiles' } as const, HAND = { name: 'Kitchen hand', voice: 'bun' } as const, TICKETS = { name: 'Ticket woman', voice: 'skewer' } as const;
 /** the hand's evenings are the round with the bags; both lists have him */
 const hand: People['stands'] = [
-  { ...HAND, id: 'hand-dawn', at: lane(13.4, 2.45), facing: ALONG_LANE + 2.6, does: 'wash', hours: [6, 10], dry: true }, { ...HAND, id: 'hand-night', at: lane(9.2, 2.5), facing: ALONG_LANE + 2.2, does: 'cup', hours: [22, 6], dry: true },
-], bags: People['rounds'][number] = { ...HAND, id: 'kitchen', along: [lane(9.9, 1.6), lane(15, 1.65), lane(20, 1.6)], carries: 'bag', pace: 0.95, stops: [{ at: 0, secs: 9 }, { at: 2, secs: 12, does: 'hip' }], dry: true, hours: [10, 22] };
+  { ...HAND, id: 'hand-dawn', at: lane(20.6, 2.45), facing: ALONG_LANE + 2.6, does: 'wash', hours: [6, 10], dry: true }, { ...HAND, id: 'hand-night', at: lane(22.4, 2.5), facing: ALONG_LANE + 2.2, does: 'cup', hours: [22, 6], dry: true },
+], bags: People['rounds'][number] = { ...HAND, id: 'kitchen', along: [lane(20, 1.6), lane(23, 1.65), lane(26.5, 1.6)], carries: 'bag', pace: 0.95, stops: [{ at: 0, secs: 9 }, { at: 2, secs: 12, does: 'hip' }], dry: true, hours: [10, 22] };
 const before: People = {
   stands: [
     ...hand,
