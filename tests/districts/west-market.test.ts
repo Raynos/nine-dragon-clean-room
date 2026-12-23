@@ -65,6 +65,6 @@ test('the poles of a stall\'s awning reach down to its floor, and not up into th
   expect(min.y).toBeGreaterThan(249.9); expect(max.y).toBeLessThan(253.2);
 });
 test("the radio mender's room: shut on every side with nothing to do in it, or open on every side", () => {
-  const all = solidsOf(), closed = ([x, y, z]: readonly [number, number, number]): boolean => all.some((b) => gap(b, x, y, z) < .06), ways = [inRoom(-1.6, 2.22, 1.2), inRoom(-3.22, .45, 1.5), /* (gap looks from .3 m over that place) */ inRoom(.5, .1, 2.6)];
+  const all = solidsOf(), closed = ([x, y, z]: readonly [number, number, number]): boolean => all.some((b) => gap(b, x, y, z) < .06), ways = [inRoom(-1.6, 2.22), inRoom(-3.22, .45, .4), /* (gap looks from .3 to 1.8 m over that place: under the beams of door and window) */ inRoom(.5, .1, 2.6)];
   for (const at of ways) expect(closed(at)).toBe(SHUT); expect(!!card.spots.radio).toBe(!SHUT); expect(people.stands.some((x) => x.id === 'mender')).toBe(!SHUT);
 });

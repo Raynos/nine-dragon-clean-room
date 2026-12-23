@@ -33,7 +33,7 @@ export function outOf(x: number, z: number): { s: number; q: number } { let s = 
 export const HOIST = { s: 3.6, q: -10.3 } as const;
 /** the radio mender's room on the tea lodging's roof: the middle of its floor, metres over the shelf */
 /** Shut: door, window and hatch are boarded up, nobody is at home and nothing lies there. False opens it, once somebody has been through it by keys */
-export const SHUT: boolean = true;
+export const SHUT: boolean = false;
 export const MENDER = { s: 76.85, q: -13.75, up: 9.6 } as const;
 /** a place in that room: `x` metres north of its middle, `z` out to the gorge */
 export function inRoom(x: number, z: number, up = 0): V3 { const t = east(MENDER.s) * Math.PI / 180, [cx, , cz] = spot(MENDER.s, MENDER.q); return [cx + Math.cos(t) * x + Math.sin(t) * z, SHELF + MENDER.up + up, cz - Math.sin(t) * x + Math.cos(t) * z]; }
