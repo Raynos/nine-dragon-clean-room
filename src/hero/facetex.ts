@@ -6,7 +6,7 @@ import { heightOfV, thetaOfU, type HeadMarks } from './head';
 import type { BodyParams } from './params';
 import { rng, ss } from './rng';
 
-export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, number, number]; style: string }, size: number, seed: number, courier = false): THREE.Texture | null {
+export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, number, number]; style: string }, size: number, seed: number, courier = false, /** how far the shade at the corners of the mouth runs up (m); below nought it droops */ corners = -0.0042): THREE.Texture | null {
   const cv: any = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(size, size) : typeof document !== 'undefined' ? Object.assign(document.createElement('canvas'), { width: size, height: size }) : null;
   if (!cv) return null;
   const c = cv.getContext('2d') as CanvasRenderingContext2D, r = rng(seed * 977 + 5), S = size, F = p.face;
@@ -108,7 +108,7 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   for (const sx of [1, -1]) {
     blob(sx * (mw + 0.0008), m.yM - 0.0004, 0.0052, 0.004, rgba(168, 120, 114, 0.6));
     blob(sx * (mw - 0.0004), m.yM - 0.0002, 0.0026, 0.0019, rgba(70, 30, 30, 0.75));
-    line(curve((t) => [sx * (mw + 0.0006 + 0.0034 * t), m.yM - 0.0006 - 0.0042 * t * t], 5), rgba(150, 104, 98, 0.36), 2.2, 1.4);
+    line(curve((t) => [sx * (mw + 0.0006 + 0.0034 * t), m.yM - 0.0006 + corners * t * t], 5), rgba(150, 104, 98, 0.36), 2.2, 1.4);
   }
   for (let i = 0; i < 46; i++) { const t = 0.08 + r() * 0.84, a = r() < 0.5 ? up(t) : lo(t), k = 0.25 + r() * 0.6; line([px(a[0], m.yM + (a[1] - m.yM) * 0.12), px(a[0] + (r() - 0.5) * 0.0012, m.yM + (a[1] - m.yM) * k)], rgba(150, 70, 70, 0.3), 1); }
 
