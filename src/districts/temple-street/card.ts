@@ -24,5 +24,12 @@ export const card: Card = {
     { min: { x: -162, y: 131.5, z: -8 }, max: { x: -112, y: 140.1, z: 50 } },
   ],
   unpainted: [{ min: { x: -161, y: 108, z: -8 }, max: { x: -113, y: 131, z: 47 } }],
-  spots: { north: mark(-2.6, 1, 0), hollow: mark(-2.6, 15, 0), burial: mark(-6.4, BURIAL.s, -90), south: mark(-2.6, 51, 180), paper: mark(-1.9, 36.6, -90), view: mark(2.6, 15.4, 90) },
+  stops: { stop: 'Temple Street' },
+  spots: {
+    // where one arrives, the counter at the gold beater's, who gives work, something hidden
+    stop: mark(2.7, 12.9, -90), rise: mark(-2.6, 13, 0), trader: mark(-2.85, 6.5, -90), 'trader-keeper': mark(-5.35, 6.5, 90), contract: mark(-5.2, 17.3, -90), 'find 1': mark(-9.75, 31.2, 90),
+    // a coil he lights at the candle rack; the flame stands under the hook
+    coil: mark(-6.05, 11.85, -90), 'coil-hook': mark(-7.0, 11.85, 90),
+    north: mark(-2.6, 1, 0), hollow: mark(-2.6, 15, 0), burial: mark(-6.4, BURIAL.s, -90), south: mark(-2.6, 51, 180), paper: mark(-1.9, 36.6, -90), view: mark(2.6, 15.4, 90),
+  },
 };

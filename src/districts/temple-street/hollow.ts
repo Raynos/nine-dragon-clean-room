@@ -66,6 +66,8 @@ function roof(s: Shape): void {
 /** Granite flags, each a little different, with a trodden line down the middle and ash wherever nobody walks */
 function floor(s: Shape): void {
   for (let z = PIECE[0] - 1.6; z < PIECE[1] + 0.6; z += 0.92) s.quad([-11.4, 0.009, z + 0.92], [edge(z + 0.92), 0.009, z + 0.92], [edge(z), 0.009, z], [-11.4, 0.009, z], { scan: 'plain', tint: [0.035, 0.032, 0.03], wet: 0 });
+  // the bare strip outside the rail, under old ash
+  for (let z = PIECE[0] - 1.6; z < PIECE[1] - 0.4; z += 0.92) s.quad([edge(z + 0.92) - 0.1, 0.011, z + 0.92], [edge(z + 0.92) + 1.4, 0.011, z + 0.92], [edge(z) + 1.4, 0.011, z], [edge(z) - 0.1, 0.011, z], { ...STONE, tint: [0.42, 0.44, 0.48] });
   for (let i = 0, z = PIECE[0] - 1.6; z < PIECE[1] + 0.6; i++, z += 0.92) for (let q = -11.4 + (i % 2) * 0.62, k = 0; q < Math.min(edge(z), edge(z + 0.92)) - 0.5; k++, q += 1.24) {
     const v = 0.5 + hash2(i, k + 200) * 0.18, trod = Math.max(0, 1 - Math.abs(q + 2) / 2.4), y = 0.022 + hash2(i, k + 300) * 0.01; s.box([q + 0.012, 0.004, z + 0.012], [Math.min(edge(z) - 0.3, edge(z + 0.92) - 0.3, q + 1.228), y, z + 0.908], { scan: 'paving-granite', tint: [v * (1.25 - trod * 0.35), v * (1.3 - trod * 0.4), v * (1.36 - trod * 0.42)], grime: 0.5 - trod * 0.3, wet: trod * 0.18 }, { skip: 'yxXzZ' });
   }
