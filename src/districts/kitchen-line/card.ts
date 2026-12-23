@@ -22,6 +22,8 @@ export const card: Card = {
   box: { min: { x: -200, y: 248, z: -71 }, max: { x: -136, y: 290, z: 28 } },
   // the street with its roofs, from the cliff's edge in the north to the long tables
   walk: [{ min: { x: -198, y: 247, z: -52 }, max: { x: -137, y: 284, z: 23.8 } }, { min: { x: -162, y: 247, z: -70 }, max: { x: -137, y: 284, z: -52 } }], /* the plain city's signs and awnings over the passage by the noodle shops, at the height of his head: not drawn, and he ran into them */ unpainted: [{ min: { x: -175.7, y: 250.2, z: 4.6 }, max: { x: -173, y: 257, z: 17 } }, /* and its shacks on the two low roofs, where the kitchens and the tank are: whoever climbed up there stood before nothing and got no further */ { min: { x: -173.3, y: 269.3, z: -17 }, max: { x: -162.9, y: 275.8, z: -6.1 } }, { min: { x: -173.3, y: 269.3, z: 6.4 }, max: { x: -162.9, y: 274.4, z: 15.9 } }, /* and its bays at the southern block's side, from 2 m up */ { min: { x: -163.9, y: 252, z: 8 }, max: { x: -160.2, y: 264, z: 15.8 } }], stops: { stop: 'Kitchen Line' },
+  // two of the city's plain trains that stood on the line for ever, six blocks on the rails: the one that goes drove through them (rides/city-train.ts)
+  gone: [{ min: { x: -30.5, y: 278.1, z: -3 }, max: { x: 38.5, y: 283, z: 1.6 } }, { min: { x: 137.5, y: 278.1, z: -3 }, max: { x: 185.3, y: 283, z: 1.6 } }],
   // the city's plain blocks and what it hangs on them: all four are built anew here, side by side, and so is the gate's middle
   covers: [
     { min: { x: -166, y: 249, z: -22 }, max: { x: -150, y: 276, z: -2 } }, { min: { x: -178, y: 249, z: -22 }, max: { x: -160, y: 276, z: -2 } }, { min: { x: -177.2, y: 249, z: 1 }, max: { x: -160, y: 276, z: 20 } },
