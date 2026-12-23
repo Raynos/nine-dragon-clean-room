@@ -65,6 +65,8 @@ export function climb(s: Shape): void {
   }
 }
 
+/** Where he may be on it: from the second street's ceiling up to the paving of the Foundry's deck, whose own ground begins there. Without it he was set back to the landing at y 32 */
+export const SHAFT = { min: { x: -63.6, y: 30, z: 107 }, max: { x: -53, y: 65.2, z: 117 } } as const;
 /** What of the city's makes room for it: the rail across the top of its own well, and two slabs of the lid that carry nothing; the floor round the hole is laid anew (`climbSolids`) */
 export const ROOM = [{ min: { x: -55.9, y: 50.9, z: 108.4 }, max: { x: -53.2, y: 52.3, z: 109.9 } }, { min: { x: -65, y: 63.7, z: 103.5 }, max: { x: -53.4, y: 65.1, z: 123 } }] as const;
 interface Yawed { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }

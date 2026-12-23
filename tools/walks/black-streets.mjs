@@ -48,7 +48,14 @@ export default [
     await w.put([-52.03, Y, 120.07], w.NORTH, 1200); await goes(w, [[-51.6, 112], ...IN, ...ROUND, ...back(IN)]); let v = await w.is(); const up = w.check('he walks up to the second street', Math.abs(v.y - Y - 8) < .3 && v.x > -53.5, w.text(v));
     await goes(w, [...IN, ...back(ROUND), ...back(IN)]); v = await w.is(); return w.check('and down to the first', Math.abs(v.y - Y) < .3 && v.x > -53.5, w.text(v)) && up;
   }],
-  ['breakers', 130, (w) => w.gang(D + '.breakers', [-55.2, Y + 8, 138.6], -.45, { pays: false })],
+  // (their contract from the board first: it is there once the first one is paid)
+  ['breakers', 170, async (w) => {
+    await w.put([-56.31, Y, 136.13], -1.86, 1500); const v = await w.until((q) => q.use === 'Look for work', 6); if (w.check('the board has work', v.use === 'Look for work', w.text(v))) { await w.key('KeyE'); await w.wait(900); const is = await w.press('Forty broken doors'); await w.wait(900); w.check('he takes "Forty broken doors"', is && (await w.words(4000)).includes('door breakers'), await w.words(900)); }
+    return w.gang(D + '.breakers', [-55.2, Y + 8, 138.6], -.45);
+  }],
   ['lookouts', 130, (w) => w.gang(D + '.lookouts', [-52.6, Y + 8, 106], 3.45, { pays: false })],
   ['high', 60, async (w) => { for (const [what, x, z, facing] of [['bundle', -49.76, 123.7, 1.56], ['second satchel', -56.9, 85.95, 1.9], ['second cane case', -57.9, 150.76, 1.18]]) await w.find([x, Y + 8, z], facing, what); }],
+  ['high-leaps', 70, async (w) => {
+    for (const [what, x, z, facing] of [['the landing above', -52.28, 108.14, -1.45], ['the railing of the fifth bay', -58.6, 89.5, -1.2], ['the railing of the eighth bay', -51.34, 112.76, -1.45], ['the railing of the tenth bay', -52.3, 130, -1.6], ['the railing of the eleventh bay', -55, 139.2, -1.85], ['the landing at the twelfth arch', -57.74, 144.02, -1.96], ['the upper end', -56.2, 87, w.NORTH], ['the lower end', -60.6, 149.6, -.4]]) await w.leaps(what + ', in the street above', [x, Y + 8, z], facing, Y + 7.4);
+  }],
 ];

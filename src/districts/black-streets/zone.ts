@@ -18,6 +18,8 @@ const man = (id: string, n: number, x: number, z: number): DenFoe => ({ kind: 'c
 const HEAD = { ...OWN.hookman!, elite: true, name: 'Head stripper', hp: OWN.hookman!.hp * 4, dmg: 1.75 };
 /** In the street above: those who break the doors out and cut up what is iron, by a lamp on the ground; and those who go up and down for them with a lantern, so that one sees their light before one sees them */
 const DOORS = 'black-streets.breakers', high = (n: number, x: number, z: number) => { const [a, y, b] = city(n, x, z, UPPER.up + 0.05); return { x: a, y, z: b }; };
+/** the door of the wash house in the street above, where men fight for money (src/zone/rooms): shut until somebody has gone in and out by keys */
+export const WASH: boolean = false;
 export const LOOKOUTS = 'black-streets.lookouts';
 const upper = (id: string, n: number, x: number, z: number): DenFoe => ({ ...man(id, n, x, z), at: high(n, x, z) }), yard = high(12, 4.5, -0.6), beat = high(5, 3.6, 0), end = high(7, -0.4, 0), WALK = { x: end.x - beat.x, y: 0, z: end.z - beat.z };
 const CHIEF = { ...OWN.torch!, elite: true, name: 'Head door breaker', hp: OWN.torch!.hp * 4, dmg: 1.6 }, LOOKOUT = { ...OWN.hookman!, elite: true, name: 'Lookout', hp: OWN.hookman!.hp * 3.4, dmg: 1.7 };
@@ -46,7 +48,7 @@ export const zone: Ground = {
     [{ ...upper('hookman', 5, 3.6, 0), own: LOOKOUT }, upper('cleaver', 5, 2.1, 0.45), upper('lampbreaker', 5, 2.1, -0.5)],
   ] }] : [])],
   // (under the lid: the first dungeon, for whoever has been through the Red Door's fall)
-  ways: place.ways,
+  ways: WASH ? [...place.ways, { id: 'wash-house', from: 'wash-house', name: 'the wash house', to: 'wash-house', spot: 'start' }] : place.ways,
   jobs: each<Job>(card.id, 'contract', {
     'black-streets.pipes': (id) => ({ id, name: 'Somebody\'s pipes', text: 'Beat the pipe strippers', of: 3, counts: from, at: middle }),
     ...(ABOVE ? { 'black-streets.doors': (id: string): Job => ({ id, name: 'Forty broken doors', text: 'Beat the door breakers in the street above', of: 3, counts: (f) => f.den === DOORS, at: yard }) } : {}),

@@ -13,7 +13,7 @@ import { FRONTS, before, windows, type V3 } from './where';
 type N = any;
 export const WARM: V3 = [1, 0.6, 0.31];
 /** how many lamps there can be in hands or on the ground at once, and how many doors */
-export const MOST = CLIMB ? 27 : 22, DOORS = 40;
+export const MOST = CLIMB ? 28 : 23, DOORS = 40;
 /** what one throws: enough to read a face at 3 m and the edge of the way at 6. And a window, on the street before it */
 export const POWER = 15, REACH = 11; const ROOM = 7, ROOM_REACH = 7.5;
 /** m from the handle down to the middle of the flame, and to its foot */
@@ -49,7 +49,7 @@ export class Lights {
   constructor() {
     const { group } = this, many = (n: number): THREE.InstancedBufferAttribute => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n), 1); a.setUsage(THREE.DynamicDrawUsage); return a; }, on: N = attribute('level', 'float');
     const look = new THREE.CylinderGeometry(0.036, 0.04, 0.115, 10, 1, true); look.translate(0, -FLAME, 0); look.setAttribute('level', (this.level = many(MOST))); look.setAttribute('cold', (this.cold = many(MOST)));
-    const glow = new THREE.MeshBasicNodeMaterial(); glow.colorNode = mix(vec3(1, 0.56, 0.2), vec3(0.24, 0.72, 0.9), attribute('cold', 'float') as N).mul(on.mul(mix(float(8), float(3.2), attribute('cold', 'float') as N))); glow.name = 'Lantern glass'; this.glass = new THREE.InstancedMesh(look, glow, MOST);
+    const glow = new THREE.MeshBasicNodeMaterial(); glow.colorNode = mix(vec3(1, 0.56, 0.2), vec3(0.2, 0.78, 1), attribute('cold', 'float') as N).mul(on.mul(mix(float(8), float(5.5), attribute('cold', 'float') as N))); glow.name = 'Lantern glass'; this.glass = new THREE.InstancedMesh(look, glow, MOST);
     // (it is lit from within itself, which no lamp in it can do: a little glow of its own)
     const metal = new THREE.MeshStandardNodeMaterial({ roughness: 0.5, metalness: 0.4 }); /* (the cold one is of dark iron, and stands in its own blue: beside the trader's flame its tin looked like one more warm lamp) */ metal.colorNode = mix(vec3(0.2, 0.15, 0.09), vec3(0.02, 0.035, 0.042), attribute('cold', 'float') as N); metal.emissiveNode = mix(vec3(0.02, 0.01, 0.004), vec3(0.003, 0.02, 0.026), attribute('cold', 'float') as N); metal.name = 'Lantern tin'; const made = tin().build(); made.setAttribute('cold', this.cold); this.body = new THREE.InstancedMesh(made, metal, MOST);
     for (const m of [this.glass, this.body]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); group.add(m); }
