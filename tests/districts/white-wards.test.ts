@@ -23,6 +23,10 @@ describe('White Wards', () => {
     for (const f of zone.camps.flatMap((c) => c.bands.flat())) expect(hit(f.at.x, f.at.y - 331, f.at.z + 140, 0.35), String(f.own?.id)).toBe(false);
     for (const r of people.rounds) for (const [i, p] of r.along.entries()) expect(hit(p.x, p.y - 331, p.z + 140, 0.25), `${r.id} ${i}`).toBe(false);
   });
+  it('gives whoever arrives a free view: nobody stands or goes within 4 m of the stop', () => {
+    const o = card.spots.travel!.at, off = (p: { x: number; z: number }): number => Math.hypot(p.x - o.x, p.z - o.z); for (const s of people.stands) if (Math.abs(s.at.y - o.y) < 5) expect(off(s.at), s.id).toBeGreaterThan(4);
+    for (const { id, along } of people.rounds) for (const [i, p] of along.entries()) { const q = along[i + 1]; if (q) for (let k = 0; k <= 10; k++) { const at = { x: p.x + ((q.x - p.x) * k) / 10, z: p.z + ((q.z - p.z) * k) / 10 }; if (Math.abs(p.y - o.y) < 5) expect(off(at), `${id} ${i}`).toBeGreaterThan(4); } }
+  });
   it('has the walk free from the bridge in the west up to the white door, and a rail along the hollow', () => {
     for (let bay = -12; bay < 13; bay++) for (const x of [-2, -1, 0, 1, 2]) { const p = on(bay, x, 0, 2.6); expect(hit(p[0], p[1], p[2]), `bay ${bay} at ${x}`).toBe(false); }
     for (let bay = -12; bay <= 13; bay++) for (const x of [-3, -1.5, 0]) { const p = on(bay, x, 0, 4.35); expect(hit(p[0], p[1], p[2], 0.05), `rail ${bay} at ${x}`).toBe(true); }
@@ -31,6 +35,12 @@ describe('White Wards', () => {
     const lines = solids.filter((b) => 'edge' in b && b.edge).map((b) => { const c = 1 - 2 * b.rot!.y ** 2, s = 2 * b.rot!.y * b.rot!.w; return [[b.x - c * b.hx, b.z + s * b.hx], [b.x + c * b.hx, b.z - s * b.hx]] as const; }); expect(lines.length).toBe(47);
     const side = (a: readonly number[], b: readonly number[], p: readonly number[]): number => (b[0]! - a[0]!) * (p[1]! - a[1]!) - (b[1]! - a[1]!) * (p[0]! - a[0]!);
     for (let i = 1; i < lines.length; i++) { const [a, b] = lines[i - 1]!, [c, d] = lines[i]!; expect(side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0, `edge ${i - 1} and the next`).toBe(true); }
+  });
+  it('lets the bridge watch walk all its round through nothing solid, far enough from where he gets up', () => {
+    const den = zone.camps.find((c) => c.walks)!, { by } = den.walks!, { min, max } = den.box, up = card.spots.rise!.at; for (const f of den.bands.flat()) for (let k = 0; k <= 24; k++) {
+      const x = f.at.x + (by.x * k) / 24, z = f.at.z + (by.z * k) / 24, what = f.own?.id + ' after ' + k; expect(hit(x, f.at.y - 331, z + 140, 0.35), what).toBe(false);
+      expect(x > min.x + 1 && x < max.x - 1 && z > min.z + 1 && z < max.z - 1, what).toBe(true); expect(Math.hypot(x - up.x, z - up.z)).toBeGreaterThan(15);
+    }
   });
   it('gives its gang a floor of its own, for the city\'s ways end before the yard', () => {
     for (const c of zone.camps) { expect(c.roof, c.id).toBeDefined(); const { min, max } = c.roof!; for (const f of c.bands.flat()) for (const k of ['x', 'y', 'z'] as const) { expect(f.at[k]).toBeGreaterThan(min[k]); expect(f.at[k]).toBeLessThan(max[k]); } }
