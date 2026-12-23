@@ -28,7 +28,7 @@ export default [
     const zs = way.map((q) => +q.split(' ')[2]); w.say('   their round:', way.join(' | ')); w.check('the two walk their round', way.length > 8 && Math.max(...zs) - Math.min(...zs) > 7, `${way.length} looks, z ${Math.min(...zs)} to ${Math.max(...zs)}`);
     await w.gang(den, at(6, -1.6, 3.4), face(6, 180), { men: 2, pays: false });
   }],
-  ['satchel', 30, (w) => w.find([-5.4, 338, -111.6], w.WEST, 'satchel in the porch')],
+  ['satchel', 30, (w) => w.find([-5.4, 338, -113], w.WEST, 'satchel in the porch')],
   ['porch', 60, async (w) => {
     for (const [what, f] of [['west', w.WEST], ['east', w.EAST], ['south', w.SOUTH]]) {
       await w.put([-3.9, 338, -110.6], f, 900); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(140); await w.key('Space', 60); await w.wait(350); await w.key('Space', 60);

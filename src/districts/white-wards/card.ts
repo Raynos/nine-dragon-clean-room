@@ -18,8 +18,9 @@ const box = (r: number, y0: number, y1: number) => ({ min: { x: AT.x - r, y: AT.
 export const card: Card = {
   id: 'white-wards', number: 15, name: 'White Wards', box: box(RING.wall + 1, -12, 41), covers: [TOWER],
   // a slab of the tower's outer wall, 3.4 m wide and 9 m high, and the balcony on it at the height of his head: both stood unseen across the way to the bridge
-  unpainted: [{ min: { x: -6.6, y: 333.9, z: -111 }, max: { x: -2.9, y: 343.2, z: -109.7 } }, { min: { x: -5.9, y: 339.3, z: -110.5 }, max: { x: -3.5, y: 339.6, z: -108.7 } }],
-  walk: [box(RING.wall + 1, -12, 24)],
+  unpainted: [{ min: { x: -6.6, y: 333.9, z: -111 }, max: { x: -2.9, y: 343.2, z: -109.7 } }, { min: { x: -5.9, y: 339.3, z: -110.5 }, max: { x: -3.5, y: 339.6, z: -108.7 } },
+    /* a thick piece of the old wall outside the tiles, north of the queue: solid, and nobody saw it */ { min: { x: 16.4, y: 329.2, z: -117.6 }, max: { x: 21.8, y: 336, z: -112.6 } }],
+  walk: [box(RING.wall + 1, -12, 20)],
   // the covered way to Goodnight Bridge, his from z -108 on; and three ends that nobody has dressed yet (no district has those names, so they stay shut):
   // the bridge from the east, the bridge to the west and the steps past it to the next turn below, the steps up past the white door
   ways: [{ at: { x: -3.9, y: 337.75, z: -109 }, facing: 0, wide: 4.6, high: 3.6, to: 'goodnight-bridge' }, { at: mark(-1, 0, -7, 180, 0).at, facing: mark(-1, 0, 0, 180).facing, wide: 6, high: 4.4, to: 'east-bridge' },

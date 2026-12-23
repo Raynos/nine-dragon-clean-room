@@ -42,6 +42,6 @@ export const zone: Ground = {
     views: [{ id: 'arch', name: 'The tooth, the eye and the foot', on: card.spots.view!, from: out - 0.7, to: out + 0.7, shows: 45, down: 0.12 }],
     hidden: [{ id: 'behind-desk', look: 'parcels', on: card.spots['find 1']!, holds: { pockets: 5 } }, { id: 'yard', look: 'kitbag', paint: 'olive', on: card.spots['find 2']!, holds: { base: 'step-boots', grade: 2 } }, { id: 'behind-pumps', look: 'parcels', on: mark(-9, 0, -5.2, 180), holds: { pockets: 5 } },
       // in the porch; beside the shutter of the bridge to the west; in the last room, before the white door
-      { id: 'porch', look: 'satchel', on: { at: { x: -6.2, y: 337.8, z: -111.3 }, facing: -Math.PI / 2 }, holds: { pockets: 7 } }, { id: 'west-gate', look: 'bundle', on: mark(-12, 2.2, -6.0, 180), holds: { pockets: 6 } }, { id: 'white-door', look: 'keepsake-box', on: mark(13, 1.9, -2.4, 180), holds: { pockets: 9 } }],
+      { id: 'porch', look: 'satchel', /* (4 m from the border: whoever comes home over the bridge still belongs to the other side for the first 3) */ on: { at: { x: -6.2, y: 337.8, z: -112.8 }, facing: -Math.PI / 2 }, holds: { pockets: 7 } }, { id: 'west-gate', look: 'bundle', on: mark(-12, 2.2, -6.0, 180), holds: { pockets: 6 } }, { id: 'white-door', look: 'keepsake-box', on: mark(13, 1.9, -2.4, 180), holds: { pockets: 9 } }],
   },
 };
