@@ -1,7 +1,7 @@
 // Mission 7 inside the heap (step 2, "Follow the knocking"): the kit's building on its side (src/kit/bouts/heap.ts), played as two beats of the page: down to
 // the red door, and at its sill. One heap stands for both. Everything he walks on was a wall once: paper and hooks underfoot, a shop's counter out of the
 // wall, theatre seats overhead. The kit's rules are the kit's; here is only how it looks, sounds and begins.
-import { Group, Matrix4, type Scene as Stage } from 'three/webgpu';
+import { Fog, Group, Matrix4, type Scene as Stage } from 'three/webgpu';
 import type { Beat, BuildPlace, Extra, Game, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
@@ -47,6 +47,11 @@ export const inside: BuildPlace = () => {
   }
   for (const p of pieces) if (p.keeps) floor(s, p); else { const own = new Shape(); floor(own, p); movers.push({ shape: own, at: (_, m) => { const q = now.heap?.apart.piece(p.id); hides(m, !!q && q.state === 'gone'); } }); }
 
+  // (over and round it all lies the rest of the hill: nowhere is there sky. It is drawn only, and keeps the day out: the lens never gets so far)
+  const over = [...solids, ...frame, ...pieces.map((p) => p.box)].filter((b) => b.hx < 60 && b.hz < 60 && !b.rot), least = (f: (b: BoxCol) => number): number => Math.min(...over.map(f)), most = (f: (b: BoxCol) => number): number => Math.max(...over.map(f));
+  const x0 = least((b) => b.x - b.hx) - 0.2, x1 = most((b) => b.x + b.hx) + 0.2, z0 = least((b) => b.z - b.hz) - 0.2, z1 = most((b) => b.z + b.hz) + 0.2, y1 = most((b) => b.y + b.hy) + 0.15, y0 = least((b) => b.y - b.hy) - 0.2;
+  const hull = [block(x0 - 1, x1 + 1, y1, y1 + 1, z0 - 1, z1 + 1), block(x0 - 1, x0, y0, y1, z0 - 1, z1 + 1), block(x1, x1 + 1, y0, y1, z0 - 1, z1 + 1), block(x0, x1, y0, y1, z0 - 1, z0), block(x0, x1, y0, y1, z1, z1 + 1), block(x0 - 1, x1 + 1, y0 - 1, y0, z0 - 1, z1 + 1)]; for (const b of hull) s.box(lo(b), hi(b), DARK);
+
   // the noodle shop on its side: stools that stand out of the wall by their feet, bowls in the corner where they slid, its sign underfoot
   for (let i = 0; i < 4; i++) { const x = X0 + 1 + i * 1.3; s.tube([[x, IN + 1.3, -W], [x, IN + 1.3, -W + 0.5]], 0.03, IRON, 6); s.tube([[x, IN + 1.3, -W + 0.5], [x, IN + 1.3, -W + 0.56]], 0.17, i % 2 ? RED : STEEL, 12, true); }
   for (let i = 0; i < 14; i++) { const x = X0 + 0.6 + 1.9 * hash2(i, 3), z = W - 0.25 - 0.5 * hash2(i, 4); s.tube([[x, IN + 0.01, z], [x, IN + 0.06, z]], 0.075, { scan: 'plain', tint: hash2(i, 5) < 0.3 ? [0.2, 0.35, 0.6] : [0.85, 0.83, 0.76] }, 10, true); }
@@ -74,7 +79,7 @@ export const inside: BuildPlace = () => {
   const crack = (x: number, y0: number, z: number, power: number): void => { s.box([x - 0.5, y0 - 0.02, z - 0.05], [x + 0.4, y0 + 0.02, z + 0.04], { scan: 'plain', tint: [0.7, 0.82, 1], glow: 0.9 }); s.lamp({ at: [x, y0 - 0.25, z], colour: DAWN, power, reach: 7.5, kind: 'lamp' }); };
   crack(X0 + 1.2, IN + 2.58, 0.6, 9); crack(X0 + 7.9, IN + 2.58, -0.9, 8); crack(X0 + 17, IN + 2.58, 0.3, 8); crack(X1 - 1.6, IN + 2.58, 0.8, 8); crack(X1 - 9.6, LOW + 2.18, BACK - 1, 7); crack(X1 - 19, LOW + 2.18, BACK + 1.1, 5);
   s.lamp({ at: [at[0] - 0.25, 0.35, at[2] - 0.2], colour: LAMP, power: 12, reach: 6, kind: 'lamp' });
-  const mark = (x: number, y0: number, z: number, facing: number): Mark => ({ at: { x, y: y0 + 0.05, z }, facing }), blocks = [...solids, ...frame].map(({ x, y: h, z, hx, hy, hz }) => ({ x, y: h, z, hx, hy, hz }));
+  const mark = (x: number, y0: number, z: number, facing: number): Mark => ({ at: { x, y: y0 + 0.05, z }, facing }), blocks = [...solids, ...frame, ...hull].map(({ x, y: h, z, hx, hy, hz }) => ({ x, y: h, z, hx, hy, hz }));
   return {
     look: { shapes: { inside: s }, movers }, ground: { solids }, solids: blocks, lamps: s.lamps, lights: { clock: 6.4, open: 0 },
     marks: { start: mark(X0 + 0.3, IN, 0, Math.PI / 2), sill: mark(DOOR.x + 4, 0, BACK, -Math.PI / 2) }, box: { min: { x: X0, y: -0.5, z: -W }, max: { x: X1, y: IN + 2, z: BACK + W } },
@@ -96,7 +101,8 @@ class Inside implements Extra {
   tick(dt: number): void { for (const k of this.knocks) if ((k.t -= dt) <= 0) this.game.sound(k.clear ? 'hit_metal' : 'step_metal', k.at ?? { x: DOOR.x, y: 0, z: DOOR.z }); for (let i = this.knocks.length - 1; i >= 0; i--) if (this.knocks[i].t <= 0) this.knocks.splice(i, 1); }
   draw(dt: number): void {
     const { game, heap: h } = this; if (!this.view) {
-      const { scene } = game, own = (this.own = new Group()); for (const k of ['fog', 'background'] as const) Object.defineProperty(own, k, { get: () => scene[k], set() { /* (the fog is the place's) */ } }); scene.add(own);
+// (the view turns a fog when plaster falls. The place has none, and its light is not to be changed: so it gets one of its own that nobody sees)
+      const own = (this.own = new Group()); Object.assign(own, { fog: new Fog(0x000000, 60, 260), background: null }); game.scene.add(own);
       this.view = new ApartView(Object.create(h, { lamps: { value: [] }, light: { value: null }, people: { value: [] } }) as Heap, own as unknown as Stage, { bare: true });
     }
     this.view.draw(dt, game.hero.pos, game.camera);
