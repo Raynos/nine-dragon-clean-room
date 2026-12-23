@@ -22,7 +22,7 @@ export const finds: Finds = {
     // by his line: on the lowest roof, and on the high one across the hall
     { id: 'low-roof', look: 'parcels', ...roof(ROOFS.low, 3), holds: { pockets: 8 } }, { id: 'far-roof', look: 'iron-chest', ...roof(ROOFS.far, 2.6), holds: { base: 'plate-coat', grade: 3 } },
     // on the way to the Drum: behind the eel seller's cart, and in the gap before the wall stair, by the rock
-    { id: 'eel-cart', look: 'bundle', paint: 'olive', on: lane(60.6, 26.9, 60), holds: { pockets: 6 } }, { id: 'gap', look: 'satchel', on: lane(-24.5, 64.2, -90), holds: { pockets: 6 } }],
+    { id: 'eel-cart', look: 'bundle', paint: 'grey', on: lane(60.6, 26.9, 60), holds: { pockets: 6 } }, { id: 'gap', look: 'satchel', on: lane(-24.5, 64.2, -90), holds: { pockets: 6 } }],
 };
 /** in the blind yard across the ring from the bridge, dry under its net: the open side, its +x, is to the street */
 const YARD = -95.6, [x, z] = round(YARD, 35.2);
