@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { Row } from '../../src/menu/data';
-import { HOME, outOf, placeName, PLACES, SEEN, TITLES } from '../../pages/one/missions';
+import { ARRIVES, HOME, outOf, placeName, PLACES, SEEN, TITLES } from '../../pages/one/missions';
 import { title, wasAt } from '../../pages/one/title';
 
 const names = (rows: readonly unknown[]): string[] => (rows as Row[]).map((r) => ('act' in r ? r.act : 'go' in r ? r.go : ''));
@@ -35,4 +35,8 @@ it('goes on where he was last: only a mission he has begun and not finished is c
   expect(at('m5', ['m1', 'm2', 'm3', 'm4', 'm5'], { stood: HOME })).toEqual([['Continue in the city', SEEN.includes('m6') ? 'Next mission' : 'Settings'], HOME]);
   // (in the city with a mission half way: he stands in the city, and the mission is offered below by its name)
   expect(at('m2', ['m1'], { stay: HOME, begun: true })).toEqual([['Continue in the city', `Continue: 2. ${TITLES.m2}`], HOME]);
+});
+it('sets a new player down on the square once the switch is turned, and nobody else', () => {
+  const was = (o: Partial<Parameters<typeof wasAt>[0]>, to: string) => wasAt({ mission: null, stay: null, stood: null, done: () => false, begun: () => false, ...o }, to).place;
+  expect(was({}, 'city')).toBe('city'); expect(was({}, ARRIVES)).toBe(ARRIVES); expect(was({ stay: HOME }, 'city')).toBe(HOME); expect(was({ mission: 'm2' }, 'city')).toBe(HOME);
 });

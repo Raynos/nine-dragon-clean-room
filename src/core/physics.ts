@@ -109,12 +109,24 @@ export class Physics {
   /** a moving piece of ground (train car, lift): placed by hand, in the platform group */
   platform(boxes: readonly BoxCol[]): RAPIER.RigidBody {
     const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -900, 0));
-    this.addBoxes(body, boxes, groups(G_PLATFORM, 0xffff));
+    this.addBoxes(body, boxes, groups(G_PLATFORM, 0xffff)); this.platforms.set(body, boxes);
     return body;
+  }
+  /** every platform here, with what it is made of */
+  readonly platforms = new Map<RAPIER.RigidBody, readonly BoxCol[]>();
+  /** what somebody still calls a platform by, from a world this one has taken over from */
+  private readonly called = new Map<RAPIER.RigidBody, RAPIER.RigidBody>();
+  /** These platforms of another world stand here too, where they stood there. Whoever moves one by its old name moves this one (pages/one/kept.ts: the place stayed, its world is new) */
+  carries(from: Physics, which: Iterable<RAPIER.RigidBody>): void {
+    for (const old of which) {
+      const boxes = from.platforms.get(old); if (!boxes) continue; const now = this.platform(boxes), t = old.translation(); this.movePlatform(now, t.x, t.y, t.z, old.rotation());
+      this.called.set(old, now); for (const [name, is] of from.called) if (is === old) this.called.set(name, now);
+    }
   }
   /** platforms are placed, not driven: a body with velocity makes the character controller add its own
    *  (late, intermittent) carry on top of ours */
   movePlatform(body: RAPIER.RigidBody, x: number, y: number, z: number, rot: Quat = NO_TURN) {
+    body = this.called.get(body) ?? body;
     body.setTranslation({ x, y, z }, false);
     body.setRotation(rot, false);
   }

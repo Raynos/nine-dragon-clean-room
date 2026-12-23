@@ -47,6 +47,7 @@ const walks = (c: FightControls): FightControls => ({ get move() { return c.move
 /** Ground that comes in round him as he goes, and is not all there from the start (src/zone/city) */
 export interface Comes { place: Place; nav: Nav; /** is the ground there in yet? */ ready(p: Vec): boolean; /** before each tick. False: what he could touch in it is not in yet, and time stands still */ tick(hero: Carrier): boolean }
 
+export interface Solid { readonly from: Physics; readonly which: readonly ReturnType<Physics['platform']>[] }
 export class OneGame implements PlayedGame {
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
@@ -55,7 +56,7 @@ export class OneGame implements PlayedGame {
   private readonly foes = new Map<Foe, FoeBody>(); /** bodies of men who are gone, for the next of their kind. New ones at every try filled the page until it stood still: whatever lights a body keeps it */ private readonly spare: FoeBody[] = []; private readonly worn = new WeakMap<Foe, Parameters<Game['wears']>[1]>(); private readonly shown = new Set<Parameters<Game['wears']>[1]>();
   private readonly blur = new SteelBlur(); private readonly contact: Contact; private readonly looked = { x: 0, y: 0 }; private hooks = new CarHooks();
 
-  private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, start: Mark, made?: Parts, private readonly comes?: Comes) {
+  private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, readonly start: Mark, made?: Parts, private readonly comes?: Comes) {
     this.phys = phys; this.marks = parts.marks; this.lowest = Math.min(...Object.values(parts.marks).map((m) => m.at.y)); const { ground } = parts, spawn = { ...start.at };
     this.place = comes?.place ?? new Place(phys, { solids: ground.solids, veils: parts.lens ?? [], anchors: ground.anchors ?? [], updrafts: ground.updrafts ?? [], labels: [], spawn });
     this.rides = new Rides(phys, ground.rides ?? []); const own = this.rides.get('roof') ?? null;
@@ -72,11 +73,12 @@ export class OneGame implements PlayedGame {
     this.kit = new Kit(fight, true); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); this.back.fight = this.fight; feel(fight, this.cam);
     this.body = new HeroBody(fight, 'hero', made); this.him = this.body.body; this.contact = new Contact(fight, view.flash); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); this.light.edge?.on(this.him.group);
     this.sounds = new HisSounds(this.hero, told.audio); fightCues(fight, told.audio); this.walk = walks(input);
-    this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
+    this.born = new Set(phys.platforms.keys()); this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
   }
-  static async open(id: string, screen: Screen, parts: PlaceParts, drift: Drift, input: Input, told: Told, mark: string): Promise<OneGame> {
-    const [phys, view, made] = await Promise.all([Physics.create(), screen.scene(id, parts, told.phone, drift), heroParts()]);
-    return OneGame.dressed(new OneGame(id, screen, view, parts, phys, drift, input, told, parts.marks[mark], made));
+  private readonly born: ReadonlySet<ReturnType<Physics['platform']>>;
+  static async open(id: string, screen: Screen, parts: PlaceParts, drift: Drift, input: Input, told: Told, mark: string | Mark, /** its picture, if that is there already (kept.ts) */ built?: Scenery): Promise<OneGame> {
+    const [phys, view, made] = await Promise.all([Physics.create(), built ?? screen.scene(id, parts, told.phone, drift), heroParts()]);
+    const g = new OneGame(id, screen, view, parts, phys, drift, input, told, typeof mark === 'string' ? parts.marks[mark] : mark, made); g.spare.push(...((built?.bodies as FoeBody[] | undefined)?.splice(0) ?? [])); return OneGame.dressed(g);
   }
   /** a place whose ground comes in as he goes: it brings its own picture and its own ground */
   static async over(id: string, screen: Screen, view: Scenery, parts: PlaceParts, comes: Comes, drift: Drift, input: Input, told: Told, mark: string): Promise<OneGame> {
@@ -191,5 +193,16 @@ export class OneGame implements PlayedGame {
     for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); spare.push(b); }
     for (const own of shown) if (![...now].some((f) => this.worn.get(f) === own)) { scene.remove(own.group); shown.delete(own); }
   }
+  /** its ground comes in as he goes */ get comesIn(): boolean { return !!this.comes; }
   stop(): void { for (const e of this.extras) e.stop(); this.extras.clear(); this.view.stop(); }
+  /** who and what stands here now belongs to the place, and stays with it (kept.ts). Asked once, before he sees it */
+  settles(): void { this.view.settles?.([this.him.group, this.sight.group, this.blur.mesh, this.contact.group, ...[...this.foes.values()].map((b) => b.body.group)]); this.people = new Set(this.extras); this.calm = this.armed; this.solid = [...this.phys.platforms.keys()].filter((b) => !this.born.has(b)); }
+  private people = new Set<Extra>(); private calm = true; /** doors and cupboards the place was furnished with. What it is built of, every game makes for itself */ private solid: Solid['which'] = [];
+  /** he leaves, and the place stays for his next visit, with its people and the bodies of everybody he could fight here. Who came to him alone goes */
+  rests(): { people: Extra[]; armed: boolean; solid: Solid } {
+    const people = [...this.people].filter((e) => this.extras.has(e)); for (const e of this.extras) if (!this.people.has(e)) e.stop(); this.extras.clear();
+    (this.view.bodies as FoeBody[] | undefined)?.push(...this.spare.splice(0), ...this.foes.values()); this.foes.clear(); this.view.rests?.(); return { people, armed: this.calm, solid: { from: this.phys, which: this.solid } };
+  }
+  /** and he is back: they stand there already */
+  finds({ people, armed, solid }: { people: readonly Extra[]; armed: boolean; solid: Solid }): void { this.phys.carries(solid.from, solid.which); for (const e of people) this.extras.add(e); this.armed = armed; this.settles(); }
 }

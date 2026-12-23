@@ -10,7 +10,7 @@ import { oneLight } from '../../src/look/light/one';
 import { SameLamps } from '../../src/look/light/same-lamps';
 import { Contact } from '../../src/yard/contact';
 import { works } from '../../src/core/works';
-import { inBackground, type Ready } from '../../src/look/ready';
+import { letsGo, inBackground, type Ready } from '../../src/look/ready';
 import { toSun } from '../../src/look/light/hours';
 import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '../../src/look/parts/boards';
 import { paneMaterial, paneMesh, roomPictures } from '../../src/look/parts/panes';
@@ -18,7 +18,7 @@ import { dirtPictures, scanMaterial } from '../../src/look/scans/material';
 import { SCANS, Scans } from '../../src/look/scans/scans';
 import type { OneLight, PlaceParts } from './types';
 
-export interface Scenery { /** the flash of steel on steel (src/yard/contact.ts), there from the start: a lamp that comes in with him would have every shader of the place written again */ flash?: THREE.PointLight; /** the shaders of something that is not in the picture yet, made between the pictures and not in one: it stands there at once when it is wanted. Give it its cold edge first */ makes(o: THREE.Object3D): Promise<void>; anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
+export interface Scenery { /** the flash of steel on steel (src/yard/contact.ts), there from the start: a lamp that comes in with him would have every shader of the place written again */ flash?: THREE.PointLight; /** whoever is in it now belongs to it. And he leaves, and it stays for his next visit (kept.ts): everything stands as it did when that was said, and nobody who came later is in it */ settles?(/** and these don't: he himself, and what goes with him */ but?: readonly THREE.Object3D[]): void; rests?(): void; /** bodies that wait here for the next visit */ bodies?: unknown[]; /** the shaders of something that is not in the picture yet, made between the pictures and not in one: it stands there at once when it is wanted. Give it its cold edge first */ makes(o: THREE.Object3D): Promise<void>; /** the shaders of the whole place, while another one is being played: what is there by the time he comes, he does not wait for (ahead.ts) */ prepares?(): Promise<void>; anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
 
 export interface Wear { readonly scans: Scans; readonly dirt: Awaited<ReturnType<typeof dirtPictures>>; readonly rooms: Awaited<ReturnType<typeof roomPictures>> }
 export class Screen {
@@ -63,29 +63,41 @@ export class Screen {
     await breath(); if (look.wet?.triangles) { const x = new THREE.Mesh(look.wet.build(), scanMaterial(scans, dirt, now, mirror ? { mirror } : {})); x.receiveShadow = true; own.push(x.material as THREE.Material); light.wet(x.material as THREE.Material); x.frustumCulled = false; scene.add(x); }
     for (const t of p.things ?? []) scene.add(t);
     const flash = Contact.lamp(); scene.add(flash);
+    /** what belongs to it, where it stood and whether it was seen, when he came in the first time */
+    let base = new Set(scene.children); const stands = new Map<THREE.Object3D, { seen: boolean; at: THREE.Vector3; turn: THREE.Quaternion; size: THREE.Vector3 }>();
+    /** those of the last visit, whose shaders the next one's still find */ let last: THREE.Object3D[] = []; const shed = (l: THREE.Object3D[]): void => { for (const x of l) x.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); };
     let seconds = 0, drawn = 0; const lamps = new SameLamps();
-    return {
-      flash, scene, light, get ready() { return light.ready; },
-      draw(dt) {
-        seconds += dt; for (const b of blown) b.wind(light.air.storm); for (const { v, name } of movers) { v.at(seconds, m); pieces.move(name, m); }
-        light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++; works(); lamps.look((renderer.lighting as unknown as { getNode(s: THREE.Scene): { getLights(): THREE.Light[] } }).getNode(scene).getLights());
-      },
-      // three.js makes them a slice at a time if it is asked beforehand, and all in one picture if not (Zhen's first in C2: 1.4 s). It works for the
-      // target that is set when it is called, and between two slices it sets that one again: the page's pictures would then go into the pass and not on
-      // to the screen, and all is black. So after every slice the page's own target is put back
-      makes(o) { return (screen.making = screen.making.then(async () => {
-        const r = screen.renderer as unknown as THREE.WebGPURenderer & { _finishPreCompile?(): void }, slice = r._finishPreCompile, pass = light.dark.scenePass as unknown as { renderTarget: THREE.RenderTarget; getMRT(): unknown }; /* (what it needs is that this place has been drawn once: then the pass has its target. Not that the light is `ready`: its grids are written again and again, and for the first seconds of every place nothing was made beforehand at all) */ if (!slice || !drawn) return;
+    // three.js makes them a slice at a time if it is asked beforehand, and all in one picture if not (Zhen's first in C2: 1.4 s). It works for the
+    // target that is set when it is called, and between two slices it sets that one again: the page's pictures would then go into the pass and not on
+    // to the screen, and all is black. So after every slice the page's own target is put back
+    const made = (o: THREE.Object3D, whole: boolean): Promise<void> => (screen.making = screen.making.then(async () => {
+        const r = screen.renderer as unknown as THREE.WebGPURenderer & { _finishPreCompile?(): void }, slice = r._finishPreCompile, pass = light.dark.scenePass as unknown as { renderTarget: THREE.RenderTarget; options: { samples?: number }; setSize(w: number, h: number): void; getMRT(): unknown }; /* (what it needs is that this place has been drawn once: then the pass has its target. Not that the light is `ready`: its grids are written again and again, and for the first seconds of every place nothing was made beforehand at all) */ if (!slice || (!drawn && !whole)) return;
+        /* (never drawn: the pass gets the target its first drawing would give it, as three's own PassNode.setup and updateBefore do) */ if (!drawn) { const rt = pass.renderTarget, size = r.getDrawingBufferSize(new THREE.Vector2()); rt.samples = pass.options.samples ?? r.samples; rt.texture.type = r.getOutputBufferType(); pass.setSize(size.x, size.y); }
         const target = r.getRenderTarget(), mrt = r.getMRT(), was = new Map<THREE.Object3D, [boolean, boolean]>(), back = (): void => { r.setRenderTarget(target); r.setMRT(mrt as never); };
-        o.traverse((x) => { was.set(x, [x.visible, x.frustumCulled]); x.visible = true; x.frustumCulled = false; const g = (x as THREE.Mesh).geometry; if (g && !g.boundingSphere) g.computeBoundingSphere(); });
+        o.traverse((x) => { was.set(x, [x.visible, x.frustumCulled]); if (!whole) x.visible = true; x.frustumCulled = false; const g = (x as THREE.Mesh).geometry; if (g && !g.boundingSphere) g.computeBoundingSphere(); });
         r._finishPreCompile = function () { slice.call(this); back(); };
         try {
-          let made: Promise<unknown>; try { r.setRenderTarget(pass.renderTarget); r.setMRT(pass.getMRT() as never); made = r.compileAsync(o, camera, scene); } finally { back(); for (const [x, [seen, culled]] of was) { x.visible = seen; x.frustumCulled = culled; } }
-          await made;
+          let done: Promise<unknown>; try { r.setRenderTarget(pass.renderTarget); r.setMRT(pass.getMRT() as never); done = r.compileAsync(o, camera, scene); } finally { back(); for (const [x, [seen, culled]] of was) { x.visible = seen; x.frustumCulled = culled; } }
+          await done;
         } finally { r._finishPreCompile = slice; back(); }
-      }).catch((e: unknown) => { console.warn('not made beforehand:', e); })); },
+    }).catch((e: unknown) => { console.warn('not made beforehand:', e); }));
+    const view: Scenery & { bodies: unknown[] } = {
+      bodies: [], flash, scene, light, get ready() { return light.ready; },
+      draw(dt) {
+        seconds += dt; for (const b of blown) b.wind(light.air.storm); for (const { v, name } of movers) { v.at(seconds, m); pieces.move(name, m); }
+        light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++; lamps.look((renderer.lighting as unknown as { getNode(s: THREE.Scene): { getLights(): THREE.Light[] } }).getNode(scene).getLights());
+      },
+      makes: (o) => made(o, false), prepares: () => made(scene, true),
       /** drawn whole again: what is only drawn when it is asked for was drawn while shaders were still missing */ anew() { light.air.hours.sun.shadow.needsUpdate = true; light.dark.anew(); },
       // (what is shared between places stays: the scans, the dirt, the rooms and the painted sheets, look/sheet.ts)
-      stop() { light.dispose(); for (const x of [scene, ...[...stood].map((r) => r.deref())]) x?.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); stood.clear(); for (const x of own) x.dispose(); scene.clear(); },
+      settles(but = []) { base = new Set(scene.children.filter((x) => !but.includes(x))); stands.clear(); for (const x of base) x.traverse((o) => { if (!(o as THREE.Bone).isBone) stands.set(o, { seen: o.visible, at: o.position.clone(), turn: o.quaternion.clone(), size: o.scale.clone() }); }); },
+      rests() {
+        const stay = new Set((view.bodies as { body: { group: THREE.Object3D } }[]).map((b) => b.body.group)), out = scene.children.filter((x) => !base.has(x)); for (const x of out) scene.remove(x); for (const x of base) if (x.parent !== scene) scene.add(x);
+        shed(last); last = [...stood].map((r) => r.deref()).filter((x): x is THREE.Object3D => !!x && !base.has(x) && !stay.has(x)); stood.clear(); for (const x of stay) stood.add(new WeakRef(x));
+        for (const [o, s] of stands) { o.visible = s.seen; o.position.copy(s.at); o.quaternion.copy(s.turn); o.scale.copy(s.size); } flash.intensity = 0; light.film = false; light.indoors = 0; /* (not light.reset(): that paints the hour again, by the weather of that moment) */ light.air.power.turn('all', true, 0); light.dark.rests();
+      },
+      stop() { shed(last); last = []; letsGo(renderer, scene); light.dispose(); for (const x of [scene, ...[...stood].map((r) => r.deref())]) x?.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); stood.clear(); for (const x of own) x.dispose(); scene.clear(); },
     };
+    return view;
   }
 }

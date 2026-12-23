@@ -5,7 +5,7 @@ import { Menu } from '../../src/menu/menu';
 import { credits } from '../../src/menu/pages/credits';
 import { settingsPage } from '../../src/menu/pages/settings';
 import type { Shelf } from '../../src/zone/saves';
-import { HOME, outOf, placeName, PLACES, SEEN, TITLES } from './missions';
+import { ARRIVES, HOME, outOf, placeName, PLACES, SEEN, TITLES } from './missions';
 
 /** The page opens itself again on the way from one place to the next. Read by index.html before any script is there: no title then, and the last
  *  picture of the place he leaves stands there, going dark, until the next one is drawn */
@@ -22,9 +22,9 @@ export function stands(to: { place?: string; mission?: string }, amid: boolean):
 }
 /** Where he was last, by his save: what the title says first, and what loads behind it */
 export interface Was { /** he has a save */ been: boolean; /** he stood in the city, or his mission is done: then in this place of it, and else he would go to this one */ inCity: boolean; place: string; /** what it is called where he stood: in the big city that is the district */ called: string; /** the mission he has begun and not finished */ midway: boolean; /** that one, or the first he has not done. None: he has done them all */ mission: string | null }
-export function wasAt(o: { /** the shelf's: his last mission, the place he is in, the place he stood in last */ mission: string | null; stay: string | null; stood: string | null; /** and what that was called */ called?: string; /** begun: it has a beat to go on from */ begun: (id: string) => boolean; done: (id: string) => boolean }): Was {
+export function wasAt(o: { /** the shelf's: his last mission, the place he is in, the place he stood in last */ mission: string | null; stay: string | null; stood: string | null; /** and what that was called */ called?: string; /** begun: it has a beat to go on from */ begun: (id: string) => boolean; done: (id: string) => boolean }, /** where a new player begins */ arrives = ARRIVES): Was {
   const { mission } = o, midway = !!mission && !o.done(mission) && o.begun(mission), over = !!mission && o.done(mission), open = (x: string | null): string | null => (x !== null && x in PLACES ? x : null);
-  const place = open(o.stay) ?? (over ? outOf(mission) : open(o.stood)) ?? HOME;
+  const place = open(o.stay) ?? (over ? outOf(mission) : open(o.stood)) ?? (mission ? HOME : arrives);
   return { been: !!mission || o.stay !== null, inCity: o.stay !== null || !midway, place, called: (place === o.stood && o.called) || placeName(place), midway, mission: midway ? mission : SEEN.find((id) => !o.done(id)) ?? null };
 }
 /** index.html has decided it: the address asks for nothing, and he does not come from another place */

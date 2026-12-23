@@ -122,6 +122,8 @@ export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>;
   /** Seconds of the game since the last picture, for the eye. Never told, it goes by the clock on the wall, and a still is brighter or darker by how busy the machine was */
   tick(dt: number): void;
   /** The place is closed: every picture made for it goes from the card. three frees none of them by itself */
+  /** nobody looks at it for a while: its pictures leave the graphics card (120 MB at 1440 x 900), and are made again with the next one drawn */
+  rests(): void;
   dispose(): void }
 
 export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.Camera, o: DarkOpts = {}): Dark {
@@ -175,7 +177,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     if (!steady) { const last: N = rtt(vec4(seen, 1), null as never, null as never, { depthBuffer: false } as never); made.push(last); seen = grained((fxaa(last) as N).rgb); }
   }
   pipeline.outputNode = vec4(seen, 1);
-  return { pipeline, tone, scenePass, reads: eye && still, hold(much) { if (eye) eye.held = much; }, anew() { eye?.anew(); }, tick(dt) { if (eye) eye.past = (eye.past ?? 0) + dt; }, dispose() { for (const n of made) n.dispose(); pipeline.dispose(); }, clear(m) { if (!nothing) return;
+  return { pipeline, tone, scenePass, reads: eye && still, hold(much) { if (eye) eye.held = much; }, anew() { eye?.anew(); }, tick(dt) { if (eye) eye.past = (eye.past ?? 0) + dt; }, rests() { for (const n of made) if (n !== eye) for (const v of Object.values(n).flat()) if ((v as THREE.RenderTarget | null)?.isRenderTarget) (v as THREE.RenderTarget).dispose(); }, dispose() { for (const n of made) n.dispose(); pipeline.dispose(); }, clear(m) { if (!nothing) return;
       // only while the picture is drawn: a mirror or a sky box has no slopes and speeds to leave alone
       Object.defineProperty(m, 'mrtNode', { configurable: true, get: () => (renderer.getMRT() ? nothing : null) }); }, render() { tone.time.value = (tone.time.value + .37) % 97; pipeline.render(); } };
 }

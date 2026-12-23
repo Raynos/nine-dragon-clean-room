@@ -23,7 +23,7 @@ it('opens it anew when nothing has moved for 40 s, and only once', async () => {
   const again = page(p.kept); await s(38); expect(again.wait.textContent).toBe(''); await s(60); expect(again.log.reloads).toBe(0); expect(again.wait.textContent).toContain('longer than usual'); expect(again.wait.kids).toBe(1);
 });
 it('counts a clock that comes late as work, and waits for whoever has to answer', async () => {
-  const p = page(), now = vi.spyOn(performance, 'now'); let t = 0; now.mockImplementation(() => (t += 6000)); await s(120); expect(p.log.reloads).toBe(0); now.mockRestore();
+  const p = page(), now = vi.spyOn(performance, 'now'); let t = 0; now.mockImplementation(() => (t += 6000)); await s(90); expect(p.log.reloads).toBe(0); /* (but not for ever: slow pictures come late too, while a shader hangs) */ await s(60); expect(p.log.reloads).toBe(1); now.mockRestore();
   const q = page(); q.root.dataset.step = 'waits'; await s(300); expect(q.log.reloads).toBe(0);
 });
 it('forgets it a minute after he has seen the game', async () => {

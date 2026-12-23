@@ -63,3 +63,8 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
     },
   };
 }
+/** What three keeps of every thing it has ever drawn in that scene: its shaders' values, and with them the thing and the whole scene. It lets that go only with the
+ *  material, and clothes, props and painted sheets are worn for as long as the page is open: so every place he had left stayed in memory, 340 MB a change (22 December 2026) */
+export function letsGo(renderer: THREE.WebGPURenderer, scene: THREE.Scene): void {
+  const all = (renderer as unknown as { _objects?: { _renderObjects?: Set<{ scene: unknown; dispose(): void }> } })._objects?._renderObjects; if (all) for (const o of [...all]) if (o.scene === scene) o.dispose();
+}

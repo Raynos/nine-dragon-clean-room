@@ -16,6 +16,9 @@ const places = import.meta.glob<{ free: Free }>('../../src/zone/places/*.ts');
 export const HOME = 'stair-street', PLACES: Readonly<Record<string, { mission: string; get?: () => Promise<{ free: Free }> }>> = { [HOME]: { mission: 'm3' }, ...Object.fromEntries(Object.entries(places).map(([path, get]) => [/([^/]+)\.ts$/.exec(path)![1], { mission: 'm3', get }])) };
 /** the missions that begin and end in the city, by the small files they bring */
 export const ZONES: Readonly<Record<string, ZoneOf>> = Object.fromEntries(Object.entries(import.meta.glob<{ zone: ZoneOf }>(['../../src/one/m*/zone.ts', '../../src/one/m*-zone.ts'], { eager: true })).map(([path, { zone }]) => [/\/(m\d+)(?:\/|-)zone\.ts$/.exec(path)![1], zone]));
+/** THE SWITCH: where a new player stands after "Enter the city". 'city' sets him down on Dragon Gate Square, in the one city and with no door before it. To be turned on the day Red Door's
+ *  terrace and West Market are open; and the first picture in index.html (`HOME` there) with it */
+export const ARRIVES: string = HOME;
 /** what a place is called before it is open: by its id, `night-market` is Night Market */
 const CALLED: Readonly<Record<string, string>> = { [HOME]: 'Stair street', city: 'Nine Dragon' };
 export const placeName = (id: string): string => CALLED[id] ?? id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
