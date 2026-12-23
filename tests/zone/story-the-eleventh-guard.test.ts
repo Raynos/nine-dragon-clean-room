@@ -47,7 +47,7 @@ describe('The Eleventh Guard', () => {
   }, 90_000);
   it('has his jacket on him at "They came.", and is one man there and at the gate', async () => {
     const s = shelf(), p = await open(s, 'back'); for (let n = 0; n < 8 && p.step() !== 'they-came'; n++) plays(p); p.go(60); expect(p.run.cast.has('cheuk-on-duty')).toBe(false); const was = { ...p.run.cast.get('cheuk').pos };
-    p.game.line = 'came'; p.go(2); expect(p.run.cast.has('cheuk-on-duty')).toBe(true); const is = p.run.cast.get('cheuk'); expect(is).toBe(p.run.cast.get('cheuk-on-duty')); expect(Math.hypot(is.pos.x - was.x, is.pos.z - was.z)).toBeLessThan(.05); p.game.line = null;
+    expect(p.run.log!.lines[0]!.text).toContain('Walk the yard'); p.game.line = 'came'; p.go(2); expect(p.run.cast.has('cheuk-on-duty')).toBe(true); const is = p.run.cast.get('cheuk'); expect(is).toBe(p.run.cast.get('cheuk-on-duty')); expect(Math.hypot(is.pos.x - was.x, is.pos.z - was.z)).toBeLessThan(.05); p.game.line = null;
     plays(p); expect(p.quests.done(ID)).toBe(true); p.visit.keep(); const q = await open(s, 'back'); q.go(3); expect(q.run.cast.get('cheuk').pos.y).toBeLessThan(YARD + .5);
   }, 90_000);
   it('ends the bootlace by itself when he waits long before he kneels, and the full pram goes up on its rope', async () => {
