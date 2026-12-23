@@ -11,9 +11,14 @@ const path = (w, to) => w.p.evaluate((b) => { const g = window.one.game, h = g.h
 /** The stairwell's corners from the first street down to the stair, as the way-finder gives them once all floors are in (the page holds only those of the cells round him) */
 const WELL = [[189, 103.12, 187.5], [189.5, 104, 183], [195.5, 103.47, 178.5], [196.5, 102.6, 178], [200, 100.67, 179.5], [198.5, 99.96, 181.5], [195.5, 97.86, 180.5], [194.5, 97.33, 178.5], [197, 95.75, 179], [200, 94, 179], [199, 93.65, 181], [194, 90.67, 181], [195, 90.5, 178.5], [200, 87.33, 179], [198.5, 86.64, 181.5], [196, 84.71, 182], [192.5, 84, 182], [189, 84.12, 184], [189.5, 87.12, 189.5]];
 const cells = (w) => w.p.evaluate(() => { const n = window.one.game.fight.nav; return ['6,1,6', '6,1,7', '7,1,6', '7,1,7'].filter((id) => n.tile?.(id)).join(' '); });
+/** what is shut for the way-finder round the stairwell, and whose it is; and by whose leave there would be a way */
+const shutBy = (w, to) => w.p.evaluate((b) => {
+  const g = window.one.game, n = g.fight.nav, all = n.closed ?? [], near = all.filter(({ min, max }) => max.x > 186 && min.x < 204 && max.z > 174 && min.z < 192 && max.y > 82 && min.y < 106), h = { ...g.hero.pos }, goes = () => n.path(h, { x: b[0], y: b[1], z: b[2] }, 400_000)?.length ?? 0; let out = `${all.length} shut, ${near.length} here`;
+  n.closed = all.filter((c) => !near.includes(c)); n.open('nobody'); out += `; without them ${goes()} corners`; for (const c of near) { n.closed = all.filter((d) => d !== c); n.open('nobody'); const k = goes(); if (k) out += `; without ${c.by} ${['x', 'y', 'z'].map((a) => `${c.min[a].toFixed(1)}..${c.max[a].toFixed(1)}`).join(' ')}: ${k}`; } n.closed = all; n.open('nobody'); return out;
+}, to);
 /** he goes along these corners; says where he sticks, and whether the way-finder knew a way as well */
 const follows = async (w, what, to, corners) => {
-  const knew = await path(w, to), way = [...corners, to]; w.say(`   ${what}: the way-finder`, knew ? `knows ${knew.length} corners` : 'knows none', '; floors here:', await cells(w)); const from = await w.is();
+  const knew = await path(w, to), way = [...corners, to]; w.say(`   ${what}: the way-finder`, knew ? `knows ${knew.length} corners` : 'knows none', '; floors here:', await cells(w)); if (!knew) w.say('   ', await shutBy(w, to)); const from = await w.is();
   for (const [i, [x, y, z]] of way.entries()) { await w.e.walk(x, z, 0.6, 9, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.3 || Math.abs(v.y - y) > 1.6 || v.hp <= 0) return w.check(`${what}: corner ${i} of ${way.length}`, false, `meant ${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}; is ${w.text(v)}`); }
   const v = await w.is(); return w.check(`${what}: he is there`, Math.abs(v.y - to[1]) < 1 && Math.hypot(v.x - to[0], v.z - to[2]) < 1.6, `${w.text(from)} to ${w.text(v)}`);
 };
