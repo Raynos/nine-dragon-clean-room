@@ -18,11 +18,11 @@ export function to(g: Seen, at: { x: number; z: number }, near = 0.5): boolean {
 export interface Plays { [k: string]: unknown; use?(): { word: string; press(): void } | null; rain?(): Rain | null }
 
 /** Goes, presses and fights; where he goes is what a player sees: the goal of each beat */
-export function player(o: { stair?: 'kept' | 'lost' } = {}): (beat: M4Beat, g: Seen, p: Plays, t: number) => void {
+export function player(o: { stair?: 'kept' | 'lost'; /** how he presses the one button there is: by the key, or straight away as in the test */ press?(): void } = {}): (beat: M4Beat, g: Seen, p: Plays, t: number) => void {
   let bot: Bot | null = null, of: Seen | null = null, way: Vec[] = [], was = '', wait = 0, listens: Hands | null = null; const rng = new Rng(44);
   return (beat, g, p) => {
     const { hand, hero } = g; if (beat !== was) { was = beat; way = []; hand.move.x = hand.move.y = 0; for (const a of ['jump', 'parry', 'attack'] as const) hand.release(a); if (beat === 'seat') way = [{ x: 0.2, y: 0, z: 0.6 }, { ...g.marks.aisle.at }, { ...g.marks.seat.at }]; if (beat === 'passage') way = [{ x: 9.6, y: 0, z: 1 }, { ...g.marks.grille.at }]; if (beat === 'home') way = [{ x: 0, y: 0, z: 5 }, { ...g.marks.steps.at }]; }
-    if ((p as { hands?: string }).hands === 'none') return; const u = p.use?.(); if (u && (wait += DT) > 0.35) { wait = 0; u.press(); if (beat === 'seat') way = [{ ...g.marks.aisle.at }, { x: 0, y: 0, z: 0.8 }]; return; }
+    if ((p as { hands?: string }).hands === 'none') return; const u = p.use?.(); if (u && (wait += DT) > 0.35) { wait = 0; if (o.press) o.press(); else u.press(); if (beat === 'seat') way = [{ ...g.marks.aisle.at }, { x: 0, y: 0, z: 0.8 }]; return; }
     if (beat === 'glide') { to(g, hero.pos.z < -11.8 ? { x: hero.pos.x > 1.6 ? 2 : 2.4, z: hero.pos.x > 1.6 ? 0 : -14.4 } : { x: 0, z: 140 }, 0.3); if (hero.grounded) hand.release('jump'); if (hero.grounded && (hero.pos.z > -1.2 && hero.pos.z < 0 || [37, 71, 105].some((z) => hero.pos.y > 2 && hero.pos.z > z - 0.6 && hero.pos.z < z + 1))) hand.press('jump'); if (!hero.grounded && !hand.isHeld('jump')) hand.press('jump'); return; }
     if (beat === 'rain') { const r = p.rain?.() ?? null; if (r && !r.beaten) (listens ??= ordinary())(g, r, p, rng); else { hand.move.y = 0; hand.release('parry'); } return; }
     if (g.fight.foes.some((f) => f.alive && f.awake && !f.yielded)) {
