@@ -44,6 +44,7 @@ import { settle } from '../../src/zone/city/district';
 import { after, FINISHED, HOME, inCity, missionOf, outOf, partOf, PLACES, placeName, SEEN, ZONES, zonesNow } from './missions';
 import beatPart from '../../src/zone/parts/beat';
 import { OneGame } from './game';
+import { byFinger } from './finger';
 import { KeptPlaces, single, standIn, watches, type StandIn } from './kept';
 import { More } from './more';
 import { AMID, ANEW, arrived, FROM, Pause, paused, wipe, STAY, STOOD } from './pause';
@@ -210,8 +211,7 @@ async function boot(): Promise<void> {
 
   const hints = new WeakMap<PlayedGame, Hints>(), box = new HintBox(), more = new More(), shown = toldOn(shelf), use = Object.assign(document.createElement('div'), { className: 'hint-box' }); use.setAttribute('role', 'status'); use.hidden = true; document.body.append(use);
   // (on glass the box is the button itself: there is no other for what one takes hold of)
-  const hold = (on: boolean) => (e: Event): void => { if (input.device !== 'touch') return; e.preventDefault(); input.set('interact', on); };
-  use.addEventListener('pointerdown', hold(true)); for (const up of ['pointerup', 'pointercancel', 'lostpointercapture']) use.addEventListener(up, hold(false));
+  byFinger(use, window, () => input.device === 'touch', (on) => input.set('interact', on));
   const hintsOf = (g: PlayedGame): Hints => { let h = hints.get(g); if (!h) hints.set(g, (h = new Hints(firstHints(g.fight, { part: () => mission.parts?.[run.beat.id] ?? null, handle: () => !!playing?.use?.(), /* (only when Q would catch) */ hooks: () => g.hero.hook !== null }), shown))); return h; };
   /** he hangs from the car's edge, or stands on the platform behind it: after two seconds the page says how he gets up */
   const belows = new WeakMap<PlayedGame, Below>(), belowOf = (g: PlayedGame): Below | null => { const own = g.deck && g.rides.get('roof'); if (!own) return null; let b = belows.get(g); if (!b) belows.set(g, (b = new Below(g.hero, own))); return b; };
