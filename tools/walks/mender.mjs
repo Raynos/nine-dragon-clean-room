@@ -1,5 +1,5 @@
 // The radio mender's room on the tea lodging in West Market (src/districts/west-market/room.ts), as long as it is boarded up: from the road up by the iron, in by the
-// door, the box in the corner, the set on the desk, and out by the window. All by keys.
+// door, the box in the corner, the set on the desk, out by the window, in by the hatch and out by the door. All by keys.
 export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market'], reads = [['src/districts/west-market/where.ts', 'SHUT: boolean = true', 'SHUT: boolean = false']];
 const KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** by keys to that place, as the lens stands; `jump`: he leaps so many m on */
@@ -31,5 +31,10 @@ export default [
     await w.p.keyboard.down('KeyD'); await w.wait(1500); await w.p.keyboard.up('KeyD'); await w.wait(700); const b = await w.words(600); w.say('   tuned:', b); w.check('tuning does something', a !== b); await w.key('KeyE'); await w.wait(900); const e = await w.is(); w.check('he gets up from it', e.st === 'move', w.text(e));
   }],
   ['window', 40, async (w) => { await goes(w, -211.96, 62.3); const v = await goes(w, -212.6, 65, { jump: 0.5, secs: 5, near: 0.6 }); w.check('he is out by the window', v.z > 64.2 && v.hp > 0, w.text(v)); }],
-  ['again', 100, (w) => w.again('beside the room')],
+  ['hatch', 40, async (w) => {
+    await w.put([-212.1, 262.9, 61.52], w.NORTH, 900); const up = await w.is(); if (!w.check('he stands on its roof', up.y > 262, w.text(up))) return;
+    const v = await goes(w, -211.58, 59.48, { near: 0.3 }); await w.wait(900); const e = await w.is(); w.check('he drops in by the hatch, unhurt', Math.abs(e.y - 259.63) < 0.4 && e.hp === up.hp, `${w.text(v)}; then ${w.text(e)}`);
+  }],
+  // (the game notes once a second where he stands: he has to stand there for longer before the page closes)
+  ['again', 100, async (w) => { await goes(w, -211.11, 61.77); const v = await goes(w, -208.4, 62.4); w.check('he goes out by the door', v.x > -209.2, w.text(v)); await w.wait(2500); await w.again('before the room'); }],
 ];
