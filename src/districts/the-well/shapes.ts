@@ -6,6 +6,7 @@ import type { V3 } from '../../look/parts/shape';
 import type { Drawn, Shapes } from '../../zone/city/shapes';
 import { deck } from './deck';
 import { hall, stairwell } from './hall';
+import { lift } from './lift';
 import { middle } from './middle';
 import { Set4 } from './own';
 import { booms } from './ropes';
@@ -36,6 +37,6 @@ function overhead(): Veil[] {
   return [...lane, ...awnings, slab(-71.3, 36.9, 6, 2.6, 2.7, 3.4), { x: 4.9, y: 3.6, z: 64.4, hx: 4.4, hy: 0.3, hz: 14.5 }];
 }
 export const shapes: Shapes = () => {
-  const s = new Set4(); s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); hall(s); stairwell(s); booms(s.shape); }); const lens = [...POCKETS, ...hard(s), ...overhead()];
+  const s = new Set4(); s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); lift(s); hall(s); stairwell(s); booms(s.shape); }); const lens = [...POCKETS, ...hard(s), ...overhead()];
   return { look: { shapes: { 'the-well': s.shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens }, lamps: s.shape.lamps, prints: [], solids: s.light as Drawn['solids'], ground: { solids: s.solids } };
 };

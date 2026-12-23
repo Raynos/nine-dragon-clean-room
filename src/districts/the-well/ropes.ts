@@ -42,8 +42,8 @@ export function heightOf(r: Rope, t: number): number {
   const way = (r.high - r.low) / r.pace, all = 2 * (way + r.waits), q = (t + r.from) % all, ease = (k: number): number => { const e = Math.min(0.5, 0.6 / way); return k < e ? (k * k) / (2 * e * (1 - e)) : k > 1 - e ? 1 - ((1 - k) * (1 - k)) / (2 * e * (1 - e)) : (k - e / 2) / (1 - e); };
   return q < way ? r.low + (r.high - r.low) * ease(q / way) : q < way + r.waits ? r.high : q < 2 * way + r.waits ? r.high - (r.high - r.low) * ease((q - way - r.waits) / way) : r.low;
 }
-/** The eight landings by the lift's own clock: 0 the lowest, 7 this street. It waits at some, and passes others */
-export function landingAt(t: number): number { const n = Math.floor(t / 14), part = Math.min(1, (t / 14 - n) * 1.6), at = (k: number): number => Math.round(hash2(k, 77) * 7), a = at(n), b = at(n + 1); return a + (b - a) * part * part * (3 - 2 * part); }
+/** Where the dial in the winch house says her lift is, of the eight landings: at 7, this street, for there it stands (lift.ts). The hand never lies quite still */
+export function landingAt(t: number): number { return 7 - 0.05 * (1 + Math.sin(t * 1.7) * Math.sin(t * 0.43)); }
 
 /** `loads`: each of them made once about its hook (art out of the catalogues, look.ts); `wheel` in the winch house's own paint */
 export function moving(loads: Readonly<Record<Load, THREE.Object3D>>): { group: THREE.Group; draw(dt: number): void; end(): void; at(id: string): number } {
