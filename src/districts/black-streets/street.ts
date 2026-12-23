@@ -48,6 +48,13 @@ export function crate(s: Shape): void {
   const [n, x, z] = CRATE, wood = (k: number): Paint => ({ ...WOOD, tint: [0.95 - k * 0.12, 0.7 - k * 0.1, 0.48 - k * 0.08] });
   s.at(city(n, x, z, 0.012), turnOf(n) + 8, () => { for (let i = 0; i < 3; i++) for (const q of [-1, 1]) { s.box([-0.24, 0.02 + i * 0.13, q * 0.17 - 0.01], [0.24, 0.135 + i * 0.13, q * 0.17 + 0.01], wood(i), { bevel: 0.004 }); s.box([q * 0.23 - 0.01, 0.02 + i * 0.13, -0.16], [q * 0.23 + 0.01, 0.135 + i * 0.13, 0.16], wood(i), { bevel: 0.004 }); } for (let i = 0; i < 3; i++) s.box([-0.25, 0.385, -0.18 + i * 0.125], [0.25, 0.4, -0.065 + i * 0.125], wood(i % 2), { bevel: 0.004 }); });
 }
+/** where work hangs: a board on two legs at the end of the second deck, with papers on it. (What is asked for stands on the screen: nothing can be read here) */
+export function notices(s: Shape): void {
+  s.at(city(11, 0.9, 3.05, 0), turnOf(11) + 180, () => {
+    for (const x of [-0.62, 0.62]) s.box([x - 0.035, 0, -0.035], [x + 0.035, 1.95, 0.035], BEAM, { bevel: 0.006 }); for (let i = 0; i < 4; i++) s.box([-0.72, 0.98 + i * 0.22, 0.03], [0.72, 1.19 + i * 0.22, 0.055], { ...WOOD, tint: [0.8 - (i % 2) * 0.14, 0.62 - (i % 2) * 0.1, 0.45 - (i % 2) * 0.08] }, { bevel: 0.004 });
+    ([[-0.46, 1.42, 0.26, 0.36, 4], [-0.12, 1.36, 0.3, 0.42, -3], [0.24, 1.5, 0.22, 0.3, 6], [0.5, 1.34, 0.24, 0.34, -5], [0.2, 1.14, 0.26, 0.2, 2]] as const).forEach(([x, y, w, h, lean], i) => { const a = lean * Math.PI / 180, q = (u: number, v: number, out: number): V3 => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a), 0.06 + i * 0.001 + out]; s.quad(q(-w / 2, -h / 2, 0.02), q(w / 2, -h / 2, 0.008), q(w / 2, h / 2, 0), q(-w / 2, h / 2, 0), { scan: 'concrete-plain', tint: [1.5 - i * 0.1, 1.32 - i * 0.1, 1 - i * 0.1], grime: 0.3 }, { normal: [0, 0, 1] }); });
+  });
+}
 /** the locked gates: bars in a frame, a rail across, a chain with its lock */
 export function gates(s: Shape): void {
   const bar: Paint = { scan: 'metal-flaking', tint: [1.1, 0.6, 0.5], wet: 0.8, grime: 0.4 }, high = 2.9;
@@ -66,8 +73,9 @@ export function washing(c: Green, s: Shape): void {
   // (over the trader's yard one line farther in and higher, over his head and his sign)
   line(c, s, city(10, PIER, -2.3, 3.8), city(11, -PIER, -2.1, 3.7), { seed: 41, near: 1, smooth: 0.7 });
   const pole = (n: number, x: number, z: number): V3 => { const foot = city(n, x, z), top = up(foot, 3.7); s.tube([foot, top], 0.045, BEAM, 7); s.tube([up(foot, 3.45), up(city(n, x, z - 0.4), 3.45)], 0.02, BEAM, 5); return up(foot, 3.6); };
-  const a = pole(9, 1.2, 4.2), b = pole(9, 5.8, 4.2), d = pole(10, 1, 4.2), e = pole(10, 5.8, 4.2), f = pole(11, 1.5, 4.2);
-  line(c, s, a, b, { seed: 3, near: 1, only: 'whites', smooth: 0.9 }); line(c, s, b, d, { seed: 4, near: 1, smooth: 0.8 }); line(c, s, d, e, { seed: 5, near: 1, smooth: 0.8 }); line(c, s, e, f, { seed: 6, near: 1, only: 'whites', smooth: 0.9 });
+  // (none hangs on the first of these: a sheet there stood before the lens like a wall when he came by the stop, and now somebody cooks there)
+  const d = pole(10, 1, 4.2), e = pole(10, 5.8, 4.2), f = pole(11, 1.5, 4.2);
+  line(c, s, d, e, { seed: 5, near: 1, smooth: 0.8 }); line(c, s, e, f, { seed: 6, near: 1, only: 'whites', smooth: 0.9 });
   const g = pole(5, 4.5, 3), h = pole(6, 1, 3), j = pole(6, 5.6, 3), k = pole(7, 3.4, 3); line(c, s, g, h, { seed: 7, near: 1, smooth: 0.8 }); line(c, s, h, j, { seed: 8, near: 1, only: 'whites', smooth: 0.9 }); line(c, s, j, k, { seed: 9, near: 1, smooth: 0.8 });
 }
 

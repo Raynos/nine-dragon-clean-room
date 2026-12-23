@@ -12,7 +12,7 @@ import { FRONTS, before, windows, type V3 } from './where';
 type N = any;
 export const WARM: V3 = [1, 0.6, 0.31];
 /** how many lamps there can be in hands or on the ground at once, and how many doors */
-export const MOST = 16, DOORS = 40;
+export const MOST = 17, DOORS = 40;
 /** what one throws: enough to read a face at 3 m and the edge of the way at 6. And a window, on the street before it */
 export const POWER = 15, REACH = 11; const ROOM = 7, ROOM_REACH = 7.5;
 /** m from the handle down to the middle of the flame, and to its foot */

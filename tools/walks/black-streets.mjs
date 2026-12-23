@@ -15,7 +15,10 @@ export default [
     if (!await w.arrives(`${D}/stop`)) return; const known = await w.p.evaluate((id) => window.one.mmo.city.stops.find((s) => s.id === id)?.found, `${D}/stop`); w.check('after mission 6 the stop is known', known === true, String(known));
   }],
   ['trader', 25, (w) => w.counter([-51.83, Y, 131.52], w.EAST, 'trader')],
+  ['food', 25, (w) => w.counter([-53.75, Y, 122.66], -1.58, 'counter on the deck')],
   ['gang', 130, (w) => w.gang(`${D}.strippers`, [-53.98, Y, 101.81], w.NORTH, { men: 3 })],
+  // (a dark window beside the board used to take its key)
+  ['board', 25, async (w) => { await w.put([-56.31, Y, 136.13], -1.86, 1500); const v = await w.until((q) => q.use === 'Look for work', 6); return w.check('the board offers its work, not a lamp', v.use === 'Look for work', w.text(v)); }],
   ['windows', 110, async (w) => {
     await lights(w, [-51.95, 117.82], 1); await lights(w, [-49.08, 120.25], 2); await lights(w, [-48.72, 121.34], 3); await w.wait(4000);
     await w.again('among the homes'); await lights(w, [-48.66, 123.6], 4);
