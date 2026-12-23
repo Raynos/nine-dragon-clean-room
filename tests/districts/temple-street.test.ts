@@ -8,6 +8,7 @@ import { Ring } from '../combat/ring';
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/temple-street/card';
 import { people } from '../../src/districts/temple-street/people';
+import { floors } from '../../src/districts/temple-street/floors';
 import { LEANS, held } from '../../src/districts/temple-street/rail';
 import { shapes } from '../../src/districts/temple-street/shapes';
 import { AT, LEDGE, OVER, edge, toCity, toHollow } from '../../src/districts/temple-street/where';
@@ -72,4 +73,11 @@ test('whoever comes down the stair is in Temple Street until he goes over the sl
     const p = { x: a.x + dx * k - (dz / l) * side, y: a.y, z: a.z + dz * k + (dx / l) * side }, is = whose(p, null)?.id; if (is === 'riverside-street' || is === undefined) wrong.push(`${p.x.toFixed(1)}, ${p.z.toFixed(1)}: ${is}`);
   }
   expect(wrong).toEqual([]);
+});
+// (they knew only the city's own floor, with a gap where the slab lies: the quest's arrow went round by the stair, and he ran to and fro before it)
+test('the enemies\' floors know the slab: in the city it lies where the look has it, from the ledge to the terrace', () => {
+  const slab = floors().filter((b) => b.tone === 'floor'), h = 2 * Math.atan2(slab[0]!.rot!.y, slab[0]!.rot!.w); expect(slab.length).toBe(1);
+  const over = (q: number, s: number): boolean => { const p = toCity(q, 0, s), x = p.x - slab[0]!.x, z = p.z - slab[0]!.z; return Math.abs(x * Math.cos(h) - z * Math.sin(h)) <= slab[0]!.hx + 1e-6 && Math.abs(x * Math.sin(h) + z * Math.cos(h)) <= slab[0]!.hz + 1e-6; };
+  for (const s of [OVER.north + 0.1, (OVER.north + OVER.south) / 2, OVER.south - 0.1]) { expect(over(edge(s) + 0.1, s), `at the edge, ${s}`).toBe(true); expect(over(OVER.far[1], s), `at the terrace, ${s}`).toBe(true); } expect(over(5.5, OVER.south + 0.5)).toBe(false);
+  expect(slab[0]!.y + slab[0]!.hy).toBeCloseTo(110, 1);
 });

@@ -36,3 +36,8 @@ it('leads from the square to Red Door, and back', async () => {
   const a = spot('dragon-gate', 'stop'), b = spot('red-door', 'stop'), there = await follows(a, b); expect(there.left, JSON.stringify(there)).toBeLessThan(3.1); expect(there.names).toContain('Station Road'); expect(there.names.at(-1)).toBe('Red Door');
   const back = await follows(b, a); expect(back.left, JSON.stringify(back)).toBeLessThan(3.1);
 }, 60_000);
+// (at the slab between Temple Street and Lady Sung's street he ran to and fro without end, 23 December 2026: the floors didn't know it)
+it('leads from the stair\'s foot over the slab to Lady Sung\'s street and down to the quay, and back', async () => {
+  const a = spot('temple-street', 'north'), b = CARDS.find((c) => c.id === 'riverside-street')!.joins![0]!.at, there = await follows(a, b); expect(there.left, JSON.stringify(there)).toBeLessThan(3.1); expect(there.steps).toBeLessThan(1500);
+  const back = await follows(b, a); expect(back.left, JSON.stringify(back)).toBeLessThan(3.1);
+}, 60_000);
