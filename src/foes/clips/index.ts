@@ -7,6 +7,7 @@ import { strideIn } from '../foe';
 import { BLADES } from './blades';
 import { GUARDS } from './guards';
 import { HOOK } from './hook';
+import { WINCHMAN } from './winchman';
 import { LONG } from './long';
 import { LUK_CLIPS } from './luk';
 import { TSANG_CLIPS } from './tsang';
@@ -14,7 +15,7 @@ import { STREET } from './street';
 import { WAITS } from './waits';
 import { WORKS } from './works';
 
-const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS };
+const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS };
 /** Whoever waits holds his blade with a straight wrist. Guns have an upper side, and what is round or nothing needs no easing */
 const GUNS = /^(toll|rifle|marksman|slinger|torch|grenade)_/;
 export const FOE_BLOWS: Readonly<Record<string, Blow>> = Object.fromEntries(Object.entries(ALL).map(([k, b]) => [k, b.loop && !GUNS.test(k) && !b.round && !b.empty ? { ...b, eases: true } : b]));
@@ -35,6 +36,7 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   shield: { rest: 'shield_poke', calm: ['shield_eases'], blows: { shove: 'shield_shove', poke: 'shield_poke' } },
   grenade: { rest: 'grenade_lob', blows: { lob: 'grenade_lob', feet: 'grenade_feet' } },
   hookman: { rest: 'hook_wrench', calm: ['hook_coil'], blows: { hook: 'hook_throw', wrench: 'hook_wrench' }, stances: { coil: 'hook_coil', rag: 'hook_rag' } },
+  winchman: { rest: 'winch_coil', blows: { left: 'winch_left', right: 'winch_right', haul: 'winch_haul', irons: 'winch_irons' }, stances: { coil: 'winch_coil', rag: 'winch_one', taut: 'winch_taut', brake: 'winch_brake' } },
   torch: { rest: 'torch_flame', blows: { flame: 'torch_flame', shove: 'torch_shove' } },
   dropper: { rest: 'dropper_stab', blows: { stab: 'dropper_stab' } },
   slinger: { rest: 'slinger_bolts', blows: { bolts: 'slinger_bolts' } },

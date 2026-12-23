@@ -2,7 +2,7 @@
 // while he keeps his distance, puts that arm straight up when the red rag runs out on the line, and throws from behind his ear,
 // off the left leg. The right hand only keeps the wrench out of the way.
 import type { Blow, BlowKey } from '../../hero/anim/blows';
-import { key } from './key';
+import { facing, key } from './key';
 
 /** the wrench hangs, or goes out for balance */
 const HANGS = [[-54, -46, 0.5], [-24, -26], 90] as const, OUT = [[-72, -34, 0.5], [-50, -10], 80] as const;
@@ -35,10 +35,10 @@ export const HOOK = {
       key(0.45, ...OUT, [26, 32, -6, -5], [-0.12, 0.06, 0.05], [0.42, 0.36, -0.2]),
       key(0.8, ...OUT, [30, 37, -9, -6], [-0.14, 0.08, 0.055], [0.4, 0.4, -0.22]),
       key(0.91, ...OUT, [4, 8, 8, 0], [0.06, 0.1, 0.02], [0.3, 0.62, 0.16]),
-      key(1, [-84, -30, 0.48], [-70, -20], 80, [-18, -18, 20, 2], [0.2, 0.14, 0], [0.14, 0.42, 0.56]),
-      key(1.4, [-96, -34, 0.46], [-90, -24], 80, [-26, -34, 26, 3], [0.24, 0.18, -0.01], [0.08, 0.3, 0.58]),
+      key(1, [-84, -30, 0.48], [-70, -20], 80, [-18, -18, 20, 2], [0.2, 0.14, 0], facing([0.07, 0.26, 0.7], [-18, -18, 20, 2])),
+      key(1.4, [-96, -34, 0.46], [-90, -24], 80, [-26, -34, 26, 3], [0.24, 0.18, -0.01], facing([0.03, 0.1, 0.72], [-26, -34, 26, 3])),
       // the line runs: he follows it with his hand, then takes it back to his hip
-      key(2, [-90, -36, 0.46], [-80, -24], 80, [-24, -30, 22, 2], [0.22, 0.17, 0], [0.12, 0.26, 0.54]),
+      key(2, [-90, -36, 0.46], [-80, -24], 80, [-24, -30, 22, 2], [0.22, 0.17, 0], facing([0.07, 0.06, 0.7], [-24, -30, 22, 2])),
       key(2.5, ...HANGS, [4, 10, 2, -2], [0, 0.12, 0.02], [0.34, -0.12, 0.2]),
       key(3, ...HANGS, [-6, -4, 9, 0], [0, 0.07, 0], [0.4, -0.29, 0.13]),
     ],
