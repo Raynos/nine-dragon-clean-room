@@ -50,7 +50,7 @@ export interface Zone extends Base {
   near(at: Vec, r: number): boolean;
   /** places by the names the quests' goals use ({ do: 'go', at: 'red-door-steps' }): he is there when he is near */ knows(places: Readonly<Record<string, Vec>>): void;
 }
-export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture */ draw?(dt: number): void; /** he leaves the place: what it put into the scene goes */ end?(): void }
+export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture */ draw?(dt: number): void; /** his own lens a little otherwise, while nothing is played (Playing.shot) */ readonly shot?: Playing['shot']; /** he leaves the place: what it put into the scene goes */ end?(): void }
 export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; begin(o: Zone): Running | void | Promise<Running | void> }
 
 const files = import.meta.glob<{ default: Part | undefined }>('./open/*.ts');
@@ -109,7 +109,7 @@ export class Open {
   }
   private press(o: Offer): void { try { o.press(); } catch (e) { const one = this.all.find((x) => x.offers.includes(o)); if (one) this.puts(one, e); } }
   private readonly walk: Playing = ((open: Open): Playing => ({
-    hands: 'all', tick: () => 'on', stop() {}, use: () => { const o = open.offer(); return o ? (o.hold || o.by ? null : { at: o.at, word: o.word, press: () => open.press(o) }) : open.shut(); },
+    hands: 'all', tick: () => 'on', stop() {}, get shot() { for (const { run } of open.all) if (run.shot) return run.shot; return undefined; }, use: () => { const o = open.offer(); return o ? (o.hold || o.by ? null : { at: o.at, word: o.word, press: () => open.press(o) }) : open.shut(); },
     get prompt() { const o = open.offer(); return o?.by ? { press: o.by, text: o.word } : o?.hold ? { press: 'interact' as const, text: o.word, hold: o.hold, far: Math.min(1, open.held / o.hold) } : null; },
   }))(this);
   /** what is to be held, and is */

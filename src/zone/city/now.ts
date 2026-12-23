@@ -1,13 +1,14 @@
 // The city he is in, for the parts of the open zone that need its ground (src/zone/open/whereabouts.ts). Types only: nothing is loaded by it.
 import type { Vec } from '../../core/hook';
 import type { Ground } from '../grounds';
+import type { Burns } from './indoors';
 import type { CityGround } from './stream';
 
 type Where = (at: Vec) => Ground | null;
 type Comes = (at: Vec) => Promise<void>;
 type Stands = (id: string) => boolean;
 /** all of it has to be said: what was left out here once made people sit in the air again, and nothing showed it */
-interface Dressed { /** the ground of the district at a place */ where: Where; /** the districts by a place are in, look and all */ round: Comes; /** does all of that district's look stand there, drawn and solid? */ stands: Stands; phone: boolean; weather: Weather; /** a district's power, off or on again; false: it has none here, or it is day and nothing would show it */ power(id: string, on: boolean): boolean }
+interface Dressed { /** the ground of the district at a place */ where: Where; /** the districts by a place are in, look and all */ round: Comes; /** does all of that district's look stand there, drawn and solid? */ stands: Stands; phone: boolean; weather: Weather; /** a district's power, off or on again; false: it has none here, or it is day and nothing would show it */ power(id: string, on: boolean): boolean; /** he is in a room with these lamps, and the city round it isn't drawn; null: he is out again */ indoors(lamps: readonly Burns[] | null): void }
 /** the rain over the city (shower.ts): how hard it falls, 0 for none; where it is dry; and a shower of so many seconds */
 export interface Weather { readonly now: number; dry(p: Vec): boolean; begins(secs: number): void }
 let city: CityGround | null = null, by: Dressed | null = null;
@@ -16,6 +17,7 @@ export const cityIs = (...[c, dressed]: [c: CityGround, dressed: Dressed] | [c: 
 /** he plays on a phone: fewer of whatever there are many of */
 export const onPhone = (): boolean => by?.phone ?? false;
 export const power = (id: string, on: boolean): boolean => by?.power(id, on) ?? false;
+export const indoors = (lamps: readonly Burns[] | null): void => { by?.indoors(lamps); };
 export const weather = (): Weather | null => by?.weather ?? null;
 /** Its floors and halls are in the picture: before that, whoever lives there would sit in the air. Where there is no city, nothing is waited for */
 export const stands: Stands = (id) => by?.stands(id) ?? true;

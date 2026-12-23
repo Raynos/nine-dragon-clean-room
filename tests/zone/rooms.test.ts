@@ -1,0 +1,42 @@
+// The rooms one can go into (src/zone/rooms/card.ts): what can be told of a card without the city.
+import { describe, expect, it } from 'vitest';
+import { behind, faults, solids } from '../../src/zone/rooms/shell';
+import { comesIn, goesOut, holds, hull, into, placeIn, type RoomCard } from '../../src/zone/rooms/card';
+import { Indoors, SPARE } from '../../src/zone/city/indoors';
+import { TOWERS as ROW } from '../../src/districts/porters-row/plan';
+import { TOWERS as MARKET } from '../../src/districts/west-market/plan';
+import { SHELF } from '../../src/districts/west-market/where';
+
+const all = Object.entries(import.meta.glob<readonly RoomCard[]>('../../src/districts/*/indoors.ts', { eager: true, import: 'indoors' })).flatMap(([path, rooms]) => rooms.map((c) => ({ of: path.split('/').at(-2)!, id: c.id, c })));
+
+describe.each(all)('$of/$id', ({ c }) => {
+  it('has its things where they can stand, and he gets to all he can do', () => { expect(faults(c)).toEqual([]); });
+  it('is come into with room round him, and left before its door', () => {
+    const { at } = comesIn(c), q = into(c, at); expect(holds(c, at)).toBe(true); expect(q.x).toBeCloseTo(0); expect(q.z).toBeCloseTo(c.size[1] / 2 - 0.7); expect(holds(c, goesOut(c).at, 0.6)).toBe(false);
+  });
+  it('hides the wall the lens is behind, and no other', () => {
+    const [w, d] = c.size, from = (x: number, z: number): string[] => [...behind(c, placeIn(c, x, z, 1.4))].sort();
+    expect(from(0, 0)).toEqual([]); expect(from(w, 0)).toEqual(['right']); expect(from(-w, 0)).toEqual(['left']); expect(from(0, d)).toEqual(['door']); expect(from(w, -d)).toEqual(['back', 'right']);
+  });
+  it('has its floor and ceiling inside its own hull', () => { const h = hull(c); for (const b of solids(c)) expect(Math.abs(b.y - h.y) + b.hy).toBeLessThan(h.hy + 0.01); });
+});
+/** the solids of the city that rooms lie in so far, by district: each tower is one, from the shelf to its roof */
+const TOWERS: Readonly<Record<string, typeof ROW>> = { 'porters-row': ROW, 'west-market': MARKET };
+it.each(all)('$of/$id lies wholly inside one solid of the city', ({ of, c }) => {
+  const h = hull(c), { out } = c.door, over = TOWERS[of]!.map((t) => { const a = t.yaw * Math.PI / 180; return Math.max(h.y + h.hy - t.top, SHELF - h.y + h.hy, ...[-1, 1].flatMap((i) => [-1, 1].flatMap((k) => { const x = h.x + Math.cos(out) * h.hx * i + Math.sin(out) * h.hz * k - t.x, z = h.z - Math.sin(out) * h.hx * i + Math.cos(out) * h.hz * k - t.z; return [Math.abs(Math.cos(a) * x - Math.sin(a) * z) - t.hx, Math.abs(Math.sin(a) * x + Math.cos(a) * z) - t.hz]; }))); });
+  expect(Math.min(...over)).toBeLessThan(-0.2);
+});
+it('has no two rooms with one name, or with the same one thing that is true of them', () => {
+  for (const k of ['id', 'only', 'name'] as const) { const say = all.map(({ of, c }) => (k === 'id' ? `${of}/${c.id}` : c[k])); expect(new Set(say).size).toBe(say.length); }
+});
+
+it('keeps the city out of the picture while he is in, but for the sun, and gives back only what it took', () => {
+  const thing = (visible = true, isLight = false) => ({ visible, traverse(f: (o: object) => void) { f({ isLight }); } }), walls = thing(), sun = thing(true, true), away = thing(false), street = thing(), told: number[][] = [];
+  const light = { carry: (l: number, ...at: number[]) => { told.push([l, ...at]); }, near: { tint() {} } }, i = new Indoors(), eye = { x: 1, y: 2, z: 6 }, draw = (shadow: boolean): void => { i.draw(eye, light as never, 7, [street] as never, shadow); }, now = (): boolean[] => [walls, sun, away, street].map((x) => x.visible);
+  i.settles({ children: [walls, sun, away] } as never); draw(false); expect(told).toEqual([]);
+  i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5 }]; draw(false); expect(told).toHaveLength(SPARE.length); expect(told[0]).toEqual([7, 1, 2, 3]); expect(told[1]![2]).toBeLessThan(-500); expect(now()).toEqual([false, true, false, false]);
+  draw(true); expect(now()).toEqual([true, true, false, true]); draw(false); expect(now()).toEqual([false, true, false, false]);
+  i.room = null; told.length = 0; draw(false); expect(now()).toEqual([true, true, false, true]); expect(told.every((t) => t[2]! < -500)).toBe(true); told.length = 0; draw(false); expect(told).toEqual([]);
+  // (nobody said that he has left, but he looks from 40 m off)
+  i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5 }]; draw(false); expect(now()).toEqual([false, true, false, false]); eye.x = 41; draw(false); expect(i.room).toBeNull(); expect(now()).toEqual([true, true, false, true]);
+});

@@ -39,7 +39,7 @@ test('the districts\' people come once, with the city, and not again for the dis
 test('a district\'s people come only once all of its look stands there', async () => {
   const scene = {}, at = SPOTS['west-market/bridge']!.at; let more: () => readonly Live[] = () => [], there = false; shares(scene, { joins(m) { more = m; } });
   const o = { place: 'city', ground: { id: 'city' }, game: { scene, marks: SPOTS, hero: { pos: at, vel: { x: 0, y: 0, z: 0 } } }, clock: { between: () => true }, fight: { foes: [], seesAt: () => true, place: { phys: { cast: () => null, below: () => null } } } } as unknown as Zone;
-  cityIs({} as never, { where: () => null, round: async () => {}, stands: (id) => there && id === 'west-market', phone: false, power: () => false, weather: { now: 0, dry: () => false, begins() {} } });
+  cityIs({} as never, { where: () => null, round: async () => {}, stands: (id) => there && id === 'west-market', phone: false, indoors() {}, power: () => false, weather: { now: 0, dry: () => false, begins() {} } });
   try {
     const run = await part.begin(o), ticks = async (): Promise<void> => { for (let i = 0; i < 90; i++) { run!.tick!(1 / 30); if (i < 9) await new Promise((r) => setTimeout(r, 40)); } };
     await ticks(); expect(more()).toEqual([]); there = true; await ticks(); const ids = more().map((a) => a.who.id); expect(ids.length).toBeGreaterThan(5); expect(ids.every((id) => id.startsWith('west-market/'))).toBe(true);
@@ -49,7 +49,7 @@ test('a district\'s people come only once all of its look stands there', async (
 test('a district brings people of its own: once its look stands, while he is near them, and until they are sent away', async () => {
   const scene = {}, pos = { x: 500, y: 0, z: 500 }; let more: () => readonly Live[] = () => [], there = false, asked = 0; shares(scene, { joins(m) { more = m; } });
   const o = { place: 'city', ground: { id: 'city' }, game: { scene, marks: SPOTS, hero: { pos, vel: { x: 0, y: 0, z: 0 } } }, clock: { between: () => true }, fight: { foes: [], seesAt: () => true, place: { phys: { cast: () => null, below: () => null } } } } as unknown as Zone, pair = [{ who: { id: 'hall/he' } }, { who: { id: 'hall/she' } }] as unknown as Live[];
-  const go = brings(scene, { on: 'hall', box: { min: { x: 495, y: 0, z: 495 }, max: { x: 505, y: 5, z: 505 } }, now: () => { asked++; return pair; } }); cityIs({} as never, { where: () => null, round: async () => {}, stands: (id) => there && id === 'hall', phone: false, power: () => false, weather: { now: 0, dry: () => false, begins() {} } });
+  const go = brings(scene, { on: 'hall', box: { min: { x: 495, y: 0, z: 495 }, max: { x: 505, y: 5, z: 505 } }, now: () => { asked++; return pair; } }); cityIs({} as never, { where: () => null, round: async () => {}, stands: (id) => there && id === 'hall', phone: false, indoors() {}, power: () => false, weather: { now: 0, dry: () => false, begins() {} } });
   try {
     const run = await part.begin(o), tick = (): readonly string[] => { run!.tick!(1 / 30); return more().map((a) => a.who.id); };
     expect(tick(), 'its look is not in').toEqual([]); there = true; expect(tick()).toEqual(['hall/he', 'hall/she']); expect(tick(), 'not twice').toHaveLength(2);

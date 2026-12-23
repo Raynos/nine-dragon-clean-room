@@ -1,0 +1,109 @@
+// The rooms one can go into (src/zone/rooms/card.ts), the same way everywhere: over each of their doors hangs one small sign, a lit doorway in brass, and no other
+// door in the city has it. E goes in, under the dark.
+//
+// ONE is open at a time. While he is in, whatever is solid of the city in its space is off, its own floor and walls stand there (a platform: the lens goes through it,
+// and `whereabouts` keeps no spot on one, so whoever closes the page in here comes back before the door), the city isn't drawn and four lamps burn (city/indoors.ts).
+// All of it is undone the moment he isn't in there, whoever took him out: a journey, a mission, a defeat.
+//
+// NOBODY FIGHTS IN HERE. With somebody after him the door stays shut and says why; and once he is in, no gang wakes.
+//
+// Cost: a sign for each door of the districts near by, one draw each. Open: ten draws. What it is made of goes when he does.
+import RAPIER from '@dimforge/rapier3d-compat';
+import * as THREE from 'three/webgpu';
+import type { Vec } from '../../core/hook';
+import { G_WORLD, groups } from '../../core/physics';
+import { hash2 } from '../../core/rng';
+import type { Live } from '../../crowd/view';
+import { plain } from '../../look/things/make';
+import type { Shape } from '../../look/parts/shape';
+import { away, CARDS, NEAR } from '../city/district';
+import { indoors, stands } from '../city/now';
+import type { Offer, Part, Running, Zone } from '../open';
+import { brings } from '../people';
+import roomsPart from '../parts/rooms';
+import { comesIn, goesOut, holds, hull, placeIn, type Does, type Lives, type RoomCard, type Side } from '../rooms/card';
+import { RoomLens } from '../rooms/lens';
+import { behind, draws, SIDES, solids } from '../rooms/shell';
+import { Props } from '../stories/props';
+
+const files = import.meta.glob<readonly RoomCard[]>('../../districts/*/indoors.ts', { import: 'indoors' }) as Readonly<Record<string, (() => Promise<readonly RoomCard[]>) | undefined>>;
+const BUILDERS = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('rooms');
+/** he walks slower in a room; s between two looks at what of the city has come into it again (cells come and go); m of black round it */
+const PACE = 0.6, AGAIN = 0.5, ROUND = 6, SEEN = 60;
+const BRASS = plain([0.62, 0.4, 0.14], { metal: 1, wet: 0.6 }), LIT = plain([1, 0.72, 0.36], { glow: 0.9 });
+/** the sign, over the middle of a door: a brass plate with a doorway of light in it, its leaf ajar */
+function sign(s: Shape): void {
+  s.box([-0.17, 0, 0], [0.17, 0.44, 0.03], BRASS, { bevel: 0.008, skip: 'z' }); s.quad([-0.09, 0.06, 0.032], [0.09, 0.06, 0.032], [0.09, 0.37, 0.032], [-0.09, 0.37, 0.032], LIT);
+  s.box([-0.12, 0.06, 0.03], [-0.09, 0.4, 0.06], BRASS); s.box([0.09, 0.06, 0.03], [0.12, 0.4, 0.06], BRASS); s.box([-0.12, 0.37, 0.03], [0.12, 0.4, 0.06], BRASS); s.at([-0.09, 0.06, 0.035], -58, () => { s.box([0, 0, 0], [0.12, 0.31, 0.008], BRASS); });
+}
+interface Door { of: string; card: RoomCard; sign: THREE.Object3D }
+
+/** the room he is in */
+class Within {
+  private readonly body; private readonly off = new Set<number>(); private wait = 0; private readonly parts: [Side | 'middle', THREE.Object3D][]; private readonly black: THREE.Mesh; private readonly gone: () => void;
+  private readonly quiet = (): boolean => true; private readonly was;
+  constructor(private readonly o: Zone, readonly of: string, readonly card: RoomCard, private readonly props: Props) {
+    const { phys } = o.fight, m = hull(card), at = placeIn(card, 0, 0);
+    this.body = phys.platform(solids(card)); phys.movePlatform(this.body, 0, 0, 0); this.clears(); /* (or he would stand on nothing for a tick) */ phys.step();
+    this.parts = (['middle', ...SIDES] as const).map((side) => { const g = props.add((s) => { draws(card, s, side); }, at, card.door.out); g.visible = true; g.traverse((x) => { x.castShadow = false; }); return [side, g]; });
+    const dark = new THREE.MeshBasicNodeMaterial({ color: 0, side: THREE.BackSide, fog: false }); this.black = new THREE.Mesh(new THREE.BoxGeometry((m.hx + ROUND) * 2, (m.hy + ROUND) * 2, (m.hz + ROUND) * 2), dark); this.black.name = 'round the room'; this.black.position.set(m.x, m.y, m.z); this.black.rotation.y = card.door.out; o.game.scene.add(this.black);
+    indoors(card.lamps.map((l) => { const p = placeIn(card, l.at[0], l.at[2], l.at[1]); return { at: [p.x, p.y, p.z] as const, colour: l.colour, power: l.power }; }));
+    const all = (card.lives ?? []).filter((l) => !l.hours || o.clock.between(l.hours[0], l.hours[1])).map((l, i) => this.man(l, i)), r = Math.hypot(m.hx, m.hz); this.gone = brings(o.game.scene, { on: of, box: { min: { x: m.x - r, y: m.y - m.hy, z: m.z - r }, max: { x: m.x + r, y: m.y + m.hy, z: m.z + r } }, now: () => all });
+    this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
+  }
+  private man(l: Lives, i: number): Live {
+    return { who: { id: `${this.of}/${this.card.id}/${i}`, role: 'sitter', voice: 'tiles', seed: l.seed, pace: 0, stops: [], walks: [] }, pos: placeIn(this.card, l.at[0], l.at[1]), vel: { x: 0, y: 0, z: 0 }, facing: this.card.door.out + l.turn * Math.PI / 180, doing: l.does, seat: l.seat ?? 0.45, look: null, far: 0, idle: true, act: null, job: null, pose: l.pose ?? null, holds: [], own: [0.02, 0.022, 0.026].map((v) => v * (0.7 + hash2(l.seed, 3))) as unknown as Live['own'] };
+  }
+  /** What of the city is solid in here is off. Asked again and again, for a cell may come in anew: a handle is good for this moment only */
+  private clears(): void {
+    const { world } = this.o.fight.phys, m = hull(this.card), found: RAPIER.Collider[] = [];
+    world.intersectionsWithShape({ x: m.x, y: m.y, z: m.z }, m.rot!, new RAPIER.Cuboid(m.hx, m.hy, m.hz), (c) => { if (c.parent()?.isFixed()) found.push(c); return true; }, undefined, groups(0xffff, G_WORLD));
+    for (const c of found) { c.setEnabled(false); this.off.add(c.handle); }
+  }
+  /** how the lens stands decides which walls are drawn */
+  draw(): void { const hide = behind(this.card, this.o.game.camera.position); for (const [side, g] of this.parts) g.visible = side === 'middle' || !hide.has(side); }
+  tick(dt: number): void { if ((this.wait -= dt) <= 0) { this.wait = AGAIN; this.clears(); } }
+  end(): void {
+    const { phys, dens } = this.o.fight, { world } = phys; for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); }
+    world.removeRigidBody(this.body); phys.platforms.delete(this.body); this.props.stop(); this.black.removeFromParent(); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); indoors(null); this.gone(); this.o.game.hero.wade = 1; if (dens.quiet === this.quiet) dens.quiet = this.was;
+  }
+}
+
+export default {
+  id: 'rooms', places: ['city'],
+  begin(o) {
+    if (o.inside) return; const { game, fight, mmo, visit } = o, { hero, cam } = game, took = visit.file.hero.get(roomsPart), doors: Door[] = [], signs = new Props(game), lens = new RoomLens(cam), coming = CARDS.filter((c) => files[`../../districts/${c.id}/indoors.ts`]), said = new Map<string, number>(); let room: Within | null = null, busy = false, over = false, wait = 0;
+    const under = (work: () => Promise<void> | void): void => { if (busy) return; busy = true; void (o.covered?.(work) ?? Promise.resolve(work())).catch((e: unknown) => { console.warn('the door of a room:', e); }).finally(() => { busy = false; offers(); }); };
+    const leaves = (): void => { room?.end(); room = null; lens.update(0, false); };
+    const goes = (d: Door): void => { under(async () => {
+      const props = new Props(game); try { room = new Within(o, d.of, d.card, props); } catch (e) { props.stop(); throw e; }
+      game.put(comesIn(d.card)); await props.readies(); mmo.note({ type: 'zone', name: d.card.name });
+    }); };
+    const out = (c: RoomCard, to = goesOut(c)): void => { under(() => { leaves(); game.put(to); }); };
+    const sits = (c: RoomCard, d: Does): void => {
+      const { sit } = d; if (!sit) return; let t = 0; const at = placeIn(c, d.at[0], d.at[1]), facing = c.door.out + sit.turn * Math.PI / 180;
+      o.plays({ hands: 'none', use: () => null, tick(dt) { t += dt; const { x, y } = o.input.move; return t > 0.4 && (Math.hypot(x, y) > 0.3 || o.input.consume('interact')) ? 'done' : 'on'; }, body: () => ({ pos: { ...at }, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'sit', seat: sit.up, armed: false, action: null, clip: null, blow: null }), stop() { o.input.letGo(); o.input.consume('interact', 9); } });
+    };
+    const does = (w: Within, d: Does): void => {
+      const key = `${w.of}/${w.card.id}.${d.id}`; if (d.says?.length) { const n = said.get(key) ?? 0; said.set(key, n + 1); mmo.note({ type: 'say', text: d.says[n % d.says.length]! }); }
+      if (d.coins && !took.took.includes(key)) { took.took.push(key); const pay = { xp: 0, coins: d.coins }; visit.earner.take(pay); game.sound('coin'); o.haul.gives(pay, w.card.name); o.soon(); offers(); }
+      if (d.sit) sits(w.card, d); if (d.to) out(w.card, d.to);
+    };
+    const offers = (): void => {
+      const w = room; if (over) return; if (!w) { o.offers(doors.map((d): Offer => { const { at: [x, y, z] } = d.card.door; return { id: `into ${d.of}/${d.card.id}`, at: { x, y, z }, reach: 1.5, word: 'Go in', shut: 'Not with them behind you', press: () => { goes(d); } }; })); return; }
+      const c = w.card, left = c.does.filter((d) => !d.coins || !!d.says?.length || !took.took.includes(`${w.of}/${c.id}.${d.id}`));
+      o.offers([{ id: 'out of the room', at: placeIn(c, 0, c.size[1] / 2 - 0.3), reach: 1.2, word: 'Go out', always: true, press: () => { out(c); } }, ...left.map((d): Offer => ({ id: `room ${d.id}`, at: placeIn(c, ...d.at), reach: 1.2, word: d.word, press: () => { does(w, d); } }))]);
+    };
+    /** the rooms of a district he comes near to */
+    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) { const c = coming[i]!; if (away(hero.pos, c.box) > NEAR) continue; coming.splice(i, 1); void files[`../../districts/${c.id}/indoors.ts`]!().then((all) => { if (over) return; for (const card of all) { if (card.shut && !BUILDERS) continue; const { at: [x, y, z], out: turn } = card.door; doors.push({ of: c.id, card, sign: signs.add(sign, { x: x + Math.sin(turn) * 0.05, y: y + 2.42, z: z + Math.cos(turn) * 0.05 }, turn) }); } if (!room) offers(); }).catch((e: unknown) => { console.warn(`no rooms in ${c.id}:`, e); }); } };
+    const run: Running = {
+      tick(dt) {
+        /* (he fell, stood up elsewhere, or a journey has taken him) */ if (room && !busy && !holds(room.card, hero.pos, 0.6)) { leaves(); offers(); }
+        room?.tick(dt); lens.update(dt, !!room && holds(room.card, hero.pos, 0.6)); if ((wait -= dt) > 0) return; wait = 0.5; comes(); for (const d of doors) { const { x, y, z } = d.sign.position; d.sign.visible = !room && stands(d.of) && Math.hypot(hero.pos.x - x, hero.pos.y - y, hero.pos.z - z) < SEEN; }
+      },
+      draw() { room?.draw(); }, get shot() { return room ? lens.shot(game.camera.aspect) : undefined; },
+      end() { over = true; leaves(); signs.stop(); },
+    };
+    return run;
+  },
+} satisfies Part;

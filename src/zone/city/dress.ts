@@ -38,6 +38,7 @@ import { forgets, undresses } from './forgets';
 import { Again, didNotCome } from './again';
 import { Entering, bodiesFor } from './entering';
 import { Stale } from './stale';
+import { Indoors, SPARE } from './indoors';
 import type { Ground } from '../grounds';
 import type { Extra, Game } from '../../../pages/one/types';
 
@@ -77,7 +78,7 @@ export class Dress {
    *  go straight into its scene, where those lamps are not. `settled` is said once, before the first of them: what is there by then is the plain city's. They are looked
    *  through before every picture, so that nobody is drawn without first (a material that changes its light afterwards is built anew, which one sees as a hitch) */
   private readonly plain = new WeakSet<THREE.Material>(); private guests = false; private readonly looked = new WeakSet<THREE.Material>();
-  settled(): void { this.city.scene.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat()) this.plain.add(m); }); this.guests = true; }
+  settled(): void { this.indoors.settles(this.city.scene); this.city.scene.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat()) this.plain.add(m); }); this.guests = true; }
   private greets(o: THREE.Object3D): void {
     const by = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
     if (by) for (const m of Array.isArray(by) ? by : [by]) if (!this.looked.has(m)) { this.looked.add(m); if (!this.plain.has(m)) this.borrows(m); }
@@ -98,7 +99,9 @@ export class Dress {
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) sun.shadow.needsUpdate = true;
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye, sun.shadow.needsUpdate);
+    this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow.needsUpdate);
   }
+  /** he is in a room of a house (indoors.ts), and where its lamps are in the list */ readonly indoors = new Indoors(); private spare = -1;
   /** Where he is being taken, until he is there: what stands there stays, though he still looks out from where he was. (It came in, went out again with the next picture and had to come once more: 23 December 2026) */
   private to: Vec | null = null; private till = 0;
   private far(eye: Vec, { box }: Card): number { return Math.min(away(eye, box), this.to ? away(this.to, box) : Infinity); }
@@ -209,7 +212,7 @@ export class Dress {
     for (const q of all) { q.first = first; first += q.looks.lamps.length; }
     for (const q of all) if (!q.streets) this.air.power.joins(q.streets = streetsOf(q.card, slot(all.flatMap((x) => x.streets?.streets[0]?.circuit ?? []))));
     const lamps = all.flatMap(({ looks, streets }) => looks.lamps.map((l) => { const a = of(looks), at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: circuitAt(streets!, at), colour: l.colour, power: l.power, reach: l.reach, inside: l.inside }; })), solids = all.flatMap(({ looks }) => looks.solids.map((q) => { const a = of(looks); return { ...q, x: q.x + a.x, y: q.y + a.y, z: q.z + a.z }; }));
-    const bare = new Set(all.flatMap(({ card }) => this.bareOf(card))); this.air.light.relit([...(bare.size ? this.city.stands.filter((b) => !bare.has(b)) : this.city.stands), ...solids], lamps); this.stale.now();
+    const bare = new Set(all.flatMap(({ card }) => this.bareOf(card))); this.air.light.relit([...(bare.size ? this.city.stands.filter((b) => !bare.has(b)) : this.city.stands), ...solids], [...lamps, ...SPARE]); this.spare = lamps.length; this.stale.now();
   }
 
   private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves'], tiles: Tile[]): Promise<THREE.Group> {
