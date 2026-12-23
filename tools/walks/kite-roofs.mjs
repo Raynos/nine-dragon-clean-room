@@ -17,6 +17,17 @@ export default [
     w.say('   his way:', way.join(' | ')); await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('Space'); w.check('the wind takes him up over the roofs', top > 405, `as high as ${top.toFixed(1)}, now ${w.text(v)}`);
     v = await w.until((q) => q.st === 'move', 9); w.check('and he comes down alive', v.hp > 0, w.text(v));
   }],
+  // the checker's two cases of 23 December: with the stick at rest he left the wind at its top, for a corner where a wall hid him; and a second leap that is held opened nothing
+  ['rest', 60, async (w) => {
+    await w.put([171.2, Y, -158], w.WEST, 700); await w.p.keyboard.down('KeyW'); await w.wait(300); await w.p.keyboard.down('Space'); let v = {}, opened = false, far = 0, high = 0;
+    for (let i = 0; i < 60 && !opened; i++) { v = await w.is(); if (v.x < 166) await w.p.keyboard.up('KeyW'); opened = v.st === 'glide' && v.x < 166; await w.wait(80); } await w.p.keyboard.up('KeyW'); await w.wait(6000);
+    for (let i = 0; i < 80; i++) { v = await w.is(); far = Math.max(far, Math.hypot(v.x - 164.8, v.z + 158)); high = Math.max(high, v.y); await w.wait(100); }
+    await w.p.keyboard.up('Space'); w.check('steering nowhere he stays in the middle of the wind, up at its top', opened && v.st === 'glide' && far < 1.5 && high > 412 && high < 418, `${w.text(v)}, at most ${far.toFixed(2)} m from the middle, as high as ${high.toFixed(1)}`);
+  }],
+  ['twice', 40, async (w) => {
+    await w.put([171.2, Y, -158], w.WEST, 700); await w.p.keyboard.down('KeyW'); await w.wait(450); await w.key('Space', 80); await w.wait(180); await w.p.keyboard.down('Space');
+    const v = await w.until((q) => q.st === 'glide', 3); await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('Space'); w.check('leapt, let go, leapt again and held: the umbrella opens', v.st === 'glide', w.text(v));
+  }],
   ['leaps', 60, async (w) => {
     for (const [what, at, facing, low] of [['the lip', [169.6, 395.2, -147], w.WEST, 389.5], ['the south end', [178, 395.2, -101], w.SOUTH, 394.5], ['the north end', [170.5, 395.2, -176], w.NORTH, 389], ['the engine roof, west', [176.4, 421, -174.2], w.WEST, 417], ['the engine roof, east', [183.2, 421, -174.2], w.EAST, 417], ['the stair', [171.4, 404.5, -131.7], w.EAST, 394.5]]) await w.leaps(what, at, facing, low);
   }],
