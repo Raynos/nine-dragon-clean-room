@@ -97,7 +97,7 @@ export default {
     const his = !FED.has(fight); let over = false;
     if (his) { FED.add(fight); fight.on((e) => { if (over || e.type !== 'kill' || !e.credited) return; const i = lucky(rng, visit, e.foe.level, haul.level); if (i) haul.finds(i, { ...e.foe.pos }); }); }
     const opens = ({ s, c }: (typeof here)[number]): void => { faces(o, c.by); mmo.shop = stall({ id: s.id, name: s.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, s.dishes, visit, (id) => { ate = { id, c }; mmo.shop = null; o.soon(); }); };
-    o.marks(here.map(({ s, c }) => ({ id: s.id, kind: 'food', at: c.by, name: s.name }))); o.offers(here.map((h) => ({ id: h.s.id, at: h.c.at, reach: h.c.reach, word: COOK.word, press: () => opens(h) })));
+    o.marks(here.map(({ s, c }) => ({ id: s.id, kind: 'food', at: c.at, name: s.name }))); o.offers(here.map((h) => ({ id: h.s.id, at: h.c.at, reach: h.c.reach, word: COOK.word, press: () => opens(h) })));
     return {
       tick(dt) {
         for (const { c } of here) c.stand?.tick(dt); const { played } = visit.earner.person; if (his) { feed(fight.fighter, meal, played); if ((wait -= dt) <= 0) { wait = 0.25; mmo.buff('meal', buffs(meal, played)); } }

@@ -1,7 +1,7 @@
 // Which district's name stands over the map: by the boxes on the districts' cards.
 import { expect, it } from 'vitest';
 import { CARDS, type Card } from '../../src/zone/city/district';
-import { districtAt } from '../../src/zone/open/districts';
+import districts, { districtAt } from '../../src/zone/open/districts';
 import { spot } from '../../src/districts/west-market/where';
 
 const card = (id: string, y0: number, y1: number, half = 20): Card => ({ id, number: 1, name: id, box: { min: { x: -half, y: y0, z: -half }, max: { x: half, y: y1, z: half } }, spots: {} });
@@ -24,4 +24,8 @@ it('every card of the city names its own middle', () => {
 it('leaves the open market its northern road, though the smaller box of a closed district lies across it', () => {
   const cards = CARDS.map(({ open: _, ...c }): Card => (c.id === 'west-market' ? { ...c, open: true } : c)), market = cards.find((c) => c.open)!;
   for (let s = 40; s <= 98; s += 2) for (const q of [-4, 0, 3]) { const [x, y, z] = spot(s, q); expect(districtAt({ x, y, z }, market, cards)?.id, `${s} m north, ${q} m out`).toBe('west-market'); }
+});
+it('on the bridge the last name stands until the next district begins', () => {
+  const pos = { x: -216, y: 250.2, z: 138 }, mmo = { area: null as { name: string } | null }, part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void }, at = (x: number, z = 141): string | undefined => { pos.x = x; pos.z = z; part.tick(1); return mmo.area?.name; };
+  expect(mmo.area?.name).toBe('West Market'); expect(at(-150)).toBe('West Market'); expect(at(-60)).toBe('West Market'); expect(at(-10, 110)).toBe('Dragon Gate Square'); expect(at(-60)).toBe('Dragon Gate Square'); expect(at(-150)).toBe('Dragon Gate Square'); expect(at(-200)).toBe('West Market');
 });

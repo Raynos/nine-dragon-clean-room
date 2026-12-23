@@ -1,5 +1,5 @@
 // The name of the district he stands in, for the round map, the big one and the large name on entering. A district is the box on its card
-// (zone/city/district.ts), height included, so two above each other are told apart. On the ways between them the city's own name stands.
+// (zone/city/district.ts), height included, so two above each other are told apart. On the way between two the last name stands until the next begins.
 import type { Vec } from '../../core/hook';
 import { CARDS, whose, type Card } from '../city/district';
 import type { Part } from '../open';
@@ -14,7 +14,7 @@ export default {
   begin({ game, mmo }) {
     let is: Card | null = null, wait = 0;
     const looks = (): void => {
-      const now = districtAt(game.hero.pos, is); if (now === is) return;
+      const now = districtAt(game.hero.pos, is) ?? is; if (now === is) return;
       const whole = now?.partOf ?? now?.id, was = is?.partOf ?? is?.id; is = now; if (whole === was) return;
       mmo.area = now ? { id: now.partOf ?? now.id, name: now.name, found: [] } : null;
     };

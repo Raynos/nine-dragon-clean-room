@@ -19,7 +19,7 @@ export default {
   id: 'shops',
   begin(o) {
     const { visit, haul, mmo } = o, here = TRADES.flatMap((k) => { const c = counter(o, k.id, ours(o, k.id, k.ours) ?? k.keeper); return c ? [{ k, c }] : []; }); if (!here.length) return;
-    o.marks(here.map(({ k, c }) => ({ id: k.id, kind: 'shop', at: c.by, name: k.name })));
+    o.marks(here.map(({ k, c }) => ({ id: k.id, kind: 'shop', at: c.at, name: k.name })));
     o.offers(here.map(({ k, c }) => ({ id: k.id, at: c.at, reach: c.reach, word: k.word, press: () => { faces(o, c.by); mmo.shop = k.opens({ id: k.id, name: k.name }, { visit, haul, mmo, soon: () => o.soon() }); } })));
     return { tick(dt) { for (const { c } of here) c.stand?.tick(dt); }, draw(dt) { for (const { c } of here) c.stand?.draw(dt); }, end() { for (const { c } of here) c.stand?.end(); } };
   },

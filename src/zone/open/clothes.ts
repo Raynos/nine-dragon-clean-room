@@ -27,7 +27,7 @@ export default {
   begin(o) {
     const { visit, mmo, game } = o, on = clothesOf(visit), c = counter(o, TAILOR.id, ours(o, TAILOR.id, TAILOR)); let seen = false; dye(game.him, on.on);
     if (!c) return;
-    o.marks([{ id: TAILOR.id, kind: 'shop', at: c.by, name: TAILOR.name }]);
+    o.marks([{ id: TAILOR.id, kind: 'shop', at: c.at, name: TAILOR.name }]);
     o.offers([{ id: TAILOR.id, at: c.at, reach: c.reach, word: TAILOR.word, press() { faces(o, c.by); mmo.shop = tailor({ id: TAILOR.id, name: TAILOR.name, word: 'New cloth for your coat. Yours for good' }, visit, () => { dye(game.him, on.on); seen = true; mmo.shop = null; o.soon(); }); } }]);
     return { tick(dt) { c.stand?.tick(dt); if (seen && o.plays(looks(o))) seen = false; }, draw(dt) { c.stand?.draw(dt); }, end() { c.stand?.end(); } };
   },
