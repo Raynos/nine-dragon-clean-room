@@ -256,6 +256,13 @@ it('lets the walks come before the pictures while three of them wait, or until t
   writeFileSync(join(folder, 'rush.txt'), JSON.stringify({ until: Date.now() / 1000 + 60 })); expect(await until(() => browsers() === 2, 40)).toBe(true);
 }, 90_000);
 
+it('keeps less memory free for as long as the lead\'s note says, and more again while the swap file grows', async () => {
+  const more = { ROOM_LEVEL: '55', ROOM_OTHERS: '30' }, note = (until: number) => writeFileSync(join(folder, 'floor.txt'), JSON.stringify({ least: 40, left: 2, until: Date.now() / 1000 + until }));   // (20 GB: 55 % are 1 GB over 50, 2 over 45, 3 over 40)
+  start('a', 'types', 2.5, more); expect(await waits('a')).toBe(true); await wait(4); expect(isIn()).toEqual([]); note(300); expect(await until(() => isIn().length === 1)).toBe(true); runs[0].kill('SIGKILL');
+  writeFileSync(join(folder, 'swap.txt'), JSON.stringify([[[Date.now() / 1000 - 60, 0]], 0])); start('b', 'types', 2.5, { ...more, ROOM_SWAP: '1.2' }); expect(await waits('b')).toBe(true); await wait(4); expect(isIn()).toEqual(['a']);
+  start('c', 'types', 1.5, { ...more, ROOM_SWAP: '1.2', ROOM_PASS: '1' }); expect(await until(() => isIn().includes('c'))).toBe(true); expect(isIn()).not.toContain('b');
+}, 90_000);
+
 it('lets one page run less in while under 45 % of the memory is free', async () => {
   const short = { ROOM_PAGES: '2', ROOM_CALM: '0', ROOM_LEVEL: '44' }; start('a', 'pages', 1, short); await wait(.4); start('b', 'pages', 1, short); expect(await until(() => isIn().length === 1)).toBe(true); await wait(5); expect(isIn().length).toBe(1);
 }, 60_000);

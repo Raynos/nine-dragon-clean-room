@@ -538,8 +538,33 @@ def promised(one):
     except (OSError, ValueError): return one['gb']
 
 
+def grew(at):
+    """has the swap file grown by more than 1 GB within five minutes, now or in the last quarter of an hour? Call it with the lock held."""
+    path, now, has = os.path.join(at, 'swap.txt'), time.time(), swapped()
+    try:
+        with open(path) as f: seen, since = json.load(f)
+    except (OSError, ValueError): seen, since = [], 0
+    seen = [x for x in seen if now - x[0] < 300]
+    if not seen or now - seen[-1][0] > 5: seen.append([now, has])
+    if has - min(x[1] for x in seen) > 1: since = now
+    with open(f'{path}.{os.getpid()}', 'w') as f: json.dump([seen, since], f)
+    os.replace(f'{path}.{os.getpid()}', path)
+    return now - since < 900
+
+
+def floor():
+    """(per cent of the memory that stay free by the Mac's own word, GB left over): 50 and 4, or what the lead's word allows for a while: `floor.txt` in the line's folder,
+    {"least": 40, "left": 2, "until": s}. While the swap file grows it is 45 at the least (the lead, 23 December 00:38: nobody got in at 57 % free, and thirty waited)"""
+    try:
+        with open(os.path.join(folder(), 'floor.txt')) as f: is_ = json.load(f)
+        if time.time() < is_['until']: return max(is_['least'], 45 if grew(folder()) else 0), is_['left']
+    except (OSError, ValueError, KeyError, TypeError): pass
+    return 50, SPARE
+
+
 def fits(some, ps, mem):
     """(GB free for a new run, and what it is made of)"""
+    least, SPARE = floor()
     kids, taken, claimed = {}, set(), 0
     for pid, (up, _) in ps.items(): kids.setdefault(up, []).append(pid)
     for pid, (place, _) in browsers().items(): kids.setdefault(place, []).append(pid)
@@ -558,11 +583,11 @@ def fits(some, ps, mem):
     # there, the Mac's own count is the truer one: what can be had now, without what those in the line were promised and do not hold yet.
     really = float(os.environ.get('ROOM_REAL') or ('ROOM_OTHERS' not in os.environ and steady() and physical()[0]) or 0)
     # The sum counts what programs share and what is squeezed several times over: on 22 December it said -2 GB while the Mac called 79 % free. So the
-    # Mac's own level counts too, down to a floor of 50 %, less what those in the line were promised and do not hold yet. While anything goes to the swap file nobody gets in (moving).
+    # Mac's own level counts too, down to a floor (50 %, `floor`), less what those in the line were promised and do not hold yet. While anything goes to the swap file nobody gets in (moving).
     level = float(os.environ.get('ROOM_LEVEL') or ('ROOM_OTHERS' not in os.environ and re.sub(r'\D', '', look('level'))) or 0)
-    if level > 50:
-        owed = sum(max(0, promised(o) - o['holds']) for o in some if o['state'] == 'in'); free = (level - 50) / 100 * total - owed
-        if free > max(total - SPARE - others - claimed + idle, really - owed - SPARE if really else -99): return free, f'{total:.0f} GB in all, {level:.0f} % free by the Mac itself and 50 % always kept, {owed:.0f} promised to those in it'
+    if level > least:
+        owed = sum(max(0, promised(o) - o['holds']) for o in some if o['state'] == 'in'); free = (level - least) / 100 * total - owed
+        if free > max(total - SPARE - others - claimed + idle, really - owed - SPARE if really else -99): return free, f'{total:.0f} GB in all, {level:.0f} % free by the Mac itself and {least:.0f} % always kept, {owed:.0f} promised to those in it'
     if really:
         owed = sum(max(0, promised(o) - o['holds']) for o in some if o['state'] == 'in')
         if really - owed - SPARE > total - SPARE - others - claimed + idle: return really - owed - SPARE, f'{total:.0f} GB in all, {really:.0f} to be had now, {owed:.0f} of it promised to those in it, {SPARE} left over'
@@ -724,7 +749,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 12                              # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 13                              # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
