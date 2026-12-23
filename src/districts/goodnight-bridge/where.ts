@@ -9,6 +9,19 @@ export const GATE = { x: -62, half: 4.8, /** the ends of its two feet across the
 /** the homes between the gate house and the gap; `side` 1 is towards the square */
 export interface Home { id: string; x0: number; x1: number; side: 1 | -1; from: number; to: number; top: number }
 export const HOMES: readonly Home[] = [{ id: 'home south', x0: -57.2, x1: -48.57, side: 1, from: 3.25, to: 9.55, top: 344.25 }, { id: 'home north', x0: -56.4, x1: -51.1, side: -1, from: 3.25, to: 9.55, top: 353.25 }];
+/** the second part, the homes in the west: drawn from here on. He gets there once card.ts lets him (`walk`) */
+export const DRAWN = -109.3;
+/** the plain gate house at the west end: one storey over the street, no lantern house */
+export const WEST_GATE = { x: -104, half: 4.8, from: 3.35, to: 9.45, ceiling: 344.25, over: 345.05, roof: 351.05 } as const;
+const home = (id: string, x0: number, x1: number, side: 1 | -1, top: number): Home => ({ id, x0, x1, side, from: 3.25, to: 9.55, top });
+export const WESTERN: readonly Home[] = [
+  home('west s1', -99.2, -90.82, 1, 353.25), home('west s2', -90.58, -84.42, 1, 350.25), home('west s3', -84.18, -78.82, 1, 344.25), home('west s4', -78.58, -72.42, 1, 350.25), home('west s5', -72.18, -66.8, 1, 350.25),
+  home('west n1', -99.2, -91.07, -1, 350.25), home('west n3', -80.83, -74.67, -1, 344.25), home('west n4', -74.43, -66.8, -1, 344.25),
+];
+/** between n1 and n3 the city's house is taken out: open from the street to the edge */
+export const YARD = { x0: -91.07, x1: -80.83 } as const;
+/** the plank way from the low roof in the south to the one in the north: [x, q] of its ends, half its width, how high one walks */
+export const ROOFWAY = { from: [-81.7, 3.5], to: [-78.4, -3.5], half: .62, up: 344.36 } as const;
 /** no house on either side */
 export const GAP = { x0: -48.57, x1: -33.8 } as const;
 /** the studio's frames: a fin on each side from `from` to `to` metres off the middle line, and a beam across */
@@ -34,16 +47,18 @@ export const RAILS: readonly Rail[] = [
   { side: -1, x0: HOMES[1]!.x1 + .05, x1: WARDS.x - WARDS.half }, { side: -1, x0: WARDS.x + WARDS.half, x1: 33.7 },
   // the slot between the gate house and the home beside it
   { side: -1, x0: -57.2, x1: -56.4 },
+  // the yard in the west
+  { side: -1, x0: YARD.x0 + .03, x1: YARD.x1 - .03 },
 ];
 export const railAt = ({ side, x0, x1 }: Rail): { x: number; z: number; long: number } => ({ x: (x0 + x1) / 2, z: MID + side * EDGE, long: x1 - x0 });
 export const RAIL_HIGH = 1.16;
 /** The net under the edge: what the wind takes from the street lands there, and whoever steps through an opening in the railing. `down` under the deck, from
  *  the edge to `out` metres off the middle line, and its rim is as high as a railing. Not where the screen hangs, nor under the way to the White Wards */
 export const NET = { down: 1.3, from: HALF, out: 12.5, rim: 1.1 } as const;
-export const NETS: readonly Rail[] = [{ side: 1, x0: GAP.x0 - .2, x1: 15.4 }, { side: -1, x0: HOMES[1]!.x1 - .2, x1: -6.6 }];
+export const NETS: readonly Rail[] = [{ side: 1, x0: GAP.x0 - .2, x1: 15.4 }, { side: -1, x0: HOMES[1]!.x1 - .2, x1: -6.6 }, { side: -1, x0: YARD.x0 - .4, x1: YARD.x1 + .4 }];
 /** the openings in the railing, each with four steps down to the net: the middle of each, and half its width */
 export const HATCH = 0.7;
-export const HATCHES: readonly { side: 1 | -1; x: number }[] = [{ side: 1, x: -39 }, { side: -1, x: -45 }, { side: 1, x: 9.8 }, { side: -1, x: -11.4 }];
+export const HATCHES: readonly { side: 1 | -1; x: number }[] = [{ side: 1, x: -39 }, { side: -1, x: -45 }, { side: 1, x: 9.8 }, { side: -1, x: -11.4 }, { side: -1, x: -85.2 }];
 /** the railing in its pieces, without the openings */
 export const RAIL_PIECES: readonly Rail[] = RAILS.flatMap((r) => { const cut = HATCHES.filter((h) => h.side === r.side && h.x > r.x0 && h.x < r.x1).sort((a, b) => a.x - b.x), out: Rail[] = []; let x = r.x0; for (const h of cut) { out.push({ side: r.side, x0: x, x1: h.x - HATCH }); x = h.x + HATCH; } return [...out, { side: r.side, x0: x, x1: r.x1 }]; });
 /** a place on the deck */

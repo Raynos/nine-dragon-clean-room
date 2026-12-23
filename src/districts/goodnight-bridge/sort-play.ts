@@ -31,7 +31,7 @@ export function sorting(o: Zone): Running {
     };
     if (!o.plays(playing, (how) => { if (how === 'done') result(q); })) return;
     on = true; blows = 0; row.mend?.(); row.wood = new Map(q.wood); game.put({ at: START, facing }); mmo.note({ type: 'say', text: 'Strike the balsa. It rocks when the wind comes.' }); shows();
-    row.struck = (id) => { const is = q.strikes(id); if (is === 'breaks') { if (q.over) { game.sound('gong'); o.soon(); } } else if (is) { game.sound('ui_deny'); mmo.note({ type: 'say', text: 'That one was oak. Five seconds.' }); } };
+    row.struck = (id) => { const is = q.strikes(id); if (is === 'breaks') { if (q.over) { game.sound('gong'); o.soon(); } } else if (is) { game.sound('ui_deny'); mmo.note({ type: 'say', text: 'That one was oak. Eight seconds.' }); } };
   };
   const result = (q: Sort): void => {
     const was = saved.best[ID], medal = medalOf({ medals: TIMES }, q.t), day = o.clock.day(), key = (m: string): string => `${ID}.${m}`; let xp = 0, coins = 0;

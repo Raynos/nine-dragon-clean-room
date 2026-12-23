@@ -4,7 +4,7 @@
 import type { Medal } from '../../life/rivets';
 
 /** s that a blow on oak costs, and at most so many seconds for each medal. (Reckoned from the gusts, one in about 11 s; not played yet) */
-export const WRONG = 5, TIMES: Readonly<Record<Medal, number>> = { bronze: 55, silver: 36, gold: 22 };
+export const WRONG = 8, TIMES: Readonly<Record<Medal, number>> = { bronze: 55, silver: 36, gold: 22 };
 export type Wood = 'balsa' | 'oak';
 /** half of them balsa, dealt anew */
 export function deal(ids: readonly string[], dice: () => number): Map<string, Wood> {

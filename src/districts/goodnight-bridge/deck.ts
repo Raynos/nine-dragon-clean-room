@@ -4,7 +4,7 @@ import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { p, plain } from '../../look/things/make';
-import { DECK, FROM, HATCH, HATCHES, MID, NET, NETS, RAIL_HIGH, RAIL_PIECES, SCREEN, TO, railAt, spot } from './where';
+import { DECK, DRAWN, HATCH, HATCHES, MID, NET, NETS, RAIL_HIGH, RAIL_PIECES, SCREEN, TO, railAt, spot } from './where';
 
 const PLATE: Paint = p('metal-sheet', [.5, .52, .52], { wet: .55, grime: .7 }), KERB: Paint = p('metal-flaking', [.78, .62, .2], { wet: .4, grime: .8 }), GREEN: Paint = p('metal-flaking', [.34, .62, .54], { wet: .35, grime: .55 }), WIRE: Paint = p('metal-flaking', [.7, .7, .68], { wet: .3, grime: .4 }), BAR: Paint = p('metal-flaking', [.36, .36, .36], { wet: .6, grime: .6 }), CORD: Paint = plain([.07, .16, .15]), GRIP: Paint = p('wood-planks', [.95, .62, .38], { wet: .3, grime: .5 });
 /** the grating: two strips along the bridge, `q` metres off its middle line, .7 m wide */
@@ -14,10 +14,10 @@ export const fromBelow = (x: number): number => Math.max(.16, 1 - Math.max(0, Ma
 
 /** the plates, into the street's wet floor */
 export function plates(wet: Shape): void {
-  const r = dice(907), step = 2.8, n = Math.round((TO + .4 - FROM) / step), long = (TO + .4 - FROM) / n;
+  const r = dice(907), step = 2.8, n = Math.round((TO + .4 - DRAWN) / step), long = (TO + .4 - DRAWN) / n;
   const flat = (x0: number, x1: number, q0: number, q1: number, up: number, paint: Paint): void => wet.quad(spot(x0, q1, up), spot(x1, q1, up), spot(x1, q0, up), spot(x0, q0, up), paint, { u0: x0, v0: q0 });
   for (let i = 0; i < n; i++) {
-    const a = FROM + i * long, b = a + long;
+    const a = DRAWN + i * long, b = a + long;
     flat(a, b, -10, 10, .006, p('metal-sheet', [.12, .12, .12], { wet: .4, grime: .9 }));
     // between the strips the plates lie across the way, outside of them along it. Feet have worn the middle bright
     for (const [q0, q1] of [[-2.66, -.9], [-.88, .88], [.9, 2.66], [3.44, 5.6], [5.62, 7.8], [7.82, 9.74], [-5.6, -3.44], [-7.8, -5.62], [-9.74, -7.82]] as const) {
@@ -29,7 +29,7 @@ export function plates(wet: Shape): void {
 }
 /** the bars of the strips, a kerb at each edge, and the plates' bolts beside the way */
 export function bars(s: Shape): void {
-  for (const q of GRATES) { for (const e of [-.36, .36]) s.box(spot(FROM, q + e - .02, .008), spot(TO + .4, q + e + .02, .03), BAR); for (let x = FROM; x < TO + .3; x += .14) s.box(spot(x, q - .35, .008), spot(x + .03, q + .35, .028), BAR, { skip: 'y' }); }
+  for (const q of GRATES) { for (const e of [-.36, .36]) s.box(spot(DRAWN, q + e - .02, .008), spot(TO + .4, q + e + .02, .03), BAR); for (let x = DRAWN; x < TO + .3; x += .14) s.box(spot(x, q - .35, .008), spot(x + .03, q + .35, .028), BAR, { skip: 'y' }); }
 }
 /** down to the net, .33 m each. (With three the last was .41 m, and he did not always get up it) */
 const STEPS = 4;

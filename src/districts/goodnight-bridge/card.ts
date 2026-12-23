@@ -13,21 +13,23 @@
 //   Sound      wind over an open edge, the deck's hum, the show from below, a saw.
 import type { Card } from '../../zone/city/district';
 import type { Mark } from '../../../pages/one/types';
-import { COVERED, DECK, EAST, FROM, MID, NET, SQUARE, TO, WARD, WARDS, WEST, spot } from './where';
+import { COVERED, DECK, DRAWN, EAST, FROM, MID, NET, SQUARE, TO, WARD, WARDS, WEST, spot } from './where';
 const RAD = Math.PI / 180, mark = (x: number, q: number, turn: number): Mark => { const [a, y, z] = spot(x, q, .05); return { at: { x: a, y, z }, facing: turn * RAD }; };
 export const card: Card = {
   id: 'goodnight-bridge', number: 22, name: 'Goodnight Bridge',
-  box: { min: { x: FROM - .4, y: 300, z: COVERED.z0 }, max: { x: 56, y: 392, z: -46 } },
+  box: { min: { x: DRAWN - .4, y: 300, z: COVERED.z0 }, max: { x: 56, y: 392, z: -46 } },
   walk: [{ min: { x: FROM, y: DECK - 2, z: MID - NET.out - .3 }, max: { x: TO + .4, y: 362, z: MID + NET.out + .3 } }, { min: { x: COVERED.x0, y: DECK - 1, z: -109.2 }, max: { x: COVERED.x1, y: DECK + 3.4, z: -70 } }],
   ways: [
-    // the homes in the west and in the east are not dressed yet: no folder has these names
+    // the homes in the west are drawn but not open yet, those in the east are bare: no folder has these names
     { ...mark(FROM + .3, 0, WEST), wide: 6.7, high: 6.4, to: 'goodnight-bridge-west' }, { ...mark(TO + .1, 0, EAST), wide: 20, high: 5.2, over: 8, to: 'goodnight-bridge-east' },
     { ...mark(-3.7, -109 - MID, WARD), wide: 6, high: 3.6, to: 'white-wards' },
   ],
   // the plain gate house, the homes beside it, stalls, frames and studio, and the covered way's walls and roof. The decks stay the city's
-  covers: [{ min: { x: -67, y: DECK - .1, z: -71.7 }, max: { x: -48.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK - .1, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }, { min: { x: -6.7, y: DECK - .1, z: -107.6 }, max: { x: -1.1, y: DECK + 4, z: -70.9 } }],
+  covers: [{ min: { x: -109.2, y: DECK - .1, z: -71.7 }, max: { x: -48.4, y: 368, z: -50 } }, { min: { x: -34.6, y: DECK - .1, z: -70.6 }, max: { x: 34.5, y: 392, z: -50.6 } }, { min: { x: -6.7, y: DECK - .1, z: -107.6 }, max: { x: -1.1, y: DECK + 4, z: -70.9 } }],
+  // one low house in the west, whose place is the yard, and the bare beam over the street, whose place is the plank way. (The floors are felt anew)
+  gone: [{ min: { x: -91, y: DECK - .1, z: -70.7 }, max: { x: -80.9, y: 344.45, z: -64.1 } }, { min: { x: -82.2, y: 344.1, z: -65.7 }, max: { x: -77.1, y: 345.3, z: -56.3 } }],
   // the bare city's stalls, beams and signs would stand among ours, some of them in the way
-  unpainted: [{ min: { x: FROM, y: DECK - .3, z: -72 }, max: { x: TO + .5, y: 392, z: -50 } }],
+  unpainted: [{ min: { x: DRAWN, y: DECK - .3, z: -72 }, max: { x: TO + .5, y: 392, z: -50 } }],
   stops: { stop: 'Goodnight Bridge' },
   spots: { stop: mark(-47.6, -2.6, EAST), rise: mark(-46, 0, EAST), gap: mark(-42, 0, SQUARE), edge: mark(-42, 9, SQUARE), hall: mark(-31, 0, EAST), window: mark(-5.6, 8.7, SQUARE), wards: mark(WARDS.x, -8.9, WARD), east: mark(31, 0, WEST), gate: mark(-62, 0, EAST) },
 };

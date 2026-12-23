@@ -14,12 +14,15 @@ import { handStops } from './hands';
 import { PLAN } from './plan';
 import { stairFoot, stairStops } from './stair';
 import { studio, studioStops } from './studio';
+import { west, westStops } from './west';
+import { WEST_GATE } from './where';
+import { p } from '../../look/things/make';
 
 interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw?: number }
-export function byHand(b: Block): void { bars(b.walls); railings(b); nets(b.walls); poles(b.walls); gateHouse(b); homesAround(b); stairFoot(b); studio(b); coveredWay(b); }
+export function byHand(b: Block): void { bars(b.walls); railings(b); nets(b.walls); poles(b.walls); gateHouse(b); gateHouse(b, WEST_GATE, 401, p('wood-planks', [.3, .62, .5], { grime: .6, wet: .35 })); homesAround(b); west(b); stairFoot(b); studio(b); coveredWay(b); }
 /** what gives way: the nets, and furniture of balsa */
 export const softsOf = (): Soft[] => [...netFloors().map((b, i): Soft => ({ ...b, id: `goodnight-bridge net ${i}`, kind: 'net' })), ...balsa()];
 /** what of ours one bumps into, stands on or hides behind */
-export const solidsOf = (): Flat[] => [...deckStops(), ...studioStops(), ...gateStops(), ...stairStops(), ...handStops().map(({ at: [x, y, z], half: [hx, hy, hz], turn }) => ({ x, y: y + hy, z, hx, hy, hz, yaw: turn * Math.PI / 180 }))];
+export const solidsOf = (): Flat[] => [...deckStops(), ...studioStops(), ...gateStops(), ...stairStops(), ...westStops(), ...handStops().map(({ at: [x, y, z], half: [hx, hy, hz], turn }) => ({ x, y: y + hy, z, hx, hy, hz, yaw: turn * Math.PI / 180 }))];
 const stops = ({ yaw = 0, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
 export const shapes: Shapes = () => { const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); plates(look.wet); return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2 && q.hy > .2).map((q) => ({ ...q, yaw: q.yaw ?? 0 }))], ground: { solids: [...own.map(stops), ...oak()] } }; };

@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { PROPS, openProps } from '../../look/catalogue/catalogue';
 import { LANE_PROPS, openLane } from '../../look/catalogue/lane';
 import { STREET, THEATRE, openStreet, openTheatre } from '../../look/catalogue/red-door';
+import { HANGING_VILLAGE, openHangingVillage } from '../../look/catalogue/hanging-village';
 import { WEST_MARKET, openWestMarket } from '../../look/catalogue/west-market';
 import type { Props } from '../../look/catalogue/catalogue';
 import { Green } from '../../look/green/green';
@@ -19,14 +20,18 @@ export const HANDS: readonly Hand[] = [
   // the window: seats for those who look down at the square
   ['market-bench', -9.4, 7.7, 0], ['market-bench', -3.2, 7.7, 0], ['red-stool', -6.2, 7.6, 0], ['tea-cart', -9.6, 5.1, N],
   ['shadow-screen', 3.6, -3.2, 0], ['folding-screen', 8.2, 3.2, N], ['folding-screen', 9.6, 3.1, 176], ['pipa', 13.6, -3.1, 0], ['erhus', 14.6, -3.1, 10], ['red-robe', 19.4, -3.7, 0, 1], ['blue-robe', 20.4, -3.7, 0, 1], ['costume-rail', 24.6, 3.1, N], ['round-table', 28.4, 2.7, 0], ['stool', 27.6, 2.7, 0], ['stool', 29.2, 2.7, 0], ['spotlight', 32.2, -3.3, E],
+  // the yard in the west: hens and pigeons, a pump, the neighbours' shrine, chairs that look down
+  ['street-shrine', -90.45, -5.1, E], ['hen-coop', -90.3, -8.1, E], ['pigeon-loft', -81.5, -7.6, W], ['hand-pump', -81.4, -4.3, W], ['buckets', -82.1, -5.1, 0], ['buckets', -81.5, -5.4, 40], ['firewood', -90.7, -6.9, E], ['weighed-tarp', -88, -4.4, 8], ['cane-chair', -87.4, -8.9, N], ['cane-chair', -86.6, -8.8, 168], ['camellia-pot', -90.6, -3.7, 0], ['kumquat-pot', -90.55, -9.3, 0],
+  // the street in the west
+  ['bicycle', -96.6, 2.92, 0], ['kumquat-pot', -91, 2.85, 0], ['cane-chair', -82.6, 2.9, N], ['cane-chair', -76.6, -2.9, 10], ['camellia-pot', -75.2, -2.85, 0], ['carry-basket', -73.6, 2.85, 0],
 ];
-const SOFT = new Set(['poster-stand', 'rope-coils', 'red-robe', 'blue-robe', 'pipa', 'erhus', 'masks', 'stool', 'red-stool']);
-const SIZES = { ...PROPS, ...WEST_MARKET, ...LANE_PROPS, ...STREET, ...THEATRE } as unknown as Readonly<Record<string, { size: readonly number[] }>>;
+const SOFT = new Set(['weighed-tarp', 'buckets', 'carry-basket', 'poster-stand', 'rope-coils', 'red-robe', 'blue-robe', 'pipa', 'erhus', 'masks', 'stool', 'red-stool']);
+const SIZES = { ...PROPS, ...WEST_MARKET, ...LANE_PROPS, ...STREET, ...THEATRE, ...HANGING_VILLAGE } as unknown as Readonly<Record<string, { size: readonly number[] }>>;
 export const handStops = (): { at: [number, number, number]; half: [number, number, number]; turn: number }[] => HANDS.filter(([n]) => !SOFT.has(n)).map(([n, x, q, turn, up = 0]) => { const [w = 1, h = 1, d = 1] = SIZES[n]!.size; return { at: [x, DECK + up, MID + q], half: [w / 2, h / 2, d / 2], turn }; });
 /** one mesh for each set and each 32 m; a pause after every few pieces */
 export async function hands(all: readonly Hand[] = HANDS): Promise<THREE.Mesh[]> {
   const out: THREE.Mesh[] = []; let since = performance.now(); const breath = async (): Promise<void> => { if (performance.now() - since > 5) { await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); } };
-  for (const [facts, open] of [[WEST_MARKET, openWestMarket], [LANE_PROPS, openLane], [PROPS, openProps], [STREET, openStreet], [THEATRE, openTheatre]] as const) {
+  for (const [facts, open] of [[WEST_MARKET, openWestMarket], [LANE_PROPS, openLane], [PROPS, openProps], [STREET, openStreet], [THEATRE, openTheatre], [HANGING_VILLAGE, openHangingVillage]] as const) {
     const tiles = new Map<number, Hand[]>(); for (const h of all) if (h[0] in facts) { const k = Math.floor(h[1] / 32); tiles.set(k, [...(tiles.get(k) ?? []), h]); } if (!tiles.size) continue;
     const props = await (open as () => Promise<unknown>)() as Props<string>; for (const mine of tiles.values()) { const g = new Green(); for (const [n, x, q, turn, up = 0] of mine) { g.at([x, DECK + .015 + up, MID + q], turn, () => { props.put(g, n); }); await breath(); } const m = props.mesh(g); m.castShadow = false; m.receiveShadow = true; out.push(m); await breath(); }
   }
