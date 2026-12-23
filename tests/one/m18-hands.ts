@@ -36,7 +36,7 @@ export const hands18: Plays = {
       if (back || flat(h, w.pos) < 1.4) go(to, 0.1); else go({ x: Math.sign(w.pos.x) * 0.6, y: 0, z: 8.2 }, 0.3); return;
     }
     if (id === 'climb') { // up over the crates, and out through the floor above
-      const from = degOf(h); if (from < CLIMB.crates - 5.5) { go(round(h, beside(CLIMB.crates, 2.4, -0.9))); return; } const i = h.y < 0.9 ? 0 : h.y < 1.9 ? 1 : h.y < 2.85 ? 2 : 3, to = [beside(CLIMB.crates, 1.2, -0.9), beside(CLIMB.crates, 0.1, -0.9), beside(CLIMB.crates, -1.1, -0.9), beside(CLIMB.crates, -2.6, -0.9)][i]!; go(to); if (g.hero.grounded && n.t - n.pressed > 0.5) { n.pressed = n.t; hand.press('jump'); } else if (n.t - n.pressed > 0.25) hand.release('jump'); return;
+      const from = degOf(h); if (from < CLIMB.crates - 5.5) { go(round(h, beside(CLIMB.crates, 1.6, -0.9))); return; } const i = h.y < 0.9 ? 0 : h.y < 1.9 ? 1 : h.y < 2.85 ? 2 : 3, to = [beside(CLIMB.crates, 1.2, -0.9), beside(CLIMB.crates, 0.1, -0.9), beside(CLIMB.crates, -1.1, -0.9), beside(CLIMB.crates, -2.6, -0.9)][i]!; go(to); if (g.hero.grounded && n.t - n.pressed > 0.5) { n.pressed = n.t; hand.press('jump'); } else if (n.t - n.pressed > 0.25) hand.release('jump'); return;
     }
     if (id === 'lift') { // he waits for it at the gap in the rail
       const { weight } = p as unknown as { weight: { y: number; up: boolean } }, s = gives.get(p)!, edge = at(CLIMB.weight.deg, RING.rail + 0.25), mid = at(CLIMB.weight.deg, CLIMB.weight.r), top = RING.storey * (1 + CLIMB.floors), jump = (): void => { if (g.hero.grounded && n.t - n.pressed > 0.6) { n.pressed = n.t; hand.press('jump'); } }; if (n.t - n.pressed > 0.2) hand.release('jump');
@@ -44,7 +44,7 @@ export const hands18: Plays = {
     }
     if (id === 'loud') {
       const { soft, word, spear } = p as unknown as { soft: Soft; word: boolean; spear: boolean }, bot = bots.get(p)!; if (p.hands === 'none') return; const sway = [...soft.sway.keys()].sort((a, b) => flat(a.pos, h) - flat(b.pos, h))[0]; if (soft.offer) { tap(0.3); return; } if (sway && flat(sway.pos, h) < 6) { go(sway.pos, 1); return; }
-      if (spear && n.t - n.pressed > 0.5) { n.pressed = n.t; hand.move.x = 1; hand.tap('dodge'); return; } void word; hand.now -= 1 / 60; bot.think(); look.yaw = bot.look.yaw; look.pitch = bot.look.pitch; return;
+      if (spear && n.t - n.pressed > 0.5) { n.pressed = n.t; hand.move.x = 1; hand.tap('dodge'); return; } const round31 = (p as { to?: Vec | null }).to; if (round31) { go(round(h, round31)); return; } void word; hand.now -= 1 / 60; bot.think(); look.yaw = bot.look.yaw; look.pitch = bot.look.pitch; return;
     }
     if (press === 'interact') { tap(); return; } const { to } = p as { to?: Vec | null }; if (p.hands !== 'none' && to && flat(h, to) > 0.3) go(LANDINGS.includes(id) ? round(h, to) : to);
   },
