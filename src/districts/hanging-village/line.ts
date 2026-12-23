@@ -16,11 +16,11 @@ export const LINE_RACE: RaceAt = {
       // the stair's landing over the third row, and the planks at its head
       gate(LANDINGS[5]!.x + .7, LANDINGS[5]!.y, LANDINGS[5]!.z, NORTH), gate(-175.6, floorOf(4), -118.8, SOUTH, 1.7),
     ],
-    medals: { gold: 26, silver: 34, bronze: 50 },
+    /* (by keys 17.6 s, three of them lost to a hook that bit at the second press) */ medals: { gold: 19, silver: 25, bronze: 38 },
   },
   // (both beside the stair: along the rows a tin roof hangs over the planks, and no line goes up past it. Each hangs ahead of whoever runs north: one straight over him is not offered. Each hangs a metre higher than
   //  in other races, and he comes down deep in the row, so that he is high enough where he crosses the rail; south of the counters, and not at the stair's foot: the roof of the mender's stall stops him there in the air. The upper one hangs north of the lower row's roof, so that he sees it from that row's open end)
   stands: STANDS, posts: [post('second', 1, -173.85, -121.2, [-175.8, -118.2]), post('third', 2, -173.75, -123.2, [-175.8, -117.8], 4.7)], by: [null, null, 'line-second', 'line-third', null, null], ahead: 2, prize: 'roof-boots',
 };
-/** false: nobody has run it by the keys yet, and it is offered to nobody (tools/walks/hanging-village.mjs turns it on for itself) */
-export const TRIED: boolean = false;
+/** false: it is offered to nobody. (Run by the keys on 23 December 2026: tools/walks/hanging-village.mjs) */
+export const TRIED: boolean = true;

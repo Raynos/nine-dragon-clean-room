@@ -1,6 +1,6 @@
 // The Hanging Village, for somebody of level 14: he comes by the travel stop, buys scrap from the mender at the head of the third row, beats the patrol on
 // the second street's fourth floor and is paid, opens all six hidden things, runs the race "A new line" up the rows by two irons and the stair, leaps at the stair's open side and off the topmost planks, and comes back.
-export const save = 'after-mission-6', as = { level: 14, coins: 400 }, brings = ['src/zone/parts/jobs.ts'], reads = [['src/districts/hanging-village/line.ts', 'TRIED: boolean = false', 'TRIED: boolean = true']];
+export const save = 'after-mission-6', as = { level: 14, coins: 400 }, brings = ['src/zone/parts/jobs.ts'];
 const D = 'hanging-village', row = (n) => 333.5 + 6.25 * n;
 /** by its contract: the jobs come by themselves, and which one he has just now is chance */
 const takes = (w, id) => w.p.evaluate(async ([at, d, job]) => { const { default: jobs } = await import(at); window.one.visit.file.hero.get(jobs).on = { [d]: { id: job, have: 0 } }; }, [w.brings[brings[0]], D, id]);
