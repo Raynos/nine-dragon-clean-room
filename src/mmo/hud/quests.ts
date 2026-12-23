@@ -6,24 +6,28 @@ import { h } from './dom';
 import { Pane, type Act, type Hold, type Row } from './pane';
 
 const HEADS: Record<QuestState, string> = { ready: 'Done: go back for your pay', running: 'Running', new: 'To be had', done: 'Over' }, ORDER: readonly QuestState[] = ['ready', 'running', 'new', 'done'];
-const KIND: Record<Quest['kind'], string> = { side: 'Side quest', contract: 'Contract', activity: 'Activity', event: 'Event' };
+const KIND: Record<Quest['kind'], string> = { main: 'Main quest', side: 'Side quest', contract: 'Contract', activity: 'Activity', event: 'Event' };
 
-/** the one he follows, as the tracker shows it: the first that is ready or runs, if he has chosen none */
-export function followed(mmo: Mmo): Quest | null {
-  const open = mmo.quests.filter((q) => q.state === 'running' || q.state === 'ready'); return open.find((q) => q.id === mmo.followed) ?? open.find((q) => q.state === 'ready') ?? open[0] ?? null;
+/** what the tracker shows: the main quest first, whatever he follows, and then the one he has chosen; or else the first that is ready or runs */
+export function tracked(mmo: Mmo): readonly Quest[] {
+  const open = mmo.quests.filter((q) => q.state === 'running' || q.state === 'ready'), main = open.find((q) => q.kind === 'main'), rest = open.filter((q) => q !== main), one = rest.find((q) => q.id === mmo.followed) ?? rest.find((q) => q.state === 'ready') ?? rest[0];
+  return [main, one].filter((q) => q !== undefined);
 }
-export const asTask = (q: Quest): Task => ({ id: q.id, kind: q.kind === 'contract' ? 'contract' : 'side', name: q.name, at: q.at ?? null, lines: q.state === 'ready' ? [{ text: q.from ? `Go back to ${q.from}` : 'Go back for your pay' }] : q.lines });
+/** the one he follows: what he has chosen, or the first of those */
+export const followed = (mmo: Mmo): Quest | null => { const all = tracked(mmo); return all.find((q) => q.id === mmo.followed) ?? all[0] ?? null; };
+export const asTask = (q: Quest): Task => ({ id: q.id, kind: q.kind === 'main' || q.kind === 'contract' ? q.kind : 'side', name: q.name, at: q.at ?? null, lines: q.state === 'ready' ? [{ text: q.from ? `Go back to ${q.from}` : 'Go back for your pay' }] : q.lines });
 
 export class QuestPane extends Pane {
   constructor(private readonly mmo: Mmo, still: Hold, closes: () => readonly string[]) { super('Quest log', still, closes); this.root.classList.add('quests'); this.head.textContent = 'Quest log'; }
   /** a contract that stands in the tracker by itself */ private told(id: string): boolean { return !this.mmo.quests.some((q) => q.id === id) && this.mmo.tasks.some((t) => t.id === id); }
   /** the quests, and what the camps and contracts have put into the tracker */
-  private get all(): readonly Quest[] { const { quests, tasks } = this.mmo; return [...quests, ...tasks.filter((t) => !quests.some((q) => q.id === t.id)).map((t): Quest => ({ id: t.id, name: t.name, kind: t.kind === 'contract' ? 'contract' : t.kind === 'event' ? 'event' : 'side', state: 'running', lines: t.lines, at: t.at ?? null, ...(t.pays ? { pays: t.pays } : {}) }))]; }
+  private get all(): readonly Quest[] { const { quests, tasks } = this.mmo; return [...quests, ...tasks.filter((t) => !quests.some((q) => q.id === t.id)).map((t): Quest => ({ id: t.id, name: t.name, kind: t.kind === 'camp' ? 'side' : t.kind, state: 'running', lines: t.lines, at: t.at ?? null, ...(t.pays ? { pays: t.pays } : {}) }))]; }
   protected names(): readonly string[] { return this.mmo.areas.length ? ['Quests', 'Places'] : ['Quests']; }
   protected empty(): string { return 'Nothing taken on yet. Whoever has work for you has a gold mark over his head and on the map.'; }
   protected rows(): readonly Row[] {
     const { mmo } = this; if (this.tab === 1) return mmo.areas.map((a) => { const have = a.found.reduce((n, f) => n + f.have, 0), of = a.found.reduce((n, f) => n + f.of, 0); return { id: a.id, cls: a.id === mmo.area?.id ? 'in' : '', el: [h('div', '', h('b', '', a.name), ...(a.under ? [h('small', '', a.under)] : [])), ...(of ? [h('span', '', `${have}/${of}`)] : [])] }; });
-    const now = followed(mmo)?.id, all = this.all; return ORDER.flatMap((s) => all.filter((q) => q.state === s).map((q, i) => ({ id: q.id, cls: `${s}${q.id === now || this.told(q.id) ? ' here' : ''}`, ...(i ? {} : { head: HEADS[s] }), el: [h('div', '', h('b', '', q.name), h('small', '', q.area ?? KIND[q.kind])), ...(q.level ? [h('span', '', `Level ${q.level}`)] : [])] })));
+    const now = followed(mmo)?.id, all = this.all; const parts: readonly (readonly [string, readonly Quest[]])[] = [[KIND.main, all.filter((q) => q.kind === 'main')], ...ORDER.map((s) => [HEADS[s], all.filter((q) => q.state === s && q.kind !== 'main')] as const)];
+    return parts.flatMap(([head, quests]) => quests.map((q, i) => ({ id: q.id, cls: `${q.state}${q.id === now || this.told(q.id) ? ' here' : ''}`, ...(i ? {} : { head }), el: [h('div', '', h('b', '', q.name), h('small', '', q.area ?? KIND[q.kind])), ...(q.level ? [h('span', '', `Level ${q.level}`)] : [])] })));
   }
   protected about(id: string): { el: readonly (Node | string)[]; acts: readonly Act[] } {
     const { mmo } = this; if (this.tab === 1) {

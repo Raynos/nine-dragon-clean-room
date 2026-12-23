@@ -127,11 +127,15 @@ export class Run implements Tools {
     const at = this.to, { quest } = this; if (!at) return null; const running = this.step !== null, s = running ? this.quests.step(quest.id) : null, person = !running || (!!s && !!talkOf(s) && !this.act);
     // (the name goes while "Talk" stands at the same spot)
     const h = this.o.game.hero.pos, close = person && this.o.calm && Math.hypot(at.x - h.x, at.z - h.z) < SPEAKS + 0.3;
-    return { id: quest.id, kind: person ? 'giver' : 'goal', at, name: close ? '' : quest.name, level: quest.level, rim: running || undefined, ...(person ? { quest: running ? 'running' as const : 'new' as const } : {}) };
+    return { id: quest.id, kind: person ? 'giver' : 'goal', at, name: close ? '' : quest.name, level: quest.level, rim: running || quest.kind === 'main' || undefined, ...(person ? { quest: running ? 'running' as const : 'new' as const } : {}) };
   }
   private get lines(): Logged['lines'] { const s = this.quests.step(this.quest.id), n = this.act?.count?.(), text = s?.text || this.quest.steps.slice(0, s ? this.quest.steps.indexOf(s) : 0).reverse().find((x) => x.text)?.text; return text ? [{ text, ...(n ? { have: n.have, of: n.of } : {}) }] : []; }
   /** (kept back by another story: the giver is away, and the log says why) */ private get kept(): Logged | null { const { quest, story, quests } = this; return story.kept && !this.open && quests.open(quest) ? { id: quest.id, name: quest.name, kind: 'side', state: 'new', area: this.o.ground.name, lines: [{ text: story.kept }], at: null, level: quest.level } : null; }
-  get log(): Logged | null { return this.step === null ? this.kept : this.later ? null : { id: this.quest.id, name: this.quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: this.lines, at: this.to, level: this.quest.level }; }
+  /** (the main quest needs nobody who gives it: it stands there from when it is his turn, with its first step and the way to it) */
+  get log(): Logged | null {
+    const { quest } = this, main = quest.kind === 'main'; if (this.step === null && !(main && this.open)) return this.kept; if (this.later) return null;
+    return { id: quest.id, name: quest.name, kind: main ? 'main' : 'side', state: 'running', area: this.o.ground.name, lines: this.step === null ? [{ text: quest.steps[0].text }] : this.lines, at: this.to, level: quest.level };
+  }
 
   end(): void { this.off(); this.alone(false); this.act?.end?.(); this.act = null; this.on = false; this.o.game.extras.delete(this.after); this.scene(null); this.story.end?.(this); this.cast.stop(); this.props.stop(); }
 }

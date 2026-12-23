@@ -28,7 +28,8 @@ export default {
       const h = game.hero.pos, about = runs.filter((r) => r.street).map((r) => ({ r, d: r.away })).sort((a, b) => a.d - b.d)[0], says = about && about.d < TALKED ? about.r.street : null; if (city) { tells(says); return; } game.street?.(says);
       near = Infinity; for (const f of street.folk?.() ?? []) near = Math.min(near, Math.hypot(f.pos.x - h.x, (f.pos.y - h.y) * 2, f.pos.z - h.z));
     };
-    o.mmo.follows = (id) => { quests.track(id); said = ''; o.soon(); };
+    // (the city's part and the one of the district he is in run side by side, each with its own quests)
+    const book = `stories ${o.place}`, follows = (id: string | null): void => { quests.track(id); said = ''; o.soon(); };
     return {
       get shot() { for (const r of runs) { const s = r.shot; if (s) return s; } return undefined; },
       tick(dt) {
@@ -37,11 +38,11 @@ export default {
         for (const r of runs) r.tick(dt); o.offers(runs.flatMap((r) => r.offers()));
         // (of all he has begun, the step that is nearest: while it is near no mission offers to begin)
         const h = o.game.hero.pos, far = (p: Vec): number => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); o.middle(runs.flatMap((r) => (r.log?.state === 'running' && r.to) || []).sort((a, b) => far(a) - far(b))[0] ?? null);
-        const tracked = quests.save.tracked, all = runs.map((r) => ({ mark: r.mark, log: r.log })), marks = all.flatMap((r) => r.mark ?? []) as Mark[], logs = all.flatMap((r) => r.log ?? []) as Quest[], followed = logs.some((l) => l.id === tracked) ? tracked : logs.find((l) => l.state === 'running')?.id ?? null;
-        const is = JSON.stringify([marks, logs, followed]); if (is === said) return; said = is;
-        o.marks(marks); o.mmo.log('stories', logs); o.mmo.followed = followed;
+        const tracked = quests.save.tracked, all = runs.map((r) => ({ mark: r.mark, log: r.log })), marks = all.flatMap((r) => r.mark ?? []) as Mark[], logs = all.flatMap((r) => r.log ?? []) as Quest[], followed = tracked ?? null;
+        o.mmo.follows ??= follows; const is = JSON.stringify([marks, logs, followed]); if (is === said) return; said = is;
+        o.marks(marks); o.mmo.log(book, logs); o.mmo.followed = followed;
       },
-      end() { over = true; game.extras.delete(passes); if (city) tells(null); else game.street?.(null); for (const r of [...runs, ...later]) r.end(); o.mmo.log('stories', []); o.mmo.followed = null; o.mmo.follows = null; },
+      end() { over = true; game.extras.delete(passes); if (city) tells(null); else game.street?.(null); for (const r of [...runs, ...later]) r.end(); o.mmo.log(book, []); if (o.mmo.follows === follows) o.mmo.follows = null; },
     };
   },
 } satisfies Part;

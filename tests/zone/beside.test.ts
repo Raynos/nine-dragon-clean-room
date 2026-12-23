@@ -60,7 +60,7 @@ for (const n of [7, 20]) test(`after mission ${n}, everything to be had in an op
     for (const [name, p, word] of things) { asked++; const is = await offered(p); if (is === null || (word && is !== word)) silent.push(`${card.id}: ${name} says ${is ?? 'nothing'} at ${p.x}, ${p.y}, ${p.z}, in ${whose(p, null, cards)?.id ?? 'no box'}`); }
   }
   // (a story runs in its own district only: whoever has it to give stands there, or nobody could speak to him)
-  let givers = 0; for (const [path, get] of Object.entries(stories)) { const id = path.split('/').at(-2)!, c = CARDS.find((x) => x.id === id), { story } = await get(); if (!c?.open || !story || story.untried) continue; const p = await giverOf(story); if (!p) continue; givers++; const is = whose(p, null, cards)?.id; if (is !== id) silent.push(`${id}: whoever gives ${story.quest} stands at ${p.x}, ${p.y}, ${p.z}, in ${is ?? 'no box'}`); }
+  let givers = 0; for (const [path, get] of Object.entries(stories)) { const id = path.split('/').at(-2)!, c = CARDS.find((x) => x.id === id), { story } = await get(); if (!c?.open || !story || story.untried || /* (a street of its own, and none is left) */ story.inside === false) continue; const p = await giverOf(story); if (!p) continue; givers++; const is = whose(p, null, cards)?.id; if (is !== id) silent.push(`${id}: whoever gives ${story.quest} stands at ${p.x}, ${p.y}, ${p.z}, in ${is ?? 'no box'}`); }
   open.end(); console.info(`after mission ${n}: ${asked} places asked, ${givers} givers`); expect(silent).toEqual([]); expect(asked).toBeGreaterThan(60); expect(givers).toBeGreaterThan(4);
 }, 120_000);
 

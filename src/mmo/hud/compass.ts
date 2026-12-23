@@ -2,7 +2,7 @@
 // under it; then the quest with its goal and how far that is, and what else he has taken on.
 import type { Vec } from '../../core/hook';
 import type { Mmo } from '../state';
-import { asTask, followed } from './quests';
+import { asTask, tracked } from './quests';
 import { chart, sized, type Ground } from './chart';
 import { foesOf, warns } from './city-map';
 import { h, put, say } from './dom';
@@ -36,7 +36,7 @@ export class Compass {
     const asks = men.length === 1 && endless(men[0]) ? '' : duel ? event ?? `Beat ${men[0]!.name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} coming, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''; /* (never what the goal says already) */ say(this.fight, [todo ?? '', ...[...this.goal.children].map((q) => q.textContent ?? '')].some((q) => q.replace(/\.$/, '') === asks) ? '' : asks); this.fight.hidden = !this.fight.textContent;
   }
   private drawTasks(p: Vec): void {
-    const q = followed(this.mmo), tasks = [...(q ? [asTask(q)] : []), ...this.mmo.tasks].slice(0, 3);
+    const tasks = [...tracked(this.mmo).map(asTask), ...this.mmo.tasks].slice(0, 3);
     const far = (at?: Vec | null): string => (at ? `${Math.round(Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z))} m` : ''), is = JSON.stringify(tasks.map((t) => [t, far(t.at)])); if (is === this.tasksAre) return; this.tasksAre = is;
     this.tasks.replaceChildren(...tasks.map((t) => h('section', `${t.kind}${t.id === 'board' ? ' idle' : ''}`, h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', far(t.at))), ...t.lines.map((l) => h('p', l.done ? 'done' : l.above ? 'above' : '', h('span', '', l.text), ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))))));
   }
