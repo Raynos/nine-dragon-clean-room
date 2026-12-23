@@ -94,7 +94,7 @@ export class Fall implements Extra {
   }
   /** Where the orange lamp stands ("Follow the orange! Light the door."): it used to stand on the floor that was still shut. Beside the thing, and never in his way to it */
   get lamp(): Vec {
-    const { house: h } = this, own = h as unknown as Inside, { first } = this, flat = h.apart.section('flat'); if (h.part === 'fight' || (h.part === 'table' && !h.tabled)) return flat.world({ x: 7.4, y: 0, z: 0 });
+    const { house: h } = this, own = h as unknown as Inside, { first } = this, flat = h.apart.section('flat'); if (h.part === 'fight' || (h.part === 'table' && !h.tabled)) return flat.world({ x: 5.7, y: 0, z: 0 });
     if (first?.at && (h.part === 'table' || h.part === 'doors')) { const s = h.part === 'table' ? flat : h.apart.section('hall'), q = s.local(first.at); return s.world({ x: q.x + 1, y: q.y, z: q.z - Math.sign(q.z) * 1.1 }); }
     return first?.at && (h.part === 'dust' || h.part === 'cable') ? first.at : h.part === 'peng' && first ? own.inHall(2.6, 3, -0.6) : h.light;
   }
@@ -128,7 +128,9 @@ export class Fall implements Extra {
   /** Whoever he has left behind far above or a long way back goes with the house, and from the quiet floor on nobody is after him. (The page takes a beat for lost
    *  when the last men in it have been out of reach for twenty seconds, pages/one/alone.ts: on 22 December one guard with some life in him did that) */
   private rid(): void {
-    const { game, house: { part } } = this, p = game.hero.pos; if (!later(part, 'well')) return; const calm = later(part, 'quiet');
+    const { game, house: { part } } = this, p = game.hero.pos, { position: eye } = game.camera, { yaw } = game.cam;
+    // (the last of a lot may give up and walk off. Out of this house no way leads, and he stood there with his baton lit for as long as one looked: he goes when the lens is off him)
+    for (const f of [...game.fight.foes]) if (f.yielded && f.alive) { const x = f.pos.x - eye.x, z = f.pos.z - eye.z; if (-(x * Math.sin(yaw) + z * Math.cos(yaw)) < 0.55 * Math.hypot(x, z)) game.fight.remove(f); } if (!later(part, 'well')) return; const calm = later(part, 'quiet');
     for (const f of game.fight.foes) if (f.alive && (calm || f.pos.y > p.y + 8 || Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 26)) f.overboard();
   }
   /** Her one-word calls, each for a move he knows (the script): the word she shouts is the caption, and its English stands on the button for that move. It comes with the blow that this move answers and
@@ -151,6 +153,9 @@ export class Fall implements Extra {
       const p = this.game.hero.pos, far = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), doors = h.jams.filter((j) => !j.open && j.section === (part === 'table' ? 'flat' : 'hall')).map((j) => h.apart.section(j.section).world(j.at)).sort((a, b) => far(a) - far(b));
       return doors[0] ? { text: 'Cut the boards off the door', at: doors[0] } : null;
     }
+    // (one floor down the wall is gone, and there is nothing before him but the well: three landing rails, and then the corridor. "Down, 0 m" told nobody that he has to hook)
+    if (part === 'down' && this.game.hero.pos.y < BELOW) return { text: 'Hook the landing rail', at: h.rings[0]!.a };
+    if (part === 'well') { const r = this.rail; return r ? { text: 'Hook the landing rail', at: r } : { text: 'Drop to the corridor', at: h.light }; }
     if ((part === 'dust' || part === 'stair') && h.up.length) return { text: 'Beat the guards' };
     // (the floor by the far end opens when they are beaten, and they come when he is a few steps in; on the stair they come in lots)
     if (part === 'dust' && floor >= 0 && !own.folds.has(floor)) return { text: 'Go into the dust', at: own.inHall(0, floor, 0) };
@@ -161,13 +166,35 @@ export class Fall implements Extra {
     if (part === 'old' && own.beam && own.beamT < 1) return { text: 'Stop the beam', at: own.beam.at };
     return null;
   }
-  get prompt(): House['offer'] { return this.house.offer ?? (this.call && { press: this.call.press, text: this.call.text }); }
+  /** the next rail below him in the well that still holds */
+  private get rail(): Vec | null { const { house: h, game: { hero } } = this, on = h.apart.on(hero.pos)?.id; return h.rings.find((q) => q.a.y < hero.pos.y + 0.6 && h.apart.piece(q.ledge).solid && on !== q.ledge)?.a ?? null; }
+  /** the hook's button, while the rail he is sent to is the one in his sights */
+  private get hooks(): House['offer'] {
+    const { house: { part }, game: { hero } } = this, r = part === 'well' || part === 'down' ? this.rail : null, on = hero.hook; /* (past the last rail he may catch the corridor's edge with his hands, two metres over the floor, and hung there with no word how to get down) */ if (part === 'well' && !r && (hero.st === 'hang' || hero.st === 'climb')) return { press: 'dodge', text: 'Let go' }; return r && on && hero.st !== 'zip' && Math.hypot(on.x - r.x, on.y - r.y, on.z - r.z) < 0.4 ? { press: 'grapple', text: 'Hook' } : null;
+  }
+  get prompt(): House['offer'] { const { offer } = this.house; /* (the page writes "Hold E" before it: "Hold E Hold it" said nothing about the table) */ return (offer?.text === 'Hold it' ? { ...offer, text: 'Steady the table' } : offer) ?? this.hooks ?? (this.call && { press: this.call.press, text: this.call.text }); }
   /**
    * In the corridors a wall at his back would press the lens on to him. There it goes out behind the wall instead: the walls are drawn from inside only (dress.ts), and the doors on the side it
    * stands on are left out (`cutaway`). Floors and ceilings still count, so it looks no steeper than it can without going through one. Asked once a picture, before the lens is set
    */
   private close = 0;
+  /** The table is what counts in this room, and it stands against the brightest sky of the mission: from when the last man is down until they are off, its lantern burns three times as strong,
+   *  the sun catches their shoulders from outside, and some of it comes back from the walls */
+  private warm = 0;
+  private climax(l: { way: THREE.PointLight; rim: THREE.PointLight; bounce: THREE.PointLight }, dt: number): void {
+    const { house: h } = this, flat = h.apart.section('flat'), on = h.part === 'table' && !flat.lost ? 1 : h.part === 'fight' ? 0.35 : 0; this.warm += (on - this.warm) * Math.min(1, dt * 1.5); const k = this.warm;
+    l.way.intensity = 13 + 27 * k; l.way.color.setRGB(1, 0.2 + 0.2 * k, 0.016 + 0.1 * k); l.rim.intensity = 34 * k; l.bounce.intensity = 44 * k; if (k < 0.01) return;
+    const r = flat.world({ x: h.tableX + 3, y: 2.1, z: -1.6 }), b = flat.world({ x: h.tableX - 2.4, y: 2.3, z: 1.1 }); l.rim.position.set(r.x, r.y, r.z); l.bounce.position.set(b.x, b.y, b.z);
+  }
+  /** At the table the lens rises, draws back and looks down a little: from below they sat black against the sky, or behind the bar of his skills. `over`: 0 to 1, how far it is there */
+  private over = 0;
+  private atTable(): { rise: number; tilt: number; boom: number } | null {
+    const { house: h, game: { cam, hero: { pos: him } } } = this, by = h.below, there = h.part === 'table' && !h.tabled && Math.hypot(by.x - him.x, by.z - him.z) < 2.6; this.over += ((there ? 1 : 0) - this.over) * 0.06; if (this.over <= 0.01) return null;
+    // (upright, the button stands in the middle of the glass: the table comes to lie below it)
+    const tall = this.game.camera.aspect < 1; cam.riding = false; cutaway.z = 0; return { rise: 0.35 * this.over, tilt: (tall ? -0.03 : -0.2) * this.over, boom: 1 + (tall ? 0.1 : 0.25) * this.over };
+  }
   get shot(): { rise: number; tilt: number; boom?: number } | undefined {
+    const table = this.atTable(); if (table) return table;
     // (on the stair, until its second lurch, the corridor he fell out of hangs low over him: the house itself says how to look under it)
     const { stoops } = this.house; if (Math.abs(stoops.rise) > 0.002) { this.game.cam.riding = false; cutaway.z = 0; return stoops; }
     const { game: { cam, hero }, house } = this, inside = ['doors', 'dust', 'peng', 'cable'].includes(house.part), hall = house.apart.section('hall'), feet = hall.local(hero.pos), own = cam.pitch + cam.shot.tilt;
@@ -196,7 +223,7 @@ export class Fall implements Extra {
     // (floors, walls, furniture and lamps are dress.ts's: the view gets a house without lamps, without its plain people and without the block of light that shows the way)
     this.view ??= new ApartView(Object.create(house, { lamps: { value: [] }, light: { value: null }, people: { value: [] } }) as House, this.group(), { bare: true, shards: new THREE.Color(0.3, 0.22, 0.15) });
     worn.eye = game.cam.eye; this.view.draw(dt, game.hero.pos, game.camera); this.trickles(dt); swing.tick(house, dt, game.hero.pos); this.homes.draw(house, dt, this.beside.draw(dt)); worn.papers?.(house);
-    const l = lamps.get(game); if (l) { l.swings.position.copy(swing.near); l.swings.intensity = swing.lit ? 16 : 0; l.way.position.copy(swing.way); l.way.intensity = 13; }
+    const l = lamps.get(game); if (l) { l.swings.position.copy(swing.near); l.swings.intensity = swing.lit ? 16 : 0; l.way.position.copy(swing.way); this.climax(l, dt); }
   }
   /** all that the view draws hangs together, so that it goes together; the fog it turns is the real scene's */
   private own: THREE.Group | null = null; private fog: THREE.Scene['fog'] = null;
@@ -210,7 +237,7 @@ export class Fall implements Extra {
     for (const s of house.apart.sections) { for (const p of [...s.pieces, ...s.loads]) world.removeRigidBody(p.body); if (s.frame) world.removeRigidBody(s.frame); }
     world.removeRigidBody((house as unknown as Inside).bar); for (const r of house.rings) scene.place.anchors.removeBuilding(r.a.id);
     game.hero.empty(); game.hero.soft = null; game.cam.riding = false; cutaway.z = 0; game.fight.moves = this.moves as typeof game.fight.moves; game.extras.delete(this); falls.delete(game); worn.papers?.(null); this.homes.stop();
-    this.own?.removeFromParent(); game.scene.fog = this.fog; { const l = lamps.get(game); if (l) l.swings.intensity = l.way.intensity = 0; }
+    this.own?.removeFromParent(); game.scene.fog = this.fog; { const l = lamps.get(game); if (l) l.swings.intensity = l.way.intensity = l.rim.intensity = l.bounce.intensity = 0; }
   }
 }
 /** a storey of the house, and how far from him the lens stands in its corridors (m) */
@@ -219,8 +246,11 @@ const STOREY = 3.2, OUT = 3.1;
 const CABLE = { most: 0.25, left: 0.15 } as const;
 const falls = new WeakMap<Game, Fall>();
 /** The lamp that swings nearest to him, and the light on the way out. They hang in the place from the start, dark: one that comes later has every shader of the place made anew */
-const lamps = new WeakMap<Game, { swings: THREE.PointLight; way: THREE.PointLight }>();
-export function houseLamps(game: Game): void { const l = { swings: new THREE.PointLight(0xffb060, 0, 9, 1.7), way: new THREE.PointLight(0xff7a22, 0, 7, 1.6) }; lamps.set(game, l); game.scene.add(l.swings, l.way); }
+/** `rim` and `bounce` are for the old ladies' table alone: the evening's last sun on their shoulders, and what the pale walls give back */
+/** lower than this he is through the first floor (the kit's house begins at 50) */
+const BELOW = 48;
+const lamps = new WeakMap<Game, { swings: THREE.PointLight; way: THREE.PointLight; rim: THREE.PointLight; bounce: THREE.PointLight }>();
+export function houseLamps(game: Game): void { const l = { swings: new THREE.PointLight(0xffb060, 0, 9, 1.7), way: new THREE.PointLight(0xff7a22, 0, 7, 1.6), rim: new THREE.PointLight(0xff9a52, 0, 9, 1.5), bounce: new THREE.PointLight(0xffe2c4, 0, 11, 1.3) }; lamps.set(game, l); game.scene.add(l.swings, l.way, l.rim, l.bounce); }
 
 
 /** the old ladies' table: where in the flat it catches (m), how fast the house lets it slide (m/s, src/kit/bouts/house.ts), and how long it stays there (s) */

@@ -29,7 +29,7 @@ import { CART, Roof, ROOF } from '../../src/one/m6/roof';
 import { Run } from '../../src/one/run';
 import { City, Visit } from '../../src/zone/visit';
 
-type Ways2 = { stair?: 'leaves' | 'stays' | 'draws'; cart?: 'strikes' | 'lifts' | 'nothing'; exchange?: string; table?: 'leaves' };
+type Ways2 = { stair?: 'leaves' | 'stays' | 'draws'; cart?: 'strikes' | 'lifts' | 'nothing'; exchange?: string; table?: 'leaves'; theatre?: 'stands' };
 /** a place's game as the page has it, without a picture (pages/one/game.ts) */
 class Bare {
   readonly scene = new THREE.Scene(); readonly camera = new THREE.PerspectiveCamera(); readonly extras = new Set<never>(); readonly him = undefined; readonly pad = new KitPad(); look = { yaw: 0, pitch: -0.1 }; armed = true; line = null; zhen = undefined;
@@ -82,7 +82,7 @@ function player(id: string, g: Bare, p: Playing, how: Ways2): () => void {
         if (how.cart === 'lifts') { const to = { x: CART.at.x + CART.long + 0.9, y: 0, z: CART.at.z }; if (flat(to, hero.pos) > 0.5) go(to.x, to.z); p.use?.()?.press(); } return;
       }
       case 'open-room': case 'well': case 'corridor': case 'one-stair': case 'old-floors': { const { house } = Fall.of(g as unknown as Game, id, false); bot ??= new Faller(house as House, { fight, hero, place: fight.place }, 'well') as never; if (how.table && (house as House).part === 'table') { rest(); return; } lend(bot!); return; }
-      case 'theatre': { const { theatre } = p as Playing & { theatre: Theatre }; const b = (theBots.get(theatre) ?? theBots.set(theatre, rooms[0].bot(theatre, hero, 'well')).get(theatre))!; b.pad.now += M.tick; b.think(look); g.use = b.pad; return; }
+      case 'theatre': { const { theatre } = p as Playing & { theatre: Theatre }; if (how.theatre) { rest(); if (hero.pos.z > -2.5) go(0.85, -4); return; } const b = (theBots.get(theatre) ?? theBots.set(theatre, rooms[0].bot(theatre, hero, 'well')).get(theatre))!; b.pad.now += M.tick; b.think(look); g.use = b.pad; return; }
       case 'another-hand': rest(); go(5.4, 15.6); return;
       default: rest();
     }
@@ -132,6 +132,25 @@ describe('One More Cut', () => {
     expect(said[0]).toBe('Hold the table: 0:33'); expect(said).toContain('Last chance, hold the table: 0:20'); expect(black).toBe('The table slid over the edge'); expect(secs).toBeGreaterThan(50);
     // (the bar runs out, is full once more, and runs out again)
     expect(shares[0]).toBeGreaterThan(0.95); expect(shares.filter((v, i) => i > 0 && v > shares[i - 1]! + 0.5)).toHaveLength(1); expect(shares.at(-1)).toBeLessThan(0.05);
+  });
+  it('in the well it names the hook, the marker goes from rail to rail, and the button stands there when the rail is in his sights', { timeout: 100_000 }, async () => {
+    const rails: number[] = [], hooks = new Set<number>(); let past = false, left = 0;
+    await plays({}, { at: 'open-room', until: 'one-stair', secs: 150, enough: () => past, each: (g, id, p) => {
+      const { todo, prompt } = p as Playing & { todo?: { text: string; at?: Vec } | null; prompt?: { press: string } | null }, { part } = Fall.of(g as unknown as Game, id as 'well', false).house; if (part === 'doors') { past = true; left = g.fight.foes.filter((f) => f.alive && f.yielded).length; }
+      if (todo?.text !== 'Hook the landing rail') return; const y = +todo.at!.y.toFixed(1); if (rails.at(-1) !== y) rails.push(y); if (prompt?.press === 'grapple') hooks.add(y);
+    } });
+    expect(rails).toEqual([45.5, 42.7, 39.9]); expect([...hooks]).toEqual(rails); expect(left).toBe(0);
+    // (and whoever hangs by his hands over the corridor after the last one is told how to let go)
+    let said: unknown = null; await plays({}, { at: 'well', until: 'corridor', secs: 60, enough: () => said !== null, each: (g, id, p) => { const q = p as Playing & { prompt?: { press: string; text: string } | null; todo?: { text: string } | null }; if (q.todo?.text !== 'Drop to the corridor') return; const { st } = g.hero; Object.defineProperty(g.hero, 'st', { value: 'hang', configurable: true, writable: true }); const { prompt } = q; Object.defineProperty(g.hero, 'st', { value: st, configurable: true, writable: true }); said = prompt; void id; } });
+    expect(said).toEqual({ press: 'dodge', text: 'Let go' });
+  });
+  it('in the theatre the goal counts the seconds and the blows, and the black says which of them it was', { timeout: 60_000 }, async () => {
+    // (whoever stands on the aisle is hit three times; whoever nothing hits runs out of time)
+    for (const [spared, says] of [[false, 'The seats hit him three times'], [true, 'The bar gave way']] as const) {
+      const said: string[] = []; let black: unknown = null, first = 0;
+      await plays({ theatre: 'stands' }, { at: 'theatre', secs: 60, enough: () => black !== null, each: (_g, _id, p) => { const q = p as Playing & { theatre: Theatre; todo: { text: string; share: number }; black?: string }; if (spared) q.theatre.seats.list.length = 0; if (q.black) black = q.black; else { said.push(q.todo.text); first ||= q.todo.share; } } });
+      expect(black).toBe(says); expect(first).toBe(1); expect(said[0]).toBe('Get out: 0:34  ●●●'); expect(said.at(-1)).toContain(spared ? '0:01  ●●●' : '●○○');
+    }
   });
   interface In { folds: Set<number>; trailed: boolean; tabled: boolean; peng: boolean; floor: number; part: string; cable: { state: string }; beam: object | null; beamT: number; jams: { open: boolean; section: string }[]; apart: { section(id: string): { moving: boolean } } }
   const free: Record<string, (h: In) => boolean> = { fight: () => false, table: (h) => h.tabled && h.jams[0].open, doors: (h) => h.jams.every((j) => j.open), dust: (h) => h.floor < 0 || h.folds.has(h.floor), peng: (h) => h.peng, cable: (h) => h.floor !== 4 || h.cable.state === 'off', stair: (h) => h.trailed, old: (h) => !h.beam || h.beamT >= 1 };
