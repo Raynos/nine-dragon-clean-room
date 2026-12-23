@@ -48,7 +48,7 @@ export interface Card {
   /** its hidden climb: every district has one (climb.ts) */ climb?: Climb;
   /** Not in the city yet, as if there were no card: finished, but it waits for something. Take the line out and it is there */ waits?: true;
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
-  /** Travel stops: a spot's name, and the name on the sign that stands there: `{ stop: 'West Market' }`. Whoever has walked up to it can come back from any other */ stops?: Readonly<Record<string, string>>;
+  /** Travel stops: a spot's name, and the name on the sign that stands there: `{ stop: 'West Market' }`. From each of them one goes to any other */ stops?: Readonly<Record<string, string>>;
   /** Once he has finished that mission, this lies over the card (`settle`): another `walk`, other `spots`, pieces that are `gone` from then on, or, with
    *  `open: undefined`, a district that is shut for him. The enemies' floors stay those of the card without it.
    *  `then`: what lies over it after later missions, in their order. The last one he has finished counts, alone: each is written whole, as it differs from the card itself */ after?: Later & { then?: readonly Later[] };
@@ -96,7 +96,7 @@ export const away = (p: Vec, { min, max }: Box): number => Math.hypot(Math.max(m
 export const seen = ({ unseen = [] }: Pick<Card, 'unseen'>, { x, y, z }: Vec, was: boolean): boolean => !unseen.some(({ min, max }) => Math.min(x - min.x, max.x - x, y - min.y, max.y - y, z - min.z, max.z - z) > (was ? 1 : 0));
 
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });
-/** `?fence=0`, on a development server only: no district counts as open, nor after a mission (`after`). Then there is no border (edge.ts) and every spot is known, for whoever builds */
+/** `?fence=0`, on a development server only: no district counts as open, nor after a mission (`after`). Then there is no border (edge.ts), for whoever builds */
 export const FENCE = !(import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('fence') === '0');
 /** every card, those that wait too: the floors of the enemies and the hook points are felt for all of them, before their district is let in */
 export const EVERY: readonly Card[] = Object.values(cards);

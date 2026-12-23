@@ -1,8 +1,7 @@
 // He opens the page again where he stood in the city: every mark of every open district is still there for its camps, bosses and shops, which find them by name.
 import { expect, test } from 'vitest';
 import { CARDS, settle, whose } from '../../src/zone/city/district';
-import { knows } from '../../src/zone/city/known';
-import { came, firstAt, MARKS, marksFor, nearest, tells } from '../../src/zone/city/marks';
+import { came, firstAt, MARKS, marksFor, nearest } from '../../src/zone/city/marks';
 
 // (those that open only after a mission as well: a gang of Riverside slept through all of this, for only what is open from the start was looked at)
 settle(() => true);
@@ -24,14 +23,6 @@ test('his spot stays when the cards settle again, before and after a mission', (
 test('he never gets up where a keeper stands, behind a counter', () => {
   settle(() => true); const kept = CARDS.filter((c) => c.open).flatMap((c) => Object.entries(c.spots).filter(([k]) => /keeper/.test(k)).map(([k, m]) => [`${c.id}/${k}`, m.at] as const)), bad = kept.filter(([, at]) => nearest(at).at === at).map(([k]) => k); settle(() => false);
   expect(kept.length).toBeGreaterThan(2); expect(bad).toEqual([]);
-});
-test('he never gets up in a district he has not been told of, only in the one he was beaten in', () => {
-  const none = (): boolean => false, of = (at: unknown): string => { const c = CARDS.find((q) => Object.values(q.spots).some((m) => m.at === at))!; return c.partOf ?? c.id; }; settle(none);
-  const all = CARDS.filter((c) => c.open).flatMap((c) => Object.values(c.spots).map(({ at }) => ({ at, own: ((w) => w && (w.partOf ?? w.id))(whose(at, null)) }))), far = all.filter(({ at, own }) => { const to = of(nearest(at, none).at); return to !== own && !knows(to, none); });
-  expect(far).toEqual([]);
-  // (as things stand no open place is nearest to another one's ground, so here is one that is: between two of them, nearer to the untold)
-  const told = CARDS.filter((c) => c.open && !knows(c.partOf ?? c.id, none)), at = told.map(({ box: { min, max } }) => ({ x: (min.x + max.x) / 2, y: max.y + 60, z: (min.z + max.z) / 2 })).find((p) => !whose(p, null) && !knows(of(nearest(p).at), none))!; expect(at).toBeTruthy();
-  const near = nearest(at).at; expect(knows(of(nearest(at, none).at), none)).toBe(true); /* (and by the missions the city was opened with) */ tells(none); expect(nearest(at).at).not.toBe(near); tells(() => true); expect(nearest(at).at).toBe(near); tells(undefined);
 });
 // (23 December: on the way from the street to Temple Street by the map the square was laid out first, and then Temple Street, 2 s more)
 test('whoever travels by a name has the city built there, and not where he was, nor at the square', () => {

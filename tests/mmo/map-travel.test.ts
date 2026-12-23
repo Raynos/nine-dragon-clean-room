@@ -21,7 +21,7 @@ it('shuts before he sets off, so that the game goes on and the dark over his jou
   // (as the page's own cover: dark, the way, one step of the game, light)
   const covered = async (): Promise<void> => { dark = true; const was = steps; while (steps === was) await new Promise((r) => setTimeout(r, 1)); dark = false; };
   mmo.city = { open: ['dragon-gate'], done: () => false, him: { x: 0, z: 0, floor: 1, facing: 0, district: 'dragon-gate' }, goal: null, not: null,
-    stops: [{ id: 'there', name: 'There', district: 'dragon-gate', at: { x: 0, z: 0 }, found: true }], go: (id) => { seen.push(`${id}, ${held ? 'the map still open' : 'the map shut'}`); over = covered(); } } satisfies City;
+    stops: [{ id: 'there', name: 'There', district: 'dragon-gate', at: { x: 0, z: 0 } }], go: (id) => { seen.push(`${id}, ${held ? 'the map still open' : 'the map shut'}`); over = covered(); } } satisfies City;
   try {
     const map = new BigMap(mmo, 'm1', (on) => { held = on; }), root = map.root as unknown as El; map.turn(); map.wide(true); expect(held).toBe(true);
     const button = root.all('button').find((b) => b.textContent.endsWith(': There'))!; expect(button).toBeDefined(); button.dispatchEvent(new Event('click'));

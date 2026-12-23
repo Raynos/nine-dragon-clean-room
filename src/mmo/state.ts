@@ -73,7 +73,7 @@ export type Note =
   | { type: 'say'; text: string };
 
 /** A stop he can travel to from any other, once he has walked up to it. `at`: in the whole city's metres */
-export interface Stop { id: string; name: string; /** the district's folder */ district: string; at: { x: number; z: number }; found: boolean; /** m he is from it, if it is in the same place as he */ far?: number; /** one goes there by train */ train?: boolean; /** he stands at it */ here?: boolean }
+export interface Stop { id: string; name: string; /** the district's folder */ district: string; at: { x: number; z: number }; /** one goes there by train */ train?: boolean; /** he stands at it */ here?: boolean }
 /** What the map of the whole city shows of the game (src/mmo/hud/city-map.ts); the outlines and names are data */
 export interface City {
   /** the districts that are open, by their folders */ open: readonly string[]; /** has he finished that quest? */ done(quest: string): boolean;

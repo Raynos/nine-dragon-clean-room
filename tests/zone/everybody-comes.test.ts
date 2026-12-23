@@ -22,11 +22,9 @@ const { city } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { ci
 const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${city}.ways`))).buffer), nav = new TileNav();
 for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
 const zones = import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../../src/districts/*/zone.ts'), open = CARDS.filter((c) => c.open && `../../src/districts/${c.id}/zone.ts` in zones);
-/** The least level anybody has who comes there: a finished mission leaves him its own (src/zone/haul.ts), and before the one in `known` of its chart nothing names the district. Lower down
- *  his gangs come without their leader (grounds.ts, EASY), so a contract on a leader would never pay */
-const sheets = import.meta.glob<{ known?: Readonly<Record<string, string | true>> }>('../../src/districts/*/chart.json', { eager: true, import: 'default' }), { book } = new Visit(new City(null), null).quests;
-const least = (id: string): number => { const all = Object.values(sheets[`../../src/districts/${CARDS.find((c) => c.id === id)?.partOf ?? id}/chart.json`]?.known ?? {}); /* (a district's second street is known with the district) */ return all.length ? Math.min(...all.map((m) => (m === true ? 1 : book.get(m)!.level))) : 1; };
-const levelsOf = (id: string): number[] => process.env.LEVELS?.split(',').map(Number) ?? [...new Set([least(id), least(id) + 1, 8])];
+/** Everything is open from the first minute: whoever has just begun may come. (Lower down a gang comes without its leader: grounds.ts, EASY) */
+const sheets = import.meta.glob<{ levels: readonly [number, number] }>('../../src/districts/*/chart.json', { eager: true, import: 'default' }), least = (id: string): number => sheets[`../../src/districts/${CARDS.find((c) => c.id === id)?.partOf ?? id}/chart.json`]!.levels[0];
+const levelsOf = (id: string): number[] => process.env.LEVELS?.split(',').map(Number) ?? [...new Set([1, 3, least(id), least(id) + 1, 8])];
 /** Known, and being mended: district ids, with the reason and the row. This list only gets shorter: as long as a district stands here although it is right, its test is red */
 const KNOWN: readonly string[] = [];
 for (const card of open) (KNOWN.includes(card.id) ? test.fails : test)(`${card.id}: everybody comes, and the contract pays`, async () => {

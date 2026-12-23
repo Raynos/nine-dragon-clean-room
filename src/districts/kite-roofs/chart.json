@@ -2,7 +2,6 @@
   "number": 18,
   "name": "Kite Roofs",
   "levels": [16, 18],
-  "known": {"stop": "m6"},
   "floor": 0,
   "places": ["kite-ridge"],
   "over": 3,

@@ -20,7 +20,6 @@ import type { ArenaAt } from './open/arena';
 import type { TroubleAt } from './open/trouble';
 import type { WayOut } from './open/ways';
 import { CARDS } from './city/district';
-import { knows } from './city/known';
 import type { RaceAt } from '../life/race-posts';
 import type { RoundAt } from '../life/rivets';
 import type { BreathAt } from '../life/breaths';
@@ -184,9 +183,11 @@ export class Grounds {
   /** His contract still needs men of this gang: the next ones come to him too, or he would stand there with three of four. One he has not begun yet brings them only to
    *  whoever stands in their camp, and to a beginner only after a rest */
   private called(c: Camp): boolean { const job = this.ground.jobs.find((j) => this.on(j)), { min, max } = c.box, { x, y, z } = this.fight.hero.pos, within = x > min.x && x < max.x && y > min.y && y < max.y && z > min.z && z < max.z; return !!job && (this.on(job)!.have > 0 || (within && (!this.fresh || this.calm > IDLE))) && !job.work && !job.in && !job.deed && !(c.hard && this.fresh) && c.bands.some((b) => b.some((f) => job.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe))); }
+  /** his contract is on this gang's leader and nobody else: then he comes, to a beginner too, with one plain man. (Every district is open from the first minute: whoever took this one at level 1 waited for him in vain) */
+  private led(c: Camp): boolean { const job = this.ground.jobs.find((j) => this.on(j)), counts = (rank: string): boolean => !!job!.counts({ den: c.id, rank } as unknown as Foe); return !!job && !job.work && !job.in && !job.deed && counts('elite') && !counts('common'); }
   private band(c: Camp, level: number): DenFoe[] {
-    const { bands, hard } = c, n = this.save.bands[c.id] ?? 0; if (this.fresh && !hard) return this.half(c).men.map((f) => grown(f, level));
-    const hero = this.haul.level, ease = !hard && !this.ground.fixed, turn = bands.map((_, i) => bands[(n + i) % bands.length]), hers = ease && hero <= EASY.none ? turn.find((b) => !b.some(eliteOf)) ?? turn[0] : turn[0], strong = hers.find(eliteOf);
+    const { bands, hard } = c, n = this.save.bands[c.id] ?? 0, led = !hard && this.haul.level <= EASY.none && this.led(c); if (this.fresh && !hard && !led) return this.half(c).men.map((f) => grown(f, level));
+    const hero = this.haul.level, ease = !hard && !this.ground.fixed, turn = bands.map((_, i) => bands[(n + i) % bands.length]), hers = ease && hero <= EASY.none ? turn.find((b) => b.some(eliteOf) === led) ?? turn[0] : turn[0], strong = hers.find(eliteOf);
     const early = !!c.fewer && level < c.level, plain = early ? hers.map(eliteOf).lastIndexOf(false) : -1;
     return (ease && strong && hero <= EASY.one ? [strong, ...hers.filter((f) => f !== strong).slice(0, 1)] : hers.filter((_, i) => i !== plain)).map((f) => grown(f, level));
   }
@@ -228,7 +229,7 @@ export class Grounds {
   }
   /** s until this contract hangs there again (one that would take longer than any can is from another city's clock) */
   /** a link of a chain that is behind him, or that nobody offers yet */
-  private shut({ id, chain, warden }: Job): boolean { const { paid } = this.save; if (warden) return id in paid || this.visit.won.heads.includes(warden.id) || !this.due(warden); return !!chain && (id in paid || !!chain.or?.some((x) => x in paid) || !!chain.through?.some((d) => !CARDS.find((c) => c.id === d)?.open || !knows(d, (m) => this.visit.quests.done(m))) || (!!chain.after && !(chain.after in paid))); }
+  private shut({ id, chain, warden }: Job): boolean { const { paid } = this.save; if (warden) return id in paid || this.visit.won.heads.includes(warden.id) || !this.due(warden); return !!chain && (id in paid || !!chain.or?.some((x) => x in paid) || !!chain.through?.some((d) => !CARDS.find((c) => c.id === d)?.open) || (!!chain.after && !(chain.after in paid))); }
   /** The last contract hangs there for whoever has done two others here, or is strong enough. Where there is no board it comes by itself, and then he has to be both: nothing else comes until it is done */
   private due(w: Warden): boolean { const { ground: { jobs, board }, save: { paid }, haul: { level } } = this, some = jobs.filter((j) => !j.warden && j.id in paid).length >= ENOUGH; return board ? some || fits(w, level) : some && fits(w, level); }
   private rests(j: Job): number { if (this.shut(j) || (this.ground.closed && !this.on(j) && (this.camp(j)?.back ?? 0) > 0)) return Infinity; const left = (this.save.paid[j.id] ?? 0) - this.visit.city.clock.now; return left > 0 && left <= AGAIN ? left : 0; }

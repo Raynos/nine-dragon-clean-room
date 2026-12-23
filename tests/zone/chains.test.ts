@@ -7,7 +7,6 @@ import { UNIQUE_REWARDS } from '../../src/game/items';
 import { Set4 } from '../../src/one/m4/build';
 import { CARDS } from '../../src/zone/city/district';
 import type { Ground, Job } from '../../src/zone/grounds';
-import { knows } from '../../src/zone/city/known';
 import { pointsOf } from '../../src/zone/works';
 
 const zones = Object.values(import.meta.glob<{ zone?: Ground }>('../../src/districts/*/zone.ts', { eager: true })).flatMap((m) => (m.zone ? [m.zone] : [])), all = zones.flatMap((z) => z.jobs.map((j) => ({ j, z })));
@@ -25,9 +24,6 @@ it('can be ended at the warm wall: from the felt floor of the hall to it there i
   const all = parts(true).flatMap((f) => { const s = new Set4(); f(s); return s.solids; }), { at } = station.spots['warm-wall']!; for (let z = -1; z <= at.z + 0.01; z += 0.25) {
     expect(all.some((b) => Math.abs(at.x - b.x) <= b.hx && Math.abs(z - b.z) <= b.hz && Math.abs(b.y + b.hy - at.y) < 0.2), `floor at z ${z}`).toBe(true); expect(all.some((b) => Math.abs(at.x - b.x) < b.hx + 0.35 && Math.abs(z - b.z) < b.hz + 0.35 && Math.abs(at.y + 0.95 - b.y) < b.hy + 0.7), `free at z ${z}`).toBe(false);
   }
-});
-it('names no district before he has been told of it', () => {
-  const before = () => false, after = () => true; for (const { j } of all) for (const d of j.chain?.through ?? []) expect(knows(d, after), d).toBe(true); expect(knows('first-station', before)).toBe(false); expect(knows('red-door', after)).toBe(true);
 });
 it('has no contract taken up or handed over on the very point of a counter: only one of two buttons there can be pressed', () => {
   const near: string[] = []; for (const { j, z } of all) if (j.work) for (const p of pointsOf(j.work)) for (const name of ['trader', 'noodles', 'smith', 'tea']) { const s = z.spots?.[name]?.at; if (s && Math.hypot(s.x - p.x, s.z - p.z) < 0.8 && Math.abs(s.y - p.y) < 1.5) near.push(`${j.id} at ${name}`); } expect(near).toEqual([]);

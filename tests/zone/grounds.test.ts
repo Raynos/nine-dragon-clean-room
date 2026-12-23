@@ -17,14 +17,13 @@ import { priceOf } from '../../src/life/meal';
 import { CLOTHS } from '../../src/zone/shops/clothes';
 import { board as BILLS, jobs as SQUARE } from '../../src/districts/dragon-gate/work';
 import { CARDS } from '../../src/zone/city/district';
-import { knows } from '../../src/zone/city/known';
 import { fallen } from '../../src/one/m3/ground';
 import { ORDINARY } from '../../src/combat/bot';
 import { ring } from '../combat/ring';
 
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 const man = (x: number, z: number) => ({ kind: 'cleaver_boy' as const, own: OWN.baton, at: { x, y: 0, z } });
-const OPEN = CARDS.find((c) => c.open && knows(c.id, () => false))!.id;
+const OPEN = CARDS.find((c) => c.open)!.id;
 /** the level he comes to that street with */
 const haulLevel = 3;
 /** a camp of two in front of him, a rare behind him, and two contracts */

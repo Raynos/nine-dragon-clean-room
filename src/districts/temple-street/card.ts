@@ -13,7 +13,6 @@
 //   Sound      by day the gold beaters' hammers, two and two; by evening only a bell, and ash that makes no sound.
 import type { Card } from '../../zone/city/district';
 import { LOFT } from './loft';
-import { after } from './m6';
 import { BACK, BURIAL, FRONT, HOUSES, LEDGE, TURN, edge, toCity } from './where';
 
 /** `turn`: 0 looks along the hollow to the south, 90 out to the gorge, 180 north, -90 to the rock */
@@ -34,7 +33,7 @@ export const card: Card = {
     { min: { x: -162, y: 131.5, z: -8 }, max: { x: -112, y: 140.1, z: 50 } },
   ],
   unpainted: [{ min: { x: -161, y: 108, z: -8 }, max: { x: -113, y: 131, z: 47 } }, { min: { x: -121, y: 108, z: -29 }, max: { x: -98, y: 118, z: -5 } }],
-  after, stops: { stop: 'Temple Street' }, walk,
+  open: true, stops: { stop: 'Temple Street' }, walk,
   // both ends: the wall stair to the north, in the arcade and out on the shelf, and the great roof to the south. Neither is dressed yet
   ways: [
     { ...mark(-3.85, -29.4, 180), wide: 2.9, high: 4.4, over: 3.7, to: 'temple-stair' }, { ...mark(2.25, -29.4, 180), wide: 5, high: 4.4, over: 6, to: 'temple-stair' },

@@ -18,8 +18,8 @@ it('a step over the edge keeps the name, a road between two has none', () => {
   expect(districtAt({ x: 30, y: 5, z: 0 }, low, all)).toBeNull();
 });
 it('every card of the city names its own middle', () => {
-  expect(CARDS.length).toBeGreaterThan(1);
-  for (const { id, box: { min, max } } of CARDS) expect(districtAt({ x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }, null)?.id).toBe(id);
+  expect(CARDS.length).toBeGreaterThan(1); /* (an open one goes before one that is shut still) */ const all = CARDS.map((c): Card => ({ ...c, open: true }));
+  for (const { id, box: { min, max } } of CARDS) expect(districtAt({ x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }, null, all)?.id).toBe(id);
 });
 it('leaves the open market its northern road, though the smaller box of a closed district lies across it', () => {
   const cards = CARDS.map(({ open: _, ...c }): Card => (c.id === 'west-market' ? { ...c, open: true } : c)), market = cards.find((c) => c.open)!;

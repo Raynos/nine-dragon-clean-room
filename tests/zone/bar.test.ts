@@ -49,5 +49,5 @@ it('says when nobody can get to an open district, or not yet', () => {
 it('can get to every open district, by the end of the story at the latest', async () => {
   const { cards } = await count(20, true); expect(cards).toHaveLength(24);
   const lost = (cards as { id: string; open: boolean; reach: number | null }[]).filter((d) => d.open && d.reach === null);
-  expect(lost.map(({ id }) => `${id} is open, and nobody can get there: its stop needs \`known\` in src/districts/${id}/chart.json, or it needs an open way from a neighbour`)).toEqual([]);
+  expect(lost.map(({ id }) => `${id} is open, and nobody can get there: it needs a travel stop on its card, or an open way from a neighbour`)).toEqual([]);
 });

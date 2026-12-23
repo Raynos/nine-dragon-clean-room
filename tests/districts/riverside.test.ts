@@ -4,7 +4,6 @@ import { BAR, STEPS, lies, solids } from '../../src/districts/riverside/bar';
 import { Heard } from '../../src/districts/riverside/siren';
 import { HIGH, LOW, SHUTS, OPENS, level, warns } from '../../src/districts/riverside/tide';
 import { card } from '../../src/districts/riverside/card';
-import sheet from '../../src/districts/riverside/chart.json';
 import { people } from '../../src/districts/riverside/people';
 import { stuff } from '../../src/districts/riverside/ferry';
 import { flight } from '../../src/districts/riverside/bridges';
@@ -35,8 +34,6 @@ it('nobody arrives, stands, walks or lies inside the house on the quay', () => {
   const at: [string, { x: number; z: number }][] = [...Object.entries(card.spots!).map(([id, m]): [string, { x: number; z: number }] => [id, m.at]), ...people.stands.map((p): [string, { x: number; z: number }] => [p.id, p.at]), ...people.rounds.flatMap((p) => p.along.map((q): [string, { x: number; z: number }] => [p.id, q])), ...people.crowd!.places.flatMap((p, i) => p.along.map((q): [string, { x: number; z: number }] => [`crowd ${i}`, q])), ...[...blocks(), ...stuff()].map((b, i): [string, { x: number; z: number }] => [`thing ${i}`, b])];
   expect(at.filter(([, p]) => inside(p)).map(([id]) => id)).toEqual([]);
 });
-// (without this the map shows the quay as open and offers no journey: it said so to a player on the public page)
-it('whoever has finished the mission that opens the quay can travel there by the map', () => { for (const stop of Object.keys(card.stops!)) expect((sheet.known as Record<string, string>)[stop], stop).toBe(card.after!.mission); });
 // (whoever stands on quiet ground is left alone: it reached into both gangs, he stood among them, and no blow fell)
 it('no quiet ground lies where he fights a gang: not under its men, nor two metres round them', () => {
   const far = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z), bad: string[] = [];

@@ -13,7 +13,6 @@ import { heard, LINES } from '../../src/districts/cloud-gardens/heard';
 import { hum, water } from '../../src/districts/cloud-gardens/sound';
 import { inCity } from '../../src/districts/cloud-gardens/last';
 import { UPPER } from '../../src/districts/cloud-gardens/stone';
-import chart from '../../src/districts/cloud-gardens/chart.json';
 import { things } from '../../src/districts/cloud-gardens/things';
 import { layLuggage, LUGGAGE, type LuggageName } from '../../src/look/catalogue/luggage';
 import { openFinds, type FindsName } from '../../src/look/catalogue/finds';
@@ -83,6 +82,6 @@ test('the water of the channel lies over the city\'s own slab, between its stone
 test('the red bridge has this district\'s name, and the street under it has not', () => {
   for (const x of [169, 180, 200, 205.8, 212]) expect(whose({ x, y: 412.1, z: -123.8 }, null)?.id, `${x}`).toBe('cloud-gardens'); expect(whose({ x: 180, y: 395.2, z: -123.8 }, 'cloud-gardens')?.id).toBe('kite-roofs');
 });
-test('he can come in at all: the gate is shut, so the map knows the stop from a mission on', () => {
-  expect(Object.keys(chart.known)).toEqual(Object.keys(card.stops ?? {})); for (const name of Object.keys(card.stops ?? {})) expect(card.spots[name], name).toBeDefined();
+test('its travel stop has a spot', () => {
+  for (const name of Object.keys(card.stops ?? {})) expect(card.spots[name], name).toBeDefined();
 });

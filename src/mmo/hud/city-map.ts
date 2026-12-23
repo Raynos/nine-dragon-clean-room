@@ -14,7 +14,7 @@ type XZ = readonly [number, number];
 interface Drawn { at: XZ; lines: readonly (readonly XZ[])[]; red?: readonly (readonly XZ[])[] }
 export interface Sheet {
   number: number; name: string; levels: XZ; /** 0 is the highest */ floor: number; /** the places in it that quests and missions name */ places: readonly string[];
-  /** a travel stop that counts as found once that mission is done, for he was there in it: the spot's name, and the mission; true: from the start, as trains go there */ known?: Readonly<Record<string, string | true>>; /** where the post of its stop stands, if not at the usual place: m to his right and behind him, as he comes out (zone/open/stop-post.ts) */ post?: Readonly<Record<string, readonly number[]>>; /** free places of their own that lie in it, with the travel stop there, if they have one: a spot of that place; its post stands at his right hand, or at his `left` */ within?: readonly { place: string; name: string; at?: XZ; spot?: string; left?: boolean }[]; /** as long as that quest is not done he gets only into a part of it */ part?: { word: string; until: string }; /** other levels, once that quest is done */ later?: { after: string; levels: XZ };
+  /** the spots of its travel stops that trains go to */ train?: readonly string[]; /** where the post of its stop stands, if not at the usual place: m to his right and behind him, as he comes out (zone/open/stop-post.ts) */ post?: Readonly<Record<string, readonly number[]>>; /** as long as that quest is not done he gets only into a part of it */ part?: { word: string; until: string }; /** other levels, once that quest is done */ later?: { after: string; levels: XZ };
   drawn?: readonly Drawn[]; /** the railway: along x, on legs, with a train on it */ rail?: { z: number; up: number; from: number; to: number; legs: readonly number[]; train: XZ };
   /** its gangs keep these levels, however weak he is who comes (`fixed` in its zone.ts); all others are cut down to his own */ fixed?: true;
   /** its lowest and its highest floor over the start square */ up: XZ; outline: readonly (readonly XZ[])[];
@@ -68,7 +68,7 @@ const SHIFTS = Array.from({ length: 33 }, (_, i) => (i - 16) / 8).flatMap((up) =
 export function names(paper: Paper, parts: readonly number[], floor: number, { open, him, goal, stops, bosses }: Look, wide: (text: string, size: number, weight: number) => number): Name[] {
   const { dpr } = paper, small = isSmall(paper), { all, left } = floors(paper, parts), set: Name[] = [], taken: Box[] = [];
   const on = (district: string | null | undefined): Floor | undefined => all[SHEETS[district ?? '']?.floor ?? -1];
-  for (const t of stops) if (t.found) { const f = on(t.district); if (f) { const [x, y] = f.at(t.at.x, t.at.z); taken.push({ x, foot: y + 8 * dpr, half: 8 * dpr, high: 16 * dpr }); } }
+  for (const t of stops) { const f = on(t.district); if (f) { const [x, y] = f.at(t.at.x, t.at.z); taken.push({ x, foot: y + 8 * dpr, half: 8 * dpr, high: 16 * dpr }); } }
   if (him) { const [x, y] = all[him.floor]!.at(him.x, him.z); taken.push({ x, foot: y + 9 * dpr, half: 9 * dpr, high: 18 * dpr }); }
   for (const b of bosses ?? []) { const f = on(b.district); if (f) { const [x, y] = f.at(b.at.x, b.at.z); taken.push({ x, foot: y, half: 11 * dpr, high: 22 * dpr }); } }
   if (goal) { const f = on(goal.district); if (f) { const m = goal.at ?? middle(SHEETS[goal.district]!), [x, y] = f.at(m.x, m.z); taken.push({ x, foot: y - 5 * dpr, half: 9 * dpr, high: 18 * dpr }); } }
@@ -90,10 +90,6 @@ export function names(paper: Paper, parts: readonly number[], floor: number, { o
       const m = middle(s), [x, y] = at(m.x, m.z), high = size * 2.1 * dpr; put({ id, name: s.name, size, free: open.includes(id), half: Math.max(wide(s.name, size, 700), wide('Level 00-00', size * 0.86, 600)) / 2, high }, x, y + high / 2);
     } };
     his(true);
-    // (a place of its own in it, by its own name: a dot, and the name by it)
-    for (const [id, s] of here) for (const q of s.within ?? []) {
-      if (q.name === s.name || !open.includes(id)) continue; const m = q.at ? { x: q.at[0], z: q.at[1] } : middle(s), dot = at(m.x, m.z), px = size * 0.92; put({ id, name: q.name, size: px, free: true, half: wide(q.name, px, 600) / 2, high: px * dpr, dot }, dot[0], dot[1] + (px + 9) * dpr);
-    }
     his(false);
     return all;
     }
@@ -142,11 +138,11 @@ export class CityMap {
 
   /** the card: what he has chosen, and where he can go from here */
   private fill(): void {
-    const id = this.at, s = SHEETS[id]!, { open, goal, him, stops, go, not } = this.city, free = open.includes(id), mine = stops.filter((t) => t.district === id && t.found), lost = stops.filter((t) => t.district === id && !t.found), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id);
-    const is = JSON.stringify([id, this.mmo.level, free, goal, him?.district, mine, lost, not, area?.found, bosses.map((b) => [b.name, b.level, b.done, b.pale])]); if (is === this.cardIs) return; this.cardIs = is;
+    const id = this.at, s = SHEETS[id]!, { open, goal, him, stops, go, not } = this.city, free = open.includes(id), mine = stops.filter((t) => t.district === id), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id);
+    const is = JSON.stringify([id, this.mmo.level, free, goal, him?.district, mine, not, area?.found, bosses.map((b) => [b.name, b.level, b.done, b.pale])]); if (is === this.cardIs) return; this.cardIs = is;
     this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', warns(this.foes(id)) ? 'above' : '', `level ${this.levels(id)}`)), ...((is) => (is && warns(is) ? [h('p', 'above', SAYS[is])] : is && free ? [h('p', 'dim', SAYS[is])] : []))(this.foes(id)),
       ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? part ? [h('p', 'dim', part)] : [] : [h('p', 'dim', 'Still closed')]),
-      ...lost.map((t) => h('p', 'dim', t.far !== undefined ? `Travel post ${t.name}: walk up to it, ${t.far} m from you` : `Travel post ${t.name}: walk there once, then you can travel to it`)), ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop you have found')] : []),
+      ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop')] : []),
       ...bosses.map((b) => h('p', b.done || b.pale ? 'dim' : 'boss', tellsBoss(b))),
       ...(area?.id === id ? area.found.map((f) => h('p', 'dim', `${f.word} ${f.have}/${f.of}`)) : []),
       ...(go ? mine.filter((t) => !t.here).map((t) => { const b = h('button', '', not ?? `${t.train ? 'By train' : 'Travel'}: ${t.name}`); b.type = 'button'; b.disabled = !!not; b.addEventListener('click', (e) => { e.stopPropagation(); this.leaving(); go(t.id); }); return b; }) : []));
@@ -178,8 +174,8 @@ export class CityMap {
       if (dot) { disc(g, dot[0], dot[1], 3.2 * dpr, '#fff1d6', '#0b0809', 1.4 * dpr); text(name, x, foot - 1.5 * dpr, size, '#fff1d6'); continue; }
       text(name, x, foot - size * 1.05 * dpr, size, free ? '#fff1d6' : '#b9ab99', free ? 700 : 600); text(this.part(id) ?? (small ? this.levels(id) : `Level ${this.levels(id)}`), x, foot - 2 * dpr, Math.max(12, size * 0.86), warns(this.foes(id)) && !this.part(id) ? (free ? '#ff8a78' : '#cc7a6c') : free ? '#ffcf7a' : '#978978');
     }
-    this.dots = stops.flatMap((t) => { const f = all[SHEETS[t.district]?.floor ?? -1]; return t.found && f && (!small || f === all[floor]) ? [{ id: t.district, p: f.at(t.at.x, t.at.z) }] : []; }); this.finger = 22 * dpr;
-    for (const t of stops) { const s = SHEETS[t.district]; if (!t.found || !s) continue; const [x, y] = ons[s.floor]!(t.at.x, t.at.z), r = (small && s.floor !== floor ? 4 : 7) * dpr; disc(g, x, y, r, '#0e2b2a', COLOURS.stop, 2 * dpr); disc(g, x, y, r * 0.34, COLOURS.stop); }
+    this.dots = stops.flatMap((t) => { const f = all[SHEETS[t.district]?.floor ?? -1]; return f && (!small || f === all[floor]) ? [{ id: t.district, p: f.at(t.at.x, t.at.z) }] : []; }); this.finger = 22 * dpr;
+    for (const t of stops) { const s = SHEETS[t.district]; if (!s) continue; const [x, y] = ons[s.floor]!(t.at.x, t.at.z), r = (small && s.floor !== floor ? 4 : 7) * dpr; disc(g, x, y, r, '#0e2b2a', COLOURS.stop, 2 * dpr); disc(g, x, y, r * 0.34, COLOURS.stop); }
     for (const b of this.bosses) { const s = SHEETS[b.district!]; if (!s || (small && s.floor !== floor)) continue; const [x, y] = ons[s.floor]!(b.at.x, b.at.z); crown(g, b, x, y - 11 * dpr, dpr); }
     if (goal && SHEETS[goal.district]) { const m = goal.at ?? middle(SHEETS[goal.district]!), [x, y0] = ons[SHEETS[goal.district]!.floor]!(m.x, m.z), r = (7.5 + Math.sin(this.beat * 4) * 0.8) * dpr, y = y0 - 14 * dpr; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); g.fillStyle = COLOURS.goal; g.fill(); g.lineWidth = 1.6 * dpr; g.strokeStyle = '#0b0809'; g.stroke(); }
     if (him) { const [x, y] = ons[him.floor]!(him.x, him.z), a = him.facing, r = 9 * dpr, sx = Math.sin(a), sy = Math.cos(a) * 0.75; g.beginPath(); g.moveTo(x + sx * r, y + sy * r); g.lineTo(x + -sx * r * 0.7 + sy * r * 0.8, y - sy * r * 0.7 - sx * r * 0.6); g.lineTo(x - sx * r * 0.25, y - sy * r * 0.25); g.lineTo(x - sx * r * 0.7 - sy * r * 0.8, y - sy * r * 0.7 + sx * r * 0.6); g.closePath(); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 1.5 * dpr; g.strokeStyle = '#0b0809'; g.stroke(); }

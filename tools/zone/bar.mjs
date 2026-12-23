@@ -117,10 +117,10 @@ async function read(n, last, text, bare) {
     if (c.ways && !c.ways.length) for (const q of ends) if (q !== c && meet(c, q)) join(c.id, q.id);
   }
   return joins; };
-  // Who can be got to in every state: he begins in the stair street, is set down on the square, and travels to each open stop that he has been told of (city-chart.ts)
-  const stopsOf = (c) => [...Object.keys(c.stops ?? {}), ...(charts[c.id]?.within ?? []).filter((w) => w.place === c.id && w.spot).map((w) => w.spot)], reach = {}; let now;
+  // Who can be got to in every state: he begins in the stair street, is set down on the square, and travels to each open stop (city-chart.ts)
+  const stopsOf = (c) => [...Object.keys(c.stops ?? {})], reach = {}; let now;
   for (let k = 0; k <= 20; k++) {
-    settle(by(k)); const joins = walks(by(k)), there = new Set(['stair-street', 'dragon-gate', ...cards.filter((c) => c.open && stopsOf(c).some((q) => { const m = charts[whole(c.id)]?.known?.[q]; return m === true || (m && by(k)(m)); })).map((c) => whole(c.id))]);
+    settle(by(k)); const joins = walks(by(k)), there = new Set(['stair-street', 'dragon-gate', ...cards.filter((c) => c.open && stopsOf(c).length).map((c) => whole(c.id))]);
     for (const a of there) for (const b of Object.keys(joins[a] ?? {})) there.add(b.replace(' (a door)', ''));
     for (const a of there) reach[a] ??= k; if (k === n) now = there;
   }

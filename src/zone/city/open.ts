@@ -25,7 +25,7 @@ import { Contact } from '../../yard/contact';
 import { Edge, closed, shuts } from './edge';
 import { forgetsScene } from './forgets';
 import { edgesOf } from './edges';
-import { firstAt, marksFor, nearest, tells } from './marks';
+import { firstAt, marksFor, nearest } from './marks';
 import { cityIs } from './now';
 import { CityGround } from './stream';
 import { waysFile } from './files';
@@ -49,7 +49,7 @@ const sheetsAhead = (): void => { for (const f of [leafSheet, clothSheet, awning
 export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const screen = host.screen as unknown as Screen, { renderer, camera } = screen, tier = TIERS[host.told.phone ? 'phone' : 'desktop']; let t = performance.now(); const took = (what: string): void => { const n = performance.now(); TOOK[what] = Math.round(n - t); t = n; };
   const done = (id: string): boolean => host.told.done?.(id) ?? false;
-  /* (first the cards: the marks are made anew by it) */ settle(done); tells(done); const { marks, mark } = marksFor(at, firstAt(at, host.told)), from = marks[mark]!.at; begins(from, { phone: host.told.phone, done }); void heroParts(); sheetsAhead();
+  /* (first the cards: the marks are made anew by it) */ settle(done); const { marks, mark } = marksFor(at, firstAt(at, host.told)), from = marks[mark]!.at; begins(from, { phone: host.told.phone, done }); void heroParts(); sheetsAhead();
   const floors = waysOf(now.city), land = landOf(now.city), rails = edgesOf(now.city), { file, built } = await takes((k) => says(k < 1 ? `Loading the city: ${Math.min(99, Math.round(100 * k))}%` : 'Building the city')); took('file'); says('Building the city'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
   const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
