@@ -1,0 +1,59 @@
+// The footbridge over the track, up at East Cliff's platform. From the platform's south end an iron stair goes up along the tiled pillars, outside them, with the city
+// on its left hand; then planks go over the line, 3 m over the roofs of the trains. In the railing towards the city there is a gap where the menders let their
+// ladders down: through it one can drop on whatever goes by below (mission 2). Its feet stand on the two portals under the line.
+import type { BoxCol } from '../../core/physics';
+import type { Solid } from '../../core/place';
+import type { Shape, V3 } from '../../look/parts/shape';
+import { BARE, BLACK, can, DARK, painted, plain, turned } from '../../look/things/make';
+
+/** its middle and half its width (x); the platform's floor, the planks, the ends of the deck (z), and where the stair's foot is */
+export const BRIDGE = { x: 187, half: .75, foot: 279.12, deck: 285, z0: -7.1, z1: 5.47, stair: 15.2 } as const;
+/** the gap in its railing: in the west, over the middle of the track, so wide to both sides */
+export const GAP = { x: BRIDGE.x - BRIDGE.half, z: -.7, half: .85 } as const;
+/** the landing at the stair's foot, out from between the last two pillars */
+const LAND = { x0: 186.2, x1: 190.35, z0: 15.2, z1: 17.35 } as const, STEPS = 33, HIGH = 1.02;
+/** two posts that carry its lamps, by the ends of the deck. One can stand half behind them */
+export const POSTS: readonly number[] = [-4.6, 4.7];
+const { x: X, half: W, foot: F, deck: D, z0: Z0, z1: Z1, stair: S } = BRIDGE, RUN = (S - Z1) / STEPS, RISE = (D - F) / (STEPS + 1), POST = { x: X + W - .16, half: .13, high: 2.9 } as const;
+const IRON = painted([.045, .1, .085], { wet: .5, grime: .85 }), RAILS = painted([.3, .07, .045], { wet: .5, grime: .8 }), GLOW = plain([1, .8, .5], { glow: .8 }), STRIPE = painted([.42, .28, .03], { grime: .7 });
+
+/** a railing from a to b on the floor: posts, a handrail, a lower bar, and iron crossed between them */
+function railing(s: Shape, a: V3, b: V3): void {
+  const long = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(long / 1.25)), at = (t: number, up: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + up, a[2] + (b[2] - a[2]) * t];
+  s.tube([at(0, HIGH), at(1, HIGH)], .032, RAILS, 7, true); s.tube([at(0, .14), at(1, .14)], .018, IRON, 5); s.tube([at(0, HIGH - .14), at(1, HIGH - .14)], .014, IRON, 4);
+  for (let i = 0; i <= n; i++) { s.tube([at(i / n, -.1), at(i / n, HIGH)], .024, IRON, 6); if (i < n) { s.tube([at(i / n, .14), at((i + 1) / n, HIGH - .14)], .01, IRON, 4); s.tube([at((i + 1) / n, .14), at(i / n, HIGH - .14)], .01, IRON, 4); } }
+}
+/** a leg of two irons with bars across, from the portal up to the planks */
+function leg(s: Shape, z: number, from: number, to: number): void {
+  for (const x of [X - .6, X + .6]) { s.box([x - .08, from, z - .1], [x + .08, to, z + .1], IRON, { bevel: .012 }); s.box([x - .2, from, z - .22], [x + .2, from + .05, z + .22], IRON); }
+  for (let y = from + .6; y + 2 < to; y += 2.4) { s.tube([[X - .6, y, z], [X + .6, y + 2, z]], .022, IRON, 5); s.tube([[X + .6, y, z], [X - .6, y + 2, z]], .022, IRON, 5); s.tube([[X - .6, y, z], [X + .6, y, z]], .026, IRON, 5); }
+}
+export function bridge(s: Shape): void {
+  // the landing, on brackets from the platform's edge
+  s.box([LAND.x0, F - .1, LAND.z0], [LAND.x1, F, LAND.z1], DARK, { bevel: .01 }); for (const z of [LAND.z0 + .1, LAND.z1 - .1]) { s.box([LAND.x0, F - .28, z - .05], [LAND.x1, F - .1, z + .05], IRON); s.tube([[LAND.x0 + .3, F - .25, z], [190.3, F - 1.6, z]], .035, IRON, 5); }
+  // the stair: plates between two long irons
+  for (const x of [X - W, X + W]) for (const up of [-.02, -.2]) s.tube([[x, F + up, S], [x, D + up, Z1]], .04, IRON, 5); for (let i = 0; i < STEPS; i++) { const y = F + RISE * (i + 1), z = S - RUN * i; s.box([X - W, y - .035, z - RUN - .02], [X + W, y, z], DARK); s.box([X - W, y - .005, z - .035], [X + W, y + .004, z], STRIPE); }
+  // the planks, on two irons
+  for (const x of [X - W + .1, X + W - .1]) s.box([x - .06, D - .36, Z0], [x + .06, D - .06, Z1], IRON); const n = Math.floor((Z1 - Z0) / .2); for (let i = 0; i < n; i++) s.box([X - W - .03 + (i * 7 % 5) * .008, D - .055, Z0 + i * .2 + .008], [X + W + .03 - (i * 5 % 7) * .006, D, Z0 + (i + 1) * .2 - .006], BARE);
+  leg(s, 6.2, 271.5, D - .5); leg(s, -6.9, 271.5, D - .1); leg(s, LAND.z1 - .2, 277.4, F - .1);
+  // railings, and the gap with a yellow edge and a chain that hangs open
+  const w = X - W, e = X + W; railing(s, [e, D, Z0], [e, D, Z1]); railing(s, [w, D, Z0], [w, D, GAP.z - GAP.half]); railing(s, [w, D, GAP.z + GAP.half], [w, D, Z1]); railing(s, [w, D, Z0], [e, D, Z0]); for (const x of [w, e]) railing(s, [x, F + RISE, S], [x, D, Z1]);
+  railing(s, [LAND.x0, F, LAND.z0], [LAND.x0, F, LAND.z1]); railing(s, [LAND.x0, F, LAND.z1], [LAND.x1, F, LAND.z1]); railing(s, [e, F, LAND.z0], [LAND.x1, F, LAND.z0]);
+  s.box([w - .04, D - .002, GAP.z - GAP.half], [w + .12, D + .006, GAP.z + GAP.half], STRIPE); s.tube([[w, D + .9, GAP.z + GAP.half], [w - .03, D + .5, GAP.z + GAP.half - .03], [w - .02, D + .1, GAP.z + GAP.half - .02]], .012, BLACK, 4);
+  // its lamps
+  for (const z of POSTS) {
+    const { x, half: h, high } = POST; s.box([x - h, D, z - h], [x + h, D + high, z + h], IRON, { bevel: .02 }); s.box([x - h - .05, D, z - h - .05], [x + h + .05, D + .22, z + h + .05], IRON, { bevel: .02 }); s.tube([[x, D + high - .25, z], [x - .35, D + high + .05, z], [x - .62, D + high - .08, z]], .028, IRON, 7, true);
+    turned(s, [x - .62, D + high - .34, z], [[.24, 0], [.25, .012], [.2, .08], [.07, .17], [.03, .26], [0, .27]], IRON, 16); can(s, [x - .62, D + high - .37, z], .045, .1, GLOW, 10); s.lamp({ at: [x - .62, D + high - .5, z], colour: [1, .78, .5], power: 24, reach: 7.5, kind: 'lamp' });
+  }
+}
+
+const between = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, tone: 'floor' });
+/** what one stands on there, and the railings, higher than they are drawn: nobody is to fall off a stair while he looks for his way */
+export function bridgeSolids(): Solid[] {
+  const w = X - W, e = X + W, T = .05, UP = 1.15, all: Solid[] = [between(LAND.x0, LAND.x1, F - .12, F, LAND.z0, LAND.z1), between(w, e, D - .3, D, Z0, Z1)], wall = (x0: number, x1: number, y: number, z0: number, z1: number): number => all.push({ ...between(x0, x1, y, y + UP, z0, z1), tone: 'wall' });
+  for (let i = 0; i < STEPS; i++) all.push(between(w, e, F + RISE * (i + 1) - .3, F + RISE * (i + 1), S - RUN * (i + 1) - .02, S - RUN * i));
+  const lean = Math.atan2(D - F, S - Z1), rot: BoxCol['rot'] = { x: Math.sin(lean / 2), y: 0, z: 0, w: Math.cos(lean / 2) }; for (const x of [w - T, e + T]) all.push({ x, y: (F + D) / 2 + UP / 2 + .1, z: (S + Z1) / 2, hx: T, hy: UP / 2 * Math.cos(lean), hz: Math.hypot(D - F, S - Z1) / 2, rot, tone: 'wall' });
+  wall(e, e + 2 * T, D, Z0, Z1); wall(w - 2 * T, w, D, Z0, GAP.z - GAP.half); wall(w - 2 * T, w, D, GAP.z + GAP.half, Z1); wall(w, e, D, Z0 - 2 * T, Z0);
+  wall(LAND.x0 - 2 * T, LAND.x0, F, LAND.z0, LAND.z1); wall(LAND.x0, LAND.x1, F, LAND.z1, LAND.z1 + 2 * T); wall(e, LAND.x1, F, LAND.z0 - 2 * T, LAND.z0);
+  for (const z of POSTS) all.push({ ...between(POST.x - POST.half, POST.x + POST.half, D, D + POST.high, z - POST.half, z + POST.half), tone: 'wall' }); return all;
+}

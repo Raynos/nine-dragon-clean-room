@@ -68,6 +68,10 @@ const OLD: readonly Stands<StationName>[] = [
   { name: 'post-clock', along: 55.2, across: 4.6, turn: 90 }, { name: 'platform-cart', along: 16.6, across: 7.4, turn: 20 }, { name: 'litter-bin', along: 48.58, across: 4.69, turn: -26 }, { name: 'sack-truck', along: 19.9, across: 6.4, turn: 60 },
   { name: 'stone-bench', along: 66, across: -2.9, turn: 180 }, { name: 'stone-bench', along: 80, across: -2.9, turn: 180 }, { name: 'fuchsia', along: 40.96, across: 7.13, soft: true }, { name: 'fuchsia', along: 46.61, across: 9.58, soft: true },
 ];
+/** up at the platform (bridge.ts), in the city's metres: it is looked at from the west, where it is open */
+const PLATFORM: readonly { name: StationName; at: V3; turn: number; soft?: true }[] = [
+  { name: 'station-bench', at: [195.75, 279.12, 8.1], turn: -90 }, { name: 'station-bench', at: [195.75, 279.12, 13.4], turn: -90 }, { name: 'post-clock', at: [194.9, 279.12, 3.4], turn: 0 }, { name: 'platform-cart', at: [192.9, 279.12, 17.6], turn: 14 }, { name: 'litter-bin', at: [195.8, 279.12, 10.3], turn: -90 }, { name: 'sack-truck', at: [195.6, 279.12, 16.9], turn: -60 }, { name: 'fuchsia', at: [191.9, 279.12, 9.9], turn: 0, soft: true },
+];
 /** a noodle cart under the lamp at the drop, and where its guests sit */
 const COOK: readonly Stands<PropName>[] = [{ name: 'noodle-cart', along: 58.4, across: -2.9, turn: 180 }, { name: 'soup-boiler', along: 60.6, across: -3.15, turn: 180 }, { name: 'stool', along: 57.6, across: -1.75, soft: true }, { name: 'stool', along: 58.5, across: -1.62, turn: 30, soft: true }, { name: 'stool', along: 59.5, across: -1.8, turn: 60, soft: true }, { name: 'bin', along: 56.3, across: -3.2, turn: 180 }];
 /** where each stands, and half its depth across the road */
@@ -76,5 +80,6 @@ export async function furniture(): Promise<{ things: THREE.Object3D[]; solids: S
   const [road, old, food] = await Promise.all([openStationRoad(), openStation(), openProps()]), a = new Green(), b = new Green(), c = new Green(), solids: Solid[] = [];
   const stand = <K extends string>(q: Stands<K>, [w, h, d]: readonly number[], put: () => void, g: Green): void => { const { at, turn } = on(q.along, q.across, q.across > 3.7 ? .1 : 0), way = turn + (q.turn ?? 0); g.at(at, way, put); if (!q.soft) solids.push({ x: at[0], y: at[1] + h! / 2, z: at[2], hx: w! / 2 * .92, hy: h! / 2, hz: d! / 2 * .92, rot: boxTurn(way), tone: 'wall' }); };
   for (const q of ROAD) stand(q, STATION_ROAD[q.name].size, () => road.put(a, q.name), a); for (const q of OLD) stand(q, STATION[q.name].size, () => old.put(b, q.name), b); for (const q of COOK) stand(q, PROPS[q.name].size, () => food.put(c, q.name), c);
+  for (const { name, at, turn, soft } of PLATFORM) { const [w, h, d] = STATION[name].size; b.at([...at], turn, () => old.put(b, name)); if (!soft) solids.push({ x: at[0], y: at[1] + h / 2, z: at[2], hx: w / 2 * .92, hy: h / 2, hz: d / 2 * .92, rot: boxTurn(turn), tone: 'wall' }); }
   return { things: [road.mesh(a), old.mesh(b), food.mesh(c)], solids };
 }
