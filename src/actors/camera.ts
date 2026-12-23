@@ -25,7 +25,7 @@ const GAP = 0.01;
  *  for so long (s), from farther round. [how much lower it looks], [how far round] (rad), and how fast it goes there and back (1/s) */
 const CRAMPED = { least: 1.5, enough: 1.85, down: [0, 0.35, 0.7, 1.05], round: [0, 0.45, 0.9, 1.4, 2, 2.7], idle: 0.3, post: 0.6, every: 0.1, go: 7, back: 2, floor: -0.9 } as const;
 /** so far round him (rad) it looks for a place that is not in his coat */
-const ASIDE = [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.7, -1.7, 2.3, -2.3, Math.PI] as const;
+const ASIDE = [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.7, -1.7, 2.25, -2.25, Math.PI] as const;
 /** If he would be out of the picture: the fastest it is asked to turn to him (rad/s), how briskly it lets go again (1/s), and how far from its middle he may be, as a share of the half picture.
  *  With nobody to fight that holds only while he stands: after so long without him (s), until there is so much boom again (m), and not while the player looks up past `up` (rad). */
 const KEEP = { rate: 8, back: 5, room: 0.5, after: 0.05, near: 1.5, up: 0.3 } as const;
