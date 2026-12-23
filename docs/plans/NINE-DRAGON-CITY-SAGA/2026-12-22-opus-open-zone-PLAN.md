@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-22, 22:58. This is the plan being built. It replaces the
+> **State:** open, 2026-12-23, 00:08. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -15,8 +15,8 @@ public game's own address. Nothing else counts as delivered.
 
 | Part                       | State                                           |
 |----------------------------|-------------------------------------------------|
-| Free places                | Live: the stair street, the Night Market,       |
-|                            | Dragon Gate Square and West Market              |
+| Free places                | Live: the ten districts below, and the stair    |
+|                            | street                                          |
 | Way in from the title      | Live. "Continue" goes back to where he stood    |
 | Newcomer's test            | 312 s: never dull by its count, but 100 of 156  |
 |                            | s with nobody to fight near, level 2 just       |
@@ -24,22 +24,24 @@ public game's own address. Nothing else counts as delivered.
 |                            | tested again. Defeats are not known: the test   |
 |                            | player reads the blows from inside the game. A  |
 |                            | fairer one is being built                       |
-| The city as one world      | Square, bridge and West Market are open. 75% of |
-|                            | its homes reached on foot. Next join 20:00      |
-|                            | today. Five changes of place took 56 s in all,  |
-|                            | at a load of 67 to 81; goal under 3 s each      |
-| Districts open             | 2 of 24: Dragon Gate Square (walked and used by |
-|                            | the checker) and West Market (its play on the   |
-|                            | public page is next). Then Red Door and Station |
-|                            | Road                                            |
-| Main quest                 | Missions 1 to 6 live. 6 ran from start to end   |
-|                            | by its own bot; whether a person wins its       |
-|                            | fights is open                                  |
+| The city as one world      | Join 878defec is public: 14,470 homes reached   |
+|                            | on foot, every gang has a floor. A cold opening |
+|                            | in the square takes 16 to 17 s; goal under 10,  |
+|                            | then 7                                          |
+| Districts open             | 10 of 24: Dragon Gate Square, West Market with  |
+|                            | Porters' Row, Red Door (until mission 6; its    |
+|                            | ruins are next), Kitchen Line, Station Road,    |
+|                            | Drowned Market, Hum Street, Night Market,       |
+|                            | Temple Street, Engine Row                       |
+| Main quest                 | Missions 1 to 6 live. The checker has passed    |
+|                            | all of 6 by real keys but the well. 7 to 14 are |
+|                            | built in first versions and shut                |
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
-| Side stories               | 2 of 30 live: Seven Doors, A Place in the       |
-|                            | Queue. Also a tea run against the clock         |
+| Side stories               | 5 of 30 live: Seven Doors, A Place in the       |
+|                            | Queue, The Windows Still Dark, The Goddess      |
+|                            | Wants Duck, Who's on the Stairs                 |
 | Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |
 | Activities                 | Live: the roof race (finished by keys and by    |
 |                            | touch) and the bead table. Cards, dice and a    |
@@ -177,8 +179,8 @@ State is Open, Built, Waits or Done. Built means it is there but not yet proven 
 | O12  | People who live by the hour, and crowds     | O3        | Open   |
 | O13  | Screen: signs, quest log, shop, place names | –         | Open   |
 | O14  | Talk lens that works anywhere in a street   | O3        | Open   |
-| O15  | Events that change a street                 | O5, O8    | Waits  |
-| O16  | Three dungeons                              | O5, O7    | Waits  |
+| O15  | Events that change a street                 | O5, O8    | Open   |
+| O16  | Three dungeons                              | O5, O7    | Open   |
 | O17  | After level 20: rematches, hard camps       | D1        | Waits  |
 
 ## The 24 districts
@@ -210,7 +212,7 @@ Boss names are the locked story's. Art names in the
 | D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Open   |
 | D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Open   |
 | D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Open   |
-| D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Open   |
+| D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Built  |
 | D24  | Station Road (Tsang)                | 1–3    | O4        | Done   |
 
 The needs keep the waves apart. A helper with free hands may prepare the next wave: its
@@ -238,7 +240,7 @@ the player standing in the street. "Live" in the state means playable today, sti
 | M12  | The First Station         | The back door      | M11, D13  | Open   |
 | M13  | Nobody Believes a Screen  | The station        | M12, D24  | Open   |
 | M14  | Left Arm                  | The clinic ring    | M13, D15  | Open   |
-| M15  | Supper                    | The start square   | M14, D16  | Waits  |
+| M15  | Supper                    | The start square   | M14, D16  | Open   |
 | M16  | Their Windows             | The kite ridge     | M15, D18  | Waits  |
 | M17  | The Cut                   | The rich tower     | M16, D20  | Waits  |
 | M18  | Quiet                     | The New Tower      | M17, D21  | Waits  |
