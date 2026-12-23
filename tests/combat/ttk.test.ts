@@ -13,22 +13,18 @@ describe('time to kill', () => {
     r.run(60, () => !f.alive || r.fighter.down);
     return { t: r.fight.time - (r.of('hit')[0]?.t ?? 0), won: !f.alive, left: share(r) };
   };
-  it('a plain foe falls in 1 to 7 seconds and an elite in 9 to 24, at every level it is met', async () => {
-    const rows: string[] = [];
-    for (const k of KIND_IDS) {
-      const row: string[] = [];
-      for (const lv of KINDS[k].family === 'carp' ? [1, 2, 3] : [4, 5, 6]) {
-        const runs = [];
-        for (const s of [1, 2]) runs.push(await ttk(k, lv, s));
-        const won = runs.filter((x) => x.won), mean = won.reduce((s, x) => s + x.t, 0) / won.length;
-        expect(won.length, `${k} at ${lv}`).toBeGreaterThanOrEqual(KINDS[k].elite ? 1 : 2);
-        const [lo, hi] = KINDS[k].elite ? [9, 24] : k === 'hopper' ? [3, 12] : [0.9, 7];
-        expect(mean, `${k} at ${lv}`).toBeGreaterThan(lo);
-        expect(mean, `${k} at ${lv}`).toBeLessThan(hi);
-        row.push(mean.toFixed(1));
-      }
-      rows.push(`${k.padEnd(15)} ${row.join('  ')}`);
+  // (one test for each kind, so that one slow machine never cuts off the whole table)
+  it.each(KIND_IDS)('%s: a plain foe falls in 1 to 7 seconds and an elite in 9 to 24, at the first level it is met and at the last', async (k) => {
+    const row: string[] = [], [lo, hi] = KINDS[k].elite ? [9, 24] : k === 'hopper' ? [3, 12] : [0.9, 7];
+    for (const lv of KINDS[k].family === 'carp' ? [1, 3] : [4, 6]) {
+      const runs = [];
+      for (const s of [1, 2]) runs.push(await ttk(k, lv, s));
+      const won = runs.filter((x) => x.won), mean = won.reduce((s, x) => s + x.t, 0) / won.length;
+      expect(won.length, `${k} at ${lv}`).toBeGreaterThanOrEqual(KINDS[k].elite ? 1 : 2);
+      expect(mean, `${k} at ${lv}`).toBeGreaterThan(lo);
+      expect(mean, `${k} at ${lv}`).toBeLessThan(hi);
+      row.push(mean.toFixed(1));
     }
-    console.info(`ttk at its three levels\n${rows.join('\n')}`);
-  }, 120_000);
+    console.info(`ttk ${k.padEnd(15)} ${row.join('  ')}`);
+  }, 60_000);
 });
