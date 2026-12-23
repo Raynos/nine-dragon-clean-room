@@ -90,6 +90,10 @@ function eats(o: Zone, id: string, from: Counter): Playing {
   };
 }
 
+/** the counter as one has it at its other end: he turns towards who serves, and eats what is handed to him there */
+export function atEnd(c: Counter): Counter[] {
+  const { end, by } = c; if (!end) return []; const x = by.x - end.x, z = by.z - end.z, l = Math.hypot(x, z) || 1, k = Math.min(1, 1.2 / l); return [{ id: c.id, at: end, reach: c.reach, by: { x: end.x + x * k, y: end.y, z: end.z + z * k }, stand: null }];
+}
 export default {
   id: 'food',
   begin(o) {
@@ -97,7 +101,7 @@ export default {
     const his = !FED.has(fight); let over = false;
     if (his) { FED.add(fight); fight.on((e) => { if (over || e.type !== 'kill' || !e.credited) return; const i = lucky(rng, visit, e.foe.level, haul.level); if (i) haul.finds(i, { ...e.foe.pos }); }); }
     const opens = ({ s, c }: (typeof here)[number]): void => { faces(o, c.by); mmo.shop = stall({ id: s.id, name: s.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, s.dishes, visit, (id) => { ate = { id, c }; mmo.shop = null; o.soon(); }); };
-    o.marks(here.map(({ s, c }) => ({ id: s.id, kind: 'food', at: c.at, name: s.name }))); o.offers(here.map((h) => ({ id: h.s.id, at: h.c.at, reach: h.c.reach, word: COOK.word, press: () => opens(h) })));
+    o.marks(here.map(({ s, c }) => ({ id: s.id, kind: 'food', at: c.at, name: s.name }))); o.offers(here.flatMap((h) => [{ id: h.s.id, at: h.c.at, reach: h.c.reach, word: COOK.word, press: () => opens(h) }, ...atEnd(h.c).map((c) => ({ id: `${h.s.id}-end`, at: c.at, reach: 1.3, word: COOK.word, press: () => opens({ s: h.s, c }) }))]));
     return {
       tick(dt) {
         for (const { c } of here) c.stand?.tick(dt); const { played } = visit.earner.person; if (his) { feed(fight.fighter, meal, played); if ((wait -= dt) <= 0) { wait = 0.25; mmo.buff('meal', buffs(meal, played)); } }

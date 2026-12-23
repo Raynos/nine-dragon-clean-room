@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { Rng } from '../../src/core/rng';
 import { DISHES } from '../../src/life/meal';
 import { foePay } from '../../src/zone/pay';
-import { eyeOf } from '../../src/zone/open/food';
+import { atEnd, eyeOf } from '../../src/zone/open/food';
+import { GROUND } from '../../src/one/m3/ground';
 import type { Shelf } from '../../src/zone/saves';
 import { buffs, gives, lucky, mealOf, stall } from '../../src/zone/shops/food';
 import { City, Visit } from '../../src/zone/visit';
@@ -12,6 +13,10 @@ const ALL = Object.keys(DISHES);
 function open(s = shelf()) { const visit = new Visit(new City(s), s), ate: string[] = [], opens = () => stall({ id: 'cook', name: 'Food stall' }, ALL, visit, (id) => ate.push(id)); return { s, visit, ate, opens, p: visit.earner.person, meal: mealOf(visit) }; }
 
 describe('the food stall', () => {
+  it('serves at its uphill end too, where he stands who comes down along the wall', () => {
+    const { at } = GROUND.spots!['cook-end']!, by = { x: -5.3, y: at.y, z: 33.3 }, [c] = atEnd({ id: 'cook', at: by, reach: 2.9, by, stand: null, end: at }); expect(Math.hypot(at.x + 4.1, at.z - 28.3)).toBeLessThan(0.1); expect(c!.at).toBe(at); expect(Math.hypot(c!.by.x - at.x, c!.by.z - at.z)).toBeCloseTo(1.2); expect(c!.by.z).toBeGreaterThan(at.z);
+    expect(Math.hypot(at.x - by.x, at.z - by.z), 'the front does not reach so far').toBeGreaterThan(2.9 + 1.3); expect(atEnd({ id: 'cook', at: by, reach: 2.9, by, stand: null })).toEqual([]);
+  });
   it('says of every dish what it gives, and asks no more than a few foes pay', () => {
     const { opens, p } = open();
     for (const level of [1, 5, 12, 20]) { p.level = level; const foe = foePay('common', level, level).coins; for (const o of opens().stock) { expect(o.does).toMatch(/^\+\d+% \w+.* for \d+ min$/); expect(o.price).toBeGreaterThan(0); expect(o.price / foe).toBeLessThan(4); } }

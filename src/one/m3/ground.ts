@@ -56,7 +56,7 @@ export const GROUND: Ground = {
   // (between the landing and the lower end nobody fights: the shops, the playbills, and up there the way to the market. The lower end is one ground: the
   // patrol and the dice players take turns there)
   board: BOARD, quiet: [BOARD, at(-5.3, 33.3), at(5.3, 31.2), at(1.9, 0.6), /* the third mission's door */ at(-1.4, 31.8)], smith: at(3.8, 31.2),
-  missions: at(0, 0.6), spots: { /* (out on the landing: beside the door a stone guardian fills the lens) */ 'red-door': { at: at(0, 2.7), facing: 0 }, /** below the stair, on the quiet ground by the shops */ foot: { at: at(-1.4, 31.8), facing: PI } },
+  missions: at(0, 0.6), spots: { /* (out on the landing: beside the door a stone guardian fills the lens) */ 'red-door': { at: at(0, 2.7), facing: 0 }, /** below the stair, on the quiet ground by the shops */ foot: { at: at(-1.4, 31.8), facing: PI }, /** the food stall's uphill end, between the fruit and the wall: whoever comes down along that wall stands there */ 'cook-end': { at: at(-4.1, 28.3), facing: 0 } },
   jobs: [
     { id: 'stair-street.toll', name: 'No more toll', text: 'Beat the gang on the landing', of: 4, counts: of(LANDING), at: at(0, 17) },
     { id: 'stair-street.sergeant', name: 'Break the patrol', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: at(0, 43.9) },

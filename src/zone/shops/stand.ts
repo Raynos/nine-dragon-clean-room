@@ -31,17 +31,18 @@ export class Stand {
 }
 
 /** A counter: `at` is where one can press, `by` whoever serves there, `stand` their body if the place has nobody of its own */
-export interface Counter { id: string; at: Vec; reach: number; by: Vec; stand: Stand | null; /** where the lens stands while he eats, if the place says so */ lens?: Vec }
+export interface Counter { id: string; at: Vec; reach: number; by: Vec; stand: Stand | null; /** where the lens stands while he eats, if the place says so */ lens?: Vec; /** its other end, where one gets the same */ end?: Vec }
 /** somebody of ours, if the place says that nobody of its own stands there */
 export const ours = ({ ground }: Zone, id: string, who?: Keeper): Keeper | undefined => (ground.keepers?.includes(id) ? who : undefined);
 const REACH = 1.7;
 /** A place names a counter in one of two ways. With `<id>-keeper`, `<id>` is where he stands and looks over it, and the other one is who serves. With a
  *  keeper of ours alone, `<id>` is that keeper's own place, and he comes as near as he can. Null: nobody serves here, so there is none.
+ *  `<id>-end` is a second place to stand, where one comes upon the counter from its side and it would be silent.
  *  `<id>-lens`, on the floor, is for a post or a cloth that only the builder knows of, since it stops nobody and no ray */
 export function counter(o: Zone, id: string, keeper?: Keeper): Counter | null {
-  const named = (n: string): Mark | undefined => o.ground.spots?.[n] ?? o.game.marks[n], m = named(id), k = named(`${id}-keeper`), lens = named(`${id}-lens`)?.at; if (!m) return null;
-  if (k) return { id, at: m.at, reach: REACH, by: k.at, stand: keeper ? new Stand(o, keeper, k) : null, ...(lens && { lens }) };
-  return keeper ? { id, at: m.at, reach: keeper.reach, by: m.at, stand: new Stand(o, keeper, m), ...(lens && { lens }) } : null;
+  const named = (n: string): Mark | undefined => o.ground.spots?.[n] ?? o.game.marks[n], m = named(id), k = named(`${id}-keeper`), lens = named(`${id}-lens`)?.at, end = named(`${id}-end`)?.at, more = { ...(lens && { lens }), ...(end && { end }) }; if (!m) return null;
+  if (k) return { id, at: m.at, reach: REACH, by: k.at, stand: keeper ? new Stand(o, keeper, k) : null, ...more };
+  return keeper ? { id, at: m.at, reach: keeper.reach, by: m.at, stand: new Stand(o, keeper, m), ...more } : null;
 }
 /** he turns to whoever serves, and the lens with him: the window opens over the shop, and not over whatever he came past */
 export function faces({ game }: Zone, by: Vec): void { const p = game.hero.pos; game.hero.facing = Math.atan2(by.x - p.x, by.z - p.z); game.cam.yaw = game.hero.facing + Math.PI; game.cam.pitch = -0.1; game.cam.cut(); }
