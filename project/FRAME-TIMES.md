@@ -369,6 +369,22 @@ going, while he stands still.
 The Four Towers' road is the only one that fell below 59 pictures a second: 48.
 Their lane is missing: he fell through there, so that run saw nothing of it.
 
+The Four Towers again with their longer road, by their builder (23 December, about 02:00): dev server,
+1920 x 1200, load 83 to 90, 6 to 8 seconds at each place. Milliseconds from one picture to the next,
+the middle and what 95 of 100 stay under; "thread" is all the page's thread did for a picture:
+
+| Place               | Per second | Middle | 95 of 100 | Thread |
+|---------------------|-----------:|-------:|----------:|-------:|
+| Arriving            |         57 |   16.7 |      23.4 |   13.1 |
+| Road, north end     |         60 |   16.6 |      21.3 |   17.5 |
+| Road, from south    |         50 |   16.8 |      31.7 |   17.3 |
+| Court               |         59 |   16.4 |      22.5 |   13.6 |
+| Lane                |         59 |   16.5 |      22.5 |   14.1 |
+| Ballroom            |         59 |   16.6 |      21.7 |   13.2 |
+
+"Road, from south" ran with the profiler on and 2.5 seconds after he was put there, so new materials
+were still being built. The browser gives no more than 60 pictures a second.
+
 ### The hero, the camera, sound and words
 
 This is what cost 7.4 in the old game at half speed, on a busy Mac. The limit for it is 2. Means, at
