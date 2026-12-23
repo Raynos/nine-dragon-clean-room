@@ -31,7 +31,7 @@ function shadows(all, deep, W, H, fine) {
  * `prop`: P, N, T (places, normals, picture places), M (material of each corner), I (triangles), C (colours over the picture), mats
  * (tile with its paints, inside, rough, metal, glow), size, wall. Gives back one entry a side: a tile (`ways`: one picture a paint) and corners and triangles in the prop's own place.
  */
-export function farOff({ P, N, T, M, I, C, mats, size, wall }, { points = 64, most = 60, shade = false, layer = 0, cross = false } = {}) {
+export function farOff({ P, N, T, M, I, C, mats, size, wall }, { points = 64, most = 60, shade = false, layer = 0, cross = false, fore = false } = {}) {
   const lo = [-size[0] / 2, 0, wall ? 0 : -size[2] / 2], hi = [size[0] / 2, size[1], wall ? size[2] : size[2] / 2], paints = Math.max(...mats.map((m) => m.tile.ways.length)), SUB = 3, step = Math.max(...size) / (points - 2);
   const flat = size[2] < .12, sides = cross ? ['front', 'right', 'above'] : wall ? flat ? ['front'] : ['front', 'left', 'right'] : flat ? ['front', 'back'] : Object.keys(VIEWS);
   // `layer`: what stands farther out than that (metres) gets a front picture of its own, standing there: a cage before its window
@@ -51,7 +51,7 @@ export function farOff({ P, N, T, M, I, C, mats, size, wall }, { points = 64, mo
       hits[s]++; depths.push(deep[k]); rough += m.rough; metal += m.metal; if (m.glow) glow++; painted += m.painted ?? 0;
       for (let i = 0; i < 3; i++) { normal[s * 3 + i] += N[a * 3 + i] * e + N[b * 3 + i] * f + N[c * 3 + i] * g; const own = C[a * 3 + i] * e + C[b * 3 + i] * f + C[c * 3 + i] * g; for (let q = 0; q < paints; q++) colour[q][s * 3 + i] += own * lin((tile.ways[q] ?? tile.ways[0])[n + i] / 255) * (lit ? lit[k] : 1); }
     }
-    const all = depths.length || 1, plane = cross && side !== 'above' ? dot(d, 0, 0, (lo[2] + hi[2]) / 2) : depths.sort((a, b) => a - b)[Math.floor(all * .6)] ?? 0, full = Uint8Array.from(hits, (v) => v >= SUB * SUB * .34 ? 1 : 0);
+    const all = depths.length || 1, plane = cross && side !== 'above' ? dot(d, 0, 0, (lo[2] + hi[2]) / 2) : depths.sort((a, b) => a - b)[Math.floor(all * (fore && side === 'front' ? .99 : .6))] ?? 0, full = Uint8Array.from(hits, (v) => v >= SUB * SUB * .34 ? 1 : 0);
     // colour runs on past the outline, so that its edge never shows the empty page
     const known = Uint8Array.from(hits, (v) => v ? 1 : 0), ways = colour.map((c) => c.map((v, i) => hits[Math.floor(i / 3)] ? v / hits[Math.floor(i / 3)] : 0));
     for (let more = true; more;) {
