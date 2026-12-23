@@ -1,4 +1,5 @@
 // The missions this page can play. Nobody has to write his in here: it is found by where its file is (types.ts, Mission).
+import { CARDS, type Card } from '../../src/zone/city/district';
 import type { Free, Mission, ZoneOf } from './types';
 
 const files: Record<string, () => Promise<unknown>> = { m1: () => import('./m1') };
@@ -27,6 +28,14 @@ export const placeName = (id: string): string => CALLED[id] ?? id.split('-').map
 /** the place he stands in when he goes into the city at that mission's end: where it left him, if that is a place of the city already */
 const ENDS: Readonly<Record<string, string>> = { m1: 'night-market' };
 export const outOf = (mission: string): string => [ZONES[mission]?.ends?.place, ENDS[mission]].find((x) => x !== undefined && x in PLACES) ?? HOME;
+/** A free place that stands in the big city by now, because the district of its name is there and open: then every way to it leads into the city, to the spot of the same name. One the
+ *  district doesn't know, or none: to its entrance `in`. So nobody has to change anything on the day a district opens, neither a mission nor a save */
+export function inCity(place: string, spot?: string | null, cards: readonly Pick<Card, 'id' | 'open' | 'spots'>[] = CARDS): { place: string; spot?: string } {
+  const card = place === 'city' ? undefined : cards.find((c) => c.id === place && c.open); if (!card) return { place, ...(spot ? { spot } : {}) };
+  const name = [spot, 'in', 'stop'].find((s) => s && s in card.spots) ?? Object.keys(card.spots)[0]; return { place: 'city', ...(name ? { spot: `${place}/${name}` } : {}) };
+}
+/** where the missions begin and end as things are now */
+export const zonesNow = (cards?: Parameters<typeof inCity>[2]): Readonly<Record<string, ZoneOf>> => Object.fromEntries(Object.entries(ZONES).map(([id, z]) => { const b = inCity(z.begins.place, z.begins.at, cards); return [id, { ...z, begins: { ...z.begins, place: b.place, at: b.spot ?? z.begins.at } }]; }));
 /** the one after it; null: there is none yet */
 export const after = (id: string): string | null => HERE.find((x) => nth(x) === nth(id) + 1 && SEEN.includes(x)) ?? null;
 export async function missionOf(id: string): Promise<Mission> {

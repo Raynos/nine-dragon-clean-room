@@ -47,3 +47,10 @@ it('names every way by the district it leads to, as the cards and the first page
   expect([partOf('city'), partOf('night-market', 'in'), partOf('stair-street', 'red-door')]).toEqual(['city', 'night-market', 'stair-street']);
   const { readFileSync } = await import('node:fs'), page = readFileSync(new URL('../../pages/one/index.html', import.meta.url), 'utf8'); for (const [id, name] of Object.entries(CALLED)) expect(page).toContain(`'${id}': '${name}'`);
 });
+
+it('leads every way to a place into the city once the district of its name is open there', async () => {
+  const { inCity, zonesNow } = await import('../../pages/one/missions'), at = { at: { x: 0, y: 0, z: 0 }, facing: 0 }, card = (open: boolean) => [{ id: 'night-market', ...(open ? { open: true as const } : {}), spots: { in: at, 'm2-start': at } }];
+  expect(inCity('night-market', 'm2-start', card(false))).toEqual({ place: 'night-market', spot: 'm2-start' }); expect(inCity('stair-street', 'foot', card(true))).toEqual({ place: 'stair-street', spot: 'foot' }); expect(inCity('city', 'red-door/stop', card(true))).toEqual({ place: 'city', spot: 'red-door/stop' });
+  expect([inCity('night-market', 'm2-start', card(true)), inCity('night-market', 'west', card(true)), inCity('night-market', null, card(true))].map((x) => `${x.place} ${x.spot}`)).toEqual(['city night-market/m2-start', 'city night-market/in', 'city night-market/in']);
+  expect(zonesNow(card(false)).m2!.begins).toMatchObject({ place: 'night-market', at: 'm2-start' }); expect(zonesNow(card(true)).m2!.begins).toMatchObject({ place: 'city', at: 'night-market/m2-start', word: 'Begin: The Rent' });
+});

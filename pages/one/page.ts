@@ -39,7 +39,8 @@ import { mmoPage } from '../../src/mmo/page';
 import { SKIP_HOLD } from '../../src/scene/player';
 import type { Action } from '../../src/core/input';
 import { alone } from './alone';
-import { after, FINISHED, HOME, missionOf, outOf, PLACES, placeName, SEEN, ZONES } from './missions';
+import { settle } from '../../src/zone/city/district';
+import { after, FINISHED, HOME, inCity, missionOf, outOf, partOf, PLACES, placeName, SEEN, ZONES, zonesNow } from './missions';
 import beatPart from '../../src/zone/parts/beat';
 import { OneGame } from './game';
 import { KeptPlaces, single, standIn, watches, type StandIn } from './kept';
@@ -90,12 +91,13 @@ async function boot(): Promise<void> {
   // (whoever is new finds the city behind the title: that is the first row, and it opens at once)
   const city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), done = (id: string): boolean => visit.quests.done(id);
   // (what is done is not opened again behind the title: he stands in the city, where that mission left him)
-  let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); const was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: stood?.name, done, begun: (id) => !!visit.file.mine.get(beatPart).at[id] }); let moves: ((to: Goes) => boolean) | null = null;
+  settle(done); let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); let was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: stood?.name, done, begun: (id) => !!visit.file.mine.get(beatPart).at[id] }); let moves: ((to: Goes) => boolean) | null = null;
+  /* (the place he was in stands in the city by now: that is where he comes in) */ { const at = inCity(was.place, shelf?.getItem('spot')); if (at.place !== was.place) { was = { ...was, place: at.place, called: placeName(partOf(at.place, at.spot)) }; if (at.spot) shelf?.setItem('spot', at.spot); if (shelf?.getItem(STAY)) shelf.setItem(STAY, at.place); stood = null; } }
   const chosen = titled() ? choose({ shelf, ...was }).then((to) => { const here = (to === 'city') === was.inCity; if (!here) { if (to === 'city') shelf?.setItem(STAY, was.place); else { shelf?.removeItem(STAY); shelf?.setItem('mission', was.mission!); } if (!moves?.(to === 'city' ? { place: was.place } : { mission: was.mission! })) { goes(null); location.reload(); } } return here ? to : null; }) : null;
   // (the city: `?city`, or he was in it last. Its place comes with the mission that is played there: missions.ts, PLACES)
   const bare = !ask && !q.has('at') && !q.has('new') && !q.has('m'), asked = q.has('city') ? q.get('city') || (shelf?.getItem(STAY) ?? HOME) : bare ? (titled() ? was.inCity ? was.place : null : shelf?.getItem(STAY) ?? null) : null;
   const first: Goes = asked !== null ? { place: asked in PLACES ? asked : HOME } : { mission: q.has('m') ? `m${Number(q.get('m'))}` : q.has('at') || q.has('new') ? 'm1' : shelf?.getItem('mission') ?? 'm1', at: q.get('at') ?? undefined, fresh: q.has('new') || !!ask };
-  if (titled() && first.place) { const at = $('first'); at.dataset.place = first.place; at.firstElementChild!.textContent = was.called; document.title = `Nine Dragon: ${was.called}`; }
+  if (titled() && first.place) { const at = $('first'); at.dataset.place = partOf(first.place, shelf?.getItem('spot')); at.firstElementChild!.textContent = was.called; document.title = `Nine Dragon: ${was.called}`; }
   // (both at once: the one waits for the graphics chip and the surfaces, the other for its files)
   const missionAt = (g: Goes): Promise<Mission> => missionOf(g.place !== undefined ? PLACES[g.place].mission : g.mission!), [screen] = await Promise.all([Screen.open(canvas, q), missionAt(first)]); step('screen');
   let now: Stay | null = null; const kept = new KeptPlaces();
@@ -188,7 +190,7 @@ async function boot(): Promise<void> {
   };
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
     const g = await open(f.place, f.open), spot = shelf?.getItem('spot'); step('made'); if (!had) await f.opens?.(g as Game); if (stand && !had) (stand as StandIn).game.settles(); step('opened'); /* (the page opened again: where he stood, or the nearest place by it that is good to stand on) */ const last = stood; stood = null; const before = last && last.place === goes.place ? f.rise?.(last.at) ?? footing(g, last) : null; g.put((spot && f.spot?.(spot)) || before || f.mark); game = g; haul.free = true; pays(g);
-    town = await Open.begin({ place: f.ground.id, game: g as Game, ground: f.ground, visit, fight: g.fight, input, clock: visit.city.clock, mmo, haul, soon: () => keeper.soon(), menu: (page) => pause.shows(() => page(() => pause.resume())), window: (on) => pause.aside(on), missions: SEEN, zones: ZONES, places: Object.keys(PLACES), mission: (id) => to(id, visit.quests.done(id) ? id : null), goes: (place, spot) => enters(place, spot), covered, audio }); playing = town.playing;
+    const zone = await Open.begin({ place: f.ground.id, game: g as Game, ground: f.ground, visit, fight: g.fight, input, clock: visit.city.clock, mmo, haul, soon: () => keeper.soon(), menu: (page) => pause.shows(() => page(() => pause.resume())), window: (on) => pause.aside(on), missions: SEEN, zones: zonesNow(), places: Object.keys(PLACES).filter((p) => inCity(p).place === p), mission: (id) => to(id, visit.quests.done(id) ? id : null), goes: (place, spot) => enters(place, spot), covered, audio }); /* (he left while it began: leave() had nothing to end yet) */ if (gone) { zone.end(); throw new Error('he has left'); } town = zone; playing = town.playing;
     one.at(f.sounds?.mission ?? mission.id, run.beats.at(-1)!.id, f.sounds?.place ?? f.place); words.enter(null); /* (what they say after the mission, nobody says before it) */ try { words.street(f.street ?? (!f.sounds && visit.quests.done(mission.id) ? mission.after ?? null : null)); } catch (e) { /* (a scene that is not there yet: nobody speaks, and he can walk all the same) */ console.warn('nobody speaks here:', e); } step('free'); cover();
     /* (while he looks round, the files of the big city come: its door is one step away) */ if (!coarse && goes.place !== 'city') setTimeout(() => { if (!gone) void import('../../src/zone/city/ahead').then((m) => m.ahead()).catch(() => undefined); }, 5000);
   };
@@ -229,7 +231,7 @@ async function boot(): Promise<void> {
   /** to that mission, from its first beat when `anew` says so */
   const to = (id: string, anew: string | null): void => { keeper.now(); shelf?.setItem('mission', id); shelf?.removeItem(STAY); if (anew !== 'all' && changes({ mission: id, fresh: !!anew })) return; if (anew) shelf?.setItem(ANEW, anew); again(); };
   /** into the city, to that place of it */
-  const enters = (place: string, spot?: string): void => { const is = place in PLACES ? place : HOME; keeper.now(); if (!where) shelf?.setItem(FROM, mission.id); if (spot) shelf?.setItem('spot', spot); else shelf?.removeItem('spot'); shelf?.setItem(STAY, is); if (!changes({ place: is })) again(); };
+  const enters = (to: string, by?: string): void => { const { place, spot } = inCity(to, by), is = place in PLACES ? place : HOME; keeper.now(); if (!where) shelf?.setItem(FROM, mission.id); if (spot) shelf?.setItem('spot', spot); else shelf?.removeItem('spot'); shelf?.setItem(STAY, is); if (!changes({ place: is })) again(); };
   // (a film that is no scene of the player's, as the first one: the same button and the same hold, and no thumb controls over it)
   let down = 0; const plain: Scenes = { ...NO_SCENES, main: {} as Scenes['main'], framed: true, skips: true, hold: (on, dt) => { down = on ? down + dt : 0; if (down < SKIP_HOLD) return down / SKIP_HOLD; down = 0; if (town) town.skip(); else run.skip(); return 0; } };
   const playingFilm = (): Scenes => { const p = live() ? playing as (Playing & { scenes?: Scenes; film?: boolean }) | null : null; return p?.scenes ?? (p?.film && p.skip && !p.black && !veiled ? plain : NO_SCENES); };
