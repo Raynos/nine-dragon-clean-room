@@ -28,7 +28,7 @@ const SIDES: readonly Put[] = [['stick-rack', [-7.6, 0.03, 20.86], 180], ['paper
 /** The second set, for where incense and candles are made: hollow metres. In the court it keeps to the rock's side, for a story is played by the rail (one/stories/temple-street) */
 const YARD: readonly (readonly [name: YardName, at: V3, turn: number])[] = [
   ['pasting-table', [-5.2, 0.03, -1.2], 180], ['drying-rack', [-6.2, 0.03, -3.6], 0], ['bundle-cart', [-3.6, 0.03, 0.05], 90],
-  ['candle-bench', [-0.95, 0.03, -24.5], -90], ['wax-crate', [-0.95, 0.03, -23.2], -90], ['candle-shelf', [-4.95, 0.03, -26.35], 90],
+  ['candle-bench', [-0.95, 0.03, -24.5], -90], ['wax-crate', [-0.95, 0.03, -23.2], -90], /* (against the last pier: before the house to let a stair of people eat, one/stories/temple-street/dead-on-paper.ts) */ ['candle-shelf', [-2.62, 0.03, -28.9], -90],
   // the porters set the coffin down before the joiner's; and the bell that is struck once for each, at the rail
   ['coffin-bier', [-7.9, 0.03, 45.05], 0], ['bell-frame', [6.02, 0.03, 9.3], -90],
 ];

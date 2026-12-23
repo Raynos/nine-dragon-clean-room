@@ -60,10 +60,10 @@ class Lamp {
 
 /** a button over each thing on the shelf, as large as a finger */
 class Picks {
-  private readonly all: { id: string; at: Vec; el: HTMLButtonElement }[]; private readonly v = new THREE.Vector3();
-  constructor(of: NonNullable<NonNullable<SideOf['pins']>['picks']>, pick: (id: string) => void) { this.all = Object.entries(of).map(([id, { at, says }]) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'side-pick'; el.setAttribute('aria-label', says); el.onclick = () => pick(id); document.body.append(el); return { id, at, el }; }); }
+  private readonly all: { id: string; /** (looked at anew each time: things are laid out again between two rounds) */ thing: { at: Vec; says: string }; el: HTMLButtonElement }[]; private readonly v = new THREE.Vector3();
+  constructor(of: NonNullable<NonNullable<SideOf['pins']>['picks']>, pick: (id: string) => void) { this.all = Object.entries(of).map(([id, thing]) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'side-pick'; el.onclick = () => pick(id); document.body.append(el); return { id, thing, el }; }); }
   draw(camera: THREE.PerspectiveCamera, game: Game): void {
-    const there = game.table; for (const { id, at, el } of this.all) { const on = !!there?.spots.some((s) => s.id === id), p = this.v.set(at.x, at.y, at.z).project(camera); el.hidden = !on || p.z > 1; el.style.left = `${(p.x + 1) * 50}%`; el.style.top = `${(1 - p.y) * 50}%`; el.setAttribute('aria-pressed', String(!!there?.taken.includes(id))); }
+    const there = game.table; for (const { id, thing: { at, says }, el } of this.all) { if (el.getAttribute('aria-label') !== says) el.setAttribute('aria-label', says); const on = !!there?.spots.some((s) => s.id === id), p = this.v.set(at.x, at.y, at.z).project(camera); el.hidden = !on || p.z > 1; el.style.left = `${(p.x + 1) * 50}%`; el.style.top = `${(1 - p.y) * 50}%`; el.setAttribute('aria-pressed', String(!!there?.taken.includes(id))); }
   }
   stop(): void { for (const { el } of this.all) el.remove(); }
 }
