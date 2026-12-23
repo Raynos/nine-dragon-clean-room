@@ -1,8 +1,12 @@
 // What a district hides of the city's painted things has no body either (src/zone/city/undress.ts): or he bumps into what nobody sees, as at the
 // boxing hall's stair, where unseen bicycle racks let nobody down. Floors, steps, walls and railings stay, for the district draws its own over them.
+import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
-import { CARDS, type Box } from '../../src/zone/city/district';
-import { bodiless } from '../../src/zone/city/undress';
+import now from '../../pages/city/now.json';
+import type { Packed } from '../../src/page/city-file';
+import { CARDS, EVERY, type Box, type Card } from '../../src/zone/city/district';
+import { bodiless, undress } from '../../src/zone/city/undress';
 
 const row = (x: number, y: number, z: number, l: number, h: number, w: number) => [x, y, z, l, h, w, 0, 0, 0, 1], size = ({ min, max }: Box): number => (max.x - min.x) * (max.z - min.z);
 /** round a place: what goes, and what stays */
@@ -25,3 +29,20 @@ test('no card hides a thing that he still bumps into, and none loses a floor, a 
     const far = things(b.max.x + 400, b.max.y, b.max.z); expect(bodiless({ rows: Object.values(far.goes), bars: [far.bars.rack] }, [c]).rows.size, `${c.id}: elsewhere nothing goes`).toBe(0);
   }
 });
+
+const BOX: Box = { min: { x: -21, y: -1, z: -4 }, max: { x: 21, y: 7, z: 4 } }, without = (card: Partial<Card>): Card => ({ ...CARDS[0]!, covers: [], unpainted: [], rooms: [], gone: [BOX], ...card });
+const left = (pieces: readonly object[], cards: readonly Card[]): string[] => { const file = { city: { pieces, land: {}, counts: { pieces: pieces.length } }, drawn: { rows: [], bars: [], counts: { rows: 0, bars: 0 } } } as unknown as Packed; undress(file, cards); expect(file.city.counts.pieces).toBe(file.city.pieces.length); return file.city.pieces.map((q) => (q as unknown as { id: string }).id); };
+test('a long piece goes when it lies in the box as it is turned, and stays when an end sticks out', () => {
+  const beam = (id: string, long: number, yaw: number): object => ({ id, c: [0, 3, 0], size: [long, 6, 1], yaw });
+  expect(left([beam('straight', 40, 0), beam('turned a little', 40, 7.5), beam('too long', 43, 7.5), beam('across', 40, 90), beam('turned too far', 40, 15)], [without({})])).toEqual(['too long', 'across', 'turned too far']);
+});
+const FILE = `.vite/films/${now.file.split('/').pop()!}`;
+test.skipIf(!existsSync(FILE))('in the real city nothing stays that lies in such a box with all its corners, and nothing else goes', () => {
+  const { pieces } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).city, stays = new Set(left(pieces, EVERY.map((c) => ({ ...c, rooms: [] })))), boxes = EVERY.flatMap((c) => c.gone ?? []); let gone = 0;
+  for (const q of pieces as unknown as { id: string; c: [number, number, number]; size: [number, number, number]; yaw: number }[]) {
+    const a = q.yaw * Math.PI / 180, corners = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([i, k]) => { const u = i! * q.size[0] / 2, w = k! * q.size[2] / 2; return [q.c[0] + u * Math.cos(a) + w * Math.sin(a), q.c[2] - u * Math.sin(a) + w * Math.cos(a)] as const; });
+    const most = Math.max(...boxes.map(({ min, max }) => (q.c[1] - q.size[1] / 2 < min.y || q.c[1] + q.size[1] / 2 > max.y ? -9 : Math.min(...corners.map(([x, z]) => Math.min(x - min.x, max.x - x, z - min.z, max.z - z)))))); if (Math.abs(most) < 1e-6) continue;
+    if (most > 0) gone++; if (stays.has(q.id) === most > 0) expect.fail(`piece ${q.id} at ${q.c}: ${most > 0 ? 'stays, and should go' : 'goes, and should stay'}`);
+  }
+  expect(gone).toBeGreaterThan(20);
+}, 60_000);
