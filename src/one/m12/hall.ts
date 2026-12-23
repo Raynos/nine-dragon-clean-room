@@ -34,6 +34,8 @@ export const needle = (game: Game, k: number): void => { const n = game.scene.ge
 
 export const hall: BuildPlace = async () => {
   const s = new Set4(); for (const part of parts(true)) part(s); const far = dials(s);
+  // (Captain Yip has her say with her back to every lamp there is: one in front of her, for her face)
+  s.shape.lamp({ at: [-57.6, F + 2.3, -48.7], colour: [1, 0.78, 0.5], power: 6, reach: 4, kind: 'lamp' });
   // (behind the open doors is the nave, a place of its own: nobody goes back that way, and there is no floor)
   s.box(DOORS.x - DOORS.half - 0.3, DOORS.x + DOORS.half + 0.3, F, F + 5, -58.75, -58.45, { scan: 'plain', tint: [0, 0, 0] }, { unseen: true, clear: true });
   return { things: [far],
