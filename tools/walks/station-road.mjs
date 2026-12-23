@@ -1,6 +1,6 @@
-// Station Road's way north, still shut: from the road under the arch to the foot of the open stair, up its twelve landings to Tower Road at 330 m by real keys,
-// leaps at every railing on the way, the page closed and opened again half way up, and the shutter at the head. Then the three gaps in the road's railing.
-export const save = 'after-mission-6', as = { level: 8, coins: 100 }, opens = ['station-road-north'];
+// Station Road's way north: from the road under the arch to the foot of the open stair, up its twelve landings to Tower Road at 330 m by real keys,
+// leaps at every railing on the way, the page closed and opened again half way up and over the seam to The Four Towers. Then the three gaps in the road's railing.
+export const save = 'after-mission-6', as = { level: 8, coins: 100 };
 /** from where he is to x, z by the W key, corrected as he goes; how near he came */
 const goes = async (w, x, z, near = .5, secs = 7) => {
   const looks = (v) => w.p.evaluate((yaw) => { window.one.game.cam.yaw = yaw; }, Math.atan2(v.x - x, v.z - z)); let v = await w.is(); await looks(v); await w.p.keyboard.down('KeyW');
@@ -15,7 +15,7 @@ export default [
   ['stair', 150, async (w) => {
     await w.open(); await w.put([111, 250.4, -96], w.NORTH, 1500); await goes(w, 113.6, -106.8); let up = 0;
     for (; up < 12; up++) { for (const [x, z] of ROUND) await goes(w, x, z, .45); const v = await w.is(); if (Math.abs(v.y - 250 - (up + 1) * 20 / 3) > .8) break; }
-    w.check('he walks up all twelve landings', up === 12, `${up}, ${w.text(await w.is())}`); await goes(w, 114.5, -104.3); const far = await goes(w, 122.5, -104.6, .5, 4), v = await w.is(); w.check('the shutter to Tower Road holds', far > 1.5 && v.x < 120.6 && Math.abs(v.y - 330) < .6, w.text(v));
+    w.check('he walks up all twelve landings', up === 12, `${up}, ${w.text(await w.is())}`); await goes(w, 114.5, -104.3); const far = await goes(w, 124, -104.6, .5, 6), v = await w.is(); w.check('and on over the seam to Tower Road', far < 1.5 && Math.abs(v.y - 330) < 1.2 && v.hp > 0, w.text(v));
   }],
   ['leaps', 60, async (w) => {
     await leap(w, 'the south parapet at the head', [114, 330.2, -101.8], [115.5, -90], 328); await leap(w, 'the west railing at the head', [112.4, 330.2, -106.5], [102, -106], 328);
