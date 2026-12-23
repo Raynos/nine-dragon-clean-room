@@ -21,6 +21,7 @@ import { flat, once, shot } from '../m2/talks';
 import type { Standing } from '../standing';
 import { Dance, KWAN as RULES, type From, type Part } from './kwan';
 import { IN_BLACK, MEDALS, OLD_MAN, SINGER, SISTERS, WAITER, WIFE, bareheaded, clasp, stands } from './people';
+import { Steps, pace } from './steps';
 import { Waltz } from './waltz';
 import { Words } from './words';
 
@@ -41,7 +42,7 @@ export const ballroom: BuildPlace = () => {
   // the red bridge's first planks, so that the way out is a way
   const x0 = OUT.x - 0.4; s.box([x0, A.ball - 0.3, OUT.z0], [x0 + 5, A.ball, OUT.z1], { scan: 'wood-planks', tint: [1.1, 0.8, 0.6], wet: 0.4 });
   const blade = new THREE.MeshStandardNodeMaterial({ color: 0xc9d2da, roughness: 0.18, metalness: 1 }), hot = uniform(0); blade.emissiveNode = color(0xffd9a0).mul(hot); const pin = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.007, 0.17).translate(0, 0, 0.035), blade); pin.name = PIN; pin.frustumCulled = false; pin.position.y = -400; pin.userData.hot = hot;
-  const things: THREE.Object3D[] = [pin]; if (typeof document !== 'undefined') things.push(writes(), screen(), drawing());
+  const things: THREE.Object3D[] = [pin, ...(typeof document === 'undefined' ? [] : setLights())]; if (typeof document !== 'undefined') things.push(writes(), screen(), drawing());
   return {
     look: { shapes: { hall, tonight: s }, movers: [...ball.trays] }, ground: { solids: [...solids, block(x0, x0 + 5, A.ball - 0.4, A.ball, OUT.z0, OUT.z1, 'floor'), block(x0 + 3, x0 + 3.2, A.ball, A.ball + 4, OUT.z0, OUT.z1), ...[OUT.z0 - 0.2, OUT.z1].map((z) => block(x0 + 0.6, x0 + 5, A.ball, A.ball + 4, z, z + 0.2))] },
     solids: solids.filter((q) => q.hy > 0.8 && q.hx * q.hz > 0.1), lamps: hall.lamps, things, lights: { clock: 5, open: 0.12, faces: 1.15 }, gone: A.ball - 4,
@@ -51,6 +52,15 @@ export const ballroom: BuildPlace = () => {
   };
 };
 const PIN = 'the blade';
+/** The two lights that go with the couple, as on a film set: a warm one from above on the lens's side, on both their faces, and a cool edge from where the band sits. In the hall
+ *  from the first, dark, for a lamp that comes later makes every shader anew */
+const KEY = 'warm on the two', RIM = 'cool from the band', SET = { key: { col: 0xffd2a0, power: 34, far: 8, half: 0.42 }, rim: { col: 0x9dbfff, power: 30, far: 8, half: 0.5 } } as const;
+function setLights(): THREE.Object3D[] { return ([[KEY, SET.key], [RIM, SET.rim]] as const).flatMap(([name, o]) => { const l = new THREE.SpotLight(o.col, 0, o.far, o.half, 0.9, 1.4); l.name = name; l.castShadow = false; return [l, l.target]; }); }
+/** `p`: between the two; `side`: from there to the lens; k: 0 dark, 1 on */
+function lit(game: Game, p: Vec, side: { x: number; z: number }, k: number): void {
+  const band = at(270, 13.4), dx = band.x - p.x, dz = band.z - p.z, d = Math.hypot(dx, dz) || 1;
+  for (const [name, o, x, y, z] of [[KEY, SET.key, p.x + side.x * 1.7, F + 3.5, p.z + side.z * 1.7], [RIM, SET.rim, p.x + dx / d * 2.6 - side.x * 0.9, F + 2.7, p.z + dz / d * 2.6 - side.z * 0.9]] as const) { const l = game.scene.getObjectByName(name) as THREE.SpotLight | undefined; if (!l) continue; l.intensity = o.power * k; l.position.set(x, y, z); l.target.position.set(p.x, F + 1.2, p.z); }
+}
 const SUN = 'a child\'s drawing';
 const crowds = new WeakMap<Game, true>();
 /** the evening's guests, who dance, eat and carry trays: the Four Towers' own */
@@ -96,7 +106,7 @@ const hidesHim = (l: Lens): Lens => ({ ...l, hero: false });
 /** What a waiter does with a hat: a slice of straw sewn into his jacket, the hat and the sword in a tablecloth, a black coat. Then he goes to her, and she holds out her hand */
 export const COAT = { straw: 2.6, rolls: 5.4, wears: 7.6 } as const;
 export const coat: Beat = ({ game }) => {
-  const invited = game.chose('m13/card') === 'taken' || game.chose('m15/card') === 'taken'; game.put(invited ? 'front' : 'start'); const c = cast(game), words = new Words(game, 'm17/dance'), band = playing(game); let t = 0, on: 'waiter' | 'free' | 'asks' = 'waiter', left = false; c.tao.hide(true); c.kwan.looks = () => game.hero.pos; const w = c.waiter; if (invited) { const g = at(...HALL.greets); w.put(g.x, g.z, facing(g, at(...HALL.front))); } w.looks = () => game.hero.pos; words.say('fell');
+  const invited = game.chose('m13/card') === 'taken' || game.chose('m15/card') === 'taken'; game.put(invited ? 'front' : 'start'); const c = cast(game), words = new Words(game, 'm17/dance'), band = playing(game); let t = 0, on: 'waiter' | 'free' | 'asks' = 'waiter', left = false; c.tao.hide(true); c.kwan.looks = () => game.hero.pos; const w = c.waiter; w.hide(false); if (invited) { const g = at(...HALL.greets); w.put(g.x, g.z, facing(g, at(...HALL.front))); } w.looks = () => game.hero.pos; words.say('fell');
   const to = c.kwan.pos, her = (): Lens => { const p = c.kwan.pos, h = c.tao.pos, d = Math.max(0.8, flat(h, p)), x = (h.x - p.x) / d, z = (h.z - p.z) / d; return hidesHim(shot(V(p.x + x * 1.5 + z * 0.75, F + 1.62, p.z + z * 1.5 - x * 0.75), V(p.x, F + 1.36, p.z), 40)); };
   return {
     get hands() { return on === 'free' ? 'walk' as const : 'none' as const; }, get to() { return on === 'free' ? to : null; }, skip() { left = true; },
@@ -117,14 +127,18 @@ export const coat: Beat = ({ game }) => {
 /** One part of the evening, from where the band picks up until the dance's own part `until` begins */
 function dancing(from: From, until: Part | 'won', start: string[], said: Partial<Record<Part | 'closed' | 'strikes', string[]>>): Beat {
   return ({ game, tries }) => {
-    const c = cast(game), words = new Words(game, 'm17/dance'), band = new Waltz(game), dance = new Dance({ from, tries, seed: 170 + tries }), { hero } = game, pin = game.scene.getObjectByName(PIN), hand = { x: 0, y: 0, z: 0 }; let deg = { hold: 236, figure: 150, chorus: 96 }[from], r: number = RING.r, heard = 0, told = false, over = 0, twirl = 0, apart = 0, left = false, since = -1; c.waiter.hide(true); c.tao.hide(false);
+    const c = cast(game), words = new Words(game, 'm17/dance'), band = new Waltz(game), dance = new Dance({ from, tries, seed: 170 + tries }), { hero } = game, pin = game.scene.getObjectByName(PIN), hand = { x: 0, y: 0, z: 0 }; let deg = { hold: 236, figure: 150, chorus: 96 }[from], r: number = RING.r, heard = 0, told = false, over = 0, twirl = 0, apart = 0, left = false, since = -1, seen = 0, bar = -1, y0 = 0, y1 = 0; const his_ = new Steps(c.tao.body, true); let hers_: { who: Standing; feet: Steps } | null = null; c.waiter.hide(true); c.tao.hide(false);
     if (tries) words.say('again'); else words.say(...start); const here = V(0, F, 0), way = { yaw: 0 }, pass = [c.medals, ...c.sisters];
     const places = (dt: number): void => {
-      const p = round(deg, r), tan = (deg + 90) * RAD; way.yaw = tan + 0.22 * Math.sin((dance.at / 6) * PI * 2) + twirl; here.x = p.x; here.z = p.z; const f = { x: Math.sin(way.yaw), z: Math.cos(way.yaw) }, side = { x: Math.cos(way.yaw), z: -Math.sin(way.yaw) }, wide = RING.apart / 2 + apart * 0.85;
+      const p = round(deg, r), tan = (deg + 90) * RAD, b = Math.floor(dance.at / 3), open = dance.apart || dance.offers !== null;
+      // a quarter turn in every bar: to and fro as long as she may strike, for the player has to see their hands; all the way round, twice, in the eight bars that are free
+      if (b !== bar) { bar = b; y0 = y1; const o = ((((y0 + PI) % (PI * 2)) + PI * 2) % (PI * 2)) - PI; y1 = open ? y0 - o : dance.part === 'free' ? y0 + PI / 2 : y0 - o + (o > 0 ? -PI / 4 : PI / 4); }
+      { const k = Math.min(1, (dance.at / 3 - b) / 0.92); way.yaw = tan + y0 + (y1 - y0) * k * k * (3 - 2 * k) + twirl; } seen += dt; here.x = p.x; here.z = p.z; const f = { x: Math.sin(way.yaw), z: Math.cos(way.yaw) }, side = { x: Math.cos(way.yaw), z: -Math.sin(way.yaw) }, wide = RING.apart / 2 + apart * 0.85;
       const his = V(p.x - f.x * wide, hero.pos.y, p.z - f.z * wide); hero.carry(his, 0); hero.facing = way.yaw; const lady = dance.part === 'lady', with_ = lady ? c.wife : c.kwan; c.tao.put(his.x, his.z, way.yaw); with_.put(p.x + f.x * wide, p.z + f.z * wide, way.yaw + PI);
-      const glides = RING.goes; for (const q of [c.tao, with_]) q.st.vel = { x: f.x * glides, y: 0, z: f.z * glides };
+      if (hers_?.who !== with_) { if (hers_) { hers_.feet.stop(); hers_.who.pos.y = F; } hers_ = { who: with_, feet: new Steps(with_.body, false) }; }
+      his_.tick(dt, { x: his.x, z: his.z, yaw: way.yaw }, dance.at, dance.beat, F); hers_.feet.tick(dt, { x: with_.pos.x, z: with_.pos.z, yaw: way.yaw + PI }, dance.at, dance.beat, F); c.tao.pos.y = F + his_.rise; with_.pos.y = F + hers_.feet.rise; lit(game, V(p.x, F, p.z), { x: Math.cos(tan), z: -Math.sin(tan) }, 1);
       // (his left hand and her right one, at the height of their shoulders, on the lens's side; his other at her waist, hers on his shoulder)
-      const out = apart > 0.05 ? 0 : 1, both = clasp(p, f, side, F, c.tao.body, with_.body); Object.assign(hand, both.hand);
+      const out = apart > 0.05 ? 0 : 1, both = clasp(p, f, side, F + (his_.rise + hers_.feet.rise) / 2, c.tao.body, with_.body); Object.assign(hand, both.hand);
       c.tao.st.contact = { weight: out, ...both.his }; const hold: HeroState['contact'] = { weight: out, ...both.hers };
       // the hand she offers: the empty one is held out, the other stays low
       if (dance.offers !== null && !lady) { const o = dance.offers, q = c.kwan.pos, give = V(q.x - f.x * 0.55 - side.x * o * 0.24, F + 1.22, q.z - f.z * 0.55 - side.z * o * 0.24); c.kwan.st.contact = { weight: 1, [o > 0 ? 'left' : 'right']: { ...give, curl: 0.1 } } as HeroState['contact']; } else with_.st.contact = hold;
@@ -143,7 +157,7 @@ function dancing(from: From, until: Part | 'won', start: string[], said: Partial
       tick(dt: number) {
         const h = game.hand, x = h.move.x, y = h.move.y; if (left) return 'done'; words.tick(dt);
         // the picture's right is the way they go round; up is out towards the glass
-        if (!dance.apart && dance.offers === null) { deg += ((RING.goes + RING.leads * x) * dt) / r / RAD; r += (y ? RING.leads * 0.8 * y : (RING.r - r) * 0.5) * dt; r = Math.min(RING.to, Math.max(RING.from, r)); }
+        if (!dance.apart && dance.offers === null) { deg += ((RING.goes + RING.leads * x) * pace(dance.at) * dt) / r / RAD; r += (y ? RING.leads * 0.8 * y : (RING.r - r) * 0.5) * dt; r = Math.min(RING.to, Math.max(RING.from, r)); }
         const open = dance.apart || dance.offers !== null; apart += ((open ? 1 : 0) - apart) * Math.min(1, dt * 3); twirl *= Math.exp(-dt * 2);
         dance.tick(dt, { parry: h.consume('parry'), light: h.consume('attack'), x: dance.offers !== null ? x : 0, brushed: !open && near() });
         while (heard < dance.events.length) {
@@ -158,11 +172,11 @@ function dancing(from: From, until: Part | 'won', start: string[], said: Partial
         places(dt); if (dance.state === 'lost') return (over += dt) > 2.2 ? 'lost' : 'on'; if (until === 'won') { if (dance.state !== 'won') return 'on'; return (over += dt) > 1.2 ? 'done' : 'on'; } return dance.part === until && words.quiet ? 'done' : 'on';
       },
       lens(): Lens {
-        const f = { x: Math.sin(way.yaw - twirl), z: Math.cos(way.yaw - twirl) }, side = { x: Math.cos(way.yaw - twirl), z: -Math.sin(way.yaw - twirl) }, k = apart * apart * (3 - 2 * apart), p = here;
-        const off = Math.min(2.15, r - RING.core), /* (a little from behind him, and down to their shoes) */ beside = V(p.x + side.x * off - f.x * 0.6, F + 1.36, p.z + side.z * off - f.z * 0.6), over_ = V(p.x - f.x * 3.1 + side.x * 0.75, F + 1.78, p.z - f.z * 3.1 + side.z * 0.75), eye = V(beside.x + (over_.x - beside.x) * k, beside.y + (over_.y - beside.y) * k, beside.z + (over_.z - beside.z) * k), look = V(p.x + f.x * k, F + 0.93 + 0.27 * k, p.z + f.z * k);
+        const k = apart * apart * (3 - 2 * apart), p = here, yaw = (deg + 90) * RAD + 0.38 * Math.sin(seen * PI * 2 / 19) * (1 - k), f = { x: Math.sin(yaw), z: Math.cos(yaw) }, side = { x: Math.cos(yaw), z: -Math.sin(yaw) };
+        const off = Math.min(2.15, r - RING.core), /* (a little from behind him, and down to their shoes) */ beside = V(p.x + side.x * off - f.x * 0.2, F + 1.36, p.z + side.z * off - f.z * 0.2), over_ = V(p.x - f.x * 3.1 + side.x * 0.75, F + 1.78, p.z - f.z * 3.1 + side.z * 0.75), eye = V(beside.x + (over_.x - beside.x) * k, beside.y + (over_.y - beside.y) * k, beside.z + (over_.z - beside.z) * k), look = V(p.x + f.x * k, F + 0.93 + 0.27 * k, p.z + f.z * k);
         return hidesHim(shot(eye, look, 46 + (1 - k) * (7 + 14 * (1 - off / 2.15))));
       },
-      body: () => null, stop() { words.stop(); band.stop(); if (pin) pin.position.y = -400; for (const q of [c.tao, c.kwan, c.wife]) { q.st.contact = undefined; q.st.vel = { x: 0, y: 0, z: 0 }; } },
+      body: () => null, stop() { words.stop(); band.stop(); if (pin) pin.position.y = -400; his_.stop(); hers_?.feet.stop(); lit(game, V(0, F, 0), { x: 0, z: 0 }, 0); for (const q of [c.tao, c.kwan, c.wife]) { q.pos.y = F; q.st.contact = undefined; q.st.vel = { x: 0, y: 0, z: 0 }; } },
     } as unknown as Playing;
   };
 }
