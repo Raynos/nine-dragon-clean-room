@@ -35,9 +35,12 @@ const ends = (option, n) => async (w) => {
   await w.put([-51.2, Y, -50.8], w.NORTH, 1500); await goes(w, 'back to Shum', -51.7, -53.9); if (!(await use(w, 'Talk', 10))) return;
   if (await talks(w, `the story ends: ${option}`, (q) => q.done, n)) { const q = await now(w); w.check('his answer is kept', q.chose === option, String(q.chose)); } await w.wait(14000); w.say('   it says:', await w.words(400));
 };
-const week = async (w) => {
-  await w.again('a week later'); await w.put([-76.6, Y, -12.5], w.WEST, 6000); await till(w, () => false, 14); await w.p.evaluate(() => { window.one.game.fight.fighter.hp = 5; }); await goes(w, 'to his own bunk', -77.2, -10, 0.5);
-  if (!(await use(w, 'Lie down', 6))) return; const v = await w.until((q) => q.hp > 5, 8); w.check('he is well again', v.hp > 100, w.text(v));
+const week = (says) => async (w) => {
+  await w.again('a week later'); if (says.at) await w.put(says.at, w.WEST, 200); let heard = ''; await till(w, () => heard.includes(says.last), 25, (q) => { heard += ` ${q.text}`; });
+  for (const line of [says.first, says.last]) w.check('it is said: ' + line, heard.includes(line)); await w.wait(16000); if (!says.at) await w.put([-76.6, Y, -14], w.SOUTH, 800); await goes(w, 'to his own bunk', -77.2, -10, 0.5);
+  // (his health comes back by itself as well, in seven seconds or so: the bed has to be quicker)
+  const v0 = await w.until((q) => q.use === 'Lie down', 6); if (!w.check('"Lie down" is offered', v0.use === 'Lie down', w.text(v0))) return; await w.p.evaluate(() => { window.one.game.fight.fighter.hp = 5; }); await w.key('KeyE'); let slept = false, v = {};
+  for (let i = 0; i < 60; i++) { const was = v.hp ?? 5; v = await w.is(); if (v.hp - was > 150) slept = true; if (slept) break; await w.wait(60); } w.check('he lies down, and is well again at once', slept && v.hp > 400, w.text(v));
 };
 
 export default [
@@ -45,7 +48,7 @@ export default [
     await w.open(); await w.p.evaluate(() => { const v = window.one.visit, j = v.file.hero.get({ id: 'jobs' }); v.quests.save.over.push({ id: 'm12', how: 'done' }); (j.paid ??= {})['first-station.table'] = 1; }); await w.put([-51.2, Y, -50.8], w.NORTH, 9000);
     let q = await now(w); w.check('with one job done nobody has anything to ask', !q.marks.length, q.marks.join()); await w.p.evaluate(() => { window.one.visit.file.hero.get({ id: 'jobs' }).paid['first-station.tag'] = 1; }); q = await till(w, (s) => s.marks.length > 0, 30); w.check('with two the mark is there', q.marks.length === 1, q.marks.join());
   }],
-  ['asks', 120, asks], ['search', 120, search], ['told', 120, ends('told', 1)], ['week', 150, week],
+  ['asks', 120, asks], ['search', 120, search], ['told', 120, ends('told', 1)], ['week', 150, week({ at: [-76.6, Y, -12.5], first: 'He snores', last: 'nobody told me' })],
   ['anew', 120, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.chose[`${id}.men`]; delete s.past[id]; const l = window.one.visit.looked.save; l.at = l.at.filter((x) => x !== 'three-folds-bunk'); }, ID); await asks(w); }],
-  ['search-2', 120, search], ['not-found', 120, ends('not-found', 2)], ['week-2', 150, week],
+  ['search-2', 120, search], ['not-found', 120, ends('not-found', 2)], ['week-2', 150, week({ first: 'If you do hear of anyone', last: 'leaving biscuits here' })],
 ];
