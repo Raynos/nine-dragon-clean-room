@@ -1,0 +1,32 @@
+// The train of mission 2 in the city, before any story uses it (src/one/m2/line.ts): he fights on its roofs by real keys while it goes, with the hand that misses one sign in
+// three; he runs off the edge and has to be on it again; it stops before the rock with him on it; and at the end the one at the platform stands there as before.
+import { HANDS, eyes } from '../zone/by-keys.mjs';
+export const save = 'after-mission-6', as = { level: 3, coins: 300 }, brings = ['src/one/m2/line.ts'];
+const its = (w) => w.p.evaluate(() => { const { six, men = [], one: { game: { hero, fight } } } = window; return { x: Math.round(six.train.x * 10) / 10, v: Math.round(six.train.v * 10) / 10, aboard: six.aboard, st: hero.st, at: [hero.pos.x, hero.pos.y, hero.pos.z].map((n) => Math.round(n * 10) / 10), hp: Math.round(fight.fighter.hp), men: men.filter((f) => f.alive).length, low: Math.min(99, ...men.filter((f) => f.alive).map((f) => Math.round((f.pos.y - six.point(4, 0, 0).y) * 10) / 10)) }; });
+const text = (t) => JSON.stringify(t);
+export default [
+  ['opens', 90, async (w) => {
+    if (!await w.arrives('station-road/travel')) return; await w.wait(1500); await w.put([113.7, 282.3, -0.7], -Math.PI / 2, 4000);
+    await w.p.evaluate(async (at) => { const { SixTen } = await import(at), g = window.one.game, six = (window.six = new SixTen(g)); await six.readies(); six.on(true); g.extras.add({ draw(dt) { six.draw(dt); }, stop() {} }); six.put(4, 0, 0); }, w.brings[brings[0]]);
+    await w.wait(1500); const t = await its(w); w.check('he stands on the train at the platform', t.aboard && t.v === 0, text(t));
+  }],
+  ['fight', 200, async (w) => {
+    const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow); let won = 0;
+    for (let i = 1; i <= 3; i++) {
+      await w.p.evaluate(() => { const { six, one: { game: g } } = window; six.train.stands(113.7); six.put(4, 0, -5, Math.PI / 2); g.fight.fighter.hp = g.fight.fighter.maxHp; for (const f of window.men ?? []) if (f.alive) g.fight.remove(f); window.men = [1, 4, 7].map((z, k) => { const f = g.fight.spawn('cleaver_boy', 3, six.point(4, k % 2 ? 0.8 : -0.8, z), { nav: six.roofs, facing: -Math.PI / 2 }); f.wake(); return f; }); six.runs([{ x: 60, secs: 8 }]); });
+      const r = await e.fight(60), t = await its(w); if (!t.men && !r.down) won++; w.say(`   fight ${i}: ${t.men} left in ${r.secs} s, ${r.blows} blows, ${r.answers} answers, ${r.missed} missed, lowest ${r.low} of ${r.max}`, text(t));
+      w.check('whoever still stands is on the roofs', !t.men || t.low > -0.5, text(t)); w.check('the train has gone on with them', t.x < 105, text(t)); await w.wait(6000);
+    }
+    w.check('he wins one of three at least', won > 0, `${won} of 3`);
+  }],
+  ['falls', 60, async (w) => {
+    await w.p.evaluate(() => { const { six, one: { game: g } } = window; for (const f of window.men ?? []) if (f.alive) g.fight.remove(f); six.train.stands(0); six.put(4, 0, 0, 0); six.goes('west', 4); }); await w.wait(1500);
+    // (off the side, on his own feet; the lens looks the way he does)
+    await w.p.keyboard.down('KeyW'); let off = false; for (let i = 0; i < 12 && !off; i++) { await w.wait(250); off = !(await its(w)).aboard; } await w.p.keyboard.up('KeyW'); w.check('he goes over the edge', off, text(await its(w)));
+    let t = null; for (let i = 0; i < 24; i++) { await w.wait(500); t = await its(w); if (t.aboard && t.st === 'move') break; } w.check('and is on the train again', t.aboard && t.at[1] > 282, text(t));
+  }],
+  ['the rock', 60, async (w) => {
+    await w.p.evaluate(() => { const { six } = window; six.train.stands(-120); six.put(4, 0, 0); six.goes('west', 9); }); await w.wait(16000); const t = await its(w); w.check('it stops before the rock, with him on it', t.aboard && t.v < 0.2 && t.at[0] > -198 && t.at[0] < -180, text(t));
+    await w.p.evaluate(() => { window.six.stop(); }); await w.put([113.7, 282.4, -0.7], -Math.PI / 2, 5000); const y = await w.p.evaluate(() => window.one.game.hero.pos.y); w.check('and the one at the platform can be stood on as before', y > 281.9 && y < 282.4, y.toFixed(2));
+  }],
+];
