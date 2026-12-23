@@ -8,7 +8,7 @@ import { GUSTS, MAST, mastsOf, type Gust } from './air';
 import { COURSE } from './race';
 
 /** m: how long the ribbon is that stands up from a mast */
-export const LONG = 1.6;
+export const LONG = 1.25;
 const SCRAPS = 90, /** streaks of dust in a column */ STREAKS = 16, luck = (n: number): number => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const PAPER = [0xd8431f, 0xe9b23a, 0xf0e6cf, 0x3b8f97] as const;
 /** how far the upper end of a ribbon is from its mast after so many seconds: the same sums as its picture's */
@@ -30,7 +30,7 @@ export function blown(gusts: readonly Gust[] = GUSTS): Blown {
   const ribbon = soft(), wave = uv().y, beat = sin(wave.mul(7).sub(t.mul(9)).add(instanceIndex.toFloat().mul(1.9))); ribbon.positionNode = positionLocal.add(vec3(beat.mul(wave).mul(.34), 0, sin(wave.mul(5).sub(t.mul(7)).add(instanceIndex.toFloat())).mul(wave).mul(.22)));
   const masts = gusts.flatMap((g) => mastsOf(g).map((x) => ({ ...x, g }))), ribbons = new THREE.InstancedMesh(mergeGeometries([0, Math.PI / 2].map((a) => new THREE.PlaneGeometry(.42, LONG, 1, 14).translate(0, LONG / 2, 0).rotateY(a)))!, ribbon, masts.length), poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(.035, .055, MAST + .1, 6).translate(0, MAST / 2, 0), new THREE.MeshStandardNodeMaterial({ color: 0x9a7236, roughness: .7 }), masts.length);
   gusts.forEach((g, i) => { for (let k = 0; k < SCRAPS; k++) scraps.setColorAt(i * SCRAPS + k, colour.setHex(k % 3 ? g.colour : PAPER[k % PAPER.length]!)); });
-  masts.forEach((x, i) => { q.setFromAxisAngle(up, x.turn); poles.setMatrixAt(i, m.compose(at.set(x.x, x.y, x.z), q, one)); ribbons.setMatrixAt(i, m.compose(at.set(x.x, x.y + MAST, x.z), q, one)); ribbons.setColorAt(i, colour.setHex(x.g.colour)); });
+  masts.forEach((x, i) => { q.setFromAxisAngle(up, x.turn); poles.setMatrixAt(i, m.compose(at.set(x.x, x.y, x.z), q, one)); ribbons.setMatrixAt(i, m.compose(at.set(x.x, x.y + MAST, x.z), q, one)); /* (every second one in another colour, or tails, scraps and goldfish melt into one red) */ ribbons.setColorAt(i, colour.setHex(i % 2 ? i % 4 === 1 ? 0x268c87 : 0xf2d18c : x.g.colour)); });
   // dust: pale streaks, taller than a man, that thin out at both ends
   const air = new THREE.MeshBasicNodeMaterial({ color: 0xf2e6cc, transparent: true, depthWrite: false, side: THREE.DoubleSide }), thin = sin(uv().y.mul(Math.PI)).mul(sin(uv().x.mul(Math.PI))); air.opacityNode = thin.mul(.34);
   const dust = new THREE.InstancedMesh(mergeGeometries([0, Math.PI / 2].map((a) => new THREE.PlaneGeometry(.34, 5).rotateY(a)))!, air, gusts.length * STREAKS); dust.frustumCulled = false; group.add(dust);

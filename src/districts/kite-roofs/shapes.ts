@@ -137,7 +137,7 @@ function engineLamp(s: Shape): void {
 }
 /** a small light at the head of every mast on the street: it shines up through the kite's paper */
 function mastLights(s: Shape): void {
-  for (const m of GUSTS.flatMap((g) => mastsOf(g))) { if (m.y !== STREET) continue; const y = m.y + MAST; s.box([m.x - .09, y - .24, m.z - .09], [m.x + .09, y, m.z + .09], { scan: 'plain', tint: [1, .72, .42], glow: .55 }, { bevel: .04 }); s.lamp({ at: [m.x, y + .35, m.z], colour: [1, .8, .56], power: 16, reach: 5, kind: 'lamp' }); }
+  for (const m of GUSTS.flatMap((g) => mastsOf(g))) { if (m.y !== STREET) continue; const y = m.y + MAST; s.box([m.x - .09, y - .24, m.z - .09], [m.x + .09, y, m.z + .09], { scan: 'plain', tint: [1, .72, .42], glow: .55 }, { bevel: .04 }); s.lamp({ at: [m.x, y + .35, m.z], colour: [1, .8, .56], power: 26, reach: 5.5, kind: 'lamp' }); }
 }
 export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
