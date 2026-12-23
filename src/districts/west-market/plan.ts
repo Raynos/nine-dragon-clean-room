@@ -68,7 +68,7 @@ export const PLAN: StreetPlan = {
     { id: 'rock yard', kind: 'rock', left: at(YARD.from - 2, -21.6), right: at(YARD.to + 2, -20.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: at(26.9, -17.4), right: at(TO - 9, -17.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [], /* (behind the lodge and our houses, where nobody sees it) */ clear: [12.6, 67.1] },
     ...[...rails(FROM, -4.9), ...northRails(gapsTo(terrace))].map((f): Front => (ours(f) ? { ...f, clear: [0, 9] } : f)),
     // on the shelf, houses of our own, each of another height, and the two old ones at the end
-    ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: [], walked: true, sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles'], ['hardware', 'cakes']] as const)[i]! })),
+    ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: [], walked: true, /* (the clock of The Long Hour hangs on the rope house) */ ...(i ? {} : { plain: [4, 12.6] as const }), sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles'], ['hardware', 'cakes']] as const)[i]! })),
     ...[2, 3].map((i): Front => ({ id: TOWERS[i]!.id, ...wallOf(TOWERS[i]!), foot: [SHELF, SHELF], top: KIT_TOP, deep: 12.4, doors: [], sells: i === 2 ? ['roast'] : ['electric'] })),
   ],
 };

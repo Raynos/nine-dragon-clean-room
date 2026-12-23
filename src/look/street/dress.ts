@@ -73,6 +73,7 @@ function upper(h: House, hung: Hung[]): Upper {
     const y = h.ground + f * h.storey, tall = h.storey, row: Upper['storeys'][number] = { y, tall, holes: [], rooms: [] };
     for (let c = 0; c < n; c++) {
       const x = step * (c + .5), k = r(), open = (w: number, t: number, sill: number, z = 0): Opening => ({ x: x - w / 2, y: y + sill, w, h: Math.min(t, tall - sill - .3), z, lit: r() < .42 ? .8 + r() * 1.3 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame });
+      if (h.front.plain) { const along = Math.hypot(h.at[0] - h.front.left[0], h.at[2] - h.front.left[1]) + x, [from, to] = h.front.plain; if (along + step / 2 > from && along - step / 2 < to) { row.holes.push(open(step * .5, 1.3, .8)); continue; } }
       if (k < .2 && most > .45 && f > 0) { // a room hung on the front, with a tin roof of its own
         const w = step * (.72 + r() * .24), o = .45 + r() * (most - .45), coat: Paint = { scan: pick(r, ['metal-sheet', 'plaster-mossy', 'roof-tin', 'wood-planks', 'concrete-dark', 'metal-green']), tint: [1.1, 1.1, 1.08], wet: .9, grime: .75 };
         row.rooms.push({ x0: x - w / 2, x1: x + w / 2, y0: y + .08, y1: y + tall - .3, out: o, paint: coat, holes: [{ ...open(w * .62, 1.15, .75), z: o }] }); continue;
