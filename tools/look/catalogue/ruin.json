@@ -1,0 +1,7 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "fallen-curtain", "pack": "things", "file": "fallen_curtain.glb", "triangles": [788], "most": 128, "sharp": "^q_", "mosts": {"q_(velvet|border|plush|silk|red_face|jade_face|plank)": 256, "q_": 128}},
+  {"name": "broken-seats", "pack": "things", "file": "broken_seats.glb", "triangles": [442], "most": 128, "sharp": "^q_", "mosts": {"q_(velvet|border|plush|silk|red_face|jade_face|plank)": 256, "q_": 128}, "points": 160},
+  {"name": "crushed-lantern", "pack": "things", "file": "crushed_lantern.glb", "triangles": [506], "most": 128, "sharp": "^q_", "mosts": {"q_(velvet|border|plush|silk|red_face|jade_face|plank)": 256, "q_": 128}},
+  {"name": "lost-mask", "pack": "things", "file": "lost_mask.glb", "triangles": [400], "most": 128, "sharp": "^q_", "mosts": {"q_(velvet|border|plush|silk|red_face|jade_face|plank)": 256, "q_": 128}},
+  {"name": "split-mask", "pack": "things", "file": "split_mask.glb", "triangles": [472], "most": 128, "sharp": "^q_", "mosts": {"q_(velvet|border|plush|silk|red_face|jade_face|plank)": 256, "q_": 128}}
+] }
