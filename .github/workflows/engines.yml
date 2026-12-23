@@ -2,7 +2,7 @@
 # Started by hand, because it takes a while and holds nothing back:
 #   gh workflow run engines.yml -f pages="climb yard foes race walk drains"
 #   gh workflow run engines.yml -f pages="home" -f engines='["webkit","chromium"]'     Chrome beside it, on the same kind of Mac
-#   gh workflow run engines.yml -f pages=""                                             no pages, only whether a script that failed comes again (tools/again.mjs)
+#   gh workflow run engines.yml -f pages=none                                           no pages, only whether a script that failed comes again (tools/again.mjs)
 # Its last step fails when a page is not good. The pictures lie with the run for a week.
 name: Other browsers
 
@@ -41,7 +41,7 @@ jobs:
       - run: PLAYWRIGHT_PATH="$RUNNER_TEMP/pw/node_modules/playwright-core" node tools/again.mjs
 
   open:
-    if: inputs.pages != ''
+    if: inputs.pages != 'none'
     runs-on: macos-15
     timeout-minutes: 60
     strategy:
