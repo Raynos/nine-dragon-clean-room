@@ -31,10 +31,12 @@ test('everybody has room where they stand and walk', () => {
 test('the hoarders stand free, in their box and away from who eats', () => {
   const [camp] = zone.camps; for (const f of camp!.bands.flat()) { expect(f.own, 'its kind').toBeDefined(); expect(solids.some((b) => Math.abs(f.at.x - b.x) < b.hx + 0.35 && Math.abs(f.at.z - b.z) < b.hz + 0.35 && Math.abs(f.at.y + 0.95 - b.y) < b.hy + 0.85)).toBe(false); expect(f.at.x > camp!.box!.min.x && f.at.x < camp!.box!.max.x && f.at.z > camp!.box!.min.z && f.at.z < camp!.box!.max.z).toBe(true); for (const p of people.stands) expect(Math.hypot(p.at.x - f.at.x, p.at.z - f.at.z), p.id).toBeGreaterThan(5); }
 });
+/** the city's pillars in the nave, 3.6 by 3.5 m */
+const PILLARS = [[-59.5, -51.75], [-46.5, -51.75], [-37.4, -51.75]] as const;
 test('every gang stands free and in its box, whoever walks has room all the way, and none comes near where he arrives, eats or trades', () => {
   const { spots } = card, calm = ['stop', 'noodles', 'trader'].map((n) => spots[n]!.at);
   for (const { id, bands, box: { min, max }, walks } of zone.camps) for (const f of bands.flat()) for (let k = 0; k <= (walks ? 40 : 0); k++) {
-    const p = { x: f.at.x + (walks ? walks.by.x * k / 40 : 0), z: f.at.z + (walks ? walks.by.z * k / 40 : 0) }, at = `${id}: ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`; expect(inPier(p.x, p.z), at).toBe(false); expect(p.x > min.x && p.x < max.x && p.z > min.z && p.z < max.z, at).toBe(true);
+    const p = { x: f.at.x + (walks ? walks.by.x * k / 40 : 0), z: f.at.z + (walks ? walks.by.z * k / 40 : 0) }, at = `${id}: ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`; expect(inPier(p.x, p.z) || PILLARS.some(([x, z]) => Math.abs(p.x - x) < 2.1 && Math.abs(p.z - z) < 2.05), at).toBe(false); expect(p.x > min.x && p.x < max.x && p.z > min.z && p.z < max.z, at).toBe(true);
     expect(solids.filter((b) => Math.abs(p.x - b.x) < b.hx + .3 && Math.abs(p.z - b.z) < b.hz + .3 && b.y + b.hy > FLOOR + .3 && b.y - b.hy < FLOOR + 1.6), at).toEqual([]); for (const q of calm) expect(Math.hypot(q.x - p.x, q.z - p.z), at).toBeGreaterThan(8);
   }
 });
