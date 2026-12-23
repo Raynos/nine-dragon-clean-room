@@ -1,6 +1,6 @@
 // WAITS FOR THE OWNER. Mission 8, steps 2 and 3 (missions/m06-m10.md): the wall, and the show. Staged once, as plainly as the script allows, so that he can
 // decide by something he sees; the mission stays shut until he has said yes. Nobody speaks here: the script's words come in when he has decided.
-// Open, and each of it in one place: which flowers (`flower`), whether the show plays on (`noon` and `sit`), who stands nearest (`NEAREST`, `BEHIND`).
+// Open: which flowers, and who stands nearest: one line each in `ANSWERS`. Whether the show plays on (`noon` and `sit`) is not one line yet.
 import * as THREE from 'three/webgpu';
 import type { Beat, BuildPlace, Game, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -33,22 +33,30 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), PI = Math.PI;
 const quiet = (yes: boolean): void => { if (typeof document !== 'undefined') document.body.classList.toggle('mmo-quiet', yes); };
 /** the coffin before the wall: its middle, along x. Under it two trestles */
 export const BIER = { x: 31.9, y: TOP, z: -11.3, high: 0.52 } as const;
+/** petals in rings, from the outside in: how many, how long (m) and how far they rise; half their width; the eye's size (m) and colour */
+export const FLOWERS = {
+  aster: { rings: [[13, 0.052, 0.012], [9, 0.036, 0.026]], wide: 0.0085, eye: 0.009, tint: 0xa89a4c },
+  chrysanthemum: { rings: [[17, 0.05, 0.008], [15, 0.043, 0.022], [12, 0.033, 0.034], [8, 0.021, 0.042]], wide: 0.0075, eye: 0.004, tint: 0xd8d2a8 },
+  lily: { rings: [[3, 0.078, 0.05], [3, 0.072, 0.056]], wide: 0.018, eye: 0.007, tint: 0xb07a2a },
+} as const;
 interface One { name: string; role: GangRole; x: number; z: number; how: Bearing }
-/** who stands at the coffin itself: they have carried him, or buried him */
-export const NEAREST: readonly One[] = [
-  { name: 'yun', role: YUN, x: 31.5, z: -12.45, how: 'before' }, { name: 'king', role: RAIL_KING, x: 32.3, z: -10.15, how: 'before' }, { name: 'cook', role: NOODLE_MAN, x: 31.3, z: -10.1, how: 'before' }, { name: 'shek', role: SHEK, x: 32.6, z: -12.4, how: 'before' },
-];
-/** and who stands a step behind them */
-export const BEHIND: readonly One[] = [{ name: 'fong', role: FONG, x: 30.4, z: -12.75, how: 'before' }, { name: 'fei', role: FEI, x: 29.7, z: -12.55, how: 'loose' }, { name: 'rain', role: RAIN_TALKS, x: 30.3, z: -9.85, how: 'before' }, { name: 'wu', role: WU_ROLE, x: 29.6, z: -10, how: 'before' }];
+export const MOURNERS = { yun: { role: YUN, how: 'before' }, king: { role: RAIL_KING, how: 'before' }, cook: { role: NOODLE_MAN, how: 'before' }, shek: { role: SHEK, how: 'before' }, fong: { role: FONG, how: 'before' }, fei: { role: FEI, how: 'loose' }, rain: { role: RAIN_TALKS, how: 'before' }, wu: { role: WU_ROLE, how: 'before' } } as const satisfies Record<string, { role: GangRole; how: Bearing }>;
+type Who = keyof typeof MOURNERS;
+/** What the owner decides. `flower`: a name from `FLOWERS`. `nearest`: who stands at the coffin itself, one to four of `MOURNERS`; the others stand a step behind them */
+export const ANSWERS: { readonly flower: keyof typeof FLOWERS; readonly nearest: readonly Who[] } = { flower: 'aster', nearest: ['yun', 'king', 'cook', 'shek'] };
+const AT = [[31.5, -12.45], [32.3, -10.15], [31.3, -10.1], [32.6, -12.4]] as const, STEP = [[30.4, -12.75], [29.7, -12.55], [30.3, -9.85], [29.6, -10], [28.9, -12.75], [28.8, -9.85], [28.1, -12.6]] as const;
+const stands = (who: readonly Who[], at: readonly (readonly [number, number])[]): One[] => who.map((name, i) => ({ name, ...MOURNERS[name], x: at[i]![0], z: at[i]![1] }));
+/** who stands at the coffin, and who a step behind it */
+export const placed = (nearest: readonly Who[] = ANSWERS.nearest): { near: One[]; behind: One[] } => ({ near: stands(nearest, AT), behind: stands((Object.keys(MOURNERS) as Who[]).filter((n) => !nearest.includes(n)), STEP) });
 
-/** a plain white flower on its stalk: a dozen narrow petals, open. Which one it is, he has to say */
-function flower(): { head: THREE.BufferGeometry; green: THREE.BufferGeometry } {
-  const petal: number[] = [], index: number[] = []; for (const [n, long, up] of [[13, 0.052, 0.012], [9, 0.036, 0.026]] as const) for (let i = 0; i < n; i++) { const a = (i / n) * 2 * PI + long * 90, c = Math.cos(a), s = Math.sin(a), k = petal.length / 3, w = 0.0085; petal.push(c * 0.006, 0.004, s * 0.006, c * long * 0.6 - s * w, up * 0.7, s * long * 0.6 + c * w, c * long * 0.6 + s * w, up * 0.7, s * long * 0.6 - c * w, c * long, up, s * long); index.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+/** a white flower on its stalk, open */
+function flower(rings: readonly (readonly [number, number, number])[], w: number): { head: THREE.BufferGeometry; green: THREE.BufferGeometry } {
+  const petal: number[] = [], index: number[] = []; for (const [n, long, up] of rings) for (let i = 0; i < n; i++) { const a = (i / n) * 2 * PI + long * 90, c = Math.cos(a), s = Math.sin(a), k = petal.length / 3; petal.push(c * 0.006, 0.004, s * 0.006, c * long * 0.6 - s * w, up * 0.7, s * long * 0.6 + c * w, c * long * 0.6 + s * w, up * 0.7, s * long * 0.6 - c * w, c * long, up, s * long); index.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
   const head = new THREE.BufferGeometry(); head.setAttribute('position', new THREE.Float32BufferAttribute(petal, 3)); head.setIndex(index); head.computeVertexNormals(); return { head, green: new THREE.CylinderGeometry(0.0035, 0.004, 0.34, 5).translate(0, -0.17, 0) };
 }
 /** the bank of them at the foot of the wall, and at its end a small bunch tied for itself */
 function flowers(): THREE.Group {
-  const g = new THREE.Group(), r = dice(58), { head, green } = flower(), n = 1150, white = new THREE.InstancedMesh(head, new THREE.MeshStandardNodeMaterial({ color: 0xe6e3d8, roughness: 0.75, side: THREE.DoubleSide }), n), eye = new THREE.InstancedMesh(new THREE.SphereGeometry(0.009, 8, 6), new THREE.MeshStandardNodeMaterial({ color: 0xa89a4c, roughness: 0.8 }), n), stalk = new THREE.InstancedMesh(green, new THREE.MeshStandardNodeMaterial({ color: 0x2f4a26, roughness: 0.8 }), n);
+  const g = new THREE.Group(), r = dice(58), kind = FLOWERS[ANSWERS.flower], { head, green } = flower(kind.rings, kind.wide), n = 1150, white = new THREE.InstancedMesh(head, new THREE.MeshStandardNodeMaterial({ color: 0xe6e3d8, roughness: 0.75, side: THREE.DoubleSide }), n), eye = new THREE.InstancedMesh(new THREE.SphereGeometry(kind.eye, 8, 6), new THREE.MeshStandardNodeMaterial({ color: kind.tint, roughness: 0.8 }), n), stalk = new THREE.InstancedMesh(green, new THREE.MeshStandardNodeMaterial({ color: 0x2f4a26, roughness: 0.8 }), n);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3();
   for (let i = 0; i < n; i++) { const own = i >= n - 16, u = r(), v = r(); if (own) e.set((r() - 0.5) * 0.5, r() * 6, 0.7 + (r() - 0.5) * 0.5); else e.set((r() - 0.5) * 0.8, r() * 6, 0.35 + r() * 0.75); q.setFromEuler(e); m.compose(own ? new THREE.Vector3(33.75 + r() * 0.13, TOP + 0.3 + r() * 0.07, -9.78 + r() * 0.14) : new THREE.Vector3(34.86 - v * 0.95, TOP + 1.02 - v * 0.74 + r() * 0.1, -13.1 + u * 3.05), q, one.setScalar(1.15 + r() * 0.5)); for (const o of [white, eye, stalk]) o.setMatrixAt(i, m); }
   for (const o of [white, eye, stalk]) { o.castShadow = o !== eye; o.receiveShadow = true; o.frustumCulled = false; g.add(o); } const tie = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.007, 6, 14).rotateX(1), new THREE.MeshStandardNodeMaterial({ color: 0x6a5c44, roughness: 0.9 })); tie.position.set(33.78, TOP + 0.16, -9.71); g.add(tie); return g;
@@ -73,8 +81,8 @@ export const gathers = (game: Game): void => { crowd(game).here = 0; };
 const shut = once((game: Game) => game.fight.phys.addStatic([block(BIER.x - 1.62, BIER.x + 3, TOP - 0.5, TOP + 3, BIER.z - 4, BIER.z + 4)]));
 /** Step 2, "Say goodbye": he goes up through all of them to the coffin, and stands there. Nothing is asked of him; when he has stood a while, it is over */
 export const wall: Beat = ({ game }) => {
-  const c = Cast.in(game), scene = set(game), { hero } = game, foot = V(BIER.x - 2, TOP, BIER.z), was = game.armed; let stood = 0; game.light.reset(); game.armed = false; crowd(game).here = Infinity; shut(game); scene.lit(true); game.put({ at: V(23.6, UP, BIER.z), facing: PI / 2 });
-  for (const { name, role, x, z, how } of [...NEAREST, ...BEHIND]) { const is = c.has(name), s = c.put(name, role, { x, y: TOP, z, facing: Math.atan2(BIER.x - x, BIER.z - z) }, (name === 'shek' ? { parts: { fittings: SHEK.fittings } } : {}) as object); s.bears = how; s.looks = () => V(BIER.x, TOP - 0.75, BIER.z); if (!is && typeof document !== 'undefined') { game.light.edge?.on(s.body.group); if (name === 'shek') void hisHead(s.body); if (name === 'cook') void headed(s.body, HEAD); if (name === 'wu') void wuHead(s.body); } }
+  const c = Cast.in(game), scene = set(game), { hero } = game, foot = V(BIER.x - 2, TOP, BIER.z), was = game.armed, { near, behind } = placed(); let stood = 0; game.light.reset(); game.armed = false; crowd(game).here = Infinity; shut(game); scene.lit(true); game.put({ at: V(23.6, UP, BIER.z), facing: PI / 2 });
+  for (const { name, role, x, z, how } of [...near, ...behind]) { const is = c.has(name), s = c.put(name, role, { x, y: TOP, z, facing: Math.atan2(BIER.x - x, BIER.z - z) }, (name === 'shek' ? { parts: { fittings: SHEK.fittings } } : {}) as object); s.bears = how; s.looks = () => V(BIER.x, TOP - 0.75, BIER.z); if (!is && typeof document !== 'undefined') { game.light.edge?.on(s.body.group); if (name === 'shek') void hisHead(s.body); if (name === 'cook') void headed(s.body, HEAD); if (name === 'wu') void wuHead(s.body); } }
   quiet(true); const playing: Goes = {
     hands: 'walk',
     skip() { stood = 99; }, shot: { boom: 0.8, tilt: 0.06 },

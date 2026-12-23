@@ -24,6 +24,8 @@ const BEARINGS = {
   load: of(5, [at(0, [-0.19, -0.27, 0.3], [0.19, -0.27, 0.3], [0, 0, -7, 0], [0.03, 0.03, 0]), at(1.2, [-0.19, -0.29, 0.3], [0.19, -0.29, 0.3], [1, 1, -5, 1], [0.03, 0.04, 0.015]), at(1.5, [-0.19, -0.23, 0.3], [0.19, -0.23, 0.3], [0, 0, -9, 0], [0.04, 0.015, 0]), at(2.2, [-0.19, -0.27, 0.3], [0.19, -0.27, 0.3], [-1, -1, -7, -1], [0.03, 0.03, -0.012])], 'open'),
   /** a sack on his right shoulder, one hand up to it, the other on his thigh */
   sack: of(5.5, [at(0, [-0.17, 0.26, 0.12], [0.24, -0.46, 0.09], [-3, -4, 9, 3], [0, 0.03, 0.03]), at(1.5, [-0.17, 0.25, 0.12], [0.24, -0.46, 0.1], [-4, -5, 12, 4], [0, 0.045, 0.035])]),
+  /** a loudhailer at his mouth in his right hand, the other hand on his belt */
+  calls: of(4, [at(0, [-0.06, 0.225, 0.23], [0.235, -0.3, 0.06], [0, 0, 2, 0], [0, 0.008, 0.01]), at(1.3, [-0.05, 0.235, 0.24], [0.235, -0.3, 0.06], [2, 3, 5, 0], [0.01, 0.01, 0.015])]),
 } as const satisfies Record<string, Blow>;
 export type Bearing = keyof typeof BEARINGS;
 for (const [k, b] of Object.entries(BEARINGS)) MORE[`bears ${k}`] = b;

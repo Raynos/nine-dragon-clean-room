@@ -32,6 +32,7 @@ export class Coffin {
   speed = 0; private side = 0;
   /** 0 on the shoulder, 1 let down to the hip */
   low = 0;
+  /** m that they still go stooped after a beam has knocked it down: they know now that it is there */ private stoop = 0;
   /** the slip: seconds since the foot went, and who; null: nobody */
   slip: { t: number; who: number; planted: number; held: number } | null = null;
   /** seconds until it is up again */
@@ -63,7 +64,7 @@ export class Coffin {
   slipNow(who = 3): void { if (!this.slip && this.downT <= 0) { this.slip = { t: 0, who, planted: -1, held: 0 }; this.onEvent?.({ type: 'slip', who }); } }
   /** his corner touches the ground */
   private drop(why: 'knock' | 'slip' | 'beam'): void {
-    this.slip = null; this.downT = K.coffinUp; this.downs++; this.speed = this.side = 0;
+    if (why === 'beam') this.stoop = 1.5; this.slip = null; this.downT = K.coffinUp; this.downs++; this.speed = this.side = 0;
     this.onEvent?.({ type: 'down', why });
   }
 
@@ -79,7 +80,7 @@ export class Coffin {
     if (this.downT > 0) { this.downT -= DT; let_ = 1; if (this.downT <= 0) { this.downT = 0; this.onEvent?.({ type: 'up' }); } }
     if (this.slip) this.tickSlip(c); else this.lean = damp(this.lean, 0, 6);
     // up again only where there is room for it
-    if (!let_ && this.low > 0.02 && this.roofOver(K.coffinHigh)) let_ = 1;
+    if (this.stoop > 0) let_ = 1; if (!let_ && this.low > 0.02 && this.roofOver(K.coffinHigh)) let_ = 1;
     this.low = damp(this.low, let_, 5);
 
     this.speed += clamp(ahead * K.coffinPace * (1 - 0.35 * this.low) - this.speed, -K.coffinStart * 1.6 * DT, K.coffinStart * DT);
@@ -105,7 +106,7 @@ export class Coffin {
       }
     }
     const moved = Math.hypot(nx - this.x, nz - this.z) / DT;
-    this.x = nx; this.z = nz; this.yaw = yaw;
+    this.x = nx; this.z = nz; this.yaw = yaw; this.stoop = Math.max(0, this.stoop - moved * DT);
     this.stand(0);
     hero.rooted = true;
     const me = this.bearers[0];

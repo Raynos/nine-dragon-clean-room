@@ -45,15 +45,15 @@ export const carry: Beat = ({ game, fresh }) => {
   // (who carries with him: Yun, the Rail King, the noodle man. The King and he have stand-ins till the burying is staged)
   const others = [YUN, ROLES.big, ROLES.right].map((role, i) => { const b = coffin.bearers[i + 1], s = new Standing(scene, role, { ...b.at, facing: b.facing }); game.extras.add(s); game.light.edge?.on(s.body.group); return s; });
   const line = new Line(game, () => coffin); game.extras.add(line);
-  hero.corner = { how: 'corner', heavy: 0.35, tired: 0 }; let slipped = false, lifted = false; const was = game.armed; game.armed = false;
+  hero.corner = { how: 'corner', heavy: 0.35, tired: 0 }; let slipped = false, lifted = false, up = 0; const was = game.armed; game.armed = false;
   coffin.onEvent = (e) => { if (e.type === 'slip') game.sound('step_wood', coffin.bearers[3].at); else if (e.type === 'planted') game.sound('block', hero.pos); else if (e.type === 'knock') game.sound('hit_wood', hero.pos); else if (e.type === 'down') game.sound('block_fall', hero.pos); };
   const under = (): boolean => Math.abs(coffin.x - (LANE.beam - 1.2)) < 2.6 && coffin.x < LANE.beam + 0.2 && coffin.z < -8;
   return {
     /** for whoever looks at one place of the way (stills) */ coffin, line,
-    hands: 'all', shot: { boom: COFFIN_SHOT.boom, tilt: COFFIN_SHOT.tilt, rise: COFFIN_SHOT.rise },
+    hands: 'all', /* (upright, whoever speaks stands behind his own words: the lens looks up, till the line is behind them) */ get shot() { return { boom: COFFIN_SHOT.boom, tilt: COFFIN_SHOT.tilt + 0.22 * up, rise: COFFIN_SHOT.rise }; },
     get prompt() { return coffin.wait ? { press: 'interact' as const, text: 'Lift together' } : under() ? { press: 'interact' as const, text: 'Let it down', hold: 1, far: coffin.low } : null; },
-    tick() {
-      if (!slipped && coffin.x > LANE.slip) { slipped = true; coffin.slipNow(3); }
+    tick(dt) {
+      up += Math.max(-dt / 1.4, Math.min(dt / 1.4, (line.t >= 0 && coffin.x < LANE.guards && game.camera.aspect < 1 ? 1 : 0) - up)); if (!slipped && coffin.x > LANE.slip) { slipped = true; coffin.slipNow(3); }
       const hand = game.hand as unknown as Hand; if (!lifted && coffin.x > LANE.lift) { coffin.wait = true; if (hand.consume('interact' as MoveAction)) { lifted = true; coffin.wait = false; game.sound('step_wood', hero.pos); } }
       coffin.tick(hero, coffin.wait ? QUIET : hand, game.cam); const b = coffin.bearers[0], p = hero.corner!; p.heavy = b.heavy; p.brace = b.brace; p.low = b.low; return coffin.x > LANE.end ? 'done' : 'on';
     },

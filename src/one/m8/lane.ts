@@ -14,7 +14,7 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: nu
 /** how high the lane lies after the steps, and before the wall */
 export const UP = 1.02, TOP = UP + 0.85;
 /** where a foot goes, where they have to lift it together, and where it is over; all along x. And the beam */
-export const LANE = { slip: 24, lift: 26.6, end: 33.4, beam: 11.8, guards: 21.4 } as const;
+export const LANE = { slip: 24, lift: 26.6, end: 33.4, beam: 9.2, /* (so far on that the beam's roof is behind the lens when the officer shouts, upright too) */ guards: 23.9 } as const;
 /** The lamps in the order he comes to them. They are drawn by whoever plays it, for they go out before the coffin and come on behind it */
 export const LAMPS: readonly Vec[] = [V(-1.45, 3, 11.5), V(1.45, 3, 6.5), V(-1.45, 3, 1.5), V(1.45, 4, -4.5), V(-1.2, 4, -12.7), V(6.5, 4, -9.75), V(14, 4, -12.85), V(19.5, 4, -9.75), V(25, 4, -12.85), V(31, 4.9, -9.75)];
 
@@ -31,7 +31,7 @@ export const lane: BuildPlace = async () => {
   row('z', -13.2, 16, -1.7, 1, (z) => (z < -3 ? UP : 0)); row('z', -9.4, 16, 1.7, -1, (z) => (z < -3 ? UP : 0)); row('x', -3.3, 35, -13.2, 1, (x) => (x > 28.8 ? TOP : UP)); row('x', 1.7, 35, -9.4, -1, (x) => (x > 28.8 ? TOP : UP));
   s.box(-4, 4, 0, 6, 16, 16.6, P.cast);
   // the beam: 1.72 m over the lane, and the lid goes at 1.92. A roof hangs on it, so that one sees why it is there
-  s.box(11.6, 12, UP + 1.72, UP + 2.1, -13.4, -9.2, P.wood); shape.box([10.9, UP + 2.1, -13.3], [12.7, UP + 2.2, -9.3], P.tiles); for (const z of [-13.05, -9.55]) shape.tube([[11.8, UP, z], [11.8, UP + 1.8, z]], 0.07, P.wood, 8, true);
+  s.box(LANE.beam - 0.2, LANE.beam + 0.2, UP + 1.72, UP + 2.1, -13.4, -9.2, P.wood); shape.box([LANE.beam - 0.55, UP + 2.1, -13.3], [LANE.beam + 0.55, UP + 2.2, -9.3], P.tiles); for (const z of [-13.05, -9.55]) shape.tube([[LANE.beam, UP, z], [LANE.beam, UP + 1.8, z]], 0.07, P.wood, 8, true);
   // the wall: small stone doors, row over row, each with its two characters worn off and a cup for a stick
   s.box(35, 36, 0, 9, -14, -8.4, P.stone); for (let y = 0; y < 6; y++) for (let i = 0; i < 6; i++) { const z = -12.95 + i * 0.66, v = TOP + 0.25 + y * 0.78; shape.box([34.95, v, z], [35.02, v + 0.64, z + 0.54], { ...P.stone, tint: r() < 0.2 ? [0.3, 0.29, 0.28] : [0.52, 0.52, 0.5] }, { bevel: 0.015 }); shape.box([34.9, v + 0.04, z + 0.22], [34.96, v + 0.1, z + 0.32], P.iron); }
   // white cloth over the lane: nobody has washing out today

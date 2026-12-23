@@ -88,7 +88,7 @@ export const rooms: Room[] = [{
       if (Math.hypot(to[0] - k.x, to[1] - k.z) < 0.5 && at < way.length - 1) at++;
       pad.to(k, way[at][0], way[at][1], look);
       if (k.slip && k.slip.t > 0.35 && how !== 'asleep' && how !== 'worst') pad.press('parry'); else pad.release('parry');
-      if (k.wait) pad.tap('interact'); else if (k.x > 8.6 && k.x < 14.4 && k.z < -8 && how !== 'beam' && how !== 'worst') pad.press('interact'); else pad.release('interact');
+      if (k.wait) pad.tap('interact'); else if (k.x > 6 && k.x < 14.4 && k.z < -8 && how !== 'beam' && how !== 'worst') pad.press('interact'); else pad.release('interact');
     } };
   },
   view: (g, hero, page: Page) => {
