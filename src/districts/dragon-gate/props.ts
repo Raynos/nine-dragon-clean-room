@@ -21,7 +21,7 @@ export const PLACED: readonly Put[] = [
   { name: 'old-tree', ...TREE, turn: 0, stops: [1.36, 1.36], high: .5 }, { name: 'flower-tiers', x: -13.4, z: 86.2, turn: 0, stops: [.95, .58] },
 ];
 const BY_TEMPLE: readonly Put[] = [
-  { name: 'dragon-board', x: TEMPLE.x, z: TEMPLE.z - TEMPLE.upper[1] - .75, turn: 180, up: TEMPLE.high - FLOOR - 1.74 },
+  ...[-3.6, 0, 3.6].map((e): Put => ({ name: 'dragon-board', x: TEMPLE.x + e, z: TEMPLE.z - TEMPLE.upper[1] - .75, turn: 180, up: TEMPLE.high - FLOOR - 1.74 })),
   { name: 'performer-place', x: -5.6, z: 128, turn: 180, stops: [.9, .4] },
 ];
 /** m from the nearest piece: from here on the light forms, and the full ones again a little nearer, so that they never go to and fro */

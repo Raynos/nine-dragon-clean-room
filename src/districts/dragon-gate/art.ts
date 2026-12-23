@@ -5,7 +5,7 @@ import type { Solid } from '../../core/place';
 import { Green } from '../../look/green/green';
 import { openFinds } from '../../look/catalogue/finds';
 import { openFronts } from '../../look/catalogue/fronts';
-import { openStreet } from '../../look/catalogue/red-door';
+import { openSquare } from '../../look/catalogue/square';
 import { FLOOR, HOUSES, TEMPLE } from './plan';
 import { STAND } from './work';
 
@@ -20,6 +20,6 @@ export async function artThings(): Promise<THREE.Object3D[]> {
     one(async () => { const props = await openFronts(), g = new Green(); g.at([X - .01, FLOOR, Z], 270, () => { props.put(g, 'teahouse-front'); }); return props.mesh(g); }),
     one(async () => { const props = await openFinds(), g = new Green(); g.at([SHRINE.x, FLOOR, SHRINE.z], 0, () => { props.put(g, 'street-shrine'); }); return props.mesh(g); }),
     // (the stand with the playbills, where the work hangs out)
-    one(async () => { const props = await openStreet(), g = new Green(); g.at([STAND.x, FLOOR, STAND.z], STAND.turn, () => { props.put(g, 'poster-stand'); }); return props.mesh(g); }),
+    one(async () => { const props = await openSquare(), g = new Green(); g.at([STAND.x, FLOOR, STAND.z], STAND.turn, () => { props.put(g, 'poster-stand-lit'); }); return props.mesh(g); }),
   ])).flat();
 }

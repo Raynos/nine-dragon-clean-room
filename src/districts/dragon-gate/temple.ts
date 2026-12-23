@@ -7,6 +7,8 @@ import { FLOOR, TEMPLE } from './plan';
 
 const RED: Paint = { scan: 'plaster-pink', tint: [1.25, .25, .15], wet: .75, grime: .55 }, WOOD: Paint = { scan: 'wood-dark', tint: [1.5, .46, .3], wet: .5, grime: .5 }, TILE: Paint = { scan: 'roof-tiles', tint: [1.15, .74, .3], wet: 1, grime: .45 };
 const GOLD: Paint = { scan: 'plain', tint: [.78, .5, .16], metal: .9, wet: .7, grime: .35 }, STONE: Paint = { scan: 'paving-granite', tint: [.82, .8, .76], wet: .8, grime: .6 }, UNDER: Paint = { scan: 'wood-dark', tint: [.62, .3, .22], wet: .2, grime: .6 }, JADE: Paint = { scan: 'plain', tint: [.05, .28, .22], wet: .5, grime: .4 };
+/** the upper storey glows a little by itself: it is the first red one sees of the square, from 45 m */
+const LIT: Paint = { ...RED, tint: [1.5, .2, .11], glow: .012 };
 const WARM = [1, .6, .28] as const;
 
 /** A roof with four slopes about `at`: from half sizes `eave` (x, z) at height 0 up to half sizes `top` at `high`, hollow as such roofs are, its four corners `lift` metres higher than the middle of its edge */
@@ -55,11 +57,13 @@ export function temple(b: Block): void {
   // (the walls go on up into the roofs, or the sky shows through between the rafters)
   s.box([x - hx, low, z - hz], [x + hx, low + .95, z + hz], RED, { skip: 'yY' }); s.box([x - ux, high, z - uz], [x + ux, high + 1.1, z + uz], RED, { skip: 'yY' }); s.quad([x - 7.4, high + .16, z + 4.7], [x - 7.4, high + .16, z - 4.7], [x + 7.4, high + .16, z - 4.7], [x + 7.4, high + .16, z + 4.7], UNDER, { normal: [0, -1, 0], top: 9, base: 9 });
   // the upper storey, its windows all round, and the great roof
-  s.box([x - ux, floor, z - uz], [x + ux, high, z + uz], RED, { skip: 'yY' }); for (const [k, wide, off] of [[0, ux, uz], [90, uz, ux], [180, ux, uz], [270, uz, ux]] as const) s.at([x, floor + 1.35, z], k, () => { const n = Math.round(wide * 2 / 1.9), w = wide * 2 / n; for (let i = 0; i < n; i++) lattice(s, -wide + w * (i + .5), 0, off + .02, w - .35, 2.6, .5); s.box([-wide - .1, 2.85, off - .02], [wide + .1, 3.05, off + .16], GOLD, { skip: 'z' }); s.box([-wide, -.28, off], [wide, -.06, off + .5], WOOD, { skip: 'z' }); });
+  s.box([x - ux, floor, z - uz], [x + ux, high, z + uz], LIT, { skip: 'yY' }); for (const [k, wide, off] of [[0, ux, uz], [90, uz, ux], [180, ux, uz], [270, uz, ux]] as const) s.at([x, floor + 1.35, z], k, () => { const n = Math.round(wide * 2 / 1.9), w = wide * 2 / n; for (let i = 0; i < n; i++) lattice(s, -wide + w * (i + .5), 0, off + .06, w - .35, 2.6, .8); s.box([-wide - .1, 2.85, off - .02], [wide + .1, 3.05, off + .16], GOLD, { skip: 'z' }); s.box([-wide, -.28, off], [wide, -.06, off + .5], WOOD, { skip: 'z' }); });
   hip(s, [x, high - .15, z], [8.7, 6], [4.4, .05], 3.7, 1.15, { cuts: 14 });
   const ridge = high + 3.55; s.box([x - 4.5, ridge - .1, z - .16], [x + 4.5, ridge + .42, z + .16], TILE, { skip: 'y' }); s.box([x - 4.6, ridge + .42, z - .2], [x + 4.6, ridge + .5, z + .2], GOLD); for (const e of [-1, 1]) s.tube([[x + e * 4.4, ridge + .4, z], [x + e * 4.75, ridge + .85, z], [x + e * 4.55, ridge + 1.3, z], [x + e * 4.15, ridge + 1.42, z]], .13, GOLD, 7, true); s.tube([[x, ridge + .5, z], [x, ridge + .8, z]], .3, GOLD, 12, true); s.tube([[x, ridge + .8, z], [x, ridge + 1.35, z]], .15, GOLD, 10, true);
   // lamps on the lower roof throw their light up the storey above it
   for (const [lx, lz] of [[-4, -4.4], [4, -4.4], [-4, 4.4], [4, 4.4], [-7.2, 0], [7.2, 0]] as const) s.lamp({ at: [x + lx, floor + .7, z + lz], colour: WARM, power: 44, reach: 8, kind: 'lamp' });
+  // and three hang out before its boards, so that the gold dragons are seen from across the square
+  for (const e of [-3.6, 0, 3.6]) s.lamp({ at: [x + e, high - .9, z - uz - 2.3], colour: WARM, power: 34, reach: 6, kind: 'lamp' });
   // its name, the two lines beside the door, lanterns under the eaves, and the bronze bowl where people leave their incense
   s.at([x, 0, z - 5.42], 180, () => { s.box([-1.9, low - 1.55, -.06], [1.9, low - .5, .06], GOLD); s.board({ id: 'temple', at: [-1.8, low - 1.47, .075], wide: 3.6, tall: .9, glow: .22 }); });
   s.at([x, y, z - hz], 180, () => { for (const [id, e] of [['couplet-a', 1], ['couplet-b', -1]] as const) s.board({ id, at: [e * 1.52 - .19, .9, .1], wide: .38, tall: 2.3, glow: .12 }); });

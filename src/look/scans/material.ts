@@ -51,7 +51,7 @@ export interface Extra {
   /** For the street alone: a mirror leaves out everything that wears this material, so walls need one without it.
    *  What a level wet face mirrors, already blurred by its roughness: added by the mirror's strength (Fresnel) */
   mirror?: (rough: N, slope: N) => N;
-  /** Ground that people keep wet, whatever the weather and the roof over it: damp all over, without black standing water, so that lamps draw long soft lines in it: what it throws back of those too far for the real lights (light/lines.ts), added */
+  /** Ground that people keep wet, whatever the weather and the roof over it: damp all over, without black standing water, so that lamps draw long soft lines in it (a paint's `wet` says how dark it is: .6 and more all soaked, .2 trodden nearly dry): what it throws back of those too far for the real lights (light/lines.ts), added */
   damp?: ((rough: N, slope: N) => N) & { /** darker and wetter still, for painted lines (`streaks`); how bright its stone is there, 0 to 1 */ soaked?: () => N };
   /** For cloth in the sun: the light that falls on its other side, and shines through in the cloth's own colour */
   through?: () => N;
@@ -150,7 +150,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)))).mul(float(1).sub(pool.mul(kept ? .2 : .42)));
 
   // (soaked stone is dark, and gives back lamps rather than the air's pale light: that comes from every side and made it look dry)
-  if (kept) base = base.mul(soaked ? soaked().mul(.34) : .42);
+  if (kept) base = base.mul(soaked ? soaked().mul(.34) : mix(float(.95), float(.42), smoothstep(.15, .6, paint.a)));
   const ribs: N = ribbed.mul(rust.oneMinus());
   // (wet stone glitters: its film follows the grain, finer than the scan holds)
   const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22);

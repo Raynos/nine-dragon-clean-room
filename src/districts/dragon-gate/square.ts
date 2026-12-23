@@ -10,10 +10,11 @@ import { ALLEYS } from './rim';
 import { TERRACE, southStops } from './south';
 import { stairway, stairwayStops } from './stairway';
 import { DECK, FLOOR, HOUSES, KIOSKS, NECK, PLAIN_SIDES, PLAN, RING, STAIR, WELL, wallOf } from './plan';
-import { slabs } from './slabs';
+import { slabs, wayPieces } from './slabs';
 
 /** cool slate; and what single slabs are (slabs.ts) */
-const SLABS: Paint = { scan: 'paving-slabs', tint: [.92, 1.2, 2.05], wet: .8, grime: .28 }, WAY: Paint = { ...SLABS, tint: [2.5, 2.2, 1.85], grime: .12 }, CLAY: Paint = { ...SLABS, tint: [1.45, .95, .8], grime: .3 }, KERB: Paint = { scan: 'paving-granite', tint: [.86, .8, .72], wet: .85, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
+const BRASS: Paint = { scan: 'plain', tint: [.95, .6, .2], metal: .6, wet: .2, grime: .2 };
+const SLABS: Paint = { scan: 'paving-slabs', tint: [1, 1.1, 1.42], wet: .3, grime: .28 }, WAY: Paint = { ...SLABS, tint: [1.9, 1.64, 1.34], wet: .22, grime: .12 }, CLAY: Paint = { ...SLABS, tint: [1.9, 1.1, .86], grime: .3 }, KERB: Paint = { scan: 'paving-granite', tint: [.86, .8, .72], wet: .85, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
 const RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .5 }, WARM = [1, .62, .3] as const;
 
 /** the deck in fields of about 4 m, round its two holes, with a band of granite along each edge */
@@ -24,7 +25,8 @@ export function paving(wet: Shape): void {
   for (let i = 0; i < 16; i++) for (const k of [0, 1]) { const [a, c, d, e] = TERRACE, w = (c - a) / 16, h = (e - d) / 2; field(a + w * i, a + w * (i + 1), d + h * k, d + h * (k + 1), y, SLABS); }
   const xs = cut([DECK[0], DECK[1], WELL[0], WELL[1], STAIR[0], STAIR[1]]), zs = cut([DECK[2], DECK[3], WELL[2], WELL[3], STAIR[2], STAIR[3]]), hole = (x: number, z: number): boolean => [WELL, STAIR].some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
   for (let i = 0; i + 1 < xs.length; i++) for (let j = 0; j + 1 < zs.length; j++) if (!hole((xs[i]! + xs[i + 1]!) / 2, (zs[j]! + zs[j + 1]!) / 2)) field(xs[i]!, xs[i + 1]!, zs[j]!, zs[j + 1]!, y, SLABS);
-  for (const { x0, x1, z0, z1, kind, tone } of slabs()) { const p = kind === 'way' ? WAY : CLAY, k = kind === 'way' ? .94 + tone * .14 : .86 + tone * .28; field(x0, x1, z0, z1, y + .004, { ...p, tint: p.tint!.map((v) => v * k) as [number, number, number] }); }
+  for (const { x0, x1, z0, z1, tone } of slabs()) { const k = .86 + tone * .28; field(x0, x1, z0, z1, y + .004, { ...CLAY, tint: CLAY.tint!.map((v) => v * k) as [number, number, number] }); }
+  for (const { of, at } of wayPieces()) { const [p, q, r, t] = at.map(([x, z]): V3 => [x, y + (of === 'way' ? .005 : .0065), z]) as [V3, V3, V3, V3]; wet.quad(p, q, r, t, of === 'way' ? WAY : BRASS, { normal: [0, 1, 0], uv: at.map(([x, z]) => [x, -z]) as [[number, number], [number, number], [number, number], [number, number]] }); }
   const band = (x0: number, x1: number, z0: number, z1: number): void => { const n = Math.max(1, Math.round(Math.max(x1 - x0, z1 - z0) / 4)), long = x1 - x0 > z1 - z0; for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1) / n; if (long) field(x0 + (x1 - x0) * a, x0 + (x1 - x0) * b, z0, z1, y + .008, KERB); else field(x0, x1, z0 + (z1 - z0) * a, z0 + (z1 - z0) * b, y + .008, KERB); } };
   const [x0, x1, z0, z1] = WELL; band(x0 - .9, x1 + .9, z0 - .9, z0); band(x0 - .9, x1 + .9, z1, z1 + .9); band(x0 - .9, x0, z0, z1); band(x1, x1 + .9, z0, z1);
   // a broad band from the gate to the opening, and the ring where people fight in the morning: the eye finds the way by them
