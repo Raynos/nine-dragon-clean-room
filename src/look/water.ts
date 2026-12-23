@@ -12,13 +12,13 @@ import { bakeNoise } from './noise';
 import type { Lamp } from './parts/shape';
 
 type N = any; // eslint-disable-line @typescript-eslint/no-explicit-any
-export interface WaterAsks { phone: boolean; /** where the lamps' own zero lies in the world */ zero?: { x: number; y: number; z: number }; /** how many lamps lie in it at a time; 32, on a phone 12 */ many?: number; /** how far a lamp's bar reaches (m), 60 */ reach?: number }
+export interface WaterAsks { phone: boolean; /** where the lamps' own zero lies in the world */ zero?: { x: number; y: number; z: number }; /** how many lamps lie in it at a time; 32, on a phone 12 */ many?: number; /** how far a lamp's bar reaches (m), 60 */ reach?: number; /** how big a lamp looks in it: 1 on open water, less where he stands close beside one */ big?: number }
 export interface Lying { /** TSL: what of the lamps is seen here in a water that leans by `lean` (x, z) */ light(lean: N): N; /** the mesh's onBeforeRender: picks the nearest lamps anew when the eye has gone a metre */ follow: THREE.Object3D['onBeforeRender'] }
 
 export function lampsIn(lamps: readonly Lamp[], o: WaterAsks): Lying {
-  const { x, y, z } = o.zero ?? { x: 0, y: 0, z: 0 }, many = o.many ?? (o.phone ? 12 : 32), reach = o.reach ?? 60;
+  const { x, y, z } = o.zero ?? { x: 0, y: 0, z: 0 }, many = o.many ?? (o.phone ? 12 : 32), reach = o.reach ?? 60, big = o.big ?? 1;
   // (a sign or a tank is worth twice the way: the water is there for their colours)
-  const all = lamps.map((l) => ({ x: l.at[0] + x, y: l.at[1] + y, z: l.at[2] + z, hue: l.colour, much: Math.sqrt(l.power / 10), size: l.kind === 'sign' ? 0.21 : 0.1, worth: l.kind === 'sign' ? 4 : 1, off: 0 }));
+  const all = lamps.map((l) => ({ x: l.at[0] + x, y: l.at[1] + y, z: l.at[2] + z, hue: l.colour, much: Math.sqrt(l.power / 10), size: (l.kind === 'sign' ? 0.21 : 0.1) * big, worth: l.kind === 'sign' ? 4 : 1, off: 0 }));
   const places = Array.from({ length: many }, () => new THREE.Vector4(0, -999, 0, 0)), tints = Array.from({ length: many }, () => new THREE.Vector4()), was = new THREE.Vector3(0, 1e6, 0), eye = new THREE.Vector3(), at: N = uniformArray(places), hue: N = uniformArray(tints);
   return {
     light: (lean) => Fn(() => {
@@ -64,8 +64,9 @@ export function puddles(list: readonly Puddle[], lamps: readonly Lamp[], o: Wate
   const p: number[] = [], n: number[] = [], own: number[] = [], index: number[] = [];
   for (const [x, z, long, wide, turn] of list) { const a = turn * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), k = p.length / 3; for (const [u, v] of [[-1, 1], [1, 1], [1, -1], [-1, -1]] as const) { const i = u * long * 1.3, j = v * wide * 1.3; p.push(x + i * c + j * s, o.y + 0.012, z - i * s + j * c); n.push(0, 1, 0); own.push(u * 1.3, v * 1.3); } index.push(k, k + 1, k + 2, k, k + 2, k + 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('own', new THREE.Float32BufferAttribute(own, 2)); g.setIndex(index);
-  const lying = lampsIn(lamps, { many: o.phone ? 8 : 16, reach: 40, ...o }), noise = bakeNoise(), P: N = positionWorld, wave: N = texture(noise, P.xz.mul(0.21)).r.sub(0.5).mul(0.9).add(texture(noise, P.xz.mul(1.3)).g.sub(0.5).mul(0.22)), edge: N = smoothstep(1, 0.86, length(attribute('own', 'vec2') as N).add(wave)), flat: N = flatness();
+  const lying = lampsIn(lamps, { many: o.phone ? 8 : 16, reach: 40, big: 0.4, ...o }), noise = bakeNoise(), P: N = positionWorld, wave: N = texture(noise, P.xz.mul(0.21)).r.sub(0.5).mul(0.9).add(texture(noise, P.xz.mul(1.3)).g.sub(0.5).mul(0.22)), edge: N = smoothstep(1, 0.86, length(attribute('own', 'vec2') as N).add(wave)), flat: N = flatness();
   const m = new THREE.MeshStandardNodeMaterial({ metalness: 0, roughness: 0.12, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  m.colorNode = vec3(0.035, 0.042, 0.05); m.emissiveNode = lying.light(swell(0.35)).mul(0.9).add(vec3(0.034, 0.036, 0.06).mul(flat)).mul(edge); m.opacityNode = edge.mul(flat.mul(0.35).add(0.6));
+  // (a lamp two metres over a puddle would fill all of it with milk: what is bright is pressed together)
+  const seen: N = lying.light(swell(0.35)).mul(0.4).toVar(); m.colorNode = vec3(0.035, 0.042, 0.05); m.emissiveNode = seen.div(max(seen.r, max(seen.g, seen.b)).mul(2.4).add(1)).add(vec3(0.034, 0.036, 0.06).mul(flat)).mul(edge); m.opacityNode = edge.mul(flat.mul(0.35).add(0.6));
   const mesh = new THREE.Mesh(g, m); mesh.name = 'puddles'; mesh.receiveShadow = true; mesh.renderOrder = 2; mesh.onBeforeRender = lying.follow; return mesh;
 }
