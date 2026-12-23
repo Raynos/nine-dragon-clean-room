@@ -15,7 +15,7 @@ export interface Board { x0: number; x1: number; z0: number; z1: number; y: numb
 /** from the rope store up; the two highest meet the tower's own balconies */
 export const BOARDS: readonly [store: Board, one: Board, two: Board, three: Board, four: Board] = [
   { x0: IN, x1: 166.75, z0: -181, z1: -176.2, y: STREET }, { x0: IN, x1: OUT, z0: -186.3, z1: -179.6, y: 402.9 }, { x0: IN, x1: OUT, z0: -184.4, z1: -178.3, y: 410.7 },
-  { x0: IN, x1: OUT, z0: -190.95, z1: -180.2, y: 418.6 }, { x0: IN, x1: OUT, z0: -191.05, z1: -181.6, y: 426.2 },
+  { x0: IN, x1: OUT, z0: -190.95, z1: -180.2, y: 418.6 }, { x0: IN, x1: OUT, z0: -191.05, z1: -182.6, y: 426.2 },
 ];
 /** the tower's own balcony two floors lower, beside the third board */
 export const DOWNSTAIRS: Board = { x0: 162.55, x1: 164.45, z0: -196.05, z1: -190.95, y: 418.6 };

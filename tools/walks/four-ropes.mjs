@@ -4,7 +4,7 @@
 export const save = 'after-mission-6', as = { level: 14, coins: 600 }, url = '?city=city&stories=all';
 const ID = 'four-ropes', Y = 395.1, STORE = [167, Y, -177.4];
 /** each rope: where he stands before it, a point behind the wall he climbs toward, and the board it brings him to */
-const ROPES = [[[163.33, -179], [163.33, -181.4], 402.9], [[163.33, -185], [163.33, -182.6], 410.7], [[163.33, -179.6], [163.33, -182], 418.6], [[163.33, -181], [163.33, -183.4], 426.2]];
+const ROPES = [[[163.33, -179], [163.33, -181.4], 402.9], [[163.33, -185], [163.33, -182.6], 410.7], [[163.33, -179.6], [163.33, -182], 418.6], [[163.33, -181.5], [163.33, -184.4], 426.2]];
 const now = (w) => w.p.evaluate((id) => {
   const o = window.one, q = o.visit.quests, r = document.querySelector('.talk-reply'), text = [...document.querySelectorAll('[class*=talk], [class*=caption]')].filter((x) => x.getBoundingClientRect().width).map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] ?? '';
   return { step: q.save.on[id] ?? null, done: q.done(id), chose: q.save.chose[`${id}.wing`] ?? null, talking: !!o.words?.talking, replies: !!r && r.getBoundingClientRect().width > 0, text: text.slice(0, 160), marks: o.mmo.marks.filter((m) => m.id === id).map((m) => `${m.kind} ${m.at.x.toFixed(1)} ${m.at.y.toFixed(1)} ${m.at.z.toFixed(1)}`) };

@@ -130,7 +130,7 @@ function after(t: Tools, fresh: boolean): Act {
 }
 
 // ---------------------------------------------------------------- the ways
-const on = (y: number, z: number, x = MID): Vec => at(x, y, z), UP: readonly Corner[] = [on(STREET, -177.2, 166), on(STREET, -179.1), on(ONE.y, -180.4), on(ONE.y, -184.9), on(TWO.y, -183.6), on(TWO.y, -179.7), on(THREE_.y, -181), on(FOUR.y, -182.6), LEDGE];
+const on = (y: number, z: number, x = MID): Vec => at(x, y, z), UP: readonly Corner[] = [on(STREET, -177.2, 166), on(STREET, -179.1), on(ONE.y, -180.4), on(ONE.y, -184.9), on(TWO.y, -183.6), on(TWO.y, -179.7), on(THREE_.y, -181), on(FOUR.y, -183.6), LEDGE];
 const DARKWARD: readonly Corner[] = [LEDGE, on(BALCONY.y, -194.4, 163.5), on(DARK.y, -198.5, 163.7), on(DARK.y, Z, EDGE + 1)];
 export const story: Story = {
   untried: true, quest: ID, giver: WIFE, roles: ROLES,
