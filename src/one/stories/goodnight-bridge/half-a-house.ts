@@ -80,7 +80,7 @@ function room(t: Tools, step: string | null): void {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: HER,
+  quest: ID, giver: HER,
   roles: {
     [HER]: { seed: 9107, params: { sex: 1, age: 60, height: 1.55, build: 0.25, muscle: 0, skin: 0.41, headScale: 1.04, face: { fat: 0.3, jawWidth: -0.1, brow: -0.3, cheek: 0.2, noseLen: -0.1 } }, outfit: wears([0.13, 0.05, 0.06], 0.6, 1.6, { col: [0.2, 0.19, 0.18], style: 'bun' }) },
     [HIM]: { seed: 9128, params: { sex: 0, age: 62, height: 1.69, build: -0.35, muscle: -0.2, skin: 0.44, headScale: 1.03, face: { fat: -0.3, jawWidth: 0, brow: 0.2, cheek: -0.2, noseLen: 0.2 } }, outfit: wears([0.055, 0.075, 0.1], 0.5, 1.85, { col: [0.3, 0.29, 0.28], style: 'short', cut: 'parted' }) },
