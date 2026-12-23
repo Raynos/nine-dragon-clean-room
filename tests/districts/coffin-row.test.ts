@@ -5,6 +5,8 @@ import { boards, DEEP, HIGH, LOW, onPlate } from '../../src/districts/coffin-row
 import { homeAt, REMARKS, Remarks } from '../../src/districts/coffin-row/remarks';
 import { RACKS } from '../../src/districts/coffin-row/racks';
 import { counters, STALLS } from '../../src/districts/coffin-row/stalls';
+import { people } from '../../src/districts/coffin-row/people';
+import { zone } from '../../src/districts/coffin-row/zone';
 import { card } from '../../src/districts/coffin-row/card';
 import { ACROSS, BEDS, BOARD, BOXES, ROWS } from '../../src/districts/coffin-row/letters';
 import { guards, railLines, railSolids } from '../../src/districts/coffin-row/way';
@@ -78,4 +80,8 @@ it('from inside a passage and its shaft every side is there: walls, floor and ce
     const w = [0, 1, 2].map((k) => p[k]! - a[k]!), t = -(n[0]! * w[0]! + n[1]! * w[1]! + n[2]! * w[2]!) / dn; if (t < 0 || t > best) continue; const q = [0, 1, 2].map((k) => w[k]! + d[k]! * t), dot = (u: number[], v: number[]): number => u[0]! * v[0]! + u[1]! * v[1]! + u[2]! * v[2]!, ee = dot(e, e), ef = dot(e, f), ff = dot(f, f), qe = dot(q, e), qf = dot(q, f), det = ee * ff - ef * ef, u = (qe * ff - qf * ef) / det, v = (qf * ee - qe * ef) / det; if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) best = t; } return best; };
   for (const m of MOUTHS) { const a = m.turn * Math.PI / 180, out = [Math.sin(a), 0, Math.cos(a)], side = [Math.cos(a), 0, -Math.sin(a)], p = [m.x - out[0]! * 3, m.y + 1.2, m.z - out[2]! * 3]; for (const [d, most] of [[side, .75], [side.map((v) => -v), .75], [[0, 1, 0], 1.3], [[0, -1, 0], 1.3]] as const) expect(meets(p, d), `${m.id} ${d.map((v) => v.toFixed(1))}`).toBeLessThan(most); }
   for (const [x, z] of [[-100.2, -119.9], [-108.7, -58.2]] as const) for (const [d, most] of [[[1, 0, 0], 1.7], [[-1, 0, 0], 1.7], [[0, 0, 1], 5], [[0, 0, -1], 5]] as const) expect(meets([x, 157.2, z], d), `shaft ${x} ${d}`).toBeLessThan(most);
+});
+it('behind every counter somebody serves: the shops bring one for noodles and tea, and the mender is of the row', () => {
+  for (const { id } of STALLS) if (!zone.keepers!.includes(id)) { const k = card.spots[`${id}-keeper`]!, p = people.stands!.find((q) => q.id === `${id}-keeper`)!; expect(p, id).toBeDefined(); expect(p.hours, id).toBeUndefined(); expect(Math.hypot(p.at.x - k.at.x, p.at.z - k.at.z)).toBeLessThan(.1); }
+  expect(zone.keepers).not.toContain('bench');
 });
