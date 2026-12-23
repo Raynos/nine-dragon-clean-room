@@ -239,7 +239,7 @@ function door(t: Tools): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'brides-mother', roles: ROLES, places: { 'seventh-landing': DOOR, 'red-paper-door': at(0, N) },
+  quest: ID, giver: 'brides-mother', roles: ROLES, places: { 'seventh-landing': DOOR, 'red-paper-door': at(0, N) },
   stands: { [`${ID}/landing`]: { at: at(0.3, -1), facing: PI - 0.75 } }, before: landing, acts: { landing, door },
   async begin(t) {
     const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), chair: props.add((s) => chair(s), WEEK), dish: props.add(dish, WEEK), plates: props.add(plates, WEEK), week: false, helmet: props.add(helmet, O), bare: null, throws: null, ajar: 0, wants: 0, now: 'before', bows: 0, nav: null, leads: [], led: null, told: false } as unknown as Things; things.set(t, it);
