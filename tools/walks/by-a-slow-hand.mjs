@@ -27,8 +27,11 @@ export default [
       await w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; }); await comes();
       for (let k = 1; k <= 110 && !(await men()); k++) { if (k % 20 === 0) await comes(); await w.wait(1000); }
       const n = await men(); if (!n) { w.say(`   fight ${i}: the patrol is not there`); continue; }
-      met++; const r = await e.fight(90), left = await men(); if (!r.down && !left) won++; w.say(`   fight ${i}, ${n} men, ${left} left:`, how(r)); await w.wait(6000);
+      // (they walk their beat and look ahead: he goes up to the nearest until one of them has seen him)
+      const near = () => w.p.evaluate((id) => { const { fight, hero } = window.one.game, d = (f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z), f = fight.dens.of(id).filter((x) => x.alive).sort((a, b) => d(a) - d(b))[0]; return f && { x: f.pos.x, z: f.pos.z, awake: f.awake }; }, den);
+      for (let k = 0; k < 20; k++) { const f = await near(); if (!f || f.awake) break; await e.walk(f.x, f.z, 2.5, 2); }
+      const r = await e.fight(90), left = await men(); if (r.blows) met++; if (!r.down && !left) won++; w.say(`   fight ${i}, ${n} men, ${left} left:`, how(r)); await w.wait(6000);
     }
-    w.check('the patrol was there', met > 0, `${won} of ${met} won`);
+    w.check('he has fought the patrol each time', met === 3, `${won} of ${met} won`);
   }],
 ];
