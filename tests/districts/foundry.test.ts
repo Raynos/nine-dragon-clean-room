@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { BURNS, POUR, burns, heat, passes, since, tap } from '../../src/districts/foundry/beat';
 import { touch } from '../../src/districts/foundry/burn';
+import { ANVILS, left } from '../../src/districts/foundry/sound';
 import { people } from '../../src/districts/foundry/people';
 import { shapes, solidsOf } from '../../src/districts/foundry/shapes';
 import { card } from '../../src/districts/foundry/card';
@@ -28,6 +29,9 @@ test('the melt\'s lamps are the first of the street, and all of it is light enou
 test('the tap opened by hand begins a new pour, closed it ends this one, and by itself it opens again', () => {
   const go = (s: number): void => { for (let i = 0; i < s * 10; i++) passes(.1); }; tap(false); go(90); expect(heat(5)).toBeLessThan(BURNS); tap(true); expect(since()).toBe(0); go(4); expect(heat(5)).toBe(1); expect(heat(19)).toBeLessThan(BURNS);
   tap(false); go(20); expect(heat(0)).toBeLessThan(.6); go(POUR.every); expect(heat(0, .7)).toBe(1); expect(since()).toBeLessThan(POUR.every);
+});
+test('every forge has a note of its own, and is not heard from the far end of the street', () => {
+  expect(new Set(ANVILS.map((a) => a.note)).size).toBe(ANVILS.length); expect(ANVILS.length).toBeGreaterThan(3); const a = ANVILS[0]!.at; expect(left(a, a, 7)).toBe(1); expect(left(a, { ...a, z: a.z + 60 }, 7)).toBeLessThan(.02);
 });
 test('whoever steps into the melt goes back to the side he came from, and over it he is safe', () => {
   const [x, y, z] = spot(32, CHANNEL.q), o = outOf(x, z); expect(o.s).toBeCloseTo(32, 1); expect(o.q).toBeCloseTo(CHANNEL.q, 1);

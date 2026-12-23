@@ -11,8 +11,13 @@ let seconds = FIRST, runs: number = POUR.runs, rested: number = POUR.every - POU
 export const pour = (): { runs: number; rested: number } => ({ runs, rested });
 /** the tap: opened by hand, a new pour begins, if none runs; closed, this one ends */
 export function tap(open: boolean): void { if (open && seconds >= runs) { rested = seconds - runs; seconds = 0; runs = POUR.runs; } else if (!open && seconds < runs) runs = Math.max(1, seconds); }
+/** the drop hammer: s from blow to blow, when it is up again, and how long it falls. It strikes as its round begins */
+export const BLOW = { every: 3.4, up: 2.7, falls: .16 } as const;
+let worked = 0;
+/** s that the works have run, for whatever goes round by itself */
+export const clock = (): number => worked;
 /** once a picture */
-export const passes = (dt: number): void => { seconds += Math.min(dt, .1); if (seconds >= POUR.every) tap(true); };
+export const passes = (dt: number): void => { worked += Math.min(dt, .1); seconds += Math.min(dt, .1); if (seconds >= POUR.every) tap(true); };
 /** s since the tap was opened */
 export const since = (): number => seconds;
 /** 0 cold to 1 as it comes from the tap, `u` metres down the channel */

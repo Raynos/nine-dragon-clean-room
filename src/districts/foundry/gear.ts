@@ -4,6 +4,7 @@ import type * as THREE from 'three/webgpu';
 import { CRUCIBLE_MELT, HEAD_DOWN, HEAD_UP, LADLE_MELT, openFoundry, type FoundryName } from '../../look/catalogue/foundry';
 import { Green } from '../../look/green/green';
 import type { V3 } from '../../look/parts/shape';
+import { BLOW, clock } from './beat';
 import { GATE, inHall } from './hall';
 import { DEEP, FLOOR, HAMMER, HOOK, SHOPS, south, spot } from './where';
 
@@ -26,18 +27,16 @@ const SET: readonly Put[] = [
   on('scrap-heap', 58.6, 12.2, 20), HAMMERS, POT, within(POT, 'crucible-melt', CRUCIBLE_MELT), hall('pour-cart', -2.9, 21.6, 80), hall('blower', 10.9, 14.6, 180), hall('bed-frames', 10.7, 17.6, 90),
   ...FORGES.map((i) => shop(i, 'anvil', side(i) * .65, -.95)), ...FORGES.map((i) => shop(i, 'tongs-rack', side(i) * 1.35, -2.68, .6)), shop(SMITH, 'sword-rack', -side(SMITH) * 2.35, -2.35),
 ];
-/** s from blow to blow, when it is up, and how long it falls */
-const BLOW = { every: 3.4, up: 2.7, falls: .16 } as const;
 /** how high its head hangs, 0 to 1 */
 export function head(t: number): number {
   const k = t % BLOW.every, last = BLOW.every - BLOW.falls;
   return k < .35 ? 0 : k < BLOW.up ? (k - .35) / (BLOW.up - .35) : k < last ? 1 : 1 - ((k - last) / BLOW.falls) ** 2;
 }
 
-export async function gear(): Promise<{ things: THREE.Object3D[]; draw(dt: number): void }> {
-  const props = await openFoundry(), g = new Green(), h = new Green(), dirt = .5; let t = 0;
+export async function gear(): Promise<{ things: THREE.Object3D[]; draw(): void }> {
+  const props = await openFoundry(), g = new Green(), h = new Green(), dirt = .5;
   for (const [name, at, turn] of SET) g.at(at, turn, () => props.put(g, name, { dirt }));
   props.put(h, 'hammer-head', { dirt }); const still = props.mesh(g), falls = props.mesh(h), [, [x, foot, z], turn] = HAMMERS;
   still.name = 'gear of the Foundry'; falls.name = 'head of the drop hammer'; falls.position.set(x, foot, z); falls.rotation.y = turn * Math.PI / 180;
-  return { things: [still, falls], draw(dt) { t += dt; falls.position.y = foot + HEAD_DOWN + (HEAD_UP - HEAD_DOWN) * head(t); } };
+  return { things: [still, falls], draw() { falls.position.y = foot + HEAD_DOWN + (HEAD_UP - HEAD_DOWN) * head(clock()); } };
 }
