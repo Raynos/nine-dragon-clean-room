@@ -112,7 +112,7 @@ const held = (p) => {
 const IS = (den) => {
   const o = window.one, h = o?.game?.hero, who = o?.visit?.earner?.person, use = o?.playing?.use?.(), rows = document.body?.classList.contains('titled') ? [...document.querySelectorAll('button')].filter((b) => b.getBoundingClientRect().width) : [];
   return { ready: !!h && !o.veiled && !document.body.classList.contains('loading'), city: document.body.classList.contains('mmo-on'), x: h?.pos.x, y: h?.pos.y, z: h?.pos.z, st: h?.st, use: use?.word ?? null, level: o?.haul?.level, coins: who?.coins, xp: who?.xp, hp: Math.round(o?.game?.fight?.fighter?.hp ?? 0),
-    men: den ? (o?.game?.fight?.dens?.of?.(den) ?? []).filter((m) => m.alive && !m.yielded).length : 0, beat: o?.run?.beat?.id, phase: o?.run?.phase, says: document.getElementById('wait')?.textContent ?? '',
+    men: den ? (o?.game?.fight?.dens?.of?.(den) ?? []).filter((m) => m.alive && !m.yielded).length : 0, after: (o?.game?.fight?.foes ?? []).filter((m) => m.alive && m.awake && !m.yielded).length, beat: o?.run?.beat?.id, phase: o?.run?.phase, says: document.getElementById('wait')?.textContent ?? '',
     title: rows.map((b) => { const c = b.getBoundingClientRect(); return { text: b.textContent.trim(), x: c.x + c.width / 2, y: c.y + c.height / 2 }; }) };
 };
 const near = (v, at, far) => Math.hypot(v.x - at.x, v.y - at.y, v.z - at.z) <= far, xyz = (at) => (Array.isArray(at) ? { x: at[0], y: at[1], z: at[2] } : at);
@@ -126,7 +126,7 @@ const w = {
   /** s that this part still has */ left: () => (ends - Date.now()) / 1000,
   /** where he is and how: { ready, x, y, z, st, use, level, coins, xp, hp, men, beat, phase } */
   is: async (den) => (await page?.evaluate(IS, den).catch(() => null)) ?? {},
-  text: (v) => (v.x === undefined ? `no hero. The page says: ${v.says}` : `${v.x.toFixed(1)}, ${v.z.toFixed(1)}, y ${v.y.toFixed(2)} ${v.st}, level ${v.level}, coins ${v.coins}, hp ${v.hp}, men ${v.men}${v.use ? ` [${v.use}]` : ''}`),
+  text: (v) => (v.x === undefined ? `no hero. The page says: ${v.says}` : `${v.x.toFixed(1)}, ${v.z.toFixed(1)}, y ${v.y.toFixed(2)} ${v.st}, level ${v.level}, coins ${v.coins}, hp ${v.hp}, men ${v.men}${v.after ? `, ${v.after} after him` : ''}${v.use ? ` [${v.use}]` : ''}`),
   /** what stands on the screen, in words */ words: async (most = 700) => (await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '))).slice(0, most),
   /** waits until `yes(await w.is(den))`, at most so many seconds; gives back how he is then */
   until: async (yes, secs = 10, den = undefined) => { const end = Date.now() + secs * 1000; let v = await w.is(den); while (!(await yes(v)) && Date.now() < end) { await wait(120); v = await w.is(den); } return v; },

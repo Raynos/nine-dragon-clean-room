@@ -39,6 +39,6 @@ export default [
   }],
   ['closed here', 150, async (w) => {
     await w.put([-181.2, Y, 54.4], w.SOUTH, 200); for (let i = 0, hp = 0; i < 24; i++) { const v = await w.is(); if (v.hp !== hp) w.say('   his health:', w.text(v), JSON.stringify(await w.p.evaluate(() => { const { hero: { pos: p }, fight: { foes } } = window.one.game; return foes.map((f) => [f.name ?? f.kind.id, f.den ?? '', f.alive, +Math.hypot(f.pos.x - p.x, f.pos.y - p.y, f.pos.z - p.z).toFixed(1)]).filter((f) => f[3] < 30); }))); hp = v.hp; await w.wait(250); } const a = await w.is(); await w.open(); await w.wait(1500); const v = await w.is();
-    w.check('whoever closed the page at the tables stands there again', Math.hypot(v.x - a.x, v.z - a.z) < 6 && v.y > 249.5, `${w.text(a)} and then ${w.text(v)}`);
+    w.check('whoever closed the page at the tables stands there again', /* (with the patrol on him he is put clear of them: keptAt in open/whereabouts.ts) */ Math.hypot(v.x - a.x, v.z - a.z) < (a.after ? 16 : 6) && v.y > 249.5, `${w.text(a)} and then ${w.text(v)}`);
   }],
 ];
