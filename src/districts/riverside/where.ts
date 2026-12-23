@@ -27,3 +27,10 @@ export function river(z: number): { x: number; z: number; wx: number; wz: number
 export function by(z: number, out: number, y = STREET): Vec { const r = river(z); return { x: r.x + r.wx * out, y, z: r.z + r.wz * out }; }
 /** radians by which a thing is turned that looks from the houses over the river */
 export const over = (z: number): number => { const r = river(z); return Math.atan2(-r.wx, -r.wz); };
+/** the arcade at `z`: `q` metres from its middle towards the shops, minus towards the river */
+export function arcade(z: number, q: number): readonly [x: number, z: number] {
+  const n = ARCADE.length, i = Math.max(1, Math.min(n - 1, ARCADE.findIndex((p) => p[1] <= z) < 0 ? n - 1 : ARCADE.findIndex((p) => p[1] <= z))), [ax, az] = ARCADE[i - 1]!, [bx, bz] = ARCADE[i]!, t = (z - az) / (bz - az), l = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / l, dz = (bz - az) / l;
+  return [ax + (bx - ax) * t + dz * q, z - dx * q];
+}
+/** m from the arcade's middle: the shops' fronts, and the homes over it, which stand out to the river as far as its pillars */
+export const SHOPS = 2.34, HOMES = -1.62;
