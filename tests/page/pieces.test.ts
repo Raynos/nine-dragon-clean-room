@@ -106,8 +106,10 @@ describe('the file of the city', () => {
     expect(new Set(built.geo.solids.map((s) => s.piece))).toEqual(new Set([0, 8])); expect(refused(gate)).toBeNull(); expect(built.stations.length).toBe(1);
   });
   it('raises a top that lies in the plane of the ground by a centimetre, and says which', () => {
-    const at = (id: string, top: number): CityPiece => piece({ id, kind: 'slab', c: [40, top - 0.5, 0], size: [3, 1, 3] }), built = cityOf(file([at('in it', 40), at('over it', 40.1), at('under it', 39.9)]));
+    const at = (id: string, top: number): CityPiece => piece({ id, kind: 'slab', c: [40, top - 0.5, 0], size: [3, 1, 3] }), f = file([at('in it', 40), at('over it', 40.1), at('under it', 39.9)]), built = cityOf(f);
     expect(built.raised).toEqual(['in it']); expect(built.geo.solids.map((s) => +(s.y + s.hy).toFixed(3))).toEqual([40.01, 40.1, 39.9]);
+    // (with the list made beforehand it is the same city, and the rock is not asked)
+    const again = cityOf(f, [], built.raised); expect(again.geo.solids).toEqual(built.geo.solids); expect(again.raised).toEqual(['in it']); expect(cityOf(f, [], ['over it']).raised).toEqual(['over it']);
   });
   it('gives a block of homes to one maker of rooms, and to one only', () => {
     const h = piece({ id: 'flats', g: 'tower', shape: 'homes', c: [40, 60, 0] }), box = { x: 40, y: 60, z: 0, hx: 2, hy: 2, hz: 1 }, min = { x: 38, y: 58, z: -1 }, max = { x: 42, y: 62, z: 1 };

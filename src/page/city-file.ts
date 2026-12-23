@@ -5,7 +5,7 @@ import { withDrawn, type DrawnFile } from './drawn';
 import { cityOf, type CityBuilt, type CityFile } from './pieces';
 import { watersOf, type CityWater } from './water';
 
-export interface Packed { city: CityFile; drawn: DrawnFile; seen: string | null; /** its colours, 0xrrggbb, each the root of the light it gives back */ palette?: number[]; light?: CityLightFile }
+export interface Packed { city: CityFile; drawn: DrawnFile; seen: string | null; /** its colours, 0xrrggbb, each the root of the light it gives back */ palette?: number[]; light?: CityLightFile; /** its pieces that lie in the plane of the ground, for whoever has the list (tools/zone/land.mjs) */ raised?: readonly string[] }
 export interface Spot { id: string; name: string; at: readonly number[]; /** degrees */ facing: number }
 
 /** The file, unpacked. `from`: the folder it lies in; `far`: how much of it is here, 0 to 1 */
@@ -21,5 +21,5 @@ export const waterOf = (file: Packed): CityWater[] => (file.city.land as { water
 /** the ground, with these places to start from */
 export function builtCity(file: Packed, places: readonly Spot[]): CityBuilt {
   file.city.spots = places.map(({ id, name, at: [x, y, z], facing }) => ({ id, name, at: { x, y: y + 0.05, z }, facing: (facing * Math.PI) / 180 }));
-  return withDrawn({ ...cityOf(file.city), catches: { waters: watersOf(waterOf(file)) } }, file.city, file.drawn);
+  return withDrawn({ ...cityOf(file.city, [], file.raised), catches: { waters: watersOf(waterOf(file)) } }, file.city, file.drawn);
 }

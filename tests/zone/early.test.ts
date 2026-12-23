@@ -5,7 +5,7 @@ import type { Packed } from '../../src/page/city-file';
 const asked = vi.hoisted(() => ({ n: 0, fails: 0 }));
 vi.mock('../../src/page/city-file', () => ({ builtCity: (file: Packed) => ({ of: file }), fetchCity: (_: unknown, __: string, far: (k: number) => void) => { const n = ++asked.n; far(0.5); return n <= asked.fails ? Promise.reject(new Error('the network')) : Promise.resolve({ n }); } }));
 vi.mock('../../src/zone/city/undress', () => ({ undress: () => undefined })); vi.mock('../../src/zone/city/open', () => ({}));
-vi.mock('../../src/zone/city/files', () => ({ folder: () => '', waysFile: () => null, landFile: () => null }));
+vi.mock('../../src/zone/city/files', () => ({ folder: () => '', waysFile: () => null, landFile: () => null, raisedIn: () => null }));
 const drawn = vi.hoisted(() => [] as string[]);
 vi.mock('../../src/zone/city/shapes', () => ({ hasShapes: (id: string) => id !== 'gates', shapesOf: (id: string, { phone }: { phone: boolean }) => { drawn.push(`${id}${phone ? ' for a phone' : ''}`); return Promise.reject(new Error('no worker here')); } }));
 vi.mock('../../src/zone/city/district', async (real) => ({ ...(await real<object>()), codeOf: () => Promise.reject(new Error('not needed here')) }));

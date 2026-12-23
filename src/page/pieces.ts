@@ -118,14 +118,16 @@ export function startsOf(file: CityFile, solids: readonly Solid[], land: RockLan
 }
 /** Who puts rooms and windows into blocks of homes (B7, L23, L24). A block it takes is its alone: it gives the plain blocks that stand in from afar, each marked with the storey it stands for (`room`), and the drawn storeys, which come in near him. Two that take the same block are an error */
 export interface Homes { name: string; takes(p: CityPiece): boolean; make(p: CityPiece, piece: number): { solids: Solid[]; rooms: RoomStorey[] } }
-export function cityOf(file: CityFile, homes: readonly Homes[] = []): CityBuilt {
+/** `raised`: which pieces lie in the plane of the ground, if that was found out before: to ask the rock under each of 60,000 takes longer than all the rest */
+export function cityOf(file: CityFile, homes: readonly Homes[] = [], known?: readonly string[]): CityBuilt {
+  const flush = known && new Set(known);
   if (file.pieces.length !== file.counts.pieces) throw new Error(`the city's file says ${file.counts.pieces} pieces and holds ${file.pieces.length}`);
   const land = new RockLand(file.land.rock, file.land.rooms), raised: string[] = [], rooms: RoomStorey[] = [], dropped: CityBuilt['dropped'] = [], solids: Solid[] = [], ids = new Set<string>();
   file.pieces.forEach((p, n) => {
     const why = ids.has(p.id) ? 'a second piece of the same name' : refused(p); ids.add(p.id); if (why) { dropped.push({ id: p.id, why }); return; }
     const own = p.shape === 'homes' ? homes.filter((h) => h.takes(p)) : []; if (own.length > 1) throw new Error(`${p.id} is taken by ${own.map((h) => h.name).join(' and by ')}: one block, one owner`);
     if (own.length) { const m = own[0].make(p, n); for (const s of m.solids) solids.push({ ...s, of: p.g, piece: n }); for (const r of m.rooms) rooms.push({ ...r, of: p.g }); return; }
-    const up = level(p, land); if (up) raised.push(p.id);
+    const up = flush ? flush.has(p.id) : level(p, land); if (up) raised.push(p.id);
     const made = solidsOf(up ? { ...p, c: [p.c[0], p.c[1] + 0.005, p.c[2]], size: [p.size[0], p.size[1] + 0.01, p.size[2]] } : p, n); if (!made.length) dropped.push({ id: p.id, why: 'its opening leaves nothing of it' }); for (const s of made) solids.push(s);
     if (p.steps && !treads(p.steps)) dropped.push({ id: `the steps of ${p.id}`, why: 'they make no stair' });
   });
