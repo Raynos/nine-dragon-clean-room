@@ -8,9 +8,9 @@ import { block } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
 import { SungFight, type SungEvent, type SungSetup } from '../../src/one/m9/sung';
 
-const V = (x: number, z: number) => ({ x, y: 0, z }), table = (x: number, z: number) => block(x - 0.75, x + 0.75, 0, 1.6, z - 0.75, z + 0.75);
-const room = { id: 'sung', level: 9, yard: () => ({ solids: [block(-8, 8, -1, 0, -6, 6, 'floor'), block(-8.6, -8, 0, 4, -6, 6), block(8, 8.6, 0, 4, -6, 6), block(-8, 8, 0, 4, -6.6, -6), block(-8, 8, 0, 4, 6, 6.6), table(-4.6, 0), table(4.6, 0)], spawn: { x: 0, y: 0, z: 3 }, facing: Math.PI }) } as unknown as Bout;
-const WHERE = { at: V(0, -1), tables: [{ a: V(-3.2, 0), b: V(-6, 0) }, { a: V(3.2, 0), b: V(6, 0) }], lamp: { at: { x: 0, y: 3.8, z: 0 }, low: 1.7, yaw: 0.6 } };
+const V = (x: number, z: number) => ({ x, y: 0, z }), table = (x: number, z: number) => block(x - 0.75, x + 0.75, 0, 0.8, z - 0.75, z + 0.75);
+const room = { id: 'sung', level: 9, yard: () => ({ solids: [block(-9.2, 9.2, -1, 0, -6.9, 6.9, 'floor'), block(-7.9, -7.2, 0, 0.8, -4.5, 4.5), block(7.2, 7.9, 0, 0.8, -4.5, 4.5), block(-7.2, 7.2, 0, 0.8, -5.2, -4.5), block(-7.2, 7.2, 0, 0.8, 4.5, 5.2), block(-9.7, -9.2, 0, 4, -7, 7), block(9.2, 9.7, 0, 4, -7, 7), block(-9.2, 9.2, 0, 4, -7.4, -6.9), block(-9.2, 9.2, 0, 4, 6.9, 7.4), table(-4.6, 0), table(4.6, 0)], spawn: { x: 0, y: 0, z: 3 }, facing: Math.PI }) } as unknown as Bout;
+const WHERE = { at: V(0, -1), tables: [{ a: V(-3.2, 0), b: V(-6, 0) }, { a: V(3.2, 0), b: V(6, 0) }], lamp: { at: { x: 0, y: 3.8, z: 0 }, low: 1.75, yaw: 0.6 } };
 async function bout(seed: number, o: Partial<SungSetup> = {}) {
   const s = await open(room, seed), told: { e: SungEvent; t: number }[] = [], hand = new Hand(), look = { yaw: 0, pitch: 0 }; let t = 0;
   const w = new SungFight(s.fight, { bet: 1, ...WHERE, ...o, on: (e) => told.push({ e, t }) });
