@@ -6,6 +6,7 @@ import { attribute, cameraPosition, dot, float, mix, normalize, positionWorld, s
 import { hash2 } from '../../core/rng';
 import { arch } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { CLIMB } from './climb';
 import gorge from './gorge.json';
 import { ABOVE, BAYS, FLOOR, GORGE, WATER } from './where';
 
@@ -60,7 +61,9 @@ export function banks(s: Shape): void {
   const over = [...gorge.arches as unknown as number[][]].sort((a, b) => a[2]! - b[2]!);
   over.forEach(([x, y, z, wide, high, deep, turn, half, , rise], i) => {
     s.at([x!, y! - high! / 2, z!], turn!, () => arch(s, { span: half! * 2, rise: rise!, deep: deep! - 0.4, over: high! - rise! - 0.25, foot: wide! / 2 - half!, paint: PIER, steps: 14 }));
-    const n = over[i + 1]; if (!n) return; const c = (q: readonly number[], e: number): V3 => { const t = q[6]! * RAD; return [q[0]! + e * 19 * Math.cos(t), 63.7, q[2]! - e * 19 * Math.sin(t)]; }, a = over[i]!; s.quad(c(a, -1), c(a, 1), c(n, 1), c(n, -1), UNDER, { normal: [0, -1, 0] }); s.quad(c(a, -1), c(n, -1), c(n, 1), c(a, 1), UNDER, { normal: [0, -1, 0] });
+    const n = over[i + 1]; if (!n) return; const c = (q: readonly number[], e: number): V3 => { const t = q[6]! * RAD; return [q[0]! + e * 19 * Math.cos(t), 63.7, q[2]! - e * 19 * Math.sin(t)]; }, a = over[i]!, under = (q: V3, v: V3, w: V3, o: V3): void => { s.quad(q, v, w, o, UNDER, { normal: [0, -1, 0] }); s.quad(q, o, w, v, UNDER, { normal: [0, -1, 0] }); };
+    // (between the eighth arch and the ninth the way up goes through it: left out from x -63.2 to -55.4, where climb.ts lays a thinner one)
+    if (CLIMB && a[2]! < 112 && n[2]! > 112) { const at = (q: readonly number[], x: number): V3 => { const k = (x - c(q, -1)[0]) / (c(q, 1)[0] - c(q, -1)[0]), [e, f] = [c(q, -1), c(q, 1)]; return [x, 63.7, e[2] + (f[2] - e[2]) * k]; }; under(c(a, -1), at(a, -63.2), at(n, -63.2), c(n, -1)); under(at(a, -55.4), c(a, 1), c(n, 1), at(n, -55.4)); } else under(c(a, -1), c(a, 1), c(n, 1), c(n, -1));
   });
 }
 /** Rock that comes forward from one bank, `wide` m over the water at its broadest: a wall of broken faces, its edge never straight. In a frame whose -z looks upstream; `side` -1 or 1 */

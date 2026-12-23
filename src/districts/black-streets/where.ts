@@ -1,12 +1,14 @@
 // The first black street, in the city's metres: the second row of the east bank, 6 m over the river, under the arches of the lid. Every arch has
 // a frame of its own: x runs along the street, downstream, and z out over the river; `turn` as in Shape.at, degrees. The pier stands at x -2 to 2,
 // the bay between it and the next at 2 to 7.3; what is built by the city ends at z 1, and the wooden decks beyond it are ours.
+import { CLIMB, ROWS } from './climb';
+
 export type V3 = readonly [number, number, number];
 export const FLOOR = 18, /** under the next street */ CEILING = 25.4, /** the river's surface */ WATER = 11.75;
 /** The two streets there are: how much higher than the first, and how high its rooms are (m) */
 export interface Row { up: number; high: number }
 /** The street above is built, but nobody gets up to it yet: false leaves it as the gorge draws it, its gate locked and nobody in it. True once its floors have been felt */
-export const ABOVE: boolean = false;
+export const ABOVE: boolean = true;
 export const LOWER: Row = { up: 0, high: CEILING - FLOOR }, UPPER: Row = { up: 8, high: 5.4 };
 /** the middle of the lane before each pier, and how it is turned (city pieces d.black.<n>.-1.1.lane) */
 export const ARCHES: Readonly<Record<number, readonly [x: number, z: number, turn: number]>> = {
@@ -42,10 +44,12 @@ export const RAILS = [[[4, 3], [5, 3]], [[7, 5], [8, -0.95]], [[8, 1], [9, 0.5]]
 export const GATES = [[[4, 3.2, BACK], [4, 3.2, EDGE]], [[13, 1.9, BACK], [13, 1.9, EDGE]], ...WAYS_IN.slice(ABOVE ? 1 : 0).map(([n, a, b]) => [[n, a, EDGE - 0.06], [n, b, EDGE - 0.06]] as const)] as const;
 /** The same for the street above: at both its ends, before the second well, and in the wells: the way down from the first street, and the way on up from the second */
 export const UP_RAILS = [[[4, 3], [8, -0.95]], [[8, 1], [12, -0.8]], [[12, 0.75], [13, 2]]] as const;
+/** (climb.ts says whether the well is open to the lid) */
 export const SHUT: readonly (readonly [V3, V3])[] = [
   ...GATES.map(([[n, x, z], [m, u, w]]) => [city(n, x, z), city(m, u, w)] as const),
   ...(!ABOVE ? [] : [[[4, 3.2, BACK], [4, 3.2, EDGE]], [[13, 1.9, BACK], [13, 1.9, EDGE]], [[12, -0.8, EDGE - 0.06], [12, 0.75, EDGE - 0.06]]] as const).map(([[n, x, z], [m, u, w]]) => [city(n!, x!, z!, UPPER.up), city(m!, u!, w!, UPPER.up)] as const),
-  ...(!ABOVE ? [] : [[[-56.72, FLOOR, 109.32], [-55.3, FLOOR, 109.32]], [[-55.25, FLOOR + UPPER.up, 109.32], [-53.85, FLOOR + UPPER.up, 109.32]]] as const),
+  ...(!ABOVE ? [] : [[[-56.72, FLOOR, 109.32], [-55.3, FLOOR, 109.32]]] as const),
+  ...(CLIMB ? ROWS.map((up) => [city(8, -0.95, EDGE - 0.06, up), city(8, 1, EDGE - 0.06, up)] as const) : !ABOVE ? [] : [[[-55.25, FLOOR + UPPER.up, 109.32], [-53.85, FLOOR + UPPER.up, 109.32]]] as const),
 ];
 /** all that is drawn and stands here */
 /** the whole gorge under the lid: the city's plain pieces that lie wholly in here are not drawn, gorge.ts draws them (the same numbers in tools/zone/gorge.py). It begins just over the water, which stays the city's to swim in; what stands in the water lies in the boxes of covers.json, between the middles of the waters */

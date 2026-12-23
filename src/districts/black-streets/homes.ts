@@ -9,7 +9,7 @@ import { DOOR, FRONTS, LOWER, PROUD, UPPER, windows, type Front, type Row } from
 
 const p = (scan: string, tint: V3, wet = 0.2, grime = 0.7): Paint => ({ scan, tint, wet, grime });
 /** old blue paint over lime, peeling: under a warm lamp it goes to a dark blue-grey and stands back, so that the pale floor, the doors and the faces are what one sees */
-const LIME: readonly Paint[] = [p('plaster-teal', [0.62, 0.78, 1.15]), p('plaster-mossy', [0.55, 0.72, 1.05]), p('plaster-pink', [0.75, 0.68, 0.8]), p('plaster-teal', [0.5, 0.7, 1])];
+const LIME: readonly Paint[] = [p('plaster-teal', [0.5, 0.5, 0.86]), p('plaster-mossy', [0.42, 0.5, 0.86]), p('plaster-pink', [0.62, 0.54, 0.7]), p('plaster-teal', [0.42, 0.44, 0.76])];
 const LOW: readonly Paint[] = [p('tile-worn', [1.1, 1.35, 1.3], 0.7), p('tile-white', [1.1, 1.1, 1], 0.7), p('tile-brown', [1.4, 1, 0.8], 0.7)];
 const HIGH = p('concrete-stained', [0.55, 0.64, 0.82], 0.4, 1), BLACK: Paint = { scan: 'plain', tint: [0.012, 0.012, 0.014], wet: 0.2 }, IRON = p('metal-flaking', [0.7, 0.66, 0.62], 0.5);
 
@@ -44,6 +44,9 @@ export function mural(s: Shape): void {
   s.at(f.at, f.turn, () => {
     // (lime and paint gone, down to the plaster)
     [[-1.15, 3.1, 0.2], [-0.85, 2.45, 0.12], [-1.5, 3.6, 0.26], [0.95, 2.42, 0.17], [1.2, 3.25, 0.22], [0.8, 3.7, 0.13], [-0.35, 3.85, 0.18], [1.75, 3.75, 0.15], [-0.62, 3.42, 0.09], [0.45, 4.1, 0.2], [-1.9, 3.15, 0.12], [2, 3.05, 0.1]].forEach(([x, y, r], i) => patch(s, x!, y!, 0.004, round(r!, 9, i + 70, 0.55).map(([a, b]) => [a * (i % 2 ? 0.7 : 1), b * (i % 2 ? 1.3 : 0.9)]), BARE));
+    // (three large ones where the wet comes in: under both balconies and beside the wash basin; and what ran down from them)
+    ([[-1.75, 2.35, 0.62, 41], [1.95, 2.2, 0.55, 57], [0.35, 1.5, 0.42, 66]] as const).forEach(([x, y, r, k]) => { patch(s, x, y, 0.0032, round(r + 0.1, 30, k, 0.16).map(([a, b]) => [a * 0.95, b * 1.25]), p('concrete-dark', [0.42, 0.52, 0.66], 0.5, 1)); patch(s, x, y, 0.0036, round(r, 30, k + 3, 0.2).map(([a, b]) => [a * 0.9, b * 1.2]), BARE); });
+    for (let i = 0; i < 11; i++) { const x = [-2.1, -1.8, -1.5, -1.25, 1.55, 1.8, 2.05, 2.25, 0.15, 0.4, 0.62][i]!, top = i > 7 ? 1.35 : 2.6 + hash2(i, 5) * 0.5, long = 0.7 + hash2(i, 6) * 1.1, w = 0.03 + hash2(i, 7) * 0.05; patch(s, x, Math.max(1, top - long), 0.0042, [[-w * 0.4, 0], [w * 0.4, 0], [w, top - Math.max(1, top - long)], [-w, top - Math.max(1, top - long)]], p('concrete-dark', [0.3, 0.42, 0.55], 0.8, 1)); }
     patch(s, X, Y - 0.24, 0.007, [[-0.4, -0.2], [0.4, -0.2], [0.5, 0.2], [-0.5, 0.2]], RED); patch(s, X, Y - 0.02, 0.008, [[-0.55, -0.045], [0.55, -0.045], [0.57, 0.045], [-0.57, 0.045]], DARK); for (const y of [-0.3, -0.19]) patch(s, X, Y + y, 0.009, [[-0.44, -0.012], [0.44, -0.012], [0.45, 0.012], [-0.45, 0.012]], DARK);
     [[-0.36, 0.1, 0.13], [-0.13, 0.16, 0.17], [0.13, 0.13, 0.15], [0.36, 0.09, 0.11], [0, 0.34, 0.1], [-0.27, 0.36, 0.07], [0.2, 0.42, 0.055], [-0.5, 0.33, 0.045]].forEach(([x, y, r], i) => patch(s, X + x!, Y + y!, 0.0095 + i * 0.0004, round(r!, 14, i, 0.04), i % 3 === 1 ? { ...CREAM, tint: [0.95, 0.74, 0.46] } : CREAM));
     // the shirt flies off to the right, and two strokes after it

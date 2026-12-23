@@ -3,6 +3,7 @@
 import type { Solid } from '../../core/place';
 import type { Green } from '../../look/green/green';
 import { line } from '../../look/green/washing';
+import { CLIMB, ROWS, climbSolids } from './climb';
 import { patch } from './homes';
 import { rail } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
@@ -99,7 +100,7 @@ export function gates(s: Shape): void {
 export function washing(c: Green, s: Shape): void {
   BAYS.forEach((n, i) => { if (i % 3 === 2) return; line(c, s, city(n, PIER, -0.6, 4.4), city(n + 1, -PIER, -0.9, 4.5), { seed: 30 + i, near: 1, smooth: 0.7 }); });
   // (over the trader's yard one line farther in and higher, over his head and his sign)
-  line(c, s, city(10, PIER, -2.3, 3.8), city(11, -PIER, -2.1, 3.7), { seed: 41, near: 1, smooth: 0.7 });
+  line(c, s, city(10, PIER, -2.3, 3.8), city(11, -PIER, -2.1, 3.7), { seed: 41, near: 1, only: 'faded', sag: 0.08, pegs: 0.8, smooth: 0.5 });
   const pole = (n: number, x: number, z: number): V3 => { const foot = city(n, x, z), top = up(foot, 3.7); s.tube([foot, top], 0.045, BEAM, 7); s.tube([up(foot, 3.45), up(city(n, x, z - 0.4), 3.45)], 0.02, BEAM, 5); return up(foot, 3.6); };
   // (none hangs on the first of these: a sheet there stood before the lens like a wall when he came by the stop, and now somebody cooks there)
   const d = pole(10, 1, 4.2), e = pole(10, 5.8, 4.2), f = pole(11, 1.5, 4.2);
@@ -116,10 +117,12 @@ export function solidsOf(): { ground: Solid[]; light: Yawed[] } {
   const boards = DECKS.flatMap((d) => sections(d).map(({ a, b, c, d: e }) => { const o = between(e, c), i = between(a, b), mid = mix(i.mid, o.mid, 0.5), deep = Math.hypot(o.mid[0] - i.mid[0], o.mid[2] - i.mid[2]); return yawed(up(mid, -0.15), between(mix(a, e, 0.5), mix(b, c, 0.5)).turn, [Math.max(i.long, o.long) / 2 + 0.03, 0.15, deep / 2 + 0.05]); }));
   // (the city's slabs end with the bay, and between there and the next pier the paving had nothing under it: he fell through into the storey below)
   const joint = (by: number): Yawed => yawed(city(8, 0.1, 1.05, by - 0.15), turnOf(8), [0.95, 0.15, 0.35]), deep = (EDGE - BACK) / 2, strip = (n: number, x: number, by: number): Yawed => yawed(city(n, x, (EDGE + BACK) / 2, by - 0.15), turnOf(n), [1.1, 0.15, deep + 0.05]), ends = Object.keys(ARCHES).map(Number).filter((n) => n >= 5).flatMap((n) => rows.flatMap(({ up: by }) => [strip(n, -PIER - 0.9, by), ...(n < 13 ? [strip(n, 6.9, by)] : [])]));
+  // (and in the street above they are shallower than the paving: a strip along the back of each bay)
+  const behind = ABOVE ? across().slice(0, -1).map((q, i): Yawed => { const { mid, long, turn } = between(q.back, across()[i + 1]!.back); return yawed(up(mid, UPPER.up - 0.15), turn, [long / 2 + 0.05, 0.15, 0.6]); }) : [];
   const lines: V3[][] = []; const none = { tube() {}, box() {}, quad() {}, at(_: V3, __: number, draw: () => void) { draw(); } } as unknown as Shape; lines.push(...railings(none));
   // (12 m high, over the railing unseen: it holds whoever jumps at it running, and its top is out of his reach, or he would hang there by nothing. The gates as well)
   const wall = (a: V3, b: V3, high: number = HOLDS): Yawed => { const { mid, long, turn } = between(a, b); return yawed(up(mid, high / 2), turn, [long / 2 + 0.03, high / 2, 0.05]); };
-  const rails = [...lines.flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b))), ...SHUT.map(([a, b]) => wall(a, b, a[1] > FLOOR ? UPPER.high : 7.4)), ...(ABOVE ? boarded(none) : []).flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b, UPPER.high)))];
+  const rails = [...lines.flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b))), ...SHUT.map(([a, b]) => wall(a, b, a[1] > FLOOR ? UPPER.high : 7.4)), ...(CLIMB ? climbSolids().walls : []), ...(ABOVE ? boarded(none) : []).flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b, UPPER.high)))];
   const solid = (tone: 'wall' | 'floor') => ({ yaw, ...q }: Yawed): Solid => ({ ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, tone });
-  return { ground: [...fronts.map(solid('wall')), ...rails.map(solid('wall')), ...boards.map(solid('floor')), ...[...ends, ...rows.map((r) => joint(r.up))].map(solid('floor'))], light: [...fronts, ...boards] };
+  return { ground: [...fronts.map(solid('wall')), ...rails.map(solid('wall')), ...boards.map(solid('floor')), ...[...ends, ...behind, ...rows.map((r) => joint(r.up)), ...(CLIMB ? [...ROWS.map(joint), ...climbSolids().floors] : [])].map(solid('floor'))], light: [...fronts, ...boards] };
 }

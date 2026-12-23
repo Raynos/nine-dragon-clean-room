@@ -28,7 +28,7 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   /** the lookouts' lantern: at the leader's belt while he lives, and on the ground where he fell */
   const rounds = ({ fight }: Game): void => { const l = lights.lanterns[MOST - 1]!, f = fight.foes.find((x) => x.den === LOOKOUTS && x.rank === 'elite'); if (!f) { if (l.way !== 'out') l.out(); return; } const s = Math.sin(f.facing), c = Math.cos(f.facing); if (f.alive) l.hold(f.pos.x + c * HIP.aside + s * HIP.ahead, f.pos.y + HIP.up, f.pos.z - s * HIP.aside + c * HIP.ahead); else l.stands(f.pos.x, f.pos.y, f.pos.z, 0.6); };
   return {
-    ...drawn, look: { ...drawn.look, damp: lines(lights.lamps.slice(1, WALKERS).map((l) => ({ ...l, power: l.power * 2.2, wide: 0.22 }))) }, things, zone, lamps: lights.lamps,
+    ...drawn, look: { ...drawn.look, damp: lines(/* (on paving only, and at most sixteen: not those in the well) */ lights.lamps.slice(1, WALKERS).filter((l) => l.at[1] < 28).slice(0, 16).map((l) => ({ ...l, power: l.power * 2.2, wide: 0.11 }))) }, things, zone, lamps: lights.lamps,
     draw(dt) { steam.time.value += dt; if (him) rounds(him); if (him && his) { const { pos, facing } = him.hero, s = Math.sin(facing), c = Math.cos(facing);
       // (picked up again it goes out for one picture, or the wide light would stay where it stood)
       if (where === 'out' || (where === 'hand' && his.told === 'ground')) his.out(); else if (where === 'down') his.stands(pos.x + c * HIP.aside + s * 0.35, pos.y, pos.z - s * HIP.aside + c * 0.35); else {
