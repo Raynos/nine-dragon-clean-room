@@ -2,6 +2,8 @@
 //
 //   Next Week   he knocks, offers to carry the bags, and runs with them. He throws them behind him as he goes, and has breath for three.
 //               Then he stands there and pants. He goes away from you, and down if there is a down. With no way left he lashes out with his strap.
+//   The Conductor   he asks for a ticket. Whoever has none fights him until his train comes, and each time his punch goes through the ticket the
+//                   train is so much nearer. Then he gets on it, with the fare. He keeps close, as in a carriage: a step back and he has to come after you.
 import { M } from '../metrics';
 import type { Foe } from './foe';
 import type { Act, Grip, Mind, Shown } from './mind';
@@ -47,4 +49,27 @@ export class NextWeek implements Mind {
     return true;
   }
   blow(w: { amount: number }) { return this.pants > 0 ? { amount: w.amount * WEEK.soft } : null; }
+}
+
+export const FARE = {
+  /** coins for a ticket, and what he takes for himself if he is still up when his train comes: never more than there is */ coins: 40,
+  /** s until his train, and how much nearer it is with each hole in the ticket */ train: 42, hole: 6,
+  /** he keeps so near (m), goes so fast after whoever steps back (m/s) and round him (m/s) */ near: 1.7, after: 4.6, round: 1.5,
+} as const;
+export class Conductor implements Mind {
+  readonly look: Shown = { stance: 'guard' }; readonly dogged = true; readonly restless = true;
+  /** s until his train; it does not run before the fight has begun */ train: number = FARE.train; runs = false; holes = 0;
+  private side = 1; private turn = 0;
+  constructor(private readonly f: Foe, private readonly b: Grip) {
+    f.fight.on((e) => { if (e.type === 'hurt' && e.tell?.foe === f && this.runs && e.tell.attack.id !== 'bag') { this.holes++; this.train = Math.max(0, this.train - FARE.hole); } });
+  }
+  /** it stands in the station: he has to go */
+  get called(): boolean { return this.runs && this.train <= 0; }
+  tick(): void { if (this.runs) this.train = Math.max(0, this.train - DT); this.look.stance = this.called ? 'run' : 'guard'; }
+  fight(): boolean {
+    const { f, b } = this, h = f.fight.hero.pos, x = h.x - f.pos.x, z = h.z - f.pos.z, d = Math.hypot(x, z) || 1; b.face(h, 9); if (this.called) return true;
+    if (b.ask('punch') || b.ask('bag')) return true;
+    if (d > FARE.near + 0.5) { b.go(h, FARE.after); return true; }
+    if ((this.turn -= DT) <= 0) { this.turn = 1.6; this.side = -this.side; } if (!b.step((z / d) * this.side, (-x / d) * this.side, FARE.round)) this.side = -this.side; return true;
+  }
 }

@@ -1,7 +1,7 @@
 // A post or a named visit changes a fighter's moves while keeping their body and equipment.
 import { KINDS, type Kind, type KindId } from './data';
 import { Collector, Marshal } from './elites';
-import { NextWeek } from './rares';
+import { Conductor, NextWeek } from './rares';
 import type { OwnKind } from './mind';
 
 interface Variant extends Partial<Omit<Kind, 'id' | 'rare'>> {
@@ -196,6 +196,15 @@ export const VARIANTS = {
     attacks: [
       { id: 'bag', name: 'Somebody\'s bag', strike: 'shot', from: [2, 15], wind: 0.55, lock: 0.18, recover: 0.2, cd: 1.5, mul: 1.55, reach: 0.26, speed: 15, far: 18, knock: 4 },
       { id: 'strap', name: 'Carrying strap', strike: 'arc', from: [0, 3.2], wind: 0.7, recover: 0.9, cd: 1.6, mul: 1.4, reach: 2.4, arc: 130, lunge: 0.8, knock: 4 },
+    ],
+  },
+  conductor: {
+    kind: 'cleaver_boy', name: 'The Conductor', zh: '車掌', rare: true, guard: undefined, mind: (f, b) => new Conductor(f, b),
+    asks: 'Every hole in your ticket brings his train nearer. Block the punch, and beat him before it comes.',
+    hp: 6.5, poise: 5, speed: 4.6, keep: 1.7, tint: 0x2f4a68,
+    attacks: [
+      { id: 'punch', name: 'Ticket punch', strike: 'arc', from: [0, 2.3], wind: 0.7, recover: 0.55, cd: 1.5, mul: 0.55, reach: 2.05, arc: 80, lunge: 0.7, knock: 1 },
+      { id: 'bag', name: 'Money bag', strike: 'arc', from: [0, 3], wind: 1.05, recover: 1.1, cd: 5, mul: 1.1, reach: 2.5, arc: 130, lunge: 0.6, knock: 4 },
     ],
   },
 } as const satisfies Record<string, Variant>;
