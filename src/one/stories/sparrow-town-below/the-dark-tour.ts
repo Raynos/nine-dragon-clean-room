@@ -51,7 +51,8 @@ const bag = (s: Shape): void => { s.box([-.16, 0, -.11], [.16, .3, .11], dyed([.
 const step = (s: Shape): void => s.box([-.3, 0, -.18], [.3, SEAT, .18], WOOD, { bevel: .015 });
 const glove = (s: Shape): void => { s.box([-.045, 0, -.08], [.045, .025, .05], dyed([.3, .27, .22]), { bevel: .01 }); for (let i = 0; i < 4; i++) s.box([-.043 + i * .023, 0, .045], [-.025 + i * .023, .02, .12], dyed([.3, .27, .22]), { bevel: .006 }); };
 const bun = (s: Shape): void => { s.box([-.09, 0, -.09], [.09, .006, .09], PAPER); s.box([-.05, .005, -.05], [.05, .065, .05], PALE, { bevel: .025 }); };
-const photo = (s: Shape): void => { s.box([-.05, 0, -.035], [.05, .003, .035], PALE); s.box([-.042, .003, -.028], [.042, .004, .028], plain([.1, .09, .08])); };
+/** a man's picture, upright: a white rim, a brown ground, his face and his shoulders */
+const photo = (s: Shape): void => { const glow = .06; s.box([-.042, 0, -.056], [.042, .003, .056], plain([.8, .77, .68], { glow })); s.box([-.035, .003, -.043], [.035, .004, .049], plain([.2, .15, .1], { glow })); s.tube([[0, .004, .012], [0, .0048, .012]], .016, plain([.62, .47, .34], { glow }), 14, true); s.box([-.024, .004, -.043], [.024, .0046, -.008], plain([.07, .07, .08])); s.box([-.016, .0048, .02], [.016, .0054, .031], plain([.03, .026, .024])); };
 const match = (s: Shape): void => { s.tube([[0, -.05, 0], [0, .01, 0]], .003, WOOD, 4); s.box([-.009, .01, -.009], [.009, .042, .009], { scan: 'plain', tint: [1, .62, .2], glow: 1 }, { bevel: .008 }); };
 const pot = (s: Shape): void => { s.tube([[0, 0, 0], [0, .24, 0]], .17, plain([.3, .3, .29], { metal: 1, wet: .5 }), 18, true); s.tube([[.06, .2, 0], [.16, .42, 0]], .01, BRASS, 5); };
 
@@ -110,9 +111,9 @@ export const story: Story = {
     if (step === null && !over || step === 'cord') { for (const [i, who] of ['guide-ting', ...GUESTS].entries()) cast.put(who, { ...at(CORD + 1.1 + i * .2, [.2, 1.1, -.8][i]!), facing: face(NORTH) }); if (step === 'cord') cast.put('grey-driver', { ...HIS, facing: face(NORTH) }); return; }
     if (step === 'door') { cast.put('grey-driver', { ...HIS, facing: face(NORTH) }); return; }
     if (step === 'visitor' || step === 'found') {
-      cast.put('lone-visitor', { ...HERS, facing: face(step === 'found' ? SOUTH : NORTH) }).bears = 'before'; cast.put('grey-driver', { ...(step === 'found' ? at(28.6, -.5) : WALL), facing: face(NORTH) }); cast.put('guide-ting', { ...at(23.4, -1.9), facing: face(SOUTH + 30) });
+      cast.put('lone-visitor', { ...HERS, facing: face(step === 'found' ? SOUTH : NORTH) }).bears = 'shows'; cast.put('grey-driver', { ...(step === 'found' ? at(28.6, -.5) : WALL), facing: face(NORTH) }); cast.put('guide-ting', { ...at(23.4, -1.9), facing: face(SOUTH + 30) });
       it.match.visible = it.photo.visible = true; const { sockets } = cast.get('lone-visitor').body, turn = cast.get('lone-visitor');
-      it.hands = { draw() { sockets.gripR.getWorldPosition(P); it.match.position.set(P.x, P.y + .06, P.z); sockets.gripL.getWorldPosition(P); it.photo.position.set(P.x + Math.sin(turn.facing) * .03, P.y + .05, P.z + Math.cos(turn.facing) * .03); it.photo.rotation.set(-1.1, turn.facing + Math.PI, 0, 'YXZ'); }, stop() {} }; t.o.game.extras.add(it.hands); if (step === 'visitor' && was === 'hunt') runs(t); return;
+      it.hands = { draw() { sockets.gripR.getWorldPosition(P); it.match.position.set(P.x, P.y + .06, P.z); sockets.gripL.getWorldPosition(P); it.photo.position.set(P.x + Math.sin(turn.facing) * .065, P.y + .075, P.z + Math.cos(turn.facing) * .065); it.photo.rotation.set(-1.1, turn.facing + Math.PI, 0, 'YXZ'); }, stop() {} }; t.o.game.extras.add(it.hands); if (step === 'visitor' && was === 'hunt') runs(t); return;
     }
     if (!over) return;
     if (stays) { cast.put('lone-visitor', { ...SOUP, facing: face(ROCK - 35) }); shows(it.cart, at(17.6, -1.55), face(SOUTH)); shows(it.pot, at(17.75, -1.55, .39)); cast.put('guide-ting', { ...at(7.45, -1.62), facing: face(OUT), sits: .74 }); } else { cast.put('grey-driver', { ...HIS, facing: face(NORTH) }); cast.put('guide-ting', { ...at(CORD + .8, .2), facing: face(NORTH) }); for (const [i, who] of GUESTS.entries()) cast.put(who, { ...at(CORD - 1.4, i * 1.1 - .3), facing: face(SOUTH) }); }

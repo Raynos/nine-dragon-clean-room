@@ -30,14 +30,17 @@ const BEARINGS = {
   calls: of(4, [at(0, [-0.06, 0.225, 0.23], [0.235, -0.3, 0.06], [0, 0, 2, 0], [0, 0.008, 0.01]), at(1.3, [-0.05, 0.235, 0.24], [0.235, -0.3, 0.06], [2, 3, 5, 0], [0.01, 0.01, 0.015])]),
   /** the right arm out before him at the height of a shoulder: he takes hold of somebody, or holds something out over him */
   reaches: of(3, [at(0, [-0.07, 0.07, 0.47], [0.24, -0.42, 0.1], [14, 6, 9, 0], [0.05, 0.02, 0.01]), at(1.2, [-0.06, 0.05, 0.45], [0.24, -0.43, 0.11], [11, 4, 7, 0], [0.04, 0.02, 0.015])]),
+  /** something small in either hand, close together before his chest, for somebody to look at: a picture, and a match to see it by. He keeps hold of it while he speaks (KEEPS) */
+  shows: of(6, [at(0, [-0.17, -0.02, 0.26], [0.05, -0.02, 0.3], [0, 0, 3, 0], [0, 0.008, 0.012]), at(1.4, [-0.17, -0.012, 0.265], [0.05, -0.012, 0.305], [1, 2, 4, 0], [0, 0.01, 0.02])], 'fist'),
 } as const satisfies Record<string, Blow>;
 export type Bearing = keyof typeof BEARINGS;
 for (const [k, b] of Object.entries(BEARINGS)) MORE[`bears ${k}`] = b;
 
+const KEEPS: readonly Bearing[] = ['shows'];
 const LIFE = new WeakMap<HeroState, { phase: number; heat: number }>();
-/** whoever has the word needs his hands for it, and whoever fights, sits or lies does not stand like this */
+/** whoever has the word needs his hands for it (but for KEEPS), and whoever fights, sits or lies does not stand like this */
 export function bears(st: HeroState, how: Bearing | null, seed = 0): void {
-  if (!how || st.mode !== 'move' || st.armed || st.action || st.clip || (st.speak ?? 0) > 0) { st.stance = null; st.life = null; return; }
+  if (!how || st.mode !== 'move' || st.armed || st.action || st.clip || ((st.speak ?? 0) > 0 && !KEEPS.includes(how))) { st.stance = null; st.life = null; return; }
   let life = LIFE.get(st); if (!life) LIFE.set(st, (life = { phase: seed * 1.93, heat: 0 }));
   st.stance = `bears ${how}` as never; st.life = life;
 }
