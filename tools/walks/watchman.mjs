@@ -2,8 +2,6 @@
 // down and walks away from it, holds his arm up when the shutter squeaks, lights the windows. In the first round the page is closed and opened again. Fok may
 // beat him three times; then he has to win, is paid once, and the name is in the save.
 export const save = 'after-mission-6', as = { level: 12, coins: 600 }, opens = ['black-streets'];
-// (he stays shut in the public game until this walk holds)
-export const sets = [['src/zone/open/fok.ts', 'closed: true, ', '']];
 const D = 'black-streets', WAY = `${D}/fok-in`;
 
 /** how it is with Fok, with the lamps and with him */

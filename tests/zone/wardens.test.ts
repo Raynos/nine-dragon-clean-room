@@ -25,7 +25,7 @@ describe('each of them', () => {
 });
 /** a street of nobody with the name of a district that has a head, and a board or none */
 async function open(level: number, { board = true, paid = [] as string[], beaten = false } = {}) {
-  const w = WARDENS.find((x) => x.levels[0] >= 5)!, visit = new Visit(new City(null), null), r = await ring({ level }), mmo = new Mmo(), notes: Note[] = []; mmo.on((n) => notes.push(n)); Object.assign(visit.earner.person, { level, told: level });
+  const w = WARDENS.find((x) => x.levels[0] === 5)!, visit = new Visit(new City(null), null), r = await ring({ level }), mmo = new Mmo(), notes: Note[] = []; mmo.on((n) => notes.push(n)); Object.assign(visit.earner.person, { level, told: level });
   const haul = new Haul(visit, visit.quests.book.get('m1')!), p = { ...r.hero.pos }, save = visit.file.hero.get(jobsPart); if (beaten) visit.won.heads.push(w.id); for (const id of paid) save.paid[`${w.district}.${id}`] = 0; save.done = Math.max(1, paid.length);
   const job = (id: string) => ({ id: `${w.district}.${id}`, name: id, text: id, of: 1, counts: () => false, at: p }), ground: Ground = { id: w.district, name: 'Street', levels: [4, 6], camps: [], rares: [], jobs: ['a', 'b', 'c', 'd'].map(job), ...(board ? { board: p } : {}) };
   const g = new Grounds(board ? ground : { ...ground, camps: [{ id: 'x', name: 'Camp', level: 4, respawn: 20, mark: { ...p, z: p.z - 40 }, box: { min: { x: p.x - 3, y: p.y - 1, z: p.z - 43 }, max: { x: p.x + 3, y: p.y + 2, z: p.z - 37 } }, bands: [[]] }] }, r.fight, visit, haul, mmo); haul.joins(r.fight);
@@ -49,6 +49,6 @@ it('cries out no other contract within 30 m of one who stands there, and does on
   const { w, g, notes, r } = await open(6), cried = () => notes.filter((n) => n.type === 'task' && n.what === 'new').length, at = standsAt(w); Object.assign(r.hero.pos, { x: at.x + 6, y: at.y, z: at.z }); g.take(`${w.district}.a`); g.tick(1); expect(cried()).toBe(0); Object.assign(r.hero.pos, { x: at.x + 40 }); g.tick(1); expect(cried()).toBe(1);
 });
 it('stands on the maps pale while he is too strong, with a tick once he is beaten, at the level he would have today', () => {
-  const w = WARDENS.find((x) => x.levels[0] >= 5)!, [low, high] = w.levels; expect(pinOf(w, 1, false)).toMatchObject({ kind: 'boss', name: w.name, level: low, pale: true, district: w.district }); expect(pinOf(w, low - 2, false).pale).toBeUndefined(); expect(pinOf(w, 1, true)).toMatchObject({ done: true });
+  const w = WARDENS.find((x) => x.levels[0] === 5)!, [low, high] = w.levels; expect(pinOf(w, 1, false)).toMatchObject({ kind: 'boss', name: w.name, level: low, pale: true, district: w.district }); expect(pinOf(w, low - 2, false).pale).toBeUndefined(); expect(pinOf(w, 1, true)).toMatchObject({ done: true });
   expect(levelOf(w, 20)).toBe(high); expect(wardensPart.read({ seen: ['a', 'a', 3] })).toEqual({ seen: ['a'] }); expect(wardensPart.read(null)).toEqual({ seen: [] });
 });

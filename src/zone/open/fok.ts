@@ -27,7 +27,7 @@ class Veil {
 }
 let street: Windows['all'] = [];
 export default worldBoss({
-  id: ID, name: 'Fok', closed: true, body: FOK_HEAD_BODY, reach: 3, greets: true, floor: [11, 1], left: { m: 24, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  id: ID, name: 'Fok', body: FOK_HEAD_BODY, reach: 3, greets: true, floor: [11, 1], left: { m: 24, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   learns: { stave: 'Parry his stave. Put the lamp down and walk away from it: he comes to it, and there he can be cut.', sweep: 'Jump over the low stave, and be somewhere else than your light.', glare: 'When the shutter squeaks, hold the parry before your eyes or look away.' },
   load: async (o) => { street = (await files[`../../districts/${o.place}/windows.ts`]?.())?.all ?? []; },
   stands({ o, mark, tries, level, parts, nav, beaten, presses }) {
