@@ -65,8 +65,8 @@ export function puddles(list: readonly Puddle[], lamps: readonly Lamp[], o: Wate
   for (const [x, z, long, wide, turn] of list) { const a = turn * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), k = p.length / 3; for (const [u, v] of [[-1, 1], [1, 1], [1, -1], [-1, -1]] as const) { const i = u * long * 1.3, j = v * wide * 1.3; p.push(x + i * c + j * s, o.y + 0.012, z - i * s + j * c); n.push(0, 1, 0); own.push(u * 1.3, v * 1.3); } index.push(k, k + 1, k + 2, k, k + 2, k + 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('own', new THREE.Float32BufferAttribute(own, 2)); g.setIndex(index);
   const lying = lampsIn(lamps, { many: o.phone ? 8 : 16, reach: 40, big: 0.4, ...o }), noise = bakeNoise(), P: N = positionWorld, wave: N = texture(noise, P.xz.mul(0.21)).r.sub(0.5).mul(0.9).add(texture(noise, P.xz.mul(1.3)).g.sub(0.5).mul(0.22)), edge: N = smoothstep(1, 0.86, length(attribute('own', 'vec2') as N).add(wave)), flat: N = flatness();
-  const m = new THREE.MeshStandardNodeMaterial({ metalness: 0, roughness: 0.12, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  // (a lamp two metres over a puddle would fill all of it with milk: what is bright is pressed together)
-  const seen: N = lying.light(swell(0.35)).mul(0.4).toVar(); m.colorNode = vec3(0.035, 0.042, 0.05); m.emissiveNode = seen.div(max(seen.r, max(seen.g, seen.b)).mul(2.4).add(1)).add(vec3(0.034, 0.036, 0.06).mul(flat)).mul(edge); m.opacityNode = edge.mul(flat.mul(0.35).add(0.6));
-  const mesh = new THREE.Mesh(g, m); mesh.name = 'puddles'; mesh.receiveShadow = true; mesh.renderOrder = 2; mesh.onBeforeRender = lying.follow; return mesh;
+  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  // (a lamp two metres over a puddle would fill all of it with milk: what is bright is pressed together, and no lamp lights the water itself, only the picture in it)
+  const seen: N = lying.light(swell(0.35)).mul(0.3).toVar(); m.colorNode = seen.div(max(seen.r, max(seen.g, seen.b)).mul(3.6).add(1)).mul(flat.mul(0.45).add(0.3)).add(vec3(0.006, 0.0075, 0.01)).add(vec3(0.03, 0.033, 0.055).mul(flat)); m.opacityNode = edge.mul(flat.mul(0.35).add(0.6));
+  const mesh = new THREE.Mesh(g, m); mesh.name = 'puddles'; mesh.renderOrder = 2; mesh.onBeforeRender = lying.follow; return mesh;
 }

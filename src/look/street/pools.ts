@@ -11,8 +11,8 @@ export function pools(plan: StreetPlan, lamps: readonly Lamp[]): Lamp[] {
   return lamps.map((l) => {
     if (l.kind !== 'room' || l.power !== 32) return l; const [x, y, z] = l.at;
     const f = fronts.find((q) => { const dx = x - q.ax, dz = z - q.az, along = dx * q.u[0] + dz * q.u[1]; return along > 0 && along < q.long && Math.abs(dx * q.out[0] + dz * q.out[1] - FROM) < .06; }); if (!f) return l;
-    // (one shop in three burns yellower than its neighbours)
+    // (one shop in three burns yellower than its neighbours; a pink one is weaker, or it paints wall, people and ground in one flat colour)
     const pink = l.colour[1]! < .3, straw = !pink && Math.abs(Math.round(x * 7 + z * 3)) % 3 === 0;
-    return { ...l, at: [x + f.out[0] * (TO - FROM), y + UP, z + f.out[1] * (TO - FROM)], colour: straw ? STRAW : l.colour, power: 62, reach: 9 };
+    return { ...l, at: [x + f.out[0] * (TO - FROM), y + UP, z + f.out[1] * (TO - FROM)], colour: straw ? STRAW : l.colour, power: pink ? 26 : 62, reach: pink ? 8 : 9 };
   });
 }
