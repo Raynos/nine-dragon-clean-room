@@ -49,5 +49,13 @@ export function lift(s: Set4): void {
   const [lx, lz] = way(PLATFORM.bridge + 0.1, wide + 0.12); shape.tube([[lx, 0, lz], [lx, 2.3, lz], [lx + 0.3, 2.45, lz]], 0.03, IRON, 6); shape.at([lx + 0.3, 2.12, lz], 0, () => { lantern(shape, { size: 0.26, colour: [1, 0.42, 0.14] }); }); shape.lamp({ at: [lx + 0.3, 1.95, lz], colour: WARM, power: 14, reach: 7, kind: 'lamp' });
   // a work lamp on the corner post of the open side, turned to where the counterweight comes past: he has to see it come
   const [px, pz] = [-half + 0.1, half - 0.1]; shape.tube([[px, 1.1, pz], [px, 2.75, pz], [px - 0.35, 2.95, pz - 0.7]], 0.03, IRON, 6); shape.at([px - 0.35, 2.62, pz - 0.7], 0, () => { lantern(shape, { size: 0.26, colour: [1, 0.42, 0.14] }); }); shape.lamp({ at: [px - 0.5, 2.45, pz - 0.9], colour: WARM, power: 18, reach: 8, kind: 'lamp' });
+  // Mrs Yiu's own light, or she and her lever drown in the dark behind them. Over the lever, which stands at (.52, -2.59) (YiuRig, src/zone/open/yiu.ts), a shaded lamp on a bent iron; and low at
+  // her back, outside the chains, a second one, whose hood hides it from the lens and lets it draw her shoulders and her hook from behind
+  const back = -half - 0.12, bulb: Paint = { scan: 'plain', tint: WARM, glow: 0.8 };
+  shape.tube([[1.5, -0.26, back], [1.5, 2.55, back], [1.32, 2.86, back + 0.22], [0.85, 2.96, back + 0.95]], 0.034, IRON, 7); shape.box([1.4, 0.5, back - 0.02], [1.6, 0.62, back + 0.14], IRON); shape.tube([[0.85, 2.97, back + 0.95], [0.85, 2.74, back + 0.95]], 0.014, IRON, 5);
+  shape.at([0.85, 2.74, back + 0.95], 0, () => { shape.tube([[0, 0.02, 0], [0, -0.04, 0]], 0.08, IRON, 12, true); for (let k = 0; k < 4; k++) shape.tube([[0, -0.03 - k * 0.028, 0], [0, -0.062 - k * 0.028, 0]], 0.1 + k * 0.045, LEAD, 16, true); shape.box([-0.055, -0.21, -0.055], [0.055, -0.12, 0.055], bulb, { bevel: 0.02 }); });
+  shape.lamp({ at: [0.72, 2.38, back + 1.05], colour: WARM, power: 26, reach: 6.5, kind: 'lamp' });
+  shape.tube([[-0.75, -0.26, back], [-0.75, 1.72, back]], 0.03, IRON, 6); shape.box([-0.95, 1.62, back + 0.05], [-0.55, 1.98, back + 0.08], P.black, { bevel: 0.01 }); shape.box([-0.97, 1.96, back - 0.16], [-0.53, 2, back + 0.1], P.black, { bevel: 0.01 }); shape.box([-0.82, 1.72, back - 0.08], [-0.68, 1.86, back + 0.02], bulb, { bevel: 0.02 });
+  shape.lamp({ at: [-0.75, 1.95, back + 0.25], colour: WARM, power: 16, reach: 4.5, kind: 'lamp' });
   s.solids.push(...liftSolids());
 }
