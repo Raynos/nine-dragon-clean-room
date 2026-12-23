@@ -17,6 +17,8 @@ import { AT, RING, TOWER, mark } from './where';
 const box = (r: number, y0: number, y1: number) => ({ min: { x: AT.x - r, y: AT.y + y0, z: AT.z - r }, max: { x: AT.x + r, y: AT.y + y1, z: AT.z + r } });
 export const card: Card = {
   id: 'white-wards', number: 15, name: 'White Wards', box: box(RING.wall + 1, -12, 41), covers: [TOWER],
+  // a slab of the tower's outer wall, 3.4 m wide and 9 m high, and the balcony on it at the height of his head: both stood unseen across the way to the bridge
+  unpainted: [{ min: { x: -6.6, y: 333.9, z: -111 }, max: { x: -2.9, y: 343.2, z: -109.7 } }, { min: { x: -5.9, y: 339.3, z: -110.5 }, max: { x: -3.5, y: 339.6, z: -108.7 } }],
   walk: [box(RING.wall + 1, -12, 24)],
   // the covered way to Goodnight Bridge, his from z -108 on; and three ends that nobody has dressed yet (no district has those names, so they stay shut):
   // the bridge from the east, the bridge to the west and the steps past it to the next turn below, the steps up past the white door

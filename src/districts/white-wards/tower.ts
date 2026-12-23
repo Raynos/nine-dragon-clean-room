@@ -59,14 +59,16 @@ export function walls(s: Shape, light: Turned[]): void {
 /** The porch between the great arch and the covered way to the bridge: the city's floor ends in the open there, 30 m up. A wall with a barred window on each
  *  side, and a roof. Metres from the tower's middle: [x0, x1, y0, y1, z0, z1]. Solid as they stand here */
 const PORCH = { y: 6.74, high: 3.68, z0: 28.5, z1: 32.1, sill: 1.35, head: 2.55, from: 29.15, to: 30.35 } as const, SIDES = [[-6.8, -6.64], [-1.16, -1.0]] as const;
-export const porchSolids: readonly (readonly [number, number, number, number, number, number])[] = [...SIDES.map(([a, b]) => [a, b, PORCH.y - 0.4, PORCH.y + PORCH.high, PORCH.z0, PORCH.z1] as const), [-6.9, -0.9, PORCH.y + PORCH.high, PORCH.y + PORCH.high + 0.16, PORCH.z0, PORCH.z1]];
+/** where the outer wall stood the floor has a slit of .2 m */
+const SILL = [-6.64, -1.16, 6.5, 6.79, 29.25, 29.95] as const;
+export const porchSolids: readonly (readonly [number, number, number, number, number, number])[] = [...SIDES.map(([a, b]) => [a, b, PORCH.y - 0.4, PORCH.y + PORCH.high, PORCH.z0, PORCH.z1] as const), [-6.9, -0.9, PORCH.y + PORCH.high, PORCH.y + PORCH.high + 0.16, PORCH.z0, PORCH.z1], [...SILL]];
 export function porch(s: Shape): void {
   const { y, high, z0, z1, sill, head, from, to } = PORCH;
   for (const [a, b] of SIDES) {
     s.box([a, y - 0.4, z0], [b, y + 1.2, z1], W.jade); s.box([a - 0.01, y + 1.2, z0], [b + 0.01, y + 1.26, z1], W.line); s.box([a, y + 1.26, z0], [b, y + sill, z1], W.tile); s.box([a, y + sill, z0], [b, y + head, from], W.tile); s.box([a, y + sill, to], [b, y + head, z1], W.tile); s.box([a, y + head, z0], [b, y + high, z1], W.tile);
     const m = (a + b) / 2; for (const h of [sill, head]) s.box([a - 0.03, y + h - 0.03, from - 0.03], [b + 0.03, y + h + 0.03, to + 0.03], W.iron); for (let i = 1; i < 7; i++) { const z = from + ((to - from) * i) / 7; s.tube([[m, y + sill, z], [m, y + head, z]], 0.014, W.iron, 6); }
   }
-  s.box([-6.9, y + high, z0], [-0.9, y + high + 0.16, z1], W.high);
+  s.box([-6.9, y + high, z0], [-0.9, y + high + 0.16, z1], W.high); s.box([SILL[0], SILL[2], SILL[4]], [SILL[1], SILL[3], SILL[5]], W.step, { bevel: 0.015 });
   s.box([-4.0, y + high - 0.3, 28.9], [-3.8, y + high, 29.1], W.frame, { bevel: 0.02 }); s.box([-3.98, y + high - 0.36, 28.92], [-3.82, y + high - 0.3, 29.08], { scan: 'plain', tint: L.home, glow: 0.7 }); s.lamp({ at: [-3.9, y + high - 0.7, 28.4], colour: L.home, power: 9, reach: 7, kind: 'lamp' });
 }
 /** The rail along the hollow, bay by bay: chrome over a pane of wire, a wooden rail for the hand of whoever walks badly. Solid: `rails` */
