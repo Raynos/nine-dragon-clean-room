@@ -59,7 +59,7 @@ export function roadKit(W: Wardrobe) {
       return body(
         a,
         height,
-        (0.023 + 0.012 * Math.sin(Math.PI * u) + 0.021 * ss(0.62, 1, t)) * (side < 0 ? 0.53 : 1),
+        (0.023 + 0.012 * Math.sin(Math.PI * u) + 0.013 * ss(0.62, 1, t)) * (side < 0 ? 0.53 : 1),
         c,
         MAT.leather,
         0.81 + 0.25 * Math.cos(t * 28), 1.89 + u * 1.82, t * 57

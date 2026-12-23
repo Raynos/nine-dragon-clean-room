@@ -52,6 +52,8 @@ export interface BodyParams {
   belly?: number;
   /** 0 upright .. 1 bent: how he holds his back, when it is not what his age makes of it. */
   stoop?: number;
+  /** The shoulders held up and straight: the courier, whose coat and guards are cut for that. Everybody else's hang. */
+  square?: boolean;
   /** The waist, and with it the belt, so much higher (m). */
   waist?: number;
 }
@@ -103,13 +105,13 @@ export function resolveParams(p: Partial<Omit<BodyParams, 'face'>> & { face?: Pa
     skin: p.skin ?? clamp(0.3 + bell(r) * 0.3, 0, 1),
     legRatio: p.legRatio ?? bell(r) * 0.7,
     headScale: p.headScale ?? 1 + bell(r) * 0.03,
-    ...(p.pallor ? { pallor: p.pallor } : {}), ...(p.shoulders ? { shoulders: p.shoulders } : {}), ...(p.waist ? { waist: p.waist } : {}), ...(p.neck ? { neck: p.neck } : {}), ...(p.hands ? { hands: p.hands } : {}), ...(p.belly ? { belly: p.belly } : {}), ...(p.stoop !== undefined ? { stoop: p.stoop } : {}),
+    ...(p.pallor ? { pallor: p.pallor } : {}), ...(p.shoulders ? { shoulders: p.shoulders } : {}), ...(p.waist ? { waist: p.waist } : {}), ...(p.neck ? { neck: p.neck } : {}), ...(p.hands ? { hands: p.hands } : {}), ...(p.belly ? { belly: p.belly } : {}), ...(p.square ? { square: true } : {}), ...(p.stoop !== undefined ? { stoop: p.stoop } : {}),
   };
 }
 
 /** The Courier: a lean, strong young adult. */
 export const COURIER: BodyParams = {
-  height: 1.75, build: -0.15, muscle: 0.6, sex: 0, age: 29, skin: 0.34, legRatio: 0.25, headScale: 0.985,
+  height: 1.75, build: -0.15, muscle: 0.6, sex: 0, age: 29, skin: 0.34, legRatio: 0.25, headScale: 0.985, square: true,
   face: { jawWidth: 0.25, chin: 0.3, cheek: 0.55, noseLen: 0.05, noseWidth: -0.1, noseBridge: 0.1, eyeSize: 0.5,
     eyeTilt: 0.45, eyeSpace: 0, lidFold: 0.3, lips: 0.05, mouthWidth: 0.05, brow: 0.2, browTilt: 0.35, fat: -0.45 },
 };

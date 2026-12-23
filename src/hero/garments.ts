@@ -113,7 +113,7 @@ export const COURIER_OUTFIT: Outfit = {
   hair: { col: [0.012, 0.011, 0.012], style: 'bun' },
 };
 
-export interface Wardrobe { courier?: boolean; B: Body; gear: Geo; cloth: ClothGeo; sim: ClothSim; sheets: { slot: number; patch: number }[]; out: Outfit; /** where the coat's body is in `gear`, once it is cut: its first vertex, how many go round, how many rings */ coat?: { base: number; nu: number; rows: number; puff(y: number, a: number): number } }
+export interface Wardrobe { courier?: boolean; B: Body; gear: Geo; cloth: ClothGeo; sim: ClothSim; sheets: { slot: number; patch: number }[]; out: Outfit; /** where the coat's body is in `gear`, once it is cut: its first vertex, how many go round, how many rings */ coat?: { base: number; nu: number; rows: number } }
 
 const ID_Q = new Quaternion();
 const flat = (c: RGB, a = 1) => (_r: Ring, _i: number, _a: number, o: number[]) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; o[3] = a; };
@@ -297,7 +297,7 @@ export function boots(W: Wardrobe) {
 export const beltY = (B: Body) => B.waistY - 0.02 * B.s;
 
 /** The coat's shoulder is a quarter of an ellipse over the arm: it begins so far below the joint and ends so far above it (shares of the sleeve's radius) */
-const LOW = 0.95, HIGH = 1.42;
+const LOW = 0.95, HIGH = 1.32;
 /** The coat body's cut at height y: trunk plus ease, squared off at the shoulder. `round`: the shoulder goes over the joint and down round the
  *  arm, and the sleeve comes out from under it, as in every coat but the courier's */
 export function coatRing(B: Body, y: number, extra = 0, round = 0): Ring {
@@ -312,12 +312,14 @@ export function coatRing(B: Body, y: number, extra = 0, round = 0): Ring {
   // (lower down it goes in under the sleeve. Only the ring's sides reach out: a wider ring would change the chest and the shoulder blades too, and make a ledge there)
   let wing = 0;
   if (round) {
-    w -= 0.012 * s * k; const d = yy - M.shY, arm = B.limbRadius('arm', 0) + 0.011 * s, low = LOW * arm, high = HIGH * arm + 0.5 * Math.max(0, 0.18 * s - M.sw);
+    // (broad shoulders begin to fall further in, or their line would lie flat)
+    w -= (0.012 * s + 0.75 * Math.max(0, M.sw - 0.165 * s)) * k; const d = yy - M.shY, arm = B.limbRadius('arm', 0) + 0.011 * s, low = LOW * arm, high = HIGH * arm + 0.5 * Math.max(0, 0.18 * s - M.sw);
     wing = Math.max(0, M.sw + arm * Math.sqrt(Math.max(0, 1 - (Math.max(0, d + low) / high) ** 2)) + extra - w) * ss(-0.15 * s, 0.01 * s, d);
   }
+  if (!round) w -= 0.014 * s * k;
   if (y > shTop) {
     // (it falls evenly from the neck and a little faster towards the arm)
-    const u = Math.pow(clamp((y - shTop) / (neckTop - shTop), 0, 1), round ? 1.12 : 0.85);
+    const u = Math.pow(clamp((y - shTop) / (neckTop - shTop), 0, 1), round ? 1 : 0.95);
     w = lerp(w, 0.078 * s + extra, u); f = lerp(f, 0.07 * s + extra, u); b = lerp(b, 0.074 * s + extra, u); n = lerp(n, 2, u); cz = lerp(cz, -0.02 * s, u); wing *= 1 - u;
   }
   return { c: new Vector3(0, y, cz), q: ID_Q, wing, rx: w, rz: f, rzb: b, n, v: y, s: y };
@@ -352,14 +354,12 @@ export function overlap(r: Ring, t: number, scale: number, across = 0): number {
   return Math.asin(Math.sign(ratio) * Math.pow(Math.abs(ratio), (r.n ?? 2) * 0.5));
 }
 
-/** where the arm comes out the cloth is pulled: folds run from the armpit in over the breast, up along the arm and in over the shoulder blade (angle round the trunk and height over the joint, from and to) */
-const TUCKS = [[1.2, -0.115, 0.7, -0.088], [1.12, -0.085, 0.86, -0.012], [1.95, -0.11, 2.45, -0.07]] as const;
 export function coatUpper(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, s = B.s, c = W.out.coat, yb = beltY(B);
   const m0 = g.mark();
   const shTop = M.shY + 0.03 * s, neckTop = neckLine(W);
   const ys: number[] = [];
-  const n1 = Math.round(16 * B.q), n2 = W.courier ? 3 : Math.round((B.q < 0.9 ? 5 : 7) * B.q);
+  const n1 = Math.round(16 * B.q), n2 = W.courier ? 3 : Math.round((B.q < 0.9 ? 4 : 7) * B.q);
   for (let i = 0; i <= n1; i++) ys.push(lerp(yb - 0.05 * s, shTop, i / n1));
   for (let i = 1; i <= n2; i++) ys.push(lerp(shTop, neckTop, i / n2));
   // (the round of the shoulder needs its rings where it bends; the ordinary ones beside them go, so that nobody has more triangles for it)
@@ -372,7 +372,7 @@ export function coatUpper(W: Wardrobe) {
     return r;
   };
   if (!W.courier) { const up = c.collar ?? 0; rings.push(band(0.012 + up, 0.004), band(0.014 + up, -0.002), band(-0.01, -0.043)); }
-  W.coat = { base: g.verts, nu: Math.round(34 * B.q), rows: rings.length, puff: (y, a) => puff(y, a) };
+  W.coat = { base: g.verts, nu: Math.round(34 * B.q), rows: rings.length };
   // how far the cloth stands off its cut: over the belt it blouses out in pleats; down the back it hangs in two or three long folds
   const puff = (y: number, a: number): number => {
     const blouse = gauss(y, yb + 0.07 * s, 0.05 * s);
@@ -442,23 +442,6 @@ export function coatUpper(W: Wardrobe) {
   g.smooth(m1);
 }
 
-/** The folds where the arm comes out. Drawn when he is dressed: one that would lie under or through another piece is left out. `from`: the vertices that came after coat and sleeves */
-export function tucks(W: Wardrobe, from: number): void {
-  const { B, gear: g, coat } = W, s = B.s, M = B.rig.m, c = W.out.coat, last = g.verts; if (!coat) return;
-  const P = new Vector3(), K = new Skin(), N = 3, on = (a: number, y: number, up: number): Vector3 => g.ringPoint(dressRing(W, y), a, coat.puff(y, a) + up * s, P);
-  for (const sx of [1, -1]) for (const [a0, y0, a1, y1] of TUCKS) {
-    const at = (t: number): [number, number] => [lerp(a0, a1, t) * sx, M.shY + (lerp(y0, y1, t) - 0.012 * Math.sin(Math.PI * t)) * s];
-    let free = true; for (const t of [0.3, 0.7, 1]) { on(...at(t), 0.01); for (let v = from; v < last && free; v++) if (Math.hypot(g.pos[v * 3] - P.x, g.pos[v * 3 + 1] - P.y, g.pos[v * 3 + 2] - P.z) < 0.045 * s) free = false; }
-    if (!free) continue;
-    // a low ridge, broadest near the arm, darker on its lower side
-    const mark = g.mark(), base = g.verts;
-    for (let i = 0; i <= N; i++) { const t = i / N, [a, y] = at(t), wide = 0.013 * s * Math.sin(Math.PI * (0.12 + 0.88 * t) ** 0.7);
-      for (const [k, up, tone] of [[1, -0.001, 0.95], [0.1, 0.0075 * Math.sin(Math.PI * (0.1 + 0.9 * t)), 1.04], [-0.55, -0.001, 0.52]] as const) { on(a, y + k * wide, up); B.torsoSkin(P, K.clear()); g.vert(P, K, 0.12 * t * s, y + k * wide, MAT.cloth, [c.col[0] * tone, c.col[1] * tone, c.col[2] * tone]); } }
-    for (let i = 0; i < N; i++) for (let j = 0; j < 2; j++) { const v = base + i * 3 + j, out = sx * Math.cos(a0) > 0; if (i === N - 1) g.idx.push(v, out ? v + 4 : v + 1, out ? v + 1 : v + 4); else if (out) g.quad(v, v + 3, v + 4, v + 1); else g.quad(v, v + 1, v + 4, v + 3); }
-    g.smooth(mark);
-  }
-}
-
 export const FULL = 0.1;
 /** Coat and sleeve are two pieces that run into one another at a flat angle, so with few triangles the line where they meet is a zigzag. Round it both take the
  *  middle of their light, their colour and their bones: nothing shows the line, and with the arm raised neither leaves the other. `near`: how far from the other piece (m) */
@@ -483,10 +466,10 @@ function sewn(W: Wardrobe, sleeve: { v: number; i: number }, side: 1 | -1, near 
   const arm = tris(sleeve.v, g.verts), body = tris(...coatIdx); meet(sleeve.v, g.verts, body); meet(coatIdx[0], coatIdx[1], arm);
 }
 /** a sleeve's head is round from over the joint down to where it is as wide as the sleeve, and has these rings: all in shares of the upper arm */
-const CROWN = -0.058, HEAD = [-0.0575, -0.05, -0.034, -0.008, 0.028, 0.065], FEW = [-0.0575, -0.044, -0.012, 0.045];
+const CROWN = -0.052, HEAD = [-0.0515, -0.045, -0.029, -0.004, 0.03, 0.066], FEW = [-0.0515, -0.04, -0.01, 0.046];
 /** how much of its width a sleeve has at a place on its head */
 export const headAt = (t: number): number => (t >= FULL ? 1 : Math.sqrt(Math.max(0, 1 - ((FULL - t) / (FULL - CROWN)) ** 2)));
-export const sleeveHead = (B: Body, sd: Side, grow: number): Ring[] => (B.q < 0.9 ? FEW : HEAD).map((t) => { const r = B.limbRing('arm', sd, t, grow), k = headAt(t); r.rx *= k ** 1.3; r.rz *= k; return r; });
+export const sleeveHead = (B: Body, sd: Side, grow: number): Ring[] => (B.q < 0.9 ? FEW : HEAD).map((t) => { const r = B.limbRing('arm', sd, t, grow), k = headAt(t); r.rx *= k; r.rz *= k; return r; });
 export function sleeves(W: Wardrobe) {
   const { B, gear: g } = W, s = B.s, c = W.out.coat, end = c.sleeve;
   for (const sd of ['L', 'R'] as const) {
