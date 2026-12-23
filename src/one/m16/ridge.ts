@@ -11,6 +11,7 @@ import { ridgeLook } from '../../districts/kite-roofs/ridge-shapes';
 import { LEGS } from '../../districts/kite-roofs/where';
 import { dice } from '../../look/stand/street';
 import { tower, type Tower } from '../m5-places';
+import { homes } from './homes';
 import { Set4 } from '../m4/build';
 import { P, Shape, type Paint, type V3 } from '../m4/paints';
 import { airAt, dressed } from '../m6/city';
@@ -91,7 +92,7 @@ const build = async (night: boolean): Promise<PlaceParts> => {
   if (night) { s.floor(BACK.x - 2.4, BACK.x + 2.4, BACK.y, BACK.z - 1.6, BACK.z + 1.6, P.cast, 0.5); s.box(BACK.x - 9, BACK.x - 2.4, BACK.y - 60, BACK.y + 50, BACK.z - 9, BACK.z + 9, { scan: 'concrete-cast', tint: [0.5, 0.52, 0.56], grime: 0.3 }); shape.tube([[HERS.x - 0.24, HERS.y + 0.012, HERS.z - 0.24], [HERS.x + 0.24, HERS.y + 0.012, HERS.z + 0.24]], 0.004, P.iron, 4); }
   // the lamps along the ridge, one on every post. At nine they have been out for hours
   if (!night) for (const l of LANTERNS) shape.lamp({ at: [l.x, l.y - 0.1, l.z], colour: [1, 0.66, 0.34], power: 12, reach: 7, kind: 'lamp' });
-  const its = painted() ? tower({ x: TALL.x, y: TALL.y, z: TALL.z, lit: night ? 0.9 : 0.35, turn: Math.PI / 2 }) : null; if (its) { for (let f = 41; f <= TALL.lit; f++) for (let w = 1; w <= 40; w++) its.set(f, w, night ? 0.9 : 0.35); its.paint(); its.group.name = TOWER_NAME; towers.set(its.group, its); }
+  const its = painted() ? tower({ x: TALL.x, y: TALL.y, z: TALL.z, lit: night ? 0.9 : 0.35, turn: Math.PI / 2 }) : null; if (its) { const { set, paint } = homes(its, { floor: TALL.hers, window: TALL.window }); for (let f = 1; f <= TALL.lit; f++) for (let w = 1; w <= 40; w++) set(f, w, night ? 0.9 : 0.35); paint(); its.group.name = TOWER_NAME; towers.set(its.group, { ...its, set, paint }); }
   // the great bridge, lit, across under the cable
   { const m = onCable(0.52), IRON: Paint = { scan: 'metal-flaking', tint: [0.5, 0.2, 0.14], wet: 0.2, grime: 0.5 }; shape.box([m.x - 6, m.y - 30, m.z - 150], [m.x + 6, m.y - 28.6, m.z + 150], IRON); for (let i = -14; i <= 14; i++) for (const k of [-5.6, 5.6]) shape.box([m.x + k - 0.18, m.y - 27.2, m.z + i * 10 - 0.18], [m.x + k + 0.18, m.y - 26.8, m.z + i * 10 + 0.18], { scan: 'plain', tint: [1, 0.74, 0.4], glow: 1.4 }); }
   const way = [V(187, WALK + 1.7, -268), V(188, WALK + 1.7, -236), V(181, WALK + 1.7, -200), ...[0.15, 0.4, 0.65, 0.9].map(onCable)].map((p) => [p.x, p.y, p.z] as const);

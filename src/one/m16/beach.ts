@@ -21,9 +21,9 @@ export const WHEEL = 'the iron wheel', PRINTS = 'one line of footprints', FILM =
 type Rgb = readonly [number, number, number];
 /** what the light is at so much of the way down: the lamp itself, the sky low and high, how strong it falls, and how much is everywhere */
 const TIMES: readonly { k: number; sun: Rgb; low: Rgb; high: Rgb; light: Rgb; falls: number; fill: number }[] = [
-  { k: 0, sun: [9, 8.4, 6.6], low: [0.62, 0.86, 0.95], high: [0.14, 0.42, 0.78], light: [1, 0.95, 0.84], falls: 3.4, fill: 1.5 },
-  { k: 0.4, sun: [8, 6.2, 2.6], low: [0.98, 0.8, 0.46], high: [0.2, 0.38, 0.62], light: [1, 0.8, 0.46], falls: 2.9, fill: 1.05 },
-  { k: 0.7, sun: [6.5, 2.7, 0.6], low: [0.98, 0.42, 0.12], high: [0.2, 0.17, 0.34], light: [1, 0.5, 0.17], falls: 2.3, fill: 0.55 },
+  { k: 0, sun: [14, 13, 10], low: [1.5, 1.75, 1.75], high: [0.3, 0.8, 1.45], light: [1, 0.93, 0.78], falls: 8.5, fill: 2.6 },
+  { k: 0.4, sun: [8, 6.2, 2.6], low: [1.5, 1.1, 0.55], high: [0.3, 0.55, 0.9], light: [1, 0.76, 0.42], falls: 6, fill: 1.5 },
+  { k: 0.7, sun: [6.5, 2.7, 0.6], low: [0.98, 0.42, 0.12], high: [0.2, 0.17, 0.34], light: [1, 0.5, 0.17], falls: 3.6, fill: 0.7 },
   { k: 0.92, sun: [3, 0.5, 0.1], low: [0.5, 0.09, 0.05], high: [0.05, 0.04, 0.12], light: [1, 0.2, 0.07], falls: 0.9, fill: 0.2 },
   { k: 1, sun: [0.03, 0.02, 0.02], low: [0.012, 0.014, 0.024], high: [0.005, 0.007, 0.016], light: [0.5, 0.6, 1], falls: 0, fill: 0.075 },
 ];
@@ -52,7 +52,7 @@ export class Day {
   at(k: number): void {
     if (Math.abs(k - this.k_) < 1e-5) return; this.k_ = Math.min(1, Math.max(0, k)); const t = timeAt(this.k_), { y, z } = this.hangs, c = (o: THREE.Color, v: Rgb): void => { o.setRGB(v[0], v[1], v[2]); }; this.lamp.position.y = y; for (const o of this.chains) o.scale.y = Math.max(0.1, ROOM.high - 0.5 - y - ROOM.sun.r * 0.7); this.wheel.rotation.z = -this.k_ * Math.PI * 10;
     c((this.lamp.material as THREE.MeshBasicNodeMaterial).color, t.sun); c(this.low.value, t.low); c(this.high.value, t.high); c(this.hills.color, [t.low[0] * 0.42, t.low[1] * 0.42, t.low[2] * 0.5]); this.dim.value = 1 - 0.9 * Math.max(0, (this.k_ - 0.9) / 0.1);
-    c(this.sun.color, t.light); this.sun.intensity = t.falls; this.sun.position.set(0, Math.max(1.6, y), z); c(this.fill.color, t.high); this.fill.color.lerp(new THREE.Color(1, 1, 1), 0.45); this.fill.intensity = t.fill;
+    c(this.sun.color, t.light); this.sun.intensity = t.falls; this.sun.position.set(0, Math.max(1.6, y), z); c(this.fill.color, t.high); this.fill.color.lerp(new THREE.Color(1, 0.96, 0.88), 0.7 - 0.25 * this.k_); this.fill.intensity = t.fill;
   }
   draw(dt: number): void { this.t += dt; const { t } = this, p = this.water.geometry.attributes.position as THREE.BufferAttribute, a = p.array as Float32Array; for (let i = 0; i < p.count; i++) { const x = this.at0[i * 3]!, z = this.at0[i * 3 + 2]!; a[i * 3 + 1] = 0.05 * Math.sin(z * 1.1 + t * 1.3) + 0.025 * Math.sin(x * 0.9 + z * 0.5 + t * 1.9); a[i * 3 + 2] = z + 0.35 * Math.sin(t * 0.55) * (z > 12 ? 1 : 0); } p.needsUpdate = true; this.water.geometry.computeVertexNormals(); }
 }
@@ -61,7 +61,9 @@ export const beach: BuildPlace = async () => {
   const s = new Set4(), { shape } = s, { hx, z0, z1, high, shore, wade, chair, plates, wheel, sheet } = ROOM, SAND: Paint = { scan: 'plain', tint: [0.86, 0.78, 0.62], wet: 0 }, WET: Paint = { scan: 'plain', tint: [0.6, 0.5, 0.36], wet: 0.55 }, WHITE: Paint = { scan: 'plain', tint: [0.86, 0.85, 0.8] }, IRON: Paint = { ...P.iron, tint: [0.24, 0.24, 0.26] };
   s.box(-hx, hx, -1, 0, shore, z1, SAND, { ghost: true }); s.floor(-hx, hx, 0, shore, z1 + 4, SAND, 1, { unseen: true }); s.floor(-hx, hx, -0.3, wade, shore, WET, 0.6); shape.box([-hx, -1.6, z0], [hx, -1.2, wade], WET); shape.box([-hx, -0.01, shore], [hx, 0.006, shore + 1.1], WET);
   // low swells in the sand, and what feet and a rake have left of it: nobody has walked here
-  for (let i = 0; i < 90; i++) { const x = -hx + hash2(i, 1) * 2 * hx, z = shore + 1.6 + hash2(i, 2) * (z1 - shore - 3), w = 0.8 + hash2(i, 3) * 2.2; shape.at([x, 0, z], 30 * hash2(i, 4) - 15, () => shape.box([-w, -0.1, -0.16], [w, 0.022, 0.16], { ...SAND, tint: [0.8 + 0.1 * hash2(i, 5), 0.73, 0.57] }, { bevel: 0.05 })); }
+  const sand = new THREE.PlaneGeometry(hx * 2, z1 - shore - 1, 200, 124).rotateX(-Math.PI / 2).translate(0, 0, (z1 + shore + 1) / 2), at = sand.attributes.position as THREE.BufferAttribute, tone = new Float32Array(at.count * 3); for (let i = 0; i < at.count; i++) {
+    const x = at.getX(i), z = at.getZ(i), bend = 0.9 * Math.sin(x * 0.31 + 0.7 * Math.sin(z * 0.23)) + 0.35 * Math.sin(x * 0.83 + z * 0.4), far = Math.min(1, (z - shore - 1) / 1.6), y = far * (0.012 + 0.016 * (0.5 + 0.5 * Math.sin(z * 4.6 + bend * 2.6)) * (0.45 + 0.55 * Math.sin(x * 0.17 + z * 0.29) ** 2) + 0.02 * (0.5 + 0.5 * Math.sin(x * 0.5 + 1.3) * Math.sin(z * 0.41)) + 0.005 * hash2(i, 8)), k = 0.93 + 0.12 * hash2(i, 9); at.setY(i, y + 0.004); tone.set([0.9 * k, 0.79 * k, 0.6 * k], i * 3);
+  } sand.setAttribute('color', new THREE.BufferAttribute(tone, 3)); sand.computeVertexNormals(); const grains = new THREE.Mesh(sand, new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 1 })); grains.receiveShadow = true; grains.frustumCulled = false;
   // unseen walls, and one he can wade as far as; the wall with the hole he came in by is cast and painted like the sky
   for (const [a, b, c, d] of [[-hx - 1, -hx, z0, z1 + 4], [hx, hx + 1, z0, z1 + 4], [-hx, hx, wade - 0.6, wade]] as const) s.box(a, b, -1, 6, c, d, IRON, { unseen: true, clear: true }); for (const k of [-1, 1]) s.box(Math.min(k * 1.7, k * hx), Math.max(k * 1.7, k * hx), 0, high, z1 - 0.3, z1, { scan: 'plain', tint: [0.36, 0.55, 0.66] }); s.box(-1.7, 1.7, 3.3, high, z1 - 0.3, z1, { scan: 'plain', tint: [0.36, 0.55, 0.66] }); s.box(-1.7, 1.7, 0, 3.3, z1 + 3, z1 + 3.4, P.dark);
   // the steel sheet lies where it fell
@@ -77,14 +79,14 @@ export const beach: BuildPlace = async () => {
   s.box(wheel.x - 0.1, wheel.x + 0.1, 0, 1.2, wheel.z + 0.12, wheel.z + 0.3, IRON); shape.box([wheel.x - 0.35, 0, wheel.z], [wheel.x + 0.35, 0.06, wheel.z + 0.5], IRON);
   // the switch: two words, and the stump of a handle
   shape.box([plates.x - 0.32, 0.72, z1 - 0.42], [plates.x + 0.32, 1.12, z1 - 0.3], IRON, { bevel: 0.03 }); shape.box([plates.x - 0.05, 0.9, z1 - 0.47], [plates.x + 0.05, 0.96, z1 - 0.42], P.brass);
-  const all: THREE.Object3D[] = [new Day().group], hang = (ids: readonly string[], w: number, h: number, x: number, y: number, o: Parameters<typeof plate>[3] = {}): void => { const p = plate(ids, w, h, { ground: '#b08a3c', ink: '#241a0c', ...o }); p.position.set(x, y, z1 - 0.32); p.rotation.y = Math.PI; all.push(p); };
+  const all: THREE.Object3D[] = [new Day().group, grains], hang = (ids: readonly string[], w: number, h: number, x: number, y: number, o: Parameters<typeof plate>[3] = {}): void => { const p = plate(ids, w, h, { ground: '#b08a3c', ink: '#241a0c', ...o }); p.position.set(x, y, z1 - 0.32); p.rotation.y = Math.PI; all.push(p); };
   hang(['engine-4', 'this-room-only'], 0.95, 0.6, plates.x, 1.98); for (const [i, no] of ['2', '7', '9'].entries()) hang([], 0.27, 0.3, plates.x + 0.33 - i * 0.33, 1.48, { own: [no] }); for (const [id, x] of [['room', 0.17], ['city', -0.17]] as const) { const p = plate([id], 0.28, 0.09, { ground: '#d9d4c4' }); p.position.set(plates.x + x, 1.05, z1 - 0.43); p.rotation.y = Math.PI; all.push(p); }
   // the line of her feet, out over the fallen door: not there until she has gone
-  const prints = new THREE.Group(), print = new THREE.MeshStandardNodeMaterial({ color: 0x6d5f49, roughness: 1 }); for (let i = 0; i < 26; i++) { const k = i / 25, m = new THREE.Mesh(new THREE.CircleGeometry(0.11, 14).scale(0.6, 1.35, 1).rotateX(-Math.PI / 2), print), side = i % 2 ? 0.1 : -0.1; m.position.set(2.6 - 2.6 * k + side, Math.abs(1 + 21 * k - sheet.z) < 1.7 ? 0.17 : 0.03, 1 + 21 * k); prints.add(m); } prints.name = PRINTS; prints.visible = false; all.push(prints);
+  const prints = new THREE.Group(), print = new THREE.MeshStandardNodeMaterial({ color: 0x6d5f49, roughness: 1 }); for (let i = 0; i < 26; i++) { const k = i / 25, m = new THREE.Mesh(new THREE.CircleGeometry(0.11, 14).scale(0.6, 1.35, 1).rotateX(-Math.PI / 2), print), side = i % 2 ? 0.1 : -0.1; m.position.set(2.6 - 2.6 * k + side, Math.abs(1 + 21 * k - sheet.z) < 1.7 ? 0.17 : 0.062, 1 + 21 * k); prints.add(m); } prints.name = PRINTS; prints.visible = false; all.push(prints);
   const film = new THREE.Mesh(new THREE.PlaneGeometry(25, 14), new THREE.MeshBasicNodeMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); film.position.set(0, 12.4, z0 + 0.7); film.name = FILM; film.visible = false; all.push(film);
   shape.lamp({ at: [0, 3, z1 + 1.5], colour: [0.5, 0.65, 1], power: 8, reach: 9, kind: 'lamp' });
   return {
     look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: all, lights: { clock: 22, open: 0, faces: 1.1 }, draw(dt) { (all[0]!.userData.day as Day).draw(dt); },
-    marks: { start: mark(0.8, 17.6), plates: mark(plates.x + 0.6, 21.2, 0), wheel: mark(wheel.x, wheel.z + 1.5) }, box: { min: V(-hx, -0.6, wade), max: V(hx, 2, z1) },
+    marks: { start: mark(0.8, 17.6), plates: mark(plates.x + 0.6, 21.2), wheel: mark(wheel.x, wheel.z + 1.5) }, box: { min: V(-hx, -0.6, wade), max: V(hx, 2, z1) },
   };
 };

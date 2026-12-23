@@ -53,14 +53,14 @@ export const wheel: Beat = ({ game, fresh }) => {
 
 /** Not quite dark: the film. Mr Tse doesn't get up; and then he does, and winds it back */
 export const supper: Beat = ({ game, fresh }) => {
-  const s = shored(game); if (fresh) game.put('wheel'); s.day.at(1); s.film.show(true); s.film.stands = -1; s.sits(); if (s.prints) s.prints.visible = true; const { tse } = s; tse.hide(false); tse.st.mode = 'sit'; tse.pos.y = 0; tse.put(ROOM.tse.x, ROOM.tse.z, Math.PI); const at: Vec = V(ROOM.tse.x + 1.5, 0, ROOM.tse.z - 0.3); let talk: Playing | null = null, back = -1, said = false; const w = ROOM.wheel;
+  const s = shored(game); if (fresh) game.put('wheel'); s.day.at(1); s.film.show(true); s.film.stands = -1; s.sits(); if (s.prints) s.prints.visible = true; const { tse } = s; tse.hide(false); tse.st.mode = 'sit'; tse.pos.y = 0; tse.put(ROOM.tse.x, ROOM.tse.z, Math.PI); const at: Vec = V(ROOM.tse.x + 1.5, 0, ROOM.tse.z - 0.3); let talk: Playing | null = null, back = -1, said = false, seen = 0; const w = ROOM.wheel;
   return {
-    get hands() { return talk || back >= 0 ? 'none' as const : 'walk' as const; }, get to() { return talk || back >= 0 ? null : at; }, skip() { if (back >= 0) back = 9; else talk?.skip?.(); },
+    get hands() { return talk || back >= 0 || seen < 4.2 ? 'none' as const : 'walk' as const; }, get to() { return talk || back >= 0 || seen < 4.2 ? null : at; }, skip() { if (back >= 0) back = 9; else if (talk) talk.skip?.(); else seen = 9; },
     tick(dt) {
       if (back >= 0) { const was = back; back += dt; if (Math.floor(was / 0.6) !== Math.floor(back / 0.6)) game.sound('rattle', w); s.day.at(1 - 0.62 * ease(back / 6.5)); if (back > 5.2) s.film.show(false); return back > 7 ? 'done' : 'on'; }
-      if (!talk) { if (flat(game.hero.pos, tse.pos) < 2.2 && game.hero.grounded) talk = talk16(game, 'mr-tse', tse, 'mr-tse', { eyes: 1.12, looks: () => V(0, 8, ROOM.z0), line(l) { if (l === null && s.film.stands < 0 && said) s.film.stands = 0; said = l === 'minute' || said; if (l === 'winter' && s.film.stands < 0) s.film.stands = 0; }, lens: (l) => (l === 'sun' || (s.film.stands >= 0 && s.film.stands < 7) ? shot(V(ROOM.tse.x + 1.5, 1.15, ROOM.tse.z + 4.4), V(0.4, 6.6, ROOM.z0), 62, game.camera.aspect) : null) }); return 'on'; }
+      seen += dt; if (!talk) { if (flat(game.hero.pos, tse.pos) < 2.2 && game.hero.grounded) talk = talk16(game, 'mr-tse', tse, 'mr-tse', { eyes: 1.12, looks: () => V(0, 8, ROOM.z0), line(l) { if (l === null && s.film.stands < 0 && said) s.film.stands = 0; said = l === 'minute' || said; if (l === 'winter' && s.film.stands < 0) s.film.stands = 0; }, lens: (l) => (l === 'sun' || (s.film.stands >= 0 && s.film.stands < 7) ? shot(V(ROOM.tse.x + 1.5, 1.15, ROOM.tse.z + 4.4), V(0.4, 6.6, ROOM.z0), 62, game.camera.aspect) : null) }); return 'on'; }
       if (talk.tick(dt) === 'on') return 'on'; talk.stop(); talk = null; back = 0; tse.st.mode = 'move'; tse.put(w.x, w.z + 0.75, Math.PI); game.sound('groan', w); return 'on';
     },
-    draw(dt, k) { s.film.draw(dt); talk?.draw?.(dt, k); }, lens: (dt) => (back >= 0 ? shot(V(w.x + 2.4, 1.5, w.z + 4.2), V(w.x - 3.5, 2.1, -16), 54, game.camera.aspect) : talk?.lens?.(dt) ?? null), stop() { talk?.stop(); tse.hide(true); s.film.show(false); },
+    draw(dt, k) { s.film.draw(dt); talk?.draw?.(dt, k); }, lens: (dt) => (back >= 0 ? shot(V(w.x + 2.4, 1.5, w.z + 4.2), V(w.x - 3.5, 2.1, -16), 54, game.camera.aspect) : talk ? talk.lens?.(dt) ?? null : seen < 4.2 ? shot(V(4.6 - 0.3 * seen, 1.35, 7.4), V(1.2, 6.1, ROOM.z0), 58, game.camera.aspect) : null), stop() { talk?.stop(); tse.hide(true); s.film.show(false); },
   } as Playing;
 };
