@@ -22,7 +22,7 @@ export const card: Card = {
   after: { mission: states.dark, card: {} },
   walk: [{ min: { x: 187.6, y: FLOOR - 1, z: 187.4 }, max: { x: 199.5, y: FLOOR + 7, z: 249 } }],
   // the few steps up to the stair street at the north end; behind it the way to the Drowned Market's bridge
-  ways: [{ ...mark(0.4, 1.6, NORTH), wide: 2.4, high: 3.2, to: 'stair-street-east' }], stops: { stop: 'Sparrow Town' },
+  ways: [{ ...mark(0.4, 1.6, NORTH), wide: 2.4, high: 3.2, to: 'stair-street-east' }], open: true, stops: { stop: 'Sparrow Town' },
   spots: {
     stop: mark(3.4, 0.4, SOUTH), rise: mark(5, 0, SOUTH),
     // the bays, from the north: the rope and bolt shop, the soup, the spare forge, plates and kegs, hammocks, the table

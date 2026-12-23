@@ -218,7 +218,7 @@ Boss names are the locked story's. Art names in the
 | D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Done   |
 | D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Open   |
 | D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Built  |
-| D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Open   |
+| D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Built  |
 | D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Open   |
 | D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Open   |
 | D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Built  |
