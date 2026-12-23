@@ -28,3 +28,4 @@ test('it is shut until mission 4 is done: whoever falls into the hall before is 
   const hall = card.spots.hall!.at, inside = (done: string[]): boolean => { settle((id) => done.includes(id)); return new Edge(CARDS).inside(hall); };
   expect(inside([])).toBe(false); expect(inside(['m1', 'm2', 'm3'])).toBe(false); expect(inside(['m1', 'm2', 'm3', 'm4'])).toBe(true);
 });
+test('whoever walks round the ring turns back before the camp', () => { const c = card.spots['camp ring']!.at; for (const { id, along } of people.rounds) for (const p of along) expect(Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z), id).toBeGreaterThan(5); });

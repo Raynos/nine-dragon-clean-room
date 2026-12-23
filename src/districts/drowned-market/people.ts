@@ -16,9 +16,10 @@ const seller = ({ deg, i }: { deg: number; i: number }): Stands => stand(`shop-$
 const buyer = ({ deg, i }: { deg: number; i: number }): Stands => stand(`shop-${i}-buys`, on(RING.y, deg, 29.35, -0.35), deg, OUT, BUYS[i % 3]!, 'customer');
 /** a stall in the hall, by its bay */
 const bay = (k: number): number => k * 11.25 + 5.6;
-/** round the ring, a point every 3.5 m */
-const lap = (r: number, way: 1 | -1, from: number): Vec[] => Array.from({ length: 48 }, (_, k) => on(RING.y, from + way * k * 7.5, r));
 const arc = (floor: number, from: number, to: number, r: number): Vec[] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 7)); return Array.from({ length: n + 1 }, (_, i) => on(floor, from + ((to - from) * i) / n, r)); };
+/** hall degrees: the camp on the ring. Nobody walks nearer to it than 12 degrees (5.7 m): so they go round the rest of the ring, and back */
+const CAMP = 62, KEEPS = 12;
+const lap = (r: number, way: 1 | -1): Vec[] => { const all = arc(RING.y, CAMP + KEEPS, CAMP + 360 - KEEPS, r); return way > 0 ? all : all.reverse(); };
 const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}): Goes => ({ id, along, pace, dry: true, ...more });
 
 /** At the ring of tiled counters round the hall's middle (r 12 to 16 m, 1.3 m high): who sells stands behind, who buys on the side of the middle.
@@ -48,7 +49,7 @@ export const people: People = {
     afloat('boat-goods', 100, 1.1, 'sell'), afloat('boat-noodles', 262, -0.9, 'pot'),
   ],
   rounds: [
-    goes('ring-round', lap(27.4, 1, -20), 1.1, { round: true, stops: [{ at: 9, secs: 7, does: 'phone' }] }), goes('ring-back', lap(26.3, -1, 60), 0.95, { round: true, carries: 'sack' }),
+    goes('ring-round', lap(27.4, 1), 1.1, { stops: [{ at: 0, secs: 8 }, { at: 9, secs: 7, does: 'phone' }] }), goes('ring-back', lap(26.3, -1), 0.95, { carries: 'sack', stops: [{ at: 0, secs: 9, does: 'strap' }] }),
     goes('from-bridge', [on(RING.y, -5.625, 60), on(RING.y, -5.625, 46), on(RING.y, -5.625, 33), ...arc(RING.y, -8, -60, 28.2)], 1.15, { carries: 'pole', stops: [{ at: 0, secs: 6 }, { at: 10, secs: 14, does: 'strap' }] }),
     goes('yard', [on(RING.y, 16.9, 37), ...arc(RING.y, 16.9, 30, 27.9)], 1, { carries: 'crate', stops: [{ at: 0, secs: 12, does: 'fold' }, { at: 3, secs: 9 }] }),
     goes('hall-round', arc(HALL, 40, 160, 18.4), 0.75, { carries: 'sack', wears: WET, stops: [{ at: 0, secs: 8 }, { at: 9, secs: 11, does: 'tells' }] }),
