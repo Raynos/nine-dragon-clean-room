@@ -21,7 +21,6 @@ export const RIDE = {
   /** (He is the boss of a new player's second hour. Counted with the hand that misses one sign in three: 17 of 40 beat him at the first go, all at the second. With the ride's own
    *  measure it took three or four, by keys too) */ eases: { bite: [0.5, 0.42, 0.36], waits: [1.2, 1.35, 1.5] },
   /** what an arm costs him, from try to try, as a share of his health. (On the ride it is a third, but there one hears each beam come for half a minute) */ arm: [0.2, 0.15, 0.12],
-  /** s: whoever is set before him again within so long after the last time has not lost twice (the roof itself does it after a fall, and a lost beat may too) */ once: 3,
   /** m/s; how long it stands before it goes back (s) */ pace: 5, waits: 2.5,
   /** an arm goes down when he is nearer to it than this, but not when he is so near that he could not see it come, and up again when he is further off than that (m); and it takes so long (s) */
   sees: 52, late: 17, past: 60, falls: 1.1,
@@ -37,7 +36,7 @@ const ENDS: Readonly<Record<End, number>> = { west: TRACK.from + 7 + CAR.hz + AH
 export class CityKing {
   foe!: Foe; readonly passing: Passing; readonly moves: Moves; readonly arms: Arm[] = SIGNALS.map((x) => ({ x, k: 0, down: false }));
   /** how often he has thrown him off, or down */ falls = 0; /** how many arms he has gone under in this try */ ducked = 0;
-  /** the way it goes now */ way: End; private wait: number = RIDE.waits; private readonly before: Fight['moves']; private part: Ground['part'] = 'first'; private left = 1; private told = false; private fell = false; private over = false; private readonly course: Course; private since = 0;
+  /** the way it goes now */ way: End; private wait: number = RIDE.waits; private readonly before: Fight['moves']; private part: Ground['part'] = 'first'; private left = 1; private told = false; private fell = false; private over = false; private readonly course: Course; private swung = 0;
   constructor(readonly train: CityTrain, readonly fight: Fight, readonly level: number, private readonly on: (e: KingEvent) => void = () => undefined) {
     const { ride } = train, { x } = ride.cars[NINE]!.pose; this.way = x > -90 ? 'west' : 'east';
     this.before = fight.moves; const had = this.before instanceof Moves ? this.before.knows : null; this.moves = new Moves(fight, { does: (id) => id === 'slide' || id === 'duck' || id === 'brace' || !!had?.does(id) }); fight.moves = this.moves;
@@ -63,6 +62,7 @@ export class CityKing {
 
   /** he stands before him on the last roof, on the side the train goes to */
   private comes(): void {
+    this.swung = 0;
     const { train, sign, fight } = this, at = train.roofs.point(NINE, 0, sign * 3.4); this.foe = fight.spawn('red_pole', this.level, at, { nav: train.roofs, facing: train.ride.cars[NINE]!.pose.yaw + (sign > 0 ? Math.PI : 0), own: kingKind(this.level, this.passing, () => this.ground, () => this.falls, RIDE.hp, RIDE.eases) });
     this.foe.hp = Math.max(1, Math.round(this.foe.maxHp * this.left));
   }
@@ -71,12 +71,12 @@ export class CityKing {
   begins(): void { this.foe.wake(); this.train.goes(this.way, RIDE.pace, ENDS[this.way]); }
   /** He was thrown off, or down, and stands at `mine` again: the King is before him again, keeps his wounds, and is a little kinder */
   again(): void {
-    const { foe, fight } = this; if (!this.falls || this.since > RIDE.once) this.falls++; this.since = 0; this.ducked = 0; this.passing.takes = RIDE.arm[Math.min(this.falls, RIDE.arm.length - 1)]!; if (foe.gone || !fight.foes.includes(foe)) this.comes(); else { const p = this.train.roofs.point(NINE, 0, this.sign * 3.4); /* (a swing he was in is dropped by his own way: taken from him from outside, he would never swing again) */ foe.hold(0); foe.carry(() => p, 0); this.foe.hp = Math.max(1, Math.round(foe.maxHp * this.left)); }
+    const { foe, fight } = this; /* (set back twice for one loss, by the roof and by a lost beat, he has lost once: the King has not swung in between) */ const { swings } = this.mind; if (!this.falls || swings > this.swung) this.falls++; this.swung = swings; this.ducked = 0; this.passing.takes = RIDE.arm[Math.min(this.falls, RIDE.arm.length - 1)]!; if (foe.gone || !fight.foes.includes(foe)) this.comes(); else { const p = this.train.roofs.point(NINE, 0, this.sign * 3.4); /* (a swing he was in is dropped by his own way: taken from him from outside, he would never swing again) */ foe.hold(0); foe.carry(() => p, 0); this.foe.hp = Math.max(1, Math.round(foe.maxHp * this.left)); }
     for (const a of this.arms) if (Math.abs(a.x - fight.hero.pos.x) < RIDE.late) a.down = false; this.foe.wake();
   }
   /** once a tick, after the train has moved and all that goes with it */
   tick(): void {
-    const { train, foe, fight, passing, hero } = this; if (this.over) return; this.since += TICK;
+    const { train, foe, fight, passing, hero } = this; if (this.over) return;
     // (he fell to his death and has been set on the roof again: it goes on from there)
     if (hero.dead) this.fell = true; else if (this.fell && train.ride.aboard !== null) { this.fell = false; if (!foe.yielded) { fight.fighter.hp = fight.fighter.maxHp; this.again(); this.on({ type: 'again' }); } }
     const { x } = fight.hero.pos;
