@@ -8,6 +8,7 @@ import places from '../../pages/city/places.json';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { card } from '../../src/districts/kite-roofs/card';
+import { GANGWAYS, ROOFS, ROOFTOPS, ridge, ridgeRims, ridgeSofts, ridgeSolids } from '../../src/districts/kite-roofs/ridge';
 import { HIGH, NETS, NEXT, RING, rimsOf, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { bodies } from '../../src/districts/kite-roofs/things';
 import { BRIDGE, ENGINE, HALF, HOUSES, NET, STREET, middle } from '../../src/districts/kite-roofs/where';
@@ -16,6 +17,7 @@ import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { RockLand } from '../../src/page/rock';
+import { CARDS } from '../../src/zone/city/district';
 import { Edge } from '../../src/zone/city/edge';
 import { undress } from '../../src/zone/city/undress';
 
@@ -36,6 +38,26 @@ const TRIES: readonly Try[] = [
   ...sides('terrace', 161, 171, 394, -111.5, -101, 2),
   ...HOUSES.flatMap((h) => sides(h.id, h.x - h.hx, h.x + h.hx, h.top, h.z - h.hz, h.z + h.hz)), ...sides('engine', ENGINE.x - 4.4, ENGINE.x + 4.4, ENGINE.deck, ENGINE.z - 4.4, ENGINE.z + 4.4),
 ];
+/** the ridge with its own roofs in the real city, and somebody who walks from place to place on it, or leaps */
+async function ridgeIn(): Promise<{ hero(x: number, y: number, z: number): Climber; go(h: Climber, to: readonly (readonly [number, number])[], secs: number, jump?: number): number }> {
+  const file = JSON.parse(gunzipSync(readFileSync(process.env.KITE_CITY!)).toString()) as Packed; undress(file, [...CARDS, { ...card, gone: [ROOFTOPS], covers: [], unpainted: [] }]);
+  const city = builtCity(file, places as never).geo.solids.filter((b: Solid) => b.x > 125 && b.x < 235 && b.z > -300 && b.z < -150 && b.y + b.hy > 300);
+  const place = new Place(await Physics.create(), { solids: [...city, ...solidsOf(), ...bodies(), ...rimsOf(), ...ridgeSolids(), ...ridgeRims()], anchors: [], updrafts: [], labels: [], spawn: { x: 171, y: STREET, z: -170 } }); place.phys.step(); place.phys.refreshQueries();
+  return { hero(x, y, z) { const h = new Climber(place, { x, y, z }, 0); h.catches.add('kite-roofs', [...softsOf(), ...ridgeSofts()]); place.phys.refreshQueries(); return h; }, go(h, to, secs, jump = 0) {
+    const pad = new CodePad(); let i = 0, look = { yaw: 0, pitch: 0 }; for (let t = 0, n = 0; t < secs && !h.dead && (i < to.length || t < 2); t += M.tick, n++) { pad.now += M.tick; const p = to[i]; if (p) { const dx = p[0] - h.pos.x, dz = p[1] - h.pos.z, d = Math.hypot(dx, dz); if (d < .4) i++; else { look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; pad.world(dx / d, dz / d, look); } } else pad.world(0, 0, look); if (jump && n === jump) pad.press('jump'); else if (n % 5 === 0) pad.release('jump'); h.tick(pad, look); place.phys.step(); }
+    return i; } };
+}
+describe.runIf(process.env.KITE_CITY)('the kite ridge', () => {
+  it('is walked from the engine house to its north end, and whoever slips lies in a net and has boards back up', async () => {
+    const { hero, go } = await ridgeIn(), wrong: string[] = [], at = (h: Climber): string => `${h.pos.x.toFixed(1)} ${h.pos.y.toFixed(1)} ${h.pos.z.toFixed(1)}${h.dead ? ' dead' : ''}`;
+    for (const s of [-1, 1]) { const h = hero(ROOFS[0]!.x + s * 5, ENGINE.top + .1, -178.4); if (go(h, [[ROOFS[0]!.x + s * 5, -179.6], [ROOFS[0]!.x, -179.65], [ROOFS[0]!.x + .1, -184]], 9) < 3) wrong.push(`up from the engine house ${s}: ${at(h)}`); }
+    { const h = hero(ROOFS[0]!.x, 423.3, -180.5), way = Array.from({ length: 22 }, (_, i) => [ridge(-181 - i * 2) + .3, -181 - i * 2] as const); if (go(h, way, 22) < way.length) wrong.push(`along: ${at(h)}`); }
+    for (const r of ROOFS) for (const s of [-1, 1]) for (const d of [-2, 0, 2]) for (const from of [0, 4.6]) for (const j of [0, 10, 22]) { const h = hero(r.x + s * from, from ? 420.6 : 423.3, r.z + d); go(h, [[r.x + s * 20, r.z + d]], 4, j); if (h.dead || h.pos.y < HIGH - 2) wrong.push(`off ${s} at ${r.z + d} from ${from}, leap ${j}: ${at(h)}`); }
+    for (const x of [183, 186, 189]) for (const j of [0, 10, 22]) { const h = hero(x, x === 186 ? 423.3 : 421.6, -221); go(h, [[x, -240]], 4, j); if (h.dead || h.pos.y < HIGH - 2) wrong.push(`north ${x}, leap ${j}: ${at(h)}`); }
+    for (const g of GANGWAYS) { const h = hero(g.foot.x + (g.foot.x - g.head.x) * .15, HIGH + .2, g.foot.z + (g.foot.z - g.head.z) * .15); if (go(h, [[g.head.x, g.head.z], [ridge(g.head.z), g.head.z]], 7) < 2) wrong.push(`boards at ${g.head.z.toFixed(0)}: ${at(h)}`); }
+    expect(wrong).toEqual([]);
+  }, 900_000);
+});
 describe.runIf(process.env.KITE_CITY)('the edges of the Kite Roofs', () => {
   it('lose nobody, however he leaps', async () => {
     const file = JSON.parse(gunzipSync(readFileSync(process.env.KITE_CITY!)).toString()) as Packed; undress(file);
