@@ -1,6 +1,7 @@
 // The two old bridges over the river, drawn anew over the city's plain ones, which stay as they are to stand on: the northern has a roof and leads to the
 // pumps, the southern is broken off beyond the stream. The city's end in the air on this bank, so the steps up to the northern one are ours.
 import type { Solid } from '../../core/place';
+import { lanterns } from '../../look/doors/fronts';
 import { arch, coveredBridge, lantern, rail } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { P } from '../../one/m4/paints';
@@ -13,7 +14,11 @@ const STONE: Paint = { scan: 'concrete-stained', tint: [0.7, 0.66, 0.58], grime:
 /** boxes of the city's plain ones, for the card */
 export const PLAIN = [ROOFED, BARE].map(({ x, z, long }) => ({ min: { x: x - long / 2 - 0.2, y: 63, z: z - 2.3 }, max: { x: x + long / 2 + 0.2, y: 71.7, z: z + 2.3 } }));
 
+/** paper lanterns from bank to bank before the roofed bridge's arch, and their light in the water */
+const CORD = { z: ROOFED.z + 2.35, half: 7.2, y: 67.1 } as const;
+export const UNDER = [-3.6, 0, 3.6].map((x, i) => ({ at: [ROOFED.x + x, CORD.y - 0.7, CORD.z] as const, hue: i === 1 ? [1, 0.2, 0.32] as const : [1, 0.55, 0.2] as const }));
 export function bridges(s: Shape): void {
+  lanterns(s, [ROOFED.x - CORD.half, CORD.y, CORD.z], [ROOFED.x + CORD.half, CORD.y, CORD.z], { seed: 2, count: 9 });
   for (const { x, z } of [ROOFED, BARE]) s.at([x, 62.2, z], 0, () => { arch(s, { span: 15.8, rise: 4.3, deep: 3.4, over: 0.72, foot: 1, paint: STONE }); for (const k of [-1, 1]) s.box([k * 8.4 - 0.62, -2.2, -1.95], [k * 8.4 + 0.62, 1.7, 1.95], WET, { bevel: 0.08, skip: 'y' }); });
   s.at([ROOFED.x, DECK - 0.02, ROOFED.z], 0, () => { coveredBridge(s, { long: ROOFED.long, wide: 2.75, high: 3.3, lit: 0.7, seed: 23 }); s.box([-ROOFED.long / 2, -0.12, -1.4], [ROOFED.long / 2, 0.03, 1.4], P.planks, { skip: 'xXzZ' }); });
   for (const x of [-7, 0, 7]) s.at([ROOFED.x + x, DECK + 2.6, ROOFED.z], 0, () => lantern(s, { size: 0.2, colour: [1, 0.6, 0.31] }));

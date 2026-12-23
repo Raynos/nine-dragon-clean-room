@@ -26,5 +26,5 @@ export const card: Card = {
   // the crates, stalls and signs painted on the city, from the shops to the river
   unpainted: [{ min: { x: -80, y: 62, z: NORTH - 3 }, max: { x: -53, y: 76, z: SOUTH + 1.5 } }],
   stops: { stop: 'Riverside' },
-  spots: { quay: mark(-97, 13, 0), north: mark(-122, 14, 90), south: mark(-75, 14, -90), steps: mark(STEPS[1].z, 10, 0), bar: mark(-99, 4, -90, 63.1), stop: mark(-119, 17, 90), 'gives-work': mark(-117.6, 18.6, 0) },
+  spots: { quay: mark(-97, 13, 0), north: mark(-124, 13, 90), south: mark(-75, 14, -90), steps: mark(STEPS[1].z, 10, 0), bar: mark(-99, 4, -90, 63.1), stop: mark(-70, 15.6, -90), 'gives-work': mark(-72, 18, 0) },
 };

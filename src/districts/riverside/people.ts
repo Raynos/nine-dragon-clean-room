@@ -25,6 +25,10 @@ export const people: People = {
     // he looks at the marks on the steps, whether it comes
     open('marks', -90.9, BANK + 1.3, RIVER, 'lean', 'watcher'), open('forge', -123.4, BANK + 4, RIVER + 30, 'watch', 'watcher'),
   ],
+  // whoever waits at the edge for the ferry, and the many before the shops
+  crowd: { most: 12, places: [
+    { does: 'stands', along: [by(-95, BANK + 2, Y), by(-91.4, BANK + 2, Y)], many: 3, facing: over(-91) }, { does: 'stands', along: [by(-120.6, BANK + 1.6, Y), by(-119, BANK + 1.6, Y)], many: 2, facing: over(-117) },
+    { does: 'stands', along: line(-79, -121, arc(SHOPS - 1.2)), many: 4, facing: over(-97) + Math.PI }, { does: 'walks', along: line(-74, -124, arc(-1.1)), many: 3 }] },
   rounds: [
     { id: 'carries-fish', along: line(-117.5, -75.5, arc(0.2)), carries: 'crate', pace: 1.05, stops: [{ at: 0, secs: 6 }, { at: 7, secs: 7 }] },
     { id: 'along-the-bank', along: line(-107.4, -92.6, bank(BANK + 6.2)), pace: 0.9, stops: [{ at: 0, secs: 9 }, { at: 2, secs: 5 }] },

@@ -61,13 +61,16 @@ function vault(s: Shape): void {
   for (let z = SOUTH - 1; z > NORTH - 1; z -= 1.5) { const at = (a: number, q: number, y: number): V3 => { const [x, w] = arcade(a, q); return [x, STREET + y, w]; }, b = z - 1.5; s.quad(at(z, HOMES + 0.4, 5.2), at(b, HOMES + 0.4, 5.2), at(b, SHOPS + 0.2, 5.2), at(z, SHOPS + 0.2, 5.2), BOARDS, { u0: z });
     const [x, w] = arcade(z, 0.4); s.at([x, STREET, w], over(z) * RAD, () => s.box([-0.09, 4.94, -1.95], [0.09, 5.2, 1.95], P.wood, { bevel: 0.015, skip: 'Y' })); }
 }
+const HEMP: Paint = { scan: 'plain', tint: [0.36, 0.28, 0.17], grime: 0.6 };
 const POSTS = [-77.5, -84.2, -93, -100.5, -108, -121] as const;
 export const STALLS = [[-79.5, 12.6, 2.7, 'teal'], [-90.4, 12.4, 2.5, 'red'], [-98, 12.7, 2.8, 'rose'], [-108, 12.7, 2.4, 'teal']] as const, NETS = [[-104.4, 11.6, 4.2], [-119.4, 11.8, 3.6]] as const;
 /** hands the street kit's block all that is ours */
 export function byHand(b: Block): void {
   const s = b.walls; vault(s); HOUSES.forEach(([a, z], i) => { facade(b, { left: arcade(a, HOMES), right: arcade(z, HOMES), from: STREET + 6.1, top: STREET + 12, seed: 211 + i * 3, reach: 0.9 }); });
   POSTS.forEach((z, i) => post(s, z, i % 3 === 1)); for (const [i, [z, out, wide]] of NETS.entries()) drying(s, z, out, wide, 5 + i * 8);
-  STALLS.forEach(([z, out, wide, cloth], i) => { const p = by(z, out); b.at([p.x, STREET + WALK, p.z], over(z) * RAD, () => roofedStall(b, { seed: 31 + i * 7, wide, cloth, ground: STREET, reach: 1.8 })); });
+  STALLS.forEach(([z, out, wide, cloth], i) => { const p = by(z, out); b.at([p.x, STREET + WALK, p.z], over(z) * RAD, () => roofedStall(b, { seed: 31 + i * 7, wide, cloth, ground: STREET, reach: 1.8, lit: false })); /* (the kit's bulb burns out the cloth over it; this one hangs lower and lights the goods) */ s.at([p.x, STREET + WALK, p.z], over(z) * RAD, () => s.lamp({ at: [0.25, 1.8, 0.8], colour: WARM, power: 15, reach: 6, kind: 'lamp' })); });
+  // rope by the bollards, one coil laid down with care and one thrown
+  for (const [z, neat] of [[-94.5, true], [-108.5, false], [-81.6, true]] as const) { const p = by(z, BANK + 1.35), pts: V3[] = []; for (let i = 0; i <= 120; i++) { const a = (i / 24) * Math.PI * 2, r = neat ? 0.17 + 0.055 * (i / 24) : 0.3 + 0.12 * Math.sin(i * 0.31); pts.push([p.x + Math.cos(a) * r, STREET + WALK + 0.03 + (neat ? 0.02 * Math.sin(i * 0.2) + 0.015 : 0.028 * (i / 24)), p.z + Math.sin(a) * r * (neat ? 1 : 0.8)]); } s.tube(pts, 0.026, HEMP, 6); }
   // under the arcade a lantern between every two pillars, so that nobody walks in the dark
   for (const [i, z] of [-75.5, -82, -88.5, -95, -101, -109.2, -117.6, -124].entries()) { const [x, q] = arcade(z, 0); s.at([x, STREET + 3.5, q], over(z) * RAD, () => { s.tube([[0, 0.3, 0], [0, 1.7, 0]], 0.012, IRON, 4); lantern(s, { size: 0.24, colour: i % 4 === 2 ? [1, 0.24, 0.42] : WARM }); s.lamp({ at: [0, -0.1, 0], colour: i % 4 === 2 ? [1, 0.24, 0.42] : WARM, power: 18, reach: 9, kind: 'lamp' }); }); }
 }
