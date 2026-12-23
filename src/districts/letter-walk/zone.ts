@@ -8,6 +8,7 @@ import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { people } from './people';
 import { ROOM, UP, WIDE, YARD, at, frame, half, on } from './plan';
+import { post } from './sorting';
 
 const QUIET = 'letter-walk.quiet', POST = 'letter-walk.parcels', WATCH = 'letter-walk.watch', RAD = Math.PI / 180, N = 24;
 const stands = (n: number) => (id: string, x: number, z: number, turn: number, own = OWN[id]): DenFoe => ({ kind: 'cleaver_boy', own, at: at(n, x, z, .05), facing: (frame(n).turn + turn) * RAD }), man = stands(N), thief = stands(YARD);
@@ -29,7 +30,7 @@ export const finds: Finds = {
     lies('behind-the-notice', 'bundle', 16, -3.95, 4.5, 12, 200), lies('never-collected', 'parcels', ROOM, 1.55, -1.1, 12), lies('of-the-quiet-men', 'kitbag', N, 2.9, .55, 14), lies('behind-the-cart', 'valise', YARD - 1, -4.2, .6, 14, 90), lies('left-by-the-gate', 'suitcase', 30, -2.4, .6, 16)],
 };
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [16, 18], spots: card.spots, people, finds, rares: [], keepers: ['tea'], quiet: [card.spots.tea!.at, card.spots.letters!.at],
+  id: card.id, name: card.name, levels: [16, 18], spots: card.spots, people, finds, rares: [], keepers: ['tea'], sorting: [post], quiet: [card.spots.tea!.at, card.spots.letters!.at],
   camps: [{ id: QUIET, name: 'The quiet men', level: 16, respawn: 110, mark: at(N, -.5, 3, .05), box: ground, roof: ground, bands: [
     [man('dashsword', .8, 2.4, 90), man('knives', -.8, 3.8, 90), man('spear', -1.8, 2.3, 100)],
     [man('baton', .7, 3.7, 90), man('dashsword', -.9, 2.2, 80), man('sergeant', -2, 3.6, 90, Object.assign(sergeant(), { elite: true, hp: 1.8, dmg: 0.8, name: 'The quietest man' }))],
