@@ -41,12 +41,20 @@ export function railsIn(card: Card, all: readonly Solid[], { phys }: Place, nav:
         const room = Math.min(2.4 + more, ray(x - ox * (.3 + more), foot + .9, z - oz * (.3 + more), -ox, 0, -oz, 2.6) - .2 + more); let run = .5 + more; while (run + .2 <= room && ray(x - ox * (run + .4), foot + 1, z - oz * (run + .4), 0, -1, 0, 2) < Infinity) run += .2; if (run < .7 + more) continue;
         const key = [x, foot, z, Math.atan2(ox, oz) * 2].map(Math.round).join(); if (seen.has(key) || card.leaps?.some((q) => within({ x, y: foot + 1, z }, q))) continue; seen.add(key);
         // (not through a floor that goes on outwards above it: there somebody walks. An awning or a beam does not end it. On a slope it begins where the railing is lowest)
-        const over = [.9, 1.5].map((d) => ray(x + ox * d, y + .4, z + oz * d, 0, 1, 0, HOLDS)), low = Math.abs(ay) * half, floor = Math.max(...over) < HOLDS && Math.abs(over[0]! - over[1]!) < .5 && !!nav.nearest({ x: x + ox * 1.2, y: y + .8 + over[0]!, z: z + oz * 1.2 }, 1), up = floor ? over[0]! + .3 : HOLDS;
+        const over = [.9, 1.5].map((d) => ray(x + ox * d, y + .4, z + oz * d, 0, 1, 0, HOLDS)), low = Math.abs(ay) * half, floor = Math.max(...over) < HOLDS && Math.abs(over[0]! - over[1]!) < .5 && !!nav.nearest({ x: x + ox * 1.2, y: y + .8 + over[0]!, z: z + oz * 1.2 }, 1), up = Math.min(floor ? over[0]! + .3 : HOLDS, under(nav, [round(x), round(y - low), round(z), round(half * flat + .08), HOLDS + low, Math.atan2(ox, oz) * 180 / Math.PI]) - low);
         out.push({ x, foot, z, out: [ox, oz], run, thick: thin * 2, held: held(x, foot + 2, z, ox, oz), edge: [round(x), round(y - low), round(z), round(half * flat + .08), round(up + low), Math.round(Math.atan2(ox, oz) * 1800 / Math.PI) / 10] });
       }
     }
   }
   return out.sort((a, b) => a.foot - b.foot || a.x - b.x || a.z - b.z);
+}
+
+/** How high an edge may stand before it comes through a floor that somebody walks on, on both sides of it; Infinity: it meets none. (What hangs under a floor, a beam or a lamp, hid the floor from the rays: beside
+ *  the head of the Night Market's stair an edge from five metres below stood on the square, and whoever turned left there ran into nothing) */
+export function under(nav: TileNav, [x, y, z, half, high, deg]: Row): number {
+  const a = deg * Math.PI / 180, o = [Math.sin(a), Math.cos(a)] as const, floorAt = (px: number, py: number, pz: number): number | null => { const f = nav.nearest({ x: px, y: py, z: pz }, .7); return f && Math.hypot(f.x - px, f.z - pz) < .45 ? f.y : null; };
+  for (let up = 1.6; up < high + .3; up += .4) for (const t of [-.8, 0, .8]) { const px = x + o[1] * half * t, pz = z - o[0] * half * t, [p, q] = [.7, -.7].map((d) => floorAt(px + o[0] * d, y + up, pz + o[1] * d)); if (p != null && q != null && Math.abs(p - q) < .5 && Math.min(p, q) > y + 1.2) return Math.min(p, q) - y - .3; }
+  return Infinity;
 }
 
 export interface Bare { /** on the floor, near its end */ p: Vec; /** the way over it */ out: readonly [number, number]; drop: number }
