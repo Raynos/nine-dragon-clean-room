@@ -17,7 +17,7 @@ const cloth = (): THREE.CanvasTexture => paper(256, 128, (g) => { g.fillStyle = 
 const scale = (): THREE.CanvasTexture => paper(1024, 224, (g) => {
   g.fillStyle = '#f0cf88'; g.fillRect(0, 0, 1024, 224); const x = (k: number): number => 512 + (k - .5) * 2 * GLASS.runs / GLASS.w * 1024; g.fillStyle = g.strokeStyle = '#2c1406'; g.textAlign = 'center'; g.font = '600 40px Georgia, serif'; const top = [530, 600, 700, 800, 1000, 1200, 1400, 1600], low = [3, 4, 6, 8, 11, 15];
   g.lineWidth = 3; for (const y of [78, 146]) { g.beginPath(); g.moveTo(x(0), y); g.lineTo(x(1), y); g.stroke(); } for (let i = 0; i <= 70; i++) { const long = i % 10 === 0 ? 24 : i % 5 === 0 ? 17 : 10; g.lineWidth = i % 10 ? 2 : 4; g.beginPath(); g.moveTo(x(i / 70), 78); g.lineTo(x(i / 70), 78 + long); g.moveTo(x(i / 70), 146); g.lineTo(x(i / 70), 146 - long * .8); g.stroke(); }
-  top.forEach((n, i) => g.fillText(String(n), x(i / 7), 60)); g.font = '600 34px Georgia, serif'; low.forEach((n, i) => g.fillText(String(n), x(.05 + i * .18), 192)); g.fillStyle = '#8c1f10'; g.font = '700 28px Georgia, serif'; g.fillText('kHz', 992, 60); g.fillText('MHz', 988, 192);
+  top.forEach((n, i) => g.fillText(String(n), x(i / 7), 60)); g.font = '600 34px Georgia, serif'; low.forEach((n, i) => g.fillText(String(n), x(.05 + i * .18), 192)); g.fillStyle = '#8c1f10'; g.font = '700 28px Georgia, serif'; g.fillText('kHz', 992, 121); g.fillText('MHz', 988, 192);
 });
 
 export class RadioSet {
