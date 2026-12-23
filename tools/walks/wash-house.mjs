@@ -21,7 +21,7 @@ export default [
     const { purse } = await board(w), v = await w.until((q) => /^Take the/.test(q.use ?? ''), 3); w.check('he may take the purse and stop', purse > 0 && /^Take the/.test(v.use ?? ''), `${purse}, ${w.text(v)}`); await w.key('KeyE');
     const now = await w.until((q) => q.coins > coins, 6); await w.wait(1500); w.say('   the result:', await w.words(400)); w.check('the purse is his', now.coins >= coins + purse, `${coins} and ${purse} make ${now.coins}`); await w.press('Leave'); await w.wait(600);
   }],
-  ['again', 60, async (w) => { await w.again('in the room'); }],
+  ['again', 60, async (w) => { await w.again('in the room', [0, 0.05, 1.7]); }],
   ['falls', 110, async (w) => {
     if (!(await pays(w))) return; const end = Date.now() + 90_000; let t = ''; while (Date.now() < end) { t = await w.words(500); if (/You fell/.test(t)) break; await w.wait(1000); }
     w.say('   the result:', t); const v = await w.until((q) => q.hp > 0, 8); w.check('he fell, and stands again', v.hp > 0 && /You fell/.test(t), w.text(v)); await w.press('Leave'); await w.wait(600);
