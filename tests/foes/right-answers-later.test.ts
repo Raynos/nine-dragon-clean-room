@@ -8,6 +8,7 @@ import { M } from '../../src/metrics';
 import { WALK } from '../../src/one/m12/walkway';
 import { YipFight } from '../../src/one/m12/yip';
 import { LinFight } from '../../src/one/m14/lin';
+import { MokFight } from '../../src/one/m17/mok';
 import { LoFight } from '../../src/one/m10/lo';
 import { SungFight } from '../../src/one/m9/sung';
 import { Ropes } from '../../src/foes/bosses/tsang';
@@ -69,6 +70,12 @@ describe('what the sign says is true, later on', () => {
   it('of Doctor Lin, while both his hands are his own', LONG, async () => {
     const s = await open(room('lin', 14, 5.5, 5), 7), h = hands(), w = new LinFight(s.fight, { at: V(0, -1.5), table: { x: 0, z: -4, hx: 0.1, hz: 0.1 } });
     plays({ fight: s.fight, foe: () => w.foe, ...h, tick: () => { s.fight.tick(h.hand, h.look); w.tick(); w.foe.hp = w.foe.maxHp; }, far: [1.8] }, 120, ['cut'], 6); expect(w.stage).toBe(1);
+  });
+  it('of General Mok, with the right hand, with the left, and with both', LONG, async () => {
+    for (const from of ['cut', 'hers'] as const) {
+      const s = await open(room('mok', 17, 7, 7), 7), h = hands(), w = new MokFight(s.fight, { at: V(0, -1), tries: 0, from }); if (from === 'hers') w.goes();
+      plays({ fight: s.fight, foe: () => w.foe, ...h, tick: () => { s.fight.tick(h.hand, h.look); w.tick(); w.foe.hp = w.foe.maxHp; }, far: [2.8] }, 120, from === 'cut' ? ['cut'] : ['hers'], 4); expect(w.state).toBe('on');
+    }
   });
   it('of Zhen with one hand, in all of her fights', LONG, async () => {
     for (const id of Object.keys(WAYS) as (keyof typeof WAYS)[]) {
