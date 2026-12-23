@@ -60,7 +60,7 @@ jobs:
       - run: |
           du -sm dist-site dist-site/* dist-site/next/* | sort -rn | head -12
           size=$(du -sm dist-site | cut -f1); [ "$size" -lt 800 ] || echo "::warning title=The site is $size MB::GitHub Pages takes 1000. Look at tools/keep-old.mjs first, then at the newest art"
-      # What holds back publishing: the types, the site's own tests, and the job after this one.
+      # What holds back publishing: the types, the site's own tests, and the two jobs after this one.
       # The full tests run beside this in tests.yml, and do not hold it back.
       - run: npx tsc --noEmit
       - run: npx vitest run tests/site.test.ts tests/tools/looks.test.ts
@@ -104,7 +104,7 @@ jobs:
           PAGES: ${{ matrix.pages }}
 
   # And as players who come back: the title's first row with a save. Twice such a player got a black screen, or no bosses, while a new one saw nothing (22 December).
-  # On trial: `deploy` does not wait for it until five publishes in a row have shown no false alarm.
+  # Does it stop a publish for a wrong reason: take `returning` out of `deploy`, both places, and it only reports.
   returning:
     needs: build
     if: needs.build.outputs.pages != '[]'
@@ -132,9 +132,11 @@ jobs:
           SAVES: ${{ matrix.saves }}
 
   deploy:
-    needs: [build, open]
-    # `open` is left out when no page changed. Whatever fails, nothing is published.
-    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.open.result == 'success' || (needs.open.result == 'skipped' && needs.build.outputs.pages == '[]')) }}
+    needs: [build, open, returning]
+    # `open` and `returning` are left out when no page changed. Whatever fails, nothing is published.
+    if: >-
+      ${{ !cancelled() && needs.build.result == 'success' && (needs.open.result == 'success' || (needs.open.result == 'skipped' && needs.build.outputs.pages == '[]'))
+      && (needs.returning.result == 'success' || (needs.returning.result == 'skipped' && needs.build.outputs.pages == '[]')) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
