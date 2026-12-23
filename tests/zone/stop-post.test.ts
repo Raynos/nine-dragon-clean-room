@@ -6,7 +6,7 @@ import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
 import { CARDS } from '../../src/zone/city/district';
 import { SHEETS } from '../../src/mmo/hud/city-map';
-import { BEHIND, besideOf, postAt } from '../../src/zone/open/stop-post';
+import { BEHIND, besideOf, postAt } from '../../src/zone/city/stop-post';
 
 const { city } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { city: string };
 const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${city}.ways`))).buffer), nav = new TileNav();

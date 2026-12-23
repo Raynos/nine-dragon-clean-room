@@ -1,7 +1,7 @@
 // What the map of the whole city knows of the game: who is open, where he is, where the main quest goes on, and the travel stops. A stop is found by
 // walking up to it; from then on he comes back to it from any other stop, chosen on the map. Where stops are stands on the districts' cards (`stops`),
 // and for the free places of their own on the chart of the district they lie in (`within`): no place is named here.
-import { besideOf, postAt } from './stop-post';
+import { besideOf, postAt } from '../city/stop-post';
 import { endStop, travelStop } from '../../look/things/stop';
 import type { City, Stop } from '../../mmo/state';
 import type { Mark } from '../../../pages/one/types';
