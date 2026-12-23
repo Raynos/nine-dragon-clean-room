@@ -4,7 +4,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { painted, plain, turned } from '../../look/things/make';
 import { BRIDGE, GARDEN, GATE, LAWNS, PIER, RILL, STAIR, TEA, TOP, Y, type Rect } from './where';
 
-const WHITE: Paint = { scan: 'concrete-cast', tint: [2, 1.98, 1.9], wet: .2, grime: .35 }, WALL: Paint = { scan: 'plaster-mossy', tint: [2, 2, 2], wet: .15, grime: .5 }, SLAB: Paint = { scan: 'paving-slabs', tint: [1.5, 1.48, 1.42], wet: .3, grime: .5 }, GRAVEL: Paint = { scan: 'concrete-stained', tint: [1.45, 1.38, 1.22], wet: .2, grime: .5 },
+const WHITE: Paint = { scan: 'concrete-cast', tint: [2, 1.98, 1.9], wet: .2, grime: .35 }, /** lime wash, done again every spring */ WALL = plain([.8, .79, .73], { wet: .12, grime: .3 }), SLAB: Paint = { scan: 'paving-slabs', tint: [1.5, 1.48, 1.42], wet: .3, grime: .5 }, GRAVEL: Paint = { scan: 'concrete-stained', tint: [1.45, 1.38, 1.22], wet: .2, grime: .5 },
   TILE: Paint = { scan: 'roof-tiles', tint: [.62, .8, .74], wet: .4, grime: .5 }, RED = painted([.34, .035, .02], { wet: .55 }), WOOD: Paint = { scan: 'wood-dark', tint: [1.25, .82, .6], wet: .35, grime: .3 }, BRASS = plain([.62, .43, .16], { metal: 1, wet: .7 }), PAPER = plain([1, .84, .6], { glow: .22 }), WATER = plain([.02, .035, .035], { wet: 1, grime: 0 });
 
 /** a level strip, its picture laid as the city's metres run */
@@ -25,12 +25,14 @@ export function floor(wet: Shape, s: Shape): void {
   s.at([RILL.x1 + .35, Y, z], 0, () => { turned(s, [0, 0, 0], [[.42, 0], [.46, .1], [.46, .42], [.4, .45], [.36, .4], [.34, .3]], WHITE, 20); turned(wet, [0, .33, 0], [[.36, 0], [0, .001]], WATER, 20); s.tube([[.55, 0, 0], [.55, .85, 0], [.42, .95, 0], [.12, .82, 0]], .035, plain([.3, .4, .13], { wet: .5 }), 8, true); s.tube([[.13, .81, 0], [.05, .6, 0], [.02, .34, 0]], .011, plain([.75, .82, .85], { wet: 1 }), 5); });
 }
 const BALUSTER: readonly (readonly [number, number])[] = [[.075, 0], [.075, .05], [.045, .09], [.07, .24], [.05, .42], [.035, .52], [.055, .56], [.075, .6], [.075, .64]];
+/** whose the post at an end is, where two of them meet in a corner: one draws it on the corner, the other none */
+export type Corner = 'mine' | 'theirs' | undefined;
 /** a stone balustrade from one place to another, one metre high */
-export function balustrade(s: Shape, [ax, az]: readonly [number, number], [bx, bz]: readonly [number, number], y: number = Y): void {
+export function balustrade(s: Shape, [ax, az]: readonly [number, number], [bx, bz]: readonly [number, number], y: number = Y, corners: readonly [Corner, Corner] = [undefined, undefined]): void {
   const long = Math.hypot(bx - ax, bz - az), turn = Math.atan2(-(bz - az), bx - ax) * 180 / Math.PI, bays = Math.max(1, Math.round(long / 3.1)), step = long / bays;
   s.at([ax, y, az], turn, () => {
     s.box([0, 0, -.13], [long, .15, .13], WHITE, { bevel: .015, skip: 'y' }); s.box([0, .79, -.15], [long, .97, .15], WHITE, { bevel: .03 });
-    for (let i = 0; i <= bays; i++) { const x = Math.min(long - .17, Math.max(.17, i * step)); s.box([x - .17, 0, -.17], [x + .17, 1.05, .17], WHITE, { bevel: .015, skip: 'y' }); s.box([x - .21, 1.05, -.21], [x + .21, 1.13, .21], WHITE, { bevel: .02 }); if (i % 2 === 0) turned(s, [x, 1.13, 0], [[.1, 0], [.06, .04], [.13, .14], [.12, .22], [.05, .3], [0, .33]], WHITE, 10); }
+    for (let i = 0; i <= bays; i++) { const c = i === 0 ? corners[0] : i === bays ? corners[1] : undefined; if (c === 'theirs') continue; const x = c ? i * step : Math.min(long - .17, Math.max(.17, i * step)); s.box([x - .17, 0, -.17], [x + .17, 1.05, .17], WHITE, { bevel: .015, skip: 'y' }); s.box([x - .21, 1.05, -.21], [x + .21, 1.13, .21], WHITE, { bevel: .02 }); if (i % 2 === 0) turned(s, [x, 1.13, 0], [[.1, 0], [.06, .04], [.13, .14], [.12, .22], [.05, .3], [0, .33]], WHITE, 10); }
     for (let i = 0; i < bays; i++) { const n = Math.max(1, Math.round((step - .4) / .27)); for (let k = 0; k < n; k++) turned(s, [i * step + .2 + (step - .4) * (k + .5) / n, .15, 0], BALUSTER, WHITE, 7); }
   });
 }
@@ -117,4 +119,5 @@ export function stairs(s: Shape): void {
 /** where the balustrades and the walls round the garden run */
 export const RAILS: readonly (readonly [readonly [number, number], readonly [number, number]])[] = [[[206.3, -143.2], [206.3, GATE.z0 - .1]], [[206.3, GATE.z1 + .1], [206.3, -116.1]], [[206.3, -143.2], [235.2, -143.2]], [[235.2, -143.2], [235.2, -140.1]]];
 export const WALLS: readonly { from: readonly [number, number]; to: readonly [number, number]; high: number }[] = [{ from: [206.1, -115.8], to: [228.1, -115.8], high: 2.9 }];
-export function edges(s: Shape): void { for (const [a, b] of RAILS) balustrade(s, a, b); for (const w of WALLS) wall(s, w.from, w.to, w.high); }
+const CORNERS: readonly (readonly [Corner, Corner])[] = [['mine', undefined], [undefined, undefined], ['theirs', 'mine'], ['theirs', undefined]];
+export function edges(s: Shape): void { RAILS.forEach(([a, b], i) => { balustrade(s, a, b, Y, CORNERS[i]); }); for (const w of WALLS) wall(s, w.from, w.to, w.high); }
