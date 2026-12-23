@@ -363,8 +363,19 @@ def too_many(some, one):
     return '' if len(his) < most_ else f"Not taken into the line: {len(his)} page runs of yours ({one['whose']}) wait already, and nobody has more than {most_} waiting. Put this into one of them, or end one: {'; '.join(his)}"
 
 
+def fewer(at=None):
+    """The lead's word for a while: no more than so many page runs at once, so that the stills have the memory for a third browser. `pages.txt` in the line's folder,
+    {"most": 3, "until": s, "why": ...}; it ends by itself"""
+    try:
+        with open(os.path.join(at or folder(), 'pages.txt')) as f: is_ = json.load(f)
+        return max(1, int(is_['most'])) if time.time() < is_['until'] else None
+    except (OSError, ValueError, KeyError, TypeError): return None
+
+
 def places(some=()):
-    """page runs in at once: PAGES, and one more while the Mac has little to do (load under ROOM_CALM, 45; the lead, 22 December 17:08), but not beside one whose frame times count"""
+    """page runs in at once: PAGES (or what the lead's word allows for a while), and one more while the Mac has little to do (load under ROOM_CALM, 45; the lead, 22 December 17:08), but not beside one whose frame times count"""
+    few = fewer()
+    if few: return min(PAGES, few)
     if any(name in o['what'] for name in front()[1] for o in some): return PAGES
     calm = float(os.environ.get('ROOM_CALM', 0 if 'ROOM_PAGES' in os.environ else 45)); return PAGES + (os.getloadavg()[0] < calm)
 
@@ -682,7 +693,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 9                               # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 10                              # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():

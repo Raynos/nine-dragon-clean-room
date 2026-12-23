@@ -241,6 +241,12 @@ it('lets one page run more in while the Mac has little to do', async () => {
   expect(await until(() => isIn().length === 3)).toBe(true); await wait(5); expect(isIn().length).toBe(3);
 }, 60_000);
 
+it('lets fewer page runs in for as long as the lead\'s note says, and as many as before when its time is over', async () => {
+  const calm = { ROOM_PAGES: '3', ROOM_CALM: '9999' }; writeFileSync(join(folder, 'pages.txt'), JSON.stringify({ most: 1, until: Date.now() / 1000 + 30, why: 'the stills need the memory' }));
+  for (const name of ['a', 'b', 'c']) { start(name, 'pages', 1, calm); await wait(.4); }
+  expect(await until(() => isIn().length === 1)).toBe(true); await wait(4); expect(isIn().length).toBe(1); writeFileSync(join(folder, 'pages.txt'), JSON.stringify({ most: 1, until: Date.now() / 1000 - 1 })); expect(await until(() => isIn().length > 1)).toBe(true);
+}, 60_000);
+
 it('puts the names the lead has written down before all others, also those put first by hand, and lets no extra page in beside them', async () => {
   const calm = { ROOM_PAGES: '2', ROOM_CALM: '9999' }; writeFileSync(join(folder, 'front.txt'), JSON.stringify({ until: Date.now() / 1000 + 300, names: ['the walk', 'the checker'], measured: ['the walk'] }));
   start('a', 'pages', 1, calm); await wait(.4); start('b', 'pages', 1, calm); expect(await until(() => isIn().length === 2)).toBe(true);
