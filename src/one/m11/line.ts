@@ -22,6 +22,7 @@ import { YUN } from '../m3/yun-look';
 import { headed, Standing } from '../standing';
 import { Above, ABOVE, GRATING } from './above';
 import { front, type Runner } from './crowd';
+import { MRS_AU } from './people';
 import { IRONS, type Irons, PERCHES, SHELVES } from './drains';
 import { carried } from './flame';
 import { among, voice } from './queue';
@@ -83,12 +84,12 @@ export const forks: Beat = ({ game, fresh, tries }) => {
 
 /** Yun comes down a rope with Fei. Up is no good: ten minutes each. A burning rag falls, slows, and comes back up past his face */
 export const rope: Beat = ({ game, fresh }) => {
-  drained(game); if (fresh) game.put('head'); calm(game); const yun = new Standing(game.scene, YUN, { x: 38.7, y: TOP, z: 49.7, facing: -Math.PI / 2 }), fei = new Standing(game.scene, FEI, { x: 38.4, y: TOP, z: 51.5, facing: -Math.PI / 2 }), both = [yun, fei]; for (const s of both) { game.extras.add(s); game.light.edge?.on(s.body.group); }
+  drained(game); if (fresh) game.put('head'); calm(game); const yun = new Standing(game.scene, YUN, { x: 38.7, y: TOP, z: 49.7, facing: -Math.PI / 2 }), fei = new Standing(game.scene, FEI, { x: 38.4, y: TOP, z: 51.5, facing: -Math.PI / 2 }), au = new Standing(game.scene, MRS_AU, { x: 34.1, y: TOP, z: 49.6, facing: Math.PI / 2 }), both = [yun, fei, au]; for (const s of both) { game.extras.add(s); game.light.edge?.on(s.body.group); }
   // (Fei is on Yun's back, and has had her eyes shut since the top)
   yun.st.load = { how: 'back', heavy: 0.45, tired: 0.7 }; emptyHands(fei.body); { const { body } = fei, own = body.update.bind(body); body.update = (dt, st) => own(dt, { ...st, face: { shut: 1 }, speak: fei.speaks?.() ? 1 : 0 } as typeof st); fei.tick = () => { const s = Math.sin(yun.facing), c = Math.cos(yun.facing); Object.assign(fei.pos, V(yun.pos.x - s * 0.26, TOP + 0.3, yun.pos.z - c * 0.26)); }; fei.draw = (dt) => seat(body, yun.body, 'onBack', yun.facing, dt); }
   if (typeof document !== 'undefined') { void headed(yun.body, 'yun'); void headed(fei.body, 'fei'); } behind(game).stand(V(33.2, TOP, 51), EAST, 12);
   const rag = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color().setRGB(5, 2, 0.4) })); rag.visible = false; game.scene.add(rag); let t = -1;
-  const talk = among(game, 'rope', { yun: voice(yun, 1.5), fei: voice(fei, 1.45) }, { first: 'yun', line(l) { if (l === 'then') t = Math.max(t, 0); }, lens: (l) => (l === 'then' && t < 2.6 ? shot(V(37.4, TOP + 2.1, 52.6), V(41.6, TOP - 0.2, 50.2), 52) : null) });
+  const talk = among(game, 'rope', { yun: voice(yun, 1.5), fei: voice(fei, 1.45), 'mrs-au': voice(au, 1.42) }, { first: 'yun', line(l) { if (l === 'then') t = Math.max(t, 0); }, lens: (l) => (l === 'then' && t < 2.6 ? shot(V(37.4, TOP + 2.1, 52.6), V(41.6, TOP - 0.2, 50.2), 52) : null) });
   return Object.assign(Object.create(null, Object.getOwnPropertyDescriptors(talk)) as Playing, {
     draw(dt: number, k: number) { talk.draw?.(dt, k); if (t < 0) return; t += dt; rag.visible = t < 3.4; const fall = t < 1.4 ? -4.5 * Math.sin((t / 1.4) * (Math.PI / 2)) : -4.5 + 9 * ((t - 1.4) / 2) ** 2; rag.position.set(41.3 + 0.1 * Math.sin(t * 9), TOP + 1.2 + fall, 50.2); },
     stop() { talk.stop(); behind(game).gone(); game.scene.remove(rag); for (const s of both) { game.extras.delete(s); s.stop(); } },

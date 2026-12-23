@@ -20,7 +20,7 @@ export function among(game: Game, id: string, them: Readonly<Record<string, Voic
   return {
     hands: 'none', skip: () => talk.skip?.(), draw: (dt, k) => talk.draw?.(dt, k),
     tick(dt) {
-      const who = says(quest, game.line); if (who && who !== last) { last = who; if (who !== 'tao') other = who; } if (game.line !== was) { was = game.line; if (was) o.line?.(was); }
+      const who = says(quest, game.line); if (who && who !== last) { last = who; if (them[who]) other = who; } if (game.line !== was) { was = game.line; if (was) o.line?.(was); }
       const h = game.hero, p = them[other].pos, to = Math.atan2(p.x - h.pos.x, p.z - h.pos.z), off = Math.atan2(Math.sin(to - h.facing), Math.cos(to - h.facing)); h.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); return talk.tick(dt);
     },
     lens() {
