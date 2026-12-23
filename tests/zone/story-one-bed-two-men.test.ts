@@ -2,6 +2,7 @@
 import { Scene } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import type { Game, Playing } from '../../pages/one/types';
+import { CABLE, HALF, PIERS, ROWS, TABLE } from '../../src/districts/first-station/where';
 import { Mmo } from '../../src/mmo/state';
 import { story } from '../../src/one/stories/first-station/one-bed-two-men';
 import { Haul } from '../../src/zone/haul';
@@ -27,6 +28,11 @@ async function open(s: Shelf, option: string, paid: readonly string[]) {
 const TWO = ['first-station.table', 'first-station.tag'], AT = [-51.45, -53.9] as const, BUNK = [-77.1, -10] as const;
 
 describe('one bed, two men', () => {
+  it('leads him round the piers and the tables, there and back', () => {
+    const boxes = [...ROWS.flatMap((x) => PIERS.map((z) => [x - HALF, x + HALF, z - HALF, z + HALF])), ...TABLE.rows.flatMap((x) => TABLE.lengths.map(([a, b]) => [x - TABLE.bench - 0.16, x + TABLE.bench + 0.16, a, b])), [CABLE.x - CABLE.r, CABLE.x + CABLE.r, CABLE.z - CABLE.r, CABLE.z + CABLE.r], /* the pier by the doors, and the wall's two ends at the opening */ [-61.3, -57.7, -53.5, -50], [-79, -70, -47, -43.8], [-56.2, -36, -46.2, -43.8]] as const;
+    const goals = { giver: story.places['wheel-bench'], bunks: story.places['three-folds-bunk'], men: story.places['shum-table'] };
+    for (const [step, goal] of Object.entries(goals)) { const all = [...story.ways![step], goal]; for (let i = 1; i < all.length; i++) for (let k = 0; k <= 1; k += 0.01) { const x = all[i - 1].x + (all[i].x - all[i - 1].x) * k, z = all[i - 1].z + (all[i].z - all[i - 1].z) * k; expect(boxes.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1), `${step}, leg ${i}, at ${x.toFixed(1)} ${z.toFixed(1)}`).toBe(false); } }
+  });
   it('is given by nobody before he has done two other things down there', async () => {
     const one = await open(shelf(), 'told', ['first-station.table', 'red-door.toll']); one.stands(...AT); one.go(25); expect(one.run.mark).toBe(null); expect(one.run.cast.has('shum')).toBe(false); expect(one.press()).toBeUndefined();
     // (the second one is done while he is there)

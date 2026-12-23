@@ -30,6 +30,9 @@ const WALL = -78.8, EDGE = WALL + 0.95, floorOf = (row: number): number => F + 0
 const top = (row: number, z: number): number => floorOf(row) + 0.14 + 0.1 * hash2(row, Math.round(z - 1));
 const GUARDS = -18, CHILDS = -14, KAUS = -10, /** the one they share afterwards, down where one can sit on its edge */ THEIRS = -12, NEXT = -8;
 /** how far his feet lie from the bed's middle, towards its foot */ const LIES = 0.1;
+/** From the end of the table to the foot of the bunks: round the pier by the wheels' doors, along the head of the long tables, down between them and the piers, and
+ *  through the first gap to the wall's side. The same way back; and from the hall's own stop up its middle */
+const TO_BUNKS = [on(-52.6, -53.6), on(-56.5, -48.2), on(-67.5, -44.2), on(-71, -43.4), on(-71, -37), on(-76.2, -37), on(-76.3, -22)] as const, UP_THE_HALL = [on(-67.5, -7.6), on(-67.5, -44.2), on(-56.5, -48.2)] as const;
 const before = (z: number, out = 1): Vec => on(EDGE + out, z);
 
 // ---------------------------------------------------------------- who
@@ -62,8 +65,8 @@ const hand = (long: number, wide: number, out: number) => (s: Shape): void => s.
 const mug = (s: Shape): void => { turned(s, [0, -0.045, 0], [[0.034, 0], [0.038, 0.09], [0.034, 0.09], [0.031, 0.006], [0, 0.006]], INOX, 18); s.tube([[0.037, 0.025, 0], [0.062, 0.015, 0], [0.062, -0.02, 0], [0.036, -0.028, 0]], 0.005, INOX, 6); };
 const paper = (s: Shape): void => s.box([-0.055, 0, -0.07], [0.055, 0.003, 0.07], PAPER), biscuit = (s: Shape): void => s.box([-0.032, 0.003, -0.02], [0.032, 0.014, 0.025], plain([0.36, 0.2, 0.08]), { bevel: 0.004 });
 /** A blanket folded so often, across the foot of a bed: in two it is thick and soft, in three it has edges like paper */
-const folded = (n: number, tint: RGB) => (s: Shape): void => { const c = dyed(tint, { grime: 0.2 }), high = n === 3 ? 0.032 : 0.062; for (let i = 0; i < n; i++) s.box([-0.31 + (n - 3) * -0.02 * i, i * high, -0.21], [0.31, (i + 1) * high - 0.004, 0.21], c, { bevel: n === 3 ? 0.007 : 0.026 }); };
-const band = (s: Shape): void => { s.box([-0.045, -0.002, -0.216], [0.045, 0.1, 0.216], PAPER, { bevel: 0.003 }); s.box([-0.022, 0.1, -0.03], [0.022, 0.1015, 0.03], plain([0.4, 0.03, 0.02])); };
+const folded = (n: number, tint: RGB) => (s: Shape): void => { const c = dyed(tint, { grime: 0.2 }), high = n === 3 ? 0.05 : 0.07; for (let i = 0; i < n; i++) s.box([-0.31 + (n - 3) * -0.02 * i, i * high, -0.21], [0.31, (i + 1) * high - 0.004, 0.21], c, { bevel: n === 3 ? 0.007 : 0.026 }); };
+const band = (s: Shape): void => { s.box([-0.045, -0.002, -0.216], [0.045, 0.152, 0.216], PAPER, { bevel: 0.003 }); s.box([-0.022, 0.152, -0.03], [0.022, 0.1535, 0.03], plain([0.4, 0.03, 0.02])); };
 const cap = (s: Shape): void => { s.tube([[0, 0.012, 0], [0, 0.055, 0]], 0.1, dyed([0.03, 0.05, 0.045]), 18); s.tube([[0, 0.05, 0], [0, 0.075, 0]], 0.12, dyed([0.03, 0.05, 0.045]), 18); s.box([0.05, 0.008, -0.075], [0.16, 0.018, 0.075], plain([0.012, 0.012, 0.012], { wet: 0.95 }), { bevel: 0.006 }); s.box([0.098, 0.028, -0.015], [0.106, 0.055, 0.015], BRASS); };
 /** a paper bag of striped sweets, held by its neck: that is the origin */
 const sweets = (s: Shape): void => { s.box([-0.055, -0.15, -0.035], [0.055, -0.02, 0.035], PALE, { bevel: 0.02 }); s.box([-0.025, -0.03, -0.015], [0.025, 0.015, 0.015], PALE, { bevel: 0.006 }); for (const [x, y] of [[-0.03, -0.05], [0.01, -0.08], [0.03, -0.045], [-0.02, -0.11]] as const) s.box([x - 0.012, y - 0.012, 0.03], [x + 0.012, y + 0.012, 0.042], plain([0.5, 0.05, 0.05], { wet: 0.7 }), { bevel: 0.006 }); };
@@ -140,7 +143,7 @@ const search = (t: Tools): Promise<Side> => Side.make(t, {
 });
 function looks(t: Tools): Act {
   const it = things.get(t)!, act = it.side!.act(); return {
-    /* (a look is done when the save says that he has looked, and not by `done`) */ tick(dt) { act.tick?.(dt); if (it.side!.game.over && t.quiet) t.o.visit.looked.add('three-folds-bunk'); }, offers: () => act.offers!(), to: () => act.to?.() ?? before(CHILDS, 1.4), end: () => act.end?.(),
+    tick: (dt) => act.tick?.(dt), offers: () => act.offers!(), to: () => act.to?.() ?? before(CHILDS, 1.4), end: () => act.end?.(),
     draw(dt) { act.draw?.(dt); holds(t); held(t); reaches(it, dt); },
   };
 }
@@ -209,12 +212,13 @@ export const story: Story = {
   untried: true, quest: ID, giver: 'shum', roles: ROLES,
   places: { 'wheel-bench': SEAT, 'shum-table': END, 'kau-bench': SEAT, 'three-folds-bunk': before(CHILDS, 1.4), 'kau-bunk': before(KAUS), 'bunk-rows': before(KAUS) },
   stands: { [`${ID}/shum`]: { at: on(-51.45, -53.9), facing: PI + 0.78 }, [`${ID}/table`]: { at: on(-51.45, -53.9), facing: PI + 0.78 }, [`${ID}/told`]: { at: on(-51.45, -53.9), facing: PI + 0.5 }, [`${ID}/kau`]: { at: before(KAUS + 0.35, 0.85), facing: PI } },
+  ways: { giver: UP_THE_HALL, bunks: TO_BUNKS, men: [...TO_BUNKS].reverse() },
   before: quarrel, acts: { bunks: looks, kau: wrong, told: silence },
   async begin(t) {
     const { props } = t, bedAt = (row: number, z: number, n: number, tint: RGB): THREE.Group => props.add(folded(n, tint), { x: WALL + 0.45, y: top(row, z), z: z + 0.62 }), third: Vec = { x: WALL + 0.45, y: top(1, KAUS), z: KAUS + 0.62 }, ledge: Vec = { x: WALL + 0.14, y: floorOf(1) + 0.52, z: KAUS - 0.55 };
     const it: Things = {
       bench: props.add(seat, SEAT), table: props.add(table, TABLE), face: props.add(face, CLOCK), hour: props.add(hand(0.13, 0.012, 0.03), CLOCK), minute: props.add(hand(0.21, 0.008, 0.036), CLOCK), mug: props.add(mug), paper: props.add(paper, ARM), biscuit: props.add(biscuit, ARM),
-      beds: [bedAt(1, GUARDS, 3, [0.13, 0.15, 0.12]), bedAt(1, CHILDS, 3, [0.3, 0.1, 0.08]), bedAt(1, KAUS, 3, [0.16, 0.2, 0.26]), bedAt(0, CHILDS, 2, [0.24, 0.2, 0.12]), bedAt(0, THEIRS, 2, [0.2, 0.22, 0.24])], band: props.add(band, third),
+      beds: [/* (all of the same light stuff, so that they stand out from any mattress and only the folds tell them apart) */ bedAt(1, GUARDS, 3, [0.36, 0.36, 0.31]), bedAt(1, CHILDS, 3, [0.37, 0.34, 0.27]), bedAt(1, KAUS, 3, [0.31, 0.35, 0.38]), bedAt(0, CHILDS, 2, [0.35, 0.33, 0.29]), bedAt(0, THEIRS, 2, [0.33, 0.34, 0.33])], band: props.add(band, third),
       cap: props.add(cap, { x: WALL + 0.52, y: floorOf(1) + 0.26, z: GUARDS - 0.66 }), sweets: props.add(sweets), arm: props.add(arm), shelf: props.add(board, ledge), saucer: props.add(saucer, { ...ledge, z: ledge.z + 0.12 }), tin: props.add(tin, { ...ledge, z: ledge.z - 0.1 }), more: props.add((s) => { tin(s); s.at([0, 0, 0.13], 0, () => tin(s)); }, { x: WALL + 0.14, y: floorOf(0) + 0.52, z: THEIRS - 0.55 }),
       cover: props.add((s) => { const c = dyed([0.2, 0.22, 0.24], { grime: 0.2 }); s.box([-0.34, 0, -0.62], [0.34, 0.2, 0.75], c, { bevel: 0.09 }); s.box([-0.2, 0.1, -0.55], [0.2, 0.29, 0.2], c, { bevel: 0.09 }); }, { x: WALL + 0.46, y: top(0, THEIRS), z: THEIRS + 0.1 }),
       ledge: { ...ledge, z: ledge.z - 0.1 }, has: null, seen: false, takes: null, side: null, time: 0, solid: null,
