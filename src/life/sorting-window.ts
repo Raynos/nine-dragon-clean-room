@@ -7,12 +7,14 @@ import type { MarkName } from './sorting';
 const STEPS: Readonly<Record<string, readonly [number, number]>> = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1] };
 /** s that a wrong box stays red */ const RED = 0.4;
 export class SortingWindow {
-  private readonly root = Object.assign(document.createElement('div'), { className: 'sorting', hidden: true }); private readonly boxes: readonly HTMLButtonElement[]; private at = 4; private marked = false; private red = 0; private pushed = '';
+  private readonly root = Object.assign(document.createElement('div'), { className: 'sorting', hidden: true, role: 'group', ariaLive: 'polite' }); private readonly boxes: readonly HTMLButtonElement[]; private at = 4; private marked = false; private red = 0; private pushed = '';
   constructor(private readonly did: { puts(box: number): void; leaves(): void }) {
     const button = (name: string, on: () => void): HTMLButtonElement => { const b = Object.assign(document.createElement('button'), { type: 'button' as const, className: name }); b.onclick = on; this.root.append(b); return b; };
     this.boxes = Array.from({ length: 9 }, (_, n) => button('box', () => { this.at = n; did.puts(n); })); const l = button('leave', () => did.leaves()); l.append(Object.assign(document.createElement('kbd'), { textContent: 'E' }), 'Leave'); document.body.append(this.root);
   }
   opens(marks: readonly MarkName[]): void { this.at = 4; this.marked = false; this.boxes.forEach((b, n) => { b.setAttribute('aria-label', `Box with a ${marks[n]!}`); }); this.root.hidden = false; document.body.classList.add('at-sorting'); this.shows(); }
+  /** for whoever has the page read to him: which letter is next */
+  next(mark: MarkName | null): void { const is = mark ? `Next letter: a ${mark}` : 'No letter left'; if (this.root.getAttribute('aria-label') !== is) this.root.setAttribute('aria-label', is); }
   shuts(): void { this.root.hidden = true; document.body.classList.remove('at-sorting'); }
   stop(): void { this.shuts(); this.root.remove(); }
   no(box: number): void { this.red = RED; this.boxes.forEach((b, n) => b.classList.toggle('no', n === box)); }
