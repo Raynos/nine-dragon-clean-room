@@ -26,6 +26,8 @@ export interface Card {
   /** It is only a part of that district (its folder), in a folder of its own so that a phone holds only the part he is in. It has the whole's number
    *  and name, and its box lies beside the whole's: on a map both are one place */ partOf?: string;
   /** all that it dresses. It is fetched when he is within `NEAR` of this */ box: Box;
+  /** Its own floor seen from above, corner by corner ([x, z]), where a neighbour's box lies over it: two streets side by side that part along a slanting
+   *  railing have boxes that overlap. Whoever stands on it is here, however small the other box is, and where his own box ends too early (`whose`) */ floor?: readonly (readonly [x: number, z: number])[];
   /** The city's plain pieces that lie wholly inside one of these are not drawn while the district is; they stay solid. Boxes and not
    *  numbers of pieces: every new city numbers them anew */ covers?: readonly Box[];
   /** city pieces that lie wholly inside one of these are not there at all, neither seen nor solid. After a change here the enemies' floors
@@ -90,10 +92,12 @@ export const codeOf = async (id: string): Promise<void> => { await looks[`../../
 const KEEPS = 3;
 const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * (max.z - min.z);
 /** The district he is in, for its name and for all that goes on in it: of the boxes round him an open district's before one's that is still shut
- *  (its box may lie across an open street), and then the smallest. `was`: the id of the one he was in a moment ago. Over and under him nothing is kept:
+ *  (its box may lie across an open street), then the one whose own `floor` he stands on, and then the smallest. `was`: the id of the one he was in a moment ago. Over and under him nothing is kept:
  *  the square's deck is the roof of the market's hall, and there he is on the square */
+/** he stands over it: a line from him towards +x crosses its edge an odd number of times */
+const onFloor = ({ x, z }: Vec, { floor }: Card): boolean => !!floor && floor.reduce((odd, [ax, az], i) => { const [bx, bz] = floor[(i + 1) % floor.length]!; return (az > z) !== (bz > z) && x < ax + (z - az) / (bz - az) * (bx - ax) ? !odd : odd; }, false);
 export const whose = (p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null =>
-  all.filter((c) => { const { min, max } = c.box; return away(p, c.box) <= (c.id === was && p.y >= min.y && p.y <= max.y ? KEEPS : 0); }).sort((a, b) => Number(!!b.open) - Number(!!a.open) || size(a.box) - size(b.box))[0] ?? null;
+  all.filter((c) => { const { min, max } = c.box, level = p.y >= min.y && p.y <= max.y; return away(p, c.box) <= (c.id === was && level ? KEEPS : 0) || (level && onFloor(p, c)); }).sort((a, b) => Number(!!b.open) - Number(!!a.open) || Number(onFloor(p, b)) - Number(onFloor(p, a)) || size(a.box) - size(b.box))[0] ?? null;
 const kept = new Map<string, Looks>();
 /** looks begun before their city stood; each is handed on once */
 const begun = new Map<string, Promise<Looks>>();

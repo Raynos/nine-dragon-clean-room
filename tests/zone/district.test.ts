@@ -2,6 +2,7 @@
 import { expect, test } from 'vitest';
 import { CARDS, FAR, NEAR, SPOTS, away, inside, seen, settle, settles, whose, type Box, type Card } from '../../src/zone/city/district';
 import { closed } from '../../src/zone/city/edge';
+import { spot as street } from '../../src/districts/west-market/where';
 import { FIRST, spot } from '../../src/zone/city/marks';
 
 const box: Box = { min: { x: 0, y: 0, z: 0 }, max: { x: 10, y: 5, z: 10 } };
@@ -48,4 +49,18 @@ test('at the edge of a district he is still in it for a few steps, but not up on
   const at = (id: string, min: Box['min'], max: Box['max']): Card => ({ id, number: 1, name: '', open: true, box: { min, max }, spots: {} }), hall = at('hall', { x: 0, y: 0, z: 0 }, { x: 10, y: 5, z: 10 }), square = at('square', { x: -20, y: 5, z: -20 }, { x: 30, y: 20, z: 30 }), all = [hall, square];
   const is = (x: number, y: number, was: string | null): string | undefined => whose({ x, y, z: 5 }, was, all)?.id;
   expect(is(5, 2, null)).toBe('hall'); expect(is(12, 2, 'hall')).toBe('hall'); expect(is(12, 2, null)).toBeUndefined(); expect(is(5, 5.2, 'hall')).toBe('square'); expect(is(5, 2, 'square')).toBe('hall');
+});
+
+test('the name follows the floor he stands on, at every border: for players, with the fence off, and once all are open', () => {
+  const whole = (c: Card | null | undefined): string => c?.partOf ?? c?.id ?? 'nobody', wrong: string[] = [], shut = CARDS.map((c) => ({ ...c, open: undefined })), all = CARDS.map((c) => ({ ...c, open: true as const }));
+  /** the two stairs into the market's hall are its own, up to the doors of both neighbours */ const STAIRS: Readonly<Record<string, string>> = { 'dragon-gate/stair': 'night-market', 'the-well/stair-head': 'night-market' };
+  for (const [how, cards] of [['players', CARDS], ['fence off', shut], ['all open', all]] as const) {
+    const is = (x: number, y: number, z: number, want: string, was: string | null = null): void => { const got = whole(whose({ x, y, z }, was, cards)); if (got !== want) wrong.push(`${how}: ${want} at ${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)} is called ${got}`); };
+    // West Market's street with Kitchen Line's terrace beside it, and Porters' Row south of it
+    for (let s = -35; s <= 98; s += 1) for (const q of [-7, 0, 3.8]) for (const was of [null, 'west-market']) { const [x, y, z] = street(s, q); is(x, y, z, 'west-market', was); }
+    for (let s = -103; s <= -38; s += 1) for (const q of [-7, 0, 3.8]) { const [x, y, z] = street(s, q); is(x, y, z, 'west-market'); expect(whose({ x, y, z }, null, cards)?.id).toBe('porters-row'); }
+    // each place by name, of every district whose card counts: Red Door and its lane, the square and Station Road, the towers
+    for (const c of cards) if (c.open || how !== 'players') for (const [name, { at }] of Object.entries(c.spots)) if (away(at, c.box) === 0) is(at.x, at.y, at.z, STAIRS[`${c.id}/${name}`] ?? whole(c));
+  }
+  expect(wrong).toEqual([]);
 });

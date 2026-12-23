@@ -11,14 +11,17 @@
 //   Only here  carrying poles in their racks, loads in the air on the hoist, the public scale, homes hung over the shops.
 //   Sound      the hoist's wheel, prices called out, wind from the gorge.
 import type { Card } from '../../zone/city/district';
-import { GATE, HOIST, ROAD, SHELF, east, spot } from './where';
+import { GATE, HALF, HOIST, ROAD, SHELF, east, spot } from './where';
 
 const RAD = Math.PI / 180, mark = (s: number, q: number, turn: number) => { const [x, , z] = spot(s, q); return { at: { x, y: (q < -4 ? SHELF : ROAD) + .05, z }, facing: turn * RAD }; };
+/** the street from the bridge to its northern end, from its railing to the rock. Kitchen Line's terrace lies along the other side of the railing, and its box over both */
+const NORTH = 101, STEPS = Array.from({ length: 12 }, (_, i) => NORTH * i / 11), rim = (s: number, q: number): readonly [number, number] => { const [x, , z] = spot(s, q); return [x, z]; };
 export const card: Card = {
   open: true, id: 'west-market', number: 2, name: 'West Market',
   box: { min: { x: -246, y: 240, z: 34 }, max: { x: -192, y: 310, z: 174.4 } },
   // the road with its shelf and roofs, and the whole bridge to the square
   walk: [{ min: { x: -250, y: 247, z: 36 }, max: { x: -190, y: 296, z: 173.6 } }, { min: { x: -214, y: 247, z: 128 }, max: { x: -35, y: 296, z: 154 } }],
+  floor: [...STEPS.map((s) => rim(s, HALF + .3)), ...[...STEPS].reverse().map((s) => rim(s, -30))],
   // north along the walk, over the bridge, and south through the freight portal (end.ts)
   ways: [
     { ...mark(100.9, -3.6, east(100) + 90), wide: 15.4, high: 5, over: 8, to: 'kitchen-line-arm' }, { at: { x: -35.6, y: SHELF, z: 148.5 }, facing: 54.6 * RAD, wide: 8, high: 4, to: 'dragon-gate' },
