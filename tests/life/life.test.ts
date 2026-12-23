@@ -35,12 +35,12 @@ describe('a bad night', () => {
   it('costs a fifth of his coins at most, over ten thousand nights of the worst play', () => {
     let worst = 0, sent = 0;
     for (let s = 1; s <= 10000; s++) {
-      const rng = new Rng(s), came = rng.int(0, 20000), { e, house } = table(came, s);
+      const rng = new Rng(s), came = s % 20 ? rng.int(0, 20000) : rng.int(0, 60), most = Math.max(2, Math.floor(came * NIGHT)), { e, house } = table(came, s);
       reckless(house, rng);
-      expect(e.person.coins).toBeGreaterThanOrEqual(came - Math.floor(came * NIGHT));
-      expect(e.person.coins - came, 'the house has only so much').toBeLessThanOrEqual(2 * Math.floor(came * NIGHT));
+      expect(e.person.coins).toBeGreaterThanOrEqual(Math.max(0, came - most)); // (with a very small purse: two coins)
+      expect(e.person.coins - came, 'the house has only so much').toBeLessThanOrEqual(2 * most);
       expect(Number.isInteger(e.person.coins)).toBe(true);
-      worst = Math.max(worst, came ? 1 - e.person.coins / came : 0);
+      worst = Math.max(worst, came >= 10 ? 1 - e.person.coins / came : 0);
       if (house.no() === 'lost enough') sent++;
     }
     console.info(`the worst night in 10,000 cost ${(worst * 100).toFixed(1)}% of the purse; ${sent} ended with the house sending him home`);
@@ -74,7 +74,15 @@ describe('a bad night', () => {
     clock.tick(DAY);
     expect(house.no()).toBe(null);
   });
-  it('a poor man is turned away at the door', () => { expect(table(24).house.no()).toBe('short'); expect(table(25).house.no()).toBe(null); });
+  it('a poor man is turned away at the door', () => { expect(table(0).house.no()).toBe('short'); expect(table(1).house.no()).toBe(null); expect(table(1).house.no(2, 2)).toBe('short'); expect(table(2).house.no(2, 2)).toBe(null); });
+  it('whoever may sit down can also bet: no purse and no moment of a night leaves him before dead buttons', () => {
+    for (let coins = 1; coins < 130; coins++) for (const [times, best] of [[1, 1], [2, 2]] as const) for (let net = -coins; net <= coins; net++) {
+      const { e, night, house } = table(coins); house.no(); night.net = net; e.person.coins = coins + net; const no = house.no(times, best), most = house.most(best, times);
+      if ((no === null) !== most >= 1) expect({ coins, net, times, no, most }).toEqual('one of the two');
+    }
+    // (a hero who has just begun)
+    expect(table(25).house.most(2, 2)).toBeGreaterThanOrEqual(2); expect(table(25).house.most()).toBe(5);
+  });
 });
 
 describe('the games', () => {
@@ -122,7 +130,7 @@ describe('the games', () => {
   });
   it('takes no stake that is not a whole number of coins he may lose', () => {
     const { house } = table(1000), dice = GAMES.get('dice')!;
-    for (const s of [0, -5, 4, 5.5, NaN, Infinity, 201]) expect(house.bet(dice, 'big', s), String(s)).toBe('too much');
+    for (const s of [0, -5, 5.5, NaN, Infinity, 201]) expect(house.bet(dice, 'big', s), String(s)).toBe('too much');
     expect(house.bet(dice, 'sideways', 10)).toBe('too much');
   });
 });

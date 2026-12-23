@@ -1,4 +1,4 @@
-// A gambling house. A bad night costs a fifth of the coins he came with and nothing else: the house takes no gear and
+// A gambling house. A bad night costs a fifth of the coins he came with (with a very small purse: two) and nothing else: the house takes no gear and
 // no things of a story, because a stake is a number of coins and there is no other kind. Then it sends him home, and
 // tomorrow he may come again. It also stops when he has won twice that much.
 //
@@ -37,7 +37,8 @@ export class House {
     if (n.day !== day && !n.hand) Object.assign(n, { day, came: this.earner.person.coins, net: 0 });
     return n;
   }
-  private get limit(): number { return Math.floor(this.night.came * NIGHT); }
+  /** (however little he has: the smallest hand of cards can be played, which costs the least stake twice) */
+  private get limit(): number { return Math.max(2 * LEAST, Math.floor(this.night.came * NIGHT)); }
   /** what he can still lose tonight */
   get left(): number { return Math.max(0, Math.min(this.earner.person.coins, this.limit + this.tonight().net)); }
   /** the most he may stake now on something that can cost `times` the stake and pay `best` */
@@ -45,13 +46,13 @@ export class House {
     const n = this.tonight();
     return Math.max(0, Math.floor(Math.min((this.limit + n.net) / times, (this.limit * WON - n.net) / best, this.earner.person.coins / times)));
   }
-  /** why he may not play, or null */
-  no(): No | null {
-    const n = this.tonight();
+  /** why he may not play, or null. `times`, `best`: what the least stake can cost and win here, as in `most`. Null means that he can bet */
+  no(times = 1, best = 1): No | null {
+    const n = this.tonight(), costs = LEAST * times;
     if (n.hand) return 'a hand is open';
-    if (this.limit < LEAST) return 'short';
-    if (n.net >= this.limit * WON) return 'won enough';
-    return this.limit + n.net < LEAST ? 'lost enough' : null;
+    if (this.limit * WON - n.net < LEAST * best) return 'won enough';
+    if (this.limit + n.net < costs) return 'lost enough';
+    return this.earner.person.coins < costs ? 'short' : null;
   }
   private rng(): Rng { const r = new Rng(`${this.night.dice}/${this.night.dealt}`); r.next(); return r; }
   private settle(net: number): number {
@@ -79,7 +80,7 @@ export class House {
   /** the cards that are out, the same however often it is asked */
   get dice(): Rng { return this.rng(); }
   open(stake: number): No | null {
-    const no = this.no();
+    const no = this.no(2, 2);
     if (no) return no;
     if (!Number.isInteger(stake) || stake < LEAST || stake > this.most(2, 2)) return 'too much';
     this.night.hand = { stake, raised: false };

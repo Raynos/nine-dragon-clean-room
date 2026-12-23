@@ -3,7 +3,7 @@
 import './dice-table.css';
 import { GAMES, LEAST, type Game, type House, type No } from './house';
 
-const STAKES = [5, 10, 20, 50, 100, 200, 500];
+const STAKES = [1, 2, 5, 10, 20, 50, 100, 200, 500];
 type Thrown = readonly [number, number, number] | { readonly heap: number; readonly left: number };
 /** a game at a table, in words. `goes`: said while the cup is on; `shows`: what lay under it */
 export interface Spec { id: 'dice' | 'beads'; picks: readonly (readonly [id: string, name: string, pays: string])[]; asks: string; goes: string; shows(t: Thrown): string }
@@ -17,8 +17,9 @@ export const SPECS: Readonly<Record<Spec['id'], Spec>> = {
     shows(t) { const { heap, left } = t as { heap: number; left: number }; return `${heap} beads, ${left} left`; },
   },
 };
-const WHY: Readonly<Record<No, string>> = { short: 'You have too few coins for this table.', 'lost enough': 'The dealer shakes his head. Enough for tonight.', 'won enough': 'You have won all this table pays in one night.', 'too much': 'That is too much for this table.', 'a hand is open': 'Another game of yours is still open.' };
-export const why = (no: No): string => WHY[no];
+const WHY: Readonly<Record<Exclude<No, 'short'>, string>> = { 'lost enough': 'The dealer shakes his head. Enough for tonight.', 'won enough': 'You have won all this table pays in one night.', 'too much': 'That is too much for this table.', 'a hand is open': 'Another game of yours is still open.' };
+/** `times`: how many times the least stake a round here can cost */
+export const why = (no: No, times = 1): string => (no === 'short' ? `You need ${LEAST * times} ${LEAST * times === 1 ? 'coin' : 'coins'} to play here.` : WHY[no]);
 export interface Round { pick: string; stake: number; thrown: Thrown; net: number }
 
 export class DiceTable {
@@ -50,9 +51,13 @@ export class DiceTable {
   stop(): void { this.shuts(); this.root.remove(); }
   shows(): void {
     // (while the cup is shaken the purse must not say how it ends)
-    const most = this.can; if (!this.busy) { if (most >= LEAST) this.stake = Math.min(this.stake, STAKES.filter((s) => s <= most).at(-1) ?? LEAST); const no = this.house.no(); this.line.textContent = `You have ${this.coins()} coins.${no ? '' : ` Tonight you can lose ${this.loses()} more at most.`}`; if (no && this.says.className === 'says ') this.tell(why(no)); }
+    const most = this.can; if (!this.busy) { if (most >= LEAST) this.stake = Math.min(this.stake, STAKES.filter((s) => s <= most).at(-1) ?? LEAST); const no = this.house.no(), says = no && why(no); this.line.textContent = `You have ${this.coins()} coins. ${says ? (this.says.textContent === says ? '' : says) : `Tonight you can lose ${this.loses()} more at most.`}`; }
     this.stakes.textContent = `Stake ${this.stake}`; const off = this.busy || most < LEAST; this.less.disabled = off || this.stake <= STAKES[0]!; this.more.disabled = off || !STAKES.some((s) => s > this.stake && s <= most);
-    this.picks.forEach((b, i) => { b.disabled = off || this.stake > this.house.most(this.game.best(this.spec.picks[i]![0])); }); this.up.disabled = this.busy; this.look.hidden = !this.sees; this.look.disabled = this.busy;
+    this.picks.forEach((b, i) => {
+      const [id, name, pays] = this.spec.picks[i]!, top = this.house.most(this.game.best(id)), over = !off && this.stake > top, says = !over ? pays : top >= LEAST ? `stake ${top} at most` : 'more than he can pay tonight'; b.disabled = off || over;
+      // (a grey button says why)
+      if (!this.busy) { b.querySelector('small')!.textContent = says; b.setAttribute('aria-label', `${name}, ${says}`); }
+    }); this.up.disabled = this.busy; this.look.hidden = !this.sees; this.look.disabled = this.busy;
   }
   private loses(): number { return this.house.left; }
   /** a key, by its place on the board. True: it was for the table */

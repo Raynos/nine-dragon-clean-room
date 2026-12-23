@@ -26,7 +26,7 @@ export function deal(rng: Rng, r: Rival): Dealt {
   const good = strength(theirs) >= GOOD, raise = rng.next() < (good ? 0.9 : r.bluffs);
   return { mine, theirs, raise, habit: raise && rng.next() < (good ? r.alsoTrue : r.shows) };
 }
-/** the house keeps this part of what is won */
+/** the house keeps this part of what is won, in whole coins: nothing of a small win */
 export const RAKE = guesses.house.rake;
 
 export class CardTable {
@@ -41,6 +41,6 @@ export class CardTable {
     if (!d) return 0;
     if (how === 'fold') return this.house.close(-s);
     const at = d.raise ? 2 * s : s, a = strength(d.mine), b = strength(d.theirs);
-    return this.house.close(a === b ? 0 : a > b ? Math.floor(at * (1 - RAKE)) : -at);
+    return this.house.close(a === b ? 0 : a > b ? at - Math.ceil(at * RAKE - 0.5) : -at);
   }
 }

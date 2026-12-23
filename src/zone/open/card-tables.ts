@@ -29,10 +29,10 @@ async function sitsAt(o: Zone, { spot, name, word, hat, rival = MAN }: Gambling)
   /** the cards are open: who won, and what he gets */
   const settled = (mine: string, theirs: string, net: number): void => {
     win.tell(`You: ${mine}. He: ${theirs}. ${net > 0 ? `You win ${net}.` : net < 0 ? `You lose ${-net}.` : 'Nobody wins.'}`, net > 0 ? 'won' : net < 0 ? 'lost' : ''); game.sound(net > 0 ? 'cash' : 'table_tap'); if (net > 0) haul.gives({ xp: 0, coins: net }, 'cards'); look.stake(0);
-    if (house.no() === 'won enough' && prizes[WON] === undefined) { prizes[WON] = o.clock.day(); haul.finds({ id: visit.gear.next++, base: hat, grade: 1, level: visit.earner.person.level }, placed(spot, 1.6, 0, 0)); win.tell('He has no coins left. He gives you his hat.', 'won'); o.soon(); }
+    if (house.no(2, 2) === 'won enough' && prizes[WON] === undefined) { prizes[WON] = o.clock.day(); haul.finds({ id: visit.gear.next++, base: hat, grade: 1, level: visit.earner.person.level }, placed(spot, 1.6, 0, 0)); win.tell('He has no coins left. He gives you his hat.', 'won'); o.soon(); }
   };
   const win = new CardWindow(table, house, () => visit.earner.person.coins, {
-    deals(stake) { const no = table.sit(stake); if (no) { win.tell(why(no)); return; } cards.deals(table.dealt!); look.stake(stake); game.sound('table_tap'); win.tell('He deals.'); goes('deals'); o.soon(); },
+    deals(stake) { const no = table.sit(stake); if (no) { win.tell(why(no, 2)); return; } cards.deals(table.dealt!); look.stake(stake); game.sound('table_tap'); win.tell('He deals.'); goes('deals'); o.soon(); },
     ends(how) {
       const d = table.dealt!, mine = called(d.mine, strength(d.mine)), theirs = called(d.theirs, strength(d.theirs)); if (how === 'stay' && d.raise) look.stake(table.stake * 3); const net = table.end(how); game.sound('table_tap'); o.soon();
       if (how === 'fold') { win.tell(`You fold and lose ${-net}.`, 'lost'); cards.clears(); look.stake(0); goes('stake'); return; }
