@@ -3,7 +3,7 @@
 import type { Vec } from '../../core/hook';
 import places from '../../../pages/city/places.json';
 import { Physics } from '../../core/physics';
-import { Place } from '../../core/place';
+import { Place, type Solid } from '../../core/place';
 import { cellOf, type CellId } from '../../core/space';
 import { Cells } from '../../page/cells';
 import { builtCity, type Packed } from '../../page/city-file';
@@ -29,6 +29,9 @@ export function columns(boxes: readonly Box[]): Column[] {
   } }
   return [...all.values()];
 }
+/** What a district itself lays down to walk on, or sets in the way, where the city's own floor isn't enough (Coffin Row's boards over the joints of its road): the same
+ *  solids that its look gives the game, in the city's metres, and without anything that needs a page */
+const BOARDS = import.meta.glob<() => Solid[]>('../../districts/*/floors.ts', { import: 'floors', eager: true });
 /** what is baked: the first part, and every district that has a card, whether open, closed or still waiting */
 export const OPEN: readonly Column[] = columns([...FIRST, ...EVERY.flatMap(wide)]);
 
@@ -38,6 +41,7 @@ export async function feel(file: Packed, open: readonly Column[]): Promise<Uint8
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));
+  for (const own of Object.values(BOARDS)) phys.addStatic(own());
   phys.refreshQueries();
   for (const { i, k, lo, hi } of open) for (const [id, t] of bakeColumn(phys, i, k, lo, hi)) tiles.set(id, t);
   return packWays({ tiles, gates: new Map() });
