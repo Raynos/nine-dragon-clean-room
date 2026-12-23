@@ -6,15 +6,22 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, clean, follows, heavy, helps, home, most, portOf, queue, rounds, saveOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, clean, follows, heavy, helps, home, most, portOf, queue, roomy, rounds, saved, saveOf, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
-test('begins a browser anew over 5 GB each, and keeps to one while a heavy run of the lead\'s waits, not for page runs', () => {
-  expect([heavy(4.9, 1), heavy(5.1, 1), heavy(9.9, 2), heavy(10.1, 2), heavy(5.1, 0)]).toEqual([false, true, false, true, true]);
+test('keeps a caller\'s other wishes for the page a browser has open, for that browser', () => {
+  const of = (who: string, page = '/one/?city=city', step = 'js=one.game.put({at:{x:1,y:2,z:3}})') => wishOf([`page=${page}`, step, `shot=/x/scratchpad/${who}/a.png`]), lane = { url: addressOf('/one/?city=city'), view: of('hud').view, who: 'hud', times: 1, save: false };
+  expect([saved(of('hud'), [lane]), saved(of('hud'), []), saved(of('page'), [lane]), saved(of('hud', '/one/?city=city&clock=12'), [lane]), saved(of('hud', undefined, 'go=1'), [lane]), saved(of('hud'), [{ ...lane, times: 8 }]), saved(of('hud'), [{ ...lane, save: true }])]).toEqual([true, false, false, false, false, false, false]);
+  expect([roomy(4.5, 1), roomy(5.5, 1), roomy(9.5, 2), roomy(10.5, 2)]).toEqual([true, false, true, false]);
+});
+
+test('begins a browser anew over 4 GB each, and keeps to one while a heavy run of the lead\'s waits, not for page runs', () => {
+  expect([heavy(3.9, 1), heavy(4.1, 1), heavy(7.9, 2), heavy(8.1, 2), heavy(4.1, 0)]).toEqual([false, true, false, true, true]);
   const at = mkdtempSync(join(tmpdir(), 'stills-line-')), says = (pid: number, o: object) => writeFileSync(join(at, `${pid}.json`), JSON.stringify(o)); expect(most(at)).toBe(4);
   says(1, { state: 'in', kind: 'pages', what: 'a walk' }); says(2, { state: 'waits', kind: 'types', what: 'types' }); says(3, { state: 'waits', kind: 'whole', was: 'pages', what: 'stills for everybody, kept open' }); expect(most(at)).toBe(4);
   says(4, { state: 'waits', kind: 'whole', was: 'pages', what: 'the walk' }); expect(most(at)).toBe(4); writeFileSync(join(at, 'wants.txt'), '[1000, 7]'); expect([most(at, 1_010_000), most(at, 1_030_000)]).toEqual([1, 4]);
+  writeFileSync(join(at, 'browsers.txt'), '[1020, 2]'); expect([most(at, 1_010_000), most(at, 1_030_000), most(at, 1_070_000)]).toEqual([1, 2, 4]);   // (what the line says, while it is fresh)
 });
 
 test('takes a save as a page prints it or as Playwright keeps it, and shares no opening with it', () => {
