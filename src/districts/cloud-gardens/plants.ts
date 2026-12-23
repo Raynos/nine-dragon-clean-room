@@ -8,12 +8,12 @@ import { dice } from '../../look/stand/street';
 import { between, plain, turned, type Dice } from '../../look/things/make';
 import type { Rect, XZ } from './where';
 
-const DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), /** what one sees between a cloud's leaves */ HEART = plain([.045, .085, .034], { wet: 0, grime: .2 }), BARK: RGB = [.2, .13, .08], DEEP = plain([.03, .085, .05], { wet: 0, grime: .2 }), /** a pine's needles: beneath, in the middle, and on the upper tips (linear) */ NEEDLE: readonly RGB[] = [[.012, .052, .038], [.05, .16, .078], [.25, .4, .11]], PINE: readonly RGB[] = [[.62, .82, .5], [.5, .74, .46], [.72, .88, .5]];
+const /** what one sees between the leaves of a cloud and of a hedge */ HEART = plain([.045, .085, .034], { wet: 0, grime: .2 }), BARK: RGB = [.2, .13, .08], DEEP = plain([.03, .085, .05], { wet: 0, grime: .2 }), /** a pine's needles: beneath, in the middle, and on the upper tips (linear) */ NEEDLE: readonly RGB[] = [[.012, .052, .038], [.05, .16, .078], [.25, .4, .11]], PINE: readonly RGB[] = [[.62, .82, .5], [.5, .74, .46], [.72, .88, .5]];
 const unit = (x: number, y: number, z: number): V3 => { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
-/** one small leaf that lies on a clipped face: `N` is the way that face looks */
-function clipped(g: Green, r: Dice, at: V3, N: V3, long: number, tint: RGB, open: number, sway: number): void {
-  const yaw = Math.atan2(N[2], N[0]) + between(r, -1.3, 1.3), k = between(r, .72, 1.25);
-  g.leaf({ at, long: long * between(r, .75, 1.25), kind: 'small', near: 0, yaw, rise: N[1] * .7 + between(r, -.35, .6), droop: between(r, .1, .7), roll: between(r, -.6, .6), fold: .25, tint: [tint[0] * k, tint[1] * k, tint[2] * k], open, sway, beat: r(), out: N, round: .7 });
+/** one small leaf that lies on a clipped face: `N` is the way that face looks. `hangs`: down along an upright face, for one that points out of it is seen from its edge only */
+function clipped(g: Green, r: Dice, at: V3, N: V3, long: number, tint: RGB, open: number, sway: number, hangs = false): void {
+  const yaw = Math.atan2(N[2], N[0]) + between(r, -1.3, 1.3) * (hangs ? .6 : 1), k = between(r, .72, 1.25);
+  g.leaf({ at, long: long * between(r, .75, 1.25), kind: 'small', near: 0, yaw, rise: hangs ? between(r, -1.3, -.55) : N[1] * .7 + between(r, -.35, .6), droop: between(r, .1, .7) * (hangs ? .4 : 1), roll: between(r, -.6, .6), fold: .25, tint: [tint[0] * k, tint[1] * k, tint[2] * k], open, sway, beat: r(), out: N, round: .7 });
 }
 /** one cloud: a flat cushion, round above and nearly level below */
 function cushion(g: Green, s: Shape, r: Dice, at: V3, wide: number, high: number, tint: RGB): void {
@@ -54,14 +54,19 @@ export function cloudPine(g: Green, s: Shape, seed: number, [x, z]: XZ, y: numbe
   }
   const top = trunk(1); if (needles) tier(g, s, r, [top[0], top[1] + .05, top[2]], high * .2, high * .13, needles); else cushion(g, s, r, [top[0], top[1] + .05, top[2]], high * .2, high * .12, tint);
 }
+/** leaves that have fallen along both edges of a way, thicker in some places than in others: nobody has swept there yet */
+export function fallen(g: Green, seed: number, { x0, x1, z0, z1 }: Rect, y: number, count: number): void {
+  const r = dice(seed * 71 + 9), tints: readonly RGB[] = [[1.15, .62, .3], [1, .5, .24], [1.2, .85, .4], [.8, .55, .35]];
+  for (let i = 0; i < count; i++) { const heap = Math.floor(r() * 9) / 9 + between(r, 0, .07), off = r() ** 2.2 * .75, x = x0 + (x1 - x0) * heap, z = r() < .5 ? z0 + off : z1 - off; g.leaf({ at: [x, y + .008, z], long: between(r, .05, .1), kind: r() < .75 ? 'dry' : 'yellow', near: 0, yaw: r() * 6.28, rise: between(r, .02, .3), droop: between(r, .1, .5), roll: between(r, -.3, .3), fold: .3, tint: tints[i % 4]!, open: .9, sway: 0, beat: r() }); }
+}
 /** a hedge from one place to another, cut square with its edges a little rounded */
 export function hedge(g: Green, s: Shape, seed: number, from: XZ, to: XZ, y: number, half: number, high: number): void {
   const r = dice(seed * 59 + 5), dx = to[0] - from[0], dz = to[1] - from[1], long = Math.hypot(dx, dz), ux = dx / long, uz = dz / long, turn = Math.atan2(-uz, ux) * 180 / Math.PI;
-  s.at([from[0], y, from[1]], turn, () => { s.box([.04, 0, -half + .06], [long - .04, high - .06, half - .06], DARK, { skip: 'y' }); });
+  s.at([from[0], y, from[1]], turn, () => { s.box([.04, 0, -half + .06], [long - .04, high - .06, half - .06], HEART, { skip: 'y' }); });
   const round = 2 * high + 2 * half, n = Math.round((long * round + 4 * half * high) * 125);
   for (let i = 0; i < n; i++) {
     const end = r() < 4 * half * high / (long * round + 4 * half * high), u = end ? (r() < .5 ? 0 : long) : r() * long, q = r() * round, side = q < high ? -1 : q < high * 2 ? 1 : 0, across = end ? between(r, -half, half) : side ? side * half : between(r, -half, half), up = end ? r() * high : side ? (q % high) : high, N: V3 = end ? [ux * (u ? 1 : -1), .3, uz * (u ? 1 : -1)] : side ? [-uz * side, .3, ux * side] : [0, 1, 0], off = between(r, -.05, .035);
-    clipped(g, r, [from[0] + ux * u - uz * across + N[0] * off, y + Math.max(.02, up + N[1] * off), from[1] + uz * u + ux * across + N[2] * off], unit(...N), .105, [.7, .95, .5], side || end ? .45 + .4 * up / high : 1, .12);
+    clipped(g, r, [from[0] + ux * u - uz * across + N[0] * off, y + Math.max(.02, up + N[1] * off + (side || end ? .04 : 0)), from[1] + uz * u + ux * across + N[2] * off], unit(...N), .105, [.7, .95, .5], side || end ? .45 + .4 * up / high : 1, .12, !!side || end);
   }
 }
 /** stalks of bamboo over a strip of ground, as dense as a wall: they stand on the shelf below, and only their crowns are seen from the garden */

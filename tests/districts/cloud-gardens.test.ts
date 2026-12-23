@@ -53,7 +53,7 @@ test('every find can be laid, in a colour that it has, and so can all that stand
   const bags = finds.hidden.filter((h) => h.look in LUGGAGE), set = await openFinds(); expect(bags.length).toBeGreaterThan(0);
   const { triangles } = await layLuggage(bags.map((h) => ({ name: h.look as LuggageName, paint: h.paint, at: [h.on!.at.x, h.on!.at.y, h.on!.at.z] as const }))); expect(triangles).toBeGreaterThan(0);
   for (const h of finds.hidden) if (!(h.look in LUGGAGE)) expect(set.put(new Green(), h.look as FindsName), h.id).toBeGreaterThan(0);
-  expect((await things()).length).toBe(4);
+  expect((await things()).length).toBe(6);
 });
 test('there is floor under all of the garden, and under every find', () => {
   // the city's slabs at y 412 and the landing's at 421.6, as they were measured (54ab8281)

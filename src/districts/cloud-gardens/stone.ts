@@ -2,10 +2,12 @@
 // the upper landing, the water in its channel, and lanterns at knee height. Only drawn here; what is solid is in shapes.ts.
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { painted, plain, turned } from '../../look/things/make';
-import { DOOR, BRIDGE, END, GARDEN, GATE, LAWNS, PIER, RILL, STAIR, TEA, TOP, Y, type Rect } from './where';
+import { DOOR, BRIDGE, END, GARDEN, GATE, LAWNS, PATH, PIER, RILL, STAIR, TEA, TOP, Y, type Rect } from './where';
 
 const WHITE: Paint = { scan: 'concrete-cast', tint: [2, 1.98, 1.9], wet: .2, grime: .35 }, /** lime wash, done again every spring */ WALL = plain([.8, .79, .73], { wet: .12, grime: .3 }), SLAB: Paint = { scan: 'paving-slabs', tint: [1.5, 1.48, 1.42], wet: .3, grime: .5 }, GRAVEL: Paint = { scan: 'concrete-stained', tint: [1.45, 1.38, 1.22], wet: .2, grime: .5 },
-  TILE: Paint = { scan: 'roof-tiles', tint: [.62, .8, .74], wet: .4, grime: .5 }, RED = painted([.34, .035, .02], { wet: .55 }), WOOD: Paint = { scan: 'wood-dark', tint: [1.25, .82, .6], wet: .35, grime: .3 }, BRASS = plain([.62, .43, .16], { metal: 1, wet: .7 }), PAPER = plain([1, .84, .6], { glow: .22 }), WATER = plain([.02, .035, .035], { wet: 1, grime: 0 });
+  TILE: Paint = { scan: 'roof-tiles', tint: [.62, .8, .74], wet: .4, grime: .5 }, RED = painted([.34, .035, .02], { wet: .55 }), WOOD: Paint = { scan: 'wood-dark', tint: [1.25, .82, .6], wet: .35, grime: .3 }, BRASS = plain([.62, .43, .16], { metal: 1, wet: .7 }), PAPER = plain([1, .84, .6], { glow: .22 }), /** the sky lies in it, and a lantern's gleam */ WATER = plain([.3, .38, .46], { metal: .9, wet: .96, grime: 0 });
+/** what grows between the slabs of the path, and the slabs: four stones, none quite like the next */
+const MOSS = plain([.05, .075, .025], { wet: .1, grime: .4 }), STONES: readonly Paint[] = ([[1.12, 1.03, .95], [1.34, 1.24, 1.12], [.94, .9, .89], [1.24, 1.15, 1.03]] as const).map((tint) => ({ scan: 'concrete-cast', tint, wet: .3, grime: .5 }));
 
 /** a level strip, its picture laid as the city's metres run */
 const flat = (s: Shape, { x0, x1, z0, z1 }: Rect, y: number, paint: Paint): void => { if (x1 - x0 > .01 && z1 - z0 > .01) s.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], paint, { normal: [0, 1, 0], uv: [[x0, z1], [x1, z1], [x1, z0], [x0, z0]] }); };
@@ -15,10 +17,15 @@ export function without(r: Rect, holes: readonly Rect[]): Rect[] {
 }
 /** a finger over the city's floor: its bridge runs on into the garden, as high as the garden is, and stays drawn */
 const LAID = Y + .01;
+/** the path's slabs, four side by side, each row laid by itself, with a finger of moss between them */
+function slabs(s: Shape): void {
+  const { x0, x1, z0, z1 } = PATH, rows = 4, deep = (z1 - z0) / rows, gap = .013; let k = 0;
+  for (let row = 0; row < rows; row++) for (let x = x0; x < x1 - .02; k++) { const long = .95 + .5 * Math.abs(Math.sin(k * 12.9 + row * 4.1)), to = x1 - x - long < .5 ? x1 : x + long; flat(s, { x0: x + gap, x1: to - gap, z0: z0 + row * deep + gap, z1: z0 + (row + 1) * deep - gap }, LAID + .012, STONES[Math.floor(Math.abs(Math.sin(k * 7.3 + row)) * 3.999)]!); x = to; }
+}
 /** gravel, slabs on the ways, a stone edge round each lawn, and the rim one sees from outside */
 export function floor(wet: Shape, s: Shape): void {
-  const { x0, x1, z0, z1 } = GARDEN, ways: Rect[] = [{ x0, x1: TEA.x0, z0: -125.45, z1: -121.9 }, { x0, x1, z0, z1: -141.7 }, { x0: x0, x1: 208.4, z0: -141.7, z1: -125.45 }, { x0: 225.6, x1: STAIR.rail[0], z0: -141.7, z1: TEA.z0 }], rill: Rect = { x0: RILL.x0, x1: RILL.x1, z0: RILL.z - RILL.wide / 2, z1: RILL.z + RILL.wide / 2 }, ground = GARDEN, lawns = LAWNS;
-  for (const w of ways) for (const q of without(w, [rill])) flat(wet, q, LAID, SLAB);
+  const { x0, x1, z0, z1 } = GARDEN, ways: Rect[] = [PATH, { x0, x1, z0, z1: -141.7 }, { x0: x0, x1: 208.4, z0: -141.7, z1: -125.45 }, { x0: 225.6, x1: STAIR.rail[0], z0: -141.7, z1: TEA.z0 }], rill: Rect = { x0: RILL.x0, x1: RILL.x1, z0: RILL.z - RILL.wide / 2, z1: RILL.z + RILL.wide / 2 }, ground = GARDEN, lawns = LAWNS;
+  for (const w of ways) for (const q of without(w, [rill])) flat(wet, q, LAID, w === PATH ? MOSS : SLAB); slabs(wet);
   for (const q of without(ground, [...lawns, ...ways, rill])) flat(wet, q, LAID, GRAVEL);
   for (const l of lawns) { const e = .11; for (const [a, b, c, d] of [[l.x0 - e, l.z0 - e, l.x1 + e, l.z0], [l.x0 - e, l.z1, l.x1 + e, l.z1 + e], [l.x0 - e, l.z0, l.x0, l.z1], [l.x1, l.z0, l.x1 + e, l.z1]] as const) s.box([a, Y - .02, b], [c, Y + .045, d], WHITE, { bevel: .012, skip: 'y' }); }
   s.box([x0 - .12, Y - .62, z0 - .12], [x1 + .12, Y - .004, z1 + .12], WHITE, { skip: 'Yy' }); s.box([x0 - .24, Y - .2, z0 - .24], [x1 + .24, Y - .006, z0], WHITE, { bevel: .03 }); s.box([x0 - .24, Y - .2, z1], [x1 + .24, Y - .006, z1 + .24], WHITE, { bevel: .03 }); s.box([x0 - .24, Y - .2, z0], [x0, Y - .006, z1], WHITE, { bevel: .03 }); s.box([x1, Y - .2, z0], [x1 + .24, Y - .006, z1], WHITE, { bevel: .03 });

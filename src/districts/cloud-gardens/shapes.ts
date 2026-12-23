@@ -7,11 +7,11 @@ import { Shape } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
 import { redBridge } from './bridge';
 import { shut } from './gate';
-import { bamboo, blades, cloudPine, hedge } from './plants';
+import { bamboo, blades, cloudPine, fallen, hedge } from './plants';
 import { STOPS } from './puts';
 import { guards } from './rails';
 import { RAILS, UPPER, WALLS, edges, floor, gate, stairs, stoneLantern, teaHouse } from './stone';
-import { BRIDGE, CLOUDS, END, FLOORS, GATE, HEDGES, LAWNS, PIER, Y } from './where';
+import { BRIDGE, CLOUDS, END, FLOORS, GATE, HEDGES, LAWNS, PATH, PIER, Y } from './where';
 
 export const LANTERNS: readonly (readonly [number, number])[] = [[208.9, -121.5], [217.6, -121.6], [225.2, -121.6], [208.7, -141.3], [224.9, -141.6]];
 interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number }
@@ -27,6 +27,7 @@ export function solidsOf(shut = true): Flat[] {
 }
 export function grown(s: Shape): Green {
   const g = new Green(); CLOUDS.forEach((c, i) => { cloudPine(g, s, i + 1, c.at, Y, c.high, c.lean, 1); }); HEDGES.forEach((h, i) => { hedge(g, s, i + 1, h.from, h.to, Y, h.half, h.high); }); LAWNS.forEach((l, i) => { blades(g, i + 1, l, Y + .01); });
+  fallen(g, 1, PATH, Y + .026, 190);
   // on the shelf behind the garden and beside it, so that the bare rock and the blind backs of the houses there are not seen
   bamboo(g, 1, { x0: 237.2, x1: 241.5, z0: -143, z1: -116 }, 395, 27, 150); bamboo(g, 2, { x0: 207, x1: 227, z0: -114.6, z1: -112.6 }, 395, 24.5, 70); bamboo(g, 3, { x0: 229, x1: 236, z0: -147.6, z1: -145 }, 395, 24, 26);
   // over the landing's block, and over the white wall
