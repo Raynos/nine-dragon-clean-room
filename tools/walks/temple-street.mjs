@@ -13,13 +13,13 @@ const goes = async (w, way) => { for (const [q, s] of way) { const [x, , z] = at
 /** who stands there of a gang, each with his place in the street and how he is; and who fell, and of what */
 const tells = async (w, den, when) => {
   const all = await w.p.evaluate((den) => {
-    const f = window.one.game.fight, log = (window.fallen ??= []); if (!window.hears) { window.hears = true; f.on((e) => { if (e.type === 'kill') log.push([e.foe.den, e.foe.kind, e.cause, e.foe.pos.x.toFixed(1), e.foe.pos.y.toFixed(1), e.foe.pos.z.toFixed(1)].join(' ')); }); }
-    return { men: f.dens.of(den).map((m) => ({ x: m.pos.x, y: m.pos.y, z: m.pos.z, is: [m.kind, 'hp', m.hp, m.alive ? '' : 'dead', m.yielded ? 'yielded' : '', m.awake ? 'awake' : ''].join(' ') })), log };
+    const f = window.one.game.fight, log = (window.fallen ??= []); if (!window.hears) { window.hears = true; f.on((e) => { if (e.type === 'kill') log.push([e.foe.den, e.foe.place, e.cause, e.foe.pos.x.toFixed(1), e.foe.pos.y.toFixed(1), e.foe.pos.z.toFixed(1)].join(' ')); }); }
+    return { men: f.dens.of(den).map((m) => ({ x: m.pos.x, y: m.pos.y, z: m.pos.z, is: [m.kind.id ?? m.kind.name ?? '', 'hp', m.hp, m.alive ? '' : 'dead', m.yielded ? 'yielded' : '', m.awake ? 'awake' : ''].join(' ') })), log };
   }, den);
   w.say(`   ${when}: ${all.men.length} there`, ...all.men.map((m) => `[${m.is}, ${say(m)}]`), 'fallen:', all.log.join('; ') || 'nobody');
 };
 export default [
-  ['arrive', 150, (w) => w.arrives('temple-street/stop')],
+  ['arrive', 150, async (w) => { await w.open(); await tells(w, 'temple-street.robbers', 'before he leaves'); await w.arrives('temple-street/stop'); for (let i = 0; i < 3; i++) { await tells(w, 'temple-street.robbers', 'at the stop'); await w.wait(700); } }],
   ['trade', 25, (w) => w.counter(at(-2.85, 6.5), face(-90), 'gold beater\'s')],
   ['gang', 120, async (w) => { const den = 'temple-street.robbers'; await tells(w, den, 'from the trader'); await w.put(at(-3, 25.4), face(0), 300); for (let i = 0; i < 4; i++) { await tells(w, den, `after ${i} s`); await w.wait(1000); } await w.gang(den, at(-3, 25.4), face(0), { men: 3 }); }],
   ['tea', 25, (w) => w.counter(at(-6.05, 3.4), face(0), 'tea table')],
