@@ -2,21 +2,19 @@
 // straight for each lamp, one also turns off the line, one does nothing on a landing. How it looks, this doesn't say.
 import { describe, expect, it } from 'vitest';
 import type { Beat, Cue, Playing } from '../../pages/one/types';
-import type { Vec } from '../../src/core/hook';
 import { M } from '../../src/metrics';
 import { mission } from '../../src/one/m13';
 import { HUNT, Hunt, type Prey } from '../../src/one/m13/hunt';
-import { FRAME, LANDS, LAST } from '../../src/one/m13/valley';
+import { FRAME } from '../../src/one/m13/valley';
 import { type Bare, open } from './m12-bare';
+import { flier, type Way } from './m13-player';
 
-type Way = Playing & { hunt: Hunt; again: number; on: number; to: Vec };
 const begin = async (g: Bare, id: string, fresh = true): Promise<Way> => (mission.starts[id as never] as Beat)({ game: g, place: g, fresh, tries: 0 } as unknown as Cue) as unknown as Way;
 /** down to the door frame; `turns`: he steers off the line that is drawn to him */
 async function down(turns: boolean): Promise<{ t: number; low: number; hits: number; misses: number; again: number; first: number; most: number }> {
-  const g = await open(mission, 'valley', 13), p = await begin(g, 'glide'), { hero, hand, cam, fight } = g; let first = -1, most = 0, low = 1;
+  const g = await open(mission, 'valley', 13), p = await begin(g, 'glide'), think = flier(g, p, turns), { hero, hand, cam, fight } = g; let first = -1, most = 0, low = 1;
   for (let t = 0; t < 170; t += M.tick) {
-    hand.now += M.tick; hand.move.x = hand.move.y = 0; const { pos } = hero, to = p.to, aim = p.hunt.aim; let yaw = Math.atan2(pos.x - to.x, pos.z - to.z); if (turns && aim && !hero.grounded) yaw += aim.at.x > pos.x ? 0.9 : -0.9; cam.yaw = yaw; hand.move.y = 1; if (hero.grounded && !hand.isHeld('sprint')) hand.press('sprint');
-    const land = LANDS[p.on - 1], edge = land && p.on <= LAST && hero.grounded && pos.z < land.z - land.hz + 0.9; if (edge && !hand.isHeld('jump')) hand.press('jump'); else if (!hero.grounded && hero.st !== 'glide' && hero.vel.y < 1) { if (hand.isHeld('jump') && hand.heldFor('jump') > 0.5) hand.release('jump'); else if (!hand.isHeld('jump')) hand.press('jump'); } else if (hero.grounded && !edge && hand.isHeld('jump')) hand.release('jump');
+    hand.now += M.tick; hand.move.x = hand.move.y = 0; think();
     fight.tick(hand, cam as never); const how = p.tick(M.tick); most = Math.max(most, -hero.vel.y); low = Math.min(low, fight.fighter.hp / fight.fighter.maxHp); if (first < 0 && p.hunt.hits + p.hunt.misses) first = +t.toFixed(1);
     if (how === 'done') { p.stop(); return { t: +t.toFixed(1), low: Math.round(100 * low), hits: p.hunt.hits, misses: p.hunt.misses, again: p.again, first, most: +most.toFixed(1) }; }
   }

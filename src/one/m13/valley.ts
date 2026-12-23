@@ -10,8 +10,9 @@ import { flat, once } from '../m2/talks';
 import { Set4 } from '../m4/build';
 import { FEI, YUN } from '../m4/folk';
 import { P, type Paint } from '../m4/paints';
+import { among } from '../among';
 import { gives } from '../m7/glide';
-import { Standing } from '../standing';
+import { headed, Standing } from '../standing';
 import { HUNT, Hunt } from './hunt';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y + 0.05, z), facing });
@@ -97,10 +98,12 @@ export const glide: Beat = ({ game, fresh }) => {
 };
 
 /** Yun and Fei by the door frame */
-export const waiting = once((game: Game) => { const yun = new Standing(game.scene, YUN, { x: FRAME.x + 2.1, y: 0, z: FRAME.z + 2.6, facing: -1.6 }), fei = new Standing(game.scene, FEI, { x: FRAME.x - 1.7, y: 0, z: FRAME.z + 2.2, facing: 1.6 }); for (const w of [yun, fei]) { game.extras.add(w); w.looks = () => game.hero.pos; } return { yun, fei }; });
+export const waiting = once((game: Game) => { const yun = new Standing(game.scene, YUN, { x: FRAME.x + 2.1, y: 0, z: FRAME.z + 2.6, facing: -1.6 }), fei = new Standing(game.scene, FEI, { x: FRAME.x - 1.7, y: 0, z: FRAME.z + 2.2, facing: 1.6 }); for (const w of [yun, fei]) { game.extras.add(w); w.looks = () => game.hero.pos; } void headed(yun.body, 'yun'); void headed(fei.body, 'fei'); return { yun, fei }; });
 /** Ten past nine: her phone, and one window lights up */
 export const TEN = { do: 1.4, never: 7, lit: 11, over: 13.5 } as const;
 export const tenPast: Beat = ({ game, fresh }) => {
   if (fresh) game.put('door'); const { yun, fei } = waiting(game); let t = 0, n = 0, left = false, word: (() => void) | null = null; SKY.dark = 1; SKY.bo = 0; fei.looks = () => yun.pos; yun.looks = () => fei.pos;
   return { hands: 'walk', skip() { left = true; }, tick(dt) { t += dt; if (n < 1 && t > TEN.do) { n = 1; word = game.says('m13/ten-past.do'); } if (n < 2 && t > TEN.never) { n = 2; word?.(); word = game.says('m13/ten-past.never'); } SKY.bo = t > TEN.lit ? 1 : 0; return left || t > TEN.over ? 'done' : 'on'; }, stop() { word?.(); SKY.bo = 1; yun.looks = fei.looks = () => game.hero.pos; } } as Playing;
 };
+/** They'd believe a knock */
+export const oneWay: Beat = ({ game }) => { game.put('door'); SKY.dark = 1; SKY.bo = 1; return among(game, 'm13/one-way', waiting(game), 'fei'); };
