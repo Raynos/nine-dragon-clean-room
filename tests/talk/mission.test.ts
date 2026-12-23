@@ -131,7 +131,7 @@ it('where no screen stands, what a screen says is a caption, in its place, and t
 describe('the words on a page', () => {
   /** as much of a page as captions need */
   const page = (quest: string, secs = 0) => {
-    const el = (): unknown => { const on = new Set<string>(); return { style: { setProperty: () => {} }, classList: { add: (c: string) => on.add(c), remove: (c: string) => on.delete(c), toggle: (c: string, y: boolean) => (y ? on.add(c) : on.delete(c)), contains: (c: string) => on.has(c) }, setAttribute() {}, append() {}, remove() {}, replaceChildren() {}, textContent: '' }; };
+    const el = (): unknown => { const on = new Set<string>(); return { style: { setProperty: () => {} }, getContext: () => ({ measureText: (t: string) => ({ width: t.length * 10 }) }), classList: { add: (c: string) => on.add(c), remove: (c: string) => on.delete(c), toggle: (c: string, y: boolean) => (y ? on.add(c) : on.delete(c)), contains: (c: string) => on.has(c) }, setAttribute() {}, append() {}, remove() {}, replaceChildren() {}, textContent: '' }; };
     vi.stubGlobal('document', { createElement: el, body: el() }); vi.stubGlobal('innerWidth', 1280); vi.stubGlobal('Image', class { decode() { return Promise.resolve(); } });
     const spoken: string[] = [], voices = { say: (id: string) => { spoken.push(id); return Promise.resolve(secs); }, stop() {}, warm() {} }, log = { lines: [] as unknown[], add(l: unknown) { this.lines.push(l); }, keep() {} };
     const words = new Words(quest, { log, voices } as never);
