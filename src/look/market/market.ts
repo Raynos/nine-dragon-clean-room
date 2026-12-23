@@ -45,13 +45,13 @@ function shade(s: Shape, [x, y, z]: V3, o: { size?: number; cold?: boolean; powe
   turned(s, [x, y - .03, z], [[0, 0], [.03, .01], [.042, .04], [.03, .075], [.015, .1]], { scan: 'plain', tint, glow: .7 }, 8); s.lamp({ at: [x, y - .14, z], colour: o.cold ? COLD : WARM, power: o.power, reach: o.reach, kind: 'lamp' });
 }
 /** the inside of a box, without its ends: what one sees through a doorway */
-function inside(s: Shape, w: number, h: number, z0: number, z1: number, wall: Paint, floor: Paint, roof: Paint): void {
-  s.quad([-w, 0, z0], [w, 0, z0], [w, 0, z1], [-w, 0, z1], floor); s.quad([-w, h, z1], [w, h, z1], [w, h, z0], [-w, h, z0], roof);
+function inside(s: Shape, w: number, h: number, z0: number, z1: number, wall: Paint, floor: Paint | null, roof: Paint): void {
+  if (floor) s.quad([-w, 0, z0], [w, 0, z0], [w, 0, z1], [-w, 0, z1], floor); s.quad([-w, h, z1], [w, h, z1], [w, h, z0], [-w, h, z0], roof);
   s.quad([-w, 0, z0], [-w, 0, z1], [-w, h, z1], [-w, h, z0], wall); s.quad([w, 0, z1], [w, 0, z0], [w, h, z0], [w, h, z1], wall);
 }
 /** a doorway of the hall, its origin the middle of the sill: jambs and a lintel of its own, and behind it so many metres of passage */
-function doorway(s: Shape, deep: number, seed: number): void {
-  const w = ROOM.door.wide / 2, h = ROOM.door.high; inside(s, w, h, 0, -deep, TILE, STONE, RAW);
+function doorway(s: Shape, deep: number, seed: number, wet: Shape | null = null): void {
+  const w = ROOM.door.wide / 2, h = ROOM.door.high; inside(s, w, h, 0, -deep, TILE, wet ? null : STONE, RAW); wet?.quad([-w, 0, 0], [w, 0, 0], [w, 0, -deep], [-w, 0, -deep], STONE);
   for (const a of [-1, 1]) s.box([Math.min(a * w, a * (w + .3)), 0, 0], [Math.max(a * w, a * (w + .3)), h, .1], DARK, { bevel: .02, skip: 'z' }); s.box([-w - .42, h, 0], [w + .42, h + .4, .2], DARK, { bevel: .03, skip: 'z' });
   if (deep < 4) return; const r = dice(seed);
   // the passage bends away at its end: there a lit shop, and on the way a lamp under the ceiling, pipes and a wire
@@ -126,7 +126,7 @@ function outside(s: Shape): void {
 const GREENS = 4, FISH = 5;
 /** the cloths over the northern stalls: where, and which. The lens stays out from under them */
 const AWNINGS = [[-3.45, 'teal'], [2.35, 'red'], [6.7, 'rose'], [11.6, 'red']] as const;
-export const market = (): MarketPlace => atOnce(building());
+export const market = (stair = true): MarketPlace => atOnce(building(stair));
 /** The same, some of it in every picture: while Ho talks, the market is made. `stair`: false where the city has a stair of its own behind the east wall */
 export const marketBetween = (stair = true): Promise<MarketPlace> => between(building(stair));
 function* building(stair = true): Generator<undefined, MarketPlace> {
@@ -134,7 +134,7 @@ function* building(stair = true): Generator<undefined, MarketPlace> {
   // the walls and shops. (What the kit would put on the ground before them stands where the market has its own things)
   for (const p of pieces) { p.hung = p.hung.filter((q) => q.part !== 'stall'); build(p, b, wet); yield; }
   hall(s, wet, b); if (stair) stairs(s); outside(far); yield;
-  for (const [x, z, turn, deep, seed] of [[ROOM.x0, 10, 90, 9, 4], [ROOM.x0, 0, 90, 11, 7], [ROOM.x1, 10, -90, 9, 10], [ROOM.x1, 0, -90, STAIR.x0 - ROOM.x1, 1]] as const) s.at([x, 0, z], turn, () => doorway(s, deep, seed)); yield;
+  for (const [x, z, turn, deep, seed] of [[ROOM.x0, 10, 90, 9, 4], [ROOM.x0, 0, 90, 11, 7], [ROOM.x1, 10, -90, 9, 10], [ROOM.x1, 0, -90, STAIR.x0 - ROOM.x1, 1]] as const) { const lay = (): void => { s.at([x, 0, z], turn, () => doorway(s, deep, seed, stair ? null : wet)); }; if (stair) lay(); else wet.at([x, 0, z], turn, lay); } yield;
   const put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [x, y, z], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
 
   // the stalls, each whole and broken. Stall 5 sells greens, which the catalogue lays on it (place.ts), stall 6 fish. Its table's back is half its depth behind its middle

@@ -159,7 +159,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   let rough: N = mix(mix(relief.b, float(.95), grime.mul(.75)), float(.92), rust);
   rough = mix(rough, float(.62), bare);
   rough = mix(rough, rough.mul(.42).add(.05), film);
-  rough = kept ? mix(mix(float(.22), float(.36), smoothstep(.2, .9, rough)), float(.21), pool) : mix(rough, float(.045), pool);
+  rough = kept ? mix(mix(float(.32), float(.44), smoothstep(.2, .9, rough)), float(.28), pool) : mix(rough, float(.045), pool);
   // slopes that change within a pixel (Tokuyoshi and Kaplanyan)
   const sx: N = dFdx(slope), sy: N = dFdy(slope), wide: N = min(dot(sx, sx).add(dot(sy, sy)).mul(.55), .16).mul(ribs.mul(.9).oneMinus());
   rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1)).mul(ribs.mul(.42).oneMinus());
@@ -175,7 +175,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const { through } = extra;
   if (through) { mat.emissiveNode = Fn(() => own.add(skin.mul(tint).mul(cloud).mul(grime.mul(.5).oneMinus()).mul(through())))(); return mat; }
   // (damp stone breaks the picture up in its own grain: only standing water shows all of it, else the whole floor is one pale sheet)
-  if (extra.damp) { mat.emissiveNode = Fn(() => own.add(extra.damp!(rough, slope).mul(1.6).mul(level).mul(float(1).sub(plain))))(); return mat; }
+  if (extra.damp) { mat.emissiveNode = Fn(() => own.add(extra.damp!(rough.mul(.62), slope.mul(1.7)).mul(1.6).mul(level).mul(float(1).sub(plain))))(); return mat; }
   mat.emissiveNode = extra.mirror ? own.add(extra.mirror(max(rough, mix(float(.36), float(.07), pool)), slope).mul(level).mul(mix(float(.3), float(1), pool)).mul(float(1).sub(plain))) : own;
   return mat;
 }

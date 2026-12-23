@@ -73,8 +73,8 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   const step = (dt: number): void => {
     clock += dt; const { pos } = game.hero, him = { x: pos.x - at.x, y: pos.y - at.y, z: pos.z - at.z }, eyes = { x: pos.x, y: pos.y + 1.5, z: pos.z }; calm.tick(dt, him); calm.t = -1;
     stand.forEach((p, i) => { const s = calm.people[i]; p.pos.x = at.x + s.x; p.pos.z = at.z + s.z; p.facing = s.facing; p.pose = serves.get(i)?.pose ?? talks(i, clock) ?? s.pose; });
-    const others = [...calm.people, ...eats, ...goes, lamp];
-    goes.forEach((g, i) => { g.tick(dt, others, him); const p = walk[i]; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; const goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.doing = goesOn ? 'walk' : 'stand'; p.holds = WAYS[i].holds ?? []; p.pose = goesOn ? (p.holds.includes('pack') ? 'strap' : p.holds.includes('bag') ? 'bag' : null) : WAYS[i].rests ?? 'fold'; });
+    const others = [...calm.people, ...eats, ...goes, lamp], { position: eye } = game.camera, lens = [0.35, 0.6, 0.85].map((k) => ({ x: him.x + (eye.x - pos.x) * k, z: him.z + (eye.z - pos.z) * k }));
+    goes.forEach((g, i) => { g.tick(dt, others, him, lens); const p = walk[i]; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; const goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.doing = goesOn ? 'walk' : 'stand'; p.holds = WAYS[i].holds ?? []; p.pose = goesOn ? (p.holds.includes('pack') ? 'strap' : p.holds.includes('bag') ? 'bag' : null) : WAYS[i].rests ?? 'fold'; });
     for (const p of all) p.look = Math.hypot(p.pos.x - pos.x, p.pos.y - pos.y, p.pos.z - pos.z) < NOTICED && Math.sin(clock * 0.5 + p.who.seed) > -0.2 ? eyes : null;
     fong.tick(dt);
   };

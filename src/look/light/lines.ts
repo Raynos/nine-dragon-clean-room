@@ -27,3 +27,5 @@ export function lines(lamps: readonly (Pick<Lamp, 'at' | 'colour' | 'power' | 'r
     return sum.min(vec3(1.2));
   };
 }
+/** The `most` strongest of a street's lamps and signs, for `lines` (what lights a room lies in no paving) */
+export const strongest = (lamps: readonly Lamp[], most = 16): (Lamp & { wide: number })[] => lamps.filter((l) => l.kind !== 'room').sort((a, b) => b.power - a.power).slice(0, most).map((l) => ({ ...l, wide: l.kind === 'sign' ? .7 : .22 }));

@@ -32,6 +32,12 @@ describe('the people who go through the night market', () => {
     for (const [i, { stops }] of WAYS.entries()) for (let k = 0; k < stops.length - 1; k++) for (let t = 0; t <= 1; t += 0.02) if (near(stops[k][0] + (stops[k + 1][0] - stops[k][0]) * t, stops[k][1] + (stops[k + 1][1] - stops[k][1]) * t)) { faults.push(`${i}.${k}`); break; }
     expect(faults).toEqual([]);
   });
+  it('keeps whoever goes there out of the picture between the lens and him', () => {
+    const all = WAYS.map((w, i) => new Walker(w, 1210 + i * 17)), him = { x: 4, z: -0.6 }, lens = [1.2, 2.1, 3].map((d) => ({ x: him.x + d, z: him.z })); let near = 0, plain = 0; const other = WAYS.map((w, i) => new Walker(w, 1210 + i * 17));
+    const stands = (w: Walker): boolean => Math.abs(w.z - him.z) < 0.6 && w.x > him.x + 0.9 && w.x < him.x + 3.2;
+    for (let t = 0; t < 180 * 60; t++) { for (const w of all) { w.tick(1 / 60, all, him, lens); if (stands(w)) near++; } for (const w of other) { w.tick(1 / 60, other, him); if (stands(w)) plain++; } }
+    expect(plain).toBeGreaterThan(0); expect(near).toBeLessThan(plain * 0.35);
+  });
   it('lets them all come round in five minutes, past each other and past him in the aisle', () => {
     const all = WAYS.map((w, i) => new Walker(w, 1210 + i * 17)), him = { x: 1, z: -0.6 }, gone = all.map(() => 0); let worst = 0;
     for (let t = 0; t < 300 * 60; t++) { all.forEach((w, i) => { w.tick(1 / 60, all, him); gone[i] += Math.hypot(w.vx, w.vz) / 60; if (inside(w.x, w.z)) worst++; expect(Number.isFinite(w.x + w.z)).toBe(true); }); }

@@ -17,8 +17,8 @@ export class Steam {
     // it leans and widens as it rises; two sizes of cloud go up through it, the small ones faster
     const lean = mx_noise_float(vec2(y.mul(1.3).sub(this.t.mul(.35)), seed)).mul(y).mul(.3), off = x.sub(.5).sub(lean).abs(), wide = mix(float(.13), float(.4), y);
     const big = mx_noise_float(vec3(x.mul(2.2).add(seed), y.mul(2.6).sub(this.t.mul(.55)), this.t.mul(.12))), small = mx_noise_float(vec3(x.mul(6).add(seed), y.mul(6.5).sub(this.t.mul(1)), this.t.mul(.2)));
-    const body = smoothstep(wide, wide.mul(.15), off), cloud = smoothstep(float(-.35), float(.6), big.mul(.7).add(small.mul(.4)));
-    by.colorNode = mix(vec3(1, .75, .5), vec3(.4, .47, .59), smoothstep(.1, .8, y)).mul(.85); by.opacityNode = body.mul(cloud).mul(smoothstep(0, .08, y)).mul(float(1).sub(y).pow(1.2)).mul(.85);
+    const body = smoothstep(wide, wide.mul(.15), off), cloud = smoothstep(float(-.3), float(.3), big.mul(.7).add(small.mul(.4)));
+    by.colorNode = mix(vec3(1, .75, .5), vec3(.4, .47, .59), smoothstep(.1, .8, y)).mul(1.25); by.opacityNode = body.mul(cloud).mul(smoothstep(0, .08, y)).mul(float(1).sub(y).pow(1.1));
     const g = new THREE.PlaneGeometry(WIDE, HIGH); g.translate(0, HIGH / 2, 0); this.mesh = new THREE.InstancedMesh(g, by, POTS.length); this.mesh.name = 'steam'; this.mesh.frustumCulled = false;
   }
   /** each turns its broad side to the lens, which is told in the world's metres */
