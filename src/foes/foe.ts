@@ -46,6 +46,8 @@ const LIVE = 0.1;
 
 /** from this level on a friend begins his blow at once when the hero has turned one aside */
 const ANSWERS = 10;
+/** s: whoever is held for longer than that is held until he is let go */
+const WAITS = 1e6;
 
 export class Foe {
   readonly kind: Kind & { id: KindId };
@@ -261,7 +263,9 @@ export class Foe {
 
   get alive(): boolean { return this.st !== 'dead'; }
   /** the hero can hurt it, hook it, aim at it */
-  get open(): boolean { return !this.yielded && this.st !== 'dead' && this.st !== 'home'; }
+  get open(): boolean { return !this.yielded && !this.waits && this.st !== 'dead' && this.st !== 'home'; }
+  /** Held until somebody speaks to him, as a district's head is: no blow finds him. (A gang fought two steps from Fok, a stray blow woke him where he might not move, and whoever had struck was in a fight for good) */
+  get waits(): boolean { return this.heldT > WAITS; }
   get chest(): Vec { return { x: this.pos.x, y: this.pos.y + this.kind.height * 0.65, z: this.pos.z }; }
   get guarding(): boolean { return !!this.kind.guard && !this.gaping && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
 
@@ -957,7 +961,7 @@ export class Foe {
   private weak: Weak | null = null;
   /** the head of a district: his plate says so (src/zone/heads.ts) */ warden = false;
   private takes(b: Blow): { amount: number; blocked: boolean; killed: boolean } {
-    if (this.yielded) return { amount: 0, blocked: true, killed: false };
+    if (this.yielded || this.waits) return { amount: 0, blocked: true, killed: false };
     const own = b.finish ? null : this.mind?.blow?.(b);
     if (own) { b = { ...b, ...own }; this.weak = own.weak ?? null; }
     const f = this.fight;

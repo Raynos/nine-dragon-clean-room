@@ -37,6 +37,10 @@ describe('a head of a district', () => {
   it('waits until he is spoken to, and then it is about it', async () => {
     expect([t.word, t.marks, t.asked.length]).toEqual(['Talk to Him', 1, 1]); const foe = t.r.fight.foes[0]!; t.r.run(2); expect(foe.awake && foe.act).toBeFalsy(); t.press(); expect(t.lens, 'a talk has its lens, or the hero stands before whoever speaks').toBe(true); await t.ticks(0.2); expect(t.talks).toEqual(['him/before']); expect(foe.awake).toBe(true); expect(t.word).toBeUndefined(); expect(t.plays).toBe(true);
   });
+  it('takes no blow before that, and nobody who strikes there is in a fight with him', () => {
+    const foe = t.r.fight.foes[0]!, full = foe.hp; expect(foe.open).toBe(false); foe.hit({ weapon: 'jian', move: 'x', amount: 500, poise: 50, knock: 0, dx: 0, dz: 1, heavy: true } as never); t.r.run(.5); expect([foe.hp, foe.awake]).toEqual([full, false]);
+    t.press(); return t.ticks(0.2).then(() => { expect(foe.open).toBe(true); });
+  });
   it('beats him: he gets up at the way in, and is met with the other word by somebody a little kinder', async () => {
     t.press(); await t.ticks(0.2); t.r.fight.remove(t.r.fight.foes[0]!); await t.ticks(0.2); expect(t.put.length).toBe(1); expect(t.asked.map((a) => a.tries)).toEqual([0, 1]); expect(t.word).toBe('Fight Him'); expect(t.ends.length).toBe(1); t.press(); await t.ticks(0.2); expect(t.talks).toEqual(['him/before', 'him/again']);
   });
