@@ -5,7 +5,7 @@ import { people } from '../../src/districts/foundry/people';
 import { shapes, solidsOf } from '../../src/districts/foundry/shapes';
 import { card } from '../../src/districts/foundry/card';
 import { zone } from '../../src/districts/foundry/zone';
-import { CHANNEL, DEEP, GLOWS, GRILLE, SHOPS, outOf, spot } from '../../src/districts/foundry/where';
+import { CHANNEL, DEEP, FURNACE, GLOWS, GRILLE, SHOPS, outOf, spot } from '../../src/districts/foundry/where';
 
 test('the melt comes down the channel, stays while it runs and has cooled before the next pour', () => {
   const far = CHANNEL.to - CHANNEL.from, there = far / POUR.speed;
@@ -22,7 +22,7 @@ test('nobody stands or walks in what is solid or in the melt, and the grille lie
   expect(GRILLE.q - GRILLE.half - .1).toBeGreaterThan(CHANNEL.q + CHANNEL.half + CHANNEL.kerb + .5); const [x, , z] = spot(GRILLE.s, GRILLE.q); expect(hit({ x, z }, 1)).toBe(false);
 });
 test('the melt\'s lamps are the first of the street, and all of it is light enough for a phone', () => {
-  const s = shapes({ phone: false }); GLOWS.forEach((g, i) => { expect(s.lamps[i]!.at[0]).toBeCloseTo(spot(g.s, g.q)[0], 5); });
+  const s = shapes({ phone: false }); GLOWS.forEach((g, i) => { expect(s.lamps[i]!.at[0]).toBeCloseTo(spot(g.s, g.q)[0], 5); }); const [fx, , fz] = spot(FURNACE.s, FURNACE.q), f = s.lamps[GLOWS.length]!.at; expect(Math.hypot(f[0] - fx, f[2] - fz)).toBeLessThan(3);
   const n = Object.values(s.look.shapes).reduce((a, q) => a + q.triangles, 0) + s.look.wet!.triangles; expect(n).toBeGreaterThan(20_000); expect(n).toBeLessThan(400_000); expect(s.lamps.length).toBeLessThan(40);
 });
 test('the tap opened by hand begins a new pour, closed it ends this one, and by itself it opens again', () => {

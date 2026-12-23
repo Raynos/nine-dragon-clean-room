@@ -16,7 +16,7 @@ export async function load({ phone, done }: Asked): Promise<Looks> {
     ...drawn, zone, things: [melt.group, ...(put?.things ?? []), ...(after ? [after.group] : [])], draw(dt) { passes(dt); melt.draw(dt); put?.draw(dt); },
     shows(name, how) { if (name !== 'foundry.tap') return false; tap(how === 'on'); return true; },
     // (the melt's lamps are the first of its list)
-    burns(tint) { GLOWS.forEach((g, i) => { const h = heat(g.u), k = g.power * light(h), [r, y, b] = colour(h); tint(i, r * k, y * k, b * k); }); },
+    burns(tint) { GLOWS.forEach((g, i) => { const h = heat(g.u), k = g.power * light(h), [r, y, b] = colour(h); tint(i, r * k, y * k, b * k); }); const f = 14 + 34 * light(heat(0)); /* (and the furnace's mouth, right after them) */ tint(GLOWS.length, f, f * .42, f * .13); },
     begin: scorches, end: () => { melt.end(); after?.end(); },
   };
 }
