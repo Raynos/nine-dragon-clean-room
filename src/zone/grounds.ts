@@ -21,6 +21,7 @@ import type { WayOut } from './open/ways';
 import type { RaceAt } from '../life/race-posts';
 import type { RoundAt } from '../life/rivets';
 import type { BreathAt } from '../life/breaths';
+import type { HomeAt } from '../life/home-kept';
 import type { Gambling } from '../life/table-look';
 import type { Visit } from './visit';
 
@@ -44,7 +45,7 @@ export interface Ground {
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
   /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** its rounds: a row of rivets, the bad one found by ear (src/zone/open/rounds.ts) */ rounds?: readonly RoundAt[]; /** a bed whose machine has stopped: he breathes for whoever lies there, by hand and on the beat (src/zone/open/breaths.ts) */ breaths?: readonly BreathAt[]; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[];
   /** what he pulls and lets go again, by a hold (src/zone/open/levers.ts); `show`: the name its own look knows it by, `on` and `off` */ levers?: readonly { id: string; at: Vec; /** m */ reach?: number; /** s */ hold?: number; /** the word that pulls it */ on: string; /** the word that lets it go */ off: string; show: string }[];
-  /** who lives there (src/zone/open/people.ts) */ people?: People;
+  /** who lives there (src/zone/open/people.ts) */ people?: People; /** a room of his own, with a shelf for what he has found (src/zone/open/home.ts) */ home?: HomeAt;
 }
 export interface Rare extends Round { name: string; level: number; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }
 export const eliteOf = (f: Pick<DenFoe, 'kind' | 'own' | 'variant'>): boolean => !!(f.own ? f.own.elite : f.variant ? variantKind(f.variant).elite : KINDS[f.kind].elite);
