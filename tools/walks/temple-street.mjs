@@ -13,7 +13,7 @@ const goes = async (w, way) => { for (const [q, s] of way) { const [x, , z] = at
 /** who stands there of a gang, each with his place in the street and how he is; and who fell, and of what */
 const tells = async (w, den, when) => {
   const all = await w.p.evaluate((den) => {
-    const f = window.one.game.fight, log = (window.fallen ??= []); if (!window.hears) { window.hears = true; f.on((e) => { if (e.type === 'kill') log.push([e.foe.den, e.foe.place, e.cause, e.foe.pos.x.toFixed(1), e.foe.pos.y.toFixed(1), e.foe.pos.z.toFixed(1)].join(' ')); }); }
+    const f = window.one.game.fight, log = (window.fallen ??= []); if (!window.hears) { window.hears = true; f.on((e) => { if (e.type === 'kill') { const { foe } = e, p = foe.pos, n = f.nav, h = f.hero.pos, near = (r) => { const q = n.nearest(p, r); return q ? Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z).toFixed(1) : 'none'; }; log.push([foe.den, foe.place, e.cause, 'at', p.x.toFixed(1), p.y.toFixed(1), p.z.toFixed(1), 'state', foe.st, 'time', f.time.toFixed(2), 'map within 4:', near(4), 'within 20:', near(20), 'cells', (n.loaded ?? []).join('|'), 'ready', f.ready(p), 'he', h.x.toFixed(0), h.y.toFixed(0), h.z.toFixed(0)].join(' ')); } }); }
     return { men: f.dens.of(den).map((m) => ({ x: m.pos.x, y: m.pos.y, z: m.pos.z, is: [m.kind.id ?? m.kind.name ?? '', 'hp', m.hp, m.alive ? '' : 'dead', m.yielded ? 'yielded' : '', m.awake ? 'awake' : ''].join(' ') })), log };
   }, den);
   w.say(`   ${when}: ${all.men.length} there`, ...all.men.map((m) => `[${m.is}, ${say(m)}]`), 'fallen:', all.log.join('; ') || 'nobody');
@@ -45,5 +45,5 @@ export default [
     const was = v; const [x, , z] = at(-6.6, -11.9); await w.e.walk(x, z, 0.5, 5); v = await w.until((q) => q.use, 4); if (!w.check('the chest up there can be opened', !!v.use, w.text(v))) return; await w.key('KeyE'); v = await w.until((q) => q.xp > was.xp || q.level > was.level, 6); w.check('it gives something', v.xp > was.xp || v.level > was.level, `xp ${was.xp} to ${v.xp}`);
     await goes(w, [[1, -11.4]]); v = await w.is(); w.check('and he is down again', own(v).y < 0.4 && v.hp > 0, say(v));
   }],
-  ['leaps', 60, async (w) => { for (const [what, q, s] of [['the rail of the court', 3.6, -1.5], ['the rail of the shelf', 3, -13], ['the rail at its end', 2, -27.4], ['the rail of the hollow', 2.4, 21.5]]) await w.leaps(what, at(q, s), face(90), 109); }],
+  ['leaps', 75, async (w) => { for (const [what, q, s] of [['the rail of the court', 3.6, -1.5], ['the rail of the shelf', 3, -13], ['the rail at its end', 2, -27.4], ['the rail of the hollow', 2.4, 21.5]]) await w.leaps(what, at(q, s), face(90), 109); /* (two places where a count without the street's own rule for its rail found a way down) */ await w.leaps('the rail by the first column, askew', [-116, 110.1, 4.5], Math.PI / 2, 109); await w.leaps('the rail behind the fans, askew', [-106.5, 110.1, -12], Math.PI / 2, 109); }],
 ];
