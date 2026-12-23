@@ -42,6 +42,8 @@ class Foot {
   flew = false;
   /** how much of the way he goes the one he pushes off from still goes with him: it comes down, and stays behind till the leg is straight */
   along = 1;
+  /** he stops himself on it, out of his walk, as a blow begins: see BRACE */
+  brace = false;
   constructor(readonly side: Side, readonly sx: number) {}
 }
 
@@ -157,6 +159,8 @@ const BENT = 0.985;
 const COMES = 0.05;
 /** a foot that only comes after the body in a blow: half a stance behind */
 const FOLLOW: Record<Side, readonly [number, number, number]> = { L: [0.15, -0.3, 0.35], R: [-0.15, -0.3, -0.35] };
+/** the foot he stops himself on when a blow begins out of his walk: so far before his hips (of 1.75 m), further for each m/s he still has, in so many s */
+const BRACE = { on: 0.16, by: 0.12, in: 0.16 } as const;
 /** the same for one whose left foot leads: it stays ahead of him, also when the next punch begins before it was home */
 const LEADS: typeof FOLLOW = { L: [0.13, 0.12, 0], R: [-0.15, -0.3, -0.45] };
 /** how fast he gets up out of a blow once the fight has let go of it, as a share of the pace it had */
@@ -1032,6 +1036,18 @@ export class Animator {
   private blowFeet(dt: number, st: HeroState, b: { clip: Blow; u: number; ahead: number }, gnd: (x: number, z: number) => number) {
     const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing), s = this.s, dash = Math.hypot(st.vel.x, st.vel.z);
     this.wasMoving = false;
+    // Out of a walk a blow finds both his feet behind him a moment later, and nothing under his hips. So he stops himself on one: the one still
+    // coming forward, else the one that is to step in, and the other stands behind him and takes his weight.
+    const comes = st.vel.x * sinF + st.vel.z * cosF, far = (f: Foot): number => (f.x - st.pos.x) * sinF + (f.z - st.pos.z) * cosF;
+    if (!b.clip.braces || b.u >= 0.55) this.feet.L.brace = this.feet.R.brace = false;
+    else if (b.u < 0.45 && !this.feet.L.brace && !this.feet.R.brace) {
+      const to = b.clip.steps.find((x) => x.from >= 0.5 && x.from < 1 && x.at !== 'home' && x.at[1] > 0)?.foot ?? (far(this.feet.L) < far(this.feet.R) ? 'L' : 'R'), f = this.feet[to], other = this.feet[to === 'L' ? 'R' : 'L'];
+      // (the one he pushes off from lies on the floor long before it counts as down: only one that is itself on its way to a place in front holds this back)
+      const helps = !other.planted && !other.flew && !!other.step && other.step.at !== 'home' && other.step.at[1] > 0;
+      if (f.planted ? !helps && Math.max(far(f), far(other)) < b.ahead + (comes > 0.6 ? 0.05 : 0) * s : comes > 0.6 && !f.step && far(other) < b.ahead + 0.3 * s) {
+        f.brace = true; f.catch = BRACE.in; f.step = null; f.drawn = f.flew = false; f.planted = false; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope;
+      }
+    }
     for (const sd of SIDES) {
       const f = this.feet[sd], ox = f.x, oz = f.z, stood = f.planted;
       let last: Step | null = null;
@@ -1043,6 +1059,8 @@ export class Animator {
       // (the rear foot, as a blow begins in the middle of a stride: it is the one he pushes off from. In the air it comes straight down, on the floor it stays there while the other has not landed)
       const rear = b.clip.steps.some((step) => step.foot === sd && step.drag), other = this.feet[sd === 'L' ? 'R' : 'L'];
       if (rear && last && last !== f.step && !early && !last.drag && last.to < 1 && f.planted && !other.planted && other.flew) f.step = last;
+      // (he has stopped himself on the other one: this one stays behind him, whatever the clip wanted in front)
+      else if (last && last !== f.step && !early && other.brace && f.planted && last.from < 0.5 && last.at !== 'home' && last.at[1] > 0) f.step = last;
       else if (last && last !== f.step && !early) {
         const [left, on] = this.stepTo(sd, last, st), off = Math.hypot(st.pos.x + (cosF * left + sinF * on) * s - f.x, st.pos.z + (cosF * on - sinF * left) * s - f.z);
         f.step = last; f.catch = 0;
@@ -1055,8 +1073,8 @@ export class Animator {
       if (!f.planted) {
         if (f.flew) { if (rear && b.u < 1) f.along *= STAYS ** (dt * 60); f.fx += this.goneX * f.along; f.fz += this.goneZ * f.along; }
         // where it is to stand: its step's place, or for a foot that only follows, half a stance behind
-        const at = f.step ? this.stepTo(sd, f.step, st) : (st.leads ? LEADS : FOLLOW)[sd], own = f.catch > 0;
-        const u = own ? 1 - Math.max(0, f.catch - dt) / BLEND.catch : clamp((b.u - f.step!.from) / (f.step!.to - f.step!.from), 0, 1), e = ease(u);
+        const at = f.step ? this.stepTo(sd, f.step, st) : f.brace ? ([f.sx * 0.15, b.ahead / s + BRACE.on + BRACE.by * Math.max(0, comes), f.sx * 0.1] as const) : (st.leads ? LEADS : FOLLOW)[sd], own = f.catch > 0;
+        const u = own ? 1 - Math.max(0, f.catch - dt) / (f.brace && !f.step ? BRACE.in : BLEND.catch) : clamp((b.u - f.step!.from) / (f.step!.to - f.step!.from), 0, 1), e = ease(u);
         if (own) f.catch -= dt;
         f.u = u; f.lift = (f.step?.lift ?? 0.06) * s;
         // (down before he is there himself: it stands where it will be right for him once he has come to rest over it)

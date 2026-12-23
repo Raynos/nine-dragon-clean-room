@@ -61,9 +61,8 @@ export function thingOf(kind: string, body: Hero): Thing {
     case 'student': case 'senior': case 'dashsword': gripR.add(shortSword(s, 0.76)); break;
     // (the points come out below his fists)
     case 'knives': for (const on of [gripR, gripL]) { const k = shortSword(s, 0.24); k.rotation.x = Math.PI; on.add(k); } break;
-    case 'tollgun': gripR.add(tollGun(s)); break;
-    case 'rifle': gripR.add(carbine(s)); break;
-    case 'marksman': gripR.add(longRifle(s)); break;
+    // (his palm comes to them from below: so their upper side is where a blade has its edge)
+    case 'tollgun': case 'rifle': case 'marksman': { const gun = kind === 'rifle' ? carbine(s) : kind === 'marksman' ? longRifle(s) : tollGun(s); gun.rotation.y = Math.PI; gripR.add(gun); break; }
     case 'spear': gripR.add(spear(s)); break;
     case 'lampbreaker': rod(-0.62, 1.35, 0.017, WOOD, 0.015); add(new THREE.BoxGeometry(0.02 * s, 0.03 * s, 0.16 * s), 1.33, STEEL, gripR, 0.07); break;
     case 'torch': rod(-0.3, 1.02, 0.016); rod(1, 1.1, 0.026, STEEL, 0.018); break;
