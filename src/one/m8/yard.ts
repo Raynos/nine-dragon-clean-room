@@ -24,7 +24,7 @@ export const SMOKE = { mesh: null as THREE.Object3D | null, light: { value: 0 },
 export const FALLS = 'the coil that falls', WATER = 'the water in the trough';
 
 /** soft noise that goes on over its edges: what tears the smoke */
-function clouds(): THREE.Texture {
+export function clouds(): THREE.Texture {
   const n = 64, d = new Uint8Array(n * n * 4), r = dice(83), grids = [4, 8, 16].map((g) => ({ g, v: Array.from({ length: g * g * 2 }, () => r()) })), soft = (k: number): number => k * k * (3 - 2 * k);
   const one = ({ g, v }: (typeof grids)[number], x: number, y: number, c: number): number => { const a = (x / n) * g, b = (y / n) * g, i = Math.floor(a), j = Math.floor(b), u = soft(a - i), w = soft(b - j), q = (p: number, o: number): number => v[((o % g) * g + (p % g)) * 2 + c]; return (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - w) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * w; };
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; for (const c of [0, 1]) d[i + c] = 255 * (0.5 * one(grids[0], x, y, c) + 0.3 * one(grids[1], x, y, c) + 0.2 * one(grids[2], x, y, c)); d[i + 3] = 255; }
