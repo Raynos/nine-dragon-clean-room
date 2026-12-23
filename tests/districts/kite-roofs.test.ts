@@ -14,7 +14,8 @@ import { people } from '../../src/districts/kite-roofs/people';
 import { COURSE } from '../../src/districts/kite-roofs/race';
 import { FOOT, zone } from '../../src/districts/kite-roofs/zone';
 import { Dash } from '../../src/life/dash';
-import { LOFTS, NETS, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
+import { THINGS, bodies } from '../../src/districts/kite-roofs/things';
+import { LOFTS, NETS, PLANKS, softsOf, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { M } from '../../src/metrics';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { undress } from '../../src/zone/city/undress';
@@ -38,10 +39,12 @@ function city(): Solid[] {
     box(142, 162, 300, 455, -166, -144), box(136, 164, 300, 412, -136, -112), box(136, 170.1, 300, 457, -189, -179),
   ];
 }
+/** what the district itself puts there */
+const ours = (): Solid[] => [...solidsOf(), ...bodies()];
 interface Flown { /** his feet, tick by tick */ path: { x: number; y: number; z: number }[]; log: string[]; at: string[]; h: Climber; grounds: number; low: number }
 /** `by`: from gust to gust, with the stick alone once he is in the air */
 async function flies(from: { x: number; y: number; z: number }, by: readonly string[], end: { x: number; z: number }, secs = 60): Promise<Flown> {
-  const place = new Place(await Physics.create(), { solids: [...city(), ...solidsOf()], anchors: [], updrafts: [], labels: [], spawn: from }); blows(place); place.phys.step(); place.phys.refreshQueries();
+  const place = new Place(await Physics.create(), { solids: [...city(), ...ours()], anchors: [], updrafts: [], labels: [], spawn: from }); blows(place); place.phys.step(); place.phys.refreshQueries();
   const h = new Climber(place, from, 0); h.catches.add('kite-roofs', softsOf()); const pad = new CodePad(), look = { yaw: 0, pitch: 0 }, log: string[] = [], at: string[] = [], path: Flown['path'] = []; let n = 0, grounds = 0, flew = false, low = Infinity; h.umbrella = true;
   const step = (): void => { pad.now += M.tick; const st = h.st; h.tick(pad, look); place.phys.step(); if (h.st !== st) log.push(`${pad.now.toFixed(1)} ${st} to ${h.st} at ${h.pos.x.toFixed(1)} ${h.pos.y.toFixed(1)} ${h.pos.z.toFixed(1)}`); };
   for (let i = 0; i < 60; i++) step();
@@ -68,7 +71,7 @@ const inside = (b: Pick<Solid, 'x' | 'y' | 'z' | 'hx' | 'hy' | 'hz' | 'rot'>, x:
   const a = 2 * Math.atan2(b.rot?.y ?? 0, b.rot?.w ?? 1), dx = x - b.x, dz = z - b.z; return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < b.hx + by && Math.abs(y - b.y) < b.hy && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < b.hz + by;
 };
 describe('the irons of the Kite Roofs', () => {
-  const all = [...city(), ...solidsOf(), ...softsOf()];
+  const all = [...city(), ...ours(), ...softsOf()];
   it('hang free, and set him down on a floor with room for a man', () => {
     for (const h of hooks) {
       const a = h.turn * Math.PI / 180, x = h.at[0] + Math.sin(a) * h.in!, z = h.at[2] + Math.cos(a) * h.in!;
@@ -86,7 +89,7 @@ describe('the net of the Kite Roofs', () => {
   const HIGH = 40, over = { x: 164.8, z: -150 };
   /** he falls from so high over the net, with the umbrella shut */
   async function falls(before: (h: Climber) => void): Promise<Climber> {
-    const from = { ...over, y: NET + HIGH }, place = new Place(await Physics.create(), { solids: [...city(), ...solidsOf()], anchors: [], updrafts: [], labels: [], spawn: from }), h = new Climber(place, from, 0), pad = new CodePad(); before(h); place.phys.step(); place.phys.refreshQueries();
+    const from = { ...over, y: NET + HIGH }, place = new Place(await Physics.create(), { solids: [...city(), ...ours()], anchors: [], updrafts: [], labels: [], spawn: from }), h = new Climber(place, from, 0), pad = new CodePad(); before(h); place.phys.step(); place.phys.refreshQueries();
     for (let t = 0; t < 8 && !h.dead; t += M.tick) { pad.now += M.tick; h.tick(pad, { yaw: 0, pitch: 0 }); place.phys.step(); if (h.grounded && t > 1) break; } return h;
   }
   it('takes a fall of forty metres, and does so again when the district has gone and come back', async () => {
@@ -97,14 +100,14 @@ describe('the net of the Kite Roofs', () => {
     const h = await falls((x) => { x.catches.add('kite-roofs', softsOf()); x.catches.drop('kite-roofs'); }); expect(h.catches.softs).toHaveLength(0); expect(h.pos.y).toBeLessThan(NET - 5);
   });
   it('lets him go on falling when it is taken away under him, and is never there twice', async () => {
-    const from = { ...over, y: NET + 3 }, place = new Place(await Physics.create(), { solids: [...city(), ...solidsOf()], anchors: [], updrafts: [], labels: [], spawn: from }), h = new Climber(place, from, 0), pad = new CodePad(), runs = (secs: number): void => { for (let t = 0; t < secs; t += M.tick) { pad.now += M.tick; h.tick(pad, { yaw: 0, pitch: 0 }); place.phys.step(); } };
+    const from = { ...over, y: NET + 3 }, place = new Place(await Physics.create(), { solids: [...city(), ...ours()], anchors: [], updrafts: [], labels: [], spawn: from }), h = new Climber(place, from, 0), pad = new CodePad(), runs = (secs: number): void => { for (let t = 0; t < secs; t += M.tick) { pad.now += M.tick; h.tick(pad, { yaw: 0, pitch: 0 }); place.phys.step(); } };
     h.catches.add('kite-roofs', softsOf()); h.catches.add('kite-roofs', softsOf()); expect(h.catches.softs).toHaveLength(NETS.length);
     runs(3); expect(h.grounded).toBe(true); expect(h.pos.y).toBeCloseTo(NET, 0);
     h.catches.drop('kite-roofs'); runs(1); expect(h.pos.y).toBeLessThan(NET - 3);
   });
 });
 describe('the people of the Kite Roofs', () => {
-  const all = [...city(), ...solidsOf()], floor = (p: { x: number; y: number; z: number }): boolean => all.some((b) => inside(b, p.x, p.y - .12, p.z)), free = (p: { x: number; y: number; z: number }): boolean => !all.some((b) => inside(b, p.x, p.y + 1, p.z, .25));
+  const all = [...city(), ...ours()], floor = (p: { x: number; y: number; z: number }): boolean => all.some((b) => inside(b, p.x, p.y - .12, p.z)), free = (p: { x: number; y: number; z: number }): boolean => !all.some((b) => inside(b, p.x, p.y + 1, p.z, .25));
   it('are a dozen or more, each on a floor with room, and never in a rising wind', () => {
     expect(people.stands.length + people.rounds.length).toBeGreaterThanOrEqual(12);
     for (const s of people.stands) expect([s.id, floor(s.at), free(s.at), GUSTS.some((g) => Math.hypot(g.x - s.at.x, g.z - s.at.z) < g.r)]).toEqual([s.id, true, true, false]);
@@ -141,11 +144,22 @@ describe('what there is to do on the Kite Roofs', () => {
     expect(dash.missed).toBe(0); expect(dash.next).toBe(COURSE.gates.length); expect(dash.over?.medal).not.toBeNull();
   });
   it('the gang stands on the street with room, away from where he comes in, drinks tea or meets people', () => {
-    const all = [...city(), ...solidsOf()], camp = zone.camps[0]!, far = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
+    const all = [...city(), ...ours()], camp = zone.camps[0]!, far = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
     for (const m of camp.bands.flat()) { const p = m.at; expect(all.some((b) => inside(b, p.x, p.y - .2, p.z))).toBe(true); expect(all.some((b) => inside(b, p.x, p.y + 1, p.z, .3))).toBe(false); expect(p.x > camp.box.min.x && p.x < camp.box.max.x && p.z > camp.box.min.z && p.z < camp.box.max.z).toBe(true); for (const q of ['tea', 'stop', 'rise', 'end'] as const) expect(far(p, zone.spots![q]!.at), q).toBeGreaterThan(11); }
     for (const p of [...people.stands.map((s) => s.at), ...people.rounds.flatMap((r) => r.along)]) if (Math.abs(p.y - STREET) < 1) expect(far(p, FOOT)).toBeGreaterThan(9);
   });
   it('what is hidden lies on a floor, and the look-out has room', () => {
-    const all = [...city(), ...solidsOf(), ...softsOf()]; for (const f of [...zone.finds!.hidden, ...zone.finds!.views]) { const p = f.on!.at; expect([f.id, all.some((b) => inside(b, p.x, p.y - .12, p.z)), all.some((b) => inside(b, p.x, p.y + 1, p.z, .3))]).toEqual([f.id, true, false]); }
+    const all = [...city(), ...ours(), ...softsOf()]; for (const f of [...zone.finds!.hidden, ...zone.finds!.views]) { const p = f.on!.at; expect([f.id, all.some((b) => inside(b, p.x, p.y - .12, p.z)), all.some((b) => inside(b, p.x, p.y + 1, p.z, .3))]).toEqual([f.id, true, false]); }
+  });
+});
+describe('what stands about on the roofs', () => {
+  it('leaves room for people, finds, irons, planks and doors, and stands on its own roof', () => {
+    const far = (a: readonly [number, number, number], x: number, y: number, z: number): number => (Math.abs(a[1] - y) > 2.5 ? Infinity : Math.hypot(a[0] - x, a[2] - z));
+    for (const t of THINGS) {
+      const h = HOUSES.find((q) => Math.abs(t.at[0] - q.x) < q.hx && Math.abs(t.at[2] - q.z) < q.hz)!; expect([t.name, Math.abs(t.at[1] - h.top) < .05]).toEqual([t.name, true]); const big = t.body ? 1.25 : .8, keeps = (what: string, x: number, y: number, z: number, m = big): void => { expect([h.id, t.name, what, far(t.at, x, y, z) > m]).toEqual([h.id, t.name, what, true]); };
+      for (const s of people.stands) keeps(s.id, s.at.x, s.at.y, s.at.z); for (const f of zone.finds!.hidden) keeps(f.id, f.on!.at.x, f.on!.at.y, f.on!.at.z);
+      for (const i of hooks) { const a = i.turn * Math.PI / 180; keeps(i.id, i.at[0] + Math.sin(a) * i.in!, i.floor, i.at[2] + Math.cos(a) * i.in!); } for (const p of PLANKS) for (const x of [p.x0 - .4, p.x1 + .4]) keeps('plank', x, p.y, p.z, 1);
+      LOFTS.forEach((l, i) => { keeps('door', l.x + (i % 2 ? .9 : 0), l.y, l.z + (i % 2 ? 0 : .9), 1); const [x, z] = i % 2 ? [l.x - l.half, l.z] : [l.x, l.z - l.half]; expect([t.name, 'in a loft', Math.abs(t.at[0] - x) < l.half && Math.abs(t.at[2] - z) < l.half && Math.abs(t.at[1] - l.y) < 1]).toEqual([t.name, 'in a loft', false]); });
+    }
   });
 });
