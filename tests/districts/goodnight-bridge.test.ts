@@ -4,6 +4,7 @@ import { card } from '../../src/districts/goodnight-bridge/card';
 import { FURNITURE, ROW, SIZE, furniture, struck, under } from '../../src/districts/goodnight-bridge/furniture';
 import { HANDS } from '../../src/districts/goodnight-bridge/hands';
 import { bare, edges } from '../../src/districts/goodnight-bridge/edges';
+import { floors } from '../../src/districts/goodnight-bridge/floors';
 import { hooks } from '../../src/districts/goodnight-bridge/hooks';
 import { people } from '../../src/districts/goodnight-bridge/people';
 import { PLAN } from '../../src/districts/goodnight-bridge/plan';
@@ -58,6 +59,7 @@ test('no leap ends in the square: over each rim of a net and over each railing w
   for (const n of NETS) for (const [x, edge] of [[n.x0, -1], [n.x1, 1]] as const) expect(all.some((e) => e.yaw && Math.abs(e.x - x) < .01 && e.edge === edge && (e.z > MID) === n.side > 0)).toBe(true); expect(bare().length).toBeGreaterThan(1);
 });
 test('whoever stands or walks in the crowd has room, and nobody of it in the gang\'s end', () => { for (const { along } of people.crowd!.places) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .05) { const a = along[i]!, b = along[i + 1]!, x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t; expect(clear(x, DECK, z), `${x.toFixed(1)}, ${(z - MID).toFixed(1)}`).toBeGreaterThan(.3); expect(x).toBeLessThan(12); } });
+test('the men know the railings and the oak, and nothing that is unseen', () => { const all = floors(); expect(all.length).toBeGreaterThan(60); expect(all.some((q) => (q as { edge?: number }).edge)).toBe(false); });
 test('the covered way is free from the walk to the White Wards, and nothing hangs lower than a head in it', () => {
   for (let z = -108.5; z < -71; z += .3) expect(clear(WARDS.x, DECK, z), z.toFixed(1)).toBeGreaterThan(1.2); const [way] = card.ways!.filter((w) => w.to === 'white-wards'); expect(way!.at.z).toBeCloseTo(-109); expect(COVERED.high).toBeGreaterThan(3);
 });
