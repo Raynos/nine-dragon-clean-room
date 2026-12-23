@@ -17,6 +17,7 @@ import { paneMaterial, paneMesh, roomPictures } from '../../src/look/parts/panes
 import { dirtPictures, scanMaterial } from '../../src/look/scans/material';
 import { SCANS, Scans } from '../../src/look/scans/scans';
 import { Workshop } from '../../src/look/workshop';
+import { forgetsLoose } from '../../src/zone/city/forgets';
 import type { OneLight, PlaceParts } from './types';
 import { halfShapes } from '../../src/render/half-shapes';
 import { thinShadows } from '../../src/render/thin-shadows';
@@ -100,7 +101,7 @@ export class Screen {
       rests() {
         const stay = new Set((view.bodies as { body: { group: THREE.Object3D } }[]).map((b) => b.body.group)), out = scene.children.filter((x) => !base.has(x)); for (const x of out) scene.remove(x); for (const x of base) if (x.parent !== scene) scene.add(x);
         shed(last); last = [...stood].map((r) => r.deref()).filter((x): x is THREE.Object3D => !!x && !base.has(x) && !stay.has(x)); stood.clear(); for (const x of stay) stood.add(new WeakRef(x));
-        for (const [o, s] of stands) { o.visible = s.seen; o.position.copy(s.at); o.quaternion.copy(s.turn); o.scale.copy(s.size); } flash.intensity = 0; light.film = false; light.indoors = 0; /* (not light.reset(): that paints the hour again, by the weather of that moment) */ light.air.power.turn('all', true, 0); shop.shuts(() => light.dark.rests());
+        for (const [o, s] of stands) { o.visible = s.seen; o.position.copy(s.at); o.quaternion.copy(s.turn); o.scale.copy(s.size); } flash.intensity = 0; light.film = false; light.indoors = 0; /* (not light.reset(): that paints the hour again, by the weather of that moment) */ light.air.power.turn('all', true, 0); /* (what was drawn here and hangs here no more: marks, hoops, a bout's people. Not the bodies that wait for him, nor this visit's things, whose shaders the next one's find) */ shop.shuts(() => { forgetsLoose(renderer, scene, [...stay, ...last]); light.dark.rests(); });
       },
       stop() { shed(last); last = []; letsGo(renderer, scene); shop.shuts(() => light.dispose()); for (const x of [scene, ...[...stood].map((r) => r.deref())]) x?.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); stood.clear(); for (const x of own) x.dispose(); scene.clear(); },
     };
