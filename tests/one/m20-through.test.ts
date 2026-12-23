@@ -1,4 +1,4 @@
-// Mission 20 in one go as far as it goes, from the last street to where the fight begins, on the page's own runner and with every beat's real code. How it looks,
+// Mission 20 in one go as far as it goes, from the last street to her last tenth, on the page's own runner and with every beat's real code. How it looks,
 // this doesn't say.
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
@@ -17,8 +17,8 @@ const NOBODY = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, co
 const body = (): object => ({ group: new THREE.Group(), sword: new THREE.Mesh(new THREE.BoxGeometry(0.02, 1, 0.02)), sockets: { gripR: new THREE.Object3D(), gripL: new THREE.Object3D() }, update() { /* not drawn */ } });
 async function made(id: string): Promise<Bare> { const g = await open(mission, id, 20), is = mission.places[id]!, { ground } = await (is as { build(d: object): Promise<{ ground: { rides?: never[] } }> }).build({ gone: 0, speed: 0, to: 0 }); return Object.assign(g, { him: body(), rides: new Rides(g.fight.phys, ground.rides ?? []) }) as unknown as Bare; }
 /** what comes after it is closed */
-const ENDS = 'duel';
-it('goes from the last street to the fight on the roof in one go', { timeout: 170_000 }, async () => {
+const ENDS = 'zhen';
+it('goes from the last street to the end of the fight on the roof in one go', { timeout: 170_000 }, async () => {
   const visit = new Visit(new City(null), null), marked = new Set<string>(), order: string[] = [], took: Record<string, number> = {}, tries: Record<string, number> = {}; let on: Now | null = null;
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: { place: Bare; tries: number }) => { const g = c.place, p = await (mission.starts[b.id] as Beat)({ ...c, game: g } as unknown as Cue), n = now(b.id, g, p, c.tries, g.cam); if (order.at(-1) !== b.id) order.push(b.id); tries[b.id] = c.tries + 1; hands20.begins(n); g.hand = n.hand; on = n; return p; }]));
   const all = mission.beats, end = all.findIndex((b) => b.id === ENDS), beats = all.slice(0, end), run = new Run('m20', all, { visit, starts: starts as never, places: Object.fromEntries(Object.keys(mission.places).map((id) => { let one: Promise<Bare> | null = null; return [id, () => (one ??= made(id)) as never]; })) }); run.on((e) => { if (e.type === 'broken') throw e.error; }); run.begin();

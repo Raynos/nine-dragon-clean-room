@@ -10,10 +10,10 @@ import { M } from '../../src/metrics';
 
 export type Plays = 'water' | 'person' | 'once' | 'still' | 'front';
 export class BothBot {
-  readonly hand = new Hand(); look: Look = { yaw: 0, pitch: 0 }; private readonly rng: Rng; private held = false; private rest = 0; private seen: unknown = null; private late = 0; private wrong = false; private back = 0; private turned = -9; private since = 0; private side = 0; private breath = 0; private way = { x: 0, z: 0 };
+  readonly hand: Hand; look: Look = { yaw: 0, pitch: 0 }; private readonly rng: Rng; private held = false; private rest = 0; private seen: unknown = null; private late = 0; private wrong = false; private back = 0; private turned = -9; private since = 0; private side = 0; private breath = 0; private way = { x: 0, z: 0 };
   /** the middle of the floor: with an edge or a wall behind him he gives ground to the side, the way the middle is */ home: { x: number; z: number } = { x: 0, z: 0 };
   private away(ux: number, uz: number): void { const p = this.fight.hero.pos, x = this.home.x - p.x, z = this.home.z - p.z, far = Math.hypot(x, z), s = Math.sign(-uz * x + ux * z) || 1, k = far > 4 ? 1.6 : 0.2, vx = -ux + -uz * s * k, vz = -uz + ux * s * k, l = Math.hypot(vx, vz) || 1; this.way = { x: vx / l, z: vz / l }; }
-  constructor(private readonly fight: Fight, private readonly foe: Foe, private readonly how: Plays, seed: number | string = 'both') { this.rng = new Rng(seed); }
+  constructor(private readonly fight: Fight, private readonly foe: Foe, private readonly how: Plays, seed: number | string = 'both', hand?: Hand) { this.rng = new Rng(seed); this.hand = hand ?? new Hand(); }
   private stick(x: number, z: number): void { const s = Math.sin(this.look.yaw), c = Math.cos(this.look.yaw); this.hand.move.x = c * x - s * z; this.hand.move.y = -s * x - c * z; }
   private holds(on: boolean): void { if (on === this.held) return; this.held = on; if (on) this.hand.press('parry'); else this.hand.release('parry'); }
   think(): void {

@@ -11,7 +11,10 @@ import type { Vec } from '../../core/hook';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
 import { Set4 } from '../m4/build';
+import { HOMES, PLAIN, type Piece } from '../../look/towers/clothe';
+import { max, mix, step, vec3 } from '../../look/tsl';
 import { Lit } from './lit';
+import { block, crown, dice, HERE, hueOf, sign, STOREY, town } from './town';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 export const ROOF = {
@@ -25,7 +28,7 @@ export const ROOF = {
 export interface RoofLook {
   /** the hour of the sky (0 to 24) */ clock?: number; /** how deep the rain stands on it (m): 0 dry, M20 has a finger's depth, 0.02 */ water?: number;
   /** how many of the windows have a light, 0 to 1: the city above the middle line, and below it; and the strength of each */ upper?: readonly [lit: number, power: number]; lower?: readonly [lit: number, power: number]; /** candles in the lower half, 0 to 1 */ candles?: number;
-  /** what the clock over the door says */ says?: string; /** more for the light, by name (PlaceParts.lights) */ lights?: object; /** the lamps on the roof itself, 0 to 1 */ lamps?: number; /** towards -x there are no slopes: one looks out over the edge of this valley into the next */ open?: boolean; /** more marks, by name */ marks?: Readonly<Record<string, Mark>>;
+  /** what the clock over the door says */ says?: string; /** more for the light, by name (PlaceParts.lights) */ lights?: object; /** the lamps on the roof itself, 0 to 1 */ lamps?: number; /** towards -x there are no slopes: one looks out over the edge of this valley into the next */ open?: boolean; /** and the next cities there, always lit: houses beyond x -292 (town.ts) */ beyond?: readonly Piece[]; /** more marks, by name */ marks?: Readonly<Record<string, Mark>>;
 }
 export interface Roof {
   /** the city's windows; `power` and `down` as in lit.ts */ readonly upper: Lit; readonly lower: Lit; readonly candles: Lit;
@@ -35,25 +38,24 @@ export interface Roof {
 const made = new Map<string, Roof>();
 export const roofOf = (game: Pick<Game, 'id'>): Roof => { const r = made.get(game.id); if (!r) throw new Error(`${game.id} is not the roof`); return r; };
 
-const FLOOR: Paint = { scan: 'concrete-plain', tint: [0.42, 0.42, 0.41], wet: 0.3, grime: 0.35 }, WALL: Paint = { scan: 'concrete-plain', tint: [0.55, 0.53, 0.49], wet: 0.2, grime: 0.3 }, IRON: Paint = { scan: 'plain', tint: [0.14, 0.14, 0.14], metal: 0.7, wet: 0.45, grime: 0.4 }, BRONZE: Paint = { scan: 'plain', tint: [0.27, 0.19, 0.11], metal: 0.85, wet: 0.45, grime: 0.3 }, RED: Paint = { scan: 'plain', tint: [0.2, 0.024, 0.016], wet: 0.45, grime: 0.5 }, MASS: Paint = { scan: 'plain', tint: [0.012, 0.014, 0.02], wet: 0.1 }, HOT: Paint = { scan: 'plain', tint: [1, 0.7, 0.4], glow: 1 };
+const FLOOR: Paint = { scan: 'concrete-plain', tint: [0.42, 0.42, 0.41], wet: 0.3, grime: 0.35 }, WALL: Paint = { scan: 'concrete-plain', tint: [0.55, 0.53, 0.49], wet: 0.2, grime: 0.3 }, IRON: Paint = { scan: 'plain', tint: [0.14, 0.14, 0.14], metal: 0.7, wet: 0.45, grime: 0.4 }, BRONZE: Paint = { scan: 'plain', tint: [0.27, 0.19, 0.11], metal: 0.85, wet: 0.45, grime: 0.3 }, RED: Paint = { scan: 'plain', tint: [0.2, 0.024, 0.016], wet: 0.45, grime: 0.5 };
 const angle = (k: number): number => { const { up, down, catch: end } = ROOF.lever; return k <= 1 ? up + (down - up) * k : down + (end - down) * Math.min(1, k - 1); };
 const grip = (k: number): Vec => { const { x, y, z, long } = ROOF.lever, a = angle(k); return V(x - Math.sin(a) * long * 0.92, y + Math.cos(a) * long * 0.92, z); };
 
-/** the valley round about: dark masses with windows in them, the rim with its engines. Its light is in three shapes, so that each half can go by itself */
-function valley(look: RoofLook): { mass: Shape; upper: Shape; lower: Shape; candles: Shape } {
-  const mass = new Shape(), upper = new Shape(), lower = new Shape(), candles = new Shape(); let q = 7; const die = (): number => { q = (q * 16807) % 2147483647; return q / 2147483647; };
-  const top = look.upper?.[0] ?? 0.6, low = look.lower?.[0] ?? 0, wax = look.candles ?? 0.16, middle = -95;
+/** The valley round about, and the slopes behind it: its houses, and what else hangs and lies there. Above the middle line is the upper city, below it the lower */
+const MIDDLE = -96;
+function valley(look: RoofLook): { houses: Piece[]; more: Piece[] } {
+  const houses: Piece[] = [], more: Piece[] = [block(-300, 300, -ROOF.over - 4, -ROOF.over, -300, 300, [0.3, 0.29, 0.28], PLAIN)], die = dice(7), stand = (foot: readonly [number, number], turn: number, w: number, low: number, top: number, deep: number): Piece => ({ x: foot[0], y: (low + top) / 2, z: foot[1], hx: w, hy: (top - low) / 2, hz: deep, yaw: -turn, hue: hueOf(die), kind: HOMES });
   for (let i = 0; i < 84; i++) {
-    const a = (i * 2.39996) % (Math.PI * 2), r = 62 + 205 * Math.sqrt((i + 0.5) / 84), w = 8 + 9 * die(), h = -200 + r * 0.42 + 70 * die(), turn = (a * 180) / Math.PI + 180 + 24 * (die() - 0.5), foot: V3 = [Math.sin(a) * r, 0, Math.cos(a) * r], tall = Math.min(h, -14 + r * 0.1);
-    mass.at(foot, turn, () => mass.box([-w, -ROOF.over, -w], [w, tall, w], MASS, { skip: 'yz' }));
-    for (let y = -ROOF.over + 6; y < tall - 3; y += 4.2) for (let x = -w + 1.6; x < w - 1; x += 2.9) { const on = die(), high = y > middle, to = on < (high ? top : low) ? (high ? upper : lower) : !high && on < low + wax ? candles : null; if (!to) continue; const s = to === candles ? 0.3 : 0.95, t = to === candles ? 0.4 : 1.35; to.at(foot, turn, () => to.quad([x - s, y, w + 0.05], [x + s, y, w + 0.05], [x + s, y + t * 1.5, w + 0.05], [x - s, y + t * 1.5, w + 0.05], HOT)); }
+    const a = (i * 2.39996) % (Math.PI * 2), r = 62 + 205 * Math.sqrt((i + 0.5) / 84), w = 8 + 9 * die(), h = -200 + r * 0.42 + 70 * die(), turn = a + Math.PI + 0.42 * (die() - 0.5), tall = Math.min(h, -14 + r * 0.1), b = stand([Math.sin(a) * r, Math.cos(a) * r], turn, w, -ROOF.over, tall, w); houses.push(b); if (die() < 0.5) more.push(...sign(b, 'z', 1, die));
+    if (die() < 0.4) houses.push({ ...b, hx: w * 0.5, hz: w * 0.55, y: tall + 4.5, hy: 4.5, hue: hueOf(die) });
   }
   // the slopes round the valley, higher than this roof: without them its low wall hid the city from every lens on it, and nobody saw it go dark and come back
   for (let i = 0; i < 150; i++) {
-    const a = ((i + 0.6 * die()) / 150) * Math.PI * 2 * 5, r = 176 + 24 * Math.floor(i / 30) + 12 * die(), w = 9 + 7 * die(), tall = -13 + (r - 176) * 0.4 + 9 * die(), turn = (a * 180) / Math.PI + 180 + 14 * (die() - 0.5), foot: V3 = [Math.sin(a) * r, 0, Math.cos(a) * r], k = r / 175; if (look.open && foot[0] < -0.6 * r) continue;
-    mass.at(foot, turn, () => mass.box([-w, -110, -6], [w, tall, 6], MASS, { skip: 'yz' })); for (let y = tall - 2.6 * k; y > -64; y -= 3.7 * k) for (let x = -w + 1.4; x < w - 1; x += 2.5 * k) if (die() < top * 0.8) upper.at(foot, turn, () => upper.quad([x - 0.62 * k, y, 6.05], [x + 0.62 * k, y, 6.05], [x + 0.62 * k, y + 1.5 * k, 6.05], [x - 0.62 * k, y + 1.5 * k, 6.05], HOT));
+    const a = ((i + 0.6 * die()) / 150) * Math.PI * 2 * 5, r = 176 + 24 * Math.floor(i / 30) + 12 * die(), w = 9 + 7 * die(), tall = -13 + (r - 176) * 0.4 + 9 * die(), turn = a + Math.PI + 0.24 * (die() - 0.5), foot = [Math.sin(a) * r, Math.cos(a) * r] as const, b = stand(foot, turn, w, -110, tall, 6); if (look.open && foot[0] < -0.6 * r) continue;
+    houses.push(b); if (die() < 0.45) houses.push({ ...b, x: b.x + (die() - 0.5) * 6, hx: w * (0.3 + 0.3 * die()), hz: 4, y: tall + 4, hy: 2 + 5 * die(), hue: hueOf(die) }); if (die() < 0.4) more.push(...sign(b, 'z', 1, die)); more.push(...crown(b, die));
   }
-  return { mass, upper, lower, candles };
+  return { houses, more };
 }
 /** the ten wheels on the rim, each with a lamp on its axle and on its blades */
 function engines(roof: () => Roof): THREE.Group {
@@ -79,12 +81,15 @@ export const roof = (look: RoofLook = {}, id = 'roof'): BuildPlace => () => {
   // the mast, and the stairhead with the slot in its wall
   shape.tube([[mast.x, 0, mast.z], [mast.x, mast.high, mast.z]], 0.07, IRON, 10); shape.box([mast.x - 0.35, 0, mast.z - 0.35], [mast.x + 0.35, 0.3, mast.z + 0.35], WALL, { bevel: 0.03 }); for (const a of [0.4, 2.5, 4.6]) shape.tube([[mast.x, 5.4, mast.z], [mast.x + Math.sin(a) * 2.6, 0.02, mast.z + Math.cos(a) * 2.6]], 0.012, IRON, 4); s.solids.push({ x: mast.x, y: 1.5, z: mast.z, hx: 0.3, hy: 1.5, hz: 0.3, tone: 'wall' });
   const { x0: a0, x1: a1, z0: b0, z1: b1, high, slot } = stair; s.box(a0, a1, high, high + 0.14, b0 - 0.1, b1 + 0.1, BRONZE, { bevel: 0.03 }); s.box(a0, a0 + T, 0, high, b0, b1, WALL); s.box(a0 + T, a1, 0, high, b1 - T, b1, WALL); s.box(a1 - T, a1, 0, slot.y - 0.1, b0 + 1, b1 - T, WALL); s.box(a1 - T, a1, slot.y + 0.1, high, b0 + 1, b1 - T, WALL); for (const [p, r] of [[b0 + 1, slot.z - 0.35], [slot.z + 0.35, b1 - T]] as const) if (r > p) s.box(a1 - T, a1, slot.y - 0.1, slot.y + 0.1, p, r, WALL); if (lamps > 0) s.lamp([a1 + 0.12, 2.35, b0 + 0.4], [1, 0.74, 0.46], 15 * lamps, 8);
-  const town = valley(look), upper = new Lit(), lower = new Lit(), candles = new Lit(); upper.power.value = look.upper?.[1] ?? 1; lower.power.value = look.lower?.[1] ?? 1; const arm = new THREE.Group(), iron = new THREE.MeshStandardNodeMaterial({ color: 0x3a3a3c, roughness: 0.45, metalness: 0.8 }), red = new THREE.MeshStandardNodeMaterial({ color: 0x8a1a10, roughness: 0.5 });
+  const { houses, more } = valley(look), upper = new Lit(), lower = new Lit(), candles = new Lit(); upper.power.value = look.upper?.[1] ?? 1; lower.power.value = look.lower?.[1] ?? 1; const arm = new THREE.Group(), iron = new THREE.MeshStandardNodeMaterial({ color: 0x3a3a3c, roughness: 0.45, metalness: 0.8 }), red = new THREE.MeshStandardNodeMaterial({ color: 0x8a1a10, roughness: 0.5 });
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.045, lever.long, 12).translate(0, lever.long / 2, 0), iron), knob = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.62, 12).rotateX(Math.PI / 2).translate(0, lever.long * 0.92, 0), red); for (const m of [bar, knob]) { m.castShadow = true; arm.add(m); } arm.position.set(lever.x, lever.y, lever.z); arm.name = 'the lever'; const face = seen ? clockFace(look.says ?? '11:59') : null;
-  const own: Roof = { upper, lower, candles, turns: 0.5, grip, lever(k) { arm.rotation.z = angle(k); }, says(t) { face?.says(t); } }; own.lever(0); made.set(id, own); const wheels = engines(() => own), all = new THREE.Mesh(town.mass.build(), new THREE.MeshBasicNodeMaterial({ color: 0x07090e })); all.name = 'the valley'; all.frustumCulled = false;
+  const own: Roof = { upper, lower, candles, turns: 0.5, grip, lever(k) { arm.rotation.z = angle(k); }, says(t) { face?.says(t); } }; own.lever(0); made.set(id, own); const wheels = engines(() => own);
+  // its light: the upper city's and the lower's by themselves, so that each can go alone; below the line there are candles too, and they are dim. What is far beyond has a light of its own
+  const { beyond = [] } = look, up = step(MIDDLE, STOREY), next = step(HERE.x, -292), [top, below, wax] = [look.upper?.[0] ?? 0.6, look.lower?.[0] ?? 0, look.candles ?? 0.16], burns = mix(lower.power.mul(below * 1.7).add(candles.power.mul(wax * 1.6)), upper.power.mul(top * 1.7), up), runs = mix(lower.power.mul(Math.min(1, below * 2)), upper.power, up);
+  const city = town([...houses, ...beyond], { line: [[-13, 6.4, 10.5], [-7, 1.7, 2], [0, 2, 0], [4, 1.5, 7], [10, 2.4, -6]], seed: 'the valley', clock: look.clock ?? 23.98, clear: 16, lit: mix(burns, 1.7, next), power: mix(runs, 1, next), far: (c) => c.mul(mix(vec3(0.62, 0.42, 0.3), vec3(1), max(max(up, next), below > 0.5 ? 1 : 0))) }, [...more, ...beyond.flatMap((b) => crown(b, dice(3 + Math.round(b.z * 7) % 997 + 997)))]);
   return {
     look: { shapes: { all: shape } }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, ...(water > 0 ? { wet: water } : {}), /* (never `place: 'car'`: that is always the evening, whatever the clock says) */ lights: { clock: look.clock ?? 23.98, faces: 0.7, ...look.lights },
-    things: seen ? [all, upper.mesh(town.upper, [2.9, 1.85, 0.95], 'the upper city'), lower.mesh(town.lower, [2.6, 1.65, 0.85], 'the lower city'), candles.mesh(town.candles, [1.2, 0.62, 0.2], 'candles'), wheels, arm, face!.mesh] : [arm],
+    things: seen ? [...city, wheels, arm, face!.mesh] : [arm],
     draw(dt) { (wheels.userData.turn as (dt: number) => void)(dt); }, gone: -8,
     marks: { start: { at: V(-7.6, 0.02, 4), facing: Math.PI / 2 }, stairhead: { at: V(stair.x1 + 0.3, 0.02, stair.z0 + 0.5), facing: Math.PI / 2 }, middle: { at: V(0, 0.02, 0), facing: Math.PI / 2 }, lever: { at: V(lever.x - 1.05, 0.02, lever.z), facing: Math.PI / 2 }, ...look.marks }, box: { min: V(-hx, -1, -hz), max: V(hx, 2, hz) },
   };

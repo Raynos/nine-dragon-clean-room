@@ -100,6 +100,8 @@ export class BothHands implements Mind {
     if (this.id === 'gap' && this.phase !== 'back' && g?.first !== BLOWS.other && !(g && g.at - now < 0.12 && g.at > now) && !fighter.floored && (this.beside || (this.quiet > BOTH.anyway && this.him.d < 2.8))) { this.other(); return; }
     if (this.phase === 'back') { if (this.t > 0.3) this.opens(BOTH.stopped - 0.3); return; }
     if (!g) return;
+    // (a stop holds both of them still for a moment, and what was on its way moves on by that much)
+    if (f.act && !f.act.tell.struck) g.at = f.act.tell.strikeAt;
     if (g.second && !g.lifted && now >= g.t0 + g.gap) { g.lifted = true; this.tells({ type: 'lifts', side: g.lead === 'right' ? 'left' : 'right', first: false, shape: g.shape }); }
     // (the second begins when the first is over, and lands when it was always going to)
     if (g.second && g.begun && now >= g.at + LIVE + DT) { const a = g.second; g.second = null; g.at += g.gap; g.gap = 0; this.b.drop(); this.b.enter('fight'); f.begin({ ...a, wind: Math.max(0.12, g.at - now) }, g.at); return; }
@@ -129,6 +131,8 @@ export class BothHands implements Mind {
     this.going = null; const { f } = this, { x, z } = this.him; b.shove(-x * 3.2, -z * 3.2); void f; this.to('back'); this.tells({ type: 'stopped', n: ++this.stops });
   }
   // ---- what his lessons do to her now (src/moves/moves.ts, Taught)
+  /** Asked once, as he presses the Wrap or the Turn: not while the other sword is still to come */
+  mayHold(): boolean { return !this.going?.second; }
   /** the second of a pair, held: a full second. The first: that sword only, and the other one comes */
   wrapped(secs: number): void { const g = this.going; if (g && !g.second) { this.held = true; void secs; } }
   /** a cut that never comes draws a whole pair, at nothing */

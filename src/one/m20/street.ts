@@ -35,7 +35,7 @@ export const street: BuildPlace = () => {
   }
   // the screen over the end of the street, and the way through under it to the tower's stair
   s.box(-half - 1, -1.5, 0, 9.5, END - 0.8, END, WALL); s.box(1.5, half + 1, 0, 9.5, END - 0.8, END, WALL); s.box(-1.5, 1.5, 3, 9.5, END - 0.8, END, WALL); s.shape.box([-3.3, 4, END], [3.3, 8.1, END + 0.14], IRON); face.quad([-3.1, 4.15, END + 0.16], [3.1, 4.15, END + 0.16], [3.1, 7.95, END + 0.16], [-3.1, 7.95, END + 0.16], HOT);
-  s.shape.lamp({ at: [0, 5.6, END + 1.6], colour: [0.6, 0.8, 1], power: 34, reach: 14, kind: 'lamp' }); const hill = hillside(V(6, 14, -10)); made.now = { doors, screen, hill };
+  s.shape.lamp({ at: [0, 5.6, END + 1.6], colour: [0.6, 0.8, 1], power: 34, reach: 14, kind: 'lamp' }); const hill = hillside(V(6, 15, -10)); made.now = { doors, screen, hill };
   return {
     look: { shapes: { all: s.shape } }, ground: { solids: s.solids }, solids: s.light, lamps: s.shape.lamps, wet: 0.005, things: typeof document === 'undefined' ? [] : [doors.mesh(panes, [1.5, 0.95, 0.46], 'the lit windows', true), screen.mesh(face, [0.75, 1.05, 1.3], 'the screen'), ...hill.things], lights: WEATHER, gone: -8,
     marks: { start: { at: V(0, 0.02, 9), facing: Math.PI }, door: { at: V(-half + 1.5, 0.02, doorZ(0)), facing: -Math.PI / 2 }, end: { at: V(0, 0.02, END + 1.5), facing: Math.PI } }, box: { min: V(-half, -1, END), max: V(half, 3, z0) },

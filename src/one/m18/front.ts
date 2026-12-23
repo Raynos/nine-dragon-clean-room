@@ -15,7 +15,9 @@ import { PUBLIC } from '../m4/folk';
 import { Set4 } from '../m4/build';
 import type { Goes } from '../plain';
 import { shot, Standing } from '../standing';
+import { abs, atan, exp, float, floor, fract, hash, mix, positionWorld, smoothstep, step } from '../../look/tsl';
 import { Lit } from '../roof/lit';
+import { edges, furnished, YARD } from './yard';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), RAD = Math.PI / 180;
 export const FRONT = {
@@ -29,10 +31,17 @@ export const FRONT = {
 const STONE: Paint = { scan: 'paving-granite', tint: [0.7, 0.68, 0.64], wet: 0.55, grime: 0.25 }, PALE: Paint = { scan: 'concrete-plain', tint: [0.62, 0.59, 0.53], wet: 0.2, grime: 0.12 }, BRONZE: Paint = { scan: 'plain', tint: [0.27, 0.19, 0.11], metal: 0.85, wet: 0.45, grime: 0.3 }, DARK: Paint = { scan: 'plain', tint: [0.05, 0.055, 0.06], wet: 0.8 }, HOT: Paint = { scan: 'plain', tint: [1, 0.66, 0.34], glow: 1 };
 /** what of the front can change: every window in it, and the one floor by itself */
 export interface Front { lit: Lit; one: THREE.Mesh | null }
-const made: { now: Front | null } = { now: null };
-export const front: BuildPlace = () => {
+/** What one sees of a room behind frosted glass: its lamp high up, darker towards the floor, a curtain at one side, and nobody home here and there. By the pane's own number, floor by floor */
+function rooms(): THREE.Node {
+  const { z, storey } = FRONT, STEP = 2.5 * RAD, turn = atan(positionWorld.x, positionWorld.z.sub(z)).div(STEP), column = floor(turn), across = fract(turn), level = positionWorld.y.sub(1.5).div(storey), up = fract(level).mul(storey / 1.6), die = hash(column.add(90).mul(37).add(floor(level).mul(911))), two = fract(die.mul(97.3)), three = fract(die.mul(391.7));
+  const lamp = exp(up.sub(0.8).pow(2).mul(-3.2).sub(across.sub(two.mul(0.5).add(0.25)).pow(2).mul(5))).mul(0.95).add(0.3), cloth = mix(float(1), float(0.55), smoothstep(-0.02, 0.02, three.mul(0.45).sub(mix(across, across.oneMinus(), step(0.5, two))).add(0.1))), bar = mix(float(0.35), float(1), smoothstep(0.012, 0.03, abs(up.sub(0.72))));
+  return lamp.mul(cloth).mul(bar).mul(mix(float(0.09), die.mul(0.7).add(0.5), step(0.16, three))) as unknown as THREE.Node;
+}
+/** by the place's name: the street at dusk, and the same after midnight */
+const made = new Map<string, Front>();
+const frontAt = (id: string, night: boolean): BuildPlace => () => {
   const s = new Set4(), { shape } = s, panes = new Shape(), floor = new Shape(), { r, z, floors, storey, door } = FRONT, STEP = 5, lit = new Lit(), at = (deg: number, q: number, y: number): V3 => [Math.sin(deg * RAD) * q, y, z + Math.cos(deg * RAD) * q];
-  s.floor(-26, 26, 0, -14, 24, STONE); for (const x of [-25, 25]) s.box(x - 0.4, x + 0.4, 0, 6, -14, 24, PALE); s.box(-26, 26, 0, 5, 23.4, 24.2, PALE);
+  s.floor(-26, 26, 0, -14, 24, STONE); edges(s, night);
   for (let i = -9; i <= 9; i++) {
     const deg = i * STEP, half = Math.tan((STEP / 2) * RAD) * r + 0.02, open = i === 0;
     shape.at(at(deg, r, 0), deg, () => {
@@ -46,14 +55,15 @@ export const front: BuildPlace = () => {
   }
   s.solids.push({ x: 0, y: 2.6, z: -0.3, hx: 1.7, hy: 2.6, hz: 0.2, tone: 'wall' }); shape.box([-door.wide / 2, 0.02, -0.16], [door.wide / 2, door.high, -0.08], BRONZE); for (const x of [-0.02]) shape.box([x, 0.02, -0.08], [x + 0.04, door.high, -0.06], DARK); for (const x of [-0.16, 0.16]) shape.tube([[x, 0.9, -0.04], [x, 1.35, -0.04]], 0.014, BRONZE, 8, true);
   shape.box([-2.3, door.high + 0.3, -0.05], [2.3, door.high + 0.45, 1.6], BRONZE, { bevel: 0.03 }); for (const x of [-1.5, 1.5]) s.lamp([x, door.high + 0.12, 1], [1, 0.72, 0.42], 15, 8); for (const [x, q] of [[-11, 8], [11, 8], [-7, 17], [8, 17]] as const) { shape.tube([[x, 0, q], [x, 4.2, q]], 0.05, BRONZE, 10); s.lamp([x, 4.25, q], [1, 0.78, 0.5], 24, 11); s.solids.push({ x, y: 2, z: q, hx: 0.09, hy: 2, hz: 0.09, tone: 'wall' }); }
-  // (what the street keeps for itself: carts put by, a bench, crates that hide a man who comes up along the side)
-  for (const [x, q, w] of [[-13, 4.6, 1.5], [13.4, 4.4, 1.5], [-16, 11, 1.1], [16, 12, 1.1]] as const) s.box(x - w, x + w, 0, 1.15, q - 0.6, q + 0.6, { scan: 'wood-planks', tint: [0.5, 0.42, 0.32], wet: 0.3, grime: 0.4 }, { bevel: 0.03 });
-  const one = typeof document === 'undefined' ? null : new Lit().mesh(floor, [1.5, 0.95, 0.44], 'the one floor'); if (one) one.visible = false; made.now = { lit, one };
+  // (carts and hedges: they also hide a man who comes up along the side)
+  const clock = night ? 0.7 : 18.9, beyond = furnished(s, night, clock);
+  const one = typeof document === 'undefined' ? null : new Lit().mesh(floor, [1.5, 0.95, 0.44], 'the one floor'); if (one) one.visible = false; made.set(id, { lit, one });
   return {
-    look: { shapes: { all: shape } }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: one ? [lit.mesh(panes, [0.95, 0.62, 0.3], 'lit windows'), one] : [], lights: { clock: 18.9, faces: 0.6 },
+    look: { shapes: { all: shape } }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: one ? [lit.mesh(panes, [1.25, 0.8, 0.4], 'lit windows', false, rooms()), one, ...beyond] : [], lights: { clock, faces: 0.6 }, /* (whoever waits here has the lamps behind him) */ draw(_dt, _between, game) { game.light.film = true; },
     marks: { start: { at: V(0, 0.02, 16), facing: Math.PI }, out: { at: V(0, 0.02, 1.8), facing: 0 }, door: { at: V(0, 0.02, 1), facing: Math.PI } }, box: { min: V(-24, -1, -8), max: V(24, 2, 23) },
   };
 };
+export const front = frontAt('gate', false), after = frontAt('gate-night', true);
 /** who stands there: people who wave, and the two men */
 const HIRED = [0.09, 0.09, 0.115] as const, hired = (i: number): GangRole => { const r = PUBLIC[i * 3 % PUBLIC.length]!; return { ...r, seed: 1840 + i, params: { ...r.params, sex: 0, age: 34 + i * 5, height: 1.84, build: 0.4, muscle: 0.8 }, outfit: { ...r.outfit, coat: { ...r.outfit.coat, col: [...HIRED], trim: [...HIRED] }, trousers: [0.05, 0.05, 0.06] } } as GangRole; };
 export const folk = once((game: Game) => {
@@ -72,7 +82,7 @@ class Loud extends Hush { override noise(at: Vec, far: number, what: Extract<Hus
 
 /** The front door: both men go down without a sound, and then the lock */
 export const door: Beat = ({ game }) => {
-  game.put('start'); game.light.reset(); const { hero } = game, { men } = folk(game), { now } = made, waves = new Waves(game, true), goal = game.marks.door!.at; if (now) { now.lit.power.value = 1; now.lit.down.value = 1e4; if (now.one) now.one.visible = false; }
+  game.put('start'); game.light.reset(); const { hero } = game, { men } = folk(game), now = made.get(game.id), waves = new Waves(game, true), goal = game.marks.door!.at; if (now) { now.lit.power.value = 1; now.lit.down.value = 1e4; if (now.one) now.one.visible = false; }
   const watches = FRONT.men.map((way, i) => new Watch(`hired ${i}`, { way, stands: FRONT.stands[i] }, 0)), hush = new Loud(hero, game.fight.place, watches, false); let found = 0, locks = 0, open = 0; men.forEach((m) => { m.hide(false); m.st.mode = 'move'; m.st.contact = undefined; });
   const ready = (): boolean => watches.every((w) => !w.up) && !hush.held && Math.hypot(hero.pos.x - goal.x, hero.pos.z - goal.z) < 1.5, next = (): Vec => watches.filter((w) => w.up).sort((a, b) => Math.hypot(a.pos.x - hero.pos.x, a.pos.z - hero.pos.z) - Math.hypot(b.pos.x - hero.pos.x, b.pos.z - hero.pos.z))[0]?.pos ?? goal;
   hush.onEvent((e) => { if (e.type === 'taken') game.sound('hit_armor', e.watch.pos); if (e.type === 'laid') game.sound('rustle', e.watch.pos); if (e.type === 'found') game.sound('enemy_alert', e.watch.pos); });
@@ -92,11 +102,11 @@ export const door: Beat = ({ game }) => {
 };
 /** He comes out into the dark. Behind him the tower is black, with one lit floor in it, and that goes up by one */
 export const street: Beat = ({ game }) => {
-  game.put('out'); game.light.reset(); const { now } = made, waves = new Waves(game, false), { men } = folk(game), goal = V(0, 0, 20.5); let t = 0, floor: number = FRONT.from, seen = -1; for (const m of men) m.hide(true);
+  game.put('out'); game.light.reset(); const now = made.get(game.id), waves = new Waves(game, false), { men } = folk(game), goal = V(0, 0, 20.5); let t = 0, floor: number = FRONT.from, seen = -1; for (const m of men) m.hide(true);
   const show = (): void => { if (now) { now.lit.power.value = 0; if (now.one) { now.one.visible = true; now.one.position.y = 1.5 + (floor - FRONT.under) * FRONT.storey; } } }; show();
   const playing: Goes & { readonly floor: number } = { get hands() { return seen < 0 ? 'walk' as const : 'none' as const; }, to: goal, get floor() { return floor; }, skip() { seen = 99; },
     // (the last picture: from down the street, the whole black tower with him small before it, and the one floor goes up by one)
-    lens(): Lens | null { return seen < 0 ? null : shot(V(-20, 7.5, 66), V(0, 78, -20), 68, game.camera.aspect); },
+    lens(): Lens | null { return seen < 0 ? null : shot(V(...YARD.lens), V(0, 78, -20), 68, game.camera.aspect); },
     tick(dt) { t += dt; if (seen >= 0) seen += dt; const n = FRONT.from + Math.floor(t / FRONT.every); if (n !== floor) { floor = n; show(); game.sound('blackout_up', V(0, 20, 0)); } const { x, z } = game.hero.pos; if (seen < 0 && z > FRONT.sees && Math.hypot(x - goal.x, z - goal.z) < 2.2) seen = 0; return seen > FRONT.last ? 'done' : 'on'; }, stop() { waves.stop(); } };
   return playing;
 };

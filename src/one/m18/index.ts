@@ -6,7 +6,7 @@ import { expectedTier } from '../../combat/balance';
 import { roof } from '../roof/roof';
 import type { Beat as Listed } from '../run';
 import { climb, lift, well } from './climb';
-import { door, folk, front, street } from './front';
+import { after, door, folk, front, street } from './front';
 import { lampOf } from './eye';
 import { herself } from './her';
 import { bag, doorTalk, knock, next, table } from './knock';
@@ -22,14 +22,14 @@ export const M18 = [
   { id: 'loud', place: 'thirty-one', goal: true }, { id: 'loud-talk', place: 'thirty-one', goal: false }, { id: 'door-talk', place: 'forty', goal: true },
   { id: 'softly', place: 'forty', goal: false }, { id: 'bottles', place: 'forty', goal: false }, { id: 'edge', place: 'forty', goal: false }, { id: 'tassel', place: 'forty', goal: false },
   { id: 'knock', place: 'forty', goal: false }, { id: 'that-night', place: 'roof', goal: false }, { id: 'next', place: 'forty', goal: false, step: 'forty' },
-  { id: 'street', place: 'gate', goal: true, step: 'home' },
+  { id: 'street', place: 'gate-night', goal: true, step: 'home' },
 ] as const satisfies readonly Listed[];
 export const mission: Mission = {
-  id: 'm18', beats: M18, places: { gate: { build: front }, well: { build: well }, 'thirty-one': { build: thirtyOne }, forty: { build: forty }, roof: { build: roof({ clock: 23.98, upper: [0.78, 1], lower: [0, 1] }) } },
+  id: 'm18', beats: M18, places: { gate: { build: front }, 'gate-night': { build: after }, well: { build: well }, 'thirty-one': { build: thirtyOne }, forty: { build: forty }, roof: { build: roof({ clock: 23.98, upper: [0.78, 1], lower: [0, 1] }) } },
   starts: { door, climb, lift, loud, 'loud-talk': loudTalk, 'door-talk': doorTalk, softly, bottles, edge, tassel, knock, 'that-night': thatNight, next, street },
   scenes: { door: null, climb: 'stair', lift: 'stair', loud: null, 'loud-talk': null, 'door-talk': null, softly: 'fight', bottles: 'fight', edge: 'fight', tassel: null, knock: 'knock', 'that-night': null, next: 'next-one', street: null }, streets: { door: 'street-before', street: 'street-after' },
   retry: { softly: 'fight', bottles: 'fight', edge: 'fight' }, armed: ['loud', 'softly', 'bottles', 'edge'], plain: M18.map((b) => b.id),
   async opened(game: Game) {
-    game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'gate') folk(game); if (game.id === 'well') lampOf(game); if (['thirty-one', 'forty', 'roof'].includes(game.id)) await herself(game); if (game.id === 'forty') { milk(game); bag(game); table(game); swordOf(game); } if (game.id === 'roof') cast(game);
+    game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id.startsWith('gate')) folk(game); if (game.id === 'well') lampOf(game); if (['thirty-one', 'forty', 'roof'].includes(game.id)) await herself(game); if (game.id === 'forty') { milk(game); bag(game); table(game); swordOf(game); } if (game.id === 'roof') cast(game);
   },
 };

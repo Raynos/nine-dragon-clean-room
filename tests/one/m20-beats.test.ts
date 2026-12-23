@@ -1,7 +1,7 @@
 // Mission 20 as far as it goes, beat by beat (src/one/m20): one thing about each that a player would miss first if it broke.
 import { describe, expect, it } from 'vitest';
 import { mission } from '../../src/one/m20';
-import { HILL, hillside } from '../../src/one/m20/hill';
+import { HILL, hillside, stays } from '../../src/one/m20/hill';
 import { DARK } from '../../src/one/m20/windows';
 import { looks, STAIR } from '../../src/one/m20/stairs';
 import { Bot, ORDINARY } from '../../src/combat/bot';
@@ -14,7 +14,11 @@ import { starts } from './a-beat';
 
 const start = starts(mission, 20);
 describe('mission 20, beat by beat', () => {
-  it('the hill: every window has a number of its own, the street goes first, and never row by row', () => { const { order, windows } = hillside(); expect(windows).toBeGreaterThan(1200); expect(Math.min(...order)).toBeGreaterThan(0); expect(Math.max(...order)).toBeLessThan(1); const per = windows / HILL.rows, mean = (a: number[]): number => a.reduce((x, y) => x + y, 0) / a.length, low = order.slice(0, Math.floor(per)), high = order.slice(-Math.floor(per)); expect(mean(low)).toBeLessThan(mean(high) - 0.4); expect(Math.max(...low)).toBeGreaterThan(Math.min(...order.slice(Math.floor(per * 3), Math.floor(per * 4)))); expect(new Set(order).size).toBeGreaterThan(windows * 0.95); });
+  it('the hill: all lit, then the street first, a broad band of it half dark at a time, and at the end nothing', () => {
+    const { houses } = hillside(), { low, high, band } = HILL; expect(houses.length).toBeGreaterThan(250); for (const y of [low, 0, high]) { expect(stays(0, y)).toBe(1); expect(stays(1, y)).toBeCloseTo(0, 6); }
+    for (let y = low; y < high; y += 3) for (let g = 0; g < 1; g += 0.05) { expect(stays(g + 0.05, y), 'nothing comes back on').toBeLessThanOrEqual(stays(g, y)); expect(stays(g, y + 3), 'from below').toBeGreaterThanOrEqual(stays(g, y)); }
+    const half = Array.from({ length: 2 * (high - low) }, (_, i) => stays(0.5, low + i / 2)).filter((k) => k > 0.02 && k < 0.98).length / 2; expect(half, 'never a line (m)').toBeGreaterThan(0.75 * band * (high - low));
+  });
   it('stairs-one: it goes dark when he is at the window, whether he waits there or walks on, and he hears them', async () => { const s = await start('stairs-one'), dark = (): number => (s.p as unknown as { dark: number }).dark; s.run(3); expect(dark()).toBe(DARK.parts[0]); expect(s.cues).toEqual([]); const w = looks(STAIR.first); s.g.hero.teleport({ ...w, y: w.y + 0.02 }, 0); let was = 0; s.run(DARK.takes[0] + 1, () => { expect(dark()).toBeGreaterThanOrEqual(was); was = dark(); }); expect(dark()).toBeCloseTo(DARK.parts[1]); expect(s.cues).toEqual(['first-windows']); expect(s.end).toBe('on'); s.g.hero.teleport({ x: 0, y: STAIR.landing.y + 0.02, z: STAIR.landing.z0 - 1 }, 0); s.run(0.5); expect(s.end).toBe('done'); });
   it('seniors: whose point lifts first strikes first, the other so long after, and closer every time; then both are open', { timeout: 30_000 }, async () => {
     const s = await start('seniors'), { pair } = s.p as unknown as { pair: Pair }, struck: { side: string; t: number }[] = [], leads: string[] = [], seen = new Set<unknown>(); s.g.fight.fighter.hp = 1e9; s.run(24, () => { s.g.fight.fighter.hp = s.g.fight.fighter.maxHp; s.g.hero.teleport({ x: 0, y: STAIR.landing.y + 0.02, z: STAIR.landing.z0 - 3 }, 0); for (const h of pair.halves) { const tell = h.f.act?.tell; if (tell?.struck && !seen.has(tell)) { seen.add(tell); struck.push({ side: h.side, t: s.t }); if (struck.length % 2) leads.push(pair.first); } } });

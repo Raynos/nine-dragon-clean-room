@@ -26,6 +26,8 @@ const build = (id: string, homes: readonly number[], up: number, down: number): 
   return {
     look: { shapes: { all: s.shape } }, ground: { solids: s.solids }, solids: s.light, lamps: s.shape.lamps, things: typeof document === 'undefined' ? [...leaves.values()] : [lit.mesh(s.hot, [1.9, 1.15, 0.5], 'the lines under the doors'), lit.mesh(s.glass, [0.62, 0.4, 0.2], 'frosted glass'), ...leaves.values()],
     lights: { clock: 20.6, faces: 0.6 }, gone: -6,
+    // (these lamps hang over the doors, and under the brim of his hat it stayed black in every fight: here faces have the light of a talk all the time)
+    draw(_dt, _between, game) { game.light.film = true; },
     marks: { start: mark(217.5, RING.mid, 'on'), stairs: mark(312, RING.mid, 'on'), fight: mark(238, RING.mid, 'on'), door: mark(doorAt(6) - 6, RING.mid, 'on'), sixth: mark(doorAt(6), RING.rail + 0.9, 'doors') }, box: { min: V(-27, -1, -31), max: V(23, 3, -11) },
   };
 };
