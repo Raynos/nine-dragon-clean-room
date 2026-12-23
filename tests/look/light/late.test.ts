@@ -27,6 +27,16 @@ test('a late answer about the lamps before does not touch the lamps of now', () 
   slow.onmessage!({ data: answer(second, 8, opens()[1]!.age) }); expect(light.burns.length).toBe(8); expect([...light.burns].every(Number.isFinite)).toBe(true); expect(Math.max(...light.burns), 'under the open noon sky they go out').toBeLessThan(.5);
 });
 
+test('after other lamps the wide grid is made first: the fine one takes its sky from it, and was black without', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
+  for (const before of [2, 3]) {
+    Still.all = []; const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow] = Still.all as [Still], eye = new THREE.Vector3(), bakes = (): Ask[] => slow.asked.filter((q) => q.do === 'bake');
+    const on = (n: number): void => { for (let i = 0; i < 200 && bakes().length < n; i++) light.follow(eye, .016); expect(bakes()).toHaveLength(n); }, age = (): number | undefined => slow.asked.filter((q) => q.do === 'open').at(-1)!.age;
+    on(1); for (let n = 1; n <= before; n++) { slow.onmessage!({ data: answer(bakes()[n - 1]!, 3, age()) }); light.again(); on(n + 1); }
+    const old = bakes()[before]!, of = age(); light.relit([], lamps(8)); slow.onmessage!({ data: answer(old, 3, of) }); on(before + 2); expect(bakes()[before + 1]!.which, `after ${before} bakes`).toBe('coarse');
+  }
+});
+
 describe('a lamp in somebody\'s hand', () => {
   const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer, eye = new THREE.Vector3();
   const made = () => { const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow, quick] = Still.all as [Still, Still]; light.follow(eye, .016);

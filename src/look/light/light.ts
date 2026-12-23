@@ -78,7 +78,7 @@ export class CityLight extends THREE.Light {
   readonly took = { fine: 0, coarse: 0, write: 0, bakes: 0 };
   /** which list of lamps this is: an answer says which one it is about */
   private age = 0;
-  private readonly mid: number; private busy = false; private stale = { fine: true, coarse: true }; private want: [number, number, number] = [0, 0, 0]; private waiting: (() => void)[] = [];
+  private readonly mid: number; private busy = false; private stale = { fine: true, coarse: true }; /** The worker holds a wide grid that was never worked out, since the lamps are others. The fine one takes its sky from it: made first, all of it was black, and stayed so until he had gone 9 m */ private blank = true; private want: [number, number, number] = [0, 0, 0]; private waiting: (() => void)[] = [];
 
   constructor(renderer: THREE.WebGPURenderer, solids: readonly Turned[], public lamps: readonly Source[], o: LightOpts = {}) {
     super(0xffffff, 1);
@@ -103,7 +103,7 @@ export class CityLight extends THREE.Light {
   /** the hour, the power or the walls changed: both grids are made again, one after the other */
   again(): void { this.stale = { fine: true, coarse: true }; }
   /** other lamps, and other things in their way: a part of the city has come in or gone. Both grids are made again */
-  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.worker.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
+  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.blank = true; this.near.set(list); this.worker.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
   rebuilt(solids: readonly Turned[], where: readonly number[]): void { this.send({ do: 'boxes', boxes: upright(solids), where }); this.near.forget(where); this.again(); }
 
@@ -117,8 +117,8 @@ export class CityLight extends THREE.Light {
     const snap = (v: number, n: number): number => Math.round(v / f.cell / 6) * 6 - n / 2, low: [number, number, number] = [snap(eye.x, f.nx), snap(eye.y, f.ny), snap(eye.z, f.nz)];
     if (low.some((v, i) => v !== this.want[i])) { this.want = low; this.stale.fine = true; }
     if (this.busy) return;
-    const which = this.stale.coarse && !coarse.busy && (!coarse.low || !this.stale.fine || this.took.bakes % 2) ? 'coarse' : this.stale.fine && coarse.low !== null && !fine.busy ? 'fine' : null; if (!which) return;
-    this.stale[which] = false; this.busy = true;
+    const which = this.stale.coarse && !coarse.busy && (this.blank || !this.stale.fine || this.took.bakes % 2) ? 'coarse' : this.stale.fine && !this.blank && !fine.busy ? 'fine' : null; if (!which) return;
+    this.stale[which] = false; this.busy = true; if (which === 'coarse') this.blank = false;
     this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, this.mid - c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun, burns: this.burns.map((b, i) => (this.held[i] ? 0 : b * this.levels[i])) });
   }
   private airy: { sky: Uint8Array; low: readonly number[] } | null = null;
