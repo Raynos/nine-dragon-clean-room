@@ -26,10 +26,12 @@ for (const card of open) test(`${card.id}: he gets to each of its camps on foot`
     expect(p ? Math.hypot(p.x - to.x, p.z - to.z) < 2 && Math.abs(p.y - to.y) < 1.2 : null, `${id}, ${name}`).toBe(true);
   }
 }, 60_000);
+/** Places on a floor that the district lays itself, where the felt ones end. The warm wall: south of the city's hall (tests/zone/chains.test.ts walks there) */
+const LAID: readonly string[] = ['first-station.pipe, place 2'];
 /** the districts he can be in: each place of a contract that is no fight is on the way too, and near enough to use */
 for (const card of open) test(`${card.id}: he gets to every place of its other contracts`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;
-  for (const { id, work } of zone?.jobs ?? []) for (const [i, to] of (work ? [...pointsOf(work), ...(work.kind === 'hold' ? work.from : [])] : []).entries()) {
+  for (const { id, work } of zone?.jobs ?? []) for (const [i, to] of (work ? [...pointsOf(work), ...(work.kind === 'hold' ? work.from : [])] : []).entries()) { if (LAID.includes(`${id}, place ${i + 1}`)) continue;
     const end = nav.path(from, to, 400_000)?.at(-1) as { x: number; y: number; z: number } | undefined; expect(end ? Math.hypot(end.x - to.x, end.z - to.z) < 1.4 && Math.abs(end.y - to.y) < 1.2 : null, `${id}, place ${i + 1}`).toBe(true);
   }
 }, 60_000);

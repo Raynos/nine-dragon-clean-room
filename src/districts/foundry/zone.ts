@@ -39,6 +39,7 @@ export const zone: Ground = {
     'foundry.crew': (id) => ({ id, name: 'Room to pour', text: 'Beat the cutting crew', of: 3, counts: from, at: middle }),
     // (from the bars' seller to the slag's railing: past the noodles, and not through the bend)
     'foundry.bars': (id) => workOf(id, 'Two bars short', 'Fetch the bars from who sells them', { kind: 'bring', take: { at: by('sells-bars'), word: 'Take the bars' }, give: { at: by('looks-down'), word: 'Hand them over' }, to: 'Bring them to the slag\'s railing' }),
+    'foundry.cut': (id) => ({ id, name: 'Cut up at the bend', text: 'Beat who leads the cutting crew', of: 1, counts: (f) => from(f) && f.rank === 'elite', at: middle, chain: { after: 'black-streets.cut', next: 'first-station.pipe', says: 'One pipe is left. The First Station needs it' } }),
     'foundry.crew-again': (id) => ({ id, name: 'The bend stays free', text: 'Beat the crew and those who come after', of: 6, counts: from, at: middle }),
     'foundry.pour': (id) => workOf(id, 'Before it sets', 'Run from the gate to the casting bed', { kind: 'run', word: 'Start running', through: [spots.gate!.at, spots.yard!.at, spots.head!.at, spots.bed!.at], secs: 12 }),
   }),

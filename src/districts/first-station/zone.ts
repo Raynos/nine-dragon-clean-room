@@ -40,6 +40,8 @@ export const zone: Ground = {
     'first-station.table': (id) => ({ id, name: 'One table', text: 'Beat the hoarders at the stores', of: 3, counts: from, at: middle }),
     'first-station.six': (id) => ({ id, name: 'Open the stores', text: 'Beat them and those who come after', of: 6, counts: from, at: middle }),
     // (the board has a tag for every table, red for who has eaten: those who eat, wash, mend and talk are asked, another one knows each time)
+    // (the end of a chain that begins in the Black Streets. The pipe lies at the other end of the trader's counter: on his own spot stands his button)
+    'first-station.pipe': (id) => workOf(id, 'Back in the wall', 'Fetch the pipe from the trader', { kind: 'bring', take: { at: { ...spots.trader!.at, z: spots.trader!.at.z + 1.7 }, word: 'Take the pipe' }, give: { at: spots['warm-wall']!.at, word: 'Put it back' }, to: 'Bring it to the warm wall' }, { after: 'foundry.cut', reward: 'pipe-jian' }),
     'first-station.tag': (id) => workOf(id, 'One tag left', 'Ask whose tag still hangs on the board', { kind: 'find', at: ASKED, word: 'Ask', no: 'Not mine. I\'ve eaten.' }),
   }),
 };

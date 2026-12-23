@@ -4,8 +4,9 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Finds } from '../../zone/finds';
-import type { Ground } from '../../zone/grounds';
+import { each, workOf, type Ground, type Job } from '../../zone/grounds';
 import { card } from './card';
+import { people } from './people';
 import { FLOOR, city, turnOf } from './where';
 
 const CREW = 'black-streets.strippers', { spots } = card, from = (f: Foe): boolean => f.den === CREW;
@@ -14,6 +15,7 @@ const at = (n: number, x: number, z: number) => { const [a, y, b] = city(n, x, z
 const man = (id: string, n: number, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(n, x, z), facing: (turnOf(n) + 90) * Math.PI / 180 });
 /** he says which wall is next: as strong as two and a half of his men */
 const HEAD = { ...OWN.hookman!, elite: true, name: 'Head stripper', hp: OWN.hookman!.hp * 2.5 };
+const by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const finds: Finds = {
   views: [{ id: 'deck', name: 'Over the black river', on: spots.view!, from: spots.view!.facing - 1, to: spots.view!.facing + 1, shows: 60, down: 0.15 }],
   hidden: [
@@ -28,8 +30,13 @@ export const zone: Ground = {
     [man('hookman', 6, 5.6, 0.2), man('lampbreaker', 6, 2.7, -1.2), man('hookman', 6, 4.3, -1.9)],
     [{ ...man('hookman', 6, 4.6, -0.9), own: HEAD }, man('lampbreaker', 6, 2.8, -0.2), man('cleaver', 6, 5.8, 0.3)],
   ] }],
-  jobs: [
-    { id: 'black-streets.pipes', name: 'Somebody\'s pipes', text: 'Beat the pipe strippers', of: 3, counts: from, at: middle },
-    { id: 'black-streets.pipes-again', name: 'They stay in the wall', text: 'Beat them and those who come after', of: 6, counts: from, at: middle },
-  ],
+  jobs: each<Job>(card.id, 'contract', {
+    'black-streets.pipes': (id) => ({ id, name: 'Somebody\'s pipes', text: 'Beat the pipe strippers', of: 3, counts: from, at: middle }),
+    // (among those who live here, from the ninth arch to the eleventh: nobody has to pass the thieves for it)
+    'black-streets.slippers': (id) => workOf(id, 'Slippers at the door', 'Ask whose slippers still stand there', { kind: 'find', at: ['eats', 'table-host', 'looks', 'alone'].map(by), word: 'Ask about the slippers', no: 'Not mine. Ask further on.' }),
+    // (a chain begins, for the pipes that are taken here: to the Foundry, and to the First Station)
+    'black-streets.cut': (id) => ({ id, name: 'A clean cut', text: 'Beat who leads the pipe strippers', of: 1, counts: (f) => from(f) && f.rank === 'elite', at: middle, chain: { through: ['foundry', 'first-station'], next: 'foundry.cut', says: 'The pipes go to the Foundry. Ask for work there' } }),
+    'black-streets.pipes-again': (id) => ({ id, name: 'They stay in the wall', text: 'Beat them and those who come after', of: 6, counts: from, at: middle }),
+    'black-streets.quilt': (id) => workOf(id, 'A quilt for one', 'Fetch a quilt from who folds the washing', { kind: 'bring', take: { at: by('folds'), word: 'Take the quilt' }, give: { at: by('alone'), word: 'Hand it over' }, to: 'Bring it to who sits alone' }),
+  }),
 };

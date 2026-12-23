@@ -35,7 +35,7 @@ test('forty windows that can be reached and lit, the thieves and the living apar
   for (const b of camp!.bands) for (const f of b) { expect(f.own, 'a kind there is').toBeTruthy(); expect(inside(f.at)).toBe(true); for (const g of b) if (g !== f) expect(Math.hypot(f.at.x - g.at.x, f.at.z - g.at.z)).toBeGreaterThan(1.1); }
   const all = [...people.stands.map((p) => p.at), ...people.rounds.flatMap((r) => r.along)]; expect(people.stands.length + people.rounds.length).toBeGreaterThanOrEqual(12); for (const p of all) expect(inside(p, 4), `${p.x} ${p.z}`).toBe(false);
   for (const s of ['stop', 'shop', 'contract', 'view'] as const) expect(inside(card.spots[s]!.at, 6), s).toBe(false); expect(1 + DOWN.length + CARRY.length).toBeLessThanOrEqual(MOST); for (const n of THEIRS) { const [a, x, z] = DOWN[n - 1]!, [px, , pz] = city(a, x, z); expect(inside({ x: px, z: pz })).toBe(true); }
-  for (const j of zone.jobs) expect(j.counts({ den: camp!.id } as never)).toBe(true); expect(ACROSS).toHaveLength(7); for (const { at } of ACROSS) expect(at[1]).toBeGreaterThan(FLOOR);
+  for (const j of zone.jobs) if (!j.work) expect(j.counts({ den: camp!.id, rank: 'elite' } as never)).toBe(true); expect(ACROSS).toHaveLength(7); for (const { at } of ACROSS) expect(at[1]).toBeGreaterThan(FLOOR);
 });
 test('a window he lit stays lit, is shown again as soon as the street is there, and the last one brings the answer once', () => {
   const kept: string[] = ['door-3'], said: string[] = []; let there = false; const show = (name: string, how: string): boolean => { if (there) said.push(`${name} ${how}`); return there; }, lit = new Lit(windows, kept, show);
