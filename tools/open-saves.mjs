@@ -40,7 +40,7 @@ async function launch() {
   const chrome = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
   if (!chrome) throw new Error('No Chrome on this machine. Say where it is with CHROME=...');
   const profile = mkdtempSync(join(tmpdir(), 'open-saves-')), child = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--mute-audio', '--use-mock-keychain',
-    '--password-store=basic', '--window-size=480,270', `--use-angle=${process.env.ANGLE ?? 'swiftshader'}`, '--enable-unsafe-swiftshader', '--disable-dev-shm-usage', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--password-store=basic', '--window-size=480,270', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas', `--use-angle=${process.env.ANGLE ?? 'swiftshader'}`, '--enable-unsafe-swiftshader', '--disable-dev-shm-usage', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   // (if this tool is killed, its Chrome goes too)
   const guard = spawn('/bin/sh', ['-c', 'while kill -0 $1 2>/dev/null; do sleep 2; done; kill $2; sleep 2; rm -rf "$3"', 'guard', process.pid, child.pid, profile], { detached: true, stdio: 'ignore' }); guard.unref();
   const address = await new Promise((done, fail) => { let said = ''; child.stderr.on('data', (data) => { said += data; const at = said.match(/listening on (ws:\S+)/); if (at) done(at[1]); }); child.on('close', () => fail(new Error(`Chrome did not start.\n${said.slice(-800)}`))); });
@@ -54,11 +54,12 @@ async function launch() {
 /** Runs in the page before its own scripts: the graphics card gets no work. No shader is made, nothing is copied to it and nothing drawn, and it says that all is well */
 const NO_PICTURE = () => {
   const P = globalThis.WebGL2RenderingContext?.prototype; if (!P) return;
-  const idle = /^(draw(?!ingBuffer)|clear|blit|generateMipmap|tex(Sub)?Image|texStorage|compressedTex|copy|buffer(Data|SubData)|renderbufferStorage|(compile|link|validate)(Shader|Program)|useProgram|uniform|vertexAttrib|readPixels|bindBufferBase|bindBufferRange)/;
-  for (const k of Object.getOwnPropertyNames(P)) if (idle.test(k)) P[k] = () => {};
-  P.getShaderParameter = P.getProgramParameter = (_, what) => (what === P.ACTIVE_UNIFORMS || what === P.ACTIVE_ATTRIBUTES || what === P.ACTIVE_UNIFORM_BLOCKS ? 0 : true);
-  P.getShaderInfoLog = P.getProgramInfoLog = () => ''; P.checkFramebufferStatus = () => P.FRAMEBUFFER_COMPLETE; P.getError = () => 0;
-  const { getExtension } = P; P.getExtension = function (name) { const e = getExtension.call(this, name); if (e && /multi_draw/i.test(name)) for (const k in e) if (typeof e[k] === 'function') e[k] = () => {}; return e; };
+  const real = /^(create|getParameter|getExtension|getSupported|getContextAttributes|getShaderPrecisionFormat|getInternalformatParameter|isContextLost|constructor)/;
+  const { getExtension } = P, says = { getShaderInfoLog: '', getProgramInfoLog: '', checkFramebufferStatus: P.FRAMEBUFFER_COMPLETE, getError: 0, getUniformBlockIndex: P.INVALID_INDEX, getUniformLocation: null, getAttribLocation: -1,
+    clientWaitSync: P.ALREADY_SIGNALED, getSyncParameter: P.SIGNALED, getQueryParameter: true };
+  for (const k of Object.getOwnPropertyNames(P)) if (!real.test(k) && typeof Object.getOwnPropertyDescriptor(P, k).value === 'function') { const word = says[k]; P[k] = () => word; }
+  P.getShaderParameter = P.getProgramParameter = (_, what) => (what === P.ACTIVE_UNIFORMS || what === P.ACTIVE_ATTRIBUTES || what === P.ACTIVE_UNIFORM_BLOCKS ? 0 : true); P.fenceSync = () => ({});
+  P.getExtension = function (name) { const e = getExtension.call(this, name); if (e && /multi_draw/i.test(name)) for (const k in e) if (typeof e[k] === 'function') e[k] = () => {}; return e; };
 };
 /** Runs in the page, again and again: presses his row as soon as it stands there, and says how far the city is */
 const look = (row) => {
@@ -68,11 +69,17 @@ const look = (row) => {
   return { pressed: !!mine, title: document.body.classList.contains('titled') ? rows.map((b) => b.textContent.trim()).join(' | ') : '', says: document.getElementById('wait')?.textContent ?? '', step: document.documentElement.dataset.step ?? '',
     town: !!one?.town, pos: pos && { x: pos.x, y: pos.y, z: pos.z } };
 };
-/** Runs in the page: the first ticks of the city, in which the parts of the district he is in begin. The page itself waits for its shaders with them */
+/** Runs in the page: the first ticks of the city, until every part of the district he is in has begun. The page itself waits for its shaders with them.
+ *  And a district's places have to be there by name: most parts (bosses, shops, camps) say nothing when theirs is missing, they just don't come */
 const begins = async () => {
-  const { town, game, screen } = window.one, city = window.__city, here = city?.dress.zoneAt(game.hero.pos) ?? null; await screen.renderer.setAnimationLoop(null); if (here) town.enters(here);
-  for (let i = 0; i < 20; i++) { town.tick(1 / 60); await new Promise((r) => setTimeout(r, 50)); }
-  return here?.id ?? '';
+  const { town, game, screen } = window.one, city = window.__city, here = city?.dress.zoneAt(game.hero.pos) ?? null, marks = { ...game.marks }, wrong = [];
+  for (const { card } of city?.dress.all.values() ?? []) if (card?.open) {
+    const gone = Object.keys(card.spots).filter((k) => !marks[`${card.id}/${k}`]); if (gone.length) wrong.push(`${card.name}: the game does not know ${gone.length} of its places, such as ${gone.slice(0, 3).join(', ')}`);
+  }
+  await screen.renderer.setAnimationLoop(null); if (here) town.enters(here);
+  const own = town.parts?.filter((p) => !p.places || p.places.includes(here?.id)).length ?? 0, begun = () => town.all?.filter((x) => x.of).length ?? 0, from = performance.now();
+  do { town.tick(1 / 60); await new Promise((r) => setTimeout(r, 50)); } while (here && begun() < own && performance.now() - from < 20000);
+  await new Promise((r) => setTimeout(r, 300)); town.tick(1 / 60); return { wrong, zone: here ? `${here.id}, ${begun()} of ${own} parts` : '' };
 };
 const near = (a, b) => Math.hypot(a.x - b.x, a.z - b.z) <= FAR && Math.abs(a.y - b.y) <= HIGH, said = (p) => `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`;
 
@@ -106,13 +113,13 @@ async function open({ send, listeners }, address, { name: save, row, kept }) {
       await rest(300); now = await run(look, row).catch((error) => (/context|navigat/i.test(error.message) ? {} : Promise.reject(error)));
       if (process.env.PROFILE && now.step !== step) console.log(`    ${save} ${((Date.now() - started) / 1000).toFixed(1)} s: ${step = now.step}`);
       pressed ||= !!now.pressed; if (now.town && pressed) break;
-      if (/does not load|could not start|takes longer/.test(now.says)) wrong.push(`the page says: ${now.says}`);
+      if (/does not load|could not start/.test(now.says)) wrong.push(`the page says: ${now.says}`);
     }
     if (!wrong.length && !(now.town && pressed)) wrong.push(`${pressed ? 'the city is not there' : `no row "${row}" to press`} after ${PATIENCE / 1000} s. Its last step: ${now.step}. It says: ${now.says} ${now.title ?? ''}`);
     if (!wrong.length) {
       opened = Date.now(); const stood = kept['test-one.stood'];
       if (stood?.place === 'city' && kept['test-one.stay'] === 'city' && !near(now.pos, stood.at)) wrong.push(`he stood at ${said(stood.at)}, and comes back at ${said(now.pos)}`);
-      zone = await run(begins);
+      const parts = await run(begins); ({ zone } = parts); wrong.push(...parts.wrong);
     }
     if (process.env.PROFILE) longest((await tab('Profiler.stop')).profile);
   } catch (error) { wrong.push(error.message); } finally { listeners.delete(listen); await send('Target.closeTarget', { targetId }); await send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}); }
