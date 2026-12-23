@@ -18,7 +18,7 @@ function frame(s: Shape, x: number, i: number): void {
     for (const z of [z0, z1]) s.box([x - .24, DECK, z - .035], [x + .24, FIN.beam, z + .035], STEEL, { bevel: .01, skip: 'yY' });
     s.box([x - .32, DECK, inner - .2], [x + .32, DECK + .05, inner + .2], EDGE, { bevel: .01 }); for (const e of [-.24, .24]) for (const f of [-.12, .12]) s.box([x + e - .03, DECK + .05, inner + f - .03], [x + e + .03, DECK + .09, inner + f + .03], EDGE);
     // a knee between fin and beam
-    for (const e of [-1, 1]) { const a: V3 = [x + e * .1, FIN.beam - .9, inner], b: V3 = [x + e * .1, FIN.beam, inner - k * .9], c: V3 = [x + e * .1, FIN.beam, inner]; if (e * k > 0) s.quad(a, b, c, a, STEEL); else s.quad(a, c, b, a, STEEL); }
+    for (const e of [-1, 1]) { const a: V3 = [x + e * .1, FIN.beam - .9, inner], b: V3 = [x + e * .1, FIN.beam, inner - k * .9], c: V3 = [x + e * .1, FIN.beam, inner], /* (three corners say no direction, and without one it was black at every hour) */ faces = { normal: [e, 0, 0] as V3 }; if (e * k > 0) s.quad(a, b, c, a, STEEL, faces); else s.quad(a, c, b, a, STEEL, faces); }
   }
   s.box([x - .12, FIN.beam + .1, MID - 9.3], [x + .12, FIN.ceiling, MID + 9.3], STEEL, { skip: 'Y' }); s.box([x - .3, FIN.beam, MID - 9.3], [x + .3, FIN.beam + .1, MID + 9.3], STEEL, { bevel: .015 });
   for (const e of [-.33, .33]) { s.box([x + e - .02, FIN.beam + .02, MID - 3.9], [x + e + .02, FIN.beam + .08, MID + 3.9], EDGE); for (let k = 0; k < 13; k++) if ((k * 7 + i * 5) % 17) { const z = MID - 3.72 + k * .62; s.box([x + e - .034, FIN.beam - .045, z - .034], [x + e + .034, FIN.beam + .024, z + .034], BULB, { bevel: .02 }); } }
