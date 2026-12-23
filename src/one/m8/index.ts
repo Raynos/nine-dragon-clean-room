@@ -46,7 +46,7 @@ class Air implements Extra {
 const airOf = once((game: Game) => new Air(game));
 
 /** the pipe over the trough's end, and the jet out of it: into the trough, and once it is cut, down the yard */
-class Pipe {
+class Pipe implements Extra {
   readonly group = new THREE.Group(); private readonly jet: THREE.Mesh; private readonly top: THREE.Mesh; private readonly run: THREE.Mesh; private cut = 0;
   constructor(private readonly fight: ShekFight, private readonly game: Game) {
     const lead = new THREE.MeshStandardNodeMaterial({ color: 0x5d6a66, roughness: 0.45, metalness: 0.7 }), wet = new THREE.MeshStandardNodeMaterial({ color: 0xbfd4d6, roughness: 0.05, transparent: true, opacity: 0.55 }), tube = (r: number, h: number): THREE.CylinderGeometry => new THREE.CylinderGeometry(r, r, h, 12);
@@ -54,6 +54,7 @@ class Pipe {
     this.jet = new THREE.Mesh(tube(0.022, 1), wet); this.run = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 13).rotateX(-Math.PI / 2).translate(0, 0, 6.5), new THREE.MeshStandardNodeMaterial({ color: 0x0c1312, roughness: 0.03, transparent: true, opacity: 0.6, depthWrite: false })); this.run.position.set(-0.2, 0.008, 0.4); this.run.scale.set(1, 1, 0.001); this.run.visible = false;
     this.group.add(low, this.top, this.jet, this.run); for (const o of [low, this.top, out]) o.castShadow = true;
   }
+  stop(): void { /* the beat takes it away */ }
   draw(dt: number): void {
     const { pipe, stage } = this.fight, water = this.game.scene.getObjectByName(WATER); this.group.position.set(pipe.pos.x, 0, pipe.pos.z); if (stage > 1) this.cut += dt;
     const k = Math.min(1, this.cut / 0.35), f = Math.min(1, this.cut / 5); this.top.rotation.z = -1.9 * k * k; this.top.position.set(0.3 * k, 0.93 - 0.75 * k * k, 0);
@@ -76,7 +77,9 @@ const shek: Beat = ({ game, fresh, tries }) => {
   const fight = new ShekFight(game.fight, { ...YARD, tries, level: LEVEL, on: (e) => {
     const s = HEARD[e.type]; if (s) game.sound(s[0], s[1] === 'his' ? fight.foe.pos : s[1] === 'mine' ? game.hero.pos : fight.pipe.pos); if (e.type === 'cord') air.comes();
   } });
-  const body = new ShekBody(fight, game); game.wears(fight.foe as Foe, body); game.wears(fight.pipe as Foe, new Pipe(fight, game));
+  const body = new ShekBody(fight, game); game.wears(fight.foe as Foe, body); 
+  // (the pipe is drawn by itself: whom one can hit goes when it is cut, and it lies there bent)
+  const lead = new Pipe(fight, game); game.wears(fight.pipe as Foe, { group: new THREE.Group(), draw() { /* nobody */ } }); scene.add(lead.group); game.extras.add(lead);
   // (his bare hands, and the sword where it lies: on top of his body for this fight, and off again after it)
   const update = Object.hasOwn(him, 'update') ? him.update : null, before = new Set(scene.children); new LessBody({ body: him, edge: () => null } as unknown as HeroBody, fight.less, scene); const more = scene.children.filter((o) => !before.has(o));
   // (his entrance once; whoever has lost to him has seen it)
@@ -92,7 +95,7 @@ const shek: Beat = ({ game, fresh, tries }) => {
       if (fight.state === 'on') { fight.tick(); return 'on'; } if (fight.state === 'lost') return 'lost';
       if ((over += dt) < 0.35) return 'on'; ends ??= new Ends(game, fight); const there = ends.tick(dt); body.holds = !ends.folds; body.away = ends.folds; return there ? 'done' : 'on';
     },
-    stop() { first?.stop(); fight.stop(); body.end(); if (update) him.update = update; else delete (him as { update?: unknown }).update; for (const o of more) scene.remove(o); if (him.sword) him.sword.visible = true; },
+    stop() { first?.stop(); fight.stop(); game.extras.delete(lead); scene.remove(lead.group); body.end(); if (update) him.update = update; else delete (him as { update?: unknown }).update; for (const o of more) scene.remove(o); if (him.sword) him.sword.visible = true; },
   };
   return Object.assign(playing, { shek: fight });
 };

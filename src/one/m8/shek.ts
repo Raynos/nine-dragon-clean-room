@@ -35,6 +35,8 @@ export const SHEK = {
   /** Wrapped he stumbles so near (m), and is open for so long (s); it costs him this by itself (share of his health) */ near: 1.45, open: 2.5, wrench: 0.05,
   /** what a cut does to him: while he is open, on his way to the trough and at it, and while he holds the strap between his hands */ soft: 1.15, walks: 0.7, held: 0.16,
   /** no nearer than this (m) for longer than this (s), or he puts his shoulder to it */ crowd: { near: 1.7, secs: 1.1 },
+  /** Once the pipe is cut, after so many throws for the blade he sweeps for the ankles and comes along behind the strap (m/s, for so long at most): jump, then dodge. Whoever is not there any more
+   *  when his shoulder comes has him open for so long (s) */ comes: { after: 2, pace: 6.5, secs: 1.1, near: 1.7, past: 1.5 },
   /** the first Wrap: the game goes at this pace for so long (s) */ lesson: { k: 0.33, secs: 0.34 },
   /** lost to him never, once, twice: so much of his blows is left, and so much longer is everything he has to read */ eases: [1, 0.72, 0.5], waits: [1, 1.12, 1.25],
 } as const;
@@ -67,6 +69,7 @@ export class ShekMind implements Mind {
   /** throws that this soaking is still good for */ left: number = SHEK.soaks[0];
   /** while he is led and does not fight: how he stands, how wet it is, and where he goes, at so many m/s */ acts: { stance: string; wet: number; at?: Vec; pace?: number; face?: Vec } | null = null;
   /** s he is open for */ open = 0; /** s left at the trough; -1: on his way there */ dips = 0;
+  /** s that he runs behind his strap for; s that he is past him for */ private runs = 0; private past = 0; private follows = false; private highs = 0; private ran = false;
   private wait = 1; private crowd = 0; private n = 0; private saw: Act | null = null; private turned = false; private flew = false;
   constructor(readonly f: Foe, readonly b: Grip, readonly w: ShekFight) {}
   private get far(): number { return flat(this.f.pos, this.f.fight.hero.pos); }
@@ -77,24 +80,25 @@ export class ShekMind implements Mind {
     const { f, b, w, look } = this, { act } = f;
     if (this.acts) { look.stance = this.acts.stance; look.wrist = 0; look.wet += (this.acts.wet - look.wet) * Math.min(1, DT * 3); return; }
     if (f.st === 'broken' || f.st === 'stagger' || f.st === 'down') { if (this.open <= 0) b.enter('fight'); }
-    this.open = Math.max(0, this.open - DT);
+    this.open = Math.max(0, this.open - DT); this.past = Math.max(0, this.past - DT);
     this.crowd = this.far < SHEK.crowd.near && !this.open ? this.crowd + DT : Math.max(0, this.crowd - 2 * DT);
     if (act !== this.saw) {
       const was = this.saw; this.saw = act; this.turned = this.flew = false; look.wrist = 0;
       if (was?.tell.struck && was.a.id !== 'shoulder' && !w.wound) this.after();
+      if (was?.a.id === 'shoulder' && this.ran) { this.ran = false; if (was.tell.struck) { this.crowd = 0; this.open = this.past = SHEK.comes.past; } }
     }
     const soak = pick(SHEK.soaks, w.stage - 1); look.wet += (clamp(this.left / soak, 0, 1) - look.wet) * Math.min(1, DT * 4);
     look.stance = w.wound ? 'taut' : w.wrapped > 0 ? 'caught' : this.open > 0 ? 'hands' : this.dips > 0 ? 'soaks' : this.dips < 0 ? 'walks' : 'holds';
   }
   /** a throw is out: one less in the canvas, and he looks at his hands */
   after(): void {
-    const dry = this.left <= 0; this.left--; this.open = Math.max(this.open, dry ? SHEK.slid : SHEK.tight); this.wait = pick(SHEK.breath, this.w.stage - 1);
+    const dry = this.left <= 0; this.left--; if (this.follows && !dry) { this.follows = false; this.runs = SHEK.comes.secs; return; } this.follows = false; this.open = Math.max(this.open, dry ? SHEK.slid : SHEK.tight); this.wait = pick(SHEK.breath, this.w.stage - 1);
     if (dry) { this.dips = -1; this.w.tell({ type: 'slides' }); }
   }
   /** the strap is off the sword, one way or another: that throw is over */
   frees(): void { this.b.drop(); this.b.enter('fight'); this.saw = null; this.look.wrist = 0; this.after(); }
   /** Straight to the water, whoever is in the way */
-  soaks(): void { this.dips = -1; this.open = 0; }
+  soaks(): void { this.dips = -1; this.open = this.runs = 0; this.follows = false; }
   fight(): boolean {
     const { f, b, w } = this, h = f.fight.hero.pos;
     if (this.acts) { const { at, pace = 1.35, face } = this.acts, d = at ? flat(at, f.pos) : 0; if (at && d > 0.04) { b.face(at, 6); b.step((at.x - f.pos.x) / d, (at.z - f.pos.z) / d, Math.min(pace, d * 30)); } else if (face) b.face(face, 5); return true; }
@@ -110,11 +114,16 @@ export class ShekMind implements Mind {
       this.left = pick(SHEK.soaks, w.stage - 1); w.dipped = true; this.wait = 0.5;
     }
     b.face(h, 5); const d = this.far;
+    if (this.runs > 0) {
+      this.runs -= DT; if (d < SHEK.comes.near) { if (b.ask('shoulder')) { this.runs = 0; this.ran = true; } return true; }
+      b.step((h.x - f.pos.x) / d, (h.z - f.pos.z) / d, SHEK.comes.pace); if (this.runs <= 0) this.wait = 0.4; return true;
+    }
     if (this.crowd > SHEK.crowd.secs && b.ask('shoulder')) { this.crowd = 0; return true; }
     if (d > SHEK.strap - 0.5) { b.go(h, SHEK.pace); return true; }
     if ((this.wait -= DT) > 0) return true;
     // (for the blade only while there is one; after two of a kind the other one comes)
-    const high = w.stage > 1 ? w.less.armed || this.n++ % 2 === 0 : w.less.armed && this.next();
+    let high = w.stage > 1 ? w.less.armed || this.n++ % 2 === 0 : w.less.armed && this.next();
+    if (w.stage > 1 && w.less.armed && this.left > 0 && this.highs >= SHEK.comes.after) { high = false; this.follows = true; } this.highs = high ? this.highs + 1 : 0;
     b.ask(high ? 'high' : 'low', { far: true }); return true;
   }
   /** what he threw, high or low */ private readonly kinds: boolean[] = [];
@@ -133,9 +142,9 @@ export class ShekMind implements Mind {
   /** a low one or a dry one, turned aside: he stands there a little longer */
   parried(near: boolean): void { if (near) this.open = Math.max(this.open, SHEK.tight + 0.5); }
   blow(b: Blow) {
-    const { w } = this, soft = w.wrapped > 0 || this.open > 0, share = soft ? SHEK.soft : this.dips !== 0 ? SHEK.walks : SHEK.held;
-    // (with the last of the water he keeps the strap between them, and looks at nothing but the sword: only the Wrap opens him)
-    const k = w.stage >= 2 && w.wrapped <= 0 ? Math.min(share, SHEK.held) : share;
+    const { w } = this, soft = w.wrapped > 0 || this.open > 0 || this.past > 0, share = soft ? SHEK.soft : this.dips !== 0 ? SHEK.walks : SHEK.held;
+    // (with the last of the water he keeps the strap between them, and looks at nothing but the sword: only the Wrap opens him, and his own run past whoever is gone)
+    const k = w.stage >= 2 && w.wrapped <= 0 && this.past <= 0 ? Math.min(share, SHEK.held) : share;
     return { amount: b.amount * k * (b.bolt ? 0.5 : 1), poise: 0, knock: 0, blocked: k <= SHEK.held };
   }
   slips(): boolean { return false; }
@@ -217,6 +226,8 @@ export class ShekFight {
   tick(): void {
     if (this.state !== 'on') return;
     const { fight, foe, mind } = this;
+    // (cut, it is a pipe and nobody to fight any more)
+    if (this.stage > 1 && !this.pipe.gone) fight.remove(this.pipe);
     if (this.wound && (this.wound.t -= DT) <= 0) this.tears();
     this.wrapped = Math.max(0, this.wrapped - DT);
     if (this.stage === 2 && this.wrapped <= 0 && foe.hp <= Math.ceil(foe.maxHp * THIRD)) { this.stage = 3; this.ash = true; this.floor(); mind.left = SHEK.soaks[2]; mind.dips = 0; this.tell({ type: 'cord' }); }
