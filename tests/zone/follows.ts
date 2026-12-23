@@ -19,10 +19,10 @@ for (const w of [...closed(CARDS, () => false), ...CARDS.filter((c) => c.open).f
 for (const q of [north({ phone: false }), stair({ phone: false })].flatMap((s) => s.ground.solids)) if (!q.edge && q.tone !== 'floor') { const { min, max, on } = shuts(q); nav.close(min, max, '', on); }
 export const spot = (id: string, name: string): Vec => ({ ...CARDS.find((c) => c.id === id)!.spots[name]!.at }), gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 /** where he comes to, who starts at `from` and only ever goes straight at the arrow's next corner */
-export async function follows(from: Vec, goal: Vec): Promise<{ left: number; steps: number; names: string[]; at: Vec }> {
+export async function follows(from: Vec, goal: Vec, /** where he stops, if not at the goal itself */ till = goal): Promise<{ left: number; steps: number; names: string[]; at: Vec }> {
   const hero = { pos: { ...from }, grounded: true }, mmo = new Mmo(), names: string[] = []; mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
   const run = await part.begin({ game: { hero }, mmo, fight: { nav }, visit: { quests: { done: () => false } } } as never), dt = 0.25; let steps = 0;
-  for (; steps < 6000 && gap(hero.pos, goal) > 3; steps++) {
+  for (; steps < 6000 && gap(hero.pos, till) > 3; steps++) {
     run!.tick!(dt); nav.work(1e6); const [r] = mmo.roads; if (r?.name && names.at(-1) !== r.name) names.push(r.name);
     const to = r?.at ?? goal, d = Math.hypot(to.x - hero.pos.x, to.z - hero.pos.z) || 1, go = Math.min(d, .5), p = { x: hero.pos.x + (to.x - hero.pos.x) / d * go, y: hero.pos.y + (to.y - hero.pos.y) / d * go, z: hero.pos.z + (to.z - hero.pos.z) / d * go };
     // (he stands on what is under him there: within a step or two of where he was)

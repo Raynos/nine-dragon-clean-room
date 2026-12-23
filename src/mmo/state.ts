@@ -82,7 +82,7 @@ export interface City {
   stops: readonly Stop[]; /** takes him to that stop. Left out: nobody travels yet */ go?(stop: string): void; /** why he can't now: 'Not in a fight' */ not?: string | null;
 }
 
-/** The way on foot to a goal: `at` is the next gate or corner on it, `long` about how far it is (m), `name` the next district by its name */
+/** The way on foot to a goal: `at` is the next gate or corner on it, `long` about how far it is (m), `name` the next district by its name, or 'a travel stop': nobody can walk there, and `at` and `long` are the stop's */
 export interface Road { goal: Vec; at: Vec; long: number; name?: string }
 export class Mmo {
   /** the ways to what the tracker shows (zone/open/road.ts); none for what lies before him or can't be reached on foot */ roads: readonly Road[] = [];

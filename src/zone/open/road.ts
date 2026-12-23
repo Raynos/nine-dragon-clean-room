@@ -1,5 +1,6 @@
 // The way on foot to what his quests ask of him: gate by gate (../city/road.ts), and between two gates corner by corner over the enemies' floors. The arrow, the rim of the map and the metres in the
-// tracker follow it (Mmo.roads), so that nothing points through the rock. Where no way on foot leads there, they point straight at it as before.
+// tracker follow it (Mmo.roads), so that nothing points through the rock. Where no way on foot leads there but a travel stop does, they lead to the nearest stop he can walk to; and where that
+// doesn't help either, they point straight at it.
 import type { Vec } from '../../core/hook';
 import { tracked } from '../../mmo/hud/quests';
 import type { Road } from '../../mmo/state';
@@ -36,11 +37,18 @@ export default {
       const low = Math.min(p.y, at.y) - LEVEL, high = Math.max(p.y, at.y) + LEVEL, [best] = Object.values(CARDS.find((c) => c.id === of)?.spots ?? {}).map((s) => s.at).filter((s) => { const a = gap(p, s); return a > HOP[0]! && a < FAR - 10 && s.y > low && s.y < high && gap(s, at) < d - BRINGS; }).sort((a, b) => Number(gap(p, a) > HOP[1]!) - Number(gap(p, b) > HOP[1]!) || gap(p, a) + gap(a, at) - gap(p, b) - gap(b, at));
       between = best ? { to: { ...at }, at: { ...best } } : null; return best ?? at;
     };
+    /** Every travel stop, and the one he should go to for a goal nobody can walk to: from any stop he comes to all others. Asked anew every few seconds: he walks on */
+    const stops = CARDS.filter((c) => c.open).flatMap((c) => Object.keys(c.stops ?? {}).flatMap((n) => c.spots[n]?.at ?? [])); let rides: { goal: Vec; at: Vec | null; asked: number } | null = null;
+    const byStop = (goal: Vec, from: string | undefined): Vec | null => {
+      if (rides && gap(rides.goal, goal) < 0.5 && clock - rides.asked < 3) return rides.at; let at: Vec | null = null, least = Infinity;
+      if (stops.some((s) => road(s, goal, CARDS, gates))) for (const s of stops) { const way = road(hero.pos, s, CARDS, gates, from), l = way ? long(hero.pos, way, s) : Infinity; if (l < least) { least = l; at = s; } }
+      rides = { goal: { ...goal }, at, asked: clock }; return at;
+    };
     const to = (goal: Vec): Road | null => {
       const on = whose(hero.pos, null)?.id; if (on && on !== last && !(on === before && stood && gap(hero.pos, stood) < BACK)) { before = last; last = on; } if (on === last) stood = { ...hero.pos }; const is = last; /* (on a long stair between two he is in neither, however far down, and a terrace may go on beside the next one's road: he has turned round only if he is further from where the way goes than the gate) */ if (past && (is !== past.from || (on && gap(hero.pos, past.at) > BEHIND && gap(hero.pos, past.next) > gap(past.at, past.next)))) past = null;
-      let all = road(hero.pos, goal, CARDS, gates, past?.to ?? is); if (!all) return null; if (all.length && gap(hero.pos, all[0]!.at) < PASSED) { past = { ...all[0]!, from: is, next: all[1]?.at ?? goal }; all = all.slice(1); }
-      const [first] = all, at = corner(over(first?.at ?? goal, past?.to ?? is)), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;
-      return { goal, at, long: long(hero.pos, all, goal), ...(name && name !== here ? { name } : {}) };
+      const stop = road(hero.pos, goal, CARDS, gates, past?.to ?? is) ? null : byStop(goal, past?.to ?? is), aim = stop ?? goal; let all = road(hero.pos, aim, CARDS, gates, past?.to ?? is); if (!all) return null; if (all.length && gap(hero.pos, all[0]!.at) < PASSED) { past = { ...all[0]!, from: is, next: all[1]?.at ?? aim }; all = all.slice(1); }
+      const [first] = all, at = corner(over(first?.at ?? aim, past?.to ?? is)), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;
+      return { goal, at, long: long(hero.pos, all, aim), ...(stop ? { name: 'a travel stop' } : name && name !== here ? { name } : {}) };
     };
     return { tick(dt) { clock += dt; if ((t += dt) < EVERY) return; t = 0; mmo.roads = tracked(mmo).flatMap((q) => (q.at ? to(q.at) ?? [] : [])); }, end() { mmo.roads = []; } };
   },

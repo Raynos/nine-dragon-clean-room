@@ -1,7 +1,7 @@
 // The way on foot as the arrow shows it: somebody who only ever goes straight at the next corner comes from the square to Red Door and back, over the floors the enemies walk on.
 import { expect, it } from 'vitest';
 import { CARDS } from '../../src/zone/city/district';
-import { follows, spot } from './follows';
+import { follows, gap, spot } from './follows';
 
 it('leads up from the Night Market, round the railings of its stair', async () => { const up = await follows({ x: 8.2, y: 226.03, z: 88.55 }, spot('dragon-gate', 'stop')); expect(up.left, JSON.stringify(up)).toBeLessThan(3.1); });
 it('leads from the square to Red Door, and back', async () => {
@@ -21,4 +21,9 @@ it('leads from the quay along the river\'s bank into the Foundry and down to the
 it('leads from the stair\'s foot over the slab to Lady Sung\'s street and down to the quay, and back', async () => {
   const a = spot('temple-street', 'north'), b = CARDS.find((c) => c.id === 'riverside-street')!.joins![0]!.at, there = await follows(a, b); expect(there.left, JSON.stringify(there)).toBeLessThan(3.1); expect(there.steps).toBeLessThan(1500);
   const back = await follows(b, a); expect(back.left, JSON.stringify(back)).toBeLessThan(3.1);
+}, 60_000);
+// (Kitchen Line's card named a gate to the Hanging Village, 83 m below it, and the arrow led there, 23 December 2026)
+it('leads to the nearest travel stop when nobody can walk to the goal, and says so', async () => {
+  const stair = CARDS.find((c) => c.id === 'last-stair')! as { open?: true }, a = spot('kitchen-line', 'from the tables'), stop = spot('kitchen-line', 'stop'); delete stair.open;
+  try { const there = await follows(a, spot('engine-row', 'stop'), stop); expect(gap(there.at, stop), JSON.stringify(there)).toBeLessThan(3.1); expect(there.names).toEqual(['a travel stop']); } finally { stair.open = true; }
 }, 60_000);
