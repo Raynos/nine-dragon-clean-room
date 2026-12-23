@@ -21,9 +21,9 @@ const PI = Math.PI, ID = 'the-man-in-the-tank';
 /** the tank: its middle on the roof, how far out its wall stands and how high, and how deep the water is in it */
 const C: Vec = { ...card.spots['gate-roof']!.at, y: TOPS.low + 0.02 }, R = 2.7, HIGH = 1.5, DEEP = 0.95, on = (u: number, v: number, up = 0): Vec => ({ x: C.x + u, y: C.y + up, z: C.z + v });
 const inside = (p: Vec): boolean => Math.hypot(p.x - C.x, p.z - C.z) < R && p.y > C.y - 0.5 && p.y < C.y + DEEP;
-/** in the street: the woman with the kettle, and Kam beside her */ const STREET = card.spots['by-the-deck']!, KETTLE = STREET.at, KAM: Vec = { x: KETTLE.x - 0.5, y: KETTLE.y, z: KETTLE.z - 1.35 };
+/** in the street: the woman with the kettle, and Kam on her left; `side`: so far to her left and before her */ const STREET = card.spots['noodle-wall']!, KETTLE = STREET.at, side = (left: number, out: number, up = 0): Vec => { const s = Math.sin(STREET.facing), c = Math.cos(STREET.facing); return { x: KETTLE.x + c * left + s * out, y: KETTLE.y + up, z: KETTLE.z - s * left + c * out }; }, KAM = side(1.4, 0.15);
 /** up on the roof afterwards: from behind the kitchen to the tank */ const FROM: readonly Vec[] = [on(2.7, 7), on(3.4, 7.6)], TO: readonly Vec[] = [on(1.1, 3.9), on(2.5, 4.7)], BLANKET = on(-0.9, 3.6);
-/** the way up: the ledge by the gate, the iron there, the roof */ const LEDGE: Vec = { x: -173.3, y: TOPS.homes, z: -7 }, IRON: Vec = { x: -173.3, y: TOPS.low, z: -7 };
+/** the way up: the city's iron on the gate's west side, from the ledge there the district's own, and the roof */ const LEDGE: Vec = { x: -175.8, y: TOPS.homes + 1.35, z: -13.5 }, IRON: Vec = { x: -173.3, y: TOPS.low + 1.35, z: -7 };
 
 // ---------------------------------------------------------------- who
 const HAIR: RGB = [0.014, 0.012, 0.012], INK: RGB = [0.028, 0.03, 0.036], SHOE: RGB = [0.02, 0.017, 0.015];
@@ -141,7 +141,7 @@ function ups({ cast }: Tools): void { for (const [i, who] of (['kettle-woman', '
 export const story: Story = {
   untried: true, quest: ID, giver: 'kettle-woman', roles: ROLES,
   places: { 'roof-tank-stair': KETTLE, 'roof-tank': on(0, R + 0.5) },
-  stands: { [`${ID}/kettle`]: { at: { x: KETTLE.x - 1.5, y: KETTLE.y, z: KETTLE.z - 0.35 }, facing: PI / 2 } },
+  stands: { [`${ID}/kettle`]: { at: side(0.55, 1.6), facing: STREET.facing + PI - 0.3 } },
   follows: ['page'], acts: { tank, page },
   begin(t) {
     const { props } = t, pond = new Pond(); props.group.add(pond.mesh);
@@ -153,9 +153,8 @@ export const story: Story = {
     if (there && !found) cast.put('clerk', { x: C.x, y: C.y, z: C.z, facing: 0 }).looks = () => null; else cast.hide('clerk');
     // (a moment after it they still stand up there; whoever comes back later meets her in the street, and Kam with his buckets)
     if (up) return; const mine = there && !(step && quests.on(ID) && found); it.kettle.visible = it.stool.visible = there; for (const b of it.buckets) b.visible = there; if (!there) return cast.hide('kettle-woman', 'kam');
-    const { facing } = STREET, f = { x: Math.sin(facing), z: Math.cos(facing) }, side = (a: number, out: number, up_ = 0): Vec => ({ x: KETTLE.x + f.z * a + f.x * out, y: KETTLE.y + up_, z: KETTLE.z - f.x * a + f.z * out });
-    cast.put('kettle-woman', { ...KETTLE, facing }).bears = 'folded'; cast.put('kam', { ...KAM, facing: facing + (mine ? 0.35 : 0) }).bears = 'before'; const s = side(-0.62, 0.05), k = side(-0.62, 0.05, 0.42); it.stool.position.set(s.x, s.y, s.z); it.kettle.position.set(k.x, k.y, k.z); it.kettle.rotation.y = 0.6;
-    for (const [i, b] of it.buckets.entries()) b.position.set(KAM.x + f.x * 0.3, KAM.y, KAM.z - 0.3 - i * 0.36);
+    const { facing } = STREET; cast.put('kettle-woman', { ...KETTLE, facing }).bears = 'folded'; cast.put('kam', { ...KAM, facing: facing - (mine ? 0.35 : 0) }).bears = 'before'; const s = side(-0.62, 0.05), k = side(-0.62, 0.05, 0.42); it.stool.position.set(s.x, s.y, s.z); it.kettle.position.set(k.x, k.y, k.z); it.kettle.rotation.y = 0.6;
+    for (const [i, b] of it.buckets.entries()) { const p = side(1.95 + i * 0.36, 0.3); b.position.set(p.x, p.y, p.z); }
   },
   end(t) { const it = things.get(t); if (!it) return; it.pond.stop(); (t.o.game.hero as { wade?: number }).wade = 1; if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } },
 };
