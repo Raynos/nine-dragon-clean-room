@@ -3,7 +3,7 @@ import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Gambling } from '../../life/table-look';
-import type { Ground } from '../../zone/grounds';
+import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { TRIED } from './dressing';
 import { finds } from './finds';
@@ -28,6 +28,9 @@ export const zone: Ground = {
   ] }],
   jobs: [
     { id: 'sparrow-town.steel', name: 'Hands off the steel', text: 'Beat those who strip the street', of: 3, counts: from, at: at(MID, 0) },
+    // (from the coals to the bucket of who sets them, and he has to be quick)
+    workOf('sparrow-town.hot', 'While it glows', 'Take a rivet out of the coals', { kind: 'bring', take: { at: card.spots.forge!.at, word: 'Take the rivet' }, give: { at: at(35.6, -1.5), word: 'Drop it in the bucket' }, to: 'Bring it down the street before it goes dark', secs: 16 }),
+    workOf('sparrow-town.cone', 'The missing cone', 'Ask who has the catcher\'s cone', { kind: 'find', at: [at(12.4, .9), at(25.2, .9), at(35.6, -1.5)], word: 'Ask about the cone', no: 'Not here. Ask further on.' }),
     // (a chain begins: what he takes from the foreman is wanted twice, and there is one of it)
     { id: 'sparrow-town.cable', name: 'The cable', text: 'Beat the strip foreman, who has it', of: 1, counts: (f) => from(f) && f.rank === 'elite', at: at(MID, 0), chain: { through: ['hanging-village', 'white-wards'], next: ['hanging-village.cable', 'white-wards.cable'], says: 'Two want his cable: the Hanging Village and the White Wards. One gets it' } },
     { id: 'sparrow-town.six', name: 'And stay away', text: 'Beat them and those who come after', of: 6, counts: from, at: at(MID, 0) },
