@@ -2,19 +2,27 @@
 // about; whatever names somebody or a place that is gone by then is found here, by district and state.
 // (22 December 2026: after mission 6 two contracts of Red Door asked for people who are gone once the theatre lies there, and the whole district threw.)
 // Since then a contract, camp or rare that fails is left out by itself (`each`, src/zone/grounds.ts), and the district goes on without it: that is wrong here too.
+// What lies there to be found is made as the page makes it, chests and bags and all: one bag in a paint it does not come in took every find of the city with it.
 // What the looks themselves do with a finished mission is not seen: they fetch pictures.
-import { afterEach, expect, test, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import * as THREE from 'three/webgpu';
+import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import type { Card } from '../../src/zone/city/district';
 import type { DenFoe } from '../../src/foes/dens';
 import type { Foe } from '../../src/foes/foe';
 import type { Finds } from '../../src/zone/finds';
 import { each, eliteOf, type Ground, type Job } from '../../src/zone/grounds';
 import type { Book } from '../../src/zone/book';
+import type { OwnHooks } from '../../src/zone/hooks';
 import type { People } from '../../src/zone/people';
 import type { Story } from '../../src/zone/stories/story';
 
+vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
+// (the shapes of the catalogue come off the disk)
+beforeAll(() => { const web = globalThis.fetch; vi.stubGlobal('fetch', async (what: string | URL | Request, how?: RequestInit) => (String(what).startsWith('/') ? new Response(readFileSync(`.${String(what).split('?')[0]!}`)) : web(what, how))); });
+
 type Made = Readonly<Record<string, unknown>>;
-const zones = import.meta.glob<Made>('../../src/districts/*/zone.ts'), lists = import.meta.glob<{ people: People }>('../../src/districts/*/people.ts'), stories = import.meta.glob<{ story: Story }>('../../src/one/stories/*/*.ts');
+const zones = import.meta.glob<Made>('../../src/districts/*/zone.ts'), lists = import.meta.glob<{ people: People }>('../../src/districts/*/people.ts'), irons = import.meta.glob<OwnHooks>('../../src/districts/*/hooks.ts'), stories = import.meta.glob<{ story: Story }>('../../src/one/stories/*/*.ts');
 /** those whose zone is put together in look.ts, of these files. The New Tower has none: only its foot stands */
 const ELSEWHERE: Readonly<Record<string, (card: Card) => Promise<Ground | null>>> = {
   'dragon-gate': async (card) => { const { jobs } = await import('../../src/districts/dragon-gate/work'), { finds } = await import('../../src/districts/dragon-gate/finds'); return { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs, rares: [], spots: card.spots, finds }; },
@@ -63,10 +71,19 @@ test('a contract that fails is left out and named, and the others stay', () => {
   expect(each('red-door', 'contract', { a: (id) => id, b: gone, c: (id) => id })).toEqual(['a', 'c']); expect(without(warns)).toEqual([expect.stringMatching(/^the city goes on without the contract b of red-door: nobody is there/)]);
 });
 
+test('one find, view or iron that fails is left out and named, and the others stay', async () => {
+  const warns = vi.spyOn(console, 'warn').mockImplementation(() => {}), { makes } = await import('../../src/zone/open/explore'), { Physics } = await import('../../src/core/physics'), { ownHooks } = await import('../../src/zone/hooks');
+  const on = { at: { x: 0, y: 0, z: 0 }, facing: 0 }, holds = { pockets: 1 }, view = { name: 'V', from: 0, to: 1, shows: 9, down: 0 }, bags = [{ id: 'good', look: 'bundle', paint: 'red', on, holds }, { id: 'olive', look: 'bundle', paint: 'olive', on, holds }, { id: 'lost', look: 'bundle', holds }, { id: 'chest', look: 'iron-chest', on, holds }] as const;
+  const { all, posts, bags: mesh, laid } = await makes('somewhere', { hidden: bags, views: [{ ...view, id: 'here', on }, { ...view, id: 'nowhere' }] as never }, {}, await Physics.create(), () => false);
+  expect(all.map((x) => x.h.id)).toEqual(['good', 'chest']); expect(posts.map((x) => x.v.id)).toEqual(['here']); expect(mesh).toBeTruthy(); expect(laid!.triangles).toBeGreaterThan(0);
+  const iron = { id: 'a', at: [0, 1, 0], turn: 0, floor: 1 } as const, own = await ownHooks({ 'x/one/hooks.ts': async () => ({ hooks: [iron, { ...iron, id: 'b', floor: NaN }] }), 'x/two/hooks.ts': async () => { throw new Error('gone'); } });
+  expect(own.map(([id, o]) => [id, o.hooks!.map((h) => h.id)])).toEqual([['one', ['a']]]); expect(without(warns)).toHaveLength(5);
+});
+
 for (const n of STATES) test(`${called(n)}, every district finds the people and the places it names`, async () => {
   // (all files anew: most read their card once, when they are loaded, and in the game that is after the save is known)
   const warns = vi.spyOn(console, 'warn'); vi.resetModules(); const { CARDS, EVERY, SPOTS, settle } = await import('../../src/zone/city/district'), done = (id: string): boolean => Number(id.slice(1)) <= n; settle(done); settle(done, EVERY.filter((c) => c.waits));
-  const { planOf } = await import('../../src/zone/people'), { story } = await import('../../src/zone/book'), { SEEN } = await import('../../pages/one/missions'), wrong: string[] = [], camps = new Set<string>(), beaten: [string, string][] = [];
+  const { planOf } = await import('../../src/zone/people'), { story } = await import('../../src/zone/book'), { SEEN } = await import('../../pages/one/missions'), { makes } = await import('../../src/zone/open/explore'), { Physics } = await import('../../src/core/physics'), { ownHooks } = await import('../../src/zone/hooks'), empty = await Physics.create(), wrong: string[] = [], camps = new Set<string>(), beaten: [string, string][] = [];
   const say = (id: string, all: readonly string[]): void => { for (const w of all) wrong.push(`${id}, ${called(n)}: ${w}`); };
   for (const card of EVERY) {
     const { id } = card, get = zones[`../../src/districts/${id}/zone.ts`], list = lists[`../../src/districts/${id}/people.ts`], spots = { ...SPOTS, ...Object.fromEntries(Object.entries(card.spots).map(([k, m]) => [`${id}/${k}`, m])) };
@@ -74,13 +91,14 @@ for (const n of STATES) test(`${called(n)}, every district finds the people and 
     try {
       if (!get && !ELSEWHERE[id]) throw new Error('it has no zone.ts. If its zone is put together elsewhere, say so in ELSEWHERE in this test');
       const made = await get?.() as { zone?: Ground; zoneNow?: () => Ground } | undefined, zone = made ? made.zoneNow?.() ?? made.zone : await ELSEWHERE[id]!(card); if (!zone && zone !== null) throw new Error('its zone.ts exports neither zone nor zoneNow');
-      if (zone) { say(id, faultsOf(zone, card, spots)); for (const c of zone.camps) camps.add(c.id); if (zone.people) planOf(zone.people, id); }
+      if (zone) { say(id, faultsOf(zone, card, spots)); for (const c of zone.camps) camps.add(c.id); if (zone.people) planOf(zone.people, id); if (zone.finds) await makes(id, zone.finds, { ...spots, ...Object.fromEntries(Object.entries(spots).filter(([k]) => k.startsWith(`${zone.id}/`)).map(([k, m]) => [k.slice(zone.id.length + 1), m])) }, empty, () => false); }
     } catch (e) { say(id, [`its zone does not load, and the whole district is gone: ${why(e)}`]); }
     if (list) try { const { people } = await list(); say(id, holes(people, 'people')); planOf(people, id); for (const p of [...people.stands, ...people.rounds]) if (p.beaten) beaten.push([`${id}, ${called(n)}: ${p.id}`, p.beaten[0]]); } catch (e) { say(id, [`its people do not load: ${why(e)}`]); }
   }
   for (const [who, camp] of beaten) if (!camps.has(camp)) wrong.push(`${who} comes when the camp ${camp} is beaten, and there is none`);
+  await ownHooks(irons);
   // (whatever was left out was named as it was loaded)
   wrong.push(...without(warns).map((w) => `${called(n)}, ${w}`));
   const book = story(); for (const [path, get] of Object.entries(stories)) { const id = path.split('/').slice(-2).join('/'); try { say(id, faultsOfStory(await get(), book, (m) => SEEN.includes(m))); } catch (e) { say(id, [`the story does not load: ${why(e)}`]); } }
   expect(CARDS.length).toBeGreaterThan(10); expect(wrong).toEqual([]);
-}, 60_000);
+}, 150_000);

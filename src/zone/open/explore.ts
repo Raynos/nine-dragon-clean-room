@@ -4,11 +4,13 @@ import * as THREE from 'three/webgpu';
 import { cameraPosition, float, positionWorld, smoothstep, time, uv, vec3 } from 'three/tsl';
 import type { Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
+import type { Physics } from '../../core/physics';
 import { Rng } from '../../core/rng';
 import { FINDS, type FindsName } from '../../look/catalogue/finds';
-import { layLuggage, type LuggageName } from '../../look/catalogue/luggage';
+import { LUGGAGE, layLuggage, type LuggageName } from '../../look/catalogue/luggage';
 import type { Mark } from '../../mmo/state';
-import { nameOf, type Hidden, type View } from '../finds';
+import { nameOf, type Finds, type Hidden, type View } from '../finds';
+import { each } from '../grounds';
 import { Laid, awayOf } from '../laid';
 import type { Offer, Part } from '../open';
 import { errand, foePay, pocket } from '../pay';
@@ -55,32 +57,43 @@ function looks(v: View, at: Vec): Playing {
   let over = 0, out = false; return { hands: 'none', tick: (dt) => { over += dt; return out || over >= LOOK.secs ? 'done' : 'on'; }, stop() {}, skip() { out = true; }, lens };
 }
 
+type Spot = { at: Vec; facing: number };
+/** where a find or a viewpoint is: said by itself, or a mark of the place */
+const spotOf = (place: string, kind: 'view' | 'find', { id, on }: View | Hidden, marks: Readonly<Record<string, Spot | undefined>>): Spot => { const m = on ?? marks[`${kind} ${id}`]; if (!m) throw new Error(`${place} has no mark '${kind} ${id}'`); return m; };
+const ofFinds = (look: string): look is FindsName => look in FINDS;
+/** a bag that can be laid: one in a paint it does not come in once took all finds and views of the city with it */
+function known({ look, paint }: Hidden): void { if (ofFinds(look)) return; const its = LUGGAGE[look]; if (!its) throw new Error(`there is no ${look}`); if (paint !== undefined && !its.paints.includes(paint)) throw new Error(`${look} has no paint ${paint}, only ${its.paints.join(', ')}`); }
+/** All that lies in a place, each made by itself: one that fails is left out and named in the console, and the others stay. Without their pictures they can still be opened.
+ *  tests/zone/finds-made.test.ts makes those of every district with it */
+export async function makes(place: string, { views, hidden }: Finds, marks: Readonly<Record<string, Spot | undefined>>, phys: Physics, isOpen: (id: string) => boolean): Promise<{ all: (Spot & { h: Hidden })[]; posts: (Spot & { v: View })[]; lies: Vec[]; bags: THREE.Mesh | null; laid: Laid | null }> {
+  const all = hidden.flatMap((h) => each(place, 'find', { [h.id]: () => { known(h); return { h, ...spotOf(place, 'find', h, marks) }; } })), posts = views.flatMap((v) => each(place, 'view', { [v.id]: () => ({ v, ...spotOf(place, 'view', v, marks) }) }));
+  // (what is opened stands there still, without its light. A thing lies a hand's breadth beyond the mark, for that is where he stands)
+  const lies = all.map(({ h, at, facing }): Vec => { const d = ofFinds(h.look) ? awayOf(h.look, BOX) : BOX; return { x: at.x - Math.sin(facing) * d, y: at.y - 0.02, z: at.z - Math.cos(facing) * d }; });
+  const none = (what: string) => (e: unknown): null => { console.warn(`the city goes on without the ${what} of ${place}:`, e); return null; };
+  const [bags, laid] = await Promise.all([
+    layLuggage(all.flatMap(({ h, facing }, i) => ofFinds(h.look) ? [] : [{ name: h.look as LuggageName, paint: h.paint, at: [lies[i]!.x, lies[i]!.y, lies[i]!.z] as const, turn: facing * 180 / Math.PI }])).then(({ mesh, triangles }) => (triangles ? mesh : null)).catch(none('bags')),
+    Laid.of(phys, all.flatMap(({ h, facing }, i) => ofFinds(h.look) ? [{ id: h.id, look: h.look, at: lies[i]!, facing }] : []), posts.map(({ v, at }) => ({ at, out: (v.from + v.to) / 2 })), isOpen).catch(none('chests and telescopes')),
+  ]); return { all, posts, lies, bags, laid };
+}
+
 export default {
   id: 'explore',
   async begin(o) {
     if (!o.ground.finds) return;
-    const { place, game, visit, mmo, haul } = o, { views, hidden } = o.ground.finds, marks = game.marks as Readonly<Record<string, { at: Vec; facing: number } | undefined>>;
-    const spot = (kind: 'view' | 'find', { id, on }: View | Hidden): { at: Vec; facing: number } => { const m = on ?? marks[`${kind} ${id}`]; if (!m) throw new Error(`${place} has no mark '${kind} ${id}'`); return m; };
+    const { place, game, visit, mmo, haul } = o, marks = game.marks as Readonly<Record<string, { at: Vec; facing: number } | undefined>>;
     const { finds } = visit.won, has = (what: 'view' | 'find', id: string): boolean => finds.includes(nameOf(place, what, id)), rng = new Rng(`${place}/${finds.length}/${visit.gear.next}`);
-    const all = hidden.map((h) => ({ h, ...spot('find', h) })), posts = views.map((v) => ({ v, ...spot('view', v) }));
-    // (what is opened stands there still, without its light. A thing lies a hand's breadth beyond the mark, for that is where he stands)
-    const ofFinds = (look: string): look is FindsName => look in FINDS, lies = all.map(({ h, at, facing }): Vec => { const d = ofFinds(h.look) ? awayOf(h.look, BOX) : BOX; return { x: at.x - Math.sin(facing) * d, y: at.y - 0.02, z: at.z - Math.cos(facing) * d }; });
-    const [bags, laid] = await Promise.all([
-      layLuggage(all.flatMap(({ h, facing }, i) => ofFinds(h.look) ? [] : [{ name: h.look as LuggageName, paint: h.paint, at: [lies[i]!.x, lies[i]!.y, lies[i]!.z] as const, turn: facing * 180 / Math.PI }])),
-      Laid.of(o.fight.phys, all.flatMap(({ h, facing }, i) => ofFinds(h.look) ? [{ id: h.id, look: h.look, at: lies[i]!, facing }] : []), posts.map(({ v, at }) => ({ at, out: (v.from + v.to) / 2 })), (id) => has('find', id)).catch((e: unknown) => { console.warn(`${place} has no chests and telescopes:`, e); return null; }),
-    ]), { mesh } = bags; if (bags.triangles) game.scene.add(mesh); if (laid) game.scene.add(laid.group);
+    const { all, posts, lies, bags, laid } = await makes(place, o.ground.finds, marks, o.fight.phys, (id) => has('find', id)); if (bags) game.scene.add(bags); if (laid) game.scene.add(laid.group);
     const lights = new Lights([...lies, ...posts.map((p) => p.at)], (i) => i >= all.length); game.scene.add(lights.group);
     // the street is his by now, and so is the umbrella
     game.hero.umbrella = true;
 
     const near = (a: Vec, b: Vec, r: number): boolean => Math.hypot(a.x - b.x, a.z - b.z) <= r;
-    const count = (what: 'view' | 'find'): { have: number; of: number } => { const l = what === 'view' ? views : hidden; return { have: l.filter((x) => has(what, x.id)).length, of: l.length }; };
-    /** he wears the lamp that shows them */ let lamp = false;
+    const count = (what: 'view' | 'find'): { have: number; of: number } => { const l = what === 'view' ? posts.map((p) => p.v) : all.map((x) => x.h); return { have: l.filter((x) => has(what, x.id)).length, of: l.length }; };
     const tells = (): void => {
-      lamp = o.fight.fighter.hasPerk('sealed-lamp'); const open = posts.filter((p) => has('view', p.v.id));
+      const open = posts.filter((p) => has('view', p.v.id));
       const pins: Mark[] = [
         ...posts.map(({ v, at }) => ({ id: `view ${v.id}`, kind: 'view' as const, at, name: v.name, done: has('view', v.id) })),
-        ...all.filter((x) => !has('find', x.h.id) && (lamp || open.some((p) => near(p.at, x.at, p.v.shows)))).map((x) => ({ id: `find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
+        ...all.filter((x) => !has('find', x.h.id) && open.some((p) => near(p.at, x.at, p.v.shows))).map((x) => ({ id: `find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
       ];
       mmo.pin('explore', pins);
       const area = { id: place, name: o.ground.name, levels: o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside || !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
@@ -102,6 +115,6 @@ export default {
       });
     };
     tells();
-    return { tick: (dt) => { laid?.tick(dt); if (lamp !== o.fight.fighter.hasPerk('sealed-lamp')) tells(); }, draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); laid?.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); if (mmo.area?.id === place) mmo.area = null; } };
+    return { tick: (dt) => laid?.tick(dt), draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); laid?.end(); bags?.removeFromParent(); bags?.geometry.dispose(); mmo.pin('explore', []); if (mmo.area?.id === place) mmo.area = null; } };
   },
 } satisfies Part;

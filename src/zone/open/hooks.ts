@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import now from '../../../pages/city/now.json';
 import { AnchorIndex, type Anchor } from '../../core/hook';
-import { allHooks, hangs, type OwnHooks, type Row } from '../hooks';
+import { allHooks, hangs, ownHooks, type OwnHooks, type Row } from '../hooks';
 import type { Part } from '../open';
 
 const baked = import.meta.glob<readonly Row[]>('../city/hooks/*.json', { import: 'default' }) as Readonly<Record<string, (() => Promise<readonly Row[]>) | undefined>>, own = import.meta.glob<OwnHooks>('../../districts/*/hooks.ts');
@@ -23,7 +23,7 @@ export default {
   id: 'hooks', places: ['city'],
   async begin({ game, fight, visit, inside }) {
     if (inside) return;
-    const rows = await baked[`../city/hooks/${now.city}.json`]?.() ?? [], all = allHooks(rows, await Promise.all(Object.entries(own).map(async ([path, get]) => [path.split('/').at(-2)!, await get()] as const)), (id) => visit.quests.done(id)); if (!all.length) return;
+    const rows = await baked[`../city/hooks/${now.city}.json`]?.() ?? [], all = allHooks(rows, await ownHooks(own), (id) => visit.quests.done(id)); if (!all.length) return;
     const { hero } = game, was = hero.moreHooks, index = new AnchorIndex(), holds = new Map<Anchor, boolean>(); index.add(all);
     const by = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.2 }), m = new THREE.Matrix4(), at = new THREE.Vector3(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), long = new THREE.Vector3(1, 1, 1), meshes = (['edge', 'hung', 'chain'] as const).flatMap((part) => {
       const some = all.filter((a) => !hangs(a) === (part === 'edge')); if (!some.length) return []; const mesh = new THREE.InstancedMesh(iron(part), by, some.length); mesh.name = 'irons'; mesh.castShadow = false;
