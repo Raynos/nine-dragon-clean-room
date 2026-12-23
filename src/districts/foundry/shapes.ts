@@ -8,7 +8,7 @@ import { USUAL, colour } from './beat';
 import { KITCHEN, RACK, bricked, kitchen, overhead, slag } from './bend';
 import { rail } from '../../look/parts/parts';
 import { hall, hallShade, hallSolids, inHall } from './hall';
-import { BED, CHANNEL, COOLING, DEEP, FLOOR, FURNACE, GLOWS, GRILLE, HAMMER, OPEN, PIECE, PLATE, PLATES, SHOPS, TAP, south, spot } from './where';
+import { BED, CHANNEL, COOLING, DEEP, FLOOR, FURNACE, GLOWS, GRATE, GRILLE, HAMMER, OPEN, PIECE, PLATE, PLATES, SHOPS, TAP, south, spot } from './where';
 import { BRICK, EMBER, IRON, RUST, SAND, SOOT, TIN, WHITE, WOOD, works } from './works';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
@@ -26,7 +26,7 @@ function side(s: Shape, a: number, b: number, q: number, y0: number, y1: number,
 /** the paving, darker where the melt has spat for sixty years, and a gutter of slabs before each row */
 function floor(wet: Shape): void {
   const { q, half, kerb } = CHANNEL, w = q - half - kerb, e = q + half + kerb, { from, to } = PIECE, g = GRILLE, g0 = g.s - g.half, g1 = g.s + g.half;
-  ribbon(wet, from, to, -8.4, -6.2, 0, SLAB); ribbon(wet, from, OPEN.from, 6.2, 8.4, 0, SLAB); ribbon(wet, OPEN.from, OPEN.to, 6.2, OPEN.q + .3, 0, SLAB); ribbon(wet, OPEN.to, to, 6.2, 8.4, 0, SLAB); /* (and beside the last shop before it, out to the railing) */ ribbon(wet, OPEN.from - 1.3, OPEN.from, 8.4, OPEN.q + .3, 0, SLAB); ribbon(wet, from, to, -6.2, w - .9, 0, PAVING); ribbon(wet, from, to, w - .9, e + .9, 0, CHAR);
+  ribbon(wet, from, to, -8.4, -6.2, 0, SLAB); ribbon(wet, from, OPEN.from, 6.2, 8.4, 0, SLAB); ribbon(wet, OPEN.from, OPEN.to, 6.2, OPEN.q + .3, 0, SLAB); ribbon(wet, OPEN.to, to, 6.2, 8.4, 0, SLAB); /* (under all of it one dark sheet: the strips' joints don't meet where the street turns, and the city's pale deck showed through) */ ribbon(wet, from, to, -8.4, 8.4, -.015, SLAB); ribbon(wet, OPEN.from - 4, OPEN.to + 1, 8.4, OPEN.q + .3, -.015, SLAB); ribbon(wet, from, to, -6.2, w - .9, 0, PAVING); ribbon(wet, from, to, w - .9, e + .9, 0, CHAR);
   ribbon(wet, from, to, e + .9, g.q - g.half, 0, PAVING); ribbon(wet, from, to, g.q + g.half, 6.2, 0, PAVING); ribbon(wet, from, g0, g.q - g.half, g.q + g.half, 0, PAVING); ribbon(wet, g1, to, g.q - g.half, g.q + g.half, 0, PAVING);
 }
 /** the channel's two kerbs and its bottom. The melt in it is a mesh of its own (melt.ts) */
@@ -58,10 +58,10 @@ function grille(s: Shape): void {
   s.at(spot(GRILLE.s, GRILLE.q), south(GRILLE.s), () => { const h = GRILLE.half; s.quad([-h, .004, h], [h, .004, h], [h, .004, -h], [-h, .004, -h], DARK); for (const k of [-1, 1]) { s.box([-h - .1, 0, k * h - .1], [h + .1, .09, k * h + .1], IRON, { bevel: .015, skip: 'y' }); s.box([k * h - .1, 0, -h], [k * h + .1, .09, h], IRON, { bevel: .015, skip: 'y' }); } for (let i = 1; i < 16; i++) { const x = -h + h * 2 * i / 16; s.box([x - .016, .02, -h], [x + .016, .075, h], STEELY, { skip: 'yzZ' }); } for (const z of [-h / 3, h / 3]) s.box([-h, .03, z - .03], [h, .07, z + .03], IRON, { skip: 'yxX' }); s.box([h - .28, .075, -.07], [h - .12, .13, .07], RUST, { bevel: .015 }); });
 }
 const STEELY: Paint = { scan: 'metal-flaking', tint: [.7, .66, .62], grime: .5, wet: .4 };
-/** what stands about before the shops: along, out, a turn, and what. `art`, `pot`, `heap` and `hammer` are drawn in gear.ts; here they are solid */
-const ABOUT = [[33.4, -6.9, 8, 'ingots'], [40.6, -6.7, 0, 'art'], [47.6, -6.8, 4, 'ingots'], [26.6, 6.7, 0, 'coke'], [33, 6.95, 0, 'frames'], [57.6, -6.6, 0, 'art'], [70.8, -6.8, -4, 'ingots'], [58.6, 12.2, 0, 'heap'], [69.6, 12.4, 0, 'art'], [84.6, -6.2, 0, 'pot'], [51.2, 6.4, -8, 'ingots'], [35.2, 6.8, 0, 'pot'], [HAMMER.s, HAMMER.q, 0, 'hammer'], [53.2, -6.1, -12, 'coke']] as const;
+/** what stands about before the shops: along, out, a turn, and what. `ingots`, `coke` and `frames` are drawn here, all others in gear.ts; here those are only solid */
+const ABOUT = [[33.4, -6.9, 8, 'ingots'], [40.6, -6.7, 0, 'art'], [47.6, -6.8, 4, 'ingots'], [26.6, 6.7, 0, 'coke'], [33, 6.95, 0, 'frames'], [57.6, -6.6, 0, 'art'], [70.8, -6.8, -4, 'ingots'], [58.6, 12.2, 0, 'heap'], [69.6, 12.4, 0, 'art'], [84.6, -6.2, 0, 'pot'], [51.2, 6.4, -8, 'ingots'], [35.2, 6.8, 0, 'pot'], [HAMMER.s, HAMMER.q, 0, 'hammer'], [53.2, -6.1, -12, 'coke'], [56.4, -3.4, 0, 'stack'], [66.5, 12, 0, 'slag-pot'], [72.6, 12.1, 0, 'lump'], [75.8, 11.8, 0, 'lump'], [27.1, -2.7, 0, 'tools'], [56.3, -.7, 0, 'tools']] as const;
 /** half as long along the street, half as wide, and how high */
-const SIZE = { ingots: [.5, .5, .5], coke: [.6, .6, .5], art: [1, .5, 1.15], pot: [.75, .75, 1.2], heap: [.8, .7, .7], hammer: [.8, .7, 3.4], frames: [.95, .5, .92] } as const;
+const SIZE = { ingots: [.5, .5, .5], coke: [.6, .6, .5], art: [1, .5, 1.15], pot: [.75, .75, 1.2], heap: [.8, .7, .7], hammer: [.8, .7, 3.4], frames: [.95, .5, .92], stack: [.6, .32, .88], 'slag-pot': [.7, .7, 1.2], lump: [.45, .32, .5], tools: [.4, .4, 1.4] } as const;
 function about(s: Shape): void {
   for (const [u, q, turn, what] of ABOUT) s.at(spot(u, q), south(u) + turn, () => {
     if (what === 'ingots') for (let y = 0; y < 4; y++) for (let i = 0; i < 4 - (y >> 1); i++) { const a = -.45 + i * .25 + (y % 2) * .03; if (y % 2) s.box([-.5, y * .13, a - .1], [.5, y * .13 + .12, a + .1], y === 3 && i === 1 ? EMBER : IRON, { bevel: .025 }); else s.box([a - .1, y * .13, -.5], [a + .1, y * .13 + .12, .5], i % 3 ? IRON : RUST, { bevel: .025 }); }
@@ -94,7 +94,7 @@ export function solidsOf(): Flat[] {
   for (let i = 1; i < at.length; i++) { const m = (at[i - 1]! + at[i]!) / 2, l = (at[i]! - at[i - 1]!) / 2 + .03; for (const k of [-1, 1]) out.push(flat(m, q + k * (half + kerb / 2), l, kerb / 2, 0, high)); }
   for (const u of PLATES) out.push(flat(u, q, PLATE.half, PLATE.over - .5, PLATE.high - .06, PLATE.high), flat(u, q - PLATE.over + .25, PLATE.half, .25, 0, .2), flat(u, q + PLATE.over - .25, PLATE.half, .25, 0, .2));
   out.push(flat(FURNACE.s, FURNACE.q, FURNACE.r, FURNACE.r, 0, FURNACE.high), flat((BED.from + BED.to) / 2, (BED.q0 + BED.q1) / 2, (BED.to - BED.from) / 2 + .1, (BED.q1 - BED.q0) / 2 + .1, 0, .26));
-  out.push(flat(TAP.s, TAP.q, .1, .1, 0, 1));
+  out.push(flat(GRATE.s, q, GRATE.half, GRATE.over, high, high + GRATE.thick), flat(TAP.s, TAP.q, .1, .1, 0, 1));
   out.push(flat(KITCHEN.s, KITCHEN.q, KITCHEN.half, KITCHEN.deep, 0, KITCHEN.high));
   for (const o of SHOPS) if (o.kind === 'bricked') { const a = o.turn * Math.PI / 180, d = DEEP / 2 + RACK.out / 2 + .02; out.push({ x: o.x + Math.sin(a) * d + Math.cos(a) * RACK.x, y: FLOOR + RACK.high / 2, z: o.z + Math.cos(a) * d - Math.sin(a) * RACK.x, hx: RACK.half + .1, hy: RACK.high / 2, hz: RACK.out / 2 + .04, yaw: a }); }
   out.push(...hallSolids(), ...GAPS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 })));

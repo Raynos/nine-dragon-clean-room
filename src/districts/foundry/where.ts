@@ -53,6 +53,8 @@ export const TAP = { s: 29.3, q: -2.75 } as const;
 export const CHANNEL = { q: -2.6, from: 30.6, to: 50.4, half: .36, kerb: .24, high: .34, melt: .2 } as const;
 /** iron plates over it to walk on: their middle along the street, and how wide */
 export const PLATES = [36.2, 44.6] as const, PLATE = { half: 1.1, high: .4, over: 1.5 } as const;
+/** an iron grate over it, the third way across: its middle along the street, half as long, half as wide, and how thick */
+export const GRATE = { s: 40.4, half: 1.1, over: .65, thick: .07 } as const;
 /** the bed at its end, where the melt stands in moulds: along the street and across */
 export const BED = { from: 50.4, to: 54.6, q0: -4.3, q1: -.9 } as const;
 /** the locked grille over the river, right above the middle of the Black Streets */
