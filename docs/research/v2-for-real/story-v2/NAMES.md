@@ -601,6 +601,10 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 |           |                                | 200 people                      |
 | M4        | 樓上尚未接通電話，請寫信。     | No telephones up there yet.     |
 |           |                                | You have to write               |
+| M4        | 收信處 (?)                     | Letters for upstairs. Over the  |
+|           |                                | counter at the tower's foot     |
+| M4        | 紙 繩 (?)                      | Paper and string. Over the shop |
+|           |                                | beside the letter room          |
 | M4        | 已安頓好，勿念。 (?)           | Settled in. Don't worry about   |
 |           |                                | us. Printed, the same for       |
 |           |                                | everyone                        |

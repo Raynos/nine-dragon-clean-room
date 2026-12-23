@@ -39,7 +39,7 @@ export const OUT = { x: [73.95, 75.75], z: 147.42 } as const;
 /** The way out on to the letter walk round the north side (../letter-walk): there the north railing ends at `rail` (x, z) instead of at the tower's wall.
  *  In slice 16's own metres the terrace begins at x = `start`, and its own railing goes on from `out` metres before the wall */
 export const NORTH = { rail: [74.37, 137], start: 1.49, out: .71 } as const;
-/** the slices whose bays stand open to that walk: buns and tea, and the room where letters are handed in */
-export const LETTERS = [18, 22] as const;
+/** the slices whose bays stand open to that walk: buns and tea, the room where letters are handed in, and paper and string */
+export const LETTERS = [18, 22, 20] as const;
 /** The city leaves a hole where the slanted slab meets the bridge: a triangle, up to 2 m wide. This plate closes it: x and z from, to */
 export const PLATE = { x: [47.1, 49.4], z: [139.59, 143.8] } as const;

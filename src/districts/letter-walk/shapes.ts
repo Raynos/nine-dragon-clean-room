@@ -8,7 +8,7 @@ import { turned } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
 import { BRASS, BRONZE, PALE, STONE, post, railing } from '../new-tower/foot';
 import { TOWER } from '../new-tower/plan';
-import { BENCH, BENCHES, COUNTER, DEEP, EDGE, FIRST, HEAPS, LAST, POSTS, ROOM, SLICES, START, TEA, TEA_AT, THICK, UP, WIDE, YARD, bay, frame, half, on, rails, side, solids } from './plan';
+import { BENCH, BENCHES, COUNTER, DEEP, EDGE, FIRST, LAST, PAPER, POSTS, ROOM, SLICES, START, TEA, TEA_AT, THICK, UP, WIDE, YARD, bay, frame, half, on, rails, side, solids } from './plan';
 
 const RAD = Math.PI / 180, STEP = 360 / TOWER.slices, WARM = [1, .64, .32] as const;
 const STRIP: Paint = { scan: 'paving-granite', tint: [.2, .25, .36], wet: 1, grime: .05 }, UNDER: Paint = { scan: 'concrete-plain', tint: [.62, .62, .6], wet: 0, grime: .4 }, JADE: Paint = { scan: 'plain', tint: [.03, .066, .056], wet: .35, grime: .3 }, PIPE: Paint = { scan: 'plain', tint: [.2, .24, .2], metal: .3, wet: .4, grime: .7 };
@@ -78,6 +78,22 @@ function tea(b: Block): void {
   for (const [x, z] of [[-2.9, 1.1], [-3.35, 1.75], [-2.35, 1.95]] as const) { s.tube([[x, 0, z], [x, .4, z]], .035, JADE, 6); s.tube([[x, .4, z], [x, .45, z]], .17, { scan: 'plain', tint: [.4, .04, .03], wet: .5 }, 14, true); }
   s.lamp({ at: [0, 2.35, .5], colour: [1, .72, .42], power: 55, reach: 8, kind: 'room' });
 }
+/** Paper and string, for whoever sends something up: rolls standing in a rack, sheets on the shelves, balls of string, and a table to tie it on */
+function paper(b: Block): void {
+  const s = b.walls, r = dice(207), z0 = TEA_AT - 1.55, w = 2.5; over(s, 3.3); for (const e of [-1, 1]) s.box([e > 0 ? 2.35 : -2.7, 0, -.5], [e > 0 ? 2.7 : -2.35, 3.3, -.3], WOOD, { skip: 'y' }); s.box([-2.4, 2.75, -.5], [2.4, 3.3, -.32], WOOD, { bevel: .015 });
+  s.quad([-w, 0, z0], [w, 0, z0], [w, 3.3, z0], [-w, 3.3, z0], PLASTER); for (const e of [-1, 1]) s.quad(e < 0 ? [-w, 0, -.45] : [w, 0, z0], e < 0 ? [-w, 0, z0] : [w, 0, -.45], e < 0 ? [-w, 3.3, z0] : [w, 3.3, -.45], e < 0 ? [-w, 3.3, -.45] : [w, 3.3, z0], PLASTER); s.quad([-w, 3.28, z0], [w, 3.28, z0], [w, 3.28, -.4], [-w, 3.28, -.4], PLASTER, { normal: [0, -1, 0] }); s.quad([-w, .01, -.4], [w, .01, -.4], [w, .01, z0], [-w, .01, z0], PLANK, { normal: [0, 1, 0] });
+  // the shelves: folded sheets in stacks to the left, balls of string to the right, rolls standing in the rack between them
+  for (const y of [1.15, 1.6, 2.05, 2.5]) s.box([-w + .04, y - .03, z0 + .01], [w - .04, y, z0 + .36], WOOD, { bevel: .006 }); for (const x of [-w + .04, -.72, .72, w - .08]) s.box([x, .9, z0 + .01], [x + .04, 2.85, z0 + .36], WOOD, { skip: 'y' });
+  for (const y of [1.15, 1.6, 2.05]) for (let x = -2.36; x < -.95; x += .46) { const high = .1 + r() * .24, by = PAPERS[Math.floor(r() * 6)]!; for (let k = 0; k < high; k += .055) s.box([x + r() * .015, y + k, z0 + .05], [x + .38 + r() * .015, y + k + .045, z0 + .33], k % .11 < .05 ? by : KRAFT, { bevel: .004 }); }
+  const STRINGS: readonly Paint[] = [ROPE, { ...ROPE, tint: [.5, .05, .04] }, { ...ROPE, tint: [.72, .66, .5] }]; for (const y of [1.15, 1.6, 2.05]) for (let x = .92; x < 2.35; x += .235) { const q = .085 + r() * .018, by = STRINGS[Math.floor(r() * 3)]!; turned(s, [x, y, z0 + .2], [[.02, 0], [q * .75, q * .3], [q, q], [q * .75, q * 1.7], [.02, q * 2]], by, 12); }
+  for (let i = 0; i < 9; i++) { const x = -.6 + i * .15, q = .045 + r() * .02; s.tube([[x, 1.16, z0 + .16 + r() * .05], [x + (r() - .5) * .05, 1.95 + r() * .5, z0 + .1]], q, i % 3 ? KRAFT : PAPERS[i % 6]!, 10, true); }
+  // the counter: a roll in its frame to tear from, a parcel half tied, a ball of string beside it
+  const [c, d] = [TEA_AT - .5, TEA_AT + .08]; s.box([-2.35, 0, c], [2.35, .94, d], WOOD, { bevel: .015 }); s.box([-2.38, .94, c - .04], [2.38, 1, d + .06], { ...WOOD, tint: [.25, .12, .05], wet: .6 }, { bevel: .015 }); for (let i = 0; i < 5; i++) s.box([-2.2 + i * .9, .12, d], [-1.42 + i * .9, .82, d + .015], PANEL, { bevel: .008 });
+  for (const x of [-1.95, -1.05]) s.box([x - .02, 1, c + .1], [x + .02, 1.24, c + .34], BRONZE); s.tube([[-1.95, 1.17, c + .22], [-1.05, 1.17, c + .22]], .085, KRAFT, 16, true); s.box([-1.9, 1.002, c + .22], [-1.1, 1.006, d + .02], KRAFT);
+  s.at([1.35, 1, c + .28], 12, () => { s.box([-.26, 0, -.17], [.26, .2, .17], KRAFT, { bevel: .01 }); s.box([-.265, .09, -.174], [.265, .1, .174], ROPE); s.box([-.006, -.001, -.176], [.006, .206, .176], ROPE); }); turned(s, [1.9, 1, c + .3], [[.02, 0], [.07, .03], [.09, .09], [.07, .15], [.02, .18]], ROPE, 12);
+  s.lamp({ at: [0, 2.4, .35], colour: WARM, power: 46, reach: 7, kind: 'room' }); s.tube([[0, 3.28, -1], [0, 2.72, -1]], .008, BRONZE, 4); s.tube([[0, 2.74, -1], [0, 2.58, -1]], .16, JADE, 14, true); s.tube([[0, 2.58, -1], [0, 2.5, -1]], .07, GLASS, 10, true); s.lamp({ at: [0, 2.4, -1], colour: WARM, power: 26, reach: 4, kind: 'room' });
+  s.at([0, 3.42, -.36], 0, () => board(s, 'paper-string', .62, .02));
+}
 /** Where letters are handed in: a counter, a clerk, and behind him a wall of pigeonholes */
 function room(s: Shape, wet: Shape): void {
   over(s, 3.3); const w = bay(-DEEP), z0 = -DEEP;
@@ -114,17 +130,11 @@ function pinned(s: Shape, i: number, many: number): void {
   });
 }
 /** beds and wardrobes that were to be carried up later, under sheets and rope */
-function heaps(b: Block): void {
-  const s = b.walls;
-  for (const [i, [x0, x1, z0, z1, high]] of HEAPS.entries()) {
-    const w = x1 - x0, mid = high * .55; s.box([x0, .1, z0], [x1, high, z1], i % 2 ? KRAFT : SHEET, { bevel: .05 }); for (const x of [x0 + .15, x1 - .3]) s.box([x, 0, z0 + .05], [x + .15, .1, z1 - .05], PLANK, { skip: 'yY' });
-    for (const k of w > 1.6 ? [.22, .5, .78] : [.3, .7]) { const x = x0 + w * k; for (const z of [z0 - .012, z1 + .012]) s.box([x - .012, .1, z - .008], [x + .012, high, z + .008], ROPE); s.box([x - .012, high - .002, z0 - .012], [x + .012, high + .014, z1 + .012], ROPE); }
-    for (const z of [z0 - .012, z1 + .012]) s.box([x0, mid - .012, z - .006], [x1, mid + .012, z + .006], ROPE);
-  }
-}
+/** a lamp on a short arm from the tower's wall, for what stands under it */
+function arm(s: Shape, x: number): void { s.tube([[x, 3.3, 0], [x, 3.45, .5], [x, 3.38, .95]], .03, BRONZE, 8, true); s.tube([[x, 3.4, .95], [x, 3.26, .95]], .2, BRONZE, 12, true); s.tube([[x, 3.26, .95], [x, 3.16, .95]], .09, GLASS, 10, true); s.lamp({ at: [x, 3, 1.15], colour: WARM, power: 46, reach: 8, kind: 'lamp' }); }
 export const shapes: Shapes = () => {
   const b = new Block(), s = b.walls, wet = new Shape(), inside = (n: number, draw: () => void): void => { const { at, turn } = frame(n); b.at(at, turn, () => wet.at(at, turn, draw)); };
-  deck(s, wet); inside(TEA, () => tea(b)); inside(ROOM, () => room(s, wet)); inside(YARD, () => heaps(b)); inside(YARD - 1, () => b.draw('cart', [-2.6, 0, 1], 90, { seed: 5 }));
+  deck(s, wet); inside(TEA, () => tea(b)); inside(ROOM, () => room(s, wet)); inside(PAPER, () => paper(b)); inside(YARD, () => { arm(s, 2.1); arm(s, -2.2); }); inside(YARD - 1, () => b.draw('cart', [-2.6, 0, 1], 90, { seed: 5 }));
   for (const [n, x] of BENCHES) inside(n, () => { const [a, c] = BENCH.z, h = BENCH.high; for (let i = 0; i < 4; i++) s.box([x - BENCH.half, h - .04, a + i * .115], [x + BENCH.half, h, a + i * .115 + .1], PLANK, { bevel: .008 }); for (const e of [-1, 1]) s.box([x + e * .72 - .05, 0, a + .03], [x + e * .72 + .05, h - .04, c - .03], BRONZE); });
   // what it says at the way in: up there is no telephone. On two legs before the railing, to whoever comes from the gate
   inside(FIRST, () => s.at([-3.5, 0, 5.1], 128, () => { const w = signShape('no-phones') * .5; for (const e of [-1, 1]) s.box([e * (w / 2 - .15) - .04, 0, -.05], [e * (w / 2 - .15) + .04, 2.2, 0], WOOD); s.at([0, 1.62, 0], 0, () => board(s, 'no-phones', .5)); s.at([0, .98, 0], 0, () => board(s, 'please-write', .5)); }));

@@ -114,6 +114,7 @@ export const SIGNS: SignSpec[] = [
   // (the notice under the New Tower in the words the script has for it)
   { id: 'no-phones', text: '樓上尚未接通電話，', en: 'No telephones up there yet.', gloss: 'no telephones up there yet (at the way in to the letter walk, its first half)', style: 'paint', fg: '#232520', bg: '#d8cfae', font: 'kai' },
   { id: 'please-write', text: '請寫信。', en: 'You have to write.', gloss: 'please write (the second half, on a board under it)', style: 'paint', fg: '#8a1a12', bg: '#d8cfae', font: 'kai' },
+  { id: 'paper-string', text: '紙 繩', en: 'Paper and string', gloss: 'paper, string (over the shop at the New Tower\'s foot, for whoever sends something up) (?)', style: 'paint', fg: '#e9d9a8', bg: '#3a1a10', font: 'kai' },
   { id: 'letters-in', text: '收信處', en: 'Letters for upstairs', gloss: 'letters are taken in here (over the counter at the New Tower\'s foot) (?)', style: 'paint', fg: '#f0c95a', bg: '#12332a', font: 'kai' },
   { id: 'closed-collapse', text: '危樓封路', en: 'Closed: collapse', gloss: 'unsafe building, way closed (on a shut gate towards what fell in mission 6)', style: 'paint', fg: '#f3ecd2', bg: '#a3150f' },
   // the names a quest sends a stranger to look for: the box says the same words

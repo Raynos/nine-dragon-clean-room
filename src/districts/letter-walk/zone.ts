@@ -24,7 +24,7 @@ const guard = (id: string, back: number, side: number): DenFoe => ({ kind: 'clea
 const lies = (id: string, look: Hidden['look'], n: number, x: number, z: number, pockets: number, turn = 0): Hidden => ({ id, look, on: { at: at(n, x, z, .05), facing: (frame(n).turn + turn) * RAD }, holds: { pockets } });
 export const finds: Finds = {
   views: [{ id: 'arch', name: 'Under the arch', on: card.spots.view!, from: (frame(21).turn - 60) * RAD, to: (frame(21).turn + 60) * RAD, shows: 60, down: .12 }],
-  hidden: [{ id: 'behind-the-beds', look: 'satchel', on: { at: at(YARD, .15, .75, .05), facing: frame(YARD).turn * RAD }, holds: { pockets: 14 } },
+  hidden: [{ id: 'behind-the-beds', look: 'satchel', on: { at: at(YARD, -.85, .7, .05), facing: frame(YARD).turn * RAD }, holds: { pockets: 14 } },
     // behind the notice at the gate, beside the letter room's counter, where the quiet men lean, behind the cart, and on the way to the other bridge
     lies('behind-the-notice', 'bundle', 16, -3.95, 4.5, 12, 200), lies('never-collected', 'parcels', ROOM, 1.55, -1.1, 12), lies('of-the-quiet-men', 'kitbag', N, 2.9, .55, 14), lies('behind-the-cart', 'valise', YARD - 1, -4.2, .6, 14, 90), lies('left-by-the-gate', 'suitcase', 30, -2.4, .6, 16)],
 };
@@ -39,7 +39,7 @@ export const zone: Ground = {
   ] }, { id: WATCH, name: 'Night watch', level: 18, hard: true, respawn: 90, mark: beat, box: way, roof: way, walks: { by: { x: turns.x - beat.x, y: 0, z: turns.z - beat.z }, pace: 1.15, notices: 6 }, bands: [[guard('baton', 0, -.6), guard('rifle', .6, .7)]] }],
   jobs: [
     { id: 'letter-walk.quiet', name: 'Let them wave', text: 'Beat the men who are paid to keep it quiet', of: 3, counts: (f: Foe): boolean => f.den === QUIET, at: at(N, -.5, 3, .05) },
-    { id: 'letter-walk.parcels', name: 'Somebody packed that', text: 'Beat the men who open the parcels', of: 3, counts: (f: Foe): boolean => f.den === POST, at: at(YARD, 0, 3, .05) },
     workOf('letter-walk.letter', 'You have to write', 'Take her letter to the letter room', { kind: 'bring', take: { at: at(17, -.1, 3.7, .05), word: 'Take her letter' }, give: { at: card.spots.letters!.at, word: 'Hand it in' }, to: 'Hand it in at the letter room' }),
+    { id: 'letter-walk.parcels', name: 'Somebody packed that', text: 'Beat the men who open the parcels', of: 3, counts: (f: Foe): boolean => f.den === POST, at: at(YARD, 0, 3, .05) },
   ],
 };
