@@ -100,6 +100,7 @@ export class Folk implements Extra {
   }
   /** The lens has a meter, and in the dark hall it opened so far that the street outside was burnt white. In there it goes off (one.ts `indoors`); outside it may do most of what it wants, at the gate less */
   private opens(dt: number): void {
+    if (this.game.id === 'door') { const l = this.game.light as unknown as { indoors?: number }, e = this.game.camera.position, to = e.x > -1.5 && e.x < 6.2 && e.z < 0 && e.z > -10.5 ? 1 : 0; l.indoors = (l.indoors ?? 0) + Math.sign(to - (l.indoors ?? 0)) * Math.min(Math.abs(to - (l.indoors ?? 0)), dt * 3); return; }
     const light = this.game.light as unknown as { indoors?: number; dark?: { tone: { eye?: { value: number } } } }, eye = light.dark?.tone.eye; if (!eye || light.indoors === undefined) return;
     const to = this.game.id !== 'gate' && this.game.camera.position.z < 1.2 ? 1 : 0, was = light.indoors; if (was === 0) eye.value = this.game.id === 'gate' ? 0.6 : 0.86;
     light.indoors = was + Math.sign(to - was) * Math.min(Math.abs(to - was), dt * 3);
@@ -141,21 +142,23 @@ const WAIT: readonly (readonly [number, number, Pose, number?, true?])[] = [
   [-3.5, 4.1, 'umbrella', 1], [-2.75, 4.65, 'listen', 0], [-3.55, 5.35, 'fold', 0], [-3.85, 7.9, 'pockets'], [-3.2, 9.35, 'umbrella', 5], [-3.75, 10.1, 'talk', 4], [-2.65, 10.2, 'umbrella', 5, true], [-3.8, 12.3, 'umbrella'], [-3.0, 12.95, 'phone'],
   [3.7, 3.9, 'fold'], [3.1, 5.7, 'umbrella', 11], [3.75, 6.35, 'talk', 10], [2.7, 6.75, 'hip', 11], [3.85, 8.6, 'cup'], [3.3, 9.9, 'umbrella'], [3.8, 11.35, 'listen', 16], [3.05, 11.7, 'umbrella', 15], [2.6, 12.75, 'pockets', 16, true], [3.7, 13.1, 'umbrella'],
 ];
-const ROW: readonly Stands[] = WAIT.map(([x, z, pose, to, child], i) => ({ x, z, pose, holds: pose === 'umbrella' ? ['umbrella'] : [], who: VOICES[i % VOICES.length], child: !!child, to: to === undefined ? undefined : { x: WAIT[to]![0], z: WAIT[to]![1] } }));
+const rowOf = (all: typeof WAIT): Stands[] => all.map(([x, z, pose, to, child], i) => ({ x, z, pose, holds: pose === 'umbrella' ? ['umbrella'] : [], who: VOICES[i % VOICES.length], child: !!child, to: to === undefined ? undefined : { x: all[to]![0], z: all[to]![1] } })), ROW: readonly Stands[] = rowOf(WAIT);
+/** On Red Door's terrace: they keep clear of the steps, on either side of them, as people do who know what comes down there */
+export const ON_TERRACE: readonly Stands[] = rowOf([[-3.3, 2.7, 'listen', 1], [-2.7, 3.4, 'talk', 0], [-4.6, 3.1, 'fold'], [3.1, 2.6, 'hip', 4], [3.8, 3.1, 'talk', 3], [2.9, 3.9, 'pockets'], [-3.9, 5, 'cup'], [4.7, 4.3, 'listen', 5, true]]);
 class One implements Live {
   readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing: number; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; job: Live['job'] = null; pose: Pose | null; holds: readonly Thing[]; own: RGB;
-  constructor(i: number, s: Stands) {
+  constructor(i: number, s: Stands, high = groundAt) {
     this.who = { id: `stair/${i}`, role: 'watcher', kind: s.child ? 'child' : undefined, voice: s.who, seed: 1210 + i * 17, pace: 0, stops: [], walks: [] };
-    this.pos = { x: s.x, y: groundAt(s.z), z: s.z }; const n = s.to ? Math.hypot(s.to.x - s.x, s.to.z - s.z) || 1 : 1; this.facing = s.to ? Math.atan2((s.to.x - s.x) / n - s.x * 0.1, (s.to.z - s.z) / n - 0.35) : Math.atan2(-s.x * (0.5 + hash2(i, 9)), -1.2 - hash2(i, 4) * 2); this.pose = s.pose; this.holds = s.holds; this.own = ([[0.02, 0.02, 0.024], [0.09, 0.012, 0.014], [0.015, 0.035, 0.06], [0.05, 0.045, 0.03]] as RGB[])[i % 4];
+    this.pos = { x: s.x, y: high(s.z), z: s.z }; const n = s.to ? Math.hypot(s.to.x - s.x, s.to.z - s.z) || 1 : 1; this.facing = s.to ? Math.atan2((s.to.x - s.x) / n - s.x * 0.1, (s.to.z - s.z) / n - 0.35) : Math.atan2(-s.x * (0.5 + hash2(i, 9)), -1.2 - hash2(i, 4) * 2); this.pose = s.pose; this.holds = s.holds; this.own = ([[0.02, 0.02, 0.024], [0.09, 0.012, 0.014], [0.015, 0.035, 0.06], [0.05, 0.045, 0.03]] as RGB[])[i % 4];
   }
 }
 export interface Street extends Extra { /** the queue goes in; or they are all there again */ gone(yes: boolean): void; /** nobody of them stands within `r` m of these spots: somebody else does, `who` says. None: as they were */ room(who: string, at: readonly Vec[], r?: number): void }
 const streets = new WeakMap<THREE.Scene, Promise<Street>>();
 /** the people on the last thirty steps. One crowd for the place, whoever asks */
-export function street(game: Game): Promise<Street> {
+export function street(game: Game, /** another row than the stair's, and the ground under it */ o: { row?: readonly Stands[]; high?: (z: number) => number } = {}): Promise<Street> {
   let s = streets.get(game.scene); if (s) return s;
   s = (async () => {
-    const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((o) => o.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }), low = game.id === 'roofs-fallen', /* (after the fall they stand on the lower flight) */ down = (z: number): number => (low ? 21 + (z - 3.9) * 0.7 : z), all = ROW.map((q, i) => new One(i, low ? { ...q, z: down(q.z), to: q.to && { x: q.to.x, z: down(q.to.z) } } : q)); view.group.name = 'people'; await view.make();
+    const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((o) => o.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }), low = game.id === 'roofs-fallen', /* (after the fall they stand on the lower flight) */ down = (z: number): number => (low ? 21 + (z - 3.9) * 0.7 : z), row = o.row ?? ROW, high = o.high ?? groundAt, all = row.map((q, i) => new One(i, low ? { ...q, z: down(q.z), to: q.to && { x: q.to.x, z: down(q.to.z) } } : q, high)); view.group.name = 'people'; await view.make();
     const rooms = new Map<string, { at: readonly Vec[]; r: number }>(), free = (p: { pos: Vec }): boolean => { for (const { at, r } of rooms.values()) if (at.some((q) => Math.hypot(p.pos.x - q.x, p.pos.z - q.z) < r)) return false; return true; }; let clock = 0, away = false, more: (() => readonly Live[]) | null = null;
     // whoever stands before the lens, or with his umbrella between it and him, isn't drawn: a picture without him in it is worth nothing
     const out = new Set<One>(), seen = (): One[] => {
@@ -165,7 +168,7 @@ export function street(game: Game): Promise<Street> {
     const it: Street = {
       gone(yes) { away = yes; view.group.visible = !yes; },
       room(who, at, r = 1.5) { if (at.length) rooms.set(who, { at, r }); else rooms.delete(who); },
-      tick(dt) { clock += dt; const h = game.hero.pos, him = { x: h.x, y: h.y + 1.4, z: h.z }; for (const [i, p] of all.entries()) { const near = Math.hypot(h.x - p.pos.x, h.z - p.pos.z) < 5, to = ROW[i]!.to; p.look = near || hash2(i, 5) < 0.3 ? him : to ? { x: to.x, y: groundAt(down(to.z)) + 1.5, z: down(to.z) } : { x: 0, y: low ? 4 : 1.2, z: 0.6 }; } },
+      tick(dt) { clock += dt; const h = game.hero.pos, him = { x: h.x, y: h.y + 1.4, z: h.z }; for (const [i, p] of all.entries()) { const near = Math.hypot(h.x - p.pos.x, h.z - p.pos.z) < 5, to = row[i]!.to; p.look = near || hash2(i, 5) < 0.3 ? him : to ? { x: to.x, y: high(down(to.z)) + 1.5, z: down(to.z) } : { x: 0, y: low ? 4 : 1.2, z: 0.6 }; } },
       draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : more ? [...seen(), ...more().filter(free)] : seen(), null); },
       nearest() { if (away) return null; const h = game.hero.pos; let d = Infinity; for (const p of all) if (free(p)) d = Math.min(d, Math.hypot(p.pos.x - h.x, p.pos.y - h.y, p.pos.z - h.z)); return d; },
       stop() { view.stop(); game.extras.delete(it); streets.delete(game.scene); shares(game.scene, null); },

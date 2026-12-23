@@ -55,3 +55,9 @@ it('in the city too, before a door that looks another way and with a terrace ins
   }
   const no = await plays({ stops: 0, idle: true, door: RED }); expect(no.is, JSON.stringify(no)).toBe('lost');
 }, 60_000);
+it('the city\'s own gangs stand near by: none of them is counted, and none is sent away with the fourteen', async () => {
+  const gang: object[] = []; let still = 0;
+  const r = await plays({ stops: 0, idle: true, door: RED, seed: 2, each: (f, _h, t) => { still = f.foes.filter((x) => gang.includes(x)).length; if (t) return; for (let i = 0; i < 10; i++) { const at = RED.to(-3.2 + i * 0.7, 0.1, -7.2); gang.push(f.spawn('cleaver_boy', 3, at, { facing: 0 })); } } });
+  const say = JSON.stringify(r);
+  expect(r.is, say).toBe('lost'); expect(Number(r.count.split(' ')[0]), say).toBeGreaterThanOrEqual(0); expect(still, say).toBe(10); expect(r.left, say).toBeGreaterThan(0);
+}, 40_000);

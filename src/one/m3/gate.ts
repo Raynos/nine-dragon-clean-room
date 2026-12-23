@@ -21,13 +21,13 @@ function dark(s: Shape, wide: number, high: number, seed: number): void {
   for (let y = 1, row = 0; y < high - 1.6; y += 2.7, row++) for (let i = 0; i < 4; i++) { const x = -w + 1 + i * ((wide - 2) / 3), k = (seed * 7 + row * 5 + i * 3) % 6; s.box([x - 0.5, y, -0.02], [x + 0.5, y + 1.25, 0.012], hole); s.box([x - 0.58, y - 0.1, 0], [x + 0.58, y - 0.02, 0.16], paint, { bevel: 0.015 }); s.box([x - 0.025, y, 0], [x + 0.025, y + 1.25, 0.05], STEEL); if (k < 2) s.box([x - 0.62, y + 1.35, 0], [x + 0.62, y + 1.4, 0.7], { scan: 'roof-tin', tint: [0.4, 0.42, 0.45], wet: 1, grime: 0.9 }); else if (k === 2) { s.box([x - 0.75, y - 0.12, 0], [x + 0.75, y - 0.05, 0.8], paint); for (let b = 0; b < 7; b++) s.box([x - 0.74 + b * 0.24, y - 0.05, 0.76], [x - 0.71 + b * 0.24, y + 0.85, 0.79], BAND); s.box([x - 0.75, y + 0.85, 0.75], [x + 0.75, y + 0.9, 0.8], BAND); } }
   s.tube([[w - 0.3, 0, 0.09], [w - 0.3, high, 0.09]], 0.05, BAND, 6); s.box([-w - 0.1, high - 0.1, -6], [w + 0.1, high + 0.06, 0.28], { scan: 'roof-tin', tint: [0.42, 0.44, 0.48], wet: 1, grime: 0.8 }, { bevel: 0.03 });
 }
-function halo(): THREE.Mesh {
+export function halo(): THREE.Mesh {
   const N = 64, px = new Uint8Array(N * N * 4); for (let i = 0; i < N * N; i++) { const d = Math.min(1, Math.hypot((i % N) - 31.5, Math.floor(i / N) - 31.5) / 31.5), v = 255 * (1 - d) ** 4; px.set([v, v * 0.7, v * 0.36, 255], i * 4); }
   const t = new THREE.DataTexture(px, N, N); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 6.5), new THREE.MeshBasicNodeMaterial({ map: t, color: new THREE.Color(2.2, 2.2, 2.2), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); m.visible = false; return m;
 }
-function draw(): Shape {
-  const s = new Shape(), { wide: w, high: h, foot, n, rise, run, slit } = GATE, far = foot + n * run;
+export function draw(s = new Shape()): Shape {
+  const { wide: w, high: h, foot, n, rise, run, slit } = GATE, far = foot + n * run;
   // the floor and the stair in the rock
   s.box([-w, -0.4, 0], [w, 0, foot], STONE, { skip: 'yxX' }); for (let i = 0; i < n; i++) s.box([-w, rise * i - 0.3, foot + i * run], [w, rise * (i + 1), foot + (i + 1) * run + 0.02], STONE, { bevel: 0.015, skip: 'yxXZ' });
   for (const a of [-1, 1]) { let z = -0.2; for (let i = 0; z < far; i++) { const long = 1 + ((i * 7 + (a > 0 ? 3 : 0)) % 5) * 0.22, out = ((i * 5 + (a > 0 ? 2 : 0)) % 4) * 0.055; s.box([a < 0 ? -w - 0.6 : w - out, -0.5, z], [a < 0 ? -w + out : w + 0.6, h + n * rise + 0.6, z + long], ROCK, { bevel: 0.05, shift: i * 0.7 }); z += long; } }

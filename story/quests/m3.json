@@ -2,11 +2,11 @@
   "id": "m3", "kind": "main", "name": "The Door", "level": 3, "place": "stair-street",
   "opens": { "done": "m2" },
   "steps": [
-    { "id": "climb", "text": "Climb to the red door", "goal": { "do": "go", "at": "red-door-steps" }, "from": "1. The stair street" },
-    { "id": "one-step", "text": "Move him one step", "goal": { "do": "beat", "foes": "kang-on-his-step" }, "from": "2. The red door" },
-    { "id": "stair", "text": "Go down the old stair", "goal": { "do": "go", "at": "old-stair-foot" }, "from": "4. One step" },
-    { "id": "slit", "text": "Look through the slit in the wall", "goal": { "do": "look", "at": "gate-slit" }, "from": "5. The gate" },
-    { "id": "back", "text": "Get back to Kang", "goal": { "do": "beat", "foes": "fourteen-on-the-stair" }, "from": "6. No door" },
+    { "id": "climb", "text": "Climb to the red door", "goal": { "do": "play", "what": "m3-good-evening" }, "from": "1. The stair street" },
+    { "id": "one-step", "text": "Move him one step", "goal": { "do": "play", "what": "m3-kang-on-his-step" }, "from": "2. The red door" },
+    { "id": "stair", "text": "Go down the old stair", "goal": { "do": "play", "what": "m3-old-stair" }, "from": "4. One step" },
+    { "id": "slit", "text": "Look through the slit in the wall", "goal": { "do": "play", "what": "m3-slit" }, "from": "5. The gate" },
+    { "id": "back", "text": "Get back to Kang", "goal": { "do": "play", "what": "m3-fourteen-in-the-gap" }, "from": "6. No door" },
     { "id": "door", "text": "Hang the new door", "goal": { "do": "press", "at": "red-door-frame", "ask": { "button": "interact", "how": "hold", "say": "Lift" } }, "from": "7. A uniform" },
     { "id": "knock", "text": "Knock", "goal": { "do": "talk", "to": "kang-red-door", "talk": "m3/knock" }, "gives": "kang-umbrella", "from": "7. A uniform" }
   ]

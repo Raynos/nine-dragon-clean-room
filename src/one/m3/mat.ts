@@ -67,7 +67,7 @@ export const matAt = (door: Doorway, high: (z: number) => number, from: number):
   kang.looks = null;
   let sent = 0, next = 0.4, inside = 0, quiet = 0, told = false, beside = 0, went = 0, waited = 0, his = -9, bar = -9, over = false; const falls: { f: Foe; at: number }[] = [];
   /** (the game he is in, not the door's own) */ const sound = (id: string, at: Vec): void => game.sound(id, door.from(at));
-  const here = (): Foe[] => fight.foes.filter((f) => f.open && f.alive);
+  /** only the men of this fight: the city's gangs are in the same list, and are neither counted nor sent away */ const men = new Set<Foe>(), here = (): Foe[] => fight.foes.filter((f) => men.has(f) && f.open && f.alive);
   /** the front rank takes the rest with it, one after the other, and those who had it twice stay down there */
   const push = (): void => {
     his = bar = -9; sound('land_heavy', door.to(0, 0, 1.2)); game.cam.shake(0.4); { const m = fight.fighter; if (m.alive) m.hp = Math.min(m.maxHp, m.hp + m.maxHp * MAT.gives); }
@@ -99,8 +99,8 @@ export const matAt = (door: Doorway, high: (z: number) => number, from: number):
   });
   const send = (): void => {
     const kind = kindOf(sent), z = from + (sent % 3) * 0.8, x = sent % 2 ? 1.1 : -1.1;
-    fight.spawn('cleaver_boy', Math.max(1, fight.fighter.level), door.to(x, high(z) + 0.1, z), { facing: door.out + Math.PI, committed: true, own: stand.wants({ ...kind, mind: (f, b) => new InFront(f, b, gap, kind.attacks[0].id, door) }) }).wake();
-    sent++;
+    const f = fight.spawn('cleaver_boy', Math.max(1, fight.fighter.level), door.to(x, high(z) + 0.1, z), { facing: door.out + Math.PI, committed: true, own: stand.wants({ ...kind, mind: (f, b) => new InFront(f, b, gap, kind.attacks[0].id, door) }) });
+    men.add(f); f.wake(); sent++;
   };
   /** whoever is on his feet and nearest to an empty place has it. (Two others nearer than he: they send him to the ranks, so his place is theirs. Kang's man back there is never ready, and no push would ever come) */
   const places = (): void => {
@@ -134,7 +134,7 @@ export const matAt = (door: Doorway, high: (z: number) => number, from: number):
       if (fight.fighter.down || game.hero.dead || inside >= MAT.most) return 'lost';
       quiet = sent === MAT.all && !n ? quiet + dt : 0; return quiet > 1.2 ? 'done' : 'on';
     },
-    stop() { over = true; free(); stand.end(); for (const f of [...fight.foes]) if (f.alive && !f.gone) fight.remove(f); },
+    stop() { over = true; free(); stand.end(); for (const f of men) if (f.alive && !f.gone) fight.remove(f); },
   } as Playing;
 };
 /** on the old stair */

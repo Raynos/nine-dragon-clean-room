@@ -1,7 +1,7 @@
 // A doorway as the fights before it think of it: x along the sill, z out from it to where they come from, 0 in its middle on the ground. In the city it hangs in
 // a wall that looks some other way, so all that has a place or a direction goes through here. With nothing said it lies at zero and looks along +z.
 import * as THREE from 'three/webgpu';
-import type { Game, Lens, Mark } from '../../../pages/one/types';
+import type { Beat, Game, Lens, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { as } from '../../zone/stories/as';
 
@@ -21,11 +21,11 @@ export class Doorway {
  *  sound, a mark, where he is carried) lands where it belongs. The fight itself (`game.fight`, and its own `hero`) stays the city's. Once a picture: `follow()` */
 export class AtDoor {
   readonly group = new THREE.Group(); readonly game: Game; private readonly eye = new THREE.PerspectiveCamera(); private readonly turn: THREE.Quaternion;
-  constructor(private readonly of: Game, readonly door: Doorway, /** in its own metres */ readonly marks: Readonly<Record<string, Mark>> = {}) {
+  constructor(private readonly of: Game, readonly door: Doorway, /** in its own metres */ readonly marks: Readonly<Record<string, Mark>> = {}, /** what this place answers itself: its name, what it shows */ own: Partial<Pick<Game, 'id' | 'show'>> = {}) {
     const { hero } = of, { group, eye } = this; group.position.set(door.at.x, door.at.y, door.at.z); group.rotation.y = door.out; this.turn = group.quaternion.clone().invert(); of.scene.add(group);
     const him = as(hero as unknown as Game, { get pos() { return door.from(hero.pos); }, get vel() { const v = hero.vel, d = door.from({ x: v.x + door.at.x, y: door.at.y, z: v.z + door.at.z }); return { x: d.x, y: v.y, z: d.z }; }, get facing() { return hero.facing - door.out; }, carry: (to: Vec, turn: number) => { hero.carry(door.to(to.x, to.y, to.z), turn); } });
     this.game = as(of, {
-      scene: group as unknown as THREE.Scene, camera: eye, hero: him as unknown as Game['hero'], marks,
+      scene: group as unknown as THREE.Scene, camera: eye, hero: him as unknown as Game['hero'], marks, id: 'door', ...own,
       put: (m: string | Mark) => { const k = typeof m === 'string' ? marks[m] : m; if (!k) throw new Error(`no such place at the door: ${String(m)}`); of.put({ ...k, at: door.to(k.at.x, k.at.y, k.at.z), facing: k.facing + door.out }); },
       sound: (id: string, at?: Vec) => { of.sound(id, at && door.to(at.x, at.y, at.z)); },
     });
@@ -33,6 +33,15 @@ export class AtDoor {
   follow(): void { const { eye, of: { camera }, door, turn } = this, p = door.from(camera.position); eye.copy(camera, false); eye.position.set(p.x, p.y, p.z); eye.quaternion.premultiply(turn); eye.updateMatrixWorld(true); }
   /** a lens of its own, for the page */
   shows(l: Lens | null | undefined): Lens | null { return l ? { ...l, eye: this.door.to(l.eye.x, l.eye.y, l.eye.z), look: { ...l.look, yaw: l.look.yaw + this.door.out } } : null; }
+  /** a beat that knows nothing of the city: played in here, and its lens and the places it names are the page's again */
+  tells(beat: Beat): Beat {
+    const { door } = this, out = (p: Vec): Vec => ({ ...p, ...door.to(p.x, p.y, p.z) });
+    return async (c) => {
+      const p = await beat({ ...c, game: this.game, place: this.game }), own: Partial<Playing> = {};
+      if (p.lens) own.lens = (dt) => this.shows(p.lens!(dt)); if (p.use) own.use = () => { const u = p.use!(); return u && { ...u, at: out(u.at) }; };
+      return Object.create(p, { ...Object.getOwnPropertyDescriptors(own), to: { get: () => { const to = (p as { to?: Vec | null }).to; return to && out(to); } } }) as Playing;
+    };
+  }
   stop(): void { this.group.removeFromParent(); }
 }
 /** the ground before Red Door's theatre, by how far out: its landing, five low steps, the terrace (m under the sill) */

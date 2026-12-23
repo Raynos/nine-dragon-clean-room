@@ -18,6 +18,7 @@ const at = (x: number, z: number, y = 0): Vec => ({ x, y, z });
 const walls = new WeakMap<Game, ReturnType<Game['fight']['phys']['platform']>>();
 /** the door: in its frame, flat in the hall, gone (they have carried it out), or the new one. What is shut stops a body too */
 export function door(game: Game, how: 'up' | 'lies' | 'new'): void {
+  /* (in the city the district does it: src/districts/red-door/doorway.ts) */ if (game.id === 'door') { game.show('door', how === 'new' ? 'gone' : how); game.show('new door', how === 'new' ? '1' : 'none'); return; }
   let w = walls.get(game); if (!w) walls.set(game, (w = game.fight.phys.platform([{ x: 0, y: 1.45, z: -0.06, hx: 1.15, hy: 1.45, hz: 0.06 }])));
   game.fight.phys.movePlatform(w, 0, how === 'lies' ? -900 : 0, 0); game.show('door', how === 'new' ? 'gone' : how); game.show('new door', how === 'new' ? '1' : 'none');
 }
@@ -126,7 +127,7 @@ export const oneStep: Beat = told('one-step', {
 });
 /** past him, over the old door, and through the hall to where it is dark */
 export const down: Beat = async ({ game, fresh }) => {
-  if (fresh) game.put('sill'); stops(game); door(game, 'lies'); await street(game); const folk = Folk.of(game), { hero } = game; folk.only('kang'); if (!folk.has('kang')) folk.put('kang', 0, -0.12, 0, 0); folk.get('kang').goes(-1.75, 0.75, 0.5, 1.1); folk.get('kang').looks = () => hero.pos;
+  if (fresh) game.put('sill'); stops(game); door(game, 'lies'); await street(game); const folk = Folk.of(game), { hero } = game; folk.only('kang'); if (!folk.has('kang')) folk.put('kang', 0, -0.12, 0, 0); folk.get('kang').goes(-1.25, 0.75, 0.5, 1.1); folk.get('kang').looks = () => hero.pos;
   return { hands: 'walk', /** the hall's dark end */ to: at(0, STAIR.lobby.z + 1, 0.9), tick: () => (hero.dead ? 'lost' : hero.pos.z < STAIR.lobby.z + 1.5 && Math.abs(hero.pos.x) < 1.8 ? 'done' : 'on'), stop() {} };
 };
 
@@ -197,7 +198,7 @@ export const uniform: Beat = told('uniform', {
 /** He holds the button, and the weight; Kang drives the pins */
 const LIFT = 2.6;
 export const hang: Beat = async ({ game, fresh }) => {
-  if (fresh) game.put('sill'); stops(game); door(game, 'lies'); game.show('door', 'gone'); game.show('new door', '0'); await street(game); const folk = Folk.of(game), { hero } = game; folk.only('kang'); folk.put('kang', -1.5, 0.75, PI * 0.7, 0); let k = 0, pins = 0;
+  if (fresh) game.put('sill'); stops(game); door(game, 'lies'); game.show('door', 'gone'); game.show('new door', '0'); await street(game); const folk = Folk.of(game), { hero } = game; folk.only('kang'); folk.put('kang', -1.25, 0.75, PI * 0.7, 0); let k = 0, pins = 0;
   const near = (): boolean => dist(hero.pos, at(0, 0)) < 2.4;
   return {
     hands: 'walk', /** the empty doorway */ get to() { return k < 1 ? at(0, 0, 0.9) : null; },
