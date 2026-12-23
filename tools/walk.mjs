@@ -14,7 +14,7 @@
 //   export const opens = ['kite-roofs']       districts that are still shut and are opened for this walk alone
 //   export const brings = ['tests/one/m14-player.ts']   modules that go into the page with the game, and share its own ones: in a part,
 //                                             await w.p.evaluate(async (at) => { const { player } = await import(at); ... }, w.brings['tests/one/m14-player.ts'])
-//   export const url = '?m=10&at=gate'        another page than the city; export const size = { width, height }
+//   export const url = '?m=9'                 another page than the city (a mission that is still shut opens too); export const size = { width, height }
 // What `w` has is below, from `const w`. `w.p` is the Playwright page (its waits and key presses go by the page's time), `w.e` the player of tools/zone/by-keys.mjs.
 // The repo and the log are public: no names, no paths of your own machine.
 // Nothing is drawn, and with WebGL not even shaders are made: so the city stands in half a minute. WEBGPU=1 makes them, which takes minutes, and the software chip gets lost at times.
@@ -119,9 +119,10 @@ const w = {
   press: async (text) => { const at = await page.evaluate((t) => { const b = [...document.querySelectorAll('button, [role=button]')].find((q) => q.getBoundingClientRect().width && q.textContent.trim().startsWith(t)), c = b?.getBoundingClientRect(); return c ? [c.x + c.width / 2, c.y + c.height / 2] : null; }, text); if (at) await w.p.mouse.click(...at); return !!at; },
   /** puts him there, looking that way (radians: w.NORTH ...) */
   put: async (at, facing = 0, ms = 800) => { await page.evaluate(([to, f]) => { window.one.game.put({ at: to, facing: f }); window.one.game.cam.yaw = f + Math.PI; }, [xyz(at), facing]); await wait(ms); },
-  /** opens the page and presses the save's row at the title, until he stands there. The first part does this by itself, if it doesn't */
+  /** opens the page and presses the save's row at the title, until he stands there. The next time it opens another page with the save as it is then, as '?m=9&at=cup': so
+   *  each part of a mission can begin at its beat, and still has what the parts before have saved */
   open: async (query = walk.url ?? '?city=city', secs = 90) => {
-    if (ctx) await ctx.close(); ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, storageState: kept }); await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); w.p = REAL ? page : held(page); w.e = eyes(w.p, say);
+    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, storageState: kept }); await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); w.p = REAL ? page : held(page); w.e = eyes(w.p, say);
     const wrong = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 500); if (!errors.has(one)) { errors.add(one); say('   error in the page:', one); } };
     page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) wrong(`${r.status()} for ${r.url()}`); }); page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource') || /^the city goes on without/.test(m.text())) wrong(m.text()); });
     const cd = await ctx.newCDPSession(page); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
@@ -146,7 +147,7 @@ const w = {
   },
   /** the page is closed where he is, and opened again out of its own save */
   again: async (what = 'there') => {
-    const was = await w.is(); await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await rest(300); kept = await ctx.storageState(); row = 'Continue'; if (!(await w.open())) return false;
+    const was = await w.is(); row = 'Continue'; if (!(await w.open())) return false;
     let v = {}, low = Infinity, far = 0; for (let i = 0; i < 40; i++) { v = await w.is(); if (v.x !== undefined) { low = Math.min(low, v.y); far = Math.max(far, Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z)); } await wait(80); }
     const stands = check(`${what}: he stands where he was`, far < 1.5 && v.hp > 0, `was ${w.text(was)}; is ${w.text(v)}; lowest ${low.toFixed(2)}, farthest ${far.toFixed(2)} m`); return check(`${what}: level, coins and experience are his`, v.level === was.level && v.coins === was.coins && v.xp === was.xp, `${was.level} ${was.coins} ${was.xp}, now ${v.level} ${v.coins} ${v.xp}`) && stands;
   },
