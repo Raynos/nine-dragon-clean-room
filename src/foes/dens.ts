@@ -60,6 +60,8 @@ export class Dens {
   quiet: ((at: Vec) => boolean) | null = null;
   /** For whoever has just begun: this camp does not come at him now, for others are on him. And so many may be awake at once before nobody can call a friend */
   holds: ((id: string) => boolean) | null = null; most: (() => number) | null = null;
+  /** Until his first win a gang does not come at him together: one steps up, and the next when that one is down or after so many seconds. 0: all at once */
+  steps: (() => number) | null = null; private readonly next = new Map<string, number>();
   private live = new Map<string, Camp>();
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
   add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming, retryAt: 0 }); }
@@ -146,7 +148,7 @@ export class Dens {
       if (!d.in) continue;
       d.foes = d.foes.filter((x) => { if (!x.alive && x.place >= 0) this.remember(d, x.place); return x.alive; });
       if (!d.foes.length) { d.in = false; d.clearedAt = f.time; d.dead.clear(); d.left.clear(); continue; }
-      if (!d.den.passive && far === 0 && !f.fighter.down && this.noticed(d, h) && !this.quiet?.(h) && !this.holds?.(d.den.id)) this.wake(d);
+      if (!d.den.passive && far === 0 && !f.fighter.down && this.noticed(d, h) && !this.quiet?.(h) && !this.holds?.(d.den.id)) this.comes(d, h);
     }
   }
   private noticed({ den: { walks }, foes }: Camp, h: Vec): boolean { return !walks || foes.some((x) => x.awake || Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < walks.notices); }
@@ -211,8 +213,14 @@ export class Dens {
     for (const x of d.foes) x.wake();
     if (asleep && d.foes.some((x) => x.awake)) this.fight.emit({ type: 'wake', den: d.den.id });
   }
+  /** he has been noticed: all of them, or one after the other (`steps`), the nearest first */
+  private comes(d: Camp, h: Vec): void {
+    const secs = this.steps?.() ?? 0; if (!secs) { this.wake(d); return; } const { time } = this.fight, up = d.foes.filter((x) => x.alive && !x.yielded), rest = up.filter((x) => !x.awake);
+    if (!rest.length || (rest.length < up.length && time < (this.next.get(d.den.id) ?? time + secs))) { if (!this.next.has(d.den.id)) this.next.set(d.den.id, time + secs); return; }
+    this.next.set(d.den.id, time + secs); rest.reduce((a, b) => (Math.hypot(b.pos.x - h.x, b.pos.z - h.z) < Math.hypot(a.pos.x - h.x, a.pos.z - h.z) ? b : a)).wake(); if (rest.length === up.length) this.fight.emit({ type: 'wake', den: d.den.id });
+  }
   /** one of them was hurt: they all know */
-  alarm(foe: Foe): void { const d = this.live.get(foe.den); if (d && !this.holds?.(foe.den)) this.wake(d); else foe.wake(); }
+  alarm(foe: Foe): void { const d = this.live.get(foe.den); if (d && !this.holds?.(foe.den) && !this.steps?.()) this.wake(d); else foe.wake(); }
   callAt(foe: Foe): Vec | null { return this.live.get(foe.den)?.den.callAt ?? null; }
   /** a friend joins for this fight */
   join(foe: Foe): void { this.live.get(foe.den)?.foes.push(foe); }

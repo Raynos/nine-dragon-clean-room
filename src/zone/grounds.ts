@@ -67,8 +67,8 @@ const EASY = { none: 3, one: 4 } as const;
 
 /** Whoever has just begun (below this level) meets no hard camp and no rare, a gang comes two and two, the second two so many seconds after the first, and
  *  there are so many between the blows of two different men. A second gang lets him be while the first stands, and no more are on him at once than `most`:
- *  before he has beaten a gang, and after it */
-const NEW = { below: 2, pair: 2, next: 8, apart: 1.5, most: [2, 3] } as const;
+ *  before he has beaten a gang, and after it. And until then its men step up one by one, so many seconds apart if the first still stands: a fight he can read */
+const NEW = { below: 2, pair: 2, next: 8, apart: 1.5, most: [2, 3], steps: 12 } as const;
 /** Up to this level a plain gang is back after so many seconds: he has few places to go to, and walks between them otherwise */
 const SOON = { level: 2, secs: 25 } as const;
 /** m: how far quiet ground goes, and how much further in he has to be before they let him go; and camps nearer to each other than that take turns */
@@ -81,11 +81,11 @@ export class Grounds {
   constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'area' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}) {
     haul.free = true; haul.deeds.add(this.deed); this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, waits: () => this.waits(c.id, c.mark, !!c.hard), ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
     this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds(); const { quiet } = ground; if (quiet) fight.dens.quiet = (p) => quiet.some((q) => far(p, q) < QUIET - EDGE); fight.director.apart = () => (this.fresh ? NEW.apart : 0);
-    fight.dens.holds = (id) => this.fresh && fight.foes.some((f) => f.awake && f.alive && !f.yielded && f.den !== id); fight.dens.most = () => (this.fresh ? NEW.most[visit.won.camps.length ? 1 : 0] : Infinity);
+    fight.dens.holds = (id) => this.fresh && fight.foes.some((f) => f.awake && f.alive && !f.yielded && f.den !== id); fight.dens.most = () => (this.fresh ? NEW.most[visit.won.camps.length ? 1 : 0] : Infinity); fight.dens.steps = () => (this.fresh && !visit.won.camps.length ? NEW.steps : 0);
     fight.on((e) => { if (this.over) return; if (e.type === 'kill' && his(e)) { this.beats(e.foe); this.fell(e.foe); } if (e.type === 'hero_down') this.felled = e.tell?.foe.den ?? fight.foes.find((f) => f.awake && f.alive)?.den ?? null; });
   }
   /** he leaves it, and stays in the same game: its camps and rares go with it, and the save knows them */
-  end(): void { if (this.over) return; this.over = true; this.haul.deeds.delete(this.deed); this.lets(); this.fight.dens.quiet = this.fight.dens.holds = this.fight.dens.most = null; this.fight.director.apart = null; for (const { den } of this.out.values()) this.fight.dens.remove(den); this.out.clear(); }
+  end(): void { if (this.over) return; this.over = true; this.haul.deeds.delete(this.deed); this.lets(); this.fight.dens.quiet = this.fight.dens.holds = this.fight.dens.most = this.fight.dens.steps = null; this.fight.director.apart = null; for (const { den } of this.out.values()) this.fight.dens.remove(den); this.out.clear(); }
   /** Whoever comes here early finds them no stronger than he is, the hard ones a level above him: the place is open from the first evening on */
   private level(of: number, hard = false): number { return this.ground.fixed ? of : Math.min(of, this.haul.level + (hard ? 1 : 0)); }
   private get fresh(): boolean { return !this.ground.fixed && this.haul.level < NEW.below; }
