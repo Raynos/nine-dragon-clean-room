@@ -38,6 +38,8 @@ export default defineConfig({
   }],
   server: { port: 47331, strictPort: true, host: true, fs: { allow: [ROOT] } },
   preview: { port: 47331, strictPort: true, host: true },
+  // (a worker may load a script of its own when it needs one: src/zone/city/shapes-worker.ts)
+  worker: { format: 'es' },
   build: {
     target: 'es2022',
     outDir: resolve(ROOT, 'dist-next'),

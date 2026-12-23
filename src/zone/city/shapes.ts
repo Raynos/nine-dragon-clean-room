@@ -13,6 +13,7 @@ import { tilesOf } from '../../draw/tiles';
 import { drawn, plain, type Plain } from '../../look/far/cells';
 import type { Shape } from '../../look/parts/shape';
 import type { StreetPrint } from '../../look/street/signs';
+import { didNotCome } from './again';
 import { CARDS, FENCE, settle, settledBy, type Looks } from './district';
 
 export interface Drawn extends Pick<Looks, 'solids' | 'lamps'> { look: Omit<NonNullable<Looks['look']>, 'movers'>; ground: { solids: Solid[] }; /** the street's painted signs, for streetThings */ prints: StreetPrint[] }
@@ -70,6 +71,6 @@ export const forgetsShapes = (id: string): void => { for (const k of made.keys()
 /** The shapes of a district: made once, and kept until `forgetsShapes`. Ask a little early (dress.ts), and they are there when he comes */
 export function shapesOf(id: string, { phone }: For): Promise<Drawn> {
   const key = [id, phone, ...settledBy()].join(' '); let p = made.get(key); if (p) return p; forgetsShapes(id); /* (as they were before a mission changed the cards) */
-  p = asks(id, { phone }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); return (await here[path(id)]!())({ phone }); });
+  p = asks(id, { phone }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); if (didNotCome(e)) dispatchEvent(new Event('filegone')); /* (the page can't see what a worker missed: pages/one/newer.ts) */ return (await here[path(id)]!())({ phone }); });
   made.set(key, p); p.catch(() => { made.delete(key); }); return p;
 }
