@@ -247,7 +247,7 @@ export class Framing {
     cam.shot.boom = now;
     this.wantTilt = tilt;
     // (down again is down: what was left of its stay would send it up the next moment, with all the room in the world, and so on for ever)
-    if (!over && this.duel) this.upFor = 0; else if (over && !this.wantOver) this.upFor = FRAME.overStay;
+    if (!over) this.upFor = 0; else if (!this.wantOver) this.upFor = FRAME.overStay;
     this.wantOver = over;
     this.side = side || this.side;
     // staying put is a choice too: it only turns for a shot that is worth it
