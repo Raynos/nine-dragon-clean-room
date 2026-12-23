@@ -13,14 +13,22 @@ import { BEHIND, HOUSES, NORTH_GATE, NORTH_STALLS, RAIL_STALLS, YARD_STALLS } fr
 import { GATE, HALF, HOIST, ROAD, SHELF, east, spot } from './where';
 
 const STONE: Paint = { scan: 'paving-slabs', tint: [.74, .7, .66], wet: .5, grime: .5 }, YARDS: Paint = { scan: 'paving-slabs', tint: [.56, .5, .44], wet: .45, grime: .75 }, KERB: Paint = { scan: 'concrete-stained', tint: [.95, .9, .84], wet: .4, grime: .6 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .56, .52], wet: .6, grime: .8 };
+/** four tones of the road's slabs, block by block */
+const TONES = [[.88, .8, .71], [.97, .9, .81], [.81, .78, .75], [1.04, .97, .86]] as const;
+/** where feet have worn the road paler and smooth: how far out, and half how wide. (Nothing on wheels climbs here) */
+const FEET = [[-2.1, .62], [.55, .62]] as const;
 /** the road's stones are this much smaller than the scan has them */
 const FINE = 1.7;
 /** the paving: the road, its kerb, and the shelf behind it up to the walls. Into the street's wet floor */
-export function paving(wet: Shape, FROM = START, TO = END, deep = (a: number): number => (a > YARD.from - 1 && a < YARD.to + 1 ? 15.5 : a > FIRST - 1 ? 17.5 : 9.8)): void {
+export function paving(wet: Shape, FROM = START, TO = END, deep = (a: number): number => (a > YARD.from - 1 && a < YARD.to + 1 ? 15.5 : a > FIRST - 1 ? 17.5 : 9.8), feet: readonly (readonly [number, number])[] = FEET): void {
   const r = dice(41), step = 2.4, n = Math.round((TO - FROM) / step), at = (s: number, q: number, up: number): V3 => { const v = spot(s, q); return [v[0], up, v[2]]; };
   for (let i = 0; i < n; i++) {
     const a = FROM + (TO - FROM) * i / n, b = FROM + (TO - FROM) * (i + 1) / n, u = (a - FROM), back = deep(a);
-    for (let q = -HALF; q < HALF - .01; q += 2) { const worn = Math.abs(q + .6) < 1.7, k = .82 + r() * .34; wet.quad(at(a, q + 2, ROAD + .012), at(b, q + 2, ROAD + .012), at(b, q, ROAD + .012), at(a, q, ROAD + .012), { ...STONE, tint: [.92 * k, .84 * k, .75 * k], wet: worn ? .75 + r() * .25 : .35 + r() * .3, grime: worn ? .35 : .6 }, { uv: [[u, q + 2], [u + step, q + 2], [u + step, q], [u, q]].map(([x, y]) => [x! * FINE, y! * FINE] as const) }); }
+    for (let q = -HALF; q < HALF - .01; q += 2) {
+      const tone = TONES[Math.floor(r() * TONES.length)]!, damp = .35 + r() * .3;
+      // (in strips of half a metre, so that a trodden way begins and ends softly)
+      for (let e = q; e < q + 1.99; e += .5) { const t = Math.max(0, ...feet.map(([m, w]) => 1 - Math.max(0, Math.abs(e + .25 - m) - w * .4) / w)), k = 1 + .1 * t; wet.quad(at(a, e + .5, ROAD + .012), at(b, e + .5, ROAD + .012), at(b, e, ROAD + .012), at(a, e, ROAD + .012), { ...STONE, tint: [tone[0] * k, tone[1] * k, tone[2] * k], wet: damp * (1 - .5 * t), grime: .6 - .25 * t }, { uv: [[u, e + .5], [u + step, e + .5], [u + step, e], [u, e]].map(([x, y]) => [x! * FINE, y! * FINE] as const) }); }
+    }
     wet.quad(at(a, -HALF - .26, ROAD + .03), at(a, -HALF, ROAD + .03), at(b, -HALF, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: 0, v0: u }); wet.quad(at(b, -HALF - .26, SHELF), at(a, -HALF - .26, SHELF), at(a, -HALF - .26, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: u });
     for (let q = -HALF - .26; q > -back; q -= 2.4) wet.quad(at(a, q, SHELF + .03), at(b, q, SHELF + .03), at(b, q - 2.4, SHELF + .03), at(a, q - 2.4, SHELF + .03), YARDS, { u0: u + 7, v0: q });
   }
@@ -28,8 +36,8 @@ export function paving(wet: Shape, FROM = START, TO = END, deep = (a: number): n
 /** hands the street kit's block all that is ours */
 export function byHand(b: Block): void {
   const s = b.walls, kerb = ROAD - SHELF; b.at(GATE.at, GATE.turn, () => gate(b)); b.at(spot(HOIST.s, HOIST.q), east(HOIST.s), () => hoistTower(b));
-  RAIL_STALLS.forEach(([a, wide, cloth, sells], i) => b.at(spot(a, HALF - .32, .012), east(a) + 180, () => roofedStall(b, { seed: 11 + i * 5, wide, cloth, sells, ground: ROAD, reach: 2, behind: BEHIND })));
-  YARD_STALLS.forEach(([a, q, wide, cloth, out, sells], i) => b.at(spot(a, q, .03), east(a) + (out ? 0 : 180), () => roofedStall(b, { seed: 73 + i * 7, wide, cloth, sells, ground: ROAD, reach: 1.8 })));
+  RAIL_STALLS.forEach(([a, wide, cloth, sells], i) => b.at(spot(a, HALF - .32, .012), east(a) + 180, () => roofedStall(b, { seed: 11 + i * 5, wide, cloth, sells, tin: true, ground: ROAD, reach: 2, behind: BEHIND })));
+  YARD_STALLS.forEach(([a, q, wide, cloth, out, sells], i) => b.at(spot(a, q, .03), east(a) + (out ? 0 : 180), () => roofedStall(b, { seed: 73 + i * 7, wide, cloth, sells, tin: true, ground: ROAD, reach: 1.8 })));
   // rice stands open before the shops, and the rows' boards stand on their roofs
   for (const [a, q, n] of [[-12.6, -12.3, 4], [-3.6, -12.9, 5], [3.8, -12.4, 3], [28.9, -8, 3], [36.6, -8.4, 4], [-25.6, -7.4, 3], [21.2, -5.2, 4]] as const) for (let i = 0; i < n; i++) b.at(spot(a + i * .62, q + (i % 2) * .16, .03), a * 9 + i * 70, () => openSack(s, Math.round(a * 5) + i * 3 + 90, .24 + (i % 3) * .02));
   for (const [a, q, up, sign, wide, high] of [[-1.7, -14.3, 4.95, 'rice', 3.9, 1.5], [-9.6, -13.9, 4.5, 'tea', 2.6, 1.1], [7.6, -13.4, 4.4, 'herbal', 2.8, 1.1]] as const) b.at(spot(a, q, up), east(a), () => roofBoard(b, sign, wide, high, Math.round(a + 40)));
@@ -37,7 +45,7 @@ export function byHand(b: Block): void {
   // lamps the homes have hung out over the yard: they show the rock
   for (const [a, q, up] of [[-12, -18.4, 8], [-4.6, -18.8, 14], [1.4, -18.6, 7.5], [9.6, -17.6, 11], [-9, -18.6, 21], [5.6, -18.2, 23], [30.4, -15, 7], [36.6, -14.6, 12]] as const) { const at = spot(a, q, up); s.tube([[at[0], at[1] + .1, at[2]], [at[0] - 1.6, at[1] + .5, at[2] + .3]], .025, IRON, 5); s.tube([[at[0], at[1] - .08, at[2]], [at[0], at[1] + .12, at[2]]], .15, { scan: 'metal-green', tint: [.9, 1, .9], grime: .6 }, 10, true); s.lamp({ at: [at[0], at[1] - .3, at[2]], colour: [1, .7, .42], power: 120, reach: 15, kind: 'lamp' }); }
   // north of the painted gate: stalls, what the porters leave lying in the open yard, cloth before the houses, lanterns from house to rail
-  NORTH_STALLS.forEach(([a, wide, cloth, sells], i) => b.at(spot(a, HALF - .32, .012), east(a) + 180, () => roofedStall(b, { seed: 131 + i * 5, wide, cloth, sells, ground: ROAD, reach: 2, behind: BEHIND })));
+  NORTH_STALLS.forEach(([a, wide, cloth, sells], i) => b.at(spot(a, HALF - .32, .012), east(a) + 180, () => roofedStall(b, { seed: 131 + i * 5, wide, cloth, sells, tin: true, ground: ROAD, reach: 2, behind: BEHIND })));
   HOUSE_SIDES.forEach((w, i) => facade(b, { left: w.left, right: w.right, from: SHELF + w.from, top: SHELF + w.top, seed: 81 + i, reach: .9 }));
   for (const [a, q, wide, high, turn] of [[44, -15.4, 3, 5, 0], [54.2, -15.4, 3, 6, 0], [91.3, -7.3, 2, 5, 4]] as const) b.at(spot(a, q, .03), east(a) + turn, () => sacks(b, { wide, high, seed: Math.round(a * 10 + 200) }));
   // what the gangs have at the edge of their camps: at the toll a pole for a barrier and a tin for the money; where loads are emptied, sacks, one of them burst
@@ -63,7 +71,7 @@ export function byHand(b: Block): void {
   strings(b);
 }
 /** hangs a cord from a to z with n lanterns on it; every `lit`th gives light */
-export const cords = (s: Shape) => (a: V3, z: V3, n: number, sag: number, lit: number): void => { const at = (t: number): V3 => [a[0] + (z[0] - a[0]) * t, a[1] + (z[1] - a[1]) * t - Math.sin(t * Math.PI) * sag, a[2] + (z[2] - a[2]) * t]; s.tube(Array.from({ length: 13 }, (_, i) => at(i / 12)), .011, { scan: 'plain', tint: [.03, .03, .03] }, 4); for (let i = 1; i <= n; i++) { const p = at(i / (n + 1)), q = .17 + (i * 7 % 3) * .025; lamp(s, [p[0], p[1] - q * 2 - .05, p[2]], q, i % 4 === 2 ? [1, .5, .1] : [1, .17, .05]); if (i % lit === 1) s.lamp({ at: [p[0], p[1] - .7, p[2]], colour: [1, .45, .2], power: 30, reach: 9, kind: 'lamp' }); } };
+export const cords = (s: Shape) => (a: V3, z: V3, n: number, sag: number, lit: number): void => { const at = (t: number): V3 => [a[0] + (z[0] - a[0]) * t, a[1] + (z[1] - a[1]) * t - Math.sin(t * Math.PI) * sag, a[2] + (z[2] - a[2]) * t]; s.tube(Array.from({ length: 13 }, (_, i) => at(i / 12)), .011, { scan: 'plain', tint: [.03, .03, .03] }, 4); for (let i = 1; i <= n; i++) { const p = at(i / (n + 1)), q = .17 + (i * 7 % 3) * .025; lamp(s, [p[0], p[1] - q * 2 - .05, p[2]], q, i % 4 === 2 ? [1, .5, .1] : [1, .17, .05]); if (i % lit === 1) s.lamp({ at: [p[0], p[1] - .7, p[2]], colour: [1, .53, .28], power: 25, reach: 9, kind: 'lamp' }); } };
 /** lanterns on cords from the towers to the hoist and the gate, and lamps on posts along the railing */
 function strings(b: Block): void {
   const s = b.walls, cord = cords(s);

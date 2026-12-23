@@ -1,13 +1,22 @@
 // Who lives in Porters' Row by the hour: those who sell at the railing, porters at the tables and on the benches, and those still on the way with a load.
 // The most important first: on a phone the end of each list is left out. Data only; an id never changes once it is out.
-import { NORTH, OUT, PORTER, ROCK, SOUTH, stand, way, type Round, type Stands } from '../west-market/people';
-import { HALF } from '../west-market/where';
+import type { Gathering } from '../../zone/gather';
+import { at, NORTH, OUT, PORTER, ROCK, SOUTH, stand, way, type Round, type Stands } from '../west-market/people';
+import { HALF, east } from '../west-market/where';
 import { STALLS } from './dressing';
 
 /** a stool at a table (hands.ts `table`): the table's place, and the seat's angle */
 const sits = (id: string, s: number, q: number, a: number, does: string, wears?: readonly string[]): Stands => stand(id, s + Math.cos(a) * .78, q + Math.sin(a) * .78, Math.sin(a) > 0 ? ROCK : OUT, does, 'sitter', wears);
 const WORK = ['pot', 'sell', 'haggles', 'calls', 'sell'] as const;
-export const people: { stands: readonly Stands[]; rounds: readonly Round[] } = {
+const face = (s: number, turn: number): number => (east(s) + turn) * Math.PI / 180;
+/** more people, 8 to 30 m from him: on the benches at the railing, before the houses, at the stalls. The middle stays free, and so does the ground before the water, where the thieves stand */
+const crowd: Gathering = { most: 12, phone: 4, places: [
+  { does: 'sits', along: [at(-60.6, 3.1)], facing: face(-60.6, ROCK), seat: .454, many: 1 }, { does: 'sits', along: [at(-69.8, 3.1)], facing: face(-69.8, ROCK), seat: .454, many: 1 },
+  { does: 'stands', along: way(-68.5, -64, -6.9), facing: face(-66, ROCK), many: 2 }, { does: 'stands', along: way(-97, -92.5, -6.8), facing: face(-95, ROCK), many: 3 }, { does: 'stands', along: way(-98, -95, 1.4), facing: face(-96, OUT), many: 2 },
+  { does: 'walks', along: way(-49, -72, -4.4), many: 2 },
+] };
+export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crowd: Gathering } = {
+  crowd,
   stands: [
     // supper before the first house
     sits('eats-1', -54.5, -6.2, .2, 'bowl', PORTER), sits('eats-2', -54.5, -6.2, 1.8, 'eat', PORTER), sits('eats-3', -54.5, -6.2, 3.4, 'eat'), stand('cook', -56.9, -7.7, OUT, 'pot', 'vendor'),

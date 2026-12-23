@@ -23,6 +23,6 @@ export function solidsOf(): Flat[] {
 /** how far the shelf goes back: up to the hall in the north, up to the houses else */
 const deep = (s: number): number => (s > -54 ? 17.6 : 9.8);
 export const shapes: Shapes = () => {
-  const { look, solids, lamps, prints } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet, FROM, TO + .8, deep);
+  const { look, solids, lamps, prints } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet, FROM, TO + .8, deep, [[-.7, 1.1]]);
   return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: own.map(stops) } };
 };
