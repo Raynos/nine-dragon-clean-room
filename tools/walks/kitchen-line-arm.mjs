@@ -6,7 +6,7 @@ export const reads = [['src/districts/kitchen-line-arm/card.ts', "  id: 'kitchen
 const Y = 250.2, KITCHEN = 'Kitchen Line', MARKET = 'West Market';
 /** along the middle of the walk, from the square to West Market's road; and round the terrace between the tables */
 const WAY = [[-184, 14], [-186.6, 25.3], [-189.5, 32.8], [-192.2, 40.3], [-195.1, 49.9], [-197.5, 59.6], [-199.9, 69], [-202, 77], [-205.1, 89.6]];
-const TABLES = [[-186.6, 25.3], [-186.6, 30.7], [-183.9, 34.8], [-181.2, 39.1], [-180.8, 54.4], [-189, 62.8], [-182.4, 77.4], [-191.3, 83.7]];
+const TABLES = [[-186.6, 25.3], [-186.6, 30.7], [-187, 38], [-188.5, 44], [-189.3, 50], [-190.6, 57], [-189, 62.8], [-182.4, 77.4], [-191.3, 83.7]];
 /** through each of the two openings to the first tables behind it (a row of stalls stands between them) */
 const GAPS = [['the opening at z 60', [[-197.5, 59.6], [-193, 60], [-189.6, 61]]], ['the opening at z 77', [[-202, 77], [-197.4, 77], [-193.6, 75.7]]]];
 /** at the low wall: where he runs from, and where to */
