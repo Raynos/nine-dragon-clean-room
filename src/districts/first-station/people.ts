@@ -26,7 +26,7 @@ const L = TABLE.lengths;
 const free = (id: string, row: 0 | 1, length: 0 | 1 | 2 | 3, k: number, does: Does, more: Partial<Stands>): Stands => stand(id, TABLE.rows[row] - TABLE.bench, L[length][0] + 0.8 + k * 1.24, 90, does, 'sitter', { seat: TABLE.seat, ...more });
 // Three of them, and their day. She has the soup on before the first shift is up, eats when everybody else has eaten, and doesn't sleep much; she mends
 // till noon and till supper; and he carries rice from the front door to the stores, sits down twice, and at night stands by what came last.
-const SOUP: Partial<Stands> = { voice: 'granny' }, MENDS: Partial<Stands> = { voice: 'shop' }, RICE = { voice: 'porter' } as const, RICE_WAY = [on(-59.2, 5.4), on(-58.4, 1.5), on(-58.4, -7), on(-58.4, -14), on(-58.4, -20.4)], RICE_STOPS = [{ at: 0, secs: 9 }, { at: 4, secs: 12 }];
+const SOUP: Partial<Stands> = { name: 'Soup seller', voice: 'granny' }, MENDS: Partial<Stands> = { name: 'Mender', voice: 'shop' }, RICE = { name: 'Rice carrier', voice: 'porter' } as const, RICE_WAY = [on(-59.2, 5.4), on(-58.4, 1.5), on(-58.4, -7), on(-58.4, -14), on(-58.4, -20.4)], RICE_STOPS = [{ at: 0, secs: 9 }, { at: 4, secs: 12 }];
 
 export const people: People = {
   // (40 m under a river there is no evening sky, and who eats here comes from work)
