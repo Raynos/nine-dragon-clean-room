@@ -15,8 +15,10 @@ const holds = async (w, key, secs) => { await w.p.keyboard.down(key); for (let i
 
 let there = false;
 const plays = (key, what) => async (w) => {
-  if (!there) { if (!(await w.arrives('temple-street/stop'))) return; there = true; }
+  const second = there; if (!there) { if (!(await w.arrives('temple-street/stop'))) return; there = true; }
   await w.p.evaluate((id) => { const { quests: q } = window.one.visit; for (const m of ['m7', 'm8', 'm9']) if (!q.done(m)) q.save.over.push({ id: m, how: 'done' }); q.save.over = q.save.over.filter((x) => x.id !== id); for (const k of Object.keys(q.save.chose)) if (k.startsWith(`${id}.`)) delete q.save.chose[k]; delete q.save.on[id]; delete q.save.past[id]; }, ID);
+  // (a story that was over when the page opened has not made what it is played with: it begins anew with a new visit)
+  if (second) { await w.wait(1500); await w.again('from the beginning'); }
   const [x0, z0] = on(-0.5, 6.5); await w.put([x0, 110.1, z0], w.NORTH, 2000); let v = await until(w, (x) => x.shown.includes('chor-daughter'), 30);
   if (!w.check('she is behind the barrels, and he in the road', v.shown.includes('chor-daughter') && v.shown.includes('mr-chor'), said(v))) return; const was = v;
   await w.e.walk(...on(-2.3, 2.6), 0.5, 9, { flat: true }); v = await until(w, (x) => x.use === 'Talk', 5); if (!w.check('she can be spoken to', v.use === 'Talk', said(v))) return;
@@ -34,7 +36,7 @@ const plays = (key, what) => async (w) => {
   if (what === 'told' && !v.done) { v = await until(w, (x) => x.talk || x.done, 4); if (!v.talk && !v.done) { await w.e.walk(...on(0.5, -2.95), 0.6, 12, { flat: true }); v = await until(w, (x) => x.talk || x.use === 'Talk', 6); if (!v.talk) await w.key('KeyE'); await w.wait(800); } await listens(w); }
   v = await until(w, (x) => x.done, 15); w.check('it is over', v.done, said(v)); await w.wait(9000); v = await now(w); w.check('it is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`);
   w.check('and the sword is his', await w.p.evaluate(() => window.one.visit.gear.rewards.includes('chors-sword')));
-  const [x1, z1] = on(0.6, 5); await w.put([x1, 110.1, z1], w.NORTH, 500); await w.again('a week later'); v = await until(w, (x) => x.shown.length > 0, 20);
+  const [x1, z1] = on(0.6, 5); await w.put([x1, 110.1, z1], w.NORTH, 4000); await w.again('a week later'); v = await until(w, (x) => x.shown.length > 0, 20);
   w.check(what === 'hidden' ? 'he sits in the row, with the poles beside him' : 'only his daughter is there, at her door', what === 'hidden' ? v.shown.includes('mr-chor') : v.shown.includes('chor-daughter') && !v.shown.includes('mr-chor'), said(v));
   await w.e.walk(...on(0, -3.1), 0.7, 14, { flat: true }); w.say('   he hears:', (await w.words(3000)).slice(-160)); const e = await w.is(); w.check('the way through is free', e.y > 109.5, w.text(e));
 };

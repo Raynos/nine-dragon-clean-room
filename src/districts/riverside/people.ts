@@ -15,21 +15,31 @@ const WORK: readonly Does[] = ['calls', 'sell', 'haggles', 'sell'];
 const line = (from: number, to: number, at: (z: number) => { x: number; y: number; z: number }): Goes['along'] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 6)); return Array.from({ length: n + 1 }, (_, i) => at(from + ((to - from) * i) / n)); };
 const arc = (q: number) => (z: number) => { const [x, w] = arcade(z, q); return { x, y: Y, z: w }; }, bank = (out: number) => (z: number) => by(z, out, Y);
 
+/** one person at the hours of the day (src/zone/people.ts, name) */
+const day = (name: string, voice: NonNullable<Stands['voice']>, hours: readonly (readonly [from: number, to: number, at: Stands])[]): Stands[] => hours.map(([from, to, s]) => ({ ...s, name, voice, hours: [from, to] as const }));
+/** Three with a day of their own. The mark reader looks at the steps in the morning, whether it comes, eats when he knows, and watches the water by night. The crane hand lifts until two,
+ *  then drinks tea, and tells it all in the evening. And a woman by her packed bag, who goes down to the river every afternoon to see whether her boat has been called */
+const DAYS: readonly Stands[] = [
+  ...day('Mark reader', 'tiles', [[5, 12, open('marks', -90.9, BANK + 1.3, RIVER, 'lean', 'watcher')], [12, 18, under('marks-soup', -84.4, SHOPS - 0.6, RIVER, 'bowl', 'sitter')], [18, 5, open('marks-night', -100.3, BANK + 1.4, RIVER, 'watch', 'watcher')]]),
+  ...day('Crane hand', 'porter', [[6, 14, open('crane', -98.6, BANK + 1.9, NORTHWARD, 'up', 'vendor')], [14, 19, under('crane-tea', -110.4, SHOPS - 0.6, RIVER + 10, 'cup', 'sitter')], [19, 24, under('crane-tells', -115.4, 0.9, NORTHWARD, 'tells', 'watcher')]]),
+  ...day('Boat guest', 'granny', [[6, 14, under('bag-2', -101.3, SHOPS - 0.6, RIVER + 20, 'fan', 'sitter')], [14, 18, open('boat-asks', -110.8, BANK + 1.5, RIVER, 'bag', 'watcher')], [18, 6, under('bag-2-night', -101.3, SHOPS - 0.6, RIVER + 20, 'old', 'sitter')]]),
+];
+
 export const people: People = {
   stands: [
+    ...DAYS,
     ...STALLS.flatMap(([z, out], i) => [open(`stall-${i}`, z + 0.2, out + 0.42, RIVER, WORK[i % WORK.length], 'vendor'), open(`stall-${i}-buys`, z - 0.4, out - 1.75, HOUSES, i % 2 ? 'over' : 'haggles', 'customer')]),
     // he sells what the river leaves
     open('trader-keeper', TRADER.z, TRADER.out + 0.75, RIVER, 'sell', 'vendor', { voice: 'shop', dye: coat(0.07, 0.12, 0.14) }),
-    // the crane, and whoever waits for what hangs on it
-    open('crane', -98.6, BANK + 1.9, NORTHWARD, 'up', 'vendor'), open('waits-1', -104.9, BANK + 1.3, RIVER, 'tells', 'watcher'), open('waits-2', -105.9, BANK + 1.4, SOUTHWARD, 'hears', 'watcher'),
+    // whoever waits for what hangs on the crane
+    open('waits-1', -104.9, BANK + 1.3, RIVER, 'tells', 'watcher'), open('waits-2', -105.9, BANK + 1.4, SOUTHWARD, 'hears', 'watcher'),
     // by their bags: they do not know for what day
-    under('bag-1', -79.6, SHOPS - 0.6, RIVER, undefined, 'sitter'), under('bag-2', -101.3, SHOPS - 0.6, RIVER + 20, 'fan', 'sitter', { voice: 'granny' }), under('bag-3', -124.3, SHOPS - 0.6, RIVER - 15, 'bowl', 'sitter'),
+    under('bag-1', -79.6, SHOPS - 0.6, RIVER, undefined, 'sitter'), under('bag-3', -124.3, SHOPS - 0.6, RIVER - 15, 'bowl', 'sitter'),
     // under the arcade, at the shops
     under('shop-1', -76, SHOPS - 1.1, HOUSES, 'over', 'customer'), under('shop-2', -88, SHOPS - 1.1, HOUSES, 'haggles', 'customer'), under('talk-1', -94.6, 0.7, SOUTHWARD, 'tells', 'watcher'), under('talk-2', -93.5, 0.7, NORTHWARD, 'hears', 'watcher'), under('shop-3', -106, SHOPS - 1.1, HOUSES, 'over', 'customer'), under('shop-4', -121, SHOPS - 1.1, HOUSES, 'over', 'customer'),
     // three who wait for the ferry, with all they have
     open('ferry-1', -96.6, BANK + 1.6, RIVER + 12, 'bag', 'watcher', { dye: coat(0.1, 0.16, 0.13) }), open('ferry-2', -88.7, BANK + 1.75, RIVER - 6, 'sack', 'watcher', { voice: 'granny', dye: coat(0.27, 0.05, 0.045) }), open('ferry-3', -87.6, BANK + 1.55, RIVER - 14, 'crate', 'watcher', { dye: coat(0.3, 0.2, 0.11) }),
-    // he looks at the marks on the steps, whether it comes
-    open('marks', -90.9, BANK + 1.3, RIVER, 'lean', 'watcher'), open('forge', -123.4, BANK + 4, RIVER + 30, 'watch', 'watcher'),
+    open('forge', -123.4, BANK + 4, RIVER + 30, 'watch', 'watcher'),
   ],
   // whoever waits at the northern edge, and the many before the shops
   crowd: { most: 9, places: [
