@@ -7,7 +7,7 @@ import { LANDINGS, floorOf } from './where';
 const STANDS = 1.45, NORTH = Math.PI, SOUTH = 0;
 const gate = (x: number, floor: number, z: number, yaw: number, r = 1.6): Gate => ({ at: { x, y: floor + STANDS, z }, r, yaw });
 /** a post at the edge of that row, and how far along he comes down */
-const post = (id: string, row: number, x: number, z: number, down: readonly [x: number, z: number], high?: number): Post => ({ id: `line-${id}`, at: { x, y: floorOf(row), z }, arm: [1.4, 0], land: { x: down[0], y: floorOf(row), z: down[1] }, ...(high !== undefined && { high }) });
+const post = (id: string, row: number, x: number, z: number, down: readonly [x: number, z: number]): Post => ({ id: `line-${id}`, at: { x, y: floorOf(row), z }, arm: [1.4, 0], land: { x: down[0], y: floorOf(row), z: down[1] }, high: 4.3 });
 export const LINE_RACE: RaceAt = {
   course: {
     id: 'hanging-village-line', name: 'A new line', start: { x: -175.6, y: floorOf(0) + .05, z: -95 }, facing: NORTH,
@@ -18,9 +18,9 @@ export const LINE_RACE: RaceAt = {
     ],
     medals: { gold: 26, silver: 34, bronze: 50 },
   },
-  // (both beside the stair: along the rows a tin roof hangs over the planks, and no line goes up past it. Each hangs ahead of whoever runs north: one straight over him is not offered. He comes down clear of the counters, for he slides on.
-  //  The third row's hangs a metre higher, and he comes down deep in the row, so that he is high enough where he crosses the rail. Not at the stair's foot: the roof of the mender's stall stops him there in the air)
-  stands: STANDS, posts: [post('second', 1, -173.85, -122.6, [-174.4, -119.2]), post('third', 2, -173.75, -120.8, [-175.8, -118.6], 4.3)], by: [null, null, 'line-second', 'line-third', null, null], ahead: 2, prize: 'roof-boots',
+  // (both beside the stair: along the rows a tin roof hangs over the planks, and no line goes up past it. Each hangs ahead of whoever runs north: one straight over him is not offered. Each hangs a metre higher than
+  //  in other races, and he comes down deep in the row, so that he is high enough where he crosses the rail; south of the counters, and not at the stair's foot: the roof of the mender's stall stops him there in the air)
+  stands: STANDS, posts: [post('second', 1, -173.85, -121.2, [-175.8, -118.2]), post('third', 2, -173.75, -120.8, [-175.8, -118.6])], by: [null, null, 'line-second', 'line-third', null, null], ahead: 2, prize: 'roof-boots',
 };
 /** false: nobody has run it by the keys yet, and it is offered to nobody (tools/walks/hanging-village.mjs turns it on for itself) */
 export const TRIED: boolean = false;
