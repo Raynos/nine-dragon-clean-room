@@ -29,7 +29,7 @@ export const card: Card = {
   // (the hall's door in the south is mission 5's, and shut)
   // The bridge comes in at a slant (-67.6), but its shutter stands along the landing's edge, between the ends of the two railings: aslant it left a slot of .9 m
   ways: [{ at: { x: 65.98, y: FLOOR + LANDING.up, z: FROM - 7.375 }, facing: -90 * RAD, wide: 5.3, high: 4, to: 'white-wards' }],
-  stops: { stop: 'Hum Street' },
+  open: true, stops: { stop: 'Hum Street' },
   spots: {
     /** where he gets up, and where he comes in by the map */ rise: mark(-7.4, 3.4, 0), stop: mark(-5.8, 4.6, 0), landing: mark(-7.4, 7.2, -90),
     /** Auntie Kiu, 13 m and more from the nearest fight: before her bench, the free seat by the dark house door, and that door */ kiu: mark(-8.6, -.35, -90), 'kiu-seat': mark(-6.86, -.7, -90), 'kiu-stair': mark(-5.9, -.2, 90),
