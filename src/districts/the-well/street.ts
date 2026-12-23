@@ -4,6 +4,8 @@ import { climber } from '../../look/green/plants';
 import { hang } from '../../look/green/washing';
 import { hash2 } from '../../core/rng';
 import type { Solid } from '../../core/place';
+import { guards } from './guards';
+import { behind, marks } from './marks';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, RED, TEAL, WARM, awning, lantern, neonSign, pipes, rail, stool, wallWith, window } from '../../look/parts/parts';
 import type { Set4 } from './own';
@@ -159,9 +161,9 @@ function ends(s: Set4): void {
 }
 /** the inner edge: a rail all the way round, open where a stair or the bridge begins, and hung with whatever has to dry */
 function edge(s: Set4): void {
-  const { shape } = s, n = 128, open = [[-102, 2.4], [82, 2.4], [-88.4, 3.3], [91.6, 3.3], [-31, 11.4]] as const, r = RING.edge + 0.1;
+  const { shape } = s, n = 128, open = [[-102, 2.4], [82, 2.4], [-88.4, 3.3], [91.6, 3.3]] as const, r = RING.edge + 0.1; guards(s, open);
   for (let k = 0; k < n; k++) {
-    const a = (k * 360) / n, b = ((k + 1) * 360) / n, mid = (a + b) / 2; const [ax, az] = round(a, r), [bx, bz] = round(b, r); if (open.some(([d, w]) => d !== -31 && Math.abs(((mid - d + 540) % 360) - 180) < w)) continue;
+    const a = (k * 360) / n, b = ((k + 1) * 360) / n, mid = (a + b) / 2; const [ax, az] = round(a, r), [bx, bz] = round(b, r); if (open.some(([d, w]) => Math.abs(((mid - d + 540) % 360) - 180) < w)) continue;
     for (const [h, q] of [[1.08, 0.028], [0.6, 0.015], [0.18, 0.015]] as const) shape.tube([[ax, h, az], [bx, h, bz]], q, P.iron, 6); shape.tube([[ax, 0, az], [ax, 1.08, az]], 0.024, P.iron, 6); block(s, mid, r, 0, 0, [1.66, 1.1, 0.1]);
     if (mid > 260 && k % 3 === 0 && hash2(k, 9) < 0.7) shape.at([ax, 1.02, az], mid + 180, () => { const c = hash2(k, 10); shape.box([-0.5, -0.75, -0.05], [0.4, 0.1, -0.03], { ...P.cloth, tint: c < 0.3 ? [0.3, 0.08, 0.06] : c < 0.6 ? [0.08, 0.17, 0.22] : [0.32, 0.3, 0.26] }); });
   }
@@ -180,4 +182,4 @@ function between(s: Set4): void {
   for (const [deg, high] of [[-66.4, 6]] as const) { const [x, z] = round(deg, RING.front + 0.4); shape.at([x, 0, z], deg + 180, () => pipes(shape, { from: 0, to: high, count: 3, radius: 0.06 })); }
   const [x, z] = round(-21.2, RING.front + 0.2); shape.at([x, 3.1, z], -21.2 + 180, () => awning(shape, { wide: 1.2, out: 0.9, drop: 0.25, tin: true }));
 }
-export function street(s: Set4): void { floor(s); houses(s); winch(s); gate(s); terrace(s); nook(s); block(s, SHRINE, RING.front - 0.2, 0, 0, [1.1, 0.95, 0.4]); piers(s); tap(s); feet(s); toll(s); yard(s); over(s); ends(s); edge(s); between(s); }
+export function street(s: Set4): void { floor(s); houses(s); winch(s); gate(s); terrace(s); nook(s); block(s, SHRINE, RING.front - 0.2, 0, 0, [1.1, 0.95, 0.4]); piers(s); marks(s); behind(s); tap(s); feet(s); toll(s); yard(s); over(s); ends(s); edge(s); between(s); }

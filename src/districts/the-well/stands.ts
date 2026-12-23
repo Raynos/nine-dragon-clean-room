@@ -1,0 +1,24 @@
+// Where the art out of the catalogues stands in The Well: West Market's loads, the kitchens' things, Night Market's cages, bags.
+import type { KitchenStreetName } from '../../look/catalogue/kitchen-street';
+import type { LaidPiece } from '../../look/catalogue/luggage';
+import type { NightMarketName } from '../../look/catalogue/night-market';
+import type { WestMarketName } from '../../look/catalogue/west-market';
+import { on } from './where';
+
+/** by angle, metres from the middle, how it is turned (0 looks out, 180 in), height, metres aside */
+export type Put<K> = readonly [K, deg: number, r: number, turn: number, y?: number, by?: number];
+export const WEST: readonly Put<WestMarketName>[] = [
+  ['porters-board', 1.6, 46, 180, 0, -1.4], ['platform-scale', 0.6, 40.4, 100], ['hoist', -36, 34.3, 0], ['sling-stand', -23.4, 34.4, 20], ['rope-coils', -12.4, 38.1, 180], ['rope-coils', -12.3, 38, 150, 0.2], ['rope-coils', -19.2, 38, 200], ['rope-coils', -42.6, 37.6, 160], ['hanging-balance', -14.2, 38.5, 180, 1.05],
+  ['jute-sack', -1.6, 34.1, 30], ['jute-sack', -0.9, 34.2, 110], ['jute-sack', -1.3, 34.3, 70, 0.4], ['jute-sack', -5.4, 33.9, 10], ['loading-basket', -17.4, 34.1, 15], ['loading-basket', -20.2, 34, -20], ['crate-sling', -40.6, 34.4, 30], ['hamper', -8.9, 38, 180], ['hamper', -11, 38.1, 160], ['back-basket', -27.7, 38.2, 190],
+  ['market-bench', -56.3, 38.1, 180], ['greens-basket', -29.4, 38, 180], ['greens-basket', -30.4, 34.3, 10, 5.44], ['rice-jar', -32.4, 36.9, 170, 5.44], ['rice-jar', -33.3, 36.8, 100, 5.44], ['citrus-crate', -34.6, 38.1, 180], ['citrus-crate', -34.6, 38.1, 186, 0.17],
+  // the yard: what the toll men have taken, along its sides
+  ['crate-sling', -69.6, 43.4, 90], ['jute-sack', -70, 41, 60], ['jute-sack', -70.4, 41.6, 10], ['loading-basket', -69.9, 39.6, 80], ['hoist', -80.8, 43.4, 180], ['rope-coils', -76, 45.3, 180], ['fish-basket', -74.6, 45.1, 160], ['hamper', -73.6, 45.2, 190], ['market-banner', -70.6, 44.9, 180, 2.6], ['market-banner', -80.4, 44.4, 180, 3.4], ['tea-counter', -92.2, 42.6, -90], ['crate-sling', -76.4, 42, 200], ['jute-sack', -82.6, 45.4, 0], ['jute-sack', -83.2, 45.3, 70], ['jute-sack', -82.9, 45.4, 40, 0.4], ['rice-tub', -72.2, 45.6, 0], ['rice-jar', -71.4, 45.7, 0], ['market-bench', -72.6, 43.2, 180],
+];
+/** the deck's loads, in metres from the middle of the tower: x, z, how they are turned */
+export const LOADS: readonly (readonly [WestMarketName, x: number, z: number, turn: number, y?: number])[] = [
+  ['crate-sling', 2, 56, 80], ['jute-sack', 1.8, 58, 20], ['jute-sack', 1.9, 58.6, 100], ['jute-sack', 1.85, 58.3, 60, 0.4], ['loading-basket', 2.1, 60.6, 85], ['hamper', 1.7, 62.2, 90], ['sling-stand', 7.8, 57.4, -90], ['platform-scale', 7.9, 60.2, -90], ['rope-coils', 7.8, 62, 60], ['rope-coils', 7.7, 62.5, 100, 0.2],
+  ['market-bench', 1.7, 66.4, 90], ['back-basket', 1.7, 68, 100], ['rice-jar', 7.9, 65.6, 0], ['rice-jar', 8, 66.3, 40], ['rice-jar', 7.4, 66, 80], ['crate-sling', 7.6, 70.4, -80], ['jute-sack', 7.9, 72.2, 10], ['citrus-crate', 1.8, 71.6, 90], ['citrus-crate', 1.8, 71.6, 84, 0.17], ['citrus-crate', 1.9, 72.3, 95], ['porters-board', 2.2, 76.2, 40], ['hoist', 7.8, 75.4, -60],
+];
+export const KITCHEN: readonly Put<KitchenStreetName>[] = [['steamers', -7.5, 38.5, 180, 0.98], ['round-table', -14.4, 34.3, 0], ['low-stool', -15.9, 34.3, 0], ['low-stool', -14.3, 35.2, 0], ['low-stool', -12.9, 34.4, 0], ['round-table', -84, 44.4, 0], ['low-stool', -82.9, 44, 0], ['low-stool', -74.6, 41.2, 0], ['low-stool', -71.6, 41, 0]];
+export const NIGHT: readonly Put<NightMarketName>[] = [['bird-cages', -27.8, 36.6, 180, 5.44], ['noodle-stove', -33.9, 34.7, 180, 5.44], ['stock-pot', -33.9, 34.7, 180, 6], ['lantern-posts', -92, 38.9, 180]];
+export const BAGS: readonly LaidPiece[] = [{ name: 'bundle', at: on(-3.4, 34.4), turn: 40, paint: 'red' }, { name: 'parcels', at: on(-18.6, 38), turn: 170 }, { name: 'kitbag', at: on(-98.9, 38), turn: 80, paint: 'brown' }, { name: 'sack', at: on(-39.4, 34), turn: 20 }];

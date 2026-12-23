@@ -45,6 +45,15 @@ describe('The Well', () => {
     const { at } = card.spots.rise!; for (const c of zone.camps) for (const f of c.bands.flat()) expect(Math.hypot(f.at.x - at.x, f.at.z - at.z)).toBeGreaterThan(40);
     for (let d = 0; d <= 4; d += 0.5) expect.soft([d, blocked({ ...at, z: at.z + d }, 0.5)]).toEqual([d, undefined]);
   });
+  it('keeps the lens out of what hangs over the street, but leaves it room behind him', () => {
+    const lens = looks.look!.lens!; expect(lens.length).toBeLessThan(80);
+    // nowhere along the street's middle is it shut in at the height it stands at behind him, 1.9 m
+    for (let deg = 4; deg > -100; deg -= 2) { const r = deg > -70 ? 36.4 : 39, x = r * Math.sin(deg * RAD), z = r * Math.cos(deg * RAD); expect.soft([deg, lens.find((b) => { const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, X = x - b.x, Z = z - b.z; return Math.abs(X * Math.cos(a) - Z * Math.sin(a)) < b.hx + 0.25 && Math.abs(X * Math.sin(a) + Z * Math.cos(a)) < b.hz + 0.25 && Math.abs(1.9 - b.y) < b.hy + 0.2; })]).toEqual([deg, undefined]); }
+  });
+  it('leaves the lens room behind him on the way to the bag behind the chandler', () => {
+    // as he walks it: in beside the shop, round its corner, along its back
+    for (const [x, z] of [[-14.1, 36.4], [-13.9, 38.4], [-15.1, 40.8], [-15.4, 43], [-13.6, 43.3]] as const) expect.soft([x, z, looks.look!.lens!.find((b) => { const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, X = x - b.x, Z = z - b.z; return Math.abs(X * Math.cos(a) - Z * Math.sin(a)) < b.hx + 0.3 && Math.abs(X * Math.sin(a) + Z * Math.cos(a)) < b.hz + 0.3 && Math.abs(1.9 - b.y) < b.hy + 0.2; })]).toEqual([x, z, undefined]);
+  });
   it('leaves Mrs Yiu’s column free from top to bottom', () => { for (const r of ROPES) expect(Math.hypot(r.at[0], r.at[2])).toBeGreaterThan(LIFT.half * 2); });
   it('moves what hangs on its ropes smoothly, and never out of its reach', () => {
     for (const r of ROPES) for (let t = 0, was = heightOf(r, 0); t < 200; t += 0.05) { const y = heightOf(r, t); expect(y).toBeGreaterThanOrEqual(r.low - 1e-6); expect(y).toBeLessThanOrEqual(r.high + 1e-6); expect(Math.abs(y - was)).toBeLessThan(r.pace * 0.05 * 1.3); was = y; }
