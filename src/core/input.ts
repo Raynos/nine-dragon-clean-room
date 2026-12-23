@@ -34,8 +34,8 @@ export class Input {
   private touchMove = { x: 0, y: 0, active: false };
   now = 0;
   pointerLocked = false;
-  /** last device used: decides which HUD to show prompts for */
-  device: 'touch' | 'desktop' | 'gamepad' = 'desktop';
+  /** last device used: decides which HUD to show prompts for. (A phone is one from the start: until his first tap it would tell him keys) */
+  device: 'touch' | 'desktop' | 'gamepad' = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'touch' : 'desktop';
   private paused = false;
   /** When a menu takes control, held presses and buffered look belong to the previous view. */
   get blocked(): boolean { return this.paused; }

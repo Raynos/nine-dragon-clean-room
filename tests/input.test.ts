@@ -20,6 +20,11 @@ function harness() {
 }
 
 describe('ownership of physical controls', () => {
+  it('counts a phone as one before the first tap, so that nobody tells it a key', () => {
+    expect(harness().input.device).toBe('desktop');
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(pointer: coarse)' })); const { input, key } = harness(); expect(input.device).toBe('touch');
+    key('KeyW', true); expect(input.device).toBe('desktop');
+  });
   it('uses the first right click after unlock, keeping the usual left click to recapture', () => {
     const { input, canvas, mouse, lock } = harness();
     input.rangedMode = true;

@@ -153,10 +153,10 @@ export class Hud {
     }
     else if (n.type === 'loot') { const art = h('i'); if (n.picture) art.innerHTML = picture(n.picture); line(`loot q${n.quality}`, ...(n.picture ? [art] : []), `${n.name}${(n.count ?? 1) > 1 ? ` x${n.count}` : ''}`); }
     else if (n.type === 'say') line('', n.text);
-    else { if (n.type === 'task') line('task', `${n.what === 'new' ? 'Accepted' : n.what === 'done' ? 'Done' : 'Failed'}: ${n.name}`); if (n.type === 'level') line('level', `You are level ${n.level} now`); if (n.type === 'found') line('task', `${n.word}: ${n.name}`); 
+    else { /* (a contract is told once: large, or in a fight, where nothing large comes, here) */ const small = n.type === 'task' && this.calm < 2; if (small) line('task', `${n.what === 'new' ? 'Accepted' : n.what === 'done' ? 'Done' : 'Failed'}: ${n.name}`); if (n.type === 'level') line('level', `You are level ${n.level} now`); if (n.type === 'found') line('task', `${n.word}: ${n.name}`); 
       // (what a later one overtakes is dropped: a contract that is done is not new any more)
       if (n.type === 'task') for (let i = this.toasts.length; i--; ) { const t = this.toasts[i]!; if (t.type === 'task' && t.name === n.name) this.toasts.splice(i, 1); }
-      this.since.set(n, this.clock); this.toasts.push(n); }
+      if (small) return; this.since.set(n, this.clock); this.toasts.push(n); }
   }
   private drawLog(dt: number): void {
     this.clock += dt;
