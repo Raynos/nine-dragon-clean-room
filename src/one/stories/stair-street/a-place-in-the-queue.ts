@@ -83,7 +83,7 @@ function stairs(t: Tools): Act {
 function room(t: Tools): void {
   const { cast } = t, it = things.get(t)!; for (const g of [it.table, it.his, it.nams, it.sacks, it.lamp]) g.visible = true;
   cast.put('nam', { x: NAMS.x, z: NAMS.z, y: 0, facing: -PI / 2, sits: 0.46 }); cast.put('cheung', { x: 2.3, z: 1.5, y: 0, facing: -0.5 }); cast.put('eldest-girl', { x: 1.55, z: 3.05, y: 0, facing: -PI / 2 - 0.3 });
-  /* (on the far side: before the table they hid Nam and his foot from the lens, and his foot is what one has to watch) */ cast.put('second-girl', { x: 2.98, z: 1.24, y: 0, facing: 0.1, sits: 0.4 }); cast.put('smallest-girl', { x: 3.42, z: 1.22, y: 0, facing: -0.1, sits: 0.4 }); at(it.forty, { x: TABLE.x + 0.1, y: 0, z: TABLE.z - 0.62 }, -0.5);
+  /* (to the right of the table by the wall: further left they hide Nam's foot from the lens, which one has to watch, and behind the table stands the stone guardian) */ cast.put('second-girl', { x: 3.3, z: 3, y: 0, facing: -PI / 2 - 0.5, sits: 0.4 }); cast.put('smallest-girl', { x: 3.65, z: 3.1, y: 0, facing: PI + 0.35, sits: 0.4 }); at(it.forty, { x: TABLE.x + 0.1, y: 0, z: TABLE.z - 0.62 }, -0.5);
 }
 /** at the bottom: the girls on one side, he with his own bag on the other */
 function below(t: Tools): void {
@@ -120,7 +120,7 @@ const shoulders = (t: Tools): void => { const g = things.get(t)!.four; t.cast.ge
 export const story: Story = {
   quest: ID, giver: 'eldest-girl', apart: ['seven-doors'], kept: 'She’ll be back when the stairs are clear',
   roles: {
-    'eldest-girl': girl(4011, 9, 1.29, [0.2, 0.05, 0.045], 'long'), 'second-girl': girl(4037, 7, 1.2, [0.05, 0.1, 0.15], 'long', { hair: { col: HAIR, style: 'long', cut: 'parted' }, scarf: { col: [0.16, 0.05, 0.04], tail: 0.12 } }), 'smallest-girl': girl(4053, 5, 1.06, [0.2, 0.14, 0.04], 'long', { hood: [0.17, 0.05, 0.025] }),
+    'eldest-girl': { face: 'eldest-girl', ...girl(4011, 9, 1.29, [0.2, 0.05, 0.045], 'long') }, 'second-girl': { face: 'second-girl', ...girl(4037, 7, 1.2, [0.05, 0.1, 0.15], 'long', { hair: { col: HAIR, style: 'long', cut: 'parted' }, scarf: { col: [0.16, 0.05, 0.04], tail: 0.12 } }) }, 'smallest-girl': girl(4053, 5, 1.06, [0.2, 0.14, 0.04], 'long', { hood: [0.17, 0.05, 0.025] }),
     // (he carries rice: broad, a short belted jacket, cloth round his arms)
     cheung: { face: 'cheung', seed: 4074, params: { height: 1.71, build: 0.45, muscle: 0.6, sex: 0, age: 44, skin: 0.55, headScale: 1.03, face: { cheek: 0.2, jawWidth: 0.6, fat: 0.4, brow: 0.5, chin: 0.2, noseWidth: 0.6, eyeSize: -0.3 } }, outfit: wears([0.13, 0.085, 0.045], 0.3, INK, { col: [0.03, 0.028, 0.027], style: 'short', cut: 'brushed' }, { coat: { col: [0.13, 0.085, 0.045], trim: [0.07, 0.045, 0.025], hem: 0.3, flare: 0.05, sleeve: 0.95, sash: null, belt: [0.1, 0.05, 0.028] }, wraps: [0.26, 0.23, 0.17] }) },
     // (thin, in somebody else's cap)
@@ -134,7 +134,7 @@ export const story: Story = {
     things.set(t, {
       forty: props.add((s) => bag(s, 41, [0.16, 0.13, 0.09])), four: props.add((s) => bag(s, 412, [0.07, 0.1, 0.12])), table: props.add((s) => table(s), TABLE), his: props.add((s) => chair(s), HIS, PI / 2), nams: props.add((s) => chair(s), NAMS, -PI / 2),
       // (rice, stacked along the edge of the shelf: two of the girls sit on it)
-      sacks: props.add((s) => { sack(s); }, on(3.18, 1.22)), seat: props.add((s) => { sack(s); }, FRONT), low: props.add((s) => stool(s)),
+      sacks: props.add((s) => { sack(s); }, on(3.47, 3.06)), seat: props.add((s) => { sack(s); }, FRONT), low: props.add((s) => stool(s)),
       lamp: props.add((s) => { s.tube([[0, 0, 0], [0, 0.03, 0]], 0.05, INOX, 10, true); s.tube([[0, 0.03, 0], [0, 0.13, 0]], 0.032, plain([1, 0.72, 0.36], { glow: 0.9 }), 10, true); s.tube([[0, 0.13, 0], [0, 0.16, 0]], 0.02, INOX, 8, true); }, { x: TABLE.x + 0.3, y: 0.74, z: TABLE.z - 0.3 }),
       hands: [0, 1, 2, 3, 4, 5].map((i) => card(i > 2)), street: await street(t.o.game),
     });
