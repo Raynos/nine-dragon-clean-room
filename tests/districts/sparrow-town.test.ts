@@ -38,3 +38,7 @@ test('the worker can draw it, and hand it over', async () => {
   const made = await shapes({ phone: false }); expect(() => structuredClone({ lamps: made.lamps, prints: made.prints, solids: made.solids, ground: made.ground })).not.toThrow(); expect(made.solids!.every((b) => [b.x, b.y, b.z, b.hx, b.hy, b.hz].every(Number.isFinite))).toBe(true);
   for (const { at } of made.lamps) expect(at.every(Number.isFinite)).toBe(true);
 }, 60_000);
+test('where he is sent to ask, somebody stands at every hour', () => {
+  const asks = zone.jobs.flatMap((j) => (j.work?.kind === 'find' ? j.work.at : [])), always = people.stands.filter((p) => !p.hours && !p.beaten); expect(asks.length).toBeGreaterThan(2);
+  expect(asks.filter((a) => !always.some((p) => Math.hypot(p.at.x - a.x, p.at.z - a.z) < 1.6)).map((a) => `${a.x.toFixed(1)}, ${a.z.toFixed(1)}`)).toEqual([]);
+});
