@@ -40,6 +40,11 @@ it('does not count a jump that is over before the blow comes', () => {
 it('counts a parry that the fight tells of, and one that its own rules take without a word', () => {
   const s = stage(); s.blow(high, (tell) => ({ type: 'parry', tell }) as FightEvent); s.blow(high, () => void Object.assign(s.fight.fighter, { parrying: 0.2 })); expect(s.knows(high)).toBe(true);
 });
+it('says a learned one again when it hits him, until he has answered it once more; on hard not', () => {
+  const hits = (s: ReturnType<typeof stage>): void => s.blow(low, (tell) => ({ type: 'hurt', tell }) as FightEvent), s = stage(); for (let i = 0; i < 5; i++) s.jumps();
+  expect(s.knows()).toBe(true); hits(s); expect(s.knows()).toBe(false); hits(s); s.jumps(); expect(s.knows()).toBe(true);
+  const h = stage('hard'); h.jumps(); hits(h); expect(h.knows()).toBe(true);
+});
 it('says it all again after a defeat by him, and forgets nothing of the others', () => {
   const save = { right: { 'Brother Shek/low': 2, 'Tsang/left': 2 } }, s = stage('normal', save); expect(s.knows()).toBe(true);
   s.learned.hears({ type: 'hero_down', tell: { foe: s.foe } } as unknown as FightEvent, s.fight); expect(s.knows()).toBe(false); expect(save.right).toEqual({ 'Tsang/left': 2 });

@@ -1,5 +1,5 @@
 // What he has learned of each boss's blows. The sign over a boss says what to do, with its key, until he has answered that blow rightly twice, on
-// hard once; from then on only its name and its colour. When that boss beats him, the answers are back.
+// hard once; from then on only its name and its colour. When that boss beats him, the answers are back; when a blow he had learned hits him, that one is (not on hard).
 import type { FightEvent, Tell } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import type { Attack } from '../../foes/data';
@@ -19,7 +19,11 @@ export class Learned {
   private key(f: Foe, a: Attack): string { return `${f.name}/${a.id}`; }
   knows(fight: Fight, f: Foe, a: Attack): boolean { return (this.save.right[this.key(f, a)] ?? 0) >= NEEDS[fight.ease.id]; }
   hears(e: FightEvent, fight: Fight): void {
-    if (e.type === 'hurt') this.blows.delete(e.tell);
+    if (e.type === 'hurt') {
+      this.blows.delete(e.tell); const { foe, attack } = e.tell, k = this.key(foe, attack);
+      // (it had gone, and he is hit by it: it is back until he has answered it once more. On hard only a defeat brings it back)
+      if (fight.ease.id !== 'hard' && this.knows(fight, foe, attack)) this.save.right[k] = NEEDS[fight.ease.id] - 1;
+    }
     // (harm without a blow's name, as from Kang's bar: whatever comes down just then was not answered)
     else if (e.type === 'scathed') { for (const [tell, b] of this.blows) if (b.since || Math.abs(tell.strikeAt - fight.time) < BEFORE) this.blows.delete(tell); }
     else if (e.type === 'parry' || e.type === 'evade') { const b = this.blows.get(e.tell); if (b && (e.type === 'parry' ? b.is === 'parry' || b.is === 'hold' : b.is !== 'parry')) b.did = true; }
