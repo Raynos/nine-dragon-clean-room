@@ -30,7 +30,9 @@ export class Compass {
     const p = now.hero.pos, men = now.fight.foes.filter((f) => f.awake && fights(f)), far = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), here = men.filter((f) => !known(f) || far(f.pos) < 14), names = new Set(men.map((f) => f.name)), who = names.size === 1 ? [...names][0] : 'Enemies';
     // (alone with one who is more than a common man: him, and nothing of what else there is to do)
     const duel = men.length === 1 && (named(men[0]!) || men[0]!.rank !== 'common'); this.track.classList.toggle('duel', duel); this.track.classList.toggle('hers', men.some((f) => f.name === HER));
-    const asks = men.length === 1 && endless(men[0]) ? '' : duel ? `Beat ${men[0]!.name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} coming, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''; /* (never what the goal says already) */ say(this.fight, [todo ?? '', ...[...this.goal.children].map((q) => q.textContent ?? '')].some((q) => q.replace(/\.$/, '') === asks) ? '' : asks); this.fight.hidden = !this.fight.textContent;
+    // (a fight against the clock has it in the event of that man's name: its line stands for "Beat him")
+    const event = duel ? this.mmo.tasks.find((t) => t.kind === 'event' && t.name === men[0]!.name)?.lines[0]?.text : undefined;
+    const asks = men.length === 1 && endless(men[0]) ? '' : duel ? event ?? `Beat ${men[0]!.name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} coming, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''; /* (never what the goal says already) */ say(this.fight, [todo ?? '', ...[...this.goal.children].map((q) => q.textContent ?? '')].some((q) => q.replace(/\.$/, '') === asks) ? '' : asks); this.fight.hidden = !this.fight.textContent;
   }
   private drawTasks(p: Vec): void {
     const q = followed(this.mmo), tasks = [...(q ? [asTask(q)] : []), ...this.mmo.tasks].slice(0, 3);
