@@ -20,20 +20,21 @@ const asks = async (w) => {
 const guards = async (w, yes, secs) => {
   const end = Date.now() + secs * 1000; let seen = null, held = false, q = await his(w);
   while (Date.now() < end && !q.down && !q.done && !yes(q)) {
-    const s = await w.e.see(), g = s?.signs.sort((a, b) => b.k - a.k)[0]; if (!g || (seen && g.k < seen.k - 0.15)) seen = null; if (held && !g) { held = false; await w.p.keyboard.up('KeyX'); }
+    await w.wait(16); const s = await w.e.see(), g = s?.signs.sort((a, b) => b.k - a.k)[0]; if (!g || (seen && g.k < seen.k - 0.15)) seen = null; if (held && !g) { held = false; await w.p.keyboard.up('KeyX'); }
     if (g) { const first = !seen; seen = { k: g.k, done: !first && seen.done }; if (!seen.done && g.k > (/hold/i.test(g.word) ? 0.6 : 0.84)) { seen.done = true; if (/hold/i.test(g.word)) { held = true; await w.p.keyboard.down('KeyX'); } else await w.key(/jump/i.test(g.word) ? 'Space' : 'KeyX', 80); } }
     if (s && q.at) { const a = Math.atan2(-(q.at.x - s.x), -(q.at.z - s.z)) - s.yaw; await w.e.turn(Math.atan2(Math.sin(a), Math.cos(a))); } q = await his(w);
   }
   if (held) await w.p.keyboard.up('KeyX'); return q;
 };
 /** while he stands in some light: up to him, and cut */
-const cuts = async (w) => { let q = await his(w); const poll = setInterval(async () => { q = await his(w).catch(() => q); }, 90); const r = await w.e.fight(7, () => !q.lit || q.done || q.down); clearInterval(poll); return r; };
+const cuts = async (w) => { let q = await his(w); for (let i = 0; i < 10 && q.lit && !q.done && !q.down; i++) { await w.e.fight(0.7); q = await his(w); } };
 /** 5 m away from a light, along the street */
 const leaves = async (w, from, q) => { const ends = [q.way, { x: 2 * from.x - q.way.x, z: 2 * from.z - q.way.z }], far = (p) => Math.hypot(p.x - from.x, p.z - from.z), to = ends.sort((a, b) => Math.hypot(a.x - q.me.x, a.z - q.me.z) - Math.hypot(b.x - q.me.x, b.z - q.me.z))[0], k = 5 / (far(to) || 1); await w.e.walk(from.x + (to.x - from.x) * k, from.z + (to.z - from.z) * k, 0.8, 5, { flat: true }); };
 const duel = async (w, secs, { round = 9 } = {}) => {
   const c = Date.now(), says = []; let q = await his(w), was = 0;
+  // (a walk's clock stands still unless somebody waits)
   while (Date.now() - c < secs * 1000) {
-    q = await his(w); if (q.down || q.done || q.won || q.round > round) break; if (q.round !== was) { was = q.round; says.push(`${was}: ${((Date.now() - c) / 1000).toFixed(0)} s`); }
+    await w.wait(60); q = await his(w); if (q.down || q.done || q.won || q.round > round) break; if (q.round !== was) { was = q.round; says.push(`${was}: ${((Date.now() - c) / 1000).toFixed(0)} s`); }
     if (q.lit) { await cuts(w); continue; }
     if (q.round === 1) { if (!q.lamp) { await w.key('KeyE'); await w.wait(250); q = await his(w); if (!q.lamp) continue; } if (!q.lamp.burns) { await w.e.walk(q.lamp.x, q.lamp.z, 0.7, 6, { flat: true }); continue; } await leaves(w, q.lamp, q); await guards(w, (v) => v.lit || !v.lamp?.burns, 10); }
     else if (q.round === 2) { if (q.d > 4.4) await w.e.walk(q.at.x, q.at.z, 3.6, 4, { flat: true }); await guards(w, (v) => v.lit || v.round > 2, 6); }
