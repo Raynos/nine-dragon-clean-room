@@ -1,0 +1,57 @@
+// The rounds of a place (Ground.rounds): a row of rivets to be tapped, and the bad one found by its sound (src/life/rivets.ts). Best time and medals lie in
+// the save beside the races'. A blow ends it. Which beam and what it is called is the place's own data.
+import type { Playing } from '../../../pages/one/types';
+import { MEDALS, Rivets, headAt, medalOf, type RoundAt } from '../../life/rivets';
+import { RivetsLook } from '../../life/rivets-look';
+import type { Row } from '../../menu/data';
+import type { Mark } from '../../mmo/state';
+import type { Offer, Part, Zone } from '../open';
+import racesPart from '../parts/races';
+
+const NAMES = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' } as const;
+/** m from the row: further off he has left it; s that the last one stays in the picture */
+const AWAY = 9, REST = 1.2;
+const secs = (t: number): string => t.toFixed(1);
+function runs(o: Zone, r: RoundAt, shows: () => void): { offer(): Offer | null; pin(): Mark; draw(dt: number): void; end(): void } {
+  const { game, visit, mmo, haul } = o, ID = `round ${r.id}`, saved = visit.file.hero.get(racesPart), look = new RivetsLook(r); game.scene.add(look.group); let now: Rivets | null = null, blows = 0;
+  o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
+  const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
+  const begins = (): void => {
+    const q = new Rivets(r, Math.random); let rest = 0, again = false;
+    const button = (i: number): void => {
+      const at = headAt(r, i); if (q.does(i) === 'tap') { const heard = q.tap(i); game.sound(heard === 'rings' ? 'ping' : 'thud', at); if (heard === 'dull') look.shakes(i); return; }
+      if (q.mark(i)) { game.sound('hit_metal', at); look.changed(i); if (q.over) { game.sound('gong'); o.soon(); } } else { game.sound('no'); mmo.note({ type: 'say', text: 'That one was sound. Five seconds.' }); }
+    };
+    const playing: Playing = {
+      hands: 'all', stop() { now = null; look.reset(); shows(); },
+      tick(dt) {
+        if (again) return 'lost'; if (q.over) return (rest += dt) > REST ? 'done' : 'on'; if (blows) return off('You are in a fight. The round is off.');
+        q.tick(dt); const p = game.hero.pos, near = q.before(p); if (near === null && Math.min(...[0, r.heads - 1, r.heads >> 1].map((i) => { const h = headAt(r, i); return Math.hypot(h.x - p.x, h.z - p.z); })) > AWAY) return off('You have left the beam. The round is off.'); return 'on';
+      },
+      get count() { return `${q.found} of ${r.finds}   ${secs(q.t)} s`; },
+      use: () => { const i = q.over ? null : q.before(game.hero.pos); return i === null ? null : { at: headAt(r, i), word: q.does(i) === 'tap' ? 'Tap the rivet' : 'Mark it: this one is bad', press: () => button(i) }; },
+      draw() { look.before(q.over ? null : q.before(game.hero.pos)); },
+    };
+    if (!o.plays(playing, (how) => { if (how === 'done') result(q); })) return; now = q; blows = 0; game.put({ at: r.start, facing: r.facing }); shows();
+  };
+  const result = (q: Rivets): void => {
+    const was = saved.best[r.id], medal = medalOf(r, q.t), day = o.clock.day(), key = (m: string): string => `${r.id}.${m}`, fresh = medal ? MEDALS.slice(0, MEDALS.indexOf(medal) + 1).filter((m) => saved.paid[key(m)] === undefined) : []; let xp = 0, coins = 0;
+    if (was === undefined || q.t < was) saved.best[r.id] = q.t; for (const m of fresh) { const p = visit.earner.errand('job'); xp += p.xp; coins += p.coins; saved.paid[key(m)] = day; }
+    if (xp || coins) haul.gives({ xp, coins }, 'round'); o.soon();
+    const rows: Row[] = [{ text: `${secs(q.t)} seconds. ${medal ? `${NAMES[medal]} medal.` : 'No medal this time.'}` }, { text: was === undefined ? 'Your first round here.' : q.t < was ? `A new best: ${secs(was - q.t)} s faster than before.` : `Your best is ${secs(was)} s.`, quiet: true }];
+    if (q.wrong) rows.push({ text: `${q.wrong === 1 ? 'One sound rivet' : `${q.wrong} sound rivets`} marked: ${q.wrong * 5} s of your time.`, quiet: true }); if (coins) rows.push({ text: `You earn ${coins} coins.`, quiet: true });
+    o.menu((shut) => ({ id: ID, title: r.name, back: shut, rows: () => [...rows, { act: 'Once more', main: true, do: () => { shut(); begins(); } }, { act: 'Leave', do: shut }] })); shows();
+  };
+  return {
+    offer: () => (now ? null : { id: ID, at: r.start, reach: 2, word: r.word, press: begins }),
+    pin: () => { const best = saved.best[r.id], medal = medalOf(r, best); return { id: ID, kind: 'activity', at: r.start, name: medal ? `${r.name}: ${NAMES[medal]}, ${secs(best!)} s` : r.name, done: medal === 'gold' }; },
+    draw: (dt) => { look.draw(dt); }, end: () => { look.stop(); },
+  };
+}
+export default {
+  id: 'rounds',
+  begin(o) {
+    const { rounds } = o.ground; if (!rounds?.length) return; const all: ReturnType<typeof runs>[] = [], shows = (): void => { o.marks(all.map((x) => x.pin())); o.offers(all.flatMap((x) => x.offer() ?? [])); };
+    all.push(...rounds.map((r) => runs(o, r, shows))); shows(); return { draw(dt) { for (const x of all) x.draw(dt); }, end() { for (const x of all) x.end(); } };
+  },
+} satisfies Part;

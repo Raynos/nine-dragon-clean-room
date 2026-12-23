@@ -1,0 +1,33 @@
+// D17, Sparrow Town, levels 13 to 15: the steel gangs' streets on the east wall of the lower city, round the Drum.
+//
+//   Shape      a ladder. Thin streets one over another on the bare wall, thin towers before them.
+//   Moving     along a beam. The street is a ledge, and what is being built goes on beyond its rail.
+//   Light      nothing but work. Rivets fly orange from the forge to a tin cone, and by them one sees the street.
+//   Landmark   the supper beam: seven in a row over the drop, with their backs to the street.
+//   Trade      steel: rivets by the keg, rope, gloves, bolts.
+//   Runs it    Szeto, who heats the rivets. Her gang built the New Tower, on the roof of the place where they live.
+//   Without    since the riverside closed no lamp burns here, and nobody has locked it. The forges do.
+//   Only here  one finds the bad rivet by its sound.
+//   Sound      a hammer that goes along the beams, tap, tap, and stops when one sounds wrong.
+import type { Card } from '../../zone/city/district';
+import { CEILING, FLOOR, LONG, NORTH, OUT, ROCK, SOUTH, PLAIN, spot } from './where';
+import states from './states.json';
+
+const RAD = Math.PI / 180;
+const mark = (s: number, q: number, turn: number) => { const [x, y, z] = spot(s, q, 0.05); return { at: { x, y, z }, facing: turn * RAD }; };
+export const card: Card = {
+  id: 'sparrow-town', number: 17, name: 'Sparrow Town',
+  box: { min: { x: 180, y: FLOOR - 3, z: 186 }, max: { x: 206, y: CEILING + 1, z: 250 } }, covers: [PLAIN],
+  // the same street, but its lamps are out from then on (shapes.ts)
+  after: { mission: states.dark, card: {} },
+  walk: [{ min: { x: 187.6, y: FLOOR - 1, z: 187.4 }, max: { x: 199.5, y: FLOOR + 7, z: 249 } }],
+  // the few steps up to the stair street at the north end; behind it the way to the Drowned Market's bridge
+  ways: [{ ...mark(0.4, 1.6, NORTH), wide: 2.4, high: 3.2, to: 'stair-street-east' }], stops: { stop: 'Sparrow Town' },
+  spots: {
+    stop: mark(3.4, 0.4, SOUTH), rise: mark(5, 0, SOUTH),
+    // the bays, from the north: the rope and bolt shop, the soup, the spare forge, plates and kegs, hammocks, the table
+    trader: mark(10.3, -2.1, ROCK), 'trader-keeper': mark(10.3, -4.3, OUT), noodles: mark(14.5, -2.1, ROCK), 'noodles-keeper': mark(14.5, -4.3, OUT), forge: mark(18.7, -2, ROCK), kegs: mark(22.9, -2, ROCK), hammocks: mark(27.1, -2, ROCK), table: mark(31.3, -2.4, ROCK),
+    supper: mark(18, 1.6, OUT), round: mark(35, 1.6, SOUTH), board: mark(7.4, -1.9, ROCK), view: mark(1.6, -1.2, OUT),
+    /** those who come for the steel */ strip: mark(47, 0, NORTH), end: mark(LONG - 1.6, -0.6, NORTH),
+  },
+};

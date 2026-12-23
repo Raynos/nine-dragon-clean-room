@@ -1,0 +1,22 @@
+// Sparrow Town's first street as the street kit takes it (src/look/street/plan.ts): the homes at the cliff's side, the backs of the six bays, and the rail
+// at the drop. Only the lamps and windows know two states: lit as long as the city sends power, and dark (`dead`) once the riverside has closed.
+import type { Front, StreetPlan } from '../../look/street/plan';
+import { BACK, BAYS, CEILING, CLOSE, FLOOR, HALF, LONG, spot } from './where';
+
+const at = (s: number, q: number): readonly [number, number] => { const [x, , z] = spot(s, q); return [x, z]; };
+const home = (id: string, from: number, to: number, q: number, more: Partial<Front> = {}): Front => ({ id, left: at(from, q), right: at(to, q), foot: [FLOOR, FLOOR], top: CEILING - .1, lid: false, corner: true, deep: 4, doors: [], ground: 'homes', ...more });
+const door = (id: string, m: number) => ({ id, at: m, y: FLOOR, wide: 1.2, high: 2.4, open: false });
+/** where the rail at the drop is open: nowhere. Its pieces, 6 m each */
+const rails: Front[] = Array.from({ length: 10 }, (_, i) => { const a = .2 + i * 5.85, b = a + 5.85; return { id: `rail ${i}`, kind: 'rail' as const, left: at(b, HALF - .1), right: at(a, HALF - .1), foot: [FLOOR, FLOOR] as const, top: FLOOR, deep: 0, doors: [] }; });
+export const PLAN: StreetPlan = {
+  id: 'sparrow-town-1', seed: 1714, bare: true, yard: 5.4,
+  way: [.3, 8, 16, 25, 34, 42, 50, LONG - .6].map((s) => ({ at: spot(s, 0), free: 4, over: CEILING - FLOOR })),
+  fronts: [
+    home('home 1', .1, 8, CLOSE, { doors: [door('home 1 a', 2), door('home 1 b', 6.1)] }),
+    ...BAYS.map((b, i) => home(`bay ${i}`, b.from, b.to, BACK, { ground: 'blank', tidy: true })),
+    home('home 2', 34, 41.7, CLOSE, { doors: [door('home 2 a', 1.8), door('home 2 b', 5.9)] }), home('home 3', 41.9, 50.1, CLOSE, { doors: [door('home 3 a', 6.3)], ground: 'shops', sells: ['hardware', 'tea'] }), home('home 4', 50.3, 58.4, CLOSE, { doors: [door('home 4 a', 2.1), door('home 4 b', 6)] }),
+    ...rails,
+  ],
+};
+/** as it is once the lamps are out */
+export const DARK: StreetPlan = { ...PLAN, dead: true };

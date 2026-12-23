@@ -1,0 +1,31 @@
+// Sparrow Town's first street: the way through is free, nobody is put into something solid, no rivet crosses the street, and its cost.
+import { expect, test } from 'vitest';
+import { card } from '../../src/districts/sparrow-town/card';
+import { byHand } from '../../src/districts/sparrow-town/dressing';
+import { people } from '../../src/districts/sparrow-town/people';
+import { DARK, PLAN } from '../../src/districts/sparrow-town/plan';
+import { Rivets } from '../../src/districts/sparrow-town/rivets';
+import { solidsOf } from '../../src/districts/sparrow-town/shapes';
+import { FLOOR, HALF, LONG, spot } from '../../src/districts/sparrow-town/where';
+import { zone } from '../../src/districts/sparrow-town/zone';
+import { streetShapes } from '../../src/look/street/look';
+import { faults } from '../../src/look/street/plan';
+
+const all = solidsOf(), gap = (b: (typeof all)[number], x: number, y: number, z: number): number => { if (y + 1.8 < b.y - b.hy || y > b.y + b.hy) return 99; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw); return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz)); };
+const clear = (x: number, y: number, z: number): number => Math.min(...all.map((b) => gap(b, x, y, z)));
+/** metres out from the street's middle */ const out = (x: number, z: number): number => { const [x0, , z0] = spot(0, 0), [x1, , z1] = spot(0, 1); return (x - x0) * (x1 - x0) + (z - z0) * (z1 - z0); };
+test('the plan has no faults', () => { expect(faults(PLAN)).toEqual([]); });
+test('the way through is free, 1.3 m to each side', () => { for (let s = 1.6; s < LONG - 2; s += .5) { const [x, y, z] = spot(s, .5, .3); expect(clear(x, y, z), `${s} m`).toBeGreaterThan(1.3); } });
+test('nobody is put into something solid', () => {
+  for (const [name, { at }] of Object.entries(card.spots)) expect(clear(at.x, at.y, at.z), name).toBeGreaterThan(.3);
+  expect(people.stands.filter((p) => clear(p.at.x, p.at.y, p.at.z) < .1).map((p) => p.id)).toEqual([]); for (const b of zone.camps[0]!.bands) for (const { at } of b) expect(clear(at.x, at.y, at.z)).toBeGreaterThan(.5);
+  for (const { id, along } of people.rounds) for (let i = 1; i < along.length; i++) for (let k = 0; k <= 10; k++) { const a = along[i - 1]!, b = along[i]!, t = k / 10; expect(clear(a.x + (b.x - a.x) * t, a.y, a.z + (b.z - a.z) * t), `${id} ${i}`).toBeGreaterThan(.4); }
+});
+test('the rivets fly outside the rail, and their lamps flare one after another', () => {
+  const r = new Rivets(), lamps = r.lamps(); for (const { at } of lamps) expect(out(at[0], at[2])).toBeGreaterThan(HALF + 1.5);
+  const peak = lamps.map(() => [0, 0] as [number, number]); for (let t = 0; t < 7; t += .02) { r.draw(.02); lamps.forEach((l, i) => { const v = l.live(); if (v > peak[i]![0]) peak[i] = [v, t]; }); } for (let i = 1; i < 5; i++) expect(peak[i]![1]).toBeGreaterThan(peak[i - 1]![1]); expect(peak.every(([v]) => v > 40)).toBe(true);
+});
+test('it costs no more than it may; with the power out only what people make burns', () => {
+  const lit = streetShapes(PLAN, byHand(false)), dark = streetShapes(DARK, byHand(true)), of = ({ look: l }: typeof lit): number => [...Object.values(l.shapes), l.green, l.cloth, l.awnings, l.goods].reduce((n, s) => n + (s?.triangles ?? 0), 0);
+  console.log('triangles', of(lit), of(dark), 'lamps', lit.lamps.length, dark.lamps.length); expect(of(lit)).toBeLessThan(550_000); expect(dark.lamps.length).toBeLessThan(lit.lamps.length); expect(dark.lamps.length).toBeLessThan(20); expect(FLOOR).toBe(103);
+}, 60_000);

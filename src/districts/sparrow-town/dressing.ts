@@ -1,0 +1,102 @@
+// What stands and hangs in Sparrow Town's first street, by hand, in the street's own metres (steel.ts): x south along it, y up, z out to the drop.
+import type { Block } from '../../look/kit/block';
+import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { p } from '../../look/things/make';
+import { BACK, BAYS, CEILING, FLOOR, HALF, LONG, OUT, spot } from './where';
+import { DARK, IRON, PLANK, RED, ROPE, beam, forge, hangs, kegs, planks, post, rod, tin } from './steel';
+
+const TOP = CEILING - FLOOR, PIER: Paint = p('concrete-stained', [.82, .76, .7], { grime: .85, wet: .3 }), SLAB: Paint = p('concrete-dark', [.8, .76, .7], { grime: .8, wet: .1 }), MARK: Paint = p('plain', [.5, .1, .04], { wet: .3 });
+/** the party walls, and how thick */
+const WALLS = [[-.1, 1.05], [4, .69], [8.1, 1.05], [12.4, .69], [16.5, 1.05], [20.7, .69], [24.9, 1.05], [29.1, .69], [33.3, 1.05], [37.5, .69], [41.8, 1.05], [45.9, .69], [50.2, 1.05], [54.4, .69], [58.6, 1.05]] as const;
+/** how far out the new steel stands before the rail, and its two levels */
+export const GANTRY = { z: 6.4, low: .55, high: 6.2, from: 9.4, to: 55 } as const;
+/** The supper beam: over the drop, a step outside the rail. They sit on its upper side */
+export const SUPPER = { from: 12.6, to: 23.4, z: 3.45, y: .5 } as const;
+/** the forge's plank, and the stand of the one who catches */
+export const FORGE = { x: 31.4, z: 5, y: .5 } as const, CATCH = { x: 46.6, z: 5.2, y: 4.4 } as const;
+
+/** the beam on trestles at the rail, whose rivets one taps (zone.ts, `rounds`) */
+export const TRIED = { from: 27, to: 36, z: 2.04, y: .82, heads: 14 } as const;
+
+/** the street's floor: worn plates and planks laid over the concrete, and the girder at its edge */
+export function paving(s: Shape): void {
+  s.at(spot(0, 0), OUT, () => {
+    let i = 0; for (let x = .12; x < LONG - .5; i++) {
+      const w = Math.min([1.9, 1.5, 2.4, 1.7][i % 4]!, LONG - .3 - x), wood = i % 5 === 3, k = .8 + (i * 29 % 11) / 28; for (const [a, b, off] of [[-HALF, .2, 0], [.2, HALF, .35]] as const) s.quad([x, .014, b], [x + w - .03, .014, b], [x + w - .03, .014, a], [x, .014, a], wood ? { ...PLANK, tint: [.7 * k, .58 * k, .44 * k], wet: .3 } : { scan: i % 3 ? 'metal-sheet' : 'metal-flaking', tint: [.52 * k, .5 * k, .48 * k], wet: .55, grime: .7 }, { u0: x + off, v0: a });
+      x += w;
+    }
+    s.quad([0, .004, HALF], [LONG, .004, HALF], [LONG, .004, -HALF - .2], [0, .004, -HALF - .2], SLAB); for (const b of BAYS) s.quad([b.from - .1, .012, -HALF], [b.to + .1, .012, -HALF], [b.to + .1, .012, BACK - .1], [b.from - .1, .012, BACK - .1], { scan: 'concrete-stained', tint: [.6, .56, .52], wet: .35, grime: .9 });
+  });
+}
+/** the ceiling with its joists, the party walls, and what holds the street */
+function shell(s: Shape): void {
+  s.box([0, TOP, BACK - .2], [LONG, TOP + .1, HALF], SLAB); s.box([0, -.8, HALF - .02], [LONG, .01, HALF], SLAB); s.box([0, TOP, HALF - .02], [LONG, TOP + .8, HALF], SLAB); s.box([0, -.8, -HALF], [LONG, -.79, HALF], SLAB, { skip: 'Y' });
+  beam(s, [0, .02, HALF + .12], [LONG, .02, HALF + .12], .62, .2, IRON, .42); beam(s, [0, TOP - .02, HALF - .35], [LONG, TOP - .02, HALF - .35], .5, .22, IRON, .6);
+  for (let x = 2.1; x < LONG; x += 2.8) beam(s, [x, TOP - .01, -HALF], [x, TOP - .01, HALF], .3, .16, IRON);
+  WALLS.forEach(([x, w], i) => { const bay = x > 8 && x < 33.5, a = Math.max(0, x - w / 2), b = Math.min(LONG - .1, x + w / 2); s.box([a, 0, bay ? BACK - .3 : -3], [b, TOP, -HALF + .02], PIER, { bevel: .03 }); s.box([a - .03, 0, -HALF - .3], [b + .03, 1, -HALF + .05], DARK, { bevel: .015 }); if (i % 2 === 0) for (const y of [2.2, 5.4]) { s.box([a - .02, y, -HALF], [b + .02, y + .16, -HALF + .06], RED, { bevel: .008 }); } });
+}
+/** What the gang is building now: outriggers from the street above, two long beams on posts hung before the rail, and flat bars across */
+function gantry(s: Shape): void {
+  const { z, low, high, from, to } = GANTRY, up = TOP - .1;
+  for (let x = from, n = 0; x <= to + .1; x += 7.6, n++) { beam(s, [x, up, HALF - .4], [x, up, z + .4], .42, .22, RED, .5); post(s, x, z, n % 2 ? high - .4 : low - .3, up - .4); if (n % 2 === 0) beam(s, [x, low, HALF + .1], [x, low, z], .3, .18, RED, .5); }
+  beam(s, [from, high, z], [to - 7.6, high, z], .5, .26, RED, .45); beam(s, [from, low, z], [40, low, z], .5, .26, RED, .45); beam(s, [40, low, z], [43.4, low, z], .5, .26, RED);
+  for (let x = from; x < to - 8; x += 7.6) { s.tube([[x, low, z], [x + 7.6, high - .5, z]], .022, RED, 5); s.tube([[x, high + .1, z], [x + 7.6, up - .5, z]], .022, RED, 5); }
+  // a beam on its way up, on two ropes, and the ropes that wait
+  beam(s, [48.2, 2.6, z - .3], [53.8, 3.1, z - .6], .42, .22, RED, .5); for (const x of [49.2, 52.8]) s.tube([[x, 2.8, z - .4], [51, up - .6, z - .1]], .016, ROPE, 5); s.tube([[51, up - .6, z - .1], [51, up, z - .1]], .03, ROPE, 6);
+}
+/** the beam on which seven eat with their feet over the drop */
+function supper(s: Shape): void {
+  const { from, to, z, y } = SUPPER; beam(s, [from, y, z], [to, y, z], .4, .3, RED, .4); for (const x of [from + .5, to - .5]) { beam(s, [x, y - .4, HALF], [x, y - .4, z + .5], .26, .16, IRON); rod(s, x, z + .3, y - .4, TOP - .1); }
+  // what stands between them: tins to see by, a pot, a stack of bowls
+  for (const [x, w] of [[from + 1.9, 10], [18.6, 13], [to - 1.6, 10]] as const) tin(s, [x, y, z], w);
+}
+/** the two planks before the rail between which the rivets fly: always over the drop and never over the street */
+function line(s: Shape): void {
+  for (const { x, y, z } of [FORGE, CATCH]) {
+    planks(s, x, y, z, 2.8, 1.7); for (const e of [-1, 1]) { beam(s, [x + e * 1.1, y - .05, z - 1], [x + e * 1.1, y - .05, z + 1], .16, .12, IRON); for (const k of [-.86, .92]) rod(s, x + e * 1.1, z + k, y - .1, TOP - .1, .014, ROPE); }
+    for (const h of [.55, 1.02]) s.tube([[x - 1.1, y + h, z + .9], [x + 1.1, y + h, z + .9]], .011, ROPE, 4);
+  }
+  forge(s, [FORGE.x + .45, FORGE.y, FORGE.z - .1], 200, 130); kegs(s, [FORGE.x - 1.1, FORGE.y, FORGE.z - .55], 2); tin(s, [CATCH.x - .9, CATCH.y, CATCH.z + .5], 20);
+}
+/** the six bays: rope and bolts, soup, the spare forge, plates and kegs, hammocks, the table under its shade */
+function bays(b: Block): void {
+  const s = b.walls, mid = (i: number): number => (BAYS[i]!.from + BAYS[i]!.to) / 2, shelf = (i: number, y: number, deep = .45): void => { const { from, to } = BAYS[i]!; s.box([from + .05, y, BACK + .1], [to - .05, y + .04, BACK + .1 + deep], PLANK, { bevel: .006 }); };
+  // a low roof of tin over each bay's back half keeps the drip off, at another height each
+  BAYS.forEach(({ from, to }, i) => { const y = 2.9 + (i * 7 % 4) * .22; s.quad([from, y - .35, -HALF - .5], [to, y - .35, -HALF - .5], [to, y, BACK], [from, y, BACK], p('roof-tin', [.7, .62, .55], { grime: .9 })); s.quad([to, y - .36, -HALF - .5], [from, y - .36, -HALF - .5], [from, y - .01, BACK], [to, y - .01, BACK], p('roof-tin', [.4, .36, .33], { grime: .9 })); s.box([from, y - .47, -HALF - .56], [to, y - .33, -HALF - .48], PLANK); });
+  for (const y of [1, 1.55, 2.1]) shelf(0, y); for (let i = 0; i < 6; i++) for (const y of [1.04, 1.59]) { const x = BAYS[0]!.from + .35 + i * .48; s.box([x - .14, y, BACK + .16], [x + .14, y + .2 + (i % 3) * .06, BACK + .48], i % 2 ? DARK : { ...PLANK, tint: [.6, .4, .28] }, { bevel: .015 }); }
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) s.tube(Array.from({ length: 13 }, (_, j): V3 => [BAYS[0]!.from + .5 + i * .7 + Math.cos(j / 6 * Math.PI) * (.2 - k * .02), 2.4 + Math.sin(j / 6 * Math.PI) * (.24 - k * .02), BACK + .24 + k * .05]), .024, ROPE, 5);
+  tin(s, [mid(0) + 1.1, 1.02, BACK + .9], 26); tin(s, [mid(1) - .9, 1.02, -HALF - 1.4], 22);
+  forge(s, [mid(2) + .3, 0, -HALF - 1.5], 20, 110); kegs(s, [mid(2) - 1.3, 0, BACK + .4], 3); shelf(2, 1.5);
+  for (let i = 0; i < 7; i++) s.box([BAYS[3]!.from + .2 + i * .07, .02, BACK + .15 + i * .05], [BAYS[3]!.from + 1.7 + i * .05, 1.9 - i * .12, BACK + .17 + i * .05], i % 2 ? RED : IRON, { bevel: .004 }); kegs(s, [mid(3) + .3, 0, BACK + .5], 5); beam(s, [mid(3) - 1.4, .3, -HALF - .9], [mid(3) + 1.4, .3, -HALF - .9], .3, .2, RED, .3); tin(s, [mid(3) + .9, .3, -HALF - .9], 14);
+  for (const [y, z] of [[.75, BACK + .7], [1.75, BACK + .75], [.8, -HALF - 1.1]] as const) { const { from, to } = BAYS[4]!, n = 9, at = (j: number, k: number): V3 => { const t = j / n; return [from + (to - from) * t, y - Math.sin(t * Math.PI) * .42 + Math.abs(k) * .16, z + k * .34 * Math.sin(Math.min(1, t * (1 - t) * 6 + .1) * Math.PI / 2)]; }; for (let j = 0; j < n; j++) for (const k of [-1, 0]) { s.quad(at(j, k + 1), at(j + 1, k + 1), at(j + 1, k), at(j, k), { scan: 'plain', tint: [.2, .16, .11], wet: .1, grime: .6 }); s.quad(at(j, k), at(j + 1, k), at(j + 1, k + 1), at(j, k + 1), { scan: 'plain', tint: [.15, .12, .09], grime: .6 }); } }
+  tin(s, [mid(4) + 1.2, .0, -HALF - .5], 12);
+}
+/** a finished beam laid out to be tried: on three trestles, a tin at each end */
+function tried(s: Shape): void {
+  const { from, to, z, y } = TRIED; beam(s, [from - .35, y, z], [to + .35, y, z], .3, .22, RED);
+  for (const x of [from + .5, (from + to) / 2, to - .5]) { s.box([x - .06, y - .37, z - .24], [x + .06, y - .3, z + .24], PLANK, { bevel: .008 }); for (const k of [-1, 1]) for (const e of [-.2, .2]) s.tube([[x, y - .34, z + k * .16], [x + e, 0, z + k * .24]], .022, PLANK, 5); }
+  for (const x of [from - .25, to + .25]) tin(s, [x, y, z], 14);
+}
+/** where the street ends: a wall of old plates, chalked with the number of the next beam */
+function ends(s: Shape): void {
+  for (let i = 0; i < 4; i++) s.box([LONG - .52 + (i % 2) * .03, 0, -HALF - .1 + i * 1.28], [LONG - .44 + (i % 2) * .03, 3.2 - (i % 3) * .35, -HALF + 1.14 + i * 1.28], i % 2 ? IRON : RED, { bevel: .01 }); for (const y of [.4, 2.3]) beam(s, [LONG - .56, y, -HALF], [LONG - .56, y, HALF], .16, .1, IRON); s.box([LONG - .56, 1.3, -.2], [LONG - .54, 1.36, .5], MARK); s.box([LONG - .56, 1.5, -.1], [LONG - .54, 1.56, .4], MARK);
+  // the strip crew's own lamp, white and cold, on three legs, and what they have cut loose so far
+  for (const a of [.4, 2.5, 4.6]) s.tube([[50.6 + Math.cos(a) * .5, 0, -1.7 + Math.sin(a) * .5], [50.6, 1.9, -1.7]], .02, DARK, 5); s.box([50.4, 1.9, -1.9], [50.8, 2.25, -1.6], DARK, { bevel: .02 }); s.box([50.36, 1.95, -1.86], [50.4, 2.2, -1.64], { scan: 'plain', tint: [.8, .92, 1], glow: .95 }); s.lamp({ at: [49.9, 2.05, -1.6], colour: [.72, .86, 1], power: 70, reach: 12, kind: 'lamp' });
+  for (let i = 0; i < 6; i++) s.box([54.6 + (i % 2) * .12, .02 + i * .07, -2 + (i % 3) * .06], [56.6 + (i % 3) * .1, .08 + i * .07, -1.1], i % 2 ? RED : IRON, { bevel: .008 });
+  // at the north end the ledge has a rail beside the steps
+  for (const y of [.55, 1.05]) s.tube([[.12, y, -HALF], [.12, y, .55]], .025, IRON, 6); for (const z of [-HALF + .1, -1, .55]) s.tube([[.12, 0, z], [.12, 1.05, z]], .025, IRON, 6);
+}
+/** everything, into the street kit's block. The lamps under the ceiling burn only while the plan is not `dead`: so does the block for `lamps` */
+export const byHand = (dark: boolean) => (b: Block): void => {
+  const s = b.walls; b.at(spot(0, 0), OUT, () => {
+    shell(s); gantry(s); supper(s); line(s); bays(b); tried(s); ends(s);
+    s.dead = dark; for (const x of [5.4, 14.4, 25, 34.8, 44.4, 53.2]) hangs(s, x, 4.6, .3, TOP - .3); s.dead = false;
+    b.draw('washing', [36, 5.4, -HALF - .1], 0, { seed: 41, wide: 2.6 }); b.draw('washing', [52.6, 5.6, -HALF - .1], 0, { seed: 44, wide: 2.4 }); b.draw('line', [3, 7.6, -HALF], 0, { seed: 47, to: [6.6, 7.8, HALF - .4] });
+  });
+};
+/** What stops feet, in the street's metres: middle, height of its foot, half sizes */
+export const STOPS: readonly (readonly [x: number, y: number, z: number, hx: number, hy: number, hz: number])[] = [
+  ...WALLS.map(([x, w]) => [x, 0, x > 8 && x < 33.5 ? (BACK - HALF) / 2 : -2.8, w / 2, 3, x > 8 && x < 33.5 ? (HALF + BACK) / -2 : .3] as const),
+  ...BAYS.map((b) => [(b.from + b.to) / 2, 0, BACK - .1, 1.75, 3, .12] as const), [29.7, 0, HALF - .08, 29.8, .56, .05], [LONG - .45, 0, 0, .1, 1.6, 2.7], [.1, 0, -1, .06, .53, 1.6], [(TRIED.from + TRIED.to) / 2, 0, TRIED.z, (TRIED.to - TRIED.from) / 2 + .35, .41, .13], [55.7, 0, -1.55, 1.1, .22, .5], [50.6, 0, -1.7, .3, 1, .3],
+  [(BAYS[2]!.from + BAYS[2]!.to) / 2 + .4, 0, -HALF - 1.5, .6, .5, .42], [(BAYS[2]!.from + BAYS[2]!.to) / 2 - .8, 0, BACK + .45, .7, .27, .4], [(BAYS[3]!.from + BAYS[3]!.to) / 2 + .75, 0, BACK + .7, .72, .27, .5], [(BAYS[3]!.from + BAYS[3]!.to) / 2, 0, -HALF - .9, 1.45, .16, .14],
+];
