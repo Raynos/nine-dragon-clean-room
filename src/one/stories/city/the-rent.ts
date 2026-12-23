@@ -14,7 +14,7 @@ import { Cliff, FRONT } from '../../m2/cliff';
 import { head } from '../../m2/heads';
 import { climbOf, climbs, HANGS } from '../../m2/wall';
 import { view } from '../../m2/view';
-import { meanwhile, words } from '../../m2/words';
+import { lost, meanwhile, within, words } from '../../m2/words';
 import { Folk } from '../../m3/folk';
 import { AtDoor, Doorway } from '../../m3/where';
 
@@ -37,9 +37,9 @@ const all = new WeakMap<Tools, Here>();
 export function parts(t: Tools, it: Here, /** the one he begins with: the city comes round him there first, in the dark */ from?: string): BeatPart[] {
   const { cliff } = it, cue = (game: Cue['game'], fresh: boolean): Cue => ({ game, place: game, other: () => null, tries: 0, fresh });
   /** on the wall. It stands there from the first of them on, whichever he begins with; the climb says itself whose words come next */
-  const stands = async (): Promise<void> => { if (cliff.on) return; await comesTo(FRONT.at); await makes(it); cliff.stands(true); };
+  const stands = async (): Promise<void> => { if (cliff.on) return; await within((async () => { await comesTo(FRONT.at); await makes(it); })()); cliff.stands(true); };
   const wall = (id: string, beat: Beat, o: { step?: string; scene?: string | null } = {}): BeatPart => ({ id, ...(o.step ? { step: o.step } : {}), ...(id === from ? { dark: true as const } : {}), async start(fresh) {
-    if (o.scene !== undefined) t.scene(o.scene); const comes = !cliff.on; await stands();
+    if (o.scene !== undefined) t.scene(o.scene); const comes = !cliff.on; try { await stands(); } catch (e) { return lost(e); }
     return cliff.at.tells((c) => beat({ ...c, game: cliff.game, place: cliff.game }))(cue(cliff.at.game, fresh || comes));
   } });
   return [
@@ -59,20 +59,20 @@ function plays(t: Tools, it: Here): void {
   const { visit: { quests, file }, game } = t.o; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at;
   /* (the steps before the beat he goes on with are behind him) */ const list = parts(t, it, kept[ID]); for (const p of list.slice(0, Math.max(0, list.findIndex((x) => x.id === kept[ID])))) if (p.step) quests.did(ID, p.step);
   const beats: Beats = new Beats(list, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { quests.came(ID, step); }, fell: () => game.hero.dead, left: () => !game.hero.dead && it.cliff.on && FRONT.from(game.hero.pos).y < OFF });
-  const over = (how: string): void => { it.beats = null; t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = true; return; } delete kept[AMID]; it.cliff.stands(false); game.put(ROADSIDE); t.o.soon(); };
+  const over = (how: string): void => { it.beats = null; t.scene(null); t.o.hears?.(null); if (how !== 'done') { /* (beaten or fallen he goes on by himself; where the wall did not come he is still in the hall, and Yun waits) */ if (it.cliff.on) it.again = true; else delete kept[AMID]; return; } delete kept[AMID]; it.cliff.stands(false); game.put(ROADSIDE); t.o.soon(); };
   if (t.o.plays(beats.playing, over)) { it.beats = beats; waits(it, false); } else { beats.playing.stop(); return; } kept[AMID] = 'yes';
 }
 /** he begins, or goes on in the middle of it: the city changes round him in the dark */
 function goes(t: Tools, it: Here): void {
   const { o } = t; if (it.beats || it.comes) return; if (!o.covered) { plays(t, it); return; }
-  it.comes = true; void o.covered(async () => { await makes(it); plays(t, it); }).catch((e: unknown) => { console.warn('The Rent does not go on:', e); }).finally(() => { it.comes = false; });
+  it.comes = true; void o.covered(async () => { await within(makes(it)); plays(t, it); }).catch((e: unknown) => { console.warn('The Rent does not go on:', e); }).finally(() => { it.comes = false; });
 }
 function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], at = WAITS.to(0, .9, .5); let stands = false;
   const offer = { id: 'the rent', at, reach: 3, get word() { return beat() ? 'Go on: The Rent' : 'Go with Yun'; }, press: () => goes(t, it) };
   return {
     says: () => (it.beats ? null : 'Meet Yun by the stair of the Night Market'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at),
-    tick() { if (o.near(WAITS.at, 40)) { if (!stands && !it.beats) { stands = true; waits(it, true); } void makes(it); } if (it.again && o.calm && !o.game.hero.dead) { it.again = false; goes(t, it); } },
+    tick() { if (o.near(WAITS.at, 40)) { if (it.beats) stands = false; else if (!stands && !it.cliff.on) { stands = true; waits(it, true); } void makes(it); } if (it.again && o.calm && !o.game.hero.dead) { it.again = false; goes(t, it); } },
   };
 }
 
