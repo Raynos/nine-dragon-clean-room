@@ -2,6 +2,7 @@
 // Made by tools/look/catalogue/compress.py. What the card can read is asked of the browser here, so a caller needs no renderer.
 import * as THREE from 'three/webgpu';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { decoders, type Idle } from '../draw/idle';
 import { letsGo } from './let-go';
 import { asked, plain } from './plain';
 
@@ -17,14 +18,14 @@ async function readable(): Promise<(name: string) => boolean> {
   probe?.getExtension('WEBGL_lose_context')?.loseContext(); return (name) => has.has(name);
 }
 const ask = (word: string): string | null => new URLSearchParams(globalThis.location?.search ?? '').get(word);
-let loader: Promise<KTX2Loader> | null = null;
+let loader: Promise<KTX2Loader> | null = null; const idle = new WeakMap<KTX2Loader, Idle>();
 /** ms after which a decoder that says nothing is given up: its worker can die without a word */ const SILENT = 45_000;
 async function decoded(url: string): Promise<THREE.Texture> {
   const bytes = await new THREE.FileLoader().setResponseType('arraybuffer').loadAsync(url) as ArrayBuffer;
   const mine = loader ??= readable().then((hasFeature) => new KTX2Loader().detectSupport({ isWebGPURenderer: true, hasFeature } as unknown as THREE.WebGPURenderer));
   let bell: ReturnType<typeof setTimeout> | undefined;
   try {
-    const by = await mine; return await new Promise<THREE.Texture>((done, no) => { bell = setTimeout(() => no(new Error(`the decoder says nothing: ${url}`)), SILENT); by.parse(bytes, done, no); });
+    const by = await mine; return await new Promise<THREE.Texture>((done, no) => { bell = setTimeout(() => no(new Error(`the decoder says nothing: ${url}`)), SILENT); by.parse(bytes, done, no); }).finally(() => { let i = idle.get(by); if (!i) idle.set(by, i = decoders(by)); i.rests(); });
   } catch (e) { /* (a decoder that did not come whole fails for ever: the next try gets a new one) */ if (loader === mine) loader = null; throw e; } finally { clearTimeout(bell); }
 }
 /** A picture out of a .ktx2 file, all its smaller sizes with it. It can't be drawn on or read back, and its bytes leave the page once it is up (let-go.ts). If it never comes, or can't be read, a plain one stands in its place, as for all others (plain.ts) */

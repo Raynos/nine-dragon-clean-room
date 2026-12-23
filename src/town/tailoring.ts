@@ -1,4 +1,5 @@
 // Asks the worker for people's parts. Where there is no worker, or it fails, they are made here: slower, and still right.
+import { Idle } from '../draw/idle';
 import { portrait } from './portrait';
 import { fetchHeads } from '../heads/heads';
 import { BODIES, LOOKS, type LookId } from './looks';
@@ -31,24 +32,27 @@ export const tailoring = (): Tailoring => (one ??= new Tailoring());
 
 export class Tailoring {
   private readonly waiting = new Map<string, { o: Order; done(m: Made): void }>();
-  private worker: Worker | null = null;
-  constructor() {
-    if (typeof Worker === 'undefined') return;
+  private worker: Worker | null = null; private broke = typeof Worker === 'undefined';
+  private readonly idle = new Idle(() => { if (this.waiting.size) return; this.worker?.terminate(); this.worker = null; });
+  constructor() { this.hires(); }
+  private hires(): void {
+    if (this.broke || this.worker) return;
     const w = (this.worker = new Worker(new URL('./tailor-worker.ts', import.meta.url), { type: 'module' }));
-    w.onmessage = ({ data }: MessageEvent<Made>) => { const x = this.waiting.get(data.key); this.waiting.delete(data.key); x?.done(data); };
+    w.onmessage = ({ data }: MessageEvent<Made>) => { const x = this.waiting.get(data.key); this.waiting.delete(data.key); if (!this.waiting.size) this.idle.rests(); x?.done(data); };
     w.onerror = (e) => {
       console.warn(`the street's people are made without a worker: ${e.message}`);
-      w.terminate(); this.worker = null;
+      w.terminate(); this.worker = null; this.broke = true;
       for (const { o, done } of this.waiting.values()) void this.here(o).then(done);
       this.waiting.clear();
     };
   }
   make(o: Order): Promise<Made> {
-    const { worker } = this;
+    this.idle.works(); this.hires(); const { worker } = this;
     if (!worker) return this.here(o);
     return new Promise((done) => { this.waiting.set(o.key, { o, done }); worker.postMessage(o); });
   }
   heads(url: string): void {
+    this.hires();
     if (this.worker) this.worker.postMessage({ heads: url });
     else void fetchHeads(url);
   }

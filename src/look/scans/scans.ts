@@ -5,6 +5,7 @@
 // Memory on the graphics chip: 1.4 MB a layer and picture at 1,024 pixels, so 67 MB for all 24. The phone leaves out
 // the sharpest step and holds a quarter of that.
 import * as THREE from 'three/webgpu';
+import { decoders, type Idle } from '../../draw/idle';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import list from './sets.json';
 
@@ -42,11 +43,11 @@ export class Scans {
   readonly relief!: THREE.CompressedArrayTexture;
   private readonly here = new Set<string>();
   private readonly sent = new Set<Kind>();
-  private readonly loader: KTX2Loader;
+  private readonly loader: KTX2Loader; private readonly idle: Idle;
   /** bytes on the graphics chip */ bytes = 0;
   /** steps of sharpness left out: 0 on a laptop, 1 on a phone */
   private constructor(renderer: THREE.WebGPURenderer, private readonly skip: number) {
-    this.loader = new KTX2Loader().detectSupport(renderer);
+    this.loader = new KTX2Loader().detectSupport(renderer); this.idle = decoders(this.loader);
   }
 
   static async load(renderer: THREE.WebGPURenderer, ids: readonly string[], phone = false): Promise<Scans> {
@@ -68,7 +69,7 @@ export class Scans {
   private async fetch(id: string, kind: Kind): Promise<THREE.CompressedTexture> {
     const url = urls[`./files/${id}.${kind}.ktx2`];
     if (!url) throw new Error(`the ${kind} of ${id} has not been packed`);
-    const t = await this.loader.loadAsync(url) as THREE.CompressedTexture;
+    const t = await this.loader.loadAsync(url).finally(() => { this.idle.rests(); }) as THREE.CompressedTexture;
     t.mipmaps!.splice(0, this.skip);
     return t;
   }
