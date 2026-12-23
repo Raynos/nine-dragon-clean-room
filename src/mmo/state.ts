@@ -71,6 +71,16 @@ export type Note =
   | { type: 'found'; name: string; /** 'Viewpoint', and how many of them he has now */ word: string; have?: number; of?: number }
   | { type: 'say'; text: string };
 
+/** A stop he can travel to from any other, once he has walked up to it. `at`: in the whole city's metres */
+export interface Stop { id: string; name: string; /** the district's folder */ district: string; at: { x: number; z: number }; found: boolean; /** he stands at it */ here?: boolean }
+/** What the map of the whole city shows of the game (src/mmo/hud/city-map.ts); the outlines and names are data */
+export interface City {
+  /** the districts that are open, by their folders */ open: readonly string[]; /** has he finished that quest? */ done(quest: string): boolean;
+  /** `floor`: of the map, 0 the highest; `facing` as his own */ him: { x: number; z: number; floor: number; facing: number; district: string | null } | null;
+  /** where the main quest goes on */ goal: { district: string; name: string; at?: { x: number; z: number } } | null;
+  stops: readonly Stop[]; /** takes him to that stop. Left out: nobody travels yet */ go?(stop: string): void; /** why he can't now: 'Not in a fight' */ not?: string | null;
+}
+
 export class Mmo {
   /** who he is by now: written by whoever pays him, from the save (visit.earner) */
   level = 1; xp = 0; /** experience from this level to the next; 0: there is none above it */ next = 0; coins = 0;
@@ -83,6 +93,7 @@ export class Mmo {
   wear: ((id: number) => boolean) | null = null; salvage: ((id: number) => boolean) | null = null;
   /** the place he is in, and all he may know of. (`zone` is only the words under the round map; left null, the area's name stands there) */
   area: Area | null = null; areas: readonly Area[] = [];
+  /** the whole city, for its map; asked each time the map is drawn. Null: there is only the place he is in */ city: City | null = null;
   /** the shop whose window is open. Whoever has a shop writes it here when he speaks to the keeper; the screen holds the game still and shuts it */ shop: Shop | null = null;
   /** the quest he follows: it stands in the tracker with its distance, and its mark on the rim. Whoever keeps the save keeps this too (`follows`) */ followed: string | null = null; follows: ((id: string | null) => void) | null = null;
   private readonly pinned = new Map<string, readonly Mark[]>(); private readonly logged = new Map<string, readonly Quest[]>(); private readonly felt = new Map<string, readonly Buff[]>();
