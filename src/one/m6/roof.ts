@@ -168,7 +168,7 @@ export function doorLamp(game: Game): void { const l = new THREE.PointLight(0xff
 // ---------------------------------------------------------------- the three beats
 /** Step 6. Compulsory: nothing he does shortens it, and it can't be left */
 export const exchange: Beat = ({ game, fresh, tries }) => {
-  const { fight, scene } = game, was = fight.moves; let t = tries ? ROOF.asks - 0.6 : 0, step: Step | null = null, seen = 0, view: StandView | null = null, her: { draw(dt: number, him: Vec): void } | null = null, lost = 0; const own = new THREE.Group();
+  const { fight, scene } = game, was = fight.moves; let t = tries ? ROOF.asks - 0.6 : 0, step: Step | null = null, seen = 0, view: StandView | null = null, her: { draw(dt: number, him: Vec): void } | null = null, lost = 0, /** off his step, and not on his way back (s) */ away = 0; const own = new THREE.Group();
   if (fresh || flat(game.hero.pos, V(0, 0, 0)) > 0.02) game.put('doorway'); game.cam.pitch = -0.12; game.cam.cut(); scene.add(own); if (game.zhen) scene.add(game.zhen.group);
   /* (the four who come up later: their bodies are made now, while she speaks) */ void game.readies?.({ shield: 1, baton: 3 }).catch((e: unknown) => { console.warn('not made beforehand:', e); });
   return {
@@ -177,6 +177,8 @@ export const exchange: Beat = ({ game, fresh, tries }) => {
     get hands() { return step ? 'all' as const : 'none' as const; }, get duel() { return step ? true as const : undefined; },
     tick() {
       t += DT; if (!step) { if (t < ROOF.asks) return 'on'; game.put('doorway'); game.cam.pitch = -0.12; step = new Step(sceneOf(game)); const { foe } = step.her; /* (nothing he does to her ends it: her health is no number to show, and "Beat Zhen" no goal. From a million on the page shows neither) */ (foe as { maxHp: number }).maxHp = foe.hp = ENDLESS; /* (no tap of parry stops her thrust, and on the step no dodge gets him out of it: only the held one, which the sign has to say) */ foe.change(foe.kind.attacks.map((a) => ({ ...a, does: a.heavy ? 'hold' : 'parry' })), foe.kind.speed, 0); if (game.zhen) game.wears(foe, { group: new THREE.Group(), draw: (dt, him) => { her = her instanceof Fences ? her : new Fences(foe, game.zhen!); her.draw(dt, him); } }); }
+      // (Every cut of his carries him a little towards her. Out on the roof her clock stands still and she waits, for good: so he is taken back to the doorway, and if his feet can't, he is put there)
+      { const f = fight.fighter, h = game.hero.pos, far = flat(h, V(0, 0, 0)); away = step.stand.held || f.floored || !f.alive ? 0 : away + DT; if (away > 3.5) { away = 0; game.put('doorway'); } else if (away > 0.7) f.step(Math.atan2(-h.x, -h.z), far, far / 3); }
       step.tick(); if (step.lostTries > lost) { lost = step.lostTries; game.sound('m6/stair-head.again'); }
       if (step.stand.stopped > seen) { seen = step.stand.stopped; game.sound('table_tap'); }
       return step.ended === 'done' ? 'done' : step.ended === 'failed' ? 'lost' : 'on';

@@ -133,6 +133,13 @@ describe('One More Cut', () => {
     await plays({}, { at: 'old-floors', until: 'theatre', secs: 90, enough: () => there, each: (g, id, p) => { const { todo } = p as Playing & { todo?: { text: string; at?: Vec } | null }; if (id !== 'old-floors' || todo?.text !== 'Stop the beam') { there = down.length > 0; return; } const { y } = todo.at!; if (!down.length || Math.abs(down.at(-1)! - y) > 1) down.push(y); expect(y).toBeLessThan(g.hero.pos.y + 1.5); } });
     expect(down).toHaveLength(3); expect(down[0]).toBeGreaterThan(down[1]!); expect(down[1]).toBeGreaterThan(down[2]!);
   });
+  it('whoever leaps off the roof beside the platform is back on it, and whoever Zhen has drawn out of the doorway is taken back to it', { timeout: 100_000 }, async () => {
+    let leapt = false, low = 0; const r = await plays({}, { at: 'platform', until: 'last-scene', secs: 30, each: (g, id) => { if (id !== 'platform') return; if (!leapt) { leapt = true; g.hero.teleport({ x: 0.6, y: 0.5, z: BLOCK.front + 6 }, 0); } low = Math.min(low, g.hero.pos.y); } });
+    expect(r.run.beat.id).toBe('last-scene'); expect(low).toBeLessThan(-10); expect(low).toBeGreaterThan(-20);
+    // (nobody at the keys: without help he stood four metres before her for good)
+    let out = 0, back = 0; await plays({ exchange: 'idle' }, { at: 'exchange', secs: 40, enough: () => back > 0, each: (g, _id, p) => { const { step } = p as unknown as { step: Step | null }, { hero } = g; if (!step || step.her.mind.t < 1) return; if (!out) { out = 0.001; hero.teleport({ x: 0.3, y: 0.05, z: 2.8 }, 0); return; } out += M.tick; if (step.stand.held && Math.hypot(hero.pos.x, hero.pos.z) < 0.6) back = out; } });
+    expect(back).toBeGreaterThan(0.6); expect(back).toBeLessThan(4);
+  });
   it('whoever leaves the table alone is told how long it has, gets a second chance at the edge, and hears why he lost it', { timeout: 100_000 }, async () => {
     const said: string[] = [], shares: number[] = []; let secs = 0, black: unknown = null;
     await plays({ table: 'leaves' }, { at: 'open-room', until: 'one-stair', secs: 150, enough: () => black !== null, each: (_g, _id, p) => { const q = p as Playing & { todo?: { text: string; share?: number } | null; black?: string | true }; if (typeof q.black === 'string') black = q.black; if (black) return; if (q.todo?.text.includes('table')) { secs += M.tick; said.push(q.todo.text); shares.push(q.todo.share!); } } });
