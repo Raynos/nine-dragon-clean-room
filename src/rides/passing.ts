@@ -174,12 +174,14 @@ export class Passing {
     for (const f of this.fight.foes) this.passes(f);
     this.rock(at, s, up, here);
   }
+  /** what a beam costs whoever stands under it, as a share of his health (the city's signals cost less: city-king.ts) */
+  takes: number = HITS.beam;
   private beam(b: Beam, up: number, x: number): void {
     this.tell({ type: 'beam', beam: b });
     const tall = this.low ? 0.8 : 1.72;
     if (up + tall < BEAM.low || up > BEAM.high || Math.abs(x) > BEAM.half + M.bodyRadius) { if (this.low && up > -0.5 && up < 0.5) this.tell({ type: 'ducked', beam: b }); return; }
     const c = this.ride.cars[0].pose, back = { x: -this.way * Math.sin(c.yaw), y: 0, z: -this.way * Math.cos(c.yaw) };
-    if (!this.fight.fighter.scathe('beam', HITS.beam, back, 9, 'down')) return;
+    if (!this.fight.fighter.scathe('beam', this.takes, back, 9, 'down')) return;
     this.tell({ type: 'struck', what: 'beam' });
     if (!this.hero.grounded) { this.hero.vel.x += back.x * 5; this.hero.vel.z += back.z * 5; }
   }
