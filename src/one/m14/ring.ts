@@ -66,7 +66,7 @@ export const ring: BuildPlace = async (): Promise<PlaceParts> => {
   const shine = (dt: number): void => { for (const q of lit) { const [c, power, deep] = LIT[q.name]; q.now += ((off.has(q.name) ? 0.04 : 1) - q.now) * Math.min(1, dt * 7); q.material.color.setRGB(c[0], c[1], c[2]).multiplyScalar(power * q.now * (1 - deep * (1 - STREET.swell))); } }; shine(0);
   return {
     look: { ...made.look, shapes: drawn }, things, ground: { solids: [...ground(), ...made.ground.solids] }, solids: made.solids, lamps: made.lamps, lights: { clock: 21, faces: 0.6 }, gone: -8, draw(dt) { STREET.tick(Math.min(dt, 1)); shine(dt); art?.breathes(STREET.swell); },
-    marks: { start: mark(3, -1.6, 2.6, 90), dark: mark(13, -1.4, 2.4, -90), breaker: mark(0, -1.7, 1.6, 180), bench: mark(4, 0.2, 2.6, 90), out: mark(6, -1.4, 3.6, 0) }, box: { min: V(-28, -1.5, -28), max: V(28, 17, 28) },
+    marks: { start: mark(3, -1.6, 2.6, 90), dark: mark(13, -1.4, 2.4, -90), breaker: mark(0, -1.7, 1.6, 180), bench: mark(4, 0.2, 2.6, 90), out: mark(6, -1.4, 2.5, -90) }, box: { min: V(-28, -1.5, -28), max: V(28, 17, 28) },
   };
 };
 /** an iron cupboard with a lever as long as an arm */
@@ -170,7 +170,7 @@ export const yes: Beat = ({ game, fresh }) => {
       her.st.contact = { weight: 1, left: { x: p.x + c * (0.2 + side) + s * out, y: p.y + up, z: p.z - s * (0.2 + side) + c * out, curl: 0.95 } }; her.st.dips = 0.25 + 0.2 * Math.sin(u * 0.8);
     },
     lens(): Lens | null {
-      if (t >= YES.over) return null; if (t < YES.dark) return { ...shot(at(4, 0.4, 3.7, 1.9), at(8, 1.2, 1.2, 3), 44, game.camera.aspect), hero: false };
+      if (t >= YES.over) return null; if (t < YES.dark) return { ...shot(at(5, 0.2, 2.6, 2.3), at(9, 1.2, 1.2, 3), 46, game.camera.aspect), hero: false };
       const k = Math.min(1, (t - YES.dark) / (YES.ties - YES.dark)); return { ...shot(eye, { ...her.pos, y: her.pos.y + 1.05 }, 9 - 3.6 * k * k * (3 - 2 * k), game.camera.aspect), hero: false };
     },
     stop() { her.st.contact = undefined; f.ping.looks = null; lit(); },

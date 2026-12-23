@@ -46,7 +46,7 @@ const build = async (lit: boolean): Promise<PlaceParts> => {
   // the air: two pipes along the ward are drawn by whoever breathes; the brass that holds them is here. Between the beds hooks for charts
   for (const side of [-1, 1]) for (let z = 0; z > far + 0.5; z -= 1.5) shape.tube([[side * (hx - 0.05) - 0.02, NIGHT.pipe, z], [side * (hx - 0.05) + 0.02, NIGHT.pipe, z]], 0.026, P.brass, 10, true);
   // the lamps are turned down: one weak bulb over the aisle every five metres, and the tubes under the ceiling are out
-  for (let i = 0; i < 5; i++) { const z = -2.6 - i * 5.2; shape.box([-0.7, H - 0.09, z - 0.08], [0.7, H, z + 0.08], CREAM); shape.tube([[-0.62, H - 0.115, z], [0.62, H - 0.115, z]], 0.02, { scan: 'plain', tint: lit ? [0.86, 1, 0.95] : [0.42, 0.66, 0.62], glow: lit ? 1.6 : 0.14 }, 10, true); shape.lamp({ at: [0, H - 0.4, z], colour: lit ? [0.86, 1, 0.94] : [0.56, 0.84, 0.86], power: lit ? 34 : 7.5, reach: lit ? 11 : 8, kind: 'lamp' }); }
+  for (let i = 0; i < 5; i++) { const z = -2.6 - i * 5.2; shape.box([-0.7, H - 0.09, z - 0.08], [0.7, H, z + 0.08], CREAM); shape.tube([[-0.62, H - 0.115, z], [0.62, H - 0.115, z]], 0.02, { scan: 'plain', tint: lit ? [0.86, 1, 0.95] : [0.42, 0.66, 0.62], glow: lit ? 1.6 : 0.14 }, 10, true); shape.lamp({ at: [0, H - 0.4, z], colour: lit ? [0.86, 1, 0.94] : [0.56, 0.84, 0.86], power: lit ? 62 : 7.5, reach: lit ? 11 : 8, kind: 'lamp' }); }
   // the blocks under the beds' feet
   for (const b of WARD.beds) for (const x of [-0.98, 0.98]) for (const z of [-0.4, 0.4]) shape.box([b.x + x - 0.07, 0, b.z + z - 0.07], [b.x + x + 0.07, NIGHT.block + 0.01, b.z + z + 0.07], { ...P.wood, tint: [0.8, 0.62, 0.45] }, { bevel: 0.012 });
   for (const m of MACHINES) s.box(m.x - 0.34, m.x + 0.34, 0, 1.2, m.z - 0.36, m.z + 0.36, STEEL, { unseen: true, clear: true });
@@ -60,7 +60,7 @@ const build = async (lit: boolean): Promise<PlaceParts> => {
     const all = props.mesh(g); all.frustumCulled = false; const b = new Green(); for (const m of MACHINES) b.at([m.x, 0, m.z], m.x < 0 ? 90 : -90, () => b.at([BELLOWS[0], 0, BELLOWS[2]], 0, () => props.put(b, 'breath-bellows')));
     const bellows = props.mesh(b); bellows.name = 'the bellows of the ward'; bellows.position.y = BELLOWS[1]; bellows.frustumCulled = false; things.push(all, bellows);
   }
-  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things, lights: { clock: 1, faces: lit ? 0.7 : 0.45 }, marks: { start: mark(-3, sill, 2.8), last: mark(-1.2, 0, -21.6) }, box: { min: V(-hx, -0.5, far), max: V(hx, 2.5, near) } };
+  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things, lights: { clock: 1, faces: lit ? 1.3 : 0.45 }, marks: { start: mark(-3, sill, 2.8), last: mark(-1.2, 0, -21.6) }, box: { min: V(-hx, -0.5, far), max: V(hx, 2.5, near) } };
 };
 export const night: BuildPlace = () => build(false), awake: BuildPlace = () => build(true);
 
