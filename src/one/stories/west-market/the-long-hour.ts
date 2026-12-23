@@ -239,8 +239,8 @@ function strike(t: Tools): Act {
   const wind = { id: `${ID} wind`, at: WIND, reach: 1.9, word: 'Wind it over', hold: 4, press: () => turns() };
   /** one stair goes dark and the other lights: he sees it through the dial */
   const turns = (): void => {
-    if (over) return; over = true; it.wound = 1; game.sound('lever', at(-W, 3, 4.2)); const armed = game.armed, eye = at(-2.3, -1.2, 2.5), to = at(-0.6, 9, 1.9); let s = 0; lights(it, 'upper');
-    const lens = { eye, look: { yaw: Math.atan2(eye.x - to.x, eye.z - to.z), pitch: Math.atan2(to.y - eye.y, Math.hypot(to.x - eye.x, to.z - eye.z)) }, fov: 52, near: 0.08, hero: true };
+    if (over) return; over = true; it.wound = 1; game.sound('lever', at(-W, 3, 4.2)); const armed = game.armed, /* (near the dial and in its middle, or only one of the two stairs is in it) */ eye = at(0.1, 1.3, 2.95), to = at(0, 9, 2.5); let s = 0; lights(it, 'upper');
+    const lens = { eye, look: { yaw: Math.atan2(eye.x - to.x, eye.z - to.z), pitch: Math.atan2(to.y - eye.y, Math.hypot(to.x - eye.x, to.z - eye.z)) }, fov: 60, near: 0.08, hero: false };
     const p = { hands: 'none' as const, lens: () => lens, tick: (dt: number) => { s += dt; if (s > 0.9 && it.lit === 'upper') { lights(it, 'lower'); game.sound('lever', at(-W, 3, 4.2)); for (const who of ['lower-1', 'lower-2'] as const) t.cast.get(who).st.mode = 'move'; } return s > 3.8 ? 'done' as const : 'on' as const; }, stop() { game.armed = armed; } };
     if (o.plays(p, () => { lights(it, 'lower'); t.done(); })) game.armed = false; else { lights(it, 'lower'); t.done(); }
   };
@@ -266,7 +266,7 @@ function pin(t: Tools): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'old-chu', roles: ROLES,
+  untried: true, rests: ['west-market.patrol'], quest: ID, giver: 'old-chu', roles: ROLES,
   places: { 'two-stairs-clock': DOOR, 'clock-wheel': WIND, 'lower-stair-gate': on(-SIDE, 1.6) },
   stands: { [`${ID}/ladder`]: { at: on(-0.55, 2.75, 0.05), facing: A + PI - 0.25 }, [`${ID}/tooth`]: { at: at(-2.75, 2.45), facing: PI / 2 - 0.25 } },
   beside, acts: { clear, strike, tooth: talk, pin },

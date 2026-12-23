@@ -81,6 +81,7 @@ export interface Game extends Place, Story {
 }
 export interface Playing extends Runs {
   /** it is a film (film.ts sets it): nobody dies or loses in it, whatever he does there */ readonly film?: true;
+  /** it has the lens, and people go on speaking all the same: a small game, no film */ readonly speaks?: true;
   /** a number that stands in the corner, as it is to be read: 'Kang 212'. Read once a picture, as the next two are */ readonly count?: string | null;
   /** a button, shown at once: `hold` (s) if it is to be held, and `far`, how far that is */ readonly prompt?: (Omit<Offer, 'press'> & { /** 'walk': the keys he walks with */ readonly press: Offer['press'] | 'walk' }) | null;
   /** a deadly fall loses it, on purpose: it has stops of its own, or somebody is on his back. Anywhere else he comes back and goes on */ readonly fallLoses?: true;

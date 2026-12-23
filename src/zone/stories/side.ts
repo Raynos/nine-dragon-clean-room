@@ -164,7 +164,7 @@ export class Side {
     const { t, of } = this, { o } = t, { input, game } = o, pins = of.pins!, up = new GetsUp(input), picks = pins.picks ? new Picks(pins.picks, (id) => this.game.pick(id)) : null, armed = game.armed, him = { at: { ...game.hero.pos }, facing: game.hero.facing };
     this.anew(); let held = 0; const side = this, press = (): void => { this.pressed = true; };
     const p: Playing = {
-      hands: 'none', lens: () => pins.lens(), body: () => pins.body(), use: () => { const a = side.game.asking; return a ? { at: game.hero.pos, word: a.ask.say ?? 'Do it', press } : null; },
+      /* (or its own words would wait for its end, and its end for them) */ speaks: true, hands: 'none', lens: () => pins.lens(), body: () => pins.body(), use: () => { const a = side.game.asking; return a ? { at: game.hero.pos, word: a.ask.say ?? 'Do it', press } : null; },
       get prompt() { const a = side.game.asking; return a ? { press: 'interact' as const, text: a.ask.say ?? 'Do it', ...(a.how === 'hold' ? { hold: a.secs, far: Math.min(1, held / a.secs) } : {}) } : null; },
       tick(dt) { if (up.tick(dt)) return 'lost'; const a = side.game.asking; if (a?.how === 'hold') { held = game.hand.isHeld('interact') ? held + dt : 0; if (held >= a.secs) { held = 0; press(); } } side.ticks(dt); return side.game.over && t.quiet ? 'done' : 'on'; },
       draw: () => picks?.draw(game.camera, side.game), stop() { up.stop(); picks?.stop(); if (picks) { input.letGo(); input.blocked = false; if (input.device === 'desktop') input.lock(); } game.armed = armed; },

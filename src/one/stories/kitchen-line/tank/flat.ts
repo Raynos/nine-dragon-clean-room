@@ -92,7 +92,7 @@ export class Flat {
     this.room = new Inside(t, { solids, shows: [shell, hung, small, paper, this.pulls], holds: (q) => Math.abs(q.x - O.x) < W + 0.5 && Math.abs(q.z - O.z) < S + 0.5 && Math.abs(q.y - O.y) < 3.5, lamp: () => ({ at: at(-0.4, 0.75, 2.05), power: 20, reach: 11 }), turned,
       burns: () => ([[at(-0.4, 0.75, 2.05), 8], [at(-1.52, 1.42, 1.45), 3], [at(1.7, -1.2, 1.8), 2.4]] as const).map(([p, power]) => ({ at: [p.x, p.y, p.z] as const, colour: [1, 0.78, 0.5] as const, power })) }); for (const g of [shell, hung, small, paper, this.pulls]) g.visible = false;
     this.up = { id: `${ID} up`, at: DOOR, reach: 1.6, word: 'Go up', press: () => { o.game.sound('door', DOOR); this.room.moves({ at: COMES, facing: PI }); } }; this.down = { id: `${ID} down`, at: EXIT, reach: 1.1, word: 'Go down', press: () => { o.game.sound('door', EXIT); this.room.leaves({ at: BEFORE, facing: TURN }); } };
-    this.offers = new Map(FINDS.map((f) => [f.id, { id: `${ID} ${f.id}`, at: f.at, reach: f.id === 'coil' ? 2.5 : 1.75, word: 'Look', press: () => this.looks(f) }]));
+    this.offers = new Map(FINDS.map((f) => [f.id, { id: `${ID} ${f.id}`, at: f.at, reach: f.id === 'coil' ? 2.5 : 1.75, /* (what tells it goes before what else lies about) */ first: (NEEDS as readonly string[]).includes(f.id), word: 'Look', press: () => this.looks(f) }]));
   }
   get on(): boolean { return this.room.on; }
   /** nobody speaks: he looks, for as long as it takes to read it */

@@ -58,7 +58,7 @@ describe('a small game on real ground', () => {
   const page = (): void => { const el = (): object => ({ append() {}, setAttribute() {}, remove() {}, style: {} }); vi.stubGlobal('document', { createElement: el, body: el() }); };
   for (const name of ['half-a-house/wire', 'one-long-catch']) it(`${name} is played with his hands only, by the button a finger can press`, async () => {
     let played: Played | null = null, then: ((how: 'done' | 'lost') => void) | undefined; const how: string[] = [], word = 'Hold on';
-    const r = await plays(name, { press: word, pins: { lens: () => ({}) as never, body: () => ({}) as never } }, 0, (p, after) => { played = p; then = after; return true; }), first = r.act.offers!()[0]; page(); expect(first.word).toBe(word); first.press(); expect(played).not.toBeNull();
+    const r = await plays(name, { press: word, pins: { lens: () => ({}) as never, body: () => ({}) as never } }, 0, (p, after) => { played = p; then = after; return true; }), first = r.act.offers!()[0]; page(); expect(first.word).toBe(word); first.press(); /* (its own words are said in it, and it waits for them) */ expect((played as { speaks?: true } | null)?.speaks).toBe(true); expect(played).not.toBeNull();
     const p = played as unknown as Played; let time = 0; for (; time < 120 && !how.length; time += M.tick) { if (r.side.game.wise(r.side.local(r.hero.pos)).press && p.prompt) p.use!()!.press(); const is = p.tick(M.tick); if (is !== 'on') { p.stop(); how.push(is); then?.(is); } }
     expect([name, how, r.done()]).toEqual([name, ['done'], 1]); vi.unstubAllGlobals();
   }, 60_000);
