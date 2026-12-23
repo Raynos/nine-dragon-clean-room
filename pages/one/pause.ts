@@ -53,8 +53,10 @@ export class Pause {
   shows(page: () => Page): void { this.stop(page); }
   stop(page: () => Page = this.page): void {
     if (this.menu || this.apart) return; this.input.blocked = true; this.quiet(true); this.input.frees();
-    this.menu = new Menu(page(), { look: 'pause', leave: () => this.resume(false) });
+    this.menu = new Menu(page(), { look: 'pause', leave: () => this.resume(false) }); this.says(true);
   }
+  /** body.paused while the menu stands there: a talk, a table and the buttons of a side story leave its keys and its place alone */
+  private says(on: boolean): void { document.body.classList.toggle('paused', on); }
   /** the mouse is his, for buttons, and that is no pause */
   private lets(): void { this.locked = false; this.input.frees(); }
   /** a window of somebody else's over the game (his bag): everything stands still as in the pause, without this menu. That window minds its own keys */
@@ -68,13 +70,13 @@ export class Pause {
   /** the next place begins: the game may have the mouse again */
   begins(): void { this.over = false; this.talks = false; }
   /** the menu is gone, and he does not go on where he was: he goes somewhere else */
-  shuts(): void { if (this.apart) this.apart = false; else if (this.menu) { this.menu.shut(); this.menu = null; } else return; this.quiet(false); }
+  shuts(): void { if (this.apart) this.apart = false; else if (this.menu) { this.menu.shut(); this.menu = null; this.says(false); } else return; this.quiet(false); }
   /** once a frame: a talk has buttons too (Log, Skip, what he answers). After it the mouse looks again, if it did before */
   talking(on: boolean): void { if (on && !this.talks && document.pointerLockElement) { this.talks = true; this.lets(); } else if (!on && this.talks) { this.talks = false; if (!this.over && !this.menu) this.input.lock(); } }
   /** `held`: the mouse looks again at once. Not after Escape, with which the browser would take it back. (One press of it gives the mouse back,
    *  which opens the pause, and may be heard as a key as well) */
   readonly resume = (held = true): void => {
-    if (!this.menu || performance.now() - this.free < 300) return; this.menu.shut(); this.menu = null; this.quiet(false);
+    if (!this.menu || performance.now() - this.free < 300) return; this.menu.shut(); this.menu = null; this.says(false); this.quiet(false);
     // (the button that chose "Go on" may still be down: known before the game listens again, so he does not jump, cut or look away)
     const { input } = this; input.update(input.now); input.letGo(); if (this.over) return; input.blocked = false; if (held) input.lock();
   };

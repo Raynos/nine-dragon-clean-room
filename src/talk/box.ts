@@ -9,6 +9,7 @@ import { talkBox } from '../game/above-box';
 import type { Voices } from './voice';
 import './talk.css';
 import { noClick } from '../ui/no-click';
+import { settings } from '../ui/settings';
 
 export interface Over { skipped: boolean; chosen: Chosen; next: string }
 export interface BoxOptions {
@@ -122,13 +123,16 @@ export class TalkBox {
     this.logButton.addEventListener('click', () => (this.sheet ? this.closeLog() : this.openLog()), { signal });
     addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.body.classList.contains('paused')) return; // (the menu's: Enter on "Go on" must not turn the talk's page as well)
       if (this.sheet) { if (e.code === 'Escape' || e.code === 'KeyL') { e.preventDefault(); e.stopPropagation(); this.closeLog(); } return; }
       const onTop = (document.activeElement as HTMLElement | null)?.closest('.talk-top'), n = /^(?:Digit|Numpad)([1-3])$/.exec(e.code);
       // Tab goes to Log and Skip, and there Enter and Space are theirs. Escape is the game's pause.
       if (e.code === 'Escape' || e.code === 'Tab' || (onTop && e.code !== 'KeyE')) return;
+      const by = e.code === 'ArrowDown' ? 1 : e.code === 'ArrowUp' ? -1 : 0, ours = NEXT.has(e.code) || !!n || !!by || e.code === 'KeyL';
+      // (his own key for the pause goes through as Escape does, unless he has put it on one of the talk's)
+      if (!ours && e.code === (settings.keys.pause ?? 'KeyP')) return;
       e.stopPropagation();
-      const by = e.code === 'ArrowDown' ? 1 : e.code === 'ArrowUp' ? -1 : 0;
-      if (!NEXT.has(e.code) && !n && !by && e.code !== 'KeyL') return;
+      if (!ours) return;
       e.preventDefault();
       if (e.repeat) return;
       if (by) this.talk.light(by);
