@@ -4,10 +4,11 @@
 // thread works. The picture itself is made by src/look/dark.ts: its shade in corners, its glow, its film.
 //
 // Cost: two reads of those pictures a dot and one in the haze; one shadow pass, by evening mostly only when he has gone 4 m.
+import { common } from '../../src/look/common';
 import * as THREE from 'three/webgpu';
 import { bytesOf } from '../../src/core/base64';
 import { mx_noise_float, normalWorld as faces } from 'three/tsl';
-import { Fn, cameraPosition, clamp, dot, exp, float, length, max, mix, normalize, output, positionWorld, positionWorldDirection, pow, smoothstep, texture3D, uniform, vec2, vec3, vec4 } from '../../src/look/tsl';
+import { Fn, cameraPosition, clamp, dot, exp, float, length, max, mix, normalize, output, positionWorld, positionWorldDirection, pow, smoothstep, texture3D, vec2, vec3, vec4 } from '../../src/look/tsl';
 import { darkPicture, type Dark } from '../../src/look/dark';
 import { lowCity, withHills } from '../../src/look/light/hills';
 import type { Look } from '../../src/page/draw';
@@ -21,14 +22,14 @@ const NEAR = 48;
 /** a city without its light: everything under the open sky */
 const OPEN: CityLightFile = { cell: 1024, n: [1, 1, 1], low: [-512, -256, -512], lamps: 0, cells: btoa('\0\0\0\xff\xff\xff') };
 const normalWorld: N = faces;
-const colour = (): N => uniform(new THREE.Color());
+const colour = (): N => common(new THREE.Color());
 
 export class Day {
   now: keyof typeof HOURS = 'evening'; dark: Dark | null = null;
   /** for the walls (look.ts): how strongly windows, signs and lanterns shine */
-  readonly lit = uniform(1);
+  readonly lit = common(1);
   private readonly sunColour = colour(); private readonly sky = colour(); private readonly ground = colour(); private readonly zenith = colour(); private readonly skyline = colour(); private readonly glow = colour(); private readonly strip = colour(); private readonly under = colour();
-  private readonly way = uniform(new THREE.Vector3(0, 1, 0)); private readonly which = uniform(0); private readonly cloud = uniform(0); private readonly thrown = uniform(1); private readonly far = uniform(0); private readonly least = uniform(0.2); private readonly own = uniform(0); private readonly he = uniform(new THREE.Vector3()); private readonly haze = uniform(new THREE.Vector2());
+  private readonly way = common(new THREE.Vector3(0, 1, 0)); private readonly which = common(0); private readonly cloud = common(0); private readonly thrown = common(1); private readonly far = common(0); private readonly least = common(0.2); private readonly own = common(0); private readonly he = common(new THREE.Vector3()); private readonly haze = common(new THREE.Vector2());
   private readonly sun = new THREE.DirectionalLight(0xffffff, 1); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly gets: Uint8Array<ArrayBuffer>;
   private readonly light: THREE.Data3DTexture; private readonly suns: THREE.Data3DTexture;
   private readonly lens: Record<string, number> = {};

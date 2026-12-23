@@ -2,9 +2,10 @@
 // drawn into it once more at half size. Every other wet face gets the soft shine that the light grids give for no draw.
 //
 // Cost: the draws of what it sees, once more. In the shared buffers of the page that is a handful; ask `draws` after a frame.
+import { common } from '../common';
 import * as THREE from 'three/webgpu';
 import { reflector } from 'three/tsl';
-import { Fn, abs, cameraPosition, clamp, dot, exp, float, floor, fract, length, log2, max, mix, normalize, positionWorld, sin, smoothstep, step, uniform, vec2, vec3 } from '../tsl';
+import { Fn, abs, cameraPosition, clamp, dot, exp, float, floor, fract, length, log2, max, mix, normalize, positionWorld, sin, smoothstep, step, vec2, vec3 } from '../tsl';
 import type { Grids } from './grids';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -16,9 +17,9 @@ export const RINGS = 4.5;
 const ONLY_HERE = 31;
 
 export class Mirror {
-  private readonly node: N; private readonly y = uniform(0); private readonly on = uniform(0);
+  private readonly node: N; private readonly y = common(0); private readonly on = common(0);
   /** seconds, and how hard it rains: rings on the water */
-  readonly time = uniform(0); readonly rain = uniform(1);
+  readonly time = common(0); readonly rain = common(1);
   constructor(scene: THREE.Scene, size = 0.5) { this.node = reflector({ resolutionScale: size, generateMipmaps: true, bounces: false } as never); this.node.target.rotateX(-Math.PI / 2); scene.add(this.node.target); this.lay(null);
     const { reflector: own } = this.node, draw = own.updateBefore.bind(own) as (frame: unknown) => unknown, eye = own.getVirtualCamera.bind(own) as (c: THREE.Camera) => THREE.Camera;
     own.getVirtualCamera = (c: THREE.Camera): THREE.Camera => { const v = eye(c); v.layers.enable(ONLY_HERE); return v; };
@@ -68,7 +69,7 @@ export class Mirror {
     })();
   }
   /** Two at a time: x, z, when (by `time`), and how hard, 0 to 1. */
-  private readonly big = [0, 1].map(() => uniform(new THREE.Vector4(0, 0, -1e3, 0))); private next = 0;
+  private readonly big = [0, 1].map(() => common(new THREE.Vector4(0, 0, -1e3, 0))); private next = 0;
   /** Something fell into the water at x, z: `hard` 0 to 1. The older of the two rings makes room. */
   plunge(x: number, z: number, hard = 1): void { (this.big[this.next].value as THREE.Vector4).set(x, z, this.time.value as number, Math.min(1, Math.max(0, hard))); this.next = 1 - this.next; }
   /** TSL: something heavy fell in: a train of waves runs out behind its front and dies away in RINGS seconds. How the water leans, and the foam on the crests, 0 to 1: black water shows no slope, so at night the foam is what one sees. */

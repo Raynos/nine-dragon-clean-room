@@ -9,12 +9,13 @@
 //   far off   slopes finer than a pixel turn into roughness, so that wet tiles do not sparkle
 //
 // Bible 1.3 (one node material), 4.5 (little mirror on dry stone), 4.6 (wet: darker, glossier, puddles), 4.12 (wear with a cause).
+import { common, commonList } from '../common';
 import * as THREE from 'three/webgpu';
 import {
   Fn, attribute, cameraPosition, clamp, dFdx, dFdy, dot, exp, float, max, min, mix, normalize, normalWorldGeometry, positionWorld, smoothstep,
-  sqrt, step, texture, uniform, uv, vec2, vec3,
+  sqrt, step, texture, uv, vec2, vec3,
 } from '../tsl';
-import { normalMap, uniformArray } from 'three/tsl';
+import { normalMap } from 'three/tsl';
 import { bakeNoise } from '../noise';
 import { SCANS, type Scans } from './scans';
 import streaksUrl from '../painted/streaks.webp?url';
@@ -37,7 +38,7 @@ export interface Weather {
   /** the share of homes with a light in the window, by the hour (light/hours.ts) */
   home?: N;
 }
-export const weather = (): Weather => ({ wet: uniform(1), dirt: uniform(1), power: uniform(1) });
+export const weather = (): Weather => ({ wet: common(1), dirt: common(1), power: common(1) });
 
 export async function dirtPictures(): Promise<{ streaks: THREE.Texture; noise: THREE.Texture }> {
   const streaks = await new THREE.TextureLoader().loadAsync(streaksUrl);
@@ -78,7 +79,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const layer: N = surf.x.mul(255).add(.5).floor(), plain: N = step(254.5, layer), at: N = min(layer, SCANS.length - 1).toInt();
   // What is known of each scan. Every table is a uniform buffer of its own, and a chip may allow no more than 12 in one shader,
   // the lights' among them: so all of it goes into four tables of four numbers, and new numbers find room in these.
-  const table = (row: (s: (typeof SCANS)[number]) => readonly [number, number, number, number]): N => uniformArray(SCANS.map((s) => new THREE.Vector4(...row(s)))).element(at);
+  const table = (row: (s: (typeof SCANS)[number]) => readonly [number, number, number, number]): N => commonList(SCANS.map((s) => new THREE.Vector4(...row(s)))).element(at);
   const own4: N = table((s) => [s.metres, s.grid ? 0 : 1, s.lift ?? 1, s.grid ? 0 : s.blotches ? .6 : .12]);
   const mean4: N = table((s) => [...(s.mean as [number, number, number]), s.rusts ? 1 : 0]);
   const afar4: N = table((s) => [RIBBED[s.id] ?? 0, CLEARER[s.id] ?? 0, PIECES[s.id]?.holes ? 1 : 0, ZINC[s.id] ?? 0]);

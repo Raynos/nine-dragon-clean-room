@@ -6,10 +6,11 @@
 //   const stone = rockMaterial(await rockSheets()); add(rock.build(), stone);
 //
 // A face has the middle of its foot at the origin, faces +z and stands out up to about 3 m. What is green goes into the place's `Green`.
+import { common } from '../common';
 import * as THREE from 'three/webgpu';
 import { sheet } from '../sheet';
 import { cameraPosition } from 'three/tsl';
-import { dFdx, dFdy, dot, float, floor, fract, length, max, mix, normalGeometry, normalize, positionView, positionWorld, sin, smoothstep, texture, transformNormalToView, uniform, uv, vec2, vec3 } from '../tsl';
+import { dFdx, dFdy, dot, float, floor, fract, length, max, mix, normalGeometry, normalize, positionView, positionWorld, sin, smoothstep, texture, transformNormalToView, uv, vec2, vec3 } from '../tsl';
 import { grad } from '../parts/grad';
 import type { V3 } from '../parts/shape';
 import { dice } from '../stand/street';
@@ -65,7 +66,7 @@ export function cliff(rock: Rock, g: Green | null, o: Cliff): void {
 export async function rockSheets(): Promise<{ paint: THREE.Texture; form: THREE.Texture }> { const load = (url: string, colour: boolean): Promise<THREE.Texture> => sheet(url, (t) => { t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.MirroredRepeatWrapping; /* (for the fine grain; the wall itself never leaves the sheet) */ t.anisotropy = 8; }); const [paint, shape] = await Promise.all([load(paintUrl, true), load(formUrl, false)]); return { paint, form: shape }; }
 /** `wet` 0 to 1: rain on all of it. Where water runs in the painting it always shines. */
 export function rockMaterial(sheets: { paint: THREE.Texture; form: THREE.Texture }): THREE.MeshStandardNodeMaterial & { wet: { value: number } } {
-  const mat = new THREE.MeshStandardNodeMaterial() as THREE.MeshStandardNodeMaterial & { wet: { value: number } }, rain = uniform(0), st: N = uv(), P: N = positionView, away: N = length(positionWorld.sub(cameraPosition));
+  const mat = new THREE.MeshStandardNodeMaterial() as THREE.MeshStandardNodeMaterial & { wet: { value: number } }, rain = common(0), st: N = uv(), P: N = positionView, away: N = length(positionWorld.sub(cameraPosition));
   mat.name = 'rock'; mat.wet = rain as unknown as { value: number }; mat.metalness = 0;
   // The sheet comes again every 14 m, and its wet runs would stand like the bars of a cage. So the wall lies in patches of 5 to 15 m, one
   // going softly over into the next, and each shows the same height of the sheet from another place along it. Never mirrored: layers of rock all dip the same way

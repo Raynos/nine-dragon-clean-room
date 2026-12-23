@@ -4,10 +4,11 @@
 //   const leaves = leafMaterial(await leafSheet(), { toSun });   add(green.build(), leaves.material);   each frame: leaves.wind(air.storm)
 //
 // `green.build()` must stand at the origin or in shared buffers (src/draw/shared.ts): the wind blows along the world's own axes.
+import { common } from '../common';
 import * as THREE from 'three/webgpu';
 import { sheet } from '../sheet';
 import { frontFacing, positionLocal } from 'three/tsl';
-import { attribute, clamp, dFdx, dFdy, dot, float, fract, length, cameraPosition, max, mix, normalGeometry, normalView, normalize, positionView, positionWorld, pow, screenCoordinate, sin, smoothstep, step, texture, transformNormalToView, uniform, uv, vec2, vec3 } from '../tsl';
+import { attribute, clamp, dFdx, dFdy, dot, float, fract, length, cameraPosition, max, mix, normalGeometry, normalView, normalize, positionView, positionWorld, pow, screenCoordinate, sin, smoothstep, step, texture, transformNormalToView, uv, vec2, vec3 } from '../tsl';
 import type { Storm } from '../light/storm';
 import awningUrl from './awnings.ktx2?url';
 import clothUrl from './cloth.ktx2?url';
@@ -66,7 +67,7 @@ export function awningMaterial(sheets: { paint: THREE.Texture; creases: THREE.Te
 /** `calm`, 0 to 1: how far the colours are held back, for a film that adds colour of its own (the sunny street: 1).
  *  `toSun`: the way to the sun. The shade on a leaf is asked a hand's breadth nearer the sun, or every leaf would shade its own far side. */
 export function leafMaterial(sheet: THREE.Texture, o: { toSun?: readonly [number, number, number]; cloth?: boolean; calm?: number } = {}): Leaves {
-  const mat = new LeafMaterial({ side: THREE.DoubleSide }), tint: N = attribute('aTint', 'vec4'), how: N = attribute('aWind', 'vec4'), blow = uniform(new THREE.Vector3(1.2, 0, .8)), time = uniform(0);
+  const mat = new LeafMaterial({ side: THREE.DoubleSide }), tint: N = attribute('aTint', 'vec4'), how: N = attribute('aWind', 'vec4'), blow = common(new THREE.Vector3(1.2, 0, .8)), time = common(0);
   const paint: N = texture(sheet, uv()).rgb.mul(tint.rgb).mul(2), round: N = how.z, gloss: N = how.w, under: N = float(1).sub(float(frontFacing as N));
   // (a photograph of a leaf is brighter than the leaf)
   const own: N = paint.mul(o.cloth ? .95 : .7).toVar(), leafy: N = o.cloth ? float(0) : smoothstep(0, .02, own.y.sub(own.x)), pale: N = mix(own, vec3(dot(own, vec3(.3, .6, .1))).mul(vec3(1.05, 1.15, .8)), .35);

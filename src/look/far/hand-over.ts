@@ -15,9 +15,10 @@
 // the same corners, and never more than half a pixel beside where it was. Only the list of triangles is longer for it.
 //
 // Cost: 4 bytes a corner, some 20 steps in the vertex shader, no draw, nothing in the pixels. A cell must not be turned, only moved.
+import { common } from '../common';
 import * as THREE from 'three/webgpu';
 import { MeshoptSimplifier } from 'meshoptimizer';
-import { attribute, float, length, max, min, smoothstep, uniform, vec4 } from '../tsl';
+import { attribute, float, length, max, min, smoothstep, vec4 } from '../tsl';
 import { modelWorldMatrix, positionLocal } from 'three/tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -126,7 +127,7 @@ function longWay(at: Float32Array, ids: number[], m: number[]): number[] {
 
 /** Where the eye is, for all materials at once. (Not the camera's own place: in the shade's picture that is the sun's) */
 export class HandOver {
-  readonly eye: N = uniform(new THREE.Vector3()); /** how much nearer the lens brings things than 60 degrees do */ readonly lens: N = uniform(1); /** 0: nothing gets thin, to see what that does */ readonly on: N = uniform(1);
+  readonly eye: N = common(new THREE.Vector3()); /** how much nearer the lens brings things than 60 degrees do */ readonly lens: N = common(1); /** 0: nothing gets thin, to see what that does */ readonly on: N = common(1);
   look(eye: { x: number; y: number; z: number }, fov = 60): void { this.eye.value.set(eye.x, eye.y, eye.z); this.lens.value = Math.tan(Math.PI / 6) / Math.tan(fov * Math.PI / 360); }
   /** how far off a box is, as the lens sees it */
   near(low: readonly number[], high: readonly number[]): number { const e = this.eye.value as THREE.Vector3; return this.on.value ? Math.hypot(...[e.x, e.y, e.z].map((v, k) => Math.max(low[k]! - v, 0, v - high[k]!))) / this.lens.value : 0; }

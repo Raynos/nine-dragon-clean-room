@@ -2,10 +2,11 @@
 // vertex attribute picks the row of numbers (cloth, wool, leather, straw,
 // metal, skin, eye, hair, sole, glow, face); detail comes from the array
 // texture made in textures.ts; rain wets what faces the sky.
+import { common, commonList } from '../look/common';
 import * as THREE from 'three/webgpu';
 import {
   atan, attribute, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
-  positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix, screenCoordinate,
+  positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix, screenCoordinate,
 } from 'three/tsl';
 import { LAYER, detailTextures } from './textures';
 import armUrl from './arm.webp';
@@ -38,7 +39,7 @@ export interface HeroUniforms { /** the page's one wetness (setWet): the same fo
  * How wet everybody is, 0 dry .. 1 soaked: one number for the whole page, since it rains on all or on none. The city is
  * sunny, so people are dry until somebody says it rains.
  */
-const WET = uniform(0);
+const WET = common(0);
 export const setWet = (v: number): void => { WET.value = Math.min(1, Math.max(0, v)); };
 const DARK = new THREE.Color(0, 0, 0);
 /**
@@ -94,7 +95,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const id = int(attribute('mat', 'float').add(0.5));
   // the table rides in three vec4 arrays: one uniform buffer each (a stage may hold only 12)
   const keys = Object.keys(T) as (keyof typeof T)[];
-  const packs = [0, 1, 2].map((k) => uniformArray(T.layer.map((_v, i) => new THREE.Vector4(...[0, 1, 2, 3].map((c) => (T[keys[k * 4 + c]] ?? T.layer)[i]))), 'vec4').element(id) as any);
+  const packs = [0, 1, 2].map((k) => commonList(T.layer.map((_v, i) => new THREE.Vector4(...[0, 1, 2, 3].map((c) => (T[keys[k * 4 + c]] ?? T.layer)[i]))), 'vec4').element(id) as any);
   const tab = (k: keyof typeof T): any => { const i = keys.indexOf(k); return float(packs[i >> 2]['xyzw'[i & 3]]); };
   const vc = vertexColor();
   const st: any = uv().mul(tab('tiles'));

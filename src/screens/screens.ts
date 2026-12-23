@@ -7,9 +7,9 @@
 // Cost: 1 draw for all of a place's screens, and once more in a mirror. A flat one has 2 triangles, an old set 96.
 // About 0.4 ms for thirty of them, channel and mirror too: 5.0 ms with them and 4.6 without, the quickest of two rounds at
 // 1600 x 900 on an M5 Pro, taken in the timing queue. An estimate: one round without them was slower.
+import { common, commonList } from '../look/common';
 import * as THREE from 'three/webgpu';
-import { uniformArray } from 'three/tsl';
-import { Fn, abs, atan, attribute, cameraPosition, clamp, dot, float, floor, fract, fwidth, length, max, min, mix, normalWorldGeometry, normalize, positionWorld, sin, smoothstep, step, texture, uniform, uv, vec2, vec3 } from '../look/tsl';
+import { Fn, abs, atan, attribute, cameraPosition, clamp, dot, float, floor, fract, fwidth, length, max, min, mix, normalWorldGeometry, normalize, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3 } from '../look/tsl';
 import { grad } from '../look/parts/grad';
 import type { V3 } from '../look/parts/shape';
 import { HIGH, WIDE } from './channel';
@@ -105,7 +105,7 @@ function glassMesh(list: readonly Screen[]): THREE.BufferGeometry {
 }
 
 export class Screens {
-  readonly mesh: THREE.Mesh; readonly time = uniform(0);
+  readonly mesh: THREE.Mesh; readonly time = common(0);
   /** true while he is on: then a few of the screens show another cut now and then */
   cutting = false;
   /** how far on each one is, 0 to 1, and its cut */
@@ -129,7 +129,7 @@ export class Screens {
     const m = new THREE.MeshBasicNodeMaterial(); m.name = 'Screens';
     const s: N = uv(), it: N = attribute('aScreen', 'vec4'), g: N = attribute('aGlass', 'vec4'), dye: N = attribute('aTint', 'vec4'), crop: N = attribute('aCrop', 'vec2'), t: N = this.time;
     const index: N = floor(it.x.add(0.5)), wide: N = it.yz, kind: N = floor(it.w.add(0.5)), lamps: N = step(kind, 0.5), old: N = step(0.5, kind).mul(step(kind, 1.5)), { age, dirt, crack, roll } = { age: g.x, dirt: g.y, crack: g.z, roll: g.w };
-    const now: N = (uniformArray(this.state) as N).element(index.toInt()), on: N = now.x, view = (at: N): N => at.sub(0.5).mul(crop).mul(now.w).add(now.yz), die = (q: N, k: number): N => fract(sin(dot(q, vec2(127.1, 311.7)).add(index.mul(7.13)).add(k)).mul(43758.5453));
+    const now: N = (commonList(this.state) as N).element(index.toInt()), on: N = now.x, view = (at: N): N => at.sub(0.5).mul(crop).mul(now.w).add(now.yz), die = (q: N, k: number): N => fract(sin(dot(q, vec2(127.1, 311.7)).add(index.mul(7.13)).add(k)).mul(43758.5453));
     const flat: N = view(s), sound: N = attribute('aMended', 'vec4'), face: N = step(sound.x, s.x).mul(step(s.x, sound.z)).mul(step(sound.y, s.y)).mul(step(s.y, sound.w));
 
     // an old set: it closes to a line when it goes off, its picture slips and shivers, and lines tear

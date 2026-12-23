@@ -5,9 +5,10 @@
 // 20 bytes a cell: see Baked in bake.ts. Read them with `read`. A material may use 16 pictures on every machine, so `lamps` and
 // `bounce` stand on top of each other in one, each with its first and last layer once more on the other side: along z the
 // wrapping is done by hand.
+import { common } from '../common';
 import * as THREE from 'three/webgpu';
 import { Fn, If, texture3D } from 'three/tsl';
-import { abs, clamp, dot, float, fract, length, max, min, mix, smoothstep, uniform, vec3 } from '../tsl';
+import { abs, clamp, dot, float, fract, length, max, min, mix, smoothstep, vec3 } from '../tsl';
 import type { Baked, Block } from './bake';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -25,7 +26,7 @@ const PICTURES: readonly Picture[] = ['light', 'way'], picture = (p: Part): Pict
 export class Grid {
   readonly picture: Record<Picture, THREE.Data3DTexture>;
   /** where the grid may be read, m */
-  readonly lo = uniform(new THREE.Vector3(1e6, 1e6, 1e6)); readonly hi = uniform(new THREE.Vector3(1e6, 1e6, 1e6));
+  readonly lo = common(new THREE.Vector3(1e6, 1e6, 1e6)); readonly hi = common(new THREE.Vector3(1e6, 1e6, 1e6));
   /** the lowest cell of what is wholly written */
   low: [number, number, number] | null = null;
   private job: { b: Baked; part: number; row: number } | null = null;
@@ -80,7 +81,7 @@ export class Grid {
    * How far round the eye the grid is read. The grid itself moves in leaps of six cells; this goes with the eye, inside what is
    * written at any time, so that its edge glides. (With the edge tied to the grid, light jumped by half the scale at each leap.)
    */
-  private readonly eye = uniform(new THREE.Vector3()); private readonly half = uniform(new THREE.Vector3(1, 1, 1)); private wide: number[] | null = null;
+  private readonly eye = common(new THREE.Vector3()); private readonly half = common(new THREE.Vector3(1, 1, 1)); private wide: number[] | null = null;
   /** only for the check that must fail: the edge then leaps with the grid, as it once did */
   leaps = false;
   follow(eye: THREE.Vector3, dt: number): void {
@@ -106,7 +107,7 @@ export class Grids {
   get bytes(): number { return this.fine.bytes + this.coarse.bytes; }
 
   /** the sun's thrown light is laid in this many times over (hours.ts `lift`); air shows it once */
-  readonly lift = uniform(1);
+  readonly lift = common(1);
   /**
    * TSL: everything the grids know at a place, as [lamps + sun, bounce + sky, way + zenith]. With a normal the place is read a
    * step off the face, so that a wall never reads its own inside.

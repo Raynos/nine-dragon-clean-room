@@ -6,7 +6,8 @@
 //
 // Cost: one material for everything, so as many draws as the plain look; three reads of the one noise picture (src/look/noise.ts) a dot, and one of the letters.
 import * as THREE from 'three/webgpu';
-import { abs, attribute, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorld, positionWorld, select, smoothstep, step, texture, uniformArray, vec2, vec3 } from 'three/tsl';
+import { abs, attribute, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorld, positionWorld, select, smoothstep, step, texture, vec2, vec3 } from 'three/tsl';
+import { commonList } from '../../src/look/common';
 import { bakeNoise } from '../../src/look/noise';
 import { bayOf, digitAt, lampOf, shopFront } from './fronts';
 import { ROWS, letters } from './letters';
@@ -32,7 +33,7 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
   const worn = (v: V): V => v.mul(mix(vec3(1.06, 1.05, 1.03), vec3(0.6, 0.6, 0.56), stain)).mul(runs.mul(0.42).oneMinus()).mul(mid.a.mul(0.16).add(0.92)) as unknown as V;
   let c = color(HEX[0]) as unknown as V; for (let i = 1; i < HEX.length; i++) c = select(as.greaterThan(i - 0.5), color(HEX[i]), c) as unknown as V;
   if (palette) {
-    const paints = uniformArray(palette.map((v) => new THREE.Vector3(...[v >> 16, (v >> 8) & 255, v & 255].map((x) => Math.min(0.85, (x / 255) ** 2 * LIFT)))), 'vec3');
+    const paints = commonList(palette.map((v) => new THREE.Vector3(...[v >> 16, (v >> 8) & 255, v & 255].map((x) => Math.min(0.85, (x / 255) ** 2 * LIFT)))), 'vec3');
     const paint = paints.element(floor(t.y.add(0.5)).toInt()) as unknown as V, home = as.greaterThan(63.5);
     // homes: storeys of 3 m, and a window to every 2.9 m or so of wall. Its number along the wall comes with the corner
     const up = p.y.div(3).sub(as.sub(64).div(12)) as unknown as F, storey = floor(up), high = fract(up).mul(3), un = floor(t.z), across = fract(t.z) as unknown as F, own = floor(t.w.add(0.5)), dice = hash(un.add(storey.mul(17)).add(own.mul(31))) as unknown as F;

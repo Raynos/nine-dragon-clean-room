@@ -4,9 +4,10 @@
 // small texture says which of them touch each 4 m of the space round the eye. A third holds what each one can see (round.ts).
 // A lamp keeps its place while it is among the nearest and fades in and out by distance, so that none pops; the grid's own
 // lamp light fades the other way, so that the sum stays the same.
+import { common, commonList } from '../common';
 import * as THREE from 'three/webgpu';
-import { Break, If, Loop, int, ivec2, textureLoad, uniformArray } from 'three/tsl';
-import { abs, clamp, dot, float, length, max, mix, normalize, smoothstep, step, texture, uniform, vec2, vec3 } from '../tsl';
+import { Break, If, Loop, int, ivec2, textureLoad } from 'three/tsl';
+import { abs, clamp, dot, float, length, max, mix, normalize, smoothstep, step, texture, vec2, vec3 } from '../tsl';
 import { LAMP } from './bake';
 import { SIDE, TEXELS } from './round';
 
@@ -21,14 +22,14 @@ const CELL = 4, NX = 28, NY = 18, NZ = 28, NAMES = 24, WIDE = 224;
 export const stepAt = (far: number): number => Math.max(0.2, far / 40);
 
 export class Near {
-  private readonly data = Array.from({ length: NEAREST * 2 }, () => new THREE.Vector4()); private readonly numbers: N = uniformArray(this.data, 'vec4');
+  private readonly data = Array.from({ length: NEAREST * 2 }, () => new THREE.Vector4()); private readonly numbers: N = commonList(this.data, 'vec4');
   private readonly names = new Uint8Array(WIDE * Math.ceil((NX * NY * NZ * (NAMES / 4)) / WIDE) * 4);
   private readonly list = new THREE.DataTexture(this.names, WIDE, this.names.length / 4 / WIDE, THREE.RGBAFormat, THREE.UnsignedByteType);
   private readonly seen = new Uint16Array(ACROSS * SIDE * (NEAREST / ACROSS) * SIDE);
   dispose(): void { this.list.dispose(); this.round.dispose(); }
   private readonly round = new THREE.DataTexture(this.seen, ACROSS * SIDE, (NEAREST / ACROSS) * SIDE, THREE.RedFormat, THREE.HalfFloatType);
   /** the lowest cell of the list, and how far the 128 reach */
-  private readonly low = uniform(new THREE.Vector3()); readonly edge = uniform(40); private readonly eye = uniform(new THREE.Vector3());
+  private readonly low = common(new THREE.Vector3()); readonly edge = common(40); private readonly eye = common(new THREE.Vector3());
   private readonly slots: ({ lamp: number; map: boolean; on: number } | null)[]; private readonly place = new Map<number, number>();
   private order: { n: number; d: number }[] = []; private readonly from = new THREE.Vector3(1e9, 0, 0); private radius = 0;
   /** only for the check that must fail: the lamps then come and go at once */

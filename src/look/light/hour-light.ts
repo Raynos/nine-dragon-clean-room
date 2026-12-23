@@ -3,10 +3,11 @@
 // walls are lit rightly without being drawn a second time.
 //
 // Cost: one shadow pass of what stands within 70 m, and only in a frame where he has gone 4 m or the sun has moved a degree.
+import { common } from '../common';
 import { lowCity, withHills } from './hills';
 import * as THREE from 'three/webgpu';
 import { mx_noise_float } from 'three/tsl';
-import { Fn, clamp, dot, exp, length, max, mix, normalize, positionWorld, positionWorldDirection, pow, smoothstep, uniform, vec2, vec3 } from '../tsl';
+import { Fn, clamp, dot, exp, length, max, mix, normalize, positionWorld, positionWorldDirection, pow, smoothstep, vec2, vec3 } from '../tsl';
 import { filmAt, shadeAt, hourAt, lift, sunOf, another, type Hour } from './hours';
 import { WEATHER, under, type Weather } from './storm';
 import type { CityLight } from './light';
@@ -27,15 +28,15 @@ export class HourLight {
   readonly sun = new THREE.DirectionalLight(0xffffff, 1);
   hour: Hour = hourAt(20); clock = 20;
   /** the lightning's own light, over the whole sky: 0 most of the time (storm.ts) */
-  readonly flash = uniform(0);
+  readonly flash = common(0);
   /** the share of homes with a light in the window */
-  readonly home = uniform(1);
+  readonly home = common(1);
   /** the picture step's own exposure, saturation and contrast (`tone` of darkPicture), if the hour may lean them */
   tone?: { node: { value: unknown }; own: number }[];
   /** the picture step's other numbers, if the day may lean them (`DAY`) */
   film?: Film; private lean = 0;
-  private readonly colour = uniform(new THREE.Color()); private readonly eye = uniform(new THREE.Vector3()); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly drawn = new THREE.Vector3();
-  private readonly zenith = uniform(new THREE.Color()); private readonly skyline = uniform(new THREE.Color()); private readonly glow = uniform(new THREE.Color()); private readonly way = uniform(new THREE.Vector3(0, 1, 0));
+  private readonly colour = common(new THREE.Color()); private readonly eye = common(new THREE.Vector3()); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly drawn = new THREE.Vector3();
+  private readonly zenith = common(new THREE.Color()); private readonly skyline = common(new THREE.Color()); private readonly glow = common(new THREE.Color()); private readonly way = common(new THREE.Vector3(0, 1, 0));
   constructor(scene: THREE.Scene, private readonly light: CityLight, private readonly haze: Haze | null, shadow = 2048) {
     const s = this.sun, c = s.shadow.camera; s.castShadow = shadow > 0; s.shadow.mapSize.setScalar(shadow || 1); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 420 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; s.shadow.autoUpdate = false; s.shadow.radius = 2;
     const far: N = shadow ? smoothstep(NEAR * 0.72, NEAR * 0.92, length(positionWorld.sub(this.eye))) : 1;
@@ -45,7 +46,7 @@ export class HourLight {
     (scene as N).backgroundNode = this.sky(); this.set(20);
   }
   /** a strip of the last light along the skyline, on the sun's side, and how uneven the cloud is, 0 to 1 */
-  private readonly strip = uniform(new THREE.Color(0, 0, 0)); private readonly cloud = uniform(0); /** what lies below the skyline, and how much of it: a gorge has air there, not sky */ private readonly under = uniform(new THREE.Color(0, 0, 0)); private readonly sunk = uniform(0); /** the far city's lamps: how many are on, and how far it has gone by, m */ readonly lamps = uniform(0); readonly past = uniform(0);
+  private readonly strip = common(new THREE.Color(0, 0, 0)); private readonly cloud = common(0); /** what lies below the skyline, and how much of it: a gorge has air there, not sky */ private readonly under = common(new THREE.Color(0, 0, 0)); private readonly sunk = common(0); /** the far city's lamps: how many are on, and how far it has gone by, m */ readonly lamps = common(0); readonly past = common(0);
   /** Colours of one's own over the hour's, until the next `set`: for a place whose dusk is painted (one.ts). */
   paint(p: { zenith: readonly number[]; skyline: readonly number[]; glow: readonly number[]; strip: readonly number[]; sun: readonly number[]; under: readonly number[]; cloud: number }): void { this.sunk.value = 1; for (const [u, c] of [[this.under, p.under], [this.zenith, p.zenith], [this.skyline, p.skyline], [this.glow, p.glow], [this.strip, p.strip], [this.colour, p.sun]] as const) (u.value as THREE.Color).setRGB(c[0]!, c[1]!, c[2]!); this.cloud.value = p.cloud; }
   /** TSL: the sky along a way */

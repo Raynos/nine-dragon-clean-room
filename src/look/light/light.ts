@@ -1,7 +1,8 @@
 // The city's light as one light of three.js: add it to a scene once, and every standard node material is lit by the two grids,
 // the sky and the nearest 128 lamps. It adds no draws. What it knows about the hour and the power comes from uniforms.
+import { common } from '../common';
 import * as THREE from 'three/webgpu';
-import { cameraPosition, clamp, dot, float, max, mix, normalize, positionWorld, smoothstep, uniform, vec3 } from '../tsl';
+import { cameraPosition, clamp, dot, float, max, mix, normalize, positionWorld, smoothstep, vec3 } from '../tsl';
 import { normalWorld, roughness } from 'three/tsl';
 import { LAMP, type Sun } from './bake';
 import { burning } from './hours';
@@ -46,11 +47,11 @@ export class CityLight extends THREE.Light {
   /** a second worker for what cannot wait two seconds behind a bake: what a new lamp sees, and where the rain lands */
   private readonly quick: Worker;
   /** the sky's light on a face turned up, and what comes from below; the grids' and the soft mirror's gain */
-  readonly sky = uniform(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = uniform(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = uniform(0.4); /** the same for light that walls throw back, from one side and from all round: more by day (hours.ts) */ readonly thrown = uniform(0.4); readonly round = uniform(new THREE.Color(0, 0, 0)); readonly shine = uniform(0.4);
+  readonly sky = common(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = common(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = common(0.4); /** the same for light that walls throw back, from one side and from all round: more by day (hours.ts) */ readonly thrown = common(0.4); readonly round = common(new THREE.Color(0, 0, 0)); readonly shine = common(0.4);
   /** the open sky's part on every face: times this, and at least so much of it, so that no wall sinks to black */
-  readonly lift = uniform(new THREE.Vector2(1, 0));
+  readonly lift = common(new THREE.Vector2(1, 0));
   /** the sky in a wet sheen: times this, and how far below level a face may look and still mirror some (0.25: a little) */
-  readonly wide = uniform(new THREE.Vector2(1, 0.25));
+  readonly wide = common(new THREE.Vector2(1, 0.25));
   readonly parts: Record<'grid' | 'near', boolean>;
   /** TSL: 1 where a true mirror shows what a face mirrors (mirror.ts). Set it before the first frame. */
   mirrored?: (p: N) => N;
@@ -58,7 +59,7 @@ export class CityLight extends THREE.Light {
   /** by circuit, 0 to 1 */
   power: Float32Array = new Float32Array(256).fill(1);
   /** by lamp, 0 to 1: put out where the day is bright (hours.ts). `daylight` settles it by the hour */
-  burns: Float32Array; private open: Float32Array | null = null; readonly day = uniform(0);
+  burns: Float32Array; private open: Float32Array | null = null; readonly day = common(0);
   /** By lamp, 0 to 1 and more: what somebody has made of it. Lit or put out by hand (`level`); a carried one is not in the grids at all (`carry`, until `putDown`) */
   private levels: Float32Array; private held: Uint8Array;
   /** Somebody lights this lamp or puts it out. `grids`: they are made again with it, half a second later; not for what only flickers */
