@@ -27,6 +27,9 @@ export const card: Card = {
   // the fourteen houses with their plain roofs, the street's slabs and what is painted on both, and the stair to the red bridge
   covers: [FOLDS, CLIMB, TOWER, { min: { x: HALL.x - 5.7, y: 394.9, z: HALL.z - 5.2 }, max: { x: HALL.x + 5.7, y: 419.35, z: HALL.z + 5.3 } }, { min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],
   gone: GABLES, unpainted: PAINTED,
+  // here one is meant to leap: off the lip into the net and the wind, from roof to roof, off the engine's slab and the bridge. Where that would be the end of him,
+  // solid.ts holds him itself. Only the folding stair is left out: over its railings there is nothing but the street
+  leaps: [{ min: { x: 160, y: 387, z: -183 }, max: { x: 206, y: 447, z: FOLDS.min.z } }, { min: { x: 160, y: 387, z: FOLDS.max.z }, max: { x: 206, y: 447, z: -97 } }, { min: { x: 160, y: 387, z: FOLDS.min.z }, max: { x: FOLDS.min.x, y: 447, z: FOLDS.max.z } }, { min: { x: FOLDS.max.x, y: 387, z: FOLDS.min.z }, max: { x: 206, y: 447, z: FOLDS.max.z } }],
   stops: { stop: 'Kite Roofs' },
   spots: {
     rise: street(-150, NORTH, .6), stop: street(-163.6, SOUTH, 2.1), lip: street(-157, WEST, -1.6), court: on(188, 395, -147, EAST), lane: on(184, 395, -110.2, EAST), top: on(ENGINE.x, ENGINE.deck, ENGINE.z + 1.6, SOUTH),
