@@ -8,7 +8,7 @@ import { BRICK, IRON, RUST, STEEL, TIN, works } from '../foundry/works';
 import { AT, COOLING, FRAME, GLOWS, PIECE, ROLLS, SHOPS, STACKS, TABLE, TURN, WHEEL, byTable } from './where';
 
 /** m from the middle to each side that the paving is drawn, and bears him */
-const CUT = { ...STEEL, tint: [.17, .17, .175] as [number, number, number] }, BLUE = { scan: 'plain', tint: [.05, .062, .082] as [number, number, number], metal: .7, wet: .3 }, BROWN = { scan: 'plain', tint: [.13, .06, .035] as [number, number, number], metal: .4 }, OCHRE = { scan: 'metal-flaking', tint: [1.1, .55, .09] as [number, number, number], grime: .8, wet: .2 }, TEAL = { scan: 'metal-flaking', tint: [.16, .4, .37] as [number, number, number], grime: .7, wet: .2 }, CHALK = { scan: 'plain', tint: [.5, .48, .44] as [number, number, number] }, WIDE = 8.6, HOT = [1, .3, .06] as const;
+const CUT = { scan: 'plain', tint: [.115, .125, .14] as [number, number, number] }, BLUE = { scan: 'plain', tint: [.03, .036, .046] as [number, number, number], metal: .6, wet: .2 }, BROWN = { scan: 'plain', tint: [.05, .03, .024] as [number, number, number], metal: .4 }, OCHRE = { scan: 'metal-flaking', tint: [1.1, .55, .09] as [number, number, number], grime: .8, wet: .2 }, TEAL = { scan: 'metal-flaking', tint: [.3, .72, .66] as [number, number, number], grime: .7, wet: .2 }, GREEN = { scan: 'metal-flaking', tint: [.24, .42, .36] as [number, number, number], grime: .8, wet: .1 }, CHALK = { scan: 'plain', tint: [.5, .48, .44] as [number, number, number] }, WIDE = 8.6, HOT = [1, .3, .06] as const;
 function floor(wet: Shape): void { const { from, to } = PIECE; ribbon(wet, from, to, -8.4, -6.2, 0, SLAB); ribbon(wet, from, to, 6.2, 8.4, 0, SLAB); ribbon(wet, from, to, -8.4, 8.4, -.015, SLAB); ribbon(wet, from, to, -6.2, 6.2, 0, PAVING); }
 /** the table: two beams on legs, rollers between them; in its middle the stand with two rolls, one over the other, and the wheel's shaft */
 function table(s: Shape): void {
@@ -36,10 +36,18 @@ function bundle(s: Shape, many: number, seed: number): void {
 }
 /** The front behind the mill: a painted board with a wheel and a hot bar, and no word on it; tongs and hooks on a rail; bars that lean there, dull red at their feet. In the front's own metres, +z out */
 function sign(s: Shape): void {
+  hooded(s, .2);
   s.box([-1.2, 3.62, .1], [1.2, 4.52, .16], TEAL, { bevel: .012 }); for (const y of [3.6, 4.5]) s.box([-1.24, y, .09], [1.24, y + .04, .19], RUST); for (const x of [-1.24, 1.2]) s.box([x, 3.6, .09], [x + .04, 4.54, .19], RUST);
   const ring = Array.from({ length: 19 }, (_, i): V3 => { const a = i / 18 * Math.PI * 2; return [Math.cos(a) * .32, 4.07 + Math.sin(a) * .32, .175]; }); s.tube(ring, .024, CHALK, 5); for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI + .3, x = Math.cos(a) * .31, y = Math.sin(a) * .31; s.tube([[-x, 4.07 - y, .172], [x, 4.07 + y, .172]], .014, CHALK, 5); } s.box([-.86, 4.03, .18], [.86, 4.11, .2], { scan: 'plain', tint: [1, .22, .03], glow: .5 }, { skip: 'z' });
 }
-function tools(s: Shape): void {
+/** one hooded lamp under the canopy: from the side the fronts were black */
+function hooded(s: Shape, x: number): void {
+  s.tube([[x, 3.1, .1], [x, 3.1, .62], [x, 2.98, .72]], .018, IRON, 6); s.tube([[x, 3, .72], [x, 2.86, .72]], .05, IRON, 8); s.tube([[x, 2.88, .72], [x, 2.8, .72]], .2, IRON, 14, true); s.tube([[x, 2.79, .72], [x, 2.74, .72]], .06, { scan: 'plain', tint: [1, .58, .2], glow: .8 }, 8, true); s.lamp({ at: [x, 2.5, 1.15], colour: [1, .56, .24], power: 26, reach: 6.5, kind: 'room' });
+}
+/** @param shut its shutter is down: worn green, rust running over it */
+function tools(s: Shape, shut: boolean): void {
+  if (shut) for (let i = 0; i < 26; i++) { const y = .16 + i * .108; s.box([-3.2, y, .02], [3.2, y + .09, .05], i % 9 === 4 ? { ...RUST, tint: [.75, .32, .13] } : GREEN, { skip: 'zxXyY' }); }
+  hooded(s, -1.1);
   s.tube([[-2.4, 2.02, .16], [.3, 2.02, .16]], .022, IRON, 6, true); for (let i = 0; i < 4; i++) { const x = -2.2 + i * .42; for (const k of [-1, 1]) s.tube([[x + k * .03, 2.0, .18], [x + k * .1, 1.62, .18], [x + k * .012, 1.34, .18], [x - k * .07, 1.16, .18], [x - k * .012, 1.03, .18]], .014, IRON, 5, true); }
   for (let i = 0; i < 3; i++) { const x = -.42 + i * .26; s.tube([[x, 2.02, .18], [x, 1.72, .18], [x + .05, 1.62, .18], [x + .1, 1.7, .18]], .014, STEEL, 5, true); }
   for (let i = 0; i < 9; i++) { const x = .75 + i * .17, h = 1.75 + (i * 5 % 4) * .16; s.tube([[x, 0, .62], [x + .02, h, .14]], .032, BLUE, 4, true); s.tube([[x, .01, .625], [x + .002, .2, .575]], .035, { scan: 'plain', tint: [1, .05, .01], glow: .16 }, 4, true); }
@@ -75,9 +83,9 @@ const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180
 /** the workshop right behind the mill */
 const BEHIND = SHOPS.reduce((n, o, i) => (o.turn < 0 && Math.hypot(o.x - AT[0], o.z - AT[2]) < Math.hypot(SHOPS[n]!.x - AT[0], SHOPS[n]!.z - AT[2]) ? i : n), 7);
 export const shapes: Shapes = () => {
-  const s = new Shape(), wet = new Shape(); for (const z of GLOWS) s.lamp({ at: byTable(0, z, 1.35), colour: HOT, power: 60, reach: 11, kind: 'lamp' });
+  const s = new Shape(), wet = new Shape(); for (const z of GLOWS) s.lamp({ at: byTable(0, z, 1.35), colour: HOT, power: 40, reach: 8, kind: 'lamp' });
   floor(wet); table(s); over(s); walls(s); cooling(s, COOLING); STACKS.forEach(([u, q, turn, many], i) => s.at(spot(u, q), south(u) + turn, () => (i % 3 === 1 ? stack : bundle)(s, many, i)));
-  SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => { works(s, o, i + 24, () => {}); if (i === BEHIND) sign(s); if (i === BEHIND - 1 || i === BEHIND + 1) tools(s); }); });
+  SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => { works(s, o, i + 24, () => {}); if (i === BEHIND) sign(s); if (i === BEHIND - 1 || i === BEHIND + 1) tools(s, o.kind === 'shut'); }); });
   // the evening from above, as in the first piece: weak and violet, no lamp one sees
   for (const u of [98, 116, 134]) s.lamp({ at: spot(u, 0, 11), colour: [.42, .4, .86], power: 160, reach: 26, kind: 'room' });
   const own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .4), ...bodies()], lens = overWay([s], shade, [90, 96, 102, 108, 114, 120, 126, 132, 138, 143].map((u) => ({ at: spot(u, -2.6), free: 6 })));
