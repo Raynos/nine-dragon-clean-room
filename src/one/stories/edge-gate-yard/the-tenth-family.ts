@@ -130,7 +130,7 @@ function looks(t: Tools, lens: (s: number) => Lens, tick: (s: number) => boolean
 /** in at the gate house's window: their game, and the slate behind it */
 const WINDOW = from(p3(HOUSE.west - .75, YARD + 1.72, 242.75), p3(SLATE.x, YARD + 1.32, SLATE.z + .35), 44), upright = (t: Tools): boolean => t.o.game.camera.aspect < 1;
 /** the brake in his hands; and the line with its cars, over the yard */
-const AT_BRAKE = from(p3(BRAKE.x - 1.75, F + 1.75, BRAKE.z - 1.75), p3(BRAKE.x, F + 1, BRAKE.z - .25), 50), BANGS = from(p3(LINE.x + 3.1, YARD + 4.6, 254.5), p3(LINE.x - .2, YARD + 2.3, 240), 50), LOOK_UP = from(p3(LINE.x + 1.5, YARD + 4.15, carZ(4) + 3.6), p3(LINE.x + .1, YARD + 3.55, carZ(4) - 1.4), 44), SKYWARD = from(p3(LINE.x - 2.1, YARD + 4.7, 223.2), p3(LINE.x + .5, YARD + 4.7, 240), 50);
+const AT_BRAKE = from(p3(BRAKE.x - 1.75, F + 1.75, BRAKE.z - 1.75), p3(BRAKE.x, F + 1, BRAKE.z - .25), 50), BANGS = from(p3(LINE.x + 3.1, YARD + 4.6, 254.5), p3(LINE.x - .2, YARD + 2.3, 240), 50), LOOK_UP = from(p3(LINE.x + .9, YARD + 4.2, carZ(4) + 3.7), p3(LINE.x - .05, YARD + 3.75, carZ(4) - 1), 40), SKYWARD = from(p3(LINE.x - 2.1, YARD + 4.7, 223.2), p3(LINE.x + .5, YARD + 4.7, 240), 50);
 /** the bangs from the front, their faces, and over their heads the sky at the gate */ const SEEN = (s: number): Lens => (s < 1.5 ? AT_BRAKE : s < 5.4 ? BANGS : s < 9.4 ? LOOK_UP : SKYWARD);
 
 // ---------------------------------------------------------------- step by step
@@ -159,7 +159,7 @@ function train(t: Tools): Act {
 /** "Stop the train." One bang after the next, then ten hatches, and they look up */
 function stops(t: Tools): Act {
   const it = things.get(t)!, { cast, o } = t; let phase = 0, up = 0; const who = Object.keys(IN);
-  const climbs = (dt: number): void => { up += dt; who.forEach((id, i) => { const n = IN[id]!, c = car(n, NOW.train), k = Math.min(1, Math.max(0, (up - n * .22) / 1.7)), e = k * k * (3 - 2 * k), small = id === BOY ? .36 : 0, s = cast.has(id) ? cast.get(id) : cast.put(id, { x: c.x, y: YARD + 1.1, z: c.z, facing: SOUTH + (i % 2 ? .25 : -.2), hangs: true }); s.pos.x = c.x; s.pos.z = c.z; s.pos.y = YARD + 1.1 + e * (1.08 + small); s.looks = k > .8 ? SKY : null; const b = it.bundles[i]; if (b) { b.visible = e > .75; if (b.visible) lays(b, p3(c.x + .3, YARD + HATCH.y + .06, c.z + .62), i * 1.3); } }); };
+  const climbs = (dt: number): void => { up += dt; who.forEach((id, i) => { const n = IN[id]!, c = car(n, NOW.train), k = Math.min(1, Math.max(0, (up - n * .22) / 1.7)), e = k * k * (3 - 2 * k), small = id === BOY ? .36 : 0, s = cast.has(id) ? cast.get(id) : cast.put(id, { x: c.x, y: YARD + 1.1, z: c.z, facing: SOUTH + (i % 2 ? .25 : -.2), hangs: true }); s.pos.x = c.x; s.pos.z = c.z; s.pos.y = YARD + 1.1 + e * (1.08 + small); s.looks = k > .8 ? SKY : null; const b = it.bundles[i]; if (b) { b.visible = e > .75; if (b.visible) lays(b, p3(c.x + .15, YARD + HATCH.y + .06, c.z - .66), i * 1.3); } }); };
   return {
     tick(dt) {
       if (phase === 0 && o.calm) {
@@ -191,7 +191,7 @@ function lamp(t: Tools): Act {
 /** too late: the gate is shut, and the book lies there. All its pages can be turned */
 function reads(t: Tools): Offer[] {
   const it = things.get(t)!, { o } = t; if (!o.visit.quests.late(ID)) return [];
-  const eye = (): Lens => { const tall = upright(t); return from(p3(BOOK.x, BOOK.y + (tall ? .82 : .52), BOOK.z + (tall ? .3 : .22)), p3(BOOK.x, BOOK.y, BOOK.z + .015), 46); };
+  const eye = (): Lens => { const tall = upright(t); return from(p3(BOOK.x, BOOK.y + (tall ? 1.16 : .52), BOOK.z + (tall ? .36 : .22)), p3(BOOK.x, BOOK.y, BOOK.z + .015), 46); };
   return [{ id: `${ID} book`, at: p3(HERS.x, F, HERS.z), reach: 1.6, word: 'Open the book', press() {
     let rest = 0; const turn = (): void => { if (it.turns === null && it.page < PAGES) { it.turns = 0; o.game.sound('ui_piece', BOOK); } }, armed = o.game.armed, p: Playing = {
       hands: 'none', lens: eye, get count() { return `${Math.min(PAGES, it.page + 1)} / ${PAGES}`; }, use: () => ({ at: o.game.hero.pos, word: it.page < PAGES ? 'Turn the page' : 'Close the book', press: turn }), get prompt() { return it.page < PAGES ? { press: 'interact' as const, text: 'Turn the page' } : null; },

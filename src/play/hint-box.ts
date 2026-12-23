@@ -15,7 +15,8 @@ export class HintBox {
     const p = h?.way ? press(h.way, on, keys) : null, is = h ? [h.id, h.say, p?.hold, ...p?.caps ?? []].join('|') : '';
     if (is !== this.was) {
       this.was = is; this.el.hidden = !h; this.el.classList.toggle('advice', !!h && !h.way);
-      if (h) this.el.replaceChildren(...(p?.hold ? ['Hold'] : []), ...(p?.caps ?? []).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: h.say }));
+      // ("Hold the lamp" says it itself)
+      if (h) this.el.replaceChildren(...(p?.hold && !/^hold /i.test(h.say) ? ['Hold'] : []), ...(p?.caps ?? []).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: h.say }));
     }
     return h?.way && on === 'touch' ? discOf(h.way) : null;
   }
