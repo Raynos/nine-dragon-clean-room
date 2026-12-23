@@ -16,6 +16,7 @@ import { LOFT } from './loft';
 import { BACK, BURIAL, FRONT, HOUSES, LEDGE, TURN, edge, toCity } from './where';
 
 /** `turn`: 0 looks along the hollow to the south, 90 out to the gorge, 180 north, -90 to the rock */
+const at3 = (q: number, y: number, s: number): [number, number, number] => { const p = toCity(q, y, s); return [p.x, p.y, p.z]; };
 const mark = (q: number, s: number, turn: number) => ({ at: toCity(q, 0.05, s), facing: ((TURN + turn) * Math.PI) / 180 });
 const about = (q: number, s: number, hx: number, hz: number, low: number, high: number) => { const { x, y, z } = toCity(q, 0, s); return { min: { x: x - hx, y: y + low, z: z - hz }, max: { x: x + hx, y: y + high, z: z + hz } }; };
 /** where he may be: the ledge and the hollow from gate to gate, in short pieces, for they lie across the city's axes */
@@ -36,6 +37,8 @@ export const card: Card = {
     { min: { x: -162, y: 131.5, z: -8 }, max: { x: -112, y: 140.1, z: 50 } },
   ],
   unpainted: [{ min: { x: -161, y: 108, z: -8 }, max: { x: -113, y: 131, z: 47 } }, { min: { x: -121, y: 108, z: -29 }, max: { x: -98, y: 118, z: -5 } }],
+  // with a run at the wall of tin up on the incense makers' loft
+  climb: { name: 'the incense loft', sign: { at: at3(-3.78, LOFT.y - .15, -13), turn: TURN + 90 }, from: at3(1.4, 0, -12), steps: [{ runs: at3(-5.2, LOFT.y, -12) }], view: 'loft', prize: 'loft' },
   open: true, stops: { stop: 'Temple Street' }, /* (and the closed rooms of a story, in the air over the gorge: one/stories/temple-street/dead-on-paper.ts) */ walk: [...walk, { min: { x: -116.5, y: 115.5, z: 6 }, max: { x: -99.5, y: 130, z: 33.8 } }],
   // both ends: the wall stair to the north, in the arcade and out on the shelf, and the great roof to the south. Neither is dressed yet
   ways: [

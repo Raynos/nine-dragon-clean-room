@@ -7,6 +7,7 @@ import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
 import type { Camp, Ground } from '../../zone/grounds';
 import { card } from './card';
+import { LOFT } from './loft';
 import { TURN, toCity } from './where';
 
 const RAD = Math.PI / 180, ROBBERS = 'temple-street.robbers', COFFINS = 'temple-street.coffins', PATROL = 'temple-street.papers', { spots } = card, of = (den: string) => (f: Foe): boolean => f.den === den;
@@ -21,7 +22,9 @@ const boxOf = ({ q: qs, s: ss }: { q: readonly number[]; s: readonly number[] })
 
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [7, 9], rares: [], board: spots.contract!.at, spots, keepers: ['tea'],
-  finds: { views: [{ id: 'gorge', name: 'Where the smoke goes', on: spots.lookout!, from: (TURN + 90 + 62) * RAD, to: (TURN + 90 - 58) * RAD, shows: 70, down: 0.12 }], hidden: [
+  finds: { views: [{ id: 'gorge', name: 'Where the smoke goes', on: spots.lookout!, from: (TURN + 90 + 62) * RAD, to: (TURN + 90 - 58) * RAD, shows: 70, down: 0.12 },
+    // from the loft's edge over the court and its fans, at the end of the hidden climb
+    { id: 'loft', name: 'Over the red fans', on: { at: toCity(-5.1, LOFT.y + 0.05, -11.7), facing: (TURN + 90) * RAD }, from: (TURN + 160) * RAD, to: (TURN + 20) * RAD, shows: 60, down: 0.3 }], hidden: [
     // behind the paper burner, where nobody looks who only fights in front of it; and in the corner behind the rock, by the bamboo
     { id: 'burner', look: 'satchel', on: spots['find 1']!, holds: { pockets: 9 } }, { id: 'bamboo', look: 'satchel', on: spots['find 2']!, holds: { pockets: 9 } },
     // beside the burial door, in the ash; behind the table with the paper gifts; and between the paper folder's and the coffin maker's
