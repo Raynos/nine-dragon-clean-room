@@ -9,7 +9,7 @@
 // quick, and his enemies too, as on a machine that keeps up. `Date.now()` in a walk is that time as well; REAL=1 lets both run as they like.
 // What a page does by the wall clock (it loads, a voice speaks, a film runs) is not held, and the walk never goes faster than that clock.
 //
-// A WALK exports its parts, [name, most seconds, async (w) => ...], as default. Part one opens the page; one that fails or takes too long doesn't stop the next.
+// A WALK exports its parts, [name, most seconds, async (w) => ...], as default. The first part opens the page, with w.open() or w.arrives('kite-roofs/stop'); one that fails or takes too long doesn't stop the next.
 //   export const save = 'after-mission-6'     a save of tools/saves (without it he is new), with   export const as = { level: 17, coins: 600 }
 //   export const opens = ['kite-roofs']       districts that are still shut and are opened for this walk alone
 //   export const brings = ['tests/one/m14-player.ts']   modules that go into the page with the game, and share its own ones: in a part,
@@ -104,8 +104,9 @@ const IS = (den) => {
 };
 const near = (v, at, far) => Math.hypot(v.x - at.x, v.y - at.y, v.z - at.z) <= far, xyz = (at) => (Array.isArray(at) ? { x: at[0], y: at[1], z: at[2] } : at);
 
+let its = null; const opened = () => { if (!its) throw new Error('no page is open yet: begin the first part with await w.open()'); return its; };
 const w = {
-  /** Playwright's page, and the player who sees only the screen: see, fight, walk, free, tap, hold, turn */ p: null, e: null,
+  /** Playwright's page, and the player who sees only the screen: see, fight, walk, free, tap, hold, turn */ get p() { return opened().p; }, get e() { return opened().e; },
   NORTH: Math.PI, SOUTH: 0, EAST: Math.PI / 2, WEST: -Math.PI / 2,
   say, check, wait,
   /** the modules of `brings`: the address each has in the page */ brings: BRINGS,
@@ -129,7 +130,7 @@ const w = {
   /** opens the page and presses the save's row at the title, until he stands there. The next time it opens another page with the save as it is then, as '?m=9&at=cup': so
    *  each part of a mission can begin at its beat, and still has what the parts before have saved */
   open: async (query = walk.url ?? '?city=city', secs = 90) => {
-    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: !!walk.touch, isMobile: !!walk.touch, storageState: kept }); await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); w.p = REAL ? page : held(page); w.e = eyes(w.p, say);
+    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: !!walk.touch, isMobile: !!walk.touch, storageState: kept }); await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); its = { p: REAL ? page : held(page) }; its.e = eyes(its.p, say);
     const wrong = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 500); if (!errors.has(one)) { errors.add(one); say('   error in the page:', one); } };
     page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) wrong(`${r.status()} for ${r.url()}`); }); page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource') || /^the city goes on without/.test(m.text())) wrong(m.text()); });
     const cd = devtools = await ctx.newCDPSession(page); fingers.clear(); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
@@ -173,7 +174,7 @@ console.log(`WALK ${name}${asked?.length ? `, only ${asked.join(', ')}` : ''}, $
 for (const [i, [is, secs, run]] of PARTS.entries()) {
   if (asked?.length && i && !asked.includes(is)) continue; const from = Date.now(), wall = clock(), pictures = made, busy = spent, before = bad; part = is; ends = from + secs * 1000; say(`-- ${is}`);
   try { await run(w); } catch (e) { check(is, false, e instanceof Late ? `its ${secs} s are over` : String(e.stack ?? e).split('\n').slice(0, 3).join(' | ').slice(0, 400)); }
-  ends = Infinity; for (const id of [...fingers.keys()]) await w.finger.up(id).catch(() => {}); await w.e?.free().catch(() => {}); for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'Space']) await page?.keyboard.up(k).catch(() => {});
+  ends = Infinity; for (const id of [...fingers.keys()]) await w.finger.up(id).catch(() => {}); await its?.e.free().catch(() => {}); for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'Space']) await page?.keyboard.up(k).catch(() => {});
   say(`   ${part}: ${bad === before ? 'held' : 'DID NOT HOLD'}, ${((Date.now() - from) / 1000).toFixed(0)} s, by the wall clock ${((clock() - wall) / 1000).toFixed(0)} s${REAL || spent === busy ? '' : `, ${(1000 * (made - pictures) / (spent - busy)).toFixed(0)} pictures a second`}`);
 }
 check('no error in the page', !errors.size, errors.size ? `${errors.size}: ${[...errors].join(' || ').slice(0, 1200)}` : '');
