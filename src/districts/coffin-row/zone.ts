@@ -7,6 +7,7 @@ import { sergeant } from '../../kit/sergeant';
 import type { Camp, Ground } from '../../zone/grounds';
 import { card } from './card';
 import { finds } from './finds';
+import { RACE } from './race';
 import { on, type Road } from './where';
 
 const EMPTY = 'coffin-row.emptying', CABLE = 'coffin-row.cable', PATROL = 'coffin-row.patrol';
@@ -19,7 +20,7 @@ const camp = (id: string, name: string, road: Road, from: number, to: number, mo
 const of = (den: string) => (f: Foe): boolean => f.den === den, beat = on('low', -119, 1.2, .05), end = on('low', -101, 1.2, .05);
 
 export const zone: Ground = {
-  id: 'coffin-row', name: 'Coffin Row', levels: [7, 9], spots: card.spots, finds, keepers: ['noodles', 'tea'],
+  id: 'coffin-row', name: 'Coffin Row', levels: [7, 9], spots: card.spots, finds, races: [RACE], keepers: ['noodles', 'tea'],
   // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
   // (the stair in the rock comes out at z -59.9, between the two crews of the lower road: at its mouth both are asleep, and whoever steps back from one by 8 m has not met the
   // other. The cable crew stood on the upper road until a footbridge came out there, and nobody steps off a bridge into three men. Their hook men stand at the far end: a line

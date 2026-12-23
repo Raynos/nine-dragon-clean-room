@@ -19,6 +19,6 @@ export const MARKS: readonly { at: P; r: number; wide: number; turn: number }[] 
 export const COURSE: DashData = {
   id: 'coffin-row-supper', name: 'Supper upstairs', start: START, facing: Math.PI,
   gates: MARKS.map(({ at, r, wide, turn }): Gate => ({ at: { x: at.x, y: at.y + STANDS, z: at.z }, r, wide, yaw: TURN + turn * Math.PI / 180 })),
-  medals: { gold: 18, silver: 24, bronze: 36 },
+  /* (by keys without a fault: 9.5 s) */ medals: { gold: 13, silver: 18, bronze: 28 },
 };
 export const RACE: RaceAt = { course: COURSE, stands: STANDS, posts: [], /* (nobody wants a lit hoop over his bed all day) */ ahead: 2, by: COURSE.gates.map(() => null), prize: 'step-boots' };

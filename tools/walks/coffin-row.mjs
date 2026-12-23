@@ -1,8 +1,6 @@
 // Coffin Row, for somebody of level 9: by the travel stop, noodles and tea, the crew at the emptied homes and its pay, the cable crew at the road's south end while the first
 // one sleeps, a defeat, the race to supper through the three homes, finds, reopening, and leaps at the railings.
 export const save = 'after-mission-6', as = { level: 9, coins: 600 }, opens = ['coffin-row'];
-/** the race is built and waits for this walk: on for it alone */
-export const sets = [['src/districts/coffin-row/zone.ts', "finds, keepers: ['noodles', 'tea'],", "finds, races: [RACE], keepers: ['noodles', 'tea'],"], ['src/districts/coffin-row/zone.ts', "import { on, type Road } from './where';", "import { RACE } from './race';\nimport { on, type Road } from './where';"]];
 /** the two roads */ const LOW = 150.05, HIGH = 158.6, EMPTY = 'coffin-row.emptying', CABLE = 'coffin-row.cable';
 const well = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 /** how many of a gang are awake */ const awake = (w, den) => w.p.evaluate((id) => window.one.game.fight.dens.of(id).filter((m) => m.alive && !m.yielded && m.awake).length, den);
