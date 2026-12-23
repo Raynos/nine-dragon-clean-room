@@ -37,9 +37,9 @@ describe('the film', () => {
   });
 });
 describe('lamps by day', () => {
-  // (the share of the sky: about 0.35 between houses of an upper street, 0.05 deep in a gorge)
-  it('go out in an upper street and burn on in the deep, at the same hour', () => {
-    const noon = hourAt(12.5).day; expect(burning(0.35, noon)).toBeLessThan(0.05); expect(burning(0.05, noon)).toBe(1);
+  // (the share of the sky: 0.5 in the open market, 0.23 to 0.37 in a lane between high houses, 0.05 deep in a gorge)
+  it('go out in the open market and burn on in the lanes and the deep, at the same hour', () => {
+    const noon = hourAt(12.5).day; expect(burning(0.5, noon)).toBeLessThan(0.05); expect(burning(0.35, noon)).toBeGreaterThan(0.5); expect(burning(0.25, noon)).toBeGreaterThan(0.9); expect(burning(0.05, noon)).toBe(1);
     for (const h of [5, 19.5, 23]) expect(burning(0.9, hourAt(h).day)).toBe(1);
   });
   it('burn in the deep street of picture 02b, up to its upper windows', () => { expect(burning(0.4, under(hourAt(16.8), WEATHER.rain).day)).toBe(1); });

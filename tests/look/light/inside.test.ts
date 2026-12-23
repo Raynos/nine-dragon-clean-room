@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { hourAt } from '../../../src/look/light/hours';
 import { burnsAt, type Source } from '../../../src/look/light/light';
 
-const lamp: Source = { at: [0, 3, 0], colour: [1, 1, 1], power: 10, reach: 7 }, two: readonly Source[] = [lamp, { ...lamp, inside: true }], open = [0.35, 0.35];
+const lamp: Source = { at: [0, 3, 0], colour: [1, 1, 1], power: 10, reach: 7 }, two: readonly Source[] = [lamp, { ...lamp, inside: true }], open = [0.5, 0.5];
 describe('a lamp in a deep room', () => {
   it('burns at noon, where the one without the word is out', () => { const [out, on] = burnsAt(two, open, hourAt(12).day); expect(out).toBeLessThan(0.05); expect(on).toBe(1); });
   it('burns in the evening like any other', () => { const [a, b] = burnsAt(two, open, hourAt(19.5).day); expect(a).toBeGreaterThan(0.95); expect(b).toBe(1); });

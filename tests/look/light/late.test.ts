@@ -18,7 +18,7 @@ const answer = (q: Ask, count: number, age: number | undefined): unknown => { co
 test('a late answer about the lamps before does not touch the lamps of now', () => {
   const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
   const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow] = Still.all as [Still], eye = new THREE.Vector3(), bakes = (): Ask[] => slow.asked.filter((q) => q.do === 'bake'), opens = (): Ask[] => slow.asked.filter((q) => q.do === 'open');
-  light.daylight(1); light.follow(eye, .016); const first = bakes()[0]!; expect(first.which).toBe('coarse');
+  light.daylight(5); light.follow(eye, .016); const first = bakes()[0]!; expect(first.which).toBe('coarse');
   light.relit([], lamps(8)); slow.onmessage!({ data: answer(first, 3, opens()[0]!.age) });
   expect(light.burns.length, 'one number for each lamp of now').toBe(8);
   // and the light goes on: it asks for the new lamps, and takes what comes
@@ -55,4 +55,20 @@ describe('a lamp in somebody\'s hand', () => {
     light.carry(1, 4, 1.5, 4); light.carry(1, 5, 1.5, 4); expect(rounds()).toHaveLength(n); saw(1); light.carry(1, 5.5, 1.5, 4); expect(rounds()).toHaveLength(n + 1); expect(rounds().at(-1)!.at).toEqual([5.5, 1.5, 4]); saw(1); light.carry(1, 5.6, 1.5, 4); expect(rounds()).toHaveLength(n + 1);
     expect([stepAt(3), stepAt(20), stepAt(40)]).toEqual([.2, .5, 1]);
   });
+});
+
+test('lists that come while the slow thread works wait for its answer, and only the last of them is sent', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
+  const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow, quick] = Still.all as [Still, Still], eye = new THREE.Vector3(), of = (w: Still, what: string): Ask[] => w.asked.filter((q) => q.do === what);
+  light.daylight(5); light.follow(eye, .016); const first = of(slow, 'bake')[0]!; for (const n of [5, 6, 7]) light.relit([], lamps(n)); light.relit([], lamps(8)); light.follow(eye, .016);
+  expect(of(slow, 'open').length, 'it is at work').toBe(1); expect(of(quick, 'open').map((q) => q.lamps!.length / 8), 'one list a picture').toEqual([3, 8]);
+  slow.onmessage!({ data: answer(first, 3, of(slow, 'open')[0]!.age) }); for (let i = 0; i < 60 && of(slow, 'bake').length < 2; i++) light.follow(eye, .016);
+  expect(of(slow, 'open').map((q) => q.lamps!.length / 8)).toEqual([3, 8]); expect(slow.asked.map((q) => q.do + (q.which ?? '')).slice(-2)).toEqual(['open', 'bakecoarse']);
+});
+
+test('a lamp that is out by day stays out when a district comes in, and a new one there is not lit first', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
+  const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow] = Still.all as [Still], eye = new THREE.Vector3(); light.daylight(5); light.follow(eye, .016);
+  const { nx, ny, nz } = light.grids.coarse.block; slow.onmessage!({ data: { ...(answer(slow.asked.find((q) => q.do === 'bake')!, 3, slow.asked[0]!.age) as object), airy: new Uint8Array(nx * ny * nz).fill(230), low: [-nx / 2, -ny / 2, -nz / 2] } }); expect(Math.max(...light.burns)).toBeLessThan(.5);
+  light.relit([], [...lamps(5), { ...lamps(1)[0]!, at: [9, 2, 0], inside: true }]); expect(Math.max(...light.burns.slice(0, 5))).toBeLessThan(.5); expect(light.burns[5], 'in a room no daylight reaches').toBe(1);
 });

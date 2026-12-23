@@ -97,29 +97,44 @@ export class CityLight extends THREE.Light {
     this.quick = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     this.worker.onmessage = this.quick.onmessage = ({ data }) => {
       // (worked out for the lamps before these: it would leave some of them without a number, and what they light black)
-      if (data.age !== this.age && data.did !== 'roofs') { if (data.did === 'bake') this.busy = false; return; }
+      // (but the grids go by the place and not by a lamp's number: those worked out for the list before are far better than none)
+      const old = data.age !== this.age; if (old && data.did === 'round') return;
       if (data.did === 'roofs') this.roofed?.(data);
       else if (data.did === 'round') this.near.saw(data.lamp, data.map);
-      else { this.busy = false; this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.airy) this.airy = { sky: data.airy, low: data.low }; if (data.open) { this.open = data.open; this.settle(); } }
+      else { this.busy = false; this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.airy) this.airy = { sky: data.airy, low: data.low }; if (data.open && !old) { this.open = data.open; this.settle(); } }
     };
     const boxes = upright(solids); this.worker.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list, quick: true } satisfies Ask);
   }
   /** the rain's map: ask for it, and who takes it (rain.ts) */
   roofed?: (r: Roofs) => void;
   roofs(x: number, y: number, z: number, lean: [number, number]): void { this.send({ do: 'roofs', at: [x, y, z], lean }); }
-  private send(q: Ask): void { if (q.do !== 'round' && q.do !== 'roofs') this.worker.postMessage(q); if (q.do !== 'bake') this.quick.postMessage(q); }
+  /** (a thread that is still to get the new list gets with it what is told here) */
+  private send(q: Ask): void { if (q.do === 'round' && this.next && !this.next.boxes) this.hands(); /* (it asks by the new list's numbers) */ const told = q.do === 'boxes' || q.do === 'set'; if (q.do !== 'round' && q.do !== 'roofs' && !(told && this.next)) this.worker.postMessage(q); if (q.do !== 'bake' && !(told && this.next && !this.next.boxes)) this.quick.postMessage(q); }
   /** the hour, the power or the walls changed: both grids are made again, one after the other */
   again(): void { this.stale = { fine: true, coarse: true }; }
-  /** other lamps, and other things in their way: a part of the city has come in or gone. Both grids are made again */
-  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.blank = true; this.near.set(list); this.worker.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
+  /** Other lamps, and other things in their way: a part of the city has come in or gone. Both grids are made again. The threads get the list with the next picture, and the slow one not before it has answered: on the way
+   *  into a district six lists came in ten seconds, each threw away what was being worked out for the one before, and he stood in the wrong light all that time */
+  relit(solids: readonly Turned[], lamps: readonly Source[]): void {
+    const list = pack(lamps), spot = (l: Source): string => l.at.join(), was = new Map(this.lamps.map((l, i) => [spot(l), i])), { burns, levels } = this, day = this.day.value as number;
+    // (as bright as it was a moment ago; and a lamp nobody had yet goes by the sky that stood open there before. All of them burned here, at noon too, until the slow thread had answered)
+    this.burns = Float32Array.from(lamps, (l) => { const i = was.get(spot(l)); return i !== undefined ? burns[i]! : l.inside || !this.airy ? 1 : burning(this.opens({ x: l.at[0], y: l.at[1], z: l.at[2] }), day); });
+    this.levels = Float32Array.from(lamps, (l) => levels[was.get(spot(l)) ?? -1] ?? 1); this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.next = { solids, list, boxes: null };
+  }
+  private next: { solids: readonly Turned[]; list: Float32Array; /** once the quick thread has it */ boxes: Float32Array | null } | null = null;
+  /** the list goes to the threads: once a picture, before anything is asked of them */
+  private hands(): void {
+    const { next, age, grids: { fine: { block: fine }, coarse: { block: coarse } } } = this; if (!next) return;
+    if (!next.boxes) { next.boxes = upright(next.solids); this.quick.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list, quick: true } satisfies Ask); }
+    if (!this.busy) { this.worker.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list } satisfies Ask); this.next = null; this.blank = true; this.again(); }
+  }
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
-  rebuilt(solids: readonly Turned[], where: readonly number[]): void { this.send({ do: 'boxes', boxes: upright(solids), where }); this.near.forget(where); this.again(); }
+  rebuilt(solids: readonly Turned[], where: readonly number[]): void { const { next } = this, boxes = upright(solids); this.send({ do: 'boxes', boxes, where }); if (next) { next.solids = solids; if (next.boxes) next.boxes = boxes; } this.near.forget(where); this.again(); }
 
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3, dt: number, flicker?: (lamp: number) => number): void {
     const { fine, coarse } = this.grids, f = fine.block, c = coarse.block, t = performance.now();
-    this.near.follow(eye, dt, this.power, (l) => this.burns[l] * this.levels[l] * (flicker?.(l) ?? 1)); linesFollow(eye); fine.follow(eye, dt);
-    for (const g of [fine, coarse]) if (g.busy) { if (g.step() && !this.stale.fine && !this.stale.coarse && !this.busy) for (const w of this.waiting.splice(0)) w(); break; }
+    this.hands(); this.near.follow(eye, dt, this.power, (l) => this.burns[l] * this.levels[l] * (flicker?.(l) ?? 1)); linesFollow(eye); fine.follow(eye, dt);
+    for (const g of [fine, coarse]) if (g.busy) { if (g.step() && !this.stale.fine && !this.stale.coarse && !this.busy && !this.next) for (const w of this.waiting.splice(0)) w(); break; }
     this.took.write = Math.max(this.took.write * 0.995, performance.now() - t);
     // the fine grid's middle, in whole steps of six cells
     const snap = (v: number, n: number): number => Math.round(v / f.cell / 6) * 6 - n / 2, low: [number, number, number] = [snap(eye.x, f.nx), snap(eye.y, f.ny), snap(eye.z, f.nz)];

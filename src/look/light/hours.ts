@@ -61,8 +61,9 @@ export function hourAt(clock: number): Hour {
   const turn = i === n - 1 ? (t < 0.5 ? a.bearing : b.bearing) : mix(a.bearing, b.bearing, t);
   return { bearing: turn, height: mix(a.height, b.height, t), sun: c(a.sun, b.sun), sky: c(a.sky, b.sky), ground: c(a.ground, b.ground), zenith: c(a.zenith, b.zenith), skyline: c(a.skyline, b.skyline), glow: c(a.glow, b.glow), haze: mix(a.haze, b.haze, k), clear: [mix(a.clear[0], b.clear[0], k), mix(a.clear[1], b.clear[1], k)], tint: c(a.tint, b.tint), thrown: mix(a.thrown, b.thrown, k), round: c(a.round, b.round), over: mix(a.over, b.over, k), day: grey(c(a.sky, b.sky)), lens: [1, 1, 1], air: c(a.air, b.air), mist: mix(a.mist, b.mist, k), seen: mix(a.seen, b.seen, k), home: mix(a.home, b.home, k), film: mix(a.film, b.film, k) };
 }
-/** Does a lamp burn, 0 to 1, where so much of the sky is open on so bright a day? Out in the daylight of an upper street, lit in the deep at the same hour. */
-export const DAYLIGHT = [0.5, 1.0] as const;
+/** Does a lamp burn, 0 to 1, where so much of the sky is open on so bright a day? Out in the daylight of an open market, lit in a lane between high houses and in the deep at the same hour.
+ *  (The lamps of the lanes see 0.23 to 0.37 of the sky, those of the open market 0.47 and more. With the lanes' own out too, their counters stood black at noon) */
+export const DAYLIGHT = [1.5, 2.4] as const;
 export function burning(open: number, day: number): number { const t = Math.min(1, Math.max(0, (Math.max(0, open) * day - DAYLIGHT[0]) / (DAYLIGHT[1] - DAYLIGHT[0]))); return 1 - t * t * (3 - 2 * t); }
 /** so much open sky round the eye (CityLight.opens): none of the day's film at the first, all of it at the second. The bottom of the deep has 0.07, a street ten metres wide between houses of sixteen 0.19 */
 export const OPEN = [0.1, 0.22] as const;
