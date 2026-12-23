@@ -30,7 +30,7 @@ export const AGREED = {
   12: { stories: 0, why: 'no side story is asked. The script gives it none. (If one is found for it after all, this line goes)' },
   13: { ways: 1, why: 'one way on foot is enough. The station is a secret, behind the warm wall; its second way, mission 11\'s path, comes with the next join of the city' },
   14: { stories: 0, why: 'no side story is asked. The script gives it none; it gets a small evening happening of its own instead, which is not counted here' },
-  23: { ways: 1, stories: 0, why: 'one way on foot is enough. Only one neighbour, the Hanging Village, can be reached on foot in this city. And no side story is asked: the script gives it none. The Tenth Family plays in a freight yard 350 m below it' },
+  23: { ways: 1, stories: 0, why: 'one way on foot is enough, the stair up from the Hanging Village. And no side story is asked: the script gives it none. The Tenth Family plays in a freight yard 350 m below it' },
 };
 /** what is missing, from the numbers alone: [for "open", for "finished"] */
 export function lacks(d) {
@@ -146,7 +146,7 @@ async function read(n, last, text, bare) {
         d.rares.push(...z.rares.map((r) => r.name)); if (names.has('conductor')) d.rares.push('The Conductor'); d.jobs += z.jobs.length; d.quiet += z.jobs.filter((j) => j.work || j.deed).length;
         d.views += z.finds?.views?.length ?? 0; d.finds += z.finds?.hidden?.length ?? 0;
         d.shops.push(...['smith', 'trader', 'bench', 'tailor'].filter((i) => has(i, i === 'smith'))); d.food.push(...['cook', 'noodles', 'tea'].filter((i) => has(i, i === 'cook')));
-        d.plays.push(...(z.races ?? []).map(() => 'race'), ...(z.rounds ?? []).map(() => 'rivets'), ...(z.breaths ?? []).map(() => 'breathing'), ...(z.lamps ?? []).map(() => 'lamps'), ...(z.chases ?? []).map(() => 'rival'), ...(z.hoists ?? []).map(() => 'bowls'), ...(z.arena ? ['arena'] : []), ...(z.tables ?? []).map((t) => t.game), ...(z.levers ?? []).map((l) => l.id), ...(names.has('radio-set') ? ['radio'] : []), ...(names.has('coil-hook') ? ['coil'] : []));
+        d.plays.push(...(z.races ?? []).map(() => 'race'), ...(z.rounds ?? []).map(() => 'rivets'), ...(z.breaths ?? []).map(() => 'breathing'), ...(z.lamps ?? []).map(() => 'lamps'), ...(z.sorting ?? []).map(() => 'sorting'), ...(z.chases ?? []).map(() => 'rival'), ...(z.hoists ?? []).map(() => 'bowls'), ...(z.arena ? ['arena'] : []), ...(z.tables ?? []).map((t) => t.game), ...(z.levers ?? []).map((l) => l.id), ...(names.has('radio-set') ? ['radio'] : []), ...(names.has('coil-hook') ? ['coil'] : []));
       }
       if (!bare) try { const p = (await peoples[x.id]?.())?.people; if (p) { const all = [...p.stands, ...p.rounds]; d.people += all.length; d.hours += all.filter((q) => q.hours).length; } else if (c.id === 'night-market') d.hours = null; } catch (e) { d.wrong.push('people: ' + String(e?.message ?? e).slice(0, 140)); }
     }

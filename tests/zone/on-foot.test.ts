@@ -5,7 +5,7 @@ import { expect, it } from 'vitest';
 import { CARDS } from '../../src/zone/city/district';
 import { doors, long, road } from '../../src/zone/city/road';
 
-const OWED: readonly string[] = ['engine-row'];
+const OWED: readonly string[] = [];
 const open = CARDS.filter((c) => c.open), gates = doors(CARDS, () => false), spot = (id: string, name: string) => CARDS.find((c) => c.id === id)!.spots[name]!.at;
 it('from the square he can walk to every open district that isn\'t owed', () => {
   const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) for (const { to } of gates.get(todo.pop()!) ?? []) if (!seen.has(to)) { seen.add(to); todo.push(to); }
@@ -16,7 +16,8 @@ it('the way to Red Door goes round the locked tower and down the public stair, a
   const a = spot('dragon-gate', Object.keys(CARDS.find((c) => c.id === 'dragon-gate')!.stops!)[0]!), b = spot('red-door', 'stop'), there = road(a, b, CARDS, gates)!, ids = there.map((d) => d.to);
   expect(ids.slice(-3)).toEqual(['station-road-north', 'stair-to-red-door', 'red-door']); expect(ids).not.toContain('goodnight-bridge'); expect(ids.some((id) => id === 'letter-walk' || id === 'tower-walk'), ids.join()).toBe(true);
   expect(road(b, a, CARDS, gates)!.map((d) => d.to).reverse().slice(0, 1)).toEqual(['dragon-gate']); expect(long(a, there, b)).toBeGreaterThan(400);
-  expect(road(a, a, CARDS, gates)).toEqual([]); expect(road(a, spot('engine-row', 'stop'), CARDS, gates), 'nobody can walk there yet').toBe(null);
+  expect(road(a, a, CARDS, gates)).toEqual([]); expect(road(a, spot('engine-row', 'stop'), CARDS, gates), 'one can walk up to the row').not.toBe(null);
+  const without = CARDS.map((c) => (c.id === 'last-stair' ? { ...c, open: undefined } : c)); expect(road(a, spot('engine-row', 'stop'), without, doors(without, () => false)), 'and nobody could without its stair').toBe(null);
 });
 it('a mission\'s lock bars a gate from both sides until it is done', () => {
   const box = (x: number) => ({ min: { x, y: 0, z: 0 }, max: { x: x + 10, y: 5, z: 10 } }), at = { x: 10, y: 0, z: 5 }, way = { at, facing: 0, wide: 3, high: 3 }, card = (id: string, x: number, more: object) => ({ id, name: id, open: true as const, box: box(x), spots: {}, ...more });

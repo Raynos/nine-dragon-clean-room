@@ -10,7 +10,7 @@ import { shapes } from '../../src/districts/engine-row/shapes';
 import { BACK, ENGINES, LIP, ROAD, SHEDS, STAIR, by, type V2 } from '../../src/districts/engine-row/where';
 import { M } from '../../src/metrics';
 import { CARDS } from '../../src/zone/city/district';
-import { Edge, closed } from '../../src/zone/city/edge';
+import { Edge, closed, gateSolid } from '../../src/zone/city/edge';
 import { zone } from '../../src/districts/engine-row/zone';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -33,7 +33,7 @@ function city(): Solid[] {
   return out;
 }
 let place: Place; const from = { x: -225.6, y: ROAD + .1, z: -146 };
-beforeAll(async () => { const s = shapes({ phone: false }); place = new Place(await Physics.create(), { solids: [...city(), ...(process.env.NO_EDGES ? s.ground!.solids.filter((q) => !(q as Solid).edge) : s.ground!.solids)], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries(); }, 60_000);
+beforeAll(async () => { const s = shapes({ phone: false }); place = new Place(await Physics.create(), { solids: [...city(), /* (the stair's gate, as if it were shut: behind it is ../last-stair, which isn't here) */ ...card.ways!.filter((w) => w.to === 'last-stair').map(gateSolid), ...(process.env.NO_EDGES ? s.ground!.solids.filter((q) => !(q as Solid).edge) : s.ground!.solids)], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries(); }, 60_000);
 
 type How = 'runs' | 'jumps' | 'twice' | 'sprints';
 /** from a place, `secs` long the same way (rad): how deep does he fall, and where is he then */

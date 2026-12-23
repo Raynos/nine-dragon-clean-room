@@ -11,6 +11,7 @@ import { lampAt } from '../../src/districts/engine-row-last/dressing';
 import { people } from '../../src/districts/engine-row-last/people';
 import { PLAN, RAILS } from '../../src/districts/engine-row-last/plan';
 import { shapes, solidsOf } from '../../src/districts/engine-row-last/shapes';
+import { solids as stair } from '../../src/districts/last-stair/plan';
 import { EDGE, FRONTS, HOUSES, MOUTH, PAIRS, ROAD, SOUTH, WAY, WEST, edgeAt, faceAt, frontAt, type V2 } from '../../src/districts/engine-row-last/where';
 import { zone } from '../../src/districts/engine-row-last/zone';
 import { doorPlan } from '../../src/look/doors/doors';
@@ -57,7 +58,7 @@ describe('its edge', () => {
   let place: Place; const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
   beforeAll(async () => {
     const city: Solid[] = HOUSES.map((h) => box(-198, faceAt((h.north + h.south) / 2), 390, h.top, h.north, h.south)); for (let z = -199.3; z < -159; z += .5) city.push(box(z < -194.3 ? -191.3 : z > -166 ? -188.75 : -192, edgeAt(Math.min(z + .25, -159.01)) + .1, 396, ROAD, z, Math.min(z + .5, -158.9)));
-    place = new Place(await Physics.create(), { solids: [...city, ...card.ways!.map(gateSolid), ...(process.env.NO_EDGES ? shapes({ phone: false }).ground!.solids.filter((q) => !(q as Solid).edge) : shapes({ phone: false }).ground!.solids)], anchors: [], updrafts: [], labels: [], spawn: { x: -187, y: ROAD + .1, z: -183 } }); place.phys.step(); place.phys.refreshQueries();
+    place = new Place(await Physics.create(), { solids: [...city, /* the rock behind the last house, the narrow stair's top landing, and what the way up to the row has on them */ box(-216, -188.75, 396, ROAD, -166.05, -157), box(-183.5, -177.9, 399.6, 400.06, -165.52, -164.02), /* (and a floor for the flight that leads down from it) */ box(-180.45, -179.1, 398, 399.9, -172, -165.52), ...stair(), ...card.ways!.map(gateSolid), ...(process.env.NO_EDGES ? shapes({ phone: false }).ground!.solids.filter((q) => !(q as Solid).edge) : shapes({ phone: false }).ground!.solids)], anchors: [], updrafts: [], labels: [], spawn: { x: -187, y: ROAD + .1, z: -183 } }); place.phys.step(); place.phys.refreshQueries();
   }, 60_000);
   /** how deep he falls who goes that way for a while, jumping */
   const falls = (x: number, z: number, a: number, how: 'jumps' | 'twice' | 'sprints', y = ROAD + .1): number => {
