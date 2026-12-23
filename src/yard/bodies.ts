@@ -5,6 +5,7 @@ import { Vector3 } from 'three/webgpu';
 import type { Fight } from '../combat/fight';
 import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
+import { angDiff } from '../core/rng';
 import { lukBlow, lukStands, turned } from '../foes/clips/luk';
 import { COUNTED, tsangBlow, tsangStands } from '../foes/clips/tsang';
 import { clockOf, FOE_BLOWS, FOE_CLIPS, STANDS } from '../foes/clips';
@@ -126,6 +127,7 @@ export class FoeBody {
   }
   /** the next man in the same body: of the same kind, somewhere else, and with nothing of what was done to the last one (foes/m1.ts makes its bodies beforehand) */
   /** the blow he was last seen at, when, and how often running he has struck it */ private acted: Foe['act'] = null; private actedAt = -9; private turns = 0;
+  /** how far he is drawn turned into his run (radians) */ private into = 0;
   takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; this.kneels = 0; this.st.leads = undefined; return this; }
   private readonly life = { phase: 0, heat: 0 };
   /** what one of the newer kinds holds */
@@ -204,6 +206,9 @@ export class FoeBody {
       st.hookTarget = act.tell.to ?? { x: hero.x, y: hero.y + 1.2, z: hero.z };
       st.face = told ? FACES.wind : FACES.blow;
     }
+    // (whoever runs in his blow is drawn turned the way he runs, and squares up to him for the last of it; what the rules know of his facing stays)
+    const left = act && !act.tell.struck ? act.tell.strikeAt - f.fight.time : 0, runs = st.clip && left > 0 && Math.hypot(f.vel.x, f.vel.z) > 2 && FOE_BLOWS[st.clip.name]?.runs;
+    const into = runs ? Math.max(-1.45, Math.min(1.45, angDiff(f.facing, Math.atan2(f.vel.x, f.vel.z)))) * Math.min(1, Math.max(0, left - 0.1) / 0.2) : 0; this.into += (into - this.into) * Math.min(1, dt * 16); if (Math.abs(this.into) > 0.01) st.facing += this.into;
     if ((f.kind.id as string) === 'luk') this.luk(f, st, dt); else if ((f.kind.id as string) === 'tsang') this.tsang(f, st);
     emptyHands(this.body, true); this.body.update(dt, st);
     if (this.thing?.follow) { this.body.group.updateMatrixWorld(true); this.thing.follow(st.clip?.u ?? 0); }
