@@ -32,7 +32,7 @@ vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Te
 /** so many pieces of one district are leapt at in the everyday run, spread over all of it: with 24 the run took 189 s */
 const LEAPS = 3;
 /** Open, and their edges are not laid yet: said aloud, and not red. Whoever lays them takes the name out; a name too many does no harm */
-const OWED = ['hanging-village'];
+const OWED: readonly string[] = [];
 /** m round the district's box that stand as well */
 const ROUND = 25, { env } = process, path = env.CITY ?? `.vite/films/${now.file.split('/').pop()!}`, EDGES = 'src/zone/city/edges', DIR = `${EDGES}/${now.city}`, only = env.ONLY?.split(',');
 const rows: Record<string, readonly Row[]> = Object.fromEntries((existsSync(DIR) ? readdirSync(DIR) : []).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8')) as Row[]]));
