@@ -34,6 +34,9 @@ it('no leap takes him out between the cloths, from the steps or from the beams',
   const e = goes(LONG - 6, 0, rise(LONG) + .1, SOUTH, 3, true); if (e.s > LONG || e.low < 0) out.push(`the end: ${JSON.stringify(e)}`);
   expect(out, out.join('\n')).toEqual([]);
 }, 170_000);
+it('whoever comes in on foot finds both gangs there: none stands within 25 m of the way in, where they would not appear before his eyes', () => {
+  const [x, y, z] = spot(-.6, 0); for (const c of zone.camps) for (const p of [c.mark, ...c.bands.flat().map((f) => f.at)]) expect(Math.hypot(p.x - x, p.y - y, p.z - z), c.id).toBeGreaterThan(27);
+});
 it('gang and patrol stand on the steps, clear of all that is solid, and never within 7 m of each other', () => {
   const clear = (p: { x: number; y: number; z: number }): number => Math.min(...Array.from({ length: 12 }, (_, i) => place.phys.cast(p.x, p.y + .9, p.z, Math.sin(i * Math.PI / 6), 0, Math.cos(i * Math.PI / 6), 3)?.t ?? 3));
   const down = (p: { x: number; y: number; z: number }): number => place.phys.cast(p.x, p.y + 1, p.z, 0, -1, 0, 3)?.t ?? 9, [patrol, night] = zone.camps as [Camp, Camp], ways = Array.from({ length: 21 }, (_, i) => i / 20);
