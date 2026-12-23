@@ -2,7 +2,8 @@
 // game. `again`: the page is closed first, and opened out of the save the part before has left.
 const KEYS = 'tests/one/m10-keys.ts';
 export const part = (mission, name, from, to, secs, again = true) => [name, secs, async (w) => {
-  if (again) {
+  if (!again) { if (!(await w.open(undefined, 120))) return; const v = await w.until((q) => q.phase === 'on', 30); w.check(`he stands in ${from}`, v.beat === from, `in ${v.beat}`); }
+  else {
     await w.p.evaluate((q) => { dispatchEvent(new Event('pagehide')); location.href = q; }, `?m=${mission}&mute=1`).catch(() => {}); await w.wait(500);
     const v = await w.until((q) => q.ready && q.phase === 'on', 60); if (!w.check(`opened again, he stands in ${from}`, v.beat === from, `in ${v.beat}, ${w.text(v)}`)) return;
   }
