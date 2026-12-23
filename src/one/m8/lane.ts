@@ -18,6 +18,10 @@ export const LANE = { slip: 14.5, lift: 26.6, end: 33.4, beam: 11.8, guards: 21 
 /** The lamps in the order he comes to them. They are drawn by whoever plays it, for they go out before the coffin and come on behind it */
 export const LAMPS: readonly Vec[] = [V(-1.45, 3, 11.5), V(1.45, 3, 6.5), V(-1.45, 3, 1.5), V(1.45, 4, -4.5), V(-1.2, 4, -12.7), V(6.5, 4, -9.75), V(14, 4, -12.85), V(19.5, 4, -9.75), V(25, 4, -12.85), V(31, 4.9, -9.75)];
 
+/** what throws the light of the four nearest: in the place from its first picture on, dark, and only turned up and down (src/look/light/same-lamps.ts) */
+export const THROWS = ['a lamp of the lane 1', 'a lamp of the lane 2', 'a lamp of the lane 3', 'a lamp of the lane 4'] as const;
+const thrown = (name: string): THREE.PointLight => { const l = new THREE.PointLight(0xffa858, 0, 9, 1.7); l.name = name; l.castShadow = false; return l; };
+
 export const lane: BuildPlace = async () => {
   const s = new Set4(), { shape } = s, r = dice(808);
   // the ground: paving, six steps, paving, five steps, and the place before the wall
@@ -35,7 +39,7 @@ export const lane: BuildPlace = async () => {
     shape.tube([[x0, y0, z0], [(x0 + x1) / 2, (y0 + y1) / 2 - 0.22, (z0 + z1) / 2], [x1, y1, z1]], 0.012, P.iron, 4); for (let i = 1; i < 6; i++) { const k = i / 6, x = x0 + (x1 - x0) * k, z = z0 + (z1 - z0) * k, y = y0 + (y1 - y0) * k - 0.88 * k * (1 - k), wide = Math.abs(x1 - x0) > 1 ? [0.17, 0.008] : [0.008, 0.2]; shape.box([x - wide[0], y - 0.75 - 0.25 * r(), z - wide[1]], [x + wide[0], y, z + wide[1]], { scan: 'plain', tint: [0.72, 0.7, 0.65], wet: 0 }); }
   }
   return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [], wet: 0.25, lights: { clock: 6.4, open: 0.8 },
+    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: THROWS.map(thrown), wet: 0.25, lights: { clock: 6.4, open: 0.8 },
     marks: { start: mark(0.4, 0, 11.2) }, box: { min: V(-4, -0.5, -18), max: V(36, 4, 16) },
   };
 };

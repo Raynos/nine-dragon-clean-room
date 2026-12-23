@@ -8,7 +8,7 @@ import type { Controls, MoveAction } from '../../actors/mover';
 import { YUN } from '../m4/folk';
 import { ROLES } from '../m3/folk';
 import { Standing } from '../standing';
-import { LAMPS, LANE } from './lane';
+import { LAMPS, LANE, THROWS } from './lane';
 
 type Hand = Controls & { isHeld(a: MoveAction | 'interact'): boolean };
 const QUIET = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false } as unknown as Hand;
@@ -26,16 +26,16 @@ function boxOf(): THREE.Group {
 }
 /** The lane's lamps. Before him they go out, one after the other, and when it has gone by they are lit again. Only the four nearest throw light */
 class Lights implements Extra {
-  private readonly on = LAMPS.map(() => 1); private readonly throws = Array.from({ length: 4 }, () => new THREE.PointLight(0xffa858, 0, 9, 1.7)); private readonly shades: THREE.Mesh[]; private readonly c = new THREE.Color();
+  private readonly on = LAMPS.map(() => 1); private readonly throws: THREE.PointLight[]; private readonly shades: THREE.Mesh[]; private readonly c = new THREE.Color();
   constructor(private readonly game: Game, private readonly at: () => { x: number; z: number }) {
-    const geo = new THREE.SphereGeometry(0.17, 14, 10); geo.scale(1, 1.25, 1); this.shades = LAMPS.map((p) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicNodeMaterial({ color: 0xffffff })); m.position.set(p.x, p.y, p.z); game.scene.add(m); return m; }); game.scene.add(...this.throws); game.extras.add(this);
+    const geo = new THREE.SphereGeometry(0.17, 14, 10); geo.scale(1, 1.25, 1); this.shades = LAMPS.map((p) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicNodeMaterial({ color: 0xffffff })); m.position.set(p.x, p.y, p.z); game.scene.add(m); return m; }); this.throws = THROWS.map((n) => game.scene.getObjectByName(n) as THREE.PointLight); game.extras.add(this);
   }
   draw(dt: number): void {
     const p = this.at(), way = (q: { x: number; z: number }): number => (q.z > -9 && q.x < 2 ? 12 - q.z : 24 + q.x), him = way(p);
     LAMPS.forEach((q, i) => { const d = way(q) - him, want = d < 5.5 && d > -4.5 ? 0 : 1; this.on[i] += (want - this.on[i]) * Math.min(1, dt * (want ? 2.2 : 5)); const k = this.on[i]; (this.shades[i].material as THREE.MeshBasicNodeMaterial).color.copy(this.c.setRGB(0.1 + 2.3 * k, 0.09 + 1.35 * k, 0.08 + 0.6 * k)); });
     const near = LAMPS.map((q, i) => ({ q, i, d: Math.hypot(q.x - p.x, q.z - p.z) })).sort((a, b) => a.d - b.d).slice(0, 4); near.forEach(({ q, i }, j) => { this.throws[j].position.set(q.x, q.y - 0.25, q.z); this.throws[j].intensity = 11 * this.on[i]; });
   }
-  stop(): void { this.game.scene.remove(...this.shades, ...this.throws); }
+  stop(): void { this.game.scene.remove(...this.shades); for (const l of this.throws) l.intensity = 0; }
 }
 
 export const carry: Beat = ({ game, fresh }) => {

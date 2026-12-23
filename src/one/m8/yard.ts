@@ -14,6 +14,9 @@ import { P, type Paint } from '../m4/paints';
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });
 /** half the yard's width and length; where he stands, his trough, its pipe, and where a sword may come down */
 export const YARD = { hx: 8.4, hz: 9.4, at: V(0, 0, -1.6), trough: V(0, 0, -6.9), pipe: V(2.25, 0, -7.55), spots: [V(-6, 0, 5.4), V(6, 0, 5.4), V(-6.6, 0, -2.4), V(6.6, 0, -2.4)] } as const;
+/** the fire of the coil that comes down: it stands there from the first picture on, dark (src/look/light/same-lamps.ts) */
+export const FIRE = 'the fire of the coil';
+const fire = (): THREE.PointLight => { const l = new THREE.PointLight(0xff8038, 0, 9, 1.6); l.name = FIRE; l.castShadow = false; return l; };
 /** the smoke of stage three: how much light there is to see it by, 0 none of it, and its clock */
 export const SMOKE = { mesh: null as THREE.Object3D | null, light: { value: 0 }, time: { value: 0 }, high: { value: 0 } };
 /** the one that comes down burning, by name; and the water in the trough */
@@ -89,7 +92,7 @@ export const yard: BuildPlace = async () => {
   // (without light it would be black and still stand there: it has to thin out as well)
   { const m = smoke.mesh.material as any; m.opacityNode = m.opacityNode.mul(light); }
   return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [...coils(), water, wisps.mesh, smoke.mesh], wet: 0.012, lights: { clock: 18.35, bearing: 292, open: 1, faces: 1.1 },
+    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [...coils(), water, wisps.mesh, smoke.mesh, fire()], wet: 0.012, lights: { clock: 18.35, bearing: 292, open: 1, faces: 1.1 },
     marks: { start: mark(0, 0, 5.6), after: mark(0.7, 0, -4.7), shek: { at: YARD.at, facing: 0 }, trough: { at: YARD.trough, facing: Math.PI } }, box: { min: V(-hx, -0.5, -hz), max: V(hx, 2, hz) },
   };
 };

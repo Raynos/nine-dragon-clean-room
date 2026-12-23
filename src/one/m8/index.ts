@@ -19,17 +19,17 @@ import { lane } from './lane';
 import { Ends, Enters, keeper, lamp, temple, unbuilt } from './staged';
 import { StrapView } from './strap';
 import { street } from './street';
-import { FALLS, SMOKE, WATER, YARD, yard } from './yard';
+import { FALLS, FIRE, SMOKE, WATER, YARD, yard } from './yard';
 
 const LEVEL = 8;
 /** What the air of the yard does: a little ash always, and in the last part all of it, with the coil that came down burning on the stones */
 class Air implements Extra {
   /** 0 as ever, 1 white */ thick = 0; to = 0; private t = 0; private falls = -1; private readonly n = 420; private readonly flakes: THREE.InstancedMesh; private readonly at: Float32Array; private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly e = new THREE.Euler(); private readonly p = new THREE.Vector3(); private readonly s = new THREE.Vector3();
-  private readonly coil: THREE.Object3D; private readonly home: THREE.Vector3; private readonly fire = new THREE.PointLight(0xff8038, 0, 9, 1.6);
+  private readonly coil: THREE.Object3D; private readonly home: THREE.Vector3; private readonly fire: THREE.PointLight;
   constructor(private readonly game: Game) {
     const flake = new THREE.MeshStandardNodeMaterial({ color: 0xb9b4ac, roughness: 1, side: THREE.DoubleSide }); this.flakes = new THREE.InstancedMesh(new THREE.CircleGeometry(0.016, 5), flake, this.n); this.flakes.frustumCulled = false; this.at = new Float32Array(this.n * 4);
     for (let i = 0; i < this.n; i++) { this.at[i * 4] = (Math.random() - 0.5) * 2 * YARD.hx; this.at[i * 4 + 1] = Math.random() * 5; this.at[i * 4 + 2] = (Math.random() - 0.5) * 2 * YARD.hz; this.at[i * 4 + 3] = Math.random() * 6.28; }
-    this.coil = game.scene.getObjectByName(FALLS)!; this.home = this.coil.position.clone(); game.scene.add(this.flakes, this.fire); game.extras.add(this);
+    this.coil = game.scene.getObjectByName(FALLS)!; this.home = this.coil.position.clone(); this.fire = game.scene.getObjectByName(FIRE) as THREE.PointLight; game.scene.add(this.flakes); game.extras.add(this);
   }
   comes(): void { this.to = 1; this.falls = 0; }
   clears(): void { this.to = this.thick = 0; this.falls = -1; this.coil.position.copy(this.home); this.coil.rotation.set(0, 0, 0); this.coil.scale.setScalar(1.9); this.fire.intensity = 0; }
@@ -41,7 +41,7 @@ class Air implements Extra {
     for (let i = 0; i < shown; i++) { const j = i * 4, a = at[j + 3]; at[j + 1] -= dt * (0.32 + 0.1 * Math.sin(a * 5)); if (at[j + 1] < 0.02) at[j + 1] = 5; const w = this.t * 0.7 + a; q.setFromEuler(e.set(w * 1.3, w, a)); p.set(at[j] + 0.25 * Math.sin(w), at[j + 1], at[j + 2] + 0.25 * Math.cos(w * 0.8)); this.flakes.setMatrixAt(i, m.compose(p, q, s.setScalar((0.6 + 0.5 * Math.sin(a * 3) ** 2) * Math.min(1, p.distanceTo(this.game.camera.position) / 2.5)))); }
     this.flakes.instanceMatrix.needsUpdate = true;
   }
-  stop(): void { this.game.scene.remove(this.flakes, this.fire); }
+  stop(): void { this.game.scene.remove(this.flakes); this.fire.intensity = 0; }
 }
 const airOf = once((game: Game) => new Air(game));
 
