@@ -20,13 +20,15 @@ const SEES = () => {
 async function beat(w, id, secs, does) {
   const e = () => w.e, sees = () => w.p.evaluate(SEES).catch(() => null); let s = await sees();
   if (!s || s.beat !== id) { w.say(`   the page is at ${s?.beat ?? 'nothing'}: opened at ${id}`); if (!(await w.open(`?m=9&at=${id}`))) return false; }
-  const from = Date.now(); let losses = 0, was = false, low = Infinity, talked = 0, walks = false, still = from, place = '', over = false;
+  const from = Date.now(); let losses = 0, was = false, low = Infinity, talked = 0, walks = false, still = from, place = '', over = false, how = '';
   const walk = async (on) => { walks = on; await e().hold('KeyW', on); };
   const turn = async (x, z) => { const a = Math.atan2(-(x - s.x), -(z - s.z)) - s.yaw, by = Math.atan2(Math.sin(a), Math.cos(a)); await e().turn(by); return Math.abs(by); };
   /** goes there; true when he is that near */
   const go = async (x, z, near = 0.4) => { if (Math.hypot(x - s.x, z - s.z) < near) { await walk(false); return true; } await walk((await turn(x, z)) < 0.6); return false; };
   while (Date.now() - from < secs * 1000) {
-    await w.wait(33); s = await sees(); if (s?.phase === 'over') { over = true; break; } if (!s || s.veiled) continue; if (s.beat !== id) { over = true; break; }
+    await w.wait(33); s = await sees(); if (s?.phase === 'over') { over = true; break; }
+    const is = s ? `${s.phase}${s.veiled ? ', covered' : ''}` : 'no place yet'; if (is !== how) { how = is; w.say(`   ${s?.beat ?? id}: ${is}${s?.sledge ? `, the sledge ${s.sledge.t.toFixed(0)} s on its way` : ''}`); }
+    if (!s || s.veiled) continue; if (s.beat !== id) { over = true; break; }
     low = Math.min(low, s.hp); if (s.lost && !was) { losses++; w.say(`   he loses, after ${((Date.now() - from) / 1000).toFixed(0)} s`); } was = s.lost;
     const now = `${s.x.toFixed(1)} ${s.z.toFixed(1)} ${s.hands} ${s.word} ${s.sung?.touches} ${s.gate?.out}`; if (now !== place) { place = now; still = Date.now(); } else if (Date.now() - still > 20_000) { w.say(`   he stands for 20 s: ${JSON.stringify(s)}`); still = Date.now(); }
     if (s.talking) {

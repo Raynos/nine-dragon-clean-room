@@ -9,7 +9,7 @@ export const CANDLES = ['the candles at the gate', 'the candle on the balcony an
 /** those by the gate; the second light: on the balcony, or on the quay below while he is at the gate; and the bag beyond the steel */
 export const AT = { gate: V(-1.75, 0, 1.9), rail: V(-2.2, rail.y + 0.9, rail.z + 0.6), quay: V(2.2, foot.y, steel + 3.2), beyond: V(0.35, foot.y, steel - 3.9) } as const;
 /** how bright */
-const BRIGHT = { gate: 16, rail: 7, quay: 9, beyond: 15 } as const;
+const BRIGHT = { gate: 16, rail: 7, quay: 22, beyond: 15 } as const;
 
 /** the outline of a bundle in a cloth, tied at the top: how wide at what height, both in parts of its height */
 const BUNDLE = [[0, 0], [0.42, 0.01], [0.56, 0.12], [0.58, 0.3], [0.5, 0.52], [0.3, 0.7], [0.12, 0.78], [0.09, 0.83], [0.17, 0.92], [0.2, 1], [0.1, 0.97], [0, 0.93]] as const;
