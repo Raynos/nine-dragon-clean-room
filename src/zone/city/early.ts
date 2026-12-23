@@ -3,7 +3,10 @@
 import now from '../../../pages/city/now.json';
 import places from '../../../pages/city/places.json';
 import { builtCity, fetchCity, type Packed } from '../../page/city-file';
+import { FIRST, away, CARDS, codeOf, whose } from './district';
 import { folder, landFile, waysFile } from './files';
+import { firstAt, MARKS } from './marks';
+import { hasShapes, shapesOf } from './shapes';
 import { undress } from './undress';
 
 export interface Begun { file: Packed; built: ReturnType<typeof builtCity> }
@@ -12,9 +15,16 @@ let on: Promise<Begun> | null = null, /** how much of the file is here, for whoe
 const begins = async (): Promise<Begun> => {
   const file = await fetchCity(now, folder(), (k) => { far = k; }); undress(file); await rest(); const built = builtCity(file, places); return { file, built };
 };
-/** Once the cards are settled (district.ts): what the districts do without is taken out of it */
-export function early(): void {
-  if (on) return; far = 0; on = begins(); on.catch(() => { on = null; }); void import('./open').catch(() => undefined);
+/** What stands round him when he comes in: his own district first, then whoever else is waited for (dress.ts). Their shapes are drawn in a worker, which needs no graphics
+ *  chip, and it was what he waited for longest: 3.3 of 9 s */
+function draws(told: Coming): void {
+  const at = firstAt('start', told) ?? MARKS.start?.at; if (!at) return; const own = whose(at, null), all = CARDS.filter((c) => c.open && (c === own || away(at, c.box) < FIRST)).sort((a, b) => Number(b === own) - Number(a === own) || away(at, a.box) - away(at, b.box));
+  for (const { id } of all) { void codeOf(id).catch(() => undefined); if (hasShapes(id)) void shapesOf(id, { phone: told.phone }).catch(() => undefined); /* (whoever needs them asks again, and hears of it) */ }
+}
+export type Coming = Parameters<typeof firstAt>[1] & { phone: boolean };
+/** Once the cards are settled (district.ts): what the districts do without is taken out of it. `told`: by what name he comes, or where he stood */
+export function early(told?: Coming): void {
+  if (on) return; far = 0; on = begins(); on.catch(() => { on = null; }); if (told) draws(told); void import('./open').catch(() => undefined);
   // (its floors and its land lie in the browser's own store when they are asked for)
   for (const url of [waysFile(now.city), landFile(now.city)]) if (url) void fetch(url).then((a) => a.arrayBuffer()).catch(() => undefined);
 }
