@@ -345,6 +345,8 @@ export const FOES = {
   hot: 12,
   /** or no way to the hero and nothing to throw, for this long; a bolt from up there brings it this much nearer */
   loseNoWay: 6,
+  /** a way that ends so far below him or above him is no way to him (m) */
+  under: 1.6,
   /** (a hero in the middle of a jump has no way to them either: an arrow only counts for that once there has been none for this long, s) */
   loseSure: 1,
   loseShot: 1.5,

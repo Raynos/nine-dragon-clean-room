@@ -22,6 +22,8 @@ export class Director {
   /** foes attacking now */
   get attackers(): number { return new Set(this.tells.filter(tellLive).map((t) => t.foe)).size; }
 
+  /** a blow was turned aside: whoever waits need not wait for the breath between two blows, and begins his, with its whole warning, while the hero strikes back */
+  opens(): void { this.last = -Infinity; }
   ask(foe: Foe, attack: Attack, wind: number, now: number): void {
     this.asks.push({ foe, attack, wind });
     if (!this.since.has(foe)) this.since.set(foe, now);

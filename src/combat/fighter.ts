@@ -92,6 +92,7 @@ export class Fighter {
   /** whom the next press finishes; seconds left in which it is a counter; and the blade held up to turn a blow aside (s left) */
   finish: Foe | null = null;
   counter = 0;
+  /** whose blow it was, if he stood close */ private met: Foe | null = null;
   parrying = 0;
   /** coming down on somebody */
   plunge: { from: number; foe: Foe | null; t: number } | null = null;
@@ -477,7 +478,7 @@ export class Fighter {
     const x = c.x - p.x, y = c.y - p.y, z = c.z - p.z, l = Math.hypot(x, y, z) || 1, d = { x: x / l, y: y / l, z: z / l }, at = { x: p.x + d.x * 0.6, y: p.y, z: p.z + d.z * 0.6 };
     h.facing = Math.atan2(x, z);
     if (near && this.sure?.tell === tell) this.sure = null;
-    this.parrying = near ? 0.1 : RULES.parryShots; this.parryRest = 0; this.counter = RULES.counter; this.quiet = 0;
+    this.parrying = near ? 0.1 : RULES.parryShots; this.parryRest = 0; this.counter = RULES.counter; this.met = near ? foe : null; this.quiet = 0;
     h.stamina = Math.min(M.staminaMax, h.stamina + RULES.parryStamina);
     this.fight.freeze(near ? RULES.parryStop : 2, near ? foe : undefined);
     this.fight.emit({ type: 'parry', tell, at, near, precise: this.fight.time - this.guardedAt <= 0.1 });
@@ -573,7 +574,9 @@ export class Fighter {
       const l = d || 1, lift = move.lift && launchable(f) ? move.lift : 0;
       const standard = move === COUNTER || TECHNIQUES.some((id) => SKILLS[id].move === move);
       const bonus = move === COUNTER && this.hasPerk('red-thread') ? PERKS['red-thread'].counter : 1;
-      const hit = this.land(f, { weapon: a.weapon, move: move.id, base: standard ? WEAPONS.jian.base : w.base, mul: move.mul * sharp * bonus, sure: move === COUNTER, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: a.hit.size === 1 ? move.stop : 0, dx: dx / l, dz: dz / l, at: f.chest });
+      // (among strong foes the counter is for him whose blow it was: whoever only stands beside him takes a part of it)
+      const beside = move === COUNTER && this.met && f !== this.met && f.level >= RULES.counterFrom ? RULES.counterBeside : 1;
+      const hit = this.land(f, { weapon: a.weapon, move: move.id, base: standard ? WEAPONS.jian.base : w.base, mul: move.mul * sharp * bonus * beside, sure: move === COUNTER, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: a.hit.size === 1 ? move.stop : 0, dx: dx / l, dz: dz / l, at: f.chest });
       if (move === SPIKE) {
         f.hurl(0, 0, FLIGHT.fall);
         this.hero.drive(0, 0, FLIGHT.dive);

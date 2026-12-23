@@ -44,6 +44,9 @@ const flight = (down: number) => Math.max(FLIGHT, (HOP + Math.sqrt(HOP * HOP + 2
 /** an arc is live this long */
 const LIVE = 0.1;
 
+/** from this level on a friend begins his blow at once when the hero has turned one aside */
+const ANSWERS = 10;
+
 export class Foe {
   readonly kind: Kind & { id: KindId };
   readonly name: string;
@@ -147,6 +150,7 @@ export class Foe {
     const [share, secs] = FOES.parried[this.rank];
     if (!this.strained(this.most * share * (near ? 1 : 0.4)) && near && this.st !== 'broken') this.reel(secs, true);
     this.mind?.parried?.(near);
+    if (near && this.level >= ANSWERS) this.fight.director.opens();
   }
   private mend(): void { this.sound = FOES.sound[this.rank]; this.strain = 0; this.back(); }
   /** when the hero last did it harm */
@@ -1104,6 +1108,8 @@ export class Foe {
       this.wayT = 0.5 + (this.id % 5) * 0.05;
       this.wayTo = { ...to };
       this.way = nav.lineClear(this.pos, to) ? [{ ...to }] : nav.path(this.pos, to);
+      // (a small roof is no floor of the grid: its way ends on the street below, and there he would stand and be shot at. So it is none)
+      const last = this.way?.at(-1); if (last && Math.abs(last.y - to.y) > FOES.under) this.way = null;
     }
     if (!this.way) { this.noWay += DT; return false; }
     this.noWay = 0;
