@@ -4,16 +4,13 @@ import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
 import { lantern } from './paper';
+import { fringe, turned } from './round';
 
 /** its middle in the hollow; it looks north, to the court */
 export const TEA = { q: -6.5, s: 4.55, turn: 180, wide: 1.9, deep: 0.56, high: 0.88 } as const;
 /** the stove and the bench, from the table's middle */
 const STOVE = { x: 1.25, z: -0.1 } as const, BENCH = { x: -1.75, z: 0.95, half: 0.55 } as const;
 const plain = (r: number, g: number, b: number, wet = 0): Paint => ({ scan: 'plain', tint: [r, g, b], wet }), LINEN = plain(0.5, 0.46, 0.37), CLAY: Paint = { scan: 'plain', tint: [0.13, 0.062, 0.036], wet: 0.1 }, COPPER: Paint = { scan: 'plain', tint: [0.4, 0.2, 0.11], metal: 1, wet: 0.5 }, CHINA = plain(0.55, 0.53, 0.46, 0.7), POLE = plain(0.3, 0.2, 0.09), TEAS = plain(0.13, 0.045, 0.012, 1), EMBER: Paint = { scan: 'plain', tint: [1, 0.24, 0.04], glow: 1.1, wet: 0 };
-/** turned on a wheel: radius and height, from the foot up */
-function turned(s: Shape, rows: readonly (readonly [r: number, y: number])[], paint: Paint, n = 16): void {
-  const at = (i: number, k: number): V3 => { const a = (k / n) * Math.PI * 2, [r, y] = rows[i]!; return [Math.cos(a) * r, y, Math.sin(a) * r]; }; for (let i = 0; i + 1 < rows.length; i++) for (let k = 0; k < n; k++) s.quad(at(i, k + 1), at(i, k), at(i + 1, k), at(i + 1, k + 1), paint);
-}
 const both = (s: Shape, a: V3, b: V3, c: V3, d: V3, p: Paint): void => { s.quad(a, b, c, d, p); s.quad(b, a, d, c, p); };
 /** a bowl without a handle; `full`: tea in it */
 function cup(s: Shape, full: boolean): void { turned(s, [[0.022, 0], [0.024, 0.012], [0.042, 0.045], [0.046, 0.058], [0.042, 0.058], [0.034, 0.03], [0, 0.02]], CHINA, 12); if (full) s.quad([-0.026, 0.05, -0.026], [-0.026, 0.05, 0.026], [0.026, 0.05, 0.026], [0.026, 0.05, -0.026], TEAS); }
@@ -36,7 +33,7 @@ export function tea(s: Shape): void {
     s.lamp({ at: [0, 0.22, 1.05], colour: [1, 0.35, 0.12], power: 2.6, reach: 2.2, kind: 'lamp' });
   });
   // undyed cloth over it all on bamboo, for a house in mourning; it hangs through in the middle, and a corner has come loose
-  const m = 8, top = (i: number, j: number): V3 => { const u = i / m, v = j / 4; return [-1.3 + u * 2.82, 2.72 - v * 0.34 - 0.34 * u * (1 - u), -0.52 + v * 1.55]; }; for (let i = 0; i < m; i++) { for (let j = 0; j < 4; j++) both(s, top(i, j + 1), top(i + 1, j + 1), top(i + 1, j), top(i, j), LINEN); const a = top(i, 4), b = top(i + 1, 4), h = 0.16 + (i % 2) * 0.05 + (i === 0 ? 0.22 : 0); both(s, [a[0], a[1] - h, a[2] + 0.02], [b[0], b[1] - h, b[2] + 0.02], b, a, LINEN); }
+  const m = 8, top = (i: number, j: number): V3 => { const u = i / m, v = j / 4; return [-1.3 + u * 2.82, 2.72 - v * 0.34 - 0.34 * u * (1 - u), -0.52 + v * 1.55]; }; for (let i = 0; i < m; i++) { for (let j = 0; j < 4; j++) both(s, top(i, j + 1), top(i + 1, j + 1), top(i + 1, j), top(i, j), LINEN); } fringe(s, Array.from({ length: m + 1 }, (_, i) => top(i, 4)), 0.17, () => LINEN, (u) => 0.24 * Math.max(0, 1 - u * 6) ** 1.4);
   for (const x of [-1.28, 1.5]) { s.tube([[x, 0, -0.48], [x, 2.75, -0.48]], 0.028, POLE, 6); s.tube([[x, 0, 0.98], [x, 2.42, 0.98]], 0.028, POLE, 6); } s.at([-0.55, 2.26, 0.8], 30, () => lantern(s, 0.3)); s.lamp({ at: [-0.45, 1.75, 0.7], colour: [1, 0.68, 0.36], power: 15, reach: 5.5, kind: 'lamp' });
   // the bench
   s.at([BENCH.x, 0, BENCH.z], 90, () => { const h = BENCH.half; s.box([-h, 0.42, -0.14], [h, 0.47, 0.14], P.planks, { bevel: 0.012 }); for (const x of [-h + 0.12, h - 0.12]) s.box([x - 0.025, 0, -0.11], [x + 0.025, 0.42, 0.11], P.wood, { skip: 'yY' }); });

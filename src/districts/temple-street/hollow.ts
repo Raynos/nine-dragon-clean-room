@@ -1,6 +1,7 @@
 // The hollow itself, in the city's own scans: its columns black with soot, ribs and ceiling, the paved floor under its ash, and the wall of stone doors.
 // The columns and the floor are solid already; what is new and solid stands in SOLID.
 import type { Solid } from '../../core/place';
+import { turned } from './round';
 import { hash2 } from '../../core/rng';
 import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
 import { BACK, BURIAL, CEILING, COLUMN, FRONT, HOUSES, PIECE, RIB, URN, edge } from './where';
@@ -18,12 +19,14 @@ function heap(s: Shape, x: number, z: number, wide: number, deep: number, high: 
   const n = 14, m = 4, at = (k: number, j: number): V3 => { const a = (k / n) * Math.PI * 2, u = j / m, w = 1 + (hash2(seed, k % n) - 0.5) * 0.4; return [x + Math.cos(a) * wide * u * w, 0.018 + high * (1 - u * u) ** 1.5, z + Math.sin(a) * deep * u * w]; };
   for (let j = 0; j < m; j++) for (let k = 0; k < n; k++) s.quad(at(k + 1, j + 1), at(k, j + 1), at(k, j), at(k + 1, j), DRIFT[Math.min(2, m - 1 - j)]!);
 }
+/** ash that has gone out: cold grey, for the coils above colour it warm enough */
+const COLD: Paint = { scan: 'plain', tint: [0.085, 0.072, 0.066], wet: 0 }, FLAKES: readonly Paint[] = [[0.2, 0.24, 0.28], [0.13, 0.155, 0.18], [0.075, 0.085, 0.095]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 }));
 /** Ash that was spilt round a foot: small torn flakes, close together near it and few further out, with two gaps where people walk. No rim and no rings: lit from the side
  *  those looked like a target painted on the floor */
 function spilt(s: Shape, x: number, z: number, from: number, to: number, seed: number): void {
-  for (let i = 0; i < 230; i++) {
+  for (let i = 0; i < 330; i++) {
     const f = (k: number): number => hash2(seed + i * 7, k), a = f(0) * 6.283, d = from + (to - from) * f(1) ** 1.9; if ((Math.abs(((a + 9.1) % 6.283) - 3.14) < 0.34 || Math.abs(((a + 6.4) % 6.283) - 3.14) < 0.24) && d > from + 0.12) continue;
-    const big = (0.03 + 0.1 * f(2) ** 2) * (1.25 - 0.6 * f(1)), n = 5, y = 0.034 + (i % 5) * 0.0012, p = (k: number): V3 => { const b = (k / n) * 6.283 + f(3) * 3, r = big * (0.55 + 0.75 * f(4 + (k % n))); return [x + Math.cos(a) * d + Math.cos(b) * r * 1.5, y, z + Math.sin(a) * d + Math.sin(b) * r]; }, paint = DRIFT[Math.min(2, Math.floor(f(10) * 2.4 + (f(1) < 0.3 ? 0.8 : 0)))]!;
+    const big = (0.016 + 0.052 * f(2) ** 2) * (1.25 - 0.6 * f(1)), n = 5, y = 0.034 + (i % 5) * 0.0012, p = (k: number): V3 => { const b = (k / n) * 6.283 + f(3) * 3, r = big * (0.55 + 0.75 * f(4 + (k % n))); return [x + Math.cos(a) * d + Math.cos(b) * r * 1.5, y, z + Math.sin(a) * d + Math.sin(b) * r]; }, paint = FLAKES[Math.min(2, Math.floor(f(10) * 2.4 + (f(1) < 0.3 ? 0.8 : 0)))]!;
     s.quad(p(3), p(2), p(1), p(0), paint); s.quad(p(4), p(3), p(0), p(0), paint);
   }
 }
@@ -32,7 +35,7 @@ export function sticks(s: Shape, x: number, y: number, z: number, n: number, see
   if (tin) { s.tube([[x, y, z], [x, y + 0.13, z]], 0.055, P.brass, 9, true); }
   for (let i = 0; i < n; i++) { const a = hash2(seed, i) * 6.28, k = 0.02 + hash2(seed, i + 30) * 0.06, h = 0.26 + hash2(seed, i + 60) * 0.12, p: V3 = [x + Math.cos(a) * k, y + h, z + Math.sin(a) * k]; s.tube([[x + Math.cos(a) * k * 0.4, y + 0.05, z + Math.sin(a) * k * 0.4], p], 0.0035, STICK, 3); s.tube([p, [p[0], p[1] + 0.018, p[2]]], 0.005, TIP, 4, true); }
 }
-const PAPERS: readonly Paint[] = [[0.125, 0.014, 0.008], [0.3, 0.17, 0.035], [0.26, 0.23, 0.17], [0.2, 0.03, 0.02]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 }));
+const PAPERS: readonly Paint[] = [[0.075, 0.012, 0.009], [0.3, 0.17, 0.035], [0.26, 0.23, 0.17], [0.2, 0.03, 0.02]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 }));
 const DARK: Paint = { scan: 'plain', tint: [0.012, 0.012, 0.014], wet: 0 }, LACQUER: Paint = { ...P.red, tint: [1.2, 0.22, 0.16], wet: 0.3 }, GILT: Paint = { scan: 'plain', tint: [0.8, 0.5, 0.14], metal: 1, wet: 0.5 }, FRUIT: Paint = { scan: 'plain', tint: [0.62, 0.22, 0.02], wet: 0.3 };
 /** fruit */
 function ball(s: Shape, [x, y, z]: V3, r: number, paint: Paint): void { const at = (j: number, k: number): V3 => { const b = (j / 5) * Math.PI, a = (k / 8) * Math.PI * 2; return [x + Math.sin(b) * Math.cos(a) * r, y - Math.cos(b) * r, z + Math.sin(b) * Math.sin(a) * r]; }; for (let j = 0; j < 5; j++) for (let k = 0; k < 8; k++) s.quad(at(j + 1, k), at(j + 1, k + 1), at(j, k + 1), at(j, k), paint); }
@@ -112,21 +115,21 @@ function burial(s: Shape): void {
   });
 }
 function urn(s: Shape): void {
-  const rows = [[0, 0.5], [0.08, 0.56], [0.14, 0.4], [0.3, 0.36], [0.42, 0.58], [0.66, 0.76], [0.86, 0.74], [0.96, 0.7], [1.02, 0.78], [1.07, 0.78], [1.07, 0.68], [0.98, 0.64]] as const, n = 24, at = (i: number, k: number): V3 => { const a = (k / n) * Math.PI * 2; return [URN.q + Math.cos(a) * rows[i]![1], rows[i]![0], URN.s + Math.sin(a) * rows[i]![1]]; };
-  for (let i = 0; i + 1 < rows.length; i++) for (let k = 0; k < n; k++) s.quad(at(i + 1, k), at(i + 1, k + 1), at(i, k + 1), at(i, k), BRONZE);
-  s.at([URN.q, 0.97, URN.s], 0, () => heap(s, 0, 0, 0.62, 0.62, 0.07, 990)); for (const k of [-1, 1]) s.tube([[URN.q, 0.82, URN.s + k * 0.7], [URN.q, 0.98, URN.s + k * 0.98], [URN.q, 1.24, URN.s + k * 0.98], [URN.q, 1.3, URN.s + k * 0.84]], 0.045, BRONZE, 8, true);
+  const rows = [[0, 0.5], [0.08, 0.56], [0.14, 0.4], [0.3, 0.36], [0.42, 0.58], [0.66, 0.76], [0.86, 0.74], [0.96, 0.7], [1.02, 0.78], [1.07, 0.78], [1.07, 0.68], [0.98, 0.64]] as const;
+  s.at([URN.q, 0, URN.s], /* (the seam of its metal to the rock) */ 160, () => turned(s, rows.map(([y, r]) => [r, y] as const), BRONZE, 30));
+  s.at([URN.q, 0.97, URN.s], 0, () => turned(s, [[0.65, 0], [0.5, 0.045], [0.28, 0.07], [0, 0.078]], COLD, 24)); for (const k of [-1, 1]) s.tube([[URN.q, 0.82, URN.s + k * 0.7], [URN.q, 0.98, URN.s + k * 0.98], [URN.q, 1.24, URN.s + k * 0.98], [URN.q, 1.3, URN.s + k * 0.84]], 0.045, BRONZE, 8, true);
   for (let i = 0; i < 26; i++) { const a = hash2(i, 991) * 6.28, r = Math.sqrt(hash2(i, 992)) * 0.5; sticks(s, URN.q + Math.cos(a) * r, 0.95, URN.s + Math.sin(a) * r, 1, 993 + i, false); }
   spilt(s, URN.q, URN.s, 0.52, 1.5, 996);
   // embers under the ash, along the rim
-  s.tube(Array.from({ length: 25 }, (_, k): V3 => { const a = (k / 24) * Math.PI * 2; return [URN.q + Math.cos(a) * 0.63, 1.0, URN.s + Math.sin(a) * 0.63]; }), 0.014, { ...TIP, glow: 0.7 }, 5);
-  s.lamp({ at: [URN.q, 1.42, URN.s], colour: [1, 0.24, 0.05], power: 11, reach: 4.2, kind: 'lamp' });
+  s.tube(Array.from({ length: 25 }, (_, k): V3 => { const a = (k / 24) * Math.PI * 2; return [URN.q + Math.cos(a) * 0.63, 1.0, URN.s + Math.sin(a) * 0.63]; }), 0.008, { ...TIP, glow: 0.6 }, 5);
+  s.lamp({ at: [URN.q, 1.5, URN.s], colour: [1, 0.36, 0.12], power: 2.8, reach: 2.1, kind: 'lamp' });
 }
 /** a rail where the floor ends, the gorge under it */
 const RAIL = Array.from({ length: 18 }, (_, i): V3 => { const z = PIECE[0] - 1.4 + i * 3.2; return [edge(z) - 0.42, 0.16, z]; });
 /** the evening comes in between the columns, blue */
 function evening(s: Shape): void {
   // and a little of it high up at the back, on ribs and doors
-  for (let i = 0; i + 1 < BACK.length; i++) s.lamp({ at: [-8.4, 11.5, (BACK[i]![1] + BACK[i + 1]![1]) / 2], colour: [0.25, 0.46, 1], power: 12, reach: 9, kind: 'lamp' });
+  for (let i = 0; i + 1 < BACK.length; i++) s.lamp({ at: [-8.4, 11.5, (BACK[i]![1] + BACK[i + 1]![1]) / 2], colour: [0.24, 0.42, 1], power: 34, reach: 11, kind: 'lamp' });
   for (let i = 0; i + 1 < FRONT.length; i++) { const z = (FRONT[i]![1] + FRONT[i + 1]![1]) / 2; s.lamp({ at: [edge(z) - 0.2, 5.2, z], colour: [0.3, 0.5, 1], power: 13, reach: 9, kind: 'lamp' }); } }
 export function hollow(s: Shape): void {
   evening(s); for (const i of [1, 3]) { const [q, a] = BACK[i]!, [, b] = BACK[i + 1]!; s.at([q + 0.9, 0, (a + b) / 2], 90, () => strings(s, i * 7, (b - a) / 2 - COLUMN.half)); }

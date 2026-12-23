@@ -27,7 +27,7 @@ export const HANG: readonly Coil[] = (() => {
     all.push({ q, s: z, y, r, turns: r > 0.6 ? 11 : 8, left: 0.55 + f(6) * 0.45, from: f(7) * 6.28, lamp: false });
   }
   // of the low ones every third gives real light; the others only glow
-  for (const c of [...all].sort((a, b) => a.y - b.y)) if (c.y < 8 && all.every((o) => !o.lamp || Math.hypot(o.q - c.q, o.s - c.s) > 3.7) && n < 30) { c.lamp = true; n++; }
+  for (const c of [...all].sort((a, b) => a.y - b.y)) if (c.y < 5.6 && all.every((o) => !o.lamp || Math.hypot(o.q - c.q, o.s - c.s) > 3.7) && n < 30) { c.lamp = true; n++; }
   return all;
 })();
 
@@ -52,7 +52,7 @@ export function coil(shape: Shape, { r, turns, left, from }: Pick<Coil, 'r' | 't
 export function coils(shape: Shape): void {
   for (const c of HANG) {
     const top = c.y + c.r * 1.25; shape.at([c.q, c.y, c.s], 0, () => coil(shape, c)); shape.tube([[c.q, top, c.s], [c.q, RIB - 1.62, c.s]], 0.007, LINE, 3);
-    if (c.lamp) shape.lamp({ at: [c.q, c.y - 0.35, c.s], colour: EMBER_LIGHT, power: 18, reach: 9.5, kind: 'lamp' });
+    if (c.lamp) shape.lamp({ at: [c.q, c.y - 0.35, c.s], colour: EMBER_LIGHT, power: 17, reach: 7.5, kind: 'lamp' });
   }
   rings(shape);
   // the bamboo they hang from, tied under the ribs

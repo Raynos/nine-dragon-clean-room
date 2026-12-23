@@ -4,7 +4,8 @@ import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
 import { pipes, rail, signBoard, wallWith, window } from '../../look/parts/parts';
-import { votives } from './paper';
+import { lantern, votives } from './paper';
+import { fringe } from './round';
 
 /** measured in the city (d.tem0): the rooms' fronts, the piers, how high the floor above hangs; the walls between the rooms, and the rooms */
 const FRONT = -5.2, PIER = { q: -1.3, hq: 1.085, hs: 1.205 } as const, HIGH = 8.2, WALLS = [-14.2, -17.9, -21.6, -25.2, -28.9] as const, ROOMS = [-16.2, -19.6, -23.5, -26.9] as const, PIERS = [-14.2, -21.6, -28.9] as const;
@@ -32,7 +33,7 @@ function room(s: Shape, i: number): void {
   }
   s.at([0, 0, -0.02], 0, () => { window(s, { at: [-0.6, 3.75], wide: 1.2, tall: 1.4, lit: r(1) < 0.7 ? 0.6 : 0.05, room: 4 + i, tint: [0.4, 0.8, 0.75] }); window(s, { at: [-0.5, 6.1], wide: 0.9, tall: 1.1, lit: r(2) < 0.5 ? 0.5 : 0.04, room: 6 + i, cage: i === 1 }); });
   // the cloth over the counter, hanging through in the middle
-  const n = 6, at = (k: number, j: number): V3 => { const u = k / n; return [(u * 2 - 1) * 1.12, 3.1 - j * 0.4 - 0.22 * u * (1 - u), 0.03 + j * 0.85]; }; if (!shut) for (let k = 0; k < n; k++) { s.quad(at(k, 1), at(k + 1, 1), at(k + 1, 0), at(k, 0), CLOTHS[i]!); s.quad(at(k + 1, 1), at(k, 1), at(k, 0), at(k + 1, 0), CLOTHS[i]!); const [a, b] = [at(k, 1), at(k + 1, 1)], d = 0.16 + (k % 2) * 0.05; s.quad([a[0], a[1] - d, a[2]], [b[0], b[1] - d, b[2]], b, a, CLOTHS[(i + 2) % 4]!); s.quad([b[0], b[1] - d, b[2]], [a[0], a[1] - d, a[2]], a, b, CLOTHS[(i + 2) % 4]!); }
+  const n = 6, at = (k: number, j: number): V3 => { const u = k / n; return [(u * 2 - 1) * 1.12, 3.1 - j * 0.4 - 0.22 * u * (1 - u), 0.03 + j * 0.85]; }; if (!shut) for (let k = 0; k < n; k++) { s.quad(at(k, 1), at(k + 1, 1), at(k + 1, 0), at(k, 0), CLOTHS[i]!); s.quad(at(k + 1, 1), at(k, 1), at(k, 0), at(k + 1, 0), CLOTHS[i]!); } if (!shut) fringe(s, Array.from({ length: n + 1 }, (_, k) => at(k, 1)), 0.18, () => CLOTHS[(i + 2) % 4]!);
   if (i < 2) s.at([i ? -1.02 : 1.02, 4.6, 0.1], 0, () => signBoard(s, 'incense', { wide: 0.42, tall: 1.2 }));
   if (!shut) s.lamp({ at: [0, 1.9, 0.75], colour: CANDLE, power: 9, reach: 5, kind: 'lamp' });
 }
@@ -58,6 +59,8 @@ export function arcade(s: Shape): void {
   for (const [i, z] of WALLS.entries()) s.at([FRONT + 0.03, 0, z], 90, () => { const h = i % 2 ? 0.55 : 0.8; s.box([-h, 0, -0.3], [h, HIGH, 0.03], DARK, { bevel: 0.02, skip: 'yYz' }); s.box([-h - 0.02, 0, 0], [h + 0.02, 0.42, 0.09], STONE, { bevel: 0.03, skip: 'yz' }); if (i % 2) s.at([0, 0, 0.05], 0, () => pipes(s, { from: 0.4, to: HIGH, count: 2, radius: 0.04, paint: P.iron })); });
   for (const [i, z] of PIERS.entries()) { const { q, hq, hs } = PIER; s.box([q - hq - 0.03, 0, z - hs - 0.03], [q + hq + 0.03, HIGH, z + hs + 0.03], DARK, { bevel: 0.03, skip: 'yY' }); s.box([q - hq - 0.08, 0, z - hs - 0.08], [q + hq + 0.08, 0.5, z + hs + 0.08], STONE, { bevel: 0.04, skip: 'y' }); s.box([q - hq - 0.1, 4.3, z - hs - 0.1], [q + hq + 0.1, 4.55, z + hs + 0.1], STONE, { bevel: 0.04 }); s.at([q - hq - 0.05, 0, z], -90, () => votives(s, 40 + i)); }
   for (const [i, [z, y]] of ([[-15.6, 3.7], [-16.7, 4.15], [-18.6, 3.55], [-23.9, 3.9], [-25.4, 3.5], [-26.7, 4.1]] as const).entries()) drying(s, z, y, i);
+  // over the candle bench hangs a lantern from the last pole
+  s.tube([[-2.6, 3.5, -25.4], [-2.6, 2.95, -25.4]], 0.006, P.black, 3); s.at([-2.6, 2.94, -25.4], 0, () => lantern(s, 0.3)); s.lamp({ at: [-2.6, 2.3, -25.4], colour: CANDLE, power: 10, reach: 4.6, kind: 'lamp' });
   for (const [a, b] of RAILED) rail(s, [[-0.42, 0.05, a], [-0.42, 0.05, b]], { high: 0.95, paint: P.iron, every: 1.25 }); for (const [a, b] of BAYS) s.lamp({ at: [-0.2, 5, (a + b) / 2], colour: [0.3, 0.5, 1], power: 11, reach: 8, kind: 'lamp' });
 }
 /** open to the shelf between the piers; a rail keeps the crowd out of the workshop, and leaves one way in at each end */

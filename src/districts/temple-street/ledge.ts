@@ -6,12 +6,13 @@ import { P, type Paint, type Shape, type V3 } from '../../one/m4/paints';
 import { rail } from '../../look/parts/parts';
 import { LOFT } from './loft';
 import { lantern, votives } from './paper';
+import { fringe } from './round';
 import { LEDGE, edge } from './where';
 
 const STONE: Paint = { scan: 'concrete-cast', tint: [0.72, 0.68, 0.6], grime: 0.7, wet: 0 }, BLACK: Paint = { scan: 'plain', tint: [0.035, 0.032, 0.03], wet: 0 }, BAMBOO: Paint = { scan: 'plain', tint: [0.36, 0.23, 0.09], wet: 0.1 }, PASTE: Paint = { scan: 'plain', tint: [0.46, 0.27, 0.08], wet: 0 }, WARM = [1, 0.66, 0.34] as const;
 const REDS: readonly Paint[] = [[0.5, 0.025, 0.03], [0.62, 0.05, 0.03], [0.5, 0.02, 0.09], [0.66, 0.24, 0.02]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 })), CLOTHS: readonly Paint[] = [[0.42, 0.03, 0.025], [0.5, 0.25, 0.04], [0.05, 0.2, 0.19], [0.42, 0.03, 0.025], [0.36, 0.05, 0.1]].map(([r, g, b]) => ({ scan: 'plain', tint: [r!, g!, b!], wet: 0 }));
 /** the rock that stands out into the ledge (land.low W.0): its three sides */
-const ROCK = { q: -0.24, north: -10.65, south: -6.1, high: 16 } as const;
+const ROCK = { q: -0.21, north: -11, south: -6.62, high: 16, /** it doesn't lie square to the hollow (measured in the city; degrees) */ turn: 2.87 } as const;
 /** how far the floor reaches to the rock at s */
 const back = (s: number): number => (s > ROCK.south ? -11.4 : s > ROCK.north - 0.1 ? ROCK.q + 0.05 : s > -13.4 ? -4.6 : -0.22);
 
@@ -42,10 +43,10 @@ function floor(s: Shape): void {
 }
 /** The rock's sides are masonry up to twice his height; over the way hang long dyed cloths, and at its foot whoever passes has left a paper and a light */
 function rock(s: Shape): void {
-  const { q, north, south } = ROCK, len = south - north;
-  const courses = (from: number, to: number): void => { s.quad([from, 0, 0.03], [to, 0, 0.03], [to, 3.7, 0.03], [from, 3.7, 0.03], BLACK); let y = 0; for (let row = 0; row < 7; row++) { const h = 0.46 + hash2(row, 2200) * 0.14; for (let x = from - hash2(row, 2201) * 0.7, k = 0; x < to; k++) { const w = 0.7 + hash2(row * 40 + k, 2202) * 0.65, a = Math.max(from, x + 0.01), b = Math.min(to, x + w - 0.01), v = 0.42 + hash2(row * 40 + k, 2203) * 0.22; if (b - a > 0.06) s.box([a, y + 0.01, -0.02], [b, y + h - 0.01, 0.1 + hash2(row * 40 + k, 2204) * 0.05], { scan: 'concrete-cast', tint: [v * 1.1, v, v * 0.86], grime: 0.8, wet: 0.1 }, { bevel: 0.022, skip: 'z' }); x += w; } y += h; } s.box([from - 0.05, y, -0.02], [to + 0.05, y + 0.16, 0.26], STONE, { bevel: 0.03, skip: 'z' }); };
-  s.at([q, 0, (north + south) / 2], 90, () => {
-    courses(-len / 2, len / 2); for (const [i, x] of [-1.35, 0.2, 1.55].entries()) s.at([x, 0, 0.15], 0, () => votives(s, 60 + i));
+  const { q, north, south, turn } = ROCK, len = south - north, /** dressed stones close a corner: `x` along the wall */ post = (x: number, seed: number): void => { for (let y = 0, k = 0; y < 3.6; y += 0.62, k++) { const w = k % 2 ? 0.03 : 0, v = 0.5 + hash2(k + seed, 2206) * 0.12; s.box([x - 0.17 - w, y + 0.008, -0.32 - w], [x + 0.17 + w, Math.min(3.74, y + 0.612), 0.17], { scan: 'concrete-cast', tint: [v * 1.1, v, v * 0.86], grime: 0.8, wet: 0.1 }, { bevel: 0.03 }); } };
+  const courses = (from: number, to: number): void => { /* (the city's own rock is uneven: it must not look through the joints) */ s.quad([from, 0, 0.078], [to, 0, 0.078], [to, 3.7, 0.078], [from, 3.7, 0.078], BLACK); let y = 0; for (let row = 0; row < 7; row++) { const h = 0.46 + hash2(row, 2200) * 0.14; for (let x = from - hash2(row, 2201) * 0.7, k = 0; x < to; k++) { const w = 0.7 + hash2(row * 40 + k, 2202) * 0.65, a = Math.max(from, x + 0.01), b = Math.min(to, x + w - 0.01), v = 0.42 + hash2(row * 40 + k, 2203) * 0.22; if (b - a > 0.06) s.box([a, y + 0.01, -0.02], [b, y + h - 0.01, 0.1 + hash2(row * 40 + k, 2204) * 0.05], { scan: 'concrete-cast', tint: [v * 1.1, v, v * 0.86], grime: 0.8, wet: 0.1 }, { bevel: 0.022, skip: 'z' }); x += w; } y += h; } s.box([from - 0.05, y, -0.02], [to + 0.05, y + 0.16, 0.26], STONE, { bevel: 0.03, skip: 'z' }); };
+  s.at([q, 0, (north + south) / 2], 90 + turn, () => {
+    courses(-len / 2, len / 2); post(-len / 2, 1); post(len / 2, 9); for (const [i, x] of [-1.1, 0.05, 1.05].entries()) s.at([x, 0, 0.15], 0, () => votives(s, 60 + i));
     // cloths, each at its own height; a pole holds them off the wall
     for (const [i, x] of [-1.75, -0.8, 0.1, 1.05, 1.9].entries()) { const r = (k: number): number => hash2(i + 2210, k), top = 11.5 + r(0) * 2, long = 5.4 + r(1) * 1.9, w = 0.34 + r(2) * 0.08, at = (j: number, side: number): V3 => [x + w * side * (1 - 0.06 * Math.sin(j * 1.3)), top - (long * j) / 8, 0.62 + Math.sin(j * 0.8 + i) * 0.05 * j * 0.4 + side * 0.03 * Math.sin(j + i)]; for (let j = 0; j < 8; j++) { s.quad(at(j + 1, -1), at(j + 1, 1), at(j, 1), at(j, -1), CLOTHS[i]!); s.quad(at(j + 1, 1), at(j + 1, -1), at(j, -1), at(j, 1), CLOTHS[i]!); } s.tube([[x - w - 0.12, top, 0.62], [x + w + 0.12, top, 0.62]], 0.028, BAMBOO, 6, true); for (const u of [-w, w]) s.tube([[x + u, top, 0.62], [x + u, top + 0.1, 0]], 0.012, P.iron, 4); }
     s.box([-2, 0.5, 0.1], [2, 0.56, 0.42], P.planks, { bevel: 0.012 }); for (const x of [-1.8, 0, 1.8]) s.box([x - 0.04, 0, 0.14], [x + 0.04, 0.5, 0.38], P.wood, { skip: 'yY' });
@@ -53,11 +54,11 @@ function rock(s: Shape): void {
     s.lamp({ at: [0, 1.0, 0.75], colour: WARM, power: 12, reach: 5, kind: 'lamp' });
   });
   // the side to the court, and the one to the arcade
-  s.at([-5.8, 0, south], 0, () => { courses(-5.6, 5.5); for (const [i, x] of [-3.6, -0.4, 3.1].entries()) s.at([x, 0, 0.15], 0, () => votives(s, 70 + i)); });
-  s.at([-2.45, 0, north], 180, () => courses(-2.25, 2.2));
+  s.at([-5.8, 0, south + 0.27], turn, () => { courses(-5.6, 5.55); for (const [i, x] of [-3.6, -0.4, 3.1].entries()) s.at([x, 0, 0.15], 0, () => votives(s, 70 + i)); });
+  s.at([-2.45, 0, north + 0.03], 180 + turn, () => courses(-2.1, 2.2));
 }
 /** The corner between rock and arcade: bamboo in lengths leans at a wall of tin, and on top of it, `LOFT.y` up, the incense makers dry what nobody is to
- *  step on. There is no ladder: they pull it up. Whoever takes a run at the wall gets there, and nobody who leaps from close by */
+ *  step on. There is no ladder: they pull it up. Whoever leaps at the wall and holds on gets there */
 function corner(s: Shape): void {
   const { y, front, back: end, north, south } = LOFT, tin: Paint = { scan: 'roof-tin', tint: [0.5, 0.6, 0.55], grime: 0.8, wet: 0.1 };
   s.box([-5.1, 0, north], [-4.55, y - 0.1, south], tin, { bevel: 0.02 }); for (let z = north; z < south - 0.05; z += 0.282) s.box([end, y - 0.08, z + 0.006], [front + hash2(Math.round(z * 100), 2235) * 0.09, y, z + 0.276], P.planks, { bevel: 0.008 }); s.box([end - 0.1, y, north], [end, y + 2.7, south], tin, { bevel: 0.02 });
@@ -90,8 +91,8 @@ const AWNINGS = [[-20.2, -15.55], [-27.55, -22.95]] as const, OUT = 1.75;
 function awnings(s: Shape): void {
   for (const [i, [a, b]] of AWNINGS.entries()) {
     const n = 12, at = (k: number, j: number): V3 => { const u = k / n, t = j / 3; return [-0.18 + (OUT + 0.18) * t, 4.05 - 0.75 * t - 0.16 * Math.sin(Math.PI * t) - 0.2 * t * Math.sin(Math.PI * ((u * 2) % 1)), a + (b - a) * u]; }, hue = (k: number): Paint => CLOTHS[(Math.floor(k / 2) % 2 ? 1 : 2 * i) % 5]!;
-    for (let k = 0; k < n; k++) for (let j = 0; j < 4; j++) { const p = hash2(i * 50 + k * 4 + j, 2260) < 0.08 ? CLOTHS[4]! : hue(k), low = (v: V3): V3 => [v[0] + 0.02, v[1] - 0.2 - (k % 2) * 0.05, v[2]], c = j < 3 ? [at(k, j), at(k + 1, j), at(k + 1, j + 1), at(k, j + 1)] as const : [at(k, 3), at(k + 1, 3), low(at(k + 1, 3)), low(at(k, 3))] as const; s.quad(c[0], c[1], c[2], c[3], p); s.quad(c[1], c[0], c[3], c[2], p); }
-    for (const k of [0, 6, 12]) { const [x, y, z] = at(k, 3); s.tube([[x, 0, z], [x, y + 0.03, z]], 0.032, BAMBOO, 6, true); s.tube([[x, y, z], [-0.18, 4.05, z]], 0.02, BAMBOO, 5); }
+    for (let k = 0; k < n; k++) for (let j = 0; j < 3; j++) { const p = hash2(i * 50 + k * 4 + j, 2260) < 0.08 ? CLOTHS[4]! : hue(k), c = [at(k, j), at(k + 1, j), at(k + 1, j + 1), at(k, j + 1)] as const; s.quad(c[0], c[1], c[2], c[3], p); s.quad(c[1], c[0], c[3], c[2], p); }
+    fringe(s, Array.from({ length: n + 1 }, (_, k) => at(k, 3)), 0.23, hue); for (const k of [0, 6, 12]) { const [x, y, z] = at(k, 3); s.tube([[x, 0, z], [x, y + 0.03, z]], 0.032, BAMBOO, 6, true); s.tube([[x, y, z], [-0.18, 4.05, z]], 0.02, BAMBOO, 5); }
   }
 }
 /** the rail goes on from the hollow's (s 0.4) to where the wall stair's landing begins */
