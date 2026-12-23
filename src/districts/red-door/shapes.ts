@@ -10,7 +10,7 @@ import { build, dress, facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
 import { joinRails, type StreetPlan } from '../../look/street/plan';
 import { theatreOf } from '../../look/street/terrace';
-import { inLane, ALONG, spot, withLane } from '../../look/street/where';
+import { inLane, ALONG, LANE_TURN, spot, withLane } from '../../look/street/where';
 import { PLAN } from '../../one/m6/terrace';
 import { settledBy } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
@@ -22,7 +22,9 @@ import { fallen } from './fallen';
 import lit from './lit.json';
 import { LANE_PLAN, ROOF_BRIDGE, SOUTH_STEPS } from './plans';
 import { beams, lowRoof, roofSolids } from './roofs';
+import { ROOF_PLAN, roofHomes, roofHomeSolids, roofThings } from './roof-homes';
 import { headSigns, headSolid, stairhead } from './stairhead';
+import { CARTS, cartThings, TAILOR, tailorThings, trade } from './trade';
 
 /** mission 6 has it late in the afternoon; here it is evening, and every lamp is lit */
 /** (the rock has a ledge at just this height: paving laid level with it let its moss show through, in patches that moved with the lens) */
@@ -30,10 +32,13 @@ const LIFT = 0.025, lifted = (p: StreetPlan): StreetPlan => ({ ...p, way: p.way.
 export const TERRACE_PLAN: StreetPlan = lifted({ ...PLAN, day: false });
 export const MORE: readonly StreetPlan[] = [LANE_PLAN, ROOF_BRIDGE, SOUTH_STEPS].map((p) => lifted(withLane(p)));
 
+for (const [id, all] of [[ROOF_PLAN, roofThings()], [TAILOR, tailorThings()], [CARTS, cartThings()]] as const) (BY_HAND as Record<string, readonly Placed[]>)[id] = all;
+/** the lists that belong to no street's plan, as the terrace is now */
+export const setsNow = (down: boolean): readonly string[] => [ROOF_PLAN, TAILOR, down ? CARTS : 'red-door-side'];
 /** the same without the theatre: whoever has finished mission 6 finds the heap there (fallen.ts). An id of its own, so that nothing set by hand before the theatre comes with it */
 const BARE = new Set(['15.299', 'the front goes on', 'the gap beside it']), FALLEN_PLAN: StreetPlan = { ...TERRACE_PLAN, id: '15.s90-fallen', fronts: TERRACE_PLAN.fronts.filter((f) => !BARE.has(f.id!)).map((f) => (f.id === 'kerb 1' ? /* what stands by a rail goes by its name (edges.ts): a heap of fruit by the old one, a pot by this */ { ...f, id: 'kerb 1, now' } : f)) };
 /** the stool of the old woman who waits there (people.ts) */
-(BY_HAND as Record<string, readonly Placed[]>)[FALLEN_PLAN.id] = [{ name: 'red-stool', at: spot(29.1, 6.89), turn: 20, small: true },
+(BY_HAND as Record<string, readonly Placed[]>)[FALLEN_PLAN.id] = [{ name: 'red-stool', at: spot(28.3, 5.55), turn: 20, small: true },
   // and what is left of the theatre, on the heap: x and z in its own frame, how high, turned and leaned
   ...([['fallen-curtain', 11, 3.74, 11.6, 6, 41, -14], ['broken-seats', 15.3, 1.24, 13.4, 14, 34, -12], ['broken-seats', 10.4, 7.74, 4.2, -30, 26, -1], ['crushed-lantern', 11.9, 1.85, 13.6, 25, 41, 2], ['lost-mask', 15.1, 3.9, 9.6, -14, 29, -32], ['split-mask', 11.8, 7.92, 3.4, 20, 26, -21],
     ['costume-chest', 11.2, 6.72, 7.2, 25, 12, 16], ['drum', 15.2, 5.36, 5.4, 40, 34, -20], ['red-stool', 15.4, 1.62, 11.6, -50, -98, 0], ['spotlight', 6.4, 3.8, 11.4, 30, -52, 24], ['pipa', 5.6, 9.36, -1.4, -30, -62, 20]] as const).map(([name, x, up, z, turn, fore, side]): Placed => ({ name, at: spot(x + 11, z - 7.01, up), turn: ALONG.turn + turn, lean: [fore, side], small: true }))];
@@ -96,7 +101,7 @@ const own = (b: Block, down: boolean): void => {
   for (const [i, [s0, from0, s1, q1, lo, hi]] of GABLES.entries()) {
     if (down && i < 2) continue; const q0 = down && i === 3 ? -.38 : from0; const [x0, y, z0] = spot(s0, q0), [x1, , z1] = spot(s1, q1);
     // (where one walks along it, nothing stands out into the way at a man's height: he would go through it)
-    const by = lo === 0 ? { walls: b.walls, hang: (...a: Parameters<Block['hang']>) => { if (a[1][1] > y + 2.4 || !DEEP.has(a[0])) b.hang(...a); } } as Block : b; facade(by, { left: [x0, z0], right: [x1, z1], from: y + lo, top: y + hi, seed: 410 + i, /* (on the small house's roof he walks, roofs.ts: no tank or aerial of the kit's stands there) */ bare: i > 3 });
+    const by = lo === 0 ? { walls: b.walls, hang: (...a: Parameters<Block['hang']>) => { if (a[1][1] > y + 2.4 || !DEEP.has(a[0])) b.hang(...a); } } as Block : b; facade(by, { left: [x0, z0], right: [x1, z1], from: y + lo, top: y + hi, seed: 410 + i, /* (on the small house's roof he walks, roofs.ts, and on the neighbour's, roof-homes.ts: no tank or aerial of the kit's stands there) */ bare: i === 2 || i > 3 });
     // (the plain city's wall stands 2 cm behind it and would look through its windows: dark glass before that)
     w.at([x0, y, z0], Math.atan2(-(z1 - z0), x1 - x0) * 180 / Math.PI, () => { w.box([.02, lo + .05, -.016], [Math.hypot(x1 - x0, z1 - z0) - .02, hi - 1.5, -.008], DIM); });
   }
@@ -121,6 +126,13 @@ export const guards = (plan: StreetPlan): Solid[] => [plan, LANE_PLAN, SOUTH_STE
 /** the floor over the gap before the stair tower, and its kerb */
 /** the three steps up to the side door */
 const stoop = (): Solid[] => STOOP.map(([s0, s1, q0, q1, high]): Solid => { const [x, y, z] = spot((s0 + s1) / 2, (q0 + q1) / 2, high / 2), t = ALONG.turn * Math.PI / 360; return { x, y, z, hx: (s1 - s0) / 2, hy: high / 2, hz: (q1 - q0) / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: 'floor' }; });
+/** Paving that is drawn and that neither city nor hill holds (tools/zone/rails.mjs --floors): beside the small house, over the stair inside the tower; before the
+ *  hoarding there; the end of the south steps. The last runs under the rock along the lane, where nobody gets. From, to, near, far, how high; the last in the lane's frame */
+const HELD = [[-22.9, -20.6, -2, 4, .02], [-25, -22.8, 6.4, 7.6, .02], [39.7, 40.7, 9.9, 12.5, .27]] as const, UNDER_ROCK = [-8.4, 20, 3.2, 7.1] as const;
+const held = (): Solid[] => {
+  const slab = ([x, y, z]: V3, degrees: number, long: number, deep: number): Solid => { const t = degrees * Math.PI / 360; return { x, y: y - .08, z, hx: long / 2, hy: .08, hz: deep / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: 'floor' }; };
+  const [s0, s1, q0, q1] = UNDER_ROCK; return [...HELD.map(([a, b, c, d, up]) => slab(spot((a + b) / 2, (c + d) / 2, up), ALONG.turn, b - a, d - c)), slab(inLane((s0 + s1) / 2, (q0 + q1) / 2, 0), LANE_TURN, s1 - s0, q1 - q0)];
+};
 const link = (): Solid[] => LINK.map(([s0, s1, q0, q1, y0, y1], i): Solid => { const [x, y, z] = spot((s0 + s1) / 2, (q0 + q1) / 2, (y0 + y1) / 2), t = ALONG.turn * Math.PI / 360; return { x, y, z, hx: (s1 - s0) / 2, hy: (y1 - y0) / 2, hz: (q1 - q0) / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: i ? 'wall' : 'floor' }; });
 
 /** The hill behind the theatre, bare once it is gone (measured in city 54ab8281, half a metre over the paving). Over the lane, which has rock of its own, it begins higher up */
@@ -148,7 +160,7 @@ export const lies = (): boolean => settledBy().includes(card.after!.mission);
 export const planNow = (): StreetPlan => (lies() ? FALLEN_PLAN : TERRACE_PLAN);
 export const shapes: Shapes = () => {
   const down = lies() ? fallen() : null, plan = planNow(); let b!: Block;
-  const theatre = down ? null : theatreOf(plan, { leaves: 'new' }), { look, lamps, prints, solids } = streetShapes(plan, (block) => { b = block; theatre?.(block); own(block, !!down); lowRoof(block); if (!down) beams(block); if (down) { down.draw(block); strewn(block.walls); } else { stairhead(block); stall(block); } });
+  const theatre = down ? null : theatreOf(plan, { leaves: 'new' }), { look, lamps, prints, solids } = streetShapes(plan, (block) => { b = block; theatre?.(block); own(block, !!down); lowRoof(block); roofHomes(block); trade(block, !!down); if (!down) beams(block); if (down) { down.draw(block); strewn(block.walls); } else { stairhead(block); stall(block); } });
   for (const [f, rows] of down ? [[HILL, 7], [LANE_ROCK, 3]] as const : [[LANE_ROCK, 3]] as const) { rockface(look.rock, f); look.lens = [...(look.lens ?? []), ...rockLens(f, rows).map((q) => ({ ...q, yaw: 2 * Math.atan2(q.rot.y, q.rot.w) }))]; }
   if (!down) prints.push(...headSigns());
   for (const more of MORE) {
@@ -156,6 +168,6 @@ export const shapes: Shapes = () => {
     hangByHand(more.id, b); solids.push(...walls.map((q) => ({ ...q, yaw: q.rot ? 2 * Math.atan2(q.rot.y, q.rot.w) : 0 })), ...handSolids(more.id));
   }
   // (the houses, floors and rails are the city's: only what stands on the ground is added)
-  const stands = [...[plan, ...MORE].map((p) => p.id), ...(down ? [] : ['red-door-side'])].flatMap(handSolids).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
-  return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...roofSolids(), ...link(), ...well(), ...kerbs(), ...guards(plan), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
+  const stands = [...[plan, ...MORE].map((p) => p.id), ...setsNow(!!down)].flatMap(handSolids).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
+  return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...roofSolids(), ...roofHomeSolids(), ...link(), ...held(), ...well(), ...kerbs(), ...guards(plan), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
 };

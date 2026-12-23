@@ -3,12 +3,13 @@
 import type { StreetPlan } from '../../look/street/plan';
 
 /** the lane behind the neighbour's low house, 30 m between his kitchens and the rock */
+/** (`walked`: the homes stand on that roof, roof-homes.ts) */
 export const LANE_PLAN: StreetPlan = {
   id: '15.s453', seed: 87623,
   way: [{ at: [170.18, 192, 19.8], free: 3.15 }, { at: [169.27, 192, 17.78], free: 1.98 }, { at: [161.66, 192, 3.8], free: 1.98 }, { at: [155.64, 192, -6.31], free: 3.15 }],
   fronts: [
-    { id: '15.441', kind: 'house', left: [168.66, 20.71], right: [167.53, 18.82], foot: [192, 192], top: 223, deep: 14, doors: [] },
-    { id: '15.442', kind: 'house', left: [167.53, 18.82], right: [159.38, 5.16], foot: [192, 192], top: 223, deep: 14, doors: [{ id: '15.442.door0', at: 7.95, y: 192, wide: 1.2, high: 2.5, open: false }], ground: 'shops' },
+    { id: '15.441', kind: 'house', walked: true, left: [168.66, 20.71], right: [167.53, 18.82], foot: [192, 192], top: 223, deep: 14, doors: [] },
+    { id: '15.442', kind: 'house', walked: true, left: [167.53, 18.82], right: [159.38, 5.16], foot: [192, 192], top: 223, deep: 14, doors: [{ id: '15.442.door0', at: 7.95, y: 192, wide: 1.2, high: 2.5, open: false }], ground: 'shops' },
     { id: '15.443', kind: 'house', left: [159.38, 5.16], right: [153.36, -4.95], foot: [192, 192], top: 223, deep: 6.4, doors: [] },
     { kind: 'rock', left: [169.36, 14.21], right: [170.66, 16.8], foot: [192.73, 192], top: 201.73, deep: 8, doors: [], id: '15.445' },
     { kind: 'rock', left: [167.13, 9.91], right: [168.0, 11.65], foot: [192.45, 192.15], top: 204.45, deep: 8, doors: [], id: '15.447' },
@@ -25,7 +26,7 @@ export const ROOF_BRIDGE: StreetPlan = {
   fronts: [
     { id: '15.111', kind: 'house', left: [141.4, 26.47], right: [143.21, 29.29], foot: [192, 192], top: 197.9, deep: 7.5, doors: [] },
     { id: '15.112', kind: 'house', left: [147.71, 22.42], right: [141.4, 26.47], foot: [192, 192], top: 197.9, deep: 3.35, doors: [{ id: '15.112.door0', at: 3.75, y: 192, wide: 1.2, high: 2.5, open: false }] },
-    { id: '15.652', kind: 'house', left: [147.36, 12.33], right: [155.25, 25.56], foot: [192, 191.93], top: 223, deep: 14, doors: [], ground: 'shops' },
+    { id: '15.652', kind: 'house', walked: true, left: [147.36, 12.33], right: [155.25, 25.56], foot: [192, 191.93], top: 223, deep: 14, doors: [], ground: 'shops' },
     { kind: 'rail', left: [152.35, 24.61], right: [150.74, 25.65], foot: [192, 192], top: 192, deep: 0, doors: [], id: '15.1019' },
     { kind: 'rail', left: [145.07, 20.38], right: [148.3, 18.31], foot: [192, 192], top: 192, deep: 0, doors: [], id: '15.340' },
   ],

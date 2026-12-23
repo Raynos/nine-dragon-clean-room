@@ -4,6 +4,7 @@ import { ALONG, inLane, spot } from '../../look/street/where';
 import type { People } from '../../zone/people';
 import { card } from './card';
 import { searchers } from './fallen';
+import { eaters } from './trade';
 
 const { u, out } = ALONG, OUT = Math.atan2(out[0], out[1]), IN = OUT + Math.PI, SOUTH = Math.atan2(u[0], u[1]), NORTH = SOUTH + Math.PI;
 const vec = ([x, y, z]: readonly [number, number, number]) => ({ x, y, z }), at = (s: number, q: number) => vec(spot(s, q)), lane = (s: number, q: number) => vec(inLane(s, q));
@@ -33,5 +34,5 @@ const before: People = {
 };
 /** After mission 6 they search the heap; only the kitchens behind the neighbour's house go on as they were (the card says which it is: district.ts, `after`) */
 // (the crate people carry is full of fruit, and this is no market: they carry sacks. The old woman sits, on the stool that shapes.ts puts there)
-const after: People = { stands: searchers.stands.map((p) => (p.id === 'waits' ? { ...p, role: 'sitter' as const, seat: 0.45 } : p.does === 'crate' ? { ...p, does: 'sack' as const } : p)), rounds: [...searchers.rounds!.map((r) => (r.carries === 'crate' ? { ...r, carries: 'sack' as const } : r)), ...before.rounds!.filter((r) => r.id === 'kitchen')] }, now = (): People => ('heap-foot' in card.spots ? after : before);
+const after: People = { stands: [...eaters, ...searchers.stands].map((p) => (p.id === 'waits' ? { ...p, role: 'sitter' as const, seat: 0.45 } : p.does === 'crate' ? { ...p, does: 'sack' as const } : p)), rounds: [...searchers.rounds!.map((r) => (r.carries === 'crate' ? { ...r, carries: 'sack' as const } : r)), ...before.rounds!.filter((r) => r.id === 'kitchen')] }, now = (): People => ('heap-foot' in card.spots ? after : before);
 export const people: People = { get stands() { return now().stands; }, get rounds() { return now().rounds; } };
