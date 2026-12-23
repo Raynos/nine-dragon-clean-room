@@ -52,3 +52,7 @@ export const FOLDS = { min: { x: 169.5, y: 394.75, z: -134.4 }, max: { x: 173.3,
 /** the last two flights of the stair up the cliff, through the net to the street's edge at z -132; what lies below them stays the city's */
 export const CLIMB = { min: { x: 163.8, y: 389.1, z: -133 }, max: { x: 171.5, y: 395.3, z: -125.6 } } as const;
 export const on = (x: number, y: number, z: number, degrees = 0): { at: Vec; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
+/** The clock over the street's first houses: a turret of boards on w1's roof, by the corner over the travel stop. It has stood at five for as long as anybody can say. `sill`: under the small window in its east side */
+export const CLOCK = { x: 176.45, y: 404.2, z: -157.25, half: .95, high: 4.1, face: 2.95, sill: 1.12 } as const;
+/** Chimneys as broad as a man with his arms out, on the two roofs behind it: the middle of the foot, half its size along x and z */
+export const STACKS = [{ x: 187, z: -156.2, hx: .42, hz: 1.2 }, { x: 191.9, z: -153.6, hx: .42, hz: 1.2 }, { x: 197.4, z: -154.7, hx: 1.2, hz: .42 }] as const, STACK = { y: 404.2, high: 2.1 } as const;

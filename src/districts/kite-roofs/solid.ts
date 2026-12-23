@@ -1,7 +1,7 @@
 // What of ours one stands on or bumps into: for the shapes, and for the test that flies through it.
 import type { Solid } from '../../core/place';
 import type { Soft } from '../../move/catches';
-import { BRIDGE, ENGINE, NET, STAIR, STREET, houseOf } from './where';
+import { BRIDGE, CLOCK, ENGINE, NET, STACK, STACKS, STAIR, STREET, houseOf } from './where';
 
 /** The net along the cliff, from the engine house to where the street turns away, from the towers' feet to under the street. A step off the lip ends here */
 export const NETS = [
@@ -16,7 +16,7 @@ export const LOFTS: readonly Loft[] = [loft('e1', 1, -.4), loft('b4', -.8, 2.4),
 /** the kite makers' two bays on the tower's wall, across the wind from the first houses (workshop.ts) */
 export const SHOPS = { x0: 161.98, x1: 163.05, z0: -153.5, z1: -143.5 } as const;
 /** boards from one roof to the next: from x to x */
-export const PLANKS = [{ x0: 182.7, x1: 185.1, y: 404.22, z: -152.6 }, { x0: 184.2, x1: 186.6, y: 404.22, z: -135.4 }] as const;
+export const PLANKS = [{ x0: 182.7, x1: 185.1, y: 404.22, z: -152.6 }, { x0: 184.2, x1: 186.6, y: 404.22, z: -135.4 }, { x0: 193.5, x1: 195.9, y: 404.22, z: -156.4 }] as const;
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
 /** the same nets as what catches him: they take any fall */
 export const softsOf = (): Soft[] => [...NETS.map((n) => [n, NET] as const), ...RING.map((n) => [n, HIGH] as const)].map(([{ x0, x1, z0, z1 }, y], i) => ({ ...box(x0, x1, y - .12, y, z0, z1), id: `kite-net-${i}`, kind: 'net' }));
@@ -47,6 +47,7 @@ export const rimsOf = (): Solid[] => [
   ...([[AROUND.x0, GAP[0]], [GAP[1], AROUND.x1]] as const).map(([a, b]) => rim((a + b) / 2, AROUND.z1 - .1, b - a, HIGH - .1, HIGH + 13, 0)),
 ];
 export const solidsOf = (): Solid[] => [
+  box(CLOCK.x - CLOCK.half, CLOCK.x + CLOCK.half, CLOCK.y, CLOCK.y + CLOCK.high + 1.2, CLOCK.z - CLOCK.half, CLOCK.z + CLOCK.half), ...STACKS.map((c) => box(c.x - c.hx, c.x + c.hx, STACK.y, STACK.y + STACK.high, c.z - c.hz, c.z + c.hz)),
   ...PLANKS.map((p) => box(p.x0, p.x1, p.y - .08, p.y, p.z - .52, p.z + .52)),
   // (a loft that is turned looks to the east: its body lies behind its front)
   ...LOFTS.map((l, i) => { const [x, z] = i % 2 ? [l.x - l.half, l.z] : [l.x, l.z - l.half]; return box(x - l.half, x + l.half, l.y, l.y + l.high + .5, z - l.half, z + l.half); }), box(204.95, 205.25, 395, 398.6, -170, -98), box(SHOPS.x0, SHOPS.x1, STREET - .22, STREET + 3.2, SHOPS.z0, SHOPS.z1),

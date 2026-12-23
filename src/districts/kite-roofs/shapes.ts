@@ -12,6 +12,7 @@ import { cable } from '../steel-door/shapes';
 import { ridgeLook } from './ridge-shapes';
 import { riggers } from './riggers';
 import { AROUND, END, GAP, HIGH, LOFTS, NETS, PLANKS, RING, solidsOf } from './solid';
+import { chimneys, clock } from './clock';
 import { climb, stair } from './stair';
 import { towerSides } from './tower-side';
 import { workshop } from './workshop';
@@ -193,7 +194,7 @@ function engineLamp(s: Shape): void {
 }
 export const shapes: Shapes = () => {
   const b = new Yard({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
-  HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([182.3, 399.5, w.z - w.hz], 180, () => arm(roofs.walls, 14)); }
+  HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); clock(roofs.walls); chimneys(roofs.walls); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([182.3, 399.5, w.z - w.hz], 180, () => arm(roofs.walls, 14)); }
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
   const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); dusk(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); ropes(out); lanterns(out); cutters(out); tower(out); vane(out); engineLamp(out); workshop(out);
   // the fence to the gardens: cane, as high as two men
