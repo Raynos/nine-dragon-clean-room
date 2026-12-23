@@ -5,7 +5,7 @@ import type { Solid } from '../../core/place';
 import { rockface, rockLens, type Face } from '../../look/green/face';
 import type { Block, PartName } from '../../look/kit/block';
 import type { Lamp, Paint, V3 } from '../../look/parts/shape';
-import { handSolids, hangByHand } from '../../look/street/by-hand';
+import { BY_HAND, handSolids, hangByHand, type Placed } from '../../look/street/by-hand';
 import { build, dress, facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
 import { joinRails, type StreetPlan } from '../../look/street/plan';
@@ -30,7 +30,9 @@ export const TERRACE_PLAN: StreetPlan = lifted({ ...PLAN, day: false });
 export const MORE: readonly StreetPlan[] = [LANE_PLAN, ROOF_BRIDGE, SOUTH_STEPS].map((p) => lifted(withLane(p)));
 
 /** the same without the theatre: whoever has finished mission 6 finds the heap there (fallen.ts). An id of its own, so that nothing set by hand before the theatre comes with it */
-const BARE = new Set(['15.299', 'the front goes on', 'the gap beside it']), FALLEN_PLAN: StreetPlan = { ...TERRACE_PLAN, id: '15.s90-fallen', fronts: TERRACE_PLAN.fronts.filter((f) => !BARE.has(f.id!)) };
+const BARE = new Set(['15.299', 'the front goes on', 'the gap beside it']), FALLEN_PLAN: StreetPlan = { ...TERRACE_PLAN, id: '15.s90-fallen', fronts: TERRACE_PLAN.fronts.filter((f) => !BARE.has(f.id!)).map((f) => (f.id === 'kerb 1' ? /* what stands by a rail goes by its name (edges.ts): a heap of fruit by the old one, a pot by this */ { ...f, id: 'kerb 1, now' } : f)) };
+/** the stool of the old woman who waits there (people.ts) */
+(BY_HAND as Record<string, readonly Placed[]>)[FALLEN_PLAN.id] = [{ name: 'red-stool', at: spot(29.1, 6.89), turn: 20, small: true }];
 
 /** The walls that look into the two gaps beside the theatre and that no street runs along: from left to right as whoever stands before them sees them, metres
  *  along the theatre's wall and out from it; from which height to which over the terrace. As deep as one looks in, and along the passage to the lane as far as it goes */

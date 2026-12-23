@@ -30,5 +30,6 @@ const before: People = {
   ],
 };
 /** After mission 6 they search the heap; only the kitchens behind the neighbour's house go on as they were (the card says which it is: district.ts, `after`) */
-const after: People = { stands: searchers.stands, rounds: [...searchers.rounds!, ...before.rounds!.filter((r) => r.id === 'kitchen')] }, now = (): People => ('heap-foot' in card.spots ? after : before);
+// (the crate people carry is full of fruit, and this is no market: they carry sacks. The old woman sits, on the stool that shapes.ts puts there)
+const after: People = { stands: searchers.stands.map((p) => (p.id === 'waits' ? { ...p, role: 'sitter' as const, seat: 0.45 } : p.does === 'crate' ? { ...p, does: 'sack' as const } : p)), rounds: [...searchers.rounds!.map((r) => (r.carries === 'crate' ? { ...r, carries: 'sack' as const } : r)), ...before.rounds!.filter((r) => r.id === 'kitchen')] }, now = (): People => ('heap-foot' in card.spots ? after : before);
 export const people: People = { get stands() { return now().stands; }, get rounds() { return now().rounds; } };
