@@ -58,14 +58,14 @@ public game's own address. Nothing else counts as delivered.
 |                            | owner                                           |
 | Missions begun in a street | One: mission 1, whole, from the lookout to the  |
 |                            | Night Market. Mission 3 is being built          |
-| Side stories               | 20 of 30 can be met, 15 of them finished. Each  |
+| Side stories               | 21 of 30 can be met, 16 of them finished. Each  |
 |                            | begins at its level while its mission is not in |
 |                            | the city. Five stop on the way until their last |
 |                            | part is built: The Wall, The Man in the Tank,   |
 |                            | The Odds, The Windows Still Dark, He Never Used |
 |                            | to Write. Shut: Put Out That Light, The Dark    |
-|                            | Tour. Being built: Let Him Sleep, Dead on Paper |
-|                            | (level 8). Not begun: six. The script has none  |
+|                            | Tour. Being built: Let Him Sleep. Not begun:    |
+|                            | six. The script has none                        |
 |                            | for The Well, The Foundry, Night Market,        |
 |                            | Drowned Market and Black Streets                |
 | Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |

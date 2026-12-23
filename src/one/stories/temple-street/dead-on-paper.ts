@@ -225,7 +225,7 @@ const burnsNear = (h: Vec): Burn[] => { const off = ({ at: [x, , z] }: Burn): nu
 
 const PAPERS = 'temple-street.papers';
 export const story: Story = {
-  untried: true, /* (the paper patrol walks the only ledge between her steps and the rungs) */ rests: [PAPERS], quest: ID, giver: HER, roles: ROLES, places: { 'dead-stair': at(0, 1.6), 'records-hall': RUNGS, 'cellar-fan': at((LAND + END) / 2, 1.3) }, apart: ['the-red-scarf'],
+  /* (the paper patrol walks the only ledge between her steps and the rungs) */ rests: [PAPERS], quest: ID, giver: HER, roles: ROLES, places: { 'dead-stair': at(0, 1.6), 'records-hall': RUNGS, 'cellar-fan': at((LAND + END) / 2, 1.3) }, apart: ['the-red-scarf'],
   stands: { [`${ID}/stair`]: { at: at(0.05, 2.45), facing: face(PI) }, [`${ID}/cards`]: { at: at(0.05, 2.45), facing: face(PI) } }, acts: { hall: sorting, out: fights, fan: turning },
   async begin(t) {
     const { props, o } = t, { extras, scene } = o.game, add = (draw: (s: Shape) => void, where: Vec = FRONT, yaw = OUT): THREE.Group => props.add(draw, where, yaw), inside = (draw: (s: Shape) => void, where: Vec): THREE.Group => props.add(draw, where), laid = new Laid(ONCE); scene.add(laid.group);
