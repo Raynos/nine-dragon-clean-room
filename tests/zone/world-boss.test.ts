@@ -10,14 +10,14 @@ import { ring } from '../combat/ring';
 
 vi.mock('../../src/yard/parts', () => ({ partsOf: () => Promise.resolve(undefined) }));
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
-async function place(o: { visit?: Visit; greets?: true; open?: boolean } = {}) {
+async function place(o: { visit?: Visit; greets?: true; open?: boolean; closed?: true } = {}) {
   const s = shelf(), visit = o.visit ?? new Visit(new City(s), s), r = await ring({ at: { x: 0, y: 50, z: 6 } }), asked: Asked[] = [], talks: string[] = []; let offers: readonly Offer[] = [], marks = 0, prizes = 0, given = 0, now: { p: Playing; then?: (h: 'done' | 'lost') => void } | null = null; const again = new Set<Foe>(), put: unknown[] = [], ends: string[] = [];
   const zone = {
     fight: r.fight, visit, haul: { level: 5, again, prize: () => { prizes++; }, gives: () => { given++; } }, offers: (all: readonly Offer[]) => { offers = all; }, marks: (all: readonly unknown[]) => { marks = all.length; },
     near: (at: { x: number; z: number }, d: number) => Math.hypot(at.x - r.hero.pos.x, at.z - r.hero.pos.z) <= d, plays: (p: Playing, then?: (h: 'done' | 'lost') => void) => { if (now) return false; now = { p, then }; return true; },
     game: { hero: r.hero, light: {}, wears() {}, talk: (id: string) => { talks.push(id); return { hands: 'none', tick: () => 'done', stop() {} }; }, put: (m: unknown) => { put.push(m); }, marks: { him: { at: { x: 0, y: 50, z: 0 }, facing: 0 }, 'him-in': { at: { x: 0, y: 50, z: 6 }, facing: 0 } } },
   } as unknown as Zone;
-  const part = worldBoss({ id: 'him', name: 'Him', body: {} as never, level: () => 5, ...(o.greets ? { greets: o.greets } : {}), ...(o.open === undefined ? {} : { open: () => o.open! }), stands: (a) => { asked.push(a); return { foe: r.fight.spawn('cleaver_boy', a.level, { ...a.mark.at }, { committed: true, nav: a.nav }), wears: { group: {} as never, draw() {} }, end: () => { ends.push('end'); } }; } });
+  const part = worldBoss({ id: 'him', name: 'Him', body: {} as never, level: () => 5, ...(o.greets ? { greets: o.greets } : {}), ...(o.closed ? { closed: o.closed } : {}), ...(o.open === undefined ? {} : { open: () => o.open! }), stands: (a) => { asked.push(a); return { foe: r.fight.spawn('cleaver_boy', a.level, { ...a.mark.at }, { committed: true, nav: a.nav }), wears: { group: {} as never, draw() {} }, end: () => { ends.push('end'); } }; } });
   const run = part.begin(zone) as Running | undefined; await Promise.resolve(); await Promise.resolve();
   const ticks = async (secs: number): Promise<void> => { for (let t = 0; t < secs; t += 1 / 20) { run?.tick?.(1 / 20); const n = now; if (n && n.p.tick(1 / 20) !== 'on') { now = null; n.p.stop(); n.then?.('done'); } if (t < 0.2) await Promise.resolve(); } };
   return { r, visit, asked, talks, run, ticks, put, again, ends, get word() { return offers[0]?.word; }, press: () => { offers[0]!.press(); }, get marks() { return marks; }, get prizes() { return prizes; }, get given() { return given; }, get plays() { return !!now; } };
@@ -38,6 +38,6 @@ describe('a head of a district', () => {
     t.press(); await t.ticks(0.2); expect(t.talks.length).toBe(2); expect(t.plays).toBe(true); wins(t); await t.ticks(3); expect([t.prizes, t.given]).toEqual([1, 2]); expect(t.talks.length).toBe(2);
   });
   it('says his word to a winner too, if it fits one; and is not there while the story has not come so far', async () => {
-    const s = shelf(), visit = new Visit(new City(s), s); visit.won.heads.push('him'); const g = await place({ visit, greets: true }); await g.ticks(1); expect(g.word).toBe('Fight Him'); g.press(); await g.ticks(0.2); expect(g.talks).toEqual(['him/again']); expect((await place({ open: false })).run).toBeUndefined();
+    const s = shelf(), visit = new Visit(new City(s), s); visit.won.heads.push('him'); const g = await place({ visit, greets: true }); await g.ticks(1); expect(g.word).toBe('Fight Him'); g.press(); await g.ticks(0.2); expect(g.talks).toEqual(['him/again']); expect((await place({ open: false })).run).toBeUndefined(); const c = await place({ closed: true }); await c.ticks(1); expect([c.word, c.marks, c.asked.length]).toEqual([undefined, 0, 0]);
   });
 });

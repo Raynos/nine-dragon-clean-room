@@ -22,7 +22,7 @@ export const YIU = {
   /** so much of gravity is left on a light floor, and while she lets it fall; and so much of a jump on a heavy one */
   floats: 0.5, falls: 0.3, stuck: 0.35,
   /** m/s; and in round one she goes no further from her lever than this (m) */
-  pace: [1.6, 2.3, 2.3], keeps: 1.1,
+  pace: [1.6, 2.3, 2.3], keeps: 1.1, /** only so near to it is her hand on it (m) */ hand: 0.35,
   /** so near the open side (m) the counterweight finds him; its wind throws him so far in (m/s) */
   side: 2.2, wind: 7, /** her hook takes him there: so far (m) in so long (s) */ pulls: 2.6, over: 0.32,
   /** the brake: knees bent for so long before it will do (s) */
@@ -56,6 +56,8 @@ export class Yiu implements Mind {
   private get hero(): Vec { return this.f.fight.hero.pos; }
   private get far(): number { return Math.hypot(this.hero.x - this.f.pos.x, this.hero.z - this.f.pos.z); }
   private get floor(): number { return this.round === 3 ? 0 : Math.ceil(this.f.maxHp * (1 - this.round * THIRD)); }
+  /** m from where she stands at her lever */
+  private get home(): number { const l = this.o.ropes.world(this.lever.x, this.lever.z); return Math.hypot(l.x - this.f.pos.x, l.z - this.f.pos.z); }
   private tell(e: YiuEvent): void { this.o.on?.(e); }
   private begins(): void { const k = YIU.eases[Math.min(this.o.tries ?? 0, YIU.eases.length - 1)]!; this.f.change(Object.values(YIU_BLOWS).map((a) => ({ ...a, ...(this.round === 3 && a.id === 'hook' ? { wind: YIU.last.wind, mul: a.mul * k * YIU.last.mul } : { mul: a.mul * k }) })), YIU.pace[this.round - 1]!, this.floor); }
   /** the floor lets go */
@@ -74,7 +76,7 @@ export class Yiu implements Mind {
     if (this.saw && act !== this.saw) { const was = this.saw; this.saw = null; if (was.tell.struck) this.over(was); else if (was.a.id === 'weight') this.passing = -1; else if (was.a.id === 'brake') this.lightens(); }
     if (act && act !== this.saw) { this.saw = act; if (act.a.id === 'hook') { this.met = false; this.tell({ type: 'lever' }); } if (act.a.id === 'weight') { this.passing = 0; this.tell({ type: 'comes' }); } if (act.a.id === 'brake') { this.phase = 'falls'; this.tell({ type: 'falls' }); } }
     const to = this.phase === 'heavy' ? 1 : act?.a.id === 'hook' ? 0.2 : this.phase === 'falls' ? -1.25 : -1, step = DT * (this.phase === 'heavy' ? 9 : 2.4); this.chains += Math.max(-step, Math.min(step, to - this.chains));
-    this.look.stance = this.open > 0 ? (this.sat ? 'sits' : 'open') : this.phase === 'falls' ? 'falls' : act ? 'strikes' : this.round === 1 || this.phase === 'light' ? 'lever' : 'hook'; this.look.k = this.chains; this.look.spent = this.open > 0;
+    this.look.stance = this.open > 0 ? (this.sat ? 'sits' : 'open') : this.phase === 'falls' ? 'falls' : act ? 'strikes' : this.home < YIU.hand ? 'lever' : 'hook'; this.look.k = this.chains; this.look.spent = this.open > 0;
   }
   /** that blow is over */
   private over({ a }: Act): void {

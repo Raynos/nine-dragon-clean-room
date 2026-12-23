@@ -47,5 +47,7 @@ export function lift(s: Set4): void {
   shape.box([LAND[0] + 0.05, -0.02, half - 0.25], [LAND[1] - 0.05, 0.014, half + 0.42], IRON, { bevel: 0.006 });
   for (const { a, b } of SIDES) rail(shape, [high(a), high(b)]);
   const [lx, lz] = way(PLATFORM.bridge + 0.1, wide + 0.12); shape.tube([[lx, 0, lz], [lx, 2.3, lz], [lx + 0.3, 2.45, lz]], 0.03, IRON, 6); shape.at([lx + 0.3, 2.12, lz], 0, () => { lantern(shape, { size: 0.26, colour: [1, 0.42, 0.14] }); }); shape.lamp({ at: [lx + 0.3, 1.95, lz], colour: WARM, power: 14, reach: 7, kind: 'lamp' });
+  // a work lamp on the corner post of the open side, turned to where the counterweight comes past: he has to see it come
+  const [px, pz] = [-half + 0.1, half - 0.1]; shape.tube([[px, 1.1, pz], [px, 2.75, pz], [px - 0.35, 2.95, pz - 0.7]], 0.03, IRON, 6); shape.at([px - 0.35, 2.62, pz - 0.7], 0, () => { lantern(shape, { size: 0.26, colour: [1, 0.42, 0.14] }); }); shape.lamp({ at: [px - 0.5, 2.45, pz - 0.9], colour: WARM, power: 18, reach: 8, kind: 'lamp' });
   s.solids.push(...liftSolids());
 }

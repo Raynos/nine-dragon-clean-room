@@ -26,9 +26,9 @@ class Gate {
 }
 const curtains = new WeakMap<object, ChowCurtains>();
 export default worldBoss({
-  id: ID, name: 'Chow', body: CHOW_BODY, reach: 3, greets: true, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  id: ID, name: 'Chow', closed: true, body: CHOW_BODY, reach: 3, greets: true, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   // (over the bunks and down into the aisle: they end at 2.55 m and the hall at 6)
-  shot: { boom: 0.95, tilt: 0.34, rise: 0.9 },
+  shot: { boom: 0.95, tilt: -0.34, rise: 0.9 },
   open: (o) => o.visit.quests.done(story.chow.after),
   walks(o, mark) {
     const { phys } = o.fight, hall = hallAt(mark), all = hall.boxes(), under = (p: { x: number; z: number }): boolean => !!phys.cast(p.x, mark.at.y + 1, p.z, 0, -1, 0, 1.6); if (!under(hall.desk) || !under(hall.tiles)) return null;

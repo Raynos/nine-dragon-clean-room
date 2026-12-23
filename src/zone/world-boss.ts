@@ -7,13 +7,14 @@ import type { Foe } from '../foes/foe';
 import type { GridNav } from '../foes/nav';
 import type { Boss } from '../foes/bosses/bodies';
 import { partsOf, type Parts } from '../yard/parts';
+import { FENCE } from './city/district';
 import { floorRound, makesRoom } from './floor';
 import { headFight } from './heads';
-import type { Part, Running, Zone } from './open';
+import type { Offer, Part, Running, Zone } from './open';
 import { foePay } from './pay';
 
 /** what his own file gets when he is to stand there */
-export interface Asked { o: Zone; mark: Mark; /** how often he has lost to him since the last win */ tries: number; level: number; parts: Parts | undefined; nav: GridNav; /** for his rules to say: it is over, and he has won */ beaten(): void }
+export interface Asked { o: Zone; mark: Mark; /** how often he has lost to him since the last win */ tries: number; level: number; parts: Parts | undefined; nav: GridNav; /** for his rules to say: it is over, and he has won */ beaten(): void; /** what can be pressed while it is about it, and nothing else then: said anew whenever it changes */ presses(all: readonly Omit<Offer, 'always'>[]): void }
 export interface Stood {
   foe: Foe; /** his body and what he carries */ wears: { group: import('three/webgpu').Object3D; draw(dt: number, him: Vec): void };
   /** the talk is over and it begins; the hero stands wherever he was */ begins?(): void; tick?(dt: number): void; draw?(dt: number): void;
@@ -22,8 +23,9 @@ export interface Stood {
 export interface Head {
   /** his mark, his talks, his head and his name in the save; `<id>-in` is his way in */ id: string; name: string;
   level(o: Zone): number; body: Boss; /** the story lets him be there. Without it: always */ open?(o: Zone): boolean;
+  /** His place is there and he is not yet: nobody has fought him on the page. No mark, no word. With the fences down (`&fence=0`, only at home) he is */ closed?: true;
   /** his word for a loser is right for a winner too: he says it before a rematch. Without it there is no talk then */ greets?: true;
-  /** what else has to be there before he can be drawn */ load?(): Promise<unknown>; /** he is made when somebody comes so near (m), and can be spoken to from so near (m) */ near?: number; reach?: number;
+  /** what else has to be there before he can be drawn */ load?(o: Zone): Promise<unknown>; /** he is made when somebody comes so near (m), and can be spoken to from so near (m) */ near?: number; reach?: number;
   /** how much floor of his own he needs: so far round him, and so far out it has to be there on all sides (m) */ floor?: readonly [round: number, out: number];
   /** or a floor of his own making, once its ground is in: null until then */ walks?(o: Zone, mark: Mark): GridNav | null;
   /** the lens of the fight a little otherwise (Playing.shot) */ shot?: Playing['shot'];
@@ -36,13 +38,13 @@ const UNSEEN = 55;
 
 class There implements Running {
   private is: Stood | null = null; private parts: Parts | undefined; private readonly ground: Running | undefined;
-  private asked = false; private came = false; private over = false; private late = 0; private tries = 0; private lvl = 1; private spoke = false; private fights = false; private done = false; private won = false; private away = 0; private says = 0;
+  private asked = false; private came = false; private over = false; private late = 0; private tries = 0; private lvl = 1; private spoke = false; private fights = false; private done = false; private won = false; private away = 0; private says = 0; private own: readonly Offer[] = [];
   constructor(private readonly h: Head, private readonly o: Zone, private readonly mark: Mark) { this.ground = h.ground?.(o, mark); }
   private stands(): void {
     const { h, o, mark } = this, { game, fight, visit } = o; this.late = 0.25; this.clears(); makesRoom(game, mark.at, game.marks[`${h.id}-in`]);
     const nav = h.walks ? h.walks(o, mark) : floorRound(fight.phys, mark.at, ...(h.floor ?? [])); if (!nav) return;
-    this.won = visit.won.heads.includes(h.id); this.lvl = h.level(o); this.fights = false; this.away = 0;
-    const is = this.is = h.stands({ o, mark, tries: this.tries, level: this.lvl, parts: this.parts, nav, beaten: () => { this.beaten(); } });
+    this.own = []; this.won = visit.won.heads.includes(h.id); this.lvl = h.level(o); this.fights = false; this.away = 0;
+    const is = this.is = h.stands({ o, mark, tries: this.tries, level: this.lvl, parts: this.parts, nav, beaten: () => { this.beaten(); }, presses: (all) => { this.own = all.map((q) => ({ ...q, always: true })); if (this.fights) this.offers(); } });
     if (this.won) o.haul.again.add(is.foe); is.foe.hold(1e9); headFight(fight, visit, is.foe, h.id); game.wears(is.foe, is.wears); game.light.edge?.on(is.wears.group); this.offers();
   }
   private clears(): void { const { is } = this; this.is = null; if (!is) return; is.end?.(); this.o.fight.remove(is.foe); }
@@ -50,10 +52,10 @@ class There implements Running {
     const { h: { id, name, reach = 3.4 }, o, mark: { at }, won, tries, spoke } = this;
     o.marks(this.done ? [] : [{ id, kind: 'elite', at, name, level: this.lvl }]);
     // (who has beaten him before is not greeted as a stranger; and his word for a loser is only for one who has just lost)
-    o.offers(this.done || this.fights || !this.is ? [] : [{ id, at, reach, word: `${spoke || won ? 'Fight' : 'Talk to'} ${name}`, press: () => { if (won && !tries && !this.h.greets) this.begins(); else o.plays(o.game.talk(`${id}/${spoke || won ? 'again' : 'before'}`), () => { this.begins(); }); } }]);
+    o.offers(this.fights ? this.own : this.done || !this.is ? [] : [{ id, at, reach, word: `${spoke || won ? 'Fight' : 'Talk to'} ${name}`, press: () => { if (won && !tries && !this.h.greets) this.begins(); else o.plays(o.game.talk(`${id}/${spoke || won ? 'again' : 'before'}`), () => { this.begins(); }); } }]);
   }
   private begins(): void {
-    const { is, o } = this; if (!is || is.foe.gone || this.fights) return; this.spoke = this.fights = true; this.offers(); is.begins?.(); is.foe.hold(0); is.foe.wake();
+    const { is, o } = this; if (!is || is.foe.gone || this.fights) return; this.spoke = this.fights = true; is.begins?.(); this.offers(); is.foe.hold(0); is.foe.wake();
     o.plays({ hands: 'all', duel: true, ...(this.h.shot ? { shot: this.h.shot } : {}), tick: () => (this.fights && this.is === is ? 'on' : 'done'), stop() {}, get count() { return is.count?.() ?? null; } });
   }
   private beaten(): void {
@@ -64,7 +66,7 @@ class There implements Running {
   }
   tick(dt: number): void {
     const { h, o, mark: { at } } = this; this.ground?.tick?.(dt); this.is?.tick?.(dt);
-    if (!this.asked && o.near(at, h.near ?? 40)) { this.asked = true; void Promise.all([partsOf(h.body, 'npc'), h.load?.()]).then(([p]) => { this.parts = p; this.came = !this.over; }).catch((e: unknown) => { console.warn(`${h.name} does not come:`, e); }); }
+    if (!this.asked && o.near(at, h.near ?? 40)) { this.asked = true; void Promise.all([partsOf(h.body, 'npc'), h.load?.(o)]).then(([p]) => { this.parts = p; this.came = !this.over; }).catch((e: unknown) => { console.warn(`${h.name} does not come:`, e); }); }
     if (this.done) {
       if (this.says > 0 && (this.says -= dt) <= 0 && !o.plays(o.game.talk(`${h.id}/after`))) this.says = 0.5;
       if (this.says <= 0 && !o.near(at, UNSEEN) && o.visit.headBack(h.id) <= 0) { this.done = this.spoke = false; this.tries = 0; this.clears(); } return;
@@ -79,5 +81,5 @@ class There implements Running {
 }
 export const worldBoss = (h: Head): Part => ({
   id: h.id,
-  begin(o) { const mark = o.game.marks[h.id]; if (!mark || h.open?.(o) === false) return; if (o.visit.headBack(h.id) > 0) return h.ground?.(o, mark); return new There(h, o, mark); },
+  begin(o) { const mark = o.game.marks[h.id]; if (!mark || h.open?.(o) === false) return; if ((h.closed && FENCE) || o.visit.headBack(h.id) > 0) return h.ground?.(o, mark); return new There(h, o, mark); },
 });
