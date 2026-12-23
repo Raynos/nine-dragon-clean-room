@@ -11,13 +11,14 @@
 //   Sound      water that hardly moves, a broom, a cup put down. Behind the door steam, trays, a radio turned low.
 //   Next to    Kite Roofs over the cliff, Cloud Gardens beyond the red bridge.
 import type { Card } from '../../zone/city/district';
-import { A, DOOR, EDGE, LANE, ROAD, ROCK, Y, spot } from './plan';
+import { A, B, DOOR, EDGE, HATCH, LANE, RAFT, ROAD, ROCK, Y, spot } from './plan';
 
 export const card: Card = {
   id: 'four-towers', number: 19, name: 'The Four Towers',
-  box: { min: { x: 126, y: Y - 4, z: -154 }, max: { x: 165.6, y: A.top + .2, z: -108.4 } },
+  box: { min: { x: 126, y: Y - 4, z: -168.2 }, max: { x: 168.4, y: B.top, z: -107.8 } },
   walk: [{ min: { x: EDGE[0]![0], y: Y - .6, z: ROAD.from }, max: { x: 138.4, y: Y + 6, z: ROAD.to } }, { min: { x: 135, y: ROCK - .5, z: LANE.z0 }, max: { x: LANE.x1, y: ROCK + 6, z: LANE.z1 } }],
-  // the first tower with all the city hangs on it, the road before it, and the lane behind the wall
-  covers: [{ min: { x: 126.4, y: Y - .85, z: -154 }, max: { x: 165.5, y: Y + 9.95, z: -109 } }, { min: { x: 132.8, y: Y + 9.8, z: -140.9 }, max: { x: 165.5, y: A.top + .2, z: -107 } }],
-  spots: { start: spot(131.8, -112, 180), house: spot(134, A.z, 90), basin: spot(130.7, A.z, -90), door: spot(DOOR.x - 1, DOOR.z, 90), lane: spot(LANE.x0 + 1.6, -139.2, 90, ROCK), hatch: spot(149.5, LANE.z0 + 1, 180, ROCK), 'lane-end': spot(LANE.x1 - 1.4, -139.2, -90, ROCK), north: spot(131.8, -150, 0) },
+  stops: { stop: 'The Four Towers' },
+  // the first two towers with all the city hangs on it, the road before it, and the lane behind the wall
+  covers: [{ min: { x: 126.4, y: Y - .85, z: -168.2 }, max: { x: 165.5, y: Y + 9.95, z: -107.9 } }, { min: { x: 132.8, y: Y + 9.8, z: -140.9 }, max: { x: 165.5, y: A.top + .2, z: -107 } }, { min: { x: 135.6, y: Y + 9.8, z: -166.4 }, max: { x: 168.4, y: B.top, z: -140.2 } }],
+  spots: { start: spot(131.8, -112, 180), house: spot(134, A.z, 90), basin: spot(130.7, A.z, -90), door: spot(DOOR.x - 1, DOOR.z, 90), lane: spot(LANE.x0 + 1.6, -139.2, 90, ROCK), /** he eats here, and the cook behind it (src/zone/open/food.ts) */ noodles: spot(HATCH.x, LANE.z0 + .95, 180, ROCK), 'noodles-keeper': spot(HATCH.x, LANE.z0 - .75, 0, RAFT), /** where one comes up to them by the travel stop */ stop: spot(133.4, -141.4, -90), 'lane-end': spot(LANE.x1 - 1.4, -139.2, -90, ROCK), north: spot(132.4, -165, 0) },
 };

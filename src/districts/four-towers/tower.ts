@@ -1,14 +1,17 @@
 // The ballroom tower: a lobby 9 m high behind glass, seven floors, a floor left open for a garden, seven more, and on top the round ballroom like a lantern of gold.
 // Its faces are calm: every window like the next, and half of them dark, for nobody lives behind those.
 import type { Shape, V3 } from '../../look/parts/shape';
+import type { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
-import { between } from '../../look/things/make';
-import { A, COLUMN, COLUMNS, LOBBY, RAFT } from './plan';
+import { between, turned } from '../../look/things/make';
+import { hedge } from '../cloud-gardens/plants';
+import { A, B, COLUMN, COLUMNS, COLUMNS_B, LOBBY, RAFT } from './plan';
 import { ALABASTER, BRONZE, COVE, CRYSTAL, GLASS, GOLD, JADE, PALE, WALL, WARM } from './stone';
 
 /** where a face of a square house stands: 0 west to the road, 1 south, 2 east, 3 north; `out` from the middle. +x runs along it, +z looks out of it */
 const TURN = [-90, 0, 90, 180] as const;
-export function face(s: Shape, side: 0 | 1 | 2 | 3, out: number, y: number, draw: () => void): void { const t = TURN[side] * Math.PI / 180; s.at([A.x + Math.sin(t) * out, y, A.z + Math.cos(t) * out], TURN[side], draw); }
+type Side = 0 | 1 | 2 | 3; type Mid = { x: number; z: number };
+function face(s: Shape, side: Side, out: number, y: number, draw: () => void, m: Mid = A): void { const t = TURN[side] * Math.PI / 180; s.at([m.x + Math.sin(t) * out, y, m.z + Math.cos(t) * out], TURN[side], draw); }
 
 /** a wall of windows: `half` its half width, `floors` storeys of `high` m; the glass lies .35 m deep between fins of pale stone */
 function windows(s: Shape, half: number, floors: number, high: number, bays: number, seed: number): void {
@@ -26,8 +29,7 @@ function windows(s: Shape, half: number, floors: number, high: number, bays: num
 /** a vase as tall as a child with one bare branch in it, on a block of green stone */
 function vase(s: Shape, x: number, z: number, seed: number): void {
   const r = dice(seed), y = .9; s.box([x - .3, 0, z - .3], [x + .3, y, z + .3], JADE, { skip: 'y', bevel: .015 });
-  const ring: readonly (readonly [number, number])[] = [[.09, 0], [.2, .16], [.24, .36], [.18, .56], [.08, .7], [.1, .78]];
-  for (let i = 1; i < ring.length; i++) { const [a, h] = ring[i - 1]!, [b, k] = ring[i]!; for (let j = 0; j < 12; j++) { const p = (q: number, t: number, up: number): V3 => [x + Math.sin(t) * q, y + up, z + Math.cos(t) * q], t0 = j / 12 * 6.2832, t1 = (j + 1) / 12 * 6.2832; s.quad(p(a, t0, h), p(a, t1, h), p(b, t1, k), p(b, t0, k), { scan: 'plain', tint: [.62, .68, .66], wet: 1, grime: .02 }); } }
+  turned(s, [x, y, z], [[.09, 0], [.17, .1], [.22, .24], [.235, .36], [.21, .5], [.14, .62], [.08, .7], [.1, .78]], { scan: 'plain', tint: [.5, .56, .53], wet: 1, grime: .02 }, 22);
   for (let i = 0; i < 4; i++) { const lean = between(r, -.5, .5), up = between(r, 1, 1.7); s.tube([[x, y + .74, z], [x + lean * .3, y + .74 + up * .5, z + .04], [x + lean, y + .74 + up, z + between(r, -.1, .15)]], .012, { scan: 'plain', tint: [.1, .06, .04] }, 5); }
 }
 /** rings of crystal, one under the other */
@@ -35,10 +37,10 @@ function chandelier(s: Shape, x: number, y: number, z: number): void {
   s.box([x - .01, y, z - .01], [x + .01, 9.1, z + .01], BRONZE, { skip: 'yY' });
   for (const [q, h] of [[.78, 0], [.58, -.5], [.36, -1]] as const) { s.tube(Array.from({ length: 25 }, (_, i): V3 => [x + Math.cos(i / 24 * 6.2832) * q, y + h, z + Math.sin(i / 24 * 6.2832) * q]), .02, GOLD, 5); for (let i = 0; i < 16; i++) { const t = i / 16 * 6.2832, a = x + Math.cos(t) * q, b = z + Math.sin(t) * q; s.box([a - .016, y + h - .34, b - .016], [a + .016, y + h - .02, b + .016], CRYSTAL, { skip: 'Y' }); } }
 }
-/** the lobby: 1.8 m of it can be seen into, and that is enough. Its back wall is green stone and lit alabaster by turns */
-function lobby(s: Shape): void {
-  const deep = LOBBY.x - LOBBY.back + .02, h = 9.4, bays: readonly (readonly [number, number])[] = [[-10.55, -4.85], [-2.75, 2.95], [5.05, 10.75]];
-  s.quad([-13, .012, 0], [13, .012, 0], [13, .012, deep], [-13, .012, deep], { ...JADE, tint: [.05, .075, .068] }); s.quad([-13, 9.1, deep], [13, 9.1, deep], [13, 9.1, 0], [-13, 9.1, 0], COVE); s.quad([-13, 0, deep], [13, 0, deep], [13, h, deep], [-13, h, deep], WALL);
+/** the lobby: 1.8 m of it can be seen into, and that is enough. Its back wall is green stone and lit alabaster by turns. `at`: the columns before it; `half` its width */
+function lobby(s: Shape, at: readonly number[], half: number): void {
+  const deep = LOBBY.x - LOBBY.back + .02, h = 9.4, bays = [0, 1, 2].map((i) => [at[i]! + 1.05, at[i + 1]! - 1.05] as const), mid = (bays[1]![0] + bays[1]![1]) / 2;
+  s.quad([-half, .012, 0], [half, .012, 0], [half, .012, deep], [-half, .012, deep], JADE); s.quad([-half, 9.1, deep], [half, 9.1, deep], [half, 9.1, 0], [-half, 9.1, 0], COVE); s.quad([-half, 0, deep], [half, 0, deep], [half, h, deep], [-half, h, deep], WALL);
   bays.forEach(([a, b], n) => {
     const w = (b - a) / 6; for (let i = 0; i < 6; i++) { const x = a + i * w, bright = n === 1 ? i === 2 || i === 3 : i === 1 || i === 4; s.box([x + .04, .3, deep], [x + w - .04, 8.6, deep + (bright ? .03 : .06)], bright ? ALABASTER : JADE, { skip: 'zy' }); s.box([x - .02, .3, deep], [x + .02, 8.6, deep + .1], BRONZE, { skip: 'zy' }); }
     chandelier(s, (a + b) / 2, 6.9, deep / 2); s.lamp({ at: [(a + b) / 2, 5.6, .5], colour: WARM, power: 90, reach: 13, kind: 'room' });
@@ -48,16 +50,16 @@ function lobby(s: Shape): void {
     for (const y of [3.05, 6.1, 9.02]) s.box([a, y - .05, -.05], [b, y + .05, .07], BRONZE, { skip: 'xX' }); s.box([a, 0, -.05], [b, .22, .08], BRONZE, { skip: 'yxX' });
   });
   // the house's door: two leaves of bronze, each with a long handle, and its roof of bronze with light under it
-  for (const e of [-1, 1]) { const m = .1 + e * .62; s.box([m - .58, .22, .02], [m + .58, 3, .09], { ...BRONZE, tint: [.3, .2, .1] }, { bevel: .012 }); for (let k = 0; k < 5; k++) s.box([m - .5 + k * .2, .4, .09], [m - .4 + k * .2, 2.84, .11], GOLD, { skip: 'z' }); s.tube([[.1 + e * .13, .8, .19], [.1 + e * .13, 2.2, .19]], .024, GOLD, 8, true); }
-  s.box([-4.5, 4.55, .05], [4.7, 4.95, 4.3], BRONZE, { bevel: .03, skip: 'z' }); under(s, -4.3, 4.5, .1, 4.1, 4.54, ALABASTER);
-  for (const x of [-2.2, 2.4]) s.lamp({ at: [x, 4.3, 2.6], colour: WARM, power: 46, reach: 9, kind: 'lamp' });
+  for (const e of [-1, 1]) { const m = mid + e * .62; s.box([m - .58, .22, .02], [m + .58, 3, .09], { ...BRONZE, tint: [.3, .2, .1] }, { bevel: .012 }); for (let k = 0; k < 5; k++) s.box([m - .5 + k * .2, .4, .09], [m - .4 + k * .2, 2.84, .11], GOLD, { skip: 'z' }); s.tube([[mid + e * .13, .8, .19], [mid + e * .13, 2.2, .19]], .024, GOLD, 8, true); }
+  s.box([mid - 4.6, 4.55, .05], [mid + 4.6, 4.95, 4.3], BRONZE, { bevel: .03, skip: 'z' }); under(s, mid - 4.4, mid + 4.4, .1, 4.1, 4.54, ALABASTER);
+  for (const x of [-2.3, 2.3]) s.lamp({ at: [mid + x, 4.3, 2.6], colour: WARM, power: 46, reach: 9, kind: 'lamp' });
 }
 /** a face that looks down */
 const under = (s: Shape, x0: number, x1: number, z0: number, z1: number, y: number, by: typeof PALE): void => s.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], by);
-function columns(s: Shape): void {
+function columns(s: Shape, front: readonly number[]): void {
   const h = COLUMN.half, high = A.sill - RAFT;
   const one = (x: number, z: number): void => { s.box([x - h, RAFT, z - h], [x + h, A.sill, z + h], JADE, { skip: 'yY', bevel: .05 }); s.box([x - h - .05, RAFT, z - h - .05], [x + h + .05, RAFT + .35, z + h + .05], BRONZE, { skip: 'y', bevel: .02 }); s.box([x - h - .05, RAFT + high - .5, z - h - .05], [x + h + .05, RAFT + high - .3, z + h + .05], GOLD, { bevel: .02 }); };
-  for (const z of COLUMNS) one(COLUMN.x, z); for (const x of [145.3, 153.1, 160.9]) for (const z of [-135.45, -112.1]) one(x, z); for (const z of [-127.7, -119.9]) one(160.9, z);
+  for (const z of front) one(COLUMN.x, z); for (const x of [145.3, 153.1, 160.9]) for (const z of [front[0]!, front[3]!]) one(x, z); for (const z of [front[1]!, front[2]!]) one(160.9, z);
 }
 /** n flat sides round the middle: from r0 at y0 to r1 at y1 */
 function drum(s: Shape, r0: number, y0: number, r1: number, y1: number, by: typeof PALE, n = 32): void {
@@ -70,11 +72,27 @@ function ballroom(s: Shape): void {
   for (let i = 0; i < n; i++) { const t = i / n * 6.2832; s.at([A.x + Math.sin(t) * g, A.ball, A.z + Math.cos(t) * g], i / n * 360, () => { s.box([-.1, 0, -.05], [.1, 9.5, .26], GOLD, { skip: 'zyY' }); const w = Math.PI * g / n; for (const y of [1.1, 6.2]) s.box([-w, y - .05, 0], [w, y + .05, .12], GOLD, { skip: 'zxX' }); }); }
   drum(s, A.r + .3, A.ball - .35, A.r + .3, A.ball, COVE); drum(s, g, A.lid, A.r + .9, A.lid + .02, COVE); drum(s, A.r + .9, A.lid + .02, A.r + .9, A.top, GOLD); drum(s, A.r + .9, A.top, 9, A.top + .05, WALL);
 }
-export function tower(s: Shape): void {
-  face(s, 0, A.x - LOBBY.x, RAFT, () => lobby(s)); columns(s);
+/** what a tower stands on: the lobby and the columns round it */
+function foot(s: Shape, m: Mid, at: readonly number[], half: number): void {
+  face(s, 0, m.x - LOBBY.x, RAFT, () => lobby(s, at.map((z) => z - m.z), half), m); columns(s, at);
   // the lobby's other three walls, plain pale stone behind the columns, and the ceiling between it and the edge of the house
-  for (const side of [1, 2, 3] as const) face(s, side, 9, RAFT, () => { s.quad([-9.2, 0, 0], [9.2, 0, 0], [9.2, 9.4, 0], [-9.2, 9.4, 0], WALL); s.box([-9.2, 0, 0], [9.2, .5, .05], JADE, { skip: 'zy' }); });
-  const y = A.sill, q = A.half; under(s, A.x - q, A.x + q, A.z - q, A.z + q, y - .02, WALL); for (const side of [0, 1, 3] as const) face(s, side, 0, y - .04, () => under(s, -q + .6, q - .6, q - .72, q - .6, 0, COVE));
+  for (const side of [1, 2, 3] as const) face(s, side, side === 2 ? 9 : half - 4, RAFT, () => { const w = side === 2 ? half - 3.8 : 9.2; s.quad([-w, 0, 0], [w, 0, 0], [w, 9.4, 0], [-w, 9.4, 0], WALL); s.box([-w, 0, 0], [w, .5, .05], JADE, { skip: 'zy' }); }, m);
+  under(s, m.x - 13, m.x + 13, m.z - half, m.z + half, A.sill - .02, WALL); for (const side of [0, 1, 3] as const) face(s, side, 0, A.sill - .04, () => { const o = side ? half : 13, w = side ? 13 : half; under(s, -w + .6, w - .6, o - .72, o - .6, 0, COVE); }, m);
+}
+/** the garden tower: three houses, each set back from the one below, and a clipped hedge along each step. Its windows stand further apart */
+export function gardenTower(s: Shape, g: Green): void {
+  foot(s, B, COLUMNS_B, 12);
+  for (const [n, [x, deep, wide, y0, y1]] of B.bodies.entries()) {
+    const m = { x, z: B.z }, floors = Math.round((y1 - y0) / 4.7);
+    for (const side of [0, 1, 2, 3] as const) face(s, side, side % 2 ? wide : deep, y0, () => { const w = side % 2 ? deep : wide; windows(s, w, floors, (y1 - y0) / floors, Math.round(w / 1.7), side + 20 + n * 5); s.box([-w - .3, -.3, -.3], [w + .3, .3, .3], BRONZE, { bevel: .03 }); s.box([-w - .35, y1 - y0 - .3, -.4], [w + .35, y1 - y0 + .6, .35], WALL, { bevel: .04 }); }, m);
+    s.quad([x - deep, y1 + .05, B.z + wide], [x + deep, y1 + .05, B.z + wide], [x + deep, y1 + .05, B.z - wide], [x - deep, y1 + .05, B.z - wide], PALE);
+    if (n < 2) hedge(g, s, 40 + n, [x - deep + .7, B.z - wide + .6], [x - deep + .7, B.z + wide - .6], y1 + .4, .4, 1);
+  }
+  for (const side of [0, 1, 2, 3] as const) face(s, side, side % 2 ? 7 : 8.4, 416, () => { const w = side % 2 ? 8.4 : 7; s.quad([-w, 0, 0], [w, 0, 0], [w, 5.6, 0], [-w, 5.6, 0], { ...ALABASTER, glow: .025 }); }, { x: 153.2, z: B.z });
+}
+export function tower(s: Shape): void {
+  foot(s, A, COLUMNS, 13);
+  const y = A.sill, q = A.half;
   for (const side of [0, 1, 2, 3] as const) {
     face(s, side, q, y, () => { windows(s, q, 7, (A.open[0] - y) / 7, 9, side + 1); s.box([-q - .3, -.35, -.3], [q + .3, .3, .3], BRONZE, { bevel: .03 }); s.box([-q - .4, A.open[0] - y - .3, -.4], [q + .4, A.open[0] - y + .35, .4], WALL, { bevel: .04 }); });
     // the garden floor: dark behind its columns, a line of light under its ceiling
