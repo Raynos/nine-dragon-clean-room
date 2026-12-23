@@ -83,13 +83,13 @@ class RunsAhead {
   stop(): void { this.game.zhen?.group.removeFromParent(); }
 }
 /** what he has up the theatre's aisle: three blows from the seats, and the seconds the bar holds */
-const AISLE = { hits: 3, secs: 34, /** s on the black, with why */ said: 2.4, /** the light on the free lane and the higher lens at the shutter: not before they have been seen in a picture */ seen: false as boolean } as const;
+const AISLE = { hits: 3, secs: 34, /** s on the black, with why */ said: 2.4 } as const;
 /** The lane nothing comes down, as light from under the shutter on the floor before him: Fei's word all through this house is to follow the orange */
 class FreeLane {
   readonly mesh: THREE.Mesh; private lane = -1; private x = 0; private lit = 0;
   constructor(private readonly g: Theatre) {
-    const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), { x, y } = uv(); m.colorNode = vec3(1, 0.36, 0.06).mul(x.mul(float(1).sub(x)).mul(4).pow(1.6)).mul(smoothstep(0, 0.12, y)).mul(smoothstep(1, 0.45, y)).mul(this.power).mul(sin(y.mul(26).sub(time.mul(5))).mul(0.16).add(0.84));
-    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1).translate(0, 0.5, 0).rotateX(-Math.PI / 2), m); this.mesh.frustumCulled = false; this.mesh.visible = true;
+    const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), { x, y } = uv(); m.colorNode = vec3(1, 0.36, 0.06).mul(smoothstep(0, 0.09, x).mul(smoothstep(0, 0.09, float(1).sub(x)))).mul(smoothstep(0, 0.05, y)).mul(float(1).sub(y).pow(0.8)).mul(this.power).mul(smoothstep(-0.2, 0.5, sin(y.mul(38).sub(time.mul(7)))).mul(0.45).add(0.55));
+    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1).translate(0, 0.5, 0).rotateX(-Math.PI / 2), m); this.mesh.frustumCulled = false; this.mesh.visible = true;
   }
   private readonly power = uniform(0);
   /** how far it is up that lane to the next seat that comes down it, or that shakes (m) */
@@ -103,7 +103,7 @@ class FreeLane {
 /** Step 14. Lok and his sister on his arms, the sword on his back, and the shutter at his knees */
 export const out: Beat = ({ game, fresh }) => {
   shutter.open = STEEL.knees; void children(game); if (painted()) void across(game).then((a) => a?.makes()); game.put('start'); game.hero.empty(); const g = new Theatre(game.fight.place, game.hero, 1), was = game.armed, own = new THREE.Group(); let view: View | null = null; game.armed = false; game.scene.add(own); const her = painted() ? new RunsAhead(game) : null; let began = false; game.cam.yaw = 0; game.cam.pitch = -0.1; game.cam.cut();
-  const out: Vec = { x: 0, y: STEEL.y, z: STEEL.z }, lane = painted() && AISLE.seen ? new FreeLane(g) : null; let why: string | null = null, gone = 0; if (lane) own.add(lane.mesh);
+  const out: Vec = { x: 0, y: STEEL.y, z: STEEL.z }, lane = painted() ? new FreeLane(g) : null; let why: string | null = null, gone = 0; if (lane) own.add(lane.mesh);
   return {
     // (it was lost with a nearly full bar, and nothing said that three seats are enough, or that the bar does not hold for ever)
     get todo() { const secs = Math.max(0, Math.ceil(g.left)), { hits } = g.seats; return { text: `Get out: ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}  ${'●'.repeat(Math.max(0, AISLE.hits - hits))}${'○'.repeat(Math.min(AISLE.hits, hits))}`, at: out, share: Math.max(0, Math.min(1, g.left / AISLE.secs)) }; },
@@ -113,7 +113,7 @@ export const out: Beat = ({ game, fresh }) => {
     /** the kit's own, for a bot */ theatre: g,
     get hands() { return why ? 'none' as const : 'walk' as const; }, count: String(COUNT.all - COUNT.short), /** only where there is something to slide under */ get prompt() { return game.hero.pos.z < STEEL.z + 5 && !game.hero.low ? { press: 'dodge' as const, text: 'Slide' } : null; },
     /** The lens comes low behind him before the steel, or it stays on the wrong side of it; and on the stage it keeps off the curtain at its back */
-    get shot() { const { rise = 0, tilt = 0, boom } = g.shot; /* (lower than this, the row of seats behind him hid his head and shoulders) */ if (AISLE.seen && rise < 0) return { rise: -0.45, tilt: 0.04, boom: 0.6 }; return game.hero.pos.z > -1 ? { rise: 0, tilt: 0.04, boom: 0.72 } : { rise, tilt, ...(boom ? { boom } : {}) }; }, body: () => Laden.of(game)?.body() ?? null,
+    get shot() { const { rise = 0, tilt = 0, boom } = g.shot; /* (lower than this, the row of seats behind him hid his head and shoulders) */ if (rise < 0) return { rise: -0.45, tilt: 0.04, boom: 0.6 }; return game.hero.pos.z > -1 ? { rise: 0, tilt: 0.04, boom: 0.72 } : { rise, tilt, ...(boom ? { boom } : {}) }; }, body: () => Laden.of(game)?.body() ?? null,
     tick() {
       if (why) return (gone += M.tick) > AISLE.said ? 'lost' : 'on';
       // (nothing comes down, and the bar's time does not run, until he is on the aisle: he stood on the stage and looked for the way, three seats hit him there, and it was lost)
