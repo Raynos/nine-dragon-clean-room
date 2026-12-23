@@ -8,6 +8,15 @@ export const goes = async (w, what, to, near = 1.6) => {
   const way = await w.p.evaluate((b) => { const g = window.one.game, p = g.fight.nav.path({ ...g.hero.pos }, { x: b[0], y: b[1], z: b[2] }); return p && p.map((q) => [q.x, q.y, q.z]); }, to); if (!w.check(`${what}: there is a way`, !!way)) return false;
   for (const [x, , z] of way) await w.e.walk(x, z, 0.6, 9, { flat: true }); const v = await w.is(); return w.check(`${what}: he is there`, Math.hypot(v.x - to[0], v.z - to[2]) < near && Math.abs(v.y - to[1]) < 0.8, w.text(v));
 };
+/** from corner to corner by the W key, the way looked at anew all the time, as a person does it */
+export const by = async (w, way) => {
+  const looks = (v, x, z) => w.p.evaluate((yaw) => { window.one.game.cam.yaw = yaw; }, Math.atan2(v.x - x, v.z - z));
+  for (const [x, z] of way) {
+    let v = await w.is(); await looks(v, x, z); await w.p.keyboard.down('KeyW'); for (const end = Date.now() + 9000; Date.now() < end && Math.hypot(x - v.x, z - v.z) > 0.6;) { await w.wait(34); v = await w.is(); await looks(v, x, z); } await w.p.keyboard.up('KeyW');
+    if (Math.hypot(x - v.x, z - v.z) > 0.6) w.say(`   not at ${x}, ${z}:`, w.text(v));
+  }
+  await w.wait(300);
+};
 /** he presses on through a talk until it is over */
 export const hears = async (w, secs = 60) => { const end = Date.now() + secs * 1000, said = new Set(); let s = await story(w); while ((s.line || !s.armed) && Date.now() < end) { if (s.line) said.add(s.line); await w.key('KeyE'); await w.wait(700); s = await story(w); } return { ...s, said: [...said] }; };
 /** the word at the counter, pressed */
@@ -30,7 +39,7 @@ export const slip = async (w) => {
 };
 
 export default [
-  ['way', 150, async (w) => { if (!(await w.arrives('station-road/travel'))) return; for (const [x, z] of [[189.4, 19.9], [202.4, 20.9], [202.4, 18.6], [202.2, 16.3]]) await w.e.walk(x, z, 0.6, 12, { flat: true }); const v = await w.is(); w.check('he walks from the road up the steps to the counter', Math.hypot(v.x - 202.2, v.z - 16.3) < 1.6 && Math.abs(v.y - 250.96) < 0.4, w.text(v)); }],
+  ['way', 150, async (w) => { if (!(await w.arrives('station-road/travel'))) return; await by(w, [[185.9, 16.9], [188.2, 18.3], [189.6, 19.9], [202.4, 20.9], [202.4, 18.6], [202.2, 16.3]]); const v = await w.is(); w.check('he walks from the road up the steps to the counter', Math.hypot(v.x - 202.2, v.z - 16.3) < 1.6 && Math.abs(v.y - 250.96) < 0.4, w.text(v)); }],
   ['talk', 120, async (w) => { await w.put(COUNTER, w.WEST); if (!(await press(w, 'Talk'))) return; const s = await hears(w); w.check('she tells what is in the cupboard', s.step === 'coin' && s.said.length >= 4, JSON.stringify(s)); }],
   ['coin', 90, async (w) => { const was = await story(w); if (!(await press(w, 'Put it in'))) return; const v = await w.until(async () => (await story(w)).bet === 'coin', 6), s = await story(w); w.check('one coin of his is in the tin', s.bet === 'coin' && s.coins === was.coins - 1, `${was.coins} to ${s.coins}, ${w.text(v)}`); await w.wait(4500); const t = await hears(w); w.check('it is Friday, and she says who comes', t.step === 'night' && t.said.length >= 1, JSON.stringify(t)); }],
   ['night', 260, (w) => night(w)],
