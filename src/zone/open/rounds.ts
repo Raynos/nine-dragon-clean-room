@@ -13,14 +13,15 @@ const NAMES = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' } as const;
 const AWAY = 9, REST = 1.2;
 const secs = (t: number): string => t.toFixed(1);
 function runs(o: Zone, r: RoundAt, shows: () => void): { offer(): Offer | null; pin(): Mark; draw(dt: number): void; end(): void } {
-  const { game, visit, mmo, haul } = o, ID = `round ${r.id}`, saved = visit.file.hero.get(racesPart), look = new RivetsLook(r); game.scene.add(look.group); let now: Rivets | null = null, blows = 0;
+  const { game, visit, mmo, haul } = o, ID = `round ${r.id}`, saved = visit.file.hero.get(racesPart), look = new RivetsLook(r); game.scene.add(look.group); let now: Rivets | null = null, blows = 0, had = false;
+  /** he carries somebody: his hands are full */ const laden = (): boolean => !!game.hero.people?.length;
   o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
   const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
   const begins = (): void => {
     const q = new Rivets(r, Math.random); let rest = 0, again = false;
     const button = (i: number): void => {
-      const at = headAt(r, i); if (q.does(i) === 'tap') { const heard = q.tap(i); game.sound(heard === 'rings' ? 'ping' : 'thud', at); if (heard === 'dull') look.shakes(i); return; }
-      if (q.mark(i)) { game.sound('hit_metal', at); look.changed(i); if (q.over) { game.sound('gong'); o.soon(); } } else { game.sound('no'); mmo.note({ type: 'say', text: 'That one was sound. Five seconds.' }); }
+      const at = headAt(r, i); if (q.does(i) === 'tap') { const heard = q.tap(i); game.sound(heard === 'rings' ? 'hit_metal' : 'table_tap', at); if (heard === 'dull') look.shakes(i); return; }
+      if (q.mark(i)) { game.sound('quest_step', at); look.changed(i); if (q.over) { game.sound('gong'); o.soon(); } } else { game.sound('ui_deny'); mmo.note({ type: 'say', text: 'That one was sound. Five seconds.' }); }
     };
     const playing: Playing = {
       hands: 'all', stop() { now = null; look.reset(); shows(); },
@@ -43,9 +44,9 @@ function runs(o: Zone, r: RoundAt, shows: () => void): { offer(): Offer | null; 
     o.menu((shut) => ({ id: ID, title: r.name, back: shut, rows: () => [...rows, { act: 'Once more', main: true, do: () => { shut(); begins(); } }, { act: 'Leave', do: shut }] })); shows();
   };
   return {
-    offer: () => (now ? null : { id: ID, at: r.start, reach: 2, word: r.word, press: begins }),
+    offer: () => (now || laden() ? null : { id: ID, at: r.start, reach: 2, word: r.word, waits: 6, press: begins }),
     pin: () => { const best = saved.best[r.id], medal = medalOf(r, best); return { id: ID, kind: 'activity', at: r.start, name: medal ? `${r.name}: ${NAMES[medal]}, ${secs(best!)} s` : r.name, done: medal === 'gold' }; },
-    draw: (dt) => { look.draw(dt); }, end: () => { look.stop(); },
+    draw(dt) { look.draw(dt); if (laden() !== had) { had = !had; shows(); } }, end: () => { look.stop(); },
   };
 }
 export default {

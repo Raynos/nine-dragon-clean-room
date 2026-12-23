@@ -1,5 +1,6 @@
 // Sparrow Town's first street: the way through is free, nobody is put into something solid, no rivet crosses the street, and its cost.
 import { expect, test } from 'vitest';
+import { SFX_IDS } from '../../src/audio/types';
 import { card } from '../../src/districts/sparrow-town/card';
 import { byHand } from '../../src/districts/sparrow-town/dressing';
 import { people } from '../../src/districts/sparrow-town/people';
@@ -29,3 +30,7 @@ test('it costs no more than it may; with the power out only what people make bur
   const lit = streetShapes(PLAN, byHand(false)), dark = streetShapes(DARK, byHand(true)), of = ({ look: l }: typeof lit): number => [...Object.values(l.shapes), l.green, l.cloth, l.awnings, l.goods].reduce((n, s) => n + (s?.triangles ?? 0), 0);
   console.log('triangles', of(lit), of(dark), 'lamps', lit.lamps.length, dark.lamps.length); expect(of(lit)).toBeLessThan(550_000); expect(dark.lamps.length).toBeLessThan(lit.lamps.length); expect(dark.lamps.length).toBeLessThan(20); expect(FLOOR).toBe(103);
 }, 60_000);
+test('every sound it asks for exists', () => {
+  const known = new Set<string>([...SFX_IDS, 'bucket']), code = import.meta.glob<string>(['../../src/districts/sparrow-town/rivets.ts', '../../src/zone/open/rounds.ts'], { eager: true, query: '?raw', import: 'default' });
+  const asked = Object.values(code).flatMap((c) => [...c.matchAll(/(?:says|sound)\(([^;]*?)(?:, |\))/g)].flatMap((m) => [...m[1]!.replace(/=== '\w+'/g, '').matchAll(/'(\w+)'/g)].map((q) => q[1]!))); expect(asked.length).toBeGreaterThan(6); expect(asked.filter((s) => !known.has(s))).toEqual([]);
+});

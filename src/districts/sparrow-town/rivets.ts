@@ -24,7 +24,7 @@ class Tapper {
   private t = 0; private x = GANTRY.from; private n = 0; private bad = 7;
   tick(dt: number, says: (id: string, at: V3) => void): void {
     if ((this.t -= dt) > 0) return; const at = spot(this.x, GANTRY.z, GANTRY.high + .1); this.n++;
-    if (this.n < this.bad) { says('ping', at); this.t = .62; this.x += .45; } else if (this.n === this.bad) { says('thud', at); this.t = 1.9; } else if (this.n < this.bad + 4) { says('hit_metal', at); this.t = .5; } else { this.n = 0; this.bad = 6 + (this.bad * 5) % 7; this.t = 2.2; }
+    if (this.n < this.bad) { says('hit_metal', at); this.t = .62; this.x += .45; } else if (this.n === this.bad) { says('table_tap', at); this.t = 1.9; } else if (this.n < this.bad + 4) { says('bucket', at); this.t = .5; } else { this.n = 0; this.bad = 6 + (this.bad * 5) % 7; this.t = 2.2; }
     if (this.x > GANTRY.to - 9) this.x = GANTRY.from;
   }
 }
@@ -44,7 +44,7 @@ export class Rivets {
       for (let j = 0; j < TAIL; j++) { const q = s - j * STEP, on = q >= 0 && q <= l.air; this.scaled(i + j, flight(l, Math.min(l.air, Math.max(0, q))), on ? (1 - j / TAIL) * (j ? .75 : 1) : 0); }
       const set = s - l.air; this.scaled(i + TAIL, l.to, set > 0 && set < COOLS ? .8 * (1 - set / COOLS) : 0);
       if (!l.heard || !this.says || !dt) return; const past = (at: number): boolean => before < at && s >= at;
-      if (s < before) this.says('swing', l.from); if (past(l.air)) this.says('bucket', l.to); for (const h of STROKES) if (past(l.air + h)) this.says('hit_metal', l.to);
+      if (s < before) this.says('enemy_swing', l.from); if (past(l.air)) this.says('bucket', l.to); for (const h of STROKES) if (past(l.air + h)) this.says('hit_metal', l.to);
     });
     this.mesh.instanceMatrix.needsUpdate = true; if (this.says && dt) this.tapper.tick(dt, this.says);
   }
