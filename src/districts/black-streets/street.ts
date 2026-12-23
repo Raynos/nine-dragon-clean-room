@@ -8,7 +8,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { ARCHES, BACK, BAYS, CEILING, DECKS, EDGE, FLOOR, FRONTS, GATES, PIER, PROUD, RAILS, WATER, between, city, sections } from './where';
 
 const p = (scan: string, tint: V3, wet: number, grime: number): Paint => ({ scan, tint, wet, grime });
-const STONE = p('paving-granite', [1.25, 1.2, 1.12], 0.9, 0.5), SLAB = p('concrete-stained', [0.8, 0.8, 0.8], 0.6, 1), WOOD = p('wood-planks', [1.25, 1.05, 0.85], 0.55, 0.6), BEAM = p('wood-dark', [0.9, 0.75, 0.6], 0.4, 0.8), WHITE: Paint = { scan: 'concrete-plain', tint: [2, 1.98, 1.9], wet: 0.3, grime: 0.15 }, UNDER = p('concrete-dark', [0.85, 0.85, 0.85], 0.5, 1);
+const STONE = p('paving-granite', [1.25, 1.2, 1.12], 0.9, 0.5), SLAB = p('concrete-stained', [0.64, 0.7, 0.8], 0.6, 1), WOOD = p('wood-planks', [1.25, 1.05, 0.85], 0.55, 0.6), BEAM = p('wood-dark', [0.9, 0.75, 0.6], 0.4, 0.8), WHITE: Paint = { scan: 'concrete-plain', tint: [2, 1.98, 1.9], wet: 0.3, grime: 0.15 }, UNDER = p('concrete-dark', [0.85, 0.85, 0.85], 0.5, 1);
 const up = ([x, y, z]: V3, by: number): V3 => [x, y + by, z], mix = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 const flat = (s: Shape, a: V3, b: V3, c: V3, d: V3, paint: Paint): void => { const w = Math.hypot(b[0] - a[0], b[2] - a[2]), h = Math.hypot(d[0] - a[0], d[2] - a[2]); s.quad(a, b, c, d, paint, { normal: [0, 1, 0], uv: [[0, 0], [w, 0], [w, h], [0, h]] }); };
 
@@ -58,6 +58,8 @@ export function gates(s: Shape): void {
 /** lines from pier to pier and over the decks, with what was hung out that evening */
 export function washing(c: Green, s: Shape): void {
   BAYS.forEach((n, i) => { if (i % 3 === 2) return; line(c, s, city(n, PIER, -0.6, 4.4), city(n + 1, -PIER, -0.9, 4.5), { seed: 30 + i, near: 1, smooth: 0.7 }); });
+  // (over the trader's yard one line farther in and higher, over his head and his sign)
+  line(c, s, city(10, PIER, -2.3, 4.7), city(11, -PIER, -2.1, 4.6), { seed: 41, near: 1, smooth: 0.7 });
   const pole = (n: number, x: number, z: number): V3 => { const foot = city(n, x, z), top = up(foot, 3.7); s.tube([foot, top], 0.045, BEAM, 7); s.tube([up(foot, 3.45), up(city(n, x, z - 0.4), 3.45)], 0.02, BEAM, 5); return up(foot, 3.6); };
   const a = pole(9, 1.2, 4.2), b = pole(9, 5.8, 4.2), d = pole(10, 1, 4.2), e = pole(10, 5.8, 4.2), f = pole(11, 1.5, 4.2);
   line(c, s, a, b, { seed: 3, near: 1, only: 'whites', smooth: 0.9 }); line(c, s, b, d, { seed: 4, near: 1, smooth: 0.8 }); line(c, s, d, e, { seed: 5, near: 1, smooth: 0.8 }); line(c, s, e, f, { seed: 6, near: 1, only: 'whites', smooth: 0.9 });

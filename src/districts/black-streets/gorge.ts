@@ -13,12 +13,12 @@ import { BAYS, FLOOR, GORGE, WATER } from './where';
 type N = any;
 type Frame = readonly [x: number, z: number, turn: number];
 const RAD = Math.PI / 180, BACK = -4.2, SLAB = 0.6, SPRING = 53, p = (scan: string, tint: V3, wet: number, grime: number): Paint => ({ scan, tint, wet, grime });
-const PIER = p('concrete-stained', [0.8, 0.78, 0.74], 0.5, 1), STONE = p('paving-granite', [1, 0.97, 0.92], 0.9, 0.6), UNDER = p('concrete-dark', [0.8, 0.8, 0.8], 0.5, 1), WALL = p('concrete-cast', [0.85, 0.83, 0.78], 0.35, 0.9), IRON = p('metal-flaking', [1.4, 0.7, 0.55], 0.8, 0.4), HOLE: Paint = { scan: 'plain', tint: [0.016, 0.017, 0.02], wet: 0.35 };
+const PIER = p('concrete-stained', [0.6, 0.67, 0.8], 0.5, 1), STONE = p('paving-granite', [1, 0.97, 0.92], 0.9, 0.6), UNDER = p('concrete-dark', [0.8, 0.8, 0.8], 0.5, 1), WALL = p('concrete-cast', [0.64, 0.7, 0.82], 0.35, 0.9), IRON = p('metal-flaking', [1.4, 0.7, 0.55], 0.8, 0.4), HOLE: Paint = { scan: 'plain', tint: [0.016, 0.017, 0.02], wet: 0.35 };
 const LIME: readonly Paint[] = [p('plaster-mossy', [1.2, 1.15, 1.05], 0.2, 0.8), p('plaster-teal', [1.05, 1.2, 1.1], 0.2, 0.8), p('plaster-pink', [1.15, 1, 0.95], 0.2, 0.8), p('concrete-boards', [1, 0.95, 0.9], 0.2, 0.9)], DOORS: readonly Paint[] = [p('wood-planks', [0.6, 0.45, 0.35], 0.2, 0.7), p('metal-green', [0.8, 0.9, 0.8], 0.3, 0.7), p('wood-dark', [0.9, 0.5, 0.4], 0.2, 0.7)];
 /** the foot of that rock, from its corner at the first bay upstream: seen from the river, left to right */
 const GATE: readonly (readonly [x: number, z: number])[] = [[-85.6, 84.2], [-93.2, 84.2], [-93.2, 77], [-89.2, 77], [-89.2, 44]], /** (its third side has the way out of the stair in it, up to here) */ DOOR_TOP = 15.5;
-/** What hangs in the first arch upstream: sheets of iron, let down when the street was shut, to just over the water. Beyond them lies the open hole before the station, and its daylight */
-const SHEETS = { n: 19, foot: 13.4 } as const;
+/** What hangs in the first arch upstream and in the last one down: sheets of iron, let down when the street was shut, to just over the water. Beyond them lie the open hole before the station and the river's way out, and their daylight */
+const SHEETS = { n: 19, foot: 13.4 } as const, ENDS = ((a) => [a[0]!, a[a.length - 1]!])([...gorge.arches as unknown as number[][]].sort((a, b) => a[2]! - b[2]!));
 /** in a frame of a bank, whose +z looks over the river: x along the street, `on` the way in which the arches are counted */
 const put = ([x, z, t]: Frame, a: number, out: number, y: number): V3 => { const c = Math.cos(t * RAD), s = Math.sin(t * RAD); return [x + a * c + out * s, y, z - a * s + out * c]; };
 interface Bank { frames: readonly Frame[]; on: 1 | -1; first: number; east: boolean }
@@ -38,7 +38,8 @@ export function banks(s: Shape): void {
     // (the city's rock comes forward beside its piers, in the plain city's light: a buttress before it, but not in the first street, whose fronts hide it)
     const own = b.east && (BAYS as readonly number[]).some((n) => n === b.first + i || n + 1 === b.first + i); s.at([f[0], 0, f[1]], f[2], () => { for (const [y0, y1] of own ? [[WATER - 2, FLOOR - SLAB], [tops[2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) s.box([-3.5, y0, BACK], [3.5, y1, -2.2], WALL, { skip: 'yYz' }); });
     if (i + 1 >= b.frames.length) continue;
-    { const { b0, b1 } = corners(b, i, 0); face(s, b0, b1, WATER - 2, SPRING + 1, WALL); }
+    // (behind the first street's homes there is none: where the street bends it stood before their walls and hid their windows)
+    { const { b0, b1 } = corners(b, i, 0); for (const [y0, y1] of b.east && (BAYS as readonly number[]).includes(b.first + i) ? [[WATER - 2, FLOOR - SLAB], [tops[2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) face(s, b0, b1, y0, y1, WALL); }
     for (let j = 0; j < tops.length; j++) {
       const y = tops[j]!, { e0, e1, b0, b1 } = corners(b, i, y), mine = ours(b, i, j), down: V3 = [0, -1, 0];
       if (!mine) { s.quad(e0, e1, b1, b0, STONE, { normal: [0, 1, 0] }); face(s, e0, e1, y - SLAB, y, PIER); s.quad(by(e0, y - SLAB), by(e1, y - SLAB), by(b1, y - SLAB), by(b0, y - SLAB), UNDER, { normal: down }); }
@@ -55,6 +56,8 @@ export function banks(s: Shape): void {
   }
   // above the first bay of the west bank there is no street, only the rock that the stair from the gate climbs
   { const y1 = 63.8, c = GATE; for (let i = 0; i + 1 < c.length; i++) { const [ax, az] = c[i]!, [bx, bz] = c[i + 1]!, y0 = i === 2 ? DOOR_TOP : WATER - 2, n = Math.ceil((y1 - y0) / 9); for (let k = 0; k < n; k++) { const a = y0 + ((y1 - y0) * k) / n, b = y0 + ((y1 - y0) * (k + 1)) / n; s.quad([ax, a, az], [bx, a, bz], [bx, b, bz], [ax, b, az], WALL); } } }
+  // the way out of its stair is shut: two leaves of iron over the landing (open, one saw the lit flight behind it from the first street, a bright triangle over the water)
+  s.at([-91.2, 12.7, 77.06], 0, () => { for (const q of [-1, 1]) { s.box([q < 0 ? -2 : 0.02, 0, -0.04], [q < 0 ? -0.02 : 2, DOOR_TOP - 12.6, 0.04], { ...IRON, scan: 'metal-green', tint: [0.7, 0.5, 0.4] }); for (const y of [0.5, 1.5, 2.4]) s.box([q < 0 ? -1.95 : 0.06, y, 0.04], [q < 0 ? -0.06 : 1.95, y + 0.09, 0.08], IRON); } s.box([-0.5, 1.25, 0.08], [0.5, 1.37, 0.15], IRON); });
   // the arches, and between them the dark underside of the river street
   const over = [...gorge.arches as unknown as number[][]].sort((a, b) => a[2]! - b[2]!);
   over.forEach(([x, y, z, wide, high, deep, turn, half, , rise], i) => {
@@ -64,7 +67,7 @@ export function banks(s: Shape): void {
 }
 /** the stairwells, the ford and the stair from the gate, with their railings */
 export function wells(s: Shape): void {
-  { const [x, , z, , , , turn, half, , rise] = gorge.arches[0] as unknown as number[], wide = (half! * 2) / SHEETS.n, r = (i: number, k: number): number => hash2(i + 60, k);
+  for (const [x, , z, , , , turn, half, , rise] of ENDS) { const wide = (half! * 2) / SHEETS.n, r = (i: number, k: number): number => hash2(i + 60, k);
     s.at([x!, 0, z!], turn!, () => {
       for (let i = 0; i < SHEETS.n; i++) { const m = -half! + (i + 0.5) * wide, top = 51.8 + rise! * Math.sqrt(Math.max(0, 1 - (m / half!) ** 2)) + 0.5, q = (r(i, 0) - 0.5) * 0.16; let y = SHEETS.foot + r(i, 1) * 0.9; while (y < top) { const to = Math.min(top, y + 5.4 + r(i, y) * 1.6); s.box([m - wide / 2 - 0.03, y, q - 0.02], [m + wide / 2 + 0.03, to, q + 0.02 + (Math.round(y) % 2) * 0.03], r(i, y + 1) < 0.3 ? { ...IRON, tint: [0.8, 0.75, 0.7] } : { ...IRON, scan: 'metal-green', tint: [0.8, 0.55, 0.42] }); if (to === top) break; y = to - 0.12; } }
       for (const y of [16.5, 24, 33, 42, 51]) s.box([-half!, y, 0.16], [half!, y + 0.24, 0.4], IRON);
@@ -87,7 +90,7 @@ export function gorgeSolids(): Yawed[] {
     const t = (f[2] + g[2]) / 2, m: V3 = [(f[0] + g[0]) / 2, 0, (f[1] + g[1]) / 2], c: Frame = [m[0], m[2], t], half = Math.hypot(g[0] - f[0], g[1] - f[1]) / 2; add(put(c, 0, BACK - 1.6, 0), WATER - 2, SPRING + 11, half + 1, 1.5, t); for (const y of tops) add(put(c, 0, (BACK + 1) / 2, 0), y - SLAB, y, half + 0.1, (1 - BACK) / 2, t);
   });
   // the rock round the gate's stair and round the open hole before the station: the light does not know the city's land, and the sun would come straight through it
-  { const [x, , z, , , , turn, half] = gorge.arches[0] as unknown as number[]; add([x!, 0, z!], SHEETS.foot + 0.6, 60, half!, 0.2, turn!); }
+  for (const [x, , z, , , , turn, half] of ENDS) { add([x!, 0, z!], SHEETS.foot + 0.6, 60, half!, 0.2, turn!); }
   GATE.slice(1).forEach(([bx, bz], i) => { if (i === 2) return; const [ax, az] = GATE[i]!, dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz), turn = Math.atan2(-dz, dx) / RAD, [ox, oz] = [dz / l, -dx / l]; add([(ax + bx) / 2 + ox * 1.6, 0, (az + bz) / 2 + oz * 1.6], WATER - 2, 64, l / 2 + 1.5, 1.5, turn); });
   for (const [x, z, hx, hz] of [[-97, 25, 3, 20], [-62, 25, 3, 16]] as const) add([x, 0, z], WATER - 2, 64, hx, hz, 0);
   for (const [x, y, z, l, h, w, t] of gorge.walls as unknown as number[][]) if (l! * h! * w! > 1) out.push({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, yaw: t! * RAD });

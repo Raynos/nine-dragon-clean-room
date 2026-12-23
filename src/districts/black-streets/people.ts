@@ -21,7 +21,7 @@ export const people: People = {
     sits('table-host', 10, 2.25, 2.8, 90, 'chats', { voice: 'tiles' }), sits('table-guest', 10, 4.18, 2.65, -84, 'cup', { voice: 'granny' }),
     sits('eats', 9, 3.75, -2.2, 86, 'eat', { voice: 'porter' }), sits('opposite', 9, 5.68, -2.35, -84, 'hears', { voice: 'shop' }), sits('alone', 11, 3.65, -2.1, 90, 'cup', { voice: 'granny' }),
     // and on their feet
-    stand('folds', 9, 1.8, 3.1, 10, { does: 'fold', voice: 'bun' }), stand('looks', 10, 6.4, 3.9, 0, { does: 'rail', voice: 'skewer' }), stand('packs', 12, 4.4, -2.1, 200, { does: 'over', voice: 'porter' }),
+    stand('folds', 9, 1.8, 3.1, 10, { does: 'fold', voice: 'bun' }), stand('looks', 10, 6.4, 3.9, 0, { does: 'rail', voice: 'skewer' }), stand('packs', 12, 4.6, -2.75, 200, { does: 'over', voice: 'porter' }),
   ],
   rounds: [
     goes('fetches', lane(8, 12, 0.35), 0.95, { voice: 'porter', carries: 'sack', stops: [{ at: 0, secs: 6 }, { at: 8, secs: 8, does: 'over' }] }), goes('reads-names', lane(9, 12, -0.15), 0.6, { voice: 'granny', stops: [{ at: 1, secs: 9 }, { at: 3, secs: 9 }, { at: 6, secs: 12 }] }),

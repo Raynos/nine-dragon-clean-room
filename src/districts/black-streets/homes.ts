@@ -8,10 +8,10 @@ import { dice } from '../../look/stand/street';
 import { CEILING, DOOR, FLOOR, FRONTS, PROUD, windows, type Front } from './where';
 
 const p = (scan: string, tint: V3, wet = 0.2, grime = 0.7): Paint => ({ scan, tint, wet, grime });
-/** lime and old paint, pale at the height of a man: what little light there is comes back from it */
-const LIME: readonly Paint[] = [p('plaster-mossy', [1.5, 1.45, 1.3]), p('plaster-teal', [1.3, 1.45, 1.35]), p('plaster-pink', [1.45, 1.25, 1.15]), p('plaster-mossy', [1.25, 1.35, 1.4])];
+/** old blue paint over lime, peeling: under a warm lamp it goes to a dark blue-grey and stands back, so that the pale floor, the doors and the faces are what one sees */
+const LIME: readonly Paint[] = [p('plaster-teal', [0.62, 0.78, 1.15]), p('plaster-mossy', [0.55, 0.72, 1.05]), p('plaster-pink', [0.75, 0.68, 0.8]), p('plaster-teal', [0.5, 0.7, 1])];
 const LOW: readonly Paint[] = [p('tile-worn', [1.1, 1.35, 1.3], 0.7), p('tile-white', [1.1, 1.1, 1], 0.7), p('tile-brown', [1.4, 1, 0.8], 0.7)];
-const HIGH = p('concrete-stained', [1.05, 1.05, 1.05], 0.4, 1), BLACK: Paint = { scan: 'plain', tint: [0.012, 0.012, 0.014], wet: 0.2 }, IRON = p('metal-flaking', [0.7, 0.66, 0.62], 0.5);
+const HIGH = p('concrete-stained', [0.55, 0.64, 0.82], 0.4, 1), BLACK: Paint = { scan: 'plain', tint: [0.012, 0.012, 0.014], wet: 0.2 }, IRON = p('metal-flaking', [0.7, 0.66, 0.62], 0.5);
 const HIGH_AT = 5.5, TOP = CEILING - FLOOR;
 
 function front(s: Shape, f: Front, seed: number): void {
