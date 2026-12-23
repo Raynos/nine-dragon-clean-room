@@ -45,7 +45,7 @@ def scalp(points):
     return project
 
 
-def comb(hairline, centre, messy=False, peak=0):
+def comb(hairline, centre, messy=False, peak=0, round_ear=0):
     """Each guide goes from the edge, over the head, to the base of the knot."""
     h = hairline - 71
     low = 0 if messy else np.clip((90 - centre[1]) / 125, 0, 1)
@@ -54,6 +54,8 @@ def comb(hairline, centre, messy=False, peak=0):
         [53, 29 + .4 * h, -8], [54, 14, -18], [54, -7, -38], [57, -2, -55],
         [65, 10, -68], [66, 7, -83], [63, -8, -87], [55, -31, -86],
         [38, -49, -105], [20, -58, -115], [0, -65, -119]])
+    # a small head: the hair comes this many mm nearer to the ear from above and from behind
+    edge += round_ear * np.array([[0, 0, 0]] * 6 + [[0, 0, .2], [0, -.25, .3], [0, -.55, .45], [0, -.5, .8], [.05, -.35, 1], [.1, -.3, 1], [.1, -.2, .6], [0, -.1, .2], [0, 0, 0]])
     high = np.array([
         [0, 99, -51], [25, 94, -51], [43, 86, -48], [54, 76, -50],
         [60, 65, -56], [64, 50, -65], [65, 39, -75], [65, 35, -88],
@@ -109,7 +111,7 @@ def grow(strips, person, skin, used, tree):
     depth = knot.get('depth', 50) / 2
     height = person.get('hair_height', 5.3)
     project = scalp(skin[used])
-    path, boundary = comb(person.get('hairline', 69), centre, messy, knot.get('peak', 0))
+    path, boundary = comb(person.get('hairline', 69), centre, messy, knot.get('peak', 0), knot.get('round', 0))
     edge, _ = project(boundary(np.linspace(-1, 1, 1025))[0])
     border = cKDTree(edge)
     scatter = np.random.default_rng([seed, 1]).uniform

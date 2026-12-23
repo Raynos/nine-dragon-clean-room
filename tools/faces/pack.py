@@ -43,6 +43,10 @@ P[:, [0, 2]] = centre + off * (1 + (slim - 1) * k)
 # a heavy man's neck widens from the jaw down, and his body's own neck has room inside it
 bull = person.get('bull', 1.)
 P[:, [0, 2]] = centre + (P[:, [0, 2]] - centre) * (1 + (bull - 1) * np.clip((chin[1] + 12 - P[:, 1]) / 44, 0, 1) * (P[:, 2] < chin[2] - 28))[:, None]
+# a child's collar lies close: the throat goes back by so many mm on its way down, the nape stays
+if 'throat' in person:
+    down = np.clip((chin[1] - 6 - P[:, 1]) / 24, 0, 1)
+    P[:, 2] -= person['throat'] * down * down * (3 - 2 * down) * np.clip((P[:, 2] - centre[1] + half[1] * .4) / half[1], 0, 1)
 print('neck', (half * 2).round(), 'mm wide and deep, its middle', centre.round())
 mid = P[T].mean(1)
 T = T[(mid[:, 1] > chin[1] - 8) | (mid[:, 1] > chin[1] - person.get('neck', 90)) & (wide[T].max(1) < 2.6)]  # the clothes begin there
