@@ -38,7 +38,7 @@ const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, na
 export const BLOWS = {
   thrust: blow('thrust', 'The pike', {}),
   long: blow('long', 'With all her weight', { from: [YIP.inside - 0.2, 5.6], wind: 1, reach: 4.4, lunge: 1.4, mul: 0.85, knock: 7, recover: 0.9 }),
-  shaft: blow('shaft', 'The shaft', { from: [0, 2.7], wind: 0.65, reach: 2.6, arc: 130, inside: undefined, mul: 0.25, knock: 9 }),
+  shaft: blow('shaft', 'The shaft', { from: [0, 2.7], wind: 0.8, recover: 0.8, reach: 2.6, arc: 130, inside: undefined, mul: 0.25, knock: 9 }),
 } as const;
 
 export type YipEvent =
@@ -69,11 +69,11 @@ export class YipMind implements Mind {
     if (f.st === 'broken' || f.st === 'down' || (f.st === 'stagger' && !this.open)) this.b.enter('fight');
     this.open = Math.max(0, this.open - DT); this.crowd = this.far < YIP.keep - 0.4 && !this.open ? this.crowd + (this.far < YIP.inside ? DT : 0) : 0;
     if (act !== this.saw) { const was = this.saw; this.saw = act; this.told = false; if (was?.tell.struck && !w.leans) { this.wait = pick(YIP.breath, w.stage - 1) * w.waits; if (!was.hit) this.open = Math.max(this.open, YIP.open.spent); } }
-    // (between two thrusts she waits for his weight; while he puts it into a blow, all of it is there to be seen)
-    const weight = !!his?.move.heavy && his.t < his.move.wind + his.move.active && this.far < 5, ready = this.rides && !act && w.ball <= 0, to = ready ? (weight ? 1 : 0.55) : 0;
+    // (between two thrusts she waits for his weight. While he puts it into a blow, or has only one light cut left in his row, all of it is there to be seen)
+    const row = this.row >= YIP.row - 1 && f.fight.time - this.cutAt < YIP.apart, weight = (row || (!!his?.move.heavy && his.t < his.move.wind + his.move.active)) && this.far < 5, ready = this.rides && !act && w.ball <= 0, to = ready ? (weight ? 1 : 0.55) : 0;
     if (weight && ready && !this.sign) { this.sign = true; w.tell({ type: 'gives' }); } else if (!weight) this.sign = false;
     look.gives += (to - look.gives) * Math.min(1, DT * (weight ? 22 : 7));
-    look.stance = w.round ? (w.turned === 2 && w.round.t > 0.3 ? 'knee' : 'turned') : w.leans ? 'pushes' : w.ball > 0 ? 'ball' : this.open > 0 ? 'open' : look.gives > 0.3 ? 'gives' : 'points';
+    look.stance = w.round ? (w.turned === 2 && w.round.t > 0.3 ? 'knee' : 'turned') : w.leans ? 'pushes' : w.ball > 0 ? 'ball' : this.open > 0 ? 'open' : look.gives > 0.6 ? 'gives' : 'points';
   }
   private sign = false;
   /** can she ride a blow just now? */

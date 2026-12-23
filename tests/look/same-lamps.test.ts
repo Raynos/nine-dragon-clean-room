@@ -26,6 +26,7 @@ const LAMPS: Readonly<Record<string, number | { late: number }>> = {
   'src/look/stand/light.ts': 4,
   'src/move/grey.ts': 2,
   'src/one/m10/lo-view.ts': 1,
+  'src/one/m12/captain.ts': 1,
   'src/one/m14/staged.ts': 1,
   'src/one/m2/places.ts': 1,
   'src/one/m2/screens.ts': 1,
