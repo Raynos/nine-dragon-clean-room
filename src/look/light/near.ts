@@ -50,7 +50,7 @@ export class Near {
   set(lamps: Float32Array): void {
     const old = this.lamps, spot = (l: Float32Array, n: number): string => `${l[n * LAMP]} ${l[n * LAMP + 1]} ${l[n * LAMP + 2]} ${l[n * LAMP + 3]}`, now = new Map<string, number>(); for (let n = 0; n < lamps.length / LAMP; n++) { const k = spot(lamps, n); if (!now.has(k)) now.set(k, n); }
     this.place.clear(); this.slots.forEach((s, i) => { const n = s && !this.carried.has(s.lamp) ? now.get(spot(old, s.lamp)) : undefined; if (!s || n === undefined || this.place.has(n)) { this.slots[i] = null; return; } s.lamp = n; this.place.set(n, i); this.kept.push(n); });
-    this.lamps = lamps; this.live.clear(); this.carried.clear(); this.from.setScalar(1e9);
+    this.lamps = lamps; this.live.clear(); this.carried.clear(); this.own.clear(); this.from.setScalar(1e9);
   }
   /** those that burn on: what stands round them may be new, so they are asked for again */ private readonly kept: number[] = [];
   /** The colour a lamp burns with from now on. Its place in the list still goes by the colour it was listed with, and so do the grids: list it with its usual one. */
@@ -68,8 +68,13 @@ export class Near {
   /** forget what these see: something near them moved */
   forget(where: readonly number[]): void { const l = this.lamps, again: number[] = []; for (const s of this.slots) if (s) { const o = s.lamp * LAMP, r = l[o + 3]; if ([0, 1, 2].every((a) => l[o + a] + r >= where[a] && l[o + a] - r <= where[a + 3])) again.push(s.lamp); } if (again.length) this.ask(again); }
 
+  /** Lamps whose shade somebody else reckons: one in a room of a house hangs inside a solid of the city, and a turned solid is cut into many boxes here, each of which stops it (round.ts, roundOf) */
+  private readonly own = new Map<number, Float32Array>();
+  /** what this lamp sees from now on, wherever it is carried; null: what stands round it in the city again. Another list of lamps (`set`) forgets it */
+  shade(lamp: number, map: Float32Array | null): void { if (map && this.own.get(lamp) === map) return; if (map) { this.own.set(lamp, map); this.saw(lamp, map); } else if (this.own.delete(lamp) && this.place.has(lamp)) this.ask([lamp]); }
   /** what a lamp sees has been worked out */
-  saw(lamp: number, map: Float32Array): void {
+  saw(lamp: number, reckoned: Float32Array): void {
+    const map = this.own.get(lamp) ?? reckoned;
     const c = this.carried.get(lamp), at = this.place.get(lamp); if (c) c.asked = false; if (at === undefined) return; const s = this.slots[at]!, x = (at % ACROSS) * SIDE, y = Math.floor(at / ACROSS) * SIDE, H = THREE.DataUtils.toHalfFloat;
     for (let i = 0; i < TEXELS; i++) this.seen[(y + Math.floor(i / SIDE)) * ACROSS * SIDE + x + (i % SIDE)] = H(map[i]);
     s.map = true; this.round.needsUpdate = true;

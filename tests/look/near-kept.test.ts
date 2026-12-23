@@ -13,3 +13,9 @@ it('keeps the lamps of the old list alight in the new one, wherever they stand i
   near.set(list(5, 3, 2)); near.follow(eye, 0.016, power); const after = burning(near);
   expect(after[2]).toBeCloseTo(before[2]!, 5); expect(after[3]).toBeCloseTo(before[3]!, 5); expect(after[5]).toBe(0); expect(after[1] ?? 0).toBe(0); expect([...asked.flat()].sort()).toEqual([0, 1, 2]);
 });
+it('lets one lamp have a shade of its own, and gives every other lamp what was reckoned', () => {
+  const asked: number[][] = [], near = new Near(list(1, 2, 3), (l) => asked.push(l)), seen = (n: number): number => { const { place, seen: s } = near as unknown as { place: Map<number, number>; seen: Uint16Array }; return THREE.DataUtils.fromHalfFloat(s[(place.get(n)! % 16) * 24]!); }, map = (v: number): Float32Array => new Float32Array(4096).fill(v);
+  near.follow(eye, 0.1, power); for (const n of [0, 1, 2]) near.saw(n, map(2)); expect([0, 1, 2].map(seen)).toEqual([2, 2, 2]);
+  near.shade(1, map(8)); expect([0, 1, 2].map(seen)).toEqual([2, 8, 2]); for (const n of [0, 1, 2]) near.saw(n, map(4)); expect([0, 1, 2].map(seen)).toEqual([4, 8, 4]);
+  asked.length = 0; near.shade(1, null); expect(asked).toEqual([[1]]); near.saw(1, map(4)); expect(seen(1)).toBe(4);
+});

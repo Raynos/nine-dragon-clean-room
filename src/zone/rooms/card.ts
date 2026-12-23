@@ -8,16 +8,17 @@
 import type { Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
 import type { Pose } from '../../crowd/poses';
-import type { Taste } from '../../look/things/thing';
+import type { BaseId, Grade } from '../../game/items';
+import type { Look, Taste } from '../../look/things/thing';
 
 export type RGB = readonly [number, number, number];
 export type Side = 'door' | 'back' | 'left' | 'right';
-/** `it`: the name of a look in src/look/things ('iron bed'). `at`: its middle on the floor, or `up` over it. `thin`: he walks through it */
-export interface Piece { it: string; at: readonly [x: number, z: number]; turn?: number; up?: number; seed?: number; thin?: true }
-export interface Bulb { at: readonly [x: number, y: number, z: number]; colour: RGB; /** candela: 3 to 9 in a room of 3 by 4 m */ power: number; /** a light nobody sees hang there: what the walls would throw back. There is no other light in here, so without one the corners are black */ bare?: true }
+/** `it`: the name of a look in src/look/things ('iron bed'), or a look of the room's own (own.ts has a window and some more). `at`: its middle on the floor, or `up` over it. `thin`: he walks through it */
+export interface Piece { it: string | Look; at: readonly [x: number, z: number]; turn?: number; up?: number; seed?: number; thin?: true }
+export interface Bulb { at: readonly [x: number, y: number, z: number]; colour: RGB; /** candela: 3 to 9 in a room of 3 by 4 m */ power: number; /** a light nobody sees hang there: what the walls would throw back. There is no other light in here, so without one the corners are black. It throws no shadow */ bare?: true }
 /** What he can do in it. One of `says` is told each time, the next one the next time. `coins` lie there once and for all. `sit`: he sits there until he moves.
  *  `to`: a way on to somewhere else, a place in the city's metres */
-export interface Does { id: string; at: readonly [x: number, z: number]; word: string; says?: readonly string[]; coins?: number; sit?: { up: number; turn: number }; to?: { at: Vec; facing: number } }
+export interface Does { id: string; at: readonly [x: number, z: number]; word: string; says?: readonly string[]; coins?: number; /** and this to wear, once and for all */ gives?: { base: BaseId; grade: Grade }; sit?: { up: number; turn: number }; to?: { at: Vec; facing: number } }
 /** who is at home: nobody has a name */
 export interface Lives { at: readonly [x: number, z: number]; turn: number; does: 'stand' | 'sit'; seat?: number; seed: number; pose?: Pose; /** hours of the city's day when they are in; always without it */ hours?: readonly [number, number] }
 export interface RoomCard {

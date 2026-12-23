@@ -1,0 +1,2 @@
+/* In a room there is no street: its round map, the contract that waits out there and the signs over people's heads are gone until he is out again (rooms.ts) */
+.in-room .mmo-side, .in-room .mmo-signs, .in-room .mmo-pointer { visibility: hidden; }

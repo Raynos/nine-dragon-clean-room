@@ -20,10 +20,11 @@ import { away, CARDS, NEAR } from '../city/district';
 import { indoors, stands } from '../city/now';
 import type { Offer, Part, Running, Zone } from '../open';
 import { brings } from '../people';
+import './rooms.css';
 import roomsPart from '../parts/rooms';
-import { comesIn, goesOut, holds, hull, placeIn, type Does, type Lives, type RoomCard, type Side } from '../rooms/card';
+import { comesIn, goesOut, holds, hull, into, placeIn, type Does, type Lives, type Piece, type RoomCard, type Side } from '../rooms/card';
 import { RoomLens } from '../rooms/lens';
-import { behind, draws, SIDES, solids } from '../rooms/shell';
+import { before, behind, draws, shadeOf, sideOf, SIDES, solids, stands as onFloor, thing } from '../rooms/shell';
 import { Props } from '../stories/props';
 
 const files = import.meta.glob<readonly RoomCard[]>('../../districts/*/indoors.ts', { import: 'indoors' }) as Readonly<Record<string, (() => Promise<readonly RoomCard[]>) | undefined>>;
@@ -43,14 +44,15 @@ interface Door { of: string; card: RoomCard; sign: THREE.Object3D }
 
 /** the room he is in */
 class Within {
-  private readonly body; private readonly off = new Set<number>(); private wait = 0; private readonly parts: [Side | 'middle', THREE.Object3D][]; private readonly black: THREE.Mesh; private readonly gone: () => void;
+  private readonly body; private readonly off = new Set<number>(); private wait = 0; private readonly parts: [Side | 'middle', THREE.Object3D][]; private readonly things: [Piece, Side | null, THREE.Object3D][] = []; private readonly black: THREE.Mesh; private readonly gone: () => void;
   private readonly quiet = (): boolean => true; private readonly was;
   constructor(private readonly o: Zone, readonly of: string, readonly card: RoomCard, private readonly props: Props) {
     const { phys } = o.fight, m = hull(card), at = placeIn(card, 0, 0);
     this.body = phys.platform(solids(card)); phys.movePlatform(this.body, 0, 0, 0); this.clears(); /* (or he would stand on nothing for a tick) */ phys.step();
-    this.parts = (['middle', ...SIDES] as const).map((side) => { const g = props.add((s) => { draws(card, s, side); }, at, card.door.out); g.visible = true; g.traverse((x) => { x.castShadow = false; }); return [side, g]; });
-    const dark = new THREE.MeshBasicNodeMaterial({ color: 0, side: THREE.BackSide, fog: false }); this.black = new THREE.Mesh(new THREE.BoxGeometry((m.hx + ROUND) * 2, (m.hy + ROUND) * 2, (m.hz + ROUND) * 2), dark); this.black.name = 'round the room'; this.black.position.set(m.x, m.y, m.z); this.black.rotation.y = card.door.out; o.game.scene.add(this.black);
-    indoors(card.lamps.map((l) => { const p = placeIn(card, l.at[0], l.at[2], l.at[1]); return { at: [p.x, p.y, p.z] as const, colour: l.colour, power: l.power }; }));
+    this.parts = (['middle', ...SIDES] as const).map((side) => { const g = props.add((s) => { draws(card, s, side); }, at, card.door.out); return [side, seen(g)]; });
+    card.pieces.forEach((p, i) => { if (onFloor(p)) this.things.push([p, sideOf(card, p), seen(props.add((s) => { thing(card, s, i); }, at, card.door.out))]); });
+    const dark = new THREE.MeshBasicNodeMaterial({ color: 0, side: THREE.BackSide, fog: false }); this.black = new THREE.Mesh(new THREE.BoxGeometry((m.hx + ROUND) * 2, m.hy * 2 + ROUND, (m.hz + ROUND) * 2), dark); this.black.name = 'round the room'; /* (it begins right under the floor: whoever walks in the street below is behind it) */ this.black.position.set(m.x, m.y + ROUND / 2, m.z); this.black.rotation.y = card.door.out; o.game.scene.add(this.black);
+    indoors(card.lamps.map((l) => { const p = placeIn(card, l.at[0], l.at[2], l.at[1]); return { at: [p.x, p.y, p.z] as const, colour: l.colour, power: l.power, shade: shadeOf(card, l) }; }));
     const all = (card.lives ?? []).filter((l) => !l.hours || o.clock.between(l.hours[0], l.hours[1])).map((l, i) => this.man(l, i)), r = Math.hypot(m.hx, m.hz); this.gone = brings(o.game.scene, { on: of, box: { min: { x: m.x - r, y: m.y - m.hy, z: m.z - r }, max: { x: m.x + r, y: m.y + m.hy, z: m.z + r } }, now: () => all });
     this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
   }
@@ -63,8 +65,11 @@ class Within {
     world.intersectionsWithShape({ x: m.x, y: m.y, z: m.z }, m.rot!, new RAPIER.Cuboid(m.hx, m.hy, m.hz), (c) => { if (c.parent()?.isFixed()) found.push(c); return true; }, undefined, groups(0xffff, G_WORLD));
     for (const c of found) { c.setEnabled(false); this.off.add(c.handle); }
   }
-  /** how the lens stands decides which walls are drawn */
-  draw(): void { const hide = behind(this.card, this.o.game.camera.position); for (const [side, g] of this.parts) g.visible = side === 'middle' || !hide.has(side); }
+  /** how the lens stands decides which walls are drawn, and what stands before it goes */
+  draw(): void {
+    const { card } = this, { camera, hero: { pos } } = this.o.game, hide = behind(card, camera.position), eye = into(card, camera.position), him = into(card, { x: pos.x, y: pos.y + 1.1, z: pos.z });
+    for (const [side, g] of this.parts) g.visible = side === 'middle' || !hide.has(side); for (const [p, side, g] of this.things) g.visible = !(side && hide.has(side)) && !before(p, eye, him);
+  }
   tick(dt: number): void { if ((this.wait -= dt) <= 0) { this.wait = AGAIN; this.clears(); } }
   end(): void {
     const { phys, dens } = this.o.fight, { world } = phys; for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); }
@@ -72,15 +77,18 @@ class Within {
   }
 }
 
+/** what is drawn of it casts nothing: its lamps have their own shade (shadeOf) */
+const seen = (g: THREE.Group): THREE.Group => { g.visible = true; g.traverse((x) => { x.castShadow = false; }); return g; };
+
 export default {
   id: 'rooms', places: ['city'],
   begin(o) {
     if (o.inside) return; const { game, fight, mmo, visit } = o, { hero, cam } = game, took = visit.file.hero.get(roomsPart), doors: Door[] = [], signs = new Props(game), lens = new RoomLens(cam), coming = CARDS.filter((c) => files[`../../districts/${c.id}/indoors.ts`]), said = new Map<string, number>(); let room: Within | null = null, busy = false, over = false, wait = 0;
     const under = (work: () => Promise<void> | void): void => { if (busy) return; busy = true; void (o.covered?.(work) ?? Promise.resolve(work())).catch((e: unknown) => { console.warn('the door of a room:', e); }).finally(() => { busy = false; offers(); }); };
-    const leaves = (): void => { room?.end(); room = null; lens.update(0, false); };
+    const leaves = (): void => { room?.end(); room = null; lens.update(0, null); if (typeof document !== 'undefined') document.body.classList.remove('in-room'); };
     const goes = (d: Door): void => { under(async () => {
       const props = new Props(game); try { room = new Within(o, d.of, d.card, props); } catch (e) { props.stop(); throw e; }
-      game.put(comesIn(d.card)); /* (a graphics card that hangs keeps him in the dark no longer than this: what isn't ready then comes when it is) */ await Promise.race([props.readies(), new Promise((r) => { setTimeout(r, LATEST); })]); mmo.note({ type: 'zone', name: d.card.name });
+      game.put(comesIn(d.card)); /* (a graphics card that hangs keeps him in the dark no longer than this: what isn't ready then comes when it is) */ document.body.classList.add('in-room'); await Promise.race([props.readies(), new Promise((r) => { setTimeout(r, LATEST); })]); mmo.note({ type: 'zone', name: d.card.name });
     }); };
     const out = (c: RoomCard, to = goesOut(c)): void => { under(() => { leaves(); game.put(to); }); };
     const sits = (c: RoomCard, d: Does): void => {
@@ -90,6 +98,7 @@ export default {
     const does = (w: Within, d: Does): void => {
       const key = `${w.of}/${w.card.id}.${d.id}`; if (d.says?.length) { const n = said.get(key) ?? 0; said.set(key, n + 1); mmo.note({ type: 'say', text: d.says[n % d.says.length]! }); }
       if (d.coins && !took.took.includes(key)) { took.took.push(key); const pay = { xp: 0, coins: d.coins }; visit.earner.take(pay); game.sound('coin'); o.haul.gives(pay, w.card.name); o.soon(); offers(); }
+      if (d.gives && !took.took.includes(`${key} worn`)) { took.took.push(`${key} worn`); o.haul.finds({ id: visit.gear.next++, base: d.gives.base, grade: d.gives.grade, level: o.haul.level }, hero.pos); o.soon(); }
       if (d.sit) sits(w.card, d); if (d.to) out(w.card, d.to);
     };
     const offers = (): void => {
@@ -102,7 +111,7 @@ export default {
     const run: Running = {
       tick(dt) {
         /* (he fell, stood up elsewhere, or a journey has taken him) */ if (room && !busy && !holds(room.card, hero.pos, 0.6)) { leaves(); offers(); }
-        room?.tick(dt); lens.update(dt, !!room && holds(room.card, hero.pos, 0.6)); if ((wait -= dt) > 0) return; wait = 0.5; comes(); for (const d of doors) { const { x, y, z } = d.sign.position; d.sign.visible = !room && stands(d.of) && Math.hypot(hero.pos.x - x, hero.pos.y - y, hero.pos.z - z) < SEEN; }
+        room?.tick(dt); lens.update(dt, room && holds(room.card, hero.pos, 0.6) ? { card: room.card, him: hero.pos } : null); if ((wait -= dt) > 0) return; wait = 0.5; comes(); for (const d of doors) { const { x, y, z } = d.sign.position; d.sign.visible = !room && stands(d.of) && Math.hypot(hero.pos.x - x, hero.pos.y - y, hero.pos.z - z) < SEEN; }
       },
       draw() { room?.draw(); }, get shot() { return room ? lens.shot(game.camera.aspect) : undefined; },
       end() { over = true; leaves(); signs.stop(); },

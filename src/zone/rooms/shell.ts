@@ -1,16 +1,19 @@
 // What a room is made of (card.ts): its solids, and its picture in five parts: floor and ceiling, and each wall with what stands at it. A wall is seen from
 // inside only, and goes with its things whenever the lens stands behind it: so one looks into a room of 3 by 4 m as into a doll's house (lens.ts).
+import type { Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { LOOKS, seedOf, sizeOf } from '../../look/things/all';
+import { Boxes } from '../../look/light/boxes';
+import { roundOf } from '../../look/light/round';
 import { BLACK, plain } from '../../look/things/make';
 import { FINISHES, type Finish } from '../../look/things/room';
 import type { Look } from '../../look/things/thing';
-import { DOORWAY, THICK, hull, into, middle, type Piece, type RoomCard, type Side } from './card';
+import { DOORWAY, THICK, hull, into, middle, type Bulb, type Piece, type RoomCard, type Side } from './card';
 
 export const SIDES: readonly Side[] = ['door', 'back', 'left', 'right'];
-export const lookOf = (name: string): Look => { const l = LOOKS.find((x) => x.name === name); if (!l) throw new Error(`no thing is called ${name}`); return l; };
+export const lookOf = (name: string | Look): Look => { if (typeof name !== 'string') return name; const l = LOOKS.find((x) => x.name === name); if (!l) throw new Error(`no thing is called ${name}`); return l; };
 export const finishOf = (c: RoomCard): Finish => { const all = FINISHES[c.taste]; return all[(c.finish ?? seedOf(c.id)) % all.length]!; };
 
 /** half of what a thing takes on the floor, along x and z, as it is turned */
@@ -27,7 +30,7 @@ export function solids(c: RoomCard): BoxCol[] {
   return [
     box(0, -T, 0, w / 2 + THICK, T, d / 2 + THICK), box(0, h + T, 0, w / 2 + THICK, T, d / 2 + THICK),
     box(-w / 2 - T, h / 2, 0, T, h / 2, d / 2 + THICK), box(w / 2 + T, h / 2, 0, T, h / 2, d / 2 + THICK), box(0, h / 2, -d / 2 - T, w / 2, h / 2, T), box(0, h / 2, d / 2 + T, w / 2, h / 2, T),
-    ...c.pieces.filter((p) => !p.thin && !p.up).map((p) => { const [pw, pd, ph] = sizeOf(lookOf(p.it)); return box(p.at[0], ph / 2, p.at[1], pw / 2, ph / 2, pd / 2, (p.turn ?? 0) * Math.PI / 180); }),
+    ...c.pieces.filter(stands).map((p) => { const [pw, pd, ph] = sizeOf(lookOf(p.it)); return box(p.at[0], ph / 2, p.at[1], pw / 2, ph / 2, pd / 2, (p.turn ?? 0) * Math.PI / 180); }),
   ];
 }
 
@@ -37,7 +40,7 @@ function wall(s: Shape, f: Finish, long: number, high: number): void {
   s.quad([0, 0, 0], [long, 0, 0], [long, f.rise, 0], [0, f.rise, 0], f.low, { base: 0 }); s.quad([0, f.rise, 0], [long, f.rise, 0], [long, high, 0], [0, high, 0], f.wall, { v0: f.rise, top: high });
   s.box([0, f.rise - 0.025, 0], [long, f.rise + 0.025, 0.022], f.band, { skip: 'zxX' }); s.box([0, 0, 0], [long, 0.09, 0.016], f.band, { skip: 'zyxX' });
 }
-/** draws one part of it, in the room's own metres */
+/** draws one part of it, in the room's own metres: the walls with what hangs on them. What stands on the floor comes one by one (`thing`) */
 export function draws(c: RoomCard, s: Shape, part: Side | 'middle'): void {
   const f = finishOf(c), [w, d, h] = c.size, walls: Readonly<Record<Side, readonly [V3, number, number]>> = { back: [[-w / 2, 0, -d / 2], 0, w], right: [[w / 2, 0, -d / 2], -90, d], door: [[w / 2, 0, d / 2], 180, w], left: [[-w / 2, 0, d / 2], 90, d] };
   if (part === 'middle') {
@@ -47,17 +50,31 @@ export function draws(c: RoomCard, s: Shape, part: Side | 'middle'): void {
     const [at, turn, long] = walls[part]; s.at(at, turn, () => { wall(s, f, long, h); });
     if (part === 'door') s.at([0, 0, d / 2], 180, () => { const e = DOORWAY / 2; s.box([-e, 0, 0], [e, 2.1, 0.03], DOOR, { skip: 'z' }); for (const x of [-e - 0.08, e]) s.box([x, 0, 0], [x + 0.08, 2.18, 0.06], FRAME, { skip: 'z' }); s.box([-e - 0.08, 2.1, 0], [e + 0.08, 2.18, 0.06], FRAME, { skip: 'z' }); s.box([e - 0.14, 0.98, 0.03], [e - 0.08, 1.04, 0.09], plain([0.62, 0.4, 0.14], { metal: 1, wet: 0.6 })); });
   }
-  c.pieces.forEach((p, i) => { if ((sideOf(c, p) ?? 'middle') !== part) return; const l = lookOf(p.it); s.at([p.at[0], p.up ?? 0, p.at[1]], p.turn ?? 0, () => { l.draw(s, dice(p.seed ?? seedOf(`${c.id} ${i}`)), sizeOf(l)); }); });
+  c.pieces.forEach((p, i) => { if (!stands(p) && (sideOf(c, p) ?? 'middle') === part) thing(c, s, i); });
+}
+/** it stands on the floor, and he walks round it */
+export const stands = (p: Piece): boolean => !p.thin && !p.up;
+export function thing(c: RoomCard, s: Shape, i: number): void { const p = c.pieces[i]!, l = lookOf(p.it); s.at([p.at[0], p.up ?? 0, p.at[1]], p.turn ?? 0, () => { l.draw(s, dice(p.seed ?? seedOf(`${c.id} ${i}`)), sizeOf(l)); }); }
+/** is that thing in the lens's face, or between it and him? Both in the room's own metres */
+export function before(p: Piece, eye: Vec, him: Vec): boolean {
+  const [hx, hz] = halves(p), h = sizeOf(lookOf(p.it))[2], lo = [p.at[0] - hx - 0.12, 0, p.at[1] - hz - 0.12], hi = [p.at[0] + hx + 0.12, h + 0.1, p.at[1] + hz + 0.12], a = [eye.x, eye.y, eye.z], d = [him.x - eye.x, him.y - eye.y, him.z - eye.z]; let t0 = 0, t1 = 0.85;
+  for (let k = 0; k < 3; k++) { const v = Math.abs(d[k]!) < 1e-6 ? 1e-6 : d[k]!, u = (lo[k]! - a[k]!) / v, w = (hi[k]! - a[k]!) / v; t0 = Math.max(t0, Math.min(u, w)); t1 = Math.min(t1, Math.max(u, w)); } return t0 < t1;
+}
+/** How far the light of this lamp gets every way (Near.shade). The city's own sum cannot say it: the room lies inside a solid. What stands in the room stops it, by the upper half of
+ *  each thing: a table has legs, and a rail of coats has air under it. A `bare` one is thrown back by the walls and stopped by nothing */
+export function shadeOf(c: RoomCard, b: Bulb, reach = 9): Float32Array {
+  if (b.bare) return roundOf(() => reach); const { out } = c.door, cs = Math.cos(out), sn = Math.sin(out), boxes = new Boxes(c.pieces.filter(stands).flatMap((p) => { const [hx, hz] = halves(p), h = sizeOf(lookOf(p.it))[2], [x, z] = p.at; return h < 0.5 ? [] : [x - hx * 0.9, h * 0.5, z - hz * 0.9, x + hx * 0.9, h * 0.96, z + hz * 0.9]; }));
+  return roundOf((dx, dy, dz) => boxes.ray(b.at[0], b.at[1], b.at[2], dx * cs - dz * sn, dy, dx * sn + dz * cs, reach));
 }
 /** which walls the lens at this place stands behind */
 export const behind = (c: RoomCard, eye: { x: number; y: number; z: number }): ReadonlySet<Side> => { const q = into(c, eye), [w, d] = c.size, all = new Set<Side>(); if (q.x < -w / 2) all.add('left'); if (q.x > w / 2) all.add('right'); if (q.z < -d / 2) all.add('back'); if (q.z > d / 2) all.add('door'); return all; };
 
 /** what is wrong with a card, in words: things in the wall, in each other, or in the way from the door */
 export function faults(c: RoomCard): string[] {
-  const out: string[] = [], [w, d, h] = c.size, solid = c.pieces.filter((p) => !p.thin && !p.up); if (w < 2.4 || d < 2.4 || h < 2.4) out.push('smaller than 2.4 m'); if (c.lamps.length < 1 || c.lamps.length > 4) out.push(`${c.lamps.length} lamps and not 1 to 4`); if (!c.does.length) out.push('nothing can be done in it');
-  for (const p of c.pieces) { const [hx, hz] = halves(p); if (Math.abs(p.at[0]) + hx > w / 2 + 0.02 || Math.abs(p.at[1]) + hz > d / 2 + 0.02) out.push(`${p.it} stands in the wall`); if ((p.up ?? 0) + sizeOf(lookOf(p.it))[2] > h) out.push(`${p.it} goes through the ceiling`); }
+  const out: string[] = [], [w, d, h] = c.size, solid = c.pieces.filter(stands); if (w < 2.4 || d < 2.4 || h < 2.4) out.push('smaller than 2.4 m'); if (c.lamps.length < 1 || c.lamps.length > 4) out.push(`${c.lamps.length} lamps and not 1 to 4`); if (!c.does.length) out.push('nothing can be done in it');
+  for (const p of c.pieces) { const [hx, hz] = halves(p); if (Math.abs(p.at[0]) + hx > w / 2 + 0.02 || Math.abs(p.at[1]) + hz > d / 2 + 0.02) out.push(`${lookOf(p.it).name} stands in the wall`); if ((p.up ?? 0) + sizeOf(lookOf(p.it))[2] > h) out.push(`${lookOf(p.it).name} goes through the ceiling`); }
   const meet = (a: readonly number[], b: readonly number[]): boolean => Math.abs(a[0]! - b[0]!) < a[2]! + b[2]! - 0.02 && Math.abs(a[1]! - b[1]!) < a[3]! + b[3]! - 0.02, foot = (p: Piece): number[] => [...p.at, ...halves(p)];
-  solid.forEach((p, i) => { for (const q of solid.slice(i + 1)) if (meet(foot(p), foot(q))) out.push(`${p.it} stands in ${q.it}`); if (meet(foot(p), [0, d / 2 - 0.7, 0.4, 0.7])) out.push(`${p.it} stands before the door`); });
+  solid.forEach((p, i) => { for (const q of solid.slice(i + 1)) if (meet(foot(p), foot(q))) out.push(`${lookOf(p.it).name} stands in ${lookOf(q.it).name}`); if (meet(foot(p), [0, d / 2 - 0.7, 0.4, 0.7])) out.push(`${lookOf(p.it).name} stands before the door`); });
   // (he needs a floor to stand on by whatever he does there: 0.35 m round him)
   const R = 0.35, free = (x: number, z: number): boolean => Math.abs(x) < w / 2 - R && Math.abs(z) < d / 2 - R && !solid.some((p) => meet(foot(p), [x, z, R, R])), step = 0.1, seen = new Set<string>(), todo: [number, number][] = [[0, Math.round((d / 2 - 0.7) / step)]];
   for (let at = todo.pop(); at; at = todo.pop()) { const [i, k] = at, key = `${i} ${k}`; if (seen.has(key) || !free(i * step, k * step)) continue; seen.add(key); todo.push([i + 1, k], [i - 1, k], [i, k + 1], [i, k - 1]); }

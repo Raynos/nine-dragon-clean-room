@@ -23,6 +23,9 @@ export function lookRound(boxes: Boxes, x: number, y: number, z: number, reach: 
   return out;
 }
 
+/** the same picture, but of whatever says how far one gets that way: a room in a house is no box of the city's (src/zone/city/indoors.ts) */
+export function roundOf(far: (dx: number, dy: number, dz: number) => number): Float32Array { const out = new Float32Array(TEXELS); for (let i = 0; i < TEXELS; i++) out[i] = far(WAYS[i * 3]!, WAYS[i * 3 + 1]!, WAYS[i * 3 + 2]!); return out; }
+
 /** how much of a lamp reaches a point `dx, dy, dz` from it, 0 to 1. The shader does the same sum (near.ts). */
 export function reaches(map: Float32Array, dx: number, dy: number, dz: number): number {
   const s = Math.abs(dx) + Math.abs(dy) + Math.abs(dz) || 1e-6; let x = dx / s, y = dy / s;

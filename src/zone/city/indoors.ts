@@ -7,7 +7,7 @@ import type * as THREE from 'three/webgpu';
 import type { CityLight, Source } from '../../look/light/light';
 
 /** one lamp of the room he is in: where in the city, and its colour times its power */
-export interface Burns { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number }
+export interface Burns { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number; /** how far its light gets every way (Near.shade) */ shade: Float32Array }
 const MANY = 4, REACH = 8, AWAY = -900, /** m from its first lamp: whoever looks from further off is in no room any more, whatever became of the part that let him in */ LEFT = 15;
 /** the end of every list of lamps */
 export const SPARE: readonly Source[] = Array.from({ length: MANY }, (_, i) => ({ at: [i * 3, AWAY, 0] as const, colour: [1, 0.8, 0.6] as const, power: 8, reach: REACH, circuit: 0, inside: true as const }));
@@ -20,7 +20,7 @@ export class Indoors {
   /** once a picture, last of all. `first`: the place of the first spare lamp in the list; `districts`: what is drawn of each that is in */
   draw(eye: { x: number; y: number; z: number }, light: Pick<CityLight, 'near' | 'carry'>, first: number, districts: Iterable<THREE.Object3D>, shadow: boolean): void {
     const l0 = this.room?.[0]; if (l0 && Math.hypot(eye.x - l0.at[0], eye.y - l0.at[1], eye.z - l0.at[2]) > LEFT) this.room = null; const { room } = this; if (!room && !this.was) return;
-    if (first >= 0) for (let i = 0; i < MANY; i++) { const l = room?.[i]; if (l) { light.carry(first + i, ...l.at); light.near.tint(first + i, l.colour[0] * l.power, l.colour[1] * l.power, l.colour[2] * l.power); } else light.carry(first + i, i * 3, AWAY, 0); }
+    if (first >= 0) for (let i = 0; i < MANY; i++) { const l = room?.[i]; if (l) { light.carry(first + i, ...l.at); light.near.tint(first + i, l.colour[0] * l.power, l.colour[1] * l.power, l.colour[2] * l.power); light.near.shade(first + i, l.shade); } else { light.near.shade(first + i, null); light.carry(first + i, i * 3, AWAY, 0); } }
     if (room && !shadow) { for (const o of [...this.outside, ...districts]) if (o.visible) { o.visible = false; this.hid.add(o); } } else { for (const o of this.hid) o.visible = true; this.hid.clear(); }
     this.was = !!room;
   }

@@ -41,17 +41,21 @@ export default [
   ['arrive', 150, async (w) => { await w.arrives('west-market/stop'); await w.put(DOOR, w.WEST, 2500); WALL = (await now(w)).wall; w.check('the tower is solid over the door', WALL !== null, String(WALL)); }],
   ['in', 40, async (w) => { if (await goesIn(w)) await learns(w); }],
   ['does', 60, async (w) => {
-    for (const [what, at] of [['Read a ticket', [-1.1, -0.35]], ['Feel in a pocket', [-0.7, -0.8]], ['Talk', [0.9, 0.7]]]) {
+    for (const [what, at] of [['Read a ticket', [-1.1, -0.35]], ['Feel in a pocket', [-0.7, -0.8]], ['Talk', [0.75, 0.55]], ['Try one on', [1.1, 1.05]]]) {
       const v = await steps(w, at), was = v.coins; if (!w.check(`he can do it: ${what}`, (v.use ?? '') === what, w.text(v))) continue; await w.key('KeyE'); await w.wait(900); const e = await w.is(); w.say('   it says:', (await w.words(900)).slice(-420)); if (what.startsWith('Feel')) w.check('twelve coins were in it', e.coins === was + 12, `${was} to ${e.coins}`);
     }
+  }],
+  ['coat', 40, async (w) => {
+    const has = () => w.p.evaluate(() => { const { mmo } = window.one; return { side: getComputedStyle(document.querySelector('.mmo-side')).visibility, words: mmo ? 'yes' : 'no' }; }), a = await has(); w.check('no street on the screen in here: map and contract are gone', a.side === 'hidden', text(a));
+    await w.wait(2500); const said = (await w.words(900)).slice(-420); w.say('   after he tried it on:', said); w.check('the coat is his', /Post coat|coat/i.test(said), said.slice(-120)); await steps(w, [1.1, 1.05]); await w.key('KeyE'); await w.wait(900); w.say('   the second time:', (await w.words(900)).slice(-200));
   }],
   ['walls', 60, async (w) => {
     let low = Infinity, far = 0; for (const k of KEYS) { await w.p.keyboard.down(k); for (let i = 0; i < 20; i++) { await w.wait(100); const v = await now(w); low = Math.min(low, v.y); far = Math.max(far, Math.hypot(v.x - ROOM.x, v.z - ROOM.z)); } await w.p.keyboard.up(k); await w.key('Space'); await w.wait(700); }
     const v = await now(w); w.check('its walls and floor hold him, running and leaping', low > FLOOR - 0.2 && far < 2.7 && inside(v), `lowest ${low.toFixed(2)}, farthest from its middle ${far.toFixed(2)}; ${text(v)}`);
   }],
   ['lens', 60, async (w) => {
-    const all = []; await steps(w, [0, 0.4]); for (let i = 0; i < 12; i++) { await w.p.evaluate(() => { window.one.game.cam.yaw += Math.PI / 6; }); await w.wait(350); const v = await now(w); all.push(v.eye); if (v.high < 0.1 || v.high > 4) w.check('the lens stays between floor and roof', false, text(v)); }
-    w.check('all the way round the lens keeps off him', Math.min(...all) > 1.6 && Math.max(...all) < 5, all.join(' '));
+    const all = []; let within = 0; await steps(w, [0, 0.2]); for (let i = 0; i < 12; i++) { await w.p.evaluate(() => { window.one.game.cam.yaw += Math.PI / 6; }); await w.wait(350); const v = await now(w); all.push(v.eye); const e = await w.p.evaluate(() => { const { x, y, z } = window.one.game.camera.position; return { x, y, z }; }), dx = e.x - ROOM.x, dz = e.z - ROOM.z, lx = dx * Math.cos(ROOM.out) - dz * Math.sin(ROOM.out), lz = dx * Math.sin(ROOM.out) + dz * Math.cos(ROOM.out); if (Math.abs(lx) < 2 && Math.abs(lz) < 1.7 && e.y > FLOOR && e.y < FLOOR + 2.7) within++; if (v.high < 0.1 || v.high > 4) w.check('the lens stays between floor and roof', false, text(v)); }
+    w.check('all the way round the lens keeps off him', Math.min(...all) > 1 && Math.max(...all) < 4, all.join(' ')); w.check('from the middle it stays in the room nearly all the way', within >= 9, `${within} of 12`);
   }],
   ['out', 40, async (w) => { if (await goesOut(w)) { const v = await now(w); w.check('he stands before its door', Math.hypot(v.x - DOOR.x, v.z - DOOR.z) < 2.5 && Math.abs(v.y - 250.1) < 0.6, text(v)); whole(w, 'out by the door', v, WALL); } }],
   ['taken', 40, async (w) => { if (!(await goesIn(w))) return; const v = await steps(w, [-0.7, -0.8]), was = v.coins; await w.key('KeyE'); await w.wait(900); const e = await w.is(); w.check('the pocket is empty the second time', e.coins === was, `${was} to ${e.coins}`); }],
