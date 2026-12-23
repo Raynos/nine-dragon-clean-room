@@ -4,13 +4,19 @@
 import type { Beat, Cue, Mark, Playing } from '../../../../pages/one/types';
 import { film } from '../../../../pages/one/film';
 import type { Vec } from '../../../core/hook';
+import { BRIDGE } from '../../../districts/station-road/bridge';
+import { OPENING, STOOLS, TEA } from '../../../districts/station-road/tea';
 import { LIES } from '../../../kit/wreck-hall';
 import { limps } from '../../../kit/limp';
 import { comesTo } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
 import { Beats, type BeatPart } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
+import type { Corner } from '../../../zone/stories/way';
+import { FEI } from '../../fei';
+import { FONG } from '../../folk';
 import { Cliff, FRONT } from '../../m2/cliff';
+import { SOUP } from '../../m2/folk';
 import { head } from '../../m2/heads';
 import { climbOf, climbs, HANGS } from '../../m2/wall';
 import { view } from '../../m2/view';
@@ -27,6 +33,15 @@ const TOWER: Vec = { x: 124, y: 268, z: 140 }, DARK: Vec = { x: -53, y: 24, z: 1
 const VIEW = { tao: { x: 159.45, y: 250.15, z: -19.75 }, yun: { x: 160.1, y: 250.12, z: -18.7 }, first: { x: 162.2, y: 253.4, z: -20.8 }, then: { x: 160, y: 252.3, z: -23.8 } } as const;
 /** and where he has his hands again */
 export const ROADSIDE: Mark = { at: { ...VIEW.tao }, facing: 1.1 };
+/** Mrs Fong on the last stool but one of the tea counter behind the hall, and he beside her; Fei half behind the post on the footbridge; and the woman with the soup, whom he passes on his way to the counter */
+const HER = { x: TEA.stools, y: TEA.floor, z: STOOLS[1]! }, BY_HER = { x: 203.1, y: TEA.floor, z: 17.4 }, FEI_AT = { x: BRIDGE.x + .35, y: BRIDGE.deck, z: -5.5 }, BY_FEI = { x: BRIDGE.x, y: BRIDGE.deck, z: -3.6 }, SOUP_AT = { x: 202.7, y: TEA.floor, z: 13.3 };
+const faces = (from: Vec, to: Vec): number => Math.atan2(to.x - from.x, to.z - from.z);
+/** Shing talks from the screens first, for the soup is his idea and Mrs Fong answers him. But nobody waits for him longer than so (s); and so near one is in his hearing, and at the soup (m) */
+const SHING = 32, HEARS = 34, SIPS = 3.2;
+/** from the railing to the counter: over the road, up into the hall, and out by its back */
+const DOOR = { x: OPENING.x, y: 251.4, z: (OPENING.z0 + OPENING.z1) / 2 }, TO_TEA: readonly Corner[] = [{ x: 160, y: 250.15, z: -19 }, { x: 171, y: 250.2, z: -2 }, { x: 186, y: 250.2, z: 12.9 }, { x: 193, y: 251.4, z: 11.9 }, { x: 198.9, y: 251.4, z: 11.9 }, DOOR];
+/** and up the porters' stair to the platform (five times there and back), out to its south end, and up on to the footbridge */
+const TO_FEI: readonly Corner[] = [DOOR, ...[0, 1, 2, 3, 4].flatMap((n) => { const y = 251.4 + n * 5.54; return [{ x: 198, y, z: 11.9 }, { x: 198, y: y + 2.77, z: 17.8 }, { x: 200, y: y + 2.77, z: 17.8 }, { x: 200, y: y + 5.54, z: 11.9 }]; }), { x: 192.5, y: 279.13, z: 11.9 }, { x: 192.5, y: 279.13, z: 16.2 }, { x: 187.5, y: BRIDGE.foot, z: 16.2 }, { x: BRIDGE.x, y: BRIDGE.deck, z: 5.2 }];
 /** so far under the wall's foot he has fallen off its yard (m) */
 const OFF = -3;
 
@@ -75,15 +90,33 @@ function act(t: Tools): Act {
     tick() { if (o.near(WAITS.at, 40)) { if (it.beats) stands = false; else if (!stands && !it.cliff.on) { stands = true; waits(it, true); } void makes(it); } if (it.again && o.calm && !o.game.hero.dead) { it.again = false; goes(t, it); } },
   };
 }
+/** At the station: Shing on the screens, the soup that is his idea, and Mrs Fong, who has an answer to that. She speaks when he has said it */
+function tea(t: Tools): Act {
+  const { o, cast } = t, { game } = o, flat = (a: Vec): number => Math.hypot(a.x - game.hero.pos.x, a.z - game.hero.pos.z), level = (): boolean => Math.abs(game.hero.pos.y - TEA.floor) < 3; let here = 0, sips = -1;
+  const heard = (): boolean => here > SHING || !!game.said('m2/station', 'soup');
+  return {
+    /* (while she may be spoken to, the talk is the runner's own) */ get offers() { return heard() ? undefined : () => []; }, says: () => (heard() || here === 0 ? null : 'Hear what the screens say'),
+    tick(dt) {
+      if (here > 0 || flat(DOOR) < HEARS) { if (here === 0) t.scene('station'); here += dt; } const soup = cast.get('soup');
+      if (sips < 0 && heard() && level() && flat(SOUP_AT) < SIPS) { sips = 0; t.cue('soup'); const f = game.fight.fighter; f.hp = f.maxHp; } if (sips >= 0) { sips += dt; soup.st.action = sips < 1.6 ? { name: 'beckon', t: sips } : null; }
+    },
+    end() { cast.get('soup').st.action = null; t.scene(null); },
+  };
+}
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'yun', roles: {}, before: act, places: { 'east-station': ROADSIDE.at },
-  acts: { climb: act, tea: act, footbridge: act, train: act, king: act, bag: act, 'carried-home': act },
+  untried: true, quest: ID, giver: 'yun', before: act, places: { 'east-station': ROADSIDE.at },
+  roles: { fong: { ...FONG, face: 'mrs-fong' }, fei: { ...FEI, face: 'fei' }, soup: SOUP },
+  stands: { 'm2/rent': { at: BY_HER, facing: faces(BY_HER, HER) }, 'm2/footbridge': { at: BY_FEI, facing: faces(BY_FEI, FEI_AT) } }, ways: { tea: TO_TEA, footbridge: TO_FEI },
+  acts: { climb: act, tea, train: act, king: act, bag: act, 'carried-home': act },
   begin(t) {
     const cliff = new Cliff(t.o.game, (id) => { t.scene(id); }), hall = new AtDoor(t.o.game, WAITS); HANGS.set(cliff.game, { door: FRONT, city: t.o.game, tower: TOWER, dark: DARK, view: VIEW });
     const follows = { draw() { cliff.at.follow(); hall.follow(); }, stop: () => undefined }; t.o.game.extras.add(follows);
     all.set(t, { cliff, hall, beats: null, made: null, comes: false, again: !!t.o.visit.file.mine.get(beatPart).at[AMID] && !!t.o.visit.quests.on(ID) });
   },
-  sets() { /* (its people are its own) */ },
+  sets({ cast }, step) {
+    /* (on the wall and in the hall its people are its own) */ cast.hide('fong', 'fei', 'soup'); if (step !== 'tea' && step !== 'footbridge' && step !== 'train') return;
+    cast.put('fong', { ...HER, facing: faces(HER, BY_HER), sits: TEA.seat }); cast.put('soup', { ...SOUP_AT, facing: -PI / 2 - .6 }); if (step !== 'tea') cast.put('fei', { ...FEI_AT, facing: faces(FEI_AT, BY_FEI) });
+  },
   end(t) { const it = all.get(t); it?.beats?.playing.stop(); it?.cliff.stop(); if (it) { Folk.of(it.hall.game).stop(); it.hall.stop(); } all.delete(t); },
 };
