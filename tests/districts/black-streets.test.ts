@@ -46,3 +46,8 @@ test('nowhere along the street is its edge open: a railing, a deck with one, or 
   const along = (n: number, x: number): number => n * 9.3 + x, runs = [...RAILS.map(([[n, x], [m, y]]) => [along(n, x), along(m, y)]), ...DECKS.map(({ from: [n, x], to: [m, y] }) => [along(n, x), along(m, y)]), ...WAYS_IN.map(([n, a, b]) => [along(n, a), along(n, b)])].sort((a, b) => a[0]! - b[0]!);
   expect(runs[0]![0]).toBeLessThanOrEqual(along(4, 3)); for (let i = 1; i < runs.length; i++) expect(runs[i]![0]! - runs[i - 1]![1]!, `after ${runs[i - 1]![1]}`).toBeLessThan(0.05); expect(runs.at(-1)![1]).toBeGreaterThanOrEqual(along(13, 2)); expect(floors().filter((q) => q.tone === 'floor').length).toBeGreaterThan(3);
 });
+test('a lamp that is struck out goes dark for the street too, and burns again once it has been tended', () => {
+  const l = new Lights(), hands = { carry: vi.fn(), putDown: vi.fn(), level: vi.fn() }, [, one] = l.lanterns, wide = (): number[] => hands.level.mock.calls.filter(([n, , grids]) => n === 1 && grids).map(([, much]) => much as number);
+  one!.stands(-57, 18, 95); const go = (): void => { l.draw(0.02); l.carries(hands); }; go(); expect(wide()).toEqual([]); one!.much = 0; go(); go(); expect(wide()).toEqual([0]); expect(hands.level.mock.calls.filter(([n]) => n === 1).at(-1)![1]).toBe(0);
+  one!.much = 1; go(); go(); expect(wide()).toHaveLength(2); expect(wide()[1]).toBeGreaterThan(0.85); expect(hands.putDown).toHaveBeenCalledTimes(1); l.dispose();
+});

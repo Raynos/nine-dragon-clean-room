@@ -5,7 +5,7 @@ import type { Green } from '../../look/green/green';
 import { line } from '../../look/green/washing';
 import { rail } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { ARCHES, BACK, BAYS, CEILING, DECKS, EDGE, FLOOR, FRONTS, PIER, PROUD, RAILS, WATER, between, city, sections } from './where';
+import { ARCHES, BACK, BAYS, CEILING, DECKS, EDGE, FLOOR, FRONTS, GATES, PIER, PROUD, RAILS, WATER, between, city, sections } from './where';
 
 const p = (scan: string, tint: V3, wet: number, grime: number): Paint => ({ scan, tint, wet, grime });
 const STONE = p('paving-granite', [1.25, 1.2, 1.12], 0.9, 0.5), SLAB = p('concrete-stained', [0.8, 0.8, 0.8], 0.6, 1), WOOD = p('wood-planks', [1.25, 1.05, 0.85], 0.55, 0.6), BEAM = p('wood-dark', [0.9, 0.75, 0.6], 0.4, 0.8), WHITE: Paint = { scan: 'concrete-plain', tint: [2, 1.98, 1.9], wet: 0.3, grime: 0.15 }, UNDER = p('concrete-dark', [0.85, 0.85, 0.85], 0.5, 1);
@@ -43,6 +43,18 @@ export function railings(s: Shape): V3[][] {
   for (const deck of DECKS) { const q = sections(deck), first = q[0]!, last = q[q.length - 1]!; lines.push([first.a, mix(first.d, first.a, 0.02), ...q.slice(1).map((v) => mix(v.d, v.a, 0.02)), mix(last.c, last.b, 0.02), last.b]); }
   for (const l of lines) rail(s, l, { high: 1.05, every: 1.6, paint: { scan: 'metal-flaking', tint: [1.7, 0.75, 0.55], wet: 0.9, grime: 0.3 } }); return lines;
 }
+/** the locked gates: bars in a frame, a rail across, a chain with its lock */
+export function gates(s: Shape): void {
+  const bar: Paint = { scan: 'metal-flaking', tint: [1.1, 0.6, 0.5], wet: 0.8, grime: 0.4 }, high = 2.9;
+  for (const [[n, x, z], [m, u, w]] of GATES) {
+    const { mid, long, turn } = between(city(n, x, z), city(m, u, w)), h = long / 2; s.at(mid, turn, () => {
+      const leaves = Math.max(1, Math.round(long / 2.2)); for (let i = 0; i <= leaves; i++) { const k = -h + (long * i) / leaves; s.box([k - 0.05, 0, -0.05], [k + 0.05, high + 0.1, 0.05], bar); }
+      for (const y of [0.12, 1.25, high - 0.08]) s.box([-h, y, -0.025], [h, y + 0.07, 0.025], bar); const all = Math.round(long / 0.13); for (let i = 1; i < all; i++) { const k = -h + (long * i) / all; s.tube([[k, 0.14, 0], [k, high + 0.12 + (i % 2) * 0.06, 0]], 0.012, bar, 5); }
+      const lock = long > 3 ? 0 : h - 0.16; for (const y of [1.12, 1.2, 1.38]) for (const q of [-1, 1]) s.tube([[lock - 0.12, y, q * 0.05], [lock, y - 0.05, q * 0.075], [lock + 0.12, y, q * 0.05]], 0.011, bar, 5);
+      for (const q of [-1, 1]) s.box([lock - 0.045, 0.94, q * 0.07 - 0.02], [lock + 0.045, 1.06, q * 0.07 + 0.02], { scan: 'plain', tint: [0.5, 0.33, 0.1], metal: 0.8, wet: 0.7 }, { bevel: 0.01 });
+    });
+  }
+}
 /** lines from pier to pier and over the decks, with what was hung out that evening */
 export function washing(c: Green, s: Shape): void {
   BAYS.forEach((n, i) => { if (i % 3 === 2) return; line(c, s, city(n, PIER, -0.6, 4.4), city(n + 1, -PIER, -0.9, 4.5), { seed: 30 + i, near: 1, smooth: 0.7 }); });
@@ -59,7 +71,9 @@ export function solidsOf(): { ground: Solid[]; light: Yawed[] } {
   const high = CEILING - FLOOR, fronts = FRONTS.map((f) => yawed([f.at[0] - Math.sin(f.turn * Math.PI / 180) * PROUD / 2, FLOOR + high / 2, f.at[2] - Math.cos(f.turn * Math.PI / 180) * PROUD / 2], f.turn, [f.wide / 2, high / 2, PROUD / 2]));
   const boards = DECKS.flatMap((d) => sections(d).map(({ a, b, c, d: e }) => { const o = between(e, c), i = between(a, b), mid = mix(i.mid, o.mid, 0.5), deep = Math.hypot(o.mid[0] - i.mid[0], o.mid[2] - i.mid[2]); return yawed(up(mid, -0.15), between(mix(a, e, 0.5), mix(b, c, 0.5)).turn, [Math.max(i.long, o.long) / 2 + 0.03, 0.15, deep / 2 + 0.05]); }));
   const lines: V3[][] = []; { const none = { tube() {}, box() {} } as unknown as Shape; lines.push(...railings(none)); }
-  const rails = lines.flatMap((l) => l.slice(1).map((b, i) => { const { mid, long, turn } = between(l[i]!, b); return yawed(up(mid, 0.6), turn, [long / 2, 0.6, 0.05]); }));
+  // (as high as the street: over the railing it is unseen, and holds whoever jumps at it running. The gates as well)
+  const wall = (a: V3, b: V3): Yawed => { const { mid, long, turn } = between(a, b); return yawed(up(mid, high / 2), turn, [long / 2 + 0.03, high / 2, 0.05]); };
+  const rails = [...lines.flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b))), ...GATES.map(([[n, x, z], [m, u, w]]) => wall(city(n, x, z), city(m, u, w)))];
   const solid = (tone: 'wall' | 'floor') => ({ yaw, ...q }: Yawed): Solid => ({ ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, tone });
   return { ground: [...fronts.map(solid('wall')), ...rails.map(solid('wall')), ...boards.map(solid('floor'))], light: [...fronts, ...boards] };
 }

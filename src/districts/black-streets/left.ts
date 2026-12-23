@@ -1,11 +1,13 @@
 // What was left in the one night: tables laid, slippers side by side, a bicycle nobody could take. One bag each, so nearly everything is still here.
 import type * as THREE from 'three/webgpu';
+import { openBacks, type BackName } from '../../look/catalogue/backs';
 import { openHome, type HomeName } from '../../look/catalogue/home';
 import { openLane } from '../../look/catalogue/lane';
 import { layLuggage, type LaidPiece } from '../../look/catalogue/luggage';
 import { openNewTower, type NewTowerName } from '../../look/catalogue/new-tower';
 import { openHomes, type HomesName } from '../../look/catalogue/red-door';
 import { Green } from '../../look/green/green';
+import { PANELS } from './gorge';
 import type { Lights } from './lamps';
 import { FRONTS, before, city, turnOf, type V3 } from './where';
 
@@ -13,7 +15,7 @@ import { FRONTS, before, city, turnOf, type V3 } from './where';
 type Put<K> = readonly [name: K, n: number, x: number, z: number, turn: number, up?: number];
 /** the tables that were laid: arch, x, z */
 export const TABLES = [[10, 3.2, 2.7], [6, 3.4, 2.1], [9, 4.7, -2.3], [11, 4.6, -2.2]] as const;
-const HIGH = 0.82;
+const HIGH = 0.82, /** by the number of a panel (gorge.ts) */ BACKS: readonly BackName[] = ['back-windows', 'back-brick', 'back-concrete', 'back-sheets'];
 const HOMES: readonly Put<HomesName>[] = [
   ...TABLES.flatMap(([n, x, z], i): Put<HomesName>[] => [['square-table', n, x, z, i * 3 - 4], ['wood-stool', n, x - 0.95, z + 0.1, 80], ['wood-stool', n, x + 0.98, z - 0.05, 96], ...(i % 2 ? [] : [['wood-stool', n, x + 0.05, z - 0.86, 12] as const])]),
   // (the trader's table)
@@ -36,5 +38,6 @@ export async function left(lights: Lights): Promise<THREE.Object3D[]> {
   // (who sits has put a lamp down: on the tables, by the bed, at a door. The first four of them are the trader's and theirs who strip the pipes)
   const at = (i: number, n: number, x: number, z: number, up = 0): void => { const [px, py, pz] = city(n, x, z, up + 0.012); lights.lanterns[i]!.stands(px, py, pz); };
   DOWN.forEach(([n, x, z, up], i) => { at(i + 1, n, x, z, up); });
-  return [homes.mesh(a), home.mesh(b), tower.mesh(c), lane.mesh(d), bags.mesh];
+  const backs = await openBacks(), e = new Green(); for (const { at: foot, turn, what } of PANELS) e.at(foot, turn, () => { backs.put(e, BACKS[what]); });
+  return [homes.mesh(a), home.mesh(b), tower.mesh(c), lane.mesh(d), backs.mesh(e), bags.mesh];
 }

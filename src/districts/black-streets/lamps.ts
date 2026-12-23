@@ -5,7 +5,7 @@ import { attribute, float, mix, smoothstep, uv, vec2, vec3 } from 'three/tsl';
 import { Shape, type Lamp } from '../../look/parts/shape';
 import { can, turned } from '../../look/things/make';
 import type { Hands } from '../../zone/city/district';
-import { ACROSS } from './gorge';
+import { ACROSS, HOME_LIGHTS } from './gorge';
 import { FRONTS, before, windows, type V3 } from './where';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -27,6 +27,9 @@ function tin(): Shape {
   for (const q of [-1, 1]) s.tube([[q * 0.066, -0.29, 0], [q * 0.078, -0.21, 0], [q * 0.064, -0.13, 0]], 0.007, dark, 5);
   s.tube(Array.from({ length: 9 }, (_, i): V3 => { const a = (i / 8) * Math.PI; return [Math.cos(a) * 0.07, -0.12 + Math.sin(a) * 0.12, 0]; }), 0.004, dark, 4); return s;
 }
+
+/** the glass on the other bank: seven that answer him, and four homes where a lamp burns anyway */
+const OVER = [...ACROSS, ...HOME_LIGHTS];
 
 export class Lantern {
   readonly at = new THREE.Vector3(0, -50, 0); much = 0; way: 'hand' | 'ground' | 'out' = 'out'; /** what the light has been told of it */ told: 'hand' | 'ground' | 'out' = 'out'; /** and how bright, for the wide light */ wide = 1;
@@ -58,7 +61,7 @@ export class Lights {
       this.m.compose(new THREE.Vector3(...before(f, w.x, -0.125, w.y + w.tall / 2)), q.setFromAxisAngle(up, (f.turn * Math.PI) / 180), new THREE.Vector3(w.wide - 0.05, w.tall - 0.05, 1)); this.panes.setMatrixAt(i * 2 + k, this.m);
       if (!k) this.lamps.push({ at: before(f, w.x, 0.55, 1.75), colour: WARM, power: ROOM, reach: ROOM_REACH, kind: 'room' });
     }));
-    const other = pane.clone(); other.setAttribute('level', (this.far = many(ACROSS.length))); this.over = new THREE.InstancedMesh(other, room, ACROSS.length); ACROSS.forEach(({ at, turn }, i) => { this.over.setMatrixAt(i, this.m.compose(new THREE.Vector3(...at), q.setFromAxisAngle(up, turn), new THREE.Vector3(0.78, 0.98, 1))); });
+    const other = pane.clone(); other.setAttribute('level', (this.far = many(OVER.length))); this.over = new THREE.InstancedMesh(other, room, OVER.length); OVER.forEach(({ at, turn }, i) => { if (i >= ACROSS.length) this.far.array[i] = 0.6 + 0.12 * (i % 3); this.over.setMatrixAt(i, this.m.compose(new THREE.Vector3(...at), q.setFromAxisAngle(up, turn), new THREE.Vector3(0.78, 0.98, 1))); });
     group.add(this.panes, this.over); for (const m of [this.glass, this.body, this.panes, this.over]) m.frustumCulled = false; group.name = 'lights of the black streets';
   }
   /** the door with that number, 1 to 40; `atOnce` without the flame catching, as when he comes back */

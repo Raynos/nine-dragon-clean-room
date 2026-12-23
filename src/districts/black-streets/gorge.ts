@@ -97,10 +97,10 @@ export function gorgeSolids(): Yawed[] {
 /** The river between the banks: black, and wherever a lamp stands over it a long broken streak of its light. One draw, no picture */
 export function river(): THREE.Mesh {
   const pos: number[] = [], along: number[] = [], idx: number[] = [], [east, west] = BANKS as [Bank, Bank]; let run = 0; const n0 = west.first, n = Math.min(east.first + east.frames.length, west.first + west.frames.length);
-  // (upstream of the first bay it is wider, and it comes from the open hole before the station)
+  // (it goes in under the arches to their back walls: the sky shone through beside a narrower one. Upstream of the first bay it is wider, and it comes from the open hole before the station)
   const line = (a: V3, b: V3, on: number): void => { const i = pos.length / 6; if (i) run += on; pos.push(a[0], WATER, a[2], b[0], WATER, b[2]); along.push(run, 0, run, 20); if (i) { const q = i * 2; idx.push(q - 2, q, q - 1, q - 1, q, q + 1); } };
-  for (const [x0, x1, z] of [[-96, -64, 9], [-96, -64, 27], [-99, -64, 45]] as const) line([x0, 0, z], [x1, 0, z], 18); for (let k = east.first; k < n0; k++) { const e = put(east.frames[k - east.first]!, 0, 0, 0); line([-99, 0, e[2] + 4], e, 9.3); }
-  for (let k = n0; k < n; k++) { const a = put(west.frames[k - west.first]!, 0, 0, 0), b = put(east.frames[k - east.first]!, 0, 0, 0); line(a, b, 9.3); }
+  for (const [x0, x1, z] of [[-96, -64, 9], [-96, -64, 27], [-99, -64, 45]] as const) line([x0, 0, z], [x1, 0, z], 18); for (let k = east.first; k < n0; k++) { const e = put(east.frames[k - east.first]!, 0, BACK, 0); line([-99, 0, e[2] + 4], e, 9.3); }
+  for (let k = n0; k < n; k++) { const a = put(west.frames[k - west.first]!, 0, BACK, 0), b = put(east.frames[k - east.first]!, 0, BACK, 0); line(a, b, 9.3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('stream', new THREE.Float32BufferAttribute(along, 2)); g.setIndex(idx);
   const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.2, metalness: 0, side: THREE.DoubleSide }), s: N = attribute('stream', 'vec2'), t: N = time; let lean: N = vec2(0, 0);
   for (const [x, z, long, pace, tall] of [[0.94, 0.34, 2.9, 0.9, 1], [0.8, -0.6, 1.5, 1.2, 0.8], [0.99, 0.12, 0.74, 1.5, 0.55], [0.5, 0.86, 0.41, 1.1, 0.4]] as const) lean = lean.add(vec2(x, z).mul(sin(dot(s, vec2(x, z)).sub(t.mul(pace)).div(long).mul(6.283).add(sin(s.y.mul(0.9 / long).add(s.x.mul(0.17))).mul(1.6))).mul(tall * 0.06)));
@@ -108,7 +108,24 @@ export function river(): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m); mesh.name = 'black river'; mesh.receiveShadow = true; void GORGE; return mesh;
 }
 
-/** Seven windows in the piers of the other bank, where `banks` draws dark ones, from upstream down: they light when all forty burn on this side */
-export const ACROSS: readonly { at: V3; turn: number }[] = (() => {
-  const b = BANKS[1]!, out: { at: V3; turn: number }[] = []; for (let i = 0; i < b.frames.length && out.length < 7; i++) for (const j of [1, 2]) { const seed = b.first + i + 100 + 700; if (out.length < 7 && b.first + i > 5 && hash2(seed, j * 9 + 5) < 0.75) out.push({ at: put(b.frames[i]!, hash2(seed, j * 9 + 6) < 0.5 ? 0.7 : -0.7, -0.95, tops[j]! + 1.5), turn: b.frames[i]![2] * RAD }); } return out;
+/** a panel's place: the lower middle of its back, and its turn (degrees) */
+export interface Panel { at: V3; turn: number; what: 0 | 1 | 2 | 3 }
+/** What one sees across the river from the first street is the backs of houses: panels of 4 by 3.5 m on the piers over there and on the wall before the gate's stair */
+export const PANELS: readonly Panel[] = (() => {
+  const out: Panel[] = [], b = BANKS[1]!, kind = (a: number, c: number): Panel['what'] => Math.floor(hash2(a + 900, c) * 4) as Panel['what'];
+  b.frames.forEach((f, i) => { if (b.first + i > 15) return; for (const [j, y] of [[0, 12.7], [1, 18], [1, 21.5], [2, 26], [3, 32], [3, 35.5]] as const) if (y + 3.5 <= ceiling(j) + 0.2) out.push({ at: put(f, 0, -0.99, y), turn: f[2], what: kind(i, y) }); });
+  for (let k = 0; k < 8; k++) for (let j = 0; j < 7; j++) out.push({ at: [-89.18, 13 + j * 3.5, 75 - k * 4], turn: 90, what: kind(k + 40, j) }); return out;
 })();
+export interface Glass { at: V3; /** rad */ turn: number }
+const DEEP = 0.24;
+/** Seven windows in the piers over there, from upstream down: they light when all forty burn on this side */
+export const ACROSS: readonly Glass[] = [6, 7, 8, 9, 10, 11, 12].map((n, i) => { const f = BANKS[1]!.frames[n - gorge.first.west]!; return { at: put(f, i % 3 === 1 ? -0.7 : 0.6, DEEP - 0.99, tops[1 + (i % 2)]! + 1.7), turn: f[2] * RAD }; });
+/** and four more, where somebody has a lamp burning anyway: two in the piers, two in the wall upstream */
+export const HOME_LIGHTS: readonly Glass[] = [...([[7, 0.4, 22.9], [10, -0.6, 14.4]] as const).map(([n, x, y]): Glass => { const f = BANKS[1]!.frames[n - gorge.first.west]!; return { at: put(f, x, DEEP - 0.99, y), turn: f[2] * RAD }; }), ...([[18.2, 63.4], [25.3, 70.5]] as const).map(([y, z]): Glass => ({ at: [DEEP - 89.18, y, z], turn: Math.PI / 2 }))];
+/** their frames and bars. The glass is drawn in lamps.ts */
+export function bars(s: Shape): void {
+  for (const { at, turn } of [...ACROSS, ...HOME_LIGHTS]) s.at(at, turn / RAD, () => {
+    for (const x of [-0.46, 0.46]) s.box([x - 0.06, -0.62, -DEEP], [x + 0.06, 0.62, 0.05], PIER); for (const y of [-0.62, 0.52]) s.box([-0.52, y, -DEEP], [0.52, y + 0.1, 0.08], PIER); s.quad([-0.42, -0.54, -0.02], [0.42, -0.54, -0.02], [0.42, 0.54, -0.02], [-0.42, 0.54, -0.02], HOLE);
+    for (let i = -2; i <= 2; i++) s.tube([[i * 0.15, -0.56, 0.1], [i * 0.15, 0.56, 0.1]], 0.014, IRON, 4); for (const y of [-0.28, 0.28]) s.tube([[-0.46, y, 0.1], [0.46, y, 0.1]], 0.014, IRON, 4);
+  });
+}
