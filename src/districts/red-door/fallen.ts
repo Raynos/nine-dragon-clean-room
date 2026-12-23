@@ -9,7 +9,7 @@ import type { Extra, Game, Mark } from '../../../pages/one/types';
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import { type Mound, steps } from '../../fall/mound';
-import { drawHeap, heapTop } from '../../fall/red-door/heap';
+import { drawHeap, heapTop as whole, sloped } from '../../fall/red-door/heap';
 import H from '../../fall/red-door/heap.json';
 import type { Block } from '../../look/kit/block';
 import { bakeNoise } from '../../look/noise';
@@ -25,9 +25,14 @@ const PAPERS: readonly Paint[] = ([['plaster-pink', 1.15, 0.86, 0.76], ['plaster
 /** Where they cleared it away: from this x to that one everything beyond z. The rail steps inwards towards the north, and so does the cut: about 2 m stay free before it */
 const CUTS = [{ x0: 3.75, x1: 11.75, z: 14.75 }, { x0: -4.25, x1: 3.75, z: 12.75 }, { x0: -12.25, x1: -4.25, z: 11.75 }, { x0: -26, x1: -12.25, z: 9.75 }] as const;
 const till = (x: number): number => CUTS.find((c) => x > c.x0 && x < c.x1)?.z ?? Infinity;
+/** The way they cleared to the lane, which has no other way out: from the rail along the next house's slanting wall (from x -19.05, z 4.57 to x -16, z -9.39), and the
+ *  lane itself, that begins behind the theatre and runs off to the north. How far a place is from it (m), below 0 in it */
+const LANE_WAY = 2.9, wallAt = (z: number): number => -19.05 + (Math.min(4.57, Math.max(-9.39, z)) - 4.57) * (-3.05 / 13.96);
+const room = (x: number, z: number): number => { const side = x - wallAt(z) - LANE_WAY, back = z - (-8.2 + (x + 10.2) * 0.2045), from = x + 9.5; return Math.min(side, from < 0 || back < 0 ? Math.max(from, back) : Math.hypot(from, back)); };
+const heapTop = (x: number, z: number): number | null => { const h = whole(x, z), free = room(x, z); return h === null || free < 0 ? null : Math.min(h, sloped(free)); };
 /** the treads up it, and two places where boards lie level: on the slope, and on the top */
 const TREADS = { x: 13.5, from: 16, to: 0, wide: 1.5 } as const, BOARDS = [{ x: 9, z: 9.8, y: 5.35, wide: 2.6, deep: 1.7 }, { x: 3, z: -2.5, y: 10.05, wide: 3.2, deep: 2.2 }] as const;
-const LANTERNS = [[4.6, 15.05], [-3.4, 13.05], [-11.2, 12.05], [12.4, 10.6], [12.4, 4.6], [-15, 10.1]] as const;
+const LANTERNS = [[4.6, 15.05], [-3.4, 13.05], [-11.2, 12.05], [12.4, 10.6], [12.4, 4.6], [-15, 10.1], [-16.9, 6.2], [-15.6, -0.4], [-14.2, -6.8]] as const;
 
 const spotOf = (x: number, z: number): { x: number; z: number } => { const [a, , b] = spot(x + 11, z - 7.01); return { x: a, z: b }; };
 /** the heap in the city's own metres */
@@ -89,10 +94,10 @@ function sheet(s: Shape, x: number, z: number, w: number, d: number, yaw: number
 }
 
 function heap(s: Shape): void {
-  drawHeap(s, { dark: DARK, old: OLD, brick: BRICK, iron: IRON }, 420, false, till);
+  drawHeap(s, { dark: DARK, old: OLD, brick: BRICK, iron: IRON }, 420, false, till, room);
   // the boards that hold it back along the way: posts, planks with gaps, here and there somebody's door or a sheet of tin
   for (const [n, c] of CUTS.entries()) {
-    const x0 = Math.max(c.x0, -18.2), count = Math.round((c.x1 - x0) / 1.35), wide = (c.x1 - x0) / count;
+    const x0 = Math.max(c.x0, wallAt(9.75) + LANE_WAY), count = Math.round((c.x1 - x0) / 1.35), wide = (c.x1 - x0) / count;
     for (let i = 0; i < count; i++) {
       const a = x0 + i * wide, h = Math.min(...[a + 0.05, a + wide / 2, a + wide - 0.05].map((x) => heapTop(x, c.z - 0.05) ?? 0)) + 0.15, z = c.z + 0.05, d = hash2(i, n + 5); if (h < 0.5) continue;
       s.box([a - 0.06, -0.02, z], [a + 0.06, h + 0.25, z + 0.12], WOOD, { bevel: 0.01 });
@@ -100,6 +105,11 @@ function heap(s: Shape): void {
       else if (d < 0.42) s.box([a, 0.04, z - 0.03], [a + wide, h, z], TIN);
       else for (let y = 0.05, k = 0; y < h - 0.1; y += 0.3, k++) s.box([a - 0.04, y, z - 0.03], [a + wide + 0.04, y + 0.2 + 0.07 * hash2(k, i), z + 0.015 * (k % 2)], WOOD, { shift: i * 7 + k });
     }
+  }
+  // along the way to the lane: posts and planks on a slanting line, with lanterns for whoever goes home there
+  for (let i = 0; i < 9; i++) {
+    const z0 = 9.6 - i * 2, z1 = z0 - 2, x0 = wallAt(z0) + 2.35, x1 = wallAt(z1) + 2.35, long = Math.hypot(x1 - x0, z1 - z0), yaw = (Math.atan2(z0 - z1, x1 - x0) * 180) / Math.PI;
+    s.at([x0, 0, z0], yaw, () => { s.box([-0.06, -0.02, 0], [0.06, 1.5 + 0.2 * hash2(i, 81), 0.12], WOOD, { bevel: 0.01 }); if (hash2(i, 82) < 0.25) s.box([0, 0.04, -0.03], [long, 1.3, 0], TIN); else for (let y = 0.05, k = 0; y < 1.25; y += 0.3, k++) s.box([-0.04, y, -0.03], [long + 0.04, y + 0.2 + 0.07 * hash2(k, i + 40), 0.015 * (k % 2)], WOOD, { shift: i * 5 + k }); });
   }
   // boards that lie level, on trestles
   for (const { x, y, z, wide, deep } of BOARDS) {
@@ -122,7 +132,7 @@ function heap(s: Shape): void {
   // the light they dig by, and lanterns along the cleared way and on the treads
   workLamp(s, 11.9, 0, 16.2, 150, [9.4, 6.9, 12.4]); workLamp(s, BOARDS[1].x + 1.2, top, BOARDS[1].z + 0.6, 200, [2, top + 2.6, -4]); s.lamp({ at: [-9, 7.6, 9], colour: [1, 0.72, 0.46], power: 34, reach: 13, kind: 'lamp' });
   for (const [x, z] of LANTERNS) {
-    const h = z > till(x) ? 0 : heapTop(x, z) ?? 0, y = h < 0.2 ? 0 : h + 0.12;
+    const h = z > till(x) || room(x, z) < 0 ? 0 : heapTop(x, z) ?? 0, y = h < 0.2 ? 0 : h + 0.12;
     s.tube([[x, y, z], [x, y + 0.3, z]], 0.09, LIT, 8, true); s.tube([[x, y + 0.3, z], [x, y + 0.36, z]], 0.11, IRON, 8, true); s.lamp({ at: [x, y + 0.75, z], colour: [1, 0.6, 0.3], power: 13, reach: 6, kind: 'lamp' });
   }
 }
@@ -130,7 +140,7 @@ function heap(s: Shape): void {
 /** the heap's triangles in the city's metres, as they are drawn, every corner once */
 export function ground(): { verts: Float32Array; idx: Uint32Array } {
   const s = new Shape(), p: Paint = { scan: 'plain' }, verts: number[] = [], idx: number[] = [], seen = new Map<string, number>();
-  s.at(city(0, 0, 0), ALONG.turn, () => drawHeap(s, { dark: p, old: p, brick: p, iron: p }, 0, false, till));
+  s.at(city(0, 0, 0), ALONG.turn, () => drawHeap(s, { dark: p, old: p, brick: p, iron: p }, 0, false, till, room));
   const n = (v: V3): number => { const k = v.map((a) => Math.round(a * 500)).join(); let i = seen.get(k); if (i === undefined) { i = verts.length / 3; seen.set(k, i); verts.push(...v); } return i; };
   s.each((a, b, c) => { const i = n(a), j = n(b), k = n(c); if (i !== j && j !== k && k !== i) idx.push(i, j, k); }); return { verts: Float32Array.from(verts), idx: Uint32Array.from(idx) };
 }

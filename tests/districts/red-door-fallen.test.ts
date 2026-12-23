@@ -26,6 +26,14 @@ it('lets the hero himself walk up them, by the forward key alone, wherever he st
     expect(b.run(8, () => b.hero.pos.y > spot(0, 0)[1] + 8), `${off} m beside the middle: ${(b.hero.pos.y - spot(0, 0)[1]).toFixed(1)} m high`).toBe(true); b.remove();
   }
 });
+it('leaves the lane its only way out, and nobody who climbs over the top is caught there', () => {
+  const place = new Place(phys, { solids: [], anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 300, z: 0 } }), at = (x: number, z: number) => { const [a, y, b] = spot(x + 11, z - 7.01, 0.05); return { x: a, y, z: b }; };
+  const goes = (from: readonly [number, number], ...along: (readonly [number, number])[]): void => {
+    const b = new Bot(place, at(...from)); let there = false;
+    for (const [x, z] of along) { const to = at(x, z); there = b.run(5, () => { const dx = to.x - b.hero.pos.x, dz = to.z - b.hero.pos.z, l = Math.hypot(dx, dz); b.stick(dx / l, dz / l); return l < 0.7; }); expect(there, `from ${from} to ${x} ${z}`).toBe(true); } b.remove();
+  };
+  goes([-17.2, 11.3], [-17.4, 4], [-15, -6], [-14.6, -10.5], [-20, -12]); goes([-20, -12], [-14.6, -10.5], [-15, -6], [-17.4, 4], [-17.2, 11.3]); goes([13.5, 16.4], [13.5, 0], [3, -2.5], [-8, -4], [-14, -7], [-17.2, 11.3]);
+});
 it('holds up everybody who searches, and the two spots', () => {
   const all = [...searchers.stands.map((p) => [p.id, p.at] as const), ...searchers.rounds.flatMap((p) => p.along.map((a) => [p.id, a] as const)), ...Object.entries(spots).map(([k, m]) => [k, m.at] as const)];
   for (const [id, at] of all) { const hit = phys.below(at.x, at.y + 1.6, at.z, 4); expect(hit ? Math.abs(1.6 - hit.t) : 9, id).toBeLessThan(0.12); }
