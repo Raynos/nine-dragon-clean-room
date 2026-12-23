@@ -9,16 +9,17 @@ import { card } from './card';
 const TOWER = 'red-door.tower';
 /** the roof of the stair tower, 8 m past the terrace's north end: whoever climbs up to the theatre comes by here, and pays */
 const up = (s: number, q: number) => { const [x, y, z] = spot(s, q, 0.05); return { x, y, z }; }, own = (id: string, s: number, q: number, facing: number) => ({ kind: 'cleaver_boy' as const, own: OWN[id], at: up(s, q), facing });
-const corners = [[-29, 8.4], [-29, 11.6], [-17.5, 10.6], [-17.5, 13.8]].map(([s, q]) => up(s!, q!)), x = corners.map((p) => p.x), z = corners.map((p) => p.z), BACK = Math.atan2(ALONG.out[0], ALONG.out[1]) + 1.5 * Math.PI;
+/** one of them keeps a lookout where the way over the slab turns behind the small house: whoever comes from the terrace sees him, and so finds the others */
+const corners = [[-29, 8.4], [-29, 11.6], [-17.5, 10.6], [-17.5, 13.8], [-19, -3.6], [-16.4, -3.6]].map(([s, q]) => up(s!, q!)), x = corners.map((p) => p.x), z = corners.map((p) => p.z), BACK = Math.atan2(ALONG.out[0], ALONG.out[1]) + 1.5 * Math.PI, LOOKOUT = Math.atan2(ALONG.u[0], ALONG.u[1]);
 /** with the spots as the card has them now: after mission 6 they are others */
-export const zoneNow = ({ spots: { door, foot, stair } } = card): Ground => ({
+export const zoneNow = ({ spots } = card): Ground => ({
   id: 'stair-street', name: 'Red Door', levels: [1, 3], jobs: [], rares: [],
   camps: [{ id: TOWER, name: 'Tower toll', level: 2, respawn: 45, mark: up(-23, 11), box: { min: { x: Math.min(...x), y: 191, z: Math.min(...z) }, max: { x: Math.max(...x), y: 194, z: Math.max(...z) } },
     bands: [
-      [own('cleaver', -20.4, 11.6, BACK), own('docker', -22.8, 10.4, BACK), own('cleaver', -24.6, 11.4, BACK)],
-      [own('runner', -20.8, 11, BACK), own('cleaver', -22.6, 11.9, BACK), own('tollgun', -25.4, 10.6, BACK)],
-      [own('docker', -20.6, 11.2, BACK), own('docker', -23, 11.6, BACK), own('cleaver', -25, 10.4, BACK)],
+      [own('runner', -17.7, -2.9, LOOKOUT), own('cleaver', -20.4, 11.6, BACK), own('docker', -22.8, 10.4, BACK), own('cleaver', -24.6, 11.4, BACK)],
+      [own('docker', -17.7, -2.9, LOOKOUT), own('runner', -20.8, 11, BACK), own('cleaver', -22.6, 11.9, BACK), own('tollgun', -25.4, 10.6, BACK)],
+      [own('cleaver', -17.7, -2.9, LOOKOUT), own('docker', -20.6, 11.2, BACK), own('docker', -23, 11.6, BACK), own('cleaver', -25, 10.4, BACK)],
     ] }],
-  missions: door!.at, spots: { 'red-door': door!, foot: foot! },
-  ways: [{ id: 'to-stair-street', from: stair!.at, name: 'Stair street', to: 'stair-street', spot: 'red-door' }],
+  missions: spots.door!.at, /* (all of them: the noodle cart's among them, or nobody could eat there) */ spots: { ...spots, 'red-door': spots.door! },
+  ways: [{ id: 'to-stair-street', from: spots.stair!.at, name: 'Stair street', to: 'stair-street', spot: 'red-door' }],
 });

@@ -9,7 +9,7 @@ const { u, out } = ALONG, OUT = Math.atan2(out[0], out[1]), IN = OUT + Math.PI, 
 const vec = ([x, y, z]: readonly [number, number, number]) => ({ x, y, z }), at = (s: number, q: number) => vec(spot(s, q)), lane = (s: number, q: number) => vec(inLane(s, q));
 const before: People = {
   stands: [
-    { id: 'cook', at: at(10.4, 7.72), facing: IN, does: 'pot', role: 'vendor', voice: 'bun', dry: true },
+    { id: 'cook', at: at(10.4, 7.72), facing: IN, does: 'pot', role: 'vendor', voice: 'bun' }, // (in the rain too, under his canvas: he sells there)
     { id: 'eats', at: at(9.9, 5.75), facing: OUT, does: 'eat', role: 'sitter', voice: 'porter', seat: 0.45, dry: true },
     { id: 'eats-too', at: at(10.8, 5.6), facing: OUT - 0.4, does: 'bowl', role: 'sitter', voice: 'tiles', seat: 0.45, dry: true, hours: [17, 2] },
     // they wait for the door, an hour before it opens
