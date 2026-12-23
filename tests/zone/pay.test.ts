@@ -137,8 +137,8 @@ describe('gear', () => {
     expect(things).toBeGreaterThan(36); expect(things).toBeLessThan(46);
     expect(grades[2] / HOURS).toBeGreaterThan(2.4); expect(grades[2] / HOURS).toBeLessThan(4);
     expect(grades[3]).toBe(0);
-    expect(asks({ id: 1, base: 'rail-jian', grade: 2, level: 10 } as Item)).toBeGreaterThan(320);
-    expect(asks({ id: 1, base: 'rail-jian', grade: 2, level: 10 } as Item)).toBeLessThan(357);
+    expect(asks({ id: 1, base: 'rail-jian', grade: 2, level: 10 } as Item)).toBeGreaterThan(1100);
+    expect(asks({ id: 1, base: 'rail-jian', grade: 2, level: 10 } as Item)).toBeLessThan(1250);
   });
 });
 

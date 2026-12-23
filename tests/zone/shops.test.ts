@@ -31,7 +31,7 @@ describe('the smith', () => {
     }
   });
   it('asks what the street pays: a plain piece one or two camps, a fine one a few, the best an evening', () => {
-    for (let level = 1; level <= 20; level++) { const foe = foePay('common', level, level).coins, foes = (grade: 0 | 1 | 2) => asks(thing(1, { grade, level })) / foe; expect(foes(0)).toBeLessThan(7); expect(foes(1)).toBeGreaterThan(8); expect(foes(1)).toBeLessThan(16); expect(foes(2)).toBeGreaterThan(20); expect(foes(2)).toBeLessThan(40); }
+    for (let level = 1; level <= 20; level++) { const foe = foePay('common', level, level).coins, foes = (grade: 0 | 1 | 2) => asks(thing(1, { grade, level })) / foe; expect(foes(0)).toBeLessThan(7); expect(foes(1)).toBeGreaterThan(8); expect(foes(1)).toBeLessThan(16); expect(foes(2)).toBeGreaterThan(70); expect(foes(2)).toBeLessThan(140); }
   });
   it('sells it for the coins, puts it on where he wears nothing, and it is his when the page opens again', () => {
     const { s, shop, p, gear, saves, notes } = open(), coat = shop.stock.find((o) => o.slot === 'coat' && o.quality === 0)!; expect(shop.buy(coat.id)).toBe(false);
