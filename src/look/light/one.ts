@@ -139,7 +139,7 @@ export class OneLight {
 
 export async function oneLight(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, o: OneOpts): Promise<OneLight> {
   // (lamps and windows all on one switch; the bulb has its own)
-  const lamps: Source[] = o.lamps.map((l) => ({ at: l.at, colour: l.colour, power: l.power, reach: l.reach, circuit: ALL })); if (o.bulb) lamps.push({ at: o.bulb, colour: [1, .66, .34], power: 26, reach: 12, circuit: BULB }); if (o.face) lamps.push({ at: o.face, colour: [1, .7, .44], power: 4, reach: 2.8, circuit: BULB });
+  const lamps: Source[] = o.lamps.map((l) => ({ at: l.at, colour: l.colour, power: l.power, reach: l.reach, circuit: ALL })); if (o.bulb) lamps.push({ at: o.bulb, colour: [1, .66, .34], power: 9, reach: 12, circuit: BULB }); if (o.face) lamps.push({ at: o.face, colour: [1, .7, .44], power: 1, reach: 2.8, circuit: BULB });
   const far = 1e4, air = new CityAir(renderer, scene, { solids: o.solids.map((s) => ({ ...s })) as Turned[], lamps, districts: [{ id: 'all', streets: [{ circuit: ALL, lo: [-far, -far, -far], hi: [far, far, far] }] }], clock: o.place === 'car' ? DUSK[0] : o.clock ?? NIGHT, weather: 'dry', phone: o.phone, without: new Set([...(o.without ?? []), ...(o.rain ? [] : ['rain'])]) as ReadonlySet<AirPart>, floor: (eye) => (o.wet !== undefined && eye > o.wet + .1 ? o.wet : null) });
   if (o.rain) air.storm.turn({ rain: o.rain, wind: WEATHER.rain.wind + (WEATHER.storm.wind - WEATHER.rain.wind) * Math.max(0, o.rain - 1), from: WEATHER.rain.from }, true);
   if (o.bearing !== undefined) air.hours.bearing = o.bearing;
