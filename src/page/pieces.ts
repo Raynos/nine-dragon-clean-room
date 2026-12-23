@@ -32,8 +32,9 @@ export const surfaceFloor = (n: number | undefined): Floor | undefined => (n ===
 /** and on a piece: what is painted on it, or else what it is made of. The file knows no tiles and no earth */
 /** The paint of a surface, by its number and its colour's (core/place.ts, Paint): 16 and the number of the surface; and the walls of homes 64 and how high their storeys of 3 m begin, in twelfths */
 export const paintOf = (surface: number, tint: number, foot?: number): Paint => (foot === undefined ? { as: 16 + surface, tint, ...(surface === 4 || surface === 8 ? { board: true as const } : {}) } : { as: 64 + (((Math.round(foot * 4) % 12) + 12) % 12), tint, pitch: 2.9 });
-/** Bare concrete as high as three storeys and wider than two rooms is somebody's back wall: 80, with small barred windows (pages/city/look.ts). `size`: m, along, up, across */
-export const backOf = (paint: Paint, [l, h, w]: readonly number[]): Paint => (paint.as === 16 && h! > 9 && Math.max(l!, w!) > 7 ? { ...paint, as: 80, pitch: 2.9 } : paint);
+/** Bare concrete higher than a storey and a half and wider than two rooms is somebody's back wall: 80, with small barred windows (pages/city/look.ts). High round walls are stacked from panels of 5 to 9 m: with
+ *  only those over 9 m, half of such a tower was one blank blotched sheet. A narrower panel is one too if it is thin: a pier is not. `size`: m, along, up, across */
+export const backOf = (paint: Paint, [l, h, w]: readonly number[]): Paint => { const wide = Math.max(l!, w!); return paint.as === 16 && h! > 5 && (wide > 7 || (wide > 5 && Math.min(l!, w!) < 1.5)) ? { ...paint, as: 80, pitch: 2.9 } : paint; };
 const floorOf = (p: CityPiece): Floor => surfaceFloor(p.look?.surface) ?? (p.mat === 'steel' || p.mat === 'lattice' ? 'metal' : p.mat === 'timber' ? 'wood' : 'stone');
 
 /** A slice of an arch, upright at its sides: from x0 to x1 along, its underside at b0 and b1, its top flat. All about the piece's own middle */
