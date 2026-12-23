@@ -70,6 +70,24 @@ const GAPS = SHOPS.flatMap((o, i) => SHOPS.slice(i + 1).filter((n) => Math.hypot
 const WALLS = [...GAPS, { a: { x: -86.99, z: 156.56, turn: 61, high: 5.8 }, b: SHOPS[0]! }, { a: { x: -67.36, z: 167.36, turn: -119, high: 5.8 }, b: SHOPS[7]! }].map(({ a, b }) => { const [ax, az] = front(a), [bx, bz] = front(b); return { x: (ax + bx) / 2, z: (az + bz) / 2, turn: (a.turn + b.turn) / 2, half: 1.3, high: Math.min(a.high, b.high) - .3 }; });
 function walls(s: Shape): void { for (const g of WALLS) s.at([g.x, FLOOR, g.z], g.turn, () => { s.box([-g.half, 0, -.1], [g.half, g.high, 0], TIN, { skip: 'yxX' }); for (const y of [.9, 2.4]) s.box([-g.half, y, 0], [g.half, y + .09, .06], IRON, { skip: 'z' }); }); }
 
+/** The southern end: the yard's gate, two leaves of tin on a rail between brick piers, shut for the night, a wicket in one of them, and a lamp over it. Whoever is beyond it is seen no more */
+const END = { s: 143.9, half: 8.7, high: 6.1 } as const;
+function gate(s: Shape): void {
+  s.at(spot(END.s, 0), south(END.s) + 180, () => {
+    const { half, high } = END; for (const x of [-half, half]) { s.box([x - .45, 0, -.35], [x + .45, high + .5, .35], BRICK, { bevel: .03, skip: 'y' }); s.box([x - .55, high + .5, -.45], [x + .55, high + .66, .45], IRON, { bevel: .02 }); }
+    for (const [k, paint] of [[-1, TIN], [1, { ...TIN, tint: [.42, .3, .24] as [number, number, number] }]] as const) {
+      const a = k < 0 ? -half + .4 : .06, b = k < 0 ? .1 : half - .4, z = k < 0 ? 0 : .12; s.box([a, .08, z - .04], [b, high, z], paint, { skip: 'y' });
+      for (let x = a + .2; x < b; x += .42) s.box([x, .1, z], [x + .09, high - .05, z + .035], paint, { skip: 'yYz' }); for (const y of [.12, 1.5, 3.2, 4.9, high - .16]) s.box([a, y, z + .02], [b, y + .13, z + .08], RUST, { bevel: .01, skip: 'z' });
+      for (const x of [a + 1.2, b - 1.3]) { s.tube([[x - .06, high + .16, z + .06], [x + .06, high + .16, z + .06]], .13, IRON, 12, true); s.box([x - .05, high - .1, z], [x + .05, high + .16, z + .06], IRON, { skip: 'yY' }); }
+    }
+    s.box([-half, high + .28, -.12], [half, high + .5, .18], IRON, { bevel: .02 }); s.box([-half + .4, -.02, -.1], [half - .4, .03, .2], STEEL, { skip: 'y' });
+    // the wicket, its bar, and three strokes of ochre paint where the carts have to stop
+    s.box([1.5, .12, .12], [2.5, 2.2, .19], { ...RUST, tint: [.3, .12, .07] }, { bevel: .015, skip: 'z' }); s.box([1.35, 1.12, .19], [2.7, 1.22, .24], STEEL, { bevel: .01 }); s.tube([[1.62, 1.0, .2], [1.62, .82, .24]], .035, IRON, 8, true);
+    for (let i = 0; i < 6; i++) { const x = -5.8 + i * .8; s.quad([x, .5, .09], [x + .4, .5, .09], [x + .8, 1.3, .09], [x + .4, 1.3, .09], OCHRE, { normal: [0, 0, 1] }); }
+    s.at([2, 0, .1], 0, () => hooded(s, 0)); s.at([-5.2, 1.4, .1], 0, () => hooded(s, 0));
+  });
+}
+
 /** what of ours one bumps into or stands on: the shops are the city's own */
 export function solidsOf(): Flat[] {
   const out: Flat[] = [], paved = steps(PIECE.from - 1, PIECE.to + 1, 2); for (let i = 1; i < paved.length; i++) out.push(flat((paved[i - 1]! + paved[i]!) / 2, 0, 1.35, WIDE, -.5, -.03));
@@ -84,7 +102,7 @@ const bodies = (): Flat[] => SHOPS.map((o) => { const a = o.turn * Math.PI / 180
 const BEHIND = SHOPS.reduce((n, o, i) => (o.turn < 0 && Math.hypot(o.x - AT[0], o.z - AT[2]) < Math.hypot(SHOPS[n]!.x - AT[0], SHOPS[n]!.z - AT[2]) ? i : n), 7);
 export const shapes: Shapes = () => {
   const s = new Shape(), wet = new Shape(); for (const z of GLOWS) s.lamp({ at: byTable(0, z, 1.35), colour: HOT, power: 40, reach: 8, kind: 'lamp' });
-  floor(wet); table(s); over(s); walls(s); cooling(s, COOLING); STACKS.forEach(([u, q, turn, many], i) => s.at(spot(u, q), south(u) + turn, () => (i % 3 === 1 ? stack : bundle)(s, many, i)));
+  floor(wet); table(s); over(s); walls(s); gate(s); cooling(s, COOLING); STACKS.forEach(([u, q, turn, many], i) => s.at(spot(u, q), south(u) + turn, () => (i % 3 === 1 ? stack : bundle)(s, many, i)));
   SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => { works(s, o, i + 24, () => {}); if (i === BEHIND) sign(s); if (i === BEHIND - 1 || i === BEHIND + 1) tools(s, o.kind === 'shut'); }); });
   // the evening from above, as in the first piece: weak and violet, no lamp one sees
   for (const u of [98, 116, 134]) s.lamp({ at: spot(u, 0, 11), colour: [.42, .4, .86], power: 160, reach: 26, kind: 'room' });

@@ -25,7 +25,7 @@ const zones = import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../..
 /** The least level anybody has who comes there: a finished mission leaves him its own (src/zone/haul.ts), and before the one in `known` of its chart nothing names the district. Lower down
  *  his gangs come without their leader (grounds.ts, EASY), so a contract on a leader would never pay */
 const sheets = import.meta.glob<{ known?: Readonly<Record<string, string | true>> }>('../../src/districts/*/chart.json', { eager: true, import: 'default' }), { book } = new Visit(new City(null), null).quests;
-const least = (id: string): number => { const all = Object.values(sheets[`../../src/districts/${id}/chart.json`]?.known ?? {}); return all.length ? Math.min(...all.map((m) => (m === true ? 1 : book.get(m)!.level))) : 1; };
+const least = (id: string): number => { const all = Object.values(sheets[`../../src/districts/${CARDS.find((c) => c.id === id)?.partOf ?? id}/chart.json`]?.known ?? {}); /* (a district's second street is known with the district) */ return all.length ? Math.min(...all.map((m) => (m === true ? 1 : book.get(m)!.level))) : 1; };
 const levelsOf = (id: string): number[] => process.env.LEVELS?.split(',').map(Number) ?? [...new Set([least(id), least(id) + 1, 8])];
 /** Known, and being mended: district ids, with the reason and the row. This list only gets shorter: as long as a district stands here although it is right, its test is red */
 const KNOWN: readonly string[] = [];
