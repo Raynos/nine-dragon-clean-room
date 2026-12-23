@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-23, 05:20. This is the plan being built. It replaces the
+> **State:** open, 2026-12-23, 05:35. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -15,7 +15,7 @@ public game's own address. Nothing else counts as delivered.
 
 | Part                       | State                                           |
 |----------------------------|-------------------------------------------------|
-| Free places                | Live: the 20 districts below, and the stair     |
+| Free places                | Live: the 22 districts below, and the stair     |
 |                            | street                                          |
 | Way in from the title      | Live. "Continue" goes back to where he stood    |
 | Newcomer's test            | 312 s: never dull by its count, but 100 of 156  |
@@ -32,15 +32,17 @@ public game's own address. Nothing else counts as delivered.
 |                            | memory: 5.7 GB in the square, more after each   |
 |                            | journey. After tonight's mends 4.0 GB, and 5.3  |
 |                            | the second time; goal 2.5                       |
-| Districts open             | 21 of 24: Dragon Gate Square, West Market with  |
+| Districts open             | 22 of 24: Dragon Gate Square, West Market with  |
 |                            | Porters' Row, Red Door (as it was, and as ruins |
 |                            | after mission 6), Kitchen Line, Station Road,   |
 |                            | Drowned Market, Hum Street, Night Market,       |
 |                            | Temple Street, Engine Row, Cloud Gardens,       |
 |                            | Hanging Village, The Well, Kite Roofs, Sparrow  |
 |                            | Town, Black Streets, The Four Towers, Goodnight |
-|                            | Bridge, Coffin Row, Riverside, The Foundry      |
-|                            | (all high ones known after mission 6). First    |
+|                            | Bridge, Coffin Row, Riverside, The Foundry,     |
+|                            | White Wards. 7 can be entered from the start, 2 |
+|                            | after 4 and 5, 13 after 6. The New Tower has    |
+|                            | only its foot. First                            |
 |                            | Station waits for mission 12, whose secret it   |
 |                            | holds. Only the square has the whole "open"     |
 |                            | list; the others opened early and lack ways on  |
@@ -54,18 +56,22 @@ public game's own address. Nothing else counts as delivered.
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
-| Side stories               | 6 of 30 live: Seven Doors, A Place in the       |
+| Side stories               | 7 of 30 open: Seven Doors, A Place in the       |
 |                            | Queue, The Windows Still Dark, The Goddess      |
 |                            | Wants Duck, Who's on the Stairs, The Man in the |
-|                            | Tank. The rest is being handed out              |
+|                            | Tank (first part), He Never Used to Write. Next |
+|                            | the ones a player can meet today: The Long      |
+|                            | Hour, The Odds, Four Families, The Wall, The    |
+|                            | Eleventh Guard. The script has none for Night   |
+|                            | Market, Drowned Market and Black Streets        |
 | Shops and food             | Live: two smiths, tailor, noodles, tea, trader  |
 | Activities                 | Live: the roof race (finished by keys and by    |
 |                            | touch) and the bead table. Cards, dice and a    |
 |                            | porters' race are not public                    |
 | Bosses of the open city    | Luk in West Market and Tsang in Station Road    |
-|                            | live; a beaten one is back after 30 minutes of  |
-|                            | play. Mrs Yiu has rules and body and waits for  |
-|                            | her motions                                     |
+|                            | live, and since 05:30 Mrs Yiu at The Well       |
+|                            | (walked by keys, won 3 of 3). A beaten one is   |
+|                            | back after 30 minutes of play                   |
 | Finds and viewpoints       | Live in the open places                         |
 | Screen                     | Live: bars, maps, loot, levels, log, shop, what |
 |                            | to do against a blow, the map of the whole city |
@@ -222,12 +228,12 @@ Boss names are the locked story's. Art names in the
 | D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Live   |
 | D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Live   |
 | D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Live   |
-| D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Built  |
-| D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Built  |
+| D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Live   |
+| D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Live   |
 | D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Live   |
 | D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Built  |
 | D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Live   |
-| D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Open   |
+| D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Live   |
 | D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Live   |
 | D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Live   |
 | D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Live   |
@@ -251,19 +257,19 @@ the player standing in the street. "Live" in the state means playable today, sti
 |------|---------------------------|--------------------|-----------|--------|
 | M1   | One Hand                  | The cable car      | O2        | Done   |
 | M2   | The Rent                  | The east wall      | O4, D3    | Done   |
-| M3   | The Door                  | The stair street   | O2, D4    | Built  |
+| M3   | The Door                  | The stair street   | O2, D4    | Done   |
 | M4   | The Show                  | The theatre table  | O4, D4    | Built  |
 | M5   | Nine O'Clock              | The theatre table  | M4        | Built  |
 | M6   | One More Cut              | Red Door's steps   | M5        | Done   |
-| M7   | Six Hundred and Eleven    | The heap           | M6        | Built  |
+| M7   | Six Hundred and Eleven    | The heap           | M6        | Live   |
 | M8   | The Burying               | Temple Street      | M7, D9    | Waits  |
-| M9   | Goodnight                 | The burial stair   | M8, D10   | Open   |
-| M10  | The Gate                  | The foundry gate   | M9, D11   | Open   |
-| M11  | The Count                 | Behind the gate    | M10, D12  | Open   |
+| M9   | Goodnight                 | The burial stair   | M8, D10   | Built  |
+| M10  | The Gate                  | The foundry gate   | M9, D11   | Built  |
+| M11  | The Count                 | Behind the gate    | M10, D12  | Built  |
 | M12  | The First Station         | The back door      | M11, D13  | Open   |
 | M13  | Nobody Believes a Screen  | The station        | M12, D24  | Open   |
-| M14  | Left Arm                  | The clinic ring    | M13, D15  | Open   |
-| M15  | Supper                    | The start square   | M14, D16  | Open   |
+| M14  | Left Arm                  | The clinic ring    | M13, D15  | Built  |
+| M15  | Supper                    | The start square   | M14, D16  | Built  |
 | M16  | Their Windows             | The kite ridge     | M15, D18  | Waits  |
 | M17  | The Cut                   | The rich tower     | M16, D20  | Waits  |
 | M18  | Quiet                     | The New Tower      | M17, D21  | Waits  |
