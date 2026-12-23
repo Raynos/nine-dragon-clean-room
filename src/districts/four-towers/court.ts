@@ -12,6 +12,8 @@ const { x1, z0, z1, pine: [px, pz], ring, gap } = COURT, FROM = 137.4;
 export const WALLS: readonly (readonly [number, number, number, number])[] = [[FROM, z0 - .22, x1, z0 - .22], [x1, z0, x1, gap[0]], [x1, gap[1], x1, z1 + .3], [140.6, z1 + .3, x1, z1 + .3]];
 /** the two posts where the road goes on, and two at the gap */
 export const POSTS: readonly (readonly [x: number, z: number, high: number])[] = [[132.95, z1 - .2, 2.7], [140.2, z1 + .3, 2.7], [x1, gap[0], 1.7], [x1, gap[1], 1.7]];
+/** Two gates of bronze, shut: where the road leaves the rich behind, and before the lifts that everybody uses. From post to post, x and z, and how high */
+export const GATES: readonly (readonly [x0: number, z0: number, x1: number, z1: number, high: number])[] = [[133.22, z1 - .06, 139.93, z1 + .16, 2.15], [x1 - .06, gap[0] + .27, x1 + .06, gap[1] - .27, 1.6]];
 
 export function courtFloor(wet: Shape): void {
   const y = Y + .018, step = 2.4, flat = (a: number, b: number, c: number, d: number, A: number, by: typeof PALE, up = 0): void => wet.quad([a, y + up, d], [b, y + up, d], [b, y + up, c], [A, y + up, c], by, { uv: [[a, -d], [b, -d], [b, -c], [A, -c]] });
@@ -25,6 +27,12 @@ export function court(b: Block): void {
   const s = b.walls;
   WALLS.forEach(([a, c, d, e], i) => { const wide = a === d ? .3 : 0, deep = c === e ? .3 : 0; s.box([a - wide, Y - .1, c - deep], [d + wide, Y + .55, e + deep], WALL, { skip: 'y', bevel: .02 }); s.box([a - wide - .01, Y + .05, c - deep - .01], [d + wide + .01, Y + .09, e + deep + .01], BRONZE, { skip: 'yY' }); if (i) hedge(b.leaves, s, 60 + i, [a, c], [d, e], Y + .55, .25, i === 1 || i === 2 ? 1.75 : .95); });
   for (const [x, z, high] of POSTS) { s.box([x - .27, Y - .1, z - .27], [x + .27, Y + high - .5, z + .27], WALL, { skip: 'y', bevel: .02 }); s.box([x - .2, Y + high - .5, z - .2], [x + .2, Y + high, z + .2], { ...ALABASTER, glow: .12 }); s.box([x - .29, Y + high, z - .29], [x + .29, Y + high + .07, z + .29], BRONZE, { bevel: .015 }); s.lamp({ at: [x, Y + high - .2, z + (z < -100 ? 0 : -.5)], colour: WARM, power: 5, reach: 5, kind: 'lamp' }); }
+  // each gate: a sheet below, bars above it, a rail over them, and a lock of pale stone where its two leaves meet
+  for (const [a, c, d, e, high] of GATES) {
+    const along = d - a > e - c, long = along ? d - a : e - c, mx = (a + d) / 2, mz = (c + e) / 2, n = Math.round(long / .3);
+    const bit = (from: number, to: number, y0: number, y1: number, half: number, by = BRONZE): void => { s.box(along ? [a + from, Y + y0, mz - half] : [mx - half, Y + y0, c + from], along ? [a + to, Y + y1, mz + half] : [mx + half, Y + y1, c + to], by); };
+    bit(0, long, .06, .78, .025); bit(0, long, high - .07, high, .04); for (let i = 1; i < n; i++) bit(long * i / n - .013, long * i / n + .013, .78, high - .07, .013); bit(long / 2 - .16, long / 2 + .16, .86, 1.24, .05, WALL);
+  }
   // the ring one may sit on, gravel raked in circles, and the pine leaning out towards the gorge
   turned(s, [px, Y, pz], [[ring, 0], [ring, .4], [ring - .04, .45], [ring - .46, .45], [ring - .5, .4], [ring - .5, .18]], WALL, 40); turned(s, [px, Y, pz], [[ring + .012, .33], [ring + .012, .36]], COVE, 40);
   turned(s, [px, Y + .2, pz], Array.from({ length: 19 }, (_, i): [number, number] => [(ring - .5) * (1 - i / 18), i % 2 ? .025 : 0]), { scan: 'plain', tint: [.3, .28, .25], wet: .3, grime: .1 }, 32);

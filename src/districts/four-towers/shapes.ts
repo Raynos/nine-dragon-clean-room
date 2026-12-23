@@ -4,7 +4,7 @@ import { Block } from '../../look/kit/block';
 import { Shape } from '../../look/parts/shape';
 import { overWay } from '../../look/street/over-way';
 import type { Shapes } from '../../zone/city/shapes';
-import { POSTS, WALLS, court, courtFloor } from './court';
+import { GATES, POSTS, WALLS, court, courtFloor } from './court';
 import { lane, laneFloor } from './lane';
 import { A, B, BASIN, BENCHES, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DOOR, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, TREE, TREES, Y, east, edge, moved } from './plan';
 import { BAND, BAR, R, TABLES, party, round, seats } from './party';
@@ -43,7 +43,7 @@ export function solidsOf(): Flat[] {
     ...TREES.map((q) => span(treeAt(q) - TREE.half, Y, q - TREE.half, treeAt(q) + TREE.half, Y + .6, q + TREE.half)), ...TREES.map((q) => span(treeAt(q) - .08, Y + .6, q - .08, treeAt(q) + .08, Y + 2, q + .08)),
     ...BENCHES.map((q) => span(treeAt(q) - .34, Y, q - .95, treeAt(q) + .14, Y + .5, q + .95)), /* (higher than its rim, or he walks up and stands on the water) */ span(BASIN.x0, Y, BASIN.z0, BASIN.x1, Y + .95, BASIN.z1),
     // the lobby's glass, the columns, the garden wall with its hole and the open leaf
-    ...WALLS.map(([a, c, d, e], i) => span(a - (a === d ? .3 : 0), ROCK, c - (c === e ? .3 : 0), d + (a === d ? .3 : 0), Y + (!i ? .55 : i < 3 ? 2.3 : 1.5), e + (c === e ? .3 : 0))), ...POSTS.map(([a, c, h]) => span(a - .27, ROCK, c - .27, a + .27, Y + h, c + .27)),
+    ...WALLS.map(([a, c, d, e], i) => span(a - (a === d ? .3 : 0), ROCK, c - (c === e ? .3 : 0), d + (a === d ? .3 : 0), Y + (!i ? .55 : i < 3 ? 2.3 : 1.5), e + (c === e ? .3 : 0))), ...POSTS.map(([a, c, h]) => span(a - .27, ROCK, c - .27, a + .27, Y + h, c + .27)), ...GATES.map(([a, c, d, e, h]) => span(a, ROCK, c, d, Y + h, e)),
     ...[0, 1, 2, 3].map((k): Flat => ({ x: COURT.pine[0], y: Y + .22, z: COURT.pine[1], hx: COURT.ring, hy: .23, hz: COURT.ring * Math.tan(Math.PI / 8), yaw: k * Math.PI / 4 })), span(COURT.pine[0] - .3, Y, COURT.pine[1] - .3, COURT.pine[0] + .3, Y + 3, COURT.pine[1] + .3),
     ...FOOT, ...[C, D].flatMap((t) => FOOT.map((q) => there(t, q))), ...HOUSES.map((h) => span(h.x0, ROCK, h.z0, h.x1, h.top, h.z1)), span(136.3, ROCK, -200.1, 136.6, ROCK + 3.5, -197.2), span(136.3, ROCK, -167.2, 136.6, ROCK + 3.5, -165.6),
     span(LOBBY.x - .05, RAFT, -165.5, LOBBY.x + .15, RAFT + 9.4, -141.5), span(HEDGED.x - .3, Y, HEDGED.from, HEDGED.x + .3, Y + 1.7, HEDGED.to), ...COLUMNS_B.map((q) => span(COLUMN.x - COLUMN.half, RAFT, q - COLUMN.half, COLUMN.x + COLUMN.half, A.sill, q + COLUMN.half)),

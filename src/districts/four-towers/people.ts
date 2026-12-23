@@ -21,6 +21,8 @@ export const people: People = {
     one('brass', 129, -201.6, W, 'wash', Y, { ...dry, voice: 'skewer' }), one('shutters', 134.6, -204.6, E, 'up', Y, { ...dry, voice: 'tiles' }),
     // three for one pine
     one('pine-looks', 144, -103.9, E, 'hip', Y, { ...dry, voice: 'tiles' }), one('pine-tells', 144.4, -101, 100, 'tells', Y, { ...dry, voice: 'granny' }), one('pine-rakes', 149.9, -102.9, W, 'behind', Y, { ...dry, voice: 'skewer' }),
+    // one at each gate, who has never yet had to open it
+    one('gate-south', 135.4, -97, N, 'behind', Y, { ...dry, voice: 'porter' }), one('gate-lifts', 153.7, -105.7, W, 'behind', Y, { ...dry, voice: 'shop' }),
     one('waits', 140.6, -108.6, N, 'pockets', Y, { voice: 'shop', hours: [17, 24] }),
   ],
   rounds: [
