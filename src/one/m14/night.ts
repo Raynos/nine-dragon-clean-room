@@ -7,7 +7,7 @@
 //
 // Metres, y up. He comes from +z, by a high window on to the linen gallery, and goes to -z.
 import * as THREE from 'three/webgpu';
-import type { Beat, BuildPlace, Extra, Game, Mark } from '../../../pages/one/types';
+import type { Beat, BuildPlace, PlaceParts, Extra, Game, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { CREW } from '../../foes/clips/crew';
 import type { GangRole } from '../../hero/gang';
@@ -32,7 +32,8 @@ const TILE: Paint = { scan: 'tile-white', tint: [0.95, 1, 0.97], wet: 0.5, grime
 /** one machine in every second gap between two beds, and at both ends: between the rows' beds, front to the aisle */
 const MACHINES: readonly Vec[] = WARD.beds.map((b) => V(Math.sign(b.x) * NIGHT.machine, 0, b.z - 1.075));
 
-export const night: BuildPlace = async () => {
+/** `lit`: the power is back, and every tube under the ceiling is on */
+const build = async (lit: boolean): Promise<PlaceParts> => {
   const s = new Set4(), { shape } = s, { hx, near, far, sill } = WARD, H = NIGHT.high;
   s.floor(-hx, hx, 0, far - 2.4, near, { ...TILE, tint: [0.55, 0.62, 0.6], wet: 0.75, grime: 0.5 }); s.box(-hx, hx, H, H + 0.3, far - 2.6, near, P.plaster, { clear: true });
   const wall = (x0: number, x1: number, z0: number, z1: number): void => { s.box(x0, x1, 0, 1.35, z0, z1, JADE); s.box(x0, x1, 1.35, 1.41, z0, z1, { ...JADE, tint: [0.1, 0.2, 0.17] }); s.box(x0, x1, 1.41, H, z0, z1, TILE); };
@@ -45,7 +46,7 @@ export const night: BuildPlace = async () => {
   // the air: two pipes along the ward are drawn by whoever breathes; the brass that holds them is here. Between the beds hooks for charts
   for (const side of [-1, 1]) for (let z = 0; z > far + 0.5; z -= 1.5) shape.tube([[side * (hx - 0.05) - 0.02, NIGHT.pipe, z], [side * (hx - 0.05) + 0.02, NIGHT.pipe, z]], 0.026, P.brass, 10, true);
   // the lamps are turned down: one weak bulb over the aisle every five metres, and the tubes under the ceiling are out
-  for (let i = 0; i < 5; i++) { const z = -2.6 - i * 5.2; shape.box([-0.7, H - 0.09, z - 0.08], [0.7, H, z + 0.08], CREAM); shape.tube([[-0.62, H - 0.115, z], [0.62, H - 0.115, z]], 0.02, { scan: 'plain', tint: [0.42, 0.66, 0.62], glow: 0.14 }, 10, true); shape.lamp({ at: [0, H - 0.4, z], colour: [0.56, 0.84, 0.86], power: 7.5, reach: 8, kind: 'lamp' }); }
+  for (let i = 0; i < 5; i++) { const z = -2.6 - i * 5.2; shape.box([-0.7, H - 0.09, z - 0.08], [0.7, H, z + 0.08], CREAM); shape.tube([[-0.62, H - 0.115, z], [0.62, H - 0.115, z]], 0.02, { scan: 'plain', tint: lit ? [0.86, 1, 0.95] : [0.42, 0.66, 0.62], glow: lit ? 1.6 : 0.14 }, 10, true); shape.lamp({ at: [0, H - 0.4, z], colour: lit ? [0.86, 1, 0.94] : [0.56, 0.84, 0.86], power: lit ? 34 : 7.5, reach: lit ? 11 : 8, kind: 'lamp' }); }
   // the blocks under the beds' feet
   for (const b of WARD.beds) for (const x of [-0.98, 0.98]) for (const z of [-0.4, 0.4]) shape.box([b.x + x - 0.07, 0, b.z + z - 0.07], [b.x + x + 0.07, NIGHT.block + 0.01, b.z + z + 0.07], { ...P.wood, tint: [0.8, 0.62, 0.45] }, { bevel: 0.012 });
   for (const m of MACHINES) s.box(m.x - 0.34, m.x + 0.34, 0, 1.2, m.z - 0.36, m.z + 0.36, STEEL, { unseen: true, clear: true });
@@ -59,8 +60,9 @@ export const night: BuildPlace = async () => {
     const all = props.mesh(g); all.frustumCulled = false; const b = new Green(); for (const m of MACHINES) b.at([m.x, 0, m.z], m.x < 0 ? 90 : -90, () => b.at([BELLOWS[0], 0, BELLOWS[2]], 0, () => props.put(b, 'breath-bellows')));
     const bellows = props.mesh(b); bellows.name = 'the bellows of the ward'; bellows.position.y = BELLOWS[1]; bellows.frustumCulled = false; things.push(all, bellows);
   }
-  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things, lights: { clock: 1, faces: 0.45 }, marks: { start: mark(-3, sill, 2.8), last: mark(-1.2, 0, -21.6) }, box: { min: V(-hx, -0.5, far), max: V(hx, 2.5, near) } };
+  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things, lights: { clock: 1, faces: lit ? 0.7 : 0.45 }, marks: { start: mark(-3, sill, 2.8), last: mark(-1.2, 0, -21.6) }, box: { min: V(-hx, -0.5, far), max: V(hx, 2.5, near) } };
 };
+export const night: BuildPlace = () => build(false), awake: BuildPlace = () => build(true);
 
 /** the drop beside the last bed that her slipper goes on */ const LAST = DROPS.reduce((a, b) => (Math.hypot(b.x - WARD.drop.x, b.z - WARD.drop.z) < Math.hypot(a.x - WARD.drop.x, a.z - WARD.drop.z) ? b : a));
 const HAIR = [0.014, 0.012, 0.012] as const, GOWN = [0.42, 0.5, 0.5] as const;

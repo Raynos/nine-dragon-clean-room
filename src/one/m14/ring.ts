@@ -18,6 +18,7 @@ import { SERGEANT } from '../../foes/clips/crew';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { GangRole } from '../../hero/gang';
+import { hairOf } from '../../hero/cuts';
 import type { RGB } from '../../hero/garments';
 import { STREET } from '../../kit/breath';
 import { Less } from '../../kit/less';
@@ -76,11 +77,11 @@ function breaker(): THREE.Group {
   const m = mark(RING14.breaker.bay, RING14.breaker.x, RING14.breaker.z, 0); g.position.set(m.at.x, m.at.y - 0.04, m.at.z); g.rotation.y = m.facing; g.name = 'the breaker'; return g;
 }
 
-const INK: RGB = [0.014, 0.012, 0.012], GREY: RGB = [0.36, 0.36, 0.34], VIOLET: RGB = [0.17, 0.06, 0.26], CLOG: RGB = [0.5, 0.52, 0.48];
+const INK: RGB = [0.014, 0.012, 0.012], VIOLET: RGB = [0.17, 0.06, 0.26], CLOG: RGB = [0.5, 0.52, 0.48];
 const plain = (col: RGB, hair: GangRole['outfit']['hair'], more: Partial<GangRole['outfit']> = {}): GangRole['outfit'] => ({ coat: { col, trim: col.map((v) => v * 0.7) as RGB, hem: 0.76, flare: 0.02, sleeve: 0.6, sash: null, belt: null }, trousers: col, boots: { col: CLOG, top: 1.96, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
 export const WHO = {
-  dentist: { seed: 1451, params: { sex: 0, age: 52, height: 1.72, build: 0.35, muscle: 0.4, skin: 0.42 }, outfit: plain([0.5, 0.3, 0.3], { col: INK, style: 'short' }) }, midwife: { seed: 1452, params: { sex: 1, age: 58, height: 1.58, build: 0.45, muscle: 0.4, skin: 0.44 }, outfit: plain([0.48, 0.42, 0.34], { col: GREY, style: 'bun' }) },
-  sister: { seed: 1453, params: { sex: 1, age: 49, height: 1.64, build: 0.1, muscle: 0.2, skin: 0.4 }, outfit: plain([0.55, 0.6, 0.6], { col: INK, style: 'bun' }) }, coughs: { seed: 1454, params: { sex: 0, age: 74, height: 1.62, build: -0.4, muscle: 0, skin: 0.45 }, outfit: plain([0.2, 0.2, 0.17], { col: GREY, style: 'short' }) },
+  dentist: { seed: 1451, params: { sex: 0, age: 52, height: 1.72, build: 0.35, muscle: 0.4, skin: 0.42 }, outfit: plain([0.5, 0.3, 0.3], { col: INK, style: 'short' }) }, midwife: { seed: 1452, params: { sex: 1, age: 58, height: 1.58, build: 0.45, muscle: 0.4, skin: 0.44 }, outfit: plain([0.48, 0.42, 0.34], hairOf('knot', 0.7)) },
+  sister: { seed: 1453, params: { sex: 1, age: 49, height: 1.64, build: 0.1, muscle: 0.2, skin: 0.4 }, outfit: plain([0.55, 0.6, 0.6], { col: INK, style: 'bun' }) }, coughs: { seed: 1454, params: { sex: 0, age: 74, height: 1.62, build: -0.4, muscle: 0, skin: 0.45 }, outfit: plain([0.2, 0.2, 0.17], hairOf('thin', 0.9)) },
   // the young woman who wants to be like Zhen: very upright, short hair, the left arm tied down
   pupil: { seed: 1455, params: { sex: 1, age: 19, height: 1.65, build: -0.35, muscle: 0.3, skin: 0.37 }, outfit: plain([0.07, 0.07, 0.09], { col: INK, style: 'short' }, { coat: { col: [0.07, 0.07, 0.09], trim: VIOLET, hem: 0.6, flare: 0.05, sleeve: 0.9, sash: VIOLET, belt: null } }) },
 } satisfies Record<string, GangRole>;

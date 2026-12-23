@@ -10,10 +10,10 @@ import { FoeBody } from '../../yard/bodies';
 import type { Beat as Listed } from '../run';
 import { shot } from '../standing';
 import { arms } from './arms';
-import { bags } from './bags';
+import { bags, crew, rubber } from './bags';
 import { LinFight, type LinEvent } from './lin';
 import { hound, long } from './long';
-import { night, trail, ward } from './night';
+import { awake, night, trail, ward } from './night';
 import { bench, counters, folk, ring, round, yes } from './ring';
 import { cast, light, room, stool, torchOf } from './staged';
 import { machine, WHITE, white } from './white';
@@ -56,11 +56,11 @@ const M14 = [
   { id: 'counters', place: 'ring', goal: true, step: 'ring' }, { id: 'trail', place: 'night', goal: true }, { id: 'hound', place: 'long', goal: true, step: 'blood' },
   { id: 'room', place: 'white', goal: false }, { id: 'lin', place: 'white', goal: true, step: 'lin' }, { id: 'light', place: 'white', goal: false },
   { id: 'round', place: 'ring', goal: true, step: 'breaker' }, { id: 'bench', place: 'ring', goal: true }, { id: 'stool', place: 'white', goal: false, step: 'hand' },
-  { id: 'bags', place: 'night', goal: true }, { id: 'yes', place: 'ring', goal: false, step: 'ward' },
+  { id: 'bags', place: 'awake', goal: true }, { id: 'yes', place: 'ring', goal: false, step: 'ward' },
 ] as const satisfies readonly Listed[];
 export const mission: Mission = {
-  id: 'm14', beats: M14, places: { ring: { build: ring }, night: { build: night }, long: { build: long }, white: { build: white } },
+  id: 'm14', beats: M14, places: { ring: { build: ring }, night: { build: night }, awake: { build: awake }, long: { build: long }, white: { build: white } },
   starts: { counters, trail, hound, room, lin, light, round, bench, stool, bags, yes },
   scenes: { counters: 'counters', trail: 'twelfth', hound: null, room: null, lin: 'lin-fight', light: null, round: null, bench: 'bench', stool: null, bags: null, yes: 'ping' }, streets: { counters: 'street-before' }, after: 'street-after', retry: { lin: 'lin-fight' }, armed: ['hound', 'lin', 'round'], plain: M14.map((b) => b.id),
-  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'night') ward(game); else if (game.id === 'ring') folk(game); else if (game.id === 'white') { machine(game); cast(game); torchOf(game); } },
+  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'night') ward(game); else if (game.id === 'awake') { ward(game); crew(game); rubber(game); } else if (game.id === 'ring') folk(game); else if (game.id === 'white') { machine(game); cast(game); torchOf(game); } },
 };
