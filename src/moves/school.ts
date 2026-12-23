@@ -49,6 +49,8 @@ export interface Beaten { past(mission: string, step: string): boolean; done(mis
 
 export class School {
   private readonly ears: ((e: Learned) => void)[] = [];
+  /** Hears no more of what he does. Without it the visit kept each city he had left: its school, its game, its ground */
+  ends: () => void = () => {};
   /** `safe`: is he somewhere that he may change how he fights? Whoever builds the place says so */
   constructor(readonly save: MovesSave, readonly safe: () => boolean = () => true, readonly book: Book = BOOK, readonly made: ReadonlySet<string> = MADE) {}
   /** the forms there are moves for */
@@ -112,7 +114,6 @@ export class School {
 export function schoolOf(visit: Visit, safe: () => boolean, made: ReadonlySet<string> = MADE): School {
   const s = new School(visit.file.hero.get(movesPart), safe, BOOK, made);
   s.catchUp({ past: (m, x) => visit.quests.past(m, x), done: (m) => visit.quests.done(m), heads: visit.won.heads });
-  visit.quests.onEvent((e) => { if (e.type === 'step_done') s.step(e.quest.id, e.step.id); });
-  visit.onHead((id) => s.head(id));
+  const offs = [visit.quests.onEvent((e) => { if (e.type === 'step_done') s.step(e.quest.id, e.step.id); }), visit.onHead((id) => s.head(id))]; s.ends = () => { for (const off of offs) off(); };
   return s;
 }

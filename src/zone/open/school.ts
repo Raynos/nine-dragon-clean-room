@@ -5,5 +5,5 @@ import type { Part } from '../open';
 
 export default {
   id: 'school',
-  begin(o) { if (o.fight.moves) return; o.fight.moves = new Moves(o.fight, schoolOf(o.visit, () => o.calm)); },
+  begin(o) { if (o.fight.moves) return; const s = schoolOf(o.visit, () => o.calm); o.fight.moves = new Moves(o.fight, s); return { end: s.ends }; },
 } satisfies Part;

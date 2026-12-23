@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { OWN } from '../../src/foes/kinds';
 import { send } from '../../src/foes/kinds/index';
 import { quits } from '../../src/foes/mind';
-import { schoolOf } from '../../src/moves/school';
+import { schoolOf, type School } from '../../src/moves/school';
+import part from '../../src/zone/open/school';
+import type { Zone } from '../../src/zone/open';
 import { headFight } from '../../src/zone/heads';
 import type { Shelf } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';
@@ -31,6 +33,12 @@ describe('a head of a district', () => {
     const s = shelf(), a = await meet(s);
     a.r.fight.emit({ type: 'give_up', foe: a.her }); expect(visitOf(s).won.heads).toEqual([]);
     quits(a.her); a.r.run(0.1); expect(visitOf(s).won.heads).toEqual(['yiu']);
+  });
+  it('teaches only where he is: a street he has left hears of nothing any more, and nothing keeps it', async () => {
+    const v = visitOf(shelf()), had = () => { const { ears } = v.quests as unknown as { ears: unknown[] }, { headEars } = v as unknown as { headEars: unknown[] }; return [ears.length, headEars.length]; }, before = had(), told: string[] = [];
+    const comes = async (name: string) => { const { fight } = await ring({ at: { x: 0, y: 50, z: 6 } }), run = part.begin({ fight, visit: v, calm: true } as unknown as Zone), knows = (fight.moves as unknown as { knows: School }).knows; knows.onLearn(() => told.push(name)); return run!; };
+    const first = await comes('first'); expect(had()).toEqual(before.map((n) => n + 1)); first.end(); (await comes('second')).end(); expect(had()).toEqual(before);
+    await comes('third'); v.beatHead('yiu'); expect(told).toEqual(['third']);
   });
   it('is there once, however often he comes back, and one whose move is not made yet is written all the same', () => {
     const s = shelf(), v = visitOf(s);
