@@ -65,8 +65,9 @@ export class Run implements Tools {
     // (its next part comes many missions later: what he has done so far is paid now)
     if (this.later && fresh) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'done' }); this.counts(); this.o.soon(); }
   }
-  /** the gangs whose ground it needs keep off it while it runs */
-  private alone(on: boolean): void { const { rests } = this.o.fight.dens; for (const id of this.story.rests ?? []) if (on) rests.add(id); else rests.delete(id); }
+  /** The gangs whose ground it needs keep off it while it runs. Whoever stands there goes at once: it begins with a talk, and the lens has just gone beside the two (later, he looks at them all the
+   *  while, and they would stand in the middle of it) */
+  private alone(on: boolean): void { const { dens, foes } = this.o.fight, { rests } = dens; for (const id of this.story.rests ?? []) if (!on) rests.delete(id); else if (!rests.has(id)) { rests.add(id); if (!foes.some((f) => f.den === id && f.alive && f.awake)) dens.leaves(id, 0); } }
   /** the step he is at waits for a later mission: nobody speaks of it until then */ private later = false;
   // ---------------------------------------------------------------- what an act may ask for
   begins(): void { const { quests, quest, o } = this; if (!quests.start(quest.id)) return; quests.track(quest.id); o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); this.enters(false); o.soon(); }
