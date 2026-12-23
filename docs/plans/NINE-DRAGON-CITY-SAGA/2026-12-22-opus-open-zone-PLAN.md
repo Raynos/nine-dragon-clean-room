@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-22, 20:10. This is the plan being built. It replaces the
+> **State:** open, 2026-12-22, 20:45. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -192,25 +192,25 @@ Boss names are the locked story's. Art names in the
 | D2   | West Market (Luk)                   | 1–3    | O4        | Done   |
 | D3   | Kitchen Line (Rail King)            | 1–3    | O4        | Open   |
 | D4   | Red Door (Kang)                     | 1–3    | O1        | Done   |
-| D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Waits  |
-| D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Waits  |
-| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Waits  |
-| D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Waits  |
-| D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Waits  |
-| D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Waits  |
-| D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Waits  |
-| D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Waits  |
-| D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Waits  |
+| D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Open   |
+| D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Built  |
+| D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Open   |
+| D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Open   |
+| D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Open   |
+| D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Open   |
+| D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Open   |
+| D12  | Black Streets (Fok)                 | 10–12  | D8–D10    | Open   |
+| D13  | First Station (Captain Yip)         | 10–12  | D8–D10    | Open   |
 | D14  | Night Market (Pui's fire watch)     | 19–20  | O4        | Open   |
-| D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Waits  |
-| D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Waits  |
-| D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Waits  |
-| D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Waits  |
-| D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Waits  |
-| D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Waits  |
-| D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Waits  |
-| D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Waits  |
-| D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Waits  |
+| D15  | White Wards (Doctor Lin)            | 13–15  | D1, D4    | Open   |
+| D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Open   |
+| D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Open   |
+| D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Open   |
+| D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Open   |
+| D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Open   |
+| D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Open   |
+| D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Open   |
+| D23  | Engine Row (Fung)                   | 19–20  | D8–D10    | Open   |
 | D24  | Station Road (Tsang)                | 1–3    | O4        | Built  |
 
 The needs keep the waves apart. A helper with free hands may prepare the next wave: its
@@ -230,14 +230,14 @@ the player standing in the street. "Live" in the state means playable today, sti
 | M4   | The Show                  | The theatre table  | O4, D4    | Built  |
 | M5   | Nine O'Clock              | The theatre table  | M4        | Built  |
 | M6   | One More Cut              | Red Door's steps   | M5        | Built  |
-| M7   | Six Hundred and Eleven    | The heap           | M6        | Waits  |
-| M8   | The Burying               | Temple Street      | M7, D9    | Waits  |
-| M9   | Goodnight                 | The burial stair   | M8, D10   | Waits  |
-| M10  | The Gate                  | The foundry gate   | M9, D11   | Waits  |
-| M11  | The Count                 | Behind the gate    | M10, D12  | Waits  |
-| M12  | The First Station         | The back door      | M11, D13  | Waits  |
-| M13  | Nobody Believes a Screen  | The station        | M12, D24  | Waits  |
-| M14  | Left Arm                  | The clinic ring    | M13, D15  | Waits  |
+| M7   | Six Hundred and Eleven    | The heap           | M6        | Open   |
+| M8   | The Burying               | Temple Street      | M7, D9    | Open   |
+| M9   | Goodnight                 | The burial stair   | M8, D10   | Open   |
+| M10  | The Gate                  | The foundry gate   | M9, D11   | Open   |
+| M11  | The Count                 | Behind the gate    | M10, D12  | Open   |
+| M12  | The First Station         | The back door      | M11, D13  | Open   |
+| M13  | Nobody Believes a Screen  | The station        | M12, D24  | Open   |
+| M14  | Left Arm                  | The clinic ring    | M13, D15  | Open   |
 | M15  | Supper                    | The start square   | M14, D16  | Waits  |
 | M16  | Their Windows             | The kite ridge     | M15, D18  | Waits  |
 | M17  | The Cut                   | The rich tower     | M16, D20  | Waits  |
