@@ -4,6 +4,7 @@
 import type { CutName } from './cuts';
 import { Quaternion, Triangle, Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin, type Ring } from './geo';
+import { bareFoot } from './bare';
 import { stations, type Body } from './body';
 import { ClothGeo, type SheetOpts } from './cloth';
 import { ClothSim, type PatchSpec } from './clothsim';
@@ -15,9 +16,9 @@ import { basis, type Side } from './skeleton';
 export type RGB = [number, number, number];
 
 export interface Outfit {
-  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** the stand collar so much higher (m) */ collar?: number; /** sleeves of another colour than the coat */ sleeves?: RGB; /** pressed: few even folds, and the trim ends in a sharp line */ pressed?: boolean; /** a small meter with a dial and a ring of keys hang from the belt */ meter?: boolean; /** how wide the sleeves hang (1 when it is left out) */ wide?: number; /** cuffs turned back, a hand wide, of another cloth than the trim */ cuffs?: RGB; /** wet and dirty along the hem: the colour of the dirt */ worn?: RGB; sash: RGB | null; belt: RGB | null };
+  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** the stand collar so much higher (m) */ collar?: number; /** its skirt is silk: it falls close over the hips, opens lower down, and hangs in deep soft folds */ silk?: boolean; /** sleeves of another colour than the coat */ sleeves?: RGB; /** pressed: few even folds, and the trim ends in a sharp line */ pressed?: boolean; /** a small meter with a dial and a ring of keys hang from the belt */ meter?: boolean; /** how wide the sleeves hang (1 when it is left out) */ wide?: number; /** cuffs turned back, a hand wide, of another cloth than the trim */ cuffs?: RGB; /** wet and dirty along the hem: the colour of the dirt */ worn?: RGB; sash: RGB | null; belt: RGB | null };
   trousers: RGB;
-  boots: { col: RGB; top: number; sole: number; /** the sole's own colour: a player's boots stand on white */ soleCol?: RGB; /** brushed until they shine: the shoe, not the shaft */ polished?: boolean };
+  boots: { col: RGB; top: number; sole: number; /** the sole's own colour: a player's boots stand on white */ soleCol?: RGB; /** brushed until they shine: the shoe, not the shaft */ polished?: boolean; /** none: he goes barefoot (`top` 1.96 and `sole` 0 with it, and trousers that end higher, `legs`) */ bare?: boolean };
   bracers: RGB | null;
   scarf: { col: RGB; tail: number } | null;
   hat: { col: RGB; radius: number; height: number; tilt?: number } | null;
@@ -258,6 +259,7 @@ export function boots(W: Wardrobe) {
       const bot = soleT(z) * s - 0.004, tp = soleT(z) * s + th(z) * s, cy = bot + 0.42 * (tp - bot);
       return { c: at(z, cy), q, rx: hw(z) * s * (W.courier ? 1.15 : 1), rz: tp - cy, rzb: cy - bot, n: 2.5, v: z * s, s: z };
     });
+    if (o.bare) { bareFoot(g, B, sd, at, q, (z, sk) => skinFoot(z, sk)); continue; }
     if (slip) slipper(g, B, upper, (z, sk) => skinFoot(z, sk), o.col);
     else g.tube(upper, Math.round(14 * B.q), {
       mat: o.polished ? MAT.polish : MAT.leather, uScale: W.courier ? 1.69 : 1, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), cap0: true, cap1: true,
@@ -659,13 +661,13 @@ export function besideJacket(B: Body, c: Outfit['coat']): number {
 export function skirt(W: Wardrobe) {
   const { B, sim, cloth } = W, M = B.rig.m, s = B.s, c = W.out.coat, yb = beltY(B);
   const hero = B.q > 0.8;
-  const cols = hero ? 24 : 14, rows = hero ? 8 : 6;
+  const cols = hero || c.silk ? 24 : 14, rows = hero ? 8 : 6;
   const yTop = yb - 0.035 * s, yHem = c.hem * s, hipMax = M.hipY - 0.02 * s;
-  const a0 = -0.34, a1 = Math.PI * 2 + 0.2, jacket = !W.courier && c.hem >= 0.55;
+  const a0 = -0.34, a1 = Math.PI * 2 + (c.silk ? 0.75 : 0.2), jacket = !W.courier && c.hem >= 0.55;
   const rest = new Float32Array(cols * rows * 3), p = new Vector3(), g = new Geo();
   const ringAt = (y: number): Ring => {
     if (y >= hipMax) return coatRing(B, y, 0.004 * s);
-    const r = coatRing(B, hipMax, 0.004 * s), k = Math.pow((hipMax - y) / (hipMax - yHem), 0.9) * c.flare * s;
+    const r = coatRing(B, hipMax, 0.004 * s), k = Math.pow((hipMax - y) / (hipMax - yHem), c.silk ? 1.45 : 0.9) * c.flare * s;
     // (a jacket that ends by the hands falls straight at the sides, or the hands hang in it)
     return { ...r, c: new Vector3(0, y, r.c.z - 0.01 * s * (k / (c.flare * s || 1))), rx: r.rx + k * (jacket ? 0.4 : 1), rz: r.rz + k * 0.95, rzb: r.rzb! + k * 1.05, n: lerp(r.n!, 2, 0.7) };
   };
@@ -700,8 +702,8 @@ export function skirt(W: Wardrobe) {
   const slot = cloth.reserve(cols, rows);
   const pleat = (cu: number, rv: number) => {
     const t = cu / (cols - 1), d = rv / (rows - 1);
-    const A = (0.003 + (W.courier ? 0.038 : jacket ? 0.013 : 0.026) * Math.pow(d, 1.25)) * s;
-    const w = c.pressed ? 0.45 * Math.sin(t * Math.PI * 2 * 6) : 0.62 * Math.sin(t * Math.PI * 2 * 9 + 2.2 * Math.sin(t * 17)) + 0.38 * Math.sin(t * Math.PI * 2 * 17 + 1.3 + d * 1.5);
+    const A = (0.003 + (W.courier || c.silk ? 0.038 : jacket ? 0.013 : 0.026) * Math.pow(d, 1.25)) * s;
+    const w = c.silk ? 0.75 * Math.sin(t * Math.PI * 2 * 11 + 0.9 * Math.sin(t * 23)) + 0.25 * Math.sin(t * Math.PI * 2 * 19 + 2) : c.pressed ? 0.45 * Math.sin(t * Math.PI * 2 * 6) : 0.62 * Math.sin(t * Math.PI * 2 * 9 + 2.2 * Math.sin(t * 17)) + 0.38 * Math.sin(t * Math.PI * 2 * 17 + 1.3 + d * 1.5);
     // (under the belt a fold only stands out, never dips in: what is under the coat there is a hair's breadth away)
     const out = ss(0.5, 0.12, d);
     // (and where one edge lies over the other there are no folds at all: one would come through the other)
@@ -713,7 +715,7 @@ export function skirt(W: Wardrobe) {
     // The travelling coat has twice the vertical samples of its simulation.
     // Omitting intermediate rows leaves the actual drape and contacts intact.
     line: c.pressed ? { rv: trimRow, cu: trimCol } : undefined,
-    nu: W.courier ? (hero ? 80 : 28) : hero ? 88 : c.pressed ? 64 : 36, nv: W.courier ? (hero ? 14 : 10) : hero ? 26 : c.pressed ? 18 : 12, thick: 0.0045 * s, mat: MAT.cloth, off: pleat, embroidered: W.courier,
+    nu: W.courier ? (hero ? 80 : 28) : hero ? 88 : c.silk ? 58 : c.pressed ? 64 : 36, nv: W.courier ? (hero ? 14 : 10) : hero ? 26 : c.pressed && !c.silk ? 18 : 12, thick: 0.0045 * s, mat: MAT.cloth, off: pleat, embroidered: W.courier,
     cut: W.courier ? u => 0.012 + 0.27 * gauss(u, 0.5, 0.014) + 0.08 * gauss(u, 0.013, 0.047) +
       0.13 * gauss(u, 0.23, 0.014) + 0.12 * gauss(u, 0.77, 0.014) + 0.012 * Math.sin(u * 42) : undefined,
     col: (cu, rv, out) => {

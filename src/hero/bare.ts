@@ -3,9 +3,9 @@
 // way the skin was running there, so there is no seam to see in shape or in light. It ends on the hand's own first ring.
 // Angles here are the man's own and not the bones' (their frame turns a quarter on the way to the wrist): 0 is the arm's outer side, a
 // quarter turn its front, a half its inner side, three quarters its back, on both arms alike.
-import { Vector3 } from 'three/webgpu';
+import { type Quaternion, Vector3 } from 'three/webgpu';
 import type { Body } from './body';
-import { swell } from './body';
+import { BODY_TINT, swell } from './body';
 import type { RGB } from './garments';
 import { MAT, Skin, type Geo, type Ring } from './geo';
 import { clamp, gauss, lerp, ss } from './rng';
@@ -104,4 +104,35 @@ export function bareLeg(g: Geo, B: Body, sd: Side, from: number, tone: RGB): voi
 export function wristLight(g: Geo, B: Body, sd: Side, end = g.verts, n: number = ROUND): void {
   const last = end - n - 1, r = B.limbRing('arm', sd, 2), v = new Vector3(), q = r.q.clone().invert();
   for (let i = 0; i <= n; i++) { v.fromArray(g.pos, (last + i) * 3).sub(r.c).applyQuaternion(q); g.setNormal(last + i, v.set(v.x / r.rx ** 2, 0, v.z / r.rz ** 2).normalize().applyQuaternion(r.q)); }
+}
+/** A bare foot, flat on the floor: heel, instep, the ball broader than a shoe would have it, five toes with their nails. `at(z, y)`: the place so far from the ankle towards
+ *  the toes and so high, `q` the way it points (garments.ts, boots) */
+export function bareFoot(g: Geo, B: Body, sd: Side, at: (z: number, y: number) => Vector3, q: Quaternion, skin: (z: number, o: Skin) => void): void {
+  const s = B.s, sx = sd === 'L' ? 1 : -1, inner = new Vector3(sx, 0, 0).applyQuaternion(q), tone = B.skinTone.map((v) => v * BODY_TINT), m = g.mark();
+  // [along, half the width, how high its back is, how far it leans to the big toe]
+  const R = [[-0.069, 0.012, 0.03, 0], [-0.062, 0.025, 0.054, 0], [-0.045, 0.032, 0.076, 0], [-0.015, 0.034, 0.083, 0], [0.02, 0.035, 0.078, 0.001], [0.055, 0.038, 0.065, 0.001], [0.09, 0.043, 0.049, 0], [0.12, 0.0455, 0.038, -0.001], [0.14, 0.043, 0.03, -0.001], [0.15, 0.036, 0.02, 0]];
+  g.tube(R.map(([z, w, h, x]) => ({ c: at(z, 0.42 * h * s).addScaledVector(inner, x * s), q, rx: w * s, rz: 0.58 * h * s, rzb: 0.42 * h * s, n: 2.25, v: z * s, s: z })), 14, {
+    mat: MAT.skin, cap0: true, cap1: true, skin: (r, _i, _a, _p, o) => { skin(r.s!, o); },
+    // (the arch: on the inner side the sole is off the floor. Hard, paler skin under heel and ball; the ankle bone is the leg's)
+    disp: (r, _i, a) => -0.006 * s * gauss(r.s!, 0.035, 0.035) * ss(0.1, 0.8, Math.sin(a) * sx) * ss(0.2, -0.5, Math.cos(a)),
+    col: (r, _i, a, o) => { const under = ss(-0.2, -0.75, Math.cos(a)), k = 1 + 0.08 * under - 0.05 * gauss(r.s!, 0.1, 0.03) * Math.abs(Math.sin(a * 5)); o[0] = tone[0] * k; o[1] = tone[1] * k * (1 - 0.04 * under); o[2] = tone[2] * k * (1 - 0.06 * under); },
+  });
+  g.smooth(m);
+  // the ankle: the shin widens into the foot, a knob on either side, the inner one higher
+  const k = g.mark(), way = B.limbRing('leg', sd, 1.96).q, out = new Vector3(), leg = (t: number, e: number): Ring => ({ ...B.limbRing('leg', sd, t, e * s), s: t }), down = (y: number, z: number, w: number, d: number): Ring => ({ c: at(z, y * s), q: way, rx: w * s, rz: d * s, n: 2.1, v: y * s, s: 2.1 });
+  g.tube([leg(1.7, -0.001), leg(1.76, 0.0007), leg(1.9, 0.0012), down(0.084, -0.008, 0.0335, 0.041), down(0.07, -0.001, 0.0345, 0.052), down(0.054, 0.008, 0.034, 0.064), down(0.04, 0.012, 0.028, 0.062)], 14, {
+    mat: MAT.skin, skin: (r, _i, _a, _p, o) => { if (r.s! < 2.05) B.limbSkin('leg', sd, r.s!, o); else skin(0, o); },
+    disp: (_r, i, a) => { const side = out.set(Math.sin(a), 0, Math.cos(a)).applyQuaternion(way).x * sx; return 0.005 * s * (Math.max(0, -side) ** 5 * (i === 3 ? 1 : i === 2 ? 0.4 : 0) + Math.max(0, side) ** 5 * (i === 4 ? 1 : i === 3 ? 0.4 : 0)); },
+    col: (_r, _i, _a, o) => { for (let j = 0; j < 3; j++) o[j] = tone[j]; },
+  });
+  g.smooth(k);
+  // [to the inner side, where it begins and ends, how thick]
+  for (const [x, z0, z1, r] of [[0.0275, 0.132, 0.187, 0.0122], [0.0085, 0.136, 0.186, 0.0083], [-0.0075, 0.133, 0.179, 0.0079], [-0.0218, 0.127, 0.168, 0.0075], [-0.0345, 0.118, 0.153, 0.0073]]) {
+    const t = g.mark(), keys = [[0, 0.92, 1.5], [0.4, 0.92, 1.25], [0.68, 1, 1.02], [0.9, 0.86, 0.72], [1, 0.4, 0.4]];
+    g.tube(keys.map(([u, w, h]) => ({ c: at(lerp(z0, z1, u), r * s * h).addScaledVector(inner, x * s * (1 + 0.05 * u)), q, rx: r * w * s, rz: r * h * 0.95 * s, rzb: r * h * s, n: 2.2, v: u * 0.05, s: u })), 8, {
+      mat: MAT.skin, cap1: true, skin: (k, _i, _a, _p, o) => { skin(lerp(z0, z1, k.s!), o); },
+      col: (k, _i, a, o) => { const nail = ss(0.6, 0.75, k.s!) * ss(0.35, 0.7, Math.cos(a)), red = 0.08 * ss(0.5, 1, k.s!) * (1 - nail), w = 1 + 0.22 * nail; o[0] = tone[0] * w; o[1] = tone[1] * w * (1 - red); o[2] = tone[2] * w * (1 - red); },
+    });
+    g.smooth(t);
+  }
 }
