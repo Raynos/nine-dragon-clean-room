@@ -16,7 +16,7 @@ export const FOOT = { min: { x: 72, y: 60, z: 92 }, max: { x: 168, y: 126.1, z: 
 /** the bridge in the east, outside the Drum's wall: the way in on foot (bridge.ts). In tools/zone/drum.py too */
 export const EAST = { min: { x: 163.5, y: 98, z: 141 }, max: { x: 185, y: 107.5, z: 150.5 } } as const;
 /** Posts and thin walls of the city outside the Drum's round wall, solid and never drawn: they stand on level ground and hold nobody from a drop (tests/zone/ghosts.test.ts). Their middles */
-export const GHOSTS = ([[75.9, 75.5, 93.7], [76.1, 75.5, 102.9], [80.3, 75.5, 93.6], [80.5, 75.5, 102.8], [75.9, 65.7, 93.8], [76.1, 65.7, 102.9], [94.6, 90.5, 187.6]] as const).map(([x, y, z]) => ({ min: { x: x - 0.2, y: y - 0.2, z: z - 0.2 }, max: { x: x + 0.2, y: y + 0.2, z: z + 0.2 } }));
+export const GHOSTS = ([[75.9, 75.5, 93.7], [76.1, 75.5, 102.9], [80.3, 75.5, 93.6], [80.5, 75.5, 102.8], [75.9, 65.7, 93.8], [76.1, 65.7, 102.9], [94.6, 90.5, 187.6], [107.5, 70, 44.4], [112.2, 70, 44.4], [194.5, 104.5, 189.6], [192.7, 105.6, 173.8]] as const).map(([x, y, z]) => ({ min: { x: x - 0.2, y: y - 0.2, z: z - 0.2 }, max: { x: x + 0.2, y: y + 0.2, z: z + 0.2 } }));
 /** from the bridge's end over the wall stair's head to Sparrow Town's stairs, whose shutter stands at z 175.9 */
 export const HEAD = { min: { x: 182, y: 101.5, z: 142 }, max: { x: 204, y: 108, z: 176.4 } } as const;
 /** the wall stair from the gorge's floor up to the street at the bridge (climb.ts). In tools/zone/drum.py too */

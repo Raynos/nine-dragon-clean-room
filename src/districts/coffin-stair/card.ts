@@ -14,6 +14,8 @@ export const card: Card = {
   walk: [{ min: { x: -139, y: FOOT.y - 1, z: -49 }, max: { x: -119, y: HEAD.y - 2.5, z: -27.5 } }, { min: { x: -139, y: HEAD.y - 4, z: -44.5 }, max: { x: -119, y: HEAD.y + 7, z: -27.5 } }],
   // the stair with its homes, which are drawn here
   covers: stair,
+  // (a stand over the street at 180 and a board beside the landing at 238: no picture showed them, and he ran into them)
+  unpainted: [{ min: { x: -125, y: 185.4, z: -45.6 }, max: { x: -124.2, y: 186.1, z: -44.8 } }, { min: { x: -129.8, y: 237.8, z: -33.2 }, max: { x: -129.2, y: 238.4, z: -32.6 } }],
   ways: [{ at: { x: FOOT.x, y: FOOT.y, z: FOOT.z }, facing: FOOT.facing, wide: FOOT.wide, high: 3, over: 4, to: 'temple-stair' }, { at: { x: DECK.x, y: DECK.y, z: DECK.z }, facing: DECK.facing, wide: DECK.wide, high: 3.4, over: 3, to: 'the-well-west' },
     { at: { x: HEAD.x, y: HEAD.y, z: HEAD.z }, facing: HEAD.facing, wide: HEAD.wide, high: 4, to: 'kitchen-line' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(-124.4, FOOT.y, -36.6, 45), middle: spot(-124.4, WELL, -36.6, 45), foot: spot(-122.6, FOOT.y, -38, 45), head: spot(-125, HEAD.y, -36, 45) },
