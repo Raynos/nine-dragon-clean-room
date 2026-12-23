@@ -15,11 +15,13 @@ import { DECK, mark } from './where';
 
 export const card: Card = {
   id: 'foundry', number: 11, name: 'The Foundry',
-  box: { min: { x: -78.6, y: DECK - 2, z: 104 }, max: { x: -46, y: DECK + 20, z: 137 } },
-  walk: [{ min: { x: -78.6, y: DECK - .5, z: 104 }, max: { x: -46, y: DECK + 9, z: 137 } }],
+  box: { min: { x: -92, y: DECK - 2, z: 104 }, max: { x: -46, y: DECK + 20, z: 172 } },
+  walk: [{ min: { x: -78.6, y: DECK - .5, z: 104 }, max: { x: -46, y: DECK + 9, z: 137 } }, { min: { x: -92, y: DECK - .5, z: 135 }, max: { x: -46, y: DECK + 9, z: 163 } }],
   // the plain workshops, which stay solid: the west row and the east row, and not the floor
-  covers: [{ min: { x: -78.4, y: DECK - .1, z: 107 }, max: { x: -69, y: DECK + 9, z: 134.4 } }, { min: { x: -54.9, y: DECK - .1, z: 103.6 }, max: { x: -46.5, y: DECK + 9, z: 131.6 } }],
+  covers: [{ min: { x: -91.8, y: DECK - .1, z: 107 }, max: { x: -69, y: DECK + 9, z: 161.6 } }, { min: { x: -72.4, y: DECK - .1, z: 155 }, max: { x: -58.8, y: DECK + 9, z: 172.4 } }, { min: { x: -54.9, y: DECK - .1, z: 103.6 }, max: { x: -46.5, y: DECK + 9, z: 131.6 } }],
   // the plain city's stalls, signs and awnings in this piece
-  unpainted: [{ min: { x: -78.6, y: DECK - .1, z: 106.6 }, max: { x: -46, y: DECK + 14, z: 134.4 } }],
-  spots: { head: mark(26.5, .8), channel: mark(35, 1), plate: mark(36.2, -1.2, -90), grille: mark(37.8, 3, -90), bed: mark(49, .4, -30), end: mark(55, .6, 180) },
+  unpainted: [{ min: { x: -92, y: DECK - .1, z: 106.6 }, max: { x: -46, y: DECK + 14, z: 162.6 } }],
+  spots: { head: mark(26.5, .8), channel: mark(35, 1), plate: mark(36.2, -1.2, -90), grille: mark(37.8, 3, -90), bed: mark(49, .4, -30), cooling: mark(70, 1, 0), end: mark(86, .6, 180),
+    smith: mark(42.7, 6.9, 90), 'smith-keeper': mark(42.7, 9.25, -90), contract: mark(54.5, 5.2, 90), view: mark(66, 12.4, 90),
+    'find 1': mark(30.3, -7.1, -90), 'find 2': mark(59.8, 12.6, 40), 'find 3': mark(86.4, -6.6, -60) },
 };

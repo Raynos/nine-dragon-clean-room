@@ -17,12 +17,18 @@ function hearth(s: Shape, x: number, side: number): void {
   // the hood, narrowing into the pipe that goes up the front
   const lo: V3[] = [[x - .85, 1.75, z + 1.15], [x + .85, 1.75, z + 1.15], [x + .85, 1.75, z], [x - .85, 1.75, z]], hi: V3[] = [[x - .22, 2.7, z + .5], [x + .22, 2.7, z + .5], [x + .22, 2.7, z], [x - .22, 2.7, z]];
   for (let i = 0; i < 3; i++) { const j = (i + 1) % 4, a = i === 2 ? 3 : i, b = i === 2 ? 0 : j; if (i < 2) s.quad(lo[i]!, lo[j]!, hi[j]!, hi[i]!, IRON); else s.quad(lo[a]!, lo[b]!, hi[b]!, hi[a]!, IRON); }
-  s.box([x - .22, 2.7, z], [x + .22, HIGH, z + .5], IRON, { skip: 'yYz' }); s.lamp({ at: [x, 1.25, z + 1.2], colour: [1, .42, .13], power: 26, reach: 9, kind: 'room' });
+  s.box([x - .22, 2.7, z], [x + .22, HIGH, z + .5], IRON, { skip: 'yYz' }); s.lamp({ at: [x + side * .5, 1.45, z + 1.6], colour: [1, .4, .12], power: 62, reach: 11, kind: 'room' });
   // the anvil on its block, a bar across it with a red end, a tub of water, tongs on the wall
   const ax = x + side * 1.35, az = -.95; s.tube([[ax, 0, az], [ax, .52, az]], .24, WOOD, 10, true); s.box([ax - .16, .52, az - .1], [ax + .16, .62, az + .1], IRON, { bevel: .02 }); s.box([ax - .08, .62, az - .06], [ax + .08, .74, az + .06], IRON); s.box([ax - .28, .74, az - .09], [ax + .2, .88, az + .09], STEEL, { bevel: .015 }); s.tube([[ax - .28, .82, az], [ax - .52, .85, az]], .045, STEEL, 6, true);
   s.box([ax - .1, .885, az - .02], [ax + .16, .915, az + .02], WHITE); s.box([ax + .16, .885, az - .02], [ax + .85, .915, az + .02], IRON);
   s.tube([[x + side * 2.05, 0, -1.9], [x + side * 2.05, .62, -1.9]], .3, RUST, 12); s.quad([x + side * 2.05 - .26, .55, -1.64], [x + side * 2.05 + .26, .55, -1.64], [x + side * 2.05 + .26, .55, -2.16], [x + side * 2.05 - .26, .55, -2.16], { scan: 'plain', tint: [.01, .012, .014], wet: 1 });
   for (let i = 0; i < 5; i++) { const q = x + side * (1 + i * .16); s.tube([[q, 1.2, -ROOM + .06], [q, 1.85 + (i % 2) * .12, -ROOM + .06]], .013, i % 2 ? STEEL : RUST, 5, true); } s.box([x + side * 1.32 - .5, 1.74, -ROOM], [x + side * 1.32 + .5, 1.8, -ROOM + .05], WOOD);
+}
+/** the smith's counter, beside his hearth: a board on two trestles with what he has to sell on it. `x`: its middle */
+export const SELLS = { at: 1.95, keeper: -1.15 } as const;
+function counter(s: Shape, x: number): void {
+  s.box([x - 1, .88, -.62], [x + 1, .95, -.06], WOOD, { bevel: .015 }); for (const k of [-.85, .85]) s.box([x + k - .05, 0, -.58], [x + k + .05, .88, -.1], WOOD, { skip: 'yY' }); s.box([x - .85, .12, -.14], [x + .85, .8, -.1], SOOT);
+  for (let i = 0; i < 5; i++) { const q = x - .72 + i * .34, l = .22 + (i % 3) * .05; s.box([q - .022, .952, -.36 - l], [q + .022, .964, -.3 + l * .4], STEEL, { bevel: .004 }); s.box([q - .018, .952, -.3 + l * .4], [q + .018, .982, -.18 + l * .4], WOOD, { bevel: .008 }); }
 }
 /** iron bars standing in a rack and lying on the floor before it; their ends are bare */
 function bars(s: Shape, w: number, r: () => number): void {
@@ -36,7 +42,7 @@ function moulds(s: Shape, w: number, r: () => number): void {
   s.box([-w + .2, .78, -1.5], [w - .2, .86, -.6], WOOD, { bevel: .015 }); for (const x of [-w + .3, 0, w - .3]) for (const z of [-1.4, -.7]) s.box([x - .05, 0, z - .05], [x + .05, .78, z + .05], WOOD, { skip: 'yY' });
   const flask = (x: number, y: number, z: number, hot: boolean): void => { for (const k of [-1, 1]) { s.box([x - .32, y, z + k * .24 - .025], [x + .32, y + .2, z + k * .24 + .025], IRON, { skip: 'y' }); s.box([x + k * .32 - .025, y, z - .24], [x + k * .32 + .025, y + .2, z + .24], IRON, { skip: 'y' }); } s.quad([x - .3, y + .17, z + .22], [x + .3, y + .17, z + .22], [x + .3, y + .17, z - .22], [x - .3, y + .17, z - .22], SAND); s.box([x - .18, y + .17, z - .03], [x + .18, y + .178, z + .03], hot ? EMBER : { ...SAND, tint: [.03, .025, .022] }, { skip: 'y' }); };
   for (let x = -w + .6; x < w - .4; x += .78) flask(x, .86, -1.05, r() < .4); for (let i = 0; i < 7; i++) flask(-w + .45 + (i % 2) * .72, .21 * (i >> 1), -2.2, false); for (let i = 0; i < 5; i++) flask(w - .5, .21 * i, -2.25, i === 4);
-  s.lamp({ at: [0, 2.3, -1], colour: [1, .66, .34], power: 11, reach: 6, kind: 'lamp' }); s.tube([[0, HIGH, -1], [0, 2.5, -1]], .008, SAND, 4); s.tube([[0, 2.52, -1], [0, 2.4, -1]], .09, IRON, 8, true); s.tube([[0, 2.4, -1], [0, 2.3, -1]], .045, WHITE, 8, true);
+  s.lamp({ at: [0, 2.3, -1], colour: [1, .66, .34], power: 24, reach: 8, kind: 'lamp' }); s.tube([[0, HIGH, -1], [0, 2.5, -1]], .008, SAND, 4); s.tube([[0, 2.52, -1], [0, 2.4, -1]], .09, IRON, 8, true); s.tube([[0, 2.4, -1], [0, 2.3, -1]], .045, WHITE, 8, true);
 }
 
 export function works(s: Shape, o: Shop, seed: number): void {
@@ -47,7 +53,7 @@ export function works(s: Shape, o: Shop, seed: number): void {
   if (o.kind === 'shut') s.at([0, 0, 0], 0, () => shutFront(s, { wide: w * 2, high: HIGH - .35, tint: [.5, .42, .38] }));
   else {
     s.quad([-w, 0, 0], [w, 0, 0], [w, 0, -ROOM], [-w, 0, -ROOM], { ...SOOT, tint: [.4, .36, .34] }); s.quad([-w, 0, -ROOM], [w, 0, -ROOM], [w, HIGH, -ROOM], [-w, HIGH, -ROOM], SOOT); s.quad([-w, 0, 0], [-w, 0, -ROOM], [-w, HIGH, -ROOM], [-w, HIGH, 0], SOOT); s.quad([w, 0, -ROOM], [w, 0, 0], [w, HIGH, 0], [w, HIGH, -ROOM], SOOT); s.quad([-w, HIGH, -ROOM], [w, HIGH, -ROOM], [w, HIGH, 0], [-w, HIGH, 0], SOOT);
-    s.at([0, 0, 0], 0, () => { if (o.kind === 'forge') hearth(s, -side * .7, side); else if (o.kind === 'bars') bars(s, w - .1, r); else moulds(s, w - .05, r); });
+    s.at([0, 0, 0], 0, () => { if (o.kind === 'forge') hearth(s, -side * .7, side); else if (o.kind === 'bars') bars(s, w - .1, r); else moulds(s, w - .05, r); if (o.sells) counter(s, -side * SELLS.at); });
     // the shutter, rolled up under its box
     s.box([-w - .06, HIGH - .37, -.2], [w + .06, HIGH - .03, .16], { ...IRON, tint: [.5, .46, .44] }, { bevel: .03 });
   }

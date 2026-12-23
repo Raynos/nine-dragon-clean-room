@@ -23,7 +23,7 @@ export const light = (h: number): number => h ** 1.7;
 /** what a lamp of the melt gives over a whole pour: the wide soft light keeps to that */
 export const USUAL = .4;
 /** its colour as light, linear: yellow white from the tap, orange, then red */
-export const colour = (h: number): readonly [number, number, number] => [1, .1 + .42 * h, .02 + .14 * h * h];
+export const colour = (h: number): readonly [number, number, number] => [1, .08 + .3 * h, .015 + .07 * h * h];
 /** below this it is a dark crust, and bears him */
 export const BURNS = .22;
 /** may one be burnt there now? */

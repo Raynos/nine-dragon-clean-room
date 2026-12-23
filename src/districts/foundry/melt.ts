@@ -25,9 +25,9 @@ export class Melt {
     const u = attribute('far', 'float'), t = this.t, comes = u.div(POUR.speed), goes = comes.add(POUR.runs), before = exp(t.add(POUR.every).sub(goes).div(-POUR.cools)), now = clamp(t.sub(comes).div(.6), 0, 1), after = exp(t.sub(goes).div(-POUR.cools));
     const heat = select(t.lessThan(comes), before, select(t.lessThan(goes), max(now, before), after)), p = positionWorld, run = this.flows;
     // plates of skin, which drift along with it while it runs; between them it is hotter
-    const n = mx_noise_float(vec3(p.x.mul(3.2), run, p.z.mul(2.1).sub(run))).mul(.6).add(mx_noise_float(vec3(p.x.mul(9), run.mul(1.7), p.z.mul(6).sub(run.mul(1.6)))).mul(.4)), crack = smoothstep(.16, 0, n.abs()), skin = clamp(float(1.12).sub(heat), 0, 1);
-    const h = clamp(heat.mul(float(1).sub(skin.mul(.55))).add(crack.mul(heat).mul(skin).mul(.7)), 0, 1.1), hot = h.pow(1.9), by = new THREE.MeshStandardNodeMaterial({ roughness: .72, metalness: .3 });
-    by.colorNode = vec3(.035, .03, .03); by.emissiveNode = mix(vec3(1, .035, .004), vec3(1, .5, .13), smoothstep(.25, 1, h)).mul(hot).mul(7);
+    const n = mx_noise_float(vec3(p.x.mul(3.2), run, p.z.mul(2.1).sub(run))).mul(.6).add(mx_noise_float(vec3(p.x.mul(9), run.mul(1.7), p.z.mul(6).sub(run.mul(1.6)))).mul(.4)), crack = smoothstep(.16, 0, n.abs()), skin = clamp(float(1.3).sub(heat), 0, 1);
+    const h = clamp(heat.mul(float(1).sub(skin.mul(.6))).add(crack.mul(heat).mul(skin).mul(.7)), 0, 1.1), hot = h.pow(1.9), by = new THREE.MeshStandardNodeMaterial({ roughness: .72, metalness: .3 });
+    by.colorNode = vec3(.035, .03, .03); by.emissiveNode = mix(vec3(1, .035, .004), vec3(1, .36, .06), smoothstep(.3, 1.15, h)).mul(hot).mul(3.1);
     const g = pools(), pool = new THREE.Mesh(g, by); pool.name = 'melt'; pool.receiveShadow = true; this.group.add(pool);
     const bead = new THREE.BoxGeometry(.012, .012, .06), glow = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(7, 2.9, .6) }); this.sparks = new THREE.InstancedMesh(bead, glow, count); this.sparks.name = 'sparks of the melt'; this.sparks.frustumCulled = false; this.sparks.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.group.add(this.sparks); this.gone.push(g, by, bead, glow);
   }

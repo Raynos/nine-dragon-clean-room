@@ -3,6 +3,8 @@ import { BURNS, POUR, burns, heat } from '../../src/districts/foundry/beat';
 import { touch } from '../../src/districts/foundry/burn';
 import { people } from '../../src/districts/foundry/people';
 import { shapes, solidsOf } from '../../src/districts/foundry/shapes';
+import { card } from '../../src/districts/foundry/card';
+import { zone } from '../../src/districts/foundry/zone';
 import { CHANNEL, GLOWS, GRILLE, outOf, spot } from '../../src/districts/foundry/where';
 
 test('the melt comes down the channel, stays while it runs and has cooled before the next pour', () => {
@@ -15,6 +17,7 @@ test('the melt comes down the channel, stays while it runs and has cooled before
 test('nobody stands or walks in what is solid or in the melt, and the grille lies free beside the channel', () => {
   const own = solidsOf(), at = [...people.stands.map((p) => ({ id: p.id, ...p.at })), ...people.rounds.flatMap((r) => r.along.map((p) => ({ id: r.id, ...p })))];
   const hit = (p: { x: number; z: number }, by = .25) => own.some((b) => { const c = Math.cos(b.yaw), s = Math.sin(b.yaw), x = p.x - b.x, z = p.z - b.z; return Math.abs(x * c - z * s) < b.hx + by && Math.abs(x * s + z * c) < b.hz + by; });
+  at.push(...Object.entries(card.spots).filter(([id]) => id !== 'plate').map(([id, m]) => ({ id, ...m.at })), ...zone.camps.flatMap((c) => c.bands.flat().map((f) => ({ id: f.own!.id, ...f.at }))));
   expect(at.filter((p) => hit(p)).map((p) => p.id)).toEqual([]);
   expect(GRILLE.q - GRILLE.half - .1).toBeGreaterThan(CHANNEL.q + CHANNEL.half + CHANNEL.kerb + .5); const [x, , z] = spot(GRILLE.s, GRILLE.q); expect(hit({ x, z }, 1)).toBe(false);
 });

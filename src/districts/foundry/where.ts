@@ -24,17 +24,23 @@ export const south = (s: number): number => { const r = road(s); return Math.ata
 /** s of a place with this z on the middle */
 export function sOf(z: number): number { let a = 0, b = LONG; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (road(m).z < z) a = m; else b = m; } return (a + b) / 2; }
 
-export interface Shop { /** middle of the city's shell */ x: number; z: number; /** degrees its front is turned */ turn: number; wide: number; high: number; kind: Kind }
+export interface Shop { /** middle of the city's shell */ x: number; z: number; /** degrees its front is turned */ turn: number; wide: number; high: number; kind: Kind; /** a counter stands before its hearth */ sells?: true }
 export type Kind = 'forge' | 'bars' | 'shut' | 'moulds';
 /** the shells are as deep as this; their fronts stand half of it before the middle */
 export const DEEP = 6.2;
-/** The workshops of the first piece, west and then east: the city's shells 8 to 11, which stay solid */
+/** The workshops, west and then east: the city's shells 8 to 15, which stay solid. In the east there are none at the bend: there the street is open to the river */
 export const SHOPS: readonly Shop[] = [
   { x: -73.13, z: 110.67, turn: 96.7, wide: 5.6, high: 5.8, kind: 'bars' }, { x: -73.2, z: 117.23, turn: 89.4, wide: 5.73, high: 5.8, kind: 'forge' }, { x: -73.07, z: 123.69, turn: 81.7, wide: 5.44, high: 8.6, kind: 'moulds' }, { x: -74.23, z: 130.08, turn: 73.3, wide: 5.6, high: 8.6, kind: 'forge' },
-  { x: -50.87, z: 108.12, turn: -83.3, wide: 7.2, high: 5.8, kind: 'shut' }, { x: -50.8, z: 117.5, turn: -90.6, wide: 7.2, high: 5.8, kind: 'forge' }, { x: -50.92, z: 126.99, turn: -98.3, wide: 7.2, high: 8.6, kind: 'bars' },
+  { x: -77.24, z: 136.22, turn: 67.8, wide: 6.49, high: 5.8, kind: 'shut' }, { x: -80.36, z: 142.85, turn: 64.3, wide: 7.12, high: 8.6, kind: 'moulds' }, { x: -83.53, z: 149.68, turn: 63, wide: 7.2, high: 8.6, kind: 'bars' }, { x: -86.99, z: 156.56, turn: 61, wide: 7.2, high: 5.8, kind: 'forge' },
+  { x: -50.87, z: 108.12, turn: -83.3, wide: 7.2, high: 5.8, kind: 'shut' }, { x: -50.8, z: 117.5, turn: -90.6, wide: 7.2, high: 5.8, kind: 'forge', sells: true }, { x: -50.92, z: 126.99, turn: -98.3, wide: 7.2, high: 8.6, kind: 'bars' },
+  { x: -63.61, z: 159.91, turn: -117, wide: 7.2, high: 8.6, kind: 'forge' }, { x: -67.36, z: 167.36, turn: -119, wide: 7.2, high: 5.8, kind: 'shut' },
 ];
 /** what is built so far, along the street */
-export const PIECE = { from: 25, to: 56 } as const;
+export const PIECE = { from: 25, to: 88 } as const;
+/** the bend's open side: a floor out to the edge over the river, with a railing */
+export const OPEN = { from: 55.2, to: 77.4, q: 13.3 } as const;
+/** where the castings are laid out to cool: along, out, a turn. Each glows red, and the cutting crew works between them */
+export const COOLING = [[60.5, -5, 6], [66.5, -5.4, -5], [77, -5.2, 8], [62.5, 9.6, 84], [73.5, 9.4, 96], [82.5, 5.4, 0]] as const;
 /** the furnace, south of the yard that belongs to the gate */
 export const FURNACE = { s: 28.6, q: -4.9, r: 1.55, high: 8.4 } as const;
 /** The channel: from the furnace's spout to the casting bed at the bend. `half` is the melt, `kerb` what it lies between. It keeps to the west, and leaves the middle free */
@@ -48,6 +54,6 @@ export const GRILLE = { s: sOf(118), q: .7, half: 1.15 } as const;
 /** a place by name */
 export const mark = (s: number, q: number, more = 0): { at: { x: number; y: number; z: number }; facing: number } => { const [x, y, z] = spot(s, q, .05); return { at: { x, y, z }, facing: (south(s) + more) * Math.PI / 180 }; };
 /** The lamps of the melt, the first of the street's: over the channel every 3.3 m, and one over the bed. `u` is how far down the channel */
-export const GLOWS: readonly { s: number; q: number; u: number; power: number }[] = [...[0, 1, 2, 3, 4, 5].map((i) => ({ s: 32 + i * 3.3, q: CHANNEL.q, u: 1.4 + i * 3.3, power: 95 })), { s: 52.5, q: -2.6, u: 21.5, power: 130 }];
+export const GLOWS: readonly { s: number; q: number; u: number; power: number }[] = [...[0, 1, 2, 3, 4, 5].map((i) => ({ s: 32 + i * 3.3, q: CHANNEL.q, u: 1.4 + i * 3.3, power: 88 })), { s: 52.5, q: -2.6, u: 21.5, power: 105 }];
 /** where on the street a place of the city lies */
 export function outOf(x: number, z: number): { s: number; q: number } { let s = sOf(z); for (let i = 0; i < 4; i++) { const r = road(s); s = Math.min(LONG, Math.max(0, s + (x - r.x) * r.ax + (z - r.z) * r.az)); } const r = road(s); return { s, q: (x - r.x) * r.az - (z - r.z) * r.ax }; }
