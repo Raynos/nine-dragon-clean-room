@@ -10,6 +10,7 @@ const ROOT = resolve(import.meta.dirname, '../..');
 const LAMPS: Readonly<Record<string, number | { late: number }>> = {
   'src/drains/flame.ts': 1,
   'src/drains/page.ts': 4,
+  'src/dungeons/drains/look.ts': 1, // red, before the water comes: dark from the first picture
   'src/faces/light.ts': 2,
   'src/film/first-frame.ts': 1,
   'src/film/main.ts': 2,
