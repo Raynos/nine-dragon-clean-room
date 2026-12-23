@@ -1,5 +1,6 @@
 // Who stands and walks on Station Road: passengers round the hall, porters at the lorries, guests at the noodle cart. The most important first: on a phone, or
 // where the picture gets slow, the end of each list is left out. Data only; an id never changes once it is out. What reads it is the street life's (row O12).
+import type { Gathering } from '../../zone/gather';
 import { on } from './things';
 
 interface At { x: number; y: number; z: number }
@@ -14,8 +15,20 @@ const spot = (along: number, across: number): XZ => { const { at } = on(along, a
 /** a way along the road, a point every 6 m or so */
 const way = (from: number, to: number, across: number): At[] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 6)); return Array.from({ length: n + 1 }, (_, i) => { const [x, z] = spot(from + (to - from) * i / n, across); return { x, y: ROAD, z }; }); };
 
+/** more people, 8 to 30 m from him wherever he stands (src/zone/gather.ts). The lorries' lane and the place where he arrives stay free */
+const look = (along: number, across: number, to: number): number => { const [x, z] = spot(along, across), [u, v] = spot(along, to); return Math.atan2(u - x, v - z); }, high = (from: number, to: number, across: number): At[] => way(from, to, across).map((p) => ({ ...p, y: PAVED })), bench = (along: number): At => { const [x, z] = spot(along, -2.9); return { x, y: ROAD, z }; };
+const crowd: Gathering = { most: 14, phone: 5, places: [
+  // at the news stand, and looking at the evening over the railing
+  { does: 'stands', along: way(37.4, 41.2, 3.2), facing: look(39.3, 3.2, 5), many: 2 }, { does: 'stands', along: way(29, 32.4, -2.95), facing: look(31, -3, -9), many: 2 }, { does: 'stands', along: way(68.5, 72.5, -2.95), facing: look(70, -3, -9), many: 2 },
+  // on the two stone benches at the drop
+  { does: 'sits', along: [bench(66)], facing: look(66, -2.9, 5), seat: .45, many: 1 }, { does: 'sits', along: [bench(80)], facing: look(80, -2.9, 5), seat: .45, many: 1 },
+  // on their way along the drop, and on the pavement by the houses
+  { does: 'walks', along: way(6, 24, -2.35), many: 1 }, { does: 'walks', along: way(28.5, 47.5, -2.3), many: 2 }, { does: 'walks', along: high(24, 36.5, 4.3), many: 2 }, { does: 'walks', along: high(75, 92, 6.3), many: 2 },
+] };
+
 const TICKETS: XZ = [188.5, 17.75], BOARD: XZ = [185.6, 17.1], CART: XZ = [171.25, 5.05];
-export const people: { stands: readonly Stands[]; rounds: readonly Round[] } = {
+export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crowd: Gathering } = {
+  crowd,
   stands: [
     // the queue for tickets, and two who look for their train on the board
     stand('tickets-1', [187, 17.7], TICKETS, 'bag', 'customer'), stand('board-1', [184.2, 17], BOARD, 'up', 'customer'), stand('board-2', [184, 16.1], BOARD, 'behind', 'customer'),

@@ -12,7 +12,7 @@ import { CUT, PLAN } from './plan';
 import { faces } from './signs';
 import { openPosters } from '../../look/catalogue/posters';
 import { Green } from '../../look/green/green';
-import { bareWall, kerbside, kiosk, landings, lines, oldWall, PAINTING, pools } from './road';
+import { bareWall, kerbside, kiosk, landings, lines, mends, oldWall, PAINTING, pools, streaks } from './road';
 import { bays, portal, station } from './station';
 import { furniture, lamps as posts, lorriesOf, paving, POSTERS, verge } from './things';
 import { roof, stands } from './roof';
@@ -32,7 +32,7 @@ export const load = async (): Promise<Looks> => {
   // (the kit gives each shop two or three lamps close to its wall: too much for this pale plaster)
   for (const l of lamps) if (l.kind !== 'lamp' && !(l.at[0] < 197 && l.at[2] > 4 && l.at[2] < 19)) l.power *= .38;
   const old = new Green(); old.at(PAINTING.at, PAINTING.turn, () => posters.put(old, 'painting-tram'));
-  paving(look.wet); verge(look.wet, look.shapes[PLAN.id]!); lines(look.wet, look.shapes[PLAN.id]!);
+  paving(look.wet); verge(look.wet, look.shapes[PLAN.id]!); lines(look.wet, look.shapes[PLAN.id]!); mends(look.wet);
   const rock = new Rock(); rockface(rock, ROCK);
-  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens(ROCK)] }, things: [...things, ...rails.things, ...props.things, posters.mesh(old), ...painted, pools(), ...train(), ...houses, ...(lamp ? [lamp.thing] : [])], solids, lamps, zone, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...props.solids, ...bays(), ...wallSolids(), ...coaches(), ...cars] }, draw: (dt, eye) => { rails.draw(eye); lamp?.tick(dt); } };
+  return { look: { ...look, rock, lens: [...(look.lens ?? []), ...rockLens(ROCK)] }, things: [...things, ...rails.things, ...props.things, posters.mesh(old), ...painted, pools(), streaks(), ...train(), ...houses, ...(lamp ? [lamp.thing] : [])], solids, lamps, zone, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...props.solids, ...bays(), ...wallSolids(), ...coaches(), ...cars] }, draw: (dt, eye) => { rails.draw(eye); lamp?.tick(dt); } };
 };

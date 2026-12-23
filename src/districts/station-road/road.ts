@@ -15,7 +15,7 @@ import { INNER_LAMPS, LAMPS, LONG, on } from './things';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
-const RAIL = plain([.2, .19, .18], { metal: 1, wet: .6, grime: .6 }), GROOVE = plain([.012, .011, .01], { wet: .6 }), SETTS: Paint = { scan: 'paving-blocks', tint: [.62, .6, .58], wet: .9, grime: 1 }, WHITE: Paint = { scan: 'concrete-plain', tint: [1.5, 1.45, 1.3], wet: .7, grime: 1 }, YELLOW: Paint = { scan: 'concrete-plain', tint: [1.7, 1.05, .22], wet: .7, grime: 1 }, COVER: Paint = { scan: 'metal-flaking', tint: [.42, .4, .38], wet: .9, grime: .9 };
+const RAIL = plain([.2, .19, .18], { metal: 1, wet: .6, grime: .6 }), GROOVE = plain([.012, .011, .01], { wet: .6 }), SETTS: Paint = { scan: 'paving-blocks', tint: [.62, .6, .58], wet: .9, grime: 1 }, WHITE: Paint = { scan: 'concrete-plain', tint: [1.5, 1.45, 1.3], wet: .7, grime: 1 }, YELLOW: Paint = { scan: 'concrete-plain', tint: [2.1, 1.3, .26], wet: .7, grime: .8 }, COVER: Paint = { scan: 'metal-flaking', tint: [.42, .4, .38], wet: .9, grime: .9 };
 /** a strip along the road between two distances from its middle, just over the paving */
 function strip(s: Shape, from: number, to: number, a: number, b: number, up: number, paint: Paint): void { const n = Math.max(1, Math.ceil((to - from) / 4)); for (let i = 0; i < n; i++) { const p = from + (to - from) * i / n, q = from + (to - from) * (i + 1) / n; s.quad(on(p, a, up).at, on(p, b, up).at, on(q, b, up).at, on(q, a, up).at, paint, { normal: [0, 1, 0], u0: p, v0: a }); } }
 
@@ -31,6 +31,21 @@ export function lines(wet: Shape, s: Shape): void {
   // covers in the paving and gratings at the kerb
   for (const [a, x] of [[12, 1.1], [34, -2.6], [50.5, 2.5], [71, -2.4], [91, 1], [109, -2.7]] as const) { const { at, turn } = on(a, x, .012); s.at(at, turn, () => { const n = 20, q = .36; for (let i = 0; i < n; i++) { const u = i / n * 6.2832, v = (i + 1) / n * 6.2832; s.quad([0, 0, 0], [Math.cos(v) * q, 0, Math.sin(v) * q], [Math.cos(u) * q, 0, Math.sin(u) * q], [0, 0, 0], COVER, { normal: [0, 1, 0] }); } for (let i = -3; i <= 3; i++) for (let k = -3; k <= 3; k++) if (i * i + k * k < 9) s.box([i * .09 - .022, 0, k * .09 - .022], [i * .09 + .022, .008, k * .09 + .022], COVER, { skip: 'y' }); }); }
   for (let a = 7; a < LONG; a += 17.5) { const { at, turn } = on(a, 3.42, .006); s.at(at, turn, () => { s.quad([-.3, 0, .16], [.3, 0, .16], [.3, 0, -.16], [-.3, 0, -.16], GROOVE, { normal: [0, 1, 0] }); for (let i = 0; i < 8; i++) s.box([-.28 + i * .075, 0, -.16], [-.245 + i * .075, .014, .16], COVER, { skip: 'y' }); s.box([-.32, 0, .15], [.32, .016, .19], COVER, { skip: 'y' }); s.box([-.32, 0, -.19], [.32, .016, -.15], COVER, { skip: 'y' }); }); }
+}
+
+/** Where the road has been mended: metres along and across, how long and wide, and with what. Slate slabs that somebody had left over, and bricks laid flat */
+const MENDS: readonly (readonly [number, number, number, number, 'slate' | 'brick'])[] = [[10.4, -2.4, 1.9, 1.2, 'slate'], [17.6, .95, 1.3, .8, 'brick'], [25, -.62, 1.7, 1, 'brick'], [30.6, 2.5, 1.9, 1, 'slate'], [37, 2.35, 2.2, 1.3, 'brick'], [44, -2.7, 1.5, .9, 'slate'], [57.4, -.62, 1.2, .8, 'brick'], [62.6, 2.4, 1.8, 1, 'slate'], [69.4, -2.6, 2, 1.1, 'brick'], [82.4, 1, 1.4, .9, 'slate'], [90, 2.5, 2.1, 1.2, 'brick'], [98, -2.5, 1.7, 1, 'slate'], [105.6, -.62, 1.5, .9, 'brick']];
+const SLATE = [.5, .56, .66] as const, CLAY = [1.1, .5, .36] as const, BED: Paint = { scan: 'concrete-dark', tint: [.4, .37, .34], wet: .8, grime: 1 };
+export function mends(wet: Shape): void {
+  const flat = (x0: number, z0: number, x1: number, z1: number, up: number, paint: Paint): void => wet.quad([x0, up, z1], [x1, up, z1], [x1, up, z0], [x0, up, z0], paint, { normal: [0, 1, 0] });
+  for (const [k, [a, x, long, wide, kind]] of MENDS.entries()) {
+    const r = dice(300 + k), brick = kind === 'brick', [L, H] = brick ? [.24, .115] : [.62, .42], rows = Math.max(2, Math.round(wide / H)), { at, turn } = on(a, x); wet.at(at, turn, () => {
+      for (let j = 0; j < rows; j++) {
+        const v = (j + .5) / rows * 2 - 1, half = long / 2 * (brick ? Math.sqrt(Math.max(.12, 1 - v * v * .8)) * (.8 + r() * .3) : .75 + r() * .3), z = (j - rows / 2) * H, first = -half + (j % 2) * L / 2, n = Math.max(1, Math.round((half - first) / L)); flat(first - .03, z - .012, first + n * L + .02, z + H, .009, BED);
+        for (let i = 0; i < n; i++) { const t = .8 + r() * .4, c = brick ? CLAY : SLATE; flat(first + i * L, z, first + (i + 1) * L - .014, z + H - .014, .0135, { scan: brick ? 'concrete-stained' : 'paving-granite', tint: [c[0] * t, c[1] * t, c[2] * t], wet: brick ? .7 : .95, grime: .8 }); }
+      }
+    });
+  }
 }
 
 /** what people have put down along the kerb and by the railing: name, metres along and across, degrees more */
@@ -67,6 +82,20 @@ export function bricks(s: Shape, wide: number, tall: number, seed: number): void
 export const PAINTING = { at: [STATION.x0 + 2.36, STATION.y + 3.98, STATION.z1 + .045] as V3, turn: 0 } as const;
 export function oldWall(s: Shape): void {
   const z = STATION.z1 + .022; for (const [x, y, wide, tall, seed] of [[.75, 7.95, 1.2, .8, 5], [5.45, 1.9, 1.3, .8, 8], [3.9, 9.1, .8, .5, 13], [.55, 1.7, .7, .6, 21]] as const) s.at([STATION.x0 + x, STATION.y + y, z], 0, () => bricks(s, wide, tall, seed));
+  // (a lamp on an arm over the painting, or nobody sees it after sunset)
+  const [px, py, pz] = PAINTING.at; s.tube([[px, py + 3.1, pz], [px, py + 3.5, pz + .5], [px, py + 3.5, pz + 1.1], [px, py + 3.3, pz + 1.3]], .022, BLACK, 6, true); shade(s, [px, py + 3, pz + 1.3], 30, 8);
+}
+/** Where rain has run down that wall for years, one draw: metres from the station's corner, the upper end's height, how wide and long, how dark. Below the painting, the window's sill and the bare bricks */
+export function streaks(): THREE.Mesh {
+  const r = dice(1931), p: number[] = [], dark: number[] = [], index: number[] = [], z = STATION.z1 + .036, run = (x: number, y: number, wide: number, long: number, a: number): void => {
+    const first = p.length / 3, N = 5, lean = (r() - .5) * .05; for (let i = 0; i <= N; i++) { const t = i / N, w = wide * (1 - t * .55), m = x + lean * t; for (const [e, k] of [[-1, 0], [0, 1], [1, 0]] as const) { p.push(STATION.x0 + m + e * w, STATION.y + y - long * t, z); dark.push(k * a * (1 - t) ** .8); } }
+    for (let i = 0; i < N; i++) for (const k of [0, 1]) { const q = first + i * 3 + k; index.push(q, q + 3, q + 1, q + 1, q + 3, q + 4); }
+  };
+  for (let x = .35; x < 4.4; x += .1 + r() * .2) run(x, 4.02, .03 + r() * .07, .5 + r() * r() * 2.2, .35 + r() * .4); for (const x of [.4, 4.3]) run(x, 4.05, .13, 2.6, .7);
+  for (let x = 4.75; x < 6; x += .12 + r() * .2) run(x, 3.2, .03 + r() * .05, .4 + r() * 1.2, .3 + r() * .35); for (let x = .2; x < 6.2; x += .5 + r() * .7) run(x, 9.6, .06 + r() * .12, 1 + r() * 1.6, .25 + r() * .25);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.map((_, i) => i % 3 === 2 ? 1 : 0), 3)); g.setAttribute('dark', new THREE.Float32BufferAttribute(dark, 1)); g.setIndex(index); g.computeBoundingSphere();
+  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), P: N = positionWorld; m.colorNode = vec3(.018, .013, .01); m.opacityNode = (attribute('dark', 'float') as N).mul((mx_noise_float(vec3(P.x.mul(9), P.y.mul(1.6), 3)) as N).mul(.45).add(.8)).clamp(0, .8);
+  const mesh = new THREE.Mesh(g, m); mesh.name = 'rain streaks on the station wall'; mesh.renderOrder = 1; return mesh;
 }
 /** The news stand under an awning of its own, with three paper lanterns at its edge and a lamp on what lies there */
 export function kiosk(b: Block): void {
@@ -95,9 +124,9 @@ export function pools(): THREE.Mesh {
     const board = (x: N, u: N, hu: number, v: N, hv: number, soft: number): N => step(0, x).mul(smoothstep(hu + soft, hu - soft, u.abs())).mul(smoothstep(hv + soft * 2, hv - soft * 2, v.abs()));
     const k: N = float(NAME.at[0]).sub(P.x).div(R.x.abs().lessThan(.001).select(.001, R.x)), q: N = P.add(R.mul(k)); out.addAssign(vec3(.34, .15, .065).mul(board(k, q.z.sub(NAME.at[2]), NAME.wide / 2, q.y.sub(NAME.at[1]), NAME.tall / 2, .25)));
     for (const z of BLADES.z) { const kz: N = float(z).sub(P.z).div(R.z.abs().lessThan(.001).select(.001, R.z)), w: N = P.add(R.mul(kz)); out.addAssign(vec3(.34, .15, .065).mul(board(kz, w.x.sub(BLADES.x), BLADES.wide / 2, w.y.sub(BLADES.y + BLADES.tall / 2), BLADES.tall / 2, .16))); }
-    const bright: N = float(.1).add(float(.9).mul(max(float(1).sub(R.y), 0).pow(3))), edge: N = smoothstep(.05, .5, (attribute('deep', 'float') as N).add((mx_noise_float(P.mul(1.7)) as N).mul(.35)));
+    const bright: N = float(.1).add(float(.9).mul(max(float(1).sub(R.y), 0).pow(3))), edge: N = smoothstep(.08, .85, (attribute('deep', 'float') as N).add((mx_noise_float(P.mul(1.7)) as N).mul(.35)));
     // (seen flat, all of it together would be one pale sheet on the road)
-    return vec4(min(out, vec3(.62, .4, .26)).mul(bright), edge.mul(bright.mul(.8).add(.22).min(.94)));
+    return vec4(min(out, vec3(.3, .2, .14)).mul(bright), edge.mul(bright.mul(.55).add(.2).min(.7)));
   })();
   m.colorNode = seen.rgb; m.opacityNode = seen.a; const mesh = new THREE.Mesh(g, m); mesh.name = 'water that stands on the road'; mesh.renderOrder = 2; return mesh;
 }
