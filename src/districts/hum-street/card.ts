@@ -24,11 +24,15 @@ export const card: Card = {
   box: { min: { x: 65.5, y: FLOOR - 4, z: -171.5 }, max: { x: 87, y: FLOOR + 9, z: -110 } },
   // the city's plain decks, needles, struts and homes of this one rib. (The struts reach 6.92 m up, the needles of the rib above begin to count at 7.4)
   covers: [{ min: { x: 70.5, y: FLOOR - 2, z: -160.4 }, max: { x: 86, y: FLOOR + 7.1, z: -114 } }, /* the landing's plain slab; its pillar stays */ { min: { x: 65.9, y: FLOOR - .9, z: -170.9 }, max: { x: 81, y: FLOOR + .15, z: -163.6 } }],
+  // The city has its own two short bridges since 878defec, to the landing and over the gap, right where the gratings lie: a porch and rails stood in the
+  // middle of the way in. The gratings carry him, so these go. (A piece counts by the circle round it, so the boxes are larger than the bridges)
+  gone: [{ min: { x: 72.7, y: FLOOR - .5, z: -165.4 }, max: { x: 76.6, y: FLOOR + 3.2, z: -159.3 } }, { min: { x: 73.3, y: FLOOR - .5, z: -161 }, max: { x: 75.7, y: FLOOR + .6, z: -158.4 } }, { min: { x: 70.9, y: FLOOR - .1, z: -136.1 }, max: { x: 76.9, y: FLOOR + 1.4, z: -129.9 } }],
   // where he may be: the landing with Auntie Kiu's roof, the grating, the rib up to under the next one, and the well
   walk: [{ min: { x: 66, y: FLOOR - .2, z: -170.8 }, max: { x: 81, y: FLOOR + 9, z: -163.7 } }, { min: { x: FRONT - EDGE, y: FLOOR - .4, z: -164 }, max: { x: FRONT + .2, y: FLOOR + 6.8, z: FROM + END } }, WELL],
   // (the hall's door in the south is mission 5's, and shut)
   // The bridge comes in at a slant (-67.6), but its shutter stands along the landing's edge, between the ends of the two railings: aslant it left a slot of .9 m
-  ways: [{ at: { x: 65.98, y: FLOOR + LANDING.up, z: FROM - 7.375 }, facing: -90 * RAD, wide: 5.3, high: 4, to: 'white-wards' }],
+  // (over it and on through a city that nobody has dressed: no district has that name, so it stays shut. The White Wards lie 116 m higher)
+  ways: [{ at: { x: 65.98, y: FLOOR + LANDING.up, z: FROM - 7.375 }, facing: -90 * RAD, wide: 5.3, high: 4, to: 'gauge-bridge' }],
   open: true, stops: { stop: 'Hum Street' },
   spots: {
     /** where he gets up, and where he comes in by the map */ rise: mark(-7.4, 3.4, 0), stop: mark(-5.8, 4.6, 0), landing: mark(-7.4, 7.2, -90),
