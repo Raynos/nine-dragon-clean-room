@@ -9,7 +9,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { turned, Y } from './plan';
 
 /** metres */
-const FINE = 26, STEP = 2, HIGH = 1.15;
+const FINE = 26, STEP = 2, HIGH = 1.15, /** so high over the railing he is held on foot */ HOLDS = 8;
 const KERB: Paint = { scan: 'paving-granite', tint: [.8, .8, .8], wet: .8, grime: .9 }, UNDER: Paint = { scan: 'concrete-stained', tint: [.7, .7, .7], wet: .9, grime: 1 };
 interface Run { at: V3; turn: number; long: number }
 export interface Post { at: V3; turn: number; wide: number }
@@ -28,7 +28,10 @@ export function drop(rails: readonly (readonly [number, number, number, number])
       // a ledge outside it, over the strip of plain ground the city has there
       s.box([-.02, -.45, -.78], [q.long + .02, .035, -.24], UNDER, { bevel: .015 }); });
   }
-  const solids = (): Solid[] => ALL.map(({ at, turn, wide }) => ({ x: at[0], y: at[1] + HIGH / 2 - .05, z: at[2], hx: wide / 2, hy: HIGH / 2 + .05, hz: .06, rot: turned(turn), tone: 'wall' }));
+  const bars = (): Solid[] => ALL.map(({ at, turn, wide }) => ({ x: at[0], y: at[1] + HIGH / 2 - .05, z: at[2], hx: wide / 2, hy: HIGH / 2 + .05, hz: .06, rot: turned(turn), tone: 'wall' }));
+  /** over the railing at the drop, not in its gaps, an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): a leap at a run took him over */
+  const guards = (): Solid[] => PIECES.map(({ at, turn, wide }) => ({ x: at[0], y: at[1] + HIGH + HOLDS / 2, z: at[2], hx: wide / 2 + .06, hy: HOLDS / 2 + .05, hz: .06, rot: turned(turn), tone: 'wall', edge: -1 }));
+  const solids = (): Solid[] => [...bars(), ...guards()];
 
   /** the railing itself, and what lays it out anew as he walks */
   async function railing(): Promise<{ things: THREE.Object3D[]; draw(eye: THREE.Vector3): void }> {

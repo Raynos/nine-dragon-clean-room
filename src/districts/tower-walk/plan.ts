@@ -30,11 +30,17 @@ export function rails(n: number): (readonly (readonly [number, number])[])[] {
   const z = WIDE - .06, h = half(z); if (n === LAST) return [[[END, z], [h, z]]]; if (!(FANS as readonly number[]).includes(n)) return [[[-h, z], [h, z]]];
   const a = ARM.to - .06, o = OUT.to - .06; return [[[-h, z], [-a, z], [-a, o], [a, o], [a, z], [h, z]], [[-ARM.from, OUT.from + .06], [ARM.from, OUT.from + .06]]];
 }
+/** m: so high over the railing he is held on foot */ const HOLDS = 8;
 export function solids(): Solid[] {
   const out: Solid[] = [], add = (n: number, tone: Solid['tone'], x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, more = 0): void => { const [x, y, z] = on(n, (x0 + x1) / 2, (z0 + z1) / 2, (y0 + y1) / 2), t = (frame(n).turn + more) * RAD / 2; out.push({ tone, x, y, z, hx: Math.abs(x1 - x0) / 2, hy: (y1 - y0) / 2, hz: Math.abs(z1 - z0) / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }); };
   for (let n = FIRST; n <= LAST; n++) {
     for (const [a, b, c, d] of floors(n)) add(n, 'floor', a, b, -.3, 0, c, d);
     for (const line of rails(n)) line.slice(1).forEach((q, i) => { const p = line[i]!; if (p[1] === q[1]) add(n, 'wall', p[0], q[0], 0, RAIL, p[1] - .05, p[1] + .05); else add(n, 'wall', p[0] - .05, p[0] + .05, 0, RAIL, p[1], q[1]); });
+    // over each railing an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): a leap at a run took him over. The drop lies outside; at the hole before a fan house, inside
+    rails(n).forEach((line, k) => line.slice(1).forEach((q, i) => {
+      const p = line[i]!, y = RAIL + HOLDS / 2, x = (p[0] + q[0]) / 2, z = (p[1] + q[1]) / 2, long = Math.hypot(q[0] - p[0], q[1] - p[1]) / 2 + .08, flat = p[1] === q[1], [cx, cy, cz] = on(n, x, z, y), t = (frame(n).turn + (flat ? 0 : 90)) * RAD / 2;
+      out.push({ tone: 'wall', x: cx, y: cy, z: cz, hx: long, hy: HOLDS / 2 + .05, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, edge: k === 1 ? -1 : flat || x > 0 ? 1 : -1 });
+    }));
     if ((FANS as readonly number[]).includes(n)) add(n, 'wall', -HOUSE.x, HOUSE.x, 0, HOUSE.high, -.5, HOUSE.z);
   }
   return out;
