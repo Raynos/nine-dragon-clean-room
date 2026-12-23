@@ -32,6 +32,6 @@ export const card: Card = {
   unpainted: [{ min: { x: DRAWN, y: DECK - .3, z: -72 }, max: { x: TO + .5, y: 392, z: -50 } }],
   // over the railing into a net: meant. Past the net's rim nobody gets (edges.ts)
   leaps: NETS.map(({ side, x0, x1 }) => ({ min: { x: x0, y: DECK - 1.6, z: MID + side * 11.4 - 2 }, max: { x: x1, y: DECK + 3, z: MID + side * 11.4 + 2 } })),
-  stops: { stop: 'Goodnight Bridge' },
+  open: true, stops: { stop: 'Goodnight Bridge' },
   spots: { stop: mark(-47.6, -2.6, EAST), rise: mark(-46, 0, EAST), gap: mark(-42, 0, SQUARE), edge: mark(-42, 9, SQUARE), hall: mark(-31, 0, EAST), window: mark(-5.6, 8.7, SQUARE), wards: mark(WARDS.x, -8.9, WARD), east: mark(31, 0, WEST), gate: mark(-62, 0, EAST) },
 };

@@ -16,7 +16,7 @@ const FORMS = [
 const PAPERS: readonly (readonly [form: number, hue: RGB, half: number, high: number])[] = [[0, [1, .42, .1], .2, .36], [1, [1, .8, .46], .15, .46], [4, [.16, .62, .6], .2, .34], [2, [1, .24, .34], .19, .46], [3, [1, .68, .12], .18, .5], [4, [.5, .3, .86], .21, .36], [0, [.36, .74, .22], .19, .34], [5, [1, .2, .1], .2, .44]];
 function lantern(s: Shape, x: number, top: number, z: number, [form, hue, half, high]: (typeof PAPERS)[number]): void {
   const y = top - high; s.tube([[x, top, z], [x, LAMPS.roof - .24, z]], .006, RIB, 4);
-  turned(s, [x, y, z], FORMS[form]!.map(([r, h]) => [r * half, h * high] as const), plain([...hue], { glow: .62 }), 14);
+  turned(s, [x, y, z], FORMS[form]!.map(([r, h]) => [r * half, h * high] as const), plain([...hue], { glow: .5 }), 14);
   for (const h of [0, 1]) { const r = FORMS[form]!.at(h ? -1 : 0)![0] * half + .008; s.tube([[x, y + h * high - .014, z], [x, y + h * high + .014, z]], r, RIB, 12, true); }
   s.tube([[x, y, z], [x, y - .2, z]], .012, plain([.6, .08, .05]), 5);
 }
@@ -35,7 +35,8 @@ export function lampStall(b: Block): void {
     // the awning, red and cream, with a cut hem; it is seen from below as well
     const n = 12, w = (W + .3) / n, y = roof - .56, z = deep + .42; for (let i = 0; i < n; i++) { const u0 = -.15 + i * w, u1 = u0 + w, c = plain([...(i % 2 ? CREAM : RED)], { grime: .55 });
       s.quad([u0, y, z], [u1, y, z], [u1, roof, 0], [u0, roof, 0], c); s.quad([u0, roof - .012, 0], [u1, roof - .012, 0], [u1, y - .012, z], [u0, y - .012, z], c); s.quad([u0, y - .2, z], [u1, y - .2, z], [u1, y, z], [u0, y, z], c); s.quad([u1, y - .2, z - .004], [u0, y - .2, z - .004], [u0, y, z - .004], [u1, y, z - .004], c); }
-    s.lamp({ at: [W / 2, 2.05, deep + .25], colour: [1, .74, .48], power: 42, reach: 7, kind: 'lamp' });
+    // (low and before the counter: at the lanterns' own height it burnt the nearest of them white)
+    s.lamp({ at: [W / 2, 1.45, deep + .55], colour: [1, .7, .42], power: 30, reach: 6, kind: 'lamp' });
   });
 }
 export const lampStops = (): { x: number; y: number; z: number; hx: number; hy: number; hz: number }[] => [{ x: LAMPS.x - LAMPS.deep / 2, y: DECK + .6, z: MID + (LAMPS.q0 + LAMPS.q1) / 2, hx: LAMPS.deep / 2 + .06, hy: .6, hz: W / 2 }];

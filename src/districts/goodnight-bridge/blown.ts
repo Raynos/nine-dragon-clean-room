@@ -17,14 +17,19 @@ export const BANNERS: readonly Flag[] = [
   { x: -34.7, q: -4.2, up: 5.8, long: 3.5, wide: .78, hue: [.7, .1, .06] }, { x: -35, q: -5, up: 4.9, long: 3, wide: .7, hue: [.06, .36, .36] },
 ];
 export function poles(s: Shape): void { for (const k of [1, -1]) { const mine = BANNERS.filter((f) => f.q * k > 0), out = k > 0 ? 9.2 : -9.2, near = k > 0 ? 4 : -3.9; for (const { x, q, up } of mine) { s.tube([[-33.7, DECK + up + .5, MID + near], [(x - 33.7) / 2 - .1, DECK + up + .1, MID + (near + q) / 2], [x, DECK + up - .06, MID + q], [-33.8, DECK + up + .35, MID + out]], .014, ROPE, 5); } } for (const { x, q, up } of FLAGS) { const z = MID + q; s.tube([[x, DECK, z], [x, DECK + up, z]], .042, POLE, 7, true); s.box([x - .08, DECK + .9, z - .08], [x + .08, DECK + .98, z + .08], IRON); s.box([x - .08, DECK + .2, z - .08], [x + .08, DECK + .28, z + .08], IRON); } }
-/** the cloth from its pole along +z: long soft waves in it, narrower towards its end, one colour. `cloth` gives it a round shade and a back */
+/** The cloth from its pole along +z, one colour. Whoever arrives looks at it from the side, so its bends go up and down, and it twists about its own length;
+ *  waves to and fro alone looked like a board from there. Its lower edge (k = 1) is a quarter beat
+ *  behind the upper one, and all of it hangs in a slack arc. Tied narrow, wide after a third, narrower again at the end. `cloth` gives it a round shade and a back */
 function strip({ long, wide, hue }: Flag, seed: number): Shape {
   const s = new Shape(), paint = dyed([hue[0], hue[1], hue[2]], { grime: .3 });
-  cloth(s, (t, k) => [Math.sin(t * 6.2 + seed) * .2 * t + Math.sin(t * 13 + seed * 2 + k) * .035 * t, -(k - .5) * wide * (1 - .55 * t * t) - .5 * wide - t * t * .5 + Math.sin(t * 5 + seed) * .06 * t, .04 + t * long], 26, 3, paint, { wide: long, tall: wide });
+  cloth(s, (t, k) => {
+    const loose = Math.min(1, t * 2.2), half = (k - .5) * wide * (.4 + .6 * Math.sin(Math.min(1, t * 3) * Math.PI / 2)) * (1 - .4 * t * t), twist = (.75 * Math.sin(t * 5.2 + seed) + .3 * Math.sin(t * 11 + seed * 2)) * loose;
+    return [Math.sin(t * 6.2 + seed) * .2 * t + Math.sin(twist) * half, (Math.sin(t * 7.4 + seed * 1.3 - k * Math.PI / 2) * .24 + Math.sin(t * 14.5 + seed - k * Math.PI / 2) * .05) * loose * (long / 3) - Math.sin(t * Math.PI) * .22 - t * t * .42 - Math.cos(twist) * half - .2 * wide, .04 + t * long * .94];
+  }, 30, 4, paint, { wide: long, tall: wide });
   return s;
 }
-const euler = new THREE.Euler();
+const euler = new THREE.Euler(), /** the bends grow and shrink with the wind */ size = new THREE.Vector3();
 /** how hard it blows at that second, 0 to 1: a breath of some 11 s with gusts in it */
 export const wind = (s: number, x: number): number => .55 + .25 * Math.sin(s * .57 - x * .05) + .2 * Math.sin(s * 1.31 + x * .09) * Math.sin(s * .29);
 export const blown = (): { shape: Shape; at(s: number, m: THREE.Matrix4): void }[] => [...FLAGS, ...BANNERS].map((f, i) => ({ shape: strip(f, i * 1.7), at: (s, m) => {
-  const w = wind(s, f.x), flap = Math.sin(s * 6.1 + i * 2.1) * .1 * w + Math.sin(s * 3.3 + i) * .08; m.makeRotationFromEuler(euler.set((1 - w) * 1.05 + Math.sin(s * 4.4 + i) * .05, Math.PI + (i % 3 - 1) * .16 + flap, Math.sin(s * 5.2 + i) * .12 * w, 'YXZ')).setPosition(f.x, DECK + f.up - .1, MID + f.q); } }));
+  const w = wind(s, f.x), flap = Math.sin(s * 6.1 + i * 2.1) * .1 * w + Math.sin(s * 3.3 + i) * .08; m.makeRotationFromEuler(euler.set((1 - w) * 1.05 + Math.sin(s * 4.4 + i) * .05, Math.PI + (i % 3 - 1) * .16 + flap, Math.sin(s * 5.2 + i) * .12 * w, 'YXZ')).scale(size.set(1, .85 + .4 * Math.sin(s * 2.3 + i * 1.9) * w, 1)).setPosition(f.x, DECK + f.up - .1, MID + f.q); } }));
