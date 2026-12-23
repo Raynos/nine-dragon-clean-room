@@ -7,6 +7,7 @@ import type { Lamp } from '../../look/parts/shape';
 import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { BOARD, BUNKS, CABLE, DOORS, FLOOR as F, FORE, HALL, HALF, PHONE, PIERS, ROOF, ROWS, SHOPS, STORES, TABLE, TRUNK, WARM_WALL_OPEN } from './where';
+import { mended } from './mended';
 import { stair } from './stair';
 import { dress } from './dressing';
 
@@ -32,12 +33,12 @@ export function stone(s: Set4, alone = false): void {
   ground([x0, F - 0.4, z0], [x1, F, 0], PAVING); ground([FORE.x0, F - 0.4, FORE.z0 - 1], [FORE.x1, F, z0], PAVING); ground([-63.4, F - 0.4, 0], [x1, F, z1 + 1.2], PAVING);
   for (let i = 0; i < 17; i++) { const y = F + (2.8 / 17) * (i + 1); ground([x0, y - 0.3, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.34 + 0.3 * i : z1], TREAD); s.shape.box([-63.42, F, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.32 + 0.3 * i : z1], STONE); }
   for (let i = 0; i < 17; i++) { const y = 10 + (2.9 / 17) * (i + 1), z = 6 + (4.8 / 17) * i; ground([-77.5, y - 0.3, z], [-72.5, y, i < 16 ? z + 0.3 : 12], TREAD); }
-  // (four piers of the nave stand in the wooden wall and a finger out of it; they end outside this hall, so the city draws them, bare)
-  for (const x of [-68.6, -59.5, -46.5, -37.4]) { w(x - 1.83, x + 1.83, F - 0.3, F + 1.5, -58.52, -58.45, FOOT); w(x - 1.83, x + 1.83, F + 1.5, ROOF, -58.52, -58.46); }
   // the wooden wall with Captain Yip's doors, standing open to this side: not where the city has them, so that he looks down the tables from them
-  const wood = (a: number, b: number, y0: number, y1: number): void => { for (let x = a; x < b - 0.01; x += 0.62) s.box(x, Math.min(b, x + 0.6), y0, y1, -59.4, -58.6 + 0.06 * hash2(Math.round(x * 9), 4), { ...P.planks, tint: [0.62, 0.44, 0.28] }, SEEN); };
+  const PLANK: Paint = { ...P.planks, tint: [0.62, 0.44, 0.28] }, wood = (a: number, b: number, y0: number, y1: number, from = -59.4, to = -58.6): void => { for (let x = a; x < b - 0.01; x += 0.62) s.box(x, Math.min(b, x + 0.6), y0, y1, from, to + 0.06 * hash2(Math.round(x * 9), 4), PLANK, SEEN); };
+  // (four piers of the nave stand in it and a finger out of it. They end outside this hall, so the city draws them, bare: the planks go on before them, right behind the rails)
+  for (const x of [-68.6, -59.5, -46.5, -37.4]) { const a = Math.max(x - 1.83, FORE.x0), b = Math.min(x + 1.83, FORE.x1); w(a, b, F - 0.3, 24, -58.52, -58.42, { ...PLANK, tint: [0.2, 0.14, 0.09] }); wood(a, b, F - 0.3, 24, -58.42, -58.37); w(a, b, 24, ROOF, -58.52, -58.37); }
   const { x: d, half: o } = DOORS; wood(-69, d - o, F - 0.3, 24); wood(d + o, -37, F - 0.3, 24); wood(d - o, d + o, 10.6, 24); for (const [a, b, y] of [[-69, d - o, F - 0.3], [d + o, -37, F - 0.3], [d - o, d + o, 10.6]] as const) s.box(a, b, y, 24, -59.5, -58.5, P.planks, { unseen: true });
-  for (const y of [9.2, 14, 19]) for (const [a, b] of [[-69, d - o - 0.05], [d + o + 0.05, -37]] as const) s.shape.box([a, y, -58.55], [b, y + 0.3, -58.3], P.wood, { bevel: 0.02 });
+  for (const y of [9.2, 14, 19]) for (const [a, b] of [[FORE.x0, d - o - 0.05], [d + o + 0.05, FORE.x1]] as const) s.shape.box([a, y, -58.55], [b, y + 0.3, -58.3], P.wood, { bevel: 0.02 });
   for (const e of [-1, 1]) { const x = d + e * (o + 0.03); s.box(x - 0.06, x + 0.06, F, 10.5, -58.4, -56.7, P.red, { bevel: 0.02 }); s.shape.box([x - 0.09, F + 1, -57], [x + 0.09, F + 1.3, -56.9], P.brass); }
 }
 /** While there is nothing for him behind them: the doors to the wheels' nave are shut, the front is boarded up outside its threshold, and so is the way down to the Black Streets */
@@ -187,4 +188,4 @@ export function ends(s: Set4): void {
 export const WHITE: readonly Lamp[] = [-51.75, ...PIERS].flatMap((z) => (z < HALL.z0 - 4 ? [-64, -53] : [-71.2, -63.8]).map((x): Lamp => ({ at: [x, F + 9.5, z + (z < HALL.z0 - 4 ? 0 : HALF + 0.6)], colour: [1, 0.95, 0.86], power: 90, reach: 22, kind: 'lamp' })));
 export const whiteness = (k: number, { at: [, , z] }: Lamp): number => { const [a, b] = [-51.75, PIERS[PIERS.length - 1]! + HALF + 0.6], t = (z - a) / (b - a), q = Math.min(1, Math.max(0, k * 1.25 - t) / 0.25); return q * q * (3 - 2 * q); };
 /** all of the hall, in the order of building. `shut`: the way to the wheels is boarded up */
-export const parts = (alone = false, shut = false): readonly ((s: Set4) => void)[] => [(s) => stone(s, alone), dress, tables, bulbs, homes, bunks, switchboard, cable, ends, life, ...(shut ? [screen, WARM_WALL_OPEN ? stair : warmDoor] : [])];
+export const parts = (alone = false, shut = false): readonly ((s: Set4) => void)[] => [(s) => stone(s, alone), dress, tables, bulbs, homes, bunks, switchboard, cable, ends, life, mended, ...(shut ? [screen, WARM_WALL_OPEN ? stair : warmDoor] : [])];
