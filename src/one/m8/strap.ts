@@ -19,8 +19,8 @@ export class StrapView {
   /** the turns of it round his blade */ private readonly round: THREE.Mesh; private wraps = 0;
   constructor(private readonly body: Hero, private readonly him: Hero) {
     this.group.name = 'the strap'; this.group.add(this.strap.mesh);
-    // (dry it has to be white and wet black in this light too, at five metres and on a phone: the dry canvas gives back a little more than falls on it)
-    { const m = this.strap.mesh.material as THREE.MeshStandardNodeMaterial, dry = float(1).sub(this.strap.wet as never) as any; m.emissiveNode = vec3(0.3, 0.27, 0.21).mul(dry.mul(dry)); m.needsUpdate = true; }
+    // (dry it has to be white and wet black in this light too, at five metres and on a phone: the dry canvas gives back a little more than falls on it, and the wet one has a cold sheen, or it is lost before the dark hall)
+    { const m = this.strap.mesh.material as THREE.MeshStandardNodeMaterial, dry = float(1).sub(this.strap.wet as never) as any; m.emissiveNode = vec3(0.52, 0.47, 0.38).mul(dry.mul(dry)).add(vec3(0.028, 0.042, 0.062).mul(float(1).sub(dry) as never)); m.needsUpdate = true; }
     const pos: number[] = [], idx: number[] = [], uv: number[] = [], T = 3.4, M = 72;
     for (let i = 0; i <= M; i++) { const u = i / M, a = u * T * Math.PI * 2, y = 0.3 + u * 0.36, r = 0.03 + 0.012 * Math.sin(u * Math.PI); for (const k of [-0.042, 0.042]) { pos.push(Math.cos(a) * r, y + k, Math.sin(a) * r * 0.8); uv.push(k > 0 ? 1 : 0, u * 2.4); } if (i < M) { const j = i * 2; idx.push(j, j + 1, j + 2, j + 2, j + 1, j + 3); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();

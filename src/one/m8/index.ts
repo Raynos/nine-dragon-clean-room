@@ -82,6 +82,8 @@ const shek: Beat = ({ game, fresh, tries }) => {
   // (his entrance once; whoever has lost to him has seen it)
   let comes = tries ? null : new Enters(game, fight, body.body.body.sockets.gripR), ends: Ends | null = null; const first = comes; if (comes) body.holds = false;
   const playing: Playing & { readonly todo: Todo | null } = {
+    // (upright his frame lies where the raised strap goes, and the strap is what one reads: both of them stand lower in the picture)
+    get shot() { return game.camera.aspect < 1 ? { tilt: 0.1, rise: 0.5 } : {}; },
     duel: true, get hands() { return comes || ends ? 'none' as const : 'all' as const; }, skip() { if (comes) { comes.over(); fight.foe.pos.x = YARD.at.x; fight.foe.pos.z = YARD.at.z; fight.foe.facing = 0; comes = null; body.holds = true; } else if (ends) ends.t = 9; }, lens: () => comes?.lens() ?? ends?.lens() ?? null,
     get prompt() { return fight.offer; },
     get todo() { return fight.dries ? { text: 'Cut the pipe', at: fight.pipe.pos } : fight.less.lies ? { text: 'Fetch the sword', at: fight.less.lies } : null; },
