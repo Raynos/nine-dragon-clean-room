@@ -10,6 +10,7 @@ import type { Lamp } from '../look/parts/shape';
 import { max, step, uv, vec2 } from '../look/tsl';
 import type { DashData } from './dash';
 import { lanternShape, paper } from './hoops';
+import type { Load } from './porter';
 
 /** a post: where it stands, which way its arm goes, and where he comes down */
 export interface Post { id: string; at: Vec; arm: readonly [x: number, z: number]; land: Vec }
@@ -21,6 +22,7 @@ export interface RaceAt {
   /** by which post he comes up to each of the hoops; null: he runs, jumps or flies there */ by: readonly (string | null)[];
   /** a net on a scaffold, from x to x and from one height to another, across the way */ net?: { x: readonly [number, number]; low: number; high: number; z: number };
   /** air that rises while the race is on, and holds him up */ air?: { x: number; z: number; r: number; y0: number; y1: number; lift: number };
+  /** he has a pole with two full baskets on his shoulder, and what falls out costs time (porter.ts) */ load?: Load;
   /** falls before his feet at the first gold */ prize: BaseId;
 }
 /** how far up the lantern hangs (m) */
@@ -68,7 +70,7 @@ function scaffold(net: NonNullable<RaceAt['net']>): THREE.Object3D[] {
 }
 export interface RaceLook { group: THREE.Group; /** the lantern that he hooks up to next is larger, and beats; null: none */ next(id: string | null): void; draw(dt: number): void }
 export function raceLook(r: RaceAt): RaceLook {
-  const group = new THREE.Group(), glow = paper(0x5cffce, 4), one = new THREE.Mesh(lanternShape(0.34), glow); let t = 0; group.name = of(r); one.visible = false; group.add(...posts(r.posts), ...(r.net ? scaffold(r.net) : []), one);
+  const group = new THREE.Group(), glow = paper(0x5cffce, 4), one = new THREE.Mesh(lanternShape(0.34), glow); let t = 0; group.name = of(r); one.visible = false; group.add(...(r.posts.length ? posts(r.posts) : []), ...(r.net ? scaffold(r.net) : []), one);
   return { group, next(id) { const p = r.posts.find((q) => q.id === id); one.visible = !!p; if (p) { const l = lanternAt(p); one.position.set(l.x, l.y, l.z); } }, draw(dt) { t += dt; glow.power.value = 4 + 1.6 * Math.sin(t * 7); } };
 }
 export function dropLook(g: THREE.Object3D): void { g.removeFromParent(); g.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); } }); }

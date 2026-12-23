@@ -6,6 +6,7 @@ import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
 import type { Camp, Ground } from '../../zone/grounds';
 import { finds } from './finds';
+import { PORTERS } from './porters';
 import { ROAD } from './where';
 
 const TOLL = 'west-market.toll', LOADS = 'west-market.loads', PATROL = 'west-market.patrol', PI = Math.PI;
@@ -39,7 +40,7 @@ export const zone: Ground = {
   rares: [
     // (he runs up to 17 m from there; the patrol comes by, so the two take turns)
     { id: 'next-week', name: 'Next Week', from: 0, to: 24, days: 6, at: ['shutter'], level: 3, foe: { kind: 'cleaver_boy', variant: 'next_week', facing: 0 }, spots: { shutter: { x: -197.7, y: ROAD + 0.05, z: 44.6 } } },
-  ], finds,
+  ], finds, races: [PORTERS],
   jobs: [
     { id: 'west-market.free-bridge', name: 'Nobody pays here', text: 'Beat the gang at the bridge', of: 3, counts: from(TOLL), at: at(toll, 0, 0) },
     { id: 'west-market.whole-loads', name: 'Hands off the loads', text: 'Beat the men who empty them', of: 3, counts: from(LOADS), at: at(loads, 0, 0) },

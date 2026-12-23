@@ -11,3 +11,5 @@
 .racing :is(.mmo-track, .mmo-plate, .mmo-sign, .mmo-pointer.foe, .mmo-pointer.side) { display: none; }
 /* (lying, a phone has the clock where his button is: that goes under it) */
 @media (max-height: 480px) { .racing .hint-box { top: calc(118px + env(safe-area-inset-top)); } }
+/* (his hands are full: no blows, and the baskets hang where their bar is) */
+.carrying :is(.mmo-bar, .mmo-xp) { display: none; }

@@ -26,23 +26,24 @@ const rod = (from: Vec, to: Vec, thick: number, m: THREE.Material): THREE.Mesh =
 };
 
 export class Hoops {
-  readonly group = new THREE.Group(); private readonly rings: { ring: THREE.Group; lamps: THREE.InstancedMesh; state: State | null; hit: number; at: number[] }[] = []; private t = 0;
+  readonly group = new THREE.Group(); private readonly rings: { ring: THREE.Group; lamps: THREE.InstancedMesh; state: State | null; hit: number; at: number[]; legs: THREE.Mesh[] }[] = []; private t = 0;
   private readonly paper = Object.fromEntries((Object.keys(LIT) as State[]).map((k) => [k, paper(LIT[k].colour, LIT[k].glow)])) as Record<State, ReturnType<typeof paper>>;
-  constructor(all: readonly HoopAt[]) {
+  /** `ahead`: only so many are up at a time, the next one and those after it; the last one stands there when nobody races */
+  constructor(private readonly all: readonly HoopAt[], private readonly ahead = Infinity) {
     const cane = new THREE.MeshStandardNodeMaterial(CANE), wire = new THREE.MeshStandardNodeMaterial(WIRE), lantern = lanternShape(0.15), m = new THREE.Matrix4(); this.group.name = 'hoops of a race';
     for (const [n, h] of all.entries()) {
       // (a course that ends where it began has one hoop there, not two)
       const one = all.findIndex((o) => same(o.at, h.at)); if (one < n) { this.rings.find((r) => r.at.includes(one))!.at.push(n); continue; }
       const ring = new THREE.Group(), hoop = new THREE.Mesh(new THREE.TorusGeometry(h.wide, 0.05, 8, 44), cane); hoop.castShadow = true; ring.add(hoop);
       const lamps = new THREE.InstancedMesh(lantern, this.paper.later, LANTERNS); for (let i = 0; i < LANTERNS; i++) { const a = (i + 0.5) / LANTERNS * Math.PI * 2; lamps.setMatrixAt(i, m.makeTranslation(Math.cos(a) * (h.wide + 0.13), Math.sin(a) * (h.wide + 0.13), 0)); } lamps.frustumCulled = false; ring.add(lamps);
-      ring.position.set(h.at.x, h.at.y, h.at.z); ring.rotation.y = h.yaw; this.group.add(ring); this.rings.push({ ring, lamps, state: null, hit: 0, at: [n] });
+      ring.position.set(h.at.x, h.at.y, h.at.z); ring.rotation.y = h.yaw; this.group.add(ring); this.rings.push({ ring, lamps, state: null, hit: 0, at: [n], legs: [] }); const { legs } = this.rings.at(-1)!;
       const out = (s: number, up: number): Vec => ({ x: h.at.x + Math.cos(h.yaw) * h.wide * s, y: h.at.y + up, z: h.at.z - Math.sin(h.yaw) * h.wide * s });
-      if (h.foot !== undefined) for (const s of [-1, 1]) { const top = out(s * 0.92, 0.35), foot = { ...out(s * 1.12, 0), y: h.foot }; this.group.add(rod(foot, top, 0.045, cane)); }
+      if (h.foot !== undefined) for (const s of [-1, 1]) { const top = out(s * 0.92, 0.35), foot = { ...out(s * 1.12, 0), y: h.foot }; const leg = rod(foot, top, 0.045, cane); legs.push(leg); this.group.add(leg); }
       if (h.wire) for (const s of [-1, 1]) this.group.add(rod({ ...out(s * h.wire / h.wide, h.wide + 0.9) }, out(s * 0.7, h.wide * 0.714), 0.016, wire));
     }
   }
   /** `next`: how many of them he has behind him. Null: nobody races, and they only glow */
-  show(next: number | null): void { this.rings.forEach((r) => { const s: State = next === null || r.at.some((i) => i > next) && !r.at.includes(next) ? 'later' : r.at.includes(next) ? 'next' : 'done'; if (s === r.state) return; if (s !== 'next' && r.state === 'next' && next !== null) r.hit = 1; r.state = s; r.lamps.material = this.paper[s]; }); }
+  show(next: number | null): void { this.rings.forEach((r) => { const up = this.ahead === Infinity || (next === null ? r.at.includes(this.all.length - 1) : r.at.some((i) => i >= next && i < next + this.ahead)); r.ring.visible = up; for (const l of r.legs) l.visible = up; const s: State = next === null || r.at.some((i) => i > next) && !r.at.includes(next) ? 'later' : r.at.includes(next) ? 'next' : 'done'; if (s === r.state) return; if (s !== 'next' && r.state === 'next' && next !== null) r.hit = 1; r.state = s; r.lamps.material = this.paper[s]; }); }
   draw(dt: number): void {
     this.t += dt; this.paper.next.power.value = LIT.next.glow * (1 + 0.35 * Math.sin(this.t * 7));
     // (the one he has just gone through jumps open)
