@@ -14,6 +14,9 @@ export interface Man { readonly alive: boolean; readonly awake: boolean; readonl
 export interface Street { readonly at: V; readonly foes: readonly Man[]; /** a talk, a film or a cover */ readonly quiet: boolean; /** somebody in the street says something */ readonly said?: boolean; /** something else plays a tune close by */ readonly tune?: boolean;
   /** a free place that isn't the city: no calm music and none of the city's bed, only a fight's piece */ readonly apart?: boolean }
 
+/** What the district he is in changes in the city's bed, by layer (src/zone/open/heard.ts says it, src/one/city-bed.ts hears it), and whether the bed has stepped back for a voice */
+export const HERE: { bed: Readonly<Partial<Record<string, number>>> | null; low: boolean } = { bed: null, low: false };
+
 /** s: so long a piece, so long none, and none so long when he comes in */
 export const PLAYS = 160, RESTS = 200, FIRST = 12;
 /** s after a talk or a film before it comes back: the next one may follow at once */
