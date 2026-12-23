@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 // @ts-expect-error: a tool, without types
 import { count, cutOff, lacks, sheet } from '../../tools/zone/bar.mjs';
 
-const full = { id: 'made-up', number: 5, name: 'Made Up', open: true, stops: 1, camps: 2, patrols: 1, elites: 1, rares: [], jobs: 2, quiet: 1, stories: ['one'], soon: [], shops: ['trader'], food: ['tea'], plays: ['race'], views: 1, finds: 6, ways: ['a', 'b'], people: 12, hours: 3, missions: [], head: 'closed', reach: 0, reached: true, wrong: [] };
+const full = { id: 'made-up', number: 5, name: 'Made Up', open: true, stops: 1, camps: 2, patrols: 1, elites: 1, rares: [], jobs: 2, quiet: 1, stories: ['one'], soon: [], shops: ['trader'], food: ['tea'], plays: ['race'], views: 1, finds: 6, ways: ['a', 'b'], later: [], people: 12, hours: 3, missions: [], head: 'closed', reach: 0, reached: true, wrong: [] };
 
 it('finds nothing missing for "open" where the plan\'s whole list is there', () => { expect(lacks(full)[0]).toEqual([]); });
 it('says how many are missing, and which story is only still shut', () => {
@@ -15,6 +15,14 @@ it('asks no gangs of the square and the Night Market, and no head of the square'
   const bare = { ...full, camps: 0, patrols: 0, elites: 0 };
   for (const number of [1, 14]) expect(lacks({ ...bare, number })[0]).toEqual([]);
   expect(lacks({ ...bare, number: 1, head: null })[1].join()).not.toMatch(/head|camp/); expect(lacks({ ...bare, number: 14 })[1].join()).toMatch(/its head/);
+});
+it('asks one way of First Station and no story of the Night Market, and says why', () => {
+  const one = { ...full, number: 13, ways: ['a'] }, none = { ...full, number: 14, stories: [] };
+  for (const d of [one, none]) { expect(lacks(d)[0]).toEqual([]); expect(lacks({ ...d, number: 5 })[0]).toHaveLength(1); }
+  expect(lacks({ ...one, ways: [] })[0]).toEqual(['way in on foot']); expect(sheet(one)).toMatch(/agreed .*one way/); expect(sheet(none)).toMatch(/agreed .*no side story/);
+});
+it('names a way that a later mission opens, and does not count it', () => {
+  const d = { ...full, ways: ['a'], later: ['b (after mission 17)'] }; expect(lacks(d)[0]).toEqual(['1 way in on foot']); expect(sheet(d)).toMatch(/not counted yet: b \(after mission 17\)/);
 });
 it('says when a district could not be read whole', () => { expect(sheet({ ...full, wrong: ['no such file'] })).toMatch(/could not be read.*no such file/); });
 it('says when nobody can get to an open district, or not yet', () => {

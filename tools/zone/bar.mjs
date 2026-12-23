@@ -3,7 +3,7 @@
 //
 //   node tools/zone/bar.mjs                  all 24 (5 s of work; up to 30 s on a full machine)
 //   node tools/zone/bar.mjs black-streets    one of them, or several
-//   --after 12                               as it is after mission 12. Left out: after mission 6
+//   --after 12                               as it is after mission 12. Left out: after the last one that players are led to
 //   --json                                   the numbers, for another script
 // REACH: a district that is open and that nobody can get to. That one is a fault, and tests/zone/bar.test.ts is red as long as it lasts.
 //
@@ -21,13 +21,18 @@ const HEADS = { 2: 'luk', 3: 'rail-king', 4: 'kang', 5: 'madam-rain', 6: 'forema
 /** the square is home: no gangs and no head. The Night Market's gangs and head come at levels 19 to 20 */
 const HOMELY = 1, PEACE = new Set([HOMELY, 14]);
 
+/** Of these the plan asks less, as decided on 23 December 2026: so much is enough, and why. It is printed with the district, so that nobody takes it for forgotten */
+export const AGREED = {
+  13: { ways: 1, why: 'one way on foot is enough. The station is a secret, behind the warm wall; its second way, mission 11\'s path, comes with the next join of the city' },
+  14: { stories: 0, why: 'no side story is asked. The script gives it none; it gets a small evening happening of its own instead, which is not counted here' },
+};
 /** what is missing, from the numbers alone: [for "open", for "finished"] */
 export function lacks(d) {
-  const open = [], end = [], want = (list, has, least, what, many = `${what}s`) => { if (has < least) list.push(least === 1 ? what : `${least - has} ${least - has === 1 ? what : many}`); };
+  const less = AGREED[d.number] ?? {}, open = [], end = [], want = (list, has, least, what, many = `${what}s`) => { if (has < least) list.push(least === 1 ? what : `${least - has} ${least - has === 1 ? what : many}`); };
   if (!d.open) open.push('it is shut');
-  want(open, d.ways.length, 2, 'way in on foot', 'ways in on foot'); want(open, d.stops, 1, 'travel stop');
+  want(open, d.ways.length, less.ways ?? 2,'way in on foot', 'ways in on foot'); want(open, d.stops, 1, 'travel stop');
   if (!PEACE.has(d.number)) { want(open, d.camps, 2, 'camp'); want(open, d.patrols, 1, 'patrol that walks'); want(open, d.elites + d.rares.length, 1, 'elite or rare'); }
-  want(open, d.stories.length, 1, d.soon.length ? `side story (still shut: ${d.soon.join(', ')})` : 'side story'); want(open, d.jobs, 2, 'contract');
+  want(open, d.stories.length, less.stories ?? 1,d.soon.length ? `side story (still shut: ${d.soon.join(', ')})` : 'side story'); want(open, d.jobs, 2, 'contract');
   want(open, d.shops.length, 1, 'shop'); want(open, d.food.length, 1, 'place to eat'); want(open, d.plays.length, 1, d.quiet ? 'thing to do without fighting (it has only contracts)' : 'thing to do without fighting');
   want(open, d.views, 1, 'viewpoint'); want(open, d.finds, 6, 'find'); if (d.hours !== null) want(open, d.hours, 1, 'people who come and go by the hour');
   if (d.share) end.push(...d.share); else {
@@ -46,11 +51,11 @@ export function sheet(d) {
   return [`D${d.number} ${d.name} (${d.id}), ${d.open ? 'open' : 'shut'}`, ...(cutOff(d) ? [`  ${cutOff(d)}`] : []),
     `  there      ${[n(d.camps, 'camp'), n(d.patrols, 'patrol'), n(d.elites, 'gang with an elite', 'gangs with an elite'), n(d.jobs, 'contract'), n(d.views, 'viewpoint'), n(d.finds, 'find')].join(', ')}`,
     `             rares: ${list(d.rares)}; stories: ${list(d.stories)}`, `             shops: ${list(d.shops)}; food: ${list(d.food)}; to do: ${list(d.plays)}`,
-    `             on foot to: ${list(d.ways)}`, `             people: ${d.hours === null ? 'its own crowd, not counted' : `${d.people}, ${d.hours} of them by the hour`}; missions begin or end: ${list(d.missions)}`,
-    `  for open   ${open.length ? open.join('; ') : 'nothing that can be counted'}`, `  finished   ${end.length ? end.join('; ') : 'nothing that can be counted'}`, ...d.wrong.map((w) => `  !          could not be read, so the lists above say too much: ${w}`)].join('\n');
+    `             on foot to: ${list(d.ways)}${d.later.length ? `; not counted yet: ${d.later.join(', ')}` : ''}`, `             people: ${d.hours === null ? 'its own crowd, not counted' : `${d.people}, ${d.hours} of them by the hour`}; missions begin or end: ${list(d.missions)}`,
+    `  for open   ${open.length ? open.join('; ') : 'nothing that can be counted'}`, ...(AGREED[d.number] ? [`  agreed     ${AGREED[d.number].why}`] : []), `  finished${end.length ? end.join('; ') : 'nothing that can be counted'}`, ...d.wrong.map((w) => `  !          could not be read, so the lists above say too much: ${w}`)].join('\n');
 }
 
-/** The game's files, read by Vite: this runs in its hands, not in Node's, and all of it while it is being loaded. `n`: the last mission he has done */
+/** The game's files, read by Vite: this runs in its hands, not in Node's, and all of it while it is being loaded. `n`: the last mission he has done, `last`: the last one that players are led to */
 const READER = `
 const at = (p) => p.split('/').at(-2), byId = (all) => Object.fromEntries(Object.entries(all).map(([p, get]) => [at(p), get]));
 const zones = byId(import.meta.glob('/src/districts/*/zone.ts')), peoples = byId(import.meta.glob('/src/districts/*/people.ts')), windows = byId(import.meta.glob('/src/districts/*/windows.ts'));
@@ -58,7 +63,7 @@ const charts = byId(import.meta.glob('/src/districts/*/chart.json', { eager: tru
 import { EVERY, settle } from '/src/zone/city/district.ts';
 import { locked } from '/src/zone/city/edge.ts';
 import { eliteOf } from '/src/zone/grounds.ts';
-async function read(n, text, bare) {
+async function read(n, last, text, bare) {
   const by = (k) => (m) => Number(m.slice(1)) <= k, done = by(n); settle(done); const wrong = {}, tell = (id, e) => { (wrong[id] ??= []).push(String(e?.message ?? e).split('\\n')[0].slice(0, 160)); };
   const cards = EVERY.filter((c) => c.number > 0), whole = (id) => { const c = cards.find((x) => x.id === id); return c ? c.partOf ?? c.id : id; }, of = Object.fromEntries(cards.map((c) => [c.id, c])), grounds = {};
   await Promise.allSettled((bare ? [zones] : [zones, peoples, stories, missions]).flatMap((all) => Object.values(all).map((get) => get())));
@@ -89,13 +94,15 @@ async function read(n, text, bare) {
     for (const a of there) for (const b of Object.keys(joins[a] ?? {})) there.add(b.replace(' (a door)', ''));
     for (const a of there) reach[a] ??= k; if (k === n) now = there;
   }
-  settle(done); const joins = walks(done);
+  // (a way that a mission opens counts once players are led to that mission, whatever state is asked for; until then it is named beside the others)
+  settle(done); const free = by(Math.min(n, last)), joins = walks(free), later = {};
+  for (const c of cards.filter((x) => x.open)) for (const w of c.ways ?? []) if (locked(w, free) && of[w.to]?.open) for (const [a, b] of [[whole(c.id), whole(w.to)], [whole(w.to), whole(c.id)]]) if (a !== b && !joins[a]?.[b]) (later[a] ??= {})[b + ' (after mission ' + w.until.slice(1) + ')'] = 1;
   const told = {}, soon = {}, count = {};
   if (!bare) for (const [p, get] of Object.entries(stories)) try { const { story: s } = await get(); ((s.untried ? soon : told)[whole(at(p))] ??= []).push(s.quest); } catch (e) { tell(whole(at(p)), e); }
   if (!bare) for (const [p, get] of Object.entries(missions)) try { const { zone: z } = await get(), m = /m\\d+/.exec(p)[0]; for (const [how, q] of [['begins', z.begins], ['ends', z.ends]]) if (q) { const spot = q.at ?? q.spot, id = whole(q.place === 'city' ? spot.split('/')[0] : q.place); (count[id] ??= []).push(m + ' ' + how); } } catch (e) { tell('missions', e); }
   const out = [];
   for (const c of cards.filter((x) => !x.partOf)) {
-    const parts = cards.filter((x) => whole(x.id) === c.id), use = c.open ? parts.filter((x) => x.open) : parts, d = { id: c.id, number: c.number, name: c.name, open: !!c.open, reach: reach[c.id] ?? null, reached: now.has(c.id), stops: 0, camps: 0, patrols: 0, elites: 0, rares: [], jobs: 0, quiet: 0, stories: told[c.id] ?? [], soon: soon[c.id] ?? [], shops: [], food: [], plays: [], views: 0, finds: 0, ways: Object.keys(joins[c.id] ?? {}).filter((w, _, all) => !all.some((q) => w === q + ' (a door)')).sort(), people: 0, hours: 0, missions: count[c.id] ?? [], marks: [], wrong: wrong[c.id] ?? [] };
+    const parts = cards.filter((x) => whole(x.id) === c.id), use = c.open ? parts.filter((x) => x.open) : parts, d = { id: c.id, number: c.number, name: c.name, open: !!c.open, reach: reach[c.id] ?? null, reached: now.has(c.id), stops: 0, camps: 0, patrols: 0, elites: 0, rares: [], jobs: 0, quiet: 0, stories: told[c.id] ?? [], soon: soon[c.id] ?? [], shops: [], food: [], plays: [], views: 0, finds: 0, ways: Object.keys(joins[c.id] ?? {}).filter((w, _, all) => !all.some((q) => w === q + ' (a door)')).sort(), later: Object.keys(later[c.id] ?? {}).sort(), people: 0, hours: 0, missions: count[c.id] ?? [], marks: [], wrong: wrong[c.id] ?? [] };
     for (const x of use) {
       const z = grounds[x.id], names = new Set([...Object.keys(x.spots), ...Object.keys(z?.spots ?? {})]), has = (i, always) => names.has(i) && (always || names.has(i + '-keeper') || (z.keepers ?? []).includes(i));
       d.stops += stopsOf(x).length; d.marks.push(...names); if (windows[x.id]) d.plays.push('windows'); if (errands[x.id]?.length) d.plays.push('errand');
@@ -114,9 +121,10 @@ async function read(n, text, bare) {
 }`;
 
 /** `bare`: only what stands on the cards, charts and zones, in half the time */
-export async function count(after = 6, bare = false) {
+export async function count(asked, bare = false) {
   const { runnerImport } = await import('vite'), has = (path) => existsSync(join(HOME, path)), text = (path) => (has(path) ? readFileSync(join(HOME, path), 'utf8') : '');
-  const mine = { name: 'bar', enforce: 'pre', /* (some of a story's files bring a style sheet, which only a page can read) */ resolveId: (id) => (id === 'virtual:bar' ? '\0bar.js' : /\.css(\?|$)/.test(id) ? '\0none.js' : undefined), load: (id) => (id === '\0none.js' ? 'export default "";' : id === '\0bar.js' ? `${READER}\nexport const answer = await read(${Number(after)}, ${JSON.stringify(text('src/districts/dragon-gate/look.ts'))}, ${!!bare});` : undefined) };
+  const seen = /\bSEEN\b[^=]*=\s*\[([^\]]*)\]/.exec(text('pages/one/missions.ts'))?.[1].match(/\d+/g); if (!seen) throw new Error('pages/one/missions.ts no longer says in SEEN how far players are led'); const last = Math.max(...seen.map(Number)), after = asked ?? last;
+  const mine = { name: 'bar', enforce: 'pre', /* (some of a story's files bring a style sheet, which only a page can read) */ resolveId: (id) => (id === 'virtual:bar' ? '\0bar.js' : /\.css(\?|$)/.test(id) ? '\0none.js' : undefined), load: (id) => (id === '\0none.js' ? 'export default "";' : id === '\0bar.js' ? `${READER}\nexport const answer = await read(${Number(after)}, ${last}, ${JSON.stringify(text('src/districts/dragon-gate/look.ts'))}, ${!!bare});` : undefined) };
   const { module } = await runnerImport('virtual:bar', { root: HOME, configFile: false, logLevel: 'silent', plugins: [mine] }), { cards, wrong } = module.answer;
   let share = null;
   for (const d of cards) {
@@ -125,14 +133,14 @@ export async function count(after = 6, bare = false) {
     const head = HEADS[d.number], part = text(`src/zone/open/${head}.ts`); d.head = !head ? null : part && !/\bclosed: true\b/.test(part) && d.marks.includes(head) ? 'open' : part ? 'closed' : has(`src/foes/bosses/${head}.ts`) ? 'rules' : has(`src/foes/bosses/${head}-body.ts`) ? 'body' : 'none'; delete d.marks;
     if (has(`districts/${d.id}/share.json`)) { share ??= { ...await import('../shares.mjs'), ...await import('../../src/zone/share.ts') }; const { shares, known } = await share.look(), s = shares.find((x) => x.id === d.id); if (s) d.share = Object.values(share.missing(s, known)).flat(); }
   }
-  return { cards, wrong };
+  return { cards, wrong, after };
 }
 
 if (import.meta.main) {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' }, after: { type: 'string', default: '6' } } }), { cards, wrong } = await count(Number(values.after)), strange = positionals.filter((id) => !cards.some((d) => d.id === id));
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' }, after: { type: 'string' } } }), { cards, wrong, after } = await count(values.after && Number(values.after)), strange = positionals.filter((id) => !cards.some((d) => d.id === id));
   const some = cards.filter((d) => !positionals.length || positionals.includes(d.id));
   if (values.json) console.log(JSON.stringify(some, null, 1)); else {
-    if (some.length) console.log(`After mission ${values.after}, with the open edits of this folder.\n\n${some.map(sheet).join('\n\n')}\n\n${NOT}`);
+    if (some.length) console.log(`After mission ${after}, with the open edits of this folder.\n\n${some.map(sheet).join('\n\n')}\n\n${NOT}`);
     if (some.length > 1) console.log(`Open, and nobody can get there: ${some.filter(cutOff).map((d) => (d.reach === null ? d.name : `${d.name} (before mission ${d.reach})`)).join(', ') || 'none'}.`);
     if (some.length > 1) console.log(`Nothing countable missing for "open": ${some.filter((d) => !lacks(d)[0].length).map((d) => d.name).join(', ') || 'none'}.`);
     for (const w of wrong) console.log(`! missions: ${w}`);
