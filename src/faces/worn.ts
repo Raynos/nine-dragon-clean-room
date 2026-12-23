@@ -94,6 +94,9 @@ export class Worn {
   /** the piece she cuts out, in the world, where it is at this moment; whoever asks adds it to the scene and moves it. Ask once while loading, so that it is ready to be drawn; asked again, the same piece is back in its place */
   slice(): THREE.Group { this.set(this.people[0]); return this.people[0].slice(); }
 
+  /** a piece that hangs on the head, in the head's own measure (a false beard): on it in every size at once. What comes back puts it on and takes it off */
+  hang(piece: THREE.Object3D): (on: boolean) => void { const all = this.people.map((p) => { const c = piece.clone(); p.skull.add(c); return c; }); return (on) => { for (const c of all) c.visible = on; }; }
+
   /** the body's own head and hat are not drawn any more */
   private takeOff(): void {
     this.old = false; if (this.tone) dye(this.body, this.tone);

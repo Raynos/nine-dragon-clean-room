@@ -5,6 +5,8 @@ import { create, type Hero } from '../../src/hero/hero';
 import type { Outfit } from '../../src/hero/garments';
 import type { HeroState } from '../../src/hero/state';
 import { Worn } from '../../src/faces/worn';
+import { falseBeard } from '../../src/faces/false-beard';
+import { paperCap } from '../../src/faces/paper-cap';
 import type { GangRole } from '../../src/hero/gang';
 import { FONG } from '../../src/one/folk';
 import { FEI, RAIL_KING, SOUP, THIEVES } from '../../src/one/m2/folk';
@@ -13,6 +15,7 @@ import { KANG } from '../../src/one/m3/kang-look';
 import { RAIN, YUN } from '../../src/one/m4/folk';
 import { WU_ROLE } from '../../src/one/m5-folk';
 import { LUK, TSANG } from '../../src/foes/bosses/bodies';
+import { SHEK } from '../../src/foes/bosses/shek-body';
 import { COLLECTOR } from '../../src/foes/bosses/elites';
 import { SPEARS } from '../../src/foes/clips/gatemen';
 import { GANG } from '../../src/hero/gang';
@@ -37,6 +40,8 @@ const plain = (seed: number, like: GangRole, params: GangRole['params'], col: [n
 Object.assign(ROLES, { neighbour: plain(71, M3.mother, { age: 50, height: 1.6, build: .15 }, [.07, .11, .2]), 'miss-fu': plain(72, M3.mother, { age: 38, height: 1.64, build: -.4 }, [.16, .16, .17]),
   'mr-fu': plain(73, M3.father, { age: 76, height: 1.66, build: -.4 }, [.04, .042, .05]), tung: plain(74, M3.father, { age: 45, height: 1.7, build: .7 }, [.02, .09, .06]),
   luk: LUK, tsang: TSANG, gao: plain(75, M3.father, { age: 62, height: 1.7, build: -.4 }, [.2, .2, .21]), 'green-woman': plain(76, M3.mother, { age: 38, height: 1.62, build: -.5 }, [.02, .07, .04]),
+  shek: SHEK, 'su-wan': plain(77, M3.mother, { age: 48, height: 1.62, build: -.5 }, [.12, .02, .02]), officer: plain(78, M3.father, { age: 40, height: 1.75, build: .2 }, [.05, .06, .08]),
+  'eldest-girl': plain(79, M3.boy, { age: 9, height: 1.29 }, [.2, .05, .045]), cheung: plain(80, M3.father, { age: 44, height: 1.74, build: .5 }, [.12, .1, .07]), nam: plain(81, M3.father, { age: 17, height: 1.7, build: -.6 }, [.08, .08, .07]),
   /* with ?old: gangs that keep the head they are made with */ spear: SPEARS[0], collector: COLLECTOR, cleaver: GANG.cleaver_boy[0] });
 /** the lamps of light.ts are set for a head that stands in the middle */
 const DOWN = -1.64;
@@ -51,6 +56,8 @@ export async function openBody(canvas: HTMLCanvasElement, ask: URLSearchParams):
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 60), lights = new Lights(renderer, scene, 1024);
   const people: Hero[] = Array.from({ length: Number(ask.get('many') ?? 1) }, (_, i) => { const role = ROLES[ask.get('who') ?? '']; const h = role ? create(role.params, role.seed, 'hero', { outfit: { ...role.outfit, held: null, ...(ask.has('hatless') ? { hat: null } : {}) } }) : ask.get('who') === 'zhen' ? create(HER.params, 701, 'hero', { outfit: HER.outfit }) : ask.get('who') === 'ho' ? create(HO.params, 31, 'hero', { outfit: HO.outfit }) : create({}, 1, ask.has('phone') ? 'heroPhone' : 'hero'); h.group.name = `him ${i}`; scene.add(h.group); return h; });
   const worn = ask.has('old') ? [] : await Promise.all(people.map((h) => Worn.on(h, ask.get('who') ?? 'ren-tao', { close: ask.has('close'), keep: ask.has('keep') })));
+  if (ask.has('beard')) for (const w of worn) w.hang(falseBeard());
+  if (ask.has('cap')) for (const w of worn) w.hang(paperCap());
   const now = { does: ask.get('does') ?? 'stand', turn: Number(ask.get('turn') ?? 0), far: Number(ask.get('far') || 3), high: 1.45, aim: 1.35, fov: 40, light: (ask.get('light') ?? 'lamp') as keyof typeof RIGS, /** both hands behind the back, one of them: her duel */ tied: ask.has('tied'), /** his hat before the cut */ whole: !ask.has('cut') };
   const light = (): void => { const k = now.light in RIGS ? now.light : 'lamp'; lights.set(RIGS[k]); };
   light();
