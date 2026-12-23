@@ -13,7 +13,7 @@ export const card: Card = {
   // (a bicycle rack of the city that `covers` hides all but one bar of)
   unpainted: [{ min: { x: 172.2, y: 250.5, z: -34 }, max: { x: 173.2, y: 251.25, z: -33 } }],
   // (behind both ends the road goes on, not dressed yet: names of districts that do not exist keep them closed)
-  stops: { travel: 'East Cliff' }, walk: [ROAD, UNDER], ways: [{ at: { x: 198.1, y: 250.12, z: 57 }, facing: 0.29, wide: 13.8, high: 4, over: 4, to: 'station-road-south' }, { at: { x: 141.33, y: 250.12, z: -48.17 }, facing: -2.35, wide: 8.4, high: 4, over: 4, to: 'station-road-north' }, { at: { x: 188.05, y: 260.1, z: -18.24 }, facing: -1.32, wide: 3, high: 2.7, over: 4, to: 'station-road-above' },
+  open: true, stops: { travel: 'East Cliff' }, walk: [ROAD, UNDER], ways: [{ at: { x: 198.1, y: 250.12, z: 57 }, facing: 0.29, wide: 13.8, high: 4, over: 4, to: 'station-road-south' }, { at: { x: 141.33, y: 250.12, z: -48.17 }, facing: -2.35, wide: 8.4, high: 4, over: 4, to: 'station-road-north' }, { at: { x: 188.05, y: 260.1, z: -18.24 }, facing: -1.32, wide: 3, high: 2.7, over: 4, to: 'station-road-above' },
     // (the porters' stair behind the hall's back door goes to the platform, which is bare)
     { at: { x: 197.99, y: 251.4, z: 12.55 }, facing: 0, wide: 1.9, high: 2.7, over: 4, to: 'station-road-platform' },
     // (the outside stair to the upper gallery beside the shops, which is bare too)
