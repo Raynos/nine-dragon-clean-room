@@ -3,6 +3,7 @@
 import { hash2 } from '../../core/rng';
 import { WARM, balcony, door, shop, window } from '../../look/parts/parts';
 import { ROOMS } from '../../look/parts/panes';
+import type { Lamp } from '../../look/parts/shape';
 import type { Set4 } from '../../one/m4/build';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
 import { BOARD, BUNKS, CABLE, DOORS, FLOOR as F, FORE, HALL, HALF, PHONE, PIERS, ROOF, ROWS, SHOPS, TABLE } from './where';
@@ -11,12 +12,9 @@ const STONE: Paint = { scan: 'concrete-cast', tint: [0.86, 0.74, 0.58], wet: 0.1
 const PAVING: Paint = { ...P.paving, tint: [0.72, 0.66, 0.56], wet: 0.25 }, TREAD: Paint = { ...P.paving, tint: [0.86, 0.79, 0.66], wet: 0.1 }, BRONZE: Paint = { scan: 'plain', tint: [0.36, 0.2, 0.08], metal: 1, wet: 0.5 }, RUBBER: Paint = { scan: 'plain', tint: [0.035, 0.033, 0.03], wet: 0.35 };
 const BULB: Paint = { scan: 'plain', tint: WARM, glow: 0.8 }, SACK: Paint = { scan: 'plain', tint: [0.42, 0.34, 0.22] }, BOWL: Paint = { ...P.counter, tint: [0.85, 0.88, 0.86] }, SOUP: Paint = { scan: 'plain', tint: [0.3, 0.14, 0.04], wet: 1 }, STICK: Paint = { scan: 'plain', tint: [0.3, 0.13, 0.06] };
 const CLOTHS: readonly (readonly [number, number, number])[] = [[0.42, 0.1, 0.07], [0.12, 0.22, 0.3], [0.5, 0.42, 0.28], [0.14, 0.26, 0.18], [0.5, 0.28, 0.1]];
-/** seen, and dark behind it: the city has it solid already */
-const SEEN = { ghost: true } as const;
-
-/** walls, roof, piers, floors and steps */
-export function stone(s: Set4): void {
-  const { x0, x1, z0, z1 } = HALL, w = (a: number, b: number, y0: number, y1: number, c: number, d: number, p: Paint = STONE): void => s.box(a, b, y0, y1, c, d, p, SEEN);
+/** walls, roof, piers, floors and steps. `alone`: the hall stands somewhere without the city, which has all of this solid already */
+export function stone(s: Set4, alone = false): void {
+  const SEEN = { ghost: !alone }, { x0, x1, z0, z1 } = HALL, ground = (a: V3, b: V3, paint: Paint): void => { s.box(a[0], b[0], a[1], b[1], a[2], b[2], paint, { ...SEEN, tone: 'floor', clear: true }); }, w = (a: number, b: number, y0: number, y1: number, c: number, d: number, p: Paint = STONE): void => s.box(a, b, y0, y1, c, d, p, SEEN);
   // (each long wall in two layers: the lower one stands behind the shops and the bunks)
   w(x0 - 1.4, x0 - 0.8, F - 0.3, F + 3.4, z0 - 1.2, z1 + 1.2, ROCK); w(x0 - 1.2, x0, F + 3.4, ROOF, z0 - 1.2, z1 + 1.2); w(x1 + 0.8, x1 + 1.4, F - 0.3, F + 3.4, z0 - 2.4, z1 + 1.2, ROCK); w(x1, x1 + 1.2, F + 3.4, ROOF, z0 - 2.4, z1 + 1.2);
   let at: number = z0; for (const [side, list] of [[-1, SHOPS.west], [1, SHOPS.east]] as const) {
@@ -28,10 +26,10 @@ export function stone(s: Set4): void {
   w(x0 - 1.2, FORE.x1 + 0.4, ROOF, ROOF + 0.6, FORE.z0 - 1, z1 + 1.2, ROCK);
   // rock at both sides of the nave's end, where the city has none: solid too
   s.box(FORE.x0 - 1.2, FORE.x0 - 0.02, F - 2, ROOF, FORE.z0 - 3.6, z0 - 1.2, ROCK); s.box(FORE.x1 + 0.02, FORE.x1 + 1.2, F - 2, ROOF, FORE.z0 - 3.6, FORE.z1 + 1.2, ROCK);
-  for (const x of ROWS) for (const z of PIERS) pier(s, x, z); for (const x of [-68.6, -59.5, -46.5, -37.4]) pier(s, x, -51.75);
-  s.shape.box([x0, F - 0.4, z0], [x1, F, 0], PAVING); s.shape.box([FORE.x0, F - 0.4, FORE.z0 - 1], [FORE.x1, F, z0], PAVING); s.shape.box([-63.4, F - 0.4, 0], [x1, F, z1 + 1.2], PAVING);
-  for (let i = 0; i < 17; i++) { const y = F + (2.8 / 17) * (i + 1); s.shape.box([x0, y - 0.3, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.34 + 0.3 * i : z1], TREAD); s.shape.box([-63.42, F, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.32 + 0.3 * i : z1], STONE); }
-  for (let i = 0; i < 17; i++) { const y = 10 + (2.9 / 17) * (i + 1), z = 6 + (4.8 / 17) * i; s.shape.box([-77.5, y - 0.3, z], [-72.5, y, i < 16 ? z + 0.3 : 12], TREAD); }
+  for (const x of ROWS) for (const z of PIERS) pier(s, x, z, alone); for (const x of [-68.6, -59.5, -46.5, -37.4]) pier(s, x, -51.75, alone);
+  ground([x0, F - 0.4, z0], [x1, F, 0], PAVING); ground([FORE.x0, F - 0.4, FORE.z0 - 1], [FORE.x1, F, z0], PAVING); ground([-63.4, F - 0.4, 0], [x1, F, z1 + 1.2], PAVING);
+  for (let i = 0; i < 17; i++) { const y = F + (2.8 / 17) * (i + 1); ground([x0, y - 0.3, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.34 + 0.3 * i : z1], TREAD); s.shape.box([-63.42, F, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.32 + 0.3 * i : z1], STONE); }
+  for (let i = 0; i < 17; i++) { const y = 10 + (2.9 / 17) * (i + 1), z = 6 + (4.8 / 17) * i; ground([-77.5, y - 0.3, z], [-72.5, y, i < 16 ? z + 0.3 : 12], TREAD); }
   // the wooden wall with Captain Yip's doors, standing open to this side: not where the city has them, so that he looks down the tables from them
   const wood = (a: number, b: number, y0: number, y1: number): void => { for (let x = a; x < b - 0.01; x += 0.62) s.box(x, Math.min(b, x + 0.6), y0, y1, -59.4, -58.6 + 0.06 * hash2(Math.round(x * 9), 4), { ...P.planks, tint: [0.62, 0.44, 0.28] }, SEEN); };
   const { x: d, half: o } = DOORS; wood(-69, d - o, F - 0.3, 24); wood(d + o, -37, F - 0.3, 24); wood(d - o, d + o, 10.6, 24); for (const [a, b, y] of [[-69, d - o, F - 0.3], [d + o, -37, F - 0.3], [d - o, d + o, 10.6]] as const) s.box(a, b, y, 24, -59.5, -58.5, P.planks, { unseen: true });
@@ -39,8 +37,8 @@ export function stone(s: Set4): void {
   for (const e of [-1, 1]) { const x = d + e * (o + 0.03); s.box(x - 0.06, x + 0.06, F, 10.5, -58.4, -56.7, P.red, { bevel: 0.02 }); s.shape.box([x - 0.09, F + 1, -57], [x + 0.09, F + 1.3, -56.9], P.brass); }
 }
 /** a pier, darker at its foot where hands and shoulders go by, with a stone ring at two heights */
-function pier(s: Set4, x: number, z: number): void {
-  const h = HALF; s.box(x - h, x + h, F, ROOF, z - h, z + h, STONE, { ...SEEN, bevel: 0.08 }); s.shape.box([x - h - 0.03, F, z - h - 0.03], [x + h + 0.03, F + 0.34, z + h + 0.03], FOOT, { bevel: 0.03 });
+function pier(s: Set4, x: number, z: number, alone: boolean): void {
+  const h = HALF; s.box(x - h, x + h, F, ROOF, z - h, z + h, STONE, { ghost: !alone, bevel: 0.08 }); s.shape.box([x - h - 0.03, F, z - h - 0.03], [x + h + 0.03, F + 0.34, z + h + 0.03], FOOT, { bevel: 0.03 });
   for (const y of [F + 7.4, F + 22]) s.shape.box([x - h - 0.12, y, z - h - 0.12], [x + h + 0.12, y + 0.5, z + h + 0.12], FOOT, { bevel: 0.05 });
 }
 
@@ -118,4 +116,9 @@ export function ends(s: Set4): void {
   s.shape.box([-77.7, 16.5, 6.6], [-72.3, 17.9, 6.8], { ...STONE, tint: [1, 0.88, 0.7] }, { bevel: 0.05 }); s.shape.lamp({ at: [-75, 14.4, 5.4], colour: WARM, power: 20, reach: 10, kind: 'lamp' });
   s.shape.at([-58, F, 7.1], 180, () => door(s.shape, { open: false, tint: [0.7, 0.5, 0.4], lamp: WARM }));
 }
-export const PARTS: readonly ((s: Set4) => void)[] = [stone, tables, bulbs, homes, bunks, switchboard, cable, ends];
+/** The station's full light, when the water gate opens: white, high on every pier, dark until then. `whiteness` says how bright each of them is when the whole
+ *  stands at `k`, 0 (amber, only the bulbs) to 1: it runs from the wooden doors down to the front steps */
+export const WHITE: readonly Lamp[] = [-51.75, ...PIERS].flatMap((z) => (z < HALL.z0 - 4 ? [-64, -53] : [-71.2, -63.8]).map((x): Lamp => ({ at: [x, F + 9.5, z + (z < HALL.z0 - 4 ? 0 : HALF + 0.6)], colour: [1, 0.95, 0.86], power: 90, reach: 22, kind: 'lamp' })));
+export const whiteness = (k: number, { at: [, , z] }: Lamp): number => { const [a, b] = [-51.75, PIERS[PIERS.length - 1]! + HALF + 0.6], t = (z - a) / (b - a), q = Math.min(1, Math.max(0, k * 1.25 - t) / 0.25); return q * q * (3 - 2 * q); };
+/** all of the hall, in the order of building */
+export const parts = (alone = false): readonly ((s: Set4) => void)[] => [(s) => stone(s, alone), tables, bulbs, homes, bunks, switchboard, cable, ends];
