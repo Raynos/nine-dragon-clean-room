@@ -65,7 +65,7 @@ export class Over {
   private warns(g: Seen, men: readonly Foe[], learned: Learned | null, key: (does: 'parry' | 'dodge' | 'jump') => string): void {
     const taken: { x: number; y: number; wide: number; tall: number }[] = [], w = innerWidth; let i = 0, thumb = '';
     for (const f of men) {
-      const a = f.act!.a, says = answer(g.fight, a); if (!says || i >= SIGNS) continue;
+      const a = f.act!.a, says = answer(g.fight, a, f); if (!says || i >= SIGNS) continue;
       // (a boss's: key and word, large, and what he calls the blow small under it. Once he has learned it, only that name, in the same colour)
       const boss = says[0] !== 'watch' && teaches(f, a), knows = boss && !!learned?.knows(g.fight, f, a), full = boss && !knows, does = says[0] === 'parry' || says[0] === 'hold' ? 'parry' : says[0] === 'dodge' || says[0] === 'jump' ? says[0] : null, cap = full && does ? key(does) : '', word = knows ? a.name : says[1], under = full ? a.name : ''; if (full && does && !thumb) thumb = `${does}${pressNow(g.fight, f) ? ' now' : ''}`;
       const wide = full ? Math.max(130, (cap.length + word.length) * 12 + 70, under.length * 7.5 + 50) : Math.max(104, word.length * 8.5 + 40), tall = full ? 50 : 28; const s = this.find(g, { x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }), top = this.plates.find((p) => p.foe === f)?.top ?? NaN;

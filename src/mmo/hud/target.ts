@@ -4,6 +4,7 @@ import type { FightEvent } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
 import type { Attack } from '../../foes/data';
+import type { MoveLayer } from '../../moves/layer';
 import { Moves } from '../../moves/moves';
 import type { Foe } from '../../foes/foe';
 import people from '../../../story/people.json';
@@ -36,11 +37,18 @@ export type Answer = 'parry' | 'hold' | 'dodge' | 'jump' | 'clear' | 'hide' | 'c
 const WORDS: readonly (readonly [begins: string, is: Answer, word: string])[] = [['parry', 'parry', 'Parry'], ['hold', 'hold', 'Hold'], ['dodge', 'dodge', 'Dodge'], ['jump', 'jump', 'Jump'], ['get clear', 'clear', 'Get clear'], ['get out', 'hide', 'Hide'], ['cut', 'cut', 'Cut it']];
 /** a stroke that has an answer of its own, by its id: under the run of the man with the shield one slides, as Zhen says on that stair */
 const OWN: Readonly<Record<string, readonly [Answer, string]>> = { ram: ['dodge', 'Slide'] };
+/** Kept on his spot (kit/stand.ts, `fence`): no dodge and no jump there, but his blade meets blows as ever. Undefined: nobody keeps him */
+const fenced = (fight: Fight): MoveLayer | null | undefined => (fight.moves as { fences?: MoveLayer | null } | null)?.fences;
+/** what still helps there: the parry, and against a heavy blow the blade held up, if he has learned that (moves/arts/stop.ts) */
+const kept = (by: MoveLayer | null, f: Foe, a: Attack): readonly [Answer, string] => {
+  const plain = !a.ground && a.strike !== 'ring' && a.strike !== 'leap' && a.strike !== 'mark' && !(a as { unseen?: boolean }).unseen; if (!plain || (by && !(by instanceof Moves))) return ['watch', a.name]; if (!a.heavy) return ['parry', 'Parry'];
+  return by?.knows.does('stop') && ((a.strike !== 'dash' && !f.kind.heavy) || by.knows.does('sink')) ? ['hold', 'Hold'] : ['watch', a.name];
+};
 /** for the sign over his head: the one surest thing to do, in a word. What is written on the blow (`does`) goes before all else. Under a scene's own rules (as below) only the stroke's name. Null: it is no blow */
-export const answer = (fight: Fight, a: Attack): readonly [Answer, string] | null => { if (a.does) { const it = WORDS.find(([, is]) => is === a.does)!; return [it[1], it[2]]; } if (OWN[a.id]) return OWN[a.id]!; const does = advice(a)[1]; if (!does) return null; if (fight.moves && !(fight.moves instanceof Moves)) return ['watch', a.name]; const it = WORDS.find(([w]) => does.startsWith(w)); return it ? [it[1], it[2]] : null; };
+export const answer = (fight: Fight, a: Attack, f: Foe): readonly [Answer, string] | null => { if (a.does) { const it = WORDS.find(([, is]) => is === a.does)!; return [it[1], it[2]]; } const by = fenced(fight); if (by !== undefined && advice(a)[1]) return kept(by, f, a); if (OWN[a.id]) return OWN[a.id]!; const does = advice(a)[1]; if (!does) return null; if (fight.moves && !(fight.moves instanceof Moves)) return ['watch', a.name]; const it = WORDS.find(([w]) => does.startsWith(w)); return it ? [it[1], it[2]] : null; };
 /** for the bar. Somebody of the story has names of his own for his strokes. Where a scene answers blows by rules of its own (any layer but the plain taught
  *  moves) the advice may be untrue: there only the stroke's name */
-const calls = (fight: Fight, f: Foe, a: Attack, known: boolean): string => { if (named(f) && known) return a.name; if (a.does) return `${a.name}: ${answer(fight, a)![1].toLowerCase()}!`; if (fight.moves && !(fight.moves instanceof Moves)) return a.name; const [what, does] = advice(a), name = named(f) && does ? a.name : what; return does ? `${name}: ${does}!` : name; };
+const calls = (fight: Fight, f: Foe, a: Attack, known: boolean): string => { if (named(f) && known) return a.name; if (a.does || fenced(fight) !== undefined) { const it = answer(fight, a, f); return !it || it[0] === 'watch' ? a.name : `${a.name}: ${it[1].toLowerCase()}!`; } if (fight.moves && !(fight.moves instanceof Moves)) return a.name; const [what, does] = advice(a), name = named(f) && does ? a.name : what; return does ? `${name}: ${does}!` : name; };
 /** Press now: so long (s) before the blow, however long the warning was. Whoever presses 0.2 to 0.4 s after he sees it parries, and jumps in time */
 const NOW = 0.42;
 export const pressNow = ({ time }: Fight, { act }: Foe): boolean => !!act && !act.tell.done && act.tell.strikeAt - time <= NOW;

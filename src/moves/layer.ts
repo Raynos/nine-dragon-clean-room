@@ -11,6 +11,8 @@ export interface MoveLayer {
   after(look: Look): void;
   /** a blow has reached him: true when a lesson deals with it, and it does nothing more */
   meets(tell: Tell, mul: number, d: Vec, heavy: boolean): boolean;
+  /** he is kept on his spot (kit/stand.ts): no dodge and no jump, but blows are met as by this layer; null: only by the plain parry. The sign over a head reads it (mmo/hud/target.ts) */
+  readonly fences?: MoveLayer | null;
   /** may he do this at all yet? */
   may(what: 'drop'): boolean;
 }

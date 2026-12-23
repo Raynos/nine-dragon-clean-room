@@ -20,12 +20,14 @@ export class Learned {
   knows(fight: Fight, f: Foe, a: Attack): boolean { return (this.save.right[this.key(f, a)] ?? 0) >= NEEDS[fight.ease.id]; }
   hears(e: FightEvent, fight: Fight): void {
     if (e.type === 'hurt') this.blows.delete(e.tell);
+    // (harm without a blow's name, as from Kang's bar: whatever comes down just then was not answered)
+    else if (e.type === 'scathed') { for (const [tell, b] of this.blows) if (b.since || Math.abs(tell.strikeAt - fight.time) < BEFORE) this.blows.delete(tell); }
     else if (e.type === 'parry' || e.type === 'evade') { const b = this.blows.get(e.tell); if (b && (e.type === 'parry' ? b.is === 'parry' || b.is === 'hold' : b.is !== 'parry')) b.did = true; }
     else if (e.type === 'hero_down') { this.blows.clear(); const by = new Set([...fight.foes.filter((f) => f.awake && named(f)), ...(e.tell ? [e.tell.foe] : [])].map((f) => f.name)); for (const k of Object.keys(this.save.right)) if (by.has(k.slice(0, k.lastIndexOf('/')))) delete this.save.right[k]; }
   }
   tick(dt: number, fight: Fight): void {
     const { hero, fighter, time } = fight;
-    for (const foe of fight.foes) { const act = foe.act; if (!act || act.over || act.tell.done || act.a.feint || this.blows.has(act.tell) || !teaches(foe, act.a)) continue; const is = answer(fight, act.a)?.[0]; if (is && is !== 'watch') this.blows.set(act.tell, { foe, is, did: false, since: 0 }); }
+    for (const foe of fight.foes) { const act = foe.act; if (!act || act.over || act.tell.done || act.a.feint || this.blows.has(act.tell) || !teaches(foe, act.a)) continue; const is = answer(fight, act.a, foe)?.[0]; if (is && is !== 'watch') this.blows.set(act.tell, { foe, is, did: false, since: 0 }); }
     for (const [tell, b] of this.blows) {
       if (tell.cancelled) { this.blows.delete(tell); continue; }
       // (a fight with rules of its own may take the blow without a word: then what he was doing as it came counts. A dodge may be over by then: it took him out of the way)

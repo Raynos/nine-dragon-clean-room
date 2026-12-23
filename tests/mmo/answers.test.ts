@@ -4,10 +4,14 @@ import type { FightEvent, Tell } from '../../src/combat/events';
 import type { Fight } from '../../src/combat/fight';
 import type { Attack } from '../../src/foes/data';
 import type { Foe } from '../../src/foes/foe';
+import { open, type Bout } from '../../src/kit/bout';
+import { bouts, Step } from '../../src/kit/bouts/stands';
+import { CUTS } from '../../src/moves/zhen';
 import { Learned } from '../../src/mmo/hud/answers';
 import { answer } from '../../src/mmo/hud/target';
 
 const low = { id: 'low', name: 'For the ankles', strike: 'arc', does: 'jump' } as Attack, high = { id: 'high', name: 'For the blade', strike: 'arc', does: 'parry' } as Attack;
+const man = { kind: {} } as unknown as Foe;
 /** a boss of a fight with rules of its own, and one blow of his from the first sign to the end */
 function stage(ease = 'normal', save = { right: {} as Record<string, number> }) {
   const foe = { name: 'Brother Shek', awake: true, act: null } as unknown as Foe, fight = { moves: {}, ease: { id: ease }, foes: [foe], time: 0, hero: { grounded: true, dodging: -1 }, fighter: { parrying: 0 } } as unknown as Fight, learned = new Learned(save);
@@ -19,7 +23,7 @@ function stage(ease = 'normal', save = { right: {} as Record<string, number> }) 
   return { foe, fight, learned, save, blow, jumps: (): void => blow(low, () => void Object.assign(fight.hero, { grounded: false })), knows: (a = low): boolean => learned.knows(fight, foe, a) };
 }
 it('takes the answer that is written on the blow, whatever rules the fight has', () => {
-  expect(answer({ moves: {} } as unknown as Fight, low)).toEqual(['jump', 'Jump']); expect(answer({ moves: {} } as unknown as Fight, { ...low, does: undefined })).toEqual(['watch', 'For the ankles']);
+  expect(answer({ moves: {} } as unknown as Fight, low, man)).toEqual(['jump', 'Jump']); expect(answer({ moves: {} } as unknown as Fight, { ...low, does: undefined }, man)).toEqual(['watch', 'For the ankles']);
 });
 it('has learned a blow after two right answers, on hard after one, and each blow by itself', () => {
   const s = stage(); s.jumps(); expect(s.knows()).toBe(false); s.jumps(); expect(s.knows()).toBe(true); expect(s.knows(high)).toBe(false);
@@ -39,4 +43,9 @@ it('counts a parry that the fight tells of, and one that its own rules take with
 it('says it all again after a defeat by him, and forgets nothing of the others', () => {
   const save = { right: { 'Brother Shek/low': 2, 'Tsang/left': 2 } }, s = stage('normal', save); expect(s.knows()).toBe(true);
   s.learned.hears({ type: 'hero_down', tell: { foe: s.foe } } as unknown as FightEvent, s.fight); expect(s.knows()).toBe(false); expect(save.right).toEqual({ 'Tsang/left': 2 });
+});
+it('names what still helps where he is kept on his spot: the blade up in time, or held against a heavy blow, and never a dodge', async () => {
+  const s = await open(bouts.find((b) => b.id === 'step')! as unknown as Bout, 1), step = new Step(s), { foe } = step.her, says = (id: 'cut' | 'long') => answer(s.fight, CUTS[id], foe);
+  expect(says('cut')).toEqual(['parry', 'Parry']); expect(says('long')).toEqual(['hold', 'Hold']);
+  expect(answer(s.fight, { ...CUTS.long, strike: 'leap' }, foe)).toEqual(['watch', 'The long thrust']);
 });

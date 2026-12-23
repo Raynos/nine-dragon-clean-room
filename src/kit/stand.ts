@@ -210,7 +210,7 @@ export class Stand {
       const wx = this.s * o + this.c * d, wz = this.c * o - this.s * d;
       return { move: { x: k * wx - s * wz, y: -s * wx - k * wz }, isHeld: (a) => !never.has(a) && c.isHeld(a), heldFor: (a) => (never.has(a) ? 0 : c.heldFor(a)), consume: (a, b) => !never.has(a) && c.consume(a, b) };
     };
-    const layer: MoveLayer = { hands: (c, look) => { const m = keeps(c, look); return was?.hands(m, look) ?? m; }, after: (look) => was?.after(look), meets: (t, m, d, h) => was?.meets(t, m, d, h) ?? false, may: (w) => was?.may(w) ?? true };
+    const layer: MoveLayer = { fences: was ?? null, hands: (c, look) => { const m = keeps(c, look); return was?.hands(m, look) ?? m; }, after: (look) => was?.after(look), meets: (t, m, d, h) => was?.meets(t, m, d, h) ?? false, may: (w) => was?.may(w) ?? true };
     fight.moves = layer;
     return () => { if (fight.moves === layer) fight.moves = was; };
   }

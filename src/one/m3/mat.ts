@@ -107,6 +107,7 @@ export const mat: Beat = ({ game, fresh }) => {
   const fenced = stand.fence(0.8), fence = fight.moves!, off = (): boolean => stand.rel(hero.pos).out - stand.line > MAT.leaves, strikes = new Set(['attack', 'heavy', 'fire', 'rise', 'sweep', 'ultimate']);
   // (a cut takes him forward, and three of them half way down the stair: there he has no business)
   const mats: MoveLayer = {
+    fences: fence.fences,
     hands: (c, look) => { const m = fence.hands(c, look) ?? c; return off() ? { move: { x: 0, y: 0 }, isHeld: (a) => !strikes.has(a) && m.isHeld(a), heldFor: (a) => (strikes.has(a) ? 0 : m.heldFor(a)), consume: (a, b) => !strikes.has(a) && m.consume(a, b) } : m; },
     after: (look) => { fence.after(look); const { fighter: f } = fight; if (off() && f.alive && !f.floored && !f.act) f.step(Math.PI, stand.rel(hero.pos).out - stand.line, MAT.home); },
     meets: (t, m, d, h) => fence.meets(t, m, d, h), may: (w) => fence.may(w),
