@@ -15,8 +15,8 @@ export const TABLE = { s: 110, q: 3.3, half: 11.6, wide: .48, high: .66 } as con
 export const AT = spot(TABLE.s, TABLE.q), TURN = south(TABLE.s);
 /** a place about the table in the city */
 export function byTable(x: number, z: number, up = 0): [number, number, number] { const a = TURN * Math.PI / 180; return [AT[0] + Math.cos(a) * x + Math.sin(a) * z, AT[1] + up, AT[2] - Math.sin(a) * x + Math.cos(a) * z]; }
-/** Bed frames, forty thousand of them, in stacks up to a man's chest, so that one sees the bar over them: along, out, a turn, and how many. Between them the street is a crooked lane */
-export const STACKS = [[93.6, -5.3, 6, 7], [93.9, 5.6, -4, 5], [98.6, -5.2, -8, 6], [104.6, -2.1, 84, 5], [111.4, -5.4, 5, 7], [118.2, -1.6, 78, 6], [124.4, 5, -6, 7], [125.2, -5.3, 4, 5], [138.6, -2.6, 92, 7], [139.4, 3.6, 86, 6]] as const;
+/** Bars in bundles, and bed frames, forty thousand of them, in stacks up to a man's chest, so that one sees the bar over them: along, out, a turn, and how many. Between them the street is a crooked lane */
+export const STACKS = [[93.6, -5.3, 6, 7], [93.9, 5.6, -4, 5], [98.6, -5.2, -8, 6], [104.6, -2.1, 84, 5], [111.4, -5.4, 5, 7], [118.2, -2.9, 78, 6], [124.4, 5, -6, 7], [125.2, -5.3, 4, 5], [139.6, -3.4, 92, 7], [140, 4.4, 86, 6]] as const;
 /** where bars that are done lie and cool, still red: along, out, a turn */
 export const COOLING = [[104.6, -5.2, 5], [118.4, -5.3, -4], [133.6, -5.6, 6]] as const;
 /** half as long and half as wide a stack, and how high each frame lies on the one below */

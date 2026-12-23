@@ -16,11 +16,11 @@ function scorches({ fight }: Game): Extra {
   return { tick() { const { hero: { pos: p }, fighter } = fight, dx = p.x - AT[0], dz = p.z - AT[2]; if (Math.abs(dx) + Math.abs(dz) > 20) return; const x = Math.cos(a) * dx - Math.sin(a) * dz, z = Math.sin(a) * dx + Math.cos(a) * dz, share = Math.min(SHARE, (fighter.hp - 2) / fighter.maxHp); if (share > 0 && burns(x, z, p.y - FLOOR)) fighter.scathe('plate', share, { x: -Math.cos(a), y: 0, z: Math.sin(a) }, 7, 'stagger'); }, stop() {} };
 }
 export async function load({ phone }: Asked): Promise<Looks> {
-  const { prints: _, look, ...rest } = await shapesOf(card.id, { phone }), mill = new Mill(phone ? 20 : 48), damp = lines(strongest(rest.lamps, phone ? 6 : 10).map((l) => ({ ...l, power: l.power * .6, wide: l.wide * .6 })));
+  const { prints: _, look, ...rest } = await shapesOf(card.id, { phone }), mill = new Mill(phone ? 28 : 110), damp = lines(strongest(rest.lamps, phone ? 6 : 10).map((l) => ({ ...l, power: l.power * .3, wide: l.wide * .22 })));
   return {
     ...rest, zone, look: { ...look, damp }, things: [mill.group], draw(dt) { passes(dt); mill.draw(dt); },
     // (the bar's lamps are the first of its list)
-    burns(tint) { GLOWS.forEach((z, i) => { const k = 2 + 150 * light(z); tint(i, k, k * .3, k * .06); }); },
+    burns(tint) { GLOWS.forEach((z, i) => { /* (the bar outshines its own light on the ground) */ const k = 2 + 88 * light(z); tint(i, k, k * .27, k * .045); }); },
     begin: scorches, end() { mill.end(); },
   };
 }

@@ -21,5 +21,5 @@ export const card: Card = {
   // the plain workshops of both rows, which stay solid; not the floor
   covers: [{ min: { x: -121, y: DECK - .1, z: 157 }, max: { x: -85.4, y: DECK + 9, z: 212 } }, { min: { x: -101, y: DECK - .1, z: 168.6 }, max: { x: -66, y: DECK + 9, z: 221 } }],
   unpainted: [{ min: { x: -122, y: DECK - .1, z: 162.6 }, max: { x: -66, y: DECK + 14, z: 218 } }],
-  spots: { /** where he gets up after he was beaten */ rise: mark(92, .6), lane: mark(101, -4.4), rolls: mark(110, -1.6, 90), yard: mark(130, 0), end: mark(141.6, .4, 180), 'find 1': mark(95.8, -6.6, -90), 'find 2': mark(114.6, 6.6, 90) },
+  spots: { /** where he gets up after he was beaten */ rise: mark(92, .6), lane: mark(101, -4.4), rolls: mark(110, -1.6, 90), table: mark(116.4, 3.3), yard: mark(124.6, -3.6), end: mark(141.6, .4, 180), 'find 1': mark(95.8, -6.6, -90), 'find 2': mark(114.6, 6.6, 90) },
 };
