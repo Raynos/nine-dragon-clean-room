@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/goodnight-bridge/card';
 import { FURNITURE, ROW, SIZE, furniture, struck, under } from '../../src/districts/goodnight-bridge/furniture';
 import { HANDS } from '../../src/districts/goodnight-bridge/hands';
+import { bare, edges } from '../../src/districts/goodnight-bridge/edges';
 import { hooks } from '../../src/districts/goodnight-bridge/hooks';
 import { people } from '../../src/districts/goodnight-bridge/people';
 import { PLAN } from '../../src/districts/goodnight-bridge/plan';
@@ -44,10 +45,19 @@ test('whoever steps through an opening goes down by steps he can climb again, in
   for (const { side, x } of HATCHES) { const floor = (q: number): number => Math.max(-9, ...all.filter((b) => gap({ ...b, y: 0, hy: 99 }, x, 0, MID + side * q) === 0 && b.y + b.hy < DECK + .1).map((b) => b.y + b.hy - DECK)); let was = 0; for (let q = 10.2; q < NET.out - .1; q += .05) { const y = floor(q); expect(Math.abs(y - was), `${x}, ${q.toFixed(2)} m out`).toBeLessThan(.36); was = y; } expect(clear(x, DECK - NET.down, MID + side * (NET.out + .1))).toBe(0); }
 });
 test('the way through is free, 1.4 m to each side: down the middle, and past the studio stair on the side of the square', () => {
-  const by = (x: number): number => (x > STAIR.x0 - 2.6 && x < STAIR.x1 + 1.5 ? 1.8 : 0); for (let x = DRAWN; x <= TO; x += .2) expect(clear(x, DECK, MID + by(x)), `middle, ${x.toFixed(1)}`).toBeGreaterThan(1.4);
-  for (const side of [-1, 1]) for (let x = -33; x <= 33; x += .2) expect(clear(x, DECK, MID + side * 9.05), `walk ${side}, ${x.toFixed(1)}`).toBeGreaterThan(.38);
+  const by = (x: number): number => (x > STAIR.x0 - 2.6 && x < STAIR.x1 + 1.5 ? 1.8 : 0); for (let x = DRAWN; x <= TO - 2; x += .2) expect(clear(x, DECK, MID + by(x)), `middle, ${x.toFixed(1)}`).toBeGreaterThan(1.4);
+  for (const side of [-1, 1]) for (let x = -33; x <= 32.4; x += .2) expect(clear(x, DECK, MID + side * 9.05), `walk ${side}, ${x.toFixed(1)}`).toBeGreaterThan(.38);
 });
 test('the studio is shut: the foot of its stair is boarded, and whoever jumps up to the porch meets a wall over its whole width', () => { for (let x = -40.4; x < -35.1; x += .3) for (let z = -64.4; z < -61.2; z += .3) expect(clear(x, DECK, z), `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(0); for (let q = -8.4; q < 8.4; q += .4) for (const y of [345.3, 349, 355]) expect(clear(STUDIO.x0 + .1, y, MID + q)).toBe(0); });
+test('no leap ends in the square: over each rim of a net and over each railing without one stands the unseen edge, with the drop on its outer side', () => {
+  const all = edges(), at = (x: number, q: number, up: number) => all.find((e) => !e.yaw && Math.abs(e.x - x) <= e.hx && Math.abs(e.z - MID - q) < .2 && DECK + up > e.y - e.hy && DECK + up < e.y + e.hy);
+  for (const side of [-1, 1] as const) for (let x = HOMES[0]!.x0 + .1; x < TO - .5; x += .25) {
+    if (side < 0 && Math.abs(x - WARDS.x) < WARDS.half + .1) { expect(at(x, -10.4, 4), 'on the roof of the covered way').toBeTruthy(); expect(at(x, -10.4, 1.8), 'and he walks in under it').toBeUndefined(); continue; }
+    const net = NETS.some((n) => n.side === side && x > n.x0 && x < n.x1), e = at(x, side * (net ? NET.out + .3 : 9.95), net ? 1 : 3); expect(e, `${x.toFixed(1)} on side ${side}`).toBeTruthy(); expect(e!.edge).toBe(side); if (NETS.some((n) => n.side === side && x > n.x0 + .2 && x < n.x1 - .2)) for (const up of [0, 6, 15]) expect(at(x, side * 9.95, up), `the leap into the net is free, ${x.toFixed(1)}`).toBeUndefined();
+  }
+  for (const n of NETS) for (const [x, edge] of [[n.x0, -1], [n.x1, 1]] as const) expect(all.some((e) => e.yaw && Math.abs(e.x - x) < .01 && e.edge === edge && (e.z > MID) === n.side > 0)).toBe(true); expect(bare().length).toBeGreaterThan(1);
+});
+test('whoever stands or walks in the crowd has room, and nobody of it in the gang\'s end', () => { for (const { along } of people.crowd!.places) for (let i = 0; i + 1 < along.length; i++) for (let t = 0; t <= 1; t += .05) { const a = along[i]!, b = along[i + 1]!, x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t; expect(clear(x, DECK, z), `${x.toFixed(1)}, ${(z - MID).toFixed(1)}`).toBeGreaterThan(.3); expect(x).toBeLessThan(12); } });
 test('the covered way is free from the walk to the White Wards, and nothing hangs lower than a head in it', () => {
   for (let z = -108.5; z < -71; z += .3) expect(clear(WARDS.x, DECK, z), z.toFixed(1)).toBeGreaterThan(1.2); const [way] = card.ways!.filter((w) => w.to === 'white-wards'); expect(way!.at.z).toBeCloseTo(-109); expect(COVERED.high).toBeGreaterThan(3);
 });

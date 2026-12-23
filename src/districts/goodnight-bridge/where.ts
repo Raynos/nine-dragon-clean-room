@@ -53,9 +53,10 @@ export const RAILS: readonly Rail[] = [
 export const railAt = ({ side, x0, x1 }: Rail): { x: number; z: number; long: number } => ({ x: (x0 + x1) / 2, z: MID + side * EDGE, long: x1 - x0 });
 export const RAIL_HIGH = 1.16;
 /** The net under the edge: what the wind takes from the street lands there, and whoever steps through an opening in the railing. `down` under the deck, from
- *  the edge to `out` metres off the middle line, and its rim is as high as a railing. Not where the screen hangs, nor under the way to the White Wards */
+ *  the edge to `out` metres off the middle line, and its rim is as high as a railing. It goes on under the two homes at the gap, whose roofs he gets onto.
+ *  Not where the screen hangs, nor under the way to the White Wards */
 export const NET = { down: 1.3, from: HALF, out: 12.5, rim: 1.1 } as const;
-export const NETS: readonly Rail[] = [{ side: 1, x0: GAP.x0 - .2, x1: 15.4 }, { side: -1, x0: HOMES[1]!.x1 - .2, x1: -6.6 }, { side: -1, x0: YARD.x0 - .4, x1: YARD.x1 + .4 }];
+export const NETS: readonly Rail[] = [{ side: 1, x0: HOMES[0]!.x0 - .2, x1: 15.4 }, { side: -1, x0: HOMES[1]!.x0 - 1, x1: -6.6 }, { side: -1, x0: YARD.x0 - .4, x1: YARD.x1 + .4 }];
 /** the openings in the railing, each with four steps down to the net: the middle of each, and half its width */
 export const HATCH = 0.7;
 export const HATCHES: readonly { side: 1 | -1; x: number }[] = [{ side: 1, x: -39 }, { side: -1, x: -45 }, { side: 1, x: 9.8 }, { side: -1, x: -11.4 }, { side: -1, x: -85.2 }];
