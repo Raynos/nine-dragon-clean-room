@@ -9,10 +9,12 @@ import { QUAY, ROAD, WAY, gate, on, type V2 } from './where';
 
 const mark = ([x, z]: V2, degrees: number): Mark => ({ at: { x, y: ROAD + 0.05, z }, facing: degrees * Math.PI / 180 });
 export const card: Card = {
-  id: 'riverside-street', partOf: 'riverside', number: 10, name: 'Riverside', stops: {},
+  open: true, id: 'riverside-street', partOf: 'riverside', number: 10, name: 'Riverside', stops: {},
   // (with the long stair from the gate down to the quay, and the lane from its foot)
   box: { min: { x: -101.4, y: 63, z: -48 }, max: { x: -70, y: 121, z: -10 } },
   walk: [{ min: { x: -101.4, y: 109, z: -38 }, max: { x: -80.5, y: 121, z: -10 } }, { min: { x: -94, y: 63, z: -38 }, max: { x: -82.5, y: 112, z: -30 } }, { min: { x: -88, y: 63, z: -48 }, max: { x: -70, y: 70, z: -32 } }],
+  // (no leap is meant here: a railing over a hut's roof right under the terrace, 1.7 m of room and no way in from anywhere)
+  leaps: [{ min: { x: -86.6, y: 107.4, z: -27 }, max: { x: -84.6, y: 109.4, z: -24.8 } }],
   // the green house on the stair's roof, and the low walls beside it: hers stands before them
   covers: [{ min: { x: -97, y: 109.8, z: -31 }, max: { x: -88.2, y: 116.2, z: -22.6 } }],
   unpainted: [{ min: { x: -101.4, y: 109.9, z: -38 }, max: { x: -80.5, y: 121, z: -10 } }, /* the stall on the lane */ { min: { x: -88.4, y: 63.9, z: -45 }, max: { x: -70, y: 67.4, z: -30.4 } }],
