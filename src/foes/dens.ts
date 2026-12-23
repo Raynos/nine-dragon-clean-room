@@ -34,6 +34,8 @@ export interface Den {
   respawn?: number;
   /** They come back only while he cannot see it: nobody stands there from one picture to the next. From `SEEN` m on he may: a place he walks towards is not empty when he gets there. */
   unseen?: boolean;
+  /** The rest of a gang whose first men have just fallen: they come although he stands there and looks, running in from the edge of the box that is farthest from him */
+  late?: boolean;
   /** Wait for an entrance that can dispatch the whole party. */
   reinforce?: boolean;
   /** Pale Sister’s shield drone was broken during this visit. */
@@ -55,6 +57,8 @@ interface Camp {
   first: boolean; engage: boolean; retryAt: number;
 }
 
+/** m: nobody comes in nearer to him than that */
+const EDGE = 7;
 /** m: a man who appears farther off than this is a few dots in the picture */
 const SEEN = 45;
 
@@ -127,7 +131,7 @@ export class Dens {
    * ordinary checks around an entrance still decide when it can appear. */
   prepare(id: string): void {
     const d = this.live.get(id);
-    if (!d || d.den.once || !this.cleared(id) || outside(this.fight.hero.pos, d.den.box) < 6) return;
+    if (!d || d.den.once || !this.cleared(id) || (!d.den.late && outside(this.fight.hero.pos, d.den.box) < 6)) return;
     d.clearedAt = Math.min(d.clearedAt, this.fight.time - (d.den.respawn ?? FOES.respawn));
   }
   /** An interaction may trigger a fight before the next streaming tick. */
@@ -159,10 +163,10 @@ export class Dens {
     const { den, clearedAt, first } = d, f = this.fight;
     if (d.retryAt > f.time || den.waits?.()) return false;
     if (clearedAt !== -Infinity) {
-      if (den.once || far === 0 || f.time - clearedAt < (den.respawn ?? FOES.respawn)) return false;
+      if (den.once || (far === 0 && !den.late) || f.time - clearedAt < (den.respawn ?? FOES.respawn)) return false;
       const h = f.hero.pos, near = (p: Vec) => Math.hypot(h.x - p.x, h.y - p.y, h.z - p.z) <= 3;
       if (den.callAt && (near(den.callAt) || !f.ready(den.callAt))) return false;
-      if (den.foes.some((x) => near(x.at)) || (den.unseen && den.foes.some((x) => Math.hypot(h.x - x.at.x, h.y - x.at.y, h.z - x.at.z) < SEEN && f.seesAt(x.at)))) return false;
+      if (!den.late && (den.foes.some((x) => near(x.at)) || (den.unseen && den.foes.some((x) => Math.hypot(h.x - x.at.x, h.y - x.at.y, h.z - x.at.z) < SEEN && f.seesAt(x.at))))) return false;
     }
     return den.foes.every((x) => f.ready(x.at) && (!first || !x.from || f.ready(x.from)));
   }
@@ -179,6 +183,12 @@ export class Dens {
       if (nav.lineClear(p, to) || nav.path(p, to)) return p;
     }
   }
+  /** where one of the late ones comes in: on the edge of the box, out of his sight if there is such a place, else as far from him as it goes */
+  private edge(d: Camp, to: Vec): Vec | undefined {
+    const { min, max } = d.den.box, h = this.fight.hero.pos, all: Vec[] = []; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, x = Math.sin(a), z = Math.cos(a), k = 1 / Math.max(Math.abs(x), Math.abs(z)); all.push({ x: (min.x + max.x) / 2 + (x * k * (max.x - min.x)) / 2, y: to.y, z: (min.z + max.z) / 2 + (z * k * (max.z - min.z)) / 2 }); }
+    const off = (p: Vec): number => Math.hypot(p.x - h.x, p.z - h.z), worth = (p: Vec): number => off(p) + (this.fight.seesAt(p) ? 0 : 100);
+    for (const p of all.filter((q) => off(q) > EDGE + 2).sort((a, b) => worth(b) - worth(a)).slice(0, 8)) { const at = this.arrival(d, p, to); if (at && off(at) > EDGE) return at; }
+  }
   private empty(d: Camp): void {
     const whole = this.whole(d);
     for (const x of d.foes) { if (!whole && x.alive && !x.yielded && x.place >= 0) d.left.set(x.place, x.hp / x.maxHp); this.fight.remove(x); }
@@ -190,6 +200,8 @@ export class Dens {
   private fill(d: Camp): void {
     const entrance = d.clearedAt !== -Infinity ? d.den.callAt : undefined;
     const arrivals: Vec[] = [];
+    // (no way in from any side: they wait until he goes, like everybody)
+    if (d.den.late && d.clearedAt !== -Infinity) for (const x of d.den.foes) { const at = this.edge(d, x.at); if (!at) { d.retryAt = this.fight.time + .5; return; } arrivals.push(at); }
     if (entrance && d.den.reinforce) for (const x of d.den.foes) {
       const at = this.arrival(d, entrance, x.at, arrivals);
       if (!at) { d.retryAt = this.fight.time + .5; return; }

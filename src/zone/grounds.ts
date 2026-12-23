@@ -127,12 +127,15 @@ export class Grounds {
   }
   private waits(id: string, mark: Vec, hard: boolean): boolean {
     const { held, fight } = this; if ((this.bare.get(id) ?? 0) >= LOST) { held.add(id); return true; } if (this.later(id, mark, hard)) { held.add(id); return true; }
+    const c = this.ground.camps.find((x) => x.id === id); if (c && this.late(c)) { held.delete(id); return false; }
     if (held.has(id) && (far(fight.hero.pos, mark) < HURRY.far || fight.seesAt(mark))) return true; held.delete(id); return false;
   }
   /** as a beginner meets a gang: two of them, and then the others */
   private halves({ bands }: Camp, n: number): [DenFoe[], DenFoe[]] { const plain = bands.filter((b) => !b.some(eliteOf)), b = plain[Math.floor(n / 2) % plain.length] ?? bands[0]; return [b.slice(0, NEW.pair), b.slice(NEW.pair)]; }
   /** which of the two comes next, one man smaller if they have felled him, and how many are still to come after them */
   private half(c: Camp): { men: DenFoe[]; after: number } { const n = this.save.bands[c.id] ?? 0, [two, rest] = this.halves(c, n), late = n % 2 > 0 && rest.length > 0, all = late ? rest : two; return { men: all.slice(0, Math.max(1, all.length - (this.save.less[c.id] ?? 0))), after: late ? 0 : rest.length }; }
+  /** the second half of a beginner's gang is due: it comes to him where he stands, and doesn't wait until he moves on */
+  private late(c: Camp): boolean { return this.fresh && !c.hard && (this.save.bands[c.id] ?? 0) % 2 > 0 && this.half(c).after === 0 && this.halves(c, this.save.bands[c.id] ?? 0)[1].length > 0; }
   private band(c: Camp, level: number): DenFoe[] {
     const { bands, hard } = c, n = this.save.bands[c.id] ?? 0; if (this.fresh && !hard) return this.half(c).men.map((f) => grown(f, level));
     const hero = this.haul.level, ease = !hard && !this.ground.fixed, turn = bands.map((_, i) => bands[(n + i) % bands.length]), hers = ease && hero <= EASY.none ? turn.find((b) => !b.some(eliteOf)) ?? turn[0] : turn[0], strong = hers.find(eliteOf);
@@ -166,7 +169,7 @@ export class Grounds {
   /** s until they are there again; Infinity: they wait for their turn, or until he is no beginner any more */
   private back(c: Camp): number { return this.visit.city.campBack(c.id, c.respawn) || (this.held.has(c.id) || this.later(c.id, c.mark, !!c.hard) || this.stays(c) ? Infinity : 0); }
   /** their time is up, but he stands there, or looks at the place from near by, and nobody comes out of the air: they are not there yet, and nothing says that they are */
-  private stays(c: Camp): boolean { const { fight } = this; return (this.save.bands[c.id] ?? 0) > 0 && !fight.dens.of(c.id).length && far(c.mark, fight.hero.pos) < STAYS; }
+  private stays(c: Camp): boolean { const { fight } = this; return (this.save.bands[c.id] ?? 0) > 0 && !this.late(c) && !fight.dens.of(c.id).length && far(c.mark, fight.hero.pos) < STAYS; }
   /** where a job sends him: the nearest camp of its people that is there, else the one that is back first. Null: it is not about a camp */
   private camp(j: Job): { c: Camp; back: number } | null {
     const { ground, fight: { hero: { pos: h } } } = this;
@@ -214,7 +217,7 @@ export class Grounds {
   /** once he has emptied it, the next band makes ready; and while nobody stands there it grows with him */
   private camps(d: Den, c: Camp): void {
     const { visit, fight, save, empty } = this, is = visit.city.campBack(c.id, c.respawn) > 0; if (is && !empty.get(c.id)) { const n = save.bands[c.id] = (save.bands[c.id] ?? 0) + 1; if (!c.hard && !this.ground.fixed && this.haul.level <= SOON.level) visit.city.hurry(c.id, this.fresh && n % 2 ? NEW.next : SOON.secs, c.respawn); this.soon(); } empty.set(c.id, is);
-    if (fight.dens.of(c.id).length || visit.city.thinned(c.id).down.length) return; const level = this.level(c.level, c.hard); Object.assign(d, { level, foes: this.band(c, level) });
+    if (fight.dens.of(c.id).length || visit.city.thinned(c.id).down.length) return; const level = this.level(c.level, c.hard); Object.assign(d, { level, foes: this.band(c, level), late: this.late(c) });
   }
   /** somebody is always there or on his way. (A crew over his head is not: whoever stays below walks from one empty place to the next) */
   private hurries(): void {
