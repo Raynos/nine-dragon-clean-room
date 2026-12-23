@@ -8,9 +8,9 @@ import { Place } from '../../src/core/place';
 import { Rides } from '../../src/core/rides';
 import { M } from '../../src/metrics';
 import { Climber } from '../../src/move/climber';
-import { CityKing, type KingEvent } from '../../src/rides/city-king';
+import { CityKing, type KingEvent, RIDE } from '../../src/rides/city-king';
 import { CityTrain, TRACK } from '../../src/rides/city-train';
-import { KING } from '../../src/rides/king';
+import { blows, KING } from '../../src/rides/king';
 import { NINE } from '../../src/rides/train';
 
 async function meets(seed: string, level = 3, skill: Skill = ORDINARY) {
@@ -52,3 +52,6 @@ it('keeps his wounds when Tao falls, is a little kinder after it, and goes back 
   expect(king.falls).toBe(1); expect(heard.at(-1)!.type).toBe('again'); expect(king.share).toBeCloseTo(0.8, 1); expect(king.mind.easy).toBe(1); expect(Math.hypot(hero.pos.x - king.foe.pos.x, hero.pos.z - king.foe.pos.z)).toBeLessThan(8); expect(fight.foes.length).toBe(before);
   const had = fight.moves; king.end(); expect(fight.moves).not.toBe(had); expect(fight.foes.length).toBe(before - 1);
 }, 60_000);
+it('his first bite in the city leaves room for a second mistake, and each try after it is easier; the ride keeps its own measure', () => {
+  const bite = (n: number): number => blows(3, n, RIDE.eases)[0]!.mul / blows(3)[0]!.mul; expect(bite(0)).toBeCloseTo(0.78, 5); expect(bite(1)).toBeLessThan(bite(0)); expect(bite(2)).toBeLessThan(bite(1)); expect(KING.eases.bite[0]).toBe(1);
+});

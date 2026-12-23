@@ -74,9 +74,10 @@ const check = (what, ok, more = '') => { if (!ok) { bad++; fails.push(`${what}${
 
 /** Runs in the page before its own scripts: its pictures come when they are asked for */
 const HELD = () => {
-  let now = performance.now(), last = 0; const asked = new Map(), { port1, port2 } = new MessageChannel(); let goes = null; port1.onmessage = () => goes?.();
+  // (each wait has its own place in the row: a walk may have two pairs of hands, and with one place for all the first of them waited for ever)
+  let now = performance.now(), last = 0; const asked = new Map(), { port1, port2 } = new MessageChannel(); const row = []; port1.onmessage = () => row.shift()?.();
   window.requestAnimationFrame = (f) => { asked.set(++last, f); return last; }; window.cancelAnimationFrame = (id) => { asked.delete(id); };
-  window.__held = async (n) => { for (; n > 0; n--) { now += 1000 / 60; for (const [id, f] of [...asked]) { if (!asked.delete(id)) continue; try { f(now); } catch (e) { reportError(e); } } await new Promise((r) => { goes = r; port2.postMessage(0); }); } return true; };
+  window.__held = async (n) => { for (; n > 0; n--) { now += 1000 / 60; for (const [id, f] of [...asked]) { if (!asked.delete(id)) continue; try { f(now); } catch (e) { reportError(e); } } await new Promise((r) => { row.push(r); port2.postMessage(0); }); } return true; };
 };
 
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core'));

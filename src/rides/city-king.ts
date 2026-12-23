@@ -18,6 +18,8 @@ import { CAR, NINE } from './train';
 export const SIGNALS = [70, 30, -10, -50, -90, -130, -170] as const;
 export const RIDE = {
   /** his health, in that of a common man: the ride does not end by itself here, so he is the measure of it */ hp: 11,
+  /** (He has more health here than on the ride, so one stands longer before him. With the ride's own measure two signs missed were the end of the first try: by keys it was
+   *  over after 13 s, with nine tenths of him left) */ eases: { bite: [0.78, 0.6, 0.45], waits: [1.1, 1.25, 1.5] },
   /** m/s; how long it stands before it goes back (s) */ pace: 5, waits: 2.5,
   /** an arm goes down when he is nearer to it than this, but not when he is so near that he could not see it come, and up again when he is further off than that (m); and it takes so long (s) */
   sees: 52, late: 17, past: 60, falls: 1.1,
@@ -59,7 +61,7 @@ export class CityKing {
 
   /** he stands before him on the last roof, on the side the train goes to */
   private comes(): void {
-    const { train, sign, fight } = this, at = train.roofs.point(NINE, 0, sign * 3.4); this.foe = fight.spawn('red_pole', this.level, at, { nav: train.roofs, facing: train.ride.cars[NINE]!.pose.yaw + (sign > 0 ? Math.PI : 0), own: kingKind(this.level, this.passing, () => this.ground, () => this.falls, RIDE.hp) });
+    const { train, sign, fight } = this, at = train.roofs.point(NINE, 0, sign * 3.4); this.foe = fight.spawn('red_pole', this.level, at, { nav: train.roofs, facing: train.ride.cars[NINE]!.pose.yaw + (sign > 0 ? Math.PI : 0), own: kingKind(this.level, this.passing, () => this.ground, () => this.falls, RIDE.hp, RIDE.eases) });
     this.foe.hp = Math.max(1, Math.round(this.foe.maxHp * this.left));
   }
   /** where Tao stands when it begins, and begins again; the other one is before him */

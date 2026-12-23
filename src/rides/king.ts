@@ -33,6 +33,8 @@ export const KING = {
   round: 5.6, roundFor: 4,
 } as const;
 
+/** how much kinder he is from try to try */
+export interface Eases { readonly bite: readonly number[]; readonly waits: readonly number[] }
 /** which part of the ride it is, for him */
 export interface Ground { part: 'first' | 'second' | 'third'; /** he swings with the beams, twice, and from which side the roof is high (1 left, -1 right, 0 level) */ withBeams: boolean; twice: boolean; high: number }
 
@@ -50,14 +52,14 @@ export class King implements Mind {
   private rounds = 0;
   /** for which try his blows are made */
   private eased = 0;
-  constructor(readonly f: Foe, private readonly b: Grip, private readonly passing: Passing, private readonly ground: () => Ground, private readonly falls: () => number = () => 0) {}
+  constructor(readonly f: Foe, private readonly b: Grip, private readonly passing: Passing, private readonly ground: () => Ground, private readonly falls: () => number = () => 0, private readonly eases: Eases = KING.eases) {}
   /** which try it is: 0 the first, 2 the third and all after it */
-  get easy(): number { return Math.min(this.falls(), KING.eases.bite.length - 1); }
+  get easy(): number { return Math.min(this.falls(), this.eases.bite.length - 1); }
   /** seconds until he is under a beam */
   get due(): number { return this.passing.due(this.f.pos)?.t ?? Infinity; }
   tick(): void {
     this.spent -= M.tick;
-    if (this.eased !== this.easy && !this.f.act) { this.eased = this.easy; this.f.change(blows(this.f.level, this.eased), this.f.kind.speed, 0); }
+    if (this.eased !== this.easy && !this.f.act) { this.eased = this.easy; this.f.change(blows(this.f.level, this.eased, this.eases), this.f.kind.speed, 0); }
     const bows = this.due < KING.bow && !(this.f.act && !this.f.act.tell.struck);
     this.look.k = clamp((this.look.k ?? 0) + (bows || this.due < 0.3 ? M.tick / 0.22 : -M.tick / 0.3), 0, 1);
     this.look.stance = this.spent > 0 ? 'spent' : 'drag'; this.look.side = this.side;
@@ -92,7 +94,7 @@ export class King implements Mind {
     if (act.t <= 0) {
       this.swings++;
       const last = act.a.id === 'backhand' || !this.ground().twice;
-      if (last) this.spent = KING.spent * KING.eases.waits[this.easy]; else act.a = { ...act.a, then: 'backhand', recover: 0.12 };
+      if (last) this.spent = KING.spent * this.eases.waits[this.easy]!; else act.a = { ...act.a, then: 'backhand', recover: 0.12 };
       this.side = -this.side;
     }
     return false;
@@ -110,16 +112,16 @@ export class King implements Mind {
 }
 const blade = (id: string, o: Partial<Attack>): Attack => ({ id, name: 'The rail', does: 'dodge', strike: 'arc', from: [0, 3.5], wind: KING.wind, recover: 1.1, cd: KING.rest, mul: 1, reach: 3.5, arc: 250, knock: 9, heavy: true, lock: 0.3, ...o });
 /** his two swings, for somebody who has fallen so often */
-export function blows(level: number, easy = 0): Attack[] {
-  const mul = (KING.bite * KING.eases.bite[easy]! * heroHp(level)) / foeHit(level, level, 1), cd = KING.rest * KING.eases.waits[easy]!;
+export function blows(level: number, easy = 0, eases: Eases = KING.eases): Attack[] {
+  const mul = (KING.bite * eases.bite[easy]! * heroHp(level)) / foeHit(level, level, 1), cd = KING.rest * eases.waits[easy]!;
   return [blade('slash', { mul, cd }), blade('backhand', { mul: mul * 0.8, cd, wind: KING.again, chained: true })];
 }
 /** `falls`: how often he has thrown him off, or down. `hp`: his health, in that of a common man of his level */
-export function kingKind(level: number, passing: Passing, ground: () => Ground, falls?: () => number, hp = 6.5): OwnKind {
+export function kingKind(level: number, passing: Passing, ground: () => Ground, falls?: () => number, hp = 6.5, eases: Eases = KING.eases): OwnKind {
   return {
     id: 'red_pole', family: 'works', name: 'The Rail King', zh: '', levels: [1, 20], outline: '', asks: 'Under it. Not over, not round.', hp, speed: 3.6, keep: 2.4, poise: 99, radius: 0.5, height: 2, elite: true,
-    attacks: blows(level),
-    mind: (f, b) => new King(f, b, passing, ground, falls),
+    attacks: blows(level, 0, eases),
+    mind: (f, b) => new King(f, b, passing, ground, falls, eases),
   } as OwnKind;
 }
 export const kingOf = (f: Foe | null | undefined): King | null => (f?.mind instanceof King ? f.mind : null);
