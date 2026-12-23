@@ -54,6 +54,16 @@ it('three come up at the far end, clip on, fight one at a time, and hang on thei
   for (const e of his) { expect(e.tell.attack.id).toBe('swing'); expect(e.tell.strikeAt - e.tell.t0).toBeGreaterThan(1.1); }
   expect(end.t).toBeGreaterThan(12); expect(end.t).toBeLessThan(110);
 }, 60_000);
+it('who is off the roof and never comes back counts as beaten, and who climbs up his line does so long before that', async () => {
+  const r = await roof(2); r.ring.play(); let stuck: (typeof r.fight.foes)[number] | null = null, since = 0, counted = -1, longest = 0; const off = new Map<unknown, number>();
+  const end = await r.play(three, 170, (t) => {
+    r.whole(); if (!stuck) { stuck = r.fight.foes.find((f) => f.line && !f.line.held && f.alive) ?? null; since = t; }
+    // (one of them is held out beyond the car's end, where no blade gets at him)
+    if (stuck && !stuck.yielded) { const p = r.deck.point(0, r.deck.hz + 30); Object.assign(stuck.pos, { x: p.x, y: p.y - 10, z: p.z }); } else if (stuck && counted < 0) counted = t - since;
+    for (const f of r.fight.foes) if (f !== stuck && f.line?.held && f.line.climbs) { off.set(f, (off.get(f) ?? 0) + M.tick); longest = Math.max(longest, off.get(f)!); } else off.delete(f);
+  });
+  expect(end.s).toBe('done'); expect(counted).toBeGreaterThan(11); expect(counted).toBeLessThan(14); expect(longest).toBeLessThan(8);
+}, 60_000);
 it('nobody of the ten stands with half of him over the edge', async () => {
   const r = await roof(4); r.ring.play(); const long = new Map<unknown, number>(), hung = new Map<unknown, number>(); let worst = 0;
   // (whoever has just come back up his line is still climbing over it)

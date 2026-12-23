@@ -190,7 +190,14 @@ export class Crew {
     // (who hangs there for good is out of it: else the fight would go on for him, and the view would turn to him)
     for (const m of this.men) if (m.awake && m.line?.held && !m.line.climbs) { m.yielded = true; m.awake = false; }
     if (f?.alive && f.line && !f.line.held && f.st !== 'air') f.hurl(0, 0, LINES.lift);
+    // (and whoever is off the roof and doesn't come back to it, under it, at the car's end, on a line he can't get up, counts as beaten: nobody can reach him, and the fight would never end)
+    for (const m of this.men) {
+      if (!m.line || out(m)) { this.lost.delete(m); continue; }
+      const l = toCar(this.deck.pose, m.pos), y = m.pos.y - this.deck.point(l.x, l.z).y, here = !m.line.held && y > -0.8 && Math.abs(l.x) < this.deck.hx + 0.8 && Math.abs(l.z) < this.deck.hz + 0.8, t = here ? 0 : (this.lost.get(m) ?? 0) + DT; this.lost.set(m, t);
+      if (t > LOST) { m.yielded = true; m.awake = false; this.lost.delete(m); }
+    }
   }
+  /** s each of them has been where nobody gets at him */ private readonly lost = new Map<Foe, number>();
   /** while the plank lies there: where along the roof (z, m). Nobody comes down on it, he would lie there out of reach instead of hanging */
   wood: () => number | null = () => null;
   private beside(f: Foe, at: Vec): void {
@@ -201,6 +208,8 @@ export class Crew {
   /** whoever is still here goes; `all`: those who lie or hang as well */
   clear(all: boolean): void { for (const f of this.men) if (!f.gone && (all || !out(f))) this.game.fight.remove(f); for (let i = this.men.length; i--;) if (this.men[i].gone) this.men.splice(i, 1); }
 }
+/** s off the roof until he counts as beaten. Up his line again takes much less */
+const LOST = 12;
 /** m from the middle of the plank, to come down beside it */
 const CLEAR = 1.3;
 const crews = new WeakMap<Game, Crew>();
