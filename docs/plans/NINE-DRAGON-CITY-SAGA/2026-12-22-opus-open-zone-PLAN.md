@@ -168,7 +168,7 @@ State is Open, Built, Waits or Done. Built means it is there but not yet proven 
 | O3   | Parts found by folder, so all can build     | O1        | Built  |
 | O4   | The real city as ground in the game         | O3        | Built  |
 | O5   | Streets, camps and people load as he goes   | O4        | Open   |
-| O6   | Travel stops and a map with every place     | O4        | Built  |
+| O6   | Travel stops and a map with every place     | O4        | Done   |
 | O7   | Mobs: 98 camps, 55 patrols, elites, 14 rares| O3        | Open   |
 | O8   | Side stories: 30, from talk to pay          | O3        | Open   |
 | O9   | Shops, food, tailor, dealer, mending        | O3        | Open   |
