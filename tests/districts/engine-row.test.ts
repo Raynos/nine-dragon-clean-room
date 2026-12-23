@@ -34,3 +34,7 @@ test('the camp and the finds lie on free ground, off the gust, and the camp is w
   for (const { id, at } of people.stands) expect(at.x > min.x && at.x < max.x && at.z > min.z && at.z < max.z, id).toBe(false); expect(max.x).toBeLessThan(GUST.from[0] - GUST.half);
   for (const h of zone.finds!.hidden ?? []) if ('on' in h && h.on!.at.y < ROAD + 1) expect(gap(h.on!.at.x, h.on!.at.z), h.id).toBeGreaterThan(.25);
 });
+test('every rivet of the round sits on the rail', () => {
+  const [r] = zone.rounds!, line = LIP[1]!; for (let i = 0; i < r!.heads; i++) { const k = i / (r!.heads - 1), x = r!.from.x + (r!.to.x - r!.from.x) * k, z = r!.from.z + (r!.to.z - r!.from.z) * k, n = line.findIndex((p) => p[1] >= z), a = line[n - 1]!, b = line[n]!; expect(Math.abs(a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) - x)).toBeLessThan(.12); }
+  expect(gap(r!.start.x, r!.start.z)).toBeGreaterThan(.4);
+});
