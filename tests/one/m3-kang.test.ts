@@ -3,9 +3,9 @@ import { expect, it } from 'vitest';
 import { every, fights, near, stands } from './kang-stair';
 
 let breath = false;
-it('says "Feet first." after the second throw, and shows it after the third', async () => {
+it('says "Feet first." after the second throw, shows then what to do, and begins', async () => {
   const seen: string[] = []; const r = await fights((s) => { near(s, 2); if (s.d < 2.6 && s.n % 60 === 0) s.hand.tap('attack'); }, { cap: 12, each: (k) => { const is = `${k.thrown} ${k.hints}`; if (seen.at(-1) !== is) seen.push(is); } });
-  expect(r.cues).toEqual(['again']); expect(seen.slice(0, 4)).toEqual(['0 false', '1 false', '2 false', '3 true']);
+  expect(r.cues).toEqual(['again']); expect(seen.slice(0, 3)).toEqual(['0 false', '1 false', '2 true']);
 }, 60_000);
 it('the same hands without the Stop do not move him either', async () => { const r = await fights(stands(0.35), { knows: false, cap: 60 }); expect(r.heel).toBe(0); expect(r.is).not.toBe('done'); }, 60_000);
 it('a cut costs six steps, and a dash twelve', async () => {

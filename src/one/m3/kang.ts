@@ -26,15 +26,15 @@ export const RULES = {
   /** and what his blow does (against an ordinary one): "it would break a leg". Less for somebody who has been beaten by him once, and twice */
   weighs: [2.8, 1.6, 0.8],
   /** Nothing works: so many tries, or so long (s), and Kang begins */
-  tries: 3, waits: 22,
+  tries: 2, waits: 22,
   /** between two of his blows (s): at first, and at the end */
   rests: [2.6, 1.8],
   /** and after an empty breath */
   breath: 0.5,
   /** a blow stopped, and he may be cut at without paying for it for so long (s): the arm goes there by itself */
   open: 1.3,
-  /** down the stair so often and not one blow stopped: he says where to look; and then it stands on the screen. Later on, missed so often on the same inch, it stands there again */
-  says: 2, shows: 3, anew: 2,
+  /** down the stair so often and not one blow stopped: he says where to look, it stands on the screen, and he begins (`tries`), so that whoever does as it says has something to block. Later on, missed so often on the same inch, it stands there again */
+  says: 2, shows: 2, anew: 2,
   /** missed this often on the same inch, each warning is so much longer */
   eases: 2, by: 1.3,
   /** the shoes and the sill are looked at for so long (s) */
