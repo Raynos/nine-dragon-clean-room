@@ -1,5 +1,5 @@
 // The train of mission 2 in the city, before any story uses it (src/one/m2/line.ts): he fights on its roofs by real keys while it goes, with the hand that misses one sign in
-// three; he runs off the edge and has to be on it again; it stops before the rock with him on it; and at the end the one at the platform stands there as before.
+// three; he drops through the hatch into car nine, fights in it and climbs out by its ladder; he runs off the edge and has to be on it again; it stops before the rock with him on it; and at the end the one at the platform stands there as before.
 import { HANDS, eyes } from '../zone/by-keys.mjs';
 export const save = 'after-mission-6', as = { level: 3, coins: 300 }, brings = ['src/one/m2/line.ts'];
 const its = (w) => w.p.evaluate(() => { const { six, men = [], one: { game: { hero, fight } } } = window; return { x: Math.round(six.train.x * 10) / 10, v: Math.round(six.train.v * 10) / 10, aboard: six.aboard, st: hero.st, at: [hero.pos.x, hero.pos.y, hero.pos.z].map((n) => Math.round(n * 10) / 10), hp: Math.round(fight.fighter.hp), men: men.filter((f) => f.alive).length, low: Math.min(99, ...men.filter((f) => f.alive).map((f) => Math.round((f.pos.y - six.point(4, 0, 0).y) * 10) / 10)) }; });
@@ -19,6 +19,19 @@ export default [
       w.check('whoever still stands is on the roofs', !t.men || t.low > -0.5, text(t)); w.check('the train has gone on with them', t.x < 105, text(t)); await w.wait(6000);
     }
     w.check('he wins one of three at least', won > 0, `${won} of 3`);
+  }],
+  // (the lens looks along the train, to the east: that is the way to the hatch, the ladder and the end door)
+  ['car nine', 200, async (w) => {
+    const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.slow), at = () => w.p.evaluate(() => { const { six, one: { game: { hero } } } = window, n = six.nine.pose; return { along: Math.round((hero.pos.x - n.x) * 100) / 100, up: Math.round((hero.pos.y - n.y) * 100) / 100, st: hero.st, within: six.van.within, aboard: six.train.ride.aboard, v: Math.round(six.train.v * 10) / 10 }; });
+    await w.p.evaluate(() => { const { six, one: { game: g } } = window; for (const f of window.men ?? []) if (f.alive) g.fight.remove(f); six.train.stands(113.7); six.nine.hatch(true); six.nine.door(false); six.puts('over'); g.cam.yaw = -Math.PI / 2; six.goes('west', 3); }); await w.wait(1200);
+    await w.p.keyboard.down('KeyW'); let t = null; for (let i = 0; i < 12; i++) { await w.wait(200); t = await at(); if (t.up < 0.3) break; } await w.p.keyboard.up('KeyW'); await w.wait(600); t = await at(); w.check('he walks into the open hatch and stands in car nine', t.up < 0.2 && t.st === 'move' && t.aboard === 8 && t.within, text(t));
+    let won = 0; for (let i = 1; i <= 2; i++) {
+      await w.p.evaluate(() => { const { six, one: { game: g } } = window; six.train.stands(100); six.puts('start'); six.goes('west', 3); g.fight.fighter.hp = g.fight.fighter.maxHp; for (const f of window.men ?? []) if (f.alive) g.fight.remove(f); window.men = ['first', 'second', 'third'].map((n) => { const m = six.nine.mark(n), f = g.fight.spawn('cleaver_boy', 3, m.at, { nav: six.nine, facing: m.facing }); f.wake(); return f; }); });
+      const r = await e.fight(60), men = await w.p.evaluate(() => { const n = window.six.nine; return window.men.filter((f) => f.alive).map((f) => n.on(f.pos)); }); if (!men.length && !r.down) won++; w.say(`   fight ${i}: ${men.length} left in ${r.secs} s, ${r.blows} blows, ${r.answers} answers, ${r.missed} missed, lowest ${r.low} of ${r.max}`, text(await at())); w.check('whoever still stands is in the car', men.every(Boolean), text(men)); await w.wait(6000);
+    }
+    w.check('he wins one of two at least', won > 0, `${won} of 2`);
+    await w.p.evaluate(() => { const { six, one: { game: g } } = window; for (const f of window.men ?? []) if (f.alive) g.fight.remove(f); six.puts('foot'); g.cam.yaw = -Math.PI / 2; }); await w.wait(800);
+    await w.p.keyboard.down('KeyW'); let up = false; for (let i = 0; i < 30; i++) { await w.wait(200); t = await at(); up ||= t.st === 'climb'; if (t.up > 2.8 && t.st === 'move') break; } await w.p.keyboard.up('KeyW'); await w.wait(500); t = await at(); w.check('he climbs out by the ladder while it rolls', up && t.up > 2.8 && !t.within, text(t)); await w.p.evaluate(() => window.six.nine.hatch(false));
   }],
   ['falls', 60, async (w) => {
     await w.p.evaluate(() => { const { six, one: { game: g } } = window; for (const f of window.men ?? []) if (f.alive) g.fight.remove(f); six.train.stands(0); six.put(4, 0, 0, 0); six.goes('west', 4); }); await w.wait(1500);

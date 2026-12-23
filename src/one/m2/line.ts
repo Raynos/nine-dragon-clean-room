@@ -26,6 +26,7 @@ import type { CarNine, NineMark } from '../../rides/car-nine';
 import { CAR, IRONS, NINE, type Roofs } from '../../rides/train';
 import { TrainView } from '../../rides/train-view';
 import { Frame } from '../../zone/stories/as';
+import { Van } from './van';
 
 /** what the page's own game has, and a test's has not */
 interface Dressed { screen?: { wear?: Wear }; view?: { makes?(o: THREE.Object3D): Promise<void> } }
@@ -35,19 +36,20 @@ const UNDER = 12, LOW = 3, LEDGE = 3, LOOKS = 1, BESIDE = 14;
 export interface Signal { /** where the middle of the train stands (x) */ x: number; /** so long (s) */ secs: number }
 
 export class SixTen {
-  readonly train: CityTrain; private readonly rides: Rides; private readonly view = new TrainView(Math.PI / 2); private readonly hooks = new CarHooks(); private readonly way: WayBack;
+  readonly train: CityTrain; private readonly rides: Rides; private readonly view = new TrainView(Math.PI / 2, true); /** car nine from inside, as it is seen; `van.bag` says how the brown bag lies there */ readonly van: Van; private readonly hooks = new CarHooks(); private readonly way: WayBack;
   private readonly cars: THREE.Matrix4[]; private was: { hooks: Game['hero']['moreHooks']; aboard: Back['aboard'] } | null = null;
   /** what hangs in car nine, and sees him and the lens from there */ private readonly room: Frame;
   private low = 0; private looked = 0; private plan: Signal[] = []; private waits = 0; private pace = PACE;
   constructor(readonly city: Game) {
     this.rides = new Rides(city.fight.phys, []); this.train = new CityTrain(city.fight.phys, this.rides, city.fight); this.way = new WayBack(city.hero, this.rides.rides); this.way.fight = city.fight;
-    this.hooks.add(this.train.ride, IRONS); this.cars = this.train.ride.cars.map(() => new THREE.Matrix4()); line.taken = true; this.train.clears(); this.view.group.name = 'the 6:10 on its way'; this.room = new Frame(city, () => this.nine.pose); city.scene.add(this.view.group, this.room.group); this.draw(0, 1);
+    this.hooks.add(this.train.ride, IRONS.map((h) => ({ ...h, /* (not from under the roof) */ on: () => !this.nine.on(city.hero.pos) }))); this.cars = this.train.ride.cars.map(() => new THREE.Matrix4()); line.taken = true; this.train.clears(); this.view.group.name = 'the 6:10 on its way'; this.room = new Frame(city, () => this.nine.pose); this.van = new Van(Math.PI / 2, city.light); city.scene.add(this.view.group, this.van.group, this.room.group); this.draw(0, 1);
   }
   /** Its scanned surfaces and its shaders, before the first picture of it: until then it is painted plainly. Call it while nobody looks */
   async readies(): Promise<void> {
-    const { screen, view } = this.city as unknown as Dressed, wear = screen?.wear; if (wear) { await wear.scans.add(RAIL_SCANS); this.view.dress(wear, 0.1); }
+    const { screen, view } = this.city as unknown as Dressed, wear = screen?.wear; if (wear) { await wear.scans.add(RAIL_SCANS); this.view.dress(wear, 0.1); this.van.dress(wear); }
+    await this.van.fills().catch((e: unknown) => { console.warn('nothing lies on the racks of car nine:', e); });
     // (the city gives whatever is new in it its own lamps, a picture or two later: a shader made before that is made twice, and until then the cars have no sides)
-    if (view?.makes) for (let n = 0; n < 2; n++) { for (let i = 0; i < 4; i++) await new Promise((ok) => requestAnimationFrame(ok)); await view.makes(this.view.group); }
+    if (view?.makes) for (let n = 0; n < 2; n++) { for (let i = 0; i < 4; i++) await new Promise((ok) => requestAnimationFrame(ok)); await view.makes(this.view.group); await view.makes(this.van.group); }
   }
   /** the ground for whoever fights on it */
   get roofs(): Roofs { return this.train.roofs; }
@@ -89,8 +91,9 @@ export class SixTen {
   }
   private readonly q = new THREE.Quaternion(); private readonly at = new THREE.Vector3(); private readonly one = new THREE.Vector3(1, 1, 1);
   /** Once a picture, `k` of the way from the last tick to the next. A car that is whole in the rock is not drawn: behind the cliff lies the open sea */
-  draw(_dt: number, k = 1): void { this.train.ride.cars.forEach(({ pose, prev }, i) => { if (pose.x < TRACK.from - CAR.hz || pose.x > TRACK.to + CAR.hz) { this.cars[i]!.makeScale(0, 0, 0); return; } this.cars[i]!.compose(this.at.set(prev.x + (pose.x - prev.x) * k, pose.y, pose.z), this.q.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w), this.one); }); this.view.draw(this.cars);
+  draw(dt: number, k = 1): void { this.train.ride.cars.forEach(({ pose, prev }, i) => { if (pose.x < TRACK.from - CAR.hz || pose.x > TRACK.to + CAR.hz) { this.cars[i]!.makeScale(0, 0, 0); return; } this.cars[i]!.compose(this.at.set(prev.x + (pose.x - prev.x) * k, pose.y, pose.z), this.q.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w), this.one); }); this.view.draw(this.cars);
+    this.view.hatch.value = this.nine.open ? 1 : 0; this.van.draw(dt, this.cars[NINE]!, this.nine, this.city.camera.position, this.train.ride.aboard === NINE);
     this.room.group.position.setFromMatrixPosition(this.cars[NINE]!); this.room.group.visible = this.room.group.position.y > 1; this.room.follow();
   }
-  stop(): void { this.on(false); line.taken = false; this.train.end(); this.room.group.removeFromParent(); this.view.group.removeFromParent(); this.view.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); }
+  stop(): void { this.on(false); this.van.stop(); line.taken = false; this.train.end(); this.room.group.removeFromParent(); this.view.group.removeFromParent(); this.view.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); }
 }
