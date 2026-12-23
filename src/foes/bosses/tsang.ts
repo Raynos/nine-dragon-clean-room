@@ -152,7 +152,7 @@ export class Tsang implements Mind {
 }
 export const tsangKind = (o: TsangSetup, made?: (m: Tsang) => void): OwnKind => ({
   id: 'tsang', family: 'gang', name: 'Tsang', zh: '', levels: [1, 20], outline: 'Bare to the waist, two red gloves before his chin.', asks: 'Make him miss. Air tires him more than a block does.',
-  hp: 6.5, speed: TSANG.pace[0], keep: 1.6, poise: 1000, radius: 0.36, height: 1.8, elite: true, attacks: Object.values(PUNCHES),
+  hp: 4.9, speed: TSANG.pace[0], keep: 1.6, poise: 1000, radius: 0.36, height: 1.8, elite: true, attacks: Object.values(PUNCHES),
   mind: (f: Foe, b: Grip) => { const m = new Tsang(f, b, o); made?.(m); return m; },
 } as unknown as OwnKind);
 /** Tsang, there; `foe.wake()` begins it. The hero's fists are HANDS of kit/less.ts, in `fight.fighter.instead` */

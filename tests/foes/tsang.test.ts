@@ -50,6 +50,7 @@ describe('Tsang', () => {
     const goes: Awaited<ReturnType<typeof fights>>[][] = [];
     for (let go = 1; go <= 9; go++) { const all: Awaited<ReturnType<typeof fights>>[] = []; for (let tries = 0; tries < 3 && !all.at(-1)?.won; tries++) all.push(await fights(SLOW, 100 * go + tries, tries)); goes.push(all); }
     if (process.env.SAY) for (const all of goes) console.log('TSANG misses one in three', all.map((x) => `${x.won ? 'won' : `lost in ${x.round}`} ${x.t.toFixed(0)}s hp ${(x.hp * 100).toFixed(0)} by ${JSON.stringify(x.by)}`).join(' | '));
-    expect(goes.filter((all) => all.at(-1)!.won).length).toBeGreaterThanOrEqual(6);
+    // (about every second single go, by keys on the page too: tools/walks/by-a-slow-hand.mjs)
+    expect(goes.filter((all) => all.at(-1)!.won).length).toBeGreaterThanOrEqual(8); expect(goes.filter((all) => all[0]!.won).length).toBeGreaterThanOrEqual(3);
   });
 });
