@@ -199,7 +199,7 @@ export class ShekFight {
   /** what he keeps of his health in this part, whatever is done to him */
   private floor(): void { this.foe.change(this.blows(), SHEK.pace, Math.ceil(this.foe.maxHp * (1 - this.stage * THIRD)) || 1); }
   /** what to press, while it would do something and he has not learned it yet, or has forgotten it */
-  get offer(): { text: string; press: 'heavy' } | null { return this.wound?.met && this.stage > 1 && (this.wraps_ === 0 || this.missed >= 2) ? { text: 'Wrap', press: 'heavy' } : null; }
+  get offer(): { text: string; press: 'heavy' } | null { return this.wound?.met && this.stage > 1 && (this.wraps_ === 0 || this.missed >= 1) ? { text: 'Wrap', press: 'heavy' } : null; }
   /** cuts are over for this part: something else has to be done */
   get spent(): boolean { return this.dries || (this.stage === 3 && this.foe.hp <= 1); }
   /** the first part is over for him, and only the water still helps Shek */
@@ -234,7 +234,10 @@ export class ShekFight {
     const { fight, foe, mind } = this;
     // (cut, it is a pipe and nobody to fight any more)
     if (this.stage > 1 && !this.pipe.gone) fight.remove(this.pipe);
-    if (this.wound && (this.wound.t -= DT) <= 0) this.tears();
+    // (the blow is over once it holds the sword: no sign asks for a parry any more, only for what comes next)
+    if (this.wound && foe.act?.tell.struck) foe.act.tell.done = true;
+    // (in the first part nothing says yet what to do with a strap round the sword. Whoever turned it aside in time, as the sign asked, does not lose it for standing still)
+    if (this.wound && (this.wound.t -= DT) <= 0) { if (this.wound.met && this.stage === 1) this.loosens(); else this.tears(); }
     this.wrapped = Math.max(0, this.wrapped - DT);
     if (this.stage === 2 && this.wrapped <= 0 && foe.hp <= Math.ceil(foe.maxHp * THIRD)) { this.stage = 3; this.ash = true; this.floor(); mind.left = SHEK.soaks[2]; mind.dips = 0; this.tell({ type: 'cord' }); }
     if (fight.fighter.down || !fight.fighter.alive) this.state = 'lost';

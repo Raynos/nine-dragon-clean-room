@@ -56,13 +56,13 @@ async function table(who: keyof typeof WHO, many: number) {
 }
 const part = (a: { won: boolean; n: number }[], by: number): number => a.filter((x) => x.won && x.n <= by).length / a.length;
 /** stands four metres off and does nothing until the strap is round his sword; then the stick that way (1 towards him, -1 back), or the heavy button */
-async function bound(does: 1 | -1 | 'heavy' | 'nothing') {
+async function bound(does: 1 | -1 | 'heavy' | 'nothing' | 'parries') {
   const b = await bout(1); let had = false;
   while (b.t < 60 && !(had && !b.w.wound)) {
     const p = b.hero.pos, f = b.w.foe.pos; b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); b.hand.move.x = b.hand.move.y = 0;
     // (the Wrap comes out of a blade that was up in time)
-    const act = b.w.foe.act; if (does === 'heavy' && act?.a.id === 'high' && !act.tell.struck && act.tell.strikeAt - b.fight.time < 0.12) b.hand.tap('parry');
-    if (b.w.wound) { had = true; if (does === 'heavy') b.hand.tap('heavy'); else if (does !== 'nothing') b.hand.move.y = does; }
+    const act = b.w.foe.act; if ((does === 'heavy' || does === 'parries') && act?.a.id === 'high' && !act.tell.struck && act.tell.strikeAt - b.fight.time < 0.12) b.hand.tap('parry');
+    if (b.w.wound) { had = true; if (does === 'heavy') b.hand.tap('heavy'); else if (typeof does === 'number') b.hand.move.y = does; }
     b.step();
   }
   return b;
@@ -83,6 +83,12 @@ describe('Brother Shek', () => {
   it('takes the sword of whoever pulls back or does nothing, and gives it back to whoever fetches it', async () => {
     for (const does of [-1, 'nothing'] as const) { const b = await bound(does); expect(b.count('torn')).toBe(1); expect(b.w.less.armed).toBe(false); }
     const b = await bound(-1); while (!b.w.less.lies) b.step(); const at = b.w.less.lies; for (let i = 0; i < 900 && b.w.less.lies; i++) { to(b, at.x, at.z, 0.2); b.step(); } expect(b.w.less.armed).toBe(true);
+  }, 60_000);
+  it('does not take the sword of whoever parried as the sign asked and then stands still, as long as nobody has shown him the Wrap', async () => {
+    const b = await bound('parries'); expect(b.count('wound')).toBe(1); expect(b.count('torn')).toBe(0); expect(b.count('loose')).toBe(1); expect(b.w.less.armed).toBe(true);
+  }, 60_000);
+  it('shows no number for a cut that costs him nothing', async () => {
+    const b = await bout(1), { foe } = b.w; foe.hp = Math.ceil(foe.maxHp * 2 / 3); expect(b.w.spent).toBe(true); expect(b.w.mind.blow({ amount: 40 } as never)).toMatchObject({ amount: 0, blocked: true });
   }, 60_000);
   it('lets go of whoever goes with it, and cannot let go of whoever turns with it', async () => {
     const a = await bound(1); expect(a.count('loose')).toBe(1); expect(a.w.less.armed).toBe(true);
