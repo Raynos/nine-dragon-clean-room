@@ -28,9 +28,9 @@ export function dense(g: Green, s: Shape, seed: number, from: readonly [number, 
       const out: V3 = [-uz * side + ux * e, over ? between(r, .2, 1.5) : between(r, -.4, .5), ux * side + uz * e], l = Math.hypot(...out);
       g.leaf({ at: [ax + ux * u - uz * side * wide, y + up, az + uz * u + ux * side * wide], long: between(r, .11, .21), kind: 'small', near: 0, yaw: Math.atan2(out[2], out[0]) + between(r, -.9, .9), rise: out[1] * .8 + between(r, -.3, .3), droop: between(r, .1, .6), roll: between(r, -.7, .7), fold: .25, tint: [.7 * tone, .95 * tone, .5 * tone], open: 1, sway: .2, beat: r(), out: [out[0] / l, out[1] / l, out[2] / l], round: .6 });
     }
-    // and larger ones over both faces, each standing off by itself, so that a face has light and shade of its own
-    for (let i = 0, n = Math.round(along * high * 2 * 34); i < n; i++) {
-      const side = r() < .5 ? 1 : -1, u = r() * along, up = .04 + r() * (high - .08), tone = between(r, .5, 1.25), N: V3 = [-uz * side, between(r, 0, .5), ux * side], wide = half + between(r, -.03, .03);
+    // and larger ones over both faces and both ends, each standing off by itself, so that a face has light and shade of its own
+    for (let i = 0, face = along * high * 2, n = Math.round(face * 34), all = n + Math.round(half * high * 4 * 60); i < all; i++) {
+      const side = r() < .5 ? 1 : -1, end = i >= n, up = .04 + r() * (high - .08), tone = between(r, .5, 1.25), off = between(r, -.03, .03), u = end ? (side > 0 ? along - .03 + off : .03 - off) : r() * along, wide = end ? between(r, 0, half) * (r() < .5 ? -1 : 1) : half + off, N: V3 = end ? [ux * side, between(r, 0, .5), uz * side] : [-uz * side, between(r, 0, .5), ux * side];
       g.leaf({ at: [ax + ux * u - uz * side * wide, y + up, az + uz * u + ux * side * wide], long: between(r, .13, .19), kind: 'small', near: 0, yaw: Math.atan2(N[2], N[0]) + between(r, -1.2, 1.2), rise: between(r, -1.1, -.2), droop: between(r, .1, .5), roll: between(r, -.6, .6), fold: .25, tint: [.7 * tone, .95 * tone, .5 * tone], open: .5 + .4 * up / high, sway: .15, beat: r(), out: N, round: .6 });
     }
   });

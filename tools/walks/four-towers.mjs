@@ -39,7 +39,7 @@ export default [
   }],
   // through the gap in the hedge, up the steps and along the middle to the clinic's door, and home again
   ['bridge', 170, async (w) => {
-    const way = await w.p.evaluate(async (at) => { const { on: along } = await import(at); return [101.6, 99, 96.5, 80, 61.7, 40, 20, 3.5, -1.5].map((q) => { const [x, , z] = along(q, 0); return [x, z]; }); }, w.brings[brings[1]]), road = [[133.4, -141.4, .8], [131.6, -150], [131.4, -157.3]]; await w.put([133.4, Y, -141.4], w.NORTH, 2500);
+    const way = await w.p.evaluate(async (at) => { const { on: along } = await import(at); return [101.6, 99, 96.5, 80, 61.7, 40, 20, 3.5, -1.5, /* (the White Wards begin 1.6 m behind their door) */ -5].map((q) => { const [x, , z] = along(q, 0); return [x, z]; }); }, w.brings[brings[1]]), road = [[133.4, -141.4, .8], [131.6, -150], [131.4, -157.3]]; await w.put([133.4, Y, -141.4], w.NORTH, 2500);
     await go(w, 'from the stop through the gap in the hedge and over the high bridge to the clinic\'s door', [...road, ...way]); w.check('the map says White Wards', /White Wards/.test(await area(w)), String(await area(w)));
     await go(w, 'and back to the stop', [...road, ...way].reverse()); w.check('the map says The Four Towers again', await area(w) === 'The Four Towers', String(await area(w)));
   }],
