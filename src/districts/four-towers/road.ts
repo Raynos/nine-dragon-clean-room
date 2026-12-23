@@ -52,13 +52,13 @@ export function rails(s: Shape): void { for (const [i, { at, turn, long, hedge }
 /** the wall under the hedge, with a line of light at its foot */
 function hedged(s: Shape, long: number): void { s.box([-.2, 0, -.3], [long + .2, 1, .3], WALL, { skip: 'y', bevel: .02 }); s.box([-.2, .06, -.31], [long + .2, .1, .31], BRONZE, { skip: 'yY' }); }
 
-const CORE = plain([.02, .05, .014], { wet: 0, grime: .5 }), DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), LEAF: readonly RGB[] = [[.66, .92, .48], [.58, .84, .44], [.74, .96, .5]], BARK: RGB = [.24, .18, .13];
+const /** what one sees between a crown's leaves */ CORE = plain([.05, .1, .035], { wet: 0, grime: .3 }), DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), LEAF: readonly RGB[] = [[.66, .92, .48], [.58, .84, .44], [.74, .96, .5]], BARK: RGB = [.24, .18, .13];
 /** a crown cut to a cube with soft edges, on a straight clean trunk */
 function tree(b: Block, x: number, z: number, seed: number): void {
   const s = b.walls, g = b.leaves, r = dice(seed * 71 + 3), h = TREE.half, foot = Y + .58, low = Y + 1.95, H = .66, top = low + H * 2, tint = LEAF[seed % 3]!;
   s.box([x - h, Y, z - h], [x + h, Y + .6, z + h], WALL, { skip: 'y', bevel: .03 }); s.box([x - h - .01, Y + .06, z - h - .01], [x + h + .01, Y + .1, z + h + .01], BRONZE, { skip: 'yY' }); s.box([x - h + .09, Y + .6, z - h + .09], [x + h - .09, Y + .604, z + h - .09], DARK, { skip: 'yxXzZ' });
   g.stem([[x, foot, z], [x + .01, foot + .7, z], [x, low + .3, z]], .045, BARK, { sides: 7 }); s.box([x - H + .13, low + .12, z - H + .13], [x + H - .13, top - .12, z + H - .13], CORE, { bevel: .12 });
-  const leaf = (at: V3, N: V3, long: number, open: number): void => { const k = between(r, .74, 1.25); g.leaf({ at, long: long * between(r, .75, 1.2), kind: 'small', near: 0, yaw: Math.atan2(N[2], N[0]) + between(r, -1.2, 1.2), rise: N[1] * .8 + between(r, -.3, .6), droop: between(r, .1, .7), roll: between(r, -.6, .6), fold: .25, tint: [tint[0] * k, tint[1] * k, tint[2] * k], open, sway: .1, beat: r(), out: N, round: .7 }); };
+  const leaf = (at: V3, N: V3, long: number, open: number): void => { const k = between(r, .74, 1.25); g.leaf({ at, long: long * between(r, .75, 1.2), kind: 'small', near: 0, yaw: Math.atan2(N[2], N[0]) + between(r, -.9, .9), /* on an upright face they hang down along it: one that stood out from it would only show its edge */ rise: Math.abs(N[1]) < .5 ? between(r, -1.35, -.7) : N[1] * .8 + between(r, -.3, .6), droop: between(r, .1, Math.abs(N[1]) < .5 ? .4 : .7), roll: between(r, -.6, .6), fold: .25, tint: [tint[0] * k, tint[1] * k, tint[2] * k], open, sway: .1, beat: r(), out: N, round: .7 }); };
   for (let i = 0; i < 1800; i++) {
     const f = i % 6, a = between(r, -1, 1), c = between(r, -1, 1), soft = (v: number): number => v * (1 - .06 * Math.max(0, Math.abs(a) + Math.abs(c) - 1.2)), e = f % 2 ? 1 : -1, q = H + between(r, -.05, .025);
     const [px, py, pz]: V3 = f < 2 ? [e * soft(q), a * H, c * H] : f < 4 ? [a * H, c * H, e * soft(q)] : [a * H, e * soft(q), c * H], N: V3 = f < 2 ? [e, .25, 0] : f < 4 ? [0, .25, e] : [0, e, 0];
