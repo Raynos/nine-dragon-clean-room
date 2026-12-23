@@ -20,13 +20,14 @@ import { SZE_CLIPS } from './sze';
 import { WAITS } from './waits';
 import { WORKS } from './works';
 import { YIP_CLIPS } from './yip';
+import { YIU_CLIPS } from './yiu';
 
-const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS, ...SUNG_CLIPS, ...LIN_CLIPS, ...SZE_CLIPS };
+const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS, ...SUNG_CLIPS, ...LIN_CLIPS, ...SZE_CLIPS, ...YIU_CLIPS };
 /** Whoever waits holds his blade with a straight wrist. Guns have an upper side, and what is round or nothing needs no easing */
 const GUNS = /^(toll|rifle|marksman|slinger|torch|grenade)_/;
 export const FOE_BLOWS: Readonly<Record<string, Blow>> = Object.fromEntries(Object.entries(ALL).map(([k, b]) => [k, b.loop && !GUNS.test(k) && !b.round && !b.empty ? { ...b, eases: true } : b]));
 
-export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** the second, the fourth time running that he strikes the same blow: the way back */ again?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ calm?: readonly string[]; /** (calm: only while he has seen nobody, or it is not his turn; without it, as `waits`) */ waits?: readonly string[] }
+export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** and instead of those while its `k` is over 0 */ heavy?: Readonly<Record<string, string>>; /** the second, the fourth time running that he strikes the same blow: the way back */ again?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ calm?: readonly string[]; /** (calm: only while he has seen nobody, or it is not his turn; without it, as `waits`) */ waits?: readonly string[] }
 export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   cleaver: { rest: 'cleaver_chop', waits: ['cleaver_itch', 'cleaver_dares', 'cleaver_itch'], blows: { chop: 'cleaver_chop', again: 'cleaver_again', bury: 'cleaver_bury' } },
   docker: { rest: 'docker_heave', waits: ['docker_rolls'], blows: { heave: 'docker_heave', charge: 'docker_charge' } },
@@ -44,6 +45,8 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   sung: { rest: 'sung_rest', blows: { head: 'sung_head', arm: 'sung_arm', leg: 'sung_leg' }, stances: { sung_lie: 'sung_lie', sung_rest: 'sung_rest', sung_open: 'sung_open', sung_fooled: 'sung_fooled', sung_offers: 'sung_offers', sung_pays: 'sung_pays', sung_hop: 'sung_hop', sung_catch: 'sung_catch' } },
   // (her rules: src/one/m15/sze.ts)
   sze: { rest: 'sze_stands', blows: { ankles: 'sze_ankles', head: 'sze_head', knife: 'sze_knife' }, stances: { stands: 'sze_stands', open: 'sze_open', braced: 'sze_braced', winds: 'sze_winds', hauled: 'sze_hauled' } },
+  // (her rules: foes/bosses/yiu.ts; she falls and brakes in one blow)
+  yiu: { rest: 'yiu_stands', blows: { hook: 'yiu_hook', brake: 'yiu_brake' }, stances: { lever: 'yiu_lever', falls: 'yiu_lever', open: 'yiu_open', sits: 'yiu_open', done: 'yiu_heavy' }, heavy: { lever: 'yiu_heavy' } },
   // (her rules: src/one/m14/lin.ts)
   lin: { rest: 'lin_stands', blows: { cut: 'lin_cut' }, stances: { stands: 'lin_stands', sees: 'lin_sees', comes: 'lin_sees', open: 'lin_open', met: 'lin_met', done: 'lin_done', jab: 'lin_jab' } },
   tollgun: { rest: 'toll_shot', calm: ['toll_leans'], blows: { toll: 'toll_shot', club: 'toll_club' } },
@@ -80,6 +83,7 @@ export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number
   sung: [...['head', 'arm', 'leg'].map((id) => ({ id, wind: 0.95, recover: 0.54, reach: 2.7, lunge: 0.5 }))],
   sze: [{ id: 'ankles', wind: 1.25, recover: 0.35, reach: 6.6 }, { id: 'head', wind: 1.25, recover: 0.35, reach: 6.6 }, { id: 'knife', wind: 0.7, recover: 0.3, reach: 2.3 }],
   lin: [{ id: 'cut', wind: 0.79, recover: 0.3, reach: 2 }],
+  yiu: [{ id: 'hook', wind: 1.05, recover: 0.5, reach: 2.7, lunge: 0.5 }, { id: 'brake', wind: 2.4, recover: 0.2, reach: 12 }],
   shek: [{ id: 'high', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'low', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'shoulder', wind: 0.75, recover: 0.6, reach: 1.9 }],
 };
 

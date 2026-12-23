@@ -16,9 +16,11 @@ import { aimOf, jumps, lowest, offMan, Stand, type Frame } from '../hero/clip-ch
 Object.assign(BLOWS, FOE_BLOWS);
 const RADIUS = 0.4;
 /** how long what he holds is, from the fist (m; less than 0: out of the bottom of it); and what lands, where that is not it */
-const HELD_LONG: Readonly<Record<string, number>> = { cleaver: 0.42, baton: 0.56, sergeant: 0.94, shield: 0.56, grenade: 0.08, docker: 0.08, runner: 0.08, shek: 0.08, lo: 0.845, sung: 0.55, lin: 0.19, sze: 0.2, student: 0.8, senior: 0.8, dashsword: 0.8, knives: -0.28, hookman: 0.42, torch: 0.08, dropper: 0.24, slinger: 0.08, tollgun: 0.75, rifle: 0.62, marksman: 0.95, spear: 1.55, yip: 1.55, lampbreaker: 1.35, toll_club: -0.35, rifle_butt: -0.3, spear_shaft: -0.72, yip_shaft: -0.72 };
+const HELD_LONG: Readonly<Record<string, number>> = { cleaver: 0.42, baton: 0.56, sergeant: 0.94, shield: 0.56, grenade: 0.08, docker: 0.08, runner: 0.08, shek: 0.08, lo: 0.845, sung: 0.55, lin: 0.19, sze: 0.2, yiu: 1, student: 0.8, senior: 0.8, dashsword: 0.8, knives: -0.28, hookman: 0.42, torch: 0.08, dropper: 0.24, slinger: 0.08, tollgun: 0.75, rifle: 0.62, marksman: 0.95, spear: 1.55, yip: 1.55, lampbreaker: 1.35, toll_club: -0.35, rifle_butt: -0.3, spear_shaft: -0.72, yip_shaft: -0.72 };
 /** 'aim': nothing of his touches the man; it has to point at him */
-const LANDS: Readonly<Record<string, 'left' | 'none' | 'aim'>> = { hook_throw: 'none', winch_left: 'none', winch_right: 'none', winch_haul: 'none', winch_irons: 'none', toll_shot: 'aim', sze_ankles: 'none', sze_head: 'none', sze_knife: 'left', shek_high: 'none', shek_low: 'none', shek_shoulder: 'none', rifle_burst: 'aim', marksman_shot: 'aim', torch_flame: 'aim', pole_lamp: 'none', docker_heave: 'left', shield_shove: 'left', docker_charge: 'none', grenade_lob: 'none', grenade_feet: 'none', runner_whistle: 'none', slinger_bolts: 'none', torch_shove: 'left' };
+const LANDS: Readonly<Record<string, 'left' | 'none' | 'aim'>> = { hook_throw: 'none', winch_left: 'none', winch_right: 'none', winch_haul: 'none', winch_irons: 'none', toll_shot: 'aim', yiu_brake: 'none', sze_ankles: 'none', sze_head: 'none', sze_knife: 'left', shek_high: 'none', shek_low: 'none', shek_shoulder: 'none', rifle_burst: 'aim', marksman_shot: 'aim', torch_flame: 'aim', pole_lamp: 'none', docker_heave: 'left', shield_shove: 'left', docker_charge: 'none', grenade_lob: 'none', grenade_feet: 'none', runner_whistle: 'none', slinger_bolts: 'none', torch_shove: 'left' };
+/** Mrs Yiu goes at one speed, as her lift does: she holds nothing still before it, and her hips are on their way from the first */
+const EVEN: ReadonlySet<string> = new Set(['yiu_hook', 'yiu_brake']);
 /** what a man 20 m off is read by; his legs are already stepping in */
 const READ = ['hips', 'chest', 'head', 'foreL', 'handL', 'foreR', 'handR'] as const;
 const SMALL = GANG.runner[1], BIG = GANG.red_pole[0], STOUT = GANG.cleaver_boy[2];
@@ -106,9 +108,9 @@ function faults(m: Move, body: GangRole, name = m.clip): string[] {
   // (the marksman is down behind his rifle from the first: what is seen of his shot is the light on you)
   if (unlike < 0.3 && m.kind !== 'marksman') out.push(`his wind-up is ${unlike.toFixed(2)} m from the way he stands: nobody sees it`);
   // (the runner's other arm waves and the slinger's strap goes round: they are meant to)
-  if (creep > 0.16) out.push(`he does not hold it: a joint goes ${creep.toFixed(2)} m`);
+  if (creep > 0.16 && !EVEN.has(m.clip)) out.push(`he does not hold it: a joint goes ${creep.toFixed(2)} m`);
   if (!lands || lands === 'left') {
-    const drive = (new Vector3().copy(hit.joints.hips).z - last.joints.hips.z) / scale;
+    const drive = (new Vector3().copy(hit.joints.hips).z - (EVEN.has(m.clip) ? set : last).joints.hips.z) / scale;
     if (drive < 0.2) out.push(`his hips go ${drive.toFixed(2)} m with the blow: it is all arm`);
   }
   return out;
