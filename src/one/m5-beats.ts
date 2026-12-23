@@ -105,6 +105,8 @@ const lamp = once((game: Game) => {
 });
 /** her drones, and how long each lasts (s); how far the gate gets by itself, and how long it hangs there till she has it (s) */
 export const DRONES = { all: 3, secs: 4 } as const, STUCK = { at: 0.22, secs: 1.5 } as const;
+/** where the way goes on, past the gate */
+const BEHIND = V(0, 0.9, -16.4);
 
 export const gate: Beat = ({ game, fresh }) => {
   const { fight, hero } = game, g = doors(game), beam = lamp(game), level = fight.fighter.level; if (fresh) { game.put('bridge'); g.open = false; g.far = 0; g.tick(fight); }
@@ -117,7 +119,8 @@ export const gate: Beat = ({ game, fresh }) => {
   const fei = (): void => { if (drones <= 0 || !rifle.open) return; if (drones === DRONES.all) game.cue('lamp-crosses'); drones--; sweep.block(DRONES.secs); game.sound('drone_hum', rifle.pos); };
   box.onEvent((e) => { if (e.type === 'starts') fei(); });
   const yun = (): void => { const s = Cast.in(game).put('yun', YUN, { x: 0, y: 0, z: -13.1, facing: 0 }); s.hide(false); here = true; s.looks = () => hero.pos; game.cue('gate-too-heavy'); };
-  const playing: Playing = {
+  const playing: Marked = {
+    /** the lock, and once it is open the bridge behind the gate */ get to() { return opened ? BEHIND : LOCK; },
     get prompt() { return box.offer; }, get count() { return !opened && drones < DRONES.all ? `${drones} ${drones === 1 ? 'drone' : 'drones'}` : null; },
     tick(dt) {
       t += dt; const was = sweep.blocked, z = hero.pos.z;

@@ -72,6 +72,8 @@ export class Desk {
       // the one with the spear first, then the lock, held for as long as it asks; and through, when it is up
       const spear = g.fight.foes.find((f) => f.alive && f.pos.y < 2); if (spear) { let b = this.bots.get(p); if (!b) { const bot = new Bot(g.fight, undefined, 'm5', { ranged: false, hook: false, heavy: true }); bot.look.yaw = cam.yaw; bot.hand.now = this.t; b = { think: () => { bot.hand.now = this.t; bot.think(); this.hand = bot.hand; cam.yaw = bot.look.yaw; cam.pitch = bot.look.pitch; } }; this.bots.set(p, b); } b.think(); return; }
       if (this.way === 0) { this.way = 1; this.hand = new Hand(); this.hand.now = this.t; cam.yaw = 0; cam.pitch = -0.1; return; } const up = this.game!.scene.children.some((o) => (o as THREE.Mesh).isMesh && Math.abs(o.position.z + 12.2) < 0.01 && o.position.y > 3.6);
+      // (what the screen marks: the lock, and then the way on behind the gate)
+      const { to } = p as { to?: { z: number } | null }; if (up) expect(to?.z).toBeLessThan(-12.5); else if (!this.asked) expect(to).toEqual(LOCK);
       if (this.asked && !p.prompt) { hand.release('interact'); go(0, up ? -17 : -9.6); } else if (go(LOCK.x - 0.75, LOCK.z, 0.3)) { cam.yaw = Math.atan2(h.x - LOCK.x, h.z - LOCK.z); if (p.prompt) this.asked = true; hand.press('interact'); }
     } else if (id === 'wu') {
       // (how an ordinary player fares with her is measured in m5-wu.test.ts: this one only has to get through)
