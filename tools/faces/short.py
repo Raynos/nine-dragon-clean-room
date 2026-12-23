@@ -61,7 +61,7 @@ def grow(strips, person, skin, used, tree):
         x = abs(tip[0])-9
         z = tip[2]
         y = tip[1]-1
-        rim[5:13] = [[x-4,13,z+41], [x,-22,z+30], [x,-21,z+22],
+        rim[5:13] = [[x-4,13,z+41], [x,-16,z+31], [x,-25,z+24],
                      [x,y-8,z+14], [x,y,z], [x,y-7,back[2]-2],
                      [x-2,-20,back[2]-8], [x-11,lobe[1]-3,back[2]-13]]
         rim[13:,1] = [lobe[1]-9,lobe[1]-14,lobe[1]-12]
@@ -175,6 +175,20 @@ def grow(strips, person, skin, used, tree):
         lengths = np.linalg.norm(np.diff(corners.mean(2), axis=1), axis=2)
         trim = np.clip((lengths.sum(1) - 39.98) / np.maximum(lengths[:,-1], .01), 0, .9)
         corners[:,-1] += trim[:,None,None]*(corners[:,-2]-corners[:,-1])
+    # Where the strokes part at the crown the lining shows as dark patches: lay locks across them, seen from close by only.
+    if not parted:
+        dense = project(MID+90*unit(rng.normal(size=(9000,3))))[0]
+        dense = dense[inset(dense)>9]
+        body = corners[:count,1:4].mean(2)
+        reach = cKDTree(np.concatenate([body.reshape(-1,3),(body[:,1:]+body[:,:-1]).reshape(-1,3)/2]))
+        bare = dense[reach.query(dense)[0]>6]
+        patches = []
+        while len(bare):
+            spot = bare[0]
+            bare = bare[np.linalg.norm(bare-spot,axis=1)>7]
+            near = np.argmin(((body[:,1]-spot)**2).sum(1))
+            line,out = project(spot+np.linspace(-9,13,6)[:,None]*tangent[near])
+            patches.append((line+out*(.3+loft(line)*.8*(.44+.56*np.sin(np.linspace(0,1,6)*2.6)**.55))[:,None],out))
     # Spread the surviving locks evenly over the surface at both distances.
     # Use the centres of the exposed sections so tips leaving the cut do not count.
     centres = q[:,2]
@@ -222,6 +236,10 @@ def grow(strips, person, skin, used, tree):
             shade = np.clip(1.12*shade-.13+.18*temple,.025,.99)
         locks.append(corners[i], normals[i], t[0], kind, 3 if order[i] else 0,
                      3 if order[i]==2 else 0, fade, shade=shade)
+    for k,(line,out) in enumerate([] if parted else patches):
+        locks.ribbon(line, out, rand(11,16)*(1-.6*np.linspace(0,1,6)**2), (FULL,BODY,FINE)[k%3], shade=.2+.5*rng.random())
+    if not parted:
+        print('locks laid over bare patches', len(patches))
     for i in range(count,count+310):
         # Individual fine hairs soften the edge of the cut.
         line = q[i] + n[i]*heights[i,:,None]

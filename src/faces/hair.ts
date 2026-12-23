@@ -163,14 +163,14 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, l
   thinned(m, coverage.greaterThan(bin.add(jitter).mul(.125)), mix(clamp(coverage.add(residual), 0, 1), coverage, step(1, coverage)).mul(step(.0001, coverage)));
   m.maskShadowNode = coverage.greaterThan(noise);
 
-  const even = look.even ?? 0, value = mix(mix(texel.r, .3 + .25 * even, fill), .7, solid);
+  const even = look.even ?? 0, value = mix(mix(texel.r, .46 + .09 * even, fill), .7, solid);
   const glint = mix(texel.g, shade, thread);
   const fibre = mix(mix(texel.b, shade, thread), .7, solid);
   const dark = mix(vec3(...(look.root ?? [.0095, .007, .0074])), vec3(...(look.tip ?? [.0155, .0108, .011])), smoothstep(.1, 1, strip.y).mul(.6).add(tone.mul(.4)));
   const colour = look.grey ? mix(dark, vec3(...look.grey), smoothstep(0, .22, fibre.sub(mix(.66, .30, gone))).mul(mix(.55, 1, gone)).mul(solid.add(fill).oneMinus())) : dark;
   // white hair passes the light on: less dark between the locks, and its fine hairs are white as well
   const [r, g, b] = look.root ?? [0, 0, 0], pale = Math.max(0, Math.min(1, (r * .3 + g * .59 + b * .11 - .15) / .4));
-  const deep = mix(float(.52).add(tone.mul(.48)), .32 + .4 * even, fill), depth = pale ? mix(deep, 1, .55 * pale) : deep;
+  const deep = mix(float(.52).add(tone.mul(.48)), .5 + .22 * even, fill), depth = pale ? mix(deep, 1, .55 * pale) : deep;
   const black = mix(value.mul(value).mul(.98).add(.17).mul(depth), .4765, solid), bright = pale ? mix(black, mix(value.mul(.55).add(.38).mul(depth), .75, solid), pale) : black;
   const strand = mix(colour.mul(bright), colour.mul(.41), thread);
   // (evenly grey hair has grey fine hairs along its edge too, long before it is white)

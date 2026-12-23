@@ -205,7 +205,7 @@ def grow(strips, person, skin, used, tree):
         d = border.query(p)[0]
         rise = np.clip((d - start) / max(6, 28 - start), 0, 1)
         if layer == 3:
-            loft = height * (.51 if high else .31)
+            loft = height * (.51 if high else .31) + 1.7 * np.sin(np.pi * v)  # (clear of the skull: seen from afar its few triangles cut the corners)
         else:
             loft = lift + .58 * np.cos(41 * u + v * 6) + .42 * np.sin(rate * v + phase)
         if messy:
@@ -381,6 +381,24 @@ def grow(strips, person, skin, used, tree):
             lift = height - 5 + wave * (rand(9, 17) + 4 * np.sin(11 * t + j))
             p += n * (sides(p) * lift * np.clip(border.query(p)[0] / 30, 0, 1))[:, None]
             ribbon(p, n, rand(.12, .19), STRAY)
+
+    for k, points in enumerate(person.get('loose', [])):
+        # Locks that have come out of the tie and hang beside the face, through these points on the skin.
+        line = CubicSpline(np.linspace(0, 1, len(points)), np.array(points, float), bc_type='natural')
+        pick = np.random.default_rng([seed, 7, k])
+        fine = person.get('locks') == 'fine'  # three narrow locks and more single hairs, each ending somewhere else
+        for j in range(15 if fine else 13):
+            t = np.linspace(0, 1, 12)
+            strand = j > (2 if fine else 5)
+            shift = pick.uniform(-1, 1, 3) * ([7, 5, 6] if fine else [4, 3, 4] if strand else [2.6, 2, 3])
+            wave = np.sin(np.pi * t * pick.uniform(1.2, 2.2) + pick.uniform(0, 2)) * t * pick.uniform(1.5, 4)
+            q = line(t * pick.uniform(.45 if fine else .72, 1.06)) + shift * (.3 + t)[:, None] + wave[:, None] * [.4, 0, 1]
+            p, n = project(q)
+            p += n * (1.2 + 5.5 * np.sin(np.pi * np.minimum(t * .62, 1)) + .35 * j)[:, None]
+            if strand:
+                ribbon(p, n, pick.uniform(.14, .2), STRAY)
+            else:
+                ribbon(p, n, pick.uniform(*((1.8, 3.4) if fine else (5, 8))) * (1 - .6 * t ** 2), [BODY, FINE, BODY, FINE, LOOSE, LOOSE][j], [2, 2, 2, 0, 0, 0][j], [4, 0, 0, 0, 0, 0][j])
 
     if 'plait' in knot:
         first = len(strips)
