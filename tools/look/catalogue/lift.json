@@ -1,0 +1,6 @@
+{ "page": 2048, "quality": 82, "props": [
+  {"name": "lever-handle", "pack": "things", "file": "lever_handle.glb", "triangles": [436], "most": 128, "sharp": "^q_", "mosts": {"q_(cast|riveted|brass|forged)": 256, "q_": 128}},
+  {"name": "lever-stand", "pack": "things", "file": "lever_stand.glb", "triangles": [608], "most": 128, "sharp": "^q_", "mosts": {"q_(cast|riveted|brass|forged)": 256, "q_": 128}, "points": 160},
+  {"name": "counterweight", "pack": "things", "file": "counterweight.glb", "triangles": [460], "most": 128, "sharp": "^q_", "mosts": {"q_(cast|riveted|brass|forged)": 256, "q_": 128}, "points": 128},
+  {"name": "weight-cable", "pack": "things", "file": "weight_cable.glb", "triangles": [384], "most": 128, "sharp": "^q_", "mosts": {"q_": 128}}
+] }
