@@ -102,3 +102,7 @@ export function chain(W: Wardrobe, x: number, col: RGB): void {
 export function under(W: Wardrobe): void {
   const { gear: g } = W, top = W.B.rig.m.neckY - 0.012 * W.B.s; for (let v = 0; v < g.verts; v++) if (g.mat[v] === MAT.cloth && g.pos[v * 3 + 1]! > top) g.pos[v * 3 + 1] = top;
 }
+/** two brown straps over the shoulders, from the belt in front to the belt behind */
+export function harness(W: Wardrobe): void {
+  for (const x of [-0.092, 0.092]) band(W.gear, W.B, overShoulder(W.B, x, 0.055, 0.055, 0.026, 6), 0.019, 0.006, 6, trunk(W), () => HIDE);
+}

@@ -7,7 +7,7 @@ import { MAT, type Ring, type Skin } from '../../hero/geo';
 import { cord, laid, neck, pad } from '../../hero/guard';
 import { basis } from '../../hero/skeleton';
 import type { Look, Wearer } from './index';
-import { ASH, base, BRONZE, cape, dim, goggles, hex, HIDE, holster, INK, paint, PITCH, RUBBED, STEEL, STRAW, straps, trunk, under, wound } from './pieces';
+import { ASH, base, BRONZE, cape, dim, goggles, harness, hex, HIDE, holster, INK, paint, PITCH, RUBBED, STEEL, straps, STRAW, trunk, under, wound } from './pieces';
 import { shears, spade, spanner, umbrella } from './carried';
 
 // ---- Cloud Gardens: the head gardener. Dark indigo against white walls and grass, a pale hat as wide as his shoulders, an apron to the shin
@@ -74,9 +74,6 @@ const fitter: Wearer = {
 // ---- Kite Roofs: the one who steps off the wind engine under a parachute every evening. A good suit, cream from collar to ankle so that he is a man and no speck
 // against the sky; a broad red sash, a long red scarf, and the brown harness his silk hangs from
 const CREAM = hex(0xe9dfc6), SASH = hex(0xb3261c);
-function harness(W: Wardrobe): void {
-  for (const x of [-0.092, 0.092]) band(W.gear, W.B, overShoulder(W.B, x, 0.055, 0.055, 0.026, 6), 0.019, 0.006, 6, trunk(W), () => HIDE);
-}
 const flier: Wearer = {
   seed: 1705, params: { sex: 0, age: 57, neck: 0.012, height: 1.82, build: -0.1, muscle: 0.7, skin: 0.4, legRatio: 0.25, face: { jawWidth: 0.2, chin: 0.6, cheek: 0.7, noseLen: 0.5, noseBridge: 0.6, eyeTilt: 0.3, lips: -0.2, brow: 0.3, browTilt: 0.2, fat: -0.5 } }, feels: { smile: 0.4, smileL: 0.4, browUpR: 0.45, squint: 0.2 },
   outfit: { ...base, coat: { col: CREAM, trim: hex(0xc9b98f), hem: 0.6, flare: 0.045, sleeve: 1.88, wide: 0.55, sash: SASH, belt: null }, trousers: hex(0xd8ccb0), boots: { col: hex(0x5a3a26), top: 1.72, sole: 0.02, polished: true }, gloves: hex(0x6b4a30), scarf: { col: SASH, tail: 1.1 }, hair: { col: hex(0x8f9090), style: 'short', cut: 'crop' } },

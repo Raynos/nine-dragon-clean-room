@@ -184,6 +184,8 @@ export function neck(W: Wardrobe, c: Pick<Guard, 'knit' | 'up'>): void {
   const { B, gear: g } = W, M = B.rig.m, k = M.hk, y0 = M.headY, id = B.rig.id, m = g.mark();
   // [height over the head joint, half width, in front, behind, middle, tipped up in front]
   const low = (M.neckY - 0.03 * B.s - y0) / k, R: number[][] = [[low, 0.074, 0.064, 0.077, -0.036, 0.2], [low * 0.72 - 0.012, 0.072, 0.066, 0.0765, -0.032, 0.2], [low * 0.45 - 0.016, 0.0705, 0.07, 0.075, -0.026, 0.16]];
+  // (pulled up, it goes round the chin from below as well)
+  if (c.up) R[2]![2] = 0.09;
   if (c.up) R.push([-0.066, 0.07, 0.1, 0.078, -0.014, 0.05], [-0.044, 0.075, 0.116, 0.084, -0.01, 0], [-0.018, 0.08, 0.1215, 0.089, -0.008, 0.02], [0.006, 0.0825, 0.1215, 0.091, -0.008, 0.06], [0.022, 0.083, 0.12, 0.092, -0.008, 0.1], [0.023, 0.079, 0.114, 0.089, -0.008, 0.1]);
   else R.push([-0.066, 0.0695, 0.078, 0.076, -0.022, 0.16], [-0.052, 0.07, 0.083, 0.0765, -0.02, 0.2], [-0.05, 0.066, 0.078, 0.073, -0.02, 0.2]);
   const rings: Ring[] = R.map(([y, rx, f, b, z, tip]) => ({ c: new Vector3(0, y0 + y * k, z * k), q: new Quaternion().setFromAxisAngle(X, tip), rx: rx * k, rz: f * k, rzb: b * k, n: 2.1, v: y * k, s: y }));

@@ -1,6 +1,6 @@
 // The second gangs of the districts (index.ts). Each is one crew with one outline, and in it every kind keeps his own build and his own tool: the docker is
 // the broad one, the runner a boy, the spear man has the spear. Other men than elsewhere (their seeds), other clothes, and one thing they all have on.
-import { Vector3 } from 'three/webgpu';
+import { Vector3, type Quaternion } from 'three/webgpu';
 import { band, madeOf, overShoulder } from '../../hero/chest';
 import type { FacePose } from '../../hero/anim/face';
 import { GANG } from '../../hero/gang';
@@ -15,7 +15,7 @@ import { FENCERS, KNIFERS } from '../clips/hired';
 import { SLINGERS, TORCHES } from '../clips/lampless';
 import { HOOKMEN } from '../clips/winch';
 import type { Dress, Look, Wearer } from './index';
-import { base, beanie, BRONZE, chain, dim, goggles, hex, HIDE, INK, net, PITCH, RUBBED, STEEL, straps, trunk, under, wound } from './pieces';
+import { base, beanie, BRONZE, chain, dim, goggles, harness, hex, HIDE, INK, net, paint, PITCH, RUBBED, STEEL, straps, trunk, under, wound } from './pieces';
 
 /** the men of each kind, as they are everywhere */
 const MEN = { cleaver: GANG.cleaver_boy, runner: GANG.runner, tollgun: GANG.toll_shooter, docker: DOCKERS, hookman: HOOKMEN, spear: SPEARS, dashsword: FENCERS, knives: KNIFERS, slinger: SLINGERS, torch: TORCHES, baton: CREW, shield: SHIELDS, rifle: GUNNERS } as const satisfies Record<string, readonly Wearer[]>;
@@ -134,6 +134,29 @@ const hands: Wear = (_kind, n) => ({
   on: (W) => { straps(W, true); fourteen(W); chain(W, 0.15, STEEL); chain(W, 0.12, STEEL); if (n % 2) beanie(W, hex(0x2b2d31)); else goggles(W); },
 });
 
+// ---- The New Tower: who steals what was sent up there. Carriers' short jackets, a cloth over nose and mouth; a square parcel in brown paper high on the back,
+// tied crosswise and aslant as he slung it on, a small one at the hip, a ball of string beside it
+const KRAFT = hex(0xb48c58), STRING = hex(0xe4d8bb), JACKET = [hex(0x7d6a3e), hex(0x4f6660)] as const;
+/** a parcel: w, h and thick are half its measures (m) */
+function parcel(g: Wardrobe['gear'], c: Vector3, q: Quaternion, [w, h, d]: readonly [number, number, number], col: RGB, skin: (p: Vector3, o: Skin) => void): void {
+  const m = g.mark(), at = (x: number, y: number, z: number): Vector3 => new Vector3(x, y, z).applyQuaternion(q).add(c), up = new Vector3(0, 1, 0).applyQuaternion(q);
+  g.tube(([[-h, 0.9], [-h * 0.95, 1], [h * 0.95, 1], [h, 0.9]] as const).map(([y, k]): Ring => ({ c: up.clone().multiplyScalar(y).add(c), q, rx: w * k, rz: d * k, n: 14, v: y })), 16, { mat: MAT.leather, cap0: true, cap1: true, skin: (_r, _i, _a, p, o) => skin(p, o), col: paint(col) }); g.smooth(m);
+  const r = 0.0042, e = 1.02;
+  cord(g, [at(0, -h * e, -d * e), at(0, h * e, -d * e), at(0, h * e, d * e), at(0, -h * e, d * e), at(0, -h * e, -d * e)], r, MAT.wool, STRING, skin, 5);
+  cord(g, [at(-w * e, 0, -d * e), at(w * e, 0, -d * e), at(w * e, 0, d * e), at(-w * e, 0, d * e), at(-w * e, 0, -d * e)], r, MAT.wool, STRING, skin, 5);
+}
+const jackets: Wear = (_kind, n) => ({
+  outfit: { coat: coat(JACKET[n % 2]!, { hem: 0.93, sleeve: 1.7, wide: 0.7, belt: HIDE }), trousers: hex(0x45443f), boots: { col: hex(0x3a2c20), top: 1.62, sole: 0.02 }, wraps: hex(0xa89a7e), hair: { col: INK, style: 'short', cut: n % 2 ? 'crop' : 'tail' } },
+  on: (W) => {
+    const { B, gear: g } = W, s = B.s, M = B.rig.m, back = coatRing(B, M.shY - 0.1 * s), on = (_p: Vector3, o: Skin): void => { o.one(B.rig.id.chest); }, hip = laid(W).waist(-1.25, beltY(B) - 0.055 * s, 0.03 * s), low = (_p: Vector3, o: Skin): void => { o.one(B.rig.id.hips); };
+    neck(W, { knit: n % 2 ? hex(0x8f3a2c) : hex(0x35585c), up: true }); harness(W);
+    const lean = (n % 2 ? -1 : 1) * 0.3; parcel(g, new Vector3(lean * 0.12 * s, M.shY - 0.02 * s, back.c.z - (back.rzb ?? back.rz) - 0.1 * s), basis(new Vector3(Math.sin(lean), Math.cos(lean), 0), new Vector3(0, 0, 1)), [0.165 * s, 0.205 * s, 0.078 * s], KRAFT, on);
+    parcel(g, hip(0, 0, 0.045 * s, new Vector3()), basis(new Vector3(0, 1, 0), new Vector3(1, 0, 0)), [0.07 * s, 0.05 * s, 0.038 * s], dim(KRAFT, 0.8), low);
+    const ball = laid(W).waist(1.25, beltY(B) - 0.05 * s, 0.035 * s)(0, 0, 0.035 * s, new Vector3()), m = g.mark();
+    g.tube([-1, -0.72, -0.25, 0.25, 0.72, 1].map((y): Ring => ({ c: new Vector3(0, y * 0.046 * s, 0).add(ball), q: basis(new Vector3(0, 1, 0), new Vector3(0, 0, 1)), rx: 0.047 * s * Math.sqrt(1.04 - y * y), rz: 0.047 * s * Math.sqrt(1.04 - y * y), v: y * 0.05 })), 10, { mat: MAT.wool, cap0: true, cap1: true, skin: (_r, _i, _a, p, o) => low(p, o), col: paint(STRING, 0.55) }); g.smooth(m);
+  },
+});
+
 // (named by their clothes: which camp wears them, the district's own card says)
 export const GANGS: Readonly<Record<string, Look>> = {
   oilskins: { outline: 'hooded oilskins, wide at the hem, rubber boots over the knee', by: crew(4000, ['cleaver', 'docker', 'runner', 'tollgun'], tank) },
@@ -144,5 +167,6 @@ export const GANGS: Readonly<Record<string, Look>> = {
   smocks: { outline: 'smocks, knitted caps, boots over the knee, a rolled net or a winch on the back', by: crew(4500, ['hookman', 'docker', 'spear', 'knives'], nets) },
   'folded-kites': { outline: 'grey and narrow, a folded kite slanting over one shoulder, open like a fan above the head', by: crew(4600, ['spear', 'dashsword', 'knives'], cutters) },
   'gate-hands': { outline: 'a leather apron over grey, bare forearms, a chain hung over the right shoulder, 14 on the back', by: crew(4800, ['docker', 'baton', 'hookman'], hands) },
+  'carrier-jackets': { outline: 'short jackets, a cloth over nose and mouth, a square brown parcel slung aslant on the back, higher than the shoulder', by: crew(4900, ['knives', 'baton', 'dashsword'], jackets) },
   'green-coats': { outline: 'green coats to the knee, flat caps, a bronze strap across the breast', by: crew(4700, ['baton', 'shield', 'dashsword', 'spear', 'rifle'], house) },
 };
