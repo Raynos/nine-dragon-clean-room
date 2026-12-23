@@ -359,19 +359,23 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
     // Reflection of a high window and small warm counter-light on the cornea.
     // These move across the eye with its normal and are covered by the lids.
     const eye: any = smoothstep(5.5, 5.9, matF).mul(smoothstep(6.5, 6.1, matF));
-    const glint = (x: number, y: number, w: number, h: number) => {
-      const p: any = Nf.xy.sub(vec2(x, y)).div(vec2(w, h));
+    // (an eye of a few pixels lost its light between them. From some metres off the two lights are wider, up to twice, and lie in the eye's colour: there
+    // whatever shines on him lights them, and in the dark no eye glows. The courier's stay)
+    const off: any = o.brim !== undefined ? float(0) : smoothstep(0.03, 0.22, fwidth(attribute('uv1', 'vec2').length())), small = off.add(1);
+    const glint = (x: number, y: number, w: number, h: number, by: any = float(1)) => {
+      const p: any = Nf.xy.sub(vec2(x, y)).div(vec2(w, h).mul(by));
       return smoothstep(1, 0.12, dot(p, p));
     };
-    const sky = o.brim !== undefined ? glint(-.147, .106, .116, .11) : glint(-.147, .133, .104, .091);
-    const warm = glint(0.229, 0.074, 0.061, 0.051);
+    const sky = o.brim !== undefined ? glint(-.147, .106, .116, .11) : glint(-.147, .133, .104, .091, small);
+    const warm = glint(0.229, 0.074, 0.061, 0.051, small);
     const window = glint(-0.13, 0.19, 0.33, 0.117);
+    if (o.brim === undefined) m.colorNode = mix(m.colorNode as any, vec3(0.92, 0.94, 0.96), sky.add(warm.mul(0.4)).min(1).mul(off).mul(eye));
     // A small warm return from the ground rounds the skin on the shadow
     // side of a face. Keep the mouth, sockets and deep folds in shadow.
     const low = Nf.y.mul(-0.33).add(0.55).add(turn.mul(0.46));
     const tissue = base.mul(vec3(0.211, 0.122, 0.095)).mul(low).mul(vc.a).mul(inside).mul(isFace);
     const lower = glint(0.125, -0.209, 0.247, 0.163);
-    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.55, 1.72, 1.96).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm))
+    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.55, 1.72, 1.96).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm)).mul(off.mul(0.85).oneMinus())
       .add(vec3(0.094, 0.111, 0.132).mul(window)).add(vec3(0.032, 0.014, 0.005).mul(lower))
       .mul(eye).add(tissue).mul(here));
   }
