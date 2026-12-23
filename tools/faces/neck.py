@@ -36,15 +36,15 @@ def one_skin(image: Image.Image, p, tri, uv, chin) -> Image.Image:
     return Image.fromarray(np.rint(np.clip(back, 0, 1) * 255).astype('uint8'))
 
 
-def neck(to: Path) -> list[float]:
-    """The middle colour between the chin and the collar, linear, before sun."""
+def neck(to: Path, color: Path) -> list[float]:
+    """The middle colour between the chin and the collar, linear, before sun. `color`: the painted skin, as pack.py leaves it before it is compressed"""
     head = json.loads((to / 'head.json').read_text())
     part, chin = head['parts']['play'], head['lips']['chin'][1]
     data = (to / f"{part['file']}.bin").read_bytes() if (to / f"{part['file']}.bin").exists() else (to / part['file']).read_bytes()
     at, count, reach = part['place']
     y = np.frombuffer(data, np.int16, count, at).reshape(-1, 3)[:, 1] * reach / 32767
     uv = np.frombuffer(data, np.uint16, part['uv'][1], part['uv'][0]).reshape(-1, 2) / 65535
-    image = np.asarray(Image.open(to / 'color.webp').convert('RGB')) / 255
+    image = np.asarray(Image.open(color).convert('RGB')) / 255
     h, w = image.shape[:2]
     u = uv[(y < chin - 8) & (y > chin - 45)]
     c = image[np.clip((u[:, 1] * h).astype(int), 0, h - 1), np.clip((u[:, 0] * w).astype(int), 0, w - 1)]
@@ -54,5 +54,5 @@ def neck(to: Path) -> list[float]:
 
 
 if __name__ == '__main__':
-    for folder in sys.argv[1:]:
-        print(Path(folder).name, neck(Path(folder)))
+    for folder, color in zip(sys.argv[1::2], sys.argv[2::2]):
+        print(Path(folder).name, neck(Path(folder), Path(color)))

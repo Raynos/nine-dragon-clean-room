@@ -17,6 +17,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
+import compress
 from mesh import normals, weld
 from neck import neck, one_skin
 from strands import FILL
@@ -486,6 +487,8 @@ lidded = [(P[t] * b[..., None]).sum(1) for t, b in zip(z['slit_tri'], z['slit_ba
 head['lids'] = [np.round(q, 2).tolist() for q in lidded]
 head['lips'] = {k: np.round(lip[i], 1).tolist() for k, i in {'seam': 13, 'under nose': 2, 'chin': 152}.items()}
 head['crown'] = round(float(P[:, 1].max()), 1)
+plain = work / 'webp' / name  # (what is sent lies compressed beside the shape; these stay here)
+plain.mkdir(parents=True, exist_ok=True)
 for f, q in (('color', 90), ('detail', 88), ('mask', 82)):
     image = Image.open(work / f'out/{name}/{f}.png')
     if cards and not short_cards and not bearded and f == 'color':
@@ -496,9 +499,11 @@ for f, q in (('color', 90), ('detail', 88), ('mask', 82)):
         image = nape(image, z['pos'], skin['tri'], skin['uv'])
     if f == 'color':
         image = one_skin(image.convert('RGB'), z['pos'], skin['tri'], skin['uv'], lip[152])
-    image.save(to / f'{f}.webp', quality=q, method=6)
+    image.save(plain / f'{f}.webp', quality=q, method=6)
+    for half in (False, True):
+        compress.pack(os.environ['BASISU'], plain.parent, name, f, half)
 (to / 'head.json').write_text(json.dumps(head, separators=(',', ':')) + '\n')
-neck(to)
+neck(to, plain / 'color.webp')
 Image.open(Path(os.environ['MPFB_DATA']) / 'teeth/teeth_base/teeth.png').convert('RGB').resize((512, 512), Image.LANCZOS).save(to / 'teeth.webp', quality=85, method=6)
 locks = to.parent / 'locks.webp'
 if cards:

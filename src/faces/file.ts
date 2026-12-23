@@ -2,6 +2,7 @@
 // Millimetres in the file, metres on the page. Y is up, the face looks along +Z, the origin lies between the eyes.
 import { atOnce, between } from '../core/breath';
 import * as THREE from 'three/webgpu';
+import { compressed } from '../look/pictures';
 
 type Run = [offset: number, count: number];
 type Places = [offset: number, count: number, reach: number];
@@ -31,23 +32,20 @@ export interface HeadFile {
 }
 export interface Head { file: HeadFile; data: Record<string, ArrayBuffer>; color: THREE.Texture; detail: THREE.Texture; mask: THREE.Texture; teeth: THREE.Texture; locks: THREE.Texture }
 
-const urls = import.meta.glob<string>('./heads/**/*.{json,bin,webp}', { query: '?url', import: 'default', eager: true });
+const urls = import.meta.glob<string>('./heads/**/*.{json,bin,webp,ktx2}', { query: '?url', import: 'default', eager: true });
 const url = (path: string): string => { const u = urls[`./heads/${path}`]; if (!u) throw new Error(`No such file: heads/${path}`); return u; };
 
 const pictures = new Map<string, Promise<THREE.Texture>>();
 /** each file once: the hair's sheet is the same for many heads */
-function picture(path: string, colour: boolean, half = false): Promise<THREE.Texture> {
-  const key = half ? `${path} half` : path; let is = pictures.get(key); if (!is) { is = fetched(path, colour, half); pictures.set(key, is); is.catch(() => pictures.delete(key)); } return is;
+function picture(path: string, colour: boolean): Promise<THREE.Texture> {
+  let is = pictures.get(path); if (!is) { is = fetched(path, colour); pictures.set(path, is); is.catch(() => pictures.delete(path)); } return is;
 }
-/** Nobody is on the screen (he goes to another place): the heads' pictures leave the graphics card, some 67 MB for each person with a close head and 17 MB for everybody else. They stay in memory, and go up again by themselves with the next body that wears them */
+/** Ren Tao and Zhen, whom the lens gets nearest to, keep the relief of their skin uncompressed for the close head */
+const skinOf = (name: string, what: string): string => (urls[`./heads/${name}/${what}.webp`] ? `${name}/${what}.webp` : `${name}/${what}.ktx2`);
+/** Nobody is on the screen (he goes to another place): the heads' pictures leave the graphics card, for each person with a close head some 8 MB on Macs and phones and 17 on most PCs, for everybody else a quarter of that. They stay in memory, and go up again by themselves with the next body that wears them */
 export function headsRest(): void { for (const p of pictures.values()) void p.then((t) => t.dispose()).catch(() => { /* (it never came) */ }); }
-/** the side of a picture in points, for whoever is not seen from close by: half of what the files have, so a quarter of the memory */ const HALF = 1024;
-async function halved(path: string): Promise<THREE.Texture> {
-  const r = await fetch(url(path)); if (!r.ok) throw new Error(`${path}: ${r.status}`);
-  const p = new THREE.Texture(await createImageBitmap(await r.blob(), { resizeWidth: HALF, resizeHeight: HALF, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); p.needsUpdate = true; return p;
-}
-async function fetched(path: string, colour: boolean, half: boolean): Promise<THREE.Texture> {
-  const p = await (half ? halved(path) : new THREE.TextureLoader().loadAsync(url(path)));
+async function fetched(path: string, colour: boolean): Promise<THREE.Texture> {
+  const p = await (path.endsWith('.ktx2') ? compressed(url(path)) : new THREE.TextureLoader().loadAsync(url(path)));
   p.flipY = false; p.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; p.anisotropy = 8;
   return p;
 }
@@ -60,12 +58,12 @@ export function readHead(name: string, sizes: string[]): Promise<Head> {
 }
 const read = new Map<string, Promise<Head>>();
 async function load(name: string, sizes: string[]): Promise<Head> {
-  const half = !sizes.includes('close');
+  const size = sizes.includes('close') ? '' : '-half';
   const get = async (f: string): Promise<Response> => { const r = await fetch(url(`${name}/${f}`)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
   const info = get('head.json').then((r) => r.json() as Promise<HeadFile>);
   const [file, bins, color, detail, mask, teeth, locks] = await Promise.all([
     info, Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()))),
-    picture(`${name}/color.webp`, true, half), picture(`${name}/detail.webp`, false, half), picture(`${name}/mask.webp`, false, half), picture(`${name}/teeth.webp`, true), info.then((f) => picture(f.cards ? 'cards.webp' : 'locks.webp', false)),
+    picture(`${name}/color${size}.ktx2`, true), picture(skinOf(name, `detail${size}`), false), picture(`${name}/mask${size}.ktx2`, false), picture(`${name}/teeth.webp`, true), info.then((f) => picture(f.cards ? 'cards.webp' : 'locks.webp', false)),
   ]);
   return { file, data: Object.fromEntries(sizes.map((f, i) => [f, bins[i]])), color, detail, mask, teeth, locks };
 }
