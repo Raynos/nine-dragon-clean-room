@@ -54,9 +54,9 @@ export default [
     return w.gang(D + '.breakers', [-55.2, Y + 8, 138.6], -.45);
   }],
   ['lookouts', 130, (w) => w.gang(D + '.lookouts', [-52.6, Y + 8, 106], 3.45, { pays: false })],
-  ['high', 60, async (w) => { for (const [what, x, z, facing] of [['bundle', -49.76, 123.7, 1.56], ['second satchel', -56.9, 85.95, 1.9], ['second cane case', -57.9, 150.76, 1.18]]) await w.find([x, Y + 8, z], facing, what); }],
+  ['high', 60, async (w) => { for (const [what, x, z, facing] of [['second satchel', -56.9, 85.95, 1.9], ['second cane case', -57.9, 150.76, 1.18]]) await w.find([x, Y + 8, z], facing, what); }],
   // (not right before the lookouts: they had him with half his health)
-  ['clearers', 130, (w) => w.gang(D + '.clearers', [-52.2, Y + 8, 117.5], 0, { men: 3, pays: false })],
+  ['clearers', 130, async (w) => { /* (what they carried out lies among them) */ if (await w.gang(D + '.clearers', [-51.6, Y + 8, 113.6], 0, { men: 3, pays: false })) await w.find([-49.76, Y + 8, 123.7], 1.56, 'bundle'); }],
   ['high-leaps', 70, async (w) => {
     for (const [what, x, z, facing] of [['the landing above', -52.28, 108.14, -1.45], ['the railing of the fifth bay', -58.6, 89.5, -1.2], ['the railing of the eighth bay', -51.34, 112.76, -1.45], ['the railing of the tenth bay', -52.3, 130, -1.6], ['the railing of the eleventh bay', -55, 139.2, -1.85], ['the landing at the twelfth arch', -57.74, 144.02, -1.96], ['the upper end', -56.2, 87, w.NORTH], ['the lower end', -60.6, 149.6, -.4]]) await w.leaps(what + ', in the street above', [x, Y + 8, z], facing, Y + 7.4);
   }],
