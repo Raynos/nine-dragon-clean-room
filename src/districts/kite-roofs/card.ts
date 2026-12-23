@@ -11,7 +11,7 @@
 //   not here   neon, crowds, traffic
 //   next to    The Four Towers, Cloud Gardens (from x 205 on), and the kite ridge north of the engine house, which is its second piece
 import type { Card } from '../../zone/city/district';
-import { CLIMB, ENGINE, FOLDS, GABLES, PAINTED, STREET, TEA, middle, on } from './where';
+import { CLIMB, ENGINE, FOLDS, GABLES, HALL, PAINTED, STREET, TEA, middle, on } from './where';
 
 const street = (z: number, turn: number, off = 0) => on(middle(z) + off, STREET, z, turn), SOUTH = 0, EAST = 90, NORTH = 180, WEST = 270;
 export const card: Card = {
@@ -24,7 +24,7 @@ export const card: Card = {
     /* (its first flight begins in the south) */ { ...on(170.7, STREET, -128.1, NORTH), wide: 1.7, high: 2.3, to: 'cloud-gardens' }, { ...on(205.2, STREET, -134, EAST), wide: 72, high: 4, over: 5, to: 'cloud-gardens' },
   ],
   // the fourteen houses with their plain roofs, the street's slabs and what is painted on both, and the stair to the red bridge
-  covers: [FOLDS, CLIMB, { min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],
+  covers: [FOLDS, CLIMB, { min: { x: HALL.x - 5.7, y: 394.9, z: HALL.z - 5.2 }, max: { x: HALL.x + 5.7, y: 419.35, z: HALL.z + 5.3 } }, { min: { x: 174.6, y: 391, z: -170.2 }, max: { x: 205, y: 416.5, z: -98.2 } }, { min: { x: 163, y: 394.2, z: -180 }, max: { x: 186, y: 397.4, z: -96.8 } }],
   gone: GABLES, unpainted: PAINTED,
   stops: { stop: 'Kite Roofs' },
   spots: {

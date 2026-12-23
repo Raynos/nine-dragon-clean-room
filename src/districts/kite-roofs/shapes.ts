@@ -9,7 +9,7 @@ import { luck, slack } from '../hanging-village/houses';
 import { GUSTS, type Gust } from './air';
 import { LOFTS, NETS, PLANKS, solidsOf } from './solid';
 import { climb, stair } from './stair';
-import { HALF, HOUSES, NET, STREET, middle, type House } from './where';
+import { HALF, HALL, HOUSES, NET, STREET, middle, type House } from './where';
 
 type RGB = readonly [number, number, number];
 const GROUND = 395, FLOOR = 3.1, CANE: Paint = { scan: 'wood-planks', tint: [1.7, 1.3, .72], wet: .1, grime: .35 }, DARK: Paint = { scan: 'wood-dark', tint: [1.1, .86, .68], wet: .2, grime: .4 }, RED: Paint = { scan: 'wood-planks', tint: [1.5, .34, .22], wet: .2, grime: .3 }, ROPE: Paint = { scan: 'plain', tint: [.5, .4, .24], grime: .4 };
@@ -57,6 +57,26 @@ function loft(s: Shape, { x, z, y, half, high }: (typeof LOFTS)[number], i: numb
     s.tube([[0, r + .03, .4], [0, r + .03, -2 * w - .4]], .09, tile, 7, true); s.lamp({ at: [0, 2.3, .7], colour: [1, .7, .42], power: 16, reach: 6, kind: 'lamp' });
   });
 }
+/** The engine house: brick between iron bands, windows as tall as two floors with the light of the machines behind them, and a 4 one reads from the roofs */
+function hall(s: Shape): void {
+  const brick: Paint = { scan: 'paving-blocks', tint: [1.25, .78, .6], wet: .25, grime: .5 }, iron: Paint = { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .3, grime: .4 }, light: Paint = { scan: 'plain', tint: [1, .62, .3], glow: .3 }, cream: Paint = { scan: 'plain', tint: [.86, .78, .6], grime: .35 }, high = HALL.to - HALL.from;
+  for (const [turn, x, z, half, front] of [[-90, HALL.x - HALL.hx, HALL.z, HALL.hz, true], [0, HALL.x, HALL.z + HALL.hz, HALL.hx, false], [90, HALL.x + HALL.hx, HALL.z, HALL.hz, false]] as const) s.at([x, HALL.from, z], turn, () => {
+    const cols = [-half * .62, 0, half * .62], low = front ? 6.1 : 11.2, holes = cols.flatMap((c) => (front ? [[c - .8, low, c + .8, low + 4], [c - .8, 13.6, c + .8, 17.4]] : [[c - .8, 13.6, c + .8, 17.4]]) as [number, number, number, number][]);
+    wallWith(s, [-half, 0, half, high], front ? [[-1.7, .1, 1.7, 4.1], ...holes] : holes, brick, .28);
+    for (const [a, b, c, d] of holes) {
+      s.quad([a, b, -.24], [c, b, -.24], [c, d, -.24], [a, d, -.24], light); for (const k of [1, 2]) s.box([a + (c - a) * k / 3 - .03, b, -.2], [a + (c - a) * k / 3 + .03, d, -.14], DARK); for (let y = b + .8; y < d - .2; y += .8) s.box([a, y - .025, -.2], [c, y + .025, -.14], DARK);
+      s.box([a - .16, b - .16, -.02], [c + .16, b, .14], cream, { bevel: .02 }); s.box([a - .16, d, -.02], [c + .16, d + .26, .1], cream, { bevel: .03 });
+    }
+    for (const c of [-half + .22, -half * .31, half * .31, half - .22]) s.box([c - .22, front && Math.abs(c) < 1.8 ? 4.6 : 0, -.02], [c + .22, high, .2], brick, { bevel: .03 });
+    for (const y of [4.5, 11.6, 18.6]) if (front || y > 11) { s.box([-half - .06, y - .16, -.02], [half + .06, y + .16, .27], iron, { bevel: .02 }); for (let c = -half + .5; c < half; c += .8) s.box([c - .05, y - .05, .27], [c + .05, y + .05, .31], iron, { bevel: .02 }); }
+    if (!front) return;
+    // the door: two iron leaves on a rail, one a hand's breadth open, and light in the gap
+    s.quad([-1.7, .1, -.27], [1.7, .1, -.27], [1.7, 4.1, -.27], [-1.7, 4.1, -.27], light); for (const [a, b] of [[-1.72, -.12], [.12, 1.72]] as const) { s.box([a, .1, -.2], [b, 4.1, -.12], iron); for (const y of [.5, 2.1, 3.7]) s.box([a + .05, y - .07, -.12], [b - .05, y + .07, -.07], DARK); }
+    s.tube([[-2.1, 4.24, .16], [2.1, 4.24, .16]], .05, DARK, 6, true); s.lamp({ at: [0, 3.6, 1.1], colour: [1, .72, .44], power: 30, reach: 9, kind: 'lamp' });
+    // the figure, in three strokes, between the rows of windows
+    s.at([0, 12.6, .21], 0, () => { s.box([-.95, -.1, 0], [.95, .1, .03], cream); s.box([.3, -.62, 0], [.54, .72, .03], cream); s.quad([-.95, .06, .03], [-.68, .06, .03], [.42, .72, .03], [.15, .72, .03], cream); });
+  });
+}
 /** where the wind comes out of the ground: a red ring laid into the stones, so that one sees how wide it is */
 function ring(s: Shape, { x, z, r }: Gust): void {
   for (let i = 0, n = 44; i < n; i++) {
@@ -85,7 +105,7 @@ function net(s: Shape): void {
 }
 export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
-  HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i));
+  HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls);
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
   const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out);
   // the fence to the gardens: cane, as high as two men

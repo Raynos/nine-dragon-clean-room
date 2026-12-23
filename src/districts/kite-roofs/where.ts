@@ -23,6 +23,7 @@ export const PAINTED = [{ min: { x: 174, y: 395.05, z: -169.3 }, max: { x: 205, 
   // a board over the landing of the stair up the cliff: under it he has no room to take the next step
   { min: { x: 166.9, y: 394.8, z: -126.8 }, max: { x: 167.5, y: 394.96, z: -126.2 } }];
 /** the engine house at the street's north end, with the great wind engine on its roof */
+export const HALL = { x: 179.8, z: -174.2, hx: 5.3, hz: 4.95, from: 395, to: 419.1 } as const;
 export const ENGINE = { x: 179.8, z: -174.2, hx: 5.6, hz: 5.2, top: 419.7, /** the slab on it, between the engine's four legs */ deck: 420.8 } as const;
 /** the counter of the tea house on the street: the middle of its front, on w3 */
 export const TEA = { x: 176.5, z: -136.45 } as const;
