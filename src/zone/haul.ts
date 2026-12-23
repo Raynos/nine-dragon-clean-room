@@ -103,7 +103,7 @@ export class Haul {
   }
   /** Each man pays once. One who is out for good without having died, on the end of his line, is beaten as well */
   private pays(f: Foe): void {
-    if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = lands(f, this.fight.hero.pos), purse = this.free ? earner.foe(f.rank, f.level) : earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
+    if (this.paid.has(f) || !this.fight || f.unpaid || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = lands(f, this.fight.hero.pos), purse = this.free ? earner.foe(f.rank, f.level) : earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
     if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
     const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: this.again.has(f) ? 'common' : f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
     // (a rare in the street leaves what he is known for, the first time; after that he leaves what the dice say)

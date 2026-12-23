@@ -48,7 +48,7 @@ class Runner implements Mind {
     // one more of whatever his friends are, or a cleaver
     const mates = pack(f).filter((o) => !isKind(o, 'runner')), like = mates[0]?.kind.id ?? 'cleaver';
     const at = f.nav.nearest({ x: this.door().x + 1.2, y: this.door().y, z: this.door().z }, 3) ?? f.pos;
-    const friend = send(f.fight, like, f.level, at, { den: f.den, nav: f.nav });
+    const friend = send(f.fight, like, f.level, at, { den: f.den, nav: f.nav, unpaid: f.unpaid });
     friend.friend = true;
     f.fight.dens.join(friend);
     friend.wake();

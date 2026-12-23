@@ -34,6 +34,7 @@ import { stepsOf, type Doing, type Work } from './works';
 export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
   /** On a roof, or anywhere the street's own ways don't reach: they walk about in this box and nowhere else */ roof?: Box3;
   /** its pin on the map */ mark: Vec; /** it is the hard one here: a level above whoever comes early */ hard?: boolean;
+  /** in a place that keeps its levels: one man less for whoever comes so early that they are held down for him (reach.ts) */ fewer?: true;
   /** who stands there, another band each time it has been emptied: all of them as many (the save knows them by their places) */ bands: readonly (readonly DenFoe[])[];
 }
 export interface Job { /** once for all grounds */ id: string; name: string; text: string; of: number; counts(f: Foe): boolean; /** where to */ at: Vec;
@@ -168,7 +169,8 @@ export class Grounds {
   private band(c: Camp, level: number): DenFoe[] {
     const { bands, hard } = c, n = this.save.bands[c.id] ?? 0; if (this.fresh && !hard) return this.half(c).men.map((f) => grown(f, level));
     const hero = this.haul.level, ease = !hard && !this.ground.fixed, turn = bands.map((_, i) => bands[(n + i) % bands.length]), hers = ease && hero <= EASY.none ? turn.find((b) => !b.some(eliteOf)) ?? turn[0] : turn[0], strong = hers.find(eliteOf);
-    return (ease && strong && hero <= EASY.one ? [strong, ...hers.filter((f) => f !== strong).slice(0, 1)] : hers).map((f) => grown(f, level));
+    const early = !!c.fewer && level < c.level, plain = early ? hers.map(eliteOf).lastIndexOf(false) : -1;
+    return (ease && strong && hero <= EASY.one ? [strong, ...hers.filter((f) => f !== strong).slice(0, 1)] : hers.filter((_, i) => i !== plain)).map((f) => grown(f, level));
   }
   private breath = 0;
   private beats(f: Foe): void { const { less } = this.save; if (less[f.den] && !this.fight.foes.some((x) => x !== f && x.den === f.den && x.alive && !x.yielded)) delete less[f.den]; if (this.haul.level <= REST.level && f.den && !this.fight.foes.some((x) => x !== f && x.den === f.den && x.alive && !x.yielded)) { this.breath = BREATH.share; if (this.ground.smith && !this.save.sells && this.visit.gear.bag.length) this.sells = true; } }

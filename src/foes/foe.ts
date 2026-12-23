@@ -176,10 +176,11 @@ export class Foe {
   private readonly out: Vec = { x: 0, y: 0, z: 0 };
 
   private readonly committed: boolean;
+  /** whoever sent him pays for him (haul.ts) */ readonly unpaid: boolean;
 
-  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { /** one of kinds/: it has a mind of its own (mind.ts) */ own?: OwnKind; variant?: VariantId; facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav; /** The encounter owns retreat and retry. */ committed?: boolean; /** he is somebody: combat/boss.ts */ boss?: boolean } = {}) {
+  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { /** one of kinds/: it has a mind of its own (mind.ts) */ own?: OwnKind; variant?: VariantId; facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav; /** The encounter owns retreat and retry. */ committed?: boolean; /** he is somebody: combat/boss.ts */ boss?: boolean; /** beating him pays nothing by itself, no experience, coins or things: whoever sent him pays for it */ unpaid?: boolean } = {}) {
     this.variant = o.variant;
-    this.committed = o.committed ?? false;
+    this.committed = o.committed ?? false; this.unpaid = !!o.unpaid;
     const base = o.own ? o.own as unknown as Kind & { id: KindId } : o.variant ? variantKind(o.variant) : KINDS[kind];
     this.boss = o.boss ? bossPlan(kind, o.den) : null;
     const r = o.rare && !this.boss ? base.rare : undefined;

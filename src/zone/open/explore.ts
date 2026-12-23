@@ -14,6 +14,7 @@ import { each } from '../grounds';
 import { Laid, awayOf } from '../laid';
 import type { Offer, Part } from '../open';
 import { errand, foePay, pocket } from '../pay';
+import { metAt } from '../reach';
 
 /** the look out over the street: how long it takes (s), how far behind him and over his feet the lens is (m) */
 const LOOK = { secs: 5, back: 3, up: 2.5, side: 0.7, fov: 55 } as const, BOX = 0.35;
@@ -96,7 +97,7 @@ export default {
         ...all.filter((x) => !has('find', x.h.id) && open.some((p) => near(p.at, x.at, p.v.shows))).map((x) => ({ id: `find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
       ];
       mmo.pin('explore', pins);
-      const area = { id: place, name: o.ground.name, levels: o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside || !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
+      const area = { id: place, name: o.ground.name, levels: /* (a place for itself says what he meets in it) */ o.ground.closed && o.ground.fixed ? o.ground.levels.map((l) => metAt(l, o.haul.level)) as [number, number] : o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside || !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
       lights.show((i) => (i < all.length ? !has('find', all[i]!.h.id) : !has('view', posts[i - all.length]!.v.id)));
       o.offers([
         ...all.filter((x) => !has('find', x.h.id)).map((x): Offer => ({ id: `find ${x.h.id}`, at: x.at, reach: 1.5, word: 'Open', press: () => opens(x.h, x.at) })),

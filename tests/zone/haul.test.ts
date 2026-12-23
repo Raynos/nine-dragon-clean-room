@@ -35,6 +35,12 @@ describe('what a mission brings him', () => {
     expect(log.filter((e) => e.type === 'level')).toEqual([{ type: 'level', level: 2, learns: ['Rising Cut'] }]);
     expect(mmo.level).toBe(2); expect(notes.some((n) => n.type === 'level' && n.level === 2)).toBe(true); expect(notes.filter((n) => n.type === 'xp').reduce((n, x) => n + (x as { amount: number }).amount, 0)).toBeLessThanOrEqual(toNext(1) + 3 * 5);
   });
+  it('gives nothing for men whom somebody else pays for, whether they fall or give up', async () => {
+    const { r, visit, haul, log, run, man, falls } = await open(), h = r.hero.pos, was = { ...visit.earner.person };
+    for (let i = 0; i < 6; i++) { const f = send(r.fight, 'baton', 1, { x: h.x, y: h.y, z: h.z - 8 }, { committed: true, unpaid: true }); f.wake(); if (i < 5) falls(f); else f.yielded = true; }
+    run(1); expect({ ...visit.earner.person }).toEqual(was); expect(haul.fallen).toEqual([]); expect(log.filter((e) => e.type === 'paid')).toEqual([]);
+    falls(man()); run(0.1); expect(log.filter((e) => e.type === 'paid').length, 'and the next one pays as ever').toBe(1);
+  });
   it('drops the first thing with the third man, lets him walk up to it, puts it on, and has it still when the page opens again', async () => {
     const { s, r, visit, haul, log, run, man, falls } = await open(), stays = man(-14);
     for (let i = 0; i < 3; i++) falls(man()); run(0.1);

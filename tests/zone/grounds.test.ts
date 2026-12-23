@@ -159,6 +159,14 @@ describe('the street once its mission is over', () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }); new Grounds({ ...GROUND, fixed: true }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());
     const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }; expect(GROUND.camps.map((c) => dens.live.get(c.id)!.den.level)).toEqual(GROUND.camps.map((c) => c.level));
   });
+  it('leaves one plain man of a gang at home for whoever comes so early that it is held down for him, never the strong one', async () => {
+    const men = async (level: number, of: number): Promise<{ n: number; elite: boolean }> => {
+      const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); const r = await ring({ level }), c = { ...GROUND.camps[0]!, level: of, fewer: true as const }, [a, b] = c.bands[0]!;
+      new Grounds({ ...GROUND, fixed: true, rares: [], camps: [{ ...c, bands: [[a!, b!, { ...a!, own: { ...OWN.baton!, elite: true } }]] }] }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());
+      const { foes } = (r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }).dens.live.get(c.id)!.den; return { n: foes.length, elite: foes.some((f) => !!f.own?.elite) };
+    };
+    expect(await men(8, 19)).toEqual({ n: 2, elite: true }); expect(await men(17, 19)).toEqual({ n: 3, elite: true });
+  });
   it('lets nobody who fights stand in the way where a mission ends', () => {
     const inside = (b: { min: { z: number }; max: { z: number } }, z: number): boolean => z > b.min.z - 1 && z < b.max.z + 1; for (const [name, { at }] of Object.entries(GROUND.spots!)) {
       expect(GROUND.camps.filter((c) => inside(c.box, at.z)).map((c) => c.id), name).toEqual([]); for (const x of GROUND.rares) for (const s of Object.values(x.spots)) expect(Math.abs(s.z - at.z), `${name} ${x.id}`).toBeGreaterThan(5.5);
