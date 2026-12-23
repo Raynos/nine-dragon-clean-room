@@ -8,7 +8,7 @@ import { CAGE, END, GREEN, HOMES, PLANKS, SCARF, spot, TIN } from '../../../dist
 import { NORTH, OUT, ROCK, SOUTH } from '../../../districts/sparrow-town/where';
 import { send } from '../../../foes/kinds';
 import type { Outfit, RGB } from '../../../hero/garments';
-import type { Shape } from '../../../look/parts/shape';
+import type { Shape, V3 } from '../../../look/parts/shape';
 import { can, dyed, p, plain, STEEL, WOOD } from '../../../look/things/make';
 import type { Offer } from '../../../zone/open';
 import { Side } from '../../../zone/stories/side';
@@ -21,7 +21,7 @@ const at = (s: number, q: number, up = .02): Vec => { const [x, y, z] = spot(s, 
 const ZERO = 20, AHEAD = Math.PI + SOUTH * RAD, rules = (s: number, q: number): [number, number] => [q, ZERO - s];
 /** where the lane is bricked up, how high the wall is and one of its rows; and from where he lays the last one */
 const WALL = 3.2, ROW = .16, HIGH = 17 * ROW, /** as high as her chest; and the gap by the homes she still goes through */ CHEST = 8 * ROW, GAP = HOMES + 1.05, LAYS = at(1.9, 0), BUCKET = [SCARF + 1.7, -1.75] as const, LEDGE = PLANKS.high;
-const LIES = at(SCARF, .1), HERS = { at: at(SCARF + 1.3, PLANKS.rows[0], LEDGE), facing: facing(NORTH + 25) }, CORNER = at(4.7, -.7), OUTSIDE = at(GREEN + 1.1, -1.85);
+const LIES = at(SCARF, .1), HERS = { at: at(SCARF + 1.3, PLANKS.rows[0], LEDGE), facing: facing(NORTH + 25) }, /** she faces the stair, its light and its wind, and has the lane behind her */ CORNER = at(3.7, -.5), OUTSIDE = at(GREEN + 1.1, -1.85);
 
 // ---------------------------------------------------------------- who
 const SHOE: RGB = [.02, .017, .015], INK: RGB = [.028, .03, .036], GREY = { col: [.4, .39, .37] as RGB, style: 'bun' } as const, DARK = { col: [.016, .014, .014] as RGB, style: 'short' } as const;
@@ -42,10 +42,17 @@ const FOUR = ['scarf-1', 'scarf-2', 'scarf-3', 'scarf-4'] as const, FAMILIES = [
 const thief = (id: string): Role => { const n = Number(id.split(' ').at(-1)) || 0; return { seed: 8230 + n * 17, params: { sex: 0, age: 24 + n * 8, height: 1.7 + n * .04, build: -.1 + n * .25, muscle: .2, skin: .4 + n * .03 }, outfit: wears(([[.1, .05, .025], [.05, .05, .055], [.075, .065, .04]] as const)[n % 3] as RGB, .3, 1.5, { col: [.02, .018, .016], style: 'short' }, { cap: { col: [.04, .035, .03], band: INK } }) }; };
 
 // ---------------------------------------------------------------- what lies and hangs there
-const CLOTH = dyed([.075, .09, .1], { wet: .9 }), FLAME = { scan: 'plain', tint: [1, .66, .26] as RGB, glow: 1 }, GONE = plain([.05, .05, .05], { wet: .6 }), TICK = dyed([.3, .29, .25]), BRICK = p('paving-blocks', [.62, .34, .26], { grime: .5 }), LIME = plain([.42, .41, .38]);
+const CLOTH = dyed([.075, .09, .1], { wet: .9 }), FLAME = { scan: 'plain', tint: [1, .66, .26] as RGB, glow: 1 }, GONE = plain([.05, .05, .05], { wet: .6 }), TICK = dyed([.46, .44, .38]), WET_CLOTH = dyed([.2, .24, .25], { wet: .8 }), BRICK = p('paving-blocks', [.62, .34, .26], { grime: .5 }), LIME = plain([.42, .41, .38]);
 const scarf = (s: Shape): void => { for (const [i, [x, z, w]] of ([[0, 0, .5], [.16, .12, .34], [-.2, .07, .3]] as const).entries()) s.box([x - w / 2, i * .014, z - .06], [x + w / 2, i * .014 + .02, z + .06], CLOTH, { bevel: .008 }); };
 /** a cloth over mouth and nose, tied behind: in the metres of a head, whose face looks along +z */
-const mask = (s: Shape): void => { const N = 12, ring = (y: number, wide: number, deep: number) => (i: number): [number, number, number] => { const a = (i / N - .5) * Math.PI * 1.5; return [Math.sin(a) * wide, y, Math.cos(a) * deep - .004]; }, rows = [ring(-.092, .066, .098), ring(-.045, .088, .122), ring(.012, .09, .126)]; for (let i = 0; i < N; i++) for (const k of [0, 1]) s.quad(rows[k]!(i), rows[k]!(i + 1), rows[k + 1]!(i + 1), rows[k + 1]!(i), CLOTH); };
+const mask = (s: Shape): void => {
+  // from under the chin up over the nose, sagging to the ears, in soft folds: [height, half as wide, as far forward]
+  const N = 28, rows = [[-.1, .058, .078], [-.082, .074, .1], [-.055, .083, .113], [-.028, .086, .119], [-.004, .0865, .1225], [.014, .086, .119]] as const, of: number[][] = [];
+  for (const [k, [y, wide, deep]] of rows.entries()) of.push(Array.from({ length: N + 1 }, (_, i) => { const a = (i / N - .5) * Math.PI * 1.7, back = 1 - Math.cos(a), fold = 1 + .018 * Math.sin(a * 5 + k * 1.9) * (k && k < 5 ? 1 : 0), n: V3 = [Math.sin(a) / wide, (k - 2.5) * -1.2, Math.cos(a) / deep], l = Math.hypot(...n); return s.point([Math.sin(a) * wide * fold, y + (k > 2 ? -.012 : .01) * back, Math.cos(a) * deep * fold - .004], [n[0] / l, n[1] / l, n[2] / l], a * .1, y, WET_CLOTH); }));
+  for (let k = 0; k < rows.length - 1; k++) for (let i = 0; i < N; i++) { const [p, q, r, t] = [of[k]![i]!, of[k]![i + 1]!, of[k + 1]![i + 1]!, of[k + 1]![i]!]; s.tri(p, q, r); s.tri(p, r, t); }
+  // (its knot, behind)
+  s.box([-.022, -.05, -.128], [.022, -.012, -.1], WET_CLOTH, { bevel: .01 }); for (const x of [-.02, .016]) s.box([x, -.12, -.122], [x + .016, -.04, -.112], WET_CLOTH, { bevel: .004 });
+};
 /** a hand lamp: glass between two rims, and the ring one carries it by at its top */
 const lamp = (lit: boolean) => (s: Shape): void => { s.tube([[0, 0, 0], [0, .05, 0]], .075, STEEL, 14, true); s.tube([[0, .05, 0], [0, .18, 0]], .055, lit ? FLAME : GONE, 12); for (const a of [0, 1, 2, 3]) { const x = Math.cos(a * Math.PI / 2) * .068, z = Math.sin(a * Math.PI / 2) * .068; s.tube([[x, .04, z], [x, .19, z]], .004, STEEL, 4); } s.tube([[0, .18, 0], [0, .23, 0]], .062, STEEL, 14, true); s.tube(Array.from({ length: 13 }, (_, i): [number, number, number] => [Math.cos(i / 6 * Math.PI) * .05, .27 + Math.sin(i / 6 * Math.PI) * .05, 0]), .005, STEEL, 5); };
 /** the lamplighter's pole, hanging down from its upper end: 3.2 m, an iron hook at its foot */
@@ -161,7 +168,7 @@ function pool(): THREE.Mesh { const g = new THREE.CircleGeometry(2.4, 28).rotate
 export const story: Story = {
   untried: true, quest: ID, giver: 'sau', before: dark, roles: ROLES,
   places: { 'wet-scarf': LIES, 'sau-overhead': HERS.at, 'sau-corner': CORNER, 'last-row': LAYS },
-  stands: { [`${ID}/dark`]: { at: at(SCARF - .3, .35), facing: facing(SOUTH - 20) }, [`${ID}/corner`]: { at: at(6.2, -.2), facing: facing(NORTH) } },
+  stands: { [`${ID}/dark`]: { at: at(SCARF - .3, .35), facing: facing(SOUTH - 20) }, [`${ID}/corner`]: { at: at(2.1, .15), facing: facing(SOUTH) } },
   acts: { scarf: dark, dark: speaks, lamps, row },
   async begin(t) {
     const { props, o } = t, { quests } = o.visit, light = pool(); props.group.add(light);
@@ -183,7 +190,7 @@ export const story: Story = {
     it.fill.visible = !out; it.beyond.visible = it.leaf.visible = it.washing.visible = it.stool.visible = out; it.shut.visible = !out; it.cage.visible = !over; it.out.visible = step !== null && step !== 'scarf'; if (!over) shows(it.cage, at(CAGE, HOMES + .24, 1.45), LANE);
     if (brick) it.wall.visible = it.last.visible = it.sign.visible = true;
     if (late) return; /* (before it is his nobody is seen: the mark is where the scarf falls, and not on a ledge) */ if (step === null && !over) return; if (step === 'scarf' || step === 'dark') { above(t); return; } if (step === 'lamps') return;
-    if (step === 'gas') { cast.put('sau', { ...CORNER, facing: facing(SOUTH) }); for (const [i, who] of FOUR.entries()) { cast.put(who, { ...at(2.4 + (i % 2) * .9, [-1.5, -1.6, 1.4, 1.5][i]!), facing: facing(SOUTH) }); covers(t, who, true); } return; }
+    if (step === 'gas') { cast.put('sau', { ...CORNER, facing: facing(NORTH) }); for (const [i, who] of FOUR.entries()) { cast.put(who, { ...at(5 + (i % 2) * .9, [-1.6, -.9, 1.5, .8][i]!), facing: facing(NORTH) }); covers(t, who, true); } return; }
     if (step === 'row') { for (const [i, who] of FOUR.entries()) cast.put(who, { ...at([.7, .3, 1.1, .4][i]!, [-1.9, -.9, 1.7, .9][i]!), facing: facing(SOUTH) }); return; }
     // a week later: outside her door, or where the lane ends now, with the bird
     if (out) cast.put('sau', { ...OUTSIDE, facing: facing(OUT), sits: .4 }); else { cast.put('sau', { ...at(1.7, -1.5), facing: facing(SOUTH + 30) }); shows(it.cage, at(1.95, -2.05, 0), LANE); }
