@@ -9,14 +9,20 @@
 //   Only here  a boat that never bumps the piers, and the boatwoman who poles it.
 //   Sound      single drops, a pole on brick, a voice from no direction.
 import type { Card } from '../../zone/city/district';
-import { BOARDS, BRIDGE, CLIMB, DRAWN, EAST, FOOT, GHOSTS, HALL_AIR, HEAD, LANE, OUTSIDE, facing, round, toCity } from './where';
+import { ROOFS } from './hooks';
+import { BOARDS, BRIDGE, CLIMB, DRAWN, EAST, FOOT, GHOSTS, HALL_AIR, HEAD, LANE, OUTSIDE, RING, TURN, facing, round, toCity } from './where';
 
 const mark = (x: number, y: number, z: number, deg: number) => ({ at: toCity(x, y + 0.05, z), facing: facing(deg) });
 /** by hall degrees and metres from the middle; `turn` 0 looks out from the middle, 180 in */
 const at = (y: number, deg: number, r: number, turn: number) => { const [x, z] = round(deg, r); return mark(x, y, z, deg + turn); };
+/** a point of ring 1 or over it: hall degrees, metres from the middle, metres over its floor */
+const ring = (deg: number, r: number, up: number): [number, number, number] => { const [x, z] = round(deg, r), p = toCity(x, RING.y + up, z); return [p.x, p.y, p.z]; };
+const [FAR, HIGH] = ROOFS.far;
 export const card: Card = {
   id: 'drowned-market', number: 5, name: 'Drowned Market', box: { min: { ...FOOT.min, z: LANE[0].min.z }, max: { x: CLIMB.max.x, y: FOOT.max.y, z: LANE[1].max.z } }, covers: [FOOT, EAST, CLIMB, ...DRAWN], gone: BOARDS, unpainted: [HALL_AIR, ...GHOSTS],
   open: true,
+  // from the ring up on the high roof across the hall from the bridge
+  climb: { name: 'the roof across the hall', sign: { at: ring(FAR - 4.1, RING.front - .14, 6.6), turn: FAR + TURN + 180 }, from: ring(FAR, 26, 0), steps: [{ line: 'far-roof' }], view: 'far-roof', prize: 'far-roof' },
   // Hall, ring 1 and the bridge; and the lane outside on the gorge's floor, from the bank round the Drum to the foot of the stairs in the north. The stairs up to ring 2 and the hall's arches are barred by the look itself
   walk: [{ min: { x: 74, y: 63, z: 94 }, max: { x: 166, y: 119, z: 186 } }, EAST, HEAD, ...OUTSIDE], stops: { stop: 'Drowned Market' },
   // over the bridge and the wall stair's head to Sparrow Town's stairs; from the lane to the bank at their foot; and the lane's northern end, where the stair up to Red Door isn't built

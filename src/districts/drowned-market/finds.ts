@@ -7,12 +7,16 @@ import { BRIDGE, RING, facing, round, toCity } from './where';
 
 /** on the roof of a low house of the ring, `deep` metres behind its front */
 const roof = ([deg, high]: readonly [number, number], deep: number) => { const [x, z] = round(deg + 1.7, RING.front + deep); return { on: { at: toCity(x, RING.y + high + SLAB + .05, z), facing: facing(deg + 180) } }; };
+/** at that roof's front edge, and the way he looks from there: over the ring and the water */
+const view = ([deg, high]: readonly [number, number]) => { const [x, z] = round(deg - 1.7, RING.front + 1); return { on: { at: toCity(x, RING.y + high + SLAB + .05, z), facing: facing(deg + 180) }, from: facing(deg + 130), to: facing(deg + 230) }; };
 /** on the lane's paving (lane.ts), in the hall's metres */
 const lane = (x: number, z: number, deg: number) => ({ at: toCity(x, -.13, z), facing: facing(deg) });
 export const finds: Finds = {
   views: [{ id: 'bridge', name: 'The bridge', on: card.spots.view!, from: facing(BRIDGE.deg + 125), to: facing(BRIDGE.deg + 55), shows: 70, down: .3 },
     // where one comes round the corner of the lane, with the Drum and its fish before him
-    { id: 'lane', name: 'The Drum', on: lane(55.5, 30, 200), from: facing(150), to: facing(230), shows: 60 }],
+    { id: 'lane', name: 'The Drum', on: lane(55.5, 30, 200), from: facing(150), to: facing(230), shows: 60 },
+    // from the high roof down into the whole hall, at the end of the hidden climb
+    { id: 'far-roof', name: 'The whole hall', ...view(ROOFS.far), shows: 45, down: .5 }],
   // under the foot of the stair, in the water, where one comes down and has it behind him
   hidden: [{ id: 'stair', look: 'satchel', on: card.spots['find 1']!, holds: { pockets: 6 } },
     // behind a pillar of the hall, and by the flood gate

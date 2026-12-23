@@ -43,6 +43,8 @@ export const card: Card = {
   ways: [{ at: FAR, facing: AWAY, wide: 4.84, high: 4, over: 4, to: 'gauge-bridge' },
     // (the small gate in the rail at the street's end: down the Hum stair to the public way)
     ...(STEPS.open ? [{ at: mark((STEPS.from + STEPS.to) / 2, EDGE - .1, 0).at, facing: -90 * RAD, wide: STEPS.to - STEPS.from, high: 2.4, to: 'hum-stair' }] : [])],
+  // up on Auntie Kiu's umbrella roof from the landing: the cloth hangs between her shop and the house door
+  climb: { name: 'the umbrella roof', sign: { at: spot(-6.9, -.98, 6.2), turn: -90 }, from: spot(-5.8, 4.6), steps: [{ line: 'kiu-roof' }], view: 'kiu-roof', prize: 'kiu-roof' },
   open: true, stops: { stop: 'Hum Street' },
   spots: {
     /** where he gets up, and where he comes in by the map */ rise: mark(-7.4, 3.4, 0), stop: mark(-5.8, 4.6, 0), landing: mark(-7.4, 7.2, -90),

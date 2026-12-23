@@ -1,9 +1,14 @@
 // The hidden climbs (`climb` on a district's card, src/zone/city/climb.ts) by keys: up from the street with his line, iron after iron, to the view and the prize at the end.
-export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market', 'kitchen-line'];
+export const save = 'after-mission-6', as = { level: 6, coins: 100 }, opens = ['west-market', 'kitchen-line', 'hum-street', 'drowned-market'];
 /** West Market's: where he begins, each iron with the floor it brings him to and the way he looks at it, the view and the chest (card.ts and finds.ts there) */
 const FROM = [-200.9, 250.2, 64.3], LODGING = { at: [-206.86, 62.67], floor: 259.6 }, SCALE = { at: [-205.28, 54.22], floor: 266.6 }, VIEW = [-206.63, 52.16], CHEST = [-208.88, 47], KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 /** Kitchen Line's: up to the ledge by the gate, on to the roof kitchens, under the railway to the southern row */
 const LINE = { from: [-181, 250.2, -11.9], ledge: { at: [-175.8, -13.5], floor: 257 }, roofs: { at: [-174.6, -11.5], floor: 269.45 }, edge: [-171.5, -6.2], swing: { at: [-171.5, 2.6], floor: 269.45 }, view: [-165, 16], chest: [-171.5, 15.5] };
+/** those of one iron each: where he begins, the iron, the floor up there, the view and what is to be opened */
+const ONE = [
+  { id: 'hum-street', what: 'the umbrella roof', from: [71.12, 215.1, -165.7], iron: [76.52, -166.4], floor: 221.72, view: [77.52, -166.1], chest: [79.22, -169.5] },
+  { id: 'drowned-market', what: 'the roof across the hall', from: [103.5, 103.1, 160.09], iron: [100.5, 162.99], floor: 113.5, view: [99.33, 163.7], chest: [99.79, 166.15] },
+];
 const looks = (w, x, z) => w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game; cam.yaw = Math.atan2(x - hero.pos.x, z - hero.pos.z) + Math.PI; }, [x, z]);
 /** by keys to a place on the floor he stands on */
 async function goes(w, [x, z], near = 0.5, secs = 8) {
@@ -33,4 +38,9 @@ export default [
     v = await goes(w, LINE.chest, 0.9); w.check('there is something to open', /Open/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); await w.wait(1500); v = await w.is(); w.check('and it is open now', !/Open/.test(v.use ?? ''), w.text(v));
     v = await goes(w, LINE.view, 0.7, 12); w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - 269.45) < 0.8, w.text(v)); }
   }],
+  ...ONE.map(({ id, what, from, iron, floor, view, chest }) => [id, 100, async (w) => {
+    await w.arrives(`${id}/stop`); await w.put(from, Math.atan2(iron[0] - from[0], iron[1] - from[2]), 2500); const was = await w.is(); if (!(await line(w, `on to ${what}`, { at: iron, floor }))) return;
+    let v = await goes(w, view, 0.6); w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - floor) < 0.8, w.text(v)); }
+    v = await goes(w, chest, 0.9); w.check('there is something to open', /Open/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); await w.wait(1500); v = await w.is(); w.check('and it is open now', !/Open/.test(v.use ?? ''), w.text(v)); w.check('it cost him nothing', v.hp >= was.hp, `${was.hp} to ${v.hp}`);
+  }]),
 ];
