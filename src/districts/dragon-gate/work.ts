@@ -13,7 +13,7 @@ const down = { in: 'stair-street', way: 'In the stair street, past the Night Mar
 export const jobs: readonly Job[] = [
   { id: 'dragon-gate.pickpocket', name: 'The pickpocket', text: 'Catch him in the west lane', of: 1, deed: 'thief', counts: () => false, at: { x: -11.5, y: FLOOR + .05, z: 114 } },
   { id: 'stair-street.dice', name: 'Game over', text: 'Beat the dice players', of: 3, ...down },
-  // (three men of level 2 at once: nothing for his first minutes)
+  // (a train ride away: in his first minutes he is sent to the street next door)
   { id: 'station-road.free-stair', name: 'The stair is free', text: 'Beat the gang at the cliff stair', of: 3, in: 'station-road', way: 'On Station Road, by train to East Cliff', at: card.spots.stop!.at, counts: () => false, when: (level) => level >= 2 && !!CARDS.find((c) => c.id === 'station-road')?.open },
   { id: 'stair-street.ten', name: 'Clear the stair', text: 'Beat anyone who fights there', of: 10, ...down },
 ];

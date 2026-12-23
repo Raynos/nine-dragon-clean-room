@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { OWN } from '../../src/foes/kinds';
 import type { Vec } from '../../src/core/hook';
 import type { Den, DenFoe } from '../../src/foes/dens';
@@ -15,6 +15,7 @@ import { PURSE } from '../../src/zone/parts/person';
 import { priceOf } from '../../src/life/meal';
 import { CLOTHS } from '../../src/zone/shops/clothes';
 import { board as BILLS, jobs as SQUARE } from '../../src/districts/dragon-gate/work';
+import { CARDS } from '../../src/zone/city/district';
 import { fallen } from '../../src/one/m3/ground';
 import { ring } from '../combat/ring';
 
@@ -154,17 +155,21 @@ describe('the street once its mission is over', () => {
   });
 });
 
-describe('work in a place of peace', () => {
-  const peace = async () => {
-    const s = shelf(), visit = new Visit(new City(s), s), haul = new Haul(visit, visit.quests.book.get('m3')!), mmo = new Mmo(), notes: Note[] = [], r = await ring({ level: 1 }); mmo.on((n) => notes.push(n));
+describe.each([true, undefined] as const)('work in a place of peace, the road that is a train ride away open: %s', (road) => {
+  const far = CARDS.find((c) => c.id === 'station-road')!, was = far.open; beforeAll(() => { far.open = road; }); afterAll(() => { far.open = was; });
+  /* (mission 1 lends him no level: he is as new as he looks) */ const peace = async () => {
+    const s = shelf(), visit = new Visit(new City(s), s), haul = new Haul(visit, visit.quests.book.get('m1')!), mmo = new Mmo(), notes: Note[] = [], r = await ring({ level: 1 }); mmo.on((n) => notes.push(n));
     const g = new Grounds({ id: 'dragon-gate', name: 'Square', levels: [1, 3], camps: [], rares: [], jobs: SQUARE, board: BILLS }, r.fight, visit, haul, mmo), tick = (): void => { for (let i = 0; i < 40; i++) g.tick(1 / 60); };
     return { visit, haul, mmo, notes, r, g, tick, on: () => visit.file.hero.get(jobsPart).on, pays: (deed: string) => haul.gives(visit.earner.errand('event'), 'Somebody', deed) };
   };
   it('hangs out from the first minute, takes nothing on by itself, and pays once for the pickpocket', async () => {
-    const { visit, mmo, notes, g, tick, on, pays } = await peace(); tick(); expect(g.idle).toBe(true); expect(on()).toEqual({}); expect(mmo.tasks).toMatchObject([{ id: 'board', at: BILLS }]); expect(mmo.marks.map((m) => m.kind)).toEqual(['board']); expect(g.choices().map((c) => c.job.id), 'and nothing yet that waits for its road and a level').toEqual(SQUARE.filter((j) => !j.when).map((j) => j.id));
+    const { visit, haul, mmo, notes, g, tick, on, pays } = await peace(); tick(); expect(g.idle).toBe(true); expect(on()).toEqual({}); expect(mmo.tasks).toMatchObject([{ id: 'board', at: BILLS }]); expect(mmo.marks.map((m) => m.kind)).toEqual(['board']); expect(haul.level).toBe(1); expect(g.choices().map((c) => c.job.id), 'and nothing yet that waits for its road and a level').toEqual(SQUARE.filter((j) => !j.when).map((j) => j.id));
     pays('thief'); expect(notes.some((n) => n.type === 'task')).toBe(false); g.take('dragon-gate.pickpocket'); tick(); expect(mmo.tasks).toMatchObject([{ name: 'The pickpocket', lines: [{ have: 0, of: 1 }] }]);
     pays('two'); expect(on()['dragon-gate']).toMatchObject({ have: 0 }); const had = visit.earner.total; pays('thief'); expect(on()).toEqual({}); expect(visit.file.hero.get(jobsPart).done).toBe(1); expect(visit.earner.total).toBeGreaterThan(had); pays('thief'); expect(visit.file.hero.get(jobsPart).done).toBe(1);
     g.end(); g.take('dragon-gate.pickpocket'); pays('thief'); expect(visit.file.hero.get(jobsPart).done).toBe(1);
+  });
+  it('from level 2 on the train ride is offered too, if that road is open', async () => {
+    const { visit, g, haul } = await peace(); Object.assign(visit.earner.person, { level: 2, told: 2 }); Object.assign(haul, { shown: 2 }); expect(g.choices().some((c) => c.job.in === 'station-road')).toBe(!!road); g.end();
   });
   it('sends him to another street, whose own contract of that name goes on with it', async () => {
     const { visit, haul, mmo, r, g, tick, on } = await peace(); g.take('stair-street.ten'); tick(); expect(on()).toEqual({ 'stair-street': { id: 'stair-street.ten', have: 0 } }); expect(g.idle).toBe(false); expect(mmo.tasks[0].lines).toHaveLength(2);
