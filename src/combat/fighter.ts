@@ -156,10 +156,11 @@ export class Fighter {
   private up = false;
   /** the next blow, near enough, that is answered so */
   private asks(by: Reply): Tell | null {
+    // (what comes from where he does not look has no sign over it that he could answer: that is for the Listen, moves/arts/stop.ts)
     // (under a scene's own rules the sign names no key unless the blow does: a false one of Sung's takes whoever answers it. Her whole row is one blow, struck with the first, and the next still comes)
     const { moves } = this.fight, own = !!moves && moves.fences === undefined && !('knows' in moves);
     let next: Tell | null = null;
-    for (const t of this.fight.director.tells) { if ((!t.struck || t.strikeAt > this.fight.time) && !t.done && !t.cancelled && (t.attack.does || !own) && helps(t.attack, by) && t.strikeAt - this.fight.time <= RULES.sure && (!next || t.strikeAt < next.strikeAt)) next = t; }
+    for (const t of this.fight.director.tells) { if ((!t.struck || t.strikeAt > this.fight.time) && !t.done && !t.cancelled && (t.attack.does || (!own && !(t.attack as { unseen?: boolean }).unseen && this.fight.inView(t.foe))) && helps(t.attack, by) && t.strikeAt - this.fight.time <= RULES.sure && (!next || t.strikeAt < next.strikeAt)) next = t; }
     return next;
   }
   private replies(by: Reply): void { const tell = this.asks(by); if (tell) this.sure = { tell, by }; }
