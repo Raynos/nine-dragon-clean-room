@@ -15,6 +15,7 @@
 //   export const url = '?m=10&at=gate'        another page than the city; export const size = { width, height }
 // What `w` has is below, from `const w`. `w.p` is the Playwright page (its waits and key presses go by the page's time), `w.e` the player of tools/zone/by-keys.mjs.
 // The repo and the log are public: no names, no paths of your own machine.
+// Nothing is drawn, and with WebGL not even shaders are made: so the city stands in half a minute. WEBGPU=1 makes them, which takes minutes, and the software chip gets lost at times.
 // It needs playwright-core (PLAYWRIGHT_PATH) and Chrome (CHROME).
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -56,7 +57,7 @@ const HELD = () => {
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core'));
 const server = await serve(where), ORIGIN = `http://127.0.0.1:${server.address().port}`, size = walk.size ?? { width: 1280, height: 720 };
 const executablePath = [process.env.CHROME, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
-const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas', ...(process.env.WEBGL ? [] : WEBGPU)] });
+const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas', ...(process.env.WEBGPU ? WEBGPU : [])] });
 
 /** the save he begins with */
 let row = null, kept = { cookies: [], origins: [] };
@@ -110,7 +111,7 @@ const w = {
   open: async (query = walk.url ?? '?city=city', secs = 90) => {
     if (ctx) await ctx.close(); ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, storageState: kept }); await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); w.p = REAL ? page : held(page); w.e = eyes(w.p, say);
     const wrong = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 500); if (!errors.has(one)) { errors.add(one); say('   error in the page:', one); } };
-    page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('console', (m) => { if (m.type() === 'error' || /^the city goes on without/.test(m.text())) wrong(m.text()); });
+    page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) wrong(`${r.status()} for ${r.url()}`); }); page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource') || /^the city goes on without/.test(m.text())) wrong(m.text()); });
     const cd = await ctx.newCDPSession(page); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
     await page.goto(`${ORIGIN}/${query}${query.includes('mute') ? '' : `${query.includes('?') ? '&' : '?'}mute=1`}`); let pressed = -1e9;
     const v = await w.until(async (q) => { const it = q.title?.find((r) => row && r.text.startsWith(row)) ?? q.title?.[0]; if (it && Date.now() - pressed > 2500) { pressed = Date.now(); say(`the title: ${q.title.map((r) => r.text).join(' | ')}. He presses "${it.text}"`); await w.p.mouse.click(it.x, it.y); } return q.ready && !q.title.length && (q.city || !/[?&]city=/.test(query)); }, secs);

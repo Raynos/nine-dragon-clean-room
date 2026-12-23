@@ -2,7 +2,7 @@
 //   node tools/walk-there.mjs                                   which walks there are
 //   node tools/walk-there.mjs kite-roofs                        tools/walks/kite-roofs.mjs, in the newest game on main
 //   node tools/walk-there.mjs kite-roofs 4c1d8c84 gang,net      in the game of that commit; only these parts, and the first one, which opens the page
-//   ... --real   lets the page's time run as it likes, --webgl plays it with WebGL: both only to compare
+//   ... --real   lets the page's time run as it likes, --webgpu has all shaders made, which is slow: both only to compare
 // Walk and commit have to be on GitHub: the walk is the newest one on main. At most eight run at once; a ninth waits here for its turn.
 // It ends with 0 if all held. Keep the log: it is on GitHub too, under the address it prints, for everybody to read.
 import { spawnSync } from 'node:child_process';
@@ -20,7 +20,7 @@ try { gh('api', `repos/{owner}/{repo}/contents/tools/walks/${walk}.mjs`, '--jq',
 const others = async () => JSON.parse(await asks('api', 'repos/{owner}/{repo}/actions/workflows/walk.yml/runs?per_page=30', '--jq', '[.workflow_runs[] | select(.status != "completed")] | length'));
 for (let said = false; await others() >= MOST; said = true) { if (!said) console.log(`${MOST} walks are out already: this one waits for its turn.`); await rest(30 + 15 * Math.random()); }
 
-const url = gh('workflow', 'run', 'walk.yml', '-f', `walk=${walk}`, '-f', `commit=${sha}`, '-f', `parts=${parts}`, '-f', `real=${flags.includes('--real') ? 1 : ''}`, '-f', `webgl=${flags.includes('--webgl') ? 1 : ''}`), id = url.split('/').at(-1); if (!/^\d+$/.test(id)) no('gh does not say which run it has started: gh 2.87 or newer does');
+const url = gh('workflow', 'run', 'walk.yml', '-f', `walk=${walk}`, '-f', `commit=${sha}`, '-f', `parts=${parts}`, '-f', `real=${flags.includes('--real') ? 1 : ''}`, '-f', `webgpu=${flags.includes('--webgpu') ? 1 : ''}`), id = url.split('/').at(-1); if (!/^\d+$/.test(id)) no('gh does not say which run it has started: gh 2.87 or newer does');
 console.log(`${walk} on ${sha.slice(0, 8)}: ${url}`); await rest(45);
 let job; do { await rest(20); [job] = JSON.parse(await asks('api', `repos/{owner}/{repo}/actions/runs/${id}/jobs`)).jobs; } while (job?.status !== 'completed');
 const lines = (await asks('api', '--allow-escape-sequences', `repos/{owner}/{repo}/actions/jobs/${job.id}/logs`)).split('\n').map((l) => l.replace(/^\S+Z /, '')), from = lines.findIndex((l) => /^WALK /.test(l)), to = lines.findIndex((l, i) => i > from && /^(ALL RIGHT|NOT RIGHT)/.test(l));

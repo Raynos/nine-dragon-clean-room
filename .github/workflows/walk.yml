@@ -18,8 +18,8 @@ on:
       real:
         description: 1 lets the time run as it likes, to compare
         default: ''
-      webgl:
-        description: 1 plays it with WebGL, to compare
+      webgpu:
+        description: 1 has every shader made, to compare
         default: ''
 
 permissions:
@@ -64,4 +64,4 @@ jobs:
         env:
           PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
           REAL: ${{ inputs.real }}
-          WEBGL: ${{ inputs.webgl }}
+          WEBGPU: ${{ inputs.webgpu }}
