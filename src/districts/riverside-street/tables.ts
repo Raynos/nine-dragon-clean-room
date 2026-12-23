@@ -3,10 +3,8 @@ import type * as THREE from 'three/webgpu';
 import { openGames, type GamesName } from '../../look/catalogue/games';
 import { openRiverside } from '../../look/catalogue/riverside';
 import { Green } from '../../look/green/green';
-import { HER, HERS, ROAD, ROW, on } from './where';
+import { HER, HERS, ROAD, ROW, TABLES, on } from './where';
 
-/** the tables' middles: along, across, and what is played on them */
-export const TABLES: readonly (readonly [l: number, w: number, plays: 'dice' | 'tiles' | 'chess'])[] = [[4.3, 0.9, 'dice'], [0.6, 1.2, 'tiles'], [-4.1, 1.1, 'chess']];
 /** four stools to a table, degrees round it */
 export const SEATS = [0, 90, 180, 270] as const, AWAY = 0.86;
 export const seat = (t: number, k: number): readonly [x: number, z: number, facing: number] => { const [l, w] = TABLES[t]!, [x, z] = on(l, w), a = ((SEATS[k]! + 20 + t * 17) * Math.PI) / 180; return [x + Math.sin(a) * AWAY, z + Math.cos(a) * AWAY, a + Math.PI]; };

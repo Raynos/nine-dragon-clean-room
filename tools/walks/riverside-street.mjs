@@ -21,6 +21,6 @@ export default [
   ['down', 170, async (w) => {
     const [gate, f] = await spot(w, 'gate'), [below] = await spot(w, 'below'); await w.put(gate, f, 1200); if (await goes(w, 'down all of the stair', below, 110)) await goes(w, 'and back to the yard', [-73.4, 64, -50], 25);
   }],
-  ['edges', 60, async (w) => { const [p, f] = await spot(w, 'rail'); await w.leaps('the rail over the river', [p[0], p[1], p[2]], f, 109.5); }],
+  ['edges', 60, async (w) => { const [p, f] = await spot(w, 'rail'); await w.leaps('the rail over the river', [p[0], p[1], p[2]], f, 58); await w.wait(6000); const v = await w.is(); w.check('and he is on open ground again', v.hp > 0 && ((v.y > 109 && v.z < -10) || (v.y > 59 && v.y < 69)), w.text(v)); }],
   ['again', 60, async (w) => { const [p, f] = await spot(w, 'tables'); await w.put(p, f, 1500); await w.wait(2500); await w.again('on her street'); }],
 ];

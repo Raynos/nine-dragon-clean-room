@@ -29,3 +29,5 @@ export const LANE = { z0: -45, z1: -30.4 } as const;
 export const lies = (z: number): V2 => { let at = z; for (let i = 0; i < 6; i++) at += z - by(at, BANK + 0.12).z; return [z < -40 ? -86.2 : -88.4, by(at, BANK + 0.12).x]; };
 /** the lamps on masts: where, and the turn of the arm */
 export const MASTS: readonly (readonly [x: number, y: number, z: number, turn: number])[] = [[-79.4, QUAY, -40.6, -70], [-84.6, QUAY, -43.6, 40], [-82.7, ROAD, -26.6, -100]];
+/** the tables' middles: along, across, and what is played on them */
+export const TABLES: readonly (readonly [l: number, w: number, plays: 'dice' | 'tiles' | 'chess'])[] = [[4.3, 0.9, 'dice'], [0.6, 1.2, 'tiles'], [-4.1, 1.1, 'chess']];
