@@ -26,6 +26,7 @@ export interface Base {
   /** the place he is in: a part that moves to another one asks for this and for nothing else */ readonly place: string;
   /** its scene, his body, marks, sounds, talks: game.scene, game.hero.pos, game.sound('coin'), game.talk('m3/knock'), game.extras */ readonly game: Game;
   /** he is in a district of the city, and this part runs for it beside the city's own ones: what belongs to the whole city is theirs. Its `place` may be called otherwise than the district */ readonly inside?: true;
+  /** he has walked in over its border, with his eyes open: nobody may step out of the air before him (grounds.ts). Not so on a journey, or when the page opens */ readonly foot?: boolean;
   readonly ground: Ground; readonly visit: Visit; readonly fight: Fight; readonly input: Input; readonly clock: Clock; readonly mmo: Mmo; readonly haul: Haul;
   /** for a part that makes a tone of its own; everything else is game.sound */ readonly audio?: AudioEngine;
   /** something worth keeping has happened: the save is written at the end of this tick */ soon(): void;
@@ -54,6 +55,8 @@ export interface Zone extends Base {
 export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture */ draw?(dt: number): void; /** his own lens a little otherwise, while nothing is played (Playing.shot) */ readonly shot?: Playing['shot']; /** he leaves the place: what it put into the scene goes */ end?(): void }
 export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; begin(o: Zone): Running | void | Promise<Running | void> }
 
+/** who has gone on for so long (s) without a leap of so far (m) in one tick has come on foot */
+const FOOT = { secs: 1.5, step: 2 } as const;
 const files = import.meta.glob<{ default: Part | undefined }>('./open/*.ts');
 export const partsOf = async (): Promise<Part[]> => (await Promise.all(Object.entries(files).sort(([a], [b]) => a.localeCompare(b)).map(async ([path, get]) => {
   try { const { default: p } = await get(); if (p?.begin) return p; throw new Error('no part is its default export'); } catch (e) { console.warn(`the city goes on without ${path}:`, e); return null; }
@@ -81,10 +84,13 @@ export class Open {
    *  for it with `place` = its id, beside those of the city, and end when he leaves. The same one again does nothing. While somebody fights him, or
    *  something is played, it waits: whoever he fights does not vanish at a border */
   enters(ground: Ground | null): void { this.want = ground; }
+  /** so long he has been on his own feet (s): from one tick to the next he was never set down elsewhere */
+  private goes = 0; private was: Vec | null = null;
+  private feet(dt: number): void { const { x, y, z } = this.base.game.hero.pos; this.goes = this.was && this.far(this.was) < FOOT.step ? this.goes + dt : 0; this.was = { x, y, z }; }
   private crosses(): void {
     if (this.want?.id === this.inner?.id || !this.calm) return; const { base, all, want } = this;
     for (const one of all.filter((x) => x.of)) { try { one.run.end?.(); } catch (e) { console.warn(`${one.part.id} does not end:`, e); } one.out = true; one.run = {}; all.splice(all.indexOf(one), 1); }
-    this.inner = want; this.changed = true; if (want) void this.adds(Object.assign(Object.create(base) as Base, { inside: true, place: want.id, ground: want, game: within(base.game, want.id) }), want);
+    this.inner = want; this.changed = true; if (want) void this.adds(Object.assign(Object.create(base) as Base, { inside: true, foot: this.goes > FOOT.secs, place: want.id, ground: want, game: within(base.game, want.id) }), want);
   }
   private zone(one: One, base: Base): Zone {
     const own = {
@@ -122,7 +128,7 @@ export class Open {
   get playing(): Playing { return this.now?.p ?? this.walk; }
   skip(): void { this.now?.p.skip?.(); }
   tick(dt: number): void {
-    const { base: { mmo, visit }, now } = this; this.crosses(); visit.city.tick(dt); this.hand(dt);
+    const { base: { mmo, visit }, now } = this; this.feet(dt); this.crosses(); visit.city.tick(dt); this.hand(dt);
     visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: () => false }); this.each((r) => r.tick?.(dt));
     if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { this.now = null; now.p.stop(); now.then?.(is); } }
     if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => o.marks), ...mmo.marks.filter((m) => m.kind === 'loot')]; mmo.tasks = this.all.flatMap((o) => o.tasks);

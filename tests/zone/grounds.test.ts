@@ -159,6 +159,15 @@ describe('the street once its mission is over', () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }); new Grounds({ ...GROUND, fixed: true }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());
     const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }; expect(GROUND.camps.map((c) => dens.live.get(c.id)!.den.level)).toEqual(GROUND.camps.map((c) => c.level));
   });
+  it('lets nobody step out of the air before whoever walks in over the border: they are there once he looks away, and at once on a journey', async () => {
+    const come = async (foot: boolean, yaw: number, back = 0) => {
+      const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), here = { ...r.hero.pos }; Object.assign(visit.earner.person, { level: 3, told: 3 }); r.look.yaw = yaw; r.hero.pos.z += back;
+      const mmo = new Mmo(), g = new Grounds({ ...at(here), rares: [] }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), mmo, () => {}, foot), n = (secs: number): number => { r.run(secs, () => { g.tick(1 / 60); return false; }); return r.fight.dens.of('g.camp').length; }; return { r, n, mmo };
+    };
+    const { r, n, mmo } = await come(true, 0); expect(n(3), '9 m before his eyes').toBe(0); expect(mmo.tasks[0]!.lines[1]!.text).toBe('They wait until you move on');
+    r.hero.pos.z += 6; expect(n(1), 'farther off, and still in the picture').toBe(0); r.look.yaw = Math.PI; expect(n(1), 'he has looked away').toBe(2);
+    expect(await come(true, Math.PI).then((x) => x.n(1)), 'behind him').toBe(2); expect(await come(true, 0, 25).then((x) => x.n(1)), 'far off').toBe(2); expect(await come(false, 0).then((x) => x.n(1)), 'on a journey').toBe(2);
+  });
   it('leaves one plain man of a gang at home for whoever comes so early that it is held down for him, never the strong one', async () => {
     const men = async (level: number, of: number): Promise<{ n: number; elite: boolean }> => {
       const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); const r = await ring({ level }), c = { ...GROUND.camps[0]!, level: of, fewer: true as const }, [a, b] = c.bands[0]!;

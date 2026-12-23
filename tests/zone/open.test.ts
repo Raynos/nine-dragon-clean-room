@@ -95,6 +95,11 @@ describe('the open zone', () => {
     Object.defineProperty(r.fight, 'fighting', { value: false, configurable: true }); await steps(); open.enters(west); await steps(); expect(log.slice(2)).toEqual(['+west']); expect(mmo.marks.filter((m) => m.kind === 'camp').length).toBe(3); expect(mmo.marks.find((m) => m.id === 'a west')!.at.x, 'its own mark').toBe(7); expect(r.fight.dens.has('stair-street.dice')).toBe(true);
     const n = visit.before.length; open.enters(null); await steps(); expect(log.slice(3)).toEqual(['-west']); expect(mmo.marks.map((m) => m.id)).toEqual(['a city']); expect(r.fight.dens.has('stair-street.dice')).toBe(false); expect(visit.before.length).toBeLessThan(n); open.enters(west); await steps(); expect(visit.before.length).toBe(n); expect(r.fight.dens.has('stair-street.dice')).toBe(true);
   });
+  it('knows whether he walks into a district or is set down in it', async () => {
+    const feet: unknown[] = [], { open, r } = await zone([{ id: 'a', begin: (o) => { if (o.inside) feet.push([o.place, !!o.foot]); } }], { place: 'city', ground: { ...GROUND, id: 'city', camps: [], rares: [], jobs: [] } });
+    const steps = async (n: number): Promise<void> => { for (let i = 0; i < n; i++) { r.hero.pos.x += 0.05; open.tick(1 / 60); if (i < 5 || i > n - 5) await new Promise((ok) => setTimeout(ok)); } };
+    open.enters({ ...GROUND, id: 'west' }); await steps(120); open.enters({ ...GROUND, id: 'east' }); await steps(120); r.hero.pos.x += 80; open.enters({ ...GROUND, id: 'south' }); await steps(5); expect(feet).toEqual([['west', false], ['east', true], ['south', false]]);
+  });
   it('goes on without a part that breaks', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); let ticks = 0;
     const { open, mmo } = await zone([{ id: 'bad', begin(o) { o.marks([{ id: 'x', kind: 'shop', at: { x: 0, y: 0, z: 0 } }]); return { tick() { throw new Error('no'); } }; } }, { id: 'worse', begin() { throw new Error('no'); } }, { id: 'good', begin: () => ({ tick() { ticks++; } }) }]);

@@ -11,7 +11,7 @@ export default {
   id: 'camps',
   begin(o) {
     const own = { get area() { return o.mmo.area; }, zone: null as string | null, marks: [] as readonly Mark[], tasks: [] as readonly Task[], note: (n: Parameters<Mmo['note']>[0]) => o.mmo.note(n) };
-    const grounds = new Grounds(o.ground, o.fight, o.visit, o.haul, own, () => o.soon()); let marks = own.marks, tasks = own.tasks, offered: readonly Offer[] = []; const { board } = o.ground;
+    const grounds = new Grounds(o.ground, o.fight, o.visit, o.haul, own, () => o.soon(), !!o.foot); let marks = own.marks, tasks = own.tasks, offered: readonly Offer[] = []; const { board } = o.ground;
     const page = (shut: () => void): Page => ({ id: 'work', title: 'Work', back: shut, rows: () => [...grounds.choices().map(({ job, says }) => ({ act: job.name, note: [`${job.text}.`, says].filter(Boolean).join(' '), do: () => { grounds.take(job.id); shut(); } })), ...(grounds.none ? [{ text: grounds.none, quiet: true }] : []), { act: 'Not now', do: shut }] });
     const asks: readonly Offer[] = board ? [{ id: 'work', at: board, reach: 2.4, word: 'Look for work', press: () => o.menu(page) }] : [];
     // what he carries for somebody is on his back, and made only where there is something to carry

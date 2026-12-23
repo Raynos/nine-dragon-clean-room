@@ -76,6 +76,8 @@ const grown = (f: DenFoe, level: number): DenFoe => (!f.own || f.own.elite || f.
 const NOTICES = 5;
 /** with every camp empty the first that he doesn't see is back after so many seconds; from so far away (m) */
 const HURRY = { left: 8, far: 12 } as const;
+/** m: so near nobody appears beside him, and so near nobody before his eyes, when he walks into a district */
+const SUDDEN = { beside: 5, seen: 25 } as const;
 /** so many men of a camp lost without a blow, and it is known that it has no floor */
 const LOST = 4;
 /** m: nearer than this a gang that he looks at doesn't come back (dens.ts, SEEN, from each of its posts) */
@@ -125,7 +127,8 @@ const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b
 export class Grounds {
   private readonly dens: readonly Den[]; private readonly out = new Map<string, { den: string; at: Vec }>(); private readonly empty = new Map<string, boolean>(); private t = 0; private calm = 0; private told = false; private over = false; private readonly lets: () => void;
   private readonly deed = (what: string): void => { const { job } = this; if (!this.over && job?.deed === what && this.on(job)) this.counts(job, 1); };
-  constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'area' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}) {
+  constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'area' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}, /** he walks in over its border */ foot = false) {
+    if (foot) for (const c of ground.camps) if (this.sudden([c.mark, ...c.bands.flat().map((f) => f.at)])) this.held.add(c.id);
     haul.free = true; haul.deeds.add(this.deed); this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, waits: () => this.waits(c.id, c.mark, !!c.hard), ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
     this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds(); const quiet = quietOf(ground); if (quiet.length) fight.dens.quiet = (p) => quiet.some((q) => far(p, q.at) < q.r); fight.director.apart = () => (this.fresh ? NEW.apart : 0);
     fight.dens.holds = (id) => (this.fresh || !!ground.closed) && fight.foes.some((f) => f.awake && f.alive && !f.yielded && f.den !== id); fight.dens.most = () => (this.fresh ? NEW.most[visit.won.camps.length ? 1 : 0] : Infinity); fight.most = PLAIN; fight.dens.steps = () => (this.fresh && !visit.won.camps.length ? NEW.steps : 0);
@@ -138,6 +141,8 @@ export class Grounds {
   private get fresh(): boolean { return !this.ground.fixed && this.haul.level < NEW.below; }
   /** Two gangs on one ground take turns, and a rare takes his: who is there holds it. He doesn't see the next ones come */
   private readonly held = new Set<string>();
+  /** he would see them come out of the air: they wait until he is farther off, or looks elsewhere */
+  private sudden(places: readonly Vec[]): boolean { const { fight } = this, h = fight.hero.pos; return places.some((p) => far(p, h) < SUDDEN.beside || (far(p, h) < SUDDEN.seen && fight.seesAt(p))); }
   private busy(id: string, mark: Vec): boolean { return this.holder(id, mark) !== null; }
   /** the name of whoever stands on that ground now */
   private holder(id: string, mark: Vec): string | null {
