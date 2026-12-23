@@ -22,11 +22,11 @@ import { behind } from '../towers/behind';
 import bin from './valley/towers.bin?url';
 import list from './valley/towers.json';
 import { sign } from './signs';
-import { goldBird } from './door-gold';
+import { BRASS, CARPET, DARK, door, DOORWAY, Leaves, PLASTER, RED } from './leaves';
 
 export const STAIR = {
   /** half the doorway and its height; how far the dry shelf goes */
-  door: { half: 1.15, high: 2.9 }, shelf: 3.2,
+  door: DOORWAY, shelf: 3.2,
   /** the upper flight, from the shelf down; the landing where a house is being emptied; the lower flight; where he comes from */
   upper: { n: 30, rise: 0.17, run: 0.34 }, middle: { z: 13.4, y: -5.1, to: 20.4 }, lower: { n: 16, rise: 0.17, run: 0.5 }, foot: { z: 28.4, y: -7.82, to: 45 },
   /** half the way between the houses */
@@ -67,25 +67,6 @@ export const PLAN: StreetPlan = {
 
 /** the same street after mission 6: the theatre is gone, and the houses beside it stand */
 
-const RED: Paint = { scan: 'wood-planks', tint: [0.62, 0.05, 0.035], wet: 0.25, grime: 0.35 }, DARK: Paint = { scan: 'wood-dark', tint: [0.6, 0.4, 0.3], grime: 0.4 }, BRASS: Paint = { scan: 'plain', tint: [0.72, 0.47, 0.16], metal: 1, wet: 0.7 }, CARPET: Paint = { scan: 'plain', tint: [0.24, 0.012, 0.014], wet: 0 }, PLASTER: Paint = { scan: 'plaster-pink', tint: [0.62, 0.3, 0.24], grime: 0.5 };
-/** lacquer: the one red in the street that is meant to be seen from its foot */
-const LACQUER: Paint = { scan: 'wood-planks', tint: [1.75, 0.1, 0.07], wet: 0.45, grime: 0.12 }, PANEL: Paint = { ...LACQUER, tint: [1.4, 0.07, 0.05] }, /** the new leaves: a darker red, for the gold on it */ AGED: Paint = { ...LACQUER, tint: [1.05, 0.06, 0.055], grime: 0.25 };
-/** two leaves in one frame, its lower middle at the origin, 6 cm thick; `old`: carved panels and studs, or planks somebody has just painted */
-function door(old: boolean, s = new Shape(), sides: readonly number[] = [-1, 1]): Shape {
-  const { half, high } = STAIR.door, w = half - 0.03, h = high - 0.04;
-  for (const a of sides) {
-    const x0 = a < 0 ? -w : 0.006, x1 = a < 0 ? -0.006 : w; s.box([x0, 0.02, -0.03], [x1, h, 0.03], old ? LACQUER : AGED, { bevel: 0.008 });
-    if (old) for (const z of [-1, 1]) { for (const [y0, y1] of [[0.25, 1.05], [1.25, 2.05], [2.2, 2.65]] as const) s.box([x0 + 0.13, y0, z > 0 ? 0.028 : -0.05], [x1 - 0.13, y1, z > 0 ? 0.05 : -0.028], PANEL, { bevel: 0.012 }); for (let y = 0.12; y < h; y += 0.29) for (const x of [x0 + 0.06, x1 - 0.06]) s.box([x - 0.022, y - 0.022, z > 0 ? 0.03 : -0.05], [x + 0.022, y + 0.022, z > 0 ? 0.05 : -0.03], BRASS, { bevel: 0.009 }); }
-    else {
-      for (const y of [0.4, 1.5, 2.5]) s.box([x0 + 0.02, y - 0.07, -0.055], [x1 - 0.02, y + 0.07, -0.028], { ...LACQUER, tint: [2, 0.16, 0.1] }, { bevel: 0.006 });
-      // to the street: a foot worn dark, studs along the edges, and what the stage painter once put on it
-      s.box([x0 + 0.004, 0.02, 0.028], [x1 - 0.004, 0.17, 0.033], { ...LACQUER, tint: [0.42, 0.035, 0.03], grime: 0.8 }); goldBird(s, a, 0.034);
-      const stud = (x: number, y: number): void => s.box([x - 0.02, y - 0.02, 0.03], [x + 0.02, y + 0.02, 0.046], BRASS); for (let i = 0; i < 11; i++) stud(a * (w - 0.055), 0.12 + (h - 0.2) * i / 10); for (let i = 0; i < 4; i++) stud(a * (0.1 + (w - 0.3) * i / 3), h - 0.08);
-    }
-    s.tube([[a * 0.1, 1.05, 0.05], [a * 0.1, 1.05, 0.1], [a * 0.1, 1.35, 0.1], [a * 0.1, 1.35, 0.05]], 0.013, BRASS, 8, true);
-  }
-  return s;
-}
 /** where the painted name belongs: `sign('theatre', NAME)`. It is a picture of its own, so whoever draws the front hangs it into the scene */
 export const NAME = [0, 4.6, 2.655] as const;
 /** The Red Door Theatre from outside, the middle of its sill at the origin, its face to +z: sill, frame, canopy with its bulbs, lamps, name board and couplets.
@@ -175,17 +156,8 @@ export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<Stree
   // (the city over the roofs: city-bake.ts)
   const beyond = await behind(bin, list, { awake: [1.1, 1], asleep: [0.08, 0.5] }, 18.95, 1.6);
   const { look, solids, lamps, things: signs, lens, roofs: tops, hung } = streetLook(plan, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
-  const state = { door: 'up', fell: -1, fresh: true, hung: -1, wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[], cart: [1.7, middle.y, 19.3, 0, 0] as number[] | null }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
-  const old = { shape: door(true), at(now: number, m: THREE.Matrix4): void {
-    if (state.door === 'gone') { away(m); return; } if (state.door === 'up') { state.fell = -1; m.identity(); return; }
-    // (flat into the hall: slowly, and then not slowly at all)
-    if (state.fell < 0) state.fell = state.fresh ? now : -99; const t = now - state.fell, k = Math.min(1, (t / 0.75) ** 2.4), bounce = t > 0.75 && t < 1 ? Math.sin((t - 0.75) / 0.25 * Math.PI) * 0.03 : 0; m.makeRotationX(-Math.PI / 2 * k + bounce).setPosition(0, 0.045 * k, -0.02 * k);
-  } };
-  const fresh = { shape: door(false), at(_now: number, m: THREE.Matrix4): void {
-    const k = state.hung; if (k < 0) { away(m); return; }
-    // from flat against the lobby's right wall to the frame
-    const e = k * k * (3 - 2 * k), yaw = -Math.PI / 2 * (1 - e); m.makeRotationY(yaw).setPosition((side - 0.4) * (1 - e), 0.03 + Math.sin(e * Math.PI) * 0.18, -4 * (1 - e));
-  } };
+  const state = { wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[], cart: [1.7, middle.y, 19.3, 0, 0] as number[] | null }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
+  const leaves = new Leaves({ x: side - 0.4, z: -4 }), [old, fresh] = leaves.movers;
   const chest = { shape: piece(looksOf('wardrobe')[0], 7), at(_now: number, m: THREE.Matrix4): void { const [x, y, z, yaw] = state.wardrobe; m.makeRotationY(yaw).setPosition(x, y, z); } };
   const cart = { shape: loaded(), at(_now: number, m: THREE.Matrix4): void { const c = state.cart; if (!c) { away(m); return; } m.makeRotationFromEuler(new Euler(c[4], c[3], 0, 'YXZ')).setPosition(c[0]!, c[1]!, c[2]!); } };
   const north = (x0: number, x1: number, y0: number) => block(x0, x1, y0, 12, -0.3, 0);
@@ -212,7 +184,7 @@ export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<Stree
     },
     box: { min: { x: -W, y: foot.y - 1, z: back }, max: { x: W, y: 3, z: 46.9 } },
     states: { show(name, how) {
-      if (name === 'door') { state.fresh = how !== 'lies'; state.door = how === 'lies' ? 'down' : how; } else if (name === 'new door') state.hung = how === 'none' ? -1 : Number(how); else if (name === 'wardrobe') state.wardrobe = how.split(',').map(Number); else if (name === 'cart') state.cart = how === 'none' ? null : how.split(',').map(Number); else return false;
+      if (leaves.show(name, how)) return true; if (name === 'wardrobe') state.wardrobe = how.split(',').map(Number); else if (name === 'cart') state.cart = how === 'none' ? null : how.split(',').map(Number); else return false;
       return true;
     } },
   };

@@ -160,7 +160,7 @@ export const lies = (): boolean => settledBy().includes(card.after!.mission);
 export const planNow = (): StreetPlan => (lies() ? FALLEN_PLAN : TERRACE_PLAN);
 export const shapes: Shapes = () => {
   const down = lies() ? fallen() : null, plan = planNow(); let b!: Block;
-  const theatre = down ? null : theatreOf(plan, { leaves: 'new' }), { look, lamps, prints, solids } = streetShapes(plan, (block) => { b = block; theatre?.(block); own(block, !!down); lowRoof(block); roofHomes(block); trade(block, !!down); if (!down) beams(block); if (down) { down.draw(block); strewn(block.walls); } else { stairhead(block); stall(block); } });
+  const theatre = down ? null : theatreOf(plan, { hall: true }), { look, lamps, prints, solids } = streetShapes(plan, (block) => { b = block; theatre?.(block); own(block, !!down); lowRoof(block); roofHomes(block); trade(block, !!down); if (!down) beams(block); if (down) { down.draw(block); strewn(block.walls); } else { stairhead(block); stall(block); } });
   for (const [f, rows] of down ? [[HILL, 7], [LANE_ROCK, 3]] as const : [[LANE_ROCK, 3]] as const) { rockface(look.rock, f); look.lens = [...(look.lens ?? []), ...rockLens(f, rows).map((q) => ({ ...q, yaw: 2 * Math.atan2(q.rot.y, q.rot.w) }))]; }
   if (!down) prints.push(...headSigns());
   for (const more of MORE) {

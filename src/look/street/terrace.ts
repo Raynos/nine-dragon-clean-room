@@ -3,6 +3,7 @@
 //
 //   const plan = withTheatre(plans['15.s90']);  streetLook(plan, theatreOf(plan));
 import * as THREE from 'three/webgpu';
+import { hall } from '../terrace/hall';
 import { sign } from '../terrace/signs';
 import { NAME, front } from '../terrace/stair';
 import type { Live } from '../../crowd/view';
@@ -34,12 +35,13 @@ export function withTheatre(plan: StreetPlan): StreetPlan {
 /** the second name, twice the size, high on the house: one steers by it from across the gorge */
 const HIGH = { up: 8.6, out: .34, times: 2 } as const, WARM_LIGHT = [1, .72, .42] as const;
 const STEP: Paint = { scan: 'paving-slabs', tint: [.74, .72, .7], wet: .8, grime: .55 }, DARK: Paint = { scan: 'wood-dark', tint: [.05, .04, .035] }, EDGE: Paint = { scan: 'paving-slabs', tint: [1.25, 1.2, 1.1], wet: .5, grime: .3 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .56, .52], wet: .9, grime: .8 }, RED: Paint = { scan: 'wood-planks', tint: [.5, .06, .04], wet: .6, grime: .4 };
-/** what stands there besides: hand it to streetLook(). Until mission 3 the door has its old carved leaves, after it the new planks; `open`: they stand open, on a lit hall */
-export function theatreOf(plan: StreetPlan, door: { leaves?: 'old' | 'new'; open?: boolean } = {}): (b: Block) => void {
+/** what stands there besides: hand it to streetLook(). Until mission 3 the door has its old carved leaves, after it the new planks; `open`: they stand open, on a lit hall.
+ *  `hall`: the whole hall behind it, and no leaves: whoever asks moves them himself (src/look/terrace/leaves.ts) */
+export function theatreOf(plan: StreetPlan, door: { leaves?: 'old' | 'new'; open?: boolean; hall?: true } = {}): (b: Block) => void {
   const f = plan.id !== TERRACE ? undefined : plan.fronts.find((q) => q.doors.some((d) => d.id === 'red door')); if (!f) return () => {}; const d = f.doors[0]!, t = turnOf(f) * Math.PI / 180, low = Math.min(...plan.way.map((p) => p.at[1])), rise = d.y - low, { half, n, first, deep } = STEPS;
   return (b) => b.walls.at([f.left[0] + Math.cos(t) * d.at, d.y, f.left[1] - Math.sin(t) * d.at], turnOf(f), () => {
-    const s = b.walls; front(s, { leaves: door.leaves ?? 'old', open: door.open });
-    if (!door.open) s.box([-1.3, 0, -.6], [1.3, 3, -.5], DARK); else {
+    const s = b.walls; front(s, door.hall ? {} : { leaves: door.leaves ?? 'old', open: door.open });
+    if (door.hall) hall(s); else if (!door.open) s.box([-1.3, 0, -.6], [1.3, 3, -.5], DARK); else {
       // the hall as far as one sees into it: red walls, a dark ceiling, a curtain at its back and a lamp
       const back = -2.6; s.box([-1.7, 0, back - .1], [1.7, 3.1, back], DARK); for (const a of [-1, 1]) s.box([a < 0 ? -1.7 : 1.6, 0, back], [a < 0 ? -1.6 : 1.7, 3.1, -.1], RED); s.box([-1.7, 3, back], [1.7, 3.1, -.1], DARK); s.box([-1.7, -.1, back], [1.7, 0, -.08], { scan: 'wood-planks', tint: [.5, .32, .2], grime: .5 });
       for (let i = 0; i < 12; i++) s.box([-1.56 + i * .26, .02, back + .02], [-1.3 + i * .26, 2.7, back + .1 + .05 * (i % 2)], { scan: 'plain', tint: i % 2 ? [.3, .02, .025] : [.2, .014, .02] }); s.lamp({ at: [0, 2.4, -1.4], colour: WARM_LIGHT, power: 20, reach: 6, kind: 'lamp' });
