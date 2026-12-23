@@ -142,6 +142,8 @@ const PUSHED = 0.96, BALL = 0.08;
 /** and how fast one that comes down out of his stride stops going with him, a sixtieth of a second */
 const STAYS = 0.72;
 /** how far he leans into a run in to somebody, at the full speed of it (rad), and that speed (m/s) */
+/** faster than this (m/s) a clip that `runs` leaves him the legs he is running on */
+const RUNS = 1.4;
 const LEANS = [0.3, 14] as const;
 /** when in a blow the hips are lowest and furthest: from the hit until he gets up */
 const LUNGE = [1, 1.3, 1.6, 1.9, 2.2] as const;
@@ -196,6 +198,7 @@ export class Animator {
   private readonly living: Life = { hand: [0, 0, 0], blade: [0, 0], trunk: [0, 0], lean: 0, off: [0, 0, 0], shrug: 0 };
   /** the blow he is in, or is coming out of: its phase, how long since it was let go (s), and how fast its phase then runs on */
   /** `pace`: phases a second, as the fight last ran it */
+  /** 0 to 1: how far his hips and feet are the run's under a clip that `runs` */ private runsNow = 0;
   private blow: { clip: Blow; name: string; u: number; out: number; pace: number; /** how far forward his hips were last shown (m) */ ahead: number } | null = null;
   /** the pose last shown, the pose a change began from, and how long that has to go (s) */
   private wasInBlow = false; private cut = 0;
@@ -361,7 +364,8 @@ export class Animator {
     const moving = speed > 0.3 && !seated;
     // (seated, the feet are put where a sitter's are, further down; a startled cower holds both feet in place)
     const marked = m === 'cower' && st.contact?.stance;
-    const inBlow = !!this.blow && !this.blow.out && onGround;
+    const runs = !!this.blow?.clip.runs && this.blow.u < 1 && speed > RUNS; this.runsNow = damp(this.runsNow, runs ? 1 : 0, 16, dt);
+    const inBlow = !!this.blow && !this.blow.out && onGround && !runs;
     if (this.wasInBlow && !inBlow) for (const sd of SIDES) { const f = this.feet[sd]; f.catch = 0; if (!f.planted) { f.u = 0; f.dur = 0.18; f.lift = 0.03 * s; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.ox = f.x - st.pos.x; f.oz = f.z - st.pos.z; } }
     this.wasInBlow = inBlow;
     if (inBlow) this.blowFeet(dt, st, this.blow!, gnd); else if ((seated && !marked) || stiff) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
@@ -604,7 +608,8 @@ export class Animator {
       const b = this.blow, w = b.out ? 1 - ss(0, speed > 0.3 ? BLEND.run : BLEND.out, b.out) : 1, q = this.tmp.copy(p);
       poseBlow(b.clip, b.u, q, S);
       q.hips.y += this.land;
-      p.lerp(q, w, 0); p.hips.lerp(q.hips, w); p.hipsRot.lerp(q.hipsRot, w);
+      // (his hips are the run's as long as his feet are: his back turns so much further, and his hands stay where the clip has them)
+      const own = w * (1 - this.runsNow), turn = (q.hipsRot.y - p.hipsRot.y) * (w - own); p.lerp(q, w, 0); p.hips.lerp(q.hips, own); p.hipsRot.lerp(q.hipsRot, own); p.spine.y += turn * 0.5; p.chest.y += turn * 0.5;
       b.ahead = p.hips.z;
       // (running in he has his weight before him; by the hit he is over his front foot, and as the clip has him)
       this.leans = damp(this.leans, clamp((speed - 4) / (LEANS[1] - 4), 0, 1) * (1 - ss(0.55, 0.95, b.u)) * w, 22, dt);
