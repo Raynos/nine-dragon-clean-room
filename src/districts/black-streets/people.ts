@@ -2,6 +2,7 @@
 // that is allowed (card.ts, known). Whoever walks has a lamp in the hand; whoever sits has put one down (left.ts). Data only; an id never changes.
 import type { Vec } from '../../core/hook';
 import type { Does, Goes, People, Stands } from '../../zone/people';
+import { card } from './card';
 import { city, turnOf } from './where';
 
 const RAD = Math.PI / 180, at = (n: number, x: number, z: number): Vec => { const [a, y, b] = city(n, x, z, 0.03); return { x: a, y, z: b }; };
@@ -14,6 +15,8 @@ const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}):
 
 export const people: People = {
   stands: [
+    // whom one speaks to: the trader behind his table, and who gives work
+    { id: 'trader-keeper', ...card.spots['shop-keeper']!, does: 'sell', role: 'vendor', dry: true, voice: 'shop' }, stand('work', 12, 1.35, 0.55, -96, { does: 'talk', voice: 'tiles' }),
     // at the tables that were laid: two over the river, one inside, one alone
     sits('table-host', 10, 2.25, 2.8, 90, 'chats', { voice: 'tiles' }), sits('table-guest', 10, 4.18, 2.65, -84, 'cup', { voice: 'granny' }),
     sits('eats', 9, 3.75, -2.2, 86, 'eat', { voice: 'porter' }), sits('opposite', 9, 5.68, -2.35, -84, 'hears', { voice: 'shop' }), sits('alone', 11, 3.65, -2.1, 90, 'cup', { voice: 'granny' }),
