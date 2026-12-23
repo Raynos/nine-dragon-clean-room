@@ -69,7 +69,7 @@ const GLOWS = [[1, .5, .18], [1, .62, .3], [.55, .8, 1], [1, .38, .14]] as const
 const PAINTER = { s: 7.1, high: 2.85, lamp: [7.05, 2.12, .62] } as const;
 const stall = (b: Block): void => {
   b.draw('awning', spot(PAINTER.s, .06, PAINTER.high), ALONG.turn, { seed: 12, wide: 3.6, reach: 1.45, cloth: 'teal' }); const [s, up, q] = PAINTER.lamp, w = b.walls;
-  w.at(spot(0, 0), ALONG.turn, () => { w.tube([[s, up + .5, .04], [s, up + .56, q * .6], [s, up + .3, q], [s, up + .14, q]], .014, IRON, 5); w.tube([[s, up, q], [s, up + .14, q]], .15, SHADE, 10, true); w.tube([[s, up - .06, q], [s, up + .02, q]], .045, { scan: 'plain', tint: [1, .76, .46], glow: .9 }, 8, true); w.lamp({ at: [s, up - .14, q + .05], colour: [1, .74, .46], power: 30, reach: 5, kind: 'lamp' }); });
+  w.at(spot(0, 0), ALONG.turn, () => { w.tube([[s, up + .5, .04], [s, up + .56, q * .6], [s, up + .3, q], [s, up + .14, q]], .014, IRON, 5); w.tube([[s, up, q], [s, up + .14, q]], .15, SHADE, 10, true); w.tube([[s, up - .06, q], [s, up + .02, q]], .045, { scan: 'plain', tint: [1, .76, .46], glow: .9 }, 8, true); w.lamp({ at: [s, up - .14, q + .05], colour: [1, .74, .46], power: 17, reach: 4, kind: 'lamp' }); });
 };
 const own = (b: Block, down: boolean): void => {
   const w = b.walls, on = (s: number, q: number, up: number): V3 => { const [x, y, z] = spot(s, q, up); return [x, y, z]; };
@@ -149,10 +149,10 @@ const LANE_ROCK: Face = {
 };
 
 /** The kit's two strong lamps over the middle of the way washed the theatre's wall in one flat orange. Here they are weaker and paler, and the small ones on the
- *  wall itself brighter and shorter: a warm pool under each, and dark plaster between them */
+ *  wall itself short: a warm pool under each, and dark plaster between them. (At 34 and 5 m, with the two of the great sign at 60, the pools ran into one white wall) */
 const pools = (lamps: readonly Lamp[]): Lamp[] => lamps.map((l): Lamp => {
-  if (l.power > 100) return { ...l, power: 40, colour: [1, .82, .64] };
-  const dx = l.at[0] - ALONG.at[0], dz = l.at[2] - ALONG.at[1], q = dx * ALONG.out[0] + dz * ALONG.out[1]; return l.power === 20 && l.reach === 7 && q < .8 ? { ...l, power: 34, reach: 5, colour: [1, .75, .5] } : l;
+  if (l.power > 100) return { ...l, power: 20, colour: [1, .8, .6] }; if (l.kind === 'sign' && l.power === 60) return { ...l, power: 26 };
+  const dx = l.at[0] - ALONG.at[0], dz = l.at[2] - ALONG.at[1], q = dx * ALONG.out[0] + dz * ALONG.out[1]; return l.power === 20 && l.reach === 7 && q < .8 ? { ...l, power: 17, reach: 3.8, colour: [1, .66, .36] } : l;
 });
 
 /** does the theatre lie there? The worker is told what is finished, as the page is */
