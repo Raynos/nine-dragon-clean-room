@@ -50,13 +50,15 @@ export function lacks(d) {
   return [open, end];
 }
 /** Can somebody who is led on as far as mission `last` meet this side story? `quest`: its file in story/quests; `reach`: the mission after which one can get to its place, null: never.
- *  Asked of every moment up to there: between two missions, and in one before its first step and after its last */
+ *  Asked of every moment up to there: between two missions, and in one before its first step and after its last.
+ *  `inside`: the missions that are played in the city. No side story waits for another one (`elsewhere` in src/zone/quests.ts): it opens at its level. Left out: all of them are */
 const num = (m) => Number(/^m(\d+)$/.exec(m)?.[1] ?? 99);
-export function met(quest, reach, last) {
+export function met(quest, reach, last, inside = null) {
+  const grown = (m) => !!inside && num(m) < 99 && !inside.includes(m);
   if (reach === null) return false;
   for (let k = reach; k <= last; k++) for (const [on, past] of [[0, 0], [k + 1, 0], [k + 1, k + 1]]) {
-    if (on > last) continue; const now = { done: (m) => num(m) <= k, on: (m) => num(m) === on, past: (m) => num(m) <= Math.max(k, past), chose: () => null, late: () => false, level: () => 20, flag: () => false };
-    if (holds(quest.opens, now) && !(quest.until && quest.until !== 'never' && holds(quest.until, now))) return true;
+    if (on > last) continue; const is = (g) => ({ done: (m) => g(m) || (!grown(m) && num(m) <= k), on: (m) => g(m) || (!grown(m) && num(m) === on), past: (m) => g(m) || (!grown(m) && num(m) <= Math.max(k, past)), chose: () => null, late: () => false, level: () => 20, flag: () => false });
+    /* (it opens as if such a mission were over, but it is never too late because of one) */ if (holds(quest.opens, is(grown)) && !(quest.until && quest.until !== 'never' && holds(quest.until, is(() => false)))) return true;
   }
   return false;
 }
@@ -67,10 +69,11 @@ export function ends(quest) {
   return ways.map((w) => { const now = { done: () => false, on: () => true, past: () => false, chose: (_, id) => w[id] ?? null, late: () => false, level: () => 20, flag: () => false }; return { by: Object.values(w).join(' + '), waits: Math.max(0, ...steps.filter((x) => x.waits && holds(x.only, now)).map((x) => num(x.waits.done))) }; });
 }
 /** the last lines: how many side stories there are, how many of them a player can meet, and how many he can finish */
-export function tales(stories, last) {
-  const name = (all) => all.map((x) => x.quest.id).join(', ') || 'none', open = stories.filter((x) => x.built && !x.untried), today = open.filter((x) => met(x.quest, x.reach, last)), not = open.filter((x) => !today.includes(x)), shut = stories.filter((x) => x.untried), can = (x) => ends(x.quest).filter((w) => w.waits <= last), whole = today.filter((x) => can(x).length), half = today.filter((x) => !can(x).length);
-  const but = (x) => { const late = ends(x.quest).filter((w) => w.waits > last); return x.quest.id + (late.length ? ` (not with the choice ${late.map((w) => `"${w.by}", which waits for mission ${w.waits}`).join(', ')})` : ''); };
-  return [`Side stories: ${stories.length} written, ${open.length} open to players. Players are led on as far as mission ${last}, and can meet ${today.length} of them today; ${whole.length} can be finished today.`,
+export function tales(stories, last, inside = null) {
+  const comes = (w) => (inside ? !w || inside.includes(`m${w}`) : w <= last);
+  const name = (all) => all.map((x) => x.quest.id).join(', ') || 'none', open = stories.filter((x) => x.built && !x.untried), today = open.filter((x) => met(x.quest, x.reach, last, inside)), not = open.filter((x) => !today.includes(x)), shut = stories.filter((x) => x.untried), can = (x) => ends(x.quest).filter((w) => comes(w.waits)), whole = today.filter((x) => can(x).length), half = today.filter((x) => !can(x).length);
+  const but = (x) => { const late = ends(x.quest).filter((w) => !comes(w.waits)); return x.quest.id + (late.length ? ` (not with the choice ${late.map((w) => `"${w.by}", which waits for mission ${w.waits}`).join(', ')})` : ''); };
+  return [`Side stories: ${stories.length} written, ${open.length} open to players. ${inside ? `Missions in the city: ${inside.join(', ') || 'none'}. Players` : `Players are led on as far as mission ${last}, and`} can meet ${today.length} of them today; ${whole.length} can be finished today.`,
     `  Can be finished: ${whole.map(but).join(', ') || 'none'}.`, ...(half.length ? [`  Can be met, and stop on the way: ${half.map((x) => `${x.quest.id} (its last part waits for mission ${Math.min(...ends(x.quest).map((w) => w.waits))})`).join(', ')}.`] : []),
     ...(not.length ? [`  Open, but nobody can meet them yet: ${name(not)}.`] : []), ...(shut.length ? [`  In the game, but still shut (untried): ${name(shut)}.`] : [])].join('\n');
 }
@@ -153,7 +156,7 @@ async function read(n, last, text, bare) {
 /** `bare`: only what stands on the cards, charts and zones, in half the time */
 export async function count(asked, bare = false) {
   const { runnerImport } = await import('vite'), has = (path) => existsSync(join(HOME, path)), text = (path) => (has(path) ? readFileSync(join(HOME, path), 'utf8') : '');
-  const seen = /\bSEEN\b[^=]*=\s*\[([^\]]*)\]/.exec(text('pages/one/missions.ts'))?.[1].match(/\d+/g); if (!seen) throw new Error('pages/one/missions.ts no longer says in SEEN how far players are led'); const last = Math.max(...seen.map(Number)), after = asked ?? last;
+  const seen = /\bSEEN\b[^=]*=\s*\[([^\]]*)\]/.exec(text('pages/one/missions.ts'))?.[1].match(/\d+/g); if (!seen) throw new Error('pages/one/missions.ts no longer says in SEEN how far players are led'); const last = Math.max(...seen.map(Number)), after = asked ?? last, inside = /\bINSIDE\b[^=]*=\s*\[([^\]]*)\]/.exec(text('pages/one/missions.ts'))?.[1].match(/m\d+/g) ?? [];
   const mine = { name: 'bar', enforce: 'pre', /* (some of a story's files bring a style sheet, which only a page can read) */ resolveId: (id) => (id === 'virtual:bar' ? '\0bar.js' : /\.css(\?|$)/.test(id) ? '\0none.js' : undefined), load: (id) => (id === '\0none.js' ? 'export default "";' : id === '\0bar.js' ? `${READER}\nexport const answer = await read(${Number(after)}, ${last}, ${JSON.stringify(text('src/districts/dragon-gate/look.ts'))}, ${!!bare});` : undefined) };
   const { module } = await runnerImport('virtual:bar', { root: HOME, configFile: false, logLevel: 'silent', plugins: [mine] }), { cards, wrong, tales: stories } = module.answer;
   let share = null;
@@ -163,17 +166,17 @@ export async function count(asked, bare = false) {
     const head = HEADS[d.number], part = text(`src/zone/open/${head}.ts`); d.head = !head ? null : part && !/\bclosed: true\b/.test(part) && d.marks.includes(head) ? 'open' : part ? 'closed' : has(`src/foes/bosses/${head}.ts`) ? 'rules' : has(`src/foes/bosses/${head}-body.ts`) ? 'body' : 'none'; delete d.marks;
     if (has(`districts/${d.id}/share.json`)) { share ??= { ...await import('../shares.mjs'), ...await import('../../src/zone/share.ts') }; const { shares, known } = await share.look(), s = shares.find((x) => x.id === d.id); if (s) d.share = Object.values(share.missing(s, known)).flat(); }
   }
-  return { cards, wrong, after, stories, last };
+  return { cards, wrong, after, stories, last, inside };
 }
 
 if (import.meta.main) {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' }, after: { type: 'string' } } }), { cards, wrong, after, stories, last } = await count(values.after && Number(values.after)), strange = positionals.filter((id) => !cards.some((d) => d.id === id));
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' }, after: { type: 'string' } } }), { cards, wrong, after, stories, last, inside } = await count(values.after && Number(values.after)), strange = positionals.filter((id) => !cards.some((d) => d.id === id));
   const some = cards.filter((d) => !positionals.length || positionals.includes(d.id));
   if (values.json) console.log(JSON.stringify(some, null, 1)); else {
     if (some.length) console.log(`After mission ${after}, with the open edits of this folder.\n\n${some.map(sheet).join('\n\n')}\n\n${NOT}`);
     if (some.length > 1) console.log(`Open, and nobody can get there: ${some.filter(cutOff).map((d) => (d.reach === null ? d.name : `${d.name} (before mission ${d.reach})`)).join(', ') || 'none'}.`);
     if (some.length > 1) console.log(`Nothing countable missing for "open": ${some.filter((d) => !lacks(d)[0].length).map((d) => d.name).join(', ') || 'none'}.`);
-    if (some.length > 1) console.log(tales(stories, last));
+    if (some.length > 1) console.log(tales(stories, last, inside));
     for (const w of wrong) console.log(`! missions: ${w}`);
   }
   if (strange.length) console.error(`No district is called ${strange.join(', ')}. There are: ${cards.map((d) => d.id).join(', ')}`);

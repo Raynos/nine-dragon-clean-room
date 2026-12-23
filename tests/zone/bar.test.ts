@@ -26,6 +26,11 @@ it('asks one way of two districts and no story of four, and says why', () => {
 it('names a way that a later mission opens, and does not count it', () => {
   const d = { ...full, ways: ['a'], later: ['b (after mission 17)'] }; expect(lacks(d)[0]).toEqual(['1 way in on foot']); expect(sheet(d)).toMatch(/not counted yet: b \(after mission 17\)/);
 });
+it('waits for no mission that is not played in the city yet', () => {
+  const quest = { id: 'x', opens: { done: 'm13' } }, late = { quest: { id: 'late', opens: { done: 'm3' }, steps: [{ id: 'a', waits: { done: 'm9' } }] }, built: true, untried: false, reach: 0 };
+  expect(met(quest, 0, 7)).toBe(false); expect(met(quest, 0, 7, ['m1'])).toBe(true); expect(met(quest, 0, 7, ['m1', 'm13'])).toBe(false); expect(met(quest, null, 7, [])).toBe(false); expect(met({ ...quest, until: { done: 'm14' } }, 0, 7, ['m1'])).toBe(true);
+  expect(tales([late], 7, ['m1'])).toMatch(/Missions in the city: m1\. Players can meet 1 of them today; 0 can be finished today/); expect(tales([late], 7, ['m1', 'm9'])).toMatch(/1 can be finished today/);
+});
 it('knows which side stories somebody can meet who is led on to mission 7', () => {
   const can = (opens: object, until: object | string = 'never', reach: number | null = 0) => met({ id: 'x', opens, until }, reach, 7);
   expect(can({ done: 'm7' })).toBe(true); expect(can({ done: 'm8' })).toBe(false); expect(can({ done: 'm2' }, { done: 'm9' })).toBe(true); expect(can({ on: 'm6' }, { past: ['m6', 'roof'] })).toBe(true); expect(can({ past: ['m6', 'roof'] }, { done: 'm6' })).toBe(true);
