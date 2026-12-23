@@ -14,7 +14,7 @@ import { GATE, HALF, HOIST, ROAD, SHELF, east, spot } from './where';
 
 const STONE: Paint = { scan: 'paving-slabs', tint: [.74, .7, .66], wet: .5, grime: .5 }, YARDS: Paint = { scan: 'paving-slabs', tint: [.56, .5, .44], wet: .45, grime: .75 }, KERB: Paint = { scan: 'concrete-stained', tint: [.95, .9, .84], wet: .4, grime: .6 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .56, .52], wet: .6, grime: .8 };
 /** four tones of the road's slabs, block by block */
-const TONES = [[.88, .8, .71], [.97, .9, .81], [.81, .78, .75], [1.04, .97, .86]] as const;
+const TONES = [[.86, .77, .67], [1.02, .94, .83], [.74, .74, .8], [1.16, 1.07, .93]] as const;
 /** where feet have worn the road paler and smooth: how far out, and half how wide. (Nothing on wheels climbs here) */
 const FEET = [[-2.1, .62], [.55, .62]] as const;
 /** the road's stones are this much smaller than the scan has them */
@@ -27,7 +27,7 @@ export function paving(wet: Shape, FROM = START, TO = END, deep = (a: number): n
     for (let q = -HALF; q < HALF - .01; q += 2) {
       const tone = TONES[Math.floor(r() * TONES.length)]!, damp = .35 + r() * .3;
       // (in strips of half a metre, so that a trodden way begins and ends softly)
-      for (let e = q; e < q + 1.99; e += .5) { const t = Math.max(0, ...feet.map(([m, w]) => 1 - Math.max(0, Math.abs(e + .25 - m) - w * .4) / w)), k = 1 + .1 * t; wet.quad(at(a, e + .5, ROAD + .012), at(b, e + .5, ROAD + .012), at(b, e, ROAD + .012), at(a, e, ROAD + .012), { ...STONE, tint: [tone[0] * k, tone[1] * k, tone[2] * k], wet: damp * (1 - .5 * t), grime: .6 - .25 * t }, { uv: [[u, e + .5], [u + step, e + .5], [u + step, e], [u, e]].map(([x, y]) => [x! * FINE, y! * FINE] as const) }); }
+      for (let e = q; e < q + 1.99; e += .5) { const t = Math.max(0, ...feet.map(([m, w]) => 1 - Math.max(0, Math.abs(e + .25 - m) - w * .4) / w)), k = 1 + .17 * t; wet.quad(at(a, e + .5, ROAD + .012), at(b, e + .5, ROAD + .012), at(b, e, ROAD + .012), at(a, e, ROAD + .012), { ...STONE, tint: [tone[0] * k, tone[1] * k, tone[2] * k], wet: damp * (1 - .65 * t), grime: .6 - .25 * t }, { uv: [[u, e + .5], [u + step, e + .5], [u + step, e], [u, e]].map(([x, y]) => [x! * FINE, y! * FINE] as const) }); }
     }
     wet.quad(at(a, -HALF - .26, ROAD + .03), at(a, -HALF, ROAD + .03), at(b, -HALF, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: 0, v0: u }); wet.quad(at(b, -HALF - .26, SHELF), at(a, -HALF - .26, SHELF), at(a, -HALF - .26, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: u });
     for (let q = -HALF - .26; q > -back; q -= 2.4) wet.quad(at(a, q, SHELF + .03), at(b, q, SHELF + .03), at(b, q - 2.4, SHELF + .03), at(a, q - 2.4, SHELF + .03), YARDS, { u0: u + 7, v0: q });

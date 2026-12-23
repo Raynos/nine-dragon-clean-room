@@ -33,12 +33,12 @@ export function byHand(b: Block): void {
   for (const [a, q, turn, cans] of [[-72.2, 2.5, 8, 0], [-79.8, 2.7, 4, 1], [-66.6, -5.3, 12, 1]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 5 + 990), cans: !!cans }));
   b.at(spot(-74.3, 3.35, .02), east(-74.3) + 180, () => poleRack(s, 1741, 11)); b.at(spot(-70.9, -5.2, .03), east(-70.9), () => sacks(b, { wide: 3, high: 5, seed: 1467 }));
   for (const o of BOARDS) b.at(spot(o.s, -8.35, .03), east(o.s), () => board(s, o));
-  // over the road and at the fronts hangs what they wore yesterday, and green from the sills
-  for (const [a0, up, a1, to, seed] of [[-57.4, 9.2, -61.4, 4.55, 811], [-78, 8.4, -80.6, 4.55, 824], [-97, 9, -92.4, 4.55, 838]] as const) { const p = spot(a0, -8.3, up), q = spot(a1, 3.72, to); b.draw('line', p, 0, { seed, to: [q[0] - p[0], q[1] - p[1], q[2] - p[2]] }); }
+  // along the fronts hangs what they wore yesterday (the sky over the gorge stays free), and green from the sills
+  for (const [a0, a1, up, seed] of [[-58.6, -63.6, 7.4, 811], [-76.2, -81.4, 8.4, 824], [-91.6, -97.4, 7.6, 838]] as const) { const p = spot(a0, -7.3, up), q = spot(a1, -7.3, up + .2); b.draw('line', p, 0, { seed, to: [q[0] - p[0], q[1] - p[1], q[2] - p[2]] }); for (const [a, h] of [[a0, up], [a1, up + .2]] as const) s.tube([spot(a, -8.5, h - .1), spot(a, -7.25, h)], .022, IRON, 5, true); }
   for (const [a0, up, wide, seed] of [[-52.2, 7.4, 2.8, 841], [-68.6, 6.6, 2.4, 846], [-85.4, 7, 3, 853], [-94.6, 6.4, 2.6, 859]] as const) b.draw('washing', spot(a0, -8.3, up), east(a0), { seed, wide });
   for (const [a0, up, wide, high, seed] of [[-55.6, 6.2, 1.8, 1.7, 861], [-63.8, 7.8, 1.4, 2.2, 866], [-72.6, 6, 2.2, 1.5, 871], [-76.8, 8.6, 1.6, 2, 877], [-81.6, 6.3, 1.5, 1.8, 882], [-90.4, 8.2, 2.2, 2.4, 888], [-98.2, 6.6, 1.7, 1.6, 893]] as const) b.draw('climber', spot(a0, -8.3, up), east(a0), { seed, wide, high });
-  // two corners where they rest: a large one on the bench at the railing, a small one behind those who eat
-  b.at(spot(-83.6, 3.05, .02), east(-83.6) + 180, () => rests(s, 1811, 7, 1)); b.at(spot(-84.9, 3.62, .02), east(-84.9) + 180, () => poleRack(s, 1822, 7));
+  // two corners where they rest: a large one at the railing, in view of all who come in from the hall, a small one behind those who eat
+  b.at(spot(-51.3, 2.95, .02), east(-51.3) + 180, () => rests(s, 1811, 7, 1)); b.at(spot(-52.3, 3.6, .02), east(-52.3) + 180, () => poleRack(s, 1822, 7));
   b.at(spot(-65.9, -7.6, .03), east(-65.9), () => rests(s, 1833, 5, 2));
   // the road stops here, under a lamp of its own
   b.draw('lampPost', spot(-104.8, -8.2, .03), east(-104.8) + 90, { seed: 77, open: true }); s.lamp({ at: spot(-104.8, -7.4, 3.6), colour: [1, .72, .42], power: 90, reach: 14, kind: 'lamp' });
@@ -56,7 +56,7 @@ const within = (name: Hand[0], x: number, side: number, turn = 0, up = 0): Hand 
 export const HANDS: readonly Hand[] = [
   // they eat before the first house, and rest on the benches opposite
   ...table(-54.5, -6.2, [.2, 1.8, 3.4, 5]), ...table(-58.2, -5.9, [.9, 2.9, 4.9]), ['soup-boiler', -55.9, -7.9, 0], ['steamer', -60.9, -7.9, 10], ['steamer', -60.9, -7.9, 30, .2], ['altar', -62.6, -8, 0], ['kumquat-pot', -63.4, -8, 0],
-  ['market-bench', -60.6, 3.1, 180], ['market-bench', -69.8, 3.1, 180], ['market-bench', -73.4, -7.6, 0], ['market-bench', -82.5, 3.1, 180], ['back-basket', -74.4, -7.6, 0], ['jute-sack', -76.2, -7.4, 40], ['camellia-pot', -77.4, -7.7, 0], ['tea-counter', -90, -6.9, 0], ['kumquat-pot', -92.2, -7.7, 0], ...table(-86.4, -6, [.1, 1.7, 3.3, 4.8]), ['folding-chair', -98.4, -6.9, 40], ['folding-chair', -99.2, -7.2, 80], ['rice-jar', -97.4, -7.8, 0],
+  ['market-bench', -60.6, 3.1, 180], ['market-bench', -69.8, 3.1, 180], ['market-bench', -73.4, -7.6, 0], ['stool', -53.6, 2.2, 20], ['stool', -52.3, 1.95, 70], ['market-bench', -83.4, 3.1, 180], ['back-basket', -74.4, -7.6, 0], ['jute-sack', -76.2, -7.4, 40], ['camellia-pot', -77.4, -7.7, 0], ['tea-counter', -90, -6.9, 0], ['kumquat-pot', -92.2, -7.7, 0], ...table(-86.4, -6, [.1, 1.7, 3.3, 4.8]), ['folding-chair', -98.4, -6.9, 40], ['folding-chair', -99.2, -7.2, 80], ['rice-jar', -97.4, -7.8, 0],
   // half way down
   ['loading-basket', -71, 3, 20], ['freight-crate', -68, 3.2, 0], ['freight-crate', -68, 3.2, 8, .41], ['hamper', -73.2, 3.1, 10], ['jute-sack', -67.4, 2.9, 30], ['rice-tub', -78.8, 3.2, 0], ['rice-tub', -79.3, 3.3, 0], ['jar-crate', -81, 3.2, 10], ['jar-crate', -81, 3.2, -6, .28], ['back-basket', -65.4, -5.4, 30],
   // in the hall: loads stacked for the morning, slings and a hoist by the shutters, and a free lane down the middle

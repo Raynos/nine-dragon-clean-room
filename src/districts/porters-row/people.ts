@@ -29,6 +29,8 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[]; crow
     stand('talk-1', -79.2, 2.9, ROCK, 'tells', 'watcher', PORTER), stand('talk-2', -80, 1.9, OUT, 'hears', 'watcher', PORTER), stand('mid-1', -70.4, 1.7, NORTH, 'tells', 'watcher', PORTER), stand('mid-2', -69.2, 1.9, SOUTH, 'hears', 'watcher', PORTER), stand('mid-3', -72, -4.6, OUT, 'crate', 'vendor', PORTER),
     // once the water is free again they come for it
     { ...stand('water-1', -79.2, 1.6, OUT, 'up', 'customer', PORTER), beaten: ['west-market.cans', 60] as const }, { ...stand('water-2', -80.6, 1.5, OUT, 'haggles', 'customer', PORTER), beaten: ['west-market.cans', 60] as const },
+    // two have put down their cans at the railing and rest, before the first stall
+    stand('rests-1', -53.6, 2.2, ROCK, 'cup', 'sitter', PORTER), stand('rests-2', -52.3, 1.95, ROCK - 40, 'tells', 'sitter', PORTER),
     stand('looks-out', -92.6, 3.35, OUT, 'rail', 'watcher'), stand('shoes', -70.2, -7.2, OUT, 'calls', 'vendor'),
   ],
   rounds: [
