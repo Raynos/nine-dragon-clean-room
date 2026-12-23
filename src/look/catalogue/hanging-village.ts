@@ -9,6 +9,8 @@
 // Origin: the middle of the foot, front to +z. From their top hang `rope-hank` (on a peg), `pulley-block` (its ring), `hand-winch` (the top of its two beams),
 // `carry-basket` (its ring), `food-safe` (four irons) and `dried-fish-bar`; all of them are closed below. The rope of `hand-winch` ends at [.12, -.6, .1].
 // The wheel's cords end at the front, z .3. `bamboo-bundle` lies along x; the handles of `wheelbarrow` look to -x.
+// `rope-pegs` (1 x 1.4 m) goes on a wall, `rope-hank-tall` (1.7 m) hangs from a beam, `blown-wash` (5.5 m) has its line's two ends at its top, .71 over its foot,
+// and blows to +x; those three are out of tools/look/catalogue/well.py.
 // Far off, the flat forms have 50 to 310 triangles. Heavy ones near: street-shrine 5,400, kettle 3,600, cistern 2,500, bird-cage 2,500, cane-chair 2,100.
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './hanging-village.bin?url';

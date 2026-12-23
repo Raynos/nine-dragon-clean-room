@@ -28,5 +28,8 @@
   {"name": "street-shrine", "pack": "ultra-temple-street-bell-of-first-rain-v2", "file": "models__first-rain-mid.glb", "triangles": [3000], "most": 256},
   {"name": "offering", "pack": "ultra-temple-street-four-blessings-offering-v2", "file": "models__four-blessings-offering-mid.glb", "triangles": [1200], "most": 128},
   {"name": "buckets", "pack": "ultra-garnet-bucket-brick-v2", "file": "models__garnet-nested-buckets-far.glb", "triangles": [1400], "most": 128, "words": {"atlas": [{"clear": [0.335, 0.335, 0.665, 0.665], "like": [0.04, 0.05, 0.3, 0.28]}]}, "turn": [{"from": [30, 70], "to": 46, "sat": 0.45, "val": 0.8}, {"from": [150, 215], "to": 178, "sat": 0.45, "val": 0.8}, {"from": [0, 22], "to": 12, "sat": 0.6, "val": 0.8}]},
-  {"name": "dried-fish-bar", "pack": "things", "file": "dried_fish_bar.glb", "triangles": [900], "sharp": "^fish|^dial|^slate", "most": 256, "hang": true}
+  {"name": "dried-fish-bar", "pack": "things", "file": "dried_fish_bar.glb", "triangles": [900], "sharp": "^fish|^dial|^slate", "most": 256, "hang": true},
+  {"name": "rope-pegs", "pack": "things", "file": "rope_pegs.glb", "triangles": [1346], "most": 128, "sharp": "^q_", "mosts": {"q_(straw|blue_rope)": 192, "q_": 96}, "wall": true},
+  {"name": "rope-hank-tall", "pack": "things", "file": "rope_hank_tall.glb", "triangles": [652], "most": 128, "sharp": "^q_", "mosts": {"q_(sail|shirt|straw|blue_rope)": 192, "q_": 96}, "hang": true},
+  {"name": "blown-wash", "pack": "things", "file": "blown_wash.glb", "triangles": [416], "most": 128, "sharp": "^q_", "mosts": {"q_(sail|shirt|straw|blue_rope)": 192, "q_": 96}}
 ] }
