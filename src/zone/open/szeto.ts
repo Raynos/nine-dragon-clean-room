@@ -23,7 +23,7 @@ export function placeOf({ at, facing }: Mark): { forge: Vec; beams: Vec[]; ahead
 const views = new WeakMap<object, { view: RivetView; rivets: Parameters<RivetView['draw']>[1]; fire: number }>();
 export default worldBoss({
   learns: { rivet: 'One dot goes up and drops back a little: that is the throw. Slide out of its line.', high: 'Turn the high rivet aside with the blade; it flies where you lean.', low: 'Jump the rivet at your feet.', dark: 'Parry what comes out of the steel, leaning to where you heard her boots.', tongs: 'Close to her come the tongs: parry them, then cut.' },
-  id: ID, name: 'Szeto', closed: true, body: SZETO_HEAD_BODY, reach: 3, greets: true, floor: [24, 0.9], near: 45, left: { m: 34, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  id: ID, name: 'Szeto', body: SZETO_HEAD_BODY, reach: 3, greets: true, floor: [24, 0.9], near: 45, left: { m: 34, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   // her fire burns there with or without her: it has never been out
   ground(o, mark) {
     const has = { view: new RivetView(o.game.scene, placeOf(mark).forge), rivets: [] as Parameters<RivetView['draw']>[1], fire: 1 }; views.set(o, has); o.game.scene.add(has.view.group);

@@ -1,9 +1,8 @@
-// Szeto on her gantry (src/zone/open/szeto.ts), who stays shut until somebody has fought her on the page: for this walk alone she is there. By real keys, with the slow hand of
+// Szeto on her gantry (src/zone/open/szeto.ts), open since 23 December 2026. By real keys, with the slow hand of
 // by-a-slow-hand.mjs, up to three goes, at her own level. First he goes to her on foot from the travel stop: down the steel stair (src/districts/sparrow-town/way-down.ts), in by the
 // flap, round the three gaps in her deck, and out again and up.
 import { bout, whole } from './by-a-slow-hand.mjs';
 export const save = 'after-mission-6', as = { level: 15, coins: 300 }, brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'];
-export const sets = [['src/zone/open/szeto.ts', 'closed: true, ', '']];
 /** the street's own metres (src/districts/sparrow-town/where.ts): along it to the south, out to the drop */
 const LEAN = 1.93 * Math.PI / 180, spot = (s, q) => [190.95 + Math.sin(LEAN) * s - Math.cos(LEAN) * q, 189 + Math.cos(LEAN) * s + Math.sin(LEAN) * q];
 export default [
