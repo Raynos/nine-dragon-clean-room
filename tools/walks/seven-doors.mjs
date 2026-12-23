@@ -2,7 +2,7 @@
 // Mr Fu's and hung; the goodnight through the door, or the ribbon; and who stands there when the page is opened again. By script: the save, where he begins, and the story taken back.
 import { lastFlight, said } from '../last-flight.mjs';
 
-export const save = 'after-mission-2', url = '?city=city&stories=all', as = { level: 4, coins: 100 };
+export const save = 'after-mission-2', url = '?city=city', as = { level: 4, coins: 100 };
 const { now, until, hears, holds, uses, goes, answers, beats, comes, paid, UP } = lastFlight({ id: 'seven-doors', asks: 'bolt', camp: 'seven-doors-lenders', stands: [0, 0, -3] });
 const plays = (key, what) => async (w) => {
   if (!(await comes(w))) return; let v = await until(w, (q) => q.shown.includes('gallery-neighbour'), 40); if (!w.check('she waits by her gap', v.shown.includes('gallery-neighbour'), said(v))) return; const was = v;

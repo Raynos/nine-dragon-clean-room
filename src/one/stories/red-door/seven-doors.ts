@@ -163,7 +163,7 @@ const holds = (t: Tools, id: string, word: string, secs: number, at: Vec, each: 
 };
 
 export const story: Story = {
-  inside: true, untried: true, rests: ['red-door.tower'], quest: 'seven-doors', giver: 'gallery-neighbour', apart: ['a-place-in-the-queue'], kept: 'She’ll be back when the stairs are clear',
+  inside: true, rests: ['red-door.tower'], quest: 'seven-doors', giver: 'gallery-neighbour', apart: ['a-place-in-the-queue'], kept: 'She’ll be back when the stairs are clear',
   roles: {
     'gallery-neighbour': { face: 'neighbour', seed: 3011, params: { height: 1.58, build: 0.15, muscle: 0, sex: 1, age: 50, skin: 0.42, face: { jawWidth: -0.6, fat: 0.6, brow: -0.6, browTilt: -0.3, eyeSize: 0.3, lips: 0.3, chin: -0.4 } }, outfit: wears([0.13, 0.055, 0.06], 0.62, INK, { col: [0.13, 0.125, 0.12], style: 'long', cut: 'parted' }, { scarf: { col: [0.05, 0.12, 0.11], tail: 0.15 } }) },
     tung: { face: 'tung', seed: 3032, params: { height: 1.7, build: 0.5, muscle: 0, sex: 0, age: 45, skin: 0.38 }, outfit: wears([0.055, 0.05, 0.062], 0.44, INK, { col: HAIR, style: 'short', cut: 'brushed' }, { scarf: { col: [0.2, 0.15, 0.06], tail: 0.2 } }) },
