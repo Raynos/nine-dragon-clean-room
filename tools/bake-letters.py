@@ -19,7 +19,7 @@ SIGNS = (SRC / "look/signs.ts").read_text()
 CHARS = re.compile(r"[\u3000-\u303f\u3400-\u9fff\uff01-\uff60]")
 BASE = set(map(chr, range(32, 127))) | set("·’“”–—…")
 city = set()
-for source in [*SRC.rglob("*.ts"), *SRC.rglob("*.css"), *SRC.rglob("*.json"), *(ROOT / "pages").rglob("*.ts"), *(ROOT / "pages").rglob("*.html"), *ROOT.glob("docs/v2/stack-plan.*.mjs")]:
+for source in [*SRC.rglob("*.ts"), *SRC.rglob("*.css"), *SRC.rglob("*.json"), *(ROOT / "pages").rglob("*.ts"), *(ROOT / "pages").rglob("*.html"), *ROOT.glob("docs/v2/stack-plan.*.mjs"), *(ROOT / "story").rglob("*.json")]:
     city.update(CHARS.findall(source.read_text()))
 brush = set("升")
 for sign in re.findall(r"\{ id: [^{}]+\}", SIGNS):
