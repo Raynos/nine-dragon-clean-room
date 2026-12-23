@@ -73,10 +73,10 @@ export function over(s: Shape, s0: number, roof: number): void {
 
 /** On the roof where one waits (its own frame, as in ends.ts): an enamel plate with the line's way drawn on it, and bands on the two front posts */
 export function shelter(s: Shape): void {
-  s.at([-.86, 2.93, .15], -90, () => {
-    s.box([-1.1, 0, 0], [1.1, .55, .03], BLUE, { bevel: .012 }); for (const y of [.02, .515]) s.box([-1.08, y, .03], [1.08, y + .015, .034], WHITE); for (const x of [-1.08, 1.065]) s.box([x, .02, .03], [x + .015, .53, .034], WHITE); for (const x of [-1, 1]) for (const y of [.08, .47]) can(s, [x, y - .008, .035], .018, .014, INOX, 6);
-    const way = (line: readonly (readonly [number, number])[], paint: Paint): void => { s.tube(line.map(([x, y]): V3 => [x, y, .034]), .012, paint, 5); for (const [x, y] of [line[0]!, line.at(-1)!]) { s.box([x - .042, y - .042, .03], [x + .042, y + .042, .046], paint, { bevel: .018 }); s.box([x - .02, y - .02, .046], [x + .02, y + .02, .049], BLUE); } };
-    way([[-.78, .37], [.12, .37]], WHITE); way([[-.4, .19], [.24, .19], [.42, .37], [.84, .37]], WAY); for (const x of [-.85, .85]) s.box([x - .025, .5, -.16], [x + .025, .54, .01], IRON); for (const x of [-.85, .85]) s.box([x - .025, -.09, -.05], [x + .025, .02, .0], IRON);
+  s.at([-.86, 2.92, .15], -90, () => {
+    s.box([-.74, 0, 0], [.74, .38, .025], BLUE, { bevel: .01 }); for (const y of [.014, .354]) s.box([-.725, y, .025], [.725, y + .012, .028], WHITE); for (const x of [-.725, .713]) s.box([x, .014, .025], [x + .012, .366, .028], WHITE); for (const x of [-.67, .67]) for (const y of [.055, .32]) can(s, [x, y - .006, .029], .013, .01, INOX, 6);
+    const way = (line: readonly (readonly [number, number])[], paint: Paint): void => { s.tube(line.map(([x, y]): V3 => [x, y, .028]), .009, paint, 5); for (const [x, y] of [line[0]!, line.at(-1)!]) { s.box([x - .03, y - .03, .025], [x + .03, y + .03, .037], paint, { bevel: .012 }); s.box([x - .014, y - .014, .037], [x + .014, y + .014, .039], BLUE); } };
+    way([[-.53, .25], [.08, .25]], WHITE); way([[-.27, .13], [.16, .13], [.28, .25], [.57, .25]], WAY); for (const x of [-.55, .55]) { s.box([x - .02, .34, -.16], [x + .02, .37, .01], IRON); s.box([x - .02, -.1, -.05], [x + .02, .02, 0], IRON); }
   });
   for (const z of [-1.5, 1.5]) for (const [y, paint] of [[1.2, CREAM], [1.34, RED], [1.48, CREAM]] as const) s.box([-.6, y, z - .05], [-.5, y + .139, z + .05], paint);
 }

@@ -31,3 +31,5 @@ export const BAYS: readonly { from: number; to: number; trade: Trade; shutter: n
 export const spot = (s: number, out: number, up = 0): V3 => [FRONT - out, FLOOR + up, FROM + s];
 /** a box given along the street, up and out, in the city's metres */
 export const boxAt = (s0: number, s1: number, y0: number, y1: number, out0: number, out1: number) => { const [x, y, z] = spot((s0 + s1) / 2, (out0 + out1) / 2, (y0 + y1) / 2); return { x, y, z, hx: Math.abs(out1 - out0) / 2, hy: (y1 - y0) / 2, hz: (s1 - s0) / 2 }; };
+/** the street's own frame in the city: turned by TURN about this */
+export const ORIGIN: readonly [number, number, number] = [FRONT, FLOOR, FROM];
