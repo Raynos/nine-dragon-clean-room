@@ -10,3 +10,4 @@ for f,stand in (('band',None),('under','fill_under'),('upper','fill_upper'),('ne
         if not m or not have(m): raise SystemExit(f"city.py: {f}.py is not in {HERE}, and CITY={os.environ.get('CITY') or '(not set, so band,under,upper)'} asks for it. Copy it in, or leave it out of CITY (CITY=none: only the skeleton), or ask for the simple stand-in with STANDIN=1 (under and upper only).")
         __import__(m)
 skeleton.finish()
+if all(f in only for f in ('band','under','upper')): import companylift; companylift.build()      # mission 7's lift up the gorge stands last: it holds on to roofs and roads of the other parts

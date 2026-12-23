@@ -334,7 +334,7 @@ missions, 397 with neither.
 
 Mission places still owed, by owner:
 
-- [ ] skeleton: the company lift (M7), not in the model
+- [x] skeleton: the company lift (M7), drawn in city/companylift.py, from the next city on
 - [ ] skeleton: the station (M2, 19), no floor to stand on
 - [ ] skeleton: the storm doors (M9, 19, 20), not in the model
 - [ ] skeleton: the terminus in the rock (M2, 19), not in the model
@@ -1770,6 +1770,15 @@ and 37. This is the city the open zone stands on. The tables further down are of
   in Temple Street: 283 instead of 144. In storms of their groups nothing fell in these
   tests: 0 of 2,385, 0 of 3,535, 0 of 8,631 and 0 of 1,607 blocks (core.py 61005ddb, new
   rule for hollows, big blocks). That was group by group, not the whole city.
+- **Mission 7's lift is drawn** (`city/companylift.py`), not in this city: an open iron mast
+  with four legs in the gorge before the Red Door, from the landing at -62 to the staff room
+  at 145, held to the cliff by four footbridges and four level ties. Trial walk with it:
+  14,433 homes, no floor lost, all its bridges and decks reached. In storms of the mast with
+  the house its bridge lies on nothing falls in these tests: 0 of 1,700 blocks (core.py
+  61005ddb, new rule for hollows, big blocks, normal load and wind). The hardest joint is
+  used to 83%, over the working limit of 60%. That is the mast alone, not the whole city.
+  First versions fell for three reasons: rails in one piece acted as a fifth leg, leaning
+  props pulled a leg out of the ground, and bridges hung on one pin in soft lattice.
 - **From this city on the floors, stairs and walls of six districts are frozen**, because
   they are being dressed: Dragon Gate Square, West Market, Kitchen Line, Red Door, Night
   Market, Station Road. Ask the district's builder before you change one.
