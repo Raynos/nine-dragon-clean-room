@@ -9,6 +9,10 @@ import { people } from '../../src/districts/coffin-row/people';
 import { zone } from '../../src/districts/coffin-row/zone';
 import { card } from '../../src/districts/coffin-row/card';
 import { ACROSS, BEDS, BOARD, BOXES, ROWS } from '../../src/districts/coffin-row/letters';
+import { COURSE } from '../../src/districts/coffin-row/race';
+import { STAIRS, stairs } from '../../src/districts/coffin-row/stairs';
+import { play } from '../../src/kit/room';
+import { rooms } from '../../src/kit/rooms/homes';
 import { balconyGuard, guards, railLines, railSolids } from '../../src/districts/coffin-row/way';
 import { Shape } from '../../src/look/parts/shape';
 import { rockAt } from '../../src/districts/coffin-row/face';
@@ -71,6 +75,25 @@ it('an unseen edge stands over every piece of railing, its drop to the gorge, an
     const x = into(p).x, low = foot < 155; expect(top, `${p.x.toFixed(1)} ${foot.toFixed(1)} ${p.z.toFixed(1)}`).toBeGreaterThan(low && x > -1.05 && x < 1.8 ? LOWER + 2.45 : low && x > -1.65 && x <= -1.05 ? LOWER + 5.1 : foot + 5.9);
     if (low && x > -.95 && x < 1.7) expect(top).toBeLessThan(LOWER + 2.54); if (low && x > -1.6 && x < 1.6) expect(top).toBeLessThan(LOWER + 5.24);
   }
+});
+it('the race to supper goes by the way that is climbed, its hoops fit into the homes, and nobody of the row stands in it', async () => {
+  const gates = COURSE.gates.map((g) => ({ ...into(g.at), r: g.r, wide: g.wide! })), when = gates.map(() => 0);
+  await play(rooms[0]!, { yaw: 0, secs: 40, each: (h, _g, s) => gates.forEach((g, i) => { if (!when[i] && (!i || when[i - 1]) && Math.hypot(h.pos.x - g.x, h.pos.y + .95 - g.y, h.pos.z - g.z) <= g.r) when[i] = s; }) });
+  for (const i of [0, 1, 2, 3]) expect(when[i], `mark ${i + 1}`).toBeGreaterThan(0);
+  // (a lantern's outer edge: .28 m beyond the ring)
+  for (const i of [1, 2]) {
+    const g = gates[i]!, { box } = HOMES[i]!, far = g.wide + .28; expect(g.y - far).toBeGreaterThanOrEqual(box.y[0]); expect(g.y + far).toBeLessThanOrEqual(box.y[1]); expect(g.x - far).toBeGreaterThan(box.x[0]); expect(g.x + far).toBeLessThan(box.x[1]);
+  }
+  for (const [what, p] of [['start', COURSE.start], ...COURSE.gates.slice(4).map((g, i) => [`mark ${i + 5}`, g.at] as const)] as const) {
+    for (const q of people.stands ?? []) if (Math.abs(q.at.y - p.y) < 3) expect(Math.hypot(q.at.x - p.x, q.at.z - p.z), `${what} and ${q.id}`).toBeGreaterThan(1.2);
+  }
+}, 60000);
+it('both stairs in the rock have a board on every step, from one landing to the next', () => {
+  for (const { landings, flights } of STAIRS) for (const [steps, , x0, y0, x1, y1] of flights.slice(1, 6)) {
+    const rise = (y1 - y0) / (steps - 1), from = landings.find(([x, y]) => Math.sign(x + 2.9) === Math.sign(x0 + 2.9) && Math.abs(y0 - y - rise) < .02), to = landings.find(([x, y]) => Math.sign(x + 2.9) === Math.sign(x1 + 2.9) && Math.abs(y - y1 - rise) < .02);
+    expect(from, `a landing under the step at ${y0}`).toBeTruthy(); if (y1 < 12) expect(to, `a landing over the step at ${y1}`).toBeTruthy();
+  }
+  const s = new Shape(); stairs(s); expect(s.triangles).toBeLessThan(9000);
 });
 it('the balcony over the lower road holds him at its outer rail: from the road he leaps up through its floor', () => {
   const g = balconyGuard(), turn = 2 * Math.atan2(g.rot!.y, g.rot!.w), p = into(g), drop = { x: g.x + Math.sin(turn) * g.edge!, y: g.y, z: g.z + Math.cos(turn) * g.edge! };

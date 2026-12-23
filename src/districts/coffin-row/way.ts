@@ -46,9 +46,10 @@ function rail(s: Shape, [a, b]: readonly [V3, V3]): void {
 }
 /** the same as something firm */
 export const railSolids = (): Solid[] => railLines().map(([a, b]): Solid => { const long = Math.hypot(b[0] - a[0], b[2] - a[2]), t = Math.atan2(-(b[2] - a[2]), b[0] - a[0]) / 2, y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]) + 1.08; return { x: (a[0] + b[0]) / 2, y: (y0 + y1) / 2, z: (a[2] + b[2]) / 2, hx: long / 2 + .02, hy: (y1 - y0) / 2, hz: .05, tone: 'wall', rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }; });
-/** The crews at the south end have brought their own light, tied to the railing: they took the row's lamps down, and nobody should fight in the dark */
+/** The crews at the south end have brought their own light, tied to the railing: they took the row's lamps down, and nobody should fight in the dark. The cable crew's stands above
+ *  as well, where their line went up */
 export function workLamps(s: Shape): void {
-  for (const [road, z] of [['high', -56.2], ['low', -69]] as const) {
+  for (const [road, z] of [['high', -56.2], ['low', -56.2], ['low', -69]] as const) {
     const p = on(road, z, HALF - .16), q = on(road, z, HALF - 1.16), turn = Math.atan2(q.x - p.x, q.z - p.z) * 180 / Math.PI;
     s.at([p.x, p.y, p.z], turn, () => {
       s.box([-.03, .1, -.03], [.03, 2.35, .03], LOG, { bevel: .008 }); for (const y of [.55, .98]) s.box([-.045, y, -.06], [.045, y + .05, .045], IRON); s.tube([[0, 2.3, 0], [0, 2.38, .3]], .014, IRON, 5);

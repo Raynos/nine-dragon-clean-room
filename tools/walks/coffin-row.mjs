@@ -1,0 +1,53 @@
+// Coffin Row, for somebody of level 9: by the travel stop, noodles and tea, the crew at the emptied homes and its pay, the cable crew at the road's south end while the first
+// one sleeps, a defeat, the race to supper through the three homes, finds, reopening, and leaps at the railings.
+export const save = 'after-mission-6', as = { level: 9, coins: 600 }, opens = ['coffin-row'];
+/** the race is built and waits for this walk: on for it alone */
+export const sets = [['src/districts/coffin-row/zone.ts', "finds, keepers: ['noodles', 'tea'],", "finds, races: [RACE], keepers: ['noodles', 'tea'],"], ['src/districts/coffin-row/zone.ts', "import { on, type Road } from './where';", "import { RACE } from './race';\nimport { on, type Road } from './where';"]];
+/** the two roads */ const LOW = 150.05, HIGH = 158.6, EMPTY = 'coffin-row.emptying', CABLE = 'coffin-row.cable';
+const well = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
+/** how many of a gang are awake */ const awake = (w, den) => w.p.evaluate((id) => window.one.game.fight.dens.of(id).filter((m) => m.alive && !m.yielded && m.awake).length, den);
+/** up through the homes, [x, z, height, a jump]: src/kit/rooms/homes.ts, in the city */
+const CLIMB = [[-85.06, -92.12, 150], [-86.86, -92.12, 150], [-86.97, -91.58, 150], [-87, -90.78, 150.7, 1], [-87, -90.78, 150.7], [-88.1, -90.81, 152.65, 1], [-87.35, -92.34, 152.65], [-85.55, -92.29, 152.65], [-85.37, -91.53, 152.65], [-84.18, -91.49, 152.65], [-84.15, -92.49, 152.65],
+  [-85.44, -92.53, 155.25, 1], [-85.47, -91.53, 155.25], [-83.78, -91.48, 155.25], [-83.9, -90.64, 156.35, 1], [-84.1, -90.64, 156.35], [-85.2, -90.67, 158.44, 1]];
+/** A hand on W, A, S and D, which goes by the picture: in the homes the lens looks in from the gorge, and he does not turn it. False: he did not get there */
+const steers = async (w, way, secs) => {
+  const down = new Set(), hold = async (keys) => { for (const k of [...down]) if (!keys.has(k)) { down.delete(k); await w.p.keyboard.up(k); } for (const k of keys) if (!down.has(k)) { down.add(k); await w.p.keyboard.down(k); } };
+  const end = Date.now() + secs * 1000; let at = 0, turns = 0;
+  while (at < way.length && Date.now() < end) {
+    const p = await w.p.evaluate(() => { const { hero: h, cam } = window.one.game; return { x: h.pos.x, y: h.pos.y, z: h.pos.z, on: h.grounded, yaw: cam.look?.yaw ?? cam.yaw }; }), [x, z, y, jump] = way[at], dx = x - p.x, dz = z - p.z, far = Math.hypot(dx, dz); turns++;
+    if (p.on && p.y > y - .12 && far < (jump ? .75 : .4)) { at++; turns = 0; continue; }
+    const ahead = -(dx * Math.sin(p.yaw) + dz * Math.cos(p.yaw)) / (far || 1), right = (dx * Math.cos(p.yaw) - dz * Math.sin(p.yaw)) / (far || 1), keys = new Set();
+    if (far > .15) { if (ahead > .38) keys.add('KeyW'); if (ahead < -.38) keys.add('KeyS'); if (right > .38) keys.add('KeyD'); if (right < -.38) keys.add('KeyA'); } await hold(keys);
+    if (jump && p.on && p.y < y - .1 && turns % 7 === 3) await w.key('Space', 60); await w.wait(100);
+  }
+  await hold(new Set()); if (at < way.length) w.say(`   he is stuck before point ${at + 1} of ${way.length}:`, w.text(await w.is())); return at === way.length;
+};
+
+export default [
+  ['arrive', 150, (w) => w.arrives('coffin-row/stop')],
+  ['noodles', 25, (w) => w.counter([-87.4, LOW, -78.62], w.WEST, 'noodle counter')],
+  ['tea', 25, (w) => w.counter([-87.6, HIGH, -79], w.WEST, 'tea counter')],
+  ['crew', 130, (w) => w.gang(EMPTY, [-88.4, LOW, -76.5], w.SOUTH, { men: 3 })],
+  // the race: up through the homes and along the upper road, by keys
+  ['race', 90, async (w) => {
+    await well(w); const was = await w.is(); await w.put([-87.02, LOW, -82.62], w.NORTH, 1000); const v = await w.until((q) => q.use === 'Supper upstairs', 6); if (!w.check('he can start the race', v.use === 'Supper upstairs', w.text(v))) return; await w.key('KeyE'); await w.wait(900);
+    const t0 = Date.now(); w.check('he gets up through the homes and along to the tea', await steers(w, [[-85, -90, 150], ...CLIMB, [-86.51, -84.95, 158.44], [-87.51, -79.51, 158.44]], 60), w.text(await w.is())); w.say('   by the page\'s clock', ((Date.now() - t0) / 1000).toFixed(1), 's');
+    await w.wait(2500); const words = await w.words(1200); w.say('   it says:', words); w.check('it has his time, and a medal', /seconds\. (Gold|Silver|Bronze) medal/.test(words)); await w.key('Escape'); await w.wait(600); const is = await w.is(); w.check('the medal is paid', is.coins > was.coins, `${was.coins} to ${is.coins}`);
+  }],
+  // down the stair in the rock to its mouth, south to the cable crew, and back to the mouth in the middle of the fight: the other crew must sleep on
+  ['retreat', 60, async (w) => {
+    await well(w); await w.put([-97.23, LOW, -59.71], w.SOUTH, 1500); await w.until((q) => q.men > 0, 40, EMPTY); w.check('at the mouth of the stair both crews sleep', !(await awake(w, CABLE)) && !(await awake(w, EMPTY)), `${await awake(w, CABLE)} and ${await awake(w, EMPTY)} awake`);
+    await w.e.walk(-99.6, -54.9, .8, 8, { flat: true }); const up = await w.until(async () => (await awake(w, CABLE)) > 0, 5); w.check('the cable crew wakes', (await awake(w, CABLE)) > 0, w.text(up));
+    await w.e.walk(-97.23, -59.71, .8, 8, { flat: true }); await w.wait(3000); const n = (await w.is(EMPTY)).men; w.check('back at the stair, the emptying crew still sleeps', !(await awake(w, EMPTY)), `${n} of them there, ${await awake(w, EMPTY)} awake; ${w.text(await w.is())}`);
+  }],
+  ['cable', 130, async (w) => { await well(w); await w.gang(CABLE, [-97.45, LOW, -58.43], w.SOUTH, {}); }],
+  ['beaten', 90, async (w) => {
+    await w.put([-88.4, LOW, -76.5], w.SOUTH, 1000); await w.until((q) => q.men > 0, 60, EMPTY); await w.p.evaluate(() => { window.one.game.fight.fighter.hp = 1; }); await w.e.walk(-91.2, -69, 1, 8, { flat: true }); const v = await w.until((q) => q.hp <= 0, 25); w.check('they beat him', v.hp <= 0, w.text(v));
+    const up = await w.until((q) => q.hp > 0 && Math.abs(q.y - 158.54) < 1, 12); w.check('he gets up on the upper road, beside the stop', up.hp > 0 && Math.abs(up.z + 104.6) < 3 && Math.abs(up.y - 158.54) < 1, w.text(up)); await w.wait(3000); const men = await awake(w, EMPTY) + await awake(w, CABLE); w.check('nobody has come after him', !men && (await w.is()).hp > 0, `${men} awake`);
+  }],
+  ['finds', 60, async (w) => { await well(w); await w.find([-84.9, 158.6, -122.6], w.NORTH, 'chest at the north end'); await w.find([-101.2, LOW, -52.2], w.SOUTH, 'bag behind the cable crew'); }],
+  ['again', 90, async (w) => { await w.put([-85.6, HIGH, -96], w.NORTH, 2200); await w.again('on the upper road'); }],
+  ['leaps', 60, async (w) => {
+    for (const [what, at, low] of [['the lower railing at the climb', [-85.4, LOW, -88.2], 149.5], ['the lower railing at the south end', [-100.8, LOW, -52], 149.5], ['the upper railing at the stop', [-84.9, HIGH, -107], 149.5], ['the upper railing at the south end', [-101.3, 158.15, -52], 149.5]]) await w.leaps(what, at, w.EAST, low);
+  }],
+];
