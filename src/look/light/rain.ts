@@ -33,7 +33,7 @@ export class Rain {
     const add = (g: THREE.BufferGeometry, m: THREE.Material, name: string): void => { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.name = name; mesh.renderOrder = 6; mesh.layers.set(0); this.meshes.push(mesh); scene.add(mesh); };
     const near = o.near ?? 5600, far = o.far ?? 5200;
     add(quads(near + far), this.streaks(near), 'Rain'); add(quads(o.splashes ?? 700), this.splashes(), 'Rain • splashes');
-    this.drips = quads(DRIPS); this.drips.instanceCount = 0; add(this.drips, this.dripping(), 'Rain • drips');
+    this.drips = quads(DRIPS); /* (one that falls nowhere, for none is not drawn at all: its shader would then be made in the street, at the first drop) */ this.drips.instanceCount = 1; add(this.drips, this.dripping(), 'Rain • drips');
   }
 
   private last: Roofs | null = null;
@@ -46,7 +46,7 @@ export class Rain {
   take(r: Roofs): void {
     this.last = r;
     const H = THREE.DataUtils.toHalfFloat; for (let i = 0; i < SIDE * SIDE; i++) { this.data[i * 2] = H(r.land[i]); this.data[i * 2 + 1] = H(r.spare[i]); }
-    this.map.needsUpdate = true; (this.from.value as THREE.Vector4).set(r.x, r.z, r.y, 1); (this.slant.value as THREE.Vector2).set(r.lean[0], r.lean[1]); (this.edges.array as Float32Array).set(r.drips); this.edges.needsUpdate = true; this.drips.instanceCount = r.count; this.took = r.ms;
+    this.map.needsUpdate = true; (this.from.value as THREE.Vector4).set(r.x, r.z, r.y, 1); (this.slant.value as THREE.Vector2).set(r.lean[0], r.lean[1]); (this.edges.array as Float32Array).set(r.drips); this.edges.needsUpdate = true; this.drips.instanceCount = Math.max(1, r.count); this.took = r.ms;
   }
   /** Once a frame. */
   follow(eye: THREE.Vector3, dt: number): void {
