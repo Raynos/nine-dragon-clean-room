@@ -39,7 +39,7 @@ const before: People = {
   ],
   rounds: [
     { id: 'porter', along: [at(-5.6, 3.3), at(1, 3.6), at(8.4, 4.3), at(15.4, 4.9), at(23, 5.6), at(30.4, 6.9)], carries: 'pole', voice: 'porter', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 5, secs: 9 }] },
-    { id: 'guest', along: [at(30.8, 5.6), at(23, 4.6), at(16.4, 4), at(7.6, 3.5), at(1.2, 2.8)], voice: 'skewer', pace: 1.2, stops: [{ at: 0, secs: 6 }, { at: 2, secs: 14, does: 'up', facing: IN }, { at: 4, secs: 5 }], dry: true, hours: [16, 2] },
+    { id: 'guest', along: [at(30.4, 6.7), at(23, 4.6), at(16.4, 4), at(7.6, 3.5), at(1.2, 2.8)], voice: 'skewer', pace: 1.2, stops: [{ at: 0, secs: 6 }, { at: 2, secs: 14, does: 'up', facing: IN }, { at: 4, secs: 5 }], dry: true, hours: [16, 2] },
     bags,
   ],
 };

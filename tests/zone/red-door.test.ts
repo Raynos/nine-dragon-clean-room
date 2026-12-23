@@ -23,8 +23,8 @@ test('its spots are inside it and clear of its own things', () => {
     if (!name.endsWith('-keeper')) for (const b of low) expect(off(at.x, at.z, b), name).toBeGreaterThan(0.45);
   }
 });
-test('eight hidden things and two viewpoints, each where he may be and has room to stand, with ids the stair street has not', () => {
-  const { views, hidden } = looks.zone!.finds!; expect([views.length, hidden.length]).toEqual([2, 8]);
+test('eight hidden things and three viewpoints, each where he may be and has room to stand, with ids the stair street has not', () => {
+  const { views, hidden } = looks.zone!.finds!; expect([views.length, hidden.length]).toEqual([3, 8]);
   for (const { id, on } of [...views, ...hidden]) {
     const { at } = on!; expect(id.startsWith('terrace-'), id).toBe(true); expect(card.walk!.some((w) => inside({ ...at, hx: 0, hy: 0, hz: 0 }, w)), id).toBe(true);
     for (const b of stands) if (b.tone !== 'floor' && b.y - b.hy < at.y + 1.7 && b.y + b.hy > at.y + .1) expect(off(at.x, at.z, b), id).toBeGreaterThan(.35);
