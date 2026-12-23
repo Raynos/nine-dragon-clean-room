@@ -100,6 +100,8 @@ async function boot(): Promise<void> {
   if (titled() && shelf && shelf.getItem(WORLD) !== NOW) { wipe(shelf); shelf.setItem(WORLD, NOW); }
   // (the title stands over the first picture while the place of the city he was in last loads behind it: Play sets him down there, whatever mission he was in)
   const city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), done = (id: string): boolean => visit.quests.done(id);
+  // (a side story waits for no mission that isn't played in the city yet: it opens at that mission's level)
+  visit.quests.elsewhere = (id) => /^m\d+$/.test(id) && !INSIDE.includes(id);
   // (what is done is not opened again behind the title: he stands in the city, where that mission left him)
   settle(done); let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); let was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: stood?.name, done }); let moves: ((to: Goes) => boolean) | null = null;
   /* (the place he was in stands in the city by now: that is where he comes in) */ { const at = lands(was.place, shelf?.getItem('spot')); if (at.place !== was.place) { was = { ...was, place: at.place, called: placeName(partOf(at.place, at.spot)) }; if (at.spot) shelf?.setItem('spot', at.spot); if (shelf?.getItem(STAY)) shelf.setItem(STAY, at.place); stood = null; } }

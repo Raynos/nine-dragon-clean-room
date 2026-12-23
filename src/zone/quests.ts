@@ -64,8 +64,16 @@ export class Quests implements Known {
     return q.steps.slice(here).every((s) => s.goal.do !== 'choose' || !this.holds(s.only));
   }
 
+  /** Missions that aren't played in the one city yet. Nobody can finish one there, so no side story may wait for it: it opens at its level instead. (Whoever makes the page says which) */
+  elsewhere: (id: string) => boolean = () => false;
+  private readonly begins: Known = {
+    done: (id) => this.done(id) || this.grown(id), on: (id) => this.on(id) || this.grown(id), past: (id, step) => this.past(id, step) || this.grown(id),
+    chose: (id, choice) => this.chose(id, choice), late: (id) => this.late(id), level: () => this.hero, flag: (name) => this.flag(name),
+  };
+  private grown(id: string): boolean { return this.elsewhere(id) && this.hero >= (this.book.get(id)?.level ?? 1); }
+
   /** may it begin now? */
-  open(q: Quest): boolean { return !this.on(q.id) && !this.how(q.id) && this.holds(q.opens) && !this.tooLate(q); }
+  open(q: Quest): boolean { return !this.on(q.id) && !this.how(q.id) && holds(q.opens, q.kind === 'main' ? this : this.begins) && !this.tooLate(q); }
   /** the ones that wait to be found */
   offers(): Quest[] { return this.book.quests.filter((q) => q.kind !== 'main' && this.open(q)); }
   step(id: string): Step | null { return this.book.get(id)?.steps.find((s) => s.id === this.save.on[id]) ?? null; }
