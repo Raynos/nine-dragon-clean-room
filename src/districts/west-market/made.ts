@@ -6,7 +6,8 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { dyed, p, pick, plain, soft, turned } from '../../look/things/make';
 
-const BAMBOO: Paint = p('wood-planks', [1.75, 1.32, .72], { grime: .55, wet: .2 }), OLD: Paint = p('wood-planks', [1.25, 1.02, .66], { grime: .7, wet: .2 }), PLANK: Paint = p('wood-planks', [1.35, 1.1, .85], { grime: .7, wet: .15 }), BEAM: Paint = p('wood-dark', [1.5, .8, .55], { grime: .5, wet: .2 }), RED: Paint = p('wood-planks', [.95, .13, .08], { grime: .5, wet: .4 });
+export const BAMBOO: Paint = p('wood-planks', [1.75, 1.32, .72], { grime: .55, wet: .2 });
+const OLD: Paint = p('wood-planks', [1.25, 1.02, .66], { grime: .7, wet: .2 }), PLANK: Paint = p('wood-planks', [1.35, 1.1, .85], { grime: .7, wet: .15 }), BEAM: Paint = p('wood-dark', [1.5, .8, .55], { grime: .5, wet: .2 }), RED: Paint = p('wood-planks', [.95, .13, .08], { grime: .5, wet: .4 });
 const ROPE: Paint = dyed([.36, .29, .17], { grime: .5 }), IRON: Paint = p('metal-flaking', [.55, .5, .47], { grime: .8, wet: .3 }), TIN: Paint = p('roof-tin', [1.25, .8, .62], { grime: .8 }), STRAW: Paint = dyed([.42, .32, .15], { grime: .4 }), GLOW: Paint = { scan: 'plain', tint: [1, .62, .26], glow: .75 };
 const JUTE = [[.4, .31, .19], [.45, .37, .25], [.36, .27, .16], [.47, .43, .34]] as const, WARM = [1, .66, .34] as const;
 const pole = (s: Shape, a: V3, b: V3, r = .045, paint = BAMBOO): void => s.tube([a, b], r, paint, 7, true);
@@ -65,18 +66,21 @@ export function poleRack(s: Shape, seed: number, n = 9): void {
   const r = dice(seed), W = n * .17 / 2 + .1; for (const x of [-W, W]) { s.box([x - .04, 0, -.05], [x + .04, 1.25, .05], BEAM, { bevel: .01 }); s.box([x - .05, 0, -.3], [x + .05, .07, .3], BEAM, { bevel: .01 }); } for (const y of [.42, 1.12]) s.box([-W, y, -.03], [W, y + .06, .03], BEAM, { bevel: .008 });
   for (let i = 0; i < n; i++) { const x = -W + .19 + i * .17, a = (r() - .5) * .12; if (r() < .15) continue; s.tube([[x, .02, .3], [x + a, 1.95 + r() * .25, -.13]], .024 + r() * .006, r() < .4 ? OLD : BAMBOO, 6, true); if (r() < .4) { const c = pick(r, [[.5, .47, .42], [.36, .08, .06], [.1, .2, .32]] as const), y = 1.2 + r() * .25; s.box([x - .07, y - .3, -.02], [x + .07, y, .1], dyed(c, { grime: .5 }), { bevel: .02 }); } }
 }
-const CANS = [[.05, .26, .24], [.36, .055, .035]] as const;
-/** a porter's water can of tin, .55 m high, with its handle and its spout */
+const CANS = [plain([.055, .23, .245], { wet: .45, grime: .4 }), plain([.45, .085, .042], { wet: .45, grime: .4 })] as const, CHIPPED = plain([.42, .25, .1], { metal: .7, wet: .5, grime: .5 });
+/** a porter's water can: a round one of tin, .36 m wide and .55 m high, with a lid and two handles; its paint is off where it stands and where it is held */
 export function can(s: Shape, at: V3, turn: number, seed: number): void {
-  const paint: Paint = { scan: 'metal-flaking', tint: CANS[seed % 5 < 3 ? 0 : 1]!.map((v) => v * 2.6) as unknown as V3, wet: .5, grime: .45 };
-  s.at(at, turn, () => { s.box([-.17, 0, -.1], [.17, .43, .1], paint, { bevel: .03 }); for (const x of [-.09, .09]) s.box([x - .012, .05, .1], [x + .012, .38, .108], paint); s.tube([[-.1, .42, 0], [-.09, .52, 0], [.05, .52, 0], [.06, .42, 0]], .014, IRON, 5); turned(s, [.115, .42, 0], [[.035, 0], [.035, .1], [.042, .1], [.042, .13], [0, .132]], IRON, 8); });
+  const paint = CANS[seed % 2]!; s.at(at, turn, () => {
+    turned(s, [0, 0, 0], [[.166, 0], [.18, .014], [.18, .045], [.17, .058], [.17, .35], [.176, .362], [.17, .375], [.15, .425], [.098, .468], [.092, .492], [.118, .497], [.118, .525], [.07, .54], [.022, .543], [.02, .562], [0, .566]], paint, 16, { paints: [CHIPPED, CHIPPED, CHIPPED, paint, paint, paint, paint, paint, paint, CHIPPED, CHIPPED, paint, paint, CHIPPED, CHIPPED] });
+    for (const k of [-1, 1]) s.tube([[k * .15, .415, -.045], [k * .195, .46, -.04], [k * .195, .46, .04], [k * .15, .415, .045]], .011, CHIPPED, 5, true);
+  });
 }
-/** What porters put down when they rest: cans side by side and one on another, a white kettle on a box, straw shoes in pairs. From the origin along +x */
+/** What porters put down when they rest: cans side by side, a white kettle on a box, straw shoes in pairs. From the origin along +x */
 export function rests(s: Shape, seed: number, cans: number, shoes: number): void {
-  const r = dice(seed), low = Math.ceil(cans * .72); for (let i = 0; i < low; i++) can(s, [.18 + Math.floor(i / 2) * .4 + r() * .04, 0, (i % 2) * .27 - .1 + r() * .05], (r() - .5) * 26, seed + i); for (let i = low; i < cans; i++) can(s, [.36 + (i - low) * .42, .435, .02], (r() - .5) * 30, seed + i * 2);
-  const x = .42 + Math.ceil(low / 2) * .4; s.box([x - .17, 0, -.17], [x + .17, .3, .17], PLANK, { bevel: .01 }); const white = plain([.8, .8, .74], { wet: .6 }); turned(s, [x, .3, 0], [[.085, 0], [.115, .03], [.12, .09], [.085, .15], [.045, .165], [.05, .175], [0, .2]], white, 14); s.tube([[x + .1, .36, 0], [x + .17, .41, 0], [x + .2, .47, 0]], .017, white, 6, true); s.tube([[x - .08, .44, 0], [x - .06, .56, 0], [x + .06, .56, 0], [x + .08, .44, 0]], .008, IRON, 5);
-  for (let i = 0; i < shoes; i++) for (const k of [0, 1]) s.at([x + .34 + i * .3 + k * .12, 0, .1 + r() * .06], (r() - .5) * 24, () => { s.box([-.045, 0, -.13], [.045, .022, .13], STRAW, { bevel: .008 }); s.tube([[-.045, .02, .02], [0, .075, .05], [.045, .02, .02]], .012, ROPE, 5); s.tube([[-.04, .02, -.1], [0, .05, -.13], [.04, .02, -.1]], .009, ROPE, 4); });
+  const r = dice(seed); for (let i = 0; i < cans; i++) can(s, [.2 + Math.floor(i / 2) * .43 + (i % 2) * .12 + r() * .04, 0, (i % 2) * .41 - .06 + r() * .05], r() * 180, seed + i + Math.floor(i / 2));
+  const x = .5 + Math.ceil(cans / 2) * .43; s.box([x - .17, 0, -.17], [x + .17, .3, .17], PLANK, { bevel: .01 }); const white = plain([.72, .62, .46], { wet: .6 }); turned(s, [x, .3, 0], [[.085, 0], [.115, .03], [.12, .09], [.085, .15], [.045, .165], [.05, .175], [0, .2]], white, 14); s.tube([[x + .1, .36, 0], [x + .17, .41, 0], [x + .2, .47, 0]], .017, white, 6, true); s.tube([[x - .08, .44, 0], [x - .06, .56, 0], [x + .06, .56, 0], [x + .08, .44, 0]], .008, IRON, 5);
+  for (let i = 0; i < shoes; i++) for (const k of [0, 1]) s.at([x - .12 + i * .42 + k * .13, 0, .42 + r() * .06], (r() - .5) * 24, () => { s.box([-.05, 0, -.14], [.05, .025, .14], SHOE, { bevel: .01 }); s.tube([[-.05, .025, .02], [0, .085, .06], [.05, .025, .02]], .018, SHOE, 5); s.tube([[-.045, .025, -.1], [0, .06, -.14], [.045, .025, -.1]], .012, SHOE, 4); });
 }
+const SHOE = plain([.5, .28, .09], { grime: .4 });
 /** rope as it is sold: coils on each other */
 export function coils(s: Shape, seed: number, n = 3): void { const r = dice(seed); for (let k = 0; k < n; k++) for (let j = 0; j < 3; j++) { const q = .27 - j * .035 + r() * .02, x = (r() - .5) * .04; s.tube(Array.from({ length: 17 }, (_, i): V3 => [x + Math.cos(i / 16 * 6.283) * q, .035 + k * .13 + j * .035, Math.sin(i / 16 * 6.283) * q]), .032, ROPE, 5); } }
 /** A board on a frame that stands on a roof and is lit from below: what the row is known for */
@@ -109,6 +113,7 @@ export function openSack(s: Shape, seed: number, q = .25): void {
   s.tube([[q * .3, h, -q * .3], [q * .32, h + .34, -q * .36]], .006, OLD, 3); s.box([q * .32 - .085, h + .24, -q * .36], [q * .32 + .085, h + .37, -q * .36 + .008], plain([.75, .7, .56])); s.box([q * .32 - .05, h + .285, -q * .36 + .007], [q * .32 + .04, h + .3, -q * .36 + .01], plain([.4, .04, .03])); s.box([q * .32 - .03, h + .325, -q * .36 + .007], [q * .32 + .055, h + .34, -q * .36 + .01], plain([.05, .04, .04]));
 }
 /** what lies on a bare table .74 m high, `wide` long: + z is towards the buyer */
+const BRASS = plain([.5, .33, .12], { metal: .8, wet: .6, grime: .4 });
 function wares(s: Shape, what: Wares, wide: number, seed: number): void {
   const r = dice(seed * 29 + 2), W = wide / 2 - .1, top = .745;
   // round baskets, rice between the beans, a scoop in every second one, and what is dear in tins at the end
@@ -119,7 +124,7 @@ function wares(s: Shape, what: Wares, wide: number, seed: number): void {
       // (grains that lie loose on the heap: they break its smooth line)
       for (let c = 0; c < 9 * k; c++) { const a = r() * 6.283, d = Math.sqrt(r()) * q * .88, h = .12 + .106 * (1 - (d / q) ** 1.6), e = .009 + r() * .008; turned(s, [x + Math.cos(a) * d, y + h - .004, z + Math.sin(a) * d], [[e * 1.15, 0], [0, e * 1.4]], dyed([g[0] * (.8 + r() * .45), g[1] * (.8 + r() * .45), g[2] * (.8 + r() * .45)], { grime: .05 }), 3); }
       if ((i + k) % 2 === 0) { const a = r() * 6.283, c = Math.cos(a), v = Math.sin(a); s.tube([[x + c * .04, y + .2, z + v * .04], [x + c * .24, y + .33, z + v * .24]], .012, OLD, 6, true); s.tube([[x - c * .07, y + .175, z - v * .07], [x + c * .05, y + .215, z + v * .05]], .042, BEAM, 8, true); } }
-    for (let k = 0; k < 3; k++) turned(s, [W - .08, top, .2 + k * .25], [[.085, 0], [.09, .01], [.09, .24], [.075, .25], [.075, .285], [0, .295]], tin, 10);
+    for (let k = 0; k < 3; k++) turned(s, [W - .08, top, .2 + k * .2], [[.066, 0], [.07, .01], [.07, .155], [.072, .185], [.062, .21], [0, .215]], tin, 10, { paints: [tin, tin, BRASS, tin, tin] });
   }
   if (what === 'tea') { for (let i = 0, x = -W + .1; x < W - .05; i++, x += .25) { const h = .3 + (i * 5 % 3) * .05, c = TINS[(seed + i) % TINS.length]!; turned(s, [x, top, .22], [[.1, 0], [.105, .01], [.105, h], [.09, h + .012], [.09, h + .05], [0, h + .06]], plain([c[0], c[1], c[2]], { wet: .6 }), 12); turned(s, [x, top + h * .3, .22], [[.107, 0], [.107, h * .4]], plain([.62, .46, .18], { wet: .4 }), 12); } for (let i = 0, x = -W + .2; x < W - .1; i++, x += .46) { turned(s, [x, top, .68], [[.17, 0], [.2, .05], [.21, .09], [.19, .085]], STRAW, 14); turned(s, [x, top + .06, .68], [[.19, 0], [.1, .055], [0, .08]], dyed([[.09, .1, .04], [.16, .09, .04], [.22, .2, .08]][(seed + i) % 3] as unknown as V3, { grime: .3 }), 12); } }
   if (what === 'pots') for (let x = -W + .15, i = 0; x < W; x += .32, i++) for (const z of [.25, .68]) { const c = GLAZE[(seed + i * 2 + (z > .5 ? 1 : 0)) % GLAZE.length]!, q = .1 + r() * .05, tall = .7 + r() * 1.1; for (let k = 0; k < (tall < 1 ? 3 : 1); k++) turned(s, [x + (r() - .5) * .03, top + k * q * .75, z], [[q * .6, 0], [q, q * tall * .5], [q * .95, q * tall], [q * .62, q * tall * 1.45], [q * .7, q * tall * 1.6], [q * .55, q * tall * 1.55], [q * .4, q * tall]], plain([c[0], c[1], c[2]], { wet: .7 }), 14); }
@@ -133,5 +138,5 @@ export function roofedStall(b: Block, o: { seed: number; wide: number; high?: nu
   s.tube([[.2, h - .08, .1], [.25, h - .4, .7]], .006, IRON, 4); turned(s, [.25, h - .52, .7], [[0, 0], [.035, .01], [.045, .045], [.03, .08], [.014, .11]], { scan: 'plain', tint: glass, glow: .9 }, 8);
   // (a shade of tin keeps the light on the goods and off the paving; white over fruit, warm over what is cooked or dried)
   if (o.tin) { turned(s, [.25, h - .49, .7], [[.2, 0], [.205, .012], [.05, .13], [.02, .15]], { scan: 'metal-green', tint: [.75, .9, .8], grime: .5 }, 12); turned(s, [.25, h - .5, .7], [[.05, .1], [.195, .012]], plain([.8, .78, .7]), 12); }
-  if (o.lit !== false) s.lamp({ at: [.25, h - .62, .75], colour: o.tin ? cool ? [.77, .9, .94] : [1, .78, .5] : WARM, power: o.tin ? 24 : 26, reach: o.tin ? 4.4 : 6.5, kind: 'lamp' });
+  if (o.lit !== false) s.lamp({ at: [.25, h - .62, .75], colour: o.tin ? cool ? [.77, .9, .94] : [1, .78, .5] : WARM, power: o.tin ? o.sells === 'grain' ? 11 : cool ? 20 : 15 : 26, reach: o.tin ? 4.4 : 6.5, kind: 'lamp' });
 }

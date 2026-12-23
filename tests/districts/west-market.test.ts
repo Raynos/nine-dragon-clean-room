@@ -25,11 +25,20 @@ test('the way through is free, 1.8 m to each side, from end to end', () => {
   const all = solidsOf(); for (let s = FROM; s <= TO; s += .5) { const r = road(s), near = Math.min(...all.map((b) => gap(b, r.x, ROAD, r.z))); expect(near, `${s} m from the bridge`).toBeGreaterThan(1.8); }
 });
 test('nobody is put into something solid at a named place', () => { const all = solidsOf(); for (const [name, { at }] of Object.entries(card.spots)) /* (the foot of the radio on its desk: nobody stands there) */ if (name !== 'radio-set') expect(Math.min(...all.map((b) => gap(b, at.x, at.y, at.z))), name).toBeGreaterThan(.45); });
+/** by the hour: is he there, and are two of them ever there at once? */
+const about = ({ hours: h }: { hours?: readonly [number, number] }, hour: number): boolean => !h || (h[0] <= h[1] ? hour >= h[0] && hour < h[1] : hour >= h[0] || hour < h[1]);
+const together = (a: Parameters<typeof about>[0], b: Parameters<typeof about>[0]): boolean => Array.from({ length: 240 }, (_, i) => i / 10).some((h) => about(a, h) && about(b, h));
+test('three of the market live by the hour: each is in one place at a time, works, eats at noon, has tea at four and sleeps', () => {
+  const all = [...people.stands, ...people.rounds]; for (const who of ['rice', 'weigher', 'lamps']) {
+    const day = all.filter((p) => p.hours && p.id.startsWith(who)), at = Array.from({ length: 240 }, (_, i) => day.filter((p) => about(p, i / 10)).length);
+    expect(day.length, who).toBeGreaterThan(3); expect(Math.max(...at), who).toBe(1); expect(at.filter((n) => !n).length / 10, `${who} sleeps`).toBeGreaterThan(4); for (const h of [12.2, 16.5]) expect(at[h * 10], `${who} at ${h}`).toBe(1);
+  }
+});
 test('everybody has room where they stand and walk, and a name of their own', () => {
   const all = solidsOf(), { stands, rounds } = people, ids = [...stands, ...rounds].map((p) => p.id), clear = (p: { x: number; y: number; z: number }): number => Math.min(...all.map((b) => gap(b, p.x, p.y, p.z)));
-  expect(new Set(ids).size).toBe(ids.length); expect(stands.length + rounds.length).toBeLessThanOrEqual(66);
+  expect(new Set(ids).size).toBe(ids.length); for (let hour = 0; hour < 24; hour += .25) expect([...stands, ...rounds].filter((p) => about(p, hour)).length, `at ${hour}`).toBeLessThanOrEqual(66);
   expect(stands.filter((p) => clear(p.at) < (p.role === 'sitter' ? .1 : .22)).map((p) => `${p.id} ${clear(p.at).toFixed(2)}`)).toEqual([]);
-  for (const [i, a] of stands.entries()) for (const b of stands.slice(i + 1)) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7);
+  for (const [i, a] of stands.entries()) for (const b of stands.slice(i + 1)) if (together(a, b)) expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7);
   for (const { id, along, stops } of rounds) { for (const q of stops) expect(along[q.at], `${id} stops at ${q.at}`).toBeDefined(); for (let i = 1; i < along.length; i++) for (let k = 0; k <= 10; k++) { const a = along[i - 1]!, b = along[i]!, t = k / 10, d = clear({ x: a.x + (b.x - a.x) * t, y: Math.max(a.y, b.y), z: a.z + (b.z - a.z) * t }); expect(d, `${id} before point ${i}`).toBeGreaterThan(.45); } }
 });
 test('the yard where Luk fights is empty: 12 m along the road, 9.4 m deep', () => {

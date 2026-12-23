@@ -1,10 +1,11 @@
 // West Market's shapes: all that is drawn and reckoned, without a picture, so that a worker can do it while he is still on the square
 // (src/zone/city/shapes.ts). Three.js things, what moves and the zone are in look.ts.
 import type { Solid } from '../../core/place';
+import type { Lamp } from '../../look/parts/shape';
 import { streetShapes } from '../../look/street/look';
 import type { Shapes } from '../../zone/city/shapes';
 import { WEST, bridgeRails } from './bridge';
-import { SHOPS, STOPS, byHand, paving } from './dressing';
+import { SHADES, SHOPS, STOPS, UNDER, byHand, paving } from './dressing';
 import { endStops } from './end';
 import { handStops } from './hands';
 import { TOWER } from './made';
@@ -16,6 +17,11 @@ import { GATE, HOIST, ROAD, east, spot } from './where';
 interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 const boxAt = ([x, y, z]: readonly number[], hx: number, hy: number, hz: number, turn: number): Flat => ({ x: x!, y: y! + hy, z: z!, hx, hy, hz, yaw: turn * Math.PI / 180 });
 const stops = (q: Flat): Solid => { const { yaw, ...b } = q; return { tone: 'wall', ...b, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }; };
+/** The shops' lamps, which laid the whole row in one orange: half as strong, and the nearest to a dark shade hangs under it, cool */
+function shaded(lamps: readonly Lamp[]): Lamp[] {
+  const under = new Map<Lamp, readonly number[]>(); for (const [s, q] of SHADES) { const at = spot(s, q, 2.2), far = (l: Lamp): number => Math.hypot(l.at[0] - at[0], l.at[2] - at[2]), l = lamps.filter((x) => x.kind === 'room' && x.power === 32 && !under.has(x)).sort((a, b) => far(a) - far(b))[0]; if (l && far(l) < 4) under.set(l, at); }
+  return lamps.map((l) => { const at = under.get(l); return at ? { ...l, at: [at[0]!, at[1]!, at[2]!], colour: [.56, .9, .8], power: 26, reach: 5 } : l.kind === 'room' && l.power === 32 ? { ...l, power: 18 } : l; });
+}
 /** what of ours one bumps into, stands on or hides behind */
 export function solidsOf(): Flat[] {
   const out: Flat[] = [], tower = (x: number, y: number, z: number, hx: number, hy: number, hz: number): void => { const t = east(HOIST.s) * Math.PI / 180, c = spot(HOIST.s, HOIST.q); out.push(boxAt([c[0] + Math.cos(t) * x + Math.sin(t) * z, c[1] + y, c[2] - Math.sin(t) * x + Math.cos(t) * z], hx, hy, hz, east(HOIST.s))); };
@@ -34,5 +40,5 @@ export function solidsOf(): Flat[] {
 }
 export const shapes: Shapes = () => {
   const { look, lamps, prints, solids } = streetShapes(PLAN, (b) => { byHand(b); room(b); }), own = solidsOf(); paving(look.wet);
-  return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: own.map(stops) } };
+  return { look, lamps: shaded(lamps), prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: [...own.map(stops), ...UNDER.map(([s, q, along, out]) => ({ ...stops(boxAt(spot(s, q, -.4), along, .2, out, east(s))), tone: 'floor' as const }))] } };
 };

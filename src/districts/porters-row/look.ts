@@ -4,6 +4,7 @@ import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
 import { above } from '../west-market/above';
 import { hands } from '../west-market/hands';
+import { shine } from '../west-market/shine';
 import { card } from './card';
 import { HANDS } from './dressing';
 import { PLAN, TOWERS } from './plan';
@@ -11,5 +12,5 @@ import { zone } from './zone';
 
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints, ...drawn } = await shapesOf(card.id, { phone }), high = await above(18.6, TOWERS, "Porters' Row"), put = await hands(HANDS);
-  return { ...drawn, things: [...streetThings(PLAN, prints), ...high, ...put], zone };
+  return { ...drawn, look: { ...drawn.look, damp: shine(drawn.lamps ?? [], phone) }, things: [...streetThings(PLAN, prints), ...high, ...put], zone };
 }

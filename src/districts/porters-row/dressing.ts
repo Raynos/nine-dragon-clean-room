@@ -4,7 +4,7 @@ import type { Paint } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { cords, type Stop } from '../west-market/dressing';
 import { type Hand, table } from '../west-market/hands';
-import { poleRack, rests, roofedStall, sacks, yoke } from '../west-market/made';
+import { BAMBOO, lamp as paperLamp, poleRack, rests, roofedStall, sacks, yoke } from '../west-market/made';
 import { KIT_TOP } from '../west-market/plan';
 import { BEHIND } from '../west-market/stalls';
 import { HALF, ROAD, SHELF, east, outOf, spot } from '../west-market/where';
@@ -38,7 +38,7 @@ export function byHand(b: Block): void {
   for (const [a0, up, wide, seed] of [[-52.2, 7.4, 2.8, 841], [-68.6, 6.6, 2.4, 846], [-85.4, 7, 3, 853], [-94.6, 6.4, 2.6, 859]] as const) b.draw('washing', spot(a0, -8.3, up), east(a0), { seed, wide });
   for (const [a0, up, wide, high, seed] of [[-55.6, 6.2, 1.8, 1.7, 861], [-63.8, 7.8, 1.4, 2.2, 866], [-72.6, 6, 2.2, 1.5, 871], [-76.8, 8.6, 1.6, 2, 877], [-81.6, 6.3, 1.5, 1.8, 882], [-90.4, 8.2, 2.2, 2.4, 888], [-98.2, 6.6, 1.7, 1.6, 893]] as const) b.draw('climber', spot(a0, -8.3, up), east(a0), { seed, wide, high });
   // two corners where they rest: a large one at the railing, in view of all who come in from the hall, a small one behind those who eat
-  b.at(spot(-51.3, 2.95, .02), east(-51.3) + 180, () => rests(s, 1811, 7, 1)); b.at(spot(-52.3, 3.6, .02), east(-52.3) + 180, () => poleRack(s, 1822, 7));
+  b.at(spot(-51.3, 2.95, .02), east(-51.3) + 180, () => rests(s, 1811, 7, 2)); b.at(spot(-52.9, 3.35, .02), east(-52.9), () => { s.tube([[0, 0, .5], [0, 2.1, .46]], .024, BAMBOO, 6, true); s.tube([[0, 2.04, .48], [0, 2.08, -.02]], .016, BAMBOO, 5, true); s.tube([[0, 2.08, 0], [0, 1.9, 0]], .005, IRON, 4); paperLamp(s, [0, 1.6, 0], .15, [1, .48, .12]); s.lamp({ at: [0, 1.55, -.3], colour: [1, .66, .36], power: 15, reach: 5, kind: 'lamp' }); }); b.at(spot(-52.3, 3.6, .02), east(-52.3) + 180, () => poleRack(s, 1822, 7));
   b.at(spot(-65.9, -7.6, .03), east(-65.9), () => rests(s, 1833, 5, 2));
   // the road stops here, under a lamp of its own
   b.draw('lampPost', spot(-104.8, -8.2, .03), east(-104.8) + 90, { seed: 77, open: true }); s.lamp({ at: spot(-104.8, -7.4, 3.6), colour: [1, .72, .42], power: 90, reach: 14, kind: 'lamp' });

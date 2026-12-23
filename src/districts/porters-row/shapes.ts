@@ -23,8 +23,8 @@ export function solidsOf(): Flat[] {
 }
 /** how far the shelf goes back: up to the hall in the north, up to the houses else */
 const deep = (s: number): number => (s > -54 ? 17.6 : 9.8);
-/** the open shops under the towers burn a third lower than the kit has them: their goods were one white patch. (Not the hall in the cliff: that is dim as it is) */
-const softer = (l: Lamp): Lamp => (l.at[1] < SHELF + 3.4 && l.at[2] > TOWERS[0]!.z - TOWERS[0]!.hx && outOf(l.at[0], l.at[2]).q < -7.5 ? { ...l, power: l.power * .68 } : l);
+/** the open shops under the towers burn less than half as strong as the kit has them: their goods were one white patch. (Not the hall in the cliff: that is dim as it is) */
+const softer = (l: Lamp): Lamp => (l.at[1] < SHELF + 3.4 && l.at[2] > TOWERS[0]!.z - TOWERS[0]!.hx && outOf(l.at[0], l.at[2]).q < -7.5 ? { ...l, power: l.power * .42 } : l);
 export const shapes: Shapes = () => {
   const { look, solids, lamps, prints } = streetShapes(PLAN, byHand), own = solidsOf(); paving(look.wet, FROM, TO + .8, deep, [[-.7, 1.1]]);
   return { look, lamps: lamps.map(softer), prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2)], ground: { solids: own.map(stops) } };

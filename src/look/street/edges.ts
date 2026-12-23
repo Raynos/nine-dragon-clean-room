@@ -37,8 +37,10 @@ function byDoor(plan: StreetPlan, [x, , z]: V3, half: number): boolean {
   return plan.fronts.some((f) => f.doors.some((d) => { const t = turnOf(f) * Math.PI / 180, dx = x - f.left[0] - Math.cos(t) * d.at, dz = z - f.left[1] + Math.sin(t) * d.at, u = dx * Math.cos(t) - dz * Math.sin(t), v = dx * Math.sin(t) + dz * Math.cos(t); return Math.abs(u) < d.wide / 2 + half && v > -half && v < BEFORE + half; }));
 }
 
-/** The parts of the kit that hang here. What stands on the ground keeps out of the free way and away from doors. */
-export function hangOn(plan: StreetPlan, q: Stretch): EdgePart[] {
+/** The parts of the kit that hang here, but none where the front is `clear` */
+export const hangOn = (plan: StreetPlan, q: Stretch): EdgePart[] => { const c = q.front.clear, [x, z] = q.front.left; return allOn(plan, q).filter((p) => { const d = Math.hypot(p.at[0] - x, p.at[2] - z); return !c || d < c[0] || d > c[1]; }); };
+/** What stands on the ground keeps out of the free way and away from doors */
+function allOn(plan: StreetPlan, q: Stretch): EdgePart[] {
   const hung: EdgePart[] = [];
   const r = dice(q.seed + 3), room = Math.max(0, q.room); let one = q.seed * 13;
   const put = (part: PartName, x: number, up: number, z: number, o: Partial<Ask> = {}): void => { hung.push({ part, at: onStretch(q, x, ground(q, x) + up, z), turn: q.turn, ask: { seed: ++one, ...o } }); };

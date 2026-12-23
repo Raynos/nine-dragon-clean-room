@@ -1,7 +1,7 @@
 // Where everything stands on the first street, by hand: s metres north of the bridge, q metres out from the road's middle (where.ts).
 import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { turned } from '../../look/things/make';
+import { plain, turned } from '../../look/things/make';
 import { dice } from '../../look/stand/street';
 import { facade } from '../../look/street/dress';
 import { beamScale, coils, gate, hoistTower, lamp, load, openSack, poleRack, roofBoard, roofedStall, sacks, yoke } from './made';
@@ -12,27 +12,33 @@ import { FIRST, FROM as START, HOUSE_SIDES, KIT_TOP, SIDES, TO as END, YARD } fr
 import { BEHIND, HOUSES, NORTH_GATE, NORTH_STALLS, RAIL_STALLS, YARD_STALLS } from './stalls';
 import { GATE, HALF, HOIST, ROAD, SHELF, east, spot } from './where';
 
-const STONE: Paint = { scan: 'paving-slabs', tint: [.74, .7, .66], wet: .5, grime: .5 }, YARDS: Paint = { scan: 'paving-slabs', tint: [.56, .5, .44], wet: .45, grime: .75 }, KERB: Paint = { scan: 'concrete-stained', tint: [.95, .9, .84], wet: .4, grime: .6 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .56, .52], wet: .6, grime: .8 };
-/** four tones of the road's slabs, block by block */
-const TONES = [[.86, .77, .67], [1.02, .94, .83], [.74, .74, .8], [1.16, 1.07, .93]] as const;
+const STONE: Paint = { scan: 'paving-slabs', tint: [.74, .7, .66], wet: .5, grime: .5 }, YARDS: Paint = { scan: 'paving-slabs', tint: [1.55, 1.45, 1.4], wet: .06, grime: .45 }, KERB: Paint = { scan: 'concrete-stained', tint: [1.6, 1.52, 1.44], wet: .1, grime: .6 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .56, .52], wet: .6, grime: .8 };
+/** four tones of the road's slabs, block by block. (Damp ground keeps 42 % of its paint, src/look/scans/material.ts: these are that much paler, so that the stone stays light) */
+const TONES = [[1.72, 1.62, 1.58], [1.9, 1.79, 1.74], [1.56, 1.55, 1.7], [2, 1.9, 1.84]] as const;
 /** where feet have worn the road paler and smooth: how far out, and half how wide. (Nothing on wheels climbs here) */
 const FEET = [[-2.1, .62], [.55, .62]] as const;
 /** the road's stones are this much smaller than the scan has them */
 const FINE = 1.7;
+/** how far the shelf goes back before the houses, by s */
+const DEEP = (a: number): number => (a > YARD.from - 1 && a < YARD.to + 1 ? 15.5 : a > FIRST - 1 ? 17.5 : 9.8);
+/** The city's shelf ends before our paving does, north of the painted gate: whoever went behind the houses fell through what he saw. Its missing part: [s, q] of the middle, half along, half across; its top is the shelf */
+export const UNDER: readonly (readonly [s: number, q: number, along: number, out: number])[] = Array.from({ length: Math.ceil((END - FIRST + 1) / 4) }, (_, i) => [FIRST - 1 + i * 4 + 2, -15.9, 2.15, 2.9] as const);
 /** the paving: the road, its kerb, and the shelf behind it up to the walls. Into the street's wet floor */
-export function paving(wet: Shape, FROM = START, TO = END, deep = (a: number): number => (a > YARD.from - 1 && a < YARD.to + 1 ? 15.5 : a > FIRST - 1 ? 17.5 : 9.8), feet: readonly (readonly [number, number])[] = FEET): void {
+export function paving(wet: Shape, FROM = START, TO = END, deep = DEEP, feet: readonly (readonly [number, number])[] = FEET): void {
   const r = dice(41), step = 2.4, n = Math.round((TO - FROM) / step), at = (s: number, q: number, up: number): V3 => { const v = spot(s, q); return [v[0], up, v[2]]; };
   for (let i = 0; i < n; i++) {
     const a = FROM + (TO - FROM) * i / n, b = FROM + (TO - FROM) * (i + 1) / n, u = (a - FROM), back = deep(a);
     for (let q = -HALF; q < HALF - .01; q += 2) {
-      const tone = TONES[Math.floor(r() * TONES.length)]!, damp = .35 + r() * .3;
+      const tone = TONES[Math.floor(r() * TONES.length)]!, damp = .03 + r() * .1;
       // (in strips of half a metre, so that a trodden way begins and ends softly)
-      for (let e = q; e < q + 1.99; e += .5) { const t = Math.max(0, ...feet.map(([m, w]) => 1 - Math.max(0, Math.abs(e + .25 - m) - w * .4) / w)), k = 1 + .17 * t; wet.quad(at(a, e + .5, ROAD + .012), at(b, e + .5, ROAD + .012), at(b, e, ROAD + .012), at(a, e, ROAD + .012), { ...STONE, tint: [tone[0] * k, tone[1] * k, tone[2] * k], wet: damp * (1 - .65 * t), grime: .6 - .25 * t }, { uv: [[u, e + .5], [u + step, e + .5], [u + step, e], [u, e]].map(([x, y]) => [x! * FINE, y! * FINE] as const) }); }
+      for (let e = q; e < q + 1.99; e += .5) { const t = Math.max(0, ...feet.map(([m, w]) => 1 - Math.max(0, Math.abs(e + .25 - m) - w * .4) / w)), k = 1 + .17 * t; wet.quad(at(a, e + .5, ROAD + .012), at(b, e + .5, ROAD + .012), at(b, e, ROAD + .012), at(a, e, ROAD + .012), { ...STONE, tint: [tone[0] * k, tone[1] * k, tone[2] * k], wet: damp * (1 - .65 * t), grime: .38 - .2 * t }, { uv: [[u, e + .5], [u + step, e + .5], [u + step, e], [u, e]].map(([x, y]) => [x! * FINE, y! * FINE] as const) }); }
     }
     wet.quad(at(a, -HALF - .26, ROAD + .03), at(a, -HALF, ROAD + .03), at(b, -HALF, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: 0, v0: u }); wet.quad(at(b, -HALF - .26, SHELF), at(a, -HALF - .26, SHELF), at(a, -HALF - .26, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: u });
     for (let q = -HALF - .26; q > -back; q -= 2.4) wet.quad(at(a, q, SHELF + .03), at(b, q, SHELF + .03), at(b, q - 2.4, SHELF + .03), at(a, q - 2.4, SHELF + .03), YARDS, { u0: u + 7, v0: q });
   }
 }
+/** dark shades with a cool light under some of the shops' awnings (shapes.ts hangs the shop's own lamp under them) */
+export const SHADES = [[-25, -7.5], [22.8, -5.7], [34.4, -8], [62.6, -8.1], [73, -7.4], [83.4, -7.9]] as const;
 /** hands the street kit's block all that is ours */
 export function byHand(b: Block): void {
   const s = b.walls, kerb = ROAD - SHELF; b.at(GATE.at, GATE.turn, () => gate(b)); b.at(spot(HOIST.s, HOIST.q), east(HOIST.s), () => hoistTower(b));
@@ -55,6 +61,7 @@ export function byHand(b: Block): void {
   for (const [a, q, turn, cans] of [[57.6, -5.6, 0, 1], [69.6, -5.7, 4, 0], [92.4, -6.2, 60, 0], /* (where the porters' race begins) */ [23.7, -4.9, 6, 1]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 3 + 90), cans: !!cans }));
   b.at(spot(49.2, -16, .03), east(49), () => poleRack(s, 411, 13));
   for (const [a, q, wide, seed] of [[58.6, -9.35, 3.9, 74], [62.6, -9.3, 3.7, 79], [67.2, -9.15, 3.9, 83], [73, -8.6, 3.8, 88], [77.8, -8.5, 3.6, 92], [83.4, -9.1, 3.8, 97], [88.2, -8.95, 3.9, 104]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
+  for (const [a, q] of SHADES) b.at(spot(a, q, 0), east(a), () => { s.tube([[0, 3.05, 0], [0, 2.5, 0]], .008, IRON, 4); turned(s, [0, 2.3, 0], [[.24, 0], [.235, .02], [.1, .13], [.04, .2]], plain([.03, .05, .05], { wet: .6, grime: .3 }), 10); turned(s, [0, 2.29, 0], [[.21, .012], [0, .03]], { scan: 'plain', tint: [.6, 1, .9], glow: .8 }, 8); });
   // the scale where loads are weighed before they go up, and what waits for it
   b.at(spot(-3.4, -8.6, .03), east(-3.4) + 8, () => beamScale(b));
   for (const [a, q, wide, high, turn] of [[-1.2, -11.2, 3, 5, 4], [-5.6, -11.3, 2, 4, -8], [.6, -8.2, 2, 3, 85], [6.9, -11.6, 3, 6, 0], [7.6, -8.6, 2, 3, -20], [28.6, -6.6, 2, 4, 6], [-16.3, -10.4, 2, 5, 90]] as const) b.at(spot(a, q, .03), east(a) + turn, () => sacks(b, { wide, high, seed: Math.round(a * 10 + 200) }));
@@ -62,7 +69,7 @@ export function byHand(b: Block): void {
   for (const [a, q, turn] of [[-1, -13.6, 0], [10.6, -11, 70], [-26.6, -8.1, 0]] as const) b.at(spot(a, q, .03), east(a) + turn, () => poleRack(s, Math.round(a * 7 + 300)));
   for (const [a, q] of [[-14.6, -12.6], [9.2, -12.6], [30.2, -7.4], [-24.9, 3.2]] as const) b.at(spot(a, q, .03), a * 20, () => coils(s, Math.round(a + 50), 4));
   // the northern end: loads for the morning, and a lamp to each side that shows the wall
-  for (const [q, wide, high] of [[-6.6, 3, 3], [2.4, 2, 2]] as const) b.at(spot(99.7, q, q < -HALF ? .03 : .015), east(99.7) - 90, () => sacks(b, { wide, high, seed: Math.round(q * 10 + 3100) }));
+  for (const [q, wide, high] of [[2.4, 2, 2]] as const) b.at(spot(99.7, q, q < -HALF ? .03 : .015), east(99.7) - 90, () => sacks(b, { wide, high, seed: Math.round(q * 10 + 3100) }));
   for (const q of [-8.9, 3.5]) { const v = spot(98.6, q, q < -HALF ? .03 : .015); s.tube([v, [v[0], v[1] + 4.6, v[2]]], .045, IRON, 5, true); const e = spot(99.2, q > 0 ? 2.2 : -7.4, 4.7); s.tube([[v[0], v[1] + 4.55, v[2]], e], .022, IRON, 5); s.tube([[e[0], e[1] - .18, e[2]], e], .16, { scan: 'metal-green', tint: [.9, 1, .9], grime: .5 }, 10, true); s.lamp({ at: [e[0], e[1] - .35, e[2]], colour: [1, .78, .5], power: q > 0 ? 62 : 22, reach: 9, kind: 'lamp' }); }
   // loose loads along the kerb and between the stalls
   for (const [a, q, what, turn] of [[-31.2, 3.1, 'basket', 0], [-20.9, 3.2, 'basket', 40], [-20.4, 2.7, 'basket', 10], [-14.6, 3.2, 'bale', 80], [11, 3.2, 'basket', 0], [21.5, 3.2, 'bale', 85], [21.4, 2.6, 'sack', 20], [32.9, 3.2, 'basket', 70], [-10.4, -5.2, 'basket', 0], [-7, -5.6, 'basket', 30], [6.6, -5.4, 'bale', 12], [5.6, -12.4, 'bale', 4], [5.6, -12.9, 'bale', 9], [12.8, -5.6, 'basket', 0], [13.4, -5.3, 'basket', 60], [20.2, -5.8, 'bale', 6], [25.9, -5.4, 'basket', 0], [-17.3, -7.1, 'bale', 0], [-28.2, -6.4, 'basket', 0], [35.9, -7.4, 'bale', 30]] as const) load(b, what, spot(a, q, q < -HALF ? .03 : .015), east(a) + turn, Math.round(a * 11 + 500));
