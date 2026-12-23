@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-23, 00:08. This is the plan being built. It replaces the
+> **State:** open, 2026-12-23, 01:36. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -15,7 +15,7 @@ public game's own address. Nothing else counts as delivered.
 
 | Part                       | State                                           |
 |----------------------------|-------------------------------------------------|
-| Free places                | Live: the ten districts below, and the stair    |
+| Free places                | Live: the eleven districts below, and the stair |
 |                            | street                                          |
 | Way in from the title      | Live. "Continue" goes back to where he stood    |
 | Newcomer's test            | 312 s: never dull by its count, but 100 of 156  |
@@ -26,18 +26,22 @@ public game's own address. Nothing else counts as delivered.
 |                            | fairer one is being built                       |
 | The city as one world      | Join 878defec is public: 14,470 homes reached   |
 |                            | on foot, every gang has a floor. A cold opening |
-|                            | in the square takes 16 to 17 s; goal under 10,  |
-|                            | then 7                                          |
-| Districts open             | 10 of 24: Dragon Gate Square, West Market with  |
-|                            | Porters' Row, Red Door (until mission 6; its    |
-|                            | ruins are next), Kitchen Line, Station Road,    |
+|                            | in the square takes about 10 s (it was 12 to    |
+|                            | 17), the first journey 6.6 s (9.5); goal under  |
+|                            | 10 each time, then 7. It holds far too much     |
+|                            | memory: 5.7 GB in the square, more after each   |
+|                            | journey; the mend is being measured             |
+| Districts open             | 11 of 24: Dragon Gate Square, West Market with  |
+|                            | Porters' Row, Red Door (as it was, and as ruins |
+|                            | after mission 6), Kitchen Line, Station Road,   |
 |                            | Drowned Market, Hum Street, Night Market,       |
-|                            | Temple Street, Engine Row                       |
-| Main quest                 | Missions 1 to 6 live. The checker has passed    |
-|                            | six parts of 6 by real keys; its first part and |
-|                            | its end are still to be seen, and fresh passes  |
-|                            | of 1, 3, 4 and 5. 7 to 14 are built in first    |
-|                            | versions and shut                               |
+|                            | Temple Street, Engine Row, Cloud Gardens        |
+| Main quest                 | Missions 1 to 6 live. The checker has played 6  |
+|                            | to its end screen by real keys; a few scenes in |
+|                            | its middle, and fresh passes of 1, 3, 4 and 5,  |
+|                            | are still to be seen. 7 has its last walks, 8   |
+|                            | waits for them and the owner, 9 to 15 go        |
+|                            | through by script or nearly, all shut           |
 | Missions begun in a street | 3, 4, 5 and 6 begin in the stair street. After  |
 |                            | 6 the way out of the fallen street works by     |
 |                            | real keys                                       |
@@ -48,8 +52,10 @@ public game's own address. Nothing else counts as delivered.
 | Activities                 | Live: the roof race (finished by keys and by    |
 |                            | touch) and the bead table. Cards, dice and a    |
 |                            | porters' race are not public                    |
-| Bosses of the open city    | Luk live in West Market: won once and lost once |
-|                            | by keys, by a player who reads the blows        |
+| Bosses of the open city    | Luk in West Market and Tsang in Station Road    |
+|                            | live; a beaten one is back after 30 minutes of  |
+|                            | play. Mrs Yiu has rules and body and waits for  |
+|                            | her motions                                     |
 | Finds and viewpoints       | Live in the open places                         |
 | Screen                     | Live: bars, maps, loot, levels, log, shop, what |
 |                            | to do against a blow, the map of the whole city |
