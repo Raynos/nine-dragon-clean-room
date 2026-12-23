@@ -6,7 +6,7 @@ import { wallWith } from '../../look/parts/parts';
 import { facade } from '../../look/street/dress';
 import type { Shapes } from '../../zone/city/shapes';
 import { luck, slack } from '../hanging-village/houses';
-import { GUSTS, type Gust } from './air';
+import { GUSTS, MAST, mastsOf, type Gust } from './air';
 import { LOFTS, NETS, PLANKS, solidsOf } from './solid';
 import { climb, stair } from './stair';
 import { ENGINE, HALF, HALL, HOUSES, LEGS, NET, STREET, middle, type House } from './where';
@@ -135,11 +135,15 @@ function engineLamp(s: Shape): void {
   const { x, z, deck } = ENGINE, y = deck + 6.4; s.tube([[x, y + .3, z], [x, y + 8, z]], .02, DARK, 4); s.box([x - .16, y - .2, z - .16], [x + .16, y + .2, z + .16], { scan: 'plain', tint: [1, .72, .42], glow: .6 }, { bevel: .07 }); s.box([x - .26, y + .2, z - .26], [x + .26, y + .3, z + .26], RED, { bevel: .03 });
   s.lamp({ at: [x, y - .4, z], colour: [1, .7, .42], power: 70, reach: 14, kind: 'lamp' });
 }
+/** a small light at the head of every mast on the street: it shines up through the kite's paper */
+function mastLights(s: Shape): void {
+  for (const m of GUSTS.flatMap((g) => mastsOf(g))) { if (m.y !== STREET) continue; const y = m.y + MAST; s.box([m.x - .09, y - .24, m.z - .09], [m.x + .09, y, m.z + .09], { scan: 'plain', tint: [1, .72, .42], glow: .55 }, { bevel: .04 }); s.lamp({ at: [m.x, y + .35, m.z], colour: [1, .8, .56], power: 16, reach: 5, kind: 'lamp' }); }
+}
 export const shapes: Shapes = () => {
   const b = new Block({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
-  HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([177.4, 402.3, w.z - w.hz], 180, () => arm(roofs.walls, 40)); }
+  HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([177.4, 399.5, w.z - w.hz], 180, () => arm(roofs.walls, 40)); }
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); lanterns(out); tower(out); engineLamp(out);
+  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); lanterns(out); tower(out); engineLamp(out); mastLights(out);
   // the fence to the gardens: cane, as high as two men
   for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
   const all = [b.walls, roofs.walls, ground, out];

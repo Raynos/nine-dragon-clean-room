@@ -4,18 +4,13 @@ import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { positionLocal } from 'three/tsl';
 import { instanceIndex, sin, uniform, uv, vec3 } from '../../look/tsl';
-import { GUSTS, type Gust } from './air';
+import { GUSTS, MAST, mastsOf, type Gust } from './air';
 import { COURSE } from './race';
-import { HALF, STREET, middle } from './where';
 
-/** m: how high a mast is, and how long the ribbon that stands up from it */
-export const MAST = 1.9, LONG = 2.4;
-const SCRAPS = 90, MASTS = 7, /** streaks of dust in a column */ STREAKS = 16, luck = (n: number): number => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+/** m: how long the ribbon is that stands up from a mast */
+export const LONG = 1.6;
+const SCRAPS = 90, /** streaks of dust in a column */ STREAKS = 16, luck = (n: number): number => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const PAPER = [0xd8431f, 0xe9b23a, 0xf0e6cf, 0x3b8f97] as const;
-/** the masts round a column, where there is something to stand on */
-export function mastsOf(g: Gust): { x: number; y: number; z: number; turn: number }[] {
-  return Array.from({ length: MASTS }, (_, i) => { const a = (i + .5) / MASTS * Math.PI * 2, x = g.x + Math.cos(a) * (g.r + .25), z = g.z + Math.sin(a) * (g.r + .25); return { x, y: x < middle(z) + HALF ? STREET : 395, z, turn: a }; }).filter((m) => m.x > middle(m.z) - HALF + .1);
-}
 /** how far the upper end of a ribbon is from its mast after so many seconds: the same sums as its picture's */
 export const tipOf = (i: number, s: number, turn: number): readonly [number, number] => { const x = Math.sin(7 - s * 9 + i * 1.9) * .34, z = Math.sin(5 - s * 7 + i) * .22; return [x * Math.cos(turn) + z * Math.sin(turn), z * Math.cos(turn) - x * Math.sin(turn)]; };
 /** a swallow of paper on cane, a wing's span wide, nose up, facing +z; two long tails */
