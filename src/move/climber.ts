@@ -412,7 +412,7 @@ export class Climber extends Mover {
       if (!hands) return false;
       const s = Math.hypot(v.x, v.z), by = wl > 0.1 ? [wx, wz] : s > 1 ? [v.x / s, v.z / s] : null;
       if (!by) return false;
-      const lip = findLip(this.place.phys, this.pos, by[0], by[1], N.handLow, N.handReach, N.handOut);
+      const lip = this.onHisSide(findLip(this.place.phys, this.pos, by[0], by[1], N.handLow, N.handReach, N.handOut));
       if (!lip || this.noRoom(lip) || (wl > 0.1 && wx * lip.nx + wz * lip.nz > -0.3)) return false;
       this.catchLip(lip, false);
       return true;
@@ -483,11 +483,13 @@ export class Climber extends Mover {
     }
     return null;
   }
+  /** Over a railing at a deadly drop he does not pull himself up either: such a lip has no place to stand, as far as he is concerned */
+  private onHisSide(lip: Lip | null, p: { x: number; z: number } = this.pos): Lip | null { return lip?.stand && this.place.phys.overEdge(p, lip.stand) ? { ...lip, stand: null } : lip; }
   /** the nearest lip any way round him with his feet at `p`, over all he has fallen to get there (m) */
   private reach(p: Vec, fallen: number, out: number = N.handOutFalling): Lip | null {
     let best: Lip | null = null, least = Infinity;
     for (const [x, z] of ROUND) {
-      const lip = findLip(this.place.phys, p, x, z, N.handLow, N.handReach + fallen, out);
+      const lip = this.onHisSide(findLip(this.place.phys, p, x, z, N.handLow, N.handReach + fallen, out), p);
       if (!lip || this.noRoom(lip, true)) continue;
       const d = Math.hypot(lip.x - p.x, lip.z - p.z);
       if (d < least) { least = d; best = lip; }
@@ -552,7 +554,7 @@ export class Climber extends Mover {
     const tx = lip.nz, tz = -lip.nx, side = (wx * tx + wz * tz) * wl;
     if (Math.abs(side) < 0.35) return;
     const s = Math.sign(side) * N.shimmySpeed * DT, to = { x: at.x + tx * s, y: at.y, z: at.z + tz * s };
-    const next = findLip(this.place.phys, { x: to.x + lip.nx * 0.06, y: to.y, z: to.z + lip.nz * 0.06 }, -lip.nx, -lip.nz, N.hangDrop - 0.35, N.hangDrop + 0.35, N.handOut);
+    const next = this.onHisSide(findLip(this.place.phys, { x: to.x + lip.nx * 0.06, y: to.y, z: to.z + lip.nz * 0.06 }, -lip.nx, -lip.nz, N.hangDrop - 0.35, N.hangDrop + 0.35, N.handOut), to);
     if (!next || !fits(this.place.phys, to.x, next.y - N.hangDrop, to.z)) return this.roundCorner(lip, tx * Math.sign(side), tz * Math.sign(side));
     this.lip = next;
     this.facing = Math.atan2(-next.nx, -next.nz);
@@ -564,7 +566,7 @@ export class Climber extends Mover {
   private roundCorner(lip: Lip, tx: number, tz: number): void {
     const phys = this.place.phys, y = lip.y - N.hangDrop, lo = N.hangDrop - 0.35, hi = N.hangDrop + 0.35, at = this.hangAt(lip);
     const outer = { x: lip.x + tx * (OFF_WALL + 0.12) - lip.nx * 0.12, y, z: lip.z + tz * (OFF_WALL + 0.12) - lip.nz * 0.12 };
-    const next = findLip(phys, at, tx, tz, lo, hi, N.handOut) ?? (fits(phys, outer.x, y, outer.z) ? findLip(phys, outer, -tx, -tz, lo, hi, N.handOut) : null);
+    const next = this.onHisSide(findLip(phys, at, tx, tz, lo, hi, N.handOut) ?? (fits(phys, outer.x, y, outer.z) ? findLip(phys, outer, -tx, -tz, lo, hi, N.handOut) : null), at);
     if (!next || next.nx * lip.nx + next.nz * lip.nz > 0.85) return;
     const to = this.hangAt(next);
     if (!fits(phys, to.x, to.y, to.z)) return;

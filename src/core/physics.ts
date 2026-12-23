@@ -87,9 +87,9 @@ export class Physics {
       .setCollisionGroups(b.edge ? groups(G_EDGE, 0xffff) : g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
     if (b.rot) d.setRotation(b.rot);
     const c = this.world.createCollider(d, body); this.like(c, b.floor);
-    if (b.edge) { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }; this.edges.push({ c, body, x: b.x, z: b.z, nx: 2 * (q.x * q.z + q.w * q.y) * b.edge, nz: (1 - 2 * (q.x * q.x + q.y * q.y)) * b.edge, r: Math.hypot(b.hx, b.hz), on: true }); }
+    if (b.edge) { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }; this.edges.push({ c, body, x: b.x, z: b.z, nx: 2 * (q.x * q.z + q.w * q.y) * b.edge, nz: (1 - 2 * (q.x * q.x + q.y * q.y)) * b.edge, r: Math.hypot(b.hx, b.hz), half: b.hx, low: b.y - b.hy, top: b.y + b.hy, on: true }); }
   }
-  private edges: { c: RAPIER.Collider; body: RAPIER.RigidBody; x: number; z: number; nx: number; nz: number; r: number; on: boolean }[] = [];
+  private edges: { c: RAPIER.Collider; body: RAPIER.RigidBody; x: number; z: number; nx: number; nz: number; r: number; half: number; low: number; top: number; on: boolean }[] = [];
   /** what holds a hero on foot at `p`: walls, floors and the unseen edges over rails. An edge that has him on the side of its drop lets him in */
   edgesFor(p: { x: number; z: number }): number {
     if (!this.edges.length) return G_WORLD | G_PLATFORM;
@@ -98,6 +98,13 @@ export class Physics {
       const on = x * e.nx + z * e.nz < 0; if (on !== e.on) { e.on = on; e.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); }
     }
     return G_WORLD | G_PLATFORM | G_EDGE;
+  }
+  /** does the way from `a` to a place to stand at `b` lead over such an edge, from its floor to its drop? (Whoever pulls himself up on a wall's top is not moved but put there: no edge would stop him) */
+  overEdge(a: { x: number; z: number }, b: { x: number; y: number; z: number }): boolean {
+    return this.edges.some((e) => {
+      const from = (a.x - e.x) * e.nx + (a.z - e.z) * e.nz, to = (b.x - e.x) * e.nx + (b.z - e.z) * e.nz; if (from >= 0 || to < 0 || b.y > e.top || b.y + 1.7 < e.low) return false;
+      const k = from / (from - to), x = a.x + (b.x - a.x) * k - e.x, z = a.z + (b.z - a.z) * k - e.z; return Math.abs(x * e.nz - z * e.nx) < e.half;
+    });
   }
   /** takes a body out of the world, and its edges out of the list */
   removeBody(body: RAPIER.RigidBody): void { this.edges = this.edges.filter((e) => e.body !== body); this.world.removeRigidBody(body); }
