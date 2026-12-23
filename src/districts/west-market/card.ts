@@ -15,14 +15,14 @@ import { GATE, HOIST, ROAD, SHELF, east, spot } from './where';
 
 const RAD = Math.PI / 180, mark = (s: number, q: number, turn: number) => { const [x, , z] = spot(s, q); return { at: { x, y: (q < -4 ? SHELF : ROAD) + .05, z }, facing: turn * RAD }; };
 export const card: Card = {
-  id: 'west-market', number: 2, name: 'West Market',
+  open: true, id: 'west-market', number: 2, name: 'West Market',
   box: { min: { x: -246, y: 240, z: 34 }, max: { x: -192, y: 310, z: 250.4 } },
   // the road with its shelf and roofs, and the whole bridge to the square
   walk: [{ min: { x: -250, y: 247, z: 36 }, max: { x: -190, y: 296, z: 173.6 } }, { min: { x: -214, y: 247, z: 128 }, max: { x: -35, y: 296, z: 154 } }],
   // north along the walk, over the bridge, and south through the freight portal (end.ts)
   ways: [
-    { ...mark(100.9, -3.6, east(100) + 90), wide: 15.4, high: 5, to: 'kitchen-line-arm' }, { at: { x: -35.6, y: SHELF, z: 148.5 }, facing: 54.6 * RAD, wide: 8, high: 4, to: 'dragon-gate' },
-/* Porters' Row, shut until it is dressed: no folder has that name */ { ...mark(-36, -2, east(-36) - 90), wide: 8.4, high: 4.5, to: 'porters-row' },
+    { ...mark(100.9, -3.6, east(100) + 90), wide: 15.4, high: 5, over: 8, to: 'kitchen-line-arm' }, { at: { x: -35.6, y: SHELF, z: 148.5 }, facing: 54.6 * RAD, wide: 8, high: 4, to: 'dragon-gate' },
+/* Porters' Row, shut until it is dressed: no folder has that name */ { ...mark(-36, -2, east(-36) - 90), wide: 8.4, high: 4.5, over: 8, to: 'porters-row' },
   ],
   // the city's plain towers with all that hangs on their fronts, and the ledges at their feet
   covers: [{ min: { x: -232, y: 250.3, z: 78 }, max: { x: -213, y: 260.2, z: 100 } }, { min: { x: -234, y: 246, z: 105 }, max: { x: -213, y: 306, z: 126 } }, { min: { x: -241.5, y: 246, z: 151 }, max: { x: -224, y: 290, z: 166 } }, { min: { x: -221, y: 246, z: 20 }, max: { x: -194, y: 278, z: 50 } }],
