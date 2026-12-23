@@ -2,7 +2,7 @@
 // friends on the flight down with bag 41 on Tao's back, and who gets it. By script: the save, where he begins, and the story taken back for the second answer.
 import { lastFlight, said } from '../last-flight.mjs';
 
-export const save = 'after-mission-2', url = '?city=city&stories=all', as = { level: 5, coins: 100 };
+export const save = 'after-mission-2', url = '?city=city', as = { level: 5, coins: 100 };
 const { now, until, hears, uses, goes, answers, beats, comes, paid, UP } = lastFlight({ id: 'a-place-in-the-queue', asks: 'bag', camp: 'card-room-backers', stands: [-1.32, 2.835, 6] });
 const plays = (key, what) => async (w) => {
   if (!(await comes(w))) return; let v = await until(w, (q) => q.shown.includes('eldest-girl'), 40); if (!w.check('they sit before the rice shop', v.shown.includes('eldest-girl') && v.shown.includes('nam'), said(v))) return; const was = v;

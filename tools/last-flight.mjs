@@ -40,6 +40,6 @@ export function lastFlight({ id, asks, camp, stands }) {
     await w.p.evaluate(([id, camp]) => { const { quests: q, won } = window.one.visit, s = q.save; s.over = s.over.filter((x) => x.id !== id); for (const k of Object.keys(s.chose)) if (k.startsWith(`${id}.`)) delete s.chose[k]; delete s.on[id]; delete s.past[id]; won.camps = won.camps.filter((x) => x !== camp); delete won.fallen[camp]; }, [id, camp]);
     await puts(w, FOOT); return w.again('from the beginning');
   };
-  const paid = async (w, was, thing) => { await w.wait(9000); const v = await now(w); w.check('it is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`); w.check(`and it is his: ${thing}`, await w.p.evaluate((x) => window.one.visit.gear.rewards.includes(x), thing)); };
+  const paid = async (w, was, thing) => { await w.wait(9000); const v = await now(w); w.check('it is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`); w.check(`and it is his: ${thing}`, await w.p.evaluate((x) => { const { gear, quests } = window.one.visit; /* (a thing to wear, or one that the city knows he owns: src/zone/stories/pays.ts) */ return gear.rewards.includes(x) || (x === 'marked-cards' && quests.book.quests.some((q) => q.pays === x && quests.done(q.id))); }, thing)); };
   return { now, until, hears, holds, uses, goes, answers, beats, comes, paid, /** from there to the landing */ UP: [[1.32, 4.4], [1.32, -0.9]] };
 }

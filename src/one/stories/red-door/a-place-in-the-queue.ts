@@ -122,7 +122,7 @@ const hides = (t: Tools): void => { const it = things.get(t)!; t.props.group.add
 const shoulders = (t: Tools): void => { const g = things.get(t)!.four; t.cast.get('nam').body.sockets.back.add(g); g.visible = true; g.scale.setScalar(0.9); g.position.set(0, -0.3, 0); g.rotation.set(0, PI, 0); };
 
 export const story: Story = {
-  inside: true, untried: true, rests: ['red-door.tower'], quest: ID, giver: 'eldest-girl', apart: ['seven-doors'], kept: 'She’ll be back when the stairs are clear',
+  inside: true, rests: ['red-door.tower'], quest: ID, giver: 'eldest-girl', apart: ['seven-doors'], kept: 'She’ll be back when the stairs are clear',
   roles: {
     'eldest-girl': { face: 'eldest-girl', ...girl(4011, 9, 1.29, [0.2, 0.05, 0.045], 'long') }, 'second-girl': { face: 'second-girl', ...girl(4037, 7, 1.2, [0.05, 0.1, 0.15], 'long', { hair: { col: HAIR, style: 'long', cut: 'parted' }, scarf: { col: [0.16, 0.05, 0.04], tail: 0.12 } }) }, 'smallest-girl': { face: 'smallest-girl', ...girl(4053, 5, 1.06, [0.2, 0.14, 0.04], 'long', { hood: [0.17, 0.05, 0.025] }) },
     // (he carries rice: broad, a short belted jacket, cloth round his arms)
