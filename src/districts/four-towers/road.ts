@@ -95,5 +95,4 @@ export function furniture(b: Block): void {
   // where the bridge comes in the hedge ends at two posts with light in them
   for (const z of [BRIDGE.z0 - .02, BRIDGE.z1 + .02]) { s.box([HEDGED.x - .33, Y, z - .27], [HEDGED.x + .33, Y + 1.9, z + .27], WALL, { skip: 'y', bevel: .02 }); s.box([HEDGED.x - .22, Y + 1.9, z - .17], [HEDGED.x + .22, Y + 2.35, z + .17], { ...ALABASTER, glow: .12 }, { skip: 'yY' }); s.box([HEDGED.x - .34, Y + 2.35, z - .28], [HEDGED.x + .34, Y + 2.42, z + .28], BRONZE, { bevel: .015 }); } TREES.forEach((z, i) => tree(b, treeAt(z), z, i + 5)); for (const z of BENCHES) bench(s, treeAt(z) - .1, z); basin(s);
   for (const z of [-224.2, -197.6, -171.4, -143.2, -130.4, -117.2]) s.lamp({ at: [treeAt(z) + .3, Y + .8, z], colour: WARM, power: 16, reach: 5, kind: 'lamp' });
-  s.lamp({ at: [(BASIN.x0 + BASIN.x1) / 2, Y + .9, A.z], colour: [.8, .92, 1], power: 12, reach: 4, kind: 'lamp' });
 }
