@@ -32,12 +32,12 @@ export const CHOW = {
   enjoys: 1, /** and if he does not come in after her for so long, she comes out to him (s) */ waits: 12, inside: 1.45, shoved: 7, room: 1.9, /** and out of his arm her irons turn nearly all of it */ outside: 0.25,
   /** hands hold on to his sleeve when he has stood in one place so long (s), at most so often, and for so long */
   still: 3, hands: 7, sleeve: 0.45,
-  eases: [1, 0.72, 0.42], /** with her nephews home */ home: 0.75,
+  eases: [1, 0.66, 0.3], /** with her nephews home */ home: 0.75,
 } as const;
 const STUCK: Weak = { word: 'Stuck', line: 'Wide cuts stick in the bedposts here. Parry her first iron, and cut while she stands open.' }, CLOSE: Weak = { word: 'Too close', line: 'She is inside your sword. A heavy blow makes room again.' };
 const iron = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', does: 'parry', from: [0, 1.75], wind: 0.29, recover: 0.05, cd: 0.02, mul: 0.15, reach: 1.25, arc: 110, lunge: 0.35, stops: true, knock: 0.3, lock: 0.06, ...o });
 export const IRONS: Readonly<Record<'left' | 'right' | 'elbow' | 'drop', Attack>> = {
-  left: iron('left', 'Iron from the left', { wind: CHOW.tick, mul: 0.24 }), right: iron('right', 'Iron from the right', { wind: CHOW.tick, mul: 0.2 }), elbow: iron('elbow', 'Elbows and irons', { row: true, mul: 0.09 }),
+  left: iron('left', 'Iron from the left', { wind: CHOW.tick, mul: 0.32 }), right: iron('right', 'Iron from the right', { wind: CHOW.tick, mul: 0.28 }), elbow: iron('elbow', 'Elbows and irons', { row: true, mul: 0.15 }),
   drop: iron('drop', 'Out of the top bunk', { does: 'dodge', from: [0, 60], wind: CHOW.swings, recover: 0.2, mul: 0.75, reach: 1.45, arc: 360, lunge: 0, knock: 4, heavy: true, lock: 0.2 }),
 };
 
@@ -84,7 +84,7 @@ export class Chow implements Mind {
   round: 1 | 2 | 3 = 1; /** s she is open */ open = 0;
   /** round two: 0 on the floor, 1 on her way up, 2 behind a curtain */ over: 0 | 1 | 2 = 0;
   private rest = 0.9; private left = 0; private side: 'left' | 'right' = 'left'; private rows = 0; private t = 0; private foot = 0; private spot: Vec | null = null; private saw: Act | null = null; private met = false; private bit = -9; private begun = false;
-  private stood = 0; private stands: Vec | null = null; private hands = 4; private enjoys = 0; private there = false; private alone = 0; private turn = 0; private close = false; private at = 0;
+  private stood = 0; private stands: Vec | null = null; private hands = 4; private enjoys = 0; private there = false; private alone = 0; private balked = 0; private turn = 0; private close = false; private at = 0;
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: ChowSetup) {
     f.fight.on((e) => {
       if (e.type === 'parry' && e.tell.foe === f) this.breaks();
@@ -131,9 +131,11 @@ export class Chow implements Mind {
     if (this.rest > 0) { this.rest -= DT; if (d > 1.15) b.go(f.fight.heroGround, CHOW.pace[this.round - 1]! * (this.round === 3 ? 1 : 0.7)); return true; }
     if (this.round === 2 && !this.left && this.rows >= CHOW.rows && hall.aisle(f.pos) >= 0) { this.rows = 0; this.over = 1; this.t = 0; this.tell({ type: 'up' }); return true; }
     if (d > IRONS.elbow.from[1] - 0.25) { b.go(f.fight.heroGround, CHOW.pace[this.round - 1]!); return true; }
-    if (!this.left) { this.side = (this.turn * 7 + this.round) % 3 ? 'left' : 'right'; this.turn++; b.rest(this.side, 0); if (b.ask(this.side)) { this.left = CHOW.row[this.round - 1]! - 1; this.tell({ type: 'tick', side: this.side }); } return true; }
-    b.rest('elbow', 0); this.look.as = this.left % 2 ? 'elbow_l' : 'elbow_r'; if (b.ask('elbow') && !--this.left) { this.rest = CHOW.rests[this.round - 1]!; this.rows++; } return true;
+    if (!this.left) { this.side = (this.turn * 7 + this.round) % 3 ? 'left' : 'right'; this.turn++; b.rest(this.side, 0); if (b.ask(this.side)) { this.balked = 0; this.left = CHOW.row[this.round - 1]! - 1; this.tell({ type: 'tick', side: this.side }); } else this.balks(); return true; }
+    b.rest('elbow', 0); this.look.as = this.left % 2 ? 'elbow_l' : 'elbow_r'; const goes = b.ask('elbow'); if (goes) this.balked = 0; else this.balks(); if (goes && !--this.left) { this.rest = CHOW.rests[this.round - 1]!; this.rows++; } return true;
   }
+  /** Near enough to strike and not let to, a bunk's corner between them: she stood there for ever. So she walks on round it, and the row is off */
+  private balks(): void { if ((this.balked += DT) < 0.35) return; this.left = 0; if (this.far > 0.7) this.b.go(this.f.fight.heroGround, CHOW.pace[this.round - 1]!); }
   /** Behind which curtain: a step or two before him or behind him, in the aisle he is in */
   private hides(): void {
     const { f, o: { hall } } = this, o = hall.own(this.hero), i = AISLES.reduce((best, x, k) => (Math.abs(x - o.x) < Math.abs(AISLES[best]! - o.x) ? k : best), 0), side = this.at++ % 2 ? 1 : -1, z = clamp(o.z, -HALF + 0.6, HALF - 0.6), p = hall.world(AISLES[i]!, clamp(z + side * 0.5, -HALF + 0.5, HALF - 0.5));
@@ -163,7 +165,7 @@ export class Chow implements Mind {
 }
 export const chowKind = (o: ChowSetup, made?: (m: Chow) => void): OwnKind => ({
   id: 'chow', family: 'gang', name: 'Chow', zh: '', levels: [1, 20], outline: 'Small, grey hair in a knot, an iron as long as her forearm in either hand.', asks: 'Elbows in. The point goes where a wide cut sticks.',
-  hp: 7.2, speed: CHOW.pace[0], keep: 0.9, poise: 1000, radius: 0.32, height: 1.55, elite: true, attacks: Object.values(IRONS) as Attack[],
+  hp: 9.7, speed: CHOW.pace[0], keep: 0.9, poise: 1000, radius: 0.32, height: 1.55, elite: true, attacks: Object.values(IRONS) as Attack[],
   mind: (f: Foe, b: Grip) => { const m = new Chow(f, b, o); made?.(m); return m; },
 } as unknown as OwnKind);
 /** Chow, there; `foe.wake()` begins it. The hall's `boxes()` have to stand before the ground is felt */
