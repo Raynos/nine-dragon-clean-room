@@ -22,13 +22,16 @@ export const NEAR = 25, BLOWS = 9;
 /** s: how long it takes to go: by itself, and for a talk or a film */
 const SOFT = 5, SOON = 0.6;
 /** By measure (ffmpeg's ebur128, over a whole round): the calm pieces are at -23 LUFS, the fight at -19. A voice is at -21 in its file. The engine adds 0.6 dB to
- *  the music on the way (its sliders take 6.1, its compressors give 6.7), so with this the calm ones lie 13 under a voice, and the fight 9 */
-export const LEVEL = 0.25, /** and under somebody who speaks in the street */ UNDER = 0.4;
+ *  the music on the way (its sliders take 6.1, its compressors give 6.7), so with this the calm ones lie 7 under a voice and 15 while somebody speaks. The fight's
+ *  goes 3 dB lower than that: a foe's warning has to stand 9 dB over it, and the whole keeps 2 dB under full */
+export const LEVEL = 0.5, /** and under somebody who speaks in the street */ UNDER = 0.4, /** the fight's piece, against the calm ones */ FIGHTS = 0.7;
+/** those who are after him and near */
+export const onHim = (s: Pick<Street, 'at' | 'foes'>): { far: number; boss: boolean }[] => s.foes.filter((f) => f.alive && f.awake && !f.yielded).map((f) => ({ far: Math.hypot(f.pos.x - s.at.x, f.pos.y - s.at.y, f.pos.z - s.at.z), boss: !!f.boss })).filter((f) => f.far < NEAR);
 
 export class CityEar {
   private readonly ear = new Ear(); private t = RESTS - FIRST; private plays = false; private back = 0; private fights = false;
   hear(s: Street, dt: number): Want | null {
-    const near = s.foes.filter((f) => f.alive && f.awake && !f.yielded).map((f) => ({ far: Math.hypot(f.pos.x - s.at.x, f.pos.y - s.at.y, f.pos.z - s.at.z), boss: !!f.boss })).filter((f) => f.far < NEAR);
+    const near = onHim(s);
     // (it takes two to begin it, and it stays until the last one)
     this.fights = near.length > 0 && (this.fights || near.length > 1 || near.some((f) => f.boss));
     this.back = s.quiet ? BACK : Math.max(0, this.back - dt);
@@ -52,14 +55,14 @@ function ahead(): (name: string, layer: string) => Promise<Layer> {
 }
 
 export class CityMusic {
-  private readonly ear = new CityEar(); private readonly make = typeof Worker === 'undefined' ? null : ahead(); private ready = false; private low = false;
+  private readonly ear = new CityEar(); private readonly make = typeof Worker === 'undefined' ? null : ahead(); private ready = false; private loud = 1; private fight = false;
   /** what plays, for a look from outside */ music: Music | null = null;
   constructor(private readonly engine: Pick<AudioEngine, 'into'>) {}
   /** once a picture; null: he is in a mission, or somewhere else */
   update(s: Street | null, dt: number): void {
     if (!this.music) { const to = this.make && this.engine.into('music'); if (!to) return; const m = this.music = new Music(to.ctx, to.to, this.make!); m.out.gain.value = LEVEL; void m.ready().then(() => { this.ready = true; }); }
     if (!this.ready) return;
-    this.music.wants(s && this.ear.hear({ ...s, tune: streetTune.loud > 0.02 }, dt), !s || s.quiet ? SOON : SOFT);
-    const low = !!s?.said; if (low !== this.low) { this.low = low; this.music.out.gain.setTargetAtTime(LEVEL * (low ? UNDER : 1), this.music.out.context.currentTime, low ? 0.1 : 0.6); }
+    const want = s && this.ear.hear({ ...s, tune: streetTune.loud > 0.02 }, dt); this.music.wants(want, !s || s.quiet ? SOON : SOFT);
+    /* (with none wanted as it was: it still fades) */ if (want) this.fight = want.play === FIGHT.play; const loud = (s?.said ? UNDER : 1) * (this.fight ? FIGHTS : 1); if (loud !== this.loud) { const down = loud < this.loud; this.loud = loud; this.music.out.gain.setTargetAtTime(LEVEL * loud, this.music.out.context.currentTime, down ? 0.1 : 0.6); }
   }
 }

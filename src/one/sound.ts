@@ -14,6 +14,7 @@ import { Sounds } from '../sound/play';
 import { onSettings } from '../ui/settings';
 import type { M1Beat } from './m1';
 import { BEDS, LIFT } from './beds';
+import { CityBed } from './city-bed';
 import { MADE, RATE, type MadeId } from './made';
 import { MadeAhead } from './made-ahead';
 
@@ -66,14 +67,14 @@ export class OneSound {
   /** begun once, and then only louder or softer: a silent loop costs next to nothing */ private readonly level = new Map<Layer, GainNode>(); private secs = 0.6; private once: Sounds | null = null; private eye: Ear | null = null; /** what is cut to a film and still sounds */ private film: { fade: GainNode; source: AudioBufferSourceNode }[] = []; private scene = 0;
   /** until they talk again (s) */ private quiet = Infinity;
   /** computed while he is still on the first page: the drums take half a second */ private readonly ahead = new MadeAhead((Object.keys(MADE) as MadeId[]).filter((l) => !loopNames().includes(`one-${l}`)));
-  private city: CityMusic | null = null;
+  private city: CityMusic | null = null; private readonly bed = new CityBed();
   constructor(private readonly engine: Engine) { onSettings((s) => engine.setVolumes?.({ master: FULL.master * s.master, music: FULL.music * s.music, sfx: FULL.sfx * s.sfx, ambience: FULL.ambience * s.ambience })); this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
 
-  beat(id: M1Beat): void { this.cut(); const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
+  beat(id: M1Beat): void { this.cut(); this.bed.out(); const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
   /** when a beat of any mission begins: what that beat sounds like, or else its place */
   at(mission: string, beat: string, place: string): void {
     if (mission === 'm1') { this.beat(beat as M1Beat); return; }
-    this.cut(); const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
+    this.cut(); this.bed.out(); const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
     const o = ONCE[id], moment = MOMENTS[o?.with ?? id];
@@ -85,6 +86,7 @@ export class OneSound {
   /** once a picture: the first one after his first tap opens it all */
   update(dt: number, cam: Ear, /** where he goes about freely in the city; null: a mission, a room */ street: Street | null = null): void {
     if (street) this.city ??= new CityMusic(this.engine); this.city?.update(street, dt);
+    const bed = street && this.bed.hear(street); if (bed) { for (const l of Object.keys(this.want) as Layer[]) this.want[l] = bed[0][l] ?? 0; this.quiet = Infinity; this.secs = bed[1]; this.apply(); }
     this.eye = cam; this.quiet -= dt; if (this.quiet <= 0) { this.quiet = Infinity; this.want.market = TALKS; this.secs = 14; this.apply(); }
     if (!this.once) { const e = this.engine.into('sfx'); if (!e) return; this.once = new Sounds(e.ctx, e.to); void this.once.ready(...Object.keys(ONCE).map((n) => `one-${n}`)).catch(() => {}); this.apply(); }
   }
