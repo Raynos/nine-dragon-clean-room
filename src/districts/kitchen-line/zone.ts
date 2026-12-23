@@ -17,6 +17,9 @@ export const zone: Ground = {
     [man('cleaver', -1.3, 0.2), man('cleaver', 1.2, -0.6), man('runner', 0.4, 1.6)],
     [man('cleaver', -1.6, -0.4), man('docker', 0.2, -1.2), man('cleaver', 1.7, 0.5), man('runner', -0.2, 1.7)],
   ] }],
-  jobs: [{ id: 'kitchen-line.water', name: 'Water for the kitchens', text: 'Beat the gang at the locked tap', of: 3, counts: (f) => f.den === TAP, at: { x: post.at.x, y: FOOT + 0.05, z: post.at.z } }],
+  jobs: [
+    { id: 'kitchen-line.water', name: 'Water for the kitchens', text: 'Beat the gang at the locked tap', of: 3, counts: (f) => f.den === TAP, at: { x: post.at.x, y: FOOT + 0.05, z: post.at.z } },
+    { id: 'kitchen-line.open', name: 'Keep the tap open', text: 'Beat them and those who come after', of: 6, counts: (f) => f.den === TAP, at: { x: post.at.x, y: FOOT + 0.05, z: post.at.z } },
+  ],
   spots: { /** between two stools at the third stall of the yard, and the cook behind it */ noodles: mark(-0.24, 1.4, 180), 'noodles-keeper': mark(-0.35, -0.55, 0), /** where the lens stands while he eats: past the awning's posts */ 'noodles-lens': mark(1.21, 2.95, 180) },
 };

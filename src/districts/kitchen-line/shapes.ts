@@ -16,7 +16,7 @@ const RAD = Math.PI / 180;
 
 /** the city's great arcade behind the yard, and the pier by the gate, in the street's concrete */
 function walls(b: Block): void {
-  again(b, bodies.rows as unknown as number[][], (x, y) => (y > 300 ? [] : x < -180 ? (y < 280 ? [[-165, -30]] : []) : [[-150, -44], [-158, -30]]));
+  again(b, bodies.rows as unknown as number[][], (x, y) => (y < 249 || y > 300 ? [] : x < -180 ? (y < 280 ? [[-165, -30]] : []) : [[-150, -44], [-158, -30]]));
   for (const [px, pz, turn, high] of [[-179 + 1.7, -8.3, 90, 16], [-179, -8.3 - 1.7, 180, 16]] as const) b.draw('pipes', [px, 252, pz], turn, { seed: turn, high });
   b.draw('climber', [-175.72, 252, -8.9], 90, { seed: 12, wide: 2.6, high: 1.4 }); b.draw('sign', [-177.3, 256.8, -7.4], 90, { seed: 14, high: 2.2, open: true });
 }
@@ -40,7 +40,7 @@ function also(b: Block): void {
   { const { x, z, half } = PIER, top = 252, w = 1.68; b.walls.box([x - half - 0.02, FOOT - 0.1, z - half - 0.02], [x + half + 0.02, top + 0.02, z + half + 0.02], STAINED, { bevel: 0.06 }); b.walls.box([x - w, top, z - w], [x + w, 269.4, z + w], STAINED, { bevel: 0.08 });
     for (const y of [255, 259.5, 264]) b.walls.box([x - w - 0.06, y, z - w - 0.06], [x + w + 0.06, y + 0.45, z + w + 0.06], RUST, { bevel: 0.02 });
     for (const [dx, dz, turn] of [[w + 0.02, 0.6, 90], [-w - 0.02, -0.5, -90], [0.7, w + 0.02, 0], [-0.6, -w - 0.02, 180]] as const) b.draw('pipes', [x + dx, top, z + dz], turn, { seed: Math.round(turn + 200), high: 16 });
-    for (const [dx, dz, turn] of [[half + 0.05, 1.4, 90], [1.2, half + 0.05, 0], [-1.6, -half - 0.05, 180]] as const) b.draw('climber', [x + dx, top + 0.02, z + dz], turn, { seed: 5 + Math.round(turn), wide: 2.4, high: 1.3 });
+    for (const [dx, dz, turn] of [[half + 0.05, 1.4, 90], [-1.6, -half - 0.05, 180]] as const) b.draw('climber', [x + dx, top + 0.02, z + dz], turn, { seed: 5 + Math.round(turn), wide: 2.4, high: 1.3 });
     b.draw('sign', [x + w + 0.02, 256.6, z - 0.6], 90, { seed: 4, high: 2.2, open: true }); b.draw('sign', [x + 0.4, 257.4, z - w - 0.02], 180, { seed: 9, high: 2.2, open: true }); }
   // the homes over the gate, on all sides but the one that touches its neighbour
   facade(b, { left: [-164.1, -18.05], right: [-173.1, -18.05], from: TOPS.homes, top: TOPS.low, seed: 31 }); facade(b, { left: [-173.1, -5.95], right: [-164.1, -5.95], from: TOPS.homes, top: TOPS.low, seed: 32 }); facade(b, { left: [-173.15, -18], right: [-173.15, -6], from: TOPS.homes, top: TOPS.low, seed: 33 });
@@ -64,14 +64,19 @@ function also(b: Block): void {
   for (const f of NORTH) b.walls.lamp({ at: [f.x + Math.sin(f.turn * RAD) * 1.5, FOOT + 2.6, f.z + Math.cos(f.turn * RAD) * 1.5], colour: f.name === 'repair-front' ? [1, 0.72, 0.42] : [1, 0.62, 0.7], power: 34, reach: 10, kind: 'lamp' });
   // the cooks
   for (const [i, s] of STANDS.entries()) {
-    const seed = 60 + i * 7; b.draw('stall', at(s, 0, 0), s.turn, { seed, wide: s.wide, bare: true, out: 1.05 }); b.draw('awning', at(s, 0, -0.25, 2.9), s.turn, { seed, wide: s.wide + 0.7, reach: 2.3 });
+    const seed = 60 + i * 7; b.draw('stall', at(s, 0, 0), s.turn, { seed, wide: s.wide, bare: true, out: 1.05 }); /* (none over the stall by the tap: the lens hung under its cloth for the whole fight) */ if (i !== 6) b.draw('awning', at(s, 0, -0.25, 2.9), s.turn, { seed, wide: s.wide + 0.7, reach: 2.3 });
     b.walls.lamp({ at: at(s, 0, 0.9, 2.1), colour: [1, 0.66, 0.34], power: 26, reach: 8, kind: 'lamp' });
     b.draw('gas', at(s, s.wide / 2 + 0.3, 0.3), s.turn, { seed }); b.draw(i % 2 ? 'crates' : 'basket', at(s, -s.wide / 2 - 0.45, 0.45), s.turn + 10, { seed });
   }
+  for (const [name, x, z, turn, seed] of LEFT) b.draw(name, [x, FOOT, z], turn, { seed, open: true });
   for (const [x, z, turn, seed] of POSTS) b.draw('lampPost', [x, FOOT, z], turn, { seed, open: true });
   for (const [name, x, z, turn, seed] of [['cart', -162, -36.4, 40, 2], ['cart', -188.2, -1.2, 80, 5], ['crates', -172.2, 1.6, 0, 4], ['crates', -174.6, -19.8, 20, 7], ['pot', -161.9, -19.2, 0, 3], ['pot', -152, -19.2, 0, 6], ['carton', -188.6, 3.4, 30, 9], ['gas', -164.6, 3.7, 0, 8]] as const) b.draw(name, [x, FOOT, z], turn, { seed });
 }
 
+/** Nobody walks there, but everybody looks there: the ground past the railing by the Conductor and beyond the shutter on the road north, up to the edge.
+ *  Four corners each, as Paving.quad takes them, and what stands on it: part, x, z, turn, seed */
+const BEYOND = [[[-147.2, -36.6], [-139.4, -39.2], [-132.2, -46.6], [-140.6, -57.4]], [[-132.2, -46.6], [-119, -62.6], [-126.4, -73.4], [-140.6, -57.4]], [[-119, -62.6], [-105.4, -76.6], [-111.6, -88], [-126.4, -73.4]], [[-139.5, -64], [-124.4, -75.6], [-128.6, -80], [-142, -79.6]], [[-150.6, -70.5], [-139.5, -64], [-142, -79.6], [-151.6, -78.6]]] as const;
+const LEFT = [['lampPost', -132.6, -50.6, 215, 6], ['lampPost', -121.8, -62.4, 215, 3], ['cart', -130.2, -54.4, 40, 14], ['crates', -134.4, -49.4, 45, 2], ['crates', -128.4, -55.8, 60, 5], ['gas', -133.2, -49.8, 0, 7], ['basket', -129.2, -56.9, 0, 12], ['carton', -127.2, -57.2, 20, 9], ['cistern', -124.6, -60, 45, 4], ['cistern', -126.4, -58.4, 45, 11], ['pot', -135.6, -47.6, 0, 3], ['pot', -122.6, -61.4, 0, 6], ['cart', -131.6, -76.4, 100, 8], ['crates', -138.8, -76.8, 0, 4], ['pot', -129.4, -77, 0, 9]] as const;
 /** lamp posts: x, z, turn, seed */
 const POSTS = [[-149.4, -47.4, 62, 6], [-139.6, -44.8, 200, 6], [-159.2, -21.9, -118, 3], [-154.6, -29.3, -125, 3], [-186.2, 19.4, 130, 3]] as const;
 export const shapes: Shapes = () => {
@@ -80,6 +85,7 @@ export const shapes: Shapes = () => {
   for (const [x0, z0, x1, z1] of [[-186, -6, -161.5, 4.6], [-187.7, 4.6, -171.4, 23], [-196, -6, -186, 4.6], [-187.7, -18, -172.4, -6], [-161.5, -6, -150, 4.6], [-164, -20.5, -152.5, -16.3]] as const) floor.flat(x0, z0, x1, z1, FOOT);
   floor.quad([[-164, -30], [-150, -36], [-146, -56], [-166, -56]], FOOT); floor.quad([[-150.4, -32.2], [-143.2, -37.2], [-138.5, -46], [-150, -46]], FOOT); /* up to the row at the cliff's foot */ floor.quad([[-146, -54], [-139.5, -64], [-150.6, -70.5], [-161, -55.5]], FOOT); floor.strip([[-144.2, -48.3], [-142.9, -52], [-137.5, -59.3], [-130.5, -65.6]], 4.1, 4.1, FOOT);
   floor.quad([[-184.4, -15.4], [-166.4, -17.6], [-153.6, -36.4], [-175.6, -41.5]], FOOT);
+  for (const q of BEYOND) floor.quad(q, FOOT);
   // (the city's own walls are solid already: only what stands on the ground is added)
   const stalls = STANDS.map((s) => { const [x, , z] = at(s, 0, 0.5), h = s.turn * RAD / 2; return { x, y: FOOT + 0.5, z, hx: s.wide / 2, hy: 0.5, hz: 0.5, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }; });
   // (what the cooks have behind them, and the tables)

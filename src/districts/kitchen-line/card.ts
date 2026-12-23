@@ -30,10 +30,12 @@ export const card: Card = {
     { min: { x: -204, y: 249.95, z: -50 }, max: { x: -173.4, y: 300, z: -14 } }, { min: { x: -182.4, y: 247, z: -11.7 }, max: { x: -175.6, y: 270, z: -4.9 } },
     // and the tall house and the high trestle's legs at the northern end
     { min: { x: -178, y: 249.95, z: -64 }, max: { x: -160.5, y: 342, z: -38 } }, { min: { x: -160.5, y: 249.6, z: -78 }, max: { x: -131, y: 336.5, z: -44 } },
+    // what one sees past the railing and over the shutters there: the head of the stair to the coffin homes, and the road north along the cliff
+    { min: { x: -140.4, y: 232.4, z: -50 }, max: { x: -119, y: 252, z: -29 } }, { min: { x: -145.6, y: 249.1, z: -104 }, max: { x: -96, y: 250.2, z: -53 } },
   ],
   ways: [
     // (north along the cliff, down to the coffin homes by the stair at the edge, and south to the long tables)
-    { at: { x: -135.4, y: FOOT, z: -61.2 }, facing: 2.3, wide: 9, high: 5, over: 4, to: 'hanging-village' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 7, high: 4, to: 'coffin-row' }, /* behind the camp at the tap, from the cliff's house to the railing at the notch */ { at: { x: -185.4, y: FOOT, z: 24 }, facing: 0, wide: 12.2, high: 5, over: 4, to: 'kitchen-line-arm' },
+    { at: { x: -135.4, y: FOOT, z: -61.2 }, facing: 2.3, wide: 9, high: 5, over: 4, to: 'hanging-village' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 7, high: 4, /* (no district's name: the way down is a stub, and stays shut when Coffin Row opens) */ to: 'coffin-stair' }, /* behind the camp at the tap, from the cliff's house to the railing at the notch */ { at: { x: -185.4, y: FOOT, z: 24 }, facing: 0, wide: 12.2, high: 5, over: 4, to: 'kitchen-line-arm' },
   ],
   spots: {
     start: spot(-160, -28.5, -0.48), /** the terminus' street door, where mission 2 lets him out, and the travel stop before it */ station: spot(-194.8, -0.7, 1.57), stop: spot(-192.6, -2.6, -1.57), /** where he gets up after he was beaten: by the ticket office */ rise: spot(-190.6, -3.9, 1.3), gate: spot(-168.6, -12, -0.42), square: spot(-176, 1.5, -0.4), south: spot(-185, 21.4, 2.7),

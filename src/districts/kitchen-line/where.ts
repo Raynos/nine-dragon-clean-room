@@ -12,7 +12,7 @@ export const PIER = { x: -179, z: 6.9, half: 3.25 } as const;
 const YARD = 62;
 export const STANDS: readonly Stand[] = [
   { x: -164.6, z: -34.6, turn: YARD - 12, wide: 3, cooks: ['noodle-stove', 'stock-pot'] }, { x: -166.9, z: -30.6, turn: YARD, wide: 3.2, cooks: ['steamers', 'steamers', 'steamers', 'steamers'] }, { x: -168.8, z: -26.4, turn: YARD, wide: 3, cooks: ['stock-pot', 'noodle-stove'] }, { x: -170.7, z: -22.2, turn: YARD + 4, wide: 2.8, cooks: ['steamers', 'noodle-stove'] },
-  { x: PIER.x, z: PIER.z - PIER.half - 0.1, turn: 180, wide: 3.4, cooks: ['noodle-stove', 'stock-pot', 'steamers'] }, { x: PIER.x - PIER.half - 0.1, z: PIER.z, turn: -90, wide: 3, cooks: ['steamers', 'stock-pot'] }, { x: PIER.x, z: PIER.z + PIER.half + 0.1, turn: 0, wide: 3.4, cooks: ['stock-pot', 'stock-pot', 'noodle-stove'] },
+  { x: PIER.x, z: PIER.z - PIER.half - 0.1, turn: 180, wide: 3.4, cooks: ['noodle-stove', 'stock-pot', 'steamers'] }, { x: PIER.x - PIER.half - 0.1, z: PIER.z, turn: -90, wide: 3, cooks: ['steamers', 'stock-pot'] }, /* (moved off the pier's corner: past it he goes from the lane by the noodle shops to the long tables in one straight line) */ { x: PIER.x - 1.1, z: PIER.z + PIER.half + 0.1, turn: 0, wide: 2.8, cooks: ['stock-pot', 'stock-pot', 'noodle-stove'] },
 ];
 /** round tables where the light falls, clear of the walk */
 export const TABLES = [[-179.6, -2.2], [-182.6, 0.6], [-184.2, -3.4], [-162.9, -32.6], [-168.4, -20.6]] as const;
