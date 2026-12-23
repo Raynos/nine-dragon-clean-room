@@ -22,9 +22,9 @@ export const IDLE = 30;
 const PRIZE = guesses.coins.race;
 /** (his middle, not his feet) */
 const MIDDLE = 0.95;
-export const medalOf = (d: DashData, time: number | undefined): Medal | null => (time === undefined ? null : [...MEDALS].reverse().find((m) => time <= d.medals[m]) ?? null);
+export const medalOf = (d: Pick<DashData, 'medals'>, time: number | undefined): Medal | null => (time === undefined ? null : [...MEDALS].reverse().find((m) => time <= d.medals[m]) ?? null);
 /** the next medal up from this time, and how fast it is; null: he has gold */
-export const nextOf = (d: DashData, time: number | undefined): { medal: Medal; time: number } | null => { const m = MEDALS.find((x) => time === undefined || time > d.medals[x]); return m ? { medal: m, time: d.medals[m] } : null; };
+export const nextOf = (d: Pick<DashData, 'medals'>, time: number | undefined): { medal: Medal; time: number } | null => { const m = MEDALS.find((x) => time === undefined || time > d.medals[x]); return m ? { medal: m, time: d.medals[m] } : null; };
 
 export class Dash {
   t = 0; next = 0; missed = 0; over: DashEnd | null = null; going = false; /** he has done something else for too long: no time */ left = false;
