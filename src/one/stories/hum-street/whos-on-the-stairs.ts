@@ -226,7 +226,7 @@ const withWah = (what: 'wah' | 'third-stair') => (t: Tools): Act => {
   return {
     tick(dt) {
       if (!it.solid || it.busy) return; it.lit = 1e9; if (on) return; if (what === 'wah') { if ((wait += dt) > 0.7) on = t.talks(`${ID}/wah`, () => ends(t, 'wah')); return; }
-      const w = t.cast.get('wah'); if (leg === 0) { leg = 1; w.looks = null; w.goes(THIRD.x, LAND + 0.35, PI, 1); } else if (leg === 1 && !w.walking) { leg = 2; w.goes(THIRD.x, THIRD.z, PI, 0.7); } else if (leg === 2 && !w.walking && o.near(THIRD, 2.6)) { if ((wait += dt) > 0.8) on = t.talks(`${ID}/third-stair`, () => ends(t, 'kiu')); }
+      const w = t.cast.get('wah'); if (leg === 0) { leg = 1; w.looks = null; w.goes(THIRD.x, LAND + 0.35, PI, 1); } else if (leg === 1 && !w.walking) { leg = 2; w.goes(THIRD.x, THIRD.z, -0.1, 0.7); /* (and turns round to him) */ w.looks = () => o.game.hero.pos; } else if (leg === 2 && !w.walking && o.near(THIRD, 2.6)) { if ((wait += dt) > 0.8) on = t.talks(`${ID}/third-stair`, () => ends(t, 'kiu')); }
     },
     draw: () => below(it),
     offers: () => (it.solid ? [] : [in_]), to: () => (it.solid ? THIRD : DOOR),
@@ -242,7 +242,7 @@ const back = (talk: 'told' | 'nobody') => (t: Tools): Act => {
 /** he has just come down with it */ const fresh = new WeakSet<Tools>();
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'kiu', roles: ROLES, places: { 'nine-homes-block': KIU, 'third-stair': THIRD },
+  quest: ID, giver: 'kiu', roles: ROLES, places: { 'nine-homes-block': KIU, 'third-stair': THIRD },
   stands: { [`${ID}/shop`]: { at: ASKS, facing: TO_ROCK }, [`${ID}/told`]: { at: ASKS, facing: TO_ROCK }, [`${ID}/nobody`]: { at: ASKS, facing: TO_ROCK }, [`${ID}/third-stair`]: { at: { x: DEEP + 82.9, y: floorAt(TOP) + 0.03, z: LAND + 0.3 }, facing: PI } },
   acts: { listen, up, wah: withWah('wah'), kiu: withWah('third-stair'), told: back('told'), nobody: back('nobody') },
   begin(t) {
