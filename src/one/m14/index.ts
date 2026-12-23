@@ -11,6 +11,7 @@ import type { Beat as Listed } from '../run';
 import { shot } from '../standing';
 import { arms } from './arms';
 import { bags, crew, rubber } from './bags';
+import { bound, hand } from './grip';
 import { LinFight, type LinEvent } from './lin';
 import { hound, long } from './long';
 import { awake, night, trail, ward } from './night';
@@ -38,7 +39,7 @@ const lin: Beat = ({ game, fresh, tries }) => {
   } });
   m.breath = fight.breath; const body = new LinBody(fight); game.wears(fight.foe as Foe, body); game.light.edge?.on(body.group);
   // (his arms as they hang, and the sword in the other hand: on top of his body for this fight, and off again after it)
-  const worn = arms(game, fight.less);
+  const worn = arms(game, fight.less), bare = bound(game, { weak: true });
   const playing: Playing = {
     duel: true, get hands() { return end < 0 ? 'all' as const : 'none' as const; }, get prompt() { return fight.offer; },
     // (when it is over, the two of them from the side: his left hand, the sword, her collar)
@@ -47,7 +48,7 @@ const lin: Beat = ({ game, fresh, tries }) => {
       if (fight.state === 'on') { fight.tick(); since += dt; if (fight.stage === 1 && since > SAYS.over) cue(1); if (fight.stage === 2 && since > SAYS['like-her']) cue(2); return 'on'; }
       if (fight.state === 'lost') return 'lost'; if (end < 0) end = 0; return (end += dt) > 1.5 ? 'done' : 'on';
     },
-    stop() { fight.stop(); m.breath = null; c.ping.looks = null; worn(); },
+    stop() { fight.stop(); m.breath = null; c.ping.looks = null; bare(); worn(); },
   };
   return Object.assign(playing, { lin: fight });
 };
@@ -62,5 +63,5 @@ export const mission: Mission = {
   id: 'm14', beats: M14, places: { ring: { build: ring }, night: { build: night }, awake: { build: awake }, long: { build: long }, white: { build: white } },
   starts: { counters, trail, hound, room, lin, light, round, bench, stool, bags, yes },
   scenes: { counters: 'counters', trail: 'twelfth', hound: null, room: null, lin: 'lin-fight', light: null, round: null, bench: 'bench', stool: null, bags: null, yes: 'ping' }, streets: { counters: 'street-before' }, after: 'street-after', retry: { lin: 'lin-fight' }, armed: ['hound', 'lin', 'round'], plain: M14.map((b) => b.id),
-  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'night') ward(game); else if (game.id === 'awake') { ward(game); crew(game); rubber(game); } else if (game.id === 'ring') folk(game); else if (game.id === 'white') { machine(game); cast(game); torchOf(game); } },
+  async opened(game: Game) { game.fight.fighter.grow(LEVEL, expectedTier(LEVEL)); if (game.id === 'night') ward(game); else if (game.id === 'awake') { ward(game); crew(game); rubber(game); } else if (game.id === 'ring') { folk(game); hand(game); } else if (game.id === 'long') hand(game); else if (game.id === 'white') { hand(game); machine(game); cast(game); torchOf(game); } },
 };

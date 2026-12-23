@@ -26,6 +26,7 @@ import type { Shape } from '../../look/parts/shape';
 import { once } from '../m2/talks';
 import { Standing, shot } from '../standing';
 import { arms } from './arms';
+import { bound } from './grip';
 import { PING } from './staged';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -116,7 +117,7 @@ class Alarms implements Extra {
 }
 /** From the white door down to the breaker in the dark, with only his left; and at the end the officer puts his own hand to the lever */
 export const round: Beat = ({ game }) => {
-  game.put('dark'); game.light.reset(); game.light.blackout(); for (const s of ['tooth', 'eye', 'foot'] as const) sign(s, false); sign('cold', false); const { fight, hero } = game, beam = torch(game); beam.l.intensity = 70; beam.fill.intensity = 5; const f = only(game, 'officer'), alarms = new Alarms(game), less = new Less(fight), worn = arms(game, less), lever = game.scene.getObjectByName('the lever'), men: Foe[] = [], goal = mark(0, -1.7, 1.3, 180).at;
+  game.put('dark'); game.light.reset(); game.light.blackout(); for (const s of ['tooth', 'eye', 'foot'] as const) sign(s, false); sign('cold', false); const { fight, hero } = game, beam = torch(game); beam.l.intensity = 70; beam.fill.intensity = 5; const f = only(game, 'officer'), alarms = new Alarms(game), less = new Less(fight), worn = arms(game, less), bare = bound(game, { weak: true }), lever = game.scene.getObjectByName('the lever'), men: Foe[] = [], goal = mark(0, -1.7, 1.3, 180).at;
   less.numbs('right'); less.hand = 'left'; void game.readies?.({ baton: 2, shield: 2, hound: 1 }).catch(() => { /* then they are made when they come */ });
   for (const [i, [bay, kind]] of RING14.stand.entries()) men.push(fight.spawn('cleaver_boy', RING14.level, at(bay, i % 2 ? -1.2 : -2.4, i % 2 ? 1.6 : 3.1), { own: OWN[kind], facing: (turnOf(bay) + 90) * RAD }));
   let t = 0, met = 0, pull = 0, up = 0, woke = false; f.officer.looks = () => hero.pos; f.officer.put(at(0, -1.7, 1.25).x, at(0, -1.7, 1.25).z, mark(0, 0, 0, 0).facing);
@@ -135,14 +136,14 @@ export const round: Beat = ({ game }) => {
       return up > 4 ? 'done' : 'on';
     },
     draw() { const p = hero.pos, s = Math.sin(hero.facing), c = Math.cos(hero.facing); beam.l.position.set(p.x + s * 0.25, p.y + 1.15, p.z + c * 0.25); beam.l.target.position.set(p.x + s * 6, p.y + 0.55, p.z + c * 6); beam.fill.position.set(p.x - s * 0.9, p.y + 2, p.z - c * 0.9); },
-    stop() { worn(); less.end(); alarms.stop(); for (const m of men) if (!m.gone) fight.remove(m); f.officer.looks = null; game.light.back(); beam.l.intensity = beam.fill.intensity = 0; if (lever) lever.rotation.x = 0; for (const s of ['cold', 'tooth', 'eye', 'foot'] as const) sign(s, true); },
+    stop() { bare(); worn(); less.end(); alarms.stop(); for (const m of men) if (!m.gone) fight.remove(m); f.officer.looks = null; game.light.back(); beam.l.intensity = beam.fill.intensity = 0; if (lever) lever.rotation.x = 0; for (const s of ['cold', 'tooth', 'eye', 'foot'] as const) sign(s, true); },
   };
   return Object.assign(playing, { round: { men, less } });
 };
 /** Outside her door sit a young woman, very upright, and an old man with a cough. She moves along to let him go first */
 export const bench: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('bench'); game.light.reset(); const f = only(game, 'pupil', 'coughs', 'ward-sister'); f.pupil.looks = f.coughs.looks = () => game.hero.pos; let t = 0; const door = spot('ward-door').at, ready = (): boolean => t > 9 && away(game.hero.pos, door) < 1.8;
-  return { hands: 'walk', get prompt() { return ready() ? { press: 'interact' as const, text: 'Go in' } : null; }, tick(dt) { t += dt; return ready() && game.hand.consume('interact') ? 'done' : 'on'; }, stop() { f.pupil.looks = f.coughs.looks = null; } };
+  if (fresh) game.put('bench'); game.light.reset(); const f = only(game, 'pupil', 'coughs', 'ward-sister'); f.pupil.looks = f.coughs.looks = () => game.hero.pos; const bare = bound(game); let t = 0; const door = spot('ward-door').at, ready = (): boolean => t > 9 && away(game.hero.pos, door) < 1.8;
+  return { hands: 'walk', get prompt() { return ready() ? { press: 'interact' as const, text: 'Go in' } : null; }, tick(dt) { t += dt; return ready() && game.hand.consume('interact') ? 'done' : 'on'; }, stop() { bare(); f.pupil.looks = f.coughs.looks = null; } };
 };
 
 /** a stick for a sword, and nobody watching: on top of the wall on the other side, between two fins, with the evening behind her. Zhen's own body, without the sash that ties her arm down */
