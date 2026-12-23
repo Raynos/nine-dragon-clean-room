@@ -19,4 +19,6 @@ execFileSync(process.execPath, [join(ROOT, 'tools/zone/red-door.mjs'), path], { 
 for (const to of [join(ROOT, '.vite/films'), ...(process.env.FILMS?.split(':') ?? [])]) { const file = join(to, basename(path)); if (existsSync(file)) continue; mkdirSync(to, { recursive: true }); copyFileSync(path, file); console.log(`put into ${to}`); }
 // (every gang has its floors, also where the district is still closed: else it is missing on the day that one opens)
 execFileSync(join(ROOT, 'node_modules/.bin/vitest'), ['run', 'tests/zone/camps-reached.test.ts'], { cwd: ROOT, stdio: 'inherit', env: { ...process.env, POSTS: 'all' } });
-const { city } = JSON.parse(readFileSync(join(ROOT, 'pages/city/now.json'), 'utf8')); console.log(`Now ship pages/city/now.json with src/zone/city/land/${city}.land, src/zone/city/ways/${city}.ways src/zone/city/hooks/${city}.json, src/districts/kitchen-line/bodies.json and src/districts/red-door/{covers,bodies}.json, if those changed.`);
+// (and every railing at a drop gets its unseen edge)
+execFileSync(process.execPath, [join(ROOT, 'tools/zone/rails.mjs'), path], { cwd: ROOT, stdio: 'inherit' });
+const { city } = JSON.parse(readFileSync(join(ROOT, 'pages/city/now.json'), 'utf8')); console.log(`Now ship pages/city/now.json with src/zone/city/land/${city}.land, src/zone/city/ways/${city}.ways, src/zone/city/edges/${city}.json, src/zone/city/hooks/${city}.json, src/districts/kitchen-line/bodies.json and src/districts/red-door/{covers,bodies}.json, if those changed.`);

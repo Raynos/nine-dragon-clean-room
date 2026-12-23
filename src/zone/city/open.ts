@@ -22,6 +22,7 @@ import { Shower } from './shower';
 import { Dress } from './dress';
 import { Contact } from '../../yard/contact';
 import { Edge, closed, shuts } from './edge';
+import { edgesOf } from './edges';
 import { came, marksFor, nearest } from './marks';
 import { cityIs } from './now';
 import { CityGround } from './stream';
@@ -48,12 +49,12 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   // (he comes back to where he was: that place is built, and not the square first)
   const stood = at === 'start' && !came.byName ? host.told.stood?.() ?? null : null, done = (id: string): boolean => host.told.done?.(id) ?? false;
   /* (first the cards: the marks are made anew by it) */ settle(done); const { marks, mark } = marksFor(at, stood), from = marks[mark]!.at; begins(from, { phone: host.told.phone, done }); void heroParts(); sheetsAhead();
-  const floors = waysOf(now.city), land = landOf(now.city), { file, built } = await takes((k) => says(k < 1 ? `Loading the city: ${Math.min(99, Math.round(100 * k))}%` : 'Building the city')); took('file'); says('Building the city'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
+  const floors = waysOf(now.city), land = landOf(now.city), rails = edgesOf(now.city), { file, built } = await takes((k) => says(k < 1 ? `Loading the city: ${Math.min(99, Math.round(100 * k))}%` : 'Building the city')); took('file'); says('Building the city'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
   const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
   if (clock > 8 && clock < 16) day.now = 'noon';
   const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.lit)), { renderer, camera, tier, seen, ways: await floors, land: await land }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
-  const light: OneLight = { dusk() {}, blackout() {}, back() {}, reset() {} };
+  ground.phys.addStatic(await rails); const light: OneLight = { dusk() {}, blackout() {}, back() {}, reset() {} };
   let game: OneGame | null = null, added = 0;
   // (the flash of his steel stands there from the start: a lamp that comes in with him would have every shader written again)
   const flash = Contact.lamp(); scene.add(flash);

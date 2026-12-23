@@ -36,6 +36,7 @@ export interface Card {
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** Where the lens may be without seeing anything of it, such as the deck over a hall: there it is in, but not drawn, and its people rest. Boxes that
    *  touch have to overlap by more than 2 m */ unseen?: readonly Box[];
+  /** Where a leap over a railing at a drop is meant, the railing inside these boxes: tests/zone/rails-hold.test.ts lets it be. Everywhere else an unseen edge holds him (`edge`) */ leaps?: readonly Box[];
   /** Not in the city yet, as if there were no card: finished, but it waits for something. Take the line out and it is there */ waits?: true;
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
   /** Travel stops: a spot's name, and the name on the sign that stands there: `{ stop: 'West Market' }`. Whoever has walked up to it can come back from any other */ stops?: Readonly<Record<string, string>>;
