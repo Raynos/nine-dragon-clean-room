@@ -3,7 +3,7 @@
 import type { Block } from '../../look/kit/block';
 import type { Shape } from '../../look/parts/shape';
 import { DICE, DOOR, HATCH, LANE, LIFT, ROCK } from './plan';
-import { BRONZE, BULB, COVE, DOORGREEN, PLASTER, TILES, WALL, YARD } from './stone';
+import { BRONZE, BULB, COVE, DOORGREEN, PLASTER, TILES, WALL, YARD, shaded } from './stone';
 
 const { x0, x1, z0, z1, high } = LANE;
 export function laneFloor(wet: Shape): void { for (let x = x0 - .3; x < x1; x += 2.2) wet.quad([x, ROCK + .016, z1], [Math.min(x1, x + 2.2), ROCK + .016, z1], [Math.min(x1, x + 2.2), ROCK + .016, z0], [x, ROCK + .016, z0], { ...YARD, wet: Math.round(x) % 3 ? .45 : .9 }, { u0: x, v0: 0 }); }
@@ -49,9 +49,9 @@ export function lane(b: Block): void {
   const linen = { scan: 'plain', tint: [.66, .64, .58], wet: .05, grime: .15 } as const;
   s.box([DICE.x - .22, y, DICE.z - .22], [DICE.x + .22, y + .62, DICE.z + .22], { scan: 'plain', tint: [.26, .17, .09], wet: .1, grime: .6 }, { skip: 'y' }); s.box([DICE.x - .12, y + .62, DICE.z - .1], [DICE.x + .1, y + .68, DICE.z + .12], TILES, { skip: 'y' }); for (const [a, c] of [[-.04, .02], [.03, -.03]] as const) s.box([DICE.x + a, y + .68, DICE.z + c], [DICE.x + a + .025, y + .705, DICE.z + c + .025], linen, { skip: 'y' });
   // the houses' linen, on lines from wall to wall, one behind the other
-  [138.6, 142.2, 146.4, 151.8, 154.6, 158.2].forEach((x, i) => b.draw('line', [x, y + 4.5 + (i % 3) * .9, z0 + .1], -90, { seed: 21 + i * 4, to: [z1 - z0 - .2, .15, 0] }));
+  [138.6, 142.2, 146.4, 151.8, 154.6, 158.2].forEach((x, i) => b.draw('line', [x, /* (over the lens, which rises between the walls in a fight) */ y + 6.8 + (i % 3) * .9, z0 + .1], -90, { seed: 21 + i * 4, to: [z1 - z0 - .2, .15, 0] }));
   // bare bulbs on iron arms
   for (const x of [137.6, 144.2, 155.8, 159.9]) s.at([x, y, z1], 180, () => { s.tube([[0, 2.75, 0], [0, 2.9, .3], [0, 2.8, .45]], .014, DOORGREEN, 6); s.box([-.035, 2.68, .415], [.035, 2.78, .485], { ...COVE, glow: .6 }); s.lamp({ at: [0, 2.65, .5], colour: BULB, power: 26, reach: 7, kind: 'lamp' }); });
   // what grows over the wall to the road
-  b.draw('climber', [DOOR.x, y + high + .1, z1 - .55], -90, { seed: 7, wide: 1.5, high: 2.4 }); b.draw('climber', [DOOR.x, y + high + .1, z0 + .55], -90, { seed: 10, wide: 1.7, high: 1.1 });
+  shaded(b.leaves, () => { b.draw('climber', [DOOR.x, y + high + .1, z1 - .55], -90, { seed: 7, wide: 1.5, high: 2.4 }); b.draw('climber', [DOOR.x, y + high + .1, z0 + .55], -90, { seed: 10, wide: 1.7, high: 1.1 }); });
 }

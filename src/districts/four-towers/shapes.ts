@@ -6,10 +6,11 @@ import { overWay } from '../../look/street/over-way';
 import type { Shapes } from '../../zone/city/shapes';
 import { GATES, POSTS, WALLS, court, courtFloor } from './court';
 import { lane, laneFloor } from './lane';
-import { A, B, BASIN, BENCHES, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HALL, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, TREE, TREES, Y, east, edge, moved } from './plan';
+import { A, B, BASIN, BENCHES, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HALL, HATCH, HEDGED, HOUSES, LANE, LIFT, LOBBY, OUT, RAFT, ROAD, ROCK, TERRACE, TREE, TREES, Y, east, edge, moved, onTerrace } from './plan';
 import { BAND, BAR, R, TABLES, party, round, seats } from './party';
 import { furniture, paving, railRuns, rails, treeAt, water } from './road';
 import { north } from './north';
+import { LIGHTS, TERRACE_RUNS, house, terrace, terraceFloor } from './terrace';
 import { ballroom, gardenTower, tower } from './tower';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
@@ -46,7 +47,9 @@ export function ballroomAlone(): { shape: Shape; solids: Solid[] } {
 export function solidsOf(): Flat[] {
   const { x, z, wide, high } = DOOR, top = ROCK + LANE.high + .12, e = wide / 2;
   return [
-    ...glass(), ...furnishings(), ...railRuns().map(({ at: [a, , c], turn, long }): Flat => { const t = turn * Math.PI / 180; return { x: a + Math.cos(t) * long / 2, y: Y + .56, z: c - Math.sin(t) * long / 2, hx: long / 2, hy: .56, hz: .19, yaw: t }; }),
+    ...glass(), ...furnishings(), ...[...railRuns(), ...TERRACE_RUNS].map(({ at: [a, foot, c], turn, long }): Flat => { const t = turn * Math.PI / 180; return { x: a + Math.cos(t) * long / 2, y: foot + .56, z: c - Math.sin(t) * long / 2, hx: long / 2, hy: .56, /* (no thicker than .16: tools/zone/find-rails.ts takes nothing else for a railing, and would lay no edge over it) */ hz: .15, yaw: t }; }),
+    // the terrace's threshold over the gap, and its two posts
+    ...[[(TERRACE.gap[0] + TERRACE.gap[1]) / 2, 0, (TERRACE.gap[1] - TERRACE.gap[0]) / 2, .13, TERRACE.gate, Y - .118] as const, ...LIGHTS.map(([a, b]) => [a, b, .26, 1.1, .26, ROCK + 1.1] as const)].map(([a, b, hx, hy, hz, y]): Flat => { const [x, z] = onTerrace(a, b); return { x, y, z, hx, hy, hz, yaw: TERRACE.turn * Math.PI / 180 }; }),
     ...TREES.map((q) => span(treeAt(q) - TREE.half, Y, q - TREE.half, treeAt(q) + TREE.half, Y + .6, q + TREE.half)), ...TREES.map((q) => span(treeAt(q) - .08, Y + .6, q - .08, treeAt(q) + .08, Y + 2, q + .08)),
     ...BENCHES.map((q) => span(treeAt(q) - .34, Y, q - .95, treeAt(q) + .14, Y + .5, q + .95)), /* (higher than its rim, or he walks up and stands on the water) */ span(BASIN.x0, Y, BASIN.z0, BASIN.x1, Y + .95, BASIN.z1),
     // the lobby's glass, the columns, the garden wall with its hole and the open leaf
@@ -62,15 +65,21 @@ export function solidsOf(): Flat[] {
 }
 /** Where the dressed road ends he could leap over gate, hedge or railing, and the city would set him back: so nothing one sees goes on upwards there, for him alone */
 export const UNSEEN: readonly Flat[] = [span(132.2, Y, COURT.z1 + .3, COURT.x1 + .3, Y + 9, COURT.z1 + .4), span(COURT.x1, Y, COURT.z0 - .5, COURT.x1 + .1, Y + 9, COURT.z1 + .4), span(130.4, Y, ROAD.from - .1, 139.6, Y + 9, ROAD.from)];
+/** Over every railing at the drop, and over the hedge: what holds him, and him alone, when he leaps at it at a run (`edge`, src/core/physics.ts). It lets him back in from outside.
+ *  tools/zone/rails.mjs lays none on the road: there the city's slab goes on for a foot behind the railing, and it takes that for no drop */
+export const edges = (): Solid[] => [...railRuns().map((r) => ({ ...r, more: .1, inside: (z: number) => [edge(z) + 4, z] as const })), ...TERRACE_RUNS.map((r, i) => ({ ...r, more: [2, 6].includes(i) ? .3 : .1, inside: () => onTerrace([2, 6].includes(i) ? 7.4 : 4.6, 0) }))].map(({ at: [x, foot, z], turn, long, more, inside }): Solid => {
+  const t = turn * Math.PI / 180, mx = x + Math.cos(t) * long / 2, mz = z - Math.sin(t) * long / 2, [ix, iz] = inside(mz);
+  return { ...stops({ x: mx, y: foot + 1.12 + 4, z: mz, hx: long / 2 + more, hy: 4, hz: .06, yaw: t }), /* (which side the drop is on) */ edge: Math.sin(t) * (ix - mx) + Math.cos(t) * (iz - mz) > 0 ? -1 : 1 };
+});
 /** the tower itself, for the light alone: the city keeps its body */
 const BODY: readonly Flat[] = [span(LOBBY.back, RAFT, -132.8, 158.2, A.sill, -114.8), span(136.2, A.sill, -136.8, 162.2, 368, -110.8), span(139.6, 368, -133.4, 158.8, 373.2, -114.2), span(137.2, 373.2, -135.8, 161.2, A.neck, -111.8), span(134, 406, -139, 164.4, A.top, -108.6),
   span(LOBBY.back, RAFT, -161.6, 157.8, A.sill, -145.4), ...B.bodies.map(([x, deep, wide, y0, y1]) => span(x - deep, y0, B.z - wide, x + deep, y1, B.z + wide)),
   ...[C, D].map((t) => there(t, span(LOBBY.back, RAFT, -132.8, 158.2, A.sill, -114.8))), there(C, span(136.2, A.sill, -136.8, 162.2, C.podium, -110.8)), ...C.slabs.map(([off, top]) => there(C, span(A.x + off - C.deep, C.podium, -136.8, A.x + off + C.deep, top, -110.8))),
   ...D.bodies.map(([q, y0, y1]) => there(D, span(A.x - q, y0, A.z - q, A.x + q, y1, A.z + q)))];
-export const drawn = (): { b: Block; wet: Shape } => { const b = new Block({ ground: Y }), wet = new Shape(); paving(wet); courtFloor(wet); water(wet); laneFloor(wet); rails(b.walls); furniture(b); tower(b.walls); gardenTower(b.walls, b.leaves); north(b); party(b.walls); lane(b); court(b); return { b, wet }; };
+export const drawn = (): { b: Block; wet: Shape } => { const b = new Block({ ground: Y }), wet = new Shape(); paving(wet); courtFloor(wet); water(wet); laneFloor(wet); terraceFloor(wet); terrace(b.walls); house(b); rails(b.walls); furniture(b); tower(b.walls); gardenTower(b.walls, b.leaves); north(b); party(b.walls); lane(b); court(b); return { b, wet }; };
 export const shapes: Shapes = () => {
   const { b, wet } = drawn(), own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .2 && q.y < A.ball), ...BODY];
   const way = [ROAD.from + .5, -222, -213, -204, -195, -186, -177, -168, -157, -145, -137, -129, -121, -113, -105, ROAD.to - .5].map((z) => ({ at: [(edge(z) + east(z)) / 2 + .7, Y, z] as const, free: 4 })), open = [139, 143, 147.2, 151, 154].map((x) => ({ at: [x, Y, -106.6] as const, free: 4 })), back = [LANE.x0 + .6, 145, 154, LIFT.x - .4].map((x) => ({ at: [x, ROCK, (LANE.z0 + LANE.z1) / 2] as const, free: 2.2 }));
   const lens = [way, open, back].flatMap((w) => overWay([b.walls, b.awnings], shade, w));
-  return { look: { shapes: { 'four-towers': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: b.walls.lamps, prints: [], solids: shade, ground: { solids: [...own, ...UNSEEN].map(stops) } };
+  return { look: { shapes: { 'four-towers': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: b.walls.lamps, prints: [], solids: shade, ground: { solids: [...[...own, ...UNSEEN].map(stops), ...edges()] } };
 };

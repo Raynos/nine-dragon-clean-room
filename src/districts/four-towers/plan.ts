@@ -43,6 +43,12 @@ export const east = (z: number): number => Math.max(ROAD.east, 134.1 + (-210.96 
 /** the forecourt, south of the first tower: empty on purpose. In its middle one pine in a ring of stone; `gap`: the way through its eastern hedge to the lifts everybody uses */
 export const COURT = { x1: 154.8, z0: -109.6, z1: -96, pine: [147.2, -102.6], ring: 2.3, gap: [-106.4, -103.6] } as const;
 
+/** Where the stair from Station Road comes up beside the road: a terrace on the last houses' roofs. Its own directions: `a` along it from the stair to the road, `b` across it to
+ *  the north. Its middle, how it is turned, the railings on both sides (b), where they begin in the north and at the small house's corner in the south (a, b), where they turn
+ *  in (a), half the way through, how far that goes (a), and the slab over the gap before the road. `hole`: the road's railing is open there (z) */
+export const TERRACE = { x: 121.63, z: -103.31, turn: 8.28, side: 3.1, from: -.3, south: [2.95, -2.34], end: 6.3, gate: 1.2, over: 8.4, gap: [7.2, 8.6], hole: [-105.85, -103.2] } as const;
+/** a place on it: x and z */
+export const onTerrace = (a: number, b: number): readonly [x: number, z: number] => { const t = TERRACE.turn * Math.PI / 180; return [TERRACE.x + Math.cos(t) * a - Math.sin(t) * b, TERRACE.z - Math.sin(t) * a - Math.cos(t) * b]; };
 /** the servants' lane: from the garden wall to the cliff, and its two side walls */
 export const LANE = { x0: 136, x1: 163.2, z0: -140.98, z1: -137.32, high: 3.4 } as const;
 /** the goods lift at the lane's end: its front, half its width, its height; the car reaches back to the cliff. And the middle of the lane */

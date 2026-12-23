@@ -1,12 +1,12 @@
 // Who is on Tower Road: two at the house's door, one who cuts the trees, one who sweeps, an old guest with his bird. And behind the green door those who do the
 // work: they eat standing, they wash, they carry. The most important first (src/zone/people.ts says how it is read).
 import type { People, Stands } from '../../zone/people';
-import { C, D, HALL, LANE, RAFT, ROCK, Y, moved } from './plan';
+import { C, D, HALL, LANE, RAFT, ROCK, Y, moved, onTerrace } from './plan';
 
 const RAD = Math.PI / 180, N = 180, E = 90, S = 0, W = -90;
 const one = (id: string, x: number, z: number, turn: number, does: Stands['does'], y = Y, more: Partial<Stands> = {}): Stands => ({ id, at: { x, y: y + .03, z }, facing: turn * RAD, does, role: 'watcher', ...more });
 const way = (y: number, ...p: readonly (readonly [number, number])[]): { x: number; y: number; z: number }[] => p.map(([x, z]) => ({ x, y: y + .03, z }));
-const dry = { dry: true } as const, C_DOOR = moved(C, 137.1, -121.9), D_DOOR = moved(D, 137.1, -125.5);
+const dry = { dry: true } as const, C_DOOR = moved(C, 137.1, -121.9), D_DOOR = moved(D, 137.1, -125.5), STAIR_TOP = onTerrace(5.3, 2);
 export const people: People = {
   sky: [{ box: HALL, sky: 0 }],
   stands: [
@@ -23,6 +23,8 @@ export const people: People = {
     one('pine-looks', 144, -103.9, E, 'hip', Y, { ...dry, voice: 'tiles' }), one('pine-tells', 144.4, -101, 100, 'tells', Y, { ...dry, voice: 'granny' }), one('pine-rakes', 149.9, -102.9, W, 'behind', Y, { ...dry, voice: 'skewer' }),
     // one at each gate, who has never yet had to open it
     one('gate-south', 135.4, -97, N, 'behind', Y, { ...dry, voice: 'porter' }), one('gate-lifts', 153.7, -105.7, W, 'behind', Y, { ...dry, voice: 'shop' }),
+    // and one where the stair from Station Road comes up: he looks at the shoes of whoever has climbed it
+    one('stair-top', STAIR_TOP[0], STAIR_TOP[1], W, 'behind', ROCK, { ...dry, voice: 'porter' }),
     one('waits', 140.6, -108.6, N, 'pockets', Y, { voice: 'shop', hours: [17, 24] }),
   ],
   rounds: [

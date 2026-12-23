@@ -1,0 +1,40 @@
+// The Four Towers, for somebody of level 18: he comes by the travel stop, runs and leaps at every stretch of the railing over the gorge, at the gates and at the ballroom's
+// glass, and walks from the head of Station Road's stair over the terrace to the stop and back down. In the lane he eats, and beats the three at dice; on the road the guards.
+export const save = 'after-mission-6', as = { level: 18, coins: 600 }, opens = ['station-road-north'], brings = ['src/districts/four-towers/shapes.ts'];
+const Y = 330.1, ROCK = 330.03;
+/** a place on the terrace: along it from the stair to the road, and across it to the north (plan.ts, onTerrace) */
+const on = (a, b) => { const t = 8.28 * Math.PI / 180; return [121.63 + Math.cos(t) * a - Math.sin(t) * b, -103.31 - Math.sin(t) * a - Math.cos(t) * b]; };
+const well = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
+/** He sprints from `at` and leaps three times. How far he moved, how far beyond the line through `r` he got, and how deep he fell */
+async function run(w, at, facing, r = null) {
+  await w.put(at, facing, 700); let low = Infinity, far = 0, over = -9, v = {}; await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(170);
+  for (let i = 0; i < 19; i++) { if (i % 4 === 0 && i < 12) await w.key('Space', 60); await w.wait(90); v = await w.is(); low = Math.min(low, v.y); far = Math.max(far, Math.hypot(v.x - at[0], v.z - at[2])); if (r) over = Math.max(over, (v.x - r.x) * r.ox + (v.z - r.z) * r.oz); }
+  await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(300); return { low, far, over, v: await w.is() };
+}
+const go = async (w, what, way) => { for (const [i, [x, z, near = .7]] of way.entries()) { await w.e.walk(x, z, near, 12, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .7 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x.toFixed(1)}, ${z.toFixed(1)}; is ${w.text(v)}`); } return w.check(what, true, w.text(await w.is())); };
+const area = (w) => w.p.evaluate(() => window.one.mmo?.area?.name ?? null);
+
+export default [
+  ['arrive', 150, (w) => w.arrives('four-towers/stop')],
+  // every 8 m of every railing over the drop; a leap in which he never moved proves nothing
+  ['rails', 200, async (w) => {
+    const list = await w.p.evaluate(async (at) => { const { edges } = await import(at); return edges().flatMap((e) => { const yaw = 2 * Math.atan2(e.rot.y, e.rot.w), n = Math.max(1, Math.round(e.hx / 4)); return Array.from({ length: n }, (_, k) => { const q = ((k + .5) / n * 2 - 1) * e.hx; return { x: e.x + Math.cos(yaw) * q, z: e.z - Math.sin(yaw) * q, foot: e.y - 5.12, ox: Math.sin(yaw) * e.edge, oz: Math.cos(yaw) * e.edge }; }); }); }, w.brings[brings[0]]);
+    w.check('there are stretches to leap at', list.length > 20, `${list.length}`); let held = 0;
+    for (const r of list) { const { low, far, over } = await run(w, [r.x - r.ox * 1.9, r.foot, r.z - r.oz * 1.9], Math.atan2(r.ox, r.oz), r), ok = far > .5 && over < .6 && low > r.foot - 1.5; if (ok) held++; else w.check(`the railing at ${r.x.toFixed(1)}, ${r.z.toFixed(1)} holds him`, false, `he moved ${far.toFixed(1)} m, came ${over.toFixed(2)} m beyond it, and as low as ${low.toFixed(1)}`); }
+    w.check('all of them hold him', held === list.length, `${held} of ${list.length}`);
+  }],
+  // the places a33d's test went over before there were edges, and the ends of what is dressed
+  ['ends', 110, async (w) => {
+    for (const [what, x, y, z, tx, tz] of [['south gate', 135.6, Y, -99, 136.6, -80], ['lifts gate', 152.5, Y, -105, 172, -105], ['court corner', 153.6, Y, -97.6, 168, -84], ['north end', 133.4, Y, -228.5, 133.4, -245], ['the gorge, north', 130.6, Y, -205, 116, -205], ['the gorge, basin', 131, Y, -119, 116, -119], ['the gorge, benches', 131, Y, -133.5, 116, -133.5], ['the gorge, far north', 131, Y, -212, 116, -212], ['the ballroom\'s glass', 158, 412.03, -112, 175, -96]]) {
+      const { low, far, v } = await run(w, [x, y, z], Math.atan2(tx - x, tz - z)); w.check(`leaps at ${what} end inside`, far > .5 && low > y - 2.5 && Math.abs(v.y - y) < 3.5, `moved ${far.toFixed(1)} m, lowest ${low.toFixed(1)}, ${w.text(v)}`); }
+  }],
+  ['seam', 90, async (w) => {
+    const [x, z] = on(-4.6, 1.4); await w.put([x, 330.05, z], w.EAST, 2500);
+    await go(w, 'from the stair\'s head over the terrace to the stop', [on(-.9, 1.34), on(2.2, 1), on(5, 0), on(9.7, 0), [133.4, -141.4, .8]]); w.check('the map says The Four Towers', await area(w) === 'The Four Towers', String(await area(w)));
+    await go(w, 'back, and down to the first landing', [on(9.7, 0), on(5, 0), on(2.2, 1), on(-4.6, 1.4), [115, -109.85], [119.8, -110.56, .8]]); const v = await w.is(); w.check('he stands on the landing', v.y < 327.6 && v.y > 325.5, w.text(v)); w.check('the map says Station Road', /^Station Road/.test(await area(w)), String(await area(w)));
+  }],
+  ['food', 30, (w) => w.counter([143.4, ROCK, -140.03], w.NORTH, 'kitchen\'s hatch')],
+  ['blades', 110, async (w) => { await well(w); await w.gang('four-towers.blades', [149, ROCK, -138.6], w.EAST, { men: 3 }); }],
+  ['guards', 110, async (w) => { await well(w); await w.gang('four-towers.names', [133.4, Y, -149.5], w.NORTH, { men: 3 }); }],
+  ['again', 90, async (w) => { await w.put([133.4, Y, -141.4], w.WEST, 2200); await w.again('at the stop'); }],
+];

@@ -5,7 +5,9 @@ import { districtAt } from '../../src/zone/open/districts';
 import { Ball } from '../../src/districts/four-towers/guests';
 import { people } from '../../src/districts/four-towers/people';
 import { zone } from '../../src/districts/four-towers/zone';
-import { COURT, A, C, D, DICE, DOOR, LANE, LIFT, OUT, ROAD, ROCK, TREE, Y, east, edge, moved } from '../../src/districts/four-towers/plan';
+import { COURT, A, C, D, DICE, DOOR, LANE, LIFT, OUT, ROAD, ROCK, TERRACE, TREE, Y, east, edge, moved, onTerrace } from '../../src/districts/four-towers/plan';
+import { railRuns } from '../../src/districts/four-towers/road';
+import { TERRACE_RUNS } from '../../src/districts/four-towers/terrace';
 import { type Flat, drawn, shapes, solidsOf } from '../../src/districts/four-towers/shapes';
 
 const gap = (b: Flat, x: number, y: number, z: number): number => { if (y + 1.8 < b.y - b.hy || y + .2 > b.y + b.hy) return 99; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw); return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - b.hx), Math.max(0, Math.abs(dx * s + dz * c) - b.hz)); };
@@ -56,3 +58,11 @@ test('in the ballroom the map reads The Four Towers up to its eastern door, thou
   for (let x: number = A.x - 12; x <= OUT.x; x += .5) expect(districtAt({ x, y: A.ball + .1, z: A.z }, null)?.id, `x ${x}`).toBe('four-towers');
   expect(districtAt({ x: 183, y: 395.2, z: A.z }, null)?.id).toBe('kite-roofs');
 });
+test('from the stair of Station Road one gets over the terrace and its threshold onto the road, and nowhere over an edge', () => {
+  for (let a = -.9; a < 9.6; a += .1) { const [x, z] = onTerrace(a, a < 3.2 ? 1.34 - Math.max(0, a - 1.5) * .7 : 0); expect(clear(x, a > 7.2 ? Y : ROCK, z), `${a.toFixed(1)} m along`).toBeGreaterThan(.45); }
+  // (something to stand on in the gap between terrace and road)
+  for (let a = 7.25; a < 8.55; a += .1) { const [x, z] = onTerrace(a, 0); expect(all.some((b) => { const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw); return Math.abs(dx * c - dz * s) <= b.hx && Math.abs(dx * s + dz * c) <= b.hz && Math.abs(b.y + b.hy - Y) < .03; }), `the threshold ${a.toFixed(2)} m along`).toBe(true); }
+  // round the rest of it something hip high
+  const { side, end, gate, south } = TERRACE; for (const [a0, b0, a1, b1] of [[0, side, end, side], [end, side, end, gate + .3], [south[0], south[1], south[0], -side], [south[0], -side, end, -side], [end, -side, end, -gate - .3], [end + .3, gate, 8.3, gate], [end + .3, -gate, 8.3, -gate]] as const) for (let k = 0; k <= 1; k += .05) { const [x, z] = onTerrace(a0 + (a1 - a0) * k, b0 + (b1 - b0) * k); expect(clear(x, ROCK, z), `railing at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeLessThan(.1); }
+});
+test('every railing over the drop is one that tools/zone/rails.mjs leaps at', () => { const rails = [...railRuns().filter((r) => !r.hedge), ...TERRACE_RUNS]; expect(rails.length).toBeGreaterThan(15); for (const r of rails) { const b = all.find((q) => Math.abs(q.y - r.at[1] - .56) < .01 && Math.abs(q.hx - r.long / 2) < .01)!; expect(b.hz).toBeLessThanOrEqual(.16); expect(b.hy).toBeLessThan(.8); } });

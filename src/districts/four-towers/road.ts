@@ -5,8 +5,9 @@ import type { Shape, V3 } from '../../look/parts/shape';
 import { hedge } from '../cloud-gardens/plants';
 import { dice } from '../../look/stand/street';
 import { between, plain } from '../../look/things/make';
-import { A, BASIN, BENCHES, C, COURT, D, DOOR, EDGE, HEDGED, RAFT, ROAD, STAIR, STAIR_B, STEPS, TREE, TREES, Y, east, edge, kerb } from './plan';
-import { BAND, BRONZE, COVE, JADE, PALE, WALL, WARM } from './stone';
+import { A, BASIN, BENCHES, C, COURT, D, DOOR, EDGE, HEDGED, RAFT, ROAD, STAIR, STAIR_B, STEPS, TERRACE, TREE, TREES, Y, east, edge, kerb } from './plan';
+import { TERRACE_RUNS } from './terrace';
+import { BAND, BRONZE, COVE, JADE, PALE, WALL, WARM, shaded } from './stone';
 
 /** Slabs 1.6 m long from the railing to the steps, a dark band along either side, and a fine line of bronze beside each */
 export function paving(wet: Shape): void {
@@ -38,28 +39,41 @@ function steps(wet: Shape, S: { from: number; to: number }): void {
 }
 
 /** one straight run of the railing, along +x: piers of pale stone, and bronze between them, three rings to a bay */
-function railing(s: Shape, long: number, first: boolean): void {
+function railing(s: Shape, long: number, first: boolean, last = true): void {
   const n = Math.max(1, Math.round(long / 3.1)), w = long / n;
-  for (let i = first ? 0 : 1; i <= n; i++) { s.box([i * w - .19, 0, -.19], [i * w + .19, 1.02, .19], WALL, { skip: 'y', bevel: .015 }); s.box([i * w - .24, 1.02, -.24], [i * w + .24, 1.12, .24], WALL, { bevel: .02 }); }
+  for (let i = first ? 0 : 1; i <= (last ? n : n - 1); i++) { s.box([i * w - .19, 0, -.19], [i * w + .19, 1.02, .19], WALL, { skip: 'y', bevel: .015 }); s.box([i * w - .24, 1.02, -.24], [i * w + .24, 1.12, .24], WALL, { bevel: .02 }); }
   for (let i = 0; i < n; i++) { const a = i * w + .19, b = (i + 1) * w - .19, m = (a + b) / 2;
     s.box([a, 0, -.13], [b, .2, .13], WALL, { skip: 'yxX', bevel: .015 }); s.box([a, .98, -.07], [b, 1.05, .07], BRONZE, { skip: 'xX', bevel: .012 }); s.box([a, .24, -.02], [b, .28, .02], BRONZE, { skip: 'xX' });
     for (const k of [-1, 0, 1]) s.tube(Array.from({ length: 21 }, (_, j): V3 => { const t = j / 20 * Math.PI * 2; return [m + k * .78 + Math.cos(t) * .345, .63 + Math.sin(t) * .345, 0]; }), .014, BRONZE, 4);
     for (const k of [-1.17, -.39, .39, 1.17]) s.box([m + k - .012, .28, -.012], [m + k + .012, .98, .012], BRONZE, { skip: 'yY' }); }
 }
 /** along the drop, and across the road where it ends; `hedge`: there it is a wall with a hedge on it */
-export const railRuns = (): { at: V3; turn: number; long: number; hedge: boolean }[] => [[east(ROAD.from) + 1.2, ROAD.from] as const, ...EDGE].map(([a, b], i, all) => { const [x, z] = all[i + 1] ?? [a, b]; return { at: [a, Y, b] as V3, turn: Math.atan2(-(z - b), x - a) * 180 / Math.PI, long: Math.hypot(x - a, z - b), hedge: a === HEDGED.x && x === a }; }).slice(0, -1);
-export function rails(s: Shape): void { for (const [i, { at, turn, long, hedge }] of railRuns().entries()) s.at(at, turn, () => (hedge ? hedged(s, long) : railing(s, long, !i || railRuns()[i - 1]!.hedge))); }
+export interface Rail { at: V3; turn: number; long: number; hedge: boolean; /** a pier of its own where it begins */ first: boolean }
+export const railRuns = (): Rail[] => {
+  const line = [[east(ROAD.from) + 1.2, ROAD.from] as const, ...EDGE], [h0, h1] = TERRACE.hole, runs: Rail[] = [];
+  const to = (x0: number, z0: number, x1: number, z1: number, first: boolean, hedge = false): void => { runs.push({ at: [x0, Y, z0], turn: Math.atan2(-(z1 - z0), x1 - x0) * 180 / Math.PI, long: Math.hypot(x1 - x0, z1 - z0), hedge, first }); };
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [a, b] = line[i]!, [c, d] = line[i + 1]!, x = (z: number): number => a + (c - a) * (z - b) / (d - b), first = !i || !!runs.at(-1)?.hedge;
+    // (open where the terrace's threshold comes in)
+    if (b < h0 && d > h1) { to(a, b, x(h0), h0, first); to(x(h1), h1, c, d, true); } else to(a, b, c, d, first, a === HEDGED.x && c === a);
+  }
+  return runs;
+};
+export function rails(s: Shape): void {
+  for (const { at, turn, long, hedge, first } of railRuns()) s.at(at, turn, () => (hedge ? hedged(s, long) : railing(s, long, first)));
+  for (const [i, { at, turn, long }] of TERRACE_RUNS.entries()) s.at(at, turn, () => /* (at the threshold its posts with light stand in for piers, and the road's own at the other end) */ railing(s, long, i === 0 || i === 3, ![1, 2, 5, 6].includes(i)));
+}
 /** the wall under the hedge, with a line of light at its foot */
 function hedged(s: Shape, long: number): void { s.box([-.2, 0, -.3], [long + .2, 1, .3], WALL, { skip: 'y', bevel: .02 }); s.box([-.2, .06, -.31], [long + .2, .1, .31], BRONZE, { skip: 'yY' }); }
 
-const /** what one sees between a crown's leaves */ CORE = plain([.05, .1, .035], { wet: 0, grime: .3 }), DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), LEAF: readonly RGB[] = [[.66, .92, .48], [.58, .84, .44], [.74, .96, .5]], BARK: RGB = [.24, .18, .13];
+const /** what one sees between a crown's leaves */ CORE = plain([.05, .1, .035], { wet: 0, grime: .3 }), DARK = plain([.012, .03, .012], { wet: 0, grime: .2 }), LEAF: readonly RGB[] = [[.27, .46, .3], [.23, .42, .29], [.31, .49, .3]], BARK: RGB = [.24, .18, .13];
 /** a crown cut to a cube with soft edges, on a straight clean trunk */
 function tree(b: Block, x: number, z: number, seed: number): void {
   const s = b.walls, g = b.leaves, r = dice(seed * 71 + 3), h = TREE.half, foot = Y + .58, low = Y + 1.95, H = .66, top = low + H * 2, tint = LEAF[seed % 3]!;
   s.box([x - h, Y, z - h], [x + h, Y + .6, z + h], WALL, { skip: 'y', bevel: .03 }); s.box([x - h - .01, Y + .06, z - h - .01], [x + h + .01, Y + .1, z + h + .01], BRONZE, { skip: 'yY' }); s.box([x - h + .09, Y + .6, z - h + .09], [x + h - .09, Y + .604, z + h - .09], DARK, { skip: 'yxXzZ' });
   g.stem([[x, foot, z], [x + .01, foot + .7, z], [x, low + .3, z]], .045, BARK, { sides: 7 }); s.box([x - H + .13, low + .12, z - H + .13], [x + H - .13, top - .12, z + H - .13], CORE, { bevel: .12 });
   const leaf = (at: V3, N: V3, long: number, open: number): void => { const k = between(r, .74, 1.25); g.leaf({ at, long: long * between(r, .75, 1.2), kind: 'small', near: 0, yaw: Math.atan2(N[2], N[0]) + between(r, -.9, .9), /* on an upright face they hang down along it: one that stood out from it would only show its edge */ rise: Math.abs(N[1]) < .5 ? between(r, -1.35, -.7) : N[1] * .8 + between(r, -.3, .6), droop: between(r, .1, Math.abs(N[1]) < .5 ? .4 : .7), roll: between(r, -.6, .6), fold: .25, tint: [tint[0] * k, tint[1] * k, tint[2] * k], open, sway: .1, beat: r(), out: N, round: .7 }); };
-  for (let i = 0; i < 1800; i++) {
+  for (let i = 0; i < 1600; i++) {
     const f = i % 6, a = between(r, -1, 1), c = between(r, -1, 1), soft = (v: number): number => v * (1 - .06 * Math.max(0, Math.abs(a) + Math.abs(c) - 1.2)), e = f % 2 ? 1 : -1, q = H + between(r, -.05, .025);
     const [px, py, pz]: V3 = f < 2 ? [e * soft(q), a * H, c * H] : f < 4 ? [a * H, c * H, e * soft(q)] : [a * H, e * soft(q), c * H], N: V3 = f < 2 ? [e, .25, 0] : f < 4 ? [0, .25, e] : [0, e, 0];
     leaf([x + px, low + H + py, z + pz], N, .165, f === 4 ? .3 : .55 + .4 * (py + H) / (2 * H)); }
@@ -78,7 +92,7 @@ function basin(s: Shape): void {
 export function water(wet: Shape): void { const { x0, x1, z0, z1, high } = BASIN, y = Y + high - .008, t = .15; wet.quad([x0 + t, y, z1 - t], [x1 - t, y, z1 - t], [x1 - t, y, z0 + t], [x0 + t, y, z0 + t], { scan: 'plain', tint: [.5, .56, .6], metal: 1, wet: 1, grime: 0 }); }
 export const treeAt = (z: number): number => edge(z) + TREE.out;
 export function furniture(b: Block): void {
-  const s = b.walls; hedge(b.leaves, s, 17, [HEDGED.x, HEDGED.from], [HEDGED.x, HEDGED.to], Y + 1, .27, .75); TREES.forEach((z, i) => tree(b, treeAt(z), z, i + 5)); for (const z of BENCHES) bench(s, treeAt(z) - .1, z); basin(s);
+  const s = b.walls; shaded(b.leaves, () => { hedge(b.leaves, s, 17, [HEDGED.x, HEDGED.from], [HEDGED.x, HEDGED.to], Y + 1, .27, .75); }); TREES.forEach((z, i) => tree(b, treeAt(z), z, i + 5)); for (const z of BENCHES) bench(s, treeAt(z) - .1, z); basin(s);
   for (const z of [-224.2, -197.6, -171.4, -143.2, -130.4, -117.2]) s.lamp({ at: [treeAt(z) + .3, Y + .8, z], colour: WARM, power: 16, reach: 5, kind: 'lamp' });
   s.lamp({ at: [(BASIN.x0 + BASIN.x1) / 2, Y + .9, A.z], colour: [.8, .92, 1], power: 12, reach: 4, kind: 'lamp' });
 }

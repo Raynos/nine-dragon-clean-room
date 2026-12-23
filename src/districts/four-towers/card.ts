@@ -23,10 +23,10 @@ export const card: Card = {
   id: 'four-towers', number: 19, name: 'The Four Towers',
   box: { min: { x: 126, y: Y - 4, z: -238.6 }, max: { x: 168.4, y: B.top, z: COURT.z1 + 1 } },
   floor: FLOOR,
-  walk: [{ min: { x: Math.min(...EDGE.map(([x]) => x)) - .1, y: Y - .6, z: ROAD.from }, max: { x: /* (the fourth tower is turned: its door lies further back) */ 141.2, y: Y + 6, z: ROAD.to } }, { min: { x: 134, y: Y - .6, z: COURT.z0 }, max: { x: COURT.x1, y: Y + 6, z: COURT.z1 } }, { min: { x: 135, y: ROCK - .5, z: LANE.z0 }, max: { x: LANE.x1, y: ROCK + 6, z: LANE.z1 } }, HALL],
-  // the ballroom's one door, onto the red bridge. The road's south end and the gap to the public lifts have gates of their own (court.ts): Goodnight Bridge and Station Road
-  // lie behind the one, Kite Roofs up the other, and their streets there are not finished
-  ways: [{ at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }],
+  walk: [{ min: { x: 120, y: ROCK - .6, z: -108 }, max: { x: 131, y: ROCK + 6, z: -100.4 } }, { min: { x: Math.min(...EDGE.map(([x]) => x)) - .1, y: Y - .6, z: ROAD.from }, max: { x: /* (the fourth tower is turned: its door lies further back) */ 141.2, y: Y + 6, z: ROAD.to } }, { min: { x: 134, y: Y - .6, z: COURT.z0 }, max: { x: COURT.x1, y: Y + 6, z: COURT.z1 } }, { min: { x: 135, y: ROCK - .5, z: LANE.z0 }, max: { x: LANE.x1, y: ROCK + 6, z: LANE.z1 } }, HALL],
+  // the terrace where the stair from Station Road comes up, and the ballroom's one door, onto the red bridge. The road's south end and the gap to the public lifts have
+  // gates of their own (court.ts): Goodnight Bridge lies behind the one, Kite Roofs up the other
+  ways: [{ at: { x: 120.5, y: ROCK, z: -104.5 }, facing: -Math.PI / 2, wide: 2.6, high: 2.7, over: 3, to: 'station-road-north' }, { at: { x: OUT.x, y: A.ball + .03, z: (OUT.z0 + OUT.z1) / 2 }, facing: Math.PI / 2, wide: OUT.z1 - OUT.z0, high: OUT.high, over: 4, to: 'cloud-gardens' }],
   open: true, stops: { stop: 'The Four Towers' },
   // The towers with all the city hangs on them, the road before them, and the lane behind the wall. Of the fourth only the foot and the top: a stair climbs its side to the cliff
   // huts and crates that the plain city puts where the forecourt is empty

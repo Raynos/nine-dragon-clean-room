@@ -7,7 +7,7 @@ import { dice } from '../../look/stand/street';
 import { between } from '../../look/things/make';
 import { A, C, COLUMNS, D, HOUSES, ROCK } from './plan';
 import { at } from './road';
-import { ALABASTER, BRONZE, BULB, COVE, DOORGREEN, GLASS, GOLD, PALE, PLASTER, WALL } from './stone';
+import { ALABASTER, BRONZE, BULB, COVE, DOORGREEN, GLASS, GOLD, PALE, PLASTER, WALL, shaded } from './stone';
 import { face, foot, under, windows } from './tower';
 
 const SIDES = [0, 1, 2, 3] as const, LIT: Paint = { scan: 'plain', tint: [1, .62, .34], glow: .02, wet: .8 }, FADED: Paint = { scan: 'plain', tint: [.36, .33, .27], wet: .25, grime: .4 }, SHUTTER: Paint = { scan: 'plain', tint: [.3, .3, .25], wet: .35, grime: .25 };
@@ -64,7 +64,7 @@ function houses(b: Block): void {
       // to the road: a door as green as the other one, and one shutter that somebody has left open
       if (k === 0) { s.box([-.5, .1, -.02], [.5, 2.2, .04], { scan: 'plain', tint: [.05, .12, .09], wet: .6, grime: .3 }, { skip: 'z', bevel: .01 }); s.box([-.62, 2.2, -.02], [.62, 2.34, .3], WALL, { skip: 'z' }); s.lamp({ at: [0, 2.1, .6], colour: BULB, power: 14, reach: 4, kind: 'lamp' }); }
     }, { x, z });
-    if (front) { b.draw('pipes', [x0 - .02, ROCK + .1, z0 + 6.2 + n], -90, { seed: 5 + n, high: 22 }); b.draw('climber', [x0 - .02, 344.8, z1 - 1.1], -90, { seed: 4 + n, wide: 1.6, high: 3.4 }); }
+    if (front) { b.draw('pipes', [x0 - .02, ROCK + .1, z0 + 6.2 + n], -90, { seed: 5 + n, high: 22 }); shaded(b.leaves, () => { b.draw('climber', [x0 - .02, 344.8, z1 - 1.1], -90, { seed: 4 + n, wide: 1.6, high: 3.4 }); }); }
   }
   // between the third tower and the house after it a hand's width of dark: a wall closes it to the road
   s.box([136.3, ROCK, -200.1], [136.6, ROCK + 3.4, -197.2], WALL, { skip: 'y' }); s.box([136.24, ROCK + 3.4, -200.1], [136.66, ROCK + 3.52, -197.2], WALL, { bevel: .02 });
