@@ -1,4 +1,5 @@
 // What the two roads of Coffin Row are built of: planks on two logs to a plate, a strut under each log out of the rock, and a railing.
+import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { boards, DEEP, HIGH, LOW, onPlate, type Plate } from './roads';
@@ -16,15 +17,37 @@ function deck(s: Shape, p: Plate, seed: number): void {
     for (const q of [-1.4, .2, 1.7]) s.box([-long / 2, -.15, q], [long / 2, -.055, q + .12], LOG);
   });
 }
-/** the railing of one plate from s0 to s1 along it: posts, two bars, and boards at the foot so that no shoe goes over */
-export function rails(s: Shape, p: Plate, spans: readonly (readonly [number, number])[]): void {
-  s.at([p[0], p[2], p[1]], p[4], () => { const z = -HALF + .06; for (const [a, b] of spans) { const n = Math.max(1, Math.round((b - a) / 1.45)); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; s.box([x - .04, -.1, z - .04], [x + .04, 1.1, z + .04], LOG, { bevel: .01 }); }
-    s.box([a - .05, 1.02, z - .05], [b + .05, 1.08, z + .05], HAND, { bevel: .012 }); s.tube([[a, .58, z], [b, .58, z]], .02, IRON, 6); s.box([a, .012, z - .015], [b, .16, z + .015], HAND); } });
-}
 /** (the climb comes up between 0.1 and 1.75 south of the middle of the plate at z -91.67) */
 export const GAP = [0.05, 1.85] as const;
-export const spansOf = (p: Plate): (readonly [number, number])[] => { const e = p[3] / 2 + .08; return p[2] > 155 && p[1] === -91.67 ? [[-e, GAP[0]], [GAP[1], e]] : [[-e, e]]; };
+/** The railing's line along both roads, piece by piece. In the south each plate lies about two metres nearer to the rock than the one before it: there the railing turns in at the
+ *  plate's end and goes across to the next one (no sooner: the counters stand close to two of these corners), or whoever walks along it would go off the open corner */
+export function railLines(): (readonly [V3, V3])[] {
+  const OUT = HALF - .06, all: (readonly [V3, V3])[] = [];
+  for (const road of [LOW, HIGH]) {
+    const at = (p: Plate, q: number): V3 => onPlate(p, q, OUT); let from = at(road[0]!, -road[0]![3] / 2 - .08);
+    road.forEach((p, i) => {
+      const next = road[i + 1], end = p[3] / 2, q = next && at(next, -next[3] / 2 + .05), e = at(p, end), aside = q ? Math.max(0, Math.hypot(q[0] - e[0], q[2] - e[2]) - .35) : 0, till = at(p, next ? end - Math.min(.35, aside) : end + .08);
+      if (p[2] > 155 && p[1] === -91.67) { all.push([from, at(p, GAP[0])], [at(p, GAP[1]), till]); } else all.push([from, till]);
+      if (q) { all.push([till, q]); from = q; }
+    });
+  }
+  return all.filter(([a, b]) => Math.hypot(b[0] - a[0], b[2] - a[2]) > .04);
+}
+/** posts, two bars, and boards at the foot so that no shoe goes over */
+function rail(s: Shape, [a, b]: readonly [V3, V3]): void {
+  const long = Math.hypot(b[0] - a[0], b[2] - a[2]), turn = Math.atan2(-(b[2] - a[2]), b[0] - a[0]) * 180 / Math.PI, up = b[1] - a[1], y = (x: number): number => up * x / long, n = Math.max(1, Math.round(long / 1.45));
+  s.at(a, turn, () => {
+    for (let i = 0; i <= n; i++) { const x = long * i / n; s.box([x - .04, y(x) - .1, -.04], [x + .04, y(x) + 1.1, .04], LOG, { bevel: .01 }); }
+    if (Math.abs(up) < .02) { s.box([-.05, 1.02, -.05], [long + .05, 1.08, .05], HAND, { bevel: .012 }); s.box([0, .012, -.015], [long, .16, .015], HAND); } else { s.tube([[0, 1.05, 0], [long, up + 1.05, 0]], .045, HAND, 6); s.tube([[0, .1, 0], [long, up + .1, 0]], .05, HAND, 5); }
+    s.tube([[0, .58, 0], [long, up + .58, 0]], .02, IRON, 6);
+  });
+}
+/** the same as something firm */
+export const railSolids = (): Solid[] => railLines().map(([a, b]): Solid => { const long = Math.hypot(b[0] - a[0], b[2] - a[2]), t = Math.atan2(-(b[2] - a[2]), b[0] - a[0]) / 2, y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]) + 1.08; return { x: (a[0] + b[0]) / 2, y: (y0 + y1) / 2, z: (a[2] + b[2]) / 2, hx: long / 2 + .02, hy: (y1 - y0) / 2, hz: .05, tone: 'wall', rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }; });
+/** Over the railing an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): one jump took him over. Rope and umbrella pass. Where the climb
+ *  hangs out over the lower road's railing (its first balcony 2.65 m up) it ends below it, and at the climb's gap in the upper railing there is none */
+export const guards = (): Solid[] => railSolids().map((q) => { const foot = q.y + q.hy, half = foot < 155 && q.z > -96 && q.z < -88 ? .7 : 3.6; return { ...q, y: foot + half, hy: half, edge: -1 }; });
 export function roads(s: Shape): void {
-  [LOW, HIGH].forEach((road, k) => road.forEach((p, i) => { deck(s, p, i + k * 20); rails(s, p, spansOf(p)); }));
+  [LOW, HIGH].forEach((road, k) => road.forEach((p, i) => deck(s, p, i + k * 20))); for (const line of railLines()) rail(s, line);
   boards().forEach(({ at, long, thick, turn }, j) => s.at(at, turn, () => { const n = Math.max(2, Math.round(long / .17)); for (let i = 0; i < n; i++) s.box([-long / 2 + long * i / n + .006, -thick + .024, -HALF + .02 * (i % 3)], [-long / 2 + long * (i + 1) / n - .006, .024, HALF - .03 * (i % 2)], plank(i + j * 7 + 900), { bevel: .006, shift: i }); }));
 }

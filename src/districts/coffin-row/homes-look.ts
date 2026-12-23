@@ -93,6 +93,8 @@ export function doorLamps(s: Shape): void {
 export function balcony(s: Shape): void {
   const b = STANDS.find((q) => q.what === 'balcony')!, [x, X] = b.x, [z, Z] = b.z, y = b.y[1]; for (let i = 0; i < 11; i++) { const a = x + (X - x) * i / 11; s.box([a + .008, y - .05, z], [a + (X - x) / 11 - .008, y, Z + .03 * hash2(i, 5)], FLOOR, { shift: i }); } for (const q of [z + .15, Z - .25]) s.box([x, y - .15, q], [X, y - .05, q + .1], DARK);
   for (const [a, c] of [[x, x], [X, X]] as const) { s.tube([[a, y, z], [a, y + 1, z], [c, y + 1, Z], [c, y, Z]], .02, IRON, 6); s.tube([[a, y + .5, z], [c, y + .5, Z]], .014, IRON, 5); } s.tube([[x, y + 1, Z], [X, y + 1, Z]], .02, IRON, 6); s.tube([[x, y + .5, Z], [X, y + .5, Z]], .014, IRON, 5);
+  // washing over the outer rail
+  [[.24, .21, .16], [.04, .085, .13], [.18, .035, .028], [.24, .21, .16], [.04, .085, .13]].forEach((t, i) => { const a = x + .2 + i * (X - x - .4) / 5, w = .3 + .1 * hash2(i, 9), d = .42 + .16 * hash2(i, 11), c = plain(t as unknown as RGB); s.quad([a, y + 1.03 - d, Z + .05], [a + w, y + 1.03 - d + .02, Z + .06], [a + w, y + 1.03, Z + .03], [a, y + 1.03, Z + .03], c); s.quad([a + w, y + 1.03 - d + .02, Z + .055], [a, y + 1.03 - d, Z + .045], [a, y + 1.03, Z + .025], [a + w, y + 1.03, Z + .025], c); });
   const l = LADDER; for (const a of [-1, 1]) s.box([l.x + a * l.half - .03, l.y0, l.z - .1], [l.x + a * l.half + .03, l.y1 + .1, l.z - .03], DARK, { bevel: .008 }); for (let v = l.y0 + .28; v < l.y1; v += .28) s.tube([[l.x - l.half, v, l.z - .06], [l.x + l.half, v, l.z - .06]], .02, wood([1.4, 1.05, .75]), 7);
 }
 /** A curtain in an opening, its upper edge at 0: `wide` m and `long` m. It swings by itself, and opens before whoever goes through */

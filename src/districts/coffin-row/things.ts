@@ -18,7 +18,7 @@ export async function things(): Promise<THREE.Mesh[]> {
       for (const c of cells(r)) {
         const [x, y, z] = c.at, put = (name: CoffinRowName, at: readonly [number, number, number], turn = 0, paint?: string): void => { g.at([x + at[0], y + at[1], z + at[2]], turn, () => props.put(g, name, { dirt: .45, paint, ...(far && c.row ? { near: 1 } : {}) })); }, n = (k: number): number => hash2(c.seed, k);
         put(c.kind === 'open' ? 'bed-home' : c.kind === 'open-b' || c.kind === 'half' ? 'bed-home-b' : c.kind === 'mesh' ? 'bed-home-mesh' : c.kind === 'shut' ? 'bed-home-shut' : 'bed-home-bare', [0, 0, 0], 0, c.paint);
-        if (c.kind === 'half' || c.kind === 'drawn' || c.kind === 'indigo') put(c.kind === 'half' ? 'bed-curtain-half' : c.kind === 'drawn' ? 'bed-curtain' : 'bed-curtain-indigo', [0, .81, 1.08]);
+        if (!c.cloth && (c.kind === 'half' || c.kind === 'drawn' || c.kind === 'indigo')) put(c.kind === 'half' ? 'bed-curtain-half' : c.kind === 'drawn' ? 'bed-curtain' : 'bed-curtain-indigo', [0, .81, 1.08]);
         if (c.lit && !far) { const at = [.3 * (n(61) - .5) + (c.side ? .35 : -.35), .8, 1.12] as const; put('bunk-lamp', at); put('bunk-lamp-bulb', [at[0] + BULB['bunk-lamp'][0], at[1] + BULB['bunk-lamp'][1], at[2] + BULB['bunk-lamp'][2]]); }
         if (far) continue;
         if (c.kind.startsWith('open')) { const what = n(62); if (what < .22) put('clip-fan', [.42 * (c.side ? -1 : 1), .06, .85], 200); else if (what < .42) put('rice-cooker', [.4 * (c.side ? -1 : 1), .06, .82], 15); else if (what < .6) put('alarm-clock', [.45 * (c.side ? -1 : 1), .06, .9], -20); else if (what < .75) put('kettle', [.4 * (c.side ? -1 : 1), .06, .85], 60); }

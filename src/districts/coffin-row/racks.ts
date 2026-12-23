@@ -21,17 +21,34 @@ export const RACKS: readonly Rack[] = [
 ];
 
 export type Kind = 'open' | 'open-b' | 'half' | 'drawn' | 'indigo' | 'mesh' | 'shut';
-export interface Cell { rack: Rack; /** 0 left, 1 right as one looks at it */ side: 0 | 1; /** 0 at the foot */ row: number; /** the middle of its foot in the rack's own frame */ at: V3; kind: Kind; paint: 'own' | 'ochre' | 'blue' | 'grey'; lit: boolean; seed: number }
+export interface Cell { rack: Rack; /** 0 left, 1 right as one looks at it */ side: 0 | 1; /** 0 at the foot */ row: number; /** the middle of its foot in the rack's own frame */ at: V3; kind: Kind; paint: 'own' | 'ochre' | 'blue' | 'grey'; lit: boolean; seed: number; /** a curtain of their own, which they brought: its colour, and from where to where it is drawn (m, from the middle) */ cloth: { tint: readonly [number, number, number]; from: number; to: number } | null }
 export const HOME = { wide: 1.25, high: .85, deep: 2.2, /** the front of a home before the rack's middle */ front: 1.2 } as const;
 const KINDS: readonly (readonly [number, Kind])[] = [[.2, 'open'], [.38, 'open-b'], [.54, 'half'], [.7, 'drawn'], [.83, 'indigo'], [.92, 'mesh'], [1, 'shut']];
+const CLOTHS = [[.17, .028, .022], [.022, .04, .085], [.03, .09, .07], [.17, .105, .03], [.075, .03, .05], [.055, .08, .11], [.2, .165, .115]] as const;
+const clothOf = (seed: number, kind: Kind): Cell['cloth'] => {
+  const shutIn = kind === 'drawn' || kind === 'indigo' || kind === 'half'; if (kind === 'mesh' || kind === 'shut' || hash2(seed, 71) > (shutIn ? .6 : .4)) return null;
+  const wide = kind === 'drawn' || kind === 'indigo' ? .8 + .34 * hash2(seed, 73) : .24 + .34 * hash2(seed, 73), left = hash2(seed, 75) < .5, edge = HOME.wide / 2 - .04; return { tint: CLOTHS[Math.floor(hash2(seed, 77) * CLOTHS.length)]!, from: left ? -edge : edge - wide, to: left ? -edge + wide : edge };
+};
 export const cells = (r: Rack): Cell[] => Array.from({ length: 6 }, (_, i): Cell => {
   const seed = r.id * 6 + i, side = (i % 2) as 0 | 1, row = i >> 1, n = hash2(seed, 31), p = hash2(seed >> 1, 37), kind = KINDS.find(([to]) => n < to)![1];
-  return { rack: r, side, row, at: [(side ? 1 : -1) * HOME.wide / 2, row * HOME.high + .03, HOME.front - HOME.deep / 2], kind, paint: p < .45 ? 'own' : p < .65 ? 'ochre' : p < .83 ? 'blue' : 'grey', lit: kind !== 'shut' && hash2(seed, 41) < .62, seed };
+  return { rack: r, side, row, at: [(side ? 1 : -1) * HOME.wide / 2, row * HOME.high + .03, HOME.front - HOME.deep / 2], kind, paint: p < .45 ? 'own' : p < .65 ? 'ochre' : p < .83 ? 'blue' : 'grey', lit: kind !== 'shut' && hash2(seed, 41) < .5, seed, cloth: clothOf(seed, kind) };
 });
 
 const POST: Paint = { scan: 'wood-dark', tint: [2, 1.55, 1.15], wet: .15, grime: .4 }, TIN: Paint = { scan: 'roof-tin', tint: [1.1, .78, .6], wet: .5, grime: .45 }, GREY_TIN: Paint = { scan: 'metal-sheet', tint: [.85, .95, .95], wet: .5, grime: .5 };
 const plain = (tint: readonly [number, number, number]): Paint => ({ scan: 'plain', tint, wet: 0, grime: .4 });
 const BUNDLES = [[.5, .18, .14], [.2, .3, .44], [.62, .5, .26], [.3, .4, .3], [.55, .5, .44]] as const;
+/** what the people in it have hung up themselves: curtains in the colours they had, and a towel over the ladder */
+export function hung(s: Shape, r: Rack): void {
+  for (const c of cells(r)) if (c.cloth) {
+    const { tint, from, to } = c.cloth, wide = to - from, folds = Math.max(3, Math.round(wide / .1)), n = folds * 4, long = .68 + .07 * hash2(c.seed, 79), y = c.at[1] + .8, k = .75 + .5 * hash2(c.seed, 89), by: Paint = { scan: 'plain', tint: [tint[0] * k, tint[1] * k, tint[2] * k], wet: 0, grime: .75 }, hem: Paint = { ...by, tint: [tint[0] * k * .55, tint[1] * k * .55, tint[2] * k * .55] };
+    // (narrow at the rod, wider and uneven at the foot, as cloth hangs that somebody pushes aside twice a day)
+    const at = (i: number, v: number): V3 => { const u = i / n, a = u * folds * Math.PI * 2 + c.seed; return [c.at[0] + from + wide * (u + .012 * v * Math.sin(a * .5 + c.seed)), y - v * (long + .012 * Math.sin(a * .7)), HOME.front + .03 + Math.sin(a) * (.012 + .02 * v)]; };
+    s.tube([[c.at[0] - HOME.wide / 2 + .02, y + .01, HOME.front + .03], [c.at[0] + HOME.wide / 2 - .02, y + .01, HOME.front + .03]], .006, POST, 4);
+    for (let i = 0; i < n; i++) for (const [v, w, paint] of r.up ? [[0, 1, by] as const] : [[0, .92, by] as const, [.92, 1, hem] as const]) { const a = at(i, w), d = at(i + 1, w), t = at(i + 1, v), q = at(i, v); s.quad(a, d, t, q, paint); s.quad(d, a, q, t, hem); }
+  }
+  if (r.up || hash2(r.id, 81) > .6) return; const x = hash2(r.id, 66) < .5 ? -.02 : .62, tint = CLOTHS[Math.floor(hash2(r.id, 83) * CLOTHS.length)]!, y = .95 + .5 * hash2(r.id, 85), z = HOME.front + .17, pale = plain([tint[0] * .5 + .13, tint[1] * .5 + .125, tint[2] * .5 + .11]);
+  s.box([x - .15, y - .42, z], [x + .15, y, z + .018], pale, { bevel: .006 }); s.box([x - .152, y - .36, z - .002], [x + .152, y - .31, z + .021], plain(tint));
+}
 /** The frame of one rack, in its own frame: four posts, a rail under each row, boards behind, a tin lid with what does not fit into a bed. `top`: nothing stands on it */
 export function frame(s: Shape, r: Rack, top: boolean): void {
   const w = r.wide / 2, H = Math.min(r.high, 3 * HOME.high + .06), Z = 1.25, tin = hash2(r.id, 3) < .6 ? TIN : GREY_TIN;
