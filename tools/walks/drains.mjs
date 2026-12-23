@@ -19,9 +19,14 @@ export default [
   ['middle', 110, async (w) => { await hears(w); await heals(w); await w.gang('drains.middle', [3.7, 0.05, 17.5], w.SOUTH, { men: 3 }); const h = await water(w); w.check('the water was announced and came', h.bell > 1 && h.runs > 1 && h.comes === h.bell, JSON.stringify(h)); }],
   ['sluice', 110, async (w) => { await hears(w); await heals(w); await w.gang('drains.sluice', [3.7, 0.05, 32.5], w.SOUTH, { men: 2 }); }],
   ['find', 25, (w) => w.find([7.2, -0.25, 27.5], w.EAST, 'thing in the side mouth')],
-  ['again', 100, async (w) => { await w.put([-3.7, 0.05, 9], w.SOUTH, 1500); await w.again('in the drain'); const v = await w.until((q) => q.men > 0, 5, 'drains.front'); w.check('the gang he has beaten stays beaten', !v.men, w.text(v)); }],
   ['up', 90, async (w) => {
     await w.put([-2.9, 0.05, -3.9], w.WEST, 1200); let v = await w.until((q) => q.use, 5); if (!w.check('there is a way up at the rungs', !!v.use, w.text(v))) return;
     await w.key('KeyE'); v = await w.until((q) => q.ready && q.x !== undefined && q.y > 15, 70); w.check('he stands in the street by the lid', Math.hypot(v.x - LID[0], v.z - LID[2]) < 4, w.text(v));
+  }],
+  // (the page closed below: his save sets him at the lid again)
+  ['again', 170, async (w) => {
+    const goes = async () => { await w.put(LID, w.NORTH, 1200); await w.until((q) => q.use, 6); await w.key('KeyE'); return w.until(under, 70); };
+    let v = await goes(); w.check('he goes down a second time', under(v), w.text(v)); await w.again('at the lid', LID);
+    v = await goes(); w.check('and a third time, from his save', under(v), w.text(v)); v = await w.until((q) => q.men > 0, 5, 'drains.front'); w.check('the gang he has beaten stays beaten', under(v) && !v.men, w.text(v));
   }],
 ];
