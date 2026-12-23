@@ -211,7 +211,7 @@ Boss names are the locked story's. Art names in the
 | D5   | Drowned Market (Madam Rain)         | 4–6    | D1, D4    | Done   |
 | D6   | Hum Street (Foreman Wu)             | 4–6    | D1, D4    | Done   |
 | D7   | The Well (Mrs Yiu)                  | 4–6    | D1, D4    | Done   |
-| D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Open   |
+| D8   | Coffin Row (Chow)                   | 7–9    | D5–D7     | Built  |
 | D9   | Temple Street (Brother Shek)        | 7–9    | D5–D7     | Done   |
 | D10  | Riverside (Lady Sung)               | 7–9    | D5–D7     | Open   |
 | D11  | The Foundry (Master Lo)             | 10–12  | D8–D10    | Open   |
@@ -222,7 +222,7 @@ Boss names are the locked story's. Art names in the
 | D16  | Hanging Village (Old Sze)           | 13–15  | D1, D4    | Done   |
 | D17  | Sparrow Town (Szeto)                | 13–15  | D8–D10    | Done   |
 | D18  | Kite Roofs (Siu)                    | 16–18  | D5–D7     | Done   |
-| D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Built  |
+| D19  | The Four Towers (Yeung)             | 16–18  | D5–D7     | Done   |
 | D20  | Cloud Gardens (General Mok)         | 16–18  | D5–D7     | Done   |
 | D21  | The New Tower (Mak)                 | 16–18  | D1, D4    | Open   |
 | D22  | Goodnight Bridge (Tsui)             | 19–20  | D8–D10    | Open   |
@@ -240,7 +240,7 @@ the player standing in the street. "Live" in the state means playable today, sti
 
 | Row  | Mission                   | Begins at          | Needs     | State  |
 |------|---------------------------|--------------------|-----------|--------|
-| M1   | One Hand                  | The cable car      | O2        | Built  |
+| M1   | One Hand                  | The cable car      | O2        | Done   |
 | M2   | The Rent                  | The east wall      | O4, D3    | Done   |
 | M3   | The Door                  | The stair street   | O2, D4    | Built  |
 | M4   | The Show                  | The theatre table  | O4, D4    | Built  |
