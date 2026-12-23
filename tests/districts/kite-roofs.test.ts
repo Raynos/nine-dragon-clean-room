@@ -6,7 +6,8 @@ import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { GUSTS, blows, gustOf } from '../../src/districts/kite-roofs/air';
 import { BRIDGE, ENGINE, HALF, HOUSES, LINE, NET, STAIR, STREET, middle } from '../../src/districts/kite-roofs/where';
-import { solidsOf } from '../../src/districts/kite-roofs/solid';
+import { hooks } from '../../src/districts/kite-roofs/hooks';
+import { LOFTS, NETS, solidsOf } from '../../src/districts/kite-roofs/solid';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -47,5 +48,20 @@ describe('the Kite Roofs', () => {
   });
   it('let nobody be lost: from the net below the street the wind brings him up again', async () => {
     for (const id of ['lip', 'bend', 'engine']) { const g = gustOf(id), f = await flies({ x: Math.min(g.x, 164.9), y: NET + .1, z: g.z + 1 }, [id], { x: middle(g.z), z: g.z }); expect(f.at.length, `${id}\n${f.log.join('\n')}`).toBe(1); expect(f.h.pos.y, `${id}\n${f.log.join('\n')}`).toBeGreaterThan(STREET - .2); }
+  });
+});
+describe('the irons of the Kite Roofs', () => {
+  const inside = (b: Solid, x: number, y: number, z: number, by = 0): boolean => Math.abs(x - b.x) < b.hx + by && Math.abs(y - b.y) < b.hy && Math.abs(z - b.z) < b.hz + by, all = [...city(), ...solidsOf()];
+  it('hang free, and set him down on a floor with room for a man', () => {
+    for (const h of hooks) {
+      const a = h.turn * Math.PI / 180, x = h.at[0] + Math.sin(a) * h.in!, z = h.at[2] + Math.cos(a) * h.in!;
+      expect([h.id, all.some((b) => inside(b, ...h.at))]).toEqual([h.id, false]); expect([h.id, all.some((b) => inside(b, x, h.floor - .05, z))]).toEqual([h.id, true]);
+      expect([h.id, all.some((b) => inside(b, x, h.floor + .9, z, .3))]).toEqual([h.id, false]);
+    }
+  });
+  it('are in reach from where he needs them: the street, a lower roof, the net', () => {
+    const floors = [...LINE.map(([x, z]) => ({ x, y: STREET, z })), ...HOUSES.map((h) => ({ x: h.x, y: h.top, z: h.z })), ...NETS.flatMap((n) => [n.z0 + 4, (n.z0 + n.z1) / 2, n.z1 - 4].map((z) => ({ x: (n.x0 + n.x1) / 2, y: NET, z })))];
+    for (const h of hooks) expect([h.id, floors.some((f) => f.y < h.floor - 1 && Math.hypot(f.x - h.at[0], f.y + 1.5 - h.at[1], f.z - h.at[2]) < 13)]).toEqual([h.id, true]);
+    expect(LOFTS.length).toBeGreaterThan(0);
   });
 });
