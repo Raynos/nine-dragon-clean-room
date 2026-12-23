@@ -28,7 +28,8 @@ const back = async (w, over, chose = null) => {
 const plays = (key, what) => async (w) => {
   if (!(await back(w, 17))) return; await w.put([169.6, STREET, -166], 0, 2500); await w.p.evaluate(() => window.one.visit.keep()); await w.again('on the street, before the stop'); const was = await now(w); w.check('nobody has shot yet', was.use !== 'Read the note' && !was.step, said(was));
   if (!(await goes(w, 'along to the post', [[170.6, STREET, -163], [171.6, STREET, -160.6]]))) return; let v = await until(w, (q) => q.use === 'Read the note', 12); if (!w.check('a bullet has gone into the post', v.use === 'Read the note', said(v))) return;
-  await w.key('KeyE'); await heard(w, 'the note', /Not in the hat/, 8); v = await now(w); if (!w.check('it is his', v.step === 'rings', said(v))) return; if (!(await up(w))) return;
+  await w.key('KeyE'); v = await until(w, (q) => !!q.step, 5); if (!w.check('it is his', v.step === 'rings', said(v))) return; if (!(await up(w))) return;
+  await goes(w, 'over to the tank', [[178.4, ROOF, -155.6], [180.3, ROOF, -157]]); v = await until(w, (q) => q.talk || q.use === 'Talk' || q.step === 'blanket', 8); if (v.use === 'Talk' && !v.talk) { w.say('   she waits for him to speak', said(v)); await w.key('KeyE'); }
   v = await hears(w, (q) => q.step === 'blanket' && !q.talk, 60); if (!w.check('she tells him from beside the tank', v.step === 'blanket' && v.shown.includes('ngai'), said(v))) return;
   // by the clock of her shots; whoever is hit is put back behind the last chimney, and tries again
   let tries = 0, low = v.hp; for (; tries < 12 && (v = await now(w)).step === 'blanket'; tries++) {
