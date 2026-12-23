@@ -46,6 +46,6 @@ describe('the race over the stair street', () => {
     };
     const n = COURSE.gates.length, first = go(30 / n); expect(first).toMatchObject({ medal: 'silver', fresh: ['bronze', 'silver'], best: true }); expect(first.coins).toBeGreaterThan(0);
     expect(go(50 / n)).toMatchObject({ medal: 'bronze', fresh: [], best: false, coins: 0 }); expect(go(20 / n)).toMatchObject({ medal: 'gold', fresh: ['gold'], best: true });
-    expect(saved.splits[COURSE.id]).toHaveLength(n); expect(racesPart.read(JSON.parse(JSON.stringify(saved)))).toEqual(saved); expect(medalOf(COURSE, 999)).toBeNull(); expect(nextOf(COURSE, 30)).toEqual({ medal: 'gold', time: COURSE.medals.gold });
+    expect(saved.splits[COURSE.id]).toHaveLength(n); expect(racesPart.read(JSON.parse(JSON.stringify(saved)))).toEqual(saved); expect(medalOf(COURSE, 999)).toBeNull(); expect(nextOf(COURSE, COURSE.medals.gold + 1)).toEqual({ medal: 'gold', time: COURSE.medals.gold });
   });
 });

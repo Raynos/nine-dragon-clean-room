@@ -21,7 +21,7 @@ export const COURSE: DashData = {
     gate(6.8, TOPS.e6 + STANDS, 37.4, 2, UP), gate(-6, TOPS.w4 + STANDS, 22.8, 2.2, UP), gate(6.6, TOPS.e3 + STANDS, 15, 2.2, UP),
     gate(-6.6, TOPS.w2 + STANDS, 10.6, 2.2, UP), gate(-6.4, TOPS.w1 + STANDS, 7.2, 1.9, UP), gate(1.6, TOPS.theatre + STANDS, -2.3, 2.2, UP),
   ],
-  medals: { gold: 26, silver: 38, bronze: 60 },
+  medals: { gold: 30, silver: 42, bronze: 65 },
 };
 
 const post = (id: string, x: number, y: number, z: number, arm: Post['arm'], lx: number, lz: number): Post => ({ id, at: { x, y, z }, arm, land: { x: lx, y: y + 0.05, z: lz } });

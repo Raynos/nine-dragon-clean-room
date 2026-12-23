@@ -13,7 +13,7 @@ const TURN = 4, START = spot(20.5, -1, 0.05), first = road(20.5);
 export const PORTERS: RaceAt = {
   course: {
     id: 'west-market-porters', name: "Porters' race", start: { x: START[0], y: START[1], z: START[2] }, facing: Math.atan2(first.ax, first.az),
-    gates: WAY.map(([s, q], i) => gate(s, q, i > TURN)), medals: { gold: 17, silver: 21, bronze: 30 },
+    gates: WAY.map(([s, q], i) => gate(s, q, i > TURN)), medals: { gold: 19, silver: 24, bronze: 34 },
   },
   stands: STANDS, posts: [], by: WAY.map(() => null), load: { each: 4, lost: 2, word: 'Fish' }, prize: 'step-boots',
 };
