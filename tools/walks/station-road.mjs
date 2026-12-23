@@ -1,5 +1,5 @@
 // Station Road's way north: from the road under the arch to the foot of the open stair, up its twelve landings to Tower Road at 330 m by real keys,
-// leaps at every railing on the way, the page closed and opened again half way up and over the seam to The Four Towers. Then the three gaps in the road's railing.
+// leaps at every railing on the way, the page closed and opened again half way up and over the seam to The Four Towers. Then the shop, the way through the hall, and the railing over the drop.
 export const save = 'after-mission-6', as = { level: 8, coins: 900 };
 /** from where he is to x, z by the W key, corrected as he goes; how near he came */
 const goes = async (w, x, z, near = .5, secs = 7) => {
@@ -31,13 +31,9 @@ export default [
     w.check('he buys a thing and pays for it', is.coins < v.coins, `${v.coins} to ${is.coins} coins, the button ${there ? 'was' : 'was not'} there`); await w.key('Escape'); await w.wait(600);
   }],
   // through the hall one comes out at the tea counter, and by its steps to the road again
-  ['through', 60, async (w) => { await w.put([184.5, 250.3, 12.05], w.EAST, 900); let lost = 0; for (const [x, z] of [[192, 12.05], [199.5, 11.9], [202.4, 12.4], [202.45, 18.8], [202.4, 21.2], [196, 20.3], [187, 19.4]]) if (await goes(w, x, z, .7, 7) > 1.4) lost++; w.check('through the hall, past the tea counter and round to the road', !lost, w.text(await w.is())); }],
-  // whoever goes out through a gap in the railing over the drop is set back on the road, alive
-  ['gaps', 90, async (w) => {
-    for (const [x, z, ox, oz] of [[175.44, 10.35, 162.36, 16.83], [162.61, -16.74, 149.79, -9.76], [148.51, -39.69, 137.42, -30.19]]) for (const jumps of [false, true]) {
-      await w.put([x, 250.4, z], Math.atan2(ox - x, oz - z)); let out = 0, back = 0, low = 999; await w.p.keyboard.down('KeyW'); if (jumps) { await w.wait(260); await w.key('Space'); }
-      for (const from = Date.now(); Date.now() - from < 9000 && !back;) { await w.wait(120); const v = await w.is(); low = Math.min(low, v.y); if (!out && Math.hypot(v.x - x, v.z - z) > 3.2) out = Date.now(); if (out && Date.now() - out > 500) await w.p.keyboard.up('KeyW'); if (out && v.y > 249.8 && low < 249) back = Date.now(); }
-      await w.p.keyboard.up('KeyW'); await w.wait(500); const v = await w.is(); w.check(`${jumps ? 'leaping' : 'walking'} out at ${x}, ${z}: he is set back on the road`, out && back && v.hp > 0, `${back ? `${((back - out) / 1000).toFixed(1)} s, ` : out ? 'not set back, ' : 'he did not get out, '}${w.text(v)}`);
-    }
+  ['through', 60, async (w) => { await w.put([184.5, 250.3, 12.05], w.EAST, 900); let lost = 0; for (const [x, z] of [[191.4, 12.05], [192, 14], [195.4, 14], [196.4, 11.9], [199.5, 11.9], [202.4, 12.4], [202.45, 18.8], [202.4, 21.2], [196, 20.3], [189.4, 19.8], [186.4, 16.8]]) if (await goes(w, x, z, .7, 7) > 1.4) lost++; w.check('through the hall, past the tea counter and round to the road', !lost, w.text(await w.is())); }],
+  // where the railing over the drop had three gaps until 23 December
+  ['rail', 60, async (w) => {
+    for (const [x, z, ox, oz] of [[175.44, 10.35, 162.36, 16.83], [162.61, -16.74, 149.79, -9.76], [148.51, -39.69, 137.42, -30.19]]) await leap(w, `the railing over the drop at ${z}`, [x, 250.4, z], [ox, oz], 249);
   }],
 ];

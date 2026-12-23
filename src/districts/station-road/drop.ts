@@ -30,7 +30,7 @@ export function drop(rails: readonly (readonly [number, number, number, number])
   }
   const bars = (): Solid[] => ALL.map(({ at, turn, wide }) => ({ x: at[0], y: at[1] + HIGH / 2 - .05, z: at[2], hx: wide / 2, hy: HIGH / 2 + .05, hz: .06, rot: turned(turn), tone: 'wall' }));
   /** over the railing at the drop, not in its gaps, an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): a leap at a run took him over */
-  const guards = (): Solid[] => PIECES.map(({ at, turn, wide }) => ({ x: at[0], y: at[1] + HIGH + HOLDS / 2, z: at[2], hx: wide / 2 + .06, hy: HOLDS / 2 + .05, hz: .06, rot: turned(turn), tone: 'wall', edge: -1 }));
+  const guards = (): Solid[] => PIECES.map(({ at, turn, wide }) => ({ x: at[0], y: at[1] + HIGH + HOLDS / 2, z: at[2], hx: wide / 2 + /* (so they overlap where two straight runs meet at an angle) */ .25, hy: HOLDS / 2 + .05, hz: .06, rot: turned(turn), tone: 'wall', edge: -1 }));
   /** the ledge outside it, as `kerb` draws it: whoever lands there stands on it */
   const ledges = (): Solid[] => RUNS.map((q) => { const [x, , z] = along(q, q.long / 2, -.51); return { x, y: up - .2075, z, hx: q.long / 2 + .02, hy: .2425, hz: .27, rot: turned(q.turn), tone: 'floor' }; });
   const solids = (): Solid[] => [...bars(), ...guards(), ...ledges()];

@@ -22,10 +22,9 @@ test('a lane 5 m wide stays free of everything that stands on the road, for a lo
   for (const { name, at, half } of stands()) expect(onWay(PLAN.way, at[0], at[2]).off - half, name).toBeGreaterThan(2.2);
   expect(Math.max(...LAMPS)).toBeLessThan(LONG);
 });
-test('the railing stands at the drop on every metre but the gaps', () => {
+test('the railing stands at the drop on every metre', () => {
   const long = RAILS.reduce((n, [a, b, c, d]) => n + Math.hypot(c - a, d - b), 0), railed = PIECES.reduce((n, p) => n + p.wide, 0);
-  expect(railed).toBeGreaterThan(long - GAPS.length * 7); expect(railed).toBeLessThan(long - GAPS.length * 2);
-  for (const [z] of GAPS) expect(PIECES.every((p) => Math.abs(p.at[2] - z) > 1.5)).toBe(true);
+  expect(GAPS).toEqual([]); expect(railed).toBeCloseTo(long, 1);
 });
 test('the plain paving is covered, and what lies under the road is not', () => {
   const [road] = card.covers!; expect(road!.max.y).toBeGreaterThan(Y); expect(road!.min.y).toBeGreaterThan(Y - 1.2);
