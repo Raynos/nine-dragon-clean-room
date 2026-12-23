@@ -43,9 +43,9 @@ export const zoneNow = ({ spots } = card): Ground => ({
   }),
   camps: [{ id: TOWER, name: 'Tower toll', level: 2, respawn: 45, mark: up(-17.5, -2), box: { min: { x: Math.min(...x), y: 191, z: Math.min(...z) }, max: { x: Math.max(...x), y: 194, z: Math.max(...z) } },
     bands: [
-      [own('runner', -15.4, -1.3, LOOKOUT), own('cleaver', -17, -3.3, LOOKOUT), own('docker', -18, -1, LOOKOUT), own('cleaver', -19.7, -2.5, LOOKOUT)],
-      [own('docker', -15.4, -1.3, LOOKOUT), own('runner', -16.8, -3.3, LOOKOUT), own('cleaver', -18.2, -1.1, LOOKOUT), own('tollgun', -19.8, -2.6, LOOKOUT)],
-      [own('cleaver', -15.4, -1.3, LOOKOUT), own('docker', -17, -3.2, LOOKOUT), own('docker', -18, -1.1, LOOKOUT), own('cleaver', -19.7, -2.6, LOOKOUT)],
+      [own('runner', -15.4, -1.3, LOOKOUT), own('cleaver', -17, -3.3, LOOKOUT), own('docker', -18, -1, LOOKOUT), own('cleaver', -18.6, -2.7, LOOKOUT)],
+      [own('docker', -15.4, -1.3, LOOKOUT), own('runner', -16.8, -3.3, LOOKOUT), own('cleaver', -18.2, -1.1, LOOKOUT), own('tollgun', -18.7, -2.7, LOOKOUT)],
+      [own('cleaver', -15.4, -1.3, LOOKOUT), own('docker', -17, -3.2, LOOKOUT), own('docker', -18, -1.1, LOOKOUT), own('cleaver', -18.6, -2.7, LOOKOUT)],
     ] },
   { id: LANE, name: 'Kitchen thieves', level: 3, respawn: 45, mark: deep(15.3, 1.6), box: { min: { x: Math.min(...ex), y: 191, z: Math.min(...ez) }, max: { x: Math.max(...ex), y: 194, z: Math.max(...ez) } },
     bands: [

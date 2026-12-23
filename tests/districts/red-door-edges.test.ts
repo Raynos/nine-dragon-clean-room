@@ -2,6 +2,7 @@
 import { beforeAll, expect, it } from 'vitest';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
+import { onRoof, roofHomeSolids } from '../../src/districts/red-door/roof-homes';
 import { TERRACE_PLAN, guards } from '../../src/districts/red-door/shapes';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
@@ -31,4 +32,13 @@ it('a jump at a rail does not take him over it', () => {
   const over = (place: Place): string[] => long.flatMap((r, i) => [false, true].filter((twice) => falls(place, r, twice) > 3).map((twice) => `rail ${i} at ${r.x.toFixed(1)}, ${r.z.toFixed(1)}${twice ? ', twice' : ''}`));
   // (and without the edge he does go over: the trial is worth something)
   expect(over(places[1]!)).toEqual([]); expect(over(places[0]!).length).toBeGreaterThan(5);
+}, 60_000);
+it('nobody walks through the rails of the gallery on the roof, and along it he comes to the door', async () => {
+  const p = new Place(await Physics.create(), { solids: roofHomeSolids(), anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: FOOT, z: 0 } }); p.phys.step(); p.phys.refreshQueries();
+  const walks = (from: readonly [number, number], to: readonly [number, number]): Climber => {
+    const [x, y, z] = onRoof(...from, 3.05), [a, , b] = onRoof(...to), long = Math.hypot(a - x, b - z), out = [(a - x) / long, (b - z) / long] as const, h = new Climber(p, { x, y, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(out[0], out[1]) + Math.PI, pitch: 0 };
+    for (let t = 0; t < 1.5; t += M.tick) { pad.now += M.tick; if (Math.hypot(h.pos.x - x, h.pos.z - z) < long - .1) pad.world(out[0], out[1], look); else pad.world(0, 0, look); h.tick(pad, look); p.phys.step(); } return h;
+  };
+  const floor = onRoof(0, 0, 2.7)[1]; for (const [from, to] of [[[-5, -2.8], [-5, 1]], [[-7, -2.8], [-7, 1]], [[-6.5, -2.8], [-10, -2.8]], [[-4, -2.8], [-6.8, 1]]] as const) expect([to, walks(from, to).pos.y > floor]).toEqual([to, true]);
+  const there = walks([-3.9, -2.8], [-6.4, -2.8]).pos, [x, , z] = onRoof(-6.4, -2.8); expect(Math.hypot(there.x - x, there.z - z)).toBeLessThan(.4);
 }, 60_000);

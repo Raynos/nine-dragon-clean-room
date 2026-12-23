@@ -68,6 +68,10 @@ test('12 m round where a stair from another district comes out nobody waits for 
   const stairs = card.ways!.filter((w) => w.to !== 'red-door-behind'); expect(stairs.length).toBe(2);
   for (const { to, at } of stairs) for (const c of looks.zone!.camps) for (const f of c.bands.flat()) for (const k of [0, 1]) expect([c.id, to, Math.hypot(f.at.x + (c.walks?.by.x ?? 0) * k - at.x, f.at.z + (c.walks?.by.z ?? 0) * k - at.z) > 11.8]).toEqual([c.id, to, true]);
 });
+test('nothing solid, seen or not, stands between the men of a gang, or one of them is out of reach and its contract is never paid', () => {
+  const walls = stands.filter((b) => b.tone !== 'floor' && !b.edge && b.y - b.hy < 193 && b.y + b.hy > 193.4);
+  for (const c of looks.zone!.camps) for (const band of c.bands) for (const f of band.slice(1)) for (let k = 0; k <= 1; k += .02) { const x = band[0]!.at.x + (f.at.x - band[0]!.at.x) * k, z = band[0]!.at.z + (f.at.z - band[0]!.at.z) * k; for (const b of walls) expect(off(x, z, b), `${c.id} at ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeGreaterThan(.05); }
+});
 test('nobody stands behind a shut gate, and its gates face away from him', () => {
   for (const w of card.ways!) for (const { at } of Object.values(card.spots)) expect((at.x - w.at.x) * Math.sin(w.facing) + (at.z - w.at.z) * Math.cos(w.facing) < -1 || Math.hypot(at.x - w.at.x, at.z - w.at.z) > 6, JSON.stringify([w.at, at])).toBe(true);
 });
