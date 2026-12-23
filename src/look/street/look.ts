@@ -16,7 +16,7 @@ import { TUBES, signsOf, type StreetPrint } from './signs';
 
 export interface Yawed { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number; rot?: Turned['rot'] }
 export interface StreetLook {
-  look: { shapes: Record<string, Shape>; green: Block['leaves']; cloth: Block['washing']; awnings: Block['awnings']; goods: Block['goods']; wet: Shape; /** as `lens` below, with the look, so that a district hands it on without a word (src/zone/city/dress.ts) */ lens: readonly Yawed[] };
+  look: { shapes: Record<string, Shape>; green: Block['leaves']; cloth: Block['washing']; awnings: Block['awnings']; goods: Block['goods']; rock: Block['rock']; wet: Shape; /** as `lens` below, with the look, so that a district hands it on without a word (src/zone/city/dress.ts) */ lens: readonly Yawed[] };
   /** `yaw` in radians about y, and the same turn as the light reads it */ solids: Yawed[];
   /** what only the lens meets: awnings and signs by name (dress.ts), and whatever is drawn over the way (over-way.ts) */ lens: Yawed[];
   /** what the houses are like from above, and all that hangs on them: for whoever lets him up there */ roofs: Roof[]; hung: Hung[];
@@ -37,5 +37,5 @@ export function streetShapes(given: StreetPlan, also?: (b: Block) => void): Omit
   const { pieces, solids } = dress(plan), b = new Block({ ground: plan.way[0]!.at[1] }), wet = new Shape(), prints: StreetPrint[] = []; let none = 0;
   b.walls.dead = !!plan.dead; for (const p of pieces) none += build(p, b, wet, prints); b.walls.dead = false; if (plan.dead) prints.splice(0, Infinity, ...prints.filter((q) => !TUBES.includes(q.name))); if (plan.day) byDay(b.walls); hangByHand(plan.id, b); also?.(b);
   const lens = [...inTheLens(plan, pieces).map(yawed), ...overWay([b.walls, b.awnings], solids.map(yawed), plan.way, plan.yard)];
-  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet, lens }, lamps: b.walls.lamps, prints, none, roofs: pieces.flatMap((p) => p.roofs), hung: pieces.flatMap((p) => p.hung), solids: [...solids.map(yawed), ...handSolids(plan.id)], lens };
+  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: b.walls.lamps, prints, none, roofs: pieces.flatMap((p) => p.roofs), hung: pieces.flatMap((p) => p.hung), solids: [...solids.map(yawed), ...handSolids(plan.id)], lens };
 }

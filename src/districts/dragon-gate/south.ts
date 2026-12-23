@@ -7,6 +7,7 @@ import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { tableLamp, type TableAt } from '../../life/table-look';
 import { CARDS } from '../../zone/city/district';
+import { drop } from './drop';
 import { FLOOR, HOUSES } from './plan';
 
 /** the paved ground: x0, x1, z0, z1. Its floor is the rock, level at 250 */
@@ -22,6 +23,8 @@ const WARM = [1, .62, .3] as const, RAD = Math.PI / 180;
 
 /** where they play at dice, under a cloth on two poles: he sits in the west and looks along the row. The lamp's wire is tied to the pole across */
 export const DICE: TableAt = { id: 'square', at: { x: -22.6, y: FLOOR, z: 147.8 }, turn: Math.PI, hangs: 3.3 }; const TENT = 1.75;
+/** and at cards, 5 m farther along, under a tin roof on four posts */
+export const CARD_TABLE: TableAt = { id: 'square cards', at: { x: -17.6, y: FLOOR, z: 147.8 }, turn: Math.PI, hangs: 3.3 }; const TIN = 1.7;
 
 /** The barrier before the bridge to the west, as long as nobody may go over: its middle, half its length and its turn (it looks at the square). The city's shutter stands 0.9 m behind it */
 const BARRIER = { at: [-32.57, 150.32], half: 3.1, turn: 54.3 } as const, shut = (): boolean => !CARDS.some((c) => c.id === 'west-market' && c.open);
@@ -41,8 +44,8 @@ function barrier(b: Block): void {
 
 export function south(b: Block): void {
   const s = b.walls, y = FLOOR, [x0, x1, z0, z1, top] = OVER, [p0, p1, high] = PASSAGE;
-  // the seam between deck and terrace, and a slab over the joint before the bridge to the west
-  s.box([-30.4, y - .1, 144.95], [32.4, y + .04, 145.45], KERB, { skip: 'y', bevel: .02 }); s.at([-31.6, y, 146.6], 35.7, () => { s.box([-1.6, -.2, -2.4], [1.6, .03, 2.4], KERB, { bevel: .02 }); });
+  // the seam between deck and terrace
+  s.box([-30.4, y - .1, 144.95], [32.4, y + .04, 145.45], KERB, { skip: 'y', bevel: .02 }); drop(b);
   // the city's slab of the street south lies 10 cm higher: a step of granite from its edge on
   s.box([-5.06, y - .1, 149.94], [7.06, y + .12, z1 + .2], KERB, { skip: 'y', bevel: .03 });
   // the house over the street: two feet of wall, red posts, a beam with gold, and its storeys above
@@ -57,7 +60,7 @@ export function south(b: Block): void {
   const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az);
   s.at([ax, y, az], Math.atan2(-(bz - az), bx - ax) / RAD, () => { s.box([0, -.4, -.2], [long, 3.4, .2], STONE, { skip: 'y' }); s.box([-.05, 3.4, -.32], [long + .05, 3.55, .32], RED); });
   // (the rock between the terrace, the wall and the bridge is the city's, and bare)
-  for (const [a, c, d, e] of [[[-28.9, 151.75], [-35.4, 153], [-35.8, 150.2], [-31.5, 146.9]], [[-30.1, 145.1], [-32.2, 143.9], [-33.2, 145.4], [-31.3, 147.2]]] as const) s.quad([a[0], y + .015, a[1]], [e[0], y + .015, e[1]], [d[0], y + .015, d[1]], [c[0], y + .015, c[1]], { ...KERB, scan: 'paving-slabs' });
+  s.quad([-28.9, y + .015, 151.75], [-31.5, y + .015, 146.9], [-35.8, y + .015, 150.2], [-35.4, y + .015, 153], { ...KERB, scan: 'paving-slabs' });
   // the wall is where the porters' notices hang: two boards under a lamp each, crates and green at its foot
   s.at([ax, y, az], Math.atan2(-(bz - az), bx - ax) / RAD + 180, () => { for (const x of [-1.7, -4.7]) { s.tube([[x, 3.05, .2], [x, 3.12, .75]], .02, { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 }, 5); s.lamp({ at: [x, 2.85, .75], colour: WARM, power: 26, reach: 6, kind: 'lamp' }); } });
   { const turn = Math.atan2(-(bz - az), bx - ax) / RAD + 180, on = (d: number, up: number, out: number): V3 => { const k = d / long; return [ax + (bx - ax) * k - (bz - az) / long * -out, y + up, az + (bz - az) * k + (bx - ax) / long * out]; };
@@ -79,6 +82,13 @@ export function south(b: Block): void {
     for (const e of [-1, 1]) { s.tube([[x, y, z + e * TENT], [x, y + high, z + e * TENT]], .045, pole, 7); s.box([x - .2, y, z + e * TENT - .2], [x + .2, y + .14, z + e * TENT + .2], KERB, { skip: 'y', bevel: .02 }); } s.tube([[x, y + high, z - TENT - .1], [x, y + high, z + TENT + .1]], .035, pole, 6);
     for (const k of [90, 270]) b.draw('awning', [x, y + high, z], k, { seed: 131, wide: 3.7, reach: 1.9 });
     lanterns(s, [x, y + high - .1, z - TENT], [x, y + high - .1, z + TENT], { seed: 73, count: 2 }); s.lamp(tableLamp(DICE)); }
+  { const { x, z } = CARD_TABLE.at, low = 2.95, high = 3.5, post: Paint = { scan: 'wood-dark', tint: [1.3, 1, .8], wet: .5, grime: .6 };
+    for (const u of [-1, 1]) for (const e of [-1, 1]) { const top = e < 0 ? high : low; s.box([x + u * TIN - .05, y, z + e * TIN - .05], [x + u * TIN + .05, y + top, z + e * TIN + .05], post, { skip: 'y' }); s.box([x + u * TIN - .15, y, z + e * TIN - .15], [x + u * TIN + .15, y + .12, z + e * TIN + .15], KERB, { skip: 'y', bevel: .02 }); }
+    for (const e of [-1, 1]) { const top = e < 0 ? high : low; s.box([x - TIN - .25, y + top - .1, z + e * TIN - .05], [x + TIN + .25, y + top, z + e * TIN + .05], post); }
+    // five sheets, no two alike, each a little over the next
+    for (let i = 0; i < 5; i++) { const a = x - 2.15 + i * .86, c = a + .9, k = i % 2 * .025, h = (q: number): number => y + (high + low) / 2 + .03 + k - q / TIN * (high - low) / 2, f = -2.15 - i % 3 * .06, g = 2.2 + i % 2 * .12, t = [1, .72, .9, 1.1, .8][i]!, tin: Paint = { scan: 'roof-tin', tint: [t, t * .92, t * .82], wet: .7, grime: .8 };
+      s.quad([a, h(g), z + g], [c, h(g), z + g], [c, h(f), z + f], [a, h(f), z + f], tin); s.quad([a, h(f) - .02, z + f], [c, h(f) - .02, z + f], [c, h(g) - .02, z + g], [a, h(g) - .02, z + g], tin); }
+    lanterns(s, [x - TIN, y + high - .15, z - TIN], [x + TIN, y + high - .15, z - TIN], { seed: 75, count: 3 }); s.lamp(tableLamp(CARD_TABLE)); }
   if (shut()) barrier(b);
   // rails where the terrace ends over the drop, beside the two bridges
   b.draw('rail', [-30.75, y, 145.6], 60, { seed: 21, wide: 1.6 }); b.draw('rail', [32.3, y, 147], 84, { seed: 22, wide: 3.7 });
@@ -92,6 +102,6 @@ export function southStops(): Solid[] {
   const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az), mid: V3 = [(ax + bx) / 2, 0, (az + bz) / 2], turn = Math.atan2(-(bz - az), bx - ax);
   return [
     box(x0, p0, FLOOR, top, z0, z1), box(p1, x1, FLOOR, top, z0, z1), box(p0, p1, FLOOR + high, top, z0, z1), box(hx0, hx1, FLOOR, htop, hz0, hz1), /* (far higher than it is drawn: he would climb over it and fall) */ box(mid[0] - long / 2, mid[0] + long / 2, FLOOR, FLOOR + 12, mid[2] - .2, mid[2] + .2, turn),
-    ...(shut() ? [box(BARRIER.at[0] - BARRIER.half, BARRIER.at[0] + BARRIER.half, FLOOR, FLOOR + 1.2, BARRIER.at[1] - .3, BARRIER.at[1] + .3, BARRIER.turn * RAD)] : []), ...[-1, 1].map((e) => box(DICE.at.x - .12, DICE.at.x + .12, FLOOR, FLOOR + 3.3, DICE.at.z + e * TENT - .12, DICE.at.z + e * TENT + .12)), box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(30.45, 34.15, FLOOR, FLOOR + 1.1, 146.93, 147.07, 84 * RAD),
+    ...(shut() ? [box(BARRIER.at[0] - BARRIER.half, BARRIER.at[0] + BARRIER.half, FLOOR, FLOOR + 1.2, BARRIER.at[1] - .3, BARRIER.at[1] + .3, BARRIER.turn * RAD)] : []), ...[-1, 1].map((e) => box(DICE.at.x - .12, DICE.at.x + .12, FLOOR, FLOOR + 3.3, DICE.at.z + e * TENT - .12, DICE.at.z + e * TENT + .12)), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([u, e]) => box(CARD_TABLE.at.x + u! * TIN - .09, CARD_TABLE.at.x + u! * TIN + .09, FLOOR, FLOOR + 3, CARD_TABLE.at.z + e! * TIN - .09, CARD_TABLE.at.z + e! * TIN + .09)), box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(30.45, 34.15, FLOOR, FLOOR + 1.1, 146.93, 147.07, 84 * RAD),
   ];
 }

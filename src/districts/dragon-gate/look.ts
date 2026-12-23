@@ -8,7 +8,7 @@ import { streetThings } from '../../look/street/look';
 import { PLAN } from './plan';
 import { roofThings } from './roofs';
 import { hallStands } from './stairway';
-import { DICE } from './south';
+import { CARD_TABLE, DICE } from './south';
 import { trouble } from './trouble';
 import { finds } from './finds';
 import { props } from './props';
@@ -18,7 +18,8 @@ import { board, jobs } from './work';
 const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs, board, rares: [], spots: card.spots, finds, keepers: ['smith', 'noodles', 'tea', 'tailor'],
   // (until the market's hall stands in the city under the opening, its door is another place: a word at the head of the stair)
   ways: hallStands() ? [] : [{ id: 'to-night-market', from: 'stair', name: 'Night Market', to: 'night-market', spot: 'stair' }], trouble,
-  tables: [{ spot: DICE, game: 'dice', name: 'Dice table', word: 'Sit down and play dice', hat: 'opera-hat' }] };
+  tables: [{ spot: DICE, game: 'dice', name: 'Dice table', word: 'Sit down and play dice', hat: 'opera-hat' },
+    { spot: CARD_TABLE, game: 'cards', name: 'Three cards', word: 'Sit down and play cards', hat: 'opera-hat' }] };
 
 export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
   const { prints, ...drawn } = await shapesOf(card.id, { phone }), { things: pieces, draw } = await props();
