@@ -16,7 +16,7 @@ export const boy: ChaseAt = {
   id: 'station-road-boy', name: 'Against the luggage boy', word: 'Race the boy', rival: 'The boy', each: false, prize: 'step-boots', way: [...there, ...down, ...back],
   start: road(52.6, 2.2), facing: Math.atan2(ROUND[0].x - HOME.x, ROUND[0].z - HOME.z), medals: { gold: 15, silver: 18, bronze: 22 },
   goals: [{ id: 'counter', name: 'Tea counter', at: COUNTER, r: 1.8, on: there.length - 1 }, { id: 'lorry', name: 'Lorry', at: LORRY, r: 2.2, on: there.length + down.length - 1 }, { id: 'luggage', name: 'Left luggage', at: road(52.6, 2.8), r: 2, on: there.length + down.length + back.length - 1 }],
-  // (guards fight at the tea counter in that night of its story)
-  shut: ({ on: his }) => his['the-odds'] === 'night',
+  // (while one of his stories is at its step `night`: guards fight at the tea counter then)
+  shut: ({ on: his }) => Object.values(his).includes('night'),
   look: async (him) => (await import('./luggage-boy-look')).boyLook(him),
 };
