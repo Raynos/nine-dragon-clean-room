@@ -16,6 +16,7 @@ import type { Asked, Looks } from '../../zone/city/district';
 import { again } from '../kitchen-line/again';
 import bodies from './bodies.json';
 import { LANE_PLAN, ROOF_BRIDGE, SOUTH_STEPS } from './plans';
+import { beams, lowRoof, roofSolids } from './roofs';
 import { headSigns, headSolid, stairhead } from './stairhead';
 import { card } from './card';
 import { fallen } from './fallen';
@@ -72,7 +73,8 @@ const own = (b: Block, down: boolean): void => {
   // (the decks a little lower: the street's own wet paving lies on them)
   again(b, bodies.rows.map((r) => (r[0] === 1 ? r.map((v, i) => (i === 2 ? v - 0.03 : v)) : r)), () => []);
   for (const [i, [s0, from0, s1, q1, lo, hi]] of GABLES.entries()) {
-    if (down && i < 2) continue; const q0 = down && i === 3 ? -.38 : from0; const [x0, y, z0] = spot(s0, q0), [x1, , z1] = spot(s1, q1); facade(b, { left: [x0, z0], right: [x1, z1], from: y + lo, top: y + hi, seed: 410 + i });
+    // (`bare`: on the small house's roof he walks, roofs.ts; no tank or aerial of the kit's stands there)
+    if (down && i < 2) continue; const q0 = down && i === 3 ? -.38 : from0; const [x0, y, z0] = spot(s0, q0), [x1, , z1] = spot(s1, q1); facade(b, { left: [x0, z0], right: [x1, z1], from: y + lo, top: y + hi, seed: 410 + i, bare: i > 3 });
     // (the plain city's wall stands 2 cm behind it and would look through its windows: dark glass before that)
     w.at([x0, y, z0], Math.atan2(-(z1 - z0), x1 - x0) * 180 / Math.PI, () => { w.box([.02, lo + .05, -.016], [Math.hypot(x1 - x0, z1 - z0) - .02, hi - 1.5, -.008], DIM); });
   }
@@ -91,7 +93,7 @@ const link = (): Solid[] => LINK.map(([s0, s1, q0, q1, y0, y1], i): Solid => { c
 
 export const load = async (o?: Asked): Promise<Looks> => {
   const down = o?.done?.(card.after!.mission) ? fallen() : null, plan = down ? FALLEN_PLAN : TERRACE_PLAN; let b!: Block;
-  const theatre = down ? null : theatreOf(plan, { leaves: 'new' }), first = streetLook(plan, (block) => { b = block; theatre?.(block); own(block, !!down); if (down) down.draw(block); else stairhead(block); });
+  const theatre = down ? null : theatreOf(plan, { leaves: 'new' }), first = streetLook(plan, (block) => { b = block; theatre?.(block); own(block, !!down); lowRoof(block); if (!down) beams(block); if (down) down.draw(block); else stairhead(block); });
   const prints: StreetPrint[] = down ? [] : headSigns(), things: THREE.Object3D[] = [...first.things], solids = [...first.solids];
   for (const more of MORE) {
     const { pieces, solids: walls } = dress(more); for (const p of pieces) build(p, b, first.look.wet, prints);
@@ -101,5 +103,5 @@ export const load = async (o?: Asked): Promise<Looks> => {
   // (the houses, floors and rails are the city's: only what stands on the ground is added)
   const stands = [plan, ...MORE].flatMap((p) => handSolids(p.id)).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
   // (`end`, so that it is made anew for whoever comes back from mission 6)
-  return { look: first.look, things, solids, lamps: first.lamps, ground: { solids: [...stands, ...link(), ...well(), ...(down ? down.solids : [headSolid(), rail()])] }, zone: zoneNow(), ...(down && { begin: (game) => down.begin(game) }), end() {} };
+  return { look: first.look, things, solids, lamps: first.lamps, ground: { solids: [...stands, ...roofSolids(), ...link(), ...well(), ...(down ? down.solids : [headSolid(), rail()])] }, zone: zoneNow(), ...(down && { begin: (game) => down.begin(game) }), end() {} };
 };
