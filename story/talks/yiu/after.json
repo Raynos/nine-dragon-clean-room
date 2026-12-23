@@ -1,0 +1,10 @@
+{
+  "id": "yiu/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Mrs Yiu, the Well",
+  "hears": "near",
+  "steps": [
+    { "id": "lever", "who": "yiu", "text": "Forty-two years on this lever. Where did you want?", "tone": "out of breath" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,10 @@
+{
+  "id": "chow/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Chow, Coffin Row",
+  "hears": "near",
+  "steps": [
+    { "id": "elbows", "who": "chow", "text": "Elbows in. You're not at home.", "tone": "sharp" }
+  ],
+  "skip": ""
+}

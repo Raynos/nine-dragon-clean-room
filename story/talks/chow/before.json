@@ -1,0 +1,12 @@
+{
+  "id": "chow/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Chow, Coffin Row",
+  "hears": "near",
+  "steps": [
+    { "id": "bed", "who": "chow", "text": "If they find you here, nine hundred people lose a bed.", "tone": "low" },
+    { "id": "back", "who": "tao", "text": "Then let me out the back.", "tone": "flat" },
+    { "id": "me", "who": "chow", "text": "There's no back. There's me.", "tone": "level" }
+  ],
+  "skip": ""
+}

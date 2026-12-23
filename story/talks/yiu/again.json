@@ -1,0 +1,10 @@
+{
+  "id": "yiu/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Mrs Yiu, the Well",
+  "hears": "near",
+  "steps": [
+    { "id": "down", "who": "yiu", "text": "Going down again. Hold on to something.", "tone": "dry" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,12 @@
+{
+  "id": "yiu/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Mrs Yiu, the Well",
+  "hears": "near",
+  "steps": [
+    { "id": "swords", "who": "yiu", "text": "No swords. I've had people go over that side.", "tone": "level" },
+    { "id": "still", "who": "tao", "text": "I'll keep it still.", "tone": "flat" },
+    { "id": "gate", "who": "yiu", "text": "That's what they said. Mind the gate.", "tone": "dry" }
+  ],
+  "skip": ""
+}

@@ -10,6 +10,8 @@ import { YipFight } from '../../src/one/m12/yip';
 import { LinFight } from '../../src/one/m14/lin';
 import { LoFight } from '../../src/one/m10/lo';
 import { SungFight } from '../../src/one/m9/sung';
+import { Ropes } from '../../src/foes/bosses/tsang';
+import { yiuIn } from '../../src/foes/bosses/yiu';
 import { ring } from '../combat/ring';
 import { plays } from './answering';
 
@@ -34,6 +36,13 @@ describe('what the sign says is true, later on', () => {
     for (const last of [false, true]) {
       const { hx, near } = WALK, s = await open(room('yip', 12, hx, near + 1), 7), h = hands(), w = new YipFight(s.fight, { at: WALK.at, doors: WALK.doors, gaps: WALK.gaps, tries: 0 }); if (last) w.child = true;
       plays({ fight: s.fight, foe: () => w.foe, ...h, tick: () => { s.fight.tick(h.hand, h.look); w.tick(); w.foe.hp = last && w.stage < 3 ? 1 : w.foe.maxHp; }, far: last ? [4.6, 3.4] : [3.4, 1.4], busy: () => { if (w.leans) h.hand.move.y = -1; return !!w.leans; } }, 90, last ? ['long'] : ['thrust', 'shaft'], 4); w.stop();
+    }
+  });
+  it('of Mrs Yiu, on a floor that is light and heavy by turns', LONG, async () => {
+    for (const round of [1, 3] as const) {
+      const r = await ring({ level: 5, seed: 7, at: { x: 0, y: 50, z: 1 } }), h = hands(), { foe, yiu } = yiuIn(r.fight, 5, { x: 0, y: 50, z: -1.6 }, 0, { ropes: new Ropes(r.fight.phys, { x: 0, y: 50, z: 0 }, 0, 3.7), knees: () => h.hand.heldFor('parry') }); foe.wake(); r.fight.tick(h.hand, h.look);
+      while (yiu.round < round) { yiu.open = 1; foe.hit({ amount: foe.maxHp, poise: 1, knock: 0, heavy: false, dx: 0, dz: -1 }); }
+      plays({ fight: r.fight, foe: () => foe, ...h, tick: () => { r.fight.tick(h.hand, h.look); foe.hp = foe.maxHp; }, far: [1.8] }, 100, round === 1 ? ['hook', 'butt'] : ['hook', 'brake'], 4);
     }
   });
   it('of Doctor Lin, while both his hands are his own', LONG, async () => {

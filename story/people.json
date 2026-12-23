@@ -191,5 +191,7 @@
   "rail-woman": { "name": "Woman with a rail" },
   "fan-man": { "name": "Man on the stair" },
   "luk": { "name": "Luk" },
-  "tsang": { "name": "Tsang" }
+  "tsang": { "name": "Tsang" },
+  "yiu": { "name": "Mrs Yiu" },
+  "chow": { "name": "Chow" }
 }

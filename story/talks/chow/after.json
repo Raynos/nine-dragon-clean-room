@@ -1,0 +1,10 @@
+{
+  "id": "chow/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Chow, Coffin Row",
+  "hears": "near",
+  "steps": [
+    { "id": "bunk", "who": "chow", "text": "Top bunk, on the left. Boots off.", "tone": "out of breath" }
+  ],
+  "skip": ""
+}
