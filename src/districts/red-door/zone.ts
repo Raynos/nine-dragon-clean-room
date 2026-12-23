@@ -5,6 +5,7 @@ import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
 import { ALONG, inLane, spot } from '../../look/street/where';
 import { each, workOf, type Ground, type Job } from '../../zone/grounds';
+import { TO_ROOMS } from './m3';
 import type { WayOut } from '../../zone/open/ways';
 import { card } from './card';
 import { findsNow } from './finds';
@@ -52,5 +53,5 @@ export const zoneNow = ({ spots } = card): Ground => ({
     bands: [[{ ...guard(2.6, 1.7), own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant', /* (2.6 is mission 1's: here he comes with two guards) */ hp: 2 }) }, guard(1.2, 1), guard(1.2, 2.4)]] }],
   finds: findsNow('heap-top' in spots),
   missions: spots.door!.at, /* (all of them: the noodle cart's among them, or nobody could eat there) */ spots: { ...spots, 'red-door': spots.door! },
-  ways: each<WayOut>('red-door', 'way out', { 'to-stair-street': (id) => ({ id, from: spots.stair!.at, name: 'Stair street', to: 'stair-street', spot: 'red-door' }) }),
+  ways: each<WayOut>('red-door', 'way out', { 'to-stair-street': (id) => ({ id, from: spots.stair!.at, name: 'Stair street', to: 'stair-street', spot: 'red-door' }), /* over the theatre, so only while it stands: later his things are in the room on the stair (src/one/m3/his-room.ts) */ ...('rooms' in spots ? { 'to-rooms': (id) => ({ ...TO_ROOMS, id }) } : {}) }),
 });
