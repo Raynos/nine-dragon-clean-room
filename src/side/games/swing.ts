@@ -4,11 +4,15 @@ import { at, face, off, show, wall, type GameKind, type Show, type Wise, type Wo
 import { guess } from '../guesses';
 import type { Ask } from '../../play/ask';
 
-interface Data { who: { id: string; dress: string }; /** one for each swing: where the thing is along the barrels (m), what it is, how many it takes, and whether he taps first */ swings: readonly { x: number; thing: 'tile' | 'hook' | 'rope'; men: number; taps: boolean; cue?: string }[]; dress: string; say?: string; /** how long the second is (s) */ open: number }
+interface Data { who: { id: string; dress: string }; /** one for each swing: where the thing is along the barrels (m), what it is, how many it takes, and whether he taps first */ swings: readonly { x: number; thing: 'tile' | 'hook' | 'rope'; men: number; taps: boolean; cue?: string }[]; dress: string; say?: string; /** how long the second is (s) */ open: number; /** half the length of the row of barrels (m); left out: 7 */ row?: number; /** they come through a narrow way, so many side by side; left out: in one wide row */ abreast?: number }
 const COME = guess('swing').comes, TAP = guess('swing').tap, FRONT = -3.4;
 class Swing extends Game {
   private n = 0; private t = 0; private hit = -1; private missed = -1; private fallen = 0; private readonly ask: Ask;
-  constructor(private readonly d: Data) { super(); this.ask = { button: 'interact', ...(d.say && { say: d.say }) }; this.start = at(0, 2.2); this.pace = 4; this.view = { from: at(0, 8.6, 5.2), to: at(0, -2.5, 0.7) }; this.solids.push(wall(0, 0.6, 7, 0.45, 1.15), wall(-7.4, 2.5, 0.3, 2.4, 1.1), wall(7.4, 2.5, 0.3, 2.4, 1.1), wall(0, 4.6, 7.6, 0.3, 0.7)); }
+  constructor(private readonly d: Data) { super(); this.ask = { button: 'interact', ...(d.say && { say: d.say }) }; this.start = at(0, 2.2); this.pace = 4; this.view = { from: at(0, 8.6, 5.2), to: at(0, -2.5, 0.7) }; const r = d.row ?? 7; this.solids.push(wall(0, 0.6, r, 0.45, 1.15), wall(-r - 0.4, 2.5, 0.3, 2.4, 1.1), wall(r + 0.4, 2.5, 0.3, 2.4, 1.1), wall(0, 4.6, r + 0.6, 0.3, 0.7)); }
+  /** where the one stands who is so many places from the front, and where a fallen one lies */
+  private waits(i: number) { const n = this.d.abreast; return n ? at(((i % n) - (n - 1) / 2) * 1.3, -10 - Math.floor(i / n) * 1.4) : at(-3 + i * 1.5, -10); }
+  private lies(i: number) { return this.d.abreast ? at(-1.4 + i * 1.3, -6.5) : at(-4 + i * 1.6, -6.5); }
+  private comes(i: number, come: number) { const { x } = this.now; if (!this.d.abreast) return at(x * (1 - come * 0.75) + i * 0.8, -9 + come * 5.2); const a = this.waits(i); return at(a.x + (x * 0.25 + i * 0.8 - a.x) * come, a.z + (-3.8 - a.z) * come); }
   private get now() { return this.d.swings[Math.min(this.n, this.d.swings.length - 1)]; }
   /** when he swings */
   private get strike(): number { return COME + (this.now.taps ? TAP * 3 : 0); }
@@ -34,8 +38,8 @@ class Swing extends Game {
   show(): Show {
     const { d } = this, s = this.now, come = Math.min(1, this.t / COME), left = d.swings.slice(this.n).reduce((n, x) => n + x.men, 0), down = this.hit >= 0 ? Math.min(1, (this.t - this.hit) / 0.35) : 0, swing = Math.max(0, 1 - Math.abs(this.t - this.strike - 0.25) / 0.35), tap = s.taps && this.t > COME && this.t < COME + TAP * 2 ? Math.abs(Math.sin((this.t - COME) / TAP * Math.PI)) * 0.25 : 0;
     const men: Show['men'] = [{ id: d.who.id, at: at(0, -1.5), facing: Math.PI, dress: d.who.dress, stance: 'ready' }];
-    for (let i = 0; i < left; i++) { const mine = i < s.men && !this.over, p = mine ? at(s.x * (1 - come * 0.75) + i * 0.8, -9 + come * 5.2) : at(-3 + i * 1.5, -10); men.push({ id: `man ${this.fallen + i}`, at: p, facing: face(p, at(0, -1.5)), dress: d.dress, ahead: mine && come < 1 ? 1.5 : 0, lie: mine ? down : 0 }); }
-    for (let i = 0; i < this.fallen; i++) men.push({ id: `man down ${i}`, at: at(-4 + i * 1.6, -6.5), facing: 0, dress: d.dress, lie: 1 });
+    for (let i = 0; i < left; i++) { const mine = i < s.men && !this.over, p = mine ? this.comes(i, come) : this.waits(i); men.push({ id: `man ${this.fallen + i}`, at: p, facing: face(p, at(0, -1.5)), dress: d.dress, ahead: mine && come < 1 ? 1.5 : 0, lie: mine ? down : 0 }); }
+    for (let i = 0; i < this.fallen; i++) men.push({ id: `man down ${i}`, at: this.lies(i), facing: 0, dress: d.dress, lie: 1 });
     const p = this.place(), hue = this.second ? 0xffb03b : 0xb9ad94;
     return show({
       men,
@@ -46,4 +50,4 @@ class Swing extends Game {
   }
   wise(him: { x: number; y: number; z: number }): Wise { return this.hit >= 0 ? {} : off(him, this.place()) > 0.9 ? { to: at(this.now.x, 2) } : { press: this.second && this.t > this.strike + 0.25 }; }
 }
-export default { kind: 'swing', make: (d) => new Swing(d), faults: (d) => [...(d.open >= 0.8 ? [] : ['nobody can press in less than 0.8 s']), ...d.swings.filter((s) => Math.abs(s.x) > 6).map(() => 'a thing lies past the end of the barrels')] } satisfies GameKind<Data>;
+export default { kind: 'swing', make: (d) => new Swing(d), faults: (d) => [...(d.open >= 0.8 ? [] : ['nobody can press in less than 0.8 s']), ...d.swings.filter((s) => Math.abs(s.x) > (d.row ?? 7) - 1).map(() => 'a thing lies past the end of the barrels')] } satisfies GameKind<Data>;

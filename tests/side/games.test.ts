@@ -65,6 +65,11 @@ describe('each of them, played on bare ground', () => {
   it('whoever hammers the button gets nowhere where it is a matter of the moment', async () => {
     for (const name of ['three-hands-of-cards', 'half-a-house/wire', 'one-sound']) { const g = await hammer(name, 60); expect([name, g.over]).toEqual([name, false]); expect(g.tries).toBeGreaterThan(2); }
   });
+  it('on narrow ground the men come out of a narrow way, and he can still do it behind a short row', async () => {
+    const part = { ...GAMES['three-swings'].parts[0], row: 4.6, abreast: 2 }, game = make(part, rng(1)), s = await stand(game, 10), wide: number[] = [];
+    for (let i = 0; i < 400 && !game.over; i++) { s.run(0.5); for (const m of game.show().men) if (m.at.z < -8.5) wide.push(Math.abs(m.at.x)); }
+    expect(game.over).toBe(true); expect(Math.max(...wide)).toBeLessThan(1); expect(gameFaults('x', { parts: [{ ...part, row: 4 }] })).toHaveLength(2);
+  });
   it('the door is a choice: opened it is one answer, held to the third bow the other', async () => {
     const kept = make(GAMES['three-bows/door'].parts[0], rng(1)), a = await stand(kept, 9); a.run(70); expect(kept.answer).toBe('shut'); expect(a.told.cues.slice(0, 4)).toEqual(['winds-up-the-squad', 'first-bow', 'second-bow', 'third-bow']);
     const open = make(GAMES['three-bows/door'].parts[0], rng(1)), b = await stand(open, 9); b.fight.hero.teleport({ x: 0, y: 0, z: -2.3 });
