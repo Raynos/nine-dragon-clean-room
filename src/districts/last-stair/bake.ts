@@ -5,8 +5,8 @@ import { bake as dress, type CityFile } from '../station-road/bake';
 
 /** a home on the public stair, by which its group is found */
 const HOME = [-217.26, 407.91, -185.47] as const;
-/** the narrow stair (its landings lie turned by a quarter, and are measured as if they didn't); and the public one, up to Engine Row's own rail */
-const NARROW: Box = { min: { x: -184, y: 361.9, z: -173.9 }, max: { x: -174, y: 400.2, z: -161.8 } }, PUBLIC: Box = { min: { x: -225.1, y: 399, z: -192.5 }, max: { x: -206, y: 452, z: -172.5 } };
+/** the narrow stair (its landings and flights lie turned by a quarter, and are measured as if they didn't); and the public one, up to Engine Row's own rail */
+const NARROW: Box = { min: { x: -184, y: 361.9, z: -173.9 }, max: { x: -173.6, y: 400.2, z: -161.8 } }, PUBLIC: Box = { min: { x: -225.1, y: 399, z: -192.5 }, max: { x: -206, y: 452, z: -172.5 } };
 export function bake(city: CityFile) {
   const inNarrow = ([x, y, z]: readonly [number, number, number]): boolean => x > NARROW.min.x && x < NARROW.max.x && y > NARROW.min.y && y < NARROW.max.y && z > NARROW.min.z && z < NARROW.max.z;
   const home = city.pieces.find(({ kind, c: [x, y, z] }) => kind === 'shell' && Math.hypot(x - HOME[0], y - HOME[1], z - HOME[2]) < .4), landings = city.pieces.filter((p) => p.kind === 'slab' && inNarrow(p.c)); if (!home || landings.length !== 13) throw new Error(`the city's stair up to Engine Row isn't there any more: ${landings.length} landings`);
