@@ -26,9 +26,9 @@ export function parcel(s: Shape): void {
 }
 
 export class Runs implements Running {
-  private readonly s: Errand; private readonly props: Props; private readonly thing: THREE.Group; private shown = '';
+  private readonly s: Errand; private readonly props: Props; private readonly thing: THREE.Group; private shown = ''; /** what he followed before he took it */ private before: string | null = null;
   constructor(private readonly o: Zone, private readonly ways: readonly Way[]) {
-    this.s = o.visit.file.hero.get(errandPart); this.props = new Props(o.game); this.thing = this.props.add(parcel);
+    this.s = o.visit.file.hero.get(errandPart); this.props = new Props(o.game); this.thing = this.props.add(parcel); if (this.s.id) o.mmo.job ??= this.s.id;
   }
   ready(): Promise<void> { return this.props.readies(); }
   private get now(): Way | null { return this.ways.find((w) => w.id === this.s.id) ?? null; }
@@ -36,10 +36,10 @@ export class Runs implements Running {
   /** the way out that leads to where the other end is, for the arrow on the map */
   private toward(e: End): Vec | null { const at = this.at(e); if (at) return at; const { ways = [], spots } = this.o.ground, out = ways.find((w) => w.to === e.place)?.from; return typeof out === 'string' ? spots?.[out]?.at ?? null : out ?? null; }
   private free(w: Way): boolean { const { o, s } = this, { level } = o.visit.earner.person; return !s.id && level >= w.levels[0] && level <= w.levels[1] && (s.next[w.id] ?? 0) <= o.clock.now; }
-  private takes(w: Way): void { const { o, s } = this; Object.assign(s, { id: w.id, step: 'go', until: o.clock.now + w.secs, late: false }); o.game.sound('cloth', o.game.hero.pos); o.mmo.note({ type: 'task', name: w.name, what: 'new' }); o.soon(); }
+  private takes(w: Way): void { const { o, s } = this; Object.assign(s, { id: w.id, step: 'go', until: o.clock.now + w.secs, late: false }); /* (the arrow leads there at once: with 30 s to go it went on pointing at the main quest, 890 m away) */ this.before = o.mmo.job; o.mmo.job = w.id; o.game.sound('cloth', o.game.hero.pos); o.mmo.note({ type: 'task', name: w.name, what: 'new' }); o.soon(); }
   private gives(w: Way): void { const { o, s } = this; s.late ||= o.clock.now > s.until; s.step = 'back'; o.game.sound('cloth', o.game.hero.pos); o.soon(); }
   private ends(w: Way): void {
-    const { o, s } = this, all = payOf('side', o.visit.earner.person.level), half = s.late ? 0.5 : 1; s.next[w.id] = o.clock.now + AGAIN; s.id = null;
+    const { o, s } = this, all = payOf('side', o.visit.earner.person.level), half = s.late ? 0.5 : 1; s.next[w.id] = o.clock.now + AGAIN; s.id = null; if (o.mmo.job === w.id) o.mmo.job = this.before;
     o.haul.gives(o.visit.earner.take({ xp: Math.round(all.xp * half), coins: Math.round(all.coins * half) }), w.name); o.mmo.note({ type: 'task', name: w.name, what: 'done' }); o.soon();
   }
   tick(): void {

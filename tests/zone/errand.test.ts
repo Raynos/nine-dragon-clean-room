@@ -1,6 +1,7 @@
 import { Scene } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import type { Game } from '../../pages/one/types';
+import { followed } from '../../src/mmo/hud/quests';
 import { Mmo } from '../../src/mmo/state';
 import { Haul } from '../../src/zone/haul';
 import { Open, type Base } from '../../src/zone/open';
@@ -26,6 +27,11 @@ describe('an errand between two places', () => {
     const two = await open(s, 'there'); expect(two.press()).toBe('Give'); expect(two.mmo.tasks[0].lines[0].text).toBe('Back with it'); expect(two.word()).toBeUndefined(); two.visit.keep();
     const three = await open(s, 'here'), { person } = three.visit.earner, coins = person.coins, pays = three.mmo.tasks[0].pays!; expect(three.press()).toBe('End'); expect(person.coins - coins).toBe(pays.coins); expect(three.mmo.tasks).toEqual([]); expect(three.word()).toBeUndefined();
     three.visit.city.clock.tick(AGAIN); expect(three.word()).toBe('Take');
+  });
+  it('leads him from the moment he takes it, and then back to what he followed before', async () => {
+    const s = shelf(), one = await open(s, 'here'), main = { id: 'm1', name: 'Main', kind: 'main' as const, state: 'running' as const, lines: [], at: { x: 890, y: 0, z: 0 } }; one.mmo.log('test', [main]); one.go(); expect(followed(one.mmo)?.id).toBe('m1');
+    one.press(); expect(followed(one.mmo)?.id).toBe('x'); one.visit.keep(); const two = await open(s, 'there'); two.mmo.log('test', [main]); two.go(); expect(followed(two.mmo)?.id, 'opened anew on the way').toBe('x');
+    two.press(); two.visit.keep(); const three = await open(s, 'here'); three.mmo.log('test', [main]); three.go(); expect(followed(three.mmo)?.id).toBe('x'); three.press(); expect(followed(three.mmo)?.id).toBe('m1');
   });
   it('pays half when he comes too late', async () => {
     const s = shelf(), one = await open(s, 'here'), full = (one.press(), one.mmo.tasks[0].pays!.coins!); one.visit.keep(); const two = await open(s, 'there'); two.visit.city.clock.tick(61); two.go(); expect(two.mmo.tasks[0].lines[0].text).toBe('Too late'); two.press(); two.visit.keep();
