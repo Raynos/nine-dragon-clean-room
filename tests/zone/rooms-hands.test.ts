@@ -6,8 +6,9 @@ import { Shape } from '../../src/look/parts/shape';
 import { fits, plays, STILL, type Hands, type Now } from '../../src/zone/rooms/hands';
 import * as things from '../../src/zone/rooms/things-to-do';
 import * as more from '../../src/zone/rooms/more-to-do';
+import * as games from '../../src/zone/rooms/games';
 
-const all = Object.entries({ ...things, ...more }) as [string, Hands][], DT = 1 / 60;
+const all = Object.entries({ ...things, ...more, ...games }) as [string, Hands][], DT = 1 / 60;
 const page = (h: Hands, seed = 3) => {
   const now = { ...STILL } as Now, q = h.begins(dice(seed)); let pressed = false, ends = 0, stops = 0; const input = { get move() { return { x: now.x, y: now.y }; }, isHeld: () => now.held, consume: () => { const p = pressed; pressed = false; return p; }, device: 'desktop' as const };
   const p = plays(h, q, { at: { x: 0, y: 0, z: 0 }, turn: 0.4 }, { input: input as never, sound() {}, aspect: () => 0.5, ends: () => { ends++; }, stops: () => { stops++; } });

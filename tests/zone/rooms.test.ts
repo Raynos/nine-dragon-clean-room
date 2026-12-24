@@ -11,6 +11,7 @@ import { TOWERS as MARKET } from '../../src/districts/west-market/plan';
 import type { Finds } from '../../src/zone/finds';
 import { FINISHES } from '../../src/look/things/room';
 import { finishOf } from '../../src/zone/rooms/shell';
+import type { Kind } from '../../src/zone/rooms/kind';
 import { KINDS, roomOf, type KindId } from '../../src/zone/rooms/kinds';
 import { HOUSES } from '../../src/districts/west-market/stalls';
 import { SHELF, east, spot } from '../../src/districts/west-market/where';
@@ -18,7 +19,7 @@ import { SHELF, east, spot } from '../../src/districts/west-market/where';
 const all = Object.entries(import.meta.glob<readonly RoomCard[]>('../../src/districts/*/indoors.ts', { eager: true, import: 'indoors' })).flatMap(([path, rooms]) => rooms.map((c) => ({ of: path.split('/').at(-2)!, id: c.id, c })));
 
 /** every kind of the kit once more, both ways round, whether a district has it yet or not */
-const kit = (Object.keys(KINDS) as KindId[]).flatMap((kind) => [false, true].map((mirror) => ({ of: 'the kit', id: `${kind}${mirror ? ', the other way round' : ''}`, c: roomOf({ kind, id: kind, name: kind, only: kind, door: { at: [0, 0, 0], out: 0.7 }, who: 'Somebody', says: ['“One.”', '“Two.”'], cloth: [0.3, 0.1, 0.1], light: [1, 0.8, 0.5], find: 'Something.', ...(mirror && { mirror: true as const, seed: 8 }) }) })));
+const kit = (Object.keys(KINDS) as KindId[]).flatMap((kind) => [undefined, ...Object.keys((KINDS[kind] as Kind).games ?? {})].map((game, i) => [game, i % 2 === 1] as const).concat(Object.keys((KINDS[kind] as Kind).games ?? {}).length ? [] : [[undefined, true]]).map(([game, mirror]) => ({ of: 'the kit', id: `${kind}${game ? ` with ${game}` : ''}${mirror ? ', the other way round' : ''}`, c: roomOf({ kind, id: kind, name: kind, only: kind, door: { at: [0, 0, 0], out: 0.7 }, who: 'Somebody', says: ['“One.”', '“Two.”'], cloth: [0.3, 0.1, 0.1], light: [1, 0.8, 0.5], find: 'Something.', ...(game && { game }), ...(mirror && { mirror: true as const, seed: 8 }) }) })));
 describe.each([...all, ...kit])('$of/$id', ({ c }) => {
   it('keeps the lens inside wherever there is room behind him, and never nearer than its least', () => {
     const him = placeIn(c, 0, 0, 1.6), { out } = c.door, back = freeTo(c, him, { x: Math.sin(out), y: 0, z: Math.cos(out) }); expect(back).toBeCloseTo(c.size[1] / 2 - IN.off); expect(freeTo(c, him, { x: 0, y: 1, z: 0 })).toBeCloseTo(c.size[2] - 1.6 - IN.off);
@@ -67,6 +68,11 @@ it.each((Object.keys(KINDS) as KindId[]).map((kind) => [kind, all.filter(({ c })
   const twice: string[] = [], had = new Map<unknown, number>(); rooms.forEach((a, i) => { for (const b of rooms.slice(0, i)) { const both = `${a.of}/${a.id} and ${b.of}/${b.id}`; if (a.c.kit!.who === b.c.kit!.who) twice.push(`${both}: the same person`); if (a.c.kit!.find === b.c.kit!.find) twice.push(`${both}: the same find`); if (far(a.c.front!.cloth, b.c.front!.cloth) < 0.09) twice.push(`${both}: nearly the same cloth`); } const f = finishOf(a.c); had.set(f, (had.get(f) ?? 0) + 1); });
   const free = Object.entries(FINISHES).flatMap(([taste, l]) => l.flatMap((f, i) => ((had.get(f) ?? 0) < Math.ceil(rooms.length / WALLS) ? [`taste: '${taste}', finish: ${i}`] : [])));
   for (const [f, n] of had) if (n > Math.ceil(rooms.length / WALLS)) twice.push(`${rooms.filter(({ c }) => finishOf(c) === f).map((q) => `${q.of}/${q.id}`).join(' and ')}: the same walls. Still free for this kind: ${free.join(', ')}`); expect(twice).toEqual([]);
+});
+// The third teahouse is not the first one over again: whoever goes from one to the nearest other one finds something else for his hands there.
+it('has no room with the same thing for his hands as the nearest other one of its kind', () => {
+  const same: string[] = [], games = all.filter(({ c }) => c.kit?.game); for (const a of games) { const [b] = games.filter((q) => q !== a && q.c.kit!.kind === a.c.kit!.kind).sort((p, q) => far(p.c.door.at, a.c.door.at) - far(q.c.door.at, a.c.door.at)); if (b && b.c.kit!.game === a.c.kit!.game) same.push(`${a.of}/${a.id} and ${b.of}/${b.id}: both '${a.c.kit!.game}'. Write another \`game\` into one of the lines: ${a.c.kit!.games!.join(', ')}`); }
+  expect(same).toEqual([]);
 });
 it('has no two rooms with one name, or with the same one thing that is true of them', () => {
   for (const k of ['id', 'only', 'name'] as const) { const say = all.map(({ of, c }) => (k === 'id' ? `${of}/${c.id}` : c[k])); expect(new Set(say).size).toBe(say.length); }

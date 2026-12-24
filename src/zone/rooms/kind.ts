@@ -1,6 +1,7 @@
 // What a kind of the room kit is (kinds.ts), and the line of a district that makes one room of it.
 import type { StreetVoiceId } from '../../town/lines';
 import type { Look, Taste } from '../../look/things/thing';
+import type { Hands } from './hands';
 import type { Bulb, Does, Lives, Piece, RGB, RoomCard } from './card';
 
 export interface Line<K extends string = string> {
@@ -11,11 +12,14 @@ export interface Line<K extends string = string> {
   /** the district's own colours: the cloths, and the light */ cloth: RGB; light: RGB; /** a sign of src/look/signs.ts; the kind's own if nothing is said */ sign?: string;
   taste?: Taste; finish?: number; mirror?: true; seed?: number;
   /** what lies hidden there, in one sentence, and how many coins (12) */ find: string; coins?: number; /** hours of the day when a guest sits there too */ guests?: readonly [number, number];
+  /** which of the kind's things there is for his hands (`games` below). Left out: by the room's name */ game?: string;
   shut?: true;
 }
 /** what a kind makes of it */
 export interface Plan { taste: Taste; finish?: number; sign: string; tall?: true; /** the lamp over its door, if it is not the room's own light */ lamp?: RGB; /** nobody is to find it who doesn't look: no sign, the door only ajar, and a chalk mark on it (front.ts) */ hidden?: true; /** which painted room one sees through its door */ room: number; hum?: RoomCard['hum']; lamps: readonly Bulb[]; pieces: readonly Piece[]; lives: readonly Lives[]; does: readonly Does[] }
-export interface Kind { size: RoomCard['size']; plan(l: Line, w: number, d: number, h: number, pick: <T>(...of: readonly T[]) => T): Plan }
+/** another thing for his hands, in the place of the plan's own */
+export interface Game { what: Hands; word: string; coins?: number }
+export interface Kind { /** the first is the plan's own, and only has its name here */ games?: Readonly<Record<string, Game | null>>; size: RoomCard['size']; plan(l: Line, w: number, d: number, h: number, pick: <T>(...of: readonly T[]) => T): Plan }
 
 /** what he says when he is spoken to: his name stands before it */
 export const talk = (l: Line, at: Does['at']): Does => ({ id: 'talk', at, word: `Talk to ${l.who}`, says: l.says.map((s) => `${l.who}: ${s}`) });

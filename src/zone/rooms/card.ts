@@ -35,7 +35,7 @@ export interface RoomCard {
   /** what walls, floor and ceiling wear (src/look/things/room.ts, FINISHES) and which of that kind */ taste: Taste; finish?: number;
   /** an open door with a sign and a lamp of its own (front.ts); without it only the small brass sign hangs there */ front?: Front;
   /** what one hears in it now and then: a sound of the game (src/audio/types.ts), and about so many seconds from one to the next */ hum?: { id: string; every: number };
-  /** a room of the kit (kinds.ts): of which kind, whose, and what lies in it. For the check that no two of a kind are alike */ kit?: { kind: string; who: string; find: string };
+  /** a room of the kit (kinds.ts): of which kind, whose, and what lies in it. For the check that no two of a kind are alike */ kit?: { kind: string; who: string; find: string; /** which thing for his hands, and which there are for this kind */ game?: string; games?: readonly string[] };
   lamps: readonly Bulb[]; pieces: readonly Piece[]; lives?: readonly Lives[]; does: readonly Does[];
 }
 
