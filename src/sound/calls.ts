@@ -8,6 +8,7 @@ export interface Call {
 const calls = {
   bell: { tones: [[587, 1, 3.4], [1410, .42, 2.2], [2390, .2, 1.1], [293, .3, 2.4]], noise: [3000, .15, .02] },
   'small-bell': { tones: [[1680, 1, 1.1], [4010, .35, .6]], times: [1, 2], gap: .34 },
+  'glass-bells': { level: 1.1, tones: [[2620, 1, 1.3], [5480, .3, .7], [3930, .2, .9]], times: [2, 6], gap: .31 },
   hammer: { level: 1.5, tones: [[1180, 1, .3], [2950, .45, .16], [5100, .15, .07]], noise: [2600, .8, .03], times: [3, 6], gap: .46 },
   'gold-hammers': { level: 2, tones: [[232, 1, .16], [610, .35, .08]], noise: [1300, .8, .05], times: [4, 8], gap: .31 },
   mallet: { level: 2.6, tones: [[285, 1, .13], [690, .4, .07]], noise: [900, .9, .04], times: [3, 3], gap: .52 },

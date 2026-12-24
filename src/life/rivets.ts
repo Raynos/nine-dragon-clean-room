@@ -9,6 +9,7 @@ export const MEDALS: readonly Medal[] = ['bronze', 'silver', 'gold'];
 export interface RoundAt {
   id: string; name: string; word: string; /** where he begins and how he faces */ start: Vec; facing: number;
   /** the row: its first and its last rivet, and how many */ from: Vec; to: Vec; heads: number;
+  /** bells that hang under a bar instead of rivets in a beam: they look and are called that */ bells?: true;
   /** how many bad ones there are, one after the other */ finds: number; /** at most so many seconds for each */ medals: Readonly<Record<Medal, number>>;
 }
 /** m: from so near he can tap one; s: what a wrong mark costs; s: so long he holds the button to mark one */

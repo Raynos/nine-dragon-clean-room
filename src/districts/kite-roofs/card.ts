@@ -10,6 +10,7 @@
 //   sounds     paper, string humming, the engine's blades
 //   not here   neon, crowds, traffic
 //   next to    The Four Towers, Cloud Gardens (from x 205 on), and the street under the kite ridge
+import { GATE, STANDS as ROUND } from '../bell-round/where';
 import type { Card } from '../../zone/city/district';
 import { FOOT } from '../cloud-gardens/climb';
 import { HEAD } from '../kite-stair/where';
@@ -27,7 +28,8 @@ export const card: Card = {
     // the street goes on along the lip in the north; and the gardeners' stair climbs from the back lane into the gardens (theirs: cloud-gardens/climb.ts)
     { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-makers' },
     // (the street's south end is none: it stops over the drop, behind a rope)
-    // (nor is the red bridge, which is the gardens', nor the lanes, which end at a cane fence)
+    // (nor is the red bridge, which is the gardens'; the lanes end at a cane fence, and in it is the gate to the bell makers)
+    ...(ROUND ? [{ at: { x: GATE.x, y: 395, z: GATE.z }, facing: Math.PI / 2, wide: GATE.wide, high: 3.2, to: 'bell-round' }] : []),
     { at: FOOT, facing: 0, wide: 1.2, high: 2.4, to: 'cloud-gardens' },
     // and the public stair comes up the cliff from the Four Towers, behind the street's southern end
     { at: { x: HEAD.x, y: HEAD.y, z: HEAD.z }, facing: HEAD.facing, wide: HEAD.wide, high: 2.6, over: 3, to: 'kite-stair' },

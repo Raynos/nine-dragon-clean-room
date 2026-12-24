@@ -21,16 +21,16 @@ function runs(o: Zone, r: RoundAt, shows: () => void): { readonly on: boolean; o
     const q = new Rivets(r, Math.random); let rest = 0;
     const button = (i: number, does: 'tap' | 'mark'): void => {
       const at = headAt(r, i); if (does === 'tap') { const heard = q.tap(i); game.sound(heard === 'rings' ? 'hit_metal' : 'table_tap', at); if (heard === 'dull') look.shakes(i); return; }
-      if (q.mark(i)) { game.sound('quest_step', at); look.changed(i); if (q.over) { game.sound('gong'); o.soon(); } } else { game.sound('ui_deny'); mmo.note({ type: 'say', text: 'That one was sound. Five seconds.' }); }
+      if (q.mark(i)) { game.sound('quest_step', at); look.changed(i); if (q.over) { game.sound('gong'); o.soon(); } } else { game.sound('ui_deny'); mmo.note({ type: 'say', text: r.bells ? 'That one was whole. Five seconds.' : 'That one was sound. Five seconds.' }); }
     };
     const playing: Playing = {
       hands: 'all', stop() { now = null; look.reset(); shows(); },
       tick(dt) {
         if (q.over) return (rest += dt) > REST ? 'done' : 'on'; if (blows) return off('You are in a fight. The round is off.');
-        q.tick(dt); const p = game.hero.pos, near = q.before(p), does = q.hand(dt, game.hand.isHeld('interact'), near); if (does) button(near!, does); if (near === null && Math.min(...[0, r.heads - 1, r.heads >> 1].map((i) => { const h = headAt(r, i); return Math.hypot(h.x - p.x, h.z - p.z); })) > AWAY) return off('You have left the beam. The round is off.'); return 'on';
+        q.tick(dt); const p = game.hero.pos, near = q.before(p), does = q.hand(dt, game.hand.isHeld('interact'), near); if (does) button(near!, does); if (near === null && Math.min(...[0, r.heads - 1, r.heads >> 1].map((i) => { const h = headAt(r, i); return Math.hypot(h.x - p.x, h.z - p.z); })) > AWAY) return off(`You have left the ${r.bells ? 'row' : 'beam'}. The round is off.`); return 'on';
       },
       get count() { return `Found ${q.found} of ${r.finds}, ${Math.floor(q.t)} s`; },
-      get prompt() { return q.over || q.before(game.hero.pos) === null ? null : { press: 'interact' as const, text: 'Mark it as bad. A press only taps it', hold: HOLDS, far: q.far }; },
+      get prompt() { return q.over || q.before(game.hero.pos) === null ? null : { press: 'interact' as const, text: `Mark it as ${r.bells ? 'cracked' : 'bad'}. A press only taps it`, hold: HOLDS, far: q.far }; },
       draw() { look.before(q.over ? null : q.before(game.hero.pos)); },
     };
     if (!o.plays(playing, (how) => { if (how === 'done') result(q); })) return; now = q; blows = 0; game.put({ at: r.start, facing: r.facing }); shows();
@@ -40,7 +40,7 @@ function runs(o: Zone, r: RoundAt, shows: () => void): { readonly on: boolean; o
     if (was === undefined || q.t < was) saved.best[r.id] = q.t; for (const m of fresh) { const p = visit.earner.errand('job'); xp += p.xp; coins += p.coins; saved.paid[key(m)] = day; }
     if (xp || coins) haul.gives({ xp, coins }, 'round'); o.soon();
     const rows: Row[] = [{ text: `${secs(q.t)} seconds. ${medal ? `${NAMES[medal]} medal.` : 'No medal this time.'}` }, { text: was === undefined ? 'Your first round here.' : q.t < was ? `A new best: ${secs(was - q.t)} s faster than before.` : `Your best is ${secs(was)} s.`, quiet: true }];
-    if (q.wrong) rows.push({ text: `${q.wrong === 1 ? 'One sound rivet' : `${q.wrong} sound rivets`} marked: ${q.wrong * WRONG} s of your time.`, quiet: true }); if (coins) rows.push({ text: `You earn ${coins} coins.`, quiet: true });
+    if (q.wrong) rows.push({ text: `${q.wrong === 1 ? `One ${r.bells ? 'whole bell' : 'sound rivet'}` : `${q.wrong} ${r.bells ? 'whole bells' : 'sound rivets'}`} marked: ${q.wrong * WRONG} s of your time.`, quiet: true }); if (coins) rows.push({ text: `You earn ${coins} coins.`, quiet: true });
     o.menu((shut) => ({ id: ID, title: r.name, back: shut, rows: () => [...rows, { act: 'Once more', main: true, do: () => { shut(); begins(); } }, { act: 'Leave', do: shut }] })); shows();
   };
   return {

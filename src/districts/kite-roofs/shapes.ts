@@ -2,9 +2,10 @@
 // (src/zone/city/shapes.ts). What the wind moves is in blown.ts.
 import { Block } from '../../look/kit/block';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
-import { wallWith } from '../../look/parts/parts';
+import { lantern, wallWith } from '../../look/parts/parts';
 import { facade } from '../../look/street/dress';
 import type { Shapes } from '../../zone/city/shapes';
+import { GATE, STANDS as ROUND } from '../bell-round/where';
 import { luck, slack } from '../hanging-village/houses';
 import { kiteStair } from '../kite-stair/open';
 import { GUSTS, type Gust } from './air';
@@ -153,6 +154,12 @@ function lanterns(s: Shape): void {
     s.box([x - .13, y - .28, z - .13], [x + .13, y + .1, z + .13], { scan: 'plain', tint: [1, .62, .3], glow: .5 }, { bevel: .06 }); s.lamp({ at: [x - .1, y - .4, z], colour: [1, .66, .36], power: 30, reach: 9, kind: 'lamp' });
   }
 }
+/** the gate in the cane fence: two posts, a beam over them, a lantern on the lane's side and three brass bells */
+function gate(s: Shape): void {
+  const x = GATE.x, a = GATE.z - GATE.wide / 2, b = GATE.z + GATE.wide / 2, y = GROUND + 3.3; for (const z of [a, b]) s.tube([[x, GROUND, z], [x, y + .5, z]], .1, RED, 8); s.tube([[x, y, a - .5], [x, y, b + .5]], .09, RED, 8, true); s.tube([[x, y + .36, a - .2], [x, y + .36, b + .2]], .06, RED, 7, true);
+  for (const z of [a, b]) { s.tube([[x - .05, y - .1, z], [x - .5, y - .02, z]], .025, CANE, 5); s.at([x - .5, y - .5, z], 0, () => { lantern(s, { size: .22, colour: [.95, .5, .16] }); }); } s.lamp({ at: [x - .8, y - .7, GATE.z], colour: [1, .7, .38], power: 34, reach: 10, kind: 'lamp' });
+  for (const k of [-.5, 0, .5]) { s.tube([[x, y, GATE.z + k], [x, y - .24, GATE.z + k]], .006, ROPE, 3); s.box([x - .06, y - .4, GATE.z + k - .06], [x + .06, y - .24, GATE.z + k + .06], { scan: 'plain', tint: [.62, .42, .16], metal: 1, wet: .5 }, { bevel: .04 }); }
+}
 /** The kite cutters' yard behind the houses: two lanterns on the walls, a line of glass across from wall to wall with what is left of three kites on it, and
  *  cut paper all over the ground. The kites they mean to sell back hang on the north wall (things.ts) */
 function cutters(s: Shape): void {
@@ -198,8 +205,9 @@ export const shapes: Shapes = () => {
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); clock(roofs.walls); chimneys(roofs.walls); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([182.3, 399.5, w.z - w.hz], 180, () => arm(roofs.walls, 14)); }
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
   const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); dusk(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); ropes(out); lanterns(out); cutters(out); tower(out); vane(out); engineLamp(out); workshop(out);
-  // the fence to the gardens: cane, as high as two men
-  for (let z = -170; z <= -98; z += .34) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) out.tube([[204.98, GROUND + y, -170], [204.98, GROUND + y, -98]], .05, DARK, 5);
+  // the fence to the gardens: cane, as high as two men, and the gate in it to the bell makers (../bell-round)
+  const inGate = (z: number): boolean => ROUND && Math.abs(z - GATE.z) < GATE.wide / 2 + .1; if (ROUND) gate(out);
+  for (let z = -170; z <= -98; z += .34) if (!inGate(z)) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) for (const [z0, z1] of ROUND ? [[-170, GATE.z - GATE.wide / 2], [GATE.z + GATE.wide / 2, -98]] as const : [[-170, -98]] as const) out.tube([[204.98, GROUND + y, z0], [204.98, GROUND + y, z1]], .05, DARK, 5);
   const ridge = new Shape(); ridgeLook(ridge, out); riggers(ridge); const sides = new Shape(); towerSides(sides); const all = [b.walls, roofs.walls, ridge, ground, out, sides];
   return { look: { shapes: { 'kite-houses': b.walls, 'kite-roofs': roofs.walls, 'kite-ridge': ridge, 'kite-towers': sides, 'kite-net': out, cable: cable() }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet: ground }, prints: [], lamps: all.flatMap((s) => [...s.lamps]), solids: HOUSES.map((h) => ({ x: h.x, y: (GROUND + h.top) / 2, z: h.z, hx: h.hx, hy: (h.top - GROUND) / 2, hz: h.hz })), ground: { solids: solidsOf() } };
 };

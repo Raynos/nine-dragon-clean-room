@@ -488,3 +488,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The free ground behind the Drowned Market is its ice yard** (the builder's own choice): stacked
   ice in cold light, a carp carved out of it, children on a small rink, and a lane beside the Drum with lanterns
   of ice. Nobody fights there, and no new story words.
+- **The free ground under the Cloud Gardens is the bell makers' round** (the builder's own choice): glass bells on
+  poles over the way, one great bell before the drop, and a row of brass ones in which one is cracked. One goes in
+  by a new gate in Kite Roofs' cane fence.
