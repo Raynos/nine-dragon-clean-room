@@ -20,10 +20,10 @@ beforeAll(async () => {
   const own = solidsOf().filter((b) => b.y < 340).map(stops); held = await made([...floor, ...own, ...edges()]); bare = await made([...floor, ...own]);
 });
 /** how far he gets beyond the railing, and how far he ran at all */
-function leap(place: Place, x: number, z: number, foot: number, ox: number, oz: number, run: number, twice: boolean): { over: number; ran: number } {
+function leap(place: Place, x: number, z: number, foot: number, ox: number, oz: number, run: number, twice: boolean, /** in the free city, where nothing unseen holds him: he dashes instead of leaping */ roams = false): { over: number; ran: number } {
   const from = { x: x - ox * run, y: foot + 1, z: z - oz * run }, down = place.phys.cast(from.x, from.y + .6, from.z, 0, -1, 0, 3)?.t ?? 1; from.y += .65 - down;
-  const h = new Climber(place, { ...from }, 0), pad = new CodePad(), look = { yaw: Math.atan2(ox, oz) + Math.PI, pitch: 0 }; let over = -9, ran = 0;
-  for (let t = 0, n = 0; t < 2.4; t += M.tick, n++) { pad.now += M.tick; if (n > 10) pad.world(ox, oz, look); if (n % 60 === 16 || (twice && n % 60 === 34)) pad.press('jump'); else if (n % 5 === 0) pad.release('jump'); h.tick(pad, look); place.phys.step(); over = Math.max(over, (h.pos.x - x) * ox + (h.pos.z - z) * oz); ran = Math.max(ran, Math.hypot(h.pos.x - from.x, h.pos.z - from.z)); }
+  const h = new Climber(place, { ...from }, 0), pad = new CodePad(), look = { yaw: Math.atan2(ox, oz) + Math.PI, pitch: 0 }, key = roams ? 'dodge' : 'jump'; h.roams = roams; let over = -9, ran = 0;
+  for (let t = 0, n = 0; t < 2.4; t += M.tick, n++) { pad.now += M.tick; if (n > 10) pad.world(ox, oz, look); if (n % 60 === 16 || (twice && n % 60 === 34)) pad.press(key); else if (n % 5 === 0) pad.release(key); h.tick(pad, look); place.phys.step(); over = Math.max(over, (h.pos.x - x) * ox + (h.pos.z - z) * oz); ran = Math.max(ran, Math.hypot(h.pos.x - from.x, h.pos.z - from.z)); }
   return { over, ran };
 }
 /** every 2.5 m of every railing: where, and the way over it */
@@ -34,5 +34,8 @@ test('he runs, and no leap takes him over a railing', () => {
   for (const p of places) for (const twice of [false, true]) { const r = leap(held, p.x, p.z, p.foot, p.ox, p.oz, p.run, twice); if (r.ran < .3) still++; if (r.over > .35) over.push(`${p.x.toFixed(1)}, ${p.z.toFixed(1)}${twice ? ', two leaps' : ''}: ${r.over.toFixed(1)} m`); }
   // (a leap in which he never moved proves nothing: that is how one stretch was once passed as safe)
   expect(still, 'leaps in which he did not move').toBeLessThan(places.length * .12); expect(over).toEqual([]);
+}, 120_000);
+test('whoever roams does not get over a railing by running and dashing', () => {
+  const over: string[] = []; for (const p of places) for (const twice of [false, true]) { const r = leap(held, p.x, p.z, p.foot, p.ox, p.oz, p.run, twice, true); if (r.over > .35) over.push(`${p.x.toFixed(1)}, ${p.z.toFixed(1)}${twice ? ', two dashes' : ''}: ${r.over.toFixed(1)} m`); } expect(over).toEqual([]);
 }, 120_000);
 test('without the edges he does get over: the leaps are real', () => { const gorge = places.filter((p) => p.x < 131 && p.z < -110 && p.ox < -.8); expect(gorge.filter((p) => leap(bare, p.x, p.z, p.foot, p.ox, p.oz, p.run, true).over > 1).length).toBeGreaterThan(gorge.length / 3); }, 120_000);

@@ -58,12 +58,12 @@ test('the people on the bridge stand clear of railings and lamps and out of the 
 test('no leap at a run takes him over a railing, with one jump or two; without the unseen edges it would', async () => {
   const floor: Solid = { x: 60, y: 249.75, z: 143.6, hx: 40, hy: .25, hz: 30, tone: 'floor' }, places: Place[] = []; for (const own of [true, false]) { const p = new Place(await Physics.create(), { solids: [floor, ...solids(true, true).filter((q) => own || !q.edge)], anchors: [], updrafts: [], labels: [], spawn: { x: 60, y: 250, z: 143.6 } }); p.phys.step(); p.phys.refreshQueries(); places.push(p); }
   // (the floor goes on outside the railing here, so that it is the railing alone that is tried: he is over when he comes down behind it)
-  const over = (place: Place, g: Solid, twice: boolean): boolean => {
-    const t = 2 * Math.atan2(g.rot!.y, g.rot!.w), out = [Math.sin(t) * g.edge!, Math.cos(t) * g.edge!] as const, h = new Climber(place, { x: g.x - out[0] * 2.4, y: 250.05, z: g.z - out[1] * 2.4 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(out[0], out[1]) + Math.PI, pitch: 0 }; let far = -9;
-    for (let s = 0, n = 0; s < 2.4; s += M.tick, n++) { pad.now += M.tick; if (n > 10) pad.world(out[0], out[1], look); if (n % 60 === 16 || (twice && n % 60 === 34)) pad.press('jump'); else if (n % 5 === 0) pad.release('jump'); h.tick(pad, look); place.phys.step(); far = Math.max(far, (h.pos.x - g.x) * out[0] + (h.pos.z - g.z) * out[1]); }
+  const over = (place: Place, g: Solid, twice: boolean, /** in the free city, where nothing unseen holds him: he dashes instead of leaping */ roams = false): boolean => {
+    const t = 2 * Math.atan2(g.rot!.y, g.rot!.w), out = [Math.sin(t) * g.edge!, Math.cos(t) * g.edge!] as const, h = new Climber(place, { x: g.x - out[0] * 2.4, y: 250.05, z: g.z - out[1] * 2.4 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(out[0], out[1]) + Math.PI, pitch: 0 }, key = roams ? 'dodge' : 'jump'; h.roams = roams; let far = -9;
+    for (let s = 0, n = 0; s < 2.4; s += M.tick, n++) { pad.now += M.tick; if (n > 10) pad.world(out[0], out[1], look); if (n % 60 === 16 || (twice && n % 60 === 34)) pad.press(key); else if (n % 5 === 0) pad.release(key); h.tick(pad, look); place.phys.step(); far = Math.max(far, (h.pos.x - g.x) * out[0] + (h.pos.z - g.z) * out[1]); }
     return far > .3;
-  }, went = (place: Place): string[] => edges(true).filter((g) => g.hx > 1).flatMap((g) => [false, true].filter((twice) => over(place, g, twice)).map((twice) => `${g.x.toFixed(1)}, ${g.z.toFixed(1)}${twice ? ', twice' : ''}`));
-  expect(went(places[0]!)).toEqual([]); expect(went(places[1]!).length).toBeGreaterThan(3);
+  }, went = (place: Place, roams = false): string[] => edges(true).filter((g) => g.hx > 1).flatMap((g) => [false, true].filter((twice) => over(place, g, twice, roams)).map((twice) => `${g.x.toFixed(1)}, ${g.z.toFixed(1)}${twice ? ', twice' : ''}`));
+  expect(went(places[0]!)).toEqual([]); expect(went(places[0]!, true), 'roaming, on foot').toEqual([]); expect(went(places[1]!).length).toBeGreaterThan(3);
   // (and each looks the way of the drop: off the bridge's middle line, off the slab's, out of the gate's platform)
   for (const g of edges(false)) { const t = 2 * Math.atan2(g.rot!.y, g.rot!.w), nx = Math.sin(t) * g.edge!, nz = Math.cos(t) * g.edge!, z = g.x < 49 ? 148.02 - Math.tan(31.2 * Math.PI / 180) * (g.x - 41.95) : 143.6; expect(g.x > 74 && g.z < 139 ? -nx - nz * .01 : nz * Math.sign(g.z - z), `${g.x.toFixed(1)} ${g.z.toFixed(1)}`).toBeGreaterThan(0); }
 }, 60_000);

@@ -37,14 +37,14 @@ function city(): Solid[] {
 let place: Place; const from = { x: -225.6, y: ROAD + .1, z: -146 };
 beforeAll(async () => { const s = shapes({ phone: false }); place = new Place(await Physics.create(), { solids: [...city(), /* (the stair's gate, as if it were shut: behind it is ../last-stair, which isn't here) */ ...card.ways!.filter((w) => w.to === 'last-stair').map(gateSolid), ...(process.env.NO_EDGES ? s.ground!.solids.filter((q) => !(q as Solid).edge) : s.ground!.solids), ...bolted(), /* (the sky cable's landing, its gate shut) */ ...(SKY ? [...landing(), ...barred(0)] : [])], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries(); }, 60_000);
 
-type How = 'runs' | 'jumps' | 'twice' | 'sprints';
+type How = 'runs' | 'dashes' | 'jumps' | 'twice' | 'sprints';
 /** from a place, `secs` long the same way (rad): how deep does he fall, and where is he then */
-function tries(p: { x: number; y: number; z: number }, a: number, how: How, secs = 2.4, opens = false): { fell: number; at: string } {
-  const h = new Climber(place, p, a), pad = new CodePad(), look = { yaw: a + Math.PI, pitch: 0 }; const step = (): void => { pad.now += M.tick; h.tick(pad, look); place.phys.step(); };
+function tries(p: { x: number; y: number; z: number }, a: number, how: How, secs = 2.4, opens = false, /** as in the free city: nothing unseen holds him */ roams = false): { fell: number; at: string } {
+  const h = new Climber(place, p, a), pad = new CodePad(), look = { yaw: a + Math.PI, pitch: 0 }; h.roams = roams; const step = (): void => { pad.now += M.tick; h.tick(pad, look); place.phys.step(); };
   for (let i = 0; i < 12; i++) step(); const floor = h.pos.y; let n = 0, low = floor;
   for (let t = 0; t < secs; t += M.tick, n++) {
     pad.world(Math.sin(a), Math.cos(a), look); const jumps = opens || how === 'jumps' || how === 'sprints' ? n % 50 === 14 : how === 'twice' && (n % 70 === 14 || n % 70 === 34);
-    if (jumps || opens && n === 30) pad.press('jump'); else if (n % 5 === 0 && !opens) pad.release('jump'); else if (opens && n === 20) pad.release('jump'); if (how === 'sprints' && n === 1) pad.press('sprint');
+    if (jumps || opens && n === 30) pad.press('jump'); else if (n % 5 === 0 && !opens) pad.release('jump'); else if (opens && n === 20) pad.release('jump'); if (how === 'sprints' && n === 1) pad.press('sprint'); if (how === 'dashes' && n % 45 === 14) pad.press('dodge'); else if (n % 5 === 0) pad.release('dodge');
     step(); low = Math.min(low, h.pos.y); if (floor - low > 7) break;
   }
   return { fell: floor - low, at: `${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}` };
@@ -54,6 +54,10 @@ const HOWS: readonly How[] = ['jumps', 'twice', 'sprints'], fell: string[] = [],
 describe('the edge of Engine Row', () => {
   it('holds him along the rail, straight on, aslant and nearly along it, past every bend', () => {
     fell.length = 0; for (const l of LIP) l.slice(1).forEach((b, i) => { const a = l[i]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]), out = Math.atan2(b[1] - a[1], -(b[0] - a[0])); for (let s = .3; s < long; s += 3.1) for (const by of [0, 45, -45, 78, -78]) for (const how of HOWS) { const x = a[0] + (b[0] - a[0]) * s / long - Math.sin(out) * 1.3, z = a[1] + (b[1] - a[1]) * s / long - Math.cos(out) * 1.3; tell(`${a} + ${s.toFixed(1)} m, ${by} deg, ${how}`, tries({ x, y: ROAD + .1, z }, out + by * Math.PI / 180, how)); } });
+    expect(fell).toEqual([]);
+  }, 240_000);
+  it('holds whoever roams along the rail, unless he leaps', () => {
+    fell.length = 0; for (const l of LIP) l.slice(1).forEach((b, i) => { const a = l[i]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]), out = Math.atan2(b[1] - a[1], -(b[0] - a[0])); for (let s = .3; s < long; s += 3.1) for (const by of [0, 45, -45, 78, -78]) for (const how of ['runs', 'dashes'] as const) { const x = a[0] + (b[0] - a[0]) * s / long - Math.sin(out) * 1.3, z = a[1] + (b[1] - a[1]) * s / long - Math.cos(out) * 1.3; tell(`${a} + ${s.toFixed(1)} m, ${by} deg, ${how}`, tries({ x, y: ROAD + .1, z }, out + by * Math.PI / 180, how, 2.4, false, true)); } });
     expect(fell).toEqual([]);
   }, 240_000);
   it('holds him at the parapets and the gate', () => {
