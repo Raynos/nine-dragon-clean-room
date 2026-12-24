@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { finer, MOST, Pace, play, RANK, slices } from '../../src/look/finer';
-import { compressed } from '../../src/look/pictures';
+import { compressed, stepFor } from '../../src/look/pictures';
 
 const of = (size: number): THREE.CompressedTexture => new THREE.CompressedTexture([{ data: new Uint8Array(size), width: size, height: size }] as never, size, size);
 const wide = (t: THREE.Texture): number => (t.image as { width: number }).width, AT = 'https://x.y/assets/lane-AAAAAAAA.ktx2#lane.sharp-BBBBBBBB.bin';
@@ -22,6 +22,10 @@ it('a picture begins without its sharpest step while the cover is up, and gets i
 it('comes whole at once when it was never cut, and when that is asked for', async () => {
   const asked: boolean[] = [], get = async (_: string, all = true): Promise<THREE.Texture> => { asked.push(all); return of(8); };
   await compressed('/src/look/x.ktx2', get); await compressed(AT, get, undefined, undefined, 'at once'); expect(asked).toEqual([true, true]);
+});
+it('never asks for the sharpest step of a prop on a phone, and does on a computer', async () => {
+  vi.useFakeTimers(); covers(false); const asked: string[] = [], get = async (url: string, all = true): Promise<THREE.Texture> => { asked.push(`${url.includes('#') ? 'cut' : 'as it is'} ${all}`); return of(4); };
+  await compressed(stepFor(AT, true), get); await vi.advanceTimersByTimeAsync(4000); expect(asked).toEqual(['as it is true']); expect(stepFor(AT, false)).toBe(AT);
 });
 it('stays as it is when its sharpest step does not come', async () => {
   vi.useFakeTimers(); covers(true); vi.spyOn(console, 'warn').mockImplementation(() => {}); const get = async (_: string, all = true): Promise<THREE.Texture> => { if (all) throw new Error('no'); return of(4); };

@@ -205,6 +205,7 @@ async function fetches(is: typeof FACES[number]): Promise<void> {
   document.fonts.add(await new FontFace(is.name, await answer.arrayBuffer(), { weight: is.weight }).load());
 }
 
+interface Box { s: SignSpec; /** its margin */ m: number; w: number; h: number; x: number; y: number }
 export class SignAtlas {
   readonly canvas: HTMLCanvasElement;
   readonly texture: THREE.CanvasTexture;
@@ -213,6 +214,7 @@ export class SignAtlas {
   /** how large the words are drawn: 1 while they all fit the sheet */
   scale = 1;
 
+  /** `size`: px along a side, at the most */
   constructor(readonly size = 2048) {
     this.canvas = document.createElement('canvas');
     this.canvas.width = this.canvas.height = size;
@@ -245,13 +247,9 @@ export class SignAtlas {
     this.loadMs = performance.now() - t0;
   }
 
-  private paint(specs: SignSpec[]): void {
-    if (this.canvas.width !== this.size) {
-      this.canvas.width = this.canvas.height = this.size;
-    }
-    const ctx = this.canvas.getContext('2d')!;
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, this.size, this.size);
+  /** Where every board lies on the sheet. A late letter paints it once more, and by then the places are in the shapes of the boards: so they are worked out once */
+  private laid: { specs: SignSpec[]; k: number; wide: number; high: number; boxes: Box[] } | null = null;
+  private lays(specs: SignSpec[], ctx: CanvasRenderingContext2D): { k: number; wide: number; high: number; boxes: Box[] } {
     const pad = 6;
     // (by height, tallest first, and of those the widest: shelves of boards of one height waste least)
     ctx.font = EN_FONT;
@@ -283,13 +281,23 @@ export class SignAtlas {
       if (lay(false) || lay(true) || k < 0.4) break;
     }
     this.scale = k;
+    // The sheet ends where the last board ends. (Round Dragon Gate Square eleven sheets of 1024 x 1024 lay on the graphics chip, most of them with two or three boards and all black below: 60 MB, 24 December 2026)
+    const ends = (far: number): number => Math.min(this.size, Math.max(4, Math.ceil(far * k / 4) * 4)), wide = ends(Math.max(0, ...boxes.map((b) => b.x + b.w))), high = ends(Math.max(0, ...boxes.map((b) => b.y + b.h)));
+    this.laid = { specs, k, wide, high, boxes }; return this.laid;
+  }
+
+  private paint(specs: SignSpec[]): void {
+    const ctx = this.canvas.getContext('2d')!, { k, wide, high, boxes } = this.laid?.specs === specs ? this.laid : this.lays(specs, ctx);
+    if (this.canvas.width !== wide || this.canvas.height !== high) { this.canvas.width = wide; this.canvas.height = high; }
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, wide, high);
     ctx.save();
     ctx.scale(k, k);
     for (const b of boxes) {
       const { s, x, y, w, h } = b;
       this.draw(ctx, s, x, y, w, h, b.m);
       const rgb = new THREE.Color(s.style === 'box' ? (s.bg ?? '#fff') : s.fg);
-      this.rects.set(s.id, { u: x / side, v: 1 - (y + h) / side, du: w / side, dv: h / side, aspect: w / h, spec: s, r: rgb.r, g: rgb.g, b: rgb.b });
+      this.rects.set(s.id, { u: x * k / wide, v: 1 - (y + h) * k / high, du: w * k / wide, dv: h * k / high, aspect: w / h, spec: s, r: rgb.r, g: rgb.g, b: rgb.b });
     }
     ctx.restore();
     this.texture.needsUpdate = true;

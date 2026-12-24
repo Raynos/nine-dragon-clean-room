@@ -48,5 +48,9 @@ export async function compressed(url: string, get: Get = decoded, rests?: readon
 }
 /** A picture of somebody's face. `close`: the large one, for a lens right before it. After the first start those are for scenes, which may open on a face: they come whole */
 export const faceAt = (url: string, close: boolean): Promise<THREE.Texture> => compressed(url, undefined, undefined, undefined, close && hasMoved() ? 'at once' : RANK.face);
+/** What stands about (props, leaves, cloth, rooms behind panes) has half the edge on a phone: its sharpest step is never fetched, two thirds of the bytes and three quarters of the memory. Faces, and sheets with
+ *  writing on them, ask `compressed` themselves and get all of it (24 December 2026, round the Night Market 45 MB) */
+export const stepFor = (url: string, phone: boolean): string => (phone ? url.split('#')[0]! : url);
+const PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 /** Any picture, by its address: compressed if it's a .ktx2. Those are not turned upside down while loading; who needs that has it packed so. */
-export const pictureAt = (url: string): Promise<THREE.Texture> => /\.ktx2([?#]|$)/.test(url) ? compressed(url) : new THREE.TextureLoader().loadAsync(url);
+export const pictureAt = (url: string): Promise<THREE.Texture> => /\.ktx2([?#]|$)/.test(url) ? compressed(stepFor(url, PHONE)) : new THREE.TextureLoader().loadAsync(url);

@@ -45,9 +45,10 @@ const urls = import.meta.glob<string>('./heads/**/*.{json,bin,webp,ktx2}', { que
 const url = (path: string): string => { const u = urls[`./heads/${path}`]; if (!u) throw new Error(`No such file: heads/${path}`); return u; };
 
 const pictures = new Map<string, Promise<THREE.Texture>>();
-/** each file once: the hair's sheet is the same for many heads */
+/** Each file once, by its address: the hair's sheet is the same for many heads, and the teeth are the same picture in every head's folder, which has one address once the site is
+ *  built. (By its folder it lay on the graphics chip once for every head) */
 function picture(path: string, colour: boolean): Promise<THREE.Texture> {
-  let is = pictures.get(path); if (!is) { is = fetched(path, colour); pictures.set(path, is); is.catch(() => pictures.delete(path)); } return is;
+  const at = url(path); let is = pictures.get(at); if (!is) { is = fetched(path, colour); pictures.set(at, is); is.catch(() => pictures.delete(at)); } return is;
 }
 /** Ren Tao and Zhen, whom the lens gets nearest to, keep the relief of their skin uncompressed for the close head */
 const skinOf = (name: string, what: string): string => (urls[`./heads/${name}/${what}.webp`] ? `${name}/${what}.webp` : `${name}/${what}.ktx2`);
