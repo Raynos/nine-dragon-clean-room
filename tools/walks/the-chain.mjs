@@ -43,6 +43,7 @@ async function handsIn(w) {
 const page = ['the page', 240, async (w) => {
   if (!(await w.open())) return; if (ID === 'm20' && WAY) await w.p.evaluate((x) => { sessionStorage.setItem('m20 way', x); }, WAY); await w.wait(3000); const is = await reads(w, HAS); w.say('   he has', JSON.stringify(is));
   if (!had) { w.check('nobody has played here before: he is new', is && !is.over.length && is.level === 1, JSON.stringify(is)); return; }
+  if (had.made) { w.say(`   HIS SAVE IS MADE, ${had.made}`); w.check('the made save opens', is?.over.includes(had.after), JSON.stringify(is)); return; }
   const { is: was } = had; for (const k of ['level', 'xp', 'coins', 'bag', 'worn', 'parts', 'over']) w.check(`his ${k} ${k === 'over' ? '(what he has done) ' : ''}came with him`, JSON.stringify(is?.[k]) === JSON.stringify(was[k]), JSON.stringify(is?.[k]) === JSON.stringify(was[k]) ? '' : `he left with ${JSON.stringify(was[k])}, and now it is ${JSON.stringify(is?.[k])}`);
   w.check('he stands where he left', is && Math.hypot(...is.at.map((v, i) => v - was.at[i])) < 3, `left at ${was.at}, now ${is?.at}`);
 }];

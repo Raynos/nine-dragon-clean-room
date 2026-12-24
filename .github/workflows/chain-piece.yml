@@ -81,7 +81,11 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; import { atTheRoot } from './game/tools/front-door.ts'; writeFileSync('site/index.html', atTheRoot(readFileSync('site/next/one/index.html', 'utf8')).html)"
         working-directory: game
-      - if: steps.how.outputs.open == 'yes' && inputs.before != ''
+      # (made: no run has left one after that mission yet. tools/chain/make.mjs says what is made in it, and so does the log)
+      - if: steps.how.outputs.open == 'yes' && inputs.run == 'made'
+        name: A made save
+        run: cp "tool/tools/chain/made/${{ inputs.before }}.json" tool/tools/saves/left.json
+      - if: steps.how.outputs.open == 'yes' && inputs.before != '' && inputs.run != 'made'
         name: The save the mission before it left
         uses: actions/download-artifact@v4
         with:

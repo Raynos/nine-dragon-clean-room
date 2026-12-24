@@ -2,6 +2,7 @@
 # before it left, never from a made one. It goes as far as missions are open, and stops where one doesn't come to its end. The endings part after mission 19: three times mission 20.
 #   gh workflow run chain.yml                                     from the beginning, in the public game
 #   gh workflow run chain.yml -f from=m4 -f run=51509999999       from mission 4 on, with the save that run left after mission 3
+#   gh workflow run chain.yml -f from=m9 -f run=made              from mission 9 on with a made save (tools/chain/made), where no run has left one yet
 #   gh workflow run chain.yml -f commit=<full number>             in a build of that commit, the shut missions too
 name: Chain
 run-name: Chain from ${{ inputs.from }}${{ inputs.commit && format(', {0}', inputs.commit) || ', the public game' }}
