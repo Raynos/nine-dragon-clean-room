@@ -20,17 +20,18 @@ const next = ({ round, quest }) => {
   const p = { ...h.pos }, gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), left = gap(p, r.goal), a = nav.nearest(p, 2), b = nav.nearest(r.at, 2.5), way = a && b ? nav.path(a, b) : null, straight = gap(p, r.at);
   let long = 0, was = a; for (const c of way ?? []) { long += gap(was, c); was = c; } const good = !!way?.length && long <= straight * round + 4;
   let rest = 2.5, on = a ?? p; for (const c of way ?? []) { const d = gap(on, c); if (d >= rest) { on = { x: on.x + (c.x - on.x) * rest / d, y: on.y + (c.y - on.y) * rest / d, z: on.z + (c.z - on.z) * rest / d }; rest = 0; break; } on = c; rest -= d; if (rest < .3) break; }
-  if (good) { const q = nav.nearest(on, 1.5) ?? on; h.teleport({ x: q.x, y: q.y + .05, z: q.z }, h.facing); } return { at: p, to: { ...r.at }, goal: { ...r.goal }, left, straight, long: way ? long : null, good, name: r.name ?? '' };
+  if (good) { const q = nav.nearest(on, 1.5) ?? on; h.teleport({ x: q.x, y: q.y + .05, z: q.z }, h.facing); } return { at: p, to: { ...r.at }, goal: { ...r.goal }, left, foot: r.long, straight, long: way ? long : null, good, name: r.name ?? '' };
 };
 const xyz = (v) => `${v.x.toFixed(1)}, ${v.y.toFixed(1)}, ${v.z.toFixed(1)}`;
 async function follows(w, quest, what, from) {
-  for (let n = 0; n < 8; n++) { await w.put([from.x, from.y + .1, from.z], 0, 2500); const v = await w.is(); if (Math.abs(v.y - from.y) < 1.5) break; /* (the ground wasn't in yet, and he fell) */ } let air = 0, best = Infinity, stands = 0, s = null, first = null;
+  for (let n = 0; n < 8; n++) { await w.put([from.x, from.y + .1, from.z], 0, 2500); const v = await w.is(); if (Math.abs(v.y - from.y) < 1.5) break; /* (the ground wasn't in yet, and he fell) */ } let air = 0, best = Infinity, least = Infinity, stands = 0, s = null, first = null;
   for (let i = 0; i < LOOKS; i++) {
     s = await w.p.evaluate(next, { round: ROUND, quest }); if (s.none) { await w.wait(400); if (++stands > 12) return w.check(`${what}: there is an arrow`, false, `at ${xyz(s.at)}`); continue; }
     if (s.left < THERE) return w.check(`${what}: the arrow leads the whole way`, true, `${i} looks, from ${xyz(from)} to ${xyz(s.goal)}`);
     // (the way is asked anew when he has left it: that takes it a moment)
     air = s.good ? 0 : air + 1; if (air === 1) first = s; if (air > 8) return w.check(`${what}: the arrow leads the whole way`, false, `at ${xyz(s.at)} it points at ${xyz(s.to)}, ${s.straight.toFixed(0)} m off, ${s.long === null ? 'and the floors know no way there' : `${s.long.toFixed(0)} m on foot`}; goal ${xyz(s.goal)} ${s.name}; first at ${xyz(first.at)}`);
-    if (s.left < best - .5) { best = s.left; stands = 0; } else if (++stands > 90) return w.check(`${what}: the arrow leads the whole way`, false, `to and fro at ${xyz(s.at)}, ${s.left.toFixed(0)} m from the goal ${xyz(s.goal)}, shown ${xyz(s.to)} ${s.name}`);
+    /* (by the metres on foot too: a way round takes him no nearer to the goal for 200 m and more, and was called to and fro) */ const on = s.left < best - .5 || s.foot < least - .5; best = Math.min(best, s.left); least = Math.min(least, s.foot);
+    if (on) stands = 0; else if (++stands > 90) return w.check(`${what}: the arrow leads the whole way`, false, `to and fro at ${xyz(s.at)}, ${s.left.toFixed(0)} m from the goal ${xyz(s.goal)}, ${s.foot.toFixed(0)} m on foot, at the least ${least.toFixed(0)}, shown ${xyz(s.to)} ${s.name}`);
     await w.wait(s.good ? 330 : 500);
   }
   return w.check(`${what}: the arrow leads the whole way`, false, `after ${LOOKS} looks still ${s.left.toFixed(0)} m off, at ${xyz(s.at)}, shown ${xyz(s.to)}`);
