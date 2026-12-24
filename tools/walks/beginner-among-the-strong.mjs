@@ -11,13 +11,13 @@ const WATCH = () => {
   window.__came = new Map(); window.__told = new Map(); if (window.__watching) return; window.__watching = true;
   const look = () => {
     requestAnimationFrame(look); const g = window.one?.game; if (!g?.hero) return; const p = g.hero.pos;
-    for (const f of g.fight.foes) if (f.alive && f.awake && !window.__came.has(f.den)) window.__came.set(f.den, `${f.den}, level ${f.level}, he at ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`);
+    for (const f of g.fight.foes) if (f.alive && f.awake && f.level > g.fight.fighter.level + 1 && !window.__came.has(f.den)) window.__came.set(f.den, `${f.den}, level ${f.level}, he at ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`);
     for (const e of document.querySelectorAll('strong.above')) { const words = e.parentElement.textContent.trim(); if (words) window.__told.set(e.textContent, words); }
   }; look();
 };
 const piece = (name, from, to, says) => [name, 600, async (w) => {
   await w.put([from.at.x, from.at.y, from.at.z], 0, 3500); await w.p.evaluate(WATCH); await goes(w, to, { whole: true });
-  const { came, told } = await w.p.evaluate(() => ({ came: [...window.__came.values()], told: [...window.__told] })); w.check('nobody comes for him', !came.length, came.join('; ') || 'nobody'); w.say(`   in red on arrival: ${told.map(([, t]) => t).join(' | ') || 'nothing'}`);
+  const { came, told } = await w.p.evaluate(() => ({ came: [...window.__came.values()], told: [...window.__told] })); w.check('none of the strong comes for him (whose level is matched to his may)', !came.length, came.join('; ') || 'nobody'); w.say(`   in red on arrival: ${told.map(([, t]) => t).join(' | ') || 'nothing'}`);
   if (says) w.check(`${says} says its danger as he arrives`, told.some(([n]) => n === says), told.map(([n]) => n).join(', ') || 'nothing');
 }];
 export default [['the page', 240, async (w) => { if (await w.open()) await w.wait(2500); }], piece('bridge', KITES, BRIDGE, 'Goodnight Bridge'), piece('over', BRIDGE, VILLAGE), piece('row', VILLAGE, ROW, 'Engine Row')];

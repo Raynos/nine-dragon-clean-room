@@ -11,7 +11,7 @@ const S = card.spots, at = (x: number, z: number) => ({ x, y: Y + .05, z }), MID
 const man = (id: string, x: number, z: number, turn: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(x, z), facing: turn * Math.PI / 180 });
 /** he has the list, and a wheel that is on it stands still soon after */ const HEAD = { ...OWN.shield!, elite: true, name: 'Head counter', hp: OWN.shield!.hp * 3.2, dmg: 1.4 };
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [18, 20], spots: S, people, rares: [], quiet: [S.rise!.at, by('trues')],
+  id: card.id, name: card.name, levels: [18, 20], fixed: true, spots: S, people, rares: [], quiet: [S.rise!.at, by('trues')],
   finds: { views: [], hidden: [{ id: 'drying', look: 'iron-chest', on: S['find 1']!, holds: { pockets: 18 } }, { id: 'walk', look: 'satchel', on: S['find 2']!, holds: { pockets: 9 } }, { id: 'safe', look: 'cash-box', on: S['find 3']!, holds: { pockets: 15 } }] },
   camps: [{ id: COUNTERS, name: 'Count house', level: 19, respawn: 75, mark: MIDDLE, box: { min: { x: COUNT[0], y: Y - 1.5, z: COUNT[2] }, max: { x: COUNT[1], y: Y + 2.5, z: COUNT[3] } }, /* (the city's felt floors end at its door: they have their own, out into the lane) */ roof: { min: { x: COUNT[0], y: Y - .6, z: COUNT[2] }, max: { x: -204, y: Y + 2, z: COUNT[3] } }, bands: [
     [man('baton', -210.4, -103.6, 180), man('shield', -211.6, -100.6, -90), man('baton', -213.4, -102.8, -90)], [man('shield', -210.6, -104, 180), man('baton', -212.4, -99.8, -90), man('rifle', -213.8, -103.4, 90)],

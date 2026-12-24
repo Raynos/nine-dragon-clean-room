@@ -14,8 +14,8 @@ const man = (id: string, x: number, q: number): DenFoe => ({ kind: 'cleaver_boy'
 /** he carries what the others only roll */
 const HEAD = { ...OWN.docker!, elite: true, name: 'Coil carrier', hp: OWN.docker!.hp * 2 };
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [15, 17], spots: card.spots, people, keepers: ['smith'], rares: [], quiet: [card.spots.smith!.at],
-  camps: [{ id: THIEVES, name: 'Coil thieves', level: 16, respawn: 90, mark: at(X, Q), box: { min: { x: FROM + .4, y: DECK - 1, z: MID - 6.4 }, max: { x: -167.6, y: DECK + 2.6, z: MID + 7.6 } }, bands: [
+  id: card.id, name: card.name, levels: [15, 17], fixed: true, spots: card.spots, people, keepers: ['smith'], rares: [], quiet: [card.spots.smith!.at],
+  camps: [{ id: THIEVES, name: 'Coil thieves', level: 16, /* (they stand across the only street to the Hanging Village: up to this level they let one by, until he strikes) */ lets: 17, respawn: 90, mark: at(X, Q), box: { min: { x: FROM + .4, y: DECK - 1, z: MID - 6.4 }, max: { x: -167.6, y: DECK + 2.6, z: MID + 7.6 } }, bands: [
     [man('hookman', -.6, -2.2), man('docker', -1.4, 1.6), man('runner', 1.4, .4)],
     [{ ...man('docker', -.8, 0), own: HEAD }, man('knives', 1.1, -1.8), man('hookman', .9, 2)],
   ] }],
