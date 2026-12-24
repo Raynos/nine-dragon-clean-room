@@ -9,6 +9,10 @@ import { Way } from '../stories/way';
 
 /** s between two looks; m: a gate so near is passed; m: he has turned round at a gate and gone back so far; m: he has left the corners he was given; m: over floors further away than this nobody asks */
 const EVERY = 0.25, PASSED = 2.5, BEHIND = 25, OFF = 7, FAR = 170, /** s without a metre's headway */ HANGS = 2, /** the cosine of the bend up to which a corner is passed early: round a sharper one he goes to the corner itself. A thin railing between two floors is not to be seen in them */ BENDS = 0.7, /** m before it */ EARLY = 1.6, /** m: a leg that leaves the straight line between its ends by more, up or down, gets a place between, looked for every so many m */ SAGS = 0.3, EACH = 1, /** m: so near a corner he has been at it, and so far on the leg behind it he is past it without that; m: gone back so far, he has it before him again */ AT = 0.7, /** m: so near he is on it */ ON = 0.2, PAST = 1.2, AGAIN = 3, /** m: a corner so near on the plan and so far down is straight below him */ UNDER = [1.3, 1.5] as const, /** m: to a gate further off he is led by a place between, no nearer to him than that, and rather not further than that; and m of height the two may lie apart */ LONG = 150, /** m into the district he has come from: then he is in it again */ BACK = 8, HOP = [25, 110], /** m that it must bring him nearer to the gate: more than the 6 at which he is there, so that he is never sent to and fro */ BRINGS = 12, LEVEL = 6;
+/** The doors to a stair up inside a district, which nobody walks: he is set down at its other end (`within` of ./ways.ts). Whose, its door and where one comes out, by the names of the card's spots. Only
+ *  the ways up: from a roof he may leap or glide, and that is often what he is asked to do there */
+export const CLIMBS: readonly (readonly [of: string, door: string, out: string])[] = [['red-door', 'roof-door', 'roof']];
+/** m: so far from where a stair comes out, wide and high, a place still lies on the same roof */ const ROOF = [45, 5] as const;
 /** a corner, or only a place on the floor between two */ type Leg = Vec & { readonly mid?: true };
 const gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 export default {
@@ -56,6 +60,10 @@ export default {
     };
     /** What lies at the other end of a lift: first to the end on his side. (On the washers' terrace the arrow pointed over the gorge at the landing 145 m below, and the cage hung 8 m beside him) */
     const cage = (at: Vec, of: string | undefined): Vec => { for (const ends of CARDS.find((c) => c.id === of)?.rides ?? []) { const side = (y: number): Vec => (Math.abs(ends[0].y - y) < Math.abs(ends[1].y - y) ? ends[0] : ends[1]), his = side(hero.pos.y); if (his !== side(at.y)) return his; } return at; };
+    /** and what lies on a roof with a stair inside the house: first to its door. (Under the homes beside the theatre he ran to and fro with the arrow 31 m over his head) */
+    const climb = (at: Vec, of: string | undefined): Vec => {
+      for (const [id, door, out] of CLIMBS) { const s = id === of ? CARDS.find((c) => c.id === id)?.spots : null, up = s?.[out]?.at, down = s?.[door]?.at, there = (q: Vec): boolean => !!up && Math.hypot(q.x - up.x, q.z - up.z) < ROOF[0] && Math.abs(q.y - up.y) < ROOF[1]; if (down && there(at) && !there(hero.pos) && hero.pos.y < at.y) return down; } return at;
+    };
     /** Every travel stop, and the one he should go to for a goal nobody can walk to: from any stop he comes to all others. Asked anew every few seconds: he walks on */
     const stops = CARDS.filter((c) => c.open).flatMap((c) => Object.keys(c.stops ?? {}).flatMap((n) => c.spots[n]?.at ?? [])); let rides: { goal: Vec; at: Vec | null; asked: number } | null = null;
     const byStop = (goal: Vec, from: string | undefined): Vec | null => {
@@ -66,7 +74,7 @@ export default {
     const to = (goal: Vec): Road | null => {
       const on = whose(hero.pos, null)?.id; if (on && on !== last && !(on === before && stood && gap(hero.pos, stood) < BACK)) { before = last; last = on; } if (on === last) stood = { ...hero.pos }; const is = last; /* (on a long stair between two he is in neither, however far down, and a terrace may go on beside the next one's road: he has turned round only if he is further from where the way goes than the gate) */ if (past && (is !== past.from || (on && gap(hero.pos, past.at) > BEHIND && gap(hero.pos, past.next) > gap(past.at, past.next)))) past = null;
       const stop = road(hero.pos, goal, CARDS, gates, past?.to ?? is) ? null : byStop(goal, past?.to ?? is), aim = stop ?? goal; let all = road(hero.pos, aim, CARDS, gates, past?.to ?? is); if (!all) return null; if (all.length && gap(hero.pos, all[0]!.at) < PASSED) { past = { ...all[0]!, from: is, next: all[1]?.at ?? aim }; all = all.slice(1); }
-      const [first] = all, at = corner(over(cage(first?.at ?? aim, past?.to ?? is), past?.to ?? is)), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;
+      const [first] = all, at = corner(over(climb(cage(first?.at ?? aim, past?.to ?? is), past?.to ?? is), past?.to ?? is)), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;
       return { goal, at, long: long(hero.pos, all, aim), ...(stop ? { name: 'a travel stop' } : name && name !== here ? { name } : {}) };
     };
     return { tick(dt) { clock += dt; reached(); if ((t += dt) < EVERY) return; t = 0; mmo.roads = tracked(mmo).flatMap((q) => (q.at ? to(q.at) ?? [] : [])); }, end() { mmo.roads = []; } };
