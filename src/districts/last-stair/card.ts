@@ -22,5 +22,5 @@ export const card: Card = {
   spots: { /** where he gets up after he was beaten */ rise: spot(-193, SHELF, -161.5, 250), bridge: spot(-177.4, BRIDGE.y, -162.4, 200), shelf: spot(-204, SHELF, -168, 230), foot: spot(-211, SHELF, -180.5, 270), head: spot(-216.5, ROW.y, -185.4, 270) },
   // from then on the board wall across the last street has a gap (shapes.ts): the next mission begins at that street's doors
   after: { mission: states.open, card: {} },
-  open: true, stops: {},
+  open: true, /* (the dungeon's door is 10 m on, and nobody waits for him here) */ stops: { shelf: 'Under the Last Roof' },
 };

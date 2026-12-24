@@ -28,8 +28,14 @@ settles(() => {
 export function firstAt(at: string, told: { /** the name he travels by */ comes?(): string | null; stood?(): { x: number; y: number; z: number } | null }): { x: number; y: number; z: number } | null {
   if (at !== 'start') return null; const name = told.comes?.(), there = name ? spot(name) : null; return there?.at ?? (came.byName ? null : told.stood?.() ?? null);
 }
+/** A tower one climbs floor by floor (Under the Last Roof): whoever is beaten in it gets up in it, at the highest of its places (`rise`, `rise 2` and so on) that lies a floor below him, and not in a street outside that is as high */
+const inTower = (at: { x: number; y: number; z: number }): Mark | null => {
+  const c = CARDS.find(({ open, spots, box: { min, max } }) => open && spots['rise 2'] && at.x > min.x && at.x < max.x && at.y > min.y - 1 && at.y < max.y && at.z > min.z && at.z < max.z); if (!c?.spots.rise) return null;
+  return Object.entries(c.spots).reduce((a, [k, m]) => (k.startsWith('rise ') && m.at.y < at.y - 4 && m.at.y > a.at.y ? m : a), c.spots.rise);
+};
 /** The nearest of them, for whoever was beaten at `at`. A floor up or down counts double */
 export function nearest(at: { x: number; y: number; z: number }): Mark {
+  const own = inTower(at); if (own) return own;
   const far = ({ at: b }: Mark): number => Math.hypot(b.x - at.x, (b.y - at.y) * 2, b.z - at.z); return up.reduce((a, b) => (far(b) < far(a) ? b : a));
 }
 /** where he comes in: there, once the square is open, or else at the nearest place to get up. (Never asked of `nearest` alone: it knows only the places after a defeat) */

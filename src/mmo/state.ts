@@ -31,7 +31,7 @@ export interface Quest {
   /** he gives it up. Left out: he can't */ drop?(): void;
 }
 /** One place with a name. `found`: what there is to be found in it, counted: { word: 'Viewpoints', have: 1, of: 4 } */
-export interface Area { id: string; name: string; under?: string; levels?: readonly [number, number]; found: readonly { word: string; have: number; of: number }[] }
+export interface Area { id: string; name: string; under?: string; /** a part with a name of its own, in a district whose gangs keep their levels: that district's warning holds for it */ in?: string; levels?: readonly [number, number]; found: readonly { word: string; have: number; of: number }[] }
 /** One thing on a shop's shelf. `slot`, `level`, `quality`, `better` and `than` as in Thing, if it is something to wear */
 export interface Offer {
   id: string; name: string; picture: PictureId; price: number; does: string; about?: string; quality?: Quality; slot?: Thing['slot']; level?: number; better?: -1 | 0 | 1; than?: string;

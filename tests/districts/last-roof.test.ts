@@ -59,6 +59,10 @@ describe('under the last roof', () => {
     him.climbs('five'); him.way('to the blades', F6, [11, 14], [14, 9.4], [20, 9.4], [25.6, 4], [25.9, 1.4]); him.climbs('six');
     const fallen = new Him(9.57, GALLERY.y, 15.8); fallen.waits(2); expect(fallen.y).toBeLessThan(F5 + 2.4); fallen.way('back to the stair', F5, [8.4, 13], [8.4, 5], [16.4, 4.6]); fallen.climbs('ledge');
   }, 60_000);
+  it('has him get up in the tower when he is beaten in it: a floor below the hall, or else at the door', async () => {
+    const { nearest } = await import('../../src/zone/city/marks'), { card } = await import('../../src/districts/last-roof/card'), { rise, hall, stove, lockers, door } = card.spots;
+    expect(nearest(hall!.at).at).toEqual(card.spots['rise 2']!.at); for (const m of [stove, lockers, door]) expect(nearest(m!.at).at).toEqual(rise!.at);
+  });
   it('has rams that push and never crush, a second board, and the hall', () => {
     const him = new Him(11, F7, 4.4); him.way('before the rams', F7, [13, 9.25]); him.to(15.4, 9.25, 2); him.waits(6); expect(him.y).toBeGreaterThan(F7 - .1); expect(him.y).toBeLessThan(F7 + 3); expect(him.to(23, 9.25, 20), him.at).toBe(true);
     him.way('on the board', F7, [24.9, 9.25]); expect(him.until(() => m.lifts[1]!.at === 1, 20)).toBe(true); him.way('to the stove', F8, [20, 9.25], [18, 14.4], [17.7, 17]); him.climbs('eight'); him.way('through the hall', F9, [4, 14], [6, 11.3], [13, 11.3], [20.5, 11.3], [24, 6], [24.8, 1.4]); him.climbs('roof'); him.way('to the plank', TOP, [6.65, 1.2]);

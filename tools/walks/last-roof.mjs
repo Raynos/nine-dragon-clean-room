@@ -1,6 +1,6 @@
 // Under the Last Roof by keys, for somebody of level 20: from the rock through the door, up all nine floors (stairs, belts, a board, four boards over the drop, rams, a second board), each gang on its way,
 // the Governor in the hall on top, the gate behind him, the chest on the roof and the leap from the plank; then the page opened again inside.
-export const save = 'after-mission-6', as = { level: 20, coins: 900 }, sets = [['src/districts/last-roof/card.ts', 'waits: true, stops: {}', 'open: true, stops: {}']];
+export const save = 'after-mission-6', as = { level: 20, coins: 900 };
 const X = -213.05, Z = -153.45, F = [400.2, 411, 419, 431, 440, 453, 461.5, 472, 480, 490], HANGS = 446.5;
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x, y, z }; }), at = (a, y, c) => [X + a, y, Z + c];
 const tells = (q) => `a ${(q.x - X).toFixed(1)}, y ${q.y.toFixed(1)}, c ${(q.z - Z).toFixed(1)}`;
@@ -38,11 +38,21 @@ export default [
     await w.put(at(11, F[6], 4.4), w.EAST, 1500); await w.shot?.('rams'); if (!(await goes(w, 'between the rams to the second board', F[6], [[12.6, 9.25], [17.4, 9.25], [21.6, 9.25], [24.8, 9.25]]))) return; if (!(await lifts(w, 'seven', F[7]))) return;
     await goes(w, 'past the stove and up the eighth stair', F[8], [[20, 9.25], [18.4, 14.4], [17.8, 17.1], [10, 17.1], [3.8, 17.1]]);
   }],
+  // he loses: most of the Governor's health is taken by the script, so that both his whistles come, and the hero stands still. Then he gets up, comes back, and the Governor is alone again
+  ['lost', 200, async (w) => {
+    const men = () => w.p.evaluate(() => window.one.game.fight.foes.filter((f) => f.alive && !f.yielded && f.pos.y > 479 && f.pos.y < 489).map((f) => `${f.den || 'whistled'} ${Math.round(100 * f.hp / f.maxHp)}%`));
+    await w.put(at(6, F[8], 11.4), w.EAST, 1500); await w.until((q) => q.men, 40, 'last-roof.governor'); await w.wait(1500);
+    await w.p.evaluate(() => { const g = window.one.game.fight.foes.find((f) => f.den === 'last-roof.governor'); g.hp = g.maxHp * .6; }); await w.wait(1200); await w.p.evaluate(() => { const g = window.one.game.fight.foes.find((f) => f.den === 'last-roof.governor'); g.hp = g.maxHp * .3; }); await w.wait(1200);
+    const full = await men(); w.check('he whistles twice, for two men each time', full.length === 5, JSON.stringify(full));
+    const down = await w.until((q) => q.hp <= 0, 90); w.check('they beat him', down.hp <= 0, w.text(down)); const up = await w.until((q) => q.hp > 0, 60); await w.wait(4000); const q = await here(w); w.check('he gets up again, beside the stove', up.hp > 0 && Math.abs(q.y - F[7]) < 1, `${tells(q)}, ${w.text(await w.is())}`); await w.shot?.('up');
+    await w.put(at(6, F[8], 11.4), w.EAST, 1500); await w.until((v) => v.men, 40, 'last-roof.governor'); await w.wait(2500); const again = await men(); w.check('the Governor is alone and whole when he comes back', again.length === 1 && / (9\d|100)%/.test(again[0]), JSON.stringify(again));
+  }],
   ['governor', 330, async (w) => {
+    await w.put(at(19, F[7], 11), w.WEST, 1500); const fit = await w.until((q) => q.hp > 1100, 60); w.check('he gets his breath back beside the stove', fit.hp > 1100, w.text(fit));
     await w.put(at(3.8, F[8], 14.6), w.EAST, 2000); const shut = await w.p.evaluate(() => window.one.game.fight.foes.filter((f) => f.den === 'last-roof.governor').map((f) => f.kind?.name ?? f.name ?? '')); w.say('   there stands:', JSON.stringify(shut)); await w.shot?.('hall');
     if (!(await fights(w, 'last-roof.governor', 1, [6, F[8], 11.4], w.EAST))) return; await w.wait(1500);
     if (!(await goes(w, 'the gate is open, and he comes out on the roof', F[9], [[20.4, 11.6], [24.6, 5], [24.9, 1.35], [16, 1.35], [7.4, 1.4]]))) return; await w.shot?.('roof');
-    await w.e.walk(X + 10.4, Z + 5.4, .8, 12, { flat: true }); const v = await w.until((q) => q.use, 6); w.check('the chest on the roof is to be had', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(1500); }
+    await w.e.walk(X + 10.4, Z + 5.4, .8, 12, { flat: true }); const v = await w.until((q) => q.use, 6); w.check('nobody is after him any more, and the chest on the roof is to be had', !!v.use && !/after you/.test(v.use) && !v.after, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(2500); w.say('   it says:', await w.words(500)); const now = await w.is(); w.check('and it is open', now.use !== v.use, w.text(now)); }
     await goes(w, 'to the plank', F[9], [[7.4, 2.2], [6.65, 1.6]]); await w.p.evaluate(() => { window.one.game.cam.yaw = 0; }); await w.p.keyboard.down('KeyW'); await w.wait(1500); await w.key('Space', 100); await w.wait(1200); await w.p.keyboard.up('KeyW');
     const down = await w.until((q) => q.y < 470, 30); let q = await here(w), last = q.y + 1; for (const end = Date.now() + 90_000; Date.now() < end && Math.abs(q.y - last) > .02;) { last = q.y; await w.wait(700); q = await here(w); } const is = await w.is(); w.check('he leaps from the roof and lands alive', down.y < 470 && is.hp > 0, `${tells(q)}, ${w.text(is)}`);
   }],

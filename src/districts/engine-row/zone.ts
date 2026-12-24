@@ -3,7 +3,9 @@
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
+import { CARDS } from '../../zone/city/district';
 import { workOf, type Ground } from '../../zone/grounds';
+import { ROW } from '../last-stair/where';
 import { card } from './card';
 import { finds } from './finds';
 import { BUYS, PIN, SMITH } from './forge';
@@ -44,5 +46,7 @@ export const zone: Ground = {
     { id: 'engine-row.no-wind', name: 'Where no wind blows', text: 'Beat the students past the last wheel', of: 3, counts: (f) => f.den === PRACTICE, at: { x: YARD.x, y: ROAD + .05, z: YARD.z } },
     // up on the deck somebody waits for it, and only the wheel brings one there: whoever has pulled the brake walks for nothing
     workOf('engine-row.pin', 'A pin for number five', 'Fetch the new pin from the forge', { kind: 'bring', take: { at: vec(PIN), word: 'Take the pin' }, give: { at: vec(by(FIVE, .3, 1.7, DECK.y + .05)), word: 'Hand over the pin' }, to: 'Bring it up to the deck of number five', secs: 60 }),
+    // what drives the wheels stands in the tower behind the last street: it is that place's own contract, and it hangs here too
+    { id: 'last-roof.governor-stops', name: 'What drives the wheels', text: 'Stop the Governor under the last roof', of: 1, in: 'last-roof', way: 'Down the Last Stair, in the tower on the rock', at: { x: ROW.x, y: ROW.y + .05, z: ROW.z }, counts: () => false, pays: 4, when: (level) => level >= 19 && !!CARDS.find((c) => c.id === 'last-roof')?.open },
   ],
 };

@@ -1,5 +1,5 @@
 // The hall on top and its master: the Governor, who rules what runs in the tower, with a hook on a chain in either hand. The less is left of him, the faster the two belts of his hall run, and twice he
-// whistles for two of his men. As long as he stands, the gate to the last stair is shut.
+// whistles for two of his men, who give up when he falls. As long as he stands, the gate to the last stair is shut.
 import type { Extra, Game } from '../../../pages/one/types';
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
@@ -19,8 +19,9 @@ export class Hall implements Pick<Extra, 'stop'> {
   tick(dt: number): void {
     const { fight } = this.game, it = fight.foes.find((f) => f.den === CHIEF && f.alive) ?? null;
     if (it) { this.seen = it; this.alone = 0; this.open = false; const left = it.hp / it.maxHp; this.pace = PACE[0] + (PACE[1] - PACE[0]) * (1 - left);
-      if (left > .97) this.called = 0; else if (this.called < CALLS.length && left < CALLS[this.called]! && this.inside) { this.called++; this.game.sound('whistle', it.pos); for (const [a, c] of COMES) { const f = send(fight, 'shield', it.level, { x: x(a), y: Y + .05, z: z(c) }); f.awake = true; this.men.push(f); } }
-    } else if (this.seen && !this.seen.alive) { this.open = true; this.pace = Math.max(0, this.pace - dt * 1.5); } else if (this.inside && (this.alone += dt) > EMPTY) { this.open = true; this.pace = 0; }
+      if (left > .97) { /* (he lost, and comes again: whoever was whistled for is not there twice) */ if (this.called) this.clears(); this.called = 0; } else if (this.called < CALLS.length && left < CALLS[this.called]! && this.inside) { this.called++; this.game.sound('whistle', it.pos); for (const [a, c] of COMES) { const f = send(fight, 'shield', it.level, { x: x(a), y: Y + .05, z: z(c) }); f.awake = true; this.men.push(f); } }
+    } else if (this.seen && !this.seen.alive) { /* (or they are after him for good, and he can't open the chest on the roof) */ if (!this.open) for (const f of this.men) if (f.alive && !f.yielded) f.yieldFight(); this.open = true; this.pace = Math.max(0, this.pace - dt * 1.5); } else if (this.inside && (this.alone += dt) > EMPTY) { this.open = true; this.pace = 0; }
   }
-  stop(): void { for (const f of this.men) if (f.alive) this.game.fight.remove?.(f); }
+  private clears(): void { for (const f of this.men.splice(0)) if (f.alive) this.game.fight.remove?.(f); }
+  stop(): void { this.clears(); }
 }
