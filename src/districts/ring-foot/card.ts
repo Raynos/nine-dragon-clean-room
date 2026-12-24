@@ -14,10 +14,10 @@ const bare = BAYS.flatMap((bay) => { const p = toCity(on(bay, 0, 0, 2)), q = toC
 const way = (bay: number, x: number, z: number, turn: number, wide: number, to: string) => ({ at: mark(bay, x, z, turn, 0).at, facing: mark(bay, 0, 0, turn).facing, wide, high: 4, over: 4, to });
 export const card: Card = {
   id: 'ring-foot', partOf: 'hum-street', number: 6, name: 'Hum Street', box, walk: [box], unpainted: bare,
-  ways: [way(FIRST, 1.9, 2.2, 90, 4.8, 'ring-below'), way(LAST, -3.2, 2.2, -90, 4.8, 'ring-deep'), way(-122, 0, -6.4, 180, 4.2, 'hum-street'), way(-131, 0, -6.4, 180, 4.2, 'coffin-walk')],
+  ways: [way(FIRST, 1.9, 2.2, 90, 4.8, 'ring-below'), way(LAST, -3.2, 2.2, -90, 4.8, 'ring-deep'), way(-122, 0, -6.4, 180, 4.2, 'hum-street'), way(-131, 0, -6.4, 180, 4.2, 'tower-bridge')],
   spots: {
     rise: mark(-114, -1.4, 2.6, 90), stop: mark(-108, -1.6, 2.7, -90), tailor: mark(-91, -.9, -1.6, 180), 'tailor-keeper': mark(-91, -.9, -3.65, 0), tea: mark(DANCE, 4.8, 9.6, 180), 'tea-keeper': mark(DANCE, 4.8, 7.72, 0), view: mark(LOFT, .2, 12.7, 0),
     store: mark(-118, .2, -1.8, 0), yard: mark(YARD, -.7, 10.8, 0), dance: mark(DANCE, 0, 14.4, 180), west: mark(-131, 0, -2.4, 180),
   },
-  stops: { stop: 'The Spiral' },
+  open: true, stops: { stop: 'The Spiral' },
 };

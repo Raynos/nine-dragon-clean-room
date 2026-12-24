@@ -11,7 +11,7 @@ import { DANCE, DECKS, FLIGHTS, LOFT, YARD, on, tradeOf, turnOf, type Deck, type
 const RAIL = 1.08, THICK = .22;
 const len = (a: V3, b: V3): number => Math.hypot(b[0] - a[0], b[2] - a[2]);
 /** a post and three bars from a to b, which may climb */
-function rail(s: Shape, a: V3, b: V3, trade: Trade): void {
+export function rail(s: Shape, a: V3, b: V3, trade: Trade): void {
   const c = COATS[trade], long = len(a, b), n = Math.max(1, Math.round(long / 1.5)), at = (t: number, up: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + up, a[2] + (b[2] - a[2]) * t];
   for (let i = 0; i <= n; i++) s.tube([at(i / n, -.12), at(i / n, RAIL)], .03, c.rail, 6); s.tube([at(0, RAIL), at(1, RAIL)], .036, c.grip, 7, true); for (const y of [.12, .62]) s.tube([at(0, y), at(1, y)], .018, c.rail, 5); const m = Math.max(1, Math.round(long / .26)); for (let i = 1; i < m; i++) s.tube([at(i / m, .12), at(i / m, RAIL)], .01, c.rail, 4);
 }

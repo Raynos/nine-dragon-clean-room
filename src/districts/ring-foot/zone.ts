@@ -21,7 +21,7 @@ export const zone: Ground = {
     [COPPER]: (id) => ({ id, name: 'By the kilo', text: 'Beat the copper thieves in the wire store', of: 3, counts: (f) => f.den === COPPER, at: A.m }),
     [YARD_GANG]: (id) => ({ id, name: 'They only break', text: 'Clear the benders\' yard', of: 4, counts: (f) => f.den === YARD_GANG, at: B.m }),
     'ring-foot.coat': (id) => workOf(id, 'He won\'t dance in that', 'Fetch Ah Sum\'s new jacket from the cutter', { kind: 'bring', take: { at: by('cuts'), word: 'Take the jacket' }, give: { at: by('dares-not'), word: 'Give him his jacket' }, to: 'Bring it down to the dance floor' }),
-    'ring-foot.red': (id) => workOf(id, 'The right red', 'Find out who still has the old red', { kind: 'find', at: ['sells-bolts', 'listens', 'smokes', 'bends'].map(by), word: 'Ask for the old red', no: 'Not that red. Ask further down.' }),
+    'ring-foot.red': (id) => workOf(id, 'The right red', 'Find out who still has the old red', { kind: 'find', at: ['haggles', 'listens', 'smokes', 'learns'].map(by), word: 'Ask for the old red', no: 'Not that red. Ask further down.' }),
     'ring-foot.down': (id) => workOf(id, 'Before the song ends', 'Run down the spiral, floor by floor', { kind: 'run', word: 'Start running', secs: 62, through: [mark(-98, -1.5, 2.6, -90).at, mark(LOFT, -4, 11.6, 0).at, mark(-103, -2, 2.8, -90).at, mark(-108, -1.5, 2.6, -90).at, mark(DANCE, -4.8, 13.7, 0).at, mark(-119, -2, 2.8, -90).at, mark(-126, -1.5, 2.6, -90).at] }),
   }),
   finds: { views: [
