@@ -3,18 +3,21 @@
 import type { CellId } from '../core/space';
 import type { Baked } from './bake';
 import type { Gate, Gates } from './gates';
-import { packTile, unpackTile, type Tile } from './tiles';
+import { packed, packTile, spread, unpackTile, type Tile } from './tiles';
 
-interface Head { tiles: Record<CellId, [at: number, bytes: number]>; gates: Record<CellId, (number | string)[][]> }
+interface Head { tiles: Record<CellId, [at: number, bytes: number]>; /** its gates lie in thirteen rows of numbers after the tiles; in files from before 24 December they are written out here */ gates: Record<CellId, readonly [at: number, many: number] | (number | string)[][]> }
 const cm = (v: number): number => Math.round(v * 100);
 
 export function packWays(b: Baked): Uint8Array<ArrayBuffer> {
   const head: Head = { tiles: {}, gates: {} }, parts: ArrayBuffer[] = []; let at = 0;
   for (const [id, t] of b.tiles) { const p = packTile(t); head.tiles[id] = [at, p.byteLength]; parts.push(p); at += (p.byteLength + 3) & ~3; }
-  for (const [id, g] of b.gates) head.gates[id] = g.out.map((o) => [cm(o.a.x), cm(o.a.y), cm(o.a.z), o.from, o.cell, cm(o.b.x), cm(o.b.y), cm(o.b.z), o.to, cm(o.cost), o.drop ? 1 : 0]);
+  for (const [id, { out: g }] of b.gates) {
+    const rows = g.map((o) => { const a = [cm(o.a.x), cm(o.a.y), cm(o.a.z)], to = [cm(o.b.x), cm(o.b.y), cm(o.b.z)]; return [...a, o.from, ...o.cell.split(',').map(Number), ...to.map((v, k) => v - a[k]!), o.to, cm(o.cost), o.drop ? 1 : 0]; });
+    const p = packed(Array.from({ length: 13 }, (_, k) => rows.map((r) => r[k]!)).flat(), 4); head.gates[id] = [at, g.length]; parts.push(p.buffer as ArrayBuffer); at += (p.byteLength + 3) & ~3;
+  }
   const text = new TextEncoder().encode(JSON.stringify(head)), start = (4 + text.length + 3) & ~3, out = new Uint8Array(start + at);
   new Uint32Array(out.buffer, 0, 1)[0] = text.length; out.set(text, 4);
-  for (const [i, [o]] of Object.values(head.tiles).entries()) out.set(new Uint8Array(parts[i]), start + o);
+  let o = start; for (const p of parts) { out.set(new Uint8Array(p), o); o += (p.byteLength + 3) & ~3; }
   return out;
 }
 
@@ -25,5 +28,11 @@ export class Ways {
   get ids(): CellId[] { return Object.keys(this.head.tiles) as CellId[]; }
   /** a copy, so that a tile let go is memory given back */
   tile(id: CellId): Tile | null { const h = this.head.tiles[id]; return h ? unpackTile(this.file.slice(this.start + h[0], this.start + h[0] + h[1])) : null; }
-  gates(id: CellId): Gates { const p = (g: (number | string)[], i: number) => ({ x: Number(g[i]) / 100, y: Number(g[i + 1]) / 100, z: Number(g[i + 2]) / 100 }); return { out: (this.head.gates[id] ?? []).map((g): Gate => ({ a: p(g, 0), from: Number(g[3]), cell: g[4] as CellId, b: p(g, 5), to: Number(g[8]), cost: Number(g[9]) / 100, ...(g[10] ? { drop: true as const } : {}) })) }; }
+  gates(id: CellId): Gates {
+    const g = this.head.gates[id] ?? []; if (typeof g[0] === 'number') {
+      const [at, n] = g as readonly [number, number], v = spread(new Uint8Array(this.file), this.start + at, n * 13), p = (i: number, k: number): number => v[k * n + i]!;
+      return { out: Array.from({ length: n }, (_, i): Gate => ({ a: { x: p(i, 0) / 100, y: p(i, 1) / 100, z: p(i, 2) / 100 }, from: p(i, 3), cell: `${p(i, 4)},${p(i, 5)},${p(i, 6)}` as CellId, b: { x: (p(i, 0) + p(i, 7)) / 100, y: (p(i, 1) + p(i, 8)) / 100, z: (p(i, 2) + p(i, 9)) / 100 }, to: p(i, 10), cost: p(i, 11) / 100, ...(p(i, 12) ? { drop: true as const } : {}) })) };
+    }
+    const p = (q: (number | string)[], i: number) => ({ x: Number(q[i]) / 100, y: Number(q[i + 1]) / 100, z: Number(q[i + 2]) / 100 }); return { out: (g as (number | string)[][]).map((q): Gate => ({ a: p(q, 0), from: Number(q[3]), cell: q[4] as CellId, b: p(q, 5), to: Number(q[8]), cost: Number(q[9]) / 100, ...(q[10] ? { drop: true as const } : {}) })) };
+  }
 }
