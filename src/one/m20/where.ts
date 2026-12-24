@@ -12,7 +12,8 @@ const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 export const LAST = new Doorway(V(0, ROAD, 0));
 export const LANE: Lane = { doors: [5, 4, 3, 2, 1, 0].map((i) => [V(faceAt(HOUSES[i]!.door), 0, HOUSES[i]!.door), V(frontAt(FRONTS[i]!.door), 0, FRONTS[i]!.door)] as const), end: V(-187.6, 0, -198.4) };
 const first = LANE.doors[0]![0];
-export const LAST_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(-186.2, 0.03, -162), facing: PI }, door: { at: V(first.x + 1.3, 0.03, first.z), facing: -PI / 2 }, end: { at: V(-188, 0.03, -196.4), facing: PI } };
+/** (he begins inside the street: across its south end, at z -166, stands the board wall of src/districts/last-stair/plan.ts) */
+export const LAST_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(-186.4, 0.03, -167.2), facing: PI }, door: { at: V(first.x + 1.3, 0.03, first.z), facing: -PI / 2 }, end: { at: V(-188, 0.03, -196.4), facing: PI } };
 
 /** the stair: up from north to south, its windows (+x) look west */ export const STAIRS = new Doorway(V(69.2, 450, 117), PI);
 /** m from the tower's middle to the roof's, and the slice it stands on: the highest */ const OUT = (TOWER.inner + TOWER.outer) / 2, SLICE = (21.5 * 2 * PI) / TOWER.slices;
