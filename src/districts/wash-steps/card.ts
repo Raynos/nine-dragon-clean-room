@@ -10,7 +10,7 @@ const spot = (x: number, z: number, facing: number, y = Y): Mark => ({ at: { x, 
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 const out = (x: number, z1: number, z0: number): (readonly [number, number])[] => [[bank(z1) - .4, z1 + .4], [x - .4, z1 + .4], [x - .4, z0 - .4], [bank(z0) - .4, z0 - .4]];
 export const card: Card = {
-  id: 'wash-steps', partOf: 'riverside', number: 10, name: 'Riverside', stops: { stop: 'Wash Steps' },
+  id: 'wash-steps', partOf: 'riverside', number: 10, name: 'Riverside', open: true, stops: { stop: 'Wash Steps' },
   box: box(STAGE.x0 - .4, -21, 59, 82, NORTH - 2, SOUTH),
   // (the paving and the stage; the river between is the boat builders')
   // (with what stands out over the river: on the stage he was in Riverside, and the ferryman had no ash for him)

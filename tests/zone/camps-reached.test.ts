@@ -38,8 +38,9 @@ for (const card of open) test(`${card.id}: he gets to each of its camps on foot`
  *  Under the Last Roof: the stove on the eighth floor, up by belts, boards and rams (tests/districts/last-roof.test.ts goes there with the real body, tools/walks/last-roof.mjs by keys).
  *  Kite makers: the yard's roof, up over the boards beside it (tools/walks/kite-makers.mjs, climb).
  *  The Mill Roofs: the pigeons' lofts, down the iron stair (tools/walks/mill-roofs.mjs, round).
- *  Engine Row: the deck, by the board lift (tests/districts/engine-row.test.ts, tools/walks/engine-row.mjs) */
-const LAID: readonly string[] = ['first-station.pipe, place 2', /* (tests/districts/letter-walk.test.ts) */ 'letter-walk.letter, place 1', 'letter-walk.letter, place 2', 'kite-roofs.kite, place 2', 'goodnight-bridge.robe, place 1', 'engine-row.pin, place 2', 'kite-makers.tail, place 2', 'last-roof.coal, place 1', 'last-roof.coal, place 2', 'mill-roofs.corn, place 2', ...Array.from({ length: 8 }, (_, i) => `kite-roofs.warning, place ${i + 1}`)];
+ *  Engine Row: the deck, by the board lift (tests/districts/engine-row.test.ts, tools/walks/engine-row.mjs).
+ *  The washers' bank: the top of the drying tower, up its winding steps (tools/walks/wash-steps.mjs, tower and work) */
+const LAID: readonly string[] = ['first-station.pipe, place 2', /* (tests/districts/letter-walk.test.ts) */ 'letter-walk.letter, place 1', 'letter-walk.letter, place 2', 'kite-roofs.kite, place 2', 'goodnight-bridge.robe, place 1', 'engine-row.pin, place 2', 'kite-makers.tail, place 2', 'last-roof.coal, place 1', 'last-roof.coal, place 2', 'mill-roofs.corn, place 2', 'wash-steps.dry, place 2', ...Array.from({ length: 8 }, (_, i) => `kite-roofs.warning, place ${i + 1}`)];
 /** the districts he can be in: each place of a contract that is no fight is on the way too, and near enough to use */
 for (const card of open) test(`${card.id}: he gets to every place of its other contracts`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;
