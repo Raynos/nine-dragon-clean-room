@@ -20,6 +20,7 @@ const D = {
 const BY = {
   tea: ['the tea terraces', [229.6, 404.1, 6.4]], gold: ['the cliff street', [-149.6, 325.2, -179]], gorge: ['the gorge stairs', [-80.4, 206.6, -177.4]], west: ['the low road, west', [4, 64.1, 59]], east: ['the low road, east', [56, 64, 85.6]], low: ['the low bridge', [-70, 160.1, -0.7]],
   brass: ['the brass yard', [-153.4, 110, 51.6]], arches: ['the arches', [-196.4, 110.1, 198]], north: ['the north road', [-106.5, 250.2, -137.9]], dam: ['the dam', [-4, 250.2, -235.3]], stair: ['the tower stair', [66, 226.1, 78.6]], bank: ['the river\'s bank', [-49.9, 64, -4]], lift: ['the dyers\' lift', [-38, 64.1, 94.8]],
+  lantern: ['Lantern Terrace', [-37, 250.1, 176]], birds: ['the bird market', [192.8, 124.1, 196]], galleries: ['the hanging galleries\' fourth storey', [156.9, 270.9, 109.7]], makers: ['the kite makers\' hall', [188.6, 395.1, -229]],
 };
 /** The 22 ways, and places on each that he passes when he goes it, all of them; `m`: so near */
 const WAYS = [
@@ -33,6 +34,7 @@ const WAYS = [
 /** The pieces: from which district, and then where to. The sixth is one trip over what the round leaves out: the winding stair and the dyers' lift, down and up */
 const PIECES = {
   first: [1, 21, 24, 18, 20, 'tea', 23, 22], second: [22, 16, 'gold', 'gorge', 8, 6, 15, 19, 17], third: [17, 4, 'west', 10, 'east', 5, 11, 12, 13], fourth: [13, 7, 'low', 9, 'brass', 11, 'arches', 2, 3], fifth: [3, 'north', 'dam', 24, 21, 'stair', 14, 1], sixth: [13, 'bank', 'lift', 14, 11],
+  /* the upper half as a stranger sees it, in two halves: from the square to the bird market, and from Station Road over the heights */ upper: [1, 'lantern', 21, 'galleries', 'birds', 24], heights: [24, 18, 'makers', 20, 'tea', 19, 15],
   /* the end of the second alone, for a mend there */ sparrow: [15, 19, 17],
 };
 const place = (id) => { const [name, [x, y, z]] = D[id] ?? BY[id]; return { id, name, at: { x, y, z }, street: !D[id] }; };
