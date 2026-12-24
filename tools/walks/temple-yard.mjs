@@ -25,7 +25,7 @@ export default [
     // (nothing unseen holds him in the free city: a railing holds whoever walks, and whoever leaps over it comes down under his umbrella)
     for (const [what, x, z, tx, tz] of [['the rail by the gate', -149.6, 47.6, -145, 45.8], ['the north rim', -147.6, 53.4, -144, 48.4], ['the nose', -140, 60, -132, 56.6], ['the east rim', -146.6, 67.4, -140, 62.6], ['the east rim by the stalls', -155.4, 79.4, -150, 75.6], ['the south rim', -167, 92.4, -168.6, 100], ['the corner by the lift', -176.4, 88.2, -178.2, 95], ['the lane\'s end', -181.6, 91.6, -176, 95], ['the landing', -174.8, 91.6, -168, 95]]) {
       const turn = Math.atan2(tx - x, tz - z); await w.put([x, Y, z], turn, 600); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(2600); await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(400);
-      const v = await w.is(); w.check(`${what} holds whoever runs at it`, v.y > Y - .6 && v.hp > 0, w.text(v)); await w.leaps(`${what}`, [x, Y, z], turn, LOW - 3);
+      const v = await w.is(); w.check(`${what} holds whoever runs at it`, /* (or he has run into the lift, and it goes) */ (v.y > Y - .6 || Math.hypot(v.x - HEAD[0], v.z - HEAD[1]) < 2.1) && v.hp > 0, w.text(v)); await w.leaps(`${what}`, [x, Y, z], turn, LOW - 3);
     }
   }],
   ['fight', 160, (w) => w.gang('temple-yard.handles', [-161, Y, 71.6], 0.6, { men: 3 })],
