@@ -50,6 +50,11 @@ interface Chip {
   backend: { isWebGPUBackend?: boolean; device?: { queue: { writeBuffer(to: unknown, at: number, from: THREE.TypedArray): void } }; get(a: object): { buffer?: unknown } };
   _attributes?: { has(a: object): boolean; get(a: object): { version?: number } } | null;
 }
+/** three's own `translate` goes through a matrix, for the slopes as well, which a move does not change: 0.2 s for the city's 470 cells while he waits */
+export function moves(g: THREE.BufferGeometry, [x, y, z]: readonly [number, number, number]): void {
+  const p = g.attributes.position as THREE.BufferAttribute; if (!(p.array instanceof Float32Array) || p.itemSize !== 3 || (p as unknown as { isInterleavedBufferAttribute?: boolean }).isInterleavedBufferAttribute) { g.translate(x, y, z); return; }
+  const a = p.array; for (let i = 0; i < a.length; i += 3) { a[i]! += x; a[i + 1]! += y; a[i + 2]! += z; } p.needsUpdate = true; g.boundingBox = null;
+}
 export class Whole {
   readonly mesh: Joined; private readonly rooms: ReadonlyMap<string, Room>; private readonly at = new Map<string, number>(); private chip: Chip | null = null;
   /** `rooms`: the most each piece ever takes */
@@ -64,7 +69,7 @@ export class Whole {
   add(id: string, g: THREE.BufferGeometry, at: readonly [number, number, number]): void {
     const room = this.rooms.get(id), { mesh } = this, had = this.at.get(id), bare = !g.index!.count; if (!room) { if (bare) return; throw new Error(`no room for ${id}`); }
     if (g.attributes.position!.count > room.vertices || g.index!.count > room.indices) throw new Error(`${id} has outgrown its room`);
-    if (!bare) { g.translate(...at); g.computeBoundingSphere(); } const ball = bare ? new THREE.Sphere() : g.boundingSphere!.clone();
+    if (!bare) { moves(g, at); g.computeBoundingSphere(); } const ball = bare ? new THREE.Sphere() : g.boundingSphere!.clone();
     if (had === undefined) {
       if (this.chip) throw new Error(`${id} comes too late: nothing new goes in once the page's copy is gone`);
       const slot = mesh.addGeometry(g, room.vertices, room.indices); mesh.setMatrixAt(mesh.addInstance(slot), NONE); this.at.set(id, slot);

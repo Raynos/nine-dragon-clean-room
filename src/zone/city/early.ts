@@ -3,7 +3,7 @@
 import now from '../../../pages/city/now.json';
 import places from '../../../pages/city/places.json';
 import { builtCity, fetchCity, type Packed } from '../../page/city-file';
-import { FIRST, away, CARDS, codeOf, EVERY, whose } from './district';
+import { FIRST, away, CARDS, codeOf, EVERY, whose, hidden } from './district';
 import { folder, landFile, raisedIn, waysFile } from './files';
 import { firstAt, MARKS } from './marks';
 import { roofsOf, standing, thingsOf, type RoofRow } from './roofs';
@@ -20,7 +20,7 @@ const begins = async (): Promise<Begun> => {
 /** What stands round him when he comes in: his own district first, then whoever else is waited for (dress.ts). Their shapes are drawn in a worker, which needs no graphics
  *  chip, and it was what he waited for longest: 3.3 of 9 s */
 function draws(told: Coming): void {
-  const at = firstAt('start', told) ?? MARKS.start?.at; if (!at) return; const own = whose(at, null), all = CARDS.filter((c) => c.open && (c === own || away(at, c.box) < FIRST)).sort((a, b) => Number(b === own) - Number(a === own) || away(at, a.box) - away(at, b.box));
+  const at = firstAt('start', told) ?? MARKS.start?.at; if (!at) return; const own = whose(at, null), all = CARDS.filter((c) => c.open && (c === own || (away(at, c.box) < FIRST && !hidden(c, at)))).sort((a, b) => Number(b === own) - Number(a === own) || away(at, a.box) - away(at, b.box));
   for (const { id } of all) { void codeOf(id).catch(() => undefined); if (hasShapes(id)) void shapesOf(id, { phone: told.phone }).catch(() => undefined); /* (whoever needs them asks again, and hears of it) */ }
 }
 export type Coming = Parameters<typeof firstAt>[1] & { phone: boolean };

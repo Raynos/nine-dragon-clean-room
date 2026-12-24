@@ -16,6 +16,9 @@ export async function bodiesOf(id: string): Promise<Solid[]> {
  *  Their middles, by the same tool, unseen/<city>/<id>.json: whoever changes what a district draws there runs it again */
 const GONE = import.meta.glob<readonly (readonly [number, number, number])[]>('./unseen/*/*.json', { eager: true, import: 'default' }), key = (...p: number[]): string => p.map((v) => +v.toFixed(2) || 0).join();
 const gone = new Set(Object.entries(GONE).flatMap(([f, list]) => (f.includes(`/${now.city}/`) ? list.map((p) => key(...p)) : [])));
-export const isUnseen = ({ x, y, z }: { x: number; y: number; z: number }): boolean => gone.has(key(x, y, z));
+// (asked for each of the city's pieces while it opens: a text for every one of them took half a second. So first by the metre it stands in, and the text only where one is gone)
+const metre = (x: number, y: number, z: number): number => ((Math.floor(x) + 2048) * 4096 + Math.floor(y) + 2048) * 4096 + Math.floor(z) + 2048, EDGE = [-0.006, 0.006];
+const near = new Set<number>(); for (const k of gone) { const [x, y, z] = k.split(',').map(Number); for (const a of EDGE) for (const b of EDGE) for (const c of EDGE) near.add(metre(x + a, y + b, z + c)); }
+export const isUnseen = ({ x, y, z }: { x: number; y: number; z: number }): boolean => near.has(metre(x, y, z)) && gone.has(key(x, y, z));
 /** the city's solid pieces, with those that nobody sees marked */
 export function hollows(solids: Solid[]): Solid[] { for (const b of solids) if (isUnseen(b)) b.hollow = true; return solids; }

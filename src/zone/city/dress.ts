@@ -34,7 +34,7 @@ import type { District } from '../../look/light/power';
 import { circuitAt, slot, streetsOf } from './streets';
 import { candleLamps, candles, type Candles } from '../../look/things/candles';
 import { Beside } from './beside';
-import { CARDS, FAR, FENCE, NEAR, FIRST, away, codeOf, forgetsLook, inside, looksNow, looksOf, seen, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
+import { CARDS, FAR, FENCE, NEAR, FIRST, away, codeOf, forgetsLook, hidden, inside, looksNow, looksOf, seen, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
 import { gatesOf } from './gates';
 import { TILE, cutIn, drawnNow, forgetsShapes, hasShapes, shapesOf } from './shapes';
 import { Loose, forgets, undresses } from './forgets';
@@ -161,12 +161,12 @@ export class Dress {
   }
   /** the one he waits for when he is put there: the district he stands in, or else the nearest */
   first(at: Vec): Card | undefined { const own = whose(at, null, CARDS); return own && this.cards.includes(own) ? own : this.cards.filter((c) => c.id !== GATES && away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; }
-  /** Before he is put to a spot: the district he stands in is in, and whatever stands right beside it. The rest come once the cover has gone, as they do on foot, the nearest first: till then the city's own front stands there */
+  /** Before he is put to a spot: the district he stands in is in, and whatever stands right beside it and can be seen from there (the hall under the square can't: half a second). The rest come once the cover has gone, as they do on foot, the nearest first: till then the city's own front stands there */
   async round(at: Vec): Promise<void> {
     this.to = { x: at.x, y: at.y, z: at.z }; this.till = this.seconds + 60;
-    const far = (c: Card): number => away(at, c.box), near = this.cards.filter((c) => far(c) < NEAR).sort((a, b) => far(a) - far(b)), first = this.first(at);
-    /* (their shapes all at once, each in a worker: put in they still are one after the other) */ for (const c of near) if ((c === first || far(c) < FIRST) && !this.all.has(c.id) && hasShapes(c.id)) void shapesOf(c.id, { phone: this.city.phone }).catch(() => undefined);
-    for (const c of near) if (c === first || c.id === GATES || far(c) < FIRST) { await this.coming.get(c.id); const is = this.all.get(c.id); if (!is || (is === 'broken' && this.again.waits(c.id))) await this.comes(c, false); else if (typeof is !== 'string' && is.entering) this.enters(is, is.entering, true); }
+    const far = (c: Card): number => away(at, c.box), near = this.cards.filter((c) => far(c) < NEAR).sort((a, b) => far(a) - far(b)), first = this.first(at), waits = (c: Card): boolean => c === first || (far(c) < FIRST && !hidden(c, at));
+    /* (their shapes all at once, each in a worker: put in they still are one after the other) */ for (const c of near) if (waits(c) && !this.all.has(c.id) && hasShapes(c.id)) void shapesOf(c.id, { phone: this.city.phone }).catch(() => undefined);
+    for (const c of near) if (c.id === GATES || waits(c)) { await this.coming.get(c.id); const is = this.all.get(c.id); if (!is || (is === 'broken' && this.again.waits(c.id))) await this.comes(c, false); else if (typeof is !== 'string' && is.entering) this.enters(is, is.entering, true); }
   }
   private readonly coming = new Map<string, Promise<void>>(); private readonly again = new Again();
   private comes(card: Card, slowly = true): Promise<void> { const p = this.brings(card, slowly).finally(() => { this.coming.delete(card.id); }); this.coming.set(card.id, p); return p; }

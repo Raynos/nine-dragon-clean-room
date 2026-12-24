@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
-import { inOrder, Whole } from '../../src/draw/whole';
+import { inOrder, Whole, moves } from '../../src/draw/whole';
 import type { CellId } from '../../src/core/space';
 import { FarView } from '../../src/far/far';
 
@@ -52,4 +52,9 @@ it('the view from afar makes every cell once, near ones hidden, and forgets none
   v.isNear('1,0,0', true); const at = { x: 0, y: 0, z: 0 }; expect(v.counts.missing).toBe(ids.length); for (let n = 0; n < 5; n++) v.look(at); expect(made).toEqual(ids); expect(v.counts.missing).toBe(0);
   expect(on.get('1,0,0')).toBe(false); expect(on.get('2,0,0')).toBe(true); v.isNear('1,0,0', false); expect(on.get('1,0,0')).toBe(true); expect(made.length).toBe(5);
   v.again('3,0,0'); expect(on.get('3,0,0')).toBe(false); v.look(at); expect(on.get('3,0,0')).toBe(true); expect(made.length).toBe(6);
+});
+
+it('moves a piece as three.js does, slopes and all', () => {
+  const a = new THREE.SphereGeometry(2, 9, 7), b = a.clone(); a.translate(12.5, -300.25, 7); b.computeBoundingBox(); moves(b, [12.5, -300.25, 7]);
+  expect([...b.attributes.position!.array]).toEqual([...a.attributes.position!.array]); a.attributes.normal!.array.forEach((v, i) => { expect(b.attributes.normal!.array[i]).toBeCloseTo(v, 5); }); expect(b.boundingBox).toBeNull();
 });
