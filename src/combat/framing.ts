@@ -23,6 +23,8 @@ const TOP = 2 * (M.bodyRadius + M.bodyHalfHeight);
  */
 const SWING = { off: [0.34, 0.6, 0.9, 1.2, 1.45], turn: 0.3, most: 9, beside: 0.08, aside: 0.5, hold: 0.25 } as const;
 const SAME = { boom: 0.85, level: 0.6, line: 0.35, ahead: 0.2, walks: 0.4, every: 0.05, push: 60, swing: 0.4, follow: 6 } as const;
+/** A duel with no room behind him: from so short an arm (m), and all of it so much shorter, the lens hangs this much higher (m), and tilts down (rad); how fast it goes up and down again (1/s) */
+const TIGHT = { arm: 2.1, over: 0.8, rise: 0.8, tilt: -0.16, up: 9, down: 2 } as const;
 /** a wide picture: behind his shoulder, with the skyline in its upper third. An upright one is narrow, and shows both of them from there only if it stands further off */
 const WIDE = { ...SAME, far: 1, rise: -0.58, pitch: -0.14, off: [0.35, 0.48, 0.6], turn: 0.12, most: 0.55, beside: 2, aside: 0.3, hold: 0.15, between: 0.3, middle: 0.42, front: 0.7 } as const;
 const TALL = { ...SAME, ...SWING, far: 1.12, rise: -0.5, pitch: -0.1, between: 0.38, middle: 0.52, front: 0.1 } as const;
@@ -70,6 +72,8 @@ export class Framing {
   private readonly climb = new Glide();
   private get over(): number { return this.climb.x; }
   private readonly tilt = new Glide();
+  /** how short a duel's arm has been cut by what is at his back, 0 to 1 */
+  private tight = 0;
   private boom: number = FRAME.boom;
   private upFor = 0;
   private side = 0;
@@ -134,7 +138,9 @@ export class Framing {
     const air = fight.fighter.airTarget;
     const lead = air ? clamp((air.pos.y - feet.y + Math.max(0, air.vel.y) * 0.1) * 0.35, 0, 0.8) : 0;
     this.lift = damp(this.lift, lead, air ? 10 : 6, dt);
-    shot.rise = this.rise * this.on + this.over + this.lift;
+    // (a duel's lens hangs low, for their feet. With a wall or the ropes at his back it is so near to him there that only his legs are in the picture: then it looks over his shoulder)
+    const short = foe && this.duel ? clamp((TIGHT.arm - cam.arm) / TIGHT.over, 0, 1) : 0; this.tight = damp(this.tight, short, short > this.tight ? TIGHT.up : TIGHT.down, dt);
+    shot.rise = this.rise * this.on + this.over + this.lift + TIGHT.rise * this.tight;
     // (up there with the arm still short, as when the bow is put away, it would look straight down on a hat)
     shot.haste = this.over > 0.3 ? FRAME.haste : 1;
     // (and where the arm is short it comes in over his head: a step beside him and that near, he is out of the picture at its side)
@@ -153,7 +159,7 @@ export class Framing {
     // (the look down comes with the climb, or it looks at the sky on the way)
     // (and with a wall at his back, where the arm is short and the lens is over his hat, it looks down as far as it must to have him in the picture)
     const him = foe && !this.duel ? this.down(feet) - cam.pitch : Infinity, least = foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt;
-    shot.tilt = this.tilt.from(shot.tilt).to(Math.min(least, him), him < least || this.over > 0.3 ? FRAME.up : FRAME.ease, dt, FRAME.turnPush);
+    shot.tilt = this.tilt.from(shot.tilt).to(Math.min(least, him) + (foe ? TIGHT.tilt * this.tight : 0), him < least || this.over > 0.3 ? FRAME.up : FRAME.ease, dt, FRAME.turnPush);
     if (dt <= 0) return;
     const { stuck } = this, on = foe && (free || stuck) && this.turning, d = on ? angDiff(cam.yaw, this.wantYaw) : 0, far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = stuck ? (this.lose ? FRAME.turnLost : FRAME.turnStuck) * Math.min(1, FRAME.stuck / Math.max(cam.arm, 0.1)) : FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far;
     this.rate = spin(this.rate, d, this.duel || late ? max : Math.min(max, FRAME.sweep / Math.max(cam.arm, 0.1)), dt, stuck ? 2 * FRAME.turnDrop : !free ? FRAME.turnDrop : this.duel ? this.own.push : FRAME.turnPush);
