@@ -23,8 +23,8 @@ import { zone } from './zone';
 /** as the hall hangs them; the one half of the great sign that still burns is lit again here, for the worker sends names and places only */
 const painted = (all: readonly { name: string; at: Print['at'] }[]): Print[] => all.map(({ name, at }) => ({ name: name as PrintName, at, ...(name === 'market' ? { burns: 1 } : {}) }));
 
-/** The mission that is fought in it. Until it is over the stalls can break, the roofs come down and the grille shuts: then all of it is drawn here and not in the worker, for what changes has to be at hand */
-const FOUGHT = 'm1';
+/** The missions that are fought in it, and what is over before each. Then the stalls can break, the roofs come down and the grille shuts: so all of it is drawn here and not in the worker, for what changes has to be at hand */
+const FOUGHT: readonly { mission: string; after?: string }[] = [{ mission: 'm1' }, { mission: 'm19', after: 'm18' }];
 async function breaks(phone: boolean): Promise<Looks> {
   const m = await marketBetween(false, !isUp()); hall(m, { city: true, breaks: true, down: CARDS.some((c) => c.id === 'the-well' && !!c.spots['stair-head']) });
   colours(m.look.shapes.peace!, m.lamps); hanging(m.look.green); m.look.awnings.dyed([.6, .47, .42]);
@@ -50,7 +50,7 @@ async function breaks(phone: boolean): Promise<Looks> {
   };
 }
 export const load = async ({ phone, done }: Asked = { phone: false }): Promise<Looks> => {
-  if (done && !done(FOUGHT)) return breaks(phone);
+  if (done && FOUGHT.some((f) => !done(f.mission) && (!f.after || done(f.after)))) return breaks(phone);
   // (the art and the signs are fetched while the worker draws)
   const drawn = shapesOf(card.id, { phone }), [{ look, lamps, solids, ground }, { things, feet, shade, kept }] = await Promise.all([drawn, laid(drawn.then((d) => painted(d.prints)))]), steam = new Steam(lamps, LIES);
   // (what lies on a stall is there only if that stall stands so)

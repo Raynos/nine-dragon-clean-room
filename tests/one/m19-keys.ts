@@ -1,0 +1,25 @@
+// Mission 19 in the running city, by real key events: for the walk tools/walks/the-last-day.mjs, which brings this module into the page. He fights whoever is near him, and
+// when nobody is he goes where he is led: to Mrs Fong's table, and from wheel to wheel with his hands on each. No test is in here.
+import { byKeys, type Now, type Plays, type Where } from './by-keys';
+import { fights, plain } from './m12-hands';
+
+const bots = new WeakMap<Now, () => void>();
+interface City { visit: { quests: { done(id: string): boolean; on(id: string): unknown }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } } }
+/** (it is not whole yet: after its last beat the save says `over`, and the quest is still on) */
+const where: Where = () => { const { visit } = (window as unknown as { one: City }).one, id = visit.file.mine.live.get('beat')?.at.m19 ?? '', over = visit.quests.done('m19') || id === 'over'; return { id, on: !!id && !over, over }; };
+/** m: nearer than this somebody of hers is answered first, and a wheel can wait. In water he has to come this near himself */
+const NEAR = 5.5, SEEKS: readonly string[] = ['blades'];
+
+export const hands19: Plays = {
+  begins() { /* (a hand of his own for every beat: byKeys) */ },
+  acts(n) {
+    const { g, p } = n, h = g.hero.pos; if (p.hands === 'none') return;
+    const men = g.fight.foes.filter((f) => f.alive && f.awake && !f.yielded && Math.abs(f.pos.y - h.y) < 3), near = men.some((f) => Math.hypot(f.pos.x - h.x, f.pos.z - h.z) < NEAR);
+    // (while his hands are on a wheel nobody pulls them off it but a hit)
+    if (p.prompt?.hold && !men.some((f) => Math.hypot(f.pos.x - h.x, f.pos.z - h.z) < 2.6)) { plain(n); return; }
+    if (men.length && (near || SEEKS.includes(n.id) || !(p as { to?: unknown }).to)) { let b = bots.get(n); if (!b) bots.set(n, (b = fights(n, 'm19'))); if (n.hand.isHeld('interact')) n.hand.release('interact'); b(); return; }
+    plain(n, true);
+  },
+};
+/** in the page */
+export const plays = () => byKeys(hands19, where);

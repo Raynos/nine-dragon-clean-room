@@ -13,6 +13,7 @@ import { marketCrowd, type Market } from '../crowds';
 import { FONG } from '../folk';
 import { flat, once } from '../m2/talks';
 import { PUBLIC } from '../m4/folk';
+import type { Doorway } from '../m3/where';
 import type { Goes } from '../plain';
 import { headed, Standing } from '../standing';
 import { Blades, type Breaks } from './blades';
@@ -28,7 +29,7 @@ export const SEATS = {
 class Backs extends Standing { back = 0; override tick(dt: number): void { super.tick(dt); if (this.back && this.pos.z < SEATS.gone) { const side = this.pos.x < SEATS.fong.x ? 3.5 : 6; this.pos.x += Math.sign(side - this.pos.x) * Math.min(0.5 * dt, Math.abs(side - this.pos.x)); this.pos.z += this.back * dt; this.st.vel = { x: 0, y: 0, z: this.back }; } } }
 
 /** her tea: a round table with a cloth, a stool, the pot and the cup */
-function tea(): THREE.Object3D {
+export function tea(): THREE.Object3D {
   const g = new THREE.Group(), m = (color: number, roughness = 0.8): THREE.MeshStandardNodeMaterial => new THREE.MeshStandardNodeMaterial({ color, roughness }), put = (geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number): void => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); };
   const cloth = m(0x8c2f28), wood = m(0x4a2f1c, 0.6), china = m(0xd9d6c8, 0.25), t = SEATS.table, f = SEATS.fong; put(new THREE.CylinderGeometry(0.42, 0.42, 0.03, 32), cloth, t.x, 0.73, t.z); put(new THREE.CylinderGeometry(0.42, 0.46, 0.2, 32, 1, true), Object.assign(m(0x7a2822), { side: THREE.DoubleSide }), t.x, 0.64, t.z); put(new THREE.CylinderGeometry(0.04, 0.05, 0.6, 14), wood, t.x, 0.3, t.z); put(new THREE.CylinderGeometry(0.2, 0.24, 0.03, 20), wood, t.x, 0.015, t.z);
   put(new THREE.CylinderGeometry(0.19, 0.19, 0.04, 24), wood, f.x, 0.44, f.z); for (let i = 0; i < 4; i++) put(new THREE.CylinderGeometry(0.016, 0.02, 0.42, 8), wood, f.x + Math.cos(i * PI / 2 + 0.8) * 0.14, 0.21, f.z + Math.sin(i * PI / 2 + 0.8) * 0.14);
@@ -38,6 +39,8 @@ export const marketAgain: BuildPlace = async (drift) => {
   const m = await market(drift), t = SEATS.table; return { ...m, things: [...(m.things ?? []), tea()], ground: { ...m.ground, solids: [...m.ground.solids, { tone: 'wall' as const, x: t.x, y: 0.37, z: t.z, hx: 0.36, hy: 0.37, hz: 0.36 }] }, marks: { ...m.marks, start: m.marks.stair!, tea: { at: V(t.x, 0.05, SEATS.fong.z - SEATS.talks), facing: 0 } } };
 };
 
+/** where the market lies in the city, by the game of the place. Not there: at zero, on a page of its own */
+export const marketIn = new WeakMap<object, Doorway>();
 /** who is in it for all three parts of the mission that are played here */
 class Folk implements Extra {
   readonly fong: Standing; readonly fish: Standing; readonly six: Backs[]; readonly smash = new Smash(); crowd: Market | null = null;
@@ -66,7 +69,7 @@ const nods = (game: Game): void => { const { fish } = folkOf(game); fish.st.acti
 /** Four of the ten */
 export const blades: Beat = ({ game, fresh, tries }) => {
   const folk = folkOf(game), { fight } = game; if (fresh || tries) game.put('start'); folk.begins(); for (let i = 0; i < PLAN.stalls.length; i++) game.show(`stall ${i + 1}`, 'whole'); for (const r of PLAN.roofs) game.show(`roof ${r.id}`, 'up'); game.show('tank', 'whole'); game.show('grille', 'up');
-  const rules = new Blades(fight, { things: [...PLAN.stalls.map((q) => ({ id: q.id, at: q.at, hx: q.hx, hz: q.hz })), SEATS.tank], comes: SEATS.comes, level: LEVEL }); let end = -1, nod = -1;
+  const rules = new Blades(fight, { things: [...PLAN.stalls.map((q) => ({ id: q.id, at: q.at, hx: q.hx, hz: q.hz })), SEATS.tank], comes: SEATS.comes, level: LEVEL, door: marketIn.get(game) }); let end = -1, nod = -1;
   rules.on((e) => {
     if (e.type === 'breaks') { const i = rules.things.indexOf(e.thing); game.show(e.thing.id === 'tank' ? 'tank' : `stall ${i + 1}`, 'broken'); game.sound('stall', e.thing.at); if (e.thing.id === 'tank') { folk.fish.st.contact = undefined; game.sound('water_runs', e.thing.at); } else folk.smash.wood(e.thing.at, { x: e.dx, z: e.dz }, e.thing.hx, e.thing.hz, 0, i === 5 ? 'fish' : i === 4 ? 'greens' : undefined); }
     if (e.type === 'leave') { end = 0; for (const s of folk.six) s.back = SEATS.back; }

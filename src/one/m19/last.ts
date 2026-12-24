@@ -39,7 +39,7 @@ class Streets implements Extra {
   comes(): void { if (this.on) return; this.on = true; for (const [i, s] of this.people.entries()) { s.hide(false); const p = spot(i); s.put(p.x, p.z, PI / 2); s.looks = () => (hallOf(this.game).fong.pos); } }
   private lays(): void {
     const { o } = this; for (let i = 0; i < LAST.queue.n; i++) { const p = spot(i); o.position.set(p.x + 0.34 + (i === LAST.queue.n - 1 ? this.moved * LAST.foot : 0), this.on ? 0 : -40, p.z - 0.24); o.rotation.set(0, i, 0); o.updateMatrix(); this.cans.setMatrixAt(i, o.matrix); }
-    if (this.held) { this.held.updateWorldMatrix(true, false); o.position.setFromMatrixPosition(this.held.matrixWorld); o.position.y -= 0.13; } else o.position.y = -40; o.rotation.set(0, 0, 0); o.updateMatrix(); this.cans.setMatrixAt(LAST.queue.n, o.matrix); this.cans.instanceMatrix.needsUpdate = true;
+    if (this.held) { this.held.updateWorldMatrix(true, false); o.position.setFromMatrixPosition(this.held.matrixWorld); o.position.y -= 0.13; this.cans.parent?.worldToLocal(o.position); } else o.position.y = -40; o.rotation.set(0, 0, 0); o.updateMatrix(); this.cans.setMatrixAt(LAST.queue.n, o.matrix); this.cans.instanceMatrix.needsUpdate = true;
   }
   tick(dt: number): void { for (const s of this.people) s.tick(dt); }
   draw(dt: number): void {
@@ -54,7 +54,7 @@ const still = (game: Game, more: Partial<HeroState>): HeroState => ({ pos: { ...
 const turnsTo = (game: Game, at: Vec, dt: number): void => { const { hero } = game, to = Math.atan2(at.x - hero.pos.x, at.z - hero.pos.z), off = Math.atan2(Math.sin(to - hero.facing), Math.cos(to - hero.facing)); hero.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); };
 /** the hall as this part of it begins: five wheels open, the lamps on, and she at the sixth */
 function sets(game: Game): { fong: Standing; streets: Streets } {
-  const hall = hallOf(game), { fong } = hall, streets = streetsOf(game); hall.lampsOut(false); hall.open = 5; for (let i = 0; i < 5; i++) TURN[i] = 1; TURN[5] = 0; for (const p of hall.works.steam) p.kill(); hall.works.flood.rise('hall', 0, VALVES.falls);
+  const hall = hallOf(game), { fong } = hall, streets = streetsOf(game); hall.lampsOut(false); hall.open = 5; for (let i = 0; i < 5; i++) TURN[i] = 1; TURN[5] = 0; for (const p of hall.works.steam) p.kill(); hall.works.rises(0, VALVES.falls);
   streets.comes(); return { fong, streets };
 }
 const stands = (fong: Standing): void => { fong.put(LAST.her.x, LAST.her.z, PI); fong.st.contact = { weight: 1, right: RIM(false) }; fong.looks = null; };

@@ -7,6 +7,9 @@
 // The next pair does not wait for the wheels: whoever only fights has steam, water and the dark all at once in the end.
 // She strolls along the wall behind her own people. She is nobody to fight: Tao does not swing at her, and if the player tries, he pulls it.
 //
+// The hall has metres of its own: where it lies in the city, `door` says (nothing said: at zero). The fight, the steam, the water and the men are the city's; `at`, the wheels and
+// Mrs Fong's own place are the hall's.
+//
 //   const v = new Valves(fight, { pair: 0, open: 0, level });     v.tick(hand) once a tick, after the fight's own;  v.state: 'on', 'won', 'lost'
 import { OWN } from '../../foes/kinds';
 import type { Look } from '../../actors/mover';
@@ -17,10 +20,12 @@ import type { Vec } from '../../core/hook';
 import { angDiff } from '../../core/rng';
 import type { Foe } from '../../foes/foe';
 import type { OwnKind } from '../../foes/mind';
+import type { Nav } from '../../foes/nav';
 import { Flood } from '../../kit/flood';
 import { foesOf, Hazards, heroOf, Steam, type Body, type Cue } from '../../kit/hazards';
 import { M } from '../../metrics';
 import type { MoveLayer } from '../../moves/layer';
+import { Doorway } from '../m3/where';
 
 const DT = M.tick, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 /** the hall: x along the wall of pipes, which is at -z; the market is behind +z */
@@ -62,24 +67,30 @@ class Pulls implements MoveLayer {
 
 /** What is in the hall for good: the pipes that blow, and the water on its floor. One for all three pairs, so that nothing jumps between two of them */
 export class Works {
-  readonly flood = new Flood([{ id: 'hall', x0: -HALL.hx, x1: HALL.hx, z0: HALL.z0 - 0.4, z1: HALL.z1, floor: 0, top: 0 }]);
-  readonly steam: Steam[] = HALL.pipes.map((x) => new Steam({ from: V(x, HALL.mouth, HALL.z0), dir: V(0, 0, 1), len: HALL.blows, r: 0.7 })); readonly hazards = new Hazards(this.steam);
+  readonly flood: Flood; readonly steam: Steam[]; readonly hazards: Hazards;
+  constructor(readonly door = new Doorway()) {
+    const a = door.to(-HALL.hx, 0, HALL.z0 - 0.4), b = door.to(HALL.hx, 0, HALL.z1), { x, z } = door.dir(0, 1);
+    this.flood = new Flood([{ id: 'hall', x0: Math.min(a.x, b.x), x1: Math.max(a.x, b.x), z0: Math.min(a.z, b.z), z1: Math.max(a.z, b.z), floor: door.at.y, top: door.at.y }]);
+    this.steam = HALL.pipes.map((p) => new Steam({ from: door.to(p, HALL.mouth, HALL.z0), dir: V(x, 0, z), len: HALL.blows, r: 0.7 })); this.hazards = new Hazards(this.steam);
+  }
+  /** the water goes that high over the floor (m), at so much a second */
+  rises(to: number, speed: number): void { this.flood.rise('hall', this.door.at.y + to, speed); }
 }
 export class Valves {
   state: 'on' | 'won' | 'lost' = 'on';
   /** how many wheels are open, from the first on */ open: number;
   /** what she has turned on just now: this pair's, and whatever he has left her of those before */ readonly tricks = new Set<Trick>();
   /** the wheel he has his hands on, and for how long (s) */ turning: { wheel: number; t: number } | null = null;
-  readonly men: Foe[] = []; readonly flood: Flood; readonly hazards: Hazards; readonly steam: Steam[];
+  readonly men: Foe[] = []; readonly flood: Flood; readonly hazards: Hazards; readonly steam: Steam[]; readonly works: Works; private readonly door: Doorway;
   /** where she is, and which way she goes */ readonly fong = { pos: V(HALL.wheels[5], 0, HALL.z0 + 1.1), way: -1 };
   /** he pulled a blow at her so long ago (s) */ pulled = Infinity;
   private t = 0; private next: number = VALVES.first; private freed = true; private gone = false; private readonly before: MoveLayer | null; private readonly layer: Pulls; private readonly ears: ((e: ValveEvent) => void)[] = [];
-  constructor(readonly fight: Fight, readonly o: { /** which of the three pairs */ pair: 0 | 1 | 2; /** how many wheels were open as it came */ open?: number; level: number; works?: Works }) {
-    this.open = o.open ?? PAIRS[o.pair].wheels[0]!; const works = o.works ?? new Works();
-    this.flood = works.flood; this.steam = works.steam; this.hazards = works.hazards; for (const p of this.steam) p.kill(); this.flood.rise('hall', o.pair > 0 && this.open < 4 ? VALVES.shin : 0, o.pair > 1 ? 9 : VALVES.rises);
+  constructor(readonly fight: Fight, readonly o: { /** which of the three pairs */ pair: 0 | 1 | 2; /** how many wheels were open as it came */ open?: number; level: number; works?: Works; /** the ways in the hall, where the city's own don't know its floor */ nav?: Nav }) {
+    this.open = o.open ?? PAIRS[o.pair].wheels[0]!; const works = (this.works = o.works ?? new Works()), door = (this.door = works.door);
+    this.flood = works.flood; this.steam = works.steam; this.hazards = works.hazards; for (const p of this.steam) p.kill(); works.rises(o.pair > 0 && this.open < 4 ? VALVES.shin : 0, o.pair > 1 ? 9 : VALVES.rises);
     this.before = fight.moves; this.layer = new Pulls(this, fight.moves); fight.moves = this.layer;
     fight.on((e) => { if (!this.gone && e.type === 'hurt') this.breaks(); });
-    for (const at of HALL.comes) { const f = fight.spawn('cleaver_boy', o.level, at, { facing: Math.PI, committed: true, own: best(PAIRS[o.pair].kind) }); f.wake(); this.men.push(f); }
+    for (const at of HALL.comes) { const f = fight.spawn('cleaver_boy', o.level, door.to(at.x, at.y, at.z), { facing: Math.PI + door.out, committed: true, ...(o.nav ? { nav: o.nav } : {}), own: best(PAIRS[o.pair].kind) }); f.wake(); this.men.push(f); }
     for (const p of PAIRS.slice(0, o.pair)) if (this.open <= p.wheels.at(-1)!) this.tricks.add(p.trick); if (this.pair.trick !== 'dark') this.turns(this.pair, true);
   }
   get pair(): (typeof PAIRS)[number] { return PAIRS[this.o.pair]; }
@@ -88,19 +99,20 @@ export class Valves {
   private say(e: ValveEvent): void { for (const f of this.ears) f(e); }
   /** those of the pair who still stand */ get up(): Foe[] { return this.men.filter((f) => f.alive && f.open && !f.gone); }
   /** the wheel that can be turned now: always the next one, as far as this pair's */ get due(): number | null { const n = this.open; return this.state === 'on' && n <= this.pair.wheels.at(-1)! ? n : null; }
+  /** he, in the hall's metres */ private get him(): Vec { return this.door.from(this.fight.hero.pos); }
   /** where he stands to turn it */ at(wheel: number): Vec { return V(HALL.wheels[wheel]!, 0, HALL.z0 + 0.75); }
-  /** what his hands can do here */ get can(): number | null { const n = this.due; return n !== null && this.fight.hero.grounded && flat(this.fight.hero.pos, this.at(n)) < VALVES.near ? n : null; }
+  /** what his hands can do here */ get can(): number | null { const n = this.due; return n !== null && this.fight.hero.grounded && flat(this.him, this.at(n)) < VALVES.near ? n : null; }
   /** she stands before him, and nobody of hers is nearer */
   get atHer(): boolean {
-    const h = this.fight.hero, d = flat(h.pos, this.fong.pos), { near, wide } = VALVES.spared; if (d > near || Math.abs(angDiff(h.facing, Math.atan2(this.fong.pos.x - h.pos.x, this.fong.pos.z - h.pos.z))) > wide) return false;
-    return !this.up.some((f) => flat(f.pos, h.pos) < d + 0.6);
+    const h = this.him, d = flat(h, this.fong.pos), { near, wide } = VALVES.spared; if (d > near || Math.abs(angDiff(this.fight.hero.facing - this.door.out, Math.atan2(this.fong.pos.x - h.x, this.fong.pos.z - h.z))) > wide) return false;
+    return !this.up.some((f) => flat(f.pos, this.fight.hero.pos) < d + 0.6);
   }
   pulls(): void { if (this.pulled > 0.6) { this.pulled = 0; this.say({ type: 'pulled' }); } }
   /** a hit takes his hands off the wheel, and he has to take hold of it again */
   private breaks(): void { const w = this.turning; this.freed = false; if (w && w.t > 0) this.say({ type: 'broken', wheel: w.wheel }); this.turning = null; }
   private turns({ trick }: (typeof PAIRS)[number], on: boolean): void {
     if (this.tricks.has(trick) === on) return; if (on) this.tricks.add(trick); else this.tricks.delete(trick);
-    if (trick === 'water') this.flood.rise('hall', on ? VALVES.shin : 0, on ? VALVES.rises : VALVES.falls); if (trick === 'steam' && !on) for (const s of this.steam) s.kill();
+    if (trick === 'water') this.works.rises(on ? VALVES.shin : 0, on ? VALVES.rises : VALVES.falls); if (trick === 'steam' && !on) for (const s of this.steam) s.kill();
     this.say({ type: 'trick', trick, on });
   }
   tick(hand: Pick<FightControls, 'isHeld'>): void {
@@ -114,7 +126,7 @@ export class Valves {
     if (this.pair.trick === 'dark' && this.due !== null && this.t > VALVES.lamp) this.turns(this.pair, true);
     if (!this.tricks.has('steam') || (this.next -= DT) > 0) return; this.next = VALVES.every;
     // (the one he stands nearest to: he hears which, and has a second to have somebody else stand there)
-    const x = this.fight.hero.pos.x; this.steam.reduce((a, b) => (Math.abs(b.at.x - x) < Math.abs(a.at.x - x) ? b : a)).wake(VALVES.blows);
+    const h = this.fight.hero.pos; this.steam.reduce((a, b) => (flat(b.at, h) < flat(a.at, h) ? b : a)).wake(VALVES.blows);
   }
   private winds(held: boolean): void {
     if (!held) this.freed = true; const n = this.can; if (n === null || !held || !this.freed) { this.turning = null; return; }
@@ -124,7 +136,7 @@ export class Valves {
   }
   /** along the wall, never near him, and turning round where he is in her way */
   private strolls(): void {
-    const { pos } = this.fong, h = this.fight.hero.pos, end = HALL.wheels[5] + 1, away = Math.sign(pos.x - h.x) || 1, d = Math.abs(pos.x - h.x);
+    const { pos } = this.fong, h = this.him, end = HALL.wheels[5] + 1, away = Math.sign(pos.x - h.x) || 1, d = Math.abs(pos.x - h.x);
     if (Math.abs(pos.x) >= end) this.fong.way = -Math.sign(pos.x); if (d < VALVES.apart && Math.abs(pos.x + away) < end) this.fong.way = away; if (d < 2.4 && Math.abs(pos.x) >= end - 0.2) return;
     pos.x = Math.max(-end, Math.min(end, pos.x + this.fong.way * VALVES.strolls * (d < VALVES.apart ? 1.6 : 1) * DT));
   }

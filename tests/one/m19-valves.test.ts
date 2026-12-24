@@ -6,7 +6,8 @@ import { Rng } from '../../src/core/rng';
 import { open, type Bout } from '../../src/kit/bout';
 import { block } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
-import { HALL, VALVES, Valves, type ValveEvent } from '../../src/one/m19/valves';
+import { Doorway } from '../../src/one/m3/where';
+import { HALL, VALVES, Valves, Works, type ValveEvent } from '../../src/one/m19/valves';
 
 const { hx, z0, z1, high, steps, half, stand } = HALL;
 const room = { id: 'valves', level: 19, yard: () => ({ solids: [block(-hx, hx, -1, 0, z0, z1, 'floor'), block(-hx - 0.4, -hx, 0, high, z0, z1), block(hx, hx + 0.4, 0, high, z0, z1), block(-hx, hx, 0, high, z0 - 0.4, z0), block(-hx, hx, 0, high, z1, z1 + 0.4), ...steps.map((s) => block(s.x - half.x, s.x + half.x, 0, stand, s.z - half.z, s.z + half.z))], spawn: { x: 0, y: 0, z: 0 }, facing: Math.PI }) } as unknown as Bout;
@@ -36,6 +37,14 @@ describe('the valve hall', () => {
   it('brings the water in to the shin, leaves the iron steps dry, and slows whoever stands in it; the lamp goes last', async () => {
     const b = await hall(1); b.step(2.5); expect([...b.v.tricks]).toEqual(['water']); expect(b.v.flood.depth({ x: 0, y: 0, z: 0 })).toBeCloseTo(VALVES.shin); expect(b.v.flood.depth({ x: steps[0].x, y: stand, z: steps[0].z })).toBe(0); expect(b.hero.wade).toBeLessThan(0.9);
     const c = await hall(2); expect(c.v.tricks.size).toBe(0); c.step(VALVES.lamp + 0.1); expect([...c.v.tricks]).toEqual(['dark']); c.alone(); turned(c); expect(c.v.tricks.size).toBe(0); expect(c.told.filter((x) => x.e.type === 'trick').map((x) => (x.e as { on: boolean }).on)).toEqual([true, false]); expect(c.v.state).toBe('won');
+  }, 60_000);
+  it('is the same hall wherever it lies in the city, and whatever way it is turned', async () => {
+    const door = new Doorway({ x: 45, y: 21, z: -85 }, Math.PI / 2), put = (b: ReturnType<typeof block>) => ({ ...b, ...door.to(b.x, b.y, b.z), hx: b.hz, hz: b.hx }), s = await open({ id: 'turned', level: 19, yard: () => ({ solids: room.yard().solids.map(put), spawn: door.to(0, 0, 2), facing: 0 }) } as never, 1), hand = new Hand(), look = { yaw: 0, pitch: 0 };
+    const v = new Valves(s.fight, { pair: 2, level: 19, open: 1, works: new Works(door) }), blew: number[] = [], step = (secs: number): void => { for (let i = Math.round(secs / M.tick); i > 0; i--) { hand.now += M.tick; s.fight.tick(hand, look); v.tick(hand); } }, stands = (x: number, z: number): void => { s.hero.teleport(door.to(x, 0.02, z)); };
+    for (const f of v.men) { const q = door.from(f.pos); expect(Math.abs(q.x)).toBeCloseTo(1, 1); expect(q.z).toBeCloseTo(4.1, 1); } expect(v.flood.depth(door.to(0, 0, 0))).toBeCloseTo(0); for (const f of v.men) s.fight.remove(f); v.onCue((c) => { if (c.what === 'on') blew.push(door.from(c.at).x); });
+    stands(4, 3); step(4); expect(blew).toHaveLength(1); expect(blew[0]).toBeCloseTo(4.2); expect(v.flood.depth(door.to(0, 0, 0))).toBeCloseTo(VALVES.shin); expect(v.flood.depth(door.to(steps[0].x, stand, steps[0].z))).toBe(0);
+    const at = v.at(1); s.hero.teleport(door.to(at.x, 0.02, at.z)); step(0.1); expect(v.can).toBe(1); hand.press('interact'); step(VALVES.hold + 0.1); expect(v.open).toBe(2); expect([...v.tricks]).toEqual(['water', 'dark']);
+    const { pos } = v.fong; s.hero.teleport(door.to(pos.x - 1.6, 0.02, pos.z), Math.PI); expect(v.atHer).toBe(true);
   }, 60_000);
   it('keeps on whatever he has left her: with no wheel turned, all three at once', async () => {
     const b = await hall(2, 1, 0); b.step(3); expect([...b.v.tricks].sort()).toEqual(['dark', 'steam', 'water']); expect(b.v.flood.depth({ x: 0, y: 0, z: 0 })).toBeCloseTo(VALVES.shin); b.alone(); const left: number[] = []; for (let i = 0; i < 5; i++) { expect(b.v.due).toBe(i); turned(b); left.push(b.v.tricks.size); } expect(left).toEqual([3, 2, 2, 1, 0]); expect(b.v.state).toBe('won');
