@@ -16,7 +16,7 @@ export const card: Card = {
   rooms: [{ c: [1, 217.9, 133.2], half: [32, 7.5, 13.2], yaw: 0 }],
   ways: [], joins: [{ at: { x: 32.2, y: UPPER, z: (STAIR.gap[0] + STAIR.gap[1]) / 2 }, to: 'night-market' }],
   spots: {
-    stop: spot(29.4, 127.2, -90), /** where he gets up after he was beaten */ rise: spot(29.6, 121.4, -120), trader: spot(shop('trader'), 96.9, 180), 'trader-keeper': spot(shop('trader'), 94.4, 0), tea: spot(shop('tea'), 96.9, 180), 'tea-keeper': spot(shop('tea'), 94.4, 0),
+    stop: spot(29.4, 127.2, -90), /** where he gets up after he was beaten: nearer to both gangs than the market's own place over them */ rise: spot(4, 98.2, 0), trader: spot(shop('trader'), 96.9, 180), 'trader-keeper': spot(shop('trader'), 94.4, 0), tea: spot(shop('tea'), 96.9, 180), 'tea-keeper': spot(shop('tea'), 94.4, 0),
     vat: spot(GREAT.x + 7.6, GREAT.z, -90), camp: spot(-23.4, 131.6, 0), gorge: spot(-29.2, 123, -90), wheel: spot(-3.6, 101.4, 25, Y + 9.35), foreman: spot(19.8, 116.4, -90),
     'find 1': spot(-7.8, 101.4, 90, Y + 9.35), 'find 2': spot(-26.4, 144, 45), 'find 3': spot(28.6, 143.8, -45), 'find 4': spot(-18.6, 96.2, 0),
   },
