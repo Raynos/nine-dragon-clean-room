@@ -80,7 +80,7 @@ table "stands" means that the floor is there and has to be dressed.
 | W12 | First Station, The Well         | lift under the main tower | to build |
 | W13 | First Station, Riverside        | stair out of the hall     | to build |
 | W14 | Sparrow Town, Station Road      | cliff stair, 444 m        | open     |
-| W15 | Sparrow Town, Red Door          | street at 192 m           | to check |
+| W15 | Sparrow Town, Red Door          | street at 192 m           | open     |
 | W16 | Kitchen Line, Station Road      | the north road, the dam   | stands   |
 | W17 | Coffin Row, Hanging Village     | cliff street, 396 m       | stands   |
 | W18 | Goodnight Bridge, Hanging Vill. | bridge at 338 m, 55 m     | open     |
