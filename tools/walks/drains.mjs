@@ -36,7 +36,7 @@ const LEGS = [
     await w.until((q) => q.men, 20, 'drains.chief'); const v = await master(); return w.check('the Master is there again, whole', v.hp > 0 && v.hp === v.most, JSON.stringify(v)) & w.check('and his gate is still shut', await shut()) ? true : false;
   }],
   ['chief', [21.7, .25, 32.6], async (w) => { if (!(await beats(w, 'drains.chief', 1))) return false; w.say('   it says:', await w.words()); await w.wait(5000); return goes(w, 'through his gate', [[23, 16, -.6], [15.6, 14.4, -.6], [13, 12.1, .2], [10.4, 12.1, 0], [8.5, 12, 0]]); }],
-  ['out', [8.5, .05, 12], async (w) => { if (!(await goes(w, 'to the chest', [[8.6, 12.8, 0]]))) return false; await w.find(await now(w), TURN, "crew's chest"); return (await goes(w, 'by the short way to the foot of the stair', [[8.5, 11, 0], [8.5, 0, 0], [6.5, -1.4, 0], [3, -1.4, 0], [0, -3.5, 0]])) && goes(w, 'and up into the street', [[0, -9.4, 4], [0, -13.9, 8], [0, -14.7, 8]]); }],
+  ['out', [8.5, .05, 12], async (w) => { if (!(await goes(w, 'to the chest', [[8.6, 13.4, 0]]))) return false; await w.find(await now(w), TURN, "crew's chest"); return (await goes(w, 'by the short way to the foot of the stair', [[8.5, 11, 0], [8.5, 0, 0], [6.5, -1.4, 0], [3, -1.4, 0], [0, -3.5, 0]])) && goes(w, 'and up into the street', [[0, -9.4, 4], [0, -13.9, 8], [0, -14.7, 8]]); }],
 ];
 let held = 0; const HALL_GATE = [11.75, 12.1];
 export default [

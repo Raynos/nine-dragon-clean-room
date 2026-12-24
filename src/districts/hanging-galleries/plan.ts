@@ -33,8 +33,8 @@ export interface Hole { k: number; n: number; x: readonly [number, number]; z: r
 export const HOLES: readonly Hole[] = [{ k: 0, n: 26, x: [0, 3.9], z: [2.7, 4], up: 1 }, { k: 1, n: 29, x: [-2.9, 1], z: [3.7, OUT], up: -1 }, { k: 2, n: 23, x: [-1, 2.9], z: [3.7, OUT], up: 1 }, { k: 3, n: 29, x: [-2.9, 1], z: [3.7, OUT], up: -1 }];
 
 /** By the hook over the top storey: the crane's platform, and the lookout above it. Both stand out before the wall on struts */
-const high = (n: number, x: number, up: number, hx: number, hz: number): Deck => { const d = deck(3, n), p = on(d, x, 2.6); return { x: p[0], z: p[2], turn: d.turn, hx, hz, y: FLOORS[3] + up }; };
-export const CRANE = high(25, 0, 6.2, 2.4, 1.7), NEST = high(25, -4.4, 11.8, 1.9, 1.6);
+const high = (n: number, x: number, up: number, hx: number, hz: number, z = 2.6): Deck => { const d = deck(3, n), p = on(d, x, z); return { x: p[0], z: p[2], turn: d.turn, hx, hz, y: FLOORS[3] + up }; };
+export const CRANE = high(25, 0, 6.2, 2.4, 1.7), /** (narrow and close to the wall: farther out its own floor hid the ring from half of the platform below) */ NEST = high(25, -4.4, 11.8, 1.9, 1.3, 1.75);
 
 /** each railing: a to b, in the city's metres. Round the outer edge, at both ends, and round the openings but for the side where one comes up */
 export function rails(): (readonly [V3, V3])[] {
@@ -69,15 +69,15 @@ export const GOODS: readonly (readonly [part: 'stall' | 'crates' | 'basket' | 'c
   ['stall', 1, 26, 1.8, 4.9, 180, 41], ['stall', 1, 27, .6, 4.9, 180, 47], ['basket', 1, 25, -1.6, .8, 0, 26], ['basket', 1, 25, -2.4, .8, 0, 31], ['crates', 1, 28, 1.4, .75, 0, 12], ['carton', 1, 24, -3.4, .8, 20, 4], ['basket', 1, 24, 2.2, 4.5, 0, 36],
   // what is carried up
   ['crates', 2, 24, 1.2, .75, 0, 21], ['crates', 2, 24, -1.4, .75, 0, 27], ['carton', 2, 25, 3, 4.5, 15, 8], ['crate', 2, 28, -2.2, .9, 10, 17], ['crate', 2, 28, -3.1, 1.1, 30, 19], ['carton', 2, 28, 1.6, 4.5, 0, 14], ['crates', 2, 29, 3.4, .75, 0, 33],
-  ['crates', 3, 23, .2, .75, 0, 51], ['carton', 3, 24, -2, .8, 25, 24], ['crate', 3, 27, 2.1, .9, 0, 29], ['pot', 3, 22, -2.6, 4.6, 0, 61], ['pot', 3, 22, 3.4, 4.6, 0, 66], ['basket', 3, 26, -.6, .8, 0, 46],
+  ['crates', 3, 23, .2, .75, 0, 51], ['carton', 3, 24, -2, .8, 25, 24], ['crate', 3, 23, 1.7, .9, 0, 29], ['pot', 3, 22, -2.6, 4.6, 0, 61], ['pot', 3, 22, 3.4, 4.6, 0, 66], ['basket', 3, 26, -.6, .8, 0, 46],
 ];
 /** wrapped for the move, out of the catalogue: storey, slice, x, z, turn, and what is solid of it: half its width, height, half its depth */
 export const FURNITURE = [
-  ['sheeted-wardrobe', 2, 26, 3.4, .95, 0, .95, 2.1, .52], ['wrapped-bed', 2, 26, -3, .95, 0, 1.01, .8, .54], ['mattresses', 2, 27, -3, .95, 0, .98, .7, .52], ['sheeted-wardrobe', 2, 24, 3.6, .95, 0, .95, 2.1, .52], ['wrapped-bed', 3, 28, .6, .95, 0, 1.01, .8, .54], ['mattresses', 1, 24, .4, .95, 0, .98, .7, .52],
+  /* (none where the toll men fight: he hung on a wardrobe with the last of them behind it) */ ['sheeted-wardrobe', 2, 28, .4, .95, 0, .95, 2.1, .52], ['wrapped-bed', 2, 24, -3.3, .95, 0, 1.01, .8, .54], ['mattresses', 2, 28, 3.3, .95, 0, .98, .7, .52], ['sheeted-wardrobe', 2, 24, 3.6, .95, 0, .95, 2.1, .52], ['wrapped-bed', 3, 30, 1, .95, 0, 1.01, .8, .54], ['mattresses', 1, 24, .4, .95, 0, .98, .7, .52],
 ] as const;
 /** out of the plain roofs' own kinds (src/zone/city/roofs.ts): kind, storey, slice, x, z, turn, number */
 export const THINGS: readonly (readonly [kind: string, k: number, n: number, x: number, z: number, turn: number, no: number])[] = [
-  ['tank', 0, 25, -1.6, 1.25, 0, 4], ['washing', 1, 28, -1.9, 1.1, 0, 17], ['washing', 1, 26, -2.6, 1.1, 0, 24], ['tank', 3, 27, -2.6, 1.3, 0, 9], ['awning', 3, 24, 1.6, 2.1, 0, 3], ['awning', 3, 26, 2.2, 2.1, 0, 8], ['aerial', 3, 30, -3.6, 1, 0, 6], ['garden', 3, 22, .4, 1.8, 90, 41],
+  ['tank', 0, 25, -1.6, 1.25, 0, 4], ['washing', 1, 28, -1.9, 1.1, 0, 17], ['washing', 1, 26, -2.6, 1.1, 0, 24], ['tank', 3, 23, -3, 1.3, 0, 9], ['awning', 3, 24, 1.6, 2.1, 0, 3], ['awning', 3, 26, 2.2, 2.1, 0, 8], ['aerial', 3, 30, -3.6, 1, 0, 6], ['garden', 3, 22, .4, 1.8, 90, 41],
 ];
 /** Lamps under the floor above (on poles in the top storey): storey, slice, x */
 export const LAMPS: readonly (readonly [k: number, n: number, x: number])[] = [0, 1, 2].flatMap((k) => SLICES.filter((n) => n > FIRST && n < LAST).map((n) => [k, n, (n + k) % 2 ? 1.4 : -1.4] as const));

@@ -75,7 +75,7 @@ export const shapes: Shapes = () => {
     for (const [k, n, x] of LAMPS) { const d = deck(k, n); s.at([d.x, d.y, d.z], d.turn, () => { s.tube([[x, 3.52, 2.6], [x, 3.12, 2.6]], .012, IRON, 4); s.box([x - .13, 2.9, 2.47], [x + .13, 3.14, 2.73], { scan: 'plain', tint: [1, .66, .34], glow: .8 }, { bevel: .05 }); s.lamp({ at: [x, 2.7, 2.6], colour: WARM, power: 17, reach: 8, kind: 'lamp' }); }); }
     for (const [n, x] of POLES) { const d = deck(3, n); s.at(on(d, x, 4.75), 180 + d.turn, () => yardLamp(s)); } s.lamp({ at: on(NEST, 0, 0, 2.2), colour: WARM, power: 12, reach: 7, kind: 'lamp' });
     // paper lanterns from post to post over the top storey, and down from the lookout
-    for (const n of SLICES.filter((q) => q % 2 === 0)) { const d = deck(3, n); lanterns(s, on(d, half(EDGE), EDGE, 3), on(d, -half(EDGE), EDGE, 3), { seed: 400 + n, count: 6 }); } lanterns(s, on(NEST, 1.8, 1.5, 1), on(deck(3, 23), 4, EDGE, 3.1), { seed: 431, count: 9 });
+    for (const n of SLICES.filter((q) => q % 2 === 0)) { const d = deck(3, n); lanterns(s, on(d, half(EDGE), EDGE, 3), on(d, -half(EDGE), EDGE, 3), { seed: 400 + n, count: 6 }); } lanterns(s, on(NEST, 1.8, 1.2, 1), on(deck(3, 23), 4, EDGE, 3.1), { seed: 431, count: 9 });
   });
   return { look, prints, solids: [], lamps, ground: { solids: ground() } };
 };
