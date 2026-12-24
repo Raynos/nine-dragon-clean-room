@@ -5,7 +5,7 @@ import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { Y } from './where';
 
-type XZ = readonly [x: number, z: number]; type Kind = 'barrow' | 'pigs' | 'coal' | 'ladder' | 'shoes' | 'stove';
+type XZ = readonly [x: number, z: number]; export type Kind = 'barrow' | 'pigs' | 'coal' | 'ladder' | 'shoes' | 'stove';
 const IRON: Paint = { scan: 'metal-flaking', tint: [.5, .3, .2], wet: .5, grime: .9 }, DARK: Paint = { scan: 'metal-flaking', tint: [.2, .17, .16], wet: .4, grime: .9 }, WOOD: Paint = { scan: 'wood-planks', tint: [1.25, .9, .6], wet: .3, grime: .6 }, COAL: Paint = { scan: 'concrete-dark', tint: [.12, .11, .12], wet: .8 }, PIG: Paint = { scan: 'metal-sheet', tint: [.5, .42, .38], wet: .5, grime: .7 }, EMBER: Paint = { scan: 'plain', tint: [1, .22, .03], glow: .4 };
 const CLOTH: readonly Paint[] = ([[.62, .1, .06], [.12, .3, .42], [.8, .72, .58], [.78, .46, .12], [.2, .38, .24], [.5, .16, .3], [.34, .38, .5]] as const).map((tint) => ({ scan: 'plain', tint, grime: .6 }));
 /** a number from 0 to 1 that stays the same */ const luck = (i: number): number => { const v = Math.sin(i * 73.3 + 5.1) * 43758.5453; return v - Math.floor(v); };
@@ -19,7 +19,7 @@ const WALLS: readonly (readonly [a: XZ, b: XZ, left: Kind | null, right: Kind | 
   [[-141.46, 167.75], [-141.32, 159.28], null, null],
 ];
 /** Bare sides of houses, from left to right as one sees them, where the pattern makers hang their wooden wheels, gears and bells, out of which the moulds are pressed: a kind, m along the wall, its height, its radius */
-type Pattern = readonly [kind: 'wheel' | 'gear' | 'valve' | 'bell', x: number, up: number, r: number];
+export type Pattern = readonly [kind: 'wheel' | 'gear' | 'valve' | 'bell', x: number, up: number, r: number];
 const HUNG: readonly (readonly [a: XZ, b: XZ, rails: readonly (readonly [x0: number, x1: number, up: number])[], what: readonly Pattern[]])[] = [
   // the side of the house opposite the violet door: over its barred window, and beside it
   [[-159.16, 155.2], [-158.19, 148.32], [[.72, 6.5, 3.1], [2.6, 4.66, 1.86]], [['gear', 1.12, 2.52, .42], ['bell', 1.86, 2.3, .26], ['wheel', 2.68, 2.46, .5], ['valve', 3.42, 2.62, .24], ['gear', 4.16, 2.45, .5], ['bell', 4.96, 2.25, .3], ['wheel', 5.8, 2.48, .46], ['valve', 3, 1.42, .28], ['gear', 3.72, 1.36, .34], ['valve', 4.4, 1.44, .22]]],
@@ -27,9 +27,9 @@ const HUNG: readonly (readonly [a: XZ, b: XZ, rails: readonly (readonly [x0: num
   [[-145.29, 174.33], [-145.29, 172.13], [[.1, 2.1, 2.42]], [['gear', .66, 1.76, .5], ['wheel', 1.64, 1.84, .4], ['valve', 1.3, 1.12, .2], ['valve', 1.84, 1.02, .24], ['bell', .4, .78, .2]]],
 ];
 const UP = 2.98, OUT = .3;
-/** half as wide, as high and half as deep as each of them is */ const SIZE: Readonly<Record<Kind, V3>> = { barrow: [.42, .8, .3], pigs: [.4, .62, .24], coal: [.4, .6, .28], ladder: [.3, 2.4, .2], shoes: [.42, .4, .2], stove: [.24, .62, .24] };
+/** half as wide, as high and half as deep as each of them is */ export const SIZE: Readonly<Record<Kind, V3>> = { barrow: [.42, .8, .3], pigs: [.4, .62, .24], coal: [.4, .6, .28], ladder: [.3, 2.4, .2], shoes: [.42, .4, .2], stove: [.24, .62, .24] };
 
-const DRAWN: Readonly<Record<Kind, (s: Shape, seed: number) => void>> = {
+export const DRAWN: Readonly<Record<Kind, (s: Shape, seed: number) => void>> = {
   // tipped up against the wall: its tray, its wheel above, two handles on the ground
   barrow(s) { s.box([-.36, .16, -.2], [.36, .74, -.12], DARK, { bevel: .02 }); for (const x of [-.36, .32]) s.box([x, .16, -.16], [x + .04, .74, .12], DARK); s.box([-.36, .7, -.16], [.36, .74, .12], DARK); s.tube([[-.05, .92, -.08], [.05, .92, -.08]], .16, IRON, 12, true); for (const x of [-.24, .24]) s.tube([[x, .02, .24], [x, .4, -.08], [x * .4, .92, -.1]], .024, WOOD, 6, true); },
   // pig iron, stacked crosswise
@@ -69,21 +69,27 @@ function pattern(s: Shape, [kind, x, up, r]: Pattern, i: number): void {
   if (kind === 'gear') { s.tube([[x, up, .02], [x, up, .1]], r * .8, paint, 20, true); s.tube([[x, up, .1], [x, up, .13]], r * .5, core, 16, true); const n = r > .4 ? 14 : 10; for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2; s.tube([at(a, r * .74, .06), at(a, r, .06)], r * .1, paint, 5, true); } s.tube([[x, up, .13], [x, up, .17]], r * .14, BLACK, 10, true); return; }
   ring(r * .9, r * .1); if (kind === 'wheel') ring(r * .72, r * .045); const n = kind === 'wheel' ? 6 : 4; for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2; s.tube([at(a, r * .1), at(a, r * .86)], r * .075, core, 6); } s.tube([[x, up, .02], [x, up, .14]], r * .22, core, 12, true);
 }
+/** the warm pipe along a wall of so many metres, from its left end, and what dries on it; `n` makes no two alike */
+export function pipe(s: Shape, long: number, n: number): void {
+  // the pipe: flanges with a seam that still glows where the hot end is, brackets, and at each end a bend into the wall
+  s.tube([[.25, UP, -.05], [.25, UP, OUT - .06], [.32, UP, OUT], [long - .32, UP, OUT], [long - .25, UP, OUT - .06], [long - .25, UP, -.05]], .085, IRON, 9);
+  const m = Math.round(long / 2.2); for (let i = 0; i < m; i++) { const x = (i + .5) * long / m; s.tube([[x - .05, UP, OUT], [x + .05, UP, OUT]], .135, DARK, 10, true); if ((i + n) % 3 === 0) s.tube([[x + .05, UP, OUT], [x + .075, UP, OUT]], .1, EMBER, 9); s.tube([[x + .3, UP - .3, 0], [x + .3, UP - .09, OUT]], .016, DARK, 5); }
+  // what dries on it: a cloth over the pipe hangs down before and behind it, no two alike
+  const k = Math.floor(long / .72); for (let i = 0; i < k; i++) { const c = luck(n * 31 + i); if (c < .3) continue; const x = .55 + (i + .2 + c * .3) * (long - 1.1) / k, paint = CLOTH[Math.floor(luck(n * 7 + i * 3) * CLOTH.length)]!; HANGS[Math.floor(luck(n * 11 + i * 7) * HANGS.length)]!(s, x, n * 13 + i * 5, paint); }
+}
+/** patterns on a wall, from its left end, and the boards they hang from */
+export function hung(s: Shape, rails: readonly (readonly [x0: number, x1: number, up: number])[], what: readonly Pattern[], n: number): void {
+  for (const [x0, x1, up] of rails) { s.box([x0, up - .05, 0], [x1, up + .05, .045], WOOD, { bevel: .01 }); for (let x = x0 + .3; x < x1; x += .9) s.box([x - .02, up - .02, .045], [x + .02, up + .02, .1], DARK); }
+  for (const [i, p] of what.entries()) { const over = rails.map((q) => q[2]).filter((q) => q > p[2]).sort((q, w) => q - w)[0]; if (over) s.tube([[p[1], over, .07], [p[1], p[2] + p[3] * .5, .06]], .008, DARK, 4); pattern(s, p, n * 40 + i); }
+}
 export function grown(b: Block): void {
   const s = b.walls; let stoves = 0; for (const [n, w] of WALLS.entries()) {
     const [a, z] = w, long = Math.hypot(z[0] - a[0], z[1] - a[1]), turn = turnOf(a, z); s.at([a[0], Y, a[1]], turn, () => {
-      // the pipe: flanges with a seam that still glows where the hot end is, brackets, and at each end a bend into the wall
-      s.tube([[.25, UP, -.05], [.25, UP, OUT - .06], [.32, UP, OUT], [long - .32, UP, OUT], [long - .25, UP, OUT - .06], [long - .25, UP, -.05]], .085, IRON, 9);
-      const m = Math.round(long / 2.2); for (let i = 0; i < m; i++) { const x = (i + .5) * long / m; s.tube([[x - .05, UP, OUT], [x + .05, UP, OUT]], .135, DARK, 10, true); if ((i + n) % 3 === 0) s.tube([[x + .05, UP, OUT], [x + .075, UP, OUT]], .1, EMBER, 9); s.tube([[x + .3, UP - .3, 0], [x + .3, UP - .09, OUT]], .016, DARK, 5); }
-      // what dries on it: a cloth over the pipe hangs down before and behind it, no two alike
-      const k = Math.floor(long / .72); for (let i = 0; i < k; i++) { const c = luck(n * 31 + i); if (c < .3) continue; const x = .55 + (i + .2 + c * .3) * (long - 1.1) / k, paint = CLOTH[Math.floor(luck(n * 7 + i * 3) * CLOTH.length)]!; HANGS[Math.floor(luck(n * 11 + i * 7) * HANGS.length)]!(s, x, n * 13 + i * 5, paint); }
+      pipe(s, long, n);
       for (const [kind, x] of corners(w)) s.at([x, .02, .32], 0, () => { DRAWN[kind](s, n * 9 + Math.round(x)); if (kind === 'stove' && stoves++ < 4) s.lamp({ at: [0, .5, .55], colour: [1, .36, .1], power: 14, reach: 6, kind: 'lamp' }); });
     });
   }
-  for (const [n, [a, z, rails, what]] of HUNG.entries()) s.at([a[0], Y, a[1]], turnOf(a, z), () => {
-    for (const [x0, x1, up] of rails) { s.box([x0, up - .05, 0], [x1, up + .05, .045], WOOD, { bevel: .01 }); for (let x = x0 + .3; x < x1; x += .9) s.box([x - .02, up - .02, .045], [x + .02, up + .02, .1], DARK); }
-    for (const [i, p] of what.entries()) { const over = rails.map((q) => q[2]).filter((q) => q > p[2]).sort((q, w) => q - w)[0]; if (over) s.tube([[p[1], over, .07], [p[1], p[2] + p[3] * .5, .06]], .008, DARK, 4); pattern(s, p, n * 40 + i); }
-  });
+  for (const [n, [a, z, rails, what]] of HUNG.entries()) s.at([a[0], Y, a[1]], turnOf(a, z), () => hung(s, rails, what, n));
 }
 /** what is solid of it: only what stands at the corners */
 export const solids = (): Solid[] => WALLS.flatMap((w) => { const [a, z] = w, turn = turnOf(a, z) * Math.PI / 180, c = Math.cos(turn), n = Math.sin(turn); return corners(w).map(([kind, x]): Solid => { const [hx, high, hz] = SIZE[kind]; return { tone: 'wall', x: a[0] + c * x + n * .32, y: Y + high / 2, z: a[1] - n * x + c * .32, hx, hy: high / 2, hz, rot: { x: 0, y: Math.sin(turn / 2), z: 0, w: Math.cos(turn / 2) } }; }); });
