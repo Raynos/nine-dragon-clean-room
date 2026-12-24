@@ -28,6 +28,7 @@ import { M } from '../../src/metrics';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
+import { housesOf } from '../../tools/zone/baked-houses';
 import { CARDS, EVERY, forgetsLook, inside, laters, looksOf, settle, spread, type Asked, type Box, type Card, type Looks } from '../../src/zone/city/district';
 import { unpackLand, type Land } from '../../src/zone/city/land';
 import { undress } from '../../src/zone/city/undress';
@@ -110,6 +111,8 @@ test.each(tried.map((c) => [c.id, c] as const))('%s', async (_, card) => {
     as(over); forgetsLook(c.id); const looks = await looksOf(c.id, { phone: false, done: () => over }), { at = { x: 0, y: 0, z: 0 }, ground } = looks, old = env.BAKE && c === card ? oldOf(c.id) : null;
     for (const b of [...ground?.solids ?? [], ...await LATER[c.id]?.() ?? []]) { const q = { ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }; if (near(q, areas) && !old?.has(`${q.x.toFixed(2)} ${q.y.toFixed(2)} ${q.z.toFixed(2)}`)) solid(q, c.id); }
     for (const b of ground?.softs ?? []) { const q = { ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z } as unknown as Solid; if (near(q, areas)) solid({ ...q, tone: 'wall' }, `${c.id}, soft`); }
+    // (the houses it draws out of a baked file come by the page alone: once 378 solids behind them were taken for unseen)
+    if (over === !!env.DONE || env.BAKE) for (const b of housesOf(c.id)) if (near(b, areas)) draws(D.addStatic([b]), `${c.id}: baked houses`);
     for (const { verts, idx, name } of await meshes(looks, c.id, clip)) { const body = D.addStatic([], { verts, idx } as never); draws(body, name); if (!SOFT.test(name)) sizes.set(body.collider(0), idx.length / 3); if (!SOFT.test(name)) pieces.push(...piecesOf(verts, idx, name).filter(({ row: q }) => Math.max(q[3], q[5]) > .25 && q[4] > .25)); }
   }
   as(!!env.DONE && !env.BAKE); for (const p of [W, D]) { p.step(); p.refreshQueries(); }
