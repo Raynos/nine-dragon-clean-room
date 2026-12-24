@@ -56,7 +56,7 @@ export function banks(s: Shape): void {
         const w = wide / 2, lime = LIME[Math.floor(r(j * 9) * LIME.length)]!, high = Math.min(5.4, top - y - 0.4); const stair = b.east && b.first + i === STAIR.n && y < STAIR.y && top > STAIR.y, half = (STAIR.x1 - STAIR.x0) / 2, sill = STAIR.y - y;
         if (stair) { s.quad([-w, 0, 0], [w, 0, 0], [w, sill, 0], [-w, sill, 0], lime); for (const [x0, x1] of [[-w, -half], [half, w]] as const) s.quad([x0, sill, 0], [x1, sill, 0], [x1, high, 0], [x0, high, 0], lime); } else s.quad([-w, 0, 0], [w, 0, 0], [w, high, 0], [-w, high, 0], lime);
         for (const e of [-1, 1]) { const x = e * w * 0.5, door = DOORS[Math.floor(r(j * 9 + e + 2) * DOORS.length)]!; s.box([x - 0.5, 0, 0], [x + 0.5, 2.1, 0.05], door, { skip: 'zy' }); s.quad([x - e * 1.15 - 0.4, 1, 0.03], [x - e * 1.15 + 0.4, 1, 0.03], [x - e * 1.15 + 0.4, 2, 0.03], [x - e * 1.15 - 0.4, 2, 0.03], HOLE); if (high > 4.6) s.quad([x - 0.6, 3.3, 0.03], [x + 0.6, 3.3, 0.03], [x + 0.6, 4.4, 0.03], [x - 0.6, 4.4, 0.03], HOLE); }
-        for (const [x0, x1] of stair ? [[-w, -half], [half, w]] as const : [[-w, w]] as const) s.box([x0, Math.min(2.55, high), 0], [x1, Math.min(2.62, high), 0.7], IRON, { skip: 'z' });
+        if (!stair) s.box([-w, Math.min(2.55, high), 0], [w, Math.min(2.62, high), 0.7], IRON, { skip: 'z' });
       });
       if (r(j * 9 + 5) < 0.75) s.at(put(f, 0, -1, y), f[2], () => { const x = r(j * 9 + 6) < 0.5 ? -0.7 : 0.7; s.box([x - 0.5, 0, 0], [x + 0.5, 2.1, 0.06], DOORS[Math.floor(r(j * 9 + 7) * DOORS.length)]!, { skip: 'zy' }); s.quad([-x - 0.45, 1, 0.02], [-x + 0.45, 1, 0.02], [-x + 0.45, 2, 0.02], [-x - 0.45, 2, 0.02], HOLE); });
     }
