@@ -46,6 +46,11 @@ test('a ramp shuts the floor under it while a man is taller than the room there,
   const shut = (x: number, y: number, z = 0): boolean => y >= min.y && y <= max.y && z >= min.z && z <= max.z && on!(x, y, z);
   for (const x of [-4.8, -2, 0, 2, 4.8]) { expect(shut(x, top(x))).toBe(false); expect(shut(x, top(x) - 1)).toBe(true); expect(shut(x, top(x) - 1, 1.2)).toBe(true); expect(shut(x, top(x) - 1, 1.4)).toBe(false); expect(shut(x, top(x) - 2.5)).toBe(false); }
 });
+test('a wall given by its corners shuts what it stands on, and not the upright box round it', () => {
+  const c = Math.SQRT1_2, hull = [-8, 8].flatMap((u) => [-1, 1].flatMap((v) => [-3, 3].flatMap((y) => [(u - v) * c, y, (u + v) * c]))), { min, max, on } = shuts({ tone: 'wall', x: 0, y: 3, z: 0, hx: 9 * c, hy: 3, hz: 9 * c, hull });
+  const shut = (x: number, z: number, y = 0): boolean => y >= min.y && y <= max.y && x >= min.x && x <= max.x && z >= min.z && z <= max.z && on!(x, y, z);
+  expect(shut(0, 0)).toBe(true); expect(shut(5, 5)).toBe(true); expect(shut(1.7 * c, -1.7 * c)).toBe(false); expect(shut(1.2 * c, -1.2 * c)).toBe(true); expect(shut(5, -5)).toBe(false); expect(shut(0, 0, 6.2)).toBe(false); expect(shut(0, 0, -1.8)).toBe(false);
+});
 test('a long wall counts as it stands, turned by a quarter', () => {
   const { hx, hz } = spread({ x: 0, y: 0, z: 0, hx: 4.5, hy: 1, hz: 0.2, yaw: Math.PI / 2 }); expect(hx).toBeCloseTo(0.2); expect(hz).toBeCloseTo(4.5);
 });

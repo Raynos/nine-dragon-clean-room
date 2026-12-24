@@ -91,7 +91,7 @@ export function bodiesFor(all: readonly Piece[], floors: readonly Vec[], keeps: 
     if (round && solid(round.skin)) continue;
     const him = free(row); if (him) { say(`somebody at ${him.x.toFixed(1)}, ${him.y.toFixed(1)}, ${him.z.toFixed(1)}`); continue; }
     // (what lies in one that is in already adds nothing)
-    if (rows.some((r) => !r[7] && pts.every((p) => beside(r, { ...p, y: p.y - .8 }, .75, .85) < .06))) continue; rows.push(round ? [x, y, z, hx, hy, hz, 0, round.hull] : row);
+    if (rows.some((r) => !r[7] && pts.every((p) => beside(r, { ...p, y: p.y - .8 }, .75, .85) < .06))) continue; const far = (k: number): number => round!.hull.reduce((m, v, i) => (i % 3 === k ? Math.max(m, Math.abs(v)) : m), 0); /* (its corners lie as the city does, so its half sizes must too) */ rows.push(round ? [x, y, z, far(0), far(1), far(2), 0, round.hull] : row);
   }
   return { rows, left };
 }

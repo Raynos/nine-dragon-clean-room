@@ -32,10 +32,28 @@ export class Edge {
 
 /** m: how high a man steps up, how high he stands, and how far he keeps from a wall */
 const STEP = 0.45, TALL = 1.7, WIDE = 0.3;
+/** The sides of a shape given by its corners: the way each faces and how far out it lies. Worked out once for each, by trying every three corners: there are 26 at most */
+const planes = new WeakMap<readonly number[], readonly (readonly [number, number, number, number])[]>();
+function planesOf(q: readonly number[]): readonly (readonly [number, number, number, number])[] {
+  const had = planes.get(q); if (had) return had; const out: (readonly [number, number, number, number])[] = [], n = q.length / 3, at = (i: number, k: number): number => q[i * 3 + k]!;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) {
+    const ax = at(j, 0) - at(i, 0), ay = at(j, 1) - at(i, 1), az = at(j, 2) - at(i, 2), bx = at(k, 0) - at(i, 0), by = at(k, 1) - at(i, 1), bz = at(k, 2) - at(i, 2);
+    let x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx; const l = Math.hypot(x, y, z); if (l < 1e-6) continue; x /= l; y /= l; z /= l; const d = x * at(i, 0) + y * at(i, 1) + z * at(i, 2);
+    let over = false, under = false; for (let m = 0; m < n && !(over && under); m++) { const e = x * at(m, 0) + y * at(m, 1) + z * at(m, 2) - d; if (e > .015) over = true; else if (e < -.015) under = true; } if (over && under) continue;
+    // (a flat shape has all its corners in one plane, and two sides)
+    for (const s of over ? [-1] : under ? [1] : [1, -1]) if (!out.some(([p, r, t, u]) => p * x * s + r * y * s + t * z * s > .9999 && Math.abs(u - d * s) < .02)) out.push([x * s, y * s, z * s, d * s]);
+  }
+  planes.set(q, out); return out;
+}
 /** The heights and places where nobody can stand for this solid thing: floors less than a man under it, or more than a step below its top.
  *  The enemies' floors were felt in the city alone; what a district adds shuts them here (open.ts) */
 export function shuts(b: Solid): { min: Vec; max: Vec; /** What stands askew or leans shuts only where a man on that floor would be inside it, and not all of the upright box round it: a wall of 52 m took its whole street from them */ on?: (x: number, y: number, z: number) => boolean } {
-  const { x, y, z, hx, hy, hz } = spread(b), box = { min: { x: x - hx - WIDE, y: y - hy - TALL, z: z - hz - WIDE }, max: { x: x + hx + WIDE, y: y + hy - STEP, z: z + hz + WIDE } }; if (!b.rot) return box;
+  const { x, y, z, hx, hy, hz } = spread(b), box = { min: { x: x - hx - WIDE, y: y - hy - TALL, z: z - hz - WIDE }, max: { x: x + hx + WIDE, y: y + hy - STEP, z: z + hz + WIDE } };
+  // (what is given by its corners: the same question as below, asked of each of its sides. The theatre's wall lies aslant, and the upright box round it shut the terrace before it)
+  if (b.hull && !b.rot) {
+    const sides = planesOf(b.hull); if (sides.length > 3) return { ...box, on: (px, py, pz) => { let from = STEP, to = TALL; for (const [p, q, r, d] of sides) { const e = d + WIDE * Math.hypot(p, r) - (px - x) * p - (py - y) * q - (pz - z) * r; if (Math.abs(q) < 1e-6) { if (e < 0) return false; } else if (q > 0) to = Math.min(to, e / q); else from = Math.max(from, e / q); if (from > to) return false; } return true; } };
+  }
+  if (!b.rot) return box;
   // (its three own ways, in the city's; does each lie along one of the city's, its box is the thing itself)
   const { x: i, y: j, z: k, w } = b.rot, own = [[1 - 2 * (j * j + k * k), 2 * (i * j + k * w), 2 * (i * k - j * w), b.hx], [2 * (i * j - k * w), 1 - 2 * (i * i + k * k), 2 * (j * k + i * w), b.hy], [2 * (i * k + j * w), 2 * (j * k - i * w), 1 - 2 * (i * i + j * j), b.hz]] as const;
   if (own.every(([p, q, r]) => Math.max(Math.abs(p), Math.abs(q), Math.abs(r)) > 1 - 1e-6)) return box;
