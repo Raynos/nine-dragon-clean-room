@@ -38,7 +38,7 @@ describe('the street over the white door', () => {
   });
   it('has a rail all along both edges, from the landing to the last bay', () => {
     for (const bay of CROWN) for (let k = -.97; k <= .97; k += .05) { const o = outOf(bay) + .1, [x, y, z] = on(bay, half(o) * k, H + .7, o); expect(all.some((b) => over(b, x, z, .08) && Math.abs(b.y - y) < b.hy), `outside, bay ${bay} at ${k.toFixed(2)}`).toBe(true); if (bay === 24) continue; const w = half(-5.57) * k, [a, c, d] = bay === 41 && Math.abs(w) < 2.6 ? on(bay, w, H + .7, -8.4) : on(bay, w, H + .7, -5.57); expect(all.some((b) => over(b, a, d, .08) && Math.abs(b.y - c) < b.hy), `inside, bay ${bay} at ${k.toFixed(2)}`).toBe(true); }
-    for (const bay of STREET) for (const x of [-3.4, -1.5, .7]) { const [a, c, d] = on(bay, x, .7, RAIL.z); expect(all.some((b) => over(b, a, d, .08) && Math.abs(b.y - c) < b.hy), `street, bay ${bay}`).toBe(true); } expect(all.some((b) => b.edge)).toBe(false);
+    for (const bay of STREET) for (const x of [-3.4, -1.5, .7]) { const [a, c, d] = on(bay, x, .7, RAIL.z); expect(all.some((b) => over(b, a, d, .08) && Math.abs(b.y - c) < b.hy), `street, bay ${bay}`).toBe(true); } expect(all.filter((b) => b.edge)).toHaveLength(1);
   });
   it('leaves everybody room, and his feet on a floor', () => {
     for (const [name, m] of [...Object.entries(card.spots), ...zone.finds!.hidden.map((h) => [h.id, h.on as typeof card.spots.rise] as const)]) { const [x, y, z] = at(m!.at); expect(hit(x, y, z, .28), name).toBeUndefined(); expect(groundOf(m!.at), name).toBe('white-wards'); expect(whose(m!.at, null, CARDS.map((c) => (c.id === card.id ? { ...c, open: true } : c)))?.id, name).toBe('ring-above'); if (y > floorOf(24)) expect(under(x, y, z), name).toBeGreaterThan(y - .3); }

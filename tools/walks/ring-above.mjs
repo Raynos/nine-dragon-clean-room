@@ -19,7 +19,7 @@ export default [
     for (const [what, x, z, top] of [['first box', -.6, -7.4, 1.5], ['second box', -2, -7.4, 3], ['third box', -3.2, -7.4, 4.6], ['roof of the last house', -5, -7.6, 5.96]]) {
       const [px, py, pz] = at(34, x, z, top); let v = await w.is();
       for (let i = 0; i < 4 && Math.abs(v.y - py) > .4; i++) {
-        await w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game, p = hero.pos; cam.yaw = Math.atan2(x - p.x, z - p.z) + Math.PI; }, [px, pz]); await w.p.keyboard.down('KeyW'); await w.key('Space', 400);
+        await w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game, p = hero.pos; cam.yaw = Math.atan2(x - p.x, z - p.z) + Math.PI; }, [px, pz]); await w.p.keyboard.down('KeyW'); await w.key('Space', what === 'third box' ? 400 : 220);
         for (let q = 0; q < 24; q++) { v = await w.is(); if (Math.hypot(v.x - px, v.z - pz) < .45) break; await w.wait(33); } await w.p.keyboard.up('KeyW'); await w.wait(900); v = await w.is();
       }
       if (!w.check(`on the ${what}`, Math.abs(v.y - py) < .4, w.text(v))) return;

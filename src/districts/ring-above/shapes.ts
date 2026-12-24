@@ -42,6 +42,8 @@ export function solids(): Solid[] {
     if (STILTS[bay]) out.push(ramp(bay, Math.max(o, outOf(bay + 1)) + .05)); else if (bay < TOP) for (let i = 0; i < 4; i++) out.push(block(bay + .5, -1.9 + i * .38, .02, H - STEP / 2 - .2, H - STEP / 2 + STEP * (i + 1) / 5, Math.max(o, outOf(bay + 1)) + .05, IN, 'floor'));
     for (const r of runs(bay)) out.push(along(bay, r, 1.14)); if (STILTS[bay]) { for (const x of LEGS) out.push(block(bay, x - LEG.x, x + LEG.x, H, FOOT, LEG.z0, LEG.z1)); out.push(block(bay, -3.74, 3.74, FOOT, FOOT + STILTS[bay], -10.16, -5.7)); }
   }
+  // (from the boxes one flew over the railing behind them, 14 m down into the hollow: rails.mjs saw no way to it, for they stand before it)
+  out.push({ ...block(34, -half(IN), half(IN), H + 1, H + 9, IN + .02, IN + .14), edge: 1 });
   for (const [bay, a, b, y, c, d] of THINGS) out.push(block(bay, a, b, H, H + y, c, d));
   for (const { bay, x, y, z, turn, half: [hx, hz, high] } of bodies()) out.push(block(bay, x - hx, x + hx, y, y + high, z - hz, z + hz, 'wall', turn)); return out;
 }
