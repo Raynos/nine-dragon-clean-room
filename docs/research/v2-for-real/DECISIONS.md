@@ -597,7 +597,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The plain city lost its loose arms, and its bare tables got tops** (the builder's own choice): 11,688 bars that held
   nothing are left out, and about 1,600 tables that were four legs have a board. **Dyed strings hang over Kite Roofs'
   court** (the builder's own choice): 38, with lanterns, and three red ones lead to the gardeners' stair.
-  court** (the builder's own choice): 38, with lanterns, and three red ones lead to the gardeners' stair.
 - **The thinnest districts got people and one thing one remembers, no new streets** (the builder's own choice, after a
   count of all 24): in The Well a hen that runs from him until she is tired and then goes up in her basket, water to
   carry to the hall, and a counter that sells there. South of Station Road fifty metres of paper pinwheels on the
