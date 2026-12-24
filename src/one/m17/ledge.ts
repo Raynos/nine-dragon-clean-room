@@ -13,7 +13,7 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), PI = Math.PI;
 /** the ledge: how wide (from the glass at 0 to the edge), from where to where; the ribs, how far they stand out; the window at its end */
 export const LEDGE = { edge: -2.1, from: 2.5, to: -39, ribs: [-4, -11, -18, -25, -32], out: 1.05, deep: 0.55, window: V(-0.3, 0, -37.2) } as const;
 /** the lines: which stretch each of them combs, how long it takes there and back (s); how near is in it (m), how long until the shot (s), and what one costs (of his health) */
-export const LINES = { all: [{ z: [-5, -10.2], secs: 5.2, from: V(-34, 9, -4) }, { z: [-12, -17.2], secs: 4.6, from: V(-38, 12, -20) }, { z: [-19, -24.2], secs: 5.6, from: V(-33, 8, -28) }, { z: [-26, -31.2], secs: 4.2, from: V(-36, 11, -38) }], near: 0.75, sees: 0.32, costs: 0.14, rest: 1.4 } as const;
+export const LINES = { all: [{ z: [-5, -10.2], secs: 5.2, from: V(-34, 9, -4) }, { z: [-12, -17.2], secs: 4.6, from: V(-38, 12, -20) }, { z: [-19, -24.2], secs: 5.6, from: V(-33, 8, -28) }, { z: [-26, -31.2], secs: 4.2, from: V(-36, 11, -38) }], near: 0.75, sees: 0.32, costs: 0.14, rest: 1.4, /** after a hit the screen says so long where he is safe (s) */ told: 6 } as const;
 /** where a line lies on the ledge at this time (s): it goes there and back, and rests a little at either end behind a rib */
 export function lineAt(i: number, t: number): number { const { z, secs } = LINES.all[i]!, u = 0.5 - 0.5 * Math.cos((t / secs) * PI * 2), k = Math.min(1, Math.max(0, u * 1.24 - 0.12)); return z[0] + (z[1] - z[0]) * k; }
 /** behind a rib or against the glass beside it: they don't see him there */
@@ -43,12 +43,12 @@ export const ledge = (s: Set4): { things: readonly THREE.Object3D[]; draw(dt: nu
 };
 /** Up through the cloud: from rib to rib, past four red lines, to a lit window */
 export const cloud: Beat = ({ game, fresh, tries }) => {
-  if (fresh || tries) game.put('start'); const { hero, fight } = game, end = LEDGE.window; let left = false, rest = 0; const band = playing(game, 1); CLOUD.hot.fill(0);
+  if (fresh || tries) game.put('start'); const { hero, fight } = game, end = LEDGE.window; let left = false, rest = 0, /** s that the screen still says where they don't see him */ told = 0; const band = playing(game, 1); CLOUD.hot.fill(0);
   return {
-    hands: 'walk', to: end, /** s that the red lines have swept: for whoever plays it by keys (tests/one/m17-hands.ts) */ get swept() { return CLOUD.t; }, skip() { left = true; }, use: () => (Math.hypot(hero.pos.x - end.x, hero.pos.z - end.z) < 1.7 ? { at: { ...end, y: 1.3 }, word: 'Climb in', press() { left = true; game.sound('grille', end); } } : null),
+    hands: 'walk', to: end, /** s that the red lines have swept: for whoever plays it by keys (tests/one/m17-hands.ts) */ get swept() { return CLOUD.t; }, /** (nothing else says that the stone between the panes hides him) */ get prompt() { return told > 0 ? { press: 'walk' as const, text: 'Keep behind the stone' } : null; }, skip() { left = true; }, use: () => (Math.hypot(hero.pos.x - end.x, hero.pos.z - end.z) < 1.7 ? { at: { ...end, y: 1.3 }, word: 'Climb in', press() { left = true; game.sound('grille', end); } } : null),
     tick(dt: number) {
-      CLOUD.t += dt; rest -= dt; if (hero.pos.z < -14) band.tick(dt, Math.max(0.55, Math.min(1, 0.55 + (hero.pos.z - end.z) / 40)));
-      LINES.all.forEach((_, i) => { const on = rest <= 0 && !hidden(hero.pos) && Math.abs(hero.pos.z - lineAt(i, CLOUD.t)) < LINES.near; CLOUD.hot[i] = Math.max(0, Math.min(1, CLOUD.hot[i]! + (on ? dt / LINES.sees : -dt * 3))); if (CLOUD.hot[i]! >= 1) { CLOUD.hot[i] = 0; rest = LINES.rest; game.sound('hit_metal', hero.pos); fight.fighter.scathe('a shot out of the cloud', LINES.costs, { x: 1, y: 0, z: 0 }, 2, 'flinch'); } });
+      CLOUD.t += dt; rest -= dt; told -= dt; if (hero.pos.z < -14) band.tick(dt, Math.max(0.55, Math.min(1, 0.55 + (hero.pos.z - end.z) / 40)));
+      LINES.all.forEach((_, i) => { const on = rest <= 0 && !hidden(hero.pos) && Math.abs(hero.pos.z - lineAt(i, CLOUD.t)) < LINES.near; CLOUD.hot[i] = Math.max(0, Math.min(1, CLOUD.hot[i]! + (on ? dt / LINES.sees : -dt * 3))); if (CLOUD.hot[i]! >= 1) { CLOUD.hot[i] = 0; rest = LINES.rest; told = LINES.told; game.sound('hit_metal', hero.pos); fight.fighter.scathe('a shot out of the cloud', LINES.costs, { x: 1, y: 0, z: 0 }, 2, 'flinch'); } });
       return fight.fighter.down || !fight.fighter.alive ? 'lost' : left ? 'done' : 'on';
     },
     stop() { CLOUD.hot.fill(0); band.stop(); },
