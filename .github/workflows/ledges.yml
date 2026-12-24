@@ -4,6 +4,11 @@ name: Ledges
 
 on:
   workflow_dispatch:
+    inputs:
+      ask:
+        description: "Only these, with ; between: at x,y,z[,m] or leaves x,y,z (ledges.mjs says what they ask)"
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -17,6 +22,8 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      # (the machines are everybody's: never more than six at once)
+      max-parallel: 6
       matrix:
         part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
@@ -30,4 +37,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node tools/films.mjs .vite/films --city
-      - run: node --max-old-space-size=12000 tools/zone/ledges.mjs --part ${{ matrix.part }}/12
+      - run: node --max-old-space-size=12000 tools/zone/ledges.mjs --part "$PART/12" ${ASK:+--ask "$ASK"}
+        env:
+          PART: ${{ matrix.part }}
+          ASK: ${{ inputs.ask }}

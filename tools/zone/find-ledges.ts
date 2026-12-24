@@ -79,7 +79,7 @@ function off(place: Place, at: Vec, from: Vec, floor: (p: Vec) => boolean, whole
   const start = { x: at.x, y: whole ? from.y + .3 : Math.min(from.y, at.y + 2.5), z: at.z }, h = new Climber(place, start, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; h.roams = true;
   for (let t = 0, still = 0; whole ? t < 40 && still < 1.2 : t < 1.4; t += M.tick) { const { y } = h.pos; pad.now += M.tick; pad.world(0, 0, look); h.tick(pad, look); place.phys.step(); still = Math.abs(h.pos.y - y) < .002 ? still + M.tick : 0; }
   const lies = { ...h.pos }; if (!whole && (Math.hypot(lies.x - at.x, lies.z - at.z) > 2 || lies.y < at.y - 1.5)) return 'slides off'; if (note) note.lies = { ...lies, how: h.dead ? 'dead' : h.grounded ? 'on his feet' : h.st };
-  if (whole && !comes(place, at, from)) return 'nobody gets there'; if (h.dead) return null; if (h.grounded && floor(lies)) return 'a floor';
+  if (whole && !comes(place, at, from, lies)) return 'nobody gets there'; if (h.dead) return null; if (h.grounded && floor(lies)) return 'a floor';
   for (const [how, press] of Object.entries(HOW)) for (let q = 0; q < 12; q++) {
     const s = Math.sin(q * Math.PI / 6), c = Math.cos(q * Math.PI / 6), h = new Climber(place, { ...lies, y: lies.y + .05 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(s, c) + Math.PI, pitch: 0 }; h.roams = true;
     for (let n = 0; n * M.tick < 5; n++) {
@@ -89,15 +89,41 @@ function off(place: Place, at: Vec, from: Vec, floor: (p: Vec) => boolean, whole
   }
   return null;
 }
-/** Does his body get down there at all from the edge? Set down in a gap narrower than he is he hangs between its walls, and that looks like a trap: so he walks off the edge towards it, runs, and leaps */
-function comes(place: Place, at: Vec, from: Vec): boolean {
+/** Does his body get down to where he lay at all from the edge? Set down in a gap narrower than he is he hangs between its walls, and that looks like a trap: so he walks off the edge towards it, runs, and leaps */
+function comes(place: Place, at: Vec, from: Vec, lies: Vec): boolean {
   const yaw = Math.atan2(at.x - from.x, at.z - from.z);
   for (const aside of [0, -.35, .35]) for (const back of [0, 1.5]) for (const leap of [false, true]) {
     const s = Math.sin(yaw + aside), c = Math.cos(yaw + aside), h = new Climber(place, { x: from.x - s * back, y: from.y + .05, z: from.z - c * back }, 0), pad = new CodePad(), look = { yaw: yaw + aside + Math.PI, pitch: 0 }; h.roams = true;
-    for (let n = 0; n * M.tick < 6; n++) {
+    for (let n = 0; n * M.tick < 12; n++) {
       const on = n > 6 && Math.hypot(h.pos.x - from.x + s * back, h.pos.z - from.z + c * back) < back + Math.hypot(at.x - from.x, at.z - from.z); pad.now += M.tick; pad.world(on ? s : 0, on ? c : 0, look); if (leap && n === 14) pad.press('jump'); if (leap && n === 22) pad.release('jump');
-      h.tick(pad, look); place.phys.step(); if (h.pos.y < from.y - LOW && Math.hypot(h.pos.x - at.x, h.pos.z - at.z) < 1.2) return true; if (h.dead) break;
+      h.tick(pad, look); place.phys.step(); if (Math.hypot(h.pos.x - lies.x, h.pos.y - lies.y, h.pos.z - lies.z) < .5) return true; if (h.dead) break;
     }
   }
   return false;
+}
+
+export interface Island { at: Vec; /** floors of half a metre in this piece of ground */ size: number; /** how he gets back to the ways he walks on, and where he lands there; or null */ out: string | null; /** if not: other ground he lands on */ else?: string }
+/** Pieces of ground with no way on foot to the rest (wherever he came there from: the hook, the umbrella, a flight): does his body get back to the ways he walks on, over any edge of it, on foot, with leaps, or climbing? */
+export async function leaves({ cells, nav, walked, own }: City, name: string, spots: readonly Vec[]): Promise<Island[]> {
+  const [i, k] = name.split(',').map(Number) as [number, number], phys = await Physics.create(), place = new Place(phys);
+  for (const id of cells.ids) { const [a, , c] = id.split(',').map(Number) as [number, number, number]; if (Math.abs(a - i) <= 1 && Math.abs(c - k) <= 1) place.addCell(id as CellId, cells.solid(id)); }
+  const x0 = (i - MID) * CELL, z0 = (k - MID) * CELL; phys.addStatic(own.filter((b) => { const r = Math.hypot(b.hx, b.hy, b.hz) + 40; return b.x + r > x0 && b.x - r < x0 + CELL && b.z + r > z0 && b.z - r < z0 + CELL; })); phys.step(); phys.refreshQueries();
+  const id = (p: Vec): number => { const f = nav.nearestId(p, FLOOR); return f >= 0 && Math.abs(nav.point(f).y - p.y) < .6 ? f : -1; }, out: Island[] = [];
+  for (const at of spots) {
+    const start = nav.nearestId(at, 1); if (start < 0) { out.push({ at, size: 0, out: 'no floor there' }); continue; }
+    const piece = new Set([start]); for (const f of piece) { if (piece.size > 6000) break; for (const g of nav.beside(f)) if (g >= 0) piece.add(g); }
+    if ([...piece].some((f) => walked.has(f))) { out.push({ at, size: piece.size, out: 'a way on foot' }); continue; }
+    const rim = [...piece].flatMap((f) => { const b = [...nav.beside(f)]; return DIRS.slice(0, 4).flatMap(([x, z], s) => (b[s]! < 0 ? [{ f, x, z }] : [])); }), some = rim.filter((_, n) => n % Math.max(1, Math.floor(rim.length / 24)) === 0); let way: string | null = null; const lands = new Map<string, number>();
+    tries: for (const [how, press] of Object.entries(HOW)) for (const { f, x, z } of some) {
+      const p = nav.point(f), h = new Climber(place, { ...p, y: p.y + .05 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(x, z) + Math.PI, pitch: 0 }; h.roams = true;
+      for (let n = 0, still = 0, last = p; n * M.tick < 20; n++) {
+        const go = n > 6 && n < 240; pad.now += M.tick; pad.world(go ? x : 0, go ? z : 0, look); if (n < 240) for (const [on, off] of press) { if (n % 100 === on) pad.press('jump'); if (n % 100 === off) pad.release('jump'); }
+        h.tick(pad, look); place.phys.step(); if (h.dead) break; still = Math.hypot(h.pos.x - last.x, h.pos.y - last.y, h.pos.z - last.z) < .002 ? still + 1 : 0; last = { ...h.pos }; if (n % 5 || !h.grounded) { if (still > 90 && n > 240) break; continue; }
+        const g = id(h.pos); if (g < 0 || piece.has(g)) { if (n > 300) break; continue; } if (walked.has(g)) { way = `${how} from ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)} to ${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}`; break tries; }
+        if (n > 240) { const w = [h.pos.x, h.pos.y, h.pos.z].map((v) => v.toFixed(0)).join(', '); lands.set(w, (lands.get(w) ?? 0) + 1); break; }
+      }
+    }
+    out.push({ at, size: piece.size, out: way, ...(!way && lands.size && { else: [...lands].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([w, n]) => `${w} (${n})`).join('; ') }) });
+  }
+  phys.world.free(); return out;
 }

@@ -2,6 +2,8 @@
 //
 //   node tools/zone/ledges.mjs --at x,y,z[,m]      only under the floors so near that place (12 m): a minute
 //   node tools/zone/ledges.mjs --part 0/8          one eighth of the city. All of it goes to GitHub: gh workflow run ledges.yml
+//   node tools/zone/ledges.mjs --ask 'at 1,2,3,4;leaves 5,6,7' [--part 0/8]     a list with ; between. `leaves x,y,z`: from that piece of ground, which has no way on foot to the rest, does he get back to
+//                                                  the ways he walks on? At GitHub: gh workflow run ledges.yml -f ask='...'
 //
 // SHUTIN says where he lies, how big it is, and from where he fell. It needs the city's file (node tools/films.mjs .vite/films --city).
 import { readFileSync } from 'node:fs';
@@ -9,18 +11,37 @@ import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { runnerImport } from 'vite';
 
-const root = resolve(import.meta.dirname, '../..'), args = process.argv.slice(2), after = (word) => { const i = args.indexOf(word); return i < 0 ? null : args[i + 1]; }, part = after('--part')?.split('/').map(Number), one = after('--at')?.split(',').map(Number);
-if (!part && !one) throw new Error('--at x,y,z[,m] or --part 0/8');
+const root = resolve(import.meta.dirname, '../..'), args = process.argv.slice(2), after = (word) => { const i = args.indexOf(word); return i < 0 ? null : args[i + 1]; }, part = after('--part')?.split('/').map(Number), one = after('--at'), ask = one ? `at ${one}` : after('--ask');
+if (!part && !ask) throw new Error('--at x,y,z[,m] or --part 0/8 or --ask list');
 process.chdir(root); const now = JSON.parse(readFileSync('pages/city/now.json', 'utf8')), zipped = (path) => new Uint8Array(gunzipSync(readFileSync(path))).buffer;
 const m = (await runnerImport(join(root, 'tools/zone/find-ledges.ts'), { configFile: false, root, logLevel: 'error' })).module;
 const file = JSON.parse(gunzipSync(readFileSync(`.vite/films/${now.file.split('/').pop()}`)).toString()), city = m.city(file, zipped(`src/zone/city/ways/${now.city}.ways`), zipped(`src/zone/city/land/${now.city}.land`));
-const f = (p) => [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(', '), at = one && { x: one[0], y: one[1], z: one[2] };
+const f = (p) => [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(', '), column = ([x, , z]) => `${Math.floor(x / 64) + 4},${Math.floor(z / 64) + 4}`;
+/** those of a list, biggest first, that this part takes */
+const mine = (all) => all.filter((_, i) => !part || i % part[1] === part[0]);
+if (ask) {
+  const jobs = new Map(); for (const line of ask.split(/[\n;]/)) {
+    const [what, where = ''] = line.trim().split(' '), p = where.split(',').map(Number); if (p.length < 3 || !p.every(Number.isFinite)) continue;
+    const key = what === 'at' ? line.trim() : column(p); jobs.set(key, { what, spots: [...jobs.get(key)?.spots ?? [], p] });
+  }
+  for (const { what, spots } of mine([...jobs.values()].sort((a, b) => b.spots.length - a.spots.length))) {
+    const [x, y, z, r = 12] = spots[0], name = column(spots[0]), t = Date.now(), took = () => `${((Date.now() - t) / 1000).toFixed(0)} s`;
+    if (what === 'at') {
+      const { ledges, edges } = await m.ledgesIn(city, name, { at: { x, y, z }, r }); console.log(`COLUMN ${name} | edges ${edges} | ledges ${ledges.length} | ${took()}`);
+      for (const l of ledges) console.log(`LEDGE | ${f(l.at)} | ${l.size} places | from ${f(l.from)} | ${l.out ?? `SHUT IN, he lies at ${f(l.lies)} ${l.lies.how}`}`);
+    } else {
+      const got = await m.leaves(city, name, spots.map(([x, y, z]) => ({ x, y, z }))); console.log(`COLUMN ${name} | pieces ${got.length} | ${took()}`);
+      for (const l of got) console.log(`${l.out ? 'AWAY' : 'STAYS'} | ${f(l.at)} | ${l.size} floors | ${l.out ?? `lands on ${l.else ?? 'nothing else'}`}`);
+    }
+  }
+  console.log('DONE'); process.exit(0);
+}
 // (the fullest columns first and dealt out in turn, so that no part has them all)
-const names = at ? [`${Math.floor(at.x / 64) + 4},${Math.floor(at.z / 64) + 4}`] : [...city.columns].sort((a, b) => b[1].length - a[1].length).map(([n]) => n).filter((_, i) => i % part[1] === part[0]);
+const names = mine([...city.columns].sort((a, b) => b[1].length - a[1].length).map(([n]) => n));
 console.log(`${city.walked.size} floors walked, ${city.columns.size} columns, ${names.length} of them here`); let shut = 0;
 for (const name of names) {
-  const t = Date.now(), { ledges, edges } = await m.ledgesIn(city, name, at && { at, r: one[3] ?? 12 }), bad = ledges.filter((l) => !l.out); shut += bad.length;
+  const t = Date.now(), { ledges, edges } = await m.ledgesIn(city, name), bad = ledges.filter((l) => !l.out); shut += bad.length;
   console.log(`COLUMN ${name} | edges ${edges} | ledges ${ledges.length} | shut in ${bad.length} | ${((Date.now() - t) / 1000).toFixed(0)} s`);
-  if (at) for (const l of ledges) console.log(`LEDGE | ${f(l.at)} | ${l.size} places | from ${f(l.from)} | ${l.out ?? `SHUT IN, he lies at ${f(l.lies)} ${l.lies.how}`}`); else for (const l of bad) console.log(`SHUTIN | ${f(l.at)} | ${l.size} places | from ${f(l.from)} | he lies at ${f(l.lies)} ${l.lies.how}`);
+  for (const l of bad) console.log(`SHUTIN | ${f(l.at)} | ${l.size} places | from ${f(l.from)} | he lies at ${f(l.lies)} ${l.lies.how}`);
 }
 console.log(`DONE ${names.length} columns, ${shut} shut in`); process.exit(0);
