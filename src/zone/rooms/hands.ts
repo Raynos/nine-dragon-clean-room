@@ -54,20 +54,26 @@ export function fits(h: Pick<Hands, 'from' | 'to' | 'fov' | 'half'>, aspect: num
   return { back: Math.max(1, need / open), fov: Math.atan(open) * 360 / Math.PI };
 }
 
+/** What there is to do and how far he is, small, over the button's own line for as long as it goes on: that one says it only at first, with the keys beside it */
+function reminds(): { says(line: string | null): void; stop(): void } {
+  if (typeof document === 'undefined') return { says() {}, stop() {} }; const e = document.createElement('p'); let was: string | null = null; e.className = 'hands-how'; e.hidden = true;
+  e.style.cssText = 'position:fixed;z-index:4;left:50%;transform:translate(-50%,-100%);margin:0;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);padding:3px 10px;border-radius:5px;font:600 14px/1.35 system-ui,sans-serif;text-align:center;color:#f1e6cf;background:#0c0a08b8;pointer-events:none;top:calc(env(safe-area-inset-top, 0px) + ' + 'min(max(74px, 15vh), max(58px, 15vh)) - 7px)';
+  document.body.append(e); return { says(line) { if (line === was) return; was = line; e.hidden = !line; e.textContent = line ?? ''; }, stop() { e.remove(); } };
+}
 /** `ends`: he has done it. `shows` is asked by the room itself in every picture (Table.draw), so that it also stands there while nobody plays */
 export function plays(h: Hands, q: Round, place: Place, o: { input: Pick<Input, 'move' | 'isHeld' | 'consume' | 'device'>; sound(id: string): void; aspect(): number; ends(q: Round): void; stops(): void }): Playing {
-  const slid = finger(typeof window === 'undefined' ? null : window); let t = 0, back = 0, idle = 0, last = 0, over = false, moved = false, zoom = 0;
+  const slid = finger(typeof window === 'undefined' ? null : window), how = reminds(); let t = 0, back = 0, idle = 0, last = 0, over = false, moved = false, zoom = 0;
   return {
     hands: 'none', get count() { return q.count; },
     get prompt() { if (q.done) return null; if (!moved && t < SAYS) return { press: 'walk' as const, text: o.input.device === 'touch' ? h.glass : h.keys }; return q.word ? { press: 'interact' as const, text: q.word, ...(h.holds && { hold: 1, far: q.far ?? 0 }) } : { press: 'interact' as const, text: 'Let go' }; },
     tick(dt) {
-      t += dt; if (over) return 'done'; if (q.done) { last += dt; if (last > LAST) return 'done'; return 'on'; } const { input } = o;
+      t += dt; { const line = o.input.device === 'touch' ? h.glass : h.keys, far = q.count; /* (and how far he is: the city's page shows no counter) */ how.says(over || q.done ? null : !moved && t < SAYS ? far : far ? `${line}  ·  ${far}` : line); } if (over) return 'done'; if (q.done) { last += dt; if (last > LAST) return 'done'; return 'on'; } const { input } = o;
       /* (the press that brought him here is not the first of it) */ const early = t < 0.4, press = input.consume('interact') && !early, n: Now = { x: input.move.x || slid.x, y: input.move.y || slid.y, held: !early && input.isHeld('interact'), press };
       const busy = Math.abs(n.x) > 0.2 || n.held || n.press || (!!h.back && Math.abs(n.y) > 0.2); if (busy) moved = true; idle = busy ? 0 : idle + dt; back = !h.back && n.y < -0.6 && Math.abs(n.x) < 0.5 ? back + dt : 0;
       if (back > BACK || idle > IDLE || (press && !q.word)) { over = true; return 'done'; }
       const s = q.tick(dt, n); if (s) o.sound(s); if (q.done) o.ends(q); return 'on';
     },
     lens(dt): Lens { zoom = Math.min(1, zoom + dt / 0.7); const k = (1 - zoom) ** 3, { back, fov } = fits(h, o.aspect()), way = (i: number): number => h.to[i]! + (h.from[i]! - h.to[i]!) * back, from = there(place, [way(0), way(1) + k * 0.25, way(2) + k * 0.5]); return { ...shot(from, there(place, h.to), fov), near: 0.05, hero: false }; },
-    skip() { over = true; }, stop() { slid.stop(); o.input.consume('interact', 9); o.stops(); },
+    skip() { over = true; }, stop() { slid.stop(); how.stop(); o.input.consume('interact', 9); o.stops(); },
   };
 }
