@@ -36,7 +36,7 @@ const plays = (key, what) => async (w) => {
   if (what === 'told' && !v.done) { v = await until(w, (x) => x.talk || x.done, 4); if (!v.talk && !v.done) { await w.e.walk(...on(0.5, -2.95), 0.6, 12, { flat: true }); v = await until(w, (x) => x.talk || x.use === 'Talk', 6); if (!v.talk) await w.key('KeyE'); await w.wait(800); } await listens(w); }
   v = await until(w, (x) => x.done, 15); w.check('it is over', v.done, said(v)); await w.wait(9000); v = await now(w); w.check('it is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`);
   w.check('and the sword is his', await w.p.evaluate(() => window.one.visit.gear.rewards.includes('chors-sword')));
-  const [x1, z1] = on(0.6, 5); await w.put([x1, 110.1, z1], w.NORTH, 4000); await w.again('a week later'); v = await until(w, (x) => x.shown.length > 0, 20);
+  const [x1, z1] = on(0.6, 5); await w.put([x1, 110.1, z1], w.NORTH, 4000); await w.again('a week later'); v = await until(w, (x) => x.shown.includes(what === 'hidden' ? 'mr-chor' : 'chor-daughter'), 20); // (the street's own four are there at once)
   w.check(what === 'hidden' ? 'he sits in the row, with the poles beside him' : 'only his daughter is there, at her door', what === 'hidden' ? v.shown.includes('mr-chor') : v.shown.includes('chor-daughter') && !v.shown.includes('mr-chor'), said(v));
   await w.e.walk(...on(0, -3.1), 0.7, 14, { flat: true }); w.say('   he hears:', (await w.words(3000)).slice(-160)); const e = await w.is(); w.check('the way through is free', e.y > 109.5, w.text(e));
 };
