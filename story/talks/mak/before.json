@@ -1,0 +1,12 @@
+{
+  "id": "mak/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Mak, the New Tower",
+  "hears": "near",
+  "steps": [
+    { "id": "taking", "who": "mak", "text": "Nobody's taking these. They're for somebody.", "tone": "level" },
+    { "id": "not-for", "who": "tao", "text": "I'm not here for a door.", "tone": "flat" },
+    { "id": "hinges", "who": "mak", "text": "Everyone says that. Then I find the hinges.", "tone": "dry" }
+  ],
+  "skip": ""
+}

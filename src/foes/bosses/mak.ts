@@ -24,7 +24,7 @@ export const MAK = {
   stands: 0.7, turned: 2.1, caught: 2.4, /** m from the door that count as beside it */ beside: 1.75,
   /** what a cut does to him while he runs, while he stands, and while he reels */
   fast: 0.45, still: 1, soft: 1.45,
-  /** taps until a wedge is out, and s between two of them */ taps: 3, tap: 0.85,
+  /** taps until a wedge is out, and s between two of them */ taps: 3, tap: 0.85, /** he comes so often before he taps again; without his four men, who pass him what he needs, more seldom */ every: [2, 4],
   /** the last door: s until he comes with everything; how fast (m/s); s that he hangs in the wall after a miss; what a cut does to him in the frame */
   waits: 3.4, charge: 8.4, hangs: 2.6, frame: 1.3,
   /** he has to be so near a sill to kick the wedge in (m); wedges there are */ reach: 1.25, wedges: 3,
@@ -47,7 +47,7 @@ export function evenRound(mid: Vec, r = 4.5): Round {
   return { mid, r, doors: Array.from({ length: 12 }, (_, i) => ({ n: i + 1, at: at(i + 1), wide: i === 0 || i === 6 ? 1.6 : 0.9 })), groups: [[12, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]], sills: [1, 4, 7, 10], out: 1 };
 }
 export type MakEvent = { type: 'draught' | 'in' | 'out' | 'shut' | 'opens'; door: number } | { type: 'tap'; group: number; n: number } | { type: 'part'; part: 2 | 3 } | { type: 'caught' | 'wall' | 'beaten' };
-export interface MakSetup { round: Round; tries?: number; on?: (e: MakEvent) => void }
+export interface MakSetup { round: Round; tries?: number; on?: (e: MakEvent) => void; /** doors that somebody has nailed up for good */ nailed?: readonly number[]; /** his four men are gone */ alone?: boolean; /** he stands there when it begins, and goes out by a door first; without it he is behind them from the start */ from?: { at: Vec; facing: number } }
 /** what he can do at a sill: kick a wedge in, or pull it out of the door he came by */
 export interface Sill { group: number; does: 'wedge' | 'pull' }
 
@@ -60,14 +60,14 @@ export class Mak implements Mind {
   part: 1 | 2 | 3 = 1; state: State = 'behind'; /** which door he uses now, and which groups are wedged */ door = 0; readonly held = new Set<number>();
   /** the group he taps at, and how often he has */ tapping = -1; tapped = 0; /** s he reels and can be hit */ open = 0;
   private t: number = 1.2; private run: { x: number; z: number } | null = null; private struck_ = false; private saw: Act | null = null; private went = 0; private begun = false; private n = 0; private walls: RAPIER.RigidBody | null = null; private readonly locks = new Map<number, RAPIER.RigidBody>();
-  constructor(readonly f: Foe, private readonly b: Grip, readonly o: MakSetup) { this.shuts(); }
+  constructor(readonly f: Foe, private readonly b: Grip, readonly o: MakSetup) {}
 
   // ---------------------------------------------------------------- doors
   private tell(e: MakEvent): void { this.o.on?.(e); }
   private at(n: number): MakDoor { return this.o.round.doors[n - 1]; }
   groupOf(n: number): number { return this.o.round.groups.findIndex((g) => g.includes(n as never)); }
   /** that door stands shut */
-  shut(n: number): boolean { return this.part === 3 ? n !== this.door : this.held.has(this.groupOf(n)); }
+  shut(n: number): boolean { return this.part === 3 ? n !== this.door : !!this.o.nailed?.includes(n) || this.held.has(this.groupOf(n)); }
   get left(): number { return MAK.wedges - this.held.size; }
   /** he is in the room, for all to see */
   get here(): boolean { return this.state === 'in' || this.state === 'stands' || this.state === 'out' || this.state === 'frame' || this.state === 'charge' || this.state === 'back'; }
@@ -113,13 +113,13 @@ export class Mak implements Mind {
   private puts(p: { x: number; z: number }): void { this.b.put({ x: p.x, y: this.o.round.mid.y, z: p.z }); }
   /** in a straight line there, so fast; true when he is there */
   private moves(to: { x: number; z: number }, speed: number, near = 0.05): boolean {
-    const { f } = this, d = flat(f.pos, to); if (d <= near) return true; const k = Math.min(1, (speed * DT) / d); this.puts({ x: f.pos.x + (to.x - f.pos.x) * k, z: f.pos.z + (to.z - f.pos.z) * k }); f.facing = Math.atan2(to.x - f.pos.x, to.z - f.pos.z); return d <= speed * DT + near;
+    const { f } = this, d = flat(f.pos, to); if (d <= near) return true; const k = Math.min(1, (speed * DT) / d); this.puts({ x: f.pos.x + (to.x - f.pos.x) * k, z: f.pos.z + (to.z - f.pos.z) * k }); f.facing = Math.atan2(to.x - f.pos.x, to.z - f.pos.z); /* (so that his legs run) */ f.vel.x = Math.sin(f.facing) * speed; f.vel.z = Math.cos(f.facing) * speed; return d <= speed * DT + near;
   }
   /** stopped short: he reels, and is open for so long */
   private reels(secs: number): void { this.open = secs; this.b.drop(); this.goes('stands', secs); this.run = null; }
 
   tick(): void {
-    const { f, b, o: { round } } = this, h = f.fight.hero.pos; if (!this.begun) { this.begun = true; this.begins(); this.puts(this.past(4, 1)); }
+    const { f, b, o: { round } } = this, h = f.fight.hero.pos; if (!this.begun) { this.begun = true; this.shuts(); this.begins(); if (this.o.from) this.leaves(); else this.puts(this.past(4, 1)); } f.vel.x = f.vel.z = 0;
     this.lock(); this.open = Math.max(0, this.open - DT); this.t -= DT; if (f.st === 'stagger' || f.st === 'broken' || f.st === 'down') b.enter('fight');
     if (this.saw && f.act !== this.saw) { this.struck_ = this.saw.tell.struck === true; this.saw = null; } if (f.act) this.saw = f.act;
     const { look } = this; look.stance = this.open > 0 ? 'spent' : this.state === 'frame' ? 'frame' : this.here ? 'run' : 'gone'; look.spent = !this.here; look.k = this.open > 0 ? 0 : 1;
@@ -127,7 +127,7 @@ export class Mak implements Mind {
     switch (this.state) {
       case 'behind': {
         this.puts(this.past(this.went || 4, 1)); if (this.t > 0) return;
-        if (this.part === 2 && this.held.size && this.n % 2 === 1) { this.n++; const all = [...this.held]; this.tapping = all[this.n % all.length]; this.tapped = 0; this.goes('taps', MAK.tap); return; }
+        if (this.part === 2 && this.held.size && this.n % MAK.every[this.o.alone ? 1 : 0] === 1) { this.n++; const all = [...this.held]; this.tapping = all[this.n % all.length]; this.tapped = 0; this.goes('taps', MAK.tap); return; }
         this.n++; this.door = this.picks(); if (!this.door) { this.goes('behind', 0.5); return; }
         this.goes('draught', MAK.draught * MAK.slower[this.ease]); this.tell({ type: 'draught', door: this.door }); return;
       }
@@ -186,7 +186,7 @@ export class Mak implements Mind {
   struck(): void {
     const { f } = this; if (this.part === 3 || f.hp > this.floor) return;
     this.part = (this.part + 1) as 2 | 3; this.open = 0; this.tapping = -1; this.b.drop(); this.run = null;
-    if (this.part === 3) { const { round } = this.o, h = f.fight.hero.pos; /* (the one furthest from the hero: there is a whole room between them) */ this.door = [...round.doors].filter((d) => d.wide < 1.2).sort((a, b) => flat(b.at, h) - flat(a.at, h))[0].n; for (let g = 0; g < round.groups.length; g++) this.held.add(g); this.goes('back', 0.6); }
+    if (this.part === 3) { const { round } = this.o, h = f.fight.hero.pos; /* (the one furthest from the hero: there is a whole room between them) */ this.door = round.doors.filter((d) => d.wide < 1.2 && !this.o.nailed?.includes(d.n)).sort((a, b) => flat(b.at, h) - flat(a.at, h))[0].n; for (let g = 0; g < round.groups.length; g++) this.held.add(g); this.goes('back', 0.6); }
     else { this.leaves(); }
     this.begins(); this.tell({ type: 'part', part: this.part });
   }
@@ -202,6 +202,6 @@ const kindOf = (o: MakSetup, made: (m: Mak) => void): OwnKind => ({
   hp: 13, speed: MAK.runs, keep: 1.6, poise: 999, radius: 0.4, height: 1.74, attacks: Object.values(BLOWS), mind: (f: Foe, b: Grip) => { const m = new Mak(f, b, o); made(m); return m; },
 }) as unknown as OwnKind;
 export function makIn(fight: Fight, level: number, o: MakSetup, more: ConstructorParameters<typeof Foe>[5] = {}): { foe: Foe; mak: Mak } {
-  let mak!: Mak; const { round } = o, d = round.doors[3].at, at = { x: d.x + (d.x - round.mid.x) * 0.2, y: round.mid.y, z: d.z + (d.z - round.mid.z) * 0.2 };
-  const foe = fight.spawn('cleaver_boy', level, at, { ...more, own: kindOf(o, (m) => { mak = m; }), facing: 0, committed: true }); return { foe, mak };
+  let mak!: Mak; const { round } = o, d = round.doors[3].at, at = o.from ? { ...o.from.at } : { x: d.x + (d.x - round.mid.x) * 0.2, y: round.mid.y, z: d.z + (d.z - round.mid.z) * 0.2 };
+  const foe = fight.spawn('cleaver_boy', level, at, { ...more, own: kindOf(o, (m) => { mak = m; }), facing: o.from?.facing ?? 0, committed: true }); return { foe, mak };
 }

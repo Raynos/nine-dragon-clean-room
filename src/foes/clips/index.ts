@@ -27,8 +27,9 @@ import { FOK_CLIPS } from './fok';
 import { CHOW_CLIPS } from './chow';
 import { YEUNG_CLIPS } from './yeung';
 import { TSUI_CLIPS } from './tsui';
+import { MAK_CLIPS } from './mak';
 
-const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS, ...SUNG_CLIPS, ...LIN_CLIPS, ...SZE_CLIPS, ...YIU_CLIPS, ...CHOW_CLIPS, ...FOK_CLIPS, ...SIU_CLIPS, ...DROPPER_CLIPS, ...YEUNG_CLIPS, ...TSUI_CLIPS };
+const ALL: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...HOOK, ...WINCHMAN, ...BLADES, ...LONG, ...WAITS, ...LUK_CLIPS, ...TSANG_CLIPS, ...SHEK_CLIPS, ...YIP_CLIPS, ...LO_CLIPS, ...SUNG_CLIPS, ...LIN_CLIPS, ...MAK_CLIPS, ...SZE_CLIPS, ...YIU_CLIPS, ...CHOW_CLIPS, ...FOK_CLIPS, ...SIU_CLIPS, ...DROPPER_CLIPS, ...YEUNG_CLIPS, ...TSUI_CLIPS };
 /** Whoever waits holds his blade with a straight wrist. Guns have an upper side, and what is round or nothing needs no easing */
 const GUNS = /^(toll|rifle|marksman|slinger|torch|grenade)_/;
 export const FOE_BLOWS: Readonly<Record<string, Blow>> = Object.fromEntries(Object.entries(ALL).map(([k, b]) => [k, b.loop ? (GUNS.test(k) || b.round || b.empty ? b : { ...b, eases: true }) : b.runs ? b : { ...b, braces: true }]));
@@ -54,6 +55,8 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   // (her rules: foes/bosses/chow.ts. They name the sides as he sees them: his left is her right arm. Which elbow it is her mind says)
   // (his rules: foes/bosses/yeung.ts. In the third round his cup stands on the table, and so he stands otherwise)
   yeung: { rest: 'yeung_cup', blows: { long: 'yeung_long', turn: 'yeung_turn', free: 'yeung_free', first: 'yeung_first', second: 'yeung_second', third: 'yeung_third' }, stances: { cup: 'yeung_cup', puts: 'yeung_cup', both: 'yeung_both', open: 'yeung_open', spent: 'yeung_spent', done: 'yeung_done' } },
+  // (his rules: foes/bosses/mak.ts. In the frame of the last door he stands otherwise, for he has no room)
+  mak: { rest: 'mak_guard', blows: { mallet: 'mak_mallet', all: 'mak_all', poke: 'mak_poke' }, stances: { frame: 'mak_frame', spent: 'mak_spent' } },
   // (her rules: foes/bosses/tsui.ts. In the third round she stands as the hero does, and has his own blows)
   tsui: { rest: 'tsui_plan', blows: { down: 'tsui_down', across: 'tsui_across', sham: 'tsui_sham', late: 'tsui_late', rap: 'tsui_rap', there: 'tsui_there', oak: 'tsui_oak', balsa: 'tsui_balsa', 'as cut': 'tsui_as_cut', 'as back': 'tsui_as_back', 'as thrust': 'tsui_as_thrust', 'as heavy': 'tsui_as_heavy', 'as counter': 'tsui_as_counter' }, stances: { plan: 'tsui_plan', 'as him': 'tsui_as_him', open: 'tsui_open', hat: 'tsui_hat', lifts: 'tsui_lifts', takes: 'tsui_takes', done: 'tsui_done' } },
   chow: { rest: 'chow_elbows', calm: ['chow_waits'], blows: { left: 'chow_right', right: 'chow_left', elbow: 'chow_elbow_l', elbow_l: 'chow_elbow_r', elbow_r: 'chow_elbow_l', drop: 'chow_drop' }, stances: { waits: 'chow_waits', climbs: 'chow_climbs', open: 'chow_open', done: 'chow_done' }, perched: ['climbs', 'hidden'] },
@@ -100,6 +103,7 @@ export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number
   sze: [{ id: 'ankles', wind: 1.25, recover: 0.35, reach: 6.6 }, { id: 'head', wind: 1.25, recover: 0.35, reach: 6.6 }, { id: 'knife', wind: 0.7, recover: 0.3, reach: 2.3 }],
   lin: [{ id: 'cut', wind: 0.79, recover: 0.3, reach: 2 }],
   yeung: [{ id: 'long', wind: 1.45, recover: 0.5, reach: 2.8, lunge: 0.7 }, { id: 'turn', wind: 1.1, recover: 0.5, reach: 2.8, lunge: 0.7 }, { id: 'free', wind: 0.72, recover: 0.5, reach: 3, lunge: 1.6 }, { id: 'first', wind: 0.85, recover: 0.15, reach: 2.8, lunge: 0.7 }, { id: 'second', wind: 0.6, recover: 0.15, reach: 2.8, lunge: 1 }, { id: 'third', wind: 0.78, recover: 0.4, reach: 2.8, lunge: 1.2 }],
+  mak: [{ id: 'mallet', wind: 0.62, recover: 0.3, reach: 2.3 }, { id: 'all', wind: 1.05, recover: 0.3, reach: 2.2 }, { id: 'poke', wind: 0.75, recover: 0.7, reach: 2 }],
   tsui: [{ id: 'down', wind: 1, recover: 0.4, reach: 2.7, lunge: 0.8 }, { id: 'across', wind: 0.8, recover: 0.4, reach: 2.7, lunge: 0.8 }, { id: 'sham', wind: 0.8, recover: 0.05, reach: 2.7, lunge: 0.8 }, { id: 'late', wind: 0.62, recover: 0.4, reach: 2.7, lunge: 0.8 }, { id: 'rap', wind: 0.62, recover: 0.3, reach: 2.4, lunge: 0.8 }, { id: 'there', wind: 0.7, recover: 0.35, reach: 2.9, lunge: 2.6 }, ...['oak', 'balsa'].map((id) => ({ id, wind: 1.35, recover: 0.4, reach: 40 })),
     { id: 'as cut', wind: 0.72, recover: 0.12, reach: 2.7, lunge: 0.8 }, { id: 'as back', wind: 0.62, recover: 0.12, reach: 2.7, lunge: 0.8 }, { id: 'as thrust', wind: 0.8, recover: 0.2, reach: 3.1, lunge: 1.2 }, { id: 'as heavy', wind: 1.05, recover: 0.3, reach: 2.7, lunge: 0.8 }, { id: 'as counter', wind: 0.6, recover: 0.2, reach: 2.7, lunge: 1.5 }],
   chow: [...['left', 'right'].map((id) => ({ id, wind: 0.55, recover: 0.05, reach: 1.25, lunge: 0.35 })), ...['elbow', 'elbow_l', 'elbow_r'].map((id) => ({ id, wind: 0.29, recover: 0.05, reach: 1.25, lunge: 0.35 })), { id: 'drop', wind: 1, recover: 0.2, reach: 1.45 }],

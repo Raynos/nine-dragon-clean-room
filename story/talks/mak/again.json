@@ -1,0 +1,10 @@
+{
+  "id": "mak/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Mak, the New Tower",
+  "hears": "near",
+  "steps": [
+    { "id": "out", "who": "mak", "text": "Out. And shut it after you.", "tone": "level" }
+  ],
+  "skip": ""
+}

@@ -8,7 +8,7 @@ import { people } from './people';
 import { END, LEVELS, on, Y, type Level } from './where';
 
 const COPPER = 'the-arches.copper', S = card.spots, M = S.camp!.at, by = (id: string) => people.stands.find((p) => p.id === id)!.at, at = (l: Level, a: number, b: number) => { const [x, z] = on(a, b); return { x, y: LEVELS[l] + .05, z }; };
-const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: M.x + x, y: M.y, z: M.z + z }, facing: Math.PI }), HEAD = { ...OWN.tollgun!, elite: true, name: 'Penny Kwok', hp: OWN.tollgun!.hp * 2.6 };
+const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: M.x + x, y: M.y, z: M.z + z }, facing: Math.PI }), HEAD = { ...OWN.tollgun!, elite: true, name: 'Penny Sit', hp: OWN.tollgun!.hp * 2.6 };
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [6, 8], rares: [], spots: S, people, keepers: ['noodles'], quiet: [S.noodles!.at],
   finds: {
@@ -24,6 +24,6 @@ export const zone: Ground = {
     workOf('the-arches.coil', 'Weighed like gold', 'Bring Auntie Fong\'s coil to the buyer', { kind: 'bring', take: { at: by('has-coil'), word: 'Take the coil' }, give: { at: by('buys-copper'), word: 'Put it on the scale' }, to: 'Down the stair, to Copper Sam at the scale' }),
     workOf('the-arches.kettle', 'Grandfather\'s kettle', 'Ask who has melted it', { kind: 'find', at: ['sorts-1', 'smith', 'melts', 'sorts-2'].map(by), word: 'Ask for the kettle', no: 'All kettles look alike here. Ask on.' }),
     workOf('the-arches.stair', 'Up before the shift', 'Run up to Rope Street', { kind: 'run', word: 'Start running', secs: 80, through: [at(2, 7, 0), at(1, 7, 0), at(0, 7, 0), { x: -200.4, y: 180.15, z: 187.2 }] }),
-    { id: 'the-arches.kwok', name: 'Penny Kwok', text: 'Beat Penny Kwok', of: 1, counts: (f) => f.den === COPPER && f.rank === 'elite', at: M },
+    { id: 'the-arches.sit', name: 'Penny Sit', text: 'Beat Penny Sit', of: 1, counts: (f) => f.den === COPPER && f.rank === 'elite', at: M },
   ],
 };

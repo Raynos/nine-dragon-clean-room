@@ -2,5 +2,6 @@
   "luk": { "rope": "west-market.loads", "water": "west-market.cans" },
   "tsang": { "clean": "station-road.toll" },
   "tsui": { "card": "goodnight-bridge.guards", "oak": "goodnight-bridge.blades" },
-  "chow": { "after": "m7" }
+  "chow": { "after": "m7" },
+  "mak": { "after": "m18", "nailed": "hanging-galleries.toll", "alone": "letter-walk.quiet" }
 }

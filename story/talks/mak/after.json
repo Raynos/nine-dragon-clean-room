@@ -1,0 +1,10 @@
+{
+  "id": "mak/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Mak, the New Tower",
+  "hears": "near",
+  "steps": [
+    { "id": "knock", "who": "mak", "text": "Ten thousand. I never once heard anybody knock.", "tone": "level" }
+  ],
+  "skip": ""
+}

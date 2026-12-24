@@ -21,10 +21,11 @@ const watches = (p, who) => p.evaluate((who) => {
     rows.push([Math.round((performance.now() - t0) / 100) / 10, Math.hypot(h.x - f.pos.x, h.z - f.pos.z).toFixed(1), Math.atan2(Math.sin(off), Math.cos(off)).toFixed(1), Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1 ? 'in' : `OUT ${v.x.toFixed(1)} ${v.y.toFixed(1)}`, f.mind?.look?.stance ?? f.st, g.fight.fighter.state ?? '', `${h.x.toFixed(1)} ${h.z.toFixed(1)}`, Math.round(f.hp)].join(' '));
   }, 500); window.watched = () => { clearInterval(timer); const out = []; for (let i = 0; i < rows.length; i += 6) out.push(rows.slice(i, i + 6).join(' | ')); return out; };
 }, who);
-export const bout = (name, id, stop, more = {}) => async (w) => {
-  if (!await w.arrives(stop)) return; await w.wait(1500); const e = eyes(w.p, (...x) => w.say('  ', ...x), { ...HANDS.slow, ...more }), goes = [], way = `${stop.split('/')[0]}/${id}-in`; let won = false;
+/** `more.place`: he stands in another part than the one that stop is in */
+export const bout = (name, id, stop, { place = stop.split('/')[0], ...more } = {}) => async (w) => {
+  if (!await w.arrives(stop)) return; await w.wait(1500); const e = eyes(w.p, (...x) => w.say('  ', ...x), { ...HANDS.slow, ...more }), goes = [], way = `${place}/${id}-in`; let won = false;
   for (let i = 1; i <= 3 && !won; i++) {
-    const m = await w.p.evaluate((at) => { const m = window.one.game.marks[at]; return m ? { at: [m.at.x, m.at.y, m.at.z], facing: m.facing } : null; }, way); if (!w.check(`there is a way in to ${name}`, !!m, way)) return; await w.put(m.at, m.facing, 2500); const at = await w.p.evaluate((q) => { const m = window.one.game.marks[q]?.at; return m ? [m.x, m.z] : null; }, `${stop.split('/')[0]}/${id}`); if (at) await e.walk(...at, 2, 12); if (!await begins(w, name)) return;
+    const m = await w.p.evaluate((at) => { const m = window.one.game.marks[at]; return m ? { at: [m.at.x, m.at.y, m.at.z], facing: m.facing } : null; }, way); if (!w.check(`there is a way in to ${name}`, !!m, way)) return; await w.put(m.at, m.facing, 2500); const at = await w.p.evaluate((q) => { const m = window.one.game.marks[q]?.at; return m ? [m.x, m.z] : null; }, `${place}/${id}`); if (at) await e.walk(...at, 2, 12); if (!await begins(w, name)) return;
     await w.p.evaluate(async ([at, who]) => { window.book = (await import(at)).keeps(window.one.game, who); }, [w.brings[brings[0]], name]); await watches(w.p, name); const r = await e.fight(170), seen = await w.p.evaluate(() => window.watched()), has = await w.p.evaluate((who) => { const f = window.one.game.fight.foes.find((x) => x.name === who); return f ? `${Math.round(f.hp)} of ${Math.round(f.maxHp)}, level ${f.level}` : 'none'; }, name);
     won = r.won || await beaten(w, id); goes.push(r); w.say('   ', await w.p.evaluate(() => window.book?.text)); w.say(`   try ${i}, ${name} has ${has}:`, how(r)); if (r.blows < r.secs / 2) for (const l of seen) w.say('      ', l); await w.wait(5000);
   }
