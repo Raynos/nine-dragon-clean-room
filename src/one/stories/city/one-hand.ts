@@ -20,7 +20,7 @@ import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { bleeds } from '../../../kit/bled';
 import { readies as crew, wreck } from '../../../kit/one-wreck';
 import { bucket, Cabin, cabinOf, leaves } from '../../cabin';
-import { dark, fong, marketOf } from '../../fong';
+import { clears, dark, fong, marketOf } from '../../fong';
 import { AWAY as GONE } from '../../../night/people';
 import { AFTER, fights, hallOf } from '../../m1/hall';
 import { FLOOR, Line, STOPS, X } from '../../m1/line';
@@ -74,7 +74,7 @@ const makes = (it: Here): Promise<void> => (it.made ??= (async () => { it.cabin 
 
 const peoples = (it: Here): Promise<void> => (it.folk ??= (async () => { await marketOf(it.hall); await crew(it.hall); })());
 /** the hall is whole again, and he is on his feet in it */
-const ends = async (t: Tools, it: Here): Promise<void> => { const g = t.o.game, m = await marketOf(it.hall); m.stop(); GONE.fong = false; fights(g, false); g.hat?.(true); g.put(AFTER); };
+const ends = async (t: Tools, it: Here): Promise<void> => { const g = t.o.game, m = await marketOf(it.hall); clears(it.hall); m.stop(); GONE.fong = false; fights(g, false); g.hat?.(true); g.put(AFTER); };
 
 /** (the square lies right over the hall: up its stair he has left it too) */ const out = (p: Vec, hall: Vec): boolean => Math.abs(p.y - hall.y) > 9 || Math.hypot(p.x - hall.x, p.z - hall.z) > AWAY;
 /** what is left of its steps, one after the other: he has played it to its end, wherever he came in */

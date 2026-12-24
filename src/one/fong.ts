@@ -120,6 +120,8 @@ class End implements Extra {
   }
 }
 const ends = new WeakMap<Game, End>();
+/** The mission is over, and the place goes on without it: she of the scene goes. In the city nobody else ends her, and she stood beside the market's own Mrs Fong for good */
+export const clears = (game: Game): void => { ends.get(game)?.stop(); };
 
 /** Begins in this very picture if she is ready: while a beat is awaited nobody holds the lens, and the picture jumps */
 const withEnd = (play: (end: End, game: Game) => Playing): Beat => ({ game, fresh }) => { const e = fresh ? null : End.now(game); return e ? play(e, game) : End.of(game, fresh).then((x) => play(x, game)); };
