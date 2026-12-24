@@ -22,15 +22,18 @@ export function fingers(): Fingers {
   /** The game lets go of a finger when a scene takes his hands, and wants it lifted first: whoever pushes and sees the stick rest puts his thumb down again, after a third of a second */ let dead = 0, idle = 0, line: string | null = null;
   const again = (): void => { const f = held.get('stick'), c = f && middle(document.querySelector('#touch .ring:not(.far)')), k = f && middle(document.querySelector('#touch .knob')); dead = c && k && Math.hypot(c.x - k.x, c.y - k.y) < 6 ? dead + 1 : 0; if (dead > 20) { dead = 0; lifts('stick'); base = null; stick(); }
     /* (the same with a finger on "Hold": if the line under it does not grow, he presses once more) */ const b = held.has('KeyE') ? box() as HTMLElement | undefined : undefined, far = b?.textContent?.startsWith('Hold') ? b.style.getPropertyValue('--far') : null; idle = far !== null && far === line ? idle + 1 : 0; line = far; if (idle > 40) { idle = 0; lifts('KeyE'); lands('KeyE', middle(b)); } };
+  /** On glass the heavy blow is the sword's button held (RULES.holdHeavy): a tap for it was a light cut, and he fought Brother Shek for forty minutes. Ticks that thumb still stays down, and whether he would lift it by now */ const HEAVY = 17; let stays = 0, late = false;
   const turns: Turns = (_cam, yaw, pitch) => {
-    again();
+    again(); if (stays > 0 && --stays === 0 && late) { late = false; lifts('KeyV'); }
     const go = (rad: number): number => Math.max(-FAST, Math.min(FAST, -rad / TURNS)), x = go(yaw), y = go(pitch), z = room(); let f = held.get('look'); if (Math.abs(x) + Math.abs(y) < 0.4) return;
     if (f && (f.x + x < z.l || f.x + x > z.r || f.y + y < z.t || f.y + y > z.b)) { lifts('look'); f = undefined; }
     if (!f) { lands('look', { x: x < 0 ? z.r - 4 : x > 0 ? z.l + 4 : (z.l + z.r) / 2, y: y < 0 ? z.b - 4 : z.t + 4 }); return; } f.x += x; f.y += y; fires('pointermove', f);
   };
   const box = (): Element | undefined => [...document.querySelectorAll('.hint-box.pressed-here')].find((e) => middle(e));
   return { missed, turns, sends(code, on) {
-    if (/^Key[WASD]$/.test(code)) { if (on) walks.add(code); else walks.delete(code); stick(); return; } if (!on) { lifts(code); return; }
+    if (/^Key[WASD]$/.test(code)) { if (on) walks.add(code); else walks.delete(code); stick(); return; }
+    if (code === 'KeyV') { if (!on && stays > 0) { late = true; return; } lifts('KeyC'); lifts('KeyV'); stays = on ? HEAVY : 0; late = false; } /* (it is one button: as long as the thumb is on it for the heavy blow, there is no light one) */ else if (code === 'KeyC' && on && held.has('KeyV')) return;
+    if (!on) { lifts(code); return; }
     if (code === 'Digit1') { lands(code, middle(document.querySelector('.asks .talk-reply'))); return; }
     // (a talk goes on wherever he touches the picture)
     if (code === 'KeyE') { lands(code, document.querySelector('.talk-words')?.getBoundingClientRect().width ? { x: innerWidth / 2, y: innerHeight * 0.6 } : middle(box())); return; }
