@@ -8,4 +8,4 @@ export const HANDS_OF = Object.fromEntries(Object.entries({
  *  that is public, with the hands in it. All others play the public game itself */
 export const BUILT = ['m7', 'm13', 'm14', 'm17', 'm18', 'm20'];
 /** s by the wall clock that a mission usually takes from save to save, as the long runs have shown it; for the others a quarter of an hour. At twice that a piece says that it is slow, at three times it ends */
-export const usual = (id) => ({ m2: 600, m9: 330 })[id] ?? 900;
+export const usual = (id) => ({ m2: 600, m9: 330, m11: 320, m13: 680, m14: 340, m17: 1320 })[id] ?? 900;
