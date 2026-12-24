@@ -8,6 +8,7 @@ import { people } from '../../src/districts/scrap-yard/people';
 import { ground, shapes } from '../../src/districts/scrap-yard/shapes';
 import { BLOCKS, HILL, ROUND, steps, WAY, Y } from '../../src/districts/scrap-yard/where';
 import { zone } from '../../src/districts/scrap-yard/zone';
+import { RINGS, railSolids, TOWER } from '../../src/districts/tower-rail';
 
 const walls = ground().filter((s) => s.tone !== 'floor');
 const into = (p: Vec, r: number, list: readonly Solid[] = walls): Solid | undefined => list.find((b) => { const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, x = p.x - b.x, z = p.z - b.z; return Math.abs(x * Math.cos(a) - z * Math.sin(a)) < b.hx + r && Math.abs(x * Math.sin(a) + z * Math.cos(a)) < b.hz + r && b.y + b.hy > p.y + .3 && b.y - b.hy < p.y + 1.8; });
@@ -25,6 +26,13 @@ it('has a hill one can climb: each block a leap higher than the last and right b
 });
 it('has a claw that stays over the head of whoever stands on top, and lets go only over the press', () => {
   expect(HEIGHT.hill - HILL.top).toBeGreaterThan(2.6); for (let t = 0; t < TURN.all * 2; t += .05) { const { swing, high, ram, holds } = works(t); if (high < HEIGHT.hill - .1) expect(swing).toBeGreaterThan(.98); if (ram > .1) expect(high).toBeGreaterThan(HEIGHT.press + 3); if (holds && swing < .02) expect(high).toBeGreaterThan(HILL.top + 2.6); }
+});
+it('has a rail round the drop on every gallery, open only where the stair comes in, and there wide enough for him', () => {
+  for (const ring of Object.values(RINGS)) {
+    const bars = railSolids(ring), at = (deg: number, r: number, x = 0): Vec => { const a = deg * Math.PI / 180; return { x: TOWER.x + Math.sin(a) * r + Math.cos(a) * x, y: ring.y, z: TOWER.z + Math.cos(a) * r - Math.sin(a) * x }; };
+    for (const [deg, side] of ring.landings) for (const x of [-.5, .1, .8]) expect(along([at(deg, 19, x * side), at(deg, 23, x * side)], .2), `${ring.y} m, ${deg} degrees`).toEqual([]);
+    const open = Array.from({ length: 720 }, (_, i) => i / 2).filter((deg) => !into(at(deg, TOWER.rail / Math.cos(((deg % 15) - 7.5) * Math.PI / 180)), .02, bars)); for (const deg of open) expect(ring.landings.some(([d]) => Math.abs(d - deg) < 4), `${ring.y} m, ${deg} degrees`).toBe(true);
+  }
 });
 it('is drawn by the worker, and costs little', async () => {
   const made = await shapes({ phone: false }), { look, lamps, solids, prints } = made; expect(() => structuredClone({ lamps, solids, prints, ground: made.ground })).not.toThrow();
