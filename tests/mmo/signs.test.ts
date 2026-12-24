@@ -1,6 +1,6 @@
 // The names of the signs over things in the picture: where two would touch, the nearer keeps its name and the other shows only its drawing.
 import { expect, it } from 'vitest';
-import { mayName, type Hung } from '../../src/mmo/hud/signs';
+import { lower, mayName, type Hung } from '../../src/mmo/hud/signs';
 
 const sign = (name: string, x: number, more: Partial<Hung> = {}): Hung => ({ x, y: 300, scale: 1, name, art: 34, had: true, ...more });
 it('leaves the name to the nearer of two that would touch, and both to those that do not', () => {
@@ -19,4 +19,8 @@ it('gives a third its name where the second lost it', () => {
 it('does not flicker: a name that is away comes back only with room to spare', () => {
   const at = (x: number, had: boolean): boolean => mayName([sign('Dice table', 600), sign('Three cards', x, { had })])[1]!;
   expect([at(688, true), at(688, false), at(700, false)]).toEqual([true, false, true]);
+});
+it('keeps what a passer-by says off the box with his goals: right under it, and elsewhere where it was', () => {
+  const box = { left: 512, bottom: 152 }; // (a phone held across, 24 December 2026: "Will I get that cleaver back?" lay over the goal)
+  expect(lower(494, 150, 130, 56, box)).toBe(214); expect(lower(300, 150, 130, 56, box)).toBe(150); expect(lower(494, 260, 130, 56, box)).toBe(260); expect(lower(494, 150, 130, 56, null)).toBe(150);
 });
