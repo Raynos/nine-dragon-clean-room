@@ -653,3 +653,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   choice, 24 December). The bridge at 164 had two people and nothing to do. For a minute and a half 460 lanterns (190 on a
   phone) rise round the open cage that takes him up to the Lantern Terrace; for whoever has done it, a few go up now and
   then for ever. They light nothing, stop nobody, and never come into the shaft.
+- **The Drowned Market's eels know who has fed them** (the builder's own choice, 24 December). All six contracts there
+  were fights. Now one is to throw shells into the black water of the flooded hall; from then on 240 glowing glass eels
+  (110 on a phone) circle round his feet wherever he wades in it, also while he fights. They hurt nobody and light nothing.

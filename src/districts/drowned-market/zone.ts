@@ -7,9 +7,10 @@ import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
 import type { Box } from '../../zone/city/district';
-import type { Ground } from '../../zone/grounds';
+import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { CARDS, finds } from './finds';
+import { EELS, feedAt, shellsAt } from './glass-eels';
 import { RING, facing, round, toCity } from './where';
 
 const THIEVES = 'drowned-market.thieves', RENT = 'drowned-market.rent', PATROL = 'drowned-market.patrol', { spots } = card;
@@ -59,5 +60,7 @@ export const zone: Ground = {
     { id: 'drowned-market.rent', name: 'Water costs nothing', text: 'Beat the men who take rent', of: 3, counts: (f) => f.den === RENT, at: ring(AT, 27.4) },
     { id: 'drowned-market.ice', name: 'Ice for the morning', text: 'Beat the men who rob the ice carts', of: 3, counts: (f) => f.den === ICE, at: EAST },
     { id: 'drowned-market.beat', name: 'The ring is ours', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: FROM },
+    // (nobody to fight: from then on they know him, and go with him wherever he wades in the hall)
+    workOf('drowned-market.eels', 'What glows down there', 'Feed the glass eels in the hall', { kind: 'bring', take: { at: shellsAt(), word: 'Take the broken shells' }, give: { at: feedAt(), word: 'Throw them in' }, to: 'A few steps into the black water', tells: (have) => { EELS.is?.tells(have); } }),
   ],
 };
