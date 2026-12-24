@@ -230,7 +230,7 @@ export class Climber extends Mover {
     const p = this.pos, st = this.st;
     if (this.dead) return;
     const w = this.catches.water(p);
-    if (w && Catches.deep(w) && st !== 'swim' && st !== 'hang' && st !== 'mantle' && st !== 'climb' && p.y < w.top - N.swimDeep * 0.75) this.startSwim(w);
+    if (w && Catches.deep(w) && !this.outOf && st !== 'swim' && st !== 'hang' && st !== 'mantle' && st !== 'climb' && p.y < w.top - N.swimDeep * 0.75) this.startSwim(w);
     if (this.grounded || st === 'hang' || st === 'mantle' || st === 'climb' || st === 'swim') { this.rested(p.y); this.ending = null; this.near = null; this.late = false; return; }
     /* (under the city's bottom there is nothing he could land on: asked before the umbrella, which carried him down without end) */ if (this.roams && !this.flies && p.y < N.flyFloor) return this.fly(true);
     // the rope has bitten, or the umbrella holds
@@ -838,10 +838,11 @@ export class Climber extends Mover {
   /** he flies wherever he looks: up, on and down, as long as he likes. It is the umbrella that carries him (`glide`), so no unseen edge holds him either */
   flies = false; /** he goes wherever he likes: nothing unseen holds him, he walks and leaps off any edge, and a fall that would kill him opens his umbrella by itself (game.ts: in the free city) */ roams = false; protected override get unheld(): boolean { return this.roams; }
   /** he has let himself go: it sets him down softly from any height, and costs no breath */ private softly = false;
+  /** the water he swam in when he took to the air: until he is over it, it does not have him back */ private outOf: Water | null = null;
   fly(on = !this.flies): void {
-    if (this.dead || on === this.flies) return; this.flies = on; this.softly = !on && !this.grounded; if (!on) return;
+    if (this.dead || on === this.flies) return; this.flies = on; this.softly = !on && !this.grounded; this.outOf = on && this.st === 'swim' ? this.water : null; if (!on) return;
     this.wall = null; this.lip = null; this.hold = null; this.water = null; this.zip = null; this.vault = null; this.down = null; this.last = null; this.ending = null; this.sprinting = false;
-    if (this.grounded) this.setVel(this.vel.x, N.flyRise, this.vel.z); this.grounded = false; this.fall.held(this.pos.y); this.enter('glide');
+    if (this.grounded || this.outOf) this.setVel(this.vel.x, N.flyRise, this.vel.z); this.grounded = false; this.fall.held(this.pos.y); this.enter('glide');
   }
   /** the world's four sides (m from its middle): he slides along them, on foot, on a wall or in the air, and is never set back */
   within(side: number): void {
@@ -854,14 +855,15 @@ export class Climber extends Mover {
     let x = -Math.sin(look.yaw) * flat * on + Math.cos(look.yaw) * c.move.x, y = Math.sin(tilt) * on + (c.isHeld('jump') ? 1 : 0), z = -Math.cos(look.yaw) * flat * on - Math.sin(look.yaw) * c.move.x;
     const l = Math.hypot(x, y, z); if (l > 1) { x /= l; y /= l; z /= l; }
     c.consume('jump', 1); c.consume('dodge', 1);
-    const rises = this.stT < N.flyOff; v.x = damp(v.x, x * speed, N.flyTurn, DT); v.z = damp(v.z, z * speed, N.flyTurn, DT); v.y = rises ? Math.max(v.y, N.flyRise) : damp(v.y, y * speed, N.flyTurn, DT);
+    if (this.outOf && (this.pos.y > this.outOf.top || this.stT > N.flyOut)) this.outOf = null;
+    const rises = this.stT < N.flyOff || !!this.outOf; v.x = damp(v.x, x * speed, N.flyTurn, DT); v.z = damp(v.z, z * speed, N.flyTurn, DT); v.y = rises ? Math.max(v.y, N.flyRise) : damp(v.y, y * speed, N.flyTurn, DT);
     // (the cube has a lid and four sides)
     const q = this.pos; if (q.y > N.flyTop && v.y > 0) v.y = 0; if (q.y < N.flyFloor && v.y < 2) v.y = 2; if (Math.abs(q.x) > N.flySide && v.x * q.x > 0) v.x = 0; if (Math.abs(q.z) > N.flySide && v.z * q.z > 0) v.z = 0;
     if (wl > 0.1) this.face(wx, wz, M.glideTurn * 2);
   }
   /** after every tick: a blow or a shove takes nobody out of the air to his death */
   private stillFlies(): void {
-    if (this.dead || this.grounded || this.st === 'swim') { this.flies = this.softly = false; return; }
+    if (this.dead || this.grounded || this.st === 'swim') { this.flies = this.softly = false; this.outOf = null; return; }
     if ((this.flies || this.softly) && this.st !== 'glide' && this.st !== 'hang' && this.st !== 'mantle' && this.st !== 'zip' && this.st !== 'vault') this.enter('glide');
     if (this.flies || this.softly) this.stamina = Math.max(this.stamina, 20);
   }

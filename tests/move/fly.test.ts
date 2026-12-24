@@ -1,6 +1,7 @@
 // He flies wherever he looks, over unseen edges and all over the cube, and nothing that happens up there kills him.
 import { expect, it } from 'vitest';
 import { M } from '../../src/metrics';
+import type { Water } from '../../src/move/catches';
 import { N } from '../../src/move/numbers';
 import { box, floor, Hands, yard } from './hands';
 
@@ -37,4 +38,18 @@ it('in the free city no unseen edge holds him, and off a high roof the umbrella 
 it('whoever falls out of the city\'s bottom flies there, under his umbrella as well, and can go up again', async () => {
   const h = new Hands(await yard([box(0, 60, 0, 8, 1, 8)]), { x: 0, y: 61.05, z: 0 }), { hero } = h; h.run(0.2); hero.roams = true; h.stick(0, -1); h.run(4, () => hero.pos.y < 55); h.stick(0, 0); let opened = false, low = 0;
   h.run(60, () => { opened ||= hero.st === 'glide' && !hero.flies; low = Math.min(low, hero.pos.y); return hero.flies; }); expect(opened).toBe(true); expect(hero.flies).toBe(true); h.run(5, () => { low = Math.min(low, hero.pos.y); return false; }); expect(low).toBeGreaterThan(N.flyFloor - 12); expect(hero.dead).toBe(false); expect(hero.pos.y).toBeGreaterThan(N.flyFloor - 1); h.remove();
+});
+// (deep water had him back in the next tick: whoever swam in the lake behind the dam could not leave it by air, 24 December 2026)
+it('up out of deep water, also from under it, and only as long as he flies; level over it he does not flicker between the two', async () => {
+  const lake = { x0: -150, x1: 150, z0: -150, z1: 150, top: 0, floor: -20 } as Water, place = await yard([box(0, -20, 0, 160, .5, 160)]);
+  for (const deep of [1.35, 2.9]) {
+    const h = new Hands(place, { x: 0, y: -deep, z: 0 }, { waters: [lake] }), { hero } = h; h.run(deep > 2 ? .05 : 1); expect(hero.st).toBe('swim');
+    hero.fly(); h.run(1.5); expect(hero.flies, `${deep}`).toBe(true); expect(hero.st).toBe('glide'); expect(hero.pos.y).toBeGreaterThan(-.2);
+    let swims = 0, was: string = hero.st; h.pad.push(0, 1); h.run(1.5, () => { if (hero.st !== was) { swims++; was = hero.st; } return false; }); expect(swims, 'level over it').toBe(0);
+    h.look.pitch = -.9; expect(h.run(4, () => hero.st === 'swim'), 'down into it he swims').toBe(true); h.pad.push(0, 0); h.run(1); expect(hero.flies).toBe(false); expect(hero.st).toBe('swim'); h.remove();
+  }
+});
+it('whoever lets go of flying while the water still has him swims on', async () => {
+  const h = new Hands(await yard([box(0, -20, 0, 40, .5, 40)]), { x: 0, y: -1.35, z: 0 }, { waters: [{ x0: -30, x1: 30, z0: -30, z1: 30, top: 0, floor: -20 } as Water] }), { hero } = h; h.run(1);
+  hero.fly(); h.run(.05); hero.fly(false); h.run(3); expect(hero.st).toBe('swim'); expect(hero.flies).toBe(false); expect(hero.dead).toBe(false); h.remove();
 });

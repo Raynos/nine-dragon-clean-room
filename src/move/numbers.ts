@@ -67,6 +67,7 @@ export const MOVES = {
   flyTurn: start(3.2, '1/s', 'how fast he comes to that speed, and to rest'),
   flyRise: start(5, 'm/s', 'off the ground'),
   flyOff: start(0.35, 's', 'so long he goes up by himself'),
+  flyOut: start(2, 's', 'out of deep water: it lets him go for so long at most, should something lie over it'),
   flyLevel: start(13, 'deg', 'the lens a little up or down is still straight on'),
   flySinks: start(14, 'm/s', 'let go, he comes down so fast, straight under himself'),
   flyLands: start(4, 'm/s', 'and so softly over the last of it'),
