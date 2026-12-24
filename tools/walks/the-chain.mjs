@@ -86,12 +86,12 @@ function clock(w) {
 }
 
 /** s without anything new until he gives up: he has gone nowhere, no beat and no step has come */
-const STUCK = 75;
+const STUCK = 75, /** s: the same inside a beat. One lasts 150 s for whoever only stands there (the roof of mission 6), and was ended 2 s too soon */ BEAT = 200;
 const plays = [ID, 3000, async (w) => {
   const rings = clock(w); try { await played(w); } finally { rings(); }
 }];
 async function played(w) {
-  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1, foes = 0, hint = null, through = { k: '', n: 0 }; const trail = [], begun = Date.now(), turns = rounds();
+  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1, foes = 0, hint = null, through = { k: '', n: 0 }, freed = 0; const trail = [], begun = Date.now(), turns = rounds();
   const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
   const news = () => { still = Date.now(); };
   /* (to and fro over one corner is no headway: in mission 8 he did it for 2,300 s and nothing said so. A place counts as new until he has come to it four times within two minutes. 24 December 2026) */ const seen = new Map(), fresh = (q) => { const k = [q.x, q.y, q.z].map((v) => Math.round(v / 3)).join(), t = Date.now(), all = (seen.get(k) ?? []).filter((x) => t - x < 120_000); all.push(t); seen.set(k, all); return all.length < 4; };
@@ -105,7 +105,7 @@ async function played(w) {
     /* (a long fight is news as long as his blows land: Madam Rain had 242 of 1841 left when he was called stuck, 24 December 2026) */ if (s.fights && s.foes < foes) news(); foes = s.foes;
     if (s.down && !downs) { falls++; w.say(`   HE IS BEATEN, or has fallen: ${text(s)}`); } downs = s.down;
     if (Date.now() - log > 20_000) { log = Date.now(); w.say(`      ${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off, arrow at ${s.goal.to.x.toFixed(1)} ${s.goal.to.y.toFixed(1)} ${s.goal.to.z.toFixed(1)}${s.goal.road ? `, ${s.goal.long} m on foot by ${s.goal.by || 'here'}` : ', no way on foot'}` : `none (${s.mains.join('; ') || 'no main quest in the log'})`}`); }
-    if (Date.now() - still > STUCK * 1000) { await stops(); w.check(`${ID} goes on`, false, `nothing new for ${STUCK} s: ${text(s)}; goal ${JSON.stringify(s.goal)}; on the screen: ${(await w.words(500))}`); return; }
+    const most = s.roams ? STUCK : BEAT; if (Date.now() - still > most * 1000) { await stops(); w.check(`${ID} goes on`, false, `nothing new for ${most} s: ${text(s)}; goal ${JSON.stringify(s.goal)}; on the screen: ${(await w.words(500))}`); return; }
     if (s.pane && !s.talks && !s.asks) { w.say(`   the window "${s.pane}" is open: he shuts it`); await w.key('Escape'); await w.wait(700); if ((await reads(w, IS, ID))?.pane) await w.p.evaluate(() => { [...document.querySelectorAll('.mmo-x')].find((e) => e.checkVisibility({ visibilityProperty: true }))?.click(); }); await w.wait(300); continue; }
     // a beat: the mission's own hands
     if (!s.roams || s.talks || s.asks || s.veiled || s.black || s.down) moved = Date.now(); /* (who listens doesn't hang: right after a talk he leapt off the station's roof, 24 December 2026) */
@@ -132,7 +132,13 @@ async function played(w) {
     // (a post or a cart's corner before him: a step to one side, then to the other, as anybody would)
     if (Date.now() - moved > 2500 && Date.now() - moved < 5000) { const d = far(s, corner) || 1, k = (sides = -sides) * 0.9 / d; await w.e.walk(s.x + (corner.z - s.z) * k + (corner.x - s.x) * 0.3 / d, s.z - (corner.x - s.x) * k + (corner.z - s.z) * 0.3 / d, 0.2, 0.7, { flat: true }); await w.e.walk(corner.x, corner.z, 0.35, 0.8, { flat: true }); continue; }
     // (hung there for the third time: a leap or two towards the corner, out of a trough or over a kerb. As the first thing he did it took him over railings, down 60 m)
-    if (backs >= 2 && Date.now() - moved > 5000 && Date.now() - moved < 9000) { w.say(`   he hangs at ${text(s)}, and leaps`); await w.e.free(); await w.p.evaluate((yaw) => { window.one.game.cam.yaw = yaw; }, Math.atan2(corner.x - s.x, corner.z - s.z) + Math.PI); for (let i = 0; i < 2; i++) { await w.e.hold('KeyW', true); await w.wait(250); await w.e.hold('Space', true); await w.wait(150); await w.e.hold('Space', false); await w.wait(1100); await w.e.hold('KeyW', false); await w.wait(200); } const n = await reads(w, IS, ID); if (n && Math.hypot(n.x - s.x, n.z - s.z) > 1) continue; }
+    // (and at once where the arrow points at a floor below him: from a ledge or a roof no way leads on foot)
+    if ((backs >= 2 || s.y - to.y > 3) && Date.now() - moved > 5000 && Date.now() - moved < 9000) { w.say(`   he hangs at ${text(s)}, and leaps`); await w.e.free(); await w.p.evaluate((yaw) => { window.one.game.cam.yaw = yaw; }, Math.atan2(corner.x - s.x, corner.z - s.z) + Math.PI); for (let i = 0; i < 2; i++) { await w.e.hold('KeyW', true); await w.wait(250); await w.e.hold('Space', true); await w.wait(150); await w.e.hold('Space', false); await w.wait(1100); await w.e.hold('KeyW', false); await w.wait(200); } const n = await reads(w, IS, ID); if (n && Math.hypot(n.x - s.x, n.z - s.z) > 1) continue; }
+    // (what a person does whom nothing helps any more: the menu's own "Unstuck". It goes into the log in capitals, for each of these is a place to be mended)
+    if (Date.now() - moved > 9000 && backs >= 4 && freed < 3) {
+      freed++; w.say(`   HE NEEDS "UNSTUCK", time ${freed}: ${text(s)}; arrow at ${to.x.toFixed(1)} ${to.y.toFixed(1)} ${to.z.toFixed(1)}`); await w.key('Escape'); await w.wait(900); const did = await w.p.evaluate(() => { const b = [...document.querySelectorAll('button')].find((e) => /^Unstuck/.test((e.textContent ?? '').trim()) && e.checkVisibility()); b?.click(); return !!b; }); if (!did) { w.say('   and the menu does not offer it'); await w.key('Escape'); }
+      await w.wait(3000); const n = await reads(w, IS, ID); if (n) w.say(`   now he is at ${text(n)}`); moved = Date.now(); backs = 0; corner = null; trail.length = 0; news(); continue;
+    }
     // (hung somewhere: back the way he came, further each time, and once more)
     if (Date.now() - moved > 9000 && backs < 8 && trail.length > 2) { backs++; w.say(`   he hangs at ${text(s)}, and goes back ${Math.min(trail.length, 2 + 2 * backs)} steps`); for (const t of trail.splice(-(2 + 2 * backs)).reverse()) await w.e.walk(t.x, t.z, 0.5, 3, { flat: true }); moved = Date.now(); corner = null; continue; }
     // (no leaps on the way: after 12 s without a new step he took them, and went over Station Road's railing with one. 24 December 2026)
