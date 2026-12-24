@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 export const save = 'after-mission-6', as = { level: 6, coins: 100 };
 /* (on GitHub only `tools` lies beside this walk, and the game of the commit in a folder `game`: .github/workflows/walk-there.yml) */ const ROOT = ['../../src/districts/', '../../../game/src/districts/'].map((p) => new URL(p, import.meta.url)).find((u) => existsSync(u)), read = (id) => { try { return readFileSync(new URL(`${id}/indoors.ts`, ROOT), 'utf8'); } catch { return ''; } };
-/** its travel stop, or that of the whole district where a part has none */ const stopOf = (id) => { const card = readFileSync(new URL(`${id}/card.ts`, ROOT), 'utf8'), own = /stops: \{[^}]*\bstop:/.test(card) ? 'stop' : /stops: \{\s*'?([a-z-]+)'?:/.exec(card)?.[1], of = /partOf: '([a-z-]+)'/.exec(card)?.[1]; return own ? `${id}/${own}` : of ? stopOf(of) : `${id}/stop`; };
+/** its travel stop, or that of the whole district where a part has none, or (the street of a side story belongs to none) that of the first place its ways lead to */ const stopOf = (id) => { const card = readFileSync(new URL(`${id}/card.ts`, ROOT), 'utf8'), own = /stops: \{[^}]*\bstop:/.test(card) ? 'stop' : /stops: \{\s*'?([a-z-]+)'?:/.exec(card)?.[1], of = /partOf: '([a-z-]+)'/.exec(card)?.[1] ?? (/stops: \{\}/.test(card) ? /\bto: '([a-z-]+)'/.exec(card)?.[1] : undefined); return own ? `${id}/${own}` : of ? stopOf(of) : `${id}/stop`; };
 const DISTRICTS = readdirSync(ROOT).filter((id) => /\broomsOf\(/.test(read(id)));
 /** rooms that are still shut (`shut: true` in their line) are open for this walk: it is what has to go through them before anybody else does */
 export const sets = /* (the public game is played as it is) */ process.argv.some((a) => a.startsWith('https:')) ? [] : DISTRICTS.flatMap((id) => [...read(id).matchAll(/shut: true, (kind: '[a-z]+', id: '[a-z0-9-]+')/g)].map((m) => [`src/districts/${id}/indoors.ts`, m[0], m[1]]));
@@ -35,5 +35,7 @@ async function room(w, c) {
   w.check(`${c.id}: he stands before its door, and the city is as it was`, !e.room && !e.riding && e.wade === 1 && Math.hypot(e.x - before.x, e.z - before.z) < 2 && Math.abs(e.y - c.at[1]) < 0.7, text(e));
 }
 export default DISTRICTS.map((of) => [of, 400, async (w) => {
-  /* (a part of a district may have no travel stop of its own: then the whole one's) */ await w.arrives(stopOf(of)); await w.wait(1500); const all = await doors(w, of); w.check(`${of} has its open doors`, all.length > 0, all.map((c) => c.id).join(', ')); for (const c of all) await room(w, c);
+  /* (a part of a district may have no travel stop of its own: then the whole one's) */ await w.arrives(stopOf(of)); await w.wait(1500); let all = await doors(w, of);
+  /* (its doors are there only when he is near: then he is set down in the street itself) */ if (!all.length) { const m = await w.p.evaluate((of) => { const g = window.one.game.marks ?? {}, k = [`${of}/foot`, `${of}/rise`].find((q) => g[q]); return k ? { x: g[k].at.x, y: g[k].at.y, z: g[k].at.z, facing: g[k].facing ?? 0 } : null; }, of); if (m) { await w.put(m, m.facing, 4000); all = await doors(w, of); } }
+  w.check(`${of} has its open doors`, all.length > 0, all.map((c) => c.id).join(', ')); for (const c of all) await room(w, c);
 }]);
