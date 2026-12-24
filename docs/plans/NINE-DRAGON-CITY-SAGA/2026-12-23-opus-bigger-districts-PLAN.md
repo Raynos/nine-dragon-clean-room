@@ -68,33 +68,33 @@ table "stands" means that the floor is there and has to be dressed.
 |-----|---------------------------------|---------------------------|----------|
 | W1  | Dragon Gate, Station Road       | two walks round the tower | open     |
 | W2  | Dragon Gate, New Tower          | the five southern lanes   | open     |
-| W3  | Night Market, New Tower         | stair, 226 to 247 m       | to build |
+| W3  | Night Market, New Tower         | stair, 226 to 247 m       | open     |
 | W4  | Night Market, Foundry           | W7's lift, the back door  | open     |
-| W5  | Riverside, Drowned Market       | the low road, 112 m       | stands   |
-| W6  | Riverside, Red Door             | the low road, 157 m       | stands   |
+| W5  | Riverside, Drowned Market       | the low road, 112 m       | open     |
+| W6  | Riverside, Red Door             | the low road, 157 m       | open     |
 | W7  | Night Market, low road          | dyers' lift, 211 to 64 m  | open     |
-| W8  | Temple Street, Foundry          | street at 110 m           | stands   |
-| W9  | Temple Street, The Well         | the low bridge at 160 m   | to check |
-| W10 | Hum Street, White Wards         | the spiral street, 460 m  | stands   |
+| W8  | Temple Street, Foundry          | street at 110 m           | built    |
+| W9  | Temple Street, The Well         | the low bridge at 160 m   | built    |
+| W10 | Hum Street, White Wards         | the spiral street, 460 m  | open     |
 | W11 | Hum Street, Coffin Row          | the tower's lamp bridge   | open     |
 | W12 | First Station, The Well         | lift under the main tower | open     |
 | W13 | First Station, Riverside        | stair out of the hall     | open     |
 | W14 | Sparrow Town, Station Road      | cliff stair, 444 m        | open     |
 | W15 | Sparrow Town, Red Door          | street at 192 m           | open     |
-| W16 | Kitchen Line, Station Road      | the north road, the dam   | stands   |
-| W17 | Coffin Row, Hanging Village     | two stairs, 206 to 325 m  | built    |
+| W16 | Kitchen Line, Station Road      | the north road, the dam   | open     |
+| W17 | Coffin Row, Hanging Village     | two stairs, 206 to 325 m  | open     |
 | W18 | Goodnight Bridge, Hanging Vill. | bridge at 338 m, 55 m     | open     |
 | W19 | Engine Row, Goodnight Bridge    | stair down to W18         | open     |
-| W20 | Engine Row, Cloud Gardens       | cable car over the city   | to build |
+| W20 | Engine Row, Cloud Gardens       | cable car over the city   | built    |
 | W21 | Kite Roofs, Station Road        | lift, 250 to 395 m        | open     |
-| W22 | West Market, Foundry            | stair in the south-west   | to check |
+| W22 | West Market, Foundry            | stair in the south-west   | built    |
 
 W17 is no street at 396 m, as this table said (that was its length). It is the chain of
 public stairs in the gorge's west wall: 206 to 250 m, over the north road (W16), 250 to
 325 m, then the gold street and an alley into the village's yards. One piece was missing,
 10 m of steps at 206 m.
 
-First Station, Hum Street, Sparrow Town and Engine Row are dead ends today. W10 to W15,
+First Station, Hum Street, Sparrow Town and Engine Row were dead ends. W10 to W15,
 W19 and W20 end that. Dragon Gate gets four neighbours by W1; the Night Market five by W3,
 W4 and W7; Temple Street four by W8 and W9.
 
