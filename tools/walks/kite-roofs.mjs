@@ -49,7 +49,7 @@ export default [
   ['gardens', 90, async (w) => {
     const go = async (what, way, y) => { for (const [i, [x, z]] of way.entries()) { await w.e.walk(x, z, 0.5, 9, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.2 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); } const v = await w.is(); w.check(what, Math.abs(v.y - y) < 0.5, w.text(v)); };
     const up = [[203.55, -141.2], [203.55, -130], [204.95, -129.8], [204.95, -140.3], [203.55, -140.4], [203.55, -129.9], [208.3, -129.8]];
-    await w.put([202, 395.1, -143], w.EAST, 1000); await go('up the gardeners\' stair into the Cloud Gardens', up, 412); await w.wait(1500); await go('and down it again', [...up].reverse(), 395); await go('and away from its foot, back to the street', [[199, -141.2], [188, -141], [181, -141.4], [174.2, -142]], 395);
+    await w.put([202, 395.1, -143], w.EAST, 1000); await go('up the gardeners\' stair into the Cloud Gardens', up, 412); await w.wait(1500); await go('and down it again', [...up].reverse(), 395); await go('and away from its foot, back to the street', /* (between two houses: the lane is 1.5 m wide there) */ [[199, -141.2], [188, -140.8], [184.4, -139.8], [181, -139.8], [174.2, -139.8]], 395);
   }],
   // the ridge: up from the engine house, along it to the north end, off it into a net and up the boards again; the footbridge down and up; opened again up there
   ['ridge', 110, async (w) => {

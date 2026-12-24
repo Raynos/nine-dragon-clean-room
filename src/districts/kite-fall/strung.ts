@@ -7,7 +7,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dyed } from '../../look/things/make';
 import { BRIDGE, LINES, MAST, MASTS, NET, OUT, PLATFORM, Y, span } from './where';
 
-type Hung = readonly [name: KiteRoofsName, x: number, y: number, z: number, turn: number, /** it hangs, and is not solid */ hangs?: true];
+type Hung = readonly [name: KiteRoofsName, x: number, y: number, z: number, turn: number, /** it hangs, and is not solid; `flat`: on a wall */ hangs?: true | 'flat'];
 const CANE: Paint = { scan: 'wood-planks', tint: [1.1, 1, .5], wet: .1, grime: .3 }, CORD = dyed([.42, .34, .2]), HEMP = dyed([.5, .4, .22]), RAGS = [dyed([.8, .16, .08]), dyed([.86, .6, .14]), dyed([.14, .5, .5])] as const;
 const luck = (a: number, b: number): number => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
 const TIED = ['kite-swallow', 'kite-goldfish', 'kite-hawk', 'kite-butterfly', 'kite-bat', 'kite-eight'] as const, WIDE = KITE_ROOFS;
@@ -21,6 +21,17 @@ const kites = (): Hung[] => LINES.flatMap(([m, x, z], i): Hung[] => {
 /** a point of the net: `u` along it, 0 to 1, `v` out over the gorge, 0 to 1 */
 export const net = (u: number, v: number): V3 => { const z = NET.z0 + (NET.z1 - NET.z0) * u, i = u < .5 ? 0 : 1, k = u * 2 - i, [ax, az] = MASTS[i]!, [bx] = MASTS[i + 1]!; return [ax + (bx - ax) * k + (az + 0) * 0 - NET.out * v - .1, Y + .35 + 1.25 * v * v - .95 * Math.sin(Math.PI * k) * v * (1.15 - v) * 1.6 - .5 * Math.sin(Math.PI * v), z]; };
 const along = (name: KiteRoofsName, s: number, q: number, turn: number): Hung => { const [x, z] = span(s, q); return [name, x, BRIDGE, z, turn]; };
+/** the city's plain huts by the way, their fronts hung with kites that dry: middle, half its size, how it is turned; and on which front each one hangs, how far along it and how high over the ground */
+const HUTS = [
+  { x: 206.68, z: -17.56, hx: 2.19, hz: 1.58, a: 2.36, fronts: [[1, 0, [[-.85, 1.5, 0], [.8, 2.2, 3], [-.7, 3.3, 1]]], [0, -1, [[1.3, 1.6, 4], [-.2, 2.4, 2], [-1.4, 1.5, 5]]]] },
+  { x: 198.65, z: -24.98, hx: 1.99, hz: 1.77, a: 2.34, fronts: [[0, 1, [[-1, 1.2, 3], [.8, 1.35, 1]]], [-1, 0, [[0, 1.25, 4]]]] },
+  { x: 200.61, z: -19.73, hx: 1.78, hz: 1.9, a: 2.24, fronts: [[0, 1, [[-1, 1.05, 2], [.7, 1.2, 0]]], [-1, 0, [[.9, 1.1, 5], [-.8, 1.15, 3]]]] },
+] as const;
+const drying = (): Hung[] => HUTS.flatMap(({ x, z, hx, hz, a, fronts }) => fronts.flatMap(([i, k, all]) => {
+  // (out of the front, and along it)
+  const nx = i * Math.cos(a) + k * Math.sin(a), nz = -i * Math.sin(a) + k * Math.cos(a), far = Math.abs(i) * hx + Math.abs(k) * hz + .1;
+  return all.map(([u, up, n]): Hung => [TIED[n]!, x + nx * far + nz * u, Y + up, z + nz * far - nx * u, Math.atan2(nx, nz) * 180 / Math.PI, 'flat']);
+}));
 export const THINGS: readonly Hung[] = [
   // the menders: benches in a row under the lines, and what they need
   ['kite-bench', 198.4, Y, -39.6, 88], ['kite-bench', 198.6, Y, -34.8, 92], ['spool-rack', 196.4, Y, -30.4, 100], ['splits-bundle', 197.2, Y, -37.2, 80], ['line-reel', 195.6, Y, -40.8, -90], ['kite-rack', 208.4, Y, -37.6, -90], ['paper-line', 191.2, Y, -52.2, 40], ['paper-line', 193, Y, -49.6, 40],
@@ -28,7 +39,7 @@ export const THINGS: readonly Hung[] = [
   ['kite-stall', 217.6, Y, -29.6, -90], ['kite-rack', 219.4, Y, -26.4, -60], ['kite-rack', 214, Y, 14.2, -70], ['line-reel', 207.4, Y, -2.2, -90],
   // the long bridge: whirling wheels on its rails, and the reels on its platform
   ...[7, 14, 21, 28, 35].map((s, i) => along('whirl-pole', s, i % 2 ? 1.28 : -1.28, OUT)), ['line-reel', 170, BRIDGE, 67, PLATFORM.turn], ['line-reel', 173.6, BRIDGE, 67.6, PLATFORM.turn], ['wind-sock', 172.6, BRIDGE, 72.6, 40], ['kite-rack', 178.4, BRIDGE, 73, PLATFORM.turn + 90],
-  ...kites(), ...CAUGHT.map(([u, v], i): Hung => { const [x, y, z] = net((u + 1) / 2, v); return [TIED[(i * 2 + 1) % TIED.length]!, x, y - .1, z, i * 71, true]; }),
+  ...drying(), ...kites(), ...CAUGHT.map(([u, v], i): Hung => { const [x, y, z] = net((u + 1) / 2, v); return [TIED[(i * 2 + 1) % TIED.length]!, x, y - .1, z, i * 71, true]; }),
 ];
 function masts(s: Shape): void {
   for (const [i, [x, z]] of MASTS.entries()) {

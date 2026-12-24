@@ -18,7 +18,7 @@ const Y = 330.1, WAY = [[181.4, -69], [183.6, -62], [189.6, -56.4], [196.6, -50]
 const span = (s) => [218.6 - .767 * s, 37.5 + .641 * s], BRIDGE = [span(3), span(12), span(22), span(32), span(41), span(48), [174.6, 70.6], [171.8, 68.4]];
 export default [
   ['there', 260, async (w) => {
-    if (!(await w.arrives('goodnight-bridge-end/court'))) return; await w.put([184.6, Y, -76.6], w.SOUTH, 1500); await way(w, 'by the thumb from the ball court through the yard', WAY.slice(0, 14), Y);
+    await w.arrives('goodnight-bridge/stop'); await w.put([184.6, Y, -76.6], w.SOUTH, 9000); await way(w, 'by the thumb from the ball court through the yard', WAY.slice(0, 14), Y);
   }],
   ['bridge', 260, async (w) => { await w.put([219.4, Y, 36.8], w.WEST, 1500); await way(w, 'over the long bridge to the platform', BRIDGE, Y); await way(w, 'and back over it', [...BRIDGE].reverse(), Y); }],
 ];
