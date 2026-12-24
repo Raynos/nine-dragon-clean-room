@@ -208,3 +208,7 @@ it.each(ROOFS.flatMap(([name, at, solids, from, to]) => ([['down to the stop', n
 it.each([[164.3, 390.5, -127], [162.5, 390.5, -127.5], [163.9, 390.5, -127.8], [168.5, 390.5, -125.4], [165.4, 390.5, -124.5]])('beside the stair up the cliff to the Kite Roofs it never lies on the landing over him: %f, %f, %f', async (x, y, z) => {
   const r = await runs({ x, y, z }, upTo({ x, y, z }, MARKS.start!.at), 3); expect(r.at.y, JSON.stringify(r)).toBeLessThan(y + 0.5); expect(r.at.y).toBeGreaterThan(y - 4.1);
 }, 60_000);
+// (whoever is thrown down anywhere. Of 61 floors taken by chance, all with a way on foot, he came there from 59; at the two others the arrow showed a free corner, and the follower here stood still, once before a kerb. These four are out of them, from the lowest streets to the highest)
+it.each([['round-hall', 2, 4.1, 21], ['black-streets', -49, 26, 121], ['kite-roofs', 175, 395.1, -109.5], ['last-stair', -208, 400, -186]] as const)('from any floor in %s it leads to mission 19 in Red Door: %f, %f, %f', async (_, x, y, z) => {
+  const goal = { x: 170.1, y: 192.1, z: 61.7 }, r = await follows({ x, y, z }, goal); expect(gap(r.at, goal), JSON.stringify(r)).toBeLessThan(3.1);
+}, 60_000);
