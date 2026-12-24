@@ -31,6 +31,9 @@ export const upTo = (p: Vec, at: Vec): Vec => (p.y > LOW - 1.5 && Math.hypot(p.x
 /** the irons and boards on his way, from where he is */
 export function onwards(p: Vec): Vec { if (p.y > DECK - 0.8) return along(-180.4); /* (at the top of the footbridge: over the engine house's roof, and up on the deck) */ if (p.y > SPAN[0]!.y - 0.9) return { ...RAMP.foot }; if (p.y > HIGH - 1) return onSpan(p) ? { ...SPAN[0]! } : { ...FOOT }; /* (down on the street: the iron over the first roof) */ if (p.y < LOW - 1.5) return upTo(p, MARKS.start!.at); return p.x > 195.4 ? V(199, LOW, -150.6) : p.x > 184 ? V(196.2, LOW, -152.4) : V(185.6, LOW, -152.6); }
 
+/** To her on the deck at nine: from the street under the iron, then over the roofs and up the footbridge. (Her place alone lay 26 m over the street, and he stood under it for five minutes) */
+export const toHer = (p: Vec): Vec => { const up = upTo(p, HIS); return up !== HIS || p.y > DECK - 0.8 ? up : onwards(p); };
+
 const IRON: Paint = { scan: 'metal-flaking', tint: [0.3, 0.31, 0.33], wet: 0.2, grime: 0.7 }, GREEN: Paint = { scan: 'metal-green', tint: [0.42, 0.55, 0.5], wet: 0.2, grime: 0.6 };
 /** the post the lamp hangs on; a red scarf on a rail, with nobody near it */
 export function left(s: Shape): void {

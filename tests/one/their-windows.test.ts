@@ -4,7 +4,8 @@ import { expect, it } from 'vitest';
 import type { Playing } from '../../pages/one/types';
 import { INSIDE } from '../../pages/one/missions';
 import { M16 } from '../../src/one/m16/beats';
-import { HERS, HIS, LIFT, MARKS, UNDER, upTo } from '../../src/one/m16/ridge';
+import { DECK, HERS, HIGH, HIS, LIFT, LOW, MARKS, toHer, UNDER, upTo } from '../../src/one/m16/ridge';
+import { hooks } from '../../src/districts/kite-roofs/hooks';
 import { DOOR, MARKS as LEDGE } from '../../src/one/m16/ledge';
 import { finishes, irons, parts, story } from '../../src/one/stories/city/their-windows';
 import { story as book } from '../../src/zone/book';
@@ -24,6 +25,11 @@ it('played by day and by night every step is done in its turn, and the quest is 
 });
 it('under the iron the arrow points up, and the screen says Hook, before the shop beside it; on the roof no more', () => {
   const roof = MARKS.start!.at, [iron] = irons(UNDER); expect(iron).toMatchObject({ by: 'grapple', word: 'Hook', first: true }); expect(upTo(UNDER, roof)).toBe(roof); expect(upTo({ ...UNDER, z: UNDER.z + iron!.reach! + 0.1 }, roof)).toBe(UNDER); expect(irons(roof)).toEqual([]);
+});
+it('at nine the arrow leads him from anywhere under the iron, up it, over the roofs and the footbridge, and only on the deck to her side', () => {
+  for (const p of [{ x: 177, y: 395, z: -169 }, { x: 171.9, y: 392.3, z: -107.7 }, { x: -175, y: 362.6, z: -154 }, { x: -170, y: 430, z: -150 }]) expect(toHer(p), JSON.stringify(p)).toBe(UNDER);
+  expect(toHer(UNDER)).toBe(MARKS.start!.at); let p: { x: number; y: number; z: number } = { ...MARKS.start!.at }; const way = [p]; for (let i = 0; i < 12 && p !== HIS; i++) { const next = toHer(p); /* (under the iron of the high roof: the hook takes him up) */ p = next.x === p.x && next.y < HIGH - 1 && hooks.some((h) => Math.hypot(h.at[0] - p.x, h.at[2] - p.z) < 3 && h.floor === HIGH) ? { ...p, y: HIGH } : next; way.push(p); }
+  expect(p, JSON.stringify(way)).toBe(HIS); expect(way.length).toBeGreaterThan(4); for (let i = 1; i < way.length; i++) expect(way[i]!.y, JSON.stringify(way)).toBeGreaterThanOrEqual(way[i - 1]!.y - 0.1); expect([LOW, HIGH, DECK].every((y) => way.some((q) => Math.abs(q.y - y) < 0.3))).toBe(true);
 });
 it('whoever comes in at its end has it done all the same', () => { const { quests } = begun(); finishes(quests); expect(quests.done(ID)).toBe(true); });
 it('begins on the Kite Roofs and goes on at the steel door', () => { for (const [name, p] of Object.entries({ hers: HERS, his: HIS, lift: LIFT, start: MARKS.start!.at, ridge: MARKS.ridge!.at, end: MARKS.end!.at })) expect(within('kite-roofs', p), name).toBe(true); for (const [name, m] of Object.entries(LEDGE)) expect(within('steel-door', DOOR.to(m!.at.x, m!.at.y, m!.at.z)), name).toBe(true); for (const p of Object.values(story.places)) expect(within('kite-roofs', p) || within('steel-door', p)).toBe(true); });
