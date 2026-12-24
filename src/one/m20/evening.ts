@@ -5,8 +5,9 @@
 //   turn   he asks. A stair by the river, and she on it with two cans; Yun comes down with a man on her back. An orange lies on the step
 //   hand   she asks, and counts whoever comes through. Most go round. Bo doesn't. Yun adds it up, and tears it across
 //
-// The three are as long as one another (HOME). The stage, the stools and the door are mission 8's (m8/bury.ts, m8/show.ts); all places in the terrace's metres (m8/where.ts, NOON): -z the
-// stage over the gorge, the door at DOOR.z, and +z the street behind it. The stair by the river is a set of its own, hung in the dark over the gorge (SET), and seen only from its own lens.
+// The three are as long as one another (HOME). The stage, the stools and the door are mission 8's (m8/bury.ts, m8/show.ts), but not where they
+// stood: there the next house begins 1.3 m behind the door. In the weeks since they have laid a floor of boards out from the terrace's rail, over the gorge (EVE): -z the stage, the door at DOOR.z,
+// and +z the street behind it, up to the rail. The stair by the river is a set of its own, hung in the dark over the gorge (SET), and seen only from its own lens.
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -17,7 +18,7 @@ import { YIP_BODY } from '../../foes/bosses/yip-body';
 import type { GangRole } from '../../hero/gang';
 import type { Hero } from '../../hero/hero';
 import { block } from '../../kit/grey';
-import { lendHat } from '../../kit/people';
+import { lendHat, seat } from '../../kit/people';
 import type { Paint, Shape } from '../../look/parts/shape';
 import { FEI } from '../fei';
 import { BO_BODY } from '../m12/folk';
@@ -26,7 +27,9 @@ import { orange } from '../m18/small';
 import { flat, once } from '../m2/talks';
 import { Crowd4, type Sits } from '../m4/crowd';
 import { COLD_LADY, MOTHER, PUBLIC, YUN } from '../m4/folk';
+import { Doorway } from '../m3/where';
 import { DOOR, high, SHOW, STAGE, way } from '../m8/show';
+import { NOON } from '../m8/where';
 import type { Chose } from './end';
 import { hand, stands } from './both-hands';
 import { swordLike } from '../m18/her';
@@ -44,7 +47,9 @@ export const HOME = {
 export const PEGS = { hat: V(0.98, 1.7, DOOR.z + 0.2), sword: V(1.42, 1.72, DOOR.z + 0.12) } as const, TABLE = V(-2.5, 0, 6), STEP = V(1.35, 0.15, 5.75);
 export const DOOR_MARKS = { start: { at: V(1.9, 0.05, 6.6), facing: PI - 0.5 }, mat: { at: V(0, 0.05, 5.15), facing: PI } } as const;
 
-const WOOD: Paint = { scan: 'wood-planks', tint: [0.3, 0.2, 0.12], wet: 0.2, grime: 0.5 }, IRON: Paint = { scan: 'plain', tint: [0.16, 0.16, 0.16], metal: 0.7, wet: 0.3, grime: 0.4 }, STONE: Paint = { scan: 'concrete-plain', tint: [0.42, 0.4, 0.37], wet: 0.35, grime: 0.7 }, WHITE: Paint = { scan: 'plain', tint: [0.75, 0.73, 0.66], wet: 0.1 };
+/** where that floor lies, in the terrace's metres turned as mission 8's: beside the heap, where nothing is in the gorge; and how far it reaches */
+export const EVE = new Doorway(NOON.to(8.5, 0, -11.8), NOON.out), FLOOR = { side: 5, back: -6, till: 9.1 } as const;
+const PLANK: Paint = { scan: 'wood-planks', tint: [0.62, 0.5, 0.38], wet: 0.35, grime: 0.6 }, WOOD: Paint = { scan: 'wood-planks', tint: [0.3, 0.2, 0.12], wet: 0.2, grime: 0.5 }, IRON: Paint = { scan: 'plain', tint: [0.16, 0.16, 0.16], metal: 0.7, wet: 0.3, grime: 0.4 }, STONE: Paint = { scan: 'concrete-plain', tint: [0.42, 0.4, 0.37], wet: 0.35, grime: 0.7 }, WHITE: Paint = { scan: 'plain', tint: [0.75, 0.73, 0.66], wet: 0.1 };
 /** what stands there besides mission 8's: the board and its pegs, a meter that has stopped, with a flower in it, the table and its cups, the step */
 export function porch(s: Shape): void {
   s.box([0.64, 1.62, DOOR.z - 0.02], [1.8, 1.82, DOOR.z + 0.03], WOOD, { bevel: 0.008 }); s.box([1.7, 0, DOOR.z - 0.05], [1.8, 1.9, DOOR.z + 0.05], WOOD, { bevel: 0.008 }); for (const p of [PEGS.hat, PEGS.sword]) s.tube([[p.x, 1.75, DOOR.z + 0.02], [p.x, 1.78, DOOR.z + 0.15]], 0.012, IRON, 8, true);
@@ -52,10 +57,20 @@ export function porch(s: Shape): void {
   const { x, z } = TABLE; s.box([x - 0.5, 0.7, z - 0.35], [x + 0.5, 0.74, z + 0.35], WOOD, { bevel: 0.01 }); for (const i of [-1, 1]) for (const j of [-1, 1]) s.box([x + i * 0.44 - 0.025, 0, z + j * 0.29 - 0.025], [x + i * 0.44 + 0.025, 0.7, z + j * 0.29 + 0.025], WOOD); for (const [i, j] of [[0.1, 0.1], [0.24, -0.08], [0.05, -0.14]] as const) s.tube([[x + i, 0.74, z + j], [x + i, 0.8, z + j]], 0.034, WHITE, 14, true); s.tube([[x - 0.2, 0.74, z], [x - 0.2, 0.9, z]], 0.075, { scan: 'plain', tint: [0.32, 0.14, 0.08], wet: 0.5 }, 16, true);
   s.box([STEP.x - 0.5, 0, STEP.z - 0.2], [STEP.x + 0.5, STEP.y, STEP.z + 0.2], STONE, { bevel: 0.02 });
 }
+/** The floor itself: boards on beams, struts down to the rock, a low rail on both sides and behind the stage; poles with lanterns on a string. Towards the terrace it lies against the rail */
+const { side, back: BACK, till: TILL } = FLOOR;
+const POLES: readonly (readonly [x: number, z: number])[] = [[-side + 0.12, TILL - 0.4], [-side + 0.12, DOOR.z], [side - 0.12, DOOR.z], [side - 0.12, TILL - 0.4]];
+export function boards(s: Shape): void {
+  const n = 22, w = (2 * side) / n; for (let i = 0; i < n; i++) { const x = -side + i * w, cut = BACK + 3.4 + ((i * 7) % 5) * 0.9; for (const [a, b] of [[BACK, cut], [cut, TILL]] as const) s.box([x + 0.008, -0.06, a + 0.006], [x + w - 0.008, i % 3 === 1 ? -0.004 : 0, b - 0.006], PLANK, { bevel: 0.008, shift: i * 2 + (a === cut ? 1 : 0) }); }
+  s.box([-side, -0.1, BACK], [side, -0.062, TILL], { scan: 'plain', tint: [0.012, 0.01, 0.008], wet: 0 }); for (const z of [BACK + 0.4, 0.6, 4.4, TILL - 0.4]) { s.box([-side, -0.34, z - 0.1], [side, -0.1, z + 0.1], WOOD, { bevel: 0.015 }); for (const x of [-side + 0.6, side - 0.6]) s.tube([[x, -0.3, z], [x * 0.8, -4.5, TILL + 1]], 0.09, WOOD, 8, true); }
+  for (const x of [-side + 0.05, side - 0.05]) { for (let z = BACK + 0.1; z < TILL; z += 1.62) s.box([x - 0.04, 0, z - 0.04], [x + 0.04, 1.06, z + 0.04], WOOD); for (const y of [0.55, 1.02]) s.box([x - 0.025, y, BACK], [x + 0.025, y + 0.09, TILL], WOOD, { bevel: 0.01 }); } for (const y of [0.55, 1.02]) s.box([-side, y, BACK], [side, y + 0.09, BACK + 0.05], WOOD, { bevel: 0.01 });
+  for (const [x, z] of POLES) s.tube([[x, 0, z], [x, 3.3, z]], 0.045, WOOD, 8, true); for (const [a, b] of [[POLES[0]!, POLES[3]!], [POLES[0]!, POLES[1]!], [POLES[3]!, POLES[2]!]] as const) { const p = (u: number): [number, number, number] => [lerp(a[0], b[0], u), 3.25 - 0.5 * Math.sin(PI * u), lerp(a[1], b[1], u)]; s.tube([0, 0.17, 0.33, 0.5, 0.67, 0.83, 1].map(p), 0.008, IRON, 5); for (const u of a[1] === b[1] ? [0.2, 0.4, 0.6, 0.8] : [0.33, 0.67]) { const [x, y, z] = p(u); s.tube([[x, y - 0.03, z], [x, y - 0.27, z]], 0.095, { scan: 'plain', tint: [1, 0.5, 0.2], glow: 0.9 }, 12, true); } }
+}
+export const boardSolids = () => [block(-side, side, -0.4, 0, BACK, TILL), block(-side, -side + 0.1, 0, 1.11, BACK, TILL), block(side - 0.1, side, 0, 1.11, BACK, TILL), block(-side, side, 0, 1.11, BACK, BACK + 0.05)] as const;
 export const porchSolids = () => [block(1.7, 1.8, 0, 1.9, DOOR.z - 0.05, DOOR.z + 0.05), block(TABLE.x - 0.5, TABLE.x + 0.5, 0, 0.74, TABLE.z - 0.35, TABLE.z + 0.35), block(-DOOR.half, DOOR.half, 0, DOOR.high, DOOR.z - 0.04, DOOR.z + 0.04)] as const;
 
 /** the stair by the river, from its own middle: up along +x, a wall behind it, and before it the gutter, where the water runs down */
-export const SET = V(14, -7, -24), STAIR = { many: 26, rise: 0.17, run: 0.3, deep: 1.25, gutter: 0.95 } as const;
+export const SET = V(5.5, -7, -12.2), STAIR = { many: 26, rise: 0.17, run: 0.3, deep: 1.25, gutter: 0.95 } as const;
 const HALF = (STAIR.many * STAIR.run) / 2; export const climbs = (x: number): number => clamp((x + HALF) / STAIR.run, 0, STAIR.many) * STAIR.rise;
 export function waterStair(s: Shape): void {
   const top = STAIR.many * STAIR.rise; for (let i = 0; i < STAIR.many; i++) { const x = -HALF + i * STAIR.run, y = (i + 1) * STAIR.rise; s.box([x, y - 0.6, -STAIR.deep], [x + STAIR.run + 0.02, y, 0.62], STONE, { bevel: 0.012 }); s.box([x, y - 0.8, 0.62], [x + STAIR.run + 0.02, y - 0.16, 1.3], STONE); s.box([x, y - 0.6, 1.3], [x + STAIR.run + 0.02, y + 0.16, 1.55], STONE, { bevel: 0.015 }); s.box([x + 0.01, y - 0.16, 0.64], [x + STAIR.run + 0.01, y - 0.145, 1.28], { scan: 'plain', tint: [0.05, 0.075, 0.08], wet: 1 }); }
@@ -75,7 +90,7 @@ function sheet(w: number, h: number, lines: number): THREE.Mesh { const c = docu
 export const evening = once((game: Game) => {
   const { scene } = game, all: Standing[] = [], heads: Promise<void>[] = [], add = (role: GangRole, head?: string): Standing => { const s = new Standing(scene, role, { x: 0, z: 0, facing: 0 }); if (head && typeof document !== 'undefined') heads.push(headed(s.body, head)); all.push(s); game.extras.add(s); return s; };
   const lady = add(LADY), zhen = add(GREY, 'zhen'), shek = add(SHEK), bo = add(BO_BODY), mother = add(MOTHER), yun = add(YUN, 'yun'), yip = add(YIP_BODY), lok = add(LOK), man = add(FEI, 'fei'), walk = [add(PUBLIC[0]!), add(PUBLIC[3]!)];
-  const riding = man.tick, rides = man.draw; onHerBack(yun, man); const seated = { tick: man.tick, draw: man.draw }; yun.st.load = null; /** the man on her back, or nobody */ const carries = (yes: boolean): void => { yun.st.load = yes ? { how: 'back', heavy: 0.4, tired: 0.5 } : null; man.tick = yes ? seated.tick : riding; man.draw = yes ? seated.draw : rides; };
+  const riding = man.tick, rides = man.draw; onHerBack(yun, man); /* (whoever is carried is placed in the city's metres, and this set hangs turned in it: so he goes by those while she has him) */ const looks = new THREE.Vector3(), city = (): THREE.Object3D => { let o: THREE.Object3D = scene; while (o.parent) o = o.parent; return o; }, seated = { tick: man.tick, draw: (dt: number): void => { if (scene.children.includes(man.body.group)) city().add(man.body.group); scene.getWorldDirection(looks); seat(man.body, yun.body, 'onBack', yun.facing + Math.atan2(looks.x, looks.z), dt); } }; yun.st.load = null; /** the man on her back, or nobody */ const carries = (yes: boolean): void => { yun.st.load = yes ? { how: 'back', heavy: 0.4, tired: 0.5 } : null; man.tick = yes ? seated.tick : riding; man.draw = yes ? seated.draw : rides; if (!yes) scene.add(man.body.group); };
   // ---- things: the hat on its peg, the two swords, the list, the counter, the cup, the bill, the orange, the pole with its cans
   const peg = new THREE.Group(), fork = { bones: [peg], rig: { id: { head: 0 } } } as unknown as Hero; peg.position.set(PEGS.hat.x, PEGS.hat.y - 0.12, PEGS.hat.z); peg.rotation.set(-1.25, 0, 0.12); scene.add(peg); const steel = plain(0x9a9ca0, 0.3, 0.9), sword = (): THREE.Object3D => { const { sword: s } = game.him ?? {}; if (s) return swordLike(s); const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.9, 0.008), steel)); return g; };
   const his = sword(), hers = sword(); his.position.set(PEGS.sword.x, PEGS.sword.y - 0.02, PEGS.sword.z); his.rotation.set(PI, 0, 0.04); hers.position.set(-0.42, DOOR.high + 0.28, DOOR.z + 0.13); hers.rotation.set(0, 0, -PI / 2); const ticket = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.11), new THREE.MeshStandardNodeMaterial({ color: 0xc9b98a, side: THREE.DoubleSide, roughness: 0.9 })); ticket.position.set(PEGS.sword.x + 0.05, PEGS.sword.y - 0.14, PEGS.sword.z + 0.03); ticket.rotation.z = 0.2;
@@ -97,9 +112,9 @@ export function onWay(points: readonly Vec[], m: number): Vec & { facing: number
 /** through the door, or round its side: it is a frame in a street, and nothing stands on either side of it */
 const THROUGH = (e: number): readonly Vec[] => [V(0, 0, 3.45), V(0, 0, 5.2), V(e * 1.6, 0, 6.9), V(e * 9, 0, 7.4)], ROUND = (e: number): readonly Vec[] => [V(0, 0, 3.35), V(-1.55, 0, 3.5), V(-1.7, 0, 5), V(e * 9, 0, 7.4)], PACE = 1.25;
 /** One of the street, `t` s after his turn; `halts`: so long he stands at the sill and sees who it is. Says whether he has just come through */
-function leaves(c: Evening, i: number, t: number, round: boolean, halts = 0): boolean {
+function leaves(c: Evening, i: number, t: number, round: boolean, halts = 0, /** which way up the street: 1 or -1 */ e = i % 2 ? 1 : -1): boolean {
   const p = c.crowd.people[i] as unknown as { pos: Vec; vel: Vec; facing: number; doing: string; pose: string | null; job: string | null; seat?: number } | undefined; if (!p || t < 0 || p.pos.y < -1) return false; if (p.job) { p.seat = undefined; p.job = null; } p.pose = null;
-  const e = i % 2 ? 1 : -1, all = [c.sits[i]!.at, ...(round ? ROUND(e) : THROUGH(e))], first = flat(all[0]!, all[1]!), far = t * PACE, wait = halts * PACE, stand = round && far > first && far < first + wait, q = onWay(all, far - (round ? clamp(far - first, 0, wait) : 0)), was = p.pos.z;
+  const all = [c.sits[i]!.at, ...(round ? ROUND(e) : THROUGH(e))], first = flat(all[0]!, all[1]!), far = t * PACE, wait = halts * PACE, stand = round && far > first && far < first + wait, q = onWay(all, far - (round ? clamp(far - first, 0, wait) : 0)), was = p.pos.z;
   if (q.over) { p.pos.y = -60; Object.assign(p.vel, V(0, 0, 0)); return false; } p.pos.x = q.x; p.pos.z = q.z; p.facing = stand ? 0 : q.facing; p.vel.x = stand ? 0 : Math.sin(q.facing) * PACE; p.vel.z = stand ? 0 : Math.cos(q.facing) * PACE; p.doing = stand ? 'stand' : 'walk'; return !round && was < DOOR.z && q.z >= DOOR.z;
 }
 
@@ -112,9 +127,11 @@ export function carriesWater(c: Evening, k: number): void {
 }
 /** and later the same evening: she has put the cans down on that stair, and looks up */
 export function looksUp(c: Evening): void { const x = 0.3, y = SET.y + climbs(x), { zhen } = c; zhen.hide(false); zhen.put(SET.x + x, SET.z + 0.1, 0.35); zhen.pos.y = y; zhen.st.contact = undefined; zhen.bears = null; zhen.looks = () => V(SET.x + 4, SET.y + 60, SET.z + 14); c.things.pole.visible = false; [c.things.can0, c.things.can1].forEach((o, i) => { o.visible = true; o.position.set(SET.x + x + (i ? 0.42 : -0.5), SET.y + climbs(x + (i ? 0.42 : -0.5)) + 0.17, SET.z + (i ? 0.25 : 0.05)); }); }
-/** from very high up: a small figure on a stair */ export const fromAbove = (k: number, aspect: number): Lens => shot(V(SET.x + 2, SET.y + 74, SET.z + 9), V(SET.x + 0.2, SET.y + 2.4, SET.z), 7.5 - 0.25 * k, aspect);
+/** from very high up: a small figure on a stair */ export const fromAbove = (k: number, aspect: number): Lens => shot(V(SET.x + 2, SET.y + 74, SET.z + 9), V(SET.x + 0.2, SET.y + 2.4, SET.z), 5 - 0.16 * k, aspect);
+/** and what burns over her then, or nobody finds her from up there */ export const OVER_HER: Vec = V(SET.x + 0.9, SET.y + climbs(0.3) + 3.4, SET.z + 1.5);
 /** what burns there while it is seen */ export const STAIR_LAMPS: readonly Vec[] = [-2.6, 1.7].map((x) => V(SET.x + x, SET.y + climbs(x) + 2.5, SET.z - 0.7));
 
+/** "Goodnight, miss.": the script has Tao say it once, for both ways in which he stands at the door */ export const MISS: Readonly<Record<Chose, string>> = { cut: 'm20/home-cut.miss', turn: 'm20/home-cut.miss', hand: 'm20/home-hand.miss' };
 export interface Asks { /** the set by the river is there, with its lamps */ stair(yes: boolean): void; /** Lok asked who it is, in mission 8 */ lok(): boolean }
 export const eveningOf = (chosen: () => Chose, asks: Asks): Beat => ({ game, fresh }) => {
   const which = chosen(), c = evening(game), { things, lady, zhen, shek, bo, mother, yun, yip, lok, crowd } = c, { hero } = game, was = game.armed, slab = game.scene.getObjectByName(DOOR.slab), glow = game.scene.getObjectByName("the show's lamp"), heard = new Set<string>(), hushes: (() => void)[] = [];
@@ -128,7 +145,7 @@ export const eveningOf = (chosen: () => Chose, asks: Asks): Beat => ({ game, fre
   const goes = (s: Standing, x: number, z: number, facing: number, pace = 1.1): void => { s.bears = null; s.goes(x, z, facing, pace); }, look = (s: Standing, at: Vec | (() => Vec)): void => { s.looks = typeof at === 'function' ? at : () => at; }, head = (s: Standing): Vec => V(s.pos.x, s.pos.y, s.pos.z);
 
   const cut = (): void => {
-    const T = HOME.cut; crowd.people.forEach((_, i) => { leaves(c, i, k - T.out - i * T.every, false); });
+    const T = HOME.cut; crowd.people.forEach((_, i) => { /* (the later ones all to the one side: on the other he nails up his list) */ leaves(c, i, k - T.out - i * T.every, false, 0, i > 5 || i % 2 ? 1 : -1); });
     if (k > T.list - 3) first('list', () => { goes(shek, -0.95, 5.05, PI, 1.2); }); if (k > T.list) { first('up', () => { things.list.visible = true; shek.looks = () => V(-0.84, 0.2, DOOR.z); }); shek.st.contact = k < T.names - 0.6 ? { weight: 1, left: hand(V(-0.98, 1.5, DOOR.z + 0.16)), right: hand(V(-0.76, 1.72, DOOR.z + 0.2 + 0.16 * Math.max(0, Math.sin((k - T.blows[0]) * 8.2 + 1.5)))), lean: 0.1 } : undefined; } T.blows.forEach((b, i) => { if (k > b) first(`blow ${i}`, () => { game.sound('hit_wood', V(-0.8, 1.7, DOOR.z)); }); });
     if (k > T.names - 0.6) first('turns', () => { shek.put(-0.95, 5.05, PI); shek.goes(-0.95, 5.12, 0.75); look(shek, at); }); if (k > T.names) first('names', () => { says(shek, line('names'), 4); }); if (k > T.oranges - 3) first('bo', () => { goes(bo, -0.2, 6.35, 0.6, 1.3); look(bo, at); }); if (k > T.oranges) first('oranges', () => { says(bo, line('oranges'), 4.4); });
     if (k > T.tea - 4) { first('tea', () => { yun.body.sockets.gripR.add(things.cup); things.cup.position.set(0, -0.02, 0.05); things.cup.visible = true; goes(yun, 0.62, 6.05, 0.9, 1.05); look(yun, at); }); } if (k > T.tea + 1) { const w = ease((k - T.tea - 1) / 0.6); if (k < T.tea + 2.6) yun.st.contact = { weight: w, right: hand(V(0.92, 1.16, 6.28)), lean: 0.05 }; else { first('has it', () => { yun.st.contact = undefined; game.him?.sockets.gripR.add(things.cup); game.sound('table_tap', at()); }); } } if (k > T.owe) first('owe', () => { says(yun, line('owe'), 3); });
@@ -162,15 +179,15 @@ export const eveningOf = (chosen: () => Chose, asks: Asks): Beat => ({ game, fre
   const lens = (): Lens | null => {
     const a = game.camera.aspect; if (on === 'hat') return null; if (on === 'comes' && !onMatFree()) return null; if (on === 'comes' || on === 'knocks') return shared ? shot(V(2.7, 1.75, 7.6), V(0.1, 1.15, DOOR.z), 46, a) : null;
     if (on === 'opens' || k < 6) return shot(V(2.9, 1.8, 8.1), V(0.1, 1.1, DOOR.z - 0.4), 44, a); const by = (s: Vec, x: number, z: number, y = 1.5, fov = 34, up = 0.12): Lens => shot(V(s.x + x, y + up, s.z + z), V(s.x, y, s.z), fov, a);
-    if (which === 'cut') { const T = HOME.cut; if (k < T.list - 1) return shot(V(0.9 - 0.04 * k, 1.3, 8.6), V(0, 1.85, DOOR.z), 42, a); if (k < T.names - 0.4) return shot(V(0.35, 1.7, 7.1), V(-0.85, 1.55, DOOR.z), 36, a); if (k < T.oranges - 1) return by(shek.pos, 0.95, 1.5, 1.58); if (k < T.tea) return by(bo.pos, 0.75, 1.45, 1.12); return shot(V(-0.9, 1.65, 8), V(0.95, 1.2, 6.2), 40, a); }
-    if (which === 'turn') { const T = HOME.turn; if (k < T.back && k > T.stair) { const u = (k - T.stair) / 18; return shot(V(SET.x - 1.6 + 1.7 * u, SET.y + 2.9 + 0.5 * u, SET.z + 6.2), V(SET.x - 0.7 + 1.5 * u, SET.y + 2.75 + 0.7 * u, SET.z), 46, a); } if (k < T.leave - 0.3) return shot(V(STEP.x + 1.5, 1.35, STEP.z + 1.9), V(STEP.x - 0.45, 0.72, STEP.z + 0.1), 42, a); if (k < T.takes) return by(yun.pos, 1.3, 0.9, 1.5); if (k < T.owe - 0.6) return shot(V(STEP.x - 1.5, 1.2, STEP.z + 1.75), V(STEP.x, 0.75, STEP.z + 0.35), 44, a); return shot(V(1.7, 1.75, 7.9), V(-0.3, 1.25, 6.2), 44, a); }
+    if (which === 'cut') { const T = HOME.cut; if (k < T.list - 1) return shot(V(0.9 - 0.04 * k, 1.3, 8.6), V(0, 1.85, DOOR.z), 42, a); if (k < T.names - 0.4) /* (round the open door: it hangs between him and whoever stands before it) */ return shot(V(-2.35, 1.7, 6.75), V(-0.8, 1.5, DOOR.z), 36, a); if (k < T.oranges - 1) return by(shek.pos, -0.75, 1.55, 1.55); if (k < T.tea) return by(bo.pos, 0.75, 1.45, 1.12); return shot(V(-0.9, 1.65, 8), V(0.95, 1.2, 6.2), 40, a); }
+    if (which === 'turn') { const T = HOME.turn; if (k < T.back && k > T.stair) { const u = (k - T.stair) / 18; return shot(V(SET.x - 1.6 + 1.7 * u, SET.y + 2.9 + 0.5 * u, SET.z + 6.2), V(SET.x - 0.7 + 1.5 * u, SET.y + 2.75 + 0.7 * u, SET.z), 46, a); } if (k < T.leave - 0.3) return shot(V(STEP.x + 1.75, 1.75, STEP.z + 2.2), V(STEP.x - 0.45, 0.92, STEP.z + 0.1), 48, a); if (k < T.takes) return by(yun.pos, 1.3, 0.9, 1.5); if (k < T.owe - 0.6) return shot(V(STEP.x - 1.7, 1.45, STEP.z + 2), V(STEP.x, 0.95, STEP.z + 0.35), 50, a); return shot(V(1.7, 1.75, 7.9), V(-0.3, 1.25, 6.2), 44, a); }
     const T = HOME.hand; if (k < T.yip - 2) return shot(V(2.6 - 0.05 * k, 1.75, 8), V(0.05, 1.05, DOOR.z), 42, a); if (k < T.bo + 0.5) return shot(V(1.3, 1.9, 7.9), V(-0.6, 1.05, DOOR.z - 0.6), 46, a); if (k < T.free + 0.6) return shot(V(0.85, 1.6, 6.15), V(-0.1, 1.2, 3.1), 40, a); if (k < T.bill - 1.8) return shot(V(-1.7, 1.45, 6.9), V(0.5, 1.02, 5.1), 40, a); if (k < T.tears - 0.5) return by(yun.pos, 0.85, 1.35, 1.45, 36); if (k < T.go) return by(yun.pos, 0.35, 1.05, 1.28, 32, 0.18); if (k < T.last) return shot(V(-2.6, 1.8, 7.9), V(0.9, 1.05, 6.4), 46, a); if (k < T.counts - 1.4) return shot(V(-0.95, 1.6, 7.5), V(0.4, 1.2, 4.7), 40, a); if (k < T.one) return shot(V(-0.35, 1.42, 6.1), V(0.45, 1.14, 5.1), 32, a); return shot(V(1.25, 1.62, 6.6), V(0.25, 1.4, 5.05), 36, a);
   };
   /** in the third no button comes up: from the knock on it is a film */ const onMatFree = (): boolean => shared && leg >= way.length;
   if (which === 'cut' || shared) yun.looks = null; if (shared) c.only(lady, zhen);
   const playing: Playing & { readonly k: number; readonly on: string; readonly to: Vec | null } = {
     get k() { return k; }, get on() { return on; }, get film() { return on === 'home' || on === 'opens' || onMatFree() ? true as const : undefined; }, get hands() { return on === 'home' || on === 'opens' || onMatFree() ? 'none' as const : 'walk' as const; }, get to() { return on === 'hat' ? V(PEGS.hat.x, 0, 5.1) : shared ? null : onMat() ? null : V(0, 0, DOOR.mat.z); },
-    use: () => (on === 'hat' && flat(hero.pos, V(PEGS.hat.x, 0, DOOR.z)) < 1.6 ? { at: V(PEGS.hat.x, 1.7, DOOR.z + 0.1), word: 'Take the hat', press: () => { c.hangs(false); on = 'comes'; t = 0; game.sound('cloth', hero.pos); } } : on === 'knocks' && !shared && onMat() ? { at: V(0, 1.2, DOOR.z), word: 'Who is it?', press: asksIt } : null),
+    use: () => (on === 'hat' && flat(hero.pos, V(PEGS.hat.x, 0, DOOR.z)) < 1.6 ? { at: V(PEGS.hat.x, 1.7, DOOR.z + 0.1), word: 'Take the hat', press: () => { c.hangs(false); on = 'comes'; t = 0; game.sound('cloth', hero.pos); } } : /* (asked once: again and again, and nobody would ever open) */ on === 'knocks' && !shared && asked < 0 && onMat() ? { at: V(0, 1.2, DOOR.z), word: 'Who is it?', press: asksIt } : null),
     skip() { if (on === 'hat') c.hangs(false); out = true; }, body: () => pose(), lens: () => lens(),
     tick(dt) {
       t += dt; talks -= dt; still += dt; if (talks <= 0) word = null; if (on === 'hat') return out ? 'done' : 'on';
@@ -179,7 +196,7 @@ export const eveningOf = (chosen: () => Chose, asks: Asks): Beat => ({ game, fre
       if (on === 'knocks') { if ((due += dt) > SHOW.again && asked < 0) { due = 0; for (let i = 0; i < 3; i++) game.sound('hit_wood', V(0, 1.4, DOOR.z)); } if (lokThere && onMat()) first('moves over', () => { goes(lok, -0.75, 5.3, PI * 0.8, 0.9); }); if (shared && t > 2.2) first('who', () => { asked = 0; says(zhen, line('who'), 1.6); }); if (asked >= 0) { asked += dt; if (asked > 1.9) first('su wan', () => { says(lady, shared ? line('su-wan') : 'm8/show.su-wan', 1.6); }); if (asked > 3.6) opens(); } }
       if (on === 'opens' || on === 'home') {
         k += dt; if (slab) slab.rotation.y = -1.75 * ease(k / 0.9); on = 'home'; if (shared) { zhen.st.contact = k < 0.9 ? { weight: 1 - ease((k - 0.4) / 0.5), right: hand(V(0.4 - 0.3 * k, 1.02, DOOR.z + 0.08 + 0.7 * k)), lean: 0.05 } : k < 3 ? undefined : zhen.st.contact; if (k > 0.7) first('beside', () => { zhen.goes(0.92, 5.06, -PI / 2, 0.9); }); }
-        if (k > HOME.miss) first('miss', () => { says(shared ? zhen : null, line('miss'), 2); }); if (k > 0.9) first('through', () => { lady.goes(-0.15, 5.4, 0, 0.8); }); if (k > 3.6) first('off', () => { lady.goes(-3.4, 6.6, 0.4, 0.95); }); if (which !== 'turn' && k > 12) first('gone', () => { lady.hide(true); }); if (k > 1) first('up', () => { for (const p of crowd.people as unknown as { seat?: number; job: string | null; pose: string | null }[]) { p.seat = undefined; p.job = null; p.pose = 'listen'; } });
+        if (k > HOME.miss) first('miss', () => { says(shared ? zhen : null, MISS[which], 2); }); if (k > 0.9) first('through', () => { lady.goes(-0.15, 5.4, 0, 0.8); }); if (k > 3.6) first('off', () => { lady.goes(-3.4, 6.6, 0.4, 0.95); }); if (which !== 'turn' && k > 12) first('gone', () => { lady.hide(true); }); if (k > 1) first('up', () => { for (const p of crowd.people as unknown as { seat?: number; job: string | null; pose: string | null }[]) { p.seat = undefined; p.job = null; p.pose = 'listen'; } });
         if (which === 'cut') cut(); else if (which === 'turn') turn(); else holdsOut(); for (const s of [shek, bo, yun]) if (s.pos.y < -1 && !river) s.pos.y = 0;
       }
       return out || k >= HOME.ends ? 'done' : 'on';

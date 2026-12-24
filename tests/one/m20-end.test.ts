@@ -1,8 +1,9 @@
 // The end of mission 20, as far as numbers can say: the lever wants both hands for as long as the script says and goes back up when he lets go, the city's answer has its seven pictures in
 // forty seconds, his evening is as long whatever he did, and the last window goes out and comes back as it is written. How it looks and plays is for the walks (tools/walks/both-hands-end.mjs).
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { C12, pictureAt } from '../../src/one/m20/answers';
-import { climbs, HOME, onWay } from '../../src/one/m20/evening';
+import { climbs, HOME, MISS, onWay } from '../../src/one/m20/evening';
 import { LAST, lampAt, shadowAt } from '../../src/one/m20/last';
 import { Pull, PULL } from '../../src/one/m20/lever';
 
@@ -22,3 +23,9 @@ it('the last window: on, a shadow goes across, out, a count of three, and on aga
   expect(shadowAt(a - 0.1)).toBeNull(); expect(shadowAt(a)).toBe(-1); expect(shadowAt(b)).toBeCloseTo(1); expect(shadowAt(b + 0.1)).toBeNull(); expect(a).toBeGreaterThan(LAST.on); expect(b).toBeLessThan(LAST.out); expect(LAST.title).toBeGreaterThan(LAST.black); expect(LAST.over).toBeGreaterThan(LAST.title + 3);
 });
 it('a way with corners is walked to its end, and the stair by the river goes up', () => { const way = [{ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 2 }, { x: 3, y: 0, z: 2 }]; expect(onWay(way, 1)).toMatchObject({ x: 0, z: 1, over: false }); expect(onWay(way, 3)).toMatchObject({ x: 1, z: 2, over: false }); expect(onWay(way, 9)).toMatchObject({ x: 3, z: 2, over: true }); expect(climbs(-99)).toBe(0); expect(climbs(1)).toBeGreaterThan(climbs(0)); });
+it('every line of the end is one of the script: with one that is not, the evening breaks off and begins again, for ever', () => {
+  interface Group { id: string; lines: { id?: string }[] } const all = new Set<string>(), reads = (m: string): void => { const find = (x: unknown): void => { if (Array.isArray(x)) x.forEach(find); else if (x && typeof x === 'object') { const g = x as Partial<Group>; if (g.id && Array.isArray(g.lines)) for (const l of g.lines) if (l.id) all.add(`${m}/${g.id}.${l.id}`); Object.values(x).forEach(find); } }; find(JSON.parse(readFileSync(`story/lines/${m}.json`, 'utf8'))); }; reads('m20'); reads('m8');
+  const code = readFileSync('src/one/m20/evening.ts', 'utf8'), body = (from: string, to: string): string => { const i = code.indexOf(from), j = code.indexOf(to, i); expect(i, from).toBeGreaterThan(0); expect(j, to).toBeGreaterThan(i); return code.slice(i, j); }, of = { cut: body('const cut = ', 'const turn = '), turn: body('const turn = ', 'const holdsOut = '), hand: body('const holdsOut = ', 'const knobs = ') };
+  for (const [way, text] of Object.entries(of)) { const said = [...text.matchAll(/line\('([^']+)'\)/g)].map((m) => `m20/home-${way}.${m[1]}`); expect(said.length, way).toBeGreaterThan(2); for (const id of said) expect(all.has(id), id).toBe(true); }
+  for (const id of [...Object.values(MISS), 'm20/home-hand.who', 'm20/home-hand.su-wan', ...['evening', 'last', 'end', 'answers', 'lever'].flatMap((f) => [...readFileSync(`src/one/m20/${f}.ts`, 'utf8').matchAll(/'(m(?:8|20)\/[a-z-]+\.[a-z-]+)'/g)].map((m) => m[1]!))]) expect(all.has(id), id).toBe(true);
+});

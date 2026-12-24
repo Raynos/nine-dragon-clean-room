@@ -25,7 +25,7 @@ import { blades, c10, paperBeat } from '../../m20/both-hands';
 import { Places, type Where20 } from '../../m20/city';
 import { stageAt } from '../../m20/duel';
 import { choiceOf, clash, deedOf, leaves, type Chose } from '../../m20/end';
-import { DOOR_MARKS, evening, eveningOf, fromAbove, looksUp, whole } from '../../m20/evening';
+import { DOOR_MARKS, EVE, evening, eveningOf, fromAbove, looksUp, whole } from '../../m20/evening';
 import { lastLamp, roofTalk } from '../../m20/lamps';
 import { HIS, lastOf, tower } from '../../m20/last';
 import { leverOf } from '../../m20/lever';
@@ -51,7 +51,6 @@ const startOf = (t: Tools, it: Here): Readonly<Record<M20Beat, Beat>> => ({ scre
   clash, choice: choiceOf((c) => { t.o.visit.quests.choose(ID, 'zhen', c); }), deed: deedOf(choseOf(t)), lever: leverOf(choseOf(t)), answers: answersOf(choseOf(t)),
   evening: eveningOf(choseOf(t), { stair: (yes) => { it.places.runs(yes); }, lok: () => t.o.visit.quests.chose('m8', 'door') === 'lok' }),
   /* (seen from the ridge, she is on the stair by the river, which hangs over the terrace's gorge) */ last: lastOf(choseOf(t), { there: (yes) => { const { group, game } = it.at.door; group.visible = yes; it.places.runs(yes); if (yes) looksUp(evening(game)); else { evening(game).rest(); evening(game).only(); } }, lens: (k) => it.at.door.shows(fromAbove(k, t.o.game.camera.aspect)) }) });
-/** who of the terrace's people is away that evening */ const HOME8 = ['calls-top', 'foreman', 'waits', 'waits-too', 'carries', 'brings'].map((id) => `red-door/${id}`);
 /** who of the last street is away while its twelve stand in their doors */ const GONE = ['waits', 'goes-home', 'talks-1', 'talks-2'].map((id) => `engine-row-last/${id}`);
 const { lever, stair } = ROOF, V = (x: number, y: number, z: number): Vec => ({ x, y, z }), EAST = Math.PI / 2;
 const ROOF_MARKS = { start: { at: V(-7.6, 0.02, 4), facing: EAST }, stairhead: { at: V(stair.x1 + 0.3, 0.02, stair.z0 + 0.5), facing: EAST }, middle: { at: V(0, 0.02, 0), facing: EAST }, lever: { at: V(lever.x - 1.05, 0.02, lever.z), facing: EAST }, ...TOP_MARKS };
@@ -72,11 +71,10 @@ const makes = (it: Here): Promise<void> => (it.made ??= furnishes(it).catch((e: 
 function shows(it: Here, id: M20Beat | null): void {
   /* (behind the choice she stays as she is from beat to beat; anywhere else nothing of the end is there) */ if (it.made && !(id && nth(id) >= nth('clash') && nth(id) <= nth('answers'))) { leaves(it.at.top.game); const up = topOf(ROOF_ID); up.dawn = 0; }
   const place = id && rowOf(id).place, { places } = it; places.goes(place); places.lamp = !!id && nth(id) <= nth('last-lamp'); for (const [k, d] of Object.entries(it.at)) d.group.visible = k === place; if (!id) places.dark.back(); else if (place !== 'street') places.dark.always = 'engine-row-last'; else if (id === 'screen') places.dark.always = null;
-  for (const who of HOME8) if (place === 'door') street.gone.add(who); else street.gone.delete(who);
   for (const who of GONE) if (place === 'street') street.gone.add(who); else street.gone.delete(who);
 }
 
-const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), spot = (name: string): Vec => { const { at } = LAST_MARKS[name]!; return LAST.to(at.x, at.y, at.z); }, BEGIN = spot('start'), GOES_ON = spot('end'), EVENING = NOON.to(DOOR_MARKS.start.at.x, DOOR_MARKS.start.at.y, DOOR_MARKS.start.at.z);
+const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), spot = (name: string): Vec => { const { at } = LAST_MARKS[name]!; return LAST.to(at.x, at.y, at.z); }, BEGIN = spot('start'), GOES_ON = spot('end'), /** (on the terrace itself: the boards over the gorge are there only while the evening is played) */ EVENING = NOON.to(-2.7, 0.05, 1.6);
 /** where that beat is waited for, or gone on with: the stair and the roof are there only while they are played, and the way up to them is at the street's end */
 const waits = ({ place, id }: Row): Vec => (place === 'street' ? (id === 'screen' ? BEGIN : spot('door')) : place === 'door' ? EVENING : place === 'ridge' ? HIS : GOES_ON);
 
@@ -98,7 +96,7 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], row = (): Row => rowOf(beat());
   const offer = { id: 'both hands', get at() { return waits(row()); }, reach: 2.4, get word() { return beat() ? 'Go on: Both Hands' : 'Watch the screen'; }, press: () => { void o.covered?.(() => { plays(t, it); }); } };
   return {
-    says: () => (it.beats ? null : row().place === 'door' ? 'Go to where the theatre stood' : row().place === 'ridge' ? 'Go back up to the kite ridge' : 'Go to the last street of Engine Row'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : waits(row())),
+    says: () => (/* (from the paper on nothing is asked of him in words: the last ones would stand there to the end) */ it.beats ? (nth(row().id) >= nth('paper') ? '' : null) : row().place === 'door' ? 'Go to where the theatre stood' : row().place === 'ridge' ? 'Go back up to the kite ridge' : 'Go to the last street of Engine Row'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : waits(row())),
     tick() {
       const { hero } = o.game, { places } = it; if (far(hero.pos, waits(row())) < MAKES) void makes(it); if (it.again && o.calm && !hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); }
       const to = it.beats && !it.back ? places.fallen(hero.pos, hero.grounded) : null; if (to) { it.back = true; void (o.covered?.(() => { o.game.put({ at: to, facing: hero.facing }); }) ?? Promise.resolve()).finally(() => { it.back = false; }); }
@@ -116,7 +114,7 @@ export const story: Story = {
     /* (in the city the page's own light has no dark: the street's power goes, and the last lamp) */ const light = as(t.o.game.light as unknown as Game, { blackout: () => { if (it.places.at === 'street') it.places.dark.always = 'engine-row-last'; else it.places.lamp = false; } }) as unknown as Game['light'];
     const city = as(t.o.game, { light, talk: (id: string) => t.o.game.talk(own(id)), said: (scene: string, line?: string) => t.o.game.said(own(scene), line), chose: (name: string) => t.o.game.chose(own(name)), mark: (name: string, option: string) => visit.quests.mark(ID, name, option) });
     const places = new Places(t), walks = (at: Where20): Game => as(city, { get ways() { return (places.ways[at] ?? null) as never; } });
-    Object.assign(it, { places, at: { street: new AtDoor(city, LAST, LAST_MARKS, { id: 'street' }), stairs: new AtDoor(walks('stairs'), STAIRS, STAIR_MARKS, { id: 'stairs' }), top: new AtDoor(walks('top'), TOP, ROOF_MARKS, { id: ROOF_ID }), door: new AtDoor(city, NOON, DOOR_MARKS, { id: 'evening' }), ridge: new AtDoor(city, new Doorway(V(0, 0, 0)), { start: { at: V(181.6, RIDGE.beside!.at.y, -173), facing: -0.9 }, beside: RIDGE.beside! }, { id: 'nine' }) }, beats: null, made: null, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), back: false } satisfies Omit<Here, 'undo'>);
+    Object.assign(it, { places, at: { street: new AtDoor(city, LAST, LAST_MARKS, { id: 'street' }), stairs: new AtDoor(walks('stairs'), STAIRS, STAIR_MARKS, { id: 'stairs' }), top: new AtDoor(walks('top'), TOP, ROOF_MARKS, { id: ROOF_ID }), door: new AtDoor(city, EVE, DOOR_MARKS, { id: 'evening' }), ridge: new AtDoor(city, new Doorway(V(0, 0, 0)), { start: { at: V(181.6, RIDGE.beside!.at.y, -173), facing: -0.9 }, beside: RIDGE.beside! }, { id: 'nine' }) }, beats: null, made: null, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), back: false } satisfies Omit<Here, 'undo'>);
     let lit = false; const follows = { draw(dt: number) { for (const d of Object.values(it.at)) d.follow(); places.draw(dt); const l = places.burns; if (l || lit) lends(l); lit = !!l; }, stop: () => undefined }; city.extras.add(follows); it.undo = () => { city.extras.delete(follows); lends(null); };
     for (const d of Object.values(it.at)) (d.group as THREE.Object3D).visible = false; all.set(t, it);
   },

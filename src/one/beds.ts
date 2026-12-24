@@ -68,6 +68,7 @@ export const BEDS: Readonly<Record<string, Readonly<Record<string, Bed>>>> = {
   m20: {
     street: at({ town: 0.55, hum: 0.16, wind: 0.12, below: 0.1 }), click: at({ town: 0.35, hum: 0.08, wind: 0.14, below: 0.1 }, 6), stairs: at({ drips: 0.35, wind: 0.2, town: 0.35, below: 0.1 }), 'stairs-two': at({ drips: 0.35, wind: 0.24, town: 0.18, below: 0.1 }, 8), students: at({ drips: 0.35, wind: 0.26, town: 0.08, below: 0.1 }, 8),
     top: at({ wind: 0.26, drips: 0.25, below: 0.12 }, 6), 'roof-talk': at({ wind: 0.26, town: 0.1, drips: 0.25, below: 0.1 }), 'last-lamp': at({ wind: 0.26, drips: 0.25, hum: 0.06, below: 0.1 }, 6),
+    /* (weeks later: the street by the red door is full again; and from the ridge one hears the whole town, and the wind) */ evening: at({ town: 0.42, behind: 0.16, wind: 0.12, below: 0.1 }), last: at({ wind: 0.34, town: 0.24, below: 0.06 }, 4),
   },
   // (places that belong to no mission, by their own name. The dungeon under the hatch: dripping, far pumps, and now and then a train of the city over it. Nobody talks there for long,
   // so it may lie at -27; while somebody does, or is after him, it steps back as the city's does: sound.ts)
