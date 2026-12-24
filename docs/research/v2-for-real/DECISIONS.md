@@ -398,3 +398,9 @@ whole run comes after it is open. This replaces "one clean whole run first".
 - **Mission 15 (M15):** the palace hall is a room of the mission's own, high in the free air over the
   Golden Carp; the lift is counted from the corner of the red door's ledge, the only one there with open
   sky all along its wire.
+
+- **Sparrow Town's new streets (23 December, D17):** the bird market stands on the long roof at 124 m, for
+  no other floor of the east arm is as long. The public stair behind it has one shop on every landing.
+- **Red Door's street is a yard (23 December, D4):** the bare roof north of the terrace, 16 by 15 m, is the
+  players' own open stage and not a street of 60 m: there is no longer floor at 192 m. The men on the
+  stage are not from the story.
