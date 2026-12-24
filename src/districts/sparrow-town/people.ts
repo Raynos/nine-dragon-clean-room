@@ -25,6 +25,9 @@ export const people: People = {
     stand('trader-keeper', 10.3, -4.3, OUT, 'sell', 'vendor'), stand('noodles-keeper', 14.5, -4.3, OUT, 'pot', 'vendor'), stand('soup-buys', 15.2, -2.1, ROCK, 'bowl', 'customer'),
     stand('gives-work', 6.2, -1.7, OUT, 'tells', 'watcher'), stand('looks-out', 12.4, 1.95, OUT, 'rail', 'watcher'), 
     looks('ledge-1', 17.6, 'eat'), looks('ledge-2', 19.6, 'chats', -20), stand('talk-1', 36.4, -1.5, SOUTH, 'tells', 'watcher'), stand('talk-2', 37.5, -1.5, NORTH, 'hears', 'watcher'),
+    // at the food cart; and the cutter at his plates, one who holds them, one who waits for the next (sparks.ts)
+    stand('cart-cook', 30.05, -2.05, NORTH, 'pot', 'vendor', { voice: 'bun' }), stand('cart-eats', 28.0, -1.35, SOUTH, 'bowl', 'customer', { dye: JACKETS[1]! }), stand('cart-waits', 27.1, -1.6, SOUTH, 'pockets', 'customer', { dye: JACKETS[0]! }),
+    stand('cuts', 37.4, 1.35, SOUTH + 20, 'fold', 'vendor', { voice: 'porter', dye: JACKETS[2]! }), stand('cut-holds', 39.05, 1.45, NORTH, 'hip', 'watcher', { voice: 'tiles', dye: JACKETS[1]! }), stand('cut-next', 33.0, -1.75, SOUTH, 'phone', 'watcher', { voice: 'porter', dye: JACKETS[0]! }),
     // three with a day. The one who mends the slings: at her bench, then over a bowl, in the evening at the rail to see the gantry's lamps, at night by the spare forge, where it is warm
     ...day('mends', 'granny', 1, [['mends', 18.3, -4.5, ROCK, 'fold', 7, 12], ['mends-noon', 13.4, -2.15, ROCK, 'bowl', 12, 14], ['mends-late', 18.3, -4.5, ROCK, 'fold', 14, 18], ['mends-evening', 23.9, 1.9, OUT, 'rail', 18, 22], ['mends-night', 20.1, -3.3, ROCK, 'fold', 22, 1]]),
     // the one who counts the kegs, every one: and at night he is where others count
@@ -36,6 +39,7 @@ export const people: People = {
   ],
   rounds: [
     { id: 'kegs', along: [at(33.6, .6), at(26, .7), at(19, .6), at(9, .7)] as Goes['along'], carries: 'sack', pace: .9, dry: true, stops: [{ at: 0, secs: 8 }, { at: 3, secs: 9 }] },
+    { id: 'bars', along: [at(28.6, .1), at(33, .15), at(37.8, .1)] as Goes['along'], carries: 'pole', pace: .85, dry: true, stops: [{ at: 0, secs: 6, does: 'strap' }, { at: 2, secs: 10, does: 'tells' }] },
     { id: 'planks', along: [at(5, -.6), at(16, -.7), at(28, -.6), at(37.6, -.6)] as Goes['along'], carries: 'parcel', pace: 1.05, dry: true, stops: [{ at: 0, secs: 7 }, { at: 3, secs: 11 }] },
   ],
   // before the spare forge, at the rail over the supper, on the bench at the arrival, and up and down the street: none near the strip crew or the round

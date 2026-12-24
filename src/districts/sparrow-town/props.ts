@@ -41,6 +41,8 @@ export const PROPS: readonly Put[] = [
   ['workbench', 18.4, B + .4, 0], ['vise', 17.6, B + .5, 0, .96], ['parts-tray', 18.8, B + .4, 10, .96], ['apron', 20.1, B + .06, 0, 1], /* (on the pillars' faces) */ ['belt-peg', 12.4, -2.46, 0, 1.15], ['belt-peg', 24.75, -2.46, 0, 1.1], ['repair-stool', 19.6, -2.9, 0], ['cable-coil', 24.2, -3, 0],
   // the ones whose name they bear, in their cages, where the hammocks are
   ['bird-cage', 25.9, -2.95, 20, 2], ['bird-cage', 28.2, -2.95, -30, 2.05], ['hamper', 28.2, -3, 0], ['boots', 26, -3, -20],
+  // down the street: a food cart before the pillar between the last two bays, and the plates that somebody cuts at the rail (sparks.ts), with his bottles
+  ['tea-stall', 29.1, -1.85, 0], ['jute-sack', 28.05, -2.1, 25], ['repair-stool', 30.15, -1.55, 0], ['plate-stack', 38.3, 2.2, 0], ['tap-hammer', 38.75, 2.1, 40, .47],
   // along the homes
   ['market-bench', 4.1, -2.1, 0], ['loading-basket', 34.5, -1.9, 80], ['market-bench', 39.6, -2.1, 0], ['jute-sack', 41.8, -2, 10], ['rope-coils', 45.6, -2.05, 5], ['cable-drum', 57.2, -1.6, 0], ['hamper', 50.2, -2.1, 0], ['platform-scale', 24.9, -1.9, 0], ['jute-sack', 57.4, 1.5, 30], ['jute-sack', 57.3, 1, 80],
 ];
