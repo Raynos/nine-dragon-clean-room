@@ -26,3 +26,9 @@ it('learns from a load how the time went', () => {
 it('has only scripts in its page that a browser can read', () => {
   const all = [...read('pages/one/index.html').matchAll(/<script>([\s\S]*?)<\/script>/g)]; expect(all.length).toBeGreaterThan(2); for (const [, text] of all) expect(() => new Function(text!)).not.toThrow();
 });
+
+it('has a picture of every district, and none that is missing', () => {
+  // (the square's is `square`; Lampless Lane has no stop on the map yet, so nobody loads into it)
+  const css = read('pages/one/page.css'), without = Object.keys(LEVELS).filter((k) => !css.includes(`data-place="${k}"`)); expect(without).toEqual(['lampless-lane']);
+  for (const [, f] of css.matchAll(/url\(\.\/(first\/[^)]+)\)/g)) expect(existsSync(new URL(`pages/one/${f}`, root)), f).toBe(true);
+});

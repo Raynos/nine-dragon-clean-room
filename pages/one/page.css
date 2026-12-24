@@ -52,6 +52,23 @@ body #first[data-place="first-station"]#first { background-image: url(./first/fi
 body #first[data-place="west-market"]#first { background-image: url(./first/west-market.webp); }
 body #first[data-place="hum-street"]#first { background-image: url(./first/hum-street.webp); }
 body #first[data-place="kitchen-line"]#first { background-image: url(./first/kitchen-line.webp); }
+body #first[data-place="coffin-row"]#first { background-image: url(./first/coffin-row.webp); }
+body #first[data-place="drowned-market"]#first { background-image: url(./first/drowned-market.webp); }
+body #first[data-place="engine-row"]#first { background-image: url(./first/engine-row.webp); }
+body #first[data-place="foundry"]#first { background-image: url(./first/foundry.webp); }
+body #first[data-place="four-towers"]#first { background-image: url(./first/four-towers.webp); }
+body #first[data-place="goodnight-bridge"]#first { background-image: url(./first/goodnight-bridge.webp); }
+body #first[data-place="hanging-village"]#first { background-image: url(./first/hanging-village.webp); }
+body #first[data-place="kite-roofs"]#first { background-image: url(./first/kite-roofs.webp); }
+body #first[data-place="new-tower"]#first { background-image: url(./first/new-tower.webp); }
+body #first[data-place="riverside"]#first { background-image: url(./first/riverside.webp); }
+body #first[data-place="sparrow-town"]#first { background-image: url(./first/sparrow-town.webp); }
+body #first[data-place="the-well"]#first { background-image: url(./first/the-well.webp); }
+body #first[data-place="white-wards"]#first { background-image: url(./first/white-wards.webp); }
+body #first[data-place="black-streets"]#first { background-image: url(./first/black-streets.webp); }
+body #first[data-place="arch-foot"]#first { background-image: url(./first/arch-foot.webp); }
+body #first[data-place="edge-gate-yard"]#first { background-image: url(./first/edge-gate-yard.webp); }
+body #first[data-place="hatless-street"]#first { background-image: url(./first/hatless-street.webp); }
 body #first:is([data-place="city"], [data-place="dragon-gate"])#first { background-image: url(./first/square.webp); }
 .titled #first h1, .titled #rough, .titled #credits, .titled #wait { display: none; }
 /* (in a film or a talk the frames are away, and their menu button with them. A finger has no Escape) */
