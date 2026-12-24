@@ -5,7 +5,7 @@ import { people } from '../../src/districts/shadow-yard/people';
 import { ground, shapes } from '../../src/districts/shadow-yard/shapes';
 import { hits } from '../../src/districts/lantern-yard/where';
 import * as THREE from 'three/webgpu';
-import { SECS, bird, puppets } from '../../src/districts/shadow-yard/puppets';
+import { Clock, SECS, bird, puppets } from '../../src/districts/shadow-yard/puppets';
 import { HOUSES, STAGE, Y } from '../../src/districts/shadow-yard/where';
 import { zone } from '../../src/districts/shadow-yard/zone';
 
@@ -23,6 +23,10 @@ describe('the shadow players\' yards', () => {
   test('no puppet ever comes out beside the stage, and each is seen from the front', () => {
     const m = new THREE.Matrix4(), v = new THREE.Vector3(); for (const [k, { shape, at }] of puppets().entries()) { const p = shape.build().getAttribute('position'); for (let s = 0; s < SECS; s += .25) { at(s, m); expect(m.determinant(), `puppet ${k}`).toBeGreaterThan(0); for (let i = 0; i < p.count; i += 3) { v.fromBufferAttribute(p, i).applyMatrix4(m); const off = Math.abs(v.x - STAGE.x); if (off > STAGE.wings + .02) throw new Error(`puppet ${k} at ${s} s is ${off.toFixed(2)} m from the middle`); } } }
     expect(bird().length).toBe(2);
+  });
+  test('when he strikes the puppets stop, and they go on when it is quiet', () => {
+    const c = new Clock(), run = (secs: number, blow: boolean): number => { const was = c.now; for (let s = 0; s < secs; s += 1 / 60) c.tick(1 / 60, blow); return c.now - was; };
+    expect(run(2, false)).toBeGreaterThan(1.9); expect(run(.5, true)).toBeLessThan(.12); expect(run(2, false)).toBeLessThan(.01); run(2, false); expect(run(2, false)).toBeGreaterThan(1.9);
   });
   test('what it draws', () => { const { look, lamps } = shapes({ phone: false }); let n = 0; for (const s of [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet, ...puppets().map((q) => q.shape)]) n += s?.triangles ?? 0; console.log(n, 'triangles,', lamps.length, 'lamps'); expect(n).toBeLessThan(400_000); });
 });

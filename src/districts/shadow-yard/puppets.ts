@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import { Shape, type Paint } from '../../look/parts/shape';
 import { PLAY, SELF, STAGE, Y } from './where';
 
-export const SECS = 54;
+export const SECS = 54; /** s without a blow until they go on */ const QUIET = 3;
 const INK: Paint = { scan: 'plain', tint: [.018, .01, .006], grime: 0 }, ROSE: Paint = { scan: 'plain', tint: [.9, .1, .05], glow: .16 }, JADE: Paint = { scan: 'plain', tint: [.08, .62, .32], glow: .14 }, GOLD: Paint = { scan: 'plain', tint: [1, .62, .16], glow: .3 };
 type P2 = readonly [x: number, y: number];
 /** 1, or -1 while a piece is cut the other way round: a mirrored one would show its back, which nobody draws */ let way = 1;
@@ -57,7 +57,15 @@ const SEA = [0, 19] as const, HUNT = [19, 37] as const, DUEL = [37, SECS] as con
 /** where the dragon's head is after `t` seconds, and with it each part of him a little later */
 const hunts = (t: number): readonly [number, number] => { const k = t * .62; return [EDGE - 1.2 * t + 2.3 * Math.sin(k * 1.3) * ease(t / 3), MID + 1.25 * Math.sin(k * 2.1 + .6) - .1]; };
 const inside = (x: number): number => Math.min(EDGE, Math.max(-EDGE, x));
-export function puppets(): Mover[] {
+/** The clock of the play. Whoever moves the puppets sees him over the sheet: when he strikes in the yard, they stop where they are, and go on once it has been quiet for a while */
+export class Clock {
+  /** s of the play */ now = 0; private pace = 1; private quiet: number = QUIET;
+  tick(dt: number, blow: boolean): void { this.quiet = blow ? 0 : this.quiet + dt; const to = this.quiet < QUIET ? 0 : 1; this.pace += Math.max(-dt * 6, Math.min(dt * 1.2, to - this.pace)); this.now += dt * this.pace; }
+}
+export function puppets(clock?: Clock): Mover[] {
+  const all = made(); return clock ? all.map(({ shape: of, at }) => ({ shape: of, at: (_, m) => at(clock.now, m) })) : all;
+}
+function made(): Mover[] {
   const near = (i: number): number => .012 * i;
   return [
     ...[0, 1].map((k): Mover => ({ shape: waves(k), at: (s, m) => { const t = scene(s, ...SEA), up = t === null ? 0 : ease(t / 2) * ease((SEA[1] - t) / 2); place(m, .5 * Math.sin(s * .5 + k * 2), STAGE.low - .32 + up * (.42 + k * .16), k ? 0 : .06); } })),
