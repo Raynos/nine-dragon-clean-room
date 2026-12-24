@@ -11,8 +11,8 @@ const bench = (id: string, x: number, z: number, turn: number, does: Stands['doe
 export const people: People = {
   stands: [
     one('tap', 96.75, -181.2, W, 'over', { voice: 'porter', name: 'Uncle Bing' }), one('melons', 100.05, -193.5, E, 'hip', { voice: 'granny', name: 'Mrs Lo' }), one('feeds', 113.2, -240.4, N, 'over', { voice: 'granny', name: 'Auntie Fei' }), one('lends', 110.2, -243.9, W, 'fold', { voice: 'shop', name: 'Old Tam' }),
-    plays('cards-1', 0, 0, 'tells', { voice: 'tiles' }), plays('cards-2', 0, 1, 'cup', { voice: 'granny' }), plays('cards-3', 0, 2, 'old', { voice: 'porter' }), plays('cards-4', 0, 3, 'chats', { voice: 'shop' }), plays('tiles-1', 1, 0, 'cup', { voice: 'granny' }), plays('tiles-2', 1, 2, 'chats', { voice: 'tiles' }), plays('tiles-3', 1, 3, 'fan', { voice: 'bun' }),
-    bench('dam-1', 88.9, -232.9, -98, 'old', { voice: 'tiles' }), bench('dam-2', 88.8, -233.8, -98, 'cup', { voice: 'granny', hours: [7, 23] }), bench('gate-1', 96.4, -183.4, E, 'chats', { voice: 'bun' }), one('rail', 91.6, -240.6, W, 'rail', { voice: 'bun' }),
+    plays('cards-1', 0, 0, 'tells', { voice: 'tiles' }), plays('cards-2', 0, 1, 'cup', { voice: 'granny' }), plays('cards-3', 0, 2, 'old', { voice: 'porter' }), plays('cards-4', 0, 3, 'chats', { voice: 'shop' }), plays('tiles-1', 1, 1, 'cup', { voice: 'granny' }), plays('tiles-2', 1, 2, 'chats', { voice: 'tiles' }), plays('tiles-3', 1, 3, 'fan', { voice: 'bun' }),
+    bench('dam-1', 88.9, -232.9, -98, 'old', { voice: 'tiles' }), bench('dam-2', 90.3, -238.4, -110, 'cup', { voice: 'granny', hours: [7, 23] }), bench('gate-1', 96.4, -183.4, E, 'chats', { voice: 'bun' }), one('rail', 91.6, -240.6, W, 'rail', { voice: 'bun' }),
     one('weeds-1', 103.4, -186.25, N, 'over', { voice: 'porter' }), one('weeds-2', 102.3, -206.75, N, 'over', { voice: 'granny' }), one('cuts', 108.6, -233, S, 'over', { voice: 'shop' }), one('looks', 113.6, -233.6, N, 'behind', { voice: 'tiles' }), one('hangs', 119.1, -236.4, W, 'up', { voice: 'granny' }), one('hens', 97.4, -199.4, W, 'hip', { voice: 'bun', hours: [6, 24] }),
   ],
   rounds: [

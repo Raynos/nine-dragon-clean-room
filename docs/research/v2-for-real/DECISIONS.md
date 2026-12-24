@@ -437,4 +437,6 @@ whole run comes after it is open. This replaces "one clean whole run first".
 - **The gardens behind the dam (24 December, decided by the lead for the owner):** the bare rock behind
   the north road, at both ends of the dam, becomes the one quiet place: beds, hens, old people at cards,
   the best view of the dam. No gang, no boss, three small jobs (src/districts/dam-gardens). The eastern
-  end comes first. The way in is an opening in the road's low wall. It is a part of Kitchen Line.
+  end comes first. The way in is an opening in the road's low wall. It is a part of Kitchen Line. It
+  stays quiet for good: never a gang, only crickets, hens and cards. He can sit down on the bench under
+  the pine and at the second table (`seats` of a Ground, for any other place too).

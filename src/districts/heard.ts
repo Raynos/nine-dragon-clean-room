@@ -9,6 +9,7 @@ export const HEARD: Readonly<Record<string, Hears>> = {
   'west-market': { bed: { market: .72, wind: .16 }, calls: [['pulley', 9, 22, ['hoist']], ['wood', 7, 18, ['loads', 'rice']], ['cup', 9, 20, ['tea', 'noodles']]] },
   'porters-row': { bed: { market: .5, town: 1.1, drips: .1 }, calls: [['wood', 5, 13, ['hall']], ['cloth', 9, 21], ['chopsticks', 9, 22, ['noodles']]] },
   'kitchen-line': { bed: { market: .62, hum: .08 }, calls: [['cleaver', 6, 15, ['food', 'noodle-wall']], ['sizzle', 6, 14, ['food', 'shop']], ['plates', 9, 21, ['square']], ['steam', 14, 30, ['shop']]] },
+  /* the one quiet place of the city, and it stays so */ 'dam-gardens': { bed: { market: .03, town: .45, wind: .12, hum: .02 }, calls: [['crickets', 2.1, 4.6], ['crickets', 3, 8, ['dam']], ['cluck', 3, 9, ['hens']], ['card-slap', 3, 8, ['cards']], ['cup', 12, 28, ['cards']]] },
   'red-door': { bed: { market: .26, town: 1.1, drips: .12 }, calls: [['plates', 10, 24, ['lane', 'noodles']], ['drop', 6, 15], ['cloth', 14, 30, ['roof']]] },
   'mask-yard': { bed: { market: .34, town: 1.2, wind: .1 }, calls: [['bell', 18, 40, ['camp'], .8], ['wood', 7, 17, ['camp'], 1.3], ['cup', 12, 26, ['tea']]] },
   'drowned-market': { bed: { market: .1, below: .24, drips: .52, hum: .07 }, calls: [['drop', 3, 9], ['wood', 11, 26, ['boat', 'hall']]] },

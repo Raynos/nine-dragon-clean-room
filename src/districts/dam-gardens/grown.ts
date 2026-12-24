@@ -52,8 +52,14 @@ function shelter(s: Shape, r: Dice): void {
   for (const [tx, tz] of TABLES) { s.tube([[tx, Y + high, tz], [tx, Y + 2.02, tz]], .008, OLD, 4); s.box([tx - .2, Y + 1.98, tz - .2], [tx + .2, Y + 2.03, tz + .2], STEEL, { bevel: .02 }); s.box([tx - .05, Y + 1.88, tz - .05], [tx + .05, Y + 1.98, tz + .05], { scan: 'plain', tint: [1, .74, .42], glow: .5 }); s.lamp({ at: [tx, Y + 1.84, tz], colour: [1, .7, .38], power: 30, reach: 8, kind: 'lamp' }); }
 }
 /** the ground between the slabs, in the wet floor's own shape */ export function earth(wet: Shape): void { sheet(wet, EARTH, SOIL, Y); sheet(wet, GRASS, TURF, Y); }
+/** the sides of the outside stair in the east: a slim beam and a rail of steel */
+function stairs(s: Shape): void {
+  for (const [ax, y, az, bx, up, bz] of [[122.88, 249.9, -238.83, 122, 253.23, -234.05], [121.75, 249.9, -239.04, 120.87, 253.23, -234.26], [122.1, 253.23, -234.04, 122.98, 256.57, -238.81], [123.23, 253.23, -233.83, 124.11, 256.57, -238.6]] as const) {
+    s.tube([[ax, y, az], [bx, up, bz]], .045, STEEL, 6); s.tube([[ax, y + 1.05, az], [bx, up + 1.05, bz]], .018, STEEL, 5); for (const k of [.02, .34, .66, .98]) { const x = ax + (bx - ax) * k, h = y + (up - y) * k, z = az + (bz - az) * k; s.tube([[x, h, z], [x, h + 1.05, z]], .014, STEEL, 4); }
+  }
+}
 export function grow(s: Shape, g: Green): void {
-  fence(s, dice(77)); shelter(s, dice(78)); BEDS.forEach((b, i) => { bed(s, g, b, i); }); cloudPine(g, s, 4, PINE, Y, 7.4, 190, .7);
+  stairs(s); fence(s, dice(77)); shelter(s, dice(78)); BEDS.forEach((b, i) => { bed(s, g, b, i); }); cloudPine(g, s, 4, PINE, Y, 7.4, 190, .7);
   for (const [i, [west, east, z0, z1]] of GRASS.entries()) blades(g, 40 + i, { x0: west((z0 + z1) / 2) + .3, x1: east(z0), z0, z1 }, Y + .005);
   /* (not before the outside stair there, from whose landing one sees the whole of it) */ bamboo(g, 21, { x0: EAST + .2, x1: EAST + 1, z0: TERRACE - 7, z1: TERRACE - .5 }, Y, 6.2, 26); bamboo(g, 23, { x0: EAST + .2, x1: EAST + 1, z0: -230.4, z1: -226 }, Y, 5.4, 16); bamboo(g, 22, { x0: 95.4, x1: 108.2, z0: SOUTH - .2, z1: SOUTH + .5 }, Y, 4.6, 44);
 }
