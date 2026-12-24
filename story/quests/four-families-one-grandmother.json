@@ -1,6 +1,6 @@
 {
   "id": "four-families-one-grandmother", "kind": "side", "name": "Four Families, One Grandmother", "level": 6, "place": "four-flats",
-  "opens": { "on": "m6" }, "until": { "past": [ "m6", "roof" ] },
+  "opens": { "level": 3 }, "yields": ["m4", "m5"], "until": { "past": [ "m6", "roof" ] },
   "steps": [
     { "id": "landing", "text": "Ask the four families what they're arguing about", "goal": { "do": "talk", "to": "mrs-kwong-landing", "talk": "four-families-one-grandmother/landing" }, "from": "The landing" },
     { "id": "race", "text": "Carry her to all four flats before the inspector", "goal": { "do": "play", "what": "four-flats-race" }, "from": "The landing" },

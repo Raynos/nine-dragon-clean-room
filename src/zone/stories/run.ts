@@ -46,7 +46,7 @@ export class Run implements Tools {
   get shot() { return this.on ? this.story.shot?.(this) : undefined; }
   /** What people who pass near its places say of it: what they always say, until something he has done in it has words of its own (`if` in story/lines). Null: nothing */
   get street(): string | null {
-    const { quests, quest: { id }, open } = this, scenes = LINES[id]?.scenes, after = scenes?.find((s) => s.id === 'street-after'); if (!this.on || !scenes || this.story.traces) return null;
+    const { quests, quest: { id }, open } = this, scenes = LINES[id]?.scenes, after = scenes?.find((s) => s.id === 'street-after'); if (!this.on || !scenes || this.story.traces || this.resting) return null;
     if (after?.lines.some((l) => isSaid(l) && l.if && quests.holds(l.if))) return `${id}/street-after`; return (open || quests.on(id)) && scenes.some((s) => s.id === 'street-before') ? `${id}/street-before` : null;
   }
   /** m from him to the nearest place of it, whoever gives it included; on another floor it is further */
@@ -62,8 +62,10 @@ export class Run implements Tools {
   /** the step he is at now, if it is another one: who was there goes, who is there comes */
   private enters(fresh: boolean): void {
     if (this.story.traces) { this.story.sets(this, null); return; }
-    const was = this.step; this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.later = !!s && !(this.told(s.id) && this.quests.ready(s)); this.alone(!!s && !this.later);
-    this.act = (this.later ? null : s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) && this.told(null) ? this.story.after?.(this, fresh) : this.waits ? this.story.before?.(this) : null) ?? null;
+    const was = this.step; this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.resting = this.quests.rests(this.quest);
+    /* (a mission is played on this ground: its people go, and so do its things, but for what a story that is over has left standing there, for one might walk against it) */ this.props.group.visible = !this.resting || this.quests.done(this.quest.id); if (this.resting) this.cast.hide(...Object.keys(this.story.roles));
+    this.later = !!s && (this.resting || !(this.told(s.id) && this.quests.ready(s))); this.alone(!!s && !this.later);
+    this.act = (this.later || this.resting ? null : s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) && this.told(null) ? this.story.after?.(this, fresh) : this.waits ? this.story.before?.(this) : null) ?? null;
     // (its next part comes many missions later: what he has done so far is paid now)
     if (s && fresh && !this.quests.ready(s) && this.told(was)) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'done', of: this.quest.kind === 'main' ? 'mission' : 'story' }); this.counts(); this.o.soon(); }
   }
@@ -90,11 +92,13 @@ export class Run implements Tools {
   get quiet(): boolean { return this.words === null || this.o.game.said(this.words); }
 
   // ---------------------------------------------------------------- once a tick
+  /** a mission is played on its ground just now (Quests.rests) */ private resting = false;
   tick(dt: number): void {
     // (somewhere else it has gone on, or is over: what lies here is as the save says, and changes only out of his sight)
     if (this.story.traces) { this.traces(); return; }
     const { quests, quest, act, o } = this, now = quests.on(quest.id) ? quests.step(quest.id) : null;
-    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; } if (this.later) { if (now && this.told(now.id) && quests.ready(now)) { this.enters(false); /* (long after the part before: he is told that it goes on) */ o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); o.soon(); } return; }
+    if (quests.rests(quest) !== this.resting) { this.enters(false); o.soon(); return; }
+    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; } if (this.later) { if (now && !this.resting && this.told(now.id) && quests.ready(now)) { this.enters(false); /* (long after the part before: he is told that it goes on) */ o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); o.soon(); } return; }
     if (now && !act && this.fresh && !this.talking) { const talk = talkOf(now), who = talk && whom(talk); if (who && this.cast.has(who) && this.cast.far(who) < WITH && this.follows(now)) this.says(now, talk); else this.fresh = false; }
     act?.tick?.(dt); if (o.calm) { this.counts(); if (this.owed) this.gives(); }
   }
@@ -104,7 +108,7 @@ export class Run implements Tools {
   private follows(s: Step): boolean { return s.shown === false || !!this.story.follows?.includes(s.id); }
   private says(s: Step, talk: string): void { this.talks(talk, () => { if (this.quests.step(this.quest.id)?.id === s.id) this.done(); }); }
   private readonly offered = new Map<string, Offer>();
-  offers(): readonly Offer[] { if (this.story.traces) return []; const more = this.talking || !this.on ? [] : [...(this.story.beside?.(this) ?? []), ...this.hooks()]; return more.length ? [...this.main(), ...more] : this.main(); }
+  offers(): readonly Offer[] { if (this.story.traces || this.resting) return []; const more = this.talking || !this.on ? [] : [...(this.story.beside?.(this) ?? []), ...this.hooks()]; return more.length ? [...this.main(), ...more] : this.main(); }
   /** the mark goes up here, and only the hook does */
   private hooks(): Offer[] { const { hero } = this.o.game, c = this.step !== null && !this.later && hero.grounded && this.goal ? this.way?.hooks(hero.pos) : null; if (!c) return []; let of = this.offered.get(`hook ${c.x} ${c.z}`); if (!of) this.offered.set(`hook ${c.x} ${c.z}`, (of = { id: `${this.quest.id} hook`, at: c, reach: 4, by: 'grapple', word: c.hook!, press() {} })); return [of]; }
   private main(): readonly Offer[] {
@@ -140,7 +144,8 @@ export class Run implements Tools {
   /** (kept back by another story: the giver is away, and the log says why) */ private get kept(): Logged | null { const { quest, story, quests } = this; return story.kept && !this.open && quests.open(quest) ? { id: quest.id, name: quest.name, kind: 'side', state: 'new', area: this.o.ground.name, lines: [{ text: story.kept }], at: null, level: quest.level } : null; }
   /** (the main quest needs nobody who gives it: it stands there from when it is his turn, with its first step and the way to it) */
   get log(): Logged | null {
-    if (this.story.traces) return null; const { quest } = this, main = quest.kind === 'main'; if (this.step === null && !(main && this.open)) return this.kept; if (this.later) return null;
+    if (this.story.traces) return null; const { quest } = this, main = quest.kind === 'main'; if (this.step === null && !(main && this.open)) return this.kept;
+    if (this.resting) return { id: quest.id, name: quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: [{ text: 'Rests until the mission here is over' }], at: null, level: quest.level }; if (this.later) return null;
     return { id: quest.id, name: quest.name, kind: main ? 'main' : 'side', state: 'running', area: this.o.ground.name, lines: this.step === null || this.act?.says?.()?.includes('\n') ? /* (an act may take two lines: what to do, and why) */ (this.act?.says?.() ?? quest.steps[0].text).split('\n').map((text, i) => (i ? { text, why: true } : { text })) : this.lines, at: this.to, level: quest.level };
   }
 

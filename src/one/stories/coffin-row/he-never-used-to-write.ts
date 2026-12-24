@@ -94,7 +94,7 @@ function tell(t: Tools): Act {
 }
 
 export const story: Story = {
-  /* (her son is at the long tables of the First Station: ../city/mrs-kos-son.ts) */ quest: ID, giver: 'mrs-ko', tells: (step) => step !== 'boy', roles: ROLES, places: { 'letter-landing': KO, 'fourth-letterbox': END },
+  /* (her son is at the long tables of the First Station: ../city/mrs-kos-son.ts) */ quest: ID, giver: 'mrs-ko', early: { at: { ...KO, facing: GORGE }, says: 'I’m waiting for the post. Come back another day.' }, tells: (step) => step !== 'boy', roles: ROLES, places: { 'letter-landing': KO, 'fourth-letterbox': END },
   stands: { [`${ID}/landing`]: { at: ASKS, facing: ROCK }, [`${ID}/tell`]: { at: ASKS, facing: ROCK }, [`${ID}/real-letter`]: { at: ASKS, facing: ROCK }, [`${ID}/thumb`]: { at: at(END.x - 0.3, LOW, END.z - 1.7), facing: SOUTH } },
   acts: { round, tell },
   begin(t) { const { props } = t; things.set(t, { stool: props.add((s) => stool(s), { ...KO }, GORGE), bag: props.add(bag), spilt: props.add(spilt, { x: END.x - 0.35, y: LOW + 0.005, z: END.z - 0.4 }), suitcase: props.add(suitcase, { x: KO.x + 0.1, y: HIGH, z: KO.z + 0.62 }, GORGE), cup: props.add(cup), own: null, busy: false }); },

@@ -1,6 +1,6 @@
 {
   "id": "put-out-that-light", "kind": "side", "name": "Put Out That Light", "level": 12, "place": "lampless-lane",
-  "opens": { "done": "m12" }, "until": { "done": "m18" },
+  "opens": { "level": 12 }, "until": { "done": "m18" },
   "steps": [
     { "id": "scarf", "text": "Put the scarf on, and go on without a light", "goal": { "do": "press", "at": "wet-scarf", "ask": { "button": "interact", "how": "click" } }, "from": "The lane" },
     { "id": "dark", "text": "", "goal": { "do": "talk", "to": "sau-overhead", "talk": "put-out-that-light/dark" }, "shown": false, "from": "The lane" },

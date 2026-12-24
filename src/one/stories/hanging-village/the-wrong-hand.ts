@@ -127,7 +127,7 @@ const place = (i: number): Vec => (i ? at(-1.6 + Math.floor((i - 1) / 2) * 1.5, 
 function loads(it: Things, body: { sockets: { head: THREE.Object3D }; group: THREE.Group }): void { const { load } = it; body.sockets.head.getWorldPosition(A); const y = body.group.rotation.y; load.visible = true; load.position.set(A.x + Math.cos(y) * 0.23, A.y - 0.3, A.z - Math.sin(y) * 0.23); load.rotation.set(0.12, y + PI / 2, 0); }
 
 export const story: Story = {
-  quest: ID, giver: 'jun', roles: ROLES, places: { 'dusk-training-roof': at(0, 0), /** where he sits as he puts his question */ 'jun-on-the-roof': { x: SITS.x, y: F, z: SITS.z } },
+  quest: ID, giver: 'jun', roles: ROLES, early: { /* (he stands: the stool belongs to the story) */ at: { x: SITS.x, y: F, z: SITS.z, facing: IN }, says: 'I’ve a lesson now. Come back another evening.' }, places: { 'dusk-training-roof': at(0, 0), /** where he sits as he puts his question */ 'jun-on-the-roof': { x: SITS.x, y: F, z: SITS.z } },
   stands: {
     [`${ID}/first`]: { at: HIS, facing: OUT }, [`${ID}/beds`]: { at: { x: BY_RACK.x - 1.05, y: F, z: BY_RACK.z - 0.95 }, facing: 0.8 }, [`${ID}/warm`]: { at: HIS, facing: OUT },
     [`${ID}/trial`]: { at: { x: STOOL.x - 1.9, y: F, z: STOOL.z - 0.25 }, facing: OUT }, [`${ID}/right`]: { at: HIS, facing: OUT },

@@ -22,7 +22,7 @@ export interface Mark {
   /** shown on the round map's rim when it is further away than the map reaches */ rim?: boolean;
 }
 /** 'new': to be had here; 'running'; 'ready': all done, back to whoever gave it; 'done': over */
-export type QuestState = 'new' | 'running' | 'ready' | 'done';
+export type QuestState = 'new' | 'running' | 'ready' | 'done' | /** it waits for the main quest */ 'later';
 /** One quest in the log (key J). `main`: the story's own; there is one at a time, and it stands first, in the tracker too */
 export interface Quest {
   id: string; name: string; kind: 'main' | 'side' | 'contract' | 'activity' | 'event'; state: QuestState; /** who gave it, and where */ from?: string; area?: string;

@@ -1,6 +1,6 @@
 {
   "id": "the-odds", "kind": "side", "name": "The Odds", "level": 5, "place": "chau-tea-counter",
-  "opens": { "done": "m4" }, "until": { "done": "m19" },
+  "opens": { "level": 1 }, "until": { "done": "m19" },
   "steps": [
     { "id": "cup", "text": "Have a cup of tea at Miss Chau's counter", "goal": { "do": "talk", "to": "chau-tea-counter", "talk": "the-odds/cupboard" }, "from": "The sugar cupboard" },
     { "id": "coin", "text": "Put a coin on yourself, or don't", "goal": { "do": "play", "what": "one-coin-on-himself" }, "from": "The sugar cupboard" },

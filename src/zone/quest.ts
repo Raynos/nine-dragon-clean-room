@@ -65,6 +65,8 @@ export interface Quest {
   /** a main mission: how many foes share its purse. Without it each takes a plain foe's pay while the purse lasts */
   foes?: number;
   opens?: When;
+  /** Missions on whose ground a side story lies: while one of them is played there it can't be begun, and what he has begun of it rests, with nobody and nothing of it to be seen */
+  yields?: readonly string[];
   /** It stands over the whole story: one goal, always shown, never the tracked one, not paid, and ticked the moment this holds */
   stands?: When;
   marks?: readonly Mark[];

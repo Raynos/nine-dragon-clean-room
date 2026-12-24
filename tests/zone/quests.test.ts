@@ -151,10 +151,10 @@ describe('the story that is written so far', () => {
 });
 
 describe('a story whose mission is not played in the city yet', () => {
-  it('opens at that mission\'s level, all of them for somebody of level 20, and none is ever too late', () => {
+  it('opens at that mission\'s level, all of them for somebody of level 20, and none is ever too late; those that need no mission at their own', () => {
     const real = story(), s = new Stage(real); s.quests.elsewhere = (id) => /^m\d+$/.test(id); const sides = real.quests.filter((q) => q.kind === 'side');
     s.level = 20; s.tick(); expect(sides.filter((q) => !s.quests.open(q)).map((q) => q.id)).toEqual([]);
-    s.level = 1; s.tick(); expect(sides.filter((q) => s.quests.open(q)).map((q) => q.id)).toEqual([]); expect(Object.keys(s.quests.save.on)).toEqual(['m1']);
+    s.level = 1; s.tick(); expect(sides.filter((q) => s.quests.open(q)).map((q) => q.id)).toEqual(['seven-doors', 'the-goddess-wants-duck', 'the-long-hour', 'the-man-in-the-tank', 'the-odds']); expect(Object.keys(s.quests.save.on)).toEqual(['m1']);
     s.level = 3; s.tick(); expect(s.quests.offers().map((q) => q.id)).toContain('the-man-in-the-tank');
   });
   /** (every part has been built, or soon will be: here that one isn't yet) */ const unbuilt = (q: Quest, id: string): void => { Object.assign(q.steps.find((x) => x.id === id)!, { unbuilt: true }); };
@@ -168,6 +168,6 @@ describe('a story whose mission is not played in the city yet', () => {
     quests.save.over.push({ id: 'm9', how: 'done' }); s.at = 'nowhere'; s.tick(); expect(quests.late(ID)).toBe(false); expect(quests.live().map((l) => l.quest.id)).not.toContain(ID); quests.whole = true; s.tick(); expect(quests.late(ID)).toBe(true);
   });
   it('waits for the mission itself once that is played in the city', () => {
-    const real = story(), s = new Stage(real), q = real.get('the-man-in-the-tank')!; s.level = 20; s.tick(); expect(s.quests.open(q)).toBe(false);
+    const real = story(), s = new Stage(real), q = real.get('one-bed-two-men')!; s.level = 20; s.tick(); expect(s.quests.open(q)).toBe(false);
   });
 });

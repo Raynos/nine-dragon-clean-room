@@ -6,7 +6,7 @@ import { SHEETS } from './city-map';
 import { h } from './dom';
 import { Pane, type Act, type Hold, type Row } from './pane';
 
-const HEADS: Record<QuestState, string> = { ready: 'Done: go back for your pay', running: 'Running', new: 'To be had', done: 'Over' }, ORDER: readonly QuestState[] = ['ready', 'running', 'new', 'done'];
+const HEADS: Record<QuestState, string> = { ready: 'Done: go back for your pay', running: 'Running', new: 'To be had', later: 'Later in the story', done: 'Over' }, ORDER: readonly QuestState[] = ['ready', 'running', 'new', 'later', 'done'];
 const KIND: Record<Quest['kind'], string> = { main: 'Main quest', side: 'Side quest', contract: 'Contract', activity: 'Activity', event: 'Event' };
 
 /** a contract, or what a camp has put into the tracker: it has no entry in the log of its own */

@@ -1,6 +1,6 @@
 {
   "id": "the-goddess-wants-duck", "kind": "side", "name": "The Goddess Wants Duck", "level": 5, "place": "net-temple",
-  "opens": { "done": "m4" }, "until": { "done": "m18" },
+  "opens": { "level": 1 }, "until": { "done": "m18" },
   "steps": [
     { "id": "queue", "text": "Ask Keeper Yee about the voice in the net", "goal": { "do": "talk", "to": "keeper-yee", "talk": "the-goddess-wants-duck/queue" }, "from": "The Goddess Wants Duck" },
     { "id": "climb", "text": "Climb the well and see who's in the net", "goal": { "do": "go", "at": "temple-net" }, "from": "The queue" },

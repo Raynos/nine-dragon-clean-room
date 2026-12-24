@@ -6,6 +6,7 @@ import type { Vec } from '../../core/hook';
 import { comes } from '../comes';
 import type { Part } from '../open';
 import { street } from '../people';
+import { Beats } from '../stories/beats';
 import { Run } from '../stories/run';
 import type { Story } from '../stories/story';
 
@@ -17,7 +18,7 @@ export const shut = ({ quest, untried }: Pick<Story, 'quest' | 'untried'>): bool
 export default {
   id: 'stories', beside: 'whole',
   async begin(o) {
-    const mine = Object.entries(files).filter(([path]) => path.split('/').at(-2) === o.place), runs: Run[] = [], { quests } = o.visit; let said = '', over = false;
+    const mine = Object.entries(files).filter(([path]) => path.split('/').at(-2) === o.place), runs: Run[] = [], { quests } = o.visit; let said = '', over = false; quests.beat = () => Beats.on > 0;
     const later: Run[] = []; let makes = false, wait = 0; const without = (path: string, e: unknown): void => console.warn(`the city goes on without ${path}:`, e);
     // (one after the other, while he walks already: bodies are made between the pictures. And a story that isn't his yet costs nothing)
     const next = async (): Promise<void> => {

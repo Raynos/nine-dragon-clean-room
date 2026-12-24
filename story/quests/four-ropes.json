@@ -1,6 +1,6 @@
 {
   "id": "four-ropes", "kind": "side", "name": "Four Ropes", "level": 14, "place": "rope-store",
-  "opens": { "done": "m13" }, "until": { "done": "m18" },
+  "opens": { "level": 14 }, "until": { "done": "m18" },
   "steps": [
     { "id": "store", "text": "Ask Wing's wife about the cut ropes", "goal": { "do": "talk", "to": "wings-wife", "talk": "four-ropes/store" }, "from": "The rope store" },
     { "id": "climb", "text": "Climb the outside after Wing", "goal": { "do": "go", "at": "riggers-ledge" }, "from": "The rope store" },

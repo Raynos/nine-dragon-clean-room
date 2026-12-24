@@ -60,6 +60,7 @@ export function faults(book: Shelf): string[] {
     q.steps.forEach((s, n) => { if (!ID.test(s.id ?? '')) bad(`step ${n + 1} needs an id`); if (at.has(s.id)) bad(`two steps are called "${s.id}"`); at.set(s.id, n); });
     const ask = (w: When | undefined, where: string, before = Infinity): void => asks(book, bad, w, where, q, before);
     ask(q.opens, 'opens'); ask(q.stands, 'stands');
+    for (const id of q.yields ?? []) if (q.kind !== 'side' || book.get(id)?.kind !== 'main') bad(`a side story makes room for a mission, and "${id}" is none`);
     if (q.stands && (q.kind !== 'main' || q.steps.length !== 1)) bad('a goal that stands over the story is "main", and has one step');
     for (const m of q.marks ?? []) {
       if (!ID.test(m.id ?? '') || !m.by) bad(`a mark needs an id, and "by": what decides it`);

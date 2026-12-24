@@ -38,6 +38,10 @@ it('keeps the picture black from the end of a dark beat until the next one is th
   let ready = (_: Playing): void => undefined; const log: string[] = [], b = new Beats([beat('a', log), { id: 'b', dark: true, start: () => new Promise<Playing>((r) => { ready = r; }) }]);
   expect(!!b.playing.black).toBe(false); b.playing.tick(0); expect(b.playing.black).toBe(true); ready({ tick: () => 'on', stop() {} }); await null; expect(!!b.playing.black).toBe(false);
 });
+it('it is known that beats are played, from the first to the end, however they end', () => {
+  const was = Beats.on, one = new Beats([beat('a', []), beat('b', [])]), two = new Beats([beat('a', [], 9)]), bad = new Beats([{ id: 'a', start: () => { throw new Error('no car'); } }]); expect(Beats.on).toBe(was + 3); expect(() => bad.playing.tick(0)).toThrow('no car'); bad.playing.stop(); expect(Beats.on).toBe(was + 2);
+  one.playing.tick(0); expect(one.playing.tick(0)).toBe('done'); one.playing.stop(); expect(Beats.on).toBe(was + 1); two.playing.stop(); two.playing.stop(); expect(Beats.on).toBe(was);
+});
 it('the game as a story sees it: its own marks, and everything else is the game itself', () => {
   const game = { armed: true, marks: { a: 1 }, name(this: { armed: boolean }) { return this.armed; } } as unknown as Game & { armed: boolean; name(): boolean }, own = as(game, { marks: { b: 2 } as unknown as Game['marks'] }) as typeof game;
   own.armed = false; expect(game.armed).toBe(false); expect(own.name()).toBe(false); expect(own.marks).toEqual({ b: 2 }); expect(game.marks).toEqual({ a: 1 });

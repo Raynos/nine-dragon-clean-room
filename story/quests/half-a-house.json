@@ -1,6 +1,6 @@
 {
   "id": "half-a-house", "kind": "side", "name": "Half a House", "level": 13, "place": "covered-bridge-house",
-  "opens": { "done": "m12" }, "until": { "done": "m18" },
+  "opens": { "level": 13 }, "until": { "done": "m18" },
   "steps": [
     { "id": "messages", "text": "Carry messages for Mr and Mrs Tong", "goal": { "do": "talk", "to": "tongs-line", "talk": "half-a-house/messages" }, "from": "Three metres" },
     { "id": "wire", "text": "Join the wire under the bridge", "goal": { "do": "press", "at": "bridge-lamp-wire", "ask": { "button": "interact", "how": "click" } }, "from": "Three metres" },

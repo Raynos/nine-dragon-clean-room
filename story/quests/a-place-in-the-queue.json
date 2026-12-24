@@ -1,6 +1,6 @@
 {
   "id": "a-place-in-the-queue", "kind": "side", "name": "A Place in the Queue", "level": 3, "place": "rice-shop-cards",
-  "opens": { "done": "m3" }, "until": { "done": "m9" },
+  "opens": { "level": 2 }, "yields": ["m3"], "until": { "done": "m9" },
   "steps": [
     { "id": "step", "text": "Go into the card room behind the rice shop", "goal": { "do": "talk", "to": "rice-shop-table", "talk": "a-place-in-the-queue/step" }, "from": "The step" },
     { "id": "hands", "text": "Play three hands with the boy who has the bag", "goal": { "do": "play", "what": "three-hands-of-cards" }, "from": "The step" },

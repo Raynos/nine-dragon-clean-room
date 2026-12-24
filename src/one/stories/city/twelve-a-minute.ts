@@ -260,7 +260,7 @@ function draws(t: Tools, dt: number): void {
 }
 
 export const story: Story = {
-  quest: ID, giver: MAN, roles: ROLES, places: { 'tam-flat': HER_DOOR, 'hin-bed': HER_DOOR, 'clinic-last-bed': WARD.at },
+  quest: ID, giver: MAN, roles: ROLES, early: { at: { ...before(HIS_STREET, 1.2, .75), y: HIS_STREET, facing: OUTWARD - .25 }, says: 'Not now. Come back another evening, would you?' }, places: { 'tam-flat': HER_DOOR, 'hin-bed': HER_DOOR, 'clinic-last-bed': WARD.at },
   stands: { [`${ID}/sheet`]: { at: before(HIS_STREET, .75, 2.05), facing: INWARD } },
   acts: { flat, bag: bags, door: knocked, open: opened, shut: stays, clinic, battery: brings },
   shot: (t) => { const it = things.get(t); return it?.room ? it.lens.shot(t.o.game.camera.aspect) : undefined; },

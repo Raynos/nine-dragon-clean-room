@@ -1,6 +1,6 @@
 {
   "id": "three-bows", "kind": "side", "name": "Three Bows", "level": 9, "place": "seventh-landing",
-  "opens": { "done": "m9" }, "until": { "past": [ "m10", "yard" ] },
+  "opens": { "level": 3 }, "until": { "past": [ "m10", "yard" ] },
   "steps": [
     { "id": "landing", "text": "See who is still behind the last door", "goal": { "do": "talk", "to": "brides-mother", "talk": "three-bows/landing" }, "from": "The landing" },
     { "id": "door", "text": "Hold the landing until the third bow, or open the door", "goal": { "do": "choose", "at": "red-paper-door", "options": [ { "id": "open", "text": "Open the door" }, { "id": "shut", "text": "Keep it shut" } ] }, "from": "The landing" }

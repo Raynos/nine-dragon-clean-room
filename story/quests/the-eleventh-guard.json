@@ -1,6 +1,6 @@
 {
   "id": "the-eleventh-guard", "kind": "side", "name": "The Eleventh Guard", "level": 7, "place": "medicine-yard",
-  "opens": { "done": "m7" }, "until": { "done": "m15" },
+  "opens": { "all": [{ "done": "m1" }, { "level": 7 }] }, "until": { "done": "m15" },
   "steps": [
     { "id": "stair", "text": "See what Cheuk wants, on the back stair", "goal": { "do": "talk", "to": "cheuk-back-stair", "talk": "the-eleventh-guard/back-stair" }, "gives": "cheuks-jacket", "from": "The back stair" },
     { "id": "yard", "text": "Walk the yard until two, in Cheuk's jacket", "goal": { "do": "play", "what": "cheuks-night-shift" }, "from": "The back stair" },

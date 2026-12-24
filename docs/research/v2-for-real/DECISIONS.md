@@ -609,14 +609,21 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   railing, which turn for whoever runs past. In the Black Streets a contract without a fight: he knocks on the pipes
   until somebody knocks back. In Cloud Gardens he asks round whose shears lie in the water. Nobody was added to the
   Black Streets: they are empty on purpose. Under the Last Roof is a dungeon, so its three people are enough.
+- **Side stories open without the main quest** (decided by the lead, 24 December). Whoever's story neither names nor
+  gives away anything of a mission begins from his level alone: 18 of the 30, five of them from the first minute (Seven
+  Doors, The Long Hour, The Man in the Tank, The Goddess Wants Duck, The Odds). Twelve wait, each for one mission: 1, 7,
+  12, 15 (three), 16, 17 (two), 19 (two) and 20. In seven of those the giver stands there and says that it is too
+  early; in five he can't be there yet. The journal lists what waits as "Later in the story" and names nothing of it.
+  Five of the free ones lie on ground of missions 3, 4, 5, 8 or 9 (`yields` in the quest's file): from his first beat of
+  that mission to its end they rest, with nobody and nothing of them to be seen, and then go on from the same step.
+  Whoever leaves such a mission half done finds them resting until he ends it (the builder's own choice).
 - **Engine Row's last street opens as it is built** (decided by the lead): twelve lit doors and a quiet street, each lamp
   flickers for itself, no cord. The wire that two lamps share stays a note for the owner and locks nothing. What one
   finds there (the builder's own choice): the view from the bench, a parcel by the meters, and a key that somebody
   behind one of the doors misses; he knocks and hears another home at each. A rail stands across its north end.
 - **Winning a stage is never a worse way in than losing it** (24 December 2026): a stage that is lost begins again with
   all his health, so whoever comes from the stage before takes a breath and has at least 60 % of it; whoever has more
-  keeps it. For every mission, 1 to 20 (decided by the lead): as a beat begins that holds a fight, once a beat, not between
-  the waves of one fight, and never in the open city.
+  keeps it. In the last duel, and wherever else a duel's stages are beats of their own (missions 9, 10, 17 and 18).
 - **Whoever loses finds the same fight a little kinder** (the builder's own choice, asked for by the lead): in a beat of a
   mission the blows are worth 0.85 of themselves after one defeat, 0.7 after two and 0.6 from the third on, until he is
   past it. Missions 1, 2, 4, 7 and 20 had no such help in the city. Bosses who ease by themselves get it on top. Nothing

@@ -43,7 +43,12 @@ describe('a side story in the free street', () => {
   });
   it('is kept back while another story has its ground, and the log says so', async () => {
     const it = await open(shelf(), 'bolted'), { quests } = it; quests.save.over.push({ id: 'm3', how: 'done' }); it.go(); expect(it.press()).toBe('Talk'); expect(it.step()).toBe('stair');
-    const two = await open(shelf(), 'bolted'); two.quests.save.over.push({ id: 'm3', how: 'done' }); expect(two.quests.start('a-place-in-the-queue')).toBe(true); two.go(); expect(two.run.mark).toBe(null); expect(two.press()).toBeUndefined(); expect(two.run.log).toMatchObject({ state: 'new', lines: [{ text: 'Later' }], at: null });
+    const two = await open(shelf(), 'bolted'); two.quests.save.over.push({ id: 'm3', how: 'done' }); two.quests.tick({ level: 2, near: () => false } as never); expect(two.quests.start('a-place-in-the-queue')).toBe(true); two.go(); expect(two.run.mark).toBe(null); expect(two.press()).toBeUndefined(); expect(two.run.log).toMatchObject({ state: 'new', lines: [{ text: 'Later' }], at: null });
+  });
+  it('rests while a mission is played on its ground: nobody of it is there, and then it goes on from the same step', async () => {
+    const it = await open(shelf(), 'bolted'), { quests, run } = it; let plays = false; quests.beat = () => plays; it.go(); expect(it.press()).toBe('Talk'); expect(it.step()).toBe('stair'); expect(run.cast.has('gallery-neighbour')).toBe(true); const says = run.log!.lines[0]!.text;
+    quests.save.on.m3 = 'climb'; plays = true; it.go(); expect(it.step()).toBe('stair'); expect(run.mark).toBe(null); expect(run.offers()).toEqual([]); expect(run.log).toMatchObject({ state: 'running', lines: [{ text: 'Rests until the mission here is over' }], at: null }); expect(run.cast.has('gallery-neighbour')).toBe(false); expect(run.props.group.visible).toBe(false);
+    plays = false; it.go(); expect(it.step()).toBe('stair'); expect(run.log!.lines[0]!.text).toBe(says); expect(run.cast.has('gallery-neighbour')).toBe(true); expect(run.props.group.visible).toBe(true); it.press(); expect(it.step()).toBe('door');
   });
   it('ends otherwise when the bolt is left off, and keeps its step over a new visit', async () => {
     const s = shelf(), one = await open(s, 'open'); one.press(); one.press(); expect(one.step()).toBe('door'); one.visit.keep();

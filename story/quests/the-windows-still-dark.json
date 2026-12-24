@@ -1,6 +1,6 @@
 {
   "id": "the-windows-still-dark", "kind": "side", "name": "The Windows Still Dark", "level": 3, "place": "meter-stair",
-  "opens": { "done": "m2" }, "until": "never",
+  "opens": { "level": 2 }, "until": "never",
   "steps": [
     { "id": "rail", "text": "Get the meter reader away from the rail", "goal": { "do": "beat", "foes": "rail-crowd" }, "from": "The rail" },
     { "id": "columns", "text": "", "goal": { "do": "talk", "to": "mr-chiu", "talk": "the-windows-still-dark/columns" }, "shown": false, "from": "The rail" },

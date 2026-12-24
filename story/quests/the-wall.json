@@ -1,6 +1,6 @@
 {
   "id": "the-wall", "kind": "side", "name": "The Wall", "level": 7, "place": "walled-up-flat",
-  "opens": { "done": "m7" }, "until": { "done": "m9" },
+  "opens": { "level": 7 }, "until": { "done": "m9" },
   "steps": [
     { "id": "wire", "text": "Follow the wire that goes to no window", "goal": { "do": "go", "at": "wire-end-wall" }, "from": "The wire" },
     { "id": "bricks", "text": "", "goal": { "do": "talk", "to": "leung-through-bricks", "talk": "the-wall/bricks" }, "shown": false, "from": "The wire" },

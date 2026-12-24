@@ -189,7 +189,7 @@ function mends(t: Tools): Act { let said = false; return { tick() { if (said || 
 // ---------------------------------------------------------------- the way
 const ALONG: readonly Corner[] = [...LANE.map(([x, z]) => ({ x, y: DECK, z })), at(2.6, 4), at(3, 0), at(TENTH.s - 1, 0)];
 export const story: Story = {
-  quest: ID, giver: SHE, roles: ROLES, places: { 'hatless-street': at(3, 0), 'black-ridge': SITS_UP },
+  quest: ID, giver: SHE, roles: ROLES, early: { at: { ...HERS, facing: ROCK }, says: 'Not today. Come back another evening.' }, places: { 'hatless-street': at(3, 0), 'black-ridge': SITS_UP },
   stands: { [`${ID}/step`]: { at: ASKS, facing: FACES(ASKS, HERS) }, [`${ID}/sack`]: { at: WITH, facing: FACES(WITH, SITS_UP) }, [`${ID}/soup`]: { at: THERE.tao, facing: FACES(THERE.tao, THERE.tak) } },
   ways: { giver: ALONG, step: ALONG }, acts: { step, dark: (t) => things.get(t)!.sits.act(), chase: chases, soup },
   async begin(t) {

@@ -1,6 +1,6 @@
 {
   "id": "dead-on-paper", "kind": "side", "name": "Dead on Paper", "level": 8, "place": "dead-stair",
-  "opens": { "done": "m8" }, "until": { "done": "m13" },
+  "opens": { "level": 7 }, "yields": ["m8", "m9"], "until": { "done": "m13" },
   "steps": [
     { "id": "stair", "text": "Ask why the whole stair is eating in the dark", "goal": { "do": "talk", "to": "cards-woman", "talk": "dead-on-paper/stair" }, "from": "The stair" },
     { "id": "hall", "text": "Get the stair's cards out of the records hall", "goal": { "do": "play", "what": "five-that-dont-fit" }, "gives": "sixty-cards", "from": "The stair" },

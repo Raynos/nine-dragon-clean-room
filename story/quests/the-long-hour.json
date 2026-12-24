@@ -1,6 +1,6 @@
 {
   "id": "the-long-hour", "kind": "side", "name": "The Long Hour", "level": 3, "place": "two-stairs-clock",
-  "opens": { "done": "m2" }, "until": { "done": "m18" },
+  "opens": { "level": 1 }, "until": { "done": "m18" },
   "steps": [
     { "id": "ladder", "text": "Ask Old Chu what's wrong with the clock", "goal": { "do": "talk", "to": "old-chu", "talk": "the-long-hour/ladder" }, "from": "The foot of the ladder" },
     { "id": "clear", "text": "Clear the clock before the hour turns", "goal": { "do": "beat", "foes": "clock-guards" }, "from": "The foot of the ladder" },

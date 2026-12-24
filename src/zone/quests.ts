@@ -78,14 +78,19 @@ export class Quests implements Known {
   ready(s: Step): boolean { return (!s.unbuilt || this.whole) && holds(s.waits, this.begins); }
   /** also the steps that nobody has built: for a test that plays the bare data to its end */ whole = false;
 
+  /** A beat of a mission is played right now (stories/beats.ts). (Whoever makes the page says so) */
+  beat: () => boolean = () => false;
+  /** A mission is played on its ground: not from the moment it is that one's turn, which comes by itself, but from his first beat of it to its end */
+  rests(q: Quest): boolean { return !!q.yields?.some((id) => this.on(id) && (!!this.save.past[id]?.length || this.beat())); }
+
   /** may it begin now? */
-  open(q: Quest): boolean { return !this.on(q.id) && !this.how(q.id) && holds(q.opens, q.kind === 'main' ? this : this.begins) && !this.tooLate(q); }
+  open(q: Quest): boolean { return !this.on(q.id) && !this.how(q.id) && holds(q.opens, q.kind === 'main' ? this : this.begins) && !this.rests(q) && !this.tooLate(q); }
   /** the ones that wait to be found */
   offers(): Quest[] { return this.book.quests.filter((q) => q.kind !== 'main' && this.open(q)); }
   step(id: string): Step | null { return this.book.get(id)?.steps.find((s) => s.id === this.save.on[id]) ?? null; }
-  /** begun, and not waiting for a later stage */
+  /** begun, and not waiting for a later stage or for the end of a mission */
   live(): { quest: Quest; step: Step }[] {
-    return Object.keys(this.save.on).flatMap((id) => { const quest = this.book.get(id), step = this.step(id); return quest && step && !quest.stands && this.ready(step) ? [{ quest, step }] : []; });
+    return Object.keys(this.save.on).flatMap((id) => { const quest = this.book.get(id), step = this.step(id); return quest && step && !quest.stands && this.ready(step) && !this.rests(quest) ? [{ quest, step }] : []; });
   }
   /** what the screen shows: the one picked, else the main line */
   tracked(): { quest: Quest; step: Step } | null {

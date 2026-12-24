@@ -1,6 +1,6 @@
 {
   "id": "the-tenth-family", "kind": "side", "name": "The Tenth Family", "level": 16, "place": "edge-gate-yard",
-  "opens": { "done": "m15" }, "until": { "done": "m18" },
+  "opens": { "level": 16 }, "until": { "done": "m18" },
   "steps": [
     { "id": "box", "text": "Climb to the signal box and see Madam Yim", "goal": { "do": "talk", "to": "madam-yim", "talk": "the-tenth-family/box" }, "from": "The signal box" },
     { "id": "yard", "text": "Clear the yard of guards. Nobody may shout", "goal": { "do": "play", "what": "unseen-between-the-cars" }, "from": "The signal box" },

@@ -80,7 +80,7 @@ const TABLE = { x: 5.5, z: -4.6, top: .86 } as const, CHAIR = .47;
 function sets(t: Tools, step: string | null): void {
   const it = things.get(t)!, { cast, o } = t, { quests } = o.visit, over = quests.done(ID), gone = quests.late(ID) || quests.done('m18') || (!over && step === null && !quests.open(t.quest)), put = (who: string, at: Spot): void => { cast.put(who, at); };
   if (step === null && over && it.was === 'forms') return; it.was = step; cast.get(BOY).bears = null;
-  const later = step === null && over && !gone, one = later && chosen(t) === 'one', four = later && chosen(t) === 'four';
+  /* (the long table is solid: it makes room for missions 4 and 5 as she does) */ const later = step === null && over && !gone && !quests.rests(t.quest), one = later && chosen(t) === 'one', four = later && chosen(t) === 'four';
   it.forms.visible = step === 'forms'; it.coat.visible = it.seat.visible = it.shut.visible = one; it.feast.visible = it.brushes.visible = four;
   const { phys } = o.fight; if (four && !it.solid) it.solid = phys.addStatic([{ ...on(LONG.x, LONG.z, LONG.high / 2), hx: LONG.hx, hy: LONG.high / 2, hz: LONG.hz, rot: { x: 0, y: Math.sin(YAW / 2), z: 0, w: Math.cos(YAW / 2) } }]); else if (!four && it.solid) { phys.world.removeRigidBody(it.solid); it.solid = null; }
   if (gone) { cast.hide(...ALL); return; }

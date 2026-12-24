@@ -269,7 +269,7 @@ function paid(t: Tools): Act {
 const say = (t: Tools, scene: string, cue: string): void => { t.scene(scene); t.cue(cue); };
 
 export const story: Story = {
-  quest: ID, giver: 'mr-suen', roles: ROLES, rests: ['white-wards.pumps'], places: { 'clinic-queue-stair': QUEUE.at, 'clinic-waiting-room': COMES, 'mr-suen-queue': QUEUE.at, 'mr-suen-chair': at(UP.x, UP.z) },
+  quest: ID, giver: 'mr-suen', roles: ROLES, early: { at: { ...QUEUE.at, facing: QUEUE.facing }, says: 'Not today, I’m afraid. Do come again.' }, rests: ['white-wards.pumps'], places: { 'clinic-queue-stair': QUEUE.at, 'clinic-waiting-room': COMES, 'mr-suen-queue': QUEUE.at, 'mr-suen-chair': at(UP.x, UP.z) },
   stands: { [`${ID}/queue`]: { at: LISTENS, facing: Math.atan2(QUEUE.at.x - LISTENS.x, QUEUE.at.z - LISTENS.z) }, [`${ID}/forty-seven`]: { at: at(-3.2, -0.6, 0.03), facing: Math.atan2(-1.55, -1.1) }, [`${ID}/paid`]: { at: at(1.2, -5.9, 0.03), facing: Math.atan2(-1.05, -1.35) } },
   ways: { giver: [mark(0, -2.4, 2.6, 0).at, mark(1, -1, 2.6, 0).at, mark(2, -1, 2.6, 0).at, QUEUE.at], room: [QUEUE.at, ...WAY.slice(1, 6), DOOR] },
   acts: { room: up, duel, suen, paid },

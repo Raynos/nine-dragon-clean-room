@@ -147,7 +147,7 @@ function back(t: Tools): Act {
 }
 
 export const story: Story = {
-  quest: ID, giver: 'cheuk', roles: ROLES,
+  quest: ID, giver: 'cheuk', roles: ROLES, early: { at: { ...SITS, facing: WEST, sits: SEAT }, says: 'Not today. Come back another evening.' },
   places: { 'cheuk-back-stair': { x: SITS.x, y: SITS.y, z: SITS.z }, 'medicine-yard': yard(.2, 6.2), 'cold-corner-stall': STALL },
   stands: { [`${ID}/back-stair`]: { at: FOOT, facing: EAST }, [`${ID}/wall`]: { at: LACE, facing: NORTH + .3 }, [`${ID}/they-came`]: { at: at(WAITS.x - 1.5, WAITS.z - .5, TOP), facing: EAST }, [`${ID}/keep-it`]: { at: at(WAITS.x - 1.5, WAITS.z - .5, TOP), facing: EAST } },
   // the two stairs and the gate: from the landing to the forecourt, round to the way down, and in at the gate. And the same back

@@ -1,6 +1,6 @@
 {
   "id": "the-man-in-the-tank", "kind": "side", "name": "The Man in the Tank", "level": 3, "place": "roof-tank-stair",
-  "opens": { "done": "m3" }, "until": { "done": "m18" },
+  "opens": { "level": 1 }, "until": { "done": "m18" },
   "steps": [
     { "id": "kettle", "text": "Ask what's wrong with the water", "goal": { "do": "talk", "to": "kettle-woman", "talk": "the-man-in-the-tank/kettle" }, "from": "The kettle" },
     { "id": "tank", "text": "Climb to the roof tank and open the lid", "goal": { "do": "use", "at": "roof-tank", "verb": "Lift" }, "from": "The kettle" },

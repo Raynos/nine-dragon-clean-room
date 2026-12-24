@@ -1,6 +1,6 @@
 {
   "id": "the-red-scarf", "kind": "side", "name": "The Red Scarf", "level": 10, "place": "chair-lane",
-  "opens": { "done": "m9" }, "until": { "done": "m15" },
+  "opens": { "level": 8 }, "yields": ["m8", "m9"], "until": { "done": "m15" },
   "steps": [
     { "id": "barrel", "text": "Ask Mr Chor's daughter why he's in the road", "goal": { "do": "talk", "to": "chor-daughter", "talk": "the-red-scarf/barrel" }, "from": "The rain barrel" },
     { "id": "swings", "text": "Stay hidden. Bring a man down each time he swings", "goal": { "do": "play", "what": "three-swings" }, "from": "The rain barrel" },

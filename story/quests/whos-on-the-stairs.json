@@ -1,6 +1,6 @@
 {
   "id": "whos-on-the-stairs", "kind": "side", "name": "Who's on the Stairs", "level": 4, "place": "nine-homes-block",
-  "opens": { "done": "m4" }, "until": { "done": "m9" },
+  "opens": { "level": 4 }, "until": { "done": "m9" },
   "steps": [
     { "id": "shop", "text": "Get your umbrella mended at Auntie Kiu's", "goal": { "do": "talk", "to": "auntie-kiu", "talk": "whos-on-the-stairs/shop" }, "from": "The shop" },
     { "id": "listen", "text": "Listen for Mr Lau", "goal": { "do": "play", "what": "whos-on-the-stairs-listening" }, "from": "Listening" },
