@@ -24,7 +24,7 @@ async function errand(w, job, had) {
   if (!(await at(w, job.points[0]))) return 'nothing to press'; await w.key('KeyE'); await w.wait(2500); for (let i = 0; i < 8 && !(await did(w, had, 1)); i++) { await w.e.fight(60); await w.wait(1500); } return '';
 }
 const part = (nr, fights) => async (w) => {
-  const last = new Map();
+  const last = new Map(); /* (whoever is set down within ten seconds of opening the page, and again and again, finds the gangs of that ground gone: src/foes/dens.ts, `breathes`) */ if (fights) await w.wait(13_000);
   for (const s of LIST.filter((q) => q.nr === nr)) {
     const jobs = s.jobs.filter((j) => (j.kind === 'fight') === fights); if (!jobs.length) continue; w.say(`   ${s.street}`);
     /* (nobody travels while somebody is after him: he is set down in the square first) */ await w.put([1.2, 250.08, 87.6], w.NORTH, 1500); if (s.stop) await w.arrives(s.stop); else { const p = jobs[0].points?.[0]; if (p) await w.put(p, 0, 5000); }
