@@ -4,9 +4,10 @@ import { hash2 } from '../../core/rng';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { over } from '../engine-row/edge';
 import { HOMES, STANDS } from './climb';
+import { cloth } from './cloth';
 import { BOAT, GANGWAY } from './kept';
 import { boards, DEEP, HIGH, LOW, onPlate, type Plate } from './roads';
-import { into, LOWER, on, out, solidOf, UPPER } from './where';
+import { BAY, into, LOWER, on, out, solidOf, UPPER } from './where';
 
 type RGB = readonly [number, number, number];
 const PLANKS: readonly RGB[] = [[1.02, .8, .62], [1.18, .95, .76], [.86, .7, .58], [1.3, 1.08, .86]], LOG: Paint = { scan: 'wood-dark', tint: [1.35, 1.02, .78], wet: .3, grime: .5 }, HAND: Paint = { scan: 'wood-planks', tint: [1.3, .98, .7], wet: .25, grime: .3 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .54, .5], wet: .4, grime: .5 };
@@ -88,8 +89,22 @@ export const guards = (): Solid[] => railSolids().flatMap((q) => {
  *  from the road. (Off its other sides one lands on the road.) Its drop lies the other way than the railings': `edge` counts along its own z, and that looks over the gorge */
 export const balconyGuard = (): Solid => { const { x: [x0, x1], y: [, y], z: [, z] } = STANDS.find((q) => q.what === 'balcony')!; return { ...solidOf({ x: [x0 - .1, x1 + .1], y: [y - .1, 5.2], z: [z - .05, z + .05] }), edge: 1 }; };
 export function roads(s: Shape): void {
-  [LOW, HIGH].forEach((road, k) => road.forEach((p, i) => deck(s, p, i + k * 20))); for (const line of railLines()) for (const part of drawn(line)) rail(s, part);
+  [LOW, HIGH].forEach((road, k) => road.forEach((p, i) => deck(s, p, i + k * 20))); for (const line of railLines()) for (const part of drawn(line)) rail(s, part); frame(s);
   boards().forEach(({ at, long, thick, turn }, j) => s.at(at, turn, () => { const n = Math.max(2, Math.round(long / .17)); for (let i = 0; i < n; i++) s.box([-long / 2 + long * i / n + .006, -thick + .024, -HALF + .02 * (i % 3)], [-long / 2 + long * (i + 1) / n - .006, .024, HALF - .03 * (i % 2)], plank(i + j * 7 + 900), { bevel: .006, shift: i }); }));
+}
+/** Round that roof a frame of iron bars with washing on it, seen and solid: in the free city no unseen edge holds him, and he walked out through the gap and off the roof's south
+ *  end, 7 m down. In metres of the bay, from corner to corner. It stands clear of the hatch, 2.2 m higher than the road: whoever runs out
+ *  against it in the air runs up it 1.6 m without a leap (2.6 m of it let him over, 2.9 did not) */
+const FRAME = ((): { line: readonly (readonly [number, number])[]; foot: number; high: number } => { const { x: [x0, x1], y: [, top], z: [, z] } = HOMES[2]!.box; return { line: [[x0 + .03, 4.62], [x0 + .03, z - .03], [x1 - .03, z - .03], [x1 - .03, 4.62]], foot: top, high: 3.2 }; })();
+export const frameSolids = (): Solid[] => FRAME.line.slice(1).map(([x, z], i) => { const [a, b] = FRAME.line[i]!, w = .04; return solidOf({ x: [Math.min(a, x) - w, Math.max(a, x) + w], y: [FRAME.foot, FRAME.foot + FRAME.high], z: [Math.min(b, z) - w, Math.max(b, z) + w] }); });
+function frame(s: Shape): void {
+  const { line, foot, high } = FRAME, tints: readonly RGB[] = [[.2, .17, .12], [.04, .085, .13], [.18, .035, .028], [.24, .21, .16]];
+  s.at(BAY.at, BAY.turn, () => {
+    for (const [x, z] of [...line, [0, line[1]![1]] as const]) s.tube([[x, foot - .05, z], [x, foot + high, z]], .03, IRON, 6, true);
+    line.slice(1).forEach(([x, z], i) => { const [a, b] = line[i]!; for (const y of [.35, .7, 1.05, 1.45, 1.9, 2.35, 2.8, high]) s.tube([[a, foot + y, b], [x, foot + y, z]], y === high || y === 1.05 ? .025 : .014, IRON, 5); });
+    // (on the south end only: over the gorge the bars stay open to look through)
+    s.at([line[2]![0] + .05, foot + 1.72, line[2]![1] - .1], 90, () => tints.forEach((tint, i) => cloth(s, { at: [i * .33, .01, 0], wide: .28, long: .5 + .2 * hash2(i, 41), tint, seed: 760 + i, folds: 2 })));
+  });
 }
 /** The roof of the third home, on to which he comes out through the railing's gap: a leap from there went past everything, 95 m down. Held on its three open sides, on foot only */
 export const roofGuard = (): Solid[] => { const { x: [x0, x1], y: [, top], z: [, z] } = HOMES[2]!.box, at = (x: number, q: number): readonly [number, number] => { const p = out(x, 0, q); return [p.x, p.z]; }, back = 4.4, low = LOWER + top; return [over(at(x0, z), at(x1, z), low, 1, UPPER + 8), over(at(x1, z), at(x1, back), low, 1, UPPER + 8), over(at(x0, back), at(x0, z), low, 1, UPPER + 8)]; };
