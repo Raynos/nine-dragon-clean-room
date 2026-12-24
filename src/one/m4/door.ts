@@ -185,7 +185,7 @@ export const talk88: Beat = ({ game }) => {
 /** eighty-eight; and he is in the red coat again, and on his mat */
 export const last: Beat = ({ game, fresh }) => {
   const c = Cast.in(game), undo = posted(game, fresh), walk = walkers(game); for (const [name, role, x, z] of [['sleeper', LATE, 0.85, 1], ['guest', GUEST, -0.1, 0.1]] as const) if (!c.has(name)) c.put(name, role, { x, z, facing: 0 }); let n = ALL - 1, t = 0;
-  const playing: Playing = { hands: 'walk', get count() { return `${n}`; }, stop() { undo(); c.away('sleeper'); },
+  const playing: Goes = { hands: 'walk', to: { ...DOOR.mat }, get count() { return `${n}`; }, stop() { undo(); c.away('sleeper'); },
     use: () => (n < ALL ? { at: { ...DOOR.mat }, word: 'Click', press: () => { n = ALL; game.sound('lever'); walk.goes('sleeper', LATE, { x: 0.85, z: 1 }, { x: 0.6, z: 5.6 }, 0, 1.4); c.away('guest'); c.put('kang', KANG, { x: 0, z: 0.3, facing: 0 }).goes(0, 0.75, 0); } } : null),
     tick(dt) { walk.tick(); if (n === ALL) t += dt; return t > 3.4 ? 'done' : 'on'; } };
   return playing;

@@ -128,7 +128,7 @@ const HIGH = (p: Vec, by: number): Vec => ({ ...p, y: p.y + by });
 export const story: Story = {
   // (whole, and shut until missions 2 and 3 are in the city as well)
   quest: ID, giver: 'fong', roles: {}, before: act,
-  /* (the first two are over with a beat, and not for whoever strolls by there: so they lie over his head) */ places: { 'theatre-table': TABLE.at, 'old-ward': HIGH(DOWN[1]!.at, 9), 'rain-hall': HIGH(HALL_DOOR.at, 14), 'red-door-steps': RED_DOOR.to(0, 0.05, 1) },
+  /* (the first two are over with a beat, and not for whoever strolls by there: so they lie over his head) */ told: ['old-ward', 'rain-hall'], places: { 'theatre-table': TABLE.at, 'old-ward': HIGH(DOWN[1]!.at, 9), 'rain-hall': HIGH(HALL_DOOR.at, 14), 'red-door-steps': RED_DOOR.to(0, 0.05, 1) },
   acts: { glide: act, hall: act, rain: act, home: act, in: act, stage: act, out: act },
   // (the thieves stand where she does, and the patrol walks by the stair's head)
   rests: [...market.camps.map((c) => c.id), 'red-door.patrol'],

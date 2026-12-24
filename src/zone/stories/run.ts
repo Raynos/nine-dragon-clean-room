@@ -128,7 +128,7 @@ export class Run implements Tools {
   private readonly ways = new Map<readonly Corner[], Way>();
   private get goal(): Vec | null {
     if (this.later) return null; const s = this.step === null ? null : this.quests.step(this.quest.id); /* (whoever has it to give may be out of sight until he comes in: then the act says where to go) */ if (!s) return !this.open ? null : this.cast.has(this.story.giver) ? this.cast.get(this.story.giver).pos : this.act?.to?.() ?? null;
-    const act = this.act?.to?.(); if (act) return act; const talk = talkOf(s), who = talk && whom(talk); return who && this.cast.has(who) ? this.cast.get(who).pos : this.story.places[String(s.goal.at ?? '')] ?? null;
+    const act = this.act?.to?.(); if (act) return act; /* (a place in the air that only a beat ends: no arrow over his head while a talk or a film plays) */ if (this.act && this.story.told?.includes(String(s.goal.at ?? ''))) return null; const talk = talkOf(s), who = talk && whom(talk); return who && this.cast.has(who) ? this.cast.get(who).pos : this.story.places[String(s.goal.at ?? '')] ?? null;
   }
   get mark(): Mark | null {
     if (this.story.traces) return null; const at = this.to, { quest } = this; if (!at) return null; const running = this.step !== null, s = running ? this.quests.step(quest.id) : null, person = !running || (!!s && !!talkOf(s) && !this.act);

@@ -26,6 +26,7 @@ export interface Story {
   /** whoever has it to give: a name in `roles` */ giver: string;
   roles: Readonly<Record<string, Role>>;
   /** the places the goals speak of */ places: Readonly<Record<string, Vec>>;
+  /** those of them that only a beat ends: they lie in the air, so that nobody is done with the step by strolling past. While a beat names no goal of its own the arrow shows nothing, never such a point over his head */ told?: readonly string[];
   /** by talk or step: where he stands while they speak, and the way he faces */ stands?: Readonly<Record<string, { at: Vec; facing: number }>>;
   /** these talks begin by themselves when the step before them has just been done, with him there */ follows?: readonly string[];
   /** by step (or `giver`): the corners on the way there, each in sight of the last, where the mark itself would lead through a wall. It stands at the next one, and the last is in sight of the thing itself. `hook: 'Hook'` on a corner: from there it goes up by the hook */ ways?: Readonly<Record<string, readonly Corner[]>>;

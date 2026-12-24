@@ -118,7 +118,7 @@ export const TEN = { do: 1.4, never: 7, lit: 11, over: 13.5 } as const;
 const bo = once((game: Game) => farLamp(game));
 export const tenPast: Beat = ({ game, fresh }) => {
   if (fresh) game.put('door'); const { yun, fei } = waiting(game), lamp = bo(game); let t = 0, n = 0, left = false, word: (() => void) | null = null; fei.looks = () => yun.pos; yun.looks = () => fei.pos;
-  return { hands: 'walk', skip() { left = true; }, tick(dt) { t += dt; if (n < 1 && t > TEN.do) { n = 1; word = game.says('m13/ten-past.do'); } if (n < 2 && t > TEN.never) { n = 2; word?.(); word = game.says('m13/ten-past.never'); } if (n < 3 && t > TEN.lit) { n = 3; lamp?.on(); } return left || t > TEN.over ? 'done' : 'on'; }, lens: () => (t > TEN.lit - 1 ? shot(V(1.4, 1.75, 21.4), V(-9, 4, 50), 40) : null), stop() { word?.(); lamp?.on(); yun.looks = fei.looks = () => game.hero.pos; } } as Playing;
+  return { hands: 'walk', to: game.marks.door!.at, skip() { left = true; }, tick(dt) { t += dt; if (n < 1 && t > TEN.do) { n = 1; word = game.says('m13/ten-past.do'); } if (n < 2 && t > TEN.never) { n = 2; word?.(); word = game.says('m13/ten-past.never'); } if (n < 3 && t > TEN.lit) { n = 3; lamp?.on(); } return left || t > TEN.over ? 'done' : 'on'; }, lens: () => (t > TEN.lit - 1 ? shot(V(1.4, 1.75, 21.4), V(-9, 4, 50), 40) : null), stop() { word?.(); lamp?.on(); yun.looks = fei.looks = () => game.hero.pos; } } as Playing;
 };
 /** Bo's window goes with the story */
 export const farOff = (game: Game): void => { bo(game)?.stop(); };

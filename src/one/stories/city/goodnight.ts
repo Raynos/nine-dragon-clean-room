@@ -103,7 +103,7 @@ function act(t: Tools): Act {
 export const story: Story = {
   // (nobody has played it through by keys yet)
   quest: ID, giver: 'sung', roles: {}, before: act,
-  /* (the balcony is told by its beat, and lies where he never stands: he would be done with the step by being there) */ places: { 'burial-stair': BURIAL_AT.at, 'coffin-sledge': BURIAL_AT.at, 'sung-table': ROOM_AT.at, 'sung-balcony': RAIL_AT.to(0, 40, 0) },
+  /* (the balcony is told by its beat, and lies where he never stands: he would be done with the step by being there) */ told: ['sung-balcony'], places: { 'burial-stair': BURIAL_AT.at, 'coffin-sledge': BURIAL_AT.at, 'sung-table': ROOM_AT.at, 'sung-balcony': RAIL_AT.to(0, 40, 0) },
   acts: { ride: act, stair: act, cup: act, handle: act, himself: act, take: act, out: act, leave: act },
   begin(t) {
     const { o } = t, { visit } = o, own = (scene: string): string => (scene.includes('/') ? scene : `${ID}/${scene}`);

@@ -134,7 +134,7 @@ const HIGH = (p: Vec, by: number): Vec => ({ ...p, y: p.y + by });
 export const story: Story = {
   // (whole, and shut until mission 6 and all before it are in the city as well)
   quest: ID, giver: 'yun', roles: {}, before: act,
-  /* (a step is over with its beat, and not for whoever strolls by: so what is only to be reached lies over his head) */ places: { 'the-heap': FOOT, 'heap-slab': HEAP.to(7.75, 6, 8.3), 'heap-bottom': HIGH(HEAP.to(0, 0, 0), 40), 'roll-call-line': CALLED, 'fei-by-the-screen': LINE.to(-2.9, 0.05, 16.6), 'glass-lift': BY_PLANK, 'changing-room': HIGH(RAILS.to(0, 207, 0), 9), 'red-door-frame': HIGH(EVENING, 14) },
+  /* (a step is over with its beat, and not for whoever strolls by: so what is only to be reached lies over his head) */ told: ['heap-bottom', 'changing-room', 'red-door-frame'], places: { 'the-heap': FOOT, 'heap-slab': HEAP.to(7.75, 6, 8.3), 'heap-bottom': HIGH(HEAP.to(0, 0, 0), 40), 'roll-call-line': CALLED, 'fei-by-the-screen': LINE.to(-2.9, 0.05, 16.6), 'glass-lift': BY_PLANK, 'changing-room': HIGH(RAILS.to(0, 207, 0), 9), 'red-door-frame': HIGH(EVENING, 14) },
   acts: { lift: act, knocking: act, missing: act, fei: act, faces: act, forty: act, glide: act, knock: act }, rests: ['red-door.patrol'],
   begin(t) {
     const { visit } = t.o, own = (scene: string): string => (scene.includes('/') ? scene : `${ID}/${scene}`), /* (its talks, its lines and what it keeps are this quest's, whatever mission the page itself was opened with) */ city = as(t.o.game, { talk: (id: string) => t.o.game.talk(own(id)), said: (scene: string, line?: string) => t.o.game.said(own(scene), line), chose: (name: string) => t.o.game.chose(own(name)), mark: (name: string, option: string) => visit.quests.mark(ID, name, option) });

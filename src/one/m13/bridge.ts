@@ -122,7 +122,7 @@ export const isItOn: Beat = ({ game, fresh }) => {
   if (fresh) game.put('beam'); const thrown = film(game), w = wu(game); let t = 0, next = 0, left = false, word: (() => void) | null = null, now: 'shing' | 'kit' = 'shing'; w.looks = () => CLOTH; if (thrown) thrown.power = 1;
   const show = (what: 'shing' | 'kit'): void => { if (what === now) return; now = what; thrown?.shows(what); };
   return {
-    hands: 'walk', skip() { left = true; },
+    hands: 'walk', to: game.marks.beam!.at, skip() { left = true; },
     tick(dt) { t += dt; falls(game, 'beam'); show(t >= AIR.kit && t < AIR.gone ? 'kit' : 'shing'); while (next < ON_AIR.length && ON_AIR[next][0] <= t) { word?.(); word = game.says(`m13/is-it-on.${ON_AIR[next++][1]}`); } return left || t > AIR.over ? 'done' : 'on'; },
     stop() { word?.(); show('shing'); w.looks = null; },
   } as Playing;
