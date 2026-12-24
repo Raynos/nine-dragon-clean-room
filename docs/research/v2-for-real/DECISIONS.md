@@ -460,6 +460,12 @@ whole run comes after it is open. This replaces "one clean whole run first".
   turn, and the iron runs through the sand into eighteen pigs and a wheel. It hurts nobody. The scrap yard to
   climb goes into the round tower's court; the strip beside the tower is dressed with the slag road.
 
+- **What the city's own surfaces wear** (24 December): bare earth is old paving, flat floors are slabs, flat
+  painted roofs are tin, and shade has a cool floor under it, so that the undercity is dark but never black.
+  Lit panes in towers show rooms of homes, never shops, and people in one of eight. Damp ground lies 3 mm
+  over the dry floor. Things that stand between the lens and him by chance stay: to dissolve them, every
+  material would need a mask, and that costs a phone too much.
+
 ## What the stand-in decided in the night (24 December, 03:12 to 04:22)
 
 Decided by the owner's stand-in for the owner. The owner may overrule any of these later.
@@ -624,5 +630,5 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   of the street, after Unstuck, after a travel stop and after a defeat, the gang doesn't notice him for 10 s of play,
   counted from the first picture, or until he walks 2 m nearer to one of them or strikes. The men of missions and
   stories don't wait. Whoever opens the page right on a gang's own ground finds nobody there until he has left it by
-  12 m (the builder's own choice). No stop sets him down on such ground, and no mission leaves him there but 17, which
+  12 m, or 20 s are over: then they walk in from the edge, for he may have a contract against them. No stop sets him down on such ground, and no mission leaves him there but 17, which
   ends on the lawn it was fought on; 8 leaves him 28 m further on (tests/foes/breath).
