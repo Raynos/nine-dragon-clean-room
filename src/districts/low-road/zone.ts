@@ -7,7 +7,7 @@ import { people } from './people';
 import { CAMP, Y } from './where';
 
 const WICK = 'low-road.wick', S = card.spots, by = (id: string) => people.stands.find((p) => p.id === id)!.at, man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: CAMP.x + x, y: Y + .05, z: CAMP.z + z }, facing: Math.PI });
-/** nobody works for nothing: both contracts are offered once a walk by keys was given them and paid for them (tools/walks/low-road.mjs) */ const PAYS: boolean = false;
+/** nobody works for nothing: both contracts were given and paid for in a walk by keys (tools/walks/low-road.mjs). False takes them off the board */ const PAYS: boolean = true;
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [6, 8], rares: [], spots: S, people, keepers: ['wicks', 'soup', 'boots', 'batteries'], quiet: [S.stop!.at],
   finds: { views: [{ id: 'wall', name: 'The tower\'s foot', on: S.view!, from: .9, to: 2.8, shows: 90, down: -.5 }], hidden: [{ id: 'pillar', look: 'satchel', on: S['find 1']!, holds: { pockets: 6 } }, { id: 'last', look: 'suitcase', on: S['find 2']!, holds: { pockets: 8 } }] },

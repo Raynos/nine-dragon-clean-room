@@ -1,6 +1,5 @@
 // The low bridge by keys: from the temple stair down its steps, through the arcade, over the bridge into the main tower and round its ring; up the city's stair past two rings to The Well's landing, and
 // all of it back; the men who break the wheels; the tea.
-/** (as long as it is shut: one word opens the card, the gap in the temple stair's railing and The Well's landing) */ export const sets = [['src/districts/low-bridge/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
 const Y = 160.05, RAD = Math.PI / 180, heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 /** the tower's middle, degrees round it, metres from it */ const ring = (deg, r, y, near) => [2 + Math.sin(deg * RAD) * r, y, 4 + Math.cos(deg * RAD) * r, ...(near ? [near] : [])];
 /** the arcade's own measures */ const arcade = (x, z, y = Y) => { const t = -31.26 * RAD; return [-106.28 + Math.cos(t) * x + Math.sin(t) * z, y, -26.13 - Math.sin(t) * x + Math.cos(t) * z, .6]; };

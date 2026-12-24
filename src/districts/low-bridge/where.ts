@@ -5,7 +5,7 @@ import type { Vec } from '../../core/hook';
 export type XZ = readonly [x: number, z: number];
 /** a hair over the city's own platforms */ export const Y = 160.05;
 const RAD = Math.PI / 180;
-/** One word opens them: the card, the gap in the temple stair's railing (../temple-stair/plan.ts), and the grille at The Well's landing (../the-well/street.ts) */ export const STANDS: boolean = false;
+/** One word opens them: the card, the gap in the temple stair's railing (../temple-stair/plan.ts), and the grille at The Well's landing (../the-well/street.ts) */ export const STANDS: boolean = true;
 /** Something with measures of its own: x to its right and z ahead, turned by so many degrees */
 export interface Frame { readonly at: XZ; readonly turn: number }
 export const by = ({ at, turn }: Frame, x: number, z: number): XZ => { const c = Math.cos(turn * RAD), s = Math.sin(turn * RAD); return [at[0] + c * x + s * z, at[1] - s * x + c * z]; };

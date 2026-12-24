@@ -44,7 +44,7 @@ it('the way to Red Door goes round the locked tower, down the stair from the rin
   expect(ids.slice(-3)).toEqual(['east-stairs', 'swallow-walk', 'red-door']); expect(ids).not.toContain('goodnight-bridge'); expect(ids.some((id) => id === 'letter-walk' || id === 'tower-walk'), ids.join()).toBe(true);
   expect(road(b, a, CARDS, gates)!.map((d) => d.to).reverse().slice(0, 1)).toEqual(['dragon-gate']); expect(long(a, there, b)).toBeGreaterThan(400);
   expect(road(a, a, CARDS, gates)).toEqual([]); const v = spot('hanging-village', 'stop'); expect(road(v, spot('engine-row', 'stop'), CARDS, gates), 'one can walk up to the row').not.toBe(null);
-  const without = CARDS.map((c) => (c.id === 'last-stair' ? { ...c, open: undefined } : c)); expect(road(v, spot('engine-row', 'stop'), without, doors(without, () => false)), 'and nobody could without its stair').toBe(null);
+  const without = CARDS.map((c) => (c.id === 'last-stair' || /* (and the car from the terraces) */ c.id === 'sky-cable' ? { ...c, open: undefined } : c)); expect(road(v, spot('engine-row', 'stop'), without, doors(without, () => false)), 'and nobody could without its stair and the lantern car').toBe(null);
 });
 it('a mission\'s lock bars a gate from both sides until it is done', () => {
   const box = (x: number) => ({ min: { x, y: 0, z: 0 }, max: { x: x + 10, y: 5, z: 10 } }), at = { x: 10, y: 0, z: 5 }, way = { at, facing: 0, wide: 3, high: 3 }, card = (id: string, x: number, more: object) => ({ id, name: id, open: true as const, box: box(x), spots: {}, ...more });
