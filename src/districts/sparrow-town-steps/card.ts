@@ -14,8 +14,8 @@ export const card: Card = {
   walk: [{ min: { x: 187, y: 67, z: 176 }, max: { x: 203, y: 107, z: 189.6 } }],
   ways: [
     way(189.3, 103.1, 188.6, 0, 2.4, JOINS[0]), way(189.3, 86.9, 188.4, 0, 2.4, JOINS[1]),
-    // up to the lit half, by the flight that begins at the upper landing; and the two landings' open north sides
-    way(195.3, 104, 182, E, 2.9, 'east-stairs', 3.4), way(190.2, 104, 175.9, N, 5, 'drowned-market'), way(190.2, 84, 175.9, N, 5, 'north-of-the-steps'),
+    // up to the bird market, by the flight that begins at the upper landing; and the two landings' open north sides
+    way(195.3, 104, 182, E, 2.9, 'bird-market', 3.4), way(190.2, 104, 175.9, N, 5, 'drowned-market'), way(190.2, 84, 175.9, N, 5, 'north-of-the-steps'),
     // the storey at y 76, where nobody has built, and the last flight down to the foot
     way(192.5, 76.1, 188.2, 0, 1.8, 'under-the-dark-stair'), way(198.6, 67.3, 181.3, -E, 2.9, 'market-bank', 3),
   ],

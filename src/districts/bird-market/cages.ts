@@ -13,7 +13,7 @@ import { BRIDGE, CONTEST, LEDGE, over, rim, STAIR, Y } from './where';
 type RGB = readonly [number, number, number];
 const flat = (r: number, g: number, b: number, glow = 0): Paint => ({ scan: 'plain', tint: [r, g, b], wet: .2, ...(glow && { glow }) }), CANE = flat(.34, .19, .07), DARK = flat(.035, .024, .016), IRON: Paint = { scan: 'metal-flaking', tint: [.55, .46, .4], wet: .7, grime: .9 }, SHADE: Paint = { scan: 'paving-slabs', tint: [.3, .25, .22], wet: .4, grime: .5 };
 /** what burns in them: gold over the way, jade in the arcade, here and there a rose one */
-const AMBER: RGB = [1, .36, .045], HONEY: RGB = [1, .47, .09], JADE: RGB = [.12, .85, .45], ROSE: RGB = [1, .24, .16], FEATHERS: readonly RGB[] = [[.78, .52, .03], [.2, .5, .05], [.62, .16, .04], [.1, .32, .5]];
+const AMBER: RGB = [1, .36, .045], HONEY: RGB = [1, .47, .09], JADE: RGB = [.12, .85, .45], ROSE: RGB = [1, .24, .16], FEATHERS: readonly RGB[] = [[.42, .24, .02], [.09, .2, .03], [.32, .07, .025], [.05, .14, .24]];
 /** A round cage under its hook, `r` wide to its bars; `lit`: what burns in it, else one sees its bird. `cord`: how far it hangs down */
 function cage(s: Shape, [x, y, z]: V3, r: number, cord: number, lit: RGB | null, seed: number): void {
   const high = r * 2.3, foot = y - cord - high, belly = high * .6, great = r > .4, n = great ? 18 : 11, t = great ? .017 : .008, bar = lit ? DARK : CANE; if (cord > .05) s.tube([[x, y, z], [x, foot + high, z]], .006, DARK, 3);
@@ -45,7 +45,7 @@ function arcade(s: Shape): void {
 }
 /** The contest: two bars on red posts, five birds on each, a ribbon in its owner's colour under every cage, and the judges' table before them */
 function contest(s: Shape): void {
-  const { x: rows, z0, z1, up } = CONTEST, RIBBONS: readonly RGB[] = [[.7, .05, .04], [.05, .2, .5], [.75, .45, .04], [.04, .35, .2], [.5, .08, .35]];
+  const { x: rows, z0, z1, up } = CONTEST, RIBBONS: readonly RGB[] = [[.36, .02, .016], [.025, .08, .22], [.36, .18, .016], [.02, .15, .08], [.22, .03, .14]];
   for (const [k, x] of rows.entries()) {
     for (const z of [z0, (z0 + z1) / 2, z1]) { s.box([x - .06, Y, z - .06], [x + .06, Y + up + .35, z + .06], RED); s.box([x - .3, Y, z - .16], [x + .3, Y + .14, z + .16], KERB, { bevel: .02, skip: 'y' }); s.box([x - .09, Y + up + .35, z - .09], [x + .09, Y + up + .43, z + .09], GOLD); }
     s.box([x - .045, Y + up + .1, z0 - .4], [x + .045, Y + up + .2, z1 + .4], RED);

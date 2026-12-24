@@ -1,0 +1,1 @@
+Made from: the city's own homes and stair, computed by tools/zone/station-road.mjs (east-stairs) out of the city's file; no model and no picture from outside
