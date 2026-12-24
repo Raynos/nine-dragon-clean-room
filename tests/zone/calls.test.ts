@@ -19,6 +19,7 @@ it('calls once and then rests, and not while somebody of the story speaks', asyn
   vi.spyOn(Math, 'random').mockReturnValue(0); let hears = (_e: object): void => {}; const foe = { id: 0, den: 'd', alive: true, awake: true, kind: { id: 'cleaver_boy' }, rank: 'common', pos: { x: 3, y: 0, z: 0 } }, game = { saying: 'm2/a.b' as string | null, line: null, hero: { pos: { x: 0, y: 0, z: 0 } } };
   const run = part.begin({ audio: { into: () => ({ ctx: {}, to: {} }) }, game, fight: { foes: [foe], fighter: { maxHp: 100 }, on: (f: (e: object) => void) => { hears = f; return () => {}; } } } as never)!;
   hears({ type: 'wake', den: 'd' }); await new Promise((r) => { setTimeout(r, 50); }); expect(asked).toEqual([]);
+  run.tick!(.1); await vi.waitFor(() => { expect(asked, 'the list, and no call').toEqual([callOf('hard', 'sees', 0)]); }, 20000); asked.length = 0;
   game.saying = null; hears({ type: 'wake', den: 'd' }); hears({ type: 'called', foe }); await vi.waitFor(() => { expect(asked.length).toBe(1); }, 20000); expect(asked[0]).toMatch(/^gangs\/hard\.sees-/);
   run.tick!(3); hears({ type: 'called', foe }); run.tick!(1); hears({ type: 'called', foe }); await vi.waitFor(() => { expect(asked.length).toBe(2); }); vi.restoreAllMocks(); run.end?.();
 }, 30000);
