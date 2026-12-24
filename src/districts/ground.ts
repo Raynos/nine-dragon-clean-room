@@ -34,7 +34,7 @@ export const TERRITORY: Readonly<Record<string, readonly Box[]>> = {
   'white-wards': [box(-70, 70, 262, 410, -215, -200), box(-70, 70, 248, 410, -200, -108)],
   'goodnight-bridge': [box(-100, 104, 320, 410, -108, -40), box(104, 205, 320, 385, -95, -40)],
   'four-towers': [box(104, 205, 320, 385, -250, -95), box(70, 104, 320, 385, -250, -108), box(70, 155, 385, 470, -250, -108), box(104, 155, 385, 470, -108, -60)],
-  'kite-roofs': [box(155, 205, 385, 500, -250, 10)],
+  'kite-roofs': [box(155, 205, 385, 500, -250, 10), /* where the cut kites come down, and the long bridge from there */ box(205, 233, 322, 350, -71, 40), box(167, 205, 322, 350, -40, 82)],
   'cloud-gardens': [box(205, 250, 385, 500, -250, 30)],
   'engine-row': [box(-250, -110, 395, 500, -250, -60)],
 };
