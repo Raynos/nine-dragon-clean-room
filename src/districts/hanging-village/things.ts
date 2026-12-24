@@ -21,7 +21,7 @@ export const PUTS: readonly Put[] = [
   ['work', 'rope-coil', [-175.05, P, -117.95], 20], ['path', 'rope-coil', [-174.05, P, -131.5], 200], ['path', 'hemp-bale', [-174, P, -130.35], 90],
   // under the floors, beside the hanging walk and never over its boards
   ['under', 'hand-winch', [-175.35, U, -108.9], 90], ['under', 'food-safe', [-175.1, U, -114.1], 90], ['under', 'food-safe', [-176.45, U, -98.2], 90],
-  ...[-110.7, -106.7, -100.2].map((z, i): Put => ['under', 'pulley-block', [[-173.2, -173.55, -174.35][i]!, U, z], 90]), ['under', 'carry-basket', [-173.03, U - .5, -112.9], 0],
+  ...[-110.7, -106.7, -100.2].map((z, i): Put => ['under', 'pulley-block', [[-173.2, -173.55, -174.35][i]!, U, z], 90]), ['under', 'carry-basket', [-172.58, U - .5, -112.9], 0],
   // under the eaves of two houses
   ['path', 'dried-fish-bar', [-174.35, P + EAVES, -103.2], 90], ['upper', 'dried-fish-bar', [-174, floorOf(1) + .03 + EAVES, -115.2], 90],
   // the kitchen at the head of the stair: two flames, a kettle, fish under the roof, water behind

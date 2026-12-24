@@ -13,7 +13,7 @@ function onto(row: number, z: number): Hook {
 }
 /** on a chain under the front beam, over the boards that hang there */
 function under(z: number): Hook {
-  const b = BOARDS.find((q) => z >= q.from && z <= q.to)!; return { id: `under-${Math.round(-z)}`, at: [b.front - .08, BELOW + 2, z], turn: WEST, floor: BELOW, in: b.deep / 2 - .08, hangs: true };
+  const b = BOARDS.find((q) => z >= q.from && z <= q.to)!; return { id: `under-${Math.round(-z)}`, at: [b.hung - .08, BELOW + 2, z], turn: WEST, floor: BELOW, in: (b.hung - b.front + b.deep) / 2 - .08, hangs: true };
 }
 /** on to a gallery of the second street */
 function gallery(id: string, along: number): Hook { const h = SECOND.find((q) => q.id === id)!, floor = topOf(h); return { id: `second-${id}`, at: [h.x + h.edge! + OUT, floor + 1.35, h.z - along], turn: WEST, floor, in: OUT + .8 }; }

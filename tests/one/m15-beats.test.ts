@@ -4,7 +4,8 @@ import type { Beat, Cue, Playing } from '../../pages/one/types';
 import { M } from '../../src/metrics';
 import { PALACE } from '../../src/one/m15/palace';
 import { WAY } from '../../src/one/m15/path';
-import { ANCHOR, UNDER } from '../../src/one/m15/under';
+import { ALONG, ANCHOR, nextAlong, UNDER } from '../../src/one/m15/under';
+import { BOARDS } from '../../src/districts/hanging-village/below';
 import { type SzeFight, SZE } from '../../src/one/m15/sze';
 import { type Bare, open } from './m12-bare';
 import { mission } from './m15-places';
@@ -28,6 +29,14 @@ it('square: they make room for him, and the boy brings the card to where he stan
 it('under: along the boards from one end to the other, and whoever falls off them begins them again', async () => {
   const { g, p } = await begin('under', 'under'); plays(g, p, 3, () => walks(g, UNDER.to.x, UNDER.to.z)); g.hero.teleport({ ...g.hero.pos, y: UNDER.gone - 1 }, 0); plays(g, p, 0.1, () => { /* he falls */ }); expect(Math.hypot(g.hero.pos.x - UNDER.from.x, g.hero.pos.z - UNDER.from.z)).toBeLessThan(1);
   expect(plays(g, p, 40, () => walks(g, UNDER.to.x, UNDER.to.z + 1))).toBe('done'); p.stop();
+});
+it('under: whoever follows the mark stays on the boards, also with a thumb that is 8 degrees off', () => {
+  // (the ends of the struts over them, at the height of his chest, as the built city has them, and half of him)
+  const struts = [[-174.02, -113.52], [-174.23, -111.75], [-174.4, -106.96], [-174.71, -105.42], [-174.86, -102.22], [-175.36, -99.9]].map(([x, z]) => [x! + 0.3, z! - 0.47, z! + 0.47] as const), hits = (x: number, z: number): boolean => struts.some(([to, a, b]) => x < to && z > a && z < b);
+  const on = (x: number, z: number): boolean => !hits(x, z) && BOARDS.some((b) => z >= b.from && z <= b.to && x <= b.front - 0.1 && x >= b.front - b.deep + 0.1);
+  for (const off of [-0.14, 0, 0.14]) { let { x, z } = UNDER.from as { x: number; z: number }, k = 0, t = 0; const y = UNDER.to.y, off_: string[] = [];
+    for (; z < UNDER.to.z && t < 900; t++) { const p = ALONG[(k = nextAlong(k, { x, y, z }))] ?? UNDER.to, way = Math.atan2(p.x - x, p.z + (p === UNDER.to ? 0.6 : 0) - z) + off; x += (Math.sin(way) * 6) / 60; z += (Math.cos(way) * 6) / 60; if (!on(x, z)) off_.push(`${x.toFixed(2)} ${z.toFixed(2)}`); }
+    expect(off_, `${off}`).toEqual([]); expect(z).toBeGreaterThan(UNDER.to.z); }
 });
 it('anchor: he catches the tail, winds, and the ratchet keeps what he has won; too slow, and it is over the lip', async () => {
   const { g, p } = await begin('anchor', 'anchor'), q = p as Playing & { wound(): number; tail(): { x: number; z: number } }; let let_go = 0, kept = 0;

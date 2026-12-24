@@ -9,7 +9,7 @@ import type { GangRole } from '../../hero/gang';
 import type { HeroState } from '../../hero/state';
 import { M } from '../../metrics';
 import { says } from '../cabin';
-import { BELOW, BOARDS } from '../../districts/hanging-village/below';
+import { BELOW } from '../../districts/hanging-village/below';
 import { flat, once } from '../m2/talks';
 import type { Set4 } from '../../look/hall/build';
 import { PUBLIC } from '../m4/folk';
@@ -22,8 +22,11 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 export const TOP = 26 * 0.34;
 /** the boards he runs along in the city (src/districts/hanging-village/below.ts): from one end to the other, and lower than that he has fallen off them */
 export const UNDER = { from: { x: -173.9, y: BELOW + 0.05, z: -116.4 }, to: { x: -175.4, y: BELOW, z: -95.6 }, gone: BELOW - 2.4 } as const;
-/** the way along them, at the side of the drop: struts of the houses stand at the rock's. Each piece hangs further back than the one before */
-export const ALONG: readonly Vec[] = BOARDS.slice(0, -1).filter((b) => b.deep < 1.5).map((b) => ({ x: b.front - 0.42, y: BELOW, z: b.to - 0.3 }));
+/** The way along them, between the drop and the struts that stand across them at the height of his chest; each piece hangs further back than the one before. (A straight line to the end led
+ *  over the corner of the last one: by keys he scraped past it, and by thumb he fell there again and again for 200 s, 24 December 2026) */
+export const ALONG: readonly Vec[] = [[-173.35, -113.5], [-173.6, -111.7], [-173.75, -107], [-174.05, -105.4], [-174.15, -102.2], [-174.5, -99.9]].map(([x, z]) => ({ x: x!, y: BELOW, z: z! }));
+/** which of them he goes to next, if it was the `k`th: he has been there, or he is past it */
+export const nextAlong = (k: number, at: Vec): number => { let n = k; for (let p = ALONG[n]; p && (Math.hypot(at.x - p.x, at.z - p.z) < 0.4 || at.z > p.z + 0.45); p = ALONG[++n]); return n; };
 export const ANCHOR = {
   /** the drums, one beside the other, back from the lip, where the city's rock lets them stand */ drums: [-35, -47, -53, -17], x: -6.5, r: 1.15, /** which one's rope parts */ first: 1,
   /** the crank of that drum, and where each of the two stands at it */ crank: V(-6.5, TOP + 1.05, -45.55), his: V(-5.75, TOP, -45.2), other: V(-7.25, TOP, -45.2),
@@ -83,10 +86,10 @@ export const saws = once((game: Game) => { const s = new Standing(game.scene, YO
 
 /** Six inches over his head: radios, frying, somebody singing a baby to sleep. And the saw */
 export const beams: Beat = ({ game, fresh }) => {
-  if (fresh || Math.hypot(game.hero.pos.x - UNDER.from.x, game.hero.pos.z - UNDER.from.z) > 3 || Math.abs(game.hero.pos.y - UNDER.from.y) > 2) game.put({ at: { ...UNDER.from }, facing: 0 }); let t = 0; const { hero } = game;
+  if (fresh || Math.hypot(game.hero.pos.x - UNDER.from.x, game.hero.pos.z - UNDER.from.z) > 3 || Math.abs(game.hero.pos.y - UNDER.from.y) > 2) game.put({ at: { ...UNDER.from }, facing: 0 }); let t = 0, k = 0; const { hero } = game;
   return {
-    hands: 'walk', get to() { return ALONG.find((p) => p.z > hero.pos.z + 0.5) ?? UNDER.to; },
-    tick(dt: number) { const was = t; t += dt; if (Math.floor(t / 0.9) !== Math.floor(was / 0.9)) game.sound('step_stone', { x: hero.pos.x - 3, y: hero.pos.y + 9, z: hero.pos.z }); if (hero.pos.y < UNDER.gone) game.put({ at: { ...UNDER.from }, facing: 0 }); return hero.pos.z > UNDER.to.z ? 'done' : 'on'; }, stop() { /* nothing of his stays */ },
+    hands: 'walk', get to() { return ALONG[k] ?? UNDER.to; },
+    tick(dt: number) { const was = t; t += dt; if (Math.floor(t / 0.9) !== Math.floor(was / 0.9)) game.sound('step_stone', { x: hero.pos.x - 3, y: hero.pos.y + 9, z: hero.pos.z }); if (hero.pos.y < UNDER.gone) { k = 0; game.put({ at: { ...UNDER.from }, facing: 0 }); } k = nextAlong(k, hero.pos); return hero.pos.z > UNDER.to.z ? 'done' : 'on'; }, stop() { /* nothing of his stays */ },
   } satisfies Goes;
 };
 
