@@ -479,3 +479,9 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The free yard under Red Door is the theatre's painters' yard** (decided for the owner by their stand-in): what
   the theatre has played comes down there and is painted over. A stage with a painted sea, a painted palace over
   the way in, a paper moon as its lamp. Nobody fights there, and no new story words.
+- **West of the Foundry's round tower live its workers** (decided for the owner by their stand-in): a canteen under
+  a furnace with three chimneys, a ladle on a crane over the yard, two lanes of houses and a square by the iron gate
+  to the slag. The light there comes from the fire, only a few lanterns hang. When the whistle blows, one shift
+  leaves the tables and another comes in through the gate. Nobody fights there, and no new story words.
+- **What one sees from afar and always** has a look of its own (`src/zone/city/skyline.ts`): so far the Foundry's
+  chimneys and their smoke. It stays small, as every picture pays for it.
