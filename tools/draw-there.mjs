@@ -16,7 +16,8 @@ import privacy from './ship/checks/private.mjs';
 
 const MOST = 3, RUNS = 'repos/{owner}/{repo}/actions/runs', run = promisify(execFile), rest = (s) => new Promise((done) => { setTimeout(done, s * 1000); });
 const gh = async (...args) => (await run('gh', args, { cwd: resolve(import.meta.dirname, '..'), maxBuffer: 1 << 28 })).stdout.trim();
-/** GitHub may not answer once: that ends nothing */ const asks = async (...args) => { for (let i = 0; ; i++) try { return await gh(...args); } catch (e) { if (i === 4) throw e; await rest(15); } };
+/** GitHub may not answer once: that ends nothing. Nor does it that all of us together have asked too often: that is over within the hour */
+const asks = async (...args) => { for (let i = 0, full = 0; ; i++) try { return await gh(...args); } catch (e) { if (/rate limit/i.test(`${e.stderr ?? ''} ${e.message}`) && full++ < 40) { i--; await rest(90 + 30 * Math.random()); continue; } if (i === 4) throw e; await rest(15); } };
 
 /** The wish as GitHub gets it, and where its pictures go here; or why it has to be taken here. Everybody can read it there: nothing of this Mac may be in it. `address`: its page's, whole, `port` that of the server for everybody, `js`: may a script of his own go */
 export function thereOf(wish, address, port, js = false) {
@@ -41,7 +42,7 @@ export async function roomThere() {
 export async function drawsThere({ wish, files }, commit = 'main') {
   const sha = await asks('api', `repos/{owner}/{repo}/commits/${commit}`, '--jq', '.sha'), is = sealed(wish), url = await gh('workflow', 'run', 'draw.yml', '-f', `wish=${is.wish}`, '-f', `checked=${is.checked}`, '-f', `commit=${sha}`), id = url.split('/').at(-1); if (!/^\d+$/.test(id)) throw new Error('gh does not say which run it is');
   console.log(`GitHub draws it, from ${sha.slice(0, 8)} on main (what is not pushed is not in it): ${url}`); await rest(15);
-  let job; do { await rest(20); [job] = JSON.parse(await asks('api', `${RUNS}/${id}/jobs`)).jobs; } while (job?.status !== 'completed');
+  let job; do { await rest(45); [job] = JSON.parse(await asks('api', `${RUNS}/${id}/jobs`)).jobs; } while (job?.status !== 'completed');
   const said = (await asks('api', '--allow-escape-sequences', `repos/{owner}/{repo}/actions/jobs/${job.id}/logs`)).split('\n').map((l) => l.replace(/^\S+Z /, '')).filter((l) => /^ *\d+\.\d |^##\[error\](?!Process)/.test(l)); if (job.conclusion !== 'success') throw new Error(`GitHub did not manage it (${job.conclusion}): ${said.slice(-3).join(' | ') || 'it did not come to the pictures'}`);
   const box = mkdtempSync(join(tmpdir(), 'nine-dragon-drawn-')); try {
     await asks('run', 'download', id, '-n', 'pictures', '-D', box);
