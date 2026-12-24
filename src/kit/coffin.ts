@@ -162,7 +162,7 @@ export class Coffin {
   }
   private roofOver(high: number): boolean {
     const s = Math.sin(this.yaw), c = Math.cos(this.yaw), L = K.coffinLong, h = this.heights;
-    for (let i = 0; i <= 4; i++) { const b = (i / 4) * (L + 0.3) - 0.15, y = lerp((h[0] + h[1]) / 2, (h[2] + h[3]) / 2, i / 4); if (this.place.phys.cast(this.x - s * b, y + 0.9, this.z - c * b, 0, 1, 0, high + K.coffinTall - 0.82)) return true; }
+    /* (closer together than any beam is thick: one between two looks knocked it down) */ const n = Math.ceil((L + 0.3) / 0.15); for (let i = 0; i <= n; i++) { const b = (i / n) * (L + 0.3) - 0.15, y = lerp((h[0] + h[1]) / 2, (h[2] + h[3]) / 2, i / n); if (this.place.phys.cast(this.x - s * b, y + 0.9, this.z - c * b, 0, 1, 0, high + K.coffinTall - 0.82)) return true; }
     return false;
   }
 }

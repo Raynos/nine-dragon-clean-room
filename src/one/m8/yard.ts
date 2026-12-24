@@ -1,24 +1,26 @@
 // The temple courtyard of the eighth mission, where Brother Shek stands in the way: a walled yard of wet stone under one great dish of burning incense coils,
-// a trough with a pipe at its upper end, the hall behind it, and chained gates at the lower. A place of its own till Temple Street (D9) has it.
+// a trough with a pipe at its upper end, the hall behind it, and chained gates at the lower. It lies behind the southern gate of Temple Street (where.ts, closed.ts).
 //
 // Metres, y up. He comes from +z and looks to -z, at the hall.
 import * as THREE from 'three/webgpu';
-import type { BuildPlace, Mark } from '../../../pages/one/types';
+import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { steamMesh, type Steam } from '../../look/parts/steam';
 import { dice } from '../../look/stand/street';
-import { float, mx_noise_float, positionWorld } from 'three/tsl';
+import { float, mx_noise_float, positionLocal } from 'three/tsl';
 import { uniform, vec3 } from '../../look/tsl';
 import { Set4 } from '../../look/hall/build';
 import { signShape } from '../../look/doors/fronts';
 import { P, type Paint } from '../../look/hall/paints';
+import { Glow, type Built } from './closed';
+import { YARD_AT } from './where';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });
 /** half the yard's width and length; where he stands, his trough, its pipe, and where a sword may come down */
 export const YARD = { hx: 8.4, hz: 9.4, at: V(0, 0, -1.6), trough: V(0, 0, -6.9), pipe: V(2.25, 0, -7.55), spots: [V(-6, 0, 5.4), V(6, 0, 5.4), V(-6.6, 0, -2.4), V(6.6, 0, -2.4)] } as const;
-/** the fire of the coil that comes down: it stands there from the first picture on, dark (src/look/light/same-lamps.ts) */
+/** the fire of the coil that comes down: it is there from the first picture on, dark */
 export const FIRE = 'the fire of the coil';
-const fire = (): THREE.PointLight => { const l = new THREE.PointLight(0xff8038, 0, 9, 1.6); l.name = FIRE; l.castShadow = false; return l; };
+const fire = (): Glow => new Glow(FIRE, [1, 0.42, 0.16]);
 /** the smoke of stage three: how much light there is to see it by, 0 none of it, and its clock */
 export const SMOKE = { mesh: null as THREE.Object3D | null, light: { value: 0 }, time: { value: 0 }, high: { value: 0 } };
 /** the one that comes down burning, by name; and the water in the trough */
@@ -72,14 +74,15 @@ function stairWall(s: Set4): void {
 const flat3 = (tint: [number, number, number]): Paint => ({ scan: 'plain', tint, wet: 0 });
 /** the slab itself, and the light that comes up from the river when it is gone: there from the first picture, and dark */
 function behind(): THREE.Object3D[] {
-  const { half: h, y, high, z } = DOOR, stone = new THREE.MeshStandardNodeMaterial({ roughness: 0.92 }), p: any = positionWorld, slab = new THREE.Mesh(new THREE.BoxGeometry(2 * h, high - y, 0.3), stone), cold = new THREE.PointLight(0x86b4cc, 0, 9, 1.5);
+  const { half: h, y, high, z } = DOOR, stone = new THREE.MeshStandardNodeMaterial({ roughness: 0.92 }), p: any = positionLocal, slab = new THREE.Mesh(new THREE.BoxGeometry(2 * h, high - y, 0.3), stone), cold = new Glow(DOOR.cold, [0.5, 0.72, 0.85]);
   // (the wall's own grey, with its stains: nobody sees a door before it moves)
   (stone as any).colorNode = vec3(0.105, 0.098, 0.088).mul(float(0.95).add(mx_noise_float(p.mul(1.7) as any).mul(0.45)).add(mx_noise_float(p.mul(9) as any).mul(0.16)));
-  slab.position.set(0, (y + high) / 2, z - 0.17); slab.castShadow = slab.receiveShadow = true; slab.name = DOOR.slab; cold.position.set(0, 1.7, z - 1.7); cold.castShadow = false; cold.name = DOOR.cold; return [slab, cold];
+  slab.position.set(0, (y + high) / 2, z - 0.17); slab.castShadow = slab.receiveShadow = true; slab.name = DOOR.slab; cold.position.set(0, 1.7, z - 1.7); return [slab, cold];
 }
 
-export const yard: BuildPlace = async () => {
-  const s = new Set4(), { shape } = s, r = dice(88), { hx, hz } = YARD, RED: Paint = { scan: 'plaster-mossy', tint: [0.62, 0.17, 0.12], wet: 0.25, grime: 0.7 }, GOLD: Paint = { scan: 'plain', tint: [0.62, 0.38, 0.1], metal: 1, wet: 0.6 }, WARM = [1, 0.6, 0.28] as const;
+/** all of it: what is drawn and solid goes into `s` */
+export function yard(s: Set4, out: (x: number, y: number, z: number) => [number, number, number] = (x, y, z) => [x, y, z]): Built {
+  const { shape } = s, r = dice(88), { hx, hz } = YARD, RED: Paint = { scan: 'plaster-mossy', tint: [0.62, 0.17, 0.12], wet: 0.25, grime: 0.7 }, GOLD: Paint = { scan: 'plain', tint: [0.62, 0.38, 0.1], metal: 1, wet: 0.6 }, WARM = [1, 0.6, 0.28] as const;
   // the stones, falling to a gutter that he can only see; walls all round, tiles along their tops
   s.floor(-hx, hx, 0, -hz, hz, P.wetPaving, 0.6, { wet: true }); for (const side of [-1, 1]) shape.box([side * (hx - 0.55) - 0.12, 0, -hz], [side * (hx - 0.55) + 0.12, 0.006, hz], { ...P.stone, tint: [0.2, 0.21, 0.22] });
   const cap = (x0: number, x1: number, y: number, z0: number, z1: number): void => shape.box([x0, y, z0], [x1, y + 0.16, z1], P.tiles, { bevel: 0.05 });
@@ -133,11 +136,17 @@ export const yard: BuildPlace = async () => {
   // water, a floor of its own that lies still; and the smoke: a little always, off the coils, and all of it for the end
   const water = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.42).rotateX(-Math.PI / 2), new THREE.MeshStandardNodeMaterial({ color: 0x0b1210, roughness: 0.06, metalness: 0.2 })); water.position.set(0, 0.5, (z0 + z1) / 2); water.name = WATER;
   const little: Steam[] = [...[[-3, 4.4, -3], [2.6, 4.6, 0.4], [-1.4, 4.2, 4], [4.6, 5, -5], [-5.6, 4.6, 1.2], [5.4, 4.4, 4.6]].map(([x, y, z]): Steam => ({ at: [x, y, z], high: 3, wide: 0.8, thick: 0.5 })), { at: [hx - 0.62, 0.95, -4.9], high: 2.6, wide: 0.35, thick: 0.6 }], much: Steam[] = []; for (let i = 0; i < 15; i++) { const a = i * 2.39996, d = Math.sqrt((i + 0.5) / 15) * 7.6; much.push({ at: [Math.cos(a) * d, 0, Math.sin(a) * d], high: 3.1, wide: 2.3, thick: 0.4 }); }
-  const noise = clouds(), wisps = steamMesh(little, shape.lamps, noise), light = uniform(0), smoke = steamMesh(much, shape.lamps, noise, () => vec3(0.05, 0.047, 0.043)); SMOKE.light = light; SMOKE.time = smoke.time; SMOKE.high = wisps.time; smoke.mesh.name = 'the smoke'; SMOKE.mesh = smoke.mesh;
+  const inCity = (all: Steam[]): Steam[] => all.map((q) => ({ ...q, at: out(...q.at as [number, number, number]) })), lamps = shape.lamps.map((l) => ({ ...l, at: out(...l.at as [number, number, number]) }));
+  const noise = clouds(), wisps = steamMesh(inCity(little), lamps, noise), light = uniform(0), smoke = steamMesh(inCity(much), lamps, noise, () => vec3(0.05, 0.047, 0.043)); SMOKE.light = light; SMOKE.time = smoke.time; SMOKE.high = wisps.time; smoke.mesh.name = 'the smoke'; SMOKE.mesh = smoke.mesh;
   // (without light it would be black and still stand there: it has to thin out as well)
   { const m = smoke.mesh.material as any; m.opacityNode = m.opacityNode.mul(light); }
-  return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [...coils(), water, wisps.mesh, smoke.mesh, fire(), ...behind()], wet: 0.012, lights: { clock: 18.35, bearing: 292, open: 1, faces: 1.1 },
-    marks: { start: mark(0, 0, 5.6), after: mark(0.7, 0, -4.7), wall: { at: V(1.15, DOOR.y, DOOR.z + 0.75), facing: -Math.PI / 2 }, end: { at: V(0, DOOR.y, DOOR.z + 0.95), facing: Math.PI }, shek: { at: YARD.at, facing: 0 }, trough: { at: YARD.trough, facing: Math.PI } }, box: { min: V(-hx, -0.5, -hz), max: V(hx, 2, hz) },
-  };
-};
+  return { things: [...coils(), water, fire(), ...behind()], city: [wisps.mesh, smoke.mesh], lamps: shape.lamps };
+}
+const { hx, hz } = YARD;
+export const MARKS: Readonly<Record<string, Mark>> = { start: mark(0, 0, 5.6), after: mark(0.7, 0, -4.7), wall: { at: V(1.15, DOOR.y, DOOR.z + 0.75), facing: -Math.PI / 2 }, end: { at: V(0, DOOR.y, DOOR.z + 0.95), facing: Math.PI }, shek: { at: YARD.at, facing: 0 }, trough: { at: YARD.trough, facing: Math.PI } };
+/** where he may be: the yard, the hall behind it and the first step of the stair */ export const BOX = { min: V(-hx, -1, DOOR.z - 1), max: V(hx, 9, hz) } as const;
+/** and where those walk who fight in it */ export const WAYS = { min: V(-hx, -0.5, -hz), max: V(hx, 2, hz) } as const;
+/** dusk under the coils: a little of the sky, red from above by what burns there, and the last sun over the western wall */
+export const AIR = { sky: [0.42, 0.3, 0.24], ground: [0.1, 0.065, 0.05] } as const, SKY = [[0.62, 0.27, 0.14], [0.13, 0.13, 0.2], [0.035, 0.045, 0.085]] as const;
+/** the yard's own z of a point that a shader knows in the city's metres */
+export const zOf = (p: { x: unknown; z: unknown }): unknown => { const { at, out } = YARD_AT, s = Math.sin(out), c = Math.cos(out); return (p.x as { sub(n: number): { mul(n: number): { add(m: unknown): unknown } } }).sub(at.x).mul(s).add((p.z as { sub(n: number): { mul(n: number): unknown } }).sub(at.z).mul(c)); };

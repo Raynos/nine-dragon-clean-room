@@ -1,5 +1,6 @@
 // The line of guards before the coffin: he forbids it, Shek answers, the helmets come off, and the lane is free before the coffin is there.
 import * as THREE from 'three/webgpu';
+import { MID, TOP, UP } from '../../src/one/m8/where';
 import { expect, it } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import { HALT, Line, high } from '../../src/one/m8/guards';
@@ -25,4 +26,4 @@ it('has the horn at his mouth as he shouts', () => {
   walks(K.coffinPace, 24, (l) => { if (seen || l.t < 1.2) return; for (let i = 0; i < 90; i++) l.officer.draw?.(1 / 60); l.draw(); const { sockets, group } = l.officer.body; group.updateMatrixWorld(true); const horn = sockets.gripR.getObjectByName('the loudhailer')!; horn.getWorldPosition(at); sockets.head.getWorldPosition(head); horn.getWorldDirection(way); seen = `${(at.y - head.y).toFixed(2)} ${(head.x - at.x).toFixed(2)} ${(at.z - head.z).toFixed(2)} looks ${way.x.toFixed(2)}`; });
   console.log('GUARDS the horn against his head: up, before, aside', seen); expect(way.x).toBeLessThan(-0.95); expect(Math.abs(at.y - head.y)).toBeLessThan(0.3); expect(head.x - at.x).toBeGreaterThan(0.08);
 });
-it('leaves nothing behind, and stands on the steps', () => { const { game, line } = walks(1, 5); line.stop(); expect(game.extras.size).toBe(0); expect(game.scene.children.length).toBe(0); expect(high(0, 5)).toBe(0); expect(high(LANE.guards, -11.3)).toBeCloseTo(1.02); expect(HALT.ho).toBeGreaterThan(HALT.answers); });
+it('leaves nothing behind, and stands on the steps', () => { const { game, line } = walks(1, 5); line.stop(); expect(game.extras.size).toBe(0); expect(game.scene.children.length).toBe(0); expect(high(0, MID)).toBeCloseTo(UP); expect(high(0, MID + 20)).toBeCloseTo(TOP); expect(high(LANE.guards, -11.3)).toBeCloseTo(1.02); expect(HALT.ho).toBeGreaterThan(HALT.answers); });

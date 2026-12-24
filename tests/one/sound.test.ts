@@ -65,7 +65,7 @@ describe('missions 2 to 6', () => {
     const known = new Set(beats.flatMap((b) => [b.id, b.place])); for (const key of Object.keys(BEDS[id])) expect(known, key).toContain(key);
     for (const b of beats) { const one = new OneSound(quiet() as never); one.at(id, b.id, b.place); expect(Object.values(one.want).some((v) => v > 0), b.id).toBe(true); }
   });
-  it.each(['m12', 'm14', 'm16', 'm18'])('nor is %s, by place or by beat alone', (id) => { // (m8 joins them with its move into the city: until then it has no beats.ts)
+  it.each(['m8', 'm12', 'm14', 'm16', 'm18'])('nor is %s, by place or by beat alone', (id) => {
     // (read, not opened: their beats bring the whole play with them. m12, m14 and m16 tell the city no place: src/one/stories/city/{the-first-station,left-arm,their-windows}.ts)
     const text = readFileSync(new URL(`../../src/one/${id}/beats.ts`, import.meta.url), 'utf8'), beats = [...text.slice(text.indexOf(`export const ${id.toUpperCase()} = [`)).matchAll(/\{ id: '([\w-]+)', place: '([\w-]+)'/g)], known = new Set(beats.flatMap(([, beat, place]) => [beat, place]));
     expect(beats.length).toBeGreaterThan(7); for (const key of Object.keys(BEDS[id])) expect(known, key).toContain(key);

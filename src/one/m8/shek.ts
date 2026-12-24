@@ -7,6 +7,7 @@
 //   Three  a coil comes down burning, and the strap comes out of the ash. One Wrap ends it.
 //
 //   const shek = new ShekFight(fight, { tries, trough, pipe, spots });     shek.tick() once a tick, after the fight's own;  shek.state: 'on', 'won', 'lost'
+import type { Nav } from '../../foes/nav';
 import type { Look } from '../../actors/mover';
 import type { Tell } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
@@ -59,7 +60,7 @@ export type ShekEvent =
 export interface ShekSetup {
   /** how often he has lost to him */ tries?: number; level?: number;
   /** where he stands at first; the trough (he stands before it), the pipe that feeds it; and where in the yard a sword may come down */ at: Vec; trough: Vec; pipe: Vec; spots: readonly Vec[];
-  on?: (e: ShekEvent) => void;
+  on?: (e: ShekEvent) => void; /** the yard's own ways, where the city knows none */ nav?: Nav | null;
 }
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 const pick = <T>(a: readonly T[], i: number): T => a[Math.min(i, a.length - 1)];
@@ -189,8 +190,8 @@ export class ShekFight {
   constructor(readonly fight: Fight, readonly o: ShekSetup) {
     const n = o.tries ?? 0; this.ease = pick(SHEK.eases, n); this.waits = pick(SHEK.waits, n);
     const level = o.level ?? 8;
-    this.foe = fight.spawn('cleaver_boy', level, o.at, { own: kindOf({ id: 'shek', name: 'Brother Shek', attacks: this.blows(), mind: (f, b) => (this.mind = new ShekMind(f, b, this)) }), committed: true });
-    this.pipe = fight.spawn('cleaver_boy', 1, o.pipe, { own: kindOf({ id: 'pipe', name: 'Pipe', radius: 0.25, height: 1.3, speed: 0, mind: () => ({ dogged: true, stays: true, look: {}, fight: () => true, slips: () => false, last: () => true, blow: () => { this.cuts(); return { amount: 0, poise: 0, knock: 0 }; } }) }), committed: true });
+    this.foe = fight.spawn('cleaver_boy', level, o.at, { own: kindOf({ id: 'shek', name: 'Brother Shek', attacks: this.blows(), mind: (f, b) => (this.mind = new ShekMind(f, b, this)) }), committed: true, ...(o.nav ? { nav: o.nav } : {}) });
+    this.pipe = fight.spawn('cleaver_boy', 1, o.pipe, { own: kindOf({ id: 'pipe', name: 'Pipe', radius: 0.25, height: 1.3, speed: 0, mind: () => ({ dogged: true, stays: true, look: {}, fight: () => true, slips: () => false, last: () => true, blow: () => { this.cuts(); return { amount: 0, poise: 0, knock: 0 }; } }) }), committed: true, ...(o.nav ? { nav: o.nav } : {}) });
     this.pipe.staged = true; this.before = fight.moves; this.strap = new Strap(this, fight.moves); fight.moves = this.strap; this.less = new Less(fight);
     this.foe.wake(); this.pipe.wake(); this.floor();
   }

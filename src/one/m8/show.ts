@@ -16,28 +16,30 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), PI = Math.PI;
 /** from the paper-white of her sleeves to the bun: she has played this for thirty years */
 const LADY: GangRole = { ...COLD_LADY, seed: 1194, params: { ...COLD_LADY.params, age: 57, height: 1.64, build: -0.25 }, outfit: { ...COLD_LADY.outfit, coat: { ...COLD_LADY.outfit.coat!, col: [0.62, 0.57, 0.48], hem: 0.9 } } };
 /** the door that she knocks at: here it can be opened. Its far side is the street's */
-export const DOOR = { z: 9.6, near: 8.75, mat: V(0, 0, 10.25), half: 0.52, high: 2.2, slab: "Kang's door" } as const;
+export const DOOR = { z: 4.4, near: 3.55, mat: V(0, 0, 5.05), half: 0.52, high: 2.2, slab: "Kang's door" } as const;
 /** s, from when he sits: her line, the lamp out, she gets up; how fast she walks (m/s); from one knock to the next; from his question to her answer, and to the open door */
 export const SHOW = { line: 3, dark: 8.2, up: 10, pace: 0.85, first: 1.6, again: 7, answers: 2, opens: 4.4 } as const;
+/** the planks lie over the terrace's rail: how high, from where to where, and where the table stands */
+export const STAGE = { y: 1.15, front: -1.5, back: -5.4, table: -3.6 } as const;
 /** from her chair to the door: between the two chairs and Yun, then up the middle of the crowd. The height of the stage under her feet */
-const WAY: readonly Vec[] = [V(-1.06, 0.55, -3.1), V(-1.06, 0, -2), V(-1.06, 0, 0.8), V(0, 0, 1.5), V(0, 0, DOOR.near)];
-export const high = (z: number, stage: number): number => (z < -2.5 ? stage : stage * Math.max(0, 1 - (z + 2.5) / 0.45));
+const WAY: readonly Vec[] = [V(-1.06, STAGE.y, -2.1), V(-1.06, 0, -0.8), V(-1.06, 0, 0.75), V(0, 0, 1), V(0, 0, DOOR.near)];
+export const high = (z: number, stage: number): number => (z < STAGE.front ? stage : stage * Math.max(0, 1 - (z - STAGE.front) / 0.7));
 
 export interface Seats { mine: Vec; stage: number }
 /** `crowd`: the street on its stools; `sits`: what the beat does with him while he sits; `ends`: puts everything back */
 export const show = ({ game }: Parameters<Beat>[0], crowd: Crowd4, { mine, stage }: Seats, ends: () => void): Goes => {
-  const { hero, scene } = game, lady = new Standing(scene, LADY, { x: -0.95, y: stage, z: -4.6, facing: PI / 2 }); game.extras.add(lady); game.light.edge?.on(lady.body.group);
-  const slab = scene.getObjectByName(DOOR.slab), glow = scene.getObjectByName("the show's lamp"), { phys } = game.fight, shut = phys.addStatic([block(-DOOR.half, DOOR.half, 0, DOOR.high, DOOR.z - 0.04, DOOR.z + 0.04)]), eyes = V(0, 1.6, -4.6); let solid = true;
+  const { hero, scene } = game, lady = new Standing(scene, LADY, { x: -0.95, y: stage, z: STAGE.table, facing: PI / 2 }); game.extras.add(lady); game.light.edge?.on(lady.body.group);
+  const slab = scene.getObjectByName(DOOR.slab), glow = scene.getObjectByName("the show's lamp"), { phys } = game.fight, shut = phys.addStatic([block(-DOOR.half, DOOR.half, 0, DOOR.high, DOOR.z - 0.04, DOOR.z + 0.04)]), eyes = V(0, stage + 1.05, STAGE.table); let solid = true;
   let t = 0, sat = 0, up = false, told = false, line = 0, leg = -1, knocks = 0, due = 0, asked = -1, through = false, skips = false, hush: (() => void) | null = null, talks = 0;
   const says = (id: string, secs: number): void => { hush?.(); hush = game.says(`m8/show.${id}`); talks = secs; }, onMat = (): boolean => Math.abs(hero.pos.x) < 0.95 && Math.abs(hero.pos.z - DOOR.mat.z) < 0.6;
   const wants = (): boolean => { const m = (game.hand as unknown as { move: { x: number; y: number } }).move; return Math.hypot(m.x, m.y) > 0.3; };
-  crowd.sees = eyes; lady.st.mode = 'sit'; lady.st.seat = 0.46; lady.looks = () => (leg < 0 ? V(0.95, stage - 0.4, -4.6) : null); lady.speaks = () => talks > 0; if (glow) glow.visible = true;
+  crowd.sees = eyes; lady.st.mode = 'sit'; lady.st.seat = 0.46; lady.looks = () => (leg < 0 ? V(0.95, stage - 0.4, STAGE.table) : null); lady.speaks = () => talks > 0; if (glow) glow.visible = true;
   return {
     // (he may get up as soon as she has knocked, and not before: till then it is her scene)
     get hands() { return sat && !up ? 'none' as const : 'walk' as const; }, skip() { skips = true; },
     use: () => (!sat && flat(hero.pos, mine) < 1.7 ? { at: mine, word: 'Sit down', press: () => { sat = 0.01; game.sound('step_wood', mine); } } : knocks && asked < 0 && onMat() ? { at: V(0, 1.2, DOOR.z), word: 'Who is it?', press: () => { asked = 0; says('who', 1.6); } } : null),
     body: () => (sat && !up ? { pos: V(mine.x, 0, mine.z + 0.02), facing: PI, vel: V(0, 0, 0), grounded: true, mode: 'sit', seat: 0.46, armed: false } : null),
-    lens: () => { if (!sat || up) return null; const a = game.camera.aspect; if (leg < 3) return shot(V(0.05, 1.55, 2.4), V(-0.1, 1.05, -4.6), a < 1 ? 45 : 40, a); /* (he turns round in his chair, as they all do) */ return shot(V(0.9, 2.35, -2), V(0, 0.9, DOOR.z), a < 1 ? 48 : 42, a); },
+    lens: () => { if (!sat || up) return null; const a = game.camera.aspect; if (leg < 3) return shot(V(0.05, 1.75, 2.2), V(-0.1, 1.5, STAGE.table), a < 1 ? 50 : 44, a); /* (he turns round in his chair, as they all do) */ return shot(V(0.9, 2.35, -1.3), V(0, 0.9, DOOR.z), a < 1 ? 56 : 50, a); },
     tick(dt) {
       t += dt; talks -= dt; if (!told && t > 1) { told = true; says('front', 2.4); }
       if (sat) sat += dt; if (!line && sat > SHOW.line) { line = 1; says('thirty', 4); } if (sat > SHOW.dark && glow?.visible) { glow.visible = false; game.sound('step_wood', lady.pos); }
@@ -67,7 +69,7 @@ function stand(crowd: Crowd4): void { for (const p of crowd.people as unknown as
 export function parts(stage: number): THREE.Object3D[] {
   const red = new THREE.MeshStandardNodeMaterial({ color: 0x6e1a14, roughness: 0.7 }), brass = new THREE.MeshStandardNodeMaterial({ color: 0x9a6a2c, roughness: 0.35, metalness: 0.9 }), hinge = new THREE.Group(), leaf = new THREE.Mesh(new THREE.BoxGeometry(2 * DOOR.half, DOOR.high, 0.06), red), knob = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 8), brass);
   leaf.position.set(DOOR.half, DOOR.high / 2, 0); knob.position.set(2 * DOOR.half - 0.1, 1.02, -0.06); leaf.castShadow = leaf.receiveShadow = true; hinge.add(leaf, knob); hinge.position.set(-DOOR.half, 0, DOOR.z); hinge.name = DOOR.slab;
-  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.041, 0.152, 14), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(2.4, 1.3, 0.5) })); glass.position.set(-0.12, stage + 0.876, -4.6); glass.name = "the show's lamp"; return [hinge, glass];
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.041, 0.152, 14), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(2.4, 1.3, 0.5) })); glass.position.set(-0.12, stage + 0.876, STAGE.table); glass.name = "the show's lamp"; return [hinge, glass];
 }
 /** the way she comes down through them stays free */
 export const free = (x: number): boolean => Math.abs(x) > 0.62;

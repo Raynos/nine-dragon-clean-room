@@ -8,16 +8,18 @@ import { SHEK } from '../../foes/bosses/shek-body';
 import { CREW, HO, SERGEANT, lidOn } from '../../foes/clips/crew';
 import type { GangRole } from '../../hero/gang';
 import { Standing, headed } from '../standing';
-import { LANE, TOP, UP } from './lane';
+import { LANE } from './lane';
 import { hisHead } from './staged';
+import { CORNER, MID, STEPS, TOP, UP } from './where';
 
-const PI = Math.PI, MID = -11.3, /** m that Shek goes before the coffin */ AHEAD = 1.8, ease = (k: number): number => { const e = Math.min(1, Math.max(0, k)); return e * e * (3 - 2 * e); };
+const PI = Math.PI, /** m that Shek goes before the coffin */ AHEAD = 1.8, ease = (k: number): number => { const e = Math.min(1, Math.max(0, k)); return e * e * (3 - 2 * e); };
 /** m before the line that he shouts at them; and then, in s: Shek's answer, Ho's helmet, the others' first, and from one to the next; how long one takes to have it off, and in his hands */
 export const HALT = { hears: 9.9, answers: 2.5, ho: 3.4, rest: 3.95, each: 0.14, off: 0.45, down: 0.6, /** m that Shek has before him when the officer gives way */ gives: 1.05 } as const;
-/** how high the lane lies there: the steps before the corner, and those before the wall */
-export const high = (x: number, z: number): number => (x > 27 ? Math.min(TOP, UP + 0.17 * Math.ceil((x - 27) / 0.45)) : z > -1 ? 0 : Math.min(UP, 0.17 * Math.ceil((-1 - z) / 0.42)));
-/** how far along the lane somebody is (m), round its corner; and the place so far along */
-const along = (p: { x: number; z: number }): number => (p.z > -9 && p.x < 2 ? 12 - p.z : 24 + p.x), place = (d: number): { x: number; z: number } => ({ x: Math.max(0, d - 24), z: Math.max(MID, 12 - d) });
+/** m past the corner at which the steps before the wall begin */ export const FOOT = 6.5;
+/** how high the way lies there: the ledge, and the steps before the wall */
+export const high = (_: number, z: number): number => (z > MID + FOOT ? Math.min(TOP, UP + STEPS.rise * Math.ceil((z - MID - FOOT) / STEPS.run)) : UP);
+/** how far along the way somebody is (m), round its corner; and the place so far along */
+const along = (p: { x: number; z: number }): number => (p.x > CORNER - 1.5 && p.z > MID + 1.5 ? CORNER + p.z - MID : Math.min(p.x, CORNER)), place = (d: number): { x: number; z: number } => ({ x: Math.min(CORNER, d), z: MID + Math.max(0, d - CORNER) });
 const bare = (role: GangRole): GangRole => ({ ...role, outfit: { ...role.outfit, guard: { ...role.outfit.guard!, bare: true } } }), DARK = new THREE.MeshStandardNodeMaterial({ color: 0x1d2227, roughness: 0.95 });
 
 const UPWARD = new THREE.Vector3(0, 1, 0);
@@ -39,7 +41,7 @@ export class Line implements Extra {
   private sees(): Vec { const c = this.coffin(); return { x: c.x, y: high(c.x, c.z) - 0.4, z: c.z }; }
   tick(dt: number): void {
     const { coffin, shek, officer, game } = this, c = coffin(), far = LANE.guards - c.x;
-    if (this.t < 0 && c.z < -9 && far < HALT.hears) { this.t = 0; this.hush = game.says('m8/guards.fifty'); }
+    if (this.t < 0 && far < HALT.hears) { this.t = 0; this.hush = game.says('m8/guards.fifty'); }
     if (this.t >= 0) {
       this.t += dt; /* (whoever `speaks` lets go of his posture: with the horn before his mouth nobody sees it move) */ officer.bears = this.t < 2.4 ? 'calls' : this.gone ? 'before' : 'loose'; if (!this.said && this.t > HALT.answers) { this.said = 1; this.hush?.(); this.hush = game.says('m8/guards.one'); shek.speaks = () => this.t < HALT.answers + 3; }
       for (const m of this.men) {
@@ -52,8 +54,8 @@ export class Line implements Extra {
     // (the coffin is somewhere else all at once: he too)
     if (Math.abs(along(c) + AHEAD - this.d) > 6) { this.d = along(c) + AHEAD; Object.assign(shek.pos, place(this.d)); }
     // Shek goes before them, a little way ahead; at the steps he stands aside, for they come up there
-    const ends = c.x > 25.4, to = ends ? { x: 30.4, z: -12.7 } : place(Math.max(this.d, Math.min(this.d + 1.7 * dt, along(c) + AHEAD))); if (!ends) this.d = Math.max(this.d, Math.min(this.d + 1.7 * dt, along(c) + AHEAD));
-    const dx = to.x - shek.pos.x, dz = to.z - shek.pos.z, m = Math.hypot(dx, dz), step = Math.min(m, 1.7 * dt), was = { ...shek.pos }; if (m > 1e-4) { shek.pos.x += dx / m * step; shek.pos.z += dz / m * step; if (step > 0.2 * dt) shek.facing = turned(shek.facing, Math.atan2(dx, dz), 4 * dt); } else if (ends) shek.facing = turned(shek.facing, PI / 4, 3 * dt);
+    const ends = along(c) > CORNER + 4.9, to = ends ? { x: CORNER - 1.4, z: MID + 9.9 } : place(Math.max(this.d, Math.min(this.d + 1.7 * dt, along(c) + AHEAD))); if (!ends) this.d = Math.max(this.d, Math.min(this.d + 1.7 * dt, along(c) + AHEAD));
+    const dx = to.x - shek.pos.x, dz = to.z - shek.pos.z, m = Math.hypot(dx, dz), step = Math.min(m, 1.7 * dt), was = { ...shek.pos }; if (m > 1e-4) { shek.pos.x += dx / m * step; shek.pos.z += dz / m * step; if (step > 0.2 * dt) shek.facing = turned(shek.facing, Math.atan2(dx, dz), 4 * dt); } else if (ends) shek.facing = turned(shek.facing, PI * 0.75, 3 * dt);
     shek.pos.y = high(shek.pos.x, shek.pos.z); shek.st.vel = { x: (shek.pos.x - was.x) / dt, y: 0, z: (shek.pos.z - was.z) / dt }; (shek as unknown as { turns: number }).turns = shek.facing;
   }
   /** along the houses, on this side of the lane */

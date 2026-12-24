@@ -1,13 +1,14 @@
 // Over the roofs of mission 8: a courier with a stick and a jump button comes from the first ridge to the opening over the coils, and past the second roof only along the wall.
 import { expect, it } from 'vitest';
-import type { PlaceParts } from '../../pages/one/types';
 import { Physics } from '../../src/core/physics';
-import { Place, type Solid } from '../../src/core/place';
+import { Place } from '../../src/core/place';
+import { Set4 } from '../../src/look/hall/build';
+import { Shape } from '../../src/look/parts/shape';
 import { BACK, GUARDS, HATCH, ROOFS, roofOf, tops, WALL } from '../../src/one/m8/roofs';
 import { Hands } from '../move/hands';
 
-const built = (tops as unknown as () => PlaceParts & { ground: { solids: Solid[] } })();
-const place = async (without?: 'wall'): Promise<Place> => new Place(await Physics.create(), { solids: built.ground.solids.filter((s) => without !== 'wall' || Math.abs(s.x - s.hx - WALL.x) > 0.01), anchors: [], updrafts: [], labels: [], spawn: BACK[0].at });
+const built = new Set4(new Shape()); tops(built);
+const place = async (without?: 'wall'): Promise<Place> => new Place(await Physics.create(), { solids: built.solids.filter((s) => without !== 'wall' || Math.abs(s.x - s.hx - WALL.x) > 0.01), anchors: [], updrafts: [], labels: [], spawn: BACK[0].at });
 const stands = (h: Hands, secs = 4): boolean => h.run(secs, () => h.hero.grounded);
 /** runs to `z`, steering to x, and jumps there; `again`: a second jump in the air */
 function leaps(h: Hands, z: number, x: number, again = false, lean = 0): void {

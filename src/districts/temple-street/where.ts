@@ -33,4 +33,4 @@ export const OVER = { south: -25.95, north: -28.65, /** the terrace's edge at bo
 /** the table with paper gifts, against the gold beater's side: its middle, front to the south */
 export const GIFTS = { q: -5, s: 10.8 } as const;
 /** The urn for whoever has no wall to put a stick at: bronze, full of ash, between two columns with the gorge behind it */
-export const URN = { q: -0.2, s: 15.5, r: 0.78 } as const;
+/* (not before the burial door: whoever is carried there needs the whole way) */ export const URN = { q: -0.2, s: 23.4, r: 0.78 } as const;
