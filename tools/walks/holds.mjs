@@ -1,6 +1,8 @@
 // What the page holds on the way into mission 15's square, and who made it: 1.9 GB before it and 4.9 after, in the chain of 24 December 2026.
 // He is put from place to place, so it says nothing about the way. A collection comes before each count, and of every large array the page still holds the log says who made it.
 const Y = 250.1;
+/** the save the chain's mission 14 left at GitHub (run 51529100742). Opened at the mission's own beat, `from=m15`, the page holds 1.2 GB there and no more */
+export const save = 'after-mission-14';
 
 /** runs in the page: from now on it is known who makes each array over 0.3 MB */
 const WATCH = () => {
@@ -24,7 +26,7 @@ const COUNT = () => {
     for (const m of [o.material].flat()) for (const v of Object.values(m ?? {})) if (v?.isTexture) { add(`${k}' pictures`, v.image?.data); for (const x of v.mipmaps ?? []) add(`${k}' pictures`, x.data); }
   });
   const top = (o, n) => Object.entries(o).sort((a, b) => (b[1][0] ?? b[1]) - (a[1][0] ?? a[1])).slice(0, n);
-  return { sum: Math.round(sum), top: top(by, 12).map(([k, [mb, n]]) => `${mb.toFixed(0)} MB in ${n}: ${k}`.slice(0, 420)), kinds: top(kinds, 8).map(([k, v]) => `${k} ${v.toFixed(0)}`).join(', '), bodies: bodies.size, hidden, extras: [...g.extras].length, list: [...(R._objects?._renderObjects ?? [])].length, pictures: R.info.memory.textures };
+  return { sum: Math.round(sum), top: top(by, 7).map(([k, [mb, n]]) => `${mb.toFixed(0)} MB in ${n}: ${k}`.slice(0, 420)), kinds: top(kinds, 8).map(([k, v]) => `${k} ${v.toFixed(0)}`).join(', '), bodies: bodies.size, hidden, extras: [...g.extras].length, list: [...(R._objects?._renderObjects ?? [])].length, pictures: R.info.memory.textures };
 };
 const weighs = async (w, what) => {
   const cd = await w.p.context().newCDPSession(w.p.mainFrame().page()).catch(() => null); if (!cd) { w.check('its memory is to be had', false); return; }
@@ -34,6 +36,6 @@ const weighs = async (w, what) => {
 const at = (x, z) => async (w, what, secs = 20) => { await w.put([x, Y, z], w.SOUTH, secs * 1000); await weighs(w, `${what} (${w.text(await w.is())})`); };
 
 export default [
-  ['begins', 300, async (w) => { if (!(await w.open('?city=city&stories=all&from=m15'))) return; await w.p.evaluate(WATCH); await w.wait(4000); await weighs(w, 'where the mission begins'); }],
+  ['begins', 300, async (w) => { if (!(await w.open('?city=city&stories=all'))) return; await w.p.evaluate(WATCH); await w.wait(4000); await weighs(w, 'where the mission begins'); }],
   ['square', 900, async (w) => { await at(-193.6, 139.9)(w, 'West Market'); await at(-49.6, 143.3)(w, 'the edge of the square, 76 m from its people'); await at(-6.2, 97)(w, 'among them'); await w.wait(20_000); await weighs(w, 'and 20 s later'); await at(-193.6, 139.9)(w, 'back in West Market', 30); }],
 ];
