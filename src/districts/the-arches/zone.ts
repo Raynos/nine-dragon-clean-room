@@ -23,7 +23,7 @@ export const zone: Ground = {
     { id: 'the-arches.copper', name: 'Off the scale', text: 'Beat the copper thieves on the roof', of: 3, counts: (f) => f.den === COPPER, at: M },
     workOf('the-arches.coil', 'Weighed like gold', 'Bring Auntie Fong\'s coil to the buyer', { kind: 'bring', take: { at: by('has-coil'), word: 'Take the coil' }, give: { at: by('buys-copper'), word: 'Put it on the scale' }, to: 'Down the stair, to Copper Sam at the scale' }),
     workOf('the-arches.kettle', 'Grandfather\'s kettle', 'Ask who has melted it', { kind: 'find', at: ['sorts-1', 'smith', 'melts', 'sorts-2'].map(by), word: 'Ask for the kettle', no: 'All kettles look alike here. Ask on.' }),
-    workOf('the-arches.stair', 'Up before the shift', 'Run up to Rope Street', { kind: 'run', word: 'Start running', secs: 80, through: [at(2, 7, 0), at(1, 7, 0), at(0, 7, 0), { x: -200.4, y: 180.15, z: 187.2 }] }),
+    workOf('the-arches.stair', 'Up before the shift', 'Run up to the landing under Rope Street', { kind: 'run', word: 'Start running', secs: 80, through: [at(2, 7, 0), at(1, 7, 0), at(0, 7, 0), /* (the street itself is another's ground, where nothing of this is counted) */ { x: -208.5, y: 177.15, z: 188.4 }] }),
     { id: 'the-arches.sit', name: 'Penny Sit', text: 'Beat Penny Sit', of: 1, counts: (f) => f.den === COPPER && f.rank === 'elite', at: M },
   ],
 };

@@ -613,6 +613,8 @@ export const RECIPES: Record<SfxId, Recipe> = {
   bell: { g: 0.7, sp: 0.3, ref: 25, fn: (s) => bell(s, 0, rand(415, 440), 0.6, 4) },
   // the seven bells of the stairs under Red Door, from the top down: always the same seven notes, so that they are a tune
   ...stairBells,
+  /* a cat that has smelt fish: up, and longer down again, through a mouth that opens */
+  miaow: { g: 0.35, sp: 5, ref: 4, fn: (s) => { const mouth = s.filter('bandpass', 1500, 1.4), nose = s.filter('bandpass', 2900, 4); s.tone({ f: 520, f2: 800, gl: 0.16, f3: 470, dur: 0.62, a: 0.06, peak: 0.5, w: 'sawtooth', to: mouth }); s.tone({ f: 522, f2: 803, gl: 0.16, f3: 472, dur: 0.55, a: 0.09, peak: 0.22, w: 'sawtooth', to: nose }); } },
   gong: { g: 0.8, sp: 0.2, ref: 25, fn: (s) => gong(s, 0, rand(96, 104), 0.7, 5) },
   lantern_pop: { g: 0.5, sp: 1, fn: (s) => {
     s.tone({ f: 620, f2: 240, dur: 0.07, peak: 0.3 });

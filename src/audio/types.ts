@@ -28,7 +28,7 @@ export const SFX_IDS = [
   // player state
   'hurt', 'death', 'heal', 'level_up', 'xp_tick', 'low_hp_beat',
   // world + ui
-  'pickup', 'cash', 'chest_open', 'seal_relight', 'lever', 'door', 'bell', 'gong', 'stair_bell_1', 'stair_bell_2', 'stair_bell_3', 'stair_bell_4', 'stair_bell_5', 'stair_bell_6', 'stair_bell_7', 'lantern_pop', 'neon_buzz', 'blackout_down',
+  'pickup', 'cash', 'chest_open', 'seal_relight', 'lever', 'door', 'bell', 'gong', 'stair_bell_1', 'stair_bell_2', 'stair_bell_3', 'stair_bell_4', 'stair_bell_5', 'stair_bell_6', 'stair_bell_7', 'miaow', 'lantern_pop', 'neon_buzz', 'blackout_down',
   'blackout_up', 'ward_phone', 'thunder_far', 'thunder_near', 'monorail_pass', 'monorail_chime', 'cablecar', 'lift', 'dragon_line',
   'ui_tap', 'ui_piece', 'ui_open', 'ui_close', 'ui_confirm', 'ui_deny', 'quest_accept', 'quest_step', 'quest_done', 'dialogue_blip', 'banner',
 ] as const;
