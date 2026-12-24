@@ -37,7 +37,7 @@ export class Dark {
 }
 
 /** the ways on a floor that only a story has put there: felt once in a little world where there is nothing else */
-class OwnWays implements Nav {
+export class OwnWays implements Nav {
   private constructor(private readonly at: Doorway, private readonly grid: GridNav) {}
   static async of(at: Doorway, solids: readonly Solid[], box: { min: Vec; max: Vec }): Promise<OwnWays> { const own = await Physics.create(); own.addStatic(solids.map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz }))); own.step(); return new OwnWays(at, new GridNav(own, box)); }
   private out(p: Way): Way { return { ...p, ...this.at.to(p.x, p.y, p.z) }; }

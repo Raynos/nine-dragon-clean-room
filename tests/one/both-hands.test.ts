@@ -5,8 +5,12 @@ import { INSIDE } from '../../pages/one/missions';
 import type { Playing } from '../../pages/one/types';
 import { ROAD } from '../../src/districts/engine-row-last/where';
 import { TOP as HIGHEST } from '../../src/districts/new-tower/plan';
+import { Set4 } from '../../src/look/hall/build';
+import { Shape } from '../../src/look/parts/shape';
 import { M20 } from '../../src/one/m20/beats';
-import { STAIR } from '../../src/one/m20/stairs';
+import { OwnWays } from '../../src/one/m20/city';
+import { PAIR } from '../../src/one/m20/seniors';
+import { flights, STAIR, WIDE } from '../../src/one/m20/stairs';
 import { LANE, LAST_MARKS, STAIRS, SUN, TOP, TOWERS } from '../../src/one/m20/where';
 import { parts, story } from '../../src/one/stories/city/both-hands';
 import { ROOF } from '../../src/one/roof/roof';
@@ -36,5 +40,9 @@ it('puts the stair and the roof into free air, and out of each other', () => {
 it('looks from the roof at the real four towers and at the hole of the steel door, both below it and over its wall', () => {
   const { min, max } = box('four-towers'); expect(TOWERS.x > min.x && TOWERS.x < max.x && TOWERS.z > min.z && TOWERS.z < max.z).toBe(true); const d = box('steel-door'); expect(Math.hypot(SUN.x - d.max.x, SUN.z - (d.min.z + d.max.z) / 2)).toBeLessThan(2);
   for (const p of [TOWERS, SUN]) { const q = TOP.from(p); expect(q.y).toBeLessThan(0); expect(q.z).toBeLessThan(-ROOF.hz); }
+});
+it('the two seniors have a floor under them by the ways they go by: without one a foe is lost at his first step, and the fight was over before it began', async () => {
+  const s = new Set4(new Shape()), { landing } = STAIR, w = WIDE.landing; flights(s); const ways = await OwnWays.of(STAIRS, s.solids, { min: { x: -w, y: landing.y - 1, z: landing.z1 }, max: { x: w, y: landing.y + 3, z: landing.z0 } }), him = STAIRS.to(0, landing.y, landing.z0 - 2);
+  for (const e of [-1, 1]) { const p = STAIRS.to(e * PAIR.side, landing.y, landing.z0 - 6.4), n = ways.nearest(p, 0.9); expect(n).not.toBeNull(); expect(Math.abs(n!.y - p.y)).toBeLessThan(0.2); expect(ways.path(p, him)).not.toBeNull(); }
 });
 it('is shut', () => { expect(story.untried).toBe(true); expect(INSIDE).not.toContain(ID); });
