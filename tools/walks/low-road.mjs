@@ -8,7 +8,7 @@ const WAY = [[-55, 50.6], [-46, 50.6], [-40, 49], [-31, 49.4], [-22, 53], [-12, 
 async function goes(w, what, way) {
   for (const [i, [x, z]] of way.entries()) {
     await w.e.walk(x, z, .7, 16, { flat: true });
-    for (let k = 0; k < 4 && (await w.e.see())?.men.length; k++) { const r = await w.e.fight(70); w.say('   a fight on the way', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, low: r.low })); if (r.down) break; await w.e.walk(x, z, .7, 16, { flat: true }); }
+    for (let k = 0; k < 4 && (await w.e.see())?.men.length; k++) { const r = await w.e.fight(70); w.say('   a fight on the way', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, low: r.low })); if (r.down) break; /* (the fight has carried him off the line: first back to the corner before, or a house's side holds him) */ if (i) await w.e.walk(...way[i - 1], .7, 16, { flat: true }); await w.e.walk(x, z, .7, 16, { flat: true }); }
     const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.4 || Math.abs(v.y - 64) > .5 || v.hp <= 0) return w.check(what, false, `corner ${i + 1} of ${way.length}, meant ${x}, ${z}; ${w.text(v)}`);
   }
   return w.check(what, true, w.text(await w.is()));
