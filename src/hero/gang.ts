@@ -13,6 +13,7 @@ import { clamp, lerp, spl, ss } from './rng';
 import { sockets } from './skeleton';
 import { livery } from './livery';
 import { DEAD, deadCap, pigtail, talisman } from './dead';
+import { atOnce } from '../core/breath';
 import { guard, laid, pad } from './guard';
 import { riot } from './riot';
 import { aerial, beamGeo, faceplate, fins, helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
@@ -249,48 +250,50 @@ export function chromeArm(W: Wardrobe) {
 }
 
 /** Everything of the gang's that an outfit asks for, over the kit's clothes. */
-export function gangPieces(W: Wardrobe) {
+export const gangPieces = (W: Wardrobe): void => atOnce(gangWork(W));
+/** the same piece by piece (hero.ts, creating) */
+export function* gangWork(W: Wardrobe): Generator<undefined, void> {
   const o = W.out, s = W.B.s;
   livery(W);
-  if (o.carp) carp(W);
-  if (o.wraps) wraps(W);
-  if (o.cap) cap(W);
-  if (o.band) headband(W);
-  if (o.chrome) chromeArm(W);
-  if (o.held === 'chopper') hold(W, chopperGeo(s * 1.08));
-  if (o.held === 'longgun') hold(W, tollGunGeo(s));
+  if (o.carp) { yield; carp(W); }
+  if (o.wraps) { yield; wraps(W); }
+  if (o.cap) { yield; cap(W); }
+  if (o.band) { yield; headband(W); }
+  if (o.chrome) { yield; chromeArm(W); }
+  if (o.held === 'chopper') { yield; hold(W, chopperGeo(s * 1.08)); }
+  if (o.held === 'longgun') { yield; hold(W, tollGunGeo(s)); }
   // the Neon Visors' (visors.ts)
-  if (o.vest) vest(W);
-  if (o.neon) neon(W);
-  if (o.helmet) helmet(W);
-  if (o.riot) riot(W);
-  if (o.guard) guard(W);
-  if (o.visor) visor(W);
-  if (o.held === 'vibro') hold(W, vibroGeo(o.visor?.glow ?? NEON.light, s));
-  if (o.held === 'smg') hold(W, smgGeo(o.visor?.glow ?? NEON.light, s));
-  if (o.faceplate) faceplate(W);
-  if (o.fins) fins(W);
-  if (o.aerial) aerial(W);
-  if (o.held === 'beam') hold(W, beamGeo(o.visor?.glow ?? NEON.frost, s));
+  if (o.vest) { yield; vest(W); }
+  if (o.neon) { yield; neon(W); }
+  if (o.helmet) { yield; helmet(W); }
+  if (o.riot) { yield; riot(W); }
+  if (o.guard) yield* guard(W);
+  if (o.visor) { yield; visor(W); }
+  if (o.held === 'vibro') { yield; hold(W, vibroGeo(o.visor?.glow ?? NEON.light, s)); }
+  if (o.held === 'smg') { yield; hold(W, smgGeo(o.visor?.glow ?? NEON.light, s)); }
+  if (o.faceplate) { yield; faceplate(W); }
+  if (o.fins) { yield; fins(W); }
+  if (o.aerial) { yield; aerial(W); }
+  if (o.held === 'beam') { yield; hold(W, beamGeo(o.visor?.glow ?? NEON.frost, s)); }
   // (a sword as long as a leg of 1.75 m, for a man of 1.95: no longer for his height)
-  if (o.held === 'sabre') hold(W, vibroGeo(o.faceplate?.glow ?? NEON.hawk, Math.min(s, 1.06), 0.98, 1.3));
+  if (o.held === 'sabre') { yield; hold(W, vibroGeo(o.faceplate?.glow ?? NEON.hawk, Math.min(s, 1.06), 0.98, 1.3)); }
   // the jiangshi's (dead.ts)
-  if (o.deadCap) deadCap(W);
-  if (o.pigtail) pigtail(W);
-  if (o.talisman) talisman(W);
+  if (o.deadCap) { yield; deadCap(W); }
+  if (o.pigtail) { yield; pigtail(W); }
+  if (o.talisman) { yield; talisman(W); }
   // the Painted Faces' (opera.ts)
-  if (o.yoke) yoke(W);
-  if (o.flags) flags(W);
-  if (o.coil) coil(W);
-  if (o.wings) wings(W);
-  if (o.plumes) plumes(W);
-  if (o.pompoms) pompoms(W);
-  if (o.held === 'butterfly') hold(W, butterflyGeo(o.mask?.paint ?? OPERA.crimson, s));
-  if (o.held === 'knives') for (const side of ['R', 'L'] as const) hold(W, knifeGeo(s), side);
-  if (o.held === 'dart') hold(W, dartGeo(o.mask?.paint ?? OPERA.rose, o.coil ?? OPERA.hemp, s));
-  if (o.held === 'lantern') hold(W, lanternGeo(o.mask?.glow ?? OPERA.violet, s));
+  if (o.yoke) { yield; yoke(W); }
+  if (o.flags) { yield; flags(W); }
+  if (o.coil) { yield; coil(W); }
+  if (o.wings) { yield; wings(W); }
+  if (o.plumes) { yield; plumes(W); }
+  if (o.pompoms) { yield; pompoms(W); }
+  if (o.held === 'butterfly') { yield; hold(W, butterflyGeo(o.mask?.paint ?? OPERA.crimson, s)); }
+  if (o.held === 'knives') { yield; for (const side of ['R', 'L'] as const) hold(W, knifeGeo(s), side); }
+  if (o.held === 'dart') { yield; hold(W, dartGeo(o.mask?.paint ?? OPERA.rose, o.coil ?? OPERA.hemp, s)); }
+  if (o.held === 'lantern') { yield; hold(W, lanternGeo(o.mask?.glow ?? OPERA.violet, s)); }
   // (a man of two metres is not given a longer pole for it)
-  if (o.held === 'guandao') hold(W, guandaoGeo(o.mask?.paint ?? OPERA.scarlet, Math.min(s, 1.06)));
+  if (o.held === 'guandao') { yield; hold(W, guandaoGeo(o.mask?.paint ?? OPERA.scarlet, Math.min(s, 1.06))); }
 }
 
 // ---------------------------------------------------------------- who they are

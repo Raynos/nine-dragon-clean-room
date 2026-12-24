@@ -30,6 +30,7 @@ import * as THREE from 'three/webgpu';
 import { MovesBody, movesOf, register } from '../../src/moves/page/body';
 import { FoeBody, HeroBody, lookIn, roleOf } from '../../src/yard/bodies';
 import { MOST, MOST_PHONE, oneTooMany, STAND, STAND_PHONE, whoStands, worn } from '../../src/yard/spare';
+import { between, Slowly } from '../../src/core/breath';
 import { ends } from '../../src/draw/ends';
 import { heroParts, partsOf, type Parts } from '../../src/yard/parts';
 import { Contact } from '../../src/yard/contact';
@@ -53,7 +54,7 @@ const walks = (c: FightControls): FightControls => ({ get move() { return c.move
 export interface Comes { place: Place; nav: Nav; /** is the ground there in yet? */ ready(p: Vec): boolean; /** before each tick. False: what he could touch in it is not in yet, and time stands still */ tick(hero: Carrier): boolean }
 
 export interface Solid { readonly from: Physics; readonly which: readonly ReturnType<Physics['platform']>[] }
-/** m from him: so far off a man may be missing for a moment */ const FAR_OFF = 15;
+/** m from him: so far off a man may be missing for a moment */ const FAR_OFF = 25;
 export class OneGame implements PlayedGame {
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
@@ -176,7 +177,12 @@ export class OneGame implements PlayedGame {
   }
   /** While the place is still covered: the men who stand there already get their heads and faces from the workers, as those get who come later. Made in the middle of a picture, twelve of them kept the page still for 1.5 s */
   private early = true; private drawnEarly = 0; private readonly heads = new WeakMap<Foe, Parts | undefined>();
-  private async headed(f: Foe): Promise<void> { const parts = await partsOf(roleOf(f.kind.id, f.id, lookIn(f))).catch(() => undefined); if (!this.heads.has(f)) this.heads.set(f, parts); works(); }
+  private readonly asked = new WeakMap<Foe, Promise<void>>(); /** bodies of men far off, made in pieces: in one go each took a picture 25 to 33 ms */ private readonly slowly = new WeakMap<Foe, Slowly<FoeBody>>();
+  /** (asked for in every picture until he has it: once is enough) */ private headed(f: Foe): Promise<void> { let is = this.asked.get(f); if (!is) this.asked.set(f, is = this.getsHead(f)); return is; }
+  private async getsHead(f: Foe): Promise<void> {
+    const parts = await partsOf(roleOf(f.kind.id, f.id, lookIn(f))).catch(() => undefined); if (!this.heads.has(f)) this.heads.set(f, parts); works();
+    /* (whoever got one from the pool meanwhile, or has come near, needs none of this) */ if (!this.early && !this.foes.has(f) && this.fight.foes.includes(f)) { const s = new Slowly(FoeBody.making(f, 'npc', undefined, parts)); this.slowly.set(f, s); await s.soon(); works(); }
+  }
   /** everybody who stands there has his head: from here on he can be drawn */
   async arrived(): Promise<void> { const bare = (): Foe[] => this.fight.foes.filter((f) => !this.worn.get(f) && !this.foes.has(f) && !this.heads.has(f)); for (let l = bare(); l.length; l = bare()) await Promise.all(l.map((f) => this.headed(f))); this.early = false; }
   private making: Promise<void> = Promise.resolve();
@@ -187,7 +193,7 @@ export class OneGame implements PlayedGame {
     return (this.making = this.making.catch(() => undefined).then(async () => {
       for (const [id, n] of Object.entries(kinds)) for (let k = 0; k < n; k++) {
         const have = (): number => spare.filter((x) => x.foe.kind.id === id && !lookIn(x.foe)).length; if (have() >= n) break; const parts = await partsOf(roleOf(id, k)); works(); await picture();
-        const b = new FoeBody({ kind: { id }, id: k, gone: true, struck: null } as unknown as Foe, 'npc', undefined, parts), { group } = b.body; this.light.edge?.on(group); await this.view.makes?.(group);
+        const b = await between(FoeBody.making({ kind: { id }, id: k, gone: true, struck: null } as unknown as Foe, 'npc', undefined, parts)), { group } = b.body; this.light.edge?.on(group); await this.view.makes?.(group);
         group.scale.setScalar(0.001); group.position.copy(camera.getWorldDirection(at).multiplyScalar(4).add(camera.position)); scene.add(group); await picture(); await picture(); group.scale.setScalar(1); scene.remove(group); spare.push(b);
       }
     }));
@@ -196,12 +202,12 @@ export class OneGame implements PlayedGame {
   private bodies(world: number): void {
     const { fight, foes, spare, feet, scene, shown } = this, stand = whoStands(fight.foes, feet, this.told.phone ? STAND_PHONE : STAND), now = new Set(stand);
     // (whoever comes into sight far off stands there a moment later, once his head is painted beside the page, and one in each picture: a body made here stops it for 50 to 200 ms)
-    let made = false; const off = (f: Foe): boolean => Math.hypot(f.pos.x - feet.x, f.pos.z - feet.z) > FAR_OFF;
+    let made = false; /* (whoever strikes, or has been struck, is seen at once, however far off) */ const off = (f: Foe): boolean => !f.act && !f.struck && Math.hypot(f.pos.x - feet.x, f.pos.z - feet.z) > FAR_OFF;
     if (this.early && ++this.drawnEarly > 200) this.early = false; /* (nobody covered this place: then he is made at once, as in a fight) */
     for (const f of stand) {
       const own = this.worn.get(f), dt = fight.holds(f) ? 0 : world;
       if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); this.light.edge?.on(own.group); } own.draw(dt, feet); continue; }
-      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id && lookIn(x.foe) === lookIn(f)); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (!this.heads.has(f) && (this.early || off(f))) { void this.headed(f); continue; } else if (made && off(f)) continue; else { made = true; b = new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); worn(b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
+      let b = foes.get(f); if (!b) { const s = this.slowly.get(f), i = s?.is ? -1 : spare.findIndex((x) => x.foe.kind.id === f.kind.id && lookIn(x.foe) === lookIn(f)); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (!this.heads.has(f) && (this.early || off(f))) { void this.headed(f); continue; } else if ((made || (s && !s.is)) && off(f)) continue; else { made = true; b = s?.now() ?? new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); worn(b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
     }
     for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); spare.push(b); }
     /* (one in each picture, so that ten who go at once don't stop it) */ const gone = oneTooMany(spare, this.told.phone ? MOST_PHONE : MOST); if (gone) ends(gone.body.group);

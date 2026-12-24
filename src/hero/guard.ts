@@ -87,7 +87,8 @@ export function laid(W: Wardrobe) {
   return { chest, waist, cap, at };
 }
 
-export function guard(W: Wardrobe): void {
+/** Piece by piece: for the shield man all of it in one go takes 11 ms (hero.ts, creating) */
+export function* guard(W: Wardrobe): Generator<undefined, void> {
   const c = W.out.guard; if (!c) return;
   const { B, gear: g } = W, s = B.s, M = B.rig.m, id = B.rig.id, yb = beltY(B), trunk = (p: Vector3, o: Skin): void => { B.torsoSkin(p, o); };
   const mm = (v: RGB, k: number): RGB => [v[0] * k, v[1] * k, v[2] * k];
@@ -96,19 +97,19 @@ export function guard(W: Wardrobe): void {
   // ---------------------------------------------------------------- the carrier
   const top = M.shY - 0.004 * s, foot = yb + 0.085 * s, mid = (top + foot) / 2, half = (top - foot) / 2;
   const wide = 0.146 * s * (1 + 0.1 * B.p.build), shoulders = (k: number) => (x: number, y: number) => [x * (1 - k * ss(0.25, 1, y / half)), y] as const;
-  // the soft band round the ribs, woven in rows
+  yield; // the soft band round the ribs, woven in rows
   { const m = g.mark(), n = 9, rs = Array.from({ length: n + 1 }, (_v, i) => { const t = i / n; return { ...at(lerp(foot - 0.02 * s, foot + 0.12 * s, t)), s: t }; });
     g.tube(rs, 24, { mat: MAT.wool, skin: (_r, _i, _a, p, o) => trunk(p, o), disp: (r, i) => (i === 0 || i === n ? 0.006 : 0.0235 + 0.0025 * Math.sin(r.s! * PI * 8)) * s, col: (r, i, _a, o) => { const k = (0.86 + 0.24 * Math.sin(r.s! * PI * 8)) * (i === 0 || i === n ? 0.4 : 1); o[0] = c.web[0] * k; o[1] = c.web[1] * k; o[2] = c.web[2] * k; } });
     g.smooth(m); }
   for (const back of [false, true]) {
-    pad(g, chest(0, mid, 0.017 * s, back), { w: wide, h: half, n: 7, thick: 0.016 * s, crown: 0.003 * s, mat: MAT.wool, col: c.web, edge: mm(c.web, 1.7), skin: trunk, cut: shoulders(0.34), seg: 24 });
+    yield; pad(g, chest(0, mid, 0.017 * s, back), { w: wide, h: half, n: 7, thick: 0.016 * s, crown: 0.003 * s, mat: MAT.wool, col: c.web, edge: mm(c.web, 1.7), skin: trunk, cut: shoulders(0.34), seg: 24 });
     pad(g, chest(0, mid + 0.016 * s, 0.03 * s, back, 0.7), { w: wide * 0.88, h: half * 0.86, n: 9, thick: 0.013 * s, crown: 0.004 * s, bevel: 0.007 * s, mat: MAT.shell, col: c.shell, edge: c.edge, scuff: c.scuffed, skin: trunk, cut: shoulders(0.36), seg: 24 });
     // the pale band: on the chest a strip, on the back wide enough to be seen across a street
     pad(g, chest(0, mid + half * (back ? 0.36 : 0.42), 0.0435 * s, back, 0.7), { w: wide * (back ? 0.72 : 0.62), h: (back ? 0.03 : 0.021) * s, n: 7, thick: 0.004 * s, crown: 0.004 * s, mat: MAT.cloth, col: c.band, skin: trunk });
   }
   // two straps over the shoulders
   for (const sx of [-1, 1]) {
-    const x = sx * 0.088 * s, ys: number[] = []; let yTop = M.shY;
+    yield; const x = sx * 0.088 * s, ys: number[] = []; let yTop = M.shY;
     for (let y = M.shY; y < M.neckY + 0.03 * s; y += 0.002 * s) if (dressRing(W, y).rx > Math.abs(x) * 1.04) yTop = y;
     for (let i = 0; i <= 7; i++) ys.push(lerp(top - 0.035 * s, yTop, 1 - (1 - i / 7) ** 1.8));
     const pts: Vector3[] = [], line = (y: number, back: boolean): Vector3 => { const r = dressRing(W, y), a = overlap(r, 0, 0, x), k = ss(top + 0.022 * s, top - 0.034 * s, y); return g.ringPoint(r, back ? PI - a : a, lerp(0.005, 0.021, k) * s, new Vector3()); };
@@ -119,7 +120,7 @@ export function guard(W: Wardrobe): void {
     g.smooth(m);
   }
   // three pouches at the foot of the plate, each under its flap, and the radio by his left collar bone
-  const many = c.pouches ?? 3;
+  yield; const many = c.pouches ?? 3;
   for (let n = 0; n < many; n++) {
     const x = (n - (many - 1) / 2) * (many > 3 ? 0.064 : 0.074) * s, y = foot + 0.05 * s;
     pad(g, chest(x, y, 0.032 * s), { w: (many > 3 ? 0.028 : 0.032) * s, h: 0.046 * s, n: 6, thick: 0.026 * s, crown: 0.003 * s, mat: MAT.wool, col: mm(c.web, 1.25), edge: mm(c.web, 2), skin: trunk, seg: 12 });
@@ -131,23 +132,23 @@ export function guard(W: Wardrobe): void {
     const a = w(0.01 * s, 0.038 * s, 0.014 * s, new Vector3()); cord(g, [a, a.clone().add(new Vector3(0.004 * s, 0.05 * s, -0.004 * s)), a.clone().add(new Vector3(0.012 * s, 0.1 * s, -0.012 * s))], 0.004 * s, MAT.shell, mm(c.shell, 0.5), trunk); }
 
   // ---------------------------------------------------------------- the duty belt
-  { const m = g.mark(), rows = [[-0.026, 0.02], [-0.026, 0.031], [-0.02, 0.0335], [0.02, 0.0335], [0.026, 0.031], [0.026, 0.02]];
+  { yield; const m = g.mark(), rows = [[-0.026, 0.02], [-0.026, 0.031], [-0.02, 0.0335], [0.02, 0.0335], [0.026, 0.031], [0.026, 0.02]];
     g.tube(rows.map(([dy, ex]) => ({ ...coatRing(B, yb + dy * s, ex * s), s: dy })), 28, { mat: MAT.leather, skin: (_r, _i, _a, p, o) => trunk(p, o), col: (_r, _i, _a, o) => { for (let k = 0; k < 3; k++) o[k] = c.web[k] * 0.8; } });
     g.smooth(m);
-    pad(g, waist(0, yb, 0.034 * s), { w: 0.03 * s, h: 0.024 * s, n: 5, thick: 0.009 * s, mat: MAT.metal, col: mm(c.edge, 0.8), skin: trunk, seg: 12 });
+    yield; pad(g, waist(0, yb, 0.034 * s), { w: 0.03 * s, h: 0.024 * s, n: 5, thick: 0.009 * s, mat: MAT.metal, col: mm(c.edge, 0.8), skin: trunk, seg: 12 });
     for (const [a, w, h, t] of [[0.42, 0.024, 0.034, 0.026], [-0.66, 0.03, 0.04, 0.03], [-2.15, 0.045, 0.045, 0.036], [2.3, 0.045, 0.04, 0.034], [3.14, 0.05, 0.036, 0.026]]) {
       pad(g, waist(a, yb - 0.018 * s, 0.03 * s), { w: w * s, h: h * s, n: 6, thick: t * s, crown: 0.003 * s, mat: MAT.wool, col: mm(c.web, 1.2), edge: mm(c.web, 2), skin: trunk, seg: 12 });
       pad(g, waist(a, yb + (h * 0.55 - 0.018) * s, (0.026 + t) * s), { w: (w + 0.001) * s, h: h * 0.42 * s, n: 6, thick: 0.007 * s, mat: MAT.wool, col: mm(c.web, 1.45), edge: mm(c.web, 2.2), skin: trunk, seg: 12 });
     }
     // the coil of line on his left hip
-    const on = waist(1.0, yb - 0.085 * s, 0.045 * s), pts: Vector3[] = [], n = 40;
+    yield; const on = waist(1.0, yb - 0.085 * s, 0.045 * s), pts: Vector3[] = [], n = 40;
     for (let i = 0; i <= n; i++) { const a = (i / n) * PI * 6 + 0.4, r = (0.054 + 0.006 * Math.sin(i * 1.9)) * s; pts.push(on(Math.sin(a) * r * 0.82, Math.cos(a) * r * 1.15, (0.004 + 0.022 * (i / n)) * s, new Vector3())); }
     cord(g, pts, 0.0052 * s, MAT.wool, c.line, trunk, 5);
     pad(g, waist(1.0, yb - 0.02 * s, 0.032 * s), { w: 0.012 * s, h: 0.032 * s, n: 5, thick: 0.034 * s, mat: MAT.leather, col: mm(c.web, 0.9), skin: trunk, seg: 10 }); }
 
   // ---------------------------------------------------------------- arms and legs
   for (const side of ['L', 'R'] as const) {
-    const sx = side === 'L' ? 1 : -1, stiff = (kind: 'arm' | 'leg', t: number) => (_p: Vector3, o: Skin): void => { B.limbSkin(kind, side, t, o); };
+    yield; const sx = side === 'L' ? 1 : -1, stiff = (kind: 'arm' | 'leg', t: number) => (_p: Vector3, o: Skin): void => { B.limbSkin(kind, side, t, o); };
     /** a place on a limb: at a station, at an angle round it. Up is towards the body */
     const limb = (kind: 'arm' | 'leg', t0: number, a0: number, off: (t: number) => number): On => (x, y, lift, out) => {
       const len = kind === 'arm' ? (t0 > 0.95 ? M.fore : M.upper) : t0 > 1 ? M.shin : M.thigh, t = t0 - y / len, r = B.limbRing(kind, side, t, off(t) * s + lift);
@@ -160,7 +161,7 @@ export function guard(W: Wardrobe): void {
       pad(g, cap(0.4, 0.002), { w: 0.062 * s, h: 0.034 * s, n: 4, thick: 0.008 * s, crown: 0.002 * s, mat: MAT.shell, col: mm(c.shell, 0.8), edge: c.edge, scuff: c.scuffed, skin: stiff('arm', 0.36), cut: (x, y) => [x * (1 + 0.1 * y / (0.034 * s)), y] });
       pad(g, cap(0.165, 0.006), { w: 0.074 * s, h: 0.061 * s, n: 3.4, thick: 0.01 * s, crown: 0.003 * s, bevel: 0.006 * s, mat: MAT.shell, col: c.shell, edge: c.edge, scuff: c.scuffed, skin: stiff('arm', 0.2), seg: 20 });
     }
-    // the forearm: a guard on its outer side, and two straps
+    yield; // the forearm: a guard on its outer side, and two straps
     for (const t of [1.24, 1.66]) { const m = g.mark(); g.tube([[-0.05, 0.02], [-0.045, 0.034], [0.045, 0.034], [0.05, 0.02]].map(([d, e]) => ({ ...B.limbRing('arm', side, t + d, e * s), s: t + d })), 12, { mat: MAT.wool, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', side, r.s!, o), col: (_r, _i, _a, o) => { for (let k = 0; k < 3; k++) o[k] = c.web[k]; } }); g.smooth(m); }
     pad(g, limb('arm', 1.45, sx * 1.1, () => 0.026), { w: 0.036 * s, h: 0.084 * s, n: 4, thick: 0.011 * s, crown: 0.004 * s, bevel: 0.006 * s, mat: MAT.shell, col: c.shell, edge: c.edge, scuff: c.scuffed, skin: stiff('arm', 1.5), cut: (x, y) => [x * (1 + 0.18 * y / (0.084 * s)), y] });
     // a pale band sewn round the sleeve, as on all who work at a height

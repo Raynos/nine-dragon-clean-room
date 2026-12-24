@@ -3,6 +3,7 @@
 import { ROOM, onceDrawn, seenFromAbove, seldomMoved } from './sight';
 import { hairUnder } from './cuts';
 import * as THREE from 'three/webgpu';
+import { atOnce } from '../core/breath';
 import { roadKit } from './road-kit';
 import { Geo, MAT } from './geo';
 import { buildRig, sockets as socketSpecs, type Rig } from './skeleton';
@@ -19,7 +20,7 @@ import { idleState, type GroundProbe, type HeroState } from './state';
 import { umbrellaGeo } from './props';
 import { buildHead, MORPHS, type HeadBuild, type HeadMarks } from './head';
 import { faceTexture } from './facetex';
-import { gangPieces } from './gang';
+import { gangWork } from './gang';
 import { mask } from './opera';
 import { tradePieces } from './trades';
 import { COURIER_OUTFIT, SWORD, besideJacket, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
@@ -256,7 +257,10 @@ export interface CreateOptions {
  * Make a person. `params` fixes what you name and the seed fills in the rest, so the same pair is always the
  * same person. `tier` sets mesh density: 'hero' and 'heroPhone' for the Courier, 'npc' and 'npcPhone' for townsfolk.
  */
-export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Partial<FaceParams> } = {}, seed = 1, tier: Tier = 'hero', opts: CreateOptions = {}): Hero {
+export const create = (...who: Who): Hero => atOnce(creating(...who));
+/** as create() takes it */ export type Who = [params?: Partial<Omit<BodyParams, 'face'>> & { face?: Partial<FaceParams> }, seed?: number, tier?: Tier, opts?: CreateOptions];
+/** The same in steps, for somebody who is only needed in a moment: `await between(creating(...))` (core/breath.ts). In one go he takes a picture 25 to 33 ms */
+export function* creating(...[params = {}, seed = 1, tier = 'hero', opts = {}]: Who): Generator<undefined, Hero> {
   const p = resolveParams(params, seed), T = TIERS[tier];
   const out = opts.outfit ?? COURIER_OUTFIT;
   const rig = buildRig(p, opts.bare ? 0 : out.boots.sole, T.fingers);
@@ -264,7 +268,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const body = makeBody(rig, p, T.q, courier ? 0.25 : 1);
   const head = opts.head ?? buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : hairUnder(out), courier });
   if (!opts.face && typeof head.marks.uvOf !== 'function') throw new Error('a head built elsewhere has lost the functions the face is painted with: give `face` too');
-  const hero = new Hero(rig, body, tier, seed, head.marks);
+  yield; const hero = new Hero(rig, body, tier, seed, head.marks);
   hero.anim.stoop = p.stoop ?? Math.min(1, Math.max(0, (p.age - 58) / 26));
   // a long coat on a woman's frame: the skirt hangs from hips that are wider than the shoulders the arms hang from
   { const c = (opts.outfit ?? COURIER_OUTFIT).coat; hero.anim.armOut = !c ? 0 : c.hem < 0.48 ? 0.11 * p.sex : c.hem < 0.85 ? besideJacket(body, c) : 0; }
@@ -274,7 +278,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   // (a machine's arm is the same arm in metal: gang.ts)
   const chrome = opts.bare ? null : out.chrome ?? null, metal = (sd: 'L' | 'R'): boolean => !!chrome && sd === 'R';
   for (const sd of ['L', 'R'] as const) {
-    const from = skin.verts;
+    yield; const from = skin.verts;
     const glove = opts.bare || (out.gloveOn && out.gloveOn !== sd) ? null : out.gloves ?? null;
     if (opts.bare || !out.mitts) buildHand(skin, body, sd, metal(sd) ? MAT.metal : glove ? (out.silkGloves ? MAT.silk : MAT.leather) : MAT.skin);
     if (glove && !metal(sd)) for (let v = from; v < skin.verts; v++) { const k = (skin.col[v * 4 + 1] / body.skinTone[1]) * 1.3; for (let i = 0; i < 3; i++) skin.col[v * 4 + i] = glove[i] * k; }
@@ -284,44 +288,44 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     buildTorso(skin, body);
     for (const sd of ['L', 'R'] as const) { buildLimb(skin, body, 'arm', sd, 0, 2); buildLimb(skin, body, 'leg', sd, 0, 2); }
   } else {
-    if (out.legs) for (const sd of ['L', 'R'] as const) bareLeg(skin, body, sd, out.legs.end - 0.12, body.skinTone.map((v) => v * BODY_TINT) as [number, number, number]);
+    yield; if (out.legs) for (const sd of ['L', 'R'] as const) bareLeg(skin, body, sd, out.legs.end - 0.12, body.skinTone.map((v) => v * BODY_TINT) as [number, number, number]);
     // (sleeves torn off at the shoulder: the whole arm is seen)
     const torn = !courier && !out.gloves && out.coat.sleeve < 0.6;
     // (a glove goes up under a long sleeve; with short ones the forearm over it is bare)
     const sleeved = (sd: 'L' | 'R'): boolean => !!out.gloves && out.coat.sleeve > 1.2 && (out.gloveOn ?? sd) === sd;
     if (out.stripped) bareChest(skin, body, out.stripped === true ? null : out.stripped);
     else for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else if (torn) bareArm(skin, body, sd, body.skinTone.map((v) => v * BODY_TINT) as [number, number, number], null, out.coat.sleeve - 0.12, 12, 12); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, sleeved(sd) ? MAT.leather : MAT.skin, sleeved(sd) ? out.gloves! : undefined); }
-    const piece = (part: Hero['costume'][number]['part'], draw: () => void) => {
+    const piece = function* (part: Hero['costume'][number]['part'], ...draws: (() => void)[]): Generator<undefined, void> {
       const a = gear.verts, b = cloth.col.length / 4;
-      draw();
+      for (const draw of draws) { yield; draw(); }
       if (!out.sword) return;
       const offset = opts.oneBody ? skin.verts : 0;
       if (gear.verts > a) hero.costume.push({ part, mesh: opts.oneBody ? 'skin' : 'gear', first: offset + a, end: offset + gear.verts });
       if (cloth.col.length > b * 4) hero.costume.push({ part, mesh: 'cloth', first: b, end: cloth.col.length / 4 });
     };
-    trousers(W);
-    piece('boots', () => boots(W));
-    if (!out.stripped) piece('coat', () => { coatUpper(W); sleeves(W); });
-    if (out.bracers) piece('bracers', () => bracers(W));
-    sashBelt(W);
+    yield; trousers(W);
+    yield* piece('boots', () => boots(W));
+    if (!out.stripped) yield* piece('coat', () => coatUpper(W), () => sleeves(W, ['L']), () => sleeves(W, ['R']));
+    if (out.bracers) yield* piece('bracers', () => bracers(W));
+    yield; sashBelt(W);
     if (W.courier) roadKit(W);
-    if (!out.stripped) piece('coat', () => skirt(W));
-    if (out.scarf) scarf(W);
-    if (out.hat) { piece('hat', () => hat(W)); hero.brim = out.hat; }
+    if (!out.stripped) yield* piece('coat', () => skirt(W));
+    yield; if (out.scarf) scarf(W);
+    if (out.hat) { yield* piece('hat', () => hat(W)); hero.brim = out.hat; }
     if (out.hood) hood(W);
-    gangPieces(W);
-    tradePieces(W);
+    yield; yield* gangWork(W);
+    yield; tradePieces(W);
     // (skinned into the hands: this says that both have something in them, and are no empty hands)
     if (out.held === 'knives') for (const on of [hero.sockets.gripL, hero.sockets.gripR]) { const held = new THREE.Object3D(); held.name = 'held'; on.add(held); }
     hero.anim.carry = out.held === 'longgun' || out.held === 'smg' || out.held === 'guandao' || out.held === 'beam' ? 'long' : out.held === 'vibro' || out.held === 'butterfly' || out.held === 'knives' || out.held === 'dart' || out.held === 'sabre' ? 'blade' : out.held ?? null;
     if (out.sword) {
       const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
-      piece('scabbard', () => scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q)));
+      yield* piece('scabbard', () => scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q)));
     }
   }
   // Keep the mask last, after the flags, weapons and clothing. A broken
   // mask then exposes the real animated face without swapping any meshes.
-  const beforeMask = gear.idx.length;
+  yield; const beforeMask = gear.idx.length;
   if (!opts.bare && out.mask) mask(W);
   const maskIndices = gear.idx.length - beforeMask;
   const mats = heroMaterial({ courier: W.courier });
@@ -333,25 +337,25 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   // (a man with his arms bare to the shoulder has the skin of them painted: veins, hair, sun)
   const armsBare = !opts.bare && !opts.oneBody && (!!out.stripped || (!courier && !out.gloves && out.coat.sleeve < 0.6)), bareMat = armsBare ? heroMaterial({ arm: true }) : mats;
   if (armsBare) { hero.uniforms.push(bareMat.uniforms); for (const g of [skin, gear]) for (let v = 0; v < g.verts; v++) if (g.mat[v] === MAT.skin) for (let i = 0; i < 3; i++) g.col[v * 4 + i] *= BARE_TONE[i]; }
-  const bodyMesh = hero.addSkinned(skin, bareMat.material, 'skin'); bodyMesh.userData.own = bareMat.uniforms;
+  yield; const bodyMesh = hero.addSkinned(skin, bareMat.material, 'skin'); bodyMesh.userData.own = bareMat.uniforms;
   if (armsBare) bodyMesh.userData.tone = BARE_TONE;
   // the head is its own mesh: it alone carries the face's morph targets and painted map
-  const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed, courier);
+  yield; const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed, courier);
   const hm = face ? heroMaterial({ face, shares: true, hair: true, brim: W.courier ? rig.m.H + rig.m.sole - .11 * rig.m.hk : undefined }) : mats;
   hm.uniforms.hairBody.value = 1 - 0.45 * head.marks.thin;
   if (face) hero.uniforms.push(hm.uniforms);
   hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
   // (the painted face leaves the graphics card with the head's shape, when a place goes or a real face is put on; it comes back if it is drawn again)
   if (face) leavesWith(hero.head.geometry, face);
-  if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
-  const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh; if (worn !== bodyMesh) worn.userData.own = mats.uniforms; hero.head.userData.own = hm.uniforms;
+  yield; if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
+  yield; const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh; if (worn !== bodyMesh) worn.userData.own = mats.uniforms; hero.head.userData.own = hm.uniforms;
   /* (three writes the numbers of a face's moves into the key of its shader, so it made one anew for every head: here they are read from the mesh, as the finished heads do it. The shadow is the resting
-     face's: a lip goes a centimetre at most) */ if (face && hero.head.morphTargetInfluences) { const moves = movesOf(hero.head.geometry, hero.head.matrix); hero.head.userData.moves = moves; hero.head.morphTargetInfluences = moves.much as unknown as number[]; }
+     face's: a lip goes a centimetre at most) */ if (face && hero.head.morphTargetInfluences) { yield; const moves = movesOf(hero.head.geometry, hero.head.matrix); hero.head.userData.moves = moves; hero.head.morphTargetInfluences = moves.much as unknown as number[]; }
   // (skin that lies in the clothes' mesh was warmed with the rest: it says so too, or a finished head dyes it yellower than the neck)
   if (armsBare) worn.userData.tone = BARE_TONE;
   if (maskIndices) hero.mask = { geometry: worn.geometry, start: maskStart };
   if (cloth.tris) {
-    // the cloth is worked hardest on the one the camera sits behind; a face in the crowd gets one look a step
+    yield; // the cloth is worked hardest on the one the camera sits behind; a face in the crowd gets one look a step
     if (tier !== 'hero') { hero.sim.passes = 3; if (tier !== 'heroPhone') hero.sim.parts = 1; }
     hero.clothGPU = new ClothGPU(cloth.cols, cloth.rows);
     hero.clothRows = cloth.row0;

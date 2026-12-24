@@ -21,7 +21,7 @@ import { emptyHands } from '../hero/anim/pose';
 import type { FacePose } from '../hero/anim/face';
 import { HIM } from '../hero/him';
 import { GANG, type GangKind, type GangRole } from '../hero/gang';
-import { create, type CreateOptions, type Hero } from '../hero/hero';
+import { create, creating, type CreateOptions, type Hero, type Who } from '../hero/hero';
 import type { Tier } from '../hero/params';
 import type { FallWay, HeroActionName, HeroState } from '../hero/state';
 import { M } from '../metrics';
@@ -113,7 +113,14 @@ const ownOf = (kind: string, look?: string) => (kind in FOE_CLIPS ? bodiesOf(kin
 export const lookIn = (f: Pick<Foe, 'kind'>): string | undefined => (f.kind as { look?: string }).look;
 /** who the n-th man of a kind is: what partsOf() (parts.ts) is asked for before his body is made */
 export const roleOf = (kind: string, n: number, look?: string): GangRole & Pick<CreateOptions, 'fittings'> => { const roles: readonly (GangRole & Pick<CreateOptions, 'fittings'>)[] = ownOf(kind, look)?.roles ?? GANG[kind as GangKind] ?? GANG.cleaver_boy; return roles[n % roles.length]; };
+/** what create() is asked for */
+function asked(foe: Foe, tier: Tier, who?: GangRole & Pick<CreateOptions, 'fittings'> & { holds?: boolean }, parts?: Parts): Who {
+  const look = lookIn(foe), role = roleOf(foe.kind.id, foe.id, look), { params, seed, outfit, fittings } = who ?? role;
+  return [params, seed, tier, { outfit: { ...outfit, held: ownOf(foe.kind.id, look)?.bare ? null : who?.holds ? who.outfit.held : role.outfit.held }, fittings, ...parts }];
+}
 export class FoeBody {
+  /** The same in pieces, for somebody who is only needed in a moment: `new Slowly(FoeBody.making(foe, 'npc', role, parts))` (core/breath.ts) */
+  static *making(foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'> & { holds?: boolean }, parts?: Parts): Generator<undefined, FoeBody> { const body = yield* creating(...asked(foe, tier, who, parts)); yield; return new FoeBody(foe, tier, who, parts, body); }
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   /** which way he goes down, and how far over he is already as he lands (s) */
@@ -121,10 +128,9 @@ export class FoeBody {
   private last: Foe['struck'] = null; /** when he was last hit at all, taken or caught */ private touched = -Infinity; private readonly blow = { from: 0, t: 9, power: 1, high: 0, caught: false };
   /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's; `holds`: what
    *  he holds is his own as well */
-  constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'> & { holds?: boolean }, parts?: Parts) {
+  constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'> & { holds?: boolean }, parts?: Parts, /** made already, by making() */ body?: Hero) {
     const look = lookIn(foe), own = ownOf(foe.kind.id, look), role = roleOf(foe.kind.id, foe.id, look);
-    const { params, seed, outfit } = who ?? role, fittings = (who ?? role).fittings;
-    this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : who?.holds ? who.outfit.held : role.outfit.held }, fittings, ...parts });
+    this.body = body ?? create(...asked(foe, tier, who, parts));
     this.st.carry = this.body.anim.carry ?? undefined;
     worn(who ?? role, this.body); farForm(this.body);
     this.thing = own?.bare ? thingOf(foe.kind.id, this.body, look) : null; this.mien = (role as Wearer).feels ?? null;

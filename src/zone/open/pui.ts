@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { Mark } from '../../../pages/one/types';
 import crews from '../../../story/crews.json';
-import { turn } from '../../core/breath';
+import { between } from '../../core/breath';
 import type { Vec } from '../../core/hook';
 import type { Foe } from '../../foes/foe';
 import { puiIn, type Ground, type Place, type Watch } from '../../foes/bosses/pui';
@@ -36,8 +36,8 @@ export default worldBoss({
   last: (o) => (o.visit.file.mine.get(watchPart).how === 'hit' ? 'after-hit' : 'after'),
   rule: 'The one in front hardly feels it. Two taps on his shoulder, and he leaves: hit him then.',
   learns: { bar: 'Parry the bar.', axe: 'Step aside from the axe.', hook: 'Parry the long hook.', nozzle: 'Parry her nozzle.' },
-  /* (their bodies too, one a picture, while he is still on his way: all four made as they stood up held one picture for 80 ms) */
-  load: async () => { parts = Object.fromEntries(await Promise.all(ALL.map(async (w) => [w, await partsOf(PUI_WATCH[w], 'npc')]))); for (const w of ALL) { await turn(); ahead[w] ??= new FoeBody({ kind: { id: 'pui' }, id: 0, gone: true, struck: null } as unknown as Foe, 'npc', { ...PUI_WATCH[w], holds: true }, parts[w]); } },
+  /* (their bodies too, piece by piece, while he is still on his way: all four made as they stood up held one picture for 80 ms) */
+  load: async () => { parts = Object.fromEntries(await Promise.all(ALL.map(async (w) => [w, await partsOf(PUI_WATCH[w], 'npc')]))); for (const w of ALL) ahead[w] ??= await between(FoeBody.making({ kind: { id: 'pui' }, id: 0, gone: true, struck: null } as unknown as Foe, 'npc', { ...PUI_WATCH[w], holds: true }, parts[w])); },
   stands({ o, mark, tries, level, nav, beaten, presses }) {
     const { game, fight, visit } = o, has = (id: string): boolean => visit.won.camps.includes(id), ground = groundOf(mark), things = new PuiThings(ground), group = new THREE.Group(), says = (text: string): void => { o.mmo.note({ type: 'say', text }); }; let on = false, offered = '', told = false;
     const { foe, watch } = puiIn(fight, level, { ...mark.at }, mark.facing, { ground, tries, half: has(CREWS.pump), roof: !has(CREWS.roof), on: (e) => {

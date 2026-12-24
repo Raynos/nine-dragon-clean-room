@@ -478,9 +478,9 @@ const CROWN = -0.052, HEAD = [-0.0515, -0.045, -0.029, -0.004, 0.03, 0.066], FEW
 /** how much of its width a sleeve has at a place on its head */
 export const headAt = (t: number): number => (t >= FULL ? 1 : Math.sqrt(Math.max(0, 1 - ((FULL - t) / (FULL - CROWN)) ** 2)));
 export const sleeveHead = (B: Body, sd: Side, grow: number): Ring[] => (B.q < 0.9 ? FEW : HEAD).map((t) => { const r = B.limbRing('arm', sd, t, grow), k = headAt(t); r.rx *= k; r.rz *= k; return r; });
-export function sleeves(W: Wardrobe) {
+export function sleeves(W: Wardrobe, sides: readonly ('L' | 'R')[] = ['L', 'R']) {
   const { B, gear: g } = W, s = B.s, c = W.out.coat, end = c.sleeve;
-  for (const sd of ['L', 'R'] as const) {
+  for (const sd of sides) {
     const m0 = g.mark(), seed = sd === 'L' ? 21 : 23;
     // (sleeves torn off at the shoulder: what is left lies close, and ends in a rolled edge)
     const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], ...(W.courier ? [[0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034]] as const : [[0.1, 0.013], [0.4, 0.011], [0.8, 0.013], [1.05, 0.014], [1.25, 0.009], [end - 0.12, 0.01]] as const), [end, 0.012]], t) * s * (t > 0 ? lerp(1, c.wide ?? 1, Math.min(1, t / 0.2)) : 1);
