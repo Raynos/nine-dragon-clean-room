@@ -14,6 +14,19 @@ export const WATCH = () => {
     const was = window[n]; if (!was) continue;
     const now = (window[n] = new Proxy(was, { construct(t, a, to) { const v = Reflect.construct(t, a, to === now ? t : to), b = v.buffer ?? v; if (!(a[0] instanceof ArrayBuffer) && b.byteLength > 300_000) all.push({ ref: new WeakRef(b), who: `${n} ${from()}` }); return v; } })); was.prototype.constructor = now; real.set(now, was);
   }
+  // (and who makes each body: every skeleton begins with init)
+  const S = window.one?.THREE?.Skeleton?.prototype, bones = (window.bonesBy = []); if (S) { const { init } = S; S.init = function (...a) { bones.push({ ref: new WeakRef(this), who: `${this.bones.length} bones ${from()}` }); return init.apply(this, a); }; }
+};
+/** Whose bodies there are: in the scene, by what they wear and where they stand (in squares of 40 m); of those made since WATCH, by whom, and how many are still held; and what three's list holds of things that have gone out of the scene */
+export const BODIES = () => {
+  const at = {}, within = new Set(), by = {}, gone = {}, seen = new Set(), top = (o, n) => Object.entries(o).sort((a, b) => (b[1].n ?? b[1]) - (a[1].n ?? a[1])).slice(0, n);
+  window.one.game.scene.traverse((o) => { if (!o.isSkinnedMesh || within.has(o.skeleton)) return; within.add(o.skeleton); let there = true; for (let a = o; a; a = a.parent) if (!a.visible) there = false; const m = o.skeleton.bones[0]?.matrixWorld.elements ?? [], k = `${o.material.name || o.name || '?'} of ${o.skeleton.bones.length}${there ? '' : ', hidden,'} at ${[12, 13, 14].map((i) => Math.round((m[i] ?? 0) / 40) * 40).join(' ')}`; at[k] = (at[k] ?? 0) + 1; });
+  for (const { ref, who } of window.bonesBy ?? []) { const q = (by[who] ??= { n: 0, scene: 0, out: 0 }), s = ref.deref(); q.n++; if (s) q[within.has(s) ? 'scene' : 'out']++; }
+  for (const { object: o, geometry: g } of window.one.screen.renderer._objects?._renderObjects ?? []) {
+    let t = o; while (t.parent) t = t.parent; if (t.isScene) continue; const k = `${o.isSkinnedMesh ? 'body' : 'thing'} ${o.material?.name || o.name || '?'}`, q = (gone[k] ??= { n: 0, of: 0 }); q.of++;
+    for (const a of [...Object.values(g?.attributes ?? {}), g?.index, ...Object.values(g?.morphAttributes ?? {}).flat()]) { const b = (a?.array ?? a?.data?.array)?.buffer; if (b && !seen.has(b)) { seen.add(b); q.n += b.byteLength / 1e6; } }
+  }
+  return { stand: top(at, 14).map(([k, n]) => `${n} ${k}`), made: top(by, 8).map(([k, q]) => `${q.n} made, ${q.scene} in the scene, ${q.out} held out of it: ${k}`.slice(0, 520)), gone: top(gone, 8).map(([k, q]) => `${q.n.toFixed(0)} MB in ${q.of}: ${k}`) };
 };
 /** and what of it is still there, the largest first; and the arrays that hang in the scene, by kind */
 export const COUNT = () => {
