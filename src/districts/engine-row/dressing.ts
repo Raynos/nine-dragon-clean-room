@@ -88,13 +88,18 @@ function works(s: Shape): void {
   const x = 1.38; s.box([x - .62, .95, .15], [x + .62, 2.02, .2], WOOD); for (const e of [-1, 1]) s.box([x + e * .64 - .035, .5, .15], [x + e * .64 + .035, 2.16, .25], RED, { bevel: .01 }); for (const y of [.93, 2.04]) s.box([x - .64, y - .03, .15], [x + .64, y + .03, .24], RED, { bevel: .01 }); s.box([x - .8, 2.14, .1], [x + .8, 2.2, .46], RED, { bevel: .015 });
   for (const [i, [q, y, size]] of ([[-.4, 1.7, .36], [.02, 1.66, .42], [.42, 1.72, .32], [-.3, 1.24, .4], [.24, 1.22, .44]] as const).entries()) s.bill((i * 5 + 2) % 12, [x + q, y, .206 + i * .002], size);
 }
+/** Side walls that are plain up to the first floor: to the yard, where the forge is, and where a room has its door (indoors.ts): there no balcony and no counter may stand */
+const PLAIN = (house: number, south: boolean): boolean => (south ? house === 2 || house === 3 : house === 0);
 export function byHand(b: Block): void {
   const s = b.walls;
   for (const e of ENGINES) s.at([e.x, ROAD, e.z], e.turn, () => mast(s, e.n, e === FIVE));
   for (const line of BACK) line.slice(1).forEach((q, i) => parapet(s, line[i]!, q));
   // the free sides of the houses: north of the first, over the alley, and to the yard
-  for (const [i, h] of HOUSES.entries()) for (const south of [true, false]) { const z = south ? h.south + .06 : h.north - .06; if (i === 1 && south || i === 2 && !south) continue; const near = h.x - .1, far = h.x - h.deep * .92; facade(b, { left: [south ? far : near, z], right: [south ? near : far, z], from: i === 2 && south ? SHELF + 3.4 : SHELF + .1, top: h.top, seed: 31 + i * 2 + (south ? 1 : 0), reach: .6 }); }
-  { const h = HOUSES[2]; s.box([h.x - h.deep * .98, SHELF, h.south - .05], [h.x - .1, SHELF + 3.4, h.south + .06], { scan: 'concrete-stained', tint: [.86, .8, .68], grime: .85, wet: .1 }); s.box([h.x - h.deep * .98, SHELF + 3.36, h.south], [h.x - .1, SHELF + 3.5, h.south + .14], STONE, { bevel: .02 }); s.box([h.x - h.deep * .98, SHELF, h.south], [h.x - .1, SHELF + .7, h.south + .075], BRICK); }
+  for (const [i, h] of HOUSES.entries()) for (const south of [true, false]) { const z = south ? h.south + .06 : h.north - .06; if (i === 1 && south || i === 2 && !south) continue; const near = h.x - .1, far = h.x - h.deep * .92; facade(b, { left: [south ? far : near, z], right: [south ? near : far, z], from: PLAIN(i, south) ? SHELF + 3.4 : SHELF + .1, top: h.top, seed: 31 + i * 2 + (south ? 1 : 0), reach: .6 }); }
+  for (const [i, h] of HOUSES.entries()) for (const south of [true, false]) if (PLAIN(i, south)) {
+    const z = south ? h.south : h.north, k = south ? 1 : -1, x0 = h.x - h.deep * .98, x1 = h.x - .1, wall = (y0: number, y1: number, from: number, to: number, by: Paint, o: Parameters<Shape['box']>[3] = {}): void => s.box([x0, y0, Math.min(z + k * from, z + k * to)], [x1, y1, Math.max(z + k * from, z + k * to)], by, o);
+    wall(SHELF, SHELF + 3.4, -.05, .06, { scan: 'concrete-stained', tint: [.86, .8, .68], grime: .85, wet: .1 }); wall(SHELF + 3.36, SHELF + 3.5, 0, .14, STONE, { bevel: .02 }); wall(SHELF, SHELF + .7, 0, .075, BRICK);
+  }
   for (const a of ALLEYS) b.at([a.x, SHELF, a.z], 90, () => { s.box([-a.half, 0, -.15], [a.half, 3.4, .15], BRICK); s.box([-a.half, 3.4, -.24], [a.half, 3.55, .24], STONE); if (a.half > 1) { b.draw('door', [0, .05, .16], 0, { seed: 5, wide: 1.2, high: 2.4 }); s.lamp({ at: [0, 2.9, .8], colour: [1, .68, .38], power: 24, reach: 7, kind: 'lamp' }); works(s); } });
   // the sheds' ground slab is the city's and sticks out a foot all round: a stone kerb over it
   s.box([-235.55, SHELF - .05, -107.25], [-229.65, SHELF + .135, -99.95], STONE, { bevel: .03 });
