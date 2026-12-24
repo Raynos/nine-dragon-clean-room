@@ -158,7 +158,7 @@ async function boot(): Promise<void> {
     return true;
   };
   if (first.mission) been.add(first.mission); moves = changes;
-  /** (a picture that breaks off again and again: behind the cover he would wait for ever) */ const steady = new Steady(screen.renderer, { fails: (e) => { console.error('the pictures fail:', e); now?.saves(); openAgain('The picture can\'t be drawn'); } });
+  /** (a picture that breaks off again and again: behind the cover he would wait for ever) */ const steady = new Steady(screen.renderer, { fails: (e) => { console.error('the pictures fail:', e); now?.saves(); openAgain('The picture can\'t be drawn'); }, over: () => visit.quests.save.over.filter((q) => /^m\d+$/.test(q.id)).length });
   watches(screen.renderer as unknown as Parameters<typeof watches>[0], { full() { while (kept.size) kept.frees(); }, lost(twice) { now?.saves(); if (twice) openAgain('The graphics card has stopped'); else again(); } });
   /** he comes in */
   const comesIn = async (goes: Goes, chosen: Promise<unknown> | null): Promise<void> => {
