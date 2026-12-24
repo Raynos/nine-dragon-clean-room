@@ -22,6 +22,7 @@ import { forgetsLoose } from '../../src/zone/city/forgets';
 import type { OneLight, PlaceParts } from './types';
 import { halfShapes } from '../../src/render/half-shapes';
 import { onePass } from '../../src/render/one-pass';
+import { fits } from '../../src/draw/fits';
 import { plainShadows } from '../../src/render/plain-shadows';
 import { thinShadows } from '../../src/render/thin-shadows';
 
@@ -36,7 +37,7 @@ export class Screen {
   }
   static async open(canvas: HTMLCanvasElement, ask: URLSearchParams): Promise<Screen> {
     const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
-    renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; thinShadows(); halfShapes(); await renderer.init(); onePass(renderer); plainShadows(renderer); const shaders = inBackground(renderer);
+    renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; thinShadows(); halfShapes(); await renderer.init(); onePass(renderer); plainShadows(renderer); fits(renderer); const shaders = inBackground(renderer);
     const [scans, dirt, rooms] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), matchMedia('(pointer: coarse)').matches), dirtPictures(), roomPictures()]);
     const screen = new Screen(renderer, ask, shaders, { scans, dirt, rooms }); sendsWith(renderer, screen.camera); scans.sharpen(); return screen;
   }
