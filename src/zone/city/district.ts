@@ -129,6 +129,11 @@ const onFloor = ({ x, z }: Vec, { floor }: Card): boolean => !!floor && floor.re
 const claims = (p: Vec, c: Card): number => (!c.floor ? 1 : onFloor(p, c) && /* (at his height, too: the great wheel's planks lie 60 m over the village's first row, and whoever stood there was taken for somebody in its basket) */ (!c.aloft || c.walk?.some((b) => away(p, b) < 1)) ? 2 : 0);
 export const whose = (p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null =>
   all.filter((c) => { const { min, max } = c.box, level = p.y >= min.y && p.y <= max.y; return away(p, c.box) <= (c.id === was && level ? KEEPS : 0) || (level && onFloor(p, c)); }).sort((a, b) => Number(!!b.open) - Number(!!a.open) || claims(p, b) - claims(p, a) || size(a.box) - size(b.box))[0] ?? null;
+/** The district to name for a place, also between two of them: the nearest at his height (the market's hall lies 1 m under the way to the square) */
+export const nearest = (p: Vec, all: readonly Card[] = CARDS): Card | null => {
+  const off = (c: Card): number => away(p, c.box) + (p.y < c.box.min.y || p.y > c.box.max.y ? 1000 : 0);
+  return whose(p, null, all) ?? all.filter((c) => c.open).sort((a, b) => off(a) - off(b))[0] ?? null;
+};
 const kept = new Map<string, Looks>();
 /** looks begun before their city stood; each is handed on once */
 const begun = new Map<string, Promise<Looks>>();

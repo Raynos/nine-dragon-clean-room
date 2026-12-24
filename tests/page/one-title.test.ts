@@ -23,6 +23,13 @@ it('sets him down in the city, whatever he has played and wherever his save says
   expect(wasAt({ mission: 'm1', stay: null, stood: 'city', called: 'Night Market' })).toMatchObject({ been: true, called: 'Night Market' }); expect(wasAt({ mission: 'm1', stay: null, stood: 'your-room', called: 'Over the theatre' }).called).toBe('Nine Dragon');
 });
 
+// (24 December 2026, a late save on the public page: between two districts his save says no name, and the button said "Nine Dragon". The market's hall lies 1 m under that street)
+it('names the nearest district at his height for a place between two', async () => {
+  const { nearest, whose } = await import('../../src/zone/city/district');
+  for (const p of [{ x: -40.1, y: 250, z: 148 }, { x: -47.1, y: 250, z: 144 }]) { expect(whose(p, null)).toBe(null); expect(nearest(p)?.name).toBe('Dragon Gate Square'); }
+  expect(nearest({ x: 57.5, y: 250, z: 143.4 })?.name).toBe('The New Tower');
+});
+
 it('names every way by the district it leads to, as the cards and the first page do', async () => {
   const { CARDS } = await import('../../src/zone/city/district'), { CALLED, partOf, placeName } = await import('../../pages/one/missions');
   for (const c of CARDS) expect(placeName(partOf('city', `${c.id}/stop`)), c.id).toBe(c.name);

@@ -50,7 +50,7 @@ import { turnOf } from '../../src/news/before';
 import { SKIP_HOLD } from '../../src/scene/player';
 import type { Action } from '../../src/core/input';
 import { alone } from './alone';
-import { settle, whose } from '../../src/zone/city/district';
+import { nearest, settle } from '../../src/zone/city/district';
 import { after, ARRIVES, FINISHED, INSIDE, missionOf, partOf, placeName, PLACES, SEEN, ZONES } from './missions';
 import beatPart from '../../src/zone/parts/beat';
 import { OneGame } from './game';
@@ -106,7 +106,7 @@ const WITH = ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) < 8 ? 
 interface Goes { place?: string; mission?: string; fresh?: boolean; at?: string }
 /** One stay: a mission, or a place of the city, from the moment he comes in until he leaves. Its fights, words, screen and places are its own. What all of them
  *  share is made once in `boot`: the graphics card, the save, his hands, the sound, the pause */
-interface Stay { readonly game: PlayedGame | null; readonly talking: boolean; /** a line is up, in a talk or beside it */ readonly speaks: boolean; readonly film: Scenes; /** he sees it, and plays */ readonly there: boolean; frame(dt: number): void; paused(): ReturnType<typeof paused>; refits(): void; ease(id: EaseId): void; skip(): void; /** the page goes away */ saves(): void; /** he goes, and nothing of it stays behind */ leave(): void; readonly one: object }
+interface Stay { readonly game: PlayedGame | null; readonly talking: boolean; /** a line is up, in a talk or beside it */ readonly speaks: boolean; readonly film: Scenes; /** he sees it, and plays */ readonly there: boolean; frame(dt: number): void; paused(): ReturnType<typeof paused>; refits(): void; ease(id: EaseId): void; skip(): void; /** the page goes away */ saves(): void; /** it is out of sight, and may never come back */ keeps(): void; /** he goes, and nothing of it stays behind */ leave(): void; readonly one: object }
 async function boot(): Promise<void> {
   if (coarse) { step('waits'); await warned(); } step('begins');
   document.body.classList.add('loading');
@@ -120,13 +120,13 @@ async function boot(): Promise<void> {
   // (any beat from a save of its own, for whoever builds it: src/zone/stories/from.ts. It is written down and goes out of the address: opened again, the page goes on as a player's does)
   if (from) { sets(visit, from); if (from.at) shelf?.setItem(STOOD, JSON.stringify({ place: ARRIVES, at: from.at, facing: 0 } satisfies Stood)); keeper.now(); const to = new URL(location.href); for (const k of ['from', 'stand']) to.searchParams.delete(k); history.replaceState(history.state, '', to); }
   // (what is done is not opened again behind the title: he stands in the city, where that mission left him)
-  settle(done); let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); const was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: stood?.name }); let moves: ((to: Goes) => boolean) | null = null;
+  settle(done); let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); /* (by the place itself: between two districts his save says no name) */ const by = stood?.place === ARRIVES ? nearest(stood.at) : null, home = by && (by.partOf ?? by.id); const was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: home ? placeName(home) : stood?.name }); let moves: ((to: Goes) => boolean) | null = null;
   const chosen = titled() ? choose({ ...was, level: visit.earner.person.level, far: farNow }) : null;
   // (the city: `?city`, or he was in it last. Its place comes with the mission that is played there: missions.ts, PLACES)
   const bare = !ask && !q.has('at') && !q.has('new') && !q.has('m'), asked = q.has('city') ? q.get('city') || (shelf?.getItem(STAY) ?? ARRIVES) : bare ? (titled() ? was.place : shelf?.getItem(STAY) ?? null) : null;
   /** (a mission that plays in the city has no page of its own: the city it is) */ const stays = (to: Goes & { mission: string }): Goes => (INSIDE.includes(to.mission) ? { place: ARRIVES } : to);
   const first: Goes = asked !== null ? { place: asked in PLACES ? asked : ARRIVES } : stays({ mission: q.has('m') ? `m${Number(q.get('m'))}` : q.has('at') || q.has('new') ? 'm1' : shelf?.getItem('mission') ?? 'm1', at: q.get('at') ?? undefined, fresh: q.has('new') || !!ask });
-  /* (the district he comes into: by the name he travels by, else where he stood last, else the square) */ if (first.place === ARRIVES) { const at = document.getElementById('first'), by = partOf(ARRIVES, shelf?.getItem('spot')), own = stood?.place === ARRIVES ? whose(stood.at, null) : null, part = by !== ARRIVES ? by : own ? own.partOf ?? own.id : 'dragon-gate'; if (at) { at.dataset.place = part; at.firstElementChild!.textContent = placeName(part); document.title = `Nine Dragon: ${placeName(part)}`; } }
+  /* (the district he comes into: by the name he travels by, else where he stood last, else the square) */ if (first.place === ARRIVES) { const at = document.getElementById('first'), to = partOf(ARRIVES, shelf?.getItem('spot')), part = to !== ARRIVES ? to : home ?? 'dragon-gate'; if (at) { at.dataset.place = part; at.firstElementChild!.textContent = placeName(part); document.title = `Nine Dragon: ${placeName(part)}`; } }
   // (both at once: the one waits for the graphics chip and the surfaces, the other for its files. The city's own file meanwhile as well)
   /** the city's file and the shapes of the districts he comes into, side by side and before anything else is asked for */ const soon = (to: Goes): void => { if (to.place !== 'city') return; /* (a mission he has just finished may have opened a district) */ settle(done); scansAfter(import('../../src/zone/city/early').then((m) => m.early({ phone: coarse, done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null }))); }; soon(first);
   const missionAt = (g: Goes): Promise<Mission> => missionOf(g.place !== undefined ? PLACES[g.place].mission : g.mission!), [screen] = await Promise.all([Screen.open(canvas, q), missionAt(first)]); step('screen');
@@ -139,7 +139,7 @@ async function boot(): Promise<void> {
   const pause: Pause = new Pause(input, () => now!.paused(), (on, beside) => { /* (he may have put something on) */ if (!on) now?.refits(); quiet.set(on, beside); });
   // (the end's button has the focus. Enter may still be down from leaving a film: that is not pressing it)
   addEventListener('keydown', (e) => { if (e.repeat && document.body.classList.contains('over') && !pause.on) e.preventDefault(); }, true);
-  addEventListener('pagehide', () => now?.saves());
+  addEventListener('pagehide', () => now?.saves()); /* (a phone that puts the page away may end it without another word) */ document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') now?.keeps(); });
   /* (the pause key is the HUD's own while he plays, and nobody's in a talk or a film) */ addEventListener('keydown', (e) => { if ((e.code === 'Escape' || document.body.classList.contains('watches') && e.code === (settings.keys.pause ?? 'KeyP')) && !e.repeat && now?.there) pause.stop(); }); // (a film is left with Enter held, a talk with its own button)
   // (the film's own layer: its black, its title, its words and its press. Between films it has nothing to show)
   const film = (): Scenes => now?.film ?? NO_SCENES, films = {} as Scenes;
@@ -353,7 +353,7 @@ async function boot(): Promise<void> {
     const lit = box.draw(film || says || words.talking ? null : /* (how he gets off an edge goes first: hanging there he can do nothing else) */ stuckOf(now).now?.id === 'hangs' ? stuckOf(now).now : weakOf(now).now ?? stuckOf(now).now ?? hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); /* (a prompt that names a button lights it on glass: from the word alone nobody finds it) */ const asked = input.device === 'touch' && pr && !pr.hold && pr.press !== 'interact' ? discOf(pr.press as WayId) : null; touch(now.hero.hook !== null, lit.length || asked ? { ...kit, lit: [...kit.lit ?? [], ...lit, ...asked ? [asked] : []] } : kit);
     document.body.classList.toggle('watches', bare); if (words.talking || words.saying) document.getElementById('first')?.classList.add('speaks'); document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
     flySign.shows(!!town && !veiled && (now.hero.flies || !film && !words.talking && !!now.mayFly?.(p, !live())), now.hero.flies, input.device, now.hero.grounded, now.hero.pos.y);
-    if (town && !veiled && (wrote += dt) > 3) { wrote = 0; marksIt(); }
+    treads(); if (town && !veiled && (wrote += dt) > 3) { wrote = 0; marksIt(); }
     if (town && newer.tick(dt, live() && !veiled && !film && !words.talking && town.calm && now.hero.grounded && !now.hero.dead)) { covers++; renews(); }
     town?.draw(dt); round.draw(dt, now, p, live() && !film && !words.talking && !behind && !veiled);
   };
@@ -362,11 +362,12 @@ async function boot(): Promise<void> {
   $('stay').onclick = () => enters(ARRIVES, ZONES[mission.id]?.ends?.spot);
   /** what he has, and in the city where he stands: the title brings him back there */
   /** where he stands in the city, for the next time. Also every few seconds while he plays: a page that falls over, or is killed, tells nobody that it goes */
-  const marksIt = (): void => { if (where && game && !game.hero.dead && game.hero.grounded) { const { pos: { x, y, z }, facing } = game.hero; shelf?.setItem(STOOD, JSON.stringify({ place: goes.place!, at: { x, y, z }, facing, name: free?.where?.(game.hero.pos)?.name ?? free?.ground.name } satisfies Stood)); } };
-  let wrote = 0; const saves = (): void => { haul.leaves(); keeper.now(); marksIt(); };
+  /** (closed in the middle of a jump: where he jumped off) */ const feet = { x: 0, y: 0, z: 0, facing: 0, on: false }, treads = (): void => { if (where && game && !game.hero.dead && game.hero.grounded) { const { pos: { x, y, z }, facing } = game.hero; feet.x = x; feet.y = y; feet.z = z; feet.facing = facing; feet.on = true; } };
+  const marksIt = (): void => { treads(); if (where && game && !game.hero.dead && feet.on) { const { x, y, z, facing } = feet, at = { x, y, z }; shelf?.setItem(STOOD, JSON.stringify({ place: goes.place!, at, facing, name: free?.where?.(at)?.name ?? free?.ground.name } satisfies Stood)); } };
+  let wrote = 0; const saves = (): void => { haul.leaves(); keeper.now(); marksIt(); }, keeps = (): void => { keeper.now(); if (!veiled) marksIt(); };
   now = {
     get game() { return game; }, get talking() { return words.talking; }, get speaks() { return words.talking || !!words.saying || words.passing; }, get film() { return playingFilm(); }, get there() { return !veiled && !!game; }, frame, skip: () => (town ? town.skip() : run.skip()),
-    paused: () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), unstuck: where && goes.place === 'city' ? unstuck : undefined, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, leaves: where ? undefined : () => enters(ARRIVES) }), refits: () => haul.refits(), ease(id) { for (const f of fights) { const is = f.deref(); if (is) is.ease = EASE[id]; } }, saves,
+    paused: () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), unstuck: where && goes.place === 'city' ? unstuck : undefined, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, leaves: where ? undefined : () => enters(ARRIVES) }), refits: () => haul.refits(), ease(id) { for (const f of fights) { const is = f.deref(); if (is) is.ease = EASE[id]; } }, saves, keeps,
     leave() {
       if (gone) return; gone = true; saves(); haul.ends(); keep(); visit.before.splice(visit.before.indexOf(keep), 1);
       town?.end(); if (words.talking) words.close(); words.enter(null); words.street(null); words.remove(); voices?.stop(); run.stop(); if (free) { if (stay && stand && game) kept.puts(stay, stand); else game?.stop(); } round.stop();
