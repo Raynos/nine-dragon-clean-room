@@ -38,6 +38,9 @@ import { areasOf, bareIn, railsIn, type Bare, type Rail } from '../../tools/zone
 vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
 /** so many pieces of one district are leapt at in the everyday run, spread over all of it: with 24 the run took 189 s */
 const LEAPS = 3;
+/** Here a railing that one sees and cannot walk over is enough, and nothing unseen stands over it (decided by the lead, 24 December 2026): no mission's beat plays in these streets, and whoever roams is held by no
+ *  edge in any case. What is tried here instead: that he does not get over it without a leap */
+const SEEN: ReadonlySet<string> = new Set(['the-arches', 'foundry-stair', 'black-streets-west', 'dyers-hall', 'gorge-lift', 'gorge-stairs', 'tea-terraces', 'dam-gardens']);
 /** Known, being mended: how many railings of an open district have no edge yet, and whose it is. A number may only go down; whoever lays the last edge takes the line out */
 const OWED: Readonly<Record<string, readonly [railings: number, whose: string]>> = {};
 /** Known, being mended (23 December 2026): how many drawn floors of an open district hold nobody, and whose it is. A number may only go down: one place more than it says is red, and
@@ -47,6 +50,7 @@ const HOLLOW: Readonly<Record<string, readonly [places: number, whose: string]>>
  *  still red. That he does not get over that railing, the leaps in the same test say */
 const OUTSIDE: Readonly<Record<string, readonly [is: (at: Hole['at']) => boolean, what: string]>> = {
   'wire-bridge': [({ x, z }) => { const [dx, dz] = [x - CORNER[0], z - CORNER[1]]; return D[0] * dx + D[1] * dz > 0 && D[0] * dz - D[1] * dx < -(HALF + .12); }, 'the cables on their brackets, on the cliff side'],
+  'black-streets-west': [({ z }) => z > 156.8, 'the floor of the shut house across its end, behind its solid front'],
   'edge-gate-yard': [({ x, z }) => z > YARD_RIM.south + .3 || x < YARD_RIM.west - .12, 'the ground inside the south shed, behind its firm front, and the two landing planks of the line beyond the west railing'],
 };
 /** Known: over how many edges of an open district a leap ends in his death, or where the floor map knows no way on, whose it is, and what about it. A number may only go down. It is
@@ -179,14 +183,15 @@ function floorsOf(card: Card, place: Place): string[] {
   const points = drawn.get(card.id) ?? new Float32Array(), { level, away, holes } = floorsIn(points, place, nav, spotsOf(card), areasOf(card)), told = holes.filter((h) => sinks(place, h.at) && !OUTSIDE[card.id]?.[0](h.at)).map(({ size, at, wide, deep }) => `${size.toFixed(1)} m2 round ${at.x.toFixed(1)}, ${at.y.toFixed(2)}, ${at.z.toFixed(1)}, ${wide.toFixed(1)} by ${deep.toFixed(1)} m`);
   if (env.SAYS || env.FLOORS) { console.log(`FLOORS ${card.id}: ${level ? told.length || 'none' : 'NOT JUDGED, nothing it draws lies level with a floor he walks on'} (${points.length / 3} points drawn, ${level} by a floor${away ? `, ${away.toFixed(1)} m2 more where he does not get to on foot` : ''})`); for (const t of told) console.log(`HOLE ${card.id}: ${t}`); } return told;
 }
-for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.DROPS || !due(card))(`${card.id}: a leap at a railing does not take him over it, and there is a floor where one is drawn`, async () => {
+for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.DROPS || !!env.RUNS || !!env.WALKIN || !due(card))(`${card.id}: a leap at a railing does not take him over it, and there is a floor where one is drawn`, async () => {
   // (the railings are found before the file's edges stand: which of them need one is then its own question)
   const { place, all } = await placeOf(card), floors = env.BAKE || env.BARE ? null : floorsOf(card, place); if (env.FLOORS) { thickOf(card, place, all); return; } const rails = railsIn(card, all, place, nav); if (env.BAKE) rows[card.id] = rails.filter((r) => !r.held).map((r) => r.edge);
   const laid = Object.values(rows).flat().map(edge).filter((b) => near(b, areasOf(card)));
   // (all of them, not only those that he leaps at)
   const bare = railsIn(card, [...all, ...laid], place, nav).filter((r) => !r.held);
   const [owed, by] = env.ALL ? [0, ''] : OWED[card.id] ?? [0, '']; if (owed) console.warn(bare.length ? `KNOWN ${card.id} (${by}): ${bare.length} of ${owed} railings over a drop still have no edge: node tools/zone/rails.mjs ${card.id}` : `MENDED ${card.id}: take its line out of OWED`);
-  if (!env.BARE && bare.length > owed) expect(bare.map((r) => [r.x, r.foot, r.z].map((v) => v.toFixed(1)).join(', ')), `railings over a drop without an edge: node tools/zone/rails.mjs ${card.id}`).toEqual([]);
+  const seen = !env.ALL && SEEN.has(card.id); if (seen) expect(Array.from({ length: Math.min(8, bare.length) }, (_, i) => bare[Math.floor(i * bare.length / Math.min(8, bare.length))]!).filter((r) => runsOver(place, r, [false])).map((r) => [r.x, r.foot, r.z].map((v) => v.toFixed(1)).join(', ')), 'railings he walks over, without a leap').toEqual([]);
+  if (!env.BARE && !seen && bare.length > owed) expect(bare.map((r) => [r.x, r.foot, r.z].map((v) => v.toFixed(1)).join(', ')), `railings over a drop without an edge: node tools/zone/rails.mjs ${card.id}`).toEqual([]);
   // (not where the edge is known to be missing: there he goes over)
   const sure = rails.filter((q) => !bare.some((b) => b.x === q.x && b.z === q.z && b.foot === q.foot)), n = Math.min(LEAPS, sure.length), at = env.ALL ? rails : Array.from({ length: n }, (_, i) => sure[Math.floor(i * sure.length / n)]!);
   // (in the free city he goes where he likes: where he gets over without the file's edges he gets over with them too)
@@ -206,6 +211,37 @@ test.skipIf(!env.BAKE)('the edges are written', () => {
   mkdirSync(DIR, { recursive: true });
   for (const { id } of tried) if (rows[id]) writeFileSync(`${DIR}/${id}.json`, `${JSON.stringify(rows[id])}\n`);
 });
+/** he runs at a railing without a leap, straight and aslant, at a walk and with a dash: how he gets over it all the same, or nothing. (Only if he passes at the railing itself: past its end he may be on a stair, and a fall further on is another railing's) */
+function runsOver(place: Place, r: Rail, dashes: readonly boolean[] = [false, true]): string {
+  for (const turn of [0, -.8, .8]) for (const dash of dashes) {
+    const c = Math.cos(turn), q = Math.sin(turn), ox = r.out[0] * c - r.out[1] * q, oz = r.out[0] * q + r.out[1] * c, at = { x: r.x - ox * r.run * 1.3, y: r.foot + .5, z: r.z - oz * r.run * 1.3 }, d = place.phys.cast(at.x, at.y + .6, at.z, 0, -1, 0, 3)?.t; if (d === undefined) continue; at.y += .65 - d; if (at.y > r.foot + 1) continue; /* (that is on the railing's own top) */
+    const h = new Climber(place, at, 0), pad = new CodePad(), look = { yaw: Math.atan2(ox, oz) + Math.PI, pitch: 0 }; h.roams = true; let last = at.y, where = '', past = false, before = -1;
+    for (let t = 0, n = 0; t < 2.8; t += M.tick, n++) {
+      pad.now += M.tick; if (n > 30) pad.world(ox, oz, look); /* (he has landed by then: steered out of the fall his hands take the rail) */ if (dash && n === 34) pad.press('dodge'); h.tick(pad, look); place.phys.step();
+      const dx = h.pos.x - r.x, dz = h.pos.z - r.z, on = dx * r.out[0] + dz * r.out[1]; if (before < 0 && on >= 0) past = Math.abs(dx * r.out[1] - dz * r.out[0]) < .9 && Math.abs(h.pos.y - r.foot - .5) < 1.6; before = on;
+      if (h.grounded) { last = h.pos.y; where = `${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}`; } if (h.pos.y < last - 4) { if (!past) break; return `${turn} ${dash ? 'dash' : 'walk'} from ${where}, began ${(at.y - r.foot).toFixed(2)} over its foot, ${(r.run * 1.3).toFixed(1)} m off`; }
+    }
+  }
+  return '';
+}
+/** at every railing of a district */
+for (const card of tried) test.skipIf(!existsSync(path) || !env.RUNS)(`${card.id}: nobody runs over a railing`, async () => {
+  const { place, all } = await placeOf(card), rails = [...railsIn(card, all, place, nav), ...railsIn(card, all, place, nav, true)], over: string[] = [];
+  for (const r of rails) {
+    const how = runsOver(place, r);
+    if (how) over.push(`${r.x.toFixed(1)}, ${r.foot.toFixed(1)}, ${r.z.toFixed(1)}: ${how}`);
+  }
+  console.log(`RUNS ${card.id}: ${rails.length} railings, ${over.length} let him run over`); for (const o of over) console.log(`RUNOVER ${card.id} ${o}`);
+}, 600_000);
+const PLANS = import.meta.glob('../../src/districts/*/plan.ts');
+for (const card of tried) test.skipIf(!existsSync(path) || !env.WALKIN)(`${card.id}: he walks into its fronts`, async () => {
+  const { place } = await placeOf(card), m = await PLANS[`../../src/districts/${card.id}/plan.ts`]?.() as { QUARTER?: { y: number; plan: { fronts: { id: string; left: number[]; right: number[] }[] } } } | undefined; let n = 0, fell = 0, far = 0; if (!m?.QUARTER) { console.log(`WALKIN ${card.id}: not made by quarter.ts, not asked`); return; }
+  for (const f of m.QUARTER.plan.fronts) { const [ax, az] = f.left as [number, number], [bx, bz] = f.right as [number, number], long = Math.hypot(bx - ax, bz - az), ox = (bz - az) / long, oz = -(bx - ax) / long;
+    for (let k = .3; k < long; k += .7) for (const turn of [0, -.6, .6]) { const sx = ax + (bx - ax) * k / long, sz = az + (bz - az) * k / long, c = Math.cos(turn), q = Math.sin(turn), dx = ox * c - oz * q, dz = ox * q + oz * c, h = new Climber(place, { x: sx - ox * 1.2, y: m.QUARTER.y + .15, z: sz - oz * 1.2 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; n++; let last = '', bad = false;
+      for (let t = 0, i = 0; t < 3; t += M.tick, i++) { pad.now += M.tick; if (i > 10) pad.world(dx, dz, look); h.tick(pad, look); place.phys.step(); if (h.grounded) { last = `${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}`; } if (h.pos.y < m.QUARTER.y - 3) { bad = true; break; } }
+      const into = (h.pos.x - sx) * ox + (h.pos.z - sz) * oz; if (!bad) far = Math.max(far, into); if (bad) { fell++; console.log(`FELL ${card.id} ${f.id} at ${k.toFixed(1)} turned ${turn}: last stood ${last}`); } } }
+  console.log(`WALKIN ${card.id}: ${n} times into its fronts, fell ${fell}, got at most ${far.toFixed(1)} m in`);
+}, 600_000);
 /** he walks at it, without a jump: is he 3 m lower after 1.5 s? */
 function walksOff(place: Place, { p, out: [ox, oz] }: Bare): boolean {
   const h = new Climber(place, { x: p.x, y: p.y + .05, z: p.z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(ox, oz) + Math.PI, pitch: 0 };

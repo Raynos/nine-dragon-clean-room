@@ -525,3 +525,8 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   first row, with paper lamps all the way up its ropes, so that one sees from Gold Street that something is up
   there. A basket rides up to it from the row's end; above are the rope makers' planks, the open sky and the whole
   gorge. The galleries between stay scenery. Nobody fights there, and no new story words.
+- **Behind Riverside's southern bridge lie four small quarters, one after the other** (the builder's own choice):
+  boats, lanterns, shadows, a carousel. The floating market's canal is waist-deep, so that falling in is a joke and
+  no loss; the raft carries him down it on a rope. The lantern makers hang patterns to dry over the yards. The shadow
+  players' puppets stop when somebody strikes before their stage. The carousel turns with him on it, three times
+  round for a ride, and its music box slows as it does. Small names only; nobody of the story is there.

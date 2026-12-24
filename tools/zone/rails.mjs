@@ -6,6 +6,8 @@
 //   node tools/zone/rails.mjs --floors [<id>,<id>]                           lists where a floor is drawn and nothing holds him, and what is too thick for a railing and lets him over
 //   node tools/zone/rails.mjs --drops [<id>,<id>]                            leaps at every edge of a floor with more than 2 m below, whatever stands there, and says what becomes of him:
 //                                                                            DIES, FALLS ON, SHUT IN are faults; SET BACK (unharmed) and WALKS ON are none. Up to 4 minutes a district
+//   node tools/zone/rails.mjs --runs [<id>,<id>]                            runs at every railing without a leap, straight and aslant, at a walk and with a dash: RUNOVER is a fault
+//   node tools/zone/rails.mjs --fronts <id>,<id>                             walks into every shop and house front of a street made by src/districts/quarter.ts: FELL is a fault
 //
 // It writes only the districts it was asked for, each into its own file; without a name, all that are open.
 // Run it when a district opens or its railings change, and for a new city (new-city.mjs does). A box where a leap is meant stands in the card (`leaps`).
@@ -15,6 +17,6 @@ import { join, resolve } from 'node:path';
 
 // (it starts the test, and the test must never start it: each would start the other for ever)
 if (process.env.BAKE || process.env.LIST || process.env.VITEST) throw new Error('tools/zone/rails.mjs was started or imported by its own test');
-const ROOT = resolve(import.meta.dirname, '../..'), args = process.argv.slice(2), path = args.find((a) => a.endsWith('.gz')), bare = args.includes('--bare'), floors = args.includes('--floors'), drops = args.includes('--drops'), ids = args.find((a) => !a.endsWith('.gz') && !a.startsWith('--'));
+const ROOT = resolve(import.meta.dirname, '../..'), args = process.argv.slice(2), path = args.find((a) => a.endsWith('.gz')), bare = args.includes('--bare'), floors = args.includes('--floors'), drops = args.includes('--drops'), runs = args.includes('--runs'), fronts = args.includes('--fronts'), ids = args.find((a) => !a.endsWith('.gz') && !a.startsWith('--'));
 mkdirSync(join(ROOT, 'src/zone/city/edges'), { recursive: true });
-execFileSync(join(ROOT, 'node_modules/.bin/vitest'), ['run', '--reporter=verbose', 'tests/zone/rails-hold.test.ts'], { cwd: ROOT, stdio: 'inherit', timeout: drops ? 3_600_000 : 900_000, env: { ...process.env, ...(drops ? { DROPS: '1' } : floors ? { FLOORS: '1' } : bare ? { LIST: '1' } : { BAKE: '1', ALL: '1', SAYS: '1' }), ...(path && { CITY: resolve(path) }), ...(ids && { ONLY: ids }) } });
+execFileSync(join(ROOT, 'node_modules/.bin/vitest'), ['run', '--reporter=verbose', 'tests/zone/rails-hold.test.ts'], { cwd: ROOT, stdio: 'inherit', timeout: drops || runs || fronts ? 3_600_000 : 900_000, env: { ...process.env, ...(drops ? { DROPS: '1' } : runs ? { RUNS: '1' } : fronts ? { WALKIN: '1' } : floors ? { FLOORS: '1' } : bare ? { LIST: '1' } : { BAKE: '1', ALL: '1', SAYS: '1' }), ...(path && { CITY: resolve(path) }), ...(ids && { ONLY: ids }) } });
