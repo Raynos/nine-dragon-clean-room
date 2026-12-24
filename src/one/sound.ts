@@ -78,7 +78,7 @@ export class OneSound {
   /** when a beat of any mission begins: what that beat sounds like, or else its place */
   at(mission: string, beat: string, place: string): void {
     if (mission === 'm1') { this.beat(beat as M1Beat); return; }
-    this.cut(); this.bed.out(); const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; this.place = mix; this.low = false; this.next = TRAINS.first; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
+    this.cut(); this.bed.out(); const bed = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place]; if (!bed) console.warn(`no bed of sound for ${mission}.${beat} (${place}): src/one/beds.ts`); const [mix, secs] = bed ?? [{}, 1]; this.place = mix; this.low = false; this.next = TRAINS.first; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
     const o = ONCE[id], moment = MOMENTS[o?.with ?? id];
