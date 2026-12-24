@@ -48,7 +48,8 @@ export const everyScreen: Beat = ({ game }) => {
     if (n === 2) return shot(V(0.75, 1.35, tall ? 9.6 : 7.6), V(0.75, 1.75, 0), tall ? 52 : 48, a);
     if (n === 3) return shot(V(HIM.x - 0.35 + 0.02 * k, 1.42, HIM.z + 2.5), V(HIM.x + 0.05, 1.56, HIM.z), 36, a);
     if (n === 4) return shot(V(HIM.x + 0.75, 2.15, HIM.z - 1.35), V(-1.6, 1.15, 8.5), 56, a);
-    if (n === 5) return shot(V((HIM.x + HER.x) / 2, 1.2, tall ? 6.6 : 5.1), V((HIM.x + HER.x) / 2, 1.0, 0.7), 40, a);
+    // (never beyond the stage's front edge: there the hall's lamps burn, and they take a second to change)
+    if (n === 5) return shot(V((HIM.x + HER.x) / 2, 1.2, tall ? 5.35 : 5.1), V((HIM.x + HER.x) / 2, 1.0, 0.7), tall ? 50 : 40, a);
     if (n === 6) { const i = Math.min(2, Math.floor(k / C5.each)), { x } = ELSEWHERE[i]!; return i === 0 ? shot(V(x + 0.75, 1.72, 2.9), V(x + 0.1, 1.62, -1.6), 48, a) : i === 1 ? shot(V(x + 1.5, 1.6, 2.9), V(x + 0.05, 1.55, -1.7), 46, a) : shot(V(x + 0.4, 1.5, 5.4), V(x, 3.1, -2.5), 56, a); }
     return shot(V(TAO.x - 1.75, 1.78, TAO.z - 0.42), V(HER.x, 1.2, HER.z), 50, a);
   };
