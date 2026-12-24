@@ -7,7 +7,7 @@ const START = /<script>\s*([\s\S]*?)<\/script>/.exec(readFileSync(resolve(import
 type How = { cache?: string; method?: string; headers?: unknown };
 const page = (answers: number[], had = 0) => {
   const asked: { url: string; cache: string; how?: How }[] = [], gone: string[] = [];
-  const window: Record<string, unknown> = { fetch: async (what: string | URL | Request, how?: How) => { const url = String((what as Request).url ?? what); asked.push({ url, cache: how?.cache ?? 'default', how }); const status = answers.shift() ?? 200; return { url, status, ok: status < 300 }; } };
+  const window: Record<string, unknown> = { fetch: async (what: string | URL | Request, how?: How) => { const url = String((what as Request).url ?? what); asked.push({ url, cache: how?.cache ?? 'default', how }); const status = answers.shift() ?? 200; if (!status) throw new TypeError('Failed to fetch'); return { url, status, ok: status < 300 }; } };
   new Function('window', 'document', 'sessionStorage', 'navigator', 'location', 'addEventListener', 'dispatchEvent', 'PerformanceObserver', START)(window, { documentElement: { dataset: {} }, getElementById: () => null, hidden: false },
     { getItem: (k: string) => (k === 'one.again' && had ? String(had) : null), setItem() {}, removeItem() {} }, { onLine: true }, { reload() {} }, () => {}, (e: Event) => { gone.push(e.type); }, class { observe(): void {} });
   return { asked, gone, fetch: window.fetch as (what: unknown, how?: How) => Promise<{ status: number }> };
@@ -29,7 +29,11 @@ it('does not keep an answer that was no file, and says so when the file is reall
   const q = page([404, 404]); expect((await q.fetch(HAIR)).status).toBe(404); expect(q.gone).toEqual(['filegone']);
 });
 it('waits and asks again while the server is busy, and keeps what the caller said', async () => {
-  const p = page([503, 200]), r = p.fetch(HAIR, { headers: { a: 'b' } }); await vi.advanceTimersByTimeAsync(500); expect((await r).status).toBe(200); expect(p.asked.map((a) => a.cache)).toEqual(['force-cache', 'force-cache']); expect(p.asked[0]!.how!.headers).toEqual({ a: 'b' });
+  const p = page([503, 200]), r = p.fetch(HAIR, { headers: { a: 'b' } }); await vi.advanceTimersByTimeAsync(1000); expect((await r).status).toBe(200); expect(p.asked.map((a) => a.cache)).toEqual(['force-cache', 'force-cache']); expect(p.asked[0]!.how!.headers).toEqual({ a: 'b' });
+});
+it('asks four times for a file that is refused (503, 429) or breaks off, after 1, 3 and 8 s, and once for one that comes or is not there', async () => {
+  for (const no of [503, 429, 0]) { const p = page([no, no, no, 200]), r = p.fetch(HAIR); for (const [ms, asked] of [[0, 1], [1000, 2], [2900, 2], [100, 3], [7900, 3], [100, 4]] as const) { await vi.advanceTimersByTimeAsync(ms); expect(p.asked, `${no}`).toHaveLength(asked); } expect((await r).status).toBe(200); }
+  const p = page([200]); await p.fetch(`${SITE}/kept.json`); expect(p.asked).toHaveLength(1); const q = page([404]); expect((await q.fetch(`${SITE}/kept.json`)).status).toBe(404); expect(q.asked).toHaveLength(1);
 });
 it('fetches all of it anew after two starts that failed, and leaves a browser without a memory alone', async () => {
   const p = page([200], 2); await p.fetch(HAIR); expect(p.asked[0]!.cache).toBe('reload'); const q = page([200], 9); await q.fetch(HAIR); expect(q.asked[0]!.cache).toBe('default');

@@ -17,15 +17,22 @@ function city(): { goes(s: number, x?: number): Promise<number>; is(): unknown; 
 }
 const lost = new TypeError('Failed to fetch dynamically imported module: https://x/look.js'), FAR = 400;
 
-test('a district whose script does not come is asked for again after 2, 5 and 15 s, once more when he comes back, and then no more', async () => {
+test('a district whose script does not come is asked for again after 2, 5, 15, 30, 60 and 120 s, once more when he comes back, and then no more', async () => {
   vi.spyOn(console, 'warn').mockImplementation(() => {}); looksOf.mockRejectedValue(lost); const { goes, is } = city();
   expect(await goes(1.5)).toBe(1); expect(is()).toBe('broken'); expect(await goes(1.5)).toBe(2); expect(await goes(4)).toBe(2); expect(await goes(2)).toBe(3); expect(await goes(13)).toBe(3); expect(await goes(3)).toBe(4);
-  expect(await goes(60)).toBe(4); expect(await goes(5, FAR)).toBe(4); expect(await goes(60)).toBe(5); expect(await goes(5, FAR)).toBe(5); expect(await goes(60)).toBe(5);
+  expect(await goes(25)).toBe(4); expect(await goes(4)).toBe(5); expect(await goes(61)).toBe(6); expect(await goes(121)).toBe(7);
+  expect(await goes(200)).toBe(7); expect(await goes(5, FAR)).toBe(7); expect(await goes(60)).toBe(8); expect(await goes(5, FAR)).toBe(8); expect(await goes(60)).toBe(8);
 });
 
 test('it stands there as soon as its script comes, and also when he travels to it', async () => {
   vi.spyOn(console, 'warn').mockImplementation(() => {}); looksOf.mockRejectedValueOnce(lost).mockResolvedValue({}); const one = city(); await one.goes(4); expect(one.is()).toMatchObject({ card: { id: 'here' } }); expect(await one.goes(30)).toBe(2);
   looksOf.mockReset(); looksOf.mockRejectedValueOnce(lost).mockResolvedValue({}); const two = city(), at = { x: 0, y: 1, z: 0 }; await two.dress.round(at); expect(two.is()).toBe('broken'); await two.dress.round(at); expect(two.is()).toMatchObject({ card: { id: 'here' } });
+});
+
+test('the same when it is a picture or another file of it that was refused, but not when a file is not there', async () => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  for (const why of ['this picture did not come: work-wire.webp', 'props: 503', "the gorge's houses answered 429", 'Failed to fetch']) { looksOf.mockReset(); looksOf.mockRejectedValueOnce(new Error(why)).mockResolvedValue({}); const one = city(); await one.goes(4); expect(one.is(), why).toMatchObject({ card: { id: 'here' } }); }
+  looksOf.mockReset(); looksOf.mockRejectedValue(new Error('props: 404')); expect(await city().goes(40)).toBe(1);
 });
 
 test('a look that came and then failed is not asked for again', async () => {

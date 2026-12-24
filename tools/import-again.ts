@@ -11,8 +11,8 @@ export async function importAgain<T>(get: () => Promise<T>, waits: readonly numb
   }
   return get();
 }
-/** ms before each new try: the network is mostly back at once, and changes twice or three times in four seconds */
-export const WAITS = [200, 1000, 3000] as const;
+/** ms before each new try: the network is mostly back at once, and changes twice or three times in four seconds. The last is for a server that is busy (503) */
+export const WAITS = [200, 1000, 3000, 8000] as const;
 
 const HELPER = '\0vite/preload-helper.js', OWN = 'return baseModule().catch(handlePreloadError);';
 /** Vite's helper with the second try in it */

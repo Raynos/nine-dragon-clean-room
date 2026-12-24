@@ -9,12 +9,16 @@ export const plainOf = (url: string): string => (/(leaves|cloth|awnings)\b[^/]*\
 export const plain = (url: string): HTMLImageElement => { const c = Object.assign(document.createElement('canvas'), { width: 4, height: 4 }), g = c.getContext('2d')!; g.fillStyle = plainOf(url); g.fillRect(0, 0, 4, 4); return c as unknown as HTMLImageElement; };
 const online = (): Promise<void> => new Promise((r) => { if (navigator.onLine) r(); else addEventListener('online', () => r(), { once: true }); });
 
-const RESTS: readonly number[] = [400, 1200, 3000];
+const RESTS: readonly number[] = [1000, 3000, 8000];
 /** the same for what is no plain picture: asked for four times, then its last fault is thrown */
 export async function asked<T>(get: () => Promise<T>, rests = RESTS): Promise<T> {
   for (const rest of rests) { try { return await get(); } catch { await new Promise((r) => setTimeout(r, rest)); await online(); } }
   return get();
 }
+/** A picture to be drawn on a sheet of our own. Never `new Image()` for that: it asks once, and on 24 December 2026 one busy answer (503) for one sign took Hum Street its whole look. If it never comes it says so, and
+ *  whoever is made of it is asked for again as a whole (zone/comes.ts) */
+export const imageAt = (url: string, rests = RESTS, load = async (at: string): Promise<HTMLImageElement> => { const i = new Image(); i.src = at; await i.decode(); return i; }): Promise<HTMLImageElement> =>
+  asked(() => load(url), rests).catch((e: unknown) => { throw new Error(`this picture did not come: ${url}`, { cause: e }); });
 /** from now on, for every picture of the page. `rests`: ms before it is asked for again */
 export function picturesCome(rests = RESTS, stand: (url: string) => HTMLImageElement = plain, loader: { load: Load } = THREE.ImageLoader.prototype as unknown as { load: Load }): void {
   const { load } = loader;

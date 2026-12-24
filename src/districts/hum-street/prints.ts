@@ -1,6 +1,7 @@
 // The signs the electricians have painted for their twelve fronts (src/screens/art), on one page and in one draw, as the street kit does it
 // (src/look/street/signs.ts). Two have glass tubes, lit from a mask of their own.
 import * as THREE from 'three/webgpu';
+import { imageAt } from '../../look/plain';
 import { attribute, float, texture, uv } from '../../look/tsl';
 import danger from '../../screens/art/m5-danger.webp';
 import line from '../../screens/art/m5-line.webp';
@@ -38,7 +39,7 @@ export interface Print { name: PrintName; at: THREE.Matrix4 }
 
 async function page(all: readonly Cut[], scale: number, color: boolean): Promise<THREE.Texture> {
   const c = document.createElement('canvas'); c.width = PAGE[0] * scale; c.height = PAGE[1] * scale; const g = c.getContext('2d')!;
-  await Promise.all(all.map(async (q) => { const i = new Image(); i.src = q.url; await i.decode(); g.drawImage(i, q.x * scale, q.y * scale, q.w * scale, q.h * scale); }));
+  await Promise.all(all.map(async (q) => { g.drawImage(await imageAt(q.url), q.x * scale, q.y * scale, q.w * scale, q.h * scale); }));
   const t = new THREE.CanvasTexture(c); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
 }
 /** all signs of the street, and what frees them again */
