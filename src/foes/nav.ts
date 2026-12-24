@@ -245,7 +245,10 @@ export class GridNav implements Nav {
 /** A grid that nobody asks yet: it is felt in the pictures to come, and what is left of it at once as soon as somebody asks */
 export class LateNav implements Nav {
   private readonly its: Slowly<GridNav>;
-  constructor(phys: Physics, box: Box3) { this.its = new Slowly(GridNav.making(phys, box)); /* (he left, and its world with him) */ this.its.soon().catch(() => undefined); }
+  private broke = false;
+  constructor(phys: Physics, box: Box3) { this.its = new Slowly(GridNav.making(phys, box)); /* (he left, and its world with him) */ this.its.soon().catch(() => { this.broke = true; }); }
+  /** nothing is left of it to be felt: whoever is put down on it before asks for it as he lands, and gets all the rest in one picture */
+  get ready(): boolean { return this.its.is !== undefined || this.broke; }
   nearest(p: Vec, r?: number): Vec | null { return this.its.now().nearest(p, r); }
   path(from: Vec, to: Vec): Way[] | null { return this.its.now().path(from, to); }
   lineClear(from: Vec, to: Vec): boolean { return this.its.now().lineClear(from, to); }

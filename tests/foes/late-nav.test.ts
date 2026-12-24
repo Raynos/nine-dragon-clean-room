@@ -1,5 +1,5 @@
 // A walking grid felt in pieces is the same grid, and one that somebody asks before it is done answers at once (src/foes/nav.ts)
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { Physics } from '../../src/core/physics';
 import { GridNav, LateNav } from '../../src/foes/nav';
 import { floorMaking, floorRound } from '../../src/zone/floor';
@@ -17,4 +17,11 @@ it('answers at once when somebody asks before it is done', async () => {
 });
 it('says that there is no floor in pieces too', async () => {
   const p = await yard(), at = { x: 40, y: 0, z: 0 }; expect(floorRound(p, at)).toBeNull(); expect(floorMaking(p, at).next()).toEqual({ done: true, value: null });
+});
+it('says when it is felt to the end, so that nobody is put down on it before', async () => {
+  const pictures: (() => void)[] = []; vi.stubGlobal('document', { documentElement: { dataset: { shown: 'yes' } } }); vi.stubGlobal('requestAnimationFrame', (f: () => void) => pictures.push(f));
+  try {
+    const p = await yard(), late = new LateNav(p, BOX); expect(late.ready).toBe(false); for (let i = 0; i < 400 && !late.ready; i++) { for (const f of pictures.splice(0)) f(); await new Promise((r) => { setImmediate(r); }); }
+    expect(late.ready).toBe(true);
+  } finally { vi.unstubAllGlobals(); }
 });
