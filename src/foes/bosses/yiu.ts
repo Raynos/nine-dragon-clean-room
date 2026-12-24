@@ -15,7 +15,7 @@ import type { Ropes } from './tsang';
 const DT = M.tick, THIRD = 1 / 3;
 export const YIU = {
   /** s the floor is light before she reaches for the lever, in each round; and at the latest so long after that it is heavy, even if she had nobody to strike */
-  light: [2.6, 2.2, 1.4], waits: 1.6, /** her hook in the last round: so much of its warning (s), and so much harder */ last: { wind: 0.88, mul: 1.2 },
+  light: [2.6, 2.2, 1.4], /** so much of the weight's blow is left when the pool is full */ swims: 0.5, waits: 1.6, /** her hook in the last round: so much of its warning (s), and so much harder */ last: { wind: 0.88, mul: 1.2 },
   /** s she is open after her blow, in each round; more when her hook met his blade; more once when a heavy cut has sat her down; and the floor lets go so long after it */
   open: [2.6, 2.4, 2.2], turned: 0.6, sits: 0.9, after: 0.5,
   /** what gets through: on a light floor, on a heavy one, and while she is open */
@@ -40,7 +40,7 @@ export const YIU_BLOWS: Readonly<Record<'hook' | 'butt' | 'weight' | 'brake', At
 export type YiuEvent = /** her hand is on the lever: the chains begin to move */ { type: 'lever' } | { type: 'light' | 'heavy' | 'falls' | 'bounces' | 'sits' | 'pulled' | 'beaten' } | /** the cable's note drops: it is coming past; and it is there */ { type: 'comes' | 'passes' } | /** the brake: he stood, or he did not */ { type: 'brake'; stood: boolean } | { type: 'round'; round: 2 | 3 };
 export interface YiuSetup {
   /** her platform: its chains, and its own metres: +x is the open side, and her lever stands at `lever` */ ropes: Ropes; lever?: { x: number; z: number };
-  /** s he has held his parry: his knees are bent */ knees?: () => number; tries?: number; on?: (e: YiuEvent) => void;
+  /** s he has held his parry: his knees are bent */ knees?: () => number; /** the pool below is full again: what goes over the side only gets wet, and the weight takes half */ swims?: boolean; tries?: number; on?: (e: YiuEvent) => void;
 }
 /** (story-v2: light, whatever he throws at her bounces off; the chains say which it is) */
 const BOUNCES: Weak = { word: 'Bounced', line: 'While the chains hang slack you are too light to cut. Strike when they pull tight.' };
@@ -63,7 +63,7 @@ export class Yiu implements Mind {
   /** m from where she stands at her lever */
   private get home(): number { const l = this.o.ropes.world(this.lever.x, this.lever.z); return Math.hypot(l.x - this.f.pos.x, l.z - this.f.pos.z); }
   private tell(e: YiuEvent): void { this.o.on?.(e); }
-  private begins(): void { const k = YIU.eases[Math.min(this.o.tries ?? 0, YIU.eases.length - 1)]!; this.f.change(Object.values(YIU_BLOWS).map((a) => ({ ...a, ...(this.round === 3 && a.id === 'hook' ? { wind: YIU.last.wind, mul: a.mul * k * YIU.last.mul } : { mul: a.mul * k }) })), YIU.pace[this.round - 1]!, this.floor); }
+  private begins(): void { const k = YIU.eases[Math.min(this.o.tries ?? 0, YIU.eases.length - 1)]!; this.f.change(Object.values(YIU_BLOWS).map((a) => ({ ...a, ...(this.round === 3 && a.id === 'hook' ? { wind: YIU.last.wind, mul: a.mul * k * YIU.last.mul } : { mul: a.mul * k * (a.id === 'weight' && this.o.swims ? YIU.swims : 1) }) })), YIU.pace[this.round - 1]!, this.floor); }
   /** the floor lets go */
   private lightens(): void { this.phase = 'light'; this.t = 0; this.struck_ = this.butted = this.sat = this.weigh = false; this.open = 0; this.drops = this.round === 3 && !this.drops; this.tell({ type: 'light' }); }
   private weighs(): void { if (this.phase === 'heavy') return; this.phase = 'heavy'; this.t = 0; this.tell({ type: 'heavy' }); }

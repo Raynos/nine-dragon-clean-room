@@ -26,7 +26,7 @@ export const YEUNG = {
   /** m he keeps; m/s in each round; s between two blows in each round */
   keeps: 2.2, pace: [1.7, 1.9, 2.8], rests: [0.75, 0.6, 0.28],
   /** those with the trays: m/s, m from him where they stop, m where he has walked into one, and at what speed of his own (m/s); s from the door's opening to the first step, and between two */
-  staff: { pace: 1.35, stops: 1.5, knocks: 0.62, walks: 1.2, door: 1.2, every: 3.4 },
+  staff: { pace: 1.35, stops: 1.5, knocks: 0.62, walks: 1.2, door: 1.2, every: 3.4, /** and so many times as long with only servants on their stair */ few: 1.7 },
   /** so near the table he can put his cup down (m) */
   table: 1.7,
   eases: [1, 0.6, 0.36],
@@ -46,7 +46,7 @@ export type SpiltBy = 'dash' | 'jump' | 'heavy' | 'sprint' | 'hurt' | 'tray' | '
 /** one of the house with a tray: where, which door, and whether they wait for somebody to let them by */
 export interface Tray { door: number; at: Vec; u: number; facing: number; waits: boolean; /** s until the first step: the door stands open */ opens: number; knocked: boolean }
 export type YeungEvent = { type: 'spilt'; by: SpiltBy } | { type: 'filled' | 'steadies' | 'puts' | 'down' } | { type: 'door'; door: number; at: Vec } | { type: 'round'; round: 2 | 3 } | /** `full`: he never spilt a drop and still holds it */ { type: 'beaten'; full: boolean };
-export interface YeungSetup { /** the hall table */ table: Vec; /** where the house crosses: from a door to the other side */ ways: readonly { from: Vec; to: Vec }[]; tries?: number; on?: (e: YeungEvent) => void }
+export interface YeungSetup { /** the hall table */ table: Vec; /** where the house crosses: from a door to the other side */ ways: readonly { from: Vec; to: Vec }[]; /** nobody is on the servants' stair but servants: fewer cross */ few?: boolean; tries?: number; on?: (e: YeungEvent) => void }
 const SPILLS: Partial<Record<string, SpiltBy>> = { dodge: 'dash', airdash: 'dash', zip: 'dash', dive: 'dash', glide: 'jump', vault: 'jump', mantle: 'jump' };
 
 export class Yeung implements Mind {
@@ -87,7 +87,7 @@ export class Yeung implements Mind {
 
   // ---- the house
   private crosses(): void {
-    const { ways } = this.o, S = YEUNG.staff, h = this.hero, { vel } = this.f.fight.hero; if (this.round === 2 && ways.length && (this.next -= DT) <= 0) { const door = this.door++ % ways.length, { from, to } = ways[door]!; this.next = S.every; this.trays.push({ door, at: { ...from }, u: 0, facing: Math.atan2(to.x - from.x, to.z - from.z), waits: false, opens: S.door, knocked: false }); this.tell({ type: 'door', door, at: from }); }
+    const { ways } = this.o, S = YEUNG.staff, h = this.hero, { vel } = this.f.fight.hero; if (this.round === 2 && ways.length && (this.next -= DT) <= 0) { const door = this.door++ % ways.length, { from, to } = ways[door]!; this.next = S.every * (this.o.few ? S.few : 1); this.trays.push({ door, at: { ...from }, u: 0, facing: Math.atan2(to.x - from.x, to.z - from.z), waits: false, opens: S.door, knocked: false }); this.tell({ type: 'door', door, at: from }); }
     for (let i = this.trays.length - 1; i >= 0; i--) {
       const t = this.trays[i]!, { from, to } = ways[t.door]!; if (t.opens > 0) { t.opens -= DT; continue; }
       const dx = h.x - t.at.x, dz = h.z - t.at.z, d = Math.hypot(dx, dz) || 1, ahead = dx * Math.sin(t.facing) + dz * Math.cos(t.facing) > 0; t.waits = d < S.stops && ahead;

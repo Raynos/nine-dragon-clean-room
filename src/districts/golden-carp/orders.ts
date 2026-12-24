@@ -30,4 +30,5 @@ export class Orders {
   private next({ x }: { x: number }): Order { return x > b1 - .3 ? 'plates' : this.turn++ % 2 ? 'soup' : 'fire'; }
 }
 /** is he in it? */
-export const touches = (what: Order, { x, y, z }: { x: number; y: number; z: number }): boolean => { const o = ORDERS[what]; return x > o.from && x < o.to && z > KITCHEN.z0 && z < KITCHEN.z1 && y > -.5 && y < 1.1; };
+/** (the coal hoist's men beaten, half the range is cold: from its middle on to the hall it is safe) */ export const COLD = (KITCHEN.z0 + KITCHEN.z1) / 2;
+export const touches = (what: Order, { x, y, z }: { x: number; y: number; z: number }, cold = false): boolean => { const o = ORDERS[what]; return x > o.from && x < o.to && z > KITCHEN.z0 && z < (cold && what === 'fire' ? COLD : KITCHEN.z1) && y > -.5 && y < 1.1; };

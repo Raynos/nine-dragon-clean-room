@@ -43,8 +43,8 @@ export default worldBoss({
     return { draw: (dt) => { if ((own.group.visible = o.near(mark.at, GONE))) own.draw(dt); }, end: () => { curtains.delete(o); own.end(); } };
   },
   stands({ o, mark, tries, level, parts, nav, beaten }) {
-    const { game, fight } = o, hall = hallAt(mark), gate = new Gate(o, hall.gate), own = curtains.get(o)!, stirs = (at: Vec, much: number): void => { const p = hall.own(at); own.stirs(p.x, p.z, much); };
-    const { foe } = chowIn(fight, level, { ...mark.at }, mark.facing, { hall, tries, on: (e) => {
+    const has = (camp: string): boolean => o.visit.won.camps.includes(camp), { game, fight } = o, hall = hallAt(mark), gate = new Gate(o, hall.gate), own = curtains.get(o)!, stirs = (at: Vec, much: number): void => { const p = hall.own(at); own.stirs(p.x, p.z, much); };
+    const { foe } = chowIn(fight, level, { ...mark.at }, mark.facing, { hall, tries, friends: has(story.chow.friends), lamps: has(story.chow.lamps), home: has(story.chow.home), on: (e) => {
       if (e.type === 'tick') { game.sound('stick', foe.pos); stirs(foe.pos, 0.25); } else if (e.type === 'sticks') game.sound('hit_wood', fight.hero.pos); else if (e.type === 'sleeve') { game.sound('cloth', fight.hero.pos); stirs(fight.hero.pos, 0.6); }
       else if (e.type === 'up') { game.sound('step_wood', foe.pos); stirs(foe.pos, 0.8); } else if (e.type === 'curtain') { game.sound('cloth', e.at); stirs(e.at, 1.2); } else if (e.type === 'lands') game.sound('land_heavy', foe.pos); else if (e.type === 'beaten') { gate.open(); beaten(); }
     } }, { nav });

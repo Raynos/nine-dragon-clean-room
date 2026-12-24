@@ -15,7 +15,7 @@ import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from 
 const DT = M.tick;
 export const SZETO = {
   /** s a rivet lies glowing where it fell; m about that place it still finds him */
-  glows: 4, finds: 0.95, /** s of a throw's warning in which the rivet flies */ flies: 0.6,
+  glows: 4, /** and so many times as long with the lamps back */ longer: 1.6, finds: 0.95, /** s of a throw's warning in which the rivet flies */ flies: 0.6,
   /** he has crossed when he is so near to her forge (m); the end of round one is a gift of so much of her health */
   crossed: 4.2, crossing: 0.12,
   /** s after a parry in which he may still lean; and so far beside her he may aim (rad), in round two and three */
@@ -45,7 +45,7 @@ export const SZETO_BLOWS: Readonly<Record<'rivet' | 'high' | 'low' | 'dark' | 't
 export interface Rivet { how: 'hand' | 'flies' | 'lies' | 'back'; from: Vec; to: Vec; /** s so far, and in all */ t: number; of: number; high: number }
 export const rivetAt = ({ from, to, t, of, high }: Rivet): Vec => { const u = Math.min(1, t / of); return { x: from.x + (to.x - from.x) * u, y: from.y + (to.y - from.y) * u + 4 * high * u * (1 - u), z: from.z + (to.z - from.z) * u }; };
 export type SzetoEvent = /** the dot is up; it leaves; it fell there */ { type: 'dot' | 'throws' } | { type: 'falls'; at: Vec } | /** he turned it aside: towards her, or not */ { type: 'sent'; found: boolean; at: Vec } | /** her boots on a beam; down from it; up again */ { type: 'boots' | 'down' | 'up'; at: Vec } | { type: 'lid' | 'beaten' } | { type: 'round'; round: 2 | 3 };
-export interface SzetoSetup { /** on the deck, beside the fire */ forge: Vec; /** where she stands in the steel */ beams: readonly Vec[]; /** which way he leans now (a yaw); null: he does not */ lean?: () => number | null; tries?: number; on?: (e: SzetoEvent) => void }
+export interface SzetoSetup { /** on the deck, beside the fire */ forge: Vec; /** where she stands in the steel */ beams: readonly Vec[]; /** which way he leans now (a yaw); null: he does not */ lean?: () => number | null; /** two of the lamps work again: what lies there is seen for longer */ lamps?: boolean; tries?: number; on?: (e: SzetoEvent) => void }
 export class Szeto implements Mind {
   readonly look: Shown = { stance: 'forge', k: 1 };
   readonly dogged = true; readonly swivel = 8; readonly looms = 60;
@@ -67,7 +67,7 @@ export class Szeto implements Mind {
     const { f } = this, { act } = f; if (!this.begun) { this.begun = true; this.begins(); }
     if (!f.fight.hero.grounded) this.flew = f.fight.time; this.t += DT; this.wait = Math.max(0, this.wait - DT); if (this.open > 0 && (this.open = Math.max(0, this.open - DT)) <= 0) { this.wait = 0.4; this.n = 0; if (this.round === 3) this.climbs(); }
     for (let i = this.rivets.length - 1; i >= 0; i--) {
-      const r = this.rivets[i]!; if (r.how === 'hand') { r.from = r.to = this.hand; continue; } r.t += DT; if (r.how === 'lies' && r.t > SZETO.glows) this.rivets.splice(i, 1);
+      const r = this.rivets[i]!; if (r.how === 'hand') { r.from = r.to = this.hand; continue; } r.t += r.how === 'lies' && this.o.lamps ? DT / SZETO.longer : DT; if (r.how === 'lies' && r.t > SZETO.glows) this.rivets.splice(i, 1);
       else if (r.how === 'back' && r.t >= r.of) this.falls(r, r.to);
     }
     if (this.leans) { const { leans } = this, way = this.o.lean?.() ?? null; if (way !== null) { this.leans = null; this.sent(way); } else if ((leans.left -= DT) <= 0) { this.leans = null; this.drops(); } }

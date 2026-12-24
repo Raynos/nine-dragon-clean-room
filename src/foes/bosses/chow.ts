@@ -27,7 +27,7 @@ export const CHOW = {
   /** what gets through her irons, and while she is open */
   through: 0.45, open: 1.4,
   /** round two: up in so long, the curtain swings so long, and she is open so long after she came down on nobody; rows between two climbs */
-  climbs: 0.6, swings: 1, lands: 1.7, rows: 1, bunk: 1.75,
+  climbs: 0.6, swings: 1, /** and so much longer with the lamps back */ sooner: 1.35, lands: 1.7, rows: 1, bunk: 1.75,
   /** round three: she stands still so long; nearer than this (m) his sword does nothing; the pommel sends her so fast (m/s) and leaves her open so long (s) */
   enjoys: 1, /** and if he does not come in after her for so long, she comes out to him (s) */ waits: 12, inside: 1.45, shoved: 7, room: 1.9, /** and out of his arm her irons turn nearly all of it */ outside: 0.25,
   /** hands hold on to his sleeve when he has stood in one place so long (s), at most so often, and for so long */
@@ -76,7 +76,7 @@ export class Hall {
 
 // ---------------------------------------------------------------- her
 export type ChowEvent = { type: 'tick'; side: 'left' | 'right' } | { type: 'breaks' | 'sticks' | 'sleeve' | 'lands' | 'inside' | 'pommel' | 'beaten' } | { type: 'up' } | { type: 'curtain'; at: Vec } | { type: 'round'; round: 2 | 3 };
-export interface ChowSetup { hall: Hall; tries?: number; /** her two nephews are home again: she fights less hard */ home?: boolean; /** the lodgers he helped keep their hands to themselves */ friends?: boolean; on?: (e: ChowEvent) => void }
+export interface ChowSetup { hall: Hall; tries?: number; /** her two nephews are home again: she fights less hard */ home?: boolean; /** the lodgers he helped keep their hands to themselves */ friends?: boolean; /** the lamps over the aisles are back: one sees the curtain stir so much sooner */ lamps?: boolean; on?: (e: ChowEvent) => void }
 type Id = keyof typeof IRONS;
 export class Chow implements Mind {
   readonly look: Shown = { stance: 'elbows', k: 1 };
@@ -97,7 +97,7 @@ export class Chow implements Mind {
   private get narrow(): boolean { return this.o.hall.aisle(this.hero) >= 0; }
   private get floor(): number { return this.round === 3 ? 0 : Math.ceil(this.f.maxHp * (1 - this.round * THIRD)); }
   private tell(e: ChowEvent): void { this.o.on?.(e); }
-  private begins(): void { const k = CHOW.eases[Math.min(this.o.tries ?? 0, CHOW.eases.length - 1)]! * (this.o.home ? CHOW.home : 1); this.f.change(Object.values(IRONS).map((a) => ({ ...a, mul: a.mul * k })), CHOW.pace[this.round - 1]!, this.floor); this.left = 0; }
+  private begins(): void { const k = CHOW.eases[Math.min(this.o.tries ?? 0, CHOW.eases.length - 1)]! * (this.o.home ? CHOW.home : 1); this.f.change(Object.values(IRONS).map((a) => ({ ...a, mul: a.mul * k, wind: a.id === 'drop' && this.o.lamps ? a.wind * CHOW.sooner : a.wind })), CHOW.pace[this.round - 1]!, this.floor); this.left = 0; }
   private opens(secs: number): void { this.open = secs; this.left = 0; this.rest = 0; }
   /** the first of the row, met: the rest does not come */
   private breaks(): void { const id = this.f.act?.a.id ?? this.saw?.a.id; if (id !== 'left' && id !== 'right') return; this.met = true; this.opens(CHOW.breaks); this.tell({ type: 'breaks' }); }

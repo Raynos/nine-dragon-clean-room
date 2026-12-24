@@ -16,7 +16,7 @@ export const FOK = {
   /** he keeps so far off in the dark (m), and goes round at that pace (m/s); and to a lamp at this one; to a window he hurries, for it is his street */
   keeps: 3.9, pace: 1.5, comes: 2.7, hurries: 4.4,
   /** a lamp is left alone when he is so far from it (m), for so long (s); so near to one that is out he takes it up again (m) */
-  alone: 2.3, left: 0.5, takes: 1.3,
+  alone: 2.3, left: 0.5, takes: 1.3, /** and so much of that distance in a dry street */ dry: 0.75,
   /** s he looks both ways, and s he bends over it; in round three s before a window. (There the hero went five metres round a corner to be away from it: with 3.6 s in all he came back too late, and lit window after window for nothing) */
   looks: [0.9, 0.9, 0.9], bends: [3.2, 3, 5], /** s he stands in his own light when it met nobody, and when it did */ glares: 3, dazzles: 1.1,
   /** s the hero sees nothing after it; and s the hot tin ticks */ blind: 1.5, ticks: 5, each: 0.45,
@@ -38,7 +38,7 @@ export const FOK_BLOWS: Readonly<Record<'stave' | 'sweep' | 'glare', Attack>> = 
 export interface Pane { id: string; at: Vec }
 export type FokEvent = /** the hero's lamp: he put it down, Fok turned it down, he took it up again */ { type: 'lamp'; how: 'down' | 'out' | 'up' } | /** he stands in the light of a lamp or a window, and leaves it */ { type: 'there' | 'gone' }
   | { type: 'squeak' } | /** it is white; and it met nobody */ { type: 'blind' | 'missed' } | { type: 'tick'; at: Vec } | /** a window: lit by the hero, turned down by Fok, left burning */ { type: 'window'; id: string; how: 'lit' | 'out' | 'stays' } | { type: 'beaten' } | { type: 'round'; round: 2 | 3 };
-export interface FokSetup { windows: readonly Pane[]; /** he looks away from him: the lens is turned */ turned?: () => boolean; tries?: number; on?: (e: FokEvent) => void }
+export interface FokSetup { windows: readonly Pane[]; /** he looks away from him: the lens is turned */ turned?: () => boolean; /** the street is dry, and his boots don't splash: he need not go so far from the lamp */ dry?: boolean; tries?: number; on?: (e: FokEvent) => void }
 /** 'dark': out of the light. 'comes': on his way to a lamp. 'looks', 'bends': at it. 'glares': in his own light */
 export type FokState = 'dark' | 'comes' | 'looks' | 'bends' | 'glares';
 export class Fok implements Mind {
@@ -68,7 +68,7 @@ export class Fok implements Mind {
     this.t += DT; if (!act) this.wait = Math.max(0, this.wait - DT); this.blind = Math.max(0, this.blind - DT);
     if (this.hot > 0) { const was = Math.ceil(this.hot / FOK.each); this.hot -= DT; if (Math.ceil(this.hot / FOK.each) < was) this.tell({ type: 'tick', at: { ...f.pos } }); }
     if (lamp && !lamp.burns && Math.hypot(this.hero.x - lamp.at.x, this.hero.z - lamp.at.z) < FOK.takes && !this.lit) { this.lamp = null; this.tell({ type: 'lamp', how: 'up' }); }
-    const to = this.goal; if (to) { const d = Math.hypot(this.hero.x - to.x, this.hero.z - to.z); this.apart = d > FOK.alone ? this.apart + DT : 0; }
+    const to = this.goal; if (to) { const d = Math.hypot(this.hero.x - to.x, this.hero.z - to.z); this.apart = d > FOK.alone * (this.o.dry ? FOK.dry : 1) ? this.apart + DT : 0; }
     if (this.saw && act !== this.saw) { const was = this.saw; this.saw = null; if (was.tell.struck && was.a.id !== 'glare') { this.n++; this.until = this.t + 0.7; } }
     if (act && act !== this.saw) { this.saw = act; if (act.a.id === 'glare') this.tell({ type: 'squeak' }); }
     this.look.stance = act && !act.over ? (act.a.id === 'glare' ? 'shutter' : 'strikes') : this.state; /* (over 0 while he bends: it is a window, and not a lamp on the ground) */ this.look.k = this.state === 'glares' || (this.state === 'bends' && this.round === 3) ? 1 : 0; this.look.spent = this.state === 'bends' || this.state === 'glares';

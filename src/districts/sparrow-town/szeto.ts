@@ -21,6 +21,9 @@ const RAD = Math.PI / 180, at = ([x, y, z]: V3): { x: number; y: number; z: numb
 export const SZETO = { mark: { at: at([30, DECK.y + 0.05, 9.3]), facing: (OUT - 90) * RAD }, in: { at: at([9.4, DECK.y + 0.05, 9.3]), facing: (OUT + 90) * RAD } };
 export const PLACE = { forge: at([31.7, DECK.y, 9.3]), beams: STANDS.map(at), deck: FLOOR + DECK.y };
 
+/** two planks over each gap, in the city's metres: the woman who catches the cones lays them (src/zone/open/szeto.ts). `yaw`: the way they go */
+export const PLANKS = { half: [1.25, 0.03, 0.3] as V3, yaw: OUT * RAD, at: GAPS.flatMap(({ x, z }) => [0.3, 0.7].map((k) => at([(x[0] + x[1]) / 2, DECK.y + 0.03, z[0] + (z[1] - z[0]) * k]))) };
+
 /** the deck in pieces, round the gaps */
 const PIECES: readonly (readonly [x0: number, x1: number, z0: number, z1: number])[] = (() => {
   const out: [number, number, number, number][] = []; let x: number = DECK.from;
