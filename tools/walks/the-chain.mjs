@@ -35,6 +35,13 @@ const HAS = () => { const { visit, mmo } = window.one, { person } = visit.earner
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), text = (s) => (s ? `${s.x.toFixed(1)}, ${s.y.toFixed(1)}, ${s.z.toFixed(1)} ${s.st}, health ${s.hp} %, ${s.area}${s.roams ? '' : ', something is played'}${s.beat ? `, beat ${s.beat}` : ''}${s.step ? `, step ${s.step}` : ''}${s.after ? `, ${s.after} after him` : ''}${s.use ? ` [${s.use}]` : ''}${s.prompt ? ` {${s.prompt.press} ${s.prompt.text}}` : ''}` : 'no game');
 const reads = (w, what, arg) => w.p.evaluate(what, arg).catch(() => null);
 
+/** What the page itself has kept of him in the middle of a mission, on his way between two beats: whoever closes the page there and opens it again goes on from it, and so may he (left.json in tools/saves).
+ *  LEAVES/beat-<beat>.json: the first of each beat, last.json: the newest. Mission 16, whose last beat has 900 m of way in it, 24 December 2026 */
+async function between(w, beat) {
+  if (!LEAVES) return; const is = await reads(w, HAS), all = await w.p.context().storageState().catch(() => null), kept = Object.fromEntries((all?.origins[0]?.localStorage ?? []).map((x) => [x.name, opened(x.value)])); if (!is || !Object.keys(kept).length) return;
+  mkdirSync(LEAVES, { recursive: true }); const text = JSON.stringify({ row: 'Continue', after: `${ID}, beat ${beat}`, is, kept }), first = join(LEAVES, `beat-${beat}.json`); if (!existsSync(first)) { writeFileSync(first, text); w.say(`   the page keeps him at beat ${beat}: beat-${beat}.json`); } writeFileSync(join(LEAVES, 'last.json'), text);
+}
+
 /** the address of this mission's hands in the page */
 async function handsIn(w) {
   const [path, name] = HANDS_OF[ID]; if (w.brings[path]) return [w.brings[path], name];
@@ -70,6 +77,7 @@ const page = ['the page', 240, async (w) => {
   if (!had) { w.check('nobody has played here before: he is new', is && !is.over.length && is.level === 1, JSON.stringify(is)); return; }
   if (had.made) { w.say(`   HIS SAVE IS MADE, ${had.made}`); w.check('the made save opens', is?.over.includes(had.after), JSON.stringify(is)); return; }
   const { is: was } = had; for (const k of ['level', 'xp', 'coins', 'bag', 'worn', 'parts', 'over']) w.check(`his ${k} ${k === 'over' ? '(what he has done) ' : ''}came with him`, JSON.stringify(is?.[k]) === JSON.stringify(was[k]), JSON.stringify(is?.[k]) === JSON.stringify(was[k]) ? '' : `he left with ${JSON.stringify(was[k])}, and now it is ${JSON.stringify(is?.[k])}`);
+  /* (in the middle of a mission the page keeps the last safe floor, not the step he was on) */ if (/, beat /.test(had.after)) { w.say(`   PAGE OPENED AGAIN in ${had.after}: he was at ${was.at}, and stands at ${is?.at}`); return; }
   w.check('he stands where he left', is && Math.hypot(...is.at.map((v, i) => v - was.at[i])) < 3, `left at ${was.at}, now ${is?.at}`);
 }];
 
@@ -108,7 +116,7 @@ async function played(w) {
     /* (a long fight is news as long as his blows land: Madam Rain had 242 of 1841 left when he was called stuck, 24 December 2026) */ if (s.fights && s.foes < foes) news(); foes = s.foes;
     /* (what he loses without a fight: a shot from a red line, a fall) */ if (health - s.hp >= 8 && !s.after) w.say(`   he loses ${health - s.hp} % with nobody after him: ${text(s)}`); health = s.hp;
     if (s.down && !downs) { falls++; w.say(`   HE IS BEATEN, or has fallen: ${text(s)}`); } downs = s.down;
-    if (Date.now() - log > 20_000) { log = Date.now(); const mb = await w.holds(); w.say(`      ${mb ? `${mb} MB, ` : ''}${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off, arrow at ${s.goal.to.x.toFixed(1)} ${s.goal.to.y.toFixed(1)} ${s.goal.to.z.toFixed(1)}${s.goal.road ? `, ${s.goal.long} m on foot by ${s.goal.by || 'here'}` : ', no way on foot'}` : `none (${s.mains.join('; ') || 'no main quest in the log'})`}`); }
+    if (Date.now() - log > 20_000) { log = Date.now(); if (s.beat && s.roams && !s.fights && !s.down) await between(w, s.beat); const mb = await w.holds(); w.say(`      ${mb ? `${mb} MB, ` : ''}${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off, arrow at ${s.goal.to.x.toFixed(1)} ${s.goal.to.y.toFixed(1)} ${s.goal.to.z.toFixed(1)}${s.goal.road ? `, ${s.goal.long} m on foot by ${s.goal.by || 'here'}` : ', no way on foot'}` : `none (${s.mains.join('; ') || 'no main quest in the log'})`}`); }
     const most = s.roams ? STUCK : BEAT; if (Date.now() - still > most * 1000) { await stops(); if (s.roams) for (let i = 0; i < steps.length; i += 4) w.say(`   his way: ${steps.slice(i, i + 4).map((q) => q.says).join(' | ')}`); w.check(`${ID} goes on`, false, `nothing new for ${most} s: ${text(s)}; goal ${JSON.stringify(s.goal)}; on the screen: ${(await w.words(500))}`); return; }
     if (s.pane && !s.talks && !s.asks) { w.say(`   the window "${s.pane}" is open: he shuts it`); await w.key('Escape'); await w.wait(700); if ((await reads(w, IS, ID))?.pane) await w.p.evaluate(() => { [...document.querySelectorAll('.mmo-x')].find((e) => e.checkVisibility({ visibilityProperty: true }))?.click(); }); await w.wait(300); continue; }
     // a beat: the mission's own hands
