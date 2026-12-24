@@ -3,6 +3,7 @@
 import type { Playing } from '../../pages/one/types';
 import { Hand } from '../../src/combat/bot';
 import type { Action } from '../../src/core/input';
+import { fingers } from './by-fingers';
 import type { Bare } from './m12-bare';
 
 /** One beat while it is played. `hand` and `look` are his; what he does with them goes to the fight (tests) or to the keys (the page) */
@@ -13,10 +14,12 @@ export const now = (id: string, g: Bare, p: Playing, tries: number, look: Now['l
 const CODE: Partial<Record<Action, string>> = { attack: 'KeyC', heavy: 'KeyV', parry: 'KeyX', dodge: 'ShiftLeft', sprint: 'ShiftLeft', jump: 'Space', interact: 'KeyE', grapple: 'KeyQ' }, DT = 1 / 60;
 /** which beat he is in, for a mission that plays inside the city and not on a page of its own */ export type Where = () => { id: string; on: boolean; over: boolean };
 interface Page { game: Bare & { line: string | null }; playing: Playing | null; veiled: boolean; words: { talking: boolean }; run: { phase: string; over: boolean; beat: { id: string } | null } }
-export interface Told { beat: string; phase: string; over: boolean; at: string; hp: number; foes: number; tries: Record<string, number>; took: Record<string, number>; keys: number; broke: string | null }
+export interface Told { beat: string; phase: string; over: boolean; at: string; hp: number; foes: number; tries: Record<string, number>; took: Record<string, number>; keys: number; broke: string | null; /** on a phone: what he wanted to press and could not, and how often */ missed?: Record<string, number> }
 
 /** From now on he plays, picture by picture. Gives back how to ask him, and how to make him stop */
-export function byKeys(who: Plays, where: Where = () => { const { run } = (window as unknown as { one: Page }).one; return { id: run.beat?.id ?? '', on: run.phase === 'on', over: run.over || run.phase === 'over' }; }, /** how a key goes down and up: on glass, a finger (by-fingers.ts) */ sends: (code: string, on: boolean) => void = (c, on) => { window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); }, /** how he looks round, a bit each tick (rad): on glass, a finger that drags */ turns: (cam: { yaw: number; pitch: number }, yaw: number, pitch: number) => void = (cam, yaw, pitch) => { cam.yaw += yaw; cam.pitch += pitch; }): { told(): Told; stop(): void } {
+export function byKeys(who: Plays, where: Where = () => { const { run } = (window as unknown as { one: Page }).one; return { id: run.beat?.id ?? '', on: run.phase === 'on', over: run.over || run.phase === 'over' }; }): { told(): Told; stop(): void } {
+  /** (on a phone every press is a finger where a thumb finds it, and the lens is turned by one: by-fingers.ts) */ const glass = matchMedia('(pointer: coarse)').matches ? fingers() : null;
+  const sends = glass?.sends ?? ((c: string, on: boolean): void => { window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); }), turns = glass?.turns ?? ((cam: { yaw: number; pitch: number }, yaw: number, pitch: number): void => { cam.yaw += yaw; cam.pitch += pitch; });
   const one = (): Page => (window as unknown as { one: Page }).one, down = new Set<string>(), had = new Map<string, number>(), since = new Map<string, number>(), tries: Record<string, number> = {}, took: Record<string, number> = {}; let n: Now | null = null, was: unknown = null, wasIn = '', talk = 0, keys = 0, t = 0, broke: string | null = null, going = true;
   const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); sends(c, on); keys++; };
   const free = (): void => { for (const c of [...down]) key(c, false); had.clear(); since.clear(); };
@@ -40,7 +43,7 @@ export function byKeys(who: Plays, where: Where = () => { const { run } = (windo
   }
   const loop = (): void => { if (!going) return; try { step(); } catch (e) { broke = String((e as Error).stack ?? e).slice(0, 500); going = false; free(); return; } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
   return {
-    told() { const { game } = one(), is = where(), p = game?.hero?.pos, f = game?.fight; return { beat: is.id, phase: is.on ? 'on' : is.over ? 'over' : 'off', over: is.over, at: p ? [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(' ') : '', hp: f ? Math.round((100 * f.fighter.hp) / f.fighter.maxHp) : 0, foes: f?.foes.filter((q) => q.alive).length ?? 0, tries, took: Object.fromEntries(Object.entries(took).map(([k, v]) => [k, +v.toFixed(1)])), keys, broke }; },
+    told() { const { game } = one(), is = where(), p = game?.hero?.pos, f = game?.fight; return { beat: is.id, phase: is.on ? 'on' : is.over ? 'over' : 'off', over: is.over, at: p ? [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(' ') : '', hp: f ? Math.round((100 * f.fighter.hp) / f.fighter.maxHp) : 0, foes: f?.foes.filter((q) => q.alive).length ?? 0, tries, took: Object.fromEntries(Object.entries(took).map(([k, v]) => [k, +v.toFixed(1)])), keys, broke, ...(glass && { missed: glass.missed }) }; },
     stop() { going = false; free(); },
   };
 }

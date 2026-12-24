@@ -2,9 +2,9 @@
 export const touch = true, size = { width: 390, height: 844 }, brings = ['tests/one/m1-keys.ts'];
 const LOOKOUT = [-8.9, 249.05, 76.4], beat = (w) => w.p.evaluate(() => window.one?.visit?.file.mine.live.get('beat')?.at.m1 ?? null);
 const plays = (from, to, secs) => [`${from} to ${to}`, secs + 40, async (w) => {
-  await w.p.evaluate(async (at) => { window.him = (await import(at)).touches(); }, w.brings[brings[0]]); let was = '', t = {}; const end = Date.now() + secs * 1000, there = () => (to === 'end' ? t.over : t.beat === to);
+  await w.p.evaluate(async (at) => { window.him = (await import(at)).plays(); }, w.brings[brings[0]]); let was = '', t = {}; const end = Date.now() + secs * 1000, there = () => (to === 'end' ? t.over : t.beat === to);
   while (Date.now() < end) { await w.wait(500); t = await w.p.evaluate(() => window.him.told()); if (t.beat !== was) { was = t.beat; w.say(`   ${t.beat}: at ${t.at}, health ${t.hp} %, ${t.foes} enemies, ${t.keys} fingers`); await w.shot?.(`${t.beat}`); } if (t.broke || there()) break; }
-  const missed = await w.p.evaluate(() => { window.him.stop(); return JSON.stringify(window.him.missed); }); w.check(`by finger from ${from} to ${to}`, there() && !t.broke, `${JSON.stringify(t.took)} tries ${JSON.stringify(t.tries)}, not to be pressed ${missed}${t.broke ? ` ${t.broke}` : ''}`);
+  await w.p.evaluate(() => window.him.stop()); w.check(`by finger from ${from} to ${to}`, there() && !t.broke, `${JSON.stringify(t.took)} tries ${JSON.stringify(t.tries)}, not to be pressed ${JSON.stringify(t.missed ?? {})}${t.broke ? ` ${t.broke}` : ''}`);
 }];
 export default [
   ['the lookout', 150, async (w) => {
