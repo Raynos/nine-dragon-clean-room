@@ -5,6 +5,8 @@ import type { V3 } from '../../look/parts/shape';
 import { edge } from '../../zone/city/edges';
 import type { Flights } from '../station-road/stair';
 import told from './stair.json';
+import { card as tower } from '../last-roof/card';
+import { GAP as DOORWAY } from '../last-roof/where';
 import { BRIDGE, SHELF } from './where';
 
 const all = told as unknown as Flights;
@@ -30,10 +32,10 @@ export const NARROW: readonly Rim[] = [
 const [[AX, AZ], [BX, BZ]] = [BRIDGE.from, BRIDGE.to], LONG = Math.hypot(BX - AX, BZ - AZ), /** one step to the right of whoever goes over it */ SIDE = [-(BZ - AZ) / LONG, (BX - AX) / LONG] as const, TURN = Math.atan2(BX - AX, BZ - AZ);
 /** both sides of the bridge */
 export const RAILS: readonly Rim[] = [-1, 1].map((e): Rim => { const k = e * (BRIDGE.wide / 2 + .02); return [AX + SIDE[0] * k, AZ + SIDE[1] * k, BX + SIDE[0] * k, BZ + SIDE[1] * k, BRIDGE.y, BRIDGE.y, Math.atan2(SIDE[0] * e, SIDE[1] * e) * 180 / Math.PI]; });
-/** The fence over the rock at 400: on its north side from the last house to the public stair's street and round that, on its south side from the end of the street's own rail (../engine-row-last) to the stair's foot */
-const NORTH: readonly (readonly [number, number])[] = [[-196.5, -166.1], [-203.8, -170.6], [-207.9, -176.4], [-207.9, -184.1], [-213.7, -184.1]], SOUTH: readonly (readonly [number, number])[] = [[-188.4, -159], [-196, -157.6], [-203.3, -161.6], [-207.6, -166.4], [-212.8, -172.8], [-213.4, -177.3]];
+/** The fence over the rock at 400: on its north side from the last house to the public stair's street and round that, on its south side from the end of the street's own rail (../engine-row-last) to the stair's foot; in it a gap for the boards to the tower's door, once that is open (../last-roof) */
+const NORTH: readonly (readonly [number, number])[] = [[-196.5, -166.1], [-203.8, -170.6], [-207.9, -176.4], [-207.9, -184.1], [-213.7, -184.1]], SOUTH: readonly (readonly [number, number])[] = [[-188.4, -159], [-196, -157.6]], WEST: readonly (readonly [number, number])[] = [[-203.3, -161.6], [-207.6, -166.4], [-212.8, -172.8], [-213.4, -177.3]];
 const fence = (line: readonly (readonly [number, number])[], side: 1 | -1): Rim[] => line.slice(1).map(([bx, bz], i): Rim => { const [ax, az] = line[i]!, dx = bx - ax, dz = bz - az; return [ax, az, bx, bz, SHELF, SHELF, Math.atan2(dz * -side, dx * side) * 180 / Math.PI]; });
-export const FENCE: readonly Rim[] = [...fence(NORTH, 1), ...fence(SOUTH, -1)];
+export const FENCE: readonly Rim[] = [...fence(NORTH, 1), ...(tower.open ? [...fence([...SOUTH, DOORWAY.from], -1), ...fence([DOORWAY.to, ...WEST], -1)] : fence([...SOUTH, ...WEST], -1))];
 /** the board wall across the end of the street that is shut: from the ledge's rail to the corner of its last house, higher than the lens */
 export const BOARDS = { x0: -189.75, x1: -181.6, z: -166.05, high: 3.8 } as const;
 /** where it has a gap, one person wide, for whoever has finished the mission before the one that begins at that street's doors (states.json) */ export const GAP = { x0: -187.35, x1: -185.67 } as const;
