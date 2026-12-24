@@ -5,6 +5,7 @@ import { endStop, travelStop } from '../../look/things/stop';
 import type { City, Stop } from '../../mmo/state';
 import type { Mark } from '../../../pages/one/types';
 import type { Part } from '../open';
+import { districtAt } from './districts';
 
 /** m from a stop: so near he is at it. And the height of the start square's floor in the city */
 const NEAR = 4, START = 250;
@@ -31,6 +32,7 @@ export default {
       open, done: (quest) => visit.quests.done(quest),
       get him() { const p = hero.pos, own = mmo.area?.id ?? null, sheet = own ? SHEETS[own] : undefined; return { x: p.x, z: p.z, floor: sheet?.floor ?? floorAt(p.y - START), facing: hero.facing, district: sheet ? own : null }; },
       get goal() { const next = o.missions.map((id) => visit.quests.book.get(id)).find((q) => q && !visit.quests.done(q.id)), id = next && districtOf(next.place); return next && id ? { district: id, name: next.name } : null; },
+      find: (p) => { const c = districtAt(p, null), id = c && (c.onMap ?? whole(c.id)); return id && SHEETS[id] ? id : null; },
       get stops() { const now = at(); return all.map(({ mark: _, spot: __, ...s }) => ({ ...s, here: s.id === now?.id })); },
       go, get not() { return fight.fighting ? 'Not in a fight' : !o.calm ? 'Not now' : at() ? null : 'Walk to a travel stop first'; },
     };
