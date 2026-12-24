@@ -50,7 +50,8 @@ export class BigMap {
   /** the whole city, or the place he is in */
   wide(on: boolean): void { if (on === this.whole || (on && !this.mmo.city)) return; this.whole = on; this.point = null; this.look = null; this.reach = 0; this.keyIs = ''; this.root.classList.toggle('whole', on); this.out.textContent = on ? 'Here' : 'City'; if (on) { this.canvas.removeAttribute('style'); this.city.aims(this.last?.to ?? null); this.city.opens(); } }
   turn(): void {
-    this.on = !this.on; this.wide(false); this.root.classList.toggle('on', this.on); this.reach = 0; this.look = null; this.point = null; this.fingers.clear(); if (this.on && this.plan) this.plan.at.x = Infinity; this.still?.(this.on); if (!this.on || !this.still) return;
+    this.on = !this.on; this.wide(false); this.root.classList.toggle('on', this.on); this.reach = 0; this.look = null; this.point = null; this.fingers.clear(); if (this.on && this.plan) this.plan.at.x = Infinity; this.still?.(this.on); if (!this.on) return;
+    /* (at a travel stop he wants to go somewhere: 'open the map here' says the tracker, and the map of the street took him nowhere) */ const { city } = this.mmo; if (city?.go && !city.not && city.stops.some((t) => t.here)) this.wide(true); if (!this.still) return;
     // (under a window that holds the game nobody else draws it)
     let was = performance.now(); const next = (t: number): void => { if (!this.on) return; const dt = Math.min(0.1, Math.max(0, (t - was) / 1000)); was = t; if (this.last) this.paint(dt, this.last.now, this.last.to); requestAnimationFrame(next); }; requestAnimationFrame(next);
   }

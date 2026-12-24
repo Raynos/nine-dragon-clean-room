@@ -45,3 +45,11 @@ it('opens at a travel stop where the main quest goes on now, with the stop neare
   expect(opens(false, 226).goal, 'away from a stop: at the district he is in, and the quest is not there').toEqual([]);
   expect(opens(true, 285).goal, 'nobody knows that spot: where the mission began').toEqual(['Main quest: The Rent']);
 });
+
+it('opens as the map of the whole city at a travel stop, for there he can go, and as the map of his street everywhere else', () => {
+  const mmo = new Mmo(), map = new BigMap(mmo, 'm2', () => {}), opens = (here: boolean, not: string | null): boolean => {
+    mmo.city = { open: ['dragon-gate'], done: () => false, him: { x: 0, z: 0, floor: 1, facing: 0, district: 'dragon-gate' }, goal: null, go: () => {}, not, stops: [{ id: 'a', name: 'A', district: 'dragon-gate', at: { x: 0, z: 0 }, ...(here ? { here } : {}) }] } satisfies City;
+    map.turn(); const is = map.whole; map.turn(); return is;
+  };
+  expect(opens(true, null)).toBe(true); expect(opens(false, null)).toBe(false); expect(opens(true, 'Not while they are after you')).toBe(false);
+});
