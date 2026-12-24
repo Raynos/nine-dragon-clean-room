@@ -20,7 +20,7 @@ const paid = (w) => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get(
 const use = async (w, what) => { const v = await w.until((q) => q.use, 6); w.check(what, !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(1800); w.say('   it says:', (await w.words(500)).slice(-200)); } };
 
 export default [
-  ['down', 260, async (w) => { if (!(await w.arrives('coffin-row/stop'))) return; await w.put([-87.6, LOW + .05, -112], w.NORTH, 1500); await go(w, 'along the lower road and down the stair to the stone cutters', [[-87.8, LOW, -119], ...back(STAIR)]); }],
+  ['down', 260, async (w) => { if (!(await w.arrives('coffin-row/stop'))) return; await w.put([-85, LOW + .05, -114], w.NORTH, 1500); await go(w, 'along the lower road and down the stair to the stone cutters', [[-85, LOW, -121.4], ...back(STAIR)]); }],
   ['round', 200, async (w) => { await go(w, 'round the pier by the gallery', ROUND); await go(w, 'over the head of the bridge to the northern end', NORTH); w.say('   the map says', await w.p.evaluate(() => window.one.mmo.area?.name ?? null)); }],
   ['up', 300, async (w) => { await go(w, 'back round the pier', [...back(NORTH), ...back(ROUND)]); await go(w, 'up to the row again', STAIR); }],
   ['gang', 220, async (w) => {
@@ -30,7 +30,7 @@ export default [
   }],
   ['errands', 300, async (w) => {
     let had = await paid(w); await w.arrives('coffin-river/stop'); await go(w, 'to the sharpener', [[-81.3, Y, -152.6]]); await w.e.walk(-81, -154.4, .5, 12, { flat: true }); await use(w, 'the chisels are to be had');
-    await go(w, 'with them round the pier to the cutter', [[-81.3, Y, -148.6], [-81.3, Y, -138], ...back(ROUND), [-81.5, Y, -114], [-81.7, Y, -104]]); await w.e.walk(-82, -103.6, .5, 12, { flat: true }); await use(w, 'and he takes them'); w.check('that one is paid', (await paid(w)) > had);
+    await go(w, 'with them round the pier to the cutter', [[-81.3, Y, -148.6], [-81.3, Y, -138], ...back(ROUND), [-81.5, Y, -114], [-81.7, Y, -104]]); await w.e.walk(-82, -103, .5, 12, { flat: true }); await use(w, 'and he takes them'); w.check('that one is paid', (await paid(w)) > had);
     had = await paid(w); await w.put([-79.2, Y, -145], w.NORTH, 1500); await w.e.walk(-78.7, -147.3, .5, 12, { flat: true }); await use(w, 'the paper is to be had');
     await go(w, 'with it to the square behind the pier', [[-81.3, Y, -143], [-81.3, Y, -138], ...back(ROUND).slice(0, 4)]); await w.e.walk(-77.4, -127.4, .5, 12, { flat: true }); await use(w, 'and the writer takes it'); w.check('that one is paid as well', (await paid(w)) > had);
   }],
