@@ -10,5 +10,7 @@ export const M20 = [
   { id: 'gap', place: 'top', goal: false }, { id: 'pairs', place: 'top', goal: false }, { id: 'runs', place: 'top', goal: false }, { id: 'hers', place: 'top', goal: false, step: 'duel' },
   // C11, and his turn to be Master Ren; then the switch, and what the city says to it
   { id: 'clash', place: 'top', goal: false }, { id: 'choice', place: 'top', goal: false, step: 'zhen' }, { id: 'deed', place: 'top', goal: false }, { id: 'lever', place: 'top', goal: false, step: 'lever' }, { id: 'answers', place: 'top', goal: false },
+  // some weeks later: by Kang's red door, and up on the ridge, where he counts alone
+  { id: 'evening', place: 'door', goal: false }, { id: 'last', place: 'ridge', goal: false, step: 'home' },
 ] as const satisfies readonly Beat[];
 export type M20Beat = (typeof M20)[number]['id'];
