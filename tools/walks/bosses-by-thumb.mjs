@@ -6,7 +6,7 @@ import { eyes, HANDS } from '../zone/by-keys.mjs';
 import { bout, whole } from './by-a-slow-hand.mjs';
 export const save = 'after-mission-6', as = { level: 20, coins: 900 }, opens = ['hanging-village', 'golden-carp', 'the-drains'], brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'], touch = true, size = UPRIGHT;
 
-const THUMB = { ...HANDS.fair, still: true };
+/** whose thumb it is: bosses-by-slow-thumb.mjs puts the slower one here */ export const THUMB = { ...HANDS.fair, still: true };
 /** what of the screen may lie on him */
 const BOXES = { sign: '.mmo-warn', bar: '.mmo-target', lines: '.mmo-log p', count: '#count', map: '.mmo-disc', button: '#touch .button', use: '.hint-box', news: '.mmo-toast', talk: '.talk-words' };
 /** (in the page) from now on, whoever has that name; '': whoever has the bar */ const looks = ([name, boxes]) => {
