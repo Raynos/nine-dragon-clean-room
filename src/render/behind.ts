@@ -161,7 +161,8 @@ export class Behind {
     if (t.ready && t.places === places && same(at, o.matrixWorld.elements)) return 0;
     if (t.ready && t.places !== places && ++t.lively > 8) { t.ready = false; t.places = places; return 0; } if (t.lively > 8) { t.ready = false; return 0; }
     const known = t.places === places && !!(m.isInstancedMesh ? m.boundingBox : g.boundingBox); t.places = places; t.row = 0; t.hidden = false; keep(at, o.matrixWorld.elements);
-    if (m.isInstancedMesh) { if (!known) m.computeBoundingBox(); BOX.copy(m.boundingBox!); } else { if (!g.boundingBox) { if (Number.isNaN(g.boundingSphere?.radius ?? 0)) { t.ready = false; return 0; } g.computeBoundingBox(); } BOX.copy(g.boundingBox!); }
+    if (!g.boundingBox && !bounds(g)) { t.ready = false; return 0; }
+    if (m.isInstancedMesh) { if (!known) m.computeBoundingBox(); BOX.copy(m.boundingBox!); } else BOX.copy(g.boundingBox!);
     t.ready = put(t.box, BOX.applyMatrix4(o.matrixWorld)); return known ? 0 : 1;
   }
   private piece(b: Batch, geometry: number, i: number, p: Asked & { of: unknown }): number {
@@ -174,6 +175,14 @@ export class Behind {
 }
 
 const V = new THREE.Vector3(), A = new THREE.Vector3(), M = new THREE.Matrix4(), BOX = new THREE.Box3();
+/** shapes with a corner that is nowhere: nothing can be said of them, so they are always drawn */
+const BROKEN = new WeakSet<THREE.BufferGeometry>();
+/** Its box, worked out here: three's own writes an error to the console for a corner that is no number, and the check before a new version goes out stops at any error. False: it has none */
+export function bounds(g: THREE.BufferGeometry): boolean {
+  if (BROKEN.has(g)) return false; const at = g.attributes.position, box = new THREE.Box3(); let fine = !!at && at.count > 0;
+  if (at) for (let i = 0; i < at.count && fine; i++) { V.set(at.getX(i), at.getY(i), at.getZ(i)); fine = Number.isFinite(V.x + V.y + V.z); box.expandByPoint(V); }
+  if (fine) g.boundingBox = box; else BROKEN.add(g); return fine;
+}
 const same = (a: Float64Array, e: readonly number[]): boolean => { for (let i = 0; i < 16; i++) if (Math.abs(a[i]! - e[i]!) > 1e-4) return false; return true; };
 const keep = (a: Float64Array, e: readonly number[]): void => { for (let i = 0; i < 16; i++) a[i] = e[i]!; };
 const put = (to: Float64Array, { min, max }: THREE.Box3): boolean => { to[0] = min.x; to[1] = min.y; to[2] = min.z; to[3] = max.x; to[4] = max.y; to[5] = max.z; return to.every(Number.isFinite) && min.x <= max.x; };

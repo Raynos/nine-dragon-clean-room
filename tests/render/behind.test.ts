@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
-import { describe, expect, it } from 'vitest';
-import { Seen } from '../../src/render/behind';
+import { describe, expect, it, vi } from 'vitest';
+import { bounds, Seen } from '../../src/render/behind';
 
 const W = 160, H = 90;
 const lens = (eye: THREE.Vector3, yaw = 0): THREE.Matrix4 => { const c = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 900); c.coordinateSystem = THREE.WebGPUCoordinateSystem; c.updateProjectionMatrix(); c.position.copy(eye); c.rotation.y = yaw; c.updateMatrixWorld(); return new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); };
@@ -30,5 +30,9 @@ describe('what stands behind something', () => {
   it('knows nothing of what comes in at the side as he turns to it', () => {
     const wide = through(eye, -10, -100, 100), side = [-60, 8, -22, -40, 12, -18]; expect(wide.hides(side)).toBe(true);
     expect(wide.hides(side, 1, lens(eye, 0.5).elements, 1)).toBe(false); expect(wide.hides(side, 1, lens(eye, -0.5).elements, 1)).toBe(true);
+  });
+  it('says nothing of a shape with a corner that is no number, and writes no error of it', () => {
+    const said = vi.spyOn(console, 'error').mockImplementation(() => undefined), g = (...at: number[]): THREE.BufferGeometry => new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+    expect(bounds(g(0, 0, 0, NaN, 1, 1))).toBe(false); expect(bounds(g())).toBe(false); const fine = g(0, 0, 0, 1, 2, 3); expect(bounds(fine)).toBe(true); expect(fine.boundingBox!.max.toArray()).toEqual([1, 2, 3]); expect(said).not.toHaveBeenCalled(); said.mockRestore();
   });
 });
