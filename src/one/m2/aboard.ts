@@ -55,12 +55,12 @@ export class Aboard {
   // ---------------------------------------------------------------- the drop
   /** He stands over it and it pulls out under him; if he lets it go, it comes again out of the western rock. `lands`: he is on it */
   drop(lands: () => void): Act {
-    const { t } = this, { o } = t, { game } = o, { hero } = game, over: Vec = { x: GAP.x, y: BRIDGE.deck + 1, z: GAP.z }, /** where he waits for it: on the bridge, and not in its railing. (There the arrow pointed over the track, 'Drop on to the train' stood there before any train came, and he climbed over and fell) */ waits: Vec = { x: BRIDGE.x + .2, y: BRIDGE.deck, z: GAP.z }; let ready = false, off = -1, /** s that he stands on it */ stood = 0, shuts: (() => void) | null = null; const shut = (): void => { shuts?.(); shuts = null; };
+    const { t } = this, { o } = t, { game } = o, { hero } = game, over: Vec = { x: GAP.x, y: BRIDGE.deck + 1, z: GAP.z }, /** where the arrow leads, with a train or without: on the bridge, with the button in reach, and never over the track. (There he ran past the button, over the railing and down) */ waits: Vec = { x: BRIDGE.x + .2, y: BRIDGE.deck, z: GAP.z }; let ready = false, off = -1, /** s that he stands on it */ stood = 0, shuts: (() => void) | null = null; const shut = (): void => { shuts?.(); shuts = null; };
     const under = (): boolean => ready && !!this.six && lies(this.six.train.x, GAP.x - .7), wait = (): string => { const { six } = this; if (!six || !ready) return 'Wait on the bridge for the train'; const s = Math.ceil(comesIn(six.train.x, six.train.v, GAP.x - .7)); return `Wait on the bridge. The train comes in ${s} s`; };
     const jump = { id: 'on to the 6:10', at: over, reach: 2.6, word: 'Jump', press: () => { off = 0; shut(); shuts = opens(game.fight.phys); hero.walk = { to: { x: GAP.x - 1.3, y: hero.pos.y, z: GAP.z }, pace: 1, facing: -Math.PI / 2 }; } };
     void this.makes().then(() => { ready = true; }, (e: unknown) => { console.warn('the 6:10 does not come:', e); });
     return {
-      to: () => (under() || off >= 0 ? over : waits), offers: () => (off < 0 && hero.pos.y > BRIDGE.deck - .4 && under() ? [jump] : []), says: () => (under() || off >= 0 ? null : wait()),
+      to: () => waits, offers: () => (off < 0 && hero.pos.y > BRIDGE.deck - .4 && under() ? [jump] : []), says: () => (under() || off >= 0 ? null : wait()),
       tick: (dt) => {
         const { six } = this; if (!six || !ready) return; if (off >= 0 && (off += dt) > 2.5) { off = -1; hero.walk = null; shut(); } six.on(true);
         const { train } = six; if (train.x > EAST) train.stands(WEST); if (train.ride.aboard === null) six.goes('east', paceAt(train.x));
