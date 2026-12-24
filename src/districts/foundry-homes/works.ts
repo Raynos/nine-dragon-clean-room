@@ -8,8 +8,10 @@ import { CHIMNEYS, CRANE, FURNACE, PIT, ROOF, Y } from './where';
 
 export const IRON: Paint = { scan: 'metal-flaking', tint: [.42, .3, .24], wet: .5, grime: .9 }, EMBER: Paint = { scan: 'plain', tint: [1, .16, .02], glow: .28 }, GLOW: Paint = { scan: 'plain', tint: [1, .25, .03], glow: .5 }, HOT: Paint = { scan: 'plain', tint: [1, .4, .07], glow: .8 }, FIRE = [1, .42, .14] as const;
 export const SOOT: Paint = { scan: 'paving-blocks', tint: [.62, .34, .26], wet: .3, grime: 1 }, STEEL: Paint = { scan: 'metal-sheet', tint: [.34, .26, .23], wet: .4, grime: 1 }, SAND: Paint = { scan: 'concrete-dark', tint: [1.4, 1, .8], wet: .1, grime: .5 }, WOOD: Paint = { scan: 'wood-planks', tint: [1.3, .95, .62], wet: .4, grime: .6 };
+/** The furnace's light in the lanes, so that one always knows where it is: at the yard's corner, in the first lane, in the gap to the lane behind, and weaker towards the square */
+const LANES = ([[-170, 3.4, 150.4, 85, 18], [-166.2, 3.4, 157.9, 70, 17], [-165.8, 3.2, 164.6, 55, 15], [-152.6, 3.6, 157.6, 34, 14]] as const).map(([x, up, z, power, reach]) => ({ at: [x, Y + up, z] as V3, power, reach, how: 'mouth' as const }));
 /** Lamps that breathe with the fire, by where they hang, and how: `mouth` slowly, `pit` while it pours */
-export const BREATHES: readonly { at: V3; power: number; how: 'mouth' | 'pit' }[] = [...FURNACE.mouths.map((z) => ({ at: [FURNACE.x + 1.5, FURNACE.y0 + 1.9, z] as V3, power: 95, how: 'mouth' as const })), { at: [PIT.x, Y + PIT.high + 1, PIT.z], power: 80, how: 'pit' }];
+export const BREATHES: readonly { at: V3; power: number; reach?: number; how: 'mouth' | 'pit' }[] = [...FURNACE.mouths.map((z) => ({ at: [FURNACE.x + 1.5, FURNACE.y0 + 1.9, z] as V3, power: 95, how: 'mouth' as const })), { at: [PIT.x, Y + PIT.high + 1, PIT.z], power: 80, how: 'pit' }, ...LANES];
 /** the lamp that rides in the ladle: where it begins */ export const RIDES: V3 = [CRANE.x, CRANE.rim + .9, CRANE.spout];
 
 function furnace(s: Shape): void {
@@ -43,7 +45,7 @@ function roof(b: Block): void {
 }
 export function works(b: Block): void {
   const s = b.walls; furnace(s); spout(s); crane(s); pit(s); roof(b);
-  for (const { at, power } of BREATHES) s.lamp({ at, colour: FIRE, power, reach: 26, kind: 'lamp' }); s.lamp({ at: RIDES, colour: FIRE, power: 70, reach: 22, kind: 'lamp' });
+  for (const { at, power, reach = 26 } of BREATHES) s.lamp({ at, colour: FIRE, power, reach, kind: 'lamp' }); s.lamp({ at: RIDES, colour: FIRE, power: 70, reach: 22, kind: 'lamp' });
 }
 const box = (x: number, z: number, hx: number, hz: number, y0: number, y1: number): Solid => ({ tone: 'wall', x, y: (y0 + y1) / 2, z, hx, hy: (y1 - y0) / 2, hz });
 export const solids = (): Solid[] => [
