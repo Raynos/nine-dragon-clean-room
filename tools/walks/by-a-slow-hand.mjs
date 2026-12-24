@@ -59,5 +59,8 @@ export default [
   ['coffin', 500, patrol('coffin-row.patrol', 8, [-84.3, 150.2, -101])],
   ['temple', 500, patrol('temple-street.papers', 8, [-111.3, 110.1, -8.7])],
   ['foundry', 500, patrol('foundry-rolls.patrol', 11, [-95, 65.2, 191.9])],
+  ['bridge blades', 500, patrol('goodnight-bridge.blades', 20, [33, 337.85, -61], [[33, 337.85, -61], Math.PI / 2])],
+  ['bridge crew', 500, patrol('goodnight-bridge.crew', 20, [-80, 337.85, -61], [[-80, 337.85, -61], Math.PI / 2])],
+  ['bridge guards', 500, patrol('goodnight-bridge.guards', 20, [-69, 337.85, -61])],
   ['letter', 500, patrol('letter-walk.quiet', 16, [118, 250.2, 92.6], [[118, 250.2, 92.6], -Math.PI / 2])],
 ];
