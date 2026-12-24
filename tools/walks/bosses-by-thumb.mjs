@@ -26,7 +26,7 @@ export const tells = async (w, name) => {
   const worst = Math.max(0, ...Object.values(b.on)); w.check(`${name} was looked at, and nothing of the screen lies on his head`, b.n > 20 && of(worst) <= 10, JSON.stringify(b)); await w.shot?.(name);
 };
 /** a head who is spoken to */
-const head = (name, id, stop, level, place) => [id, 640, async (w) => { /* (the last one's word is heard out: nobody travels in the middle of it) */ for (let i = 0; i < 30 && await w.p.evaluate(() => !!window.one?.words?.talking); i++) { await w.key('KeyE', 60); await w.wait(700); } if (!(await w.arrives(stop))) return; await whole(w, level); await hangs(w, name); await bout(name, id, stop, { ...THUMB, ...(place ? { place } : {}) })(w); await tells(w, name); }];
+export const head = (name, id, stop, level, place) => [id, 640, async (w) => { /* (the last one's word is heard out: nobody travels in the middle of it) */ for (let i = 0; i < 30 && await w.p.evaluate(() => !!window.one?.words?.talking); i++) { await w.key('KeyE', 60); await w.wait(700); } if (!(await w.arrives(stop))) return; await whole(w, level); await hangs(w, name); await bout(name, id, stop, { ...THUMB, ...(place ? { place } : {}) })(w); await tells(w, name); }];
 /** one who comes as soon as he is there: `den`, where he steps in and which way he looks; `waits`: out of his sight, until the ground is there (in his hall whoever stood idle for it was beaten before he began) */
 const guard = (name, den, at, dir, level, waits = at) => [den.split('.')[0], 640, async (w) => {
   const e = eyes(w.p, (...x) => w.say('  ', ...x), THUMB); let won = false; /* (set down before the ground is there he falls: once to fetch it, and again) */ await w.put(waits, dir, 2500); await w.wait(6000); await w.put(waits, dir, 3000); await hangs(w, name);
@@ -40,5 +40,8 @@ const ZERO = [-45.946, 10, 153.5929], TURN = 1.182635, S = Math.sin(TURN), C = M
 export default byFinger([
   ['opens', 90, async (w) => { await w.open(); }],
   head('Pui', 'pui', 'night-market/stop', 6), head('The Stoker', 'stoker', 'foundry-homes/stop', 12, 'slag-heap'), head('Yeung', 'yeung', 'four-towers/stop', 18), head('Kwok', 'kwok', 'golden-carp/stop', 17),
+  head('Tsang', 'tsang', 'station-road/travel', 3), head('Luk', 'luk', 'west-market/stop', 4), head('Yiu', 'yiu', 'the-well/stop', 7), head('Chow', 'chow', 'coffin-row/stop', 10), head('Fok', 'fok', 'black-streets/stop', 14),
+  head('Szeto', 'szeto', 'sparrow-town/stop', 16), head('Tsui', 'tsui', 'goodnight-bridge/stop', 20),
   guard('Sluice Master', 'drains.chief', drain(21.7, .25, 32.6), TURN + Math.PI, 12), guard('The Governor', 'last-roof.governor', [-213.05 + 6, 480, -153.45 + 11.4], Math.PI / 2, 20, [-193.05, 472.05, -144.2]),
+  /* (he stands in his gate only once mission 18 is over) */ ['mak', 700, async (w) => { if (await w.open('?city=city&stories=all&from=m19')) await head('Mak', 'mak', 'letter-walk/stop', 18, 'door-room')[2](w); }],
 ]);

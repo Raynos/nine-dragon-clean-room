@@ -6,7 +6,7 @@ export const save = 'after-mission-6', as = { level: 3, coins: 300 }, brings = [
 const how = (r) => `${r.won ? 'won' : r.down ? 'down' : 'neither'} in ${r.secs} s, lowest ${r.low} of ${r.max}, ${r.blows} blows, ${r.answers} answers, ${r.missed} missed ${JSON.stringify(r.by)}`;
 const beaten = (w, id) => w.p.evaluate((who) => window.one.visit.won.heads.includes(who), id);
 /** whatever is said is clicked on, until he may fight */
-const begins = async (w, name) => {
+export const begins = async (w, name) => {
   const v = await w.until((q) => q.use?.includes(name), 15); if (!w.check(`${name} can be spoken to`, !!v.use?.includes(name), w.text(v))) return false; await w.key('KeyE');
   for (let i = 0; i < 40; i++) { await w.wait(700); if (await w.p.evaluate((who) => window.one.game.fight.foes.some((f) => f.name === who && f.awake), name)) return true; if (await w.p.evaluate(() => !!window.one.words?.talking)) await w.key('KeyE', 60); }
   return w.check('the fight begins', false, w.text(await w.is()));
