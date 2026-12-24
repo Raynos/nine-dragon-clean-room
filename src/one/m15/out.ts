@@ -23,6 +23,7 @@ export const kitchen: Beat = ({ game, fresh, tries }) => {
   const playing: Goes = { to: V(hatch.x, 0, K.far), get prompt() { return found.prompt; }, tick(dt) { if (game.fight.fighter.down) return 'lost'; t += dt; found.tick(); after.tick(t); return hero.pos.z < K.far - 0.6 ? 'done' : 'on'; }, stop() { cook.looks = null; after.stop(); } };
   return Object.assign(playing, { men: after.men });
 };
+/** m past its end: there he is off it, however high */ const CLEAR = 2.5;
 /** Along the ledge past a duct that is warm, and off the end of it */
 export const along: Beat = ({ game }) => {
   game.put('start'); game.light.reset(); const { hero } = game, after = blades(game, BLADES.after - INDOORS, V(-8.7, 0.05, K.far - 1), 1.4); let t = 0, birds = false;
@@ -30,8 +31,8 @@ export const along: Beat = ({ game }) => {
     to: V((ledge.x0 + ledge.x1) / 2, 0, ledge.end), get prompt() { return hero.pos.z < ledge.end + 9 ? { press: 'jump' as const, text: 'Off the end of it' } : null; },
     tick(dt) {
       if (game.fight.fighter.down) return 'lost'; t += dt; after.tick(t); if (!birds && Math.abs(hero.pos.z - duct) < 2) { birds = true; game.sound('rustle', V(ledge.x0 + 1, 1.6, duct)); }
-      /* (over its side he hasn't gone the way: he is set back, and nothing is lost) */ if (hero.pos.y < -3 && hero.pos.z > ledge.end) game.put({ at: V(-8.7, 0.05, Math.min(K.far - 1.4, hero.pos.z + 2)), facing: PI });
-      const over = hero.pos.z < ledge.end - 0.2 && hero.pos.y < -1.2; if (over) game.mark('card', 'left'); /* (only if he has not taken it) */ return over ? 'done' : 'on';
+      /* (over its side he hasn't gone the way: he is set back, and nothing is lost; at once if the cliff has caught him there) */ if (hero.pos.z > ledge.end && (hero.pos.y < -3 || (hero.grounded && hero.pos.y < -1.2))) game.put({ at: V(-8.7, 0.05, Math.min(K.far - 1.4, hero.pos.z + 2)), facing: PI });
+      /* (a good leap carries him on to the rock beyond it, no metre lower: 13 m off its end he stood there until the time was up) */ const past = ledge.end - hero.pos.z, over = past > CLEAR || (past > 0.2 && hero.pos.y < -1.2); if (over) game.mark('card', 'left'); /* (only if he has not taken it) */ return over ? 'done' : 'on';
     }, stop() { after.stop(); },
   };
   return Object.assign(playing, { men: after.men });

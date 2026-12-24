@@ -46,4 +46,10 @@ it('kitchen and ledge: through the kitchens, and along the ledge off its end, wi
   const { g: l, p: q } = await begin('ledge', 'ledge'), marks: string[] = []; l.mark = ((n: string, o: string) => { marks.push(`${n} ${o}`); return true; }) as never;
   expect(plays(l, q, 40, () => { const { z } = l.hero.pos; walks(l, ledge.x1 - 0.6, z - 2); if (z < ledge.end + 1.2 && l.hero.grounded) l.hand.tap('jump'); })).toBe('done'); expect(marks, 'he has not taken it').toEqual(['card left']); q.stop(); expect(l.fight.foes).toHaveLength(0);
 });
+it('ledge: off its end it is over wherever he lands, on the rock beyond it too, and beside it he is set back', async () => {
+  // (24 December 2026: he came down on the cliff 13 m past the end and 0.6 m under it, and nothing went on)
+  for (const [x, y, z, how] of [[-8.3, -0.6, PALACE.ledge.end - 13.6, 'done'], [-8.3, 1.4, PALACE.ledge.end - 2.6, 'done'], [-8.3, 0.05, PALACE.ledge.end - 0.3, 'on'], [-6.5, -2, PALACE.ledge.end + 20, 'on']] as const) {
+    const { g, p } = await begin('ledge', 'ledge'), { pos } = g.hero; Object.assign(pos, { x, y, z }); g.hero.grounded = true; expect(p.tick(1 / 60), `${y} ${z}`).toBe(how); if (y === -2) expect(g.hero.pos.y).toBeGreaterThan(-0.5); p.stop();
+  }
+});
 it('count: one click, and it is over', async () => { const { g, p } = await begin('count', 'rail'); let out = 0; g.click = ((l: string) => (l === 'out' ? ++out : 0)) as never; expect(plays(g, p, 20, () => taps(g, p))).toBe('done'); expect(out).toBe(1); p.stop(); });
