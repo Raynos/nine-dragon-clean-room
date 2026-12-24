@@ -1,6 +1,8 @@
 // What of ours one stands on or bumps into: for the shapes, and for the test that flies through it.
 import type { Solid } from '../../core/place';
 import type { Soft } from '../../move/catches';
+import { card as lift } from '../kite-lift/card';
+import { STREET_END } from '../kite-lift/where';
 import { BRIDGE, CLOCK, ENGINE, NET, STACK, STACKS, STAIR, STREET, houseOf } from './where';
 
 /** The net along the cliff, from the engine house to where the street turns away, from the towers' feet to under the street. A step off the lip ends here */
@@ -28,8 +30,8 @@ export const RING = [
   { x0: AROUND.x0, x1: AROUND.x0 + WIDE + .1, z0: AROUND.z0, z1: AROUND.z1 }, { x0: AROUND.x1 - WIDE - .1, x1: AROUND.x1, z0: AROUND.z0, z1: AROUND.z1 },
   { x0: AROUND.x0 + WIDE + .1, x1: AROUND.x1 - WIDE - .1, z0: AROUND.z1 - WIDE - .1, z1: AROUND.z1 },
 ] as const;
-/** The street's south end stands over the drop, with a rope across it: from its west side to where the gardens' road goes on */
-export const END = { x0: 174.75, x1: 196.5, z: -98.25 } as const;
+/** The street's south end opens on the terrace of the washers' lift (../kite-lift); beside that it stands over the drop, with a rope across it as far as where the gardens' road goes on. `west`: its other side */
+export const END = { west: STREET_END[0], x0: STREET_END[lift.open ? 1 : 0], x1: 196.5, z: -98.25 } as const;
 /** Where he would be lost he is held on foot, and him alone (src/core/physics.ts, `edge`): he may fall into the nets and leap about in them, but not over their rims; nor
  *  off the street's south end. In the air with the umbrella he goes where he likes.
  *  `out`: which way the drop is, in degrees as a facing. A rope shows each of them (shapes.ts) */
@@ -41,7 +43,7 @@ export const rimsOf = (): Solid[] => [
   rim(STAIR.x - 1.95, -130.25, 8.7, STREET + 3.6, STAIR.top + 10, 270), rim(STAIR.x + 1.95, -130.25, 8.7, STREET + 3.6, STAIR.top + 10, 90), rim(STAIR.x, -134.65, 4, STREET + 3.6, STAIR.top + 10, 180), rim(STAIR.x, -126.05, 4, STREET + 3.6, BRIDGE.top - 2.4, 0),
   // and on both sides of the narrow piece from its top to the bridge
   rim(170.56, -126.45, 1, BRIDGE.top - .1, STAIR.top + 10, 270), rim(172.24, -126.45, 1, BRIDGE.top - .1, STAIR.top + 10, 90),
-  rim((END.x0 + END.x1) / 2, END.z, END.x1 - END.x0 + .1, STREET - .3, STREET + 18, 0), rim(END.x0, -100.7, 5, STREET - .3, OVER, 270),
+  rim((END.x0 + END.x1) / 2, END.z, END.x1 - END.x0 + .1, STREET - .3, STREET + 18, 0), rim(END.west, -100.7, 5, STREET - .3, OVER, 270),
   ...([[AROUND.x0 + .1, ENGINE.z, 270], [AROUND.x1 - .1, ENGINE.z, 90]] as const).map(([x, z, out]) => rim(x, z, AROUND.z1 - AROUND.z0, HIGH - .1, HIGH + 13, out)),
   // (open where the footbridge passes over it)
   ...([[AROUND.x0, GAP[0]], [GAP[1], AROUND.x1]] as const).map(([a, b]) => rim((a + b) / 2, AROUND.z1 - .1, b - a, HIGH - .1, HIGH + 13, 0)),

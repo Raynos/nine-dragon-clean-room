@@ -15,6 +15,8 @@ import { WALLS } from '../../src/districts/station-road/walls';
 import { zone } from '../../src/districts/station-road/zone';
 import { Edge } from '../../src/zone/city/edge';
 import { QUIET } from '../../src/zone/grounds';
+import { card as lift } from '../../src/districts/kite-lift/card';
+import { OPENING } from '../../src/districts/kite-lift/where';
 import { faults, onWay } from '../../src/look/street/plan';
 
 test('the street kit takes the plan as it is', () => { expect(faults(PLAN)).toEqual([]); });
@@ -24,7 +26,7 @@ test('a lane 5 m wide stays free of everything that stands on the road, for a lo
 });
 test('the railing stands at the drop on every metre', () => {
   const long = RAILS.reduce((n, [a, b, c, d]) => n + Math.hypot(c - a, d - b), 0), railed = PIECES.reduce((n, p) => n + p.wide, 0);
-  expect(GAPS).toEqual([]); expect(railed).toBeCloseTo(long, 1);
+  /* (but for the landing of the lift to the Kite Roofs, once that is open) */ expect(GAPS).toEqual(lift.open ? [OPENING] : []); expect(long - railed).toBeLessThan(lift.open ? 2.5 : .1);
 });
 test('the plain paving is covered, and what lies under the road is not', () => {
   const [road] = card.covers!; expect(road!.max.y).toBeGreaterThan(Y); expect(road!.min.y).toBeGreaterThan(Y - 1.2);
