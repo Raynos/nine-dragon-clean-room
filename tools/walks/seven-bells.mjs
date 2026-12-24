@@ -13,6 +13,7 @@ export default [
   ['the page', 240, async (w) => { if (await w.open()) await w.wait(2500); }],
   ['down', 700, async (w) => {
     await w.put(START, w.SOUTH, 6000); const all = await before(w); if (!w.check('the bells are there', all?.length === 8, JSON.stringify(all))) return; const had = await paid(w); w.say('   the lanterns before', JSON.stringify(await glow(w)));
+    const asks = await w.until((q) => /Lend a hand|supper/.test(q.use ?? ''), 8); if (/Lend/.test(asks.use ?? '')) { await w.key('KeyE'); await w.wait(500); }
     const v = await w.until((q) => /supper/.test(q.use ?? ''), 8); if (!w.check('somebody wants them rung', /supper/.test(v.use ?? ''), w.text(v))) return; await w.key('KeyE'); const from = (await w.is()).t ?? 0, began = Date.now(); await w.wait(300);
     for (const [i, at] of all.slice(1).entries()) { await goes(w, place(`bell ${i + 1}`, at), { whole: true }); await w.e.walk(at[0], at[2], .5, 6, { flat: true }); await w.wait(300); const q = await glow(w); w.check(`bell ${i + 1} is rung, and its lantern burns`, q?.[i] > .2, JSON.stringify(q)); w.say(`      ${((Date.now() - began) / 1000).toFixed(0)} s by the wall; ${await w.p.evaluate(() => (window.one.mmo.tasks ?? []).map((k) => k.lines.map((l) => l.text).join(', ')).join(' | '))}`); }
     await w.wait(2500); w.check('the run is paid', (await paid(w)) > had, `${had} before, now ${await paid(w)}, ${from}`);
