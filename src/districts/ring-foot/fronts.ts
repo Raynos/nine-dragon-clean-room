@@ -6,9 +6,9 @@ import type { Shape, V3 } from '../../look/parts/shape';
 import { ball, plain } from '../../look/things/make';
 import { line, posts, rises, risen } from '../ring-rail';
 import { HALF, STEP } from '../white-wards/where';
-import { BRASS, CHROME, COATS, DARK, IRON, OLD, ROOF, STEEL, TUBES } from './paint';
+import { BRASS, CHROME, COATS, DARK, IRON, OLD, ROOF, STEEL, TUBES, WOOD } from './paint';
 import { room } from './rooms';
-import { CEILING, GATE, HOUSES, LATE, NEXT, OPEN, RAIL, ROOMS_AT, SKIN, on, tradeOf, turnOf, type Kind, type Room, type Trade } from './where';
+import { CEILING, FENCE, GATE, HOUSES, LATE, NEXT, OPEN, RAIL, ROOMS_AT, SKIN, on, tradeOf, turnOf, type Kind, type Room, type Trade } from './where';
 
 const W = HALF + .02, INSIDE: Readonly<Record<Trade, readonly number[]>> = { cloth: [ROOMS.tailor, ROOMS.tailor, ROOMS.goods], wire: [ROOMS.repairs, ROOMS.goods, ROOMS.workshop], glass: [ROOMS.noodleShop, ROOMS.mahjong, ROOMS.tea] }, HOME = [ROOMS.living, ROOMS.bedroom, ROOMS.kitchen, ROOMS.corridor];
 /** the hole in a house's ground floor, left of the steps */
@@ -78,4 +78,9 @@ function railing(s: Shape, bay: number): void {
   // the edge of the slab as it is seen from below and across: a band in the trade's own colour
   s.box([x0 + .1, -.62, z + .1], [x1 + .1, -.1, z + .16], c.low, { skip: 'z' });
 }
+/** planks nailed to two bars, each a little higher or lower than the next, climbing with the steps */
+export const fence = (s: Shape): void => { for (const bay of FENCE.bays) s.at(on(bay, 0, 0, 0), turnOf(bay), () => {
+  const { x0, x1, z, high } = FENCE, n = 21, wide = (x1 - x0) / n; for (const y of [.45, 1.35]) s.tube(line(x0, x1, y, z + .05), .035, OLD, 4, true);
+  for (let i = 0; i < n; i++) { const x = x0 + (i + .5) * wide, q = hash2(bay, i); s.box([x - wide * .47, -.3 + risen(x), z - .02], [x + wide * .47, high + risen(x) + (q - .5) * .16, z + .02], q > .75 ? OLD : WOOD, { bevel: .006 }); }
+}); };
 export const bayOf = (s: Shape, bay: number): void => { s.at(on(bay, 0, 0, 0), turnOf(bay), () => { if (ROOMS_AT[bay]) gap(s, bay); else house(s, bay); ribbon(s, bay); railing(s, bay); }); };

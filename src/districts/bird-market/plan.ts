@@ -23,5 +23,5 @@ export const QUARTER: Quarter = {
     ['basket', 201.3, 193.4, 0, 6], ['basket', 201.4, 194.2, 0, 11], ['crates', 201.8, 208.6, -90, 9], ['carton', 201.9, 209.6, 30, 4], ['crates', 202.4, 226.4, -90, 14], ['gas', 202.3, 228.2, 0, 3], ['pot', 203, 238.2, 0, 58], ['cart', 200.7, 243.6, 12, 8],
   ],
   things: [['tea-counter', ...TEA], ['grain-bins', 201.6, 196.8, -90], ['jute-sack', 201.7, 198.4, 0], ['hamper', 201.9, 211, -90], ['loading-basket', 202.6, 234.6, 40], ['jute-sack', 198.4, 238.2, 20], ['back-basket', 192, 244.6, 90]],
-  more: market, also: posts,
+  more: market, also: posts, alone: true,
 };

@@ -26,6 +26,8 @@ export const HOUSES: Readonly<Record<number, readonly [high: number, kind: Kind,
 };
 /** how high the rooms are, how deep, what the skin of a front reaches up to, and the floor of the next turn above */
 export const CEILING = 4.4, DEEP = 6.0, SKIN = 10.2, NEXT = 22.1;
+/** Below the last bay the city's own steps go on, with its low rail, and nothing is built there yet: a fence of planks stands before that rail, on these bays, this far in and this high */
+export const FENCE = { bays: [-134, -135], x0: -3.5, x1: .84, z: 4.08, high: 1.75 } as const;
 /** the gates in the rail, where a bay's level floor meets it: x from, to */
 export const GATE = { x0: -3.45, x1: -.9 } as const;
 export const RAIL = { x0: -3.55, x1: .8, z: 4.33, high: 1.12 } as const;
