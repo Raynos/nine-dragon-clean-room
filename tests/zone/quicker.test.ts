@@ -24,6 +24,7 @@ it('holds its choice for some seconds, tells the metres as he walks, and is sile
   expect(says(at(58), goal, 942, 2, false)).toBe('Quicker: open the map here'); expect(says(at(450), goal, 590, 3, false)).toBeDefined(); expect(says(at(450), goal, 590, KEPT, false)).toBeUndefined();
   expect(says(him, goal, 1000, 20, true)).toBeUndefined(); expect(says(him, goal, 1000, 20, false)).toBe('Quicker: travel stop, 60 m');
 });
+it('forgets its choice at once when he has travelled, and the way is suddenly short', () => { const says = keeps(stops, flat); expect(says(him, goal, 1000, 0, false)).toBeDefined(); expect(says(at(950), goal, 50, 1, false)).toBeUndefined(); });
 it('has a word that is true close by as well', () => { expect(saysOf(6.2)).toBe('Quicker: travel stop, 7 m'); expect(saysOf(3)).toBe('Quicker: open the map here'); });
 it('knows one in the city itself between the first and second home of The Windows Still Dark, in good time', () => {
   const gates = doors(CARDS, () => true), foot = (a: Vec, b: Vec): number | null => { const way = road(a, b, CARDS, gates); return way && long(a, way, b); }, all = CARDS.filter((c) => c.open).flatMap((c) => Object.keys(c.stops ?? {}).flatMap((n) => c.spots[n]?.at ?? []));
