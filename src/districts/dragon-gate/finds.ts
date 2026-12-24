@@ -8,8 +8,8 @@ const on = (x: number, y: number, z: number, turn: number): { on: { at: { x: num
 export const finds: Finds = {
   views: [
     { id: 'opening', name: 'The opening', ...on(-9.65, FLOOR, 117.6, 90), from: 2.6, to: 0.7, shows: 34, down: .42 },
-    // from the terrace's corner by the bridge: the New Tower, and round to the sea and the hills
-    { id: 'south-edge', name: 'South edge', ...on(31.2, FLOOR, 144.3, 95), from: 1.9, to: .85, shows: 90, down: .05 },
+    // from the terrace's corner by the bridge: the New Tower, and round to the sea and the hills (not in the lane before it: that is 1.7 m wide, and the telescope closed half of it)
+    { id: 'south-edge', name: 'South edge', ...on(33, FLOOR, 146.5, 95), from: 1.9, to: .85, shows: 90, down: .05 },
     { id: 'high-roof', name: 'High roof', ...on(-19.4, HOUSES.w5![4], 127.6, 90), from: 2.7, to: .5, shows: 90, down: .3 },
   ],
   hidden: [
