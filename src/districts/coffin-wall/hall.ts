@@ -8,7 +8,7 @@ import type { Paint } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { GOLD, KERB, RED, STONE, WARM, post } from '../quarter';
 import { drop } from '../station-road/drop';
-import { ARCHES, HALL, MADE, MOUTH, REST, SQUARE, Y, face, rim } from './where';
+import { ARCHES, HALL, MADE, MOUTH, NORTH, REST, SQUARE, Y, face, rim } from './where';
 
 export const LOG: Paint = { scan: 'wood-dark', tint: [1.7, 1.3, .98], wet: .3, grime: .5 }, BOARD: Paint = { scan: 'wood-planks', tint: [1.35, 1.05, .8], wet: .2, grime: .55 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .55, .5], wet: .5, grime: .6 }, GLOW: Paint = { scan: 'plain', tint: [1, .72, .45], glow: .8, wet: 0, grime: 0 };
 /** the lookout: its middle, half its width, its floor */ export const LOOKOUT = { x: -86.15, z: -161.4, half: 1.15, y: Y + 4.3 } as const;
@@ -68,6 +68,8 @@ export const steps = (): Solid[] => { const { y, z, half, x1, steps: N } = MOUTH
 export const aloft = (): Solid[] => [beam(LX, TOP - .1, LZ, H, .1, H, 'floor'), ...crow.solids()];
 /** what stands in the way of him who walks here */
 export const posts = (): Solid[] => [
+  // the counter of the tea house at the north street's corner: one stood in the middle of it
+  beam(-90.75, Y + .49, NORTH.z0 - .17, 1, .49, .3),
   beam(REST.x, Y + .55, REST.z, .33, .55, 1.02),
   ...ARCHES.flatMap((z) => [face(z) + .42, rim(z) - .42].map((x) => post(x, z, Y, .16, 4.6))), ...HALL.gate.map((z) => beam(SQUARE.x - .17, Y + 1.5, z, .36, 1.5, .22)),
   ...[-1, 1].flatMap((u) => [-1, 1].map((v) => post(LX + u * (H - .12), LZ + v * (H - .12), Y, .14, 4.1))),

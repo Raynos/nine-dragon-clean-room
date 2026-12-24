@@ -35,7 +35,7 @@ const GROUND: readonly Piece[] = [
   [face, at(OUT), NORTH.z0, NORTH.z1], [face, at(OUT), SOUTH.z0, SOUTH.z1], [at(PIER.x1 + .02), at(OUT), PIER.z0, PIER.z1], ...MOUTHS.map((z): Piece => [at(-86.6), face, z - HALF + .22, z + HALF - .22]),
 ];
 export const QUARTER: Quarter = {
-  plan: PLAN, y: Y, ground: GROUND, ends: [], lamps: LAMPS, lines: LINES, goods: GOODS, benches: BENCHES, things: THINGS, more: yard, also: posts,
+  plan: PLAN, y: Y, alone: true, ground: GROUND, ends: [], lamps: LAMPS, lines: LINES, goods: GOODS, benches: BENCHES, things: THINGS, more: yard, also: posts,
   // from the northern end round the bridge's head, both squares and the gallery to the southern end
   rails: [[face(-166), -166, -78.1, -166], [-78.1, -166, -78.1, HEAD.z0], [-78.1, HEAD.z0, HEAD.x1, HEAD.z0], [HEAD.x1, HEAD.z0, HEAD.x1, -152.2], [HEAD.x1, -147, HEAD.x1, HEAD.z1], [HEAD.x1, HEAD.z1, -78.1, HEAD.z1], [-78.1, HEAD.z1, -78.1, NORTH.z0], [-78.1, NORTH.z0, OUT, NORTH.z0], [OUT, NORTH.z0, OUT, SOUTH.z1], [OUT, SOUTH.z1, -78.1, SOUTH.z1],
     [-78.1, SOUTH.z1, -78.1, -121.4], ...[...RIM].reverse().slice(2).map(([x, z], i) => { const [ax, az] = RIM[RIM.length - 2 - i]!; return [ax, az, x, z] as const; }), [rim(-77.2), -77.2, face(-77.2), -77.2]],
