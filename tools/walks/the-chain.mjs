@@ -9,9 +9,9 @@
 // WAY=cut|turn|hand is his choice in mission 20. By script are only: the lens is turned to where he goes (as a mouse would), and a journey by the map's stops.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
-import { BUILT, HANDS_OF } from '../chain/missions.mjs';
+import { BUILT, HANDS_OF, usual } from '../chain/missions.mjs';
 
-const ID = process.env.MISSION ?? process.argv.find((x) => /^m\d+$/.test(x)) ?? 'm1', LEFT = join(import.meta.dirname, '../saves/left.json'), had = existsSync(LEFT) ? JSON.parse(readFileSync(LEFT, 'utf8')) : null, { HANDS_DIR, LEAVES, WAY } = process.env;
+const ID = process.env.MISSION ?? process.argv.find((x) => /^m\d+$/.test(x)) ?? 'm1', LEFT = join(import.meta.dirname, '../saves/left.json'), had = existsSync(LEFT) ? JSON.parse(readFileSync(LEFT, 'utf8')) : null, { HANDS_DIR, LEAVES, SLOW, WAY } = process.env;
 /** (tools/walk.mjs looks into the save's parts: they lie open in the file, and it writes them as the page does) */ const opened = (v) => { try { const o = JSON.parse(v); return JSON.stringify(o) === v ? o : v; } catch { return v; } };
 if (had) writeFileSync(LEFT, JSON.stringify({ ...had, kept: Object.fromEntries(Object.entries(had.kept).map(([k, v]) => [k, typeof v === 'string' ? opened(v) : v])) }));
 export const save = had ? 'left' : undefined, url = process.env.COMMIT ? '?stories=all' : '';
@@ -62,14 +62,30 @@ const page = ['the page', 240, async (w) => {
   w.check('he stands where he left', is && Math.hypot(...is.at.map((v, i) => v - was.at[i])) < 3, `left at ${was.at}, now ${is?.at}`);
 }];
 
+/** where he is just now, for whoever asks from outside the page */
+let last = 'he has not begun';
+/** Whoever goes round and round finds something new for ever: at twice the mission's usual time the log says so, with place and step, and so does the file slow.txt in SLOW (chain-piece.yml hands it out
+ *  while he plays on). At three times it ends */
+function clock(w) {
+  const begun = Date.now(), most = usual(ID) * 1000, says = (word) => { const line = `NOT SO FAST: ${ID} ${word} after ${((Date.now() - begun) / 60_000).toFixed(0)} min, usual are ${(most / 60_000).toFixed(0)}: ${last}`; console.log(`   ${line}`); if (SLOW) { mkdirSync(SLOW, { recursive: true }); writeFileSync(join(SLOW, 'slow.txt'), `${line}\n`); } };
+  const looks = setInterval(async () => {
+    const t = Date.now() - begun; if (t > 3 * most) { says('is ended'); if (SLOW) writeFileSync(join(SLOW, 'ended'), ''); process.exit(1); }
+    if (t < 2 * most || clock.said) return; clock.said = true; if (SLOW) { mkdirSync(SLOW, { recursive: true }); await Promise.race([w.p.screenshot({ path: join(SLOW, 'slow.jpg'), type: 'jpeg', quality: 70 }).catch(() => {}), new Promise((r) => { setTimeout(r, 20_000); })]); } says('still plays');
+  }, 5000); looks.unref?.(); return () => clearInterval(looks);
+}
+
 /** s without anything new until he gives up: he has gone nowhere, no beat and no step has come */
 const STUCK = 75, /** m from the arrow's point, where he presses what is offered */ REACH = 3.2;
 const plays = [ID, 3000, async (w) => {
+  const rings = clock(w); try { await played(w); } finally { rings(); }
+}];
+async function played(w) {
   const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0; const trail = [], begun = Date.now();
   const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
   const news = () => { still = Date.now(); };
   while (w.left() > 30) {
     const s = await reads(w, IS, ID); if (!s) { await w.wait(500); if (Date.now() - still > 120_000) { w.check('the game stays there', false, 'no game for 120 s'); return; } continue; } if (s.done) break;
+    last = `${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off` : 'none'}`;
     const deed = `${s.on} ${s.step} ${s.beat} ${s.roams}`; if (deed !== deeds) { deeds = deed; news(); backs = 0; w.say(`   ${s.on ? '' : 'not begun yet, '}${text(s)}`); } if (!was || Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z) > 2.5) { was = s; moved = Date.now(); if (backs < 8) news(); } { const l = trail.at(-1); if (s.roams && (!l || far(s, l) > 1)) { trail.push({ x: s.x, y: s.y, z: s.z }); if (trail.length > 40) trail.shift(); } }
     if (s.down && !downs) { falls++; w.say(`   HE IS BEATEN, or has fallen: ${text(s)}`); } downs = s.down;
     if (Date.now() - log > 20_000) { log = Date.now(); w.say(`      ${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off, arrow at ${s.goal.to.x.toFixed(1)} ${s.goal.to.y.toFixed(1)} ${s.goal.to.z.toFixed(1)}${s.goal.road ? `, ${s.goal.long} m on foot by ${s.goal.by || 'here'}` : ', no way on foot'}` : `none (${s.mains.join('; ') || 'no main quest in the log'})`}`); }
@@ -108,5 +124,5 @@ const plays = [ID, 3000, async (w) => {
   const is = await reads(w, HAS); w.say('   he leaves with', JSON.stringify(is)); if (!LEAVES || !is) return;
   await w.p.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await w.wait(600); const { origins } = await w.p.context().storageState(), kept = Object.fromEntries((origins[0]?.localStorage ?? []).map((x) => [x.name, opened(x.value)])); if (!w.check('there is a save to go on from', Object.keys(kept).length > 0)) return;
   mkdirSync(LEAVES, { recursive: true }); writeFileSync(join(LEAVES, 'left.json'), JSON.stringify({ row: 'Continue', after: ID, is, kept })); w.say(`   the save after ${ID} is kept, ${Object.keys(kept).length} entries`);
-}];
+}
 export default [page, plays];

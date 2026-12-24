@@ -93,22 +93,49 @@ jobs:
           path: tool/tools/saves
           run-id: ${{ inputs.run || github.run_id }}
           github-token: ${{ github.token }}
-      # Twice at most, from the same save: a slip of the player's own hands is no fault of the game. Both are in the log
+      # Twice at most, from the same save: a slip of the player's own hands is no fault of the game. Both are in the log.
+      # He plays beside the steps that follow: nobody can read the log of a step that still runs, and at twice the mission's usual time the piece has to say where he is
+      - if: steps.how.outputs.open == 'yes'
+        name: He begins
+        run: |
+          cat > play.sh <<'PLAY'
+          for n in 1 2; do
+            echo "TRY $n of $MISSION, in $SHA"
+            node tool/tools/walk.mjs the-chain "$WHERE" "$MISSION" && touch right || rm -f right
+            if [ -e leaves/left.json ] || [ -e slow/ended ]; then break; fi
+          done
+          touch ended
+          PLAY
+          cat > shows.sh <<'SHOWS'
+          had=$(cat shown 2>/dev/null || echo 0); now=$(wc -l < play.log); [ "$now" -gt "$had" ] && sed -n "$((had + 1)),${now}p" play.log; echo "$now" > shown
+          SHOWS
+          nohup bash play.sh > play.log 2>&1 &
+        env:
+          SHA: ${{ steps.live.outputs.sha }}
+          WHERE: ${{ steps.how.outputs.built == 'yes' && 'site' || 'https://raynos.github.io/nine-dragon-clean-room' }}
+          HANDS_DIR: ${{ github.workspace }}/hands
+          LEAVES: ${{ github.workspace }}/leaves
+          SLOW: ${{ github.workspace }}/slow
+          MADE_MOST: 700
+      - if: steps.how.outputs.open == 'yes'
+        id: slow
+        name: The mission, up to twice its usual time
+        run: |
+          until [ -e ended ] || [ -e slow/slow.txt ]; do sleep 5; bash shows.sh; done
+          if [ -e slow/slow.txt ]; then echo "slow=yes" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.slow.outputs.slow == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: slow-${{ inputs.name || inputs.mission }}
+          path: slow
+          retention-days: 3
       - if: steps.how.outputs.open == 'yes'
         id: play
         name: The mission
         run: |
-          for n in 1 2; do
-            echo "TRY $n of $MISSION, in ${{ steps.live.outputs.sha }}"
-            node tool/tools/walk.mjs the-chain "$WHERE" "$MISSION" && right=yes || right=
-            if [ -e leaves/left.json ]; then echo "over=yes" >> "$GITHUB_OUTPUT"; break; fi
-          done
-          [ -n "$right" ]
-        env:
-          WHERE: ${{ steps.how.outputs.built == 'yes' && 'site' || 'https://raynos.github.io/nine-dragon-clean-room' }}
-          HANDS_DIR: ${{ github.workspace }}/hands
-          LEAVES: ${{ github.workspace }}/leaves
-          MADE_MOST: 700
+          until [ -e ended ]; do sleep 5; bash shows.sh; done; bash shows.sh
+          if [ -e leaves/left.json ]; then echo "over=yes" >> "$GITHUB_OUTPUT"; fi
+          [ -e right ]
       - if: always() && steps.play.outputs.over == 'yes'
         uses: actions/upload-artifact@v4
         with:
