@@ -45,7 +45,7 @@ async function open(s = shelf(), like: Partial<Ground> = {}) {
 describe('the street once its mission is over', () => {
   it('pays for a camp and a contract, keeps the camp empty, and fills it again behind his back', async () => {
     const { visit, mmo, notes, r, run, camp, falls, haul } = await open(); run(0.5);
-    expect(camp().length).toBe(2); expect(mmo.zone).toBe('Somewhere'); expect(mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 0, of: 2 }, { text: 'Level 3, 2 of them' }] }); expect(mmo.marks.map((m) => m.kind)).toEqual(['camp', 'rare']);
+    expect(camp().length).toBe(2); expect(mmo.zone).toBe('Somewhere'); expect(mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 0, of: 2 }, { text: '2 men, level 3' }] }); expect(mmo.marks.map((m) => m.kind)).toEqual(['camp', 'rare']);
     const had = visit.earner.total; for (const f of [...camp()]) falls(f); run(1.5);
     expect(notes.filter((n) => n.type === 'task').map((n) => [n.name, n.what])).toEqual([['Two', 'new'], ['Two', 'done'], ['More', 'new']]); expect(notes.some((n) => n.type === 'xp' && n.from === 'Contract: Two')).toBe(true);
     expect(visit.earner.total - had).toBeGreaterThan(2 * 20); expect(haul.free).toBe(true); expect(mmo.marks[0].back).toBeGreaterThan(15);
@@ -82,11 +82,11 @@ describe('the street once its mission is over', () => {
   it('knows on the next visit which camp is empty, how far the contract is, and that the rare is taken', async () => {
     const one = await open(); one.run(0.5); one.falls(one.camp()[0]); for (const f of [...one.r.fight.foes]) if (f.rare) one.falls(f); one.run(0.2); one.visit.keep();
     expect(one.visit.won.rares).toEqual(['g-rare']); const two = await open(one.s); two.run(0.5);
-    expect(two.camp().length).toBe(1); expect(two.mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 1, of: 2 }, { text: 'Level 3, 2 of them' }] }); expect(two.r.fight.foes.some((f) => f.rare)).toBe(false); expect(two.mmo.marks.map((m) => m.kind)).toEqual(['camp']);
+    expect(two.camp().length).toBe(1); expect(two.mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 1, of: 2 }, { text: '2 men, level 3' }] }); expect(two.r.fight.foes.some((f) => f.rare)).toBe(false); expect(two.mmo.marks.map((m) => m.kind)).toEqual(['camp']);
   });
   it('brings a contract far above him without its large sign, with the level in red, and the sign once he is near enough', async () => {
     const { mmo, notes, run, haul, visit } = await open(shelf(), { fixed: true, camps: at({ x: 0, y: 0, z: 0 }).camps.map((c) => ({ ...c, level: haulLevel + 4 })) }), news = (): string[] => notes.flatMap((n) => (n.type === 'task' && n.what === 'new' ? [n.name] : [])); run(0.5);
-    expect(haul.level).toBe(haulLevel); expect(news()).toEqual([]); expect(mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ of: 2 }, { text: `Level ${haulLevel + 4}, 2 of them`, above: true }] });
+    expect(haul.level).toBe(haulLevel); expect(news()).toEqual([]); expect(mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ of: 2 }, { text: `2 men, level ${haulLevel + 4}`, above: true }] });
     visit.earner.person.level++; run(0.5); expect(haul.level).toBe(haulLevel + 1); expect(news()).toEqual(['Two']); expect(mmo.tasks[0]!.lines[1]!.above).toBeUndefined(); run(1); expect(news(), 'once').toEqual(['Two']);
   });
   it('leads through a chain link by link, each once, tells where the next one waits, and pays the thing at its end', async () => {
@@ -137,7 +137,7 @@ describe('the street once its mission is over', () => {
   });
   it('never leaves the street empty for long, says when they come back, and gives no new work to a hurt man', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), mmo = new Mmo(), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo), { city } = visit, run = (s: number): void => { for (let i = 0; i < s * 60; i++) { g.tick(1 / 60); city.tick(1 / 60); } };
-    let sees = true; r.fight.seesAt = () => sees; r.fighter.hp = 1; g.tick(1 / 60); expect(mmo.tasks[0].lines[0].text).toContain('You are hurt'); let secs = 0; while (r.fighter.hp < r.fighter.maxHp && secs < 30) { r.tick(); g.tick(1 / 60); secs += 1 / 60; } expect(secs, 'a meal is quicker').toBeGreaterThan(10); expect(secs).toBeLessThan(15); run(0.5); expect(mmo.tasks[0].lines[1].text).toMatch(/^Level \d, \d of them/);
+    let sees = true; r.fight.seesAt = () => sees; r.fighter.hp = 1; g.tick(1 / 60); expect(mmo.tasks[0].lines[0].text).toContain('You are hurt'); let secs = 0; while (r.fighter.hp < r.fighter.maxHp && secs < 30) { r.tick(); g.tick(1 / 60); secs += 1 / 60; } expect(secs, 'a meal is quicker').toBeGreaterThan(10); expect(secs).toBeLessThan(15); run(0.5); expect(mmo.tasks[0].lines[1].text).toMatch(/^\d m[ae]n, level \d/);
     const back = (): number[] => GROUND.camps.map((c) => city.campBack(c.id, c.respawn)); for (const c of GROUND.camps) city.beat(c.id); run(0.5); expect(mmo.tasks[0].lines[1].text).toMatch(/^They come back in 0:[34]\d$/); expect(mmo.tasks[0].at).toBeUndefined(); expect(Math.min(...back())).toBeGreaterThan(30);
     sees = false; run(0.5); expect(back().filter((s) => s <= 8).length).toBe(1); run(9); expect(back().filter((s) => s === 0).length).toBe(1);
   });
@@ -145,7 +145,7 @@ describe('the street once its mission is over', () => {
     const BOARD = { x: -3.5, y: -7.82, z: 29.1 };
     const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), mmo = new Mmo(), g = new Grounds({ ...GROUND, board: BOARD }, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo), step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); };
     step(); expect([g.idle, mmo.tasks[0].id]).toEqual([false, 'stair-street.toll']); const s = visit.file.hero.get(jobsPart); s.on = {}; s.done = 1; step(); expect(g.idle).toBe(true); expect(mmo.tasks[0]).toMatchObject({ name: 'Look for work', at: BOARD }); expect(mmo.marks.some((m) => m.kind === 'board')).toBe(true);
-    visit.city.beat('stair-street.patrol'); const all = g.choices(); expect(all.length).toBe(3); expect(all.every((c) => /^Level [23], \d of them/.test(c.says)), JSON.stringify(all.map((c) => c.says))).toBe(true); g.take(all[1].job.id); step(); expect([g.idle, mmo.tasks[0].id]).toEqual([false, all[1].job.id]); expect(mmo.marks.some((m) => m.kind === 'board')).toBe(false);
+    visit.city.beat('stair-street.patrol'); const all = g.choices(); expect(all.length).toBe(3); expect(all.every((c) => /^\d men, level [23]/.test(c.says)), JSON.stringify(all.map((c) => c.says))).toBe(true); g.take(all[1].job.id); step(); expect([g.idle, mmo.tasks[0].id]).toEqual([false, all[1].job.id]); expect(mmo.marks.some((m) => m.kind === 'board')).toBe(false);
   });
   it('sends no strong man into a plain camp for a newcomer, and at level 4 with one man only', async () => {
     const sees = async (level: number): Promise<number[]> => { const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); visit.file.hero.get(jobsPart).bands = { 'stair-street.landing': 2 }; const r = await ring({ level }); new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), new Mmo()); const men = r.fight.dens.of('stair-street.landing').length ? [] : (r.fight.dens as unknown as { live: Map<string, { den: { foes: DenFoe[] } }> }).live.get('stair-street.landing')!.den.foes; return [men.length, men.filter(eliteOf).length]; };
@@ -232,7 +232,7 @@ describe('the street once its mission is over', () => {
   it('sends a gang two and two to whoever has just begun, the second two soon after, and nobody hard and no rare', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), mmo = new Mmo(), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), mmo), step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); }, den = (id: string): Den => (r.fight.dens as unknown as { live: Map<string, { den: Den }> }).live.get(id)!.den;
     step(); const { bands: [first] } = GROUND.camps[0]; expect(den('stair-street.landing').foes.map((f) => f.at)).toEqual(first.slice(0, 2).map((f) => f.at)); expect(den('stair-street.patrol').waits!()).toBe(true); expect(mmo.marks.map((m) => m.id)).not.toContain('stair-street.patrol'); expect(mmo.marks.some((m) => m.kind === 'rare')).toBe(false);
-    const says = (): string => mmo.tasks.find((t) => t.id === 'stair-street.toll')!.lines[1].text; expect(says()).toBe('Level 1, 2 now, then 2');
+    const says = (): string => mmo.tasks.find((t) => t.id === 'stair-street.toll')!.lines[1].text; expect(says()).toBe('4 men, level 1');
     visit.city.beat('stair-street.landing'); step(); expect(den('stair-street.landing').foes.map((f) => f.at)).toEqual(first.slice(2).map((f) => f.at)); expect(visit.city.campBack('stair-street.landing', 40)).toBeLessThanOrEqual(8); expect(says()).toMatch(/^2 more come in 0:0\d$/); expect(r.fight.director.apart!()).toBe(1.5);
     g.end(); expect(r.fight.director.apart).toBe(null); expect(r.fight.dens.quiet).toBe(null); Object.assign(visit.earner.person, { level: 2, told: 2 }); new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), mmo); expect(r.fight.director.apart!()).toBe(0); expect(den('stair-street.patrol').foes.length).toBe(3); expect(den('stair-street.landing').foes.length).toBe(4);
   });
