@@ -8,7 +8,7 @@ import { BRIDGE, CRANE, TOP, Y } from './where';
 const spot = (x: number, z: number, facing: number, y = Y): Mark => ({ at: { x, y: y + .05, z }, facing: facing * Math.PI / 180 });
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
-  id: 'boat-yards', partOf: 'riverside', number: 10, name: 'Riverside', stops: { stop: 'Boat Yards' },
+  id: 'boat-yards', partOf: 'riverside', number: 10, name: 'Riverside', open: true, stops: { stop: 'Boat Yards' },
   box: box(EDGE - .8, -30, 59, 82, NORTH - 2, SOUTH),
   // the two houses that are drawn anew, and the bare bridge
   covers: [...HOUSES.map(([x0, x1, z0, z1, top]) => box(x0 - .3, x1 + .3, 63.9, top + .4, z0 - .3, z1 + .3)), box(BRIDGE.west - .3, BRIDGE.east + .3, 67, 68, BRIDGE.z - 2.2, BRIDGE.z + 2.2)],
