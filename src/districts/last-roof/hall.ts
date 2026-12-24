@@ -7,7 +7,7 @@ import { OWN, send } from '../../foes/kinds';
 import { FLOORS, x, z } from './where';
 
 export const CHIEF = 'last-roof.governor'; const Y = FLOORS[8], SEAT = { a: 13.5, c: 9.25 } as const;
-export const GOVERNOR: DenFoe = { kind: 'cleaver_boy', at: { x: x(SEAT.a), y: Y + .05, z: z(SEAT.c) }, facing: -Math.PI / 2, own: { ...OWN.winchman!, name: 'The Governor', zh: '調速師', hp: 11.5, dmg: 1.25, levels: [20, 20] } };
+export const GOVERNOR: DenFoe = { kind: 'cleaver_boy', at: { x: x(SEAT.a), y: Y + .05, z: z(SEAT.c) }, facing: -Math.PI / 2, own: { ...OWN.winchman!, name: 'The Governor', zh: '調速師', hp: 11.5, dmg: 1.05, levels: [20, 20] } };
 /** m/s of the belts with all his health, and with none; and what is left of it when he whistles */
 const PACE = [1.2, 4.2] as const, CALLS = [.66, .33] as const, /** s in his hall with nobody there: he was beaten before */ EMPTY = 5;
 /** the men come from the stair and from the far corner */ const COMES = [[7.5, 15.4], [20.5, 3.4]] as const;
