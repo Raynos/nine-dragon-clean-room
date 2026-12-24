@@ -79,7 +79,7 @@ const HELD = () => {
   window.requestAnimationFrame = (f) => { asked.set(++last, f); return last; }; window.cancelAnimationFrame = (id) => { asked.delete(id); };
   // (the game's pulse: whatever it plays, a film, a talk or a fight, it sets its renderer's count back once for each picture it works out. Behind the pause it works out none, and the machine makes thousands of empty ones)
   let beats = 0, still = 0; const listens = () => { const info = window.one?.game && window.one.screen?.renderer?.info; if (!info) { still = 0; return false; } if (!info.pulse) { const { reset } = info; info.pulse = true; info.reset = function (...a) { beats++; return reset.apply(this, a); }; } return true; };
-  window.__held = async (n) => { for (; n > 0; n--) { now += 1000 / 60; const heard = beats, listening = listens(); for (const [id, f] of [...asked]) { if (!asked.delete(id)) continue; try { f(now); } catch (e) { reportError(e); } } await new Promise((r) => { row.push(r); port2.postMessage(0); }); still = listening && beats && beats === heard ? still + 1 : 0; } return { still, paused: !!document.body?.classList.contains('paused') }; };
+  window.__held = async (n) => { for (; n > 0; n--) { now += 1000 / 60; const heard = beats, listening = listens(); for (const [id, f] of [...asked]) { if (!asked.delete(id)) continue; try { f(now); } catch (e) { reportError(e); } } await new Promise((r) => { row.push(r); port2.postMessage(0); }); still = listening && beats && beats === heard ? still + 1 : 0; } return { still, paused: !!document.body?.classList.contains('paused'), /* a counter, his bag, a talk: the game rests while one is open */ open: [...document.querySelectorAll('.mmo-pane, [role=dialog], dialog[open]')].filter((e) => e.getClientRects().length).map((e) => (e.querySelector('strong, h1, h2')?.textContent || e.getAttribute('aria-label') || e.className).trim().slice(0, 40))[0] }; };
 };
 
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core'));
@@ -105,7 +105,7 @@ const wait = async (ms) => {
   const n = Math.max(1, Math.round(ms / STEP)), from = clock(); let here = false;
   try { here = await Promise.race([page?.evaluate((k) => (window.__held ? window.__held(k) : false), n) ?? false, rest(180_000).then(() => { throw new Error(`the page is stuck: ${n} pictures are not there after 180 s`); })]); } catch (e) { if (!/context|navigat|closed/i.test(String(e))) throw e; }
   gone += n * STEP; if (here) { made += n; spent += clock() - from; } const early = n * STEP - (clock() - from); if (early > 1) { waited += early; await rest(early); }
-  if (here && here.still * STEP > STILL) { stands = true; check(`THE GAME STANDS STILL since ${((Date.now() - T0 - here.still * STEP) / 1000).toFixed(1)} s`, false, here.paused ? 'the pause menu is open, and nobody shuts it' : 'it works out no picture any more, and no pause menu is open'); throw new Still('the game stands still'); }
+  if (here && here.still * STEP > STILL) { stands = true; check(`THE GAME STANDS STILL since ${((Date.now() - T0 - here.still * STEP) / 1000).toFixed(1)} s`, false, here.paused ? 'the pause menu is open, and nobody shuts it' : here.open ? `the window "${here.open}" is open, and the walk doesn't shut it: did E press something else than it meant?` : 'it works out no picture any more, and neither the pause menu nor a window is open'); throw new Still('the game stands still'); }
 };
 /** Playwright's page, whose own waits go by the page's time */
 const held = (p) => {
