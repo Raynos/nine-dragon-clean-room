@@ -6,7 +6,7 @@ import { Mmo } from '../../src/mmo/state';
 import { CARDS, whose } from '../../src/zone/city/district';
 import { Grounds, type Ground } from '../../src/zone/grounds';
 import { Haul } from '../../src/zone/haul';
-import { pinOf } from '../../src/zone/open/wardens';
+import { pinOf, told } from '../../src/zone/open/wardens';
 import jobsPart from '../../src/zone/parts/jobs';
 import wardensPart from '../../src/zone/parts/wardens';
 import { errand } from '../../src/zone/pay';
@@ -55,4 +55,9 @@ it('cries out no other contract within 30 m of one who stands there, and does on
 it('stands on the maps pale while he is too strong, with a tick once he is beaten, at the level he would have today', () => {
   const w = WARDENS.find((x) => x.levels[0] === 5)!, [low, high] = w.levels; expect(pinOf(w, 1, false)).toMatchObject({ kind: 'boss', name: w.name, level: low, pale: true, district: w.district }); expect(pinOf(w, low - 2, false).pale).toBeUndefined(); expect(pinOf(w, 1, true)).toMatchObject({ done: true });
   expect(levelOf(w, 20)).toBe(high); expect(wardensPart.read({ seen: ['a', 'a', 3] })).toEqual({ seen: ['a'] }); expect(wardensPart.read(null)).toEqual({ seen: [] });
+});
+
+it('tells a beaten head once, when all is calm, and none of those he had beaten before he came in', () => {
+  const [a, b] = WARDENS as readonly [(typeof WARDENS)[number], (typeof WARDENS)[number]], heads = [a.id, 'somebody of a mission'], had = new Set(heads);
+  expect(told(had, heads, true)).toEqual([]); heads.push(b.id); expect(told(had, heads, false)).toEqual([]); expect(told(had, heads, true)).toEqual([b]); expect(told(had, heads, true)).toEqual([]);
 });
