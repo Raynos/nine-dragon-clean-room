@@ -27,7 +27,7 @@ const steers = (w, bold) => w.p.evaluate(([firm, bold]) => {
 let there = false;
 const back = async (w, over) => {
   if (!there) { if (!(await w.open())) return false; there = true; }
-  await w.p.evaluate(([id, n]) => { const s = window.one.visit.quests.save; s.over = s.over.filter((x) => x.id !== id && !/^m\d+$/.test(x.id)); for (let i = 1; i <= n; i++) s.over.push({ id: `m${i}`, how: 'done' }); for (let i = 1; i <= 20; i++) { delete s.on[`m${i}`]; delete s.past[`m${i}`]; } if (n === 15) { s.on.m16 = 'gardens'; s.past.m16 = ['ridge']; } s.flags = s.flags.filter((f) => !f.startsWith(id)); for (const k of Object.keys(s.chose)) if (k.startsWith(`${id}.`)) delete s.chose[k]; delete s.on[id]; delete s.past[id]; }, [ID, over]); return true;
+  await w.p.evaluate(([id, n]) => { const s = window.one.visit.quests.save; s.over = s.over.filter((x) => x.id !== id && !/^m\d+$/.test(x.id)); for (let i = 1; i <= n; i++) s.over.push({ id: `m${i}`, how: 'done' }); for (let i = 1; i <= 20; i++) { delete s.on[`m${i}`]; delete s.past[`m${i}`]; } if (n === 15 && !window.free) { s.on.m16 = 'gardens'; s.past.m16 = ['ridge']; } s.flags = s.flags.filter((f) => !f.startsWith(id)); for (const k of Object.keys(s.chose)) if (k.startsWith(`${id}.`)) delete s.chose[k]; delete s.on[id]; delete s.past[id]; }, [ID, over]); return true;
 };
 const UPSTAIRS = [[-202.6, 233.4], [-202.6, 238], [-202.6, 242.7], [-201.7, 243.8]];
 const plays = (key, what) => async (w) => {

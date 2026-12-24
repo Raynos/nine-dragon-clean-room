@@ -59,8 +59,10 @@ const ends = (option, n) => async (w) => {
 };
 const later = (what, s) => async (w) => { await w.again(what); await w.put(LOW(s - 7, 0.4), w.SOUTH, 2500); await goes(w, s - 2, 0.4); let heard = ''; await till(w, () => heard.length > 60, 20, (q) => { if (q.text && !heard.includes(q.text)) heard += ` ${q.text}`; }); w.check(`${what}: they still have something to say`, heard.length > 8, heard.trim().slice(0, 300)); };
 
+/** his level: the story opens by it */
+const early = async (w, level) => { await w.p.evaluate((n) => { window.one.visit.earner.person.level = n; }, level); await w.wait(700); };
 export default [
-  ['opens', 150, async (w) => { await w.open(); await w.put(LOW(1.5, 0.2), w.SOUTH, 9000); const q = await now(w); w.check('before mission 13 nobody waits at the cord', !q.marks.length, q.marks.join()); await w.p.evaluate(() => { window.one.visit.quests.save.over.push({ id: 'm13', how: 'done' }); }); }],
+  ['opens', 150, async (w) => { await w.open(); await w.put(LOW(1.5, 0.2), w.SOUTH, 9000); /* (by his level it is his since 3d365a8c) */ await early(w, 13); const q = await now(w); w.check('below level 14 nobody waits at the cord', !q.marks.length, q.marks.join()); await early(w, 14); }],
   ['cord', 200, cord], ['hunt', 320, hunt], ['home', 200, ends('home', 1)], ['home-later', 120, later('after the door home', 44.2)],
   ['anew', 200, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.chose[`${id}.visitor`]; delete s.past[id]; window.one.visit.keep(); }, ID); /* (a page that opened with it over has not built the hunt) */ await w.again('before it is told anew'); await cord(w); }],
   ['hunt-2', 320, hunt], ['behind', 200, ends('behind', 2)], ['behind-later', 120, later('after she stays', 24)],

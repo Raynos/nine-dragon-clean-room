@@ -41,8 +41,10 @@ const caught = async (w) => {
 };
 const week = (option) => async (w) => { await w.again('a week later'); await w.put(option === 'down' ? STORE : [163.4, 418.8, -188], option === 'down' ? w.WEST : w.NORTH, 2500); let heard = ''; await till(w, () => false, 14, (q) => { if (!heard.includes(q.text)) heard += ` ${q.text}`; }); w.check('something is said there a week later', heard.trim().length > 0, heard.slice(0, 300)); };
 
+/** his level: the story opens by it */
+const early = async (w, level) => { await w.p.evaluate((n) => { window.one.visit.earner.person.level = n; }, level); await w.wait(700); };
 export default [
-  ['roofs', 150, async (w) => { await w.open(); await w.put(STORE, w.WEST, 9000); const q = await now(w); w.check('before mission 13 nobody has anything to ask', !q.marks.length, q.marks.join()); await w.p.evaluate(() => { window.one.visit.quests.save.over.push({ id: 'm13', how: 'done' }); }); }],
+  ['roofs', 150, async (w) => { await w.open(); await w.put(STORE, w.WEST, 9000); /* (by his level it is his since 3d365a8c) */ await early(w, 13); const q = await now(w); w.check('below level 14 nobody has anything to ask', !q.marks.length, q.marks.join()); await early(w, 14); }],
   ['asks', 150, asks], ['up', 160, up], ['down', 150, answers('down', 1)], ['week', 120, week('down')],
   ['anew', 150, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.on[id]; delete s.chose[`${id}.wing`]; delete s.past[id]; }, ID); await asks(w); }],
   ['up-2', 160, up], ['fall', 150, answers('fall', 2)], ['catch', 150, caught], ['week-2', 120, week('fall')],

@@ -42,8 +42,10 @@ const week = (option) => async (w) => {
   for (let i = 0; i < 60 && !slept; i++) { const was = v.hp ?? 5; v = await w.is(); slept = v.hp - was > 150; await w.wait(60); } w.check('he lies down, and is well again at once', slept, w.text(v));
 };
 
+/** his level: the story opens by it */
+const early = async (w, level) => { await w.p.evaluate((n) => { window.one.visit.earner.person.level = n; }, level); await w.wait(700); };
 export default [
-  ['house', 150, async (w) => { await w.open(); await w.put(DOOR, 0, 9000); const q = await now(w); w.check('before mission 12 nobody has anything to ask', !q.marks.length, q.marks.join()); await w.p.evaluate(() => { window.one.visit.quests.save.over.push({ id: 'm12', how: 'done' }); }); }],
+  ['house', 150, async (w) => { await w.open(); await w.put(DOOR, 0, 9000); /* (by his level it is his since 3d365a8c) */ await early(w, 12); const q = await now(w); w.check('below level 13 nobody has anything to ask', !q.marks.length, q.marks.join()); await early(w, 13); }],
   ['asks', 150, asks], ['wire', 200, wire], ['told', 170, ends('told', 1)], ['week', 150, week('told')],
   ['anew', 150, async (w) => { await w.p.evaluate((id) => { const s = window.one.visit.quests.save; s.over = s.over.filter((q) => q.id !== id); delete s.chose[`${id}.tongs`]; delete s.past[id]; }, ID); await asks(w); }],
   ['wire-2', 200, wire], ['kept', 170, ends('kept', 2)], ['week-2', 150, week('kept')],
