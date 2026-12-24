@@ -577,3 +577,23 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   The script's net under the rail would hang outside the cube, so there is none: the rail holds him, as everywhere.
   Beaten, she lets the sixth wheel turn, slowly; until then it stands. The other wheels go on as they are: what the row
   is like after the ending isn't decided. She talks with her hands: her lines are written and have no voice.
+- **The pot line and the coke store fill the rest of the ground round the Foundry** (the builder's own choice): a slag
+  train runs by itself between the workshops and the heap. One may ride its last car, and from the chest on it leap onto
+  the sand box. It stops for whoever stands on the rails and pushes nobody. Its toll crew lets whoever rides go by.
+- **The lunch line lies between Gold Street and the north road** (the builder's own choice): lunch tins on a rope, driven
+  by a wheel that turns in the kitchens' washing-up water. One may race the tins. The road's low wall opens twice for it.
+- **Missions 7 to 20 get their voices now, then the gang bosses, then the side stories** (the lead's decision, 24
+  December, on the owner's word that everything is voiced): one take a line, a second only where the first is bad;
+  small files, under 55 MB in all; the list of takes is split by mission, so the first download doesn't grow. Small
+  parts share about 25 invented voices, never the same one twice in a district. If the owner doesn't like the trial
+  scene, it stops or the voices change. A voice that is late or missing holds nobody up: the words go on without it.
+- **Mandarin lines stay with subtitles until a Chinese speaker has heard the takes** (the lead's decision, 24 December).
+- For the owner to judge: Yun's and Fei's final voices.
+- **Gangs are matched to his level everywhere, except in four places** (decided by the lead, 24 December): the Four Towers,
+  Goodnight Bridge, Engine Row and the Golden Carp, with their parts Mill Roofs and Under the Last Roof, keep high levels,
+  so that there are places one comes back to stronger. The map and the banner on arrival say so in red. Whoever only
+  walks through on the street isn't attacked: the gang stands beside the way, or lets him by up to level 17 until he
+  strikes. The tea terraces and the galleries are matched, as their districts say (tests/zone/past-the-strong, titles).
+- **The plain city lost its loose arms, and its bare tables got tops** (the builder's own choice): 11,688 bars that held
+  nothing are left out, and about 1,600 tables that were four legs have a board. **Dyed strings hang over Kite Roofs'
+  court** (the builder's own choice): 38, with lanterns, and three red ones lead to the gardeners' stair.
