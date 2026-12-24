@@ -9,7 +9,9 @@ import now from '../../pages/city/now.json';
 import { hookOf, type Hook, type OwnHooks, type Row } from '../../src/zone/hooks';
 import { ROOFS } from '../../src/one/m7/where';
 import { EDGES, LANDS } from '../../src/one/m13/where';
-import { kept, KINDS, roofSolids, type RoofRow } from '../../src/zone/city/roofs';
+import { CAR } from '../../src/rides/train';
+import { TRACK } from '../../src/rides/city-train';
+import { kept, KINDS, LINE, roofSolids, type RoofRow } from '../../src/zone/city/roofs';
 
 vi.mock('../../src/zone/city/files', () => ({ roofsFile: () => null }));
 const files = import.meta.glob<readonly RoofRow[]>('../../src/zone/city/roofs/*.json', { eager: true, import: 'default' }), rows = files[`../../src/zone/city/roofs/${now.city}.json`]!;
@@ -39,5 +41,9 @@ it('the game leaves out what a district has taken since', () => {
 it('none stands where a mission brings him down under his umbrella, or on the edge he leaps from there', () => {
   const near: [string, Vec, number][] = [...LANDS.slice(1).map((l, i) => [`mission 13, landing ${i + 1}`, l, 3.5] as [string, Vec, number]), ...EDGES.slice(1).map((l, i) => [`mission 13, edge ${i + 1}`, l, 1.5] as [string, Vec, number]), ...ROOFS.slice(0, 2).map((l, i) => [`mission 7, roof ${i + 1}`, l, 3.5] as [string, Vec, number])], all = roofSolids(rows, undefined, EVERY);
   expect(near.flatMap(([name, p, r]) => all.filter((s) => s.y + s.hy > p.y + 0.1 && s.y - s.hy < p.y + 4 && Math.hypot(s.x - p.x, s.z - p.z) < r + Math.min(s.hx, s.hz)).map((s) => `${name}: ${[s.x, s.y, s.z].map(Math.round).join(' ')}`))).toEqual([]);
+});
+it('none stands on the line of the 6:10, nor over its roofs as high as he is', () => {
+  const roof = TRACK.y + CAR.rails + CAR.roof; expect(LINE).toMatchObject({ z: TRACK.z, from: TRACK.from, to: TRACK.to }); expect(LINE.half).toBeGreaterThan(CAR.hx); expect(LINE.top).toBeGreaterThan(roof + 1.9);
+  expect(roofSolids(rows, undefined, EVERY).filter((s) => s.x > TRACK.from && s.x < TRACK.to && Math.abs(s.z - TRACK.z) < CAR.hx + Math.min(s.hx, s.hz) && s.y + s.hy > TRACK.y + .4 && s.y - s.hy < roof + 1.9).map((s) => [s.x, s.y, s.z].map(Math.round).join(' '))).toEqual([]);
 });
 it('they are not more than the frame rate has room for: 300,000 triangles in the whole city', () => { expect(roofSolids(rows, undefined, EVERY).length * 12).toBeLessThan(300_000); });
