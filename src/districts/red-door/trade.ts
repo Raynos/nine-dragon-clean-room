@@ -17,7 +17,7 @@ const by = (right: number, front: number): readonly [number, number] => [CART.s 
 const IRON: Paint = { scan: 'metal-flaking', tint: [.5, .46, .42], wet: .8, grime: .8 }, SHADE: Paint = { scan: 'metal-green', tint: [.9, 1, .9], grime: .5, wet: .5 };
 
 export const TAILOR_SPOTS = { tailor: at(TABLE.s, TABLE.q + 1.25, IN), 'tailor-keeper': at(TABLE.s, TABLE.q - .95, OUT) } as const satisfies Card['spots'];
-export const CART_SPOTS = { noodles: at(...by(0, 1.75), SOUTH), 'noodles-keeper': at(...by(0, -.77), NORTH) } as const satisfies Card['spots'];
+export const CART_SPOTS = { noodles: at(...by(0, 1.75), SOUTH), /* (at its end, by the pot: behind the cart the terrace is over) */ 'noodles-keeper': at(...by(1.6, .1), OUT) } as const satisfies Card['spots'];
 
 /** the lists' names in by-hand.ts */
 export const TAILOR = 'red-door-tailor', CARTS = 'red-door-cart';
@@ -43,7 +43,7 @@ export function trade(b: Block, down: boolean): void {
 /** at the cart: the cook, in the rain too, and two who eat */
 const on = (s: number, q: number): { x: number; y: number; z: number } => { const [x, y, z] = spot(s, q); return { x, y, z }; };
 export const eaters: People['stands'] = [
-  { id: 'cook', at: on(...by(0, -.77)), facing: NORTH, does: 'pot', role: 'vendor', voice: 'bun' },
+  { id: 'cook', at: on(...by(1.6, .1)), facing: OUT, does: 'pot', role: 'vendor', voice: 'bun' },
   { id: 'eats', at: on(...by(-.5, 1.1)), facing: SOUTH, does: 'eat', role: 'sitter', voice: 'porter', seat: .45, dry: true },
   { id: 'eats-too', at: on(...by(.4, 1.2)), facing: SOUTH - .4, does: 'bowl', role: 'sitter', voice: 'tiles', seat: .45, dry: true, hours: [17, 2] },
 ];
