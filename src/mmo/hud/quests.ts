@@ -1,5 +1,6 @@
 // The quest log (key J): what he has taken on, what waits for its end and what is over, each with its steps, its place and its pay; one of them he
 // follows, and that one stands in the tracker. The second list is the places he knows, with what he has found in each.
+import type { Vec } from '../../core/hook';
 import { picture } from '../../ui/icons';
 import type { Mmo, Quest, QuestState, Task } from '../state';
 import { SHEETS } from './city-map';
@@ -14,14 +15,17 @@ const asQuest = (t: Task): Quest => ({ id: t.id, name: t.name, kind: t.kind === 
 /** the contract he has chosen, or the one he has here, if there is a place to go for it (the board itself is none) */
 const jobOf = (mmo: Mmo): Quest | null => { const all = mmo.tasks.filter((x) => x.kind === 'contract' && x.id !== 'board' && !!x.at), t = all.find((x) => x.id === mmo.job) ?? all[0]; return t ? asQuest(t) : null; };
 
-/** What the tracker shows: the main quest first, whatever he follows, and then the one he has chosen; or else the first that is ready or runs, or his contract.
- *  The way on foot is looked for to these, and to no others (zone/open/road.ts) */
+/** What the tracker shows: first what he has taken last or chosen in the log, and the main quest under it. That one is first if he has chosen nothing, if it is played, or where it goes on
+ *  (`Mmo.leads`). Without a choice the second is the first that is ready or runs, or his contract. The way on foot is looked for to these two, and to no others (zone/open/road.ts) */
 export function tracked(mmo: Mmo): readonly Quest[] {
-  const open = mmo.quests.filter((q) => q.state === 'running' || q.state === 'ready'), main = open.find((q) => q.kind === 'main'), rest = open.filter((q) => q !== main), job = jobOf(mmo), one = (job?.id === mmo.job ? job : null) ?? rest.find((q) => q.id === mmo.followed) ?? rest.find((q) => q.state === 'ready') ?? rest[0] ?? job ?? undefined;
-  return [main, one].filter((q) => q !== undefined);
+  const open = mmo.quests.filter((q) => q.state === 'running' || q.state === 'ready'), main = open.find((q) => q.kind === 'main'), rest = open.filter((q) => q !== main), job = jobOf(mmo);
+  const his = (job?.id === mmo.job ? job : null) ?? rest.find((q) => q.id === mmo.followed && !q.rests) ?? null, one = his ?? rest.find((q) => q.state === 'ready') ?? rest[0] ?? job ?? undefined;
+  return (his && !mmo.leads ? [one, main] : [main, one]).filter((q) => q !== undefined);
 }
-/** the one he follows: what he has chosen, or the first of those */
-export const followed = (mmo: Mmo): Quest | null => { const all = tracked(mmo); return all.find((q) => q.id === mmo.job) ?? all.find((q) => q.id === mmo.followed) ?? all[0] ?? null; };
+/** the one the arrow leads to: the first of those */
+export const followed = (mmo: Mmo): Quest | null => tracked(mmo)[0] ?? null;
+/** m from where the main quest goes on: so near it stands first again, until he is so far away; on the same floor */ const GROUND = { near: 10, far: 16, floor: 3 } as const;
+export const leads = (at: Vec | null, him: Vec, was: boolean): boolean => !!at && Math.abs(at.y - him.y) < GROUND.floor && Math.hypot(at.x - him.x, at.z - him.z) < (was ? GROUND.far : GROUND.near);
 export const asTask = (q: Quest): Task => ({ id: q.id, kind: q.kind === 'main' || q.kind === 'contract' ? q.kind : 'side', name: q.name, at: q.at ?? null, lines: q.state === 'ready' ? [{ text: q.from ? `Go back to ${q.from}` : 'Go back for your pay' }] : q.lines });
 
 export class QuestPane extends Pane {

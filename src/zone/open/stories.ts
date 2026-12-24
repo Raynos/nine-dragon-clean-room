@@ -1,6 +1,7 @@
 // The side stories of the place he is in: every file of src/one/stories/<place>/ is one (stories/story.ts says what is in it). People with a sign
 // over their heads have them to give; he takes as many as he likes and follows one, and each goes on where he left it.
 import { INSIDE } from '../../../pages/one/missions';
+import { leads } from '../../mmo/hud/quests';
 import type { Mark, Quest } from '../../mmo/state';
 import type { Vec } from '../../core/hook';
 import { comes } from '../comes';
@@ -43,6 +44,7 @@ export default {
         for (const r of runs) r.tick(dt); o.offers(runs.flatMap((r) => r.offers()));
         // (of all he has begun, the step that is nearest: while it is near no mission offers to begin)
         const h = o.game.hero.pos, far = (p: Vec): number => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); o.middle(runs.flatMap((r) => (r.log?.state === 'running' && r.to) || []).sort((a, b) => far(a) - far(b))[0] ?? null);
+        if (o.place === 'city') o.mmo.leads = quests.beat() || leads(runs.find((r) => r.quest.kind === 'main' && r.log)?.ends ?? null, h, o.mmo.leads);
         const tracked = quests.save.tracked, all = runs.map((r) => ({ mark: r.mark, log: r.log })), marks = all.flatMap((r) => r.mark ?? []) as Mark[], logs = all.flatMap((r) => r.log ?? []) as Quest[], followed = tracked ?? null;
         o.mmo.follows ??= follows; const is = JSON.stringify([marks, logs, followed]); if (is === said) return; said = is;
         o.marks(marks); o.mmo.log(book, logs); o.mmo.followed = followed;

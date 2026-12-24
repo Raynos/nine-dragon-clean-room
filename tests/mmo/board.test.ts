@@ -1,6 +1,6 @@
 // The board between the game's systems and the screen: many write, nobody writes over another, and the tracker follows the right quest.
 import { describe, expect, it } from 'vitest';
-import { asTask, followed, tracked } from '../../src/mmo/hud/quests';
+import { asTask, followed, leads, tracked } from '../../src/mmo/hud/quests';
 import { glyph } from '../../src/mmo/hud/signs';
 import { Mmo, type Mark, type Quest } from '../../src/mmo/state';
 
@@ -16,13 +16,19 @@ describe('the board', () => {
     const mmo = new Mmo(); expect(followed(mmo)).toBeNull(); mmo.log('side', [quest('new', 'new'), quest('run', 'running'), quest('back', 'ready', 'Mrs Ho')]); expect(followed(mmo)?.id).toBe('back');
     mmo.followed = 'run'; expect(followed(mmo)?.id).toBe('run'); mmo.log('side', [quest('run', 'done')]); expect(followed(mmo)).toBeNull();
   });
-  it('has the main quest first, beside the one he has chosen, whoever wrote it and however late', () => {
+  it('has the main quest first until he chooses another one, whoever wrote it and however late', () => {
     const mmo = new Mmo(), ids = (): string[] => tracked(mmo).map((q) => q.id); mmo.log('red-door', [quest('run', 'running'), quest('back', 'ready')]); mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }]);
-    expect(ids()).toEqual(['m1', 'back']); expect(followed(mmo)?.id).toBe('m1'); expect(asTask(tracked(mmo)[0]!).kind).toBe('main'); mmo.followed = 'run'; expect(ids()).toEqual(['m1', 'run']); expect(followed(mmo)?.id).toBe('run'); mmo.log('city', []); expect(ids()).toEqual(['run']);
+    expect(ids()).toEqual(['m1', 'back']); expect(followed(mmo)?.id).toBe('m1'); expect(asTask(tracked(mmo)[0]!).kind).toBe('main'); mmo.followed = 'run'; expect(ids()).toEqual(['run', 'm1']); expect(followed(mmo)?.id).toBe('run'); mmo.log('city', []); expect(ids()).toEqual(['run']);
+  });
+  it('has it first again while it is played or where it goes on, and beside a story that rests', () => {
+    const mmo = new Mmo(), ids = (): string[] => tracked(mmo).map((q) => q.id); mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }, quest('run', 'running')]); mmo.followed = 'run'; expect(ids()).toEqual(['run', 'm1']);
+    mmo.leads = true; expect(ids()).toEqual(['m1', 'run']); expect(followed(mmo)?.id).toBe('m1'); mmo.leads = false; expect(followed(mmo)?.id).toBe('run');
+    mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }, { ...quest('run', 'running'), rests: true }]); expect(ids()).toEqual(['m1', 'run']);
+    const by = (x: number, was: boolean, y = 0): boolean => leads(at, { x, y, z: 0 }, was); expect([by(9, false), by(12, false), by(12, true), by(17, true), by(2, false, 4), leads(null, at, true)]).toEqual([true, false, true, false, false, false]);
   });
   it('leads him to the contract he has just taken, and to the main quest again when he chooses that', () => {
     const mmo = new Mmo(), ids = (): string[] => tracked(mmo).map((q) => q.id), job = { id: 'doors', kind: 'contract' as const, name: 'Forty broken doors', lines: [{ text: 'Beat them' }], at };
-    mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }, quest('run', 'running')]); mmo.tasks = [job]; expect(ids()).toEqual(['m1', 'run']); mmo.job = 'doors'; expect(ids()).toEqual(['m1', 'doors']); expect(followed(mmo)?.id).toBe('doors');
+    mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }, quest('run', 'running')]); mmo.tasks = [job]; expect(ids()).toEqual(['m1', 'run']); mmo.job = 'doors'; expect(ids()).toEqual(['doors', 'm1']); expect(followed(mmo)?.id).toBe('doors');
     mmo.job = null; expect(followed(mmo)?.id).toBe('m1'); mmo.job = 'doors'; mmo.tasks = []; expect(ids()).toEqual(['m1', 'run']);
     // (with nothing else to do the way to it is shown all the same, and the board itself is no goal)
     mmo.job = null; mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }]); mmo.tasks = [job]; expect(ids()).toEqual(['m1', 'doors']); expect(followed(mmo)?.id).toBe('m1'); mmo.tasks = [{ ...job, id: 'board' }]; expect(ids()).toEqual(['m1']);

@@ -25,7 +25,7 @@ export interface Mark {
 export type QuestState = 'new' | 'running' | 'ready' | 'done' | /** it waits for the main quest */ 'later';
 /** One quest in the log (key J). `main`: the story's own; there is one at a time, and it stands first, in the tracker too */
 export interface Quest {
-  id: string; name: string; kind: 'main' | 'side' | 'contract' | 'activity' | 'event'; state: QuestState; /** who gave it, and where */ from?: string; area?: string;
+  id: string; name: string; kind: 'main' | 'side' | 'contract' | 'activity' | 'event'; state: QuestState; /** a mission is played on its ground: it is not to be followed until that is over */ rests?: boolean; /** who gave it, and where */ from?: string; area?: string;
   /** what it is about, in the story's own words */ about?: string; lines: Task['lines']; /** where he has to go now */ at?: Vec | null; level?: number;
   pays?: { xp?: number; coins?: number; thing?: { name: string; quality: Quality; picture: PictureId } };
   /** he gives it up. Left out: he can't */ drop?(): void;
@@ -119,6 +119,7 @@ export class Mmo {
   /** the shop whose window is open. Whoever has a shop writes it here when he speaks to the keeper; the screen holds the game still and shuts it */ shop: Shop | null = null;
   /** the quest he follows: it stands in the tracker with its distance, and its mark on the rim. Whoever keeps the save keeps this too (`follows`) */ followed: string | null = null; follows: ((id: string | null) => void) | null = null;
   /** The contract he took last, or chose in the log: it goes before `followed` for as long as it stands in `tasks`. Nobody saves it */ job: string | null = null;
+  /** a mission is played, or he stands where the main quest goes on: then that is first, whatever he has chosen (hud/quests.ts) */ leads = false;
   private readonly pinned = new Map<string, readonly Mark[]>(); private readonly logged = new Map<string, readonly Quest[]>(); private readonly felt = new Map<string, readonly Buff[]>();
   /** Many write marks, quests and buffs: each under a name of its own, the whole list each time, and nobody touches another's. An empty list takes them away */
   pin(who: string, marks: readonly Mark[]): void { if (marks.length) this.pinned.set(who, marks); else this.pinned.delete(who); }

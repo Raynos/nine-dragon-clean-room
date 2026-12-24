@@ -74,7 +74,7 @@ export class Run implements Tools {
   private alone(on: boolean): void { const { dens } = this.o.fight, { rests } = dens; for (const id of this.story.rests ?? []) if (!on) rests.delete(id); else if (!rests.has(id)) { rests.add(id); dens.leaves(id, 0); } }
   /** the step he is at waits for a later mission: nobody speaks of it until then */ private later = false;
   // ---------------------------------------------------------------- what an act may ask for
-  begins(): void { const { quests, quest, o } = this; if (!quests.start(quest.id)) return; quests.track(quest.id); o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); this.enters(false); o.soon(); }
+  begins(): void { const { quests, quest, o } = this; if (!quests.start(quest.id)) return; quests.track(quest.id); /* (what he takes last goes before the contract he took before it) */ o.mmo.job = null; o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); this.enters(false); o.soon(); }
   done(): void {
     const s = this.quests.step(this.quest.id); if (!s || s.id !== this.step) return;
     // (a goal that holds by itself is not told that it is done: what it looks at is made true)
@@ -128,6 +128,7 @@ export class Run implements Tools {
   get to(): Vec | null {
     const to = this.goal, way = to && !(to as { sees?: true }).sees && this.way; if (!way) return to; const h = this.o.game.hero.pos; return way.over(h) ? to : way.next(h);
   }
+  /** where that way ends */ get ends(): Vec | null { return this.goal; }
   /** the corners on the way to it */ private get way(): Way | null { const by = this.story.ways?.[this.step ?? 'giver']; if (!by) return null; let way = this.ways.get(by); if (!way) this.ways.set(by, (way = new Way(by))); return way; }
   private readonly ways = new Map<readonly Corner[], Way>();
   private get goal(): Vec | null {
@@ -145,7 +146,7 @@ export class Run implements Tools {
   /** (the main quest needs nobody who gives it: it stands there from when it is his turn, with its first step and the way to it) */
   get log(): Logged | null {
     if (this.story.traces) return null; const { quest } = this, main = quest.kind === 'main'; if (this.step === null && !(main && this.open)) return this.kept;
-    if (this.resting) return { id: quest.id, name: quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: [{ text: 'Rests until the mission here is over' }], at: null, level: quest.level }; if (this.later) return null;
+    if (this.resting) return { id: quest.id, name: quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: [{ text: 'Rests until the mission here is over' }], at: null, level: quest.level, rests: true }; if (this.later) return null;
     return { id: quest.id, name: quest.name, kind: main ? 'main' : 'side', state: 'running', area: this.o.ground.name, lines: this.step === null || this.act?.says?.()?.includes('\n') ? /* (an act may take two lines: what to do, and why) */ (this.act?.says?.() ?? quest.steps[0].text).split('\n').map((text, i) => (i ? { text, why: true } : { text })) : this.lines, at: this.to, level: quest.level };
   }
 
