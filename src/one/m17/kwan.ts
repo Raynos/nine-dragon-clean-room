@@ -16,12 +16,13 @@ export const KWAN = {
   /** a press so near the beat is clean, and so near it still stops her, but somebody sees it (s) */ clean: 0.17, rough: 0.34,
   /** his own blow has to be so near the second beat (s) */ light: 0.18,
   /** each clean stop turns the blade so far, each of his own blows; a missed one turns it back */ turns: 1 / 14, nudge: 1 / 40, back: 1 / 14,
-  /** so many heads and the guards come; so many clean bars and they look away: lost never, once, twice, three times */ heads: 3, calm: [4, 3, 2, 1],
+  /** so many heads and the guards come; so many clean bars and they look away: lost never, once, twice, three times */ heads: 3, calm: [2, 1, 1, 1],
+  /** in the hold he learns the beat: so many of his mistakes there turn no head */ learns: 2,
   /** the blade stands here when the figure opens, and here when the old gentleman cuts in */ opens: 0.42, cuts: 0.72,
   /** bars: every second one has a strike for so long; the hands are apart; he has one to choose in; strikes before the hands open again */ slow: 8, apart: 2, choose: 1, between: 5,
   /** bars with the old lady, and in which of them the point comes from behind; bars of nothing but dancing */ lady: 8, behind: [3, 6], free: 8,
   /** the last strikes: beats from one to the next, and how long a beat is then (s) */ last: [[3, 0.7], [2, 0.7], [4, 0.7], [2, 0.9], [3, 0.9], [2, 0.9], [3, 1.2], [2, 1.2]],
-  /** lost never, once, twice, three times: so much wider is every window */ eases: [1, 1.3, 1.6, 1.8],
+  /** lost never, once, twice, three times: so much wider is every window */ eases: [1.25, 1.5, 1.7, 1.8],
 } as const;
 export type Part = 'hold' | 'figure' | 'lady' | 'free' | 'chorus' | 'note';
 /** where the band picks up again: the last chorus counts as one */
@@ -45,7 +46,7 @@ export class Dance {
   readonly events: DanceEvent[] = [];
   /** the furthest he has come: the band picks up there */ reached: From;
   private readonly rng: Rng; private readonly ease: number; private readonly calm: number;
-  /** the beat this part began on, and the bar he last did something wrong in */ private since = 0; private wrong = -1; private hit = -9; private touching = false; private choice: number | null = null; private n = 0; private side: Side = -1; private answered = false; private lady = false;
+  /** the beat this part began on, and the bar he last did something wrong in */ private since = 0; private wrong = -1; private hit = -9; private touching = false; private choice: number | null = null; private n = 0; private side: Side = -1; private answered = false; private lady = false; private learns: number = KWAN.learns;
   constructor(o: { tries?: number; from?: From; seed?: number } = {}) {
     this.rng = new Rng(o.seed ?? 17); this.ease = KWAN.eases[Math.min(o.tries ?? 0, KWAN.eases.length - 1)]!; this.calm = KWAN.calm[Math.min(o.tries ?? 0, KWAN.calm.length - 1)]!; this.reached = o.from ?? 'hold';
     this.part = this.reached === 'chorus' ? 'free' : this.reached; this.blade = { hold: 0, figure: KWAN.opens, chorus: 1 }[this.reached];
@@ -58,6 +59,7 @@ export class Dance {
   get thumb(): number { const s = this.strike; return s && !s.answer ? Math.min(1, Math.max(0, 1 - (s.at - this.at) / 2)) : 0; }
   private emit(e: DanceEvent): void { this.events.push(e); }
   private look(why: 'late' | 'light' | 'brushed' | 'hand'): void {
+    if (this.part === 'hold' && why !== 'brushed' && this.learns > 0) { this.learns--; return; }
     this.wrong = this.bar; this.heads++; this.emit({ type: 'heads', n: this.heads, why });
     if (this.heads >= KWAN.heads) { this.state = 'lost'; this.strike = null; this.emit({ type: 'lost' }); }
   }
