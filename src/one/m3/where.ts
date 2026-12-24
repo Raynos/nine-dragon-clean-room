@@ -33,13 +33,15 @@ export class AtDoor {
   follow(): void { const { eye, of: { camera }, door, turn } = this, p = door.from(camera.position); eye.copy(camera, false); eye.position.set(p.x, p.y, p.z); eye.quaternion.premultiply(turn); eye.updateMatrixWorld(true); }
   /** a lens of its own, for the page */
   shows(l: Lens | null | undefined): Lens | null { return l ? { ...l, eye: this.door.to(l.eye.x, l.eye.y, l.eye.z), look: { ...l.look, yaw: l.look.yaw + this.door.out } } : null; }
+  /** A pose is told in this place's metres. One that is told in the city's already stands beside him as it is, and turned it would be drawn far away: on Yun's back he once hung 249 m off */
+  private cityOwn(p: Vec): boolean { const h = this.of.hero.pos, far = (q: Vec): number => Math.hypot(q.x - h.x, q.y - h.y, q.z - h.z); return far(p) < 6 && far(this.door.to(p.x, p.y, p.z)) > 30; }
   /** a beat that knows nothing of the city: played in here, and its lens and the places it names are the page's again */
   tells(beat: Beat): Beat {
     const { door } = this, out = (p: Vec): Vec => ({ ...p, ...door.to(p.x, p.y, p.z) });
     return async (c) => {
       const p = await beat({ ...c, game: this.game, place: this.game }), own: Partial<Playing> = {};
       /* (some have a lens of their own only for a while: it is asked for anew each time) */ Object.defineProperty(own, 'lens', { enumerable: true, get: () => { const { lens } = p; return lens && ((dt: number) => this.shows(lens.call(p, dt))); } }); if (p.use) own.use = () => { const u = p.use!(); return u && { ...u, at: out(u.at) }; };
-      if (p.body) own.body = (gone) => { const b = p.body!(gone); if (!b) return b; const { hookTarget: h, lookAt: l, contact: k } = b, v = door.dir(b.vel.x, b.vel.z); return { ...b, pos: out(b.pos), facing: b.facing + door.out, vel: { x: v.x, y: b.vel.y, z: v.z }, ...(h ? { hookTarget: out(h) } : {}), ...(l ? { lookAt: out(l) } : {}), ...(k ? { contact: { ...k, ...(k.left ? { left: { ...k.left, ...out(k.left) } } : {}), ...(k.right ? { right: { ...k.right, ...out(k.right) } } : {}), ...(k.stance ? { stance: out({ ...k.stance, y: 0 }) } : {}) } } : {}) }; };
+      if (p.body) own.body = (gone) => { const b = p.body!(gone); if (!b || this.cityOwn(b.pos)) return b; const { hookTarget: h, lookAt: l, contact: k } = b, v = door.dir(b.vel.x, b.vel.z); return { ...b, pos: out(b.pos), facing: b.facing + door.out, vel: { x: v.x, y: b.vel.y, z: v.z }, ...(h ? { hookTarget: out(h) } : {}), ...(l ? { lookAt: out(l) } : {}), ...(k ? { contact: { ...k, ...(k.left ? { left: { ...k.left, ...out(k.left) } } : {}), ...(k.right ? { right: { ...k.right, ...out(k.right) } } : {}), ...(k.stance ? { stance: out({ ...k.stance, y: 0 }) } : {}) } } : {}) }; };
       return Object.create(p, { ...Object.getOwnPropertyDescriptors(own), to: { get: () => { const to = (p as { to?: Vec | null }).to; return to && out(to); } } }) as Playing;
     };
   }

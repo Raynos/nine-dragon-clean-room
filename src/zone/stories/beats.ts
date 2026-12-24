@@ -10,8 +10,9 @@ export interface BeatsOf { /** the beat to begin with; left out or unknown: the 
 
 /** what the page asks of what is played, always of the one that is on; and `fight`: the rules of a duel, for whoever plays it in a test */
 const ASKED = ['to', 'film', 'speaks', 'count', 'prompt', 'fallLoses', 'shot', 'draw', 'lens', 'body', 'black', 'asks', 'use', 'duel', 'offer', 'skip', 'scenes', 'fight'] as const;
+/** s: a beat that doesn't come breaks then, and he may go on with it, rather than sit in the dark for ever */ const DARK = 40;
 export class Beats {
-  private i: number; private now: Playing | null = null; private over = false; private broke: unknown = null; /** what lay over the picture as the last one ended: it stays until the next is there */ private held: Playing['black']; /** the last look of the one before, while it gets dark for the next */ private seen: ReturnType<NonNullable<Playing['lens']>> = null; readonly playing: Playing;
+  private i: number; private now: Playing | null = null; private over = false; /** s that the next one is not there yet: nothing is to be seen meanwhile */ private waits = 0; private broke: unknown = null; /** what lay over the picture as the last one ended: it stays until the next is there */ private held: Playing['black']; /** the last look of the one before, while it gets dark for the next */ private seen: ReturnType<NonNullable<Playing['lens']>> = null; readonly playing: Playing;
   constructor(private readonly parts: readonly BeatPart[], private readonly o: BeatsOf = {}) {
     const k = Math.max(0, parts.findIndex((p) => p.id === o.at)), back = parts[k]!.back; this.i = back === undefined ? k : Math.max(0, parts.findIndex((p) => p.id === back));
     const own = { tick: (dt: number) => this.tick(dt), stop: () => this.stop() } as Playing; Object.defineProperty(own, 'hands', { get: () => (this.now ? this.now.hands ?? 'all' : 'none') });
@@ -26,7 +27,7 @@ export class Beats {
     try { const p = part.start(fresh); if (p instanceof Promise) p.then(is, (e: unknown) => { this.broke = e ?? new Error(part.id); }); else is(p); } catch (e) { this.broke = e; }
   }
   private tick(dt: number): 'on' | 'done' | 'lost' {
-    if (this.broke) throw this.broke; if (!this.now) return 'on'; if (mayFall(this.now) && this.o.left?.()) return 'lost'; const is = this.now.tick(dt); if (is === 'lost' && this.backs && this.o.fell!()) return 'on'; if (is !== 'done') return is;
+    if (this.broke) throw this.broke; if (!this.now) { if ((this.waits += dt) > DARK) throw new Error(`${this.beat} isn't there after ${DARK} s`); return 'on'; } this.waits = 0; if (mayFall(this.now) && this.o.left?.()) return 'lost'; const is = this.now.tick(dt); if (is === 'lost' && this.backs && this.o.fell!()) return 'on'; if (is !== 'done') return is;
     const { step } = this.parts[this.i]!; this.held = this.now.black; this.now.stop(); this.now = null; if (step) this.o.done?.(step); if (this.i === this.parts.length - 1) { this.over = true; return 'done'; }
     this.i++; this.begins(false); return 'on';
   }
