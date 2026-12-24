@@ -57,7 +57,9 @@ export const HOLES: readonly { y: number; rect: Rect; open: 'n' | 's' | 'w' | 'e
 /** the yard under the tower: its rail on the north, and the wheel that is being tried there */
 export const YARD = { x0: -206.9, x1: -187.2, z: -127.6 } as const, WHEEL = { x: -195.5, y: Y + 3.9, z: -126, r: 3.1 } as const;
 /** the street's edge over the lower walk, and the sheds that stand at it: the walls of three of the city's (their roofs one leaps on to) */
-export const RIM: readonly (readonly [x: number, z0: number, z1: number])[] = [[-181.3, -131, -124.8], [-181.3, -122.9, -116.3], [-182.9, -111, -109.9], [-184.2, -97.1, -88.4]];
+export const RIM: readonly (readonly [x: number, z0: number, z1: number])[] = [[-181.3, -131, -124.8], [-181.3, -122.9, -116.3], [-182.9, -111, -109.9], [-184.2, -97.1, -95.3]];
+/** the way out to the village's great wheel (../village-wheel): between the shed on its planks and the edge. The square ends where those planks begin: z, and x */
+export const GAP = { x: -184.9, z: -95.4 } as const, PLANKS = -190.6;
 export const SHEDS = [{ x: -178.69, z0: -116.06, z1: -110.96 }, { x: -179.13, z0: -110.07, z1: -103.37 }, { x: -179.81, z0: -103.09, z1: -97.19 }] as const;
 /** the lower walk */ export const WALK: Rect = [-181, -175.9, -123, -95.6];
 /** the strip beside the tower on to its door */ export const STRIP = { x: -182.75, z0: -156, z1: -132.6 } as const;
