@@ -1,6 +1,6 @@
 // The mark over the goal gives way to a caption, and only to one that is open.
 import { expect, it } from 'vitest';
-import { aside } from '../../src/mmo/hud/aside';
+import { aside, besideHim } from '../../src/mmo/hud/aside';
 
 // an upright phone, 390 x 844, with the caption where it was measured
 const box = { left: 40, right: 350, top: 317, bottom: 376 }, mid = { x: 195, y: 435 }, room = { left: 26, right: 364, top: 83, bottom: 789 };
@@ -25,4 +25,14 @@ it('does not jump to and fro over the middle of the box', () => {
 it('goes outwards where the caption stands over the middle itself, and stays in the picture where there is no room outside', () => {
   const over = { left: 40, right: 350, top: 400, bottom: 470 }; expect(aside(195, 420, over, mid, room).way).toBe(1);
   const low = { left: 16, right: 374, top: 700, bottom: 780 }; expect(aside(195, 770, low, mid, room)).toMatchObject({ way: -1, y: 670 });
+});
+
+it('stands beside a boss on an upright phone, never on his head or on the hero, and stays there for the whole blow', () => {
+  const w = 390, wide = 150, tall = 60, hero = { x: 170, half: 42 }, his = (x: number) => ({ x, shoulder: 420, knees: 510, half: 24 });
+  for (let x = 20; x <= 370; x += 10) {
+    const s = besideHim(his(x), hero, wide, tall, w); expect(s.x - wide / 2, `he at ${x}`).toBeGreaterThanOrEqual(6); expect(s.x + wide / 2).toBeLessThanOrEqual(w - 6); expect(s.y - tall).toBeGreaterThanOrEqual(420);
+    if (!s.at.startsWith('low')) { expect(Math.abs(s.x - x)).toBeGreaterThan(wide / 2 + 24); expect(Math.abs(s.x - hero.x)).toBeGreaterThanOrEqual(wide / 2 + hero.half); } else expect(s.y - tall).toBe(510);
+  }
+  // (he crosses behind the hero in the middle of a blow: a jump of less than his own step)
+  let last = besideHim(his(180), hero, wide, tall, w); for (let x = 178; x > 150; x -= 2) { const s = besideHim(his(x), hero, wide, tall, w, last.at); expect(Math.abs(s.x - last.x)).toBeLessThanOrEqual(2); expect(s.y).toBe(last.y); last = s; }
 });

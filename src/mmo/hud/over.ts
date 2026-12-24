@@ -7,7 +7,8 @@ import type { Foe } from '../../foes/foe';
 import { h, put, say } from './dom';
 import type { Seen } from './hud';
 import { teaches, type Learned } from './answers';
-import { aside, type Frame } from './aside';
+import { aside, besideHim, type Beside, type Frame } from './aside';
+import { deed } from '../../ui/icons';
 import { answer, breathless, comesIn, endless, fights, holdsOnce, known, named, pressNow, skull, threat } from './target';
 
 /** so many names at most, no further than this (m), and one who has not seen him only from near by */
@@ -28,7 +29,7 @@ export const offTasks = (x: number, y: number, box: { left: number; right: numbe
 /** Under a long box in a low window there is no room any more: the arrow lay on the menu's buttons there. Then it stands to the left of the box, as high as it was */
 export const clearOf = (x: number, y: number, h: number, box: { left: number; right: number; top: number; bottom: number } | null): { x: number; y: number } => { const low = offTasks(x, y, box); return box && low !== y && low > h - 116 ? { x: box.left - 46, y: Math.min(y, h - 150) } : { x, y: low }; };
 /** over the head of whoever strikes: what to do against it, in a shape and a colour of its own, and it fills up until the blow lands */
-interface Sign { el: HTMLElement; fill: HTMLElement; key: HTMLElement; word: HTMLElement; under: HTMLElement }
+interface Sign { el: HTMLElement; fill: HTMLElement; /** on glass: the picture that is on the button itself */ glyph: HTMLElement; shows: string; key: HTMLElement; word: HTMLElement; under: HTMLElement }
 const SIGNS = 5;
 interface Number { el: HTMLElement; at: Vec; t: number; dx: number; up: number }
 
@@ -80,6 +81,7 @@ export class Over {
   }
 
   /** he is asked to hold his blade up, and has no breath for it: the frame's breath flashes (hud.ts) */ winded = false; /** this hold has stopped its one blow, and he still has the key down */ private used = false;
+  /** where the sign of each boss's blow stands */ private readonly beside = new WeakMap<object, Beside>();
   private lit = '';
   private lights(thumb: string): void { if (thumb === this.lit) return; this.lit = thumb; if (thumb) document.body.dataset.asks = thumb; else delete document.body.dataset.asks; }
   private warns(g: Seen, men: readonly Foe[], learned: Learned | null, key: (does: 'parry' | 'dodge' | 'jump') => string, fresh: boolean): void {
@@ -87,16 +89,17 @@ export class Over {
     for (const f of men) {
       const a = f.act!.a, says = answer(g.fight, a, f); if (!says || i >= SIGNS) continue;
       // (a boss's: key and word, large, and what he calls the blow small under it. Once he has learned it, only that name, in the same colour)
-      const boss = says[0] !== 'watch' && teaches(f, a), knows = boss && !!learned?.knows(g.fight, f, a), full = boss && !knows, does = says[0] === 'parry' || says[0] === 'hold' ? 'parry' : says[0] === 'dodge' || says[0] === 'jump' ? says[0] : null, cap = does && (full || (fresh && !knows)) ? key(does) : '', word = knows ? a.name : says[1], under = full ? a.name : ''; const short = breathless(g.fight, says[0], a), again = says[0] === 'hold' && this.used && !short; if (short) winded = true; if (does && !short && (full ? !thumb || plain : !thumb && /* (on glass, for a plain man too, but only at the moment itself: his sign has no key on it) */ !key(does) && pressNow(g.fight, f) && Math.hypot(f.pos.x - g.hero.pos.x, f.pos.z - g.hero.pos.z) < 5)) { plain = !full; thumb = `${does}${again ? ' again' : pressNow(g.fight, f) ? ' now' : ''}`; }
-      const wide = full ? Math.max(130, (cap.length + word.length) * 12 + 70, under.length * 7.5 + 50) : Math.max(104, word.length * 8.5 + 40 + (cap ? cap.length * 9 + 20 : 0)), tall = full ? 60 : 30; const s = this.find(g, { x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }), top = this.plates.find((p) => p.foe === f)?.top ?? NaN;
+      const boss = says[0] !== 'watch' && teaches(f, a), knows = boss && !!learned?.knows(g.fight, f, a), full = boss && !knows, does = says[0] === 'parry' || says[0] === 'hold' ? 'parry' : says[0] === 'dodge' || says[0] === 'jump' ? says[0] : null, cap = does && (full || (fresh && !knows)) ? key(does) : '', word = knows ? a.name : says[1], under = full ? a.name : '', glass = !!does && !key(does), shows = glass && (full || (fresh && !knows)) ? does! : ''; const short = breathless(g.fight, says[0], a), again = says[0] === 'hold' && this.used && !short; if (short) winded = true; if (does && !short && (full ? !thumb || plain : !thumb && /* (on glass, for a plain man too, but only at the moment itself: his sign has no key on it) */ !key(does) && pressNow(g.fight, f) && Math.hypot(f.pos.x - g.hero.pos.x, f.pos.z - g.hero.pos.z) < 5)) { plain = !full; thumb = `${does}${again ? ' again' : pressNow(g.fight, f) ? ' now' : ''}`; }
+      const wide = full ? Math.max(130, (cap.length + word.length) * 12 + (shows ? 86 : 70), under.length * 7.5 + 50) : Math.max(104, word.length * 8.5 + 40 + (cap ? cap.length * 9 + 20 : shows ? 24 : 0)), tall = full ? 60 : 30; const s = this.find(g, { x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }), top = this.plates.find((p) => p.foe === f)?.top ?? NaN;
       // (over his name, or his head; out of the picture, beside the arrow to him. Never under what stands on top of the picture)
       let { x, y } = s; if (s.out) y -= 24; else y = (top === top ? top : this.find(g, { x: f.pos.x, y: f.pos.y + f.kind.height + 0.2, z: f.pos.z }).y) - 4;
       x = Math.max(wide / 2 + 6, Math.min(w - wide / 2 - 6, x)); y = Math.max(tall + 8, y);
       let down = s.out || y < 160; for (const r of this.frames) if (y - tall - 40 < r.bottom && y > r.top && x + wide / 2 > r.left && x - wide / 2 < r.right) down = true;
       for (const r of this.frames) if (y - tall < r.bottom && y > r.top && x + wide / 2 > r.left && x - wide / 2 < r.right) { if (r.top > innerHeight * 0.5) { y = r.top - 6; continue; } y = r.bottom + tall + 6; /* (nor on his own name, which stands there already) */ if (!s.out && y > top) y = Math.max(y, top + 38 + tall); }
+      if (named(f) && !s.out && w < innerHeight && w < 500) { const px = (at: Vec, up: number) => this.find(g, { x: at.x, y: at.y + up, z: at.z }), half = (at: Vec, tall: number): number => Math.min(60, Math.max(14, (px(at, 0.1).y - px(at, tall).y) * 0.2)), h = f.kind.height; const to = besideHim({ x: s.x, shoulder: px(f.pos, h * 0.8).y, knees: px(f.pos, h * 0.42).y, half: half(f.pos, h) }, { x: px(g.hero.pos, 1.2).x, half: half(g.hero.pos, 1.75) }, wide, tall, w, this.beside.get(f.act!) ?? null); this.beside.set(f.act!, to.at); ({ x, y } = to); down = true; }
       for (let n = 0; n < 6 && taken.some((o) => Math.abs(o.x - x) < (wide + o.wide) / 2 && y > o.y - o.tall && y - tall < o.y); n++) y += down ? tall : -tall; taken.push({ x, y, wide, tall });
-      let sign = this.signs[i++]; if (!sign) { const fill = h('i'), key = h('kbd'), word = h('span'), under = h('small'), el = h('div', '', h('b', '', fill), h('div', '', key, word), under); this.front.append(el); this.signs.push((sign = { el, fill, key, word, under })); }
-      const k = comesIn(g.fight, f), soon = pressNow(g.fight, f), cls = `mmo-warn ${says[0]}${full ? ' boss' : ''}${short ? ' short' : again ? ' again' : soon ? ' now' : ''}`; sign.el.hidden = false; if (sign.el.className !== cls) sign.el.className = cls; say(sign.word, word); say(sign.key, cap); say(sign.under, under); put(sign.fill, 'transform', `scaleY(${k.toFixed(3)})`); sign.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      let sign = this.signs[i++]; if (!sign) { const fill = h('i'), glyph = h('em'), key = h('kbd'), word = h('span'), under = h('small'), el = h('div', '', h('b', '', fill), h('div', '', glyph, key, word), under); this.front.append(el); this.signs.push((sign = { el, fill, glyph, shows: '', key, word, under })); }
+      const k = comesIn(g.fight, f), soon = pressNow(g.fight, f), cls = `mmo-warn ${says[0]}${full ? ' boss' : ''}${short ? ' short' : again ? ' again' : soon ? ' now' : ''}`; sign.el.hidden = false; if (sign.el.className !== cls) sign.el.className = cls; say(sign.word, word); say(sign.key, cap); say(sign.under, under); if (sign.shows !== shows) { sign.shows = shows; sign.glyph.innerHTML = shows ? deed(shows as 'parry' | 'dodge' | 'jump') : ''; } put(sign.fill, 'transform', `scaleY(${k.toFixed(3)})`); sign.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
     for (; i < this.signs.length; i++) this.signs[i]!.el.hidden = true;
     // (on glass it is the button itself: a ring round it, and it lights up when he is to touch it)

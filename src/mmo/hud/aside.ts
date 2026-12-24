@@ -16,3 +16,16 @@ export function aside(x: number, y: number, box: Frame | null, mid: { x: number;
   if (!stands || !may) return stands || !may ? o : at(back, -1);
   return out - (was === 1 ? KEEPS : 0) <= back - (was === -1 ? KEEPS : 0) ? o : at(back, -1);
 }
+
+/** where a sign stands beside a boss: left or right of him at his shoulder, or lower, on that side of the hero */ export type Beside = 'left' | 'right' | 'low left' | 'low right';
+/** Upright on a phone a sign over a boss's head lay on that head and on the arm he has raised, which is just what is to be read. There it stands beside him, its upper edge at his shoulder: on the side
+ *  away from the hero, or on the other one; and where neither has room, at his knees, as far from the hero as the picture allows. `was`: where it stood in the last picture. There it stays for the whole
+ *  blow, unless it would leave the picture. All in px; what comes back is its middle and its lower edge */
+export function besideHim(his: { x: number; shoulder: number; knees: number; half: number }, hero: { x: number; half: number }, wide: number, tall: number, w: number, was: Beside | null = null): { x: number; y: number; at: Beside } {
+  const inside = (x: number): number => Math.max(wide / 2 + EDGE, Math.min(w - wide / 2 - EDGE, x)), next = (side: 1 | -1): number => his.x + side * (his.half + AIR + wide / 2), low = (side: 1 | -1): number => { const off = hero.x + side * (hero.half + wide / 2); return inside(side > 0 ? Math.max(his.x, off) : Math.min(his.x, off)); };
+  const out = his.x >= hero.x ? 1 : -1, name = (side: 1 | -1): 'left' | 'right' => (side > 0 ? 'right' : 'left'), stands = (x: number): boolean => inside(x) === x;
+  if (was === 'low left' || was === 'low right') return { x: low(was === 'low right' ? 1 : -1), y: his.knees + tall, at: was }; if (was) { const x = next(was === 'right' ? 1 : -1); if (stands(x)) return { x, y: his.shoulder + tall, at: was }; }
+  for (const side of [out, -out] as (1 | -1)[]) { const x = next(side); if (stands(x) && Math.abs(x - hero.x) >= wide / 2 + hero.half) return { x, y: his.shoulder + tall, at: name(side) }; }
+  return { x: low(out), y: his.knees + tall, at: `low ${name(out)}` };
+}
+/** px between such a sign and the picture's edge */ const EDGE = 6;
