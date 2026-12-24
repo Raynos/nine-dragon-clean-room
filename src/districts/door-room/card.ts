@@ -8,7 +8,7 @@ import { Y } from '../new-tower/plan';
 const { x, z, r } = ROOM, out = { at: { x: x + r + .95, y: Y + .05, z }, facing: -Math.PI / 2 };
 export const card: Card = {
   open: true, id: 'door-room', partOf: 'new-tower', number: 21, name: 'The New Tower', stops: {},
-  box: { min: { x: x - r - .4, y: Y - 2, z: z - 6.6 }, max: { x: 166, y: Y + 6, z: z + 6.6 } }, walk: [{ min: { x: x - r - .4, y: Y - 1, z: z - 6.4 }, max: { x: 166, y: Y + 4.4, z: z + 6.4 } }],
+  box: { min: { x: x - r - .4, y: Y - 2, z: z - 6.6 }, max: { x: 165.9, y: Y + 6, z: z + 6.6 } }, walk: [{ min: { x: x - r - .4, y: Y - 1, z: z - 6.4 }, max: { x: 165.9, y: Y + 4.4, z: z + 6.4 } }],
   ways: [], joins: [{ at: { x: 165, y: Y, z: 138.4 }, to: 'station-road-bridge' }, { at: { x: 165, y: Y, z: 135.6 }, to: 'letter-walk' }],
   // (he looks east, where one comes in from the bridge)
   spots: { mak: { at: SPOTS.mak!.at, facing: Math.PI / 2 }, 'mak-in': out, rise: out },
