@@ -12,7 +12,7 @@ export default [
     await w.put([-52.2, 164.05, 151.2], w.SOUTH, 6000); const take = await of(w, 'take'); if (!w.check('the hoist stands', !!take, JSON.stringify(take))) return; const had = await paid(w); w.check('no lantern is in the air yet', !(await sky(w)));
     await goes(w, place('the paper lanterns', take), { whole: true }); await w.e.walk(take.x, take.z, .9, 6, { flat: true }); const a = await w.until((q) => /Lend a hand|lantern/.test(q.use ?? ''), 8); if (!w.check('he can take one', /lantern|Lend/.test(a.use ?? ''), w.text(a))) return; await w.key('KeyE'); await w.wait(600); const again = await w.is(); if (/Take a paper/.test(again.use ?? '')) { await w.key('KeyE'); await w.wait(400); }
     const give = await of(w, 'give'); await goes(w, place('the rail by the hoist', give), { whole: true }); await w.e.walk(give.x, give.z, .7, 6, { flat: true }); const b = await w.until((q) => /Light it/.test(q.use ?? ''), 8); if (!w.check('he can light it', /Light it/.test(b.use ?? ''), w.text(b))) return; await w.key('KeyE'); await w.wait(3000);
-    w.check('he is paid', (await paid(w)) > had, `${had} before, now ${await paid(w)}`); w.check('lanterns rise', await sky(w)); await w.shot('sky-lanterns-lit');
+    w.check('he is paid', (await paid(w)) > had, `${had} before, now ${await paid(w)}`); w.check('lanterns rise', await sky(w));
   }],
-  ['up', 400, async (w) => { const sill = await of(w, 'sill'); if (!sill) return; await goes(w, place('the Lantern Terrace', sill), { whole: true }); w.check('they still rise when he is up', await sky(w)); await w.shot('sky-lanterns-up'); }],
+  ['up', 400, async (w) => { const sill = await of(w, 'sill'); if (!sill) return; await goes(w, place('the Lantern Terrace', sill), { whole: true }); w.check('they still rise when he is up', await sky(w)); }],
 ];

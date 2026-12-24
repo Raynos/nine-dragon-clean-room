@@ -14,7 +14,7 @@ export default [
     await w.p.evaluate(() => { const jobs = window.one.visit.file.hero.live.get('jobs'); jobs.on['drowned-market'] = { id: 'drowned-market.eels', have: 0 }; jobs.paid = {}; });
     const take = await of(w, 'take'); await goes(w, place('the shell seller', take), { whole: true }); await w.e.walk(take.x, take.z, .7, 6, { flat: true }); const a = await w.until((q) => /Lend a hand|shells/.test(q.use ?? ''), 8); if (!w.check('he can take the shells', /shells|Lend/.test(a.use ?? ''), w.text(a))) return; await w.key('KeyE'); await w.wait(600); const again = await w.is(); if (/Take the broken/.test(again.use ?? '')) { await w.key('KeyE'); await w.wait(400); }
     const give = await of(w, 'give'); await goes(w, place('the black water', give), { whole: true }); await w.e.walk(give.x, give.z, .7, 6, { flat: true }); const b = await w.until((q) => /Throw them/.test(q.use ?? ''), 8); if (!w.check('he can throw them in', /Throw them/.test(b.use ?? ''), w.text(b))) return; await w.key('KeyE'); await w.wait(9000);
-    w.check('he is paid', (await paid(w)) > had, `${had} before, now ${await paid(w)}`); await w.shot('glass-eels');
+    w.check('he is paid', (await paid(w)) > had, `${had} before, now ${await paid(w)}`);
   }],
   ['up again', 600, async (w) => { const stop = await of(w, 'stop'); if (stop) await goes(w, place('the ring', stop), { whole: true }); }],
 ];
