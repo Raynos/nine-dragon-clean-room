@@ -20,7 +20,7 @@ export const zone: Ground = {
     [man('cleaver', -2, .4), man('runner', 2, .2)], [man('runner', -1.6, 1), man('cleaver', 0, -.6), man('docker', 2.2, .8)], [{ ...man('docker', 0, .3), own: HEAD }, man('cleaver', -2.4, .6), man('runner', 2.4, .6)],
   ] }],
   jobs: [
-    { id: 'mask-yard.stage', name: 'Not in the play', text: 'Beat the men who took the stage', of: 3, counts: (f) => f.den === TOOK, at: M },
+    { id: 'mask-yard.stage', name: 'Not in the play', text: 'Beat the men who took the stage', of: 2, counts: (f) => f.den === TOOK, at: M },
     workOf('mask-yard.mask', 'The second face', 'Bring Wen the mask he wears tonight', { kind: 'bring', take: { at: by('paints'), word: 'Take the mask' }, give: { at: by('waits-mask'), word: 'Give him the mask' }, to: 'The paint is still wet' }),
     workOf('mask-yard.face', 'Whose face is it', 'Ask who the blue mask is', { kind: 'find', at: ['knows-1', 'knows-2', 'knows-3'].map(by), word: 'Ask about the blue mask', no: 'I only come for the red one.' }),
     workOf('mask-yard.run', 'Before the curtain', 'Run to the ledge and back', { kind: 'run', word: 'Start running', secs: 30, through: [at(133, 10.6), at(134.2, 4.6), at(135, -2), at(135.7, -8.6), at(135, -2), at(134, 5), at(132.8, 13), at(132.8, 18.4)] }),

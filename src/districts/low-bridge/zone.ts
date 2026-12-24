@@ -20,7 +20,7 @@ export const zone: Ground = {
     [man('cleaver', CAMP.deg + 4, 37), man('runner', CAMP.deg - 3, 40)], [man('docker', CAMP.deg, 37), man('cleaver', CAMP.deg - 5, 39), man('runner', CAMP.deg + 5, 41)], [{ ...man('docker', CAMP.deg - 1, 38), own: BOSS }, man('cleaver', CAMP.deg + 5, 37), man('runner', CAMP.deg - 6, 41)],
   ] }],
   jobs: [
-    { id: 'low-bridge.breakers', name: 'Still air', text: 'Beat the men who break the wheels', of: 3, counts: (f) => f.den === BREAK, at: M },
+    { id: 'low-bridge.breakers', name: 'Still air', text: 'Beat the men who break the wheels', of: 2, counts: (f) => f.den === BREAK, at: M },
     workOf('low-bridge.wheels', 'Nine new wheels', 'Bring Lucky Pang the new wheels', { kind: 'bring', take: { at: who('folds'), word: 'Take the wheels' }, give: { at: who('waits-wheels'), word: 'Give him the wheels' }, to: 'Over the bridge, and keep them out of the wind' }),
     workOf('low-bridge.draught', 'Where the wind comes from', 'Ask who knows where the draught begins', { kind: 'find', at: ['wind-1', 'wind-2', 'wind-3', 'wind-4'].map(who), word: 'Ask about the wind', no: 'From below, my mother said. She said that of everything.' }),
     workOf('low-bridge.race', 'Before the wheels stop', 'Run from the deck round the ring', { kind: 'run', word: 'Start running', secs: 34, through: [at(by(DECK, 6.4, -.8)), at([-94, -.7]), at([-80, -.7]), at([-66, -.7]), at([-52, -.7]), ...[0, 1, 5, 8, 12].map((i) => at(LANE[i]!))] }),

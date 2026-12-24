@@ -19,7 +19,7 @@ export const zone: Ground = {
     [man('slinger', -1.4, -1.4), man('lampbreaker', 1, .6)], [man('lampbreaker', -1.2, .9), man('slinger', 1.4, -1.6), man('dropper', .2, 2.2)], [{ ...man('lampbreaker', .1, .2), own: HEAD }, man('slinger', -1.6, -1.8), man('dropper', 1.6, 1.8)],
   ] }],
   jobs: [
-    { id: 'swallow-walk.threads', name: 'Who cuts the threads', text: 'Beat the men who break the lamps', of: 3, counts: (f) => f.den === CUTS, at: M },
+    { id: 'swallow-walk.threads', name: 'Who cuts the threads', text: 'Beat the men who break the lamps', of: 2, counts: (f) => f.den === CUTS, at: M },
     workOf('swallow-walk.paper', 'White paper', 'Bring Threader Sun the new swallows', { kind: 'bring', take: { at: by('folds'), word: 'Take the swallows' }, give: { at: by('waits-paper'), word: 'Give him the swallows' }, to: 'Over the bridge, and do not crush them' }),
     workOf('swallow-walk.count', 'How many swallows', 'Ask who has counted the flock', { kind: 'find', at: ['counts-1', 'counts-2', 'counts-3', 'hangs-1'].map(by), word: 'Ask how many there are', no: 'I count a new number every night.' }),
     workOf('swallow-walk.wings', 'Faster than paper', 'Run the walk from end to end', { kind: 'run', word: 'Start running', secs: 32, through: [at(164), at(155), at(146.6), at(133.6, OVER.y), at(120), at(110), at(101), at(95.6)] }),
