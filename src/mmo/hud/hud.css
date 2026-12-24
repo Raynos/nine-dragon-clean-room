@@ -137,7 +137,7 @@
 .mmo-sign.view i, .mmo-sign.door i { font-size: 17px; } .mmo-sign.friend i { display: none; }
 .mmo-spoken { position: absolute; left: 0; top: 0; z-index: 1; box-sizing: border-box; width: max-content; max-width: min(260px, calc(100vw - 40px)); padding: 7px 12px 8px; color: #f4ecd8; background: #140f10e6; border: 1px solid #b8955a80; border-radius: 10px; opacity: 0; transition: opacity .15s; } .mmo-spoken.on { opacity: 1; } .mmo-spoken::after { content: ''; position: absolute; left: calc(50% + var(--tail, 0px)); bottom: -6px; width: 10px; height: 10px; background: inherit; border: solid #b8955a80; border-width: 0 1px 1px 0; transform: translateX(-50%) rotate(45deg); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .mmo-spoken p { margin: 0; font-size: 16px; font-weight: 550; line-height: 1.3; text-align: center; text-wrap: balance; } .mmo-spoken b { display: block; text-align: center; font: 600 19px/1.3 "Nine Dragon Song", "Songti TC", STSong, "Noto Serif TC", serif; } .mmo-spoken b + p { font-size: 14px; color: #cfcabd; }
-.mmo-signs { transition: opacity .3s; } .mmo:has(.mmo-toast.on) .mmo-signs { opacity: .2; }
+.mmo-signs { transition: opacity .3s; } .mmo:has(.mmo-toast.on) .mmo-signs { opacity: .2; } /* (a view's name is a whole sentence, and it lay across a lesson: its mark alone stays while one is open) */ body:has(.hint-box:not([hidden])) .mmo-sign.view span { visibility: hidden; }
 .mmo-pointer.side i::before { background: linear-gradient(#c9fff0, #3fb59b); }
 
 /* ---- over the heads */
