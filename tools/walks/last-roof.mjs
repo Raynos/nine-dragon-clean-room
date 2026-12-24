@@ -56,6 +56,7 @@ export default [
     await goes(w, 'to the plank', F[9], [[7.4, 2.2], [6.65, 1.6]]); await w.p.evaluate(() => { window.one.game.cam.yaw = 0; }); await w.p.keyboard.down('KeyW'); await w.wait(1500); await w.key('Space', 100); await w.wait(1200); await w.p.keyboard.up('KeyW');
     const down = await w.until((q) => q.y < 470, 30); let q = await here(w), last = q.y + 1; for (const end = Date.now() + 90_000; Date.now() < end && Math.abs(q.y - last) > .02;) { last = q.y; await w.wait(700); q = await here(w); } const is = await w.is(); w.check('he leaps from the roof and lands alive', down.y < 470 && is.hp > 0, `${tells(q)}, ${w.text(is)}`);
   }],
+  ['coal', 120, async (w) => { for (const [what, a, c] of [['the wood', 14, 5.8], ['the stove', 5.6, 6]]) { await w.put(at(a + .8, F[7], c + 1.2), w.WEST, 1500); await w.e.walk(X + a, Z + c + .6, .5, 10, { flat: true }); const v = await w.until((q) => q.use, 5); if (!w.check(`he gets to it: ${what}`, !!v.use, w.text(v))) return; await w.key('KeyE'); await w.wait(1500); } }],
   ['again', 90, async (w) => { await w.put(at(19, F[7], 11), w.WEST, 1500); await w.again('beside the stove'); }],
   /* every contract of the house has been paid by now */ ['paid', 30, async (w) => { const paid = Object.keys(await w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.paid ?? {})); for (const id of ['last-roof.watch-off', 'last-roof.shift-ends', 'last-roof.blades-out', 'last-roof.governor-stops', 'last-roof.coal']) w.check(`the contract ${id} is paid`, paid.includes(id)); }],
 ];
