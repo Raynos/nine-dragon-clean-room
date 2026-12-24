@@ -20,6 +20,7 @@ import { M } from '../../metrics';
 import type { Ways } from '../../ways/bundle';
 import { TileNav } from '../../ways/nav';
 import { Wide } from '../../ways/wide';
+import { Cleared } from './cleared';
 import { inside, spread, type Box, type Card } from './district';
 import type { Land } from './land';
 
@@ -40,8 +41,19 @@ export class CityGround {
     for (const id of this.cells.ids) if (card.covers.some((b) => meets(id, b))) this.far.again(id);
     for (const id of this.cells.ids) if (this.drawing.has(id) && card.covers.some((b) => meets(id, b))) this.drawing.again(id, this.fresh(id));
   }
+  /** the solids of what is out of the city while he plays, and whose boxes those are */
+  private readonly cleared: Cleared; private readonly clear = new Map<string, readonly Box[]>();
+  /** Whatever lies wholly in these boxes is taken out of the city, without a load: neither drawn nor solid, and no floor for anybody. A house that falls while he plays; a roof on which a story
+   *  has its own stair. null: it is there again. (What a finished mission changes for good is taken out before the city is made: undress.ts) */
+  clears(id: string, boxes: readonly Box[] | null): void {
+    const was = this.clear.get(id), by = `cleared ${id}`; if (!was && !boxes) return; const all = [...was ?? [], ...boxes ?? []]; this.turns++; if (was) this.nav.open(by);
+    if (boxes) { this.clear.set(id, boxes); this.hidden.set(by, boxes); for (const { min, max } of boxes) this.nav.close(min, max, by); } else { this.clear.delete(id); this.hidden.delete(by); }
+    for (const c of this.cells.ids) if (all.some((b) => meets(c, b))) { this.far.again(c); if (this.drawing.has(c)) this.drawing.again(c, this.fresh(c)); }
+    this.cleared.set(id, boxes); this.phys.refreshQueries();
+  }
   /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
   private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, ways: Ways | null) {
+    this.cleared = new Cleared(phys, (boxes) => cells.ids.filter((id) => boxes.some((b) => meets(id, b))));
     this.place = new Place(phys); this.wide = ways ? new Wide(this.nav.far = new TileNav(), ways) : null;
     this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => this.fresh(id) }, {
       add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); const t = ways?.tile(id); if (t) this.nav.put(id, t); },
@@ -57,7 +69,7 @@ export class CityGround {
   }
 
   /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */
-  tick(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.nav.work(); this.wide?.tick(h.pos); this.drawing.tick(); return !this.stream.holds(h.pos, h.vel); }
+  tick(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.cleared.tick(); this.nav.work(); this.wide?.tick(h.pos); this.drawing.tick(); return !this.stream.holds(h.pos, h.vel); }
   /** he has left the city: its ground and all that is drawn of it go. It can't be opened again after that */
   end(): void { this.drawing.dispose(); this.phys.world.free(); }
   /** is the ground there in? */

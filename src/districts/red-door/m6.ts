@@ -7,7 +7,7 @@ import { CART_SPOTS } from './trade';
 
 /** The theatre's block of the plain city, whose raft reaches under the terrace: its floors in one box over the kerbs, and what lies lower piece by piece. (A box
  *  takes a piece that lies wholly in it, measured by half its diagonal however it is turned, so the first is 2 m wider than the outer walls; and the decks and the arches under them stay) */
-const THEATRE: readonly Box[] = [
+export const THEATRE: readonly Box[] = [
   { min: { x: 155.7, y: 192.65, z: 22.2 }, max: { x: 189.7, y: 245.6, z: 55.5 } }, { min: { x: 158.34, y: 190.05, z: 24.54 }, max: { x: 187, y: 192.72, z: 53.2 } }, { min: { x: 168.7, y: 191.7, z: 46.95 }, max: { x: 172.6, y: 192.6, z: 50.85 } },
   /* a fruit stall beside the treads */ { min: { x: 169.6, y: 192.6, z: 57.6 }, max: { x: 173.6, y: 194.6, z: 61.2 } },
 ];
