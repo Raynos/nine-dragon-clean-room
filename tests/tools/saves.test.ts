@@ -1,6 +1,6 @@
 // The saves the walks begin from (tools/saves, tools/chain/made) hold nothing that nobody can have at that point: no move a later boss teaches, no level and no blade out of a later mission, no
 // thing he was never given. (A save "after mission 2" knew the Stop, which Kang teaches in mission 3. So every walk beat him, and whoever really came to him could not. 24 December 2026)
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { MAX_LEVEL } from '../../src/zone/pay';
@@ -32,10 +32,14 @@ export function faults(s: Saved): string[] {
   return out;
 }
 
-const all = ['tools/saves', 'tools/chain/made'].flatMap((dir) => readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.json') && f !== 'left.json').map((f) => `${dir}/${f}`));
+/** (kept: what the one player of the clean run left. The folder goes again when that is through) */ const KEPT = 'tools/chain/kept', all = ['tools/saves', 'tools/chain/made', ...(existsSync(join(ROOT, KEPT)) ? [KEPT] : [])].flatMap((dir) => readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.json') && f !== 'left.json').map((f) => `${dir}/${f}`));
 it('the check sees what nobody can have', () => {
   const him: Saved = { level: 3, learned: ['slide'], gear: [3, 4], heads: [], over: ['m1', 'm2'], past: {}, on: { m3: 'climb' }, carry: [] }; expect(faults(him)).toEqual([]);
   expect(faults({ ...him, learned: ['slide', 'stop'] })).toEqual(['he knows "stop", which Kang teaches him only in m3']); expect(faults({ ...him, learned: ['slide', 'stop'], past: { m3: ['climb', 'one-step'] } })).toEqual([]);
   expect(faults({ ...him, level: 9 })).toHaveLength(1); expect(faults({ ...him, level: 2, gear: [] })).toHaveLength(1); expect(faults({ ...him, gear: [7] })).toHaveLength(1); expect(faults({ ...him, carry: ['lo-sword'] })).toHaveLength(1); expect(faults({ ...him, over: ['m2'], level: 2, gear: [] })).toHaveLength(1);
 });
 it.each(all)('%s holds nothing that nobody can have there', (at) => { const s = read(at); if (s) expect(faults(s)).toEqual([]); });
+it.each(all.filter((f) => f.startsWith(KEPT)))('%s holds the game\'s own data and nothing of the machine it was played on', (f) => {
+  expect(f).toMatch(/\/m([1-9]|1\d)\.json$/); const text = readFileSync(join(ROOT, f), 'utf8'), { kept } = JSON.parse(text) as { kept: Record<string, unknown> };
+  expect(text).not.toMatch(/\/(Users|home|private|tmp|var)\/|[A-Za-z]:\\\\|[\w.+-]+@[\w-]+\.\w|https?:|localhost|\b\d{1,3}(\.\d{1,3}){3}\b/); for (const k of Object.keys(kept)) expect(k).toMatch(/^(test-one\.|both-hands\.|nine-dragon|loads$)/);
+});

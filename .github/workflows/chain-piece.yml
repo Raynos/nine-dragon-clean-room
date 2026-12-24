@@ -85,7 +85,15 @@ jobs:
       - if: steps.how.outputs.open == 'yes' && inputs.run == 'made'
         name: A made save
         run: cp "tool/tools/chain/made/${{ inputs.before }}.json" tool/tools/saves/left.json
-      - if: steps.how.outputs.open == 'yes' && inputs.before != '' && inputs.run != 'made'
+      # (kept: the save the one player of the clean run left after that mission, tools/chain/kept. Nothing but a mission's number is a name there)
+      - if: steps.how.outputs.open == 'yes' && inputs.run == 'kept'
+        name: A save the clean run left
+        env:
+          BEFORE: ${{ inputs.before }}
+        run: |
+          [[ "$BEFORE" =~ ^m([1-9]|1[0-9])$ ]] || { echo "no mission's number: nothing is copied"; exit 1; }
+          cp "tool/tools/chain/kept/$BEFORE.json" tool/tools/saves/left.json
+      - if: steps.how.outputs.open == 'yes' && inputs.before != '' && inputs.run != 'made' && inputs.run != 'kept'
         name: The save the mission before it left
         uses: actions/download-artifact@v4
         with:
