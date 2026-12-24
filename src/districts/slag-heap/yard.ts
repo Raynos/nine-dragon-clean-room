@@ -4,6 +4,7 @@ import type { Solid } from '../../core/place';
 import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
+import { grown, solids as corners } from './grown';
 import { BASKETS, CINDERS, CRANE, DOOR, FURNACE, HEAP, POTS, SCRAP, TANK, Y } from './where';
 
 const IRON: Paint = { scan: 'metal-flaking', tint: [.42, .3, .24], wet: .5, grime: .9 }, RUST: Paint = { scan: 'metal-flaking', tint: [1, .5, .26], wet: .4, grime: .8 }, OCHRE: Paint = { scan: 'metal-flaking', tint: [1.35, .78, .2], wet: .3, grime: .8 };
@@ -97,7 +98,7 @@ export function own(b: Block): void {
   s.at([DOOR.x, Y, DOOR.z], 180, () => { const { half: w, high: h } = DOOR; s.box([-w, 0, -.02], [w, h, .03], { ...IRON, tint: [.05, .04, .035] }); for (const e of [-1, 1]) s.box([e * w - .09, 0, -.02], [e * w + .09, h + .09, .16], RUST, { bevel: .02 }); s.box([-w - .09, h, -.02], [w + .09, h + .18, .16], RUST, { bevel: .02 }); s.box([-w - .3, h + .5, 0], [w + .3, h + .56, .95], IRON); s.at([w, 0, .1], -68, () => s.box([-2 * w, .03, -.03], [0, h - .04, .03], { ...RUST, tint: [.8, .3, .18] }, { bevel: .01 })); });
   // offcuts and rails about the ground, flat
   for (let i = 0; i < 40; i++) { const [x0, x1, z0, z1] = CINDERS[i % CINDERS.length]!, x = x0 + .5 + r() * (x1 - x0 - 1), z = z0 + .5 + r() * (z1 - z0 - 1); if (Math.hypot(x - HEAP.x, z - HEAP.z) < HEAP.r + .4) continue; s.at([x, Y - .02, z], r() * 360, () => { const q = .1 + r() * .35; s.box([-q, 0, -.04], [q, .05 + r() * .03, .04], r() < .5 ? RUST : IRON); }); }
- 
+  grown(b);
 }
 const RAD = Math.PI / 180, box = (x: number, z: number, hx: number, hz: number, y0: number, y1: number, turn = 0): Solid => ({ tone: 'wall', x, y: Y + (y0 + y1) / 2, z, hx, hy: (y1 - y0) / 2, hz, ...(turn ? { rot: { x: 0, y: Math.sin(turn * RAD / 2), z: 0, w: Math.cos(turn * RAD / 2) } } : {}) });
 export const solids = (): Solid[] => [
@@ -105,4 +106,5 @@ export const solids = (): Solid[] => [
   ...Array.from({ length: 6 }, (_, j) => { const k = j / 6, out = HEAP.bowl + (HEAP.r - HEAP.bowl) * (1 - k) ** 1.15; return [0, 45].map((t) => box(HEAP.x, HEAP.z, out * .9, out * .9 * .43, 0, HEAP.high * (j + 1) / 6 - .5, t)).concat([90, 135].map((t) => box(HEAP.x, HEAP.z, out * .9, out * .9 * .43, 0, HEAP.high * (j + 1) / 6 - .5, t))); }).flat(),
   box(CRANE.x, CRANE.z, 1.5, 1.5, 0, .35, ARM.turn), box(CRANE.x, CRANE.z, CRANE.half + .08, CRANE.half + .08, .3, CRANE.high, ARM.turn), ...SCRAP.map(([x, z, hx, hz, y0, y1, turn]) => box(x, z, hx, hz, y0, y1, turn)), ...POTS.map(([x, z, turn]) => box(x, z, .62, .9, 0, 1.26, turn)), ...BASKETS.map(([x, z]) => box(x, z, .32, .32, 0, 1.02)),
   box(FURNACE.x, FURNACE.z, FURNACE.wide + .05, FURNACE.deep + .05, 0, FURNACE.high + .14), box(FURNACE.x + FURNACE.wide + .55, FURNACE.z - .4, .5, .5, 0, 2), box(TANK.x, TANK.z, TANK.r, TANK.r, 0, TANK.high),
+  ...corners(),
 ];
