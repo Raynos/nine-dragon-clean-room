@@ -23,6 +23,7 @@ const REACH = Math.round(STEP * 100), BY = DIRS.map(([x, z]) => z * SIDE + x);
 interface Marks { g: Float32Array; h: Float32Array; seen: Uint32Array; from: Int32Array; byDrop: Uint8Array }
 interface In { id: CellId; t: Tile; /** the column of each floor */ col: Uint16Array; shut: Uint8Array | null; dropAt: Map<number, number[]>; /** for searches done at once, and for the one that goes on over many frames */ marks: [Marks | null, Marks | null] }
 export type Found = Way[] | null;
+/** m to each side: does he stand in it there? What is narrow from two sides is shut. The cost of a narrow floor, in m; what is written down for a floor: shut, or narrow with something on that side */ const BESIDE = 0.101, DEAR = 3, SHUT = 1, NARROW = 32, SIDES = [[1, 0, 2], [-1, 0, 4], [0, 1, 8], [0, -1, 16]] as const;
 /** asked for each floor in the box: does he who stands on it stand in the thing? */
 type On = (x: number, y: number, z: number) => boolean;
 
@@ -44,7 +45,7 @@ export class TileNav implements Nav {
     for (let c = 0; c < COLS; c++) if (t.first[c + 1] > t.first[c]) col.fill(c, t.first[c], t.first[c + 1]);
     for (let d = 0; d < t.drops.length; d += 3) { const l = dropAt.get(t.drops[d]); if (l) l.push(d); else dropAt.set(t.drops[d], [d]); }
     this.tiles[TileNav.slot(id)] = { id, t, col, shut: null, dropAt, marks: [null, null] }; this.changes++;
-    for (const c of this.closed) this.shutIn(c.min, c.max, c.on, id);
+    for (const c of this.closed) this.shutIn(c.min, c.max, c.on, id, c.core);
   }
   drop(id: CellId): void { this.tiles[TileNav.slot(id)] = null; this.changes++; }
   tile(id: CellId): Tile | null { return this.tiles[TileNav.slot(id)]?.t ?? null; }
@@ -66,7 +67,8 @@ export class TileNav implements Nav {
     return { x: ORIGIN + (Math.floor(c / (CELLS * CELLS)) * SIDE + (col % SIDE)) * PITCH, y: this.y(c, n), z: ORIGIN + ((c % CELLS) * SIDE + Math.floor(col / SIDE)) * PITCH };
   }
   where(f: number): { cell: CellId; piece: number } { const t = this.tiles[Math.floor(f / ROOM)]!; return { cell: t.id, piece: t.t.piece[f % ROOM] }; }
-  shut(f: number): boolean { return this.tiles[Math.floor(f / ROOM)]!.shut?.[f % ROOM] === 1; }
+  shut(f: number): boolean { return (this.tiles[Math.floor(f / ROOM)]!.shut?.[f % ROOM]! & SHUT) === SHUT; }
+  /** something stands so near it that he may only just get by: the way goes there if there is no better one */ narrow(f: number): boolean { return (this.tiles[Math.floor(f / ROOM)]!.shut?.[f % ROOM] ?? 0) > SHUT && !this.shut(f); }
   /** the open floor of a lattice column nearest a height, within `step`; -1: none, or its tile is not in */
   floor(I: number, K: number, y: number, step: number): number {
     if (I < 0 || K < 0 || I >= LINE || K >= LINE) return -1;
@@ -75,7 +77,7 @@ export class TileNav implements Nav {
     for (let j = Math.max(0, Math.floor((y - step) / S)), e = Math.min(CELLS - 1, Math.floor((y + step) / S)); j <= e; j++) {
       const s = (i * CELLS + j) * CELLS + k, t = this.tiles[s]; if (!t) continue;
       const { first, cm } = t.t;
-      for (let n = first[c]; n < first[c + 1]; n++) { const d = Math.abs(j * S + cm[n] / 100 - y); if (d < off && !(t.shut && t.shut[n])) { off = d; best = s * ROOM + n; } }
+      for (let n = first[c]; n < first[c + 1]; n++) { const d = Math.abs(j * S + cm[n] / 100 - y); if (d < off && !(t.shut && t.shut[n]! & SHUT)) { off = d; best = s * ROOM + n; } }
     }
     return best;
   }
@@ -88,7 +90,7 @@ export class TileNav implements Nav {
       for (let s = 0; s < 8; s++) {
         if (s >= 4 && (out[s - 4] < 0 || out[(s - 3) & 3] < 0)) { out[s] = -1; continue; }
         const to = col + BY[s]; let best = -1, off = REACH + 1;
-        for (let m = t.t.first[to], e = t.t.first[to + 1]; m < e; m++) { const d = Math.abs(t.t.cm[m] - cm); if (d < off && !(t.shut && t.shut[m])) { off = d; best = own + m; } }
+        for (let m = t.t.first[to], e = t.t.first[to + 1]; m < e; m++) { const d = Math.abs(t.t.cm[m] - cm); if (d < off && !(t.shut && t.shut[m]! & SHUT)) { off = d; best = own + m; } }
         out[s] = best;
       }
       return out;
@@ -114,12 +116,12 @@ export class TileNav implements Nav {
   /** the name of the piece of ground at a point, for planning */
   pieceAt(p: Vec, r = 2.5): string | null { const f = this.nearestId(p, r); if (f < 0) return null; const w = this.where(f); return `${w.cell}/${w.piece}`; }
 
-  lineClear(a: Vec, b: Vec): boolean {
+  lineClear(a: Vec, b: Vec, /** past what stands near, too */ narrowly = false): boolean {
     const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (PITCH / 2)));
     if (n > STEPS) { endless('a line over the city\'s floors', STEPS); return false; } let y = a.y;
     for (let s = 0; s <= n; s++) {
       const f = this.floor(Math.round((a.x + ((b.x - a.x) * s) / n - ORIGIN) / PITCH), Math.round((a.z + ((b.z - a.z) * s) / n - ORIGIN) / PITCH), y, s ? STEP : STEP * 2);
-      if (f < 0) return false;
+      if (f < 0 || (!narrowly && s && s < n && this.narrow(f))) return false;
       y = this.y(Math.floor(f / ROOM), f % ROOM);
     }
     return Math.abs(y - b.y) <= STEP * 2;
@@ -145,23 +147,23 @@ export class TileNav implements Nav {
   trip(a: Vec, b: Vec, toKey = this.pieceAt(b)): Leg[] | null { const from = this.pieceAt(a); return from && toKey ? this.trips.plan(a, from, b, toKey) : null; }
 
   // ---- what changes
-  private closed: { min: Vec; max: Vec; by: string; on?: On }[] = [];
+  private closed: { min: Vec; max: Vec; by: string; on?: On; core?: On }[] = [];
   /** Something has fallen: nobody walks on these floors any more, from this moment, also when a tile has been away and comes back. The
    *  box is of what was lost, a hand's width over its top. `by`: whose it was, to open it again
    *  (and before a tile felt anew is put in: that one knows what is gone) */
-  close(min: Vec, max: Vec, by = '', /** only these floors within the box: for what stands askew or leans */ on?: On): number { this.far?.close(min, max, by, on); this.closed.push({ min: { ...min }, max: { ...max }, by, on }); return this.shutIn(min, max, on); }
+  close(min: Vec, max: Vec, by = '', /** only these floors within the box: for what stands askew or leans */ on?: On, /** and of them only these for good, the others are narrow */ core?: On): number { this.far?.close(min, max, by, on, core); this.closed.push({ min: { ...min }, max: { ...max }, by, on, core }); return this.shutIn(min, max, on, undefined, core); }
   open(by: string): void {
     this.far?.open(by);
     this.closed = this.closed.filter((c) => c.by !== by); this.changes++;
-    for (const t of this.tiles) if (t?.shut) t.shut = null; for (const c of this.closed) this.shutIn(c.min, c.max, c.on);
+    for (const t of this.tiles) if (t?.shut) t.shut = null; for (const c of this.closed) this.shutIn(c.min, c.max, c.on, undefined, c.core);
   }
-  private shutIn(min: Vec, max: Vec, there?: On, only?: CellId): number {
+  private shutIn(min: Vec, max: Vec, there?: On, only?: CellId, core?: On): number {
     let n = 0; this.changes++;
     const on = (v: number) => (v - ORIGIN) / PITCH, I0 = Math.max(0, Math.ceil(on(min.x))), I1 = Math.min(LINE - 1, Math.floor(on(max.x))), K0 = Math.max(0, Math.ceil(on(min.z))), K1 = Math.min(LINE - 1, Math.floor(on(max.z)));
     for (let j = Math.max(0, Math.floor(min.y / S)); j <= Math.min(CELLS - 1, Math.floor(max.y / S)); j++) for (let K = K0; K <= K1; K++) for (let I = I0; I <= I1; I++) {
       const t = this.tiles[((I >> 7) * CELLS + j) * CELLS + (K >> 7)]; if (!t || (only && t.id !== only)) continue;
       const c = (K & (SIDE - 1)) * SIDE + (I & (SIDE - 1));
-      for (let f = t.t.first[c]; f < t.t.first[c + 1]; f++) { const y = j * S + t.t.cm[f] / 100; if (y >= min.y && y <= max.y && (!there || there(ORIGIN + I * PITCH, y, ORIGIN + K * PITCH))) { (t.shut ??= new Uint8Array(t.t.cm.length))[f] = 1; n++; } }
+      for (let f = t.t.first[c]; f < t.t.first[c + 1]; f++) { const y = j * S + t.t.cm[f] / 100; if (y >= min.y && y <= max.y && (!there || there(ORIGIN + I * PITCH, y, ORIGIN + K * PITCH))) { const all = t.shut ??= new Uint8Array(t.t.cm.length), x = ORIGIN + I * PITCH, z = ORIGIN + K * PITCH; if (!core || core(x, y, z)) all[f] = SHUT; else if (!(all[f]! & SHUT)) { let is = all[f]! | NARROW; for (const [dx, dz, bit] of SIDES) if (core(x + dx * BESIDE, y, z + dz * BESIDE)) is |= bit; all[f] = (is & 6) === 6 || (is & 24) === 24 ? SHUT : is; } n++; } }
     }
     return n;
   }
@@ -207,7 +209,7 @@ class Search {
       const m = nav.marks(f, lane), n = f % ROOM, cost = m.g[n]; if (heap.poppedCost > cost + m.h[n] + 1e-3) continue; // an old entry
       if (++this.looked > this.most) { if (!this.then) { if (lane) /* (a way that is only dear looks like none: whoever reads the log sees that the ground has grown too big for it) */ console.info(`The way from ${this.says(this.s)} to ${this.says(this.e)}: given up after ${this.most} floors`); return null; } this.most = this.then; this.then = 0; this.turned = true; [this.s, this.e] = [this.e, this.s]; heap.size = 0; this.run++; this.sets(); continue; }
       const side = nav.beside(f), y = nav.high(f); let dear = 1; for (let k = 0; k < 8; k++) if (side[k] < 0) { dear = 1.6; break; } // (a little off walls and edges)
-      for (let k = 0; k < 8; k++) { const to = side[k]; if (to < 0) continue; const across = k < 4 ? PITCH : PITCH * Math.SQRT2, rise = nav.high(to) - y; this.reach(to, f, cost + (rise === 0 ? across : Math.sqrt(across * across + rise * rise)) * dear, 0); }
+      for (let k = 0; k < 8; k++) { const to = side[k]; if (to < 0) continue; const across = k < 4 ? PITCH : PITCH * Math.SQRT2, rise = nav.high(to) - y; this.reach(to, f, cost + (rise === 0 ? across : Math.sqrt(across * across + rise * rise)) * dear + (nav.narrow(to) ? DEAR : 0), 0); }
       const t = nav.at(f), drops = this.walks ? undefined : t.dropAt.get(n);
       if (drops) for (const d of drops) { const c = t.t.drops[d + 1], down = t.t.drops[d + 2] / 100, to = nav.floor(c % LINE, Math.floor(c / LINE), down, 0.1); if (to >= 0) this.reach(to, f, cost + 2 + y - down, 1); }
       if (--left <= 0) return undefined;
@@ -221,9 +223,9 @@ class Search {
     // pull the string tight, but never across a drop
     const drop = (f: number): boolean => nav.marks(f, lane).byDrop[f % ROOM] === 1, out: Way[] = [];
     for (let i = 0; i < nodes.length - 1;) {
-      let j = i + 1;
+      let j = i + 1, tight = nav.narrow(nodes[i]) || nav.narrow(nodes[j]);
       if (drop(nodes[j])) { out.push(nav.point(nodes[i]), { ...nav.point(nodes[j]), drop: true }); i = j; continue; }
-      while (j + 1 < nodes.length && !drop(nodes[j + 1]) && nav.lineClear(nav.point(nodes[i]), nav.point(nodes[j + 1]))) j++;
+      while (j + 1 < nodes.length && !drop(nodes[j + 1]) && nav.lineClear(nav.point(nodes[i]), nav.point(nodes[j + 1]), tight ||= nav.narrow(nodes[j + 1]))) j++;
       out.push(nav.point(nodes[j])); i = j;
     }
     if (!out.length) out.push(nav.point(this.turned ? this.s : this.e));

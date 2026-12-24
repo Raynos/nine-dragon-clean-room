@@ -18,9 +18,9 @@ import { Wide, WIDE } from '../../src/ways/wide';
 export const all = new TileNav(), ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${now.city}.ways`))).buffer); for (const id of ways.ids) { const t = ways.tile(id); if (t) all.put(id, t); }
 /** what the arrow knows in the game: the floors round him, that come and go as he goes */ export const nav = new TileNav();
 // (the gates that are shut, as the city shuts them)
-for (const w of [...closed(CARDS, () => false), ...CARDS.filter((c) => c.open).flatMap((c) => (c.ways ?? []).filter((x) => locked(x, () => false)))]) { const { min, max, on } = shuts(gateSolid(w)); for (const n of [all, nav]) n.close(min, max, '', on); }
+for (const w of [...closed(CARDS, () => false), ...CARDS.filter((c) => c.open).flatMap((c) => (c.ways ?? []).filter((x) => locked(x, () => false)))]) { const { min, max, on, core } = shuts(gateSolid(w)); for (const n of [all, nav]) n.close(min, max, '', on, core); }
 // (and what the parts of the road have put up of their own, railings and walls, and the fan houses behind the New Tower)
-for (const q of [...[north({ phone: false }), stair({ phone: false })].flatMap((s) => s.ground.solids), ...tower(), /* (the porters' hoist shuts its own square) */ CRADLE]) if (!q.edge && q.tone !== 'floor') { const { min, max, on } = shuts(q); for (const n of [all, nav]) n.close(min, max, '', on); }
+for (const q of [...[north({ phone: false }), stair({ phone: false })].flatMap((s) => s.ground.solids), ...tower(), /* (the porters' hoist shuts its own square) */ CRADLE]) if (!q.edge && q.tone !== 'floor') { const { min, max, on, core } = shuts(q); for (const n of [all, nav]) n.close(min, max, '', on, core); }
 export const spot = (id: string, name: string): Vec => ({ ...CARDS.find((c) => c.id === id)!.spots[name]!.at }), gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const RIDES = CARDS.filter((c) => c.open).flatMap((c) => c.rides ?? []).flatMap(([a, b]) => [[a, b], [b, a]] as const);
 const REACH = Number(process.env.REACH ?? WIDE.reach);
