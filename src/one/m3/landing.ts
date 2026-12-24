@@ -44,8 +44,9 @@ function wardrobe(game: Game, x: number, y: number, rests: boolean): void {
   if (!b) chests.set(game, (b = phys.platform([{ x: 0, y: CHEST[2] / 2, z: 0, hx: CHEST[0] / 2, hy: CHEST[2] / 2, hz: CHEST[1] / 2 }])));
   const at = LANDING.to(x, 0, WARDROBE.z), t = (WARDROBE.yaw + LANDING.out) / 2; phys.movePlatform(b, at.x, rests ? at.y : -900, at.z, { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) });
 }
+/** They stand on this stair, whoever asks for them first: made without its ground they stood on the old stair's, and Yun hung in the air beside him */ const folks = (game: Game): Folk => Folk.of(game, onFlight);
 /** Mrs Peng beside what is hers, and Yun */
-function stand(game: Game, yun: readonly [number, number, number]): Folk { const folk = Folk.of(game); folk.only('yun', 'peng'); folk.put('yun', ...yun); folk.put('peng', ...PENG); return folk; }
+function stand(game: Game, yun: readonly [number, number, number]): Folk { const folk = folks(game); folk.only('yun', 'peng'); folk.put('yun', ...yun); folk.put('peng', ...PENG); return folk; }
 
 /** nobody has begun yet: Yun waits at the foot of the last flight but one */
 export const WAITS = { x: -0.7, z: 5.6 } as const;
@@ -54,9 +55,9 @@ export const before = (game: Game): void => { stand(game, [WAITS.x, WAITS.z, 1])
 export const oneStair: Beat = told('one-stair', {
   sets({ game, fresh }) { if (fresh) game.put('start'); const h = game.hero.pos; stand(game, [h.x - 1.3, h.z - 0.5, 0.9]); wardrobe(game, WARDROBE.x, 0, false);
     // (while they talk, the bodies of the fight and of the climb are made: all in one picture they are a jolt)
-    const gang: Record<string, number> = {}; for (const [k] of GANG) gang[k] = (gang[k] ?? 0) + 1; void (async () => { await game.readies?.(gang); await Folk.of(game).readies('big', 'left', 'right'); })().catch((e: unknown) => { console.warn('not made beforehand:', e); }); },
-  lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { aspect: game.camera.aspect, side: -1, off: 2.3 }),
-  then: (game) => Folk.of(game).after('yun', 2.4, -1.2),
+    const gang: Record<string, number> = {}; for (const [k] of GANG) gang[k] = (gang[k] ?? 0) + 1; void (async () => { await game.readies?.(gang); await folks(game).readies('big', 'left', 'right'); })().catch((e: unknown) => { console.warn('not made beforehand:', e); }); },
+  lens: ({ game }) => beside(game.hero.pos, folks(game).get('yun').pos, { aspect: game.camera.aspect, side: -1, off: 2.3 }),
+  then: (game) => folks(game).after('yun', 2.4, -1.2),
 });
 
 const carts = new WeakMap<Game, { cart: Cart; drawn: { removeFromParent(): unknown }[] }>();
@@ -99,7 +100,7 @@ function along(s: number): { x: number; z: number; yaw: number } {
   let left = s; for (let i = 1; ; i++) { const [ax, az] = DOWN[i - 1]!, [bx, bz] = DOWN[i]!, l = Math.hypot(bx - ax, bz - az), last = i === DOWN.length - 1; if (left <= l || last) { const k = Math.min(1, left / l); return { x: ax + (bx - ax) * k, z: az + (bz - az) * k, yaw: Math.atan2(bx - ax, bz - az) }; } left -= l; }
 }
 function brings(game: Game): { tick(dt: number): void; stop(): void } {
-  const folk = Folk.of(game), SIDE = 0.58, from = along(0), [big, left, right] = (['big', 'left', 'right'] as const).map((w) => folk.put(w, from.x, from.z, from.yaw)); let s = 0, t = 0, bow = -1; const men = [[big!, 0], [left!, 1], [right!, -1]] as const;
+  const folk = folks(game), SIDE = 0.58, from = along(0), [big, left, right] = (['big', 'left', 'right'] as const).map((w) => folk.put(w, from.x, from.z, from.yaw)); let s = 0, t = 0, bow = -1; const men = [[big!, 0], [left!, 1], [right!, -1]] as const;
   for (const [m] of men) m.looks = null;
   return {
     tick(dt) {

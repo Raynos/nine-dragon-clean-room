@@ -146,7 +146,7 @@ export const familyGoes: Beat = ({ game, fresh }) => {
 export const blueDoor: Beat = told('blue-door', { sets({ game }) { const folk = atGate(game); folk.only('yun'); folk.put('yun', WAITS.x, WAITS.z, 0.6); game.put('foot'); }, lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { aspect: game.camera.aspect, side: 1, off: 1.8, high: 1.5, fov: 52 }) });
 /** the paper under the tape on her wrist */
 export const slip: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('foot'); const y = atGate(game).get('yun').pos, p = [y.x + 0.34, 1.22, y.z + 0.3] as const, paper = sign('slip', p, 0.6, 0.5); game.scene.add(paper); let t = 0, left = false; const far = (): number => 0.2 - 0.03 * ease(t / 4);
+  if (fresh) game.put('foot'); const y = atGate(game).get('yun').pos, p = [y.x + 0.34, 1.22, y.z + 0.3] as const, paper = sign('slip', p, 0.6, 0.5); game.scene.add(paper); let t = 0, left = false; /* (upright its first and last letters lay outside the picture: as far off as the whole paper needs) */ const far = (): number => (0.2 - 0.03 * ease(t / 4)) * Math.max(1, 0.8 / game.camera.aspect);
   // (a hand's width from the lens, a little from above, as she holds it out to him)
   return { hands: 'none', tick: (dt) => ((t += dt) > 4 || left ? 'done' : 'on'), skip() { left = true; }, lens: () => { const d = far(), c = Math.cos(0.5); return { eye: { x: p[0] + Math.sin(0.6) * c * d, y: p[1] + Math.sin(0.5) * d, z: p[2] + Math.cos(0.6) * c * d }, look: { yaw: 0.6, pitch: -0.5 }, fov: 34, near: 0.02, hero: false }; }, stop() { paper.removeFromParent(); } };
 };
