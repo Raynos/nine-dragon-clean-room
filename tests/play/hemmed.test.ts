@@ -1,0 +1,22 @@
+import { expect, it } from 'vitest';
+import { AGAIN, STAYS, Stuck, TRIES, type Hemmed } from '../../src/play/hemmed';
+
+const DT = 1 / 60;
+function open() {
+  const s = new Stuck(), h: Hemmed = { pos: { x: 0, y: 184, z: 0 }, st: 'move', push: { x: 0, z: 0 }, jumps: 0 };
+  /** `way`: degrees he pushes towards, or nothing */
+  const goes = (secs: number, way: number | null, calm = true): void => { h.push = way === null ? { x: 0, z: 0 } : { x: Math.sin(way * Math.PI / 180), z: Math.cos(way * Math.PI / 180) }; for (let t = 0; t < secs; t += DT) s.tick(DT, h, calm); };
+  goes(DT, null); return { s, h, goes };
+}
+it('says where the way out is, once he has pushed this way and that for a while and is still there', () => {
+  const { s, goes } = open(); goes(TRIES / 2, 0); goes(TRIES / 2 - .5, 90); expect(s.now).toBeNull(); goes(1, 180); expect(s.now).toMatchObject({ way: 'menu', say: 'Stuck? Unstuck is in the menu' });
+  goes(STAYS + .1, null); expect(s.now).toBeNull(); goes(TRIES + 1, 0); goes(1, 180); expect(s.now, 'not again at once').toBeNull(); goes(AGAIN - STAYS - TRIES, 90); expect(s.now?.id).toBe('stuck');
+});
+it('counts a leap as another try', () => { const { s, h, goes } = open(); goes(TRIES - 1, 0); h.jumps++; goes(2, 0); expect(s.now?.id).toBe('stuck'); });
+it('is still for whoever walks against one door, stands and looks, or has got away', () => {
+  const a = open(); a.goes(30, 0); expect(a.s.now).toBeNull(); const b = open(); b.goes(60, null); expect(b.s.now).toBeNull();
+  const c = open(); for (let i = 0; i < 20; i++) { c.goes(2, i * 90); c.h.pos = { ...c.h.pos, x: c.h.pos.x + 2 }; } expect(c.s.now).toBeNull();
+});
+it('goes as soon as he is away', () => { const { s, h, goes } = open(); goes(TRIES, 0); goes(1, 180); expect(s.now).not.toBeNull(); h.pos = { x: 4, y: 184, z: 0 }; goes(DT, 180); expect(s.now).toBeNull(); });
+it('goes when a fight begins, or he hangs somewhere', () => { for (const st of ['hang', 'climb', 'mantle', 'glide'] as const) { const { s, h, goes } = open(); goes(TRIES, 0); goes(1, 180); expect(s.now).not.toBeNull(); h.st = st; goes(DT, 0); expect(s.now, st).toBeNull(); } const { s, goes } = open(); goes(TRIES, 0); goes(1, 180); goes(DT, 180, false); expect(s.now).toBeNull(); });
+it('is still in a fight, and on a rope or under the umbrella', () => { const a = open(); a.goes(TRIES, 0, false); a.goes(TRIES, 180, false); expect(a.s.now).toBeNull(); const b = open(); b.h.st = 'glide'; b.goes(TRIES, 0); b.goes(TRIES, 180); expect(b.s.now).toBeNull(); });

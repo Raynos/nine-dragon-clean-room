@@ -2,6 +2,7 @@
 // lit too. hints.ts says when; the words come from the control sheet, so another key of his own is the one that stands here.
 import type { Keys } from '../core/keys';
 import { discOf, press, type Device } from '../core/sheet';
+import { icon } from '../ui/icons';
 import type { ThumbAction } from '../ui/thumbs';
 import type { Hint } from './hints';
 import './hint.css';
@@ -16,7 +17,7 @@ export class HintBox {
     if (is !== this.was) {
       this.was = is; this.el.hidden = !h; this.el.classList.toggle('advice', !!h && !h.way);
       // ("Hold the lamp" says it itself)
-      if (h) this.el.replaceChildren(...(p?.hold && !/^hold /i.test(h.say) ? ['Hold'] : []), ...(p?.caps ?? []).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), /* (on glass the button's own word may be all there is to say) */ ...(p?.caps.length === 1 && p.caps[0] === h.say ? [] : [Object.assign(document.createElement('span'), { textContent: h.say })]));
+      if (h) this.el.replaceChildren(...(p?.hold && !/^hold /i.test(h.say) ? ['Hold'] : []), ...(p?.caps ?? []).map((c) => { const k = document.createElement('kbd'); /* (on glass the menu's button has no word on it, only its three bars) */ if (h.way === 'menu' && on === 'touch') { k.className = 'sign'; k.innerHTML = icon('menu'); k.setAttribute('aria-label', c); } else k.textContent = c; return k; }), /* (on glass the button's own word may be all there is to say) */ ...(p?.caps.length === 1 && p.caps[0] === h.say ? [] : [Object.assign(document.createElement('span'), { textContent: h.say })]));
     }
     return h?.way && on === 'touch' ? discOf(h.way) : null;
   }
