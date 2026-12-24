@@ -52,9 +52,14 @@ export const TABLE: Solid = block(ON.table.x - 0.62, ON.table.x + 0.62, Y, Y + 0
 /** m along the footbridge: where the rank, he and the last of the eleven begin, and where they are over */
 export const MID = { rank: 15, he: 21, last: 23, end: LONG + 0.4 } as const;
 
+const LOOKS = new THREE.Vector3();
 /** the one who carries her: Fei on Yun's back, as in mission 11 */
 export function onHerBack(yun: Standing, fei: Standing): void {
-  yun.st.load = { how: 'back', heavy: 0.4, tired: 0.5 }; emptyHands(fei.body); const { body } = fei; fei.tick = () => { const s = Math.sin(yun.facing), c = Math.cos(yun.facing); Object.assign(fei.pos, V(yun.pos.x - s * 0.26, yun.pos.y + 0.3, yun.pos.z - c * 0.26)); }; fei.draw = (dt) => seat(body, yun.body, 'onBack', yun.facing, dt);
+  yun.st.load = { how: 'back', heavy: 0.4, tired: 0.5 }; emptyHands(fei.body); const { body } = fei; fei.tick = () => { const s = Math.sin(yun.facing), c = Math.cos(yun.facing); Object.assign(fei.pos, V(yun.pos.x - s * 0.26, yun.pos.y + 0.3, yun.pos.z - c * 0.26)); }; fei.draw = (dt) => {
+    /* (whoever is carried is put there in the city's metres. The cells hang in the city at a place of their own: told there, she was drawn once more so far away, and Yun carried nobody) */
+    const { group } = body, own = group.parent; if (!own) return; let all: THREE.Object3D = own; while (all.parent) all = all.parent; if (all !== own) all.add(group);
+    own.getWorldDirection(LOOKS); seat(body, yun.body, 'onBack', yun.facing + Math.atan2(LOOKS.x, LOOKS.z), dt); if (all !== own) own.attach(group);
+  };
 }
 export const cast = once((game: Game) => {
   const add = (role: Parameters<typeof stands>[1], at: Vec, look: number): Standing => stands(game, role, { ...at, facing: look }), pool = lawn(0, -8.4), way = along(MID.last);
