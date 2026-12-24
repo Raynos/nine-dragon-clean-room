@@ -14,4 +14,4 @@ it('a mission is shut until it is in that list, whatever its file says; a side s
   for (const { id } of book().quests.filter((q) => /^m\d+$/.test(q.id))) for (const untried of [undefined, true] as const) expect(shut({ quest: id, untried }), id).toBe(!INSIDE.includes(id));
   expect(shut({ quest: 'the-odds' })).toBe(false); expect(shut({ quest: 'the-odds', untried: true })).toBe(true);
 });
-it('after the last of them the tracker names a goal, until the next one opens', () => { expect(ONWARD.filter((x) => x.after === INSIDE.at(-1))).toHaveLength(1); expect(ONWARD.every((x) => !INSIDE.includes(x.before))).toBe(true); });
+it('after the last of them the tracker names a goal, until the next one opens', () => { expect(ONWARD.filter((x) => x.after === INSIDE.at(-1) && !x.job)).toHaveLength(1); expect(ONWARD.every((x) => !INSIDE.includes(x.before))).toBe(true); });
