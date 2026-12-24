@@ -35,6 +35,7 @@ const CITY = (all.beams as unknown as readonly (readonly [number, number, number
 export const solids = (): Solid[] => [
   ...pairs(CORNER).flatMap(([a, b]) => [upright(a, b, TOP - .1, HIGH + .1, .05), guard(a, b)]), ...pairs(SLIT).flatMap(([a, b]) => [upright(a, b, TOP - .1, HIGH + .1, .05), guard(a, b, DECK)]), ...pairs(BRINK).flatMap(([a, b]) => [upright(a, b, TOP - .1, HIGH + .1, .05), guard(a, b)]), ...pairs(FENCE).flatMap(([a, b]) => [upright(a, b, TOP - .1, FENCE_HIGH + .1, .08), guard(a, b)]),
   ...MORE.flatMap(([y, way]) => pairs(way).flatMap(([a, b]) => [upright(a, b, y - .1, HIGH + .1, .05), guard(a, b, way === ROCKSIDE ? FLIGHT : LANDING, y)])),
+  /* behind the wall at the ledge's northern rim, 6 m high: he runs up it, and stood on its top before the abyss */ ...pairs([[-178, -93.4], [-181.2, -89.2], [-185.8, -82.8]] as const).map(([a, b]) => guard(a, b, [-175, -84])),
   ...PARAPETS.flatMap(([y, way]) => pairs(way).map(([a, b]) => guard(a, b, FLIGHT, y))),
   ...CITY.map(([ax, ay, az, bx, , bz]) => guard([ax, az], [bx, bz], ax < -167 ? DECK : LANDING, ay - HIGH / 2)),
 ];

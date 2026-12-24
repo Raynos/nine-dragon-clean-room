@@ -16,7 +16,10 @@ test('the plan has no faults', () => { expect(faults(PLAN)).toEqual([]); });
 test('at every edge of the deck there is a house or a railing, and over each railing the unseen edge', () => {
   for (const side of [-1, 1] as const) for (let x = FROM; x < (side > 0 ? TO : 170); x += .1) expect(houses.some((h) => h.side === side && x > h.x0 - .06 && x < h.x1 + .06) || RAILS.some((r) => r.side === side && x > r.x0 - .06 && x < r.x1 + .16), `${x.toFixed(1)} ${side}`).toBe(true);
   // (the annex, the deck's eastern end: four railings, open only at the stair's head, and two edges over the stair's side)
-  expect(ENDS.length).toBe(4); const edges = solidsOf().filter((b) => b.edge); expect(edges.length).toBe(RAILS.length + ENDS.length + 2);
+  expect(ENDS.length).toBe(4); const edges = solidsOf().filter((b) => b.edge); expect(edges.length).toBe(RAILS.length + ENDS.length + 2 + HOMES.length + 3);
+  // (the last of them: over the court's nets and the homes' backs, each held from the court's middle or the deck's)
+  const inner = [(COURT.nw[0] + COURT.se[0]) / 2, (COURT.nw[1] + COURT.se[1]) / 2] as const;
+  for (const e of edges.slice(-(HOMES.length + 3))) { const t = 2 * Math.atan2(e.rot!.y, e.rot!.w), [x, z] = e.x > 150 ? inner : [e.x, MID]; expect(((e.x - x) * Math.sin(t) + (e.z - z) * Math.cos(t)) * e.edge!, `${e.x} ${e.z}`).toBeGreaterThan(0); }
   for (const [x, z, side] of [[170.2, -73, -1], [175.8, -60, 1]] as const) expect(clear(x, DECK, z), `${x} ${side}`).toBeLessThan(.2); expect(clear(TO, DECK, -73.6)).toBeGreaterThan(1.4);
 });
 test('the way is free from the street to the gate', () => {

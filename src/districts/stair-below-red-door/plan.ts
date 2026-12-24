@@ -34,7 +34,8 @@ const guard = (q: Bar, [x, z]: Flat, more = .3): Solid => { const s = upright(q,
 /** Round the front of Red Door's terrace, over which no storey stands, and past both ends of the parapet beside the lower stair's first flight: unseen edges from a height to a height */
 const ROUND: readonly (readonly [ax: number, az: number, bx: number, bz: number, inside: Flat, low: number, top: number])[] = [
   [130.9, 23.3, 131.2, 21.8, [136, 23], 192.4, 206], [131.1, 21.9, 135.6, 19.5, [138.5, 22], 192.4, 206], [135.4, 19.6, 144.6, 13.5, UPPER.rock, 190.6, 206], [128.2, 43.2, 135.8, 36.7, LOWER.landing, 125.3, 131],
-  /* over the southern end of every street of the upper stair, up to the storey above */ ...UPPER.streets.map((y) => [138, 33.72, 143, 30.5, UPPER.street, y + 5.2, y + 14] as const)];
+  /* over the southern end of every street of the upper stair, up to the storey above */ ...UPPER.streets.map((y) => [138, 33.72, 143, 30.5, UPPER.street, y + 5.2, y + 14] as const),
+  /* and round the terrace's southern tip, a stride wide, where the city has a wall on one side only */ [137.9, 33.8, 143.2, 30.4, [140, 28], 192.4, 206], [138.35, 31.6, 137.9, 34, [140, 31.5], 192.4, 206]];
 const high = ([ax, az, bx, bz, inside, low, top]: typeof ROUND[number]): Solid => ({ ...guard(bar(low, [ax, az, bx, bz]), inside, .1), y: (low + top) / 2, hy: (top - low) / 2 });
 export const solids = (): Solid[] => [...ROUND.map(high), ...MORE.flatMap(([q, inside]) => [upright(q, -.1, HIGH, .04), guard(q, inside)]), ...RAILS.map(([q, inside]) => guard(q, inside)), ...OVER.map(([q, inside]) => guard(q, inside))];
 /** the landings: over the gorge and at the rock, and the underside over each (x, y, z, top) */
