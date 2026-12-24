@@ -1,5 +1,6 @@
 // What people in the city say as he goes by (src/zone/open/news.ts): a deed is heard where he did it, never in a fight, a talk or beside another event, and only from
 // somebody who is seen; a mission he played elsewhere is told once he is back.
+import { before } from '../../story/news.json';
 import { afterEach, expect, it } from 'vitest';
 import type { Live } from '../../src/crowd/view';
 import type { Zone } from '../../src/zone/open';
@@ -15,7 +16,7 @@ const box = EVERY.find((c) => c.id === 'west-market')!.box, HIM = { x: (box.min.
 afterEach(() => { Object.assign(street, { event: null, mouths: null, speaks: null, story: null }); });
 const who = (id: string, dx: number): Live => ({ who: { id, kind: 'man' }, pos: { x: HIM.x + dx, y: HIM.y, z: HIM.z }, idle: true, act: null, seat: 0 }) as unknown as Live;
 async function city(visit = new Visit(new City(null), null)) {
-  const said: string[] = [], hushed: number[] = [], o = { calm: true, place: 'city', visit, clock: visit.city.clock, missions: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'], soon() {}, game: { hero: { pos: { ...HIM } }, saying: null as string | null, line: null as string | null }, fight: { seesAt: (_: unknown): boolean => true }, mmo: { banner: false, spoken: null as { id: string; text: string } | null }, voice: { busy: false, say: (t: string) => { said.push(t); return Promise.resolve(0); }, hush: () => hushed.push(1) } };
+  const said: string[] = [], hushed: number[] = [], o = { calm: true, place: 'city', visit, clock: visit.city.clock, missions: Array.from({ length: 20 }, (_, i) => `m${i + 1}`), soon() {}, game: { hero: { pos: { ...HIM } }, saying: null as string | null, line: null as string | null }, fight: { seesAt: (_: unknown): boolean => true }, mmo: { banner: false, spoken: null as { id: string; text: string } | null }, voice: { busy: false, say: (t: string) => { said.push(t); return Promise.resolve(0); }, hush: () => hushed.push(1) } };
   street.mouths = () => [who('far', 30), who('near', 4), who('near too', -4)]; const run = (await part.begin(o as unknown as Zone))!, heard: string[] = [];
   /** s of play; what was said in them */
   const plays = (secs: number): string[] => { heard.length = 0; let was = o.mmo.spoken; for (let i = 0; i < secs * 60; i++) { visit.city.clock.tick(1 / 60); run.tick!(1 / 60); if (o.mmo.spoken && o.mmo.spoken !== was) heard.push(`${o.mmo.spoken.id}: ${o.mmo.spoken.text}`); was = o.mmo.spoken; } return [...heard]; };
@@ -32,8 +33,8 @@ it('breaks off when a fight begins, and leaves nothing behind when he goes', asy
   const c = await city(); c.visit.beatCamp('x'); for (let i = 0; i < 60 && !c.o.mmo.spoken; i++) c.plays(1); expect(c.o.mmo.spoken).not.toBeNull(); expect(street.speaks?.id).toMatch(/^near/); c.o.calm = false; c.plays(0.1); expect(c.o.mmo.spoken).toBeNull(); expect(street.speaks).toBeNull(); expect(c.visit.file.mine.get(newsPart).said, 'cut off: it may be said again').toEqual({}); c.run.end!();
 });
 it('a mission he has played meanwhile is told when he is back, with its voices, and then what comes before the next', async () => {
-  const visit = new Visit(new City(null), null), done = new Set(['m1', 'm2', 'm3', 'm4', 'm5']); visit.quests.done = (id) => done.has(id); (await city(visit)).run.end!(); done.add('m6'); const c = await city(visit), all = c.plays(240);
-  expect(visit.file.mine.get(newsPart).deeds.at(-1)).toMatchObject({ id: 'm6', from: 'west-market' }); expect(c.said.some((x) => x.startsWith('m6/street-after.'))).toBe(true); expect(c.said.some((x) => x.startsWith('m7/street-before.'))).toBe(true); expect(all.length).toBe(c.said.length);
+  /* (the first one whose street only the open city says) */ const next = Number((Object.keys(before)[0] ?? 'm21').slice(1)), last = `m${next - 1}`, visit = new Visit(new City(null), null), done = new Set(Array.from({ length: next - 2 }, (_, i) => `m${i + 1}`)); visit.quests.done = (id) => done.has(id); (await city(visit)).run.end!(); done.add(last); const c = await city(visit), all = c.plays(240);
+  expect(visit.file.mine.get(newsPart).deeds.at(-1)).toMatchObject({ id: last, from: 'west-market' }); expect(c.said.some((x) => x.startsWith(`${last}/street-after.`))).toBe(true); expect(c.said.some((x) => x.startsWith(`m${next}/street-before.`))).toBe(next < 21); expect(all.length).toBe(c.said.length);
 });
 it('near a side story they speak of that first, in its own order, each line once, with the answer after the question; and not when he has gone from there', async () => {
   const { visit, plays, said } = await city(); visit.beatCamp('x'); street.story = 'the-odds/street-before'; const own = LINES['the-odds']!.scenes.find((s) => s.id === 'street-before')!.lines.map((l) => (l as { text: string }).text);

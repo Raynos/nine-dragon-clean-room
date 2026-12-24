@@ -27,7 +27,7 @@ const LEVEL = 6;
 
 export const mission: Mission = {
   id: 'm6', beats: M6, starts: STARTS, places: { terrace: { build: terrace }, block: { build: red }, fall: { build: house }, theatre: { build: theatre }, street: { build: street } },
-  scenes: { door: null, race: 'way-up', 'last-scene': null, exchange: 'stair-head', c7: null, 'open-room': 'fall', 'old-floors': null, theatre: null, c8: null, 'another-hand': null }, streets: { door: 'street-before' }, retry: { exchange: 'stair-head' }, after: 'street-after', ends: 'start',
+  scenes: { door: null, race: 'way-up', 'last-scene': null, exchange: 'stair-head', c7: null, 'open-room': 'fall', 'old-floors': null, theatre: null, c8: null, 'another-hand': null }, retry: { exchange: 'stair-head' }, after: 'street-after', ends: 'start',
   async opened(game) {
     game.fight.fighter.grow(LEVEL, expectedTier(LEVEL));
     const who: Partial<Record<string, readonly Who[]>> = { terrace: ['kang', 'yun', 'fei'], block: ['yun', 'ho'], theatre: ['kang'] };
