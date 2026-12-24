@@ -1,28 +1,27 @@
 // The opening in the middle of Dragon Gate Square: the look down into the city. Homes on its four sides down to 232 m, two galleries along them,
-// red columns, boards of light and lanterns. Under it lie the market halls (D14); their floor at 226 m is not drawn here.
+// red columns, boards of light and lanterns. Under it lies the middle of the Night Market (D14), whose floor at 226 m is not drawn here: iron stairs go down to it.
 // The city has the ring of beams (247.2 to 249 m, 1.5 m into the opening) and the four columns, both solid; the homes and galleries are solid here.
 import type { Solid } from '../../core/place';
 import { lanterns } from '../../look/doors/fronts';
 import type { Block } from '../../look/kit/block';
 import type { Paint, V3 } from '../../look/parts/shape';
-import { awning } from '../../look/green/awning';
 import { facade } from '../../look/street/dress';
 import { FLOOR, WELL } from './plan';
 
 const [X0, X1, Z0, Z1] = WELL, MX = (X0 + X1) / 2, MZ = (Z0 + Z1) / 2;
 /** the homes' lowest edge, the beams' lower and upper side, how deep the homes are and how far beams and galleries come in */
 export const HOMES = 232.2, BEAM = [247.2, 249] as const, DEEP = 1.6, IN = 1.5;
-/** Is the hall under it dressed and open (D14)? Until then old awnings on a cargo net hide it at the lower gallery, and carry whoever falls. This one line takes them away */
-export const HALL_OPEN: boolean = false;
-/** Two iron stairs, so that he always gets back up: from the net to the upper gallery, and from there to the deck. Each from its low to its high end, on its middle line */
-export const STAIRS = [{ from: [-6.75, 237.1, 120.4], to: [-6.75, 242.1, 110] }, { from: [-5, 242.1, 106.25], to: [7.9, FLOOR, 106.25] }] as const;
+/** Iron stairs all the way: from the market's floor along the east side and the south side to the lower gallery, on to the upper one, and from there to the deck. Each from its low to its high end, on its middle line */
+export const STAIRS = [{ from: [-6.75, 237.1, 120.4], to: [-6.75, 242.1, 110] }, { from: [-5, 242.1, 106.25], to: [7.9, FLOOR, 106.25] },
+  { from: [8.8, 226, 109.2], to: [8.8, 231.55, 120.7] }, { from: [6.6, 231.55, 121.45], to: [-4.9, 237.1, 121.45] }] as const;
 const BROAD = 1.3;
 /** the floors at their ends: x0, x1, y, z0, z1 */
-const LANDINGS = [[-7.5, -6.1, 242.1, 105.5, 110.05], [-6.1, -4.95, 242.1, 105.5, 106.9], [7.85, 9.3, FLOOR, 104, 106.9]] as const;
+const LANDINGS = [[-7.5, -6.1, 242.1, 105.5, 110.05], [-6.1, -4.95, 242.1, 105.5, 106.9], [7.85, 9.3, FLOOR, 104, 106.9], [6.55, 9.45, 231.55, 120.7, 122.15], [-7.5, -4.85, 237.1, 120.4, 122.5]] as const;
 /** rails along the open edges of the corner between the two stairs: x0, z0 to x1, z1, on the upper gallery's floor; and on the top landing */
-const EDGES = [[-6.1, 106.9, -6.1, 109.95, 242.1], [-6.1, 106.9, -4.95, 106.9, 242.1], [9.3, 104.1, 9.3, 106.9, FLOOR]] as const;
+const EDGES = [[-6.1, 106.9, -6.1, 109.95, 242.1], [-6.1, 106.9, -4.95, 106.9, 242.1], [9.3, 104.1, 9.3, 106.9, FLOOR],
+  [6.6, 122.1, 9.4, 122.1, 231.55], [9.4, 120.75, 9.4, 122.1, 231.55], [6.6, 120.75, 8.1, 120.75, 231.55], [-6.05, 120.45, -4.9, 120.45, 237.1], [-7.5, 122.45, -4.9, 122.45, 237.1]] as const;
 /** where the galleries' rails and the deck's leave a way through: on the west side by z, on the north side by x */
-export const GAPS = { west: [105.5, 110.05], north: [-7.5, -4.95], deck: [7.85, 9.3] } as const;
+export const GAPS = { west: [105.5, 110.05], low: [120.4, 122.5], north: [-7.5, -4.95], deck: [7.85, 9.3] } as const;
 /** the galleries' floors: under each two storeys of homes less */ export const GALLERIES = [242.1, 237.1] as const;
 const STAIN: Paint = { scan: 'concrete-stained', tint: [.95, .8, .64], wet: .7, grime: .8 }, DARK: Paint = { scan: 'concrete-dark', tint: [.8, .74, .7], wet: .7, grime: .85 }, RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .5 }, GOLD: Paint = { scan: 'plaster-pink', tint: [1.5, .95, .3], wet: .8, grime: .3 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
 const WARM = [1, .62, .3] as const, TREAD: Paint = { scan: 'metal-sheet', tint: [.62, .5, .42], wet: .7, grime: .7 };
@@ -40,7 +39,7 @@ export function opening(b: Block): void {
   for (const [x, z, r, low] of COLUMNS) { s.box([x - r, low, z - r], [x + r, FLOOR - .02, z + r], RED, { skip: 'yY', bevel: .05 }); for (const y of [235.4, 246.6]) s.box([x - r - .05, y, z - r - .05], [x + r + .05, y + .3, z + r + .05], GOLD, { bevel: .03 }); }
   SIDES.forEach(({ turn, at, long, left, right }, i) => {
     // the homes between the floors of the galleries
-    let from = HOMES; for (const [k, top] of [...[...GALLERIES].reverse(), BEAM[0]].entries()) { if (k || HALL_OPEN) facade(b, { left, right, from, top: top - .2, seed: 901 + i * 31 + k * 7, reach: k ? .55 : .95 }); from = top; }
+    let from = HOMES; for (const [k, top] of [...[...GALLERIES].reverse(), BEAM[0]].entries()) { facade(b, { left, right, from, top: top - .2, seed: 901 + i * 31 + k * 7, reach: k ? .55 : .95 }); from = top; }
     s.at([at[0], 0, at[1]], turn, () => {
       const h = long / 2;
       // the beams along the edge, a strip of gold tile under them, and the side the halls see
@@ -50,10 +49,10 @@ export function opening(b: Block): void {
       for (const y of GALLERIES) {
         s.box([-h, y - .2, 0], [h, y, IN], STAIN, { skip: 'z', bevel: .03 }); s.box([-h, y - .32, IN - .16], [h, y - .2, IN], IRON);
         // (`x` runs to the right of whoever looks at the wall: on the west side that is towards smaller z)
-        const gap = y !== GALLERIES[0] ? null : i === 0 ? [MZ - GAPS.west[1], MZ - GAPS.west[0]] : i === 2 ? [GAPS.north[0] - MX, GAPS.north[1] - MX] : null;
+        const gap = y !== GALLERIES[0] ? (i === 0 ? [MZ - GAPS.low[1], MZ - GAPS.low[0]] : null) : i === 0 ? [MZ - GAPS.west[1], MZ - GAPS.west[0]] : i === 2 ? [GAPS.north[0] - MX, GAPS.north[1] - MX] : null;
         for (const [a, c] of gap ? [[-h, gap[0]!], [gap[1]!, h]] : [[-h, h]]) { const n = Math.max(1, Math.round((c! - a!) / 1.25)); for (let k = 0; k <= n; k++) { const x = a! + (c! - a!) * k / n; s.box([x - .02, y, IN - .1], [x + .02, y + 1.05, IN - .06], IRON, { skip: 'yY' }); } for (const up of [.35, .7, 1.05]) s.box([a!, y + up - .02, IN - .1], [c!, y + up + .02, IN - .06], IRON); }
       }
-      for (const [y, power] of [[GALLERIES[0] - .5, 34], [GALLERIES[1] - .5, HALL_OPEN ? 40 : 0], [BEAM[0] - .4, 30]] as const) if (power) for (const x of [-h * .55, h * .5]) { s.tube([[x, y, .7], [x, y + .3, .7]], .012, IRON, 4); s.tube([[x, y - .2, .7], [x, y, .7]], .1, { scan: 'plain', tint: [1, .72, .4], glow: .85 }, 8, true); s.lamp({ at: [x, y - .3, .8], colour: WARM, power, reach: 9, kind: 'lamp' }); }
+      for (const [y, power] of [[GALLERIES[0] - .5, 34], [GALLERIES[1] - .5, 40], [BEAM[0] - .4, 30]] as const) for (const x of [-h * .55, h * .5]) { s.tube([[x, y, .7], [x, y + .3, .7]], .012, IRON, 4); s.tube([[x, y - .2, .7], [x, y, .7]], .1, { scan: 'plain', tint: [1, .72, .4], glow: .85 }, 8, true); s.lamp({ at: [x, y - .3, .8], colour: WARM, power, reach: 9, kind: 'lamp' }); }
     });
     // boards of light on the beams and over the lower gallery, washing between
     const put = (x: number, y: number, z: number): V3 => { const a = turn * Math.PI / 180; return [at[0] + x * Math.cos(a) + z * Math.sin(a), y, at[1] + z * Math.cos(a) - x * Math.sin(a)]; };
@@ -62,7 +61,7 @@ export function opening(b: Block): void {
     b.draw('washing', put((i % 2 ? -.3 : .3) * long, GALLERIES[0] + 2.3, .1), turn, { seed: 70 + i, wide: 3 });
     if (i < 3) b.draw('climber', put((i - 1) * 3.4, BEAM[1] + .1, IN), turn, { seed: 81 + i * 3, wide: 3.4, high: 3.2 });
   });
-  stairs(b); if (!HALL_OPEN) net(b);
+  stairs(b);
   // lanterns from gallery to gallery, and washing across
   for (const [a, c, seed] of [[[X0 + 1.4, 246.4, 111], [X1 - 1.4, 245.6, 121], 21], [[X1 - 1.4, 241.2, 107.5], [X0 + 1.4, 241.6, 119], 22], [[-2, 241, Z0 + 1.4], [6, 240.6, Z1 - 1.4], 23]] as const) lanterns(s, a, c, { seed, count: 9 });
   for (const [a, to, seed] of [[[X0 + 1.4, 243.6, 114], [X1 - X0 - 2.8, .2, .8], 24], [[5.4, 240.4, Z0 + 1.4], [-.8, .1, Z1 - Z0 - 2.8], 26]] as const) b.draw('line', a, 0, { seed, to });
@@ -77,13 +76,8 @@ function stairs(b: Block): void {
       for (const e of [-1, 1]) { s.tube([[e * w, -.1, 0], [e * w, up - .1, long]], .07, IRON, 5); s.tube([[e * w, 1.05, 0], [e * w, up + 1.05, long]], .025, IRON, 5); s.tube([[e * w, .55, 0], [e * w, up + .55, long]], .016, IRON, 4); for (let k = 0; k <= 7; k++) s.tube([[e * w, up * k / 7 - .1, long * k / 7], [e * w, up * k / 7 + 1.05, long * k / 7]], .02, IRON, 4); }
     }); }
   for (const [x0, z0, x1, z1, y] of EDGES) { for (const up of [.55, 1.05]) s.tube([[x0, y + up, z0], [x1, y + up, z1]], up > 1 ? .025 : .016, IRON, 5); const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 1.2)); for (let k = 0; k <= n; k++) s.tube([[x0 + (x1 - x0) * k / n, y, z0 + (z1 - z0) * k / n], [x0 + (x1 - x0) * k / n, y + 1.05, z0 + (z1 - z0) * k / n]], .02, IRON, 4); }
+  for (const [x, z] of [[6.75, 120.9], [9.25, 120.9], [6.75, 121.95], [9.25, 121.95]] as const) s.tube([[x, 226, z], [x, 231.4, z]], .06, IRON, 6);
   for (const [x0, x1, y, z0, z1] of LANDINGS) { s.box([x0, y - .06, z0], [x1, y, z1], TREAD); s.box([x0, y - .18, z0], [x1, y - .06, z0 + .1], IRON); s.box([x0, y - .18, z1 - .1], [x1, y - .06, z1], IRON); }
-}
-/** old awnings, laid over each other on a cargo net, with lanterns on it */
-function net(b: Block): void {
-  const s = b.walls, y = GALLERIES[1] - .1, x0 = X0 + IN, x1 = X1 - IN, z0 = Z0 + IN, z1 = Z1 - IN, d = (k: number): number => { const v = Math.sin(k * 127.1 + 3) * 43758.5; return v - Math.floor(v); };
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) { const k = i * 7 + j; b.at([x0 + (i + .5) * (x1 - x0) / 4, y - .02 + d(k) * .05, z0 + j * (z1 - z0) / 7 - .1], (d(k + 40) - .5) * 5, () => awning(b.awnings, { seed: 400 + k, wide: 4.9, out: 2.95, cloth: (['teal', 'red', 'rose', 'teal'] as const)[Math.floor(d(k + 80) * 4)]!, side: 'same', near: 0 })); }
-  const ROPE: Paint = { scan: 'plain', tint: [.34, .26, .16], wet: .3 }; for (let k = 0; k <= 20; k++) { const x = x0 + (x1 - x0) * k / 20, z = z0 + (z1 - z0) * k / 20, r = k % 5 ? .016 : .032; s.box([x - r, y + .02, z0], [x + r, y + .02 + r * 2, z1], ROPE); s.box([x0, y + .02, z - r], [x1, y + .02 + r * 2, z + r], ROPE); }
 }
 /** solid: the homes on the four sides, the galleries and their rails */
 export function openingStops(): Solid[] {
@@ -92,9 +86,9 @@ export function openingStops(): Solid[] {
   const rail = (y: number): Solid[] => { const a = IN - .14, c = IN; return [box(X0 + a, X0 + c, y, y + 1.05, Z0 + a, Z1 - a, 'wall'), box(X1 - c, X1 - a, y, y + 1.05, Z0 + a, Z1 - a, 'wall'), box(X0 + c, X1 - c, y, y + 1.05, Z0 + a, Z0 + c, 'wall'), box(X0 + c, X1 - c, y, y + 1.05, Z1 - c, Z1 - a, 'wall')]; };
   // (the upper gallery's rail leaves the ways to the stairs free)
   const upper = GALLERIES[0], a = IN - .14, west = (z0: number, z1: number): Solid => box(X0 + a, X0 + IN, upper, upper + 1.05, z0, z1, 'wall'), north = (x0: number, x1: number): Solid => box(x0, x1, upper, upper + 1.05, Z0 + a, Z0 + IN, 'wall'), whole = rail(upper);
-  return [...ring(DEEP, 0, HOMES, BEAM[0], 'wall'), ...GALLERIES.flatMap((y) => ring(0, IN, y - .2, y, 'floor')), ...rail(GALLERIES[1]).slice(HALL_OPEN ? 0 : 4),
+  return [...ring(DEEP, 0, HOMES, BEAM[0], 'wall'), ...GALLERIES.flatMap((y) => ring(0, IN, y - .2, y, 'floor')), ...rail(GALLERIES[1]).slice(1), ...[[Z0 + a, GAPS.low[0]], [GAPS.low[1], Z1 - a]].map(([z0, z1]) => box(X0 + a, X0 + IN, GALLERIES[1], GALLERIES[1] + 1.05, z0!, z1!, 'wall')),
     west(GAPS.west[1], Z1 - a), whole[1]!, north(GAPS.north[1], X1 - IN), whole[3]!, ...EDGES.map(([x0, z0, x1, z1, y]) => box(x0 - .04, x1 + .04, y, y + 1.05, z0 - .04, z1 + .04, 'wall')),
-    ...LANDINGS.map(([x0, x1, y, z0, z1]) => box(x0, x1, y - .12, y, z0, z1, 'floor')), ...STAIRS.map(ramp), ...(HALL_OPEN ? [] : [box(X0 + IN, X1 - IN, GALLERIES[1] - .3, GALLERIES[1] - .05, Z0 + IN, Z1 - IN, 'floor')])];
+    ...LANDINGS.map(([x0, x1, y, z0, z1]) => box(x0, x1, y - .12, y, z0, z1, 'floor')), ...STAIRS.map(ramp)];
 }
 /** a stair is a smooth slope to his feet, its upper side through the edges of the treads */
 function ramp({ from, to }: (typeof STAIRS)[number]): Solid {

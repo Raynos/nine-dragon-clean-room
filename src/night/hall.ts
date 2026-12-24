@@ -1,8 +1,7 @@
 // What the night market draws besides mission 1's hall, and what of it stops feet, lens and light: the stalls whole again, the trader's table, the corner
 // to play in, the passages, the bills on the pillars. No pictures and no `document`, so that a worker can do it (src/zone/city/shapes.ts). What comes out
 // of the art catalogue, and the painted signs, are in dress.ts.
-import { passages } from './passages';
-import { lightWell } from './light-well';
+import { greatFloor } from './floor';
 import { HOLE, WELL_WALLS, stairHouse } from './stair-house';
 import type { Solid } from '../core/place';
 import { HALL } from '../kit/wreck-hall';
@@ -54,7 +53,7 @@ export function hall(m: MarketPlace, { city = false, down = false, up = null, br
   }));
   // the stalls are whole again, but for the heap; two are gone altogether
   for (const [i, q] of HALL.stalls.entries()) { const n = i + 1; if (n === GAP || n === TRADER) { states.add(`stall ${n}`, 'gone', () => {}); states.show(`stall ${n}`, 'gone'); if (n === GAP || breaks) continue; } else states.show(`stall ${n}`, n === HEAP ? 'broken' : 'whole'); if (!breaks) ground.solids.push(box(q.at.x, q.at.z, q.hx, n === HEAP ? 0.6 : 1, q.hz)); }
-  states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); if (city) { stairHouse(b, down); lightWell(b); }
+  states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); if (city) stairHouse(b, down);
   // The stair to the square: once that is open the grille is up, with its sign and light, and he may go as far as its first steps. Until then it is shut, for him and for the lens
   m.grille(!city && !up, true); if (!city) ground.solids.push(up ? box(17.75, 0, 0.1, 4.6, 3.3) : box(14.35, 0, 0.06, 4.6, 1.75));
   // the trader's table: its back is on the south side
@@ -70,7 +69,7 @@ export function hall(m: MarketPlace, { city = false, down = false, up = null, br
   // (the lamp by the western passage burns the white tiles beside it out, seen from this darker side)
   for (const [i, l] of lamps.entries()) if (Math.hypot(l.at[0] + 3.5, l.at[2] - 10.6) < 0.3) lamps[i] = { ...l, power: l.power * 0.35 };
   for (const [x, z, t] of [[13.55, 12.4, 90]] as const) put('crates', x, z, t);
-  passages(b); pillars(s); up?.(s);
+  pillars(s); up?.(s); if (city) { const { feet, shade, lens } = greatFloor(b, look.wet); ground.solids.push(...feet); solids.push(...shade); m.lens.push(...lens); }
   (look.shapes as Record<string, typeof s>).peace = s; m.lamps.push(...s.lamps, ...GLOWS);
   // A lamp ends where it gives less than 1, which among so many nobody sees: every spot then reckons with fewer of them (1.3 ms of 16 at 1920x1200).
   // Tried side by side: a half saves nothing, and at 1.6 crates and walls between the stalls sink into the dark

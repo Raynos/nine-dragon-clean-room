@@ -26,7 +26,7 @@ test('it costs no more than 920,000 triangles, with its half of the bridge', asy
   const { look, lamps } = await load(), l = look!, all = [...Object.values(l.shapes), l.green, l.cloth, l.awnings, l.goods, l.wet].reduce((n, s) => n + (s?.triangles ?? 0), 0); console.log(all, 'triangles,', lamps!.length, 'lamps'); expect(all).toBeLessThan(920_000);
 }, 40_000);
 test('nothing of it is higher than its box or far beside it', async () => {
-  const { look } = await load(), g = look!.shapes['dragon-gate']!.build(); g.computeBoundingBox(); const { min, max } = g.boundingBox!; expect([min.y > 225.9 && card.box.min.y < 237, max.y < card.box.max.y + 6, min.x > -137, max.x < 38, min.z > 72, max.z < 166]).toEqual([true, true, true, true, true, true]);
+  const { look } = await load(), g = look!.shapes['dragon-gate']!.build(); g.computeBoundingBox(); const { min, max } = g.boundingBox!; expect([min.y > 225.6 /* (the foot of the iron stairs stands in the market's paving) */ && card.box.min.y < 237, max.y < card.box.max.y + 6, min.x > -137, max.x < 38, min.z > 72, max.z < 166]).toEqual([true, true, true, true, true, true]);
 }, 40_000);
 
 test('the way down to the Night Market is free: with its hall in the city the square puts nothing on that stair, and before that it has walls round its own steps', () => {

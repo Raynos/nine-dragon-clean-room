@@ -3,6 +3,7 @@
 import { Color } from 'three/webgpu';
 import type { Extra, Game } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
+import { LIES } from '../kit/wreck-hall';
 import { hash2 } from '../core/rng';
 import { FloorShade } from '../crowd/floor-shade';
 import type { Pose } from '../crowd/poses';
@@ -19,6 +20,7 @@ import { mirrored } from '../town/figures';
 import type { StreetVoiceId } from '../town/lines';
 import { partsOf } from '../yard/parts';
 import { street } from '../zone/people';
+import { STALLS, TABLES } from './floor';
 import { IceRound, ROUND } from './ice-round';
 import { Walker, type Body, type Way } from './walk';
 
@@ -56,6 +58,21 @@ export const EATS: readonly { at: readonly [number, number]; face: number; seat?
   { at: [10.9, 5.1], face: 0.35, seat: 0.45, pose: 'eat', holds: ['bowl', 'sticks'] }, { at: [11.75, 5.25], face: -0.4, seat: 0.45, pose: 'eat', holds: ['bowl', 'sticks'] }, { at: [12.75, 5.35], face: -0.6, pose: 'eat', holds: ['bowl', 'sticks'] },
 ];
 
+/** On the great floor round the hall, in the city's metres: along the gorge, through the long hall in the south, round the lanterns in the middle, past the kitchens, and across from street to street */
+export const STREETS: readonly (Way & { holds?: readonly Thing[] })[] = [
+  { stops: [[-25.4, 90], [-25.2, 111], [-25.2, 122.8, 6, W], [-25.2, 133], [-20.6, 138], [-15, 132], [-14.6, 116], [-14.6, 98], [-21, 90]], ring: true, rests: 'behind' },
+  { stops: [[-22, 140.6, 6, S], [-15.4, 136.2], [-11.5, 133.4], [-5, 137], [2, 136.8], [9, 140.8, 7, S], [17, 140.8, 5, S], [24.6, 139], [26, 131], [17, 129.4, 5, N], [15.4, 129.6]], holds: ['bag'], rests: 'bag' },
+  { stops: [[1, 108.4], [6, 111.4], [5.4, 117], [1, 119.2], [-3.6, 117.2], [-4, 111.4]], ring: true, pace: 0.8, rests: 'fold' },
+  { stops: [[26, 97.4], [27.2, 106, 7, E], [26.8, 119.4, 6, E], [23.4, 124.4], [16, 118], [14.6, 110], [15.8, 98.4], [22.4, 97.4]], ring: true, rests: 'hip' },
+  { stops: [[1, 101], [2.6, 106.6], [-7, 105.6], [-16, 104], [-25.2, 102.8, 8, W], [-25.2, 106, 6, W]], holds: ['pack'], rests: 'strap' },
+  { stops: [[27, 90.6], [25.8, 108.6], [16, 123], [5, 126.4], [-6, 126.4], [-16, 124], [-25.2, 119.5, 6, W]], holds: ['pack'], pace: 1.25, rests: 'strap' },
+  { stops: [[-22.6, 100.4], [-22.8, 128], [-15.2, 129.8, 6, E], [-15, 126.5, 5, E]], rests: 'pockets' },
+  { stops: [[25.8, 134], [27, 140.8, 6, E], [18.4, 137.4], [10.8, 140.8, 6, S], [4, 131], [14, 129.4, 6, N]], rests: 'phone', holds: ['phone'], pace: 0.9 },
+];
+/** who sells at every stall there but each third, and who sits at the round tables: x, z, facing, the city's metres */
+export const SELLERS: readonly (readonly [number, number, number])[] = STALLS.filter((_, i) => i % 3 !== 1).map(([x, z, turn]) => { const a = turn * Math.PI / 180; return [x - Math.sin(a) * 0.55, z - Math.cos(a) * 0.55, a]; });
+export const DINERS: readonly (readonly [number, number, number])[] = TABLES.flatMap(([x, z], i) => [0, 1, 2, 3].filter((k) => (k + i) % 4 < 2 - i % 2).map((k) => { const a = k * Math.PI / 2 + x, c = Math.cos(a), d = Math.sin(a); return [x + c * 0.92, z + d * 0.92, Math.atan2(-c, -d)] as const; }));
+
 class One implements Live {
   readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing = 0; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; wears?: Live['wears']; job: Live['job'] = null; seat?: number; pose: Pose | null = null; holds: readonly Thing[] = [];
   constructor(id: string, seed: number, voice: StreetVoiceId, child = false) { this.who = { id, role: 'watcher', kind: child ? 'child' : undefined, voice, seed, pace: 0, stops: [], walks: [] }; this.pos = { x: 0, y: 0, z: 0 }; }
@@ -79,7 +96,11 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   const eat = EATS.map((e, i) => { const o = new One(`night/eats/${i}`, 1400 + i * 13, VOICES[(i * 2 + 3) % VOICES.length]); Object.assign(o.pos, { x: at.x + e.at[0], y: at.y, z: at.z + e.at[1] }); o.facing = e.face; o.pose = e.pose; o.holds = e.holds; o.seat = e.seat; if (e.seat) o.job = 'sit'; return o; });
   /** they serve: noodles out of the pot, tea by the bowl */ const serves = new Map(([[9.35, 6.5, 'pot', ['pan', 'ladle']], [5.55, 8.9, 'bowl', ['bowl']]] as const).map(([x, z, pose, holds]) => [STAND.findIndex((q) => q.x === x && q.z === z), { pose, holds }]));
   for (const [i, { holds }] of serves) stand[i].holds = holds;
-  const all = [...stand, ...walk, ...eat], lamp = { x: POST.x - 0.75, z: POST.z + 0.35 }, eats = EATS.map((e) => ({ x: e.at[0], z: e.at[1] })); for (const p of [...stand, ...walk]) p.pos.y = at.y; await view.make();
+  // the great floor's: they stand and sit where they are, and walk ways of their own, which the ice does not cross
+  const by = LIES, own = (id: string, i: number): One => { const o = new One(`night/${id}/${i}`, 1600 + i * 19 + id.length * 7, VOICES[(i * 5 + 2) % VOICES.length]); o.pos.y = at.y; return o; };
+  const sells = SELLERS.map(([x, z, facing], i) => { const o = own('sells', i); o.pos.x = at.x + x - by.x; o.pos.z = at.z + z - by.z; o.facing = facing; o.pose = i % 3 ? 'behind' : 'fold'; return o; }), dines = DINERS.map(([x, z, facing], i) => { const o = own('dines', i); o.pos.x = at.x + x - by.x; o.pos.z = at.z + z - by.z; o.facing = facing; o.pose = 'eat'; o.holds = ['bowl', 'sticks']; o.seat = 0.46; o.job = 'sit'; return o; });
+  const roams = STREETS.map((way, i) => new Walker({ ...way, stops: way.stops.map(([x, z, ...how]) => [x - by.x, z - by.z, ...how] as const) }, 2210 + i * 23)), roam = STREETS.map((_, i) => own('roams', i));
+  const all = [...stand, ...walk, ...eat, ...sells, ...dines, ...roam], lamp = { x: POST.x - 0.75, z: POST.z + 0.35 }, eats = EATS.map((e) => ({ x: e.at[0], z: e.at[1] })); for (const p of [...stand, ...walk]) p.pos.y = at.y; await view.make();
   const fong = new Standing(game.scene, FONG, { x: at.x + lamp.x, z: at.z + lamp.z, y: at.y, facing: W }, { parts: await partsOf(FONG, 'npc', true) }); await headed(fong.body, 'mrs-fong', false, false); game.light.edge?.on(fong.body.group); fong.looks = () => { const { pos } = game.hero; return Math.hypot(pos.x - at.x - lamp.x, pos.y - at.y, pos.z - at.z - lamp.z) < 6 ? pos : null; };
   /** the fishmonger, before his counter */ const fish = STAND.findIndex((q) => q.x === 0.35 && q.z === 5.9), ID = 'ice-round', round = new IceRound(goes, (what, q) => { game.sound(what === 'bell' ? 'bell' : 'clack', { x: at.x + q.x, y: at.y + 1.1, z: at.z + q.z }); });
   /** other things may happen in the city again (nobody ticks a crowd that sleeps, so it must not keep the street to itself) */ const frees = (): void => { if (street.event === ID) street.event = null; };
@@ -93,6 +114,7 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
     // (and nobody's back fills the picture close before him)
     const off = Math.hypot(pos.x - eye.x, pos.z - eye.z) || 1; for (const d of AHEAD) lens.push({ x: him.x + (pos.x - eye.x) / off * d, z: him.z + (pos.z - eye.z) / off * d, room: 0.95 });
     now.forEach((g, i) => { g.tick(dt, others, him, round.stays(i) ? [] : lens); const p = walk[i]; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; const goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.doing = goesOn ? 'walk' : 'stand'; p.holds = WAYS[i].holds ?? []; p.pose = goesOn ? (p.holds.includes('pack') ? 'strap' : p.holds.includes('bag') ? 'bag' : null) : WAYS[i].rests ?? 'fold'; const d = round.does(i, goesOn); if (d) { p.pose = d.pose; p.holds = d.holds; } });
+    roams.forEach((g, i) => { g.tick(dt, roams, him, lens); const p = roam[i], goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; p.doing = goesOn ? 'walk' : 'stand'; p.holds = STREETS[i].holds ?? []; p.pose = goesOn ? null : STREETS[i].rests ?? null; });
     const there = round.at, sees = there && { x: at.x + there.x, y: at.y + 0.4, z: at.z + there.z };
     for (const p of all) p.look = sees && Math.hypot(p.pos.x - sees.x, p.pos.z - sees.z) < ROUND.looks ? sees : Math.hypot(p.pos.x - pos.x, p.pos.y - pos.y, p.pos.z - pos.z) < NOTICED && Math.sin(clock * 0.5 + p.who.seed) > -0.2 ? eyes : null;
     fong.tick(dt);

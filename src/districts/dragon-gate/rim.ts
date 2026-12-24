@@ -1,8 +1,6 @@
 // Nobody leaves the square by a plain jump: over every rail at its outer rim stands an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`).
-// On a rope or under the umbrella he goes as he likes. The opening in the middle has none: down there hangs a net that takes any fall, and two stairs lead up again.
+// On a rope or under the umbrella he goes as he likes. The opening in the middle has none: it is 24 m down to the market's floor, which hurts and does not kill, and stairs lead up again.
 import type { Solid } from '../../core/place';
-import type { Soft } from '../../move/catches';
-import { GALLERIES, HALL_OPEN, IN } from './opening';
 import { FLOOR, NECK, WELL } from './plan';
 
 type P2 = readonly [x: number, z: number];
@@ -24,5 +22,3 @@ export function guards(): Solid[] {
     over([19.5, 85.7], [19.5, 92.3], -1, 226, FLOOR - .2), over([13.45, 88.3], [13.45, 89.7], -1, 226, FLOOR - .2),
   ];
 }
-/** the net in the opening takes any fall: it is 13 m down */
-export const catches = (): Soft[] => { const [x0, x1, z0, z1] = WELL, y = GALLERIES[1] - .05; return HALL_OPEN ? [] : [{ id: 'square net', kind: 'net', x: (x0 + x1) / 2, y: y - .05, z: (z0 + z1) / 2, hx: (x1 - x0) / 2 - IN, hy: .06, hz: (z1 - z0) / 2 - IN }]; };

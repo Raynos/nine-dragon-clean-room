@@ -78,14 +78,17 @@ function stairs(s: Shape): void {
   s.tube([[19.6, 5.6, -3.3], [19.6, 5.6, -1.6], [19.6, 4.6, -1.6]], .012, IRON, 5); shade(s, [19.6, 4.3, -1.6], { size: .2, cold: true, power: 60, reach: 10 });
   s.lamp({ at: [21.9, 1.9, 1.7], colour: COLD, power: 40, reach: 9, kind: 'lamp' }); s.lamp({ at: [17.6, 2.7, 2.6], colour: COLD, power: 22, reach: 6, kind: 'lamp' });
 }
+/** In the city the hall is one with the great floor round it (src/night/floor.ts): of its two walls only what the striped roofs hang on is left, from z to z, and in the east what stands beside the stair */
+export const OPEN = { from: 2.8, to: 7.2 } as const;
 /** the hall itself: floor, ceiling with its beams, pillars, parapets to the open sides */
-function hall(s: Shape, wet: Shape, b: Block): void {
+function hall(s: Shape, wet: Shape, b: Block, shut: boolean): void {
   const { x0, x1, z0, z1, top, beam } = ROOM, step = 3.1; for (let x = x0 - .01; x < x1 - .01; x += step) for (let z = z0 - .4; z < z1 + .3; z += step) { const X = Math.min(x + step, x1 + .01), Z = Math.min(z + step, z1 + .5); wet.quad([x, 0, Z], [X, 0, Z], [X, 0, z], [x, 0, z], STONE); }
   s.quad([x0 - 1.2, top, z0 - .8], [x1 + 1.2, top, z0 - .8], [x1 + 1.2, top, z1 + .8], [x0 - 1.2, top, z1 + .8], DARK);
   for (const z of [-5, 5, 15]) s.box([x0, beam, z - .9], [x1, top, z + .9], RAW, { bevel: .04, skip: 'Y' }); for (const x of [-4.4, 4.5, 13.4]) s.box([x - .5, beam + .1, z0], [x + .5, top, z1], RAW, { bevel: .04, skip: 'Y' });
   for (const [x, z] of PILLARS) b.hang('pillar', [x, 0, z], 0, { seed: 3, wide: 1.26, high: beam });
   // the open sides: a wall to the hip with an iron rail on it, and the edge of the floor
-  for (const [z, a] of [[z0 - .3, -1], [z1 + .3, 1]] as const) { s.box([x0, -1, z - .14], [x1, .55, z + .14], RAW, { bevel: .03 }); rail(s, [[x0, .55, z], [x1, .55, z]], { high: .62, every: 1.7, paint: IRON }); s.box([x0, -1.2, Math.min(z, z + a * .5)], [x1, -.06, Math.max(z, z + a * .5)], DARK, { skip: 'y' }); }
+  if (!shut) s.box([x0 - ROOM.wall, 0, OPEN.from], [x0, beam, OPEN.to], RAW, { bevel: .04, skip: 'Y' });
+  for (const [z, a] of ([[z0 - .3, -1], [z1 + .3, 1]] as const).slice(0, shut ? 2 : 1)) { s.box([x0, -1, z - .14], [x1, .55, z + .14], RAW, { bevel: .03 }); rail(s, [[x0, .55, z], [x1, .55, z]], { high: .62, every: 1.7, paint: IRON }); s.box([x0, -1.2, Math.min(z, z + a * .5)], [x1, -.06, Math.max(z, z + a * .5)], DARK, { skip: 'y' }); }
 }
 /** a sheet lying on the ground: cardboard that has been trodden on, matting, a drain's cover */
 const flat = (s: Shape, x: number, z: number, wide: number, deep: number, turn: number, paint: Paint, y = .012): void => s.at([x, 0, z], turn, () => { s.quad([-wide / 2, y, deep / 2], [wide / 2, y * 1.6, deep / 2], [wide / 2, y, -deep / 2], [-wide / 2, y * 1.4, -deep / 2], paint); });
@@ -132,11 +135,11 @@ export const market = (stair = true, sign = true): MarketPlace => atOnce(buildin
 /** The same, some of it in every picture: while Ho talks, the market is made. `stair`: false where the city has a stair of its own behind the east wall; `sign`: false when the great sign has been carried up out of it */
 export const marketBetween = (stair = true, sign = true): Promise<MarketPlace> => between(building(stair, sign));
 function* building(stair = true, sign = true): Generator<undefined, MarketPlace> {
-  const goods = new Kept(), awnings = new Kept(), states = new States([goods, awnings]), sharing = (walls?: Shape): Block => Object.assign(new Block(), { goods, awnings }, walls ? { walls } : {}), b = sharing(), s = b.walls, wet = new Shape(), far = new Shape(), { pieces, solids } = dress(stair ? PLAN : { ...PLAN, fronts: PLAN.fronts.map((f) => (f.id === 'east' ? { ...f, sides: false as const } : f)) }, { piece: 40 });
+  const goods = new Kept(), awnings = new Kept(), states = new States([goods, awnings]), sharing = (walls?: Shape): Block => Object.assign(new Block(), { goods, awnings }, walls ? { walls } : {}), b = sharing(), s = b.walls, wet = new Shape(), far = new Shape(), { pieces, solids } = dress(stair ? PLAN : { ...PLAN, fronts: PLAN.fronts.filter((f) => f.id !== 'west').map((f) => (f.id === 'east' ? { ...f, sides: false as const, right: [ROOM.x1, OPEN.to] as [number, number], doors: f.doors.slice(0, 1) } : f)) }, { piece: 40 });
   // the walls and shops. (What the kit would put on the ground before them stands where the market has its own things)
   for (const p of pieces) { p.hung = p.hung.filter((q) => q.part !== 'stall'); build(p, b, wet); yield; }
-  hall(s, wet, b); if (stair) stairs(s); outside(far); yield;
-  for (const [x, z, turn, deep, seed] of [[ROOM.x0, 10, 90, 9, 4], [ROOM.x0, 0, 90, 11, 7], [ROOM.x1, 10, -90, 9, 10], [ROOM.x1, 0, -90, STAIR.x0 - ROOM.x1, 1]] as const) { const lay = (): void => { s.at([x, 0, z], turn, () => doorway(s, deep, seed, stair ? null : wet)); }; if (stair) lay(); else wet.at([x, 0, z], turn, lay); } yield;
+  hall(s, wet, b, stair); if (stair) stairs(s); outside(far); yield;
+  for (const [x, z, turn, deep, seed] of [[ROOM.x0, 10, 90, 9, 4], [ROOM.x0, 0, 90, 11, 7], [ROOM.x1, 10, -90, 9, 10], [ROOM.x1, 0, -90, STAIR.x0 - ROOM.x1, 1]] as const) { if (!stair && !(x === ROOM.x1 && z === 0)) continue; const lay = (): void => { s.at([x, 0, z], turn, () => doorway(s, deep, seed, stair ? null : wet)); }; if (stair) lay(); else wet.at([x, 0, z], turn, lay); } yield;
   const put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [x, y, z], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
 
   // the stalls, each whole and broken. Stall 5 sells greens, which the catalogue lays on it (place.ts), stall 6 fish. Its table's back is half its depth behind its middle
@@ -174,10 +177,10 @@ function* building(stair = true, sign = true): Generator<undefined, MarketPlace>
 
   const { x0, x1, z0, z1, top } = ROOM, box = (X0: number, X1: number, Y0: number, Y1: number, Z0: number, Z1: number): Box => ({ x: (X0 + X1) / 2, y: (Y0 + Y1) / 2, z: (Z0 + Z1) / 2, hx: (X1 - X0) / 2, hy: (Y1 - Y0) / 2, hz: (Z1 - Z0) / 2 }), h = ROOM.door.high, half = ROOM.door.wide / 2, solid = (tone: Solid['tone'], q: Box): Solid => ({ tone, ...q });
   // the walls with their doorways, for feet and for light: between the doors, and over them
-  const sides = [[x0 - 1.2, x0], [x1, x1 + 1.2]].flatMap(([a, c]) => [box(a!, c!, 0, top, z0 - .5, -half), box(a!, c!, 0, top, half, 10 - half), box(a!, c!, 0, top, 10 + half, z1 + .5), box(a!, c!, h, top, -half, half), box(a!, c!, h, top, 10 - half, 10 + half)]);
+  const sides = !stair ? [box(x0 - 1.2, x0, 0, top, OPEN.from, OPEN.to), box(x1, x1 + 1.2, 0, top, z0 - .5, -half), box(x1, x1 + 1.2, 0, top, half, OPEN.to), box(x1, x1 + 1.2, h, top, -half, half)] : [[x0 - 1.2, x0], [x1, x1 + 1.2]].flatMap(([a, c]) => [box(a!, c!, 0, top, z0 - .5, -half), box(a!, c!, 0, top, half, 10 - half), box(a!, c!, 0, top, 10 + half, z1 + .5), box(a!, c!, h, top, -half, half), box(a!, c!, h, top, 10 - half, 10 + half)]);
   const pillars = PILLARS.map(([x, z]) => box(x - .63, x + .63, 0, top, z - .63, z + .63)), blocks = [box(-2.1, 2.6, 0, 6.6, 6.9, 13.1), box(6.4, 12.6, 0, 6.6, 6.9, 13.1)], things = [box(POST.x - .17, POST.x + .17, 0, 3.4, POST.z - .17, POST.z + .17), box(2.7, 4.5, 0, 1.45, 6.85, 7.6)], floor = box(x0 - 12, x1 + 12, -1, 0, z0 - .6, z1 + .6), roof = box(x0 - 1.2, x1 + 1.2, top, top + 1, z0 - .8, z1 + .8);
   // each passage ends after so many metres, and nobody climbs over the rails: there the drop begins
-  const ends = [box(x0 - 11.4, x0 - 11, 0, h, -half, half), box(x0 - 9.4, x0 - 9, 0, h, 10 - half, 10 + half), box(x1 + 9, x1 + 9.4, 0, h, 10 - half, 10 + half), ...[[x0 - 11, x0 - 1.2, 0], [x0 - 9, x0 - 1.2, 10], [x1 + 1.2, x1 + 9, 10]].flatMap(([a, c, z]) => [box(a!, c!, 0, h, z! - half - .4, z! - half), box(a!, c!, 0, h, z! + half, z! + half + .4)])], rails = [box(x0, x1, 0, 6, z0 - .45, z0 - .15), box(x0, x1, 0, 6, z1 + .15, z1 + .45)];
+  const ends = !stair ? [] : [box(x0 - 11.4, x0 - 11, 0, h, -half, half), box(x0 - 9.4, x0 - 9, 0, h, 10 - half, 10 + half), box(x1 + 9, x1 + 9.4, 0, h, 10 - half, 10 + half), ...[[x0 - 11, x0 - 1.2, 0], [x0 - 9, x0 - 1.2, 10], [x1 + 1.2, x1 + 9, 10]].flatMap(([a, c, z]) => [box(a!, c!, 0, h, z! - half - .4, z! - half), box(a!, c!, 0, h, z! + half, z! + half + .4)])], rails = !stair ? [box(x0, x1, 0, 1.17, z0 - .45, z0 - .15)] : [box(x0, x1, 0, 6, z0 - .45, z0 - .15), box(x0, x1, 0, 6, z1 + .15, z1 + .45)];
   const well = [box(STAIR.x0, STAIR.x1, 0, 14, -STAIR.half - .4, -STAIR.half), box(STAIR.x0, STAIR.x1, 0, 14, STAIR.half, STAIR.half + .4), box(STAIR.x1, STAIR.x1 + .4, 0, 14, -STAIR.half, STAIR.half)], flight = STAIR.flights[0], first = Array.from({ length: STAIR.steps }, (_, i) => { const on = (flight[1][0] - flight[0][0]) / STAIR.steps; return box(flight[0][0] + on * i, flight[0][0] + on * (i + 1), 0, 3 * (i + 1) / STAIR.steps, -1.575 - 1.3, -1.575 + 1.3); });
   const P = (q: Point): Point => ({ x: q.x, y: .05, z: q.z }), mark = (at: Point, facing: number): { at: Point; facing: number } => ({ at: P(at), facing }), to = (a: Point): number => Math.atan2(-a.x, -a.z), g = HALL.guards;
   // Mrs Fong stands under the lamp post, and her board is read there: the red tubes about her are down to a third, the kitchen behind her to two

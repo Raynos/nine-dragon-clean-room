@@ -13,8 +13,8 @@ export const finds: Finds = {
     { id: 'high-roof', name: 'High roof', ...on(-19.4, HOUSES.w5![4], 127.6, 90), from: 2.7, to: .5, shows: 90, down: .3 },
   ],
   hidden: [
-    // seen from the railing, and a jump or two stairs down to it
-    { id: 'net', look: 'red-chest', ...on(4.4, DOWN - .05, 114.6, 0), holds: { base: 'step-boots', grade: 1 } },
+    // seen from the railing across the opening, on the lower gallery's far side
+    { id: 'net', look: 'red-chest', ...on(10.4, DOWN, 114.6, 270), holds: { base: 'step-boots', grade: 1 } },
     // under the upper stair, and in the far corner of each gallery
     { id: 'gallery', look: 'keepsake-box', ...on(10.35, UP, 123.3, 45), holds: { pockets: 5 } }, { id: 'low-corner', look: 'pipa-case', ...on(-8.3, DOWN, 104.75, 225), holds: { pockets: 7 } },
     // behind the temple before its shrine (art.ts), on the lookout before the gate, and between the tea house and the wall

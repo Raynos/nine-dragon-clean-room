@@ -1,5 +1,5 @@
 // The Night Market, D14: the halls under Dragon Gate Square. Its card, ten lines, so that no two districts are alike:
-//   shape      a hall 19 m wide between two walls, 23 m high, open to the gorge in the north; three passages lead off it
+//   shape      one floor of 62 x 62 m, 21 m high, open to the gorge on three sides; in its middle a square under the opening of the square above
 //   moves      on foot, from stall to stall; nobody runs far here
 //   light      no daylight: red and green tubes, warm lamps, lanterns, all of it twice on the wet floor
 //   landmark   the great sign that fell on a stall, and the stair behind its grille
@@ -19,20 +19,23 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 export const card: Card = {
   // The enemies' floors are felt with this card (src/zone/city/bake.ts): whoever changes `box`, `covers`, `gone` or `unpainted` has them felt again
   open: true, id: 'night-market', number: 14, name: 'Night Market',
-  box: box(-21, 22, 224.5, 249.8, 82, 105),
+  box: box(-32, 34, 224.5, 249.8, 82, 149),
   // the hall with its passages, and the stair in its open bay up to the square: its columns and beams stay the city's
-  walk: [box(-21, 19.6, 225, 232, 82, 105), box(10.9, 21, 225, 250.6, 82.8, 94)],
+  walk: [box(-31, 33, 225, 236, 82, 148.4), box(10.9, 21, 225, 250.6, 82.8, 94)],
   // (the first as far as behind the east wall, which is 1.2 m thick; the second is the row of pillars, which go up into the square's floor;
   // the fourth is the stair's well with the homes round it, the fifth the stair itself, whose rails stand up
   // over the deck, the last what juts into the light well under this floor)
-  covers: [box(-30.6, 12.4, 224, 249.2, 82, 105), box(0.2, 1.8, 225.9, 249.99, 83, 105), box(10.9, 22, 224, 249.2, 94.2, 105), box(10.9, 30.6, 224, 249.2, 82, 95.6), box(10.9, 20.9, 225.9, 251.3, 85.5, 92.5), box(-10.6, 12.6, 205, 226.5, 102, 126)],
-  // the plain stalls and shelves on this floor: ours stand elsewhere
-  gone: [box(-8.5, 10.5, 225.98, 231, 82.6, 104.2), box(-21, -8.5, 225.98, 231, 87, 101), box(10.9, 20, 225.98, 231, 97, 101)],
-  // (the last two: the shelves of the plain halls behind the closed ends of the passages)
-  unpainted: [box(-21, 20, 225.98, 232, 82.6, 105), box(-28.4, -21, 225.98, 232, 82.6, 105), box(20, 27.2, 225.98, 232, 82.6, 95.6)],
+  covers: [box(-9.8, 12.4, 224, 249.2, 82, 105), box(0.2, 1.8, 225.9, 249.99, 83, 105), box(10.9, 22, 224, 249.2, 94.2, 105), box(10.9, 30.6, 224, 249.2, 82, 95.6), box(10.9, 20.9, 225.9, 251.3, 85.5, 92.5), box(-10.6, 12.6, 205, 226.5, 102, 126)],
+  // Gone from the whole storey: its plain stalls, kiosks and shelves; the eight inner walls that made four closed halls of it; and what stood on the bridge in the south
+  gone: [box(-30.4, 10.35, 225.98, 233, 82.6, 145.4), box(10.35, 32.6, 225.98, 233, 94.6, 145.4), box(21.4, 32.6, 225.98, 233, 82.6, 94.7), box(-8.3, 0.4, 225.98, 231.9, 133.9, 148.7),
+    ...[[-30.4, -8.3], [10.3, 32.5]].flatMap(([a, c]) => [104, 124].map((z) => box(a!, c!, 225.98, 249.05, z - 0.85, z + 0.85))), ...[-9, 11].flatMap((x) => [[82.6, 104.2], [123.8, 145.6]].map(([a, c]) => box(x - 0.85, x + 0.85, 225.98, 249.05, a!, c!)))],
+  // The mountain reached 17 m into this storey, in from the south: it ends at the floor's edge now, and the tunnel in it begins there
+  rooms: [{ c: [1, 237.2, 133.2], half: [32, 12, 13.2], yaw: 0 }],
+  // (and what was painted on the kiosks' roofs, up to the square's lower gallery: it would hang in the air)
+  unpainted: [box(-30.6, 32.7, 225.98, 233, 82.5, 145.6), box(-30.6, 10, 232.9, 242, 94.4, 145.6), box(10, 32.7, 232.9, 242, 94.4, 145.6)],
   // From most of the square's deck one sees nothing of the hall, tried with the lens at 77 places: only in its north, where the deck ends, and by the
   // stair's hole. (A net lies over the square's opening. When that goes, this has to be looked at again.) On the roofs, higher up, it is drawn
-  unseen: [box(-34, 36, 250.2, 253.4, 99, 158), box(-34, 4, 250.2, 253.4, 91.5, 103)],
+  unseen: [box(-34, 36, 250.2, 253.4, 99, 158), box(-34, 4, 250.2, 253.4, 91.5, 103), /* the street behind the southern gate, up to its roofs: the gate house stands between */ box(-8.6, 10.6, 250.2, 263, 155, 247)],
   ways: [
     // (the square's card has the same door from its side)
     { at: { x: 13.6, y: 250, z: 90.7 }, facing: -Math.PI / 2, wide: 3.2, high: 3.4, to: 'dragon-gate' },
