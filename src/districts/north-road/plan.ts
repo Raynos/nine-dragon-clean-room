@@ -1,11 +1,11 @@
 // The western cliff's piece of the north road, as a list out of which ../quarter.ts makes it; the wall, the gateway and the floors are road.ts's.
 import type { Quarter } from '../quarter';
 import { edgeOf, gateway, gatePosts, HALF, named, planOf, seeded, put, walled, wallSolids, Y, type Run } from './road';
-import { GAPS, M, SOUP, STALLS, WAY } from './where';
+import { GAPS, M, SOUP, STALLS, WAY, YARD } from './where';
 
 const p = (along: number, across: number, turn = 0) => put(M, along, across, turn), thing = named(M), good = seeded(M);
-/** the low wall at the rock's side, with the opening to the stairs */
-export const WALL: readonly Run[] = [...edgeOf(M, -HALF, 0, GAPS.rock[0]), ...edgeOf(M, -HALF, GAPS.rock[1], M.LONG)];
+/** the low wall at the rock's side, with the openings to the lunch line's yard and to the stairs */
+export const WALL: readonly Run[] = [...[0, ...YARD.map((q) => q[1])].flatMap((from, i) => edgeOf(M, -HALF, from, YARD[i]?.[0] ?? GAPS.rock[0])), ...edgeOf(M, -HALF, GAPS.rock[1], M.LONG)];
 /** the board over the road, and how wide it stands */ const GATE = [p(9, 0, 90), 8.5] as const;
 const line = (along: number, up = 4.3): Quarter['lines'][number] => { const [a, b] = p(along, -3.6), [c, d] = p(along, 3.6); return [a, b, c, d, up]; };
 export const QUARTER: Quarter = {
