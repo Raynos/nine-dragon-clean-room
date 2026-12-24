@@ -16,6 +16,15 @@ export function railing(a: Flat, b: Flat, y0: number, y1: number, inside: Flat, 
     const e = upright(p, q, lo + RAIL, hi + RAIL + holds, .02), yaw = 2 * Math.atan2(e.rot.y, e.rot.w); return [wall, { ...e, edge: (e.x - inside[0]) * Math.sin(yaw) + (e.z - inside[1]) * Math.cos(yaw) > 0 ? 1 : -1 }];
   }).flat();
 }
+type V3 = readonly [x: number, y: number, z: number];
+/** m: so high a railing's body goes over the steps of a flight. They drop away under whoever runs down them, and at the drawn height he comes over it */
+const SLOPES = 1.4, /** and a level one's */ LEVEL = 1.1;
+/** One long body for a straight railing as it is drawn, level or climbing, from a to b on the floor under it; its ends are upright. (A box turned with the slope leaves a hole at its foot.) No unseen edge over it: whoever leaps over it, leaps */
+export function bar(a: V3, b: V3, high = Math.abs(a[1] - b[1]) < .1 ? LEVEL : SLOPES, thin = .04): Solid {
+  const x = (a[0] + b[0]) / 2, y = (a[1] + b[1] + high) / 2, z = (a[2] + b[2]) / 2, long = Math.hypot(b[0] - a[0], b[2] - a[2]), nx = -(b[2] - a[2]) / long * thin, nz = (b[0] - a[0]) / long * thin;
+  const hull = [a, b].flatMap((q) => [0, high].flatMap((up) => [-1, 1].flatMap((side) => [q[0] + nx * side - x, q[1] + up - y, q[2] + nz * side - z])));
+  return { tone: 'wall', x, y, z, hx: Math.abs(b[0] - a[0]) / 2 + Math.abs(nx), hy: (Math.abs(b[1] - a[1]) + high) / 2, hz: Math.abs(b[2] - a[2]) / 2 + Math.abs(nz), hull };
+}
 /** what bears him on a flight `half` to each side of its middle */
 export function slope({ x, from, to, y0, y1 }: Flight, half: number, thick = .16): Solid {
   const run = Math.abs(to - from), long = Math.hypot(run, y1 - y0), a = Math.atan2(y1 - y0, run) * (to > from ? -1 : 1) / 2; return { tone: 'floor', x, y: (y0 + y1) / 2 - thick / 2 * long / run, z: (from + to) / 2, hx: half, hy: thick / 2, hz: long / 2, rot: { x: Math.sin(a), y: 0, z: 0, w: Math.cos(a) } };

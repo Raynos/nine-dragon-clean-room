@@ -1,6 +1,7 @@
 // The stair from the market's halls up to Dragon Gate Square, 24 m in eight flights, for the city: it lies on the city's own steps and landings
 // (docs/research/v2-for-real/big/tools/city/startstair.py), which bear him and are not drawn. Open to the gorge in the north, homes in the south, the kitchens' street behind the wall in the east (floor.ts). In the hall's metres.
-import type { BoxCol } from '../core/physics';
+import type { Solid } from '../core/place';
+import { bar } from '../zone/city/railing';
 import { dice } from '../look/stand/street';
 import type { Lamp, Paint, Shape, V3 } from '../look/parts/shape';
 import type { Block } from '../look/kit/block';
@@ -26,13 +27,7 @@ export function railings(down = false): (readonly [V3, V3])[] {
   if (down) { const [x0, z0, x1, z1] = HOLE; for (const z of [z0, z1]) out.push([[x0, 0, z], [x1, 0, z]]); out.push([[x1, 0, z0], [x1, 0, z1]]); }
   return out;
 }
-/** m: how high they hold him over the floor, as high as they are drawn; over the steps, which drop away under whoever runs down them: a hand more, or he comes over it; and half their thickness */ const HOLDS = 1.06, SLOPES = 1.4, THIN = 0.04;
-/** one long body for each. Along z they are level; along x they climb with their flight, their ends upright (a box turned with the slope left a hole at each foot, and he fell through it) */
-export const railingSolids = (down = false): BoxCol[] => railings(down).map(([a, b]) => {
-  const high = a[1] === b[1] ? HOLDS : SLOPES, x = (a[0] + b[0]) / 2, y = (a[1] + b[1] + high) / 2, z = (a[2] + b[2]) / 2; if (a[2] !== b[2]) return { x, y, z, hx: THIN, hy: HOLDS / 2, hz: Math.abs(b[2] - a[2]) / 2 };
-  const all = { x, y, z, hx: Math.abs(b[0] - a[0]) / 2, hy: (Math.abs(b[1] - a[1]) + high) / 2, hz: THIN };
-  return a[1] === b[1] ? all : { ...all, hull: [a, b].flatMap((q) => [0, high].flatMap((up) => [-THIN, THIN].flatMap((side) => [q[0] - x, q[1] + up - y, side]))) };
-});
+export const railingSolids = (down = false): Solid[] => railings(down).map(([a, b]) => bar(a, b));
 /** two posts and a lintel with two lanterns, at its foot, so high that the lens goes under them. (The one at its head is the square's, with all that stands on the deck) */
 function gate(s: Shape): void {
   for (const z of [-1.95, 1.95]) s.box([WEST + 0.05, 0, z - 0.14], [WEST + 0.33, 4.24, z + 0.14], RED, { bevel: 0.03 });

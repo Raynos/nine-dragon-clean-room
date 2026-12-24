@@ -7,6 +7,7 @@ import type { Block } from '../../look/kit/block';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { turned } from '../../look/things/make';
+import { bar } from '../../zone/city/railing';
 import { FLOOR, WELL } from './plan';
 
 const [X0, X1, Z0, Z1] = WELL, MX = (X0 + X1) / 2, MZ = (Z0 + Z1) / 2;
@@ -94,7 +95,11 @@ export function openingStops(): Solid[] {
   const upper = GALLERIES[0], a = IN - .14, west = (z0: number, z1: number): Solid => box(X0 + a, X0 + IN, upper, upper + 1.05, z0, z1, 'wall'), north = (x0: number, x1: number): Solid => box(x0, x1, upper, upper + 1.05, Z0 + a, Z0 + IN, 'wall'), whole = rail(upper);
   return [...ring(DEEP, 0, HOMES, BEAM[0], 'wall'), ...GALLERIES.flatMap((y) => ring(0, IN, y - .2, y, 'floor')), ...rail(GALLERIES[1]).slice(1), ...[[Z0 + a, GAPS.low[0]], [GAPS.low[1], Z1 - a]].map(([z0, z1]) => box(X0 + a, X0 + IN, GALLERIES[1], GALLERIES[1] + 1.05, z0!, z1!, 'wall')),
     west(GAPS.west[1], Z1 - a), whole[1]!, north(GAPS.north[1], X1 - IN), whole[3]!, ...EDGES.map(([x0, z0, x1, z1, y]) => box(x0 - .04, x1 + .04, y, y + 1.05, z0 - .04, z1 + .04, 'wall')),
-    ...LANDINGS.map(([x0, x1, y, z0, z1]) => box(x0, x1, y - .12, y, z0, z1, 'floor')), ...STEPS.treads.map(([x0, x1, y]) => box(x0, x1, BEAM[1], y, ...STEPS.z, 'floor')), ...STAIRS.map(ramp)];
+    ...LANDINGS.map(([x0, x1, y, z0, z1]) => box(x0, x1, y - .12, y, z0, z1, 'floor')), ...STEPS.treads.map(([x0, x1, y]) => box(x0, x1, BEAM[1], y, ...STEPS.z, 'floor')), ...STAIRS.map(ramp), ...STAIRS.flatMap(sides)];
+}
+/** the railings on both sides of a stair, where they are drawn. (They were only drawn: from the upper one he fell 11 m to the market's floor) */
+function sides({ from: [ax, ay, az], to: [bx, by, bz] }: (typeof STAIRS)[number]): Solid[] {
+  const long = Math.hypot(bx - ax, bz - az), nx = -(bz - az) / long * BROAD / 2, nz = (bx - ax) / long * BROAD / 2; return [-1, 1].map((e) => bar([ax + nx * e, ay, az + nz * e], [bx + nx * e, by, bz + nz * e]));
 }
 /** a stair is a smooth slope to his feet, its upper side through the edges of the treads */
 function ramp({ from, to }: (typeof STAIRS)[number]): Solid {

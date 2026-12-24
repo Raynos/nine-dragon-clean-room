@@ -1,10 +1,10 @@
 // The footbridge over the track, up at East Cliff's platform. From the platform's south end an iron stair goes up along the tiled pillars, outside them, with the city
 // on its left hand; then planks go over the line, 3 m over the roofs of the trains. In the railing towards the city there is a gap where the menders let their
 // ladders down, shut by a little gate (gate.ts): through it one can drop on whatever goes by below (mission 2). Its feet stand on the two portals under the line.
-import type { BoxCol } from '../../core/physics';
 import type { Solid } from '../../core/place';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { BARE, BLACK, can, DARK, painted, plain, turned } from '../../look/things/make';
+import { bar } from '../../zone/city/railing';
 
 /** its middle and half its width (x); the platform's floor, the planks, the ends of the deck (z), and where the stair's foot is */
 export const BRIDGE = { x: 187, half: .75, foot: 279.12, deck: 285, z0: -7.1, z1: 5.47, stair: 15.2 } as const;
@@ -61,7 +61,8 @@ const between = (x0: number, x1: number, y0: number, y1: number, z0: number, z1:
 export function bridgeSolids(): Solid[] {
   const w = X - W, e = X + W, T = .05, UP = 1.15, all: Solid[] = [between(LAND.x0, LAND.x1, F - .12, F, LAND.z0, LAND.z1), between(w, e, D - .3, D, Z0, Z1)], wall = (x0: number, x1: number, y: number, z0: number, z1: number): number => all.push({ ...between(x0, x1, y, y + UP, z0, z1), tone: 'wall' });
   for (let i = 0; i < STEPS; i++) all.push(between(w, e, F + RISE * (i + 1) - .3, F + RISE * (i + 1), S - RUN * (i + 1) - .02, S - RUN * i));
-  const lean = Math.atan2(D - F, S - Z1), rot: BoxCol['rot'] = { x: Math.sin(lean / 2), y: 0, z: 0, w: Math.cos(lean / 2) }; for (const x of [w - T, e + T]) all.push({ x, y: (F + D) / 2 + UP / 2 + .1, z: (S + Z1) / 2, hx: T, hy: UP / 2 * Math.cos(lean), hz: Math.hypot(D - F, S - Z1) / 2, rot, tone: 'wall' });
+  // (upright at their ends: turned with the stair they left a hole at its foot)
+  for (const x of [w - T, e + T]) all.push(bar([x, F, S], [x, D, Z1], undefined, T));
   wall(e, e + 2 * T, D, Z0, Z1); wall(w - 2 * T, w, D, Z0, GAP.z - GAP.half); wall(w - 2 * T, w, D, GAP.z + GAP.half, Z1); wall(w, e, D, Z0 - 2 * T, Z0);
   wall(LAND.x0 - 2 * T, LAND.x0, F, LAND.z0, LAND.z1); wall(LAND.x0, LAND.x1, F, LAND.z1, LAND.z1 + 2 * T); wall(e, LAND.x1, F, LAND.z0 - 2 * T, LAND.z0);
   for (const [a, b] of EDGE.runs) wall(EDGE.x - T, EDGE.x + T, F, a, b);
