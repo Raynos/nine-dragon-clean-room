@@ -1,7 +1,7 @@
 // The north road (W16) by keys, for somebody of level 3: from Kitchen Line along the western cliff, over the dam past the valve house, along the eastern cliff to the public stair at Station Road,
 // and the whole way back; the men who take a spoonful of every bowl, and their contract, and once he loses to them; the bowl for Auntie Bik; soup on the dam; and the railing, both low walls and the two openings to the stairs in the gorge.
 
-export const save = 'after-mission-6', as = { level: 3, coins: 600 }, opens = ['north-road', 'north-dam', 'north-road-east'];
+export const save = 'after-mission-6', as = { level: 3, coins: 600 };
 const Y = 250.12, GANG = 'north-dam.toll', back = (way) => [...way].reverse();
 const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 const WEST = [[-133, -63.6], [-124.3, -70.9], [-111.5, -83.3], [-101.7, -97.8], [-100.4, -113.6], [-106.3, -129.5], [-110.6, -149.6], [-106.7, -169.6], [-100.5, -189], [-100.6, -204]];
