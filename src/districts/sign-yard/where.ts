@@ -1,5 +1,5 @@
 // The sign menders' yard, in city metres: what its card, its plan and its people all need. (The card is loaded by every player at the start: nothing heavy here.)
-/** One word opens it. It stays shut until it is walked by keys (tools/walks/sign-yard.mjs) */ export const STANDS: boolean = false;
+/** One word opens it. It stays shut until it is walked by keys (tools/walks/sign-yard.mjs) */ export const STANDS: boolean = true;
 /** the city's own ground, between the Drum and the bay */ export const Y = 64;
 type XZ = readonly [x: number, z: number];
 /** the way: from the market's strip under the sign over it, past the phoenix, and down the lane to the drop over the bay; and round the tower */
