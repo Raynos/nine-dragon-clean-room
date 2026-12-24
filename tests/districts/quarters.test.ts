@@ -7,6 +7,12 @@ import { people as birdPeople } from '../../src/districts/bird-market/people';
 import * as bird from '../../src/districts/bird-market/plan';
 import * as birdShapes from '../../src/districts/bird-market/shapes';
 import { zone as birdZone } from '../../src/districts/bird-market/zone';
+import { card as bankCard } from '../../src/districts/black-streets-west/card';
+import { people as bankPeople } from '../../src/districts/black-streets-west/people';
+import * as bank from '../../src/districts/black-streets-west/plan';
+import * as bankShapes from '../../src/districts/black-streets-west/shapes';
+import { west } from '../../src/districts/black-streets-west/where';
+import { zone as bankZone } from '../../src/districts/black-streets-west/zone';
 import { card as endCard } from '../../src/districts/station-road-end/card';
 import { people as endPeople } from '../../src/districts/station-road-end/people';
 import * as end from '../../src/districts/station-road-end/plan';
@@ -76,6 +82,7 @@ const PARTS = [
   { card: walkCard, people: walkPeople, zone: walkZone, q: walk.QUARTER, made: walkShapes, ways: [{ wide: 3, along: [[194.4, 169], [196.6, 164], [196.6, 156], [195, 149.6], [192.8, 145.6]] }, { wide: 2.8, along: [[191.2, 123], [190.4, 116], [187.6, 109], [184.6, 102.4], [181.6, 96], [181.2, 89], [182, 83], [183.6, 78], [183.6, 74]] }] as { wide: number; along: XZ[] }[] },
   { card: yardCard, people: yardPeople, zone: yardZone, q: yard.QUARTER, made: yardShapes, ways: [{ wide: 2.4, along: [[135.7, -9.6], [135.2, -4], [134.8, 2]] }, { wide: 1.9, along: [[134.8, 1.6], [135.5, 4.6], [135.2, 7.8], [133.2, 11.4]] }, { wide: 2.4, along: [[132.4, 14], [132.8, 19]] }] as { wide: number; along: XZ[] }[] },
   { card: birdCard, people: birdPeople, zone: birdZone, q: bird.QUARTER, made: birdShapes, ways: [{ wide: 4.4, along: [[192.6, 184], [193, 191]] }, { wide: 4.4, along: [[193, 191], [193, 205]] }, { wide: 3, along: [[192, 207], [192, 217]] }, { wide: 5, along: [[193.6, 221.5], [193.8, 235]] }, { wide: 2.5, along: [[200, 191], [200, 198]] }, { wide: 2.6, along: [[199.8, 204], [200.6, 219], [200.8, 235]] }] as { wide: number; along: XZ[] }[] },
+  { card: bankCard, people: bankPeople, zone: bankZone, q: bank.QUARTER, made: bankShapes, ways: [{ wide: 2.2, along: [west(5, 1, 3), west(5, 5, 4.4), west(6, .5, 4.4), west(6, 5, 3)] }, { wide: 2.7, along: [west(6, 5, 3), west(7, 3, 3), west(8, 3, 3), west(9, 3, 3)] }, { wide: 1.8, along: [west(10, 5.4, .3), west(11, 1, .1), west(11, 5, 0), west(12, 2, 0)] }, { wide: 2.1, along: [west(12, 6.6, .8), west(13, 3, .9), west(13, 8, .9), west(14, 4, 3)] }, { wide: 2, along: [[-66, 119.5], [-57.2, 119.5]] }] },
 ];
 const yawOf = (b: Solid): number => (b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0);
 const within = (b: Solid, x: number, z: number, more = 0): boolean => { const yaw = yawOf(b), dx = x - b.x, dz = z - b.z; return Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) <= b.hx + more && Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw)) <= b.hz + more; };

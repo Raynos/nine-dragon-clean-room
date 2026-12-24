@@ -32,7 +32,7 @@ export function beside(rim: readonly XZ[], other: Side, z0: number, z1: number, 
 /** the end of a row of houses: from its left to its right as one sees it, its roof, and the board on it */
 export interface End { left: XZ; right: XZ; top: number; sign: string }
 export interface Quarter {
-  plan: StreetPlan; /** the paving's height */ y: number; ground: readonly Piece[];
+  plan: StreetPlan; /** the paving's height */ y: number; ground: readonly Piece[]; /** more floor of that height which `more` draws itself: decks of wood */ bare?: readonly Piece[];
   /** the rail at the drop, each run from its left to its right end as one sees it from the paving */ rails: readonly (readonly [ax: number, az: number, bx: number, bz: number])[];
   ends: readonly End[]; /** posts: x, z, and where the arm points */ lamps: readonly (readonly [x: number, z: number, turn: number])[];
   /** paper lanterns from wall to wall, and how high over the paving */ lines: readonly (readonly [ax: number, az: number, bx: number, bz: number, up: number])[];
@@ -73,7 +73,7 @@ export function quarter(q: Quarter): { edge: Drop; stood(): Solid[]; ground(): S
     ...q.goods.map(([part, x, z, turn]) => stands(PARTS[part].size, x, z, turn, part.startsWith('stall') ? PARTS.stall.size[1] / 2 : 0)), ...q.benches.map(([x, z, turn]) => stands(WEST_MARKET['market-bench'].size, x, z, turn)), ...q.things.map(([name, x, z, turn]) => stands(WEST_MARKET[name].size, x, z, turn)),
     ...q.lamps.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + 1.6, z, hx: .12, hy: 1.6, hz: .12 })), ...q.also?.() ?? [],
   ];
-  const ground = (): Solid[] => [...floorsOf(q.ground, Y), ...edge.solids(), ...stood()];
+  const ground = (): Solid[] => [...floorsOf(q.ground, Y), ...floorsOf(q.bare ?? [], Y), ...edge.solids(), ...stood()];
   const shapes: Shapes = () => {
     const { look, solids, lamps, prints } = streetShapes(q.plan, (b) => {
       const s = b.walls; edge.kerb(s); q.more?.(b); q.ends.forEach((e, i) => { end(b, e, Y, i); }); for (const [x, z, turn] of q.lamps) s.at([x, Y, z], turn, () => yardLamp(s));

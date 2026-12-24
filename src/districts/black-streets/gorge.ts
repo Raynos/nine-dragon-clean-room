@@ -147,8 +147,8 @@ export const PANELS: readonly Panel[] = (() => {
 })();
 export interface Glass { at: V3; /** rad */ turn: number }
 const DEEP = 0.24;
-/** Seven windows in the piers over there, from upstream down: they light when all forty burn on this side */
-export const ACROSS: readonly Glass[] = [6, 7, 8, 9, 10, 11, 12].map((n, i) => { const f = BANKS[1]!.frames[n - gorge.first.west]!; return { at: put(f, i % 3 === 1 ? -0.7 : 0.6, DEEP - 0.99, tops[1 + (i % 2)]! + 1.7), turn: f[2] * RAD }; });
+/** Seven windows in the piers over there, from upstream down, above the street of shops: they light when all forty burn on this side */
+export const ACROSS: readonly Glass[] = [6, 7, 8, 9, 10, 11, 12].map((n, i) => { const f = BANKS[1]!.frames[n - gorge.first.west]!; return { at: put(f, i % 3 === 1 ? -0.7 : 0.6, DEEP - 0.99, tops[2 + (i % 2)]! + 1.7), turn: f[2] * RAD }; });
 /** and seven more, where somebody has a lamp burning anyway: five in the piers, three of them far down the river, and two in the wall upstream */
 export const HOME_LIGHTS: readonly Glass[] = [...([[7, 0.4, 22.9], [10, -0.6, 14.4], [16, 0.5, 14.3], [18, -0.5, 19.7], [20, 0.3, 14.3]] as const).map(([n, x, y]): Glass => { const f = BANKS[1]!.frames[n - gorge.first.west]!; return { at: put(f, x, DEEP - 0.99, y), turn: f[2] * RAD }; }), ...([[18.2, 63.4], [25.3, 70.5]] as const).map(([y, z]): Glass => ({ at: [OUT(z) + DEEP + 0.02, y, z], turn: Math.PI / 2 }))];
 /** their frames and bars. The glass is drawn in lamps.ts */

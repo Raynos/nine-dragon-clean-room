@@ -5,6 +5,8 @@ import type { Green } from '../../look/green/green';
 import { line } from '../../look/green/washing';
 import { CLIMB, ROWS, climbSolids } from './climb';
 import { NEST, nestSolids } from './nest';
+import { card as bank } from '../black-streets-west/card';
+import { BRIDGE } from '../black-streets-west/where';
 import { patch } from './homes';
 import { rail } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
@@ -44,7 +46,11 @@ export function decks(s: Shape): void {
 /** the railings: iron along the street, and round both decks */
 export function railings(s: Shape): V3[][] {
   const lines: V3[][] = RAILS.map(([[n, x], [m, y]]) => [city(n, x, EDGE - 0.06), ...(m > n ? [...(x < 6 ? [city(n, 6, EDGE - 0.06)] : []), /* (round the corner of the paving, or it cuts the lane before the pier to 1.1 m) */ city(m, -PIER, EDGE - 0.06)] : []), city(m, y, EDGE - 0.06)]);
-  for (const deck of DECKS) { const q = sections(deck), first = q[0]!, last = q[q.length - 1]!; lines.push([first.a, mix(first.d, first.a, 0.02), ...q.slice(1).map((v) => mix(v.d, v.a, 0.02)), mix(last.c, last.b, 0.02), last.b]); }
+  DECKS.forEach((deck, k) => {
+    const q = sections(deck), first = q[0]!, last = q[q.length - 1]!, rest = [...q.slice(1).map((v) => mix(v.d, v.a, 0.02)), mix(last.c, last.b, 0.02), last.b], from = mix(first.d, first.a, 0.02);
+    // (the second deck is open where the bridge to the west bank begins)
+    if (k === 1 && bank.open) { const at = (z: number): V3 => mix(from, rest[0]!, (z - from[2]) / (rest[0]![2] - from[2])); lines.push([first.a, from, at(BRIDGE.z0)], [at(BRIDGE.z1), ...rest]); } else lines.push([first.a, from, ...rest]);
+  });
   for (const l of lines) rail(s, l, { high: 1.05, every: 1.6, paint: { scan: 'metal-flaking', tint: [1.7, 0.75, 0.55], wet: 0.9, grime: 0.3 } }); return lines;
 }
 /** the box beside the trader's table, with the cold lamp on it (left.ts) */
@@ -54,10 +60,12 @@ export function crate(s: Shape): void {
 }
 /** where work hangs: a board on two legs at the end of the second deck, with papers on it. (What is asked for stands on the screen: nothing can be read here) */
 export function notices(s: Shape): void {
-  s.at(city(11, 0.9, 3.05, 0), turnOf(11) + 180, () => {
-    for (const x of [-0.62, 0.62]) s.box([x - 0.035, 0, -0.035], [x + 0.035, 1.95, 0.035], BEAM, { bevel: 0.006 }); for (let i = 0; i < 4; i++) s.box([-0.72, 0.98 + i * 0.22, 0.03], [0.72, 1.19 + i * 0.22, 0.055], { ...WOOD, tint: [0.8 - (i % 2) * 0.14, 0.62 - (i % 2) * 0.1, 0.45 - (i % 2) * 0.08] }, { bevel: 0.004 });
-    ([[-0.46, 1.42, 0.26, 0.36, 4], [-0.12, 1.36, 0.3, 0.42, -3], [0.24, 1.5, 0.22, 0.3, 6], [0.5, 1.34, 0.24, 0.34, -5], [0.2, 1.14, 0.26, 0.2, 2]] as const).forEach(([x, y, w, h, lean], i) => { const a = lean * Math.PI / 180, q = (u: number, v: number, out: number): V3 => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a), 0.06 + i * 0.001 + out]; s.quad(q(-w / 2, -h / 2, 0.02), q(w / 2, -h / 2, 0.008), q(w / 2, h / 2, 0), q(-w / 2, h / 2, 0), { scan: 'concrete-plain', tint: [1.5 - i * 0.1, 1.32 - i * 0.1, 1 - i * 0.1], grime: 0.3 }, { normal: [0, 0, 1] }); });
-  });
+  s.at(city(11, 0.9, 3.05, 0), turnOf(11) + 180, () => { papers(s); });
+}
+/** the board itself, its front to +z. (Another hangs on the west bank) */
+export function papers(s: Shape): void {
+  for (const x of [-0.62, 0.62]) s.box([x - 0.035, 0, -0.035], [x + 0.035, 1.95, 0.035], BEAM, { bevel: 0.006 }); for (let i = 0; i < 4; i++) s.box([-0.72, 0.98 + i * 0.22, 0.03], [0.72, 1.19 + i * 0.22, 0.055], { ...WOOD, tint: [0.8 - (i % 2) * 0.14, 0.62 - (i % 2) * 0.1, 0.45 - (i % 2) * 0.08] }, { bevel: 0.004 });
+  ([[-0.46, 1.42, 0.26, 0.36, 4], [-0.12, 1.36, 0.3, 0.42, -3], [0.24, 1.5, 0.22, 0.3, 6], [0.5, 1.34, 0.24, 0.34, -5], [0.2, 1.14, 0.26, 0.2, 2]] as const).forEach(([x, y, w, h, lean], i) => { const a = lean * Math.PI / 180, q = (u: number, v: number, out: number): V3 => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a), 0.06 + i * 0.001 + out]; s.quad(q(-w / 2, -h / 2, 0.02), q(w / 2, -h / 2, 0.008), q(w / 2, h / 2, 0), q(-w / 2, h / 2, 0), { scan: 'concrete-plain', tint: [1.5 - i * 0.1, 1.32 - i * 0.1, 1 - i * 0.1], grime: 0.3 }, { normal: [0, 0, 1] }); });
 }
 /** Behind the cook: a shelf out of two crates and a board with his bowls on it, and over it, between two posts, the sign: a bowl with its steam, so that nobody has to read */
 export function kitchen(s: Shape): void {
@@ -139,7 +147,7 @@ export function solidsOf(): { ground: Solid[]; light: Yawed[] } {
   const lines: V3[][] = []; const none = { tube() {}, box() {}, quad() {}, at(_: V3, __: number, draw: () => void) { draw(); } } as unknown as Shape; lines.push(...railings(none));
   // (12 m high, over the railing unseen: it holds whoever jumps at it running, and its top is out of his reach, or he would hang there by nothing. The gates as well)
   const wall = (a: V3, b: V3, high: number = HOLDS): Yawed => { const { mid, long, turn } = between(a, b); return yawed(up(mid, high / 2), turn, [long / 2 + 0.03, high / 2, 0.05]); };
-  /* (round the deck under the nest higher than that: whoever leapt down from there caught its top, and hung over the river by nothing) */ const rails = [...lines.flatMap((l, k) => l.slice(1).map((b, i) => wall(l[i]!, b, k === lines.length - 1 ? NEST + 8 : HOLDS))), ...SHUT.map(([a, b]) => wall(a, b, a[1] > FLOOR ? UPPER.high : 7.4)), ...(CLIMB ? climbSolids().walls : []), ...(ABOVE ? boarded(none) : []).flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b, UPPER.high)))];
+  /* (round the deck under the nest higher than that: whoever leapt down from there caught its top, and hung over the river by nothing) */ const rails = [...lines.flatMap((l, k) => l.slice(1).map((b, i) => wall(l[i]!, b, k >= lines.length - (bank.open ? 2 : 1) ? NEST + 8 : HOLDS))), ...SHUT.map(([a, b]) => wall(a, b, a[1] > FLOOR ? UPPER.high : 7.4)), ...(CLIMB ? climbSolids().walls : []), ...(ABOVE ? boarded(none) : []).flatMap((l) => l.slice(1).map((b, i) => wall(l[i]!, b, UPPER.high)))];
   const solid = (tone: 'wall' | 'floor') => ({ yaw, ...q }: Yawed): Solid => ({ ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, tone });
   return { ground: [...fronts.map(solid('wall')), ...nestSolids().map(solid('wall')), ...rails.map(solid('wall')), ...boards.map(solid('floor')), ...[...ends, ...behind, ...rows.map((r) => joint(r.up)), sill(0), sill(QUAY), ...(CLIMB ? [...ROWS.map(joint), /* (the same gap in the bay of the nest, two streets up) */ strip(10, 6.9, NEST), ...climbSolids().floors] : [])].map(solid('floor'))], light: [...fronts, ...boards] };
 }
