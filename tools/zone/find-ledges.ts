@@ -66,6 +66,8 @@ export async function ledgesIn({ cells, nav, walked, columns, own }: City, name:
     // (its middle, and both ends of it: at one end he may get away and at the other not, and then he only has to walk there)
     const by = [...group].sort((a, b) => a.at.x + a.at.z - b.at.x - b.at.z), tries = [...new Set([by[by.length >> 1]!, by[0]!, by.at(-1)!])]; let out: string | null = null;
     for (const t of tries) if ((out = off(place, t.at, t.from, floor))) break;
+    // (a gap so narrow that only a ray gets down there holds nobody: so from the edge itself, as he would fall, and then from where his body comes to lie)
+    if (!out) for (const t of tries) if ((out = off(place, t.at, t.from, floor, true))) break;
     ledges.push({ at: tries[0]!.at, from: tries[0]!.from, size: group.length, out });
   }
   phys.world.free(); return { ledges, edges };
@@ -73,10 +75,10 @@ export async function ledgesIn({ cells, nav, walked, columns, own }: City, name:
 
 const HOW: Readonly<Record<string, readonly (readonly [number, number])[]>> = { walks: [], leaps: [[12, 18]], 'leaps twice': [[12, 18], [32, 38]], 'leaps and holds': [[12, 80]] };
 /** He falls there from a little above, lies still, and then tries: in twelve directions on foot, with one leap, with two, and with the umbrella */
-function off(place: Place, at: Vec, from: Vec, floor: (p: Vec) => boolean): string | null {
-  const start = { x: at.x, y: Math.min(from.y, at.y + 2.5), z: at.z }, h = new Climber(place, start, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; h.roams = true;
-  for (let t = 0; t < 1.4; t += M.tick) { pad.now += M.tick; pad.world(0, 0, look); h.tick(pad, look); place.phys.step(); }
-  const lies = { ...h.pos }; if (Math.hypot(lies.x - at.x, lies.z - at.z) > 2 || lies.y < at.y - 1.5) return 'slides off'; if (h.grounded && floor(lies)) return 'a floor';
+function off(place: Place, at: Vec, from: Vec, floor: (p: Vec) => boolean, whole = false): string | null {
+  const start = { x: at.x, y: whole ? from.y + .3 : Math.min(from.y, at.y + 2.5), z: at.z }, h = new Climber(place, start, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; h.roams = true;
+  for (let t = 0, still = 0; whole ? t < 40 && still < 1.2 : t < 1.4; t += M.tick) { const { y } = h.pos; pad.now += M.tick; pad.world(0, 0, look); h.tick(pad, look); place.phys.step(); still = Math.abs(h.pos.y - y) < .002 ? still + M.tick : 0; }
+  const lies = { ...h.pos }; if (!whole && (Math.hypot(lies.x - at.x, lies.z - at.z) > 2 || lies.y < at.y - 1.5)) return 'slides off'; if (h.dead) return null; if (h.grounded && floor(lies)) return 'a floor';
   for (const [how, press] of Object.entries(HOW)) for (let q = 0; q < 12; q++) {
     const s = Math.sin(q * Math.PI / 6), c = Math.cos(q * Math.PI / 6), h = new Climber(place, { ...lies, y: lies.y + .05 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(s, c) + Math.PI, pitch: 0 }; h.roams = true;
     for (let n = 0; n * M.tick < 5; n++) {
