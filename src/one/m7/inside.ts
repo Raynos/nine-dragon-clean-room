@@ -10,7 +10,7 @@ import { hash2 } from '../../core/rng';
 import type { PieceSpec } from '../../kit/apart';
 import { ApartView } from '../../kit/apart-view';
 import type { Scene } from '../../kit/bout';
-import { BACK, DOOR, DRAIN, Heap, heap, IN, LOW, W, X0, X1, yard } from '../../kit/bouts/heap';
+import { BACK, DOOR, DRAIN, FORKS, type Fork, Heap, heap, IN, LOW, W, X0, X1, yard } from '../../kit/bouts/heap';
 import { block } from '../../kit/grey';
 import { type Paint, Shape, type V3 } from '../../look/parts/shape';
 import { as } from '../../zone/stories/as';
@@ -40,13 +40,14 @@ function floor(s: Shape, p: PieceSpec): void {
   for (let k = 0; k < n; k++) { const e = 0.05 * hash2(seed, k), f = 0.05 * hash2(seed + 5, k); s.box([a[0] - e, a[1], a[2] + k * step], [b[0] + f, b[1], a[2] + (k + 1) * step], RAW, { top: !p.keeps && k % 2 ? PLANK : top }); }
 }
 
+/** over the lower passage, where it begins. (So thick that no hand reaches over it: behind a thin one he had the roof's edge, and hung there for ever) */ export const LID = block(X1 - 6.35, X1 - 3.35, LOW + 2.15, IN + 2.7, W, BACK + W + 0.3);
 /** The whole of it, in the kit's own metres: drawn into `s`, its moving parts, and what is solid beside what the kit brings itself */
 function drawInside(s: Shape): { movers: Part[]; solids: Solid[] } {
   const [{ pieces, frame = [] }] = heap(), movers: Part[] = [], y = yard();
   // (behind him it is dark, and he does not go back up)
   const shut = block(-0.4, 0, IN - 1, IN + 6, -W, W), solids: Solid[] = [...y.solids, shut]; s.box(lo(shut), hi(shut), BLACK);
   // (at the turn the lower passage's roof lay open: who came down on its side stood on top of it, outside of everything, in the dark)
-  const lid = block(X1 - 3.65, X1 - 3.35, LOW + 2.15, IN + 2.7, W, BACK + W + 0.3); solids.push(lid); s.box(lo(lid), hi(lid), DARK);
+  const lid = LID; solids.push(lid); s.box(lo(lid), hi(lid), DARK);
   // the passage he has come down, and the sill of the door with what is behind it: rock, and water
   for (const b of y.solids) if (b.y < IN + 4 && b.x > -3 && !b.rot && b.hz < 8) s.box(lo(b), hi(b), b.x < DOOR.x + 1 ? DARK : RAW); for (const b of y.solids) if (b.hz > 8) s.box(lo(b), hi(b), DARK); s.box([DRAIN.x - 2.6, DRAIN.y - 0.4, BACK - 14], [DOOR.x - 0.2, DRAIN.y + 0.3, BACK + 14], BLACK);
   for (const b of frame) {
@@ -149,11 +150,28 @@ const heaps = new WeakMap<Game, Inside>();
 /** At a fork, standing still: he may listen. (How far he is with it fills the button) */
 const listens = (h: Heap): Playing['prompt'] => (h.offer ?? (h.part === 'forks' && h.fork && h.hears < 1 ? { press: 'parry', text: 'Listen', hold: 0.7, far: h.hears } : null));
 
+/** Round what sticks out of the walls of the upper run: the shop's counter and shelves, then the stair's teeth; and to its end */
+const STATIONS: readonly (readonly [x: number, z: number])[] = [[X0 + 1.4, 1.1], [X0 + 2.9, 1.1], [X0 + 4.2, -1.1], [X0 + 5.4, -1.1], [X0 + 8, 0], [X0 + 15.4, -1.1], [X0 + 16.6, -1.1], [X0 + 17.1, 1.1], [X0 + 18.6, 1.1], [X0 + 18.8, -1.1], [X0 + 19.8, -1.1], [X0 + 20.1, 1.1], [X0 + 21.6, 1.1], [X1 - 1.8, 0]];
+/** Where the arrow leads him under the heap: along the house and round its end, not through the rock at the red door. Before a fork it waits for him; which lane it is, it knows when he does: he has
+ *  listened there, or the floor of the other one has gone. In the kit's own metres */
+export function leads(p: Vec, heard: (f: Fork) => boolean): Vec {
+  const up = p.z < W + 0.4 && p.y > LOW + 0.8; if (up && p.x > X1 - 2.6) return { x: X1 - 1.8, y: LOW - 0.8, z: BACK };
+  for (const f of FORKS) {
+    const on = (p.x - f.x) * f.way; if ((f.z === 0) !== up || on > 6.2) continue; if (up && on < -1.2) break; const at = (far: number, side = 0): Vec => ({ x: f.x + f.way * far, y: f.y, z: f.z + side * 1.05 });
+    if (!heard(f)) return at(-1); /* (out of the lane that was none, back past the end of what parts them, and across) */ if ((p.z - f.z) * f.good < 0.4) return on > 0.25 ? at(-0.3, -f.good) : at(-0.1, f.good); return at(Math.min(6.6, Math.max(1.6, on + 2.5)), f.good);
+  }
+  if (!up) return { x: DOOR.x + 4, y: 0, z: BACK }; const [x, z] = STATIONS.find(([q]) => q > p.x + 0.25) ?? STATIONS.at(-1)!; return { x, y: IN - 2, z };
+}
+/** which forks he is done with asking: he has listened, or stands two metres down one of the lanes, or in the hole of the other */
+export function knows(h: Heap, known: Set<Fork>): void {
+  if (h.fork && h.listening) known.add(h.fork); const p = h.s.hero.pos; for (const f of FORKS) { const on = (p.x - f.x) * f.way; if (Math.abs(p.z - f.z) < W && on > 0 && on < 6.4 && p.y > f.y - 2.6 && (p.y < f.y - 0.8 || (on > 2.2 && p.y < f.y + 1 && (p.z - f.z) * f.good > 0))) known.add(f); }
+}
 export const down = (sill: boolean): Beat => ({ game, fresh }) => {
-  const f = Inside.of(game, sill, fresh), h = f.heap;
+  const f = Inside.of(game, sill, fresh), h = f.heap, known = new Set<Fork>(), waits = (): boolean => h.part === 'forks' && !!h.fork && !known.has(h.fork);
   return {
-    get prompt() { return listens(h); }, get count() { return h.count ?? null; }, get shot() { return h.shot; }, get to() { return h.part === 'sill' ? { x: DOOR.x + 1, y: 0, z: DOOR.z } : null; },
-    tick() { h.tick(game.hand); if (h.ended === 'failed') return 'lost'; return (sill ? h.part === 'out' || h.ended === 'done' : h.part === 'sill') ? 'done' : 'on'; },
+    get prompt() { return listens(h); }, get count() { return h.count ?? null; }, get shot() { return h.shot; }, get to() { return h.part === 'sill' ? { x: DOOR.x + 1, y: 0, z: DOOR.z } : h.part === 'in' || h.part === 'forks' ? leads(h.s.hero.pos, (q) => known.has(q)) : null; },
+    /** (at a fork; between them it is the quest's own line) */ get todo() { return waits() ? { text: 'Stand still and listen' } : null; },
+    tick() { h.tick(game.hand); knows(h, known); if (h.ended === 'failed') return 'lost'; return (sill ? h.part === 'out' || h.ended === 'done' : h.part === 'sill') ? 'done' : 'on'; },
     /* (its floors stay under him until he is out of there: `ends`) */ stop() { /* */ },
   } as Playing;
 };
