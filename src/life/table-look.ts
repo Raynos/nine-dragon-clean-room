@@ -1,5 +1,6 @@
 // A table where people play for coins: stools, a lamp over it, a dealer with a cup, and two who play. He sits on the fourth side. Under the cup are three
 // dice, or a heap of beads that is drawn off four at a time.
+import { Afar } from '../one/afar';
 import { turn } from '../core/breath';
 import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../pages/one/types';
@@ -65,12 +66,12 @@ const LIE = [[-0.045, -0.03, 0.4], [0.05, -0.02, -0.7], [0.0, 0.055, 1.3]] as co
 const HEAP = 84, COUNT = 3.2;
 export class TableLook implements Extra {
   readonly group = new THREE.Group(); private readonly folk: Standing[] = []; private readonly dice: THREE.InstancedMesh; private readonly cup = new THREE.Group(); private readonly stakes: THREE.Object3D[] = [];
-  /** 0: the cup stands over the dice; 1: it is off, beside them */ lifted = 1; /** 0 to 1, how hard it is shaken */ shaken = 0; private t = 0; private raised = 1; /** s until its people may sleep */ private wakes = HEADS; private heads: Promise<void> | null = null; private over = false;
+  /** 0: the cup stands over the dice; 1: it is off, beside them */ lifted = 1; /** 0 to 1, how hard it is shaken */ shaken = 0; private t = 0; private raised = 1; /** s until its people may sleep */ private wakes = HEADS; private heads: Promise<void> | null = null; private over = false; private readonly afar: Afar;
   /** he sits there: the others look at the cup, and at him between rounds */ played = false;
   /** at cards: where the dealer's right hand is, in the table's own directions; null: on the cloth before him */ hand: Vec | null = null;
   private readonly beads: THREE.InstancedMesh; private heap = 0; private drawn = 0;
   private constructor(private readonly game: Game, readonly spot: TableAt, private readonly kind: Kind) {
-    const { group } = this; group.name = `a table with ${kind}`; group.position.set(spot.at.x, spot.at.y, spot.at.z); group.rotation.y = spot.turn;
+    this.afar = new Afar(game); const { group } = this; group.name = `a table with ${kind}`; group.position.set(spot.at.x, spot.at.y, spot.at.z); group.rotation.y = spot.turn;
     this.dice = new THREE.InstancedMesh(die(), new THREE.MeshStandardNodeMaterial({ map: pips(), roughness: 0.35 }), LIE.length); this.dice.castShadow = true; this.dice.visible = kind === 'dice'; group.add(this.dice);
     group.add(this.cup);
     const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.155, 0.018, 36), new THREE.MeshStandardNodeMaterial({ color: 0x541712, roughness: 0.4 })); tray.position.set(0, TOP + 0.009, 0); tray.receiveShadow = true; tray.visible = this.cup.visible = kind !== 'cards'; group.add(tray);
@@ -128,7 +129,8 @@ export class TableLook implements Extra {
     return (this.heads ??= (async () => { const all: Promise<void>[] = []; this.wakes = Infinity; for (const [i, s] of this.folk.entries()) { if (this.over) return; const on = headed(s.body, FOLK[i]!.head, false, false); all.push(on); if (this.off > ASLEEP) { await on; await good(); } } await Promise.all(all); this.wakes = HEADS; })());
   }
   draw(dt: number): void {
-    if (!this.heads && this.off < HEADED) void this.wears(); if (this.asleep) return; this.wakes -= dt;
+    if (!this.heads && this.off < HEADED) void this.wears(); let own = 0; for (const [i, s] of this.folk.entries()) if (this.played || (this.heads && this.wakes > 0)) { this.afar.back(s); own++; } else if (!this.afar.takes(`${this.spot.id}/${i}`, s, FOLK[i]!.role)) own++;
+    if (this.asleep || !own) return; this.wakes -= dt;
     this.raised += Math.sign(this.lifted - this.raised) * Math.min(Math.abs(this.lifted - this.raised), dt * 2.6); const k = this.raised, e = k * k * (3 - 2 * k), up = Math.sin(Math.PI * e) * 0.16, j = this.shaken;
     // (off the dice it stands beside the tray, on the dealer's side)
     if (this.kind === 'beads') this.lay();
@@ -137,5 +139,5 @@ export class TableLook implements Extra {
       dealer.st.contact = on ? { weight: 1, right: { ...h, palm: { fingers: [c, -0.25, -w], back: [0, 1, 0] }, curl: 0.55 } } : undefined; }
     for (const s of this.folk) { s.idle = this.played ? null : this.game.camera; s.draw(dt); }
   }
-  stop(): void { this.over = true; for (const s of this.folk) s.stop(); this.group.removeFromParent(); ends(this.group); this.game.extras.delete(this); }
+  stop(): void { this.over = true; this.afar.stop(); for (const s of this.folk) s.stop(); this.group.removeFromParent(); ends(this.group); this.game.extras.delete(this); }
 }

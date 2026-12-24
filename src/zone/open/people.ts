@@ -2,6 +2,7 @@
 // src/zone/people.ts, and `people` of src/districts/<id>/people.ts, fetched when he comes near).
 // A district's people come once all of its look stands there: before that they would sit in the air.
 // They step aside for him, run from a fight and come back when it is over. Near ones are bodies, far ones figures, from the one crowd the place has.
+import { drawsAfar } from '../../one/afar';
 import type { Vec } from '../../core/hook';
 import type { Physics } from '../../core/physics';
 import { hash2 } from '../../core/rng';
@@ -66,7 +67,7 @@ export default {
     };
     /** an umbrella up, or a lamp to look after: they go on in the rain */ const covered = ({ id }: Live['who']): boolean => { const h = own.get(id); return !!h && (!!h.lamp || h.way.holds.includes('umbrella') || h.at.some((x) => x.holds.includes('umbrella'))); };
     const feel = (from: Vec, x: number, z: number): number | null => footing(o.fight.place.phys, from, x, z);
-    const view = await crowdOf(o, () => list, () => roofs.find((r) => away(game.hero.pos, r.box) === 0)?.sky ?? OPEN_SKY), held = new LampsHeld(game.scene); street.turns = (at, secs) => { crowd.notice(at, secs); };
+    const view = await crowdOf(o, () => list, () => roofs.find((r) => away(game.hero.pos, r.box) === 0)?.sky ?? OPEN_SKY), held = new LampsHeld(game.scene), afar = drawsAfar(game.scene); street.turns = (at, secs) => { crowd.notice(at, secs); };
     street.folk = () => (list as Somebody[]).flatMap((a) => { const h = own.get(a.who.id); if (a.scared || a.haven) return []; return [(h && folkOf(a, !!a.walk, h, h.at[a.i])) || { id: a.who.id, pos: a.pos, free: false, stays: true as const }]; });
     const mute = new Set<Live>(); street.all = () => list; street.mouths = () => (list as Somebody[]).filter((a) => !a.scared && !a.haven && a.who.kind !== 'child' && !mute.has(a));
     const all = {
@@ -81,11 +82,12 @@ export default {
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
         mute.clear(); for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) { const now = g.now(dt); next.push(...now); if (g.mute) for (const a of now) mute.add(a); }
+        /* (a story's people far off, on a phone: they say nothing of the street's) */ for (const a of afar.now()) { next.push(a); mute.add(a); }
         list = next; held.told();
         // (not over somebody who runs from a fight)
         const names = next.flatMap((a) => { const name = own.get(a.who.id)?.name; return name && a.far < KNOWN && !(a as Somebody).scared ? [{ id: `name ${a.who.id}`, kind: 'friend' as const, at: a.pos, name, over: a.seat ? SITS + a.seat : a.who.kind === 'child' ? 1.5 : 1.95 }] : []; }); if (names.length || told) o.mmo.named = names; told = names.length > 0;
       },
-      draw(dt: number) { view.draw(dt); }, end() { list = []; if (told) o.mmo.named = []; street.turns = null; street.folk = null; street.mouths = null; street.all = null; street.posts.clear(); street.gone.clear(); held.told(); view.end(); },
+      draw(dt: number) { view.draw(dt); }, end() { list = []; if (told) o.mmo.named = []; street.turns = null; street.folk = null; street.mouths = null; street.all = null; street.posts.clear(); street.gone.clear(); held.told(); afar.end(); view.end(); },
     };
     /* (they came in with the first tick, and that comes after the cover has gone: the square stood empty for a second, and then all of them were there at once) */
     return { ...all, early() { /* (never 0: how fast somebody goes is a way through that) */ all.tick(1e-3); } };
