@@ -1,21 +1,24 @@
 // The built game on a machine without a graphics chip: a server for its folder, the flags of Chrome, and what keeps it from drawing.
 // For tools/open-saves.mjs (do players who come back get in?) and tools/walk.mjs (a walk by keys).
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { basename, extname, join, normalize, resolve } from 'node:path';
+import { store, tagged } from './made/store.mjs';
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 /** Chrome's flags for WebGPU worked out by the processor: every shader is really made */
 export const WEBGPU = ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader'];
 
-/** `refuses`: the names of files that are answered with 503 */
-export function serve(folder, refuses = () => false) {
-  const root = resolve(folder), server = createServer((ask, answer) => {
+/** `refuses`: the names of files that are answered with 503. `made`: what the workers have worked out once is kept, and read by the next start (made/store.mjs) */
+export function serve(folder, refuses = () => false, { made = false } = {}) {
+  const root = resolve(folder), kept = made ? store({ built: root }) : () => false, server = createServer((ask, answer) => {
+    if (kept(ask, answer)) return;
     let file = join(root, normalize(decodeURIComponent(new URL(ask.url, 'http://x').pathname)));
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     if (refuses(basename(file))) { answer.writeHead(503).end(); return; }
     if (!file.startsWith(root) || !existsSync(file)) { answer.writeHead(404).end(); return; }
+    if (made && extname(file) === '.html') { answer.writeHead(200, { 'content-type': 'text/html' }).end(tagged(readFileSync(file, 'utf8'))); return; }
     answer.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-length': statSync(file).size }); createReadStream(file).pipe(answer);
   });
   return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));

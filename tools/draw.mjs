@@ -13,7 +13,7 @@ const [where, file, out = 'out'] = process.argv.slice(2); if (!where || !file) {
 const wish = JSON.parse(readFileSync(file, 'utf8')), { width, height, phone } = windowOf(wish.view ?? '1280x720'), SMALL = { width: Math.round(width / 8), height: Math.round(height / 8) }, T0 = Date.now(), rest = (ms) => new Promise((done) => { setTimeout(done, ms); });
 const say = (...all) => console.log(`${((Date.now() - T0) / 1000).toFixed(1).padStart(6)} ${all.join(' ')}`);
 mkdirSync(out, { recursive: true });
-const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core')), server = await serve(where), ORIGIN = `http://127.0.0.1:${server.address().port}`;
+const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core')), server = await serve(where, undefined, { made: true }), ORIGIN = `http://127.0.0.1:${server.address().port}`;
 /* (without these Chrome loses its software chip in the first minute: seven trials, 23 December) */ const SOFT = ['--no-sandbox', '--use-angle=swiftshader', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas'];
 const executablePath = [process.env.CHROME, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
 const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--hide-scrollbars', '--disable-gpu-watchdog' /* (it ends the chip's process when one piece of work takes long) */, ...(wish.only ?? [...WEBGPU, ...SOFT]), ...(wish.flags ?? [])],

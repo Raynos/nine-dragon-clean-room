@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { statSync } from 'node:fs';
 import { readdir, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { store, TAG } from './made/store.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..'), PORT = Number(process.env.PAGES_PORT ?? 47353), IDLE = Number(process.env.PAGES_IDLE ?? 1800) * 1000;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -48,7 +49,9 @@ export function asOnDisk(root) {
 
 async function serve() {
   const { createServer, loadConfigFromFile, mergeConfig } = await import('vite'), env = { command: 'serve', mode: 'development' };
-  let last = Date.now(); const own = { name: 'shared', configureServer(server) { server.middlewares.use((ask, say, next) => { if (ask.url === '/__shared') return say.end(ROOT); last = Date.now(); next(); }); } };
+  // (what the workers have worked out once is kept, and read by every later start: made/store.mjs)
+  let last = Date.now(); const kept = store({ sources: ROOT }), own = { name: 'shared', transformIndexHtml: () => (TAG ? [{ tag: 'script', children: TAG, injectTo: 'head-prepend' }] : []),
+    configureServer(server) { server.middlewares.use((ask, say, next) => { if (ask.url === '/__shared') return say.end(ROOT); last = Date.now(); if (!kept(ask, say)) next(); }); } };
   const config = mergeConfig((await loadConfigFromFile(env, join(ROOT, 'vite.pages.config.ts'))).config, {
     configFile: false, plugins: [own, asOnDisk(ROOT)], cacheDir: join(ROOT, '.vite/shared'),
     server: { port: PORT, strictPort: true, host: 'localhost', hmr: false },

@@ -83,7 +83,7 @@ const HELD = () => {
 };
 
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core'));
-/** (an address instead of a folder: the public game itself, as whoever opens it gets it) */ const PUBLIC = /^https:/.test(where), server = PUBLIC ? null : await serve(where), ORIGIN = PUBLIC ? where.replace(/\/$/, '') : `http://127.0.0.1:${server.address().port}`, size = walk.size ?? (walk.touch ? { width: 844, height: 390 } : { width: 1280, height: 720 });
+/** (an address instead of a folder: the public game itself, as whoever opens it gets it) */ const PUBLIC = /^https:/.test(where), server = PUBLIC ? null : await serve(where, undefined, { made: true }), ORIGIN = PUBLIC ? where.replace(/\/$/, '') : `http://127.0.0.1:${server.address().port}`, size = walk.size ?? (walk.touch ? { width: 844, height: 390 } : { width: 1280, height: 720 });
 const executablePath = [process.env.CHROME, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((path) => path && existsSync(path));
 const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization', '--disable-accelerated-2d-canvas', ...(process.env.WEBGPU ? WEBGPU : [])] });
 

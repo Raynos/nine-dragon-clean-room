@@ -69,10 +69,20 @@ jobs:
       - if: inputs.public == ''
         name: The front page is the game
         run: node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; import { atTheRoot } from './game/tools/front-door.ts'; writeFileSync('site/index.html', atTheRoot(readFileSync('site/next/one/index.html', 'utf8')).html)"
+      # What the workers have worked out in earlier runs (tools/made): it is read here, and once an hour the store is put away again with what is new.
+      - id: hour
+        run: echo "is=$(date -u +%Y-%m-%d-%H)" >> "$GITHUB_OUTPUT"
+      - if: inputs.public == ''
+        uses: actions/cache@v4
+        with:
+          path: tool/.vite/made
+          key: made-1-${{ steps.hour.outputs.is }}
+          restore-keys: made-1-
       - name: The walk
         run: node tool/tools/walk.mjs "$WALK" "$WHERE" "$PARTS"
         env:
           WHERE: ${{ inputs.public != '' && 'https://raynos.github.io/nine-dragon-clean-room' || 'site' }}
           PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
           REAL: ${{ inputs.real }}
+          MADE_MOST: 700
           WEBGPU: ${{ inputs.webgpu }}
