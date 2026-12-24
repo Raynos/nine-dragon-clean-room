@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import { float, sin, smoothstep, time, uniform, uv, vec3 } from 'three/tsl';
 import type { Beat, Game, Playing } from '../../../pages/one/types';
 import { across } from './across';
-import { survivors } from './after';
+import { BY_THE_HEAP, survivors } from './after';
 import type { Vec } from '../../core/hook';
 import type { HeroState } from '../../hero/state';
 import { M } from '../../metrics';
@@ -18,6 +18,7 @@ import { COUNT } from './more';
 import { Laden } from './laden';
 import { children, shutter, STEEL } from './shutter';
 import { Stands, tells, told, type Told } from './talks';
+import { puts, seat } from './where';
 
 const near = (a: Vec, b: Vec, r: number, up = 1.6): boolean => Math.hypot(a.x - b.x, a.z - b.z) < r && Math.abs(a.y - b.y) < up;
 /** it says where he has to go: the round map, the metres and the marker follow it */
@@ -52,7 +53,7 @@ export const race = climbs({ from: 'foot', race: true }), wall = climbs({ from: 
 export const hoist: Beat = ({ game, fresh }) => {
   if (fresh) game.put('edge'); let go = false, stood: Vec = { ...game.marks.edge.at }; const at = { x: HOIST.x, y: 0.12, z: HOIST.z };
   // (whoever leaps over the edge has a moment for his hook; then he is back where he last stood well. From the street, fifty metres down, nothing led him up again)
-  const edge = (): void => { const { hero } = game, h = hero.pos; if (hero.grounded && h.y > -0.5 && Math.abs(h.x) < BLOCK.side - 1.5 && h.z < BLOCK.front - 1.2 && h.z > 0) stood = { ...h }; else if (h.y < -12 && hero.st !== 'zip') { hero.teleport({ ...stood, y: stood.y + 0.05 }, hero.facing); game.sound('wall_crack', stood); } };
+  const edge = (): void => { const { hero } = game, h = hero.pos; if (hero.grounded && h.y > -0.5 && Math.abs(h.x) < BLOCK.side - 1.5 && h.z < BLOCK.front - 1.2 && h.z > 0) stood = { ...h }; else if (h.y < -12 && hero.st !== 'zip') { puts(game, { ...stood, y: stood.y + 0.05 }); game.sound('wall_crack', stood); } };
   return { hands: 'walk', to: at, /* (not while he hangs on the wall 20 m below it) */ get offer() { return near(game.hero.pos, at, 5) ? { press: 'interact' as const, text: 'Let the brake off' } : undefined; }, tick: () => { edge(); return go ? 'done' : 'on'; }, use: () => (near(game.hero.pos, at, 1.5) ? { at, word: 'Let the brake off', press() { go = true; game.sound('lever', at); game.cue('platform'); } } : null), stop() {} } as Going;
 };
 /** the show's last two lines, through the wood, one after the other */
@@ -127,7 +128,7 @@ export const out: Beat = ({ game, fresh }) => {
 };
 /** Step 15. She stands ten metres off and looks at her left hand. There is nothing to press but talk */
 export const hand: Beat = ({ game }) => {
-  game.put('start'); const over = survivors(game); const her = game.marks.zhen; let t: Playing | null = null, body: AtWork | null = null, wait = 0, up = false;
+  game.put('start'); const over = survivors(game, seat(game).city === game ? undefined : BY_THE_HEAP); const her = game.marks.zhen; let t: Playing | null = null, body: AtWork | null = null, wait = 0, up = false;
   const opens = (): void => { t ??= tells(game, { id: 'another-hand', who: [['zhen', 'zhen']], /* (she doesn't turn round to him: her face is seen from her other side, unless he stands there) */ ...(near(game.hero.pos, game.marks['zhen-eye'].at, 1) ? {} : { cuts: { know: { eye: 'zhen-eye', at: 'zhen', up: [1.42, 1.38], fov: 36 } } }) }, []); };
   return {
     get to() { return t ? null : her.at; }, get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { up = true; wait += dt; if (t) return t.tick(dt); if (near(game.hero.pos, her.at, 2.6)) opens(); return 'on'; }, use: () => (!t && near(game.hero.pos, her.at, 12) && wait > 1 ? { at: her.at, word: 'Talk', press() { opens(); } } : null),

@@ -11,6 +11,7 @@ import { nightDye } from '../../crowd/wardrobe';
 import { inDye } from '../../town/clothes';
 import { roster, seedOf, type Resident } from '../residents';
 import { below } from './cast';
+import { seat as seated } from './where';
 
 const WHO: Readonly<Record<string, Resident>> = { lok: 'boy', sister: 'sister', peng: 'peng' }, STILL: Vec = { x: 0, y: 0, z: 0 };
 const all = new WeakMap<Game, Laden>();
@@ -34,7 +35,7 @@ export class Laden implements Extra {
   private get wind(): Vec { const { hero } = this.game; return { x: 0.6, y: hero.grounded ? 0 : -hero.vel.y * 0.4, z: 0.3 }; }
   /** after he has been drawn */
   draw(dt: number): void {
-    const { game: { hero, him, scene }, bodies } = this, there = him.group.visible, back = hero.people.find((p) => p.how === 'back');
+    const { game: { hero, him }, bodies } = this, { scene } = seated(this.game).city, there = him.group.visible, back = hero.people.find((p) => p.how === 'back');
     // (with somebody on his back they wear his hat, or its brim is in their face)
     if (back || this.lent) { lendHat(him, back ? bodies.get(back.id) ?? null : null); this.lent = !!back; }
     for (const [id, b] of bodies) {

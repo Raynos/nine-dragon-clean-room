@@ -6,6 +6,7 @@ import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
 import { clamp } from '../../core/rng';
 import type { Foe } from '../../foes/foe';
+import type { Nav } from '../../foes/nav';
 import { M } from '../../metrics';
 import { Moves } from '../../moves/moves';
 import type { Bout, Player, Scene, Yard } from '../bout';
@@ -134,11 +135,12 @@ export class Step extends Holds {
   readonly goal = 'Don\'t leave the step';
   readonly her: { foe: Foe; mind: Exchange };
   threads = 0; lostTries = 0; /** blows of this try that he did not stop */ missed = 0; private backT = 0; /** since a forgiven one hit him (s), until he is on his spot again */ private returns = -1; private readonly from: Vec;
-  constructor(s: Scene) {
-    super(s, { at: V(0, 0, 0), out: 0, wide: 0.75, steps: 3, step: 0.42, moves: () => true });
+  constructor(s: Scene, /** where that doorway stands, and which way it looks */ private readonly place: { at: Vec; out: number } = { at: V(0, 0, 0), out: 0 }, /** her ways, where the fight's own don't know the ground */ nav?: Nav) {
+    const { at, out } = place, before = V(at.x + 0.3 * Math.cos(out) + EXCHANGE.off * Math.sin(out), at.y, at.z + EXCHANGE.off * Math.cos(out) - 0.3 * Math.sin(out));
+    super(s, { at, out, wide: 0.75, steps: 3, step: 0.42, moves: () => true });
     this.from = { ...s.hero.pos };
     this.stand.fence(0.45);
-    this.her = comes(s.fight, 6, V(0.3, 0, EXCHANGE.off), Math.PI, () => this.backT <= 0 && !s.fight.fighter.down && this.stand.held);
+    this.her = comes(s.fight, 6, before, Math.PI + out, () => this.backT <= 0 && !s.fight.fighter.down && this.stand.held, nav);
     this.stand.onEvent((e) => {
       if (e.type === 'stopped' && e.heavy) { this.threads++; this.say('A few threads of her tassel float away.'); }
       if (e.type === 'lost' && this.returns < 0) this.begins();
@@ -162,7 +164,7 @@ export class Step extends Holds {
     const { fight, hero } = this.s, { mind } = this.her;
     // forgiven: as soon as he is on his feet he is back on his spot
     if (this.returns >= 0 && (this.returns += M.tick) > FORGIVES.after && !fight.fighter.floored) { const far = Math.hypot(hero.pos.x - this.from.x, hero.pos.z - this.from.z); if (far < 0.35) { this.returns = -1; this.stand.lost = false; } else fight.fighter.step(Math.atan2(this.from.x - hero.pos.x, this.from.z - hero.pos.z), far, far / FORGIVES.back); }
-    if (this.backT > 0 && (this.backT -= M.tick) <= 0) { hero.teleport(this.from); hero.facing = 0; fight.fighter.hp = fight.fighter.maxHp; mind.again(); this.stand.lost = false; }
+    if (this.backT > 0 && (this.backT -= M.tick) <= 0) { hero.teleport(this.from); hero.facing = this.place.out; fight.fighter.hp = fight.fighter.maxHp; mind.again(); this.stand.lost = false; }
     if (this.backT <= 0 && mind.t > 14 && mind.t < 14.1) this.say('Six hundred people. One stair.');
     if (this.backT <= 0 && mind.t > 33 && mind.t < 33.1) this.say('The east side\'s gone. There\'s no floor behind that door.');
     if (mind.over) this.ended = 'done';

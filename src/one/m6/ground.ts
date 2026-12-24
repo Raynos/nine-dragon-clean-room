@@ -3,7 +3,7 @@
 // street when it is over.
 //
 // The block's zero point is the sill of the brick doorway on its roof, which looks +z: so the roof lies at 0 and the terrace 50 m under it.
-import { Euler, Group, Quaternion } from 'three/webgpu';
+import { Euler, Group, type Object3D, Quaternion } from 'three/webgpu';
 import type { BuildPlace, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Anchor } from '../../core/hook';
 import type { Solid } from '../../core/place';
@@ -38,8 +38,10 @@ const IRON: Paint = { scan: 'metal-flaking', grime: 0.8 }, BRICK: Paint = { scan
 export const BLOCK = { floor: 2.78, down: -50, front: 8, side: 12, back: -6 } as const;
 /** the washing poles his hook takes hold of, with the balconies under them: from the terrace to the roof. The last one is the roof's own edge */
 export const CLIMB: readonly { x: number; y: number }[] = [{ x: -3.4, y: -41.6 }, { x: 3.2, y: -33.2 }, { x: -3.4, y: -24.9 }, { x: 3.2, y: -16.6 }, { x: -3.4, y: -8.2 }, { x: 0.6, y: 0 }];
-/** how far out from the wall they hang (m): past the balconies' edge, or the floor of the next one hides them from under it */
-export const POLE = 2.5;
+/** the boards he stands on under them, from and to so far out from the wall (m): before the real front's own cages, which reach 2.3 */
+export const DECK = { from: 2.4, to: 4.2 } as const;
+/** how far out from the wall the poles hang: past the boards' edge, or the next ones hide them from under it */
+export const POLE = 4.8;
 /** where they have eaten, at the foot of the wall */
 const TABLE = { x: 6, z: 4.5, high: 0.798 } as const;
 /** the platform the theatre lowers its gods on: here on the roof */
@@ -63,7 +65,7 @@ export const red: BuildPlace = async () => {
   for (const b of steps(0, down, front + 1.9, '-z', 3, 0.16, 0.36, 2.6)) put(b, PAVE); put(block(-2.6, 2.6, down, down + 0.48, front, front + 0.85, 'floor'), PAVE);
   // the balconies he climbs by
   const anchors: Anchor[] = [], climb = CLIMB.slice(0, -1);
-  for (const { x, y } of climb) { put(block(x - 1.7, x + 1.7, y - 0.16, y, front, front + 1.9, 'floor'), FLAT); anchors.push({ id: `pole ${y}`, x, y: y + 1.5, z: front + POLE, land: { x, y, z: front + 0.95 } }); }
+  for (const { x, y } of climb) { put(block(x - 1.7, x + 1.7, y - 0.16, y, front, front + DECK.to, 'floor'), FLAT); anchors.push({ id: `pole ${y}`, x, y: y + 1.5, z: front + POLE, land: { x, y, z: front + (DECK.from + DECK.to) / 2 } }); }
   const top = CLIMB[CLIMB.length - 1]; anchors.push({ id: 'roof edge', x: top.x, y: 1.1, z: front + 0.1, land: { x: top.x, y: 0, z: front - 1.1 } });
 
   for (const [b, p] of all) s.box(lo(b), hi(b), p);
@@ -78,7 +80,7 @@ export const red: BuildPlace = async () => {
   }
   const seam = down + 6 * BLOCK.floor; s.box([-side, seam - 0.06, front - 0.01], [side, seam + 0.05, front + 0.03], { scan: 'plain', tint: [0.02, 0.018, 0.015] });
   // the poles, with washing on them, so that he sees where the hook goes
-  for (const { x, y } of climb) { s.tube([[x - 1.6, y + 1.5, front + POLE], [x + 1.6, y + 1.5, front + POLE]], 0.035, WOOD, 7, true); for (const k of [-1.55, 1.55]) { s.box([x + k - 0.03, y, front + 1.7], [x + k + 0.03, y + 1.55, front + 1.8], IRON); s.box([x + k - 0.03, y + 1.47, front + 1.7], [x + k + 0.03, y + 1.53, front + POLE + 0.05], IRON); } s.box([x - 1.3, y + 0.75, front + POLE - 0.02], [x - 0.6, y + 1.48, front + POLE + 0.02], { scan: 'plain', tint: dice(x, y) > 0.5 ? [0.6, 0.12, 0.08] : [0.1, 0.22, 0.4] }); }
+  for (const { x, y } of climb) { s.tube([[x - 1.6, y + 1.5, front + POLE], [x + 1.6, y + 1.5, front + POLE]], 0.035, WOOD, 7, true); for (const k of [-1.55, 1.55]) { s.box([x + k - 0.03, y, front + 4], [x + k + 0.03, y + 1.55, front + 4.1], IRON); s.box([x + k - 0.03, y + 1.47, front + 4], [x + k + 0.03, y + 1.53, front + POLE + 0.05], IRON); } s.box([x - 1.3, y + 0.75, front + POLE - 0.02], [x - 0.6, y + 1.48, front + POLE + 0.02], { scan: 'plain', tint: dice(x, y) > 0.5 ? [0.6, 0.12, 0.08] : [0.1, 0.22, 0.4] }); }
   s.tube([[-0.8, 0.95, front - 0.1], [2, 0.95, front - 0.1]], 0.035, IRON, 7, true);
   // the east side of the roof is gone: broken edge, and rooms open to the air behind a chain
   for (let i = 0; i < 9; i++) s.box([side - 0.5 - 0.7 * dice(i, 5), -0.3 - 0.3 * dice(i, 2), back + 1.55 * i], [side + 0.02, 0.012, back + 1.55 * i + 1.4], DARK); s.tube([[10.4, 1, 0.9], [11, 0.8, 2.4], [11.6, 1, 4]], 0.02, IRON, 5);
@@ -123,7 +125,9 @@ function nextDoor(s: Shape, b: Solid): void {
   for (const [x, w, h, tint] of [[12.6, 0.5, 0.8, [1.3, 1.25, 1.1]], [13.2, 0.42, 0.62, [1.1, 0.28, 0.2]], [13.75, 0.55, 0.9, [0.4, 0.6, 0.95]]] as const) s.box([x - w / 2, y1 + 1.78 - h, -4.56], [x + w / 2, y1 + 1.78, -4.54], { scan: 'plain', tint });
 }
 /** Its sun: the flat stands open to the east, and he falls in the evening. The city's evening sun is behind its back wall; here it comes in low at the open side, from a little south of east (119), for a neighbour stands before the rest */
-export const house: BuildPlace = async () => {
+export const house: BuildPlace = async () => { const p = await fallen(); return { ...p, things: [...(p.things ?? []), ...p.round] }; };
+/** `round`: what is seen past its open side, in its own metres, while all its other things go with the floors, in the world's */
+export async function fallen(): Promise<Awaited<ReturnType<BuildPlace>> & { round: Object3D[] }> {
   const { solids } = yard(), s = new Shape(), city = new Shape(), { at, wide, deep, tall, door } = POCKET, wall = 0.24;
   // the pocket: a brick niche off the landing, in one place only (fall.ts, POCKET)
   const x1 = at.x + deep, z0 = at.z - wide / 2, z1 = at.z + wide / 2, p: Solid[] = [
@@ -135,10 +139,10 @@ export const house: BuildPlace = async () => {
   // (the roof of the block in the drawing is where this house has its top floor)
   const drawn = painted(); neighbours(city, 50, FREE, drawn ? sloping(FALLEN) : FALLEN); const round = drawn ? [dressed([[14, 52, 0], [15, 38, 0], [17, 24, 2], [19, 15, 8], [21, 11, 17], [19, 5, 28]], airAt(18.1, 0.45, 0.8, 119), 50, [...FALLEN, ...EAST])] : []; const { movers, sheets, groups } = dress(), paper = papers(sheets), stuff = await furnish(groups); worn.papers = (h) => { paper.follow(h); stuff.follow(h); }; const every = [...solids, ...p];
   return {
-    look: { shapes: { ground: s, city }, movers }, things: [...paper.all, ...stuff.all, ...round], ground: { solids: every }, solids: lights(every), lamps: [...s.lamps, ...LIT.map(([x, y, z, power]) => ({ at: [x, y, z] as V3, colour: WARM, power, reach: 9, kind: 'lamp' as const }))], lights: { clock: 18.1, bearing: 119, open: 0.45 },
-    marks: { start: { at: { x: 1, y: 50.03, z: 0 }, facing: -Math.PI / 2 } }, box: { min: { x: -13, y: 45, z: -7 }, max: { x: 15, y: 53, z: 7 } },
+    look: { shapes: { ground: s, city }, movers }, things: [...paper.all, ...stuff.all], ground: { solids: every }, solids: lights(every), lamps: [...s.lamps, ...LIT.map(([x, y, z, power]) => ({ at: [x, y, z] as V3, colour: WARM, power, reach: 9, kind: 'lamp' as const }))], lights: { clock: 18.1, bearing: 119, open: 0.45 },
+    marks: { start: { at: { x: 1, y: 50.03, z: 0 }, facing: -Math.PI / 2 } }, box: { min: { x: -13, y: 45, z: -7 }, max: { x: 15, y: 53, z: 7 } }, round,
   };
-};
+}
 
 // ---------------------------------------------------------------- the theatre
 export const theatre: BuildPlace = async () => {

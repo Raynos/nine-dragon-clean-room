@@ -13,6 +13,7 @@ import { Beside } from './beside';
 import { Homes } from './homes';
 import { Laden } from './laden';
 import { carries, COUNT, sceneOf, stairOf, type StairMark } from './more';
+import { seat } from './where';
 
 /**
  * Where Ren Tao is safe while the block above shears off: a brick pocket on the landing of the old stair, said here and nowhere else. Floor 6; `wide` and
@@ -37,7 +38,7 @@ export const yard = bouts[0].yard;
 export function settle(h: House, s: Scene, beat: FallBeat): void {
   const g = h as unknown as Inside, { apart } = h, rest = (): void => { for (let i = 0; i < 5.2 / M.tick && apart.sections.some((q) => q.moving); i++) apart.moves([]); };
   let at: Vec, facing = -Math.PI / 2;
-  if (beat === 'open-room') at = { x: 1, y: 50, z: 0 };
+  if (beat === 'open-room') at = h.here(1, 50, 0);
   else {
     rest(); g.tabled = true; g.held = 1; g.sent = 5; for (const j of h.jams) if (j.section === 'flat') j.open = true;
     if (beat === 'well') { g.part = 'down'; const p = apart.piece('b-0-1').top; at = { x: p.x, y: p.y + 0.1, z: p.z }; }
@@ -78,7 +79,7 @@ export class Fall implements Extra {
   readonly house: House; readonly tally: Tally; private view: ApartView | null = null; private readonly scene: Scene; private readonly free: () => void; private was: Part = 'fight'; private broken = false; private readonly moves: unknown;
   constructor(readonly game: Game, beat: FallBeat, seed = 1) {
     const s = (this.scene = sceneOf(game)), stair = stairOf(game); this.moves = game.fight.moves;
-    game.put({ at: { x: 1, y: 50, z: 0 }, facing: -Math.PI / 2 }); this.house = new House(s, seed); this.free = carries(game, s);
+    const o = seat(game).door.at; game.put({ at: { x: o.x + 1, y: o.y + 50, z: o.z }, facing: -Math.PI / 2 }); this.house = new House(s, seed, o); this.free = carries(game, s);
     // the twelve behind the dresser are the ones who never got down the stair. If it was clear the room has a table and a kettle in it, and nobody
     const [dresser] = this.house.jams; if (stair === 'clear') { dresser.open = true; dresser.people = 0; } else dresser.people = COUNT.twelve;
     settle(this.house, s, beat); this.was = this.house.part; game.cam.yaw = game.hero.facing + Math.PI + (beat === 'open-room' ? 0.32 : beat === 'corridor' ? -1 : 0); /* (so that he does not stand before the four at their table; and in the corridor straight behind him is the end wall, and the lens stood in it) */ game.cam.pitch = -0.2; game.cam.cut();
@@ -89,8 +90,8 @@ export class Fall implements Extra {
   /** Whoever jumps far lands on the lid over the old stair instead of under it, and the house waits for him on the landing below. It gives way under him, once he has stood there a moment */
   private lid = 0;
   private through(): void {
-    const { game, house: { part } } = this, { hero } = game, p = hero.pos; if (!later(part, 'seam') || part === 'out' || !hero.grounded || p.y < 15.5 || p.z < 23.5) { this.lid = 0; return; }
-    if ((this.lid += M.tick) < 0.4) return; this.lid = 0; const { stop } = this.house as unknown as Inside; game.sound('land_heavy'); game.put({ at: part === 'seam' || part === 'quiet' ? { x: 11.1, y: 13.1, z: 25 } : { ...stop }, facing: 0 });
+    const { game, house: { part } } = this, { hero } = game, p = hero.pos; if (!later(part, 'seam') || part === 'out' || !hero.grounded || p.y < this.house.o.y + 15.5 || p.z < this.house.o.z + 23.5) { this.lid = 0; return; }
+    if ((this.lid += M.tick) < 0.4) return; this.lid = 0; const { stop } = this.house as unknown as Inside; game.sound('land_heavy'); game.put({ at: part === 'seam' || part === 'quiet' ? this.house.here(11.1, 13.1, 25) : { ...stop }, facing: 0 });
   }
   /** A blow struck close to a boarded door goes against its boards, wherever he looked: a player cut the air beside one for 83 seconds, and nothing told him that he stood turned away. Not while a guard is at him */
   private strikes(): void {
@@ -159,7 +160,7 @@ export class Fall implements Extra {
       return doors[0] ? { text: 'Cut the boards off the door', at: doors[0] } : null;
     }
     // (one floor down the wall is gone, and there is nothing before him but the well: three landing rails, and then the corridor. "Down, 0 m" told nobody that he has to hook)
-    if (part === 'down' && this.game.hero.pos.y < BELOW) return { text: 'Hook the landing rail', at: h.rings[0]!.a };
+    if (part === 'down' && this.game.hero.pos.y < h.o.y + BELOW) return { text: 'Hook the landing rail', at: h.rings[0]!.a };
     if (part === 'well') { const r = this.rail; return r ? { text: 'Hook the landing rail', at: r } : { text: 'Drop to the corridor', at: h.light }; }
     if ((part === 'dust' || part === 'stair') && h.up.length) return { text: 'Beat the guards' };
     // (the floor by the far end opens when they are beaten, and they come when he is a few steps in; on the stair they come in lots)
@@ -261,7 +262,9 @@ const falls = new WeakMap<Game, Fall>();
 /** lower than this he is through the first floor (the kit's house begins at 50) */
 const BELOW = 48;
 const lamps = new WeakMap<Game, { swings: THREE.PointLight; way: THREE.PointLight; rim: THREE.PointLight; bounce: THREE.PointLight }>();
-export function houseLamps(game: Game): void { const l = { swings: new THREE.PointLight(0xffb060, 0, 9, 1.7), way: new THREE.PointLight(0xff7a22, 0, 7, 1.6), rim: new THREE.PointLight(0xff9a52, 0, 9, 1.5), bounce: new THREE.PointLight(0xffe2c4, 0, 11, 1.3) }; lamps.set(game, l); game.scene.add(l.swings, l.way, l.rim, l.bounce); }
+/** In the city they are never in the scene: what they are is said to its own light once a picture (closed.ts) */
+export const lampsOf = (game: Game): readonly THREE.PointLight[] => { const l = lamps.get(game); return l ? [l.swings, l.way, l.rim, l.bounce] : []; };
+export function houseLamps(game: Game, hung = true): void { const l = { swings: new THREE.PointLight(0xffb060, 0, 9, 1.7), way: new THREE.PointLight(0xff7a22, 0, 7, 1.6), rim: new THREE.PointLight(0xff9a52, 0, 9, 1.5), bounce: new THREE.PointLight(0xffe2c4, 0, 11, 1.3) }; lamps.set(game, l); if (hung) game.scene.add(l.swings, l.way, l.rim, l.bounce); }
 
 
 /** the old ladies' table: where in the flat it catches (m), how fast the house lets it slide (m/s, src/kit/bouts/house.ts), and how long it stays there (s) */

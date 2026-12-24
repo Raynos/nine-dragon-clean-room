@@ -152,7 +152,7 @@ export class House implements Game, Shows {
 
   constructor(readonly s: Scene, seed = 1, /** where the house's zero lies: every number in this file is said from there */ readonly o: Vec = ZERO) {
     const { fight, place } = s;
-    this.apart = new Apart(fight.phys, house(o), seed); this.ways = fight.nav as Ways; this.stop = { ...s.hero.pos };
+    this.apart = new Apart(fight.phys, house(o), seed); /* (a place that has ways of another kind knows nothing of these floors) */ this.ways = fight.nav instanceof Ways ? fight.nav : new Ways(fight.phys); this.stop = { ...s.hero.pos };
     fight.moves = this.moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'listen' || id === 'slide' });
     this.ears = new Ears(fight); Object.assign(this.ears.field, { dark: () => this.dusty > 0.5 });
     s.moves = () => { this.riders = [heroRides(fight), ...fight.foes.filter((f) => f.alive && !f.gone).map(foeRides)]; this.apart.moves(this.riders); };
@@ -209,7 +209,7 @@ export class House implements Game, Shows {
   private send(kind: string, at: Vec, dark = false): void {
     // (before he comes: whoever is put where no way is known is lost at once, src/foes/foe.ts)
     this.looks();
-    this.s.fight.spawn('cleaver_boy', 8, { ...at, y: at.y + 0.06 }, { facing: Math.PI / 2, committed: true, own: dark ? this.ears.wants(OWN[kind]) : kind === 'sergeant' ? ram(1.8) : OWN[kind] }).wake(); this.sent++;
+    this.s.fight.spawn('cleaver_boy', 8, { ...at, y: at.y + 0.06 }, { facing: Math.PI / 2, committed: true, nav: this.ways, own: dark ? this.ears.wants(OWN[kind]) : kind === 'sergeant' ? ram(1.8) : OWN[kind] }).wake(); this.sent++;
   }
   /** the next lot, when it is time for it; true: all of them have come, and none is left */
   private comes(floor = -1, at: (x: number) => Vec, dark = false): boolean {

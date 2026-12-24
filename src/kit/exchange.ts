@@ -5,6 +5,7 @@
 // needs the three blows and her guard, and she has both already (src/moves/zhen.ts).
 import type { Fight } from '../combat/fight';
 import type { Foe } from '../foes/foe';
+import type { Nav } from '../foes/nav';
 import type { Grip, OwnKind } from '../foes/mind';
 import { Zhen, zhen, type Cut } from '../moves/zhen';
 import { M } from '../metrics';
@@ -51,9 +52,9 @@ export class Exchange extends Zhen {
   last(): boolean { return true; }
 }
 /** her, for the length of it. `may`: is he on his step, and nobody in a scene? */
-export function comes(fight: Fight, level: number, at: Foe['pos'], facing: number, may: () => boolean): { foe: Foe; mind: Exchange } {
+export function comes(fight: Fight, level: number, at: Foe['pos'], facing: number, may: () => boolean, nav?: Nav): { foe: Foe; mind: Exchange } {
   let mind!: Exchange;
-  const own: OwnKind = { ...zhen(['cut', 'long']), mind: (f, b) => (mind = new Exchange(f, b, may)) }, foe = fight.spawn('cleaver_boy', level, at, { own, facing, committed: true });
+  const own: OwnKind = { ...zhen(['cut', 'long']), mind: (f, b) => (mind = new Exchange(f, b, may)) }, foe = fight.spawn('cleaver_boy', level, at, { own, facing, committed: true, ...(nav && { nav }) });
   foe.wake();
   return { foe, mind };
 }

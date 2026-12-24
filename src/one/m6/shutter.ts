@@ -12,6 +12,7 @@ import type { HeroState } from '../../hero/state';
 import { painted } from '../../look/terrace/furnish';
 import { made } from './homes';
 import { COUNT } from './more';
+import { seat } from './where';
 
 /** the shutter in the theatre's own frame (src/kit/rooms/seats.ts): the floor before it, and where it hangs. `knees`: how far it is open while he runs up to it */
 export const STEEL = { y: 28 * Math.sin(0.21), z: -28 * Math.cos(0.21) - 4.2, half: 3.8, knees: 1.1, back: 1.66, tall: 2.3 } as const;
@@ -69,7 +70,7 @@ export const c8: Beat = ({ game }) => {
       if (folk) { const back = t > AT.turns ? 0 : Math.PI; folk.put('boy', at(0.75, 3.1), back); folk.put('sister', at(2.15, 3), back); folk.tick(dt); folk.draw(dt); }
     },
     // (an upright picture is opened so far that all three at the steel are in it)
-    lens: () => { if (far?.shown) return far.lens(); const wide = game.camera.aspect < 1 ? 1.62 : 1; return t < AT.turns ? shot(at(-2.5, 5.9, 0.7), at(wide > 1 ? -0.45 : 0.2, 0.6, 1.12), 40 * wide) : shot(at(2.9, 5.6, 1.75), at(-0.2, 0, 1.05), 38 * wide); },
+    lens: () => { if (far?.shown) { /* (the city's own metres: everything else here is told in the theatre's) */ const l = far.lens(), { door } = seat(game); return { ...l, eye: door.from(l.eye), look: { ...l.look, yaw: l.look.yaw - door.out } }; } const wide = game.camera.aspect < 1 ? 1.62 : 1; return t < AT.turns ? shot(at(-2.5, 5.9, 0.7), at(wide > 1 ? -0.45 : 0.2, 0.6, 1.12), 40 * wide) : shot(at(2.9, 5.6, 1.75), at(-0.2, 0, 1.05), 38 * wide); },
     stop() { gone = true; full?.(); hush?.(); far?.stop(); game.armed = was; shutter.open = STEEL.knees; Cast.of(game).give('kang', done); her && game.zhen?.group.removeFromParent(); folk?.away('boy'); folk?.away('sister'); folk?.draw(0); },
   } satisfies Playing;
 };

@@ -2,7 +2,7 @@
 // (src/kit/bouts/stands.ts, Step), forty seconds long. After that nothing is asked of him. The stair runs or it does not, and what counts is whether it is
 // clear when the roof cracks, not whether he fought. Then her cart: he strikes, or takes the other end. The two are kept apart.
 //
-// The doorway's sill is the zero point of the whole place, and he looks +z out of it.
+// The doorway's sill is the zero point of the whole place, and he looks +z out of it. She and the squad are the fight's, and that is the city's: `here` says where one of them is on the roof.
 import { BLOCK } from './ground';
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
@@ -11,6 +11,7 @@ import { angDiff } from '../../core/rng';
 import { OneOnOne } from '../../duel/one';
 import { send } from '../../foes/kinds';
 import type { Foe } from '../../foes/foe';
+import type { Nav } from '../../foes/nav';
 import { Step } from '../../kit/bouts/stands';
 import { StandView } from '../../kit/stand-view';
 import { M } from '../../metrics';
@@ -22,6 +23,7 @@ import { AtWork, Fences } from './her';
 import { cartThings, painted } from '../../look/terrace/furnish';
 import { made } from './homes';
 import { crack } from './drop';
+import { puts, seat } from './where';
 import { sceneOf, stairOf, type CartMark, type StairMark } from './more';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), DT = M.tick, flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
@@ -69,11 +71,12 @@ export class Roof implements Extra {
   private seen: unknown = null; private leavers: Residents | null = null; private readonly names = new Map<Goes, Resident>(); private readonly were = new Map<Goes, Vec>(); private ho: Standing | null = null; private things: THREE.Group | null = null; private trunk: THREE.Object3D | null = null; private crack: THREE.Object3D | null = null; private stopped = false;
   constructor(readonly game: Game) {
     const { fight } = game; this.was = fight.moves; fight.moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'slide' || id === 'listen' });
-    const floor = new THREE.Group(); game.scene.add(floor);
-    this.one = new OneOnOne(fight, 'second', { start: () => ({ at: { ...ROOF.work.at }, facing: ROOF.work.facing }), floor, y: 0 }, (e) => { if (e.type === 'cut') this.threads++; if (e.type === 'lifts') game.sound('duel_point', this.one.foe.chest); }, game.him, game.zhen);
-    this.floor = floor; this.works(); game.wears(this.one.foe, { group: new THREE.Group(), draw: () => {} }); game.scene.add(this.one.group); game.extras.add(this); roofs.set(game, this);
+    const { city, door } = seat(game), floor = new THREE.Group(); city.scene.add(floor); this.nav = floors.get(game);
+    this.one = new OneOnOne(fight, 'second', { start: () => ({ at: door.to(ROOF.work.at.x, 0, ROOF.work.at.z), facing: ROOF.work.facing + door.out }), floor, y: door.at.y, ...(this.nav && { nav: this.nav }) }, (e) => { if (e.type === 'cut') this.threads++; if (e.type === 'lifts') city.sound('duel_point', this.one.foe.chest); }, game.him, game.zhen);
+    this.floor = floor; this.works(); game.wears(this.one.foe, { group: new THREE.Group(), draw: () => {} }); city.scene.add(this.one.group); game.extras.add(this); roofs.set(game, this);
   }
-  private readonly floor: THREE.Group;
+  private readonly floor: THREE.Group; private readonly nav: Nav | undefined;
+  /** where somebody of the fight is, on the roof */ private here(p: Vec): Vec { return seat(this.game).door.from(p); }
   static of(game: Game, fresh: boolean): Roof { const r = roofs.get(game); if (r && !fresh) return r; r?.stop(); return new Roof(game); }
   /** she goes back to work, that second */
   works(): void { const { foe, her } = this.one; this.mode = 'works'; foe.hold(0); foe.yielded = true; foe.awake = false; foe.vel.x = foe.vel.z = 0; her.phase = 'waits'; this.calm = 0; }
@@ -86,24 +89,24 @@ export class Roof implements Extra {
   private stood: Vec = V(0, 0, 3);
   edge(): void {
     const { hero, fight } = this.game, h = hero.pos; if (hero.grounded && h.y > -0.5 && Math.abs(h.x) < BLOCK.side - 1.5 && h.z < BLOCK.front - 1.2 && h.z > 0) this.stood = { ...h };
-    if (h.y < -12 && hero.st !== 'zip') { const { fighter } = fight; hero.teleport({ ...this.stood, y: this.stood.y + 0.05 }, hero.facing); fighter.hp = Math.max(Math.ceil(fighter.maxHp * 0.15), fighter.hp - Math.ceil(fighter.maxHp * 0.2)); this.game.sound('wall_crack', this.stood); }
-    for (const f of this.squad) if (f.pos.y < -4 && !f.gone && fight.foes.includes(f)) { f.yielded = true; fight.remove(f); }
+    if (h.y < -12 && hero.st !== 'zip') { const { fighter } = fight; puts(this.game, { ...this.stood, y: this.stood.y + 0.05 }); fighter.hp = Math.max(Math.ceil(fighter.maxHp * 0.15), fighter.hp - Math.ceil(fighter.maxHp * 0.2)); this.game.sound('wall_crack', this.stood); }
+    for (const f of this.squad) if (this.here(f.pos).y < -4 && !f.gone && fight.foes.includes(f)) { f.yielded = true; fight.remove(f); }
   }
-  get up(): Foe[] { return this.squad.filter((f) => f.alive && f.pos.y > -4 && !f.gone && !f.yielded); }
+  get up(): Foe[] { return this.squad.filter((f) => f.alive && this.here(f.pos).y > -4 && !f.gone && !f.yielded); }
   /** may anybody walk down it now? Nobody walks past two swords, or past the squad */
   get clear(): boolean { return this.mode === 'works' && !this.inDoor && !this.up.length; }
 
   /** one tick of the free part. True: the roof cracks */
   play(): boolean {
-    const { game, one } = this, { fight, hero } = game, h = hero.pos, foe = one.foe, act = fight.fighter.act; this.t += DT; one.tick(); this.edge();
-    const off = Math.abs(angDiff(hero.facing, Math.atan2(foe.pos.x - h.x, foe.pos.z - h.z))), d = flat(h, foe.pos), swings = !!act && act !== this.seen; this.seen = act;
+    const { game, one } = this, { fight, hero } = game, h = hero.pos, foe = one.foe, act = fight.fighter.act; this.t += DT; one.tick(); this.edge(); const { door } = seat(game), at = this.here(foe.pos);
+    const off = Math.abs(angDiff(hero.facing, Math.atan2(at.x - h.x, at.z - h.z))), d = flat(h, at), swings = !!act && act !== this.seen; this.seen = act;
     this.quiet = act || game.hand.isHeld('parry') ? 0 : this.quiet + DT;
     this.idle = this.mode === 'works' && !this.carried && this.helped <= 0 && !this.up.length ? this.idle + DT : 0;
     if (this.mode === 'works') {
       this.calm += DT; if (swings && !this.up.length && d < ROOF.draws && off < ROOF.off) this.draws(); else this.homeward();
       // whoever hasn't drawn again after a minute: they come up against everybody who comes down
-      if (!this.came && this.calm > ROOF.squad) { this.came = true; for (const [i, x] of [-0.6, 0.6, 0, 0.4].entries()) this.squad.push(send(fight, i ? 'baton' : 'shield', fight.fighter.level, V(x, 0, -1.6 - 0.7 * i), { facing: 0, committed: true })); for (const f of this.squad) f.wake(); }
-      const { up } = this; if (up.length) { if ((this.fell += DT) > ROOF.fells) { this.fell = 0; const f = up[up.length - 1]; if (flat(f.pos, h) > 2) this.fells(f); } }
+      if (!this.came && this.calm > ROOF.squad) { this.came = true; for (const [i, x] of [-0.6, 0.6, 0, 0.4].entries()) this.squad.push(send(fight, i ? 'baton' : 'shield', fight.fighter.level, door.to(x, 0, -1.6 - 0.7 * i), { facing: door.out, committed: true, ...(this.nav && { nav: this.nav }) })); for (const f of this.squad) f.wake(); }
+      const { up } = this; if (up.length) { if ((this.fell += DT) > ROOF.fells) { this.fell = 0; const f = up[up.length - 1]; if (flat(this.here(f.pos), h) > 2) this.fells(f); } }
     } else {
       this.calm = 0; if (this.t > 0 && this.threads > 0) this.cue('fighting');
       // she never chases him: he lowers his sword and steps aside, and she breaks off
@@ -114,10 +117,10 @@ export class Roof implements Extra {
     return (this.cracked = this.t >= ROOF.lasts || one.over);
   }
   /** she has one of them down for him */
-  private fells(f: Foe): void { f.yielded = true; f.awake = false; this.game.sound('jian_hit', f.pos); }
+  private fells(f: Foe): void { f.yielded = true; f.awake = false; seat(this.game).city.sound('jian_hit', f.pos); }
   /** back to where she was busy, and with her eyes on that */
   homeward(to: { at: Vec; facing: number } = ROOF.work, pace = 1.7): boolean {
-    const { foe } = this.one, dx = to.at.x - foe.pos.x, dz = to.at.z - foe.pos.z, d = Math.hypot(dx, dz), there = d < 0.08, want = there ? to.facing : Math.atan2(dx, dz), turn = angDiff(foe.facing, want);
+    const { foe } = this.one, { door } = seat(this.game), me = this.here(foe.pos), { x: dx, z: dz } = door.dir(to.at.x - me.x, to.at.z - me.z), d = Math.hypot(dx, dz), there = d < 0.08, want = there ? to.facing + door.out : Math.atan2(dx, dz), turn = angDiff(foe.facing, want);
     if (!there) { const by = Math.min(d, pace * DT); foe.carry((p) => ({ x: p.x + (dx / d) * by, y: p.y, z: p.z + (dz / d) * by }), 0); foe.vel.x = (dx / d) * pace; foe.vel.z = (dz / d) * pace; } else foe.vel.x = foe.vel.z = 0;
     foe.facing += Math.sign(turn) * Math.min(Math.abs(turn), 4 * DT); return there && Math.abs(turn) < 0.05;
   }
@@ -161,14 +164,13 @@ export class Roof implements Extra {
 }
 const roofs = new WeakMap<Game, Roof>();
 const ENDLESS = 1e7;
-/** The warm lamp over the doorway, there from the start and dark until she comes: a lamp that is put into a place while he plays has every shader of it made anew, and the picture stood for 1.4 s */
-const warm = new WeakMap<Game, THREE.PointLight>();
-export function doorLamp(game: Game): void { const l = new THREE.PointLight(0xffc68a, 0, 9, 2); l.position.set(0, 2.7, -1.5); warm.set(game, l); game.scene.add(l); }
+/** the ways of whoever fights on the roof: the city's own know nothing of what the story has put there */
+const floors = new WeakMap<Game, Nav>(); export const waysOf = (game: Game, nav: Nav): void => { floors.set(game, nav); };
 
 // ---------------------------------------------------------------- the three beats
 /** Step 6. Compulsory: nothing he does shortens it, and it can't be left */
 export const exchange: Beat = ({ game, fresh, tries }) => {
-  const { fight, scene } = game, was = fight.moves; let t = tries ? ROOF.asks - 0.6 : 0, step: Step | null = null, seen = 0, view: StandView | null = null, her: { draw(dt: number, him: Vec): void } | null = null, lost = 0, /** off his step, and not on his way back (s) */ away = 0; const own = new THREE.Group();
+  const { fight, scene } = game, { city, door } = seat(game), was = fight.moves; let t = tries ? ROOF.asks - 0.6 : 0, step: Step | null = null, seen = 0, view: StandView | null = null, her: { draw(dt: number, him: Vec): void } | null = null, lost = 0, /** off his step, and not on his way back (s) */ away = 0; const own = new THREE.Group();
   if (fresh || flat(game.hero.pos, V(0, 0, 0)) > 0.02) game.put('doorway'); game.cam.pitch = -0.12; game.cam.cut(); scene.add(own); if (game.zhen) scene.add(game.zhen.group);
   /* (the four who come up later: their bodies are made now, while she speaks) */ void game.readies?.({ shield: 1, baton: 3 }).catch((e: unknown) => { console.warn('not made beforehand:', e); });
   return {
@@ -176,9 +178,9 @@ export const exchange: Beat = ({ game, fresh, tries }) => {
     /** nobody can beat her here, and he may not leave: that is what he can do */ get todo() { return step ? { text: 'Stand against Zhen' } : null; },
     get hands() { return step ? 'all' as const : 'none' as const; }, get duel() { return step ? true as const : undefined; },
     tick() {
-      t += DT; if (!step) { if (t < ROOF.asks) return 'on'; game.put('doorway'); game.cam.pitch = -0.12; step = new Step(sceneOf(game)); const { foe } = step.her; /* (nothing he does to her ends it: her health is no number to show, and "Beat Zhen" no goal. From a million on the page shows neither) */ (foe as { maxHp: number }).maxHp = foe.hp = ENDLESS; /* (no tap of parry stops her thrust, and on the step no dodge gets him out of it: only the held one, which the sign has to say) */ foe.change(foe.kind.attacks.map((a) => ({ ...a, does: a.heavy ? 'hold' : 'parry' })), foe.kind.speed, 0); if (game.zhen) game.wears(foe, { group: new THREE.Group(), draw: (dt, him) => { her = her instanceof Fences ? her : new Fences(foe, game.zhen!); her.draw(dt, him); } }); }
+      t += DT; if (!step) { if (t < ROOF.asks) return 'on'; game.put('doorway'); game.cam.pitch = -0.12; step = new Step(sceneOf(city), { at: door.to(0, 0, 0), out: door.out }, floors.get(game)); const { foe } = step.her; /* (nothing he does to her ends it: her health is no number to show, and "Beat Zhen" no goal. From a million on the page shows neither) */ (foe as { maxHp: number }).maxHp = foe.hp = ENDLESS; /* (no tap of parry stops her thrust, and on the step no dodge gets him out of it: only the held one, which the sign has to say) */ foe.change(foe.kind.attacks.map((a) => ({ ...a, does: a.heavy ? 'hold' : 'parry' })), foe.kind.speed, 0); if (game.zhen) city.scene.add(game.zhen.group); if (game.zhen) game.wears(foe, { group: new THREE.Group(), draw: (dt, him) => { her = her instanceof Fences ? her : new Fences(foe, game.zhen!); her.draw(dt, him); } }); }
       // (Every cut of his carries him a little towards her. Out on the roof her clock stands still and she waits, for good: so he is taken back to the doorway, and if his feet can't, he is put there)
-      { const f = fight.fighter, h = game.hero.pos, far = flat(h, V(0, 0, 0)); away = step.stand.held || f.floored || !f.alive ? 0 : away + DT; if (away > 3.5) { away = 0; game.put('doorway'); } else if (away > 0.7) f.step(Math.atan2(-h.x, -h.z), far, far / 3); }
+      { const f = fight.fighter, h = game.hero.pos, far = flat(h, V(0, 0, 0)); away = step.stand.held || f.floored || !f.alive ? 0 : away + DT; if (away > 3.5) { away = 0; game.put('doorway'); } else if (away > 0.7) f.step(Math.atan2(-h.x, -h.z) + door.out, far, far / 3); }
       step.tick(); if (step.lostTries > lost) { lost = step.lostTries; game.sound('m6/stair-head.again'); }
       if (step.stand.stopped > seen) { seen = step.stand.stopped; game.sound('table_tap'); }
       return step.ended === 'done' ? 'done' : step.ended === 'failed' ? 'lost' : 'on';
@@ -186,13 +188,13 @@ export const exchange: Beat = ({ game, fresh, tries }) => {
     draw(dt: number) {
       if (!step) { if (game.zhen) (her ??= new AtWork(game.zhen, { pos: V(0.3, 0, 4.2), facing: 0.2 })).draw(dt, game.hero.pos); return; }
       if (!view) {
-        view = new StandView(step, own as unknown as THREE.Scene); const lamp = warm.get(game), its = own.children.find((o) => (o as THREE.PointLight).isPointLight) as THREE.PointLight | undefined; if (lamp && its) { lamp.position.copy(its.position); lamp.intensity = its.intensity; its.removeFromParent(); }
+        view = new StandView(step, own as unknown as THREE.Scene); city.scene.add(own); /* (the kit draws it where the fight is; and a lamp more would have every shader of the city made anew) */ own.children.find((o) => (o as THREE.PointLight).isPointLight)?.removeFromParent();
         // (what else the kit shows here is made between the pictures, and is there as soon as it can be drawn)
         const v = (game as unknown as { view?: { makes?(o: THREE.Object3D): Promise<void> } }).view; if (v?.makes) { own.visible = false; void v.makes(own).then(() => { own.visible = true; }); }
       }
       view.draw(dt);
     },
-    stop() { if (step) { step.stand.end(); if (fight.foes.includes(step.her.foe)) fight.remove(step.her.foe); if (step.ended === 'done') game.cue('exchange-over'); } fight.moves = was; own.removeFromParent(); { const l = warm.get(game); if (l) l.intensity = 0; } game.zhen?.group.removeFromParent(); },
+    stop() { if (step) { step.stand.end(); if (fight.foes.includes(step.her.foe)) fight.remove(step.her.foe); if (step.ended === 'done') game.cue('exchange-over'); } fight.moves = was; own.removeFromParent(); game.zhen?.group.removeFromParent(); },
   } as Playing;
 };
 
@@ -226,12 +228,12 @@ export const cart: Beat = ({ game, fresh }) => {
   return {
     get hands() { return is ? 'none' as const : t < CART.deaf ? 'walk' as const : 'all' as const; },
     tick() {
-      t += DT; roof.one.tick(); roof.edge(); const h = hero.pos;
+      t += DT; roof.one.tick(); roof.edge(); const h = hero.pos, at = seat(game).door.from(her.pos);
       // (she bends to it with her open side to him: her left, a third of the way round)
-      roof.homeward({ at: hers, facing: Math.atan2(h.x - her.pos.x, h.z - her.pos.z) - 1.9 }, 4);
+      roof.homeward({ at: hers, facing: Math.atan2(h.x - at.x, h.z - at.z) - 1.9 }, 4);
       if (is) return (over -= DT) <= 0 ? 'done' : 'on';
       const a = fight.fighter.act; if (a !== seen) { seen = a; hit = false; }
-      if (a && !hit && t > CART.deaf && a.t >= a.move.wind) { hit = true; if (flat(h, her.pos) < (a.move.heavy ? CART.reach : CART.light) && Math.abs(angDiff(hero.facing, Math.atan2(her.pos.x - h.x, her.pos.z - h.z))) < 0.8) { fight.freeze(16); game.sound('jian_heavy', her.chest); ends('cut'); return 'on'; } }
+      if (a && !hit && t > CART.deaf && a.t >= a.move.wind) { hit = true; if (flat(h, at) < (a.move.heavy ? CART.reach : CART.light) && Math.abs(angDiff(hero.facing, Math.atan2(at.x - h.x, at.z - h.z))) < 0.8) { fight.freeze(16); seat(game).city.sound('jian_heavy', her.chest); ends('cut'); return 'on'; } }
       if (!asked && t > CART.waits) { asked = true; game.cue('does-nothing'); } if (asked && t > CART.waits + 3) ends('lifted');
       return 'on';
     },

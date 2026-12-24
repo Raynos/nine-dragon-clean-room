@@ -2,6 +2,7 @@
 // fall/red-door/gallery.ts, with its own sky, light and haze; here it is only fetched ahead, shown from the cut on, and put away.
 import type { Object3D } from 'three/webgpu';
 import type { Game, Lens } from '../../../pages/one/types';
+import { seat } from './where';
 import { galleryFall, type GalleryFall } from '../../fall/red-door/gallery';
 
 /** the first posts crack this long before the cut (s) */
@@ -12,8 +13,8 @@ type Drawn = { readonly pictures: number; readonly shaders: { readonly asked: nu
 const waits = (ms: number): Promise<void> => new Promise((r) => { setTimeout(r, ms); });
 const seen = new WeakMap<Game, Promise<Across | null>>();
 /** Asked for when the theatre is built, while he still plays elsewhere: what stops the picture for a moment stops it there. Null: it does not come, and the shot stays black */
-export const across = (game: Game): Promise<Across | null> => {
-  let a = seen.get(game); if (!a) seen.set(game, (a = galleryFall({ phone: matchMedia('(pointer: coarse)').matches }).then((f) => new Across(game, f)).catch((e: unknown) => { console.warn('the fall seen from across the canyon does not come:', e); return null; }))); return a;
+export const across = (place: Game): Promise<Across | null> => {
+  /* (it stands where the city has that block, whatever place he is in) */ const game = seat(place).city; let a = seen.get(game); if (!a) seen.set(game, (a = galleryFall({ phone: matchMedia('(pointer: coarse)').matches }).then((f) => new Across(game, f)).catch((e: unknown) => { console.warn('the fall seen from across the canyon does not come:', e); return null; }))); return a;
 };
 
 export class Across {
