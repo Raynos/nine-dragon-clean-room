@@ -103,7 +103,7 @@ export const shek = (city: Game, door: Doorway, nav: () => Nav | null = () => nu
     },
     stop() { first?.stop(); fight.stop(); game.extras.delete(lead); scene.remove(lead.group); body.end(); if (update) him.update = update; else delete (him as { update?: unknown }).update; for (const o of more) city.scene.remove(o); if (him.sword) him.sword.visible = true; },
   };
-  return Object.assign(playing, { shek: fight });
+  return Object.assign(playing, { shek: fight, /* (under this name the city passes it on) */ fight });
 };
 
 /** `place`: the frame it is told in (the-burying.ts); `in`: which of its three stretches, for he goes from one to the next on his own feet */
