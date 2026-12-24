@@ -14,7 +14,7 @@ import {
   Fn, clamp, dot, float, fract, length, log2, luminance, max, min, mix, mrt, normalView, output, packNormalToRGB, pass, pow, sample, screenCoordinate,
   screenUV, sin, smoothstep, texture, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, velocity,
 } from './tsl';
-import { exp2, passTexture } from 'three/tsl';
+import { exp2, passTexture, select } from 'three/tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { traa } from 'three/addons/tsl/display/TRAANode.js';
@@ -66,7 +66,8 @@ class Eye extends THREE.Node {
     this.follow.fragmentNode = Fn(() => {
       const sum = vec2(0).toVar(), patch: N = texture(this.patch.texture);
       for (let y = 1; y < H; y += 2) for (let x = 1; x < W; x += 2) sum.addAssign(patch.sample(vec2(x / W, y / H)).xy);
-      const want = float(Math.log2(KEY)).sub(sum.x.div(max(sum.y, .01))).clamp(-EYE * 2.5, EYE * 2.5), old = this.before.sample(vec2(.5)).x;
+      // (What is kept here from one picture to the next and is no number would stay for good: after one step of time that was none the square stayed a sixth too dark. Such a value counts as none, and the eye starts anew)
+      const reads = float(Math.log2(KEY)).sub(sum.x.div(max(sum.y, .01))).toVar(), want = (select as N)(reads.abs().lessThan(100), reads, float(0)).clamp(-EYE * 2.5, EYE * 2.5).toVar(), had = this.before.sample(vec2(.5)).x.toVar(), old = (select as N)(had.abs().lessThan(100), had, want);
       return vec4(mix(old, want, mix(this.rate.x, this.rate.y, smoothstep(-.1, .1, old.sub(want)))), 0, 0, 1);
     })();
     builder.getNodeProperties(this).source = this.scene;
