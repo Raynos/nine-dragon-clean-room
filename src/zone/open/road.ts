@@ -108,7 +108,7 @@ export default {
       let i = real(has.was + 1); while (i < all.length && s - w.at[i]! > PAST) { has.was = i; i = real(i + 1); } 
       /* (off an edge the way goes down by a leap, and its next corner lies straight below him: that is no direction. Then to the one after it: where he comes down he is on the way again) */
       const below = (c: Vec): boolean => p.y - c.y > UNDER[1] && Math.hypot(c.x - p.x, c.z - p.z) < UNDER[0];
-      /* (half a metre beside where he can stand a corner was never passed, and lay at his feet for nine minutes: whoever follows it stands still there) */ const feet = (c: Vec): boolean => clock - has.since > STANDS && gap(p, c) < ((c as Leg).fold ? FEET / 2 : FEET);
+      /* (half a metre beside where he can stand a corner was never passed, and lay at his feet for nine minutes: whoever follows it stands still there) */ const feet = (c: Vec): boolean => (clock - has.since > STANDS && gap(p, c) < ((c as Leg).fold ? FEET / 2 : FEET)) || /* (on a stair's landing the way asked anew showed him the point under his feet for a second, every eight) */ (!!(c as Leg).fold && gap(p, c) < TREADS / 3);
       while (i + 1 < all.length && below(all[i]!)) { has.was = i; i = real(i + 1); }
       /* (only the one, and only where he can go straight on from: on a stair that folds back it leapt over two of them, and he ran at the next flight through its railing) */ if (i < all.length && feet(all[i]!) && (real(i + 1) >= all.length || clear(real(i + 1)))) { has.was = i; i = real(i + 1); has.since = clock; }
       if (i >= all.length) return at; if (has.to !== i) { has.to = i; has.near = Infinity; }

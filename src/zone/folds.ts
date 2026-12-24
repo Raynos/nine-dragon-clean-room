@@ -34,8 +34,9 @@ export function folded(path: readonly Vec[], all: readonly Fold[] = FOLDS): Step
   let out: Step[] = [...path];
   for (const f of all) {
     const its = out.map((p) => on(f, p)), i = its.findIndex((o) => o.off < ITS), j = last(its, (o) => o.off < ITS); if (i < 0 || j <= i) continue; const a = its[i]!.s, b = its[j]!.s; if (Math.abs(b - a) < SHORT) continue;
-    const at = alongs(f), between = f.flatMap((p, k): Step[] => (at[k]! > Math.min(a, b) - PASSED && at[k]! < Math.max(a, b) + PASSED && gap(p, out[i]!) > PASSED && gap(p, out[j]!) > PASSED ? [{ ...p, fold: true }] : [])); if (b < a) between.reverse();
-    out = [...out.slice(0, i + 1), ...between, ...out.slice(j)];
+    const at = alongs(f), between = f.flatMap((p, k): Step[] => (at[k]! > Math.min(a, b) - PASSED && at[k]! < Math.max(a, b) + PASSED && (i > 0 || gap(p, out[0]!) > PASSED) ? [{ ...p, fold: true }] : [])); if (b < a) between.reverse();
+    /* (a corner of the floors that lies at one of its points goes: a hand's breadth beside the flight's middle he runs along its rail, and at the rail's end he hung for 143 s) */ const same = (k: number): boolean => k > 0 && k < out.length - 1 && between.some((p) => gap(p, out[k]!) <= PASSED);
+    out = [...out.slice(0, same(i) ? i : i + 1), ...between, ...out.slice(same(j) ? j + 1 : j)];
   }
   return out;
 }

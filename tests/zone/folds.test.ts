@@ -53,6 +53,11 @@ it('from the yards under it, where a fall ends, to the foot of its lowest flight
     const r = await goes(from, DOWN, (p) => p.y > 332, 40), foot = SECOND[0]!; expect(r.at.y, JSON.stringify(r)).toBeGreaterThan(331.9); const to = r.turns.findIndex((t) => gap(foot, { x: Number(t.split(' ')[0]), y: Number(t.split(' ')[1]), z: Number(t.split(' ')[2]) }) < 1), over = r.turns.findIndex((t) => Number(t.split(' ')[1]) > 326); expect(to, JSON.stringify(r)).toBeGreaterThanOrEqual(0); expect(over < 0 || over > to, JSON.stringify(r)).toBe(true);
   }
 }, 90_000);
+it('whoever stands on a landing is shown the next flight, and not the spot under his feet now and then', async () => {
+  const from = { x: -180.01, y: 396.93, z: -170.63 }, hero = { pos: { ...from }, grounded: true }, mmo = new Mmo(); for (const id of ways.ids) all.gates(id, ways.gates(id)); for (const id of nav.loaded) nav.drop(id); mmo.log('test', [{ id: 'm15', name: 'Q', kind: 'main', state: 'running', lines: [], at: UP }]); const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos));
+  const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: () => true } } } as never))!, shown = new Set<string>(); for (let t = 0; t < 20; t += 1 / 60) { round.tick(hero.pos); run.tick!(1 / 60); const at = mmo.roads[0]?.at; if (at && t > 3) shown.add(`${at.x.toFixed(2)} ${at.y.toFixed(2)} ${at.z.toFixed(2)}`); }
+  expect([...shown]).toEqual(['-179.77 400.06 -164.92']);
+}, 60_000);
 it.each([['the yard stair', 2], ['the gardeners\' stair', 3]] as const)('and %s, up and down', async (_, k) => {
   const f = ALL[k]!, foot = f[0]!, head = f.at(-1)!, middle = f[f.length >> 1]!, far = (p: V3): V3 => { const q = all.nearest(p, 3); if (!q) throw new Error(`no floor at ${JSON.stringify(p)}`); return q; }; const up = await goes(middle, far(head), (p) => p.y > head.y - 1, 40), down = await goes(middle, far(foot), (p) => p.y < foot.y + 1, 40); expect(up.at.y, JSON.stringify(up)).toBeGreaterThan(head.y - 1.1); expect(down.at.y, JSON.stringify(down)).toBeLessThan(foot.y + 1.1);
 }, 90_000);
