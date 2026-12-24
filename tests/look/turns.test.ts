@@ -1,0 +1,24 @@
+// Whose shader is made when: under the cover what the first view needs, then one thing after the other, the nearest first.
+import * as THREE from 'three/webgpu';
+import { expect, it } from 'vitest';
+import { personOf } from '../../src/look/ready';
+import { Gate, first } from '../../src/look/turns';
+
+const box = new THREE.BoxGeometry(); box.computeBoundingSphere(); const lit = (name = '', transparent = false) => { const m = new THREE.MeshStandardNodeMaterial({ transparent }); m.name = name; return m; };
+const at = (x: number, m: THREE.Material, scene: THREE.Object3D) => { const o = new THREE.Mesh(box, m); o.position.x = x; scene.add(o); o.updateMatrixWorld(); return o; };
+const rest = () => new Promise((r) => { setTimeout(r); });
+
+it('lets through at first what is solid and lit, he himself, and what lies over the picture; not what glows, small print or other people', () => {
+  const scene = new THREE.Scene(), him = new THREE.Group(); scene.add(him); const glow = new THREE.MeshBasicNodeMaterial(), hat = new THREE.Mesh(box, glow); him.add(hat);
+  expect(first(at(0, lit(), scene), lit(), him, false)).toBe(true); expect(first(at(0, glow, scene), glow, him, false)).toBe(false); expect(first(hat, glow, him, true)).toBe(true); expect(first(new THREE.Mesh(box, glow), glow, him, false)).toBe(true);
+  expect(first(at(0, lit('Bills'), scene), lit('Bills'), him, false)).toBe(false); expect(first(at(0, lit('', true), scene), lit('', true), him, false)).toBe(false); expect(first(at(0, lit(), scene), lit(), him, true)).toBe(false);
+});
+it('holds nothing back unless it was told to', () => { const g = new Gate(personOf), scene = new THREE.Scene(); expect(g.lets(at(0, lit('Bills'), scene), lit('Bills'))).toBe(true); expect(g.held).toBe(0); });
+it('then makes one new thing every few pictures, the nearest first, and what is made like it comes along', async () => {
+  const g = new Gate(personOf, 2), scene = new THREE.Scene(), a = new THREE.MeshBasicNodeMaterial(), b = new THREE.MeshBasicNodeMaterial(), far = at(50, a, scene), near = at(3, b, scene), twin = at(90, b, scene); g.mode = 'slow'; const came: string[] = [];
+  for (let n = 0; n < 6; n++) { const now = ([['far', far], ['near', near], ['twin', twin]] as const).filter(([, o]) => g.lets(o, o.material)).map(([k]) => k).join(' '); came.push(now); await rest(); }
+  expect(came).toEqual(['', 'near twin', 'near twin', 'far near twin', 'far near twin', 'far near twin']); expect(g.held).toBe(0);
+});
+it('knows that part of somebody still waits', () => {
+  const g = new Gate(personOf), scene = new THREE.Scene(), who = new THREE.Group(); scene.add(who); g.mode = 'first'; const hat = at(0, lit(), who); who.add(new THREE.SkinnedMesh(box, lit())); expect(g.lets(hat, hat.material)).toBe(false); expect(g.lacks(who)).toBe(true); expect(g.held).toBe(1);
+});

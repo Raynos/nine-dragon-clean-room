@@ -17,6 +17,7 @@ import * as THREE from 'three/webgpu';
 import { did, works } from '../core/works';
 import { letsTextsGo } from './modules';
 import { OnceMore, type Wants } from './once-more';
+import { Gate } from './turns';
 
 type Promises = Promise<unknown>[];
 /** three counts who needs it, and throws a finished shader away with the last one. One more is counted here: what the graphics chip has made once stays for as long as the page, and the next place finds it */
@@ -25,10 +26,11 @@ interface Used { usedTimes: number }
 interface Pipelines { isReady(item: { object: THREE.Object3D }): boolean }
 interface Backend { isWebGPUBackend?: boolean; get(pipeline: object): { pipeline?: unknown; error?: boolean }; createRenderPipeline(item: unknown, promises: Promises | null): void }
 export interface Ready {
+  /** what may be asked for now, and what waits its turn (turns.ts) */ readonly gate: Gate;
   /** shaders asked for, and those of them that are there */ readonly asked: number; readonly here: number;
   /** whose shaders they are, in the order they were asked for. What comes in here during play was missing from a picture: show it once before */ readonly names: readonly string[];
   /** whose shaders the chip has refused, each time it did (once-more.ts); and how many of them are missing now. Both are for whoever checks a page */ readonly failed: readonly string[]; readonly missing: number;
-  /** ends when nothing is on its way and two pictures in a row have asked for nothing. `pictures`: how many were drawn so far */
+  /** ends when nothing is on its way or waits its turn, and two pictures in a row have asked for nothing. `pictures`: how many were drawn so far */
   all(pictures: () => number): Promise<void>;
   /** ends when nothing within `r` m of him has been missing for two pictures, and nothing that lies over the whole picture. What is farther off comes in while he plays */ near(him: THREE.Vector3Like, r: number, pictures: () => number): Promise<void>;
   /** ends when no part of whoever this is has been missing for two pictures */ stands(person: THREE.Object3D, pictures: () => number): Promise<void>;
@@ -69,13 +71,14 @@ async function whole(o: Parameters<typeof firstPictures>[0]): Promise<void> {
 export function inBackground(renderer: THREE.WebGPURenderer): Ready {
   letsTextsGo(renderer);
   const backend = renderer.backend as unknown as Backend, was = backend.createRenderPipeline; let asked = 0, here = 0, /** when a shader last came in: while they come, somebody who waits is not forgotten */ moved = 0; const names: string[] = [];
-  /** how many shaders are on their way for a thing */ const coming = new Map<THREE.Object3D, number>(), misses = (person: THREE.Object3D): boolean => { for (const o of coming.keys()) for (let at: THREE.Object3D | null = o; at; at = at.parent) if (at === person) return true; return false; };
+  /** how many shaders are on their way for a thing */ const coming = new Map<THREE.Object3D, number>(), gate = new Gate(personOf), misses = (person: THREE.Object3D): boolean => { if (gate.lacks(person)) return true; for (const o of coming.keys()) for (let at: THREE.Object3D | null = o; at; at = at.parent) if (at === person) return true; return false; };
   /** whose a thing is, as long as he has never been whole. After that he is drawn as he comes: a new sword must not make him blink */ const whose = new WeakMap<THREE.Object3D, THREE.Object3D | null>(), met = new WeakMap<THREE.Object3D, number>(), whole = new WeakSet<THREE.Object3D>();
   const waits = (o: THREE.Object3D): boolean => {
     let person = whose.get(o); if (person === undefined) whose.set(o, (person = personOf(o))); if (!person) return false;
     if (!whole.has(person)) { /* (his other parts are asked for in the same picture, after this one: a picture is drawn in one go, so what is put off comes after the last of them) */ if (!met.has(person)) { const t = performance.now(); void Promise.resolve().then(() => met.set(person, t)); return true; } if (misses(person)) { if (performance.now() - Math.max(met.get(person)!, moved) < STUCK) return true; console.warn(`drawn as he is, for part of him never came: ${person.name || 'somebody'} (${[...coming.keys()].filter((x) => { for (let at: THREE.Object3D | null = x; at; at = at.parent) if (at === person) return true; return false; }).map((x) => x.name || x.type).join(', ')})`); } whole.add(person); }
     whose.set(o, null); return false;
   };
+  if (backend.isWebGPUBackend) { const r = renderer as unknown as { renderObject?: (o: THREE.Object3D, scene: unknown, camera: unknown, geometry: unknown, m: THREE.Material, ...rest: unknown[]) => void }, draws = r.renderObject; if (draws) r.renderObject = function (o, scene, camera, geometry, m, ...rest) { if (gate.lets(o, m)) draws.call(this, o, scene, camera, geometry, m, ...rest); }; }
   const more = new OnceMore((p) => backend.get(p), (item) => backend.createRenderPipeline(item, null));
   const { _pipelines: lines } = renderer as unknown as { _pipelines?: Pipelines };
   if (backend.isWebGPUBackend && lines) { const is = lines.isReady; lines.isReady = function (item) { more.drawn(item as unknown as Wants); return !waits(item.object) && is.call(this, item); }; }
@@ -83,17 +86,17 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
     const mine: Promises = promises ?? []; const from = mine.length;
     was.call(this, item, mine); asked++; works(); const { pipeline: p } = item as { pipeline?: Used & { vertexProgram?: Used; fragmentProgram?: Used } }; for (const x of [p, p?.vertexProgram, p?.fragmentProgram]) if (x) x.usedTimes++;
     const { material, object } = item as { material?: { name?: string; type?: string }; object?: { name?: string } }; const name = `${material?.name || material?.type || '?'} on ${object?.name || '?'}`; names.push(name);
-    const thing = (item as { object?: THREE.Object3D }).object; if (thing) coming.set(thing, (coming.get(thing) ?? 0) + 1);
+    /* (nobody waits for his shade alone: it is drawn again when all have come) */ const thing = material?.name === 'ShadowMaterial' ? undefined : (item as { object?: THREE.Object3D }).object; if (thing) coming.set(thing, (coming.get(thing) ?? 0) + 1);
     void Promise.allSettled(mine.slice(from))
       .then(() => { more.answered(p, name); here++; moved = performance.now(); if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); did('shaders'); });
   };
   return {
-    get asked() { return asked; }, get here() { return here; }, names, failed: more.failed, get missing() { return more.missing; },
+    gate, get asked() { return asked; }, get here() { return here; }, names, failed: more.failed, get missing() { return more.missing; },
     async stands(person, pictures) { for (let from = pictures(); pictures() < from + 2 || misses(person);) { if (misses(person)) from = pictures(); await new Promise((done) => setTimeout(done, 8)); } },
     async near(him, r, pictures) { const lacks = (): boolean => { for (const o of coming.keys()) if (reaches(o, him, r)) return true; return false; }; for (let from = pictures(); pictures() < from + 2 || lacks();) { if (lacks()) from = pictures(); await new Promise((done) => setTimeout(done, 8)); } },
     async all(pictures) {
       for (let seen = -1, since = 0; ;) {
-        if (asked !== seen || here < asked) { seen = asked; since = pictures(); } else if (pictures() >= since + 2) return;
+        if (asked !== seen || here < asked || gate.held) { seen = asked; since = pictures(); } else if (pictures() >= since + 2) return;
         await new Promise((done) => setTimeout(done, 8));
       }
     },

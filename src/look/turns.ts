@@ -1,0 +1,67 @@
+// Whose shader is made when. On a first visit the graphics chip builds each one for about 0.4 s, eight at a time, and before that the page writes its text: 122 of them were
+// 7.7 of the 17.5 s from Play to the first step (24 December 2026). None are twins, and a short one takes hardly less time than a long one: only their NUMBER counts.
+//
+//   gate.mode = 'first'    under the cover: only what the first view can't do without goes through (`first`): he himself, the ground, the walls, what is solid and lit
+//   gate.mode = 'slow'     while he walks: whatever is new waits its turn, one thing every few pictures, the nearest and largest first
+//   gate.mode = 'all'      whatever comes goes through at once: missions' places, journeys
+//
+// What waits isn't in the picture. It is held back before three.js has looked at it, so it costs nothing: no text, no buffers. Only what is NEW waits. A thing whose material was
+// already drawn on a thing of the same make goes through at once, for its shader is there.
+import * as THREE from 'three/webgpu';
+
+export type Mode = 'first' | 'slow' | 'all';
+/** pictures from one new thing to the next while he walks */ export const EVERY = 3;
+/** lit and solid, and yet nobody misses them in the first second */
+const LATER = /^(Bills|Prints|StreetPrints|washing|leaves|travel stop|old bronze|crowd|eye shade)/;
+
+/** the outermost thing it hangs in below the scene; null: it is in no scene, and lies over the whole picture */
+const top = (o: THREE.Object3D): THREE.Object3D | null => { let at = o; while (at.parent) { if ((at.parent as THREE.Scene).isScene) return at; at = at.parent; } return null; };
+export const within = (o: THREE.Object3D, whom: THREE.Object3D | null | undefined): boolean => { for (let at: THREE.Object3D | null = o; whom && at; at = at.parent) if (at === whom) return true; return false; };
+/** can the first view not do without it? `person`: is it part of somebody */
+export function first(o: THREE.Object3D, m: THREE.Material, him: THREE.Object3D | null | undefined, person: boolean): boolean {
+  if (!top(o) || within(o, him)) return true; const lit = !!(m as { isMeshStandardMaterial?: boolean; isMeshStandardNodeMaterial?: boolean }).isMeshStandardNodeMaterial || !!(m as { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial;
+  return lit && !m.transparent && !person && !LATER.test(m.name);
+}
+
+/** what a shader is written for besides its material: how the thing is made. Two things alike in this share theirs */
+export function make(o: THREE.Object3D): string {
+  const m = o as THREE.Mesh & { isInstancedMesh?: boolean; isBatchedMesh?: boolean; isSkinnedMesh?: boolean; isSprite?: boolean; isPoints?: boolean; count?: number }, g = m.geometry as THREE.BufferGeometry | undefined;
+  return `${m.isInstancedMesh ? 'i' : ''}${m.isBatchedMesh ? 'b' : ''}${m.isSkinnedMesh ? 's' : ''}${m.isSprite ? 'p' : ''}${m.isPoints ? 'o' : ''}${m.receiveShadow ? 'r' : ''}${g ? Object.keys(g.attributes).sort().join() : ''}${g?.morphAttributes && Object.keys(g.morphAttributes).length ? 'm' : ''}`;
+}
+
+const ball = new THREE.Sphere();
+/** the smaller, the sooner: how far its nearest side is from him, and less for what is large */
+export function rank(o: THREE.Object3D, him: THREE.Vector3Like): number {
+  const m = o as THREE.Mesh & { boundingSphere?: THREE.Sphere | null }, size = m.boundingSphere ?? m.geometry?.boundingSphere; if (!size || !(size.radius >= 0)) return 0;
+  ball.copy(size).applyMatrix4(o.matrixWorld); return Math.max(0, ball.center.distanceTo(him) - ball.radius) - Math.min(ball.radius, 20) * 0.2;
+}
+
+export class Gate {
+  mode: Mode = 'all';
+  /** he himself */ him: () => THREE.Object3D | null | undefined = () => null;
+  /** whom a thing belongs to (ready.ts) */ constructor(private readonly personOf: (o: THREE.Object3D) => THREE.Object3D | null, private readonly every = EVERY) {}
+  private readonly through = new WeakSet<THREE.Object3D>(); private readonly known = new WeakMap<THREE.Material, Set<string>>();
+  /** what waits, and in which picture and when (ms) it was last wanted */ private readonly waiting = new Map<THREE.Object3D, { m: THREE.Material; last: number; t: number }>();
+  private picture = 0; private due = 0; private open = false;
+  /** so many wait. What no picture has wanted for a second doesn't: he looks elsewhere, or it is gone */ get held(): number { const t = performance.now(); let n = 0; for (const w of this.waiting.values()) if (t - w.t < 1000) n++; return n; }
+  /** does a part of whoever this is wait? */ lacks(person: THREE.Object3D): boolean { for (const o of this.waiting.keys()) if (within(o, person)) return true; return false; }
+
+  /** Is it drawn now? Asked for everything in every picture, before three.js looks at it */
+  lets(o: THREE.Object3D, m: THREE.Material): boolean {
+    if (this.through.has(o)) return true;
+    if (this.mode !== 'all' && !this.knows(o, m) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
+      if (!this.open) { this.open = true; void Promise.resolve().then(() => this.ends()); }
+      const w = this.waiting.get(o), t = performance.now(); if (w) { w.last = this.picture; w.t = t; } else this.waiting.set(o, { m, last: this.picture, t }); return false;
+    }
+    this.goes(o, m); return true;
+  }
+  private knows(o: THREE.Object3D, m: THREE.Material): boolean { return !!this.known.get(m)?.has(make(o)); }
+  private goes(o: THREE.Object3D, m: THREE.Material): void { this.through.add(o); this.waiting.delete(o); let k = this.known.get(m); if (!k) this.known.set(m, (k = new Set())); k.add(make(o)); }
+  /** a picture is drawn in one go, so this comes right after it: who is next? */
+  private ends(): void {
+    this.open = false; const now = this.picture++; for (const [o, w] of this.waiting) if (now - w.last > 120) this.waiting.delete(o);
+    if (this.mode !== 'slow' || now < this.due) return; this.due = now + this.every; const at = new THREE.Vector3().setFromMatrixPosition(this.him()?.matrixWorld ?? new THREE.Matrix4());
+    let best: THREE.Object3D | null = null, least = Infinity; for (const [o, w] of this.waiting) if (w.last === now) { const r = rank(o, at); if (r < least) { least = r; best = o; } }
+    if (best) this.goes(best, this.waiting.get(best)!.m);
+  }
+}

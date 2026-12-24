@@ -18,7 +18,9 @@ const SHOWS = t.uniform(0).onObjectUpdate(({ object }: { object?: THREE.Object3D
  *  `deep`: how far under and over the surface it counts, for a face bends away faster than its blood is wide */
 interface Stain { readonly at: THREE.Vector3; readonly way: THREE.Vector3; readonly out: THREE.Vector3; readonly wide: number; readonly long: number; readonly deep: number; readonly thin: number; readonly red: readonly [number, number, number] }
 
-const done = new WeakMap<Hero, { value: number }>();
+const done = new WeakMap<Hero, { value: number }>(), whole = new WeakMap<Hero, () => Promise<void>>();
+/** The same before his first picture, and ends when his head has it too: called for later, his shaders were made twice, and he was gone from the picture until they came (24 December 2026) */
+export async function stained(him: Hero): Promise<void> { bleeds(him); await whole.get(him)!(); }
 export function bleeds(him: Hero): { value: number } {
   const had = done.get(him); if (had) return had; const blood = { value: 0 }; done.set(him, blood);
   const { restPos: p, id } = him.rig, shoulder = p[id.armL], elbow = p[id.foreL], way = elbow.clone().sub(shoulder).normalize(), out = new THREE.Vector3(-way.y, way.x, 0).normalize();
@@ -26,10 +28,10 @@ export function bleeds(him: Hero): { value: number } {
   const own = new Set<THREE.Object3D>(him.meshes), give = (o: THREE.Object3D, s: Stain): void => { const { material: m } = o as THREE.Mesh; for (const one of Array.isArray(m) ? m : [m]) stains(one as THREE.NodeMaterial, s); };
   him.group.traverse((o) => { if (!(o as THREE.Mesh).isMesh) return; o.userData.blood = blood; if (own.has(o)) give(o, sleeve); });
   // the finished head is drawn in numbers of its own: they are in its file, where his eyes are too (mm). Below his right brow's outer end, past the eye and down the cheek
-  void readHead('ren-tao', ['play']).then(({ file }) => {
+  /* (a second time changes nothing but a head that has come since) */ const brows = (): Promise<void> => readHead('ren-tao', ['play']).then(({ file }) => {
     const [x, y, z] = [...file.eyes].sort((a, b) => a[0] - b[0])[0], brow: Stain = { at: new THREE.Vector3(x - 21, y + 15, z + 12).divideScalar(1000), way: new THREE.Vector3(0.12, -1, 0).normalize(), out: new THREE.Vector3(0, 0, 1), wide: 0.0075, long: 0.058, deep: 0.03, thin: 0.12, red: [0.16, 0.009, 0.007] };
     him.group.traverse((o) => { if ((o as THREE.Mesh).isMesh && !own.has(o)) give(o, brow); });
-  }).catch((e: unknown) => { console.warn('no blood on his brow:', e); });
+  }).catch((e: unknown) => { console.warn('no blood on his brow:', e); }); whole.set(him, brows); void brows();
   return blood;
 }
 
