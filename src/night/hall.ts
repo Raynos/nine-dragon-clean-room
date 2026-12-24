@@ -2,7 +2,7 @@
 // to play in, the passages, the bills on the pillars. No pictures and no `document`, so that a worker can do it (src/zone/city/shapes.ts). What comes out
 // of the art catalogue, and the painted signs, are in dress.ts.
 import { greatFloor } from './floor';
-import { HOLE, WELL_WALLS, stairHouse } from './stair-house';
+import { HOLE, WELL_WALLS, railingSolids, stairHouse } from './stair-house';
 import type { Solid } from '../core/place';
 import { HALL } from '../kit/wreck-hall';
 import { Block, type Ask, type PartName } from '../look/kit/block';
@@ -53,7 +53,7 @@ export function hall(m: MarketPlace, { city = false, down = false, up = null, br
   }));
   // the stalls are whole again, but for the heap; two are gone altogether
   for (const [i, q] of HALL.stalls.entries()) { const n = i + 1; if (n === GAP || n === TRADER) { states.add(`stall ${n}`, 'gone', () => {}); states.show(`stall ${n}`, 'gone'); if (n === GAP || breaks) continue; } else states.show(`stall ${n}`, n === HEAP ? 'broken' : 'whole'); if (!breaks) ground.solids.push(box(q.at.x, q.at.z, q.hx, n === HEAP ? 0.6 : 1, q.hz)); }
-  states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); if (city) stairHouse(b, down);
+  states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); if (city) { stairHouse(b, down); ground.solids.push(...railingSolids(down).map((q) => ({ ...q, tone: 'wall' as const }))); }
   // The stair to the square: once that is open the grille is up, with its sign and light, and he may go as far as its first steps. Until then it is shut, for him and for the lens
   m.grille(!city && !up, true); if (!city) ground.solids.push(up ? box(17.75, 0, 0.1, 4.6, 3.3) : box(14.35, 0, 0.06, 4.6, 1.75));
   // the trader's table: its back is on the south side

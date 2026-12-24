@@ -1,5 +1,6 @@
 // The stair from the market's halls up to Dragon Gate Square, 24 m in eight flights, for the city: it lies on the city's own steps and landings
 // (docs/research/v2-for-real/big/tools/city/startstair.py), which bear him and are not drawn. Open to the gorge in the north, homes in the south, the kitchens' street behind the wall in the east (floor.ts). In the hall's metres.
+import type { BoxCol } from '../core/physics';
 import { dice } from '../look/stand/street';
 import type { Lamp, Paint, Shape, V3 } from '../look/parts/shape';
 import type { Block } from '../look/kit/block';
@@ -14,6 +15,24 @@ function railing(s: Shape, a: readonly [number, number, number], b: readonly [nu
   const long = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(long / 0.9)), at = (k: number, up: number): [number, number, number] => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + up, a[2] + (b[2] - a[2]) * k];
   for (const up of [1.04, 0.55]) s.tube([at(0, up), at(1, up)], up > 1 ? 0.032 : 0.018, IRON, 7); for (let i = 0; i <= n; i++) s.tube([at(i / n, 0), at(i / n, 1.04)], 0.02, IRON, 5);
 }
+/** Every railing of the stair, from its low or western end to the other: both sides of each flight, the open sides of each landing, and round the hole for the flights down. Drawn and solid from this one
+ *  list: they were only drawn, and whoever ran straight on over the top landing fell 20 m into the market */
+export function railings(down = false): (readonly [V3, V3])[] {
+  const out: (readonly [V3, V3])[] = [], w = WIDE / 2;
+  for (let k = 0; k < FLIGHTS; k++) {
+    const east = k % 2 === 0, y0 = k * RISE, y1 = y0 + RISE, z = east ? -SIDE : SIDE; for (const q of [z - w, z + w]) out.push(east ? [[FOOT, y0, q], [HEAD, y1, q]] : [[HEAD, y0, q], [FOOT, y1, q]]);
+    if (k === FLIGHTS - 1) break; const [x0, x1] = east ? [HEAD, EAST] : [WEST, FOOT]; for (const q of [-HALF + 0.05, HALF - 0.05]) out.push([[x0, y1, q], [x1, y1, q]]); if (east) out.push([[EAST - 0.05, y1, -HALF], [EAST - 0.05, y1, HALF]]);
+  }
+  if (down) { const [x0, z0, x1, z1] = HOLE; for (const z of [z0, z1]) out.push([[x0, 0, z], [x1, 0, z]]); out.push([[x1, 0, z0], [x1, 0, z1]]); }
+  return out;
+}
+/** m: how high they hold him over floor and steps, as high as they are drawn, and half their thickness */ const HOLDS = 1.06, THIN = 0.04;
+/** one long body for each. Along z they are level; along x they climb with their flight, their ends upright (a box turned with the slope left a hole at each foot, and he fell through it) */
+export const railingSolids = (down = false): BoxCol[] => railings(down).map(([a, b]) => {
+  const x = (a[0] + b[0]) / 2, y = (a[1] + b[1] + HOLDS) / 2, z = (a[2] + b[2]) / 2; if (a[2] !== b[2]) return { x, y, z, hx: THIN, hy: HOLDS / 2, hz: Math.abs(b[2] - a[2]) / 2 };
+  const all = { x, y, z, hx: Math.abs(b[0] - a[0]) / 2, hy: (Math.abs(b[1] - a[1]) + HOLDS) / 2, hz: THIN };
+  return a[1] === b[1] ? all : { ...all, hull: [a, b].flatMap((q) => [0, HOLDS].flatMap((up) => [-THIN, THIN].flatMap((side) => [q[0] - x, q[1] + up - y, side]))) };
+});
 /** two posts and a lintel with two lanterns, at its foot, so high that the lens goes under them. (The one at its head is the square's, with all that stands on the deck) */
 function gate(s: Shape): void {
   for (const z of [-1.95, 1.95]) s.box([WEST + 0.05, 0, z - 0.14], [WEST + 0.33, 4.24, z + 0.14], RED, { bevel: 0.03 });
@@ -30,19 +49,17 @@ export const WELL_WALLS = [[19.6, 5.3, 5, 24, 0.1], [24.5, -0.5, 0.1, 24, 5.8]] 
 export const HOLE = [17.1, 0.1, 21.5, 3.1] as const;
 /** `down`: those flights are there. Else the floor goes over them */
 export function stairHouse(b: Block, down = false): void {
-  const s = b.walls; well(b, down);
+  const s = b.walls; well(b, down); for (const [a, c] of railings(down)) railing(s, a, c);
   const r = dice(77), run = (HEAD - FOOT) / STEPS, w = WIDE / 2, up = RISE / STEPS;
   s.box([WEST, -0.12, -HALF], [down ? HOLE[0] : FOOT + 1.6, 0.02, HALF], STONE, { bevel: 0.01 });
   for (let k = 0; k < FLIGHTS; k++) {
-    const east = k % 2 === 0, y0 = k * RISE, y1 = y0 + RISE, z = east ? -SIDE : SIDE, inner = east ? z + w : z - w, outer = east ? z - w : z + w;
+    const east = k % 2 === 0, y0 = k * RISE, y1 = y0 + RISE, z = east ? -SIDE : SIDE;
     for (let i = 0; i < STEPS; i++) {
       const x = east ? FOOT + run * i : HEAD - run * (i + 1), y = y0 + up * (i + 1); s.box([x, y - up - 0.16, z - w], [x + run, y, z + w], STONE);
       const nose = east ? x : x + run; s.box([nose - 0.02, y - 0.035, z - w + 0.04], [nose + 0.02, y + 0.004, z + w - 0.04], EDGE);
     }
-    for (const q of [inner, outer]) railing(s, [east ? FOOT : HEAD, y0, q], [east ? HEAD : FOOT, y1, q]);
     if (k === FLIGHTS - 1) break; // (its last landing is the square's deck)
     const [x0, x1] = east ? [HEAD, EAST] : [WEST, FOOT]; s.box([x0, y1 - 0.4, -HALF], [x1, y1 - 0.02, HALF], RAW, { bevel: 0.02 }); s.box([x0, y1 - 0.02, -HALF], [x1, y1 + 0.01, HALF], STONE);
-    for (const q of [-HALF + 0.05, HALF - 0.05]) railing(s, [x0, y1, q], [x1, y1, q]); if (east) railing(s, [EAST - 0.05, y1, -HALF], [EAST - 0.05, y1, HALF]);
     // under every landing a lamp for the flight below it
     const lx = (x0 + x1) / 2; { s.tube([[lx, y1 - 0.4, 0], [lx, y1 - 0.62, 0]], 0.01, IRON, 4); s.box([lx - 0.16, y1 - 0.74, -0.16], [lx + 0.16, y1 - 0.62, 0.16], { scan: 'plain', tint: [0.03, 0.1, 0.07], wet: 0.8 }, { bevel: 0.04 }); s.box([lx - 0.06, y1 - 0.8, -0.06], [lx + 0.06, y1 - 0.74, 0.06], { scan: 'plain', tint: [1, 0.74, 0.42], glow: 0.9 }); s.lamp({ at: [lx, y1 - 0.95, 0], colour: WARM, power: 40, reach: 9, kind: 'lamp' }); }
   }
@@ -88,7 +105,7 @@ function well(b: Block, down: boolean): void {
   homes(b, [(wall + east) / 2, 0, south], 180, east - wall, 311);
   // the floor, also over the flights that go on down behind the shutter; and the square's deck from below, round the hole he comes up through
   const hole = HOLE, floor = (x0: number, z0: number, x1: number, z1: number): void => s.box([x0, -0.1, z0], [x1, 0.012, z1], STONE);
-  if (!down) floor(wall, north, east, south); else { floor(wall, north, hole[0], south); floor(hole[2], north, east, south); floor(hole[0], north, hole[2], hole[1]); floor(hole[0], hole[3], hole[2], south); for (const z of [hole[1], hole[3]]) railing(s, [hole[0], 0, z], [hole[2], 0, z]); railing(s, [hole[2], 0, hole[1]], [hole[2], 0, hole[3]]); }
+  if (!down) floor(wall, north, east, south); else { floor(wall, north, hole[0], south); floor(hole[2], north, east, south); floor(hole[0], north, hole[2], hole[1]); floor(hole[0], hole[3], hole[2], south); }
   for (const [lo, hi] of [[[wall, north], [east, -3.3]], [[wall, 3.3], [east, south]], [[23, -3.3], [east, 3.3]]] as const) s.box([lo[0], high - 0.1, lo[1]], [hi[0], high, hi[1]], RAW);
   s.box([14.5, high, -3.3], [17.1, high + 0.97, 3.3], RAW); for (const z of [-3.3, 3.27]) s.box([17.1, high - 0.1, z], [23, high + 0.97, z + 0.03], RAW); s.box([22.97, high - 0.1, -3.3], [23, high + 0.97, 3.3], RAW);
   // (the end of the hall's own wall, 1.2 m thick)
