@@ -22,6 +22,7 @@ import { Back } from '../../src/move/back';
 import { Deck, DeckFight } from '../../src/move/deck';
 import { FallCam } from '../../src/move/fall-cam';
 import { hookPicture, Sight } from '../../src/move/sight';
+import { looksPast } from '../../src/rides/sight';
 import { HisSounds } from '../../src/audio/his-sounds';
 import { fightCues } from '../../src/audio/fight-cues';
 import { Worn } from '../../src/faces/worn';
@@ -160,6 +161,8 @@ export class OneGame implements PlayedGame {
     cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, fight.fighting || this.deck ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(this.input.move)); fall.over(); if (set) Object.assign(cam.shot, set);
     p?.draw?.(dt, k);
     const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null; const lens: Lens = given ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
+    // (no post between the lens and him, or those he fights)
+    { const { foe, also } = framing, by = fight.fighting ? foe?.pos : undefined; looksPast(dt, given === null, feet, by, by && also?.pos); }
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
     c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
