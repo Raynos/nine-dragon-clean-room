@@ -9,10 +9,11 @@ import { card } from './card';
 import { BENCHES, LANES, PLAN, Y } from './plan';
 import { edge } from './shapes';
 import { stood } from './things';
+import { Wheel, rings } from './wheel';
 import { zone } from './zone';
 
 export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
-  const [{ prints, ground, ...drawn }, rail, lane, market] = await Promise.all([shapesOf(card.id, { phone }), edge.railing(), openLane(), openWestMarket()]), a = new Green(), b = new Green();
+  const [{ prints, ground, ...drawn }, rail, lane, market] = await Promise.all([shapesOf(card.id, { phone }), edge.railing(), openLane(), openWestMarket()]), a = new Green(), b = new Green(), wheel = new Wheel();
   for (const [name, x, z, turn] of LANES) a.at([x, Y + .012, z], turn, () => lane.put(a, name as keyof typeof LANE_PROPS)); for (const [x, z, turn] of BENCHES) b.at([x, Y + .012, z], turn, () => market.put(b, 'market-bench'));
-  return { ...drawn, things: [...streetThings(PLAN, prints), ...rail.things, lane.mesh(a), market.mesh(b)], zone, ground: { solids: [...ground.solids, ...stood()] }, draw: (_, eye) => { rail.draw(eye); } };
+  return { ...drawn, look: { ...drawn.look, movers: wheel.movers }, begin: (game) => rings(game, wheel), things: [...streetThings(PLAN, prints), ...rail.things, lane.mesh(a), market.mesh(b)], zone, ground: { solids: [...ground.solids, ...stood()] }, draw: (dt, eye) => { rail.draw(eye); wheel.puts(dt); } };
 };

@@ -14,5 +14,5 @@ export const card: Card = {
   joins: [{ at: { x: -6.6, y: Y, z: 165.4 }, to: 'lantern-terrace' }, { at: { x: -7, y: Y, z: 247.8 }, to: 'lantern-terrace' }, { at: { x: 8.6, y: Y, z: 165.4 }, to: 'radio-lane' }, { at: { x: 9, y: Y, z: 247.8 }, to: 'radio-lane' }],
   // up on the roof over the western stalls, by the red cloth halfway down the street: it hangs on a room that is built out, so that one sees it from both ends
   climb: { name: 'the shut roof', sign: { at: [-4.15, 259.5, 187.5], turn: 90 }, from: [.2, Y, 185], steps: [{ line: IRON }], view: 'roof', prize: 'roof' },
-  spots: { /** where he gets up after he was beaten */ rise: spot(MID, 161, 0), camp: spot(MID, 213, 0), sea: spot(MID, SOUTH - .95, 0), roof: spot(-6.3, 196.4, 162, ROOF.y), 'roof-chest': spot(-7.1, 181.8, 90, ROOF.y), 'find 1': spot(6.9, 192.7, -90), 'find 2': spot(-5, 230.4, 90) },
+  spots: { /** where he gets up after he was beaten */ rise: spot(MID, 161, 0), camp: spot(MID, 213, 0), /** before the mast, looking up into the keys */ keys: spot(-3.4, 170.3, 38), sea: spot(MID, SOUTH - .95, 0), roof: spot(-6.3, 196.4, 162, ROOF.y), 'roof-chest': spot(-7.1, 181.8, 90, ROOF.y), 'find 1': spot(6.9, 192.7, -90), 'find 2': spot(-5, 230.4, 90) },
 };

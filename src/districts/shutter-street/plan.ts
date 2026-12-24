@@ -1,5 +1,5 @@
 // The street south of Dragon Gate Square: 90 m of shuttered stalls, from the passage under the gate house to the city's southern edge, open over the sea. The houses, the stalls
-// and the paving are the city's own; here is what makes a place of it: a railing at the edge, lamps, things left standing, and what holds him up on the one roof he can get to.
+// and the paving are the city's own; here is what makes a place of it: a railing at the edge, lamps, the mast full of keys in the middle and the anchor by the sea (keys.ts), things left standing, and what holds him up on the one roof he can get to.
 import type { Solid } from '../../core/place';
 import type { StreetPlan } from '../../look/street/plan';
 
@@ -12,7 +12,7 @@ export const ROOF = { y: 260, z0: 180.2, z1: 199, x0: -8.35, x1: -5.75 } as cons
 /** lamps on posts: x, z, and the way the arm points (degrees, 0 to +z) */
 export const LAMPS: readonly (readonly [x: number, z: number, turn: number])[] = [[-5.25, 174.2, 90], [7.25, 182.6, -90], [-5.25, 202, 90], [7.25, 219.4, -90], [-5.25, 235.2, 90]];
 /** paper lanterns over the way, from stall to stall */
-export const LINES = [158.6, 187, 232] as const;
+export const LINES = [158.6, 194, 227] as const;
 
 /** things out of the catalogues: name, x, z, turned by (degrees) */
 export const LANES = [['kumquat-pot', -4.4, 158, 0], ['kumquat-pot', 6.4, 158, 0], ['bicycle', 7.1, 175, 88], ['freight-crate', 6.95, 190.6, 84], ['freight-crate', 6.9, 191.5, 97], ['baskets', 6.2, 190.9, 20], ['jar-crate', -5.1, 184.4, 88], ['tricycle', -4.75, 209.6, 86], ['freight-crate', 6.9, 209.2, 80], ['freight-crate', 6.95, 210.1, 95], ['baskets', 6.9, 216.8, 40], ['freight-crate', -5.1, 217.4, 84], ['bicycle', -5.15, 228.6, 92], ['altar', 7.35, 229.9, -90], ['jar-crate', 7, 238, 82]] as const;

@@ -13,7 +13,7 @@ const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy'
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [1, 3], rares: [], spots: card.spots,
   finds: {
-    views: [{ id: 'sea', name: 'Where the city ends', on: card.spots.sea!, from: -1, to: 1, shows: 90, down: .15 }, { id: 'roof', name: 'Over the shut stalls', on: card.spots.roof!, from: 2, to: 3.3, shows: 80, down: .3 }],
+    views: [{ id: 'keys', name: 'The keys of the shut stalls', on: card.spots.keys!, from: .3, to: 1.05, shows: 40, down: -.36 }, { id: 'sea', name: 'Where the city ends', on: card.spots.sea!, from: -1, to: 1, shows: 90, down: .15 }, { id: 'roof', name: 'Over the shut stalls', on: card.spots.roof!, from: 2, to: 3.3, shows: 80, down: .3 }],
     hidden: [{ id: 'crates', look: 'bundle', on: card.spots['find 1']!, holds: { pockets: 3 } }, { id: 'bicycle', look: 'satchel', on: card.spots['find 2']!, holds: { pockets: 4 } }, { id: 'roof', look: 'red-chest', on: card.spots['roof-chest']!, holds: { pockets: 6 } }],
   },
   camps: [{ id: LOCKS, name: 'Padlock men', level: 2, respawn: 60, mark: M, box: { min: { x: WEST, y: M.y - 1.5, z: M.z - 9 }, max: { x: EAST, y: M.y + 2.5, z: M.z + 9 } }, bands: [

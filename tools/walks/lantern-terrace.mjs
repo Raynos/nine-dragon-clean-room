@@ -13,7 +13,7 @@ export default [
     if (!(await w.arrives('dragon-gate/stop'))) return;
     await goes(w, 'from the travel stop through the gate in the south-west onto the terrace', [[-4, 90], [-4, 97.4], [-11.55, 100.4], [-11.55, 126.8], [-11.5, 143], [-20, 150], [-30.6, 150], [-32.3, 153], [-35, 160], [-37, 170]]);
     await goes(w, 'down the terrace to the sea, and along it to the shut stalls', [[-38.5, 190], [-38.5, 210], [-38.5, 230], [-38.5, 246.8], [-22, 247.2], [-3, 247.6]]);
-    await goes(w, 'up their street, and by the cross street and the hall back to the terrace', [[1, 240], [1, 236], [1, 200], [1, 176], [1, 165.4], [-11, 165.4], [-19.8, 165.4], [-27.6, 165.9], [-34.4, 163]]);
+    await goes(w, 'up their street, and by the cross street and the hall back to the terrace', [[4.8, 240], [4.8, 230], [1, 224], [1, 200], [-3, 190], [-3.4, 180], [-3.4, 171.8], [1, 165.4], [-11, 165.4], [-19.8, 165.4], [-27.6, 165.9], [-34.4, 163]]);
   }],
   ['gang', 240, async (w) => {
     await w.arrives('dragon-gate/stop'); await w.put([-19.8, Y, 200], w.SOUTH, 1500); const paid = () => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.done ?? 0), had = await paid();

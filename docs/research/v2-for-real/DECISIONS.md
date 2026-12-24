@@ -538,3 +538,7 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The empty storey under the Night Market is its washing-up** (the builder's own choice, after the lead's word that
   the place should live from the market above it): the bowls come down a tin chute, and go up again on a rope that has
   no end. The ropes stop under two hatches at 210 m: the Dyers' Hall lies over the light well. Nobody fights there.
+- **Whoever shuts for good in Shutter Street hangs up the key** (the builder's own choice, after the lead's word that
+  its broad middle wants one thing to walk round): an old ship's mast with three hoops of keys and locks, which turn in
+  the wind and ring when he runs through under them; behind it her capstan, by the sea her anchor, and between them a
+  chain of brass in the paving. The ground of the locks' gang stays empty: a beginner has his first fight there.
