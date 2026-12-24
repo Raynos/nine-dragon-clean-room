@@ -19,7 +19,7 @@ export const card: Card = {
   floor: [[TO - .4, -72], [TO - .4, -50], [FROM, -50], [FROM, STAIR.lower[1]], [STAIR.end - .3, STAIR.lower[1]], [STAIR.end - .3, -72], [TERRACE.x0, -72], [TERRACE.x0, TERRACE.z0], [TERRACE.x1, TERRACE.z0], [TERRACE.x1, -72]],
   walk: [{ min: { x: FROM, y: DECK - 1, z: MID - 10.2 }, max: { x: TO - .4, y: 360, z: MID + 10.2 } }, { min: { x: STAIR.end, y: LEDGE - .3, z: MID - 10.2 }, max: { x: FROM + .4, y: DECK + 6, z: STAIR.lower[1] + .6 } }, { min: { x: TERRACE.x0, y: DECK - 1, z: TERRACE.z0 }, max: { x: TERRACE.x1, y: ROW + 5, z: MID - 10 } }],
   ways: [{ ...mark(TO + .1, 0, EAST), wide: 6.7, high: 6.4, to: 'goodnight-bridge' }],
-  joins: [{ at: foot, to: 'cliff-stair' }, /* (from the second row nobody comes down to the first on foot, but by the ledge) */ { at: { x: SPAN.a[0] + .9, y: ROW, z: TERRACE.z0 }, to: 'hanging-village', round: 150 }],
+  joins: [{ at: foot, to: 'cliff-stair' }, { at: { x: SPAN.a[0] + .9, y: ROW, z: TERRACE.z0 }, to: 'hanging-village' }],
   covers: [{ min: { x: -169.4, y: DECK - .1, z: -71.9 }, max: { x: TO - .4, y: 358, z: -50 } }],
   // the house whose place is the ropemakers' yard
   gone: [{ min: { x: YARD.x0 - .3, y: DECK - .1, z: MID + 2.8 }, max: { x: YARD.x1 + .3, y: 349, z: MID + 10.6 } },
