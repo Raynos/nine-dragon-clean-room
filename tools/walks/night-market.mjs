@@ -38,7 +38,10 @@ export default [
   }],
   ['corner', 25, (w) => w.find([9.7, DOWN, 84.05], w.WEST, 'sack in the corner by the rail')],
   ['beads', 30, async (w) => {
-    await w.put([-7.05, DOWN, 101], w.SOUTH, 1200); const v = await w.until((q) => q.use, 5); if (!w.check('there is a table to bet at', v.use === 'Sit down and bet on the beads', w.text(v))) return; await w.key('KeyE'); await w.wait(1800); w.say('   it says:', await w.words()); await w.key('Escape'); await w.wait(800); const n = await w.is(); w.check('he gets up again', n.hp > 0 && Math.abs(n.y - DOWN) < .4, w.text(n));
+    await w.put([-7.05, DOWN, 101], w.SOUTH, 1200); const v = await w.until((q) => q.use, 5); if (!w.check('there is a table to bet at', v.use === 'Sit down and bet on the beads', w.text(v))) return; await w.key('KeyE'); await w.wait(1800); w.say('   it says:', await w.words()); 
+    // (Escape at a table is the pause, as everywhere: the game stands still until the menu is shut. Up he gets by E, and then he walks)
+    const menu = () => w.p.evaluate(() => document.body.classList.contains('paused')); await w.key('Escape'); await w.wait(800); w.check('Escape opens the pause at the table', await menu()); await w.key('Escape'); await w.wait(800); w.check('and shuts it again', !(await menu()));
+    await w.key('KeyE'); await w.wait(1200); await goes(w, 'he gets up by E and walks away', [[-7, 98.4], [-5.4, 92.4]], DOWN);
   }],
   ['ice man', 300, async (w) => {
     // (nobody calls him: he comes by himself within four minutes, breaks his ice in the lane between the shops, somebody carries some of it off, and he goes)
@@ -50,6 +53,14 @@ export default [
   ['great floor', 120, async (w) => {
     await w.put([-7.5, DOWN, 90], w.WEST, 1500);
     await goes(w, 'round the whole floor, past the middle and the great sign', [[-15, 92], [-24, 92], [-24, 115], [-24, 131], [-14.6, 131], [-14.6, 124.6], [-6, 125.4], [-4, 135.8], [6, 131], [11.6, 124.4], [25.4, 124.2], [25.6, 108], [25.6, 97], [23.5, 90], [23.5, 97], [21, 103.8], [13, 105.6], [1, 106.6]], DOWN);
+  }],
+  // out between the columns onto the square in the north, up on both roofs, to its northern edge, and back in by the kitchens' street
+  ['north square', 170, async (w) => {
+    await w.put([-24.6, DOWN, 94], w.NORTH, 1500); await goes(w, 'out onto the square', [[-24.6, 80], [-25, 71]], DOWN);
+    await goes(w, 'up on the western roof', [[-35.4, 72.6], [-35.4, 81.4], [-38.4, 81.2]], DOWN + 3.4); await goes(w, 'and down again', [[-35.4, 81.4], [-35.4, 72.6]], DOWN);
+    await goes(w, 'to the northern edge', [[-16, 71], [-1, 71], [0, 58.4]], DOWN); { await w.e.walk(0, 52, .5, 6); const v = await w.is(); w.check('and its railing holds him', v.z > 55.6 && Math.abs(v.y - DOWN) < 1.4, w.text(v)); }
+    await goes(w, 'over to the east', [[0, 71], [15.6, 70.6], [27.6, 71.4], [35, 72.6]], DOWN); await goes(w, 'up on the eastern roof', [[35, 81.4], [38, 81.2]], DOWN + 3.6); await goes(w, 'down, and to the eastern end', [[35, 81.4], [35, 72.6], [57, 71]], DOWN);
+    await goes(w, 'and in again by the kitchens', [[34, 72.4], [27.4, 76], [25.6, 90], [25.6, 97]], DOWN);
   }],
   ['iron stairs', 120, async (w) => {
     const UPWARDS = [[8.8, 107.4], [8.8, 121.4], [6.4, 121.45], [-5.6, 121.45], [-6.75, 120.9], [-6.75, 109.6], [-6.75, 106.25], [-5.3, 106.25], [8.5, 106.25], [8.5, 103]];
