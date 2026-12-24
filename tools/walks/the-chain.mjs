@@ -129,6 +129,12 @@ async function played(w) {
     if (far(s, to) < 0.5) { await w.wait(400); continue; }
     // (the arrow goes on to the next corner a little before he is round this one. He ends the corner first, as anybody does who sees the stair: straight on he stood under it, 23 December 2026)
     if (!corner || corner.id !== s.goal.id || far(s, corner) < 0.7 || Math.abs(corner.y - s.y) > 1.5 || Date.now() - corner.t > 5000 || Math.hypot(corner.x - to.x, corner.y - to.y, corner.z - to.z) < 0.6) corner = { ...to, id: s.goal.id, t: Date.now() };
+    // (the arrow stands over his head, on a roof no way leads up to: the hook, looking up at it, as mission 1 taught him. First from where he stands, then from a few steps back. Under the iron to Kite Roofs, 24 December 2026)
+    if (to.y - s.y > 3 && far(s, to) < 6 && Date.now() - moved > 2500 && Date.now() - moved < 9000) {
+      const t = Date.now() - moved > 5000 ? trail.findLast((q) => far(q, s) > 1.2) : null; if (t) await w.e.walk(t.x, t.z, 0.3, 2, { flat: true }); await w.e.free();
+      await w.p.evaluate(([x, y, z]) => { const { hero, cam } = window.one.game, dx = x - hero.pos.x, dz = z - hero.pos.z; cam.yaw = Math.atan2(dx, dz) + Math.PI; cam.pitch = Math.min(0.95, Math.atan2(y - hero.pos.y, Math.hypot(dx, dz) + 4)); }, [to.x, to.y, to.z]); await w.wait(250); await w.key('KeyQ'); await w.wait(2600);
+      const n = await reads(w, IS, ID); if (n) w.say(`   the arrow is over him at ${text(s)}: by the hook he is at ${n.x.toFixed(1)} ${n.y.toFixed(1)} ${n.z.toFixed(1)}`); if (n && n.y - s.y > 1.5) { moved = Date.now(); corner = null; } continue;
+    }
     // (a post or a cart's corner before him: a step to one side, then to the other, as anybody would)
     if (Date.now() - moved > 2500 && Date.now() - moved < 5000) { const d = far(s, corner) || 1, k = (sides = -sides) * 0.9 / d; await w.e.walk(s.x + (corner.z - s.z) * k + (corner.x - s.x) * 0.3 / d, s.z - (corner.x - s.x) * k + (corner.z - s.z) * 0.3 / d, 0.2, 0.7, { flat: true }); await w.e.walk(corner.x, corner.z, 0.35, 0.8, { flat: true }); continue; }
     // (hung there for the third time: a leap or two towards the corner, out of a trough or over a kerb. As the first thing he did it took him over railings, down 60 m)
