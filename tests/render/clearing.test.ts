@@ -1,6 +1,6 @@
 import * as T from 'three/webgpu';
 import { expect, it } from 'vitest';
-import { beforeLens, fadeBodies, givesWay, stays, staysOf, talksTo } from '../../src/town/clearing';
+import { covers, COVERS, beforeLens, fadeBodies, givesWay, stays, staysOf, talksTo } from '../../src/town/clearing';
 
 it('clears a market cook and the pan in her hand from the same place', () => {
   const person = new T.Group();
@@ -53,10 +53,19 @@ it('under his own lens takes out whoever covers more than a quarter of the pictu
   beforeLens(lens(0, 1.4, 390 / 844), ren); expect(staysOf({ x: 0, y: 0, z: 0 })).toBe(1); expect(staysOf({ x: 0, y: 0, z: -0.9 })).toBe(1);
 });
 
-it('never takes out the man he talks to or fights, and gives a body back what it carries', () => {
+it('never takes out the man he talks to, takes out only a part of one he fights, and gives a body back what it carries', () => {
   const body = (z: number): T.Group => { const g = new T.Group(), skin = new T.Mesh(), bag = new T.Mesh(); skin.name = 'skin'; skin.userData.gone = { value: 0 }; g.add(skin, bag); g.position.set(0.1, 0, z); return g; };
   const scene = new T.Scene(), him = body(0), foe = body(3.7), beaten = body(4.3); scene.add(him, foe, beaten); const gone = (g: T.Group): number => g.children[0].userData.gone.value as number;
   beforeLens(lens(0, 4), ren); fadeBodies(scene, him, [foe.position]);
-  expect([gone(him), gone(foe), gone(beaten)]).toEqual([0, 0, 1]); expect(beaten.children[1].visible).toBe(false); expect(beaten.children[0].visible).toBe(true);
+  expect([gone(him), gone(beaten)]).toEqual([0, 1]); expect(gone(foe)).toBeCloseTo(COVERS.most); expect(COVERS.most).toBeLessThan(0.75); expect(foe.children[1].visible).toBe(true); expect(beaten.children[1].visible).toBe(false); expect(beaten.children[0].visible).toBe(true);
   talksTo(beaten.position); fadeBodies(scene, him, [foe.position]); expect(gone(beaten)).toBe(0); expect(beaten.children[1].visible).toBe(true); talksTo(null);
+});
+
+it('thins out a fighter only if he stands before him, at any height of the lens that he covers', () => {
+  beforeLens(lens(0, 4, 390 / 844), ren);
+  expect(covers({ x: 0, y: 0, z: 1.5 })).toBeGreaterThan(0.6); expect(covers({ x: 0.6, y: 0, z: 1.5 })).toBe(0); expect(covers({ x: 0, y: 0, z: 0.3 })).toBe(0); expect(covers({ x: 0, y: 0, z: -1.5 })).toBe(0); expect(covers({ x: 0, y: 0, z: 4.6 })).toBe(0);
+  // (the lens looks over his head; he stands a floor lower)
+  const high = lens(0, 3); high.position.y = 6; high.updateMatrixWorld(true); beforeLens(high, ren); expect(covers({ x: 0, y: 0, z: 1.8 })).toBe(0); beforeLens(lens(0, 4), ren); expect(covers({ x: 0, y: -4, z: 1.5 })).toBe(0);
+  // (in a scene nobody is asked)
+  beforeLens(lens(0, 4), null); expect(covers({ x: 0, y: 0, z: 1.5 })).toBe(0);
 });
