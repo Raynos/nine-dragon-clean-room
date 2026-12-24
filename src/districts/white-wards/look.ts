@@ -17,7 +17,7 @@ const LIGHTS = { 'wards-air': { colour: [0.5, 1, 0.82], power: 0.85, deep: 0.7 }
 const SIGNS: Readonly<Record<string, keyof typeof LIGHTS>> = { tooth: 'wards-tooth', eye: 'wards-eye', foot: 'wards-foot', cold: 'wards-cold' };
 /** where the click comes from: between the two rooms with the beds, and, deeper, out of the hall with the pumps */ const WARD = toCity(on(3.5, 0, 1.2, -1.5)), HALL = toCity(on(-9.5, 0, 1.6, -3));
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
-  const { prints: _, look, ...drawn } = await shapesOf(card.id, { phone }), shapes: Record<string, Shape> = { ...look.shapes }, breath = STREET, things: THREE.Object3D[] = [], lit: { name: string; material: THREE.MeshBasicNodeMaterial; now: number }[] = [], off = new Set<string>(); let here = false;
+  const { prints: _, look, ...drawn } = await shapesOf(card.id, { phone }), shapes: Record<string, Shape> = { ...look.shapes }, breath = STREET, things: THREE.Object3D[] = [], lit: { name: string; material: THREE.MeshBasicNodeMaterial; now: number }[] = [], off = new Set<string>(); let here: { readonly x: number; readonly y: number; readonly z: number } | null = null;
   const take = (name: string): THREE.BufferGeometry[] => { const s = shapes[name]; delete shapes[name]; return s?.triangles ? cut(s, 200) : []; };
   for (const name of Object.keys(LIGHTS)) { const material = new THREE.MeshBasicNodeMaterial(); material.name = name; lit.push({ name, material, now: 1 }); for (const g of take(name)) { const m = new THREE.Mesh(g, material); m.name = name; m.castShadow = false; things.push(m); } }
   let art: Props | null = null; if (typeof document !== 'undefined') try { art = await props(); things.push(...art.things); } catch (e) { console.warn('the White Wards have no beds:', e); }
@@ -28,10 +28,10 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const cold = lit.find((q) => q.name === 'wards-cold')!;
   return {
     ...drawn, at: AT, look: { ...look, shapes }, things, zone,
-    draw(dt) { const clicks = breath.tick(Math.min(dt, EVERY / 2)); shine(dt); art?.breathes(breath.swell); art?.turns(dt); if (clicks && here) { PAGE.audio?.play('xp_tick', { pos: { ...WARD }, volume: 0.55, pitch: 0.55 }); PAGE.audio?.play('xp_tick', { pos: { ...HALL }, volume: 0.6, pitch: 0.36 }); } },
+    draw(dt) { const clicks = breath.tick(Math.min(dt, EVERY / 2)); shine(dt); art?.breathes(breath.swell); art?.turns(dt); if (clicks && here) { /* (a menu's sound, which the engine doesn't place: how near it is is reckoned here) */ const [w, h] = [WARD, HALL].map((p) => 1 / (1 + (Math.hypot(here!.x - p.x, here!.y - p.y, here!.z - p.z) / 7) ** 2)) as [number, number], deep = h > w, loud = 0.6 * Math.max(w, h); if (loud > 0.02) PAGE.audio?.play('xp_tick', { volume: loud, pitch: deep ? 0.36 : 0.55 }); } },
     carries(hands) { for (const { i, by } of goes) hands.level(i, by ? by.now : cold.now * (0.8 + 0.2 * breath.swell)); },
     // (it is heard only while there is a game: not under a menu's picture of the city)
-    begin() { here = true; return { stop() { here = false; } }; },
+    begin(game) { here = game.hero.pos; return { stop() { here = null; } }; },
     // mission 14 turns a sign off for a second, and all the white tubes: 'off' and 'on'
     shows(name, how) { const is = SIGNS[name.replace(/^white-wards\//, '')]; if (!is) return false; if (how === 'off') off.add(is); else off.delete(is); return true; },
   };
