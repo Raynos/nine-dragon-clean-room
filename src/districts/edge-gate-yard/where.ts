@@ -6,7 +6,7 @@ export type V2 = readonly [x: number, z: number];
 /** its rims. North and south are the fronts of the sheds */ export const RIM = { west: -203.3, east: -169.1, north: 225.2, south: 246 } as const;
 /** the three tracks, where cars roll by themselves */ export const TRACKS = [-196.7, -188.2, -179.7] as const;
 /** the sheds at both ends, which the cars come out of and go into: so wide, so deep, so high */
-export const SHED = { west: -198.5, east: -177.4, deep: 7.4, high: 4.2, /** the holes in their fronts */ hole: 1.55, top: 3.35 } as const;
+export const SHED = { west: -198.5, east: -177.4, deep: 7.4, /** the southern one, which ends at the city's side */ south: 3.45, high: 4.2, /** the holes in their fronts */ hole: 1.55, top: 3.35 } as const;
 /** a car that rolls: half its width, half its length, the height of its roof */ export const ROLLS = { half: 1.1, long: 3.1, top: 2.95 } as const;
 /** crates, sleepers and drums to hide behind: [x, z, half its width, half its depth, how high], by the zero */
 export const PILES: readonly (readonly [number, number, number, number, number])[] = [[-14.6, -6.5, 1.1, 1.1, 2], [-6.3, 1.2, .7, 1.1, 2], [2.3, -1, .7, 1.1, 2], [2.3, 8, .7, 1.1, 2], [11.2, -7.6, 1.1, 1.1, 2]];

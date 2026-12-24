@@ -79,7 +79,7 @@ function sets(t: Tools, step: string | null): void {
   // (his answer, and the end of it, change nothing that stands there: it goes on from there)
   const on = (step === 'lamp' && was === 'train') || (over && (was === 'train' || was === 'lamp')); if (on) return;
   cast.hide(...Object.keys(ROLES)); for (const g of [...Object.values(it.all), ...it.bundles, ...it.cases, ...it.rights, ...it.lefts, ...it.leaves]) g.visible = false; it.writes = it.rules = 0; it.goes = it.held = false; it.line = null; it.waves = step === 'box' || step === 'yard' || step === 'back' || step === 'train' || (step === null && quests.open(t.quest)); if (step !== 'back' && step !== 'train') { it.rests = false; NOW.rolls = null; }
-  NOW.gate = null; NOW.brake = over && stop && !after ? 1 : 0; NOW.train = { how: late ? 'none' : after ? (stop ? 'none' : 'there') : over ? (stop ? 'none' : 'gone') : 'there', t: 0 };
+  NOW.gate = null; NOW.out = false; NOW.brake = over && stop && !after ? 1 : 0; NOW.train = { how: late ? 'none' : after ? (stop ? 'none' : 'there') : over ? (stop ? 'none' : 'gone') : 'there', t: 0 };
   lays(it.all.covers, BOOK); lays(it.all.left, onBook(0, 0));
   if (late) { it.page = 0; it.turns = null; it.all.left.visible = false; pages(it); return; }
   if (after) {
@@ -164,7 +164,7 @@ function stops(t: Tools): Act {
     tick(dt) {
       if (phase === 0 && o.calm) {
         o.game.put({ at: PULLS, facing: SOUTH }); it.waves = false; phase = 1; t.scene('stopped'); let rung = false, cued = false;
-        if (!looks(t, (s) => { const l = SEEN(s); return upright(t) ? { ...l, fov: l.fov + 14 } : l; }, (s) => { NOW.brake = Math.min(1, Math.max(0, (s - .35) / .75)); if (!rung && s > .5) { rung = true; o.game.sound('lever', p3(BRAKE.x, F, BRAKE.z)); cast.get(YIM).bears = 'writes'; } if (!it.goes && s > 1.1) { NOW.train = { how: 'bangs', t: 0 }; it.hits = 0; it.goes = true; } if (up > 3.6 && !cued) { cued = true; t.cue('hatches-open'); } return (cued && s > 12.6 && t.quiet) || s > 22; }, () => { cast.get(YIM).bears = 'before'; })) phase = 0;
+        if (!looks(t, (s) => { const l = SEEN(s); return upright(t) ? { ...l, fov: l.fov + 14 } : l; }, (s) => { NOW.brake = Math.min(1, Math.max(0, (s - .35) / .75)); if (!rung && s > .5) { rung = true; o.game.sound('lever', p3(BRAKE.x, F, BRAKE.z)); cast.get(YIM).bears = 'writes'; } if (!it.goes && s > 1.1) { NOW.train = { how: 'bangs', t: 0 }; NOW.out = true; it.hits = 0; it.goes = true; } if (up > 3.6 && !cued) { cued = true; t.cue('hatches-open'); } return (cued && s > 12.6 && t.quiet) || s > 22; }, () => { cast.get(YIM).bears = 'before'; })) phase = 0;
       }
       if (it.goes && NOW.train.how === 'bangs' && NOW.train.t > BANG * CARS.n + 1.5) climbs(dt);
     }, offers: () => [],
@@ -178,7 +178,7 @@ function lamp(t: Tools): Act {
   const hold: Offer = { id: `${ID} lamp`, at: p3(HERS.x, F, HERS.z), reach: 2.6, word: 'Hold the lamp', hold: 4, press() { it.writes = 1; it.held = false; t.done(); } };
   return {
     tick(dt) {
-      if (!begun) { if (!o.calm) return; NOW.train = { how: 'goes', t: 0 }; it.waves = true; let n = -1; begun = looks(t, () => { const cut = CUTS[Math.max(0, n)]![2]; return upright(t) ? { ...cut, fov: cut.fov + 16 } : cut; }, (s) => { let end = 0, k = 0; for (; k < CUTS.length && s >= (end += CUTS[k]![1]); k++); if (k >= CUTS.length) return true; if (k !== n) { n = k; NOW.train.t = CUTS[k]![0]; } return false; }); if (!begun) return; it.goes = true; o.game.sound('monorail_chime', p3(LINE.x, YARD + 1, CARS.first)); o.game.cam.yaw = Math.atan2(o.game.hero.pos.x - SIDING.x, o.game.hero.pos.z - SIDING.to); cast.get(YIM).bears = 'before'; }
+      if (!begun) { if (!o.calm) return; NOW.train = { how: 'goes', t: 0 }; NOW.out = true; it.waves = true; let n = -1; begun = looks(t, () => { const cut = CUTS[Math.max(0, n)]![2]; return upright(t) ? { ...cut, fov: cut.fov + 16 } : cut; }, (s) => { let end = 0, k = 0; for (; k < CUTS.length && s >= (end += CUTS[k]![1]); k++); if (k >= CUTS.length) return true; if (k !== n) { n = k; NOW.train.t = CUTS[k]![0]; } return false; }); if (!begun) return; it.goes = true; o.game.sound('monorail_chime', p3(LINE.x, YARD + 1, CARS.first)); o.game.cam.yaw = Math.atan2(o.game.hero.pos.x - SIDING.x, o.game.hero.pos.z - SIDING.to); cast.get(YIM).bears = 'before'; }
       const s = NOW.train.how === 'gone' ? 99 : NOW.train.t, c = car(7, NOW.train);
       // he comes along the line, lifts the coupling off, and pushes: nobody is in a hurry
       if (s > WHEN.rolls - 6 && s < WHEN.closes + 6) { const push = Math.min(1, Math.max(0, (s - WHEN.rolls + 6) / 5)), behind = CARS.long / 2 + .72, goes = s > WHEN.aside ? s - WHEN.aside : 0, p = cast.has(PUSHER) ? cast.get(PUSHER) : cast.put(PUSHER, { x: c.x, y: YARD, z: c.z, facing: SOUTH, hangs: true }); p.pos.x = c.x - Math.sin(c.yaw) * behind + (1 - push) * 1.6; p.pos.y = YARD; p.pos.z = c.z - Math.cos(c.yaw) * behind - goes * .8; p.facing = goes ? NORTH : c.yaw; p.bears = s > WHEN.stands && !goes ? 'reaches' : null; } else if (cast.has(PUSHER)) cast.hide(PUSHER);

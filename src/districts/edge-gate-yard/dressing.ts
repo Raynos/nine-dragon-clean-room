@@ -20,11 +20,11 @@ export function paving(wet: Shape): void {
   }
 }
 /** the three tracks from shed to shed, and boards to walk over them */
-function tracks(s: Shape): void { for (const x of TRACKS) { track(s, x, RIM.north - SHED.deep, RIM.south + SHED.deep, YARD + .01); for (const z of [231.6, 240.2]) for (const [u, half] of [[-1.05, .28], [0, .6], [1.05, .28]] as const) s.box([x + u - half, YARD + .1, z - .7], [x + u + half, YARD + .19, z + .7], WOOD, { bevel: .01, skip: 'y' }); } }
+function tracks(s: Shape): void { for (const x of TRACKS) { track(s, x, RIM.north - SHED.deep, RIM.south + SHED.south, YARD + .01); for (const z of [231.6, 240.2]) for (const [u, half] of [[-1.05, .28], [0, .6], [1.05, .28]] as const) s.box([x + u - half, YARD + .1, z - .7], [x + u + half, YARD + .19, z + .7], WOOD, { bevel: .01, skip: 'y' }); } }
 
 /** a shed across all three tracks. `out`: where it lies from its front, 1 to the south. The cars go in through curtains of old belts */
 function shed(s: Shape, front: number, out: 1 | -1): void {
-  const { west, east, deep, high, hole, top } = SHED, y = YARD, mine = out > 0 ? TIN : TINRED, z = (d: number): number => front + d * out, part = (x0: number, x1: number, y0: number, y1: number, d0: number, d1: number, by: Paint, bevel = 0): void => s.box([x0, y0, Math.min(z(d0), z(d1))], [x1, y1, Math.max(z(d0), z(d1))], by, { bevel });
+  const { west, east, high, hole, top } = SHED, deep = out > 0 ? SHED.south : SHED.deep, y = YARD, mine = out > 0 ? TIN : TINRED, z = (d: number): number => front + d * out, part = (x0: number, x1: number, y0: number, y1: number, d0: number, d1: number, by: Paint, bevel = 0): void => s.box([x0, y0, Math.min(z(d0), z(d1))], [x1, y1, Math.max(z(d0), z(d1))], by, { bevel });
   /** a face that looks into the yard, or up: corners from the lower left as one sees them */ const face = (x0: number, x1: number, y0: number, y1: number, d0: number, d1: number, by: Paint): void => { const all: Four = out > 0 ? [[x1, y0, z(d0)], [x0, y0, z(d0)], [x0, y1, z(d1)], [x1, y1, z(d1)]] : [[x0, y0, z(d0)], [x1, y0, z(d0)], [x1, y1, z(d1)], [x0, y1, z(d1)]]; s.quad(...all, by); };
   let x = west as number; for (const t of TRACKS) { part(x, t - hole, y, y + high, 0, .16, mine); part(t - hole, t + hole, y + top, y + high, 0, .16, mine); x = t + hole; } part(x, east, y, y + high, 0, .16, mine);
   part(west - .12, west, y - .3, y + high, 0, deep, mine); part(east, east + .12, y - .3, y + high, 0, deep, mine); part(west, east, y - .3, y + high, deep, deep + .12, mine); part(west, east, y - .3, y - .02, .3, deep, IRON);
