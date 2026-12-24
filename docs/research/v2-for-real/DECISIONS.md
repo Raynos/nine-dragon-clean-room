@@ -590,7 +590,7 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **Mandarin lines stay with subtitles until a Chinese speaker has heard the takes** (the lead's decision, 24 December).
 - For the owner to judge: Yun's and Fei's final voices.
 - **Gangs are matched to his level everywhere, except in four places** (decided by the lead, 24 December): the Four Towers,
-  Goodnight Bridge, Engine Row and the Golden Carp, with their parts Mill Roofs and Under the Last Roof, keep high levels,
+  Goodnight Bridge, Engine Row and the Golden Carp, with every part of them, keep high levels,
   so that there are places one comes back to stronger. The map and the banner on arrival say so in red. Whoever only
   walks through on the street isn't attacked: the gang stands beside the way, or lets him by up to level 17 until he
   strikes. The tea terraces and the galleries are matched, as their districts say (tests/zone/past-the-strong, titles).
