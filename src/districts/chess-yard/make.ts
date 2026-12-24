@@ -2,10 +2,11 @@
 // The lanterns themselves move: play.ts.
 import type { Solid } from '../../core/place';
 import type { Block } from '../../look/kit/block';
+import { line } from '../../look/green/washing';
 import { lantern } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { plain, turned, wire } from '../../look/things/make';
-import { drum, written } from './lanterns';
+import { SIGN, drum, written } from './lanterns';
 import { BOARD, MASTS, RACK, SEATS, STEPS, TABLES, UP, WIRES, Y, point } from './where';
 
 const POLE: Paint = { scan: 'wood-dark', tint: [1.05, .5, .34], grime: .4, wet: .35 }, WOOD: Paint = { scan: 'wood-planks', tint: [1.1, .82, .54], grime: .4, wet: .3 }, INK = plain([.07, .014, .01], { wet: .3, grime: .1 }), DECK = (v: number): Paint => plain([.62 * v, .43 * v, .22 * v], { grime: .35, wet: .35 }), WHITE = plain([.8, .84, .84], { grime: .15 }), RIVER = plain([.02, .13, .22], { wet: 1 }), STONE: Paint = { scan: 'concrete-stained', tint: [.95, .92, .86], grime: .5, wet: .4 }, IRON = plain([.05, .055, .06], { wet: .5, metal: .4 }), CREAM = plain([.8, .7, .5]), WARM = [1, .5, .18] as const, COOL = [.42, .72, 1] as const;
@@ -54,7 +55,14 @@ function mender(s: Shape): void {
   const { x0, x1, z } = RACK; for (const x of [x0, x1]) for (const k of [-1, 1]) s.tube([[x, Y, z + k * .5], [x, Y + 2.5, z]], .035, POLE, 6, true); s.tube([[x0 - .2, Y + 2.46, z], [x1 + .2, Y + 2.46, z]], .035, POLE, 6, true);
   for (const [i, kind] of ['p', 'C', 'h', 'P'].entries()) s.at([x0 + .62 + i * (x1 - x0 - 1.24) / 3, Y + 1.5 - (i % 2) * .16, z], 180 + (i * 37) % 30 - 15, () => { drum(s, kind, false, .95 + (i % 2) * .16); });
 }
-export function made({ walls: s }: Block): void {
+/** on the bare house beside the lane somebody has painted the pieces, as large as a door: the two generals towards the square, and in the court two of the south's */
+const RED = plain([.42, .03, .015], { grime: .45 }), BLUE = plain([.02, .09, .26], { grime: .45 }), CHALK = plain([.74, .62, .42], { grime: .55 });
+export const PAINTED = [['K', 66.88, -23.3, 1.15, -72], ['k', 67.72, -20.7, 1.15, -72], ['R', 68.6, -26.62, .92, -162], ['H', 70.7, -27.3, .92, -162]] as const;
+function painted(s: Shape): void {
+  for (const [kind, x, z, r, turn] of PAINTED) s.at([x, Y + (r > 1 ? 1.6 : 1.8), z], turn, () => { const n = 28, ink = kind < 'a' ? RED : BLUE, p = (i: number, q: number, out: number): V3 => { const a = i / n * Math.PI * 2; return [Math.sin(a) * q, Math.cos(a) * q, out]; }; for (let i = 0; i < n; i++) for (const [q0, q1, out, paint] of [[.02, r, .05, CHALK], [r * .84, r * .92, .06, ink]] as const) s.quad(p(i, q0, out), p(i + 1, q0, out), p(i + 1, q1, out), p(i, q1, out), paint, { normal: [0, 0, 1] }); written(s, SIGN[kind]!, .085, ink, (u, v) => [(u - .5) * r * 1.3, (v - .5) * r * 1.3, .07], () => [0, 0, 1]); });
+}
+export function made(b: Block): void {
+  const s = b.walls; painted(s); line(b.washing, s, [59.1, Y + 5.2, -34.4], [66.7, Y + 4.1, -26.2], { seed: 31, near: 0 });
   const n = s.lamps.length; board(s); frame(s); high(s, 0); high(s, 1); steps(s); for (const [i, [x, z, turn]] of TABLES.entries()) table(s, x, z, turn, i); mender(s); s.lamps.length = n;
   // under the lanterns the board lies half in warm light and half in cool; they are too many to be lamps themselves
   for (const f of [1.6, 6.4]) { for (const [r, colour] of [[1.6, WARM], [7.4, COOL]] as const) { const [x, z] = point(f, r); s.lamp({ at: [x, Y + 3, z], colour, power: 34, reach: 9, kind: 'lamp' }); } }

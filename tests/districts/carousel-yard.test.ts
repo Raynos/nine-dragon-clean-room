@@ -42,7 +42,7 @@ const ride = () => rides.rides[0]!;
 describe('the carousel yard', () => {
   test('round the carousel on foot, from both ways in, and to its eastern end', () => {
     onFoot([[22.4, -62.6], [22.4, -58], [24.6, -57], [30.4, -58.6], [36, -57.2], [38, -52.6], [36, -47], [30.4, -46], [24.6, -46.4], [21.2, -50], [21.4, -56], [22.4, -58]], .3, 'the way round');
-    onFoot([[9.4, -51], [18, -51.4], [21.2, -50]], .35, 'the way in from the lanterns'); onFoot([[38, -52.6], [48, -53], [50.4, -53.4]], .35, 'the eastern end');
+    onFoot([[9.4, -51], [18, -51.4], [21.2, -50]], .35, 'the way in from the lanterns'); onFoot([[38, -52.6], [48, -53], [50.4, -53.4]], .35, 'the eastern end'); onFoot([[38, -52.6], [47, -48.4], [51, -46.6], [54.8, -46.3]], .4, 'the way to the chess players');
   });
   test('whoever is there stands on something and in nothing, and out of the way of the deck', () => {
     for (const { id, at, role } of people.stands) { expect(Math.hypot(at.x - ROUND.x, at.z - ROUND.z), id).toBeGreaterThan(ROUND.to / Math.cos(Math.PI / 8) + .15); if (role === 'sitter') expect(floor(at.x, at.z), id).toBe(true); else if (role !== 'vendor') free(at.x, at.z, .12, id); }

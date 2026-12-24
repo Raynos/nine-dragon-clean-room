@@ -7,6 +7,6 @@ export const point = (file: number, rank: number): readonly [x: number, z: numbe
 /** the four masts that carry the wires */ export const MASTS = [[74.25, -1.35], [89.75, -1.35], [74.25, -17.75], [89.75, -17.75]] as const;
 /** the players' high seats behind their generals: x, z, the way they look, and how high the seat is */ export const SEATS = [[82, -.95, 180], [82, -18.25, 0]] as const, UP = 2.25;
 /** three steps to sit on, at the board's north-eastern corner, facing it: their front, from z to z, how high and how deep each is */ export const STEPS = { x: 91.1, z0: -18, z1: -14, high: .45, deep: .85, many: 3 } as const;
-/** round tables of stone, where others play for noodles: x, z, turned by */ export const TABLES = [[55.2, -15.4, 20], [58.4, -19, -35], [55.4, -21.4, 80]] as const;
+/** round tables of stone, where others play for noodles: x, z, turned by */ export const TABLES = [[55.2, -15.4, 20], [58.4, -19, -35], [55.4, -21.4, 80], /* (in the court on the lane) */ [70.4, -31, 15]] as const;
 /** the mender's rack, where lanterns that have burnt out hang: from x to x at z */ export const RACK = { x0: 67.6, x1: 71.6, z: -11.9 } as const;
 /** the way a horse goes over the board, from its own point: file, rank */ export const RIDE = [[1, 0], [2, 2], [4, 3], [3, 5], [5, 6], [6, 8]] as const;

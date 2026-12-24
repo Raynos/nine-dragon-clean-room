@@ -18,7 +18,7 @@ const PLAN: StreetPlan = { id: 'carousel-yard', seed: 6143, bare: true, way, yar
 const GROUND: readonly Piece[] = [[at(20.3), at(25.4), -63.2, -60.4], [at(20.3), at(55), -60.4, -55.3], [at(47), at(55), -62, -60.4], [at(9), at(55), -55.3, -47], [foot, at(55), -47, -43], [foot, at(38.6), -43, -40.4]];
 const LAMPS: Quarter['lamps'] = [[21.3, -58.9, 90], [12.2, -47.6, 0], [45.8, -47.6, 180], [51.4, -58.9, 0], [36.8, -44.6, -90]];
 const GOODS: Quarter['goods'] = [
-  ['stall', 44.6, -60.9, 4, 301], ['stall', 48.6, -60.7, 4, 306], ['pot', 21, -61.7, 0, 41], ['pot', 23.9, -59.6, 0, 44], ['crates', 53.8, -46, -90, 21], ['carton', 53.6, -48, 30, 4], ['basket', 52.4, -58.6, 0, 9], ['cart', 11.9, -54.2, 0, 7], ['gas', 46.8, -60.6, 0, 5], ['pot', 36.6, -42.8, 0, 47], ['basket', 16.2, -54.4, 0, 15],
+  ['stall', 44.6, -60.9, 4, 301], ['stall', 48.6, -60.7, 4, 306], ['pot', 21, -61.7, 0, 41], ['pot', 23.9, -59.6, 0, 44], ['crates', 54, -57.3, -90, 21], ['carton', 54.1, -55.9, 30, 4], ['basket', 52.4, -58.6, 0, 9], ['cart', 11.9, -54.2, 0, 7], ['gas', 46.8, -60.6, 0, 5], ['pot', 36.6, -42.8, 0, 47], ['basket', 16.2, -54.4, 0, 15],
 ];
 const THINGS: Quarter['things'] = [['hamper', 50.6, -45.2, -20], ['rice-jar', 24.8, -49.2, 0], ['rope-coils', 13.6, -54.4, 40], ['jute-sack', 30, -43.4, 0], ['loading-basket', 48.2, -45, 0]];
 export const QUARTER: Quarter = { plan: PLAN, y: Y, ground: GROUND, rails: [], ends: [], lamps: LAMPS, lines: [], goods: GOODS, benches: BENCHES, things: THINGS, more: drawnThings, also };

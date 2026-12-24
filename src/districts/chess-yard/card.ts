@@ -9,7 +9,7 @@ export const card: Card = {
   ...(STANDS ? { open: true as const } : {}), id: 'chess-yard', partOf: 'riverside', number: 10, name: 'Riverside', stops: {},
   box: { min: { x: 50.8, y: Y - 1.5, z: -50.2 }, max: { x: 96, y: 74.9, z: -.6 } },
   // (the carousel yard and its last house lie in the north-west, the painters in the south)
-  floor: [[55.4, -50.2], [75.4, -50.2], [75.4, -35], [67, -35], [67, -19.6], [81, -19.6], [96, -19.6], [96, -.6], [73, -.6], [73, -10.8], [50.8, -10.8], [50.8, -25.6], [59.2, -25.6], [59.2, -36.6], [61.2, -44.2], [55.4, -44.2]],
-  joins: [{ at: { x: 87, y: Y, z: -.6 }, to: 'painters-yard' }],
+  floor: [[55.2, -50.2], [75.4, -50.2], [75.4, -28], [67.2, -26], [67.2, -19.6], [81, -19.6], [96, -19.6], [96, -.6], [73, -.6], [73, -10.8], [50.8, -10.8], [50.8, -25.6], [59.2, -25.6], [59.2, -36.6], [61.2, -44.2], [55.2, -44.2]],
+  joins: [{ at: { x: 87, y: Y, z: -.6 }, to: 'painters-yard' }, { at: { x: 55.2, y: Y, z: -46.3 }, to: 'carousel-yard' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(86.6, -2.6, 200), horse: spot(HOME[0], HOME[1], 180), tables: spot(60.6, -16.6, -90), camp: spot(68.4, -41.4, 90), 'find 1': spot(94.6, -16, -90), 'find 2': spot(56.6, -49, 45), 'find 3': spot(52.2, -19.8, 90) },
 };
