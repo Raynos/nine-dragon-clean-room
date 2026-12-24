@@ -46,6 +46,11 @@ it.each([[158.7, 154.4], [162, 88.8]])('comes in some seconds as the page works 
   for (let i = 0; i < 60 * 30 && first === Infinity; i++) { round.tick(hero.pos); run.tick!(1 / 60); const s = i / 60 * 0.9; hero.pos = { x: x + 5 * Math.sin(s), y: 64, z: z + 5 * Math.cos(s) }; const at = mmo.roads[0]?.at; if (i > 60 && at && Math.abs(at.y - 64) < 8 && at.y !== 104) first = i / 60; }
   expect(first).toBeLessThan(9);
 }, 60_000);
+it('and points at something true from the first moment, never through the wall at the gate overhead', async () => {
+  for (const id of nav.loaded) nav.drop(id); for (const id of ways.ids) all.gates(id, ways.gates(id)); const hero = { pos: { x: 158.7, y: 64, z: 154.4 }, grounded: true }, mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: spot('red-door', 'stop') }]);
+  const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: () => true } } } as never))!, seen: number[] = [];
+  for (let i = 0; i < 60 * 4; i++) { round.tick(hero.pos); run.tick!(1 / 60); const at = mmo.roads[0]?.at; if (at) seen.push(at.y); } expect(seen.length).toBeGreaterThan(100); expect(Math.max(...seen)).toBeLessThan(80);
+}, 60_000);
 it('is asked anew after a fall', async () => {
   const foot = { x: -167.5, y: 253.13, z: -54 }, it = await shown(foot); let top = it.for(3)!;
   for (let n = 0; n < 400 && it.hero.pos.y < 284; n++) { const p = it.hero.pos, d = gap(p, top) || 1, k = Math.min(1, 1.2 / d), on = all.nearest({ x: p.x + (top.x - p.x) * k, y: p.y + (top.y - p.y) * k, z: p.z + (top.z - p.z) * k }, 1.5); if (on) it.hero.pos = { ...on }; top = it.for(0.25)!; }

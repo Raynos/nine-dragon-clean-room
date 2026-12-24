@@ -5,10 +5,12 @@ import type { Vec } from '../../core/hook';
 import { tracked } from '../../mmo/hud/quests';
 import type { Road } from '../../mmo/state';
 import type { Part } from '../open';
+import type { Trips } from '../../ways/gates';
+import type { TileNav } from '../../ways/nav';
 import { Way } from '../stories/way';
 
 /** s between two looks; m: a gate so near is passed; m: he has turned round at a gate and gone back so far; m: he has left the corners he was given; m: over floors further away than this nobody asks */
-const EVERY = 0.25, PASSED = 2.5, BEHIND = 25, OFF = 7, FAR = 170, /** s without a metre's headway */ HANGS = 2, /** the cosine of the bend up to which a corner is passed early: round a sharper one he goes to the corner itself. A thin railing between two floors is not to be seen in them */ BENDS = 0.7, /** m before it */ EARLY = 1.6, /** m: a leg that leaves the straight line between its ends by more, up or down, gets a place between, looked for every so many m */ SAGS = 0.3, EACH = 1, /** m: so near a corner he has been at it, and so far on the leg behind it he is past it without that; m: gone back so far, he has it before him again */ AT = 0.7, /** m: so near he is on it */ ON = 0.2, PAST = 1.2, AGAIN = 3, /** m, s: a corner so near him, with him standing there so long, is behind him */ FEET = 1.5, STANDS = 1, /** floors a search looks at before it gives up (3 s of them); s: so long an answer is waited for */ MOST = 140_000, WAITS = 40, /** s: whoever hangs in one place for so long is asked for anew though it is the same place; m: he has fallen, and what he was given lies over him */ STUCK = 8, FELL = 6, /** m: a corner so near on the plan and so far down is straight below him */ UNDER = [1.3, 1.5] as const, /** m: to a gate further off he is led by a place between, no nearer to him than that, and rather not further than that; and m of height the two may lie apart */ LONG = 150, /** m into the district he has come from: then he is in it again */ BACK = 8, HOP = [25, 110], /** m that it must bring him nearer to the gate: more than the 6 at which he is there, so that he is never sent to and fro */ BRINGS = 12, LEVEL = 6;
+const EVERY = 0.25, PASSED = 2.5, BEHIND = 25, OFF = 7, FAR = 170, /** s without a metre's headway */ HANGS = 2, /** the cosine of the bend up to which a corner is passed early: round a sharper one he goes to the corner itself. A thin railing between two floors is not to be seen in them */ BENDS = 0.7, /** m before it */ EARLY = 1.6, /** m: a leg that leaves the straight line between its ends by more, up or down, gets a place between, looked for every so many m */ SAGS = 0.3, EACH = 1, /** m: so near a corner he has been at it, and so far on the leg behind it he is past it without that; m: gone back so far, he has it before him again */ AT = 0.7, /** m: so near he is on it */ ON = 0.2, PAST = 1.2, AGAIN = 3, /** m, s: a corner so near him, with him standing there so long, is behind him */ FEET = 1.5, STANDS = 1, /** floors a search looks at before it gives up (3 s of them); s: so long an answer is waited for */ MOST = 140_000, WAITS = 40, /** till it is there: s that the last corner still holds, and m it may be off; m: a nearer first step of the rough way is none */ KEEPS = 6, NEAR = 40, STEP = 4, /** s: whoever hangs in one place for so long is asked for anew though it is the same place; m: he has fallen, and what he was given lies over him */ STUCK = 8, FELL = 6, /** m: a corner so near on the plan and so far down is straight below him */ UNDER = [1.3, 1.5] as const, /** m: to a gate further off he is led by a place between, no nearer to him than that, and rather not further than that; and m of height the two may lie apart */ LONG = 150, /** m into the district he has come from: then he is in it again */ BACK = 8, HOP = [25, 110], /** m that it must bring him nearer to the gate: more than the 6 at which he is there, so that he is never sent to and fro */ BRINGS = 12, LEVEL = 6;
 /** The doors to a stair up inside a district, which nobody walks: he is set down at its other end (`within` of ./ways.ts). Whose, its door and where one comes out, by the names of the card's spots. Only
  *  the ways up: from a roof he may leap or glide, and that is often what he is asked to do there */
 export const CLIMBS: readonly (readonly [of: string, door: string, out: string])[] = [['red-door', 'roof-door', 'roof']];
@@ -28,8 +30,16 @@ export default {
       for (let k = 1; k < n; k++) { const at = (q: number): number => q * (k / n), p = { x: a.x + at(b.x - a.x), y, z: a.z + at(b.z - a.z) }, on = nav.nearest(p, 1.5); if (!on) continue; y = on.y; const left = Math.hypot(b.x - last.x, b.z - last.z) || 1, line = last.y + (b.y - last.y) * (Math.hypot(p.x - last.x, p.z - last.z) / left); if (Math.abs(y - line) > SAGS) { last = { ...p, y }; out.push({ ...last, mid: true }); } }
       return [...out, b];
     });
-    /** the next corner on the way to `at`; that itself while nobody knows of one */
-    const corner = (at: Vec): Vec => {
+    /** Till the answer is there: the last corner he was led to, if it still lies before him; or else where the way over the pieces of ground goes first (ways/gates.ts: known at once, but only roughly).
+     *  Never the goal itself through a wall */
+    let good: { at: Vec; when: number } | null = null; const { trips } = fight.nav as unknown as { trips?: Trips }, pieces = nav as unknown as Partial<Pick<TileNav, 'pieceAt'>>;
+    const meanwhile = (at: Vec): Vec => {
+      const p = hero.pos; if (good && clock - good.when < KEEPS && gap(p, good.at) > FEET && gap(p, good.at) < NEAR) return good.at;
+      const from = trips?.size ? pieces.pieceAt?.(p) : null, to = from ? pieces.pieceAt?.(at, 4) : null; return (from && to && trips!.plan(p, from, at, to)?.find((l) => gap(p, l.at) > STEP)?.at) || at;
+    };
+    const corner = (at: Vec): Vec => { const to = led(at); if (to) { if (to !== at) good = { at: to, when: clock }; return to; } return meanwhile(at); };
+    /** the next corner on the way to `at`; that itself where there is no way; null while nobody knows yet */
+    const led = (at: Vec): Vec | null => {
       const p = hero.pos, key = `${at.x.toFixed(1)} ${at.y.toFixed(1)} ${at.z.toFixed(1)}`, has = ways.get(key), w = has?.way; if (has && gap(p, has.at) > 1) { has.at = { ...p }; has.since = clock; }
       /* (whoever hangs at a corner gets his way anew from there, once for each spot; and again if he still hangs much later) */ const hangs = !!has && clock - has.since > HANGS && (gap(p, has.from) > 1 || clock - has.asked > STUCK), off = hangs || (w ? gap(p, on(w, p)) > OFF : !has || (clock - has.asked > 3 && gap(p, has.from) > 4));
       if (off && nav.ask && hero.grounded && gap(p, at) < FAR && (!has || clock - has.asked > 1) && /* (the answer takes seconds, and whoever ran about threw it away with a new question every three) */ !(has?.waits && clock - has.asked < WAITS)) {
@@ -37,7 +47,7 @@ export default {
         const comes = (path: Vec[] | null): void => { one.way = path?.length ? new Way(floored([a!, ...path])) : null; one.was = one.to = 0; one.waits = false; };
         /* (from a roof he may have got up on there is often no way on foot: then one with a leap down) */ if (a && b) nav.ask(a, b, (path) => { if (path?.length) comes(path); else nav.ask!(a, b, comes, false, MOST); }, true, MOST);
       }
-      if (!w || !has) return at; const all = w.corners as readonly Leg[], s = w.along(p), real = (i: number): number => { while (all[i]?.mid) i++; return i; }, clear = (i: number): boolean => { const a = nav.nearest(p, 1); return !a || nav.lineClear(a, all[i]!); };
+      const now = ways.get(key); if (!w || !has) return now && !now.waits ? at : null; const all = w.corners as readonly Leg[], s = w.along(p), real = (i: number): number => { while (all[i]?.mid) i++; return i; }, clear = (i: number): boolean => { const a = nav.nearest(p, 1); return !a || nav.lineClear(a, all[i]!); };
       /* (where a stair folds back on itself the flight behind the corner lies as near as his own: a corner is passed when he was at it, or is well past it) */ if (w.at[has.was]! - s > AGAIN) has.was = Math.max(0, w.at.filter((l) => l <= s).length - 1);
       let i = real(has.was + 1); while (i < all.length && s - w.at[i]! > PAST) { has.was = i; i = real(i + 1); } 
       /* (off an edge the way goes down by a leap, and its next corner lies straight below him: that is no direction. Then to the one after it: where he comes down he is on the way again) */
@@ -83,7 +93,7 @@ export default {
       const [first] = all, at = corner(over(climb(cage(first?.at ?? aim, past?.to ?? is), past?.to ?? is), past?.to ?? is)), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;
       return { goal, at, long: long(hero.pos, all, aim), ...(stop ? { name: 'a travel stop' } : name && name !== here ? { name } : {}) };
     };
-    /** the floor he stood on last */ let floor: number | null = null; const falls = (): void => { if (!hero.grounded) return; const { y } = hero.pos; if (floor !== null && floor - y > FELL) ways.clear(); floor = y; };
+    /** the floor he stood on last */ let floor: number | null = null; const falls = (): void => { if (!hero.grounded) return; const { y } = hero.pos; if (floor !== null && floor - y > FELL) { ways.clear(); good = null; } floor = y; };
     return { tick(dt) { clock += dt; falls(); reached(); if ((t += dt) < EVERY) return; t = 0; mmo.roads = tracked(mmo).flatMap((q) => (q.at ? to(q.at) ?? [] : [])); }, end() { mmo.roads = []; } };
   },
 } satisfies Part;
