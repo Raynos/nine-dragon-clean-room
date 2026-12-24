@@ -1,0 +1,17 @@
+// D10, Riverside: the floating market, on standing water between the houses east of the river. (The ten lines of the district are in ../riverside. A folder of its own, so that a phone holds only
+// the part he is in.) One comes through the fence of the landing at the southern bridge. What is true only here: the ground is boats, and a flood door keeps the river out.
+import type { Mark } from '../../../pages/one/types';
+import type { Card } from '../../zone/city/district';
+import { DECK, Y } from './where';
+
+const spot = (x: number, z: number, facing: number, y = Y): Mark => ({ at: { x, y: y + .05, z }, facing: facing * Math.PI / 180 });
+const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
+export const card: Card = {
+  id: 'floating-market', partOf: 'riverside', number: 10, name: 'Riverside', stops: { stop: 'Floating Market' },
+  box: box(-37.9, 9, 59, 82, -112, -70.8),
+  // (shut until the land is cut: then it gets `rooms: PITS`, the yard dug out down to the bed of the basin and the canal, and `unpainted` over it)
+  joins: [{ at: { x: -38.3, y: Y, z: -77 }, to: 'riverside' }],
+  spots: {
+    stop: spot(-36.2, -76.2, 90), /** where he gets up after he was beaten */ rise: spot(-33.6, -76.4, 90), door: spot(-34.4, -82.1, -90, Y + 1.15), way: spot(-7.8, -80.4, 180, DECK), north: spot(-17.4, -107.4, 180), kitchen: spot(-16.8, -99.2, -90, DECK), 'find 1': spot(6.4, -99.8, 90), 'find 2': spot(-1.4, -102.6, 180, DECK),
+  },
+};
