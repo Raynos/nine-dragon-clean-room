@@ -3,6 +3,7 @@
 // files and bytes from the browser's own list (index.html), the rest from src/core/works.ts. Nothing runs by the clock. How many there will be nobody knows
 // beforehand: it goes by what this very place took last time, and at a first visit by what it took here (FIRST).
 import type { Kind } from '../../src/core/works';
+import { browser, type Shelf } from '../../src/zone/saves';
 import { LEVELS, SAYS, TIPS } from './loading-words';
 
 type Part = 'files' | Kind;
@@ -12,8 +13,8 @@ export interface Took { of: Counts; curve: readonly number[] }
 const PARTS: readonly Part[] = ['files', 'streets', 'people', 'shaders', 'lamps'], STEPS = 20;
 /** how much of the sum each is. The curve makes time of it, so these only have to be about right */
 const WEIGH: Counts = { files: .25, streets: .3, people: .12, shaders: .28, lamps: .05 };
-/** the square, opened for the first time (measured, 23 December 2026), and a journey from there to the next district */
-export const FIRST: Took = { of: { files: 62e6, streets: 525, people: 45, shaders: 160, lamps: 140 }, curve: [0, .01, .06, .1, .13, .2, .3, .38, .47, .52, .54, .56, .6, .65, .72, .78, .82, .85, .88, .92, .95] };
+/** the square, opened for the first time (measured on the public page, 23 December 2026: between a fast line and one of 10 Mbit/s), and a journey from there to the next district */
+export const FIRST: Took = { of: { files: 68e6, streets: 470, people: 45, shaders: 155, lamps: 140 }, curve: [0, .01, .028, .07, .08, .12, .2, .255, .284, .306, .36, .38, .42, .5, .63, .655, .68, .7, .8, .9, .96] };
 export const ROAD: Took = { of: { files: 6e6, streets: 260, people: 12, shaders: 30, lamps: 128 }, curve: Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS) };
 
 /** Of so many expected, n are there: 0 to 1. The last tenth is never quite full, however many more come: only whoever knows that all are there may say so */
@@ -32,7 +33,8 @@ interface Came { files: number; bytes: number; sent: number }
 interface Page { came?: Came; /** bytes of the city's file, on their way (src/zone/city/early.ts) */ coming?: number; made?: Partial<Record<Kind, number>>; loadFirst?: number }
 const page = window as unknown as Page, body = document.body, root = document.documentElement, KEPT = 'nine-dragon loads';
 const mb = (n: number): string => `${(n / 1e6).toFixed(1)} MB`, many = (n: number): string => Math.round(n).toLocaleString('en');
-const all = (): Record<string, Took> => { try { return JSON.parse(localStorage.getItem(KEPT) ?? '{}') as Record<string, Took>; } catch { return {}; } };
+/** what earlier loads took is kept beside the saves: it is there a moment after this file (null until then, or where nothing may be kept) */ let shelf: Shelf | null = null;
+const all = (): Record<string, Took> => { try { return JSON.parse(shelf?.getItem(KEPT) ?? '{}') as Record<string, Took>; } catch { return {}; } };
 const counts = (): Counts => ({ files: (page.came?.bytes ?? 0) + (page.coming ?? 0), streets: page.made?.streets ?? 0, people: page.made?.people ?? 0, shaders: page.made?.shaders ?? 0, lamps: page.made?.lamps ?? 0 });
 /** what each is called in the line under the bar while it is the one that he waits for, and its unit */
 const NOW: Record<Part, string> = { files: 'Fetching the game', streets: 'Building streets and houses', people: 'Dressing the people', shaders: 'Making the shaders', lamps: 'Lighting the lamps' };
@@ -43,21 +45,23 @@ const AT: readonly (readonly [RegExp, Part, readonly Part[]])[] = [[/^(begins|wa
 const panel = document.getElementById('load')!, blank = panel.cloneNode(true) as HTMLElement;
 /** one load, from its first moment to the lifting of its cover */
 class Load {
-  private readonly was: Counts; private readonly files0: number; private readonly sent0: number; private readonly key: string; private readonly last: Took; private readonly seen: [number, number][] = [[0, 0]];
+  private readonly was: Counts; private readonly files0: number; private readonly sent0: number; private readonly key: string; private last: Took; private readonly seen: [number, number][] = [[0, 0]];
   private readonly at: HTMLElement; private readonly most: Counts = { files: 0, streets: 0, people: 0, shaders: 0, lamps: 0 }; private ms = 0; private then = performance.now(); private word = 0; private turned = 0; private timer = 0;
   /** how far, 0 to 1. It only grows */ far = 0;
   constructor(private readonly road: boolean) {
     const zero: Counts = { files: 0, streets: 0, people: 0, shaders: 0, lamps: 0 }, first = document.getElementById('first'), place = first?.dataset.place ?? 'city'; this.was = road ? counts() : zero; this.files0 = road ? page.came?.files ?? 0 : 0; this.sent0 = road ? page.came?.sent ?? 0 : 0;
-    this.key = road ? `to ${place}` : 'page'; this.last = all()[this.key] ?? (road ? ROAD : FIRST); clearInterval(page.loadFirst); if (!road) { this.ms = performance.now(); this.far = Number(panel.dataset.far) || 0; }
+    this.key = road ? `to ${place}` : 'page'; this.last = this.knows(); clearInterval(page.loadFirst); if (!road) { this.ms = performance.now(); this.far = Number(panel.dataset.far) || 0; }
     let at = first?.querySelector<HTMLElement>('.load') ?? null; if (first && !at) first.append((at = blank.cloneNode(true) as HTMLElement)); this.at = at ?? panel;
     this.word = Math.floor(Math.random() * 1000); this.names(place); this.says(); this.timer = window.setInterval(() => this.draw(), 80); this.draw();
   }
   private el(q: string): HTMLElement { return this.at.querySelector<HTMLElement>(q)!; }
+  /** what this place took last time, or else what it took here */ private knows(): Took { return all()[this.key] ?? (this.road ? ROAD : FIRST); }
+  /** the shelf is there */ learns(): void { this.last = this.knows(); }
   /** the title learns only now which district it is */
   names(place: string): void { const l = LEVELS[place]; this.el('.l-levels').textContent = l ? `Levels ${l[0]} to ${l[1]}` : ''; }
   /** a line from the street, then a tip, and so on */
   private says(): void {
-    const on = Number((() => { try { return localStorage.getItem('test-one.mission')?.slice(1); } catch { return 1; } })()) || 1, lines = SAYS.filter((s) => s.from <= on), k = this.word++, tip = k % 2 ? TIPS[(k >> 1) % TIPS.length]! : null, line = lines[(k >> 1) % lines.length]!;
+    const on = Number(shelf?.getItem('test-one.mission')?.slice(1)) || 1, lines = SAYS.filter((s) => s.from <= on), k = this.word++, tip = k % 2 ? TIPS[(k >> 1) % TIPS.length]! : null, line = lines[(k >> 1) % lines.length]!;
     this.el('.l-lore b').textContent = tip ? 'Tip' : 'Heard in the street'; this.el('.l-lore span').textContent = tip ? tip.say : `“${line.say}”`; const box = this.el('.l-lore'); box.classList.remove('new'); void box.offsetWidth; box.classList.add('new'); this.turned = performance.now();
   }
   private draw(done = false): void {
@@ -76,7 +80,7 @@ class Load {
   /** the cover goes */
   ends(): void {
     if (!this.timer) return; clearInterval(this.timer); this.timer = 0; this.draw(true); const of = this.most, end = this.seen.at(-1)![1];
-    /* (its sums were taken by the numbers expected: by those that it really took they are others) */ const real = this.seen.map(([ms, s]) => [ms, end ? (s / end) * share(of, of) : 0] as const); try { localStorage.setItem(KEPT, JSON.stringify({ ...all(), [this.key]: { of, curve: curveOf(real, this.ms).map((v) => Number(v.toFixed(3))) } })); } catch { /* then by the first one again */ }
+    /* (its sums were taken by the numbers expected: by those that it really took they are others) */ const real = this.seen.map(([ms, s]) => [ms, end ? (s / end) * share(of, of) : 0] as const); try { shelf?.setItem(KEPT, JSON.stringify({ ...all(), [this.key]: { of, curve: curveOf(real, this.ms).map((v) => Number(v.toFixed(3))) } })); } catch { /* then by the first one again */ }
   }
   breaks(): void { clearInterval(this.timer); this.timer = 0; }
 }
@@ -89,3 +93,4 @@ const looks = (): void => {
 };
 new MutationObserver(looks).observe(body, { attributes: true, attributeFilter: ['class'] }); looks();
 new MutationObserver(() => { const place = document.getElementById('first')?.dataset.place; if (load && place) load.names(place); }).observe(body, { attributes: true, attributeFilter: ['data-place'], subtree: true });
+void browser().then((s) => { shelf = s; load?.learns(); });
