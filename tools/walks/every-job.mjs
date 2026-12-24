@@ -21,7 +21,7 @@ async function errand(w, job, had) {
   if (job.kind === 'find') { for (const p of job.points) { let use = await at(w, p, job.words?.[0]); if (!use) { await calm(w); use = await at(w, p, job.words?.[0]); } if (!use) continue; await w.key('KeyE'); if (await did(w, had, 5)) return ''; } return 'none of them was the right one'; }
   if (job.kind === 'run') { const [from, ...rest] = job.points; if (!(await at(w, from, job.words?.[0]))) return `nothing to press at ${from}`; await w.key('KeyE'); await w.wait(300); for (const [x, y, z] of rest) await w.put([x, y + .05, z], 0, 350); return ''; }
   /* he stands in the middle of his street, and the thief comes by */ if (job.kind === 'thief') { const until = Date.now() + 150_000; while (Date.now() < until) { const v = await w.until((q) => q.use === 'Stop him', 5); if (v.use === 'Stop him') { await w.key('KeyE'); if (await did(w, had, 3)) return ''; } } return 'nobody he could stop'; }
-  if (!(await at(w, job.points[0]))) return 'nothing to press'; await w.key('KeyE'); await w.wait(2500); for (let i = 0; i < 8 && !(await did(w, had, 1)); i++) { await w.e.fight(60); await w.wait(1500); } return '';
+  if (!(await at(w, job.points[0]))) return 'nothing to press'; await w.key('KeyE'); await w.wait(2500); /* (a door is held up to a minute, whether somebody comes or not) */ for (let t = 0; t < 40 && !(await did(w, had, 1)); t++) { await heals(w); if ((await w.e.see())?.men.length) await w.e.fight(60); await w.wait(1500); } return '';
 }
 const part = (nr, fights, half = null) => async (w) => {
   const last = new Map(); /* (whoever is set down within ten seconds of opening the page, and again and again, finds the gangs of that ground gone: src/foes/dens.ts, `breathes`) */ if (fights) await w.wait(13_000);
