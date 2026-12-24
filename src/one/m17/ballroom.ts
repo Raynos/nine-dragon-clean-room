@@ -1,22 +1,19 @@
-// The round ballroom on the tower as mission 17 plays it (missions/m16-m20.md, M17, 2 and 3): the Four Towers' own hall without its tower, in the city's metres, and
+// The round ballroom on the tower as mission 17 plays it (missions/m16-m20.md, M17, 2 and 3): the Four Towers' own hall in the city, with its own guests, and
 // what is there on this one evening: Miss Kwan, a singer in silver, a banner, a chair by the glass. The dance's rules are kwan.ts's; here they get a floor, a lens and
 // hands. He leads: the stick steers them both round the ring that the other couples leave free. The lens looks out from the hall's middle, so that their joined hands
 // are the nearest thing in the picture and the clouds the farthest.
 import * as THREE from 'three/webgpu';
 import { color, uniform } from 'three/tsl';
-import type { Beat, BuildPlace, Game, Lens, Mark, Playing } from '../../../pages/one/types';
+import type { Beat, Game, Lens, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
-import { dances } from '../../districts/four-towers/evening';
-import { Ball } from '../../districts/four-towers/guests';
+import { TONIGHT } from '../../districts/four-towers/guests';
 import { round } from '../../districts/four-towers/party';
 import { A, OUT } from '../../districts/four-towers/plan';
-import { ballroomAlone } from '../../districts/four-towers/shapes';
 import { KWAN_BODY, kwanThings } from '../../foes/bosses/kwan-body';
 import { CREW } from '../../foes/clips/crew';
 import type { Tier } from '../../hero/params';
 import type { HeroState } from '../../hero/state';
-import { block } from '../../kit/grey';
-import { Shape, type Paint } from '../../look/hall/paints';
+import type { Shape, Paint } from '../../look/hall/paints';
 import { flat, once, shot } from '../m2/talks';
 import type { Standing } from '../standing';
 import { Dance, KWAN as RULES, type From, type Part } from './kwan';
@@ -32,42 +29,33 @@ export const HALL = { door: [249, 14.7], tray: [248.5, 13.3], /** where he start
 /** m: the ring they dance on, and how far in and out he may take her; m/s: how fast by himself and with the stick (more than a step a beat can carry would be a run); and how far apart two who dance stand */
 export const RING = { r: 6.5, from: 5.7, to: 7.7, goes: 0.42, leads: 0.24, apart: 0.52, brush: 1.05, /** the lifts in the middle, to their corners: no lens and nobody goes nearer */ core: 4.15 } as const;
 
-export const ballroom: BuildPlace = () => {
-  const { shape: hall, solids } = ballroomAlone(), s = new Shape(), phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches, ball = new Ball(phone, { free: true, without: ['stands-0', 'stands-1', 'stands-4'] });
+/** by name, in the city's metres */
+export const HALL_MARKS = {
+  start: { at: at(...HALL.door), facing: facing(at(...HALL.door), at(...HALL.tray)) }, dressed: { at: at(...HALL.dressed), facing: facing(at(...HALL.dressed), at(...HALL.asks)) }, front: { at: at(...HALL.front), facing: facing(at(...HALL.front), at(...HALL.greets)) },
+  asks: { at: at(HALL.asks[0], HALL.asks[1] + 1.1), facing: facing(at(HALL.asks[0], 12), at(0, 0)) }, chair: { at: at(80, 13.4), facing: facing(at(80, 13.4), at(...HALL.chair)) }, out: { at: at(...HALL.out), facing: 90 * RAD },
+} satisfies Record<string, Mark>;
+/** What there is in the city's own hall on this one evening: a banner over the stage, a chair by the glass (`draws`), and the things that move or have letters on them */
+export const tonight = { draws(s: Shape): void {
   const GOLD = plain([0.62, 0.42, 0.14], { metal: 1, wet: 0.6 }), SILK = plain([0.42, 0.02, 0.025]), VELVET = plain([0.2, 0.02, 0.03]);
   // the banner over the stage; what is written on it is put there as a picture (`writes`)
   { const p = at(270, 13.6); s.at([p.x, F + 4.6, p.z], 90, () => { s.box([-4.3, 0, -0.02], [4.3, 1.5, 0.02], SILK); for (const y of [-0.04, 1.48]) s.box([-4.4, y, -0.04], [4.4, y + 0.07, 0.04], GOLD); for (const x of [-4.3, 4.3]) s.tube([[x, 1.5, 0], [x, 4.6, 0]], 0.012, GOLD, 6); }); }
   // a chair by the glass
   { const [d, r] = HALL.chair, p = round(d, r); s.at([p.x, F, p.z], d + 180, () => { for (const x of [-0.2, 0.2]) for (const z of [-0.18, 0.2]) s.tube([[x, 0, z], [x * 0.95, 0.44, z * 0.95]], 0.016, GOLD, 6); s.box([-0.24, 0.42, -0.22], [0.24, 0.48, 0.24], VELVET, { bevel: 0.02 }); s.box([-0.2, 0.55, -0.27], [0.2, 1.0, -0.22], VELVET, { bevel: 0.02 }); }); }
-  // the red bridge's first planks, so that the way out is a way
-  const x0 = OUT.x - 0.4; s.box([x0, A.ball - 0.3, OUT.z0], [x0 + 5, A.ball, OUT.z1], { scan: 'wood-planks', tint: [1.1, 0.8, 0.6], wet: 0.4 });
+}, things(): THREE.Object3D[] {
   const blade = new THREE.MeshStandardNodeMaterial({ color: 0xc9d2da, roughness: 0.18, metalness: 1 }), hot = uniform(0); blade.emissiveNode = color(0xffd9a0).mul(hot); const pin = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.007, 0.17).translate(0, 0, 0.035), blade); pin.name = PIN; pin.frustumCulled = false; pin.position.y = -400; pin.userData.hot = hot;
-  const things: THREE.Object3D[] = [pin, ...(typeof document === 'undefined' ? [] : setLights())]; if (typeof document !== 'undefined') things.push(writes(), screen(), drawing());
-  return {
-    look: { shapes: { hall, tonight: s }, movers: [...ball.trays] }, ground: { solids: [...solids, block(x0, x0 + 5, A.ball - 0.4, A.ball, OUT.z0, OUT.z1, 'floor'), block(x0 + 3, x0 + 3.2, A.ball, A.ball + 4, OUT.z0, OUT.z1), ...[OUT.z0 - 0.2, OUT.z1].map((z) => block(x0 + 0.6, x0 + 5, A.ball, A.ball + 4, z, z + 0.2))] },
-    solids: solids.filter((q) => q.hy > 0.8 && q.hx * q.hz > 0.1), lamps: hall.lamps, things, /* (an hour before light: at five the first low sun came through the glass, and its shadows are far too coarse for a dress) */ lights: { clock: 4, open: 0.12, faces: 1.15 }, gone: A.ball - 4,
-    marks: { start: { at: at(...HALL.door), facing: facing(at(...HALL.door), at(...HALL.tray)) }, dressed: { at: at(...HALL.dressed), facing: facing(at(...HALL.dressed), at(...HALL.asks)) }, front: { at: at(...HALL.front), facing: facing(at(...HALL.front), at(...HALL.greets)) }, asks: { at: at(HALL.asks[0], HALL.asks[1] + 1.1), facing: facing(at(HALL.asks[0], 12), at(0, 0)) }, chair: { at: at(80, 13.4), facing: facing(at(80, 13.4), at(...HALL.chair)) }, out: { at: at(...HALL.out), facing: 90 * RAD } } satisfies Record<string, Mark>,
-    box: { min: V(A.x - A.r, F - 0.6, A.z - A.r), max: V(x0 + 3, F + 2, A.z + A.r) }, tick() {},
-    draw(_dt, _k, game) { crowd(game, ball, phone); },
-  };
-};
+  return typeof document === 'undefined' ? [pin] : [pin, writes(), screen(), drawing()];
+} };
+/** the city's guests who stand where somebody has a part tonight */
+export const ELSEWHERE = ['stands-0', 'stands-1', 'stands-4'] as const;
 const PIN = 'the blade';
 /** round what they turn to and fro: a little towards the lens, so that it never looks at his back alone */
 const TURN = { mid: 0.22 } as const;
-/** The two lights that go with the couple, as on a film set: a warm one from above on the lens's side, on both their faces, and a cool edge from where the band sits. In the hall
- *  from the first, dark, for a lamp that comes later makes every shader anew */
-const KEY = 'warm on the two', RIM = 'cool from the band', SET = { key: { col: 0xffd2a0, power: 34, far: 8, half: 0.42 }, rim: { col: 0x9dbfff, power: 26, far: 4.4, half: 0.3 } } as const;
-function setLights(): THREE.Object3D[] { return ([[KEY, SET.key], [RIM, SET.rim]] as const).flatMap(([name, o]) => { const l = new THREE.SpotLight(o.col, 0, o.far, o.half, 0.9, 1.4); l.name = name; l.castShadow = false; return [l, l.target]; }); }
-/** `p`: between the two; `side`: from there to the lens; k: 0 dark, 1 on */
-function lit(game: Game, p: Vec, side: { x: number; z: number }, k: number): void {
-  const band = at(270, 13.4), dx = band.x - p.x, dz = band.z - p.z, d = Math.hypot(dx, dz) || 1;
-  for (const [name, o, x, y, z] of [[KEY, SET.key, p.x + side.x * 1.7, F + 3.5, p.z + side.z * 1.7], [RIM, SET.rim, p.x + dx / d * 2.6 - side.x * 0.9, F + 2.05, p.z + dz / d * 2.6 - side.z * 0.9]] as const) { const l = game.scene.getObjectByName(name) as THREE.SpotLight | undefined; if (!l) continue; l.intensity = o.power * k; l.position.set(x, y, z); l.target.position.set(p.x, F + (name === RIM ? 1.45 : 1.2), p.z); }
-}
+/** The light that goes with the couple, as on a film set: a warm one from above on the lens's side, on both their faces. It is the one lamp every place has (m10/gate.ts, `burns`):
+ *  another one would have every surface of the city made anew. `on`: it burns there now */
+export const KEY = { on: false, at: V(0, 0, 0), power: 9, reach: 7 };
+/** `p`: between the two; `side`: from there to the lens */
+function lit(p: Vec, side: { x: number; z: number }, on: boolean): void { KEY.on = on; Object.assign(KEY.at, { x: p.x + side.x * 1.5, y: F + 2.9, z: p.z + side.z * 1.5 }); }
 const SUN = 'a child\'s drawing';
-const crowds = new WeakMap<Game, true>();
-/** the evening's guests, who dance, eat and carry trays: the Four Towers' own */
-function crowd(game: Game, ball: Ball, phone: boolean): void { if (crowds.has(game) || typeof document === 'undefined') return; crowds.set(game, true); game.extras.add(dances(game, ball, phone)); balls.set(game, ball); }
-const balls = new WeakMap<Game, Ball>();
 /** letters on a picture of their own, as nothing else in the hall has any */
 function paper(w: number, h: number, wide: number, high: number, draw: (c: CanvasRenderingContext2D) => void, glow = 0): THREE.Mesh {
   const el = document.createElement('canvas'); el.width = w; el.height = h; const c = el.getContext('2d')!; draw(c); const t = new THREE.CanvasTexture(el); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -143,7 +131,7 @@ function dancing(from: From, until: Part | 'won', start: string[], said: Partial
         const t = dance.at + n, B = Math.floor(t / 3), E = quarter(t / 3 - B), next = dance.part === 'free' ? y1 + PI / 2 : open ? y1 : TURN.mid * 2 - y1; let goes = 0; for (let j = 0; j < 8; j++) goes += pace(dance.at + n * (j + 0.5) / 8) / 8;
         const D = deg + (open ? 0 : (RING.goes + RING.leads * led) * goes * n * dance.beat / r / RAD), q = round(D, r), yaw = (D + 90) * RAD + (B === b ? y0 + (y1 - y0) * E : y1 + (next - y1) * E) + twirl; return { x: q.x - sign * Math.sin(yaw) * wide, z: q.z - sign * Math.cos(yaw) * wide, yaw: sign > 0 ? yaw : yaw + PI };
       };
-      his_.tick(dt, { x: his.x, z: his.z, yaw: way.yaw }, dance.at, dance.beat, F, soon(1)); hers_.feet.tick(dt, { x: with_.pos.x, z: with_.pos.z, yaw: way.yaw + PI }, dance.at, dance.beat, F, soon(-1)); c.tao.pos.y = F + his_.rise; with_.pos.y = F + hers_.feet.rise; lit(game, V(p.x, F, p.z), { x: Math.cos(tan), z: -Math.sin(tan) }, 1);
+      his_.tick(dt, { x: his.x, z: his.z, yaw: way.yaw }, dance.at, dance.beat, F, soon(1)); hers_.feet.tick(dt, { x: with_.pos.x, z: with_.pos.z, yaw: way.yaw + PI }, dance.at, dance.beat, F, soon(-1)); c.tao.pos.y = F + his_.rise; with_.pos.y = F + hers_.feet.rise; lit(V(p.x, F, p.z), { x: Math.cos(tan), z: -Math.sin(tan) }, true);
       // (his left hand and her right one, at the height of their shoulders, on the lens's side; his other at her waist, hers on his shoulder)
       const out = apart > 0.05 ? 0 : 1, both = clasp(p, f, side, F + (his_.rise + hers_.feet.rise) / 2, c.tao.body, with_.body); Object.assign(hand, both.hand);
       c.tao.st.contact = { weight: out, ...both.his }; const hold: HeroState['contact'] = { weight: out, ...both.hers };
@@ -152,10 +140,11 @@ function dancing(from: From, until: Part | 'won', start: string[], said: Partial
       if (lady) { const s = dance.strike, near = s && s.behind && !s.answer ? Math.max(0, 1 - (s.at - dance.at) / 2) : 0, b = at(deg - 32 + near * 26, r + 1.5 - near * 1.1); c.kwan.st.contact = undefined; c.kwan.put(b.x, b.z, facing(b, his)); c.man.put(b.x - 0.4, b.z + 0.3, facing(b, his)); } else if (c.man.pos) c.man.hide(false);
       if (pin) { const on = !lady || !!dance.strike?.behind, b = lady ? c.kwan.pos : null; pin.position.set(b ? b.x + f.x * 0.25 : hand.x, on ? (b ? F + 1.2 : hand.y + 0.02) : -400, b ? b.z + f.z * 0.25 : hand.z); pin.rotation.y = way.yaw + PI - PI * dance.blade; (pin.userData.hot as { value: number }).value += ((dance.thumb > 0 ? 0.25 + 1.3 * dance.thumb : 0.05) - (pin.userData.hot as { value: number }).value) * Math.min(1, dt * 14); }
     };
-    const near = (): boolean => { const all = balls.get(game)?.all ?? []; return all.some((g) => /ball-(he|she)-/.test(g.who.id) && flat(g.pos, here) < RING.brush); };
+    /* (a couple that goes by just as he steps onto the ring has time to swing out) */ let begun = 0;
+    const near = (): boolean => { const all = TONIGHT.ball?.here ?? []; return all.some((g) => /ball-(he|she)-/.test(g.who.id) && flat(g.pos, here) < RING.brush); };
     places(0);
     return {
-      hands: 'none', dance, words, get to() { return null; }, skip() { left = true; },
+      hands: 'none', fight: { dance }, words, get to() { return null; }, skip() { left = true; },
       get count() { return dance.heads ? `Heads ${dance.heads} of ${RULES.heads}` : null; },
       get prompt() {
         const s = dance.strike, soon = s && !s.answer && (s.at - dance.at) * dance.beat < 0.42; if (dance.offers !== null) return { press: 'walk' as const, text: 'Take the hand she gives you' };
@@ -166,7 +155,7 @@ function dancing(from: From, until: Part | 'won', start: string[], said: Partial
         // the picture's right is the way they go round; up is out towards the glass
         led = x; if (!dance.apart && dance.offers === null) { deg += ((RING.goes + RING.leads * x) * pace(dance.at) * dt) / r / RAD; r += (y ? RING.leads * 0.8 * y : (RING.r - r) * 0.5) * dt; r = Math.min(RING.to, Math.max(RING.from, r)); }
         const open = dance.apart || dance.offers !== null; apart += ((open ? 1 : 0) - apart) * Math.min(1, dt * 3); twirl *= Math.exp(-dt * 2);
-        dance.tick(dt, { parry: h.consume('parry'), light: h.consume('attack'), x: dance.offers !== null ? x : 0, brushed: !open && near() });
+        dance.tick(dt, { parry: h.consume('parry'), light: h.consume('attack'), x: dance.offers !== null ? x : 0, brushed: !open && (begun += dt) > 1.5 && near() });
         while (heard < dance.events.length) {
           const e = dance.events[heard++]!;
           if (e.type === 'beat') { band.beat(dance.beat); if (e.n === 1) game.sound('step_wood', { ...here }); } if (e.type === 'stop') { game.sound(e.clean ? 'dry_fire' : 'table_tap', { ...here, y: F + 1.3 }); if (e.clean) twirl += 0.35; } if (e.type === 'scratch') game.sound('hit_metal', { ...here, y: F + 1.3 });
@@ -183,7 +172,7 @@ function dancing(from: From, until: Part | 'won', start: string[], said: Partial
         const off = Math.min(2.15, r - RING.core), /* (a little from behind him, and down to their shoes) */ beside = V(p.x + side.x * off - f.x * 0.2, F + 1.36, p.z + side.z * off - f.z * 0.2), over_ = V(p.x - f.x * 3.1 + side.x * 0.75, F + 1.78, p.z - f.z * 3.1 + side.z * 0.75), eye = V(beside.x + (over_.x - beside.x) * k, beside.y + (over_.y - beside.y) * k, beside.z + (over_.z - beside.z) * k), look = V(p.x + f.x * k, F + 0.93 + 0.27 * k, p.z + f.z * k);
         return hidesHim(shot(eye, look, 46 + (1 - k) * (7 + 14 * (1 - off / 2.15))));
       },
-      body: () => null, stop() { words.stop(); band.stop(); if (pin) pin.position.y = -400; his_.stop(); hers_?.feet.stop(); lit(game, V(0, F, 0), { x: 0, z: 0 }, 0); for (const q of [c.tao, c.kwan, c.wife]) { q.pos.y = F; q.st.contact = undefined; q.st.vel = { x: 0, y: 0, z: 0 }; } },
+      body: () => null, stop() { words.stop(); band.stop(); if (pin) pin.position.y = -400; his_.stop(); hers_?.feet.stop(); KEY.on = false; for (const q of [c.tao, c.kwan, c.wife]) { q.pos.y = F; q.st.contact = undefined; q.st.vel = { x: 0, y: 0, z: 0 }; } },
     } as unknown as Playing;
   };
 }

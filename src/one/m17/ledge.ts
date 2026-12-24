@@ -3,7 +3,7 @@
 // Its own metres: he goes to -z, the glass is at +x, and at -x there is nothing.
 import * as THREE from 'three/webgpu';
 import { abs, float, mx_noise_float, normalView, positionWorld, smoothstep, uniform, vec3 } from 'three/tsl';
-import type { Beat, BuildPlace, Game, Mark, Playing } from '../../../pages/one/types';
+import type { Beat, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { Set4 } from '../../look/hall/build';
 import { P, type Paint } from '../../look/hall/paints';
@@ -20,8 +20,11 @@ export function lineAt(i: number, t: number): number { const { z, secs } = LINES
 export const hidden = (p: Vec): boolean => LEDGE.ribs.some((z) => Math.abs(p.z - z) < 0.95 && p.x > -LEDGE.out - 0.35);
 export const CLOUD = { hot: [0, 0, 0, 0], t: 0 };
 
-export const ledge: BuildPlace = () => {
-  const s = new Set4(), { shape } = s, { edge, from, to, ribs, out, deep, window: w } = LEDGE, STONE: Paint = { scan: 'concrete-cast', tint: [0.62, 0.6, 0.54], wet: 1, grime: 0.5 }, GLASS: Paint = { scan: 'plain', tint: [0.012, 0.018, 0.022], wet: 1 }, GOLD: Paint = { scan: 'plain', tint: [0.42, 0.29, 0.1], metal: 1, wet: 0.7 }; CLOUD.t = 0;
+const mark = (z: number, x = -1.2): Mark => ({ at: V(x, 0.05, z), facing: PI });
+export const LEDGE_MARKS: Readonly<Record<string, Mark>> = { start: mark(1), window: mark(LEDGE.window.z + 1.4) };
+/** The whole of it is in the cloud: nothing of the city is seen from there. `s`: where it is drawn and what is solid of it */
+export const ledge = (s: Set4): { things: readonly THREE.Object3D[]; draw(dt: number): void } => {
+  const { shape } = s, { edge, from, to, ribs, out, deep, window: w } = LEDGE, STONE: Paint = { scan: 'concrete-cast', tint: [0.62, 0.6, 0.54], wet: 1, grime: 0.5 }, GLASS: Paint = { scan: 'plain', tint: [0.012, 0.018, 0.022], wet: 1 }, GOLD: Paint = { scan: 'plain', tint: [0.42, 0.29, 0.1], metal: 1, wet: 0.7 }; CLOUD.t = 0;
   s.floor(edge, 0.2, 0, to, from, STONE, 0.7, { wet: true }); shape.box([edge - 0.06, -0.25, to], [edge + 0.16, 0.1, from], STONE, { bevel: 0.03 }); s.box(edge - 0.2, edge, 0, 4, to, from, GLASS, { unseen: true, clear: true }); s.box(edge, 0.2, 0, 4, from, from + 0.2, STONE); s.box(edge, 0.2, 0, 4, to - 0.2, to, STONE);
   // the glass in its gold bars, three storeys of it, and the ribs
   s.box(0, 0.4, 0, 12, to, from, GLASS); for (let z = from; z > to; z -= 1.75) if (Math.abs(z - w.z) > 1.4) shape.box([-0.05, 0, z - 0.035], [0.02, 12, z + 0.035], GOLD); for (const y of [0.3, 3.3, 6.6, 9.9]) shape.box([-0.06, y, to], [0.02, y + 0.09, from], GOLD);
@@ -32,11 +35,10 @@ export const ledge: BuildPlace = () => {
   const time = uniform(0), mist = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0x2b3036 }), n = mx_noise_float(vec3(positionWorld.x.mul(0.11).add(time.mul(0.12)), positionWorld.y.mul(0.16), positionWorld.z.mul(0.09).sub(time.mul(0.2)))); mist.opacityNode = smoothstep(-0.55, 0.7, n).mul(0.34);
   const things: THREE.Object3D[] = []; for (const [i, x] of [-3.2, -6, -10, -16, -26].entries()) { const m = new THREE.Mesh(new THREE.PlaneGeometry(110, 60).rotateY(PI / 2), mist); m.position.set(x, 2, -18); m.renderOrder = 5 - i; m.frustumCulled = false; m.name = 'cloud'; things.push(m); }
   const beams = LINES.all.map((l) => { const hot = uniform(0), m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xff2a14, side: THREE.DoubleSide }); m.opacityNode = abs(normalView.z).pow(1.5).mul(float(0.32).add(hot)); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1, 8, 1, true).translate(0, 0.5, 0).rotateX(PI / 2), m); b.position.set(l.from.x, l.from.y, l.from.z); b.frustumCulled = false; b.renderOrder = 9; b.name = 'a red line'; things.push(b); return { b, hot }; });
-  const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(9, 0.7, 0.35) }), LINES.all.length), m4 = new THREE.Matrix4(), to3 = new THREE.Vector3(); dots.frustumCulled = false; dots.name = 'where they rest'; things.push(dots); let t = 0;
-  const mark = (z: number, x = -1.2): Mark => ({ at: V(x, 0.05, z), facing: PI });
+  const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(9, 0.7, 0.35) }), LINES.all.length), m4 = new THREE.Matrix4(), to3 = new THREE.Vector3(), way = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1); dots.frustumCulled = false; dots.name = 'where they rest'; things.push(dots); let t = 0;
   return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things, lights: { clock: 4.9, open: 0.7, faces: 1 }, gone: -4, marks: { start: mark(1), window: mark(w.z + 1.4) }, box: { min: V(edge, -0.5, to), max: V(0, 2, from) },
-    draw(dt) { t += dt; time.value = t; LINES.all.forEach((l, i) => { const at = to3.set(-0.55, 0.9, lineAt(i, CLOUD.t)), { b, hot } = beams[i]!; b.lookAt(at); b.scale.set(1, 1, b.position.distanceTo(at)); (hot as unknown as { value: number }).value = CLOUD.hot[i]! * 1.6; dots.setMatrixAt(i, m4.makeTranslation(at.x, at.y, at.z)); }); dots.instanceMatrix.needsUpdate = true; },
+    things,
+    draw(dt) { t += dt; time.value = t; LINES.all.forEach((l, i) => { const at = to3.set(-0.55, 0.9, lineAt(i, CLOUD.t)), { b, hot } = beams[i]!; b.quaternion.setFromUnitVectors(Z, way.copy(at).sub(b.position).normalize()); b.scale.set(1, 1, b.position.distanceTo(at)); (hot as unknown as { value: number }).value = CLOUD.hot[i]! * 1.6; dots.setMatrixAt(i, m4.makeTranslation(at.x, at.y, at.z)); }); dots.instanceMatrix.needsUpdate = true; },
   };
 };
 /** Up through the cloud: from rib to rib, past four red lines, to a lit window */
@@ -52,4 +54,3 @@ export const cloud: Beat = ({ game, fresh, tries }) => {
     stop() { CLOUD.hot.fill(0); band.stop(); },
   } as unknown as Playing;
 };
-export const ledgeOpened = (_game: Game): void => { CLOUD.t = 0; };

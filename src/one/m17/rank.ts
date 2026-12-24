@@ -8,6 +8,7 @@ import type { Vec } from '../../core/hook';
 import { foeHit } from '../../combat/balance';
 import type { Attack } from '../../foes/data';
 import type { Blow, Foe } from '../../foes/foe';
+import type { Nav } from '../../foes/nav';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { M } from '../../metrics';
 import { Moves } from '../../moves/moves';
@@ -23,7 +24,7 @@ export const RANK = {
 } as const;
 const SHOVE: Attack = { id: 'shove', name: 'All together', does: 'parry', strike: 'arc', from: [0, 2.6], wind: 0.85, lock: 0.2, recover: 0.5, cd: 0.05, mul: 0.2, reach: 2.5, arc: 160, knock: 2, heavy: true };
 export type RankEvent = { type: 'shove' | 'held' | 'pushed' | 'cry' | 'over' | 'stops' };
-export interface RankSetup { /** the way, by metres from its beginning */ at(s: number): { at: Vec; yaw: number }; /** where the rank, he and the last of the people begin, and where the people are across (m along the way) */ from: number; he: number; last: number; end: number; many: number; level?: number; tries?: number; on?(e: RankEvent): void }
+export interface RankSetup { /** the floor they stand on, where the fight's own ways know none */ nav?: Nav; /** the way, by metres from its beginning */ at(s: number): { at: Vec; yaw: number }; /** where the rank, he and the last of the people begin, and where the people are across (m along the way) */ from: number; he: number; last: number; end: number; many: number; level?: number; tries?: number; on?(e: RankEvent): void }
 
 class Front implements Mind {
   readonly look: Shown = { stance: 'shield', k: 0 }; readonly dogged = true; readonly stays = true; readonly looms = 6; private wait: number = 2.2; private saw: Act | null = null;
@@ -48,7 +49,7 @@ export class Rank {
   constructor(readonly fight: Fight, readonly o: RankSetup) {
     this.s = o.from; this.his = o.he; this.ease = RANK.eases[Math.min(o.tries ?? 0, RANK.eases.length - 1)]!; this.folk = Array.from({ length: o.many }, (_, i) => o.last + i * RANK.next); this.before = fight.moves; const had = (fight.moves as { knows?: { does(id: string): boolean } } | null)?.knows;
     this.moves = new Moves(fight, { does: (id) => id === 'stop' || !!had?.does(id) }); fight.moves = this.moves; const own = { id: 'rank', name: 'The rank', family: 'company', zh: '盾', levels: [1, 20], outline: '', asks: '', speed: 1, keep: RANK.keep, poise: 999, radius: 0.5, height: 1.8, attacks: [SHOVE], hp: 8, mind: (f: Foe, b: Grip) => new Front(f, b, this) } as unknown as OwnKind;
-    this.foe = fight.spawn('cleaver_boy', o.level ?? 17, o.at(this.s).at, { own, committed: true }); this.foe.wake();
+    this.foe = fight.spawn('cleaver_boy', o.level ?? 17, o.at(this.s).at, { own, committed: true, ...(o.nav ? { nav: o.nav } : {}) }); this.foe.wake();
   }
   tell(type: RankEvent['type']): void { this.o.on?.({ type }); }
   /** he has planted his feet: they bounce off */ held(): void { this.stopped++; this.back = RANK.back; this.tell('held'); }

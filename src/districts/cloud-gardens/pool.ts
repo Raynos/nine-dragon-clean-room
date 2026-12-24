@@ -12,6 +12,7 @@ const STEP = .8, TOUCHES = .3;
 export function pool(o: { lamps?: readonly Lamp[]; phone: boolean }): Pool {
   const p = ringWater({ x: X, z: Z, wide: POOL.x1 - POOL.x0, deep: POOL.z1 - POOL.z0, turn: MIDDLE.turn, y: MIDDLE.y + POOL.y, ...(o.lamps ? { lamps: o.lamps.filter(({ at: [x, , z] }) => Math.hypot(x - X, z - Z) < 22) } : {}), phone: o.phone }); p.sky(LOW, HIGH, AWAY, SUN, GLOW); return p;
 }
+/** the still pool of the city, once it is made: a mission says who has moved in it */ export const STILL: { pool: Pool | null } = { pool: null };
 /** is that place in the water? */
 export function wades({ x, y, z }: { x: number; y: number; z: number }): boolean {
   const c = Math.cos(MIDDLE.turn * Math.PI / 180), s = Math.sin(MIDDLE.turn * Math.PI / 180), dx = x - MIDDLE.x, dz = z - MIDDLE.z, u = dx * c - dz * s, v = dx * s + dz * c; return y > MIDDLE.y - .5 && y < MIDDLE.y + TOUCHES && u > POOL.x0 && u < POOL.x1 && v > POOL.z0 && v < POOL.z1;

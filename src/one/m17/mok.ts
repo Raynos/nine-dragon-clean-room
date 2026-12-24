@@ -13,6 +13,7 @@ import type { Vec } from '../../core/hook';
 import { foeHit } from '../../combat/balance';
 import type { Attack } from '../../foes/data';
 import type { Blow, Foe } from '../../foes/foe';
+import type { Nav } from '../../foes/nav';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { M } from '../../metrics';
 import type { MoveLayer } from '../../moves/layer';
@@ -47,7 +48,7 @@ export type MokEvent =
   /** he takes a pace away, and turns the sheath round: talk, then goes() */ | { type: 'break' }
   /** after the left one by itself */ | { type: 'hide' }
   /** both came: what became of the second */ | { type: 'second'; how: 'held' | 'pressed' | 'fell' | 'away' } | { type: 'won' };
-export interface MokSetup { at: Vec; tries?: number; level?: number; /** where it goes on after it was lost */ from?: Stage; on?: (e: MokEvent) => void }
+export interface MokSetup { at: Vec; tries?: number; level?: number; /** where it goes on after it was lost */ from?: Stage; on?: (e: MokEvent) => void; /** the floor he walks on, where the fight's own ways know none */ nav?: Nav }
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), pick = <T>(l: readonly T[], i: number): T => l[Math.min(i, l.length - 1)]!;
 const kindOf = (o: Partial<OwnKind>): OwnKind => ({ id: 'mok', name: 'General Mok', family: 'company', zh: '莫將軍', levels: [1, 20], outline: '', asks: '', speed: MOK.pace, keep: MOK.keep, poise: 999, radius: 0.4, height: 1.79, elite: true, attacks: [], hp: 8, ...o }) as OwnKind;
 
@@ -104,7 +105,7 @@ export class MokFight {
     const n = o.tries ?? 0; this.ease = pick(MOK.eases, n); this.slower = pick(MOK.slower, n); this.stage = o.from ?? 'cut'; this.before = fight.moves;
     // (the Draw and the second hold are his to teach, so here they can be done before they are learnt; neither before its stage)
     const had = (fight.moves as { knows?: { does(id: string): boolean } } | null)?.knows; this.moves = new Moves(fight, { does: (id) => id === 'stop' || (id === 'draw' ? this.stage !== 'cut' : !!had?.does(id)) }); fight.moves = this.moves;
-    this.foe = fight.spawn('cleaver_boy', o.level ?? 17, o.at, { own: kindOf({ attacks: this.cuts(), mind: (f, b) => (this.mind = new MokMind(f, b, this)) }), committed: true });
+    this.foe = fight.spawn('cleaver_boy', o.level ?? 17, o.at, { own: kindOf({ attacks: this.cuts(), mind: (f, b) => (this.mind = new MokMind(f, b, this)) }), committed: true, ...(o.nav ? { nav: o.nav } : {}) });
     fight.on((e) => { if (e.type === 'hurt' && e.tell.foe === this.foe) this.took = true; });
     this.foe.hp = Math.ceil(this.foe.maxHp * { cut: 1, draw: 2 * THIRD, hers: THIRD }[this.stage]); this.floor(); this.foe.wake(); this.comes = this.stage !== 'hers';
   }

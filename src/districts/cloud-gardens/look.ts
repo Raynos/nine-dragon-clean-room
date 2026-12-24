@@ -6,7 +6,7 @@ import { shapesOf } from '../../zone/city/shapes';
 import { card } from './card';
 import { LAST_LAWNS, MIDDLE } from './last';
 import { bed, type Bed } from './sound';
-import { pool, steps } from './pool';
+import { pool, steps, STILL } from './pool';
 import { SPOUT, jet } from './spout';
 import { things } from './things';
 import { turf } from './turf';
@@ -14,7 +14,7 @@ import { LAWNS, Y } from './where';
 import { zone } from './zone';
 
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
-  const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), put = await things(), water = jet(), still = pool({ lamps: drawn.lamps, phone }); let runs = true;
+  const { prints: _, ...drawn } = await shapesOf(card.id, { phone }), put = await things(), water = jet(), still = (STILL.pool = pool({ lamps: drawn.lamps, phone })); let runs = true;
   const lawns = (): THREE.Object3D[] => { const far = turf(LAST_LAWNS, .012); far.position.set(MIDDLE.x, MIDDLE.y, MIDDLE.z); far.rotation.y = MIDDLE.turn * Math.PI / 180; return [turf(LAWNS, Y + .012), far]; };
   return { ...drawn, things: [...(typeof document === 'undefined' ? [] : lawns()), ...put, water, still.mesh], zone,
     draw(dt) { still.draw(dt); },
