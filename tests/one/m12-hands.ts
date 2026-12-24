@@ -1,15 +1,13 @@
-// Whoever plays missions 12 and 13 in the running page, by real key events: for the walks tools/walks/the-first-station.mjs and m13.mjs, which bring this module into it. He thinks
-// as in the tests that go through them (m12-player.ts, m13-player.ts): goes where he is led, presses what is offered, holds what is to be held. No test is in here.
+// Whoever plays mission 12 in the running page, by real key events: for the walk tools/walks/the-first-station.mjs, which brings this module into it. He thinks
+// as in the tests that go through it (m12-player.ts): goes where he is led, presses what is offered, holds what is to be held. No test is in here.
 import type { Playing } from '../../pages/one/types';
 import { Bot } from '../../src/combat/bot';
 import type { Vec } from '../../src/core/hook';
 import { Rng } from '../../src/core/rng';
 import type { YipFight } from '../../src/one/m12/yip';
-import type { Nine } from '../../src/one/m13/falls';
 import { byKeys, type Now, type Plays, type Where } from './by-keys';
 import type { Bare } from './m12-bare';
 import { player, WHO, type Plays as Yips } from './m12-player';
-import { climber, flier, round, type Way } from './m13-player';
 
 const DT = 1 / 60, flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
 /** the game as he has it, with his own hands and his own look in place of the page's */
@@ -31,16 +29,7 @@ export const hands12: Plays = {
   begins(n) { const w = (n.p as Playing & { fight?: YipFight }).fight; if (w) n.think = player({ rng: new Rng(20 + n.tries), w, hand: n.hand, hero: n.g.hero, look: n.look, fight: n.g.fight, get t() { return n.t; } } as Yips, WHO.knows); },
   acts(n) { if (n.think && n.p.hands !== 'none') { n.hand.now += DT; n.think(); } else plain(n); },
 };
-export const hands13: Plays = {
-  begins(n) {
-    const { id, p } = n, g = mine(n);
-    if (id === 'climb') { const up = climber(g, { ...p, use: () => null } as Playing); n.think = () => { n.hand.now += DT; n.hand.move.x = n.hand.move.y = 0; if (p.use?.()) { if (n.t - n.pressed > 0.6) { n.pressed = n.t; n.hand.tap('interact'); } return; } up(n.t); }; }
-    if (id === 'glide') { const down = flier(g, p as Way, true); n.think = () => { n.hand.now += DT; n.hand.move.x = n.hand.move.y = 0; down(); }; }
-    if (id === 'shaft' || id === 'beam') { const blow = fights(n, `m13 ${id}`), { nine } = p as { nine?: Nine }; n.think = () => { const wall = nine && nine.up.length === 1 && nine.up[0] === nine.men[8] ? nine.up[0] : null; if (wall) round(mine(n), wall, n.hand, n.t); else blow(); }; }
-  },
-  acts(n) { if (n.think && n.p.hands !== 'none') n.think(); else plain(n); },
-};
 interface City { visit: { quests: { done(id: string): boolean }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } } }
 /** (mission 12 plays inside the city) */ const where: Where = () => { const { visit } = (window as unknown as { one: City }).one, id = visit.file.mine.live.get('beat')?.at.m12 ?? '', over = visit.quests.done('m12'); return { id, on: !!id && !over, over }; };
-/** in the page: mission 12 in the city, and mission 13 on its own page */
-export const plays12 = () => byKeys(hands12, where), plays = () => byKeys(hands13);
+/** in the page */
+export const plays12 = () => byKeys(hands12, where);

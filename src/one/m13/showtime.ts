@@ -9,6 +9,7 @@ import type { Vec } from '../../core/hook';
 import { angDiff } from '../../core/rng';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
+import type { Nav } from '../../foes/nav';
 import { flanker } from './flank';
 import { M } from '../../metrics';
 
@@ -30,7 +31,7 @@ export const COMES: readonly { at: number; who: readonly Guard[]; end: 0 | 1; dr
   { at: 58, who: ['flank', 'baton'], end: 1 }, { at: 72, who: ['shield', 'flank'], end: 0 }, { at: 82, who: ['flank'], end: 1, drops: true }, { at: 94, who: ['baton', 'flank'], end: 0 }, { at: 106, who: ['shield', 'flank', 'flank'], end: 1 },
 ];
 export type ShowEvent = { type: 'shout'; side: Side; foe: Foe } | { type: 'comes'; foe: Foe } | { type: 'shot' } | { type: 'done' } | { type: 'won' };
-export interface ShowSetup { /** both ends of the gantry, and how high the catwalk is over him */ ends: readonly [Vec, Vec]; high?: number; tries?: number; level?: number; on?: (e: ShowEvent) => void }
+export interface ShowSetup { /** both ends of the gantry, and how high the catwalk is over him */ ends: readonly [Vec, Vec]; high?: number; tries?: number; level?: number; /** the ways over the boards, where the fight's own know none */ nav?: Nav; on?: (e: ShowEvent) => void }
 
 /** From which side a blow comes that he can't see; null: he sees it, or it comes from the right, for which the crowd has no word. `yaw`: his lens's, which looks along (-sin, -cos) */
 export function sideOf(him: Vec, from: Vec, yaw: number): Side | 'right' | null {
@@ -51,7 +52,7 @@ export class Showtime {
     const { hero } = this.fight, e = this.o.ends[end], mid = this.o.ends[1 - end], l = Math.hypot(mid.x - e.x, mid.z - e.z) || 1, k = this.men.length % 2 ? 0.7 : -0.7, side = { x: (-(mid.z - e.z) / l) * k, z: ((mid.x - e.x) / l) * k };
     // (whoever drops lands two metres beside him, on the side of his own end)
     const at = drops ? { x: hero.pos.x + ((e.x - hero.pos.x) / (Math.hypot(e.x - hero.pos.x, e.z - hero.pos.z) || 1)) * 2.2, y: e.y + (this.o.high ?? 4.5), z: hero.pos.z + ((e.z - hero.pos.z) / (Math.hypot(e.x - hero.pos.x, e.z - hero.pos.z) || 1)) * 2.2 } : { x: e.x + side.x, y: e.y, z: e.z + side.z };
-    const own = kind === 'flank' ? flanker : OWN[kind], ease = SHOW.eases[Math.min(this.o.tries ?? 0, 2)], f = this.fight.spawn('cleaver_boy', this.o.level ?? 13, at, { own: { ...own, attacks: own.attacks.map((a) => ({ ...a, mul: a.mul * ease, /* (true of all six: the test presses it 0.25 s after the sign) */ does: 'parry' as const })) }, committed: true }); f.wake(); this.men.push(f); this.tell({ type: 'comes', foe: f }); if (drops) this.above.add(f);
+    const own = kind === 'flank' ? flanker : OWN[kind], ease = SHOW.eases[Math.min(this.o.tries ?? 0, 2)], f = this.fight.spawn('cleaver_boy', this.o.level ?? 13, at, { own: { ...own, attacks: own.attacks.map((a) => ({ ...a, mul: a.mul * ease, /* (true of all six: the test presses it 0.25 s after the sign) */ does: 'parry' as const })) }, committed: true, ...(this.o.nav ? { nav: this.o.nav } : {}) }); f.wake(); this.men.push(f); this.tell({ type: 'comes', foe: f }); if (drops) this.above.add(f);
   }
   private shout(side: Side, foe: Foe): void { this.quiet = SHOW.apart; this.tell({ type: 'shout', side, foe }); }
 
