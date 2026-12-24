@@ -13,8 +13,8 @@ export const card: Card = {
   walk: [box(-217.6, -192.6, 179, 254, 177.6, 194.6), box(-215.2, -198, 179, 191, 192, SEA + .4), /* the narrow stair in the rock, up to 231 */ box(-225.6, -212.6, 179.2, 235, PASS[0] - 2.6, 234.6)],
   // the stair with its homes; and the houses of the street, which are drawn anew
   covers: [...stair, box(-212.2, -206.8, 179.9, 189, 195, 221.1)],
-  // the plank that led from the stair to the ledge; and what is painted where the deck lies
-  gone: [box(-205, -202.3, 179.9, 181.5, 191.6, 196.7)], unpainted: [box(-212.2, -202.8, 180.05, 189.4, 194.8, 221.3), box(-215.4, -203, 180.05, 185, 221, 249.8), /* windows on the bare rock of the back lane */ box(-217.5, -214.4, 180.05, 193, 192.5, 221.5)],
+  // the plank that led from the stair to the ledge, and the house right behind the porters' gate; what is painted where the deck lies
+  gone: [box(-205, -202.3, 179.9, 181.5, 191.6, 196.7), box(-214.9, -206.4, 249.9, 256.3, 176.5, 185)], unpainted: [box(-216, -206, 250.05, 257, 176, 186), box(-212.2, -202.8, 180.05, 189.4, 194.8, 221.3), box(-215.4, -203, 180.05, 185, 221, 249.8), /* windows on the bare rock of the back lane */ box(-217.5, -214.4, 180.05, 193, 192.5, 221.5)],
   ways: [{ at: { x: -217.4, y: LEVELS[0], z: 181.7 }, facing: -90 * RAD, wide: 5.2, high: 3.6, to: 'porters-row' }, /* the stair goes on down to the Foundry one day */ { at: { x: -203.6, y: Y, z: 190.15 }, facing: TO.west * RAD, wide: 2.7, high: 2.6, over: 2, to: 'foundry-stair' }],
   spots: {
     stop: spot(-202.6, 201.4, 0), /** where he gets up after he was beaten */ rise: spot(-198.4, 184.2, 0), tea: spot(TEA[0] + 1.5, TEA[1], -90), 'tea-keeper': spot(TEA[0] - .75, TEA[1], 90),

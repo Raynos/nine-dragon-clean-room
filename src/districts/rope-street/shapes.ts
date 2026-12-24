@@ -45,5 +45,6 @@ export const shapes: Shapes = (asked) => {
   const q = made.shapes(asked), climb = new Shape(); stair(climb, FLIGHTS); for (const [x, y, z, top] of LAMPS) lampOver(climb, [x, y, z], top); for (const [l, a, b, turn] of POSTS) { const [x, z] = on(a, b); climb.at([x, LEVELS[l], z], turn, () => yardLamp(climb)); } above(climb);
   // lanterns along the rim of every terrace, and their light
   for (const l of [0, 1, 2, 3] as const) { const y = LEVELS[l], [ax, az] = on(2.15, -6), [bx, bz] = on(2.15, 4.4), [cx, cz] = on(-2.3, -.4), [mx, mz] = on(.6, -.8); lanterns(climb, [ax, y + 4.2, az], [bx, y + 4.4, bz], { seed: 60 + l, count: 7 }); lanterns(climb, [bx, y + 4.2, bz], [cx, y + 4.6, cz], { seed: 70 + l, count: 4 }); climb.lamp({ at: [mx, y + 3.4, mz], colour: [1, .56, .26], power: 90, reach: 10, kind: 'lamp' }); }
+  { const [ax, az] = on(2.15, -6), y = LEVELS[0]; lanterns(climb, [ax, y + 4.2, az], [-216.6, y + 4.4, 179.2], { seed: 81, count: 9 }); lanterns(climb, [-201.4, y + 4.2, 189.9], [-216.6, y + 4.4, 184.4], { seed: 82, count: 9 }); climb.lamp({ at: [-211, y + 3.4, 181.7], colour: [1, .56, .26], power: 90, reach: 10, kind: 'lamp' }); }
   q.look.shapes['the stair to rope street'] = climb; return { ...q, lamps: [...q.lamps, ...climb.lamps], ground: { solids: [...q.ground!.solids!, ...solids()] } };
 };
