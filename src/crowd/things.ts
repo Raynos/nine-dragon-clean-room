@@ -152,16 +152,19 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   pack: () => [{ g: sack(0.145, 0.19, 0.085).translate(0, -0.05, -0.05), c: [1, 1, 1], own: 1 }, { g: sack(0.1, 0.075, 0.035).translate(0, -0.12, -0.13), c: HIDE }, { g: sack(0.13, 0.05, 0.07).translate(0, 0.11, -0.06), c: HIDE }],
 };
 
-function geometry(name: Thing): THREE.InstancedBufferGeometry {
+/** their points, worked out once: each new crowd made all of them anew, and as he came down into the market that held one picture for 90 ms */ const POINTS = new Map<Thing, Readonly<Record<'position' | 'normal' | 'aCol' | 'aHow', Float32Array>>>();
+function points(name: Thing): Readonly<Record<'position' | 'normal' | 'aCol' | 'aHow', Float32Array>> {
+  const had = POINTS.get(name); if (had) return had;
   const pos: number[] = [], nrm: number[] = [], col: number[] = [], how: number[] = [];
   for (const { g: raw, c, own = 0, glow = 0, rough = 0.75 } of BITS[name]()) {
     const g = raw.index ? raw.toNonIndexed() : raw, p = g.attributes.position, n = g.attributes.normal;
     for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(n.getX(i), n.getY(i), n.getZ(i)); const paint = g.attributes.color; if (paint) col.push(paint.getX(i), paint.getY(i), paint.getZ(i), own); else col.push(...c, own); how.push(rough, glow); }
   }
-  const g = new THREE.InstancedBufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
-  g.setAttribute('aCol', new THREE.Float32BufferAttribute(col, 4)); g.setAttribute('aHow', new THREE.Float32BufferAttribute(how, 2));
-  return g;
+  const is = { position: new Float32Array(pos), normal: new Float32Array(nrm), aCol: new Float32Array(col), aHow: new Float32Array(how) }; POINTS.set(name, is); return is;
+}
+/** (an attribute of its own for each crowd: whoever takes his crowd away takes its buffers off the graphics card) */
+function geometry(name: Thing): THREE.InstancedBufferGeometry {
+  const g = new THREE.InstancedBufferGeometry(), p = points(name); for (const [k, n] of [['position', 3], ['normal', 3], ['aCol', 4], ['aHow', 2]] as const) g.setAttribute(k, new THREE.BufferAttribute(p[k], n)); return g;
 }
 
 const STRIDE = 16, _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _a = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1), Y = new THREE.Vector3(0, 1, 0);
