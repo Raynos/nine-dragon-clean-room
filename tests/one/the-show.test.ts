@@ -7,7 +7,8 @@ import { M4 } from '../../src/one/m4/beats';
 import { INNER } from '../../src/one/m4/rooms';
 import { DOOR_MARKS, DOWN, HALL_DOOR, HALL_MARKS, HOUSE_DOOR, ROOF_MARKS, STORE_DOOR, TABLE } from '../../src/one/m4/where';
 import { RED_DOOR } from '../../src/districts/red-door/doorway';
-import { finishes, parts, story } from '../../src/one/stories/city/the-show';
+import { parts, story } from '../../src/one/stories/city/the-show';
+import { finishes } from '../../src/zone/stories/ticks';
 import { story as book } from '../../src/zone/book';
 import { CARDS } from '../../src/zone/city/district';
 import { Beats } from '../../src/zone/stories/beats';
@@ -22,9 +23,9 @@ const begun = (): Visit => { const visit = new Visit(new City(null), null), { qu
 it('played by day and by night every step is done in its turn, and the quest is over', () => {
   const visit = begun(), { quests } = visit, t = tools(visit), steps = book().get(ID)!.steps.map((s) => s.id), done: string[] = [], day = parts(t, {} as never, false), night = parts(t, {} as never, true); expect([...day, ...night].map((p) => p.id)).toEqual(M4.map((b) => b.id));
   for (const all of [day, night]) { const b = new Beats(all.map((p) => ({ ...p, start: () => ({ tick: () => 'done', stop() {} }) as unknown as Playing })), { done: (s) => { expect(quests.step(ID)!.id).toBe(s); expect(quests.came(ID, s), s).toBe(true); done.push(s); } }); let is = 'on'; for (let i = 0; i < 99 && is === 'on'; i++) is = b.playing.tick(1 / 60); expect(is).toBe('done'); }
-  expect(steps.filter((s) => !done.includes(s)), 'left for its end').toEqual(steps.includes('out') ? ['out'].filter((s) => !done.includes(s)) : []); finishes(visit); expect(quests.done(ID)).toBe(true);
+  expect(steps.filter((s) => !done.includes(s)), 'left for its end').toEqual(steps.includes('out') ? ['out'].filter((s) => !done.includes(s)) : []); finishes(visit, ID); expect(quests.done(ID)).toBe(true);
 });
-it('whoever comes in at its end has it done all the same', () => { const visit = begun(); finishes(visit); expect(visit.quests.done(ID)).toBe(true); });
+it('whoever comes in at its end has it done all the same', () => { const visit = begun(); finishes(visit, ID); expect(visit.quests.done(ID)).toBe(true); });
 it('stands on the roof and the terrace of Red Door, and in the Drowned Market', () => {
   for (const [name, m] of Object.entries(ROOF_MARKS)) expect(within('red-door', TABLE.to(m.at.x, m.at.y, m.at.z)), name).toBe(true); for (const [name, m] of Object.entries(DOOR_MARKS)) expect(within('red-door', RED_DOOR.to(m.at.x, m.at.y, m.at.z)), name).toBe(true);
   for (const [name, m] of Object.entries(HALL_MARKS)) expect(within('drowned-market', HALL_DOOR.to(m.at.x, m.at.y, m.at.z)), name).toBe(true); expect(within('drowned-market', DOWN[1]!.at)).toBe(true);

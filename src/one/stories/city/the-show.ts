@@ -14,11 +14,11 @@ import { dice } from '../../../look/stand/street';
 import { door as leaf, DOORWAY } from '../../../look/terrace/leaves';
 import beatPart from '../../../zone/parts/beat';
 import { comesTo } from '../../../zone/city/now';
-import type { Visit } from '../../../zone/visit';
 import { as } from '../../../zone/stories/as';
 import { Beats, type BeatPart } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { AtDoor } from '../../m3/where';
+import { finishes, ticks } from '../../../zone/stories/ticks';
 import { backstage } from '../../m4/backstage';
 import { M4, type M4Beat, type Where } from '../../m4/beats';
 import { Cast } from '../../m4/cast';
@@ -59,14 +59,6 @@ export const parts = (t: Tools, it: Here, night: boolean): BeatPart[] => ROWS.fi
   /* (in the glide and in her fight he is in the city's own metres: those two are not told in a place's) */ const p = id === 'glide' ? await beat(cue(it.roof.game)) : id === 'rain' ? await beat(cue(it.city)) : await (place === 'roof' ? it.roof : place === 'door' ? it.door : it.hall).tells(beat)(cue((place === 'roof' ? it.roof : place === 'door' ? it.door : it.hall).game)); await Cast.ready(); return p;
 } }));
 
-/** That step is done. Whoever has to be beaten is counted among the beaten, and what has to be counted stands on his counter */
-export function ticks(visit: Visit, step: string): void {
-  const { quests } = visit, s = quests.step(ID); if (s?.id !== step) return; const { goal } = s as { goal: { do: string; foes?: unknown; line?: string; to?: number } };
-  if (goal.do === 'beat' && typeof goal.foes === 'string') visit.beatCamp(goal.foes); if (goal.do === 'count' && goal.line) visit.counter.move({ line: goal.line, to: goal.to ?? 0 }); quests.came(ID, step);
-}
-/** what is left of its steps, one after the other: he has played it to its end, wherever he came in */
-export function finishes(visit: Visit): void { const { quests } = visit; for (let s = quests.step(ID); s && quests.on(ID); s = quests.step(ID)) { ticks(visit, s.id); if (quests.step(ID)?.id === s.id) { console.warn(`The Show is over, and its step ${s.id} can't be done`); return; } } }
-
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 /** m: so far from where a beat plays he has walked away. The way down is long, and whoever misses the bridge still has the stairs */
 const AWAY: Readonly<Record<Where, number>> = { roof: 150, ring: 75, hall: 75, door: 45, house: 45, store: 45 };
@@ -102,14 +94,14 @@ const hides = (it: Here, /** she sits there until he is out of sight */ hall = t
 
 function plays(t: Tools, it: Here): void {
   const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at, { game } = t.o, night = !!rowOf(kept[ID]).night; let away = false;
-  /* (the steps before the beat he goes on with are behind him) */ for (const p of ROWS.slice(0, Math.max(0, nth(kept[ID])))) if (p.step) ticks(t.o.visit, p.step);
-  const beats: Beats = new Beats(parts(t, it, night), { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id, place: rowOf(id).place }); t.o.soon(); }, done: (step) => { ticks(t.o.visit, step); }, fell: () => game.hero.dead,
+  /* (the steps before the beat he goes on with are behind him) */ for (const p of ROWS.slice(0, Math.max(0, nth(kept[ID])))) if (p.step) ticks(t.o.visit, ID, p.step);
+  const beats: Beats = new Beats(parts(t, it, night), { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id, place: rowOf(id).place }); t.o.soon(); }, done: (step) => { ticks(t.o.visit, ID, step); }, fell: () => game.hero.dead,
     left: () => !game.hero.dead && ![it.house, it.store].some(({ room }) => room.on || room.busy) && (away = off(game.hero.pos, rowOf(kept[ID]).place) > AWAY[rowOf(kept[ID]).place]) });
   const over = (how: string): void => {
     it.beats = null; t.scene(null); t.o.hears?.(null); hides(it, how !== 'done' || night);
     if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; noQueueThere(it.hall.game); if (night) { opens(it, false); shows(t, it, null); } t.o.soon(); } return; }
     delete kept[AMID]; if (!night) { /* (home is a long way up, and how he goes is his own) */ kept[ID] = NIGHT; t.o.soon(); return; }
-    delete kept[ID]; finishes(t.o.visit); opens(it, false); shows(t, it, null); t.o.soon();
+    delete kept[ID]; finishes(t.o.visit, ID); opens(it, false); shows(t, it, null); t.o.soon();
   };
   if (!t.o.plays(beats.playing, over)) { beats.playing.stop(); return; } it.beats = beats; kept[AMID] = 'yes';
 }

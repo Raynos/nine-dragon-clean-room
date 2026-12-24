@@ -4,14 +4,14 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Playing } from '../../pages/one/types';
 import type { Foe } from '../foes/foe';
 import type { Hero } from '../hero/hero';
-import type { Todo } from '../mmo/page';
 import { HazardView } from '../kit/hazard-view';
 import { Hazards, type Cue, type Row } from '../kit/hazards';
 import { M } from '../metrics';
 import { FoeBody } from '../yard/bodies';
 import { WU_ROLE } from './m5-folk';
 import { hangGlasses } from './m5-glasses';
-import { ROW_LIGHT, STEAM } from './m5-places';
+import { burnsIn, STEAM, ways } from './m5-switch';
+import { SWITCH } from './m5-where';
 import { once, shot } from './m2/talks';
 import { Cast } from './m4/cast';
 import { HALL, WU, WuFight } from './m5-wu';
@@ -24,20 +24,21 @@ const HEARD: Partial<Record<Cue['what'], readonly string[]>> = { warn: ['lever',
 /** the rows of the hall as they are drawn, from beat to beat; whichever fight is on brings its own */
 class Rows implements Extra {
   now: Hazards = new Hazards([]); private readonly view: HazardView;
-  constructor(private readonly game: Game) { const self = this; this.view = new HazardView({ get all() { return self.now.all; }, onCue() {} } as unknown as Hazards, game.scene, game.fight); game.extras.add(this); }
-  wears(h: Hazards): void { this.now = h; h.onCue((c) => { for (const id of HEARD[c.what] ?? []) this.game.sound(id, c.at); }); }
+  /** `game`: the hall's, in its own metres; `city`: where the rows really lie, and are drawn */
+  constructor(private readonly game: Game, private readonly city: Game) { const self = this; this.view = new HazardView({ get all() { return self.now.all; }, onCue() {} } as unknown as Hazards, city.scene, game.fight); game.extras.add(this); }
+  wears(h: Hazards): void { this.now = h; h.onCue((c) => { for (const id of HEARD[c.what] ?? []) this.city.sound(id, c.at); }); }
   /** a live row is the light of the hall, once the lamps are out: the one nearest to him, and it flickers */
   private lights(dt: number): void {
-    this.t += dt; const lamp = this.game.scene.getObjectByName(ROW_LIGHT) as THREE.PointLight, { z } = this.game.hero.pos; let row: Row | null = null; for (const h of this.now.all as unknown as readonly Row[]) if (h.state === 'on' && (!row || Math.abs(h.at.z - z) < Math.abs(row.at.z - z))) row = h;
-    if (row) lamp.position.set(0.8 * Math.sin(this.t * 31), 0.5, row.at.z); else lamp.position.set(0, 2.6, z - 2.5);
+    this.t += dt; const b = burnsIn.get(this.game); if (!b) return; const { z } = this.game.hero.pos, at = (h: Row): number => SWITCH.from(h.at).z; let row: Row | null = null; for (const h of this.now.all as unknown as readonly Row[]) if (h.state === 'on' && (!row || Math.abs(at(h) - z) < Math.abs(at(row) - z))) row = h;
+    const lies = row ? { x: 0.8 * Math.sin(this.t * 31), y: 0.5, z: at(row) } : { x: 0, y: 2.6, z: z - 2.5 };
     // (in the dark, between two rows, there is a last glow of it left, enough to see her by)
-    lamp.intensity = row ? 13 + 6 * Math.sin(this.t * 47) * Math.sin(this.t * 17.3) : this.dark ? this.glow : 0;
+    const power = row ? 13 + 6 * Math.sin(this.t * 47) * Math.sin(this.t * 17.3) : this.dark ? this.glow : 0; b.row = power ? { at: lies, colour: [0.62, 0.82, 1], power } : null; b.lamps = this.dark ? 0 : 1;
   }
   /** her lamps are out */ dark = false; /** what is left then between two live rows */ glow = 4; private t = 0;
-  draw(dt: number): void { this.lights(dt); STEAM.time.value += dt; STEAM.light.value = this.dark ? 0.12 : 1; this.view.draw(dt, this.game.hero.pos, this.game.camera); }
+  draw(dt: number): void { this.lights(dt); STEAM.time.value += dt; STEAM.light.value = this.dark ? 0.12 : 1; this.view.draw(dt, this.city.hero.pos, this.city.camera); }
   stop(): void { this.now = new Hazards([]); this.dark = false; this.glow = 4; }
 }
-export const rowsOf = once((game: Game) => new Rows(game));
+const rows = new WeakMap<Game, Rows>(); /** made with the place (`city`), and there for every beat in it */ export function rowsOf(game: Game, city?: Game): Rows { let r = rows.get(game); if (!r) rows.set(game, (r = new Rows(game, city ?? game))); return r; }
 
 /** Behind the black that a place opens with they are drawn below the floor in every size of their heads, and stand where they belong with the first tick.
  *  A head whose finest size is first wanted at a cut to its face comes a second late, and somebody without a head says the line */
@@ -71,12 +72,12 @@ class Handle {
     const iron = new THREE.MeshStandardNodeMaterial({ color: 0x3c4146, roughness: 0.5, metalness: 0.5 }), red = new THREE.MeshStandardNodeMaterial({ color: 0xb3150d, roughness: 0.6, emissive: 0x5a0602, emissiveIntensity: 0.8 });
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.15, 0.16), iron), grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.34, 4, 12), red), rod = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.4, 0.04), iron); post.position.y = 0.57; rod.position.y = 0.2; grip.position.y = 0.45; this.arm.position.set(0, 1.1, 0.1); this.arm.add(rod, grip); this.group.add(post, this.arm); for (const m of [post, grip, rod]) m.castShadow = true;
   }
-  draw(dt: number): void { const { x, y, z } = this.foe.pos; this.group.position.set(x, y, z); this.down += ((this.fight.stage > 1 ? 1 : 0) - this.down) * Math.min(1, dt * 14); this.arm.rotation.z = -0.5 + 2.3 * this.down; }
+  draw(dt: number): void { const { x, y, z } = this.foe.pos; this.group.position.set(x, y, z); this.group.rotation.y = this.fight.door.out; this.down += ((this.fight.stage > 1 ? 1 : 0) - this.down) * Math.min(1, dt * 14); this.arm.rotation.z = -0.5 + 2.3 * this.down; }
 }
 const fights = new WeakMap<Game, WuFight>();
 /** Her body for the fight, one for every try. It is made while he is still on his way to her, and drawn deep under the floor till her finished head
  *  has been in a picture: a head that is first drawn when the fight begins comes a second late, and she stands there without one */
-export const fighterOf = once((game: Game) => {
+export const fighterOf = once((/** the city's: she fights in its metres */ game: Game) => {
   const wu = new WuBody(), { body } = wu.body; let left = Infinity, taken = false; const seen = (): void => wu.group.traverse((o) => { o.frustumCulled = false; }); seen(); game.scene.add(wu.group); void wuHead(body).then(() => { /* (the files may come when she is fighting already: then she stays where she is) */ if (taken) return; left = 40; seen(); });
   const waits: Extra = {
     draw(dt) { if (taken || left <= 0) return; if (Number.isFinite(left)) left--; body.update(dt, { pos: { x: 0, y: -40, z: game.hero.pos.z - 4 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }); for (const o of body.group.children) o.visible = true; if (left <= 0) game.scene.remove(wu.group); },
@@ -87,13 +88,13 @@ export const fighterOf = once((game: Game) => {
 
 /** m: so far before the live row he stands right for the handle, and for her */
 export const STANDS = 1;
-export const wu: Beat = ({ game, fresh, tries }) => {
-  if (fresh) { rowsOf(game).dark = false; game.put('row'); game.light.reset(); fights.get(game)?.stop(); }
+export const wu = (city: Game): Beat => ({ game, fresh, tries }) => {
+  if (fresh) { rowsOf(game).dark = false; game.put('row'); fights.get(game)?.stop(); }
   const cast = Cast.in(game), stood = cast.has('wu'), from = !fresh && stood ? { ...stood.pos } : undefined; (stood ?? cast.put('wu', WU_ROLE, { x: 0, z: -20, facing: 0 })).hide(true); cast.away('yun');
-  const fight = new WuFight(game.fight, { tries, level: game.fight.fighter.level, cue: (c) => game.cue(c), from }); fights.set(game, fight);
-  game.wears(fight.foe, fighterOf(game).takes(fight)); game.wears(fight.handle, new Handle(fight.handle, fight)); rowsOf(game).wears(fight.hazards); let won = 0;
-  fight.on((e) => { if (e === 'handle') game.sound('lever', fight.handle.pos); if (e === 'inch') game.sound('hit_metal', fight.foe.pos); if (e === 'back') game.sound('enemy_swing', game.hero.pos); if (e === 'dark') { rowsOf(game).dark = true; game.light.blackout(); game.sound('blackout_down'); } });
-  const playing: Playing & { readonly todo: Todo | null } = {
+  const fight = new WuFight(game.fight, { tries, level: game.fight.fighter.level, cue: (c) => game.cue(c), from, door: SWITCH, nav: ways(game.fight, -14, HALL.last - 6, 2.5) }); fights.set(game, fight);
+  game.wears(fight.foe, fighterOf(city).takes(fight)); game.wears(fight.handle, new Handle(fight.handle, fight)); rowsOf(game).wears(fight.hazards); let won = 0;
+  fight.on((e) => { if (e === 'handle') city.sound('lever', fight.handle.pos); if (e === 'inch') city.sound('hit_metal', fight.foe.pos); if (e === 'back') game.sound('enemy_swing', game.hero.pos); if (e === 'dark') { rowsOf(game).dark = true; game.sound('blackout_down'); } });
+  const playing: Playing & { readonly to: { x: number; y: number; z: number } | null } = {
     // (upright on a phone what is said stands over his head, right where she is: the lens looks a little higher, and she stands under it)
     get shot() { return game.camera.aspect < 1 ? { tilt: 0.14 } : undefined; },
     // (what to do, said once where he stands right for it)
@@ -103,7 +104,7 @@ export const wu: Beat = ({ game, fresh, tries }) => {
     },
     // (Till the handle is down she is not to be got at. The mark lies where he has to stand for it, a metre before the row: the handle itself is beyond it, and whoever went by a mark
     //  there walked into the live row, and lost three tries of three)
-    get todo() { return fight.stage === 1 && !fight.moving ? { text: 'Pull the lever', at: { x: fight.handle.pos.x, y: fight.handle.pos.y, z: fight.frontZ + HALL.hz + STANDS } } : null; },
+    get to() { return fight.stage === 1 && !fight.moving ? { x: HALL.handle.x, y: 0, z: fight.frontZ + HALL.hz + STANDS } : null; },
     get offer() { return fight.stage === 1 ? { press: 'attack' as const, text: 'Up to the yellow line. Stand still, and strike' } : null; },
     tick(dt) { if (fight.state === 'on') fight.tick(); else { won += dt; fight.hazards.tick(dt, []); } return fight.state === 'lost' ? 'lost' : won > 0.45 ? 'done' : 'on'; },
     // (she stays for what comes now)
@@ -113,28 +114,28 @@ export const wu: Beat = ({ game, fresh, tries }) => {
 };
 
 /** s: the pole is off down the hall, she is after it; the last row sings; and how long one may press */
-export const COLLAR = { steps: 0.7, sings: 0.9, latest: 2.5, holds: 1.9, /** where he takes hold of her: so far before the last row's middle (m) */ at: 1.15 } as const;
+export const COLLAR = { steps: 0.7, sings: 0.9, latest: 2.5, holds: 1.9, /** his arm's length from her (m) */ arm: 0.66, /** where he takes hold of her: so far before the last row's middle (m) */ at: 1.15 } as const;
 /** She steps after her pole without thinking, straight at a row that is starting to sing. He reaches over and has her; if nobody presses, he does it by himself */
 export const collar: Beat = ({ game, fresh }) => {
-  if (fresh) { game.put('end'); game.light.reset(); }
-  const cast = Cast.in(game), old = fights.get(game); let row: Row; if (old && !fresh) row = old.last; else { const f = new WuFight(game.fight, {}); f.stop(); rowsOf(game).wears(f.hazards); row = f.last; fights.set(game, f); }
-  const now = fights.get(game)!, z0 = fresh ? HALL.rows[4] - 1.6 : now.foe.pos.z, x0 = fresh ? 0 : now.foe.pos.x; if (!now.foe.gone) game.fight.remove(now.foe);
+  if (fresh) game.put('end'); else rowsOf(game).dark = true;
+  const cast = Cast.in(game), old = fights.get(game); let row: Row; if (old && !fresh) row = old.last; else { const f = new WuFight(game.fight, { door: SWITCH }); f.stop(); rowsOf(game).wears(f.hazards); row = f.last; fights.set(game, f); }
+  const now = fights.get(game)!, was = SWITCH.from(now.foe.pos), z0 = fresh ? HALL.rows[4] - 1.6 : was.z, x0 = fresh ? 0 : was.x; if (!now.foe.gone) game.fight.remove(now.foe);
   const { hero } = game, stops = HALL.last + COLLAR.at, she = cast.put('wu', WU_ROLE, { x: x0, y: 0, z: z0, facing: 0 }); she.looks = null; void wuHead(she.body); she.hide(false);
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 2.2, 12), new THREE.MeshStandardNodeMaterial({ color: 0xb5541c, roughness: 0.55 })); pole.castShadow = true; game.scene.add(pole);
-  rowsOf(game).glow = 14; let t = 0, caught = -1, sang = false; const from = { x: hero.pos.x, z: hero.pos.z }, hands = { x: 0.1, z: stops + 0.92 };
+  rowsOf(game).glow = 14; let t = 0, caught = -1, sang = false; const from = { x: hero.pos.x, z: hero.pos.z }, hands = { x: 0.1, z: stops + COLLAR.arm };
   const playing: Playing = {
     hands: 'none', get asks() { return t > COLLAR.steps && caught < 0 ? { press: 'attack' as const, done: 0, lasts: Math.max(0, 1 - (t - COLLAR.steps) / (COLLAR.latest - COLLAR.steps)) } : null; },
     tick(dt) {
       t += dt; game.fight.shield = true; now.hazards.tick(dt, []); if (!sang && t > COLLAR.sings) { sang = true; row.wake(1.4); }
       if (t > COLLAR.steps * 0.5 && !she.walking && she.pos.z > stops + 0.05 && caught < 0) she.goes(0.1, stops, PI, (she.pos.z - stops) / (COLLAR.latest - 0.1 - COLLAR.steps * 0.5));
-      if (caught < 0 && t > COLLAR.steps && (game.hand.consume('attack', 0.2) || t > COLLAR.latest)) { caught = 0; from.x = hero.pos.x; from.z = hero.pos.z; she.put(she.pos.x, she.pos.z, PI); hands.x = she.pos.x; hands.z = she.pos.z + 0.92; game.sound('dodge', hero.pos); }
-      if (caught >= 0) { caught += dt; const k = Math.min(1, caught / 0.22), e = k * k * (3 - 2 * k); hero.carry({ x: from.x + (hands.x - from.x) * e, y: hero.pos.y, z: from.z + (hands.z - from.z) * e }, 0); hero.facing = PI; if (k >= 1) she.pos.z = hands.z - 0.92 + 0.14 * Math.min(1, (caught - 0.22) / 0.25); }
+      if (caught < 0 && t > COLLAR.steps && (game.hand.consume('attack', 0.2) || t > COLLAR.latest)) { caught = 0; from.x = hero.pos.x; from.z = hero.pos.z; she.put(she.pos.x, she.pos.z, PI); hands.x = she.pos.x; hands.z = she.pos.z + COLLAR.arm; game.sound('dodge', hero.pos); }
+      if (caught >= 0) { caught += dt; const k = Math.min(1, caught / 0.22), e = k * k * (3 - 2 * k); hero.carry({ x: from.x + (hands.x - from.x) * e, y: hero.pos.y, z: from.z + (hands.z - from.z) * e }, 0); hero.facing = PI; if (k >= 1) she.pos.z = hands.z - COLLAR.arm + 0.06 * Math.min(1, (caught - 0.22) / 0.25); }
       return caught > COLLAR.holds ? 'done' : 'on';
     },
     draw() { const u = Math.min(1, t / 0.75), y = u < 1 ? 1.2 + 2.6 * u * (1 - u) * 2 - 1.17 * u : 0.03; pole.position.set(x0 + 0.5 * u, y, z0 - (z0 - HALL.last + 0.2) * u); pole.rotation.set(PI / 2 * (0.2 + 0.8 * u) + (u < 1 ? 7 * (1 - u) : 0), 0, 0.6 * u); },
     // (from the side, so that the yellow line stands between them)
     lens: () => (caught >= 0 ? shot({ x: 2.5, y: 1.35, z: hands.z - 0.35 }, { x: 0.1, y: 1.2, z: hands.z - 0.55 }, 38) : t < 0.45 ? shot({ x: hero.pos.x + 0.8, y: 1.75, z: hero.pos.z + 1.7 }, { x: x0, y: 1.2, z: z0 - 1 }, 48) : shot({ x: 1.7, y: 1.5, z: stops + 3.4 }, { x: 0, y: 0.9, z: HALL.last }, 44)),
-    body: () => (caught < 0 ? null : { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: PI, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: { name: 'inch', u: Math.min(1.45, caught / 0.22) } }),
+    body: () => (caught < 0 ? null : { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: PI, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, /* (his bare left hand, shut on her collar: with the Inch's lunge it looked as if he ran her through) */ action: { name: 'hookPull', t: Math.min(0.12, caught * 0.5) }, aim: { x: 0, y: -0.06, z: -1 }, blow: null, clip: null }),
     stop() { game.scene.remove(pole); rowsOf(game).stop(); now.stop(); fights.delete(game); },
   };
   return fresh ? drawnFirst(game, playing, she) : playing;

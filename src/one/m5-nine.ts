@@ -11,7 +11,9 @@ import { Cast } from './m4/cast';
 import { says } from './cabin';
 import { FEI, YUN } from './m5-folk';
 import { drawnFirst } from './m5-hall';
-import { NEW_TOWER, ROOF, TOWER, TOWER_LIGHT, towers } from './m5-places';
+import { TOWER as RING } from '../districts/new-tower/plan';
+import { floorOf, TOWER, Windows } from './m5-roof';
+import { PARAPET, ROOF } from './m5-where';
 
 export const NINE = {
   /** s from "Watch." to the first floor that goes; from the first to the last; and how long one floor takes */ waits: 1.5, sweep: 4, floor: 0.22,
@@ -21,8 +23,8 @@ export const NINE = {
 
 const COLS = Math.ceil(TOWER.wide / 4);
 
-/** low behind the three of them, who stand dark before the lit tower */
-const behind = (): Lens => shot({ x: 1.5, y: 0.5, z: ROOF.edge + 4.7 }, { x: NEW_TOWER.x * 0.72, y: 48, z: NEW_TOWER.z + 30 }, 78);
+/** low behind the three of them, who are dark before the lit tower: she on the left of it, the two others on the right */
+const MIDDLE = PARAPET.from({ x: RING.x, y: 310, z: RING.z }), behind = (): Lens => shot({ x: -1.35, y: 1.35, z: ROOF.edge + 1.8 }, { x: MIDDLE.x, y: MIDDLE.y, z: MIDDLE.z }, 78);
 
 export class Show {
   /** how much of the tower is lit, 1 to 0: it is their light too */
@@ -53,49 +55,48 @@ export class Show {
 }
 
 /** the three of them, the phone and the tower */
-const NIGHT = new THREE.Color(0x86a8e0), LAMPS = new THREE.Color(0xffa35a);
 class Nine implements Extra {
-  readonly show = new Show(); readonly cast: Cast; private readonly phone: THREE.Mesh; private readonly front: THREE.Light; private readonly cells: THREE.InstancedMesh; private readonly was = new Float32Array(TOWER.all * TOWER.wide).fill(-1); private waves = -1;
-  private constructor(readonly game: Game) {
+  readonly show = new Show(); readonly cast: Cast; private readonly phone: THREE.Mesh; /** the tower's panes, in the city's metres */ readonly windows = new Windows(); private readonly cells: THREE.InstancedMesh; private readonly was = new Float32Array(TOWER.rows * TOWER.wide).fill(-1); private waves = -1;
+  private constructor(readonly game: Game, private readonly city: Game) {
     const { marks } = game, cast = this.cast = Cast.in(game), look = (id: string) => () => says('m5/sixth-window', game.line) === id;
     const y = marks.yun, yun = cast.put('yun', YUN, { ...y.at, facing: y.facing }), f = marks.fei, fei = cast.put('fei', FEI, { ...f.at, facing: f.facing });
     yun.st.mode = 'sit'; yun.st.seat = 0.42; yun.looks = () => this.up; yun.speaks = look('yun'); fei.speaks = look('fei'); fei.looks = () => (this.show.out < 1.6 ? this.up : { x: f.at.x - 0.2, y: f.at.y - 0.7, z: f.at.z - 0.7 });
-    this.front = game.scene.getObjectByName(TOWER_LIGHT) as THREE.Light;
     // her phone, with the plan of the tower on it: forty floors, orange, and of every four windows one, his among them
     this.phone = new THREE.Mesh(new THREE.BoxGeometry(0.078, 0.16, 0.009), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.02, 0.022, 0.03) }));
     this.cells = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.0062, 0.0027), new THREE.MeshBasicNodeMaterial({ color: 0xffffff }), TOWER.lit * COLS); const m = new THREE.Matrix4();
     for (let k = 0; k < TOWER.lit * COLS; k++) { const n = Math.floor(k / COLS), w = k % COLS; this.cells.setMatrixAt(k, m.makeTranslation((w - (COLS - 1) / 2) * 0.0076, (n - 19.5) * 0.0036, 0.0052)); this.cells.setColorAt(k, new THREE.Color(2, 0.8, 0.2)); }
-    this.phone.add(this.cells); /* (it leans on the parapet before her, so that all three can see it) */ this.phone.position.set(f.at.x - 0.16, ROOF.high + 0.075, ROOF.edge + 0.12); this.phone.rotation.x = -0.7; game.scene.add(this.phone); game.extras.add(this); this.paint();
+    this.phone.add(this.cells); /* (it leans on the parapet before her, so that all three can see it) */ this.phone.position.set(f.at.x - 0.16, ROOF.high + 0.075, ROOF.edge + 0.12); this.phone.rotation.x = -0.7; game.scene.add(this.phone); this.city.scene.add(this.windows.mesh); game.extras.add(this); this.paint();
   }
   private static readonly all = new WeakMap<Game, Nine>();
-  static of(game: Game): Nine { let n = Nine.all.get(game); if (!n) Nine.all.set(game, (n = new Nine(game))); return n; }
+  /** `city`: whoever makes it says which that is */
+  static of(game: Game, city?: Game): Nine { let n = Nine.all.get(game); if (!n) Nine.all.set(game, (n = new Nine(game, city ?? game))); return n; }
   /** where they all look (a Standing looks 1.5 m over what he is given) */
   private get up(): Vec { const w = this.window; return { ...w, y: w.y - 1.5 }; }
-  get window(): Vec { return towers.get(this.game.marks)!.at(TOWER.lit, TOWER.his); }
+  get window(): Vec { return PARAPET.from(Windows.at(TOWER.storeys - 1, TOWER.his)); }
   /** what has changed since the last picture */
   private paint(): void {
-    const still = this.show.tower; /* what is left when it is out is the night over the city, cold, so that a face can still be read */ this.front.color.lerpColors(NIGHT, LAMPS, still); this.front.intensity = (this.near ? 2.4 : 0.8 + 2 * still) + (this.show.lit >= 0 ? 0.12 : 0); const t = towers.get(this.game.marks)!, c = new THREE.Color(); let any = false;
-    for (let f = 1; f <= TOWER.lit; f++) for (let w = 1; w <= TOWER.wide; w++) { const i = (f - 1) * TOWER.wide + w - 1, k = this.show.at(f, w); if (k === this.was[i]) continue; this.was[i] = k; any = true; t.set(f, w, k); if (w % 4 === TOWER.his % 4) this.cells.setColorAt((f - 1) * COLS + Math.floor((w - 1) / 4), c.setRGB(0.05 + 1.95 * k, 0.05 + 0.75 * k, 0.07 + 0.13 * k)); }
+    const { windows: t, cells } = this, c = new THREE.Color(); let any = false;
+    for (let f = 0; f < TOWER.rows; f++) for (let w = 1; w <= TOWER.wide; w++) { const i = f * TOWER.wide + w - 1, k = this.show.at(floorOf(f), w); if (k === this.was[i]) continue; this.was[i] = k; any = true; t.set(f, w, k); }
+    if (any) for (let f = 1; f <= TOWER.lit; f++) for (let w = 1; w <= TOWER.wide; w++) if (w % 4 === TOWER.his % 4) { const k = this.show.at(f, w); cells.setColorAt((f - 1) * COLS + Math.floor((w - 1) / 4), c.setRGB(0.05 + 1.95 * k, 0.05 + 0.75 * k, 0.07 + 0.13 * k)); }
     if (any) { t.paint(); this.cells.instanceColor!.needsUpdate = true; }
   }
-  /** a face fills the picture: there it gets more light than the wide picture has */ private near = false;
   /** where the lens was left when the picture became his again; null: he has looked elsewhere since */ private left: number | null = null;
-  looksUp(): void { const { cam, hero } = this.game, w = this.window; cam.yaw = Math.atan2(hero.pos.x - w.x, hero.pos.z - w.z); this.left = cam.pitch = 0.5; }
+  looksUp(): void { /* (his own lens is the city's, and so are its metres) */ const { cam, hero } = this.city, w = Windows.at(TOWER.storeys - 1, TOWER.his); cam.yaw = Math.atan2(hero.pos.x - w.x, hero.pos.z - w.z); this.left = cam.pitch = 0.5; }
   tick(dt: number): void {
     if (this.waves >= 0) this.waves += dt;
     // (it stays with the window until he turns it himself, or goes)
-    const { cam, hero } = this.game; if (this.left !== null) { if (Math.abs(cam.pitch - this.left) > 0.03 || Math.hypot(hero.vel.x, hero.vel.z) > 0.5) this.left = null; else cam.pitch = this.left; }
+    const { cam, hero } = this.city; if (this.left !== null) { if (Math.abs(cam.pitch - this.left) > 0.03 || Math.hypot(hero.vel.x, hero.vel.z) > 0.5) this.left = null; else cam.pitch = this.left; }
   }
   draw(): void {
     this.paint(); const fei = this.cast.has('fei')!, yun = this.cast.has('yun')!, { thumb } = this.show;
     fei.st.action = thumb >= 0 && thumb < 0.7 ? { name: 'nod', t: thumb } : null; if (this.waves < 0 && this.show.over) this.waves = 0; yun.st.action = this.waves >= 0 && this.waves < 3 ? { name: 'beckon', t: this.waves % 1.5 } : null;
   }
   /** Low behind them, with the tower over them; her face; Fei with the phone; and the one window, very near */
-  lens(line: string | null): Lens { const l = this.shows(line); this.near = l.fov < 50 && l.fov > 28; return l; }
+  lens(line: string | null): Lens { return this.shows(line); }
   private shows(line: string | null): Lens {
     const { show, game } = this, { marks } = game, yun = marks.yun.at, tao = game.hero.pos, fei = marks.fei.at, w = this.window, who = says('m5/sixth-window', line);
     const wide = (): Lens => behind(), her = (): Lens => shot({ x: yun.x + 1.35, y: yun.y + 1.25, z: yun.z - 1.15 }, { x: yun.x, y: yun.y + 1.1, z: yun.z }, 38);
-    if (show.lit >= 0 && show.lit < 1.7) return shot({ x: 0, y: 2, z: -12 }, w, 9 + 1.2 * show.lit);
+    if (show.lit >= 0 && show.lit < 1.7) return shot({ x: 2.6, y: 2, z: -12 }, w, 9 + 1.2 * show.lit);
     if (show.thumb >= 0 && show.lit < 0) { const q = this.phone.position; return shot({ x: q.x - 0.1, y: q.y + 0.36, z: q.z + 0.4 }, { x: q.x, y: q.y, z: q.z }, 30); }
     if (show.out >= 0 && !show.dark) return wide();
     if (line === 'brother' || line === 'watch') return line === 'watch' && show.out < 0 ? her() : wide();
@@ -104,9 +105,9 @@ class Nine implements Extra {
     if (line === 'ten-past' || line === 'there' || (show.dark && show.thumb < 0)) return her();
     return wide();
   }
-  stop(): void { this.game.extras.delete(this); Nine.all.delete(this.game); }
+  stop(): void { this.game.extras.delete(this); Nine.all.delete(this.game); this.phone.removeFromParent(); this.windows.mesh.removeFromParent(); }
 }
-export const nineOf = (game: Game): Nine => Nine.of(game);
+export const nineOf = (game: Game, city?: Game): Nine => Nine.of(game, city);
 
 /** The talk on the parapet. Tapped through or skipped, the tower goes dark all the same, and the one window comes back */
 export const nine: Beat = ({ game, fresh }) => {

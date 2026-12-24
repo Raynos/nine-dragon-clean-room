@@ -6,12 +6,14 @@
 //   const wu = new WuFight(fight, { tries, cue: (name) => game.cue(name) });
 //   wu.tick();            once a tick, after the fight's own;  wu.state is 'on', 'won' or 'lost'
 //
-// The hall runs to -z. The row between the two of them is `front`; the one behind him is the one before it.
+// The hall runs to -z, in metres of its own: where it lies in the city, `door` says. The fight, its rows and its bodies are the city's. The row between the two of them is `front`; the one behind him is the one before it.
 import type { Look } from '../actors/mover';
 import type { Tell } from '../combat/events';
 import type { Fight } from '../combat/fight';
 import type { FightControls } from '../combat/fighter';
 import type { Vec } from '../core/hook';
+import type { Nav } from '../foes/nav';
+import { Doorway } from './m3/where';
 import { angDiff, clamp } from '../core/rng';
 import type { Attack } from '../foes/data';
 import type { Foe } from '../foes/foe';
@@ -60,8 +62,8 @@ class WuMind implements Mind {
   get open(): boolean { return this.f.fight.time < this.openTo; }
   /** over there, level with him across the hall. True: she is */
   private at(z: number, speed: number): boolean {
-    const { f, b } = this, dx = clamp(f.fight.hero.pos.x, -2.6, 2.6) - f.pos.x, dz = z - f.pos.z, d = Math.hypot(dx, dz);
-    if (d > 0.06) b.step(dx / d, dz / d, Math.min(speed, d * 8)); return Math.abs(dz) < 0.15;
+    const { f, b, w: { door } } = this, p = door.from(f.pos), dx = clamp(door.from(f.fight.hero.pos).x, -2.6, 2.6) - p.x, dz = z - p.z, d = Math.hypot(dx, dz), to = door.dir(dx, dz);
+    if (d > 0.06) b.step(to.x / d, to.z / d, Math.min(speed, d * 8)); return Math.abs(dz) < 0.15;
   }
   tick(): void {
     const { f, b, w } = this, { act } = f, { hp } = f.fight.fighter;
@@ -74,7 +76,7 @@ class WuMind implements Mind {
   /** out over the lines, as far as what is left of her pole asks for */
   during(): void { this.at(this.w.leanZ, 4.5); }
   fight(): boolean {
-    const { f, b, w } = this, h = f.fight.hero.pos; b.face(h, 8);
+    const { f, b, w } = this, h = w.door.from(f.fight.hero.pos); b.face(f.fight.hero.pos, 8);
     if (w.state !== 'on' || this.open) return true;
     const there = this.at(w.homeZ, w.moving ? 6.5 : 3.6), far = h.z - w.frontZ; if (!there || !w.ready || far > 7 || far < -0.3) return true;
     if ((this.wait -= DT) > 0) return true;
@@ -102,7 +104,7 @@ class Line implements MoveLayer {
   /** when he last asked for a cut, on the fight's clock */
   private asked = -9;
   hands(c: FightControls, look: Look): FightControls {
-    const p = this.own.hands(c, look), { fight } = this.w, still = Math.hypot(c.move.x, c.move.y) <= 0.3, { act } = fight.fighter, busy = !act && (!this.own.ready || fight.fighter.parrying > 0), h = fight.hero.pos, far = h.z - this.w.frontZ;
+    const p = this.own.hands(c, look), { fight } = this.w, still = Math.hypot(c.move.x, c.move.y) <= 0.3, { act } = fight.fighter, busy = !act && (!this.own.ready || fight.fighter.parrying > 0), h = fight.hero.pos, far = this.w.door.from(h).z - this.w.frontZ;
     if (this.w.state !== 'on' || far < 0.4 || far > WU.line || (!still && !busy) || (act && !this.own.ready)) { this.asked = -9; return p; }
     // (while he still turns her pole aside, or comes out of a dodge, the press waits for its turn: whoever answers at once would get the ordinary
     // cut in just those moments, and with it the step on to the lines. In the middle of a cut it does not wait: hammering the button is no way past her)
@@ -117,24 +119,25 @@ class Line implements MoveLayer {
 
 export class WuFight {
   state: 'on' | 'won' | 'lost' = 'on';
-  readonly rows: readonly Row[]; readonly last: Row; readonly hazards: Hazards; readonly foe: Foe; readonly handle: Foe;
+  readonly door: Doorway; readonly rows: readonly Row[]; readonly last: Row; readonly hazards: Hazards; readonly foe: Foe; readonly handle: Foe;
   /** 1 the lines, 2 the pole, 3 lights out */ stage: 1 | 2 | 3 = 1;
   /** how much of her opening is left after a thrust that hits him, and after more of them in a row */ readonly hit: readonly number[];
   /** Inches she has taken */ taken = 0;
-  /** which row is between them */ front = 1;
+  /** which row is between them */ front = 1; /** the middles of the rows, in the hall's metres */ private readonly at = (i: number): number => HALL.rows[i]!;
   /** she is on her way behind the next row */ moving = false;
   /** the lamps are out */ dark = false;
   /** seconds he is still being thrown back for */ private thrown = 0;
   private readonly him: Body; private mind!: WuMind; private readonly thrust: Attack; private readonly ears: ((e: WuEvent) => void)[] = []; private readonly layer: MoveLayer; private readonly before: MoveLayer | null; private readonly told = new Set<WuCue>(); private heel = 0; private t = 0;
-  constructor(readonly fight: Fight, private readonly o: { /** how often he has lost to her */ tries?: number; cue?: (name: WuCue) => void; level?: number; /** she stands there yet, and has to get behind her row first */ from?: Vec } = {}) {
+  constructor(readonly fight: Fight, private readonly o: { /** how often he has lost to her */ tries?: number; cue?: (name: WuCue) => void; level?: number; /** she stands there yet (the hall's metres), and has to get behind her row first */ from?: Vec; door?: Doorway; /** the ways on that floor, where the fight's own know none */ nav?: Nav } = {}) {
+    const door = this.door = o.door ?? new Doorway(), { out } = door, { y } = fight.hero.pos, at = (x: number, z: number): Vec => ({ ...door.to(x, 0, z), y });
     this.hit = (o.tries ?? 0) >= 2 ? WU.mild : [WU.hit, WU.again];
-    const { y } = fight.hero.pos, row = (z: number): Row => new Row({ at: { x: 0, y: Math.round(y * 10) / 10, z }, hx: HALL.hx, hz: HALL.hz });
+    const row = (z: number): Row => new Row({ at: { ...at(0, z), y: Math.round(y * 10) / 10 }, hx: HALL.hx, hz: HALL.hz });
     this.rows = HALL.rows.map(row); this.last = row(HALL.last); this.hazards = new Hazards([...this.rows, this.last]); this.him = heroOf(fight, 2 + Math.min(3, o.tries ?? 0));
     // (two in a second and a half took two thirds of him: a row that has just had him gives him time to get off it)
     const { struck } = this.him; let last = -9; this.him.struck = (b) => { if (b.what === 'row' && fight.time - last < WU.spares) return false; const did = struck(b); if (did && b.what === 'row') last = fight.time; return did; };
     this.thrust = { id: 'thrust', name: 'A push', does: 'parry', strike: 'arc', from: [0, 9], wind: WU.wind[0], lock: 0.16, recover: WU.open[0], cd: 0.1, mul: WU.mul, reach: WU.pole + 1.2, arc: 20, knock: WU.push };
-    this.foe = fight.spawn('cleaver_boy', o.level ?? 5, o.from ? { ...o.from, y } : { x: 0, y, z: HALL.rows[1] - WU.home }, { own: kindOf({ id: 'spear', name: 'Foreman Wu', attacks: [this.thrust], mind: (f, b) => (this.mind = new WuMind(f, b, this)) }), facing: 0, committed: true }); this.foe.wake();
-    this.handle = fight.spawn('cleaver_boy', 1, { x: HALL.handle.x, y, z: HALL.rows[1] - HALL.handle.z }, { own: handleOf(() => { if (fight.fighter.act?.move.id === INCH.id) this.pulled(); }), facing: 0, committed: true }); this.handle.wake(); /* (a thing, not an enemy: no name over it, and not one of those that are left) */ this.handle.staged = true;
+    this.foe = fight.spawn('cleaver_boy', o.level ?? 5, o.from ? at(o.from.x, o.from.z) : at(0, HALL.rows[1] - WU.home), { own: kindOf({ id: 'spear', name: 'Foreman Wu', attacks: [this.thrust], mind: (f, b) => (this.mind = new WuMind(f, b, this)) }), facing: out, committed: true, ...(o.nav ? { nav: o.nav } : {}) }); this.foe.wake();
+    this.handle = fight.spawn('cleaver_boy', 1, at(HALL.handle.x, HALL.rows[1] - HALL.handle.z), { own: handleOf(() => { if (fight.fighter.act?.move.id === INCH.id) this.pulled(); }), facing: out, committed: true, ...(o.nav ? { nav: o.nav } : {}) }); this.handle.wake(); /* (a thing, not an enemy: no name over it, and not one of those that are left) */ this.handle.staged = true;
     this.before = fight.moves; this.layer = new Line(new Moves(fight, { does: () => false }), this); fight.moves = this.layer; if (o.from) this.moving = true; else this.rows[1].wake();
   }
   on(f: (e: WuEvent) => void): this { this.ears.push(f); return this; }
@@ -145,7 +148,7 @@ export class WuFight {
   get worn(): number { return clamp(this.taken / (WU.takes - 1), 0, 1); }
   get pole(): number { return WU.pole - WU.foot * this.taken; }
   get frontRow(): Row { return this.rows[this.front]; }
-  get frontZ(): number { return this.frontRow.at.z; }
+  /** (the hall's metres, as all of these) */ get frontZ(): number { return this.at(this.front); }
   get behind(): Row { return this.rows[this.front - 1]; }
   get homeZ(): number { return this.frontZ - WU.home; }
   /** in the first part she stays where he cannot get at her, and it is the handle he has to reach */
@@ -176,16 +179,16 @@ export class WuFight {
   /** once a tick, right after the fight's own */
   tick(): void {
     if (this.state !== 'on') { this.hazards.tick(DT, []); return; }
-    const { fight, foe } = this, { hero, fighter } = fight, h = hero.pos; this.t += DT; this.heel -= DT;
+    const { fight, foe, door } = this, { hero, fighter } = fight, h = door.from(hero.pos), back = door.dir(0, 13); this.t += DT; this.heel -= DT;
     // (no counter after a parry: it would take him over the lines)
     fighter.counter = 0;
     if (this.moving) {
-      const past = foe.pos.z < this.frontZ - HALL.hz - 0.2; if (past && this.frontRow.state === 'off') this.frontRow.wake();
+      const past = door.from(foe.pos).z < this.frontZ - HALL.hz - 0.2; if (past && this.frontRow.state === 'off') this.frontRow.wake();
       if (past && this.frontRow.state === 'on') { this.moving = false; if (this.stage === 3 && !this.dark) { this.dark = true; this.tell('dark'); } }
     }
     // over to her side, in the old way: the pole is there before he is
     if (this.thrown <= 0 && h.z < this.frontZ - 0.15 && this.frontRow.state !== 'off') { this.thrown = 0.5; this.tell('back'); this.scolds(); }
-    if (this.thrown > 0) { this.thrown -= DT; fighter.act = null; if (h.z > this.frontZ + 1.6) { this.thrown = 0; hero.drive(0, 0); } else hero.drive(0, 13); }
+    if (this.thrown > 0) { this.thrown -= DT; fighter.act = null; if (h.z > this.frontZ + 1.6) { this.thrown = 0; hero.drive(0, 0); } else hero.drive(back.x, back.z); }
     // (in the air on the end of her pole the row does not get him as well)
     this.hazards.tick(DT, this.thrown > 0 ? [] : [this.him]);
     if (fighter.down || !fighter.alive) this.state = 'lost';
