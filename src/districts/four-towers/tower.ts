@@ -16,9 +16,12 @@ const TURN = [-90, 0, 90, 180] as const;
 type Side = 0 | 1 | 2 | 3; type Mid = { x: number; z: number };
 export function face(s: Shape, side: Side, out: number, y: number, draw: () => void, m: Mid = A): void { const t = TURN[side] * Math.PI / 180; s.at([m.x + Math.sin(t) * out, y, m.z + Math.cos(t) * out], TURN[side], draw); }
 
-const LIVED = [ROOMS.living, ROOMS.bedroom, ROOMS.tea, ROOMS.living, ROOMS.corridor, ROOMS.kitchen] as const;
-/** what one sees behind a lit window: the rooms of people with money, and one kitchen */
-export const roomOf = (n: number): number => LIVED[Math.floor(hash2(n, 71) * LIVED.length)]!;
+const { living, bedroom, kitchen, noodles, herbs, corridor, mahjong, workshop } = ROOMS, LIVED = [living, bedroom, kitchen, living, bedroom, corridor, herbs, living, bedroom, mahjong, kitchen, living, noodles, bedroom, workshop, mahjong] as const;
+/** A lit window with somebody's room behind it. Each has a room, a brightness and a warmth of its own, and from its brightness the pane takes curtains, a blind or a dark night (../../look/parts/panes.ts).
+ *  In one of eight people sit at a table; no shops: the white teapot of one of them stood in every third window like a man on a chair */
+export function home(s: Shape, x: number, y: number, z: number, wide: number, tall: number, n: number): void {
+  const d = (k: number): number => hash2(n, k), warm = d(75); s.pane({ at: [x, y, z], wide, tall, room: LIVED[Math.floor(d(71) * LIVED.length)]!, lit: .26 + d(73) * d(74) * .5, colour: [1, .84 + warm * .2, .66 + warm * .42] });
+}
 /** a wall of windows: `half` its half width, `floors` storeys of `high` m; the glass lies .35 m deep between fins of pale stone */
 export function windows(s: Shape, half: number, floors: number, high: number, bays: number, seed: number, fine = 5, /** the first storey it draws: under it something else stands */ from = 0): void {
   const r = dice(seed * 37 + 11), w = 2 * half / bays, top = floors * high;
@@ -26,9 +29,9 @@ export function windows(s: Shape, half: number, floors: number, high: number, ba
   for (let f = from; f <= floors; f++) s.box([-half, Math.max(0, f * high - .3), -.36], [half, Math.min(top, f * high + .22), .04], WALL, { skip: 'zxX' });
   for (let f = from; f < floors; f++) for (let i = 0; i < bays; i++) {
     // a home is two or three windows wide: what is lit is lit together
-    const lit = Math.sin(seed * 7.3 + f * 3.7 + Math.floor((i + f) / 3) * 5.1) > .28, a = -half + i * w + .13, b = a + w - .26, y0 = f * high + .22, y1 = (f + 1) * high - .3, k = between(r, .8, 1.15);
+    const lit = Math.sin(seed * 7.3 + f * 3.7 + Math.floor((i + f) / 3) * 5.1) > .28, a = -half + i * w + .13, b = a + w - .26, y0 = f * high + .22, y1 = (f + 1) * high - .3; between(r, .8, 1.15);
     // (a room behind it, each window its own: a sheet of one glowing colour stood there, 3 m high, and from the Kite Roofs one looks right at them)
-    if (lit) s.pane({ at: [a, y0, -.35], wide: b - a, tall: y1 - y0, room: roomOf(seed * 131 + f * 17 + i), lit: .5 * k }); else s.quad([a, y0, -.35], [b, y0, -.35], [b, y1, -.35], [a, y1, -.35], GLASS);
+    if (lit) home(s, a, y0, -.35, b - a, y1 - y0, seed * 1301 + f * 67 + i); else s.quad([a, y0, -.35], [b, y0, -.35], [b, y1, -.35], [a, y1, -.35], GLASS);
     if (lit) { const c = a + (b - a) * between(r, .12, .3); s.quad([a, y0, -.3], [c, y0, -.3], [c, y1, -.3], [a, y1, -.3], { scan: 'plain', tint: [.5, .42, .32] }); }
     // (a rail inside each: from the road nobody sees it past the fifth floor)
     if (f < fine) s.box([a, y0 + .92, -.3], [b, y0 + .97, -.24], BRONZE, { skip: 'zxX' });

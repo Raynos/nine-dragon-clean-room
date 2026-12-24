@@ -55,8 +55,10 @@ export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Text
   // where that is on the painted back wall. The sides fold out from the picture's edges
   const back: N = hit.xy.sub(lo.xy).div(hi.xy.sub(lo.xy)), fold: N = float(1).sub(inward).mul(.16), flank: N = float(1).sub(inward).mul(.6), side: N = step(long.x, min(long.y, long.z)), lid: N = step(long.y, min(long.x, long.z));
   const flat: N = vec2(mix(back.x, mix(flank, float(1).sub(flank), step(.5, back.x)), side), mix(back.y, mix(fold, float(1).sub(fold), step(.5, back.y)), lid));
+  // (every other room the other way round: eight pictures are few for a whole city, and in a tower's front the same one stands twice beside itself. A shop has writing in it)
+  const turned: N = step(.5, hash(seed.mul(7177).add(4))).mul(shop.oneMinus()), seenAt: N = vec2(mix(flat.x, flat.x.oneMinus(), turned), flat.y);
   const cell: N = mix(vec2(4, 2), vec2(2, 3), shop), id: N = which.sub(shop.mul(8)), col: N = id.mod(cell.x), row: N = floor(id.div(cell.x));
-  const inset: N = clamp(flat, .012, .988), place: N = vec2(inset.x.add(col).div(cell.x), inset.y.add(cell.y.sub(1).sub(row)).div(cell.y));
+  const inset: N = clamp(seenAt, .012, .988), place: N = vec2(inset.x.add(col).div(cell.x), inset.y.add(cell.y.sub(1).sub(row)).div(cell.y));
   // (the picture jumps at the folds: its sharpness is taken from the pane, not from there)
   const picture = (of: THREE.Texture): N => grad(of, place, at.mul(.4).div(cell));
   const painted: N = mix(picture(pictures.rooms).rgb, picture(pictures.shops).rgb, shop);

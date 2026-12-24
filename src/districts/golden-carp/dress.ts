@@ -87,6 +87,20 @@ function below(s: S): void {
   for (let i = 0; i < 9; i++) { const u = -.9 + i * .22, v = -9.95 + (i % 3) * .3; s.shape.box([u, y + .765, v], [u + .12, y + .775, v + .17], i % 2 ? PAPER : CHINA); }
   for (const x of [-6.4, 6.4]) s.shape.lamp({ at: [x, y + 2.9, -9.6], colour: [1, .5, .24], power: 20, reach: 9, kind: 'lamp' }); cord(s, [-9.8, -1.1, 1.6], [9.8, -1.1, 6.8], 10, .4);
 }
+/** Under the stair the house plays too, for smaller money: two of the crates there have a round board with green cloth on them, tiles and coins, and a lamp hung low; gilded panels on the walls, and a rug from door to door.
+ *  (nothing one could walk against is new: the floors are baked) */
+function backRoom(s: S): void {
+  const y = DOWN, north = face(s, 'z', -1.8, 1), south = face(s, 'z', 12, -1), east = face(s, 'x', X, -1);
+  for (const [p, q] of [[-10.6, -8.2], [-8, -5.6], [-5.4, -3.3], [-3.1, -1.3], [1.1, 3.1], [3.3, 5.4], [5.6, 8], [8.2, 10.6]] as const) panel(north, p, q, y + .3, y + 3.3); north(-X, X, y + 3.6, y + 3.8, .06, GOLD);
+  for (let x = -10.7; x < 10.5; x += 3.1) panel(south, x, x + 2.9, y + .15, y + 1.34); for (const [p, q] of [[-1.5, 1], [1.2, 3.6], [3.8, 5.9], [8.1, 11.6]] as const) panel(east, p, q, y + .15, y + 1.34);
+  rug(s, -1.4, 1.4, y, -1.5, 8.4); rug(s, 2.1, 5.7, y, 7.9, 11.6); rug(s, 6.1, 9.9, y, -1.4, 2.2);
+  for (const [i, [x, z, h]] of ([[3.8, 9.4, .7], [8.2, .2, .8]] as const).entries()) {
+    const at = y + h; s.shape.tube([[x, at, z], [x, at + .06, z]], .84, LACQUER, 24, true); s.shape.tube([[x, at + .06, z], [x, at + .068, z]], .76, JADE, 24, true);
+    for (let k = 0; k < 4; k++) s.shape.at([x, at + .068, z], k * 90 + i * 20, () => { for (let j = 0; j < 7; j++) s.shape.box([-.27 + j * .078, 0, .46], [-.2 + j * .078, .09, .51], CHINA); if (k % 2) for (let j = 0; j < 4; j++) s.shape.box([.4, j * .016, .34], [.47, j * .016 + .013, .41], GOLD); });
+    for (let k = 0; k < 11; k++) { const u = k * 2.4 + i, r = .1 + (k % 4) * .07; s.shape.box([x + Math.cos(u) * r - .035, at + .068, z + Math.sin(u) * r - .025], [x + Math.cos(u) * r + .035, at + .1, z + Math.sin(u) * r + .025], k % 3 ? CHINA : GOLD); }
+    s.shape.tube([[x, -.52, z], [x, y + 2.42, z]], .012, DARK, 4); s.shape.tube([[x, y + 2.42, z], [x, y + 2.36, z], [x, y + 2.16, z]], .3, LACQUER, 14, true); s.shape.tube([[x, y + 2.16, z], [x, y + 2.13, z]], .27, GLOW, 14, true); s.shape.lamp({ at: [x, y + 2, z], colour: [1, .72, .4], power: 16, reach: 5, kind: 'lamp' });
+  }
+}
 function above(s: S): void {
   const y = UP, back = face(s, 'z', -7.8, 1), front = face(s, 'z', 12, -1);
   for (const [p, q] of [[-10.8, -8.3], [-8.1, -5.4], [-5.2, -3.2], [-3, -1.2], [1.2, 3], [3.2, 5.2], [5.4, 8.1], [8.3, 10.8]] as const) panel(back, p, q, y + .3, y + 3.3); back(-X, X, y + 3.6, y + 3.9, .06, GOLD); front(-8, X, y + 3.95, y + 4.15, .06, GOLD);
@@ -106,4 +120,4 @@ function garden(s: S): void {
   for (const x of [-3.4, 3.4]) s.shape.box([x - .04, y + 2.9, -13], [x + .04, y + 3.4, -6.2], GOLD); for (const z of [-13, -6.2]) { s.shape.box([-3.4, y + 2.9, z - .04], [3.4, y + 3.4, z + .04], LACQUER); for (let x = -3; x <= 3; x += .5) s.shape.box([x - .02, y + 2.95, z - .06], [x + .02, y + 3.35, z + .06], GOLD); }
   for (const [x, z] of [[-6.6, -21], [6.6, -21], [-6.6, 2], [6.6, 2]] as const) s.shape.lamp({ at: [x, y + 3, z], colour: [1, .5, .24], power: 24, reach: 11, kind: 'lamp' });
 }
-export function dress(s: S): void { hall(s); below(s); above(s); garden(s); }
+export function dress(s: S): void { hall(s); below(s); backRoom(s); above(s); garden(s); }
