@@ -40,13 +40,18 @@ function home(n: Now): () => void {
     const to = at.x > 0.5 && at.z < foot.z + 0.2 ? { x: 0, z: foot.z - 0.8 } : at.z < 1 && at.x > -2 ? { x: 0, z: 1.6 } : WAY[1]!, w = GATE_AT.to(to.x, 0, to.z); n.look.yaw = Math.atan2(pos.x - w.x, pos.z - w.z); hand.move.y = 1;
   };
 }
+/** From the fight at the gate to her door: out into the open street first, and round the corner of her house */
+function toHer(n: Now): void {
+  const { hand } = n, { pos } = n.g.hero, at = GATE_AT.from(pos), { door } = STREET, to = at.x > -8.4 && at.z < 1.5 ? { x: Math.max(at.x, -7), z: 2.3 } : at.x > -9.6 ? { x: -10.2, z: 2.4 } : { x: door.x, z: door.z }, w = GATE_AT.to(to.x, 0, to.z);
+  hand.now += DT; hand.move.x = hand.move.y = 0; n.look.yaw = Math.atan2(pos.x - w.x, pos.z - w.z); if (Math.hypot(w.x - pos.x, w.z - pos.z) > 0.2) hand.move.y = 1;
+}
 /** (when he tries again, the beat is there a moment before its rules are) */
 function ready(n: Now): void {
   const { fight } = n.p as { fight?: unknown }; if (n.think || !fight) return;
   if (n.id === 'ride') n.think = sledge(n); else if (n.id === 'out') n.think = winding(n); else if (n.id === 'handle' || n.id === 'himself') n.think = reader({ rng: new Rng(30 + luck + n.tries), w: fight as SungFight, hand: n.hand, hero: n.g.hero, look: n.look, from: (p) => ROOM_AT.from(p), get t() { return n.t; } }, who);
 }
 export const hands: Plays = {
-  begins(n) { if (n.id === 'stair') { const blow = fights(n, 'm9 stair'); n.think = () => { if (n.g.fight.foes.some((f) => f.alive && f.awake && !f.gone && !f.yielded)) blow(); else plain(n); }; } },
+  begins(n) { if (n.id === 'stair') { const blow = fights(n, 'm9 stair'); let fought = false; n.think = () => { if (n.g.fight.foes.some((f) => f.alive && f.awake && !f.gone && !f.yielded)) { fought = true; blow(); } else if (fought) toHer(n); else plain(n); }; } },
   acts(n) {
     if (n.id === 'leave' && !n.think) n.think = home(n); ready(n);
     if (n.id === 'ride') { n.hand.now += DT; n.hand.move.x = n.hand.move.y = 0; n.think!(); return; } if (n.think && n.p.hands !== 'none') { if (!['stair', 'out', 'leave'].includes(n.id)) n.hand.now += DT; n.think(); return; }
