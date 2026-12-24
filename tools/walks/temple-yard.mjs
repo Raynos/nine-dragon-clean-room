@@ -1,6 +1,6 @@
 // W8 by keys: from Temple Street's travel stop through its south gate and down the lane of the brass yard to the lift, 46 m down, along the slag road and up the steps into the Foundry's first street, and all
 // the way back; then leaps at the yard's rims, the gang there, and the page opened again up in the yard.
-export const save = 'after-mission-6', as = { level: 12, coins: 300 }, opens = ['temple-yard', 'slag-road'];
+export const save = 'after-mission-6', as = { level: 12, coins: 300 };
 const Y = 110, LOW = 64, HEAD = [-174.8, 95.4];
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x, y, z }; });
 async function goes(w, what, way, y, slack = .7) {

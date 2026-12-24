@@ -30,7 +30,7 @@ export async function follows(from: Vec, goal: Vec, /** where he stops, if not a
   const round = new Wide(nav, ways, REACH); while (!round.tick(hero.pos)); const run = await part.begin({ game: { hero }, mmo, fight: { nav }, visit: { quests: { done } } } as never), dt = 0.25; let steps = 0;
   for (; steps < 6000 && gap(hero.pos, till) > 3; steps++) {
     while (!round.tick(hero.pos)); run!.tick!(dt); nav.work(1e6); const [r] = mmo.roads; if (r?.name && names.at(-1) !== r.name) names.push(r.name);
-    /* (where the arrow leads him into a cage or to a hoist, he rides) */ const ride = RIDES.find(([a]) => r && gap(r.at, a) < .5 && gap(hero.pos, a) < 3); if (ride) { hero.pos = { ...all.nearest(ride[1], 3)! }; continue; }
+    /* (where the arrow leads him into a cage or to a hoist, he rides) */ const ride = RIDES.find(([a]) => r && gap(r.at, a) < .5 && gap(hero.pos, a) < /* (from the terraces' boards to the middle of the lantern car it is 3.3) */ 3.6); if (ride) { hero.pos = { ...all.nearest(ride[1], 3)! }; continue; }
     const to = r?.at ?? goal, d = Math.hypot(to.x - hero.pos.x, to.z - hero.pos.z) || 1, go = Math.min(d, .5), p = { x: hero.pos.x + (to.x - hero.pos.x) / d * go, y: hero.pos.y + (to.y - hero.pos.y) / d * go, z: hero.pos.z + (to.z - hero.pos.z) / d * go };
     // (he stands on what is under him there: within a step or two of where he was)
     const on = all.nearest(p, 1.2) ?? all.nearest(p, 2.2);

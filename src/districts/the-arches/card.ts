@@ -9,7 +9,7 @@ import { BACK, COUNTER, END, LEVELS, on, rimAt, TO, Y, type Level } from './wher
 const RAD = Math.PI / 180, spot = (x: number, z: number, turn: number): Mark => ({ at: { x, y: Y + .05, z }, facing: turn * RAD }), up = (l: Level, a: number, b: number, turn: number): Mark => { const [x, z] = on(a, b); return { at: { x, y: LEVELS[l] + .05, z }, facing: turn * RAD }; };
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } }), [hx, hz] = way(-1.4, 4.7);
 export const card: Card = {
-  id: 'the-arches', partOf: 'west-market', number: 2, name: 'West Market', stops: { stop: 'The Arches' },
+  id: 'the-arches', partOf: 'west-market', number: 2, name: 'West Market', open: true, stops: { stop: 'The Arches' },
   box: box(-216, -187.2, 107.5, 177.9, 175, END + .6), walk: [box(-212.5, -188.8, 109, 179.6, 177.6, 194.6), box(BACK - .6, -187.6, 109, 118, 192, END + .3)],
   covers: stair, unpainted: [box(-206.5, -187.8, 110.05, 115.8, 194.6, 223)],
   ways: [{ at: { x: hx, y: 179.9, z: hz }, facing: 90 * RAD, wide: 2.7, high: 2.6, to: 'rope-street' }, /* the stair goes on down to the Foundry */ { at: { x: -198.9, y: Y, z: 190.4 }, facing: TO.west * RAD, wide: 2.8, high: 2.6, over: 2, to: 'foundry-stair' }],

@@ -6,7 +6,7 @@ import { LIFT, STREET, Y } from './where';
 
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: Y + .05, z }, facing: facing * Math.PI / 180 });
 export const card: Card = {
-  id: 'slag-road', partOf: 'foundry', number: 11, name: 'The Foundry', stops: {},
+  id: 'slag-road', partOf: 'foundry', number: 11, name: 'The Foundry', open: true, stops: {},
   box: { min: { x: -178, y: Y - 2, z: 72 }, max: { x: -78, y: Y + 9, z: 104 } },
   walk: [{ min: { x: -178, y: Y - 1, z: 89 }, max: { x: -145, y: Y + 8, z: 104 } }, { min: { x: -153, y: Y - 1, z: 72 }, max: { x: -144, y: Y + 8, z: 92 } }, { min: { x: -150, y: Y - 1, z: 72 }, max: { x: -92, y: Y + 8, z: 78 } }, { min: { x: -99, y: Y - 1, z: 72 }, max: { x: -80, y: Y + 9, z: 90 } }, { min: { x: -99, y: Y - 1, z: 88 }, max: { x: -80, y: Y + 9, z: 104 } }],
   ways: [{ at: { x: LIFT.x, y: Y, z: LIFT.z }, facing: -Math.PI / 2, wide: 2.2, high: 3, to: 'temple-yard' }, { at: { x: STREET.x, y: Y + 1, z: STREET.z }, facing: STREET.turn * Math.PI / 180, wide: 4, high: 3.6, to: 'foundry' }],

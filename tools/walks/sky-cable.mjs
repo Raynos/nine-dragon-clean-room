@@ -1,6 +1,6 @@
 // The sky cable (W20) by keys: from Engine Row over the boards into the cabin, down over the city to the tea terraces and out; it comes back for him, and takes him up again; and out over its rail in the
 // middle of the way. As one is who comes there: on level 19.
-export const save = 'after-mission-6', as = { level: 19, coins: 600 }, opens = ['sky-cable', 'tea-terraces'], reads = [['src/districts/sky-cable/gap.ts', 'STANDS = false', 'STANDS = true'], ['src/districts/tea-terraces/stands.ts', 'STANDS = false', 'STANDS = true']];
+export const save = 'after-mission-6', as = { level: 19, coins: 600 };
 const U = 76.33 * Math.PI / 180, ux = Math.sin(U), uz = Math.cos(U), ROW = [-224.285, -100.4], TEA = [206.47, 4.37], HIGH = 450.07, LOW = 404, IN = 3.99, by = ([x, z], out) => [x + ux * out, z + uz * out];
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos, c = window.one.game.rides.rides.find((r) => r.spec.id === 'sky-cable'); return { x, y, z, at: c?.at ?? null, aboard: c?.aboard ?? null, k: c ? c.s / c.track.length : 0 }; });
 async function goes(w, what, way, Y) {

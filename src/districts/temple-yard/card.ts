@@ -7,7 +7,7 @@ import { FOOT, HEAD, LOW, TAKERS, Y } from './where';
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: Y + .05, z }, facing: facing * Math.PI / 180 });
 const part = (x0: number, x1: number, z0: number, z1: number) => ({ min: { x: x0, y: Y - 1.6, z: z0 }, max: { x: x1, y: Y + 9, z: z1 } });
 export const card: Card = {
-  id: 'temple-yard', partOf: 'temple-street', number: 9, name: 'Temple Street', stops: {},
+  id: 'temple-yard', partOf: 'temple-street', number: 9, name: 'Temple Street', open: true, stops: {},
   box: { min: { x: -186, y: Y - 2, z: 44 }, max: { x: -136, y: Y + 9, z: 98.4 } },
   // (Temple Street's box lies over its northern end; the lift's foot is ../slag-road's)
   floor: [[-154.6, 44.6], [-147.4, 46.4], [-136.6, 58.3], [-165.4, 98], [-173, 97.4], [-176.8, 97.4], [-183, 96], [-185.4, 94.4], [-176, 74], [-161.6, 59.6]],
