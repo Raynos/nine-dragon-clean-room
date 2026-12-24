@@ -29,7 +29,7 @@ export interface SharedOptions {
   sort?: boolean;
 }
 interface Hole { geometry: number; vertices: number; indices: number }
-interface Set { mesh: THREE.BatchedMesh; holes: Hole[]; live: number }
+interface Set { mesh: THREE.BatchedMesh; holes: Hole[]; live: number; /** where its pieces' own corners lie */ box: THREE.Box3 }
 interface Piece { set: Set; geometry: number; instance: number; vertices: number; indices: number }
 
 /** room is given out in steps of a quarter, so that a hole fits more than the one piece that left it */
@@ -38,6 +38,10 @@ export function roomFor(count: number): number {
   while (room < count) room = Math.ceil((room * 1.25) / 4) * 4;
   return room;
 }
+
+const PIECE = new THREE.Box3();
+/** the ball round all pieces so far, out of the balls they bring */
+function reaches(ball: THREE.Sphere, box: THREE.Box3, piece: THREE.Sphere): void { if (piece.radius < 0) return; box.union(piece.getBoundingBox(PIECE)).getBoundingSphere(ball); }
 
 export class SharedMeshes {
   readonly group = new THREE.Group();
@@ -74,6 +78,7 @@ export class SharedMeshes {
       set = this.sets.find((s) => s.live < s.mesh.maxInstanceCount && s.mesh.unusedVertexCount >= vertices && s.mesh.unusedIndexCount >= indices) ?? this.open(vertices, indices);
       slot = set.mesh.addGeometry(geometry, vertices, indices);
     } else set.mesh.setGeometryAt(slot, geometry);
+    reaches(set.mesh.geometry.boundingSphere!, set.box, geometry.boundingSphere!);
     const instance = set.mesh.addInstance(slot);
     set.mesh.setMatrixAt(instance, matrix);
     set.live++; set.mesh.visible = true;
@@ -125,7 +130,10 @@ export class SharedMeshes {
     mesh.castShadow = mesh.receiveShadow = o.shadow ?? false;
     // the pieces are tested against the view one by one, so the whole is not
     mesh.sortObjects = o.sort ?? false; mesh.perObjectFrustumCulled = true; mesh.frustumCulled = false; mesh.matrixAutoUpdate = false;
-    const set = { mesh, holes: [], live: 0 };
+    // (three asks for the middle of the buffers to put its draws in order. Without this it went through every corner of a district for it, in the picture that first showed him: 28 to 112 ms
+    // for the Night Market's 1.39 million, 560 ms for all that he met in his first 25 s there (24 December 2026))
+    mesh.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 0);
+    const set: Set = { mesh, holes: [], live: 0, box: new THREE.Box3() };
     this.sets.push(set); this.group.add(mesh);
     return set;
   }

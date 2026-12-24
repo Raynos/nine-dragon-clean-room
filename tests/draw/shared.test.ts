@@ -66,3 +66,8 @@ it('keeps all four parts of a normal, and refuses data that would send the whole
   const odd = box(1).setAttribute('normal', new THREE.BufferAttribute(new Int8Array(24 * 3), 3, true));
   expect(() => new SharedMeshes(new THREE.MeshBasicMaterial()).add('b', odd, at(0))).toThrow('4 bytes a corner');
 });
+
+it('knows where it lies from its pieces, so that three never goes through all its corners in the middle of a picture', () => {
+  const s = new SharedMeshes(new THREE.MeshBasicMaterial()), far = box(4).translate(100, 0, 0); s.add('a', box(2), at(0)); const [{ geometry: g }] = meshes(s); expect(g.boundingSphere!.center.x).toBeCloseTo(0); s.add('b', far, at(0));
+  const ball = g.boundingSphere!; expect(ball.center.x).toBeGreaterThan(45); expect(ball.center.x).toBeLessThan(55); for (const x of [-1, 102]) expect(ball.containsPoint(new THREE.Vector3(x, 0.5, 0.5))).toBe(true);
+});
