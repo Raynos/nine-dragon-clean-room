@@ -77,7 +77,9 @@ const HELD = () => {
   // (each wait has its own place in the row: a walk may have two pairs of hands, and with one place for all the first of them waited for ever)
   let now = performance.now(), last = 0; const asked = new Map(), { port1, port2 } = new MessageChannel(); const row = []; port1.onmessage = () => row.shift()?.();
   window.requestAnimationFrame = (f) => { asked.set(++last, f); return last; }; window.cancelAnimationFrame = (id) => { asked.delete(id); };
-  window.__held = async (n) => { for (; n > 0; n--) { now += 1000 / 60; for (const [id, f] of [...asked]) { if (!asked.delete(id)) continue; try { f(now); } catch (e) { reportError(e); } } await new Promise((r) => { row.push(r); port2.postMessage(0); }); } return true; };
+  // (the game's pulse: whatever it plays, a film, a talk or a fight, it sets its renderer's count back once for each picture it works out. Behind the pause it works out none, and the machine makes thousands of empty ones)
+  let beats = 0, still = 0; const listens = () => { const info = window.one?.game && window.one.screen?.renderer?.info; if (!info) { still = 0; return false; } if (!info.pulse) { const { reset } = info; info.pulse = true; info.reset = function (...a) { beats++; return reset.apply(this, a); }; } return true; };
+  window.__held = async (n) => { for (; n > 0; n--) { now += 1000 / 60; const heard = beats, listening = listens(); for (const [id, f] of [...asked]) { if (!asked.delete(id)) continue; try { f(now); } catch (e) { reportError(e); } } await new Promise((r) => { row.push(r); port2.postMessage(0); }); still = listening && beats && beats === heard ? still + 1 : 0; } return { still, paused: !!document.body?.classList.contains('paused') }; };
 };
 
 const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core'));
@@ -95,13 +97,15 @@ if (walk.save) {
 
 const errors = new Set(); /** what w.newer began */ let after = null; let ctx = null, page = null, devtools = null, ends = Infinity, part = '', made = 0, spent = 0, waited = 0;
 class Late extends Error {}
+/** After so many ms without a single picture worked out the walk ends: whatever it said from there on would only follow from this one fault */ const STILL = 20_000; let stands = false; class Still extends Error {}
 /** the fingers that are down, by a number each */ const fingers = new Map(), touches = (type, id, [x, y]) => devtools.send('Input.dispatchTouchEvent', { type, touchPoints: [{ id, x, y }] });
 /** the page's time goes on by so many ms. Every wait of a walk ends here */
 const wait = async (ms) => {
-  if (Date.now() > ends) throw new Late('its time is over'); if (REAL) { await rest(ms); return; }
+  if (stands) { gone += ms; throw new Still('the game stands still'); } if (Date.now() > ends) throw new Late('its time is over'); if (REAL) { await rest(ms); return; }
   const n = Math.max(1, Math.round(ms / STEP)), from = clock(); let here = false;
   try { here = await Promise.race([page?.evaluate((k) => (window.__held ? window.__held(k) : false), n) ?? false, rest(180_000).then(() => { throw new Error(`the page is stuck: ${n} pictures are not there after 180 s`); })]); } catch (e) { if (!/context|navigat|closed/i.test(String(e))) throw e; }
   gone += n * STEP; if (here) { made += n; spent += clock() - from; } const early = n * STEP - (clock() - from); if (early > 1) { waited += early; await rest(early); }
+  if (here && here.still * STEP > STILL) { stands = true; check(`THE GAME STANDS STILL since ${((Date.now() - T0 - here.still * STEP) / 1000).toFixed(1)} s`, false, here.paused ? 'the pause menu is open, and nobody shuts it' : 'it works out no picture any more, and no pause menu is open'); throw new Still('the game stands still'); }
 };
 /** Playwright's page, whose own waits go by the page's time */
 const held = (p) => {
@@ -212,9 +216,10 @@ const asked = only?.split(',').filter(Boolean), strange = asked?.filter((a) => !
 console.log(`WALK ${name}${asked?.length ? `, only ${asked.join(', ')}` : ''}, ${REAL ? 'in real time' : 'its time held at 60 pictures a second'}`); if (strange.length) check(`there is a part ${strange.join(', ')}`, false, `there are ${PARTS.map(([is]) => is).join(', ')}`);
 for (const [i, [is, secs, run]] of PARTS.entries()) {
   if (asked?.length && i && !asked.includes(is)) continue; const from = Date.now(), wall = clock(), pictures = made, busy = spent, before = bad; part = is; ends = from + secs * 1000; say(`-- ${is}`);
-  try { await run(w); } catch (e) { check(is, false, e instanceof Late ? `its ${secs} s are over` : String(e.stack ?? e).split('\n').slice(0, 3).join(' | ').slice(0, 400)); }
+  try { await run(w); } catch (e) { if (!(e instanceof Still)) check(is, false, e instanceof Late ? `its ${secs} s are over` : String(e.stack ?? e).split('\n').slice(0, 3).join(' | ').slice(0, 400)); }
   ends = Infinity; for (const id of [...fingers.keys()]) await w.finger.up(id).catch(() => {}); await its?.e.free().catch(() => {}); for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'Space']) await page?.keyboard.up(k).catch(() => {}); await weighs();
   say(`   ${part}: ${bad === before ? 'held' : 'DID NOT HOLD'}, ${((Date.now() - from) / 1000).toFixed(0)} s, by the wall clock ${((clock() - wall) / 1000).toFixed(0)} s${REAL || spent === busy ? '' : `, ${(1000 * (made - pictures) / (spent - busy)).toFixed(0)} pictures a second`}`);
+  if (stands) { say('   the walk ends here: the parts after this one were not played'); break; }
 }
 check('no error in the page', !errors.size, errors.size ? `${errors.size}: ${[...errors].join(' || ').slice(0, 1200)}` : '');
 const secs = (clock() - T0) / 1000; for (const line of fails) console.log(`${process.env.CI ? '::error::' : ''}${line.slice(0, 400)}`);
