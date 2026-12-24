@@ -28,5 +28,5 @@ export const card: Card = {
   // the bare city's stalls, beams and signs would stand among ours
   unpainted: [{ min: { x: FROM, y: DECK - .3, z: -72.4 }, max: { x: TO - .4, y: 358, z: -49.6 } }, { min: { x: TERRACE.x0, y: ROW - .1, z: TERRACE.z0 }, max: { x: TERRACE.x1 + .4, y: 343, z: MID - 10 } }],
   spots: { rise: mark(-118, 0, WEST), yard: mark(-144.6, 7.4, SQUARE), end: mark(-167, 0, WEST), head: mark(-178.1, -7.7, WEST), smith: mark(BENCH.x, BENCH.q - 1.15, SQUARE), 'smith-keeper': mark(BENCH.x, BENCH.q + .8, WARD) },
-  stops: {},
+  open: true, stops: {},
 };
