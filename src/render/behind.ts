@@ -12,7 +12,7 @@ import * as THREE from 'three/webgpu';
 
 const W = 160, H = 90, /** cells of the coarse one along a side of one */ BY = 4, CW = W / BY, CH = Math.ceil(H / BY);
 const /** answers in a row until it goes */ SURE = 6, /** what is seen is asked again every so many answers */ TURNS = 5, /** pictures it was drawn in before it may go */ MET = 4, /** boxes worked out in one answer at the most */ BOXES = 3;
-const /** m round every box */ ROUND = 0.2, /** m from the lens to the corner past which something comes into sight, and more of it for who flies fast */ CORNER = 3, OPEN = 15, /** cells more round a box, at the most */ MOST = 20, /** pictures an answer is old, at the most */ OLD = 4, /** m the lens may go in a picture */ JUMP = 1.5, /** radians it may have turned till one asks what has come in at the side */ TURN = 0.004, /** and at the most */ SWUNG = 0.6, /** m: a box is halved down to this */ PART = 3, /** halves of one box, at the most */ PARTS = 220;
+const /** m round every box */ ROUND = 0.2, /** m from the lens to the corner past which something comes into sight, and more of it for who flies fast */ CORNER = 3, OPEN = 15, /** cells more round a box, at the most */ MOST = 20, /** pictures an answer is old, at the most */ OLD = 4, /** m the lens may go in a picture */ JUMP = 1.5, /** radians it may have turned till one asks what has come in at the side */ TURN = 0.004, /** and at the most */ SWUNG = 0.6, /** m: a box is halved down to this */ PART = 3, /** halves of one box, at the most */ PARTS = 700;
 
 const /** GPUBufferUsage and GPUMapMode, whose names the types don't know */ USE = { read: 1, from: 4, to: 8, storage: 128 };
 const CODE = /* wgsl */ `
@@ -26,11 +26,11 @@ const CODE = /* wgsl */ `
 }`;
 
 /** One thing, or one piece of a batch: its box in the city and what the answers said of it */
-export interface Asked { box: Float64Array; /** where it stood when the box was worked out */ at: Float64Array; ready: boolean; /** answers in a row in which it was hidden */ row: number; hidden: boolean }
+export interface Asked { box: Float64Array; /** the part of it that was seen */ by: Float64Array; /** where it stood when the box was worked out */ at: Float64Array; ready: boolean; /** answers in a row in which it was hidden */ row: number; hidden: boolean }
 interface Thing extends Asked { o: THREE.Mesh; material: THREE.Material; version: number; drawn: number; last: number; /** of an instanced mesh: the state of its places */ places: number; /** how often they changed */ lively: number; pieces: (Asked & { of: unknown })[] | null }
 interface Batch extends THREE.Mesh { isBatchedMesh?: boolean; perObjectFrustumCulled: boolean; _instanceInfo: { visible: boolean; active: boolean; geometryIndex: number }[]; _geometryInfo: { boundingBox: THREE.Box3 | null; start: number; count: number; indexStart: number; indexCount: number }[]; getBoundingBoxAt(n: number, to: THREE.Box3): THREE.Box3 | null; getMatrixAt(n: number, to: THREE.Matrix4): THREE.Matrix4; _matricesTexture: unknown; _updateDrawParameters(camera: THREE.Camera, ...rest: unknown[]): void }
 
-const asked = (): Asked => ({ box: new Float64Array(6), at: new Float64Array(16), ready: false, row: 0, hidden: false });
+const asked = (): Asked => ({ box: new Float64Array(6), by: new Float64Array(6), at: new Float64Array(16), ready: false, row: 0, hidden: false });
 
 /** How far one saw, in cells, and through which lens */
 export class Seen {
@@ -39,15 +39,15 @@ export class Seen {
     this.far.set(far); this.coarse.fill(0);
     for (let y = 0, n = 0; y < H; y++) for (let x = 0; x < W; x++, n++) { const c = Math.floor(y / BY) * CW + Math.floor(x / BY); if (far[n]! > this.coarse[c]!) this.coarse[c] = far[n]!; }
   }
-  private left = 0; private round = 1; /** the lens of now, if it has turned since */ private now: ArrayLike<number> | null = null; private wide = 1;
+  private left = 0; private round = 1; private by: Float64Array | null = null; /** the lens of now, if it has turned since */ private now: ArrayLike<number> | null = null; private wide = 1;
   /** Is all of this box (low x, y, z, high x, y, z) behind something, with so many cells round it? A hall under the square reaches from under his feet to far away: what can't be told
    *  of the whole is asked of its halves. Of what lies outside that picture nothing is known; it only matters if the lens has turned to it (`now`: its matrix, and how much wider it is taken) */
-  hides(b: ArrayLike<number>, round = 1, now: ArrayLike<number> | null = null, wide = 1): boolean {
-    this.left = PARTS; this.round = round; this.now = now; this.wide = wide; return this.part(b[0]! - ROUND, b[1]! - ROUND, b[2]! - ROUND, b[3]! + ROUND, b[4]! + ROUND, b[5]! + ROUND);
+  hides(b: ArrayLike<number>, round = 1, now: ArrayLike<number> | null = null, wide = 1, /** the part of it that was seen the last time: asked first, and written here */ by: Float64Array | null = null): boolean {
+    this.left = PARTS; this.round = round; this.now = now; this.wide = wide; this.by = by; if (by && by[0]! < by[3]! && !this.one(by[0]!, by[1]!, by[2]!, by[3]!, by[4]!, by[5]!)) return false; return this.part(b[0]! - ROUND, b[1]! - ROUND, b[2]! - ROUND, b[3]! + ROUND, b[4]! + ROUND, b[5]! + ROUND);
   }
   private part(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): boolean {
     if (this.left-- <= 0) return false; const is = this.one(x0, y0, z0, x1, y1, z1); if (is) return true;
-    const x = x1 - x0, y = y1 - y0, z = z1 - z0; if (x <= PART && y <= PART && z <= PART) return false;
+    const x = x1 - x0, y = y1 - y0, z = z1 - z0; if (x <= PART && y <= PART && z <= PART) { const { by } = this; if (by) { by[0] = x0; by[1] = y0; by[2] = z0; by[3] = x1; by[4] = y1; by[5] = z1; } return false; }
     if (x >= y && x >= z) { const m = (x0 + x1) / 2; return this.part(x0, y0, z0, m, y1, z1) && this.part(m, y0, z0, x1, y1, z1); }
     if (y >= z) { const m = (y0 + y1) / 2; return this.part(x0, y0, z0, x1, m, z1) && this.part(x0, m, z0, x1, y1, z1); }
     const m = (z0 + z1) / 2; return this.part(x0, y0, z0, x1, y1, m) && this.part(x0, y0, m, x1, y1, z1);
@@ -84,7 +84,7 @@ interface Inner { renderObject: Draws; _compilationPromises: unknown; getRenderT
 
 export class Behind {
   /** drawn all the same, for whoever compares */ off = false;
-  /** what the last picture asked for and what of it was hidden */ readonly told = { asked: 0, hidden: 0, pieces: 0, ms: 0 };
+  /** what the last picture asked for and what of it was hidden */ readonly told = { asked: 0, hidden: 0, pieces: 0, ms: 0, /** ms of the last tests that had a new answer */ last: 0 };
   private readonly things = new Map<THREE.Object3D, Thing>(); private readonly seen = new Seen(); private has = false; private fresh = false; private tested = false; private turn = 0; private picture = 0; private jumped = true; /** m from where the last answer was taken: further on it says nothing */ private holds = 0; private speed = 0; private swing = 0; private readonly way = new THREE.Vector3(); private readonly lens = new THREE.Matrix4(); private readonly before = new THREE.Vector3();
   private readonly undo: () => void; private readonly batches = new Set<Batch>(); private ended = false;
   private gpu: { device: GPUDevice; pipeline: GPUComputePipeline; out: GPUBuffer; of: GPUTexture | null; group: GPUBindGroup | null; free: { buffer: GPUBuffer; lens: THREE.Matrix4; eye: THREE.Vector3; ahead: THREE.Vector3 }[] } | null = null;
@@ -136,10 +136,10 @@ export class Behind {
   private tests(): void {
     this.tested = true; const t0 = performance.now(), { camera, seen, told } = this, eye = V.setFromMatrixPosition(camera.matrixWorld); told.asked = told.hidden = told.pieces = 0;
     this.speed = Math.max(this.speed * 0.85, eye.distanceTo(this.before)); this.before.copy(eye); const ahead = camera.getWorldDirection(A), turned = ahead.angleTo(seen.ahead); this.swing = Math.max(this.swing * 0.8, ahead.angleTo(this.way)); this.way.copy(ahead); const gone = eye.distanceTo(seen.eye), cells = (H / 2) * camera.projectionMatrix.elements[5]! / (CORNER + this.speed * OPEN), late = (): boolean => !this.has || gone > this.holds || this.speed > JUMP || turned > SWUNG;
-    /* (the more he moves the more is looked at round a box, and so far that answer holds) */ if (this.fresh) this.holds = Math.max(0.12, Math.min(this.speed * OLD, MOST / cells)); this.jumped = late();
+    /* (the more he moves the more is looked at round a box, and so far that answer holds) */ if (this.fresh) this.holds = Math.max(0.025, Math.min(this.speed * OLD, MOST / cells)); this.jumped = late();
     if (this.fresh && !this.jumped) {
-      this.fresh = false; this.turn = (this.turn + 1) % TURNS; let left = BOXES, n = 0; const round = 1 + Math.ceil(this.holds * cells), now = turned > TURN || this.swing > TURN ? this.lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements : null, wide = 1 + this.swing * 2.5 * camera.projectionMatrix.elements[5]!;
-      /* (as long as the lens stands still, what is hidden is asked every other time) */ const still = this.speed < 0.002 && this.swing < 0.0005 && this.turn % 2 === 1, judge = (q: Asked): void => { if (q.ready && seen.hides(q.box, round, now, wide)) { if (++q.row >= SURE) q.hidden = true; } else { q.row = 0; q.hidden = false; } };
+      this.fresh = false; this.turn = (this.turn + 1) % TURNS; let left = BOXES, n = 0; const round = Math.max(1, Math.ceil(this.holds * cells)), now = turned > TURN || this.swing > TURN ? this.lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements : null, wide = 1 + this.swing * 2.5 * camera.projectionMatrix.elements[5]!;
+      /* (as long as the lens stands still, what is hidden is asked every other time) */ const still = this.speed < 0.002 && this.swing < 0.0005 && this.turn % 2 === 1, judge = (q: Asked): void => { if (q.ready && seen.hides(q.box, round, now, wide, q.by)) { if (++q.row >= SURE) q.hidden = true; } else { q.row = 0; q.hidden = false; } };
       for (const t of this.things.values()) {
         if (t.last < this.picture - 600) { this.things.delete(t.o); this.unwraps(t.o); continue; }
         /* (it isn't in the scene just now) */ if (t.last < this.picture - 2) continue; const { o, pieces } = t; if (pieces && !(o as unknown as Batch)._matricesTexture) { /* its buffers were given up */ this.things.delete(o); this.unwraps(o); continue; }
@@ -151,6 +151,7 @@ export class Behind {
         }
         t.hidden = any && !some;
       }
+      told.last = performance.now() - t0;
     }
     told.ms = performance.now() - t0;
   }
@@ -160,7 +161,7 @@ export class Behind {
     const { o, at } = t, g = o.geometry, m = o as THREE.InstancedMesh, places = m.isInstancedMesh ? m.count * 1e6 + m.instanceMatrix.version : 0;
     if (t.ready && t.places === places && same(at, o.matrixWorld.elements)) return 0;
     if (t.ready && t.places !== places && ++t.lively > 8) { t.ready = false; t.places = places; return 0; } if (t.lively > 8) { t.ready = false; return 0; }
-    const known = t.places === places && !!(m.isInstancedMesh ? m.boundingBox : g.boundingBox); t.places = places; t.row = 0; t.hidden = false; keep(at, o.matrixWorld.elements);
+    const known = t.places === places && !!(m.isInstancedMesh ? m.boundingBox : g.boundingBox); t.places = places; t.by.fill(0); t.row = 0; t.hidden = false; keep(at, o.matrixWorld.elements);
     if (!g.boundingBox && !bounds(g)) { t.ready = false; return 0; }
     if (m.isInstancedMesh) { if (!known) m.computeBoundingBox(); BOX.copy(m.boundingBox!); } else BOX.copy(g.boundingBox!);
     t.ready = put(t.box, BOX.applyMatrix4(o.matrixWorld)); return known ? 0 : 1;
@@ -168,7 +169,7 @@ export class Behind {
   private piece(b: Batch, geometry: number, i: number, p: Asked & { of: unknown }): number {
     const info = b._geometryInfo[geometry]!; b.getMatrixAt(i, M).premultiply(b.matrixWorld); if (p.ready && p.of === info.boundingBox && info.boundingBox && same(p.at, M.elements)) return 0;
     const known = !!info.boundingBox, { start, count } = info; /* (all of it, and not only what is drawn of it from this far) */ if (!known) { info.start = info.indexStart; info.count = info.indexCount; }
-    const is = b.getBoundingBoxAt(geometry, BOX); info.start = start; info.count = count; p.of = info.boundingBox; p.row = 0; p.hidden = false; keep(p.at, M.elements); p.ready = !!is && put(p.box, BOX.applyMatrix4(M)); return known ? 0 : 1;
+    const is = b.getBoundingBoxAt(geometry, BOX); info.start = start; info.count = count; p.of = info.boundingBox; p.by.fill(0); p.row = 0; p.hidden = false; keep(p.at, M.elements); p.ready = !!is && put(p.box, BOX.applyMatrix4(M)); return known ? 0 : 1;
   }
 
   dispose(): void { if (this.ended && !this.gpu) return; this.ended = true; this.undo(); for (const b of [...this.batches]) this.unwraps(b); this.things.clear(); const { gpu } = this; if (gpu) { gpu.out.destroy(); for (const f of gpu.free) f.buffer.destroy(); } this.gpu = null; }
@@ -178,7 +179,7 @@ const V = new THREE.Vector3(), A = new THREE.Vector3(), M = new THREE.Matrix4(),
 /** shapes of which nothing can be said, so they are always drawn */
 const BROKEN = new WeakSet<THREE.BufferGeometry>();
 /** Its box, worked out here: three's own writes an error to the console if a corner is no number, and the check before a new version goes out stops at any error. And here every corner is none
- *  once a shape is on the graphics card, for its lists are given back then (src/look/let-go.ts). The ball round it is still known: the box round that is a little large, and right. False: it has none */
+ *  once a shape is on the graphics card, for its lists are given back then (src/draw/uploaded.ts). The ball round it is still known: the box round that is a little large, and right. False: it has none */
 export function bounds(g: THREE.BufferGeometry): boolean {
   if (BROKEN.has(g)) return false; const at = g.attributes.position, box = new THREE.Box3(), ball = g.boundingSphere; let fine = !!at && at.count > 0;
   if (at) for (let i = 0; i < at.count && fine; i++) { V.set(at.getX(i), at.getY(i), at.getZ(i)); fine = Number.isFinite(V.x + V.y + V.z); box.expandByPoint(V); }
