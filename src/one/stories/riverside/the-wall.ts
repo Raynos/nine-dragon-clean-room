@@ -1,27 +1,20 @@
-// The Wall, its first part. On the roof at the end of the quay every aerial's wire goes down to a window, but for one. He finds which, goes after it over the edge,
+// The Wall. On the roof at the end of the quay every aerial's wire goes down to a window, but for one. He finds which, goes after it over the edge,
 // down by the drain into a caged balcony and along a ledge, to where it goes in between two bricks. Behind them a radio is on, and somebody asks after the river.
-// (Whom he says he killed, and what his wife knows, belongs after mission 8. The noodle stall, the flat and the landing aren't built: until they are, the step `ming` waits for
-// mission 9 in story/quests/the-wall.json, where the story ends, so that the log sends nobody to a talk that isn't there. Built: back to m8.) The house: end-wall.ts.
+// After mission 8 the stair under that wall and its noodle stall are open, and it goes on up in the flat: wall/upstairs.ts. The house: end-wall.ts.
 import type { Lens, Playing } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
 import { AERIALS, FACE, GAP, INTO, LEDGE, ROOF, TURN, UP, gable } from '../../../districts/riverside/end-wall';
-import type { Outfit, RGB } from '../../../hero/garments';
 import type { Offer } from '../../../zone/open';
 import { Side } from '../../../zone/stories/side';
-import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
+import type { Act, Story, Tools } from '../../../zone/stories/story';
+import * as up from './wall/upstairs';
+import { ROLES } from './wall/who';
 
 const ID = 'the-wall', RAD = Math.PI / 180;
 /** the rules' ground: the roof, its zero over the wall's middle, their z out over the yard */
 const ZERO = gable(0, 0, ROOF), own = (p: Vec): readonly [u: number, v: number] => { const x = p.x - ZERO.x, z = p.z - ZERO.z, c = Math.cos(TURN * RAD), s = Math.sin(TURN * RAD); return [x * c - z * s, x * s + z * c]; };
 /** the yard under the iron; where he is on the roof then; the edge over the balcony; its way out to the ledge; and before the bricks, his ear to them */
 const YARD = gable(7.35, 5, 64), LANDS = gable(6.6, -1.4, ROOF), EDGE = gable(4.4, -0.3, ROOF), SHELF = gable(2.7, 0.98, LEDGE), HERE = gable(GAP.u + 0.5, 0.92, LEDGE), HOLE = gable(GAP.u, FACE, GAP.y);
-
-// ---------------------------------------------------------------- who
-const SHIRT: RGB = [0.3, 0.28, 0.23], INK: RGB = [0.03, 0.03, 0.036];
-const wears = (coat: RGB, hem: number, sleeve: number, hair: Outfit['hair'], more: Partial<Outfit> = {}): Outfit => ({ coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem, flare: 0.05, sleeve, sash: null, belt: null }, trousers: INK, boots: { col: [0.02, 0.017, 0.015], top: 1.1, sole: 0.014 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair, held: null, ...more });
-const ROLES: Readonly<Record<string, Role>> = {
-  leung: { seed: 9204, params: { sex: 0, age: 52, height: 1.93, build: 0.55, muscle: 0.5, skin: 0.31, headScale: 1.02, face: { jawWidth: 0.4, cheek: -0.25, brow: 0.35, noseLen: 0.2, eyeSize: -0.15, fat: -0.1 } }, outfit: wears(SHIRT, 0.35, 1.2, { col: [0.13, 0.125, 0.12], style: 'short' }) },
-};
 
 // ---------------------------------------------------------------- the radio behind the bricks
 const TUNE = [0, 2, 4, 7, 9, 12, 9, 7, 4, 7, 2, 0, -3, 0] as const;
@@ -95,14 +88,14 @@ function bricks(t: Tools): Act {
 }
 
 export const story: Story = {
-  quest: ID, giver: 'leung', roles: ROLES, places: {}, before, acts: { wire, bricks },
+  quest: ID, giver: 'leung', roles: ROLES, places: { 'mings-stall': up.MING }, stands: up.stands, before, acts: { wire, bricks, ming: up.ming, flat: up.flat, crew: up.crew, arm: up.arm, leung: up.leung, kept: up.kept }, after: up.after, shot: up.shot,
   async begin(t) {
-    const { o } = t, { quests } = o.visit, { extras } = o.game, radio = new Radio(t), extra = { tick: () => radio.tick(!quests.chose(ID, 'leung')), stop() {} }, it: Things = { side: null, found: false, stop() { extras.delete(extra); radio.stop(); it.side?.stop(); } }; things.set(t, it); extras.add(extra);
+    const { o } = t, { quests } = o.visit, { extras } = o.game, radio = new Radio(t), puts = up.makes(t), extra = { tick: () => radio.tick(!quests.chose(ID, 'leung')), stop() {} }, it: Things = { side: null, found: false, stop() { extras.delete(extra); radio.stop(); it.side?.stop(); puts(); } }; things.set(t, it); extras.add(extra);
     if (quests.done(ID) || quests.past(ID, 'wire') || quests.late(ID)) return;
     // (where each wire leaves the roof he can listen at it. The rules' end is not the step's: he still has to go after it)
     const spots = AERIALS.map(({ over }, i) => { const [u, v] = own(over); return i ? { at: [u - 0.55, v], is: 'drain' } : { at: [u, v - 0.55], is: 'drain', right: true, sound: 'tap' }; }), start = own(LANDS);
     it.side = await Side.make(Object.create(t, { done: { value: () => { it.found = true; } } }) as Tools, { game: `${ID}/wire`, at: ZERO, turn: TURN * RAD, near: 40, data: { spots, wires: [], boxes: [], start } });
   },
-  sets(t) { t.cast.hide('leung'); },
+  sets: up.dress,
   end(t) { things.get(t)?.stop(); },
 };
