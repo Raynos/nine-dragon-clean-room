@@ -2,7 +2,7 @@
 // lantern each and flags of paper between them, two chimneys, and the nets on canes under the eaves with boards back up. Every row is drawn, for he walks on them.
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { luck, slack } from '../hanging-village/houses';
-import { CHIMNEYS, CLAMP, DOWN, EAVES, FOOTBRIDGE, GANGWAYS, NETTED, POSTS, RAMP, REACH, RIDGE_NETS, RIM, ROOFS, SPAN, STAY, STEEP, TOP, WALK, type Roof, PERCH } from './ridge';
+import { CHIMNEYS, CLAMP, DOWN, EAVES, FOOTBRIDGE, GANGWAYS, GUARD, NETTED, POSTS, RAMP, REACH, RIDGE_NETS, RIM, ROOFS, SPAN, STAY, STEEP, TOP, WALK, type Roof, PERCH } from './ridge';
 import * as THREE from 'three/webgpu';
 
 type RGB = readonly [number, number, number];
@@ -60,6 +60,13 @@ function footbridge(s: Shape): void {
     if (b) for (let n = Math.round(long / .3), j = 0; j < n; j++) { const t = j / n, u = t + .27 / long, d = luck('span', i * 20 + j) * .05, l = .8 + luck('span', i * 20 + j + 300) * .4, p: Paint = { ...CANE, tint: [1.45 * l, 1.1 * l, .68 * l] }; s.quad(at(t, -1 + d, .006), at(t, 1 - d, .006), at(u, 1 - d, .006), at(u, -1 + d, .006), p, { normal: [0, 1, 0] }); s.quad(at(t, 1 - d, -.04), at(t, -1 + d, -.04), at(u, -1 + d, -.04), at(u, 1 - d, -.04), DARK); s.quad(at(u, -1 + d, -.04), at(u, 1 - d, -.04), at(u, 1 - d, .006), at(u, -1 + d, .006), DARK); }
   });
 }
+/** the rope at the edges of the roof it comes down on, between posts like its own */
+function guard(s: Shape): void {
+  const y = FOOTBRIDGE.to.y - .03; for (const line of GUARD) line.forEach(([x, z], i) => {
+    const b = line[i + 1], n = b ? Math.max(1, Math.round(Math.hypot(b[0] - x, b[1] - z) / 2)) : 0, at = (j: number, up: number): V3 => [x + (b![0] - x) * j / n, y + up, z + (b![1] - z) * j / n];
+    for (let j = 0; j < n; j++) { const [px, , pz] = at(j, 0); s.tube([[px, y, pz], [px, y + 1.12, pz]], .05, RED, 7, true); for (const up of [.55, 1.02]) slack(s, at(j, up), at(j + 1, up), .08, .02, ROPE, 5); } if (!b) s.tube([[x, y, z], [x, y + 1.12, z]], .05, RED, 7, true);
+  });
+}
 /** the mast on the yard side of the walk, its arm over it, and the clamp at the arm's end with the company's cable in it; a stay holds against the pull, down to the eaves behind */
 function mast(s: Shape): void {
   const iron: Paint = { scan: 'metal-flaking', tint: [.46, .43, .4], wet: .2, grime: .5 }, { x, y, z } = CLAMP, { x: mx, z: mz, top, foot } = STAY;
@@ -67,4 +74,4 @@ function mast(s: Shape): void {
   s.tube([[mx, y, mz], [x, y, z]], .09, iron, 8, true); s.tube([[mx, top - .1, mz], [x + .2, y + .1, z]], .05, iron, 7, true); s.tube([[mx, top - .1, mz], [foot.x, foot.y, foot.z]], .035, iron, 6, true); s.box([foot.x - .16, foot.y - .2, foot.z - .16], [foot.x + .16, foot.y + .12, foot.z + .16], iron, { bevel: .03 });
   s.box([x - .34, y - .27, z - .27], [x + .34, y + .27, z + .27], iron, { bevel: .05 }); for (const e of [-1, 1]) s.tube([[x + e * .2, y - .34, z], [x + e * .2, y + .34, z]], .035, RED, 6, true);
 }
-export function ridgeLook(tiles: Shape, out: Shape): void { ROOFS.forEach((r, i) => roof(tiles, r, i)); POSTS.forEach((p, i) => post(out, p, POSTS[i + 1])); CHIMNEYS.forEach((c) => chimney(tiles, c)); nets(out); footbridge(out); mast(out); }
+export function ridgeLook(tiles: Shape, out: Shape): void { ROOFS.forEach((r, i) => roof(tiles, r, i)); POSTS.forEach((p, i) => post(out, p, POSTS[i + 1])); CHIMNEYS.forEach((c) => chimney(tiles, c)); nets(out); footbridge(out); guard(out); mast(out); }

@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import now from '../../../pages/city/now.json';
-import { AnchorIndex, type Anchor } from '../../core/hook';
+import { AnchorIndex, type Anchor, type Vec } from '../../core/hook';
 import { allHooks, hangs, ownHooks, type OwnHooks, type Row } from '../hooks';
 import type { Part } from '../open';
 
@@ -18,11 +18,25 @@ function iron(part: 'edge' | 'hung' | 'chain'): THREE.BufferGeometry {
 }
 /** m he may be from an iron when the place behind it is felt; and its room: how wide and how high */
 const FEEL = 22, ROOM = 0.42, HIGH = 1.6;
+/** /s: how fast the lens comes round to the way on when an iron has set him down; s: so long it takes at most; s: so old is the arrow's point at most, which counts four times a second; m: a point nearer than this is no way to look; rad: so near it is there */
+const ROUND = 9, WITHIN = 0.7, ASKED = 0.3, NEAR = 3, THERE = 0.02;
+type Lens = { yaw: number; readonly handsOff: number; leads(dyaw: number): void };
+type Hung = { readonly ropeTo: Anchor | null; readonly st: string; readonly grounded: boolean; readonly pos: Vec };
+/** An iron has set him down: the lens turns to the way on, the iron's own or the arrow's, unless he turns it himself. (Up on the last roof of the Kite Roofs he pressed on the way he had looked, and ran off its other side) */
+export function looksOn(hero: Hung, cam: Lens, arrow: () => Vec | null | undefined): (dt: number, calm: boolean) => void {
+  let from: Anchor | null = null, t = 0, stood = -1, to: number | null = null;
+  return (dt, calm) => {
+    const rope = hero.ropeTo; if (rope) { from = rope; t = 0; stood = -1; to = null; return; } if (!from) return; t += dt;
+    if (!calm || cam.handsOff < t || t > 4) { from = null; return; } if (stood < 0 && hero.st === 'move' && hero.grounded) { if (Math.hypot(hero.pos.x - from.land.x, hero.pos.y - from.land.y, hero.pos.z - from.land.z) > 1.5) { from = null; return; } stood = t; }
+    if (from.faces !== undefined) to = from.faces + Math.PI; else if (to === null && stood >= 0 && t - stood >= ASKED) { const at = arrow(), x = at ? at.x - hero.pos.x : 0, z = at ? at.z - hero.pos.z : 0; if (Math.hypot(x, z) < NEAR) { from = null; return; } to = Math.atan2(x, z) + Math.PI; }
+    if (to === null) return; const off = Math.atan2(Math.sin(to - cam.yaw), Math.cos(to - cam.yaw)); if (stood >= 0 && (Math.abs(off) < THERE || t - stood > ASKED + WITHIN)) { from = null; return; } cam.leads(off * (1 - Math.exp(-ROUND * dt)));
+  };
+}
 
 export default {
   id: 'hooks', places: ['city'],
-  async begin({ game, fight, visit, inside }) {
-    if (inside) return;
+  async begin(o) {
+    const { game, fight, visit, inside, mmo } = o; if (inside) return;
     const rows = await baked[`../city/hooks/${now.city}.json`]?.() ?? [], all = allHooks(rows, await ownHooks(own), (id) => visit.quests.done(id)); if (!all.length) return;
     const { hero } = game, was = hero.moreHooks, index = new AnchorIndex(), holds = new Map<Anchor, boolean>(); index.add(all);
     const by = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.2 }), m = new THREE.Matrix4(), at = new THREE.Vector3(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), long = new THREE.Vector3(1, 1, 1), meshes = (['edge', 'hung', 'chain'] as const).flatMap((part) => {
@@ -33,10 +47,10 @@ export default {
       const { x, y, z } = a.land, { phys } = fight.place, at = y + 0.5, down = phys.below(x, y + 0.6, z, 1); if (!down || Math.abs(0.6 - down.t) > 0.25 || phys.cast(x, y + 0.2, z, 0, 1, 0, HIGH)) return false;
       return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).every(([u, v]) => !phys.cast(x, at + 0.4, z, u, 0, v, ROOM));
     };
-    let wait = 0; hero.moreHooks = (eye) => [...was(eye), ...index.near(eye, hero.hookReach).filter((a) => holds.get(a) !== false)];
+    const looks = looksOn(hero, game.cam, () => mmo.roads[0]?.at); let wait = 0; hero.moreHooks = (eye) => [...was(eye), ...index.near(eye, hero.hookReach).filter((a) => holds.get(a) !== false)];
     return {
       // (felt again while he is about: what a district brings comes a little after he does)
-      tick(dt) { if ((wait -= dt) > 0) return; wait = 1; for (const a of index.near(hero.pos, FEEL)) holds.set(a, free(a)); },
+      tick(dt) { looks(dt, o.calm); if ((wait -= dt) > 0) return; wait = 1; for (const a of index.near(hero.pos, FEEL)) holds.set(a, free(a)); },
       end() { hero.moreHooks = was; for (const mesh of meshes) { mesh.removeFromParent(); mesh.geometry.dispose(); mesh.dispose(); } by.dispose(); },
     };
   },
