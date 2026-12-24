@@ -4,7 +4,7 @@ import type { Block } from '../../look/kit/block';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { GOLD, KERB, RED, STONE, WARM } from '../quarter';
 import { Y as HALL } from '../round-hall/where';
-import { BRIDGE, CAGE, DOOR, FOOT, GANGWAY, GATE, HEAD, KNEE, LEAN, LOOKS, MID, PLATE, RIM, RISE, STAIR, STREET, TURN, WALL, WAY, heightAt, on, out } from './where';
+import { BARS, BRIDGE, CAGE, DOOR, FOOT, GANGWAY, GATE, GRATE, HEAD, HOLE, KNEE, LEAN, LOOKS, MID, NOOK, PLATE, RIM, RISE, STAIR, STREET, TURN, WALL, WAY, heightAt, on, out } from './where';
 
 const IRON: Paint = { scan: 'metal-green', tint: [.3, .42, .38], wet: .7, grime: .7 }, TREAD: Paint = { scan: 'metal-green', tint: [.62, .7, .62], wet: .5, grime: .6 }, BOARDS: Paint = { scan: 'wood-planks', tint: [.8, .64, .46], wet: .4, grime: .6 }, PAVED: Paint = { scan: 'paving-slabs', tint: [.84, .8, .74], wet: .4, grime: .6 }, WALLS: Paint = { scan: 'concrete-stained', tint: [.62, .6, .58], wet: .4, grime: 1 }, BULB: Paint = { ...GOLD, tint: [3, 2.1, 1] };
 const mid = (a: number, b: number): number => (a + b) / 2, p3 = (deg: number, r: number, y: number): V3 => { const [x, z] = on(deg, r); return [x, y, z]; };
@@ -30,6 +30,7 @@ function head(s: Shape): void {
   // round the hole: a rail with a gap at the bridge, for whoever comes in from the river
   for (const up of [.58, 1.08]) s.tube(Array.from({ length: 41 }, (_, i) => p3(BRIDGE.deg + 9 + i * 342 / 40, 15, RIM + up)), up > 1 ? .035 : .02, up > 1 ? GOLD : IRON, 6, true); for (let i = 0; i <= 40; i++) s.tube([p3(BRIDGE.deg + 9 + i * 342 / 40, 15, 63.9), p3(BRIDGE.deg + 9 + i * 342 / 40, 15, RIM + 1.08)], .03, IRON, 5);
   for (const { deg, r0, r1, half } of WAY) strip(s, deg, r0, r1, half, RIM + (deg === BRIDGE.deg ? 0 : .003), .3, PAVED);
+  strip(s, NOOK.deg, NOOK.r0, NOOK.r1, NOOK.half, RIM + .006, .3, PAVED);
   for (const [d, r] of [[-129.5, 16.4], [-128, 25], [-147, 24.4], [-137.6, 33], [-143.8, 41]] as const) { const [x, z] = on(d, r); s.box([x - .2, RIM - .1, z - .2], [x + .2, RIM + .3, z + .2], KERB, { bevel: .03 }); s.tube([[x, RIM, z], [x, RIM + 3, z]], .05, RED, 6); s.box([x - .17, RIM + 2.8, z - .17], [x + .17, RIM + 3.2, z + .17], BULB, { bevel: .04 }); s.lamp({ at: [x, RIM + 2.6, z], colour: WARM, power: 36, reach: 12, kind: 'lamp' }); }
 }
 function gate(b: Block): void {
@@ -40,6 +41,10 @@ function gate(b: Block): void {
   });
   const [x, z] = on(deg, r1 + .15), [ix, iz] = on(deg, r0 - .15); b.draw('board', [x, RIM + high + .62, z], deg, { seed: 1401, wide: 3.4, high: .95, sign: 'kowloon-wide', open: true }); b.draw('board', [ix, RIM + high + .62, iz], deg + 180, { seed: 1402, wide: 3.4, high: .95, sign: 'freight', open: true });
 }
+/** the two bars of the grating on both sides of the cage's opening: [x0, z0, x1, z1] each */
+const stubs = BARS.flatMap(({ along, at, from, to }) => (along === 'x' ? [[from, HOLE.x0], [HOLE.x1, to]] : [[from, HOLE.z0], [HOLE.z1, to]]).map(([a, b]) => (along === 'x' ? [a!, at - GRATE.half, b!, at + GRATE.half] : [at - GRATE.half, a!, at + GRATE.half, b!]) as readonly [number, number, number, number]));
+/** and the frame round it, which hangs in the bars beside it */ const { x0: hx0, x1: hx1, z0: hz0, z1: hz1 } = HOLE, FRAME = [[hx0 - .2, hz0 - .2, hx1 + .2, hz0], [hx0 - .2, hz1, hx1 + .2, hz1 + .2], [hx0 - .2, hz0, hx0, hz1], [hx1, hz0, hx1 + .2, hz1]] as const;
+function grate(s: Shape): void { const { y, high } = GRATE; for (const [a, b, c, d] of stubs) s.box([a, y - high, b], [c, y + high, d], IRON); for (const [a, b, c, d] of FRAME) s.box([a, y - high - .1, b], [c, y + high + .1, d], RED, { bevel: .03 }); s.lamp({ at: [FOOT.x + 1.6, y - 1, FOOT.z + 1.6], colour: WARM, power: 24, reach: 9, kind: 'lamp' }); }
 /** what holds the cable: a frame over each stop, and a wheel where it bends, each on an arm to what stands there */
 function cable(s: Shape): void {
   const c = CAGE.cable, up = ({ x, y, z }: { x: number; y: number; z: number }, more = 0): V3 => [x, y + c + .34 + more, z], [ox, oz] = out(LOOKS), side: V3 = [oz * .3, 0, -ox * .3];
@@ -56,7 +61,7 @@ function cable(s: Shape): void {
   });
   s.at([FOOT.x, 0, FOOT.z], LOOKS, () => { for (const v of [-1, 1]) s.tube([[v * 1.85, HALL, 1.9], [v * 1.85, HALL + 3.4, 1.9]], .1, RED, 8, true); s.box([-2.1, HALL + 3.2, 1.72], [2.1, HALL + 3.9, 2.02], GOLD, { bevel: .03 }); s.lamp({ at: [0, HALL + 3, 2.9], colour: WARM, power: 34, reach: 10, kind: 'lamp' }); });
 }
-export const more = (b: Block): void => { stair(b.walls); head(b.walls); gate(b); cable(b.walls); };
+export const more = (b: Block): void => { stair(b.walls); head(b.walls); gate(b); grate(b.walls); cable(b.walls); };
 
 const turned = (deg: number) => ({ x: 0, y: Math.sin(deg * Math.PI / 360), z: 0, w: Math.cos(deg * Math.PI / 360) });
 /** a block that lies along a line from the middle: from r to r, from side to side, from height to height */
@@ -70,7 +75,8 @@ export function also(): Solid[] {
     // (the plate's far end; the bridge and its two rails)
     { ...lies(PLATE.b, r0, r1, -.05, .05, RIM, RIM + 1.08) }, lies(BRIDGE.deg, BRIDGE.from, BRIDGE.to, -BRIDGE.half, BRIDGE.half, RIM - .2, RIM, 'floor'), ...[-1, 1].map((v) => lies(BRIDGE.deg, BRIDGE.from + .2, BRIDGE.to, v * BRIDGE.half - .05, v * BRIDGE.half + .05, RIM, RIM + 1.08)),
     ...Array.from({ length: 20 }, (_, i) => rail(BRIDGE.deg + 9 + (i + .5) * 342 / 20, 15, 15 * 342 / 20 * arc + .05, 63.9, RIM + 1.08)),
-    ...WAY.map(({ deg, r0: a, r1: b, half }) => lies(deg, a, b, -half, half, RIM - .3, RIM, 'floor')),
+    ...[...stubs.map((b) => [...b, 0] as const), ...FRAME.map((b) => [...b, .1] as const)].map(([a, b, c, d, more]): Solid => ({ tone: 'wall', x: mid(a, c), y: GRATE.y, z: mid(b, d), hx: (c - a) / 2, hy: GRATE.high + more, hz: (d - b) / 2 })),
+    ...[...WAY, NOOK].map(({ deg, r0: a, r1: b, half }) => lies(deg, a, b, -half, half, RIM - .3, RIM, 'floor')),
     lies(WALL.deg, WALL.r0, WALL.r1, -WALL.half, -DOOR.half, RIM - .2, WALL.top), lies(WALL.deg, WALL.r0, WALL.r1, DOOR.half, WALL.half, RIM - .2, WALL.top), lies(WALL.deg, WALL.r0, WALL.r1, -DOOR.half, DOOR.half, RIM + DOOR.high, WALL.top),
     ...POSTS.map((a): Solid => { const [x, z] = on(a, POST); return { tone: 'wall', x, y: mid(HALL, RIM + 1.4), z, hx: .16, hy: (RIM + 1.4 - HALL) / 2, hz: .16 }; }),
     lies(LOOKS, GANGWAY.from - .3, GANGWAY.to, -GANGWAY.half, GANGWAY.half, STREET - .3, STREET, 'floor'), ...[-1, 1].map((v) => lies(LOOKS, GANGWAY.from, GANGWAY.to, v * GANGWAY.half - .04, v * GANGWAY.half + .04, STREET, STREET + 1.35)),

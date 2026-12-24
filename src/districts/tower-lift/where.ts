@@ -29,5 +29,9 @@ export const GONE: readonly Box[] = [
   // a slab somebody left lying on the rim, across the way
   { min: { x: -23.7, y: 64.2, z: -31.2 }, max: { x: -11.4, y: 65, z: -19.4 } },
 ];
-/** two bars of the grating, where the cage goes through: each cut is as thick as its bar */
-export const CARVED: readonly Box[] = [{ min: { x: -4.36, y: 99, z: 4.7 }, max: { x: -4.04, y: 100, z: 9.5 } }, { min: { x: -6.6, y: 99, z: 6.94 }, max: { x: -1.8, y: 100, z: 7.26 } }];
+/** The grating over the shaft, bars 3.1 m apart: two of them cross where the cage goes through. They are rows of the drawing, not blocks, and can't be cut: both are taken out by their middles, and made.ts
+ *  builds them again with an opening. Each bar: along x or z, where it lies across, from where to where; and the opening */
+export const GRATE = { y: 99.5, high: .5, half: .175 } as const, HOLE = { x0: FOOT.x - 1.95, x1: FOOT.x + 1.95, z0: FOOT.z - 1.95, z1: FOOT.z + 1.95 } as const;
+export const BARS = [{ along: 'x', at: 7.1, from: -12.06, to: 16.06 }, { along: 'z', at: -4.2, from: -9, to: 17 }] as const;
+export const UNPAINTED: readonly Box[] = [{ min: { x: 1.8, y: 99.3, z: 6.9 }, max: { x: 2.2, y: 99.7, z: 7.3 } }, { min: { x: -4.4, y: 99.3, z: 3.8 }, max: { x: -4, y: 99.7, z: 4.2 } }];
+/** a corner of paving beside the gate, behind the wall's end */ export const NOOK = { deg: -144.6, r0: 42.6, r1: 46.3, half: 1.3 } as const;
