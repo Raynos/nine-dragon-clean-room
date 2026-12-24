@@ -70,12 +70,12 @@ import type { Cue, Drift, Free, Game, Mission, PlayedGame, Playing } from './typ
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
 const coarse = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
-/** On a phone the picture is burnt out for now (22 December): it says so before anything is loaded, and whoever wants to goes on. Take it out when the light is right there */
+/** Mission 1 can be played through by finger on an upright screen (tools/walks/one-hand-touch.mjs), but nobody has timed it on a real phone: it says so before anything is loaded, and the button goes on at once. Take it out when a real phone has held 30 pictures a second */
 const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((go) => {
   // (asked once a visit, and not again at every mission)
   try { if (sessionStorage.getItem(ANYWAY)) { go(); return; } } catch { /* then he is asked */ }
   const at = document.createElement('div'), on = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Play anyway' }); at.id = 'phone';
-  at.append(Object.assign(document.createElement('p'), { textContent: 'Not ready for phones yet. Please play on a computer.' }), on); on.addEventListener('click', () => { try { sessionStorage.setItem(ANYWAY, 'yes'); } catch { /* then he is asked again */ } at.remove(); go(); }); document.body.append(at);
+  at.append(Object.assign(document.createElement('p'), { textContent: 'Still rough on a phone. It plays best on a computer.' }), on); on.addEventListener('click', () => { try { sessionStorage.setItem(ANYWAY, 'yes'); } catch { /* then he is asked again */ } at.remove(); go(); }); document.body.append(at);
 });
 /** how far it has come: index.html watches it, and opens the page once more when nothing moves for 20 s */
 /** `work`, or after `ms` whatever `late` gives. The clock ends with the work: left running, it held on to the whole place he had left, for 40 s (23 December 2026) */

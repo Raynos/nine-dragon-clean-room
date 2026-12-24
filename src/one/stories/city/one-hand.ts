@@ -21,6 +21,7 @@ import { bleeds } from '../../../kit/bled';
 import { readies as crew, wreck } from '../../../kit/one-wreck';
 import { bucket, Cabin, cabinOf, leaves } from '../../cabin';
 import { dark, fong, marketOf } from '../../fong';
+import { AWAY as GONE } from '../../../night/people';
 import { AFTER, fights, hallOf } from '../../m1/hall';
 import { FLOOR, Line, STOPS, X } from '../../m1/line';
 
@@ -73,7 +74,7 @@ const makes = (it: Here): Promise<void> => (it.made ??= (async () => { it.cabin 
 
 const peoples = (it: Here): Promise<void> => (it.folk ??= (async () => { await marketOf(it.hall); await crew(it.hall); })());
 /** the hall is whole again, and he is on his feet in it */
-const ends = async (t: Tools, it: Here): Promise<void> => { const g = t.o.game, m = await marketOf(it.hall); m.stop(); fights(g, false); g.hat?.(true); g.put(AFTER); };
+const ends = async (t: Tools, it: Here): Promise<void> => { const g = t.o.game, m = await marketOf(it.hall); m.stop(); GONE.fong = false; fights(g, false); g.hat?.(true); g.put(AFTER); };
 
 /** (the square lies right over the hall: up its stair he has left it too) */ const out = (p: Vec, hall: Vec): boolean => Math.abs(p.y - hall.y) > 9 || Math.hypot(p.x - hall.x, p.z - hall.z) > AWAY;
 /** what is left of its steps, one after the other: he has played it to its end, wherever he came in */
@@ -85,7 +86,7 @@ function plays(t: Tools, it: Here): void {
   const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at; let away = false; it.line.on(true);
   /* (the steps before the beat he goes on with are behind him) */ const all_ = parts(t, it); for (const p of all_.slice(0, Math.max(0, all_.findIndex((x) => x.id === kept[ID])))) if (p.step) ticks(t.o.visit, ID, p.step);
   const beats: Beats = new Beats(all_, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { ticks(t.o.visit, ID, step); }, fell: () => t.o.game.hero.dead, left: () => !t.o.game.hero.dead && (away = BELOW.includes(kept[ID]!) ? out(t.o.game.hero.pos, it.hall.marks.lies!.at) : it.line.away > AWAY) });
-  if (t.o.plays(beats.playing, (how) => { it.beats = null; lesson.part = null; it.line.on(false); t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; fights(t.o.game, false); t.o.game.hat?.(true); t.o.soon(); } return; } delete kept[ID]; delete kept[AMID]; finishes(quests); t.o.soon(); void t.o.covered?.(() => ends(t, it)); })) it.beats = beats; else { beats.playing.stop(); it.line.on(false); return; }
+  if (t.o.plays(beats.playing, (how) => { it.beats = null; lesson.part = null; it.line.on(false); t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; fights(t.o.game, false); t.o.game.hat?.(true); t.o.soon(); } return; } delete kept[ID]; delete kept[AMID]; finishes(quests); t.o.soon(); /* (the market wakes at once, and she of the scene stands there till it is dark: two of her) */ if (t.o.covered) { GONE.fong = true; void t.o.covered(() => ends(t, it)).finally(() => { GONE.fong = false; }); } })) it.beats = beats; else { beats.playing.stop(); it.line.on(false); return; }
   kept[AMID] = 'yes';
 }
 function act(t: Tools): Act {

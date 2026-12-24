@@ -473,3 +473,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   every mission. If it breaks, the fault is mended and he goes on from that save. Missions 7, 13, 14, 17, 18 and
   20 may be played on a build of the same commit this time, for the test's hands can't play them on the public
   page yet.
+- **The words before the game on a phone:** "Still rough on a phone. It plays best on a computer.", with a button
+  that goes on at once, since mission 1 was played through by finger on an upright screen. They go only when a
+  real phone has held 30 pictures a second. That can't be measured on the build machines.
