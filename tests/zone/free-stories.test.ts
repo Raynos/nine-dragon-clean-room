@@ -1,8 +1,9 @@
 // Which side stories somebody meets who doesn't follow the main quest, and which wait for it (the lead, 24 December 2026).
 import { describe, expect, it } from 'vitest';
 import { story as book } from '../../src/zone/book';
-import { early, listed, waitsFor } from '../../src/zone/open/later';
+import { early, listed, offered, waitsFor } from '../../src/zone/open/later';
 import { newStory, Quests, readStory } from '../../src/zone/quests';
+import { lies } from '../../src/zone/stories/lies';
 import type { Story } from '../../src/zone/stories/story';
 
 const files = import.meta.glob<{ story?: Story }>('../../src/one/stories/*/*.ts', { eager: true }), stories = Object.entries(files).flatMap(([p, f]) => (f.story ? [{ place: p.split('/').at(-2)!, s: f.story }] : [])), main = (id: string): boolean => /^m\d+$/.test(id);
@@ -51,5 +52,10 @@ describe('the side stories without the main quest', () => {
     const raw = { on: { 'the-odds': 'friday', 'the-wall': 'ming' }, over: [{ id: 'seven-doors', how: 'done' }, { id: 'a-place-in-the-queue', how: 'late' }, { id: 'm1', how: 'done' }], past: { 'the-odds': ['cup', 'coin'], 'the-wall': ['wire', 'bricks'] }, chose: { 'seven-doors.bolt': 'open' }, flags: [], carry: [], tracked: null }, q = at(9, readStory(raw, book()));
     expect(q.done('seven-doors')).toBe(true); expect(q.chose('seven-doors', 'bolt')).toBe('open'); expect(q.late('a-place-in-the-queue')).toBe(true); expect(q.step('the-odds')?.id).toBe('friday'); expect(q.step('the-wall')?.id).toBe('ming');
     for (const id of ['seven-doors', 'a-place-in-the-queue', 'the-odds', 'the-wall']) { expect(q.open(book().get(id)!), id).toBe(false); expect(early(q, book().get(id)!), id).toBe(false); } expect(q.live().map((l) => l.quest.id)).not.toContain('the-odds');
+  });
+  it('those he can begin stand in the log with their district, all of them and none twice; one that goes through the whole city needs its spot', () => {
+    const q = at(20), all = offered(q); expect(all.map((x) => x.id).sort()).toEqual(Object.keys(FREE).sort()); expect(all.filter((x) => !x.area).map((x) => x.id)).toEqual([]); expect(all.every((x) => x.state === 'new' && x.lines.length === 1)).toBe(true); expect(listed(q).some((x) => all.some((y) => y.id === x.id))).toBe(false);
+    expect(offered(at(1)).map((x) => x.id).sort()).toEqual(sides.filter((s) => FREE[s.id] && s.level <= 1).map((s) => s.id).sort()); expect(lies('the-odds')).toBe('station-road'); expect(lies('the-dark-tour')).toBe('sparrow-town'); expect(sides.filter((s) => !lies(s.id)).map((s) => s.id).sort()).toEqual(['complaint-number-one', 'twelve-a-minute']);
+    expect(q.start('the-odds')).toBe(true); expect(offered(q).some((x) => x.id === 'the-odds')).toBe(false);
   });
 });

@@ -1,12 +1,14 @@
 // The side stories that wait for the main quest. Whoever has one to give stands at his place all the same and says that it isn't time yet, and the quest log lists it under "Later in the story": so nobody
-// who goes his own way thinks that there is nothing here for him. What the story is about is said nowhere. (Those that wait for nothing but his level have nobody there yet, and stand on no list.)
-import { districtOf, SHEETS } from '../../mmo/hud/city-map';
+// who goes his own way thinks that there is nothing here for him. Those he can begin stand under "To be had", with their district. What the story is about is said nowhere. (Those that wait for nothing but his level have nobody there yet, and stand on no list.)
+import { SHEETS } from '../../mmo/hud/city-map';
+import type { Vec } from '../../core/hook';
 import type { Quest as Logged } from '../../mmo/state';
 import { comes } from '../comes';
 import type { Part } from '../open';
 import type { Quest } from '../quest';
 import type { Quests } from '../quests';
 import { Cast } from '../stories/cast';
+import { lies, nearest } from '../stories/lies';
 import { Props } from '../stories/props';
 import type { Story } from '../stories/story';
 import type { When } from '../when';
@@ -19,17 +21,19 @@ export const waitsFor = (w: When | undefined): readonly When[] => (!w ? [] : 'al
 export const early = (quests: Quests, q: Quest): boolean => q.kind === 'side' && !quests.open(q) && !quests.on(q.id) && !quests.done(q.id) && !quests.late(q.id) && waitsFor(q.opens).some((w) => !quests.holds(w));
 /** he has asked for it already */ const asked = (id: string): string => `asked.${id}`;
 /** What the quest log lists: those he has asked for, and those he has the level for */
-export const listed = (quests: Quests): readonly Logged[] => quests.book.quests.filter((q) => early(quests, q) && (quests.flag(asked(q.id)) || quests.level() >= q.level)).map((q) => {
-  const at = districtOf(q.place), area = at ? SHEETS[at]?.name : undefined; return { id: q.id, name: q.name, kind: 'side', state: 'later', level: q.level, at: null, ...(area ? { area } : {}), lines: [{ text: 'Not yet. Go on with the main quest first' }] };
-});
+export const listed = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.book.quests.filter((q) => early(quests, q) && (quests.flag(asked(q.id)) || quests.level() >= q.level)).map((q) => entry(q, 'later', 'Not yet. Go on with the main quest first', at[q.id]));
+/** Those he can begin now, wherever in the city they are to be had: with an ! on the map (mmo/hud/city-map.ts). Of what they are about nothing is said */
+export const offered = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.offers().filter((q) => q.kind === 'side' && quests.level() >= q.level).map((q) => entry(q, 'new', 'Somebody there has work for you', at[q.id]));
+/** where whoever has it to give stands, for those that no district's folder tells: by quest */ type Spots = Readonly<Record<string, Vec>>;
+const entry = (q: Quest, state: 'later' | 'new', text: string, at?: Vec): Logged => { const id = lies(q.id) ?? (at ? nearest(at) : null), area = id ? SHEETS[id]!.name : undefined; return { id: q.id, name: q.name, kind: 'side', state, level: q.level, at: at ?? null, ...(area ? { area } : {}), lines: [{ text }] }; };
 
 export default {
   id: 'later', beside: 'whole',
   begin(o) {
-    const { quests } = o.visit, city = o.place === 'city', cast = new Cast(o.game), props = new Props(o.game), here: { story: Story; quest: Quest; made: 'no' | 'soon' | 'yes'; on: boolean }[] = []; let wait = 0, over = false, said = '';
+    const { quests } = o.visit, city = o.place === 'city', cast = new Cast(o.game), props = new Props(o.game), here: { story: Story; quest: Quest; made: 'no' | 'soon' | 'yes'; on: boolean }[] = [], at: Record<string, Vec> = {}; let wait = 0, over = false, said = '';
     void (async () => {
       for (const [path, get] of Object.entries(files)) {
-        if (path.split('/').at(-2) !== o.place) continue; const { story } = await comes(get), quest = quests.book.get(story.quest); if (over) return;
+        if (path.split('/').at(-2) !== o.place) continue; const { story } = await comes(get), quest = quests.book.get(story.quest); if (over) return; const spot = story.early?.at ?? Object.values(story.places)[0]; if (quest?.kind === 'side' && spot?.y !== undefined) at[quest.id] = { x: spot.x, y: spot.y, z: spot.z };
         if (story.early && quest && (story.inside === undefined || story.inside === !!o.inside)) here.push({ story, quest, made: 'no', on: false });
       }
     })().catch((e: unknown) => { console.warn('nobody says that it is too early:', e); });
@@ -42,7 +46,7 @@ export default {
           if (x.made !== 'yes' || on === x.on) continue; x.on = on; if (on) cast.put(x.story.giver, at); else cast.hide(x.story.giver);
         }
         o.offers(here.filter((x) => x.on).map((x) => ({ id: `early-${x.quest.id}`, at: cast.get(x.story.giver).pos, reach: 2.3, word: 'Talk', shut: 'Not while they\'re after you', press: () => { quests.raise(asked(x.quest.id)); o.mmo.note({ type: 'say', text: x.story.early!.says }); o.soon(); } })));
-        if (!city) return; const all = listed(quests), is = all.map((q) => q.id).join(); if (is !== said) { said = is; o.mmo.log('later', all); }
+        if (!city) return; /* (what somebody in the district he is in says of his own story stands there already) */ const all = [...offered(quests, at).filter((q) => !o.mmo.quests.some((x) => x.id === q.id && x.lines[0]?.text !== q.lines[0]!.text)), ...listed(quests, at)], is = all.map((q) => q.id + q.state + q.area).join(); if (is !== said) { said = is; o.mmo.log('later', all); }
       },
       end() { over = true; cast.stop(); props.stop(); if (city) o.mmo.log('later', []); },
     };
