@@ -15,8 +15,8 @@ export default [
     if (!(await w.arrives('red-door/stop'))) return; await w.put([137, Y, -15], 0, 3000); if (await go(w, 'from the ledge through the yard to the terrace', THROUGH)) await go(w, 'and back to the ledge', back(THROUGH));
   }],
   ['gate', 90, async (w) => { const way = [[184, Y, 77], [183.2, Y, 71.6], [180, Y, 68.2], [177.4, Y, 65.6]]; await w.put([183.6, Y, 80], Math.PI, 3000); if (await go(w, 'from the swallow walk in at the southern gate', way)) await go(w, 'and out again', back(way)); }],
-  ['gang', 200, async (w) => {
-    const at = [...on(0, 4.4)]; for (let i = 0; i < 2; i++) { await w.put([at[0], Y, at[1]], 122 * Math.PI / 180 + Math.PI, 2500); await w.until((q) => q.men, 60, 'mask-yard.stage'); if (!(await w.gang('mask-yard.stage', [at[0], Y, at[1]], 122 * Math.PI / 180 + Math.PI, { pays: false }))) return; await w.wait(1500); }
+  ['gang', 300, async (w) => {
+    const at = [...on(0, 4.4)]; for (let i = 0; i < 2; i++) { await w.put([at[0], Y, at[1]], 122 * Math.PI / 180 + Math.PI, 2500); await w.until((q) => q.men, /* (back after 70 to 75 s, and 10 more while he looks at their places) */ 95, 'mask-yard.stage'); if (!(await w.gang('mask-yard.stage', [at[0], Y, at[1]], 122 * Math.PI / 180 + Math.PI, { pays: false }))) return; await w.wait(1500); }
     for (const e of [-1, 1]) if (await go(w, `up the stage's ${e < 0 ? 'northern' : 'southern'} steps`, stage(e), .6)) await go(w, 'and down them', back(stage(e)), .6);
   }],
   ['shop', 60, async (w) => { await w.put([135, Y, -4.4], Math.PI / 2, 3000); const v = await w.is(); w.check('the tea counter has something to sell', !!v.use, w.text(v)); }],

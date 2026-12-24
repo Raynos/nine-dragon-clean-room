@@ -18,7 +18,7 @@ const CLIMB = [
 /** the swallow walk with its steps, and the ring road under the moons */
 const WALK = [[194.4, 192, 168.6], [196.6, 192, 162], [196.4, 192, 156], [195, 192, 149.8], [191.2, 192, 145], [191.2, 196, 136.4, .6], [191.2, 196, 131, .6], [191.2, 192, 122.6], [190.6, 192, 116], [187.6, 192, 109], [184.6, 192, 102], [181.4, 192, 95], [181.4, 192, 88], [183.4, 192, 80], [184.4, 192, 73.8]];
 const MOONS = [[212.6, 250, 174.6, .6], [217, 250, 174], [218.6, 250, 163], [217.6, 250, 152], [216.2, 250, 140.4]];
-const gang = async (w, id, at, facing) => { await w.put(at, facing, 2500); for (let i = 0; i < 2; i++) { await w.until((q) => q.men, 60, id); if (!(await w.gang(id, at, facing, { pays: false }))) return; await w.wait(2500); } };
+const gang = async (w, id, at, facing) => { await w.put(at, facing, 2500); for (let i = 0; i < 2; i++) { await w.until((q) => q.men, /* (back after 70 to 75 s, and 10 more while he looks at their places) */ 95, id); if (!(await w.gang(id, at, facing, { pays: false }))) return; await w.wait(2500); } };
 const buys = async (w, what, at, facing) => { await w.put(at, facing, 3000); const v = await w.is(); w.check(what, !!v.use, w.text(v)); };
 export default [
   ['market', 300, async (w) => {
@@ -31,6 +31,6 @@ export default [
     await w.put([195, 192.05, 172.5], Math.PI, 3000); if (await go(w, 'along the swallow walk, over the truss bridge, to Red Door', WALK, 2)) await go(w, 'and back to the terrace', back(WALK), 2);
     await w.put([211.6, 250.1, 174.6], Math.PI / 2, 3000); if (await go(w, 'from the stair along the ring road to the bridge', MOONS)) await go(w, 'and back', back(MOONS));
   }],
-  ['gangs', 300, async (w) => { await gang(w, 'bird-market.twigs', [195.2, Y, 238], 0); await gang(w, 'east-stairs.toll', [196.6, 192.05, 180.6], Math.PI); await gang(w, 'swallow-walk.threads', [181.6, 192.1, 95], Math.PI); await gang(w, 'station-road-end.touts', [218.6, 250.2, 162.6], 0); }],
+  ['gangs', 520, async (w) => { await gang(w, 'bird-market.twigs', [195.2, Y, 238], 0); await gang(w, 'east-stairs.toll', [196.6, 192.05, 180.6], Math.PI); await gang(w, 'swallow-walk.threads', [181.6, 192.1, 95], Math.PI); await gang(w, 'station-road-end.touts', [218.6, 250.2, 162.6], 0); }],
   ['shops', 90, async (w) => { await buys(w, 'the tea house has something to sell', [199.9, Y, 200.6], Math.PI / 2); await buys(w, 'and the noodle counter on the stair', [193.24, 158.05, 177.33], 1.637); }],
 ];
