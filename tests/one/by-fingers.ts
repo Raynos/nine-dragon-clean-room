@@ -1,10 +1,12 @@
 // The same hands as in by-keys.ts, on glass: each key they would press is a finger at the place of the page where that is done on a phone. A finger lands on whatever lies on top there: what is covered, too small
 // to hit or not shown can't be pressed, and it is counted (`missed`). The left thumb pushes the stick, in eight directions as four keys do.
 type Sends = (code: string, on: boolean) => void;
+type Turns = (cam: { yaw: number; pitch: number }, yaw: number, pitch: number) => void;
 /** by key: the thumb's disc (ui/touch.ts) */
 const DISC: Readonly<Record<string, string>> = { KeyC: 'attack', KeyV: 'attack', KeyX: 'parry', ShiftLeft: 'dodge', Space: 'jump', KeyQ: 'grapple' };
 /** px: how far the thumb pushes, a full run and no sprint */ const PUSH = 54;
-export interface Fingers { sends: Sends; /** what he wanted to press and could not, and how often */ missed: Record<string, number> }
+/** rad a px of his finger turns the lens (ui/thumbs.ts, LOOK), and the most a thumb goes in a sixtieth of a second */ const TURNS = 0.0048, FAST = 30;
+export interface Fingers { sends: Sends; turns: Turns; /** what he wanted to press and could not, and how often */ missed: Record<string, number> }
 
 export function fingers(): Fingers {
   const missed: Record<string, number> = {}, walks = new Set<string>(), held = new Map<string, { id: number; x: number; y: number; on: Element }>(); let next = 20, base: { x: number; y: number } | null = null;
@@ -16,8 +18,14 @@ export function fingers(): Fingers {
     const x = Number(walks.has('KeyD')) - Number(walks.has('KeyA')), y = Number(walks.has('KeyW')) - Number(walks.has('KeyS')), l = Math.hypot(x, y), f = held.get('stick'); if (!l) { lifts('stick'); base = null; return; }
     if (!f) { base = middle(document.querySelector('#touch .ring')); lands('stick', base); } const g = held.get('stick'); if (g && base) { g.x = base.x + (PUSH * x) / l; g.y = base.y - (PUSH * y) / l; fires('pointermove', g); }
   };
+  /** the free picture on the right, above the discs: at its rim the finger is lifted and put down again, as a thumb is */ const room = (): { l: number; r: number; t: number; b: number } => ({ l: innerWidth * 0.52, r: innerWidth - 8, t: innerHeight * 0.3, b: innerHeight * 0.68 });
+  const turns: Turns = (_cam, yaw, pitch) => {
+    const go = (rad: number): number => Math.max(-FAST, Math.min(FAST, -rad / TURNS)), x = go(yaw), y = go(pitch), z = room(); let f = held.get('look'); if (Math.abs(x) + Math.abs(y) < 0.4) return;
+    if (f && (f.x + x < z.l || f.x + x > z.r || f.y + y < z.t || f.y + y > z.b)) { lifts('look'); f = undefined; }
+    if (!f) { lands('look', { x: x < 0 ? z.r - 4 : x > 0 ? z.l + 4 : (z.l + z.r) / 2, y: y < 0 ? z.b - 4 : z.t + 4 }); return; } f.x += x; f.y += y; fires('pointermove', f);
+  };
   const box = (): Element | undefined => [...document.querySelectorAll('.hint-box.pressed-here')].find((e) => middle(e));
-  return { missed, sends(code, on) {
+  return { missed, turns, sends(code, on) {
     if (/^Key[WASD]$/.test(code)) { if (on) walks.add(code); else walks.delete(code); stick(); return; } if (!on) { lifts(code); return; }
     if (code === 'Digit1') { lands(code, middle(document.querySelector('.asks .talk-reply'))); return; }
     // (a talk goes on wherever he touches the picture)

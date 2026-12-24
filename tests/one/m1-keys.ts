@@ -48,4 +48,4 @@ export const hands1: Plays = {
 /** in the page */
 export const plays = () => byKeys(hands1, where);
 /** the same on a phone */
-export const touches = () => { const f = fingers(); return Object.assign(byKeys(hands1, where, f.sends), { missed: f.missed }); };
+export const touches = () => { const f = fingers(); return Object.assign(byKeys(hands1, where, f.sends, f.turns), { missed: f.missed }); };

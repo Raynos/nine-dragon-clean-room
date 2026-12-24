@@ -16,13 +16,13 @@ interface Page { game: Bare & { line: string | null }; playing: Playing | null; 
 export interface Told { beat: string; phase: string; over: boolean; at: string; hp: number; foes: number; tries: Record<string, number>; took: Record<string, number>; keys: number; broke: string | null }
 
 /** From now on he plays, picture by picture. Gives back how to ask him, and how to make him stop */
-export function byKeys(who: Plays, where: Where = () => { const { run } = (window as unknown as { one: Page }).one; return { id: run.beat?.id ?? '', on: run.phase === 'on', over: run.over || run.phase === 'over' }; }, /** how a key goes down and up: on glass, a finger (by-fingers.ts) */ sends: (code: string, on: boolean) => void = (c, on) => { window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); }): { told(): Told; stop(): void } {
+export function byKeys(who: Plays, where: Where = () => { const { run } = (window as unknown as { one: Page }).one; return { id: run.beat?.id ?? '', on: run.phase === 'on', over: run.over || run.phase === 'over' }; }, /** how a key goes down and up: on glass, a finger (by-fingers.ts) */ sends: (code: string, on: boolean) => void = (c, on) => { window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); }, /** how he looks round, a bit each tick (rad): on glass, a finger that drags */ turns: (cam: { yaw: number; pitch: number }, yaw: number, pitch: number) => void = (cam, yaw, pitch) => { cam.yaw += yaw; cam.pitch += pitch; }): { told(): Told; stop(): void } {
   const one = (): Page => (window as unknown as { one: Page }).one, down = new Set<string>(), had = new Map<string, number>(), since = new Map<string, number>(), tries: Record<string, number> = {}, took: Record<string, number> = {}; let n: Now | null = null, was: unknown = null, wasIn = '', talk = 0, keys = 0, t = 0, broke: string | null = null, going = true;
   const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); sends(c, on); keys++; };
   const free = (): void => { for (const c of [...down]) key(c, false); had.clear(); since.clear(); };
   /** his stick is said for where he looks; the keys go by where the lens looks, and that comes round after him */
   const flush = (h: Hand, look: Now['look']): void => {
-    const c = one().game.cam, off = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a)); c.yaw += off(look.yaw - c.yaw) * 0.2; c.pitch += (look.pitch - c.pitch) * 0.2;
+    const c = one().game.cam, off = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a)); turns(c, off(look.yaw - c.yaw) * 0.2, (look.pitch - c.pitch) * 0.2);
     const a = look.yaw - c.yaw, x = h.move.x * Math.cos(a) - h.move.y * Math.sin(a), y = h.move.x * Math.sin(a) + h.move.y * Math.cos(a); key('KeyW', y > 0.38); key('KeyS', y < -0.38); key('KeyD', x > 0.38); key('KeyA', x < -0.38);
     for (const [act, code] of Object.entries(CODE)) {
       const at = (h as unknown as { pressed: Map<string, number> }).pressed.get(act), held = h.isHeld(act as Action);
