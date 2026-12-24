@@ -8,7 +8,7 @@ const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: Y + 
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
   id: 'lantern-yard', partOf: 'riverside', number: 10, name: 'Riverside', open: true, stops: { stop: 'Lantern Yard' },
-  box: box(-30.8, 11.6, 62.5, 86, -76.8, -43.4),
+  box: box(-30.8, 11.6, 62.5, 86, -75.8, -43.4),
   // what the city had painted on the bare earth between the houses
   unpainted: [box(-30.8, 11.6, Y - .13, Y + 3.9, -76.8, -43.4)],
   joins: [{ at: { x: -2.8, y: Y, z: -76.8 }, to: 'floating-market' }],
