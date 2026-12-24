@@ -3,7 +3,7 @@
 //
 // Metres, y up. He comes from +z, between the tables, and looks to -z, where she has her own table.
 import * as THREE from 'three/webgpu';
-import { float, fract, sin, smoothstep, time, uniform, uv, vec2, vec3 } from 'three/tsl';
+import { mx_noise_float, smoothstep, time, uniform, uv, vec2, vec3 } from 'three/tsl';
 import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { openGames, type GamesName } from '../../look/catalogue/games';
@@ -65,18 +65,25 @@ function pictures(): THREE.Object3D[] {
 const lit = uniform(1);
 function smoke(): THREE.Object3D {
   const { x, y } = uv(), m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0xffffff }), t = time.mul(0.035);
-  const hash = (p: THREE.Node<'vec2'>) => fract(sin(p.dot(vec2(127.1, 311.7))).mul(43758.5453)), noise = (p: THREE.Node<'vec2'>) => { const i = p.floor(), f = p.fract(), u = f.mul(f).mul(float(3).sub(f.mul(2))); return hash(i).mix(hash(i.add(vec2(1, 0))), u.x).mix(hash(i.add(vec2(0, 1))).mix(hash(i.add(vec2(1, 1))), u.x), u.y); };
+  // (out of the engine's own noise: one made with sin(...) * 43758 grew every rounding error into a torn edge)
+  const noise = (p: THREE.Node<'vec2'>) => mx_noise_float(p.mul(1.15)).mul(0.62).add(0.5);
   const at = vec2(x.mul(5).add(t), y.mul(3.2)), bent = at.add(vec2(noise(at.mul(0.8).add(vec2(0, t))).mul(1.6), noise(at.add(vec2(7.3, t.mul(-1.4)))).mul(0.9))), thick = noise(bent).mul(0.6).add(noise(bent.mul(2.3)).mul(0.4));
   m.colorNode = vec3(0.92, 0.62, 0.42).mul(lit); m.opacityNode = smoothstep(0.38, 0.85, thick).mul(smoothstep(0, 0.25, x)).mul(smoothstep(1, 0.75, x)).mul(smoothstep(0, 0.35, y)).mul(smoothstep(1, 0.6, y)).mul(0.17).mul(lit);
   const g = new THREE.Group(), q = new THREE.PlaneGeometry(1, 1), sheet = (px: number, py: number, pz: number, wide: number, high: number, yaw: number): void => { const o = new THREE.Mesh(q, m); o.position.set(px, py, pz); o.scale.set(wide, high, 1); o.rotation.y = yaw; o.frustumCulled = false; o.renderOrder = 4; g.add(o); };
   sheet(-3.6, 2.75, -4.7, 8.5, 1.7, 0); sheet(3.9, 2.6, -5, 8, 1.6, 0.08); sheet(0, 2.95, 4.9, 13, 1.5, 0); for (const s of [-1, 1]) sheet(s * 7.4, 2.7, 0, 9, 1.6, Math.PI / 2); g.name = SMOKE; return g;
+}
+/** paper lanterns over the tables: where they hang. Their paper glows by itself, and goes out with the lamps (in one piece with the room it burned on in the dark) */
+const LANTERNS = [[-6, -5.3], [-3, -5.3], [3, -5.3], [6, -5.3], [-6, 5.3], [-3, 5.3], [3, 5.3], [6, 5.3], [-8, -2.2], [-8, 2.2], [8, -2.2], [8, 2.2]] as const, burn = uniform(1);
+function paper(): THREE.Object3D {
+  const m = new THREE.MeshBasicNodeMaterial(), g = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.16, 0.35, 16, 1).translate(0, 2.725, 0), m, LANTERNS.length); m.colorNode = vec3(1.7, 0.52, 0.22).mul(burn).add(vec3(0.02, 0.006, 0.004));
+  LANTERNS.forEach(([x, z], i) => { g.setMatrixAt(i, new THREE.Matrix4().makeTranslation(x, 0, z)); }); g.frustumCulled = false; g.name = 'paper lanterns'; return g;
 }
 /** what of its light is on: every lamp of the house, none, or the candles on her table */
 export type Lights = 'lamp' | 'none' | 'candles';
 export const LIGHT: { how: Lights } = { how: 'lamp' };
 /** The lamp over the floor and the candles: as every night, or all out, or the candles only */
 export function lights(scene: THREE.Object3D, how: Lights): void {
-  LIGHT.how = how; const bulb = scene.getObjectByName(LAMP)?.getObjectByName('bulb') as THREE.Mesh | undefined, flame = scene.getObjectByName(WICKS)?.getObjectByName('flame') as THREE.Mesh | undefined; lit.value = how === 'lamp' ? 1 : how === 'candles' ? 0.3 : 0.02;
+  LIGHT.how = how; const bulb = scene.getObjectByName(LAMP)?.getObjectByName('bulb') as THREE.Mesh | undefined, flame = scene.getObjectByName(WICKS)?.getObjectByName('flame') as THREE.Mesh | undefined; lit.value = how === 'lamp' ? 1 : how === 'candles' ? 0.3 : 0.02; burn.value = how === 'lamp' ? 1 : 0;
   const burns = (o: THREE.Mesh | undefined, r: number, g: number, b: number): void => { if (o) (o.material as THREE.MeshBasicNodeMaterial).color.setRGB(r, g, b); };
   if (how === 'lamp') burns(bulb, 5, 3.4, 1.7); else burns(bulb, 0.05, 0.045, 0.04); if (how === 'candles') burns(flame, 6, 3.4, 1.1); else burns(flame, 0.01, 0.01, 0.01);
 }
@@ -85,7 +92,7 @@ const hangs = new THREE.Vector3(), at = (x: number, y: number, z: number, colour
 export function burning(scene: THREE.Object3D): Lamp[] {
   const { cup } = ROOM; if (LIGHT.how === 'none') return []; if (LIGHT.how === 'candles') return [at(cup.x - 0.8, cup.y + 0.98, cup.z + 0.72, [1, 0.72, 0.46], 9), at(2.4, 1.5, -4.2, [1, 0.6, 0.3], 4), at(-3.6, 1.6, -4.4, [1, 0.6, 0.3], 3)];
   const bulb = scene.getObjectByName(LAMP)?.getObjectByName('bulb'), p = bulb ? bulb.getWorldPosition(hangs) : ROOM_AT.to(0, ROOM.lamp.low, 0);
-  return [{ at: [p.x, p.y - 0.05, p.z], colour: [1, 0.72, 0.45], power: 30 }, at(0, 2.9, -4.9, [1, 0.62, 0.34], 26), at(-5.2, 2.9, 1.6, [1, 0.6, 0.32], 24), at(5.2, 2.9, 1.6, [1, 0.6, 0.32], 24)];
+  return [{ at: [p.x, p.y - 0.05, p.z], colour: [1, 0.72, 0.45], power: 30 }, /* (right over her it drew a beard of shadow under her nose and chin: so it stands before her and to one side, no higher than her eyes) */ at(-0.85, 1.7, -4.25, [1, 0.68, 0.43], 21), at(-5.2, 2.9, 1.6, [1, 0.6, 0.32], 24), at(5.2, 2.9, 1.6, [1, 0.6, 0.32], 24)];
 }
 /** and what of it lies on everything */
 export const haze = (): { sky: [number, number, number]; ground: [number, number, number] } => { const k = LIGHT.how === 'lamp' ? 0.2 : LIGHT.how === 'candles' ? 0.03 : 0.006; return { sky: [k * 1.1, k * 0.66, k * 0.42], ground: [k * 0.8, k * 0.42, k * 0.26] }; };
@@ -132,14 +139,14 @@ export function room(s: Set4): void {
     for (let i = 0; i < n; i++) { const a = x + (i - (n - 1) / 2) * 0.07; shape.tube([[a, y, f - 0.01], [a, y, f + 0.015]], 0.026, GOLD, 12, true); } if (!n) shape.tube([[x - 0.05, y, f], [x + 0.05, y, f]], 0.008, GOLD, 6);
   });
   // lanterns over the tables, red paper and gold
-  for (const [x, z] of [[-6, -5.3], [-3, -5.3], [3, -5.3], [6, -5.3], [-6, 5.3], [-3, 5.3], [3, 5.3], [6, 5.3], [-8, -2.2], [-8, 2.2], [8, -2.2], [8, 2.2]] as const) {
-    shape.tube([[x, 2.95, z], [x, H - 0.2, z]], 0.008, P.iron, 5); shape.tube([[x, 2.55, z], [x, 2.9, z]], 0.16, plain([1, 0.3, 0.13], { glow: 0.5 }), 16, true); for (const y of [2.52, 2.9]) shape.tube([[x, y, z], [x, y + 0.04, z]], 0.1, GOLD, 14, true); shape.lamp({ at: [x, 2.45, z], colour: [1, 0.6, 0.32], power: 24, reach: 9, kind: 'lamp' });
+  for (const [x, z] of LANTERNS) {
+    shape.tube([[x, 2.95, z], [x, H - 0.2, z]], 0.008, P.iron, 5); for (const y of [2.52, 2.9]) shape.tube([[x, y, z], [x, y + 0.04, z]], 0.1, GOLD, 14, true); shape.lamp({ at: [x, 2.45, z], colour: [1, 0.6, 0.32], power: 24, reach: 9, kind: 'lamp' });
   }
   // (from over the floor an even light, so that a face is seen under a hat)
   for (const [x, z] of [[-3.4, -2.2], [3.4, -2.2], [-3.4, 2.4], [3.4, 2.4]] as const) shape.lamp({ at: [x, 3.3, z], colour: [1, 0.72, 0.46], power: 34, reach: 10, kind: 'lamp' });
 }
 /** and what hangs and lies in it: the lamp, the clock, the candles; and the games on the tables, which come from the art set */
-export const hung = (): THREE.Object3D[] => [lamp(), clock(), wicks(), smoke(), ...pictures()];
+export const hung = (): THREE.Object3D[] => [lamp(), clock(), wicks(), smoke(), paper(), ...pictures()];
 export async function games(): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return []; const { hx, hz } = ROOM, r = dice(910), things: THREE.Object3D[] = [];
   try {
