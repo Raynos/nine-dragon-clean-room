@@ -19,7 +19,7 @@ import { M16, type M16Beat } from '../../m16/beats';
 import { boy, bulb, cable, fighter, lamps, ridge, SEEN, siu } from '../../m16/evening';
 import { clash, DOOR, door, ledgeOf, MARKS as OUT } from '../../m16/ledge';
 import { count, goes, nine, windows } from '../../m16/nine';
-import { HERS, HIS, left, LIFT, lift, liftSolids, MARKS } from '../../m16/ridge';
+import { HERS, HIS, left, LIFT, lift, liftSolids, MARKS, upTo } from '../../m16/ridge';
 import { Sand, SAND, MARKS as IN } from '../../m16/sand';
 import { beach, shored, supper, wheel } from '../../m16/shore';
 import { plate } from '../../m16/signs';
@@ -90,7 +90,7 @@ function act(t: Tools): Act {
   const offer = { id: 'their windows', get at() { return where(); }, get reach() { return at() === 'night' ? 1.9 : 3; }, get word() { return !beat() ? 'Go after the lift' : at() === 'night' ? 'Stand beside her' : 'Go on: Their Windows'; }, press: () => { void o.covered?.(() => { plays(t, it); }); } };
   return {
     says: () => (it.beats ? (SEEN.empty ? 'Hook on to the great cable. It is the only way off' : null) : !beat() ? 'Climb on to the roofs by the travel stop, after the lift' : at() === 'night' ? null : at() === 'ridge' ? 'Go back up to the kite ridge' : 'Go back to the steel door over the Hanging Village'),
-    offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : where()),
+    offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at() === 'ridge' ? upTo(o.game.hero.pos, where()) : where()),
     tick() {
       const { hero } = o.game, w = at(); if (Math.min(off(hero.pos, 'ridge'), off(hero.pos, 'ledge')) < MAKES) void makes(it); shows(t, it); if (after(beat(), 'siu')) ridgeLamps(false);
       // (she stands there before he comes, and the tower has its evening's windows for whoever looks from up here; near by it is the city's own)

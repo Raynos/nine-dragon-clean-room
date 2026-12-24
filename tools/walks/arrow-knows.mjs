@@ -54,4 +54,13 @@ const lost = ['lost', 600, async (w) => {
     w.say(`   after 1.2 s: ${soon.none ? 'none' : `${xyz(soon.to)}, ${soon.straight.toFixed(0)} m off${soon.good ? '' : ', no way there on the floors'}`}`); if (!w.check(`${quest}, lost at ${x}, ${y}, ${z}: the arrow shows a corner that the floors know`, s.good === true, s.none ? 'no arrow' : `after ${(1.2 + n / 2).toFixed(1)} s, ${xyz(s.to)}`)) continue; await follows(w, quest, `${quest}, lost at ${x}, ${y}, ${z}`, s.at);
   }
 }];
-export default [['the page', 120, async (w) => { await w.open('?city=city'); }], ...['m14', 'm15', 'm16', 'm17', 'm18', 'm19', 'm20'].map(part), lost];
+/** mission 1, between the two cars over the city: the arrow showed the new player the way round by the Night Market, 370 m, with the brake 2 m from him */
+const over = ['gap', 200, async (w) => {
+  if (!(await w.open('?city=city&new=1'))) return; await w.p.evaluate(() => { const { at } = window.one.visit.file.mine.live.get('beat'); at.m1 = 'gap'; at['m1 amid'] = 'yes'; }); if (!(await w.open('?city=city'))) return; await w.wait(4000);
+  const looks = () => w.p.evaluate(() => { const o = window.one, p = o.game.hero.pos, to = o.playing?.to, r = o.mmo.roads[0]; return { beat: o.visit.file.mine.live.get('beat').at.m1, p: { ...p }, to: to && { ...to }, at: r && { ...r.at }, long: r?.long, off: to && Math.hypot(p.x - to.x, p.y - to.y, p.z - to.z) }; });
+  for (const where of ['at the gap', 'on the other car']) {
+    if (where !== 'at the gap') { const { to } = await looks(); if (!to) return; await w.put([to.x - 1.2, to.y, to.z - 1.2], 0, 1500); } const s = await looks();
+    w.check(`mission 1, ${where}: the arrow points straight at what he is sent to`, s.beat === 'gap' && !!s.to && !!s.at && Math.hypot(s.at.x - s.to.x, s.at.y - s.to.y, s.at.z - s.to.z) < 0.5 && Math.abs(s.long - s.off) < 1.5, JSON.stringify(s));
+  }
+}];
+export default [['the page', 120, async (w) => { await w.open('?city=city'); }], ...['m14', 'm15', 'm16', 'm17', 'm18', 'm19', 'm20'].map(part), lost, over];

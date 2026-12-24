@@ -9,6 +9,7 @@ import { CLIMBS } from '../../src/zone/open/road';
 import { CARDS, whose } from '../../src/zone/city/district';
 import { Mmo } from '../../src/mmo/state';
 import part from '../../src/zone/open/road';
+import { MARKS, upTo } from '../../src/one/m16/ridge';
 import { Wide, WIDE } from '../../src/ways/wide';
 import { all, follows, gap, nav, spot, ways } from './follows';
 
@@ -68,7 +69,7 @@ async function runs(from: V3, goal: V3, secs: number) {
   const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: M8 } } } as never))!; let at: V3 | null = null;
   // (he runs straight at the point, and stands when he is within a hand of it)
   for (let i = 0; i < 60 * secs; i++) { round.tick(hero.pos); run.tick!(1 / 60); at = mmo.roads[0]?.at ?? null; if (!at || i < 60 || gap(hero.pos, at) < 0.3) continue; const k = Math.min(1, 0.1 / gap(hero.pos, at)), to = { x: hero.pos.x + (at.x - hero.pos.x) * k, y: hero.pos.y + (at.y - hero.pos.y) * k, z: hero.pos.z + (at.z - hero.pos.z) * k }, on = all.nearest(to, 0.8); if (on) hero.pos = { ...to, y: on.y }; }
-  return { pos: hero.pos, at: at! };
+  return { pos: hero.pos, at: at!, long: mmo.roads[0]?.long ?? 0 };
 }
 type V3 = { x: number; y: number; z: number };
 it.each([[-99.9, 186.6, -117.5], [-99.5, 186.5, -117.8]])('leads up a stair that folds back, from %f, %f, %f', async (x, y, z) => { const r = await runs({ x, y, z }, { x: 173.5, y: 192, z: 61.9 }, 45); expect(r.pos.y, JSON.stringify(r)).toBeGreaterThan(205); }, 60_000);
@@ -76,6 +77,12 @@ it.each([[-105.6, 152.1, -26.5], [-85.1, 120.6, -124.8]])('leads down to the nex
   const r = await runs({ x, y, z }, { x: -103.6, y: 110.05, z: -20.6 }, 9), on = all.nearest(r.at, 1)!; expect(on, JSON.stringify(r)).toBeTruthy(); expect(r.at.y).toBeLessThan(y - 1); expect(Math.hypot(r.at.x - x, r.at.z - z)).toBeLessThan(31);
   expect(all.trip(on, { x: -103.6, y: 110.05, z: -20.6 }, all.pieceAt({ x: -103.6, y: 110.05, z: -20.6 }, 4)!), JSON.stringify(r)).toBeTruthy();
 }, 60_000);
+it.each([['at the gap', [-8.9, 251.9, 25]], ['beside the brake', [6, 251.9, 21.3]]] as const)('points straight at the other car over the city in mission 1, %s', async (_, [x, y, z]) => {
+  const brake = { x: 7.2, y: 253.2, z: 22.5 }, r = await runs({ x, y, z }, brake, 2); expect(r.at).toEqual(brake); expect(r.long).toBeCloseTo(gap({ x, y, z }, brake), 1);
+});
+it.each([['the stair up the cliff', [159, 330, -103]], ['the landing where he hung', [171.6, 386.9, -107.7]], ['the travel stop', [172.5, 395.1, -163.5]]] as const)('leads under the iron to the roofs in mission 16, from %s', async (_, [x, y, z]) => {
+  const roof = MARKS.start!.at, under = upTo({ x, y, z }, roof); expect(gap(under, roof)).toBeGreaterThan(8); const r = await runs({ x, y, z }, under, 110); expect(gap(r.pos, under), JSON.stringify(r)).toBeLessThan(2.5); expect(upTo(r.pos, roof)).toBe(roof); expect(upTo({ ...roof }, roof)).toBe(roof);
+}, 90_000);
 it('is asked anew after a fall', async () => {
   const foot = { x: -167.5, y: 253.13, z: -54 }, it = await shown(foot); let top = it.for(3)!;
   for (let n = 0; n < 400 && it.hero.pos.y < 284; n++) { const p = it.hero.pos, d = gap(p, top) || 1, k = Math.min(1, 1.2 / d), on = all.nearest({ x: p.x + (top.x - p.x) * k, y: p.y + (top.y - p.y) * k, z: p.z + (top.z - p.z) * k }, 1.5); if (on) it.hero.pos = { ...on }; top = it.for(0.25)!; }
