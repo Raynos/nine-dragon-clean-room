@@ -8,15 +8,13 @@ const here = (w) => w.p.evaluate(([a, b, c]) => { const { x, y, z } = window.one
 /** in the house's own metres: [x, z, y] */
 async function goes(w, what, way, near = .7) { for (const [x, z, y = 0] of way) { await w.e.walk(O[0] + x, O[2] + z, near, 24, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > near + .8 || Math.abs(q.y - y) > .6) { w.check(what, false, `on the way to ${x}, ${z}, y ${y}: ${JSON.stringify(q)}`); return false; } } w.check(what, true, JSON.stringify(await here(w))); return true; }
 const use = async (w, what, hold = 0) => { const v = await w.until((q) => q.use, 4); if (!w.check(what, !!v.use, w.text(v))) return false; if (hold) { await w.e.free(); await w.e.hold('KeyE', true); await w.wait(hold); await w.e.hold('KeyE', false); } else await w.key('KeyE'); await w.wait(900); return true; };
-/** what is on offer round him, and who keeps it from him */
-const near = (w) => w.p.evaluate(() => { const { playing, game } = window.one, h = game.hero.pos, d = (p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); return JSON.stringify({ calm: playing.calm, inner: playing.inner?.id, offers: (playing.all ?? []).flatMap((x) => x.offers.filter((o) => d(o.at) < 9).map((o) => `${x.part.id} ${o.id} ${d(o.at).toFixed(1)}`)), awake: game.fight.foes.filter((f) => f.alive && f.awake).map((f) => `${f.name} ${f.den} ${d(f.pos).toFixed(0)} m ${f.st}`) }); });
 const gang = async (w, id, x, y, z) => { await whole(w, 17); await w.gang(`golden-carp.${id}`, at(x, y, z), w.NORTH, { men: 4, pays: false, most: 110 }); };
 export default [
   ['way in', 200, async (w) => {
-    await w.open(); await w.put(at(-24.4, -9.47, -47.9), w.EAST, 1000);
-    // (twice he stepped out from here where no floor was yet, and fell: how long does the house's landing take to come, and does the village's own floor hold him till then?)
-    const under = () => w.p.evaluate(([x, y, z]) => { const { fight } = window.one.game, h = (fight.phys ?? fight.place.phys).cast(x, y + 1, z, 0, -1, 0, 6); return h ? +(y + 1 - h.t).toFixed(2) : null; }, at(-20.4, -9.47, -47.9)); const from = Date.now(); let floor = await under(); while (floor === null && Date.now() - from < 90_000) { await w.wait(500); floor = await under(); }
-    w.say(`    the landing's floor: ${floor}, after ${((Date.now() - from) / 1000).toFixed(0)} s by the wall clock; he is at ${JSON.stringify(await here(w))}`); if (!w.check('the landing of the house is there', floor !== null)) return;
+    await w.open(); // (set down by the script before any ground is there he falls, as nobody does who walks or travels: so once to fetch it, and again when it has come)
+    const start = at(-24.4, -9.47, -47.9), under = ([x, y, z]) => w.p.evaluate(([a, b, c]) => { const { fight } = window.one.game, h = (fight.phys ?? fight.place.phys).cast(a, b + 1, c, 0, -1, 0, 3); return h ? +(b + 1 - h.t).toFixed(2) : null; }, [x, y, z]), from = Date.now();
+    const comes = async (what, p) => { let y = null; while ((y = await under(p)) === null && Date.now() - from < 90_000) { await w.put(start, w.EAST, 500); } return w.check(what, y !== null, `${y}, after ${((Date.now() - from) / 1000).toFixed(0)} s by the wall clock`); };
+    if (!await comes('the village\'s gallery is there', start) || !await comes('and the landing of the house beside it', at(-20.4, -9.47, -47.9))) return; await w.put(start, w.EAST, 1500);
     if (!await goes(w, 'from the village\'s gallery up along the cliff to the gate', [[-20, -47.9, -9.47], [-20, -46.6, -9.27], [-20, -33, 0], [-20, -10], [-20, 14], [-4, 15.6], [0, 15.6]])) return;
     await goes(w, 'and back to the village', [[-20, 15], [-20, -10], [-20, -33], [-20, -46.6, -9.27], [-20, -47.9, -9.47], [-24, -47.9, -9.47]]);
   }],
@@ -40,7 +38,7 @@ export default [
     if (!await goes(w, 'up the front stair on to the gaming floor', [[.9, 18], [-9.9, 18, UP], [-9.5, 13.6, UP], [-9.5, 10.4, UP]])) return;
     if (!await goes(w, 'by the private rooms into the counting room', [[-5.8, 4.4, UP], [-2.4, -1.4, UP], [0, -7, UP], [0, -9.4, UP], [0, -17.4, UP], [6, -20, UP]])) return;
     if (!await goes(w, 'by the balcony up to the cable deck, and round it', [[8.9, -29, UP], [8.9, -32.6, UP], [5.6, -32.6, UP], [-3.6, -32.6, ROOF], [-3.6, -28, ROOF], [-6, -16, ROOF], [-6, 6, ROOF], [6, 9, ROOF], [7.4, -14, ROOF]])) return;
-    await w.put(at(-7.6, ROOF, 8.4), w.WEST, 1200); { const v = await w.until((q) => q.use, 6); if (!v.use) w.say('   ', await near(w)); } if (!await use(w, 'a cable can be let go', 1900)) return;
+    await w.put(at(-7.6, ROOF, 8.4), w.WEST, 1200); { /* (what has to be held is offered as a prompt) */ const asks = () => w.p.evaluate(() => { const p = window.one.playing?.prompt; return p?.hold ? p.text : null; }); let is = null; for (let i = 0; i < 40 && !(is = await asks()); i++) await w.wait(200); if (!w.check('a cable can be let go', is === 'Let the cable go', `${is}, ${w.text(await w.is())}`)) return; await w.e.free(); await w.e.hold('KeyE', true); await w.wait(1900); await w.e.hold('KeyE', false); }
     let most = 0; for (let i = 0; i < 40; i++) { most = Math.max(most, Math.abs(await w.p.evaluate(() => { const c = window.one.game.camera, e = c.matrixWorld.elements; return Math.asin(Math.max(-1, Math.min(1, e[1]))); }))); await w.wait(120); } w.check('and the house swings', most > .015, `the picture leans ${most.toFixed(3)}`);
   }],
   ['window', 90, async (w) => {
@@ -50,7 +48,7 @@ export default [
   }],
   ['lodging', 260, async (w) => { await gang(w, 'lodging', .4, DOWN, -4); }],
   ['bowl', 120, async (w) => {
-    await w.put(at(7.6, 0, -18), w.NORTH, 1500); await w.e.walk(O[0] + 7, O[2] - 20, .5, 10, { flat: true }); const v = await w.until((q) => q.use, 4); w.say('   at the pass:', w.text(v)); if (!w.check('the bowl is to be had, once the three gangs are paid', !!v.use, await near(w))) return; await w.key('KeyE'); await w.wait(1500); await w.put(at(-2.6, DOWN, 6.4), w.WEST, 1500); await w.e.walk(O[0] - 4.3, O[2] + 7.1, .5, 10, { flat: true }); await use(w, 'the stoker takes it');
+    await w.put(at(7.6, 0, -18), w.NORTH, 1500); await w.e.walk(O[0] + 7, O[2] - 20, .5, 10, { flat: true }); const v = await w.until((q) => q.use, 4); w.say('   at the pass:', w.text(v)); if (!w.check('the bowl is to be had, once the three gangs are paid', !!v.use, w.text(v))) return; await w.key('KeyE'); await w.wait(1500); await w.put(at(-2.6, DOWN, 6.4), w.WEST, 1500); await w.e.walk(O[0] - 4.3, O[2] + 7.1, .5, 10, { flat: true }); await use(w, 'the stoker takes it');
   }],
   ['kwok', 620, async (w) => { await whole(w, 17); await bout('Kwok', 'kwok', 'golden-carp/stop')(w); }],
   ['again', 90, async (w) => { await w.put(at(0, 0, 9.6), w.SOUTH, 2500); await w.again('in the dining hall'); }],
