@@ -10,7 +10,7 @@ import { Set4 } from '../../../look/hall/build';
 import { comesTo } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
 import { as } from '../../../zone/stories/as';
-import { Beats, type BeatPart } from '../../../zone/stories/beats';
+import { Beats, type BeatPart, type Still, type Waits } from '../../../zone/stories/beats';
 import { Inside } from '../../../zone/stories/inside';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { finishes, ticks } from '../../../zone/stories/ticks';
@@ -89,9 +89,10 @@ function plays(t: Tools, it: Here): void {
 
 function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], row = (): Row => rowOf(beat());
-  const goes = (): void => { void (o.covered?.(() => { plays(t, it); }) ?? plays(t, it)); }, offer = { id: 'the gate', get at() { return waits(row()); }, reach: 2.4, get word() { return row().place === 'foundry' ? 'Go in to Master Lo' : 'Go on: The Gate'; }, press: goes };
+  const goes = (): void => { void (o.covered?.(() => { plays(t, it); }) ?? plays(t, it)); }, offer = { id: 'the gate', get at() { return waits(row()); }, reach: 2.4, get word() { return row().place === 'foundry' ? 'Go in to Master Lo' : 'Go on: The Gate'; }, press: goes }, still = (): Still | null => (it.beats?.playing as Partial<Waits> | undefined)?.still ?? null;
   return {
-    says: () => { if (it.beats) return null; const b = row(); return b.place === 'hall' ? 'Go up the Foundry\u2019s street to Master Lo\u2019s small door' : b.place === 'foundry' ? 'Go back to Master Lo\u2019s small door, in the hall before the gate' : 'Go back to the hall before the Foundry\u2019s gate'; },
+    says: () => { if (it.beats) return still()?.text ?? null; const b = row(); return b.place === 'hall' ? 'Go up the Foundry\u2019s street to Master Lo\u2019s small door' : b.place === 'foundry' ? 'Go back to Master Lo\u2019s small door, in the hall before the gate' : 'Go back to the hall before the Foundry\u2019s gate'; },
+    count: () => still(),
     offers: () => (it.beats || row().place === 'hall' ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : waits(row())),
     tick() {
       const { pos, dead } = o.game.hero, b = row(); if (far(pos, waits(b)) < MAKES) void makes(t, it).then(() => fills(t, it)); it.shut.tick(); if (it.beats || !o.calm || dead) return;
