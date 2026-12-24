@@ -86,6 +86,8 @@ export function hall(s: Shape): Solid[] {
   });
   const put = (x0: number, x1: number, y1: number, z0: number, z1: number, y0 = 0): void => { all.push({ ...inHall((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, rot: boxTurn(HALL.turn), tone: 'floor' }); }, o = RING.half + .32;
   put(RING.x - o, RING.x + o, RING.up, RING.z - o, RING.z + o); put(RING.x - o - .55, RING.x - o, .15, RING.z - .7, RING.z + .7); put(HALL.x0, HALL.x0 + .52, 1.8, -2, 1.8); put(HALL.x0 + .72, HALL.x0 + 1.1, .47, -1.5, 1.9); put(-5.2, -3.2, .45, 1.73, 2.07);
+  // (the bars of its windows: open, they let the lens out over the drop, and in a fight it looked in through them)
+  for (const w of HALL.windows) put(w - .8, w + .8, 3.6, HALL.z1 - .05, HALL.z1 + .1, 1.9);
   return all;
 }
 
