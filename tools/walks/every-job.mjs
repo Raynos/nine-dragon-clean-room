@@ -1,6 +1,6 @@
 // Is every contract of the open streets paid? One after another is made his by script, as if he had just taken it, and he is set down where it is done; what is to be pressed, carried, asked, run and
 // fought he does by keys. (The ways between are not walked here: he is set down at the other end of an errand too. The board that hands them out is in the districts' own walks.)
-// The list is every-job.json, written by tools/zone/jobs-list.mjs. A part for each district by its number, and those fights apart: d13 its errands, f13 its fights.
+// The list is every-job.json, written by tools/zone/jobs-list.mjs. A part for each district by its number, and those fights apart: d13 its errands, f13 its fights, f13a and f13b the fights of half its streets each.
 //
 //   node tools/walk-there.mjs every-job main d13,f13
 import { readFileSync } from 'node:fs';
@@ -23,9 +23,10 @@ async function errand(w, job, had) {
   /* he stands in the middle of his street, and the thief comes by */ if (job.kind === 'thief') { const until = Date.now() + 150_000; while (Date.now() < until) { const v = await w.until((q) => q.use === 'Stop him', 5); if (v.use === 'Stop him') { await w.key('KeyE'); if (await did(w, had, 3)) return ''; } } return 'nobody he could stop'; }
   if (!(await at(w, job.points[0]))) return 'nothing to press'; await w.key('KeyE'); await w.wait(2500); for (let i = 0; i < 8 && !(await did(w, had, 1)); i++) { await w.e.fight(60); await w.wait(1500); } return '';
 }
-const part = (nr, fights) => async (w) => {
+const part = (nr, fights, half = null) => async (w) => {
   const last = new Map(); /* (whoever is set down within ten seconds of opening the page, and again and again, finds the gangs of that ground gone: src/foes/dens.ts, `breathes`) */ if (fights) await w.wait(13_000);
-  for (const s of LIST.filter((q) => q.nr === nr)) {
+  const mine = LIST.filter((q) => q.nr === nr && q.jobs.some((j) => (j.kind === 'fight') === fights)), middle = Math.ceil(mine.length / 2);
+  for (const s of half === null ? mine : half ? mine.slice(middle) : mine.slice(0, middle)) {
     const jobs = s.jobs.filter((j) => (j.kind === 'fight') === fights); if (!jobs.length) continue; w.say(`   ${s.street}`);
     /* (nobody travels while somebody is after him: he is set down in the square first) */ await w.put([1.2, 250.08, 87.6], w.NORTH, 1500); if (s.stop) await w.arrives(s.stop); else { const p = jobs[0].points?.[0]; if (p) await w.put(p, 0, 5000); }
     for (const job of jobs) {
@@ -40,4 +41,5 @@ const part = (nr, fights) => async (w) => {
   }
 };
 const NRS = [...new Set(LIST.map((s) => s.nr))];
-export default [['stands', 60, (w) => w.arrives('dragon-gate/stop')], ...NRS.map((n) => [`d${n}`, 900, part(n, false)]), ...NRS.map((n) => [`f${n}`, 1200, part(n, true)])];
+export default [['stands', 60, (w) => w.arrives('dragon-gate/stop')], ...NRS.map((n) => [`d${n}`, 900, part(n, false)]), ...NRS.map((n) => [`f${n}`, 1200, part(n, true)]),
+  /* half of a district's streets each: a walk ends after 25 minutes */ ...NRS.flatMap((n) => [0, 1].map((h) => [`f${n}${'ab'[h]}`, 1200, part(n, true, h)]))];
