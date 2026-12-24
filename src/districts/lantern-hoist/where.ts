@@ -3,7 +3,7 @@
 type XZ = readonly [x: number, z: number];
 
 /** One word opens it: the card and the opening in the terrace's railing (../lantern-terrace/plan.ts). It stays shut until it is ridden and walked by keys both ways (tools/walks/lantern-hoist.mjs) */
-export const STANDS: boolean = false;
+export const STANDS: boolean = true;
 export const Y = 164, LOW = Y + .02, /** the terrace's paving */ TOP = 250.1, HIGH = TOP + .02;
 /** the middle of the cage's floor at its two stops */ export const FOOT = { x: -49.2, y: LOW, z: 155.3 } as const, HEAD = { x: -49.2, y: HIGH, z: 155.3 } as const;
 /** the cage: half its width, its height, how high over its floor the rope holds it; m/s with him in it, and empty */ export const CAGE = { half: 1.6, high: 2.7, cable: 3.5, pace: 7, empty: 20 } as const;

@@ -1,6 +1,6 @@
 // The round tower's upper galleries by keys, for somebody of level 11: from the scrap yard's gallery up the stair to all four of them; the lamplighter's job from taking it to its pay; what is hidden; before each
 // barred gate; a leap over the rail, down past the swinging line, and he lives; all the way down the stair again; and the page opened again up there.
-export const save = 'after-mission-6', as = { level: 11, coins: 600 }, opens = ['round-tower'], reads = [['src/districts/round-tower/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
+export const save = 'after-mission-6', as = { level: 11, coins: 600 };
 const RAD = Math.PI / 180, at = (deg, r) => [-126 + Math.sin(deg * RAD) * r, 122 + Math.cos(deg * RAD) * r];
 /** the stair's flights (src/districts/tower-rail.ts): from which height and corner to which */ const FLIGHTS = [[82, 255, 100, 150], [100, 105, 120, -15], [120, 300, 142, 180], [142, 135, 164, 15]];
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2) }; }), heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });

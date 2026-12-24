@@ -3,7 +3,7 @@
 import type { Vec } from '../../core/hook';
 import { TOWER } from '../tower-rail';
 
-/** One word opens it. It stays shut until it is walked by keys (tools/walks/round-tower.mjs) */ export const STANDS: boolean = false;
+/** One word opens it. It stays shut until it is walked by keys (tools/walks/round-tower.mjs) */ export const STANDS: boolean = true;
 export const Y = 100;
 /** a place on a gallery: so many degrees round, so far from the middle; the floor goes from 20.7 to the shops at 24.8 */
 export const on = (deg: number, r: number, y: number): Vec => { const a = deg * Math.PI / 180; return { x: TOWER.x + Math.sin(a) * r, y, z: TOWER.z + Math.cos(a) * r }; };

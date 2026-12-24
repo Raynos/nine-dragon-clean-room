@@ -1,7 +1,6 @@
 // The hoist to the lanterns by keys: from the round tower's last gallery through the arch and over its bridge, into the cage, 86 m up, out on the boards to the Lantern Terrace; and all the way back down to the
 // gallery; the find on the platform; a leap over the rail of the boards; and the page opened again on the platform.
-export const save = 'after-mission-6', as = { level: 11, coins: 600 }, opens = ['round-tower', 'lantern-hoist'];
-export const reads = [['src/districts/round-tower/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true'], ['src/districts/lantern-hoist/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
+export const save = 'after-mission-6', as = { level: 11, coins: 600 };
 const RAD = Math.PI / 180, LOW = 164.02, HIGH = 250.12, X = -49.2, Z = 155.3, MID = 155.4, ring = (deg, r) => [-126 + Math.sin(deg * RAD) * r, 122 + Math.cos(deg * RAD) * r], over = (x, z) => { const a = -22 * RAD; return [-73.9 + Math.cos(a) * x + Math.sin(a) * z, 143.5 - Math.sin(a) * x + Math.cos(a) * z]; };
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2) }; });
 async function goes(w, what, way, y) { for (const [x, z, near = .8] of way) { await w.e.walk(x, z, near, 22, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > 2 || Math.abs(q.y - y) > .8) return w.check(what, false, `on the way to ${x.toFixed(1)}, ${z.toFixed(1)}: ${JSON.stringify(q)}`); } return w.check(what, true, JSON.stringify(await here(w))); }
