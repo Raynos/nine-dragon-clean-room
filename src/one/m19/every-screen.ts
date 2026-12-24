@@ -8,7 +8,7 @@ import type { Vec } from '../../core/hook';
 import { clamp } from '../../core/rng';
 import { once } from '../m2/talks';
 
-import { Hers } from '../m18/her';
+import { bodyOf, Hers } from '../m18/her';
 import type { Goes } from '../plain';
 import { shot } from '../standing';
 import { ELSEWHERE, hallOf, seatY, STAGE } from './stage19';
@@ -21,7 +21,7 @@ export const C5 = {
 /** which picture it is at `t`, and how far into it (s) */
 export const c5At = (t: number): { n: number; k: number } => { const n = Math.min(C5.ends.length - 1, C5.ends.filter((e) => e <= t).length); return { n: n + 1, k: t - (n ? C5.ends[n - 1]! : 0) }; };
 /** her body, for both beats: she stays where the film left her */
-export const herIn = once((game: Game) => new Hers(game, HER, TO_HIM));
+const made = once((game: Game) => new Hers(game, HER, TO_HIM)), herIn = (game: Game): Hers => { const her = made(game), b = bodyOf(game); game.extras.add(her); if (b) b.group.visible = true; return her; };
 
 export const everyScreen: Beat = ({ game }) => {
   const h = hallOf(game), her = herIn(game), { shing } = h, heard = new Set<string>(); let t = 0, out = false, was = 0, word: (() => void) | null = null;
@@ -68,7 +68,7 @@ export const afterIt: Beat = ({ game }) => {
       t += dt; if (t > AFTER.runs && h.mood !== 'run') { h.mood = 'run'; h.ran = 0; game.sound('grille', V(0, 3, STAGE.doors)); } if (t > AFTER.goes && t - dt <= AFTER.goes) { her.looks = null; her.goes([V(2.6, 0, 1.7), V(4.6, 0, -0.6), V(LIFT.x - 0.6, 0, LIFT.z)], PI / 2, 1.5); } if (!gone && t > AFTER.goes + 1 && !her.walking) { gone = true; her.put(V(0, -40, 0), 0); game.sound('lift', at); }
       if (h.shing.st.down) h.shing.st.down.t += dt; return up ? 'done' : 'on';
     },
-    stop() { her.looks = null; },
+    stop() { her.stop(); },
   };
   return playing;
 };

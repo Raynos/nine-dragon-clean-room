@@ -70,10 +70,10 @@ function builds(s: Set4): THREE.Object3D[] {
   // a grille on every landing, and behind it the show
   const grille = (x: number, y: number, z: number, side: 'x' | 'z', way: 1 | -1): void => {
     const w = 0.75, h = 0.5, q = (u: number, v: number, o: number): V3 => (side === 'x' ? [x + way * o, y + v, z + u] : [x + u, y + v, z + way * o]), box = (u0: number, u1: number, v0: number, v1: number, o0: number, o1: number, p: Paint): void => { const a = q(u0, v0, o0), c = q(u1, v1, o1); shape.box([Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.min(a[2], c[2])], [Math.max(a[0], c[0]), Math.max(a[1], c[1]), Math.max(a[2], c[2])], p); };
-    box(-w, w, -h, h, 0, 0.02, SHOW); for (let u = -w; u <= w + 0.01; u += 0.15) box(u - 0.015, u + 0.015, -h, h, 0.03, 0.06, P.iron); box(-w - 0.08, w + 0.08, h, h + 0.08, 0, 0.09, P.iron); box(-w - 0.08, w + 0.08, -h - 0.08, -h, 0, 0.09, P.iron); const l = q(0, 0, 0.75); s.lamp(l, [0.5, 0.75, 1], 30, 10);
+    box(-w, w, -h, h, 0, 0.02, SHOW); for (let u = -w; u <= w + 0.01; u += 0.15) box(u - 0.015, u + 0.015, -h, h, 0.03, 0.06, P.iron); box(-w - 0.08, w + 0.08, h, h + 0.08, 0, 0.09, P.iron); box(-w - 0.08, w + 0.08, -h - 0.08, -h, 0, 0.09, P.iron); const l = q(0, 0, 1.5); s.lamp(l, [0.5, 0.75, 1], 9, 10);
   };
   grille(-f.x, 11.2, -24.7, 'x', 1); grille(-f.x, 19.8, -24.4, 'x', 1); grille(-2.4, 28.3, f.z0, 'z', 1); grille(f.x, 32.3, -25.6, 'x', -1);
-  for (const [x, y, z, p] of [[-2.5, 4.3, -2.5, 26], [2.5, 4.3, -10.5, 26], [-2.5, 4.3, -18.5, 26], [3.2, 7.6, -22.7, 24], [0.4, 15.2, -22.6, 24], [3.2, 21, -29, 24], [-2.8, 24.6, -23, 22], [hatch.x, 33.4, -23.2, 40]] as const) s.lamp([x, y, z], [1, 0.62, 0.3], p, 10);
+  for (const [x, y, z, p] of [[-2.5, 4.3, -2.5, 26], [2.5, 4.3, -10.5, 26], [-2.5, 4.3, -18.5, 26], [3.2, 7.6, -22.7, 34], [-2.9, 4.4, -26.4, 30], [0.4, 15.2, -22.6, 24], [3.2, 21, -29, 24], [-2.8, 24.6, -23, 22], [hatch.x, 33.4, -23.2, 40]] as const) s.lamp([x, y, z], [1, 0.62, 0.3], p, 10);
   // the hatch, for the fountain in the show
   shape.box([hatch.x - 0.75, hatch.y, f.z1 - 0.1], [hatch.x + 0.75, hatch.y + 2.1, f.z1], P.red, { bevel: 0.02 }); shape.tube([[hatch.x, hatch.y + 1.1, f.z1 - 0.14], [hatch.x, hatch.y + 1.1, f.z1 - 0.2]], 0.24, P.brass, 20, true); return [];
 }
