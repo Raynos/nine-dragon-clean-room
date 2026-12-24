@@ -1,11 +1,12 @@
 // What stands on the low road's western half. The ground, the tower's wall and the pillars are the city's own; what is ours is made out of this list (../quarter.ts): slabs, lamps along the tower's
-// wall, four stalls with their backs to it, and at both ends a rack of lent lanterns.
+// wall, four stalls with their backs to it, at both ends a rack of lent lanterns, and those who make them (makers.ts).
 // The slabs lie 2 cm over the city's ground: a district's lamps light only what the district itself has laid.
 import type { Solid } from '../../core/place';
 import type { Block } from '../../look/kit/block';
 import { lanterns } from '../../look/doors/fronts';
 import type { Paint } from '../../look/parts/shape';
 import { at, type Piece, type Quarter } from '../quarter';
+import { makers, solids } from './makers';
 import { RACKS, STALLS, WAY, Y, atWall } from './where';
 
 const WOOD: Paint = { scan: 'wood-dark', tint: [.62, .44, .3], grime: .6, wet: .3 }, RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .7, grime: .6 };
@@ -26,7 +27,7 @@ const rackSolids = (): Solid[] => RACKS.map(([[ax, az], [bx, bz]]) => { const t 
 
 export const QUARTER: Quarter = {
   plan: { id: 'low-road', seed: 641, bare: true, way: WAY.map(([x, z]) => ({ at: [x, Y, z], free: 2 })), yard: 4, fronts: [] }, y: Y,
-  ground: [slabs(-41, -14, 45, 57), slabs(-14, 28, 51, 62), slabs(-19, -3.6, 62, 70), slabs(15.4, 27.4, 62, 70.6), slabs(28, 50, 50, 57.8), slabs(50, 72, 50, 57.4), slabs(66, 91, 57.4, 63), slabs(77.6, 104, 53.6, 57.4), slabs(92.6, 104, 44, 53.6)],
+  ground: [slabs(-41, -14, 45, 57), slabs(-14, 28, 51, 62), slabs(-19, -3.6, 62, 70), slabs(15.4, 27.4, 62, 70.6), slabs(28, 50, 50, 57.8), slabs(50, 72, 50, 57.4), slabs(57.4, 69, 43.6, 50), slabs(31, 39.6, 43, 50), slabs(66, 91, 57.4, 63), slabs(77.6, 104, 53.6, 57.4), slabs(92.6, 104, 44, 53.6)],
   rails: [], ends: [],
   // (along the tower's wall, and where the wall turns away from the road on the pillars' side)
   lamps: [wall(-41, .5), wall(-29, .5), wall(-10.8, .5), wall(6.2, .5), wall(20, .5), wall(33, .5), [40.4, 56.9, 180], [52, 50.8, 0], [66.6, 56.9, 60], [76.4, 62.6, 180], [86, 54, 0], [97, 57, 180], [101.6, 44.8, 0], [16, 69.6, 135]],
@@ -36,5 +37,5 @@ export const QUARTER: Quarter = {
     ['crates', 26.4, 69.4, 210, 42], ['crates', 25.6, 69.9, 170, 44], ['carton', 17, 70, 30, 10], ['cart', 43.4, 53.2, 96, 46], ['pot', -37.4, 50.7, 0, 48], ['pot', 94, 48.6, 0, 52], ['carton', 80.4, 53.9, 12, 15],
   ],
   benches: [[...wall(16, .8)], [-10.6, 60.6, 90], [87.6, 54.4, 0]], things: [['tea-counter', ...wall(24, 1.1)], ['jute-sack', 27, 68.4, 20], ['loading-basket', 41, 56.4, 180], ['hamper', ...wall(-17.6, .9)]],
-  more: racks, also: rackSolids,
+  more: (b) => { racks(b); makers(b); }, also: () => [...rackSolids(), ...solids()],
 };
