@@ -46,7 +46,9 @@ export class HourLight {
     const s = this.sun, c = s.shadow.camera; s.castShadow = shadow > 0; s.shadow.mapSize.setScalar(shadow || 1); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 420 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; s.shadow.autoUpdate = false; (s.shadow as N).filterNode = softShade(shadow > 1024);
     const far: N = shadow ? smoothstep(NEAR * 0.72, NEAR * 0.92, length(positionWorld.sub(this.eye))) : 1;
     // (the colour is asked once a face, so the grid's answer rides in it)
-    (s as N).colorNode = Fn(() => this.colour.mul(mix(1, light.grids.air(positionWorld).sun, far.mul ? far.mul(this.wide) : far)))();
+    // The map holds what is drawn near him. A tower 100 m to the west isn't in it, and the evening sun, 6 degrees high, shone through it and burnt the floors behind it white: so near him too it is dark where the coarse
+    // grid sees no sun at all. (Its cells are 5 m wide, so it says nothing about edges: those stay the map's. A room with a sun of its own asks the map alone)
+    (s as N).colorNode = Fn(() => { const seen: N = light.grids.air(positionWorld).sun; return this.colour.mul(mix(mix(1, smoothstep(0.03, 0.25, seen), this.wide), seen, far.mul ? far.mul(this.wide) : far)); })();
     scene.add(s, s.target);
     (scene as N).backgroundNode = this.sky(); this.set(20);
   }
