@@ -9,7 +9,7 @@ const FREE = [['Red Door\'s edge at 192', 167.3, 192, 60.4, 157.4, 70.3], ['Red 
 const now = (w) => w.p.evaluate(() => { const o = window.one; return { step: o.visit.quests.step('m2')?.id ?? null, rolls: typeof o.game.moves === 'function', roams: o.game.hero.roams }; });
 export default [
   ['in a step', 900, async (w) => {
-    if (!(await w.arrives('station-road/stop'))) return;
+    if (!(await w.arrives('red-door/stop'))) return;
     await w.p.evaluate(() => { const { quests: q } = window.one.visit, all = q.book.get('m2').steps.map((x) => x.id); if (!q.done('m1')) q.save.over.push({ id: 'm1', how: 'done' }); delete q.save.on.m1; q.save.over = q.save.over.filter((x) => x.id !== 'm2'); q.save.past.m2 = all.slice(0, all.indexOf('train')); q.save.on.m2 = 'train'; });
     for (const row of STEP) { await w.put([187, 285.05, -5.6], w.SOUTH, 1500); let v = await now(w); for (let i = 0; i < 60 && !v.rolls; i++) { await w.wait(500); v = await now(w); } if (!w.check(`${row[0]}: the step is on, the train rolls, and he is free`, v.step === 'train' && v.rolls && v.roams, JSON.stringify(v))) return; await leaps(w, row); }
   }],
