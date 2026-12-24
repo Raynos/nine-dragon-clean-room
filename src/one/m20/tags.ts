@@ -6,12 +6,24 @@ import type { Game } from '../../../pages/one/types';
 import type { Action } from '../../core/input';
 import type { Vec } from '../../core/hook';
 import { keyName } from '../../core/keys';
+import { settings } from '../../ui/settings';
+import { thumbLayout } from '../../ui/thumbs';
 import './tags.css';
 
 export interface Tag { readonly id: string; readonly text: string; at(): Vec; /** its own key (KeyboardEvent.code) */ readonly key?: string; /** and the deed that holds it: without a key of its own wherever he looks, with one only if he looks at it */ readonly act?: Action; /** what is written on that deed's button */ readonly says?: string }
 const ALL = new Set<Tags>();
 /** the ones that hang there now: for whoever plays it by keys in a walk */ export const tagsNow = (): string[] => [...ALL].flatMap((t) => t.tags.map((x) => x.id));
 /** so near to the middle of the picture he looks at it (as a part of its half) */ const LOOKS = 0.34;
+
+/** px: how tall one is, with air to the next */ const TALL = 66;
+/** Where the signs hang (their middles, px), each as near as can be to where its thing is, and never one over another: a finger that meant "Cut" lay on "Hold out a hand", and that is chosen once and for good.
+ *  `half`: half of how wide one is at most. On a phone they keep off the stick and the thumb's buttons as well */
+export function apart(at: readonly (readonly [number, number])[], half: number, w: number, h: number, phone: boolean): [number, number][] {
+  const wide = w > h, discs = phone ? Object.values(thumbLayout(w, h, { top: 0, right: 0, bottom: 0, left: 0 }, false).buttons).filter((d) => !!d) : [], l = phone && wide ? 160 + half : half, r = phone && wide ? Math.min(...discs.map((d) => d.x - d.r)) - half : w - half, top = 70, low = phone && !wide ? Math.min(...discs.map((d) => d.y - d.r)) - 36 : h - 96, x = (v: number): number => (l > r ? w / 2 : Math.min(r, Math.max(l, v))), y = (v: number): number => Math.min(low, Math.max(top, v));
+  const out = at.map(([a, b]): [number, number] => [x(a), y(b)]), meet = (a: readonly number[], b: readonly number[]): boolean => Math.abs(a[0]! - b[0]!) < 2 * half && Math.abs(a[1]! - b[1]!) < TALL; if (!(phone && out.length > 2) && !out.some((a, i) => out.some((b, k) => k > i && meet(a, b)))) return out;
+  // (two of them meet, or it is a phone and there are three: then all stand in one column in their own order, round the height they had. By height they changed places as the lens breathed)
+  const mid = y(out.reduce((n, a) => n + a[1], 0) / out.length), from = Math.max(top, Math.min(low - (out.length - 1) * TALL, mid - ((out.length - 1) * TALL) / 2)); out.forEach((a, n) => { a[1] = from + n * TALL; }); return out;
+}
 
 export class Tags {
   private readonly root: HTMLElement | null; private readonly els = new Map<string, HTMLButtonElement>(); private readonly down = new Set<string>(); private readonly v = new THREE.Vector3(); private near: string | null = null; private readonly off = new AbortController();
@@ -36,10 +48,13 @@ export class Tags {
   draw(full?: number): void {
     const { root, v, game: { camera } } = this; if (!root) return; const { innerWidth: w, innerHeight: h } = window; let best = LOOKS; this.near = null; const placed: [number, number][] = [];
     for (const t of this.tags) {
-      const p = t.at(), b = this.els.get(t.id)!; v.set(p.x, p.y, p.z).applyMatrix4(camera.matrixWorldInverse); const behind = v.z > -0.1; v.applyMatrix4(camera.projectionMatrix); let { x, y } = v; if (behind) { x = -x; y = -1; const l = Math.max(Math.abs(x), 1e-3); if (l > 1) x /= l; } const d = Math.hypot(x, y * 0.7); if (!behind && d < best) { best = d; this.near = t.id; }
-      const m = Math.min(130, w * 0.24); let X = Math.min(w - m, Math.max(m, ((x + 1) / 2) * w)), Y = Math.min(h - 96, Math.max(70, ((1 - y) / 2) * h)); /* (never one over another: a finger would hold both) */ for (const [a, c] of placed) if (Math.abs(a - X) < 2 * m - 8 && Math.abs(c - Y) < 58) Y = c + 60 > h - 40 ? c - 60 : c + 60; placed.push([X, Y]);
-      b.style.transform = `translate(-50%, -50%) translate(${X.toFixed(1)}px, ${Y.toFixed(1)}px)`; b.style.setProperty('--full', String(full !== undefined && this.holds(t.id) ? full : this.full.get(t.id)!)); b.classList.toggle('held', this.holds(t.id));
+      const p = t.at(); v.set(p.x, p.y, p.z).applyMatrix4(camera.matrixWorldInverse); const behind = v.z > -0.1; v.applyMatrix4(camera.projectionMatrix); let { x, y } = v; if (behind) { x = -x; y = -1; const l = Math.max(Math.abs(x), 1e-3); if (l > 1) x /= l; } const d = Math.hypot(x, y * 0.7); if (!behind && d < best) { best = d; this.near = t.id; }
+      placed.push([((x + 1) / 2) * w, ((1 - y) / 2) * h]);
     }
+    const phone = matchMedia('(pointer: coarse)').matches, /* (for a left hand the stick and the buttons have changed sides) */ turned = (at: readonly [number, number][]): [number, number][] => (phone && settings.left ? at.map(([x, y]) => [w - x, y]) : [...at]), where = turned(apart(turned(placed), Math.min(130, w * 0.24), w, h, phone)); this.tags.forEach((t, i) => {
+      const b = this.els.get(t.id)!, [X, Y] = where[i]!;
+      b.style.transform = `translate(-50%, -50%) translate(${X.toFixed(1)}px, ${Y.toFixed(1)}px)`; b.style.setProperty('--full', String(full !== undefined && this.holds(t.id) ? full : this.full.get(t.id)!)); b.classList.toggle('held', this.holds(t.id));
+    });
   }
   shows(yes: boolean): void { if (this.root) this.root.hidden = !yes; }
   stop(): void { ALL.delete(this); this.off.abort(); this.root?.remove(); this.down.clear(); }

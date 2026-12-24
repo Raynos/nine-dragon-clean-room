@@ -5,3 +5,4 @@
 /* (a narrow screen: under his name, the number alone) */ @media (max-width: 700px) { #fps { left: calc(12px + env(safe-area-inset-left, 0px)); top: calc(86px + env(safe-area-inset-top, 0px)); translate: none; } #fps span { display: none; } }
 /* (it lay over the first figure of the time that a meal still helps) */ @media (max-width: 700px) { body:has(#fps:not([hidden])) .mmo-buffs { margin-left: 13px; } }
 /* (and under it how many are beaten, "3 of 14", which stood on its lower edge) */ @media (max-width: 700px) { body:where(:has(#fps:not([hidden]))).has-mmo #count { top: calc(109px + var(--safe-top, 0px)); } }
+/* (a phone held across: it lay over the name of whoever he fights. The number alone, between that frame and the menu) */ @media (min-aspect-ratio: 1/1) and (max-height: 500px) and (min-width: 701px) { #fps { left: calc(50% + 98px); translate: none; } #fps span { display: none; } }
