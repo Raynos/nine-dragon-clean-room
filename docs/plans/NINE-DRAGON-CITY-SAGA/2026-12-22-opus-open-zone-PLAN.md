@@ -262,8 +262,8 @@ that were Done as a level. Their words, talks, fights and films are there to be 
 | Row  | Mission                   | Begins at          | Needs     | State  |
 |------|---------------------------|--------------------|-----------|--------|
 | M1   | One Hand                  | The start square   | O2        | Done   |
-| M2   | The Rent                  | The east wall      | O4, D3    | Open   |
-| M3   | The Door                  | Red Door's terrace | O2, D4    | Open   |
+| M2   | The Rent                  | The east wall      | O4, D3    | Built  |
+| M3   | The Door                  | Red Door's terrace | O2, D4    | Built  |
 | M4   | The Show                  | The theatre table  | O4, D4    | Open   |
 | M5   | Nine O'Clock              | The theatre table  | M4        | Open   |
 | M6   | One More Cut              | Red Door's steps   | M5        | Open   |
