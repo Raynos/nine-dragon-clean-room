@@ -13,6 +13,7 @@ import armUrl from './arm.webp';
 import { brocade } from './brocade';
 import { greyHair } from './grey-hair';
 import { ClothGPU } from './cloth';
+import { FaceMaterial } from '../faces/own';
 
 //                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face  polished leather, matt shell, silk
 const T = {
@@ -34,7 +35,8 @@ const T = {
 export interface HeroUniforms { /** the page's one wetness (setWet): the same for everybody */ wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };
   /** 0 young skin .. 1 old: rougher, more mottled. */ age: { value: number };
   /** How much rain reaches skin drawn with this material: 1 bare-headed, near 0 under a hat or hood. */ skinWet: { value: number };
-  /** Unused now: each card carries its own fullness. */ hairBody: { value: number } }
+  /** Unused now: each card carries its own fullness. */ hairBody: { value: number };
+  /** the painted face, where the head shares its material (`MaterialOpts.shares`) */ face?: THREE.Texture }
 
 /**
  * How wet everybody is, 0 dry .. 1 soaked: one number for the whole page, since it rains on all or on none. The city is
@@ -60,11 +62,13 @@ const NEON = uniform(0).onObjectUpdate(({ object }) => (object?.userData.neon as
 const GONE = uniform(0).onObjectUpdate(({ object }) => (object?.userData.gone as { value: number } | undefined)?.value ?? 0);
 /** how old somebody's skin is, and how hot his blade glows: asked for per mesh too (`mesh.userData.own`, the `uniforms` heroMaterial gave with the material) */
 const own = (object: THREE.Object3D | null | undefined): HeroUniforms | undefined => object?.userData.own as HeroUniforms | undefined;
+/** how much rain reaches his face, and his painted face itself: per mesh as well, for heads that share a material */
+const SKIN_WET = uniform(1).onObjectUpdate(({ object }) => own(object)?.skinWet.value ?? 1);
 const AGE = uniform(0).onObjectUpdate(({ object }) => own(object)?.age.value ?? 0), GLOW = uniform(0).onObjectUpdate(({ object }) => own(object)?.glow.value ?? 0);
 /** how bright such a thing is beside a sunlit wall (1), steady and at full flare */
 const SHINE = 1.6, FLARE = 6;
 
-export interface MaterialOpts { /** a mesh of simulated cloth: it brings its sheet along (`mesh.userData.mine`, ClothGPU.mine) */ cloth?: boolean; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean; /** the skin of a man bare to the waist: his arms carry a painted map (bare.ts writes where), and he sweats */ arm?: boolean }
+export interface MaterialOpts { /** a mesh of simulated cloth: it brings its sheet along (`mesh.userData.mine`, ClothGPU.mine) */ cloth?: boolean; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean; /** with a face: one material for all such heads, and each mesh brings its painted face (`mesh.userData.own`) and its face's moves (`mesh.userData.moves`, src/faces/own.ts) along */ shares?: boolean; /** the skin of a man bare to the waist: his arms carry a painted map (bare.ts writes where), and he sweats */ arm?: boolean }
 
 /** Normal bent by a tangent-space map, with the frame taken from screen derivatives (no tangents needed). */
 function perturb(N: any, st: any, mapXY: any, strength: any) {
@@ -95,17 +99,18 @@ function armSkin(): { map: THREE.Texture; there: { value: number } } {
 
 /** One material for all bodies of a kind, for as long as the page lives: three.js writes a shader for every material built, though each of them says the same. What is one person's own is asked for mesh by mesh */
 const made = new Map<string, THREE.MeshPhysicalNodeMaterial>();
-/** The material, and the numbers that are this person's own: put them on every mesh that wears it, `mesh.userData.own = uniforms`. A painted face still has a material of its own */
+/** The material, and the numbers that are this person's own: put them on every mesh that wears it, `mesh.userData.own = uniforms`. A painted face has a material of its own unless it `shares`: the street's crowd (src/crowd/body.ts) changes the one it gets.
+ *  Until 24 December 2026 no head shared: 19 of the 63 shaders made in his first 16 s in the Night Market were heads, 15 to 36 ms each, all the same */
 export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
-  if (o.face) return build(o);
-  const name = [o.cloth ? 'cloth' : 'body', ...(o.courier ? ['courier'] : []), ...(o.arm ? ['bare arms'] : [])].join(', '), key = `${name} ${o.detailSize ?? 256} ${o.hair ?? ''} ${o.brim ?? ''}`;
+  if (o.face && !o.shares) return build(o);
+  const name = [o.cloth ? 'cloth' : o.face ? 'head' : 'body', ...(o.courier ? ['courier'] : []), ...(o.arm ? ['bare arms'] : [])].join(', '), key = `${name} ${o.detailSize ?? 256} ${o.hair ?? ''} ${o.brim ?? ''}`;
   let m = made.get(key); if (!m) { m = build(o).material; m.name = name; made.set(key, m); }
-  return { material: m, uniforms: { wet: WET, glow: { value: 0 }, glowColor: { value: EMBER }, age: { value: 0 }, skinWet: { value: 1 }, hairBody: { value: 1 } } as unknown as HeroUniforms };
+  return { material: m, uniforms: { wet: WET, glow: { value: 0 }, glowColor: { value: EMBER }, age: { value: 0 }, skinWet: { value: 1 }, hairBody: { value: 1 }, face: o.face } as unknown as HeroUniforms };
 }
 const EMBER = new THREE.Color(1, 0.35, 0.12);
 function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
-  const m = new THREE.MeshPhysicalNodeMaterial(); m.name = 'head';
-  const wet = WET, glow: any = o.face ? uniform(0) : GLOW, glowColor = uniform(EMBER), age: any = o.face ? uniform(0) : AGE, skinWet = uniform(1), hairBody = uniform(1);
+  const m = o.shares ? new FaceMaterial() : new THREE.MeshPhysicalNodeMaterial(); m.name = 'head';
+  const alone = !!o.face && !o.shares, wet = WET, glow: any = alone ? uniform(0) : GLOW, glowColor = uniform(EMBER), age: any = alone ? uniform(0) : AGE, skinWet: any = o.shares ? SKIN_WET : uniform(1), hairBody = uniform(1);
   const id = int(attribute('mat', 'float').add(0.5));
   // the table rides in three vec4 arrays: one uniform buffer each (a stage may hold only 12)
   const keys = Object.keys(T) as (keyof typeof T)[];
@@ -182,7 +187,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   let lip: any = float(0);
   if (o.face) {
     const uvEye: any = attribute('uv1', 'vec2');
-    base = mix(base, base.mul(texture(o.face, uvEye).rgb).mul(vec3(0.89, 0.84, 0.79)), isFace);
+    const painted: any = texture(o.face, uvEye); if (o.shares) { painted.mergeable = false; painted.onObjectUpdate(({ object }: { object: THREE.Object3D | null }) => own(object)?.face ?? o.face); }
+    base = mix(base, base.mul(painted.rgb).mul(vec3(0.89, 0.84, 0.79)), isFace);
     const chin = uvEye.x.sub(0.5).abs();
     lip = smoothstep(0.096, 0.045, chin).mul(smoothstep(0.022, 0.005, uvEye.y.sub(0.312).abs())).mul(isFace);
     base = base.mul(mix(vec3(1), vec3(1.09, 0.98, 0.99), lip));

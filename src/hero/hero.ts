@@ -12,6 +12,7 @@ import { bareArm, bareLeg } from './bare';
 import { bareChest } from './chest';
 import { ClothGeo, ClothGPU } from './cloth';
 import { ClothSim, type Capsule, type Frame } from './clothsim';
+import { movesOf } from '../faces/own';
 import { heroMaterial, shadeMaterial, type HeroUniforms } from './materials';
 import { Animator } from './anim/animator';
 import { idleState, type GroundProbe, type HeroState } from './state';
@@ -336,14 +337,16 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   if (armsBare) bodyMesh.userData.tone = BARE_TONE;
   // the head is its own mesh: it alone carries the face's morph targets and painted map
   const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed, courier);
-  const hm = face ? heroMaterial({ face, hair: true, brim: W.courier ? rig.m.H + rig.m.sole - .11 * rig.m.hk : undefined }) : mats;
+  const hm = face ? heroMaterial({ face, shares: true, hair: true, brim: W.courier ? rig.m.H + rig.m.sole - .11 * rig.m.hk : undefined }) : mats;
   hm.uniforms.hairBody.value = 1 - 0.45 * head.marks.thin;
   if (face) hero.uniforms.push(hm.uniforms);
   hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
   // (the painted face leaves the graphics card with the head's shape, when a place goes or a real face is put on; it comes back if it is drawn again)
   if (face) leavesWith(hero.head.geometry, face);
   if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
-  const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh; if (worn !== bodyMesh) worn.userData.own = mats.uniforms; if (!face) hero.head.userData.own = mats.uniforms;
+  const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh; if (worn !== bodyMesh) worn.userData.own = mats.uniforms; hero.head.userData.own = hm.uniforms;
+  /* (three writes the numbers of a face's moves into the key of its shader, so it made one anew for every head: here they are read from the mesh, as the finished heads do it. The shadow is the resting
+     face's: a lip goes a centimetre at most) */ if (face && hero.head.morphTargetInfluences) { const moves = movesOf(hero.head.geometry, hero.head.matrix); hero.head.userData.moves = moves; hero.head.morphTargetInfluences = moves.much as unknown as number[]; }
   // (skin that lies in the clothes' mesh was warmed with the rest: it says so too, or a finished head dyes it yellower than the neck)
   if (armsBare) worn.userData.tone = BARE_TONE;
   if (maskIndices) hero.mask = { geometry: worn.geometry, start: maskStart };
