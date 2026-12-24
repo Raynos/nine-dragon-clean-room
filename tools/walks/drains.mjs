@@ -26,10 +26,19 @@ const LEGS = [
       let there = false; for (let i = 0; i < 4 && !there; i++) { if (i) await w.wait(2500); there = await goes(w, what, way, true); } if (!w.check(`${what}, between two waters`, there, JSON.stringify(await here(w)))) return false;
     } return true;
   }],
+  // (whoever loses to him finds him there again, whole, and his gates shut)
+  ['lost', [21.7, .25, 32.6], async (w) => {
+    const master = () => w.p.evaluate(() => { const { fight } = window.one.game, m = fight.foes.find((f) => f.den === 'drains.chief' && f.alive && !f.yielded), f = fight.fighter; return { hp: m ? Math.round(m.hp) : 0, most: m ? Math.round(m.maxHp) : 0, his: Math.round(f.hp), lies: !f.alive || !!f.down }; });
+    const a = city(HALL_GATE[0] + 1.2, 1.2, HALL_GATE[1]), b = city(HALL_GATE[0] - 1.2, 1.2, HALL_GATE[1]), shut = () => w.p.evaluate(([p, q]) => { const d = p.map((v, i) => q[i] - v), l = Math.hypot(...d); return !!window.one.game.fight.phys.cast(...p, ...d.map((v) => v / l), l); }, [a, b]);
+    if (!w.check('the Sluice Master stands in his hall', !!(await w.until((q) => q.men, 20, 'drains.chief')).men, JSON.stringify(await master()))) return false; w.check('his gate is shut', await shut());
+    await goes(w, 'up to him', [[21.7, 24, -.6]], true); let fell = false; for (let i = 0; i < 150 && !fell; i++) { await w.p.evaluate(() => { const f = window.one.game.fight.fighter; if (f.alive && !f.down) f.hp = Math.min(f.hp, 3); }); await w.wait(200); fell = (await master()).lies; } if (!w.check('he loses to him', fell, JSON.stringify(await master()))) return false;
+    await w.until(async () => !(await master()).lies, 40); await w.wait(3000); w.say('   he comes to at', JSON.stringify(await here(w)), JSON.stringify(await master())); await w.put(city(21.7, .25, 32.6), TURN + Math.PI, 1500);
+    await w.until((q) => q.men, 20, 'drains.chief'); const v = await master(); return w.check('the Master is there again, whole', v.hp > 0 && v.hp === v.most, JSON.stringify(v)) & w.check('and his gate is still shut', await shut()) ? true : false;
+  }],
   ['chief', [21.7, .25, 32.6], async (w) => { if (!(await beats(w, 'drains.chief', 1))) return false; w.say('   it says:', await w.words()); await w.wait(5000); return goes(w, 'through his gate', [[23, 16, -.6], [15.6, 14.4, -.6], [13, 12.1, .2], [10.4, 12.1, 0], [8.5, 12, 0]]); }],
-  ['out', [8.5, .05, 12], async (w) => { await w.find(await now(w), TURN + Math.PI, "crew's chest"); return (await goes(w, 'by the short way to the foot of the stair', [[8.5, 11, 0], [8.5, 0, 0], [6.5, -1.4, 0], [3, -1.4, 0], [0, -3.5, 0]])) && goes(w, 'and up into the street', [[0, -9.4, 4], [0, -13.9, 8], [0, -14.7, 8]]); }],
+  ['out', [8.5, .05, 12], async (w) => { if (!(await goes(w, 'to the chest', [[8.6, 12.8, 0]]))) return false; await w.find(await now(w), TURN, "crew's chest"); return (await goes(w, 'by the short way to the foot of the stair', [[8.5, 11, 0], [8.5, 0, 0], [6.5, -1.4, 0], [3, -1.4, 0], [0, -3.5, 0]])) && goes(w, 'and up into the street', [[0, -9.4, 4], [0, -13.9, 8], [0, -14.7, 8]]); }],
 ];
-let held = 0;
+let held = 0; const HALL_GATE = [11.75, 12.1];
 export default [
   ['run', 560, async (w) => {
     if (!(await w.arrives('black-streets/stop'))) return; await w.put(city(...LEGS[0][1]), w.NORTH, 2500); await w.p.evaluate(() => { window.same = window.one.game; });

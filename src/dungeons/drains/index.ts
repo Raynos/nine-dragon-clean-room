@@ -13,7 +13,7 @@ const man = (id: string, x: number, z: number, y = 0, facing = Math.PI): DenFoe 
 /** The winch man of the sluice, half as hard again to bring down (he is an elite already; the foundry's has as much): he throws both his hooks and hauls them home, and whenever nobody keeps him busy he goes to the wheel and lets the water into his own hall */
 const MASTER = { ...OWN.winchman!, name: 'Sluice Master', elite: true, hp: OWN.winchman!.hp * 1.5, dmg: 1.1 };
 export const ground: Ground = {
-  id: 'the-drains', name: 'The Drains', levels: [LEVEL, LEVEL], fixed: true, rares: [], spots: SPOTS,
+  id: 'the-drains', name: 'The Drains', levels: [LEVEL, LEVEL], fixed: true, /* whoever loses to a gang finds it there again, whole: it went for half an hour, and with the Sluice Master gone his gates opened */ closed: true, rares: [], spots: SPOTS,
   camps: [
     // the hook men stand where their line pulls him down into the channel
     { id: FRONT, name: 'Drain thieves', level: LEVEL, respawn: HALF_AN_HOUR, mark: v(0, DEEP + 0.05, 15), box: { min: v(-5, DEEP - 1, 8), max: v(5, 2.5, 20.5) }, bands: [
