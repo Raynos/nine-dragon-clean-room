@@ -24,6 +24,8 @@ jobs:
       # (the longest file alone takes 8 minutes on a slow machine; with five parts no part takes much longer)
       # (one part that fails does not keep the others from saying what they found)
       fail-fast: false
+      # (two at a time: five at once kept the publish and the walks of the main quest waiting for a machine, 24 December 2026)
+      max-parallel: 2
       matrix:
         part: [1, 2, 3, 4, 5]
     steps:
