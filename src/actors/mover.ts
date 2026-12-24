@@ -79,7 +79,7 @@ export class Mover {
   protected hookCd = 0;
   protected pendingHook: { anchor: Anchor; left: number } | null = null;
   protected dodgeX = 0; private dodgeZ = 0;
-  protected vault: { land: Vec; left: number } | null = null;
+  protected vault: { land: Vec; left: number; /** he stands still there */ stands: boolean } | null = null;
   protected readonly out: Vec = { x: 0, y: 0, z: 0 };
 
   constructor(readonly place: Place, at: Vec, facing = Math.PI) {
@@ -223,7 +223,7 @@ export class Mover {
   protected land(): void {
     if (this.vel.y < -M.hardLanding || this.st === 'dive') { this.setVel(0, STICK, 0); this.enter('stun'); }
     else if (this.st === 'glide' || this.st === 'vault') this.enter('move');
-    this.vault = null;
+    if (this.vault?.stands) this.setVel(0, this.vel.y, 0); this.vault = null;
   }
 
   protected steer(wx: number, wz: number, speed: number, rate: number): void {
@@ -367,8 +367,8 @@ export class Mover {
     const y = this.pos.y, top = Math.max(y, a.land.y + M.hookClear);
     const up = Math.sqrt(2 * M.gravityUp * (top - y));
     this.vel.y = up;
-    this.vault = { land: a.land, left: up / M.gravityUp + Math.sqrt((2 * (top - a.land.y)) / M.gravityDown) };
-    this.endHook('vault');
+    this.vault = { land: a.land, stands: a.faces !== undefined, left: up / M.gravityUp + Math.sqrt((2 * (top - a.land.y)) / M.gravityDown) };
+    this.endHook('vault'); if (a.faces !== undefined) this.facing = a.faces;
   }
   protected tickVault(): void {
     const a = this.vault!, v = this.vel;
@@ -378,7 +378,7 @@ export class Mover {
     const dx = a.land.x - this.pos.x, dz = a.land.z - this.pos.z, d = Math.hypot(dx, dz);
     const s = Math.min(M.airCarry, d / Math.max(a.left, 0.1));
     v.x = d > 1e-3 ? (dx / d) * s : 0; v.z = d > 1e-3 ? (dz / d) * s : 0;
-    if (a.left < -0.3) { this.vault = null; this.enter('move'); }
+    if (a.left < -0.3) { this.vault = null; if (a.stands) this.setVel(0, v.y, 0); this.enter('move'); }
   }
 
   // ---------------------------------------------------------------- umbrella

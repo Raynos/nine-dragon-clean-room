@@ -338,6 +338,7 @@ export class Climber extends Mover {
     if (!under && landing(drop) !== 'clean' && (this.past = this.brushes())) return;
     // the rope drags him over the floor; it has no time to save him from a fall that ends before it bites
     if (st === 'zip' && landing(drop) !== 'dead') return;
+    /* (an iron over something narrow sets him down standing) */ if (this.vault?.stands) this.setVel(0, this.vel.y, 0);
     this.vault = null;
     if (under?.kind === 'net') { this.setVel(this.vel.x * 0.3, -2, this.vel.z * 0.3); this.enter(landing(drop) === 'clean' ? 'move' : 'stun'); this.tell({ type: 'land', drop, hurt: 0, on: 'net' }); return; }
     const what = landing(drop);

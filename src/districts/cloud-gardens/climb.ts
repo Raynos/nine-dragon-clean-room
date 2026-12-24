@@ -38,6 +38,8 @@ export const EDGES: readonly Edge[] = [
   // the last landing's south side, past the flight that comes up to it
   [[OUTER + HALF, NORTH], [206.1, NORTH], Y, Y, 'south'],
 ];
+/** Under the lowest flight the room runs out: whoever ran in there was wedged between the steps and the lane, and came out no more. A screen of canes shuts it, from where he can't stand upright: along z, and the height under the steps there */
+export const SCREEN = { z0: SOUTH + 1, z1: SOUTH + 4.05 } as const, under = (z: number): number => LANE + (z - SOUTH) / (NORTH - SOUTH) * RISE - .2;
 const quarter = Math.SQRT1_2;
 /** what one walks on, the railings, and over each an unseen edge that holds him alone, on foot (rails.ts says why) */
 export function climbSolids(): Solid[] {
@@ -53,6 +55,7 @@ export function climbSolids(): Solid[] {
       out.push({ ...wall(foot, Math.min(lo, hi) + HIGH, .04) }, { ...wall(Math.min(lo, hi) + HIGH, top + HOLDS, .04), edge: side === 'east' || side === 'north' ? 1 : -1 });
     }
   }
+  const { z0, z1 } = SCREEN, n = 5, d = (z1 - z0) / n; for (let i = 0; i < n; i++) { const a = z0 + d * i, top = under(a); out.push({ tone: 'wall', x: OUTER, y: (LANE + top) / 2, z: a + d / 2, hx: HALF, hy: (top - LANE) / 2, hz: d / 2 }); }
   return [...out, ...shelf];
 }
 
@@ -75,6 +78,8 @@ export function climb(s: Shape, g: Green): void {
   for (const { x0, x1, z0, z1, y } of LANDINGS) { const n = Math.round((x1 - x0) / .19), w = (x1 - x0) / n; for (let i = 0; i < n; i++) s.box([x0 + i * w + .004, y - .05, z0], [x0 + (i + 1) * w - .004, y, z1], WOOD, { bevel: .005 }); for (const z of [z0 + .1, z1 - .1]) pole(s, [x0 - .15, y - .1, z], [x1, y - .1, z], .055); }
   for (const [z0, z1] of SHELF.runs) s.box([SHELF.x0, SHELF.y0, z0], [SHELF.x1, SHELF.y1, z1], { scan: 'concrete-cast', tint: [1.1, 1.05, .95], wet: .3, grime: .5 }, { bevel: .03 });
   for (const e of EDGES) railing(s, e);
+  // the screen under the lowest flight, on its three open sides
+  { const { z0, z1 } = SCREEN, cane = (x: number, z: number): void => { s.tube([[x, LANE - .02, z], [x, under(z) - .02, z]], .02, CANE, 5); }, n = Math.round((z1 - z0) / .16), m = Math.round(HALF * 2 / .14); for (let i = 0; i <= n; i++) for (const e of [-1, 1]) cane(OUTER + e * (HALF - .03), z0 + (z1 - z0) * i / n); for (let i = 1; i < m; i++) cane(OUTER - HALF + HALF * 2 * i / m, z1); for (const up of [.7, 1.6]) pole(s, [OUTER - HALF, LANE + up, z1 + .02], [OUTER + HALF, LANE + up, z1 + .02], .024); }
   // the poles that carry it: at both ends and in the middle of the run, outside and between the files, tied where they cross, with long braces outside
   const MID = (OUTER + INNER) / 2, zs = [SOUTH - DEEP + .08, SOUTH, (SOUTH + NORTH) / 2, NORTH, NORTH + DEEP - .08];
   for (const z of zs) for (const x of [X0 - .07, MID, X1 + .07]) { pole(s, [x, LANE - .05, z], [x, x === MID ? Y - .2 : Y + 1.35, z], .06); for (const { y } of LANDINGS) tie(s, [x, y - .1, z]); }

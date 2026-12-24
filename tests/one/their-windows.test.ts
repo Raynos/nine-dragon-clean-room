@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import type { Playing } from '../../pages/one/types';
 import { INSIDE } from '../../pages/one/missions';
 import { M16 } from '../../src/one/m16/beats';
-import { DECK, HERS, HIGH, HIS, LIFT, LOW, MARKS, onwards, toHer, UNDER, upTo } from '../../src/one/m16/ridge';
+import { DECK, HERS, HIGH, HIS, LIFT, LOW, MARKS, onwards, toHer, UNDER, UNDER_HIGH, upTo } from '../../src/one/m16/ridge';
 import { hooks } from '../../src/districts/kite-roofs/hooks';
 import { DOOR, MARKS as LEDGE } from '../../src/one/m16/ledge';
 import { finishes, irons, parts, story } from '../../src/one/stories/city/their-windows';
@@ -13,6 +13,14 @@ import { CARDS } from '../../src/zone/city/district';
 import { Beats } from '../../src/zone/stories/beats';
 import type { Tools } from '../../src/zone/stories/story';
 import { City, Visit } from '../../src/zone/visit';
+import { Physics } from '../../src/core/physics';
+import { Place, type Solid } from '../../src/core/place';
+import { ridgeRims, ridgeSolids, SPAN } from '../../src/districts/kite-roofs/ridge';
+import { ENGINE, HOUSES } from '../../src/districts/kite-roofs/where';
+import { M } from '../../src/metrics';
+import { CodePad } from '../../src/move/climb-bot';
+import { Climber } from '../../src/move/climber';
+import { anchorOf } from '../../src/zone/hooks';
 
 const gap = (a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const ID = 'm16', tools = (visit: Visit): Tools => ({ o: { visit, game: {} }, scene() {} }) as unknown as Tools;
@@ -30,6 +38,16 @@ it('under the iron the arrow points up, and the screen says Hook, before the sho
 it('on the last low roof too: under the high iron the arrow stands on the roof over it, and the word is there', () => {
   const at = { x: 199, y: 404.2, z: -150.6 }, [iron] = irons(at), up = onwards(at); expect(iron).toMatchObject({ by: 'grapple', word: 'Hook' }); expect(gap(iron!.at, at)).toBeLessThan(iron!.reach!); expect(toHer(at)).toEqual(up); expect(up.y).toBe(HIGH); expect(hooks.some((h) => h.floor === HIGH && Math.hypot(h.at[0] - up.x, h.at[2] - up.z) < 1.5)).toBe(true); expect(gap(at, up)).toBeLessThan(6.5); expect(onwards({ ...at, z: at.z - 3 })).toEqual(at);
 });
+it('the high iron sets him down before the footbridge, and whoever follows the arrow from there is up it in ten seconds', async () => {
+  const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): Solid => ({ tone: 'floor', x, y, z, hx, hy, hz }), place = new Place(await Physics.create(), { solids: [...HOUSES.map((h) => box(h.x, h.top - 0.5, h.z, h.hx, 0.5, h.hz)), box(ENGINE.x, ENGINE.top - 0.5, ENGINE.z, ENGINE.hx, 0.5, ENGINE.hz), ...ridgeSolids(), ...ridgeRims()], anchors: [], updrafts: [], labels: [], spawn: { ...UNDER_HIGH } }); place.phys.step(); place.phys.refreshQueries();
+  const look = { yaw: 0, pitch: 0 }, iron = anchorOf(hooks.find((h) => h.id === 'e3')!, 'kite-roofs'), step = (h: Climber, pad: CodePad): void => { pad.now += M.tick; h.tick(pad, look); place.phys.step(); }, wrong: string[] = [];
+  /* (the arrow turns four times a second, and the checker's player dashes at a point that is far off) */ const up = (h: Climber, what: string, dash: boolean): void => {
+    const pad = new CodePad(); let t = 0, n = 0, to = onwards(h.pos); for (; t < 10 && h.pos.y < SPAN[0]!.y - 0.9; t += M.tick, n++) { if (n % 15 === 0) to = onwards(h.pos); const d = Math.hypot(to.x - h.pos.x, to.z - h.pos.z); if (d < 0.4) pad.world(0, 0, look); else pad.world((to.x - h.pos.x) / d, (to.z - h.pos.z) / d, look); if (dash && d > 12 && n % 60 === 20) pad.press('dodge'); else if (n % 60 === 26) pad.release('dodge'); step(h, pad); }
+    if (h.pos.y < SPAN[0]!.y - 0.9) wrong.push(`${what}${dash ? ', with a dash' : ''}: ${JSON.stringify(h.pos)}`); };
+  for (const [x, z] of [[0, 0], [-0.8, 0.4], [0.9, 0.3], [0.5, -0.4]] as const) { const h = new Climber(place, { x: UNDER_HIGH.x + x, y: LOW + 0.1, z: UNDER_HIGH.z + z }, 0), pad = new CodePad(); for (let i = 0; i < 12; i++) step(h, pad); h.hookTo(iron); for (let i = 0; i < 120; i++) step(h, pad); if (Math.hypot(h.pos.x - iron.land.x, h.pos.y - iron.land.y, h.pos.z - iron.land.z) > 0.6) wrong.push(`the iron from ${x}, ${z}: ${JSON.stringify(h.pos)}`); if (!(Math.cos(h.facing - iron.faces!) > 0.95)) wrong.push(`looks ${h.facing}`); if (Math.hypot(h.vel.x, h.vel.z) > 0.1) wrong.push(`he runs on: ${JSON.stringify(h.vel)}`); up(h, `after the iron from ${x}, ${z}`, x < 0 || z < 0); }
+  /* (and from all round there, the place he was set down at before among them) */ for (const [x, z] of [[199, -148.6], [199.3, -148.2], [199.8, -149], [198.7, -148.2], [198.2, -147.6], [197.6, -147.2], [197.1, -147.6], [196.9, -148.4], [201, -146], [198.9, -146.5]] as const) for (const dash of [false, true]) up(new Climber(place, { x, y: HIGH + 0.1, z }, 0), `${x}, ${z}`, dash);
+  expect(wrong).toEqual([]);
+}, 60_000);
 it('at nine the arrow leads him from anywhere under the iron, up it, over the roofs and the footbridge, and only on the deck to her side', () => {
   for (const p of [{ x: 177, y: 395, z: -169 }, { x: 171.9, y: 392.3, z: -107.7 }, { x: -175, y: 362.6, z: -154 }, { x: -170, y: 430, z: -150 }]) expect(toHer(p), JSON.stringify(p)).toBe(UNDER);
   expect(toHer(UNDER)).toBe(MARKS.start!.at); let p: { x: number; y: number; z: number } = { ...MARKS.start!.at }; const way = [p]; for (let i = 0; i < 12 && p !== HIS; i++) { const next = toHer(p); /* (under the iron of the high roof: the hook takes him up) */ p = next; way.push(p); }

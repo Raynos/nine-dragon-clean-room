@@ -37,3 +37,11 @@ it('no leap takes him off the stair', () => {
   }
   expect(over).toEqual([]);
 }, 60_000);
+// (24 December 2026: wedged under the steps at 203.2, -137.8, for 60 s and for good)
+it('nobody is wedged under the lowest flight: he runs in there from every side and comes out again', () => {
+  const stuck: string[] = [], runs = (h: Climber, dx: number, dz: number, secs: number): void => { const pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; for (let t = 0, n = 0; t < secs; t += M.tick, n++) { pad.now += M.tick; pad.world(dx, dz, look); if (n === 8) pad.press('dodge'); if (n === 14) pad.release('dodge'); h.tick(pad, look); place.phys.step(); } };
+  for (const [x, z, dx, dz] of [[203.55, -133.4, 0, -1], [203.2, -133.4, 0, -1], [203.9, -133.6, 0, -1], [203.4, -133.6, -.2, -.98], [201.6, -136.5, 1, 0], [201.6, -138, 1, 0], [201.6, -135.2, .7, -.71]] as const) {
+    const h = new Climber(place, { x, y: LANE + .05, z }, 0); runs(h, dx, dz, 2.5); const was = { ...h.pos }; if (h.pos.y > LANE + .5) continue; runs(h, -.77, -.64, 1); runs(h, -dx, -dz, 1.5); if (Math.hypot(h.pos.x - was.x, h.pos.z - was.z) < 2) stuck.push(`from ${x}, ${z}: ${JSON.stringify(h.pos)}`);
+  }
+  expect(stuck).toEqual([]);
+}, 60_000);
