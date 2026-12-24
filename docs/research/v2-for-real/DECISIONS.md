@@ -422,3 +422,11 @@ whole run comes after it is open. This replaces "one clean whole run first".
   takes a minute and a half, slowest over the middle of the city, with no black picture. Whoever wants
   to leaps out on the way; from its landing on Engine Row nobody can on foot, as along the whole row.
   Its roof goes away while the lens is over it. The rivet round at the row's rail moved 2 m north for it.
+- **Mrs Leung's yellow door (24 December, The Wall):** the script puts her room "above the gate" after
+  mission 9. It is the door of the third house north of Station Road, on the side away from the street
+  (src/one/stories/station-road-north/her-yellow-door.ts). No room is to be put behind that door.
+- **Coming back to the same spot (24 December):** whoever closes the page stands exactly there when he
+  opens it, also with his nose at a wall. He is moved only if something solid stands in his place now,
+  and then to the nearest free spot (sameSpot in src/core/safe-ground.ts).
+- **Rooms and coming back (24 December, decided by the lead for the owner):** nobody comes back inside a
+  room. Whoever closes the page in one stands right before the door he went in by, and looks at it.

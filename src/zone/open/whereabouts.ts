@@ -3,7 +3,7 @@
 // Whoever travels to a place by its name comes there, and not where he was.
 import now from '../../../pages/city/now.json';
 import type { Vec } from '../../core/hook';
-import { findOpenGround, isOpenGround, onPlatform } from '../../core/safe-ground';
+import { findOpenGround, onPlatform, sameSpot } from '../../core/safe-ground';
 import { comeBack } from '../comeback';
 import type { Part } from '../open';
 
@@ -25,10 +25,10 @@ export default {
     if (!came.byName && visit.spot.on === 'city') {
       const open = new Edge(CARDS), spot = { ...visit.spot, at: { ...visit.spot.at } }, home = nearest(spot.at).at, /* (the floors of cells far off aren't in: there the way isn't asked) */ asks = Math.hypot(home.x - spot.at.x, home.y - spot.at.y, home.z - spot.at.z) < 50, good = (p: Vec): boolean => open.inside(p) && !!nav.nearest(p, 1.5) && (!asks || !!nav.path(p, home, 60_000));
       /** his own spot, or else the nearest one by it. (Not into a box without a way out, and not behind a shut gate: from there the felt floors lead nowhere) */
-      const floor = (p: Vec, r: number): Vec | null => { if (isOpenGround(phys, p.x, p.y, p.z)) return p; for (let from = 0; from < r; from += 3) { const q = findOpenGround(phys, p.x, p.y, p.z, Math.min(r, from + 3), from); if (q && Math.abs(q.y - p.y) < 2 && (r < 2 || good(q))) return q; } return null; };
+      const floor = (p: Vec, r: number): Vec | null => { const same = sameSpot(phys, p); if (same) return same; for (let from = 0; from < r; from += 3) { const q = findOpenGround(phys, p.x, p.y, p.z, Math.min(r, from + 3), from); if (q && Math.abs(q.y - p.y) < 2 && (r < 2 || good(q))) return q; } return null; };
       await cityNow()?.round(spot.at); phys.refreshQueries();
       const near = nearest(spot.at), back = comeBack(spot, { place: () => near.at, shape: () => now.city, floor, ride: () => null, start: near.at });
-      await comesTo(back.at); game.put({ at: back.at, facing: back.how === 'there' ? hero.facing : near.facing });
+      await comesTo(back.at); game.put({ at: back.at, facing: back.how === 'there' ? spot.facing ?? hero.facing : near.facing });
     }
     /* (he came by a spot's name: he stands there already) */ else await comesTo({ ...hero.pos });
     came.byName = false; let t = 0;
@@ -38,7 +38,7 @@ export default {
       if (hero.dead || !hero.grounded || onPlatform(phys, p.x, p.y, p.z)) return;
       const men = fight.fighting ? fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos) : [];
       const at = keptAt(p, last, men, (q, from) => { const by = findOpenGround(phys, q.x, q.y, q.z, from + 6, from); return by && Math.abs(by.y - q.y) < 2 && nav.path(by, q, 20_000) ? { x: by.x, y: by.y, z: by.z } : null; }); if (!at) return;
-      const far = !last || apart(at, last) > 15; visit.stands('city', at, now.city); if (far) soon();
+      const far = !last || apart(at, last) > 15; visit.stands('city', at, now.city, null, hero.facing); if (far) soon();
     } };
   },
 } satisfies Part;

@@ -128,7 +128,9 @@ export class Visit {
   /** Seconds of play until a head he has beaten stands there again; 0: he is there. (A win from before this was counted is long ago) */
   headBack(id: string): number { const { beaten } = this.file.mine.get(bossesPart); return this.won.heads.includes(id) ? Math.max(0, Math.min(HEAD_BACK, (beaten[id] ?? -Infinity) + HEAD_BACK - this.earner.person.played)) : 0; }
   /** calm ground, or a calm moment on something that moves. In a fight it is not told, so he comes back to where he stood before it */
-  stands(on: string | null, at: Vec, shape: string, ride: Spot['ride'] = null): void { Object.assign(this.spot, { on, at: { ...at }, shape, ride }); }
+  stands(on: string | null, at: Vec, shape: string, ride: Spot['ride'] = null, facing?: number): void { Object.assign(this.spot, { on, at: { ...at }, shape, ride, facing }); }
+  /** He has gone in by a door. In there no spot is kept, for the room may be shut or in the middle of a scene when he comes again: he stands right before that door then, and looks at it. `out`: where he comes out */
+  goesIn(out: { readonly at: Vec; readonly facing: number }): void { const { spot } = this; if (spot.on !== null) this.stands(spot.on, out.at, spot.shape, null, out.facing + Math.PI); }
   /** one of the foes a quest sent is down, and stays down */
   fell(foes: string, place: number): void { const f = (this.won.fallen[foes] ??= []); if (!f.includes(place)) f.push(place); }
   /** `w`: what the place he is in says. What he counted and looked at, his own save says */

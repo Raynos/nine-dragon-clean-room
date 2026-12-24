@@ -180,6 +180,30 @@ export function findOpenGround(phys: Physics, x: number, y: number, z: number, m
   return best;
 }
 
+// ---------------------------------------------------------------- the same spot again
+
+/** a body thin enough to stand wherever he can have come to by himself: at a wall, on the edge of a step, under a beam */
+let slim: RAPIER.Capsule | null = null;
+const within = (phys: Physics, x: number, y: number, z: number): boolean => { slim ??= new RAPIER.Capsule(0.4, 0.2); return !!phys.world.intersectionWithShape({ x, y: y + 0.95, z }, ID, slim, undefined, solids(phys)) || insideSolidMesh(phys, x, y, z) !== null; };
+/** between two tries (m), and how far off the nearest free spot may be */
+const TRIES = 0.15, BY = 1.5;
+/**
+ * Where he stood when he closed the page, for whoever opens it: exactly there, unless he would really stand inside something, or over nothing. Open ground (spotFault) asks for more, and
+ * whoever had stopped with his nose at a wall or his heel at a step came back three steps off. Else the nearest free spot on the same floor. Null: there is none beside it
+ */
+export function sameSpot(phys: Physics, { x, y, z }: P3): Spot | null {
+  if (!fin(x) || !fin(y) || !fin(z) || !inBounds(x, y, z)) return null; const under = groundUnder(phys, x, y, z, 0.6); if (under && !within(phys, x, y, z)) return { x, y, z };
+  for (let r = under ? TRIES : 0; r <= BY + 1e-6; r += TRIES) {
+    let best: Spot | null = null, by = Infinity; const n = r === 0 ? 1 : Math.max(8, Math.round(r * Math.PI * 2 / TRIES));
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2, cx = x + Math.cos(a) * r, cz = z + Math.sin(a) * r, g = groundUnder(phys, cx, y, cz, 1); if (!g || g.ny < MIN_NY || Math.abs(g.y - y) > 1) continue;
+      const off = Math.abs(g.y - y); if (off < by && !bodyBlocked(phys, cx, g.y + 0.02, cz) && !within(phys, cx, g.y + 0.02, cz)) { by = off; best = { x: cx, y: g.y + 0.02, z: cz }; }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+
 // ---------------------------------------------------------------- the stuck detector
 
 export type StuckKind = 'nan' | 'bounds' | 'fallen' | 'buried' | 'wedged' | 'crease' | 'sunk' | 'trapped';
