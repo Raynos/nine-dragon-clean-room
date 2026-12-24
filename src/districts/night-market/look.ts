@@ -15,7 +15,7 @@ import { goodsMaterial, goodsSheets } from '../../look/green/goods';
 import { marketBetween } from '../../look/market/market';
 import { CARDS } from '../../zone/city/district';
 import { card } from './card';
-import { colours, hanging, lying } from './colours';
+import { colours, damp, hanging, lying } from './colours';
 import { isUp } from './shapes';
 import { Steam } from './steam';
 import { zone } from './zone';
@@ -34,7 +34,7 @@ async function breaks(phone: boolean): Promise<Looks> {
   const peace = (): void => { for (const i of HALL.stalls.keys()) m.states.show(`stall ${i + 1}`, standsAs(i + 1)); for (const r of HALL.roofs) m.states.show(`roof ${r.id}`, 'up', true); m.states.show('peace', 'there'); m.grille(false, true); };
   const lies = (): void => { if (solid) solid.of.fight.phys.movePlatform(solid.body, LIES.x, fight ? -900 : LIES.y, LIES.z); };
   return {
-    look: { ...look, lens: m.lens, damp: streaks(lying(LIES, phone), phone ? { rough: .2, thin: .4 } : {}) }, things: [...things, steam.mesh, mesh(awnings.build(), blown.material, true), mesh(goods.build(), goodsMaterial(fruit, { plain: false }), false)], solids: [...m.solids, ...shade], at: LIES, ground: { solids: [...m.ground.solids, ...feet] },
+    look: { ...look, lens: m.lens, damp: streaks(lying(LIES, phone), damp(phone)) }, things: [...things, steam.mesh, mesh(awnings.build(), blown.material, true), mesh(goods.build(), goodsMaterial(fruit, { plain: false }), false)], solids: [...m.solids, ...shade], at: LIES, ground: { solids: [...m.ground.solids, ...feet] },
     // (the last one over the lamp post, and only when every other light has gone)
     lamps: [...m.lamps, { at: m.bulb, colour: [1, .74, .42], power: 60, reach: 9, kind: 'lamp', spare: true }],
     draw: (dt) => { steam.draw(dt); m.tick(dt); }, end: () => { steam.dispose(); }, zone,
@@ -45,7 +45,7 @@ async function breaks(phone: boolean): Promise<Looks> {
     async begin(game) {
       const all = await people(game, LIES), { phys } = game.fight, body = phys.platform(stands().map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz }))); solid = { body, of: game }; lies();
       // (while it is fought here the mission has its own people)
-      const own: Extra & { sleeps(yes: boolean): void } = { tick: (dt) => { if (!fight) all.tick?.(dt); }, draw: (dt) => { if (!fight) all.draw?.(dt); }, nearest: () => (fight ? Infinity : all.nearest?.() ?? Infinity), sleeps(yes) { asleep = yes; all.sleeps?.(yes || fight); }, stop() { all.stop(); phys.removeBody(body); solid = folk = null; } }; folk = own; own.sleeps(false); return own;
+      const own: Extra & { sleeps(yes: boolean): void; readonly round: typeof all.round } = { /** (the ice man's: walks and pictures ask for it) */ round: all.round, tick: (dt) => { if (!fight) all.tick?.(dt); }, draw: (dt) => { if (!fight) all.draw?.(dt); }, nearest: () => (fight ? Infinity : all.nearest?.() ?? Infinity), sleeps(yes) { asleep = yes; all.sleeps?.(yes || fight); }, stop() { all.stop(); phys.removeBody(body); solid = folk = null; } }; folk = own; own.sleeps(false); return own;
     },
   };
 }
@@ -56,7 +56,7 @@ export const load = async ({ phone, done }: Asked = { phone: false }): Promise<L
   // (what lies on a stall is there only if that stall stands so)
   for (const i of HALL.stalls.keys()) for (const how of ['whole', 'broken']) kept.show(`stall ${i + 1}: ${how}`, how === standsAs(i + 1));
   return {
-    look: { ...look, damp: streaks(lying(LIES, phone), phone ? { rough: .2, thin: .4 } : {}) }, things: [...things, steam.mesh], solids: [...solids, ...shade], lamps, at: LIES, ground: { solids: [...ground.solids, ...feet] },
+    look: { ...look, damp: streaks(lying(LIES, phone), damp(phone)) }, things: [...things, steam.mesh], solids: [...solids, ...shade], lamps, at: LIES, ground: { solids: [...ground.solids, ...feet] },
     draw: (dt) => { steam.draw(dt); }, end: () => { steam.dispose(); }, zone, begin: (game) => people(game, LIES),
   };
 };

@@ -22,25 +22,24 @@ const RAD = Math.PI / 180;
 
 
 /** out of the art branch: what stands along the quiet walk and in the passages. `turn` 0 looks south, 90 east */
-const THINGS: readonly { name: LaneName; at: V3; turn: number; paint?: string; solid?: readonly [hx: number, high: number, hz: number] }[] = [
+export const THINGS: readonly { name: LaneName; at: V3; turn: number; paint?: string; solid?: readonly [hx: number, high: number, hz: number] }[] = [
   // on the pillars
   { name: 'meter', at: [5.14, 1.45, 4.75], turn: 90 }, { name: 'letter-boxes', at: [3.86, 1.35, 5.05], turn: -90 }, { name: 'meter', at: [3.86, 1.5, -4.8], turn: -90 },
   // the walk along the light well, its things against the shops' backs
   { name: 'altar', at: [1.5, 0, 13.36], turn: 0, solid: [0.32, 0.9, 0.21] }, { name: 'kumquat-pot', at: [0.75, 0, 13.5], turn: 20, solid: [0.3, 1, 0.3] }, { name: 'kumquat-pot', at: [2.2, 0, 13.5], turn: 200, solid: [0.3, 1, 0.3] },
   { name: 'bicycle', at: [8.1, 0, 13.45], turn: 4, solid: [0.9, 1, 0.2] }, { name: 'letter-boxes', at: [10.2, 1.25, 13.12], turn: 0 }, { name: 'meter', at: [11.2, 1.5, 13.12], turn: 0 }, { name: 'freight-crate', at: [12, 0, 13.45], turn: 6, solid: [0.35, 0.8, 0.24] }, { name: 'jar-crate', at: [12, 0.41, 13.45], turn: -8 },
-  { name: 'camellia-pot', at: [13.4, 0, 14.4], turn: 0, solid: [0.3, 1, 0.3] }, 
+  { name: 'camellia-pot', at: [13.4, 0, 14.4], turn: 0, solid: [0.3, 1, 0.3] },
   // the passage to the east hall, and its shop
-  { name: 'awning', at: [22.68, 2.62, 10], turn: -90, paint: 'ochre' }, { name: 'kumquat-pot', at: [22.3, 0, 8.75], turn: 0, solid: [0.3, 1, 0.3] }, { name: 'letter-boxes', at: [16.2, 1.25, 8.32], turn: 0 },
+  { name: 'kumquat-pot', at: [22.3, 0, 8.75], turn: 0, solid: [0.3, 1, 0.3] },
   // the two in the west
-  { name: 'awning', at: [-13.68, 2.62, 10], turn: 90 }, { name: 'tea-plaque', at: [-9.2, 2.5, 8.32], turn: 0 }, { name: 'meter', at: [-7.2, 1.5, 8.32], turn: 0 }, { name: 'camellia-pot', at: [-13.3, 0, 8.8], turn: 0, solid: [0.3, 1, 0.3] },
-  { name: 'awning', at: [-15.68, 2.62, 0], turn: 90, paint: 'grey' }, { name: 'wheel-sign', at: [-11.4, 2.5, 1.68], turn: 180 },
+
 ];
 /** what one comes to look at: kites and lanterns by the way to the stair street, goldfish by the tea, masks, birds and a shadow play in the east */
-const SHOWS: readonly { name: NightMarketName; at: V3; turn: number; paint?: string; solid?: readonly [hx: number, high: number, hz: number] }[] = [
-  { name: 'kite-stall', at: [-9.9, 0, -1.22], turn: 0, solid: [1.3, 2, 0.4] }, { name: 'night-sign', at: [-6.2, 2.75, 1.69], turn: 180, paint: 'red' }, { name: 'snack-lantern', at: [-14.2, 2.2, -1.69], turn: 0 },
-  { name: 'goldfish', at: [-9.6, 0, 8.76], turn: 0, solid: [0.7, 1.5, 0.38] }, { name: 'lantern-rack', at: [-6.9, 0, 11.4], turn: 180, solid: [0.7, 2, 0.24] }, { name: 'night-sign', at: [-5.3, 2.75, 8.32], turn: 0, paint: 'green' }, { name: 'snack-lantern', at: [-12.4, 2.2, 8.32], turn: 0 },
-  { name: 'snack-lantern', at: [-7.4, 2.3, -1.69], turn: 0 }, { name: 'snack-lantern', at: [-12.4, 2.3, 1.69], turn: 180 }, { name: 'snack-lantern', at: [-9.2, 2.3, 11.69], turn: 180 }, { name: 'snack-lantern', at: [16.6, 2.3, 11.69], turn: 180 }, { name: 'sand-pail', at: [15.2, 0, 11.4], turn: 180 }, { name: 'sand-pail', at: [15.6, 0, 11.42], turn: 160 },
-  { name: 'mask-cabinet', at: [17.9, 0, 8.5], turn: 0, solid: [0.66, 2.1, 0.17] }, { name: 'masks', at: [17.9, 0.225, 8.5], turn: 0 }, { name: 'shadow-screen', at: [18.2, 0, 11.45], turn: 180, solid: [1.04, 1.8, 0.2] }, { name: 'bird-cages', at: [20.6, 0, 11.25], turn: 180, solid: [0.47, 1.6, 0.38] }, { name: 'night-sign', at: [15.6, 2.75, 8.32], turn: 0 }, { name: 'snack-lantern', at: [20.6, 2.2, 8.32], turn: 0 },
+export const SHOWS: readonly { name: NightMarketName; at: V3; turn: number; paint?: string; solid?: readonly [hx: number, high: number, hz: number] }[] = [
+  { name: 'kite-stall', at: [-9.9, 0, -1.22], turn: 0, solid: [1.3, 2, 0.4] },
+  { name: 'goldfish', at: [-9.6, 0, 8.76], turn: 0, solid: [0.7, 1.5, 0.38] }, { name: 'lantern-rack', at: [-6.9, 0, 11.4], turn: 180, solid: [0.7, 2, 0.24] },
+  { name: 'sand-pail', at: [15.2, 0, 11.4], turn: 180 }, { name: 'sand-pail', at: [15.6, 0, 11.42], turn: 160 },
+  { name: 'mask-cabinet', at: [17.9, 0, 8.5], turn: 0, solid: [0.66, 2.1, 0.17] }, { name: 'masks', at: [17.9, 0.225, 8.5], turn: 0 }, { name: 'shadow-screen', at: [18.2, 0, 11.45], turn: 180, solid: [1.04, 1.8, 0.2] }, { name: 'bird-cages', at: [20.6, 0, 11.25], turn: 180, solid: [0.47, 1.6, 0.38] },
   { name: 'snack-lantern', at: [-0.6, 2.2, 13.1], turn: 0 }, { name: 'snack-lantern', at: [5.4, 2.2, 13.1], turn: 0 }, { name: 'lantern-rack', at: [-1.2, 0, 13.4], turn: 0, solid: [0.7, 2, 0.24] },
 ];
 /** the trader's table, seen from the aisle: x along it to his left, z towards the buyer from its back */
@@ -51,7 +50,7 @@ const WARES: readonly { name: LaidPiece['name']; at: readonly [x: number, y: num
 /** painted boards: on the red ones over the passages' shops, and by the corner where they play */
 const BOARDS: readonly { name: PrintName; at: V3; turn: number; big?: number }[] = [
   { name: 'tea', at: [4.5, 2.5, 5.645], turn: 0, big: 1.3 }, { name: 'buns', at: [4.5, 2.65, 4.355], turn: 180, big: 1.4 }, { name: 'noodles', at: [5.145, 2.75, 5.1], turn: 90, big: 1.2 },
-  { name: 'buns', at: [22.7, 2.36, 11.45], turn: -90 }, { name: 'tea', at: [-13.7, 2.3, 11.35], turn: 90 }, { name: 'noodles', at: [-15.7, 1.9, 1.5], turn: 90, big: 1.2 }, { name: 'knives', at: [-6.4, 1.75, -1.68], turn: 0 }, { name: 'snacks', at: [-2.12, 2.1, 12.6], turn: -90 }, { name: 'fish', at: [15.4, 1.9, 11.68], turn: 180 },
+  { name: 'snacks', at: [-2.12, 2.1, 12.6], turn: -90 },
 ];
 
 /** the noodle cart stands further out than in mission 1, so that somebody can stand behind it, and no stool where he eats; before the fish tank one with nothing on it, for the errand */

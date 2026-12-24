@@ -49,7 +49,7 @@ export default [
   }],
   ['great floor', 120, async (w) => {
     await w.put([-7.5, DOWN, 90], w.WEST, 1500);
-    await goes(w, 'round the whole floor, past the middle and the great sign', [[-15, 92], [-24, 92], [-24, 115], [-24, 131], [-15, 131], [-4, 128], [-4, 141], [-4, 128], [6, 129], [16, 122.6], [26, 122.6], [26, 108], [26, 97], [23.5, 90], [23.5, 98], [9.6, 100.5], [-1.5, 104.2]], DOWN);
+    await goes(w, 'round the whole floor, past the middle and the great sign', [[-15, 92], [-24, 92], [-24, 115], [-24, 131], [-14.6, 131], [-14.6, 124.6], [-6, 125.4], [-4, 135.8], [6, 131], [11.6, 124.4], [25.4, 124.2], [25.6, 108], [25.6, 97], [23.5, 90], [23.5, 97], [21, 103.8], [13, 105.6], [1, 106.6]], DOWN);
   }],
   ['iron stairs', 120, async (w) => {
     const UPWARDS = [[8.8, 107.4], [8.8, 121.4], [6.4, 121.45], [-5.6, 121.45], [-6.75, 120.9], [-6.75, 109.6], [-6.75, 106.25], [-5.3, 106.25], [8.5, 106.25], [8.5, 103]];
@@ -64,10 +64,10 @@ export default [
     await w.put([7.6 - 3.5, DOWN, -.6 + 89], w.WEST, 1500); if (!(await by('dragon-gate', 'Dragon Gate'))) return; let v = await w.until((q) => q.ready && q.y > 249, 60); if (!w.check('from the market up to the square', v.ready && v.y > 249, w.text(v))) return;
     await w.wait(2500); if (!(await by('night-market', 'Night Market'))) return; v = await w.until((q) => q.ready && Math.abs(q.y - DOWN) < .4, 60); w.check('and back to the stop in the market', v.ready && Math.hypot(v.x - 4.1, v.z - 88.4) < 2 && Math.abs(v.y - DOWN) < .4, w.text(v)); await w.wait(1500); await goes(w, 'and down the aisle from there', [[1, 88.4], [-6, 88.4]], DOWN);
   }],
-  // (beyond the closed ends of the passages the city has solid things that nobody sees: how far out he comes is asked. Whoever is stuck leaps, and may stand on a crate)
+  // (the hall has no walls to the west and east any more: he comes out onto the great floor on all three sides, and its railings hold him)
   ['ends', 60, async (w) => {
-    for (const [what, x, z, to] of [['west', -16.5, 89, -27], ['south-west', -15, 99.4, -27], ['south-east', 16, 99, 28], ['behind the stair', 18.6, 89, 28]]) {
-      await w.put([x, DOWN, z], to < 0 ? w.WEST : w.EAST, 600); await w.e.walk(to, z, .5, 5); const v = await w.is(); w.check(`the end of the passage ${what} holds him`, v.x > -19.6 && v.x < 21 && v.y > DOWN - .4 && v.y < DOWN + 2, w.text(v));
+    for (const [what, x, z, to] of [['west', -16.5, 89, -31], ['south-west', -15, 99.4, -31], ['south-east', 16, 99, 33]]) {
+      await w.put([x, DOWN, z], to < 0 ? w.WEST : w.EAST, 600); await w.e.walk(to, z, .5, 7); const v = await w.is(); w.check(`${what} he crosses the great floor, and the railing holds him`, v.x > -30.3 && v.x < 32.3 && Math.abs(v.x) > 26 && Math.abs(v.y - DOWN) < 1.4, w.text(v));
     }
   }],
   ['stair rail', 120, async (w) => {

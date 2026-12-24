@@ -1,0 +1,84 @@
+// Where things stand and people go on the market's great floor (floor.ts): the two stages, the islands of tables and goods between the lanes, the streams of
+// people through the lanes, who sells, buys, eats and looks on. Only places, in the city's metres: stages.ts draws them, people.ts puts people there.
+import type { Pose } from '../crowd/poses';
+import type { Thing } from '../crowd/things';
+import type { Way } from './walk';
+
+/** the square's middle under the open sky, with the round stage */
+export const MIDDLE = { x: 1, z: 114, wide: 20 } as const, ROUND = { r: 2.6, high: 0.46 } as const;
+/** the opera's stage under the great sign: its boards, and how high they lie */
+export const OPERA = { x0: -8.1, x1: 0.1, z0: 144.7, z1: 148, high: 0.95 } as const;
+const D = Math.PI / 180;
+
+/** a stall: the middle of its back, and where it looks (0 south, 90 east). Between the groups one stands at the railing */
+export const STALLS: readonly (readonly [x: number, z: number, turn: number])[] = [
+  ...[99.5, 102.8, 106.1, 119.5, 122.8, 126.1, 138, 141.3].map((z) => [-28, z, 90] as const), ...[126.5, 129.8, 137, 140.3].map((z) => [-11, z, -90] as const),
+  ...[-25.5, -22.2, -15.5, -12.2, 4.2, 7.5, 10.8, 15, 18.3, 24.5, 27.8].map((x) => [x, 143.2, 180] as const), ...[14, 17.3, 24.5, 27.8].map((x) => [x, 126.6, 0] as const),
+  ...[99.5, 102.8, 106.1, 118, 121.3, 137.5, 140.8].map((z) => [30, z, -90] as const),
+];
+/** round tables with four stools each: round the middle, in the islands of the street along the gorge, before the kitchens, and in the long hall */
+export const TABLES: readonly (readonly [number, number])[] = [
+  [-6.9, 109.4], [-7.2, 119.4], [12.6, 110.4], [-2.8, 122.6], [5.2, 123.4], [-17.6, 107.4], [-17.2, 110.4], [-17.4, 118], [-17.2, 121.2], [15.5, 107.5], [18.9, 107.1], [16.8, 110.2], [19.4, 118], [15.8, 119.8], [19.2, 121.8],
+  [5.4, 134.2], [8.6, 133.8], [11.8, 134.2], [15, 133.8],
+];
+/** rugs on the ground: their middle, half their length and width, which way they lie, and their colour (0 red, 1 blue, 2 green) */
+export const RUGS: readonly (readonly [x: number, z: number, hx: number, hz: number, tint: 0 | 1 | 2])[] = [[-17.4, 98.4, 1.3, 2.2, 0], [-17.4, 108.9, 1.9, 3.4, 1], [-17.3, 119.6, 1.9, 3.3, 0], [17.1, 108.4, 3.2, 3.1, 0], [17.6, 119.9, 3.5, 3.5, 2], [10.2, 134, 6.6, 1.6, 1], [-4.4, 126.6, 1.7, 1.2, 2]];
+/** what lies on the rugs of those who sell on the ground, and what stands beside the lanes: porters' goods */
+export const HEAPS: readonly (readonly [part: 'basket' | 'crates' | 'crate' | 'carton', x: number, z: number, turn: number])[] = [
+  ['basket', -18.1, 97, 0], ['basket', -16.8, 97.2, 30], ['basket', -18, 98.4, 60], ['basket', -16.7, 98.7, 10], ['crate', -17.9, 99.8, 20], ['basket', -5.2, 126.2, 0], ['basket', -3.6, 126.3, 40], ['crate', -4.4, 127.1, 80],
+  ['crates', -19, 111.9, 10], ['crates', -18.4, 116, 200], ['carton', -17.6, 116, 15], ['crates', 21, 110.2, 100], ['carton', 21.2, 111, 40], ['crates', 21.2, 116.4, 260], ['crates', 18.4, 134.2, 0], ['carton', 19.2, 134.6, 30], ['crates', 14, 125.4, 180], ['crates', 26, 125.3, 170], ['carton', 25.2, 125.5, 65], ['crates', -9.7, 132.3, 90],
+];
+/** carts with their turn */
+export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[-18.6, 91.2, 90], [-15.8, 134.6, 95], [22.8, 134, 85], [-17.6, 125.6, 10], [27.5, 88, 40]];
+/** benches before the opera, one behind the other: x0, x1, z */
+export const BENCHES: readonly (readonly [x0: number, x1: number, z: number])[] = [[-7.6, -4.6, 142], [-3.4, -0.4, 142], [-7.6, -4.6, 140.4], [-3.4, -0.4, 140.4], [-7.6, -4.6, 138.8], [-3.4, -0.4, 138.8]];
+
+/** Somebody who stays: where, which way he looks, how high he stands or sits, what he does and holds */
+export interface Stays { readonly x: number; readonly z: number; readonly face: number; readonly y?: number; readonly seat?: number; readonly pose: Pose; readonly holds?: readonly Thing[]; readonly robe?: Robe; /** one of many: a cheap figure from 15 m on */ readonly many?: true }
+export type Robe = 'red' | 'gold' | 'jade' | 'white';
+const pick = <T>(list: readonly T[], i: number): T => list[((i % list.length) + list.length) % list.length]!;
+
+/** at every stall somebody sells: with pan and ladle over the steam, calling, or behind his goods */
+export const SELLERS: readonly Stays[] = STALLS.map(([x, z, turn], i) => { const a = turn * D, cooks = i % 4 === 1; return { x: x - Math.sin(a) * 0.55, z: z - Math.cos(a) * 0.55, face: a, pose: cooks ? 'pot' : pick(['behind', 'calls', 'fold', 'haggles'] as const, i), ...(cooks && { holds: ['pan', 'ladle'] as const }) }; });
+const BUYS: readonly (readonly [Pose, readonly Thing[]])[] = [['bag', ['bag']], ['listen', []], ['haggles', []], ['bowl', ['bowl', 'sticks']], ['strap', ['pack']], ['fold', []], ['talk', []]];
+/** and before it one or two who buy */
+export const BUYERS: readonly Stays[] = STALLS.flatMap(([x, z, turn], i) => { const a = turn * D, c = Math.cos(a), s = Math.sin(a); return (i % 3 === 0 ? [0.1] : [-0.55, 0.5]).map((along, k) => { const [pose, holds] = pick(BUYS, i * 2 + k * 3); return { x: x + s * 1.72 + c * along, z: z + c * 1.72 - s * along, face: a + Math.PI + along * 0.3, pose, holds, many: true as const }; }); });
+/** at the round tables, two or three of the four stools taken */
+export const DINERS: readonly Stays[] = TABLES.flatMap(([x, z], i) => [0, 1, 2, 3].filter((k) => (k + i) % 4 !== 3 && !(i % 3 === 1 && k === 1)).map((k) => { const a = k * Math.PI / 2 + x, c = Math.cos(a), d = Math.sin(a); return { x: x + c * 0.92, z: z + d * 0.92, face: Math.atan2(-c, -d), seat: 0.46, pose: 'eat' as const, holds: ['bowl', 'sticks'] as const, many: true as const }; }));
+/** on the round stage: who beats the great drum, and who plays beside him */
+export const PLAYERS: readonly Stays[] = [{ x: MIDDLE.x, z: MIDDLE.z + 1.48, y: ROUND.high, face: Math.PI, pose: 'wash', robe: 'red' }, { x: MIDDLE.x + 1.3, z: MIDDLE.z - 0.7, y: ROUND.high, face: 120 * D, seat: 0.46, pose: 'chats', robe: 'gold' }, { x: MIDDLE.x - 1.35, z: MIDDLE.z - 0.6, y: ROUND.high, face: -120 * D, seat: 0.46, pose: 'chats', robe: 'jade' }];
+/** the dancers with their umbrellas go round them */
+export const DANCE = { r: 2, count: 4, pace: 0.75 } as const;
+/** on the opera's boards: a lady with a fan, a general, and who holds the umbrella over her */
+export const SINGERS: readonly Stays[] = [{ x: -4.9, z: 146, y: OPERA.high, face: Math.PI, pose: 'fan', holds: ['fan'], robe: 'red' }, { x: -2.6, z: 145.9, y: OPERA.high, face: Math.PI + 0.35, pose: 'proud', robe: 'gold' }, { x: -5.6, z: 147, y: OPERA.high, face: Math.PI, pose: 'umbrella', holds: ['umbrella'], robe: 'jade' }, { x: -0.8, z: 146.8, y: OPERA.high, face: Math.PI + 0.4, pose: 'tells', robe: 'white' }];
+/** on the benches, and standing behind them */
+export const AUDIENCE: readonly Stays[] = [
+  ...BENCHES.flatMap(([x0, x1, z], i) => [0.35, 0.95, 1.55, 2.2, 2.7].filter((_, k) => (k * 3 + i * 2) % 5 !== 4).map((d, k) => ({ x: Math.min(x1 - 0.25, x0 + d), z, face: 0, seat: 0.46, pose: (k + i) % 4 === 1 ? 'chats' as const : 'hears' as const, many: true as const }))),
+  ...[[-8.6, 139.4], [-6.6, 137.6], [-5, 137.4], [-2.4, 137.5], [-0.9, 137.7], [0.9, 139.8]].map(([x, z], i) => ({ x: x!, z: z!, face: Math.atan2(-4 - x!, 146 - z!), pose: pick(['fold', 'points', 'behind', 'hip'] as const, i), many: true as const })),
+];
+/** round the round stage, in a loose ring with gaps */
+export const LOOKERS: readonly Stays[] = [8, 34, 58, 104, 128, 152, 196, 222, 262, 288, 330].map((deg, i) => { const a = deg * D, r = 3.7 + (i % 3) * 0.3; return { x: MIDDLE.x + Math.sin(a) * r, z: MIDDLE.z + Math.cos(a) * r, face: a + Math.PI, pose: pick(['fold', 'laughs', 'behind', 'points', 'phone', 'hip'] as const, i), ...(i % 6 === 4 && { holds: ['phone'] as const }), many: true as const }; });
+
+/** A stream: people one after another along a ring, there on one side of the lane and back on the other */
+export interface Stream { readonly ring: readonly (readonly [number, number])[]; readonly count: number }
+export const STREAMS: readonly Stream[] = [
+  // the street along the gorge, all its length
+  { ring: [[-24.9, 88], [-24.9, 139.6], [-22.4, 139.6], [-22.4, 88]], count: 13 },
+  // between the islands and the hall
+  { ring: [[-15.4, 92], [-15.4, 124.6], [-13.2, 135.4], [-13.6, 124.6], [-13, 104.6], [-14.5, 100.6], [-14.5, 92]], count: 7 },
+  // round the round stage
+  { ring: [[1, 108], [5.2, 109.8], [7, 114], [5.2, 118.2], [1, 120], [-3.2, 118.2], [-5, 114], [-3.2, 109.8]], count: 6 },
+  // the long hall in the south, there and back on both sides of its tables
+  { ring: [[-8.2, 131], [1, 131.6], [26.4, 130.6], [26.4, 137.4], [2.6, 136.6], [-8.2, 135.4]], count: 12 },
+  // the kitchens' street
+  { ring: [[27, 92], [27, 124], [24, 124], [24, 92]], count: 9 },
+  // from the kitchens to the gorge
+  { ring: [[22, 104.9], [22, 103], [13.4, 104.1], [9.8, 104.35], [1, 105.4], [-5, 104.2], [-20, 103.8], [-20, 105], [-7.8, 106.3], [1, 106.8], [9.8, 106.6], [13, 105.9]], count: 8 },
+];
+const LOADS: readonly (readonly [Pose | null, readonly Thing[]])[] = [[null, ['bag']], [null, []], ['sack', ['sack']], [null, ['pack']], [null, []], ['crate', ['crate']], [null, []], ['pole', ['pole']], [null, ['bag']], [null, []]];
+/** everybody in the streams: his way, where on it he begins, and what he carries */
+export const FLOWS: readonly { readonly way: Way; readonly start: number; readonly pose: Pose | null; readonly holds: readonly Thing[] }[] = STREAMS.flatMap(({ ring, count }, n) => {
+  // (a stop every four metres or so, so that they begin spread out; each a little beside the one before him)
+  const line = ring.flatMap(([x, z], i) => { const [a, b] = ring[(i + 1) % ring.length]!, k = Math.max(1, Math.round(Math.hypot(a - x, b - z) / 4)); return Array.from({ length: k }, (_, j) => [x + (a - x) * j / k, z + (b - z) * j / k] as const); });
+  return Array.from({ length: count }, (_, i) => { const off = ((i * 7 + n) % 5 - 2) * 0.16, [pose, holds] = pick(LOADS, i * 3 + n); return { way: { stops: line.map(([x, z]) => [x + off, z + off] as const), ring: true, pace: 0.95 + ((i * 5 + n) % 7) * 0.06 }, start: Math.floor(i * line.length / count), pose, holds }; });
+});

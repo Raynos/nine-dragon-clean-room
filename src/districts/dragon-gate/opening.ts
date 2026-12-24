@@ -6,6 +6,7 @@ import { lanterns } from '../../look/doors/fronts';
 import type { Block } from '../../look/kit/block';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
+import { turned } from '../../look/things/make';
 import { FLOOR, WELL } from './plan';
 
 const [X0, X1, Z0, Z1] = WELL, MX = (X0 + X1) / 2, MZ = (Z0 + Z1) / 2;
@@ -36,7 +37,9 @@ const SIGNS = [['restaurant', 'tea'], ['pharmacy', 'store'], ['electric', 'herba
 
 export function opening(b: Block): void {
   const s = b.walls; b.distant = true;
-  for (const [x, z, r, low] of COLUMNS) { s.box([x - r, low, z - r], [x + r, FLOOR - .02, z + r], RED, { skip: 'yY', bevel: .05 }); for (const y of [235.4, 246.6]) s.box([x - r - .05, y, z - r - .05], [x + r + .05, y + .3, z + r + .05], GOLD, { bevel: .03 }); }
+  for (const [x, z, r, low] of COLUMNS) { s.box([x - r, low, z - r], [x + r, FLOOR - .02, z + r], RED, { skip: 'yY', bevel: .05 }); for (const y of [235.4, 246.6]) s.box([x - r - .05, y, z - r - .05], [x + r + .05, y + .3, z + r + .05], GOLD, { bevel: .03 });
+    // (those in the corners end over the market's heads in a carved bud, as the posts of a temple gate do)
+    if (low > 230) { s.box([x - r - .06, low, z - r - .06], [x + r + .06, low + .32, z + r + .06], GOLD, { bevel: .03 }); turned(s, [x, low - 1.35, z], [[.06, 0], [.3, .1], [.5, .42], [.46, .7], [.3, .86], [.62, 1.1], [.62, 1.35]], GOLD, 16, { paints: [GOLD, RED, RED, GOLD, GOLD, RED] }); } }
   SIDES.forEach(({ turn, at, long, left, right }, i) => {
     // the homes between the floors of the galleries
     let from = HOMES; for (const [k, top] of [...[...GALLERIES].reverse(), BEAM[0]].entries()) { facade(b, { left, right, from, top: top - .2, seed: 901 + i * 31 + k * 7, reach: k ? .55 : .95 }); from = top; }

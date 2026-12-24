@@ -24,11 +24,18 @@ const LYING: readonly { at: V3; colour: RGB; much: number; wide: number }[] = [
   { at: [-5.4, 3, -2.2], colour: PINK, much: .9, wide: .3 }, { at: [-5.4, 3, 1], colour: CYAN, much: .6, wide: .24 }, { at: [-6.5, 2, -.5], colour: ORANGE, much: .7, wide: .48 }, { at: [14.2, 2.4, -.4], colour: GOLD, much: .4, wide: .3 },
   // the lanterns and bulbs over the aisle, thin and amber
   { at: [-1.7, 4.3, .4], colour: AMBER, much: .6, wide: .16 }, { at: [1.2, 4, -1.2], colour: AMBER, much: .7, wide: .16 }, { at: [7.2, 4, 1], colour: AMBER, much: .7, wide: .16 }, { at: [10.6, 4.3, -.3], colour: AMBER, much: .6, wide: .16 }, { at: [4.6, 3.5, -1.5], colour: PINK, much: .6, wide: .16 }, { at: [-.6, 3.2, -1.8], colour: CYAN, much: .55, wide: .16 },
+  // the great floor round the hall (src/night/floor.ts): the signs on its columns, the great one in the south, the pole in the middle, and a stall of colour here and there
+  ...([
+    [-18, 4.6, 94, PINK, .9, .4], [-20, 4.6, 114, JADE, .8, .4], [-19, 4.6, 135, CYAN, .8, .4], [1, 4.6, 135, ORANGE, .8, .4], [20, 4.6, 114, CYAN, .8, .4], [21, 4.6, 133, PINK, .9, .4], [-28, 4.6, 114, CYAN, .7, .4], [30, 4.6, 114, ORANGE, .7, .4],
+    [-4, 7, 144.6, PINK, 1, 1.1], [1, 3.4, 114, ORANGE, 1, .5], [1, 5.6, 114, GOLD, .7, .3], [-26.8, 2.4, 102.8, JADE, .7, .2], [-12.2, 2.4, 129.8, PINK, .7, .2], [15, 2.4, 142, JADE, .7, .2], [28.8, 2.4, 102.8, PINK, .7, .2], [28.8, 2.4, 121.3, CYAN, .7, .2],
+  ] as const).map(([x, y, z, colour, much, wide]) => ({ at: [x + 3.5, y, z - 89] as V3, colour, much, wide })),
 ];
-/** on a phone the picture is narrow and the floor half of it: there three thin ones lie before him wherever he looks, and dark stone between them */
-const FEW: ReadonlySet<number> = new Set([0, 6, 10, 12, 15]);
+/** on a phone the picture is narrow and the floor half of it: there three thin ones lie before him wherever he looks, and dark stone between them. (On the great floor the signs' and the pole's) */
+const FEW: ReadonlySet<number> = new Set([0, 6, 10, 12, 15, 21, 22, 23, 24, 25, 26, 29, 30, 33, 34]);
 /** how strong and how wide of what is told above */
 const HOW = { desk: { much: .67, wide: .68 }, phone: { much: .45, wide: .5 } } as const;
+/** so many of them are drawn at a time (light/lines.ts): more would cost too much in every dot of the floor */
+export const damp = (phone: boolean): { rough?: number; thin?: number; most: number } => (phone ? { rough: .2, thin: .4, most: 8 } : { most: 24 });
 export const lying = ({ x, y, z }: { x: number; y: number; z: number }, phone = false): { at: V3; colour: RGB; power: number; wide: number }[] => { const how = phone ? HOW.phone : HOW.desk; return LYING.filter((_, i) => !phone || FEW.has(i)).map((l) => ({ at: [l.at[0] + x, l.at[1] + y, l.at[2] + z], colour: l.colour, power: l.much * 45 * how.much * (l.colour === JADE ? .85 : 1), wide: l.wide * how.wide })); };
 
 /** from wall to pillar over the aisle, and how far each sags, m */
