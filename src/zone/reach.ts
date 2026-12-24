@@ -1,4 +1,5 @@
-/** The level of the last mission he can play so far (tests/zone/reach.test.ts holds it to SEEN in pages/one/missions.ts) */
+/** Up to this level a place that keeps its own meets him as written. It is 7 since seven missions could be played, and stays so while they open anew one by one in the city; it may
+ *  never be below the last one that is open (INSIDE in pages/one/missions.ts; tests/zone/reach.test.ts) */
 export const STORY = 7;
 /** a place above what the story reaches is felt as a danger, and can still be won: so many levels above him at the most */
 export const OVER = 3;
