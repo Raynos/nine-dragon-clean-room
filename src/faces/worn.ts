@@ -1,6 +1,7 @@
 // A finished head on the game's own body. The body's clips and its acting face stay as they are: this reads the neck, the
 // head, the eyes and the moves of the mouth from them and gives them to the head, which has its own names for them.
 import * as THREE from 'three/webgpu';
+import { inSight } from '../hero/sight';
 import { ends } from '../draw/ends';
 import { PHONE, readHead } from './file';
 import { lookOf, Person } from './person';
@@ -23,7 +24,7 @@ const SAME: Record<typeof MORPHS[number], Way> = {
 /** how far the body's jaw drops (radians) when it is wide open, and what that is here */
 const JAW = .24, OPEN = .55;
 /** from this many pixels of picture between chin and crown on, the finer size is drawn; and the finest, where it was asked for */
-const NEAR = 105, CLOSE = 300;
+const NEAR = 105, CLOSE = 300, /** below it eyes and teeth are less than a pixel and are left out: three draws of the eight that somebody far off costs */ DOT = 16;
 export interface WornOptions { /** load the size for a face that fills the picture as well */ close?: boolean; /** the body keeps its own hat or helmet */ keep?: boolean }
 
 const DARK = new THREE.Color(0, 0, 0);
@@ -47,7 +48,9 @@ export class Worn {
   private now_: Person;
   private readonly rest = { chest: new THREE.Matrix4(), neck: new THREE.Matrix4(), head: new THREE.Matrix4() };
   private readonly at = new THREE.Vector3();
-  private tall = 0;
+  private tall = 0; private lens: THREE.PerspectiveCamera | null = null; private high = 0;
+  /** eyes and teeth, and whether they are left out just now */ private readonly fine: THREE.Mesh[] = []; private dot = false;
+  /** the body's (hero.ts), in the head's own measure */ private readonly ball = new THREE.Sphere();
   /** as large as the body's own head, which grows with the body */ private readonly size: number;
   /** every piece of it, and whether it throws a shadow */
   private readonly pieces: [THREE.Mesh, boolean][] = [];
@@ -67,7 +70,9 @@ export class Worn {
       p.group.position.copy(place); p.group.scale.setScalar(size); body.group.add(p.group);
       p.group.traverse((o) => {
         const mesh = o as THREE.Mesh; if (!mesh.isMesh) return;
-        mesh.userData.lit = body.lit; mesh.userData.gone = UNSEEN; goes(mesh.material as unknown as Parameters<typeof goes>[0]); this.pieces.push([mesh, mesh.castShadow]);
+        mesh.userData.lit = body.lit; mesh.userData.gone = UNSEEN; goes(mesh.material as unknown as Parameters<typeof goes>[0]); this.pieces.push([mesh, mesh.castShadow]); if (/teeth|eye|tear|flesh/.test((mesh.material as THREE.Material).name)) this.fine.push(mesh);
+        // (all of it is drawn once wherever he is. The eyes alone were left out while he was out of the picture: so no size of him was ever complete, and all of them were drawn for ever)
+        mesh.frustumCulled = false;
         let calls = 0; const drawn = (r: unknown): number => (r as THREE.WebGPURenderer).info.render.drawCalls;
         mesh.onBeforeRender = (r, _s, camera): void => { this.seen(r as unknown as THREE.WebGPURenderer, camera); calls = drawn(r); };
         // while its shader is being made, three.js passes over a mesh without a word: only the count of what was drawn tells
@@ -116,8 +121,13 @@ export class Worn {
   /** how large it stands in the picture; a shadow's camera does not count */
   private seen(renderer: THREE.WebGPURenderer, camera: THREE.Camera): void {
     const c = camera as THREE.PerspectiveCamera; if (!c.isPerspectiveCamera) return;
+    this.lens = c; this.high = renderer.domElement.height; this.measure();
+  }
+  /** (measured again before each picture: after a cut to a close-up he must not stand there for one picture as he looks from far off) */
+  private measure(): void {
+    const c = this.lens; if (!c) return;
     const away = this.at.setFromMatrixPosition(this.people[0].group.matrixWorld).distanceTo(_v.setFromMatrixPosition(c.matrixWorld));
-    this.tall = .22 / (2 * away * Math.tan(c.fov * Math.PI / 360) / c.zoom) * renderer.domElement.height;
+    this.tall = .22 / (2 * away * Math.tan(c.fov * Math.PI / 360) / c.zoom) * this.high;
   }
 
   /** the bone's turn away from its rest, in the body's own space */
@@ -129,8 +139,10 @@ export class Worn {
 
   /** once a frame, after the body has moved */
   follow(dt: number): void {
+    this.measure();
     const at = this.people.indexOf(this.now_), n = this.people.length, big = (i: number): number => (i === n - 1 ? 0 : i === n - 2 ? NEAR : CLOSE) * (i === at ? .9 : 1);
-    for (const [q, left] of this.raw) { let missing = false; q.group.traverseVisible((o) => { missing ||= left.has(o); }); if (q.group.visible && !missing) { this.raw.delete(q); q.group.traverse((o) => { if (o.userData.gone === UNSEEN) o.userData.gone = this.body.gone; }); } }
+    for (const [q, left] of this.raw) { let missing = false; q.group.traverseVisible((o) => { missing ||= left.has(o); }); if (q.group.visible && !missing) { this.raw.delete(q); q.group.traverse((o) => { if (o.userData.gone === UNSEEN) o.userData.gone = this.body.gone; if ((o as THREE.SkinnedMesh).isSkinnedMesh) inSight(o as THREE.Mesh, this.ball); else if ((o as THREE.Mesh).isMesh) o.frustumCulled = true; }); } }
+    this.ball.center.copy(this.body.ball.center).sub(this.people[0]!.group.position).divideScalar(this.size); this.ball.radius = this.body.ball.radius / this.size;
     // a size that cannot be drawn yet leaves the one before it standing, and the first of all the body's own head: nobody is ever without one
     if (this.old && this.raw.size < this.people.length) this.takeOff();
     const want = this.people.find((_, i) => this.tall >= big(i))!, p = this.raw.has(want) ? this.people.find((q) => !this.raw.has(q)) ?? want : want, { face } = this.body.anim, here = this.body.gone.value < .99, skin = this.body.meshes[0];
@@ -144,6 +156,7 @@ export class Worn {
     this.now.jawOpen = Math.min(1, (this.now.jawOpen ?? 0) + Math.max(0, face.jaw) / JAW * OPEN);
     // (its lids already rest where the painting has them; only what goes past that closes them)
     this.now.eyeBlinkLeft = this.now.eyeBlinkRight = Math.max(0, Math.min(1, (face.lid - .16) / .64));
+    const dot = !this.raw.size && this.tall < (this.dot ? DOT * 1.15 : DOT); if (dot !== this.dot) { this.dot = dot; for (const m of this.fine) m.visible = !dot; }
     p.set(this.now); p.eyes.look(p.up - face.eyePitch, face.eyeYaw);
   }
   /** chest, neck and head stand as the body's do */

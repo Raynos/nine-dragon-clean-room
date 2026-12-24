@@ -1,5 +1,6 @@
 // Puts a person together: skeleton, body, clothes, materials, cloth and the
 // animator, behind create() and update().
+import { ROOM, onceDrawn } from './sight';
 import { hairUnder } from './cuts';
 import * as THREE from 'three/webgpu';
 import { roadKit } from './road-kit';
@@ -59,6 +60,8 @@ export class Hero {
   /** Ground height under a world point; set it once, or leave null for flat ground at the feet. */
   ground: GroundProbe | null = null;
   readonly wind = new THREE.Vector3();
+  /** round his hips, in the group's space: with this out of the picture nothing of him is drawn (sight.ts) */
+  readonly ball = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), ROOM);
   /** CPU milliseconds the last update took. */
   lastMs = 0;
   /** A light of its own over all of it (r, g, b, as bright as wanted): a hit's flash, the glow of a blow that is coming. Black is none. */
@@ -94,7 +97,7 @@ export class Hero {
       this.bones[rig.id[s.bone]].add(o);
       this.sockets[name as SocketName] = o;
     }
-    this.anim = new Animator(rig, specs, seed, marks?.lidClose ?? 0.8);
+    this.anim = new Animator(rig, specs, seed, marks?.lidClose ?? 0.8); this.ball.radius = ROOM * Math.max(1, body.s);
   }
 
   /** Where the sword hangs: in the scabbard or in the right hand. update() calls this from the state. */
@@ -157,7 +160,7 @@ export class Hero {
     this.anim.update(dt, st, this.ground);
     const S = this.anim.S;
     for (let i = 0; i < this.bones.length; i++) this.bones[i].quaternion.copy(S.localQ[i]);
-    this.bones[0].position.copy(S.hipsPos);
+    this.bones[0].position.copy(S.hipsPos); this.ball.center.copy(S.hipsPos);
     if (this.head?.morphTargetInfluences) { const w = this.anim.face.weights, inf = this.head.morphTargetInfluences; for (let i = 0; i < w.length; i++) inf[i] = w[i]; }
     if (this.armedShown !== this.anim.swordInHand) { this.armedShown = this.anim.swordInHand; this.setWeapon(this.armedShown ? 'drawn' : 'sheathed'); }
     if (this.umbrella) { const u = this.anim.umbrella; this.umbrella.visible = u > 0.02; this.umbrella.scale.set(u, 0.4 + 0.6 * u, u); }
@@ -216,7 +219,7 @@ export class Hero {
     mesh.name = name;
     mesh.bind(this.skeleton, new THREE.Matrix4());
     mesh.castShadow = mesh.receiveShadow = true;
-    mesh.frustumCulled = false;
+    onceDrawn(mesh, this.ball);
     mesh.userData.lit = this.lit; mesh.userData.neon = this.neon; mesh.userData.gone = this.gone;
     this.group.add(mesh);
     this.meshes.push(mesh);
@@ -348,7 +351,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     const cm = heroMaterial({ cloth: true, courier: W.courier });
     hero.uniforms.push(cm.uniforms);
     const mesh = new THREE.Mesh(cloth.toGeometry(), cm.material); mesh.userData.own = cm.uniforms; mesh.userData.mine = hero.clothGPU.mine;
-    mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.userData.lit = hero.lit; mesh.userData.neon = hero.neon; mesh.userData.gone = hero.gone;
+    mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; onceDrawn(mesh, hero.ball); mesh.userData.lit = hero.lit; mesh.userData.neon = hero.neon; mesh.userData.gone = hero.gone;
     hero.group.add(mesh); hero.meshes.push(mesh); hero.triangles += cloth.tris;
   }
   if (out.sword && !opts.bare) {

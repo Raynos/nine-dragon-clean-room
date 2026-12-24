@@ -33,8 +33,9 @@ export function farForm(body: Hero): number {
     const face = mesh.name === 'head' || mesh.name === 'eyeShade', less = coarse(g, face ? FAR.head : FAR.cell, face), all = new Uint32Array(fine + less.length);
     all.set(g.index!.array); all.set(less, fine); g.setIndex(new THREE.BufferAttribute(all, 1)); g.setDrawRange(0, fine);
     far += less.length / 3;
-    let away = false;
-    mesh.onBeforeRender = (_r: unknown, _s: unknown, camera: THREE.Camera): void => {
+    let away = false; const was = mesh.onBeforeRender; // (sight.ts counts there)
+    mesh.onBeforeRender = (...a): void => {
+      was.apply(mesh, a); const camera = a[2];
       // (the sun's own picture is taken from nowhere: it shows what the player's lens showed last)
       const lens = camera as THREE.PerspectiveCamera; if (!lens.isPerspectiveCamera) return;
       const e = lens.matrixWorld.elements, p = body.group.matrixWorld.elements, d = Math.hypot(e[12] - p[12], e[13] - p[13] - 1, e[14] - p[14]) * Math.tan(lens.fov * Math.PI / 360) / WIDE;
