@@ -145,7 +145,8 @@ export class CityMap {
       ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop')] : []),
       ...bosses.map((b) => h('p', b.done || b.pale ? 'dim' : 'boss', tellsBoss(b))),
       ...(area?.id === id ? area.found.map((f) => h('p', 'dim', `${f.word} ${f.have}/${f.of}`)) : []),
-      ...(go ? mine.filter((t) => !t.here).map((t) => { const b = h('button', '', not ?? `${t.train ? 'By train' : 'Travel'}: ${t.name}`); b.type = 'button'; b.disabled = !!not; b.addEventListener('click', (e) => { e.stopPropagation(); this.leaving(); go(t.id); }); return b; }) : []));
+      /* (as long as he can't go, one line says why: it stood on a button for each stop, the same words twice, and which stop was which nobody could tell) */ ...(go && not && mine.some((t) => !t.here) ? [h('p', 'dim', `Travel stops: ${mine.filter((t) => !t.here).map((t) => t.name).join(', ')}`), h('p', '', not)] : []),
+      ...(go && !not ? mine.filter((t) => !t.here).map((t) => { const b = h('button', '', `${t.train ? 'By train' : 'Travel'}: ${t.name}`); b.type = 'button'; b.addEventListener('click', (e) => { e.stopPropagation(); this.leaving(); go(t.id); }); return b; }) : []));
   }
 
   private small = false;

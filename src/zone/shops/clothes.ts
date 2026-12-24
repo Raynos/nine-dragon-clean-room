@@ -5,6 +5,7 @@ import { COURIER_OUTFIT, type RGB } from '../../hero/garments';
 import type { Hero } from '../../hero/hero';
 import type { Offer, Shop } from '../../mmo/state';
 import clothesPart, { type Clothes } from '../parts/clothes';
+import type { PictureId } from '../../ui/icons';
 import type { Visit } from '../visit';
 
 export interface Cloth { name: string; does: string; coat: RGB; edge: RGB; coins: number }
@@ -26,7 +27,7 @@ export function tailor(who: Pick<Shop, 'id' | 'name' | 'keeper' | 'word'>, visit
   return {
     ...who,
     get stock(): Offer[] {
-      return Object.entries(CLOTHS).map(([id, k]) => ({ id, name: k.name, picture: 'post-coat', price: has(id) ? 0 : k.coins, does: k.does, about: 'Looks only: your gear stays as it is', not: on(id) ? 'You wear it' : null, ...(has(id) && !on(id) ? { wear: () => wear(id) } : {}) }));
+      return Object.entries(CLOTHS).map(([id, k]) => ({ id, name: k.name, picture: id === OWN ? 'post-coat' : `coat-${id}` as PictureId, price: has(id) ? 0 : k.coins, does: k.does, about: 'Looks only: your gear stays as it is', not: on(id) ? 'You wear it' : null, ...(has(id) && !on(id) ? { wear: () => wear(id) } : {}) }));
     },
     buy(id) { if (!CLOTHS[id] || has(id) || !visit.earner.spend(CLOTHS[id].coins)) return false; c.has = [...c.has, id]; return wear(id); },
   };

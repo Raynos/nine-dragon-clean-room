@@ -60,7 +60,7 @@ const INK = 'stroke="#2a1c14" stroke-width="2" stroke-linejoin="round" stroke-li
 /** a bowl with something in it: what shows over the rim */
 const steam = '<path d="M24 14c-4-4 4-6 0-11M34 13c-4-4 4-6 0-11" fill="none" stroke="#cfd8d8"/>';
 const inBowl = (inside: string): string => `<g ${INK}>${inside}<path d="M7 30h50c0 13-7 22-16 25v4H23v-4C14 52 7 43 7 30z" fill="#eef3f2"/><path d="M12 38c5 3 9-2 13 1s9 2 13-1 9 2 14 0" fill="none" stroke="#3f74a8"/></g>`;
-export const PICTURES = {
+const DRAWN = {
   // ---- the counter
   edge: `<g ${INK}><path d="M6 46 44 36l14 8-38 12z" fill="#8d99a3"/><path d="M6 46v5l14 9v-4z" fill="#66737d"/><path d="M20 56v4l38-12v-4z" fill="#78858f"/><path d="M22 41 54 7l5 1-1 6-30 30z" fill="#e8f2f5"/><path d="M27 42 56 11" fill="none" stroke="#7ad9e6"/></g><g stroke="#ffd257" stroke-width="3" stroke-linecap="round"><path d="M12 33l-6-5M18 29l-3-8M9 39H2"/></g>`,
   lining: `<g ${INK}><path d="M22 8h20l14 10-6 13-6-3v30H20V28l-6 3-6-13z" fill="#28406b"/><path d="M27 8 32 17l5-9 5 0-4 50H26L22 8z" fill="#d94f35"/></g><path d="M25 22h14M25.500 30h13M26 38h12M26.500 46h11M32 18v39" stroke="#ffd9a0" stroke-width="1.800" stroke-dasharray="3 2.500" fill="none"/>`,
@@ -99,5 +99,9 @@ export const PICTURES = {
   shoes: `<g ${INK}><path d="M6 24h16l3 10c8 4 16 4 18 10v6H6z" fill="#7a4526"/><path d="M6 50h37v5H6z" fill="#3a2418"/><path d="M28 12h14l2 10c7 4 13 5 15 10v6H44" fill="#95562f"/><path d="M24 33l5-3M28 36l5-3" fill="none" stroke="#fff3dc"/></g>`,
   coins: `<g ${INK}><ellipse cx="24" cy="46" rx="18" ry="8" fill="#b9822a"/><ellipse cx="24" cy="39" rx="18" ry="8" fill="#e2b04a"/><ellipse cx="40" cy="27" rx="18" ry="8" fill="#b9822a"/><ellipse cx="40" cy="20" rx="18" ry="8" fill="#f3cd74"/><path d="M36 17h8v6h-8z" fill="#7a4d10"/></g>`,
 } as const;
-export type PictureId = keyof typeof PICTURES;
+/** a tailor's coats: cloth, its pockets, and the belt in the colour of the edge (six blue coats hung there, and the colour is all he sells) */
+const DYED = { 'coat-slate': ['#5b6268', '#454b50', '#cfcabd'], 'coat-rust': ['#8a4526', '#6b331b', '#17130f'], 'coat-jade': ['#1f6b57', '#175243', '#c79a4a'], 'coat-plum': ['#6a2f62', '#50224a', '#c3c9d2'], 'coat-ink': ['#25262b', '#17181b', '#d9a93f'] } as const;
+const dyed = (id: keyof typeof DYED): string => { const [cloth, pocket, edge] = DYED[id]; return DRAWN['post-coat'].replace('#34507c', cloth).replace('#28406b', pocket).replace('#8a5a30', edge); };
+export type PictureId = keyof typeof DRAWN | keyof typeof DYED;
+export const PICTURES: Readonly<Record<PictureId, string>> = { ...DRAWN, ...Object.fromEntries((Object.keys(DYED) as (keyof typeof DYED)[]).map((id) => [id, dyed(id)])) as Record<keyof typeof DYED, string> };
 export const picture = (id: PictureId): string => `<svg class="picture" viewBox="0 0 64 64" aria-hidden="true">${PICTURES[id]}</svg>`;
