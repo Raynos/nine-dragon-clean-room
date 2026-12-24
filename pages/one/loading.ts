@@ -40,7 +40,7 @@ const counts = (): Counts => ({ files: (page.came?.bytes ?? 0) + (page.coming ??
 const NOW: Record<Part, string> = { files: 'Fetching the game', streets: 'Building streets and houses', people: 'Dressing the people', shaders: 'Making the shaders', lamps: 'Lighting the lamps' };
 const UNIT: Record<Kind, string> = { streets: 'pieces', people: 'people', shaders: 'shaders', lamps: 'lamps' };
 /** by the step the page is at (page.ts): what he waits for, and what is there for good */
-const AT: readonly (readonly [RegExp, Part, readonly Part[]])[] = [[/^(begins|waits|)$/, 'files', []], [/^(free|warm)$/, 'people', ['files', 'streets']], [/^heads$/, 'shaders', ['files', 'streets']], [/^(shaders)$/, 'lamps', ['files', 'streets']], [/^light$/, 'people', ['files', 'streets', 'lamps']]];
+const AT: readonly (readonly [RegExp, Part, readonly Part[]])[] = [[/^(begins|waits|)$/, 'files', []], [/^(free|warm)$/, 'people', ['files', 'streets']], /* (the mission he was in the middle of goes on: until-there.ts) */ [/^beat/, 'people', ['files', 'streets']], [/^heads$/, 'shaders', ['files', 'streets']], [/^(shaders)$/, 'lamps', ['files', 'streets']], [/^light$/, 'people', ['files', 'streets', 'lamps']]];
 
 const panel = document.getElementById('load')!, blank = panel.cloneNode(true) as HTMLElement;
 /** one load, from its first moment to the lifting of its cover */
@@ -58,7 +58,7 @@ class Load {
   /** what this place took last time, or else what it took here */ private knows(): Took { return all()[this.key] ?? (this.road ? ROAD : FIRST); }
   /** the shelf is there */ learns(): void { this.last = this.knows(); }
   /** the title learns only now which district it is */
-  names(place: string): void { const l = LEVELS[place]; this.el('.l-levels').textContent = l ? `Levels ${l[0]} to ${l[1]}` : ''; }
+  names(place: string): void { /* (a room of a mission has no levels of its own) */ const l = document.getElementById('first')?.dataset.inside === undefined ? LEVELS[place] : undefined; this.el('.l-levels').textContent = l ? `Levels ${l[0]} to ${l[1]}` : ''; }
   /** a line from the street, then a tip, and so on */
   private says(): void {
     const on = Number(shelf?.getItem('test-one.mission')?.slice(1)) || 1, lines = SAYS.filter((s) => s.from <= on), k = this.word++, tip = k % 2 ? TIPS[(k >> 1) % TIPS.length]! : null, line = lines[(k >> 1) % lines.length]!;

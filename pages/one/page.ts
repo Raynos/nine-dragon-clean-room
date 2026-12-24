@@ -70,6 +70,7 @@ import { Steady } from '../../src/draw/steady';
 import { play } from '../../src/look/finer';
 import { choose, goes, wasAt, stands, still, titled } from './title';
 import type { Cue, Drift, Free, Game, Mission, PlayedGame, Playing } from './types';
+import { amidst, DARK, lacking, LONGEST, UntilThere, type Coming } from './until-there';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
 const coarse = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
@@ -212,16 +213,33 @@ async function boot(): Promise<void> {
   const run = new Run<PlayedGame>(mission.id, mission.beats, { visit, keeper, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => open(id)])) });
 
   let town: Open | null = null, lies = 0;
+  /** the mission he is in the middle of as the page opens: it goes on by itself, under the same cover */ let amid = free && goes.place === 'city' ? amidst(visit) : null; /** ms: until then a mission that has just been given up does not go on by itself */ let waived = 0; /** whoever is still at work under a cover that is no longer waited for */ const working = new Set<() => void>();
   let covers = 0; const live = (): boolean => (run.phase === 'on' || !!town) && !covers;
   /** straight from the still into the picture, with no black in between */
   const lifts = (): void => { const first = document.getElementById('first'); if (!first || first.classList.contains('gone')) return; if (!behind) { black.style.transition = 'none'; void black.offsetWidth; black.style.transition = ''; } first.classList.add('gone'); setTimeout(() => first.remove(), 900); /* (the page has just been opened: whoever has his ground right here isn't back yet) */ game?.fight.dens.breathes(true); };
   /** In the city: whose shaders are asked for (src/look/turns.ts). Anywhere else all at once: those places are small */
   const turns = (mode: Mode): void => { const { gate } = screen.shaders; gate.mode = free && goes.place === 'city' ? mode : 'all'; gate.him = () => (game as OneGame | null)?.him?.group; };
   /** `to`: it is a way to another part of the same place, a journey by the map. Then that part's first picture stands there meanwhile, as at a door, and goes when what is seen of it is whole */
+  /** a mission's name */ const called = (id: string | null): string | undefined => visit.quests.book.quests.find((x) => x.id === id)?.name;
+  /** the loading screen over the dark, with the picture of the district he is in, or in a room of its own the mission's name. Not over words that stand on the black */ const loads = (): void => { if (gone || veiled || !game || typeof town?.playing.black === 'string' || document.body.classList.contains('loading')) return; const at = free?.where?.(game.hero.pos), first = stands({ place: goes.place ?? ARRIVES, name: at?.name ?? called(amidst(visit)) }, false); if (at) first.dataset.place = at.id; else first.dataset.inside = ''; wait.textContent = ''; document.body.classList.add('loading'); };
+  const until = new UntilThere({
+    lacks: () => lacking(town?.playing ?? null, !!amid), gone: () => gone, shows: loads,
+    async whole() { turns('first'); (game as OneGame | null)?.view?.anew(); await stands40(() => screen.pictures); await looks(); followed(); },
+    gives() {
+      const p = town?.playing as Coming | undefined, id = amidst(visit) ?? '', name = called(id) ?? 'the mission'; amid = null; waived = performance.now() + 3000; const why = `a beat of ${id} is not there after 40 s: ${(p as { beat?: string } | undefined)?.beat ?? 'it has not begun'}`; console.warn(why); if (p?.coming) p.breaks?.(new Error(why)); for (const stops of [...working]) stops();
+      const says = `The next part of ${name} did not load. The city is open meanwhile. To go on with it, open the page again.`; /* (over the city, once the cover is off) */ const tells = setInterval(() => { if (gone) { clearInterval(tells); return; } if (veiled || covers || document.body.classList.contains('loading')) return; clearInterval(tells); wait.textContent = says; wait.classList.add('told'); setTimeout(() => { wait.classList.remove('told'); if (wait.textContent === says) wait.textContent = ''; }, 10000); }, 200);
+    },
+  });
+  /** The cover goes; but if a beat is still on its way, only when its first picture is there */
+  const lightens = async (): Promise<void> => {
+    if (until.on) return; await until.waits(); if (gone || covers || veiled) return;
+    turns('slow'); document.body.classList.remove('loading'); wait.textContent = ''; /* (his breath beside a gang counts from the first picture) */ game?.fight.dens.breathes(); /* (a beat that holds the black goes on holding it) */ dark(behind); lifts();
+  };
   let away = false; const covered = async (work: () => Promise<void> | void, to?: { place: string; spot?: string; name: string }): Promise<void> => {
-    const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)); covers++; dark(true); turns(to ? 'first' : 'all'); if (to) { stands(to, false); wait.textContent = ''; document.body.classList.add('loading'); }
+    if (!to && performance.now() < waived) { waived = 0; return; }
+    const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)), stops = (): void => { if (!working.delete(stops)) return; covers--; if (!gone && !covers && !veiled) void lightens(); }; working.add(stops); covers++; dark(true); /* (work that takes its time) */ const slow = to ? 0 : window.setTimeout(loads, 200 + DARK); turns(to ? 'first' : 'all'); if (to) { stands(to, false); wait.textContent = ''; document.body.classList.add('loading'); }
     try { await rest(200); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) { (game as OneGame | null)?.view?.anew(); await atMost(stands40(() => screen.pictures), /* (as at a door) */ 40000); await looks(); followed(); } }
-    finally { covers--; if (!gone && !covers) { turns('slow'); document.body.classList.remove('loading'); wait.textContent = ''; /* (his breath beside a gang counts from the first picture) */ game?.fight.dens.breathes(); /* (a beat that holds the black goes on holding it) */ dark(behind); lifts(); } }
+    finally { clearTimeout(slow); stops(); }
   };
   /** "Unstuck" in the menu: under the dark to the nearest place where he would get up after a defeat. What he was at goes on from there, nothing is lost */
   let freed = false; const unstuck = (): void => {
@@ -264,11 +282,16 @@ async function boot(): Promise<void> {
   /** black, and nothing goes on, until a place's first pictures are whole: its shaders are made beside the drawing, and what is not ready is missing from the picture */
   /** In the city he may move as soon as all within 40 m of him is there: what is farther off comes in meanwhile, and then the sun's shadow once more, with it. Elsewhere the whole place, for it is small */
   const stands40 = (n: () => number): Promise<void> => (free && game && goes.place === 'city' ? screen.shaders.near(game.hero.pos, 40, n) : screen.shaders.all(n));
+  /** Opened again in the middle of a mission: the city goes on under the cover, without him, until that mission has gone on and its beat is there */
+  const goesOn = async (): Promise<void> => {
+    const was = input.blocked; input.blocked = true; let n = 0; const says = setInterval(() => { step(`beat ${++n}`); }, 5000); step('beat 0'); rehearses = Infinity;
+    try { /* (given up: some ticks to be rid of it) */ rehearses = await until.under() ? 0 : 24; } finally { clearInterval(says); amid = null; input.blocked = was; }
+  };
   /** what is farther off has come in: its shade too */
   const followed = (): void => { if (free && goes.place === 'city' && (screen.shaders.here < screen.shaders.asked || screen.shaders.gate.held)) void screen.shaders.all(() => screen.pictures).then(() => { if (!gone && !veiled) (game as OneGame | null)?.view?.anew(); }); };
   const cover = (): void => {
-    veiled = true; dark(true); turns('first'); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; step('warm'); const walls = screen.wear.scans.all.catch(() => new Promise<void>(() => { /* (one never came: boot says so, and the cover stays) */ })); /* (with the first pictures and not after them: what these ticks ask for comes with all the rest) */ if (free) { if (chosen) input.blocked = true; rehearses = 24; void drawsMarks().catch(() => { /* (then they are drawn when the map needs them) */ }); } await firstPictures({ arrived: () => Promise.all([(game as OneGame | null)?.arrived?.(), /* (what mission 1 changes on him, before his first picture) */ free && goes.place === 'city' && !done('m1') && game ? stained((game as OneGame).him).catch((e: unknown) => { console.warn(e); }) : null, walls]), shaders: { all: (n) => stands40(n) }, light: shines, anew: () => (game as OneGame | null)?.view?.anew(), pictures: () => screen.pictures, step }); };
-    void atMost(whole(), /* (only so that nobody waits for ever: what is not ready then is missing from the picture. But never he himself: when this was 15 s, he stood there twice as a hat and a face) */ 40000, () => { const him = (game as OneGame | null)?.him?.group; return him && !gone ? screen.shaders.stands(him, () => screen.pictures) : undefined; }).then(async () => {
+    veiled = true; dark(true); turns('first'); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; step('warm'); const walls = screen.wear.scans.all.catch(() => new Promise<void>(() => { /* (one never came: boot says so, and the cover stays) */ })); /* (with the first pictures and not after them: what these ticks ask for comes with all the rest) */ if (free) { if (chosen) input.blocked = true; rehearses = 24; void drawsMarks().catch(() => { /* (then they are drawn when the map needs them) */ }); } await firstPictures({ arrived: () => Promise.all([(game as OneGame | null)?.arrived?.(), /* (what mission 1 changes on him, before his first picture) */ free && goes.place === 'city' && !done('m1') && game ? stained((game as OneGame).him).catch((e: unknown) => { console.warn(e); }) : null, amid ? goesOn() : null, walls]), shaders: { all: (n) => stands40(n) }, light: shines, anew: () => (game as OneGame | null)?.view?.anew(), pictures: () => screen.pictures, step }); };
+    void atMost(whole(), /* (only so that nobody waits for ever: what is not ready then is missing from the picture. But never he himself: when this was 15 s, he stood there twice as a hat and a face) */ amid ? LONGEST + 35000 : 40000, () => { const him = (game as OneGame | null)?.him?.group; return him && !gone ? screen.shaders.stands(him, () => screen.pictures) : undefined; }).then(async () => {
       if (gone) return; if (chosen) input.blocked = true;
       /* (the first ticks ask for more: a shader of his own, whoever is near. Without them he was missing from the first two pictures. Before he may come in, and not after: whoever had read the title for a minute still waited half a second to two and a half for it when he pressed Play, 23 December 2026) */
       if (free) { rehearses = 0; const him = (game as OneGame | null)?.him?.group; if (him) await atMost(Promise.all([screen.shaders.stands(him, () => screen.pictures), stands40(() => screen.pictures)]), 2500); if (gone) return; }
@@ -301,7 +324,7 @@ async function boot(): Promise<void> {
 
   const tick = (): void => {
     time += M.tick; input.update(time); const ends = drift.end === undefined ? Infinity : Math.max(0.15, (drift.end - drift.gone) / 20); drift.speed += Math.max(-2.2 * M.tick, Math.min(1.2 * M.tick, Math.min(drift.to, ends) - drift.speed)); drift.gone += drift.speed * M.tick;
-    spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live());
+    spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live() || veiled && !!amid);
     /* (not behind the big map: he sees no door there) */ const u = live() && !round.hud.map.on ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game); spent.tick(words.talking, playing);
     if (game && live()) { hintsOf(game).tick(M.tick / game.hero.pace); weakOf(game).tick(M.tick); stuckOf(game).tick(M.tick, game.hero, !game.fight.fighting && !words.talking && !filmed, /* (only there the menu has "Unstuck") */ !!where && goes.place === 'city', !words.talking && !filmed, input.isHeld('attack') || input.isHeld('heavy') || input.isHeld('fire')); } if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
@@ -312,7 +335,7 @@ async function boot(): Promise<void> {
     pause.talking(words.talking);
     const g = game; if (!g) { for (let n = clock.advance(dt); n > 0; n--) tick(); return; }
     if (veiled) town?.early();
-    for (let n = clock.advance(veiled && !rehearses ? 0 : g.fight.pace(dt * g.hero.pace)); n > 0; n--) { if (veiled && !rehearses) break; tick(); if (veiled) rehearses--; }
+    for (let n = clock.advance(veiled && !rehearses || until.rests ? 0 : g.fight.pace(dt * g.hero.pace)); n > 0; n--) { if (veiled && !rehearses || until.rests) break; tick(); if (veiled) rehearses--; }
     const now = game!, p = playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = !live() && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
     // (from one film to the next its last picture stands until the next one is there: no flash of the game's own lens in between)
@@ -322,6 +345,7 @@ async function boot(): Promise<void> {
     opening = run.phase === 'opens' ? opening + dt : 0; const film = live() ? now.filmed ?? !!p?.lens : run.phase === 'opens' && !veiled && !behind && run.beat.place === seen && opening < 0.3 ? filmed : run.phase !== 'over'; filmed = film;
     // (a beat may be played behind the black, with a line on it. And it stays black until the beat after it is ready)
     /* (a cover inside a black beat: the black stays, or he sees the place between the two) */ const line = live() ? p?.black : (run.phase === 'opens' || covers > 0) && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; words.told(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); if (behind && p?.stays) pause.ends(); }
+    /* (from one beat to the next, in another place) */ if (line === true && !veiled && !covers && !until.on && (p as Coming | null)?.coming) void lightens();
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
     /* (nobody speaks before there is a picture) */ if (!veiled) words.tick(dt, { fight: now.fight.fighting, /* (in a story's small game people go on speaking, or it never ends: tests/zone/stories-side.test.ts) */ busy: film && !p?.speaks, /* (one voice at a time in a street) */ passer: mmo.spoken ? null : passer }); goal.draw(dt, film || words.talking);
     offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = live() && !words.talking ? (film || run.beat.id === 'hatch' ? null : belowOf(now)?.prompt as NonNullable<Playing['prompt']> | null | undefined) ?? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && live() && !round.hud.map.on ? p?.use?.() ?? null : null, mute = !pr && !!u?.mute, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(live() ? p : null, film || words.talking);

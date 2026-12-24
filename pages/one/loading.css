@@ -31,7 +31,7 @@
 @media (min-width: 1700px) and (min-height: 950px) { .l-box { zoom: 1.24; width: 520px; } .l-lore { zoom: 1.18; } .l-levels { font-size: 24px; } }
 /* what goes wrong stands over it (index.html) */
 /* (nothing of it has begun) */ .load li:not(.now):not(.done) span:empty + u { opacity: .6; }
-.loading #wait { bottom: auto; top: calc(9vh + var(--safe-top)); width: fit-content; max-width: min(560px, 80vw); margin: 0 auto; padding: 14px 24px; background: #0b0e12f2; border: 1px solid #f0c87880; border-radius: 3px; text-shadow: none; }
+.loading #wait, #wait.told { bottom: auto; top: calc(9vh + var(--safe-top)); width: fit-content; max-width: min(560px, 80vw); margin: 0 auto; padding: 14px 24px; background: #0b0e12f2; border: 1px solid #f0c87880; border-radius: 3px; text-shadow: none; }
 .loading #credits { opacity: 0; } .loading #rough { display: none; }
 @media (orientation: landscape) and (max-height: 520px) {
   #first:has(.load) h1 { bottom: calc(150px + var(--safe-bottom)); font-size: clamp(30px, 5vw, 44px); max-width: 44vw; left: calc(20px + var(--safe-left)); }
