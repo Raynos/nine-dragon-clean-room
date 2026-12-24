@@ -20,7 +20,7 @@ export interface Line { id: string; /** its two ends */ a: Vec; b: Vec; /** how 
 const DT = M.tick;
 export class Torches {
   t = 0;
-  /** how much each has of him, 0 to 1. At 1 there is a shout, and a bolt */
+  /** how much each has of him, 0 to 1. At 1 there is a shout, and a bolt; under 0 whoever shot is loading again */
   readonly has: number[];
   readonly aim: Vec[];
   /** seconds a cut line's sheets still hang there */
@@ -38,8 +38,8 @@ export class Torches {
       // it rests a moment at each place and moves on
       const n = o.over.length, u = ((this.t / o.round) % 1) * n, k = Math.floor(u), f = clamp((u - k - 0.25) / 0.75, 0, 1), e = f * f * (3 - 2 * f), a = o.over[k], b = o.over[(k + 1) % n], aim = this.aim[i];
       aim.x = a.x + (b.x - a.x) * e; aim.y = a.y + (b.y - a.y) * e; aim.z = a.z + (b.z - a.z) * e;
-      if (this.sees(i, at)) { this.lit = true; this.has[i] += DT / K.torchSees; if (this.has[i] >= 1) { this.has[i] = 0; this.onSeen?.(o); } }
-      else this.has[i] = Math.max(0, this.has[i] - (DT / K.torchSees) * K.torchForget);
+      if (this.sees(i, at)) { this.lit = true; this.has[i] += DT / K.torchSees; if (this.has[i] >= 1) { this.has[i] = -K.torchLoads / K.torchSees; this.onSeen?.(o); } }
+      else this.has[i] = this.has[i] < 0 ? Math.min(0, this.has[i] + DT / K.torchSees) : Math.max(0, this.has[i] - (DT / K.torchSees) * K.torchForget);
     });
   }
   private sees(i: number, at: Vec): boolean {

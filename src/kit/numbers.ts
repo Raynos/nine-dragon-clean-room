@@ -47,6 +47,7 @@ export const KIT = {
   coffinUp: start(1.6, 's', 'to get it up again after it has touched the ground'),
   // the climb with Yun (M2)
   torchSees: start(0.75, 's', 'in a torch this long and they shout'),
+  torchLoads: start(0.9, 's', 'until the next bolt can follow: without it whoever kept climbing in the light slid down faster than he rose'),
   torchForget: start(0.6, 'x', 'how fast that runs back down in the dark'),
   boltHurt: start(18, 'pts', 'what a bolt costs him. Never her'),
   sheetTime: start(9, 's', 'wet sheets hang between them and the light before they slide off'),
