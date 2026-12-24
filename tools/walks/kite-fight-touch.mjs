@@ -6,6 +6,7 @@ export default [
   ['line', 200, async (w) => {
     if (!(await w.open())) return; await w.put([181.6, 395.13, -233], w.WEST, 2000); await w.put([180.8, 395.13, -233.8], w.WEST, 1200); await w.until((q) => /line/.test(q.use ?? ''), 25); await w.wait(400); const it = await sees(w, 'line'); if (!w.check('a line can be tapped', !!it, w.text(await w.is()))) return; w.say('   ', JSON.stringify(it)); await w.tap(...it.at, 80); await w.wait(1500);
     w.check('he flies', /Kite 1 of 3/.test(await string(w)), await string(w));
+    const over = await w.p.evaluate(() => { const c = document.querySelector('.kite-count'), r = c?.getBoundingClientRect(); return c && r.width ? { says: c.textContent, left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), foot: Math.round(r.bottom) } : null; }); w.check('and he reads both strings and the wind', /Your string/.test(over?.says ?? ''), JSON.stringify(over));
   }],
   ['steers', 60, async (w) => {
     const { side } = await w.p.evaluate(() => ({ side: getComputedStyle(document.querySelector('#touch')).pointerEvents })); w.say('    the stick:', side); await w.finger.down(1, 300, 250); await w.finger.move(1, 372, 250); await w.wait(2500); const says = await sees(w, 'Crossed|Steer|line run'); w.say('    it says:', JSON.stringify(says));

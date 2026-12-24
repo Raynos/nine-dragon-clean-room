@@ -21,8 +21,11 @@ function slide(on: Window | null): { side(): number; stop(): void } {
   const all = [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up]] as const; for (const [n, f] of all) on.addEventListener(n, f);
   return { side: () => Math.max(-1, Math.min(1, (x - from) / SLIDES)), stop() { for (const [n, f] of all) on.removeEventListener(n, f); } };
 }
-/** on glass: the button that lets him out, for the stick is hidden meanwhile. Gives back what takes it away */
-function leaveButton(does: () => void): () => void { if (typeof document === 'undefined') return () => {}; const b = Object.assign(document.createElement('button'), { type: 'button' as const, className: 'kite-leave', textContent: 'Leave' }); b.onclick = does; document.body.append(b); return () => { b.remove(); }; }
+/** What stands over the picture while he flies: which kite, both strings and the wind (the page's own counter goes while a deed has a lens), and on glass the button that lets him out, for the stick is hidden */
+function above(leaves: () => void): { says(count: string): void; stop(): void } {
+  if (typeof document === 'undefined') return { says() {}, stop() {} }; const count = Object.assign(document.createElement('p'), { className: 'kite-count' }), leave = Object.assign(document.createElement('button'), { type: 'button' as const, className: 'kite-leave', textContent: 'Leave' });
+  leave.onclick = leaves; document.body.append(count, leave); return { says(t) { if (count.textContent !== t) count.textContent = t; }, stop() { count.remove(); leave.remove(); } };
+}
 function flown(o: Zone, r: KiteFightAt, shows: () => void): { readonly on: boolean; offer(): Offer | null; pin(): Mark; draw(dt: number): void; end(): void } {
   const { game, visit, mmo, haul } = o, ID = `kites ${r.id}`, saved = visit.file.hero.get(racesPart), look = new KiteFightLook(r); game.scene.add(look.group); let now: KiteFight | null = null, blows = 0, had = false;
   /** he carries somebody: his hands are full */ const laden = (): boolean => game.hero.people.length > 0;
@@ -31,12 +34,12 @@ function flown(o: Zone, r: KiteFightAt, shows: () => void): { readonly on: boole
   /** behind the two, low, so that their hands are at the bottom of the picture and the longest line still is in it */
   const eye = (): Lens => { const tall = game.camera.aspect < 1, back = tall ? 9 : 5.2, e = { x: m.x - out.x * back - side.x * .4, y: m.y + .55, z: m.z - out.z * back - side.z * .4 }; return { eye: e, look: { yaw: Math.atan2(-out.x, -out.z), pitch: tall ? .5 : .47 }, fov: tall ? 80 : 68 }; };
   const begins = (): void => {
-    const q = new KiteFight(Math.random), finger = slide(typeof window === 'undefined' ? null : window); let zoom = 0, moved = false, t = 0, free = false, leaves = false, saws = 0; const gone = leaveButton(() => { leaves = true; });
+    const q = new KiteFight(Math.random), finger = slide(typeof window === 'undefined' ? null : window); let zoom = 0, moved = false, t = 0, free = false, leaves = false, saws = 0; const top = above(() => { leaves = true; });
     const playing: Playing = {
-      hands: 'none', stop() { now = null; finger.stop(); gone(); shows(); }, skip() { leaves = true; },
+      hands: 'none', stop() { now = null; finger.stop(); top.stop(); shows(); }, skip() { leaves = true; },
       tick(dt) {
         if (leaves) return 'lost'; if (blows) return off('You are in a fight. The line is cut.'); if (q.over) return 'done'; t += dt; const x = o.input.move.x || finger.side(); if (Math.abs(x) > .2) moved = true;
-        /* (the press that gave him the line is not the one that pulls) */ const held = game.hand.isHeld('interact'); if (!held) free = true; const told = q.tick(dt, x, held && free);
+        /* (the press that gave him the line is not the one that pulls) */ const held = game.hand.isHeld('interact'); if (!held) free = true; const told = q.tick(dt, x, held && free); top.says(playing.count ?? '');
         if (told === 'touch') game.sound('table_tap', r.start); else if (told === 'cut') { game.sound('gong', r.rival); mmo.note({ type: 'say', text: q.cut === FLYERS.length ? 'Cut. That was the last of them.' : 'Cut! The next one lets his kite up.' }); o.soon(); } else if (told === 'lost') { game.sound('ui_deny'); mmo.note({ type: 'say', text: 'Your line is through. There it goes.' }); }
         if (q.crossed && (saws += dt) > .35) { saws = 0; game.sound('rustle', r.start); } return 'on';
       },
@@ -47,7 +50,7 @@ function flown(o: Zone, r: KiteFightAt, shows: () => void): { readonly on: boole
       },
       lens(dt) { zoom += dt / GOES; return zoom < .3 ? null : eye(); },
     };
-    if (!o.plays(playing, (how) => { if (how === 'done') result(q); })) { finger.stop(); gone(); return; } now = q; blows = 0; look.opens().catch((e: unknown) => console.warn('the kites did not come:', e)); game.put({ at: r.start, facing: r.facing }); shows();
+    if (!o.plays(playing, (how) => { if (how === 'done') result(q); })) { finger.stop(); top.stop(); return; } now = q; blows = 0; look.opens().catch((e: unknown) => console.warn('the kites did not come:', e)); game.put({ at: r.start, facing: r.facing }); shows();
   };
   const result = (q: KiteFight): void => {
     const was = saved.best[r.id], medal = medalOf(r.medals, q.cut), day = o.clock.day(), key = (x: string): string => `${r.id}.${x}`, fresh = medal ? MEDALS.slice(0, MEDALS.indexOf(medal) + 1).filter((x) => saved.paid[key(x)] === undefined) : []; let xp = 0, coins = 0;
