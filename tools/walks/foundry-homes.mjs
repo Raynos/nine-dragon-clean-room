@@ -26,7 +26,3 @@ export default [
   ['tea', 60, (w) => w.counter([-174.5, Y, 139.2], -Math.PI / 2, 'canteen\'s counter')],
   ['again', 90, async (w) => { await w.put([-164.2, Y, 118], w.SOUTH, 1500); await w.again('in the yard'); }],
 ];
-export const sets = [
-  ['src/districts/foundry-homes/card.ts', 'STANDS = false', 'STANDS = true'],
-  ['src/districts/slag-road/card.ts', "wide: 4, high: 3.6, to: 'foundry' }],", "wide: 4, high: 3.6, to: 'foundry' }, { at: { x: -166, y: Y, z: 103.8 }, facing: 0, wide: 8, high: 3.6, over: 6, to: 'foundry-homes' }],"],
-];
