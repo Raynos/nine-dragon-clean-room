@@ -35,13 +35,14 @@ export interface Head {
   /** or a floor of his own making, once its ground is in: null until then */ walks?(o: Zone, mark: Mark): GridNav | null;
   /** the lens of the fight a little otherwise (Playing.shot) */ shot?: Playing['shot'];
   /** further from his mark than so many metres for so many seconds, and one has left */ left?: { m: number; s: number };
-  /** What answers each of his blows, by its id, in one short sentence. Who has lost three times reads the one for the blow that cost him most */ learns?: Readonly<Record<string, string>>;
+  /** What answers each of his blows, by its id, in one short sentence. Whoever has lost to him reads the one for the blow that cost him most */ learns?: Readonly<Record<string, string>>;
+  /** What this fight is about, in one line, said as it begins to whoever has not beaten him yet: no fight asks for something that nobody has told him */ rule?: string;
   /** what belongs to his place and is there with or without him */ ground?(o: Zone, mark: Mark): Running;
   stands(a: Asked): Stood;
   /** so far round his mark lies the ground of his fight (m): a page that opens in it puts him outside, at the way in. Not for one whose ring reaches a district's edge: he who walks in there would be put back too */ ring?: number;
 }
 /** after so many defeats he is told what he missed */
-const TOLD = 3;
+const TOLD = 1;
 /** he never comes into being before somebody's eyes (m) */
 export const UNSEEN = 55;
 
@@ -76,7 +77,7 @@ export class There implements Running {
   }
   private talk(which: 'before' | 'again' | 'after'): Playing { const { is, o: { game }, h: { id } } = this, name = `${id}/${which}`; return is ? headTalk(game, name, is.foe, is.wears.group, which !== 'after') : game.talk(name); }
   private begins(): void {
-    const { is, o } = this; if (!is || is.foe.gone || this.fights) return; this.spoke = this.fights = true; is.begins?.(); this.offers(); is.foe.hold(0); is.foe.wake();
+    const { is, o } = this; if (!is || is.foe.gone || this.fights) return; this.spoke = this.fights = true; if (this.h.rule && !this.won) o.mmo.note({ type: 'say', text: this.h.rule }); is.begins?.(); this.offers(); is.foe.hold(0); is.foe.wake();
     o.plays({ hands: 'all', duel: true, ...(this.h.shot ? { shot: this.h.shot } : {}), tick: () => (this.fights && this.is === is ? 'on' : 'done'), stop() {}, get count() { return is.count?.() ?? null; } }, undefined, 'offers');
   }
   private beaten(): void {

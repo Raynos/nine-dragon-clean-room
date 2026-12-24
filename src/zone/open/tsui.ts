@@ -24,6 +24,7 @@ export const FLOOR = [12, 1.5] as const;
 const FRESH = 'Do something that isn\'t on her cards.';
 export default worldBoss({
   id: ID, name: 'Tsui', body: TSUI_BODY, reach: 3, floor: FLOOR, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  rule: 'Her cards hang there: she has an answer to the three things you do most. Do something else.',
   learns: {
     down: `Parry it. ${FRESH}`, across: `Parry it. ${FRESH}`, late: 'She knows that you parry. The first swing never comes: parry the second.', rap: `That was a blow from her cards. ${FRESH}`, there: 'She knows which way you dash. Dash another way, or parry.',
     oak: 'She bends her knees for the oak. Dash as it flies.', balsa: 'A chair she only stoops for is balsa. Let it break on you, and strike.',

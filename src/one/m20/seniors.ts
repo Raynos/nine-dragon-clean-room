@@ -30,6 +30,9 @@ export class Pair {
   readonly halves: Half[] = []; /** pairs so far; and which of them leads this one */ pairs = 0; first: Side = 'right';
   phase: 'stands' | 'strikes' | 'open' = 'stands'; private t = 0; private second = false; private at: Vec; private facing = 0; private rest: number = PAIR.rests[0]; readonly gaps: number[] = [];
   constructor(private readonly game: Game, /** in the landing's own metres; where the two stand is told in the fight's */ at: Vec, private readonly lifts: (h: Half, up: boolean) => void, private readonly door = new Doorway()) { this.at = { ...at }; this.facing = 0; }
+  /** so many of their pairs he has stopped, both blades of it, and s since they stood open for the first time: till then the screen says how it goes */ stopped = 0; met = 0;
+  /** what to press, while it would do something and he has not done it yet: one parry, held, for two blades */
+  get offer(): { text: string; press: 'parry' | 'attack' } | null { return this.up.length < 2 || this.stopped >= 2 ? null : this.phase === 'strikes' ? { text: 'Hold: one parry for both blades', press: 'parry' } : this.phase === 'open' ? { text: 'Both blades are out: strike', press: 'attack' } : null; }
   get gap(): number { return Math.max(PAIR.gap[1], PAIR.gap[0] - PAIR.closer * Math.max(0, this.pairs - 1)); }
   private get up(): Half[] { return this.halves.filter((h) => h.f.alive && !h.f.yielded); }
   half(side: Side): Half | undefined { return this.up.find((h) => h.side === side); }
@@ -41,10 +44,10 @@ export class Pair {
     if (this.phase === 'stands') {
       const there = up.every((q) => Math.hypot(q.f.pos.x - this.spot(q.side).x, q.f.pos.z - this.spot(q.side).z) < 0.35 && q.f.st === 'fight'); if (this.t < this.rest || !there || d > PAIR.near || fight.fighter.down) return;
       // (never the same one three times, and nobody can count on it: only the water says)
-      this.pairs++; this.gaps.push(this.gap); if (up.length > 1) this.first = this.pairs === 1 ? 'right' : this.pairs === 2 ? 'left' : fight.rng.next() < 0.5 ? 'right' : 'left'; this.phase = 'strikes'; this.t = 0; this.second = up.length < 2; (this.half(this.first) ?? up[0]!).lift(); this.lifts(this.half(this.first) ?? up[0]!, true); return;
+      this.pairs++; this.met = 0; this.gaps.push(this.gap); if (up.length > 1) this.first = this.pairs === 1 ? 'right' : this.pairs === 2 ? 'left' : fight.rng.next() < 0.5 ? 'right' : 'left'; this.phase = 'strikes'; this.t = 0; this.second = up.length < 2; (this.half(this.first) ?? up[0]!).lift(); this.lifts(this.half(this.first) ?? up[0]!, true); return;
     }
     if (this.phase === 'strikes') {
-      const other = this.half(this.first === 'right' ? 'left' : 'right'); if (!this.second && this.t >= this.gap) { this.second = true; if (other) { other.lift(); this.lifts(other, true); } } const end = PAIR.wind + (up.length > 1 ? this.gap : 0) + 0.12; if (this.t > end) { this.phase = 'open'; this.t = 0; } return;
+      const other = this.half(this.first === 'right' ? 'left' : 'right'); if (!this.second && this.t >= this.gap) { this.second = true; if (other) { other.lift(); this.lifts(other, true); } } const end = PAIR.wind + (up.length > 1 ? this.gap : 0) + 0.12; if (this.t > end) { this.phase = 'open'; this.t = 0; if (this.met >= 2) this.stopped++; } return;
     }
     if (this.t > (up.length > 1 ? PAIR.open : PAIR.alone)) { this.phase = 'stands'; this.t = 0; this.rest = PAIR.rests[0] + (PAIR.rests[1] - PAIR.rests[0]) * clamp(this.pairs / 5, 0, 1); for (const q of up) this.lifts(q, false); }
   }
@@ -67,11 +70,11 @@ export const seniorsAt = (door: Doorway): Beat => ({ game, fresh, tries }) => {
   if (fresh || tries) game.put('landing'); game.light.reset(); const { landing } = STAIR, { fight } = game, water = waterOf(game), y = landing.y + WATER, mid = { x: 0, y: landing.y, z: landing.z0 - 6.4 }; let over = 0, out = false;
   /** the point of that one's sword, where it rests */
   const point = (h: Half): Vec => { const a = h.f.facing - door.out + (h.side === 'right' ? -0.35 : 0.35), p = door.from(h.f.pos); return { x: p.x + Math.sin(a) * 0.85, y, z: p.z + Math.cos(a) * 0.85 }; };
-  const pair = new Pair(game, mid, (h, up) => water.ring(point(h), y, up, h.side), door), foes = (['right', 'left'] as const).map((side) => { const at = pair.spot(side), f = fight.spawn('cleaver_boy', 20, at, { facing: door.out, committed: true, /* (the city knows no ground up there: by its ways they are lost at their first step on it) */ ...(game.ways ? { nav: game.ways as never } : {}), own: { ...OWN.senior!, id: 'senior', name: side === 'right' ? 'Senior' : 'Other senior', asks: '', hp: 1, attacks: [CUT('right'), CUT('left')], mind: (q, b) => new Half(q, b, pair, side) } }); f.wake(); return f; }); game.cue('first-landing');
+  const pair = new Pair(game, mid, (h, up) => water.ring(point(h), y, up, h.side), door), foes = (['right', 'left'] as const).map((side) => { const at = pair.spot(side), f = fight.spawn('cleaver_boy', 20, at, { facing: door.out, committed: true, /* (the city knows no ground up there: by its ways they are lost at their first step on it) */ ...(game.ways ? { nav: game.ways as never } : {}), own: { ...OWN.senior!, id: 'senior', name: side === 'right' ? 'Senior' : 'Other senior', asks: '', hp: 1, attacks: [CUT('right'), CUT('left')], mind: (q, b) => new Half(q, b, pair, side) } }); f.wake(); return f; }); game.cue('first-landing'); const deaf = fight.on((e) => { if (e.type === 'parry' && foes.includes(e.tell.foe)) pair.met++; });
   const playing: Goes & Playing & { readonly pair: Pair } = {
-    pair, hands: 'all', get to() { return over > 0 ? { x: 0, y: landing.y, z: landing.z1 + 0.6 } : null; }, skip() { out = true; },
+    pair, hands: 'all', get prompt() { return pair.offer; }, get to() { return over > 0 ? { x: 0, y: landing.y, z: landing.z1 + 0.6 } : null; }, skip() { out = true; },
     tick(dt) { if (fight.fighter.down || !fight.fighter.alive) return 'lost'; pair.tick(dt); /* (one who has fallen off or is gone is out as well, or it would never end) */ if (foes.every((f) => f.yielded || f.gone || !f.alive)) over += dt; return out || over > 2.2 ? 'done' : 'on'; },
-    stop() { for (const f of foes) if (!f.yielded && !f.gone) fight.remove(f); },
+    stop() { deaf(); for (const f of foes) if (!f.yielded && !f.gone) fight.remove(f); },
   };
   return playing;
 };

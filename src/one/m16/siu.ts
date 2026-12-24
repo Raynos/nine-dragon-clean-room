@@ -18,7 +18,7 @@ export const SIU = {
   /** s his hooks stay open before he gives up waiting and strikes */ lures: 2.4, /** so long is he open: after his second blow, when he was fooled, and after he came down */ open: { struck: 0.95, fooled: 1.7, fell: 1.3 },
   /** he has the sword: s Tao can do nothing but step, and how far (m) in how long (s) he is tugged */ caught: 0.7, tugs: 1.5, over: 0.28, /** and from the catch on he waits so long (s) before he strikes: the sign for it comes when Tao's hands are his own again */ after: 1, /** s out of reach before he comes to him by way of the post */ bored: 2.4,
   /** s between two strings; so far along the ridge from where it is held it finds somebody (m) */ string: 10, wide: 3.4,
-  /** up on the post for so long (s) before the warning begins, and how high (m) */ up: 0.5, /** at the last one: s without a try until somebody shows how it is done */ shows: 30,
+  /** up on the post for so long (s) before the warning begins, and how high (m) */ up: 0.5, /** at the last one: s without a try until somebody shows how it is done */ shows: 9,
   /** so near he strikes (m), and so far off he waits */ near: 2.7, eases: [1, 0.75, 0.5],
 } as const;
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 3], wind: 1, recover: 0.4, cd: 0.1, mul: 1, reach: 2.6, arc: 130, lock: 0.15, ...o });

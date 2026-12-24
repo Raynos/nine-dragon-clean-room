@@ -24,6 +24,7 @@ export default worldBoss({
   // (she is slight, and there is nobody else to look out for)
   shot: { boom: 0.8, rise: -0.12 },
   id: ID, name: 'Mrs Yiu', body: YIU_BODY, reach: 3, greets: true, floor: [7, 1.1], ring: 7.6, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  rule: 'Chains slack: the floor falls, and your blows bounce off. Chains tight: strike.',
   learns: { hook: 'Turn her hook aside with the blade, then cut while the floor is heavy.', butt: 'She drives the butt of the hook at whoever stands too close: dodge it.', weight: 'When the cable squeals, get away from the open side.', brake: 'While the platform falls, hold the parry until the brake bites.' },
   ground(o, { at, facing }) {
     // (the platform's own +x is the open side, to her right as she looks along it; its -z is the side one comes from)

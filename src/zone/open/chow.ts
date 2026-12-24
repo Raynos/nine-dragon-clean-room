@@ -30,6 +30,7 @@ const AISLE = { boom: 0.95, tilt: -0.72, rise: 1.25 } as const, TILES = { boom: 
 const curtains = new WeakMap<object, ChowCurtains>();
 const FIRST = 'Parry the first iron, after the tick on the bedpost: that breaks the whole row.';
 export default worldBoss({
+  rule: 'In the aisle a wide cut sticks in the bedposts. Parry the first iron, then strike.',
   learns: { left: FIRST, right: FIRST, elbow: `${FIRST} In the aisle only the point goes through; wide cuts stick in the posts.`, drop: 'One curtain stirs before she drops: slide away from that bunk.' },
   id: ID, name: 'Chow', body: CHOW_HEAD_BODY, reach: 3, greets: true, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   shot: SHOT,

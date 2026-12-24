@@ -44,9 +44,9 @@ describe('a head of a district', () => {
   it('beats him: he gets up at the way in, and is met with the other word by somebody a little kinder', async () => {
     t.press(); await t.ticks(0.2); t.r.fight.remove(t.r.fight.foes[0]!); await t.ticks(0.2); expect(t.put.length).toBe(1); expect(t.asked.map((a) => a.tries)).toEqual([0, 1]); expect(t.word).toBe('Fight Him'); expect(t.ends.length).toBe(1); t.press(); await t.ticks(0.2); expect(t.talks).toEqual(['him/before', 'him/again']);
   });
-  it('tells him from the third defeat on what cost him most', async () => {
+  it('tells him from the first defeat on what cost him most', async () => {
     const loses = async (...by: readonly (readonly [string, number])[]): Promise<void> => { t.press(); await t.ticks(0.2); const foe = t.r.fight.foes[0]!; for (const [id, amount] of by) t.r.fight.emit({ type: 'hurt', tell: { foe, attack: { id } }, amount } as never); t.r.fight.remove(foe); await t.ticks(0.2); };
-    await loses(['slash', 5], ['shove', 3]); await loses(['shove', 6]); expect(t.notes).toEqual([]); await loses(['slash', 1]); expect(t.notes).toEqual(['Step back.']); await loses(['slash', 9]); expect(t.notes).toEqual(['Step back.', 'Turn it aside.']); await loses(['a blow without a word', 90]); expect(t.notes.length).toBe(2);
+    expect(t.notes).toEqual([]); await loses(['slash', 5], ['shove', 3]); expect(t.notes).toEqual(['Turn it aside.']); await loses(['shove', 6]); expect(t.notes).toEqual(['Turn it aside.', 'Step back.']); await loses(['a blow without a word', 90]); expect(t.notes.length).toBe(2);
   });
   it('is beaten: once a sure piece and his last word, then nothing until half an hour is over and nobody looks', async () => {
     t.press(); await t.ticks(0.2); const xp = t.visit.earner.person.xp; wins(t); expect([t.prizes, t.given, t.marks]).toEqual([1, 1, 0]); expect(t.visit.earner.person.xp).toBeGreaterThan(xp); await t.ticks(3); expect(t.talks).toEqual(['him/before', 'him/after']);

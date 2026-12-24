@@ -35,6 +35,7 @@ class Planks {
 }
 const views = new WeakMap<object, { view: RivetView; rivets: Parameters<RivetView['draw']>[1]; fire: number }>();
 export default worldBoss({
+  rule: 'Her rivets are the only light. Get to her forge.',
   learns: { rivet: 'One dot goes up and drops back a little: that is the throw. Slide out of its line.', high: 'Turn the high rivet aside with the blade; it flies where you lean.', low: 'Jump the rivet at your feet.', dark: 'Parry what comes out of the steel, leaning to where you heard her boots.', tongs: 'Close to her come the tongs: parry them, then cut.' },
   id: ID, name: 'Szeto', body: SZETO_HEAD_BODY, reach: 3, greets: true, floor: [24, 0.9], near: 45, left: { m: 34, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   // her fire burns there with or without her: it has never been out
@@ -48,7 +49,7 @@ export default worldBoss({
     const lean = (): number | null => { const { move } = game.hand; if (Math.hypot(move.x, move.y) < 0.3) return null; const s = Math.sin(fight.look.yaw), c = Math.cos(fight.look.yaw); return Math.atan2(c * move.x - s * move.y, -s * move.x - c * move.y); };
     const { foe, szeto } = szetoIn(fight, level, { ...mark.at }, mark.facing, { forge: place.forge, beams: place.beams, tries, lean, lamps: has2(crews.szeto.lamps), on: (e) => {
       if (e.type === 'dot') game.sound('tell_mark', foe.pos); else if (e.type === 'throws') game.sound('jian_swing', foe.pos); else if (e.type === 'falls') game.sound('hit_metal', e.at); else if (e.type === 'sent') game.sound(e.found ? 'crit' : 'clang', e.at);
-      else if (e.type === 'boots') game.sound('step_metal', e.at); else if (e.type === 'up') game.sound('step_metal', foe.pos); else if (e.type === 'down') game.sound('land_heavy', e.at); else if (e.type === 'lid') { game.sound('clang', place.forge); has.fire = 0; } else if (e.type === 'beaten') { has.fire = 1; beaten(); }
+      else if (e.type === 'boots') game.sound('step_metal', e.at); else if (e.type === 'up') game.sound('step_metal', foe.pos); else if (e.type === 'down') game.sound('land_heavy', e.at); else if (e.type === 'lid') { game.sound('clang', place.forge); has.fire = 0; } else if (e.type === 'round') { if (e.round === 3) o.mmo.note({ type: 'say', text: 'She is up in the steel. Parry what she throws, and lean to where you heard her boots.' }); } else if (e.type === 'beaten') { has.fire = 1; beaten(); }
     } }, { nav });
     // (the company's man on the far side, who fires at anything lit; and the planks of the woman he let out)
     const far = throwsUntil(o, foe, crews.szeto.rifle, { straight: true, from: () => place.ahead(21.5, 0.6, 1.25) }), planks = has2(crews.szeto.planks) ? new Planks(o) : null;

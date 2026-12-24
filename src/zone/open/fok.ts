@@ -30,6 +30,7 @@ class Veil {
 let street: Windows['all'] = [];
 export default worldBoss({
   id: ID, name: 'Fok', body: FOK_HEAD_BODY, reach: 3, greets: true, floor: [11, 1], left: { m: 24, s: 4 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  rule: 'In the dark you hardly touch him. Put your lamp down and walk away: he comes to it.',
   learns: { stave: 'Parry his stave. Put the lamp down and walk away from it: he comes to it, and there he can be cut.', sweep: 'Jump over the low stave, and be somewhere else than your light.', glare: 'When the shutter squeaks, hold the parry before your eyes or look away.' },
   load: async (o) => { street = (await files[`../../districts/${o.place}/windows.ts`]?.())?.all ?? []; },
   stands({ o, mark, tries, level, parts, nav, beaten, presses }) {
@@ -45,7 +46,7 @@ export default worldBoss({
       if (e.type === 'lamp') { game.show('his lamp', e.how === 'up' ? 'hand' : e.how); game.sound(e.how === 'out' ? 'lantern_pop' : 'table_tap', fok.lamp?.at ?? fight.hero.pos); can(); }
       else if (e.type === 'window') { game.show(show.get(e.id)!, e.how === 'out' ? 'dark' : 'lit'); game.sound(e.how === 'lit' ? 'seal_relight' : e.how === 'out' ? 'lantern_pop' : 'quest_step', foe.pos); can(); }
       else if (e.type === 'squeak') game.sound('squeal', foe.pos); else if (e.type === 'blind') game.sound('lantern_pop', foe.pos); else if (e.type === 'tick') game.sound('pane_tap', e.at);
-      else if (e.type === 'round') { if (e.round === 3) game.show('his lamp', 'out'); can(); } else if (e.type === 'beaten') { presses([]); game.show('his lamp', 'hand'); game.show('bay lamp', 'lit'); beaten(); }
+      else if (e.type === 'round') { if (e.round === 3) game.show('his lamp', 'out'); o.mmo.note({ type: 'say', text: e.round === 3 ? 'No lamp now. Light the five windows: each one he has to go and see.' : 'He has a lamp of his own. When the shutter squeaks, hold the parry before your eyes.' }); can(); } else if (e.type === 'beaten') { presses([]); game.show('his lamp', 'hand'); game.show('bay lamp', 'lit'); beaten(); }
     } }, { nav });
     // (those who break lamps, up on the roofs: they throw at the one he carries)
     const roofs = throwsUntil(o, foe, crews.fok.stones, { from: (h) => ({ x: h.x - 3, y: h.y + 7, z: h.z + 2 }) });

@@ -60,6 +60,7 @@ class Hall {
   /** into the ring with him, and the sword on the rope */
   private begins(): void {
     const { o, foe, mark, rope } = this, { game, fight } = o; if (!foe || foe.gone || this.fights) return; this.spoke = true; this.fights = true; this.offers();
+    if (!this.won) o.mmo.note({ type: 'say', text: 'A block costs him nothing. Three punches into the air tire him: then strike.' });
     this.faces();
     this.ropes = new Ropes(fight.phys, mark.at, mark.facing); (this.tsang!.o as { ropes: Ropes }).ropes = this.ropes;
     const fists = this.fists = new Fists(fight); fists.throws(rope); game.armed = false; this.shows(fists);
