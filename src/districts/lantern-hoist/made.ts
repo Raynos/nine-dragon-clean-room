@@ -10,6 +10,7 @@ import { ARCHES, BRIDGE, CAGE, FOOT, GAP, GATE, HIGH, LOW, over, RAILS, SILL, TO
 const IRON: Paint = { scan: 'metal-green', tint: [.3, .42, .38], wet: .7, grime: .7 }, BOARDS: Paint = { scan: 'wood-planks', tint: [.8, .64, .46], wet: .5, grime: .6 }, PLATE: Paint = { scan: 'metal-sheet', tint: [.6, .56, .5], metal: .5, wet: .6, grime: .8 };
 /** the bridge's rails are painted like the gallery it starts from */ const PALE = [.9, .84, .7] as const, W = CAGE.half + .45, { x: X, z: Z } = FOOT;
 const pairs = RAILS.flatMap((line) => line.slice(1).map((b, i) => [over(...line[i]!), over(...b)] as const));
+/** round the foot of the shaft, open where its gate is: whoever comes from the rail behind it walked against the cage's wall, and the arrow with him */ const PEN = ([[X - GATE, -W], [X + W + .1, -W], [X + W + .1, W], [X - GATE, W]] as const).map(([x, z]) => [x, Z + z] as const), PENS = PEN.slice(1).map((c, i) => [PEN[i]!, c] as const);
 /** the boards at the top: their two sides, from the cage to the paving */ const SIDES = [GAP[0] + .08, GAP[1] - .08] as const;
 
 /** an arch of iron over the bridge, with a string of lanterns under it and beans that climb up its posts */
@@ -26,7 +27,7 @@ export function own(b: Block): void {
     for (let i = 0, x = -21.3; x < BRIDGE.to - .05; i++, x += .492) { const k = ((i * 7) % 5) * .05; s.box([x + .008, -.03, -BRIDGE.half + .1], [Math.min(BRIDGE.to, x + .484), .022 + (i % 3) * .003, BRIDGE.half - .1], { ...BOARDS, tint: [.74 + k, .6 + k * .8, .44 + k * .6] }, { bevel: .006 }); }
     s.box([BRIDGE.from, -.06, -BRIDGE.half], [-21.3, .03, BRIDGE.half], PLATE, { bevel: .02 }); for (let i = 0; i < 9; i++) for (const x of [BRIDGE.from + .12, -21.42]) s.box([x - .03, .03, -2.2 + i * .55 - .03], [x + .03, .042, -2.2 + i * .55 + .03], IRON); for (const [i, x] of ARCHES.entries()) b.at([x, 0, 0], 0, () => arch(b, i));
   });
-  for (const [a, c] of pairs) fenceTo(s, a, c, Y, PALE);
+  for (const [a, c] of pairs) fenceTo(s, a, c, Y, PALE); for (const [a, c] of PENS) fenceTo(s, a, c, Y, [.95, .22, .14]);
   frame(b); landing(b);
 }
 /** what the cage hangs from and runs on: two posts at the outer end of the boards, arms out over the shaft, and ropes down to the platform with lanterns between them */
@@ -57,7 +58,7 @@ function landing(b: Block): void {
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, tone: Solid['tone'] = 'wall'): Solid => ({ tone, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
 const sill = (): Solid => { const [x, z] = over((BRIDGE.from - 21.3) / 2, 0), t = BRIDGE.turn * Math.PI / 180; return { tone: 'floor', x, y: Y - .18, z, hx: (-21.3 - BRIDGE.from) / 2, hy: .2, hz: BRIDGE.half, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) } }; };
 export const solids = (): Solid[] => [
-  sill(), ...pairs.map(([a, c]) => fenceSolid(a, c, Y)), ...ARCHES.flatMap((x) => [-1, 1].map((e): Solid => { const [px, pz] = over(x, e * (BRIDGE.half - .1)); return box(px - .09, px + .09, Y, Y + 2.7, pz - .09, pz + .09); })),
+  sill(), ...[...pairs, ...PENS].map(([a, c]) => fenceSolid(a, c, Y)), ...ARCHES.flatMap((x) => [-1, 1].map((e): Solid => { const [px, pz] = over(x, e * (BRIDGE.half - .1)); return box(px - .09, px + .09, Y, Y + 2.7, pz - .09, pz + .09); })),
   ...[-W, W].map((e) => box(X - GATE - .2, X - GATE + .2, Y, Y + 3.7, Z + e - .2, Z + e + .2)),
   box(SILL.x0, SILL.x1 + .3, TOP - .4, TOP, GAP[0], GAP[1], 'floor'), ...SIDES.map((z) => fenceSolid([SILL.x0, z], [SILL.x1, z], TOP)), ...[-W, W].map((e) => box(SILL.x0 + .06, SILL.x0 + .38, HIGH - 1.2, HIGH + 4.2, Z + e - .16, Z + e + .16)),
 ];
