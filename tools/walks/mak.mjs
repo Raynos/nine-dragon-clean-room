@@ -1,7 +1,7 @@
 // Mak in the east gate of the New Tower (src/zone/open/mak.ts), by keys, with every mission up to the eighteenth behind him: from Station Road's bridge into the round room, through it, and out
 // again; a word with him; a wedge kicked in, and what it shuts; his way out of the fight; a fight lost, and him there again; and up to three goes at him with the slow hand of by-a-slow-hand.mjs, who uses no wedge.
 import { bout, whole } from './by-a-slow-hand.mjs';
-export const save = 'after-mission-6', as = { level: 17, coins: 300 }, opens = ['door-room'], brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'];
+export const save = 'after-mission-6', as = { level: 17, coins: 300 }, brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'];
 const Y = 250, X = 159.2, Z = 140, LATER = '?city=city&stories=all&from=m19';
 const his = (w) => w.p.evaluate(() => { const { fight } = window.one.game, f = fight.foes.find((q) => q.name === 'Mak'), m = f?.mind; return f ? { awake: f.awake, hp: Math.round(100 * f.hp / f.maxHp), part: m.part, state: m.state, door: m.door, held: [...m.held], x: +f.pos.x.toFixed(1), z: +f.pos.z.toFixed(1) } : null; });
 const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
