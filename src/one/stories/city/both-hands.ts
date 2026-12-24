@@ -77,7 +77,7 @@ function shows(it: Here, id: M20Beat | null): void {
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), spot = (name: string): Vec => { const { at } = LAST_MARKS[name]!; return LAST.to(at.x, at.y, at.z); }, BEGIN = spot('start'), GOES_ON = spot('end'), /** (on the terrace itself: the boards over the gorge are there only while the evening is played) */ EVENING = NOON.to(-2.7, 0.05, 1.6);
 /** The last street lies behind a board wall that has a gap by now (districts/last-stair/plan.ts), but the felt floors have it whole: they know no way in, and the arrow led him down into the gorge. So whoever is not in
  *  the street is led to the gap first, and through it he sees where he has to go */
-export const GAP_AT: Vec = { x: -186.51, y: 400.1, z: -164.9 }; const inStreet = (p: Vec): boolean => p.z < -165.8 && p.z > -201 && p.x > -201 && p.x < -181 && p.y > 396 && p.y < 414;
+export const GAP_AT: Vec = { x: -186.51, y: 400.1, z: -164.9 }; const inStreet = (p: Vec): boolean => p.z < -165.8 && p.z > -201 && /* (west of the houses, on the way from the travel stop, he is still before the boards: there the goal leapt behind them) */ (p.x > -190.5 || p.z < -194) && p.x > -201 && p.x < -181 && p.y > 396 && p.y < 414;
 /** the place the arrow shows him on the way to `at` */
 export const leads = (at: Vec, p: Vec): Vec => (inStreet(at) && !inStreet(p) && far(p, GAP_AT) > 1.6 ? GAP_AT : at);
 /** where that beat is waited for, or gone on with: the stair and the roof are there only while they are played, and the way up to them is at the street's end */

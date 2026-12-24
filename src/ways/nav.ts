@@ -30,7 +30,7 @@ export class TileNav implements Nav {
   private readonly side = new Int32Array(8);
   private readonly now = new Search(this, 0);
   private readonly slow = new Search(this, 1);
-  private readonly queue: { a: Vec; b: Vec; done: (way: Found) => void; walks: boolean }[] = [];
+  private readonly queue: { a: Vec; b: Vec; done: (way: Found) => void; walks: boolean; most: number }[] = [];
   /** counts whatever changes the ground: a search that goes on over frames begins again */
   changes = 0;
   readonly trips = new Trips();
@@ -129,13 +129,13 @@ export class TileNav implements Nav {
   /** At once. `most`: floors looked at before it gives up, so that a wish can never hold a frame. For the long way, `ask` */
   path(a: Vec, b: Vec, most = 20_000): Found { this.now.begin(a, b, most); return this.now.step(Infinity) as Found; }
   /** The same, but a few floors a tick, one asking after another. `done` is called from work() */
-  ask(a: Vec, b: Vec, done: (way: Found) => void, /** on his feet all the way: never down off an edge */ walks = false): void { this.queue.push({ a: { ...a }, b: { ...b }, done, walks }); }
+  ask(a: Vec, b: Vec, done: (way: Found) => void, /** on his feet all the way: never down off an edge */ walks = false, /** floors looked at before it gives up: it holds up whoever asks after it */ most = Infinity): void { this.queue.push({ a: { ...a }, b: { ...b }, done, walks, most }); }
   get waiting(): number { return this.queue.length; }
   private asked = -1;
   /** once a tick: 300 floors take about 0.5 ms (measured on a fast Mac while others worked) */
   work(floors = 300): void {
     const q = this.queue[0]; if (!q) return;
-    if (this.asked !== this.changes) { this.slow.begin(q.a, q.b, Infinity, q.walks); this.asked = this.changes; }
+    if (this.asked !== this.changes) { this.slow.begin(q.a, q.b, q.most, q.walks); this.asked = this.changes; }
     const way = this.slow.step(floors); if (way === undefined) return;
     this.queue.shift(); this.asked = -1; q.done(way);
   }

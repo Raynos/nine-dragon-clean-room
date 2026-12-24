@@ -7,7 +7,7 @@ import type { Ways } from './bundle';
 import type { TileNav } from './nav';
 
 /** m from him: so near a tile is wanted, and so far off it goes again */
-export const WIDE = { reach: 170, keep: 220 } as const;
+export const WIDE = { reach: 170, keep: 220 } as const; /** floors looked at in a tick */ const FLOORS = 800;
 export class Wide {
   private readonly ids: readonly CellId[]; private readonly has = new Set<CellId>();
   constructor(readonly nav: TileNav, private readonly ways: Ways, private readonly reach: number = WIDE.reach) { this.ids = ways.ids; }
@@ -19,6 +19,6 @@ export class Wide {
       if (this.has.has(id)) { if (d > this.reach + WIDE.keep - WIDE.reach) { this.nav.drop(id); this.has.delete(id); } } else if (d <= least) { best = id; least = d; }
     }
     if (best) { this.has.add(best); const t = this.ways.tile(best); if (t) this.nav.put(best, t); return false; }
-    this.nav.work(); return true;
+    /* (the arrow waits for it: 1.3 ms, and only while somebody asks) */ this.nav.work(FLOORS); return true;
   }
 }
