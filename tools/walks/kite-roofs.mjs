@@ -51,6 +51,11 @@ export default [
     const up = [[203.55, -141.2], [203.55, -130], [204.95, -129.8], [204.95, -140.3], [203.55, -140.4], [203.55, -129.9], [208.3, -129.8]];
     await w.put([202, 395.1, -143], w.EAST, 1000); await go('up the gardeners\' stair into the Cloud Gardens', up, 412); await w.wait(1500); await go('and down it again', [...up].reverse(), 395); await go('and away from its foot, back to the street', /* (between two houses: the lane is 1.5 m wide there) */ [[199, -141.2], [188, -140.8], [184.4, -139.8], [181, -139.8], [174.2, -139.8]], 395);
   }],
+  // from the court beside the engine house along the three red strings to the stair's foot, and back
+  ['strings', 90, async (w) => {
+    const way = [[177, -163.5], [184, -160.3], [189, -160], [194.5, -159.6], [194.6, -154], [194.9, -148], [195.9, -141.6], [199, -140.8], [203.55, -141.2]], goes = async (what, all) => { for (const [i, [x, z]] of all.entries()) { await w.e.walk(x, z, .5, 9, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.2 || Math.abs(v.y - 395) > .6) return w.check(`${what}: corner ${i + 1} of ${all.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); } w.check(what, true, w.text(await w.is())); };
+    await well(w); await w.put([173, Y, -163.5], w.EAST, 1500); await goes('under the dyed strings and along the red ones to the gardeners\' stair', way); await goes('and back to the court', [...way].reverse());
+  }],
   // the ridge: up from the engine house, along it to the north end, off it into a net and up the boards again; the footbridge down and up; opened again up there
   ['ridge', 110, async (w) => {
     const go = async (what, way, y) => { for (const [i, [x, z]] of way.entries()) { await w.e.walk(x, z, 0.7, 9, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.4 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); } const v = await w.is(); return w.check(what, Math.abs(v.y - y) < 0.6, w.text(v)); };

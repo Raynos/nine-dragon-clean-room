@@ -15,6 +15,7 @@ import { riggers } from './riggers';
 import { AROUND, END, GAP, HIGH, LOFTS, NETS, PLANKS, RING, solidsOf } from './solid';
 import { chimneys, clock } from './clock';
 import { climb, stair } from './stair';
+import { strings } from './strings';
 import { towerSides } from './tower-side';
 import { workshop } from './workshop';
 import { ENGINE, HALF, HALL, HOUSES, LEGS, NET, STREET, middle, type House } from './where';
@@ -204,7 +205,7 @@ export const shapes: Shapes = () => {
   const b = new Yard({ ground: STREET }), roofs = new Block({ ground: STREET }), ground = new Shape(), out = new Shape();
   HOUSES.forEach((h, i) => { walls(b, h, i); roof(roofs, h, i); }); LOFTS.forEach((l, i) => loft(roofs.walls, l, i)); clock(roofs.walls); chimneys(roofs.walls); hall(roofs.walls); { const w = HOUSES[0]!; roofs.walls.at([182.3, 399.5, w.z - w.hz], 180, () => arm(roofs.walls, 14)); }
   for (const p of PLANKS) for (let k = 0; k < 4; k++) roofs.walls.box([p.x0, p.y - .07, p.z - .5 + k * .26], [p.x1, p.y + luck('plank', k) * .02, p.z - .27 + k * .26], CANE);
-  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); dusk(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); ropes(out); lanterns(out); cutters(out); tower(out); vane(out); engineLamp(out); workshop(out);
+  const paints = { wood: { scan: 'wood-planks', tint: [1.3, 1.02, .74], wet: .2, grime: .45 }, red: RED, iron: { scan: 'metal-flaking', tint: [1.5, .5, .4], wet: .4, grime: .35 } } as const; stair(out, paints); climb(out, paints); street(ground); dusk(ground); litter(ground); yard(ground); for (const g of GUSTS) ring(ground, g); net(out); ropes(out); lanterns(out); cutters(out); tower(out); vane(out); engineLamp(out); workshop(out); strings(out);
   // the fence to the gardens: cane, as high as two men, and the gate in it to the bell makers (../bell-round)
   const inGate = (z: number): boolean => ROUND && Math.abs(z - GATE.z) < GATE.wide / 2 + .1; if (ROUND) gate(out);
   for (let z = -170; z <= -98; z += .34) if (!inGate(z)) out.tube([[205.1 + luck('cane', z) * .08, GROUND, z], [205.1, GROUND + 3.4 + luck('cane', z + 400) * .5, z]], .06, CANE, 5); for (const y of [.8, 2.6]) for (const [z0, z1] of ROUND ? [[-170, GATE.z - GATE.wide / 2], [GATE.z + GATE.wide / 2, -98]] as const : [[-170, -98]] as const) out.tube([[204.98, GROUND + y, z0], [204.98, GROUND + y, z1]], .05, DARK, 5);
