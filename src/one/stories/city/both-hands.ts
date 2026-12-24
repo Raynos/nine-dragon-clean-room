@@ -41,8 +41,13 @@ const START: Readonly<Record<M20Beat, Beat>> = { screen: screenBeat, click, 'sta
 const { lever, stair } = ROOF, V = (x: number, y: number, z: number): Vec => ({ x, y, z }), EAST = Math.PI / 2;
 const ROOF_MARKS = { start: { at: V(-7.6, 0.02, 4), facing: EAST }, stairhead: { at: V(stair.x1 + 0.3, 0.02, stair.z0 + 0.5), facing: EAST }, middle: { at: V(0, 0.02, 0), facing: EAST }, lever: { at: V(lever.x - 1.05, 0.02, lever.z), facing: EAST }, ...TOP_MARKS };
 
-interface Here { places: Places; at: Readonly<Record<Where20, AtDoor>>; beats: Beats | null; made: Promise<void> | null; /** as soon as he is on his feet again it goes on where he was */ again: boolean; /** he is being brought back on to the stair or the roof */ back: boolean; undo(): void }
+interface Here { places: Places; at: Readonly<Record<Where20, AtDoor>>; beats: Beats | null; made: Promise<void> | null; /** as soon as he is on his feet again it goes on where he was */ again: boolean; /** he is being brought back on to the stair or the roof */ back: boolean; /** her last tenth is left, and he is still up there */ ends: boolean; undo(): void }
 const all = new WeakMap<Tools, Here>();
+/** what is not decided: the quest stays there, nothing is offered and nothing leads anywhere. He is only brought down from the roof */
+const closed = (t: Tools): Act => ({ offers: () => [], to: () => null, tick() {
+  const it = all.get(t); if (!it?.ends || it.back) return; it.back = true; const { game, fight: { fighter } } = t.o;
+  void (t.o.covered?.(async () => { await comesTo(BEGIN); shows(it, null); game.put({ at: BEGIN, facing: Math.PI }); fighter.hp = fighter.maxHp; it.ends = false; }) ?? Promise.resolve()).finally(() => { it.back = false; });
+} });
 
 /** `first`: the beat he comes in with, and nothing is to be seen until it is there */
 export const parts = (t: Tools, it: Here, first?: string): BeatPart[] => ROWS.map(({ id, step, place }, i): BeatPart => ({ id, ...(step ? { step } : {}), ...(id === first || ROWS[i - 1]?.place !== place ? { dark: true as const } : {}), async start(fresh) {
@@ -70,7 +75,7 @@ function plays(t: Tools, it: Here): void {
   const beats: Beats = new Beats(parts(t, it, kept[ID] ?? ROWS[0]!.id), { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id, place: rowOf(id).place }); t.o.soon(); }, done: (step) => { ticks(t.o.visit, ID, step); }, fell: () => game.hero.dead, left: () => !game.hero.dead && (gone = rowOf(kept[ID]).place === 'street' && it.places.at === 'street' && far(game.hero.pos, spot('door')) > AWAY) });
   const over = (how: string): void => {
     it.beats = null; t.scene(null); t.o.hears?.(null); game.armed = true;
-    /* (her last tenth is left: what comes then is not here, and he stands on the street again) */ if (how === 'done') { delete kept[AMID]; delete kept[ID]; void t.o.covered?.(async () => { await comesTo(BEGIN); shows(it, null); game.put({ at: BEGIN, facing: Math.PI }); }); t.o.soon(); return; }
+    /* (her last tenth is left: what comes then is not here, and as soon as the duel has let go of him he stands on the street again, whole) */ if (how === 'done') { delete kept[AMID]; delete kept[ID]; it.ends = true; t.o.soon(); return; }
     it.again = !gone; if (gone) { delete kept[AMID]; shows(it, null); } t.o.soon();
   };
   if (!t.o.plays(beats.playing, over)) { beats.playing.stop(); return; } it.beats = beats; kept[AMID] = 'yes';
@@ -92,13 +97,13 @@ export const story: Story = {
   // (shut: its end is not decided, and the missions before it are not all in the city)
   untried: true, quest: ID, giver: 'zhen', roles: {}, before: act,
   places: { 'tower-last-street': BEGIN, 'zhen-tower-roof': TOP.to(ROOF_MARKS.middle.at.x, 40, 0), 'switch-house-lamp': TOP.to(TOP_MARKS.lamp!.at.x, 40, 0), 'tower-roof': TOP.to(0, 40, 0), 'city-lever': TOP.to(lever.x, 40, lever.z) },
-  acts: { street: act, tower: act, lamp: act, paper: act, duel: act },
+  acts: { street: act, tower: act, lamp: act, paper: act, duel: act, zhen: closed, lever: closed, 'lever-shared': closed, home: closed },
   begin(t) {
     const { visit } = t.o, own = (scene: string): string => (scene.includes('/') ? scene : `${ID}/${scene}`), it = {} as Here;
     /* (in the city the page's own light has no dark: the street's power goes, and the last lamp) */ const light = as(t.o.game.light as unknown as Game, { blackout: () => { if (it.places.at === 'street') it.places.dark.always = 'engine-row-last'; else it.places.lamp = false; } }) as unknown as Game['light'];
     const city = as(t.o.game, { light, talk: (id: string) => t.o.game.talk(own(id)), said: (scene: string, line?: string) => t.o.game.said(own(scene), line), chose: (name: string) => t.o.game.chose(own(name)), mark: (name: string, option: string) => visit.quests.mark(ID, name, option) });
     const places = new Places(t), walks = (at: Where20): Game => as(city, { get ways() { return (places.ways[at] ?? null) as never; } });
-    Object.assign(it, { places, at: { street: new AtDoor(city, LAST, LAST_MARKS, { id: 'street' }), stairs: new AtDoor(walks('stairs'), STAIRS, STAIR_MARKS, { id: 'stairs' }), top: new AtDoor(walks('top'), TOP, ROOF_MARKS, { id: ROOF_ID }) }, beats: null, made: null, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), back: false } satisfies Omit<Here, 'undo'>);
+    Object.assign(it, { places, at: { street: new AtDoor(city, LAST, LAST_MARKS, { id: 'street' }), stairs: new AtDoor(walks('stairs'), STAIRS, STAIR_MARKS, { id: 'stairs' }), top: new AtDoor(walks('top'), TOP, ROOF_MARKS, { id: ROOF_ID }) }, beats: null, made: null, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), back: false, ends: false } satisfies Omit<Here, 'undo'>);
     let lit = false; const follows = { draw(dt: number) { for (const d of Object.values(it.at)) d.follow(); places.draw(dt); const l = places.burns; if (l || lit) lends(l); lit = !!l; }, stop: () => undefined }; city.extras.add(follows); it.undo = () => { city.extras.delete(follows); lends(null); };
     for (const d of Object.values(it.at)) (d.group as THREE.Object3D).visible = false; all.set(t, it);
   },
