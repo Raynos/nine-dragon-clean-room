@@ -47,7 +47,7 @@ export class BigMap {
     const to = ({ ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] } as Record<string, [number, number]>)[e.code]; if (to) this.city.step(...to); else if (e.code === 'Enter' || e.code === 'Space') this.city.card.querySelector<HTMLButtonElement>('button:not(:disabled)')?.click();
   }
   /** the whole city, or the place he is in */
-  wide(on: boolean): void { if (on === this.whole || (on && !this.mmo.city)) return; this.whole = on; this.point = null; this.look = null; this.reach = 0; this.keyIs = ''; this.root.classList.toggle('whole', on); this.out.textContent = on ? 'Here' : 'City'; if (on) { this.canvas.removeAttribute('style'); this.city.opens(); } }
+  wide(on: boolean): void { if (on === this.whole || (on && !this.mmo.city)) return; this.whole = on; this.point = null; this.look = null; this.reach = 0; this.keyIs = ''; this.root.classList.toggle('whole', on); this.out.textContent = on ? 'Here' : 'City'; if (on) { this.canvas.removeAttribute('style'); this.city.aims(this.last?.to ?? null); this.city.opens(); } }
   turn(): void {
     this.on = !this.on; this.wide(false); this.root.classList.toggle('on', this.on); this.reach = 0; this.look = null; this.point = null; this.fingers.clear(); if (this.on && this.plan) this.plan.at.x = Infinity; this.still?.(this.on); if (!this.on || !this.still) return;
     // (under a window that holds the game nobody else draws it)
@@ -74,7 +74,7 @@ export class BigMap {
   shut(): void { if (this.on) this.turn(); }
   draw(dt: number, now: Seen, to: Vec | null): void { this.last = { now, to }; if (this.on && !this.still) this.paint(dt, now, to); }
   private paint(dt: number, now: Seen, to: Vec | null): void {
-    this.out.hidden = !this.mmo.city; if (this.whole) { if (!this.mmo.city) { this.wide(false); return; } say(this.name, this.mmo.zone && !this.mmo.area ? this.mmo.zone : 'Nine Dragon'); say(this.found, ''); say(this.how, ''); this.city.draw(this.g, sized(this.canvas), dt); this.legend(this.mmo.pins.some((m) => m.kind === 'boss' && m.district) ? [...CITY, ['Boss', COLOUR.boss, false]] : CITY); return; }
+    this.out.hidden = !this.mmo.city; if (this.whole) { if (!this.mmo.city) { this.wide(false); return; } say(this.name, this.mmo.zone && !this.mmo.area ? this.mmo.zone : 'Nine Dragon'); say(this.found, ''); say(this.how, ''); this.city.aims(to); this.city.draw(this.g, sized(this.canvas), dt); this.legend(this.mmo.pins.some((m) => m.kind === 'boss' && m.district) ? [...CITY, ['Boss', COLOUR.boss, false]] : CITY); return; }
     this.beat += dt; const { mmo } = this; if (!this.plan) { this.plan = new Plan(HALF, 6); this.plan.light = true; } const { plan } = this, p = now.hero.pos; let paper = sized(this.canvas);
     if (!this.look || Math.hypot(p.x - this.look.from.x, p.z - this.look.from.z) > 15) { const first = !this.look; this.look = this.looks(now, to, paper); if (first) { this.frames(this.look); paper = sized(this.canvas); this.look = this.looks(now, to, paper); } }
     plan.follow(now.fight.phys, p, dt, 12, !!now.deck); say(this.name, mmo.area?.name ?? mmo.zone ?? this.quest); say(this.found, (mmo.area?.found ?? []).map((f) => `${f.word} ${f.have}/${f.of}`).join('   '));

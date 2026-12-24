@@ -81,6 +81,7 @@ export interface City {
   /** the districts that are open, by their folders */ open: readonly string[]; /** has he finished that quest? */ done(quest: string): boolean;
   /** `floor`: of the map, 0 the highest; `facing` as his own */ him: { x: number; z: number; floor: number; facing: number; district: string | null } | null;
   /** where the main quest goes on */ goal: { district: string; name: string; at?: { x: number; z: number } } | null;
+  /** the district at that spot, by its folder. Left out: the main quest is shown where it began */ find?(at: Vec): string | null;
   stops: readonly Stop[]; /** takes him to that stop. Left out: nobody travels yet */ go?(stop: string): void; /** why he can't now: 'Not in a fight' */ not?: string | null;
 }
 

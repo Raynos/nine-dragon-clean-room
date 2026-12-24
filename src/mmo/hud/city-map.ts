@@ -3,6 +3,7 @@
 // where is data: src/districts/<id>/chart.json, one for each district (tools/zone/charts.py works the outlines out). Who is open, where he is and
 // where the story goes on is written on the board by src/zone/open/city-chart.ts.
 import { bites, metAt } from '../../zone/reach';
+import type { Vec } from '../../core/hook';
 import type { City, Mark, Mmo } from '../state';
 import type { Paper } from './chart';
 import { crown } from './crown';
@@ -107,11 +108,15 @@ export class CityMap {
   /** `leaving`: he sets off, and the map has to shut first: it holds the game, and the dark over a journey lifts only once the game goes on */
   constructor(private readonly mmo: Mmo, private readonly leaving: () => void = () => {}) {}
   private get city(): City { return this.mmo.city!; }
+  private to: Vec | null = null;
+  /** where the arrow of the main quest points in the end */ aims(to: Vec | null): void { this.to = to; }
+  /** where the main quest goes on now. (Its diamond stood where the mission began: on Station Road, while Mrs Fong sat 8 m before him in the Night Market) */
+  private get goal(): City['goal'] { const { city, to } = this, { goal } = city, id = goal && to && city.find?.(to); return id && SHEETS[id] ? { ...goal, district: id, at: { x: to!.x, z: to!.z } } : goal; }
   /** those he knows of */ private get bosses(): readonly Mark[] { return this.mmo.pins.filter((m) => m.kind === 'boss' && m.district); }
   /** the floor that lies open: that of the one he has chosen. (Not of the one under the mouse: the floors moved away under it, and he clicked on a neighbour) */
   private get floor(): number { return SHEETS[this.at]?.floor ?? 1; }
-  /** it opens at the district he is in */
-  opens(): void { this.at = this.city.him?.district ?? this.city.goal?.district ?? Object.keys(SHEETS)[0]!; this.over = ''; this.cardIs = ''; this.parts = [0, 1, 2, 3].map((i) => (i === this.floor ? 2 : 1)); this.fill(); }
+  /** It opens at the district he is in, but at a travel stop where the main quest goes on, if a stop lies there: "open the map here", says the tracker */
+  opens(): void { const { stops, him, go } = this.city, goal = this.goal?.district; this.at = (go && goal && stops.some((t) => t.here) && stops.some((t) => t.district === goal && !t.here) ? goal : him?.district) ?? goal ?? Object.keys(SHEETS)[0]!; this.over = ''; this.cardIs = ''; this.parts = [0, 1, 2, 3].map((i) => (i === this.floor ? 2 : 1)); this.fill(); }
   /** the district there, in the paper's own dots; a strip that is not open yet gives any district of its floor */
   private find(x: number, y: number): string | null { const said = this.said(x, y); if (said) return said; for (const { id, path } of [...this.paths].reverse()) if (this.g?.isPointInPath(path, x, y)) return id; return null; }
   /** a name he points at, else a travel stop with a finger's width round it: these go before the ground they lie on, which may be a neighbour's */
@@ -126,7 +131,7 @@ export class CityMap {
   press(x: number, y: number): void {
     const said = this.said(x, y), strip = this.strips.find((s) => y >= s.from && y < s.to), hit = said ?? this.find(x, y), open = strip && strip.floor === this.floor; let id = hit;
     // (a strip is too low to hit one district of it: it opens first, at the one that matters most there)
-    if (!said && strip && !open && (this.small || !hit)) { const on = Object.entries(SHEETS).filter(([, s]) => s.floor === strip.floor).map(([k]) => k), { him, goal, open: free } = this.city; id = on.find((k) => k === him?.district) ?? on.find((k) => k === goal?.district) ?? on.find((k) => free.includes(k)) ?? on[0]!; }
+    if (!said && strip && !open && (this.small || !hit)) { const on = Object.entries(SHEETS).filter(([, s]) => s.floor === strip.floor).map(([k]) => k), { him, open: free } = this.city, { goal } = this; id = on.find((k) => k === him?.district) ?? on.find((k) => k === goal?.district) ?? on.find((k) => free.includes(k)) ?? on[0]!; }
     if (id) { this.at = id; this.over = ''; this.fill(); }
   }
   /** up and down through the floors, left and right along one */
@@ -141,7 +146,7 @@ export class CityMap {
 
   /** the card: what he has chosen, and where he can go from here */
   private fill(): void {
-    const id = this.at, s = SHEETS[id]!, { open, goal, him, stops, go, not } = this.city, free = open.includes(id), mine = stops.filter((t) => t.district === id), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id);
+    const id = this.at, s = SHEETS[id]!, { open, him, stops, go, not } = this.city, { goal } = this, far = ({ at }: (typeof stops)[number]): number => (goal?.at ? Math.hypot(at.x - goal.at.x, at.z - goal.at.z) : 0), free = open.includes(id), /* (the one nearest to where the quest goes on first) */ mine = stops.filter((t) => t.district === id).sort((a, b) => (goal?.district === id ? far(a) - far(b) : 0)), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id);
     const is = JSON.stringify([id, this.mmo.level, free, goal, him?.district, mine, not, area?.found, bosses.map((b) => [b.name, b.level, b.done, b.pale])]); if (is === this.cardIs) return; this.cardIs = is;
     this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', warns(this.foes(id)) ? 'above' : '', `level ${this.levels(id)}`)), ...((is) => (is && warns(is) ? [h('p', 'above', SAYS[is])] : is && free ? [h('p', 'dim', SAYS[is])] : []))(this.foes(id)),
       ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? part ? [h('p', 'dim', part)] : [] : [h('p', 'dim', 'Still closed')]),
@@ -154,7 +159,7 @@ export class CityMap {
 
   private small = false;
   draw(g: CanvasRenderingContext2D, { w, h: high, dpr }: Paper, dt: number): void {
-    this.g = g; this.beat += dt; this.fill(); const small = (this.small = w / dpr < 620), chosen = this.over || this.at, floor = this.floor, { him, goal, open, stops } = this.city;
+    this.g = g; this.beat += dt; this.fill(); const small = (this.small = w / dpr < 620), chosen = this.over || this.at, floor = this.floor, { him, open, stops } = this.city, { goal } = this;
     const wants = [0, 1, 2, 3].map((i) => (i === floor ? (small ? 4.2 : 1.7) : 1)); this.parts = this.parts.map((p, i) => p + (wants[i]! - p) * Math.min(1, dt * 9));
     this.hatch ??= hatched(g, COLOURS.shut, '#342829'); this.gold ??= hatched(g, '#2a1d14', '#a0742e'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, high); g.lineJoin = 'round'; g.lineCap = 'round'; this.paths.length = 0; this.strips = [];
     const { all, k } = floors({ w, h: high, dpr }, this.parts), ons = all.map((f) => f.at);
@@ -173,7 +178,7 @@ export class CityMap {
       if (!small || on) for (const [, s] of here) this.stands(g, s, at, dpr, k);
     }
     if (him) { g.setLineDash([3 * dpr, 5 * dpr]); g.lineWidth = 1.5 * dpr; g.strokeStyle = '#ffffffa0'; g.beginPath(); ons.forEach((at, i) => { const p = at(him.x, him.z); if (i) g.lineTo(...p); else g.moveTo(...p); }); g.stroke(); g.setLineDash([]); ons.forEach((at, i) => { if (i === him.floor) return; const [x, y] = at(him.x, him.z); g.beginPath(); g.ellipse(x, y, 6 * dpr, 3 * dpr, 0, 0, 7); g.strokeStyle = '#ffffffc0'; g.stroke(); }); }
-    this.names = names({ w, h: high, dpr }, this.parts, floor, { ...this.city, bosses: this.bosses }, (t, size, weight) => { g.font = `${weight} ${size * dpr}px ${FONT}`; return g.measureText(t).width; });
+    this.names = names({ w, h: high, dpr }, this.parts, floor, { ...this.city, goal: this.goal, bosses: this.bosses }, (t, size, weight) => { g.font = `${weight} ${size * dpr}px ${FONT}`; return g.measureText(t).width; });
     for (const { id, name, x, foot, size, free, dot } of this.names) {
       if (dot) { disc(g, dot[0], dot[1], 3.2 * dpr, '#fff1d6', '#0b0809', 1.4 * dpr); text(name, x, foot - 1.5 * dpr, size, '#fff1d6'); continue; }
       text(name, x, foot - size * 1.05 * dpr, size, free ? '#fff1d6' : '#b9ab99', free ? 700 : 600); text(this.part(id) ?? (small ? this.levels(id) : `Level ${this.levels(id)}`), x, foot - 2 * dpr, Math.max(12, size * 0.86), warns(this.foes(id)) && !this.part(id) ? (free ? '#ff8a78' : '#cc7a6c') : free ? '#ffcf7a' : '#978978');

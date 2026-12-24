@@ -36,3 +36,12 @@ it('names the boss of a district on its card, from the moment he knows of him', 
   const told = (more: object): string[] => { mmo.pin('bosses', [{ id: 'b', kind: 'boss', at: { x: 0, y: 250, z: 0 }, name: 'Someone', level: 5, over: null, district: 'dragon-gate', ...more }]); map.wide(false); map.wide(true); return says(); };
   expect(told({})).toEqual(['Boss: Someone, level 5']); expect(told({ pale: true })).toEqual(['Boss: Someone, level 5, still too strong for you']); expect(told({ done: true })).toEqual(['Boss: Someone, beaten']); expect(told({ district: 'red-door' })).toEqual([]);
 });
+
+it('opens at a travel stop where the main quest goes on now, with the stop nearest to it first, and not where the mission began', () => {
+  const stop = (id: string, district: string, x: number, here = false) => ({ id, name: id, district, at: { x, z: 0 }, ...(here ? { here } : {}) }), mmo = new Mmo();
+  const city = (here: boolean): City => ({ open: ['station-road', 'night-market', 'red-door'], done: () => false, him: { x: 0, z: 0, floor: 1, facing: 0, district: 'station-road' }, goal: { district: 'station-road', name: 'The Rent' }, find: (at) => (at.y < 240 ? 'night-market' : null), go: () => {}, not: here ? null : 'Walk to a travel stop first', stops: [stop('own', 'station-road', 0, here), stop('far', 'night-market', 90), stop('near', 'night-market', 12)] });
+  const map = new BigMap(mmo, 'm2', () => {}), el = map.root as unknown as El, opens = (here: boolean, y: number): { goal: string[]; stops: string[] } => { mmo.city = city(here); map.draw(0, {} as Parameters<BigMap['draw']>[1], { x: 10, y, z: 0 }); map.turn(); map.wide(true); const is = { goal: el.all('p').map((p) => p.textContent).filter((t) => t.startsWith('Main quest')), stops: el.all('button').map((b) => b.textContent).filter((t) => t.startsWith('Travel')) }; map.shut(); return is; };
+  expect(opens(true, 226)).toEqual({ goal: ['Main quest: The Rent'], stops: ['Travel: near', 'Travel: far'] });
+  expect(opens(false, 226).goal, 'away from a stop: at the district he is in, and the quest is not there').toEqual([]);
+  expect(opens(true, 285).goal, 'nobody knows that spot: where the mission began').toEqual(['Main quest: The Rent']);
+});
