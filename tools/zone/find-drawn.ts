@@ -49,7 +49,7 @@ export function railDrawn({ at, cells }: Drawn, p: Vec, [ox, oz]: readonly [numb
 /** a place where he goes through: the last floor, the way out, how far out the railing stands, how high it goes over the floor */
 export interface SeenOnly { p: Vec; out: readonly [number, number]; off: number; high: number }
 /** m: how far a point may lie off a piece's line, across it and up and down; between two points of one piece; the shortest piece; half a body's thickness; and the least height it has */
-const STRAY = .12, STEP = .2, APART = 1.7, SHORT = .5, HALF_THICK = .05, LEAST = 1;
+const STRAY = .12, STEP = .2, APART = 1.7, SHORT = .5, HALF_THICK = .05, /** m: how high a body goes over a level floor, and over steps, which drop away under whoever runs down them */ LEVEL = 1.1, SLOPES = 1.4;
 /** One long body for each straight piece of such a railing: from a, to b, the floor's height at both, and how high it goes */
 export interface Piece { a: readonly [number, number, number]; b: readonly [number, number, number]; high: number }
 /** `runs(p, out)`: is the railing still drawn there? By it a body goes on to the railing's own end */
@@ -63,13 +63,18 @@ export function piecesOf(found: readonly SeenOnly[], runs: (p: Vec, out: readonl
       const on = all.filter((q) => Math.abs((q.x - a.x) * uz - (q.z - a.z) * ux) < STRAY && Math.abs(q.y - a.y - up * t(q)) < STEP).sort((p, q) => t(p) - t(q)), at = on.indexOf(a); let i = at, k = at; while (i > 0 && t(on[i]!) - t(on[i - 1]!) < APART) i--; while (k < on.length - 1 && t(on[k + 1]!) - t(on[k]!) < APART) k++;
       if (k - i + 1 > best.length) best = on.slice(i, k + 1);
     }
-    if (best.length < 2) { for (const q of all) { left.delete(q); const ux = -q.way[1], uz = q.way[0], m = on(q, ux, uz, 0), n = on(q, -ux, -uz, 0); out.push({ a: [q.x - ux * n, q.y, q.z - uz * n], b: [q.x + ux * m, q.y, q.z + uz * m], high: Math.max(LEAST, Math.min(1.15, q.high)) }); } break; }
+    if (best.length < 2) { for (const q of all) { left.delete(q); const ux = -q.way[1], uz = q.way[0], m = on(q, ux, uz, 0), n = on(q, -ux, -uz, 0); out.push({ a: [q.x - ux * n, q.y, q.z - uz * n], b: [q.x + ux * m, q.y, q.z + uz * m], high: LEVEL }); } break; }
+    // (where no railing is drawn between two of them somebody is meant to go through: it ends there)
+    const cut = best.findIndex((q, i) => { const n = best[i + 1]; return !!n && Math.hypot(n.p.x - q.p.x, n.p.z - q.p.z) > .9 && !runs({ x: (q.p.x + n.p.x) / 2, y: (q.p.y + n.p.y) / 2, z: (q.p.z + n.p.z) / 2 }, q.way); }); if (cut >= 0) best = cut + 1 >= best.length - cut - 1 ? best.slice(0, cut + 1) : best.slice(cut + 1);
+    if (best.length < 2) { const q = best[0]!, ux = -q.way[1], uz = q.way[0], m = on(q, ux, uz, 0), n = on(q, -ux, -uz, 0); left.delete(q); out.push({ a: [q.x - ux * n, q.y, q.z - uz * n], b: [q.x + ux * m, q.y, q.z + uz * m], high: LEVEL }); continue; }
     for (const q of best) left.delete(q); const a = best[0]!, b = best.at(-1)!, long = Math.hypot(b.x - a.x, b.z - a.z); if (long < SHORT) continue;
-    const high = Math.max(LEAST, Math.min(1.15, [...best].sort((p, q) => p.high - q.high)[best.length >> 1]!.high)), ux = (b.x - a.x) / long, uz = (b.z - a.z) / long, up = (b.y - a.y) / long, fore = on(b, ux, uz, up) / long, back = on(a, -ux, -uz, -up) / long, end = (k: number): readonly [number, number, number] => [a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k];
+    const high = Math.abs(b.y - a.y) / long > .15 ? SLOPES : LEVEL, ux = (b.x - a.x) / long, uz = (b.z - a.z) / long, up = (b.y - a.y) / long, fore = on(b, ux, uz, up) / long, back = on(a, -ux, -uz, -up) / long, end = (k: number): readonly [number, number, number] => [a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k];
     out.push({ a: end(-back), b: end(1 + fore), high });
   }
   return out;
 }
+/** does q lie along p already? A second body there would hold nothing more */
+export const lies = ({ a, b }: Piece, q: Piece): boolean => [q.a, q.b].every((e) => { const dx = b[0] - a[0], dz = b[2] - a[2], l = dx * dx + dz * dz, t = Math.max(0, Math.min(1, ((e[0] - a[0]) * dx + (e[2] - a[2]) * dz) / l)); return Math.hypot(a[0] + dx * t - e[0], a[2] + dz * t - e[2]) < .15 && Math.abs(a[1] + (b[1] - a[1]) * t - e[1]) < .5; });
 const round = (v: number): number => Math.round(v * 100) / 100;
 /** as src/zone/city/bodies.ts reads it: a box, or for one that climbs its eight corners */
 export function rowOf({ a, b, high }: Piece): (number | number[])[] {

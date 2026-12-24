@@ -31,7 +31,7 @@ import { unpackLand, type Land } from '../../src/zone/city/land';
 import { undress } from '../../src/zone/city/undress';
 import { dropsIn, type Drop } from '../../tools/zone/find-drops';
 import { bodyOf } from '../../src/zone/city/bodies';
-import { drawnOf, piecesOf, railDrawn, rowOf, type Drawn, type SeenOnly } from '../../tools/zone/find-drawn';
+import { drawnOf, piecesOf, railDrawn, rowOf, type Drawn, type SeenOnly, lies, type Piece } from '../../tools/zone/find-drawn';
 import { RIM as YARD_RIM } from '../../src/districts/edge-gate-yard/where';
 import { CORNER, D, HALF } from '../../src/districts/wire-bridge/where';
 import { drawnFloors, floorsIn, spotsOf, type Hole } from '../../tools/zone/find-floors';
@@ -296,8 +296,11 @@ for (const card of tried) test.skipIf(!existsSync(path) || !env.DRAWN)(`${card.i
   const left = new Set(found), runs: (typeof found)[] = []; for (const first of left) { left.delete(first); const run = [first]; for (const r of run) for (const q of left) if (Math.hypot(q.p.x - r.p.x, q.p.z - r.p.z) < 1.8 && Math.abs(q.p.y - r.p.y) < .8) { left.delete(q); run.push(q); } runs.push(run); }
   console.log(`DRAWN ${id}: ${edges.length} edges with 3 m or more below (${many} in all), a railing is only seen at ${shown}, he goes through at ${found.length}, in ${runs.length} places`);
   // (what bodies along them would do; LAY=1 writes them to where the game takes them from, src/zone/city/bodies.ts)
-  const pieces = piecesOf(found, (p, out) => !!railDrawn(seen, p, out)), laid = pieces.map((q) => bodyOf(rowOf(q) as unknown as Parameters<typeof bodyOf>[0])); place.phys.addStatic(laid); place.phys.step(); place.phys.refreshQueries(); const still = found.filter((f) => passes3(place, f.p, f.out, f.off));
-  console.log(`BODIES ${id}: ${pieces.length} long ones, ${pieces.reduce((n, { a, b }) => n + Math.hypot(b[0] - a[0], b[2] - a[2]), 0).toFixed(0)} m; with them he still goes through at ${still.length}${still.length ? `: ${still.slice(0, 6).map((f) => atOf(f.p)).join(' | ')}` : ''}`);
+  const pieces: Piece[] = []; let still = found; for (let round = 0; round < 3 && still.length; round++) {
+    const more = piecesOf(still, (p, out) => !!railDrawn(seen, p, out)).filter((q) => !pieces.some((had) => lies(had, q))); if (!more.length) break; pieces.push(...more);
+    place.phys.addStatic(more.map((q) => bodyOf(rowOf(q) as unknown as Parameters<typeof bodyOf>[0]))); place.phys.step(); place.phys.refreshQueries(); still = found.filter((f) => passes3(place, f.p, f.out, f.off));
+  }
+  console.log(`BODIES ${id}: ${pieces.length} long ones, ${pieces.reduce((n, { a, b }) => n + Math.hypot(b[0] - a[0], b[2] - a[2]), 0).toFixed(0)} m; with them he still goes through at ${still.length}${still.length ? `: ${still.slice(0, 20).map((f) => atOf(f.p)).join(' | ')}` : ''}`);
   if (env.LAY && pieces.length) { const file = `src/zone/city/bodies/${now.city}/${id}.json`, had = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as unknown[] : []; writeFileSync(file, `[${[...had, ...pieces.map(rowOf)].map((q) => JSON.stringify(q)).join(',\n')}]\n`); }
   for (const run of runs.sort((a, b) => b.length - a.length)) { const lo = (k: 'x' | 'y' | 'z'): string => Math.min(...run.map((r) => r.p[k])).toFixed(1), hi = (k: 'x' | 'y' | 'z'): string => Math.max(...run.map((r) => r.p[k])).toFixed(1), g = { mid: run[0]!.p, out: run[0]!.out, a: [0, 0, 0], b: [0, 0, 0], wide: 1 } as Gap, gang = await toGang(card, g), way = toWay(card, g.mid);
     console.log(`SEENONLY ${id} | ${gang <= BY_GANG || way <= BY_WAY ? 'COUNTS' : 'far'} | ${run.length} | x ${lo('x')}..${hi('x')} y ${lo('y')}..${hi('y')} z ${lo('z')}..${hi('z')} | ${run[0]!.off.toFixed(1)} m out, ${run[0]!.high.toFixed(1)} m high | gang ${gang.toFixed(0)} m, way ${way.toFixed(0)} m`); }

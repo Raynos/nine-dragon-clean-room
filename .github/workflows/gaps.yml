@@ -10,9 +10,9 @@ on:
         default: ''
 
       what:
-        description: gaps, or drawn
+        description: gaps, or drawn, or lay (drawn, and long bodies along what lets him through, one file a part)
         type: choice
-        options: [gaps, drawn]
+        options: [gaps, drawn, lay]
         default: gaps
 
 permissions:
@@ -50,6 +50,50 @@ jobs:
           set -o pipefail
           IDS=${ASKED:-$(grep -lE "^ *open: true|[{,] open: true" src/districts/*/card.ts | cut -d/ -f3 | paste -sd, -)}
           MINE=$(echo "$IDS" | tr ',' '\n' | awk -v p="$PART" 'NR % 8 == p' | paste -sd, -); [ -n "$MINE" ] || exit 0
+          [ "$WHAT" = lay ] && export LAY=1 WHAT=drawn
           node tools/zone/rails.mjs "--$WHAT" "$MINE" | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^GAP|^DRAWN|^SEENONLY|^BODIES|FAIL|rror|Tests|FATAL"
           # (each district that was asked has to have answered)
           echo "asked: $MINE"
+      - if: inputs.what == 'lay'
+        run: mkdir -p .laid && git ls-files -mo --exclude-standard src/zone/city/bodies | xargs -r cp -t .laid
+      - if: inputs.what == 'lay'
+        uses: actions/upload-artifact@v4
+        with:
+          name: laid-${{ matrix.part }}
+          path: .laid
+          if-no-files-found: ignore
+          include-hidden-files: true
+
+  # All of them together: is every way, camp, hook and climb still reached, and does nobody stand in one?
+  ways:
+    if: inputs.what == 'lay'
+    needs: count
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/films.mjs .vite/films --city
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: laid-*
+          path: .laid
+          merge-multiple: true
+      - env:
+          NODE_OPTIONS: --max-old-space-size=12000
+        run: |
+          cp .laid/*.json "src/zone/city/bodies/$(ls src/zone/city/bodies)/"
+          node_modules/.bin/vitest run --reporter=dot tests/zone/{bodies,trips,camps-reached,district-camps,street-camps,climbs,hooks,levers,ways,ways-out,way-out,on-foot,gates-asked,hidden,streets-whole-1,streets-whole-2,streets-whole-3,tight-places,in-the-way,edges-across,reach,land,race-hoops,works,folds}.test.ts tests/move/iron-ends.test.ts tests/districts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: all-laid
+          path: .laid
+          include-hidden-files: true
