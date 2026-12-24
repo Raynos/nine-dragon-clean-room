@@ -5,7 +5,7 @@ export const save = 'night-market', url = '?city=city&stories=all', opens = ['ki
 /* (mission 6 has none: a race on the bars, an exchange on the step that has lives of its own, and a roof on which she never comes after him) */
 const MARKET = [8.2, 226.03, 89];
 /** the fight, its step and its beat, and where he stands as the page opens */
-const one = (id, name, step, beat, at, more = false) => { const M = mission({ id, hands: '', begins: { [name]: [step, beat, at] } }); return M.parts([M.beaten(name, 150), ...(more ? [[`${name}, twice more`, 200, async (w) => {
+const one = (id, name, step, beat, at, more = false) => { const M = mission({ id, hands: '', begins: { [name]: [step, beat, at] } }); return M.parts([M.beaten(name, 150), ...(more ? [[`${name} twice more`, 200, async (w) => {
   const worth = () => w.p.evaluate(() => window.one.game.fight.kinder), all = [await worth()]; for (let i = 0; i < 2; i++) { await M.beaten()[2](w); all.push(await worth()); } w.check('each defeat makes it kinder, and the fourth go is the kindest', all.every((k, i) => k < (all[i - 1] ?? 1)), all.join(', '));
 }]] : [])]); };
 export default [
