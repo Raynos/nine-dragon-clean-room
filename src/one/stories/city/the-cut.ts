@@ -5,6 +5,7 @@ import type * as THREE from 'three/webgpu';
 import type { Beat, Cue, Extra, Game, Mark, Playing } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
 import type { BoxCol } from '../../../core/physics';
+import { ends } from '../../../draw/ends';
 import { TONIGHT } from '../../../districts/four-towers/guests';
 import { Set4 } from '../../../look/hall/build';
 import { comesTo } from '../../../zone/city/now';
@@ -70,6 +71,7 @@ async function comes(t: Tools, it: Here, row: Row, fresh: boolean): Promise<void
 }
 export const parts = (t: Tools, it: Here): BeatPart[] => ROWS.map((row, i): BeatPart => { const { id, step, place } = row; return { id, ...(step ? { step } : {}), ...(ROWS[i - 1]?.place !== place ? { dark: true as const } : {}), async start(fresh) {
   const tries = it.lost === id ? it.tries : 0; t.scene(null); if (id === 'cloud') GARDEN17.door = 0; if (place === 'garden' && i >= ON_BRIDGE) { GARDEN17.door = 1; GARDEN17.hat = false; } sets(t, it, place); await makes(t, it, place); await comes(t, it, row, fresh); it.city.armed = DRAWN.includes(id);
+  /* (a place he is through with, people and all: else the page would keep everything of ballroom, garden and cells together to the end) */ const left = ROWS[i - 1]?.place; if (left && left !== place && !ROWS.slice(i).some((r) => r.place === left)) ends(it.at[left].group);
   const cue: Cue = { game: it.at[place].game, place: it.at[place].game, other: () => null, tries, fresh: fresh || ROWS[i - 1]?.place !== place }; return it.at[place].tells(START[id])(cue);
 } }; });
 
