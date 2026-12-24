@@ -27,7 +27,10 @@ const ready = async (w, step, chose = null) => { await w.p.evaluate(([id, all, s
   const v = window.one.visit, s = v.quests.save; s.over = s.over.filter((q) => q.id !== id && !/^m\d+$/.test(q.id)); for (let i = 1; i <= 20; i++) s.over.push({ id: `m${i}`, how: 'done' }); delete s.chose[`${id}.window`]; delete s.on[id]; if (step) { s.on[id] = step; s.past[id] = all.slice(0, all.indexOf(step)); if (step !== 'own' && step !== 'window') delete v.won.fallen['three-front-doors']; } else { s.over.push({ id, how: 'done' }); s.chose[`${id}.window`] = chose; }
 }, [ID, STEPS, step, chose]); await w.again(`at ${step ?? `the end, ${chose}`}`); };
 /** before that door, two metres out, and the last steps by keys */
-const before = async (w, n) => { const [, , , o, x, z] = ROOMS[n], y = ROOMS[n][1] - 2.95; await w.put([x + Math.sin(o) * 1.6, y, z + Math.cos(o) * 1.6], o + Math.PI, 9000); await pic(w, `door ${n} from the street`); return goes(w, `to door ${n}`, [x, z]); };
+let brings = null;
+/** (four-front-doors-on-foot.mjs: he comes to every door on his own feet) */
+export const onFoot = (f) => { brings = f; };
+const before = async (w, n) => { if (brings) return brings(w, n); const [, , , o, x, z] = ROOMS[n], y = ROOMS[n][1] - 2.95; await w.put([x + Math.sin(o) * 1.6, y, z + Math.cos(o) * 1.6], o + Math.PI, 9000); await pic(w, `door ${n} from the street`); return goes(w, `to door ${n}`, [x, z]); };
 const inn = async (w, n, word = 'Knock') => { if (!(await use(w, word))) return false; const q = await now(w); return w.check(`he is in room ${n}`, Math.abs(q.at[1] - ROOMS[n][1]) < 0.4, short(q)); };
 const out = async (w, n) => { await goes(w, 'to the door', F(n, 0, 0.8)); if (!(await use(w, 'Go out'))) return false; const q = await now(w); return w.check('he is in the street again', Math.abs(q.at[1] - ROOMS[n][1] + 3) < 0.5, short(q)); };
 const homes = async (w, n) => { const q = await now(w); w.check(`home ${n} has its lamp`, q.homes.includes(n), short(q)); };
@@ -50,6 +53,8 @@ const answers = (chose, n) => async (w) => {
   await hears(w, [/\S/], 12, 'what is said then'); await pic(w, `${chose}, then`); q = await now(w); w.check('it is done, and paid', q.done, short(q)); if (chose === 'dark') { q = await till(w, (s) => s.prompt === 'Get up', 25); w.check('he sits beside him as long as he likes', q.prompt === 'Get up', short(q)); await w.key('KeyE', 70); await w.wait(1200); } else await w.wait(5000); await out(w, 3);
 };
 const later = (chose) => async (w) => { await ready(w, null, chose); if (!(await before(w, 3)) || !(await inn(w, 3))) return; await hears(w, [/\S/], 9, `a week later, ${chose}`); await pic(w, `a week later, ${chose}`); await out(w, 3); };
+
+export { answers, bulb, chair, goes, homes, later, meter, now, pic, RAIL, ready, ROOMS, short, talks };
 
 export default [
   ['round', 120, async (w) => { if (!(await w.open())) return; await ready(w, 'round'); await w.put([RAIL[0] - 3.5, RAIL[1], RAIL[2] + 0.6], 1.6, 3000); await pic(w, 'Chiu at the rail'); await goes(w, 'to him', [RAIL[0] - 1.1, RAIL[2]], 0.5); await talks(w, 'he asks him along', (q) => q.step === 'doors' && !q.talking); }],
