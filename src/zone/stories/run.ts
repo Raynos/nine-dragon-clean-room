@@ -55,7 +55,7 @@ export class Run implements Tools {
   /** the thing it pays by name; the gear knows whether he has had it. `owed`: the story was over before that thing was made */
   private owed = false; private gives(): void { this.owed = false; if (this.quest.pays) this.o.haul.reward(this.quest.pays); }
   private paid(): void {
-    const { earner } = this.o.visit, xp = earner.total - this.had.xp, coins = earner.person.coins - this.had.coins; this.counts(); this.o.haul.gives({ xp, coins }, this.quest.name); this.o.mmo.note({ type: 'task', name: this.quest.name, what: 'done' });
+    const { earner } = this.o.visit, xp = earner.total - this.had.xp, coins = earner.person.coins - this.had.coins; this.counts(); this.o.haul.gives({ xp, coins }, this.quest.name); this.o.mmo.note({ type: 'task', name: this.quest.name, what: 'done', of: this.quest.kind === 'main' ? 'mission' : 'story' });
     // (the thing it pays by name lies before his feet, once; one that isn't made yet is left out)
     this.gives(); this.o.soon();
   }
@@ -65,7 +65,7 @@ export class Run implements Tools {
     const was = this.step; this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.later = !!s && !(this.told(s.id) && this.quests.ready(s)); this.alone(!!s && !this.later);
     this.act = (this.later ? null : s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) && this.told(null) ? this.story.after?.(this, fresh) : this.waits ? this.story.before?.(this) : null) ?? null;
     // (its next part comes many missions later: what he has done so far is paid now)
-    if (s && fresh && !this.quests.ready(s) && this.told(was)) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'done' }); this.counts(); this.o.soon(); }
+    if (s && fresh && !this.quests.ready(s) && this.told(was)) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'done', of: this.quest.kind === 'main' ? 'mission' : 'story' }); this.counts(); this.o.soon(); }
   }
   /** The gangs whose ground it needs keep off it while it runs. Whoever stands there goes at once: it begins with a talk, and the lens has just gone beside the two (later, he looks at them all the
    *  while, and they would stand in the middle of it). Also those who are after him already: he opened the game in the middle of it, and they were there before the story was */
