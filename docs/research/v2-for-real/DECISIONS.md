@@ -508,3 +508,9 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   Streets West, the dyers' hall, the gorge's lift and stairs, the tea terraces and the dam gardens nothing unseen
   stands over the railings. One can't walk over them; whoever leaps over falls, and the umbrella opens. No mission's
   beat plays there. The test asks for just that (`SEEN` in `tests/zone/rails-hold.test.ts`).
+- **Dragon Gate has its dragon** (the builder's own choice): 20 m of lit paper on poles, after a pearl. It rests
+  behind the temple, and every three minutes nine people carry it once round the square, to a drum. It bows to
+  whoever stands in its way, then goes on past them. Nothing of it is solid, nobody fights, and no new story words.
+- **The low road's lent lanterns come from its lantern makers** (the builder's own choice): a yard with a lantern
+  taller than a door, two courts where they mend, arches over the way. Round the wick men the lanterns are blown
+  out, and behind them it is light again.

@@ -4,6 +4,7 @@ import { shapesOf } from '../../zone/city/shapes';
 import type { Ground } from '../../zone/grounds';
 import { artThings } from './art';
 import { card } from './card';
+import { Dragon, Moves } from './dragon';
 import { streetThings } from '../../look/street/look';
 import { lines } from '../../look/light/lines';
 import { PLAN } from './plan';
@@ -28,5 +29,7 @@ const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], 
 export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
   // (all five at once: none needs another, and whoever comes for the first time waits for the slowest only)
   const [{ prints, ...drawn }, { things: pieces, draw }, roofs, rooms, art] = await Promise.all([shapesOf(card.id, { phone }), props(), roofThings(), roomThings(), artThings()]);
-  return { ...drawn, look: { ...drawn.look, damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) }, things: [...streetThings(PLAN, prints), ...roofs, ...rooms, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
+  // the dragon that goes round the square (dragon.ts), with a light in its pearl and one in its middle
+  const dragon = new Moves(phone), first = drawn.lamps?.length ?? 0, lamps: NonNullable<Looks['lamps']> = [...drawn.lamps ?? [], ...dragon.lights.map(({ x, y, z }, i) => ({ at: [x, y, z] as const, colour: [1, .5, .2] as const, power: i ? 22 : 18, reach: i ? 9 : 7, kind: 'lamp' as const }))];
+  return { ...drawn, lamps, carries(hands) { dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); }); }, begin: (game) => new Dragon(game, dragon), look: { ...drawn.look, movers: dragon.movers, damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) }, things: [...streetThings(PLAN, prints), ...roofs, ...rooms, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
 };
