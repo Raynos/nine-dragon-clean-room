@@ -553,3 +553,7 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The gallery under the Tea Terraces is a garden of drops** (the builder's own choice): the terraces' brook runs right
   over it, and what seeps through falls into seven jars, one on each plot of lawn. Every jar has its note and its own
   time, so the tune never comes twice. Nothing is sold there, nobody fights, and the lanterns are as high as his knee.
+- **Between the painters' yard and the round hall they play elephant chess as large as a house** (the builder's own
+  choice): the pieces are lanterns on wires over a board in the paving, warm for the south and cold for the north. The
+  game is a whole one, 83 moves to mate, by the rules; what is taken goes dark and is hung up at the side. One may walk
+  under it at any time and never stops it. Its one gang cuts the copper wires, in the lane to the north.
