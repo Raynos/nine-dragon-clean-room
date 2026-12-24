@@ -1,5 +1,6 @@
 // The whole planned city as a place of the one game: its file is fetched and made into ground, its light and colours are those of
 // pages/city, and in it stands the same hero with the same fight as in a mission (pages/one/game.ts).
+import { Behind } from '../../render/behind';
 import { bytesOf } from '../../core/base64';
 import * as THREE from 'three/webgpu';
 import now from '../../../pages/city/now.json';
@@ -66,15 +67,15 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const onRoofs = new RoofNear(dress['skin'], roofs, { phone: host.told.phone }); scene.add(onRoofs.group);
   const shower = new Shower(scene, dress.air, day.dark, host.told.phone);
   /* (both at once: while the district waits for its files, the ground by him is made, without what that district covers: else those cells would be made twice) */ const own = dress.first(from); if (own) ground.hides(own, true); const near = ground.round(from); near.catch(() => undefined); await dress.round(from); took('dress');
-  let drawn = 0; const ahead = aheadOf(screen, scene, camera, () => day.dark?.scenePass, () => drawn);
+  let drawn = 0; const ahead = aheadOf(screen, scene, camera, () => day.dark?.scenePass, () => drawn), behind = new Behind(renderer, camera, () => day.dark?.scenePass);
   const view: Scenery = {
     flash, scene, light, dark: day.dark, ready: true, makes: ahead.makes, anew: () => { day.set(day.now); /* (and the shade of the districts' own sun: without it the evening sun shone through the houses, orange, for the first second) */ dress.air.hours.sun.shadow.needsUpdate = true; },
-    draw(dt) { dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); drawn++; screen.pictures++; },
-    stop() { forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
+    draw(dt) { dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
+    stop() { behind.dispose(); forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };
   const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await near; took('round'); void onRoofs.hangs(roofs, () => dress['thins']('cloth', async () => dress['wind'](clothMaterial(await clothSheet())))).catch((e: unknown) => { console.warn('no washing on the roofs:', e); });
   dress.settled(); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), /* (nobody is ever set back for leaving a district: the whole cube is his. The owner, 23 December 2026) */ tick: (h) => ground.tick(h) }, host.drift, host.input, host.told, mark); took('hero');
-  cityIs(ground, { where: (p) => dress.zoneAt(p), beside: (p) => dress.besides(p), round: (p) => { const own = dress.first(p); if (own && !dress.all.has(own.id)) ground.hides(own, true); return dress.round(p); }, stands: (id) => dress.stands(id), anew, phone: host.told.phone, weather: shower, power: (id, on, secs) => dress.power(id, on, secs), indoors: (lamps, sunless, air) => { dress.indoors.room = lamps; dress.indoors.sunless = sunless; dress.indoors.own = air; }, lends: (lamps) => { dress.lent.lamps = lamps; } }); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
+  cityIs(ground, { where: (p) => dress.zoneAt(p), beside: (p) => dress.besides(p), round: (p) => { const own = dress.first(p); if (own && !dress.all.has(own.id)) ground.hides(own, true); return dress.round(p); }, stands: (id) => dress.stands(id), anew, phone: host.told.phone, weather: shower, power: (id, on, secs) => dress.power(id, on, secs), indoors: (lamps, sunless, air) => { dress.indoors.room = lamps; dress.indoors.sunless = sunless; dress.indoors.own = air; }, lends: (lamps) => { dress.lent.lamps = lamps; } }); Object.assign(window, { __city: { ground, day, built, dress, behind, took: TOOK } });
   return game;
 }
