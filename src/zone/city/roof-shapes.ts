@@ -238,3 +238,8 @@ export function clothes(rows: readonly RoofRow[]): THREE.BufferGeometry {
   const c = new Green(); for (const [kind, x, y, z, deg, no] of rows) { if (KINDS[kind]!.name !== 'washing') continue; const a = deg * Math.PI / 180, at = (l: number): V3 => [x + l * Math.cos(a), y + 2.035, z - l * Math.sin(a)]; line(c, null, at(-2.3), at(2.3), { seed: no * 7 + 3, near: 0, sag: 0 }); } return whole(c.build());
 }
 export const SHAPED = Object.keys(LOOK);
+/** The plain boxes that such a thing is drawn round, for whoever sets one up where the plain city has none (src/districts/mill-roofs): walls, posts and what is inside */
+export function bodies(s: Shape, [kind, x, y, z, deg, no, long = 0]: RoofRow): void {
+  const SCAN: Record<number, string> = { 0: 'concrete-stained', 1: 'concrete-stained', 3: 'metal-sheet', 5: 'concrete-cast', 11: 'wood-planks', 22: 'metal-flaking' };
+  s.at([x, y, z], deg, () => { for (const { at, half: [hx, hy, hz], as, tint, turn = 0, lean = 0, hip } of KINDS[kind]!.parts(no, long)) if (hip === undefined) s.at(at, turn, () => s.box([-hx, -hy, -hz], [hx, hy, hz], as === 9 || as === 13 ? plain(light(tint), as === 13 ? { glow: .3 } : { wet: .8 }) : coat(SCAN[as] ?? 'concrete-plain', tint, { grime: .6, wet: .2 })), lean ? leaning(lean) : undefined); });
+}

@@ -12,7 +12,7 @@ import { BRONZE, GOLD } from './stone';
 type At = { x: number; y: number; z: number };
 type Mover = { shape: Shape; at(s: number, m: Matrix4): void };
 /** one of them: its car below, the hall above, and the doors of the car (`open`: 1 when he can walk in). `shows`: what its two handles are called */
-interface Ride { readonly car: Mark; readonly hall: Mark; readonly shows: string; inCar(at: At): boolean; doors(open: () => number): Mover[] }
+export interface Ride { readonly car: Mark; readonly hall: Mark; readonly shows: string; inCar(at: At): boolean; doors(open: () => number): Mover[] }
 const GOODS: Ride = {
   car: spot((LIFT.x + LANE.x1) / 2 + .1, LIFT.z, -90, ROCK), hall: spot(A.x, A.z - 3.62, 180, A.ball), shows: 'four-towers.lift', inCar: ({ x, y, z }) => x > LIFT.x + .1 && Math.abs(z - LIFT.z) < LIFT.half + .2 && Math.abs(y - ROCK) < 1.5,
   doors(open) {

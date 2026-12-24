@@ -6,6 +6,8 @@ import { OWN } from '../../foes/kinds';
 import type { Gambling } from '../../life/table-look';
 import type { Camp, Ground } from '../../zone/grounds';
 import { card } from './card';
+import { card as mills } from '../mill-roofs/card';
+import { HANDLES } from '../mill-roofs/hoist';
 import { LEVERS } from './lift';
 import { A, DICE, LANE, ROCK, Y, onTerrace, spot } from './plan';
 
@@ -21,7 +23,7 @@ const from = (den: string) => (f: Foe): boolean => f.den === den;
 /** the staff play in the lane when the upstairs is asleep: beads, on a crate table by the wall */
 export const BEADS: Gambling = { spot: { id: 'four-towers beads', at: { x: 149.4, y: ROCK + .015, z: LANE.z0 + 1.2 }, turn: 0, hangs: 2.4 }, game: 'beads', name: 'Counting beads', word: 'Sit down and bet on the beads', hat: 'reed-hat' };
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [16, 18], fixed: true, spots: card.spots, keepers: ['noodles'], rares: [], quiet: [card.spots.stop!.at, card.spots.noodles!.at], tables: [BEADS], levers: LEVERS,
+  id: card.id, name: card.name, levels: [16, 18], fixed: true, spots: card.spots, keepers: ['noodles'], rares: [], quiet: [card.spots.stop!.at, card.spots.noodles!.at], tables: [BEADS], levers: [...LEVERS, ...(mills.open ? [HANDLES.lane] : [])],
   camps: [
     camp(NAMES, 'House guard', names, 3.2, 5, { level: 17, respawn: 120, bands: [
       [coat(names, 'shield', -.9, 1.6, 10), coat(names, 'baton', .9, 1.7, -10), coat(names, 'baton', .3, -2.6, 0)],

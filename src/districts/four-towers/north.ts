@@ -47,8 +47,8 @@ function fourth(s: Shape): void {
         for (const e of [-1, 1]) s.tube([[-e * (half - .1), .4, .32], [e * (half - .1), high - .4, .32]], .17, GOLD, 6); s.box([-.5, high / 2 - .5, .2], [.5, high / 2 + .5, .55], GOLD, { bevel: .06 });
       });
       roof(s, A.x, A.z, half, half, y1 + .06); }
-    // the lantern: four walls of lit stone in a cage of gold
-    for (const k of SIDES) face(s, k, 6, 453, () => { s.quad([-6, 0, 0], [6, 0, 0], [6, 6.6, 0], [-6, 6.6, 0], { ...ALABASTER, glow: .06 }); for (let i = 0; i <= 6; i++) s.box([-6.1 + i * 2, 0, 0], [-5.9 + i * 2, 6.8, .3], GOLD, { skip: 'zyY' }); s.box([-6.5, 6.6, -.5], [6.5, 7.2, .5], GOLD, { bevel: .05 }); }); roof(s, A.x, A.z, 6.4, 6.4, 460.21);
+    // a cage of gold round the wind mill, open to all sides: the cinema on the roof is in it (../mill-roofs, which has its posts as solids: CAGE)
+    for (const k of SIDES) face(s, k, 6, 453, () => { for (const x of [-6, -2, 2, 6]) s.box([x - .1, 0, 0], [x + .1, 6.8, .3], GOLD, { skip: 'yY' }); s.box([-6.5, 6.6, -.5], [6.5, 7.2, .5], GOLD, { bevel: .05 }); });
   });
 }
 /** closed shutters in rows, all of one pale colour, and nobody at them; from the sixth floor on windows, pipes and what has been washed */
