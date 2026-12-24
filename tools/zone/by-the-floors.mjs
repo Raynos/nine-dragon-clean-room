@@ -2,7 +2,7 @@
 const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 /** by the W key along the floors to that place */
 export const to = async (w, what, [x, y, z]) => {
-  const way = await w.p.evaluate(([bx, by, bz]) => (window.one.game.fight.nav.far ?? window.one.game.fight.nav).path(window.one.game.hero.pos, { x: bx, y: by, z: bz })?.map((q) => [q.x, q.y, q.z]) ?? null, [x, y, z]); if (!way?.length) return w.check(`there is a way ${what}`, false, w.text(await w.is()));
+  const way = await w.p.evaluate(([bx, by, bz]) => (window.one.game.fight.nav.far ?? window.one.game.fight.nav).path(window.one.game.hero.pos, { x: bx, y: by, z: bz }, 3_000_000)?.map((q) => [q.x, q.y, q.z]) ?? null, [x, y, z]); if (!way?.length) return w.check(`there is a way ${what}`, false, w.text(await w.is()));
   for (const [i, [cx, cy, cz]] of [...way, [x, y, z]].entries()) {
     await heals(w); await w.e.walk(cx, cz, .8, 14, { flat: true }); const v = await w.is();
     if (Math.hypot(v.x - cx, v.z - cz) > 1.6 || Math.abs(v.y - cy) > 1.6 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length + 1}`, false, `meant ${cx.toFixed(1)}, ${cy.toFixed(1)}, ${cz.toFixed(1)}; is ${w.text(v)}`);
