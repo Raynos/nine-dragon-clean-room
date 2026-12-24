@@ -75,6 +75,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'barber', text: '理髮', gloss: 'barber', style: 'box', fg: '#1d3fa8', bg: '#f2f0e6' },
   { id: 'inn', text: '旅館', gloss: 'inn', style: 'neon', vertical: true, fg: '#ff8a2a' },
   { id: 'dyers', text: '染', gloss: 'dyeing (the dyers\' hall under the Night Market)', style: 'neon', fg: '#ff5a8a' },
+  { id: 'cloth', text: '布', gloss: 'cloth (on the columns of the dyers\' hall)', style: 'neon', fg: '#ff5a8a' },
   { id: 'goldsmith', text: '金行', gloss: 'goldsmith', style: 'box', vertical: true, fg: '#f8d560', bg: '#8f120d' },
   { id: 'store', text: '士多', gloss: 'corner store', style: 'box', fg: '#f6f2e2', bg: '#c4281c' },
   { id: 'day-teahouse', text: '茶館', gloss: 'teahouse (painted board, for the streets in the sun)', style: 'paint', vertical: true, fg: '#1c1713', bg: '#dedbd2', font: 'kai' },

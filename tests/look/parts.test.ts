@@ -1,9 +1,12 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Shape } from '../../src/look/parts/shape';
 import { DOOR, arch, awning, balcony, coveredBridge, door, hangSign, neonSign, pier, rail, shop, shutFront, towerRing, wallWith } from '../../src/look/parts/parts';
 import { GORGE_BOXES, GORGE_SPOT, gorge } from '../../src/look/stand/gorge';
 import { lane } from '../../src/look/stand/street';
 import { litBy } from '../../src/look/parts/steam';
+import neon from '../../src/look/parts/neon.json';
 import outline from '../../src/look/parts/outline.json';
 import words from '../../src/look/parts/words.json';
 import { SIGNS } from '../../src/look/signs';
@@ -109,4 +112,14 @@ describe('a shape that has been built', () => {
     s.build(); expect([s.points, s.triangles]).toEqual([t.points, t.triangles]); expect(corners(s)).toEqual(corners(t)); more(s); more(t); expect([s.points, s.triangles]).toEqual([t.points, t.triangles]); expect(all(s)).toEqual(all(t));
   });
   it('no longer keeps the lists it was drawn in', () => { const s = drawn(some); s.build(); const lists = Object.entries(s).filter(([k, v]) => Array.isArray(v) && v.length && !['lamps', 'panes', 'boards', 'bills'].includes(k)).map(([k]) => k); expect(lists).toEqual([]); });
+});
+
+// 23 December: a shut street asked for two characters nobody had bent, twice; its look threw, and nothing was published for half an hour
+it('has tubes for every character that a file hanging neon signs names', () => {
+  const quiet = ['src/districts/dragon-gate/complaints.ts'] /* (its other words are painted) */, bent = new Set(Object.keys(neon)), lacks: string[] = [];
+  for (const name of readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((q) => q.endsWith('.ts'))) {
+    const file = join('src', name), text = readFileSync(file, 'utf8'); if (quiet.includes(file) || !/hangSign|neonSign/.test(text)) continue;
+    for (const [, word] of text.matchAll(/['"`]([^'"`\n]*)['"`]/g)) for (const c of word!) if (/\p{Script=Han}/u.test(c) && !bent.has(c)) lacks.push(`${file}: ${c}`);
+  }
+  expect(lacks, 'add the word to src/look/parts/words.json and run tools/look/neon.py').toEqual([]);
 });
