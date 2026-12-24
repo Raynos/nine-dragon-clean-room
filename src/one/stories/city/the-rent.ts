@@ -12,6 +12,7 @@ import { POST } from '../../../look/market/market';
 import { AWAY } from '../../../night/people';
 import { comesTo } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
+import { ticks } from '../../../zone/stories/ticks';
 import { Beats, type BeatPart } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import type { Corner } from '../../../zone/stories/way';
@@ -79,8 +80,8 @@ const waits = (it: Here, yes: boolean): void => { const folk = Folk.of(it.hall.g
 
 function plays(t: Tools, it: Here): void {
   const { visit: { quests, file }, game } = t.o; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at, rides = RIDE.includes(quests.step(ID)?.id ?? '');
-  /* (the steps before the beat he goes on with are behind him) */ const list = rides ? it.aboard.parts() : parts(t, it, kept[ID]); for (const p of list.slice(0, Math.max(0, list.findIndex((x) => x.id === kept[ID])))) if (p.step) quests.did(ID, p.step);
-  const beats: Beats = new Beats(list, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id, place: PLACE[id] ?? 'wall' }); t.o.soon(); }, done: (step) => { if (rides) t.done(); else quests.came(ID, step); }, fell: () => game.hero.dead, left: () => !rides && !game.hero.dead && it.cliff.on && FRONT.from(game.hero.pos).y < OFF });
+  /* (the steps before the beat he goes on with are behind him) */ const list = rides ? it.aboard.parts() : parts(t, it, kept[ID]); for (const p of list.slice(0, Math.max(0, list.findIndex((x) => x.id === kept[ID])))) if (p.step) ticks(t.o.visit, ID, p.step);
+  const beats: Beats = new Beats(list, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id, place: PLACE[id] ?? 'wall' }); t.o.soon(); }, done: (step) => { if (rides) t.done(); else ticks(t.o.visit, ID, step); }, fell: () => game.hero.dead, left: () => !rides && !game.hero.dead && it.cliff.on && FRONT.from(game.hero.pos).y < OFF });
   const over = (how: string): void => { it.beats = null; t.scene(null); t.o.hears?.(null); if (how !== 'done') { /* (beaten or fallen he goes on by himself; where the wall did not come he is still in the hall, and Yun waits) */ if (rides ? !it.aboard.broke : it.cliff.on) it.again = true; else delete kept[AMID]; return; } delete kept[AMID]; if (rides) stand(t, quests.step(ID)?.id ?? null); else { it.cliff.stands(false); game.put(ROADSIDE); } t.o.soon(); };
   if (t.o.plays(beats.playing, over)) { it.beats = beats; waits(it, false); } else { beats.playing.stop(); return; } kept[AMID] = 'yes';
 }

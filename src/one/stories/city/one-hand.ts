@@ -12,6 +12,7 @@ import { comesTo } from '../../../zone/city/now';
 import { LINES } from '../../../talk/book';
 import beatPart from '../../../zone/parts/beat';
 import type { Quests } from '../../../zone/quests';
+import { ticks } from '../../../zone/stories/ticks';
 import { Beats, type BeatPart } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { bleeds } from '../../../kit/bled';
@@ -77,8 +78,8 @@ export function finishes(quests: Quests): void { for (let s = quests.step(ID); s
 export const was = (quests: Quests, beat: string | undefined, heard: (scene: string, line: string) => boolean): boolean => !!quests.on(ID) && !beat && quests.step(ID)?.id === 'roof' && LINES[ID]!.scenes.some((s) => (s.id === 'ho' || s.id === 'fight') && s.lines.some((l) => 'id' in l && heard(`${ID}/${s.id}`, l.id)));
 function plays(t: Tools, it: Here): void {
   const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at; let away = false; it.line.on(true);
-  /* (the steps before the beat he goes on with are behind him) */ const all_ = parts(t, it); for (const p of all_.slice(0, Math.max(0, all_.findIndex((x) => x.id === kept[ID])))) if (p.step) quests.did(ID, p.step);
-  const beats: Beats = new Beats(all_, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { quests.did(ID, step); }, fell: () => t.o.game.hero.dead, left: () => !t.o.game.hero.dead && (away = BELOW.includes(kept[ID]!) ? out(t.o.game.hero.pos, it.hall.marks.lies!.at) : it.line.away > AWAY) });
+  /* (the steps before the beat he goes on with are behind him) */ const all_ = parts(t, it); for (const p of all_.slice(0, Math.max(0, all_.findIndex((x) => x.id === kept[ID])))) if (p.step) ticks(t.o.visit, ID, p.step);
+  const beats: Beats = new Beats(all_, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { ticks(t.o.visit, ID, step); }, fell: () => t.o.game.hero.dead, left: () => !t.o.game.hero.dead && (away = BELOW.includes(kept[ID]!) ? out(t.o.game.hero.pos, it.hall.marks.lies!.at) : it.line.away > AWAY) });
   if (t.o.plays(beats.playing, (how) => { it.beats = null; it.line.on(false); t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; fights(t.o.game, false); t.o.game.hat?.(true); t.o.soon(); } return; } delete kept[ID]; delete kept[AMID]; finishes(quests); t.o.soon(); void t.o.covered?.(() => ends(t, it)); })) it.beats = beats; else { beats.playing.stop(); it.line.on(false); return; }
   kept[AMID] = 'yes';
 }

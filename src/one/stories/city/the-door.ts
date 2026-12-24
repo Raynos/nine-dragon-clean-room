@@ -12,6 +12,7 @@ import { sign } from '../../../look/terrace/signs';
 import { loaded } from '../../../look/terrace/stair';
 import { looksOf, piece } from '../../../look/things/all';
 import beatPart from '../../../zone/parts/beat';
+import { ticks } from '../../../zone/stories/ticks';
 import { Beats, type BeatPart } from '../../../zone/stories/beats';
 import { as } from '../../../zone/stories/as';
 import { Inside, type Lamp } from '../../../zone/stories/inside';
@@ -83,8 +84,8 @@ const waits = (it: Here, begun: boolean): void => { const folk = Folk.of(it.door
 /** m from the nearer of the two: the red door, and the landing under it */ const far = (p: Vec): number => Math.min(...[RED_DOOR.at, L.LANDING.at].map((q) => Math.hypot(p.x - q.x, p.z - q.z)));
 function plays(t: Tools, it: Here): void {
   const { visit: { quests, file }, game } = t.o; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at; let away = false;
-  /* (the steps before the beat he goes on with are behind him) */ const list = parts(t, it); for (const p of list.slice(0, Math.max(0, list.findIndex((x) => x.id === kept[ID])))) if (p.step) quests.did(ID, p.step);
-  const beats: Beats = new Beats(list, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id, place: BELOW.includes(id) ? 'gate' : 'stair' }); t.o.soon(); }, done: (step) => { quests.did(ID, step); }, fell: () => game.hero.dead,
+  /* (the steps before the beat he goes on with are behind him) */ const list = parts(t, it); for (const p of list.slice(0, Math.max(0, list.findIndex((x) => x.id === kept[ID])))) if (p.step) ticks(t.o.visit, ID, p.step);
+  const beats: Beats = new Beats(list, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id, place: BELOW.includes(id) ? 'gate' : 'stair' }); t.o.soon(); }, done: (step) => { ticks(t.o.visit, ID, step); }, fell: () => game.hero.dead,
     left: () => !game.hero.dead && !it.room.on && !it.room.busy && (away = far(game.hero.pos) > AWAY) });
   const over = (how: string): void => {
     const was = it.beats?.beat; it.beats = null; t.scene(null); t.o.hears?.(null);
