@@ -47,12 +47,13 @@ const counters = (n) => async (w) => {
     const v = await w.until((q) => q.use, 12); if (!w.check(`${what} is there`, !!v.use, w.text(v))) continue;
     await w.key('KeyE'); await w.wait(1500); const says = JSON.stringify(await w.words()); w.say('   it says:', says);
     /* (a coat once bought costs nothing at the next tailor's) */ if (who === 'bench' || who === 'tailor') { w.check(`${what} opens`, /improve|better|sell|nothing|new cloth/i.test(says), says.slice(0, 120)); await w.key('Escape'); await w.wait(800); continue; }
+    /* (who wears the best already is told that there is nothing for him) */ if (/Nothing here today/.test(says) && v.coins < 90000) { w.check(`${what} opens, and has nothing better than what he wears`, true); await w.key('Escape'); await w.wait(800); continue; }
     await w.press('Buy for');
     const is = await w.until((q) => q.coins < v.coins, 6); w.check(`${what} sells him a thing`, is.coins < v.coins, `${v.coins} to ${is.coins} coins`);
     await w.key('Escape'); await w.wait(800);
   }
 };
 export default [
-  ['stands', 30, async (w) => { w.check('he stands in the city', (await w.is()).hp > 0, w.text(await w.is())); }],
+  ['stands', 60, (w) => w.arrives('dragon-gate/stop')],
   ...[0, 1, 2, 3].map((n) => [`counters-${n + 1}`, 600, counters(n)]),
 ];

@@ -56,6 +56,8 @@ export const zone: Ground = {
   ] }] : [])],
   // (under the lid: the first dungeon, for whoever has been through the Red Door's fall)
   jobs: each<Job>(card.id, 'contract', {
+    // (one can hear through the pipes who else is here: three of them come down before the piers, and from one there is an answer)
+    'black-streets.knock': (id) => workOf(id, 'Somebody still there', 'Knock on the pipes until somebody knocks back', { kind: 'find', at: [9, 10, 12].map((n) => at(n, 1.6, -0.35)), word: 'Knock', no: 'Nothing. Only the river.', knocks: { sound: 'clang', answers: at(11, 0, -6) } }),
     'black-streets.pipes': (id) => ({ id, name: 'Somebody\'s pipes', text: 'Beat the pipe strippers', of: 3, counts: from, at: middle }),
     ...(ABOVE ? { 'black-streets.doors': (id: string): Job => ({ id, name: 'Forty broken doors', text: 'Beat the door breakers in the street above', of: 3, counts: (f) => f.den === DOORS, at: yard }), 'black-streets.homes': (id: string): Job => ({ id, name: 'One bag each', text: 'Beat the house clearers in the street above', of: 3, counts: (f) => f.den === CLEAR, at: bay }) } : {}),
     // (among those who live here, from the ninth arch to the eleventh: nobody has to pass the thieves for it)

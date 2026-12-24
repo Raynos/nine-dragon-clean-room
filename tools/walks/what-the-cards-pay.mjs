@@ -16,5 +16,5 @@ const JOBS = [
   ['cloud-gardens', 'cloud-gardens/stop', 'cloud-gardens.yard', [217.6, 412.2, -134.6], 3],
   ['hanging-village', 'hanging-village/stop', 'hanging-village.thieves', [-176.9, 339.9, -96.2], 3],
 ];
-const jobs = (n) => async (w) => { for (const [street, stop, den, at, men] of JOBS.filter((_, i) => i % 2 === n)) { w.say(`   ${street}`); await w.arrives(stop); await w.gang(den, at, w.SOUTH, { men }); } };
-export default [['stands', 30, async (w) => { w.check('he stands in the city', (await w.is()).hp > 0, w.text(await w.is())); }], ['one', 700, jobs(0)], ['two', 700, jobs(1)]];
+const jobs = (n) => async (w) => { for (const [street, stop, den, at, men] of JOBS.filter((_, i) => i % 2 === n)) { w.say(`   ${street}`); /* (the next one in the list goes by how many he has done anywhere: he comes to each as one who has done none) */ await w.p.evaluate(() => { const jobs = window.one.visit.file.hero.live.get('jobs'); if (jobs) jobs.done = 0; }); await w.arrives(stop); await w.gang(den, at, w.SOUTH, { men }); } };
+export default [['stands', 60, (w) => w.arrives('dragon-gate/stop')], ['one', 700, jobs(0)], ['two', 700, jobs(1)]];

@@ -25,6 +25,10 @@ it('asks round until the right one is found, and that is another one each time',
   const work = (y: number): Work => ({ kind: 'find', at: [p(0, 5, y), p(5, 0, y), p(0, -5, y)], word: 'Ask', no: 'No' }), w = await begin(work, 1); expect(w.d.offers.length).toBe(3); w.press(0); expect(w.steps).toEqual([]); expect(w.says).toEqual(['No']); expect(w.d.marks.length).toBe(2); w.press(0); expect(w.steps).toEqual([1]);
   const other = await begin(work, 2); other.press(1); expect(other.steps).toEqual([]); other.press(1); expect(other.steps).toEqual([1]);
 });
+it('knocks until somebody knocks back, and is done only after the answer', async () => {
+  const w = await begin((y) => ({ kind: 'find', at: [p(0, 5, y), p(5, 0, y)], word: 'Knock', no: 'Nothing', knocks: { sound: 'clang', answers: p(0, 0, y) } }), 1); w.press(0); expect(w.says).toEqual(['Nothing']); expect(w.steps).toEqual([]);
+  w.press(0); expect(w.steps, 'not before the answer').toEqual([]); expect(w.d.offers).toEqual([]); w.waits(1.5); expect(w.steps).toEqual([]); w.waits(4); expect(w.steps).toEqual([1]);
+});
 it('runs a way in its order before the time is up, and may try it again', async () => {
   const w = await begin((y) => ({ kind: 'run', word: 'Go', through: [p(0, 8, y), p(8, 0, y), p(0, -8, y)], secs: 6 })); w.goes(p(0, -8)); w.waits(1); expect(w.steps, 'not begun').toEqual([]); w.goes(p(0, 8)); w.press(); expect(w.d.offers).toEqual([]);
   w.goes(p(0, -8)); w.waits(1); expect(w.steps, 'not the last before the one between').toEqual([]); w.waits(5.2); expect(w.says.length).toBe(1); expect(w.d.offers.length).toBe(1);

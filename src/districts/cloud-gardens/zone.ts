@@ -4,7 +4,7 @@
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
-import type { Camp, Ground } from '../../zone/grounds';
+import { workOf, type Camp, type Ground } from '../../zone/grounds';
 import { finds } from './finds';
 import { MIDDLE, inCity } from './last';
 import { people } from './people';
@@ -41,6 +41,8 @@ export const zone: Ground = {
   ],
   jobs: [
     { id: 'cloud-gardens.one-arm', name: 'One arm behind the back', text: 'Beat the students on the lawn', of: 3, counts: from(YARD), at: at(yard, 0, 0) },
+    // (nobody calls out here, so he has to go and ask: those who are there at every hour, people.ts)
+    workOf('cloud-gardens.shears', 'Shears in the water', 'Ask whose shears lie in the channel', { kind: 'find', at: ['cuts-hedge', 'listens', 'guest-2', 'looks-out'].map((id) => people.stands.find((p) => p.id === id)!.at), word: 'Show the shears', no: 'Mine are dry.' }),
     { id: 'cloud-gardens.the-list', name: 'Off the list', text: 'Beat the guards at the garden stair', of: 3, counts: from(LIST), at: at(list, 0, 0) },
     { id: 'cloud-gardens.the-marshal', name: 'Keep off the grass', text: 'Beat the head gardener on the last lawn', of: 1, counts: (f) => f.den === ROUND && f.rank === 'elite', at: starts },
   ],
