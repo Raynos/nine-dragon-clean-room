@@ -41,16 +41,25 @@ async function handsIn(w) {
 }
 
 /** A page that works at one thing for ever answers nothing, and whoever asks it waits as long: mission 3 stood so for 24 minutes, and its log said nothing (24 December 2026). So it is asked every
- *  10 s by the wall clock. No answer for 90 s: it is stopped where it is, the log says in which functions, and the walk ends */
+ *  10 s by the wall clock, two things: are you there (that needs no picture, only the page's own thread), and when did you work out your last picture, and is the graphics chip lost.
+ *  No answer for 90 s: it is stopped where it is, the log says in which functions, and the walk ends. It answers, but its last picture is 90 s old: the log says that */
+const THERE = () => {
+  const o = window.one, h = o?.game?.hero?.pos, p = window.__pictures, r = o?.screen?.renderer; let lost = null; try { lost = r?.backend?.gl?.isContextLost?.() ?? r?._isDeviceLost ?? null; } catch { /* no chip to ask */ }
+  return JSON.stringify({ him: h ? [h.x, h.y, h.z].map((v) => +v.toFixed(1)) : null, area: o?.mmo?.area?.name ?? null, pictures: p?.made ?? 0, ago: p ? Math.round((performance.now() - p.at) / 1000) : null, 'chip lost': lost });
+};
 async function dog(w) {
-  const real = w.p.context().pages().at(-1), cdp = await w.p.context().newCDPSession(real); let heard = performance.now(), asked = false, last = 'nothing yet'; await cdp.send('Debugger.enable', { maxScriptsCacheSize: 1 });
+  const real = w.p.context().pages().at(-1), cdp = await w.p.context().newCDPSession(real); let heard = performance.now(), asked = false, last = 'nothing yet', dark = false; await cdp.send('Debugger.enable', { maxScriptsCacheSize: 1 });
   const nap = (ms) => new Promise((r) => { setTimeout(r, ms); }), stack = (f) => f.slice(0, 14).map((c) => `      ${c.functionName || '(nameless)'} ${c.url.split('/').at(-1)}:${c.location.lineNumber + 1}:${c.location.columnNumber + 1}`).join('\n');
   const looks = setInterval(async () => {
-    if (!asked) { asked = true; cdp.send('Runtime.evaluate', { expression: 'window.one?.game ? JSON.stringify(window.one.game.hero.pos) : "no game"', returnByValue: true }).then((r) => { heard = performance.now(); last = r.result?.value ?? last; asked = false; }, () => { asked = false; }); }
+    if (!asked) {
+      asked = true; cdp.send('Runtime.evaluate', { expression: `(${THERE})()`, returnByValue: true }).then((r) => {
+        heard = performance.now(); asked = false; if (!r.result?.value) return; last = r.result.value; const { ago } = JSON.parse(last), old = ago !== null && ago > 90; if (old && !dark) console.log(`   NOT DRAWING: the page answers, but its last picture is ${ago} s old: ${last}`); dark = old;
+      }).catch(() => { asked = false; });
+    }
     if (performance.now() - heard < 90_000) return; clearInterval(looks);
-    console.log(`   NOT THE PAGE HANGS: no answer for 90 s. He was last at ${last}`);
+    console.log(`   NOT THE PAGE HANGS: a plain question, one that needs no picture, has had no answer for 90 s. Its last answer: ${last}`);
     // (three looks, a second apart: what is in all of them is what never ends)
-    for (let i = 0; i < 3; i++) { const paused = new Promise((r) => { cdp.once('Debugger.paused', r); }); await Promise.race([cdp.send('Debugger.pause'), nap(5000)]).catch(() => {}); const at = await Promise.race([paused, nap(15_000)]); console.log(at ? `   it is in\n${stack(at.callFrames)}` : '   and it can\'t be stopped: no script of the game is at work'); if (!at) break; await cdp.send('Debugger.resume').catch(() => {}); await nap(1000); }
+    for (let i = 0; i < 3; i++) { const paused = new Promise((r) => { cdp.once('Debugger.paused', r); }); await Promise.race([cdp.send('Debugger.pause'), nap(5000)]).catch(() => {}); const at = await Promise.race([paused, nap(15_000)]); console.log(at ? `   SCRIPT IS AT WORK, in\n${stack(at.callFrames)}` : '   NO SCRIPT CAN BE STOPPED there: the thread sits in a call of the browser\'s own that doesn\'t come back, such as one to the graphics chip'); if (!at) break; await cdp.send('Debugger.resume').catch(() => {}); await nap(1000); }
     process.exit(1);
   }, 10_000); looks.unref?.();
 }
