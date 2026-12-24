@@ -16,7 +16,7 @@ import { portrait } from '../../talk/book';
 import { deed, icon, NAMED, picture, type DeedId } from '../../ui/icons';
 import { settings } from '../../ui/settings';
 import type { Mmo, Note } from '../state';
-import { APART, tells, titled, type Tally } from './tally';
+import { adds, APART, tells, titled, type Tally } from './tally';
 import type { AnswersSave } from '../../zone/parts/answers';
 import { Learned } from './answers';
 import { followed, QuestPane } from './quests';
@@ -151,7 +151,7 @@ export class Hud {
   private line(cls: string, ...kids: (Node | string)[]): void { const el = h('p', cls, ...kids); this.logRows.append(el); this.lines.push({ el, left: STAYS }); while (this.lines.length > ROWS) this.lines.shift()!.el.remove(); }
   /** one more of that name: his line comes down to the end again and counts on */
   private counts(from: string, xp: number): void {
-    let l = this.lines.find((x) => x.tally?.from === from && x.left > STAYS - APART); if (l) { this.lines.splice(this.lines.indexOf(l), 1); this.lines.push(l); this.logRows.append(l.el); l.left = STAYS; l.tally!.men++; l.tally!.xp += xp; } else { this.line('xp'); l = this.lines.at(-1)!; l.tally = { from, men: 1, xp, coins: 0 }; } this.reads(l);
+    let l = this.lines.find((x) => x.tally?.from === from && x.left > STAYS - APART); if (l) { this.lines.splice(this.lines.indexOf(l), 1); this.lines.push(l); this.logRows.append(l.el); l.left = STAYS; adds(l.tally!, xp, this.mmo.pins.filter((m) => m.kind === 'boss').map((m) => m.name)); } else { this.line('xp'); l = this.lines.at(-1)!; l.tally = { from, men: 1, xp, coins: 0 }; } this.reads(l);
   }
   private reads(l: Line): void { const t = tells(l.tally!), who = h('small', '', t.who), coins = t.coins ? [h('b', '', t.coins)] : []; l.el.replaceChildren(...(t.first ? [who, t.xp, ...coins] : [t.xp, ...coins, who])); l.el.classList.toggle('and', !!t.coins); }
   /** the blows, if he wants them in the log */

@@ -2,6 +2,8 @@
 export interface Tally { readonly from: string; men: number; xp: number; coins: number }
 /** s without another of that name, and the next one begins a line of his own */
 export const APART = 20;
+/** One more line of that name: another man, or the same one paid twice. A head is paid as a strong man and then as what he is, and there is one of him only: it said 'Tsang x2' */
+export const adds = (t: Tally, xp: number, bosses: readonly (string | undefined)[]): void => { if (!bosses.includes(t.from)) t.men++; t.xp += xp; };
 /** the parts of its line: one man as before, "+20 experience  +3 coins  Baton guard"; several by their name first, "Baton guard x7  +140 experience  +21 coins" */
 export function tells({ from, men, xp, coins }: Tally): { who: string; xp: string; coins: string; first: boolean } {
   return { who: men > 1 ? `${from} x${men}` : from, xp: `+${xp} experience`, coins: coins ? `+${coins} coins` : '', first: men > 1 };
