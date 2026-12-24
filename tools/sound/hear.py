@@ -32,14 +32,16 @@ def number(n):
 
 NUMBERS = {**{str(n): number(n) for n in [*range(1000), *range(1000, 100000, 1000)]}, '640': 'six forty', '610': 'six ten', '610s': 'six tens', 'alright': 'all right', 'mister': 'mr', 'goodnight': 'good night'}
 # (what sounds the same is the same: buy and by)
-SAME = {'bohs': 'bos', 'buy': 'by', 'bye': 'by', 'their': 'there', 'theyre': 'there', 'youre': 'your', 'to': 'two', 'too': 'two', 'for': 'four', 'hear': 'here', 'know': 'no', 'right': 'write', 'hole': 'whole', 'sea': 'see', 'sun': 'son', 'threw': 'through', 'wear': 'where', 'knew': 'new', 'won': 'one', 'ate': 'eight', 'grey': 'gray', 'colour': 'color', 'metres': 'meters', 'metre': 'meter', 'mock': 'mok', 'sze': 'see', 'tsay': 'tse', 'xie': 'tse', 'syoo': 'siu', 'sue': 'siu', 'oh': 'au', 'ow': 'au', 'loh': 'lo', 'low': 'lo', 'boh': 'bo', 'beau': 'bo', 'bow': 'bo', 'kwahn': 'kwan', 'quan': 'kwan', 'soong': 'sung', 'song': 'sung', 'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighbours', 'neighbor': 'neighbour', '6th': 'sixth', 'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
+SAME = {'residence': 'residents', 'sheck': 'shek', 'bohs': 'bos', 'buy': 'by', 'bye': 'by', 'their': 'there', 'theyre': 'there', 'youre': 'your', 'to': 'two', 'too': 'two', 'for': 'four', 'hear': 'here', 'know': 'no', 'right': 'write', 'hole': 'whole', 'sea': 'see', 'sun': 'son', 'threw': 'through', 'wear': 'where', 'knew': 'new', 'won': 'one', 'ate': 'eight', 'grey': 'gray', 'colour': 'color', 'metres': 'meters', 'metre': 'meter', 'mock': 'mok', 'sze': 'see', 'tsay': 'tse', 'xie': 'tse', 'syoo': 'siu', 'sue': 'siu', 'oh': 'au', 'ow': 'au', 'loh': 'lo', 'low': 'lo', 'boh': 'bo', 'beau': 'bo', 'bow': 'bo', 'kwahn': 'kwan', 'quan': 'kwan', 'soong': 'sung', 'song': 'sung', 'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighbours', 'neighbor': 'neighbour', '6th': 'sixth', 'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
 
 
 def words(text):
-    text = re.sub(r'\[.*?\]|\(.*?\)', ' ', text).lower().replace('’', '').replace("'", '').replace(',000', '000').replace('any more', 'anymore').replace('hundred and ', 'hundred ').replace('ive a ', 'i have a ')
+    text = re.sub(r'(?<=\d),(?=\d{3})', '', re.sub(r'\[.*?\]|\(.*?\)', ' ', text)).lower().replace('’', '').replace("'", '').replace(',000', '000').replace('any more', 'anymore').replace('hundred and ', 'hundred ').replace('a hundred', 'one hundred').replace('a thousand', 'one thousand').replace('ive a ', 'i have a ')
     out = []
     for word in re.findall(r"[a-z0-9']+", text):
-        out += NUMBERS.get(word, SAME.get(word, word)).split()
+        # (Shek's as well as Shek)
+        same = SAME.get(word) or (SAME[word[:-1]] + 's' if word.endswith('s') and word[:-1] in SAME else word)
+        out += (NUMBERS.get(word) or (number(int(word)) if word.isdigit() and len(word) < 7 else same)).split()
     return out
 
 
