@@ -8,7 +8,7 @@ import { GAP, LEVELS, on, TO, type Level } from './where';
 
 const RAD = Math.PI / 180, spot = (level: Level, a: number, b: number, turn: number): Mark => { const [x, z] = on(level, a, b); return { at: { x, y: LEVELS[level] + .05, z }, facing: turn * RAD }; }, [gx, gz] = on(3, (GAP[0] + GAP[1]) / 2, -7.2);
 export const card: Card = {
-  id: 'east-stairs', partOf: 'sparrow-town', number: 17, name: 'Sparrow Town', stops: { stop: 'East Stairs' },
+  id: 'east-stairs', partOf: 'sparrow-town', number: 17, name: 'Sparrow Town', open: true, stops: { stop: 'East Stairs' },
   // (from over the market's first flight up; its first landing is the market's)
   box: { min: { x: 188, y: 126, z: 168 }, max: { x: 218, y: 254.5, z: 187.5 } }, walk: [{ min: { x: 189.6, y: 123.6, z: 169.2 }, max: { x: 216, y: 255, z: 184.4 } }],
   covers: stair,

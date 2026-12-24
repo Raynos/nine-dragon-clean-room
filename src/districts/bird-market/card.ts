@@ -7,7 +7,7 @@ import { LEDGE, over, rim, TEA, Y } from './where';
 const spot = (x: number, z: number, facing: number, y = Y): Mark => ({ at: { x, y: y + .05, z }, facing: facing * Math.PI / 180 });
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
-  id: 'bird-market', partOf: 'sparrow-town', number: 17, name: 'Sparrow Town', stops: { stop: 'Bird Market' },
+  id: 'bird-market', partOf: 'sparrow-town', number: 17, name: 'Sparrow Town', open: true, stops: { stop: 'Bird Market' },
   box: box(186.5, 206.5, 107.2, 137, 169, 249), walk: [box(188, 205.4, 122.5, 137, 184, 248.4), /* the public stair, from Sparrow Town's upper landing to its first one up here */ box(187, 204.6, 107, 128, 169.4, 184.6), box(195.3, 204.6, 103.6, 108, 176, 184.6)],
   // up the stair to the ring road, and down to Sparrow Town's own street
   ways: [{ at: { x: 196.9, y: 124, z: 181.2 }, facing: Math.PI / 2, wide: 2.9, high: 3.4, to: 'east-stairs' }, { at: { x: 195.4, y: 104, z: 182 }, facing: -Math.PI / 2, wide: 2.9, high: 3.4, to: 'sparrow-town-steps' }],

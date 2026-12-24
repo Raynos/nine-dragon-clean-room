@@ -6,7 +6,7 @@ import { HEAD, rim, STALL, Y } from './where';
 
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: Y + .05, z }, facing: facing * Math.PI / 180 });
 export const card: Card = {
-  id: 'station-road-end', partOf: 'station-road', number: 24, name: 'Station Road', stops: {},
+  id: 'station-road-end', partOf: 'station-road', number: 24, name: 'Station Road', open: true, stops: {},
   box: { min: { x: 211.5, y: 248.4, z: 138.4 }, max: { x: 226.5, y: 264, z: 179 } }, walk: [{ min: { x: 211.4, y: 246, z: 138.6 }, max: { x: 224, y: 262, z: 178.6 } }],
   covers: [{ min: { x: 210, y: 249.1, z: 136 }, max: { x: 226, y: 250.15, z: 185.6 } }],
   ways: [{ at: { x: 215.9, y: Y, z: 138.8 }, facing: .132 - Math.PI, wide: 8, high: 4, over: 4, to: 'station-road-bridge' }, { at: { x: HEAD.x + .3, y: Y, z: (HEAD.z0 + HEAD.z1) / 2 }, facing: -Math.PI / 2, wide: 1.8, high: 3, over: 3, to: 'east-stairs' }],
