@@ -4,12 +4,12 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 /** the script in the head of the page, as it is, in a browser of paper */
 const START = /<script>\s*([\s\S]*?)<\/script>/.exec(readFileSync(resolve(import.meta.dirname, '../../pages/one/index.html'), 'utf8'))![1];
-const page = (kept: Record<string, string> = {}) => {
-  const root = { dataset: {} as Record<string, string> }, wait = { textContent: '', kids: 0, querySelector() { return this.kids ? {} : null; }, append() { this.kids++; } }, log = { reloads: 0 }; let file: (n: number) => void = () => {};
-  const shelf = { getItem: (k: string) => kept[k] ?? null, setItem: (k: string, v: string) => { kept[k] = v; }, removeItem: (k: string) => { delete kept[k]; } }, window: Record<string, unknown> = { fetch: () => new Promise(() => {}) };
+const page = (kept: Record<string, string> = {}, fetch: () => Promise<unknown> = () => new Promise(() => {})) => {
+  const root = { dataset: {} as Record<string, string> }, wait = { textContent: '', kids: 0, querySelector() { return this.kids ? {} : null; }, append() { this.kids++; } }, log = { reloads: 0 }; let fails: (e: { target: unknown }) => void = () => {}, file: (n: number) => void = () => {};
+  const shelf = { getItem: (k: string) => kept[k] ?? null, setItem: (k: string, v: string) => { kept[k] = v; }, removeItem: (k: string) => { delete kept[k]; } }, window: Record<string, unknown> = { fetch };
   class Watch { constructor(f: (l: { getEntries(): unknown[] }) => void) { file = (n) => f({ getEntries: () => Array(n).fill(0) }); } observe(): void {} }
-  new Function('window', 'document', 'sessionStorage', 'navigator', 'location', 'addEventListener', 'PerformanceObserver', START)(window, { documentElement: root, getElementById: (id: string) => (id === 'wait' ? wait : null), createElement: () => ({}), hidden: false }, shelf, { onLine: true }, { reload: () => log.reloads++ }, () => {}, Watch);
-  return { root, window, wait, log, kept, file: (n = 1) => file(n) };
+  new Function('window', 'document', 'sessionStorage', 'navigator', 'location', 'addEventListener', 'PerformanceObserver', START)(window, { documentElement: root, getElementById: (id: string) => (id === 'wait' ? wait : null), createElement: () => ({}), hidden: false }, shelf, { onLine: true }, { reload: () => log.reloads++ }, (type: string, f: typeof fails) => { if (type === 'error') fails = f; }, Watch);
+  return { root, window, wait, log, kept, fails: (target: unknown) => { fails({ target }); }, file: (n = 1) => file(n) };
 };
 const s = (n: number) => vi.advanceTimersByTimeAsync(n * 1000);
 beforeEach(() => { vi.useFakeTimers(); }); afterEach(() => { vi.useRealTimers(); });
@@ -28,4 +28,8 @@ it('counts a clock that comes late as work, and waits for whoever has to answer'
 });
 it('forgets it a minute after he has seen the game', async () => {
   const p = page({ 'one.again': '1', 'one.again.bell': '1' }); p.root.dataset.shown = 'yes'; await s(70); expect(p.kept).toEqual({});
+});
+it('opens it anew for a script or a sheet of its own that did not come, not for one that was only fetched ahead', async () => {
+  const p = page(); for (let i = 0; i < 60; i++) p.fails({ tagName: 'LINK', rel: 'modulepreload', href: `https://x.y/assets/lamps-${i}.js` }); await s(20); expect(p.log.reloads).toBe(0);
+  for (const own of [{ tagName: 'SCRIPT', src: 'https://x.y/assets/one-a.js' }, { tagName: 'LINK', rel: 'stylesheet', href: 'https://x.y/assets/one-a.css' }]) { const q = page({}, async () => ({ ok: true, status: 200 })); q.fails(own); await s(20); expect(q.log.reloads).toBe(1); }
 });

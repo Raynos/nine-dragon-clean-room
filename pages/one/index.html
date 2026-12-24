@@ -7,7 +7,8 @@
 <title>Nine Dragon: One Hand</title>
 <script>
   // A file may not come: the server is busy for a moment (GitHub answers 503 right after a new version), the version he plays was replaced, the line
-  // broke. What the scripts fetch is asked for four times. A script itself cannot be asked for again in the same page: it is fetched until it
+  // broke. What the scripts fetch is asked for four times. So is a script that another one imports (tools/import-again.ts), and one that was
+  // only fetched ahead (modulepreload) is nothing to worry about: whoever needs it asks for it. The page's own first script cannot be asked for again: it is fetched until it
   // comes, three times at most, and then the page opens once more, with his mission and his save. Only when that has happened twice is he told.
   // First in the head and not in page.ts, for it may be page.ts that does not come. Progress is a new file, or a step page.ts names (data-step).
   (() => {
@@ -37,7 +38,7 @@
       if (had < 2) { say(''); void rest(300).then(line).then(() => Promise.all([...missing].map(comes))).then(line).then(() => { try { sessionStorage.setItem(KEY, String(had + 1)); } catch { /* then without */ } location.reload(); }); return true; }
       document.getElementById('first')?.remove(); document.getElementById('black')?.classList.add('on'); say(`The game does not load. Check your connection and try again. Your save is safe.${why ? `\n${why}` : ''}`); document.getElementById('wait')?.append(Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: () => location.reload() })); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return true;
     };
-    addEventListener('error', (e) => { const t = e.target, at = t?.src || t?.href; if (root.dataset.shown !== 'yes' && at && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) window.openAgain(`This file did not come: ${at}`); }, true);
+    addEventListener('error', (e) => { const t = e.target, at = t?.src || t?.href; if (root.dataset.shown !== 'yes' && at && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel !== 'modulepreload'))) window.openAgain(`This file did not come: ${at}`); }, true);
     /* Does it go on? A new file, a step page.ts names, a piece of work it counts (src/core/works.ts: shaders, bodies, shapes. Not pictures: they go on while a shader hangs), or, for three minutes at most, a thread so busy that this clock came late. The browser's own
        list of files is no use for it: it ends at 250, and a page that was loading well was opened anew after 20 s, twice (22 December 2026) */
     let files = 0; /* (and for the loading screen: how much has come, and how much of it over the line) */ const came = window.came = { files: 0, bytes: 0, sent: 0 }; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) { files++; came.files++; came.bytes += e.encodedBodySize || 0; came.sent += e.transferSize || 0; } }).observe({ type: 'resource', buffered: true }); } catch { /* then without them */ }

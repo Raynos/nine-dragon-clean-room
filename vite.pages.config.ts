@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { cutPictures } from './tools/cut-pictures';
+import { importsAgain } from './tools/import-again';
 import { packedHeads } from './tools/packed-heads';
 import { physicsFile } from './tools/physics-file';
 
@@ -34,14 +35,14 @@ export default defineConfig({
   cacheDir: resolve(ROOT, '.vite/next'),
   publicDir: false,
   // A page that draws first asks whether this browser can draw at all, and says so in one sentence if not.
-  plugins: [physicsFile(['one/index.html']), packedHeads(), cutPictures(), {
+  plugins: [physicsFile(['one/index.html']), packedHeads(), cutPictures(), importsAgain(), {
     name: 'cannot-draw',
     transformIndexHtml: { order: 'pre', handler: (html) => !html.includes('<canvas') ? html : html.replace(/<script[^>]*type="module"/, (own) => `<script type="module" src="/@fs${resolve(ROOT, 'src/page/cannot.ts')}"></script>\n${own}`) },
   }],
   server: { port: 47331, strictPort: true, host: true, fs: { allow: [ROOT] } },
   preview: { port: 47331, strictPort: true, host: true },
   // (a worker may load a script of its own when it needs one: src/zone/city/shapes-worker.ts. It is a build of its own: without the same steps for heads and pictures theirs would lie on the site twice)
-  worker: { format: 'es', plugins: () => [packedHeads(), cutPictures()] },
+  worker: { format: 'es', plugins: () => [packedHeads(), cutPictures(), importsAgain()] },
   build: {
     target: 'es2022',
     outDir: resolve(ROOT, 'dist-next'),
