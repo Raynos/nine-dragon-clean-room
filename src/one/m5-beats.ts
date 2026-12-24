@@ -138,7 +138,7 @@ export const gate = (city: Game, dark: (work: () => unknown) => void): Beat => (
 
 // ---------------------------------------------------------------- 3. The hall
 export const hall: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('inside'); const wu = put(game, 'wu', WU_ROLE, 'wu'), g = doors(game); g.open = false; const { hero } = game; hero.walk = { to: { ...game.marks.inside.at }, pace: 1.6, facing: PI };
+  if (fresh) game.put('inside'); const wu = put(game, 'wu', WU_ROLE, 'wu'), g = doors(game); g.open = false; const { hero } = game, { at } = game.marks.inside; /* (his walk is the city's, not the hall's: told in the hall's metres it led him past her for as long as they spoke, and both were seen from behind) */ hero.walk = { to: SWITCH.to(at.x, at.y, at.z), pace: 1.6, facing: PI + SWITCH.out };
   const p = round(game, 'rubber-soles', { 'foreman-wu': wu }, { tick: () => g.tick(game.fight), over() { hero.walk = null; }, cuts: { touch: () => shot(V(-1.7, 0.75, -17.2), V(0.45, 1.05, -19.4), 46) } }); return fresh ? drawnFirst(game, p, wu) : p;
 };
 
@@ -147,7 +147,7 @@ export const hall: Beat = ({ game, fresh }) => {
 const guards = (game: Game, n: number, below = false): void => { const c = Cast.in(game); for (let i = 0; i < n; i++) { const s = c.put(`guard ${i}`, PUBLIC[(i * 2) % PUBLIC.length], { x: -3.2 + 1.3 * (i % 6), y: 0, z: -17.2 - 1.4 * Math.floor(i / 6), facing: PI }); s.looks = null; s.hide(below); } };
 export const strip = (city: Game): Beat => ({ game, fresh }) => {
   rowsOf(game).dark = false; const was = { ...city.hero.pos, yaw: city.hero.facing }; game.put('strip'); /* (his feet come along: left where they were, they pull him down to the floor) */ city.him.carried(was, { ...city.hero.pos, yaw: city.hero.facing }); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.st.mode = 'sit'; wu.st.seat = 0.1; guards(game, 6, true); let knocked = false;
-  const board = (): Lens => shot(V(0.4, 1.7, -48.6), V(0, 3.9, -53.3), 52), paper = (): Lens => shot(V(-0.75, 1.75, -50.6), V(0.05, 0.62, -52.9), 40);
+  const board = (): Lens => shot(V(0.4, 1.7, -48.6), V(0, 3.9, -53.3), 52), paper = (): Lens => /* (well before him: beside his head the brim of his hat hid the paper) */ shot(V(-0.45, 1.45, -51.2), V(0.05, 0.62, -52.9), 54);
   const p = round(game, 'strip', { 'foreman-wu': wu }, { side: -1.7, calm: true, cuts: { lamps: paper, polish: board }, tick(_dt, line) { if (line === 'slow' && !knocked) { knocked = true; game.sound('door', game.marks.inside.at); } }, over() { wu.st.mode = 'move'; } });
   // (the grab at her collar ends in a deep bend, and he is two seconds coming up from it: they pass here, before the first picture. And so does her sitting down: the lens is set for her sitting, and cut off her head while she still stood)
   const stands = p.body!(0)!, there = { ...stands, pos: SWITCH.to(stands.pos.x, stands.pos.y, stands.pos.z), facing: stands.facing + SWITCH.out, ...(stands.lookAt ? { lookAt: SWITCH.to(stands.lookAt.x, stands.lookAt.y, stands.lookAt.z) } : {}) }; for (let i = 0; i < 75; i++) { city.him?.update(1 / 30, there); wu.draw(1 / 30); } return fresh ? drawnFirst(game, p, wu) : p;
