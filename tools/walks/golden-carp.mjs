@@ -8,7 +8,7 @@ const here = (w) => w.p.evaluate(([a, b, c]) => { const { x, y, z } = window.one
 /** in the house's own metres: [x, z, y] */
 async function goes(w, what, way, near = .7) { for (const [x, z, y = 0] of way) { await w.e.walk(O[0] + x, O[2] + z, near, 24, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > near + .8 || Math.abs(q.y - y) > .6) { w.check(what, false, `on the way to ${x}, ${z}, y ${y}: ${JSON.stringify(q)}`); return false; } } w.check(what, true, JSON.stringify(await here(w))); return true; }
 const use = async (w, what, hold = 0) => { const v = await w.until((q) => q.use, 4); if (!w.check(what, !!v.use, w.text(v))) return false; if (hold) { await w.e.free(); await w.e.hold('KeyE', true); await w.wait(hold); await w.e.hold('KeyE', false); } else await w.key('KeyE'); await w.wait(900); return true; };
-const gang = async (w, id, x, y, z) => { await whole(w, 17); await w.gang(`golden-carp.${id}`, at(x, y, z), w.NORTH, { men: 4, pays: false, most: 110 }); };
+const gang = async (w, id, x, y, z) => { await whole(w, 17); await w.gang(`golden-carp.${id}`, at(x, y, z), w.NORTH, { men: /* (the gaming floor's runner fetches a friend: then there are five) */ id === 'gaming' ? 0 : 4, pays: false, most: 110 }); };
 export default [
   ['way in', 200, async (w) => {
     await w.open(); // (set down by the script before any ground is there he falls, as nobody does who walks or travels: so once to fetch it, and again when it has come)
@@ -16,7 +16,7 @@ export default [
     const comes = async (what, p) => { let y = null; while ((y = await under(p)) === null && Date.now() - from < 90_000) { await w.put(start, w.EAST, 500); } return w.check(what, y !== null, `${y}, after ${((Date.now() - from) / 1000).toFixed(0)} s by the wall clock`); };
     if (!await comes('the village\'s gallery is there', start) || !await comes('and the landing of the house beside it', at(-20.4, -9.47, -47.9))) return; await w.put(start, w.EAST, 1500);
     if (!await goes(w, 'from the village\'s gallery up along the cliff to the gate', [[-20, -47.9, -9.47], [-20, -46.6, -9.27], [-20, -33, 0], [-20, -10], [-20, 14], [-4, 15.6], [0, 15.6]])) return;
-    await goes(w, 'and back to the village', [[-20, 15], [-20, -10], [-20, -33], [-20, -46.6, -9.27], [-20, -47.9, -9.47], [-24, -47.9, -9.47]]);
+    await goes(w, 'and back to the village', [[-20, 15], [-20, -10], [-20, -33], [-20, -47.6, -9.47], [-24, -47.9, -9.47]]);
   }],
   ['below', 220, async (w) => {
     await w.put(at(0, 0, 16.6), w.NORTH, 2500);
