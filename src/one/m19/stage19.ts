@@ -164,7 +164,7 @@ export const stage: Beat = ({ game }) => {
       t += dt; if (!talk) { if (t > 3 && h.mood === 'clap' && hero.pos.z > -4 && t > 9) h.mood = 'sit'; if (Math.hypot(hero.pos.x - tao.x, hero.pos.z - tao.z) < STAGE.near) begins(); return 'on'; }
       const is = talk.tick(dt); h.shing.looks = () => hero.pos;
       // (the house roars, and somebody runs on with the chair before him)
-      if (line === 'chair' && brought < 0) { brought = 0; h.mood = 'laugh'; h.brings.hide(false); h.brings.put(5.6, -3.4, -PI / 2); h.brings.goes(chair.x + 0.1, chair.z - 0.75, 0, 3.4); }
+      if (line === 'chair' && brought < 0) { brought = 0; h.mood = 'laugh'; game.sound('laughing', V(0, 2, 14)); h.brings.hide(false); h.brings.put(5.6, -3.4, -PI / 2); h.brings.goes(chair.x + 0.1, chair.z - 0.75, 0, 3.4); }
       if (brought >= 0) { brought += dt; if (h.chair.visible) { if (hung < 0 && line === 'tell') { hung = 0; h.seat(true, true); game.sound('cloth', chair); h.mood = 'sit'; } } else if (!h.brings.walking || line === 'tell' || is === 'done') { h.seat(true, false); game.sound('block_fall', chair); h.brings.goes(5.6, -3.4, -PI / 2, 2.6); } }
       if (is === 'done') { h.seat(true, true); h.brings.hide(true); h.mood = 'clap'; game.sound('clapping', V(0, 2, 18)); } return is;
     },
