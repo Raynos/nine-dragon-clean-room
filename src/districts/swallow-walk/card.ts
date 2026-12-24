@@ -6,7 +6,7 @@ import { GATE, OVER, rim, START, TEA, Y } from './where';
 
 const spot = (x: number, z: number, facing: number, y: number = Y): Mark => ({ at: { x, y: y + .05, z }, facing: facing * Math.PI / 180 });
 export const card: Card = {
-  id: 'swallow-walk', partOf: 'sparrow-town', number: 17, name: 'Sparrow Town', stops: { stop: 'Swallow Walk' },
+  id: 'swallow-walk', partOf: 'sparrow-town', number: 17, name: 'Sparrow Town', open: true, stops: { stop: 'Swallow Walk' },
   box: { min: { x: 176, y: 185, z: 74.2 }, max: { x: 204, y: 203, z: 169.8 } },
   walk: [{ min: { x: 187.5, y: 190.5, z: 122 }, max: { x: 202, y: 201, z: 170 } }, { min: { x: 176.6, y: 190.5, z: 98 }, max: { x: 196, y: 201, z: 122.4 } }, { min: { x: 176.6, y: 190.5, z: 69.4 }, max: { x: 189, y: 201, z: 98.4 } }],
   // a drinks stand on the truss bridge, where the steps go over it, and a ladder stair up to its end

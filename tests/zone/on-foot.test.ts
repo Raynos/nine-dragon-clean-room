@@ -39,9 +39,9 @@ it('in every open district the felt floors join each gate to an open neighbour w
   }
   console.log(`FLOORS: ${asked} gates and stops asked; not joined: ${bad.join('; ') || 'none'}`); expect(bad).toEqual([]);
 }, 60_000);
-it('the way to Red Door goes round the locked tower and down the public stair, and back the same way', () => {
+it('the way to Red Door goes round the locked tower, down the stair from the ring road and along the swallow walk, and back the same way', () => {
   const a = spot('dragon-gate', Object.keys(CARDS.find((c) => c.id === 'dragon-gate')!.stops!)[0]!), b = spot('red-door', 'stop'), there = road(a, b, CARDS, gates)!, ids = there.map((d) => d.to);
-  expect(ids.slice(-3)).toEqual(['station-road-north', 'stair-to-red-door', 'red-door']); expect(ids).not.toContain('goodnight-bridge'); expect(ids.some((id) => id === 'letter-walk' || id === 'tower-walk'), ids.join()).toBe(true);
+  expect(ids.slice(-3)).toEqual(['east-stairs', 'swallow-walk', 'red-door']); expect(ids).not.toContain('goodnight-bridge'); expect(ids.some((id) => id === 'letter-walk' || id === 'tower-walk'), ids.join()).toBe(true);
   expect(road(b, a, CARDS, gates)!.map((d) => d.to).reverse().slice(0, 1)).toEqual(['dragon-gate']); expect(long(a, there, b)).toBeGreaterThan(400);
   expect(road(a, a, CARDS, gates)).toEqual([]); const v = spot('hanging-village', 'stop'); expect(road(v, spot('engine-row', 'stop'), CARDS, gates), 'one can walk up to the row').not.toBe(null);
   const without = CARDS.map((c) => (c.id === 'last-stair' ? { ...c, open: undefined } : c)); expect(road(v, spot('engine-row', 'stop'), without, doors(without, () => false)), 'and nobody could without its stair').toBe(null);
