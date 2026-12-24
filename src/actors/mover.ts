@@ -364,11 +364,16 @@ export class Mover {
   }
   /** from the anchor an arc over the lip, down onto the spot the anchor names */
   protected startVault(a: Anchor): void {
-    const y = this.pos.y, top = Math.max(y, a.land.y + M.hookClear);
+    const y = this.pos.y, top = Math.max(y, a.land.y + (a.clears ?? M.hookClear));
     const up = Math.sqrt(2 * M.gravityUp * (top - y));
     this.vel.y = up;
-    this.vault = { land: a.land, stands: a.faces !== undefined, left: up / M.gravityUp + Math.sqrt((2 * (top - a.land.y)) / M.gravityDown) };
+    this.vault = { land: a.land, stands: a.faces !== undefined || this.narrow(a), left: up / M.gravityUp + Math.sqrt((2 * (top - a.land.y)) / M.gravityDown) };
     this.endHook('vault'); if (a.faces !== undefined) this.facing = a.faces;
+  }
+  /** Hardly any floor goes on where the anchor sets him down, the way it carries him: a ledge, a beam. There he comes to stand, or the swing's speed takes him over its far edge */
+  private narrow({ x, z, land }: Anchor): boolean {
+    const l = Math.hypot(land.x - x, land.z - z); if (l < 0.05) return false; const { phys } = this.place;
+    return [0.7, 1.4].some((m) => !phys.cast(land.x + (land.x - x) / l * m, land.y + 0.5, land.z + (land.z - z) / l * m, 0, -1, 0, 1.5));
   }
   protected tickVault(): void {
     const a = this.vault!, v = this.vel;
