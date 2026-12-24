@@ -1,6 +1,7 @@
 // Short words in passing, by whoever stands there: at a counter, as something is handed over, as somebody is asked, in a room. The words are text first, as
 // ever; a voice goes with them if there is one for that body. A line of the story always comes first: nothing here begins while one is up, and one that
 // begins cuts this off (one mouth for all of them: src/talk/voice.ts). Nothing is fetched before he presses.
+import { asideOf } from '../../talk/asides';
 import { takesOf } from '../../talk/clips';
 import type { Vec } from '../../core/hook';
 import type { Zone } from '../open';
@@ -9,10 +10,6 @@ import { street } from '../people';
 export type Said = 'counters' | 'givers' | 'asks' | 'rooms';
 type Here = Pick<Zone, 'fight' | 'game' | 'mmo'> & Partial<Pick<Zone, 'voice' | 'film'>>;
 
-/** the name of a voice, out of who says it and the words: other words are another voice, and then it is only read */
-export function asideOf(list: string, body: string, text: string): string {
-  let n = 0x811c9dc5; for (const c of text) n = Math.imul(n ^ c.codePointAt(0)!, 0x01000193) >>> 0; return `${list}/${body}.${n.toString(36)}`;
-}
 /** what of a line is spoken: what stands in quotes, or all of it if nothing does */
 export const spokenOf = (text: string): string => { const q = [...text.matchAll(/“([^”]+)”/g)].map((m) => m[1]!); return q.length ? q.join(' ') : text; };
 

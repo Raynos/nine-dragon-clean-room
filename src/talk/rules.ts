@@ -1,6 +1,7 @@
 // What a talk must keep to before it goes in: its length, a caption for every voice, and a skip that changes nothing.
 // The numbers are from docs/research/v2-for-real/story-v2/study-text-talk.md. tools/talks.mjs runs this on every commit
 // and tests/talk/rules.test.ts on every build. No DOM: it plays each talk through talk.ts itself.
+import { ASIDES, isOf } from './asides.ts';
 import { isChoice, isLine, isPress, type Choice, type Kind, type Line, type People, type Spoken as Manner, type Step, type TalkData } from './data.ts';
 import { HOW, isSaid, isSign, type LinesData } from './lines.ts';
 import { NOTHING, SKIP, Talk, type Said } from './talk.ts';
@@ -53,7 +54,9 @@ export function check(talks: readonly TalkData[], people: People, clips: readonl
     else if (to === name || nth(to) < nth(name)) wrong.push(`${name}: it is kept for ${to}, which does not come later.`);
   }
   for (const clip of clips) {
-    if (!captions.has(clip)) wrong.push(`${clip}: this voice has no caption. No line or reply in story/talks or story/lines has that name.`);
+    // (what is said in passing has its words in the code, and its name is made of them)
+    if (ASIDES.includes(clip.split('/')[0]!)) { if (spoken[clip] === undefined) wrong.push(`${clip}: its said.json does not say what this voice says.`); else if (!isOf(clip, spoken[clip])) wrong.push(`${clip}: this is not the name of "${spoken[clip]}".`); }
+    else if (!captions.has(clip)) wrong.push(`${clip}: this voice has no caption. No line or reply in story/talks or story/lines has that name.`);
     else if (spoken[clip] === undefined) wrong.push(`${clip}: story/voices/said.json does not say what this voice says.`);
     else if (spoken[clip] !== captions.get(clip)) notes.push(`${clip}: the line has changed since it was spoken, so the game leaves this voice out.`);
   }

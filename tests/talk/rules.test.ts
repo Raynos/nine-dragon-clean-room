@@ -52,6 +52,7 @@ describe('refuses each of these', () => {
   it('a voice with no caption, or that nobody wrote down', () => {
     expect(wrong(talk([say('fit')]), ['m1/broken.fit'], { 'm1/broken.fit': 'It won’t fit.' })).toBe('');
     expect(wrong(talk([say('fit')]), ['m1/broken.cut'], { 'm1/broken.cut': 'Cut.' })).toContain('this voice has no caption');
+    expect(wrong(talk([say('fit')]), ['asks/tiles.1'], { 'asks/tiles.1': 'Not mine.' }), 'a voice in passing is named by its words').toContain('this is not the name of');
     expect(wrong(talk([say('fit')]), ['m1/broken.fit'])).toContain('does not say what this voice says');
   });
   it('a skip that leaves something else behind', () => {

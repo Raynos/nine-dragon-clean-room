@@ -1,6 +1,7 @@
 // Short words in passing: who says them, when they hold their tongue, and that each voice there is still says the words it was made for.
 import { afterEach, expect, it, vi } from 'vitest';
-import { asideOf, hands, serves, speaks, spokenOf } from '../../src/zone/aside/aside';
+import { asideOf } from '../../src/talk/asides';
+import { hands, serves, speaks, spokenOf, YES } from '../../src/zone/aside/aside';
 import { COUNTERS } from '../../src/zone/aside/counters';
 import { GIVERS } from '../../src/zone/aside/givers';
 import { street } from '../../src/zone/people';
@@ -38,4 +39,6 @@ it('has no voice whose words are gone', () => {
   const lists = import.meta.glob<Record<string, string>>('../../story/voices/{counters,givers,asks,rooms,gangs}/said.json', { eager: true, import: 'default' });
   for (const said of Object.values(lists)) for (const [id, text] of Object.entries(said)) { const [, list, body] = /^([^/]+)\/([^.]+)\./.exec(id)!; if (list !== 'gangs') expect(asideOf(list!, body!, text), text).toBe(id); }
   const now = new Set([...Object.values(COUNTERS).flatMap((c) => [...c.hello, ...c.thanks]), ...Object.values(GIVERS).flat()]); for (const [path, said] of Object.entries(lists)) if (/counters|givers/.test(path)) for (const text of Object.values(said)) expect(now, text).toContain(text);
+  const code = Object.values(import.meta.glob<string>(['../../src/districts/*/zone.ts', '../../src/districts/*/indoors.ts', '../../src/districts/*/rooms.ts', '../../src/zone/rooms/*.ts'], { eager: true, query: '?raw', import: 'default' })).join('\n').replaceAll("\\'", "'");
+  for (const [path, said] of Object.entries(lists)) if (/asks|rooms/.test(path)) for (const text of Object.values(said)) { const part = spokenOf(text).split(/(?<=[.?!]) /).at(-1)!; expect((YES as readonly string[]).includes(text) || code.includes(part), text).toBe(true); }
 });

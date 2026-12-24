@@ -3,6 +3,7 @@
 // Which takes a quest has is a file of its own (voices/<quest>.ts, written by tools/sound/pack.mjs), fetched when that quest first
 // wants to speak: the first download knows only the quests' names.
 import { OWN_ONLY } from '../sound/own';
+import { ASIDES } from './asides';
 import { LINES, TALKS } from './book';
 import { isChoice, isLine, type Step } from './data';
 import { isSaid } from './lines';
@@ -34,8 +35,6 @@ export function fresh(paths: Readonly<Record<string, string>>, words: Readonly<R
   return out;
 }
 type Takes = ReadonlyMap<string, readonly string[]>;
-/** What is said in passing (src/zone/aside): their names hold their words, so an old one is never asked for */
-export const ASIDES: readonly string[] = ['counters', 'givers', 'asks', 'rooms', 'gangs'];
 const known = new Map<string, Takes | Promise<Takes>>(), NONE: Takes = new Map();
 function takesIn(quest: string): Takes | Promise<Takes> {
   const list = lists[`./voices/${quest}.ts`], had = known.get(quest); if (had) return had; if (OWN_ONLY || !list) return NONE;
