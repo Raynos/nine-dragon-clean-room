@@ -19,6 +19,6 @@ export default [
     if (!(await goes(w, 'from the open place into the cabin', [by(TEA, -.6), by(TEA, -IN)], LOW))) return; await lands(w, 0, HIGH, 'it takes him up to the wind engines'); await goes(w, 'and out on the row', [by(ROW, .6), by(ROW, -3)], HIGH);
   }],
   ['called', 240, async (w) => {
-    /* (he travels there: whoever is only put down 440 m away falls, for nothing stands there yet) */ if (!(await w.arrives('tea-terraces/stop'))) return; await w.put([by(TEA, 3)[0], LOW, by(TEA, 3)[1]], 0, 1500); const a = await comes(w, 1, 90); w.check('it comes to the terraces for whoever waits there', a.at === 1, JSON.stringify(a)); if (!(await w.arrives('engine-row/stop'))) return; await w.put([by(ROW, -3)[0], HIGH, by(ROW, -3)[1]], 0, 1500); const b = await comes(w, 0, 90); w.check('and to the row', b.at === 0, JSON.stringify(b));
+    /* (he travels there: whoever is only put down 440 m away falls, for nothing stands there yet) */ if (!(await w.arrives('sky-cable/tea'))) return; const a = await comes(w, 1, 90); w.check('it comes to the terraces for whoever waits there', a.at === 1, JSON.stringify(a)); if (!(await w.arrives('engine-row/lantern'))) return; const b = await comes(w, 0, 90); w.check('and to the row', b.at === 0, JSON.stringify(b));
   }],
 ];

@@ -7,5 +7,5 @@ import { PLAN } from './plan';
 const BULB = [1, .7, .4] as const;
 
 export const indoors = roomsOf([
-  { shut: true, kind: 'baths', id: 'red-water', name: 'Red water', only: 'The steel comes off in the tub, and by noon the water is red with rust.', door: doorOf(PLAN, 'home 1 b'), who: 'Auntie Chu', voice: 'bun', says: ['“That is no blood. That is the north beam.”', '“Boots off. I know what you walk on.”'], cloth: [.34, .09, .05], light: BULB, find: 'In the drain: eleven rivets and somebody\'s wages, washed very clean.', taste: 'trade', finish: 1, mirror: true },
+  { kind: 'baths', id: 'red-water', name: 'Red water', only: 'The steel comes off in the tub, and by noon the water is red with rust.', door: doorOf(PLAN, 'home 1 b'), who: 'Auntie Chu', voice: 'bun', says: ['“That is no blood. That is the north beam.”', '“Boots off. I know what you walk on.”'], cloth: [.34, .09, .05], light: BULB, find: 'In the drain: eleven rivets and somebody\'s wages, washed very clean.', taste: 'trade', finish: 1, mirror: true },
 ]);
