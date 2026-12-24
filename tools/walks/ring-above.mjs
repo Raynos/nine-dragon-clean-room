@@ -15,11 +15,14 @@ export default [
   ['crown', 300, async (w) => { await w.put(at(24, 0, -8.6, .2), face(24, 90), 1500); await go(w, 'round the crown to its last bay', 25, 47, -9.7); await says(w); }],
   ['down', 320, async (w) => { await go(w, 'and round the crown again', 46, 24, -9.7); if (await to(w, 'down from the boards', at(24, 0, 1.5))) await go(w, 'down past the bath house to the clinic\'s street', 23, 11, 2.6); await says(w); }],
   ['climb', 60, async (w) => {
-    const turn = (f) => w.p.evaluate((yaw) => { window.one.game.cam.yaw = yaw + Math.PI; }, f); await w.put(at(34, -.6, -9.5), face(34, 0), 1200);
-    for (const [what, top, turned] of [['first', 1.5, 0], ['second', 3, -90], ['third', 4.6, -90], ['roof of the last house after the', 6.4, -90]]) {
-      await turn(face(34, turned)); const want = at(34, 0, -7)[1] + top; let v = await w.is();
-      for (let i = 0; i < 6 && v.y < want - .3; i++) { await w.p.keyboard.down('KeyW'); await w.wait(120); await w.key('Space', 60); await w.wait(380); await w.key('Space', 60); await w.wait(900); await w.p.keyboard.up('KeyW'); await w.wait(300); v = await w.is(); }
-      if (!w.check(`on the ${what} box`, v.y > want - .3 && v.y < want + .8, w.text(v))) return;
+    await w.put(at(34, -.6, -9.7), face(34, 0), 1200);
+    for (const [what, x, z, top] of [['first box', -.6, -7.4, 1.5], ['second box', -2, -7.4, 3], ['third box', -3.2, -7.4, 4.6], ['roof of the last house', -5, -7.6, 5.96]]) {
+      const [px, py, pz] = at(34, x, z, top); let v = await w.is();
+      for (let i = 0; i < 4 && Math.abs(v.y - py) > .4; i++) {
+        await w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game, p = hero.pos; cam.yaw = Math.atan2(x - p.x, z - p.z) + Math.PI; }, [px, pz]); await w.p.keyboard.down('KeyW'); await w.key('Space', 220);
+        for (let q = 0; q < 24; q++) { v = await w.is(); if (Math.hypot(v.x - px, v.z - pz) < .45) break; await w.wait(33); } await w.p.keyboard.up('KeyW'); await w.wait(900); v = await w.is();
+      }
+      if (!w.check(`on the ${what}`, Math.abs(v.y - py) < .4, w.text(v))) return;
     }
   }],
   ['roof', 40, (w) => w.find([...at(31, 1.6, -7.4)].map((v, i) => (i === 1 ? v - H + 11.65 : v)), face(31, 0), 'box on the houses')],

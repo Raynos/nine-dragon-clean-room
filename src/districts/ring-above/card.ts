@@ -11,9 +11,9 @@ import { AT, FIRST, TOP, floorOf, mark, on, roof, toCity } from './where';
 
 const R = 33.6, low = AT.y + floorOf(FIRST) - .15, high = AT.y + floorOf(TOP) + 12, box = { min: { x: AT.x - R, y: low, z: AT.z - R }, max: { x: AT.x + R, y: high, z: AT.z + 32 } };
 /** its floor from above: the street from bay 14 on whole, and beyond it the crown alone, for inside that lies the wards' own street, 11 m lower */
-const ring = (from: number, to: number, z: number): (readonly [number, number])[] => { const out: [number, number][] = []; for (let b = from, d = Math.sign(to - from) * .5; d > 0 ? b <= to : b >= to; b += d) { const p = toCity(on(b, 0, 0, z)); out.push([p.x, p.z]); } return out; };
+const ring = (from: number, to: number, z: number): (readonly [number, number])[] => { const out: [number, number][] = []; for (let b = from, d = (Math.sign(to - from) || 1) * .5; d > 0 ? b <= to : b >= to; b += d) { const p = toCity(on(b, 0, 0, z)); out.push([p.x, p.z]); } return out; };
 export const card: Card = {
-  id: 'ring-above', partOf: 'white-wards', number: 15, name: 'White Wards', box, walk: [box], floor: [...ring(13.5, 24.5, 4.6), ...ring(24.5, 37.5, -5.2), ...ring(37.5, 13.5, -14)],
+  id: 'ring-above', partOf: 'white-wards', number: 15, name: 'White Wards', box, walk: [box], floor: [ring(13.5, 13.5, 4.6)[0]!, /* (over the hollow to a step before its middle, which is the wards' own; the middle of this box lies .8 m north of that) */ ring(19, 19, 20.6)[0]!, ring(24.5, 24.5, 4.6)[0]!, ...ring(24.5, 37.5, -5.2), ...ring(37.5, 13.5, -14)],
   ways: [{ at: mark(FIRST, -3.2, 2.2, -90, 0).at, facing: mark(FIRST, 0, 0, -90).facing, wide: 4.8, high: 4, over: 4, to: 'white-wards' }],
   spots: {
     rise: mark(15, -1.6, 2.4, 90), bath: mark(17, -1, 1.6, 180), landing: mark(24, .4, 1.5, 180), clinic: roof(25, -1.2, -9.6, 0), trader: roof(30, 1.25, -8.1, 0), 'trader-keeper': roof(30, 1.1, -6.35, 180), noodles: roof(35, -1.1, -8.6, 0), 'noodles-keeper': roof(35, -1.1, -6.45, 180),

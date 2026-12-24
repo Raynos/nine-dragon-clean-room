@@ -4,7 +4,7 @@ import type { Solid } from '../../src/core/place';
 import { card } from '../../src/districts/ring-above/card';
 import { people } from '../../src/districts/ring-above/people';
 import { shapes, solids } from '../../src/districts/ring-above/shapes';
-import { AT, CRATES, CROWN, H, STREET, TOP, floorOf, half, on, outOf } from '../../src/districts/ring-above/where';
+import { AT, CRATES, CROWN, FOOT, H, STILTS, STREET, TOP, floorOf, half, on, outOf } from '../../src/districts/ring-above/where';
 import { zone } from '../../src/districts/ring-above/zone';
 import { RAIL } from '../../src/districts/white-wards/tower';
 import { AT as TOWER } from '../../src/districts/white-wards/where';
@@ -12,7 +12,7 @@ import { ROOF } from '../../src/one/m14/ring';
 import { CARDS, whose } from '../../src/zone/city/district';
 import { groundOf } from '../../src/zone/city/territory';
 
-const all = solids(), yaw = (b: Solid): number => (b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0);
+const every = solids(), /** the slopes through the steps under the houses: tried by the walk */ all = every.filter((b) => !b.rot?.x && !b.rot?.z), yaw = (b: Solid): number => (b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0);
 const over = (b: Solid, x: number, z: number, r = 0): boolean => { const a = yaw(b), dx = x - b.x, dz = z - b.z; return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < b.hx + r && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < b.hz + r; };
 /** something of ours is in his way there, higher than a step */
 const hit = (x: number, y: number, z: number, r = .3): Solid | undefined => all.find((b) => over(b, x, z, r) && b.y + b.hy > y + .32 && b.y - b.hy < y + 1.75);
@@ -21,16 +21,20 @@ const under = (x: number, y: number, z: number): number => Math.max(-99, ...all.
 const at = (p: { x: number; y: number; z: number }): [number, number, number] => [p.x - AT.x, p.y - AT.y, p.z - AT.z];
 
 describe('the street over the white door', () => {
-  it('costs no more than a part may', () => { const { look, lamps } = shapes({ phone: false }), n = [...Object.values(look.shapes), look.cloth, look.goods, look.green].map((s) => s?.triangles ?? 0); console.log('triangles', n.map(Math.round).join(' '), 'lamps', lamps.length, 'solids', all.length); expect(n.reduce((a, b) => a + b)).toBeLessThan(400_000); expect(lamps.length).toBeLessThan(150); });
+  it('costs no more than a part may', () => { const { look, lamps } = shapes({ phone: false }), n = [...Object.values(look.shapes), look.cloth, look.goods, look.green].map((s) => s?.triangles ?? 0); console.log('triangles', n.map(Math.round).join(' '), 'lamps', lamps.length, 'solids', every.length); expect(n.reduce((a, b) => a + b)).toBeLessThan(400_000); expect(lamps.length).toBeLessThan(150); });
   it('is free from the gate up to the landing', () => { for (const bay of STREET) for (const x of bay === 23 ? [-2.4, -1.2, 0] : [-2.4, -1.2, 0, 1.2, 2.3]) { const p = on(bay, x, x > 1 ? .5 : 0, 2.6); expect(hit(...p)?.y, `bay ${bay} at ${x}`).toBeUndefined(); } });
   it('has boards under every step on the crown, and a way 1.8 m wide and more to the last bay', () => {
     for (const bay of CROWN) for (let x = -half(-9.6) + .1; x < half(-9.6); x += .4) for (const z of [-9.1, -9.6, -10.2]) {
-      const [px, py, pz] = on(bay, x, H, z), y = under(px, py + (x > 1.5 ? .7 : 0), pz); expect(y, `floor in bay ${bay} at ${x.toFixed(1)}, ${z}`).toBeGreaterThan(py - .05); if (!(bay === 24 && x < -3.6) && !(bay === TOP && x > 3.3)) expect(hit(px, y, pz, .25)?.y, `bay ${bay} at ${x.toFixed(1)}, ${z}`).toBeUndefined();
+      if (STILTS[bay] && x > 1.4) continue; const [px, py, pz] = on(bay, x, H, z), y = under(px, py + (x > 1.5 ? .7 : 0), pz); expect(y, `floor in bay ${bay} at ${x.toFixed(1)}, ${z}`).toBeGreaterThan(py - .05); if (!(bay === 24 && x < -3.6) && !(bay === TOP && x > 3.3)) expect(hit(px, y, pz, .25)?.y, `bay ${bay} at ${x.toFixed(1)}, ${z}`).toBeUndefined();
     }
   });
   it('goes up over the landing by steps no higher than a hand and a half', () => {
     let y = floorOf(23); for (const [bay, x, z] of [...Array.from({ length: 12 }, (_, i) => [23, .8 + i * .2, 2.4] as const), ...Array.from({ length: 8 }, (_, i) => [24, -1.6 + i * .2, 2.4 - i * .3] as const), ...Array.from({ length: 40 }, (_, i) => [24, 0, 0 - i * .2] as const)]) { const [px, , pz] = on(bay, x, 0, z), to = under(px, y + .3, pz); expect(to, `bay ${bay}, ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeGreaterThan(-50); expect(to - y).toBeLessThan(.3); expect(hit(px, to, pz, .25)?.y, `bay ${bay}, ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeUndefined(); y = to; }
     expect(y).toBeCloseTo(floorOf(24) + H, 1);
+  });
+  it('goes up through the steps under the houses by a slope that ends level with both boards, and leaves him his height there', () => {
+    for (const b of every.filter((q) => q.rot?.x || q.rot?.z)) { const { x, y, z, w } = b.rot!, up = 2 * (x * y + z * w), flat = Math.hypot(1 - 2 * (y * y + z * z), 2 * (x * z - y * w)); expect(up * b.hx * 2).toBeCloseTo(23 / 24, 2); expect(flat * b.hx * 2).toBeCloseTo(2.09, 2); const top = b.y + (1 - 2 * (x * x + z * z)) * b.hy, bay = [27, 28, 29, 30, 31, 32, 33].find((q) => Math.abs(floorOf(q) + H + 23 / 48 - top) < .02); expect(bay).toBeDefined(); expect(floorOf(bay!) + FOOT - (floorOf(bay! + 1) + H)).toBeGreaterThan(1.9); }
+    expect(every.length - all.length).toBe(7);
   });
   it('has a rail all along both edges, from the landing to the last bay', () => {
     for (const bay of CROWN) for (let k = -.97; k <= .97; k += .05) { const o = outOf(bay) + .1, [x, y, z] = on(bay, half(o) * k, H + .7, o); expect(all.some((b) => over(b, x, z, .08) && Math.abs(b.y - y) < b.hy), `outside, bay ${bay} at ${k.toFixed(2)}`).toBe(true); if (bay === 24) continue; const w = half(-5.57) * k, [a, c, d] = bay === 41 && Math.abs(w) < 2.6 ? on(bay, w, H + .7, -8.4) : on(bay, w, H + .7, -5.57); expect(all.some((b) => over(b, a, d, .08) && Math.abs(b.y - c) < b.hy), `inside, bay ${bay} at ${k.toFixed(2)}`).toBe(true); }

@@ -12,25 +12,27 @@ import { BACK, CRATES, CROWN, FOOT, H, IN, LANDING, LEDGE, LEG, LEGS, STEP, STIL
 const BOARDS: Paint = { scan: 'wood-planks', tint: [1.35, 1.12, .88], wet: .25, grime: .45 }, BEAM: Paint = { scan: 'wood-dark', tint: [1.3, .95, .7], wet: .2, grime: .5 }, TIN: Paint = { scan: 'roof-tin', tint: [1.1, 1.25, 1.2], wet: .3, grime: .5 }, BRASS: Paint = { scan: 'plain', tint: [.6, .4, .16], metal: 1, wet: .55 }, CANVAS: Paint = { scan: 'plain', tint: [.62, .7, .63] }, UNDER: Paint = { ...CANVAS, glow: .05 };
 const COATS: readonly Paint[] = [{ scan: 'plaster-pink', tint: [1.7, 1.25, 1.1], grime: .35 }, { scan: 'plaster-pink', tint: [.75, 1.5, 1.35], grime: .35 }, { scan: 'plaster-pink', tint: [1.6, 1.5, 1.05], grime: .35 }];
 /** a rail from a to b on the boards: posts, a wooden hand rail, two wires */
-function rail(s: Shape, a: V3, b: V3, y = H): void {
-  const long = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(long / 1.7)), at = (t: number, h: number): V3 => [a[0] + (b[0] - a[0]) * t, y + h, a[2] + (b[2] - a[2]) * t];
-  for (let i = 0; i <= n; i++) { const [x, , z] = at(i / n, 0); s.box([x - .035, y - .12, z - .035], [x + .035, y + 1.08, z + .035], W.frame, { bevel: .01 }); } s.tube([at(0, 1.1), at(1, 1.1)], .045, W.wood, 7); for (const h of [.35, .72]) s.tube([at(0, h), at(1, h)], .012, W.chrome, 4);
+function rail(s: Shape, a: V3, b: V3, y = H, y2 = y): void {
+  const long = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(long / 1.7)), at = (t: number, h: number): V3 => [a[0] + (b[0] - a[0]) * t, y + (y2 - y) * t + h, a[2] + (b[2] - a[2]) * t];
+  for (let i = 0; i <= n; i++) { const [x, q, z] = at(i / n, 0); s.box([x - .035, Math.min(y, q) - .12, z - .035], [x + .035, q + 1.08, z + .035], W.frame, { bevel: .01 }); } s.tube([at(0, 1.1), at(1, 1.1)], .045, W.wood, 7); for (const h of [.35, .72]) s.tube([at(0, h), at(1, h)], .012, W.chrome, 4);
 }
 /** each run of rail in a bay: x, z to x, z, and how high it stands */
-export type Run = readonly [ax: number, az: number, bx: number, bz: number, y: number];
+export type Run = readonly [ax: number, az: number, bx: number, bz: number, y: number, /** where it goes up with the steps: at its end */ y2?: number];
+/** m of a bay, at its upper end, that the steps take */ const FLIGHT = 1.92;
 export function runs(bay: number): Run[] {
-  const out = outOf(bay) + .1, i = IN + .08, wi = half(i), wo = half(out), all: Run[] = [[-wo, out, wo, out, H]];
-  if (bay === LANDING) return [...all, [-half(-9.2), -9.2, -wo, out, H], [2.35, i, wi, i, H], [half(4.3) - .05, 4.3, wi, i, 0], [-half(4.3) + .3, 4.3, half(4.3) - .05, 4.3, 0]];
-  if (bay === LEDGE) all.push([-wi, i, -2.6, i, H], [-2.6, i, -2.6, BACK, H], [-2.6, BACK, 2.6, BACK, H], [2.6, BACK, 2.6, i, H], [2.6, i, wi, i, H]); else all.push([-wi, i, wi, i, H]);
-  if (bay === TOP) all.push([wi, i, wo, out, H]);
+  const out = outOf(bay) + .1, i = IN + .08, wi = half(i), wo = half(out), up = bay < TOP, all: Run[] = up ? [[-wo, out, wo - FLIGHT, out, H], [wo - FLIGHT, out, wo, out, H, H + STEP]] : [[-wo, out, wo, out, H]];
+  if (bay === LANDING) return [...all, [-half(-9.2), -9.2, -wo, out, H], [2.35, i, wi - FLIGHT, i, H], [wi - FLIGHT, i, wi, i, H, H + STEP], [half(4.3) - .05, 4.3, wi, i, 0], [-half(4.3) + .3, 4.3, half(4.3) - .05, 4.3, 0]];
+  if (bay === LEDGE) all.push([-wi, i, -2.6, i, H], [-2.6, i, -2.6, BACK, H], [-2.6, BACK, 2.6, BACK, H], [2.6, BACK, 2.6, i, H], [2.6, i, wi, i, H]); else if (up) all.push([-wi, i, wi - FLIGHT, i, H], [wi - FLIGHT, i, wi, i, H, H + STEP]); else all.push([-wi, i, wi, i, H], [wi, i, wo, out, H]);
   // where the next bay is wider or narrower, the piece between
-  const next = bay < TOP ? outOf(bay + 1) + .1 : out; if (next < out) all.push([half(out), out, half(next), next, H + STEP]); else if (next > out) all.push([half(next), next, half(out), out, H]); return all;
+  const next = up ? outOf(bay + 1) + .1 : out; if (next < out) all.push([half(out), out, half(next), next, H + STEP]); else if (next > out) all.push([half(next), next, half(out), out, H]); return all;
 }
 const inBay = (b: Block, bay: number, draw: () => void): void => { b.at(on(bay, 0, 0, 0), turnOf(bay), draw); };
 /** the boards of a bay, laid along the ring, on beams that stand out from the wall */
 function boards(s: Shape, bay: number): void {
   const o = outOf(bay), n = 9, at = (z: number, q: number, y = H): V3 => [q * half(z), y, z];
   for (let i = 0; i < n; i++) { const z0 = o + (IN - o) * i / n, z1 = o + (IN - o) * (i + 1) / n - .015, tint = BOARDS.tint!.map((v) => v * (.86 + hash2(bay, i) * .24)) as unknown as V3; s.quad(at(z1, -1), at(z1, 1), at(z0, 1), at(z0, -1), { ...BOARDS, tint }, { normal: [0, 1, 0], uv: [[-half(z1), z1 + bay], [half(z1), z1 + bay], [half(z0), z0 + bay], [-half(z0), z0 + bay]] }); }
+  // (the city's cap stones are boxes and not wedges: beside the boards their corners stood out, pale)
+  for (const q of [-1, 1]) { const e = half(IN), a: V3 = [q * e, H + .004, IN], c: V3 = [q * 4.04, H + .004, IN], d: V3 = [q * 4.04, H + .004, -9.75]; if (q > 0) s.quad(a, c, d, d, BOARDS, { normal: [0, 1, 0] }); else s.quad(c, a, d, d, BOARDS, { normal: [0, 1, 0] }); }
   s.quad(at(o, 1), at(o, -1), at(o, -1, H - .16), at(o, 1, H - .16), BEAM); s.quad(at(o, 1), at(o, 1, H - .16), at(o, -1, H - .16), at(o, -1), BEAM); s.quad(at(o, -1, H - .16), at(o, 1, H - .16), at(IN, 1, H - .16), at(IN, -1, H - .16), BEAM); s.quad(at(IN, -1, H - .5), at(IN, 1, H - .5), at(IN, 1), at(IN, -1), BEAM);
   // the side that the next one's steps lean on
   if (bay > LANDING) s.quad(at(o, -1, H - STEP - .1), at(IN, -1, H - STEP - .1), at(IN, -1), at(o, -1), BEAM);
@@ -65,16 +67,20 @@ function house(b: Block, bay: number): void {
     s.at([w - .25, 0, 0], 0, () => { pipes(s, { from: .2, to: high, count: 2, radius: .045 }); });
   });
   // its underside, and what hangs there
-  s.box([-w, FOOT - .1, -10.1], [w, FOOT, -5.75], BEAM, { skip: 'Y' }); for (const z of [-9.4, -7.6, -6.2]) s.box([-w, FOOT - .3, z - .08], [w, FOOT - .1, z + .08], BEAM);
-  for (let i = 0; i < 9; i++) { const x = -3.2 + i * .8, z = i % 2 ? -6.2 : -9.4, long = .45 + hash2(bay, i) * .35; if (LEGS.some((l) => Math.abs(l - x) < .3) && z > -8.6) continue; herbs(s, x, FOOT - .32, z, long, i + bay); }
+  s.box([-w, FOOT - .02, -10.1], [w, FOOT, -5.75], BEAM, { skip: 'Y' }); /* (the next bay's boards lie 1.96 m under it: no beam at that end) */ for (const z of [-9.4, -7.6, -6.2]) s.box([-w, FOOT - .22, z - .08], [1.5, FOOT - .02, z + .08], BEAM);
+  for (let i = 0; i < 9; i++) { const x = -3.4 + i * .55, z = i % 2 ? -6.2 : -9.4, long = .45 + hash2(bay, i) * .35; if (LEGS.some((l) => Math.abs(l - x) < .3) && z > -8.6) continue; herbs(s, x, FOOT - .32, z, long, i + bay); }
   s.lamp({ at: [-1.2, FOOT - .7, -6.9], colour: L.home, power: 20, reach: 6.5, kind: 'lamp' }); s.lamp({ at: [1.3, FOOT - .7, -9.3], colour: L.home, power: 22, reach: 7.5, kind: 'lamp' });
   for (const [x, z] of [[-1.2, -6.9], [1.3, -9.3]] as const) { s.tube([[x, FOOT - .1, z], [x, FOOT - .5, z]], .008, W.black, 4); s.tube([[x, FOOT - .5, z], [x, FOOT - .62, z]], .15, W.red, 10, true); s.tube([[x, FOOT - .62, z], [x, FOOT - .7, z]], .06, { scan: 'plain', tint: L.home, glow: 1 }, 8, true); }
   // the stilts wear the clinic's tiles to the hip
   for (const x of LEGS) s.box([x - LEG.x - .02, H, LEG.z0 - .02], [x + LEG.x + .02, H + 1.25, LEG.z1 + .02], W.jade, { skip: 'yY' });
 }
 const HERBS = [[.16, .2, .07], [.3, .2, .07], [.24, .1, .06], [.1, .16, .08]] as const;
-/** a bunch hung up by its stalks */
-function herbs(s: Shape, x: number, y: number, z: number, long: number, n: number): void { const paint: Paint = { scan: 'plain', tint: HERBS[n % 4]!, grime: .3 }; s.tube([[x, y + .2, z], [x, y, z]], .006, W.black, 3); for (let i = 0; i < 5; i++) { const a = i * 1.257 + n, r = .1; s.tube([[x, y, z], [x + Math.cos(a) * r * .5, y - long * .5, z + Math.sin(a) * r * .5], [x + Math.cos(a) * r, y - long, z + Math.sin(a) * r]], .035, paint, 5, true); } }
+/** a bunch hung up by its stalks: a string round them, and below that each stalk goes its own way, with leaves on both sides */
+function herbs(s: Shape, x: number, y: number, z: number, long: number, n: number): void {
+  const [r, g, b] = HERBS[n % 4]!; s.tube([[x, y + .2, z], [x, y, z]], .006, W.black, 3); s.tube([[x, y - .06, z], [x, y - .1, z]], .03, { scan: 'plain', tint: [.5, .38, .2] }, 6, true);
+  for (let i = 0; i < 6; i++) { const a = i * 1.05 + n, k = hash2(n * 11, i), far = .07 + k * .11, l = long * (.7 + k * .4), dry: Paint = { scan: 'plain', tint: [r * (.7 + k * .6), g * (.7 + k * .6), b * (.8 + k * .3)], grime: .3 }, at = (q: number): V3 => [x + Math.cos(a) * far * q * q, y - l * q, z + Math.sin(a) * far * q * q]; s.tube([at(0), at(.5), at(1)], .006, dry, 3);
+    for (let j = 0; j < 4; j++) for (const side of [-1, 1]) { const p = at(.35 + j * .2), c = a + side * (.8 + k), w = .07 + hash2(i + n, j) * .05, tip: V3 = [p[0] + Math.cos(c) * w, p[1] - w * .9, p[2] + Math.sin(c) * w], e: V3 = [p[0] + Math.cos(c + .5) * w * .5, p[1] - w * .25, p[2] + Math.sin(c + .5) * w * .5], f: V3 = [p[0] + Math.cos(c - .5) * w * .5, p[1] - w * .65, p[2] + Math.sin(c - .5) * w * .5]; s.quad(p, e, tip, f, dry); s.quad(f, tip, e, p, dry); } }
+}
 /** The clinic in the open air: a floor of tiles, three beds behind a canvas, a table where one is asked what is the matter */
 function clinic(b: Block): void {
   const s = b.walls, x0 = -3.2, x1 = 1.7, z1 = -5.8, z0 = -8.7; s.box([x0, H, z0], [x1, H + .03, z1], W.floor); s.box([x0, H, z1 - .08], [x1, H + 2.5, z1], W.tile); s.box([x0, H, z1 - .1], [x1, H + 1.2, z1 - .02], W.jade); s.box([x0, H + 1.2, z1 - .11], [x1, H + 1.25, z1 - .02], W.line);
@@ -104,7 +110,7 @@ export const POSTS: readonly (readonly [bay: number, cold: boolean])[] = [[24, t
 export const LINEN = [36, 37, 38, 39] as const, BOILERS = [43, 45] as const;
 export function crown(b: Block): void {
   const s = b.walls; for (const bay of CROWN) {
-    inBay(b, bay, () => { boards(s, bay); for (const [ax, az, bx, bz, y] of runs(bay)) rail(s, [ax, 0, az], [bx, 0, bz], y); }); if (bay < TOP) steps(s, bay);
+    inBay(b, bay, () => { boards(s, bay); for (const [ax, az, bx, bz, y, y2] of runs(bay)) rail(s, [ax, 0, az], [bx, 0, bz], y, y2); }); if (bay < TOP) steps(s, bay);
     if (STILTS[bay]) inBay(b, bay, () => { house(b, bay); });
   }
   inBay(b, LANDING, () => { landing(b); }); inBay(b, 25, () => { clinic(b); }); for (const [bay, cold] of POSTS) inBay(b, bay, () => { post(s, -.4, outOf(bay) + .22, cold); }); for (const bay of LINEN) inBay(b, bay, () => { linen(b, bay); }); for (const bay of BOILERS) inBay(b, bay, () => { boiler(b, bay); });
