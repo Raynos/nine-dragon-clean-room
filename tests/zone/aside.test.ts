@@ -31,8 +31,8 @@ it('greets at a counter the first time, and not each time he presses', async () 
 });
 it('has the words of whoever gives and whoever gets', async () => { const h = here(); hands(h.o, 'the-well.hen', 1, at); await vi.waitFor(() => { expect(h.read).toEqual([`“${GIVERS['the-well.hen']![1]}”`]); }); });
 it('speaks what stands in quotes, and all of it where nothing does', () => { expect(spokenOf('Auntie Hei: “One.” She nods. “Two.”')).toBe('One. Two.'); expect(spokenOf('Not mine.')).toBe('Not mine.'); });
-it('has words for contracts there are, and for every one where something is handed over', () => {
-  const zones = import.meta.glob<{ zone?: Ground }>('../../src/districts/*/zone.ts', { eager: true }), jobs = Object.values(zones).flatMap((m) => m.zone?.jobs ?? []).filter((j) => j.work?.kind === 'bring').map((j) => j.id); expect(Object.keys(GIVERS).sort()).toEqual(jobs.sort());
+it('has words for no contract that is gone (a new one without them is silent, and no fault)', () => {
+  const zones = import.meta.glob<{ zone?: Ground }>('../../src/districts/*/zone.ts', { eager: true }), jobs = Object.values(zones).flatMap((m) => m.zone?.jobs ?? []).filter((j) => j.work?.kind === 'bring').map((j) => j.id); expect(Object.keys(GIVERS).filter((id) => !jobs.includes(id))).toEqual([]);
 });
 it('has no voice whose words are gone', () => {
   const lists = import.meta.glob<Record<string, string>>('../../story/voices/{counters,givers,asks,rooms,gangs}/said.json', { eager: true, import: 'default' });

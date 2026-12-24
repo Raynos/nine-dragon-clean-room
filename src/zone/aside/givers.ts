@@ -44,6 +44,7 @@ export const GIVERS: Readonly<Record<string, readonly [string | null, string | n
   'kite-lift.dry': [null, 'Dry, and you got it in before the rain. You’re a good one.'],
   'kite-makers.tail': ['It wants more tail. They all do. Try it from the roof.', null],
   'kite-roofs.kite': ['That’s a strong one. It has to be, for where it’s going.', null],
+  'lantern-hoist.first': ['Take one. It’s only paper, but it knows the way up.', null],
   'lantern-terrace.tea': ['Two cups. One’s for him, and he’ll say he didn’t ask.', 'I didn’t ask for tea. But since it’s here. Take this.'],
   'lantern-terrace.coat': ['It was to be ready today, and it’s still today.', 'It fits. It actually fits. Here, for bringing it.'],
   'lantern-yard.paste': ['Quick, it’s drying while we talk.', 'Hand it up. Good. Another minute and we’d have had to use spit.'],

@@ -24,6 +24,7 @@ import type { Offer, Part, Running, Zone } from '../open';
 import type { Anchor } from '../../core/hook';
 import { brings } from '../people';
 import './rooms.css';
+import { speaks } from '../aside/aside';
 import roomsPart from '../parts/rooms';
 import type { InRoom } from '../../mmo/state';
 import { comesIn, faces, goesOut, holds, hull, into, placeIn, type Does, type Lives, type Piece, type RoomCard, type Side } from '../rooms/card';
@@ -144,11 +145,13 @@ export default {
     };
     /** he bends over it, and the lens with him */
     const bends = (w: Within, t: Table): void => {
-      t.again(); if (o.plays(plays(t.does.hands!.what, t.round, t.place, { input: o.input, sound: (id) => { if (id === 'cricket') chirps(o.audio); else game.sound(id, t.place.at); }, aspect: () => game.camera.aspect, ends: (q) => { if (q.says) mmo.note({ type: 'say', text: q.says }); done(w, t.does, !!q.says); }, stops: () => { w.busy = false; } }))) w.busy = true;
+      t.again(); if (o.plays(plays(t.does.hands!.what, t.round, t.place, { input: o.input, sound: (id) => { if (id === 'cricket') chirps(o.audio); else game.sound(id, t.place.at); }, aspect: () => game.camera.aspect, ends: (q) => { if (q.says) says(w, q.says); done(w, t.does, !!q.says); }, stops: () => { w.busy = false; } }))) w.busy = true;
     };
     const does = (w: Within, d: Does): void => { const t = w.tables.find((x) => x.does === d); if (t) bends(w, t); else done(w, d); };
+    /** the words of whoever keeps the room, and their voice, if there is one for these */
+    const says = (w: Within, text: string): void => { mmo.note({ type: 'say', text }); const [keeper] = w.card.lives ?? []; if (keeper) void speaks(o, 'rooms', text, keeper.child ? 'child' : keeper.voice ?? 'tiles').catch(() => {}); };
     const done = (w: Within, d: Does, told = false): void => {
-      const key = `${w.of}/${w.card.id}.${d.id}`; if (!told && d.says?.length) { const n = said.get(key) ?? 0; said.set(key, n + 1); mmo.note({ type: 'say', text: d.says[n % d.says.length]! }); }
+      const key = `${w.of}/${w.card.id}.${d.id}`; if (!told && d.says?.length) { const n = said.get(key) ?? 0; said.set(key, n + 1); says(w, d.says[n % d.says.length]!); }
       if (d.coins && !took.took.includes(key)) { took.took.push(key); const pay = { xp: 0, coins: d.coins }; visit.earner.take(pay); game.sound('coin'); o.haul.gives(pay, w.card.name); o.soon(); offers(); }
       if (d.gives && !took.took.includes(`${key} worn`)) { took.took.push(`${key} worn`); o.haul.finds({ id: visit.gear.next++, base: d.gives.base, grade: d.gives.grade, level: o.haul.level }, hero.pos); o.soon(); }
       if (d.sit) sits(w.card, d); if (d.to) out(w.card, d.to);

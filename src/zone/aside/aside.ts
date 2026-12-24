@@ -23,15 +23,15 @@ function bodiesAt(at: Vec): string[] {
   const all = (street.all?.() ?? []).map((a) => ({ a, m: Math.hypot(a.pos.x - at.x, (a.pos.y - at.y) * 1.5, a.pos.z - at.z) })).filter(({ m }) => m < NEAR).sort((x, y) => x.m - y.m);
   return [...new Set(all.map(({ a }) => (a.who.kind === 'child' ? 'child' : a.who.voice ?? '')).filter(Boolean))];
 }
-/** nobody of the story says anything now, and nobody fights him */
-const free = ({ fight, game, voice, film }: Here): boolean => !!voice && !film && !fight.fighting && !game.saying && !game.line && !voice.busy;
+/** nobody of the story says anything now, and nobody fights him. (In a room his hands' work has the lens until its last word is said, and nobody else is there) */
+const free = ({ fight, game, voice, film }: Here, list: Said): boolean => !!voice && (!film || list === 'rooms') && !fight.fighting && !game.saying && !game.line && !voice.busy;
 
 /** Whoever it is says it, if there is a voice for them: by their body, or by where they stand. False: nobody does. Never throws: the words are there anyway */
 export async function speaks(o: Here, list: Said, text: string, who: string | Vec): Promise<boolean> {
-  if (!free(o)) return false;
+  if (!free(o, list)) return false;
   for (const body of typeof who === 'string' ? [who] : bodiesAt(who)) {
     const id = asideOf(list, body, text), takes = await takesOf(id); if (!takes.length) continue;
-    if (!free(o)) return false; void o.voice!.say(id).catch(() => 0); return true;
+    if (!free(o, list)) return false; void o.voice!.say(id).catch(() => 0); return true;
   }
   return false;
 }

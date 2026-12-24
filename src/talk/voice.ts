@@ -17,7 +17,8 @@ export class Voices {
 
   /** have them ready before they are wanted */
   warm(voices: readonly string[]): void { for (const v of voices) void this.warms(v); }
-  private async warms(voice: string): Promise<void> { for (const url of await this.find(voice)) void this.clip(url); }
+  /** (only the take that is said next: a line of the first missions has up to three) */
+  private async warms(voice: string): Promise<void> { const takes = await this.find(voice), url = takes[(this.takes.get(voice) ?? 0) % takes.length]; if (url) void this.clip(url); }
 
   /** Says these, one after the other, over whatever was being said. How long it will take (s); 0 when there is no voice, or something else is said by now */
   async say(...voices: string[]): Promise<number> {
