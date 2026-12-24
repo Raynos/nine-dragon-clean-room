@@ -26,7 +26,7 @@ const FLOOR = .55, AWAY = 6;
 /** cells of 64 m, as in core/space.ts */
 const CELL = 64, MID = 4, OWN = import.meta.glob<{ floors(): Parameters<Physics['addStatic']>[0] }>('../../src/districts/*/floors.ts', { eager: true });
 /** (all at once: the runner is shut by the time the city is made) */ const BODIES = import.meta.glob<readonly Row[]>('../../src/zone/city/bodies/*/*.json', { eager: true, import: 'default' });
-export interface Ledge { /** where he comes to lie */ at: Vec; /** the floor he fell from */ from: Vec; /** places of half a metre by half a metre */ size: number; /** he got off, and how; or null */ out: string | null }
+export interface Ledge { /** where his body comes to lie when he falls there from the edge itself, and how, if he does not get off */ lies?: Vec & { how: string }; /** where he comes to lie */ at: Vec; /** the floor he fell from */ from: Vec; /** places of half a metre by half a metre */ size: number; /** he got off, and how; or null */ out: string | null }
 
 export function city(file: Packed, ways: ArrayBuffer, land: ArrayBuffer) {
   undress(file); const rock = unpackLand(land), cells = new Cells(builtCity(file, places as never), rock), all = new Ways(ways), nav = new TileNav(); for (const id of all.ids) { const t = all.tile(id); if (t) nav.put(id, t); }
@@ -67,18 +67,19 @@ export async function ledgesIn({ cells, nav, walked, columns, own }: City, name:
     const by = [...group].sort((a, b) => a.at.x + a.at.z - b.at.x - b.at.z), tries = [...new Set([by[by.length >> 1]!, by[0]!, by.at(-1)!])]; let out: string | null = null;
     for (const t of tries) if ((out = off(place, t.at, t.from, floor))) break;
     // (a gap so narrow that only a ray gets down there holds nobody: so from the edge itself, as he would fall, and then from where his body comes to lie)
-    if (!out) for (const t of tries) if ((out = off(place, t.at, t.from, floor, true))) break;
-    ledges.push({ at: tries[0]!.at, from: tries[0]!.from, size: group.length, out });
+    const note: Partial<Ledge> = {}; if (!out) for (const t of tries) if ((out = off(place, t.at, t.from, floor, true, note))) break;
+    ledges.push({ ...(!out && note), at: tries[0]!.at, from: tries[0]!.from, size: group.length, out });
   }
   phys.world.free(); return { ledges, edges };
 }
 
 const HOW: Readonly<Record<string, readonly (readonly [number, number])[]>> = { walks: [], leaps: [[12, 18]], 'leaps twice': [[12, 18], [32, 38]], 'leaps and holds': [[12, 80]] };
 /** He falls there from a little above, lies still, and then tries: in twelve directions on foot, with one leap, with two, and with the umbrella */
-function off(place: Place, at: Vec, from: Vec, floor: (p: Vec) => boolean, whole = false): string | null {
+function off(place: Place, at: Vec, from: Vec, floor: (p: Vec) => boolean, whole = false, note?: Partial<Ledge>): string | null {
   const start = { x: at.x, y: whole ? from.y + .3 : Math.min(from.y, at.y + 2.5), z: at.z }, h = new Climber(place, start, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; h.roams = true;
   for (let t = 0, still = 0; whole ? t < 40 && still < 1.2 : t < 1.4; t += M.tick) { const { y } = h.pos; pad.now += M.tick; pad.world(0, 0, look); h.tick(pad, look); place.phys.step(); still = Math.abs(h.pos.y - y) < .002 ? still + M.tick : 0; }
-  const lies = { ...h.pos }; if (!whole && (Math.hypot(lies.x - at.x, lies.z - at.z) > 2 || lies.y < at.y - 1.5)) return 'slides off'; if (h.dead) return null; if (h.grounded && floor(lies)) return 'a floor';
+  const lies = { ...h.pos }; if (!whole && (Math.hypot(lies.x - at.x, lies.z - at.z) > 2 || lies.y < at.y - 1.5)) return 'slides off'; if (note) note.lies = { ...lies, how: h.dead ? 'dead' : h.grounded ? 'on his feet' : h.st };
+  if (whole && !comes(place, at, from)) return 'nobody gets there'; if (h.dead) return null; if (h.grounded && floor(lies)) return 'a floor';
   for (const [how, press] of Object.entries(HOW)) for (let q = 0; q < 12; q++) {
     const s = Math.sin(q * Math.PI / 6), c = Math.cos(q * Math.PI / 6), h = new Climber(place, { ...lies, y: lies.y + .05 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(s, c) + Math.PI, pitch: 0 }; h.roams = true;
     for (let n = 0; n * M.tick < 5; n++) {
@@ -87,4 +88,16 @@ function off(place: Place, at: Vec, from: Vec, floor: (p: Vec) => boolean, whole
     }
   }
   return null;
+}
+/** Does his body get down there at all from the edge? Set down in a gap narrower than he is he hangs between its walls, and that looks like a trap: so he walks off the edge towards it, runs, and leaps */
+function comes(place: Place, at: Vec, from: Vec): boolean {
+  const yaw = Math.atan2(at.x - from.x, at.z - from.z);
+  for (const aside of [0, -.35, .35]) for (const back of [0, 1.5]) for (const leap of [false, true]) {
+    const s = Math.sin(yaw + aside), c = Math.cos(yaw + aside), h = new Climber(place, { x: from.x - s * back, y: from.y + .05, z: from.z - c * back }, 0), pad = new CodePad(), look = { yaw: yaw + aside + Math.PI, pitch: 0 }; h.roams = true;
+    for (let n = 0; n * M.tick < 6; n++) {
+      const on = n > 6 && Math.hypot(h.pos.x - from.x + s * back, h.pos.z - from.z + c * back) < back + Math.hypot(at.x - from.x, at.z - from.z); pad.now += M.tick; pad.world(on ? s : 0, on ? c : 0, look); if (leap && n === 14) pad.press('jump'); if (leap && n === 22) pad.release('jump');
+      h.tick(pad, look); place.phys.step(); if (h.pos.y < from.y - LOW && Math.hypot(h.pos.x - at.x, h.pos.z - at.z) < 1.2) return true; if (h.dead) break;
+    }
+  }
+  return false;
 }

@@ -21,6 +21,6 @@ console.log(`${city.walked.size} floors walked, ${city.columns.size} columns, ${
 for (const name of names) {
   const t = Date.now(), { ledges, edges } = await m.ledgesIn(city, name, at && { at, r: one[3] ?? 12 }), bad = ledges.filter((l) => !l.out); shut += bad.length;
   console.log(`COLUMN ${name} | edges ${edges} | ledges ${ledges.length} | shut in ${bad.length} | ${((Date.now() - t) / 1000).toFixed(0)} s`);
-  if (at) for (const l of ledges) console.log(`LEDGE | ${f(l.at)} | ${l.size} places | from ${f(l.from)} | ${l.out ?? 'SHUT IN'}`); else for (const l of bad) console.log(`SHUTIN | ${f(l.at)} | ${l.size} places | from ${f(l.from)}`);
+  if (at) for (const l of ledges) console.log(`LEDGE | ${f(l.at)} | ${l.size} places | from ${f(l.from)} | ${l.out ?? `SHUT IN, he lies at ${f(l.lies)} ${l.lies.how}`}`); else for (const l of bad) console.log(`SHUTIN | ${f(l.at)} | ${l.size} places | from ${f(l.from)} | he lies at ${f(l.lies)} ${l.lies.how}`);
 }
 console.log(`DONE ${names.length} columns, ${shut} shut in`); process.exit(0);
