@@ -13,14 +13,15 @@ const FIGHTS = {
 };
 const men = (w) => w.p.evaluate(() => {
   const { game, playing, veiled } = window.one, h = game?.hero.pos, far = (p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); if (!h) return null;
-  return { plays: !!playing, veiled: !!veiled, lost: window.lostHere ?? 0, men: game.fight.foes.filter((f) => f.committed && f.alive && !f.den).map((f) => ({ name: f.name, m: +far(f.pos).toFixed(1), waits: f.waitsForGround, fast: !!f.kind.speed, floor: !!game.fight.phys.below(f.pos.x, f.pos.y + 0.5, f.pos.z, 12) })) };
+  return { y: +h.y.toFixed(1), plays: !!playing, veiled: !!veiled, lost: window.lostHere ?? 0, men: game.fight.foes.filter((f) => f.committed && f.alive && !f.den).map((f) => ({ name: f.name, m: +far(f.pos).toFixed(1), waits: f.waitsForGround, fast: !!f.kind.speed, floor: !!game.fight.phys.below(f.pos.x, f.pos.y + 0.5, f.pos.z, 12) })) };
 });
 export default Object.entries(FIGHTS).map(([id, all]) => [id, 100 * all.length, async (w) => {
   for (const one of all) {
     if (!(await w.open(`?city=city&stories=all&from=${id}.${one}`))) continue;
     await w.p.evaluate(() => { window.lostHere = 0; window.one.game.fight.on((e) => { if (e.type === 'kill' && e.cause === 'lost') window.lostHere++; }); });
-    let is = null, came = 0; for (let t = 0; t < 60 && !came; t++) { await w.wait(1000); is = await men(w); if (is?.men.some((f) => f.fast)) came = 1; }
+    /* (looked at every fifth of a second: he was put on the walkway, and 0.4 s later both of them were in the water below it) */ let is = null, came = 0, y = 0; for (let t = 0; t < 300 && !came; t++) { await w.wait(200); is = await men(w); if (is?.men.some((f) => f.fast)) { came = 1; y = is.y; } }
     if (!w.check(`${id}.${one}: somebody comes`, came, JSON.stringify(is))) continue;
-    await w.wait(12_000); is = await men(w); w.check(`${id}.${one}: he stands there, and nobody was lost`, is.lost === 0 && is.men.some((f) => f.fast && !f.waits && f.floor && f.m < 60), JSON.stringify(is));
+    await w.wait(1500); is = await men(w); w.check(`${id}.${one}: the floor he is put on is there`, is.y > y - 1, `from ${y} to ${is.y}`);
+    await w.wait(10_500); is = await men(w); w.check(`${id}.${one}: he stands there, and nobody was lost`, is.lost === 0 && is.men.some((f) => f.fast && !f.waits && f.floor && f.m < 60), JSON.stringify(is));
   }
 }]);

@@ -7,6 +7,7 @@ import { RUNS } from '../../../districts/first-station-wheels/runs';
 import { city, DRAIN, faces, GANTRY, WALK } from '../../../districts/first-station-wheels/where';
 import { LIGHT } from '../../../districts/first-station/now';
 import { zone } from '../../../districts/first-station/zone';
+import { comesTo } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
 import type { Quests } from '../../../zone/quests';
 import { as } from '../../../zone/stories/as';
@@ -36,7 +37,8 @@ interface Here { game: Game; beats: Beats | null; made: Promise<void> | null; /*
 const all = new WeakMap<Tools, Here>();
 
 /** the beats in their order */
-export const parts = (t: Tools, it: Here): BeatPart[] => M12.map(({ id, step }: { id: M12Beat; step?: string }): BeatPart => ({ id, ...(step ? { step } : {}), ...(BACK[id] ? { back: BACK[id] } : {}), ...(DARK.includes(id) ? { dark: true as const } : {}), async start(fresh) {
+export const parts = (t: Tools, it: Here): BeatPart[] => M12.map(({ id, step, place }: { id: M12Beat; step?: string; place: string }): BeatPart => ({ id, ...(step ? { step } : {}), ...(BACK[id] ? { back: BACK[id] } : {}), ...(DARK.includes(id) ? { dark: true as const } : {}), async start(fresh) {
+  /* (the page opened in it: the floors of the walkway were not there yet, and he fought the captain in the water below it, 24 December 2026) */ if (fresh) await comesTo((place === 'hall' ? HALL.doors! : WHEELS.helmets!).at);
   if (id in SCENES) t.scene(SCENES[id]!); stands(id); await makes(it);
   const cue: Cue = { game: it.game, place: it.game, other: () => null, tries: id === 'yip' ? it.tries : 0, fresh }; return START[id](cue);
 } }));
