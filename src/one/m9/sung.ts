@@ -20,6 +20,7 @@ import type { Blow, Foe } from '../../foes/foe';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { M } from '../../metrics';
 import type { MoveLayer } from '../../moves/layer';
+import type { Nav } from '../../foes/nav';
 import { Moves } from '../../moves/moves';
 import { WEAPONS } from '../../combat/data';
 
@@ -71,7 +72,7 @@ export type SungEvent =
 /** a table, and a place to stand on either side of it: she goes over it from one to the other */
 export interface Over { a: Vec; b: Vec }
 export interface SungSetup {
-  bet: 1 | 2; level?: number; at: Vec;
+  bet: 1 | 2; level?: number; at: Vec; /** her own ways over the room's floor, where the ground of the city knows none */ nav?: Nav;
   /** how often he has lost this bet */ tries?: number;
   /** whose the first blow is: he counted the buttons right, or he did not */ first?: 'his' | 'hers';
   tables?: readonly Over[]; /** what the lamp hangs from, how high it hangs over the floor (m), and along which way it swings (rad) */ lamp?: { at: Vec; low: number; yaw: number };
@@ -237,7 +238,7 @@ export class SungFight {
   constructor(readonly fight: Fight, readonly o: SungSetup) {
     const n = o.tries ?? 0, ease = pick(SUNG.eases, n); this.gap = pick(SUNG.gap, n) + (o.bet === 2 ? SUNG.silent : 0);
     const attacks = [{ ...CUTS.row, wind: pick(SUNG.wind, n), mul: CUTS.row.mul * ease }, { ...CUTS.answer, mul: CUTS.answer.mul * ease }];
-    this.foe = fight.spawn('cleaver_boy', o.level ?? 9, o.at, { own: kindOf({ id: 'sung', name: 'Lady Sung', attacks, mind: (f, b) => (this.mind = new SungMind(f, b, this)) }), committed: true }); this.foe.warden = true; /* (the gold plate with the crown; it says no more about a lie than before) */
+    this.foe = fight.spawn('cleaver_boy', o.level ?? 9, o.at, { own: kindOf({ id: 'sung', name: 'Lady Sung', attacks, mind: (f, b) => (this.mind = new SungMind(f, b, this)) }), committed: true, nav: o.nav }); this.foe.warden = true; /* (the gold plate with the crown; it says no more about a lie than before) */
     this.before = fight.moves; this.lies = new Lies(this, fight.moves); fight.moves = this.lies; this.foe.wake();
     fight.on((e) => { if (this.gone) return; if (e.type === 'evade' && e.tell.foe === this.foe) this.mind.slipped(); else if (e.type === 'hurt' && e.tell.foe === this.foe) this.tell({ type: 'hers' }); });
     if (o.first === 'his') this.mind.offers(); else if (o.first === 'hers') this.mind.strikes();

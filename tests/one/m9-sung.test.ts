@@ -10,6 +10,7 @@ import { Learned } from '../../src/mmo/hud/answers';
 import { answer, pressNow } from '../../src/mmo/hud/target';
 import { EASE } from '../../src/combat/ease';
 import { CUTS, SungFight, type SungEvent, type SungSetup } from '../../src/one/m9/sung';
+import { reader, READS, type Reads, round, to } from './m9-player';
 
 const V = (x: number, z: number) => ({ x, y: 0, z }), table = (x: number, z: number) => block(x - 0.75, x + 0.75, 0, 0.8, z - 0.75, z + 0.75);
 const room = { id: 'sung', level: 9, yard: () => ({ solids: [block(-9.2, 9.2, -1, 0, -6.9, 6.9, 'floor'), block(-7.9, -7.2, 0, 0.8, -4.5, 4.5), block(7.2, 7.9, 0, 0.8, -4.5, 4.5), block(-7.2, 7.2, 0, 0.8, -5.2, -4.5), block(-7.2, 7.2, 0, 0.8, 4.5, 5.2), block(-9.7, -9.2, 0, 4, -7, 7), block(9.2, 9.7, 0, 4, -7, 7), block(-9.2, 9.2, 0, 4, -7.4, -6.9), block(-9.2, 9.2, 0, 4, 6.9, 7.4), table(-4.6, 0), table(4.6, 0)], spawn: { x: 0, y: 0, z: 3 }, facing: Math.PI }) } as unknown as Bout;
@@ -20,44 +21,10 @@ async function bout(seed: number, o: Partial<SungSetup> = {}) {
   return { ...s, w, told, hand, look, rng: new Rng(seed), get t() { return t; }, step() { hand.now += M.tick; s.fight.tick(hand, look); w.tick(); t += M.tick; }, count: (e: SungEvent['type']) => told.filter((x) => x.e.type === e).length };
 }
 type Fight = Awaited<ReturnType<typeof bout>>;
-function to(b: Fight, x: number, z: number, near = 0.2): boolean {
-  const p = b.hero.pos, dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz), c = Math.cos(b.look.yaw), s = Math.sin(b.look.yaw), m = b.hand.move; m.x = m.y = 0; if (d < near) return true;
-  m.x = (c * dx - s * dz) / d; m.y = (-s * dx - c * dz) / d; return false;
-}
-/** to her, round whatever table stands between; true: nothing does, and she is so near */
-function round(b: Fight, near = 2.2): boolean {
-  const p = b.hero.pos, f = b.w.foe.pos; if (b.fight.clear({ ...p, y: 1.2 }, { ...f, y: 1.2 })) return to(b, f.x, f.z, near);
-  // (the corner of that table that is the shortest way, going on along its side)
-  const side = Math.sign(p.x + f.x), z = (p.z + f.z < 0 ? -1 : 1) * 1.35, inner = side * 3.25, outer = side * 6; if (Math.abs(p.z) < 1.2) to(b, Math.abs(p.x - inner) < Math.abs(p.x - outer) ? inner : outer, z, 0.05); else to(b, f.x, z, 0.1); return false;
-}
-/** `reads`: so many strokes he tells right by her eyes; `late`: s until he acts on it; `lies`: so often he thinks of the False Cut when a heavy blow would do; `only`: this button, all the time */
-interface Who { reads: number; late: number; lies: number; only?: Action }
-function player(b: Fight, o: Who): () => void {
-  const { rng, w, hand, hero } = b; let next = 0, saw: object | null = null, bait = false, falls = false, eyes = false, trusts = true, press = 0, does: 'parry' | 'dodge' | null = null, goes = 0;
-  return () => {
-    const p = hero.pos, f = w.foe.pos, d = Math.hypot(p.x - f.x, p.z - f.z), s = w.mind.stroke; b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); hand.move.x = hand.move.y = 0;
-    if (o.only) { to(b, f.x, f.z, 1.4); if (b.t > next) { hand.tap(o.only); next = b.t + 0.26; } return; }
-    if (goes && b.t > goes) { goes = 0; hand.tap('attack'); return; }
-    if (s && s !== saw) {
-      // (told wrong, a lie is answered and the truth is not)
-      saw = s; const { left } = w.mind.row!, right = rng.next() < o.reads, answers = right === s.true; does = answers ? (rng.next() < 0.7 ? 'parry' : 'dodge') : null; press = b.t + Math.max(o.late + rng.range(-0.05, 0.05), left - 0.14);
-    }
-    if (does && b.t > press) { if (does === 'dodge') hand.move.x = 1; hand.tap(does); does = null; return; }
-    if (s) { round(b, 2.4); return; }
-    // (she stands there open and is not: whoever does not see where her eyes are strikes)
-    if (w.mind.bluff > 0 !== bait) { bait = !bait; falls = bait && rng.next() >= o.reads; }
-    if (w.o.bet === 1) { if (w.mind.open > 0 || falls) { round(b, 1.7); if (d < 2.8 && b.t > next) { hand.tap('attack'); next = b.t + 0.35; } } else round(b, 2.4); return; }
-    if (!round(b, 2.4)) return;
-    // (and in the second bet, whether she would see his lie)
-    if (w.mind.watches !== eyes) { eyes = !eyes; trusts = rng.next() < o.reads; if (!eyes) next = Math.max(next, b.t + o.late); }
-    if (b.t > next && !w.foe.act && !(eyes && trusts)) { hand.tap('heavy'); if (rng.next() < o.lies) goes = b.t + rng.range(0.08, 0.2); next = b.t + 1.6; }
-  };
-}
-const played = async (seed: number, o: Who, setup: Partial<SungSetup>, secs = 200) => { const b = await bout(seed, setup), think = player(b, o); while (b.w.state === 'on' && b.t < secs) { think(); b.step(); } return b; };
-const WHO: Record<'knows' | 'new' | 'clumsy', Who> = { knows: { reads: 0.95, late: 0.16, lies: 1 }, new: { reads: 0.68, late: 0.25, lies: 0.5 }, clumsy: { reads: 0.55, late: 0.28, lies: 0.3 } };
-async function tries(who: keyof typeof WHO, bet: 1 | 2, many: number) {
+const played = async (seed: number, o: Reads, setup: Partial<SungSetup>, secs = 200) => { const b = await bout(seed, setup), think = reader(b, o); while (b.w.state === 'on' && b.t < secs) { think(); b.step(); } return b; };
+async function tries(who: keyof typeof READS, bet: 1 | 2, many: number) {
   const all = [];
-  for (let s = 1; s <= many; s++) { const t: number[] = []; let won = false, n = 0, b!: Fight; for (; n < 3 && !won; n++) { b = await played(s * 10 + n, WHO[who], { bet, tries: n }); won = b.w.state === 'won'; t.push(Math.round(b.t)); } all.push({ won, n, t, hp: Math.round(100 * Math.max(0, b.fight.fighter.hp) / b.fight.fighter.maxHp), touches: b.w.touches, hops: b.count('hop') }); }
+  for (let s = 1; s <= many; s++) { const t: number[] = []; let won = false, n = 0, b!: Fight; for (; n < 3 && !won; n++) { b = await played(s * 10 + n, READS[who], { bet, tries: n }); won = b.w.state === 'won'; t.push(Math.round(b.t)); } all.push({ won, n, t, hp: Math.round(100 * Math.max(0, b.fight.fighter.hp) / b.fight.fighter.maxHp), touches: b.w.touches, hops: b.count('hop') }); }
   console.log(`SUNG bet ${bet}, ${who}: won 1st ${all.filter((a) => a.won && a.n === 1).length}, 2nd ${all.filter((a) => a.won && a.n === 2).length}, 3rd ${all.filter((a) => a.won && a.n === 3).length}, never ${all.filter((a) => !a.won).length}\n` + all.slice(0, 6).map((a) => JSON.stringify(a)).join('\n')); return all;
 }
 const part = (a: { won: boolean; n: number }[], by: number): number => a.filter((x) => x.won && x.n <= by).length / a.length;
@@ -82,7 +49,7 @@ describe('Lady Sung', () => {
     expect((await against(true)).count('hers')).toBe(1); const b = await against(false); expect(b.count('hers')).toBe(0); expect(b.w.mind.open).toBeGreaterThan(0.9);
   }, 60_000);
   it('takes the third touch of the second bet away as it is on its way', async () => {
-    const b = await played(4, WHO.knows, { bet: 2 }); expect(b.w.state).toBe('won'); expect(b.w.touches).toBe(2); expect(b.told.at(-1)!.e.type).toBe('dark'); expect(b.count('lamp')).toBe(1); expect(b.count('hop')).toBeGreaterThan(0);
+    const b = await played(4, READS.knows, { bet: 2 }); expect(b.w.state).toBe('won'); expect(b.w.touches).toBe(2); expect(b.told.at(-1)!.e.type).toBe('dark'); expect(b.count('lamp')).toBe(1); expect(b.count('hop')).toBeGreaterThan(0);
     const at = b.told.find((x) => x.e.type === 'touch' && x.e.n === 2)!.t; expect(b.t - at).toBeGreaterThan(5);
   }, 60_000);
   it('lies with her guard too, once he has a touch: open, with her eyes on his sword. Struck at she answers; waited for she comes; and that one, turned aside, opens her', async () => {

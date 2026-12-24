@@ -368,3 +368,14 @@ disagree. Nothing waits for the owner any more.
 **From now on:** a small question of design or story is answered by whoever builds, with their
 own best answer, and written down here. A big one goes to the owner's stand-in. No mission is parked to
 wait for an answer.
+
+### Answered by whoever builds
+
+- **Mission 9, scene 7, the way to the gate (23 December):** the script has him go over the
+  tables, through the shutters and down the awnings for 20 seconds. In the city her door is
+  some 25 m from the gate, round one corner. So there is no run of its own: her tables lie
+  thrown over across that way, and he jumps them or goes round their end by the rail. The
+  steel is moving before he comes out and keeps its own time, so every second still counts.
+  It comes down on the first landing behind the gate, across the flight that goes on below.
+- **Mission 9, scene 8, the balcony (23 December):** her house has none in the city. It is
+  the rail at the end of her street, over the same river; the task says "Go out to the rail".

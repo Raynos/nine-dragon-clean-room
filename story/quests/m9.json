@@ -9,7 +9,7 @@
     { "id": "himself", "text": "Win yourself back", "goal": { "do": "play", "what": "m9-second-bet" }, "from": "The play" },
     { "id": "take", "text": "Take the handle", "goal": { "do": "talk", "to": "sung-table", "talk": "m9/house-pays" }, "gives": "gate-handle", "from": "The play" },
     { "id": "out", "text": "Open the stair gate. Let out the people behind it", "goal": { "do": "play", "what": "m9-winding-gate" }, "takes": "gate-handle", "from": "The play" },
-    { "id": "leave", "text": "Go out on the balcony", "goal": { "do": "go", "at": "sung-balcony" }, "from": "The play" }
+    { "id": "leave", "text": "Go out to the rail", "goal": { "do": "go", "at": "sung-balcony" }, "from": "The play" }
   ],
   "marks": [ { "id": "family", "options": [ "home", "tables" ], "by": "what he tells the family of five, in the talk m9/family" } ]
 }

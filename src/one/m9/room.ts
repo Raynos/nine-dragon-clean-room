@@ -4,14 +4,16 @@
 // Metres, y up. He comes from +z, between the tables, and looks to -z, where she has her own table.
 import * as THREE from 'three/webgpu';
 import { float, fract, sin, smoothstep, time, uniform, uv, vec2, vec3 } from 'three/tsl';
-import type { BuildPlace, Mark } from '../../../pages/one/types';
+import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { openGames, type GamesName } from '../../look/catalogue/games';
 import { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
 import { Set4 } from '../../look/hall/build';
 import { P, type Paint } from '../../look/hall/paints';
+import type { Lamp } from '../../zone/stories/inside';
 import type { Over } from './sung';
+import { ROOM_AT } from './where';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing = Math.PI): Mark => ({ at: V(x, 0, z), facing });
 const plain = (tint: [number, number, number], more: Partial<Paint> = {}): Paint => ({ scan: 'plain', tint, wet: 0, ...more });
@@ -20,8 +22,8 @@ const OVER: readonly Over[] = [{ a: V(-3.2, 0, 0), b: V(-6, 0, 0) }, { a: V(3.2,
 export const ROOM = {
   hx: 7.2, hz: 4.5, wide: 9.2, deep: 6.9, high: 3.9, at: V(0, 0, -1.4), sits: V(0, 0, -5.55), tables: [-4.6, 4.6], over: OVER, lamp: { at: V(0, 3.8, 0), low: 1.75, yaw: 0.6 }, bowls: [-1.65, -0.55, 0.55, 1.65], cup: V(0, 0.8, -4.72),
 } as const;
-/** things that hang and move, by name; and its light, that is there from the first picture on */
-export const LAMP = 'the lamp over the floor', CLOCK = 'the clock', GLOW = 'the light of the lamp', WICKS = 'the candles on her table', SMOKE = 'the smoke under the lamps';
+/** things that hang and move, by name */
+export const LAMP = 'the lamp over the floor', CLOCK = 'the clock', WICKS = 'the candles on her table', SMOKE = 'the smoke under the lamps';
 /** what hangs on the wall behind her table (m): the mirror under the clock, the two pictures and what the house plays with; all of it over the heads of those who stand there, but the mirror */
 const WALL = { z: -ROOM.deep, mirror: { x: 1.32, y0: 1.36, y1: 2.62 }, pictures: [-3.55, 3.55], pic: { x: 0.62, y0: 1.9, y1: 2.72 }, posts: [-7.1, -4.75, -2.2, 2.2, 4.75, 7.1] } as const;
 
@@ -29,7 +31,7 @@ const WALL = { z: -ROOM.deep, mirror: { x: 1.32, y0: 1.36, y1: 2.62 }, pictures:
 function lamp(): THREE.Group {
   const g = new THREE.Group(), long = ROOM.lamp.at.y - ROOM.lamp.low, enamel = new THREE.MeshStandardNodeMaterial({ color: 0x1d3a2c, roughness: 0.3, side: THREE.DoubleSide }), white = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(5, 3.4, 1.7) });
   const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, long, 6).translate(0, -long / 2, 0), new THREE.MeshStandardNodeMaterial({ color: 0x15110e, roughness: 0.9 })), shade = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.34, 0.2, 32, 1, true).translate(0, -long + 0.12, 0), enamel), bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12).translate(0, -long + 0.04, 0), white);
-  const light = new THREE.PointLight(0xffc07a, 44, 12, 1.7); light.name = GLOW; light.castShadow = false; light.position.y = -long - 0.05; bulb.name = 'bulb'; g.add(cord, shade, bulb, light); g.name = LAMP; g.position.set(ROOM.lamp.at.x, ROOM.lamp.at.y, ROOM.lamp.at.z); return g;
+  bulb.name = 'bulb'; g.add(cord, shade, bulb); g.name = LAMP; g.position.set(ROOM.lamp.at.x, ROOM.lamp.at.y, ROOM.lamp.at.z); return g;
 }
 /** the clock over her table */
 function clock(): THREE.Group {
@@ -69,20 +71,30 @@ function smoke(): THREE.Object3D {
   const g = new THREE.Group(), q = new THREE.PlaneGeometry(1, 1), sheet = (px: number, py: number, pz: number, wide: number, high: number, yaw: number): void => { const o = new THREE.Mesh(q, m); o.position.set(px, py, pz); o.scale.set(wide, high, 1); o.rotation.y = yaw; o.frustumCulled = false; o.renderOrder = 4; g.add(o); };
   sheet(-3.6, 2.75, -4.7, 8.5, 1.7, 0); sheet(3.9, 2.6, -5, 8, 1.6, 0.08); sheet(0, 2.95, 4.9, 13, 1.5, 0); for (const s of [-1, 1]) sheet(s * 7.4, 2.7, 0, 9, 1.6, Math.PI / 2); g.name = SMOKE; return g;
 }
-/** The lamp over the floor and the candles: as every night, or all out, or the candles only. There is one light for both, which hangs in the lamp or stands on her table */
-export function lights(scene: THREE.Scene, how: 'lamp' | 'none' | 'candles'): void {
-  const cord = scene.getObjectByName(LAMP), glow = scene.getObjectByName(GLOW) as THREE.PointLight | undefined, bulb = cord?.getObjectByName('bulb') as THREE.Mesh | undefined, flame = scene.getObjectByName(WICKS)?.getObjectByName('flame') as THREE.Mesh | undefined; if (!cord || !glow) return;
-  const { lamp: l, cup } = ROOM; glow.intensity = how === 'lamp' ? 44 : how === 'candles' ? 11 : 0; lit.value = how === 'lamp' ? 1 : how === 'candles' ? 0.3 : 0.02;
-  // (by candles her light stands as high as her face and to one side, a good way before her: nearer and lower it was all on her jacket, which was one flat yellow under a dark face. It is paler too, or cream looks like brass)
-  glow.color.setHex(how === 'candles' ? 0xffcb98 : 0xffc07a); if (how === 'candles') glow.position.set(cup.x - 0.8 - cord.position.x, cup.y + 0.98 - cord.position.y, cup.z + 0.72 - cord.position.z); else glow.position.set(0, -(l.at.y - l.low) - 0.05, 0);
+/** what of its light is on: every lamp of the house, none, or the candles on her table */
+export type Lights = 'lamp' | 'none' | 'candles';
+export const LIGHT: { how: Lights } = { how: 'lamp' };
+/** The lamp over the floor and the candles: as every night, or all out, or the candles only */
+export function lights(scene: THREE.Object3D, how: Lights): void {
+  LIGHT.how = how; const bulb = scene.getObjectByName(LAMP)?.getObjectByName('bulb') as THREE.Mesh | undefined, flame = scene.getObjectByName(WICKS)?.getObjectByName('flame') as THREE.Mesh | undefined; lit.value = how === 'lamp' ? 1 : how === 'candles' ? 0.3 : 0.02;
   const burns = (o: THREE.Mesh | undefined, r: number, g: number, b: number): void => { if (o) (o.material as THREE.MeshBasicNodeMaterial).color.setRGB(r, g, b); };
   if (how === 'lamp') burns(bulb, 5, 3.4, 1.7); else burns(bulb, 0.05, 0.045, 0.04); if (how === 'candles') burns(flame, 6, 3.4, 1.1); else burns(flame, 0.01, 0.01, 0.01);
 }
+const hangs = new THREE.Vector3(), at = (x: number, y: number, z: number, colour: Lamp['colour'], power: number): Lamp => { const p = ROOM_AT.to(x, y, z); return { at: [p.x, p.y, p.z], colour, power }; };
+/** four lamps are all that burn in a room of the city (zone/city/indoors.ts): the one over the floor, wherever it swings, and three round it; by candlelight one that stands as high as her face and to one side, a good way before her, and a weak one behind him */
+export function burning(scene: THREE.Object3D): Lamp[] {
+  const { cup } = ROOM; if (LIGHT.how === 'none') return []; if (LIGHT.how === 'candles') return [at(cup.x - 0.8, cup.y + 0.98, cup.z + 0.72, [1, 0.72, 0.46], 9), at(2.4, 1.5, -4.2, [1, 0.6, 0.3], 4), at(-3.6, 1.6, -4.4, [1, 0.6, 0.3], 3)];
+  const bulb = scene.getObjectByName(LAMP)?.getObjectByName('bulb'), p = bulb ? bulb.getWorldPosition(hangs) : ROOM_AT.to(0, ROOM.lamp.low, 0);
+  return [{ at: [p.x, p.y - 0.05, p.z], colour: [1, 0.72, 0.45], power: 30 }, at(0, 2.9, -4.9, [1, 0.62, 0.34], 26), at(-5.2, 2.9, 1.6, [1, 0.6, 0.32], 24), at(5.2, 2.9, 1.6, [1, 0.6, 0.32], 24)];
+}
+/** and what of it lies on everything */
+export const haze = (): { sky: [number, number, number]; ground: [number, number, number] } => { const k = LIGHT.how === 'lamp' ? 0.2 : LIGHT.how === 'candles' ? 0.03 : 0.006; return { sky: [k * 1.1, k * 0.66, k * 0.42], ground: [k * 0.8, k * 0.42, k * 0.26] }; };
 /** `minutes` after eight */
 export function setClock(g: THREE.Object3D | undefined, minutes: number): void { const h = g?.userData.hands as THREE.Object3D[] | undefined; if (!h) return; h[0].rotation.z = -((8 + minutes / 60) / 12) * Math.PI * 2; h[1].rotation.z = -(minutes / 60) * Math.PI * 2; }
 
-export const room: BuildPlace = async () => {
-  const s = new Set4(), { shape } = s, r = dice(909), { hx, hz, wide: W, deep: D, high: H } = ROOM;
+/** the room itself, drawn into `s` */
+export function room(s: Set4): void {
+  const { shape } = s, r = dice(909), { hx, hz, wide: W, deep: D, high: H } = ROOM;
   const RED: Paint = { scan: 'plaster-pink', tint: [0.62, 0.16, 0.13], wet: 0.1, grime: 0.6 }, FELT = plain([0.03, 0.13, 0.08]), GOLD = plain([0.62, 0.38, 0.1], { metal: 1, wet: 0.6 }), RUG = plain([0.2, 0.03, 0.035]);
   s.floor(-W, W, 0, -D, D, P.planks); shape.box([-hx + 0.9, 0, -hz + 0.9], [hx - 0.9, 0.012, hz - 0.9], RUG); shape.box([-hx + 1.1, 0, -hz + 1.1], [hx - 1.1, 0.014, hz - 1.1], plain([0.42, 0.26, 0.09])); shape.box([-hx + 1.18, 0, -hz + 1.18], [hx - 1.18, 0.016, hz - 1.18], RUG);
   for (const x of [-1, 1]) s.box(Math.min(x * W, x * (W + 0.5)), Math.max(x * W, x * (W + 0.5)), 0, H, -D - 0.5, D + 0.5, RED); s.box(-W, W, 0, H, -D - 0.5, -D, RED); s.box(-W, -1.2, 0, H, D, D + 0.5, RED); s.box(1.2, W, 0, H, D, D + 0.5, RED); s.box(-1.2, 1.2, 2.5, H, D, D + 0.5, RED);
@@ -125,16 +137,20 @@ export const room: BuildPlace = async () => {
   }
   // (from over the floor an even light, so that a face is seen under a hat)
   for (const [x, z] of [[-3.4, -2.2], [3.4, -2.2], [-3.4, 2.4], [3.4, 2.4]] as const) shape.lamp({ at: [x, 3.3, z], colour: [1, 0.72, 0.46], power: 34, reach: 10, kind: 'lamp' });
-  const things: THREE.Object3D[] = [lamp(), clock(), wicks(), smoke(), ...pictures()];
-  if (typeof document !== 'undefined') try {
+}
+/** and what hangs and lies in it: the lamp, the clock, the candles; and the games on the tables, which come from the art set */
+export const hung = (): THREE.Object3D[] => [lamp(), clock(), wicks(), smoke(), ...pictures()];
+export async function games(): Promise<THREE.Object3D[]> {
+  if (typeof document === 'undefined') return []; const { hx, hz } = ROOM, r = dice(910), things: THREE.Object3D[] = [];
+  try {
     const props = await openGames(), g = new Green(), put = (name: GamesName, x: number, z: number): void => g.at([x, 0.796, z], r() * 360, () => props.put(g, name)), games: readonly GamesName[] = ['coins-heap', 'cards', 'dice-bowl', 'coins-pile', 'coins-few', 'dice-lid', 'coins-heap'], any = (): GamesName => games[Math.floor(r() * games.length)];
     for (const x of ROOM.tables) { put('mahjong', x, 0); put('coins-pile', x + 0.52, 0.4); put('coins-few', x - 0.5, -0.45); }
     for (const z of [-hz - 0.36, hz + 0.36]) for (const side of [-1, 1]) for (let i = 0; i < 6; i++) put(any(), side * ((z < 0 ? 3.5 : 2.7) + i * (z < 0 ? 0.64 : 0.78)), z + (r() - 0.5) * 0.25);
     for (const x of [-hx - 0.35, hx + 0.35]) for (let i = 0; i < 9; i++) put(any(), x + (r() - 0.5) * 0.22, -3.7 + i * 0.92);
     const m = props.mesh(g); m.frustumCulled = false; things.push(m);
   } catch (e) { console.warn('the games on the tables do not come:', e); }
-  return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things, lights: { faces: 1.1 },
-    marks: { start: mark(0, 3.4), floor: mark(0, 1.7), table: mark(0, -3.4), sung: { at: ROOM.at, facing: 0 } }, box: { min: V(-W, -0.5, -D), max: V(W, 2, D) },
-  };
-};
+  return things;
+}
+export const ROOM_MARKS: Readonly<Record<string, Mark>> = { start: mark(0, 3.4), floor: mark(0, 1.7), table: mark(0, -3.4) };
+/** that point is in the room */
+export const inRoom = (p: Vec): boolean => Math.abs(p.x) < ROOM.wide + 1 && Math.abs(p.z) < ROOM.deep + 1 && p.y > -2 && p.y < ROOM.high + 1;

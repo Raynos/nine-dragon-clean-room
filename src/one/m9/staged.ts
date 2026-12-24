@@ -8,6 +8,7 @@ import { flat, once, shot } from '../m2/talks';
 import { headed, shot as framed, Standing } from '../standing';
 import { SUNG_BODY, sungThings } from '../../foes/bosses/sung-body';
 import { Folk } from './folk';
+import type { Doorway } from '../m3/where';
 import { ROOM } from './room';
 import type { SungFight } from './sung';
 
@@ -37,15 +38,17 @@ export function talks(game: Game, id: string): Playing {
 /** Her entrance, one shot: she finishes the hand she is playing, gets up, and comes round her table on to the floor */
 export class Enters {
   t = 0; private leg = -1; private said = false; private readonly way: readonly Vec[] = [{ x: 2.7, y: 0, z: -5.45 }, { x: 2.65, y: 0, z: -3.9 }, ROOM.at];
-  constructor(private readonly game: Game, private readonly fight: SungFight) { Object.assign(fight.foe.pos, ROOM.sits); fight.foe.facing = 0; fight.mind.acts = { stance: 'sits' }; }
+  /** (she is the city's, and her way over the floor is the room's: `door`) */
+  constructor(private readonly game: Game, private readonly fight: SungFight, private readonly door: Doorway) { Object.assign(fight.foe.pos, this.out(ROOM.sits)); fight.foe.facing = door.out; fight.mind.acts = { stance: 'sits' }; }
+  private out(p: Vec): Vec { return this.door.to(p.x, p.y, p.z); }
   tick(dt: number): boolean {
-    const { fight, game, way } = this, { foe, mind } = fight; this.t += dt; if (this.t < 1.5) return false;
-    if (this.leg < 0 || (this.leg < way.length && flat(foe.pos, way[this.leg]) < 0.12)) { if (this.leg < 0) game.sound('cards', foe.pos); this.leg++; mind.acts = this.leg < way.length ? { stance: 'walks', at: way[this.leg], pace: 1.75, face: game.hero.pos } : { stance: 'stands', face: game.hero.pos }; }
+    const { fight, game } = this, way = this.way.map((p) => this.out(p)), him = this.out(game.hero.pos), { foe, mind } = fight; this.t += dt; if (this.t < 1.5) return false;
+    if (this.leg < 0 || (this.leg < way.length && flat(foe.pos, way[this.leg]) < 0.12)) { if (this.leg < 0) game.sound('cards', this.door.from(foe.pos)); this.leg++; mind.acts = this.leg < way.length ? { stance: 'walks', at: way[this.leg], pace: 1.75, face: him } : { stance: 'stands', face: him }; }
     if (!this.said && this.leg >= way.length - 1) { this.said = true; game.says('m9/entrance.sung'); }
     return this.t > 10 || (this.leg >= way.length && this.t > 8);
   }
-  lens(): Lens { const { foe } = this.fight, e = ease(this.t / 7.5); return framed({ x: -1.9 + 0.9 * e, y: 1.25 + 0.15 * e, z: -2.4 + 3.4 * e }, { x: foe.pos.x, y: 1.05 + 0.2 * Math.min(1, this.t / 2.2), z: foe.pos.z }, 40, this.game.camera.aspect); }
-  over(): void { Object.assign(this.fight.foe.pos, ROOM.at); this.fight.mind.acts = null; }
+  lens(): Lens { const foe = { pos: this.door.from(this.fight.foe.pos) }, e = ease(this.t / 7.5); return framed({ x: -1.9 + 0.9 * e, y: 1.25 + 0.15 * e, z: -2.4 + 3.4 * e }, { x: foe.pos.x, y: 1.05 + 0.2 * Math.min(1, this.t / 2.2), z: foe.pos.z }, 40, this.game.camera.aspect); }
+  over(): void { Object.assign(this.fight.foe.pos, this.out(ROOM.at)); this.fight.mind.acts = null; }
 }
 
 // ---------------------------------------------------------------- the buttons

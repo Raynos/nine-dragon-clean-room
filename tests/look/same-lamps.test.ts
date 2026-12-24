@@ -30,9 +30,6 @@ const LAMPS: Readonly<Record<string, number | { late: number }>> = {
   'src/one/m2/talks.ts': 1,
   'src/one/m2/train.ts': 5,
   'src/one/m6/fall.ts': 4, // dark, all in one call when the place is built; the climax at the table only changes their strength
-  'src/one/m9/candles.ts': 1,
-  'src/one/m9/ride.ts': 1,
-  'src/one/m9/room.ts': 1,
   'src/page/draw.ts': 2,
   'src/rides/cable-look.ts': 2,
   'src/rides/train-view.ts': 1,

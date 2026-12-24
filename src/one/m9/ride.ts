@@ -2,7 +2,7 @@
 // duck under, bends to brake for, two places where a rail is missing. The line is the one of the ride's own page (src/rides/six.ts); here are its rules for
 // the mission, the rock round it with the names cut in it, and the lens behind him.
 import * as THREE from 'three/webgpu';
-import type { Beat, BuildPlace, Playing } from '../../../pages/one/types';
+import type { Beat, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { clamp, vnoise } from '../../core/rng';
 import { dice } from '../../look/stand/street';
@@ -51,18 +51,20 @@ export class SledgeRun {
 
 /** a point `x` to his left and `y` over the boards, so far down the line; and which way it goes there */
 export function along(s: number, x = 0, y = 0): Vec & { yaw: number; pitch: number } { const p = track.at(clamp(s, 0, track.length)), l = Math.hypot(p.dx, p.dz) || 1; return { x: p.x + (p.dz / l) * x, y: p.y + y, z: p.z - (p.dx / l) * x, yaw: Math.atan2(p.dx, p.dz), pitch: -Math.asin(clamp(p.dy, -1, 1)) }; }
-export const SLED = 'the coffin sledge', FLAME = 'the lamp on the sledge';
+export const SLED = 'the coffin sledge';
+/** where on it its lamp is */ export const FLAME: Vec = { x: -0.2, y: 1.25, z: SLEDGE.hz + 0.7 };
 function sledge(): THREE.Group {
   const g = new THREE.Group(), board = new THREE.MeshStandardNodeMaterial({ color: 0x5f4327, roughness: 0.8 }), iron = new THREE.MeshStandardNodeMaterial({ color: 0x6d7072, roughness: 0.45, metalness: 0.8 }), glass = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(5, 3, 1.3) }), { hx, hz } = SLEDGE;
   const add = (o: THREE.BufferGeometry, m: THREE.Material): void => { const it = new THREE.Mesh(o, m); it.castShadow = it.receiveShadow = m !== glass; it.frustumCulled = false; g.add(it); };
   for (let i = 0; i < 5; i++) add(new THREE.BoxGeometry(hx / 2.5 - 0.016, 0.05, 2 * hz).translate(-hx + (i + 0.5) * (hx / 2.5), -0.04, 0), board); for (const x of [-0.42, 0.42]) add(new THREE.BoxGeometry(0.1, 0.12, 2 * hz + 0.2).translate(x, -0.13, 0), board); add(new THREE.BoxGeometry(2 * hx, 0.3, 0.06).translate(0, 0.13, hz - 0.05), board);
   add(new THREE.CylinderGeometry(0.02, 0.026, 0.85, 10).rotateX(0.25).translate(0.42, 0.4, 0.42), iron); add(new THREE.CylinderGeometry(0.03, 0.03, 0.16, 10).translate(0.42, 0.84, 0.53), board); add(new THREE.CylinderGeometry(0.018, 0.018, 0.9, 8).translate(-hx + 0.08, 0.55, hz - 0.06), iron); add(new THREE.CylinderGeometry(0.07, 0.07, 0.18, 12).translate(-hx + 0.08, 0.98, hz + 0.06), glass); add(new THREE.ConeGeometry(0.11, 0.08, 12).translate(-hx + 0.08, 1.12, hz + 0.06), iron);
-  const l = new THREE.PointLight(0xffb878, 26, 22, 1.5); l.name = FLAME; l.castShadow = false; l.position.set(-0.2, 1.25, hz + 0.7); g.add(l); g.name = SLED; return g;
+  g.name = SLED; return g;
 }
 const place = (o: THREE.Object3D, s: number, up: number): void => { const p = along(s, 0, up); o.position.set(p.x, p.y, p.z); o.rotation.set(p.pitch, p.yaw, 0, 'YXZ'); };
 
-export const rock: BuildPlace = async () => {
-  const s4 = new Set4(), { shape } = s4, r = dice(431), N = 14, STEP = 1.1, ROCK: Paint = { ...P.stone, tint: [0.42, 0.4, 0.38], wet: 0.55 }, OLD: Paint = { ...P.planks, tint: [0.5, 0.36, 0.24] }, CUT: Paint = { scan: 'plain', tint: [0.03, 0.026, 0.022], wet: 0 }, SLAB: Paint = { ...P.cast, tint: [0.5, 0.48, 0.44], wet: 0.2 }, ROOT: Paint = { ...P.wood, tint: [0.42, 0.29, 0.19] };
+/** the shaft, drawn into `s4` */
+export function rock(s4: Set4): void {
+  const { shape } = s4, r = dice(431), N = 14, STEP = 1.1, ROCK: Paint = { ...P.stone, tint: [0.42, 0.4, 0.38], wet: 0.55 }, OLD: Paint = { ...P.planks, tint: [0.5, 0.36, 0.24] }, CUT: Paint = { scan: 'plain', tint: [0.03, 0.026, 0.022], wet: 0 }, SLAB: Paint = { ...P.cast, tint: [0.5, 0.48, 0.44], wet: 0.2 }, ROOT: Paint = { ...P.wood, tint: [0.42, 0.29, 0.19] };
   // the rock, hewn round the line; and the stair the sledge goes down over
   const wide = (s: number, i: number): number => (2.25 - vnoise(s * 0.6, i * 0.7) * 0.42 - vnoise(s * 1.9 + 30, i * 1.6) * 0.16) * (1 + 0.12 * vnoise(s * 0.2, 7));
   const row = (s: number): V3[] => Array.from({ length: N + 1 }, (_, i) => { const a = -0.62 + (i / N) * (Math.PI + 1.24), l = vnoise(s * 0.6, i * 0.7) * 0.42 + vnoise(s * 1.9 + 30, i * 1.6) * 0.16, big = 1 + 0.12 * vnoise(s * 0.2, 7), p = along(s, Math.cos(a) * wide(s, i), Math.max(-0.65, 0.85 + Math.sin(a) * (2.6 - l) * big)); return [p.x, p.y, p.z]; });
@@ -81,10 +83,11 @@ export const rock: BuildPlace = async () => {
   });
   for (let s = 8; s < track.length; s += 19) { const p = along(s, (s % 38 < 19 ? 1 : -1) * 1.6, 1.9); s4.lamp([p.x, p.y, p.z], [1, 0.6, 0.28], 7, 7); }
   // (under him, so that nobody falls: the steps themselves)
-  const solids = [...s4.solids]; for (let s = 0; s < track.length - 0.5; s += 1.5) { const p = along(s, 0, -0.65); solids.push({ tone: 'floor', x: p.x, y: p.y, z: p.z, hx: 2.2, hy: 0.2, hz: 1, rot: { x: 0, y: Math.sin(p.yaw / 2), z: 0, w: Math.cos(p.yaw / 2) } }); }
-  const a = along(SLEDGE.start), it = sledge(); place(it, SLEDGE.start, 0);
-  return { look: { shapes: { all: shape }, wet: s4.wet }, ground: { solids }, solids: s4.light, lamps: shape.lamps, lights: { clock: 22, open: 0, faces: 1 }, things: [it], marks: { start: { at: { x: a.x, y: a.y, z: a.z }, facing: a.yaw } }, box: { min: { x: a.x - 2, y: a.y - 1, z: a.z - 2 }, max: { x: a.x + 2, y: a.y + 2, z: a.z + 2 } } };
-};
+  for (let s = 0; s < track.length - 0.5; s += 1.5) { const p = along(s, 0, -0.65); s4.solids.push({ tone: 'floor', x: p.x, y: p.y, z: p.z, hx: 2.2, hy: 0.2, hz: 1, rot: { x: 0, y: Math.sin(p.yaw / 2), z: 0, w: Math.cos(p.yaw / 2) } }); }
+}
+/** the sledge at the head of it */
+export const sled = (): THREE.Object3D => { const it = sledge(); place(it, SLEDGE.start, 0); return it; };
+export const ROCK_MARKS: Readonly<Record<string, Mark>> = ((): Record<string, Mark> => { const a = along(SLEDGE.start); return { start: { at: { x: a.x, y: a.y, z: a.z }, facing: a.yaw } }; })();
 
 /** He lets the brake off, and is carried down to the river streets */
 export const ride: Beat = ({ game }) => {
@@ -108,5 +111,5 @@ export const ride: Beat = ({ game }) => {
     },
     stop() { if (it) place(it, SLEDGE.start, 0); },
   };
-  return Object.assign(playing, { sledge: run });
+  return Object.assign(playing, { fight: run });
 };

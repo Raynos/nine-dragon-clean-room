@@ -1,15 +1,19 @@
-// What burns on the last street when the lamps are out (mission 9): stubs that people have set on the ground by the gate, one that the laundry boy left on the quay,
-// and one on a bag beyond the steel, a long way down, with people round it. Their light is there from the first picture on, dark, and only turned up and down.
+// What burns on the last street when the lamps are out (mission 9): stubs that people have set on the ground by the gate, one that the laundry boy left on the landing,
+// one at the rail, and one on a bag below the steel, with people round it. Their light is lent by the city (src/zone/city/lent.ts): no lamp of their own comes or goes.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
+import type { Lends } from '../../zone/city/lent';
 import { STREET } from './place';
+import { GATE_AT, railFromGate } from './where';
 
-const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), { foot, steel, rail } = STREET;
-export const CANDLES = ['the candles at the gate', 'the candle on the balcony and on the quay', 'the candle beyond the steel'] as const, STUBS = 'candle stubs';
-/** those by the gate; the second light: on the balcony, or on the quay below while he is at the gate; and the bag beyond the steel */
-export const AT = { gate: V(-1.75, 0, 1.9), rail: V(-2.2, rail.y + 0.9, rail.z + 0.6), quay: V(2.2, foot.y, steel + 3.2), beyond: V(0.35, foot.y, steel - 3.9) } as const;
+const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), { foot } = STREET;
+export const STUBS = 'candle stubs';
+/** those by the gate, the one on the landing, the one at the rail; and the bag below the steel, at the foot of the next flight */
+export const AT = { gate: V(-1.95, 0, 0.75), quay: V(4.05, foot.y, foot.z - 1.9), rail: railFromGate(1, 0.5), beyond: V(2.75, 2 * foot.y, 0.35) } as const;
 /** how bright */
-const BRIGHT = { gate: 16, rail: 7, quay: 22, beyond: 15 } as const;
+const BRIGHT = { gate: 15, rail: 9, quay: 13, beyond: 15 } as const;
+/** what burns there now, in the city: the story lends it, picture by picture */
+export const GLOWS: { lamps: readonly Lends[] | null } = { lamps: null };
 
 /** the outline of a bundle in a cloth, tied at the top: how wide at what height, both in parts of its height */
 const BUNDLE = [[0, 0], [0.42, 0.01], [0.56, 0.12], [0.58, 0.3], [0.5, 0.52], [0.3, 0.7], [0.12, 0.78], [0.09, 0.83], [0.17, 0.92], [0.2, 1], [0.1, 0.97], [0, 0.93]] as const;
@@ -24,20 +28,20 @@ export function bundle(h: number, colour: number): THREE.Mesh {
   g.computeVertexNormals(); const o = new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ color: colour, roughness: 0.95, side: THREE.DoubleSide })); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; return o;
 }
 
-/** the lights, the stubs and the bag. The stubs lie under the ground until the lamps are out */
-export function candles(): THREE.Object3D[] {
-  const { gate, quay, beyond } = AT, lights = [V(-1.2, 1.3, 2), AT.rail, V(beyond.x, beyond.y + 1.1, beyond.z)].map((at, i) => { const l = new THREE.PointLight(0xffa24a, 0, 9, 1.7); l.name = CANDLES[i]!; l.castShadow = false; l.position.set(at.x, at.y, at.z); return l; });
-  const g = new THREE.Group(), wax = new THREE.MeshStandardNodeMaterial({ color: 0xd8c8a0, roughness: 0.6 }), fire = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(6, 3.4, 1.1) }); g.name = STUBS; g.position.y = -60;
+/** the stubs and the bag, under the ground until the lamps are out */
+export function candles(): THREE.Object3D {
+  const { gate, quay, rail, beyond } = AT, g = new THREE.Group(), wax = new THREE.MeshStandardNodeMaterial({ color: 0xd8c8a0, roughness: 0.6 }), fire = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(6, 3.4, 1.1) }); g.name = STUBS; g.position.y = -60;
   const stub = (x: number, y: number, z: number, h: number): void => {
     const c = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.027, h, 14).translate(x, y + h / 2, z), wax), pool = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.012, 16).translate(x, y + 0.006, z), wax), f = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 8).scale(1, 2.5, 1).translate(x, y + h + 0.034, z), fire);
     c.castShadow = true; for (const o of [c, pool, f]) { o.frustumCulled = false; g.add(o); }
   };
-  for (const [x, z, h] of [[0, 0, 0.2], [0.13, 0.09, 0.12], [-0.14, 0.05, 0.16], [0.05, -0.15, 0.08], [-0.3, 0.2, 0.11]] as const) stub(gate.x + x, 0, gate.z + z, h);
-  stub(quay.x, quay.y, quay.z, 0.17); const bag = bundle(0.5, 0x5a3a28); bag.position.set(beyond.x, beyond.y, beyond.z); g.add(bag); stub(beyond.x, beyond.y + 0.47, beyond.z, 0.13); return [...lights, g];
+  for (const [x, z, h] of [[0, 0, 0.2], [0.13, 0.09, 0.12], [-0.14, 0.05, 0.16], [0.05, -0.15, 0.08], [-0.3, 0.2, 0.11]] as const) stub(gate.x + x, 0.03, gate.z + z, h);
+  for (const [x, z, h] of [[0, 0, 0.15], [0.1, 0.07, 0.09]] as const) stub(rail.x + x, 0.03, rail.z + z, h);
+  stub(quay.x, quay.y, quay.z, 0.17); const bag = bundle(0.5, 0x5a3a28); bag.position.set(beyond.x, beyond.y, beyond.z); g.add(bag); stub(beyond.x, beyond.y + 0.47, beyond.z, 0.13); return g;
 }
-/** Who burns now: none, those at the gate and below, or the one on the balcony. `gap`: how high the steel stands (m): what comes from beyond it goes with it */
-export function burns(scene: THREE.Scene, where: 'none' | 'gate' | 'rail', gap = 0): void {
-  const [near, one, far] = CANDLES.map((n) => scene.getObjectByName(n) as THREE.PointLight | undefined), stubs = scene.getObjectByName(STUBS), down = where === 'gate', at = down ? AT.quay : AT.rail; if (stubs) stubs.position.y = down ? 0 : -60;
-  if (near) near.intensity = down ? BRIGHT.gate : 0; if (one) { one.intensity = where === 'none' ? 0 : down ? BRIGHT.quay : BRIGHT.rail; one.position.set(at.x, at.y + (down ? 0.75 : 0), at.z); }
-  if (far) far.intensity = down ? BRIGHT.beyond * Math.min(1, gap / 1.1) : 0;
+const lent = ({ x, y, z }: Vec, up: number, power: number): Lends => { const p = GATE_AT.to(x, y + up, z); return { at: [p.x, p.y, p.z], colour: [1, 0.6, 0.26], power }; };
+/** Who burns now: none, or all of them. `gap`: how high the steel stands (m): what comes from below it goes with it */
+export function burns(scene: THREE.Object3D, on: boolean, gap = 0): void {
+  const stubs = scene.getObjectByName(STUBS); if (stubs) stubs.position.y = on ? 0 : -60;
+  GLOWS.lamps = on ? [lent({ ...AT.gate, x: AT.gate.x + 0.5, z: AT.gate.z + 0.7 }, 1.1, BRIGHT.gate), lent(AT.rail, 0.8, BRIGHT.rail), lent({ ...AT.quay, x: AT.quay.x - 0.4 }, 0.75, BRIGHT.quay), lent(AT.beyond, 1.1, BRIGHT.beyond * Math.min(1, gap / 1.1))] : null;
 }
