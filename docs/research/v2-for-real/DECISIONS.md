@@ -391,3 +391,6 @@ whole run comes after it is open. This replaces "one clean whole run first".
   places that hang before the tower. The evening is on the terrace by the red door, on mission
   8's stage; the show, the walk through the door and the count last as long in all three. After
   the title he stands on the kite ridge, and the city is his.
+- **Under the Last Roof stands in the tower with the highest roof** (23 December): Engine Row has no engine
+  house. Nine floors with twelve rooms, three gangs and the Governor, a winch master, for no machine has a
+  body yet. The way in is from the foot of the Last Stair, the way out a plank on the roof.

@@ -886,7 +886,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | Z12  | Arenas and flats                  | Z4, Z6            | –    | Done   |
 | Z13a | Dungeon: first power station      | Z8, Z9a, Z9b, B7  | 16   | Waits  |
 | Z13b | Dungeon: palace restaurant        | Z8, Z9a, Z9b, B7  | 16   | Waits  |
-| Z13c | Dungeon: under the last roof      | Z8, Z9a, Z9b, B7  | 16   | Waits  |
+| Z13c | Dungeon: under the last roof      | Z8, Z9a, Z9b, B7  | 16   | Built  |
 | Z14  | Four ways out                     | B7                | 16   | Waits  |
 | Z15  | After level 20                    | Z10, Z13          | –    | Waits  |
 | Z16  | Story-only run, 1 to 20           | M20               | 18   | Waits  |

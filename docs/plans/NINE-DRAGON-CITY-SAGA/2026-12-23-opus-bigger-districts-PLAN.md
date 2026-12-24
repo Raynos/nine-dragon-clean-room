@@ -86,7 +86,7 @@ table "stands" means that the floor is there and has to be dressed.
 | W18 | Goodnight Bridge, Hanging Vill. | bridge at 338 m, 55 m     | open     |
 | W19 | Engine Row, Goodnight Bridge    | stair down to W18         | open     |
 | W20 | Engine Row, Cloud Gardens       | cable car over the city   | to build |
-| W21 | Kite Roofs, Station Road        | lift, 250 to 395 m        | to build |
+| W21 | Kite Roofs, Station Road        | lift, 250 to 395 m        | open     |
 | W22 | West Market, Foundry            | stair in the south-west   | to check |
 
 First Station, Hum Street, Sparrow Town and Engine Row are dead ends today. W10 to W15,
