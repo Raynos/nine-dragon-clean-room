@@ -9,7 +9,7 @@ import { bare } from './room';
 
 export const BELOW: readonly Front[] = [
   { bay: -12, kind: 'gate', seed: 31 }, { bay: -11, kind: 'pane', cloth: CLOTH.rose, room: ROOMS.tailor, seed: 32 }, { bay: -10, kind: 'yard', seed: 33 }, { bay: -9, kind: 'yard', seed: 34 }, { bay: -8, kind: 'pane', cloth: CLOTH.blue, room: ROOMS.workshop, seed: 35 },
-  { bay: -7, kind: 'open', cloth: CLOTH.straw, seed: 36 }, { bay: -6, kind: 'door', cloth: CLOTH.white, seed: 37 }, { bay: -5, kind: 'shut', cloth: CLOTH.green, seed: 38 }, { bay: -4, kind: 'pane', cloth: CLOTH.white, room: ROOMS.goods, seed: 39 }, { bay: -3, kind: 'door', cloth: CLOTH.straw, seed: 40 }, { bay: -2, kind: 'pane', cloth: CLOTH.rose, room: ROOMS.noodles, seed: 41 },
+  { bay: -7, kind: 'open', cloth: CLOTH.straw, seed: 36 }, { bay: -6, kind: 'room', seed: 37 }, { bay: -5, kind: 'room', seed: 38 }, { bay: -4, kind: 'pane', cloth: CLOTH.white, room: ROOMS.goods, seed: 39 }, { bay: -3, kind: 'room', seed: 40 }, { bay: -2, kind: 'pane', cloth: CLOTH.rose, room: ROOMS.noodles, seed: 41 },
 ];
 /** The pumps, two in each room. `still`: that one has been taken apart, and its bellows lie on the plate */
 export interface Pump { bay: number; x: number; z: number; still?: true }

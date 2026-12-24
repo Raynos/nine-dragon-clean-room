@@ -11,13 +11,14 @@ import { eye, foot, tooth, type Glow } from './signs';
 import { TOP } from './tower';
 import { HALF, LEVEL, RAD, STEP, aside, on, turnOf } from './where';
 
-export type Kind = 'gate' | 'glass' | 'open' | 'door' | 'shut' | 'pane' | 'yard';
+/** `room`: one goes in there, and its door, cloth and lamp are the room's own (indoors.ts) */
+export type Kind = 'gate' | 'glass' | 'open' | 'door' | 'room' | 'shut' | 'pane' | 'yard';
 export interface Front { bay: number; kind: Kind; /** over the ground floor: how many cells of windows */ cells?: 1 | 2; cloth?: RGB; /** the room behind a pane */ room?: number; seed: number }
 /** the first street, from the head of the eastern bridge up to the white door */
 export const FRONTS: readonly Front[] = [
-  { bay: -1, kind: 'gate', seed: 1 }, { bay: 0, kind: 'pane', cloth: CLOTH.straw, room: ROOMS.tea, seed: 2 }, { bay: 1, kind: 'door', cloth: CLOTH.rose, seed: 3 }, { bay: 2, kind: 'open', cloth: CLOTH.white, seed: 4 },
+  { bay: -1, kind: 'gate', seed: 1 }, { bay: 0, kind: 'room', seed: 2 }, { bay: 1, kind: 'door', cloth: CLOTH.rose, seed: 3 }, { bay: 2, kind: 'open', cloth: CLOTH.white, seed: 4 },
   { bay: 3, kind: 'glass', seed: 5 }, { bay: 4, kind: 'glass', seed: 6 }, { bay: 5, kind: 'open', cloth: CLOTH.white, seed: 7 }, { bay: 6, kind: 'gate', seed: 8 }, { bay: 7, kind: 'pane', cloth: CLOTH.blue, room: ROOMS.goods, seed: 9 },
-  { bay: 8, kind: 'open', cloth: CLOTH.straw, seed: 10 }, { bay: 9, kind: 'open', cloth: CLOTH.rose, seed: 11 }, { bay: 10, kind: 'pane', cloth: CLOTH.green, room: ROOMS.tailor, seed: 12 }, { bay: 11, kind: 'shut', cloth: CLOTH.blue, seed: 13 }, { bay: 12, kind: 'yard', seed: 14 }, { bay: 13, kind: 'open', seed: 15 },
+  { bay: 8, kind: 'open', cloth: CLOTH.straw, seed: 10 }, { bay: 9, kind: 'open', cloth: CLOTH.rose, seed: 11 }, { bay: 10, kind: 'pane', cloth: CLOTH.green, room: ROOMS.tailor, seed: 12 }, { bay: 11, kind: 'room', seed: 13 }, { bay: 12, kind: 'yard', seed: 14 }, { bay: 13, kind: 'open', seed: 15 },
 ];
 /** gates of the city's own: the bridge from the east, the great arch, the bridge to the west */ const GATES = new Set([-1, 6, -12]); /** rooms as high as those */ const YARDS = new Set([12, -9, -10, /* the bath house (../ring-above) */ 16, 17]);
 export interface Kit { s: Shape; glow: Glow }
