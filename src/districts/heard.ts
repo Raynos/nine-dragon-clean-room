@@ -36,6 +36,7 @@ export const HEARD: Readonly<Record<string, Hears>> = {
   /* (the market through 48 m of ceiling: of the band only the drum) */ 'under-market': { bed: { market: .3, drips: .34, below: .16, hum: .05 }, calls: [['plates', 2.5, 7, ['wash']], ['band-above', 6, 13], ['pulley', 9, 21, ['rope']], ['drop', 7, 16]] },
   'sign-yard': { bed: { hum: .7, market: .2, below: .2 }, calls: [['tuning', 14, 34, ['phoenix']], ['click', 5, 13], ['cup', 14, 30]] },
   'bell-round': { bed: { wind: .5, town: .5, market: .08 }, calls: [['glass-bells', 3.5, 9], ['small-bell', 9, 24, ['row']], ['bell', 30, 70, ['bell'], .8]] },
+  /* (its seven jars ring by themselves, each when its drop lands: rain-garden/drops.ts) */ 'rain-garden': { bed: { market: .02, town: .3, hum: .02, wind: .08, hush: .5, drips: .1 }, calls: [['broom', 18, 44, ['sand']]] },
   'kite-roofs': { bed: { market: .1, wind: .22, town: 1.2, hum: .1 }, calls: [['paper', 4, 11], ['cloth', 9, 22, ['lane', 'yard']]] },
   'four-towers': { bed: { market: .02, town: .9, wind: .12, hush: .4 }, calls: [['broom', 14, 32, ['start', 'basin']], ['cup', 16, 36, ['lane', 'noodles']], ['steam', 18, 40, ['lane']]] },
   'cloud-gardens': { bed: { market: .02, town: .6, wind: .1, hum: .03 } },

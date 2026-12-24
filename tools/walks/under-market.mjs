@@ -30,6 +30,6 @@ export default [
     await w.put([-7.7, Y, 98.6], w.SOUTH, 1500); await w.e.walk(-7.6, 102.6, .4, 10, { flat: true }); await w.e.walk(-6.8, 103, .35, 8, { flat: true }); const v = await w.is(); w.check('the view is to be had', !!v.use, w.text(v));
   }],
   ['leap', 120, async (w) => {
-    /* (under the planks of the Dyers' Hall, between the two strands and their trays) */ await w.arrives('the-well/stop'); let low = 999; const seen = []; await w.put([-6.85, 205, 118.2], w.EAST, 0); for (let i = 0; i < 60; i++) { await w.wait(200); const v = await w.is(); low = Math.min(low, v.y); seen.push(`${v.x.toFixed(1)},${v.y.toFixed(1)},${v.z.toFixed(1)}`); if (v.y < 150) break; } w.check('he falls past the ropes and the storey', low < 150, `lowest ${low}; ${seen.slice(0, 24).join(' ')}`);
+    /* (under the planks of the Dyers' Hall, beside the trays; a metre nearer to the wall he catches the edge of the city's beam and hangs there) */ await w.arrives('the-well/stop'); let low = 999; const seen = []; await w.put([-5.7, 205, 118.2], w.EAST, 0); for (let i = 0; i < 60; i++) { await w.wait(200); const v = await w.is(); low = Math.min(low, v.y); seen.push(`${v.x.toFixed(1)},${v.y.toFixed(1)},${v.z.toFixed(1)}`); if (v.y < 150) break; } w.check('he falls past the ropes and the storey', low < 150, `lowest ${low}; ${seen.slice(0, 24).join(' ')}`);
   }],
 ];

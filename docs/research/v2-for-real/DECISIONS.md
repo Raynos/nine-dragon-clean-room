@@ -550,3 +550,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   the lead's list of last places): every fighting kite the lines cut above drifts down here; whoever stands under one
   catches it. A mender sews them, and they are let go again from the platform at the long bridge's end. The toll
   takers' place is the bridge's head. Small names only (Kite mender, Mr Tso); nobody of the story is there.
+- **The gallery under the Tea Terraces is a garden of drops** (the builder's own choice): the terraces' brook runs right
+  over it, and what seeps through falls into seven jars, one on each plot of lawn. Every jar has its note and its own
+  time, so the tune never comes twice. Nothing is sold there, nobody fights, and the lanterns are as high as his knee.
