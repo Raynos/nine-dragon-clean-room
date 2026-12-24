@@ -91,7 +91,7 @@ const plays = [ID, 3000, async (w) => {
   const rings = clock(w); try { await played(w); } finally { rings(); }
 }];
 async function played(w) {
-  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1, foes = 0, hint = null, through = { k: '', n: 0 }, freed = 0; const trail = [], begun = Date.now(), turns = rounds();
+  const [at, name] = await handsIn(w); let hung = null, him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1, foes = 0, hint = null, through = { k: '', n: 0 }, freed = 0; const trail = [], begun = Date.now(), turns = rounds();
   const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
   const news = () => { still = Date.now(); };
   /* (to and fro over one corner is no headway: in mission 8 he did it for 2,300 s and nothing said so. A place counts as new until he has come to it four times within two minutes. 24 December 2026) */ const seen = new Map(), fresh = (q) => { const k = [q.x, q.y, q.z].map((v) => Math.round(v / 3)).join(), t = Date.now(), all = (seen.get(k) ?? []).filter((x) => t - x < 120_000); all.push(t); seen.set(k, all); return all.length < 4; };
@@ -108,6 +108,7 @@ async function played(w) {
     const most = s.roams ? STUCK : BEAT; if (Date.now() - still > most * 1000) { await stops(); w.check(`${ID} goes on`, false, `nothing new for ${most} s: ${text(s)}; goal ${JSON.stringify(s.goal)}; on the screen: ${(await w.words(500))}`); return; }
     if (s.pane && !s.talks && !s.asks) { w.say(`   the window "${s.pane}" is open: he shuts it`); await w.key('Escape'); await w.wait(700); if ((await reads(w, IS, ID))?.pane) await w.p.evaluate(() => { [...document.querySelectorAll('.mmo-x')].find((e) => e.checkVisibility({ visibilityProperty: true }))?.click(); }); await w.wait(300); continue; }
     // a beat: the mission's own hands
+    /* (20 m on from where he hung, that is behind him: four small stops all over the way made him ask for Unstuck after a fight. Mission 3 at GitHub, 24 December 2026) */ if (hung && Math.hypot(s.x - hung.x, s.y - hung.y, s.z - hung.z) > 20) { hung = null; backs = 0; }
     if (!s.roams || s.talks || s.asks || s.veiled || s.black || s.down) moved = Date.now(); /* (who listens doesn't hang: right after a talk he leapt off the station's roof, 24 December 2026) */
     if (!s.roams) { if (s.beat || s.on) { await starts(); const t = await reads(w, () => window.him?.told()); if (t?.broke) { w.check(`the hands of ${ID} can play`, false, t.broke); return; } /* (a film moves nobody, and he waits for it) */ if (s.hands === 'none' && off++ < 400) news(); if (t?.phase !== 'on' && s.talks) await w.key('KeyE'); } else if (s.asks) await w.key('Digit1', 1800); else if (s.talks) await w.key('KeyE'); await w.wait(500); continue; }
     off = 0; await stops(); if (s.veiled || s.down || s.black) { await w.wait(500); continue; }
@@ -148,7 +149,7 @@ async function played(w) {
       await w.wait(3000); const n = await reads(w, IS, ID); if (n) w.say(`   now he is at ${text(n)}`); moved = Date.now(); backs = 0; corner = null; trail.length = 0; news(); continue;
     }
     // (hung somewhere: back the way he came, further each time, and once more)
-    if (Date.now() - moved > 9000 && backs < 8 && trail.length > 2) { backs++; w.say(`   he hangs at ${text(s)}, and goes back ${Math.min(trail.length, 2 + 2 * backs)} steps`); for (const t of trail.splice(-(2 + 2 * backs)).reverse()) await w.e.walk(t.x, t.z, 0.5, 3, { flat: true }); moved = Date.now(); corner = null; continue; }
+    if (Date.now() - moved > 9000 && backs < 8 && trail.length > 2) { backs++; hung = { x: s.x, y: s.y, z: s.z }; w.say(`   he hangs at ${text(s)}, and goes back ${Math.min(trail.length, 2 + 2 * backs)} steps`); for (const t of trail.splice(-(2 + 2 * backs)).reverse()) await w.e.walk(t.x, t.z, 0.5, 3, { flat: true }); moved = Date.now(); corner = null; continue; }
     // (no leaps on the way: after 12 s without a new step he took them, and went over Station Road's railing with one. 24 December 2026)
     await w.e.walk(corner.x, corner.z, 0.35, 5, { flat: true, run: true, until: async () => { const n = await reads(w, IS, ID); return !n || !n.roams || n.talks || n.down || (n.after && n.fights) || !n.goal || Math.hypot(n.goal.to.x - to.x, n.goal.to.y - to.y, n.goal.to.z - to.z) > 0.6 || ![null, pressed.word].includes(presses(n, REACH - 0.7)); } }); /* (only for what he will press: at a food cart every step ended before it began) */
   }
