@@ -27,6 +27,8 @@ const PUTS: Readonly<Record<number, readonly Put[]>> = {
 /** the turn below */
 const UNDER: Readonly<Record<number, readonly Put[]>> = {
   [-11]: [['wig-stand', -2.05, 0.96, 0.02, 14], ['wig-stand', -1.7, 0.96, 0.02, -8]], [-10]: [['ward-trolley', -1.95, FLOOR, -1.6, 82]],
+  // (and at the upper end of the first street, by the rail: a bed that waits to be wheeled in. Not in mission 14's own street)
+  13: [['ward-bed', -1.35, 0, 3.72, 0], ['folded-sheets', -0.75, 0.7, 3.72, 80]],
   [-7]: [['wheelchair', -2.75, 0, 0.75, 35]], [-4]: [['laundry-bin', -2.35, 0, 0.42, 20], ['laundry-bin', -3.0, 0, 0.5, -12], ['folded-sheets', -3.0, 0.9, 0.5, -12]], [-2]: [['queue-bench', -1.0, 0, 0.55, 0]],
 };
 /** and out of the pumps' own set: `fan` hangs in the back wall, and in the room that the crew is at it has no blades any more */

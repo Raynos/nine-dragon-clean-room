@@ -37,6 +37,7 @@ export const WITHIN: Readonly<Record<number, (k: Kit) => void>> = {
 };
 /** what of it stands in his way: bay, x0, x1, height, z0, z1 */
 export const STANDING: readonly (readonly [bay: number, x0: number, x1: number, y: number, z0: number, z1: number])[] = [
+  /* the bed on wheels before the white door (props.ts) */ [13, -2.45, -0.25, 0.95, 3.24, 4.2],
   ...PUMPS.map((p) => [p.bay, p.x - 0.86, p.x + 0.86, 3.4, p.z - 0.72, p.z + 0.72] as const), [-10, -2.8, 2.8, 4.4, -6.15, -5.87], [-9, -2.8, 2.8, 4.4, -6.15, -5.87], [-10, -0.5, 0.7, 0.75, -3.4, -2.75], [-10, -2.35, -1.55, 0.9, -2.6, -0.6], [-9, 1.9, 2.6, 1.45, -2.2, -1.2],
   [-7, -2.12, 1.27, 0.95, -1.62, -0.93], [-7, -2.4, 2.4, 3.3, -4.85, -4.5], [-7, 1.7, 2.6, 1, -3.9, -2.2],
 ];
