@@ -27,8 +27,10 @@ export default [
     for (let i = 0; i < 3 && (await paid()) === had; i++) { await w.until((q) => q.men, 90, GANG); if (!(await w.gang(GANG, [-74.4, Y, -160.4], w.SOUTH, { pays: false }))) return; await w.wait(3000); }
     w.check('the contract is paid', (await paid()) > had, w.text(await w.is()));
   }],
-  ['work', 150, async (w) => {
+  ['work', 330, async (w) => {
+    // (the timber men are 9 m from the tar, and nobody hands him anything while they are after him)
+    await w.put([-70.6, Y, -178], w.SOUTH, 1500); await w.until((q) => q.men, 90, GANG); if (!(await w.gang(GANG, [-74.4, Y, -160.4], w.SOUTH, { pays: false }))) return; await w.wait(2500);
     await w.put([-64, Y, -154.6], w.SOUTH, 1500); await w.e.walk(-66.5, -153.8, .3, 12, { flat: true }); await use(w, 'the tar is to be had'); await w.e.walk(-59, -154.9, .5, 12, { flat: true }); await use(w, 'and she takes it');
-    await w.put([-72, Y, -202.6], w.SOUTH, 1500); await w.e.walk(-79.4, -204.9, .6, 12, { flat: true }); await use(w, 'the fish is to be had'); await w.e.walk(-66, -199, .8, 16, { flat: true }); await use(w, 'and the crane hand takes it');
+    await w.put([-78.6, Y, -199.6], w.NORTH, 1500); await w.e.walk(-79.2, -203.4, .5, 12, { flat: true }); await use(w, 'the fish is to be had'); await w.e.walk(-66, -199, .8, 16, { flat: true }); await use(w, 'and the crane hand takes it');
   }],
 ];
