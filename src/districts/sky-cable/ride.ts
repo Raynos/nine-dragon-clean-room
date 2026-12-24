@@ -13,8 +13,8 @@ import { moving, wavers } from './village';
 import { CABIN, END, GATES, LINE, PACE, TOP, YAW } from './where';
 
 const { hx, hz, high, rail, gate: g } = CABIN, H = rail / 2, box = (x: number, y: number, z: number, a: number, b: number, c: number): BoxCol => ({ x, y, z, hx: a, hy: b, hz: c }), smooth = (k: number): number => { const t = Math.max(0, Math.min(1, k)); return t * t * (3 - 2 * t); };
-/** the seats along both sides: x, z from, to; and how high one sits */
-export const SEATS = [[1.4, -2.1, .3], [-1.4, -.3, 2.1]] as const, SEAT = .45;
+/** the seats along both sides: x, z from, to */
+export const SEATS = [[1.4, -2.1, .3], [-1.4, -.3, 2.1]] as const;
 /** how fast at so much of its way (0 to 1), with him in it */
 export const paceAt = (k: number): number => PACE.quick + (PACE.slow - PACE.quick) * smooth((k - .22) / .14) * smooth((.8 - k) / .14);
 /** m from a landing's gate that he is seen waiting there; and an empty cabin that is farther off than he sees well comes from so near */
@@ -25,7 +25,7 @@ export function make(phys: Physics, start = 0): Ride {
     car: {
       boxes: [
         box(0, -.1, 0, hx, .1, hz), ...[-1, 1].flatMap((v) => [box(v * hx, H, 0, .05, H, hz), ...[-1, 1].map((e) => box(v * (hx + g) / 2, H, e * hz, (hx - g) / 2, H, .05))]),
-        ...SEATS.map(([x, a, b]) => box(x, SEAT / 2, (a + b) / 2, .25, SEAT / 2, (b - a) / 2)), /* (its eaves are only to look at: whoever leaps from the rail has room for his head) */ box(0, high + .06, 0, hx - .35, .06, hz + .25),
+        /* (solid as high as the side behind it: from the seat he walked out over that without a leap, with the whole city below) */ ...SEATS.map(([x, a, b]) => box(x, H, (a + b) / 2, .25, H, (b - a) / 2)), /* (its eaves are only to look at: whoever leaps from the rail has room for his head) */ box(0, high + .06, 0, hx - .35, .06, hz + .25),
       ],
       doors: [box(0, H, -hz, g, H, .05), box(0, H, hz, g, H, .05)], hx, hz, slide: .7,
     },

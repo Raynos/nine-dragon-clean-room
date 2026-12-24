@@ -67,3 +67,13 @@ it('hangs nothing of the village\'s upper rows into mission 15\'s way up the cli
   expect(LANTERNS.filter((p) => into(p, .24))).toEqual([]); for (const { at: [x, y, z], long } of LENGTHS) for (let k = 0; k <= long; k++) expect(into([x, y - k, z], .3)).toBe(false); expect(into(FLAG, 1)).toBe(false);
   const s = new Shape(); lanterns(s); expect(s.triangles).toBeLessThan(45_000); expect(moving().reduce((n, m) => n + m.shape.triangles, 0)).toBeLessThan(12_000);
 });
+// (he held W for the arrow while the cabin came in, stepped on to a seat and from there over the side: 24 December 2026. A leap still takes him out, see above)
+it('without a leap nobody gets over the cabin\'s sides, not by the seats either', async () => {
+  const { spec } = rides.rides.find((r) => r.spec.id === 'sky-cable')!, solids = [...spec.car.boxes, ...spec.car.doors].map((b) => ({ ...b, tone: 'floor' as const })), out: string[] = [];
+  for (const dash of [false, true]) for (const [x, z] of [[0, 0], [0, 1.6], [0, -1.6]] as const) for (let a = 0; a < 360; a += 15) {
+    const cab = new Place(await Physics.create(), { solids, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }); cab.phys.step(); cab.phys.refreshQueries();
+    const h = new Climber(cab, { x, y: .1, z }, 0), pad = new CodePad(), r = a * Math.PI / 180, look = { yaw: r + Math.PI, pitch: 0 };
+    for (let n = 0; n * M.tick < 2.5; n++) { pad.now += M.tick; if (n > 10) pad.world(Math.sin(r), Math.cos(r), look); if (dash && n === 14) pad.press('dodge'); h.tick(pad, look); cab.phys.step(); if (h.pos.y < -.5) { out.push(`${dash ? 'a dash' : 'a walk'} from ${x}, ${z} towards ${a} degrees`); break; } }
+  }
+  expect(out).toEqual([]);
+}, 60_000);
