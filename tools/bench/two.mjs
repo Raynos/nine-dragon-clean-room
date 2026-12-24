@@ -7,7 +7,7 @@
 //   --query place=sunny    another view       --rounds 3    pairs (before, after, after, before ...)       --window    in a quiet window
 //   --busy                 only to see whether it works: others go on beside it, so its numbers don't count
 //
-// Two clocks (src/look/stand/open.ts): the processor's time for one picture, and one picture drawn alone until the chip says
+// Two clocks (pages/parts/stage.ts): the processor's time for one picture, and one picture drawn alone until the chip says
 // that it is done, with the processor's share in it. If the two commits lie no further apart than the readings of ONE commit
 // do among themselves, the answer is "too small to see here".
 import { spawn } from 'node:child_process';

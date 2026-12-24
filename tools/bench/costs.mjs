@@ -9,7 +9,7 @@
 //   --window                  in a quiet window                --busy    beside the others' work: only compare its parts
 //
 // A part's cost is the whole picture less the picture without it, each drawn alone until the chip says it is done
-// (src/look/stand/open.ts, alone). Parts share work, so the costs don't add up to the whole. Each cost is given twice: from the
+// (pages/parts/stage.ts, alone). Parts share work, so the costs don't add up to the whole. Each cost is given twice: from the
 // middle picture of 60, and from the one that a tenth are faster than, which other programs on the Mac disturb less.
 //
 // A slower chip: every picture is drawn 2, 3 or 5 times over before it is shown, all passes each time, so this chip has to do
