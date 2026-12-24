@@ -16,5 +16,5 @@ export const card: Card = {
   gone: [{ min: { x: -82, y: LANDS - .05, z: -193 }, max: { x: -81.5, y: LANDS + 1.2, z: -185.68 } }],
   ways: [{ at: { x: BELOW.x, y: BELOW.y, z: BELOW.z }, facing: 0, wide: BELOW.wide, high: 3, over: 4, to: 'coffin-wall' }, { at: { x: ROAD.x, y: ROAD.y, z: ROAD.z }, facing: ROAD.facing, wide: ROAD.wide, high: 3.2, over: 4, to: 'north-road' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(-80.4, LOW, -177.4, 180), foot: spot(-80.2, LOW, -178.6, 180), view: spot(-79, 215, -186.4, 90), head: spot(-81, TOP, -183, -90), 'find 1': spot(-79.1, 232.5, -192, 90) },
-  stops: {},
+  open: true, stops: {},
 };

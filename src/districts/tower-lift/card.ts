@@ -10,7 +10,7 @@ const BOX: Box = { min: { x: -36, y: 3.2, z: -40 }, max: { x: 15.4, y: 176, z: 2
 export const card: Card = {
   ...(STANDS ? { open: true } : { waits: true }), id: 'tower-lift', partOf: 'first-station', number: 13, name: 'First Station', stops: {},
   box: BOX, walk: [BOX, { min: { x: -50.4, y: 62.5, z: -44 }, max: { x: -30, y: 72, z: -30 } }],
-  joins: [{ at: joint(STAIR.from - 360 + 6, 10.7, LOW), to: 'round-hall' }, { at: joint(LOOKS, GANGWAY.to + .6, STREET), to: 'the-well' }], rides: [[FOOT, HEAD]],
+  joins: [{ at: joint(STAIR.from - 360 + 6, 10.7, LOW), to: 'round-hall' }, /* out of the gate and between two houses to the river bank, where the fence is open */ { at: { x: -49.6, y: RIM - .14, z: -32.9 }, to: 'river-bank' }, { at: joint(LOOKS, GANGWAY.to + .6, STREET), to: 'the-well' }], rides: [[FOOT, HEAD]],
   gone: GONE, unpainted: UNPAINTED,
   // (nothing unseen stands over these rails, all the way up the tower: whoever leaps over one falls, and his umbrella opens)
   leaps: [BOX],

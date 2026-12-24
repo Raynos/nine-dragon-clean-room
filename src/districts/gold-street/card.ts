@@ -18,7 +18,7 @@ export const card: Card = {
   // plain counters, slats and cloths at the foot of the walls, where stalls and shops stand now
   gone: [{ min: { x: -148.6, y: Y - .06, z: -193.9 }, max: { x: -143.4, y: HEAD + 4.6, z: -109 } }, { min: { x: -156.4, y: Y - .06, z: -192 }, max: { x: -151.4, y: HEAD + 4.6, z: -109 } }],
   ways: [{ at: { x: ROAD.x, y: ROAD.y, z: ROAD.z }, facing: ROAD.facing, wide: ROAD.wide, high: 3.2, over: 4, to: 'north-road' }, { at: { x: YARDS.x, y: YARDS.y, z: YARDS.z }, facing: YARDS.facing, wide: YARDS.wide, high: 2.6, over: 3, to: 'cliff-stair' }],
-  stops: { stop: 'Gold Street' },
+  open: true, stops: { stop: 'Gold Street' },
   spots: {
     stop: spot(-149.2, -183.4, 0), /** where he gets up after he was beaten */ rise: spot(-149.6, -179, 0), camp: spot(middle(-134), -134, 180), view: spot(-122, -183, 90, HEAD), foot: spot(-123.8, -186.6, 0, LOW), 'stair head': spot(-124, -186, -90, HEAD), alley: spot(-153.4, -118.4, -90),
     'find 1': spot(-123, -190.6, 90, LOW + 9 * 6.25), 'find 2': spot(-162.6, -118.1, 90),

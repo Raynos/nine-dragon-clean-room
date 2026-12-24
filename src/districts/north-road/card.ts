@@ -6,7 +6,7 @@ import { CROSS, GAPS, M, SOUP } from './where';
 
 const spot = spotOf(M), walk = boxes(M, -HALF - .6, HALF + .6, Y - 4, Y + 11), middle = (gap: readonly [number, number], across: number) => ({ x: M.on((gap[0] + gap[1]) / 2, across).at[0], y: Y, z: CROSS.z });
 export const card: Card = {
-  id: 'north-road', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line', stops: {}, box: round(walk, Y - 2, Y + 11), walk, floor: outline(M, HALF + .4),
+  id: 'north-road', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line', open: true, stops: {}, box: round(walk, Y - 2, Y + 11), walk, floor: outline(M, HALF + .4),
   // the city's plates under the paving, and all that is painted on the road
   covers: boxes(M, -HALF - 2.4, HALF + 2.4, Y - 1.1, Y + .03), unpainted: boxes(M, -HALF - 1.2, HALF + 1.2, Y + .05, Y + 9),
   ways: [

@@ -6,7 +6,7 @@ import { M } from './where';
 
 const spot = spotOf(M), walk = boxes(M, -HALF - .6, HALF + .6, Y - 4, Y + 11), end = M.on(M.LONG, 0).at;
 export const card: Card = {
-  id: 'north-road-east', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line', stops: {}, box: round(walk, Y - 2, Y + 11), walk, floor: outline(M, HALF + .4),
+  id: 'north-road-east', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line', open: true, stops: {}, box: round(walk, Y - 2, Y + 11), walk, floor: outline(M, HALF + .4),
   // the city's plates under the paving, and all that is painted on the road
   covers: boxes(M, -HALF - 2.4, HALF + 2.4, Y - 1.1, Y + .03, 0, M.LONG - 3), unpainted: boxes(M, -HALF - 1.2, HALF + 1.2, Y + .05, Y + 9),
   ways: [{ at: { x: end[0], y: Y, z: end[2] }, facing: Math.atan2(-1.3, 7.3), wide: 8.4, high: 4, over: 4, to: 'hum-stair' }], joins: [{ at: { x: 87.9, y: Y, z: -206 }, to: 'north-dam' }],

@@ -11,7 +11,7 @@ export const people: People = {
   stands: [
     one('lends', -30.1, 54.8, 100, 'sell', { name: 'Lantern Ho', voice: 'porter', lamp: true }), one('takes-back', 95, 51, 70, 'calls', { name: 'Old Mrs Ho', voice: 'granny', lamp: true }),
     one('wicks', ...keeps(0), 'sell', { role: 'vendor', voice: 'tiles' }), one('soup', ...keeps(1), 'calls', { role: 'vendor', voice: 'skewer' }), one('boots', ...keeps(2), 'sell', { role: 'vendor', voice: 'bun' }), one('batteries', ...keeps(3), 'sell', { role: 'vendor', voice: 'shop' }),
-    one('buys-1', ...buys(0), 'haggles', { role: 'customer' }), one('buys-2', ...buys(1), 'cup', { role: 'customer', lamp: true }), one('buys-3', ...buys(2, 1), 'over', { role: 'customer' }), one('borrows', -28.2, 54.4, -90, 'points', { voice: 'shop' }),
+    one('buys-1', ...buys(0), 'haggles', { role: 'customer' }), one('buys-2', ...buys(1), 'cup', { role: 'customer', lamp: true }), one('buys-3', ...buys(2, 1), 'over', { role: 'customer' }), one('borrows', -28.5, 55.8, -120, 'points', { voice: 'shop' }),
     one('tea', ...atWall(24, .45), 24, 'sell', { role: 'vendor', voice: 'granny' }), one('tells', ...atWall(24, 2.4), 204, 'tells', { voice: 'porter' }), one('gives-back', 96.6, 52.4, 230, 'over', { role: 'customer', lamp: true }), one('looks-up', -13, 61.4, 170, 'points', { child: true }),
   ],
   rounds: [
