@@ -33,7 +33,7 @@ export const GIFT_STANDS: Solid = block(PLAN.gift.x - 0.7, PLAN.gift.x + 0.14, 0
 export const GIFTS = ['door', 'kang', 'nothing'] as const;
 
 /** the gold band he puts on everything */
-function band(long = 1.7): THREE.Mesh {
+export function band(long = 1.7): THREE.Mesh {
   const b = board(long, 0.17, 420, (g, W, H) => {
     const s = g.createLinearGradient(0, 0, 0, H); s.addColorStop(0, '#f0cf7a'); s.addColorStop(0.5, '#c8962f'); s.addColorStop(1, '#8a5f17'); g.fillStyle = s; g.fillRect(0, 0, W, H);
     g.fillStyle = '#5a0f0c'; g.font = `700 ${Math.round(H * 0.56)}px Georgia, "Times New Roman", serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('LOVE FROM UNCLE SHING', W / 2, H * 0.54, W * 0.94);
