@@ -13,11 +13,13 @@ async function goes(w, what, way, quiet = false) {
 }
 /** (healed before each gang, as somebody is who eats first) */
 const beats = async (w, den, men) => { await heals(w); return w.gang(den, await now(w), TURN, { men, pays: false }); };
+/** the contract of that gang has paid by itself, once its men lie there */
+const pays = async (w, id) => { const paid = () => w.p.evaluate((job) => job in (window.one?.visit?.file?.hero?.live?.get('jobs')?.paid ?? {}), id); let yes = await paid(); for (let i = 0; i < 24 && !yes; i++) { await w.wait(250); yes = await paid(); } return w.check(`the contract ${id} is paid`, yes, JSON.stringify(await w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.on ?? null))); };
 const STAIR = [[0, -14.7, 8], [0, -13.9, 8], [0, -9.4, 4], [0, -4, 0]], FLOW = [[21.7, 57.6, -.6], [21.7, 51.6, -.6], [19.2, 51.5, 0]], FLOW_2 = [[21.7, 50.4, -.6], [21.7, 44.4, -.6], [19.2, 43.1, 0]], FLOW_3 = [[21.7, 42, -.6], [21.7, 37, 0], [21.7, 32.6, .2]];
 /** the way in legs: [name, where it begins, what is played]. All in one go first; if one doesn't hold, those after it are played each by itself, so that one run shows every fault */
 const LEGS = [
   ['down', [0, 8.05, -14.7], async (w) => (await goes(w, 'past the hatch along the street, and back to it', [[2.4, -14.7, 8], [-2.6, -14.7, 8], [0, -14.7, 8]])) && await goes(w, 'down the stair', STAIR.slice(1))],
-  ['drain', [0, .05, -2], async (w) => (await goes(w, 'into the main drain', [[3.6, 0, 0], [3.6, 6, 0]])) && (await beats(w, 'drains.front', 3)) && (await goes(w, 'on along the east walkway', [[0, 20, -.6], [3.6, 21.5, 0]])) && await beats(w, 'drains.middle', 3)],
+  ['drain', [0, .05, -2], async (w) => (await goes(w, 'into the main drain', [[3.6, 0, 0], [3.6, 6, 0]])) && (await beats(w, 'drains.front', 3)) && (await pays(w, 'drains.front')) && (await goes(w, 'on along the east walkway', [[0, 20, -.6], [3.6, 21.5, 0]])) && (await beats(w, 'drains.middle', 3)) && await pays(w, 'drains.middle')],
   ['sluice', [3.6, .05, 21.5], async (w) => await goes(w, 'to the sluice and through its door', [[0, 23, -.6], [-3.6, 24, 0], [-3.6, 38, 0], [0, 39, 0], [3.5, 40, 0], [3.5, 43, 0], [3.5, 46.6, 0]])],
   ['cistern', [3.5, .05, 46.6], async (w) => (await beats(w, 'drains.pool', 4)) && await goes(w, 'round the cistern', [[14.4, 47, 0], [14.4, 58.5, 0], [17.4, 58.5, 0]])],
   // (from niche to niche between two waters: whoever comes too late is washed down, and tries again)
@@ -35,13 +37,13 @@ const LEGS = [
     await w.until(async () => !(await master()).lies, 40); await w.wait(3000); w.say('   he comes to at', JSON.stringify(await here(w)), JSON.stringify(await master())); await w.put(city(21.7, .25, 32.6), TURN + Math.PI, 1500);
     await w.until((q) => q.men, 20, 'drains.chief'); const v = await master(); return w.check('the Master is there again, whole', v.hp > 0 && v.hp === v.most, JSON.stringify(v)) & w.check('and his gate is still shut', await shut()) ? true : false;
   }],
-  ['chief', [21.7, .25, 32.6], async (w) => { if (!(await beats(w, 'drains.chief', 1))) return false; w.say('   it says:', await w.words()); await w.wait(5000); return goes(w, 'through his gate', [[23, 16, -.6], [15.6, 14.4, -.6], [13, 12.1, .2], [10.4, 12.1, 0], [8.5, 12, 0]]); }],
+  ['chief', [21.7, .25, 32.6], async (w) => { if (!(await beats(w, 'drains.chief', 1)) || !(await pays(w, 'drains.sluice'))) return false; w.say('   it says:', await w.words()); await w.wait(5000); return goes(w, 'through his gate', [[23, 16, -.6], [15.6, 14.4, -.6], [13, 12.1, .2], [10.4, 12.1, 0], [8.5, 12, 0]]); }],
   ['out', [8.5, .05, 12], async (w) => { if (!(await goes(w, 'to the chest', [[8.6, 13.4, 0]]))) return false; await w.find(await now(w), TURN, "crew's chest"); return (await goes(w, 'by the short way to the foot of the stair', [[8.5, 11, 0], [8.5, 0, 0], [6.5, -1.4, 0], [3, -1.4, 0], [0, -3.5, 0]])) && goes(w, 'and up into the street', [[0, -9.4, 4], [0, -13.9, 8], [0, -14.7, 8]]); }],
 ];
 let held = 0; const HALL_GATE = [11.75, 12.1];
 export default [
   ['run', 560, async (w) => {
-    if (!(await w.arrives('black-streets/stop'))) return; await w.put(city(...LEGS[0][1]), w.NORTH, 2500); await w.p.evaluate(() => { window.same = window.one.game; });
+    if (!(await w.arrives('black-streets/stop'))) return; await w.put(city(...LEGS[0][1]), w.NORTH, 2500); /* (two contracts done elsewhere: the first one down here has to be the first gang's all the same) */ await w.p.evaluate(() => { window.same = window.one.game; const j = window.one.visit.file.hero.live.get('jobs'); if (j) j.done = 2; });
     for (const [name, , plays] of LEGS) { w.say(`-- ${name}`); if (!(await plays(w))) return; held++; } w.check('without a load', await w.p.evaluate(() => window.same === window.one.game));
   }],
   ...LEGS.slice(1).map(([name, at, plays], i) => [name, 260, async (w) => { if (i + 1 <= held) { w.say('   held in the run'); return; } await w.arrives('black-streets/stop'); await w.put(city(...at), TURN, 2500); await plays(w); }]),
