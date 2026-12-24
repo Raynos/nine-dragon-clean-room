@@ -10,7 +10,7 @@ import { GOLD, KERB, RED, STONE, WARM, post } from '../quarter';
 import { drop } from '../station-road/drop';
 import { ARCHES, HALL, MADE, MOUTH, REST, SQUARE, Y, face, rim } from './where';
 
-const LOG: Paint = { scan: 'wood-dark', tint: [1.7, 1.3, .98], wet: .3, grime: .5 }, BOARD: Paint = { scan: 'wood-planks', tint: [1.35, 1.05, .8], wet: .2, grime: .55 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .55, .5], wet: .5, grime: .6 }, GLOW: Paint = { scan: 'plain', tint: [1, .72, .45], glow: .8, wet: 0, grime: 0 };
+export const LOG: Paint = { scan: 'wood-dark', tint: [1.7, 1.3, .98], wet: .3, grime: .5 }, BOARD: Paint = { scan: 'wood-planks', tint: [1.35, 1.05, .8], wet: .2, grime: .55 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .55, .5], wet: .5, grime: .6 }, GLOW: Paint = { scan: 'plain', tint: [1, .72, .45], glow: .8, wet: 0, grime: 0 };
 /** the lookout: its middle, half its width, its floor */ export const LOOKOUT = { x: -86.15, z: -161.4, half: 1.15, y: Y + 4.3 } as const;
 const { x: LX, z: LZ, half: H, y: TOP } = LOOKOUT;
 /** its railing on three sides: he comes up on the fourth, from the square */
@@ -24,7 +24,7 @@ function lookout({ walls: s }: Block): void {
   s.box([LX + H - .1, TOP - .1, LZ - .08], [LX + H + .06, TOP + 2.5, LZ + .08], LOG, { bevel: .02 }); s.tube([[LX + H, TOP + 2.4, LZ], [LX + H + 1.5, TOP + 2.75, LZ]], .06, LOG, 7, true); s.tube([[LX + H + 1.4, TOP + 2.7, LZ], [LX + H + 1.4, TOP + 1.2, LZ]], .012, IRON, 4);
   bulb({ walls: s } as Block, LX, TOP - .35, LZ, 26, 8);
 }
-function bulb({ walls: s }: Pick<Block, 'walls'>, x: number, y: number, z: number, power: number, reach: number): void { s.tube([[x, y + .18, z], [x, y, z]], .008, IRON, 4); s.tube([[x, y + .03, z], [x, y - .05, z]], .11, IRON, 10); s.box([x - .04, y - .13, z - .04], [x + .04, y - .05, z + .04], GLOW, { bevel: .03 }); s.lamp({ at: [x, y - .3, z], colour: WARM, power, reach, kind: 'lamp' }); }
+export function bulb({ walls: s }: Pick<Block, 'walls'>, x: number, y: number, z: number, power: number, reach: number): void { s.tube([[x, y + .18, z], [x, y, z]], .008, IRON, 4); s.tube([[x, y + .03, z], [x, y - .05, z]], .11, IRON, 10); s.box([x - .04, y - .13, z - .04], [x + .04, y - .05, z + .04], GLOW, { bevel: .03 }); s.lamp({ at: [x, y - .3, z], colour: WARM, power, reach, kind: 'lamp' }); }
 
 /** The hall: boards on its walls and under its ceiling, three lamps over the benches, and the gate with the makers' board */
 function makers(b: Block): void {
