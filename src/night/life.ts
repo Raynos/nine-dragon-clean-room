@@ -74,6 +74,12 @@ export const LIONS = { x: -1, z: 63.4, r: 1.8, ring: 3.3, pace: 1.15, count: 2, 
 export const KITCHEN = { x: -35, z: 64.6, hx: 2.3, hz: 0.5 } as const;
 /** benches at the northern railing, and the telescopes between them */
 export const VIEWS = { benches: [[-12.6, -10.2], [6.6, 9]], z: 57.2, glasses: [[-5.6, 56.95], [3.4, 56.95]] } as const;
+/** the wall of lanterns at the square's eastern end, on a frame of bamboo along the railing: it looks west down the whole lane */
+export const LANTERNS = { x: 58.9, z0: 67.2, z1: 74.8, high: 3.9 } as const;
+/** the dyers' cloths at its western end, over the railing */
+export const CLOTHS = { x: -49.3, z0: 62.7, z1: 81.9, low: 1.35, high: 11.6 } as const;
+/** the shadow play in the corner by the kitchens' street: its screen */
+export const PLAY = { x: 32.4, z: 81.2 } as const;
 const KID = { child: true as const, pose: 'points' as const }, N = Math.PI;
 /** all others who are out on the square */
 export const OUTSIDE: readonly Stays[] = [
@@ -85,12 +91,18 @@ export const OUTSIDE: readonly Stays[] = [
   { x: 10, z: 78.4, face: N, pose: 'calls', robe: 'jade' }, { ...KID, x: 9, z: 76.2, face: 0.2 }, { ...KID, x: 10.9, z: 76, face: -0.2, pose: 'laughs' }, { x: 12, z: 76.1, face: -0.5, pose: 'hip', many: true }, { x: -10.5, z: 78.2, face: N, pose: 'tells', robe: 'red' }, { ...KID, x: -11, z: 76.2, face: 0.1, pose: 'over' }, { ...KID, x: -9.9, z: 76.1, face: -0.2 },
   // at the view: they sit, lean on the railing, look through the glass
   { x: -11.9, z: VIEWS.z, face: N, seat: 0.46, pose: 'chats', many: true }, { x: -11, z: VIEWS.z, face: N, seat: 0.46, pose: 'hears', many: true }, { x: 8.2, z: VIEWS.z, face: N, seat: 0.46, pose: 'phone', holds: ['phone'], many: true }, { x: -2.6, z: 56.82, face: N, pose: 'rail' }, { x: -1.7, z: 56.82, face: N + 0.2, pose: 'rail', many: true }, { x: 3.4, z: 57.5, face: N, pose: 'over' }, { x: 53.6, z: 65.82, face: N, pose: 'rail', many: true },
+  // before the wall of lanterns at the eastern end: who sells them, a mother with two children, and two who can't choose
+  { x: 57.6, z: 74.4, face: -2.2, pose: 'calls', robe: 'red' }, { x: 56.7, z: 69.4, face: N / 2, pose: 'hip', robe: 'jade' }, { ...KID, x: 57.3, z: 70.1, face: N / 2 }, { ...KID, x: 57.2, z: 68.6, face: 1.3, pose: 'laughs' }, { x: 56.4, z: 73, face: 1.7, pose: 'points', many: true }, { x: 55.9, z: 72.4, face: 1.4, pose: 'fold', many: true },
+  // before the shadow play
+  ...[[-1.5, 2.2], [-0.8, 1.9], [0, 2.1], [0.75, 1.85], [-0.4, 2.8]].map(([dx, dz], i): Stays => ({ ...KID, x: PLAY.x + dx!, z: PLAY.z - dz!, face: -dx! * 0.35, pose: pick(['laughs', 'points', 'hip', 'laughs', 'points'] as const, i) })), ...[[-1.7, 3.3], [0.5, 3.3], [1.2, 3]].map(([dx, dz], i): Stays => ({ x: PLAY.x + dx!, z: PLAY.z - dz!, face: -dx! * 0.3, pose: pick(['fold', 'behind', 'hip'] as const, i), many: true })),
   // on the bench round the tree
   ...[20, 75, 170, 245, 300].map((deg, i): Stays => ({ x: TREE.x + Math.sin(deg * D) * (TREE.r - 0.26), z: TREE.z + Math.cos(deg * D) * (TREE.r - 0.26), face: deg * D, seat: 0.46, pose: pick(['chats', 'hears', 'phone', 'bowl', 'fan'] as const, i), holds: pick([[], [], ['phone'], ['bowl'], ['fan']] as const, i), many: true })),
 ];
 
 /** A stream: people one after another along a ring, there on one side of the lane and back on the other */
-export interface Stream { readonly ring: readonly (readonly [number, number])[]; readonly count: number }
+export interface Stream { readonly ring: readonly (readonly [number, number])[]; readonly count: number; /** porters behind loaded carts, slowly, and everybody makes way for them */ readonly carts?: true }
+/** the middle of a cart is so far before whoever pushes it (m), and others keep so far from there */
+export const CART = { ahead: 1.75, room: 1.5 } as const;
 export const STREAMS: readonly Stream[] = [
   // the street along the gorge, all its length
   { ring: [[-24.9, 71.6], [-24.9, 139.6], [-22.4, 139.6], [-22.4, 71.6]], count: 16 },
@@ -104,16 +116,18 @@ export const STREAMS: readonly Stream[] = [
   { ring: [[26.6, 78], [26.6, 92], [27, 124], [24, 124], [24, 92], [24.6, 78]], count: 11 },
   // over the square from end to end, and the long way round by its stalls
   { ring: [[-46, 67.6], [-42, 69.6], [-28, 69.6], [-17.6, 69], [-7, 69.2], [5, 69.2], [16, 71.8], [18, 75.6], [27.6, 77], [30, 72], [36, 69.6], [50, 69.4], [50, 71.4], [36, 71.6], [26, 68.4], [17.8, 71], [4, 71.2], [-17, 71], [-30, 71], [-46, 70.4]], count: 12 },
-  { ring: [[-44, 69.2], [14, 69.4], [18, 70], [22, 70.2], [28, 71.6], [50, 70.2], [56, 71.8], [50, 72.2], [34, 72.4], [30, 74.4], [21, 78.2], [12, 73.2], [-31, 72.8], [-44, 72.4]], count: 18 },
+  { ring: [[-44, 69.2], [14, 69.4], [18, 70], [22, 70.2], [28, 71.6], [50, 70.2], [54.6, 71], [50, 72.2], [34, 72.4], [30, 74.4], [21, 78.2], [12, 73.2], [-31, 72.8], [-44, 72.4]], count: 18 },
   // round the lions' ring, along the view
   { ring: [[-6.4, 58.6], [4.6, 58.6], [5, 68], [2.8, 76], [-3.8, 76], [-6.8, 68]], count: 7 },
+  // carts for the stalls: in along the open lane, round the tree and back
+  { ring: [[-43, 73.4], [-30, 73.2], [-8, 73.2], [6, 73.4], [13.4, 74], [18, 75.7], [22, 77.4], [27, 77], [30.6, 73.4], [30, 70], [26, 69.8], [16.4, 69.9], [6, 69.9], [-8, 69.9], [-30, 69.9], [-42.6, 70.2], [-44.8, 71.6]], count: 2, carts: true },
   // from the kitchens to the gorge
   { ring: [[22, 104.9], [22, 103], [13.4, 104.1], [9.8, 104.35], [1, 105.4], [-5, 104.2], [-20, 103.8], [-20, 105], [-7.8, 106.3], [1, 106.8], [9.8, 106.6], [13, 105.9]], count: 8 },
 ];
 const LOADS: readonly (readonly [Pose | null, readonly Thing[]])[] = [[null, ['bag']], [null, []], ['sack', ['sack']], [null, ['pack']], [null, []], ['crate', ['crate']], [null, []], ['pole', ['pole']], [null, ['bag']], [null, []]];
 /** everybody in the streams: his way, where on it he begins, and what he carries */
-export const FLOWS: readonly { readonly way: Way; readonly start: number; readonly pose: Pose | null; readonly holds: readonly Thing[] }[] = STREAMS.flatMap(({ ring, count }, n) => {
+export const FLOWS: readonly { readonly way: Way; readonly start: number; readonly pose: Pose | null; readonly holds: readonly Thing[] }[] = STREAMS.flatMap(({ ring, count, carts }, n) => {
   // (a stop every four metres or so, so that they begin spread out; each a little beside the one before him)
   const line = ring.flatMap(([x, z], i) => { const [a, b] = ring[(i + 1) % ring.length]!, k = Math.max(1, Math.round(Math.hypot(a - x, b - z) / 4)); return Array.from({ length: k }, (_, j) => [x + (a - x) * j / k, z + (b - z) * j / k] as const); });
-  return Array.from({ length: count }, (_, i) => { const off = ((i * 7 + n) % 5 - 2) * 0.16, [pose, holds] = pick(LOADS, i * 3 + n); return { way: { stops: line.map(([x, z]) => [x + off, z + off] as const), ring: true, pace: 0.95 + ((i * 5 + n) % 7) * 0.06 }, start: Math.floor(i * line.length / count), pose, holds }; });
+  return Array.from({ length: count }, (_, i) => { const off = ((i * 7 + n) % 5 - 2) * 0.16, [pose, holds] = carts ? ['cart', ['cart']] as const : pick(LOADS, i * 3 + n); return { way: { stops: line.map(([x, z]) => [x + off, z + off] as const), ring: true, pace: carts ? 0.72 : 0.95 + ((i * 5 + n) % 7) * 0.06 }, start: Math.floor(i * line.length / count), pose, holds }; });
 });

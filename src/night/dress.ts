@@ -41,7 +41,7 @@ export const SHOWS: readonly { name: NightMarketName; at: V3; turn: number; pain
   { name: 'sand-pail', at: [15.2, 0, 11.4], turn: 180 }, { name: 'sand-pail', at: [15.6, 0, 11.42], turn: 160 },
   { name: 'mask-cabinet', at: [17.9, 0, 8.5], turn: 0, solid: [0.66, 2.1, 0.17] }, { name: 'masks', at: [17.9, 0.225, 8.5], turn: 0 }, { name: 'shadow-screen', at: [18.2, 0, 11.45], turn: 180, solid: [1.04, 1.8, 0.2] }, { name: 'bird-cages', at: [20.6, 0, 11.25], turn: 180, solid: [0.47, 1.6, 0.38] },
   // on the square in the north: another kite seller, goldfish, a rack of lanterns
-  { name: 'kite-stall', at: [13.5, 0, -11.6], turn: 180, solid: [1.3, 2, 0.4] }, { name: 'goldfish', at: [-7, 0, -11.8], turn: 180, solid: [0.7, 1.5, 0.38] }, { name: 'lantern-rack', at: [4.6, 0, -11.2], turn: 180, solid: [0.7, 2, 0.24] },
+  { name: 'kite-stall', at: [13.5, 0, -11.6], turn: 180, solid: [1.3, 2, 0.4] }, { name: 'goldfish', at: [-7, 0, -11.8], turn: 180, solid: [0.7, 1.5, 0.38] }, { name: 'lantern-rack', at: [4.6, 0, -11.2], turn: 180, solid: [0.7, 2, 0.24] }, { name: 'shadow-screen', at: [35.9, 0, -7.8], turn: 180, solid: [1.04, 1.8, 0.2] },
   { name: 'snack-lantern', at: [-0.6, 2.2, 13.1], turn: 0 }, { name: 'snack-lantern', at: [5.4, 2.2, 13.1], turn: 0 }, { name: 'lantern-rack', at: [-1.2, 0, 13.4], turn: 0, solid: [0.7, 2, 0.24] },
 ];
 /** the trader's table, seen from the aisle: x along it to his left, z towards the buyer from its back */

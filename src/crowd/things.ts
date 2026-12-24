@@ -7,7 +7,7 @@ import { fruit, greens } from './produce';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod', 'ice', 'block', 'half', 'chips', 'lion'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod', 'ice', 'block', 'half', 'chips', 'lion', 'cart'] as const;
 export type Thing = (typeof THINGS)[number];
 export const onHead = (t: Thing): boolean => t === 'cut hat' || t === 'helmet';
 
@@ -47,6 +47,22 @@ function lion(): Bit[] {
   const top = (z: number): number => 1.72 - 0.34 * Math.min(1, Math.max(0, (0.3 - z) / 1.6)), N = 8, at = (z: number, k: number): number[] => { const a = (k / N * 2 - 1) * 1.72; return [Math.sin(a) * 0.37, top(z) - 0.42 + Math.cos(a) * 0.42 - (Math.abs(a) > 1.4 ? 0.12 : 0), z]; };
   for (let j = 0; j < 7; j++) { const z0 = 0.3 - j * 0.3, z1 = z0 - 0.3, pos: number[] = []; for (let k = 0; k < N; k++) pos.push(...at(z0, k), ...at(z0, k + 1), ...at(z1, k), ...at(z0, k + 1), ...at(z1, k + 1), ...at(z1, k)); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); out.push(j % 2 ? { g, c: GILT, rough: 0.5 } : { g, c: [1, 1, 1], own: 1, rough: 0.7 }); for (const k of [0, N]) for (const z of [z0 - 0.08, z0 - 0.22]) { const [x, y] = at(z, k); out.push({ g: tuft(x!, y! + 0.02, z, Math.sign(x!) * 0.2, -1, 0, 0.2, 0.06), c: FUR, rough: 0.95 }); } }
   out.push({ g: tuft(0, 1.34, -1.78, 0, 1, -0.9, 0.46, 0.1), c: FUR, rough: 0.95 }); return out;
+}
+/** A porter's cart, loaded for the market: its bar before whoever pushes it (pose `push`), its front 2.7 m ahead of the ground between his feet, a paper lantern on a cane over it */
+function cart(): Bit[] {
+  const PLANK = [hex(0x8a6238), hex(0x6f4c2b), hex(0x94703f)], out: Bit[] = [], box = (x: number, y: number, z: number, at: readonly [number, number, number]): THREE.BufferGeometry => new THREE.BoxGeometry(x, y, z).translate(...at);
+  for (let i = 0; i < 6; i++) out.push({ g: box(0.155, 0.045, 1.72, [-0.42 + i * 0.168, 0.66, 1.8]), c: PLANK[i % 3]! });
+  for (const e of [-1, 1]) {
+    out.push({ g: rod(0.026, e * 0.4, 0.62, 2.6, e * 0.38, 0.95, 0.62, 6), c: BAR }, { g: new THREE.TorusGeometry(0.4, 0.034, 6, 22).rotateY(Math.PI / 2).translate(e * 0.57, 0.434, 1.75), c: BAR }, { g: new THREE.CylinderGeometry(0.07, 0.07, 0.12, 10).rotateZ(Math.PI / 2).translate(e * 0.57, 0.434, 1.75), c: IRON });
+    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4, c = Math.cos(a) * 0.38, d = Math.sin(a) * 0.38; out.push({ g: rod(0.015, e * 0.57, 0.434 - c, 1.75 - d, e * 0.57, 0.434 + c, 1.75 + d, 4), c: PLANK[1]! }); }
+    out.push({ g: box(0.03, 0.16, 1.72, [e * 0.51, 0.76, 1.8]), c: PLANK[2]! });
+  }
+  out.push({ g: rod(0.024, -0.42, 0.95, 0.62, 0.42, 0.95, 0.62, 6), c: BAR }, { g: rod(0.02, -0.57, 0.434, 1.75, 0.57, 0.434, 1.75, 6), c: IRON });
+  // sacks behind, baskets of greens and oranges before them
+  out.push({ g: sack(0.23, 0.17, 0.3).translate(-0.24, 0.86, 1.3), c: hex(0xb8a27a), rough: 0.95 }, { g: sack(0.23, 0.17, 0.3).translate(0.25, 0.86, 1.32), c: hex(0xa48c62), rough: 0.95 }, { g: sack(0.24, 0.16, 0.29).translate(0.02, 1.15, 1.31), c: hex(0xc4b088), rough: 0.95 });
+  for (const [x, z, what] of [[-0.25, 1.88, 0], [0.25, 1.9, 1], [-0.24, 2.38, 1], [0.25, 2.38, 0]] as const) out.push({ g: new THREE.CylinderGeometry(0.225, 0.17, 0.26, 14, 1).translate(x, 0.815, z), c: hex(0xa07a44) }, ...(what ? laid(fruit('orange', 7, 0.21, 0.045, 2), x, 0.97, z) : [[0, 0], [0.12, 0.03], [-0.05, 0.12], [-0.12, -0.04], [0.04, -0.12]].flatMap(([a, b], i) => laid(greens(i + 21, 0.13), x + a!, i ? 0.95 : 0.99, z + b!, 0.8))));
+  out.push({ g: rod(0.014, 0.5, 0.7, 2.6, 0.5, 1.95, 2.72, 5), c: POLE }, { g: rod(0.004, 0.5, 1.95, 2.72, 0.5, 1.84, 2.78, 3), c: IRON }, { g: new THREE.SphereGeometry(0.15, 14, 9).scale(1, 0.95, 1).translate(0.5, 1.7, 2.78), c: hex(0xff7a30), glow: 0.9 });
+  return out;
 }
 /** a full soft bag: a ball pressed towards a box */
 function sack(x: number, y: number, z: number): THREE.BufferGeometry {
@@ -132,7 +148,7 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   block: () => [...jagged(0.46, 0.3, 0.3, 0, 1.35), ...bits(9, 1.35, 0.42)],
   half: () => [...jagged(0.24, 0.2, 0.26, 0, 1.35), ...bits(22, 1.35, 0.5)],
   chips: () => [{ g: new THREE.CylinderGeometry(0.2, 0.165, 0.17, 16, 1, true).translate(0, 0.085, 0), c: hex(0x7c5836) }, { g: new THREE.TorusGeometry(0.196, 0.009, 5, 18).rotateX(Math.PI / 2).translate(0, 0.13, 0), c: IRON, rough: 0.5 }, { g: new THREE.CircleGeometry(0.17, 16).rotateX(-Math.PI / 2).translate(0, 0.03, 0), c: hex(0x3a2a1a) }, ...bits(26, 0, 0.15, 0.15)],
-  lion,
+  lion, cart,
   pack: () => [{ g: sack(0.145, 0.19, 0.085).translate(0, -0.05, -0.05), c: [1, 1, 1], own: 1 }, { g: sack(0.1, 0.075, 0.035).translate(0, -0.12, -0.13), c: HIDE }, { g: sack(0.13, 0.05, 0.07).translate(0, 0.11, -0.06), c: HIDE }],
 };
 
@@ -223,7 +239,7 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
     case 'sword': p.copy(w('hips', 0, 0.98, 0)); p.x += 0.19 * k; p.y += 0.03; p.z += 0.02; q.setFromEuler(_e.set(-0.98, 0.1, 0)); return;
     case 'crate': case 'ice': case 'chips': p.copy(w('handL', 0.2, 0.93, 0.3)); if (d) p.add(d.wp[d.rig.id.handR]).multiplyScalar(0.5); else p.x = 0; p.y += 0.01; p.z += 0.07; return;
     case 'rod': { const to = _far.copy(w('handL', 0.03, 0.86, 0.52)); if (d) to.addScaledVector(along('L'), 0.07); p.copy(w('handR', -0.17, 1.05, 0.1)); if (d) p.addScaledVector(along('R'), 0.07); q.setFromUnitVectors(Z, to.sub(p).normalize()); return; }
-    case 'tub': case 'stand': case 'block': case 'half': case 'lion': p.set(0, 0, 0); return;
+    case 'tub': case 'stand': case 'block': case 'half': case 'lion': case 'cart': p.set(0, 0, 0); return;
     // (as high over the head's joint as the street's own hats: hero/garments.ts, hat)
     case 'cut hat': case 'helmet': {
       if (!d) { p.set(0, tall + 0.09, 0.01); return; }

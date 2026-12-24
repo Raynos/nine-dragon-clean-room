@@ -21,7 +21,7 @@ import type { StreetVoiceId } from '../town/lines';
 import { partsOf } from '../yard/parts';
 import { street } from '../zone/people';
 import { IceRound, ROUND } from './ice-round';
-import { AUDIENCE, BUYERS, DANCE, DINERS, FLOWS, LIONS, LOOKERS, MIDDLE, OUTSIDE, PLAYERS, ROUND as STAGE, SELLERS, SINGERS, type Robe, type Stays } from './life';
+import { AUDIENCE, BUYERS, CART, DANCE, DINERS, FLOWS, LIONS, LOOKERS, MIDDLE, OUTSIDE, PLAYERS, ROUND as STAGE, SELLERS, SINGERS, type Robe, type Stays } from './life';
 import { Walker, type Body, type Way } from './walk';
 
 const VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'shop', 'skewer', 'porter'], S = 0, N = Math.PI, E = Math.PI / 2, W = -Math.PI / 2;
@@ -96,6 +96,7 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   /** the fishmonger, before his counter */ const fish = STAND.findIndex((q) => q.x === 0.35 && q.z === 5.9), ID = 'ice-round', round = new IceRound(goes, (what, q) => { game.sound(what === 'bell' ? 'bell' : 'clack', { x: at.x + q.x, y: at.y + 1.1, z: at.z + q.z }); });
   /** other things may happen in the city again (nobody ticks a crowd that sleeps, so it must not keep the street to itself) */ const frees = (): void => { if (street.event === ID) street.event = null; };
   for (const [x, z, wears] of LIGHT) { const i = STAND.findIndex((q) => q.x === x && q.z === z); if (i >= 0) stand[i].wears = wears; } for (const [i, wears] of Object.entries(LIGHT_WALKS)) walk[Number(i)].wears = wears;
+  /** those among them who push a cart */ const carts = FLOWS.flatMap(({ pose }, i) => (pose === 'cart' ? [i] : []));
   let clock = 0, turn = 0; const NEAR: Walker[][] = roams.map(() => []);
   /** who walks close to this one: looked up anew for a twelfth of them in each frame */
   const near = (i: number): Walker[] => { if ((i + turn) % 12 === 0) { const g = roams[i]!, l = NEAR[i]!; l.length = 0; for (const o of roams) if (o !== g && Math.abs(o.x - g.x) < 2.5 && Math.abs(o.z - g.z) < 2.5) l.push(o); } return NEAR[i]!; };
@@ -108,7 +109,9 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
     const off = Math.hypot(pos.x - eye.x, pos.z - eye.z) || 1; for (const d of AHEAD) lens.push({ x: him.x + (pos.x - eye.x) / off * d, z: him.z + (pos.z - eye.z) / off * d, room: 0.95 });
     now.forEach((g, i) => { g.tick(dt, others, him, round.stays(i) ? [] : lens); const p = walk[i]; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; const goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.doing = goesOn ? 'walk' : 'stand'; p.holds = WAYS[i].holds ?? []; p.pose = goesOn ? (p.holds.includes('pack') ? 'strap' : p.holds.includes('bag') ? 'bag' : null) : WAYS[i].rests ?? 'fold'; const d = round.does(i, goesOn); if (d) { p.pose = d.pose; p.holds = d.holds; } });
     // (forty and more of them: each keeps off those of its own stretch only, a few of whom think in each frame)
-    if (!crowd.few) roams.forEach((g, i) => { g.tick(dt, near(i), him, lens); const p = roam[i], goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; p.doing = goesOn ? 'walk' : 'stand'; p.pose = FLOWS[i].pose; });
+    // (a cart is long: others keep off its middle, and it stops with its front before him)
+    const loads = carts.map((i): Body => ({ x: roams[i]!.x + Math.sin(roams[i]!.facing) * CART.ahead, z: roams[i]!.z + Math.cos(roams[i]!.facing) * CART.ahead, room: CART.room })), before = [...lens, ...loads];
+    if (!crowd.few) roams.forEach((g, i) => { const own = carts.indexOf(i); if (own < 0) g.tick(dt, near(i), him, before); else g.tick(dt, [], { x: him.x - Math.sin(g.facing) * CART.ahead, z: him.z - Math.cos(g.facing) * CART.ahead }, loads.filter((_, k) => k !== own)); const p = roam[i], goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; p.doing = goesOn ? 'walk' : 'stand'; p.pose = FLOWS[i].pose; });
     dance.forEach((p, i) => { const a = clock * DANCE.pace / DANCE.r + i / DANCE.count * Math.PI * 2, r = DANCE.r + Math.sin(clock * 1.3 + i * Math.PI) * 0.16, c = Math.cos(a), d = Math.sin(a); p.pos.x = at.x + MIDDLE.x - by.x + d * r; p.pos.z = at.z + MIDDLE.z - by.z + c * r; p.vel.x = c * DANCE.pace; p.vel.z = -d * DANCE.pace; p.facing = Math.atan2(c, -d) + Math.sin(clock * 0.9 + i) * 0.5; });
     // (each goes round behind the other, in and out, now and then with a leap; the second follows the first)
     for (let i = 0; i < LIONS.count; i++) {

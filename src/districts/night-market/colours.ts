@@ -28,10 +28,15 @@ const LYING: readonly { at: V3; colour: RGB; much: number; wide: number }[] = [
   ...([
     [-18, 4.6, 94, PINK, .9, .4], [-20, 4.6, 114, JADE, .8, .4], [-19, 4.6, 135, CYAN, .8, .4], [1, 4.6, 135, ORANGE, .8, .4], [20, 4.6, 114, CYAN, .8, .4], [21, 4.6, 133, PINK, .9, .4], [-28, 4.6, 114, CYAN, .7, .4], [30, 4.6, 114, ORANGE, .7, .4],
     [-4, 7, 144.6, PINK, 1, 1.1], [1, 3.4, 114, ORANGE, 1, .5], [1, 5.6, 114, GOLD, .7, .3], [-26.8, 2.4, 102.8, JADE, .7, .2], [-12.2, 2.4, 129.8, PINK, .7, .2], [15, 2.4, 142, JADE, .7, .2], [28.8, 2.4, 102.8, PINK, .7, .2], [28.8, 2.4, 121.3, CYAN, .7, .2],
+    // on the square in the north: the lanterns between its poles, the kitchen's fire, the stalls' coloured lamps, the houses' signs, and the wall of lanterns in the east
+    [-43, 4.4, 70.4, AMBER, .8, .24], [-27, 4.4, 65.9, ORANGE, .7, .24], [-11.5, 4.4, 66.3, AMBER, .9, .24], [0, 4.4, 66.2, ORANGE, .9, .24], [11.4, 4.4, 66.6, AMBER, .8, .24], [24, 4.4, 66.7, ORANGE, .8, .24], [-24.3, 4.4, 76, ORANGE, .8, .24], [-11.5, 4.4, 76.3, AMBER, .8, .24], [-.7, 4.4, 76.2, ORANGE, .9, .24], [10.6, 4.4, 76.8, AMBER, .8, .24], [41, 4.4, 75.5, AMBER, .7, .24], [54, 4.4, 70.5, ORANGE, .7, .24],
+    [-35, 1.6, 65.4, ORANGE, 1, .5], [-44.5, 2.4, 64.4, CYAN, .7, .24], [-25, 2.4, 64.4, PINK, .9, .28], [-11.7, 2.4, 63.6, JADE, .8, .24], [9.2, 2.4, 63.6, JADE, .8, .24], [38.6, 2.4, 67.4, PINK, .8, .24], [47.6, 2.4, 67.4, CYAN, .7, .24], [-42, 3.6, 74.6, CYAN, .8, .4], [42, 3.8, 74.2, JADE, .8, .4], [-24, 5.8, 82.4, PINK, .9, .5], [26, 5.8, 82.4, JADE, .8, .5],
+    [32.4, 1.4, 80.8, GOLD, .9, .7], [-49, 3.6, 66, PINK, .8, .8], [-49, 3.6, 73, AMBER, .9, .8],
+    [58.6, 1.8, 69, PINK, .9, .7], [58.6, 2.8, 71, ORANGE, 1, .8], [58.6, 2.2, 73, AMBER, .9, .7],
   ] as const).map(([x, y, z, colour, much, wide]) => ({ at: [x + 3.5, y, z - 89] as V3, colour, much, wide })),
 ];
 /** on a phone the picture is narrow and the floor half of it: there three thin ones lie before him wherever he looks, and dark stone between them. (On the great floor the signs' and the pole's) */
-const FEW: ReadonlySet<number> = new Set([0, 6, 10, 12, 15, 21, 22, 23, 24, 25, 26, 29, 30, 33, 34]);
+const FEW: ReadonlySet<number> = new Set([0, 6, 10, 12, 15, 21, 22, 23, 24, 25, 26, 29, 30, 33, 34, 40, 41, 43, 46, 48, 50, 52, 58, 62]);
 /** how strong and how wide of what is told above */
 const HOW = { desk: { much: .67, wide: .68 }, phone: { much: .45, wide: .5 } } as const;
 /** so many of them are drawn at a time (light/lines.ts): more would cost too much in every dot of the floor */
