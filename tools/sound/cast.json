@@ -44,32 +44,319 @@
     "seed": 99,
     "say": "Stand by the doors, both of you. Nobody runs. Nobody shouts. We do this the way we always do it."
   },
-  "yun": {"design": "A woman of twenty-four with a bright, strong, open voice, warm and quick to laugh, a little out of breath, works outdoors and is used to calling up stairwells, neutral accent", "seed": 111, "say": "Up on my back, then. Hold the strap, not my neck. It's forty floors, and I only stop when somebody has made soup."},
-  "guard-a": {"design": "A Chinese man of thirty, a guard on a cable car roof in the wind, hard loud barking voice, shouting an order to his men, Mandarin", "seed": 121, "say": "都站好！風大，抓緊繩子！聽我的，一個一個來！"},
-  "guard-b": {"design": "A Chinese man of forty-five, a heavy, rough, deep voice, mocking and sure of himself, calling out a challenge across a gap, Mandarin", "seed": 132, "say": "你就站在那兒吧！這邊是我的，誰也別想過來！"},
-  "street-woman": {"design": "A woman of fifty-five from a poor crowded neighbourhood, a warm, worn, matter of fact voice, talking low to her neighbour, natural conversational delivery, neutral accent", "seed": 143, "say": "They shut the pump again this morning. I had two buckets out and nobody told me a thing. You know how it is."},
-  "street-man": {"design": "A man of sixty, a retired mechanic, a dry, slow, slightly hoarse voice, talking to himself more than to anybody, natural conversational delivery, neutral accent", "seed": 154, "say": "I used to work up there, you know. Thirty years. You could tell by the sound if one of them was going to stop."},
-  "kang-a": {"design": "A thin man of sixty, a theatre doorman, a light, precise, very polite tenor voice with a dry edge, formal, unhurried, every word finished, neutral accent", "seed": 211, "say": "Good evening. Mind the step, please, I have just swept it. There are fifty-one in tonight, and one of them is crying already."},
-  "kang-b": {"design": "A man of sixty, a doorman for twenty-two years, a warm, grave, courteous baritone, quiet and exact, immovable but kind, neutral accent", "seed": 222, "say": "Good evening. Mind the step, please, I have just swept it. There are fifty-one in tonight, and one of them is crying already."},
-  "fei-a": {"design": "A woman of twenty-six with a light, quick, slightly nervous voice, clever, counts under her breath, apologises and changes the subject, natural conversational delivery, neutral accent", "seed": 233, "say": "Hang on, drone nine is stuck. Sorry, nine. I counted the windows twice, and then I counted them again, and it still comes out wrong."},
-  "fei-b": {"design": "A woman of twenty-six, a small, dry, slightly husky voice, fast and mumbling, shy, tired from working at night, funny without meaning to be, natural conversational delivery, neutral accent", "seed": 244, "say": "Hang on, drone nine is stuck. Sorry, nine. I counted the windows twice, and then I counted them again, and it still comes out wrong."},
-  "rail-king-a": {"design": "A big man of sixty-five with a very deep, slow, heavy voice, patient and gentle, long pauses, runs the trains, neutral accent", "seed": 255, "say": "The late train is my fault. I stood too long at the points. Put the lamp on the hook, and sit down until the next one."},
-  "rail-king-b": {"design": "A man of sixty-two with a deep, rough, gravelly voice, tired and dignified, few words, plain and kind, neutral accent", "seed": 266, "say": "The late train is my fault. I stood too long at the points. Put the lamp on the hook, and sit down until the next one."},
-  "madam-rain-a": {"design": "A woman of fifty-five, once a singer, a low, dark, velvety contralto voice, cool, dry, speaks softly and exactly in the dark, neutral accent", "seed": 277, "say": "There were sixty tables, and I could hear every one of them. The man at the back had a cough. I sang round it."},
-  "madam-rain-b": {"design": "A woman of fifty, once a singer, a clear, cold, resonant voice, slow and commanding, hardly any warmth, very quiet, neutral accent", "seed": 288, "say": "There were sixty tables, and I could hear every one of them. The man at the back had a cough. I sang round it."},
-  "wu-a": {"design": "A woman of sixty-eight, an electrician all her life, a dry, brisk, quiet, cracked voice, says no more than she must, humour hidden, neutral accent", "seed": 299, "say": "Boots off the yellow line. That one is live, and so is the one next to it. I have been here fifty years, and I still look."},
-  "wu-b": {"design": "A woman of sixty-eight, a small, low, sandy voice, steady and careful, a patient teacher who repeats herself, plain spoken, neutral accent", "seed": 311, "say": "Boots off the yellow line. That one is live, and so is the one next to it. I have been here fifty years, and I still look."},
-  "shing-a": {"design": "A man of sixty, a beloved television host, a warm, quick, bright baritone voice, truly funny, generous, smiling as he talks, perfect timing, neutral accent", "seed": 322, "say": "Sit, sit, you're making the furniture nervous! Mrs Lam on Ladder Street, your cat is on television. Yes. Whatever it is, yes."},
-  "shing-b": {"design": "A man of sixty, everybody's favourite uncle, a round, mellow, slightly hoarse voice, chuckling, tender, a showman winding down a late evening show, neutral accent", "seed": 333, "say": "Sit, sit, you're making the furniture nervous! Mrs Lam on Ladder Street, your cat is on television. Yes. Whatever it is, yes."},
-  "peng": {"design": "A woman of sixty-five, a small, stubborn, high, wobbly voice, indignant and triumphant, very sure about her wardrobe, natural conversational delivery, neutral accent", "seed": 344, "say": "It came up the stairs, so it can go down the stairs. I measured it with a string. I have the string here."},
-  "old-man": {"design": "A man of seventy-eight, a thin, breathy, mild voice, sleepy, polite, natural conversational delivery, neutral accent", "seed": 355, "say": "I only sat down for a minute. The music was very nice. Is there any tea left, do you think?"},
-  "leading-lady": {"design": "A woman of sixty, a grand stage actress, a rich, full, trained voice, tired and proud, playing to the back row, neutral accent", "seed": 366, "say": "I have died on that stage four thousand times. The roof leaked for most of them. Nobody ever left early."},
-  "father": {"design": "A man of thirty-eight, a tired, warm, ordinary voice, a father from a crowded neighbourhood, natural conversational delivery, neutral accent", "seed": 377, "say": "Hold my hand on the stairs. We go up on Thursday, all of us, and your grandmother's chair goes too."},
-  "mother": {"design": "A woman of thirty-six, a clear, steady, warm voice, a mother with too much to carry, natural conversational delivery, neutral accent", "seed": 388, "say": "Take the small bag. No, the other one. Your sister has the keys, and I have the soup."},
-  "ho-mother": {"design": "A woman of fifty, a sharp, brisk, protective voice, small and fearless, natural conversational delivery, neutral accent", "seed": 399, "say": "Stand up straight. He works very hard, and he sends his money home. Somebody should tell you that."},
-  "old-lady": {"design": "A woman of eighty-four, a frail, sweet, chatty voice, curious and unafraid, natural conversational delivery, neutral accent", "seed": 411, "say": "I had a window once with a tree in it. You could see right into the tree. Do you like trees, miss?"},
-  "lok": {"design": "A boy of thirteen with a clear, quick, sharp voice, lives on the roofs and keeps pigeons, natural conversational delivery, neutral accent", "seed": 422, "say": "The grey one always comes back last. You have to rattle the tin. No, not like that. Slower."},
-  "street-girl": {"design": "A woman of twenty-eight, a lively, warm, gossiping voice, amused, talking low to a friend, natural conversational delivery, neutral accent", "seed": 433, "say": "I was only standing there with my noodles. I didn't move. I didn't even blink. You should have been there."},
-  "street-young": {"design": "A man of thirty, a porter, an easy, friendly, slightly rough voice, talking to his neighbour, natural conversational delivery, neutral accent", "seed": 444, "say": "Four flights with a stove on my back, and then they tell me it's the next door. It's always the next door."},
-  "shing-film": {"design": "A man of sixty with a warm, rich, quick baritone, a much loved evening broadcaster, smiling as he speaks, intimate and unhurried at the end of a sentence, close to the microphone, neutral accent, truly kind", "seed": 121, "say": "Sit, sit. You're making the furniture nervous. I had a letter today from a lady on the ninth floor, and her cat has learned to use the lift."}
+  "yun": {
+    "design": "A woman of twenty-four with a bright, strong, open voice, warm and quick to laugh, a little out of breath, works outdoors and is used to calling up stairwells, neutral accent",
+    "seed": 111,
+    "say": "Up on my back, then. Hold the strap, not my neck. It's forty floors, and I only stop when somebody has made soup."
+  },
+  "guard-a": {
+    "design": "A Chinese man of thirty, a guard on a cable car roof in the wind, hard loud barking voice, shouting an order to his men, Mandarin",
+    "seed": 121,
+    "say": "都站好！風大，抓緊繩子！聽我的，一個一個來！"
+  },
+  "guard-b": {
+    "design": "A Chinese man of forty-five, a heavy, rough, deep voice, mocking and sure of himself, calling out a challenge across a gap, Mandarin",
+    "seed": 132,
+    "say": "你就站在那兒吧！這邊是我的，誰也別想過來！"
+  },
+  "street-woman": {
+    "design": "A woman of fifty-five from a poor crowded neighbourhood, a warm, worn, matter of fact voice, talking low to her neighbour, natural conversational delivery, neutral accent",
+    "seed": 143,
+    "say": "They shut the pump again this morning. I had two buckets out and nobody told me a thing. You know how it is."
+  },
+  "street-man": {
+    "design": "A man of sixty, a retired mechanic, a dry, slow, slightly hoarse voice, talking to himself more than to anybody, natural conversational delivery, neutral accent",
+    "seed": 154,
+    "say": "I used to work up there, you know. Thirty years. You could tell by the sound if one of them was going to stop."
+  },
+  "kang-a": {
+    "design": "A thin man of sixty, a theatre doorman, a light, precise, very polite tenor voice with a dry edge, formal, unhurried, every word finished, neutral accent",
+    "seed": 211,
+    "say": "Good evening. Mind the step, please, I have just swept it. There are fifty-one in tonight, and one of them is crying already."
+  },
+  "kang-b": {
+    "design": "A man of sixty, a doorman for twenty-two years, a warm, grave, courteous baritone, quiet and exact, immovable but kind, neutral accent",
+    "seed": 222,
+    "say": "Good evening. Mind the step, please, I have just swept it. There are fifty-one in tonight, and one of them is crying already."
+  },
+  "fei-a": {
+    "design": "A woman of twenty-six with a light, quick, slightly nervous voice, clever, counts under her breath, apologises and changes the subject, natural conversational delivery, neutral accent",
+    "seed": 233,
+    "say": "Hang on, drone nine is stuck. Sorry, nine. I counted the windows twice, and then I counted them again, and it still comes out wrong."
+  },
+  "fei-b": {
+    "design": "A woman of twenty-six, a small, dry, slightly husky voice, fast and mumbling, shy, tired from working at night, funny without meaning to be, natural conversational delivery, neutral accent",
+    "seed": 244,
+    "say": "Hang on, drone nine is stuck. Sorry, nine. I counted the windows twice, and then I counted them again, and it still comes out wrong."
+  },
+  "rail-king-a": {
+    "design": "A big man of sixty-five with a very deep, slow, heavy voice, patient and gentle, long pauses, runs the trains, neutral accent",
+    "seed": 255,
+    "say": "The late train is my fault. I stood too long at the points. Put the lamp on the hook, and sit down until the next one."
+  },
+  "rail-king-b": {
+    "design": "A man of sixty-two with a deep, rough, gravelly voice, tired and dignified, few words, plain and kind, neutral accent",
+    "seed": 266,
+    "say": "The late train is my fault. I stood too long at the points. Put the lamp on the hook, and sit down until the next one."
+  },
+  "madam-rain-a": {
+    "design": "A woman of fifty-five, once a singer, a low, dark, velvety contralto voice, cool, dry, speaks softly and exactly in the dark, neutral accent",
+    "seed": 277,
+    "say": "There were sixty tables, and I could hear every one of them. The man at the back had a cough. I sang round it."
+  },
+  "madam-rain-b": {
+    "design": "A woman of fifty, once a singer, a clear, cold, resonant voice, slow and commanding, hardly any warmth, very quiet, neutral accent",
+    "seed": 288,
+    "say": "There were sixty tables, and I could hear every one of them. The man at the back had a cough. I sang round it."
+  },
+  "wu-a": {
+    "design": "A woman of sixty-eight, an electrician all her life, a dry, brisk, quiet, cracked voice, says no more than she must, humour hidden, neutral accent",
+    "seed": 299,
+    "say": "Boots off the yellow line. That one is live, and so is the one next to it. I have been here fifty years, and I still look."
+  },
+  "wu-b": {
+    "design": "A woman of sixty-eight, a small, low, sandy voice, steady and careful, a patient teacher who repeats herself, plain spoken, neutral accent",
+    "seed": 311,
+    "say": "Boots off the yellow line. That one is live, and so is the one next to it. I have been here fifty years, and I still look."
+  },
+  "shing-a": {
+    "design": "A man of sixty, a beloved television host, a warm, quick, bright baritone voice, truly funny, generous, smiling as he talks, perfect timing, neutral accent",
+    "seed": 322,
+    "say": "Sit, sit, you're making the furniture nervous! Mrs Lam on Ladder Street, your cat is on television. Yes. Whatever it is, yes."
+  },
+  "shing-b": {
+    "design": "A man of sixty, everybody's favourite uncle, a round, mellow, slightly hoarse voice, chuckling, tender, a showman winding down a late evening show, neutral accent",
+    "seed": 333,
+    "say": "Sit, sit, you're making the furniture nervous! Mrs Lam on Ladder Street, your cat is on television. Yes. Whatever it is, yes."
+  },
+  "peng": {
+    "design": "A woman of sixty-five, a small, stubborn, high, wobbly voice, indignant and triumphant, very sure about her wardrobe, natural conversational delivery, neutral accent",
+    "seed": 344,
+    "say": "It came up the stairs, so it can go down the stairs. I measured it with a string. I have the string here."
+  },
+  "old-man": {
+    "design": "A man of seventy-eight, a thin, breathy, mild voice, sleepy, polite, natural conversational delivery, neutral accent",
+    "seed": 355,
+    "say": "I only sat down for a minute. The music was very nice. Is there any tea left, do you think?"
+  },
+  "leading-lady": {
+    "design": "A woman of sixty, a grand stage actress, a rich, full, trained voice, tired and proud, playing to the back row, neutral accent",
+    "seed": 366,
+    "say": "I have died on that stage four thousand times. The roof leaked for most of them. Nobody ever left early."
+  },
+  "father": {
+    "design": "A man of thirty-eight, a tired, warm, ordinary voice, a father from a crowded neighbourhood, natural conversational delivery, neutral accent",
+    "seed": 377,
+    "say": "Hold my hand on the stairs. We go up on Thursday, all of us, and your grandmother's chair goes too."
+  },
+  "mother": {
+    "design": "A woman of thirty-six, a clear, steady, warm voice, a mother with too much to carry, natural conversational delivery, neutral accent",
+    "seed": 388,
+    "say": "Take the small bag. No, the other one. Your sister has the keys, and I have the soup."
+  },
+  "ho-mother": {
+    "design": "A woman of fifty, a sharp, brisk, protective voice, small and fearless, natural conversational delivery, neutral accent",
+    "seed": 399,
+    "say": "Stand up straight. He works very hard, and he sends his money home. Somebody should tell you that."
+  },
+  "old-lady": {
+    "design": "A woman of eighty-four, a frail, sweet, chatty voice, curious and unafraid, natural conversational delivery, neutral accent",
+    "seed": 411,
+    "say": "I had a window once with a tree in it. You could see right into the tree. Do you like trees, miss?"
+  },
+  "lok": {
+    "design": "A boy of thirteen with a clear, quick, sharp voice, lives on the roofs and keeps pigeons, natural conversational delivery, neutral accent",
+    "seed": 422,
+    "say": "The grey one always comes back last. You have to rattle the tin. No, not like that. Slower."
+  },
+  "street-girl": {
+    "design": "A woman of twenty-eight, a lively, warm, gossiping voice, amused, talking low to a friend, natural conversational delivery, neutral accent",
+    "seed": 433,
+    "say": "I was only standing there with my noodles. I didn't move. I didn't even blink. You should have been there."
+  },
+  "street-young": {
+    "design": "A man of thirty, a porter, an easy, friendly, slightly rough voice, talking to his neighbour, natural conversational delivery, neutral accent",
+    "seed": 444,
+    "say": "Four flights with a stove on my back, and then they tell me it's the next door. It's always the next door."
+  },
+  "shing-film": {
+    "design": "A man of sixty with a warm, rich, quick baritone, a much loved evening broadcaster, smiling as he speaks, intimate and unhurried at the end of a sentence, close to the microphone, neutral accent, truly kind",
+    "seed": 121,
+    "say": "Sit, sit. You're making the furniture nervous. I had a letter today from a lady on the ninth floor, and her cat has learned to use the lift."
+  },
+  "gao": {
+    "design": "A stage actor of fifty-six, a round, warm, slightly husky voice, polite and a little grand out of habit, a kind man who is slow to see that something is wrong, natural conversational delivery, neutral accent",
+    "seed": 455,
+    "say": "They pay us by the evening, and the beard is my own idea. I have played kings, you know, and one very good doctor."
+  },
+  "woman-in-green": {
+    "design": "A woman of forty-four, an actress between jobs, a clear, medium, careful voice that catches when she is upset, natural conversational delivery, neutral accent",
+    "seed": 466,
+    "say": "It was a coat and a hot supper, and all I had to do was stand by the window. Nobody told us who was looking."
+  },
+  "shek": {
+    "design": "A lean man of fifty-eight, an undertaker, a deep, plain, dusty voice, slow, respectful, says hard things without weight, natural conversational delivery, neutral accent",
+    "seed": 491,
+    "say": "I wash them, I dress them, and I carry them down. It is not a sad job. It is only a job that has to be done slowly."
+  },
+  "lo": {
+    "design": "A woman of sixty, a sword maker, a low, crisp, smoky voice, strict and proud, a teacher who has no patience for excuses, natural conversational delivery, neutral accent",
+    "seed": 502,
+    "say": "Hold it to the lamp and look along the edge. Everything you ever did wrong with it is written there."
+  },
+  "sze": {
+    "design": "A small woman of seventy, a rope maker, a tough, hoarse, cheerful voice, blunt, laughs at the back of her throat, natural conversational delivery, neutral accent",
+    "seed": 513,
+    "say": "My mother made rope and her mother made rope. You pull on it, and if it holds, you stop asking it questions."
+  },
+  "lin": {
+    "design": "A woman of forty-five, a surgeon in the middle of a long night, a quick, cool, clear voice, exact and tired, gives short orders, natural conversational delivery, neutral accent",
+    "seed": 524,
+    "say": "Wash your hands, both of them, up to the elbow. Then stand where I put you and don't touch anything that is blue."
+  },
+  "yip": {
+    "design": "A square woman of fifty, captain of a gate, a strong, husky, level voice, used to being obeyed, watchful, natural conversational delivery, neutral accent",
+    "seed": 535,
+    "say": "I have kept this gate for eleven years. I know every hinge of it, and I know who comes through with wet boots."
+  },
+  "sung": {
+    "design": "A woman of forty-five, owner of a gambling house, a smooth, amused, unhurried alto voice, elegant, never gives anything away, natural conversational delivery, neutral accent",
+    "seed": 546,
+    "say": "Sit down, the tea is good and the chairs are paid for. Nobody here is ever in a hurry to lose money, except you."
+  },
+  "mok": {
+    "design": "A man of sixty-six, an old general and sword master, a deep, dry, formal voice, few words, complete authority, very still, natural conversational delivery, neutral accent",
+    "seed": 557,
+    "say": "I stood on that roof for thirty winters. A guard does not ask what is behind the door. That was my mistake."
+  },
+  "mrs-au": {
+    "design": "A woman of sixty, she keeps the lists, a firm, practical, slightly nasal voice, brisk and motherly, counts everything, natural conversational delivery, neutral accent",
+    "seed": 568,
+    "say": "Name, floor, and how many of you. Speak up, please. I have one pencil and there are a great many people behind you."
+  },
+  "wen": {
+    "design": "A man of seventy-nine, an engineer, a thin, warm, cracked voice, slow, remembers everything, gentle and precise, natural conversational delivery, neutral accent",
+    "seed": 579,
+    "say": "She starts slowly, you know. You feel it in your feet first. Then the needle moves, and then there is light."
+  },
+  "kwan": {
+    "design": "A woman of fifty, a dance teacher and a killer, a soft, clear, graceful voice, sad and perfectly controlled, natural conversational delivery, neutral accent",
+    "seed": 590,
+    "say": "Weight on the left foot, and wait for the music. People always go too soon. They hear the first note and they run."
+  },
+  "kit": {
+    "design": "A girl of nine with a small, clear, serious voice, curious, says exactly what she thinks, natural conversational delivery, neutral accent",
+    "seed": 601,
+    "say": "I can count to a thousand. I did it twice on the stairs, and then I did it backwards, because it was still dark."
+  },
+  "ping": {
+    "design": "A woman of twenty-seven, a nurse, a soft, quick, slightly breathless voice, shy but brave, natural conversational delivery, neutral accent",
+    "seed": 612,
+    "say": "I only had the small lamp, so we took turns. You hold a hand, you count, and then you give the hand to someone else."
+  },
+  "mr-tse": {
+    "design": "A rich man of seventy-four, a refined, quiet, slightly trembling voice, lonely, very courteous, natural conversational delivery, neutral accent",
+    "seed": 623,
+    "say": "The glass was cut by hand. My wife chose the colour, and I have never found anybody who could make it again."
+  },
+  "siu": {
+    "design": "A man of twenty, a kite fighter, a bright, cocky, restless voice, talks fast, grins as he speaks, natural conversational delivery, neutral accent",
+    "seed": 634,
+    "say": "Nobody has cut my line since I was twelve. I've got the whole roof up here, and the wind knows me by name."
+  },
+  "bo": {
+    "design": "A boy of ten with a light, sleepy, matter of fact voice, likes books, not easily impressed, natural conversational delivery, neutral accent",
+    "seed": 645,
+    "say": "I read that one already. It's about a man who lives in a clock. The end is good, but you have to get past the middle."
+  },
+  "cook": {
+    "design": "A thin woman of fifty-two, a kitchen cook, a flat, tough, tired voice with a dry joke in it, natural conversational delivery, neutral accent",
+    "seed": 656,
+    "say": "Forty portions and one good pan. If you want it hot you come early, and if you come late you wash up."
+  },
+  "nurse": {
+    "design": "A woman of forty, a ward sister, a calm, firm, low voice, has seen everything, no time to waste, natural conversational delivery, neutral accent",
+    "seed": 667,
+    "say": "Bed nine needs turning, bed ten needs a drink, and bed eleven needs somebody to tell him it is Tuesday."
+  },
+  "grandmother": {
+    "design": "A woman of seventy-six, a soft, dry, wavering voice, wistful and a little amused, natural conversational delivery, neutral accent",
+    "seed": 678,
+    "say": "I kept the good cups for a day like this one. Now I can't think what sort of day I meant."
+  },
+  "carter": {
+    "design": "A man of seventy, pulls a cart, a rough, slow, chesty voice, weighs every word, natural conversational delivery, neutral accent",
+    "seed": 689,
+    "say": "I've pushed this cart up the same street since before the street had a name. It hasn't got any lighter."
+  },
+  "officer": {
+    "design": "A man of forty, a guard officer, a clipped, hard, nasal voice, loses his calm easily, natural conversational delivery, neutral accent",
+    "seed": 700,
+    "say": "Two men on the stair and two on the door. Nobody goes through until I have seen a paper with a stamp on it."
+  },
+  "corporal": {
+    "design": "A man of forty-six, a guard sergeant, a thick, slow, heavy voice, bored, uncertain underneath, natural conversational delivery, neutral accent",
+    "seed": 711,
+    "say": "They told us to wait, so we wait. I've got wet feet, and nobody has said a word about supper."
+  },
+  "recruit": {
+    "design": "A man of twenty-three, a young guard, a light, anxious, quick voice, eager to please, natural conversational delivery, neutral accent",
+    "seed": 722,
+    "say": "I checked it twice, sir, and it was shut. Then I went round again and it was open, and there was nobody there."
+  },
+  "clerk": {
+    "design": "A man of thirty-three behind a counter, a dry, bored, slightly nasal voice, faintly superior, natural conversational delivery, neutral accent",
+    "seed": 733,
+    "say": "You need the green form for that. No, the other green. It closes at four, and it is five past already."
+  },
+  "pool-man": {
+    "design": "A man of twenty-six, a lifeguard, a mild, dreamy, polite voice, half asleep from having nothing to do, natural conversational delivery, neutral accent",
+    "seed": 744,
+    "say": "The water is always the same up here. I fold the towels in the morning, and I fold them again in the evening."
+  },
+  "blade": {
+    "design": "A man of thirty-eight, a hired swordsman, a cool, smooth, low voice, pleasant and without any feeling, natural conversational delivery, neutral accent",
+    "seed": 755,
+    "say": "It's nothing about you. We get half in the morning and half when it is done, and it is nearly always done."
+  },
+  "student": {
+    "design": "A young woman of twenty-one, a sword student, a clear, proud, urgent voice, natural conversational delivery, neutral accent",
+    "seed": 766,
+    "say": "We practise before the sun is on the roof. She walks behind us and says nothing, and that is worse than shouting."
+  },
+  "pupil": {
+    "design": "A young man of twenty-two, a sword student, a warm, careful, steady voice, modest, natural conversational delivery, neutral accent",
+    "seed": 777,
+    "say": "I had it wrong for a year. Then one night my foot slipped, and for once it was exactly right."
+  },
+  "tailor": {
+    "design": "A man of sixty-two, a tailor, a fussy, light, hurried voice, always worried about something small, natural conversational delivery, neutral accent",
+    "seed": 788,
+    "say": "It wants another inch in the sleeve, and I have no thread in that grey. I said Thursday. I never said which."
+  },
+  "midwife": {
+    "design": "A woman of fifty-eight, a midwife, a broad, hearty, bossy voice, laughs easily, natural conversational delivery, neutral accent",
+    "seed": 799,
+    "say": "First one's always slow, dear, and the second comes in the lift. Put the kettle on and stop walking about."
+  },
+  "girl": {
+    "design": "A girl of seven with a high, clear, curious voice, speaks up without fear, natural conversational delivery, neutral accent",
+    "seed": 810,
+    "say": "My window is the one with the paper fish. You can see it from the bridge if you know where to look."
+  },
+  "cheerful-man": {
+    "design": "A man of thirty-five, a loud, sunny, hopeful voice, a father who wants everybody to have a good time, natural conversational delivery, neutral accent",
+    "seed": 821,
+    "say": "Come along, hats on, everybody smile! We've got sandwiches, we've got the good blanket, and it hasn't rained yet."
+  },
+  "smart-woman": {
+    "design": "A woman of fifty-four from a rich tower, a cool, polished, slightly hoarse voice, honest when it costs her, natural conversational delivery, neutral accent",
+    "seed": 832,
+    "say": "I never asked where it came from. One doesn't. You turn the handle, and it is there, and you think about dinner."
+  },
+  "smart-man": {
+    "design": "A man of fifty-six from a rich tower, a deep, soft, well fed voice, embarrassed, trying to be brave, natural conversational delivery, neutral accent",
+    "seed": 843,
+    "say": "I have lived on this floor since it was built. I couldn't tell you the name of a single neighbour."
+  }
 }

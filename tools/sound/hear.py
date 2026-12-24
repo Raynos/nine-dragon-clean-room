@@ -31,7 +31,8 @@ def number(n):
 
 
 NUMBERS = {**{str(n): number(n) for n in [*range(1000), *range(1000, 100000, 1000)]}, '640': 'six forty', '610': 'six ten', '610s': 'six tens', 'alright': 'all right', 'mister': 'mr', 'goodnight': 'good night'}
-SAME = {'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighbours', 'neighbor': 'neighbour', '6th': 'sixth', 'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
+# (what sounds the same is the same: buy and by)
+SAME = {'bohs': 'bos', 'buy': 'by', 'bye': 'by', 'their': 'there', 'theyre': 'there', 'youre': 'your', 'to': 'two', 'too': 'two', 'for': 'four', 'hear': 'here', 'know': 'no', 'right': 'write', 'hole': 'whole', 'sea': 'see', 'sun': 'son', 'threw': 'through', 'wear': 'where', 'knew': 'new', 'won': 'one', 'ate': 'eight', 'grey': 'gray', 'colour': 'color', 'metres': 'meters', 'metre': 'meter', 'mock': 'mok', 'sze': 'see', 'tsay': 'tse', 'xie': 'tse', 'syoo': 'siu', 'sue': 'siu', 'oh': 'au', 'ow': 'au', 'loh': 'lo', 'low': 'lo', 'boh': 'bo', 'beau': 'bo', 'bow': 'bo', 'kwahn': 'kwan', 'quan': 'kwan', 'soong': 'sung', 'song': 'sung', 'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighbours', 'neighbor': 'neighbour', '6th': 'sixth', 'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
 
 
 def words(text):
@@ -63,7 +64,7 @@ with tempfile.TemporaryDirectory() as tmp:
             flat = f'{tmp}/a.wav'
             # (a second of quiet at each end: Whisper loses a word that starts at once)
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(clip), '-af', 'adelay=700,apad=pad_dur=1', '-ar', '16000', '-ac', '1', flat], check=True)
-            said = subprocess.run(['whisper-cli', '-m', str(args.model), '-l', 'zh' if han else 'en', '-nt', '-np', '-t', '4', *([] if han else ['--prompt', 'Ren Tao, Zhen, Uncle Shing, Ho, Mrs Fong, Kang, Fei, Yun, Madam Rain, Foreman Wu, Mrs Peng, Su Wan.']), '-f', flat],
+            said = subprocess.run(['whisper-cli', '-m', str(args.model), '-l', 'zh' if han else 'en', '-nt', '-np', '-t', '4', *([] if han else ['--prompt', 'Ren Tao, Zhen, Uncle Shing, Ho, Mrs Fong, Kang, Fei, Yun, Madam Rain, Foreman Wu, Mrs Peng, Su Wan, Bo, Wen, Ping, Kit, Mrs Au, Mr Tse, Miss Kwan, Mr Gao, Lady Sung, Master Lo, Captain Yip, Old Sze, Siu, General Mok.']), '-f', flat],
                                   capture_output=True, text=True).stdout.strip().replace('\n', ' ')
             want, got = words(job['text']), words(said)
             # (Chinese is only written down here: whoever reads it says whether it is right)
