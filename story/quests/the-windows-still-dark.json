@@ -4,9 +4,9 @@
   "steps": [
     { "id": "rail", "text": "Get the meter reader away from the rail", "goal": { "do": "beat", "foes": "rail-crowd" }, "from": "The rail" },
     { "id": "columns", "text": "", "goal": { "do": "talk", "to": "mr-chiu", "talk": "the-windows-still-dark/columns" }, "shown": false, "from": "The rail" },
-    { "id": "book", "text": "Keep his book out of their hands", "goal": { "do": "beat", "foes": "book-takers" }, "waits": { "done": "m9" }, "unbuilt": true, "from": "The landing" },
+    { "id": "book", "text": "Keep his book out of their hands", "goal": { "do": "beat", "foes": "book-takers" }, "waits": { "done": "m9" }, "from": "The landing" },
     { "id": "landing", "text": "", "goal": { "do": "talk", "to": "mr-chiu", "talk": "the-windows-still-dark/landing" }, "shown": false, "from": "The landing" },
-    { "id": "round", "text": "Go on the round with Mr Chiu", "goal": { "do": "talk", "to": "mr-chiu", "talk": "the-windows-still-dark/round" }, "waits": { "done": "m20" }, "from": "Three doors" },
+    { "id": "round", "text": "Go on the round with Mr Chiu", "goal": { "do": "talk", "to": "mr-chiu", "talk": "the-windows-still-dark/round" }, "waits": { "done": "m20" }, "unbuilt": true, "from": "Three doors" },
     { "id": "doors", "text": "Knock at three doors. Find out what each one needs", "goal": { "do": "play", "what": "three-front-doors" }, "from": "Three doors" },
     { "id": "drawer", "text": "", "goal": { "do": "talk", "to": "drawer-woman", "talk": "the-windows-still-dark/drawer" }, "shown": false, "from": "Three doors" },
     { "id": "own", "text": "Go up to Mr Chiu's own window", "goal": { "do": "go", "at": "chiu-own-room" }, "from": "The fourth" },

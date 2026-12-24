@@ -31,6 +31,11 @@ describe('the men of a side story', () => {
     (fight.fighter as unknown as { hp: number }).hp = 0; Object.defineProperty(fight.fighter, 'down', { value: true, configurable: true }); band.tick(); Object.defineProperty(fight.fighter, 'down', { value: false, configurable: true }); hero.teleport(floor); band.tick(); band.tick();
     expect(band.men[1]).not.toBe(second); expect(awake().slice(1)).toEqual([false, false]);
   });
+  it('come again when the ground was not in yet: whoever is lost by himself is beaten by nobody', async () => {
+    const { r, band, visit, fight } = await open(), { phys } = fight, below = phys.below.bind(phys); phys.below = () => null; for (let i = 0; i < 20; i++) { band.tick(); r.tick(); } expect(band.men).toEqual([null, null, null]); expect(fight.foes).toHaveLength(0);
+    phys.below = below; for (let i = 0; i < 40; i++) { band.tick(); r.tick(); } expect(fight.foes).toHaveLength(3); const [first] = band.men;
+    first!.pos.y = -400; for (let i = 0; i < 3; i++) { r.tick(); band.tick(); } expect(first!.alive).toBe(false); expect(visit.won.fallen['some-men'] ?? []).toEqual([]); for (let i = 0; i < 3; i++) band.tick(); expect(band.men[0]).not.toBe(first); expect(band.men[0]?.alive).toBe(true); band.end();
+  });
   it('count who gives up as beaten, and nobody comes in his place once he has walked off', async () => {
     const { band, visit, fight, hero, floor } = await open(); band.tick(); hero.teleport({ ...floor, x: floor.x + 1.5 }); band.tick(); const first = band.men[0]!; quits(first); band.tick();
     expect(band.left).toEqual([1, 2]); expect(visit.won.fallen['some-men']).toEqual([0]); fight.remove(first); band.tick(); expect(band.men[0]).toBe(first); expect(band.count.have).toBe(1);

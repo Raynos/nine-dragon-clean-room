@@ -1,6 +1,6 @@
 // The Windows Still Dark, its first part. Whoever lives here pays by the meter, and some of them have the man who reads it bent back over the railing.
 // They have nothing in their hands and they aren't bad people: each lets go when he has had enough, and walks off. His book has fallen open. He writes
-// every number low. (What men are sent for that book comes after mission 9, and the windows after the ending: until then the story rests.)
+// every number low. (After mission 9 men are sent for that book, on another stair: ../city/chius-book.ts. The windows come after the ending: until then the story rests.)
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../../core/hook';
 import { way } from '../../../foes/field';
@@ -15,7 +15,7 @@ import { dyed, PALE, plain } from '../../../look/things/make';
 import { FoeBody } from '../../../yard/bodies';
 import { partsOf } from '../../../yard/parts';
 import { Band } from '../../../zone/stories/band';
-import type { Act, Story, Tools } from '../../../zone/stories/story';
+import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 
 const PI = Math.PI, ID = 'the-windows-still-dark', RAD = PI / 180;
 /** the free piece of railing (the district's mark `rail`): from there `out` is towards the railing and the gorge, `along` to the south */
@@ -48,12 +48,15 @@ const KIND: OwnKind = { ...OWN.docker, name: 'Man', hp: 0.8, speed: 2.6, poise: 
 
 // ---------------------------------------------------------------- his book
 /** Shut: 0.17 by 0.24, 0.03 thick, its back to -x, its lower edge at the origin */
-const shut = (s: Shape): void => { s.box([-0.085, 0, -0.015], [0.085, 0.24, 0.015], dyed([0.05, 0.022, 0.018]), { bevel: 0.004 }); s.box([-0.078, 0.006, -0.011], [0.089, 0.234, 0.011], PALE); s.box([0.03, -0.001, -0.017], [0.04, 0.241, 0.017], dyed([0.3, 0.04, 0.03])); };
+export const shut = (s: Shape): void => { s.box([-0.085, 0, -0.015], [0.085, 0.24, 0.015], dyed([0.05, 0.022, 0.018]), { bevel: 0.004 }); s.box([-0.078, 0.006, -0.011], [0.089, 0.234, 0.011], PALE); s.box([0.03, -0.001, -0.017], [0.04, 0.241, 0.017], dyed([0.3, 0.04, 0.03])); };
 /** Open, as it hangs on a wall, its face to +z: a column of figures on each side, the same hand in both */
-function open(s: Shape): void {
+export function open(s: Shape): void {
   const ink = plain([0.02, 0.03, 0.09]), paper = PALE; s.box([-0.18, -0.125, 0], [0.18, 0.125, 0.006], dyed([0.05, 0.022, 0.018]), { bevel: 0.002 });
   for (const [x, all] of [[-0.088, [312, 207, 188]], [0.088, [90, 60, 40]]] as const) { s.box([x - 0.083, -0.118, 0.006], [x + 0.083, 0.118, 0.018], paper, { bevel: 0.003 }); for (const [i, n] of all.entries()) plate(s, n, x, 0.07 - i * 0.075, 0.0185, paper, ink); }
 }
+
+/** the man who reads the meters */
+export const CHIU: Role = { seed: 5264, params: { sex: 0, age: 64, height: 1.6, build: -0.5, muscle: -0.4, skin: 0.42, headScale: 1.04, face: { cheek: -0.2, jawWidth: -0.3, fat: -0.2, brow: 0.2, noseLen: 0.3, eyeSize: -0.1 } }, outfit: wears([0.07, 0.075, 0.08], 0.75, 1.85, { col: [0.36, 0.35, 0.33], style: 'short', cut: 'parted' }, { scarf: { col: [0.12, 0.05, 0.035], tail: 0.1 } }) };
 
 interface Things { shut: THREE.Group; open: THREE.Group; men: FoeBody[]; band: Band | null }
 const things = new WeakMap<Tools, Things>();
@@ -86,8 +89,8 @@ function rail(t: Tools): Act {
 }
 
 export const story: Story = {
-  quest: ID, giver: 'mr-chiu', before,
-  roles: { 'mr-chiu': { seed: 5264, params: { sex: 0, age: 64, height: 1.6, build: -0.5, muscle: -0.4, skin: 0.42, headScale: 1.04, face: { cheek: -0.2, jawWidth: -0.3, fat: -0.2, brow: 0.2, noseLen: 0.3, eyeSize: -0.1 } }, outfit: wears([0.07, 0.075, 0.08], 0.75, 1.85, { col: [0.36, 0.35, 0.33], style: 'short', cut: 'parted' }, { scarf: { col: [0.12, 0.05, 0.035], tail: 0.1 } }) } },
+  quest: ID, giver: 'mr-chiu', tells: (step) => step !== 'book' && step !== 'landing', before,
+  roles: { 'mr-chiu': CHIU },
   places: { 'meter-stair': RAIL },
   stands: { [`${ID}/columns`]: { at: at(-0.95, -0.35), facing: OUT + 0.2 } },
   follows: ['columns'], acts: { rail },
@@ -96,7 +99,7 @@ export const story: Story = {
     if (!o.visit.quests.past(ID, 'rail')) for (const role of MEN) { const b = new FoeBody({ kind: KIND, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); (o.game.light as { edge?: { on(x: THREE.Object3D): void } }).edge?.on(b.body.group); await props.makes(b.body.group); it.men.push(b); }
   },
   sets(t, step) {
-    const it = things.get(t)!, { cast, o, props } = t, { quests } = o.visit, waits = quests.open(t.quest), held = waits || step === 'rail', reads = step === 'columns', round = quests.past(ID, 'columns') && step === 'book'; it.shut.visible = it.open.visible = false; cast.hide('mr-chiu');
+    const it = things.get(t)!, { cast, o, props } = t, { quests } = o.visit, waits = quests.open(t.quest), held = waits || step === 'rail', reads = step === 'columns', /* (until they are after his book: ../city/chius-book.ts) */ round = step === 'book' && !quests.ready(quests.step(ID)!); it.shut.visible = it.open.visible = false; cast.hide('mr-chiu');
     if (!held && !reads && !round) return; const who = cast.put('mr-chiu', { ...(round ? at(0.3, -1.2) : reads ? at(0.1, 0) : HIS), facing: TO_STREET }); who.bears = held ? 'folded' : 'before';
     if (reads) { const p = at(-0.35, 0.3); props.group.add(it.open); it.open.visible = true; it.open.position.set(p.x, p.y - 0.045, p.z); it.open.rotation.set(-PI / 2, OUT + PI, 0, 'YXZ'); return; }
     // (against his chest while they have him, buttoned into his coat afterwards)
