@@ -15,7 +15,8 @@ async function boards(w, end, deg) {
   const [x, , z] = at(deg, 40.9); await w.e.walk(x, z, .35, 5, { flat: true }); await w.wait(500); const n = await train(w), h = await here(w); return w.check('he steps onto its last car', n.aboard === 3 && h.y > Y + .3, `${JSON.stringify(h)}, aboard ${n.aboard}`);
 }
 async function rides(w, to) {
-  const a = await here(w), t = await till(w, (q) => q.at === to, 70), h = await here(w), c = t.cars[3]; return w.check(`it takes him to the ${to ? 'heap' : 'workshops'}`, t.at === to && t.aboard === 3 && Math.hypot(h.x - c.x, h.z - c.z) < 1.4 && Math.hypot(h.x - a.x, h.z - a.z) > 30, `${JSON.stringify(h)}, aboard ${t.aboard}`);
+  const a = await here(w), end = Date.now() + 70e3; let t = await train(w), v = await w.is(), hp = v.hp; while (t.at !== to && Date.now() < end) { await w.wait(400); t = await train(w); const n = await w.is(); if (n.hp < hp || (n.men && !v.men)) w.say('   ', `on the train: ${w.text(n)}, aboard ${t.aboard}`); hp = n.hp; v = n; }
+  const h = await here(w), c = t.cars[3]; return w.check(`it takes him to the ${to ? 'heap' : 'workshops'}`, t.at === to && t.aboard === 3 && Math.hypot(h.x - c.x, h.z - c.z) < 1.4 && Math.hypot(h.x - a.x, h.z - a.z) > 30, `${JSON.stringify(h)}, aboard ${t.aboard}`);
 }
 export default [
   ['in', 200, async (w) => { if (!(await w.arrives('foundry-homes/stop'))) return; await w.put([-101.6, 64.1, 76.2], Math.PI / 2, 3000); if (!(await goes(w, 'up the steps, over the workshops\' edge and down to the rails', OVER))) return; await goes(w, 'and back up to the slag road', [...back(OVER).slice(1), [-102, 64, 76.2]]); }],

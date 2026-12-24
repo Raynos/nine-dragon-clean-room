@@ -18,7 +18,7 @@ export const zone: Ground = {
     hidden: [{ id: 'sand', look: 'iron-chest', on: S['find 1']!, holds: { pockets: 18 } }, { id: 'cones', look: 'satchel', on: S['find 2']!, holds: { pockets: 11 } }, { id: 'lane', look: 'bundle', on: S['find 3']!, holds: { pockets: 10 } }],
   },
   camps: [
-    /* (they look down the line to the heap, their backs to him who comes from the workshops: so he has the contract before they have him) */ { id: CREW, name: 'Toll crew', level: 11, respawn: 75, mark: MIDDLE, box: { min: { x: -90.4, y: Y - 1.5, z: 118.4 }, max: { x: -81.2, y: Y + 2.5, z: 130.6 } }, bands: [
+    /* (they look down the line to the heap, their backs to him who comes from the workshops: so he has the contract before they have him. Beaten, they leave him a ride there and back in peace) */ { id: CREW, name: 'Toll crew', level: 11, respawn: 180, mark: MIDDLE, box: { min: { x: -90.4, y: Y - 1.5, z: 118.4 }, max: { x: -81.2, y: Y + 2.5, z: 130.6 } }, bands: [
       [man('shield', -1, 38.6, 0), man('docker', 5, 38.7, 0), man('hookman', 7, 43.2, -10)], [man('docker', 0, 38.7, 0), man('baton', 7, 38.6, 0), man('torch', 4, 43.2, -10)], [{ ...man('shield', 3, 38.6, 0), own: HEAD }, man('hookman', -2, 43.2, 0), man('docker', 8, 38.6, 0)],
     ] },
   ],
