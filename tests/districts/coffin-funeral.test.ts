@@ -1,6 +1,6 @@
 // The night funeral of the coffin makers' street (src/districts/coffin-wall/funeral.ts): its ring is free, and nobody in it ever leaps.
 import { expect, test } from 'vitest';
-import { bier, LONG, onRing, PACE, stage } from '../../src/districts/coffin-wall/funeral';
+import { bier, LONG, Moves, onRing, PACE, stage } from '../../src/districts/coffin-wall/funeral';
 import { people } from '../../src/districts/coffin-wall/people';
 import { stood } from '../../src/districts/coffin-wall/shapes';
 import { REST, Y } from '../../src/districts/coffin-wall/where';
@@ -19,3 +19,4 @@ test('it goes on without a leap, round after round', () => {
   let was = stage(0), b = bier(0); const all = PACE.rests + 2 * PACE.lifts + PACE.altar + LONG / PACE.goes;
   for (let t = .1; t < all * 1.3; t += .1) { const now = stage(t), c = bier(now.s), turn = Math.abs(((c.yaw - b.yaw + 3 * Math.PI) % (2 * Math.PI)) - Math.PI); expect(Math.hypot(c.x - b.x, c.z - b.z), `${t}`).toBeLessThan(.12); expect(turn, `turns at ${t}`).toBeLessThan(.12); expect(Math.abs(now.up - was.up)).toBeLessThan(.06); was = now; b = c; }
 });
+test('what is carried is made of surfaces that there are', () => { expect(new Moves().movers).toHaveLength(4); });

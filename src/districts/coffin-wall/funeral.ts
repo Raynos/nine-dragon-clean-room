@@ -82,7 +82,7 @@ export class Funeral implements Extra {
   stop(): void { this.frees(); this.gone(); this.band.stop(); }
 }
 
-const LOG: Paint = { scan: 'wood-dark', tint: [1.7, 1.3, .98], wet: .3, grime: .5 }, ROPE: Paint = { scan: 'wood-planks', tint: [1.7, 1.5, 1.1], wet: 0, grime: .3 }, BRASS: Paint = { scan: 'metal-flaking', tint: [1.7, 1.15, .4], wet: .7, grime: .2 }, SKIN: Paint = { scan: 'plaster', tint: [1.5, 1.35, 1.1], wet: 0, grime: .3 }, REDS: Paint = { scan: 'wood-dark', tint: [2.6, .4, .3], wet: .4, grime: .2 };
+const LOG: Paint = { scan: 'wood-dark', tint: [1.7, 1.3, .98], wet: .3, grime: .5 }, ROPE: Paint = { scan: 'wood-planks', tint: [1.7, 1.5, 1.1], wet: 0, grime: .3 }, BRASS: Paint = { scan: 'metal-flaking', tint: [1.7, 1.15, .4], wet: .7, grime: .2 }, SKIN: Paint = { scan: 'plain', tint: [1.5, 1.35, 1.1], wet: 0, grime: .3 }, REDS: Paint = { scan: 'wood-dark', tint: [2.6, .4, .3], wet: .4, grime: .2 };
 /** What is carried, as it moves: the coffin with its lanterns (`group`), the poles, the gong, the drum and the horn (`movers`), and where the light is */
 export class Moves {
   readonly group = new THREE.Group(); readonly light: Vec = { x: REST.x, y: Y + 1.5, z: REST.z }; private readonly m = Array.from({ length: 4 }, () => new THREE.Matrix4()); private readonly q = new THREE.Quaternion(); private readonly e = new THREE.Euler(0, 0, 0, 'YXZ'); private readonly v = new THREE.Vector3(); private readonly n = new THREE.Vector3(1, 1, 1); private walked = 0;
