@@ -10,7 +10,7 @@ import { yardLamp } from '../station-road/along';
 import { lampOver } from '../station-road/road';
 import { stair } from '../station-road/stair';
 import { COUNTER } from './counter';
-import { FLIGHTS, GOODS, LAMPS, LINES, PLAN, POSTS, ROPES, solids } from './plan';
+import { FLIGHTS, GOODS, LAMPS, LINES, PLAN, PLATE, POSTS, ROPES, solids } from './plan';
 import { LEVELS, on, TO } from './where';
 
 const DARK: Paint = { scan: 'plain', tint: [.03, .022, .018], wet: .3 }, silk = (glow: number): Paint => ({ scan: 'plain', tint: [.8, .022, .012], glow }), WOOD: Paint = { scan: 'wood-dark', tint: [.9, .6, .42], wet: .5, grime: .6 };
@@ -35,7 +35,7 @@ function counter(b: Block): void {
   }); b.at([x, y, z], TO.west, () => { s.lamp({ at: [0, 2.2, .3], colour: WARM, power: 44, reach: 6, kind: 'lamp' }); });
 }
 export const shapes: Shapes = () => {
-  const climb = new Shape(); stair(climb, FLIGHTS); for (const [x, y, z, top] of LAMPS) lampOver(climb, [x, y, z], top); ropes(climb);
+  const climb = new Shape(); stair(climb, FLIGHTS); for (const [x, y, z, top] of LAMPS) lampOver(climb, [x, y, z], top); ropes(climb); climb.at([...PLATE.at], PLATE.turn, () => { const [w, h, d] = PLATE.size; climb.box([-w / 2, -h / 2, -d / 2], [w / 2, h / 2, d / 2], { scan: 'tile-worn', tint: [1.2, 1.12, 1], wet: .7, grime: .9 }, { bevel: .02 }); });
   const { look, solids: more, lamps, prints } = streetShapes(PLAN, (b) => { counter(b); for (const [l, a, along, turn] of POSTS) { const [x, z] = on(l, a, along); b.walls.at([x, LEVELS[l], z], turn, () => yardLamp(b.walls)); } for (const [i, [a0, b0, a1, b1]] of LINES.entries()) { const [ax, az] = on(3, a0, b0), [bx, bz] = on(3, a1, b1), y = LEVELS[3]; lanterns(b.walls, [ax, y + 4.1, az], [bx, y + 3.5, bz], { seed: 40 + i, count: 7 }); } for (const [part, level, a, along, turn, seed] of GOODS) { const [x, z] = on(level, a, along); b.draw(part, [x, LEVELS[level], z], turn, { seed, ...(part === 'pot' ? { high: .8 } : {}) }); } });
   // (under the lantern lines of the terrace)
   for (const [a, b] of [[.6, -3.4], [3.6, 3], [5.8, -3.6]] as const) { const [x, z] = on(3, a, b); climb.lamp({ at: [x, LEVELS[3] + 3.3, z], colour: [1, .55, .28], power: 85, reach: 8.5, kind: 'lamp' }); }

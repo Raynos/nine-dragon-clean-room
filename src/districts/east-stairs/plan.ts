@@ -51,9 +51,11 @@ export const THINGS: readonly (readonly [name: LandingName, level: Level, a: num
   ['parcel-stack', 3, 9.2, -.5, TO.west], ['left-trunk', 3, -1.7, -2.6, TO.west], ['mended-bench', 4, -1.7, -1.4, TO.west], ['wall-tap', 4, 2.15, -.5, TO.west],
   ['wall-shrine', 5, 2.35, -.5, TO.west, 1.2], ['mended-bench', 5, -1.7, .8, TO.west], ['mended-bench', 6, -1.7, -1.6, TO.west], ['left-trunk', 6, 1.8, 5.7, TO.north],
 ];
+/** The city left a hole of 2.6 m between the half-way terrace and the foot of its next flight, over the one below: a floor over it, middle and size */
+export const PLATE = { at: [202.52, 191.86, 180.86], size: [2.75, .28, 2.6], turn: 3.82 } as const;
 export const PLAN: StreetPlan = { id: 'east-stairs', seed: 1703, bare: true, way: ([[-1, -5], [-1, 0], [-1, 5]] as const).map(([a, b]) => { const [x, z] = on(3, a, b); return { at: [x, LEVELS[3], z], free: 1.4 }; }), fronts: FRONTS };
 
 const turned = (deg: number): NonNullable<Solid['rot']> => ({ x: 0, y: Math.sin(deg * RAD / 2), z: 0, w: Math.cos(deg * RAD / 2) });
 export const block = ([w, h, d]: readonly number[], level: Level, a: number, b: number, turn: number): Solid => { const [x, z] = on(level, a, b); return { tone: 'wall', x, y: LEVELS[level] + h! / 2, z, hx: w! * .46, hy: h! / 2, hz: d! * .46, rot: turned(turn) }; };
 const upright = ([ax, ay, az, bx, , bz]: Bar): Solid => ({ tone: 'wall', x: (ax + bx) / 2, y: ay, z: (az + bz) / 2, hx: Math.hypot(bx - ax, bz - az) / 2 + .04, hy: HIGH / 2, hz: .05, rot: turned(Math.atan2(-(bz - az), bx - ax) / RAD) });
-export const solids = (): Solid[] => [...POSTS.map(([l, a, b]) => block([.26, 3, .26], l, a, b, 0)), ...OWN.map(upright), ...GOODS.map(([part, l, a, b, turn]) => { const [w, d, h] = PARTS[part].size; return block([w, h, d], l, a, b, turn); }), block([2.4, 1, .7], COUNTER.level, COUNTER.a, COUNTER.b, TO.west)];
+export const solids = (): Solid[] => [{ tone: 'floor', x: PLATE.at[0], y: PLATE.at[1], z: PLATE.at[2], hx: PLATE.size[0] / 2, hy: PLATE.size[1] / 2, hz: PLATE.size[2] / 2, rot: turned(PLATE.turn) }, ...POSTS.map(([l, a, b]) => block([.26, 3, .26], l, a, b, 0)), ...OWN.map(upright), ...GOODS.map(([part, l, a, b, turn]) => { const [w, d, h] = PARTS[part].size; return block([w, h, d], l, a, b, turn); }), block([2.4, 1, .7], COUNTER.level, COUNTER.a, COUNTER.b, TO.west)];
