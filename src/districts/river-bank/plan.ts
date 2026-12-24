@@ -1,7 +1,11 @@
 // The river's eastern bank, from Riverside's southern bridge to the Foundry's back: 180 m along the water, past the backs of the first houses and the place where the
 // river falls into the gorge, and on under the edge of the Foundry's deck. The houses, the two walls and the ground are the city's; here is what makes a way of it.
 import type { Solid } from '../../core/place';
+import { DOOR as LIFT_GATE, STANDS as LIFT } from '../gorge-lift/where';
+import { GATE as LOW_GATE, STANDS as LOW } from '../low-road/where';
+import { GATE as EAST_GATE, STANDS as EAST } from '../low-road-east/where';
 import { BANK, STREET, by } from '../riverside/where';
+import { STANDS as TOWER } from '../tower-lift/where';
 
 export const Y = STREET;
 type P = readonly [x: number, z: number];
@@ -20,8 +24,8 @@ export const LEDGE: readonly P[] = [[-62.1, 41.9], [-61.6, 49.7], [-60, 57.5], [
 /** boards on the deck behind the workshops, from the wall's gap to the passage */ export const BACKS: readonly P[] = [[-55.4, 79.4], [-52.8, 86.4], [-50.5, 94.8], [-48.7, 102.6], [-48.1, 105.55]];
 /** Boards wherever one could get in between the houses: from each house's corner to the next */
 export const FENCES: readonly (readonly [P, P])[] = [
-  [[-39.6, -72.4], [-39.7, -70]], [[-39.4, -64.6], [-44.2, -59.5]], [[-44.8, -52.9], [-49.7, -43.1]], [[-49.3, -34.4], [-50, -31.3]], [[-44.8, -25.4], [-40.4, -23]], [[-41.2, 31], [-43, 36.9]],
-  [[-51.1, 47.6], [-49.8, 55.3]], [[-48.5, 64], [-48.8, 76.5]], [[-44.4, 79.5], [-42.7, 90]], [[-42.7, 90], [-41, 100]], [[-41, 100], [-40.6, 111.6]], [[-40.6, 111.6], [-47.6, 112.3]], [[-47.6, 112.3], [-47.9, 109.8]],
+  [[-39.6, -72.4], [-39.7, -70]], [[-39.4, -64.6], [-44.2, -59.5]], [[-44.8, -52.9], [-49.7, -43.1]], /* (between these two houses one comes to the gate in the tower's foot: ../tower-lift) */ ...(TOWER ? [] : [[[-49.3, -34.4], [-50, -31.3]]] as const), [[-44.8, -25.4], [-40.4, -23]], [[-41.2, 31], [-43, 36.9]],
+  /* (a gate in it, to the low road) */ ...(LOW ? [[[-51.1, 47.6], LOW_GATE[0]], [LOW_GATE[1], [-49.8, 55.3]]] as const : [[[-51.1, 47.6], [-49.8, 55.3]]] as const), [[-48.5, 64], [-48.8, 76.5]], /* (a gate in it, to the low road's eastern half) */ ...(EAST ? [[[-44.4, 79.5], EAST_GATE[0]], [EAST_GATE[1], [-42.7, 90]]] as const : [[[-44.4, 79.5], [-42.7, 90]]] as const), [[-42.7, 90], [-41, 100]], /* (a gate in it, to the quay under the dyers' lift) */ ...(LIFT ? [[[-41, 100], LIFT_GATE[0]], [LIFT_GATE[1], [-40.6, 111.6]]] as const : [[[-41, 100], [-40.6, 111.6]]] as const), [[-40.6, 111.6], [-47.6, 112.3]], [[-47.6, 112.3], [-47.9, 109.8]],
 ];
 /** lamps on posts: x, z, and the way the arm points (degrees, 0 to the south) */
 export const LAMPS: readonly (readonly [x: number, z: number, turn: number])[] = [[-47.4, -63, 60], [-54.6, -46.4, 80], [-57.2, -27.6, 60], [-52.9, -7.6, 90], [-46.6, 12.6, -90], [-65.4, 13.4, 60], [-58.6, 37.6, 60], [-58.2, 54, 90], [-55.4, 69, 90], [-43.7, 85, -90], [-42.2, 102, -70]];
