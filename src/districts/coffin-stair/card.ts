@@ -19,6 +19,8 @@ export const card: Card = {
   ways: [{ at: { x: FOOT.x, y: FOOT.y, z: FOOT.z }, facing: FOOT.facing, wide: FOOT.wide, high: 3, over: 4, to: 'temple-stair' }, { at: { x: DECK.x, y: DECK.y, z: DECK.z }, facing: DECK.facing, wide: DECK.wide, high: 3.4, over: 3, to: 'the-well-west' },
     { at: { x: HEAD.x, y: HEAD.y, z: HEAD.z }, facing: HEAD.facing, wide: HEAD.wide, high: 4, to: 'kitchen-line' },
     { at: { x: BEHIND.x, y: BEHIND.y, z: BEHIND.z }, facing: BEHIND.facing, wide: BEHIND.wide, high: 3, over: 4, to: 'hatless-street' }],
-  spots: { /** where he gets up after he was beaten */ rise: spot(-124.4, FOOT.y, -36.6, 45), middle: spot(-124.4, WELL, -36.6, 45), foot: spot(-122.6, FOOT.y, -38, 45), head: spot(-125, HEAD.y, -36, 45) },
+  spots: { /** where he gets up after he was beaten */ rise: spot(-124.4, FOOT.y, -36.6, 45), middle: spot(-124.4, WELL, -36.6, 45), foot: spot(-122.6, FOOT.y, -38, 45), head: spot(-125, HEAD.y, -36, 45),
+    // (behind the crates at 215, and between the pots at 232.5)
+    'find 1': spot(-120.8, 215, -36.9, -90), 'find 2': spot(-126.8, 232.5, -31.6, 135) },
   open: true, stops: {},
 };
