@@ -25,6 +25,8 @@ const SMALL = [26, 26, 118, 92] as const, LARGE = [54, 54, 140, 150] as const;
 export const offThumbs = (x: number, y: number, w: number, h: number, /** the buttons are at his left */ left = false): number => { const off = left ? x : w - x; return Math.min(w, h) >= 500 ? y : h > w ? Math.min(y, h - 256) : off < 205 ? Math.min(y, 128) : w - off < 170 ? Math.min(y, h - 194) : y; };
 /** and on a desk or an upright phone off the box with his tasks, under the round map: it lay behind it, and only its metres looked out. It stands under it */
 export const offTasks = (x: number, y: number, box: { left: number; right: number; top: number; bottom: number } | null): number => { if (!box || x < box.left - 24 || x > box.right + 24 || y < box.top - 34 || y > box.bottom + 22) return y; return box.bottom + 24; };
+/** Under a long box in a low window there is no room any more: the arrow lay on the menu's buttons there. Then it stands to the left of the box, as high as it was */
+export const clearOf = (x: number, y: number, h: number, box: { left: number; right: number; top: number; bottom: number } | null): { x: number; y: number } => { const low = offTasks(x, y, box); return box && low !== y && low > h - 116 ? { x: box.left - 46, y: Math.min(y, h - 150) } : { x, y: low }; };
 /** over the head of whoever strikes: what to do against it, in a shape and a colour of its own, and it fills up until the blow lands */
 interface Sign { el: HTMLElement; fill: HTMLElement; key: HTMLElement; word: HTMLElement; under: HTMLElement }
 const SIGNS = 5;
@@ -58,10 +60,10 @@ export class Over {
   /** where on the screen it is; `out`: not in the picture, and then it is the place at the edge on the way to it, and `turn` the way there (rad) */
   private find(g: Seen, at: Vec): { x: number; y: number; out: boolean; turn: number } {
     const { camera } = g, v = this.v.set(at.x, at.y, at.z).applyMatrix4(camera.matrixWorldInverse), tan = Math.tan(camera.fov * Math.PI / 360), w = innerWidth, h = innerHeight, behind = v.z > -0.1, d = Math.max(0.1, Math.abs(v.z)), nx = v.x / (d * tan * camera.aspect), ny = -v.y / (d * tan);
-    const edge = Math.min(w, h) < 500 ? SMALL : LARGE, x = (nx * 0.5 + 0.5) * w, y = (ny * 0.5 + 0.5) * h; if (!behind && x > edge[0] && x < w - edge[1] && y > edge[2] * 0.7 && y < h - edge[3] * 0.6) return { x, y: offTasks(x, y, this.tasks), out: false, turn: 0 };
+    const edge = Math.min(w, h) < 500 ? SMALL : LARGE, x = (nx * 0.5 + 0.5) * w, y = (ny * 0.5 + 0.5) * h; if (!behind && x > edge[0] && x < w - edge[1] && y > edge[2] * 0.7 && y < h - edge[3] * 0.6) return { ...clearOf(x, y, h, this.tasks), out: false, turn: 0 };
     // (behind him is down, and to the side he would turn to)
     let dx = behind ? v.x : nx * camera.aspect, dy = behind ? d : ny; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; const cx = w / 2, cy = (edge[2] + h - edge[3]) / 2, k = Math.min((dx > 0 ? w - edge[1] - cx : cx - edge[0]) / Math.max(1e-3, Math.abs(dx)), (h - edge[3] - cy) / Math.max(1e-3, Math.abs(dy)));
-    return { x: cx + dx * k, y: offTasks(cx + dx * k, offThumbs(cx + dx * k, cy + dy * k, w, h, settings.left), /* (a phone on its side has its tasks beside the map: there offThumbs keeps clear of them) */ w > h && h < 500 ? null : this.tasks), out: true, turn: Math.atan2(dx, -dy) };
+    return { ...clearOf(cx + dx * k, offThumbs(cx + dx * k, cy + dy * k, w, h, settings.left), h, /* (a phone on its side has its tasks beside the map: there offThumbs keeps clear of them) */ w > h && h < 500 ? null : this.tasks), out: true, turn: Math.atan2(dx, -dy) };
   }
   /** `to`: where he has to go; `comes`: where the next ones come from, before they are there; `learned`: what he knows of the bosses' blows; `key`: what he presses for it, '' on glass */
   points(g: Seen, to: Vec | null, comes: Vec | null, side: Vec | null = null, learned: Learned | null = null, key: (does: 'parry' | 'dodge' | 'jump') => string = () => ''): void {
