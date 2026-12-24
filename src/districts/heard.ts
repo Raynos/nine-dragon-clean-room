@@ -52,6 +52,7 @@ export const HEARD: Readonly<Record<string, Hears>> = {
   'low-bridge': { bed: { market: .2, below: .2, wind: .24, drips: .1 }, calls: [['paper', 2.4, 7, ['middle', 'stop', 'gate']], ['cloth', 9, 21, ['arcade']], ['small-bell', 16, 36, ['gate']], ['cup', 12, 26, ['tea']]] },
   'the-well-west': { bed: { market: .36, below: .13, wind: .1 }, calls: [['pulley', 4, 11, ['view', 'bend']], ['rope', 10, 24], ['wood', 13, 29, ['camp']]] },
   'boat-yards': { bed: { market: .2, pumps: .34, drips: .18 }, calls: [['mallet', 7, 17, ['slip']], ['saw', 11, 25, ['slip']], ['rope', 14, 32, ['bridge']], ['cup', 14, 30, ['tea']]] },
+  'shadow-yard': { bed: { market: .24, town: .3, drips: .14, below: .05 }, calls: [['wood', 9, 20, ['stage']], ['cup', 9, 21, ['stage']], ['cloth', 12, 26, ['lamp']], ['drop', 5, 13, ['camp']]] },
   'lantern-yard': { bed: { market: .26, town: .3, drips: .12, below: .05 }, calls: [['wood', 6, 15, ['great']], ['saw', 14, 30, ['great']], ['cloth', 7, 17, ['camp']], ['drop', 4, 11, ['stop']], ['cup', 12, 26, ['great']]] },
   'floating-market': { bed: { market: .4, pumps: .1, drips: .3, below: .06 }, calls: [['rope', 5, 13, ['way', 'door']], ['wood', 6, 15, ['way', 'kitchen']], ['drop', 4, 10], ['sizzle', 8, 18, ['kitchen']], ['cup', 11, 24, ['kitchen']]] },
   'wash-steps': { bed: { market: .16, pumps: .3, drips: .34 }, calls: [['cloth', 3.5, 9, ['steps', 'stage']], ['drop', 4, 11, ['steps']], ['wood', 10, 24, ['steps']]] },
