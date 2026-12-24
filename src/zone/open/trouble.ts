@@ -9,6 +9,7 @@ import type { RGB } from '../../hero/garments';
 import { partsOf, type Parts } from '../../yard/parts';
 import type { Part, Zone } from '../open';
 import beatPart from '../parts/beat';
+import jobsPart from '../parts/jobs';
 import { street } from '../people';
 
 /** Where a street has room for it (Ground.trouble). The street runs along z, and x 0 is its middle; `from`: or it begins there and runs that way, and `z` is
@@ -19,7 +20,7 @@ export const STOREY = 12;
 /** is that place in the street, or nearly? */
 export const inStreet = ({ from: w = { x: 0, z: 0, yaw: 0 }, ends: [a, b], half, floor }: Pick<TroubleAt, 'from' | 'ends' | 'half' | 'floor'>, p: Vec): boolean => { const s = Math.sin(w.yaw), c = Math.cos(w.yaw), x = p.x - w.x, z = p.z - w.z, on = x * s + z * c; return Math.abs(x * c - z * s) < half + 14 && on > a - 14 && on < b + 14 && Math.abs(p.y - floor(Math.max(a, Math.min(b, on)))) < STOREY; };
 /** s of quiet before the first, and between two; how long a thief is about; how fast he runs (the hero runs 6.3 m/s) */
-export const TROUBLE = { first: 15, pause: 40, thief: 45, pace: 5.1, far: 9, /** so long before he may come his head is ordered, and so much longer nobody waits for it */ heads: 6, waits: 8 } as const;
+export const TROUBLE = { first: 15, pause: 40, /** and at the most, once he stands there with the contract for him */ sent: 7, thief: 45, pace: 5.1, far: 9, /** so long before he may come his head is ordered, and so much longer nobody waits for it */ heads: 6, waits: 8 } as const;
 /** s of the city's time in which a new player has one goal and not three: until then nobody runs off with a bag or needs his help. Once he has begun the main story they come too */
 export const ALONE = 180;
 export const settled = ({ clock, visit: { file, quests } }: Pick<Zone, 'clock' | 'visit'>): boolean => clock.now >= ALONE || quests.save.over.length > 0 || Object.keys(file.mine.get(beatPart).at).length > 0;
@@ -56,8 +57,10 @@ export class Trouble {
   private free(p: Vec): boolean { return this.unseen(p) && !this.o.fight.foes.some((f) => f.alive && Math.hypot(f.pos.x - p.x, f.pos.y - p.y, f.pos.z - p.z) < ROOM); }
   private shows(s: Standing, p: Vec, facing: number): void { s.hide(false); s.put(p.x, p.z, facing + this.way.yaw); s.pos.y = p.y; }
   private tells(name: string, text: string, where: Vec): void { const { o } = this; o.marks([{ id: 'trouble', kind: 'goal', at: where, name, rim: true }]); o.tasks([{ id: 'trouble', kind: 'event', name, lines: [{ text }], at: where }]); o.mmo.note({ type: 'say', text: name }); }
+  /** He has the contract for this very thief: then the thief comes soon, and nobody else before him. (He was sent there in his first minute, and nobody came for two more) */
+  private get sent(): boolean { const { o } = this, on = o.visit.file.hero.get(jobsPart).on[o.place]; return !!on && o.ground.jobs.some((j) => j.id === on.id && j.deed === 'thief'); }
   /** in turn, and the other one where there is no room for this */
-  private begins(): boolean { return this.here && (this.n % 2 ? this.runs() || this.falls() : this.falls() || this.runs()); }
+  private begins(): boolean { return this.here && (this.sent ? this.runs() : this.n % 2 ? this.runs() || this.falls() : this.falls() || this.runs()); }
   /** the nearest first */
   private near(): number[] { const { z } = this.on(this.o.game.hero.pos); return this.t.from ? [...this.t.spots].sort((a, b) => Math.abs(a - z) - Math.abs(b - z)) : [...this.t.spots]; }
   private falls(): boolean {
@@ -80,11 +83,11 @@ export class Trouble {
   private ends(won: boolean): void {
     const { o, now } = this; if (!now || now.what === 'over') return; const who = now.what === 'two' ? this.man : this.thief, name = now.what === 'two' ? 'Two against one' : 'Stop, thief';
     who.put(who.pos.x, who.pos.z, who.facing); o.marks([]); o.tasks([]); o.offers([]); this.now = { what: 'over', left: 3, who }; this.wait = TROUBLE.pause; this.n++; if (street.event === 'trouble') street.event = null;
-    if (won) { o.haul.gives(o.visit.earner.errand('event'), name, now.what); o.soon(); }
+    if (won) { o.haul.gives(o.visit.earner.errand('event'), name, now.what); o.soon(); } else if (now.what === 'thief') o.mmo.note({ type: 'say', text: 'The thief got away' });
   }
   tick(dt: number): void {
     const { o, now } = this; for (const s of Object.values(this.made)) { s.tick(dt); s.pos.y += (this.t.floor(this.on(s.pos).z) - s.pos.y) * Math.min(1, dt * 14); }
-    if (!now) { if (o.calm && settled(o)) { this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready) { if (street.event === null && this.begins()) { this.due = 0; street.event = 'trouble'; } else { this.wait = 1; if (this.here && street.event === null) this.due++; } } } return; }
+    if (!now) { if (o.calm && (this.sent || settled(o))) { if (this.sent && this.here) this.wait = Math.min(this.wait, TROUBLE.sent); this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready) { if (street.event === null && this.begins()) { this.due = 0; street.event = 'trouble'; } else { this.wait = 1; if (this.here && street.event === null) this.due++; } } } return; }
     if (now.what === 'two') { const { fight } = o; if (fight.dens.cleared(now.den)) this.ends(true); else if (this.gone(now.spot)) this.ends(false); return; }
     if (now.what === 'thief') {
       if (!this.thief.walking) { now.to = now.to === this.t.ends[0] ? this.t.ends[1] : this.t.ends[0]; this.sends(this.thief, 0.4, now.to, TROUBLE.pace); }

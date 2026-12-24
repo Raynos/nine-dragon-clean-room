@@ -9,8 +9,10 @@ import { CHASED, SAID, Open, partsOf, type Base, type Part, type Zone } from '..
 import camps from '../../src/zone/open/camps';
 import { ALONE, inStreet, ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { trouble as lane } from '../../src/districts/dragon-gate/trouble';
+import { jobs } from '../../src/districts/dragon-gate/work';
 import { BRIDGE } from '../../src/zone/city/bridge';
 import beatPart from '../../src/zone/parts/beat';
+import jobsPart from '../../src/zone/parts/jobs';
 import { street } from '../../src/zone/people';
 import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
@@ -62,6 +64,11 @@ describe('the open zone', () => {
   it('gives a new player one goal at a time: nobody is in trouble for three minutes, or until he has begun the main story', async () => {
     const first = async (begun: number): Promise<number> => { let t!: Trouble; const { open, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, lane)) }], { played: 0 }); r.fight.seesAt = () => false; Object.assign(r.hero.pos, { x: -10, y: 250, z: 120 }); let s = 0; for (; s < 400 && !t.now; s += 1 / 60) { if (s >= begun) visit.file.mine.get(beatPart).at.a = 'b'; open.tick(1 / 60); } open.end(); return s; };
     const alone = await first(Infinity); expect(alone).toBeGreaterThan(ALONE); expect(alone, 'whoever leaves the story alone meets them too').toBeLessThan(ALONE + 60); const begun = await first(30); expect(begun).toBeGreaterThan(30); expect(begun).toBeLessThan(90);
+  });
+  it('sends the pickpocket at once to whoever has the contract for him, in his first minute too', async () => {
+    let t!: Trouble; const { open, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, lane)) }], { played: 0, place: 'dragon-gate', ground: { ...GROUND, id: 'dragon-gate', jobs } }); r.fight.seesAt = () => false; Object.assign(r.hero.pos, { x: -10, y: 250, z: 120 });
+    for (let i = 0; i < 20 * 60; i++) open.tick(1 / 60); expect(t.now).toBe(null); visit.file.hero.get(jobsPart).on['dragon-gate'] = { id: 'dragon-gate.pickpocket', have: 0 };
+    let s = 0; for (; s < 60 && !t.now; s += 1 / 60) open.tick(1 / 60); expect(t.now?.what).toBe('thief'); expect(s).toBeLessThan(TROUBLE.sent + TROUBLE.waits + 2); open.end();
   });
   it('knows a street that runs another way, as the bridge to the west, and begins nothing for somebody far from it', async () => {
     let t!: Trouble; const { open, mmo, r } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, BRIDGE)) }], { level: 2 }), run = (s: number): void => { for (let i = 0; i < s * 60 && !t.now; i++) open.tick(1 / 60); }; Object.defineProperty(r.fight, 'fighting', { value: false });
