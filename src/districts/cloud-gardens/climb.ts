@@ -5,6 +5,7 @@ import type { Green } from '../../look/green/green';
 import { climber } from '../../look/green/plants';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { BARE, painted, plain, turned } from '../../look/things/make';
+import { bar } from '../../zone/city/railing';
 import { petals } from './plants';
 import { Y } from './where';
 
@@ -48,9 +49,8 @@ export function climbSolids(): Solid[] {
   for (const { x, from, to, y0, y1 } of FLIGHTS) { const run = Math.abs(to - from), long = Math.hypot(run, y1 - y0), a = Math.atan2(y1 - y0, run) * (to > from ? -1 : 1) / 2, cos = run / long; out.push({ tone: 'floor', x, y: (y0 + y1) / 2 - .08 / cos, z: (from + to) / 2, hx: HALF, hy: .08, hz: long / 2, rot: { x: Math.sin(a), y: 0, z: 0, w: Math.cos(a) } }); }
   for (const [[ax, az], [bx, bz], y0, y1, side] of EDGES) {
     const long = side === 'west' || side === 'east', many = y0 === y1 ? 1 : 6;
-    // a railing leans as its flight does: in upright pieces it was a hand high at the upper end of each, and he stepped on to it
-    const run = Math.hypot(bx - ax, bz - az), a = Math.atan2(y1 - y0, bz - az) / -2, cos = run / Math.hypot(run, y1 - y0), high = HIGH + .1;
-    if (many > 1) out.push({ tone: 'wall', x: ax, y: (y0 + y1) / 2 - .1 + high / 2, z: (az + bz) / 2, hx: .04, hy: high / 2 * cos, hz: run / cos / 2, rot: { x: Math.sin(a), y: 0, z: 0, w: Math.cos(a) } });
+    // a railing climbs as its flight does, in one upright piece: in six it was a hand high at the upper end of each, and he stepped on to it; leaning, as high as it is drawn, he came over it in a dash down the steps
+    if (many > 1) out.push(bar([ax, y0, az], [bx, y1, bz]));
     // (over it an unseen edge, in six upright pieces: each holds from its lower end to a leap over its upper one)
     for (let i = 0; i < many; i++) {
       const t0 = i / many, t1 = (i + 1) / many, lo = y0 + (y1 - y0) * t0, hi = y0 + (y1 - y0) * t1, x = ax + (bx - ax) * (t0 + t1) / 2, z = az + (bz - az) * (t0 + t1) / 2, half = Math.hypot(bx - ax, bz - az) / many / 2, foot = Math.min(lo, hi) - .1, top = Math.max(lo, hi) + HIGH;

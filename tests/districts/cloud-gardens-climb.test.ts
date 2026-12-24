@@ -46,15 +46,16 @@ it('nobody is wedged under the lowest flight: he runs in there from every side a
   expect(stuck).toEqual([]);
 }, 60_000);
 // (24 December 2026: by the arrow up the uppermost flight he went over its low rail at 202.6, 407.3, -138.3 and fell 12 m)
-it('running along a rail, up or down, straight or in a dodge, he stays on the flight', () => {
+// (`roams`: as in the free city, where nothing unseen holds him. In a dash down he passed over the rail)
+it.each([['in a mission', false], ['roaming', true]] as const)('running along a rail, up or down, straight or in a dodge, he stays on the flight, %s', (_, roams) => {
   const over: string[] = [];
   for (const [i, { x, from, to, y0, y1 }] of FLIGHTS.entries()) for (const up of [true, false]) for (const side of [-1, 1]) for (const lean of [.3, 1.3]) for (const dodge of ['', 'running'] as const) {
-    const a = up ? from : to, dz = Math.sign(to - from) * (up ? 1 : -1), l = Math.hypot(lean, 1), dx = side * lean / l, look = { yaw: Math.atan2(dx, dz / l) + Math.PI, pitch: 0 }, h = new Climber(place, { x, y: (up ? y0 : y1) + .06, z: a + dz * .3 }, 0), pad = new CodePad();
+    const a = up ? from : to, dz = Math.sign(to - from) * (up ? 1 : -1), l = Math.hypot(lean, 1), dx = side * lean / l, look = { yaw: Math.atan2(dx, dz / l) + Math.PI, pitch: 0 }, h = new Climber(place, { x, y: (up ? y0 : y1) + .06, z: a + dz * .3 }, 0), pad = new CodePad(); h.roams = roams;
     for (let t = 0, n = 0; t < 2.2; t += M.tick, n++) { pad.now += M.tick; pad.world(dx, dz / l, look); if (dodge && n === 12) pad.press('dodge'); h.tick(pad, look); place.phys.step(); const k = (h.pos.z - from) / (to - from); if (k < 0 || k > 1) break; if (Math.abs(h.pos.x - x) > .75) { over.push(`flight ${i} ${up ? 'up' : 'down'}, side ${side}, lean ${lean}${dodge && `, ${dodge}`}: ${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}`); break; } }
   }
   // (and as he did it: from the landing to the inner side, and slantwise over)
   for (const [x, z] of [[203.8, -139.2], [203.6, -139.5], [203.9, -138.6]] as const) for (const dz of [.4, .75, 1.2]) for (const run of [false, true]) {
-    const l = Math.hypot(1.2, dz), h = new Climber(place, { x, y: LANE + (Y - LANE) * 2 / 3 + (z + 139.7) / 9.2 * 5.67 + .06, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(-1.2, dz) + Math.PI, pitch: 0 };
+    const l = Math.hypot(1.2, dz), h = new Climber(place, { x, y: LANE + (Y - LANE) * 2 / 3 + (z + 139.7) / 9.2 * 5.67 + .06, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(-1.2, dz) + Math.PI, pitch: 0 }; h.roams = roams;
     for (let t = 0, n = 0; t < 2; t += M.tick, n++) { pad.now += M.tick; pad.world(-1.2 / l, dz / l, look); if (run && n === 1) pad.press('dodge'); h.tick(pad, look); place.phys.step(); if (h.pos.x < 202.75) { over.push(`from ${x}, ${z} by ${dz}${run ? ', running' : ''}: ${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}`); break; } }
   }
   expect(over).toEqual([]);
