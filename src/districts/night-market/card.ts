@@ -44,6 +44,8 @@ export const card: Card = {
     // where the stair goes on down into The Well, whose card has the same way from its side
     { at: { x: 13.6, y: 226, z: 90.6 }, facing: Math.PI / 2, wide: 2.4, high: 3, to: 'the-well' },
   ],
+  // (from the square's eastern edge up to the walk round the New Tower)
+  joins: [{ at: { x: 60, y: 226, z: 78.6 }, to: 'tower-stair' }, /* and from the great floor's eastern edge down to the storey under it */ { at: { x: 32.2, y: 226, z: 98.7 }, to: 'dyers-hall' }],
   // (`rise`: where he gets up when he was beaten)
   spots: { ...moved, rise: moved.in }, stops: { stop: 'Night Market' },
   // (when all is over the great sign has gone up out of it)

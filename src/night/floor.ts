@@ -8,6 +8,7 @@ import type { Paint, Shape, V3 } from '../look/parts/shape';
 import { dice } from '../look/stand/street';
 import { facade } from '../look/street/dress';
 import { turned } from '../look/things/make';
+import { GAP, STANDS } from '../districts/dyers-hall/stands';
 import { CORD, edge, EDGE, GOLD, IRON, paper, RAW, RED, rgb, SHAFT, solid, TILE, WOOD, X, Z, type RGB } from './parts';
 import { MIDDLE, STALLS } from './life';
 import { openSquare } from './square';
@@ -44,7 +45,7 @@ export function greatFloor(b: Block, wet: Shape): { feet: Solid[]; shade: Solid[
   feet.push(solid(PORCH.x0, PORCH.x1, -1, 0, EDGE.south, PORCH.z, 'floor'));
   // its edges: a wall to the hip and an iron rail on it, and nothing over that. The northern one is the square's (square.ts)
   const low = (x0: number, z0: number, x1: number, z1: number): void => { feet.push(edge(s, x0, z0, x1, z1)); };
-  const { west, east, north, south } = EDGE; low(west, north, west, south); low(east, north, east, south); const open = openSquare(b, wet); feet.push(...open.feet); shade.push(...open.shade); low(PORCH.x0, south, PORCH.x0, PORCH.z); low(PORCH.x1, south, PORCH.x1, PORCH.z);
+  const { west, east, north, south } = EDGE; low(west, north, west, south); for (const [a, c] of STANDS ? [[north, GAP[0]], [GAP[1], south]] : [[north, south]]) low(east, a!, east, c!); const open = openSquare(b, wet); feet.push(...open.feet); shade.push(...open.shade); low(PORCH.x0, south, PORCH.x0, PORCH.z); low(PORCH.x1, south, PORCH.x1, PORCH.z);
   feet.push(solid(PORCH.x0, PORCH.x1, 0, 4.4, PORCH.z - 0.1, PORCH.z + 0.1));
   // the stair's house from the street behind it: kitchens and homes over them, as high as the storey
   facade(b, { left: [X(11.6), Z(94.6)], right: [X(21), Z(94.6)], from: 0, top: 20.6, seed: 447, reach: 0.55, bare: true }); s.box([X(20.9), 0, Z(82.8)], [X(21.1), 20.6, Z(94.6)], RAW);

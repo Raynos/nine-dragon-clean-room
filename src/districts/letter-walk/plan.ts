@@ -4,6 +4,7 @@
 import type { MovingName } from '../../look/catalogue/moving';
 import type { Solid } from '../../core/place';
 import { LETTERS, NORTH, TOWER } from '../new-tower/plan';
+import { ABOVE, STANDS } from '../tower-stair/stands';
 import { UP, frame, half, on } from '../tower-walk/plan';
 
 export { UP, frame, half, on };
@@ -36,9 +37,9 @@ export const BENCHES: readonly (readonly [n: number, x: number])[] = [[19, 2.3],
 export const BENCH = { z: [4.75, 5.2], half: .9, high: .45 } as const;
 /** from where to where slice n goes, `z` out from the wall */
 export const side = (n: number, z: number): readonly [from: number, to: number] => [n === LAST ? 3.307 - .0985 * z : -half(z), n === FIRST ? START : half(z)];
-/** its railings in slice n, each from one place (x, z) to the next. At both ends it goes on in the railing of a bridge */
+/** (the first has a gap where the stair from the market comes up) its railings in slice n, each from one place (x, z) to the next. At both ends it goes on in the railing of a bridge */
 export function rails(n: number): (readonly (readonly [number, number])[])[] {
-  const h = half(EDGE); return n === FIRST ? [[[-h, EDGE], [START, EDGE], [START, NORTH.out]]] : [[[side(n, EDGE)[0], EDGE], [h, EDGE]]];
+  const h = half(EDGE); return n === FIRST ? (STANDS ? [[[-h, EDGE], [ABOVE[0], EDGE]], [[ABOVE[1], EDGE], [START, EDGE], [START, NORTH.out]]] : [[[-h, EDGE], [START, EDGE], [START, NORTH.out]]]) : [[[side(n, EDGE)[0], EDGE], [h, EDGE]]];
 }
 /** m: so high over the railing he is held on foot */ const HOLDS = 8;
 /** what one stands on and bumps into, in the city's metres */

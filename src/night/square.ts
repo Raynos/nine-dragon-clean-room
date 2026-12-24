@@ -9,6 +9,7 @@ import { dice } from '../look/stand/street';
 import { facade } from '../look/street/dress';
 import { turned } from '../look/things/make';
 import { CLOTHS, DRUM, HOUSES, KITCHEN, LANTERNS, LIONS, TREE, VIEWS, type House } from './life';
+import { BELOW, STANDS } from '../districts/tower-stair/stands';
 import { CORD, EDGE, edge, GOLD, IRON, paper, RAW, RED, rgb, SHAFT, solid, WOOD, X, Z, type RGB } from './parts';
 
 /** its three decks: the middle one reaches out farthest */
@@ -121,7 +122,7 @@ export function openSquare(b: Block, wet: Shape): { feet: Solid[]; shade: Solid[
   for (const [x, z0, foot] of [[-46, 62.6, -29.6], [-37, 62.6, -29.4], [-29, 62.6, -29], [-19, 57, -19], [-13, 57, -18.4], [21, 65.6, 21], [31, 65.6, 31], [42, 65.6, 31.4], [54, 65.6, 31.6]] as const) { s.box([X(x) - 0.3, -1.9, Z(z0)], [X(x) + 0.3, -0.9, Z(south + 0.6)], SHAFT, { bevel: 0.03, skip: 'Y' }); for (const [t, down] of [[0.12, -15], [0.55, -9]] as const) s.tube([[X(x), -1.6, Z(z0 + (south - z0) * t)], [X(foot), down, Z(83.6)]], 0.24, IRON, 7); }
   // its edge: the same wall to the hip as everywhere, all the way round from column to column
   const low = (x0: number, z0: number, x1: number, z1: number): void => { feet.push(edge(s, Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1))); }, i = 0.2;
-  low(west.x0 + i, south - i, EDGE.west, south - i); low(west.x0 + i, west.z0 + i, west.x0 + i, south - i); low(west.x0 + i, west.z0 + i, middle.x0 + i, west.z0 + i); low(middle.x0 + i, middle.z0 + i, middle.x0 + i, west.z0 + i); low(middle.x0 + i, middle.z0 + i, middle.x1 - i, middle.z0 + i); low(middle.x1 - i, middle.z0 + i, middle.x1 - i, east.z0 + i); low(middle.x1 - i, east.z0 + i, east.x1 - i, east.z0 + i); low(east.x1 - i, east.z0 + i, east.x1 - i, south - i); low(EDGE.east, south - i, east.x1 - i, south - i);
+  low(west.x0 + i, south - i, EDGE.west, south - i); low(west.x0 + i, west.z0 + i, west.x0 + i, south - i); low(west.x0 + i, west.z0 + i, middle.x0 + i, west.z0 + i); low(middle.x0 + i, middle.z0 + i, middle.x0 + i, west.z0 + i); low(middle.x0 + i, middle.z0 + i, middle.x1 - i, middle.z0 + i); low(middle.x1 - i, middle.z0 + i, middle.x1 - i, east.z0 + i); low(middle.x1 - i, east.z0 + i, east.x1 - i, east.z0 + i); for (const [a, c] of STANDS ? [[east.z0 + i, BELOW.z0], [BELOW.z1, south - i]] : [[east.z0 + i, south - i]]) low(east.x1 - i, a!, east.x1 - i, c!); low(EDGE.east, south - i, east.x1 - i, south - i);
   for (const h of HOUSES) house(b, h, feet, shade); tree(b, feet); sights(b, feet); lanterns(s, feet); cloths(s, feet, shade); for (const [x, z, colour] of POOLS) s.lamp({ at: [X(x), 4.4, Z(z)], colour: rgb(colour), power: 150, reach: 9.5, kind: 'lamp' });
   for (const [n, line] of POLES.entries()) for (const [k, [x, z]] of line.entries()) {
     s.tube([[X(x), 0, Z(z)], [X(x), 5.3, Z(z)]], 0.06, RED, 7); s.box([X(x) - 0.16, 0, Z(z) - 0.16], [X(x) + 0.16, 0.5, Z(z) + 0.16], RAW, { bevel: 0.03, skip: 'y' }); feet.push(solid(x - 0.16, x + 0.16, 0, 3, z - 0.16, z + 0.16));
