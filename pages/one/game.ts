@@ -29,6 +29,8 @@ import { Worn } from '../../src/faces/worn';
 import * as THREE from 'three/webgpu';
 import { MovesBody, movesOf, register } from '../../src/moves/page/body';
 import { FoeBody, HeroBody, lookIn, roleOf } from '../../src/yard/bodies';
+import { MOST, MOST_PHONE, oneTooMany, STAND, STAND_PHONE, whoStands, worn } from '../../src/yard/spare';
+import { ends } from '../../src/draw/ends';
 import { heroParts, partsOf, type Parts } from '../../src/yard/parts';
 import { Contact } from '../../src/yard/contact';
 import { SteelBlur } from '../../src/yard/effects';
@@ -192,16 +194,17 @@ export class OneGame implements PlayedGame {
   }
   waiting(): THREE.Object3D[] { return this.spare.map((b) => b.body.group); }
   private bodies(world: number): void {
-    const { fight, foes, spare, feet, scene, shown } = this, now = new Set(fight.foes);
+    const { fight, foes, spare, feet, scene, shown } = this, stand = whoStands(fight.foes, feet, this.told.phone ? STAND_PHONE : STAND), now = new Set(stand);
     // (whoever comes into sight far off stands there a moment later, once his head is painted beside the page, and one in each picture: a body made here stops it for 50 to 200 ms)
     let made = false; const off = (f: Foe): boolean => Math.hypot(f.pos.x - feet.x, f.pos.z - feet.z) > FAR_OFF;
     if (this.early && ++this.drawnEarly > 200) this.early = false; /* (nobody covered this place: then he is made at once, as in a fight) */
-    for (const f of fight.foes) {
+    for (const f of stand) {
       const own = this.worn.get(f), dt = fight.holds(f) ? 0 : world;
       if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); this.light.edge?.on(own.group); } own.draw(dt, feet); continue; }
-      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id && lookIn(x.foe) === lookIn(f)); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (!this.heads.has(f) && (this.early || off(f))) { void this.headed(f); continue; } else if (made && off(f)) continue; else { made = true; b = new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
+      let b = foes.get(f); if (!b) { const i = spare.findIndex((x) => x.foe.kind.id === f.kind.id && lookIn(x.foe) === lookIn(f)); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (!this.heads.has(f) && (this.early || off(f))) { void this.headed(f); continue; } else if (made && off(f)) continue; else { made = true; b = new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); worn(b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
     }
     for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); spare.push(b); }
+    /* (one in each picture, so that ten who go at once don't stop it) */ const gone = oneTooMany(spare, this.told.phone ? MOST_PHONE : MOST); if (gone) ends(gone.body.group);
     for (const own of shown) if (![...now].some((f) => this.worn.get(f) === own)) { scene.remove(own.group); shown.delete(own); }
   }
   /** its ground comes in as he goes */ get comesIn(): boolean { return !!this.comes; }
