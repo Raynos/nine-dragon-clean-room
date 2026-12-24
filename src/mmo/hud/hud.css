@@ -55,7 +55,7 @@
 
 /* ---- the round map, the goal under it */
 .mmo-side { position: absolute; right: var(--r); top: var(--t); width: 250px; display: flex; flex-direction: column; align-items: flex-end; }
-/* (it ends over the menu's buttons, however much there is to do; in a low window the round map and the words are smaller first) */ @media (min-width: 701px) and (min-height: 501px) { .mmo-side { max-height: calc(100vh - var(--t) - var(--b) - 58px); } .mmo-side > * { flex: none; } .mmo-side > .mmo-track { flex: 0 1 auto; min-height: 0; overflow: hidden; } }
+/* (it ends over the menu's buttons, however much there is to do; in a low window the round map and the words are smaller first) */ @media (min-width: 701px) and (min-height: 501px) { .mmo-side { max-height: calc(100vh - var(--t) - var(--b) - 58px); } .mmo-side > * { flex: none; } .mmo-side > .mmo-track { flex: 0 1 auto; min-height: 0; overflow: hidden; } .mmo-track.bare { display: none; } }
 .mmo-disc { position: relative; width: 172px; height: 172px; border-radius: 50%; background: conic-gradient(from 30deg, #6d4f25, #f6d58d 14%, #9c7435 30%, #5a411f 50%, #e6bd6b 66%, #7c5a2a 84%, #6d4f25); box-shadow: 0 0 0 1px #0a0708, 0 6px 18px #000a; }
 .mmo-round { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 50%; box-shadow: 0 0 0 2px #0c0809; }
 .mmo-zone { width: 172px; margin-top: 8px; text-align: center; font-size: 15px; font-weight: 650; text-shadow: 0 1px 3px #000, 0 0 8px #000c; } .mmo-zone[hidden] { display: none; } .mmo-zone small { display: block; font-size: 12.5px; font-weight: 550; opacity: .85; } .mmo-zone small:empty { display: none; }
