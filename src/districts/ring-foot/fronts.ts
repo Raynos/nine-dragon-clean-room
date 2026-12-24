@@ -4,10 +4,11 @@ import { ROOMS } from '../../look/parts/panes';
 import { DOOR, awning, balcony, cooler, door, neonSign, pipes, plant, shutFront, signBoard, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { ball, plain } from '../../look/things/make';
+import { line, posts, rises, risen } from '../ring-rail';
 import { HALF, STEP } from '../white-wards/where';
 import { BRASS, CHROME, COATS, DARK, IRON, OLD, ROOF, STEEL, TUBES } from './paint';
 import { room } from './rooms';
-import { CEILING, GATE, HOUSES, NEXT, OPEN, RAIL, ROOMS_AT, SKIN, on, tradeOf, turnOf, type Kind, type Room, type Trade } from './where';
+import { CEILING, GATE, HOUSES, LATE, NEXT, OPEN, RAIL, ROOMS_AT, SKIN, on, tradeOf, turnOf, type Kind, type Room, type Trade } from './where';
 
 const W = HALF + .02, INSIDE: Readonly<Record<Trade, readonly number[]>> = { cloth: [ROOMS.tailor, ROOMS.tailor, ROOMS.goods], wire: [ROOMS.repairs, ROOMS.goods, ROOMS.workshop], glass: [ROOMS.noodleShop, ROOMS.mahjong, ROOMS.tea] }, HOME = [ROOMS.living, ROOMS.bedroom, ROOMS.kitchen, ROOMS.corridor];
 /** the hole in a house's ground floor, left of the steps */
@@ -66,10 +67,10 @@ function ribbon(s: Shape, bay: number): void {
 /** the rail over the hollow, open where a stair or a floor meets the street, and a handrail on both sides of the steps */
 export const railsOf = (bay: number): readonly (readonly [number, number])[] => (OPEN.has(bay) ? [[RAIL.x0, GATE.x0], [GATE.x1, RAIL.x1]] : [[RAIL.x0, RAIL.x1]]);
 function railing(s: Shape, bay: number): void {
-  const c = COATS[tradeOf(bay)], { x0, x1, z, high } = RAIL;
+  const c = COATS[tradeOf(bay)], { x0, x1, z, high } = RAIL, late = LATE.has(bay);
   for (const [a, b] of railsOf(bay)) {
-    const n = Math.max(1, Math.round((b - a) / 1.45)); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; s.box([x - .032, -.05, z - .032], [x + .032, high, z + .032], c.rail, { bevel: .01 }); } if (b - a < .3) continue;
-    s.box([a, high, z - .05], [b, high + .06, z + .05], c.grip, { bevel: .015 }); s.box([a, .1, z - .02], [b, .14, z + .02], c.rail); s.box([a, .62, z - .015], [b, .65, z + .015], c.rail); for (let x = a + .24; x < b; x += .24) s.tube([[x, .12, z], [x, high, z]], .011, c.rail, 4);
+    for (const x of posts(a, b, 1.45, late)) s.box([x - .032, -.05, z - .032], [x + .032, high + risen(x, late), z + .032], c.rail, { bevel: .01 }); if (b - a < .3) continue;
+    s.tube(line(a, b, high + .03, z, late), .045, c.grip, 7, true); for (const [y, thick] of [[.12, .02], [.635, .015]] as const) s.tube(line(a, b, y, z, late), thick, c.rail, 4); for (let x = a + .24; x < b; x += .24) s.tube([[x, .12 + risen(x, late), z], [x, high + risen(x, late), z]], .011, c.rail, 4);
   }
   // the city's steps lie square to the next bay, not to this one: so do their handrails, and the worn paint on their edges
   s.at([.53, 0, 2.07], -15, () => { for (const zz of [1.55, -1.75]) s.tube([[-.85, 0, zz], [-.85, .92, zz], [.8, .92 + STEP, zz], [.8, STEP - .1, zz]], .026, c.grip, 6); });

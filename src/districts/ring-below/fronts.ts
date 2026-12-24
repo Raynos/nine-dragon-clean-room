@@ -4,6 +4,7 @@ import { ROOMS } from '../../look/parts/panes';
 import { DOOR, awning, balcony, cooler, door, pipes, plant, shutFront, signBoard, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { ball, plain } from '../../look/things/make';
+import { line, posts, rises, risen } from '../ring-rail';
 import { HALF, STEP } from '../white-wards/where';
 import { COATS, CHROME, COPPER, DARK, IRON, OLD, ROOF, STEEL } from './paint';
 import { CEILING, HOUSES, NEXT, ROOMS_AT, SKIN, UP, on, tradeOf, turnOf, type Kind, type Trade } from './where';
@@ -61,8 +62,8 @@ function ribbon(s: Shape, bay: number): void {
 export const RAIL = { x0: -3.55, x1: .8, z: 4.33, high: 1.12 } as const;
 function railing(s: Shape, bay: number): void {
   const c = COATS[tradeOf(bay)], { x0, x1, z, high } = RAIL, thick = tradeOf(bay) === 'herb' ? .045 : .03;
-  for (const x of [x0, x0 + 1.45, x0 + 2.9, x1]) s.box([x - thick, -.05, z - thick], [x + thick, high, z + thick], c.rail, { bevel: .01 }); s.box([x0, high, z - .05], [x1, high + .06, z + .05], c.grip, { bevel: .015 }); s.box([x0, .1, z - .02], [x1, .14, z + .02], c.rail); s.box([x0, .62, z - .015], [x1, .65, z + .015], c.rail);
-  for (let k = 1; k < 18; k++) { const x = x0 + k * (x1 - x0) / 18; s.tube([[x, .12, z], [x, high, z]], .011, c.rail, 4); }
+  for (const x of posts(x0, x1, 1.45)) s.box([x - thick, -.05, z - thick], [x + thick, high + risen(x), z + thick], c.rail, { bevel: .01 }); s.tube(line(x0, x1, high + .03, z), .045, c.grip, 7, true); for (const [y, wide] of [[.12, .02], [.635, .015]] as const) s.tube(line(x0, x1, y, z), wide, c.rail, 4);
+  for (let k = 1; k < 18; k++) { const x = x0 + k * (x1 - x0) / 18; s.tube([[x, .12 + risen(x), z], [x, high + risen(x), z]], .011, c.rail, 4); }
   // the city's steps lie square to the next bay, not to this one: so do their handrails, and the worn paint on their edges
   s.at([.53, 0, 2.07], -15, () => { for (const zz of [1.55, -1.75]) s.tube([[-.85, 0, zz], [-.85, .92, zz], [.8, .92 + STEP, zz], [.8, STEP - .1, zz]], .026, c.grip, 6); });
   for (const [x, z, half, high] of [[.53, 2.07, .75, .16], [.23, 1.99, .15, .32], [.53, 2.07, .15, .48], [.82, 2.15, .15, .64], [1.1, 2.22, .15, .8]] as const) s.at([x, 0, z], -15, () => { s.box([-half - .008, high - .05, -2.05], [-half + .05, high + .005, 2.05], c.line); });

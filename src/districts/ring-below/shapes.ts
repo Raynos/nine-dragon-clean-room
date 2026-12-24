@@ -5,6 +5,7 @@ import { line } from '../../look/green/washing';
 import type { Turned } from '../../look/light/boxes';
 import { Shape, type V3 } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
+import { rises } from '../ring-rail';
 import { HALF, RAD } from '../white-wards/where';
 import { RAIL, bayOf } from './fronts';
 import { DARK } from './paint';
@@ -21,7 +22,7 @@ export function solids(): Solid[] {
   for (const bay of BAYS) {
     const kind = ROOMS_AT[bay]; if (kind) { out.push(block(bay, -HALF, -2.09, 0, CEILING, -.3, .05), block(bay, 2.09, HALF, 0, CEILING, -.3, .05), block(bay, -HALF, HALF, CEILING, SKIN, -.3, .1), block(bay, -2.9, 2.9, 0, CEILING, -DEEP - .3, -DEEP)); for (const [a, b, y, c, d] of STANDS[kind]) out.push(block(bay, a, b, 0, y, c, d)); }
     else { const high = Math.min(HOUSES[bay]![0], SKIN); out.push(block(bay, -HALF, HALF, 0, high + (high < SKIN ? .8 : 0), -.3, .02)); }
-    out.push(block(bay, RAIL.x0 - .05, RAIL.x1 + .1, -1.1, 1.18, RAIL.z - .06, RAIL.z + .06));
+    for (const [p, q, up] of rises(RAIL.x0 - .05, RAIL.x1 + .1)) out.push(block(bay, p, q, -1.1, 1.18 + up, RAIL.z - .06, RAIL.z + .06));
   }
   for (const { bay, at: [ax, ay, az], half: [hx, hy, hz], turn } of stops()) { const [x, y, z] = on(bay, ax, ay, az), h = (turnOf(bay) + turn) * RAD / 2; out.push({ x, y, z, hx, hy, hz, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' }); }
   // over the gate's own bays the wards' card draws two fronts where the city has a hole

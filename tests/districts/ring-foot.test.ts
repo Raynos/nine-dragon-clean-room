@@ -6,6 +6,7 @@ import { shapes, solids } from '../../src/districts/ring-foot/shapes';
 import { card } from '../../src/districts/ring-foot/card';
 import { people } from '../../src/districts/ring-foot/people';
 import { zone } from '../../src/districts/ring-foot/zone';
+import { risen } from '../../src/districts/ring-rail';
 import { AT, BAYS, DECKS, FLIGHTS, on, type Deck } from '../../src/districts/ring-foot/where';
 
 type P = readonly [number, number, number];
@@ -21,6 +22,21 @@ describe('the stairs across the hollow', () => {
     const long = Math.hypot(b[0] - a[0], b[2] - a[2]), ux = (b[0] - a[0]) / long, uz = (b[2] - a[2]) / long; for (let s = -.5; s <= long + .5; s += .25) { const t = Math.max(0, Math.min(1, s / long)), y = a[1] + (b[1] - a[1]) * t; for (const o of [-.8, 0, .8]) { const p: P = [a[0] + ux * s + uz * o, y, a[2] + uz * s - ux * o]; expect(borne(p), `no floor at ${s.toFixed(2)}, ${o}`).toBe(true); for (const up of [.6, 1.2, 1.9]) { const hit = ALL.find((w) => within(w, [p[0], p[1] + up, p[2]])); expect(hit, `in his way at ${s.toFixed(2)}, ${o}, ${up}: ${JSON.stringify(hit)}`).toBeUndefined(); } } }
   });
   test('every gate leads on: its floor meets the street and a stair or a floor', () => { for (const d of DECKS.filter((q) => q.id === `gate${q.bay}`)) for (let z = 3.6; z < 6.7; z += .2) { const p = mid(d, -2.17, z); expect(borne(p) || z < 4.4, `${d.id} ${z.toFixed(1)}`).toBe(true); expect(WALLS.find((w) => within(w, [p[0], p[1] + .8, p[2]], .25)), `${d.id} ${z.toFixed(1)}`).toBeUndefined(); } });
+});
+test('the rail beside the steps climbs with them, and before them: 1.1 m over every step, also for whoever dashes down', () => {
+  // (the steps beside the rail: where each begins, and how high it is)
+  for (const [x, up] of [[-.82, .16], [-.52, .32], [-.23, .48], [.06, .64], [.34, .8]] as const) { expect(1.18 + risen(x) - up, `step at ${x}`).toBeGreaterThan(1.1); expect(1.18 + risen(x - .5) - up, `half a metre before the step at ${x}`).toBeGreaterThan(1); }
+});
+test('no floor over the hollow has an open edge wide enough for him', () => {
+  // (a pace beyond the edge: a floor, a stair or the street within a step's reach, or something that holds him on the edge)
+  const under = ([x, y, z]: P): boolean => FLOORS.some((b) => [.5, .3, .1, -.1, -.3, -.5, -.7].some((d) => within(b, [x, y + d, z]))) || (Math.hypot(x, z) > 16.2 && BAYS.some((bay) => Math.abs(on(bay, 0, 0, 0)[1] - y) < 1.2)), open: string[] = [];
+  for (const d of DECKS) for (const [ax, az, bx, bz, ox, oz] of [[d.x0, d.z0, d.x0, d.z1, -1, 0], [d.x1, d.z0, d.x1, d.z1, 1, 0], [d.x0, d.z1, d.x1, d.z1, 0, 1], [d.x0, d.z0, d.x1, d.z0, 0, -1]] as const) {
+    const long = Math.hypot(bx - ax, bz - az), n = Math.round(long / .1); let run = 0; for (let i = 0; i <= n; i++) {
+      const x = ax + (bx - ax) * i / n, z = az + (bz - az) * i / n, edge = mid(d, x, z), out = mid(d, x + ox * .4, z + oz * .4), bare = !under(out) && !WALLS.some((w) => within(w, [edge[0], edge[1] + .8, edge[2]], .1));
+      run = bare ? run + 1 : 0; if (run === 6) open.push(`${d.id}: ${x.toFixed(1)}, ${z.toFixed(1)}`);
+    }
+  }
+  expect(open).toEqual([]);
 });
 test('what it draws', () => { const { look, lamps } = shapes({ phone: false }); let n = 0; for (const s of Object.values(look.shapes)) n += s.triangles; const small = Object.values(shapes({ phone: true }).look.shapes).reduce((k, s) => k + s.triangles, 0); console.log(n, small, lamps.length); expect(n).toBeLessThan(700_000); expect(lamps.length).toBeLessThan(260); });
 describe('who is there', () => {
