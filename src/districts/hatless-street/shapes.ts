@@ -42,6 +42,25 @@ function backs(s: Shape, out: boolean): void {
   // the house that ends the street
   s.box([END + .05, -1.2, -BACK], [END + 4, levelOf(N - 1) + 7.38, BACK], WALLS[3]!, { skip: 'yx' });
 }
+/** the letterboxes' paints: post green, red, slate, cream, rust */ const TINS: readonly V3[] = [[.022, .055, .036], [.11, .022, .014], [.028, .042, .062], [.13, .105, .07], [.075, .034, .018]];
+/** The first house's side, 2 m before whoever comes up the lane: a letterbox for each of the ten doors with a lamp over them, a barred window, a bench. It hangs in the street's own frame, its face at x = FIRST */
+function foot(s: Shape, out: boolean): void {
+  const x = FIRST - .02;
+  // two rows of five, no two of one tin; a slot, a little door and its knob
+  s.box([x - .03, 1.12, 3.24], [x, 1.94, 5.08], BOARD, { bevel: .008 });
+  for (let i = 0; i < 10; i++) { const z = 3.32 + (i % 5) * .345, y = i < 5 ? 1.56 : 1.18, dye = TINS[(i * 3 + (i > 4 ? 1 : 0)) % 5]!, lid = (k: number): Paint => plain([dye[0] * k, dye[1] * k, dye[2] * k], { grime: .9, wet: .3 }); s.box([x - .17, y, z], [x - .03, y + .31, z + .3], lid(.75), { bevel: .014 }); s.box([x - .185, y + .285, z - .012], [x - .03, y + .315, z + .312], lid(.55), { bevel: .006 }); s.box([x - .178, y + .222, z + .06], [x - .168, y + .25, z + .24], SOOT); s.box([x - .18, y + .025, z + .03], [x - .17, y + .195, z + .27], lid(1), { bevel: .004 }); s.box([x - .19, y + .1, z + .235], [x - .174, y + .125, z + .255], COPING); }
+  // the lamp: an iron arm, a tin shade, a warm bulb
+  s.dead = out; s.tube([[x, 2.62, 4.16], [x - .16, 2.86, 4.16], [x - .5, 2.88, 4.16], [x - .62, 2.74, 4.16]], .02, IRON, 6, true); turned(s, [x - .62, 2.5, 4.16], [[.24, 0], [.25, .01], [.19, .08], [.06, .17], [.04, .25], [0, .26]], GREEN, 16); turned(s, [x - .62, 2.46, 4.16], [[0, 0], [.035, .01], [.05, .05], [.03, .1], [0, .12]], plain([1, .74, .42], { glow: .9 }), 10);
+  s.lamp({ at: [x - .7, 2.34, 4.16], colour: [1, .7, .4], power: 34, reach: 9, kind: 'lamp' }); s.dead = false;
+  // the window of whoever lives there, its curtain drawn half over it
+  s.box([x - .05, 1.2, 5.5], [x, 2.52, 6.62], WOOD, { bevel: .01 }); s.box([x - .058, 1.29, 5.59], [x - .05, 2.43, 6.53], out ? PANE : plain([1, .56, .24], { glow: .07 })); s.box([x - .064, 1.29, 5.59], [x - .058, 2.43, 6.0], p('concrete-plain', [.62, .2, .13], { grime: .3 })); for (const q of [5.6, 5.83, 6.06, 6.29, 6.52]) s.tube([[x - .16, 1.18, q], [x - .16, 2.54, q]], .012, GREEN, 5); for (const y of [1.18, 1.86, 2.54]) s.tube([[x - .16, y, 5.5], [x - .16, y, 6.62]], .014, GREEN, 5);
+  s.box([x - .24, 1.1, 5.42], [x + .02, 1.17, 6.7], COPING, { bevel: .01 }); s.box([x - .3, 2.66, 5.36], [x, 2.7, 6.76], SHEETS[0]!); for (const z of [5.5, 6.62]) s.tube([[x, 2.46, z], [x - .27, 2.66, z]], .012, IRON, 4);
+  // a bench to wait for the postman on, and two pots
+  for (const z of [5.5, 6.5]) s.box([x - .5, 0, z - .04], [x - .14, .4, z + .04], WOOD); for (let i = 0; i < 3; i++) s.box([x - .54 + i * .145, .4, 5.3], [x - .54 + i * .145 + .13, .44, 6.7], BOARD, { bevel: .01 });
+  for (const [z, seed] of [[2.98, 2], [5.24, 5]] as const) { can(s, [x - .25, 0, z - .06], .13, .24, CLAY, 12, SOOT); for (let i = 0; i < 11; i++) { const u = i * 2.4 + seed, w = .05 + (i % 3) * .05; s.quad([x - .25, .22, z - .06], [x - .25 + Math.cos(u) * w, .5 + (i % 4) * .05, z - .06 + Math.sin(u) * w], [x - .25 + Math.cos(u + .5) * w * 1.7, .44 + (i % 4) * .05, z - .06 + Math.sin(u + .5) * w * 1.7], [x - .25, .24, z - .06], p('concrete-plain', [.16, .34, .12])); } }
+  // the wire to the lamp, and damp under the coping: a second pipe where the two walls meet
+  s.tube([[x - .02, 2.62, 4.16], [x - .02, 3.4, 4.2], [x - .02, 3.42, 7.0]], .011, SOOT, 4); s.tube([[x - .07, roofOf(0), HALF + .2], [x - .07, .1, HALF + .2]], .035, IRON, 6);
+}
 function roofs(s: Shape): void {
   for (let k = 0; k < N; k++) for (const side of [1, -1]) {
     const a = FIRST + k * TERRACE, b = a + TERRACE, y = roofOf(k), lo = side > 0 ? HALF : -BACK, hi = side > 0 ? BACK : -HALF; s.box([a, y - .02, lo + .02], [b, y + .012, hi - .02], TAR, { skip: 'yxXzZ' });
@@ -117,7 +136,7 @@ function lane(s: Shape, wet: Shape, out: boolean): void {
 }
 export const shapes: Shapes = () => {
   const out = isOut(), { look, solids: more, lamps, prints } = streetShapes(out ? OUT : PLAN, ({ walls: s }) => {
-    s.at(spot(0, 0), TURN, () => { backs(s, out); roofs(s); nosings(s); nails(s); if (out) oil(s); stair(s); room(s); for (const [a, b] of RAILS) railing(s, [a[0], .03, a[1]], [b[0], .03, b[1]]); });
+    s.at(spot(0, 0), TURN, () => { backs(s, out); foot(s, out); roofs(s); nosings(s); nails(s); if (out) oil(s); stair(s); room(s); for (const [a, b] of RAILS) railing(s, [a[0], .03, a[1]], [b[0], .03, b[1]]); });
     // three lamps on the way there, which hang on the city's wire like everything here
     s.dead = out; for (const [x, z, turn] of [[LANE[1]![0] + 1.9, LANE[1]![1] - .6, -80], [LANE[3]![0] + 1.95, LANE[3]![1], -90]] as const) s.at([x, DECK, z], turn, () => yardLamp(s)); s.dead = false;
   });

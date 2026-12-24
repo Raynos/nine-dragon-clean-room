@@ -90,9 +90,11 @@ function basin(s: Shape): void {
 /** the one still water: it stands brim-full, and nothing moves it */
 export function water(wet: Shape): void { const { x0, x1, z0, z1, high } = BASIN, y = Y + high - .008, t = .15; wet.quad([x0 + t, y, z1 - t], [x1 - t, y, z1 - t], [x1 - t, y, z0 + t], [x0 + t, y, z0 + t], { scan: 'plain', tint: [.5, .56, .6], metal: 1, wet: 1, grime: 0 }); }
 export const treeAt = (z: number): number => edge(z) + TREE.out;
+/** z of the light posts, each half-way between two trees that stand near each other, behind the bench there if there is one */ const POSTS = [-202.6, -167.9, -146.3, -139.6, -133.2, -114.7] as const;
 export function furniture(b: Block): void {
   const s = b.walls; dense(b.leaves, s, 17, [HEDGED.x, HEDGED.from], [HEDGED.x, BRIDGE.z0 - .28], Y + 1, .27, .75); dense(b.leaves, s, 18, [HEDGED.x, BRIDGE.z1 + .28], [HEDGED.x, HEDGED.to], Y + 1, .27, .75);
   // where the bridge comes in the hedge ends at two posts with light in them
   for (const z of [BRIDGE.z0 - .02, BRIDGE.z1 + .02]) { s.box([HEDGED.x - .33, Y, z - .27], [HEDGED.x + .33, Y + 1.9, z + .27], WALL, { skip: 'y', bevel: .02 }); s.box([HEDGED.x - .22, Y + 1.9, z - .17], [HEDGED.x + .22, Y + 2.35, z + .17], { ...ALABASTER, glow: .12 }, { skip: 'yY' }); s.box([HEDGED.x - .34, Y + 2.35, z - .28], [HEDGED.x + .34, Y + 2.42, z + .28], BRONZE, { bevel: .015 }); } TREES.forEach((z, i) => tree(b, treeAt(z), z, i + 5)); for (const z of BENCHES) bench(s, treeAt(z) - .1, z); basin(s);
-  for (const z of [-224.2, -197.6, -171.4, -143.2, -130.4, -117.2]) s.lamp({ at: [treeAt(z) + .3, Y + .8, z], colour: WARM, power: 16, reach: 5, kind: 'lamp' });
+  // a low post with light in it between two trees at a time, which reaches the sides they turn to each other: one goes along the row and sees just these. (A lamp in the box, under the crown, left them black cubes)
+  for (const z of POSTS) { const x = treeAt(z) - .5; s.box([x - .07, Y, z - .07], [x + .07, Y + .82, z + .07], BRONZE, { skip: 'yY', bevel: .012 }); s.box([x - .055, Y + .82, z - .055], [x + .055, Y + 1.02, z + .055], { ...ALABASTER, glow: .16 }, { skip: 'yY' }); s.box([x - .08, Y + 1.02, z - .08], [x + .08, Y + 1.05, z + .08], BRONZE); s.lamp({ at: [x + .4, Y + 1.35, z], colour: WARM, power: 30, reach: 6.5, kind: 'lamp' }); }
 }

@@ -32,11 +32,11 @@ export function plates(wet: Shape, from = DRAWN, to = TO + .4): void {
       const k = .82 + r() * .32, worn = Math.abs(q0 + q1) < .5; flat(a + .012, b - .012, q0, q1, .014, { ...PLATE, tint: [.5 * k * (worn ? 1.25 : 1), .52 * k * (worn ? 1.2 : 1), .52 * k * (worn ? 1.12 : 1)], wet: worn ? .85 : .4 + r() * .3, grime: worn ? .35 : .75 });
     }
     // the hollow under the strips: dark, with the show's blue in it
-    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: a > TO ? [.02 + .01 * far(a), .025 + .115 * far(a), .03 + .17 * far(a)] : [.02 + .04 * far(a), .025 + .245 * far(a), .03 + .35 * far(a)], glow: (.22 + .34 * fromBelow((a + b) / 2)) * dim((a + b) / 2) });
+    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: a > TO ? [.02 + .01 * far(a), .025 + .115 * far(a), .03 + .17 * far(a)] : [.02 + .04 * far(a), .025 + .245 * far(a), .03 + .35 * far(a)], glow: (.09 + .15 * fromBelow((a + b) / 2)) * dim((a + b) / 2) });
   }
   // the light that comes up through them lies on the plates to each side, and fades within 1.1 m
   for (const q of GRATES) for (const k of [-1, 1]) for (let x = from; x < to - .4; x += 2.4) {
-    const x1 = Math.min(to, x + 2.4), ids = [.38, .74, 1.5].map((o, i) => [x, x1].map((at) => { const l = fromBelow(at) * dim(x) * [.22, .08, 0][i]!; return wet.point(spot(at, q + k * o, .0165), [0, 1, 0], at, q + k * o, { ...PLATE, tint: paint(x, i), wet: .6, grime: .5, glow: l }); }));
+    const x1 = Math.min(to, x + 2.4), ids = [.38, .74, 1.5].map((o, i) => [x, x1].map((at) => { const l = fromBelow(at) * dim(x) * [.07, .022, 0][i]!; return wet.point(spot(at, q + k * o, .0165), [0, 1, 0], at, q + k * o, { ...PLATE, tint: paint(x, i), wet: .6, grime: .5, glow: l }); }));
     for (let i = 0; i < 2; i++) { const [a, b] = ids[i]!, [c, d] = ids[i + 1]!; if (k > 0) { wet.tri(a!, c!, d!); wet.tri(a!, d!, b!); } else { wet.tri(a!, d!, c!); wet.tri(a!, b!, d!); } }
   }
 }

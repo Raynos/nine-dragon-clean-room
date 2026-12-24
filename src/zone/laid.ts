@@ -4,7 +4,7 @@
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { Physics } from '../core/physics';
-import { FINDS, openFinds, type FindsName } from '../look/catalogue/finds';
+import { FINDS, bronze, openFinds, type FindsName } from '../look/catalogue/finds';
 import { Green } from '../look/green/green';
 
 export interface Lying { id: string; look: FindsName; at: Vec; /** its front (rad): 0 looks along +z */ facing: number }
@@ -31,7 +31,7 @@ export function scopeAt(p: Physics, { at, out }: Post, others: readonly Vec[] = 
 
 export class Laid {
   readonly group = new THREE.Group(); triangles = 0;
-  private mesh: THREE.Mesh | null = null; private late = 0; private readonly scopes: (Stands | null | undefined)[]; private readonly floors: (number | null)[]; private readonly bodies: ReturnType<Physics['addStatic']>[] = [];
+  private readonly meshes: THREE.Mesh[] = []; private brass: THREE.Material | null = null; private late = 0; private readonly scopes: (Stands | null | undefined)[]; private readonly floors: (number | null)[]; private readonly bodies: ReturnType<Physics['addStatic']>[] = [];
   private constructor(private readonly props: Awaited<ReturnType<typeof openFinds>>, private readonly phys: Physics, private readonly things: readonly Lying[], private readonly posts: readonly Post[], private readonly isOpen: (id: string) => boolean) { this.group.name = 'finds of the catalogue'; this.scopes = posts.map(() => undefined); this.floors = things.map(() => null); this.feels(); this.lays(); }
   /** nothing of the catalogue in the place: null, and nothing is fetched */
   static async of(phys: Physics, things: readonly Lying[], posts: readonly Post[], isOpen: (id: string) => boolean): Promise<Laid | null> { return things.length || posts.length ? new Laid(await openFinds(), phys, things, posts, isOpen) : null; }
@@ -45,15 +45,16 @@ export class Laid {
   }
   /** makes the mesh from what is known now */
   lays(): void {
-    const g = new Green(); this.triangles = 0; const put = (name: FindsName, x: number, y: number, z: number, turn: number): void => g.at([x, y, z], turn * 180 / Math.PI, () => { this.triangles += this.props.put(g, name); });
+    const g = new Green(); this.triangles = 0; const put = (name: FindsName, x: number, y: number, z: number, turn: number, into = g): void => into.at([x, y, z], turn * 180 / Math.PI, () => { this.triangles += this.props.put(into, name); });
     this.things.forEach(({ id, look, at, facing }, i) => {
       // (the open chest is .17 m deeper, for its lid leans back: its body stays where it was)
       const open = look === 'iron-chest' && this.isOpen(id), back = open ? .085 : 0; put(open ? 'iron-chest-open' : look, at.x - Math.sin(facing) * back, this.floors[i] ?? at.y, at.z - Math.cos(facing) * back, facing);
     });
-    for (const s of this.scopes) if (s) put('telescope', s.x, s.y, s.z, s.turn);
-    this.drops(); if (this.triangles) this.group.add(this.mesh = this.props.mesh(g));
+    const all = this.triangles, h = new Green(); for (const s of this.scopes) if (s) put('telescope', s.x, s.y, s.z, s.turn, h);
+    this.drops(); if (all) this.lies(this.props.mesh(g)); if (this.triangles > all) { const m = new THREE.Mesh(h.build(), this.brass ??= bronze(this.props.picture)); m.name = 'telescopes'; m.castShadow = m.receiveShadow = true; this.lies(m); }
   }
   tick(dt: number): void { if ((this.late += dt) < 1 || this.scopes.every((s) => s !== undefined) && this.floors.every((f) => f !== null)) return; this.late = 0; if (this.feels()) this.lays(); }
-  private drops(): void { this.mesh?.removeFromParent(); this.mesh?.geometry.dispose(); this.mesh = null; }
-  end(): void { this.drops(); this.group.removeFromParent(); for (const b of this.bodies.splice(0)) this.phys.world.removeRigidBody(b); }
+  private lies(m: THREE.Mesh): void { this.meshes.push(m); this.group.add(m); }
+  private drops(): void { for (const m of this.meshes.splice(0)) { m.removeFromParent(); m.geometry.dispose(); } }
+  end(): void { this.drops(); this.brass?.dispose(); this.group.removeFromParent(); for (const b of this.bodies.splice(0)) this.phys.world.removeRigidBody(b); }
 }
