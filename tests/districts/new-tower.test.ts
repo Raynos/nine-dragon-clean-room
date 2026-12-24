@@ -4,7 +4,8 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/new-tower/card';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
-import { north, ROUND, edges, lit, solids, storeyOf } from '../../src/districts/new-tower/foot';
+import { comesOn, isOn } from '../../src/districts/new-tower/glass';
+import { LIT, north, ROUND, edges, lit, solids, storeyOf } from '../../src/districts/new-tower/foot';
 import { makSolids } from '../../src/districts/new-tower/mak';
 import { load } from '../../src/districts/new-tower/look';
 import { shapes } from '../../src/districts/new-tower/shapes';
@@ -74,4 +75,11 @@ test('for a mission the tower goes black but for one floor, which moves up by on
   lit(61); expect(size(floor)).toBe(0); expect(above.map((a) => size(a)).filter(Boolean)).toHaveLength(1); expect(above[storeyOf(61) - ROUND]!.shape.triangles).toBeGreaterThan(0); expect(above[storeyOf(61) - ROUND]!.shape.triangles).toBeLessThan(floor!.shape.triangles);
   // floor 40 lies at the landing's own height, y 369.85
   lit(40); expect(SILL[1] + storeyOf(40) * STOREY).toBeCloseTo(369.85, 0); lit(); expect([size(night), size(floor)]).toEqual([0, 0]);
+});
+test('its windows are dark by day, light up floor by floor towards evening, and those over the last lit floor never do', () => {
+  const lit = (clock: number): number => Array.from({ length: FLOORS }, (_, f) => f).filter((f) => isOn(f, clock)).length;
+  expect([lit(9), lit(12), lit(16.5)]).toEqual([0, 0, 0]); expect(lit(18)).toBeGreaterThan(3); expect(lit(18.64)).toBeGreaterThan(lit(18)); expect(lit(18.64)).toBeLessThan(LIT); expect(lit(20.5)).toBe(LIT); expect(lit(3)).toBe(LIT);
+  // never many at once
+  const times = Array.from({ length: LIT }, (_, f) => comesOn(f)!).sort((a, b) => a - b); for (let i = 0; i + 4 < times.length; i++) if (times[i]! > times[0]! && times[i + 4]! < times.at(-1)!) expect(times[i + 4]! - times[i]!).toBeGreaterThan(.02);
+  expect(comesOn(LIT)).toBeNull();
 });

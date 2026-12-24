@@ -8,6 +8,7 @@ import { ROUND, black, isLit, leaves, oneFloor, solids, storeyOf, walks } from '
 import { FLOORS, STOREY } from './plan';
 import { BEHIND, LEAVES, leaf, leafTurn, lidSolid, makSolids, turned } from './mak';
 import { Shadows } from './shadows';
+import { glass } from './glass';
 
 /** the mission that opens the gate: the card says which */
 const OPENS = card.ways?.find((w) => w.until)?.until;
@@ -19,7 +20,7 @@ export const load = async ({ done, phone = false }: Partial<Asked> = {}): Promis
   const night = new Shape(); black(night);
   movers.push({ shape: night, at: (_, m) => { m.makeScale(1, 1, 1); if (isLit() === undefined) m.makeScale(0, 0, 0); } });
   for (const own of [8, ...Array.from({ length: FLOORS - ROUND }, (_, i) => ROUND + i)]) { const shape = new Shape(); oneFloor(shape, own); movers.push({ shape, at: (_, m) => { const f = isLit(), k = f == null ? -1 : storeyOf(f); if (k < 0 || (own < ROUND ? k >= ROUND : k !== own)) m.makeScale(0, 0, 0); else m.makeTranslation(0, (k - own) * STOREY, 0); } }); }
-  const shadows = typeof document === 'undefined' ? null : new Shadows();
+  const shadows = typeof document === 'undefined' ? null : new Shadows(), windows = typeof document === 'undefined' ? null : glass();
   // (with an `end` it is built anew at each coming, so the leaves are never the ones of before the mission)
-  return { look: { ...look, shapes: { ...look.shapes, 'new-tower-gate': own }, movers }, lamps: [...lamps ?? [], ...own.lamps], solids: [], ground: { solids: [...solids(shut, walks()), ...makSolids(), lidSolid()] }, ...(shadows ? { things: [shadows.group], draw: (dt: number, eye: THREE.Vector3): void => shadows.see(dt, eye) } : {}), end: () => {} };
+  return { look: { ...look, shapes: { ...look.shapes, 'new-tower-gate': own }, movers }, lamps: [...lamps ?? [], ...own.lamps], solids: [], ground: { solids: [...solids(shut, walks()), ...makSolids(), lidSolid()] }, ...(shadows && windows ? { things: [shadows.group, windows.mesh], draw: (dt: number, eye: THREE.Vector3): void => { shadows.see(dt, eye); windows.goes(dt); } } : {}), end: () => {} };
 };
