@@ -65,7 +65,7 @@ test('every find and every man of its gangs lies in its box, or he is somewhere 
   for (const c of looks.zone!.camps) for (const f of c.bands.flat()) expect([c.id, holds(f.at)]).toEqual([c.id, true]);
 });
 test('12 m round where a stair from another district comes out nobody waits for him', () => {
-  const stairs = card.ways!.filter((w) => w.to !== 'red-door-behind'); expect(stairs.length).toBe(2);
+  const stairs = card.ways!.filter((w) => w.to !== 'red-door-behind'); expect(stairs.length).toBe(4);
   for (const { to, at } of stairs) for (const c of looks.zone!.camps) for (const f of c.bands.flat()) for (const k of [0, 1]) expect([c.id, to, Math.hypot(f.at.x + (c.walks?.by.x ?? 0) * k - at.x, f.at.z + (c.walks?.by.z ?? 0) * k - at.z) > 11.8]).toEqual([c.id, to, true]);
 });
 test('nothing solid, seen or not, stands between the men of a gang, or one of them is out of reach and its contract is never paid', () => {

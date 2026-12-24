@@ -16,7 +16,7 @@ export const card: Card = {
   gone: [{ min: { x: 128, y: 210.8, z: -34.6 }, max: { x: 141, y: 213.2, z: -24 } }],
   // the stair with its homes and the pier, which are drawn here
   covers: [...stair, { min: { x: PIER.x - F, y: Y - 2.3, z: PIER.z - F }, max: { x: PIER.x + F, y: PIER.top + .1, z: PIER.z + F } }],
-  ways: [{ at: { x: ROAD.x, y: TOP, z: ROAD.z }, facing: ROAD.facing + Math.PI, wide: ROAD.wide, high: 3, over: 5, to: 'station-road-north' }, { at: { x: GATE.x, y: Y, z: GATE.z }, facing: GATE.facing, wide: GATE.wide, high: 3.4, over: 5, to: 'red-door' },
+  ways: [{ at: { x: ROAD.x, y: TOP, z: ROAD.z }, facing: ROAD.facing + Math.PI, wide: ROAD.wide, high: 3, over: 5, to: 'station-road-north' }, { at: { x: GATE.x, y: Y, z: GATE.z }, facing: GATE.facing, wide: GATE.wide, high: 3.4, over: 5, to: 'red-door' }, { at: { x: 136, y: Y, z: -10.4 }, facing: 0, wide: 4.2, high: 3.4, over: 5, to: 'mask-yard' },
     // (over the gorge to Hum Street)
     { at: { x: RED.x, y: RED.y, z: RED.z }, facing: RED.facing + Math.PI, wide: 2 * HALF, high: 3, to: 'wire-bridge' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(131, Y, -27, 20), head: spot(133, TOP, -49.4, -20), middle: spot(126, 230.67, -36.8, -41), foot: spot(128.5, Y, -34, 20), gate: spot(153, Y, -10.4, 35) },

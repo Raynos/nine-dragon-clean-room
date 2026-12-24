@@ -18,7 +18,7 @@ type Bar = readonly [number, number, number, number, number, number, number, num
 export const PAVE = Y + .05;
 const LIP: readonly Flat[] = [[133.6, -10.6], [131.2, -14], [129, -18], [126.6, -22], [123.6, -26], [121.2, -30], [119, -33.5], [118.4, -38.4]];
 export const EDGES = drop(LIP.slice(1).map((q, i) => [...LIP[i]!, ...q] as const), [], [], Y);
-export const WALLS: readonly Wall[] = [{ from: [118.3, -38.2], to: [123.6, -43] }, { from: [133.4, -10.4], to: [142.6, -10.4], gates: 5 }, { from: [149.4, -5], to: [153.5, -3.75] }, { from: [160.4, -7.95], to: [161.8, -8.8] }];
+export const WALLS: readonly Wall[] = [{ from: [118.3, -38.2], to: [123.6, -43] }, /* (between these two into the mask yard) */ { from: [133.4, -10.4], to: [133.9, -10.4] }, { from: [138.1, -10.4], to: [142.6, -10.4] }, { from: [149.4, -5], to: [153.5, -3.75] }, { from: [160.4, -7.95], to: [161.8, -8.8] }];
 const lineAt = (points: readonly Flat[]) => (z: number): number => { let i = 0; while (i + 2 < points.length && z < points[i + 1]![1]) i++; const [a, b] = [points[i]!, points[i + 1]!]; return a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]); };
 const west = lineAt(LIP);
 /** the paved ground, in three pieces: between two lines, x at a z, from the south (z0) to the north (z1) */
