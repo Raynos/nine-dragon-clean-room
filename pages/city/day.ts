@@ -11,7 +11,7 @@ import { mx_noise_float, normalWorld as faces } from 'three/tsl';
 import { Fn, cameraPosition, clamp, dot, exp, float, length, max, mix, normalize, output, positionWorld, positionWorldDirection, pow, smoothstep, texture3D, vec2, vec3, vec4 } from '../../src/look/tsl';
 import { darkPicture, type Dark } from '../../src/look/dark';
 import { softShade } from '../../src/look/light/soft-shade';
-import { lowCity, withHills } from '../../src/look/light/hills';
+import { farTowers, lowCity, withHills } from '../../src/look/light/hills';
 import type { Look } from '../../src/page/draw';
 import type { Tier } from '../../src/render/tier';
 import { HOURS, SUNS, type CityLightFile } from './hours';
@@ -50,7 +50,7 @@ export class Day {
     const up: N = clamp(d.y, 0, 1), to: N = max(dot(normalize(d), this.way), 0), low: N = exp(up.mul(-3.8)), at: N = d.xz.div(up.add(0.16));
     const bank: N = (mx_noise_float(at.mul(vec2(0.55, 1.3))) as N).add((mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)) as N).mul(0.5)).mul(this.cloud).mul(0.75).mul(smoothstep(0, 0.07, up)).add(1).max(0.2);
     const base: N = mix(this.zenith, this.skyline, low).mul(bank).add(this.strip.mul(exp(up.mul(-19))).mul(to.mul(0.75).add(0.25)).mul(bank).mul(smoothstep(-0.14, 0, d.y)));
-    return withHills(base, this.under, this.skyline, d).add(lowCity(d, float(0), this.far, this.skyline)).add(this.glow.mul(pow(to, 6).mul(0.55).add(pow(to, 90).mul(1.6))).mul(low.mul(0.8).add(0.2)));
+    return withHills(farTowers(base, this.under, this.skyline, this.far, d), this.under, this.skyline, d).add(lowCity(d, float(0), this.far, this.skyline)).add(this.glow.mul(pow(to, 6).mul(0.55).add(pow(to, 90).mul(1.6))).mul(low.mul(0.8).add(0.2)));
   }
   /** TSL: the haze before what stands there: thicker far down, dark where little sky gets in, and the last sun in it */
   private veil(): N {

@@ -52,7 +52,7 @@ export function bridge(s: Shape): void {
   // its lamps
   for (const z of POSTS) {
     const { x, half: h, high } = POST; s.box([x - h, D, z - h], [x + h, D + high, z + h], IRON, { bevel: .02 }); s.box([x - h - .05, D, z - h - .05], [x + h + .05, D + .22, z + h + .05], IRON, { bevel: .02 }); s.tube([[x, D + high - .25, z], [x - .35, D + high + .05, z], [x - .62, D + high - .08, z]], .028, IRON, 7, true);
-    turned(s, [x - .62, D + high - .34, z], [[.24, 0], [.25, .012], [.2, .08], [.07, .17], [.03, .26], [0, .27]], IRON, 16); can(s, [x - .62, D + high - .37, z], .045, .1, GLOW, 10); s.lamp({ at: [x - .62, D + high - .5, z], colour: [1, .78, .5], power: 24, reach: 7.5, kind: 'lamp' });
+    turned(s, [x - .62, D + high - .34, z], [[.24, 0], [.25, .012], [.2, .08], [.07, .17], [.03, .26], [0, .27]], IRON, 16); can(s, [x - .62, D + high - .37, z], .045, .1, GLOW, 10); s.lamp({ at: [x - .62, D + high - .5, z], colour: [1, .8, .56], power: 8, reach: 7.5, kind: 'lamp' });
   }
 }
 
