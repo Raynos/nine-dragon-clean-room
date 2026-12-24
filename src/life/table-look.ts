@@ -91,8 +91,7 @@ export class TableLook implements Extra {
     for (const name of ['coins-few', 'coins-pile', 'coins-heap'] as const) { const m = one((add) => add(name, 0, 0, 0)); m.position.set(0.36, TOP, 0.12); m.visible = false; look.stakes.push(m); look.group.add(m); }
     game.scene.add(look.group);
     for (const [i, f] of FOLK.entries()) {
-      /* (one a picture) */ if (i) await turn();
-      const parts = heads[i], s = new Standing(game.scene, f.role, { ...placed(spot, f.x, 0, f.z), facing: f.facing + spot.turn }, parts ? { parts } : {}); s.st.mode = 'sit'; s.st.seat = STOOL; look.folk.push(s);
+      const parts = heads[i], s = (await Standing.making(game.scene, f.role, { ...placed(spot, f.x, 0, f.z), facing: f.facing + spot.turn }, parts ? { parts } : {}))(); s.st.mode = 'sit'; s.st.seat = STOOL; look.folk.push(s);
     }
     /* (he starts 62 m off, and their heads were 1.9 MB before his first picture) */ if (look.off < HEADED) void look.wears(); else finer(RANK.near, () => Promise.all(FOLK.map((f) => Worn.files(f.head))), () => Promise.resolve());
     look.folk[0]!.looks = () => (look.played && look.raised > 0.7 ? game.hero.pos : look.low()); look.folk[1]!.looks = () => look.low(); look.folk[2]!.looks = () => (look.played && look.raised > 0.7 ? { ...game.hero.pos, y: spot.at.y - 0.4 } : look.low());

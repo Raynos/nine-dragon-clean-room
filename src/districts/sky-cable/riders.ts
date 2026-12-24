@@ -21,12 +21,11 @@ export class Riders {
   private readonly group = new THREE.Group(); private readonly all: Standing[] = []; private over = false;
   constructor(private readonly game: Game, private readonly ride: Ride) {
     if (typeof document === 'undefined') return; this.group.name = 'who rides along'; game.scene.add(this.group);
-    void Promise.all(RIDERS.map((r) => partsOf(r.role).catch(() => undefined))).then((parts) => {
-      if (this.over) return;
-      RIDERS.forEach((r, i) => {
-        const p = parts[i], s = new Standing(this.group, r.role, { x: r.x, z: r.z, facing: r.turn * Math.PI / 180 }, p ? { parts: p } : {}); if (r.sits) { s.st.mode = 'sit'; s.st.seat = SEAT; }
+    void Promise.all(RIDERS.map((r) => partsOf(r.role).catch(() => undefined))).then(async (parts) => {
+      for (const [i, r] of RIDERS.entries()) {
+        const p = parts[i], make = await Standing.making(this.group, r.role, { x: r.x, z: r.z, facing: r.turn * Math.PI / 180 }, p ? { parts: p } : {}); if (this.over) return; const s = make(); if (r.sits) { s.st.mode = 'sit'; s.st.seat = SEAT; }
         s.looks = () => { const him = this.him(); return him && Math.hypot(him.x - r.x, him.z - r.z) < NEAR ? him : r.sees; }; game.light.edge?.on(s.body.group); this.all.push(s);
-      });
+      }
     });
   }
   private him(): Vec | null { const { ride, game } = this; return ride.aboard === null ? null : toCar(ride.cars[0]!.pose, game.hero.pos); }

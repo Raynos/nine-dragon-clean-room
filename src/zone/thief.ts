@@ -29,12 +29,12 @@ export class Thief {
   private wait: number = THIEF.waits; private left: number = THIEF.about; private warm = 0; private looked = 0; private think = 0; private dart = 0; private darts = 1; private rest = 0;
   constructor(private readonly o: Zone, seed: number) {
     const { pos } = o.game.hero, card = whose(pos, null), get = card && files[`../districts/${card.id}/people.ts`], role = passer(1500 + seed % 40, [0.11, 0.06, 0.05], 17 + seed % 9), bag = { ...role, outfit: { ...role.outfit, satchel: [0.32, 0.13, 0.07] as [number, number, number] } };
-    void Promise.all([get?.(), partsOf(bag)]).then(([p, parts]) => {
+    void Promise.all([get?.(), partsOf(bag).then((parts) => Standing.making(o.game.scene, bag, { ...pos, facing: 0 }, parts ? { parts } : {}))]).then(([p, make]) => {
       if (this.over) return; const { phys } = o.fight.place, foes = o.fight.foes.filter((f) => f.alive).map((f) => ({ ...f.pos }));
       const clear = (a: Vec, b: Vec): boolean => { const m = Math.hypot(b.x - a.x, b.z - a.z); return m < 0.05 || !phys.cast(a.x, a.y + 0.7, a.z, (b.x - a.x) / m, 0, (b.z - a.z) / m, m); };
       this.net = netOf(p ? [...p.rounds.map((r) => r.along), ...(p.crowd?.places.filter((x) => x.does === 'walks').map((x) => x.along) ?? [])] : [], clear, (q) => !foes.some((f) => between(q, f) < THIEF.gang));
       // (drawn under the floor until he comes: a body that is first drawn when it is needed comes late)
-      const s = this.who = new Standing(o.game.scene, bag, { ...pos, facing: 0 }, parts ? { parts } : {}); s.hide(true); o.game.light.edge?.on(s.body.group); o.game.extras.add(s);
+      const s = this.who = make(); s.hide(true); o.game.light.edge?.on(s.body.group); o.game.extras.add(s);
     }).catch((e: unknown) => { console.warn('no thief comes:', e); this.over = true; });
   }
   /** a few points in a tick: where he would run behind the stalls */

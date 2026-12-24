@@ -9,7 +9,8 @@ import { Worn } from '../faces/worn';
 import { bucketIn, worn } from '../foes/clips/crew';
 import type { GangRole } from '../hero/gang';
 import { emptyHands } from '../hero/anim/pose';
-import { create, type CreateOptions, type Hero } from '../hero/hero';
+import { between } from '../core/breath';
+import { create, creating, type CreateOptions, type Hero, type Who } from '../hero/hero';
 import type { Parts } from '../yard/parts';
 import type { FacePose } from '../hero/anim/face';
 import type { Tier } from '../hero/params';
@@ -36,6 +37,10 @@ export function seldom(c: PerspectiveCamera, at: Vec): number {
   const far = Math.hypot(at.x - c.position.x, at.y - c.position.y, at.z - c.position.z) / (c.projectionMatrix.elements[5]! * LENS); return SELDOM.find(([d]) => far > d)?.[1] ?? 1;
 }
 
+type Role = GangRole & Pick<CreateOptions, 'fittings'>;
+export interface StandingOptions { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean; /** his head and face, made beforehand (yard/parts.ts) */ parts?: Parts; /** how finely he is made; 'npc' for everybody who is not looked at from very near for long */ tier?: Tier }
+const whoOf = (role: Role, o: StandingOptions): Who => [role.params, role.seed, o.tier ?? 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, fittings: role.fittings, ...o.parts }];
+
 export class Standing implements Extra {
   readonly body: Hero; readonly st: HeroState;
   readonly pos: Vec; facing: number;
@@ -51,8 +56,10 @@ export class Standing implements Extra {
   /** the lens, for somebody who only sits or stands there: he then moves more seldom the farther off he is. Not while he walks or speaks; whoever has a part in something takes it away */
   idle: PerspectiveCamera | null = null; private due = 0; private turn = 0;
   private readonly seed: number;
-  constructor(private readonly scene: THREE.Object3D, role: GangRole & Pick<CreateOptions, 'fittings'>, at: Stands, o: { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean; /** his head and face, made beforehand (yard/parts.ts) */ parts?: Parts; /** how finely he is made; 'npc' for everybody who is not looked at from very near for long */ tier?: Tier } = {}) {
-    this.seed = role.seed; this.body = create(role.params, role.seed, o.tier ?? 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, fittings: role.fittings, ...o.parts }); worn(role, this.body);
+  /** The same with his body made a few milliseconds a picture (core/breath.ts), for whoever comes while the game is on the screen: in one go he takes a picture 14 to 21 ms. Whoever waits for him looks afterwards whether he is still wanted, and only then makes him: `make()` */
+  static async making(scene: THREE.Object3D, role: Role, at: Stands, o: StandingOptions = {}): Promise<() => Standing> { const body = await between(creating(...whoOf(role, o))); return () => new Standing(scene, role, at, { ...o, body }); }
+  constructor(private readonly scene: THREE.Object3D, role: Role, at: Stands, o: StandingOptions & { /** made already (making) */ body?: Hero } = {}) {
+    this.seed = role.seed; this.body = o.body ?? create(...whoOf(role, o)); worn(role, this.body);
     this.pos = { x: at.x, y: at.y ?? 0, z: at.z }; this.facing = this.turns = at.facing; this.level = o.bucket ? bucketIn(this.body).userData.level as () => void : null;
     this.st = { pos: { ...this.pos }, facing: at.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }; scene.add(this.body.group);
   }

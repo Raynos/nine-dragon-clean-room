@@ -23,7 +23,8 @@ export class Stand {
   constructor(private readonly o: Zone, private readonly k: Keeper, readonly mark: { at: { x: number; y: number; z: number }; facing: number }) {}
   private async comes(): Promise<void> {
     const { o, k, mark: { at, facing } } = this, parts = await partsOf(k.role, 'npc', true); if (this.over) return;
-    const s = new Standing(o.game.scene, k.role, { ...at, facing }, { parts }), lit = (): void => o.game.light.edge?.on(s.body.group); s.looks = () => (o.near(at, 6) ? o.game.hero.pos : null); this.body = s; if (k.tray) { s.st.load = { how: 'front', heavy: 0, tired: 0 }; this.tray = k.tray(); s.body.group.add(this.tray); } lit(); await headed(s.body, k.head, false, false); if (!this.over) lit();
+    const make = await Standing.making(o.game.scene, k.role, { ...at, facing }, { parts }); if (this.over) return;
+    const s = make(), lit = (): void => o.game.light.edge?.on(s.body.group); s.looks = () => (o.near(at, 6) ? o.game.hero.pos : null); this.body = s; if (k.tray) { s.st.load = { how: 'front', heavy: 0, tired: 0 }; this.tray = k.tray(); s.body.group.add(this.tray); } lit(); await headed(s.body, k.head, false, false); if (!this.over) lit();
   }
   tick(dt: number): void { if (!this.asked && this.o.near(this.mark.at, NEAR)) { this.asked = true; void this.comes().catch((e: unknown) => { console.warn(`the ${this.k.id} does not come:`, e); }); } this.body?.tick(dt); }
   draw(dt: number): void { const { body } = this; if (!body) return; const is = this.o.near(this.mark.at, GONE); body.body.group.visible = is; if (!is) return; body.idle = this.o.game.camera; body.draw(dt); const { tray } = this, { gripL, gripR } = body.body.sockets; if (tray) { gripL.getWorldPosition(L); gripR.getWorldPosition(R); body.body.group.worldToLocal(tray.position.lerpVectors(L, R, 0.5)); } }

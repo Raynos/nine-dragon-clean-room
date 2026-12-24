@@ -59,7 +59,7 @@ export const WAVERS: readonly { role: GangRole; x: number; z: number }[] = [
 export function wavers(game: Game, car: () => { x: number; y: number; z: number }): { tick(dt: number): void; draw(dt: number): void; stop(): void } {
   const group = new THREE.Group(), all: Standing[] = []; let over = false, asked = false; group.name = 'who waves from the village'; group.visible = false;
   const near = (): boolean => { const { x, y, z } = game.camera.position; return Math.hypot(x - FLAG[0], y - FLAG[1], z - FLAG[2]) < SEEN; };
-  const comes = (): void => { asked = true; game.scene.add(group); void Promise.all(WAVERS.map((w) => partsOf(w.role).catch(() => undefined))).then((parts) => { if (!over) WAVERS.forEach((w, i) => { const p = parts[i], s = new Standing(group, w.role, { x: w.x, y: FLAG[1], z: w.z, facing: Math.PI / 2 }, p ? { parts: p } : {}); s.looks = car; s.speaks = () => true; game.light.edge?.on(s.body.group); all.push(s); }); }); };
+  const comes = (): void => { asked = true; game.scene.add(group); void Promise.all(WAVERS.map((w) => partsOf(w.role).catch(() => undefined))).then(async (parts) => { for (const [i, w] of WAVERS.entries()) { const p = parts[i], make = await Standing.making(group, w.role, { x: w.x, y: FLAG[1], z: w.z, facing: Math.PI / 2 }, p ? { parts: p } : {}); if (over) return; const s = make(); s.looks = car; s.speaks = () => true; game.light.edge?.on(s.body.group); all.push(s); } }); };
   return {
     tick(dt) { if (group.visible) for (const s of all) s.tick(dt); },
     draw(dt) { if (typeof document === 'undefined') return; const on = group.visible = near(); if (!on) return; if (!asked) comes(); for (const s of all) s.draw(dt); },
