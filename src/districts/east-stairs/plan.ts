@@ -14,7 +14,7 @@ const HIGH = 1.1, RAD = Math.PI / 180;
 type Bar = readonly [ax: number, ay: number, az: number, bx: number, by: number, bz: number, high: number, wide: number];
 const bar = (level: Level, a0: number, a1: number, b: number): Bar => { const y = LEVELS[level] + HIGH / 2, [ax, az] = on(level, a0, b), [bx, bz] = on(level, a1, b); return [ax, y, az, bx, y, bz, HIGH, .1]; };
 /** the ends of its landings, where the city has no railing */
-const OWN: readonly Bar[] = ([0, 1, 2, 3, 4, 5, 6] as const).flatMap((l) => (l === 3 ? [bar(l, RIM, GAP[0], ENDS[0]), bar(l, GAP[1], 9.7, ENDS[0]), bar(l, RIM, 7.3, ENDS[1])] : [bar(l, RIM, 2.55, ENDS[0]), bar(l, RIM, 2.55, ENDS[1])]));
+const OWN: readonly Bar[] = ([0, 1, 2, 3, 4, 5, 6] as const).flatMap((l) => (l === 3 ? [bar(l, RIM, GAP[0], ENDS[0]), bar(l, GAP[1], 9.7, ENDS[0]), bar(l, RIM, 10, ENDS[1])] : [bar(l, RIM, 2.55, ENDS[0]), bar(l, RIM, 2.55, ENDS[1])]));
 const all = told as unknown as Flights;
 export const FLIGHTS: Flights = { ...all, beams: [...all.beams, ...OWN.map((q) => [...q])] };
 
