@@ -19,7 +19,7 @@ export const zone: Ground = {
   camps: [{ id: TOLL, name: 'Toll men', level: 17, respawn: 120, mark: card.spots.camp!.at, box: between(2, 25, 27.4), bands: [
     [man('dashsword', 26, 1.2, 2.6), man('knives', 26, -1.4, 3.6), man('spear', 27, 3.4, 2.4)],
     [man('baton', 26, 1.4, 3.2), man('spear', 26, -1.2, 2.2), man('knives', 27, 3.2, 3.4)],
-  ] }, { id: TOP, name: 'Toll foreman', level: 18, hard: true, respawn: 600, mark: card.spots.foreman!.at, box: between(3, 25, 27.4), bands: [[top('dashsword', 26, -1.2, 3, 90, { ...OWN.dashsword!, name: 'Toll foreman', look: 'doorman', elite: true, hp: OWN.dashsword!.hp * 3, dmg: 1.1 } as (typeof OWN)[string]), top('spear', 27, 3.2, 2.4)]] }],
+  ] }, { id: TOP, name: 'Toll foreman', level: 18, hard: true, respawn: 600, mark: card.spots.foreman!.at, box: between(3, 26, 28), bands: [[top('dashsword', 27, -1.2, 3, 90, { ...OWN.dashsword!, name: 'Toll foreman', look: 'doorman', elite: true, hp: OWN.dashsword!.hp * 3, dmg: 1.1 } as (typeof OWN)[string]), top('spear', 28, 3.2, 2.4)]] }],
   jobs: [
     { id: 'hanging-galleries.toll', name: 'A price for every cupboard', text: 'Beat the toll men on the third storey', of: 3, counts: (f) => f.den === TOLL, at: card.spots.camp!.at },
     workOf('hanging-galleries.cloth', 'Curtains for the top', 'Carry the curtains up to the fourth storey', { kind: 'bring', take: { at: by('cloth'), word: 'Take the curtains' }, give: { at: by('hooks'), word: 'Give him the curtains' }, to: 'Up the stairs, storey by storey, to the top' }),
