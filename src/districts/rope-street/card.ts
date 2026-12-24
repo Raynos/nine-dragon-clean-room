@@ -8,7 +8,7 @@ import { LEVELS, on, PASS, rimAt, SEA, TEA, TO, Y, type Level } from './where';
 const RAD = Math.PI / 180, spot = (x: number, z: number, turn: number): Mark => ({ at: { x, y: Y + .05, z }, facing: turn * RAD }), up = (l: Level, a: number, b: number, turn: number): Mark => { const [x, z] = on(a, b); return { at: { x, y: LEVELS[l] + .05, z }, facing: turn * RAD }; };
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
-  id: 'rope-street', partOf: 'west-market', number: 2, name: 'West Market', stops: { stop: 'Rope Street' },
+  id: 'rope-street', partOf: 'west-market', number: 2, name: 'West Market', open: true, stops: { stop: 'Rope Street' },
   box: box(-226, -192, 178, 253.5, 175, 249.9), /* the porters' road lies over its western side */ floor: [[-217.6, 175], [-192, 175], [-192, 249.9], [-217.6, 249.9]],
   walk: [box(-217.6, -192.6, 179, 254, 177.6, 194.6), box(-215.2, -198, 179, 191, 192, SEA + .4), /* the narrow stair in the rock, up to 231 */ box(-225.6, -212.6, 179.2, 235, PASS[0] - 2.6, 234.6)],
   // the stair with its homes; and the houses of the street, which are drawn anew

@@ -6,9 +6,9 @@ import { laneAt } from '../../ground/feel';
 import { rockSolids } from './rock';
 import { STAIR } from './second';
 import { upperSolids } from './upper';
-import { LANDINGS } from './where';
+import { LANDINGS, ROW } from './where';
 
 export const floors = (): Solid[] => [...rockSolids(), ...upperSolids().filter((b) => !b.edge)];
 /** the flights to the third row and on to the topmost planks, from their landings' heights */
 const ROWS = [-174.04, -175.29, -174.04, -175.61, -174.36, -175.99, -174.74, -176.36, -175.11] as const, RISE = 3.125;
-export const lanes = [...STAIR.flights.flatMap(({ x, y }) => laneAt(x, STAIR.turns.north, STAIR.turns.south, y, y + STAIR.turns.rise)), ...ROWS.flatMap((x, i) => laneAt(x, -129.3, -124.45, LANDINGS[0]!.y - RISE + i * RISE, LANDINGS[0]!.y + i * RISE))];
+export const lanes = [/* the row beside its first flight, between the stop and the houses: 1.1 m wide */ ...laneAt(-175.2, -129.5, -124, ROW, ROW), ...STAIR.flights.flatMap(({ x, y }) => laneAt(x, STAIR.turns.north, STAIR.turns.south, y, y + STAIR.turns.rise)), ...ROWS.flatMap((x, i) => laneAt(x, -129.3, -124.45, LANDINGS[0]!.y - RISE + i * RISE, LANDINGS[0]!.y + i * RISE))];

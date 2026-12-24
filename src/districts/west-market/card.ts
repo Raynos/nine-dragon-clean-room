@@ -38,6 +38,7 @@ export const card: Card = {
   covers: [{ min: { x: -232, y: 250.3, z: 78 }, max: { x: -213, y: 260.2, z: 100 } }, { min: { x: -234, y: 246, z: 105 }, max: { x: -213, y: 306, z: 126 } }, { min: { x: -241.5, y: 246, z: 151 }, max: { x: -224, y: 290, z: 166 } }, { min: { x: -221, y: 246, z: 20 }, max: { x: -194, y: 278, z: 50 } }],
   stops: { stop: 'West Market' },
   spots: {
+    /* halfway over the bridge, for the arrow alone: all other places lie at its far end, too far from the square for a way in one piece */ halfway: { at: { x: -120, y: SHELF, z: 142 }, facing: -90 * RAD },
     bridge: { at: { x: GATE.at[0] + 8, y: ROAD - .1, z: GATE.at[2] + 1.8 }, facing: 257 * RAD }, landing: mark(0, 1, east(0) + 180), yard: mark(-6, -9.6, east(-6)), scale: mark(-3.4, -6.4, east(0) + 180), hoist: mark(HOIST.s, HOIST.q + 3.4, east(HOIST.s) + 180),
     rice: mark(1, -13.3, east(0)), tea: mark(6, -13.6, east(5)), noodles: mark(17.3, -4.55, east(17) + 180), 'noodles-keeper': mark(17.3, -6.5, east(17)), trader: mark(38, -4.95, east(38) + 180), 'trader-keeper': mark(38, -6.95, east(38)), herbs: mark(-22, -7.2, east(-22)), roofs: mark(35, -7.6, east(35)), south: mark(-33, 0, east(-33) - 90),
     // Two of Luk's three camps, on the open road, 4 m free round each and more (the third is in Porters' Row). The toll is taken where the bridge ends, in view of whoever comes over it
