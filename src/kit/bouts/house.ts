@@ -24,6 +24,7 @@ import type { Game, Offer } from '../room';
 import { Ways } from '../ways';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
+const ZERO: Vec = V(0, 0, 0);
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): BoxCol => ({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
 
@@ -68,8 +69,9 @@ const OLD = flights();
 /** the outer half of the stair falls off as they fight on it */
 const OUTER = Array.from({ length: STEPS / 2 }, (_, i) => `d-o-${i}`);
 
-export function house(): SectionSpec[] {
-  return [
+/** `o`: where its zero lies, when it does not stand at the world's (it is never turned) */
+export function house(o: Vec = ZERO): SectionSpec[] {
+  const all: SectionSpec[] = [
     { id: 'flat', at: V(0, TOP, 0), axis: 'z', tilt: -0.02, open: ['x1'], room: { x0: -7, x1: 7, z0: -5, z1: 5 },
       pieces: [
         ...tiles('a', -7, 7, 4, -5, 5, 3, 0, (i, k) => (`a-${i}-${k}` === EXIT ? { sinks: H } : { keeps: k === 1 || i === 2 })),
@@ -103,6 +105,7 @@ export function house(): SectionSpec[] {
       // (and the old house's own face goes on above that opening, a metre of brick: whoever jumps too high comes down inside, and not on the lid)
       box(-4.9, 12.8, 3.05, 9, -1.2, -0.2)] },
   ];
+  return all.map((q) => ({ ...q, at: V(q.at.x + o.x, q.at.y + o.y, q.at.z + o.z) }));
 }
 
 /** the least time between two touches of the live cable (s) */
@@ -147,9 +150,9 @@ export class House implements Game, Shows {
   /** the beam that has come down across the two children, on the last turn but one; and they are on his arms */ beam: { at: Vec; hx: number; hy: number; hz: number; lean: number } | null = null; children = false;
   private readonly bar: ReturnType<Scene['fight']['phys']['platform']>; private beamT = 0; private sheared = false; private runs = false; private readonly folds = new Set<number>();
 
-  constructor(readonly s: Scene, seed = 1) {
+  constructor(readonly s: Scene, seed = 1, /** where the house's zero lies: every number in this file is said from there */ readonly o: Vec = ZERO) {
     const { fight, place } = s;
-    this.apart = new Apart(fight.phys, house(), seed); this.ways = fight.nav as Ways; this.stop = { ...s.hero.pos };
+    this.apart = new Apart(fight.phys, house(o), seed); this.ways = fight.nav as Ways; this.stop = { ...s.hero.pos };
     fight.moves = this.moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'listen' || id === 'slide' });
     this.ears = new Ears(fight); Object.assign(this.ears.field, { dark: () => this.dusty > 0.5 });
     s.moves = () => { this.riders = [heroRides(fight), ...fight.foes.filter((f) => f.alive && !f.gone).map(foeRides)]; this.apart.moves(this.riders); };
@@ -159,7 +162,7 @@ export class House implements Game, Shows {
       { section: 'flat', at: V(1.75, 0, -5), left: 1, people: 4, open: false, says: 'Over the plank, all of you.' },
       { section: 'hall', at: V(-2.4, 0, 1.9), left: 1, people: 2, open: false, says: 'Go. Down, by the stair.' }, { section: 'hall', at: V(2.6, 0, 1.9), left: 1, people: 2, open: false, says: 'Her, and the baby.' }];
     LEDGES.forEach((l, i) => {
-      const a: Anchor = { id: `rail-${i}`, x: -10.3, y: l.y + 1.5, z: l.z * 1.8, land: V(-10.3, l.y, l.z * 1.35), of: `rail-${i}` };
+      const a: Anchor = { id: `rail-${i}`, ...this.here(-10.3, l.y + 1.5, l.z * 1.8), land: this.here(-10.3, l.y, l.z * 1.35), of: `rail-${i}` };
       place.anchors.add([a]); this.rings.push({ a, ledge: `w-${i}` });
     });
     // (its switch is past it, just within reach of his arm)
@@ -173,6 +176,9 @@ export class House implements Game, Shows {
     });
     this.apart.lean('flat', { tilt: LEANS.flat, secs: 4 }); this.say('Hold on to something.');
   }
+  /** a place of the house, in the world; and where he is, from the house's zero */
+  here(x: number, y: number, z: number): Vec { return V(x + this.o.x, y + this.o.y, z + this.o.z); }
+  private get him(): Vec { const { pos: p } = this.s.hero, { o } = this; return V(p.x - o.x, p.y - o.y, p.z - o.z); }
   /** a place in the corridor: so far along, on that floor of it, so far across */
   inHall(x: number, floor: number, z: number): Vec { return this.apart.section('hall').world(V(x, -floor * H, z)); }
   /** where he has to stand to hold the table: below it */
@@ -184,17 +190,17 @@ export class House implements Game, Shows {
   get floor(): number { const s = this.apart.section('hall'), p = this.s.hero.pos; return s.holds(p) ? clamp(Math.round(-s.local(p).y / H), 0, 4) : -1; }
   /** where the orange light hangs: the way on */
   get light(): Vec {
-    const { apart, part } = this, h = this.s.hero.pos;
+    const { apart, part, him } = this, h = this.s.hero.pos;
     if (part === 'fight' || part === 'table') return apart.piece(EXIT).top;
-    if (part === 'down') return h.y > TOP - 2 ? apart.piece(EXIT).top : apart.section('flat').world(V(-7, -H, 0));
-    if (part === 'well') return this.rings.find((q) => q.a.y < h.y + 0.6)?.a ?? V(-9, AT_HALL.y, 0);
+    if (part === 'down') return him.y > TOP - 2 ? apart.piece(EXIT).top : apart.section('flat').world(V(-7, -H, 0));
+    if (part === 'well') return this.rings.find((q) => q.a.y < h.y + 0.6)?.a ?? this.here(-9, AT_HALL.y, 0);
     if (this.floor >= 0 && !ENDS.has(part)) return this.inHall(-7 + (WAYS[this.floor] + 0.5) * (14 / 6), this.floor, 0);
     if (part === 'cable') return apart.piece('d-top').top;
     if (part === 'stair') return apart.piece('d-low').top;
-    if (part === 'seam') { const on = apart.on(h), i = on ? GALLERY.indexOf(on.id) : -1; return i >= SEAM.n - 1 || h.z > SEAM.z1 - 1 ? apart.piece('e-top').top : apart.piece(GALLERY[i + 1]).top; }
-    if (part === 'out' || h.y < 1.5) return V(14, 0, AT_OLD.z);
+    if (part === 'seam') { const on = apart.on(h), i = on ? GALLERY.indexOf(on.id) : -1; return i >= SEAM.n - 1 || him.z > SEAM.z1 - 1 ? apart.piece('e-top').top : apart.piece(GALLERY[i + 1]).top; }
+    if (part === 'out' || him.y < 1.5) return this.here(14, 0, AT_OLD.z);
     const on = apart.on(h), i = on ? OLD.run.indexOf(on.id) : -1;
-    return i < 0 ? V(14, 0, AT_OLD.z) : apart.piece(OLD.run[Math.min(OLD.run.length - 1, i + 1)]).top;
+    return i < 0 ? this.here(14, 0, AT_OLD.z) : apart.piece(OLD.run[Math.min(OLD.run.length - 1, i + 1)]).top;
   }
 
   private to(p: Part): void { if (this.part === p) return; this.part = p; this.partT = 0; this.stop = { ...this.s.hero.pos }; }
@@ -221,7 +227,7 @@ export class House implements Game, Shows {
       this.swung = a; if (j.left === 1) this.taken = this.t;
       if ((j.left -= a.move.heavy ? 1 : 0.34) > 0.001) continue;
       j.open = true; this.rescues.push(this.t - this.taken); this.say(j.says);
-      if (j.section === 'flat') this.leave(j.people, sec.world({ ...j.at, z: -4 }), 1, NEXT.x + 2, Math.tan(LEANS.flat), NEXT.y, -1.4);
+      if (j.section === 'flat') this.leave(j.people, sec.world({ ...j.at, z: -4 }), 1, this.o.x + NEXT.x + 2, Math.tan(LEANS.flat), this.o.y + NEXT.y, this.o.z - 1.4);
       else this.leave(j.people, sec.world({ ...j.at, z: 1.2 }), -1, sec.world(V(-7.6, 0, 0)).x);
     }
   }
@@ -247,7 +253,7 @@ export class House implements Game, Shows {
     this.plays(c); this.walks();
     // who falls out of the house altogether is back where this part began. It costs him something, and nobody else
     // (a stop he has missed is built up again first, or it would have no floor for him)
-    const past = this.part === 'old' && h.y < 1 && !this.children;
+    const past = this.part === 'old' && this.him.y < 1 && !this.children;
     if (past || (h.y < this.stop.y - 5 && this.part !== 'out' && this.part !== 'old' && !apart.sections.some((q) => q.holds(h)))) {
       if (this.part === 'seam') { apart.mends(GALLERY, ['upper']); this.sheared = false; } else if (this.part === 'old' || this.part === 'quiet') apart.mends(OLD.run);
       hero.teleport(this.stop); fight.fighter.scathe('fell', 0.12, V(0, 0, 0), 0, 'stagger'); this.say('Again.'); this.falls++;
@@ -256,7 +262,7 @@ export class House implements Game, Shows {
   }
 
   private plays(c: Buttons): void {
-    const DT = M.tick, { apart, s } = this, { fight, hero } = s, h = hero.pos, a = fight.fighter.act;
+    const DT = M.tick, { apart, s, him } = this, { fight, hero } = s, h = hero.pos, a = fight.fighter.act;
     switch (this.part) {
       case 'fight': {
         const fl = apart.section('flat'); if (fl.moving) return;
@@ -279,19 +285,19 @@ export class House implements Game, Shows {
           if (this.tableX > 6.6) { this.say('No.'); this.ended = 'failed'; return; }
           if (near) this.offer = { press: 'interact', text: 'Hold it', hold: 1.2, far: this.held };
           this.held = near && c.isHeld('interact') ? Math.min(1, this.held + DT / 1.2) : Math.max(0, this.held - DT);
-          if (this.held >= 1) { this.tabled = true; this.rescues.push(1.2); this.leave(4, apart.section('flat').world(V(this.tableX, 0, -1.4)), 1, NEXT.x + 2, Math.tan(LEANS.flat), NEXT.y); this.say('Four by the plank.'); }
+          if (this.held >= 1) { this.tabled = true; this.rescues.push(1.2); this.leave(4, apart.section('flat').world(V(this.tableX, 0, -1.4)), 1, this.o.x + NEXT.x + 2, Math.tan(LEANS.flat), this.o.y + NEXT.y); this.say('Four by the plank.'); }
         }
         if (this.tabled && this.jams[0].open) { apart.warn(EXIT); this.to('down'); }
         return;
       }
-      case 'down': if (h.x < -7.6) this.to('well'); else if (h.y < TOP - 2) this.say('The well.'); return;
+      case 'down': if (him.x < -7.6) this.to('well'); else if (him.y < TOP - 2) this.say('The well.'); return;
       case 'well': {
         for (const r of this.rings) {
           const p = apart.piece(r.ledge);
           if (p.state === 'stands' && hero.grounded && apart.on(h) === p) { apart.warn(r.ledge); this.say('It won\'t hold.'); }
           if (!p.solid) s.place.anchors.removeBuilding(r.a.id);
         }
-        if (h.y < AT_HALL.y + 1 && hero.grounded) { apart.lean('hall', { tilt: LEANS.hall, secs: 4 }); this.say('It is leaning on next door.'); this.to('doors'); }
+        if (him.y < AT_HALL.y + 1 && hero.grounded) { apart.lean('hall', { tilt: LEANS.hall, secs: 4 }); this.say('It is leaning on next door.'); this.to('doors'); }
         return;
       }
       case 'doors': {
@@ -330,7 +336,7 @@ export class House implements Game, Shows {
         if (hit && me.struck({ ...hit, share: 0.15, dx: h.x < this.cable.at.x ? -1 : 1, dz: 0, knock: clamp((this.cable.hx - Math.abs(h.x - this.cable.at.x) + 0.55) / 0.16, 5, 13), how: 'stagger' })) this.shocked = this.t + SHOCK;
         if (this.cable.state !== 'off' && a && a.t > a.move.wind && flat(this.inHall(3, 4, 0), h) < 3.35 && Math.sin(hero.facing) > 0.7) { this.cable.kill(); this.cable.tick(DT, [], () => {}); this.say('Off.'); }
         if (this.cable.state === 'off') this.opens(4);
-        if (h.y < 20.4 && hero.grounded) { this.say('They are on the only stair.'); this.to('stair'); }
+        if (him.y < 20.4 && hero.grounded) { this.say('They are on the only stair.'); this.to('stair'); }
         return;
       }
       case 'stair': {
@@ -357,13 +363,13 @@ export class House implements Game, Shows {
       }
       case 'quiet':
         // (what sheared off is still landing outside)
-        while (this.thudded < QUIET.thuds.length && this.partT > QUIET.thuds[this.thudded]) apart.thuds(V(22 + 3 * this.thudded++, 2, 14));
+        while (this.thudded < QUIET.thuds.length && this.partT > QUIET.thuds[this.thudded]) apart.thuds(this.here(22 + 3 * this.thudded++, 2, 14));
         // lamps on, nobody after him, nine people on the stair before him. Then a floor goes, high up. Then the next one down
-        while (this.rumbled < QUIET.floors.length && this.partT > QUIET.floors[this.rumbled].at) apart.rumbles(V(4, QUIET.floors[this.rumbled++].y, 10));
-        if (this.partT > QUIET.secs) { this.to('old'); this.say('Three short!'); if (!this.runs) { this.runs = true; apart.trail(OLD.run, 4, OLD.secs); } apart.lean('old', { tilt: LEANS.old, secs: 3 }); for (let i = 0; i < 3; i++) this.taps.push({ at: V(11, 1, AT_OLD.z), t: -0.3 * i }); }
+        while (this.rumbled < QUIET.floors.length && this.partT > QUIET.floors[this.rumbled].at) apart.rumbles(this.here(4, QUIET.floors[this.rumbled++].y, 10));
+        if (this.partT > QUIET.secs) { this.to('old'); this.say('Three short!'); if (!this.runs) { this.runs = true; apart.trail(OLD.run, 4, OLD.secs); } apart.lean('old', { tilt: LEANS.old, secs: 3 }); for (let i = 0; i < 3; i++) this.taps.push({ at: this.here(11, 1, AT_OLD.z), t: -0.3 * i }); }
         return;
-      case 'old': this.saves(c); if (this.children && h.y < 0.6 && hero.grounded) { this.to('out'); this.say('Out!'); } return;
-      case 'out': if (h.x > 12.4) this.ended = 'done';
+      case 'old': this.saves(c); if (this.children && him.y < 0.6 && hero.grounded) { this.to('out'); this.say('Out!'); } return;
+      case 'out': if (him.x > 12.4) this.ended = 'done';
     }
   }
   /** Lok turned back for his birds, and his sister for Lok. A beam comes down over them, across the way: Stop, and then one on each arm */
@@ -401,7 +407,7 @@ export class House implements Game, Shows {
     if (this.part === 'fight' || (this.part === 'table' && !this.tabled)) for (const [x, z] of [[-0.8, -0.5], [-0.8, 0.5], [0.3, -0.85], [0.3, 0.85]]) out.push({ ...fl.world(V(this.tableX + x, 0, z)), facing: -Math.PI / 2, reel: 0.5 });
     if (this.part === 'doors' || this.part === 'dust' || (this.part === 'peng' && !this.peng && !this.s.hero.people.length)) out.push({ ...this.inHall(1.2, 3, 1.1), facing: 0 });
     this.ahead = this.ahead.map((d) => d + (this.part === 'quiet' ? 1.7 : 6) * M.tick).filter((d) => d < DOWN.long + 4);
-    for (const d of this.ahead) out.push(DOWN.at(d));
+    for (const d of this.ahead) { const p = DOWN.at(d); out.push({ ...p, ...this.here(p.x, p.y, p.z) }); }
     if (this.beam && !this.children) for (const [i, id] of ['lok', 'sister'].entries()) if (!this.s.hero.people.some((q) => q.id === id)) { const a = this.apart.section('old').world({ x: BEAM.at.x - 0.5 + i, y: -3 * H, z: BEAM.at.z - 0.7 }); out.push({ ...a, facing: 0, reel: 0.7 }); }
     this.people = out;
   }
@@ -444,7 +450,7 @@ export class Faller implements Player {
     if (g.up.length && !apart.moving) { this.fights(); return; }
     hand.release('parry');
     if (g.part === 'table' && !g.tabled) { this.faces(g.below); if (this.go(g.below) < 0.8) { this.rests(); hand.press('interact'); } return; }
-    if (g.part === 'well' || (g.part === 'down' && h.x < -5.6 && h.y < TOP - 2)) { this.drops(); return; }
+    if (g.part === 'well' || (g.part === 'down' && h.x < g.o.x - 5.6 && h.y < g.o.y + TOP - 2)) { this.drops(); return; }
     const jam = apart.moving ? undefined : g.part === 'table' ? g.jams.find((j) => !j.open) : g.part === 'doors' ? g.jams.find((j) => !j.open && j.section === 'hall') : undefined;
     if (jam) {
       const at = apart.section(jam.section).world(jam.at); this.faces(at);
@@ -462,7 +468,7 @@ export class Faller implements Player {
     if (g.part === 'seam') {
       // ('stumbles' stands still on the gallery the first time, until it goes)
       if (how === 'stumbles' && !g.falls && apart.on(h)?.id === 'g-4') return;
-      if (h.z > SEAM.z1 - 0.9 && h.z < SEAM.z1 && hero.grounded) { if (apart.section('upper').lost || apart.section('upper').off.x > 4) hand.tap('jump'); else return; }
+      if (h.z > g.o.z + SEAM.z1 - 0.9 && h.z < g.o.z + SEAM.z1 && hero.grounded) { if (apart.section('upper').lost || apart.section('upper').off.x > 4) hand.tap('jump'); else return; }
     }
     // the panel goes down with him: he waits on it
     const on = apart.on(h); if (on?.spec.sinks && !on.sunk && on.state !== 'stands') return;
@@ -486,11 +492,11 @@ export class Faller implements Player {
   /** from rail to rail: he looks for the next one below and hooks it, and lets himself fall from the last */
   private drops(): void {
     const { hand, look, g } = this, { hero } = this.s, h = hero.pos, on = g.apart.on(h)?.id, r = g.rings.find((q) => q.a.y < h.y + 0.6 && g.apart.piece(q.ledge).solid && on !== q.ledge);
-    if (!r) { if (hero.grounded && on?.startsWith('w-')) this.go(V(h.x, 0, 0)); return; }
+    if (!r) { if (hero.grounded && on?.startsWith('w-')) this.go(V(h.x, 0, g.o.z)); return; }
     this.faces(r.a); look.pitch = Math.atan2(r.a.y - hero.eye.y, flat(r.a, h));
     if (hero.st === 'zip') return;
     if (hero.hook && Math.hypot(hero.hook.x - r.a.x, hero.hook.y - r.a.y, hero.hook.z - r.a.z) < 0.4) { if (this.hookT <= 0) { hand.tap('grapple'); this.hookT = 0.5; } }
-    else if (hero.grounded) this.go(on?.startsWith('w-') ? V(h.x, 0, 0) : V(-9.6, 0, 0));
+    else if (hero.grounded) this.go(on?.startsWith('w-') ? V(h.x, 0, g.o.z) : g.here(-9.6, 0, 0));
   }
   private fights(): void {
     const { hand, how, g } = this, { fight, hero } = this.s, h = hero.pos;

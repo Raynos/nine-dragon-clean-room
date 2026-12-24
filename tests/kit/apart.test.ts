@@ -7,7 +7,7 @@ import { APART, Apart, type Happened, type Rider, type SectionSpec } from '../..
 import { open, play, type Bout } from '../../src/kit/bout';
 import { bouts as cliffs, CLIFF, type Cliff } from '../../src/kit/bouts/cliff';
 import { bouts as heaps, type Heap } from '../../src/kit/bouts/heap';
-import { bouts as houses, COMES, house, QUIET, type House } from '../../src/kit/bouts/house';
+import { bouts as houses, COMES, house, House, QUIET } from '../../src/kit/bouts/house';
 import type { Dress } from '../../src/foes/plain/body';
 import { DRESS } from '../../src/foes/plain/dress';
 import { RESIDENTS } from '../../src/kit/apart-view';
@@ -126,6 +126,10 @@ describe('a house he fights his way down through (M6)', () => {
     const run = (secs: number): void => { for (let t = 0; t < secs; t += M.tick) { bot.think(); s.fight.tick(bot.hand, bot.look); k.tick(bot.hand); } };
     run(0.2); expect(up()).toBe(false); expect(k.stoops.rise).toBe(0); k.part = 'stair'; run(1); expect(up()).toBe(true); expect(k.stoops.rise).toBeLessThan(-0.2); expect(k.stoops.tilt).toBeGreaterThan(0.1);
     (k as unknown as { lurches: number }).lurches = 2; run(6); expect(Math.abs(k.stoops.rise)).toBeLessThan(0.01);
+  });
+  it('stands anywhere in the world, and is played there from the top to the street just as at its zero (M6 in the city)', { timeout: 100_000 }, async () => {
+    const o = { x: 106, y: 200, z: 36 }, there: Bout<House> = { ...houses[0], yard: () => { const y = houses[0].yard(); return { ...y, solids: y.solids.map((b) => ({ ...b, x: b.x + o.x, y: b.y + o.y, z: b.z + o.z })), spawn: { x: y.spawn.x + o.x, y: y.spawn.y + o.y, z: y.spawn.z + o.z } }; }, begin: (s) => new House(s, 1, o) };
+    const r = await play(there as Bout<any>, { how: 'well', seed: 1, secs: 260 }), g = r.game as House; expect(g.ended).toBe('done'); expect(g.children).toBe(true); expect(g.people.every((p) => p.x > o.x - 20 && p.y > o.y - 2)).toBe(true);
   });
   it('a miss in the run costs health and never the way on', { timeout: 200_000 }, async () => { const r = await go<House>(houses[0], 'stumbles', 300); expect(r.g.falls).toBeGreaterThan(0); expect(r.g.ended).toBe('done'); expect(r.g.saved).toBe(18); });
   it('is lost by whoever stands there, and by whoever sees no dust and stops no blow', { timeout: 200_000 }, async () => {
