@@ -13,7 +13,7 @@ const deck = (a: number) => { const t = a * Math.PI / 180, r = 2.75; return { x:
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [7, 9], rares: [], spots: S, people, board: on(25.2, -54.9),
   talkers: [{ id: 'keeper', at: who('keeper'), word: 'Talk to the carousel keeper', says: ['Three times round, then the bell. Nobody has ever got off after one.', 'The goose is the fastest. It is not, but children ask.'] }],
-  camps: [{ id: THIEVES, name: 'Beast thieves', level: 8, respawn: 75, mark: M, box: { min: { x: 43.4, y: Y - 1.5, z: -59 }, max: { x: 54.6, y: Y + 2.5, z: -45 } }, bands: [
+  camps: [{ id: THIEVES, name: 'Beast thieves', level: 8, respawn: 75, mark: M, box: { min: { x: 45, y: Y - 1.5, z: -56.4 }, max: { x: 54.6, y: Y + 2.5, z: -44.6 } }, bands: [
     [man('docker', -1.6, .2), man('hookman', 1, -1.9), man('spear', 1.4, 1.8)], [man('dashsword', 0, -1), man('docker', -1.4, 1.6), man('hookman', 1.8, .4)],
   ] }],
   jobs: [

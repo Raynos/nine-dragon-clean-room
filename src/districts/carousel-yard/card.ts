@@ -10,5 +10,5 @@ export const card: Card = {
   id: 'carousel-yard', partOf: 'riverside', number: 10, name: 'Riverside', stops: { stop: 'Carousel Yard' },
   box: box(9, 55.2, 62.5, 86, -62.8, -40.2),
   joins: [{ at: { x: 22.4, y: Y, z: -62.8 }, to: 'shadow-yard' }, { at: { x: 9, y: Y, z: -51 }, to: 'lantern-yard' }],
-  spots: { stop: spot(22.4, -58, 60), /** where he gets up after he was beaten */ rise: spot(21.8, -55.4, 60), round: spot(30.4, -45.9, 180), camp: spot(48.6, -53, -90), 'find 1': spot(53.9, -53.5, -90), 'find 2': spot(30.9, -42, 180), 'find 3': spot(10.4, -48.3, 90) },
+  spots: { stop: spot(24.4, -57.6, 65), /** where he gets up after he was beaten */ rise: spot(21.8, -55.4, 60), round: spot(30.4, -45.9, 180), camp: spot(49.4, -50.4, -90), 'find 1': spot(53.9, -53.5, -90), 'find 2': spot(30.9, -42, 180), 'find 3': spot(10.4, -48.3, 90) },
 };
