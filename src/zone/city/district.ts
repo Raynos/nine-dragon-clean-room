@@ -5,6 +5,7 @@
 //
 // Everything is in the city's own metres (the start square's floor is y 250), or about `at` if the parts have a zero of their own.
 // The city keeps the ground: what he walks on and bumps into is the city's, and what a district adds to it is in `ground`.
+import { bodiesOf } from './bodies';
 import type { Climb } from './climb';
 import type { Soft } from '../../move/catches';
 import type * as THREE from 'three/webgpu';
@@ -130,7 +131,8 @@ export function begins(at: Vec, o: Asked): void {
 export const looksOf = async (id: string, o: Asked): Promise<Looks> => {
   const early = begun.get(id); if (early) { begun.delete(id); return early; }
   const was = kept.get(id), get = looks[`../../districts/${id}/look.ts`]; if (was) return was; if (!get) throw new Error(`src/districts/${id} has no look.ts`);
-  const made = await (await get())(o); if (!made.end) kept.set(id, made); return made;
+  const [look, bodies] = await Promise.all([get().then((f) => f(o)), get().then(() => bodiesOf(id))]), { x, y, z } = look.at ?? { x: 0, y: 0, z: 0 };
+  /* (what it draws and gave no body: bodies.ts) */ const made: Looks = bodies.length ? { ...look, ground: { ...look.ground, solids: [...look.ground?.solids ?? [], ...bodies.map((b) => ({ ...b, x: b.x - x, y: b.y - y, z: b.z - z }))] } } : look; if (!made.end) kept.set(id, made); return made;
 };
 /** the districts whose looks are here, though they may not stand */
 export const looksNow = (): string[] => [...kept.keys()];

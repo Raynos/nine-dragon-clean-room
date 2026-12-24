@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
 import now from '../../pages/city/now.json';
 import type { Packed } from '../../src/page/city-file';
+import { isUnseen } from '../../src/zone/city/bodies';
 import { CARDS, EVERY, type Box, type Card } from '../../src/zone/city/district';
 import { bodiless, undress } from '../../src/zone/city/undress';
 
@@ -40,6 +41,7 @@ const FILE = `.vite/films/${now.file.split('/').pop()!}`;
 test.skipIf(!existsSync(FILE))('in the real city nothing stays that lies in such a box with all its corners, and nothing else goes', () => {
   const { pieces } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).city, stays = new Set(left(pieces, EVERY.map((c) => ({ ...c, rooms: [], /* (a carved block goes on purpose: its walls take its place) */ carved: [] })))), boxes = EVERY.flatMap((c) => c.gone ?? []); let gone = 0;
   for (const q of pieces as unknown as { id: string; c: [number, number, number]; size: [number, number, number]; yaw: number }[]) {
+    /* (and what stands there unseen is listed one by one: bodies.ts) */ if (isUnseen(...q.c)) { if (stays.has(q.id)) expect.fail(`piece ${q.id} at ${q.c}: nobody sees it, and it stays`); continue; }
     const a = q.yaw * Math.PI / 180, corners = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([i, k]) => { const u = i! * q.size[0] / 2, w = k! * q.size[2] / 2; return [q.c[0] + u * Math.cos(a) + w * Math.sin(a), q.c[2] - u * Math.sin(a) + w * Math.cos(a)] as const; });
     const most = Math.max(...boxes.map(({ min, max }) => (q.c[1] - q.size[1] / 2 < min.y || q.c[1] + q.size[1] / 2 > max.y ? -9 : Math.min(...corners.map(([x, z]) => Math.min(x - min.x, max.x - x, z - min.z, max.z - z)))))); if (Math.abs(most) < 1e-6) continue;
     if (most > 0) gone++; if (stays.has(q.id) === most > 0) expect.fail(`piece ${q.id} at ${q.c}: ${most > 0 ? 'stays, and should go' : 'goes, and should stay'}`);

@@ -5,6 +5,7 @@ import type { CityPiece } from '../../page/pieces';
 import { drawnOf } from '../../page/drawn';
 import type { Room } from '../../page/rock';
 import type { CityWater } from '../../page/water';
+import { isUnseen } from './bodies';
 import { CARDS, inside, spread, type Box, type Card } from './district';
 
 const point = (x: number, y: number, z: number) => ({ x, y, z, hx: 0, hy: 0, hz: 0 });
@@ -85,8 +86,9 @@ export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS)
   if (cut.length) land.rooms = [...(land.rooms ?? []), ...cut];
   // (a piece takes the room it really has as it is turned: measured by its half diagonal, a long bridge or wall never fitted into the box drawn round it, and stood there unseen)
   if (gone.length) city.pieces = city.pieces.filter(({ c, size, yaw }) => { const q = goes.within(c[0], c[1], c[2]); if (!q) return true; const a = yaw * Math.PI / 180, u = Math.abs(Math.cos(a)), v = Math.abs(Math.sin(a)); return !q.boxes.some((b) => inside({ x: c[0], y: c[1], z: c[2], hx: (size[0] * u + size[2] * v) / 2, hy: size[1] / 2, hz: (size[0] * v + size[2] * u) / 2 }, b)); });
+  city.pieces = city.pieces.filter(({ c }) => !isUnseen(...c));
   for (const b of cards.flatMap((k) => k.carved ?? [])) city.pieces = city.pieces.flatMap((p) => carve(p, b) ?? [p]);
-  const off = (x: number, y: number, z: number): boolean => !!plain.within(x, y, z);
+  const off = (x: number, y: number, z: number): boolean => !!plain.within(x, y, z) || isUnseen(x, y, z);
   drawn.rows = drawn.rows.filter((r, i) => !bare.rows.has(i) && !off(r[0]!, r[1]!, r[2]!)); drawn.bars = drawn.bars.filter((r, i) => !bare.bars.has(i) && !off((r[0]! + r[3]!) / 2, (r[1]! + r[4]!) / 2, (r[2]! + r[5]!) / 2));
   // (both files say how many they hold, and the city does not open if that is wrong)
   city.counts.pieces = city.pieces.length; drawn.counts = { rows: drawn.rows.length, bars: drawn.bars.length };

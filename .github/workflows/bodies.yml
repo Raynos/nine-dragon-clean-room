@@ -1,0 +1,64 @@
+# Does what holds him match what he sees (tests/zone/bounds.test.ts)? For each district: what of the city stands there unseen is listed, what is only drawn gets a body, and both are measured
+# before and after. Nothing is put into the repository: the files are an artifact, for whoever ships them. Some six minutes a district, so only when somebody asks for it.
+name: Bodies
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Districts, with commas between them. Empty means all that are open
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bodies-${{ github.run_id }}
+
+jobs:
+  which:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.list.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          IDS=${ONLY:-$(grep -lE "^ *open: true|[{,] open: true" src/districts/*/card.ts | cut -d/ -f3 | paste -sd, -)}
+          echo "ids=$(node -p 'JSON.stringify(process.argv[1].split(","))' "$IDS")" >> "$GITHUB_OUTPUT"
+  bake:
+    needs: which
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        id: ${{ fromJSON(needs.which.outputs.ids) }}
+    env:
+      ONLY: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/films.mjs .vite/films --city
+      - run: |
+          CITY=.vite/films/$(node -p "require('./pages/city/now.json').file.split('/').pop()"); export CITY C=$(node -p "require('./pages/city/now.json').city")
+          run() { env "$@" npx vitest run --reporter=dot tests/zone/bounds.test.ts; }; has() { [ -s "src/zone/city/$1/$C/$ONLY.json" ]; }
+          rm -f "src/zone/city/bodies/$C/$ONLY.json" "src/zone/city/unseen/$C/$ONLY.json"
+          run WHOLE=1 BAKE=1; cp ".vite/bounds/$ONLY.whole.txt" ".vite/bounds/$ONLY.before.txt"; run BAKE=1; run WHOLE=1; run STEP=1.2
+          mkdir -p out/bodies out/unseen out/says; cp "src/zone/city/bodies/$C/$ONLY.json" out/bodies/; cp "src/zone/city/unseen/$C/$ONLY.json" out/unseen/; cp .vite/bounds/*.txt out/says/
+          head -1 ".vite/bounds/$ONLY.before.txt" ".vite/bounds/$ONLY.bodies.txt" ".vite/bounds/$ONLY.whole.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bodies-${{ matrix.id }}
+          path: out
+          retention-days: 3
