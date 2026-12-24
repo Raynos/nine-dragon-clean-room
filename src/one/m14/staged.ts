@@ -32,7 +32,7 @@ const HIM = { x: 0, y: -0.4, z: 0 };
 
 /** A talk over the table. Whoever has the word is in the picture, from over the other one's shoulder; `low`: by torchlight, from nearer */
 export function over(game: Game, id: string, o: { low?: boolean } = {}): Playing {
-  const talk = game.talk(id), quest = `m14/${id}`, { lin, ping } = cast(game); let last = says(quest, game.line) ?? 'lin';
+  const quest = `m14/${id}`, talk = game.talk(quest), { lin, ping } = cast(game); let last = says(quest, game.line) ?? 'lin';
   lin.looks = () => game.hero.pos; ping.looks = () => (last === 'lin' ? HIM : lin.pos); lin.speaks = () => says(quest, game.line) === 'lin'; ping.speaks = () => says(quest, game.line) === 'ping';
   return {
     hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), draw: (dt, k) => talk.draw?.(dt, k), stop() { lin.speaks = ping.speaks = null; lin.looks = ping.looks = null; talk.stop(); },
@@ -45,23 +45,23 @@ export function over(game: Game, id: string, o: { low?: boolean } = {}): Playing
 }
 /** He comes in at the door. One lamp, one patient, and nobody looks up; the talk begins when he is at the table */
 export const room: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('start'); game.light.reset(); const c = cast(game); c.lin.hide(false); c.ping.hide(false); c.lin.put(WHITE.lin.x, WHITE.lin.z, 0); c.ping.put(WHITE.nurse.x, WHITE.nurse.z, -Math.PI / 2); machine(game).breath = null; machine(game).dead = false;
+  if (fresh) game.put('start'); const c = cast(game); c.lin.hide(false); c.ping.hide(false); c.lin.put(WHITE.lin.x, WHITE.lin.z, 0); c.ping.put(WHITE.nurse.x, WHITE.nurse.z, -Math.PI / 2); machine(game).breath = null; machine(game).dead = false;
   c.lin.looks = () => (flat(game.hero.pos, c.lin.pos) < 4.4 ? game.hero.pos : HIM); c.ping.looks = () => HIM; const bare = bound(game); let talk: Playing | null = null;
   return {
-    get hands() { return talk ? 'none' as const : 'walk' as const; }, skip() { talk?.skip?.(); }, draw: (dt, k) => talk?.draw?.(dt, k), // (from the door, over the room: with a wall at his back his own lens would turn aside and show him a bench)
+    get hands() { return talk ? 'none' as const : 'walk' as const; }, get to() { return talk ? null : { x: 0, y: 0, z: 1.8 }; }, skip() { talk?.skip?.(); }, draw: (dt, k) => talk?.draw?.(dt, k), // (from the door, over the room: with a wall at his back his own lens would turn aside and show him a bench)
     lens: (dt) => talk?.lens?.(dt) ?? shot({ x: 1.9, y: 1.85, z: 4.75 }, { x: -0.15, y: 1.05, z: -0.4 }, 50, game.camera.aspect),
     tick(dt) { if (talk) return talk.tick(dt); if (game.hero.grounded && game.hero.pos.z < 2.1) talk = over(game, 'white-room'); return 'on'; }, stop() { bare(); talk?.stop(); c.lin.hide(true); },
   };
 };
 /** The breaker is pulled: black, and the machine stops in the middle of a breath. Her torch in his good hand is all the light there is */
 export const light: Beat = ({ game }) => {
-  const c = cast(game), m = machine(game), torch = torchOf(game); game.put('light'); game.light.blackout(); m.breath = null; m.dead = true; c.lin.hide(false); c.ping.hide(false); c.lin.put(WHITE.lin.x + 0.25, -0.85, 0); c.ping.put(WHITE.nurse.x - 0.35, -0.7, -Math.PI / 2);
-  torch.intensity = 26; const bare = bound(game), talk = over(game, 'light', { low: true });
-  return { ...talk, get hands() { return 'none' as const; }, lens: talk.lens, stop() { bare(); talk.stop(); torch.intensity = 0; m.dead = false; game.light.back(); } };
+  const c = cast(game), m = machine(game); game.put('light'); m.breath = null; m.dead = true; c.lin.hide(false); c.ping.hide(false); c.lin.put(WHITE.lin.x + 0.25, -0.85, 0); c.ping.put(WHITE.nurse.x - 0.35, -0.7, -Math.PI / 2);
+  const bare = bound(game), talk = over(game, 'light', { low: true });
+  return { ...talk, get hands() { return 'none' as const; }, lens: talk.lens, stop() { bare(); talk.stop(); m.dead = false; } };
 };
 /** Her stool: he sits, his left hand open on his knee, and she sews. The other arm still hangs. The nurse comes to the door */
 export const stool: Beat = ({ game }) => {
-  const c = cast(game), m = machine(game), at = { x: -2.3, y: 0, z: 1.7 }; game.put({ at, facing: Math.PI / 2 }); game.light.reset(); m.breath = null; m.dead = false; seat(game).position.set(at.x, 0, at.z); seat(game).visible = true; c.lin.hide(false); c.ping.hide(false); c.lin.put(at.x + 0.78, at.z - 0.12, -Math.PI / 2); c.ping.put(0.35, 4.2, -2.3);
+  const c = cast(game), m = machine(game), at = { x: -2.3, y: 0, z: 1.7 }; game.put({ at, facing: Math.PI / 2 }); m.breath = null; m.dead = false; seat(game).position.set(at.x, 0, at.z); seat(game).visible = true; c.lin.hide(false); c.ping.hide(false); c.lin.put(at.x + 0.78, at.z - 0.12, -Math.PI / 2); c.ping.put(0.35, 4.2, -2.3);
   const talk = over(game, 'stool'); c.lin.looks = () => ({ x: at.x + 0.35, y: -0.7, z: at.z }); c.lin.st.contact = { weight: 1, left: { x: at.x + 0.42, y: 0.86, z: at.z - 0.14, curl: 0.5 }, right: { x: at.x + 0.44, y: 0.92, z: at.z + 0.1, curl: 0.7 }, bow: 0.35 };
   const who = (): string | null => says('m14/stool', game.line); let last = 'lin';
   return { ...talk, get hands() { return 'none' as const; },
@@ -69,8 +69,4 @@ export const stool: Beat = ({ game }) => {
     lens(dt) { last = who() ?? last; const k = game.camera.aspect; return last === 'ping' ? talk.lens!(dt) : last === 'tao' ? shot({ x: at.x + 1.35, y: 1.5, z: at.z + 0.95 }, { x: at.x, y: 1.16, z: at.z }, 36, k) : shot({ x: at.x + 0.62, y: 1.4, z: at.z + 1.95 }, { x: at.x + 0.42, y: 1.08, z: at.z }, 42, k); }, stop() { talk.stop(); c.lin.st.contact = undefined; seat(game).visible = false; },
     body() { const p = game.hero.pos; return { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing: Math.PI / 2, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'sit', seat: 0.5, armed: false, action: null, clip: null, blow: null, lookAt: { x: c.lin.pos.x, y: 1.5, z: c.lin.pos.z }, contact: { weight: 1, left: { x: at.x + 0.4, y: 0.78, z: at.z - 0.02, curl: 0.1 } } }; } };
 };
-const seat = once((game: Game) => { const g = new THREE.Group(), steel = new THREE.MeshStandardNodeMaterial({ color: 0x9aa4a6, roughness: 0.35, metalness: 0.9 }), top = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 28), new THREE.MeshStandardNodeMaterial({ color: 0x1c4a3c, roughness: 0.5 })), post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.44, 14), steel), foot = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.03, 28), steel); top.position.y = 0.47; post.position.y = 0.23; foot.position.y = 0.015; g.add(top, post, foot); for (const o of g.children) o.castShadow = o.receiveShadow = true; g.visible = false; game.scene.add(g); return g; });
-/** made as the place opens, dark, so that no talk waits for a shader */
-export const torchOf = once((game: Game) => {
-  const l = new THREE.SpotLight(0xffe9c4, 0, 7, 0.62, 0.55, 1.3); l.position.set(-0.75, 1.95, 0.75); l.target.position.set(0.35, 0.95, -0.35); l.castShadow = false; l.name = 'her torch'; game.scene.add(l, l.target); return l;
-});
+export const seat = once((game: Game) => { const g = new THREE.Group(), steel = new THREE.MeshStandardNodeMaterial({ color: 0x9aa4a6, roughness: 0.35, metalness: 0.9 }), top = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 28), new THREE.MeshStandardNodeMaterial({ color: 0x1c4a3c, roughness: 0.5 })), post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.44, 14), steel), foot = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.03, 28), steel); top.position.y = 0.47; post.position.y = 0.23; foot.position.y = 0.015; g.add(top, post, foot); for (const o of g.children) o.castShadow = o.receiveShadow = true; g.visible = false; game.scene.add(g); return g; });

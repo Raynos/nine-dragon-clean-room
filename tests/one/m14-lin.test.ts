@@ -8,14 +8,15 @@ import { M } from '../../src/metrics';
 import { EVERY } from '../../src/kit/breath';
 import { SLEEP, Sleeper } from '../../src/one/m14/breath';
 import { LinFight, type LinEvent } from '../../src/one/m14/lin';
-import { player, TABLE, WHO, world, type Who } from './m14-player';
+import { WHITE } from '../../src/one/m14/white';
+import { player, WHO, world, type Who } from './m14-player';
 
 const V = (x: number, z: number) => ({ x, y: 0, z });
 const room = { id: 'lin', level: 14, yard: () => ({ solids: [block(-6, 6, -1, 0, -5.5, 5.5, 'floor'), block(-6, -5.5, 0, 3.4, -5.5, 5.5), block(5.5, 6, 0, 3.4, -5.5, 5.5), block(-6, 6, 0, 3.4, -5.5, -5), block(-6, 6, 0, 3.4, 5, 5.5), block(-1.05, 1.05, 0, 0.95, -0.42, 0.42)], spawn: V(0, 3.4), facing: Math.PI }) } as unknown as Bout;
 type Fight = Awaited<ReturnType<typeof bout>>;
 async function bout(seed: number, tries = 0) {
   const s = await open(room, seed), told: { e: LinEvent['type']; t: number }[] = [], hand = new Hand(), look = { yaw: 0, pitch: 0 }; let t = 0;
-  const w = new LinFight(s.fight, { at: V(0, -1.5), table: TABLE, tries, on: (e) => told.push({ e: e.type, t }) });
+  const w = new LinFight(s.fight, { at: V(0, -1.5), table: WHITE.table, tries, on: (e) => told.push({ e: e.type, t }) });
   return { ...s, w, told, hand, look, rng: new Rng(seed), get t() { return t; }, step() { hand.now += M.tick; s.fight.tick(hand, look); w.tick(); t += M.tick; }, count: (e: LinEvent['type']) => told.filter((x) => x.e === e).length };
 }
 const played = async (seed: number, o: Who, tries = 0, secs = 260) => { const b = await bout(seed, tries), think = player(b, o); while (b.w.state === 'on' && b.t < secs) { think(); b.step(); } return b; };

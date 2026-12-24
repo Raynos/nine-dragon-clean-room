@@ -1,11 +1,11 @@
 // The white room (missions/m11-m15.md, M14, part 3), where Doctor Lin works: tiles, one great lamp, a table with a man asleep on it, and the machine that
-// breathes for him. A place of the mission's own: nothing this wide fits into the clinics' tower, so it lies behind a door of the White Wards (D15).
+// breathes for him. Nothing this wide fits into the clinics' tower, so it lies outside its wall, at the end of the corridor (where.ts).
 // The machine hangs from the ceiling at his head, its bellows at the height of one's eyes: they are what one reads her steps by, with or without sound.
 // A phone held upright seldom has them in the picture, so the air's glass pipe runs round all four walls at the height of her shoulders and swells with the same breath.
 //
 // Metres, y up. He comes in from +z.
 import * as THREE from 'three/webgpu';
-import type { BuildPlace, Extra, Game, Mark } from '../../../pages/one/types';
+import type { Extra, Game, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { Breath } from '../../kit/breath';
 import type { GangRole } from '../../hero/gang';
@@ -13,18 +13,23 @@ import type { RGB } from '../../hero/garments';
 import { once } from '../m2/talks';
 import { Set4 } from '../../look/hall/build';
 import { P, type Paint } from '../../look/hall/paints';
+import type { Lamp } from '../../zone/stories/inside';
 import { Standing } from '../standing';
 import type { Table } from './lin';
 
-const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing = Math.PI): Mark => ({ at: V(x, 0, z), facing });
+const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing = Math.PI): Mark => ({ at: V(x, 0.05, z), facing });
 /** half the room's width and length, its height; the table, how high he lies; where she stands and where the nurse does */
 export const WHITE = { hx: 5.5, hz: 5, high: 3.5, table: { x: 0, z: 0, hx: 1.05, hz: 0.42 } satisfies Table, lies: 0.93, lin: V(0, 0, -1.35), nurse: V(1.75, 0, -0.9), corner: V(4.5, 0, -3.9) } as const;
 /** where his head lies, and how much lower than under the ceiling the machine hangs */
 const HEAD = 0.72, LOW = 0.62, TILE: Paint = { scan: 'tile-white', tint: [0.95, 1, 0.97], wet: 0.5, grime: 0.35 }, JADE: Paint = { scan: 'tile-white', tint: [0.42, 0.72, 0.6], wet: 0.5, grime: 0.4 }, STEEL: Paint = { scan: 'plain', tint: [0.5, 0.54, 0.56], metal: 1, wet: 0.55 }, CREAM: Paint = { scan: 'plain', tint: [0.72, 0.74, 0.68], wet: 0.4, grime: 0.4 };
-const LINEN: Paint = { scan: 'plain', tint: [0.3, 0.46, 0.42], wet: 0 }, COLD = [0.86, 0.95, 1] as const;
+const LINEN: Paint = { scan: 'plain', tint: [0.3, 0.46, 0.42], wet: 0 };
+/** What burns in here, with the power on: the great lamp over him, and three in the corners, so that nobody who steps out of its ring is lost to the eye; without it, her torch in his good hand */
+const BURNS: { on: readonly Lamp[]; off: readonly Lamp[] } = { on: [{ at: [-0.1, 2.45, 0], colour: [1, 0.97, 0.88], power: 46 }, { at: [-3.4, 3.1, -3.4], colour: [0.86, 0.95, 1], power: 22 }, { at: [3.4, 3.1, -3.4], colour: [0.86, 0.95, 1], power: 22 }, { at: [0, 3.1, 3.4], colour: [0.86, 0.95, 1], power: 24 }], off: [{ at: [-0.5, 1.75, 0.55], colour: [1, 0.84, 0.58], power: 5 }] };
 
-export const white: BuildPlace = async () => {
-  const s = new Set4(), { shape } = s, { hx, hz, high, table: t, lies } = WHITE;
+export const MARKS: Readonly<Record<string, Mark>> = { start: mark(0, 3.7), light: mark(-0.35, 1.05), after: mark(0.6, 2.4) };
+/** what stands still in it; what gives light goes with the machine, for both hang on one lever */
+export function still(s: Set4): void {
+  const { shape } = s, { hx, hz, high, table: t, lies } = WHITE;
   s.floor(-hx, hx, 0, -hz, hz, { ...TILE, tint: [0.62, 0.68, 0.66], wet: 0.75, grime: 0.6 }); shape.box([-hx, high, -hz], [hx, high + 0.2, hz], P.plaster);
   // walls in two bands, jade as high as a hand leaves marks, white over it, and a line of dark tiles between
   const wall = (x0: number, x1: number, z0: number, z1: number): void => { s.box(x0, x1, 0, 1.35, z0, z1, JADE); s.box(x0, x1, 1.35, 1.41, z0, z1, { ...JADE, tint: [0.1, 0.2, 0.17] }); s.box(x0, x1, 1.41, high, z0, z1, TILE); };
@@ -36,9 +41,8 @@ export const white: BuildPlace = async () => {
   for (const [a, b] of [[-1.05, -0.36], [-0.34, 0.42], [0.44, 1.05]]) { shape.box([a, 0.74, -0.31], [b, 0.8, 0.31], STEEL, { bevel: 0.01 }); shape.box([a + 0.01, 0.8, -0.29], [b - 0.01, 0.875, 0.29], { scan: 'plain', tint: [0.05, 0.06, 0.06], wet: 0.3 }, { bevel: 0.025 }); } for (const z of [-0.33, 0.33]) shape.box([-0.95, 0.75, z - 0.008], [0.95, 0.78, z + 0.008], STEEL);
   // the great lamp over him, seven eyes in a dish, on an arm from the ceiling
   shape.tube([[-0.5, high, 0], [-0.5, 2.95, 0], [-0.1, 2.72, 0]], 0.035, CREAM, 12); shape.tube([[-0.1, 2.56, 0], [-0.1, 2.66, 0]], 0.42, CREAM, 32, true); shape.tube([[-0.1, 2.66, 0], [-0.1, 2.76, 0]], 0.2, CREAM, 24, true);
-  for (let i = 0; i < 7; i++) { const a = (i / 6) * Math.PI * 2, r = i ? 0.26 : 0; shape.tube([[-0.1 + Math.cos(a) * r, 2.545, Math.sin(a) * r], [-0.1 + Math.cos(a) * r, 2.562, Math.sin(a) * r]], 0.095, { scan: 'plain', tint: [1, 0.98, 0.9], glow: 1 }, 18, true); } shape.lamp({ at: [-0.1, 2.5, 0], colour: [1, 0.97, 0.88], power: 60, reach: 9, kind: 'lamp' });
   // two tubes along the walls, so that nobody who steps out of the great lamp's ring is lost to the eye
-  for (const z of [-3.6, 3.6]) { shape.box([-1.5, high - 0.09, z - 0.09], [1.5, high, z + 0.09], CREAM); shape.tube([[-1.4, high - 0.12, z], [1.4, high - 0.12, z]], 0.022, { scan: 'plain', tint: [0.86, 0.95, 1], glow: 0.7 }, 10, true); } for (const [x, z] of [[-3.4, -3.4], [3.4, -3.4], [-3.4, 3.4], [3.4, 3.4]] as const) shape.lamp({ at: [x, high - 0.35, z], colour: COLD, power: 17, reach: 7.5, kind: 'lamp' });
+  for (const z of [-3.6, 3.6]) { shape.box([-1.5, high - 0.09, z - 0.09], [1.5, high, z + 0.09], CREAM); }
   // the wall behind her: a long steel sink with three taps, towels on a rail, a glass cupboard of bottles
   s.box(-3.6, -0.6, 0.55, 0.92, -hz, -hz + 0.55, STEEL); shape.box([-3.5, 0.9, -hz + 0.06], [-0.7, 0.925, -hz + 0.48], { ...STEEL, tint: [0.2, 0.23, 0.24] }); for (const x of [-3.2, -1, -2.1]) { shape.tube([[x, 1.15, -hz], [x, 1.15, -hz + 0.16], [x, 1.32, -hz + 0.22], [x, 1.32, -hz + 0.36], [x, 1.18, -hz + 0.38]], 0.016, STEEL, 8); shape.box([x - 0.12, 1.12, -hz + 0.02], [x - 0.09, 1.17, -hz + 0.2], STEEL); shape.box([x + 0.09, 1.12, -hz + 0.02], [x + 0.12, 1.17, -hz + 0.2], STEEL); } for (const x of [-3.4, -0.8]) shape.box([x - 0.03, 0, -hz + 0.1], [x + 0.03, 0.55, -hz + 0.45], STEEL);
   shape.tube([[0, 1.55, -hz + 0.08], [1.1, 1.55, -hz + 0.08]], 0.012, STEEL, 8); for (const [x, l] of [[0.22, 0.6], [0.56, 0.72], [0.88, 0.56]] as const) shape.box([x - 0.13, 1.56 - l, -hz + 0.05], [x + 0.13, 1.57, -hz + 0.11], x === 0.56 ? LINEN : { ...LINEN, tint: [0.7, 0.72, 0.68] }, { bevel: 0.01 });
@@ -51,11 +55,7 @@ export const white: BuildPlace = async () => {
   s.box(-hx, -hx + 0.5, 0, 0.8, 1.6, 3.4, CREAM, { unseen: true, clear: true }); shape.box([-hx, 0.42, 1.6], [-hx + 0.5, 0.47, 3.4], CREAM, { bevel: 0.01 }); for (const z of [1.7, 3.3]) shape.box([-hx + 0.05, 0, z - 0.03], [-hx + 0.45, 0.42, z + 0.03], CREAM); for (let i = 0; i < 4; i++) { const z = 1.95 + i * 0.38; shape.tube([[-hx + 0.03, 1.72, z], [-hx + 0.13, 1.7, z]], 0.012, STEEL, 6); shape.box([-hx + 0.05, 0.9 + 0.08 * (i % 2), z - 0.17], [-hx + 0.12, 1.7, z + 0.17], i % 2 ? LINEN : { ...LINEN, tint: [0.62, 0.66, 0.62] }, { bevel: 0.03 }); }
   // a drain in the floor, and the line along which it falls
   shape.tube([[1.9, 0.001, 1.5], [1.9, 0.008, 1.5]], 0.11, { scan: 'plain', tint: [0.05, 0.06, 0.06], wet: 0.6 }, 20, true);
-  return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, lights: { clock: 22, faces: 0.7 },
-    marks: { start: mark(0, 3.7), talk: mark(0.25, 1.75), light: mark(-0.35, 1.05), after: mark(0.6, 2.4) }, box: { min: V(-hx, -0.5, -hz), max: V(hx, 2, hz) },
-  };
-};
+}
 
 const OUT: RGB = [0.014, 0.012, 0.012];
 /** the man on the table, whose operation this is */
@@ -63,7 +63,7 @@ const SLEEPS: GangRole = { seed: 1431, params: { sex: 0, age: 51, height: 1.7, b
 /** Him, the sheet over him, and the machine: all three go by one breath, the wards' own, or the fight's while there is one. Large things only swell; what comes on at the click is one lamp the size of a thumb */
 class Machine implements Extra {
   /** whose breath it is; null: the plain beat of the wards */ breath: Breath | null = null; /** the power is gone: it stands still in the middle of a breath */ dead = false;
-  private readonly own = new Breath(); private readonly group = new THREE.Group(); private readonly bellows = new THREE.Group(); private readonly weight: THREE.Mesh; private readonly sheet: THREE.Mesh; private readonly flat: Float32Array; private readonly lamp: THREE.MeshStandardNodeMaterial; private readonly air: THREE.MeshStandardNodeMaterial; private readonly pipe = new THREE.Group(); private readonly man: Standing; private readonly bed = new THREE.Group(); private full = 0.5;
+  private readonly own = new Breath(); private readonly group = new THREE.Group(); private readonly bellows = new THREE.Group(); private readonly weight: THREE.Mesh; private readonly sheet: THREE.Mesh; private readonly flat: Float32Array; private readonly lamp: THREE.MeshStandardNodeMaterial; private readonly air: THREE.MeshStandardNodeMaterial; private readonly pipe = new THREE.Group(); private readonly man: Standing; private readonly bed = new THREE.Group(); private full = 0.5; private readonly glows = [new THREE.MeshBasicNodeMaterial(), new THREE.MeshBasicNodeMaterial()] as const;
   constructor(private readonly game: Game) {
     const steel = new THREE.MeshStandardNodeMaterial({ color: 0x9aa4a6, roughness: 0.35, metalness: 0.9 }), cream = new THREE.MeshStandardNodeMaterial({ color: 0xc9cbbd, roughness: 0.5 }), rubber = new THREE.MeshStandardNodeMaterial({ color: 0x1c7a62, roughness: 0.7, emissive: 0x0b5a44, emissiveIntensity: 0.9 }), glass = new THREE.MeshStandardNodeMaterial({ color: 0xcfe8e6, roughness: 0.05, transparent: true, opacity: 0.16, depthWrite: false }), hose = new THREE.MeshStandardNodeMaterial({ color: 0x23282a, roughness: 0.6 });
     const add = (g: THREE.BufferGeometry, m: THREE.Material, y: number, to: THREE.Object3D = this.group): THREE.Mesh => { const o = new THREE.Mesh(g, m); o.position.y = y; o.castShadow = m !== glass; to.add(o); return o; };
@@ -86,9 +86,14 @@ class Machine implements Extra {
     geo.computeVertexNormals(); this.sheet = new THREE.Mesh(geo, new THREE.MeshStandardNodeMaterial({ color: 0x5f8f83, roughness: 0.95, side: THREE.DoubleSide })); this.sheet.position.set(-0.31, 0.93, 0); this.sheet.castShadow = this.sheet.receiveShadow = true; this.flat = new Float32Array(p.array);
     // (a man who stands, laid down whole: the ways of lying there are for fights are those of somebody who fell)
     this.bed.matrixAutoUpdate = false; this.bed.matrix.makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)).setPosition(HEAD - 1.56, 0.955, 0); game.scene.add(this.bed); this.man = new Standing(this.bed, SLEEPS, { x: 0, z: 0, facing: 0 });
+    // (the great lamp's seven eyes, and the two tubes along the walls)
+    for (let i = 0; i < 7; i++) { const a = (i / 6) * Math.PI * 2, r = i ? 0.26 : 0, o = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.017, 18), this.glows[0]); o.position.set(-0.1 + Math.cos(a) * r, 2.553, Math.sin(a) * r); this.pipe.add(o); } for (const z of [-3.6, 3.6]) { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 2.8, 10).rotateZ(Math.PI / 2), this.glows[1]); o.position.set(0, WHITE.high - 0.12, z); this.pipe.add(o); }
     game.scene.add(this.group, this.sheet); game.extras.add(this);
   }
+  /** the lamps that burn now (Inside.burns), in the room's own metres */
+  get burns(): readonly Lamp[] { return this.dead ? BURNS.off : BURNS.on; }
   draw(dt: number): void {
+    const lit = this.dead ? 0.02 : 1; this.glows[0].color.setRGB(4 * lit, 3.9 * lit, 3.5 * lit); this.glows[1].color.setRGB(1.7 * lit, 1.9 * lit, 2 * lit);
     const b = this.breath ?? this.own; if (!this.breath && !this.dead) this.own.tick(dt); if (!this.dead) this.full = b.swell; const k = this.full;
     this.bellows.scale.y = 0.3 + 0.82 * k; this.weight.position.y = 2.12 + 0.48 * (0.3 + 0.82 * k); this.lamp.emissiveIntensity = !this.dead && b.click ? 4 : 0.05; this.air.emissiveIntensity = this.dead ? 0 : 0.06 + 1.15 * k * k;
     // (his chest under the sheet: five centimetres, which is more than a sleeper's, and one sees it from the door)

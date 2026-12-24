@@ -5,15 +5,14 @@ import type { Vec } from '../../src/core/hook';
 import type { Rng } from '../../src/core/rng';
 import { over, type LinFight } from '../../src/one/m14/lin';
 
-export const TABLE = { x: 0, z: 0, hx: 1.05, hz: 0.42 };
 /** what he sees and holds: the fight, her, his own hands and where he looks */
 export interface Plays { rng: Rng; w: LinFight; hand: Hand; hero: { pos: Vec }; look: { yaw: number; pitch: number }; fight: Real; readonly t: number }
 /** the stick, that way in the world */
 export function world(b: Plays, x: number, z: number): void { const l = Math.hypot(x, z) || 1, c = Math.cos(b.look.yaw), s = Math.sin(b.look.yaw); b.hand.move.x = (c * x - s * z) / l; b.hand.move.y = (-s * x - c * z) / l; }
 /** round the table to where she is, and near enough */
 function up(b: Plays, near: number): void {
-  const p = b.hero.pos, f = b.w.foe.pos, d = Math.hypot(f.x - p.x, f.z - p.z); if (d < near && !over(TABLE, p, f)) return;
-  if (!over(TABLE, p, f, 0.35)) { world(b, f.x - p.x, f.z - p.z); return; } const r = Math.hypot(p.x / 1.9, p.z / 1.3), turn = Math.sign(p.x * f.z - p.z * f.x) || 1; world(b, -p.z * turn + (r < 1 ? p.x : 0), p.x * turn + (r < 1 ? p.z : 0));
+  const p = b.hero.pos, f = b.w.foe.pos, { table: t } = b.w.o, d = Math.hypot(f.x - p.x, f.z - p.z), q = { x: p.x - t.x, z: p.z - t.z }; if (d < near && !over(t, p, f)) return;
+  if (!over(t, p, f, 0.35)) { world(b, f.x - p.x, f.z - p.z); return; } const r = Math.hypot(q.x / 1.9, q.z / 1.3), turn = Math.sign(q.x * (f.z - t.z) - q.z * (f.x - t.x)) || 1; world(b, -q.z * turn + (r < 1 ? q.x : 0), q.x * turn + (r < 1 ? q.z : 0));
 }
 export interface Who { /** of her cuts he sees coming so many */ heeds: number; /** s until he uses an opening */ late: number; /** blows on the dead side until he turns it away; 99: never */ learns: number; /** he catches the sword */ catches: number; only?: boolean }
 export function player(b: Plays, o: Who) {
@@ -30,7 +29,7 @@ export function player(b: Plays, o: Who) {
       if (q.does !== 'miss' && left < q.at) { if (q.does === 'dodge') hand.move.x = 1; hand.tap(q.does === 'ward' ? 'parry' : 'dodge'); q.does = 'miss'; } return;
     }
     soft = w.mind.open > 0 ? (soft < 0 ? b.t : soft) : -1;
-    if (soft >= 0 && b.t - soft > o.late) { up(b, 1.8); if (Math.hypot(f.x - p.x, f.z - p.z) < 2.6 && !over(TABLE, p, f) && b.t > next) { hand.tap('attack'); next = b.t + 0.3; } }
+    if (soft >= 0 && b.t - soft > o.late) { up(b, 1.8); if (Math.hypot(f.x - p.x, f.z - p.z) < 2.6 && !over(w.o.table, p, f) && b.t > next) { hand.tap('attack'); next = b.t + 0.3; } }
   };
 }
 export const WHO: Record<'knows' | 'new' | 'clumsy' | 'square' | 'cuts', Who> = {

@@ -6,6 +6,7 @@ import type { Extra, Game } from '../../../pages/one/types';
 import { RULES } from '../../combat/data';
 import type { Anchor, Vec } from '../../core/hook';
 import { once } from '../m2/talks';
+import { cityOf } from './where';
 
 export const GRIP = { /** the first throw after the cut slips, and then every so many */ every: 4, /** s: the hook flies there, and falls */ flies: 0.11, falls: 0.42 } as const;
 /** counts his throws: true, this one slips */
@@ -54,7 +55,8 @@ class Hand implements Extra {
 export const hand = once((game: Game) => new Hand(game));
 
 /** The cloth is round his hand from now on; and with `weak` the hook slips. What it gives back ends both, and has to be called on every way out. `fresh`: he has cut himself just now */
-export function bound(game: Game, o: { weak?: boolean; fresh?: boolean } = {}): () => void {
+export function bound(of: Game, o: { weak?: boolean; fresh?: boolean } = {}): () => void {
+  const game = cityOf(of); // (his hand is the city's, whatever room he is in)
   const h = hand(game), { hero, fight } = game; h.bound = true; if (o.fresh) slips.n = 0; if (!o.weak) return () => { h.bound = false; }; const was = hero.moreHooks;
   const mine = (eye: Vec): readonly Anchor[] => was(eye).map((a) => (a.take ? { ...a, take: () => { if (slips.next()) { fight.fighter.hookCool = RULES.hookRest * 0.5; fight.fighter.hookFoe = null; h.slip(a); } else a.take!(); } } : a));
   hero.moreHooks = mine; return () => { h.bound = false; if (hero.moreHooks === mine) hero.moreHooks = was; };

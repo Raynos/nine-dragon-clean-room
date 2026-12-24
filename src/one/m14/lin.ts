@@ -14,6 +14,7 @@ import { angDiff, clamp } from '../../core/rng';
 import type { Attack } from '../../foes/data';
 import type { Blow, Foe } from '../../foes/foe';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
+import type { Nav } from '../../foes/nav';
 import { EVERY } from '../../kit/breath';
 import { LESS, Less } from '../../kit/less';
 import { M } from '../../metrics';
@@ -40,7 +41,7 @@ export type LinEvent =
   /** the needle is in his left shoulder; he warded her, side on; it came in where nothing could meet it */ | { type: 'jab' | 'sideOn' | 'openSide' }
   /** the left begins to feel again; the right one is gone; the left has the sword; it lies on the floor; it is in the left hand after all */ | { type: 'wakes' | 'other' | 'caught' | 'dropped' | 'has' }
   | { type: 'won' };
-export interface LinSetup { at: Vec; table: Table; tries?: number; level?: number; on?: (e: LinEvent) => void }
+export interface LinSetup { at: Vec; table: Table; tries?: number; level?: number; /** the ways on that room's floor, where the city's own know nothing of it */ nav?: Nav; on?: (e: LinEvent) => void }
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), pick = <T>(a: readonly T[], i: number): T => a[Math.min(i, a.length - 1)];
 /** does the way from a to b go over the table, `more` metres wider all round? */
 export function over(t: Table, a: Vec, b: Vec, more = 0): boolean {
@@ -125,7 +126,7 @@ export class LinFight {
   constructor(readonly fight: Fight, readonly o: LinSetup) {
     const n = o.tries ?? 0; this.breath = new Sleeper(pick(LIN.slower, n)); this.cut = cut(pick(LIN.eases, n));
     const kind = { family: 'cutoff', id: 'lin', name: 'Doctor Lin', zh: '', levels: [1, 20], outline: '', asks: '', speed: LIN.comes, keep: LIN.off, poise: 999, radius: 0.34, height: 1.66, elite: true, hp: 14.5, attacks: [this.cut], mind: (f: Foe, b: Grip) => (this.mind = new LinMind(f, b, this)) } as unknown as OwnKind;
-    this.foe = fight.spawn('cleaver_boy', o.level ?? 14, o.at, { own: kind, committed: true }); this.foe.change([this.cut], LIN.comes, this.floor());
+    this.foe = fight.spawn('cleaver_boy', o.level ?? 14, o.at, { own: kind, committed: true, ...(o.nav ? { nav: o.nav } : {}) }); this.foe.change([this.cut], LIN.comes, this.floor());
     this.less = new Less(fight); this.foe.wake();
     this.less.onEvent((e) => {
       if (e.type === 'openSide') { this.opens++; this.tell({ type: 'openSide' }); }
