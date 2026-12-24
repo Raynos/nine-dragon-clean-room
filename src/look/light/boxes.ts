@@ -76,19 +76,34 @@ interface Kept { at: Float32Array; from: Uint32Array }
 /** so many solids share one of them: a list for each would be mostly the lists themselves */
 const TOGETHER = 512;
 /** What became of a solid: whose list, and which in it. A city has 95,000, and when a part of it comes in all of them are asked for again. It goes when the solids go */
-const known = new WeakMap<Turned, { of: Kept; no: number }>();
+interface Known { of: Kept; no: number }
+const known = new WeakMap<Turned, Known>();
+/** The list before this one: nearly all of it stands in the next one too, in the same order, and to look up each of 95,000 took a picture 14 ms */
+let before: { solids: readonly Turned[]; where: readonly Known[] } = { solids: [], where: [] };
+/** so often a call looks through all of the last list for where it goes on */
+const LOOKS = 40;
 /** Solids of any turn as upright boxes, six numbers each. A solid that has been here must not be changed afterwards: make another */
 export function upright(solids: readonly Turned[]): Float32Array {
-  const fresh = solids.filter((s) => !known.has(s));
+  const where: Known[] = new Array<Known>(solids.length), fresh: number[] = [], { solids: was, where: had } = before; let n = 0, looks = LOOKS;
+  for (let i = 0, j = 0; i < solids.length; i++) {
+    const s = solids[i]!; let is: Known | undefined;
+    if (s === was[j]) is = had[j++];
+    else if ((is = known.get(s)) && looks > 0) { looks--; const k = was.indexOf(s, j); if (k >= 0) j = k + 1; }
+    if (is) where[i] = is; else fresh.push(i);
+  }
   for (let i = 0; i < fresh.length; i += TOGETHER) {
     const some = fresh.slice(i, i + TOGETHER), from = new Uint32Array(some.length + 1), all: number[] = [], of: Kept = { at: new Float32Array(0), from };
-    some.forEach((s, no) => { cut(s, all); from[no + 1] = all.length; known.set(s, { of, no }); });
+    some.forEach((at, no) => { const s = solids[at]!, is = { of, no }; cut(s, all); from[no + 1] = all.length; known.set(s, is); where[at] = is; });
     of.at = new Float32Array(all);
   }
-  const where = solids.map((s) => known.get(s)!); let n = 0; for (const { of, no } of where) n += of.from[no + 1]! - of.from[no]!;
-  const out = new Float32Array(n); let to = 0;
-  for (const { of: { at, from }, no } of where) for (let i = from[no]!, end = from[no + 1]!; i < end; i++) out[to++] = at[i]!;
-  return out;
+  for (const { of, no } of where) n += of.from[no + 1]! - of.from[no]!;
+  const out = new Float32Array(n);
+  // (those that came together lie together: copied in one go as far as they follow each other)
+  for (let i = 0, to = 0; i < where.length;) {
+    const { of, no } = where[i]!; let last = no; while (++i < where.length && where[i]!.of === of && where[i]!.no === last + 1) last++;
+    const some = of.at.subarray(of.from[no], of.from[last + 1]); out.set(some, to); to += some.length;
+  }
+  before = { solids, where }; return out;
 }
 /** A house or a floor that is turned in the plan only: strips of `CUT` across it, each as long as it is there on average. In squares it was some hundred boxes, half of all the city's. False: squares are fewer */
 function strips(at: readonly number[], half: readonly number[], m: readonly number[], squares: number, out: number[]): boolean {
