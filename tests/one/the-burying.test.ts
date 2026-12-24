@@ -54,6 +54,14 @@ describe.skipIf(!existsSync(path))('on the city\u2019s own ground', () => {
     }
     console.log('BURYING', t.toFixed(0), 's, knocks', coffin.knocks, 'downs', coffin.downs, 'at', stuck, 'high', (coffin.bearers[0]!.at.y - LEG.at.y).toFixed(2)); expect(over, stuck).toBe(true); expect(coffin.downs).toBe(0); expect(coffin.bearers[0]!.at.y - LEG.at.y).toBeCloseTo(TOP, 1);
   });
+  it('whoever cuts the corner before the door knocks on the column and still gets round it, though he only ever pushes on', { timeout: 60_000 }, async () => {
+    const place = await street([...turned(LEG, laneSolids()), ...turned(WALL, stepSolids())]);
+    for (const cut of [-0.6, -1.2]) {
+      const from = LEG.to(24, UP, MID), coffin = new Coffin(place, from, LEG.out + Math.PI / 2), hero = new Carrier(place, from), pad = new KitPad(), look = { yaw: 0, pitch: 0 }, way: [number, number][] = [[CORNER - 4, MID - 0.3], [CORNER - 0.9 + cut, MID - 0.5], [CORNER + cut, MID + 1.2], [CORNER + cut, MID + 5], [CORNER, MID + LANE.end + 3]]; let at = 0, t = 0, over = false, stuck = '';
+      for (; t < 40 && !over; t += M.tick) { const p = LEG.from({ x: coffin.x, y: from.y, z: coffin.z }); if (Math.hypot(way[at]![0] - p.x, way[at]![1] - p.z) < 0.7 && at < way.length - 1) at++; const to = LEG.to(way[at]![0], UP, way[at]![1]); pad.to(coffin, to.x, to.z, look); pad.now += M.tick; coffin.tick(hero as never, pad as never, look); over = p.x > CORNER - 3 && p.z - MID > LANE.end; stuck = `${cut}: ${p.x.toFixed(1)} ${(p.z - MID).toFixed(1)}`; }
+      expect(over, stuck).toBe(true); expect(coffin.knocks).toBeGreaterThan(0); expect(coffin.downs).toBe(0);
+    }
+  });
   it('every place of the fight over the hats has ground under it and room round it', { timeout: 60_000 }, async () => {
     const { phys } = await street(), wrong: string[] = []; phys.refreshQueries(); expect(groundOf(HATS)).not.toBeNull();
     for (const [name, { at }] of Object.entries(HATS)) { const d = phys.cast(at.x, at.y + 1, at.z, 0, -1, 0, 3), low = d ? at.y + 1 - d.t : NaN; if (!(Math.abs(low - at.y) < 0.2)) wrong.push(`${name}: the ground is ${(low - at.y).toFixed(2)} m off`); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; if (phys.cast(at.x, at.y + 1, at.z, Math.cos(a), 0, Math.sin(a), 0.38)) { const { q, s } = toHollow(at); wrong.push(`${name} at ${q.toFixed(1)}, ${s.toFixed(1)} has a wall ${i * 45} degrees round`); break; } } }

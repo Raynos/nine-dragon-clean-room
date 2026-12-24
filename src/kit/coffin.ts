@@ -93,7 +93,9 @@ export class Coffin {
     if (hit) {
       const hard = Math.hypot(this.speed, this.side) / K.coffinPace;
       // along the wall if it can: only its side way, only ahead, or ahead and a little off it
-      const slide = [[0, this.side], [this.speed * 0.6, 0], [this.speed * 0.6, 0.2], [this.speed * 0.6, -0.2]].find(([a, o]) => {
+      // its long side against a corner: the two at the back step aside with it, or whoever cut the turn and pushed on stood there for good
+      const aside = hit === 'side' && ahead > 0.1 ? [0.35, -0.35].find((o) => { const a = Math.max(0.25, this.speed * 0.6), x = this.x + (s0 * a + c0 * o) * DT, z = this.z + (c0 * a - s0 * o) * DT; if (this.blocked(x, z, this.yaw)) return false; nx = x; nz = z; yaw = this.yaw; return true; }) : undefined;
+      const slide = aside !== undefined || [[0, this.side], [this.speed * 0.6, 0], [this.speed * 0.6, 0.2], [this.speed * 0.6, -0.2]].find(([a, o]) => {
         const x = this.x + (s0 * a + c0 * o) * DT, z = this.z + (c0 * a - s0 * o) * DT, y = Math.atan2(x - bx, z - bz);
         if (Math.abs(a) + Math.abs(o) < 0.03 || this.blocked(x, z, y)) return false;
         nx = x; nz = z; yaw = y; return true;
