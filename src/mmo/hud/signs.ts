@@ -43,13 +43,15 @@ const NO_INSETS = { top: 0, right: 0, bottom: 0, left: 0 } as const;
 interface Sign { el: HTMLElement; art: HTMLElement; name: HTMLElement; is: string; seen: boolean; look: number }
 
 /** a sign in the picture: the foot of its small drawing, how large it is drawn, the name it would like, and whether it has it now */
-export interface Hung { x: number; y: number; scale: number; name: string; /** height of the drawing (px) */ art: number; had: boolean }
+export interface Hung { x: number; y: number; scale: number; name: string; /** height of the drawing (px) */ art: number; had: boolean; /** px that its name stands beside its drawing (`slid`) */ slid?: number }
+/** A name whole in the picture: over a sign near the edge of a phone "The Odds" lost its first letters. So far does it move aside from over its drawing (px); `wide`: the picture's width */
+export const slid = (x: number, name: string, scale: number, wide: number): number => { const half = name.length * 4 * scale + 6; return half * 2 > wide ? 0 : Math.max(half, Math.min(wide - half, x)) - x; };
 /** Who may have his name, the nearest given first: a name that would touch the name or the drawing of a nearer one stays away, and only its drawing is left.
  *  One that is away comes back only with some room to spare, so that none flickers as he walks */
 export function mayName(all: readonly Hung[]): boolean[] {
   const taken: Box[] = [];
-  return all.map(({ x, y, scale, name, art, had }) => {
-    const own: Box = { x, foot: y, half: (art / 2) * scale, high: art * scale }, said: Box = { x, foot: y - (art + 3) * scale, half: name.length * 4 * scale, high: 19 * scale };
+  return all.map(({ x, y, scale, name, art, had, slid: off = 0 }) => {
+    const own: Box = { x, foot: y, half: (art / 2) * scale, high: art * scale }, said: Box = { x: x + off, foot: y - (art + 3) * scale, half: name.length * 4 * scale, high: 19 * scale };
     const may = !!name && !taken.some((b) => touch(said, b, had ? 2 : 10)); taken.push(own); if (may) taken.push(said); return may;
   });
 }
@@ -81,8 +83,8 @@ export class Signs {
       if ((s.look -= dt) <= 0) { s.look = 0.25; const c = camera.position, dx = m.at.x - c.x, dy = y - c.y, dz = m.at.z - c.z, l = Math.hypot(dx, dy, dz); s.seen = l < 0.6 || deep(m) || !fight.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l - 0.6); }
       const x = (v.x * 0.5 + 0.5) * innerWidth, low = (0.5 - v.y * 0.5) * innerHeight, scale = Math.max(0.6, Math.min(1, 1.12 - d / 60)), name = deep(m) ? `${m.name}, level ${m.level}` : d < NAMED ? m.name ?? '' : '';
       s.el.classList.toggle('hid', !s.seen); s.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${low.toFixed(1)}px) scale(${scale.toFixed(2)})`;
-      if (s.seen) hung.push({ s, x, y: low, scale, name, art: m.kind === 'friend' ? 0 : m.kind === 'giver' ? 48 : m.kind === 'mission' ? 42 : 34, had: !!s.name.textContent });
+      if (s.seen) hung.push({ s, x, y: low, scale, name, art: m.kind === 'friend' ? 0 : m.kind === 'giver' ? 48 : m.kind === 'mission' ? 42 : 34, had: !!s.name.textContent, slid: slid(x, name, scale, innerWidth) });
     }
-    mayName(hung).forEach((may, i) => say(hung[i]!.s.name, may ? hung[i]!.name : ''));
+    mayName(hung).forEach((may, i) => { const { s, name, scale, slid: off = 0 } = hung[i]!; say(s.name, may ? name : ''); const to = off ? `${(off / scale).toFixed(1)}px` : ''; if (s.name.style.translate !== to) s.name.style.translate = to; });
   }
 }
