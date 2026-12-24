@@ -26,12 +26,12 @@ export function railings(down = false): (readonly [V3, V3])[] {
   if (down) { const [x0, z0, x1, z1] = HOLE; for (const z of [z0, z1]) out.push([[x0, 0, z], [x1, 0, z]]); out.push([[x1, 0, z0], [x1, 0, z1]]); }
   return out;
 }
-/** m: how high they hold him over floor and steps, as high as they are drawn, and half their thickness */ const HOLDS = 1.06, THIN = 0.04;
+/** m: how high they hold him over the floor, as high as they are drawn; over the steps, which drop away under whoever runs down them: a hand more, or he comes over it; and half their thickness */ const HOLDS = 1.06, SLOPES = 1.4, THIN = 0.04;
 /** one long body for each. Along z they are level; along x they climb with their flight, their ends upright (a box turned with the slope left a hole at each foot, and he fell through it) */
 export const railingSolids = (down = false): BoxCol[] => railings(down).map(([a, b]) => {
-  const x = (a[0] + b[0]) / 2, y = (a[1] + b[1] + HOLDS) / 2, z = (a[2] + b[2]) / 2; if (a[2] !== b[2]) return { x, y, z, hx: THIN, hy: HOLDS / 2, hz: Math.abs(b[2] - a[2]) / 2 };
-  const all = { x, y, z, hx: Math.abs(b[0] - a[0]) / 2, hy: (Math.abs(b[1] - a[1]) + HOLDS) / 2, hz: THIN };
-  return a[1] === b[1] ? all : { ...all, hull: [a, b].flatMap((q) => [0, HOLDS].flatMap((up) => [-THIN, THIN].flatMap((side) => [q[0] - x, q[1] + up - y, side]))) };
+  const high = a[1] === b[1] ? HOLDS : SLOPES, x = (a[0] + b[0]) / 2, y = (a[1] + b[1] + high) / 2, z = (a[2] + b[2]) / 2; if (a[2] !== b[2]) return { x, y, z, hx: THIN, hy: HOLDS / 2, hz: Math.abs(b[2] - a[2]) / 2 };
+  const all = { x, y, z, hx: Math.abs(b[0] - a[0]) / 2, hy: (Math.abs(b[1] - a[1]) + high) / 2, hz: THIN };
+  return a[1] === b[1] ? all : { ...all, hull: [a, b].flatMap((q) => [0, high].flatMap((up) => [-THIN, THIN].flatMap((side) => [q[0] - x, q[1] + up - y, side]))) };
 });
 /** two posts and a lintel with two lanterns, at its foot, so high that the lens goes under them. (The one at its head is the square's, with all that stands on the deck) */
 function gate(s: Shape): void {
