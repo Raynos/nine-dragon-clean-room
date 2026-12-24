@@ -8,13 +8,13 @@ import { between } from '../../look/things/make';
 import { A, C, COLUMNS, D, HOUSES, ROCK } from './plan';
 import { at } from './road';
 import { ALABASTER, BRONZE, BULB, COVE, DOORGREEN, GLASS, GOLD, PALE, PLASTER, WALL, shaded } from './stone';
-import { face, foot, under, windows } from './tower';
+import { face, foot, roomOf, under, windows } from './tower';
 
-const SIDES = [0, 1, 2, 3] as const, LIT: Paint = { scan: 'plain', tint: [1, .62, .34], glow: .02, wet: .8 }, FADED: Paint = { scan: 'plain', tint: [.36, .33, .27], wet: .25, grime: .4 }, SHUTTER: Paint = { scan: 'plain', tint: [.3, .3, .25], wet: .35, grime: .25 };
+const SIDES = [0, 1, 2, 3] as const, FADED: Paint = { scan: 'plain', tint: [.36, .33, .27], wet: .25, grime: .4 }, SHUTTER: Paint = { scan: 'plain', tint: [.3, .3, .25], wet: .35, grime: .25 };
 /** a wall nobody comes near: flat, its windows painted on it */
 function plainWall(s: Shape, half: number, floors: number, high: number, bays: number, seed: number, _fine = 0): void {
   const w = 2 * half / bays, top = floors * high; s.quad([-half, 0, 0], [half, 0, 0], [half, top, 0], [-half, top, 0], FADED);
-  for (let f = 0; f < floors; f++) for (let i = 0; i < bays; i++) { const a = -half + i * w + .3, b = a + w - .6, y = f * high + .7; s.quad([a, y, .03], [b, y, .03], [b, y + high - 1.4, .03], [a, y + high - 1.4, .03], Math.sin(seed * 5.1 + f * 2.7 + Math.floor((i + f) / 2) * 4.3) > .45 ? LIT : GLASS); }
+  for (let f = 0; f < floors; f++) for (let i = 0; i < bays; i++) { const a = -half + i * w + .3, b = a + w - .6, y = f * high + .7; if (Math.sin(seed * 5.1 + f * 2.7 + Math.floor((i + f) / 2) * 4.3) > .45) s.pane({ at: [a, y, .03], wide: b - a, tall: high - 1.4, room: roomOf(seed * 97 + f * 13 + i), lit: .45 }); else s.quad([a, y, .03], [b, y, .03], [b, y + high - 1.4, .03], [a, y + high - 1.4, .03], GLASS); }
 }
 /** a flat roof, seen only from higher up */
 const roof = (s: Shape, x: number, z: number, hx: number, hz: number, y: number): void => s.quad([x - hx, y, z + hz], [x + hx, y, z + hz], [x + hx, y, z - hz], [x - hx, y, z - hz], PALE);
@@ -59,7 +59,7 @@ function houses(b: Block): void {
     for (const k of front ? ([0, 1, 3] as const) : ([1, 3] as const)) face(s, k, k ? hz : hx, ROCK, () => { const half = (k ? hx : hz) - .5, bays = Math.max(2, Math.round(half * 2 / 1.75)), w = half * 2 / bays;
       for (let f = 1; ROCK + (f + 1) * high < top; f++) for (let i = 0; i < bays; i++) { const c = -half + (i + .5) * w, y = f * high + .75, up = ROCK + f * high > 344.6;
         if (!up) { s.box([c - .46, y, -.02], [c + .46, y + 1.55, .05], SHUTTER, { skip: 'z', bevel: .01 }); s.box([c - .012, y, .05], [c + .012, y + 1.55, .056], DOORGREEN, { skip: 'z' }); s.box([c - .56, y - .1, -.02], [c + .56, y - .02, .13], WALL, { skip: 'z' }); continue; }
-        const lit = r() < .42; s.quad([c - .5, y, .02], [c + .5, y, .02], [c + .5, y + 1.3, .02], [c - .5, y + 1.3, .02], lit ? LIT : GLASS); s.box([c - .03, y, .02], [c + .03, y + 1.3, .05], DOORGREEN, { skip: 'z' }); s.box([c - .6, y - .08, -.02], [c + .6, y, .16], PLASTER, { skip: 'z' });
+        const lit = r() < .42; if (lit) s.pane({ at: [c - .5, y, .02], wide: 1, tall: 1.3, room: roomOf(n * 211 + k * 53 + f * 11 + i), lit: .45 }); else s.quad([c - .5, y, .02], [c + .5, y, .02], [c + .5, y + 1.3, .02], [c - .5, y + 1.3, .02], GLASS); s.box([c - .03, y, .02], [c + .03, y + 1.3, .05], DOORGREEN, { skip: 'z' }); s.box([c - .6, y - .08, -.02], [c + .6, y, .16], PLASTER, { skip: 'z' });
         if (k === 0 && r() < .5) { const wash: Paint = { scan: 'plain', tint: ([[.62, .6, .55], [.4, .12, .1], [.2, .3, .28], [.6, .5, .3]] as const)[Math.floor(r() * 4)]!, wet: .1 }, l = between(r, .5, .95); s.tube([[c - .5, y - .02, .02], [c - .5, y - .02, .75]], .012, DOORGREEN, 4); s.tube([[c + .5, y - .02, .02], [c + .5, y - .02, .75]], .012, DOORGREEN, 4); for (const q of [.4, .7]) s.box([c - .42, y - l, q], [c + .36, y - .02, q + .015], wash); } }
       // to the road: a door as green as the other one, and one shutter that somebody has left open
       if (k === 0) { s.box([-.5, .1, -.02], [.5, 2.2, .04], { scan: 'plain', tint: [.05, .12, .09], wet: .6, grime: .3 }, { skip: 'z', bevel: .01 }); s.box([-.62, 2.2, -.02], [.62, 2.34, .3], WALL, { skip: 'z' }); s.lamp({ at: [0, 2.1, .6], colour: BULB, power: 14, reach: 4, kind: 'lamp' }); }

@@ -3,6 +3,7 @@
 import type { Solid } from '../../core/place';
 import { signShape } from '../../look/doors/fronts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { ROOMS } from '../../look/parts/panes';
 import { dice } from '../../look/stand/street';
 import { CARDS } from '../../zone/city/district';
 import { AFAR as LEFT, ALL, BRIDGE, COURT_GAP, FLOORS, GATE, HALF, LANDING, LETTERS, NORTH, OUT, PLATE, RAILS, SILL, STOREY, TOWER, WIDE, Y, face, floorsOf } from './plan';
@@ -127,9 +128,10 @@ export const BAYS = ALL.filter((n) => n % HALF !== 0 && n % HALF !== HALF - 1);
 export const afar = (n: number): boolean => !north() && (LEFT as readonly number[]).includes(n);
 /** without those that stand open to the letter walk */
 const panes = (): readonly number[] => (north() ? BAYS.filter((n) => !(LETTERS as readonly number[]).includes(n)) : BAYS);
+const INSIDE = [ROOMS.corridor, ROOMS.workshop, ROOMS.tea, ROOMS.goods, ROOMS.living] as const;
 export function bays(s: Shape): void {
   for (const n of panes()) { const { at, turn } = face(n, -.45); s.at(at, turn, () => { const w = 2.7, pane = 2 * w / 3; s.box([-w, 0, -.1], [w, .7, .06], FOOT, { skip: 'zxXy' }); s.box([-w, 4.6, -.1], [w, 5, .06], BRONZE, { skip: 'zxXY' });
-    for (let i = 0; i <= 3; i++) s.box([-w + i * pane - .05, .7, -.06], [-w + i * pane + .05, 4.6, .08], BRONZE, { skip: 'zyY' }); s.box([-w, 3.3, -.04], [w, 3.38, .07], BRONZE, { skip: 'zxX' }); s.quad([-w, .7, 0], [w, .7, 0], [w, 4.6, 0], [-w, 4.6, 0], { scan: 'plain', tint: [1, .6, .3], glow: .035 }); }); }
+    for (let i = 0; i <= 3; i++) s.box([-w + i * pane - .05, .7, -.06], [-w + i * pane + .05, 4.6, .08], BRONZE, { skip: 'zyY' }); s.box([-w, 3.3, -.04], [w, 3.38, .07], BRONZE, { skip: 'zxX' }); /* (a room behind each bay: 5 m of one plain colour looked like card from the walk before it) */ s.pane({ at: [-w, .7, 0], wide: 2 * w, tall: 3.9, room: INSIDE[n % INSIDE.length]!, lit: .5 }); }); }
 }
 /** the passage from one of its walls: +z looks across it, x runs along it, 0 is 34.6 m from the tower's middle */
 const inPassage = (s: Shape, n: 1 | 15 | 17 | 31, e: number, draw: () => void): void => { const a = n * 360 / TOWER.slices * RAD, r = 34.6; s.at([TOWER.x + Math.cos(a) * r, Y, TOWER.z + Math.sin(a) * r], 90 - a / RAD + e * 90, draw); };

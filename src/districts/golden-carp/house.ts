@@ -6,7 +6,7 @@ import { dress } from './dress';
 import { BACK, CABLES, DOWN, EAST, KITCHEN, NET, NORTH, ROOF, TABLES, TERRACE, UP, WALK, WEST, X } from './where';
 
 const GOLD: Paint = { ...P.brass, tint: [1, .72, .3] }, RED: Paint = { ...P.red, tint: [1.7, .36, .28] }, DARK: Paint = { ...P.wood, tint: [.42, .3, .22] }, FLOOR: Paint = { ...P.wood, tint: [.78, .5, .33], wet: .45 }, STONE: Paint = { ...P.cast, tint: [.6, .54, .46] }, ROCK: Paint = { ...P.stone }, STEEL: Paint = { scan: 'plain', tint: [.5, .54, .56], metal: 1, wet: .4 }, IRON: Paint = P.iron;
-const PANE: Paint = { scan: 'plain', tint: [1, .62, .26], glow: .55 }, CLOTH: Paint = { scan: 'plain', tint: [.05, .2, .12] }, FIRE: Paint = { scan: 'plain', tint: [1, .34, .07], glow: 2.4 }, TANK: Paint = { scan: 'plain', tint: [.01, .075, .07], glow: .12, wet: 1 }, BOARDS: Paint = { ...P.planks, tint: [1.5, 1.15, .85] }, ICE: Paint = { scan: 'plain', tint: [.62, .82, .9], wet: 1 }, WATER: Paint = { scan: 'plain', tint: [.03, .3, .27], glow: .35, wet: 1 }, CARP: Paint = { scan: 'plain', tint: [1, .5, .08], glow: 1.5 }, MEAT: Paint = { scan: 'plain', tint: [.42, .12, .05], wet: .9 };
+/* (paper with a lamp behind it, not a floodlight: these windows are 3 m high and stand in rows, inside as well as out) */ const PANE: Paint = { scan: 'plain', tint: [.74, .4, .15], glow: .2 }, CLOTH: Paint = { scan: 'plain', tint: [.05, .2, .12] }, FIRE: Paint = { scan: 'plain', tint: [1, .34, .07], glow: 2.4 }, TANK: Paint = { scan: 'plain', tint: [.01, .075, .07], glow: .12, wet: 1 }, BOARDS: Paint = { ...P.planks, tint: [1.5, 1.15, .85] }, ICE: Paint = { scan: 'plain', tint: [.62, .82, .9], wet: 1 }, WATER: Paint = { scan: 'plain', tint: [.03, .3, .27], glow: .35, wet: 1 }, CARP: Paint = { scan: 'plain', tint: [1, .5, .08], glow: 1.5 }, MEAT: Paint = { scan: 'plain', tint: [.42, .12, .05], wet: .9 };
 const LIGHT = [1, .7, .36] as const, COLD = [.62, .86, 1] as const, TEAL = [.2, 1, .8] as const, HOT = [1, .45, .14] as const;
 type S = Set4;
 /** a wall along x (at z0 to z1) or along z (at x0 to x1) with doors in it: [from, to], 2.6 m high */
@@ -85,7 +85,7 @@ function kitchen(s: S): void {
 }
 /** under the hall: ice and ducks, the carp in their tanks, the lodging of the blades who wait for work, the coal hoist, and a stair up to the terrace */
 function cellar(s: S): void {
-  const y = DOWN, top = -.5, f: Paint = { ...P.stone, tint: [.5, .5, .5] }; s.floor(-X - .4, X + .4, y, BACK - .4, 12.4, f, .5); s.box(-X, X, top - .02, top, -16, 12, DARK, { ghost: true });
+  const y = DOWN, top = -.5, f: Paint = { ...P.paving, tint: [.62, .56, .5], wet: .45 }; s.floor(-X - .4, X + .4, y, BACK - .4, 12.4, f, .5); s.box(-X, X, top - .02, top, -16, 12, DARK, { ghost: true });
   wall(s, -X - .4, X + .4, y, top, BACK - .4, BACK, [], STONE); wall(s, -X - .4, X + .4, y, top, 12, 12.4, [], RED); wall(s, -X - .4, -X, y, top, BACK, 12, [], STONE); wall(s, X, X + .4, y, top, BACK, 12, [[6.2, 7.8]], RED); wall(s, -.2, .2, y, top, BACK, -16.2, [[-22.4, -20.6]], STONE); wall(s, -X, X, y, top, -16.2, -15.8, [[-6.4, -4.6], [4.6, 6.4]], STONE); wall(s, -X, X, y, top, -2.2, -1.8, [[-1, .8]], { ...P.planks });
   panes(s, 'z', -14, 5.6, y + 1.5, y + 3.7, [X, X + .4]); panes(s, 'x', -X, X, y + 1.5, y + 3.7, [12, 12.4]);
   // the cold store

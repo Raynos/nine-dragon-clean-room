@@ -28,7 +28,7 @@ function walls(s: Set4): void {
   const { shape } = s;
   for (const [x, y, z, l, h, w, deg, arch] of drum.boxes as unknown as [number, number, number, number, number, number, number, (readonly number[])?][]) {
     const low = y - h / 2, board = l === 5.4 && h === 1.5, floor = l > 30; if (floor || board && Math.abs(x) < 1) continue;
-    const paint: Paint = board ? P.counter : { scan: low < 6 ? 'concrete-stained' : 'concrete-dark', tint: low < 6 ? [0.8, 0.78, 0.72] : [0.6, 0.59, 0.55], grime: 0.85, wet: low < 3 ? 0.6 : 0.25 };
+    /* (the galleries one walks round on are paved; they were one smooth dark sheet) */ const paint: Paint = board ? P.counter : h <= 1.3 && w > 4 && l > 9 ? { ...P.paving, tint: [0.72, 0.71, 0.67] } : { scan: low < 6 ? 'concrete-stained' : 'concrete-dark', tint: low < 6 ? [0.8, 0.78, 0.72] : [0.6, 0.59, 0.55], grime: 0.85, wet: low < 3 ? 0.6 : 0.25 };
     shape.at([x, y, z], deg, () => {
       if (!arch) { shape.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint, h > 1 && low < 16 ? { bevel: 0.03 } : undefined); return; }
       const [half, tall] = arch as readonly [number, number]; shape.box([-l / 2, -h / 2, -w / 2], [-half, h / 2, w / 2], paint); shape.box([half, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint); shape.box([-half, -h / 2 + tall, -w / 2], [half, h / 2, w / 2], paint);

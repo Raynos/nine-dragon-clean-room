@@ -7,7 +7,7 @@
 // without any, with a cooler or a pipe. Within a house they are alike, but for one in five. A flat is two windows wide, and its lamp and its curtains are its own.
 //
 // Cost: arithmetic only, no picture is read. It stands in the place of two older ones, for homes and for back walls, that were both reckoned at every dot.
-import { abs, dot, float, floor, fract, fwidth, hash, max, min, mix, select as pick, smoothstep, step, vec2, vec3, vec4 } from 'three/tsl';
+import { cos, abs, dot, float, floor, fract, fwidth, hash, max, min, mix, select as pick, smoothstep, step, vec2, vec3, vec4 } from 'three/tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -44,7 +44,7 @@ export function facade({ no, across, storey, high, tall, own, side, soft, base, 
   const wept: N = box(across, x0.add(.04), x1.sub(.04), side.add(.03)).mul(smoothstep(0, 1.1, high)).mul(step(high, y0.sub(.08))).mul(some); q = q.mul(wept.mul(.34).oneMinus()).mul(course.mul(.26).oneMinus());
   q = mix(q, vec3(.1, .09, .085), max(pipe, pipe2).mul(.75)); q = mix(q, mix(vec3(.3, .29, .27), paint.mul(1.25), h(29)), rim);
   // the glass: dark, with the light of the sky in its upper part; frames, bars, or an old blind
-  const pane: N = mix(vec3(.022, .028, .036), vec3(.1, .125, .15), smoothstep(y0, y1, high).mul(c(97))), bar: N = max(max(box(k, .32, .35, side), box(k, .65, .68, side)).mul(wide), max(box(k, .485, .515, side), box(high, 1.86, 1.92, soft)).mul(max(shut, balcony))), grid: N = max(lines(k.mul(7), .2), lines(high.div(.5), .1)).mul(barred), blind: N = step(.64, c(211)).mul(step(mix(y0, y1, c(311).mul(.7).add(.1)), high)), cloth: N = list(GAY, c(401)).mul(.55).add(.12);
+  const pane: N = mix(vec3(.022, .028, .036), vec3(.1, .125, .15), smoothstep(y0, y1, high).mul(c(97))), bar: N = max(max(box(k, .32, .35, side), box(k, .65, .68, side)).mul(wide), max(box(k, .485, .515, side), box(high, 1.86, 1.92, soft)).mul(max(shut, balcony))), grid: N = max(lines(k.mul(7), .2), lines(high.div(.5), .1)).mul(barred), blind: N = step(.64, c(211)).mul(step(mix(y0, y1, c(311).mul(.7).add(.1)), high)), cloth: N = list(GAY, c(401)).mul(.55).add(.12).mul(lines(high.div(.07), .34).mul(near).mul(.45).oneMinus());
   // (its reveal lies in the shade: without that a window is a dark sheet stuck on to the wall)
   const reveal: N = max(box(high, y1.sub(.16), y1.add(.1), soft), box(k, -.1, .06, side)); q = mix(q, mix(mix(pane, cloth, blind), vec3(.16, .14, .12), max(bar, grid.mul(.8))).mul(reveal.mul(.6).oneMinus()), hole);
   // shutters to both sides of it, their slats and their colour
@@ -58,7 +58,9 @@ export function facade({ no, across, storey, high, tall, own, side, soft, base, 
   const hood: N = box(across, x0.sub(.06), x1.add(.06), side).mul(box(high, y1.add(.06), y1.add(.24), soft)).mul(step(.62, h(101))).mul(balcony.oneMinus()).mul(some); q = mix(q, mix(vec3(.3, .33, .32), gay.mul(.8), step(.5, h(103))).mul(lines(across.mul(18), .3).mul(.3).oneMinus()), hood);
   // whose light is on: a flat is two windows wide. Lamps, tubes, a red shrine, a blue screen; a curtain drawn half across, or one of colour
   const flat: N = hash(floor(no.div(2)).add(storey.mul(29)).add(own.mul(53)).add(7)).toVar(), l = (n: number): N => fract(flat.mul(n)), awake: N = step(float(.67).add(up.mul(-.03)), flat), hue: N = select(l(91).lessThan(.62), mix(vec3(1, .48, .17), vec3(1, .72, .4), l(37)), select(l(91).lessThan(.8), vec3(.62, .86, 1), select(l(91).lessThan(.9), vec3(1, .24, .12), vec3(.5, 1, .74)))), drawn: N = mix(float(1), float(.3), step(l(17).mul(1.6), k)), lamp: N = mix(float(.45), float(1.3), smoothstep(y0, y1, high)), shade: N = mix(vec3(1), list(GAY, l(59)).mul(1.6).add(.25), step(.7, l(43)));
-  const shine: N = hue.mul(shade).mul(drawn).mul(lamp).mul(l(23).mul(l(23)).mul(1.9).add(.35)).mul(hole).mul(max(bar, grid.mul(.8)).oneMinus()).mul(awake).mul(rail.mul(bars).oneMinus()).mul(hung.oneMinus());
+  // (close by a curtain hangs in folds, not two alike, and is darker at its hem: a whole window of one glowing colour was a sheet of card. An old blind has its slats)
+  const veiled: N = max(step(.7, l(43)), step(l(17).mul(1.6), k)), fold: N = cos(k.mul(l(67).mul(16).add(30)).add(cos(k.mul(9).add(l(71).mul(6))).mul(1.6))).mul(.5).add(.5), folds: N = mix(float(1), fold.mul(.62).add(.38).mul(smoothstep(y0.sub(.1), y0.add(.45), high).mul(.4).add(.6)), veiled.mul(near));
+  const shine: N = hue.mul(shade).mul(drawn).mul(folds).mul(lamp).mul(l(23).mul(l(23)).mul(1.9).add(.35)).mul(hole).mul(max(bar, grid.mul(.8)).oneMinus()).mul(awake).mul(rail.mul(bars).oneMinus()).mul(hung.oneMinus());
   return { colour: min(q, .9), shine };
 }
 
@@ -76,16 +78,46 @@ export function concrete({ at, flat, own, base, stain, patch, y, near }: { /** a
   const h = (n: number): N => fract(hash(own.mul(19).add(6100)).mul(n)), up: N = smoothstep(120, 300, y), row: N = floor(at.y.div(1.2)), board: N = vec2(at.x.div(2.4).add(row.mod(2).mul(.5)), at.y.div(1.2)), one: N = hash(floor(board.x).mul(7).add(row.mul(113)).add(own).add(8200)), pour: N = hash(floor(at.y.div(3.6)).mul(31).add(own).add(floor(at.x.div(9.6)).mul(select(flat, float(17), float(0)))).add(8800));
   const joint: N = max(lines(board.x, .012), lines(board.y, .024)), q: N = fract(board).sub(.5), wide: N = fwidth(board.x), hole: N = vec2(abs(q.x).sub(.32).mul(2.4), abs(q.y).sub(.27).mul(1.2)).length(), dot1: N = smoothstep(.055, .035, hole).mul(smoothstep(.06, .015, wide)), run: N = box(abs(q.x).mul(2.4), .755, .78, .02).mul(step(.62, one)).mul(smoothstep(.06, .015, wide)).mul(select(flat, float(0), float(1)));
   const coat: N = list([[.4, .15, .09], [.2, .36, .3], [.42, .33, .15]], h(5)), painted: N = step(.62, h(11)).mul(up).mul(select(flat, float(0), float(1))).mul(patch.oneMinus()).mul(stain.mul(.5).oneMinus()).mul(.6);
-  let c: N = base.mul(one.mul(.16).add(pour.mul(.3)).add(.78)); c = mix(c, coat.mul(pour.mul(.3).add(.85)), painted); c = c.mul(joint.mul(.34).oneMinus()).mul(dot1.mul(.6).oneMinus()); return mix(c, vec3(.2, .085, .035), run.mul(near.mul(.15).add(.4)));
+  let c: N = base.mul(one.mul(.16).add(pour.mul(.3)).add(.78)); c = mix(c, coat.mul(pour.mul(.3).add(.85)), painted); const open: N = painted.div(.6).oneMinus(); c = c.mul(joint.mul(.34).mul(open).oneMinus()).mul(dot1.mul(.6).mul(open).oneMinus()); c = mix(c, vec3(.2, .085, .035), run.mul(open).mul(near.mul(.15).add(.4)));
+  // (its red braces were never cast: no boards and no tie holes, but thick paint, chalky where the rain runs, and rust where it has come off)
+  const red: N = step(1.6, base.x.div(base.y.max(.001))), bare: N = smoothstep(.35, .75, patch.mul(.75).add(stain.mul(.45))), brace: N = mix(base.mul(stain.mul(-.35).add(1.02)), mix(vec3(.1, .035, .018), vec3(.24, .1, .045), stain), bare.mul(near.mul(.25).add(.6)));
+  return mix(c, brace, red);
 }
 
 /** Old paving on the city's bare ground, where people have trodden for fifty years: flags of worn stone, each another grey and a little askew in height, moss in the joints, some gone and earth in
  *  their place. x, y, z: the colour, w: how much of the ground it covers (0 where it has broken up) */
-export function oldPaving({ at, earth, slow, grit, close }: { /** the ground, m */ at: N; earth: N; /** a slow noise, 0 to 1: where the paving still holds */ slow: N; /** a fine one */ grit: N; /** 1 near by, 0 from afar */ close: N }): N {
+export function oldPaving({ set: { one, two, joint, rim, seen }, earth, slow, grit, close }: { set: Slabs; earth: N; /** a slow noise, 0 to 1: where the paving still holds */ slow: N; /** a fine one */ grit: N; /** 1 near by, 0 from afar */ close: N }): N {
+  const holds: N = smoothstep(.62, .52, slow.add(grit.sub(.5).mul(.12))), gone: N = step(.93, two).mul(seen), stone: N = mix(vec3(.15, .145, .135), vec3(.27, .25, .22), one).mul(grit.mul(.5).mul(close).add(float(1).sub(close.mul(.22)))), moss: N = mix(vec3(.05, .056, .026), vec3(.085, .09, .038), grit);
+  return vec4(mix(mix(stone.mul(rim.mul(.2).add(1)), moss, joint), earth, gone), holds);
+}
+/** The tin on the city's roofs: sheets of .92 by 2.6 m, each row laid a little further along, ridges close by, a dark lap with rust running from it, and one in nine mended with whatever was at hand */
+export function tinRoof({ at, base, stain, grit, close }: { /** the roof, m */ at: N; base: N; stain: N; grit: N; close: N }): N {
+  const row: N = floor(at.x.div(.92)), y: N = at.y.div(2.6).add(hash(row.add(5100)).mul(.7)), one: N = hash(floor(y).mul(29).add(row.mul(131)).add(6400)), two: N = fract(one.mul(57)), blur: N = fwidth(at.x).add(fwidth(at.y)), seen: N = smoothstep(.7, .15, blur), qx: N = abs(fract(at.x.div(.92)).sub(.5)).mul(.92), qy: N = fract(y).mul(2.6);
+  const ridge: N = cos(at.x.mul(Math.PI * 2 / .115)).mul(smoothstep(.05, .012, blur)).mul(.16), lap: N = max(smoothstep(blur.mul(.7).add(.03), .012, qy), smoothstep(float(.448).sub(blur.mul(.7)), .455, qx)).mul(seen);
+  const other: N = mix(mix(vec3(.12, .2, .19), vec3(.25, .09, .05), step(.92, two)), vec3(.3, .3, .29), step(.96, two)), paint: N = mix(base, other, step(.89, two).mul(seen).mul(.8)), rust: N = mix(vec3(.13, .05, .022), vec3(.24, .105, .045), grit);
+  const eaten: N = smoothstep(.52, .78, stain.mul(.55).add(smoothstep(.9, 0, qy).mul(seen).mul(.28)).add(grit.sub(.5).mul(close).mul(.5)).add(one.mul(.2).mul(seen)));
+  return mix(mix(paint.mul(mix(float(1), one.mul(.5).add(.74), seen)), rust, eaten.mul(.75)).mul(ridge.add(1)), vec3(.03, .024, .02), lap.mul(.7));
+}
+type Slabs = { one: N; two: N; joint: N; rim: N; seen: N };
+/** The city's own streets, rings and decks: slabs in their owner's colour, each a little darker or paler, one in eight laid later than the rest, some cracked, dirt in the joints */
+export function streetSlabs({ set: { one, two, joint, rim, seen }, base, slow, grit, close }: { set: Slabs; base: N; slow: N; grit: N; close: N }): N {
+  const later: N = step(.88, two).mul(seen), crack: N = smoothstep(.03, 0, abs(slow.sub(.5))).mul(step(two, .22)).mul(seen).mul(close), tone: N = one.mul(.36).add(.8).mul(mix(float(1), grit.mul(.5).add(.75), close));
+  return mix(base.mul(tone).mul(mix(vec3(1, 1, 1), vec3(1.12, 1.06, .96), later)).mul(rim.mul(.22).add(1)), base.mul(vec3(.36, .37, .31)), max(joint.mul(.9), crack.mul(.7)));
+}
+/** Where the slabs of both lie: rows, each pushed along by its own bit. `one` and `two` are a slab's own numbers, `joint` is 1 between them, `rim` 1 on a worn edge close by (it catches the light), `seen` 0 where they are too far off to tell apart */
+export function slabs({ at, grit, close }: { /** the ground, m */ at: N; grit: N; close: N }): Slabs {
   const row: N = floor(at.y.div(.74)), cell: N = vec2(at.x.div(1.16).add(hash(row.add(3100)).mul(.8)), at.y.div(.74)), one: N = hash(floor(cell.x).mul(13).add(row.mul(173)).add(7700)), two: N = fract(one.mul(71)), q: N = fract(cell).sub(.5);
   const blur: N = fwidth(at.x).add(fwidth(at.y)), seen: N = smoothstep(.55, .12, blur), wide: N = float(.028).add(grit.mul(.03)), edge: N = max(abs(q.x).mul(1.16).sub(float(.58).sub(wide)), abs(q.y).mul(.74).sub(float(.37).sub(wide))), joint: N = smoothstep(blur.mul(-.7).sub(.006), blur.mul(.7).add(.006), edge).mul(seen);
-  const holds: N = smoothstep(.62, .52, slow.add(grit.sub(.5).mul(.12))), gone: N = step(.93, two).mul(seen), stone: N = mix(vec3(.15, .145, .135), vec3(.27, .25, .22), mix(float(.5), one, seen)).mul(grit.mul(.5).mul(close).add(float(1).sub(close.mul(.22))));
-  // a worn edge catches the light, and the middle where everybody walks is a little paler
-  const rim: N = smoothstep(-.05, -.012, edge).mul(joint.oneMinus()).mul(close).mul(.2), moss: N = mix(vec3(.05, .056, .026), vec3(.085, .09, .038), grit);
-  return vec4(mix(mix(stone.mul(rim.add(1)), moss, joint), earth, gone), holds);
+  return { one: mix(float(.5), one, seen), two, joint, rim: smoothstep(-.05, -.012, edge).mul(joint.oneMinus()).mul(close), seen };
 }
+
+/** An office with its light on, as one sees it from the roof opposite (1 = the lamp's own light): tubes under the ceiling, shelves of files along the back wall, desks and their screens dark before it, and in one of three the blind is down.
+ *  From far off it is one lit square, that is the caller's */
+export const officeRoom = (along: N, y: N, id: N): N => {
+  const u = fract(along.div(3.2)), v = fract(y.div(3.8)), tubes = box(v, .8, .84, .012).mul(box(fract(u.mul(2)), .12, .88, .03)), file = hash(floor(along.div(.16)).add(floor(v.mul(9)).mul(71)).add(id.mul(997))) as unknown as N;
+  const shelf = box(v, .38, .74, .01).mul(box(u, .06, .5, .01)), wall = smoothstep(.1, .9, v).mul(.5).add(.12), back = mix(vec3(wall), mix(vec3(.3, .22, .16), vec3(.5, .42, .32), file).mul(step(.12, fract(v.mul(9)))).mul(wall.add(.15)), shelf);
+  const desk = max(box(v, .1, .3, .008).mul(box(u, .16, .84, .01)), box(v, .3, .44, .008).mul(max(box(u, .24, .36, .01), box(u, .62, .74, .01)))), blind = vec3(.62, .5, .34).mul(mix(float(.72), float(1), step(.3, fract(y.div(.09))))).mul(v.mul(.35).add(.55));
+  return mix(mix(back, vec3(.035, .04, .05), desk).add(tubes.mul(1.7)), blind, step(.66, hash(id.mul(613)) as unknown as N)) as unknown as N;
+};
+/** and one that is dark: night in the glass, the sky's last light in its upper part, and no two panes hang quite alike */
+export const officePane = (along: N, y: N, own: N): N => { const tone = hash(floor(along.div(1.6)).add(floor(y.div(3.8)).mul(131)).add(own.mul(17)).add(500)) as unknown as N, v = fract(y.div(3.8)); return mix(vec3(.026, .034, .044), vec3(.13, .125, .16), smoothstep(.35, 1, v).mul(tone.mul(.8).add(.2))) as unknown as N; };

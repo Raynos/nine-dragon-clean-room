@@ -1,6 +1,8 @@
 // The ballroom tower: a lobby 9 m high behind glass, seven floors, a floor left open for a garden, seven more, and on top the round ballroom like a lantern of gold.
 // Its faces are calm: every window like the next, and half of them dark, for nobody lives behind those.
 import type { Shape, V3 } from '../../look/parts/shape';
+import { hash2 } from '../../core/rng';
+import { ROOMS } from '../../look/parts/panes';
 import type { Green } from '../../look/green/green';
 import { dice } from '../../look/stand/street';
 import { between, turned } from '../../look/things/make';
@@ -14,6 +16,9 @@ const TURN = [-90, 0, 90, 180] as const;
 type Side = 0 | 1 | 2 | 3; type Mid = { x: number; z: number };
 export function face(s: Shape, side: Side, out: number, y: number, draw: () => void, m: Mid = A): void { const t = TURN[side] * Math.PI / 180; s.at([m.x + Math.sin(t) * out, y, m.z + Math.cos(t) * out], TURN[side], draw); }
 
+const LIVED = [ROOMS.living, ROOMS.bedroom, ROOMS.tea, ROOMS.living, ROOMS.corridor, ROOMS.kitchen] as const;
+/** what one sees behind a lit window: the rooms of people with money, and one kitchen */
+export const roomOf = (n: number): number => LIVED[Math.floor(hash2(n, 71) * LIVED.length)]!;
 /** a wall of windows: `half` its half width, `floors` storeys of `high` m; the glass lies .35 m deep between fins of pale stone */
 export function windows(s: Shape, half: number, floors: number, high: number, bays: number, seed: number, fine = 5, /** the first storey it draws: under it something else stands */ from = 0): void {
   const r = dice(seed * 37 + 11), w = 2 * half / bays, top = floors * high;
@@ -22,7 +27,8 @@ export function windows(s: Shape, half: number, floors: number, high: number, ba
   for (let f = from; f < floors; f++) for (let i = 0; i < bays; i++) {
     // a home is two or three windows wide: what is lit is lit together
     const lit = Math.sin(seed * 7.3 + f * 3.7 + Math.floor((i + f) / 3) * 5.1) > .28, a = -half + i * w + .13, b = a + w - .26, y0 = f * high + .22, y1 = (f + 1) * high - .3, k = between(r, .8, 1.15);
-    s.quad([a, y0, -.35], [b, y0, -.35], [b, y1, -.35], [a, y1, -.35], lit ? { scan: 'plain', tint: [k, .64 * k, .36 * k], glow: .02, wet: .8 } : GLASS);
+    // (a room behind it, each window its own: a sheet of one glowing colour stood there, 3 m high, and from the Kite Roofs one looks right at them)
+    if (lit) s.pane({ at: [a, y0, -.35], wide: b - a, tall: y1 - y0, room: roomOf(seed * 131 + f * 17 + i), lit: .5 * k }); else s.quad([a, y0, -.35], [b, y0, -.35], [b, y1, -.35], [a, y1, -.35], GLASS);
     if (lit) { const c = a + (b - a) * between(r, .12, .3); s.quad([a, y0, -.3], [c, y0, -.3], [c, y1, -.3], [a, y1, -.3], { scan: 'plain', tint: [.5, .42, .32] }); }
     // (a rail inside each: from the road nobody sees it past the fifth floor)
     if (f < fine) s.box([a, y0 + .92, -.3], [b, y0 + .97, -.24], BRONZE, { skip: 'zxX' });

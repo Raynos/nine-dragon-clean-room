@@ -365,11 +365,13 @@ export function signBoard(s: Shape, id: string, o: { wide: number; tall: number;
     if (o.glow) s.lamp({ at: [0, o.tall / 2, .7], colour: o.light ?? [1, .85, .65], power: 22 * o.glow * Math.sqrt(o.wide * o.tall), reach: 6, kind: 'sign' }); });
 }
 
-/** A paper lantern on its string. */
+/** A paper lantern on its string: brightest where its flame is, deeper and redder towards both ends, and a bamboo rib every few centimetres. (All of one brightness it was a flat disc) */
 export function lantern(s: Shape, o: { size?: number; colour?: RGB } = {}): void {
-  const z = o.size ?? .3, c = o.colour ?? [1, .2, .08], ring = (y: number): number => Math.sqrt(Math.max(.12, 1 - y * y)) * z, n = 22;
-  for (let j = 0; j < 9; j++) for (let k = 0; k < n; k++) { const y0 = -.9 + j * .2, y1 = y0 + .2, a = k / n * Math.PI * 2, b = (k + 1) / n * Math.PI * 2, q = (g: number, y: number): V3 => [Math.cos(g) * ring(y), y * z * .85, Math.sin(g) * ring(y)];
-    s.quad(q(b, y0), q(a, y0), q(a, y1), q(b, y1), { scan: 'plain', tint: c, glow: .1 + .05 * (1 - Math.abs(y0 + .15)) }); }
+  const z = o.size ?? .3, c = o.colour ?? [1, .2, .08], ring = (y: number): number => Math.sqrt(Math.max(.12, 1 - y * y)) * z, n = 18;
+  for (let j = 0; j < 9; j++) for (const [y0, y1, rib] of [[-.9 + j * .2, -.865 + j * .2, true], [-.865 + j * .2, -.7 + j * .2, false]] as const) {
+    const near = Math.max(.25, 1.12 - .8 * Math.abs((y0 + y1) / 2 + .18) ** 1.3) * (rib ? .45 : 1), paint: Paint = { scan: 'plain', tint: [c[0], c[1] * (.5 + .5 * near), c[2] * (.35 + .65 * near)], glow: .13 * near };
+    for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, b = (k + 1) / n * Math.PI * 2, q = (g: number, y: number): V3 => { const r = ring(y) * (rib ? .985 : 1); return [Math.cos(g) * r, y * z * .85, Math.sin(g) * r]; }; s.quad(q(b, y0), q(a, y0), q(a, y1), q(b, y1), paint); }
+  }
   for (const y of [-.9, .9]) s.tube([[0, y * z * .85 - .025, 0], [0, y * z * .85 + .025, 0]], ring(y) + .01, p('wood-dark', [.5, .4, .3]), 10, true);
   s.tube([[0, z * .8, 0], [0, z * 2.4, 0]], .006, DARK, 4); s.lamp({ at: [0, -z, 0], colour: c, power: 7, reach: 4, kind: 'lamp' });
 }

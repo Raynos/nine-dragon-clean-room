@@ -3,7 +3,7 @@ import type { Set4 } from '../../look/hall/build';
 import { P, type Paint } from '../../look/hall/paints';
 import { BACK, BASIN, BLOCK, BLOCKS, CISTERN, DEEP, DRY, EAST, FLOW, FLOWS, GATE, HALL, HALLS, HEAD, HIS, HIGH, IN, NICHE, NICHES, OUT, PILLARS, SHORT, SILL, STAIR, STEP, STEP_IN, TOP, WALL, WHEEL, Z, type Hall, type Lane, type Way } from './where';
 
-const BRICK: Paint = { scan: 'paving-blocks', tint: [0.5, 0.34, 0.25], wet: 0.9, grime: 0.9 }, FLOOR: Paint = { scan: 'paving-granite', tint: [0.4, 0.4, 0.38], wet: 0.95, grime: 0.8 }, SLIME: Paint = { scan: 'plaster-mossy', tint: [0.5, 0.95, 0.28], wet: 0.9, grime: 0.25 }, BED: Paint = { ...P.stone, tint: [0.2, 0.22, 0.22], wet: 1 }, CAST: Paint = { scan: 'concrete-cast', tint: [0.62, 0.62, 0.56], wet: 0.7, grime: 1 };
+const BRICK: Paint = { scan: 'paving-blocks', tint: [0.5, 0.34, 0.25], wet: 0.9, grime: 0.9 }, FLOOR: Paint = { scan: 'paving-granite', tint: [0.4, 0.4, 0.38], wet: 0.95, grime: 0.8 }, SLIME: Paint = { scan: 'plaster-mossy', tint: [0.27, 0.37, 0.15], wet: 0.95, grime: 0.45 }, BED: Paint = { ...P.stone, tint: [0.2, 0.22, 0.22], wet: 1 }, CAST: Paint = { scan: 'concrete-cast', tint: [0.62, 0.62, 0.56], wet: 0.7, grime: 1 };
 const IRON: Paint = { ...P.iron, tint: [0.28, 0.23, 0.19] }, RUST: Paint = { scan: 'metal-flaking', tint: [0.9, 0.46, 0.3], wet: 0.7, grime: 0.6 }, GREEN: Paint = { scan: 'metal-flaking', tint: [0.3, 0.55, 0.42], wet: 0.7, grime: 0.6 }, STILL: Paint = { scan: 'plain', tint: [0.014, 0.02, 0.021], wet: 1, grime: 0 }, WARM = [1, 0.62, 0.3] as const, COLD = [0.55, 0.72, 1] as const, T = 0.5;
 type Side = 'n' | 's' | 'e' | 'w';
 /** a wall of a room, T thick and outside it, with doorways: `foot` the sill of each (0 left out) */

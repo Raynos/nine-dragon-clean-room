@@ -41,7 +41,9 @@ class Ready { constructor(readonly tiles: THREE.BufferGeometry[], readonly trian
 /** a shape in tiles, whoever cut it */
 export const cut = (s: { build(): THREE.BufferGeometry }, size: number): THREE.BufferGeometry[] => (s instanceof Ready ? s.tiles : finely(s.build(), size, DENSE));
 /** The same for a look that stays: what was drawn on the page is let go once it is cut. Its lists of numbers are four times as large as its tiles, and nobody draws on it any more */
-export function cutIn(all: object, name: string, size: number): THREE.BufferGeometry[] { const of = all as Record<string, Shape>, s = of[name]!; if (!(s instanceof Ready)) of[name] = new Ready(cut(s, size), s.triangles, s.panes, s.boards, s.bills) as unknown as Shape; return cut(of[name]!, size); }
+export function cutIn(all: object, name: string, size: number): THREE.BufferGeometry[] { const of = all as Record<string, Shape>, s = of[name]!; if (!(s instanceof Ready)) of[name] = new Ready(cut(s, size), s.triangles, s.panes, s.boards, s.bills) as unknown as Shape; return name === 'wet' ? over(cut(of[name]!, size)) : cut(of[name]!, size); }
+/** Damp ground lies 3 mm over where it is drawn: nearly everywhere a dry floor runs on under it at the same height, and the two fought for every pixel */
+const over = (tiles: THREE.BufferGeometry[]): THREE.BufferGeometry[] => { for (const g of tiles) if (!g.userData.over) { g.translate(0, .003, 0); g.userData.over = true; } return tiles; };
 
 /** what the worker sends: arrays only */
 export function pack({ look, prints, loose = [], kept = {}, ...rest }: Drawn): Packed {

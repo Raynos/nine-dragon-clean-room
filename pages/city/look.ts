@@ -9,7 +9,7 @@ import * as THREE from 'three/webgpu';
 import { abs, attribute, cameraPosition, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorld, positionWorld, select, smoothstep, step, texture, vec2, vec3 } from 'three/tsl';
 import { commonList } from '../../src/look/common';
 import { bakeNoise } from '../../src/look/noise';
-import { concrete, facade, oldPaving, roofTop } from './facade';
+import { concrete, facade, oldPaving, roofTop, slabs, streetSlabs, tinRoof, officePane, officeRoom } from './facade';
 import { bayOf, digitAt, lampOf, shopFront } from './fronts';
 import { ROWS, letters } from './letters';
 
@@ -26,7 +26,8 @@ const line = (at: F, wide: number): F => { const w = fwidth(at) as unknown as F,
 
 /** `lit`: how strongly all that shines does so, 0 to 1 */
 export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node): THREE.MeshStandardNodeMaterial {
-  const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0 }), n = abs(normalWorld), p = positionWorld, t = attribute<'vec4'>('tone', 'vec4').mul(255), as = floor(t.x.add(0.5)) as unknown as F;
+  // (a hair further back than it is: whatever a district lays on the city's own floor, at the same height, lies on top. They fought for every pixel)
+  const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }), n = abs(normalWorld), p = positionWorld, t = attribute<'vec4'>('tone', 'vec4').mul(255), as = floor(t.x.add(0.5)) as unknown as F;
   const flat = n.y.greaterThan(0.6), along = select(n.x.greaterThan(n.z), p.z, p.x) as unknown as F, is = (surface: number) => as.equal(16 + surface);
   // what the rain and the years left: broad stains, smaller ones, and what runs down a wall (0 none, 1 all)
   const noise = bakeNoise(), on = select(flat, p.xz, vec2(along, p.y)), askew = vec2(on.x.mul(0.81).sub(on.y.mul(0.59)), on.x.mul(0.59).add(on.y.mul(0.81))), big = texture(noise, askew.mul(0.021)), mid = texture(noise, askew.mul(0.13).add(vec2(0.31, 0.17)));
@@ -34,6 +35,7 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
   const close = smoothstep(45, 6, p.sub(cameraPosition as unknown as V).length()) as unknown as F, grit = texture(noise, askew.mul(0.37).add(vec2(0.53, 0.29))), by = smoothstep(18, 4, p.sub(cameraPosition as unknown as V).length()) as unknown as F, fine = texture(noise, askew.mul(1.9).add(vec2(0.17, 0.71))), pores = mix(float(1), grit.a.mul(0.34).add(0.8), close).mul(mix(float(1), fine.a.mul(0.3).add(fine.r.mul(0.36)).add(0.68), by)) as unknown as F;
   const stain = smoothstep(0.4, 0.68, big.r.mul(0.6).add(mid.r.mul(0.4)).add(grit.g.sub(0.5).mul(close).add(fine.r.sub(0.5).mul(by)).mul(0.2))) as unknown as F, /* (close by, paint and lime come off in flakes with an edge: they were soft clouds, like a picture out of focus) */ flake = grit.r.sub(0.5).mul(close).add(fine.r.sub(0.5).mul(by).mul(0.8)) as unknown as F, patch = smoothstep(mix(float(0.5), float(0.545), close), mix(float(0.6), float(0.555), close), big.g.mul(0.7).add(mid.g.mul(0.3)).add(flake.mul(0.16))) as unknown as F, runs = smoothstep(0.5, 0.85, texture(noise, vec2(along.mul(0.053).add(mid.g.mul(0.012)), p.y.mul(0.011))).b).mul(smoothstep(0.42, 0.62, mix(big.g, mid.r, 0.45))).mul(select(flat, float(0), float(1))) as unknown as F;
   const worn = (v: V): V => v.mul(mix(vec3(1.06, 1.05, 1.03), vec3(0.6, 0.6, 0.56), stain)).mul(runs.mul(0.42).oneMinus()).mul(mid.a.mul(0.16).add(0.92)).mul(pores) as unknown as V;
+  const set = slabs({ at: p.xz, grit: grit.r, close });
   let c = color(HEX[0]) as unknown as V; for (let i = 1; i < HEX.length; i++) c = select(as.greaterThan(i - 0.5), color(HEX[i]), c) as unknown as V;
   if (palette) {
     const paints = commonList(palette.map((v) => new THREE.Vector3(...[v >> 16, (v >> 8) & 255, v & 255].map((x) => Math.min(0.85, (x / 255) ** 2 * LIFT)))), 'vec3');
@@ -42,12 +44,15 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
     const up = p.y.div(3).sub(as.sub(64).div(12)) as unknown as F, tall = select(back, float(3.2), float(3)) as unknown as F, floors = select(back, p.y.div(3.2), up) as unknown as F, un = floor(t.z), across = fract(t.z) as unknown as F, own = floor(t.w.add(0.5)), side = (fwidth(t.z) as unknown as F).max(0.004), soft = max(fwidth(p.y), 0.02) as unknown as F, storey = floor(floors);
     const front0 = facade({ no: un, across, storey, high: fract(floors).mul(tall), tall, own, side, soft, base: paint, patch, stain, y: p.y, along, near: by }), wall = worn(front0.colour as V);
     let q = select(is(0), concrete({ at: on, flat, own, base: paint, stain, patch, y: p.y, near: by }), paint) as unknown as V;
-    q = select(is(2).and(flat), paint.mul(max(line(p.x.div(0.9) as unknown as F, 0.03), line(p.z.div(0.9) as unknown as F, 0.03)).mul(0.25).oneMinus()).mul(hash(floor(p.x.div(0.9)).add(20000).add(floor(p.z.div(0.9)).mul(57))).mul(0.2).add(0.9)), q) as unknown as V;
+    q = select(is(2).and(normalWorld.y.greaterThan(0.6)), streetSlabs({ set, base: paint, slow: mid.g.mul(0.6).add(grit.g.mul(0.4)), grit: grit.r, close }), q) as unknown as V;
     q = select(is(3).or(is(22)), paint.mul(line((select(flat, p.x, along) as unknown as F).div(0.5) as unknown as F, 0.3).mul(0.2).oneMinus()), q) as unknown as V;
+    q = select(is(3).and(normalWorld.y.greaterThan(0.6)), tinRoof({ at: p.xz, base: paint, stain, grit: grit.r, close }), q) as unknown as V;
     // glass in bands, 3.8 m a storey; and paper walls between posts. From far off the frames go dark and sink into the glass: a bright grid stood before all that was near. One office of eight still works
     const afar = smoothstep(40, 220, p.sub(cameraPosition as unknown as V).length()) as unknown as F, frames = step(0.1, fract(p.y.div(3.8))).mul(line(along.div(1.6) as unknown as F, 0.08).oneMinus()) as unknown as F;
-    q = select(is(9).and(flat.not()), mix(paint.mul(afar.mul(0.55).oneMinus()), vec3(0.05, 0.07, 0.09), mix(frames, float(0.95), afar.mul(0.6)).mul(0.88)), q) as unknown as V;
+    q = select(is(9).and(flat.not()), mix(paint.mul(afar.mul(0.55).oneMinus()), officePane(along, p.y, own), mix(frames, float(0.95), afar.mul(0.6)).mul(0.88)), q) as unknown as V;
     const desk = hash(floor(along.div(3.2)).add(9000).add(floor(p.y.div(3.8)).mul(37)).add(own.mul(13))) as unknown as F, office = step(0.88, desk).mul(frames).mul(select(is(9).and(flat.not()), float(1), float(0)));
+    // (a strip of light has a tin lid, not a bright one)
+    q = select(is(13).and(flat), paint.mul(0.16), q) as unknown as V;
     q = select(is(11).and(flat.not()), paint.mul(line(along.div(1.5) as unknown as F, 0.08).mul(0.45).oneMinus()), q) as unknown as V;
     // what shines: an office's lamps are its own
     const who = hash(floor(un.div(2)).add(storey.mul(29)).add(own.mul(53)).add(7)) as unknown as F, hue = hash(who.mul(911)) as unknown as F, bright = hash(who.mul(377)), warm = mix(vec3(1, 0.5, 0.2), vec3(1, 0.7, 0.4), bright), lamp = mix(warm, vec3(0.6, 0.85, 1), step(1 - COOL, hue)).mul(bright.mul(1.5).add(0.7));
@@ -65,7 +70,7 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
     const inside = shopFront(front, bay, paint, ink, stain, mid.r.mul(0.6).add(big.g.mul(0.4)), max(fwidth(along), fwidth(p.y))), room = inside.xyz as unknown as V, lampOn = inside.w as unknown as F;
     q = select(shop, room.mul(select(lampOn.greaterThan(0), float(0.25), float(1))), q) as unknown as V;
     const glows = select(tubes.greaterThan(0.5), tube.mul(ink).mul(dead.mul(0.95).oneMinus()).mul(4.2), mix(vec3(1, 0.7, 0.36), vec3(0.16, 0.015, 0.01), ink).mul(boxed).mul(0.55).mul(stain.mul(0.5).oneMinus()).mul(rim.oneMinus())) as unknown as V;
-    const shines = select(home.or(back).and(flat.not()), front0.shine as V, select(home.or(back), vec3(0), select(is(9), lamp.mul(office).mul(0.55), select(shop, room.mul(lampOn).mul(lampOf(bay.id)).mul(4.2), select(is(4), glows, select(is(13), mix(paint, vec3(1, 0.62, 0.3), 0.4).mul(3.4), select(is(14), paint.mul(0.07), vec3(0)))))))) as unknown as V;
+    const shines = select(home.or(back).and(flat.not()), front0.shine as V, select(home.or(back), vec3(0), select(is(9), lamp.mul(office).mul(0.55).mul(mix(officeRoom(along, p.y, desk), vec3(1), afar)), select(shop, room.mul(lampOn).mul(lampOf(bay.id)).mul(4.2), select(is(4), glows, /* (a strip of light shines to the side; from above one sees its lid, half a metre wide, and it burned there like a floodlight) */ select(is(13), mix(paint, vec3(1, 0.62, 0.3), 0.4).mul(select(flat, float(0.12), float(2.6))), select(is(14), paint.mul(0.07), vec3(0)))))))) as unknown as V;
     m.emissiveNode = shines.mul(lit as F) as unknown as V;
     // metal rusts, the more the thinner its paint; lanterns and shop goods stay as they are
     const metal = is(3).or(is(22)), rust = mix(vec3(0.17, 0.07, 0.03), vec3(0.26, 0.12, 0.05), mid.a), aged = worn(mix(q, rust, select(metal, patch.mul(0.45).add(runs.mul(0.3)), float(0))) as unknown as V), keeps = shop.or(is(13)).or(is(14));
@@ -85,7 +90,7 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
   const masonry = step(max(abs(at.x.sub(0.5)).div(0.205), abs(at.y.sub(0.445)).div(0.23)), 1).mul(among).mul(step(0.35, dug)).mul(steep).mul(mouth.oneMinus()).mul(close) as unknown as F;
   m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(mix(vec3(1, 0.5, 0.2), vec3(1, 0.7, 0.4), fract(dug.mul(37))).mul(mouth).mul(bars.oneMinus()).mul(drawn.oneMinus()).mul(step(0.55, dug)).mul(0.9).mul(lit as F)) as unknown as V;
   // (level ground is no meadow in a walled city: old paving, with earth where it has gone)
-  const bare = rough.mul(mix(float(1), grit.r.mul(0.4).add(grit.g.mul(0.35)).add(0.62), close)) as unknown as V, paved = oldPaving({ at: p.xz, earth: bare, slow: big.r.mul(0.5).add(mid.r.mul(0.5)), grit: grit.r, close }), level = paved.w.mul(step(0.985, normalWorld.y)) as unknown as F;
+  const bare = rough.mul(mix(float(1), grit.r.mul(0.4).add(grit.g.mul(0.35)).add(0.62), close)) as unknown as V, paved = oldPaving({ set, earth: bare, slow: big.r.mul(0.5).add(mid.r.mul(0.5)), grit: grit.r, close }), level = paved.w.mul(step(0.985, normalWorld.y)) as unknown as F;
   // (and the rock breaks up close by: thin beds with a pale upper edge and shade below each, and cracks across them)
   const bed = fract(p.y.mul(1.25).add(mid.r.mul(2.2)).add(grit.r.mul(0.5))) as unknown as F, lip = smoothstep(0.8, 0.95, bed).mul(smoothstep(0.95, 1, bed).oneMinus()), under = smoothstep(0.22, 0, bed), crack = smoothstep(0.035, 0, abs(texture(noise, vec2(along.mul(0.23).add(grit.g.mul(0.06)), p.y.mul(0.11))).g.sub(0.5))) as unknown as F;
   const hewn = face.mul(lip.mul(0.5).sub(under.mul(0.4)).sub(crack.mul(0.45)).mul(close).add(1)).mul(mix(float(1), fine.a.mul(0.6).add(0.7), by)) as unknown as V, built = mix(hewn, vec3(0.2, 0.185, 0.16).mul(grit.a.mul(0.4).add(0.75)), masonry) as unknown as V;
