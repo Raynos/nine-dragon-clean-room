@@ -7,6 +7,7 @@ import type { Lamp } from '../../look/parts/shape';
 import type { Set4 } from '../../look/hall/build';
 import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { BOARD, BUNKS, BUNKS_FREE, CABLE, DOORS, FLOOR as F, FORE, HALL, HALF, PHONE, PIERS, ROOF, ROWS, SHOPS, STORES, TABLE, TRUNK, WARM_WALL_OPEN } from './where';
+import { OPENING, STANDS } from '../round-hall/where';
 import { mended } from './mended';
 import { stair } from './stair';
 import { dress, lines } from './dressing';
@@ -23,7 +24,7 @@ export function stone(s: Set4, alone = false): void {
   let at: number = z0; for (const [side, list] of [[-1, SHOPS.west], [1, SHOPS.east]] as const) {
     at = side < 0 ? z0 : z0 - 2.4; const x = side < 0 ? x0 : x1; for (const [z, wide] of [...list, [z1 + 0.6, 0] as const]) { if (z - wide / 2 > at) w(Math.min(x, x + side * 1.5), Math.max(x, x + side * 1.5), F - 0.3, F + 3.4, at, z - wide / 2); at = z + wide / 2; }
   }
-  w(x0, FORE.x0, F - 0.3, ROOF, z0 - 1.2, z0); w(x1 + 1.2, FORE.x1 + 0.4, F - 0.3, ROOF, FORE.z1, FORE.z1 + 1.2);
+  w(x0, FORE.x0, F - 0.3, ROOF, z0 - 1.2, z0); /* (with the opening to the round hall, ../round-hall) */ if (alone || !STANDS) w(x1 + 1.2, FORE.x1 + 0.4, F - 0.3, ROOF, FORE.z1, FORE.z1 + 1.2); else { w(x1 + 1.2, OPENING.x0, F - 0.3, ROOF, FORE.z1, FORE.z1 + 1.2); w(OPENING.x1, FORE.x1 + 0.4, F - 0.3, ROOF, FORE.z1, FORE.z1 + 1.2); w(OPENING.x0, OPENING.x1, F + OPENING.high, ROOF, FORE.z1, FORE.z1 + 1.2); }
   // the south wall: the front door in the west, the warm wall's door in the east
   w(x0, -77.5, F - 0.3, 15.6, z1, z1 + 1.2); w(-72.5, -59.2, F - 0.3, 15.6, z1, z1 + 1.2); w(-56.8, x1, F - 0.3, 15.6, z1, z1 + 1.2); w(-59.2, -56.8, F + 2.6, 15.6, z1, z1 + 1.2); w(x0, x1, 15.6, ROOF, z1, z1 + 1.2);
   w(x0 - 1.2, FORE.x1 + 0.4, ROOF, ROOF + 0.6, FORE.z0 - 1, z1 + 1.2, ROCK);

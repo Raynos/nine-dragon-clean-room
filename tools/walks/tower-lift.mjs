@@ -1,0 +1,25 @@
+// The two ways up out of the round hall by keys: into the lift and through the whole tower to The Well's first street, 207 m, and down again; then the winding stair's 300 steps, over the rim, through the
+// gate in the tower's wall to Riverside's street, and all the way back; what is hidden on the rim; and the page opened again up there.
+import { goes } from './round-hall.mjs';
+export const save = 'after-mission-6', as = { level: 12, coins: 600 };
+export const reads = [['src/districts/round-hall/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true'], ['src/districts/tower-lift/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
+const Y = 4.16, RIM = 64.14, STREET = 211.06, RAD = Math.PI / 180, LOOKS = -56, FOOT = [-4.2, 7.1], HEAD = [2 + Math.sin(LOOKS * RAD) * 26, 4 + Math.cos(LOOKS * RAD) * 26];
+const on = (deg, r) => [2 + Math.sin(deg * RAD) * r, 4 + Math.cos(deg * RAD) * r], p = (deg, r, y) => { const [x, z] = on(deg, r); return [x, y, z]; }, out = ([x, z], r, y, near = .5) => [x + Math.sin(LOOKS * RAD) * r, y, z + Math.cos(LOOKS * RAD) * r, near];
+const rides = async (w, y, what) => { const from = Date.now(), v = await w.until((q) => Math.abs(q.y - y) < .3, 70); await w.wait(1500); return w.check(what, Math.abs(v.y - y) < .4, `${w.text(v)}, ${((Date.now() - from) / 1000).toFixed(0)} s`); };
+/** the stair: its foot at 515.6 degrees, its head at -127; every 20 degrees a mark, at the height it has there */
+const FROM = 515.6, TO = -127, stairs = Array.from({ length: 33 }, (_, i) => FROM - (i + .5) * (FROM - TO) / 33).map((deg) => p(deg, 10.7, 4.14 + (FROM - deg) / (FROM - TO) * 60));
+const HALL = [p(168, 15, Y), p(164, 11.4, Y)], OVER = [p(-129, 10.7, RIM), p(-135, 11.4, RIM), p(-135, 16, RIM), p(-138, 24, RIM), p(-140.6, 34, RIM), p(-140.6, 44, RIM), p(-140.6, 52, RIM)];
+export default [
+  ['up', 200, async (w) => {
+    if (!(await w.arrives('first-station/stop'))) return; await w.put(out(FOOT, 6, Y + .1).slice(0, 3), 0, 3000); if (!(await goes(w, 'from the hall into the cage', [out(FOOT, 3, Y), [FOOT[0], Y, FOOT[1], .5]]))) return;
+    if (!(await rides(w, STREET, 'it takes him up through the tower'))) return; await goes(w, 'over the gangway into The Well\'s street, and along it', [out(HEAD, 3, STREET), p(LOOKS, 34.4, STREET), p(-50, 36, STREET), p(LOOKS, 34.4, STREET)]);
+  }],
+  ['down', 160, async (w) => { if (!(await goes(w, 'back over the gangway into the cage', [out(HEAD, 3, STREET), [HEAD[0], STREET, HEAD[1], .5]]))) return; await rides(w, Y, 'it takes him down to the hall'); await goes(w, 'and out', [out(FOOT, 4, Y)]); }],
+  ['stair', 260, async (w) => {
+    await w.put(p(172, 16, Y + .1), 0, 3000); if (!(await goes(w, 'up all 300 steps', [...HALL, ...stairs]))) return; await goes(w, 'over the bridge and the rim and through the gate', OVER);
+  }],
+  ['riverside', 120, async (w) => { await w.put(p(-140.6, 50, RIM + .1), 0, 3000); await goes(w, 'from the gate into Riverside', [p(-140.6, 56, RIM), p(-140.6, 64, RIM - .5)]); const v = await w.is(); w.say('   he stands at', w.text(v)); }],
+  ['home', 260, async (w) => { await w.put(p(-140.6, 52, RIM + .1), 0, 3000); await goes(w, 'back through the gate and down all the steps', [...[...OVER].reverse(), ...[...stairs].reverse(), ...[...HALL].reverse()]); }],
+  ['finds', 60, async (w) => { await w.find(p(40, 15.4, RIM + .05), 220 * RAD, 'satchel on the rim'); await w.find(p(-170, 30, RIM + .05), -170 * RAD, 'bundle at the wall'); }],
+  ['again', 90, async (w) => { await w.put(p(-138, 26, RIM + .1), 0, 1500); await w.again('on the rim'); }],
+];

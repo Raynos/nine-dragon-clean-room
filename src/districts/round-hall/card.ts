@@ -2,13 +2,12 @@
 // phone holds only the part he is in.) What is true only here: whoever stands in its middle and looks up sees the sky, a hundred metres over him, through the hole in the roof.
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
-import { CARVED, GONE, OPENING, PASSAGE, RAD, ROOM, ROOMS, Y, along, at } from './where';
+import { CARVED, GONE, OPENING, PASSAGE, RAD, ROOM, ROOMS, STANDS, Y, along, at } from './where';
 
 /** a place in the hall by its angle, and which way he looks there: 0 from the middle out to the wall, 180 to the middle */
 const spot = (deg: number, r: number, turn: number, up = 0): Mark => ({ at: at(deg, r, up + .05), facing: (deg + turn) * RAD }), [px, pz] = along(PASSAGE.foot - 3);
 export const card: Card = {
-  // (until its passage is walked: then this line goes, and the opening in ../first-station/hall.ts comes)
-  waits: true, id: 'round-hall', partOf: 'first-station', number: 13, name: 'First Station', stops: { stop: 'The round hall' },
+  ...(STANDS ? { open: true } : { waits: true }), id: 'round-hall', partOf: 'first-station', number: 13, name: 'First Station', stops: { stop: 'The round hall' },
   box: { min: { x: -43.4, y: 3.2, z: -45 }, max: { x: 33.4, y: 57.9, z: 35.4 } },
   joins: [{ at: { x: (OPENING.x0 + OPENING.x1) / 2, y: PASSAGE.top, z: OPENING.z1 + .3 }, to: 'first-station' }],
   rooms: ROOMS, gone: GONE, carved: [CARVED],

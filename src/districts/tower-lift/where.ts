@@ -1,0 +1,33 @@
+// W12 and W13: the two ways up out of the round hall under the main tower. The lift goes from its middle through the hole in the roof and the grating over the shaft, leans out over the empty tower and
+// ends at the first street of The Well, 207 m higher. The winding stair stands round it, sixty metres of iron, and ends on the rim inside the tower's foot, where a gate leads out to Riverside.
+// City metres; angles as in ../round-hall/where.ts, about the same middle.
+import type { Vec } from '../../core/hook';
+import type { Box } from '../../zone/city/district';
+import { MID, RAD, Y as HALL, on } from '../round-hall/where';
+
+/** One word opens them: the card, and the gap in the rail of The Well's street (../the-well/street.ts). They stay shut until they are walked by keys (tools/walks/tower-lift.mjs) */ export const STANDS: boolean = false;
+export { MID, RAD, on }; export const LOW = HALL + .02, RIM = 64.14, STREET = 211.06;
+/** which way the cage looks, below and above: there its door is */ export const LOOKS = -56;
+export const out = (deg: number): readonly [x: number, z: number] => [Math.sin(deg * RAD), Math.cos(deg * RAD)];
+const [tx, tz] = on(LOOKS, 26);
+/** The cage's way, corner by corner: the middle of its floor. (By machine nothing solid of the city comes nearer to it than 1.9 m, but the two bars of the grating that are cut) */
+export const FOOT: Vec = { x: -4.2, y: LOW, z: 7.1 }, KNEE: Vec = { x: -4.2, y: 105, z: 7.1 }, LEAN: Vec = { x: tx, y: 160, z: tz }, HEAD: Vec = { x: tx, y: STREET, z: tz };
+/** half its width, its height, and how high over its floor the cable holds it; m/s with him in it, and empty */ export const CAGE = { half: 1.6, high: 2.7, cable: 3.5, pace: 9, empty: 20 } as const;
+/** m from the cage's middle to its landings' gates */ export const GATE = 1.78;
+/** the gangway above, from the gate to the street's edge: how far from the tower's middle, and half its width */ export const GANGWAY = { from: 27.7, to: 33.5, half: 1.55 } as const;
+/** The stair: from where it begins (its angle grows smaller as he climbs) and where it ends; its inner and outer side; steps, each so high */
+export const STAIR = { from: 515.6, to: -127, r0: 9.25, r1: 12.2, steps: 300 } as const;
+export const RISE = (RIM - HALL) / STAIR.steps, TURN = (STAIR.from - STAIR.to) / STAIR.steps;
+/** its height at that angle, counted on from `STAIR.to` */ export const heightAt = (deg: number): number => HALL + (STAIR.from - deg) / TURN * RISE;
+/** the plate at its head: from there to there; the bridge from it to the rim, at that angle, and half its width */
+export const PLATE = { a: -127, b: -143.5 } as const, BRIDGE = { deg: -135, from: 12, to: 14.9, half: 1.9 } as const;
+/** the way over the rim to the gate, and the gate in the tower's wall: its angle; the wall from r to r, half as wide as the block that was there, and its top; the opening */
+export const WAY = [{ deg: -135, r0: 14.4, r1: 29, half: 2 }, { deg: -140.6, r0: 25, r1: 52.5, half: 2.1 }] as const, WALL = { deg: -140.6, r0: 46.38, r1: 50.8, half: 5.04, top: 82 } as const, DOOR = { half: 2.1, high: 4.4 } as const;
+export const GONE: readonly Box[] = [
+  // the one block of the tower's wall in which the gate is: ours stands in its place
+  { min: { x: -34.4, y: 63.9, z: -38.8 }, max: { x: -23.5, y: 82.1, z: -28.7 } },
+  // a slab somebody left lying on the rim, across the way
+  { min: { x: -23.7, y: 64.2, z: -31.2 }, max: { x: -11.4, y: 65, z: -19.4 } },
+];
+/** two bars of the grating, where the cage goes through: each cut is as thick as its bar */
+export const CARVED: readonly Box[] = [{ min: { x: -4.36, y: 99, z: 4.7 }, max: { x: -4.04, y: 100, z: 9.5 } }, { min: { x: -6.6, y: 99, z: 6.94 }, max: { x: -1.8, y: 100, z: 7.26 } }];

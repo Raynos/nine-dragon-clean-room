@@ -1,5 +1,6 @@
 // The Well's first street: 60 m of the ring from the bridge in the south (0) round to the bridge in the west (-96), dressed. Goods, dinner, the
 // chicken and the school bag go up and down past it (ropes.ts). Metres and angles as in where.ts.
+import { STANDS } from '../tower-lift/where';
 import { climber } from '../../look/green/plants';
 import { hang } from '../../look/green/washing';
 import { hash2 } from '../../core/rng';
@@ -156,7 +157,7 @@ function ends(s: Set4): void {
 }
 /** the inner edge: a rail all the way round, open where a stair or the bridge begins, and hung with whatever has to dry */
 function edge(s: Set4): void {
-  const { shape } = s, n = 128, open = [[-102, 2.4], [82, 2.4], [-88.4, 3.3], [91.6, 3.3]] as const, r = RING.edge + 0.1; guards(s, open);
+  const { shape } = s, n = 128, open = [[-102, 2.4], [82, 2.4], [-88.4, 3.3], [91.6, 3.3], /* the gangway of the lift from the round hall (../tower-lift) */ ...(STANDS ? [[-56, 2] as const] : [])] as const, r = RING.edge + 0.1; guards(s, open);
   for (let k = 0; k < n; k++) {
     const a = (k * 360) / n, b = ((k + 1) * 360) / n, mid = (a + b) / 2; const [ax, az] = round(a, r), [bx, bz] = round(b, r); if (open.some(([d, w]) => Math.abs(((mid - d + 540) % 360) - 180) < w)) continue;
     for (const [h, q] of [[1.08, 0.028], [0.6, 0.015], [0.18, 0.015]] as const) shape.tube([[ax, h, az], [bx, h, bz]], q, P.iron, 6); shape.tube([[ax, 0, az], [ax, 1.08, az]], 0.024, P.iron, 6); block(s, mid, r, 0, 0, [1.66, 1.1, 0.1]);

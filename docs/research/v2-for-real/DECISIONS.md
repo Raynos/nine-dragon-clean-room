@@ -404,3 +404,6 @@ whole run comes after it is open. This replaces "one clean whole run first".
 - **Red Door's street is a yard (23 December, D4):** the bare roof north of the terrace, 16 by 15 m, is the
   players' own open stage and not a street of 60 m: there is no longer floor at 192 m. The men on the
   stage are not from the story.
+- **The round hall's two ways up (23 December, W12, W13):** the lift lands on The Well's street at 211 m
+  and the winding stair ends at a gate in the tower's wall beside Riverside. Their rails are what one
+  sees, with no unseen wall over them: whoever leaps over the gangway's rail falls.
