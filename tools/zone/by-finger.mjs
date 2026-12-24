@@ -3,7 +3,7 @@
 //
 //   import { byFinger } from '../zone/by-finger.mjs';   import * as walk from './the-rent.mjs';
 //   export const { save, url, brings } = walk, touch = true, size = UPRIGHT;   export default byFinger(walk.default);
-export const UPRIGHT = { width: 390, height: 844 };
+export const UPRIGHT = { width: 390, height: 844 }, ACROSS = { width: 844, height: 390 };
 const PUSH = 54, /** px: a full run, and past the rim, which sprints */ SPRINT = 80, STICK = 1;
 export const byFinger = (parts) => parts.map(([name, secs, play]) => [name, secs, Object.assign(async (w) => {
   const down = new Set(); let base = null;
