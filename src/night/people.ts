@@ -75,7 +75,7 @@ const ROBES: Readonly<Record<Robe, NonNullable<Live['wears']>>> = { red: dyed(0x
 export const AWAY = { fong: false };
 
 /** `at`: where the hall's zero lies, if not at 0. Who goes where is reckoned in the hall's own metres, and only what is drawn stands in the city's */
-export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promise<Extra & { readonly round: IceRound }> {
+export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promise<Extra & { readonly round: IceRound; readonly crowd: { few: boolean } }> {
   const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 40, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(64), layer: 1 });
   // (the numbers they go by in MARKET change when some are left out)
   const place = new Map(STAND.map((p, i) => [MARKET.indexOf(p as (typeof MARKET)[number]), i])), calm = new Startle(STAND.map((p) => ({ ...p, with: p.with === undefined ? undefined : place.get(p.with), pulls: p.pulls === undefined ? undefined : place.get(p.pulls) })));
@@ -89,7 +89,8 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   const stays = (Object.entries({ sells: SELLERS, buys: BUYERS, dines: DINERS, plays: PLAYERS, sings: SINGERS, hears: AUDIENCE, looks: LOOKERS }) as [string, readonly Stays[]][]).flatMap(([id, list]) => list.map((q, i) => { const o = own(id, i); Object.assign(o.pos, { x: at.x + q.x - by.x, y: at.y + (q.y ?? 0), z: at.z + q.z - by.z }); o.facing = q.face; o.pose = q.pose; o.holds = q.holds ?? []; o.many = q.many; if (q.seat) { o.seat = q.seat; o.job = 'sit'; } if (q.robe) o.wears = ROBES[q.robe]; return o; }));
   const roams = FLOWS.map(({ way, start }, i) => new Walker({ ...way, stops: way.stops.map(([x, z]) => [x - by.x, z - by.z] as const) }, 2210 + i * 23, start)), roam = FLOWS.map(({ holds }, i) => { const o = own('roams', i); o.many = true; o.holds = holds; return o; });
   /** the dancers: round and round on the stage, each under an umbrella */ const dance = Array.from({ length: DANCE.count }, (_, i) => { const o = own('dances', i); o.pos.y = at.y + STAGE.high; o.holds = ['umbrella']; o.pose = 'umbrella'; o.doing = 'walk'; o.wears = ROBES[i % 2 ? 'jade' : 'red']; return o; });
-  const all = [...stand, ...walk, ...eat, ...stays, ...roam, ...dance], lamp = { x: POST.x - 0.75, z: POST.z + 0.35 }, eats = EATS.map((e) => ({ x: e.at[0], z: e.at[1] })); for (const p of [...stand, ...walk]) p.pos.y = at.y; await view.make();
+  /** only to measure what they cost: with `few` those of the great floor are not there */ const crowd = { few: false };
+  const old = [...stand, ...walk, ...eat], all = [...old, ...stays, ...roam, ...dance], lamp = { x: POST.x - 0.75, z: POST.z + 0.35 }, eats = EATS.map((e) => ({ x: e.at[0], z: e.at[1] })); for (const p of [...stand, ...walk]) p.pos.y = at.y; await view.make();
   const fong = new Standing(game.scene, FONG, { x: at.x + lamp.x, z: at.z + lamp.z, y: at.y, facing: W }, { parts: await partsOf(FONG, 'npc', true) }); await headed(fong.body, 'mrs-fong', false, false); game.light.edge?.on(fong.body.group); fong.looks = () => { const { pos } = game.hero; return Math.hypot(pos.x - at.x - lamp.x, pos.y - at.y, pos.z - at.z - lamp.z) < 6 ? pos : null; };
   /** the fishmonger, before his counter */ const fish = STAND.findIndex((q) => q.x === 0.35 && q.z === 5.9), ID = 'ice-round', round = new IceRound(goes, (what, q) => { game.sound(what === 'bell' ? 'bell' : 'clack', { x: at.x + q.x, y: at.y + 1.1, z: at.z + q.z }); });
   /** other things may happen in the city again (nobody ticks a crowd that sleeps, so it must not keep the street to itself) */ const frees = (): void => { if (street.event === ID) street.event = null; };
@@ -106,7 +107,7 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
     const off = Math.hypot(pos.x - eye.x, pos.z - eye.z) || 1; for (const d of AHEAD) lens.push({ x: him.x + (pos.x - eye.x) / off * d, z: him.z + (pos.z - eye.z) / off * d, room: 0.95 });
     now.forEach((g, i) => { g.tick(dt, others, him, round.stays(i) ? [] : lens); const p = walk[i]; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; const goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.doing = goesOn ? 'walk' : 'stand'; p.holds = WAYS[i].holds ?? []; p.pose = goesOn ? (p.holds.includes('pack') ? 'strap' : p.holds.includes('bag') ? 'bag' : null) : WAYS[i].rests ?? 'fold'; const d = round.does(i, goesOn); if (d) { p.pose = d.pose; p.holds = d.holds; } });
     // (forty and more of them: each keeps off those of its own stretch only, a few of whom think in each frame)
-    roams.forEach((g, i) => { g.tick(dt, near(i), him, lens); const p = roam[i], goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; p.doing = goesOn ? 'walk' : 'stand'; p.pose = FLOWS[i].pose; });
+    if (!crowd.few) roams.forEach((g, i) => { g.tick(dt, near(i), him, lens); const p = roam[i], goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; p.doing = goesOn ? 'walk' : 'stand'; p.pose = FLOWS[i].pose; });
     dance.forEach((p, i) => { const a = clock * DANCE.pace / DANCE.r + i / DANCE.count * Math.PI * 2, r = DANCE.r + Math.sin(clock * 1.3 + i * Math.PI) * 0.16, c = Math.cos(a), d = Math.sin(a); p.pos.x = at.x + MIDDLE.x - by.x + d * r; p.pos.z = at.z + MIDDLE.z - by.z + c * r; p.vel.x = c * DANCE.pace; p.vel.z = -d * DANCE.pace; p.facing = Math.atan2(c, -d) + Math.sin(clock * 0.9 + i) * 0.5; });
     const there = round.at, sees = there && { x: at.x + there.x, y: at.y + 0.4, z: at.z + there.z };
     for (const p of all) p.look = sees && Math.hypot(p.pos.x - sees.x, p.pos.z - sees.z) < ROUND.looks ? sees : Math.hypot(p.pos.x - pos.x, p.pos.y - pos.y, p.pos.z - pos.z) < NOTICED && Math.sin(clock * 0.5 + p.who.seed) > -0.2 ? eyes : null;
@@ -116,9 +117,9 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   const talks = (i: number, t: number): Pose | null => { const w = calm.places[i].with; return w === undefined ? null : Math.floor(t / (4.5 + 2 * hash2(Math.min(i, w), 41)) + (i < w ? 0 : 1)) % 2 ? 'talk' : 'listen'; };
   step(0.001);
   return {
-    /** for whoever plays it by keys or takes a picture of it */ round,
+    /** for whoever plays it by keys or takes a picture of it */ round, crowd,
     tick: step, nearest: () => { const { pos } = game.hero; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - pos.x, p.pos.y - pos.y, p.pos.z - pos.z)); return d; },
-    draw(dt) { mirrored.value = 0; SHOPS.much.value = 0; SKY.much.value = 0.35; view.draw(dt, clock, game.camera.position, all, null); fong.draw(dt); fong.body.group.visible = !AWAY.fong; },
+    draw(dt) { mirrored.value = 0; SHOPS.much.value = 0; SKY.much.value = 0.35; view.draw(dt, clock, game.camera.position, crowd.few ? old : all, null); fong.draw(dt); fong.body.group.visible = !AWAY.fong; },
     sleeps(yes) { view.group.visible = fong.body.group.visible = !yes; if (yes) frees(); },
     stop() { frees(); game.scene.remove(view.group); fong.stop(); },
   };

@@ -26,7 +26,7 @@ const SIGNS: readonly (readonly [x: number, z: number, turn: number, text: strin
 /** strings of lanterns from column to column */
 const STRINGS: readonly (readonly [x0: number, z0: number, x1: number, z1: number])[] = [[-28.4, 94, -19.6, 94], [-18.4, 94, -9.7, 94], [-28.4, 114, -19.6, 114], [-18.4, 114, -9.7, 114], [-28.4, 134, -19.6, 134], [-18.4, 134, 0.3, 134], [1.7, 134, 20.3, 134], [21.7, 134, 30.4, 134], [11.7, 114, 20.3, 114], [21.7, 114, 30.4, 114], [-19, 95, -19, 113.2], [-19, 114.8, -19, 133.2], [21, 114.8, 21, 133.2]];
 /** green between the groups along the gorge and at the columns' feet */
-const POTS: readonly (readonly [number, number])[] = [[-29.2, 96.3], [-29.2, 111], [-29.2, 117], [-29.2, 131.4], [-20.4, 114.9], [-17.6, 113.2], [-20.4, 95], [31.2, 96.4], [31.2, 111], [31.2, 131.6], [22.4, 113.2], [19.7, 134.9], [-0.4, 134.8], [-27, 83.4], [-14, 83.4], [27, 83.4]];
+const POTS: readonly (readonly [number, number])[] = [[-29.2, 96.3], [-29.2, 111], [-29.2, 117], [-29.2, 131.4], [-20.4, 114.9], [-17.6, 113.2], [-20.4, 95], [31.2, 96.4], [31.2, 111], [31.2, 131.6], [22.4, 113.2], [19.7, 134.9], [-0.4, 134.8]];
 const AMBER: RGB = [1, 0.5, 0.2], BLUE: RGB = [0.45, 0.72, 1];
 /** light for the ways themselves, under the strings */
 const OVER: readonly (readonly [x: number, z: number, colour: RGB])[] = [[-24, 90, WARM], [-15, 97, AMBER], [-24, 110, WARM], [-14, 112, AMBER], [-23, 130, AMBER], [-16, 124, WARM], [-5, 131, WARM], [11, 134, AMBER], [26, 133, WARM], [16, 114, AMBER], [26, 113, WARM], [-19, 104, WARM], [-17, 139, WARM], [2, 140, WARM], [21, 126, WARM], [19, 100, WARM], [27, 90, BLUE], [27, 141, AMBER], [-5, 124.5, AMBER], [6.5, 126.5, WARM], [-6, 105, WARM], [7.5, 107, AMBER]];
@@ -44,11 +44,13 @@ export function greatFloor(b: Block, wet: Shape): { feet: Solid[]; shade: Solid[
   feet.push(solid(PORCH.x0, PORCH.x1, -1, 0, EDGE.south, PORCH.z, 'floor'));
   // its edges: a wall to the hip and an iron rail on it, and nothing over that. The northern one is the square's (square.ts)
   const low = (x0: number, z0: number, x1: number, z1: number): void => { feet.push(edge(s, x0, z0, x1, z1)); };
-  const { west, east, north, south } = EDGE; low(west, north, west, south); low(east, north, east, south); feet.push(...openSquare(b, wet)); low(PORCH.x0, south, PORCH.x0, PORCH.z); low(PORCH.x1, south, PORCH.x1, PORCH.z);
+  const { west, east, north, south } = EDGE; low(west, north, west, south); low(east, north, east, south); const open = openSquare(b, wet); feet.push(...open.feet); shade.push(...open.shade); low(PORCH.x0, south, PORCH.x0, PORCH.z); low(PORCH.x1, south, PORCH.x1, PORCH.z);
   feet.push(solid(PORCH.x0, PORCH.x1, 0, 4.4, PORCH.z - 0.1, PORCH.z + 0.1));
   // the stair's house from the street behind it: kitchens and homes over them, as high as the storey
   facade(b, { left: [X(11.6), Z(94.6)], right: [X(21), Z(94.6)], from: 0, top: 20.6, seed: 447, reach: 0.55, bare: true }); s.box([X(20.9), 0, Z(82.8)], [X(21.1), 20.6, Z(94.6)], RAW);
   for (const q of [solid(11.6, 21.1, 0, 21, 94.2, 94.6), solid(20.9, 21.1, 0, 21, 82.8, 94.6)]) { feet.push(q); shade.push(q); }
+  // the flanks of mission 1's hall, bare as they were: homes over its doors, to the gorge and to the kitchens
+  facade(b, { left: [X(-9.66), Z(83)], right: [X(-9.66), Z(103.7)], from: 5, top: 20.6, seed: 613, reach: 0.4, bare: true }); facade(b, { left: [X(11.66), Z(103.7)], right: [X(11.66), Z(94.7)], from: 5, top: 20.6, seed: 631, reach: 0.4, bare: true });
   // south, before the cut rock: two rows of houses, the tunnel's mouth between them
   for (const [i, [x0, x1]] of ([[west, PORCH.x0 - 0.3], [PORCH.x1 + 0.3, 16.4], [16.4, east]] as const).entries()) { facade(b, { left: [X(x1), Z(south + 0.1)], right: [X(x0), Z(south + 0.1)], from: 0, top: [20.6, 17.4, 20.6][i]!, seed: 521 + i * 37, reach: 0.55, bare: true }); const q = solid(x0, x1, 0, 21, south + 0.1, south + 0.5); feet.push(q); shade.push(q); }
   // the columns: those round the square red as the ones above them, the others tiled, with bills over bills

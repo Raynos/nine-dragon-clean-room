@@ -65,12 +65,12 @@ function opera(b: Block, feet: Solid[]): void {
 export function stages(b: Block): Solid[] {
   const s = b.walls, feet: Solid[] = [], put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [X(x), y, Z(z)], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
   middle(b, feet); opera(b, feet); for (const r of RUGS) rug(s, r);
-  for (const [i, [x, z]] of TABLES.entries()) {
-    turned(s, [X(x), 0, Z(z)], [[0.26, 0], [0.06, 0.05], [0.05, 0.7], [0.56, 0.72], [0.56, 0.76], [0, 0.76]], WOOD, 16); feet.push(solid(x - 0.42, x + 0.42, 0, 0.76, z - 0.42, z + 0.42));
+  for (const [i, [x, z, y = 0]] of TABLES.entries()) s.at([0, y, 0], 0, () => {
+    turned(s, [X(x), 0, Z(z)], [[0.26, 0], [0.06, 0.05], [0.05, 0.7], [0.56, 0.72], [0.56, 0.76], [0, 0.76]], WOOD, 16); feet.push(solid(x - 0.42, x + 0.42, y, y + 0.76, z - 0.42, z + 0.42));
     // a pot of tea and what they eat; a steamer on every third
     turned(s, [X(x) + 0.04, 0.76, Z(z) - 0.05], [[0.07, 0], [0.11, 0.07], [0.06, 0.15], [0, 0.17]], i % 2 ? TILE : GOLD, 8); for (let k = 0; k < 3; k++) { const a = k * 2.1 + i; turned(s, [X(x) + Math.cos(a) * 0.34, 0.76, Z(z) + Math.sin(a) * 0.34], [[0.045, 0], [0.085, 0.05], [0.07, 0.045], [0, 0.03]], CREAM, 7); } if (i % 3 === 0) turned(s, [X(x) - 0.2, 0.76, Z(z) + 0.16], [[0.15, 0], [0.15, 0.2], [0, 0.23]], flat(0.6, 0.36, 0.14), 10);
     for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + x; turned(s, [X(x) + Math.cos(a) * 0.92, 0, Z(z) + Math.sin(a) * 0.92], [[0.17, 0], [0.13, 0.42], [0.19, 0.43], [0.19, 0.46], [0, 0.46]], k % 2 ? RED : TILE, 8); }
-  }
+  });
   for (const [part, x, z, turn] of HEAPS) { put(part, x, z, turn); if (part === 'crates') feet.push(solid(x - 0.32, x + 0.32, 0, 1.1, z - 0.32, z + 0.32)); }
   for (const [x, z, turn] of CARTS) { put('cart', x, z, turn); feet.push(solid(x - 0.6, x + 0.6, 0, 1.2, z - 0.6, z + 0.6)); }
   return feet;

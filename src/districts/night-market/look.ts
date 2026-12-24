@@ -45,7 +45,7 @@ async function breaks(phone: boolean): Promise<Looks> {
     async begin(game) {
       const all = await people(game, LIES), { phys } = game.fight, body = phys.platform(stands().map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz }))); solid = { body, of: game }; lies();
       // (while it is fought here the mission has its own people)
-      const own: Extra & { sleeps(yes: boolean): void; readonly round: typeof all.round } = { /** (the ice man's: walks and pictures ask for it) */ round: all.round, tick: (dt) => { if (!fight) all.tick?.(dt); }, draw: (dt) => { if (!fight) all.draw?.(dt); }, nearest: () => (fight ? Infinity : all.nearest?.() ?? Infinity), sleeps(yes) { asleep = yes; all.sleeps?.(yes || fight); }, stop() { all.stop(); phys.removeBody(body); solid = folk = null; } }; folk = own; own.sleeps(false); return own;
+      const own: Extra & { sleeps(yes: boolean): void; readonly round: typeof all.round; readonly crowd: typeof all.crowd } = { /** (the ice man's: walks and pictures ask for it) */ round: all.round, crowd: all.crowd, tick: (dt) => { if (!fight) all.tick?.(dt); }, draw: (dt) => { if (!fight) all.draw?.(dt); }, nearest: () => (fight ? Infinity : all.nearest?.() ?? Infinity), sleeps(yes) { asleep = yes; all.sleeps?.(yes || fight); }, stop() { all.stop(); phys.removeBody(body); solid = folk = null; } }; folk = own; own.sleeps(false); return own;
     },
   };
 }

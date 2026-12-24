@@ -9,17 +9,26 @@ export const MIDDLE = { x: 1, z: 114, wide: 20 } as const, ROUND = { r: 2.6, hig
 /** the opera's stage under the great sign: its boards, and how high they lie */
 export const OPERA = { x0: -8.1, x1: 0.1, z0: 144.7, z1: 148, high: 0.95 } as const;
 const D = Math.PI / 180;
+/** a house on the square in the north (square.ts): shops below, a roof with a pavilion to sit in, and on which side the stair goes up */
+export interface House { readonly x0: number; readonly x1: number; readonly z0: number; readonly z1: number; readonly high: number; readonly stair: 'west' | 'east'; readonly seed: number; readonly sign: string; readonly light: readonly [number, number, number]; readonly tiles: [number, number, number] }
+export const HOUSES: readonly House[] = [{ x0: -48, x1: -36.4, z0: 75, z1: 82.3, high: 3.3, stair: 'east', seed: 811, sign: '酒', light: [0.1, 0.8, 0.95], tiles: [0.3, 0.6, 0.62] }, { x0: 36, x1: 48, z0: 74.6, z1: 82.3, high: 3.5, stair: 'west', seed: 829, sign: '茶', light: [0.05, 0.85, 0.5], tiles: [0.4, 0.75, 0.5] }];
+export const TREE = { x: 22, z: 73.4, r: 2.1, high: 8.6 } as const;
 
 /** a stall: the middle of its back, and where it looks (0 south, 90 east). Between the groups one stands at the railing */
 export const STALLS: readonly (readonly [x: number, z: number, turn: number])[] = [
   ...[99.5, 102.8, 106.1, 119.5, 122.8, 126.1, 138, 141.3].map((z) => [-28, z, 90] as const), ...[126.5, 129.8, 137, 140.3].map((z) => [-11, z, -90] as const),
   ...[-25.5, -22.2, -15.5, -12.2, 4.2, 7.5, 10.8, 15, 18.3, 24.5, 27.8].map((x) => [x, 143.2, 180] as const), ...[14, 17.3, 24.5, 27.8].map((x) => [x, 126.6, 0] as const),
   ...[99.5, 102.8, 106.1, 118, 121.3, 137.5, 140.8].map((z) => [30, z, -90] as const),
+  // on the square: along its northern railing, two groups back to back on the middle deck, and before the house fronts in the south
+  ...[-46, -42.7, -31, -27.7].map((x) => [x, 63.6, 0] as const), ...[-12, -8.7, 6.4, 9.7].flatMap((x) => [[x, 62.6, 0], [x, 61.4, 180]] as const), ...[37, 40.3, 46, 49.3].map((x) => [x, 66.6, 0] as const), ...[-6, -2.7, 5.5, 8.8, 14, 17.3].map((x) => [x, 81.2, 180] as const),
 ];
 /** round tables with four stools each: round the middle, in the islands of the street along the gorge, before the kitchens, and in the long hall */
-export const TABLES: readonly (readonly [number, number])[] = [
+export const TABLES: readonly (readonly [x: number, z: number, /** on a roof */ y?: number])[] = [
   [-6.9, 109.4], [-7.2, 119.4], [12.6, 110.4], [-2.8, 122.6], [5.2, 123.4], [-17.6, 107.4], [-17.2, 110.4], [-17.4, 118], [-17.2, 121.2], [15.5, 107.5], [18.9, 107.1], [16.8, 110.2], [19.4, 118], [15.8, 119.8], [19.2, 121.8],
   [5.4, 134.2], [8.6, 133.8], [11.8, 134.2], [15, 133.8],
+  // on the square, and on the two roofs
+  [-32.2, 78.4], [-32, 81], [-22.6, 64.6], [-19.6, 64.4], [26.8, 67.6], [30, 69.4], [18.6, 68.4], [52, 79.8], [55.2, 79.6], [52.4, 76.4],
+  ...HOUSES.flatMap(({ x0, x1, z0, z1, high }): [number, number, number][] => [[x0 + 1.6, z0 + 1.6, high + 0.1], [(x0 + x1) / 2, (z0 + z1) / 2, high + 0.1], [x1 - 1.6, z0 + 1.6, high + 0.1]]),
 ];
 /** rugs on the ground: their middle, half their length and width, which way they lie, and their colour (0 red, 1 blue, 2 green) */
 export const RUGS: readonly (readonly [x: number, z: number, hx: number, hz: number, tint: 0 | 1 | 2])[] = [[-17.4, 98.4, 1.3, 2.2, 0], [-17.4, 108.9, 1.9, 3.4, 1], [-17.3, 119.6, 1.9, 3.3, 0], [17.1, 108.4, 3.2, 3.1, 0], [17.6, 119.9, 3.5, 3.5, 2], [10.2, 134, 6.6, 1.6, 1], [-4.4, 126.6, 1.7, 1.2, 2]];
@@ -29,7 +38,7 @@ export const HEAPS: readonly (readonly [part: 'basket' | 'crates' | 'crate' | 'c
   ['crates', -19, 111.9, 10], ['crates', -18.4, 116, 200], ['carton', -17.6, 116, 15], ['crates', 21, 110.2, 100], ['carton', 21.2, 111, 40], ['crates', 21.2, 116.4, 260], ['crates', 18.4, 134.2, 0], ['carton', 19.2, 134.6, 30], ['crates', 14, 125.4, 180], ['crates', 26, 125.3, 170], ['carton', 25.2, 125.5, 65], ['crates', -9.7, 132.3, 90],
 ];
 /** carts with their turn */
-export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[-18.6, 91.2, 90], [-15.8, 134.6, 95], [22.8, 134, 85], [-17.6, 125.6, 10], [27.5, 88, 40]];
+export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[-18.6, 91.2, 90], [-15.8, 134.6, 95], [22.8, 134, 85], [-17.6, 125.6, 10], [30.2, 88.4, 80]];
 /** benches before the opera, one behind the other: x0, x1, z */
 export const BENCHES: readonly (readonly [x0: number, x1: number, z: number])[] = [[-7.6, -4.6, 142], [-3.4, -0.4, 142], [-7.6, -4.6, 140.4], [-3.4, -0.4, 140.4], [-7.6, -4.6, 138.8], [-3.4, -0.4, 138.8]];
 
@@ -44,7 +53,7 @@ const BUYS: readonly (readonly [Pose, readonly Thing[]])[] = [['bag', ['bag']], 
 /** and before it one or two who buy */
 export const BUYERS: readonly Stays[] = STALLS.flatMap(([x, z, turn], i) => { const a = turn * D, c = Math.cos(a), s = Math.sin(a); return (i % 3 === 0 ? [0.1] : [-0.55, 0.5]).map((along, k) => { const [pose, holds] = pick(BUYS, i * 2 + k * 3); return { x: x + s * 1.72 + c * along, z: z + c * 1.72 - s * along, face: a + Math.PI + along * 0.3, pose, holds, many: true as const }; }); });
 /** at the round tables, two or three of the four stools taken */
-export const DINERS: readonly Stays[] = TABLES.flatMap(([x, z], i) => [0, 1, 2, 3].filter((k) => (k + i) % 4 !== 3 && !(i % 3 === 1 && k === 1)).map((k) => { const a = k * Math.PI / 2 + x, c = Math.cos(a), d = Math.sin(a); return { x: x + c * 0.92, z: z + d * 0.92, face: Math.atan2(-c, -d), seat: 0.46, pose: 'eat' as const, holds: ['bowl', 'sticks'] as const, many: true as const }; }));
+export const DINERS: readonly Stays[] = TABLES.flatMap(([x, z, y], i) => [0, 1, 2, 3].filter((k) => (k + i) % 4 !== 3 && !(i % 3 === 1 && k === 1)).map((k) => { const a = k * Math.PI / 2 + x, c = Math.cos(a), d = Math.sin(a); return { x: x + c * 0.92, z: z + d * 0.92, face: Math.atan2(-c, -d), ...(y && { y }), seat: 0.46, pose: 'eat' as const, holds: ['bowl', 'sticks'] as const, many: true as const }; }));
 /** on the round stage: who beats the great drum, and who plays beside him */
 export const PLAYERS: readonly Stays[] = [{ x: MIDDLE.x, z: MIDDLE.z + 1.48, y: ROUND.high, face: Math.PI, pose: 'wash', robe: 'red' }, { x: MIDDLE.x + 1.3, z: MIDDLE.z - 0.7, y: ROUND.high, face: 120 * D, seat: 0.46, pose: 'chats', robe: 'gold' }, { x: MIDDLE.x - 1.35, z: MIDDLE.z - 0.6, y: ROUND.high, face: -120 * D, seat: 0.46, pose: 'chats', robe: 'jade' }];
 /** the dancers with their umbrellas go round them */
@@ -63,15 +72,19 @@ export const LOOKERS: readonly Stays[] = [8, 34, 58, 104, 128, 152, 196, 222, 26
 export interface Stream { readonly ring: readonly (readonly [number, number])[]; readonly count: number }
 export const STREAMS: readonly Stream[] = [
   // the street along the gorge, all its length
-  { ring: [[-24.9, 88], [-24.9, 139.6], [-22.4, 139.6], [-22.4, 88]], count: 13 },
+  { ring: [[-24.9, 71.6], [-24.9, 139.6], [-22.4, 139.6], [-22.4, 71.6]], count: 16 },
   // between the islands and the hall
-  { ring: [[-15.4, 92], [-15.4, 124.6], [-13.2, 135.4], [-13.6, 124.6], [-13, 104.6], [-14.5, 100.6], [-14.5, 92]], count: 7 },
+  { ring: [[-15.4, 92], [-15.4, 124.6], [-13.2, 135.4], [-13.6, 124.6], [-13, 104.6], [-14.5, 100.6], [-14.5, 92], [-15.4, 89.4], [-15.4, 86], [-12.4, 80], [-15.4, 79], [-17, 86], [-17, 89]], count: 9 },
   // round the round stage
   { ring: [[1, 108], [5.2, 109.8], [7, 114], [5.2, 118.2], [1, 120], [-3.2, 118.2], [-5, 114], [-3.2, 109.8]], count: 6 },
   // the long hall in the south, there and back on both sides of its tables
   { ring: [[-8.2, 131], [1, 131.6], [26.4, 130.6], [26.4, 137.4], [2.6, 136.6], [-8.2, 135.4]], count: 12 },
   // the kitchens' street
-  { ring: [[27, 92], [27, 124], [24, 124], [24, 92]], count: 9 },
+  { ring: [[26.6, 78], [26.6, 92], [27, 124], [24, 124], [24, 92], [24.6, 78]], count: 11 },
+  // over the square from end to end
+  { ring: [[-44, 69.2], [14, 69.4], [18, 70], [22, 70.2], [28, 71.6], [50, 70.2], [56, 71.8], [50, 72.2], [34, 72.4], [30, 74.4], [21, 78.2], [12, 73.2], [-31, 72.8], [-44, 72.4]], count: 14 },
+  // round the middle deck, to its northern edge and back
+  { ring: [[-3, 59.4], [3, 59.4], [2.2, 76], [-2.4, 76]], count: 5 },
   // from the kitchens to the gorge
   { ring: [[22, 104.9], [22, 103], [13.4, 104.1], [9.8, 104.35], [1, 105.4], [-5, 104.2], [-20, 103.8], [-20, 105], [-7.8, 106.3], [1, 106.8], [9.8, 106.6], [13, 105.9]], count: 8 },
 ];
