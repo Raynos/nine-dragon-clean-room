@@ -15,6 +15,7 @@ export function hides(r: Rect, a: Vec, b: Vec): boolean {
   let u = 0, v = 1; for (const [p, d, lo, hi] of [[a.x, b.x - a.x, r.x0, r.x1], [a.z, b.z - a.z, r.z0, r.z1]] as const) { if (Math.abs(d) < 1e-6) { if (p < lo || p > hi) return false; continue; } const s = (lo - p) / d, t = (hi - p) / d; u = Math.max(u, Math.min(s, t)); v = Math.min(v, Math.max(s, t)); } return u < v;
 }
 /** the rules: numbers alone, no scene */
+/** m before the gate: nearer to it stands the city's wall */ export const WALL = 0.95;
 export class Yard {
   /** where the pump's middle is; null: none here */ pump: number | null = null; next: number = WORKS.first; /** pumps come by themselves */ runs = true;
   /** the third roller, until its crew take it in */ drum: number | null = YARD.drum.z; rolls = false;
@@ -34,7 +35,8 @@ export class Yard {
     const all = this.rects, inside = (q: Rect, x: number, z: number): boolean => x > q.x0 - r && x < q.x1 + r && z > q.z0 - r && z < q.z1 + r, hit = all.filter((q) => inside(q, p.x, p.z)); if (!hit.length) return null;
     // (the shortest way out that doesn't lead into the other one)
     const e = 1e-3, ways = hit.flatMap((q) => [{ x: q.x0 - r - e - p.x, z: 0 }, { x: q.x1 + r + e - p.x, z: 0 }, { x: 0, z: q.z0 - r - e - p.z }, { x: 0, z: q.z1 + r + e - p.z }]).sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z));
-    return ways.find((w) => !all.some((q) => inside(q, p.x + w.x, p.z + w.z))) ?? ways[0];
+    // (nor into the wall over the gate, which stands there for whoever walks, leaf or no leaf: behind it he was shut in)
+    const free = ways.filter((w) => p.z + w.z >= WALL); return free.find((w) => !all.some((q) => inside(q, p.x + w.x, p.z + w.z))) ?? free[0] ?? ways[0];
   }
   /** how high its lower edge hangs over the plates (m) */ get gap(): number { const k = this.shut; return (YARD.leaf.high + 0.1) * (1 - k) * (1 + 0.15 * k); }
 }
@@ -59,7 +61,7 @@ export class Works implements Extra {
   tick(): void {
     if (!this.on) return; const { yard, game } = this, h = game.hero.pos; yard.tick(h, this.her?.()); const by = h.y < YARD.pump.high ? yard.out(h) : null;
     // (it doesn't stop for him: it takes him along, or aside; and he keeps his pace, or he would stick to it)
-    if (by) game.hero.carry({ x: h.x + by.x, y: h.y, z: h.z + by.z }, 0);
+    if (by) game.hero.carry({ x: h.x + by.x, y: h.y, z: h.z + by.z }, 0); else if (yard.runs && !yard.falls && h.z < 0 && h.z > -YARD.deep) game.hero.carry({ x: h.x, y: h.y, z: WALL }, 0);
     if (yard.pump !== null && (this.clank -= DT) < 0) { this.clank = 0.5; game.sound('step_metal', { x: 0, y: 0.3, z: yard.pump }); }
   }
   draw(dt = DT): void {

@@ -9,7 +9,7 @@ import type { OneOnOne } from '../../src/duel/one';
 import type { OneHand } from '../../src/duel/zhen';
 import type { Foe } from '../../src/foes/foe';
 import type { LoFight } from '../../src/one/m10/lo';
-import type { Yard } from '../../src/one/m10/works';
+import { WALL, type Yard } from '../../src/one/m10/works';
 import { flat } from './m10-walks';
 
 /** what he sees and holds: the fight, his own hands and where he looks */
@@ -66,7 +66,7 @@ export function sister(b: Hands, o: { foe: Foe; her: OneHand; yard: Yard; part: 
 const ROUND = [{ x: 1.4, z: 8 }, { x: 3.1, z: 7.3 }, { x: 5.2, z: 6.8 }, { x: 5.2, z: 5 }] as const;
 function goes(yard: Yard): (p: Vec, her: Vec) => { x: number; z: number; runs: boolean } | null {
   let n = 0; return (p, her) => {
-    if (yard.pump !== null && yard.pump - 3.5 < 9 && yard.pump + 3.5 > -1.5) { const tail = yard.pump + 3.5; return tail > 0.25 ? { x: 1.95, z: yard.pump - 3.5 > 1 ? 2.9 : -0.2, runs: false } : { x: her.x - 0.4, z: her.z - 1.4, runs: true }; }
+    if (yard.pump !== null && yard.pump - 3.5 < 9 && yard.pump + 3.5 > -1.5) { const tail = yard.pump + 3.5; return tail > 0.25 ? { x: 1.95, z: yard.pump - 3.5 > 1 ? 2.9 : WALL, runs: false } : { x: her.x - 0.4, z: Math.max(WALL, her.z - 1.4), runs: true }; }
     if (yard.drum !== null && !yard.rolls) { while (n < ROUND.length && flat(p, ROUND[n]) < 0.3) n++; return n < ROUND.length ? { ...ROUND[n], runs: false } : { x: her.x + 1.4, z: her.z - 0.3, runs: true }; }
     n = 0; return { x: 1.95, z: 5, runs: false };
   };

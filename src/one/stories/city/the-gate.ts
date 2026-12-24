@@ -49,8 +49,11 @@ export interface Here {
   city: Game; room: AtDoor; yard: AtDoor; shut: Inside; tunnel: Tunnel; beats: Beats | null; made: Promise<void> | null; /** what lies about in her room */ filled: Promise<void> | null; again: boolean; /** he goes out again by her door */ out: boolean; /** at which beat he was beaten, and how often */ lost: string | null; tries: number; undo(): void;
 }
 const all = new WeakMap<Tools, Here>();
-/** by the door he came in by he may go out again, until she has his sword in her hand */
-const withDoor = (it: Here, p: Playing): Playing => { const at = LO_ROOM.to(0, 1.1, ROOM.z1); return Object.create(p, { use: { value: () => (p.hands === 'walk' && LO_ROOM.from(it.city.hero.pos).z > ROOM.z1 - 1.5 ? { at, word: 'Back out to the Foundry', press() { it.out = true; } } : p.use?.() ?? null) } }) as Playing; };
+/** By the door he came in by he may go out again, until she has his sword in her hand. (Not in the moment he comes in: whoever pressed twice was out again) */
+const withDoor = (it: Here, p: Playing): Playing => {
+  const at = LO_ROOM.to(0, 1.1, ROOM.z1), near = (): boolean => LO_ROOM.from(it.city.hero.pos).z > ROOM.z1 - 1.5; let since = 0;
+  return Object.create(p, { tick: { value: (dt: number) => { since = near() ? since + dt : 9; return p.tick(dt); } }, use: { value: () => (p.hands === 'walk' && since > 3 && near() ? { at, word: 'Back out to the Foundry', press() { it.out = true; } } : p.use?.() ?? null) } }) as Playing;
+};
 
 /** the beats in their order */
 export const parts = (t: Tools, it: Here): BeatPart[] => {
