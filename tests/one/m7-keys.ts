@@ -52,3 +52,6 @@ export const hands: Plays = {
 interface City { visit: { quests: { done(id: string): boolean }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } }; playing?: Playing | null }
 const where: Where = () => { const { one } = window as unknown as { one: City }, { visit } = one, id = visit.file.mine.live.get('beat')?.at.m7 ?? '', over = visit.quests.done('m7'); return { id, on: !!id && !over && !!one.playing, over }; };
 /** in the page (tools/zone/mission-kit.mjs asks for `plays`) */ export const plays = () => byKeys(hands, where);
+const FRAMES = { heap: HEAP, lift: RAILS } as const;
+/** for a walk: a point of the heap or of the lift in the city's metres, and which way the lens looks so that he runs along `turn` there */
+export const spot = (of: keyof typeof FRAMES, x: number, y: number, z: number, turn = 0): { at: Vec; yaw: number } => ({ at: FRAMES[of].to(x, y, z), yaw: turn + FRAMES[of].out + Math.PI });
