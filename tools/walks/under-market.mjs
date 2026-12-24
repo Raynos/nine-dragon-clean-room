@@ -1,6 +1,6 @@
 // Under the Night Market, by keys: down the stair from The Well's street, over the landing and round to the endless rope, and all the way back up; out over the covered bridge to the ring street and back; the bowls for the loader;
 // the view and the two finds; and a fall down the light well, past the ropes: nothing of them may hold him. As one is who comes there: on level 5.
-export const opens = ['under-market'], reads = [['src/districts/under-market/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']], save = 'after-mission-6', as = { level: 5, coins: 60 };
+export const save = 'after-mission-6', as = { level: 5, coins: 60 };
 const Y = 178.1, WAY = [[12.6, 89], [10.6, 89.2], [6, 90.4], [-1, 90.4], [-7, 90], [-10.6, 90.1], [-16, 90.6], [-22, 91.6], [-22.8, 96], [-23.2, 101.6], [-23.2, 105.2], [-22.5, 109], [-22.5, 117.6], [-21, 122.3], [-16.4, 122.3], [-12.2, 121.4], [-11.4, 118.2]], BRIDGE = [[-2.7, 90.4], [-2.7, 85], [-2.7, 78], [-2.7, 60], [-2.7, 50], [-2, 43]];
 async function goes(w, what, way, y = 178) {
   for (const [i, [x, z]] of way.entries()) { await w.e.walk(x, z, .6, 16, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.3 || Math.abs(v.y - y) > .8 || v.hp <= 0) return w.check(what, false, `corner ${i + 1} of ${way.length}, meant ${x}, ${z}; ${w.text(v)}`); }

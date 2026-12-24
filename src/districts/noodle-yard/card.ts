@@ -7,7 +7,7 @@ import { Y } from './where';
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: Y + .05, z }, facing: facing * Math.PI / 180 });
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
-  id: 'noodle-yard', partOf: 'riverside', number: 10, name: 'Riverside', stops: { stop: 'Noodle Yard' },
+  open: true, id: 'noodle-yard', partOf: 'riverside', number: 10, name: 'Riverside', stops: { stop: 'Noodle Yard' },
   box: box(8, 64.2, 62.5, 90, -118.6, -61.4),
   // (the shadow players' yards lie in its corner)
   floor: [[8, -118.6], [64.2, -118.6], [64.2, -61.4], [47, -61.4], [47, -68.4], [36.8, -68.4], [38.7, -71.2], [37, -79.4], [39.4, -84.9], [35.3, -89], [34.6, -91.4], [29.7, -95.6], [17.9, -96.1], [13.3, -95.2], [8, -95.2]],

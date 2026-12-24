@@ -8,7 +8,7 @@ const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: Y + 
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 const w = WINCH.turn * Math.PI / 180;
 export const card: Card = {
-  id: 'sail-yard', partOf: 'riverside', number: 10, name: 'Riverside', stops: { stop: 'Sail Yard' },
+  open: true, id: 'sail-yard', partOf: 'riverside', number: 10, name: 'Riverside', stops: { stop: 'Sail Yard' },
   box: box(-25.4, 30.6, 62.5, 90, -191.8, -162.4),
   // (the washers' house and their paving lie in its corner)
   floor: [[-25.4, -179.8], [-21.8, -179.8], [-21.8, -191.8], [30.6, -191.8], [30.6, -162.4], [-25.4, -162.4]],

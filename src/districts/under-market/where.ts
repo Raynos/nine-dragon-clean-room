@@ -1,5 +1,5 @@
 // Under the Night Market, in city metres: what its card, its plan, its people and its walk all need. (The card is loaded by every player at the start: nothing heavy here.)
-/** One word opens it. It stays shut until it is walked by keys (tools/walks/under-market.mjs) */ export const STANDS: boolean = false;
+/** One word opens it. It stays shut until it is walked by keys (tools/walks/under-market.mjs) */ export const STANDS: boolean = true;
 /** the city's own storey, 48 m under the market's floor; its ceiling hangs 17 m up */ export const Y = 178;
 type XZ = readonly [x: number, z: number];
 /** the light well in the middle, open down to the river's bank; the Dyers' Hall lies over it with its floor (its underside: `top`). Nothing of ours in it holds anybody who falls */ export const COURT = { x0: -9, x1: 11, z0: 104, z1: 124, top: 210.55 } as const;

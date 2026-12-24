@@ -1,6 +1,6 @@
 // The rain garden under the Tea Terraces, by keys: from the lane at the foot of the gardeners' stair along the houses and in among the jars, and all the way back; the ladle for the jar that has gone quiet; the view and the two finds;
 // a place on a bench; and that every drop lands and strikes its note. As one is who comes there: on level 17.
-export const opens = ['rain-garden'], reads = [['src/districts/rain-garden/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']], save = 'after-mission-6', as = { level: 17, coins: 60 };
+export const save = 'after-mission-6', as = { level: 17, coins: 60 };
 const Y = 395.15, LANE = [[208.5, -94], [214, -88], [221.5, -80.5]], WAY = [[224.5, -73], [226.6, -58], [228.6, -44.5], [230.7, -36], [232.2, -30], [233.6, -23], [233.4, -16], [234.7, -9.2], [235.6, -3.6], [238.6, -1.2], [239.8, 2.6], [239.6, 6.4]];
 async function goes(w, what, way) {
   for (const [i, [x, z]] of way.entries()) { await w.e.walk(x, z, .6, 18, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.3 || Math.abs(v.y - 395) > 1 || v.hp <= 0) return w.check(what, false, `corner ${i + 1} of ${way.length}, meant ${x}, ${z}; ${w.text(v)}`); }

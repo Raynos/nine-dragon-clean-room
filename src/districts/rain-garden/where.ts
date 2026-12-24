@@ -1,5 +1,5 @@
 // The rain garden under the Tea Terraces, in city metres: what its card, its plan, its people, its drops and its walk all need. (The card is loaded by every player at the start: nothing heavy here.)
-/** One word opens it. It stays shut until it is walked by keys (tools/walks/rain-garden.mjs) */ export const STANDS: boolean = false;
+/** One word opens it. It stays shut until it is walked by keys (tools/walks/rain-garden.mjs) */ export const STANDS: boolean = true;
 /** bare earth and plots of lawn, a hand up or down; the terraces hang 9 to 26 m over it */ export const Y = 395.05;
 type XZ = readonly [x: number, z: number];
 /** the way: along the houses in the north, through the gate of canes and in among the jars */

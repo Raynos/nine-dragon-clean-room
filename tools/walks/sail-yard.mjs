@@ -1,5 +1,5 @@
 // The sailmakers' yard by keys: in from the washers' bank, through to its end and back; the winch, and the sail that goes up; the thread; the rope cutters.
-export const save = 'after-mission-2', as = { level: 7, coins: 40 }, opens = ['sail-yard'];
+export const save = 'after-mission-2', as = { level: 7, coins: 40 };
 const Y = 64.03, heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 const go = async (w, what, way) => {
   for (const [i, [x, z, near = .5]] of way.entries()) { await heals(w); await w.e.walk(x, z, near, 14, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || Math.abs(v.y - Y) > .5) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); }

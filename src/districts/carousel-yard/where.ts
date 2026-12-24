@@ -22,4 +22,4 @@ export const SPARES: readonly (readonly [x: number, z: number, turn: number])[] 
 /** benches round it: they look at it */
 export const BENCHES: readonly (readonly [x: number, z: number, turn: number])[] = [[26.6, -58.7, 32], [33.2, -58.9, -24], [38.4, -54.6, -76], [23.4, -56, 62], [35.4, -44.8, -148], [26, -45.3, 146]];
 /** the fences, where the yard ends */
-export const FENCES: readonly (readonly [P, P])[] = [[[35.3, -61.9], [37.4, -62]], [[47.6, -61.6], [54.8, -59.4]], /* (from here to the last house one goes on to the chess yard) */ [[54.8, -59.4], [54.8, -48.3]], [[46.2, -43.6], [49.1, -43.6]], [[27.4, -40.6], [37.8, -41.6]]];
+export const FENCES: readonly (readonly [P, P])[] = [[[35.3, -61.9], [37.4, -62]], [[47.6, -61.6], [50.2, -60.8]], [[53.4, -59.8], [54.8, -59.4]], /* (from here to the last house one goes on to the chess yard) */ [[54.8, -59.4], [54.8, -48.3]], [[46.2, -43.6], [49.1, -43.6]], [[27.4, -40.6], [37.8, -41.6]]];

@@ -20,4 +20,4 @@ export const ROWS: readonly (readonly [x: number, z: number, turn: number])[] = 
 export const BENCH = { x: 30.4, z: -71.25, turn: 6 } as const, RACK = { x: 10.6, z: -94, turn: 0, long: 3 } as const;
 /** what the lamps are filled from */ export const OIL = [[35.6, -70, .34], [35.1, -69.2, .3], [34.7, -70.2, .3]] as const;
 /** the fences: where the yards end, or something else begins */
-export const FENCES: readonly (readonly [P, P])[] = [[[8.8, -95.4], [13.3, -95.2]], [[22.4, -92.6], [25.1, -92]], [[34.6, -91.4], [35.3, -89]], [[35.4, -80.4], [37, -79.4]], [[38.7, -71.2], [35.4, -66.2]], [[20.5, -63.2], [21, -63.3]], [[23.9, -63.7], [24.4, -63.8]]];
+export const FENCES: readonly (readonly [P, P])[] = [[[8.8, -95.4], [13.3, -95.2]], [[22.4, -92.6], [25.1, -92]], [[35.4, -80.4], [37, -79.4]], [[38.7, -71.2], [38.2, -70.4]], [[36.4, -67.7], [35.4, -66.2]], [[20.5, -63.2], [21, -63.3]], [[23.9, -63.7], [24.4, -63.8]]];

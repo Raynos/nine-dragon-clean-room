@@ -1,13 +1,6 @@
 // The market's two last ends by fingers on an upright phone: the noodle makers', from the quay between the curtains and past the pots to the carousel; and the sailmakers', from the washers' bank to the winch, where he
 // hoists the sail with his thumb, and on to the end. (By keys: noodle-yard, sail-yard.)
-export const touch = true, save = 'after-mission-2', as = { level: 7, coins: 40 }, size = { width: 390, height: 844 }, opens = ['noodle-yard', 'sail-yard'];
-/** the first is shut still: the ways through its neighbours' fences */
-export const sets = [
-  ['src/districts/floating-market/make.ts', '[[8, -108.6], [8, -95.8]]', '[[8, -108.6], [8, -103.8]], [[8, -99.6], [8, -95.8]]'],
-  ['src/districts/shadow-yard/where.ts', '[[34.6, -91.4], [35.3, -89]], ', ''],
-  ['src/districts/shadow-yard/where.ts', '[[38.7, -71.2], [35.4, -66.2]]', '[[38.7, -71.2], [38.2, -70.4]], [[36.4, -67.7], [35.4, -66.2]]'],
-  ['src/districts/carousel-yard/where.ts', '[[47.6, -61.6], [54.8, -59.4]]', '[[47.6, -61.6], [50.2, -60.8]], [[53.4, -59.8], [54.8, -59.4]]'],
-];
+export const touch = true, save = 'after-mission-2', as = { level: 7, coins: 40 }, size = { width: 390, height: 844 };
 const STICK = [86, 640], Y = 64.03;
 /** the box with these words, if nothing lies over it: its middle */
 const word = (w, says) => w.p.evaluate((says) => { for (const e of document.querySelectorAll('.hint-box')) { const r = e.getBoundingClientRect(); if (!r.width || !e.textContent.includes(says)) continue; const x = r.x + r.width / 2, y = r.y + r.height / 2, top = document.elementFromPoint(x, y); if (top && (top === e || e.contains(top))) return [x, y]; } return null; }, says);
