@@ -23,10 +23,13 @@ export const ground = (s: number): number => { if (s < FIRST) return 0; const k 
 export const roofOf = (k: number): number => levelOf(k) + STOREY;
 /** both rows' roofs, over the deck */ export const roofAt = (s: number): number => roofOf(terraceAt(s));
 
+const ASIDE = 1.6;
 /** the ten doors, from the street's foot up: s, and on which side (1 the rock) */
 export const DOORS: readonly { s: number; side: 1 | -1; k: number }[] = Array.from({ length: N }, (_, k) => [{ s: FIRST + k * TERRACE + FLIGHT + 1.7, side: 1 as const, k }, { s: FIRST + k * TERRACE + FLIGHT + (k === N - 1 ? 2.3 : 3.7), side: -1 as const, k }]).flat();
 /** the tenth: one can go in */
 export const TENTH = DOORS[9]!;
+/** three doors more, which are no homes: rooms one can go into (indoors.ts). s of the door, and how far the room lies beside it; `from`, `to`: the bare piece of wall round it, on its terrace */
+export const ROOMS: readonly { k: number; side: 1 | -1; s: number; aside: number; from: number; to: number }[] = ([[0, 1], [2, 1], [3, -1]] as const).map(([k, side]) => { const s = FIRST + k * TERRACE; return side > 0 ? { k, side, s: s + 6.95, aside: ASIDE, from: s + 5.35, to: s + TERRACE } : { k, side, s: s + 3.55, aside: 0, from: s + FLIGHT, to: s + 5.3 }; });
 /** the nail beside a door, 1.72 m over its sill */
 export const nailAt = (n: number): V3 => { const d = DOORS[n]!; return spot(d.s + .98, d.side * (HALF - .03), levelOf(d.k) + 1.72); };
 /** the room behind it: from, to, its back wall, and its ceiling over the floor */
