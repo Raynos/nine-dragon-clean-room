@@ -12,7 +12,7 @@ const around = (bay: number) => { const m = mark(bay, -.6, -1.4, 0).at; return {
 const man = (bay: number) => (id: string, x: number, z: number, turn = 25): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], ...mark(bay, x, z, turn) });
 const herb = man(-54), hair = man(-78), A = around(-54), B = around(-78), BOSS = { ...OWN.knives!, elite: true, name: 'Razor hand', hp: OWN.knives!.hp * 2.5, dmg: 1.2 }, out = (bay: number): number => turnOf(bay) * RAD;
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [13, 15], spots: card.spots, people, keepers: ['tea'], rares: [], quiet: [card.spots.tea!.at],
+  id: card.id, name: card.name, levels: [13, 15], spots: card.spots, people, keepers: ['tea'], rares: [],
   camps: [
     { id: RUNNERS, name: 'Herb runners', level: 14, respawn: 80, mark: A.m, roof: A.roof, box: A.box, bands: [[herb('runner', -1.2, -1.2), herb('docker', .6, -1.6), herb('hookman', -.4, -3.4)], [herb('docker', -.8, -1.4), herb('runner', .8, -2.4), herb('torch', -1.4, -3.2)]] },
     { id: RAZORS, name: 'Razor gang', level: 15, respawn: 90, mark: B.m, roof: B.roof, box: B.box, bands: [[hair('knives', -1.1, -1.2), hair('knives', .5, -1.5), hair('runner', -.3, -3.2)], [{ ...hair('knives', -.5, -2.4), own: BOSS }, hair('runner', -1.3, -1.1), hair('knives', .7, -1.4)]] },
