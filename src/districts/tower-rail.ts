@@ -20,16 +20,18 @@ export const runs = ({ landings }: Ring): Run[] => Array.from({ length: TOWER.si
 });
 /** a point on a side, so far along it */
 const on = (deg: number, x: number, y: number): V3 => { const a = deg * RAD, r = TOWER.rail; return [TOWER.x + Math.sin(a) * r + Math.cos(a) * x, y, TOWER.z + Math.cos(a) * r - Math.sin(a) * x]; };
-export function rail(s: Shape, ring: Ring): void {
-  const { y, paint } = ring, IRON: Paint = { scan: 'metal-flaking', tint: paint, wet: .4, grime: .8 }, WORN: Paint = { scan: 'metal-flaking', tint: [paint[0] * .5 + .2, paint[1] * .5 + .16, paint[2] * .5 + .12], metal: .5, wet: .7, grime: .4 }, KERB: Paint = { scan: 'concrete-stained', tint: [.62, .56, .5], wet: .5, grime: .9 };
-  for (const { deg, from, to } of runs(ring)) {
-    const n = Math.max(1, Math.round((to - from) / 1.3)), step = (to - from) / n, gap = [from > -SIDE + .01, to < SIDE - .01];
-    s.at(on(deg, 0, y), deg, () => {
-      s.box([from, -.02, -.11], [to, .09, .11], KERB, { bevel: .015 }); s.tube([[from, HIGH, 0], [to, HIGH, 0]], .036, WORN, 7, true); for (const h of [.22, .86]) s.box([from, h - .02, -.012], [to, h + .02, .012], IRON);
-      for (let i = 0; i <= n; i++) { const x = from + i * step, end = (i === 0 && gap[0]) || (i === n && gap[1]), w = end ? .055 : .028; s.box([x - w, .05, -w], [x + w, HIGH + (end ? .14 : -.02), w], IRON, { bevel: .008 }); if (end) s.box([x - .08, HIGH + .14, -.08], [x + .08, HIGH + .2, .08], WORN, { bevel: .02 }); }
-      // between two posts a ring held by four bars: the mark of the works
-      for (let i = 0; i < n; i++) { const c = from + (i + .5) * step, r = .19, mid = .54; s.tube(Array.from({ length: 13 }, (_, k): V3 => [c + Math.sin(k / 12 * 6.2832) * r, mid + Math.cos(k / 12 * 6.2832) * r, 0]), .014, IRON, 4); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) s.tube([[c + a * r * .7, mid + b * r * .7, 0], [c + a * step / 2, mid + b * .32, 0]], .012, IRON, 4); }
-    });
-  }
+/** one straight run of it in the drawer's own frame: along x from there to there, its foot at zero; `ends`: whether a thick post closes it at either end */
+export function fence(s: Shape, from: number, to: number, paint: Ring['paint'], ends: readonly [boolean, boolean] = [true, true]): void {
+  const IRON: Paint = { scan: 'metal-flaking', tint: paint, wet: .4, grime: .8 }, WORN: Paint = { scan: 'metal-flaking', tint: [paint[0] * .5 + .2, paint[1] * .5 + .16, paint[2] * .5 + .12], metal: .5, wet: .7, grime: .4 }, KERB: Paint = { scan: 'concrete-stained', tint: [.62, .56, .5], wet: .5, grime: .9 };
+  const n = Math.max(1, Math.round((to - from) / 1.3)), step = (to - from) / n;
+  s.box([from, -.02, -.11], [to, .09, .11], KERB, { bevel: .015 }); s.tube([[from, HIGH, 0], [to, HIGH, 0]], .036, WORN, 7, true); for (const h of [.22, .86]) s.box([from, h - .02, -.012], [to, h + .02, .012], IRON);
+  for (let i = 0; i <= n; i++) { const x = from + i * step, end = (i === 0 && ends[0]) || (i === n && ends[1]), w = end ? .055 : .028; s.box([x - w, .05, -w], [x + w, HIGH + (end ? .14 : -.02), w], IRON, { bevel: .008 }); if (end) s.box([x - .08, HIGH + .14, -.08], [x + .08, HIGH + .2, .08], WORN, { bevel: .02 }); }
+  // between two posts a ring held by four bars: the mark of the works
+  for (let i = 0; i < n; i++) { const c = from + (i + .5) * step, r = Math.min(.19, step * .3), mid = .54; s.tube(Array.from({ length: 13 }, (_, k): V3 => [c + Math.sin(k / 12 * 6.2832) * r, mid + Math.cos(k / 12 * 6.2832) * r, 0]), .014, IRON, 4); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) s.tube([[c + a * r * .7, mid + b * r * .7, 0], [c + a * step / 2, mid + b * .32, 0]], .012, IRON, 4); }
 }
+export function rail(s: Shape, ring: Ring): void { for (const { deg, from, to } of runs(ring)) s.at(on(deg, 0, ring.y), deg, () => fence(s, from, to, ring.paint, [from > -SIDE + .01, to < SIDE - .01])); }
+type XZ = readonly [x: number, z: number];
+/** the same rail from one point to another, somewhere else on the tower's bridges */
+export function fenceTo(s: Shape, [ax, az]: XZ, [bx, bz]: XZ, y: number, paint: Ring['paint'], ends?: readonly [boolean, boolean]): void { s.at([ax, y, az], Math.atan2(-(bz - az), bx - ax) / RAD, () => fence(s, 0, Math.hypot(bx - ax, bz - az), paint, ends)); }
+export const fenceSolid = ([ax, az]: XZ, [bx, bz]: XZ, y: number): Solid => { const t = Math.atan2(-(bz - az), bx - ax); return { tone: 'wall', x: (ax + bx) / 2, y: y + HIGH / 2, z: (az + bz) / 2, hx: Math.hypot(bx - ax, bz - az) / 2, hy: HIGH / 2, hz: .06, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) } }; };
 export const railSolids = (ring: Ring): Solid[] => runs(ring).map(({ deg, from, to }): Solid => { const [x, , z] = on(deg, (from + to) / 2, 0), t = deg * RAD; return { tone: 'wall', x, y: ring.y + HIGH / 2, z, hx: (to - from) / 2, hy: HIGH / 2, hz: .06, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) } }; });
