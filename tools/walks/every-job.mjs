@@ -21,7 +21,7 @@ async function errand(w, job, had) {
 const part = (nr, fights) => async (w) => {
   for (const s of LIST.filter((q) => q.nr === nr)) {
     const jobs = s.jobs.filter((j) => (j.kind === 'fight') === fights); if (!jobs.length) continue; w.say(`   ${s.street}`);
-    if (s.stop) await w.arrives(s.stop); else { const p = jobs[0].points?.[0]; if (p) await w.put(p, 0, 5000); }
+    /* (nobody travels while somebody is after him: he is set down in the square first) */ await w.put([1.2, 250.08, 87.6], w.NORTH, 1500); if (s.stop) await w.arrives(s.stop); else { const p = jobs[0].points?.[0]; if (p) await w.put(p, 0, 5000); }
     for (const job of jobs) {
       if (!job.points || job.in) { w.say(`   not tried here: ${job.id}`); continue; }
       const had = await done(w); await his(w, s.ground, job.id); let why = ''; const [x, y, z] = job.points[0]; await w.put([x, y + .05, z], 0, 1500);

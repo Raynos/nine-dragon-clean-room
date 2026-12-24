@@ -1,5 +1,4 @@
 // The last street under the tower by fingers on an upright phone: over the rock, through the gap in the board wall, up to the north end and back out. (By keys: engine-row-last.)
-export const opens = ['engine-row-last'];
 export const touch = true, save = 'after-mission-6', as = { level: 20, coins: 300 }, size = { width: 390, height: 844 };
 const STICK = [86, 640];
 /** by the thumb to a place; the lens turns as the other thumb would drag it. `leaves`: the thumb lets go as soon as this is so */

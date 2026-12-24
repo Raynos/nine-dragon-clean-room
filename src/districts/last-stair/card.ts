@@ -3,7 +3,6 @@
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
 import stair from './covers.json';
-import states from './states.json';
 import { BRIDGE, GAP, HANGS, ROW, SHELF } from './where';
 
 const spot = (x: number, y: number, z: number, degrees: number): Mark => ({ at: { x, y: y + .1, z }, facing: degrees * Math.PI / 180 });
@@ -22,7 +21,6 @@ export const card: Card = {
   ways: [{ at: { x: HANGS.x, y: HANGS.y, z: HANGS.z }, facing: HANGS.facing + Math.PI, wide: HANGS.wide, high: 2.6, over: 2.4, to: 'hanging-village' }, { at: { x: ROW.x, y: ROW.y, z: ROW.z }, facing: ROW.facing, wide: ROW.wide, high: 2.6, over: 5, to: 'engine-row' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(-193, SHELF, -161.5, 250), bridge: spot(-177.4, BRIDGE.y, -162.4, 200), shelf: spot(-204, SHELF, -168, 230), foot: spot(-211, SHELF, -180.5, 270), head: spot(-216.5, ROW.y, -185.4, 270) },
   // the board wall across the last street has a gap in it (shapes.ts)
-  after: { mission: states.open, card: {} },
   joins: [{ at: GAP_AT, to: 'engine-row-last' }],
   open: true, /* (the dungeon's door is 10 m on, and nobody waits for him here) */ stops: { shelf: 'Under the Last Roof' },
 };

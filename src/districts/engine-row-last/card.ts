@@ -7,13 +7,13 @@
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
 import { GAP } from '../last-stair/where';
-import { BENCH, MOUTH, ROAD } from './where';
+import { BENCH, ROAD } from './where';
 
 const RAD = Math.PI / 180, mark = (x: number, z: number, degrees: number): Mark => ({ at: { x, y: ROAD + .05, z }, facing: degrees * RAD });
 export const card: Card = {
-  id: 'engine-row-last', partOf: 'engine-row', number: 23, name: 'Engine Row',
+  id: 'engine-row-last', partOf: 'engine-row', number: 23, name: 'Engine Row', open: true,
   box: { min: { x: -201, y: 396, z: -200.4 }, max: { x: -181, y: 414, z: -158 } }, walk: [{ min: { x: -192, y: 398, z: -199.2 }, max: { x: -181.8, y: 414, z: -158.6 } }],
-  ways: [{ at: { x: MOUTH.x, y: ROAD, z: (MOUTH.north + MOUTH.south) / 2 }, facing: 90 * RAD, wide: MOUTH.south - MOUTH.north, high: 3, over: 5, to: 'gold-street' }],
+  // (between the third and the fourth door in the east the city's own stair tower goes down to the ledge at 325, a stone's throw from Gold Street: plain floors, which no way of a card leads over)
   // through the gap in the board wall, on to the rock
   joins: [{ at: { x: (GAP.x0 + GAP.x1) / 2, y: ROAD, z: GAP.z }, to: 'last-stair' }],
   // the city's six houses, which are drawn here anew

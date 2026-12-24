@@ -1,7 +1,7 @@
 // The last street as the street kit takes it (src/look/street/plan.ts): twelve house fronts, each with one door that is shut, and the rail where no house stands.
 import type { Front, StreetPlan } from '../../look/street/plan';
 import { lastStair } from '../last-stair/open';
-import { EDGE, FRONTS, HOUSES, NORTH, ROAD, SOUTH, WAY, WEST as WESTS, edgeAt, faceAt, frontAt, type House, type V2 } from './where';
+import { BEHIND, EDGE, FRONTS, HOUSES, NORTH, ROAD, SOUTH, WAY, WEST as WESTS, edgeAt, faceAt, frontAt, type House, type V2 } from './where';
 
 // (a house's doors and signs follow from the plan's seed and its own name. These are chosen so that no door is walled up or nailed shut, for people live behind
 // all twelve, and so that no market's neon hangs in a street where nothing is sold: hence `5a`)
@@ -18,6 +18,6 @@ export const PLAN: StreetPlan = {
   fronts: [
     ...HOUSES.map((h, i): Front => ({ id: `west ${NAMES[i]}`, left: [faceAt(h.south), h.south], right: [faceAt(h.north), h.north], foot: [ROAD, ROAD], top: h.top, deep: 7, ground: 'homes', corner: true, doors: door(`west ${NAMES[i]}`, h, h.south) })),
     ...FRONTS.map((h, i): Front => ({ id: `east ${i + 1}`, left: [frontAt(h.north), h.north], right: [frontAt(h.south), h.south], foot: [ROAD, ROAD], top: h.top, deep: 1, ground: 'homes', sides: false, doors: door(`east ${i + 1}`, h, h.north) })),
-    ...RAILS.map(([a, b], i) => rail(`gorge ${i + 1}`, a, b)), ...WEST.map(([a, b], i) => rail(`west edge ${i + 1}`, b, a)), rail('south', SOUTH[1], SOUTH[0]), rail('north', NORTH[0], NORTH[1]),
+    ...RAILS.map(([a, b], i) => rail(`gorge ${i + 1}`, a, b)), ...WEST.map(([a, b], i) => rail(`west edge ${i + 1}`, b, a)), rail('south', SOUTH[1], SOUTH[0]), rail('north', NORTH[0], NORTH[1]), rail('behind', BEHIND[0], BEHIND[1]),
   ],
 };

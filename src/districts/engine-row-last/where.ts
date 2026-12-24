@@ -5,7 +5,7 @@ export const ROAD = 400.08;
 /** the ledge's edge over the gorge, from north to south */
 export const EDGE: readonly V2[] = [[-184.65, -199.3], [-184.45, -195.6], [-183.9, -188.6], [-183.25, -181.5], [-182.7, -174.5], [-182.42, -167.5], [-182.15, -159]];
 /** its edge in the west where no house stands: beside the first house, and behind the last */
-export const WEST: readonly (readonly [V2, V2])[] = [[[-191.25, -198.55], [-190.85, -194.4]], [[-188.7, -165.9], [-188.4, -159]]], /** and across its end in the north: the ledge goes on there, plain and without a rail */ NORTH: readonly [V2, V2] = [[-191.3, -198.95], [-184.6, -199.2]], SOUTH: readonly [V2, V2] = [[-188.4, -159], [-182.15, -159]];
+export const WEST: readonly (readonly [V2, V2])[] = [[[-191.25, -198.55], [-190.85, -194.4]], [[-188.7, -165.9], [-188.4, -159]]], /** behind the narrow fronts, beside the stair tower's topmost flight: past it lies a strip of the ledge a step wide, with nothing before the drop */ BEHIND: readonly [V2, V2] = [[-184.2, -186.4], [-182.5, -186.4]], /** and across its end in the north: the ledge goes on there, plain and without a rail */ NORTH: readonly [V2, V2] = [[-191.3, -198.95], [-184.6, -199.2]], SOUTH: readonly [V2, V2] = [[-188.4, -159], [-182.15, -159]];
 const along = (line: readonly V2[], z: number): number => { const i = Math.max(1, line.findIndex((p) => p[1] >= z)), a = line[i - 1]!, b = line[i]!; return a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]); };
 /** the edge's x at that z */ export const edgeAt = (z: number): number => along(EDGE, z);
 /** the six houses' fronts, which are the city's: [north, south, roof], and their x from the first to the last */
