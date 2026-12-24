@@ -1,15 +1,17 @@
-// The voices there are, found by folder: story/voices/<quest>/<talk>.<line>.<take>.m4a. said.json holds what each one
+// The voices there are, found by folder: story/voices/<quest>/<talk>.<line>.<take>.m4a, with a said.json that holds what each one
 // says. Where the line has been written anew since, the old voice is left out: nobody hears words that are not on the box.
-import said from '../../story/voices/said.json';
+// Which takes a quest has is a file of its own (voices/<quest>.ts, written by tools/sound/pack.mjs), fetched when that quest first
+// wants to speak: the first download knows only the quests' names.
 import { OWN_ONLY } from '../sound/own';
 import { LINES, TALKS } from './book';
 import { isChoice, isLine, type Step } from './data';
 import { isSaid } from './lines';
 
-const files = import.meta.glob<string>('../../story/voices/*/*.m4a', { eager: true, import: 'default', query: '?url' });
+interface List { said: Readonly<Record<string, string>>; files: Readonly<Record<string, string>> }
+const lists = import.meta.glob<List>('./voices/*.ts', { import: 'default' });
 
-/** every caption, by the name of its voice */
-function captions(): Map<string, string> {
+/** every caption of a quest, by the name of its voice */
+function captions(quest: string): Map<string, string> {
   const all = new Map<string, string>();
   const walk = (talk: string, steps: readonly Step[]): void => {
     for (const s of steps) {
@@ -17,8 +19,8 @@ function captions(): Map<string, string> {
       if (isChoice(s)) for (const r of s.replies) { if (!r.deed && !r.silent) all.set(`${talk}.${s.choice}.${r.id}`, r.text); walk(talk, r.then ?? []); }
     }
   };
-  for (const t of Object.values(TALKS)) walk(t.id, t.steps);
-  for (const q of Object.values(LINES)) for (const scene of q.scenes) for (const l of scene.lines) if (isSaid(l)) all.set(`${q.quest}/${scene.id}.${l.id}`, l.text);
+  for (const t of Object.values(TALKS)) if (t.id.startsWith(`${quest}/`)) walk(t.id, t.steps);
+  for (const q of Object.values(LINES)) if (q.quest === quest) for (const scene of q.scenes) for (const l of scene.lines) if (isSaid(l)) all.set(`${q.quest}/${scene.id}.${l.id}`, l.text);
   return all;
 }
 
@@ -31,5 +33,16 @@ export function fresh(paths: Readonly<Record<string, string>>, words: Readonly<R
   }
   return out;
 }
-const takes = fresh(files, said, captions());
-export const takesOf = (voice: string): readonly string[] => (OWN_ONLY ? [] : takes.get(voice) ?? []);
+type Takes = ReadonlyMap<string, readonly string[]>;
+const known = new Map<string, Takes | Promise<Takes>>(), NONE: Takes = new Map();
+function takesIn(quest: string): Takes | Promise<Takes> {
+  const list = lists[`./voices/${quest}.ts`], had = known.get(quest); if (had) return had; if (OWN_ONLY || !list) return NONE;
+  // (a list that did not come is no fault: the words go on without a voice, and the next line asks again)
+  const comes = list().then((l) => { const takes = fresh(l.files, l.said, captions(quest)); known.set(quest, takes); return takes; }, () => { known.delete(quest); return NONE; });
+  known.set(quest, comes); return comes;
+}
+/** the takes of a voice, best first; at once when its quest has spoken before */
+export function takesOf(voice: string): readonly string[] | Promise<readonly string[]> {
+  const of = (t: Takes): readonly string[] => t.get(voice) ?? [], takes = takesIn(voice.slice(0, voice.indexOf('/')));
+  return takes instanceof Promise ? takes.then(of) : of(takes);
+}

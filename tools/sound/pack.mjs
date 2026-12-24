@@ -1,5 +1,5 @@
 // Levels the takes that are good, writes them small, and puts them where the game finds them.
-//   node tools/sound/pack.mjs voices  jobs.json lines/          story/voices/<quest>/<talk>.<line>.<take>.m4a and said.json
+//   node tools/sound/pack.mjs voices  jobs.json lines/          story/voices/<quest>/<talk>.<line>.<take>.m4a and its said.json
 //                                                              (--add: beside those that are there already; --most 2: so many takes of a line, or else 3)
 //   node tools/sound/pack.mjs auditions jobs.json lines/        src/sound/files/auditions/
 //   node tools/sound/pack.mjs effects effects/ [picks-m1]       src/sound/files/effects/<name>.<take>.m4a, cut as picks.json (or that one) says
@@ -7,7 +7,7 @@
 //   node tools/sound/pack.mjs loop    fight.3/ fight            src/sound/files/loops/<name>.<layer>.m4a and <name>.json
 // lines/ holds heard.json from hear.py: a take that was not heard word for word is left out. So is one named in bad.json.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { measure, write } from './audio.mjs';
 
@@ -28,17 +28,20 @@ function voice(from, to, hushed) {
   const start = Math.max(0, m.head - 0.04), end = Math.min(m.secs, m.secs - m.tail + 0.12);
   // (the compression itself can throw a peak over the top: whatever comes out above -1 dB is made again with a lower ceiling)
   for (let limit = 0.8; limit > 0.3; limit *= 0.85) {
-    write(from, to, `atrim=${start.toFixed(3)}:${end.toFixed(3)},asetpts=PTS-STARTPTS,highpass=f=70,volume=${gain.toFixed(2)}dB,alimiter=limit=${limit.toFixed(3)}:level=0:attack=2:release=60,afade=t=in:d=0.01,afade=t=out:st=${(end - start - 0.05).toFixed(3)}:d=0.05`);
+    write(from, to, `atrim=${start.toFixed(3)}:${end.toFixed(3)},asetpts=PTS-STARTPTS,highpass=f=70,volume=${gain.toFixed(2)}dB,alimiter=limit=${limit.toFixed(3)}:level=0:attack=2:release=60,afade=t=in:d=0.01,afade=t=out:st=${(end - start - 0.05).toFixed(3)}:d=0.05`, { kbps: 48 });
     if (peak(to) < -1) break;
   }
   return m;
 }
 
 if (what === 'voices' || what === 'auditions') {
-  const [jobs, lines] = rest, heard = json(join(lines, 'heard.json')), to = what === 'voices' ? join(HOME, 'story/voices/said.json') : join(FILES, 'auditions/said.json'), said = rest.includes('--add') ? json(to) : {}, left = [];
+  const [jobs, lines] = rest, heard = json(join(lines, 'heard.json')), left = [], all = json(jobs);
+  // (what each quest's voices say lies in its own folder, and a file in src/talk/voices lists its takes for the game)
+  const to = (id) => (what === 'voices' ? join(HOME, `story/voices/${id.split('/')[0]}/said.json`) : join(FILES, 'auditions/said.json')), books = new Map();
+  const book = (id) => { const at = to(id); if (!books.has(at)) books.set(at, rest.includes('--add') && existsSync(at) ? json(at) : {}); return books.get(at); };
   const bad = existsSync(join(lines, 'bad.json')) ? json(join(lines, 'bad.json')) : [];
   const most = rest.includes('--most') ? Number(rest[rest.indexOf('--most') + 1]) : 3; let n = 0;
-  for (const job of json(jobs)) {
+  for (const job of all) {
     if (job.id.includes('/') !== (what === 'voices')) continue;
     let take = 0;
     for (let t = 1; existsSync(join(lines, `${job.id}.${t}.wav`)); t++) {
@@ -48,10 +51,15 @@ if (what === 'voices' || what === 'auditions') {
       voice(join(lines, `${id}.wav`), join(what === 'voices' ? join(HOME, 'story/voices') : join(FILES, 'auditions'), `${job.id}.${++take}.m4a`), /^\[(?:quiet|soft|whisper)/.test(job.text));
       n++;
     }
-    if (take) said[job.id] = job.caption; else left.push(`${job.id}: no good take at all`);
+    // (an older take of this line says the old words, or is one too many)
+    if (take && what === 'voices') for (let k = take + 1; existsSync(join(HOME, 'story/voices', `${job.id}.${k}.m4a`)); k++) rmSync(join(HOME, 'story/voices', `${job.id}.${k}.m4a`));
+    if (take) book(job.id)[job.id] = job.caption; else left.push(`${job.id}: no good take at all`);
   }
-  save(to, said);
-  console.log(`${n} takes of ${Object.keys(said).length} lines written.${left.length ? `\nLeft out:\n  ${left.join('\n  ')}` : ''}`);
+  for (const [at, said] of books) {
+    save(at, said); const quest = at.split('/').at(-2);
+    if (what === 'voices') writeFileSync(join(HOME, `src/talk/voices/${quest}.ts`), `import said from '../../../story/voices/${quest}/said.json';\n\nexport default { said, files: import.meta.glob<string>('../../../story/voices/${quest}/*.m4a', { eager: true, import: 'default', query: '?url' }) };\n`);
+  }
+  console.log(`${n} takes written; ${[...books.values()].reduce((s, b) => s + Object.keys(b).length, 0)} lines in ${books.size} lists.${left.length ? `\nLeft out:\n  ${left.join('\n  ')}` : ''}`);
 } else if (what === 'effects') {
   const [folder, of = 'picks'] = rest, picks = json(join(import.meta.dirname, `${of}.json`));
   for (const [name, pick] of Object.entries(picks)) pick.takes.forEach((cut, i) => {

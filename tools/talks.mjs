@@ -13,14 +13,14 @@ const inside = (folder, end) => (existsSync(folder) ? readdirSync(folder, { recu
 const NAMED = /^([a-z0-9-]+\/[a-z0-9-]+\.[a-z0-9-]+(?:\.[a-z0-9-]+)?)\.\d+\.m4a$/;
 
 export function look(folder = HOME) {
-  const talks = join(folder, 'story/talks'), voices = join(folder, 'story/voices'), said = join(voices, 'said.json');
+  const talks = join(folder, 'story/talks'), voices = join(folder, 'story/voices');
   const files = inside(talks, '.json'), all = files.map((f) => json(join(talks, f)));
   // the game finds a voice by its name, so anything else in there would never be heard, and never be checked
-  const sounds = inside(voices, '').filter((f) => f !== 'said.json' && !f.endsWith('.DS_Store') && statSync(join(voices, f)).isFile());
+  const sounds = inside(voices, '').filter((f) => !/^[^/]+\/said\.json$/.test(f) && !f.endsWith('.DS_Store') && statSync(join(voices, f)).isFile());
   const clips = [...new Set(sounds.flatMap((f) => NAMED.exec(f)?.[1] ?? []))];
   const outside = join(folder, 'story/lines'), homes = inside(outside, '.json'), lines = homes.map((f) => json(join(outside, f)));
   const quests = join(folder, 'story/quests'), steps = inside(quests, '.json').map((f) => json(join(quests, f))).flatMap((q) => (q.steps ?? []).map((s) => `${q.id}/${s.id}`));
-  const found = check(all, json(join(folder, 'story/people.json')), clips, existsSync(said) ? json(said) : {}, lines, steps);
+  const found = check(all, json(join(folder, 'story/people.json')), clips, Object.assign({}, ...inside(voices, '/said.json').map((f) => json(join(voices, f)))), lines, steps);
   for (const f of sounds) if (!NAMED.test(f)) found.wrong.push(`story/voices/${f}: is not named <quest>/<talk>.<line>.<take>.m4a, so the game would never play it.`);
   homes.forEach((f, i) => { if (`${lines[i].quest}.json` !== f) found.wrong.push(`story/lines/${f}: its quest inside is "${lines[i].quest}". The two must be the same.`); });
   files.forEach((f, i) => { if (all[i].id !== f.replace(/\.json$/, '')) found.wrong.push(`story/talks/${f}: its name inside is "${all[i].id}". The two must be the same.`); });

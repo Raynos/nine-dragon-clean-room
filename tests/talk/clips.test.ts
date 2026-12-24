@@ -9,7 +9,14 @@ describe('the voices a talk may play', () => {
     const now = new Map([['m1/roof.fit', 'It won’t fit.'], ['m1/roof.old', 'New words.'], ['m1/roof.lost', 'Lost.']]);
     expect([...fresh(PATHS, { 'm1/roof.fit': 'It won’t fit.', 'm1/roof.old': 'Old words.' }, now)]).toEqual([['m1/roof.fit', ['one', 'two']]]);
   });
-  it('finds voices for the talks that are recorded', () => {
-    expect(voicesOf(TALKS['m1/both-hands']).filter((v) => takesOf(v).length).length).toBeGreaterThan(0);
+  it('finds voices for the talks that are recorded, and at once when that quest has spoken before', async () => {
+    const all = voicesOf(TALKS['m1/both-hands']);
+    expect((await Promise.all(all.map(takesOf))).filter((t) => t.length).length).toBeGreaterThan(0);
+    expect(takesOf(all[0]!)).toBeInstanceOf(Array);
+  });
+  it('has nothing, and no fault, for a quest that has no voices', async () => { expect(await takesOf('nobody/talk.line')).toEqual([]); });
+  it('has a list for every folder of voices', () => {
+    const names = (paths: Record<string, unknown>, at: RegExp): string[] => [...new Set(Object.keys(paths).flatMap((p) => at.exec(p)?.[1] ?? []))].sort();
+    expect(names(import.meta.glob('../../src/talk/voices/*.ts'), /voices\/(.+)\.ts$/)).toEqual(names(import.meta.glob('../../story/voices/*/*.m4a', { query: '?url' }), /voices\/([^/]+)\//));
   });
 });

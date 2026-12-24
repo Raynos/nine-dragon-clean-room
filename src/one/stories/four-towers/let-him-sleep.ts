@@ -174,7 +174,7 @@ const looksUp = (): Lens => { const eye = at(.06, -20.2, F.DOWN + .22), to = at(
 const looksIn = (upright: boolean) => (): Lens => { const eye = at(0, -17.98, F.DOWN + 1.66), to = at(0, -19.6, F.DOWN + 1.4); return { eye, look: { yaw: Math.atan2(eye.x - to.x, eye.z - to.z), pitch: Math.atan2(to.y - eye.y, Math.hypot(eye.x - to.x, eye.z - to.z)) }, fov: upright ? 72 : 52, near: .06 }; };
 /** The same shout again, from ever farther up, and duller (his take of it: as long as there is none, nothing is heard) */
 async function cries(t: Tools, far: number): Promise<void> {
-  const [take] = takesOf(CRY), e = take ? t.o.audio?.into('sfx') : null; if (!take || !e) return; const { ctx, to } = e, gain = ctx.createGain(), dull = ctx.createBiquadFilter(), source = ctx.createBufferSource(); gain.gain.value = .9 * (1 - far) ** 1.6; dull.type = 'lowpass'; dull.frequency.value = 5200 * (1 - far) + 380;
+  const [take] = await takesOf(CRY), e = take ? t.o.audio?.into('sfx') : null; if (!take || !e) return; const { ctx, to } = e, gain = ctx.createGain(), dull = ctx.createBiquadFilter(), source = ctx.createBufferSource(); gain.gain.value = .9 * (1 - far) ** 1.6; dull.type = 'lowpass'; dull.frequency.value = 5200 * (1 - far) + 380;
   source.buffer = await ctx.decodeAudioData(await (await fetch(take)).arrayBuffer()); source.connect(dull).connect(gain).connect(to); source.start();
 }
 /** Down in the goods lift. If he sleeps, she has put everything back as it was, and nobody stops them; and going down she counts up what they won't know */

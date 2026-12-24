@@ -13,17 +13,21 @@ export class Voices {
   private readonly takes = new Map<string, number>();
 
   /** `find`: where the takes of a voice are, best first. `out`: the speech bus of whoever mixes */
-  constructor(private readonly ctx: AudioContext, private readonly find: (voice: string) => readonly string[], private readonly out: AudioNode = ctx.destination) {}
+  constructor(private readonly ctx: AudioContext, private readonly find: (voice: string) => readonly string[] | Promise<readonly string[]>, private readonly out: AudioNode = ctx.destination) {}
 
   /** have them ready before they are wanted */
-  warm(voices: readonly string[]): void { for (const v of voices) for (const url of this.find(v)) void this.clip(url); }
+  warm(voices: readonly string[]): void { for (const v of voices) void this.warms(v); }
+  private async warms(voice: string): Promise<void> { for (const url of await this.find(voice)) void this.clip(url); }
 
   /** Says these, one after the other, over whatever was being said. How long it will take (s); 0 when there is no voice, or something else is said by now */
   async say(...voices: string[]): Promise<number> {
     this.stop();
     const turn = ++this.turn;
-    const urls = voices.map((v) => { const takes = this.find(v), n = this.takes.get(v) ?? 0; this.takes.set(v, n + 1); return takes[n % takes.length]; });
-    const clips = await Promise.all(urls.map((url) => (url ? this.clip(url) : null)));
+    const clips = await Promise.all(voices.map(async (v) => {
+      const n = this.takes.get(v) ?? 0; this.takes.set(v, n + 1);
+      const takes = await this.find(v), url = takes[n % takes.length];
+      return url ? this.clip(url) : null;
+    }));
     if (turn !== this.turn) return 0;
     const gain = this.ctx.createGain(), sources: AudioBufferSourceNode[] = [];
     gain.connect(this.out);

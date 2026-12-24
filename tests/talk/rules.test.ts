@@ -111,7 +111,7 @@ describe('a voice the game would never find', () => {
       for (const d of ['talks/m1', 'voices/m1']) mkdirSync(join(folder, 'story', d), { recursive: true });
       writeFileSync(join(folder, 'story/people.json'), JSON.stringify(people));
       writeFileSync(join(folder, 'story/talks/m1/roof.json'), JSON.stringify({ ...talk([say('fit')]), id: 'm1/roof' }));
-      writeFileSync(join(folder, 'story/voices/said.json'), JSON.stringify({ 'm1/roof.fit': 'It won’t fit.' }));
+      writeFileSync(join(folder, 'story/voices/m1/said.json'), JSON.stringify({ 'm1/roof.fit': 'It won’t fit.' }));
       writeFileSync(join(folder, 'story/voices', file), '');
       const done = spawnSync(process.execPath, [join(import.meta.dirname, '../../tools/talks.mjs'), '--in', folder], { encoding: 'utf8' });
       return done.status ? done.stderr : '';
