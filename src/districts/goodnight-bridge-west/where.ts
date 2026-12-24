@@ -43,8 +43,9 @@ export const LEVELS: readonly Level[] = [
 export const RUN = { xs: [-112.6, -119.6, -126.6, -133.6, -140.6], high: 3.62, qs: [-1.6, -1.2, -.8, -.4, 0, .4, .8, 1.2, 1.6] } as const;
 export const DRY = { xs: [-151, -154.4, -157.8, -161.2, -164.6], high: 4.15 } as const;
 /** the great wheel in the yard, that twists all strands at once, and its size */ export const WHEEL = { x: -145.9, q: 4.75, r: 1.18, axle: 1.42 } as const;
-/** drums as high as a man's hip: x, q, half their size, how far they are full, and the turn of those that stand on their rim (left out: they lie on a disc) */
-export const DRUMS: readonly (readonly [x: number, q: number, r: number, half: number, dye: number, turn?: number])[] = [[-140.2, 8.6, .74, .46, 0], [-141.9, 8.75, .6, .4, 2], [-147.6, 8.7, .66, .44, 1, 20], [-170.3, -8.5, .9, .55, 1], [-172.4, -8.7, .7, .45, 3, -35], [-170.2, 8.6, .82, .5, 2], [-111.2, -4.6, .7, .45, 0, 90]];
+/** drums as high as a man's hip: x, q, half their size, how far they are full, and the turn of those that stand on their rim (left out: they lie on a disc). Close to the railing and to
+ *  one another: in the slot behind them somebody who had hopped over was shut in */
+export const DRUMS: readonly (readonly [x: number, q: number, r: number, half: number, dye: number, turn?: number])[] = [[-139.46, 9.2, .74, .46, 0], [-140.63, 9.32, .6, .4, 2], [-148.03, 9.23, .66, .44, 1, 20], [-169.66, -9.07, .9, .55, 1], [-171.2, -9.13, .7, .45, 3, -35], [-169.6, 9.13, .82, .5, 2], [-111.2, -4.6, .7, .45, 0, 90]];
 /** the bench in the yard where hooks and harness are sold and mended */ export const BENCH = { x: -141.5, q: 4.6 } as const;
 /** the derrick at the deck's end: its foot, and where its line goes down */ export const DERRICK = { x: -175.9, q: 6.4, high: 4.6, out: -179.6 } as const;
 export const deck = (x: number, q: number, up = 0): V3 => [x, DECK + up, MID + q];
