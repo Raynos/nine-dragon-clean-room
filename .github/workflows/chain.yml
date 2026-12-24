@@ -1,0 +1,231 @@
+# The whole main quest from end to end, as one player plays it: a new player at the public address, mission after mission, each on a machine of its own and each from the save the one
+# before it left, never from a made one. It goes as far as missions are open, and stops where one doesn't come to its end. The endings part after mission 19: three times mission 20.
+#   gh workflow run chain.yml                                     from the beginning, in the public game
+#   gh workflow run chain.yml -f from=m4 -f run=51509999999       from mission 4 on, with the save that run left after mission 3
+#   gh workflow run chain.yml -f commit=<full number>             in a build of that commit, the shut missions too
+name: Chain
+run-name: Chain from ${{ inputs.from }}${{ inputs.commit && format(', {0}', inputs.commit) || ', the public game' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: The mission to begin with
+        default: m1
+      to:
+        description: The last one to play
+        default: m20
+      run:
+        description: The run whose save he begins with. Needed for every mission but the first
+        default: ''
+      commit:
+        description: Plays a build of this commit, the shut missions too, and not the public game
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+
+jobs:
+  m1:
+    if: inputs.from == 'm1'
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m1
+      commit: ${{ inputs.commit }}
+  m2:
+    needs: m1
+    if: ${{ !cancelled() && (inputs.from == 'm2' || (needs.m1.outputs.over == 'yes' && inputs.to != 'm1')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m2
+      before: m1
+      run: ${{ inputs.from == 'm2' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m3:
+    needs: m2
+    if: ${{ !cancelled() && (inputs.from == 'm3' || (needs.m2.outputs.over == 'yes' && inputs.to != 'm2')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m3
+      before: m2
+      run: ${{ inputs.from == 'm3' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m4:
+    needs: m3
+    if: ${{ !cancelled() && (inputs.from == 'm4' || (needs.m3.outputs.over == 'yes' && inputs.to != 'm3')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m4
+      before: m3
+      run: ${{ inputs.from == 'm4' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m5:
+    needs: m4
+    if: ${{ !cancelled() && (inputs.from == 'm5' || (needs.m4.outputs.over == 'yes' && inputs.to != 'm4')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m5
+      before: m4
+      run: ${{ inputs.from == 'm5' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m6:
+    needs: m5
+    if: ${{ !cancelled() && (inputs.from == 'm6' || (needs.m5.outputs.over == 'yes' && inputs.to != 'm5')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m6
+      before: m5
+      run: ${{ inputs.from == 'm6' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m7:
+    needs: m6
+    if: ${{ !cancelled() && (inputs.from == 'm7' || (needs.m6.outputs.over == 'yes' && inputs.to != 'm6')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m7
+      before: m6
+      run: ${{ inputs.from == 'm7' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m8:
+    needs: m7
+    if: ${{ !cancelled() && (inputs.from == 'm8' || (needs.m7.outputs.over == 'yes' && inputs.to != 'm7')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m8
+      before: m7
+      run: ${{ inputs.from == 'm8' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m9:
+    needs: m8
+    if: ${{ !cancelled() && (inputs.from == 'm9' || (needs.m8.outputs.over == 'yes' && inputs.to != 'm8')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m9
+      before: m8
+      run: ${{ inputs.from == 'm9' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m10:
+    needs: m9
+    if: ${{ !cancelled() && (inputs.from == 'm10' || (needs.m9.outputs.over == 'yes' && inputs.to != 'm9')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m10
+      before: m9
+      run: ${{ inputs.from == 'm10' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m11:
+    needs: m10
+    if: ${{ !cancelled() && (inputs.from == 'm11' || (needs.m10.outputs.over == 'yes' && inputs.to != 'm10')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m11
+      before: m10
+      run: ${{ inputs.from == 'm11' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m12:
+    needs: m11
+    if: ${{ !cancelled() && (inputs.from == 'm12' || (needs.m11.outputs.over == 'yes' && inputs.to != 'm11')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m12
+      before: m11
+      run: ${{ inputs.from == 'm12' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m13:
+    needs: m12
+    if: ${{ !cancelled() && (inputs.from == 'm13' || (needs.m12.outputs.over == 'yes' && inputs.to != 'm12')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m13
+      before: m12
+      run: ${{ inputs.from == 'm13' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m14:
+    needs: m13
+    if: ${{ !cancelled() && (inputs.from == 'm14' || (needs.m13.outputs.over == 'yes' && inputs.to != 'm13')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m14
+      before: m13
+      run: ${{ inputs.from == 'm14' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m15:
+    needs: m14
+    if: ${{ !cancelled() && (inputs.from == 'm15' || (needs.m14.outputs.over == 'yes' && inputs.to != 'm14')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m15
+      before: m14
+      run: ${{ inputs.from == 'm15' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m16:
+    needs: m15
+    if: ${{ !cancelled() && (inputs.from == 'm16' || (needs.m15.outputs.over == 'yes' && inputs.to != 'm15')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m16
+      before: m15
+      run: ${{ inputs.from == 'm16' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m17:
+    needs: m16
+    if: ${{ !cancelled() && (inputs.from == 'm17' || (needs.m16.outputs.over == 'yes' && inputs.to != 'm16')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m17
+      before: m16
+      run: ${{ inputs.from == 'm17' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m18:
+    needs: m17
+    if: ${{ !cancelled() && (inputs.from == 'm18' || (needs.m17.outputs.over == 'yes' && inputs.to != 'm17')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m18
+      before: m17
+      run: ${{ inputs.from == 'm18' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m19:
+    needs: m18
+    if: ${{ !cancelled() && (inputs.from == 'm19' || (needs.m18.outputs.over == 'yes' && inputs.to != 'm18')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m19
+      before: m18
+      run: ${{ inputs.from == 'm19' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m20-cut:
+    needs: m19
+    if: ${{ !cancelled() && (inputs.from == 'm20' || (needs.m19.outputs.over == 'yes' && inputs.to != 'm19')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m20
+      name: m20-cut
+      way: cut
+      before: m19
+      run: ${{ inputs.from == 'm20' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m20-turn:
+    needs: m19
+    if: ${{ !cancelled() && (inputs.from == 'm20' || (needs.m19.outputs.over == 'yes' && inputs.to != 'm19')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m20
+      name: m20-turn
+      way: turn
+      before: m19
+      run: ${{ inputs.from == 'm20' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}
+  m20-hand:
+    needs: m19
+    if: ${{ !cancelled() && (inputs.from == 'm20' || (needs.m19.outputs.over == 'yes' && inputs.to != 'm19')) }}
+    uses: ./.github/workflows/chain-piece.yml
+    with:
+      mission: m20
+      name: m20-hand
+      way: hand
+      before: m19
+      run: ${{ inputs.from == 'm20' && inputs.run || '' }}
+      commit: ${{ inputs.commit }}

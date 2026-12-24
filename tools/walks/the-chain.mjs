@@ -1,0 +1,87 @@
+// The whole main quest, one mission after the other, each from the save the one before it LEFT: .github/workflows/chain.yml plays it, one machine per mission.
+// Nothing is made or moved by script: a new player presses Play on the front page, and from then on he goes where the arrow points, fights whoever comes at him,
+// presses what is offered there, and each mission's own hands (tests/one/m<N>-keys.ts) play its beats. So every way from one mission to the next is really walked.
+//
+//   node tools/chain/hands.mjs m3 <folder of the game> <folder for the hands>
+//   HANDS_DIR=<that folder> LEAVES=<folder> node tools/walk.mjs the-chain https://raynos.github.io/nine-dragon-clean-room m3
+//
+// He begins with tools/saves/left.json if it is there: the file `left.json` that the piece before wrote into LEAVES. Without it he is new. It is written only when the mission is over.
+// WAY=cut|turn|hand is his choice in mission 20. By script are only: the lens is turned to where he goes (as a mouse would), and a journey by the map's stops.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { BUILT, HANDS_OF } from '../chain/missions.mjs';
+
+const ID = process.env.MISSION ?? process.argv.find((x) => /^m\d+$/.test(x)) ?? 'm1', LEFT = join(import.meta.dirname, '../saves/left.json'), had = existsSync(LEFT) ? JSON.parse(readFileSync(LEFT, 'utf8')) : null, { HANDS_DIR, LEAVES, WAY } = process.env;
+export const save = had ? 'left' : undefined, url = process.env.COMMIT ? '?stories=all' : '';
+/** hands that ask the running game's own modules come with a build of the same commit; the others lie beside the public game and are fetched into it */
+export const brings = process.env.COMMIT || BUILT.includes(ID) ? [HANDS_OF[ID][0]] : [];
+
+/** (in the page) how it is with him and with the mission */
+const IS = (m) => {
+  const o = window.one, g = o?.game, q = o?.visit?.quests; if (!g?.hero || !q) return null; const p = o.playing, f = g.fight, h = g.hero.pos, main = o.mmo.quests.filter((x) => x.kind === 'main'), goal = main.find((x) => x.at) ?? null;
+  if (goal && o.mmo.followed !== goal.id) o.mmo.followed = goal.id; const r = goal && o.mmo.road(goal.at), xyz = (a) => a && { x: a.x, y: a.y, z: a.z }, use = p?.use?.();
+  const panes = [...document.querySelectorAll('.mmo-pane, [role=dialog], dialog[open]')].filter((e) => e.getClientRects().length);
+  return { x: h.x, y: h.y, z: h.z, st: g.hero.st, done: q.done(m), on: !!q.on(m), step: q.step(m)?.id ?? null, beat: o.visit.file.mine.live.get('beat')?.at[m] ?? null, roams: !!p?.roams, hands: p?.hands ?? 'all', talks: !!o.words?.talking, asks: !!document.querySelector('.asks .talk-reply'), veiled: !!o.veiled,
+    black: p?.black ?? null, down: f.fighter.down || !f.fighter.alive || !!g.hero.dead, hp: Math.round((100 * f.fighter.hp) / f.fighter.maxHp), fights: !!f.fighting, after: f.foes.filter((x) => x.alive && x.awake && !x.yielded && !x.gone && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < 25 && Math.abs(x.pos.y - h.y) < 4).length,
+    use: use?.word ?? null, prompt: p?.prompt ? { press: p.prompt.press, text: p.prompt.text ?? '', hold: p.prompt.hold ?? 0 } : null, pane: panes.length ? (panes[0].querySelector('strong, h1, h2')?.textContent ?? 'a window').trim().slice(0, 40) : null, paused: document.body.classList.contains('paused'),
+    goal: goal && { id: goal.id, name: goal.name, says: goal.lines?.[0]?.text ?? '', at: xyz(goal.at), to: xyz(r?.at ?? goal.at), road: !!r, long: r ? Math.round(r.long) : null, by: r?.name ?? '' }, mains: main.map((x) => `${x.id}: ${x.lines?.[0]?.text ?? ''}`), area: o.mmo.area?.name ?? '' };
+};
+/** (in the page) all he owns and has done, to be compared where the next piece begins */
+const HAS = () => { const { visit, mmo } = window.one, { person } = visit.earner, h = window.one.game.hero.pos; return { level: person.level, xp: person.xp, coins: person.coins, bag: mmo.bag.map((x) => x.name).sort(), worn: Object.fromEntries(Object.entries(mmo.worn).map(([k, v]) => [k, `${v.name} ${v.level}`])), parts: mmo.parts, over: visit.quests.save.over.map((x) => x.id).sort(), at: [h.x, h.y, h.z].map((v) => +v.toFixed(1)) }; };
+const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), text = (s) => (s ? `${s.x.toFixed(1)}, ${s.y.toFixed(1)}, ${s.z.toFixed(1)} ${s.st}, health ${s.hp} %, ${s.area}${s.roams ? '' : ', something is played'}${s.beat ? `, beat ${s.beat}` : ''}${s.step ? `, step ${s.step}` : ''}${s.after ? `, ${s.after} after him` : ''}${s.use ? ` [${s.use}]` : ''}${s.prompt ? ` {${s.prompt.press} ${s.prompt.text}}` : ''}` : 'no game');
+const reads = (w, what, arg) => w.p.evaluate(what, arg).catch(() => null);
+
+/** the address of this mission's hands in the page */
+async function handsIn(w) {
+  const [path, name] = HANDS_OF[ID]; if (w.brings[path]) return [w.brings[path], name];
+  await w.p.context().route('**/walk-hands/*', (way) => { const at = join(HANDS_DIR, new URL(way.request().url()).pathname.split('/').at(-1)); return existsSync(at) ? way.fulfill({ status: 200, contentType: extname(at) === '.js' ? 'text/javascript' : 'application/octet-stream', body: readFileSync(at) }) : way.fulfill({ status: 404, body: '' }); });
+  return [`${new URL(w.p.url()).origin}/walk-hands/walk-0.js`, name];
+}
+
+const page = ['the page', 240, async (w) => {
+  if (!(await w.open())) return; if (ID === 'm20' && WAY) await w.p.evaluate((x) => { sessionStorage.setItem('m20 way', x); }, WAY); await w.wait(3000); const is = await reads(w, HAS); w.say('   he has', JSON.stringify(is));
+  if (!had) { w.check('nobody has played here before: he is new', is && !is.over.length && is.level === 1, JSON.stringify(is)); return; }
+  const { is: was } = had; for (const k of ['level', 'xp', 'coins', 'bag', 'worn', 'parts', 'over']) w.check(`his ${k} ${k === 'over' ? '(what he has done) ' : ''}came with him`, JSON.stringify(is?.[k]) === JSON.stringify(was[k]), JSON.stringify(is?.[k]) === JSON.stringify(was[k]) ? '' : `he left with ${JSON.stringify(was[k])}, and now it is ${JSON.stringify(is?.[k])}`);
+  w.check('he stands where he left', is && Math.hypot(...is.at.map((v, i) => v - was.at[i])) < 3, `left at ${was.at}, now ${is?.at}`);
+}];
+
+/** s without anything new until he gives up: he has gone nowhere, no beat and no step has come */
+const STUCK = 75, /** m from the arrow's point, where he presses what is offered */ REACH = 3.2;
+const plays = [ID, 3000, async (w) => {
+  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0; const begun = Date.now();
+  const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
+  const news = () => { still = Date.now(); };
+  while (w.left() > 30) {
+    const s = await reads(w, IS, ID); if (!s) { await w.wait(500); if (Date.now() - still > 120_000) { w.check('the game stays there', false, 'no game for 120 s'); return; } continue; } if (s.done) break;
+    const deed = `${s.on} ${s.step} ${s.beat} ${s.roams}`; if (deed !== deeds) { deeds = deed; news(); w.say(`   ${s.on ? '' : 'not begun yet, '}${text(s)}`); } if (!was || Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z) > 2.5) { was = s; news(); }
+    if (s.down && !downs) { falls++; w.say(`   HE IS BEATEN, or has fallen: ${text(s)}`); } downs = s.down;
+    if (Date.now() - log > 20_000) { log = Date.now(); w.say(`      ${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off, arrow at ${s.goal.to.x.toFixed(1)} ${s.goal.to.y.toFixed(1)} ${s.goal.to.z.toFixed(1)}${s.goal.road ? `, ${s.goal.long} m on foot by ${s.goal.by || 'here'}` : ', no way on foot'}` : `none (${s.mains.join('; ') || 'no main quest in the log'})`}`); }
+    if (Date.now() - still > STUCK * 1000) { await stops(); w.check(`${ID} goes on`, false, `nothing new for ${STUCK} s: ${text(s)}; goal ${JSON.stringify(s.goal)}; on the screen: ${(await w.words(500))}`); return; }
+    if (s.pane && s.roams) { w.say(`   the window "${s.pane}" is open: he shuts it`); await w.key('Escape'); await w.wait(700); continue; }
+    // a beat: the mission's own hands
+    if (!s.roams) { if (s.beat || s.on) { await starts(); const t = await reads(w, () => window.him?.told()); if (t?.broke) { w.check(`the hands of ${ID} can play`, false, t.broke); return; } /* (a film moves nobody, and he waits for it) */ if (s.hands === 'none' && off++ < 400) news(); if (t?.phase !== 'on' && s.talks) await w.key('KeyE'); } else if (s.asks) await w.key('Digit1', 1800); else if (s.talks) await w.key('KeyE'); await w.wait(500); continue; }
+    off = 0; await stops(); if (s.veiled || s.down || s.black) { await w.wait(500); continue; }
+    if (s.asks) { await w.key('Digit1', 1800); await w.wait(500); continue; } if (s.talks) { await w.key('Enter'); await w.wait(700); news(); continue; }
+    if (s.after && s.fights) { const r = await w.e.fight(60, () => false); w.say(`   a fight: ${JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, low: r.low, max: r.max, by: r.by })}`); if (r.blows) news(); continue; }
+    if (!s.goal) { await w.wait(500); continue; } if (s.area !== been) { been = s.area; w.say(`   he comes to ${been || 'nowhere'}: ${s.goal.long ?? '?'} m on foot by ${s.goal.by || 'here'}`); }
+    const { to, by } = s.goal, near = Math.min(far(s, to), far(s, s.goal.at)), level = Math.min(Math.abs(s.y - to.y), Math.abs(s.y - s.goal.at.y)) < 3;
+    if (by === 'a travel stop' && far(s, to) < 3) {
+      const id = await reads(w, (g) => { const c = window.one.mmo.city, best = c.stops.filter((x) => !x.here).sort((a, b) => Math.hypot(a.at.x - g.x, a.at.z - g.z) - Math.hypot(b.at.x - g.x, b.at.z - g.z))[0]; if (best && !c.not) c.go?.(best.id); return best?.id ?? null; }, s.goal.at); w.say(`   nobody can walk there: by the map he travels to ${id}`); await w.wait(6000); continue;
+    }
+    // what is offered where the arrow points
+    if (near < REACH && level && (s.use || s.prompt?.hold || s.prompt?.press)) {
+      const word = s.use ?? s.prompt.text; if (word !== pressed.word) pressed = { word, at: -1e9, n: 0 };
+      if (Date.now() - pressed.at > 4000 && pressed.n < 6) { pressed.at = Date.now(); pressed.n++; w.say(`   he presses "${word}" at ${text(s)}`); if (s.prompt?.hold) { await w.p.keyboard.down('KeyE'); await w.wait(s.prompt.hold * 1000 + 400); await w.p.keyboard.up('KeyE'); } else await w.key({ jump: 'Space', grapple: 'KeyQ', attack: 'KeyC' }[s.use ? '' : s.prompt.press] ?? 'KeyE'); await w.wait(1500); continue; }
+    }
+    if (far(s, to) < 0.5) { await w.wait(400); continue; }
+    await w.e.walk(to.x, to.z, 0.35, 5, { flat: Date.now() - still < 12_000, run: true, until: async () => { const n = await reads(w, IS, ID); return !n || !n.roams || n.talks || n.down || (n.after && n.fights) || !n.goal || Math.hypot(n.goal.to.x - to.x, n.goal.to.y - to.y, n.goal.to.z - to.z) > 0.6 || (n.use && n.use !== pressed.word && Math.min(far(n, n.goal.to), far(n, n.goal.at)) < REACH - 0.7); } });
+  }
+  await stops(); const s = await reads(w, IS, ID); if (!w.check(`${ID} is over`, !!s?.done, `${((Date.now() - begun) / 1000).toFixed(0)} s, beaten ${falls} times; ${text(s)}`)) return;
+  // the film after it, and a word or two: then he is free
+  for (const end = Date.now() + 90_000; Date.now() < end;) { const q = await reads(w, IS, ID); if (q?.roams && !q.talks && !q.veiled && !q.black && !q.down) break; if (q?.asks) await w.key('Digit1', 1800); else if (q?.talks) await w.key('KeyE'); await w.wait(500); }
+  const n = await reads(w, IS, ID); w.check('and he is free', !!n?.roams, text(n)); w.check('the next goal is named', !!n?.mains.length, n?.mains.join('; ') || 'nothing'); await w.wait(5000);
+  const is = await reads(w, HAS); w.say('   he leaves with', JSON.stringify(is)); if (!LEAVES || !is) return;
+  await w.p.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await w.wait(600); const { origins } = await w.p.context().storageState(), kept = Object.fromEntries((origins[0]?.localStorage ?? []).map((x) => [x.name, x.value])); if (!w.check('there is a save to go on from', Object.keys(kept).length > 0)) return;
+  mkdirSync(LEAVES, { recursive: true }); writeFileSync(join(LEAVES, 'left.json'), JSON.stringify({ row: 'Continue', after: ID, is, kept })); w.say(`   the save after ${ID} is kept, ${Object.keys(kept).length} entries`);
+}];
+export default [page, plays];

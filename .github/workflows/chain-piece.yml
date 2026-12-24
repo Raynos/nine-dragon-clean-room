@@ -1,0 +1,111 @@
+# One mission of the main quest from end to end (chain.yml), from the save the mission before it left. It hands on the save this one leaves, if the mission came to its end.
+name: Chain piece
+
+on:
+  workflow_call:
+    inputs:
+      mission: { type: string, required: true }
+      before: { type: string, default: '', description: The mission whose save he begins with; none is a new player }
+      name: { type: string, default: '', description: 'What its save is called, if not by the mission' }
+      run: { type: string, default: '', description: 'The run that save lies in, if it is not this one' }
+      commit: { type: string, default: '' }
+      way: { type: string, default: '', description: 'cut, turn or hand: his choice in mission 20' }
+    outputs:
+      over:
+        description: yes, if the mission came to its end and its save is there
+        value: ${{ jobs.play.outputs.over }}
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    outputs:
+      over: ${{ steps.play.outputs.over }}
+    env:
+      MISSION: ${{ inputs.mission }}
+      COMMIT: ${{ inputs.commit }}
+      WAY: ${{ inputs.way }}
+      GH_TOKEN: ${{ github.token }}
+      PLAYWRIGHT_PATH: ${{ github.workspace }}/pw/node_modules/playwright-core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+          sparse-checkout: tools
+      # Which commit is public just now: the newest one whose publishing has ended well. The hands are made from the same one.
+      - id: live
+        name: The commit he plays
+        run: |
+          sha="$COMMIT"
+          if [ -z "$sha" ]; then
+            for d in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=10" --jq '.[] | "\(.id):\(.sha)"'); do
+              if [ "$(gh api "repos/$GITHUB_REPOSITORY/deployments/${d%%:*}/statuses" --jq '.[0].state')" = success ]; then sha="${d##*:}"; break; fi
+            done
+          fi
+          echo "$MISSION in $sha"; [ -n "$sha" ]; echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          path: game
+          ref: ${{ steps.live.outputs.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: how
+        name: Is it open, and how is it played
+        run: node tool/tools/chain/how.mjs "$MISSION" game >> "$GITHUB_OUTPUT"
+      - if: steps.how.outputs.open == 'yes'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - if: steps.how.outputs.open == 'yes'
+        run: npm install --silent --prefix "$GITHUB_WORKSPACE/pw" playwright-core@1.66.1
+      - if: steps.how.outputs.open == 'yes'
+        run: pnpm install --frozen-lockfile
+        working-directory: game
+      - if: steps.how.outputs.open == 'yes' && steps.how.outputs.built == ''
+        name: His hands
+        run: node tool/tools/chain/hands.mjs "$MISSION" game "$GITHUB_WORKSPACE/hands"
+      - if: steps.how.outputs.open == 'yes' && steps.how.outputs.built == 'yes'
+        name: The same commit, built with his hands in it
+        run: |
+          node ../tool/tools/walk.mjs --prepare the-chain .
+          npx vite build --config vite.walk.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn
+          node tools/films.mjs "$GITHUB_WORKSPACE/site/next/films"
+          cd "$GITHUB_WORKSPACE"
+          node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; import { atTheRoot } from './game/tools/front-door.ts'; writeFileSync('site/index.html', atTheRoot(readFileSync('site/next/one/index.html', 'utf8')).html)"
+        working-directory: game
+      - if: steps.how.outputs.open == 'yes' && inputs.before != ''
+        name: The save the mission before it left
+        uses: actions/download-artifact@v4
+        with:
+          name: save-${{ inputs.before }}
+          path: tool/tools/saves
+          run-id: ${{ inputs.run || github.run_id }}
+          github-token: ${{ github.token }}
+      # Twice at most, from the same save: a slip of the player's own hands is no fault of the game. Both are in the log
+      - if: steps.how.outputs.open == 'yes'
+        id: play
+        name: The mission
+        run: |
+          for n in 1 2; do
+            echo "TRY $n of $MISSION, in ${{ steps.live.outputs.sha }}"
+            node tool/tools/walk.mjs the-chain "$WHERE" "$MISSION" && right=yes || right=
+            if [ -e leaves/left.json ]; then echo "over=yes" >> "$GITHUB_OUTPUT"; break; fi
+          done
+          [ -n "$right" ]
+        env:
+          WHERE: ${{ steps.how.outputs.built == 'yes' && 'site' || 'https://raynos.github.io/nine-dragon-clean-room' }}
+          HANDS_DIR: ${{ github.workspace }}/hands
+          LEAVES: ${{ github.workspace }}/leaves
+          MADE_MOST: 700
+      - if: always() && steps.play.outputs.over == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: save-${{ inputs.name || inputs.mission }}
+          path: leaves/left.json
+          retention-days: 14
