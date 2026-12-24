@@ -7,7 +7,7 @@ import { FOOT, HEAD, HIGH, LOW, SILL, TERRACE } from './where';
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: HIGH + .05, z }, facing: facing * Math.PI / 180 });
 const { x0, x1, z0, z1 } = TERRACE;
 export const card: Card = {
-  id: 'kite-lift', partOf: 'kite-roofs', number: 18, name: 'Kite Roofs', stops: {},
+  id: 'kite-lift', partOf: 'kite-roofs', number: 18, name: 'Kite Roofs', open: true, stops: {},
   box: { min: { x: 163, y: LOW - 2, z: -98.2 }, max: { x: 186.2, y: HIGH + 7, z: 40.4 } },
   // (only the terrace: at the road's railing he is on Station Road)
   floor: [[x0, z0], [x1, z0], [x1, HEAD.z + 2], [x0, HEAD.z + 2]],
