@@ -16,9 +16,9 @@ interface Page { game: Bare & { line: string | null }; playing: Playing | null; 
 export interface Told { beat: string; phase: string; over: boolean; at: string; hp: number; foes: number; tries: Record<string, number>; took: Record<string, number>; keys: number; broke: string | null }
 
 /** From now on he plays, picture by picture. Gives back how to ask him, and how to make him stop */
-export function byKeys(who: Plays, where: Where = () => { const { run } = (window as unknown as { one: Page }).one; return { id: run.beat?.id ?? '', on: run.phase === 'on', over: run.over || run.phase === 'over' }; }): { told(): Told; stop(): void } {
+export function byKeys(who: Plays, where: Where = () => { const { run } = (window as unknown as { one: Page }).one; return { id: run.beat?.id ?? '', on: run.phase === 'on', over: run.over || run.phase === 'over' }; }, /** how a key goes down and up: on glass, a finger (by-fingers.ts) */ sends: (code: string, on: boolean) => void = (c, on) => { window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); }): { told(): Told; stop(): void } {
   const one = (): Page => (window as unknown as { one: Page }).one, down = new Set<string>(), had = new Map<string, number>(), since = new Map<string, number>(), tries: Record<string, number> = {}, took: Record<string, number> = {}; let n: Now | null = null, was: unknown = null, wasIn = '', talk = 0, keys = 0, t = 0, broke: string | null = null, going = true;
-  const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); keys++; };
+  const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); sends(c, on); keys++; };
   const free = (): void => { for (const c of [...down]) key(c, false); had.clear(); since.clear(); };
   /** his stick is said for where he looks; the keys go by where the lens looks, and that comes round after him */
   const flush = (h: Hand, look: Now['look']): void => {

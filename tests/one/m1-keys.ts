@@ -4,6 +4,7 @@ import type { Vec } from '../../src/core/hook';
 import { FLOOR, X } from '../../src/one/m1/line';
 import { APART } from '../../src/move/gap';
 import { byKeys, type Now, type Plays, type Where } from './by-keys';
+import { fingers } from './by-fingers';
 import { fights } from './m12-hands';
 
 const DT = 1 / 60, bots = new WeakMap<Now, () => void>(), aired = new WeakMap<Now, number>();
@@ -46,3 +47,5 @@ export const hands1: Plays = {
 };
 /** in the page */
 export const plays = () => byKeys(hands1, where);
+/** the same on a phone */
+export const touches = () => { const f = fingers(); return Object.assign(byKeys(hands1, where, f.sends), { missed: f.missed }); };
