@@ -1,8 +1,6 @@
 // The round hall under the main tower by keys: from First Station's travel stop through the wheels' nave and its new opening, down the passage, once round the market behind the pillars, under the
 // hole in the middle, and all the way back; the seat sellers and their work; the three hidden things; and the page opened again in there.
 export const save = 'after-mission-6', as = { level: 12, coins: 600 };
-// (its one word opens the card and the opening in the nave's wall)
-export const reads = [['src/districts/round-hall/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
 const NAVE = 7.2, Y = 4.14, RAD = Math.PI / 180, on = (deg, r) => [2 + Math.sin(deg * RAD) * r, 4 + Math.cos(deg * RAD) * r];
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x, y, z }; }), say = (q) => [q.x, q.y, q.z].map((v) => v.toFixed(1)).join(', ');
 export async function goes(w, what, way) {

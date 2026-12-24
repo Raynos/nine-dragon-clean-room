@@ -2,7 +2,6 @@
 // gate in the tower's wall to Riverside's street, and all the way back; what is hidden on the rim; and the page opened again up there.
 import { goes } from './round-hall.mjs';
 export const save = 'after-mission-6', as = { level: 12, coins: 600 };
-export const reads = [['src/districts/round-hall/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true'], ['src/districts/tower-lift/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
 const Y = 4.16, RIM = 64.14, STREET = 211.06, RAD = Math.PI / 180, LOOKS = -56, FOOT = [-4.2, 7.1], HEAD = [2 + Math.sin(LOOKS * RAD) * 26, 4 + Math.cos(LOOKS * RAD) * 26];
 const on = (deg, r) => [2 + Math.sin(deg * RAD) * r, 4 + Math.cos(deg * RAD) * r], p = (deg, r, y) => { const [x, z] = on(deg, r); return [x, y, z]; }, out = ([x, z], r, y, near = .5) => [x + Math.sin(LOOKS * RAD) * r, y, z + Math.cos(LOOKS * RAD) * r, near];
 const rides = async (w, y, what) => { const from = Date.now(), v = await w.until((q) => Math.abs(q.y - y) < .3, 70); await w.wait(1500); return w.check(what, Math.abs(v.y - y) < .4, `${w.text(v)}, ${((Date.now() - from) / 1000).toFixed(0)} s`); };
@@ -22,7 +21,7 @@ export default [
   ['riverside', 200, async (w) => {
     const PASSAGE = [p(-140.6, 52, RIM), [-37, 64, -36.2], [-41.4, 64, -33.2], [-45.4, 64, -32.9], [-51.4, 64, -32.8], [-54.5, 64, -31]], BACK = [...PASSAGE].reverse();
     await w.put(p(-138, 26, RIM + .1), 0, 3000); if (!(await goes(w, 'over the rim, out of the gate and by the passage to the river bank', [...OVER.slice(4), ...PASSAGE]))) return;
-    await goes(w, 'along the bank to the north and to the south', [[-52.9, 64, -45], [-54.5, 64, -31], [-52, 64, -14], [-54.5, 64, -31]]); await goes(w, 'back through the passage and the gate onto the rim', [...BACK, ...[...OVER.slice(3)].reverse()]);
+    await goes(w, 'along the bank to the north and to the south', [[-52.9, 64, -45], [-54.5, 64, -31], [-57.4, 64, -22], [-54.5, 64, -31]]); await goes(w, 'back through the passage and the gate onto the rim', [...BACK, ...[...OVER.slice(3)].reverse()]);
   }],
   ['home', 260, async (w) => { await w.put(p(-140.6, 52, RIM + .1), 0, 3000); await goes(w, 'back through the gate and down all the steps', [...[...OVER].reverse(), ...[...stairs].reverse(), ...[...HALL].reverse()]); }],
   ['finds', 60, async (w) => { await w.find(p(-141.6, 10.4, RIM + .05), 0, 'satchel at the stair\'s head'); await w.find(p(-145.2, 45.3, RIM + .05), -145 * RAD, 'bundle beside the gate'); }],
