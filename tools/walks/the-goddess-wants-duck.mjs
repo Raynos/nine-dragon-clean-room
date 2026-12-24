@@ -20,6 +20,8 @@ const jumps = async (w, x, z) => { await turns(w, x, z); await w.p.keyboard.down
 const climbs = async (w) => {
   for (let n = 0; n < 4; n++) {
     let y = (await w.is()).y; if (y > NET - 0.4) return true;
+    // (south of the houses: through the passage under them; on something half high: down from it)
+    const at = await w.is(); if (at.z > 150.8 && y < 254) { if (y > 251) { await steps(w, 1, 161, 0.6, 8); await w.wait(900); } await w.e.walk(1, 158.6, 0.5, 8, { flat: true }); await w.e.walk(1, 148.6, 0.6, 12, { flat: true }); y = (await w.is()).y; }
     if (y < 251) { await w.e.walk(-8.7, 148.4, 0.3, 14, { flat: true }); await jumps(w, -8.7, 150.4); y = (await w.is()).y; w.say(`   the first cage: y ${y.toFixed(2)}`); if (y < 252) continue; }
     if (y < 254) { await jumps(w, -6.3, 150.3); y = (await w.is()).y; w.say(`   the second cage: y ${y.toFixed(2)}`); if (y < 254) continue; }
     await jumps(w, -3.4, 147); y = (await w.is()).y; w.say(`   the net: y ${y.toFixed(2)}`);
@@ -30,7 +32,7 @@ const climbs = async (w) => {
 let there = false;
 const back = async (w, over = []) => {
   if (!there) { if (!(await w.arrives('dragon-gate/stop'))) return false; there = true; }
-  await w.p.evaluate(([id, more]) => { const v = window.one.visit, s = v.quests.save; s.over = s.over.filter((x) => x.id !== id); for (const m of more) if (!v.quests.done(m)) s.over.push({ id: m, how: 'done' }); s.flags = s.flags.filter((f) => !f.startsWith(id)); for (const k of Object.keys(s.chose)) if (k.startsWith(`${id}.`)) delete s.chose[k]; delete s.on[id]; delete s.past[id]; delete v.won.fallen['good-coat-seven']; }, [ID, over]);
+  await w.p.evaluate(([id, more]) => { const v = window.one.visit, s = v.quests.save; s.over = s.over.filter((x) => x.id !== id); for (const m of more) if (!v.quests.done(m)) s.over.push({ id: m, how: 'done' }); s.flags = s.flags.filter((f) => !f.startsWith(id)); for (const k of Object.keys(s.chose)) if (k.startsWith(`${id}.`)) delete s.chose[k]; delete s.on[id]; delete s.past[id]; delete v.won.fallen['good-coat-seven']; for (const [k, all] of Object.entries(v.won)) if (Array.isArray(all)) v.won[k] = all.filter((x) => x !== 'good-coat-seven'); }, [ID, over]);
   await w.put([-4.2, Y, 124.6], w.SOUTH, 2500); await w.p.evaluate(() => window.one.visit.keep()); return w.again(over.length ? 'too late' : 'before the temple');
 };
 /** he fights till the seven are down. Whoever falls through the net, or is beaten, climbs up again */
@@ -38,7 +40,7 @@ const fights = async (w, yes, most) => {
   let lost = 0, fell = 0; const end = w.left() - most;
   while (w.left() > Math.max(end, 60)) {
     const v = await now(w); if (yes(v)) return { v, lost, fell }; if (v.hp <= 0) { lost++; w.say(`   beaten, ${v.fell} of 7 down`); await until(w, (x) => x.hp > 0, 15); await w.wait(2500); continue; }
-    if (v.at[1] < NET - 1) { fell++; w.say(`   below at ${v.at}, up again, ${v.fell} of 7 down`); if (fell > 14) break; if (v.at[0] > -7 && v.at[1] < 251) await w.e.walk(-7.5, 147.6, 0.6, 12, { flat: true }); await climbs(w); continue; }
+    if (v.at[1] < NET - 1) { fell++; w.say(`   below at ${v.at}, up again, ${v.fell} of 7 down`); if (fell > 14) break; if (v.at[0] > -7 && v.at[1] < 251 && v.at[2] < 150.8) await w.e.walk(-7.5, 147.6, 0.6, 12, { flat: true }); await climbs(w); continue; }
     const r = await w.e.fight(8, (s) => s.y < NET - 1); w.say(`   ${JSON.stringify({ blows: r.blows, answers: r.answers, low: r.low })} ${said(await now(w))}`);
   }
   return { v: await now(w), lost, fell };
@@ -57,7 +59,7 @@ const plays = (noise, key, what) => async (w) => {
   }
   // two of them down: the page is closed and opened again, and those two stay down
   let f = await fights(w, (q) => q.fell >= 2 || q.step !== 'fight', 150); v = f.v; if (!w.check('the first two are beaten', v.fell >= 2, `beaten ${f.lost} times, fell ${f.fell} times, ${said(v)}`)) return;
-  const had = v.fell; await w.p.evaluate(() => window.one.visit.keep()); await w.again('in the middle of the fight'); v = await until(w, (q) => q.men > 0, 25); w.check('the page is opened again: whoever is beaten stays so, and the others come', v.step === 'fight' && v.fell >= had && v.men > 0, said(v));
+  const had = v.fell; await w.p.evaluate(() => window.one.visit.keep()); await w.open(); await w.wait(3000); v = await now(w); w.say(`   opened again: he stands at ${v.at}`); w.check('opened again in the net, he stands on firm ground near it', v.hp > 0 && Math.hypot(v.at[0] - 1, v.at[2] - 146) < 20, said(v)); await climbs(w); v = await until(w, (q) => q.men > 0, 25); w.check('the page is opened again: whoever is beaten stays so, and the others come', v.step === 'fight' && v.fell >= had && v.men > 0, said(v));
   f = await fights(w, (q) => q.step !== 'fight', 300); v = f.v; if (!w.check('all seven are beaten', v.step !== 'fight', `beaten ${f.lost} times, fell ${f.fell} times, ${said(v)}`)) return;
   // the talk begins beside him
   v = await until(w, (q) => q.talk, 4); if (!v.talk) { if (v.at[1] < NET - 1) await climbs(w); await steps(w, 5, 148.1, 0.4); v = await until(w, (q) => q.talk || q.use === 'Talk', 5); if (!v.talk) await w.key('KeyE'); }
