@@ -72,10 +72,10 @@ export class ApartView {
       if (h.type === 'dust') s?.play('step_wood', { pos: h.at, volume: 1.2, pitch: 0.4 });
       if (h.type === 'goes') { if (!h.piece.spec.sinks) this.breaks(h.piece); s?.play('boss_slam', { pos: h.at, volume: 0.5, pitch: 1.3 }); }
       if (h.type === 'lands') { for (let i = 0; i < 10; i++) this.cloud(h.at, h.piece.spec.box.hx, 1.6); s?.play('land_heavy', { pos: h.at, volume: 1.2, pitch: 0.6 }); this.jolt = Math.max(this.jolt, 0.35); }
-      if (h.type === 'leans') { s?.play('boss_slam', { volume: 1, pitch: 0.5 }); this.jolt = 1; }
+      if (h.type === 'leans') { s?.play('boss_slam', { volume: 0.9, pitch: 0.5 }); this.jolt = 1; }
       if (h.type === 'settles') { s?.play('land_heavy', { volume: 1, pitch: 0.5 }); this.jolt = 0.6; }
       if (h.type === 'groans') { s?.play('lift', { volume: 0.9, pitch: 0.4 }); this.jolt = 0.25; }
-      if (h.type === 'rumbles') { s?.play('boss_slam', { pos: h.at, volume: 1.3, pitch: 0.6 }); this.jolt = Math.max(this.jolt, 0.5); }
+      if (h.type === 'rumbles') { s?.play('boss_slam', { pos: h.at, volume: 0.75, pitch: 0.6 }); this.jolt = Math.max(this.jolt, 0.5); }
       if (h.type === 'thuds') s?.play('boss_slam', { pos: h.at, volume: 0.22, pitch: 0.4 });
       if (h.type === 'shears') { s?.play('block_fall', { volume: 1.2 }); this.jolt = 1; }
       if (h.type === 'slides') s?.play('cart', { pos: h.at, volume: 0.5, pitch: 0.8 });
