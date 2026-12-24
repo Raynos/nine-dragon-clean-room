@@ -119,6 +119,8 @@ async function played(w) {
       if (word !== pressed.word) pressed = { word, at: -1e9, n: 0 };
       if (Date.now() - pressed.at > 4000 && pressed.n < 6) { pressed.at = Date.now(); pressed.n++; w.say(`   he presses "${word}" at ${text(s)}`); if (s.prompt?.hold) { await w.p.keyboard.down('KeyE'); await w.wait(s.prompt.hold * 1000 + 400); await w.p.keyboard.up('KeyE'); } else await w.key({ jump: 'Space', grapple: 'KeyQ', attack: 'KeyC' }[s.use ? '' : s.prompt.press] ?? 'KeyE'); await w.wait(1500); continue; }
     }
+    // (at a corner he runs on through it: the arrow goes on only when he has been within 0.2 m of it or leaves it again. He stood 0.4 m before it and waited, and it for him: nine minutes in mission 15, 24 December 2026)
+    if (far(s, to) < 0.5 && far(to, s.goal.at) > 0.5) { const l = trail.findLast((q) => far(q, to) > 1) ?? s, d = far(l, to) || 1; await w.e.walk(to.x + (to.x - l.x) / d, to.z + (to.z - l.z) / d, 0.2, 1, { flat: true }); await w.wait(100); continue; }
     if (far(s, to) < 0.5) { await w.wait(400); continue; }
     // (the arrow goes on to the next corner a little before he is round this one. He ends the corner first, as anybody does who sees the stair: straight on he stood under it, 23 December 2026)
     if (!corner || corner.id !== s.goal.id || far(s, corner) < 0.7 || Math.abs(corner.y - s.y) > 1.5 || Date.now() - corner.t > 5000 || Math.hypot(corner.x - to.x, corner.y - to.y, corner.z - to.z) < 0.6) corner = { ...to, id: s.goal.id, t: Date.now() };
