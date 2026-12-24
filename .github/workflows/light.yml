@@ -1,0 +1,83 @@
+# After each publish: one real picture of the square as a new player sees it, worked out without a graphics chip. Is the city black? On 24 December 2026 it was, behind a HUD that looked
+# well: one sheet of signs was too high for the graphics chip. That fault stops a publish now (pages.yml, `shaders`); this finds black that comes without an error.
+# The publish doesn't wait for it, for one such picture takes minutes. It is about the newest publish only: a newer one ends it, and there is never more than one.
+# Red: the picture was black. It lies with the run, and the run's name has the commit. No picture at all is only a warning: the software chip goes out at times.
+name: Light
+run-name: Light of ${{ github.event.workflow_run.head_sha || inputs.run }}
+
+on:
+  workflow_run:
+    workflows: [Deploy to GitHub Pages]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run:
+        description: The number of the publishing run whose game is looked at
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  # (a publish that failed or was cancelled has nothing to look at, and must not end one that has)
+  group: light-${{ github.event.workflow_run.conclusion || 'success' }}
+  cancel-in-progress: true
+
+jobs:
+  light:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RUN: ${{ github.event.workflow_run.id || inputs.run }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # (a publish whose pages are as before is skipped there too)
+      - id: new
+        run: |
+          is=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" --jq '[.jobs[] | select((.name | startswith("shaders")) and .conclusion == "success")] | length')
+          echo "is=$is" >> "$GITHUB_OUTPUT" ; echo "$is shader jobs ran: with none the pages are as before, and nothing is drawn"
+      - if: steps.new.outputs.is != '0'
+        uses: actions/checkout@v4
+        with:
+          path: tool
+          persist-credentials: false
+      - if: steps.new.outputs.is != '0'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: steps.new.outputs.is != '0'
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: ${{ env.RUN }}
+          github-token: ${{ github.token }}
+      # (what the workers have worked out for the pictures of draw.yml: read here, never put away)
+      - if: steps.new.outputs.is != '0'
+        uses: actions/cache/restore@v4
+        with:
+          path: tool/.vite/made
+          key: made-1-none
+          restore-keys: made-1-
+      - if: steps.new.outputs.is != '0'
+        name: The first picture
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          mkdir site && tar -xf artifact.tar -C site ./index.html ./next
+          npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
+          echo '{"page":"/one/?city=city&hud=0","view":"640x460","steps":[["go",1],["shot","1"]]}' > wish.json
+          node tool/tools/draw.mjs site wish.json out
+        env:
+          MADE_MOST: 700
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
+      - if: steps.new.outputs.is != '0'
+        run: node tool/tools/light.mjs out/1.png
+      - if: always() && steps.new.outputs.is != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-picture
+          path: out/1.png
+          if-no-files-found: ignore
+          retention-days: 3
