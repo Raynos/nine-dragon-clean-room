@@ -8,6 +8,9 @@ import { film } from '../../../../pages/one/film';
 import type { Beat, Cue, Game, Mark, Playing } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
 import { RED_DOOR } from '../../../districts/red-door/doorway';
+import type { House } from '../../../kit/bouts/house';
+import type { Step } from '../../../kit/bouts/stands';
+import type { Theatre } from '../../../kit/rooms/seats';
 import { laid } from '../../../look/terrace/furnish';
 import { door as leaf, DOORWAY } from '../../../look/terrace/leaves';
 import { MARKS as TERRACE, supperThings } from '../../../look/terrace/terrace';
@@ -22,11 +25,11 @@ import { SAVED_THERE } from '../../m6/after';
 import { M6, type M6Beat } from '../../m6/beats';
 import { Cast } from '../../m6/cast';
 import { c7 } from '../../m6/drop';
-import { fall } from '../../m6/fall';
+import { Fall, fall, type FallBeat } from '../../m6/fall';
 import { herBody } from '../../m6/her';
 import { type Inner, theAisle, theHouse } from '../../m6/inner';
 import { Laden } from '../../m6/laden';
-import { cart, exchange, free } from '../../m6/roof';
+import { cart, exchange, free, Roof } from '../../m6/roof';
 import { c8 } from '../../m6/shutter';
 import { Top } from '../../m6/top';
 import { door, hand, hisPlay, hoist, lastScene, out, race, supper, wall } from '../../m6/way';
@@ -58,23 +61,30 @@ const aboard = (it: Here, yes: boolean): void => { it.terrace.aboard = yes ? () 
 const theirs = (t: Tools, it: Here): Promise<Inner> => (it.house ??= theHouse(t, it.terrace).then((h) => { if (it.over) h.stop(); else it.rooms.push(h); return h; }));
 const steel = (t: Tools, it: Here): Promise<Inner & { at: AtDoor }> => (it.aisle ??= theAisle(t, it.terrace).then((h) => { if (it.over) h.stop(); else it.rooms.push(h); return h; }));
 
+/** What a beat goes by, for whoever plays it in a walk by keys (tests/one/m6-keys.ts): `fight` is asked of what is played (beats.ts) */
+export interface Rules { readonly roof: Roof | null; readonly step: Step | null; readonly house: House | null; readonly theatre: Theatre | null; readonly hero: Game['hero'] | null }
+const knows = async (id: M6Beat, game: Game, is: Playing | Promise<Playing>): Promise<Playing> => {
+  const p = await is, rules: Rules = { get roof() { return id === 'free' || id === 'cart' ? Roof.of(game, false) : null; }, get step() { return (p as { step?: Step | null }).step ?? null; }, get house() { return rowOf(id).place === 'fall' ? Fall.of(game, id as FallBeat, false).house : null; }, get theatre() { return (p as { theatre?: Theatre }).theatre ?? null; }, hero: rowOf(id).place === 'theatre' ? game.hero : null };
+  return Object.create(p, { fight: { get: () => rules } }) as Playing;
+};
+
 /** the beats in their order */
 export const parts = (t: Tools, it: Here): BeatPart[] => ROWS.map(({ id, step, place }): BeatPart => ({ id, ...(step ? { step } : {}), ...(BACK[id] ? { back: BACK[id] } : {}), ...(DARK.includes(id) ? { dark: true as const } : {}), async start(fresh) {
   if (id in SCENES) t.scene(SCENES[id]!); await makes(t, it); const cue = (game: Game): Cue => ({ game, place: game, other: () => null, tries: it.lost === id ? it.tries : 0, fresh }), beat = START[id];
   if (place === 'fall') {
     const h = await theirs(t, it), { game } = h; if (!h.room.on) { Laden.of(game)?.stop(); Laden.ready(game, ['peng', 'lok', 'sister']); await new Promise<void>((yes) => { h.room.moves({ at: { x: FALL_AT.x + 1, y: FALL_AT.y + 50.05, z: FALL_AT.z }, facing: -Math.PI / 2 }, yes); }); aboard(it, false); it.top.stands(false); it.table?.show('none'); opens(it, false); }
-    if (id === 'corridor') void steel(t, it); return beat(cue(game));
+    if (id === 'corridor') void steel(t, it); return knows(id, game, beat(cue(game)));
   }
   if (place === 'theatre') {
     const h = await steel(t, it), m = h.at.marks.start!; if (!h.room.on) { for (const r of it.rooms) Laden.of(r.game)?.stop(); Laden.ready(h.game, ['lok', 'sister']); await Cast.of(h.game).peopled(['kang']); await new Promise<void>((yes) => { h.room.moves({ at: h.at.door.to(m.at.x, m.at.y, m.at.z), facing: m.facing + h.at.door.out }, yes); }); }
-    return h.at.tells((c) => beat({ ...c, game: h.game, place: h.game }))(cue(h.game));
+    return h.at.tells((c) => knows(id, h.game, beat({ ...c, game: h.game, place: h.game })))(cue(h.game));
   }
   // (he comes out of the dark before the heap: until then the theatre has stood there all the while)
   if (place === 'street') { it.top.stands(false); await anew(ID); const m = HEAP_MARKS.start!, at = { at: HEAP_AT.to(m.at.x, m.at.y, m.at.z), facing: m.facing + HEAP_AT.out }, r = it.rooms.find((x) => x.room.on); for (const x of it.rooms) Laden.of(x.game)?.stop(); await comesTo(at.at); if (r) await new Promise<void>((yes) => { r.room.leaves(at, yes); }); it.saved.visible = true; return it.heap.tells(beat)(cue(it.heap.game)); }
   { const r = it.rooms.find((x) => x.room.on); if (r) { await comesTo(RED_DOOR.at); await new Promise<void>((yes) => { r.room.leaves(TERRACE.start!, yes); }); } }
   it.top.stands(true); opens(it, nth(id) <= nth('supper')); it.table?.show(nth(id) >= nth('his-play') ? 'out' : 'none'); aboard(it, place === 'block');
   if (id === 'exchange') void theirs(t, it).catch(() => undefined);
-  return place === 'terrace' ? beat(cue(it.terrace)) : it.roof.tells(beat)(cue(it.roof.game));
+  return place === 'terrace' ? beat(cue(it.terrace)) : it.roof.tells((c) => knows(id, it.roof.game, beat(c)))(cue(it.roof.game));
 } }));
 
 /** That step is done. Whoever has to be beaten is counted among the beaten, and what has to be counted stands on his counter */
