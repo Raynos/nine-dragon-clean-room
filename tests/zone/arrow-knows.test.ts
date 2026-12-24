@@ -99,6 +99,9 @@ it('and from the ledge beside Red Door\'s south steps back up to the street, not
 it('leads on through a gate though a side job lies back behind it', async () => {
   const gallery = { x: -175.6, y: 362.55, z: -154.2 }, r = await runs({ x: -13.5, y: 250, z: 122.5 }, gallery, 30, spot('dragon-gate', 'stop'), (m) => /^m([1-9]|1[0-4])$/.test(m)); expect(r.two, 'both are shown').toBe(true); expect(r.pos.x, JSON.stringify(r)).toBeLessThan(-90);
 }, 60_000);
+it('and over Goodnight Bridge to the last street, with a side job behind him: in mission 20 he turned round there until the time was up', async () => {
+  const r = await runs({ x: -169.6, y: 337.8, z: -60.5 }, { x: -186.51, y: 400.1, z: -164.9 }, 16, { x: -189.4, y: 331.4, z: -67.6 }, (m) => /^m(1?[1-9]|10)$/.test(m)); expect(r.two).toBe(true); expect(r.pos.z, JSON.stringify(r)).toBeLessThan(-105);
+}, 60_000);
 it('is asked anew after a fall', async () => {
   const foot = { x: -167.5, y: 253.13, z: -54 }, it = await shown(foot); let top = it.for(3)!;
   for (let n = 0; n < 400 && it.hero.pos.y < 284; n++) { const p = it.hero.pos, d = gap(p, top) || 1, k = Math.min(1, 1.2 / d), on = all.nearest({ x: p.x + (top.x - p.x) * k, y: p.y + (top.y - p.y) * k, z: p.z + (top.z - p.z) * k }, 1.5); if (on) it.hero.pos = { ...on }; top = it.for(0.25)!; }
