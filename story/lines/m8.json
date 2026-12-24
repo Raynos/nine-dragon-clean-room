@@ -10,6 +10,7 @@
       { "id": "front", "who": "leading-lady", "how": "moving", "text": "Front row's his. You sit next to it.", "tone": "brisk, gentle", "hears": "near", "cue": "before" },
       { "id": "thirty", "who": "leading-lady", "how": "moving", "text": "Thirty years in this house. Nobody asked who I was.", "tone": "played, and meant", "cue": "last-scene" },
       { "id": "who", "who": "tao", "how": "moving", "text": "Who is it?", "tone": "the way Kang said it", "cue": "on-the-mat", "later": ["m20/home-hand.who"] },
+      { "id": "lok", "who": "lok", "how": "moving", "text": "Who is it?", "tone": "ten years old, and quite sure", "cue": "on-the-mat", "if": { "chose": [ "m8", "door", "lok" ] } },
       { "id": "su-wan", "who": "leading-lady", "how": "moving", "text": "Su Wan.", "tone": "played, close to tears", "cue": "asked", "later": ["m20/home-hand.su-wan"] }
     ] },
     { "id": "hats", "from": "In the street", "hears": "around", "lines": [

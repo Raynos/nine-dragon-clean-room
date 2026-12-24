@@ -207,3 +207,6 @@ seconds of nothing feels long enough.
   - *Small ones.* M2 "Shing says"; M3 the umbrella; M4 Su Wan is in the play; M5 and M6
     the wardrobe, and the paper on the crack; M8 "Throw them over, then."; M11 the
     clicker; M15 the ticket; M16 "Shing came".
+- **M8, Lok at the red door, 23 December.** The script said that Lok asks if nobody has
+  after 12 seconds, and gave him no line for it. He now has the one everybody has:
+  "Who is it?" Nothing else in the scene is changed.

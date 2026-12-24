@@ -1,6 +1,5 @@
-// WAITS FOR THE OWNER. Mission 8, steps 2 and 3 (missions/m06-m10.md): the wall, and the show. Staged once, as plainly as the script allows, so that he can
-// decide by something he sees; the mission stays shut until he has said yes. Nobody speaks here: the script's words come in when he has decided.
-// Open: which flowers, who stands nearest, whether they speak there, and whether the show plays on (show.ts): all in one line, `ANSWERS` (answers.ts).
+// Mission 8, steps 2 and 3 (missions/m06-m10.md): the wall, and the show, staged as the script has them (DECISIONS.md, 23 December 2026). At the wall the street leaves its keys on the
+// coffin, he leaves his, and there is talk 8.2 with its choice; the last scene is show.ts. Which flowers and who stands nearest: `ANSWERS` (answers.ts).
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -12,6 +11,7 @@ import { HEAD } from '../../zone/shops/noodle-man';
 import type { Bearing } from '../bearing';
 import { block } from '../../kit/grey';
 import { flat, once } from '../m2/talks';
+import { ZHEN } from '../../duel/body';
 import { Cast } from '../m4/cast';
 import { Crowd4, type Sits } from '../m4/crowd';
 import { FEI, FONG, YUN } from '../m4/folk';
@@ -22,8 +22,9 @@ import { headed, shot } from '../standing';
 import { chat } from '../m7/talk';
 import { ANSWERS, COLOURS, FLOWERS, MOURNERS, type Who } from './answers';
 import { boxOf } from './carry';
+import { Keys, MANY, ticket } from './keys';
 import { floorAt } from './lane';
-import { MID, TOP, UP } from './where';
+import { HATS, MID, TOP, UP, WALL } from './where';
 import { DOOR, free, parts, show, STAGE } from './show';
 import { hisHead } from './staged';
 import './still.css';
@@ -48,16 +49,22 @@ function flower(rings: readonly (readonly [number, number, number])[], w: number
 function flowers(): THREE.Group {
   const g = new THREE.Group(), r = dice(58), kind = FLOWERS[ANSWERS.flower], { head, green } = flower(kind.rings, kind.wide), n = 1150, white = new THREE.InstancedMesh(head, new THREE.MeshStandardNodeMaterial({ color: COLOURS[ANSWERS.colour], roughness: 0.75, side: THREE.DoubleSide }), n), eye = new THREE.InstancedMesh(new THREE.SphereGeometry(kind.eye, 8, 6), new THREE.MeshStandardNodeMaterial({ color: kind.tint, roughness: 0.8 }), n), stalk = new THREE.InstancedMesh(green, new THREE.MeshStandardNodeMaterial({ color: 0x2f4a26, roughness: 0.8 }), n);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3();
-  for (let i = 0; i < n; i++) { const own = i >= n - 16, u = r(), v = r(); if (own) e.set((r() - 0.5) * 0.5, r() * 6, 0.7 + (r() - 0.5) * 0.5); else e.set((r() - 0.5) * 0.8, r() * 6, 0.35 + r() * 0.75); q.setFromEuler(e); m.compose(own ? new THREE.Vector3(33.75 + r() * 0.13, TOP + 0.3 + r() * 0.07, -9.78 + r() * 0.14) : new THREE.Vector3(34.86 - v * 0.95, TOP + 1.02 - v * 0.74 + r() * 0.1, -13.1 + u * 3.05), q, one.setScalar(1.15 + r() * 0.5)); for (const o of [white, eye, stalk]) o.setMatrixAt(i, m); }
-  for (const o of [white, eye, stalk]) { o.castShadow = o !== eye; o.receiveShadow = true; o.frustumCulled = false; g.add(o); } const tie = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.007, 6, 14).rotateX(1), new THREE.MeshStandardNodeMaterial({ color: 0x6a5c44, roughness: 0.9 })); tie.position.set(33.78, TOP + 0.16, -9.71); g.add(tie); return g;
+  for (let i = 0; i < n; i++) { const u = r(), v = r(); e.set((r() - 0.5) * 0.8, r() * 6, 0.35 + r() * 0.75); q.setFromEuler(e); m.compose(new THREE.Vector3(34.86 - v * 0.95, TOP + 1.02 - v * 0.74 + r() * 0.1, -13.1 + u * 3.05), q, one.setScalar(1.15 + r() * 0.5)); for (const o of [white, eye, stalk]) o.setMatrixAt(i, m); }
+  for (const o of [white, eye, stalk]) { o.castShadow = o !== eye; o.receiveShadow = true; o.frustumCulled = false; g.add(o); } return g;
+}
+/** the small bunch at the end, tied with one hand: it can be taken up. Its middle is where one holds it */ const BUNCH = [33.78, TOP + 0.2, -9.71] as const;
+function tied(): THREE.Group {
+  const g = new THREE.Group(), r = dice(59), kind = FLOWERS[ANSWERS.flower], { head, green } = flower(kind.rings, kind.wide), white = new THREE.MeshStandardNodeMaterial({ color: COLOURS[ANSWERS.colour], roughness: 0.75, side: THREE.DoubleSide }), leaf = new THREE.MeshStandardNodeMaterial({ color: 0x2f4a26, roughness: 0.8 }), n = 16, tops = new THREE.InstancedMesh(head, white, n), stalks = new THREE.InstancedMesh(green, leaf, n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  for (let i = 0; i < n; i++) { const a = i * 2.4, k = Math.sqrt(i / n); q.setFromEuler(e.set(Math.sin(a) * k * 0.5, r() * 6, -Math.cos(a) * k * 0.5)); m.compose(new THREE.Vector3(Math.cos(a) * k * 0.075, 0.13 + r() * 0.04, Math.sin(a) * k * 0.075), q, new THREE.Vector3(1.2, 1.2, 1.2)); tops.setMatrixAt(i, m); stalks.setMatrixAt(i, m); }
+  const tie = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.007, 6, 14).rotateX(1.3), new THREE.MeshStandardNodeMaterial({ color: 0x6a5c44, roughness: 0.9 })); for (const o of [tops, stalks, tie]) { o.castShadow = true; o.frustumCulled = false; g.add(o); } g.position.set(...BUNCH); g.name = 'the small bunch'; return g;
 }
 /** the coffin set down, closed, its cloth on it; two trestles; the flowers; and one lamp at its foot */
 const set = once((game: Game) => {
-  const g = new THREE.Group(), box = boxOf(), wood = new THREE.MeshStandardNodeMaterial({ color: 0x3a2a1c, roughness: 0.85 }), beam = (x: number, y: number, z: number, w: number, h: number, d: number): void => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wood); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; g.add(b); };
-  box.position.set(BIER.x, TOP + BIER.high + 0.3, BIER.z); box.rotation.set(0, PI / 2, 0); g.add(box, flowers());
+  const g = new THREE.Group(), box = boxOf(), keys = new Keys(), bunch = tied(), wood = new THREE.MeshStandardNodeMaterial({ color: 0x3a2a1c, roughness: 0.85 }), beam = (x: number, y: number, z: number, w: number, h: number, d: number): void => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wood); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; g.add(b); };
+  box.position.set(BIER.x, TOP + BIER.high + 0.3, BIER.z); box.rotation.set(0, PI / 2, 0); box.add(keys.mesh); g.add(box, flowers(), bunch);
   for (const x of [-0.65, 0.65]) { beam(BIER.x + x, TOP + BIER.high - 0.04, BIER.z, 0.09, 0.08, 0.86); for (const z of [-0.36, 0.36]) beam(BIER.x + x, TOP + BIER.high / 2 - 0.04, BIER.z + z, 0.07, BIER.high - 0.08, 0.07); beam(BIER.x + x, TOP + 0.16, BIER.z, 0.05, 0.05, 0.7); }
   const brass = new THREE.MeshStandardNodeMaterial({ color: 0x9a6a2c, roughness: 0.35, metalness: 0.9 }), L = V(BIER.x - 1.55, TOP, BIER.z), glass = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.14, 16), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(2.4, 1.1, 0.3) })); glass.position.set(L.x, L.y + 0.095, L.z); g.add(glass); for (const y of [0.012, 0.175]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.024, 18), brass); c.position.set(L.x, L.y + y, L.z); g.add(c); }
-  game.scene.add(g); return { lit(yes: boolean): void { g.visible = yes; } };
+  game.scene.add(g); return { keys, bunch, home(): void { g.add(bunch); bunch.position.set(...BUNCH); bunch.rotation.set(0, 0, 0); bunch.visible = true; }, lit(yes: boolean): void { g.visible = yes; } };
 });
 /** those who have come after him, on both sides of the way and up the steps */
 const mourners = (): Sits[] => { const r = dice(611), all: Sits[] = []; for (let i = 0; i < 26; i++) { const side = i % 2 ? 1 : -1, x = 18.6 + (i >> 1) * 0.78 + r() * 0.2, /* (the column at the front stands in the way of those on its side) */ out = side > 0 && x > 22.6 && x < 26.8 ? 0.82 + r() * 0.12 : 1.28 + r() * 0.35; all.push({ at: V(x, floorAt(x), MID + side * out), facing: PI / 2 - side * 0.25, pose: i % 3 ? 'listen' : 'fold', holds: [] }); } return all; };
@@ -69,17 +76,53 @@ export const gathers = (game: Game): void => { crowd(game).here = 0; };
 export const SHUT: readonly Solid[] = [{ ...block(BIER.x - 1.62, BIER.x + 3, TOP - 0.5, TOP + 3, BIER.z - 2.6, BIER.z + 2.6), tone: 'wall' }];
 /** nobody of them stands there any more */
 export const scatters = (game: Game): void => { crowd(game).here = 0; set(game).lit(false); };
-/** s that he has stood there before Shek says the first word, if they speak */
-const SPEAKS = 3;
-/** Step 2, "Say goodbye": he goes up through all of them to the coffin, and stands there. Nothing is asked of him; when he has stood a while, it is over */
+/** What happens at the coffin, in s after he has stood before it: five of the street come up one after the other, each with a key, then in a few seconds all of them; how long he looks at
+ *  what is in his pocket; and, after the talk, how long somebody in a plum robe stands on the high stair, and how long one looks at the place where she was */
+export const WALLED = { stands: 0.8, people: 5, every: 2.3, pace: 1.35, bends: 0.9, rains: 6.5, pocket: 4.4, robe: 2.6, gone: 1.5 } as const;
+/** she stands where the marksman lies in the afternoon: high over the lane, under the loft's roof. And where one sees her from */
+const HIGH = WALL.from(HATS['hats-rifle']!.at), FROM = WALL.from(HATS['hats-shield-1']!.at), PLUM: GangRole = { seed: ZHEN.seed, params: ZHEN.params, outfit: { ...ZHEN.outfit, held: null } } as GangRole;
+/** Step 2, "Say goodbye": he goes up through all of them to the coffin. The street leaves its keys on it, he has one too; then talk 8.2, and what he says about the small bunch is kept */
 export const wall: Beat = ({ game }) => {
-  const c = Cast.in(game), scene = set(game), { hero } = game, foot = V(BIER.x - 2, TOP, BIER.z), was = game.armed, { near, behind } = placed(); let stood = 0; game.light.reset(); game.armed = false; crowd(game).here = Infinity; scene.lit(true); game.put({ at: V(23.6, UP, BIER.z), facing: PI / 2 });
+  const c = Cast.in(game), scene = set(game), { hero } = game, foot = V(BIER.x - 2, TOP, BIER.z), was = game.armed, { near, behind } = placed(), all = crowd(game); game.light.reset(); game.armed = false; all.here = Infinity; scene.lit(true); scene.home(); scene.keys.lie(0); game.put({ at: V(23.6, UP, BIER.z), facing: PI / 2 });
   for (const { name, role, x, z, how } of [...near, ...behind]) { const is = c.has(name), s = c.put(name, role, { x, y: TOP, z, facing: Math.atan2(BIER.x - x, BIER.z - z) }, (name === 'shek' ? { parts: { fittings: SHEK.fittings } } : {}) as object); s.bears = how; s.looks = () => V(BIER.x, TOP - 0.75, BIER.z); if (!is && typeof document !== 'undefined') { game.light.edge?.on(s.body.group); if (name === 'shek') void hisHead(s.body); if (name === 'cook') void headed(s.body, HEAD); if (name === 'wu') void wuHead(s.body); } }
-  const last = { ...hero.pos }; let talk: Playing | null = null; quiet(true); const playing: Goes = {
-    get hands() { return talk ? 'none' as const : 'walk' as const; }, get lens() { return talk?.lens; }, draw: (dt, k) => talk?.draw?.(dt, k),
-    skip() { if (talk) talk.skip?.(); else stood = 99; }, shot: { boom: 0.8, tilt: 0.06 },
-    /* (by how far he comes, not by his keys: whoever leans on against the lane's end stands there too) */ tick(dt) { if (talk) return talk.tick(dt); if (flat(hero.pos, foot) < 1.1 && flat(hero.pos, last) < 0.4 * dt) stood += dt; last.x = hero.pos.x; last.z = hero.pos.z; if (ANSWERS.speaks && stood > SPEAKS) { quiet(false); talk = chat(game, 'flowers', { in: 'm8', who: { shek: c.has('shek')!, yun: c.has('yun')! }, others: () => [...near, ...behind].filter((m) => m.name !== 'shek' && m.name !== 'yun').map((m) => ({ x: m.x, y: TOP, z: m.z })) }); return 'on'; } return stood > 9 ? 'done' : 'on'; },
-    stop() { talk?.stop(); quiet(false); game.armed = was; scatters(game); c.clear(); },
+  const her = c.put('plum', PLUM, { x: HIGH.x, y: HIGH.y, z: HIGH.z, facing: Math.atan2(FROM.x - HIGH.x, FROM.z - HIGH.z) }); her.body.group.visible = false; her.hide(true);
+  // (the five who stand nearest, by turns on both sides of him; home: where each stood)
+  const five = all.people.map((p, i) => ({ p, i })).sort((a, b) => b.p.pos.x - a.p.pos.x).slice(0, WALLED.people).map(({ p }, i) => ({ p, home: { ...p.pos }, face: p.facing, pose: p.pose, side: p.pos.z > MID ? 1 : -1, at: i * WALLED.every, left: false })), card = ticket(), eye = new THREE.Vector3();
+  let stage: 'comes' | 'five' | 'rain' | 'his' | 'pocket' | 'talk' | 'robe' = 'comes', t = 0, stood = 0, taps = 0, talk: Playing | null = null, thrown = -1; const last = { ...hero.pos }; quiet(true);
+  const on = (to: typeof stage): void => { stage = to; t = 0; }, tap = (): void => { game.sound('pane_tap', V(BIER.x - 0.5, TOP + 1.1, BIER.z)); }, puts = (): void => { scene.keys.lie(scene.keys.many + 1); tap(); };
+  /** one of the five: up beside him, bends, and back. Backwards nobody walks */
+  const walks = (o: (typeof five)[number], dt: number): boolean => {
+    const u = t - o.at, { p, home } = o; if (u < 0) return false; const lane = MID + o.side * 0.78, up = V(BIER.x - 1.32, TOP, MID + o.side * 0.62), way = [V(home.x + 0.3, 0, lane), up], secs = [flat(home, way[0]!) / WALLED.pace, flat(way[0]!, up) / WALLED.pace], there = secs[0]! + secs[1]!, back = there + WALLED.bends;
+    const k = u < there ? u : u < back ? there : Math.max(0, there - (u - back)), leg = k < secs[0]! ? 0 : 1, a = leg ? way[0]! : home, b = leg ? up : way[0]!, f = Math.min(1, (k - (leg ? secs[0]! : 0)) / Math.max(0.01, secs[leg]!)), x = a.x + (b.x - a.x) * f, z = a.z + (b.z - a.z) * f, vx = (x - p.pos.x) / dt, vz = (z - p.pos.z) / dt, goes = Math.hypot(vx, vz) > 0.2;
+    p.pos.x = x; p.pos.z = z; p.pos.y = floorAt(x); p.vel.x = goes ? vx : 0; p.vel.z = goes ? vz : 0; p.doing = goes ? 'walk' : 'stand'; p.pose = goes ? null : u >= there && u < back ? 'over' : o.pose; const want = goes ? Math.atan2(vx, vz) : u < back ? Math.atan2(BIER.x - x, BIER.z - z) : o.face, off = Math.atan2(Math.sin(want - p.facing), Math.cos(want - p.facing)); p.facing += Math.sign(off) * Math.min(Math.abs(off), 6 * dt);
+    if (!o.left && u > there + WALLED.bends * 0.6) { o.left = true; puts(); } return u > back + there;
+  };
+  const settles = (): void => { for (const { p, home, face, pose } of five) { Object.assign(p.pos, home); p.vel.x = p.vel.z = 0; p.doing = 'stand'; p.pose = pose; p.facing = face; } };
+  const speaks = (): void => { settles(); scene.keys.lie(MANY); card.removeFromParent(); on('talk'); quiet(false); talk = chat(game, 'flowers', { in: 'm8', who: { shek: c.has('shek')!, yun: c.has('yun')! }, others: () => [...near, ...behind].filter((m) => m.name !== 'shek' && m.name !== 'yun').map((m) => ({ x: m.x, y: TOP, z: m.z })), line(id) {
+    // (Yun takes the small bunch up, holds it out, and puts it back or throws it over)
+    const { bunch } = scene; if (id === 'tied') { c.has('yun')!.body.sockets.gripR.add(bunch); bunch.position.set(0, 0, 0); game.sound('rustle', c.has('yun')!.pos); } else if (id === 'end') { scene.home(); game.sound('rustle', V(...BUNCH)); } else if (id === 'back') { bunch.getWorldPosition(eye); game.scene.worldToLocal(eye); game.scene.add(bunch); bunch.position.copy(eye); thrown = 0; game.sound('cloth', c.has('yun')!.pos); }
+  } }); };
+  const robe = (): void => { talk?.stop(); talk = null; quiet(true); on('robe'); her.hide(false); her.pos.y = HIGH.y; her.body.group.visible = true; };
+  const playing: Goes = {
+    get hands() { return stage === 'comes' || stage === 'his' ? 'walk' as const : 'none' as const; }, draw(dt, k) { talk?.draw?.(dt, k); if (thrown >= 0 && thrown < 2) { thrown += dt; scene.bunch.position.x -= 4.2 * dt; scene.bunch.position.y += (2.4 - 9.8 * thrown) * dt; scene.bunch.rotation.z += 7 * dt; if (thrown >= 1.1) { thrown = 2; scene.bunch.visible = false; } } },
+    skip() { if (talk) talk.skip?.(); else if (stage === 'robe') t = 99; else speaks(); }, shot: { boom: 0.8, tilt: 0.06 },
+    use: () => (stage === 'his' && flat(hero.pos, foot) < 2.2 ? { at: V(BIER.x - 0.9, TOP + 1.1, BIER.z), word: 'Leave a key', press: () => { puts(); on('pocket'); game.him.sockets.gripL.add(card); card.position.set(0, -0.03, 0.03); game.sound('cloth', hero.pos); } } : null),
+    lens(dt) {
+      const a = game.camera.aspect; if (talk) return talk.lens?.(dt) ?? null; if (stage === 'robe') return shot(V(FROM.x, FROM.y + 1.62, FROM.z), V(HIGH.x, HIGH.y + 0.9, HIGH.z), a < 1 ? 30 : 24, a);
+      const lid = V(BIER.x - 0.3, TOP + 1.12, BIER.z); if (stage === 'five') return shot(V(BIER.x - 0.2, TOP + 1.95, BIER.z + 1.9 - t * 0.03), V(BIER.x - 0.55, TOP + 1.05, BIER.z - 0.1), a < 1 ? 52 : 46, a); if (stage === 'rain') return shot(V(BIER.x + 0.6 - 0.05 * t, TOP + 2.05 - 0.06 * t, BIER.z + 1.05), lid, a < 1 ? 50 : 40, a);
+      if (stage === 'pocket') { if (t < 1.5) return shot(V(BIER.x + 0.1, TOP + 1.85, BIER.z + 0.85), V(BIER.x - 0.6, TOP + 1.1, BIER.z), 34, a); game.him.sockets.gripL.getWorldPosition(eye); game.scene.worldToLocal(eye); return shot(V(eye.x + 0.42, eye.y + 0.34, eye.z + 0.3), V(eye.x, eye.y, eye.z), 40, a); } return null;
+    },
+    /* (by how far he comes, not by his keys: whoever leans on against the lane's end stands there too) */ tick(dt) {
+      t += dt; if (talk) { if (talk.tick(dt) !== 'done') return 'on'; robe(); return 'on'; }
+      if (stage === 'comes') { if (flat(hero.pos, foot) < 1.1 && flat(hero.pos, last) < 0.4 * dt) stood += dt; last.x = hero.pos.x; last.z = hero.pos.z; if (stood < WALLED.stands) return 'on'; if (!ANSWERS.speaks) return stood > 9 ? 'done' : 'on'; on('five'); }
+      else if (stage === 'five') { if (five.map((o) => walks(o, dt)).every(Boolean) || t > WALLED.people * WALLED.every + 7) { settles(); on('rain'); } }
+      // (all the others, one after the other: it sounds like rain on a tin roof)
+      else if (stage === 'rain') { const k = Math.min(1, t / WALLED.rains), n = WALLED.people + (MANY - WALLED.people - 1) * k * k; if (n > scene.keys.many) scene.keys.lie(n); if ((taps -= dt) < 0) { taps = (0.4 - 0.34 * Math.min(1, k * 1.6)) * (0.5 + Math.random()); tap(); } if (t > WALLED.rains + 0.8) on('his'); }
+      else if (stage === 'pocket') { if (t > WALLED.pocket) speaks(); }
+      else if (stage === 'robe') { if (t > WALLED.robe && her.body.group.visible) { her.body.group.visible = false; her.pos.y = -60; } if (t > WALLED.robe + WALLED.gone) return 'done'; }
+      return 'on';
+    },
+    stop() { talk?.stop(); quiet(false); game.armed = was; card.removeFromParent(); settles(); scene.home(); scatters(game); c.clear(); },
   };
   return playing;
 };
@@ -120,7 +163,7 @@ export const noonThings = (): THREE.Object3D[] => [draped(), ...(ANSWERS.plays ?
 function rows(): Sits[] { const r = dice(77), all: Sits[] = []; for (let row = 0; row < 3; row++) for (let i = 0; i < 6; i++) { const x = (i - 2.5) * 0.9 + (row % 2 ? 0.2 : -0.2); if (ANSWERS.plays ? !free(x) : row === 0 && Math.abs(x) < 0.5) continue; all.push({ at: V(x + r() * 0.1, 0, 1.45 + row * 0.95 + r() * 0.1), facing: PI, seat: 0.4, holds: [], child: (row * 6 + i) % 13 === 6 }); } return all; }
 const street = once((game: Game) => { const c = new Crowd4(game, rows(), true); c.sees = V(0, STAGE.y + 1, STAGE.table); game.extras.add(c); return c; });
 /** nobody sits there any more */ export const empties = (game: Game): void => { street(game).here = 0; };
-/** "Sit down": beside the empty chair. The stage stays empty, and nobody says anything */
+/** "Sit down": beside the empty chair. Then the last scene plays (show.ts) */
 export const sit: Beat = (o) => {
   const { game } = o, { hero } = game, was = game.armed; let sat = 0; game.light.reset(); game.armed = false; street(game).here = Infinity; game.put('start');
   const c = Cast.in(game); for (const [name, role, x] of [['yun', YUN, -1.7], ['fong', FONG, 1.6], ['fei', FEI, 2.5]] as const) { const s = c.put(name, role, { x, y: 0, z: 0.55, facing: PI }); s.st.mode = 'sit'; s.st.seat = 0.44; s.looks = () => V(0, STAGE.y - 0.1, STAGE.table); }

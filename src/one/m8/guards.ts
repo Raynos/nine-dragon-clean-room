@@ -19,7 +19,7 @@ export const HALT = { hears: 9.9, answers: 2.5, ho: 3.4, rest: 3.95, each: 0.14,
 /** how high the way lies there: the ledge, and the steps before the wall */
 export const high = (_: number, z: number): number => (z > MID + FOOT ? Math.min(TOP, UP + STEPS.rise * Math.ceil((z - MID - FOOT) / STEPS.run)) : UP);
 /** how far along the way somebody is (m), round its corner; and the place so far along */
-const along = (p: { x: number; z: number }): number => (p.x > CORNER - 1.5 && p.z > MID + 1.5 ? CORNER + p.z - MID : Math.min(p.x, CORNER)), place = (d: number): { x: number; z: number } => ({ x: Math.min(CORNER, d), z: MID + Math.max(0, d - CORNER) });
+export const along = (p: { x: number; z: number }): number => (p.x > CORNER - 1.5 && p.z > MID + 1.5 ? CORNER + p.z - MID : Math.min(p.x, CORNER)), place = (d: number): { x: number; z: number } => ({ x: Math.min(CORNER, d), z: MID + Math.max(0, d - CORNER) });
 const bare = (role: GangRole): GangRole => ({ ...role, outfit: { ...role.outfit, guard: { ...role.outfit.guard!, bare: true } } }), DARK = new THREE.MeshStandardNodeMaterial({ color: 0x1d2227, roughness: 0.95 });
 
 const UPWARD = new THREE.Vector3(0, 1, 0);
@@ -71,7 +71,7 @@ export class Line implements Extra {
   }
   stop(): void { this.hush?.(); const { game } = this; for (const s of [this.officer, this.shek, ...this.men.map((m) => m.s)]) { game.extras.delete(s); s.stop(); } for (const m of this.men) m.lid.removeFromParent(); game.extras.delete(this); }
 }
-const turned = (from: number, to: number, most: number): number => { const d = Math.atan2(Math.sin(to - from), Math.cos(to - from)); return from + Math.sign(d) * Math.min(Math.abs(d), most); };
+export const turned = (from: number, to: number, most: number): number => { const d = Math.atan2(Math.sin(to - from), Math.cos(to - from)); return from + Math.sign(d) * Math.min(Math.abs(d), most); };
 /** a grey horn with a grip under it */
 function loudhailer(): THREE.Group {
   const g = new THREE.Group(), grey = new THREE.MeshStandardNodeMaterial({ color: 0x4c5256, roughness: 0.85, side: THREE.DoubleSide }), black = new THREE.MeshStandardNodeMaterial({ color: 0x1c1e20, roughness: 0.7 }), add = (geo: THREE.BufferGeometry, m: THREE.Material, y: number, z: number): void => { const o = new THREE.Mesh(geo, m); o.position.set(0, y, z); o.castShadow = true; g.add(o); };

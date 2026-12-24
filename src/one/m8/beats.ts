@@ -1,5 +1,5 @@
 // The beats of mission 8, The Burying (missions/m06-m10.md, M8), in their order, and the fight with Brother Shek in the temple's yard. Where they lie in the city is where.ts; how he
-// comes to them, and goes on, is ../stories/city/the-burying.ts. The burying and the show (bury.ts) are staged once, without a word, and wait for the owner: the mission stays shut.
+// comes to them, and goes on, is ../stories/city/the-burying.ts. The burying and the show are bury.ts and show.ts.
 import * as THREE from 'three/webgpu';
 import { float, mx_noise_float, positionWorld, smoothstep, uv, vec3 } from 'three/tsl';
 import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
@@ -109,7 +109,7 @@ export const shek = (city: Game, door: Doorway, nav: () => Nav | null = () => nu
 /** `place`: the frame it is told in (the-burying.ts); `in`: which of its three stretches, for he goes from one to the next on his own feet */
 export type Stretch = 'burial' | 'noon' | 'street';
 export const M8 = [
-  { id: 'carry', place: 'ledge', in: 'burial', step: 'carry' }, /* (these two wait for the owner: bury.ts) */ { id: 'flowers', place: 'wall', in: 'burial', step: 'flowers' }, { id: 'sit', place: 'noon', in: 'noon', step: 'sit' }, { id: 'hats', place: 'street', in: 'street', step: 'hats' }, { id: 'roofs', place: 'tops', in: 'street' },
+  { id: 'carry', place: 'ledge', in: 'burial', step: 'carry' }, { id: 'flowers', place: 'wall', in: 'burial', step: 'flowers' }, { id: 'sit', place: 'noon', in: 'noon', step: 'sit' }, { id: 'hats', place: 'street', in: 'street', step: 'hats' }, { id: 'roofs', place: 'tops', in: 'street' },
   { id: 'temple', place: 'yard', in: 'street', step: 'temple' }, { id: 'shek', place: 'yard', in: 'street', step: 'shek' }, { id: 'lamp', place: 'yard', in: 'street', step: 'lamp' },
 ] as const;
 export type M8Beat = (typeof M8)[number]['id']; export type Where = (typeof M8)[number]['place'];

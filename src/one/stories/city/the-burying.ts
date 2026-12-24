@@ -1,6 +1,6 @@
 // The Burying, mission 8, in the city: Kang is carried along Temple Street's ledge to the burial door, and there one says goodbye; noon where the theatre stood, before an empty stage
 // and with his red door shut behind the street; and back in Temple Street the men who will have no hats, the roofs over it, and Brother Shek in the temple's yard. The beats are
-// src/one/m8; here is only where they are, what each step of the quest is done with, and how he begins and goes on. It waits for the owner: the burying and the show are staged once.
+// src/one/m8; here is only where they are, what each step of the quest is done with, and how he begins and goes on. The burying and the show are staged as the script has them (DECISIONS.md).
 import type { Beat, Cue, Game, Playing } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
 import type { BoxCol } from '../../../core/physics';
@@ -75,8 +75,8 @@ const parts = (t: Tools, it: Here, stretch: Stretch): BeatPart[] => ROWS.filter(
 } }));
 /** m: so far from where a beat plays he has walked away */
 const away = (it: Here, b: Row): boolean => { for (const { room } of [it.tops, it.yard]) if (room.on || room.busy) return false; return !INNER.includes(b.id) && far(it.city.hero.pos, waits(b)) > (b.id === 'carry' || b.id === 'hats' ? 75 : 45); };
-/** That step is behind him. What he does with the flowers nobody asks him yet (m8/answers.ts): he puts them back */
-export const past = (t: Pick<Tools, 'o'>, step: string): void => { const { visit } = t.o; if (step === 'flowers' && visit.quests.step(ID)?.id === step) { if (!visit.quests.chose(ID, step)) visit.quests.choose(ID, step, 'kept'); return; } ticks(visit, ID, step); };
+/** That step is behind him. What he said about the flowers the talk has kept; whoever comes in later than that has put them back */
+export const past = (t: Pick<Tools, 'o'>, step: string): void => { const { visit } = t.o; if (step === 'flowers') { if (visit.quests.step(ID)?.id === step) visit.quests.choose(ID, step, (t.o.game as Game | undefined)?.chose(`${ID}/flowers`) === 'thrown' ? 'thrown' : 'kept'); return; } ticks(visit, ID, step); };
 
 function plays(t: Tools, it: Here): void {
   const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at, { game } = t.o, stretch = rowOf(kept[ID]).in, armed = game.armed; let gone = false; for (const p of ROWS.slice(0, Math.max(0, nth(kept[ID])))) if (p.step) past(t, p.step);

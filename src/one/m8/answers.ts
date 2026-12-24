@@ -1,4 +1,4 @@
-// WHAT THE OWNER DECIDES about the burying (mission 8, steps 2 and 3), and nothing else: each answer is one word or one list in `ANSWERS`. What is made of
+// How the burying is staged (mission 8, steps 2 and 3), decided on 23 December 2026 (DECISIONS.md): exactly as the script has it. Each answer is one word or one list in `ANSWERS`. What is made of
 // them stands in bury.ts (the wall, the seat before the stage), show.ts (the last scene) and carry.ts (who carries).
 import type { GangRole } from '../../hero/gang';
 import { SHEK } from '../../foes/bosses/shek-body';
@@ -29,4 +29,4 @@ export interface Answers {
   /** the script's talk at the flowers (8.2) is spoken there, with its choice; false: nobody says anything, and it goes on when he has stood a while */ speaks: boolean;
   /** the last scene is played as the script has it; false: the stage stays empty */ plays: boolean;
 }
-export const ANSWERS: Answers = { flower: 'aster', colour: 'white', nearest: ['yun', 'king', 'cook', 'shek'], speaks: false, plays: false };
+export const ANSWERS: Answers = { flower: 'aster', colour: 'white', nearest: ['yun', 'king', 'cook', 'shek'], speaks: true, plays: true };
