@@ -79,5 +79,7 @@ export interface Quest {
 }
 /** the options of a step that is a choice */
 export const optionsOf = (s: Step): readonly Option[] => (s.goal.do === 'choose' ? s.goal.options as Option[] : []);
+/** The level the screen shows for it: a side story is his from the level it opens by, and whoever fights in it comes at his own level. (Its `level` is what it pays by.) The Goddess said "level 5" to a player of level 1 for whom it was the first one */
+export const shownLevel = (q: Quest): number => { const by = (w: When | undefined): number => (!w ? 0 : 'level' in w ? w.level : 'all' in w ? Math.max(0, ...w.all.map(by)) : 0); return (q.kind === 'side' && by(q.opens)) || q.level; };
 /** mission foes rise to the hero's level and never fall under the quest's own */
 export const foeLevel = (q: Quest, hero: number): number => Math.max(q.level, hero);

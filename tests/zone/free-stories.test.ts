@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { story as book } from '../../src/zone/book';
 import { early, listed, offered, waitsFor } from '../../src/zone/open/later';
+import { shownLevel } from '../../src/zone/quest';
 import { newStory, Quests, readStory } from '../../src/zone/quests';
 import { lies } from '../../src/zone/stories/lies';
 import type { Story } from '../../src/zone/stories/story';
@@ -21,7 +22,7 @@ const WAITS: Readonly<Record<string, string>> = {
 describe('the side stories without the main quest', () => {
   it('eighteen of the thirty open by his level alone, five of them in the first minute; twelve wait, each for one mission', () => {
     expect([...Object.keys(FREE), ...Object.keys(WAITS)].sort()).toEqual(sides.map((q) => q.id).sort());
-    for (const [id, level] of Object.entries(FREE)) { const q = book().get(id)!; expect(waitsFor(q.opens), id).toEqual([]); expect(at(level).open(q), id).toBe(true); if (level > 1) expect(at(level - 1).open(q), id).toBe(false); }
+    for (const [id, level] of Object.entries(FREE)) { const q = book().get(id)!; expect(waitsFor(q.opens), id).toEqual([]); expect(shownLevel(q), id).toBe(level); expect(at(level).open(q), id).toBe(true); if (level > 1) expect(at(level - 1).open(q), id).toBe(false); }
     for (const [id, m] of Object.entries(WAITS)) { const q = book().get(id)!, on = waitsFor(q.opens); expect(on, id).toHaveLength(1); expect(JSON.stringify(on), id).toContain(`"${m}"`); expect(at(20).open(q), id).toBe(false); expect(early(at(20), q), id).toBe(true); }
   });
   it('on ground where a mission is played none begins, and one he has begun rests; not from the moment the mission is next, for that comes by itself', () => {

@@ -10,7 +10,7 @@ import { LINES, TALKS } from '../../talk/book';
 import { isLine } from '../../talk/data';
 import { isSaid } from '../../talk/lines';
 import type { Offer, Zone } from '../open';
-import type { Quest, Step } from '../quest';
+import { type Quest, shownLevel, type Step } from '../quest';
 import { Cast } from './cast';
 import { Props } from './props';
 import type { Act, Story, Tools } from './story';
@@ -139,15 +139,15 @@ export class Run implements Tools {
     if (this.story.traces) return null; const at = this.to, { quest } = this; if (!at) return null; const running = this.step !== null, s = running ? this.quests.step(quest.id) : null, person = !running || (!!s && !!talkOf(s) && !this.act);
     // (the name goes while "Talk" stands at the same spot)
     const h = this.o.game.hero.pos, close = person && this.o.calm && Math.hypot(at.x - h.x, at.z - h.z) < SPEAKS + 0.3;
-    return { id: quest.id, kind: person ? 'giver' : 'goal', at, name: close ? '' : quest.name, level: quest.level, rim: running || quest.kind === 'main' || undefined, ...(person ? { quest: running ? 'running' as const : 'new' as const } : {}) };
+    return { id: quest.id, kind: person ? 'giver' : 'goal', at, name: close ? '' : quest.name, level: shownLevel(quest), rim: running || quest.kind === 'main' || undefined, ...(person ? { quest: running ? 'running' as const : 'new' as const } : {}) };
   }
   private get lines(): Logged['lines'] { const s = this.quests.step(this.quest.id), n = this.act?.count?.(), /* (one without words of its own keeps the last he had: not those of a step that his answer left out) */ text = this.act?.says?.() ?? (s?.text || this.quest.steps.slice(0, s ? this.quest.steps.indexOf(s) : 0).reverse().find((x) => x.text && this.quests.past(this.quest.id, x.id))?.text); return text ? [{ text, ...(n ? { have: n.have, of: n.of } : {}) }] : []; }
-  /** (kept back by another story: the giver is away, and the log says why) */ private get kept(): Logged | null { const { quest, story, quests } = this; return story.kept && !this.open && quests.open(quest) ? { id: quest.id, name: quest.name, kind: 'side', state: 'new', area: this.o.ground.name, lines: [{ text: story.kept }], at: null, level: quest.level } : null; }
+  /** (kept back by another story: the giver is away, and the log says why) */ private get kept(): Logged | null { const { quest, story, quests } = this; return story.kept && !this.open && quests.open(quest) ? { id: quest.id, name: quest.name, kind: 'side', state: 'new', area: this.o.ground.name, lines: [{ text: story.kept }], at: null, level: shownLevel(quest) } : null; }
   /** (the main quest needs nobody who gives it: it stands there from when it is his turn, with its first step and the way to it) */
   get log(): Logged | null {
     if (this.story.traces) return null; const { quest } = this, main = quest.kind === 'main'; if (this.step === null && !(main && this.open)) return this.kept;
-    if (this.resting) return { id: quest.id, name: quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: [{ text: 'Rests until the mission here is over' }], at: null, level: quest.level, rests: true }; if (this.later) return null;
-    return { id: quest.id, name: quest.name, kind: main ? 'main' : 'side', state: 'running', area: this.o.ground.name, lines: this.step === null || this.act?.says?.()?.includes('\n') ? /* (an act may take two lines: what to do, and why) */ (this.act?.says?.() ?? quest.steps[0].text).split('\n').map((text, i) => (i ? { text, why: true } : { text })) : this.lines, at: this.to, level: quest.level };
+    if (this.resting) return { id: quest.id, name: quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: [{ text: 'Rests until the mission here is over' }], at: null, level: shownLevel(quest), rests: true }; if (this.later) return null;
+    return { id: quest.id, name: quest.name, kind: main ? 'main' : 'side', state: 'running', area: this.o.ground.name, lines: this.step === null || this.act?.says?.()?.includes('\n') ? /* (an act may take two lines: what to do, and why) */ (this.act?.says?.() ?? quest.steps[0].text).split('\n').map((text, i) => (i ? { text, why: true } : { text })) : this.lines, at: this.to, level: shownLevel(quest) };
   }
 
   end(): void { this.off(); this.alone(false); this.act?.end?.(); this.act = null; this.on = false; this.o.game.extras.delete(this.after); this.scene(null); this.story.end?.(this); this.cast.stop(); this.props.stop(); }
