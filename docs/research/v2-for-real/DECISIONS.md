@@ -557,3 +557,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   choice): the pieces are lanterns on wires over a board in the paving, warm for the south and cold for the north. The
   game is a whole one, 83 moves to mate, by the rules; what is taken goes dark and is hung up at the side. One may walk
   under it at any time and never stops it. Its one gang cuts the copper wires, in the lane to the north.
+- **The scrap yard lies in the court of the Foundry's round tower** (the builder's own choice): a hill of scrap one climbs
+  by eleven blocks, a flywheel on top, a claw that swings over the yard and a press that comes down on what it lets go.
+  It never comes down on whoever stands on top. The painted huts of the court are gone; its stair is the city's own.
