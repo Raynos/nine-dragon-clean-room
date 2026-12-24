@@ -20,3 +20,10 @@ it.each([['m15', 'to the square', spot('hanging-village', 'stop'), SQUARE], ['m1
   await follows(from, to, to, (m) => Number(m.slice(1)) < Number(id.slice(1)), (p) => { on += Math.hypot(p.x - last.x, p.z - last.z); still = p.x === last.x && p.z === last.z ? still + 1 : 0; last = { ...p }; if (still > 80) throw new Error(`he stands at ${JSON.stringify(p)}`); for (const c of camps) if (comes(c, p, level)) met.add(`${c.id}, level ${c.level}`); }).catch((e: Error) => { console.log(`${id}: ${e.message}`); });
   console.log(`${id}: ${on.toFixed(0)} m, ${camps.length} camps in ${CARDS.length} places`); expect(on).toBeGreaterThan(200); expect([...met]).toEqual([]);
 }, 120_000);
+/** a beginner whom an errand leads through them, from one stop to the next */
+const THROUGH = [['kite-roofs', 'goodnight-bridge'], ['goodnight-bridge', 'hanging-village'], ['hanging-village', 'engine-row'], ['goodnight-bridge', 'engine-row'], ['kite-roofs', 'four-towers'], ['cloud-gardens', 'four-towers'], /* (their bronze gates are shut before the story opens them: behind them, once they are open) */ ['four-towers', 'four-towers', 'north'], ['four-towers', 'white-wards', 'travel']] as [string, string, string?][];
+it.each(THROUGH)('at level 1, from %s to %s', async (a, b, at = 'stop') => {
+  const met = new Map<string, string>(); let on = 0, last = spot(a, 'stop'), end = '';
+  await follows(last, spot(b, at), undefined, () => a === 'four-towers', (p) => { on += Math.hypot(p.x - last.x, p.z - last.z); last = { ...p }; for (const c of camps) if (comes(c, p, 1) && !met.has(c.id)) met.set(c.id, `${c.id}, level ${c.level}, at ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`); }).then((r) => { end = `${r.left.toFixed(1)} m left, by ${r.names.join(', ')}`; }).catch((e: Error) => { end = e.message; });
+  console.log(`${a} to ${b}: ${on.toFixed(0)} m, ${end}, at ${last.x.toFixed(1)}, ${last.y.toFixed(1)}, ${last.z.toFixed(1)}`); expect([...met.values()]).toEqual([]);
+}, 120_000);

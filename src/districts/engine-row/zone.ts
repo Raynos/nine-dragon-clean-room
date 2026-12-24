@@ -14,6 +14,7 @@ import { BRAKE, DECK, FIVE, ROAD, YARD, by, type V3 } from './where';
 export const CAMP = 'engine-row.gate', MID = { x: -238.4, z: -103 } as const;
 /** past the last wheel, which stands: no gust there, and Zhen's students practise. And the company's fitter with a guard, up and down before the meter house and the
  *  grease shed: he takes the pins out of the wheels that stand */
+/** he walks on the only street there is, up from the Hanging Village: up to this level he lets one by, until he is struck (as the set guards of Goodnight Bridge do) */ const BY = 17;
 export const PRACTICE = 'engine-row.yard', PINS = 'engine-row.pins';
 const RAD = Math.PI / 180, BEAT = { x: -226.7, z: -189.6 } as const, TO = { x: .1, y: 0, z: 18.6 } as const, put = (x: number, z: number, id: string, turn: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x, y: ROAD + .05, z }, facing: turn * RAD }), pupil = (id: string, x: number, z: number, turn: number): DenFoe => put(YARD.x + x, YARD.z + z, id, turn);
 const FITTER = { ...OWN.baton!, elite: true, name: 'Company fitter', look: 'fitter', hp: OWN.baton!.hp * 4.5, dmg: 1.8 };
@@ -39,7 +40,7 @@ export const zone: Ground = {
   ] }, { id: PRACTICE, name: 'Practice yard', level: 19, respawn: 120, fewer: true, mark: { x: YARD.x, y: ROAD + .05, z: YARD.z }, box: { min: { x: YARD.x - 4.2, y: ROAD - 1, z: YARD.z - 5.6 }, max: { x: YARD.x + 4.3, y: ROAD + 2.5, z: YARD.z + 5.2 } }, /* (the city's felt floors end before the last wheel; and nobody has his post near the middle, where a player waits for the next ones) */ roof: { min: { x: YARD.x - 4.3, y: ROAD - 1, z: YARD.z - 6.6 }, max: { x: YARD.x + 6, y: ROAD + 2.5, z: YARD.z + 7.4 } }, bands: [
     [pupil('student', -1.5, 3.3, 90), pupil('student', .1, 3.3, -90), pupil('senior', 1.5, -2.9, -40)],
     [pupil('student', -1, -3.2, 90), pupil('student', .6, -3.2, -90), pupil('senior', -.9, 3.2, 160)],
-  ] }, { id: PINS, name: 'Company fitter', level: 19, hard: true, respawn: 90, mark: { x: BEAT.x, y: ROAD + .05, z: BEAT.z }, walks: { by: TO, pace: 1.1, notices: 6 }, box: { min: { x: BEAT.x - 2.6, y: ROAD - 1, z: BEAT.z - 2.4 }, max: { x: BEAT.x + 2.2, y: ROAD + 2.5, z: BEAT.z + TO.z + 2 } }, bands: [
+  ] }, { id: PINS, name: 'Company fitter', level: 19, lets: BY, hard: true, respawn: 90, mark: { x: BEAT.x, y: ROAD + .05, z: BEAT.z }, walks: { by: TO, pace: 1.1, notices: 6 }, box: { min: { x: BEAT.x - 2.6, y: ROAD - 1, z: BEAT.z - 2.4 }, max: { x: BEAT.x + 2.2, y: ROAD + 2.5, z: BEAT.z + TO.z + 2 } }, bands: [
     [{ ...put(BEAT.x, BEAT.z, 'baton', 0), own: FITTER }, put(BEAT.x - .9, BEAT.z - 1.7, 'baton', 0)],
   ] }],
   jobs: [
