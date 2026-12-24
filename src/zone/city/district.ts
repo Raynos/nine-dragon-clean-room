@@ -34,7 +34,7 @@ export interface Card {
   /** and if it has a travel stop: the district (its folder) whose outline it lies in, on whose card of the big map that stop is chosen */ onMap?: string;
   /** all that it dresses. It is fetched when he is within `NEAR` of this */ box: Box;
   /** Its own floor seen from above, corner by corner ([x, z]), where a neighbour's box lies over it: two streets side by side that part along a slanting
-   *  railing have boxes that overlap. Whoever stands on it is here, however small the other box is, and where his own box ends too early (`whose`) */ floor?: readonly (readonly [x: number, z: number])[];
+   *  railing have boxes that overlap. Whoever stands on it is here, however small the other box is, and where his own box ends too early (`whose`) */ floor?: readonly (readonly [x: number, z: number])[]; /** its floor lies high over other streets, and is its own only where he may `walk` */ aloft?: true;
   /** The city's plain pieces that lie wholly inside one of these are not drawn while the district is; they stay solid. Boxes and not
    *  numbers of pieces: every new city numbers them anew */ covers?: readonly Box[];
   /** now and then its power fails for a minute (open/happens.ts) */ fails?: true;
@@ -121,7 +121,7 @@ const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * 
 /** he stands over it: a line from him towards +x crosses its edge an odd number of times */
 const onFloor = ({ x, z }: Vec, { floor }: Card): boolean => !!floor && floor.reduce((odd, [ax, az], i) => { const [bx, bz] = floor[(i + 1) % floor.length]!; return (az > z) !== (bz > z) && x < ax + (z - az) / (bz - az) * (bx - ax) ? !odd : odd; }, false);
 /** how much of a say its box has there: on its own floor before all others, and beside the floor it names after those that name none (a bank's box lay over the yard behind it) */
-const claims = (p: Vec, c: Card): number => (!c.floor ? 1 : onFloor(p, c) && /* (at his height, too: the great wheel's planks lie 60 m over the village's first row, and whoever stood there was taken for somebody in its basket) */ (!c.walk || c.walk.some((b) => away(p, b) < 1)) ? 2 : 0);
+const claims = (p: Vec, c: Card): number => (!c.floor ? 1 : onFloor(p, c) && /* (at his height, too: the great wheel's planks lie 60 m over the village's first row, and whoever stood there was taken for somebody in its basket) */ (!c.aloft || c.walk?.some((b) => away(p, b) < 1)) ? 2 : 0);
 export const whose = (p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null =>
   all.filter((c) => { const { min, max } = c.box, level = p.y >= min.y && p.y <= max.y; return away(p, c.box) <= (c.id === was && level ? KEEPS : 0) || (level && onFloor(p, c)); }).sort((a, b) => Number(!!b.open) - Number(!!a.open) || claims(p, b) - claims(p, a) || size(a.box) - size(b.box))[0] ?? null;
 const kept = new Map<string, Looks>();

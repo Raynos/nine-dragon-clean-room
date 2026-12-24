@@ -10,7 +10,7 @@ export const card: Card = {
   ...(STANDS ? { open: true as const } : {}), id: 'village-wheel', partOf: 'hanging-village', number: 16, name: 'Hanging Village', stops: {},
   box: { min: { x: x0 - .4, y: LOW - 1.5, z: z0 - .4 }, max: { x: FOOT.x + CAGE.half + .2, y: 413, z: z1 + .4 } },
   // (only the planks at the lip: at the lower end he is on the village's first row)
-  floor: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]],
+  floor: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], aloft: true,
   walk: [{ min: { x: x0 - .3, y: HIGH - 1.5, z: z0 - .3 }, max: { x: x1 + .3, y: HIGH + 12, z: z1 + .3 } }, /* the basket, all the way */ { min: { x: ROW_END.x - .1, y: LOW - 1, z: FOOT.z - 1.8 }, max: { x: FOOT.x + 1.6, y: HIGH + 6, z: FOOT.z + 1.8 } }],
   // the city's plain stall and poles on that terrace: the planks lie there now
   gone: [{ min: { x: -191, y: HIGH + .1, z: -97.2 }, max: { x: -182.4, y: HIGH + 4, z: -86.4 } }],
