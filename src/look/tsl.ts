@@ -9,7 +9,7 @@ const t = TSL as unknown as Record<string, any>;
 export const {
   Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dFdx, dFdy, dot, exp,
   float, floor, fract, fwidth, hash, instanceIndex, length, luminance, max, min,
-  log2, mix, mod, mrt, normalGeometry, normalView, normalViewGeometry, normalWorldGeometry, normalize, output, packNormalToRGB,
+  log2, mix, mod, modelWorldMatrixInverse, mrt, normalGeometry, normalView, normalViewGeometry, normalWorldGeometry, normalize, output, packNormalToRGB,
   pass, positionGeometry, positionView, positionWorld, positionWorldDirection, pow, reflector, renderOutput, sample, screenCoordinate,
   screenUV, sin, smoothstep, sqrt, step, texture, texture3D, transformNormalToView, uniform, unpackRGBToNormal,
   uv, vec2, vec3, vec4, velocity,
