@@ -6,6 +6,7 @@ import type { Vec } from '../core/hook';
 import { G_PLATFORM, G_WORLD, groups, type Physics } from '../core/physics';
 import { M } from '../metrics';
 import { endless, real } from '../core/ends';
+import { atOnce, Slowly } from '../core/breath';
 
 /** a corner of a path; `drop`: it is reached by stepping off an edge */
 export interface Way extends Vec { drop?: boolean }
@@ -75,25 +76,29 @@ export class GridNav implements Nav {
   private readonly nx: number;
   private readonly nz: number;
   /** node ids of each column, highest first */
-  private readonly cols: number[][];
+  private readonly cols: number[][] = [];
   readonly pos: Vec[] = [];
   private readonly links: Link[][] = [];
   /** pieces of ground joined by walking, and which pieces each can get to (edges are one way) */
   private readonly piece: number[] = [];
   private readonly gets: Set<number>[] = [];
   // the search's own scratch, kept between searches
-  private readonly g: Float64Array;
-  private readonly seen: Uint32Array;
-  private readonly from: Int32Array;
-  private readonly byDrop: Uint8Array;
+  private g = new Float64Array(0);
+  private seen = new Uint32Array(0);
+  private from = new Int32Array(0);
+  private byDrop = new Uint8Array(0);
   private run = 0;
 
-  constructor(private phys: Physics, private box: Box3) {
+  constructor(private phys: Physics, private box: Box3, /** builds() comes piece by piece (making) */ later = false) {
     this.nx = Math.floor((box.max.x - box.min.x) / PITCH) + 1;
     this.nz = Math.floor((box.max.z - box.min.z) / PITCH) + 1;
-    this.cols = Array.from({ length: this.nx * this.nz }, (_, i) => this.feel(i % this.nx, Math.floor(i / this.nx)));
-    this.join();
-    this.pieces();
+    if (!later) atOnce(this.builds());
+  }
+  /** The same in pieces, for a place he is only on his way to: in one go a camp's roof or a boss's floor takes a picture 15 to 30 ms */
+  static *making(phys: Physics, box: Box3): Generator<undefined, GridNav> { const its = new GridNav(phys, box, true); yield* its.builds(); return its; }
+  private *builds(): Generator<undefined, void> {
+    for (let i = 0; i < this.nx * this.nz; i++) { this.cols.push(this.feel(i % this.nx, Math.floor(i / this.nx))); if (i % 8 === 7) yield; }
+    yield* this.join(); this.pieces(); yield;
     const n = this.pos.length;
     this.g = new Float64Array(n); this.seen = new Uint32Array(n); this.from = new Int32Array(n); this.byDrop = new Uint8Array(n);
   }
@@ -133,8 +138,9 @@ export class GridNav implements Nav {
     return best;
   }
 
-  private join(): void {
+  private *join(): Generator<undefined, void> {
     for (let k = 0; k < this.nz; k++) for (let i = 0; i < this.nx; i++) for (const n of this.col(i, k)) {
+      if (n % 8 === 7) yield;
       const p = this.pos[n], side = DIRS.map(([dx, dz]) => this.on(i + dx, k + dz, p.y));
       // no cutting corners: a diagonal needs both its sides
       for (let d = 4; d < 8; d++) if (side[d - 4] < 0 || side[(d - 3) % 4] < 0) side[d] = -1;
@@ -234,4 +240,13 @@ export class GridNav implements Nav {
     if (!out.length) out.push({ ...goal });
     return out;
   }
+}
+
+/** A grid that nobody asks yet: it is felt in the pictures to come, and what is left of it at once as soon as somebody asks */
+export class LateNav implements Nav {
+  private readonly its: Slowly<GridNav>;
+  constructor(phys: Physics, box: Box3) { this.its = new Slowly(GridNav.making(phys, box)); /* (he left, and its world with him) */ this.its.soon().catch(() => undefined); }
+  nearest(p: Vec, r?: number): Vec | null { return this.its.now().nearest(p, r); }
+  path(from: Vec, to: Vec): Way[] | null { return this.its.now().path(from, to); }
+  lineClear(from: Vec, to: Vec): boolean { return this.its.now().lineClear(from, to); }
 }

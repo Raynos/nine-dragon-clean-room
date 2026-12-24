@@ -8,7 +8,8 @@ import type { GridNav } from '../foes/nav';
 import type { Boss } from '../foes/bosses/bodies';
 import { partsOf, type Parts } from '../yard/parts';
 import { FENCE } from './city/district';
-import { floorRound, makesRoom } from './floor';
+import { Slowly } from '../core/breath';
+import { floorMaking, floorRound, makesRoom } from './floor';
 import { headTalk } from './head-talk';
 import { headFight } from './heads';
 import type { Offer, Part, Running, Zone } from './open';
@@ -63,10 +64,16 @@ export class There implements Running {
   private missed(): void { const [id] = [...this.cost].sort((a, b) => b[1] - a[1])[0] ?? [], text = id && this.h.learns?.[id]; if (text && this.tries >= TOLD) this.o.mmo.note({ type: 'say', text }); }
   private stands(): void {
     const { h, o, mark, again } = this, { game, fight, visit } = o; this.late = 0.25; this.clears(); makesRoom(game, mark.at, this.way);
-    const nav = h.walks ? h.walks(o, mark) : floorRound(fight.phys, mark.at, ...(h.floor ?? [])); if (!nav) return;
+    const nav = h.walks ? h.walks(o, mark) : this.floor(); if (!nav) return;
     this.own = []; this.won = !!again || visit.won.heads.includes(h.id); this.lvl = h.level(o); this.fights = false; this.away = 0;
     const is = this.is = h.stands({ o, mark, tries: this.tries, level: this.lvl, parts: this.parts, nav, beaten: () => { this.beaten(); }, presses: (all) => { this.own = all.map((q) => ({ ...q, always: true })); if (this.fights) this.offers(); } });
     if (this.won) o.haul.again.add(is.foe); is.foe.hold(1e9); headFight(fight, again ? { beatHead: () => { again.wins(); return false; } } : visit, is.foe, h.id); if (again) is.foe.warden = false; game.wears(is.foe, is.wears); game.light.edge?.on(is.wears.group); this.offers();
+  }
+  private slow: Slowly<GridNav | null> | null = null; private felt = false;
+  /** His floor: the first time in pieces, while one is still on the way to him (stands() asks again until it is there), and from then on at once */
+  private floor(): GridNav | null {
+    const { o: { fight: { phys } }, mark: { at }, h: { floor = [] } } = this; if (this.felt) return floorRound(phys, at, ...floor);
+    if (!this.slow) { this.slow = new Slowly(floorMaking(phys, at, ...floor)); this.slow.soon().catch(() => { this.slow = null; }); } const { is } = this.slow; if (is === undefined) return null; this.slow = null; this.felt = !!is; return is;
   }
   private clears(): void { const { is } = this; this.is = null; if (!is) return; is.end?.(); this.o.fight.remove(is.foe); }
   private offers(): void {
