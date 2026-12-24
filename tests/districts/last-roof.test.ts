@@ -9,7 +9,7 @@ import { Rides } from '../../src/core/rides';
 import { card } from '../../src/districts/last-roof/card';
 import { machines, runs, type Machines } from '../../src/districts/last-roof/moving';
 import { people } from '../../src/districts/last-roof/people';
-import { ground, shapes } from '../../src/districts/last-roof/shapes';
+import { edge, ground, shapes } from '../../src/districts/last-roof/shapes';
 import { CARVED, FLIGHTS, FLOORS, GALLERY, HOLES, LIFTS, PLATES, ROOF, STANDS, lane, x, z } from '../../src/districts/last-roof/where';
 import { zone } from '../../src/districts/last-roof/zone';
 import { M } from '../../src/metrics';
@@ -69,5 +69,6 @@ describe('under the last roof', () => {
     for (const [name, { at }] of Object.entries(card.spots)) expect(free(at, .2), name).toBeUndefined(); for (const c of zone.camps) for (const f of c.bands.flat()) { expect(free(f.at, .4), `${c.id} ${f.own?.name}`).toBeUndefined(); expect(f.at.x > c.box.min.x && f.at.x < c.box.max.x && f.at.z > c.box.min.z && f.at.z < c.box.max.z, c.id).toBe(true); } for (const p of people.stands) if (p.role !== 'sitter') expect(free(p.at, .15), p.id).toBeUndefined();
     for (const [i, a0, a1, c0, c1] of STANDS) for (const h of HOLES.filter((q) => q.i === i)) expect(a1 < h.a0 || a0 > h.a1 || c1 < h.c0 || c0 > h.c1, `${i}: ${a0}`).toBe(true); expect(LIFTS.length + ROOF).toBe(11);
   });
+  it('has no railing of the kit\'s, and the kit takes that', async () => { expect((await edge.railing()).things).toEqual([]); });
   it('is drawn from few triangles', () => { const { look } = shapes({ phone: false }); let n = 0; for (const s of [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet]) n += s?.triangles ?? 0; expect(n).toBeGreaterThan(3000); expect(n).toBeLessThan(200_000); });
 });

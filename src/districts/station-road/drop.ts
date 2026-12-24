@@ -37,6 +37,7 @@ export function drop(rails: readonly (readonly [number, number, number, number])
 
   /** the railing itself, and what lays it out anew as he walks */
   async function railing(): Promise<{ things: THREE.Object3D[]; draw(eye: THREE.Vector3): void }> {
+    if (!RUNS.length) return { things: [], draw() { /* (a part without a drop: ../last-roof) */ } };
     const props = await openStationRoad(), mats = ALL.map(({ at, turn, wide }) => new THREE.Matrix4().compose(new THREE.Vector3(at[0], at[1], at[2]), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn * Math.PI / 180), new THREE.Vector3(wide / STEP, 1, 1)));
     const make = (near: 2 | 0): THREE.InstancedMesh => { const g = new Green(); props.put(g, 'railing', { near }); const m = new THREE.InstancedMesh(g.build(), props.material(), ALL.length); m.name = `the railing at the drop, ${near ? 'near' : 'far'}`; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; }, fine = make(2), flat = make(0);
     const was = new THREE.Vector3(Infinity, 0, 0);

@@ -1,5 +1,5 @@
-// The hall on top and its master: the Governor, a loading machine that nobody steers any more. The less is left of it, the faster the two belts of its hall run, and twice it whistles for two of the
-// men who feed it. As long as it stands, the gate to the last stair is shut.
+// The hall on top and its master: the Governor, who rules what runs in the tower, with a hook on a chain in either hand. The less is left of him, the faster the two belts of his hall run, and twice he
+// whistles for two of his men. As long as he stands, the gate to the last stair is shut.
 import type { Extra, Game } from '../../../pages/one/types';
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
@@ -7,10 +7,9 @@ import { OWN, send } from '../../foes/kinds';
 import { FLOORS, x, z } from './where';
 
 export const CHIEF = 'last-roof.governor'; const Y = FLOORS[8], SEAT = { a: 13.5, c: 9.25 } as const;
-export const GOVERNOR: DenFoe = { kind: 'cleaver_boy', at: { x: x(SEAT.a), y: Y + .05, z: z(SEAT.c) }, facing: -Math.PI / 2, own: { ...OWN.loader!, elite: true, name: 'The Governor', zh: '調速機', hp: OWN.loader!.hp * 1.9, dmg: 1.25, speed: 2.7, levels: [20, 20],
-  asks: 'Its front is plate, its engine is at the back. The belts run faster the less is left of it: let them carry you round behind it.' } };
-/** m/s of the belts with all its health, and with none; and what is left of it when it whistles */
-const PACE = [1.2, 4.2] as const, CALLS = [.66, .33] as const, /** s in its hall with nobody there: it was beaten before */ EMPTY = 5;
+export const GOVERNOR: DenFoe = { kind: 'cleaver_boy', at: { x: x(SEAT.a), y: Y + .05, z: z(SEAT.c) }, facing: -Math.PI / 2, own: { ...OWN.winchman!, name: 'The Governor', zh: '調速師', hp: 11.5, dmg: 1.25, levels: [20, 20] } };
+/** m/s of the belts with all his health, and with none; and what is left of it when he whistles */
+const PACE = [1.2, 4.2] as const, CALLS = [.66, .33] as const, /** s in his hall with nobody there: he was beaten before */ EMPTY = 5;
 /** the men come from the stair and from the far corner */ const COMES = [[7.5, 15.4], [20.5, 3.4]] as const;
 
 export class Hall implements Pick<Extra, 'stop'> {

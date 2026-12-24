@@ -17,7 +17,7 @@ export const zone: Ground = {
   id: card.id, name: 'Under the Last Roof', levels: [20, 20], fixed: true, closed: true, rares: [], spots: S, people, quiet: [S.stove!.at],
   camps: [
     gang(WATCH, 'Company watch', 0, 8.4, E, 2.6, 15.6, [[man('shield', 0, 14.6, 9.4, -90), man('baton', 0, 16.4, 7.4, -90), man('baton', 0, 16.2, 11.6, -90), man('rifle', 0, 24.6, 11.4, -90)]]),
-    gang(SHIFT, 'Night shift', 3, 10.8, E, 2.8, 15.6, [[man('docker', 3, 15.2, 7.4, -90), man('docker', 3, 15.4, 11.4, -90), man('hookman', 3, 21, 6.6, -90), man('winchman', 3, 21.4, 11.2, -90)]]),
+    gang(SHIFT, 'Night shift', 3, 10.8, E, 2.8, 15.6, [[man('docker', 3, 15.2, 7.4, -90), man('docker', 3, 15.4, 11.4, -90), man('hookman', 3, 21, 6.6, -90), man('slinger', 3, 23, 11.2, -90)]]),
     gang(BLADES, 'Hired blades', 5, 17.8, E, 2.8, B, [[man('dashsword', 5, 20, 7.6, -90), man('knives', 5, 22, 10, -90), man('spear', 5, 23.8, 13.4, -90), man('dashsword', 5, 24.6, 6.4, -90)]], { hard: true }),
     gang(CHIEF, 'The Governor', 8, N, E, 2.8, 15.6, [[GOVERNOR]], { hard: true }),
   ],
