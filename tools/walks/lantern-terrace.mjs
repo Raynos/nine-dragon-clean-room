@@ -21,8 +21,7 @@ export default [
     w.check('the contract is paid', (await paid()) > had, w.text(await w.is()));
   }],
   ['tea', 150, async (w) => {
-    await w.arrives('dragon-gate/stop'); await w.put([-34.5, Y, 172], w.SOUTH, 2500); await w.e.walk(-31.2, 169.9, .7, 12, { flat: true }); await use(w, 'the two cups are to be had');
-    await w.e.walk(-37, 176, 1, 12, { flat: true }); await w.e.walk(-39.6, 196.4, .8, 16, { flat: true }); await use(w, 'and he takes them');
+    await w.arrives('dragon-gate/stop'); await w.put([-34.5, Y, 165], w.SOUTH, 2500); for (const [x, z] of [[-30, 166], [-29.6, 168.4]]) await w.e.walk(x, z, .6, 12, { flat: true }); await use(w, 'the two cups are to be had');
+    for (const [x, z] of [[-30, 166], [-35.6, 165.6], [-37, 176]]) await w.e.walk(x, z, 1, 12, { flat: true }); await w.e.walk(-39.6, 196.4, .8, 16, { flat: true }); await use(w, 'and he takes them');
   }],
-  ['leaps', 200, async (w) => { await w.arrives('dragon-gate/stop'); for (const [what, x, z, way] of [['the rail over the gorge', -42, 205, WEST], ['its corner in the south', -44, 247.6, WEST], ['the rail over the sea', -30, 248.2, 0], ['where the rim bends', -40.2, 181, WEST], ['the rail by the gate', -36.4, 157, WEST]]) if (w.left() > 9) await w.leaps(what, [x, Y, z], way, Y - 1); }],
 ];

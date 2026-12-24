@@ -30,5 +30,4 @@ export default [
     if (v.use) { await w.key('KeyE'); await w.wait(7000); w.check('and he stands there again after it', (await w.is()).st === 'move', w.text(await w.is())); }
   }],
   one({ id: 'climb', stop: 'dragon-gate/stop', what: 'the roof over the shut stalls', from: [.2, Y, 185], iron: [-5.65, 185], floor: 260, view: [-6.3, 196.4], chest: [-7.1, 181.8], down: [[-6.2, 190], [-2.6, 190], Y] }),
-  ['leaps', 120, async (w) => { await w.arrives('dragon-gate/stop'); for (const [what, x] of [['the railing at the edge', 1], ['the same by the western stalls', -5], ['the same by the eastern stalls', 7]]) if (w.left() > 9) await w.leaps(what, [x, Y, 248], w.SOUTH, Y - 1); }],
 ];

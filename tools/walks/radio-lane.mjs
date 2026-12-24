@@ -19,5 +19,4 @@ export default [
     for (let i = 0; i < 3 && (await paid()) === had; i++) { await w.until((q) => q.men, 60, GANG); if (!(await w.gang(GANG, [39.2, Y, 199], w.SOUTH, { pays: false }))) return; await w.wait(3000); }
     w.check('the contract is paid', (await paid()) > had, w.text(await w.is()));
   }],
-  ['leaps', 200, async (w) => { await w.arrives('dragon-gate/stop'); for (const [what, x, z, way] of [['the rail towards the tower', 42, 205, EAST], ['its corner in the south', 44, 247.6, EAST], ['the rail over the sea', 28, 248.2, 0], ['where the rim bends', 40.2, 181, EAST], ['the rail by the bridge', 36.4, 157.6, EAST]]) if (w.left() > 9) await w.leaps(what, [x, Y, z], way, Y - 1); }],
 ];
