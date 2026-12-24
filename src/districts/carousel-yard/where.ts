@@ -15,6 +15,8 @@ export const ROUND = { x: 30.4, z: -52.6, ring: 3.775, plates: 8, from: 2, to: 5
 /** the wall of pinwheels, and how many in a row and a column */ export const WHEELS = { x: 39.2, z: -59.4, turn: 176, long: 4.4, high: 2.5, across: 8, up: 4 } as const;
 /** cords of bulbs, from the collar on the carousel's mast to the houses round it */
 export const CORDS: readonly (readonly [x: number, y: number, z: number])[] = [[20.4, 72.2, -56], [25.2, 71.4, -59.9], [34.4, 71.4, -60.9], [38, 72.6, -61.8], [49, 71, -44.2], [38, 73, -46.8], [24.6, 72.4, -42.3], [15.2, 72.2, -45.1]];
+/** over each way in, from fence to fence, an arch of bulbs with an animal on its beam: seen from the next yard it says what is here (from, to, which animal) */
+export const ARCHES: readonly (readonly [from: P, to: P, animal: number])[] = [[[20.9, -63.3], [24, -63.7], 0], [[9, -53.1], [9, -48.9], 2]];
 /** three animals that are not on the carousel yet: where they stand, and the way they look (degrees) */
 export const SPARES: readonly (readonly [x: number, z: number, turn: number])[] = [[52.2, -55.6, -118], [53.3, -51.4, -84], [52.4, -47.9, -52]];
 /** benches round it: they look at it */

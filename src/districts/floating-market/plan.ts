@@ -13,6 +13,8 @@ const GROUND: readonly Piece[] = [
   [at(-38.3), at(CANAL.x1), CANAL.z1, -77.4], [at(-38.3), at(-20.3), -77.4, -74], [at(-31.3), at(-20.3), -74, -71.2], [at(CANAL.x1), at(BASIN.x1), BASIN.z1, -76.9],
   // the northern one: the landing of the fish, the dry way along the pumps' hall, and the quay at the round tower
   [at(-38.2), at(-19.2), -89.6, CANAL.z0], [at(-20.65), at(-19.1), BASIN.z0, -89.6], [at(-20.65), tower, -111.3, BASIN.z0], [at(BASIN.x1), at(8), BASIN.z0, -95.5],
+  // and the eastern bank, up to the shadow players' fence
+  [at(BASIN.x1), at(3.4), -95.5, -76.9],
 ];
 const LAMPS: Quarter['lamps'] = [[-27.4, -78.4, 0], [-21.4, -86, 180], [-20.4, -107.6, 90], [5.4, -104.6, 180]];
 const LINES: Quarter['lines'] = [[-37.4, -75, -31.5, -78.4, 3.2], [-30.8, -72, -24, -78.3, 3.3], [-33, -89.4, -27.6, -85.6, 3], [-20.5, -100.2, -15.5, -100.2, 3.1]];

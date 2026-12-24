@@ -8,7 +8,7 @@ import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { boards } from '../riverside/crossing';
 import { knob, loose } from './animals';
-import { BOOTH, CORDS, FENCES, ROUND, SPARES, WHEELS, Y } from './where';
+import { ARCHES, BOOTH, CORDS, FENCES, ROUND, SPARES, WHEELS, Y } from './where';
 
 const RED: Paint = { scan: 'wood-dark', tint: [2, .34, .22], grime: .4, wet: .5 }, CREAM: Paint = { scan: 'plain', tint: [.8, .66, .43], wet: .3, grime: .4 }, DARK: Paint = { scan: 'wood-dark', tint: [.8, .5, .34], grime: .5, wet: .3 }, BRASS: Paint = { scan: 'plain', tint: [.78, .5, .14], metal: .9, wet: .8 }, CANE: Paint = { scan: 'plain', tint: [.46, .3, .12], grime: .4, wet: .1 }, INK: Paint = { scan: 'plain', tint: [.02, .014, .012] };
 const WARM = [1, .6, .26] as const, dye = (r: number, g: number, b: number): Paint => ({ scan: 'plain', tint: [r, g, b], wet: .3, glow: .05 }), COLOURS = [dye(.78, .05, .03), dye(.9, .5, .03), dye(.02, .3, .42), dye(.75, .7, .6), dye(.05, .4, .16), dye(.7, .13, .32)];
@@ -44,9 +44,18 @@ function spares(s: Shape): void {
   for (const [k, [x, z, turn]] of SPARES.entries()) s.at([x, Y, z], turn, () => { for (const v of [-.42, .4]) { s.box([-.34, .5, v - .05], [.34, .58, v + .05], DARK, { bevel: .012 }); for (const u of [-.27, .27]) s.box([u - .03, 0, v - .04], [u + .03, .5, v + .04], DARK); } s.at([0, -.03, 0], 0, () => loose(s, k)); });
   const wire = Array.from({ length: 9 }, (_, i): V3 => { const t = i / 8; return [54.7 - 5.7 * t, Y + 5 - .5 * Math.sin(t * Math.PI), -59.3 + 15 * t]; }); s.tube(wire, .012, INK, 4); for (const t of [.25, .5, .75]) { const [x, y, z] = wire[t * 8]!; s.tube([[x, y, z], [x, y - .5, z]], .01, INK, 4); s.tube([[x, y - .5, z], [x, y - .56, z], [x, y - .7, z]], .16, BRASS, 10, true); knob(s, [x, y - .74, z], .07, 1); s.lamp({ at: [x, y - 1, z], colour: WARM, power: 40, reach: 11, kind: 'lamp' }); }
 }
+function arches(s: Shape): void {
+  for (const [[ax, az], [bx, bz], animal] of ARCHES) s.at([(ax + bx) / 2, Y, (az + bz) / 2], Math.atan2(az - bz, bx - ax) * 180 / Math.PI, () => {
+    const h = Math.hypot(bx - ax, bz - az) / 2, on = (t: number): V3 => [-h * Math.cos(t * Math.PI), 3.12 + 2.05 * Math.sin(t * Math.PI), 0];
+    for (const x of [-h, h]) { s.box([x - .07, 0, -.07], [x + .07, 3.2, .07], RED, { bevel: .015 }); s.tube([[x, 3.2, 0], [x, 3.27, 0], [x, 3.36, 0], [x, 3.4, 0]], .09, BRASS, 10, true); }
+    s.box([-h, 2.94, -.09], [h, 3.12, .09], RED, { bevel: .02 }); for (const z of [-.1, .1]) for (const y of [2.97, 3.09]) s.tube([[-h, y, z], [h, y, z]], .012, BRASS, 5);
+    s.tube(Array.from({ length: 21 }, (_, i) => on(i / 20)), .035, BRASS, 7); const n = Math.round(h * 5.2); for (let i = 0; i < n; i++) { const [x, y] = on((i + .5) / n); for (const z of [-.07, .07]) knob(s, [x, y, z], .05, .9); }
+    s.tube([[0, 3.12, 0], [0, 3.8, 0]], .03, BRASS, 8); s.at([0, 3.16, 0], 90, () => { loose(s, animal); }); for (const z of [-1, 1]) s.lamp({ at: [0, 4.4, z * 1.1], colour: WARM, power: 24, reach: 9, kind: 'lamp' });
+  });
+}
 /** under the roof it is bright, and round it a ring of light lies on the paving */
 function lights(s: Shape): void { for (let i = 0; i < 8; i++) { const a = (i + .5) * Math.PI / 4; s.lamp({ at: [ROUND.x + Math.sin(a) * 4.3, Y + 2.95, ROUND.z + Math.cos(a) * 4.3], colour: WARM, power: 22, reach: 10, kind: 'lamp' }); } }
-export function drawnThings(b: Block): void { const s = b.walls; cords(s); booth(s); frame(s); lights(s); spares(s); const r = dice(97); for (const f of FENCES) boards(s, f, r); }
+export function drawnThings(b: Block): void { const s = b.walls; cords(s); booth(s); frame(s); lights(s); spares(s); arches(s); const r = dice(97); for (const f of FENCES) boards(s, f, r); }
 
 const turned = (x: number, z: number, turn: number, u: number, v: number, hx: number, hz: number, high: number): Solid => { const t = turn * Math.PI / 180; return { tone: 'wall', x: x + u * Math.cos(t) + v * Math.sin(t), y: Y + high / 2, z: z - u * Math.sin(t) + v * Math.cos(t), hx, hy: high / 2, hz, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) } }; };
 const along = (ax: number, az: number, bx: number, bz: number, thick: number, high: number): Solid => turned((ax + bx) / 2, (az + bz) / 2, Math.atan2(-(bz - az), bx - ax) * 180 / Math.PI, 0, 0, Math.hypot(bx - ax, bz - az) / 2 + .05, thick, high);
