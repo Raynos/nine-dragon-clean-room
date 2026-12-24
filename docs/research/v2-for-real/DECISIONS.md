@@ -336,3 +336,35 @@ under "Second pass".
   not change".
 - **Still to come:** a Chinese speaker for the names and signs, and people who play it.
 
+
+## Every open question answered (23 December, 21:30)
+
+Decided by the owner's stand-in for the owner, 23 December 2026. The owner may overrule any
+of these later;
+until then they hold, and they replace what stands above or in the script where the two
+disagree. Nothing waits for the owner any more.
+
+1. **Kang's funeral (mission 8):** it plays exactly as staged in "The Burying": the empty
+   coffin, the keys, the show, the knock nobody prompts, and Lok's fallback after 12 seconds.
+   It is built and opened.
+2. **The three endings (mission 20):** all three exactly as written in
+   `story-v2/missions/m16-m20.md`. No right one, no label on the save, the same length, the
+   same last picture.
+   - **Cut:** he kills her fast and gently and throws the switch alone. She never knows it
+     worked.
+   - **Turn your back:** he trusts her with his back. She lays the sword down, goes down and
+     carries water for the people she wronged.
+   - **Hold out a hand:** she takes it and they throw the switch together. She keeps Kang's
+     door, and Yun tears up the bill and leaves.
+3. **Shing is dead:** Zhen kills him on the stage in mission 19, cutscene C5, as written.
+   Mok's "Shing's dead, and my guards are dark." goes in, and with it that part of mission 18.
+4. **Rooms:** 5 to 8 good ones a district. This replaces "roughly 40 a district" and "about
+   1,000 interiors".
+5. **Voices:** missions open with subtitles first, the voices come later.
+6. **The Foundry's side story:** no new one. The ones in the script that are not built yet are
+   built.
+7. **Helpers:** at most 15 at once.
+
+**From now on:** a small question of design or story is answered by whoever builds, with their
+own best answer, and written down here. A big one goes to the owner's stand-in. No mission is parked to
+wait for an answer.
