@@ -42,6 +42,6 @@ export const card: Card = {
   stops: { stop: 'Coffin Row' },
   ways: [
     end('low', -123.9, Math.PI, 'coffin-north'), end('high', -123.9, Math.PI, 'coffin-north'), end('low', -50.5, -.17, 'coffin-south'), end('high', -50.5, -.17, 'temple-stair'),
-    flight(-100.9, LOWER, -121.9, 'coffin-river'), flight(-99.5, UPPER, -121.9, 'coffin-wall', 0, 2), flight(-97.75, UPPER, -124, 'coffin-north', Math.PI), flight(-109.1, LOWER, -60.3, 'coffin-river'), flight(-107.8, 158.09, -60.1, 'coffin-heights', 0, 2),
+    flight(-100.9, LOWER, -121.9, 'coffin-river'), flight(-99.5, UPPER, -121.9, 'coffin-wall', 0, 2), flight(-97.75, UPPER, -124, 'coffin-north', Math.PI), /* (not the river street's: that lies 38 m off, down the northern stair) */ flight(-109.1, LOWER, -60.3, 'coffin-under'), flight(-107.8, 158.09, -60.1, 'coffin-heights', 0, 2),
   ],
 };

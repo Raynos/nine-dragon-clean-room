@@ -12,7 +12,7 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 const shut = (y: number) => ({ at: { x: -98.3, y, z: -122.8 }, facing: Math.PI / 2, wide: 1.4, high: 2.4, to: 'coffin-between' });
 const PASSAGES = [box(-99, -86, 112.9, 116.2, -124, -121.6), box(-99.2, -86, 112.9, 116.2, -159.8, -148.6)] as const;
 export const card: Card = {
-  id: 'coffin-river', partOf: 'coffin-row', number: 8, name: 'Coffin Row', stops: { stop: 'Stone Cutters’ Street' },
+  id: 'coffin-river', partOf: 'coffin-row', number: 8, name: 'Coffin Row', open: true, stops: { stop: 'Stone Cutters’ Street' },
   box: box(-102, OUT + 1, 112.4, 149.2, -166.6, -76.6), walk: [SHAFT, ...PASSAGES, box(-88.6, -77.6, 111.6, 122.4, -166.6, -76.6), box(-88.6, OUT + .5, 111.6, 122.4, NORTH.z0 - .5, SOUTH.z1 + .5), box(-86, HEAD.x1 + .5, 111.6, 122.4, HEAD.z0 - .5, HEAD.z1 + .5)],
   // the plank road's small homes, its railing and lamps; its plates stay under the paving
   gone: [box(-91, -77.6, 113.4, 122.3, -166.8, PIER.z0 - .1), box(-91, -77.6, 113.4, 122.3, PIER.z1 + .1, -76)],
