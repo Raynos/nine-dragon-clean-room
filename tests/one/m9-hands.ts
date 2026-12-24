@@ -5,7 +5,7 @@ import { Rng } from '../../src/core/rng';
 import type { SledgeRun } from '../../src/one/m9/ride';
 import type { SungFight } from '../../src/one/m9/sung';
 import { AT, type WindingGate } from '../../src/one/m9/gate';
-import { STREET } from '../../src/one/m9/place';
+import { STREET, WAY } from '../../src/one/m9/place';
 import { GATE_AT, ROOM_AT } from '../../src/one/m9/where';
 import { byKeys, type Now, type Plays, type Where } from './by-keys';
 import { fights, plain } from './m12-hands';
@@ -33,6 +33,13 @@ function winding(n: Now): () => void {
     if (at.x < tables.x && at.x > tables.x - 1.1 && at.z > 1) tap('jump'); const w = GATE_AT.to(to.x, 0, to.z); if (Math.hypot(w.x - pos.x, w.z - pos.z) > 0.2) { n.look.yaw = Math.atan2(pos.x - w.x, pos.z - w.z); hand.move.y = 1; }
   };
 }
+/** From the steel to the rail: up through the middle of the gate and along the street, and there straight on */
+function home(n: Now): () => void {
+  return () => {
+    const { hand } = n, { pos } = n.g.hero, at = GATE_AT.from(pos), { foot } = STREET; if (at.x < WAY[1]!.x + 0.5) { plain(n); return; } hand.now += DT; hand.move.x = hand.move.y = 0;
+    const to = at.x > 0.5 && at.z < foot.z + 0.2 ? { x: 0, z: foot.z - 0.8 } : at.z < 1 && at.x > -2 ? { x: 0, z: 1.6 } : WAY[1]!, w = GATE_AT.to(to.x, 0, to.z); n.look.yaw = Math.atan2(pos.x - w.x, pos.z - w.z); hand.move.y = 1;
+  };
+}
 /** (when he tries again, the beat is there a moment before its rules are) */
 function ready(n: Now): void {
   const { fight } = n.p as { fight?: unknown }; if (n.think || !fight) return;
@@ -41,8 +48,8 @@ function ready(n: Now): void {
 export const hands: Plays = {
   begins(n) { if (n.id === 'stair') { const blow = fights(n, 'm9 stair'); n.think = () => { if (n.g.fight.foes.some((f) => f.alive && f.awake && !f.gone && !f.yielded)) blow(); else plain(n); }; } },
   acts(n) {
-    ready(n);
-    if (n.id === 'ride') { n.hand.now += DT; n.hand.move.x = n.hand.move.y = 0; n.think!(); return; } if (n.think && n.p.hands !== 'none') { if (n.id !== 'stair' && n.id !== 'out') n.hand.now += DT; n.think(); return; }
+    if (n.id === 'leave' && !n.think) n.think = home(n); ready(n);
+    if (n.id === 'ride') { n.hand.now += DT; n.hand.move.x = n.hand.move.y = 0; n.think!(); return; } if (n.think && n.p.hands !== 'none') { if (!['stair', 'out', 'leave'].includes(n.id)) n.hand.now += DT; n.think(); return; }
     if (n.id === 'cup' && n.p.hands === 'walk') { const { hero } = n.g, at = ROOM_AT.from(hero.pos), u = n.p.use?.(); n.hand.now += DT; n.hand.move.x = n.hand.move.y = 0; if (u) { if (n.t - n.pressed > 0.6) { n.pressed = n.t; n.hand.tap('interact'); } return; } const to = ROOM_AT.to(0.55, 0, -3.2); if (Math.hypot(at.x - 0.55, at.z + 3.2) > 0.15) { n.look.yaw = Math.atan2(hero.pos.x - to.x, hero.pos.z - to.z); n.hand.move.y = 1; } return; }
     plain(n);
   },
