@@ -8,6 +8,8 @@ import type { Ground } from '../../src/zone/grounds';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
 import { pointsOf } from '../../src/zone/works';
+import type { Vec } from '../../src/core/hook';
+import type { Way } from '../../src/zone/open/errand';
 
 // (those that open only after a mission as well: a gang of Riverside slept through all of this, for only what is open from the start was looked at)
 settle(() => true);
@@ -74,5 +76,33 @@ test('each place of a contract lies in the ground of its own street', async () =
   const out: string[] = [], all = EVERY.filter((c) => c.open);
   for (const card of open) { const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.();
     for (const { id, work, in: far } of zone?.jobs ?? []) if (work && !far) pointsOf(work).forEach((p, i) => { const is = whose(p, card.id, all)?.id, n = `${id}, place ${i + 1}`; if (is !== card.id && !OVER.includes(n)) out.push(`${n}: ${is}`); }); }
+  expect(out).toEqual([]);
+}, 60_000);
+/** what an open district's ground says, and where he starts in it */
+const grounds = async (): Promise<{ id: string; zone: Ground; from: Vec; spots: Ground['spots'] }[]> => (await Promise.all(open.map(async (card) => {
+  const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card; return zone ? [{ id: card.id, zone, from: (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at, spots: { ...spots, ...zone.spots } }] : [];
+}))).flat();
+/** how he comes there on foot, or null */
+const walks = (from: Vec, to: Vec): true | null => { const end = nav.path(from, to, 400_000)?.at(-1) as Vec | undefined; return end && Math.hypot(end.x - to.x, end.z - to.z) < 1.8 && Math.abs(end.y - to.y) < 1.2 ? true : null; };
+test('he gets to each board where contracts hang', async () => {
+  const out = (await grounds()).filter(({ zone, from }) => zone.board && !walks(from, zone.board)).map(({ id }) => id); expect(out).toEqual([]);
+}, 60_000);
+/** (the hot tea of the Night Market was to be brought to a street that was no longer there, until 24 December 2026) */
+const ERRANDS = Object.values(import.meta.glob<readonly Way[]>('../../districts/*/errands.json', { eager: true, import: 'default' })).flat();
+test('both ends of each errand lie in open streets of today, in their own ground, with a way from one to the other', async () => {
+  const all = await grounds(), cards = EVERY.filter((c) => c.open), out: string[] = []; expect(ERRANDS.length).toBeGreaterThan(0);
+  for (const { id, take, give } of ERRANDS) {
+    const ends = [take, give].map((e) => { const g = all.find((x) => x.id === e.place), at = typeof e.from === 'string' ? g?.spots?.[e.from]?.at : e.from; if (!g) out.push(`${id}: ${e.place} is no open street`); else if (!at) out.push(`${id}: ${e.place} has no spot ${String(e.from)}`); else if (whose(at, g.id, cards)?.id !== g.id) out.push(`${id}: its end lies outside ${g.id}`); return g && at ? { at, g } : null; });
+    const [a, b] = ends; if (a && !walks(a.g.from, a.at)) out.push(`${id}: no way to where it is taken`); if (a && b && !walks(a.at, b.at)) out.push(`${id}: no way to where it is given`);
+  }
+  expect(out).toEqual([]);
+}, 60_000);
+test('a contract that is done or goes on in another street finds it open, and itself there', async () => {
+  const all = await grounds(), jobs = new Set(all.flatMap(({ zone }) => zone.jobs.map((j) => j.id))), out: string[] = [];
+  for (const { zone } of all) for (const { id, in: far, chain } of zone.jobs) {
+    if (far && !all.find((x) => x.id === far)?.zone.jobs.some((j) => j.id === id)) out.push(`${id}: not to be done in ${far}`);
+    for (const t of chain?.through ?? []) if (!all.some((x) => x.id === t)) out.push(`${id}: leads through ${t}, which is no open street`);
+    for (const n of [chain?.after, chain?.next].flat()) if (n && !jobs.has(n)) out.push(`${id}: ${n} hangs nowhere`);
+  }
   expect(out).toEqual([]);
 }, 60_000);
