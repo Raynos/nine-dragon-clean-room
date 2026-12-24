@@ -28,15 +28,16 @@ const worst = (): Worst => ({ pin: 0, row: 0, side: 0, long: 0, inside: 0 });
 const KEYS = Object.keys(worst()) as (keyof Worst)[];
 
 it('uses one cloth material for everybody’s sheets and reads each sheet’s normal rows', () => {
-  const { params, seed, outfit } = CAST.girl, face = new THREE.Texture();
+  const { params, seed, outfit } = CAST.girl, face = new THREE.Texture(), other = new THREE.Texture();
   const scarf = create(params, seed, 'npc', { outfit, face });
-  const coat = create(params, seed, 'npc', { outfit: { ...outfit, scarf: null }, face });
+  const coat = create(params, seed, 'npc', { outfit: { ...outfit, scarf: null }, face: other });
   const slots = [scarf, coat].map((h) => h.meshes.find((m): m is THREE.Mesh => m instanceof THREE.Mesh && m.name === 'cloth')!);
   expect(scarf.clothGPU!.rows).not.toBe(coat.clothGPU!.rows);
   expect(slots[0].material).toBe(slots[1].material);
-  // skin and clothes too; a painted face is a person's own, and so is an age
+  // skin, clothes and heads too; the face painted on it is a person's own, and so is an age
   const part = (h: Hero, name: string) => h.meshes.find((m) => m.name === name) as THREE.Mesh;
-  expect(part(scarf, 'gear').material).toBe(part(coat, 'gear').material); expect(part(scarf, 'head').material).not.toBe(part(coat, 'head').material);
+  expect(part(scarf, 'gear').material).toBe(part(coat, 'gear').material); expect(part(scarf, 'head').material).toBe(part(coat, 'head').material);
+  expect([scarf, coat].map((h) => (part(h, 'head').userData.own as { face?: THREE.Texture }).face)).toEqual([face, other]); expect((part(scarf, 'head').userData.own as { face?: THREE.Texture }).face).toBe(face);
   const old = create({ ...params, age: 78 }, seed, 'npc', { outfit, face }), age = (h: Hero): number => (part(h, 'skin').userData.own as { age: { value: number } }).age.value;
   expect(part(old, 'skin').material).toBe(part(scarf, 'skin').material); expect(age(old)).toBe(1); expect(age(scarf)).toBe(0);
 
