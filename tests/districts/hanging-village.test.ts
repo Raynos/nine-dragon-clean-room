@@ -37,10 +37,10 @@ const stands = (x: number, y: number, z: number): boolean => { const h = gallery
 const beside = (x: number, y: number, z: number): boolean => TERRACES.some((t) => Math.abs(t.y - y) < .1 && z > t.from - .1 && z < t.to - .3 && x < t.front - .35 && x > t.front - t.deep + .3) || STAIR.landings.some((l) => Math.abs(l.y - y) < .1 && Math.abs(l.x - x) < l.deep / 2 - .3 && Math.abs(l.z - z) < .5);
 const rowAt = (y: number): number => Math.round((y - floorOf(0)) / 6.25);
 
-test('it costs no more than 385,000 triangles in all, 110,000 in one mesh, and 48 lamps (3.8 to 4.8 ms a picture with the first street alone, on 2026-12-22)', async () => {
+test('it costs no more than 386,000 triangles in all, 110,000 in one mesh, and 48 lamps (3.8 to 4.8 ms a picture with the first street alone, on 2026-12-22)', async () => {
   const { shapes: walls, lens: _, ...rest } = shapes({ phone: false }).look, n = [...Object.values(walls), ...Object.values(rest)].map((s) => (s as { triangles: number }).triangles), { lamps, look } = await load();
   console.log([...Object.keys(walls), ...Object.keys(rest)].map((k, i) => `${k} ${n[i]}`).join(', '), 'triangles', lamps?.length, 'lamps', Object.values(walls).reduce((s, w) => s + w.panes.length, 0), 'panes');
-  expect(Math.max(...n)).toBeLessThan(110000); expect(n.reduce((a, b) => a + b) + look!.movers!.reduce((a, { shape }) => a + shape.triangles, 0)).toBeLessThan(385000); expect(lamps!.length).toBeLessThanOrEqual(48);
+  expect(Math.max(...n)).toBeLessThan(110000); expect(n.reduce((a, b) => a + b) + look!.movers!.reduce((a, { shape }) => a + shape.triangles, 0)).toBeLessThan(386000); expect(lamps!.length).toBeLessThanOrEqual(48);
 });
 test('nobody is stopped on the planks by the ropes, and no spot stands in them', () => {
   for (const { x, y, z, hx, hy, hz } of solids()) {

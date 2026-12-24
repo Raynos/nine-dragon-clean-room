@@ -26,6 +26,10 @@ export const STAIR = {
   flights: RUNS.map((x, i) => ({ x, y: 324.92 + 3.125 * i })), turns: { south: -156.65, north: -161.48, wide: 1.15, rise: 3.11, steps: 17 }, id: 'second ', /** on from the last one to the topmost gallery (upper.ts) */ open: 8, /** (on to the ledge with the steel door) */ gap: GAP,
   landings: LANDS.map(([x, deep], i) => ({ x, z: i % 2 ? -156.02 : -162.11, y: 328.12 + 3.125 * i, deep })),
 };
+/** The end of each lower floor's gallery beside the stair's landing: .75 m stood open there, between the gallery's rail and the landing's, and one slipped through. From x to x, the height, and z */
+const SLOTS = SECOND.filter((h) => h.id[1] === '0' && h.row < 4).map((h) => { const l = STAIR.landings[h.row * 2 + 1]!; return { from: l.x + l.deep / 2 - .1, to: h.x + 3.03, y: h.y!, z: h.z - h.wide / 2 - .03 }; });
+/** solid as they are drawn */
+export const slotRails = (): Solid[] => SLOTS.map(({ from, to, y, z }) => ({ x: (from + to) / 2, y: y + .53, z, hx: (to - from) / 2, hy: .53, hz: .045, tone: 'wall' }));
 const wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .35, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 };
 /** what joins it: a step of planks from the stair's landing to each first gallery, boards over the gap between two houses, and a rail where the street ends over the path */
 export function secondRow(s: Shape): void {
@@ -34,6 +38,7 @@ export function secondRow(s: Shape): void {
     if (i === 0 && k < 5) for (let n = 0; n < 5; n++) { const c = luck('sill', k * 9 + n); s.box([edge - 1.75 + n * .34, y + .03, h.z - h.wide / 2 - .55], [edge - 1.42 + n * .34, y + .055, h.z - h.wide / 2 + .5 + c * .12], wood(.8 + c * .4), { bevel: .008 }); }
     if (i) for (let n = 0; n < 5; n++) { const c = luck('gap', i * 50 + k * 9 + n), z = h.z - h.wide / 2; s.box([edge - 1.8 + n * .35, y + .03, z - .5 + c * .1], [edge - 1.46 + n * .35, y + .05, z + .42 + c * .1], wood(.8 + c * .4), { bevel: .008 }); }
       }
+  SLOTS.forEach(({ from, to, y, z }, k) => poles(s, [[from, y, z], [to, y, z]], `slot${k}`));
   for (const [k, { front, deep, from, to, y }] of TERRACES.entries()) {
     const n = 21, w = (to - from) / n, back = front - deep; for (let i = 0; i < n; i++) { const c = luck('terrace', k * 60 + i), z = from + i * w; s.box([back, y - .045, z + .006], [front + (c - .4) * .1, y + .028 + (c - .5) * .01, z + w - .006], wood(.76 + c * .55), { skip: 'x' }); }
     for (const x of [front - .22, front - 2.4]) s.box([x - .09, y - .36, from - .06], [x + .09, y - .05, to + .04], OLD, { bevel: .012 }); for (const z of [from + .6, to - .5]) s.tube([[front - .25, y - .3, z], [rockAt(y - 2.4, z) + .1, y - 2.4, z]], .07, OLD, 6);

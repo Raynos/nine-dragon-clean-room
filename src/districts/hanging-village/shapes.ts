@@ -10,11 +10,11 @@ import { deck, deckSolids } from './deck';
 import { galleryRail, house, roofLid } from './houses';
 import { washing } from './linen';
 import { growth, handline, rock, rockSolids } from './rock';
-import { SECOND, STAIR, secondRow, terraceRails } from './second';
+import { SECOND, STAIR, secondRow, slotRails, terraceRails } from './second';
 import { upper, upperSolids } from './upper';
 import { kitchen, mender, stallLids, stallSolids } from './stall';
-import { dropEdges, greatRope, landingRails, path, plankRails, planks, ropeWork, stair, ties } from './way';
-import { HOUSES, LANDINGS, LOW, ROPES, ropeAt } from './where';
+import { dropEdges, flightRails, greatRope, landingRails, path, plankRails, planks, ropeWork, stair, ties } from './way';
+import { FLIGHTS, HOUSES, LANDINGS, LOW, ROPES, TURNS, ropeAt } from './where';
 
 /** the ropes hang a step before the rail, and nobody jumps through them */
 export const solids = (): Solid[] => ROPES.flatMap((_, i) => [0, 1, 2, 3].map((k): Solid => { const y = LOW + 3 + k * 6, [x, , z] = ropeAt(i, y); return { x, y, z, hx: .26, hy: 3, hz: .26, tone: 'wall' }; }));
@@ -28,5 +28,5 @@ export const shapes: Shapes = () => {
   path(way); kitchen(high); mender(high); handline(low); planks(way); stair(way); ropeWork(low); hangingWalk(low); ties(high); ROPES.forEach((_, i) => greatRope(ropes, i, 354));
   const cloth = washing(high, b.washing), green = growth(b.leaves);
   return { look: { shapes: { 'village-ropes': ropes, 'village-low': low, 'village-high': high, 'village-second': second, 'village-way': way, 'village-deck': over, 'village-across': b.walls, 'village-yards': yard }, rock: rock(324, 366, -172, -88), cloth, green, awnings: b.awnings, goods: b.goods, lens: [...HOUSES.map(roofLid), ...SECOND.map(roofLid), ...stallLids()] },
-    lamps: [...low.lamps, ...high.lamps, ...second.lamps, ...way.lamps, ...over.lamps, ...yard.lamps, ...b.walls.lamps], solids: [], ground: { solids: [...solids(), ...rockSolids(), ...landingRails({ landings: LANDINGS }), ...landingRails(STAIR), ...HOUSES.map(galleryRail), ...SECOND.map(galleryRail), ...terraceRails(), ...deckSolids(), ...upperSolids(), ...plankRails(), ...dropEdges(STAIR), ...boards(), ...yardFloor(), ...stallSolids()] }, prints: [] };
+    lamps: [...low.lamps, ...high.lamps, ...second.lamps, ...way.lamps, ...over.lamps, ...yard.lamps, ...b.walls.lamps], solids: [], ground: { solids: [...solids(), ...rockSolids(), ...landingRails({ landings: LANDINGS }), ...landingRails(STAIR), ...flightRails({ flights: FLIGHTS, turns: TURNS }, 1), ...flightRails(STAIR), ...HOUSES.map(galleryRail), ...SECOND.map(galleryRail), ...terraceRails(), ...slotRails(), ...deckSolids(), ...upperSolids(), ...plankRails(), ...dropEdges(STAIR), ...boards(), ...yardFloor(), ...stallSolids()] }, prints: [] };
 };

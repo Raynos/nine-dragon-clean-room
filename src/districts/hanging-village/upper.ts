@@ -29,6 +29,8 @@ export const RIMS: readonly Rim[] = [
   ...TURNINGS.flatMap(({ x0, x1, z0, z1, y }, i): Rim[] => { const back = i % 2 ? z1 : z0; return [...(i === 3 && carpOpen() ? [] : [[[x1, z0], [x1, z1], y, y, 90] as Rim]), ...(i < 3 ? [[[x0, back], [x1, back], y, y, i % 2 ? 0 : 180] as Rim] : [[[TO.x + 3.15, z1], [x1, z1], y, y, 0] as Rim]), ...(i ? [[[x0, z0], [x0, z1], y, y, 270] as Rim] : [])]; }),
   // the last landing's open side, beside the flight that comes up to it: with a gap for the bridge to the way up to Engine Row, once that is open
   [[lastStair() ? BRIDGE.from[0] + BRIDGE.wide / 2 + .02 : -176.45, SOUTH], [OUTER - HALF, SOUTH], TO.y!, TO.y!, 180],
+  // between the flight that comes up to the step from the last landing and the one that goes on from there: a slit 0.7 m wide over the drop, and whoever ran down past it stuck in it, for two minutes
+  [[STAIR.flights.at(-1)!.x + STAIR.turns.wide / 2 + .03, NORTH - .03], [OUTER - HALF - .03, NORTH - .03], FROM.y, FROM.y, 0],
 ];
 const wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .35, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, ROPE: Paint = { scan: 'plain', tint: [.46, .33, .17], wet: 0, grime: .5 };
 
