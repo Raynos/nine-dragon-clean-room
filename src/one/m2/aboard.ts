@@ -16,6 +16,7 @@ import type { BeatPart } from '../../zone/stories/beats';
 import type { Act, Role, Tools } from '../../zone/stories/story';
 import { FEI } from '../fei';
 import { FONG } from '../folk';
+import { comesIn, EAST, FAST, paceAt, under as lies, WEST } from './drop-time';
 import { RAIL_KING, SOUP, THIEVES } from './folk';
 import { SixTen } from './line';
 import { shot } from './talks';
@@ -25,10 +26,10 @@ export const ROLES: Readonly<Record<string, Role>> = {
   fong: { ...FONG, face: 'mrs-fong' }, fei: { ...FEI, face: 'fei' }, soup: SOUP,
   'rail-king': { ...RAIL_KING, face: 'rail-king' }, runner: { ...THIEVES[1]!, face: 'runner' }, third: { ...THIEVES[0]!, face: 'porter' },
 };
-/** m/s: past the bridge so slowly that he can choose a roof; from far off; and with a fight in car nine */
-const SLOW = 5, FAST = 16, ROLLS = 3; /** how loud it rolls at its fastest */ const LOUD = .5;
-/** the middle of the train (x): whole in the rock at either end; so far on that it slows down for the bridge; where car nine is when it gets light in it, close to where he jumped; and with car nine at the platform */
-const WEST = TRACK.from - AHEAD - 12, EAST = TRACK.to + AHEAD + 12, NEARS = 120 - AHEAD, BEGINS = 165 + AHEAD, HOME = 192 + AHEAD;
+/** m/s: with a fight in car nine */
+const ROLLS = 3; /** how loud it rolls at its fastest */ const LOUD = .5;
+/** the middle of the train (x): where car nine is when it gets light in it, close to where he jumped; and with car nine at the platform */
+const BEGINS = 165 + AHEAD, HOME = 192 + AHEAD;
 /** nobody has to beat them: after so long (s) the King comes in anyway. And the first has so much more health */
 const FIGHT = { most: 80, hp: 1.7 };
 /** the clock on the platform, and where he stands when all is over */
@@ -54,15 +55,15 @@ export class Aboard {
   // ---------------------------------------------------------------- the drop
   /** He stands over it and it pulls out under him; if he lets it go, it comes again out of the western rock. `lands`: he is on it */
   drop(lands: () => void): Act {
-    const { t } = this, { o } = t, { game } = o, { hero } = game, over: Vec = { x: GAP.x, y: BRIDGE.deck + 1, z: GAP.z }; let ready = false, off = -1, /** s that he stands on it */ stood = 0, shuts: (() => void) | null = null; const shut = (): void => { shuts?.(); shuts = null; };
-    const under = (): boolean => { const x = GAP.x - .7, { six } = this; return !!six && six.train.x + AHEAD + 8.5 > x && six.train.x - AHEAD - 7 < x; };
+    const { t } = this, { o } = t, { game } = o, { hero } = game, over: Vec = { x: GAP.x, y: BRIDGE.deck + 1, z: GAP.z }, /** where he waits for it: on the bridge, and not in its railing. (There the arrow pointed over the track, 'Drop on to the train' stood there before any train came, and he climbed over and fell) */ waits: Vec = { x: BRIDGE.x + .2, y: BRIDGE.deck, z: GAP.z }; let ready = false, off = -1, /** s that he stands on it */ stood = 0, shuts: (() => void) | null = null; const shut = (): void => { shuts?.(); shuts = null; };
+    const under = (): boolean => ready && !!this.six && lies(this.six.train.x, GAP.x - .7), wait = (): string => { const { six } = this; if (!six || !ready) return 'Wait on the bridge for the train'; const s = Math.ceil(comesIn(six.train.x, six.train.v, GAP.x - .7)); return `Wait on the bridge. The train comes in ${s} s`; };
     const jump = { id: 'on to the 6:10', at: over, reach: 2.6, word: 'Jump', press: () => { off = 0; shut(); shuts = opens(game.fight.phys); hero.walk = { to: { x: GAP.x - 1.3, y: hero.pos.y, z: GAP.z }, pace: 1, facing: -Math.PI / 2 }; } };
     void this.makes().then(() => { ready = true; }, (e: unknown) => { console.warn('the 6:10 does not come:', e); });
     return {
-      to: () => over, offers: () => (ready && off < 0 && hero.pos.y > BRIDGE.deck - .4 && under() ? [jump] : []), says: () => (!ready || under() ? null : 'Wait on the bridge. It comes again'),
+      to: () => (under() || off >= 0 ? over : waits), offers: () => (off < 0 && hero.pos.y > BRIDGE.deck - .4 && under() ? [jump] : []), says: () => (under() || off >= 0 ? null : wait()),
       tick: (dt) => {
         const { six } = this; if (!six || !ready) return; if (off >= 0 && (off += dt) > 2.5) { off = -1; hero.walk = null; shut(); } six.on(true);
-        const { train } = six; if (train.x > EAST) train.stands(WEST); if (train.ride.aboard === null) six.goes('east', train.x < NEARS ? FAST : SLOW);
+        const { train } = six; if (train.x > EAST) train.stands(WEST); if (train.ride.aboard === null) six.goes('east', paceAt(train.x));
         /* (whoever only brushed its edge slid on past it into the gorge, and no umbrella opened: from the ride's first tick on he is no more in the free city) */ stood = six.aboard && hero.grounded ? stood + dt : 0; if (stood > .25 && o.calm) { hero.walk = null; lands(); }
       },
       end() { hero.walk = null; shut(); },
