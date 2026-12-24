@@ -2,6 +2,11 @@
 // its own district's ground. One more part is one more line in PARTS.
 import { describe, expect, test } from 'vitest';
 import type { Solid } from '../../src/core/place';
+import { card as yardsCard } from '../../src/districts/boat-yards/card';
+import { people as yardsPeople } from '../../src/districts/boat-yards/people';
+import * as yards from '../../src/districts/boat-yards/plan';
+import * as yardsShapes from '../../src/districts/boat-yards/shapes';
+import { zone as yardsZone } from '../../src/districts/boat-yards/zone';
 import { card as square } from '../../src/districts/dragon-gate/card';
 import { card as terraceCard } from '../../src/districts/lantern-terrace/card';
 import { people as terracePeople } from '../../src/districts/lantern-terrace/people';
@@ -21,6 +26,7 @@ type XZ = readonly [number, number];
 const PARTS = [
   { card: terraceCard, people: terracePeople, zone: terraceZone, q: terrace.QUARTER, made: terraceShapes, ways: [{ wide: 4.9, along: [[-37.2, 171], [-38.6, 186], [-38.6, 245]] }, { wide: 4.9, along: [[-19.85, 171], [-19.85, 246]] }, { wide: 5.5, along: [[-15, 165.4], [-6, 165.4]] }, { wide: 1.8, along: [[-38, 248.1], [-6, 248.1]] }, { wide: 5, along: [[-33, 242], [-25, 242]] }, { wide: 3, along: [[-33.6, 156], [-35, 160]] }, { wide: 5, along: [[-34, 163.6], [-16, 163.6]] }] as { wide: number; along: XZ[] }[] },
   { card: laneCard, people: lanePeople, zone: laneZone, q: lane.QUARTER, made: laneShapes, ways: [{ wide: 4.9, along: [[38.2, 171], [39.2, 186], [39.2, 245]] }, { wide: 4.9, along: [[21.85, 171], [21.85, 246]] }, { wide: 5.5, along: [[8, 165.4], [17, 165.4]] }, { wide: 1.8, along: [[40, 248.1], [8, 248.1]] }, { wide: 2.2, along: [[35.9, 157], [36.6, 163], [21.85, 165.9], [21.85, 171]] }, { wide: 5, along: [[27, 204], [35, 204]] }] as { wide: number; along: XZ[] }[] },
+  { card: yardsCard, people: yardsPeople, zone: yardsZone, q: yards.QUARTER, made: yardsShapes, ways: [{ wide: 4.4, along: [[-58, -129.6], [-57.9, -142]] }, { wide: 3.6, along: [[-57.9, -142], [-61.4, -147.2]] }, { wide: 3.6, along: [[-70.2, -150.4], [-69.6, -156.4], [-72.4, -168], [-70.6, -178], [-70.6, -194], [-69, -200]] }, { wide: 1.6, along: [[-56.4, -167], [-56.4, -186]] }, { wide: 5, along: [[-72, -204], [-65, -204]] }] as { wide: number; along: XZ[] }[] },
 ];
 const yawOf = (b: Solid): number => (b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0);
 const within = (b: Solid, x: number, z: number, more = 0): boolean => { const yaw = yawOf(b), dx = x - b.x, dz = z - b.z; return Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) <= b.hx + more && Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw)) <= b.hz + more; };
@@ -41,17 +47,17 @@ describe.each(PARTS)('$card.id', ({ card, people, zone, q, made, ways }) => {
     expect(THINGS.some((b) => b.edge)).toBe(false);
   });
   test('nobody stands or walks in a thing, and all of them on the paving', () => {
-    for (const { id, at: p, role } of people.stands) { expect(paved(p.x, p.z), id).toBe(true); if (role !== 'sitter') expect(thing(p.x, p.z, .2), id).toBeUndefined(); }
+    for (const { id, at: p, role } of people.stands.filter((s) => s.at.y < Y + 1) /* (not who is on a bridge or a crane) */) { expect(paved(p.x, p.z), id).toBe(true); if (role !== 'sitter') expect(thing(p.x, p.z, .2), id).toBeUndefined(); }
     for (const { id, along } of people.rounds) for (const [x, z] of places(along.map((p) => [p.x, p.z] as const), .2)) { expect(paved(x, z), `${id} ${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(true); expect(thing(x, z, .25), `${id} ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeUndefined(); }
   });
   test('its gang stands free, and nobody of the street in its midst', () => {
     const { box, bands } = zone.camps[0]!; for (const { at: p } of bands.flat()) { expect(paved(p.x, p.z)).toBe(true); expect(thing(p.x, p.z, .4)).toBeUndefined(); expect(p.x > box.min.x && p.x < box.max.x && p.z > box.min.z && p.z < box.max.z).toBe(true); }
     for (const { id, at: p } of people.stands) expect(p.x < box.min.x || p.x > box.max.x || p.z < box.min.z - 3 || p.z > box.max.z + 3, id).toBe(true);
   });
-  test('his places are free, on the paving and on the district\'s own ground', () => { for (const [name, { at: p }] of Object.entries(card.spots)) { if (!name.endsWith('-keeper')) { expect(paved(p.x, p.z), name).toBe(true); expect(thing(p.x, p.z, .25), name).toBeUndefined(); } expect(groundOf(p), name).toBe(card.partOf); expect(p.y - Y).toBeCloseTo(.05); } });
+  test('his places are free, on the paving and on the district\'s own ground', () => { for (const [name, { at: p }] of Object.entries(card.spots).filter(([, m]) => m.at.y < Y + 1)) { if (!name.endsWith('-keeper')) { expect(paved(p.x, p.z), name).toBe(true); expect(thing(p.x, p.z, .25), name).toBeUndefined(); } expect(groundOf(p), name).toBe(card.partOf); expect(p.y - Y).toBeCloseTo(.05); } });
   test('there is a reason to go there', () => { const { finds, camps, jobs, keepers } = zone; expect(camps.length).toBeGreaterThan(0); expect(jobs.length).toBeGreaterThan(2); expect(finds!.views.length).toBeGreaterThan(1); expect(finds!.hidden.length).toBeGreaterThan(2); expect(keepers!.length).toBeGreaterThan(0); });
   test('what it draws', () => { const { look, lamps } = made.shapes({ phone: false }); let n = 0; for (const s of [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet]) n += s?.triangles ?? 0; console.log(card.id, n, 'triangles,', lamps.length, 'lamps'); expect(n).toBeLessThan(430_000); expect(lamps.length).toBeLessThan(180); });
 });
 test('the square and the street between them know the same ways', () => {
-  for (const { card } of PARTS) { const here = card.ways!.find((w) => w.to === square.id)!, there = square.ways!.find((w) => w.to === card.id)!; expect(Math.hypot(there.at.x - here.at.x, there.at.z - here.at.z), card.id).toBeLessThan(1); expect(stalls.joins!.filter((j) => j.to === card.id)).toHaveLength(card.joins!.length); }
+  for (const { card } of PARTS.filter((p) => p.card.partOf === square.id)) { const here = card.ways!.find((w) => w.to === square.id)!, there = square.ways!.find((w) => w.to === card.id)!; expect(Math.hypot(there.at.x - here.at.x, there.at.z - here.at.z), card.id).toBeLessThan(1); expect(stalls.joins!.filter((j) => j.to === card.id)).toHaveLength(card.joins!.length); }
 });

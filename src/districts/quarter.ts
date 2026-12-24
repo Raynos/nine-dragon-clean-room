@@ -70,7 +70,7 @@ export function quarter(q: Quarter): { edge: Drop; stood(): Solid[]; ground(): S
   /** what is solid of a thing `back` metres before its place */
   const stands = ([w, d, h]: readonly number[], x: number, z: number, turn: number, back = 0): Solid => { const t = turn * Math.PI / 180; return { tone: 'wall', x: x + Math.sin(t) * back, y: Y + h! / 2, z: z + Math.cos(t) * back, hx: w! * .46, hy: h! / 2, hz: d! * .46, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) } }; };
   const stood = (): Solid[] => [
-    ...q.goods.map(([part, x, z, turn]) => stands(PARTS[part].size, x, z, turn, part === 'stall' ? PARTS.stall.size[1] / 2 : 0)), ...q.benches.map(([x, z, turn]) => stands(WEST_MARKET['market-bench'].size, x, z, turn)), ...q.things.map(([name, x, z, turn]) => stands(WEST_MARKET[name].size, x, z, turn)),
+    ...q.goods.map(([part, x, z, turn]) => stands(PARTS[part].size, x, z, turn, part.startsWith('stall') ? PARTS.stall.size[1] / 2 : 0)), ...q.benches.map(([x, z, turn]) => stands(WEST_MARKET['market-bench'].size, x, z, turn)), ...q.things.map(([name, x, z, turn]) => stands(WEST_MARKET[name].size, x, z, turn)),
     ...q.lamps.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + 1.6, z, hx: .12, hy: 1.6, hz: .12 })), ...q.also?.() ?? [],
   ];
   const ground = (): Solid[] => [...floorsOf(q.ground, Y), ...edge.solids(), ...stood()];
