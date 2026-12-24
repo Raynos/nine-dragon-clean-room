@@ -10,13 +10,20 @@ const lead = (w) => w.p.evaluate(() => {
   const p = game.hero.pos, r = mmo.road(q.at), at = r?.at ?? q.at, far = (a) => Math.hypot(a.x - p.x, a.y - p.y, a.z - p.z);
   return { at: { x: at.x, y: at.y, z: at.z }, road: !!r, long: r ? Math.round(r.long) : null, name: r?.name ?? '', goal: [q.at.x, q.at.y, q.at.z].map((v) => +v.toFixed(1)), left: far(q.at), here: mmo.area?.name ?? '' };
 });
-/** after the arrow till its goal is no farther than a step. What it says each time another street begins */
+/** the way there by the floors, from corner to corner, when straight on has brought him nowhere */
+const round = (w, to) => w.p.evaluate((q) => { const g = window.one.game, way = (g.fight.nav.far ?? g.fight.nav).path(g.hero.pos, q, 60_000) ?? []; return [...way.slice(0, 6).map((c) => ({ x: c.x, y: c.y, z: c.z })), ...(way.length > 6 ? [] : [q])]; }, to);
+/** After the arrow till its goal is no farther than a step. (Straight at what it points at; and if that has got him nowhere for 5 s he looks for the way
+ *  round, as somebody does who sees the stair and its railing: he ran against the rail of the Foundry's stairhead, or past the foot of a flight on to the gallery beside it.) What it says each time another street begins */
 const follows = async (w, secs) => {
-  const end = Date.now() + secs * 1000; let l = await lead(w); for (let i = 0; i < 40 && !l?.road; i++) { await w.wait(250); l = await lead(w); } let been = '', was = await w.is(), still = Date.now(), lost = 0; if (!w.check('the arrow has a way on foot', !!l?.road, `${JSON.stringify(l)}${l ? '' : await w.p.evaluate(() => JSON.stringify(window.one.mmo.quests.map((q) => [q.id, q.name, !!q.at])))}`)) return false; await pic(w, `the arrow in ${l.here}`);
+  const end = Date.now() + secs * 1000; let l = await lead(w); for (let i = 0; i < 40 && !l?.road; i++) { await w.wait(250); l = await lead(w); } let been = '', was = await w.is(), still = Date.now(), lost = 0; /** the arrow's last corners, and where he was then */ const trail = []; /** where it has pointed, and since when */ let same = l.at, since = Date.now(), told = Date.now(); if (!w.check('the arrow has a way on foot', !!l?.road, `${JSON.stringify(l)}${l ? '' : await w.p.evaluate(() => JSON.stringify(window.one.mmo.quests.map((q) => [q.id, q.name, !!q.at])))}`)) return false; await pic(w, `the arrow in ${l.here}`);
   while (l && l.left > 1.2 && Date.now() < end) {
     if (!l.road && l.left > 12) lost++; if (l.here !== been) { been = l.here; w.say(`   ${l.here || 'nowhere'}: ${l.long} m on foot, by way of ${l.name || 'nothing more'}`, w.text(await w.is())); }
-    const to = l.at, begun = Date.now(); await w.e.walk(to.x, to.z, 0.3, 4, { flat: true, until: async () => { const n = await lead(w); return !n || Math.hypot(n.at.x - to.x, n.at.y - to.y, n.at.z - to.z) > 0.6; } }); if (Date.now() === begun) await w.wait(100);
-    const v = await w.is(); if (Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z) > 1.5) { was = v; still = Date.now(); } else if (Date.now() - still > 12_000) { await pic(w, 'he stands still'); return w.check('the arrow never leaves him standing', false, `${w.text(v)}; it points at ${to.x.toFixed(1)}, ${to.y.toFixed(1)}, ${to.z.toFixed(1)}; its goal ${l.goal}`); }
+    const to = l.at, begun = Date.now(); { const { x, y, z, st } = await w.is(); trail.push(`${((Date.now() - end) / 1000 + secs).toFixed(0)} s: ${x.toFixed(1)} ${y.toFixed(1)} ${z.toFixed(1)} ${st}, to ${to.x.toFixed(1)} ${to.y.toFixed(1)} ${to.z.toFixed(1)}`); if (y < was.y - 8) w.say(`   he has fallen, or been led down: ${trail.slice(-14).join(' | ')}`); } if ((await w.is()).st === 'hang') { await w.key('ShiftLeft', 80); await w.wait(700); }
+    if (Math.hypot(to.x - same.x, to.y - same.y, to.z - same.z) > 0.6) { same = to; since = Date.now(); }
+    const by = Date.now() - since < 5000 ? [to] : await round(w, to);
+    for (const c of by) { await w.e.walk(c.x, c.z, 0.35, 4, { flat: true, until: async () => { const n = await lead(w); return !n || Math.hypot(n.at.x - to.x, n.at.y - to.y, n.at.z - to.z) > 0.6; } }); if (Date.now() - begun > 9000) break; }
+    if (Date.now() === begun) await w.wait(100); if (Date.now() - told > 30_000) { told = Date.now(); w.say(`   ${l.long} m still`, trail.at(-1)); }
+    const v = await w.is(); if (Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z) > 1.5) { was = v; still = Date.now(); } else if (Date.now() - still > 12_000) { await pic(w, 'he stands still'); return w.check('the arrow never leaves him standing', false, `${w.text(v)}; it points at ${to.x.toFixed(1)}, ${to.y.toFixed(1)}, ${to.z.toFixed(1)}; its goal ${l.goal}. Before that: ${trail.slice(-14).join(' | ')}`); }
     l = await lead(w);
   }
   if (lost) w.say(`   ${lost} times there was no way on foot to go by`); return w.check('he has come where it leads', !!l && l.left <= 2.5, `${l?.left.toFixed(1)} m from ${l?.goal}; ${w.text(await w.is())}`);
