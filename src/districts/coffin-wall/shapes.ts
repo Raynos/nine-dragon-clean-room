@@ -4,8 +4,9 @@ import type { Shapes } from '../../zone/city/shapes';
 import { quarter } from '../quarter';
 import { aloft, steps } from './hall';
 import { QUARTER } from './plan';
+import { lidSolids, TO_MAKERS } from './shaft';
 
 const made = quarter(QUARTER);
 export const { edge, stood } = made;
-export const ground = (): Solid[] => [...made.ground(), ...steps(), ...aloft()];
-export const shapes: Shapes = (o) => { const all = made.shapes(o); return { ...all, ground: { ...all.ground, solids: [...all.ground.solids, ...steps(), ...aloft()] } }; };
+export const ground = (): Solid[] => [...made.ground(), ...steps(), ...aloft(), ...TO_MAKERS(), ...lidSolids()];
+export const shapes: Shapes = (o) => { const all = made.shapes(o); return { ...all, ground: { ...all.ground, solids: [...all.ground.solids, ...steps(), ...aloft(), ...TO_MAKERS(), ...lidSolids()] } }; };

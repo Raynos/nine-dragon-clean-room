@@ -18,7 +18,7 @@ export const card: Card = {
   gone: [box(-97, -87.4, 205.95, 214.8, -150.4, -124.45), box(-97, -87.4, 205.5, 214.8, -124.4, -106.6), box(-97, -87.4, 205.95, 214.8, -106.6, -82.6),
     // and a steel plate that lay askew over the joint between the square and the northern street, 8 cm over the paving
     box(-92.5, -88.2, 206.44, 206.6, -170.2, -166.3)],
-  unpainted: [box(-97, -84.4, 205.6, 214.6, -150.6, -82.6), box(-91.65, -84.4, 206.48, 214.6, -169.1, -150.6), box(-93.2, -78.3, 206.48, 214.6, -176.4, -169.1), box(HALL.x0 - .1, -92.1, 206.47, 210, HALL.z0 - .1, HALL.z1 + .1), box(-92.1, -91.3, 206.47, 209.6, HALL.gate[0], HALL.gate[1])],
+  unpainted: [/* the bands on the shaft's outer wall stick out over the flights: whoever went down close to the wall stood on one and got no lower */ box(-101.6, -101.3, 157, 209, -120.2, -119.6), /* two ceilings that stood out over the flights (shaft.ts) */ box(-93.3, -93.1, 161, 161.1, -122.9, -122.7), box(-95.2, -95, 195.4, 195.6, -122.9, -122.7), box(-97, -84.4, 205.6, 214.6, -150.6, -82.6), box(-91.65, -84.4, 206.48, 214.6, -169.1, -150.6), box(-93.2, -78.3, 206.48, 214.6, -176.4, -169.1), box(HALL.x0 - .1, -92.1, 206.47, 210, HALL.z0 - .1, HALL.z1 + .1), box(-92.1, -91.3, 206.47, 209.6, HALL.gate[0], HALL.gate[1])],
   ways: [
     { at: { x: -99.5, y: 158.54, z: -121.9 }, facing: Math.PI, wide: 1.7, high: 2.3, to: 'coffin-row' }, { at: { x: BRIDGE.x, y: Y, z: BRIDGE.z }, facing: BRIDGE.facing * Math.PI / 180, wide: 5.2, high: 3.2, over: 4, to: 'tower-bridge' },
     ...[170.55, 184.45, 193].map(shut), { at: { x: -99.5, y: 205.56, z: -121.9 }, facing: 0, wide: 1.4, high: 2.3, to: 'coffin-heights' },

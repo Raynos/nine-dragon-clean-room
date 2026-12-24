@@ -5,6 +5,7 @@ import type { V3 } from '../../look/parts/shape';
 import type { Front, StreetPlan } from '../../look/street/plan';
 import { at, type Piece, type Quarter } from '../quarter';
 import { hall, posts } from './hall';
+import { lids } from './shaft';
 import { FACE, HALL, MOUTH, NORTH, RIM, SQUARE, Y, face, rim } from './where';
 
 const door = (id: string, along: number) => ({ id: `makers ${id}`, at: along, y: Y + .03, wide: 1.2, high: 2.5, open: false });
@@ -43,7 +44,7 @@ const GROUND: readonly Piece[] = [
   [at(HALL.x0), at(SQUARE.x), HALL.gate[0], HALL.gate[1]], [at(HALL.x0), at(HALL.x1), HALL.gate[1], HALL.z1], [at(HALL.x0), at(HALL.x1), HALL.z0, HALL.gate[0]],
 ];
 export const QUARTER: Quarter = {
-  plan: PLAN, y: Y, ground: GROUND, ends: [], lamps: LAMPS, lines: LINES, goods: GOODS, benches: BENCHES, things: THINGS, more: hall, also: posts,
+  plan: PLAN, y: Y, ground: GROUND, ends: [], lamps: LAMPS, lines: LINES, goods: GOODS, benches: BENCHES, things: THINGS, more(b) { hall(b); lids(b); }, also: posts,
   // from the bridge's head round the north street, and down the gorge to the south end
   rails: [[NORTH.x1, NORTH.z0, NORTH.x1, -175.3], [NORTH.x1, -169.9, NORTH.x1, NORTH.z1], [NORTH.x1, NORTH.z1, -84.9, NORTH.z1], ...[...RIM].reverse().slice(1).map(([x, z], i) => { const [ax, az] = RIM[RIM.length - 1 - i]!; return [ax, az, x, z] as const; }), [-87.7, -83.4, -94.95, -83.4]],
 };

@@ -16,7 +16,7 @@ export const card: Card = {
   box: box(-102, OUT + 1, 112.4, 149.2, -166.6, -76.6), walk: [SHAFT, ...PASSAGES, box(-88.6, -77.6, 111.6, 122.4, -166.6, -76.6), box(-88.6, OUT + .5, 111.6, 122.4, NORTH.z0 - .5, SOUTH.z1 + .5), box(-86, HEAD.x1 + .5, 111.6, 122.4, HEAD.z0 - .5, HEAD.z1 + .5)],
   // the plank road's small homes, its railing and lamps; its plates stay under the paving
   gone: [box(-91, -77.6, 113.4, 122.3, -166.8, PIER.z0 - .1), box(-91, -77.6, 113.4, 122.3, PIER.z1 + .1, -76)],
-  unpainted: [box(-91, -77.6, 113, 122.3, -166.8, -76), box(-86.4, HEAD.x1 + .3, 113.5, 118, HEAD.z0 - .3, HEAD.z1 + .3)],
+  unpainted: [/* the bands on the shaft's outer wall stick out over the flights: whoever went down close to the wall stood on one and got no lower */ box(-101.6, -101.3, 112.4, 157, -120.2, -119.6), box(-91, -77.6, 113, 122.3, -166.8, -76), box(-86.4, HEAD.x1 + .3, 113.5, 118, HEAD.z0 - .3, HEAD.z1 + .3)],
   ways: [
     { at: { x: -100.9, y: 150, z: -121.9 }, facing: Math.PI, wide: 1.7, high: 2.3, over: 0, to: 'coffin-row' }, { at: { x: BRIDGE.x, y: Y, z: BRIDGE.z }, facing: BRIDGE.facing * Math.PI / 180, wide: 5.2, high: 3.2, over: 4, to: 'river-bridge' },
     ...[123.55, 132, 140].map(shut), { at: { x: -100.85, y: 113.46, z: -121.9 }, facing: 0, wide: 1.4, high: 2.3, to: 'coffin-foot' },
