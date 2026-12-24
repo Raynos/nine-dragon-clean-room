@@ -1,7 +1,7 @@
 # Nine Dragon: bigger districts, more ways
 
 > **State:** open, 2026-12-23, 20:00. The ground of all 24 districts is fixed in
-> `src/zone/city/territory.ts` and has its test. The first street is being opened.
+> `src/districts/ground.ts` and has its test. The first street is being opened.
 > Part of [the open zone](2026-12-22-opus-open-zone-PLAN.md).
 
 The owner, 23 December: the Night Market is tiny and feels claustrophobic; far more content
@@ -26,7 +26,7 @@ nothing that a mission uses has to move.
 ## The new ground
 
 Together 43% of the cube, and nearly half of all that is not rock. The rest is the gorge:
-the long views and the way for the umbrella. The exact boxes are in `territory.ts`.
+the long views and the way for the umbrella. The exact boxes are in `ground.ts`.
 
 | District           | Before |  Now | What fills the new space              |
 |--------------------|-------:|-----:|---------------------------------------|

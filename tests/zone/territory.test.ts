@@ -1,7 +1,8 @@
-// The ground of the 24 districts (src/zone/city/territory.ts): each large enough, none over another, and every travel stop on its own.
+// The ground of the 24 districts (src/districts/ground.ts): each large enough, none over another, and every travel stop on its own.
 import { expect, it } from 'vitest';
+import { TERRITORY } from '../../src/districts/ground';
 import { CARDS, type Box } from '../../src/zone/city/district';
-import { TERRITORY, groundOf, named } from '../../src/zone/city/territory';
+import { groundOf, named } from '../../src/zone/city/territory';
 
 const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * (max.z - min.z), CUBE = 500 ** 3, all = Object.entries(TERRITORY).flatMap(([id, boxes]) => boxes.map((b, i) => ({ id, i, b })));
 const over = (a: Box, b: Box): number => (['x', 'y', 'z'] as const).reduce((n, k) => n * Math.max(0, Math.min(a.max[k], b.max[k]) - Math.max(a.min[k], b.min[k])), 1);
