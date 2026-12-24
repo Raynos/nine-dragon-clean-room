@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import people from '../../story/people.json';
 import type { Note } from '../../src/mmo/state';
 import { Mmo } from '../../src/mmo/state';
-import { CARDS } from '../../src/zone/city/district';
+import { CARDS, whose } from '../../src/zone/city/district';
 import { Grounds, type Ground } from '../../src/zone/grounds';
 import { Haul } from '../../src/zone/haul';
 import { pinOf } from '../../src/zone/open/wardens';
@@ -22,6 +22,10 @@ describe('each of them', () => {
     // (whoever goes to where the mark is, and then to where it is next, comes to him: from any corner of any way)
     for (const way of w.ways) for (const from of way) { let p = { ...from }, legs = 0; while (far(p, standsAt(w)) > 1.6 && legs++ < 40) p = { ...towards(w, p) }; expect(far(p, standsAt(w))).toBeLessThan(1.7); }
   });
+});
+it('keeps him in the head\'s own district all the way there, or the contract and its mark go out under his feet', () => {
+  const left: string[] = []; for (const w of WARDENS) for (const [n, way] of w.ways.entries()) { let was: string | null = w.district; for (let i = 1; i < way.length; i++) { const a = way[i - 1]!, b = way[i]!, steps = Math.max(1, Math.ceil(far(a, b) * 2)); for (let k = 0; k <= steps; k++) { const f = k / steps, p = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, z: a.z + (b.z - a.z) * f }; was = whose(p, was)?.id ?? null; if (was !== w.district) { left.push(`${w.name}, way ${n}, leg ${i}: ${was} at ${Object.values(p).map((v) => v.toFixed(1)).join(', ')}`); break; } } } }
+  expect(left).toEqual([]);
 });
 /** a street of nobody with the name of a district that has a head, and a board or none */
 async function open(level: number, { board = true, paid = [] as string[], beaten = false } = {}) {

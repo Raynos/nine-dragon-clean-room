@@ -19,6 +19,8 @@ export const card: Card = {
   id: 'sparrow-town', number: 17, name: 'Sparrow Town',
   // (down to the net under her gantry, and out to its far rail. The dark stair's box lies beside that: ../sparrow-town-below/card.ts)
   box: { min: { x: 178, y: FLOOR - 10, z: 186 }, max: { x: 206, y: CEILING + 1, z: 250 } }, covers: [PLAIN],
+  // the street with its homes and the gantry under it: the box of the dark street below lies over the foot of the stair to her, and there the contract about her and its mark went out
+  floor: [[-1, -14.5], [61, -14.5], [61, 13.5], [-1, 13.5]].map(([s, q]) => spot(s!, q!)).map(([x, , z]) => [x, z] as const),
   // (thin fronts of the plain city inside the bays: hidden, and he ran into them)
   unpainted: ([[197.55, 245.46], [197.33, 241.38], [196.67, 224.45], [198.78, 210.09], [198.76, 209.27], [199.51, 199.3], [198.39, 197.77], [195.84, 195.05]] as const).map(([x, z]) => ({ min: { x: x - .1, y: FLOOR + .3, z: z - .1 }, max: { x: x + .1, y: FLOOR + 2.5, z: z + .1 } })),
   // the same street, but its lamps are out from then on (shapes.ts)
