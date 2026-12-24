@@ -9,5 +9,5 @@ const seat = (n: number, side: number) => { const [x, z, turn] = BENCHES[n]!, t 
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [4, 6], rares: [], camps: [], spots: card.spots, people, seats: [{ id: 'rink', ...seat(1, -.35) }, { id: 'drum side', ...seat(2, .4) }],
   finds: { views: [], hidden: [{ id: 'cold', look: 'kitbag', on: card.spots['find 1']!, holds: { pockets: 6 } }, { id: 'behind', look: 'satchel', on: card.spots['find 2']!, holds: { pockets: 6 } }] },
-  jobs: [workOf('ice-yard.block', 'Before it melts', 'Bring the fish seller a block of ice', { kind: 'bring', take: { at: { x: 41.2, y: Y + .03, z: 101 }, word: 'Take the block of ice' }, give: { at: { x: fx, y: Y + .03, z: fz }, word: 'Give him the ice' }, to: 'To the fish stall in the lane beside the Drum' })],
+  jobs: [workOf('ice-yard.block', 'A block on the shoulder', 'Bring the fish seller a block of ice', { kind: 'bring', take: { at: { x: 41.2, y: Y + .03, z: 101 }, word: 'Take the block of ice' }, give: { at: { x: fx, y: Y + .03, z: fz }, word: 'Give him the ice' }, to: 'To the fish stall in the lane beside the Drum' })],
 };
