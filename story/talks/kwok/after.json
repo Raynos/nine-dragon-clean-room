@@ -1,0 +1,10 @@
+{
+  "id": "kwok/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Kwok, the Carp",
+  "hears": "near",
+  "steps": [
+    { "id": "sit", "who": "kwok", "text": "Sit. I haven't eaten sitting down in thirty years.", "tone": "tired, warm" }
+  ],
+  "skip": ""
+}

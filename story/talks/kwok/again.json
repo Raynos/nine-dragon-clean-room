@@ -1,0 +1,10 @@
+{
+  "id": "kwok/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Kwok, the Carp",
+  "hears": "near",
+  "steps": [
+    { "id": "again", "who": "kwok", "text": "Wipe that down. Fire. Again.", "tone": "level" }
+  ],
+  "skip": ""
+}

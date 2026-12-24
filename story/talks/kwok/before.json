@@ -1,0 +1,12 @@
+{
+  "id": "kwok/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Kwok, the Carp",
+  "hears": "near",
+  "steps": [
+    { "id": "once", "who": "kwok", "text": "You came through here once. My cook still can't sleep.", "tone": "level" },
+    { "id": "stairs", "who": "tao", "text": "I only want the stairs.", "tone": "flat" },
+    { "id": "covers", "who": "kwok", "text": "Four hundred covers. You have until the soup.", "tone": "level" }
+  ],
+  "skip": ""
+}
