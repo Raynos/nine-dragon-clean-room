@@ -90,7 +90,7 @@ const plays = [ID, 3000, async (w) => {
   const rings = clock(w); try { await played(w); } finally { rings(); }
 }];
 async function played(w) {
-  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0; const trail = [], begun = Date.now(), turns = rounds();
+  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1; const trail = [], begun = Date.now(), turns = rounds();
   const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
   const news = () => { still = Date.now(); };
   while (w.left() > 30) {
@@ -124,6 +124,8 @@ async function played(w) {
     if (far(s, to) < 0.5) { await w.wait(400); continue; }
     // (the arrow goes on to the next corner a little before he is round this one. He ends the corner first, as anybody does who sees the stair: straight on he stood under it, 23 December 2026)
     if (!corner || corner.id !== s.goal.id || far(s, corner) < 0.7 || Math.abs(corner.y - s.y) > 1.5 || Date.now() - corner.t > 5000 || Math.hypot(corner.x - to.x, corner.y - to.y, corner.z - to.z) < 0.6) corner = { ...to, id: s.goal.id, t: Date.now() };
+    // (a post or a cart's corner before him: a step to one side, then to the other, as anybody would)
+    if (Date.now() - moved > 2500 && Date.now() - moved < 5000) { const d = far(s, corner) || 1, k = (sides = -sides) * 0.9 / d; await w.e.walk(s.x + (corner.z - s.z) * k + (corner.x - s.x) * 0.3 / d, s.z - (corner.x - s.x) * k + (corner.z - s.z) * 0.3 / d, 0.2, 0.7, { flat: true }); await w.e.walk(corner.x, corner.z, 0.35, 0.8, { flat: true }); continue; }
     // (hung there for the third time: a leap or two towards the corner, out of a trough or over a kerb. As the first thing he did it took him over railings, down 60 m)
     if (backs >= 2 && Date.now() - moved > 5000 && Date.now() - moved < 9000) { w.say(`   he hangs at ${text(s)}, and leaps`); await w.e.free(); await w.p.evaluate((yaw) => { window.one.game.cam.yaw = yaw; }, Math.atan2(corner.x - s.x, corner.z - s.z) + Math.PI); for (let i = 0; i < 2; i++) { await w.e.hold('KeyW', true); await w.wait(250); await w.e.hold('Space', true); await w.wait(150); await w.e.hold('Space', false); await w.wait(1100); await w.e.hold('KeyW', false); await w.wait(200); } const n = await reads(w, IS, ID); if (n && Math.hypot(n.x - s.x, n.z - s.z) > 1) continue; }
     // (hung somewhere: back the way he came, further each time, and once more)

@@ -52,7 +52,7 @@ const STANDS = 6, GIVES = 60, CAGE = 150, FALL = 6;
 /** where he has got to: the arrow's own goal within 3 m, on that floor */
 const there = (s, goal) => far(s, goal.at) < 3 && Math.abs(s.y - goal.at.y) < 2;
 async function goes(w, goal, said) {
-  await w.p.evaluate(LEADS, goal); await w.wait(700); const is = () => w.p.evaluate(IS).catch(() => null), begun = Date.now(), turns = rounds(), trail = [], stood = [], falls = [], names = []; let s = await is(), was = s, last = s, on = Date.now(), log = Date.now(), metres = 0, corner = null, backs = 0, hung = false, rode = 0, stops = false, fights = 0, down = false, top = s.y, pressed = { word: '', at: -1e9, n: 0 }, why = '';
+  await w.p.evaluate(LEADS, goal); await w.wait(700); const is = () => w.p.evaluate(IS).catch(() => null), begun = Date.now(), turns = rounds(), trail = [], stood = [], falls = [], names = []; let s = await is(), was = s, last = s, on = Date.now(), log = Date.now(), metres = 0, corner = null, backs = 0, side = 1, hung = false, rode = 0, stops = false, fights = 0, down = false, top = s.y, pressed = { word: '', at: -1e9, n: 0 }, why = '';
   const first = s.goal.long, facts = () => ({ metres: Math.round(metres), minutes: +((Date.now() - begun) / 60_000).toFixed(1), falls, stood, fights });
   while (!why) {
     if (w.left() < 20) { why = 'the piece\'s time is over'; break; } if (turns.round(Date.now())) { why = 'he goes round in a circle without a picture: a fault of this walk'; break; } if (turns.n) await w.wait(100); turns.begins(Date.now());
@@ -76,6 +76,9 @@ async function goes(w, goal, said) {
     const { to } = s.goal, still = (Date.now() - on) / 1000; if (s.waits) { if (still > CAGE) { why = `no lift came for ${CAGE} s, at ${xyz(s)}`; break; } if (far(s, to) > 0.5) await w.e.walk(to.x, to.z, 0.4, 2, { flat: true }); else await w.wait(400); continue; }
     if (still > STANDS && !hung) { hung = true; stood.push({ at: xyz(s), to: xyz(to), s: 0 }); w.say(`   HE STANDS STILL at ${text(s)}, the arrow at ${xyz(to)}`); } if (still > GIVES) { stood.at(-1).s = Math.round(still); why = `nothing brings him on from ${text(s)}, the arrow at ${xyz(to)}`; break; }
     if (!corner || far(s, corner) < 0.7 || Math.abs(corner.y - s.y) > 1.5 || Date.now() - corner.t > 5000 || gap(corner, to) < 0.6) corner = { ...to, t: Date.now() };
+    // (through a corner he runs on, as anybody does: waiting before it he and the arrow waited for each other. And round a post he goes by a step to the side)
+    if (far(s, corner) < 0.5 && far(corner, goal.at) > 0.5) { const l = trail.findLast((q) => far(q, corner) > 1) ?? s, d = far(l, corner) || 1, c = corner; corner = null; await w.e.walk(c.x + (c.x - l.x) / d, c.z + (c.z - l.z) / d, 0.2, 1, { flat: true }); await w.wait(100); continue; }
+    if (still > 2.5 && still < STANDS - 1) { const d = far(s, corner) || 1, k = ((side = -side) * 0.9) / d; await w.e.walk(s.x + (corner.z - s.z) * k + ((corner.x - s.x) * 0.3) / d, s.z - (corner.x - s.x) * k + ((corner.z - s.z) * 0.3) / d, 0.2, 0.7, { flat: true }); await w.e.walk(corner.x, corner.z, 0.35, 0.8, { flat: true }); continue; }
     if (far(s, corner) < 0.3) { await w.wait(300); corner = null; continue; }
     // (hung somewhere: back a few steps the way he came, further each time, and once more. No leap: over a railing it would be a short cut)
     if (still > STANDS + 3 * (1 + Math.floor(backs)) && backs < 8 && trail.length > 2) { backs = Math.floor(backs) + 1; for (const t of trail.slice(-(1 + 2 * backs)).reverse()) await w.e.walk(t.x, t.z, 0.5, 3, { flat: true }); corner = null; continue; }
