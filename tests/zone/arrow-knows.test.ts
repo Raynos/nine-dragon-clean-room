@@ -204,3 +204,7 @@ it.each(ROOFS.flatMap(([name, at, solids, from, to]) => ([['down to the stop', n
   const run = (await part.begin({ game: { hero }, mmo, fight: { phys, nav: { far: nav, trips: all.trips } }, visit: { quests: { done: M8 } }, played: true } as never))!, seen: V3[] = []; for (let i = 0; i < 60 * 12; i++) { round.tick(hero.pos); run.tick!(1 / 60); const at = mmo.roads[0]?.at; if (i > 30 && at && !seen.some((s) => gap(s, at) < 0.3)) seen.push({ ...at }); } run.end!();
   expect(seen.length, 'it shows something').toBeGreaterThan(0); /* (0 is south, 90 east, 180 north) */ const barred = seen.filter((s) => { const a = (Math.atan2(s.x - hero.pos.x, s.z - hero.pos.z) * 180 / Math.PI + 360) % 360; return a > from && a < until; }); expect(barred, JSON.stringify(seen)).toEqual([]);
 }, 60_000);
+// (mission 16, 24 December 2026: four minutes in the street beside the stair up the cliff, with the arrow on the landing over him)
+it.each([[164.3, 390.5, -127], [162.5, 390.5, -127.5], [163.9, 390.5, -127.8], [168.5, 390.5, -125.4], [165.4, 390.5, -124.5]])('beside the stair up the cliff to the Kite Roofs it never lies on the landing over him: %f, %f, %f', async (x, y, z) => {
+  const r = await runs({ x, y, z }, upTo({ x, y, z }, MARKS.start!.at), 3); expect(r.at.y, JSON.stringify(r)).toBeLessThan(y + 0.5); expect(r.at.y).toBeGreaterThan(y - 4.1);
+}, 60_000);

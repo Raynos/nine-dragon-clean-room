@@ -8,10 +8,11 @@ import { UPPER, upperSolids } from '../../src/districts/hanging-village/upper';
 import { flightRails, landingRails } from '../../src/districts/hanging-village/way';
 import { FLIGHTS, HOUSES, LANDINGS, TURNS } from '../../src/districts/hanging-village/where';
 import { RUNS, solids as narrow } from '../../src/districts/last-stair/plan';
+import { CLIFF as LAST } from '../../src/districts/kite-roofs/stair';
 import { Mmo } from '../../src/mmo/state';
 import { Wide, WIDE } from '../../src/ways/wide';
 import { shuts } from '../../src/zone/city/edge';
-import { FOLDS as ALL, folded, GARDENERS, next, on, onFold } from '../../src/zone/folds';
+import { CLIFF, FOLDS as ALL, folded, GARDENERS, next, on, onFold } from '../../src/zone/folds';
 import part from '../../src/zone/open/road';
 import { all, gap, nav, spot, ways } from './follows';
 
@@ -23,6 +24,7 @@ it('its points lie before the flights as they are built', () => {
   const flights = [...FLIGHTS.map(({ x, y }, k) => ({ x, y, foot: k % 2 ? TURNS.north : TURNS.south })), ...STAIR.flights.map(({ x, y }, k) => ({ x, y, foot: k % 2 ? STAIR.turns.north : STAIR.turns.south })), ...UPPER.map(({ x, y, from }) => ({ x, y, foot: from })), ...RUNS.map(([x, y, z]) => ({ x, y, foot: z }))]; expect(flights.length).toBe(9 + 9 + 3 + 12);
   const missing = flights.filter((f) => !FOLDS.some((all) => all.some((p) => Math.abs(p.x - f.x) < 0.06 && Math.abs(p.y - f.y) < 0.25 && Math.abs(Math.abs(p.z - f.foot) - 0.5) < 0.15))); expect(missing).toEqual([]);
   expect(CLIMB.length * 2).toBe(GARDENERS.length); for (const [k, { x, from, y0, y1 }] of CLIMB.entries()) { const [a, b] = [GARDENERS[k * 2]!, GARDENERS[k * 2 + 1]!]; expect([a.x, b.x]).toEqual([x, x]); expect(a.y).toBeCloseTo(y0, 2); expect(b.y).toBeCloseTo(y1, 2); expect(Math.abs(a.z - from)).toBeCloseTo(0.5, 2); }
+  for (const [k, { x, first, last }] of LAST.entries()) { const [q, r] = [CLIFF[k * 2]!, CLIFF[k * 2 + 1]!]; expect([q.x, r.x]).toEqual([x, x]); expect(Math.abs(q.y - first[0])).toBeLessThan(0.25); expect(Math.abs(r.y - last[0])).toBeLessThan(0.25); for (const [p, z] of [[q, first[1]], [r, last[1]]] as const) expect(Math.abs(Math.abs(p.z - z) - 0.7)).toBeLessThan(0.2); }
   for (const f of ALL) for (const [i, p] of f.entries()) if (i) expect(p.y, JSON.stringify(p)).toBeGreaterThan(f[i - 1]!.y - 0.25);
 });
 it('where he stands on it is told from the flight over him and the one under him', () => {

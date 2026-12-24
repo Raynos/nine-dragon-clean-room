@@ -11,8 +11,10 @@ const stair = (flights: readonly { x: number; from: number; to: number; y0: numb
 const LANE = 395, RISE = (412 - LANE) / 3;
 /** the gardeners' stair (FLIGHTS of cloud-gardens/climb.ts, which brings its looks with it) */
 export const GARDENERS = stair([[203.55, -139.7, -130.5], [204.95, -130.5, -139.7], [203.55, -139.7, -130.5]].map(([x, from, to], i) => ({ x: x!, from: from!, to: to!, y0: LANE + RISE * i, y1: LANE + RISE * (i + 1) })));
+/** the end of the stair up the cliff to the Kite Roofs (CLIFF of kite-roofs/stair.ts): under its middle landing lies the net, and whoever is in it goes round to the foot of the last flight but one */
+export const CLIFF: Fold = [[165.453, 389.61, -131.8], [165.453, 392.33, -126.6], [167.029, 392.33, -126.6], [167.029, 395.055, -131.8]].map(([x, y, z]) => ({ x: x!, y: y!, z: z! }));
 /** The narrow ones, one body wide, whose flights lie closer together than the felt floors can tell */
-export const FOLDS: readonly Fold[] = [...VILLAGE, stair(YARD), GARDENERS];
+export const FOLDS: readonly Fold[] = [...VILLAGE, stair(YARD), GARDENERS, CLIFF];
 /** where somebody is on it: m along from its foot, and m off its line (up and down counts three times: the next flight hangs 3 m over this one) */
 export interface On { p: Vec; fold: Fold; s: number; off: number }
 /** m off its line: so near somebody is on the stair; so near a corner of the floors is one of its own; m of it that are worth its own points */
