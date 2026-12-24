@@ -11,7 +11,7 @@ import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { Set4 } from '../../look/hall/build';
 import { CARDS } from '../../zone/city/district';
 import type { Lends } from '../../zone/city/lent';
-import { power } from '../../zone/city/now';
+import { cityNow, power } from '../../zone/city/now';
 import type { Tools } from '../../zone/stories/story';
 import type { Doorway } from '../m3/where';
 import { Lit } from '../roof/lit';
@@ -20,7 +20,7 @@ import type { Hill } from './hill';
 import { flights, setsHill, STAIR, STAIR_MARKS, WIDE } from './stairs';
 import { setsStreet, STREET } from './street';
 import { paper, setsTop, sunColour, TOP_MARKS, UP, type Top } from './up';
-import { LANE, LAST, STAIRS, SUN, TOP, TOWERS } from './where';
+import { CLEARED, LANE, LAST, STAIRS, SUN, TOP, TOWERS } from './where';
 
 const IRON: Paint = { scan: 'plain', tint: [0.14, 0.13, 0.12], metal: 0.6, wet: 0.5, grime: 0.3 }, HOT: Paint = { scan: 'plain', tint: [1, 0.7, 0.4], glow: 1 };
 const hill = (): Hill => ({ lit: new Lit(), towers: [0, 1, 2, 3].map(() => new Lit()), things: [], houses: [] });
@@ -71,7 +71,7 @@ export class Places {
   /** white light out of the hole in the cliff, towards the tower */
   private sun(): THREE.Object3D { const g = new THREE.Group(), far = new THREE.Vector3(TOP.at.x - SUN.x, TOP.at.y - SUN.y, TOP.at.z - SUN.z).length(), beam = new THREE.Mesh(new THREE.ConeGeometry(46, far * 0.6, 40, 1, true).translate(0, -far * 0.3, 0).rotateX(-Math.PI / 2), this.glare); g.add(new THREE.Mesh(new THREE.CircleGeometry(7, 40), this.hot), beam); g.position.set(SUN.x, SUN.y, SUN.z); g.lookAt(TOP.at.x, TOP.at.y, TOP.at.z); beam.frustumCulled = false; this.t.o.game.scene.add(g); return g; }
   /** that place is there, drawn and solid, and no other */
-  goes(at: Where20 | null): void { if (at === this.at) return; this.at = at; const { phys } = this.t.o.fight; if (this.body) phys.removeBody(this.body); this.body = null; for (const [k, all] of Object.entries(this.shown)) for (const o of all) o.visible = k === at; if (at && this.boxes[at].length) this.body = phys.addStatic(this.boxes[at]); if (at === 'street') setsStreet(LANE, this.street); }
+  goes(at: Where20 | null): void { if (at === this.at) return; if (at === 'top' || this.at === 'top') cityNow()?.clears('Both Hands', at === 'top' ? [CLEARED] : null); this.at = at; const { phys } = this.t.o.fight; if (this.body) phys.removeBody(this.body); this.body = null; for (const [k, all] of Object.entries(this.shown)) for (const o of all) o.visible = k === at; if (at && this.boxes[at].length) this.body = phys.addStatic(this.boxes[at]); if (at === 'street') setsStreet(LANE, this.street); }
   /** What burns there of its own: the four nearest. On the roof only the glow of the next valley, once the last lamp is out */
   get burns(): Lends[] | null { const { at } = this; if (!at || at === 'street') return null; const glow = [-7, 0, 7].map((z): Lends => { const q = TOP.to(-10.5, 4.5, z); return { at: [q.x, q.y, q.z], colour: [1, 0.66, 0.36], power: this.lamp ? 26 : 46 }; }); return at === 'stairs' ? this.lamps.stairs! : [...(this.lamp ? this.lamps.top! : []), ...glow]; }
   /** Asked every tick: he has leapt over the low wall of the stair or of the roof. Then he is back where he last stood well inside it */

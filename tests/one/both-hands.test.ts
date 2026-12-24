@@ -1,6 +1,6 @@
 // Both Hands in the city, as far as numbers can say: its steps are done in their order and it stops before the last clash, its places are where they should be, and nobody is lost who leaps
 // off the stair or the roof. How it plays is for the walk by keys (tools/walks/both-hands.mjs); the beats themselves are in m20-beats.test.ts.
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { INSIDE } from '../../pages/one/missions';
 import type { Playing } from '../../pages/one/types';
 import { ROAD } from '../../src/districts/engine-row-last/where';
@@ -12,15 +12,19 @@ import { M20 } from '../../src/one/m20/beats';
 import { OwnWays } from '../../src/one/m20/city';
 import { PAIR } from '../../src/one/m20/seniors';
 import { flights, STAIR, WIDE } from '../../src/one/m20/stairs';
-import { LANE, LAST_MARKS, STAIRS, SUN, TOP, TOWERS } from '../../src/one/m20/where';
+import { CLEARED, LANE, LAST_MARKS, STAIRS, SUN, TOP, TOWERS } from '../../src/one/m20/where';
 import { parts, story } from '../../src/one/stories/city/both-hands';
 import { ROOF } from '../../src/one/roof/roof';
-import { CARDS } from '../../src/zone/city/district';
+import { CARDS, EVERY } from '../../src/zone/city/district';
+import now from '../../pages/city/now.json';
+import { roofSolids, type RoofRow } from '../../src/zone/city/roofs';
 import { Beats } from '../../src/zone/stories/beats';
 import type { Tools } from '../../src/zone/stories/story';
 import { ticks } from '../../src/zone/stories/ticks';
 import { City, Visit } from '../../src/zone/visit';
 
+vi.mock('../../src/zone/city/files', () => ({ folder: () => '', waysFile: () => null, landFile: () => null, raisedIn: () => null, roofsFile: () => null }));
+const ROWS = import.meta.glob<readonly RoofRow[]>('../../src/zone/city/roofs/*.json', { eager: true, import: 'default' });
 const ID = 'm20', tools = (visit: Visit): Tools => ({ o: { visit, game: {} }, scene() {} }) as unknown as Tools, box = (id: string) => CARDS.find((c) => c.id === id)!.box;
 const begun = (): Visit => { const visit = new Visit(new City(null), null), { quests } = visit; for (let i = 1; i < 20; i++) quests.save.over.push({ id: `m${i}`, how: 'done' }); expect(quests.start(ID)).toBe(true); return visit; };
 
@@ -45,5 +49,9 @@ it('looks from the roof at the real four towers and at the hole of the steel doo
 it('the two seniors have a floor under them by the ways they go by: without one a foe is lost at his first step, and the fight was over before it began', async () => {
   const s = new Set4(new Shape()), { landing } = STAIR, w = WIDE.landing; flights(s); const ways = await OwnWays.of(STAIRS, s.solids, { min: { x: -w, y: landing.y - 1, z: landing.z1 }, max: { x: w, y: landing.y + 3, z: landing.z0 } }), him = STAIRS.to(0, landing.y, landing.z0 - 2);
   for (const e of [-1, 1]) { const p = STAIRS.to(e * PAIR.side, landing.y, landing.z0 - 6.4), n = ways.nearest(p, 0.9); expect(n).not.toBeNull(); expect(Math.abs(n!.y - p.y)).toBeLessThan(0.2); expect(ways.path(p, him)).not.toBeNull(); }
+});
+it('nothing of the plain city stands on the roof while he is there', () => {
+  const rows = ROWS[`../../src/zone/city/roofs/${now.city}.json`]!, on = roofSolids(rows, undefined, EVERY).filter((s) => { const q = TOP.from(s), r = Math.hypot(s.hx, s.hz); return Math.abs(q.x) < ROOF.hx + r && Math.abs(q.z) < ROOF.hz + r && q.y + s.hy > 0 && q.y - s.hy < 12; }), { min, max } = CLEARED; expect(on.length).toBeGreaterThan(5);
+  const stays = on.filter((s) => { const r = Math.hypot(s.hx, s.hz); return s.x - r < min.x || s.x + r > max.x || s.z - r < min.z || s.z + r > max.z || s.y - s.hy < min.y || s.y + s.hy > max.y; }); expect(stays.map((s) => [TOP.from(s), s.hx, s.hy, s.hz])).toEqual([]);
 });
 it('is shut', () => { expect(story.untried).toBe(true); expect(INSIDE).not.toContain(ID); });

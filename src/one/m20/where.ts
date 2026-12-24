@@ -4,7 +4,9 @@ import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { FRONTS, faceAt, frontAt, HOUSES, ROAD } from '../../districts/engine-row-last/where';
 import { TOP as HIGHEST, TOWER } from '../../districts/new-tower/plan';
+import type { Box } from '../../zone/city/district';
 import { Doorway } from '../m3/where';
+import { ROOF } from '../roof/roof';
 import type { Lane } from './street';
 
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
@@ -19,5 +21,8 @@ export const LAST_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(-186.
 /** m from the tower's middle to the roof's, and the slice it stands on: the highest */ const OUT = (TOWER.inner + TOWER.outer) / 2, SLICE = (21.5 * 2 * PI) / TOWER.slices;
 /** the roof: -z out over the city to the north, the switch house at its east end. Lifted a hand's width off the tower's own */
 export const TOP = new Doorway(V(TOWER.x + OUT * Math.cos(SLICE), HIGHEST + 0.12, TOWER.z + OUT * Math.sin(SLICE)), Math.atan2(-Math.cos(SLICE), -Math.sin(SLICE)));
+const CORNERS = [-1, 1].flatMap((x) => [-1, 1].map((z) => TOP.to(x * ROOF.hx, 0, z * ROOF.hz))), XS = CORNERS.map((p) => p.x), ZS = CORNERS.map((p) => p.z), ROUND = 3.5;
+/** what the plain city has standing up there (sheds, awnings, tanks: zone/city/roofs.ts) is out while he is on the roof. Only what lies wholly in it goes: so it reaches some metres over the edge */
+export const CLEARED: Box = { min: V(Math.min(...XS) - ROUND, HIGHEST - 0.3, Math.min(...ZS) - ROUND), max: V(Math.max(...XS) + ROUND, HIGHEST + 16, Math.max(...ZS) + ROUND) };
 /** the hole in the cliff where the steel door was: Mr Tse's small sun */ export const SUN: Vec = V(-169.6, 354, -167.5);
 /** the middle of the four towers, a little under their tops */ export const TOWERS: Vec = V(147, 415, -190);
