@@ -67,7 +67,7 @@ const STANDS = 6, GIVES = 60, CAGE = 150;
 
 /** where he has got to: the arrow's own goal within 3 m, on that floor */
 const there = (s, goal) => far(s, goal.at) < 3 && Math.abs(s.y - goal.at.y) < 2;
-async function goes(w, goal, said) {
+export async function goes(w, goal, said) {
   await w.p.evaluate(EYES); await w.p.evaluate(LEADS, goal); await w.wait(700); const lately = [], held = [], is = async () => { const v = await w.p.evaluate(IS).catch(() => null); if (v) held.push(...v.seen); return v; }, begun = Date.now(), turns = rounds(), trail = [], stood = [], falls = [], moved = [], names = []; let s = await is(), was = s, last = s, on = Date.now(), log = Date.now(), metres = 0, corner = null, backs = 0, side = 1, hung = false, rode = 0, stops = false, fights = 0, down = false, top = s.y, pressed = { word: '', at: -1e9, n: 0 }, why = '', seen = Date.now();
   const first = s.goal.long, facts = () => ({ metres: Math.round(metres), minutes: +((Date.now() - begun) / 60_000).toFixed(1), falls, moved, stood, fights });
   while (!why) {
