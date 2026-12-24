@@ -16,7 +16,7 @@ async function way(w, what, line) {
   return w.check(what, true, w.text(await w.is()));
 }
 const Y = 250.12, YARD = [[-107.4, Y, -101.7], [-113.6, Y, -103.6], [-117.6, Y, -105.4], [-117.6, Y, -114], [-117.8, Y, -124], [-117.7, Y, -133.4], [-112.6, Y, -133.8], [-106.8, Y, -133]];
-const F = 64.05, RAD = Math.PI / 180, at = (deg, r) => [-126 + r * Math.cos(deg * RAD), F, 122 + r * Math.sin(deg * RAD)], RAILS = [[-99.6, 64.2, 74, .5], [-95.4, 65, 73.2], [-93.4, 65, 77], [-92.6, 65, 84], [-92.9, 65, 87.4, .5], [-96.4, F, 88.6], at(-48, 43.4), ...[-42, -34, -26, -18, -10, -2, 6, 14, 22, 30, 38, 46, 54].map((d) => at(d, 39.1)), at(58, 39.1), [-107.4, F, 158.4]];
+const F = 64.05, RAD = Math.PI / 180, at = (deg, r) => [-126 + r * Math.cos(deg * RAD), F, 122 + r * Math.sin(deg * RAD)], RAILS = [[-99.6, 64.2, 74, .5], [-95.4, 65, 73.2], [-93.4, 65, 77], [-94.2, 65, 83.6], [-94.8, 65, 85.8, .35], [-94, 65, 87.4, .5], [-96.4, F, 88.6], at(-48, 43.4), ...[-42, -34, -26, -18, -10, -2, 6, 14, 22, 30, 38, 46, 54].map((d) => at(d, 39.1)), at(58, 39.1), [-107.4, F, 158.4]];
 export default [
   ['lunch', 200, async (w) => { if (!(await w.arrives('kitchen-line/stop'))) return; await w.put([-101.4, Y + .1, -103], -Math.PI / 2, 4000); await way(w, 'by the thumb through the wall, along the rope and out again', YARD); }],
   ['pots', 260, async (w) => { await w.put([-101.6, 64.1, 76.2], Math.PI / 2, 5000); await way(w, 'by the thumb down to the rails and along them to the slag heap', RAILS); }],

@@ -13,6 +13,8 @@ export const card: Card = {
     { at: { x: -135.4, y: Y, z: -61.2 }, facing: 2.3 - Math.PI, wide: 9, high: 5, over: 4, to: 'kitchen-line' },
     // the stairs in the gorge, down to the coffin makers and up to the Hanging Village
     { at: middle(GAPS.gorge, HALF), facing: Math.PI / 2, wide: CROSS.wide, high: 3, over: 4, to: 'gorge-stairs' }, { at: middle(GAPS.rock, -HALF), facing: -Math.PI / 2, wide: CROSS.wide, high: 3, over: 4, to: 'gold-street' },
+    // through the low wall to the lunch line's yard
+    { at: { x: -105.3, y: Y, z: -101.6 }, facing: -Math.PI / 2, wide: 4, high: 3, over: 4, to: 'lunch-line' }, { at: { x: -112.2, y: Y, z: -133.5 }, facing: .4 - Math.PI / 2, wide: 3.8, high: 3, over: 4, to: 'lunch-line' },
   ],
   joins: [{ at: { x: -100.6, y: Y, z: -206 }, to: 'north-dam' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(22, 0, -90), noodles: spot(SOUP, -1.5, 0), 'noodles-keeper': spot(SOUP, -3.55, 180), view: spot(91, 3.1, 180), 'find 1': spot(52, -3.4, 180), 'find 2': spot(100, 3.3, 0), 'find 3': spot(146, -3.4, 180) },

@@ -4,7 +4,7 @@ import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
 import { EDGE, FRONTS, Y } from './where';
 
-/** shut until it was walked by keys from end to end */ export const STANDS: boolean = false;
+/** walked by keys from end to end on 24 December */ export const STANDS: boolean = true;
 const spot = (x: number, z: number, turn: number): Mark => ({ at: { x, y: Y + .05, z }, facing: turn * Math.PI / 180 });
 export const card: Card = {
   ...(STANDS ? { open: true } : {}), id: 'lunch-line', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line', stops: {},
