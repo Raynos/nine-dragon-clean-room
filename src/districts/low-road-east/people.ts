@@ -1,0 +1,20 @@
+// Who is on the low road's eastern half: four who sell what fell, those who look for what they lost, and those who only walk through. The most important first; an id never changes once it is out.
+// Between x 47 and 65 nobody stands: there the net men take their toll.
+import type { Vec } from '../../core/hook';
+import type { People, Stands } from '../../zone/people';
+import { Y } from './where';
+
+const at = (x: number, z: number): Vec => ({ x, y: Y + .03, z }), RAD = Math.PI / 180, S = 0, N = 180;
+const one = (id: string, x: number, z: number, turn: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => ({ id, at: at(x, z), facing: turn * RAD, does, role: 'watcher', ...more });
+export const people: People = {
+  stands: [
+    one('shoes', -34.6, 79.35, S, 'sell', { role: 'vendor', voice: 'granny', name: 'Auntie Single' }), one('one-shoe', 74.4, 80, S, 'old', { role: 'sitter', seat: .46, voice: 'porter', name: 'Lucky Pang' }), one('umbrellas', -39.6, 79.35, S, 'calls', { role: 'vendor', voice: 'skewer', name: 'Umbrella Kwan' }), one('hats', 36, 79.35, S, 'sell', { role: 'vendor', voice: 'tiles' }), one('soup', 40.4, 79.35, S, 'sell', { role: 'vendor', voice: 'bun' }),
+    one('buys-1', -39.2, 82.1, N, 'haggles', { role: 'customer' }), one('buys-2', -35, 82.1, N, 'over', { role: 'customer' }), one('buys-3', 40.8, 82.1, N, 'cup', { role: 'customer' }), one('lost', 36.3, 82.1, N, 'points', { role: 'customer', voice: 'shop' }), one('waits', -32.7, 86.2, S, 'phone', { role: 'sitter', seat: .46, voice: 'shop' }),
+    one('tea', 78.4, 79.6, S, 'sell', { role: 'vendor', voice: 'granny' }), one('tells', 78.8, 81.5, N, 'tells', { voice: 'porter' }), one('looks-up', 44.6, 83.4, 60, 'points', { child: true }), one('looks-up-too', 45.4, 84, -120, 'laughs', { child: true }),
+  ],
+  rounds: [
+    { id: 'gathers', along: [at(-38, 88.8), at(-26, 89.4), at(-12, 89.2), at(2, 89.4), at(11.6, 88.8)], pace: .95, carries: 'sack', stops: [{ at: 0, secs: 7 }, { at: 4, secs: 8, does: 'hip' }] },
+    { id: 'pole', along: [at(100, 88.6), at(91.4, 89), at(85, 81.6), at(70, 81.4)], pace: 1, carries: 'pole', stops: [{ at: 0, secs: 6 }, { at: 3, secs: 7 }] },
+  ],
+  crowd: { most: 9, phone: 4, places: [{ does: 'walks', along: [at(-39, 88.4), at(10, 88.6)], many: 5 }, { does: 'walks', along: [at(68, 81.4), at(85, 81.2)], many: 2 }, { does: 'walks', along: [at(18, 80.9), at(31, 82.6), at(44, 82.8)], many: 2 }] },
+};

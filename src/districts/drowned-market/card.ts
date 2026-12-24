@@ -28,7 +28,8 @@ export const card: Card = {
   // over the bridge and the wall stair's head to Sparrow Town's stairs; from the lane to the bank at their foot; and the lane's northern end, where the stair up to Red Door isn't built
   ways: [{ at: { x: 190.2, y: 104, z: 175.9 }, facing: 0, wide: 5, high: 3.4, to: 'sparrow-town-steps' }, { at: { x: 188, y: 64, z: 181 }, facing: Math.PI / 2, wide: 5, high: 3.2, over: 5, to: 'market-bank' },
     /* (its foot is 5 m wide and begins at x 125.6; the shutter goes on to the house in the rock, or he runs round its end) */ { at: { x: 128.44, y: 64, z: 43.73 }, facing: Math.atan2(-3.3, -3.8), wide: 9.6, high: 3.4, over: 5, to: 'stair-below-red-door' },
-    /* (and from its right end to the corner of the arcade: past the stair's wall he came to where nothing is open, and was set back) */ { at: { x: 133.45, y: 64, z: 42.4 }, facing: Math.atan2(.792, -.61), wide: 5, high: 3.4, over: 5, to: 'behind-the-stair' }],
+    /* (and from its right end to the corner of the arcade: past the stair's wall he came to where nothing is open, and was set back) */ { at: { x: 133.45, y: 64, z: 42.4 }, facing: Math.atan2(.792, -.61), wide: 5, high: 3.4, over: 5, to: 'behind-the-stair' },
+    /* (the lane's western end, past the drum: the low road from Riverside) */ { at: { x: 104, y: 64, z: 86 }, facing: -Math.PI / 2, wide: 11, high: 3.4, over: 5, to: 'low-road-east' }],
   // Hall degrees and metres from the middle. Ring 1 is walked at 25 to 29 m; whoever looks out from the middle has the shops before him
   spots: {
     // where one arrives; the shop, the place to eat, the givers of a story and of two contracts, each with 2 m round it
