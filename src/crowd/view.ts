@@ -58,7 +58,7 @@ export interface ViewOptions {
 /** a hat goes on nobody who has something on their head */
 const covered = (o: Outfit | undefined): boolean => !o || !!(o.hat || o.cap);
 const OWN = new Set<string>(), WORN: RGB = [0.02, 0.02, 0.022];
-interface One { a: Live; key: string; look: LookId; dye: Dye; seed: number; /** m */ far: number; /** m before a common lens */ near: number; rank: number; /** in the picture, or no more than 4 m beside it */ inSight: boolean; seen: boolean }
+interface One { a: Live; key: string; look: LookId; dye: Dye; tall: number; beat: number; /** m */ far: number; /** m before a common lens */ near: number; rank: number; /** in the picture, or no more than 4 m beside it */ inSight: boolean; seen: boolean }
 interface Shown { x: number; y: number; z: number; facing: number; vx: number; vz: number; round: number; frame: number }
 
 export class CrowdView {
@@ -72,7 +72,7 @@ export class CrowdView {
   private readonly pool: Body[] = []; private readonly faces: THREE.Texture[] = []; private stopped = false;
   private readonly figures = new Map<LookId, Figures>();
   /** what the figures of a look have on */ private readonly heads = new Map<LookId, Outfit>();
-  private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number }>();
+  /** `tall`: his own size among others of his look, `beat`: how far into a step he begins */ private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number; tall: number; beat: number }>();
   private readonly shown = new Map<string, Shown>();
   private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
   private frame = 0; private skin: THREE.Material | null = null; private light: THREE.Material | null = null; private press: THREE.Material | null = null;
@@ -124,9 +124,9 @@ export class CrowdView {
   }
   fill(list: readonly Shape[]): void { if (this.shapes) { this.group.remove(this.shapes.mesh); this.shapes.mesh.geometry.dispose(); } this.shapes = new Shapes(list); if (this.o.night) skyLight(this.shapes.mesh.material as THREE.Material); this.group.add(this.shapes.mesh); }
 
-  private is(a: Live): { look: LookId; dye: Dye; seed: number } {
+  private is(a: Live): { look: LookId; dye: Dye; seed: number; tall: number; beat: number } {
     let w = this.who.get(a.who.id);
-    if (!w) this.who.set(a.who.id, (w = { look: lookOf(a.who.voice, a.who.kind), dye: a.wears ?? (this.o.dye ?? (dyeOf as (seed: number, kind: string) => Dye))(a.who.seed, a.who.kind ?? a.who.voice ?? 'shop'), seed: a.who.seed }));
+    if (!w) this.who.set(a.who.id, (w = { look: lookOf(a.who.voice, a.who.kind), dye: a.wears ?? (this.o.dye ?? (dyeOf as (seed: number, kind: string) => Dye))(a.who.seed, a.who.kind ?? a.who.voice ?? 'shop'), seed: a.who.seed, tall: 0.97 + 0.06 * hash2(a.who.seed, 5), beat: hash2(a.who.seed, 8) }));
     return w;
   }
   private inSight(x: number, y: number, z: number, r: number): boolean { this.ball.center.set(x, y + 0.9, z); this.ball.radius = r; return this.frustum.intersectsSphere(this.ball); }
@@ -142,8 +142,11 @@ export class CrowdView {
       const far = Math.hypot(a.pos.x - eye.x, a.pos.y - eye.y, a.pos.z - eye.z);
       if (far > FAR) continue;
       // (4 m round them: a long evening shadow comes into the picture before its owner does)
-      const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4), seen = inSight && this.inSight(a.pos.x, a.pos.y, a.pos.z, 1), near = far / zoom;
-      all.push({ a, key: a.who.id, ...this.is(a), far, near, seen, inSight, rank: near * (has.has(a.who.id) ? KEEP : 1) + (seen ? 0 : inSight ? CLOSE : REACH + 10) });   // (whoever is in the picture comes first)
+      const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4), near = far / zoom, had = has.has(a.who.id);
+      // (whoever is neither in the picture nor near enough for a body is not reckoned at all: in the market that is most of its 700)
+      if (!inSight && !had && ((near >= REACH && far >= FINE) || (a.many && near > MANY))) continue;
+      const seen = inSight && this.inSight(a.pos.x, a.pos.y, a.pos.z, 1), { look, dye, tall, beat } = this.is(a);
+      all.push({ a, key: a.who.id, look, dye, tall, beat, far, near, seen, inSight, rank: near * (had ? KEEP : 1) + (seen ? 0 : inSight ? CLOSE : REACH + 10) });   // (whoever is in the picture comes first)
     }
     all.sort((p, q) => p.rank - q.rank);
     const got = this.hand(all.filter((x) => (x.near < REACH || x.far < FINE) && !(x.a.many && x.near * (has.has(x.key) ? KEEP : 1) > MANY)));
@@ -154,7 +157,7 @@ export class CrowdView {
     let bodies = 0, fine = 0, figures = 0;
     for (const x of all) {
       const { a } = x, s = this.place(x, dt), b = got.get(x.key), kit = this.figures.get(x.look), pace = Math.hypot(a.vel.x, a.vel.z);
-      const does = clipOf({ pace, job: a.job, nod: a.act?.name === 'nod' }), clip = !a.holds?.includes('umbrella') ? does : does === 'walk' ? 'shade' : does === 'idle' || does === 'nod' ? 'shaded' : does, tall = (a.tall ?? 1) * (0.97 + 0.06 * hash2(x.seed, 5)), run = pace > 0.25;
+      const does = clipOf({ pace, job: a.job, nod: a.act?.name === 'nod' }), clip = !a.holds?.includes('umbrella') ? does : does === 'walk' ? 'shade' : does === 'idle' || does === 'nod' ? 'shaded' : does, tall = (a.tall ?? 1) * x.tall, run = pace > 0.25;
       s.round += run ? (pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       if (shade && a.job !== 'sit') shade.add(x.key, s.x, s.y, s.z, (kit?.tall ?? 1.7) * tall, x.far);
       if (b) {
@@ -170,9 +173,9 @@ export class CrowdView {
         }
       }
       if (!x.inSight || !kit) continue;
-      kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye, !!b);
+      kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + x.beat, x.dye, !!b);
       if (!b) figures++;
-      if (things) for (const t of a.holds ?? []) if (onHead(t)) { if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + hash2(x.seed, 8), tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || t !== 'bag' ? undefined : kit.hand(clip, s.round + hash2(x.seed, 8), tall, this.palm));
+      if (things) for (const t of a.holds ?? []) if (onHead(t)) { if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + x.beat, tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || t !== 'bag' ? undefined : kit.hand(clip, s.round + x.beat, tall, this.palm));
     }
     for (const f of this.figures.values()) f.end();
     shade?.end(); things?.end(); this.o.sun?.draw();
@@ -224,8 +227,11 @@ export class CrowdView {
   private place({ a, key }: One, dt: number): Shown {
     let s = this.shown.get(key);
     const { pos } = a, pace = Math.hypot(a.vel.x, a.vel.z);
-    if (!s || Math.hypot(s.x - pos.x, s.y - pos.y, s.z - pos.z) > 4) this.shown.set(key, (s = { ...pos, facing: a.facing, vx: 0, vz: 0, round: s?.round ?? 0, frame: 0 }));
+    // (whoever was not reckoned in the last picture stands where he is by now: he does not come gliding from where he was)
+    if (!s || s.frame !== this.frame - 1 || Math.hypot(s.x - pos.x, s.y - pos.y, s.z - pos.z) > 4) this.shown.set(key, (s = { x: pos.x, y: pos.y, z: pos.z, facing: a.facing, vx: 0, vz: 0, round: s?.round ?? 0, frame: 0 }));
     s.frame = this.frame;
+    // (whoever stands and is there already, to a millimetre: most of a market)
+    if (!pace && Math.abs(s.x - pos.x) + Math.abs(s.y - pos.y) + Math.abs(s.z - pos.z) < 1e-3 && Math.abs(angDiff(s.facing, a.facing)) < 1e-3 && Math.abs(s.vx) + Math.abs(s.vz) < 1e-3) { s.x = pos.x; s.y = pos.y; s.z = pos.z; s.facing = a.facing; s.vx = s.vz = 0; return s; }
     const k = 1 - Math.exp(-11 * dt), { x, z } = s;
     // (whoever steps back goes where their speed says, not where they look)
     if (a.vel.x * Math.sin(a.facing) + a.vel.z * Math.cos(a.facing) < 0) { s.x += a.vel.x * dt * 0.92; s.z += a.vel.z * dt * 0.92; } else { s.x += Math.sin(a.facing) * pace * dt * 0.92; s.z += Math.cos(a.facing) * pace * dt * 0.92; }
