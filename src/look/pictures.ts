@@ -1,9 +1,12 @@
 // Pictures that lie compressed on the graphics card (KTX2, ETC1S): an eighth of the memory of a plain one on Macs and phones, a quarter on most PCs.
-// Made by tools/look/catalogue/compress.py. What the card can read is asked of the browser here, so a caller needs no renderer.
+// Made by tools/look/catalogue/compress.py. On the site the sharpest step, two thirds of the bytes, is a file of its own (tools/cut-pictures.ts), named behind the `#` of the
+// address: what is loaded before he can move begins without it and gets it afterwards. What the card can read is asked of the browser here, so a caller needs no renderer.
 import * as THREE from 'three/webgpu';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { decoders, type Idle } from '../draw/idle';
-import { letsGo } from './let-go';
+import { whole } from '../core/ktx-cut';
+import { canMove, gently, inTurn } from '../core/moves';
+import { grows, letsGo } from './let-go';
 import { asked, plain } from './plain';
 
 /** three's names for what a card can read, as KTX2Loader asks for them, and what they are called in WebGL */
@@ -20,8 +23,14 @@ async function readable(): Promise<(name: string) => boolean> {
 const ask = (word: string): string | null => new URLSearchParams(globalThis.location?.search ?? '').get(word);
 let loader: Promise<KTX2Loader> | null = null; const idle = new WeakMap<KTX2Loader, Idle>();
 /** ms after which a decoder that says nothing is given up: its worker can die without a word */ const SILENT = 45_000;
-async function decoded(url: string): Promise<THREE.Texture> {
-  const bytes = await new THREE.FileLoader().setResponseType('arraybuffer').loadAsync(url) as ArrayBuffer;
+const file = async (url: string): Promise<ArrayBuffer> => await new THREE.FileLoader().setResponseType('arraybuffer').loadAsync(url) as ArrayBuffer;
+/** the address of its sharpest step, if that is a file of its own */ const sharpOf = (url: string): string | null => { const [at, name] = url.split('#'); return name ? at!.replace(/[^/]*$/, name) : null; };
+type Get = (url: string, /** with its sharpest step */ all?: boolean, /** he plays already: unpacked when it is its turn */ softly?: boolean) => Promise<THREE.Texture>;
+const decoded: Get = async (url, all = true, softly = false) => {
+  const sharp = all ? sharpOf(url) : null, at = url.split('#')[0]!, bytes = sharp ? await Promise.all([file(at), file(sharp)]).then(([a, b]) => whole(new Uint8Array(a), new Uint8Array(b)).buffer) : await file(at);
+  return softly ? gently(() => parsed(bytes, at)) : parsed(bytes, at);
+};
+async function parsed(bytes: ArrayBuffer, url: string): Promise<THREE.Texture> {
   const mine = loader ??= readable().then((hasFeature) => new KTX2Loader().detectSupport({ isWebGPURenderer: true, hasFeature } as unknown as THREE.WebGPURenderer));
   let bell: ReturnType<typeof setTimeout> | undefined;
   try {
@@ -29,8 +38,9 @@ async function decoded(url: string): Promise<THREE.Texture> {
   } catch (e) { /* (a decoder that did not come whole fails for ever: the next try gets a new one) */ if (loader === mine) loader = null; throw e; } finally { clearTimeout(bell); }
 }
 /** A picture out of a .ktx2 file, all its smaller sizes with it. It can't be drawn on or read back, and its bytes leave the page once it is up (let-go.ts). If it never comes, or can't be read, a plain one stands in its place, as for all others (plain.ts) */
-export async function compressed(url: string, get = decoded, rests?: readonly number[], stand: (url: string) => THREE.Texture = (u) => new THREE.CanvasTexture(plain(u) as unknown as HTMLCanvasElement)): Promise<THREE.Texture> {
-  const comes = (): Promise<THREE.CompressedTexture> => asked(() => get(url) as Promise<THREE.CompressedTexture>, rests); try { return letsGo(await comes(), comes); } catch (e) { console.warn(`this picture did not come, and a plain one stands in its place: ${url}`, e); return stand(url); }
+export async function compressed(url: string, get: Get = decoded, rests?: readonly number[], stand: (url: string) => THREE.Texture = (u) => new THREE.CanvasTexture(plain(u) as unknown as HTMLCanvasElement)): Promise<THREE.Texture> {
+  let all = !sharpOf(url) || canMove(); const comes = (softly = false): Promise<THREE.CompressedTexture> => asked(() => get(url, all, softly) as Promise<THREE.CompressedTexture>, rests);
+  try { const t = letsGo(await comes(), () => comes()); if (!all) inTurn(async () => { all = true; grows(t, await comes(true)); }); return t; } catch (e) { console.warn(`this picture did not come, and a plain one stands in its place: ${url}`, e); return stand(url); }
 }
 /** Any picture, by its address: compressed if it's a .ktx2. Those are not turned upside down while loading; who needs that has it packed so. */
-export const pictureAt = (url: string): Promise<THREE.Texture> => /\.ktx2(\?|$)/.test(url) ? compressed(url) : new THREE.TextureLoader().loadAsync(url);
+export const pictureAt = (url: string): Promise<THREE.Texture> => /\.ktx2([?#]|$)/.test(url) ? compressed(url) : new THREE.TextureLoader().loadAsync(url);

@@ -12,6 +12,7 @@ import { decoders, type Idle } from '../../draw/idle';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { texture } from 'three/tsl';
 import { whole } from '../../core/ktx-cut';
+import { gently } from '../../core/moves';
 import list from './sets.json';
 
 export interface ScanSet { id: string; kind: string; metres: number; note: string; mean: number[]; rough: number;
@@ -95,8 +96,9 @@ export class Scans {
       let all: THREE.CompressedArrayTexture | null = null; const was = this[kind];
       const files = SCANS.map(({ id }) => [id, `./files/${id}.${kind}.ktx2`] as const);
       // (four on their way at a time: the streets he walks into want the line too)
-      const one = async ([id, at]: (typeof files)[number]): Promise<THREE.CompressedTexture> => this.decoded(whole(this.low.get(`${id}.${kind}`)!, await got((urls[at] as [string, string])[1])));
-      for (let i = 0; i < files.length; i += 4) for (const [j, t] of (await Promise.all(files.slice(i, i + 4).map(one))).entries()) {
+      const one = async ([id, at]: (typeof files)[number]): Promise<THREE.CompressedTexture> => { const sharp = await got((urls[at] as [string, string])[1]); return gently(() => this.decoded(whole(this.low.get(`${id}.${kind}`)!, sharp)), 30); };
+      for (let i = 0; i < files.length; i += 4) for (const [j, more] of files.slice(i, i + 4).map((f) => { const p = one(f); /* (one fails while another is waited for: whoever waits hears of it) */ p.catch(() => {}); return p; }).entries()) {
+        const t = await more;
         const steps = t.mipmaps as unknown as Steps; if (!all) { all = this.empty(kind, t, steps); all.onUpdate = null; }
         place(all.mipmaps as never, steps, i + j); t.dispose(); all.addLayerUpdate(i + j); all.needsUpdate = true; this.renderer.initTexture(all); await turn();
       }
