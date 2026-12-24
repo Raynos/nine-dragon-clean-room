@@ -6,8 +6,8 @@
 // Not for a value that differs from one object to the next (`onObjectUpdate`), nor for one changed between two draws of the same pass.
 import { renderGroup, uniform, uniformArray } from 'three/tsl';
 
-/** Not on for players yet: `shared=1` in the address turns it on, to compare the pictures and the time */
-const ON = /[?&]shared=1/.test((globalThis as { location?: { search: string } }).location?.search ?? '');
+/** (`shared=0` in the address sends all of it for every thing again, to compare. In the first view that was 550 writes and 925 KB a picture, and is 327 and 434 KB: 23 December 2026) */
+const ON = !/[?&]shared=0/.test((globalThis as { location?: { search: string } }).location?.search ?? '');
 
 export const common = (ON ? (value: never, type?: never) => (uniform as unknown as (v: never, t?: never) => { setGroup(g: unknown): unknown })(value, type).setGroup(renderGroup) : uniform) as unknown as typeof uniform;
 export const commonList = (ON ? (values: never, type?: never) => (uniformArray as unknown as (v: never, t?: never) => { setGroup(g: unknown): unknown })(values, type).setGroup(renderGroup) : uniformArray) as unknown as typeof uniformArray;
