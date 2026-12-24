@@ -20,6 +20,13 @@ describe('the board', () => {
     const mmo = new Mmo(), ids = (): string[] => tracked(mmo).map((q) => q.id); mmo.log('red-door', [quest('run', 'running'), quest('back', 'ready')]); mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }]);
     expect(ids()).toEqual(['m1', 'back']); expect(followed(mmo)?.id).toBe('m1'); expect(asTask(tracked(mmo)[0]!).kind).toBe('main'); mmo.followed = 'run'; expect(ids()).toEqual(['m1', 'run']); expect(followed(mmo)?.id).toBe('run'); mmo.log('city', []); expect(ids()).toEqual(['run']);
   });
+  it('leads him to the contract he has just taken, and to the main quest again when he chooses that', () => {
+    const mmo = new Mmo(), ids = (): string[] => tracked(mmo).map((q) => q.id), job = { id: 'doors', kind: 'contract' as const, name: 'Forty broken doors', lines: [{ text: 'Beat them' }], at };
+    mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }, quest('run', 'running')]); mmo.tasks = [job]; expect(ids()).toEqual(['m1', 'run']); mmo.job = 'doors'; expect(ids()).toEqual(['m1', 'doors']); expect(followed(mmo)?.id).toBe('doors');
+    mmo.job = null; expect(followed(mmo)?.id).toBe('m1'); mmo.job = 'doors'; mmo.tasks = []; expect(ids()).toEqual(['m1', 'run']);
+    // (with nothing else to do the way to it is shown all the same, and the board itself is no goal)
+    mmo.job = null; mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }]); mmo.tasks = [job]; expect(ids()).toEqual(['m1', 'doors']); expect(followed(mmo)?.id).toBe('m1'); mmo.tasks = [{ ...job, id: 'board' }]; expect(ids()).toEqual(['m1']);
+  });
   it('says where to go back to when all is done', () => { expect(asTask(quest('back', 'ready', 'Mrs Ho')).lines).toEqual([{ text: 'Go back to Mrs Ho' }]); expect(asTask(quest('run', 'running')).lines[0].of).toBe(3); });
   it('has the right sign for somebody with work', () => {
     const giver = (q: Mark['quest']): Mark => ({ ...mark('g', 'giver'), quest: q }); expect([glyph(giver('new')), glyph(giver('running')), glyph(giver('ready')), glyph(giver('done')), glyph(mark('s'))]).toEqual(['!', '?', '?', null, null]);

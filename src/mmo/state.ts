@@ -70,7 +70,9 @@ export type Note =
   | { type: 'zone'; name: string; under?: string; /** the levels of its foes */ levels?: readonly [number, number]; /** far above him, a few levels above him, or cut down to one above him or to his own level (hud/city-map.ts, `foesOf`) */ foes?: 'far' | 'above' | 'bites' | 'meets' | null }
   | { type: 'task'; name: string; what: 'new' | 'done' | 'failed'; /** left out: a job from the board */ of?: 'mission' | 'story' }
   | { type: 'found'; name: string; /** 'Viewpoint', and how many of them he has now */ word: string; have?: number; of?: number }
-  | { type: 'say'; text: string };
+  | { type: 'say'; text: string }
+  /** he was down in the free city, and stands again */
+  | { type: 'beaten' };
 
 /** A stop he can travel to from any other, once he has walked up to it. `at`: in the whole city's metres */
 export interface Stop { id: string; name: string; /** the district's folder */ district: string; at: { x: number; z: number }; /** one goes there by train */ train?: boolean; /** he stands at it */ here?: boolean }
@@ -112,8 +114,10 @@ export class Mmo {
   /** the place he is in, and all he may know of. (`zone` is only the words under the round map; left null, the area's name stands there) */
   area: Area | null = null; areas: readonly Area[] = [];
   /** the whole city, for its map; asked each time the map is drawn. Null: there is only the place he is in */ city: City | null = null;
+  /** he asks a travel stop where it goes: the screen opens the map of the whole city and takes this back */ trip = false;
   /** the shop whose window is open. Whoever has a shop writes it here when he speaks to the keeper; the screen holds the game still and shuts it */ shop: Shop | null = null;
   /** the quest he follows: it stands in the tracker with its distance, and its mark on the rim. Whoever keeps the save keeps this too (`follows`) */ followed: string | null = null; follows: ((id: string | null) => void) | null = null;
+  /** The contract he took last, or chose in the log: it goes before `followed` for as long as it stands in `tasks`. Nobody saves it */ job: string | null = null;
   private readonly pinned = new Map<string, readonly Mark[]>(); private readonly logged = new Map<string, readonly Quest[]>(); private readonly felt = new Map<string, readonly Buff[]>();
   /** Many write marks, quests and buffs: each under a name of its own, the whole list each time, and nobody touches another's. An empty list takes them away */
   pin(who: string, marks: readonly Mark[]): void { if (marks.length) this.pinned.set(who, marks); else this.pinned.delete(who); }
