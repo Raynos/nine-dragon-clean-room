@@ -18,6 +18,9 @@ export const STAIR_RAIL: readonly { at: V3; turn: number; wide: number }[] = (()
   const { end, x1, z0, z1, top } = HALL.stair, N = 7, wide = (x1 - end - .2) / N, piece = (x: number, z: number, turn: number, w: number) => { const q = inHall(x, top, z); return { at: [q.x, q.y, q.z] as V3, turn: HALL.turn + turn, wide: w }; };
   return [...Array.from({ length: N }, (_, i) => piece(end + wide * (i + .5), z1 + .14, 0, wide)), ...Array.from({ length: N }, (_, i) => piece(end + wide * (i + .5), z0 - .14, 180, wide)), piece(end - .14, (z0 + z1) / 2, -90, z1 - z0 + .28)];
 })();
+/** The board over the stair's mouth, up on the road, says what is down there: nobody would look for a district's head under it. Its posts stand on the ends of the rail, which have
+ *  their bodies already, and its lower edge is higher than anybody (2.6 m). Its two faces are in signs.ts */
+export const GATE = { x: HALL.stair.x1 - .1, y: HALL.stair.top + 2.93, wide: 2.08, tall: .65, thick: .07 } as const;
 /** the ring: its middle, half its inside, and how high its canvas and its top rope lie */
 export const RING = { x: -.49, z: -1.18, half: 2.5, up: .3, rope: 1.25 } as const;
 
@@ -68,6 +71,8 @@ function stair(s: Shape): Solid[] {
   // its walls, and a handrail on each
   s.quad([end, 0, z0 + .03], [x1, 0, z0 + .03], [x1, top, z0 + .03], [end, top, z0 + .03], RAW); s.quad([x1, 0, z1 - .03], [HALL.door.x1, 0, z1 - .03], [HALL.door.x1, top, z1 - .03], [x1, top, z1 - .03], RAW); s.quad([HALL.door.x1, HALL.door.high, z1 - .03], [end, HALL.door.high, z1 - .03], [end, top, z1 - .03], [HALL.door.x1, top, z1 - .03], RAW); s.quad([end + .03, 0, z1], [end + .03, 0, z0], [end + .03, top, z0], [end + .03, top, z1], RAW);
   for (const z of [z0 + .1, z1 - .1]) { s.tube([[x0 - .1, .95, z], [x1 - .1, top + .95, z]], .024, BRASS, 7, true); for (let i = 0; i <= 5; i++) { const k = i / 5, x = x0 + (x1 - x0 - .3) * k; s.tube([[x, .93 + top * k, z], [x, .86 + top * k, z + (z < (z0 + z1) / 2 ? -.06 : .06)]], .01, RUB, 4); } }
+  const { x: gx, y: gy, wide, tall, thick } = GATE, mid = (z0 + z1) / 2; for (const z of [z0 - .14, z1 + .14]) { s.tube([[gx, top, z], [gx, gy + tall / 2 + .12, z]], .04, RUB, 8, true); s.tube([[gx, gy + tall / 2 + .1, z], [gx, gy + tall / 2 + .17, z]], .055, BRASS, 8, true); }
+  for (const y of [gy - tall / 2 + .06, gy + tall / 2 - .06]) s.tube([[gx, y, z0 - .14], [gx, y, z1 + .14]], .02, RUB, 6); s.box([gx - thick / 2, gy - tall / 2, mid - wide / 2], [gx + thick / 2, gy + tall / 2, mid + wide / 2], RED_WOOD, { bevel: .012 });
   return all;
 }
 

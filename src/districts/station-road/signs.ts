@@ -2,6 +2,7 @@
 // behind and one for paint and paper.
 import * as THREE from 'three/webgpu';
 import type { V3 } from '../../look/parts/shape';
+import { GATE, HALL, inHall } from './hall';
 import url from './signs.webp';
 import { STATION, BLADES, CLOCK, NAME } from './station';
 import { TEA_BOX } from './tea';
@@ -35,7 +36,10 @@ const LIT: readonly Put[] = [
   ...[-1, 1].map((a): Put => ({ face: 'tea', at: [TEA_BOX.at[0] + a * .074, TEA_BOX.at[1], TEA_BOX.at[2]], turn: a * 90, wide: TEA_BOX.half * 2, tall: TEA_BOX.half * 2 })),
 ];
 /** what is painted on the station itself; look.ts adds the posters along the road */
-const PAINTED: readonly Put[] = [{ face: 'mural', at: [STATION.x0 + 3.2, STATION.y + 11.95, STATION.z1 + .05], turn: 0, wide: 5.2, tall: 8.05 },
+const PAINTED: readonly Put[] = [
+  // the board over the stair to the boxing hall, read from both sides
+  ...[1, -1].map((a): Put => { const q = inHall(GATE.x + a * (GATE.thick / 2 + .006), GATE.y, (HALL.stair.z0 + HALL.stair.z1) / 2); return { face: 'boxing', at: [q.x, q.y, q.z], turn: HALL.turn + a * 90, wide: GATE.wide - .04, tall: GATE.tall - .02 }; }),
+  { face: 'mural', at: [STATION.x0 + 3.2, STATION.y + 11.95, STATION.z1 + .05], turn: 0, wide: 5.2, tall: 8.05 },
   // the portals' numbers, on the sides one sees from the road
   ...[6.9, -8.3].flatMap((z): Put[] => [{ face: 'seven', at: [184.31, 258.9, z], turn: -90, wide: .88, tall: 1.1 }, { face: 'seven', at: [186, 258.9, z + 1.69], turn: 0, wide: .88, tall: 1.1 }, { face: 'six', at: [147.7, 252.6, z], turn: 90, wide: .88, tall: 1.1 }, { face: 'six', at: [146, 257.8, z + 1.68], turn: 0, wide: .88, tall: 1.1 }])];
 
