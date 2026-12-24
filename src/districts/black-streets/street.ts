@@ -20,7 +20,7 @@ const across = (): { edge: V3; back: V3 }[] => Object.keys(ARCHES).map(Number).f
 export function ground(s: Shape, wet: Shape, row: Row = LOWER): void {
   const all = across().map((q) => ({ edge: up(q.edge, row.up), back: up(q.back, row.up) }));
   for (let i = 0; i + 1 < all.length; i++) {
-    const a = all[i]!, b = all[i + 1]!; flat(wet, up(a.edge, 0.012), up(b.edge, 0.012), up(b.back, 0.012), up(a.back, 0.012), STONE);
+    const a = all[i]!, b = all[i + 1]!, /* (the last bay's paving ends at the open hatch of the drains, whose own part lays the floor round it: ../the-drains/shapes.ts) */ c = !row.up && i === (12 - 5) * 2 ? { edge: city(12, 1.95, EDGE), back: city(12, 1.95, BACK) } : b; flat(wet, up(a.edge, 0.012), up(c.edge, 0.012), up(c.back, 0.012), up(a.back, 0.012), STONE);
     s.quad(up(a.edge, 0.012), up(a.edge, -0.6), up(b.edge, -0.6), up(b.edge, 0.012), SLAB); // the slab's face over the river
     s.quad(up(b.edge, row.high), up(a.edge, row.high), up(a.back, row.high), up(b.back, row.high), UNDER, { normal: [0, -1, 0] }); if (row.up || !ABOVE) s.quad(up(b.edge, row.high + 0.6), up(a.edge, row.high + 0.6), up(a.edge, row.high), up(b.edge, row.high), SLAB);
   }

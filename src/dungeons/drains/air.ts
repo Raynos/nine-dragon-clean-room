@@ -4,13 +4,14 @@ import { abs, cameraPosition, float, mx_noise_float, normalize, normalView, posi
 import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
 import type { Foe } from '../../foes/foe';
+import { Doorway } from '../../one/m3/where';
 import { DRIPS, GRATES } from './look';
 import { CHANNEL, DEEP, HIGH } from './where';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
 /** one lamp for each of these gangs */
-export function air(game: Game, dens: readonly string[]): Extra {
+export function air(game: Game, dens: readonly string[], door: Doorway = new Doorway()): Extra {
   const g = new THREE.Group(), tall = HIGH - DEEP;
   const shine = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false }), seen: N = normalize(normalView as N).dot(normalize(positionView as N)).abs(), down: N = varying((positionLocal as N).y.div(-tall));
   shine.colorNode = vec3(0.5, 0.68, 1).mul(mx_noise_float((positionWorld as N).mul(vec3(2.2, 0.9, 2.2)).add(vec3(time.mul(0.06), time.mul(-0.1), 0))).mul(0.45).add(0.75)); shine.opacityNode = seen.mul(seen).mul(float(1).sub(down.mul(0.72))).mul(0.17).mul(smoothstep(0.8, 3, (positionWorld as N).sub(cameraPosition).length()));
@@ -29,7 +30,7 @@ export function air(game: Game, dens: readonly string[]): Extra {
       }); drops.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = true;
       for (const l of lamps) {
         if (!l.has || !game.fight.foes.includes(l.has)) l.has = game.fight.foes.find((f) => f.den === l.den && f.alive) ?? null; const f = l.has; l.o.visible = !!f; l.light.intensity = f ? 2.8 + 0.25 * Math.sin(t * 11) : 0; if (!f) { l.lies = 0; continue; }
-        l.lies = f.alive ? 0 : Math.min(1, l.lies + dt * 2.6); const s = Math.sin(f.facing), c = Math.cos(f.facing), k = l.lies * l.lies; l.o.position.set(f.pos.x + c * 0.27 + s * 0.1, f.pos.y + 0.88 * (1 - k) + 0.09 * k, f.pos.z - s * 0.27 + c * 0.1); l.light.position.set(l.o.position.x + c * 0.3 + s * 0.8, l.o.position.y + 0.05, l.o.position.z - s * 0.3 + c * 0.8); l.o.rotation.set(0.05 * Math.sin(t * 2.3) + k * 1.5, f.facing, 0.06 * Math.sin(t * 1.9));
+        l.lies = f.alive ? 0 : Math.min(1, l.lies + dt * 2.6); const at = door.from(f.pos), facing = f.facing - door.out, s = Math.sin(facing), c = Math.cos(facing), k = l.lies * l.lies; l.o.position.set(at.x + c * 0.27 + s * 0.1, at.y + 0.88 * (1 - k) + 0.09 * k, at.z - s * 0.27 + c * 0.1); l.light.position.set(l.o.position.x + c * 0.3 + s * 0.8, l.o.position.y + 0.05, l.o.position.z - s * 0.3 + c * 0.8); l.o.rotation.set(0.05 * Math.sin(t * 2.3) + k * 1.5, facing, 0.06 * Math.sin(t * 1.9));
       }
     },
     stop() { game.scene.remove(g); for (const o of [drops, rings, ...shafts]) o.geometry.dispose(); for (const l of lamps) l.o.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose(); }); for (const x of [shine, drop, ripple, glass, iron]) x.dispose(); },

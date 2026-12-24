@@ -1,43 +1,40 @@
-// The Drains as a free place of its own, entered by a hatch (src/zone/places/the-drains.ts). So far its first room. Its gangs keep their level, 12, and stay
-// beaten for half an hour, also when he goes out or shuts the page: whoever comes back finds the rooms behind him empty.
-import { OneGame } from '../../../pages/one/game';
-import type { Screen } from '../../../pages/one/stage';
-import type { Free, Host } from '../../../pages/one/types';
+// The Drains, a dungeon for level 12 (its measures: where.ts): who is in it and what there is to do, in its own metres. src/districts/the-drains lays it into the rock behind Black Streets, with an open
+// hatch and no load. Its gangs stay beaten for half an hour, also when he goes out or shuts the page: whoever comes back finds the rooms behind him empty.
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import type { Ground } from '../../zone/grounds';
-import { air } from './air';
-import { build, SPOTS } from './look';
-import { water } from './water';
-import { DEEP, v } from './where';
+import { SPOTS } from './look';
+import { CISTERN, DEEP, DRY, HALL, WHEEL, v } from './where';
 
 export const LEVEL = 12;
-const FRONT = 'drains.front', MIDDLE = 'drains.middle', SLUICE = 'drains.sluice', HALF_AN_HOUR = 1800;
-const man = (id: string, x: number, z: number, y = 0): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: v(x, y + 0.05, z), facing: Math.PI }), from = (den: string) => (f: Foe): boolean => f.den === den;
+export const FRONT = 'drains.front', MIDDLE = 'drains.middle', POOL = 'drains.pool', CHIEF = 'drains.chief'; const HALF_AN_HOUR = 1800;
+const man = (id: string, x: number, z: number, y = 0, facing = Math.PI): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: v(x, y + 0.05, z), facing }), from = (den: string) => (f: Foe): boolean => f.den === den;
+/** The winch man of the sluice, three times as hard to bring down: he throws both his hooks and hauls them home, and whenever nobody keeps him busy he goes to the wheel and lets the water into his own hall */
+const MASTER = { ...OWN.winchman!, name: 'Sluice Master', elite: true, hp: OWN.winchman!.hp * 3, dmg: 1.1 };
 export const ground: Ground = {
-  id: 'the-drains', name: 'The Drains', levels: [LEVEL, LEVEL], fixed: true, closed: true, rares: [], spots: SPOTS,
+  id: 'the-drains', name: 'The Drains', levels: [LEVEL, LEVEL], fixed: true, rares: [], spots: SPOTS,
   camps: [
     // the hook men stand where their line pulls him down into the channel
     { id: FRONT, name: 'Drain thieves', level: LEVEL, respawn: HALF_AN_HOUR, mark: v(0, DEEP + 0.05, 15), box: { min: v(-5, DEEP - 1, 8), max: v(5, 2.5, 20.5) }, bands: [
       [man('docker', 3.6, 14), man('hookman', -3.6, 19.6), man('lampbreaker', 3.7, 19)],
       [man('docker', 3.6, 14), man('torch', -3.6, 19.6), man('hookman', 3.7, 19)],
     ] },
-    { id: MIDDLE, name: 'Drain thieves', level: LEVEL, respawn: HALF_AN_HOUR, mark: v(0, DEEP + 0.05, 27), box: { min: v(-5, DEEP - 1, 22), max: v(5, 2.5, 33.5) }, bands: [
-      [man('torch', -3.6, 26), man('hookman', 3.7, 32), man('hookman', -3.6, 32)],
-      [man('docker', -3.6, 26), man('lampbreaker', 3.7, 32), man('hookman', -3.6, 32)],
+    { id: MIDDLE, name: 'Drain thieves', level: LEVEL, respawn: HALF_AN_HOUR, mark: v(0, DEEP + 0.05, 29), box: { min: v(-5, DEEP - 1, 22), max: v(5, 2.5, 40) }, bands: [
+      [man('torch', -3.6, 26), man('hookman', 3.7, 32), man('hookman', -3.6, 34)],
+      [man('docker', -3.6, 26), man('lampbreaker', 3.7, 32), man('hookman', -3.6, 34)],
     ] },
-    { id: SLUICE, name: 'Sluice crew', level: LEVEL, hard: true, respawn: HALF_AN_HOUR, mark: v(0, 0.05, 38.8), box: { min: v(-5, DEEP - 1, 35), max: v(5, 2.5, 41) }, bands: [[man('winchman', 0, 39.4), man('docker', -3.4, 38)]] },
+    { id: POOL, name: 'Cistern crew', level: LEVEL, respawn: HALF_AN_HOUR, mark: v(5, 0.05, 55), box: { min: v(CISTERN.x0, DEEP - 1, CISTERN.z0), max: v(CISTERN.x1, 2.5, CISTERN.z1) }, bands: [
+      [man('docker', 3, 63), man('torch', 14.3, 53), man('hookman', -4.4, 56), man('lampbreaker', 14.3, 61.6)],
+      [man('docker', 14.3, 54), man('docker', -4.4, 60), man('hookman', 6, 63.2), man('torch', 14.3, 61.6)],
+    ] },
+    { id: CHIEF, name: 'Sluice Master', level: LEVEL, hard: true, respawn: HALF_AN_HOUR, mark: v(WHEEL.x, DRY + 0.05, 12.4), box: { min: v(HALL.x0, DEEP - 1, HALL.z0), max: v(HALL.x1, 3, HALL.z1) }, bands: [[{ ...man('winchman', WHEEL.x, 12.2, DRY, 0), own: MASTER }]] },
   ],
   jobs: [
     { id: 'drains.front', name: 'The main drain', text: 'Beat the thieves in the drain', of: 6, counts: (f) => f.den === FRONT || f.den === MIDDLE, at: v(0, 0.05, 20) },
-    { id: 'drains.sluice', name: 'Shut the sluice', text: 'Beat the crew at the sluice', of: 2, counts: from(SLUICE), at: v(0, 0.05, 38.8) },
+    { id: 'drains.sluice', name: 'Shut the sluice', text: 'Beat the Sluice Master', of: 1, counts: from(CHIEF), at: v(WHEEL.x, 0.05, 14) },
   ],
-  finds: { views: [], hidden: [{ id: 'mouth', look: 'cash-box', holds: { base: 'plate-coat', grade: 2 } }] },
-  ways: [{ id: 'hatch', from: 'hatch', name: 'the street', to: 'city', spot: 'black-streets/hatch' }],
-};
-const open = async (host: Host): Promise<OneGame> => OneGame.open('drains', host.screen as unknown as Screen, build(), host.drift, host.input, host.told, 'start');
-export const free: Free = {
-  place: 'drains', mark: SPOTS.start, open, spot: (name) => SPOTS[name as keyof typeof SPOTS] ?? null, sounds: { mission: 'drains', place: 'drains' }, ground,
-  async opens(game) { game.extras.add(water(game)); game.extras.add(air(game, [FRONT, MIDDLE])); }, rise: () => SPOTS.start,
+  finds: { views: [], hidden: [
+    { id: 'mouth', on: SPOTS['find mouth'], look: 'cash-box', holds: { base: 'plate-coat', grade: 2 } }, { id: 'chest', on: SPOTS['find chest'], look: 'cash-box', holds: { base: 'steel-shoulder-plate', grade: 3 } }, { id: 'crate', on: SPOTS['find crate'], look: 'satchel', holds: { pockets: 5 } },
+  ] },
 };
