@@ -6,7 +6,7 @@ import { EAST, GATE, HOUSES, NORTH, RIM, SOUTH, VIEW, Y } from './where';
 
 const spot = (x: number, z: number, turn: number): Mark => ({ at: { x, y: Y + .05, z }, facing: turn * Math.PI / 180 }), box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
-  id: 'dam-gardens', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line', stops: {},
+  id: 'dam-gardens', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line', open: true, stops: {},
   box: box(84.6, 124.6, 248, 262, NORTH - .4, SOUTH), walk: [box(91.4, HOUSES + .4, 249, 262, -226, SOUTH), box(84.6, 121.5, 249, 262, NORTH - .4, -212)],
   floor: [...RIM, [EAST + 1, NORTH - .3], [EAST + 1, -225.6], [HOUSES + .4, -225.6], [HOUSES + .4, SOUTH]],
   // what the city's painters set before the houses: boxes and boards at the foot of the walls
