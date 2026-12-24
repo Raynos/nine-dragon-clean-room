@@ -7,6 +7,8 @@ type P2 = readonly [x: number, z: number];
 /** how high it stands over the deck, m: two jumps and a dash under his feet */ const HIGH = 9;
 /** the strip outside the terrace in the east, with its rail at the outer end: x of that, and from where to where (z) */ export const LEDGE = { x: 33.9, z0: 145.3, z1: 148.4 } as const;
 /** the side alleys' rails: their x, and from where to where they run */ export const ALLEYS = [{ x: -30.05, z0: 83.1, z1: 143.2 }, { x: 32.05, z0: 83.1, z1: 145.3 }] as const;
+/** From the western alley's rail to the one at the terrace's end 1.7 m stood open over the rock: the middle of the piece between them, half its length, its turn (degrees) */
+export const CORNER = { x: -30.2, z: 144.06, half: .87, turn: 80 } as const;
 /** from a to b; the drop lies to the right of whoever goes that way (1), or to the left */
 const over = ([ax, az]: P2, [bx, bz]: P2, right: 1 | -1, low = FLOOR, high = FLOOR + HIGH): Solid => { const yaw = Math.atan2(-(bz - az), bx - ax); return { tone: 'wall', x: (ax + bx) / 2, y: (low + high) / 2, z: (az + bz) / 2, hx: Math.hypot(bx - ax, bz - az) / 2 + .06, hy: (high - low) / 2, hz: .06, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, edge: right }; };
 export function guards(): Solid[] {

@@ -20,7 +20,7 @@ const NORTH = [-120.05, -37.2, -123.45, -40.6] as const, SOUTH = [-127.95, -29.3
 const WEST = [-134.7, -37.4, -138.75, -41.45] as const, EAST = [-132.45, -39.2, -136.7, -43.45] as const, PASSAGE = [-134.6, -39.3] as const;
 /** a landing over the gorge, half way along */ const LANDING = [-125.3, -37.3] as const;
 /** each railing of ours, and a place on his side of it */
-const MORE: readonly (readonly [Bar, Flat])[] = [...STREETS.slice(1).map((y) => [bar(y, NORTH), MID] as const), ...STREETS.filter((y) => y !== 215 && y !== 180).map((y) => [bar(y, SOUTH), MID] as const), [bar(HEAD.y - .1, WEST), PASSAGE], [bar(HEAD.y - .1, EAST), PASSAGE],
+const MORE: readonly (readonly [Bar, Flat])[] = [...STREETS.slice(1).map((y) => [bar(y, NORTH), MID] as const), ...STREETS.filter((y) => y !== 215 && y !== 180).map((y) => [bar(y, SOUTH), MID] as const), /* beside the head of the steel stair to The Well, as far as its own railing */ [bar(215, [-127.9, -29.24, -129.9, -28.41]), [-130, -31]], [bar(HEAD.y - .1, WEST), PASSAGE], [bar(HEAD.y - .1, EAST), PASSAGE],
   /* and from there to the end of Kitchen Line's gate: the rock beside the passage has no railing further on */ [bar(HEAD.y - .1, [-136.75, -43.5, -134.2, -46.05]), [-138.5, -46]]];
 const all = told as unknown as Flights;
 /** the stair as it is drawn: the city's pieces and these */
