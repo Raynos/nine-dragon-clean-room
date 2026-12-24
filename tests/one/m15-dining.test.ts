@@ -1,15 +1,15 @@
 // The dining room of mission 15 by its own order of things: the table over, the grille, Yun and her stool, the telephone, the card; and fewer blades at once for whoever has
-// lost to them three times. Whether an ordinary hand beats them, m15-through.test.ts says.
+// lost to them three times. Whether a hand on the keys beats them, tools/walks/supper.mjs says.
 import type * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import type { Beat, Cue, Playing } from '../../pages/one/types';
 import type { Foe } from '../../src/foes/foe';
 import { M } from '../../src/metrics';
-import { mission } from '../../src/one/m15';
 import { atOnce, DINING, litter } from '../../src/one/m15/dining';
 import { BLADES, cast, PALACE } from '../../src/one/m15/palace';
 import { OVER, RoundTable } from '../../src/one/m15/table';
 import { type Bare, open } from './m12-bare';
+import { mission } from './m15-places';
 
 type Men = Playing & { men: Foe[] };
 const begin = async (g: Bare, tries: number): Promise<Men> => (await (mission.starts['dining-room'] as Beat)({ game: g, place: g, fresh: !tries, tries } as unknown as Cue)) as Men;

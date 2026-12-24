@@ -2,12 +2,12 @@
 import { expect, it } from 'vitest';
 import type { Beat, Cue, Playing } from '../../pages/one/types';
 import { M } from '../../src/metrics';
-import { mission } from '../../src/one/m15';
 import { PALACE } from '../../src/one/m15/palace';
 import { WAY } from '../../src/one/m15/path';
-import { ANCHOR, BOARDS, STAIR, TOP } from '../../src/one/m15/under';
+import { ANCHOR, UNDER } from '../../src/one/m15/under';
 import { type SzeFight, SZE } from '../../src/one/m15/sze';
 import { type Bare, open } from './m12-bare';
+import { mission } from './m15-places';
 
 const begin = async (id: string, place: string, tries = 0, g?: Bare): Promise<{ g: Bare; p: Playing }> => { g ??= await open(mission, place, 15); return { g, p: await (mission.starts[id] as Beat)({ game: g, place: g, fresh: !tries, tries } as unknown as Cue) }; };
 /** plays on until it is over or `secs` are; `does` is what he does in every tick */
@@ -25,14 +25,14 @@ it('rope: whoever comes back to the talk hangs beside her at once, and has not t
   const { g, p } = await begin('rope', 'path'), f = (p as unknown as { sze: SzeFight }).sze; let hung = 0; expect(plays(g, p, 12, (t) => { if (!hung && f.state === 'won') hung = t; })).toBe('done'); expect(hung).toBeGreaterThan(0); expect(hung).toBeLessThan(4); expect(f.rope.has && f.rope.over).toBe(true); expect(Math.hypot(f.foe.pos.x - g.hero.pos.x, f.foe.pos.z - g.hero.pos.z), 'm between them').toBeGreaterThan(1.2); expect(Math.cos(f.foe.facing - g.hero.facing), 'each looks at the other').toBeLessThan(-0.6); p.stop(); expect(g.hero.tied).toBeNull(); expect(g.fight.foes).toHaveLength(0);
 });
 it('square: they make room for him, and the boy brings the card to where he stands', async () => { const { g, p } = await begin('square', 'square'); expect(plays(g, p, 20, () => walks(g, 0, g.hero.pos.z > 1 ? 0 : g.hero.pos.z - 0.01))).toBe('done'); p.stop(); });
-it('under: over the gaps by a jump, over the rock and up the stair to the lip, without a fall', async () => {
-  const { g, p } = await begin('under', 'under'), h = g.hero, edges = BOARDS.map(([, b]) => b); let low = 0;
-  expect(plays(g, p, 40, () => { low = Math.min(low, h.pos.y); walks(g, 0.7, h.pos.z - 2); if (h.grounded && edges.some((e) => h.pos.z - e < 0.75 && h.pos.z - e > 0)) g.hand.press('jump'); else if (h.vel.y < 0) g.hand.release('jump'); })).toBe('done'); expect(low).toBeGreaterThan(-0.6); expect(h.pos.y).toBeGreaterThan(TOP - 0.3); expect(h.pos.z).toBeLessThan(STAIR.z); p.stop();
+it('under: along the boards from one end to the other, and whoever falls off them begins them again', async () => {
+  const { g, p } = await begin('under', 'under'); plays(g, p, 3, () => walks(g, UNDER.to.x, UNDER.to.z)); g.hero.teleport({ ...g.hero.pos, y: UNDER.gone - 1 }, 0); plays(g, p, 0.1, () => { /* he falls */ }); expect(Math.hypot(g.hero.pos.x - UNDER.from.x, g.hero.pos.z - UNDER.from.z)).toBeLessThan(1);
+  expect(plays(g, p, 40, () => walks(g, UNDER.to.x, UNDER.to.z + 1))).toBe('done'); p.stop();
 });
 it('anchor: he catches the tail, winds, and the ratchet keeps what he has won; too slow, and it is over the lip', async () => {
-  const { g, p } = await begin('anchor', 'under'), q = p as Playing & { wound(): number; tail(): { x: number; z: number } }; let let_go = 0, kept = 0;
+  const { g, p } = await begin('anchor', 'anchor'), q = p as Playing & { wound(): number; tail(): { x: number; z: number } }; let let_go = 0, kept = 0;
   expect(plays(g, p, 60, (t) => { const o = p.prompt; if (o?.press === 'walk') walks(g, q.tail().x, q.tail().z); else if (o?.press === 'interact' && !o.hold) g.hand.tap('interact'); else if (o?.hold) { if (q.wound() > 2 && let_go < 60) { g.hand.release('interact'); if (!let_go++) kept = q.wound(); expect(q.wound()).toBe(kept); } else g.hand.press('interact'); } void t; })).toBe('done'); expect(let_go).toBe(60); expect(q.wound()).toBe(ANCHOR.turns); p.stop();
-  const slow = (await begin('anchor', 'under', 1, g)).p; expect(plays(g, slow, 40, () => { /* he stands there */ })).toBe('lost'); slow.stop();
+  const slow = (await begin('anchor', 'anchor', 1, g)).p; expect(plays(g, slow, 40, () => { /* he stands there */ })).toBe('lost'); slow.stop();
 });
 const taps = (g: Bare, p: Playing): void => { const o = p.prompt; if (o?.press === 'interact' && !o.hold) g.hand.tap('interact'); };
 it('supper: three clicks at the door, and a free way to the seat by the window', async () => { const { g, p } = await begin('supper', 'palace'); let clicks = 0; g.click = (() => ++clicks) as never; expect(plays(g, p, 40, () => { taps(g, p); const h = g.hero.pos; walks(g, h.z > -7 ? 1.8 : PALACE.seat.x, h.z > -7 ? -7.6 : PALACE.seat.z); })).toBe('done'); expect(clicks).toBe(3); p.stop(); });
@@ -41,5 +41,9 @@ it('table: whoever looks at the eight for a second has seen them, and whoever on
   const q = (await begin('table', 'palace', 0, g)).p; g.cam.yaw = 0; expect(plays(g, q, 30, () => taps(g, q))).toBe('done'); expect(marks).toEqual(['eight seen', 'eight unseen']); q.stop(); expect(g.hero.rooted).toBe(false);
 });
 it('chopsticks: four bites without a clock, and it starts only when he lays them down', async () => { const { g, p } = await begin('chopsticks', 'palace'); let n = 0; expect(plays(g, p, 20, () => { /* he waits */ })).toBe('on'); expect(plays(g, p, 40, () => { if (p.prompt && g.hand.now % 0.5 < 0.02) { n++; g.hand.tap('interact'); } })).toBe('done'); expect(n).toBe(5); p.stop(); });
-it('out: through the kitchens and along the ledge, with six behind him, and off its end', async () => { const { g, p } = await begin('out', 'palace'), marks: string[] = [], h = g.hero.pos, { hatch, kitchen, ledge } = PALACE; g.mark = ((n: string, o: string) => { marks.push(`${n} ${o}`); return true; }) as never; expect(plays(g, p, 60, () => { const z = h.z; walks(g, z > kitchen.far ? hatch.x : ledge.x1 - 0.6, z - 2); if (z < ledge.end + 1.2 && g.hero.grounded) g.hand.tap('jump'); })).toBe('done'); expect(marks, 'he has not taken it').toEqual(['card left']); p.stop(); });
+it('kitchen and ledge: through the kitchens, and along the ledge off its end, with six behind him', async () => {
+  const { g, p } = await begin('kitchen', 'palace'), { hatch, kitchen, ledge } = PALACE; expect(plays(g, p, 40, () => walks(g, hatch.x, g.hero.pos.z - 2))).toBe('done'); p.stop(); expect(g.hero.pos.z).toBeLessThan(kitchen.far); expect(g.fight.foes).toHaveLength(0);
+  const { g: l, p: q } = await begin('ledge', 'ledge'), marks: string[] = []; l.mark = ((n: string, o: string) => { marks.push(`${n} ${o}`); return true; }) as never;
+  expect(plays(l, q, 40, () => { const { z } = l.hero.pos; walks(l, ledge.x1 - 0.6, z - 2); if (z < ledge.end + 1.2 && l.hero.grounded) l.hand.tap('jump'); })).toBe('done'); expect(marks, 'he has not taken it').toEqual(['card left']); q.stop(); expect(l.fight.foes).toHaveLength(0);
+});
 it('count: one click, and it is over', async () => { const { g, p } = await begin('count', 'rail'); let out = 0; g.click = ((l: string) => (l === 'out' ? ++out : 0)) as never; expect(plays(g, p, 20, () => taps(g, p))).toBe('done'); expect(out).toBe(1); p.stop(); });

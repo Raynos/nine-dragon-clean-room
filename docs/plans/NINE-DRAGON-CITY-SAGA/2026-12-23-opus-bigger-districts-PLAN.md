@@ -83,8 +83,8 @@ table "stands" means that the floor is there and has to be dressed.
 | W15 | Sparrow Town, Red Door          | street at 192 m           | to check |
 | W16 | Kitchen Line, Station Road      | the north road, the dam   | stands   |
 | W17 | Coffin Row, Hanging Village     | cliff street, 396 m       | stands   |
-| W18 | Goodnight Bridge, Hanging Vill. | bridge at 338 m, 55 m     | to build |
-| W19 | Engine Row, Goodnight Bridge    | stair down to W18         | to build |
+| W18 | Goodnight Bridge, Hanging Vill. | bridge at 338 m, 55 m     | open     |
+| W19 | Engine Row, Goodnight Bridge    | stair down to W18         | open     |
 | W20 | Engine Row, Cloud Gardens       | cable car over the city   | to build |
 | W21 | Kite Roofs, Station Road        | lift, 250 to 395 m        | to build |
 | W22 | West Market, Foundry            | stair in the south-west   | to check |

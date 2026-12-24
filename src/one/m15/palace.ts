@@ -1,10 +1,10 @@
 // The old palace on the arches (missions/m11-m15.md, M15, parts 5 to 9): red pillars, gold screens, sixty people eating, and a round table by the window. No district
-// has it, so it is a place of the mission's own. The hall, the kitchens behind it and the ledge outside are one place; the rail under the arches is a second.
-// Nothing here ever points at what he could notice: who eats and who doesn't, whose boots match, how the room empties behind him. A first plain staging.
+// has it: it is a hall of the mission's own behind a red door on the cliff (where.ts), with the kitchens behind it. The ledge outside and the rail under the arches are the city's cliff.
+// Nothing here ever points at what he could notice: who eats and who doesn't, whose boots match, how the room empties behind him.
 //
 // Metres, y up. He comes in at +z. The window is at +x, over the valley; the kitchens are at -z, and the ledge runs on from them along the cliff.
 import * as THREE from 'three/webgpu';
-import type { Beat, BuildPlace, Game, Lens, Playing } from '../../../pages/one/types';
+import type { Beat, Game, Lens, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
 import { angDiff, clamp } from '../../core/rng';
@@ -22,6 +22,7 @@ import { HO, PUBLIC, YUN } from '../m4/folk';
 import { P, type Paint } from '../../look/hall/paints';
 import { headed, Standing, shot } from '../standing';
 import { laid, RoundTable } from './table';
+import { stands } from './where';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), PI = Math.PI;
 export const PALACE = {
@@ -41,8 +42,8 @@ const GOLD: Paint = { ...P.brass, tint: [1, 0.72, 0.3] }, RED: Paint = P.red, ST
 const TABLES = [[-6.5, 6.4, 4], [0.2, 6.8, 4], [6.6, 5.6, 4], [-7, 0.2, 4], [-0.4, 0.6, 3], [6.8, -1.6, 3], [-6.8, -6.6, 4], [-6.6, -12.4, 3]] as const;
 
 function valley(s: Set4, r: () => number, x: number): void { for (let i = 0; i < 330; i++) { const y = -70 + r() * 70, z = -140 + r() * 190, w = r() < 0.7; s.shape.box([x + r() * 26, y, z], [x + 26.5, y + 1.2, z + 1], { scan: 'plain', tint: w ? [1, 0.66, 0.34] : [0.6, 0.85, 1], glow: 0.25 + 0.4 * r() }); } for (let i = 0; i < 18; i++) { const z = -140 + i * 11; s.shape.box([x + 27, -90, z - 5], [x + 40, -8 + r() * 46, z + 5], { ...P.cast, tint: [0.3, 0.34, 0.42] }); } }
-export const palace: BuildPlace = () => {
-  const s = new Set4(), { shape } = s, r = dice(1531), { hx, front, back, high, table, eight, kitchen: k, hatch, ledge } = PALACE;
+export function drawPalace(s: Set4): void {
+  const { shape } = s, r = dice(1531), { hx, front, back, high, table, eight, kitchen: k, hatch } = PALACE;
   s.floor(-hx, hx, 0, back, front, { ...P.wood, tint: [0.5, 0.34, 0.24], wet: 0.4 }); s.box(-hx - 0.5, hx + 0.5, high, high + 0.4, back - 0.5, front + 0.5, { ...P.red, tint: [1.3, 0.35, 0.28] }, { clear: true });
   s.box(-hx - 0.4, -hx, 0, high, back, front, RED); for (const [a, b] of [[-hx, -1.6], [1.6, hx]] as const) s.box(a, b, 0, high, front, front + 0.4, RED); s.box(-1.6, 1.6, 3.4, high, front, front + 0.4, RED); s.box(-1.8, 1.8, 0, 3.4, front + 2.4, front + 2.7, GOLD); s.floor(-1.8, 1.8, 0, front, front + 2.7, P.stone);
   // the back wall with the service door; and the window over the valley, in panes, a low sill under it
@@ -57,18 +58,27 @@ export const palace: BuildPlace = () => {
   // the kitchens: an aisle between forty woks, and the hatch at the end
   s.floor(k.x0, k.x1, 0, k.far, back, { ...P.tile, wet: 0.7 }); s.box(k.x0 - 0.4, k.x0, 0, 4, k.far, back, P.tile); s.box(k.x1, k.x1 + 0.4, 0, 4, k.far, back, P.tile); s.box(k.x0 - 0.4, k.x1 + 0.4, 4, 4.3, k.far, back, P.tile, { clear: true }); for (const [a, b] of [[k.x0, hatch.x - hatch.half], [hatch.x + hatch.half, k.x1]] as const) s.box(a, b, 0, 4, k.far - 0.4, k.far, P.tile); s.box(hatch.x - hatch.half, hatch.x + hatch.half, 2.1, 4, k.far - 0.4, k.far, P.tile);
   for (const x of [-6.6, -4.6]) { s.box(x - 0.45, x + 0.45, 0, 0.88, -28.4, -18.6, STEEL); for (let z = -28; z < -18.8; z += 0.95) { shape.tube([[x, 0.88, z], [x, 0.98, z]], 0.3, P.iron, 18, true); shape.box([x - 0.12, 0.84, z - 0.12], [x + 0.12, 0.89, z + 0.12], { scan: 'plain', tint: [1, 0.4, 0.1], glow: 0.8 }); } } for (const z of [-20, -25, -29.6]) s.lamp([-8.6, 3.3, z], [1, 0.8, 0.56], 18, 9);
-  // the ledge: a rock wall at one hand, arches going down at the other
-  s.floor(ledge.x0, ledge.x1, 0, ledge.end, k.far, STONE, 0.7); s.box(ledge.x0 - 8, ledge.x0, -40, 24, ledge.end - 14, k.far - 0.4, { ...STONE, tint: [0.4, 0.38, 0.36] }); for (let z = k.far - 4; z > ledge.end; z -= 9) { shape.box([ledge.x0, -40, z - 0.9], [ledge.x1 - 0.2, -0.7, z + 0.9], STONE); shape.box([ledge.x0, -2.4, z - 4.5], [ledge.x1 - 0.25, -0.7, z + 4.5], STONE, { bevel: 0.3 }); shape.lamp({ at: [ledge.x0 + 0.5, 2.6, z], colour: [0.6, 0.72, 1], power: 9, reach: 8, kind: 'lamp' }); }
+  /* (what is seen through the hatch: night, and the ledge's first stones) */ shape.box([k.x0 - 0.4, -1, k.far - 3.2], [k.x1, 4, k.far - 3], { scan: 'plain', tint: [0.012, 0.016, 0.026] }); s.box(hatch.x - 1.4, hatch.x + 1.4, -0.3, 0, k.far - 3, k.far, STONE, { tone: 'floor' }); s.box(k.x0 - 0.4, k.x1, 0, 4, k.far - 3.2, k.far - 3, STONE, { unseen: true });
+  valley(s, r, 26);
+}
+/** what of it moves: the bars, the round table with everything on it */
+export function palaceThings(): THREE.Object3D[] { const his = new RoundTable(PALACE.table); his.group.userData.table = his; return [grille(), his.group]; }
+export const PALACE_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(0, 0.02, PALACE.front + 1.2), facing: PI }, seat: { at: { ...PALACE.seat, y: 0.02 }, facing: PI / 2 }, fight: { at: V(2.8, 0.02, -6.4), facing: -PI * 0.75 }, kitchen: { at: V(PALACE.kitchen.x0 + 3.1, 0.02, PALACE.back - 1.6), facing: PI } };
+/** The ledge along the cliff: a rock wall at one hand, arches going down at the other, and the duct */
+export function drawLedge(s: Set4): void {
+  const { shape } = s, { kitchen: k, ledge } = PALACE;
+  s.floor(ledge.x0 - 0.6, ledge.x1, 0, ledge.end, k.far, STONE, 0.7); for (let z = k.far - 4; z > ledge.end; z -= 9) { shape.box([ledge.x0 - 0.6, -14, z - 0.9], [ledge.x1 - 0.2, -0.7, z + 0.9], STONE); shape.box([ledge.x0 - 0.6, -2.4, z - 4.5], [ledge.x1 - 0.25, -0.7, z + 4.5], STONE, { bevel: 0.3 }); shape.lamp({ at: [ledge.x0 + 0.5, 2.6, z], colour: [0.6, 0.72, 1], power: 9, reach: 8, kind: 'lamp' }); }
+  // the hatch he comes out of, shut behind him: its iron frame, and warm light in the cracks
+  s.box(ledge.x0 - 0.6, ledge.x1 - 0.5, 0, 2.6, k.far - 0.1, k.far + 0.3, STONE); shape.box([PALACE.hatch.x - 0.62, 0, k.far - 0.16], [PALACE.hatch.x + 0.62, 2.05, k.far - 0.08], STEEL); for (const x of [-0.66, 0.66]) shape.box([PALACE.hatch.x + x - 0.02, 0, k.far - 0.17], [PALACE.hatch.x + x + 0.02, 2.05, k.far - 0.1], { scan: 'plain', tint: [1, 0.6, 0.25], glow: 0.8 });
   // the duct, as wide as a door, out of the rock and on up the cliff: warm, and birds asleep on it
-  s.box(ledge.x0, ledge.x0 + 1.15, 0, 1.5, PALACE.duct - 0.55, PALACE.duct + 0.55, STEEL, { bevel: 0.05 }); shape.box([ledge.x0 - 0.1, 1.5, PALACE.duct - 0.55], [ledge.x0 + 1, 22, PALACE.duct + 0.55], STEEL, { bevel: 0.05 }); for (let y = 2.4; y < 21; y += 2.2) shape.box([ledge.x0 - 0.1, y, PALACE.duct - 0.6], [ledge.x0 + 1.06, y + 0.1, PALACE.duct + 0.6], STEEL); for (let i = 0; i < 9; i++) shape.tube([[ledge.x0 + 0.9, 1.56, PALACE.duct - 0.45 + i * 0.11], [ledge.x0 + 0.9, 1.68, PALACE.duct - 0.45 + i * 0.11]], 0.045, { scan: 'plain', tint: [0.35, 0.33, 0.32], wet: 0 }, 9, true); shape.box([ledge.x0 + 1.1, 0.002, PALACE.duct - 0.4], [ledge.x0 + 1.5, 0.02, PALACE.duct + 0.35], { scan: 'plain', tint: [0.86, 0.84, 0.76], wet: 0 }, { bevel: 0.01 });
-  valley(s, r, 26); const bars = grille(), his = new RoundTable(table); his.group.userData.table = his;
-  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: [...s.solids, ...BARS] }, solids: s.light, lamps: shape.lamps, things: [bars, his.group], gone: -12, lights: { clock: 20.6, faces: 0.75 }, marks: { start: { at: V(0, 0.02, front + 1.2), facing: PI }, seat: { at: { ...PALACE.seat, y: 0.02 }, facing: PI / 2 }, fight: { at: V(2.8, 0.02, -6.4), facing: -PI * 0.75 }, kitchen: { at: V(k.x0 + 3.1, 0.02, back - 1.6), facing: PI } }, box: { min: V(-hx, -1, ledge.end), max: V(hx, 2, front + 2) } };
-};
+  s.box(ledge.x0 - 0.6, ledge.x0 + 1.15, 0, 1.5, PALACE.duct - 0.55, PALACE.duct + 0.55, STEEL, { bevel: 0.05 }); shape.box([ledge.x0 - 0.6, 1.5, PALACE.duct - 0.55], [ledge.x0 + 1, 15.4, PALACE.duct + 0.55], STEEL, { bevel: 0.05 }); for (let y = 2.4; y < 15; y += 2.2) shape.box([ledge.x0 - 0.6, y, PALACE.duct - 0.6], [ledge.x0 + 1.06, y + 0.1, PALACE.duct + 0.6], STEEL); for (let i = 0; i < 9; i++) shape.tube([[ledge.x0 + 0.9, 1.56, PALACE.duct - 0.45 + i * 0.11], [ledge.x0 + 0.9, 1.68, PALACE.duct - 0.45 + i * 0.11]], 0.045, { scan: 'plain', tint: [0.35, 0.33, 0.32], wet: 0 }, 9, true); shape.box([ledge.x0 + 1.1, 0.002, PALACE.duct - 0.4], [ledge.x0 + 1.5, 0.02, PALACE.duct + 0.35], { scan: 'plain', tint: [0.86, 0.84, 0.76], wet: 0 }, { bevel: 0.01 });
+}
+export const LEDGE_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(-8.7, 0.05, PALACE.kitchen.far - 1.4), facing: PI } };
 /** the bars, solid from the beginning and lifted out of the way until they come down: they may only stand there in the fight */
-const BARS: readonly Solid[] = (() => { const s = new Set4(), { bars: b, hx, back } = PALACE, p: Paint = STEEL; s.box(b.x - 0.05, b.x + 0.05, 0, 4, back, b.z, p); s.box(b.x, hx, 0, 4, b.z - 0.05, b.z + 0.05, p); return s.solids.map((q) => ({ ...q, of: 'm15-bars' })); })();
+export const BARS: readonly Solid[] = (() => { const s = new Set4(), { bars: b, hx, back } = PALACE, p: Paint = STEEL; s.box(b.x - 0.05, b.x + 0.05, 0, 4, back, b.z, p); s.box(b.x, hx, 0, 4, b.z - 0.05, b.z + 0.05, p); return s.solids.map((q) => ({ ...q, of: 'm15-bars' })); })();
 function grille(): THREE.Group { const g = new THREE.Group(), { bars: b, hx, back } = PALACE, m = new THREE.MeshStandardNodeMaterial({ color: 0x3a3a3e, roughness: 0.5, metalness: 0.8 }), rod = new THREE.CylinderGeometry(0.018, 0.018, 4, 7).translate(0, 2, 0), at: [number, number][] = []; g.name = 'the bars'; g.visible = false; for (let z = back + 0.1; z < b.z; z += 0.16) at.push([b.x, z]); for (let x = b.x; x < hx; x += 0.16) at.push([x, b.z]); const many = new THREE.InstancedMesh(rod, m, at.length), q = new THREE.Matrix4(); at.forEach(([x, z], i) => many.setMatrixAt(i, q.makeTranslation(x, 0, z))); many.castShadow = true; many.frustumCulled = false; g.add(many); for (const y of [0.9, 2.1, 3.4]) for (const [x, z, w, d] of [[b.x, (back + b.z) / 2, 0.05, b.z - back], [(b.x + hx) / 2, b.z, hx - b.x, 0.05]] as const) { const t = new THREE.Mesh(new THREE.BoxGeometry(w, 0.06, d), m); t.position.set(x, y, z); g.add(t); } return g; }
 /** down or up: what is seen and what is solid */
-export const lets = (game: Game, down: boolean): void => { const { phys } = game.fight, g = game.scene.getObjectByName('the bars'), gone = phys.isGone('m15-bars'); if (g) g.visible = down; if (!down && !gone) phys.removeBuilding('m15-bars'); if (down && gone) { phys.restoreBuilding('m15-bars'); const id = phys.loadedCells()[0]; if (id !== undefined) phys.addBuilding(id, 'm15-bars', BARS); } };
+export const lets = (game: Game, down: boolean): void => { const { loose } = stands(game), g = game.scene.getObjectByName('the bars'); if (g) g.visible = down; if (down) loose.puts('m15-bars', BARS); else loose.takes('m15-bars'); };
 
 // ---------------------------------------------------------------- the people
 const JACKET = [0.07, 0.075, 0.095] as const, BOOT = [0.11, 0.05, 0.03] as const;
@@ -145,22 +155,24 @@ export const chopsticks: Beat = ({ game }) => {
   return playing;
 };
 // ---------------------------------------------------------------- the rail under the arches
-export const rail: BuildPlace = () => {
-  const s = new Set4(), { shape } = s, r = dice(1533); s.floor(-6, 6, 0, -1.6, 4, STONE, 0.8, { wet: true }); s.box(-6, 6, 0, 9, 4, 5, STONE); for (const x of [-6, 5.7]) s.box(x, x + 0.3, 0, 4, -1.6, 4, STONE); s.box(-6, 6, 0, 1.02, -1.7, -1.6, STEEL, { unseen: true, clear: true }); for (const y of [0.55, 1.02]) shape.tube([[-6, y, -1.65], [6, y, -1.65]], 0.03, P.iron, 8, true); for (let x = -6; x <= 6; x += 1.5) shape.tube([[x, 0, -1.65], [x, 1.02, -1.65]], 0.025, P.iron, 7);
-  for (const x of [-11, 0, 11]) { shape.box([x - 1.4, -50, 4.4], [x + 1.4, 16, 8], STONE); } shape.box([-30, 14, 4.2], [30, 18, 9], STONE); shape.lamp({ at: [-3.4, 2.8, 3.4], colour: [1, 0.74, 0.44], power: 14, reach: 9, kind: 'lamp' });
-  for (let i = 0; i < 420; i++) { const x = -110 + r() * 220, y = -60 + r() * 96, z = -70 - r() * 40, w = r() < 0.7; shape.box([x, y, z], [x + 1.1, y + 1.3, z + 0.4], { scan: 'plain', tint: w ? [1, 0.66, 0.34] : [0.6, 0.85, 1], glow: 0.2 + 0.4 * r() }); }
-  // the wire and one thick cable, to the same mast; there the wire turns off level, and the cable goes on up into the cloud
-  shape.tube([[-70, 22, -50], [34, 44, -62]], 0.07, P.iron, 6); shape.tube([[34, 44, -62], [90, 45, -60]], 0.07, P.iron, 6); shape.tube([[-70, 19, -51], [34, 42, -63], [58, 96, -74]], 0.32, P.iron, 9); shape.box([33.4, 6, -63.6], [34.6, 47, -62.4], P.iron);
-  const lift = new THREE.Group(), add = (g: THREE.BufferGeometry, m: THREE.Material, y = 0, x = 0): void => { const q = new THREE.Mesh(g, m); q.position.set(x, y, 0.86); lift.add(q); }; lift.name = 'the lift'; add(new THREE.BoxGeometry(3.4, 2.4, 1.7).translate(0, 0, -0.86), new THREE.MeshStandardNodeMaterial({ color: 0xb9b4a6, roughness: 0.5 })); add(new THREE.PlaneGeometry(2.8, 1.1), new THREE.MeshBasicNodeMaterial({ color: 0x9b8a5c }), 0.2); add(new THREE.CircleGeometry(0.24, 16), new THREE.MeshBasicNodeMaterial({ color: 0xff7a1a }), 0.05, -0.5); add(new THREE.CircleGeometry(0.24, 16), new THREE.MeshBasicNodeMaterial({ color: 0x18c8c0 }), 0.05, 0.45);
-  return { look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [lift], gone: -8, lights: { clock: 21.6, faces: 0.6 }, marks: { start: { at: V(0.4, 0.02, 2.2), facing: PI } }, box: { min: V(-6, -0.5, -1.6), max: V(6, 2, 4) } };
-};
+/** the wire and one thick cable, to the same mast; there the wire turns off level, and the cable goes on up into the cloud. The rail and the valley are the city's */
+export function drawWire({ shape }: Set4): void { shape.tube([[-70, 22, -50], [34, 44, -62]], 0.07, P.iron, 6); shape.tube([[34, 44, -62], [90, 45, -60]], 0.07, P.iron, 6); shape.tube([[-70, 19, -51], [34, 42, -63], [58, 96, -74]], 0.32, P.iron, 9); shape.box([33.4, 6, -63.6], [34.6, 47, -62.4], P.iron); }
+export function lift(): THREE.Group {
+  const g = new THREE.Group(), add = (geo: THREE.BufferGeometry, m: THREE.Material, y = 0, x = 0): void => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, 0.86); g.add(q); }; g.name = 'the lift'; add(new THREE.BoxGeometry(3.4, 2.4, 1.7).translate(0, 0, -0.86), new THREE.MeshStandardNodeMaterial({ color: 0xb9b4a6, roughness: 0.5 })); add(new THREE.PlaneGeometry(2.8, 1.1), new THREE.MeshBasicNodeMaterial({ color: 0x9b8a5c }), 0.2); add(new THREE.CircleGeometry(0.24, 16), new THREE.MeshBasicNodeMaterial({ color: 0xff7a1a }), 0.05, -0.5); add(new THREE.CircleGeometry(0.24, 16), new THREE.MeshBasicNodeMaterial({ color: 0x18c8c0 }), 0.05, 0.45); return g;
+}
+export const RAIL_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(0, 0.05, 0), facing: PI } };
+/** the red door on the ledge, by which he goes in to supper: two pillars, a gold lintel, a lantern at either hand, and the doorman's stool */
+export function drawDoor({ shape }: Set4): void {
+  shape.box([-1.05, 0, -0.1], [1.05, 2.7, 0.02], { ...RED, tint: [0.7, 0.1, 0.07] }); for (const x of [-1.25, 1.25]) { shape.tube([[x, 0, 0.12], [x, 3, 0.12]], 0.16, RED, 14, true); shape.box([x - 0.22, 0, -0.1], [x + 0.22, 0.22, 0.34], GOLD); shape.tube([[x, 2.1, 0.5], [x, 2.24, 0.5], [x, 2.42, 0.5], [x, 2.56, 0.5]], 0.15, { scan: 'plain', tint: [1, 0.2, 0.08], glow: 0.9 }, 12, true); shape.tube([[x, 2.56, 0.5], [x, 2.9, 0.2]], 0.012, GOLD, 5); }
+  shape.box([-1.6, 2.95, -0.12], [1.6, 3.3, 0.36], GOLD, { bevel: 0.04 }); shape.box([-1.9, 3.3, -0.12], [1.9, 3.42, 0.6], P.roof); shape.box([-0.02, 0.1, 0.02], [0.02, 2.6, 0.04], GOLD); for (const x of [-0.24, 0.24]) shape.tube([[x, 1.2, 0.02], [x, 1.2, 0.07]], 0.09, GOLD, 14, true); shape.box([1.75, 0, 0.2], [2.05, 0.46, 0.5], P.wood);
+}
 /** Far above, a company lift with one spot of orange in it and one of turquoise. He takes out Kang's counter */
 export const count: Beat = ({ game }) => {
-  game.put('start'); game.light.reset(); const { hero } = game, lift = game.scene.getObjectByName('the lift'); let t = 0, clicked = 0; const at = (): Vec => { const k = clamp(t / 26, 0, 1); return V(-46 + 80 * k, 23.5 + 16.9 * k, -52.8 - 9.2 * k); };
+  game.put('start'); game.light.reset(); const { hero } = game, car = game.scene.getObjectByName('the lift'); let t = 0, clicked = 0; const at = (): Vec => { const k = clamp(t / 26, 0, 1); return V(-46 + 80 * k, 23.5 + 16.9 * k, -52.8 - 9.2 * k); };
   return {
     get hands() { return clicked ? 'none' as const : 'walk' as const; }, get prompt() { return !clicked && t > 7 ? { press: 'interact' as const, text: 'Click' } : null; },
     lens(): Lens | null { const k = game.camera.aspect; return t < 7 ? shot(V(hero.pos.x + 0.7, 1.35, hero.pos.z + 1.5), at(), 34, k) : clicked ? shot(V(hero.pos.x + 0.5, 1.5, hero.pos.z - 1.15), V(hero.pos.x, 1.35, hero.pos.z), 40, k) : null; },
     tick(dt) { t += dt; if (!clicked && t > 7 && game.hand.consume('interact')) { clicked = 0.001; game.click('out'); game.sound('table_tap', hero.pos); } return clicked && (clicked += dt) > 4 ? 'done' : 'on'; },
-    draw() { if (lift) { const p = at(); lift.position.set(p.x, p.y, p.z); } }, stop() { /* nothing stays */ },
+    draw() { if (car) { const p = at(); car.position.set(p.x, p.y, p.z); } }, stop() { /* nothing stays */ },
   };
 };

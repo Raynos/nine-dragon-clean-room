@@ -1,0 +1,14 @@
+import { mission } from '../zone/mission-kit.mjs';
+// Mission 15, Supper, in the city by real keys: the card on Dragon Gate Square; the path of planks and Old Sze, lost to her once; the boards under the houses and the parted rope; the
+// table by the window, the dining room, lost once; the kitchens, the ledge and off its end. The page is opened again on the path and at the table. Shut in the game until this holds.
+const HANDS = 'tests/one/m15-hands.ts', SQUARE = [1, 250.05, 87], PATH = [-175.6, 362.55, -154.2], UNDER = [-174.95, 333.5, -125.4], DOOR = [-179.4, 325.08, -66];
+const M = mission({ id: 'm15', hands: HANDS, begins: {
+  'square to path': ['ropes', 'square', SQUARE], 'path to sze': ['ropes', 'path', PATH], 'beaten by Old Sze': ['sze', 'sze', PATH], 'sze to rope': ['sze', 'sze', PATH], 'on the path again': ['sze', 'sze', PATH], 'rope to under': ['saw', 'rope', PATH],
+  'under to anchor': ['saw', 'under', UNDER], 'anchor to supper': ['saw', 'anchor', UNDER], 'supper to table': ['supper', 'supper', DOOR], 'table to chopsticks': ['chopsticks', 'table', DOOR], 'at the table again': ['chopsticks', 'chopsticks', DOOR], 'chopsticks to dining-room': ['chopsticks', 'chopsticks', DOOR],
+  'beaten in the dining room': ['out', 'dining-room', DOOR], 'dining-room to kitchen': ['out', 'dining-room', DOOR], 'kitchen to ledge': ['out', 'kitchen', DOOR], 'ledge to count': ['out', 'ledge', DOOR], 'count to end': ['out', 'count', DOOR],
+} }), { plays } = M;
+export const save = 'night-market', url = M.page, brings = [HANDS];
+export default M.parts([
+  M.opens(), plays('square', 'path', 120), plays('path', 'sze', 120), M.beaten('beaten by Old Sze', 150), plays('sze', 'rope', 260), plays('rope', 'under', 120), plays('under', 'anchor', 120), plays('anchor', 'supper', 160),
+  plays('supper', 'table', 120), plays('table', 'chopsticks', 120), M.again('at the table again', 150), plays('chopsticks', 'dining-room', 120), M.beaten('beaten in the dining room', 150), plays('dining-room', 'kitchen', 300), plays('kitchen', 'ledge', 120), plays('ledge', 'count', 120), plays('count', 'end', 100), M.ends(),
+]);

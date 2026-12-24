@@ -5,13 +5,14 @@ import { Hand } from '../../src/combat/bot';
 import { Rng } from '../../src/core/rng';
 import { open, type Bout } from '../../src/kit/bout';
 import { M } from '../../src/metrics';
-import { path, PATH } from '../../src/one/m15/path';
+import { drawPath, PATH, planks } from '../../src/one/m15/path';
+import { Set4 } from '../../src/look/hall/build';
 import { SzeFight, type SzeEvent } from '../../src/one/m15/sze';
 import { player, WHO, type Who } from './m15-player';
 
 /** the real path of the mission: with nothing under it a man on his feet stops at the edge, in a room with a floor he does not */
-const real = await path({ gone: 0, speed: 0, to: 0 });
-const room = { id: 'sze', level: 15, yard: () => ({ solids: real.ground.solids, spawn: { x: 0.75, y: 0, z: 5.4 }, facing: Math.PI }) } as unknown as Bout;
+const real = new Set4(); drawPath(real);
+const room = { id: 'sze', level: 15, yard: () => ({ solids: [...real.solids, ...planks], spawn: { x: 0.75, y: 0, z: 5.4 }, facing: Math.PI }) } as unknown as Bout;
 type Fight = Awaited<ReturnType<typeof bout>>;
 async function bout(seed: number, tries = 0) {
   const s = await open(room, seed), told: { e: SzeEvent['type']; t: number }[] = [], hand = new Hand(), look = { yaw: Math.PI, pitch: 0 }; let t = 0;

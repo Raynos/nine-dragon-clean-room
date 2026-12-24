@@ -11,6 +11,7 @@ import type { Vec } from '../../core/hook';
 import { clamp } from '../../core/rng';
 import type { Attack } from '../../foes/data';
 import type { Blow, Foe } from '../../foes/foe';
+import type { Nav } from '../../foes/nav';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import type { Carrier } from '../../kit/carry';
 import { Shared, type Ledge } from '../../kit/lines';
@@ -37,7 +38,7 @@ export type SzeEvent =
   /** a plank is loose; one went down, with him on it or without */ | { type: 'loose' | 'falls'; plank: number; at: Vec }
   /** the line has his arm; he has hauled her off her heels; she had him over */ | { type: 'wound' | 'hauled' | 'dragged' } /** past him on her line, to his other side */ | { type: 'swings' }
   /** a new part; they both hang there and nobody climbs */ | { type: 'part'; part: 2 | 3 } | { type: 'won' };
-export interface SzeSetup { path: Ledge; /** where she begins, along the path */ she: number; tries?: number; level?: number; on?: (e: SzeEvent) => void; /** the name of a plank's solid */ name?: (plank: number) => string }
+export interface SzeSetup { path: Ledge; /** where she begins, along the path */ she: number; tries?: number; level?: number; on?: (e: SzeEvent) => void; /** the ways on the path, where the place's own know nothing of it */ nav?: Nav; /** a plank goes down: whoever laid it takes its solid away. Left out: it is a building of that name */ falls?: (plank: number) => void }
 export const plankName = (n: number): string => `m15-plank-${n}`;
 /** the planks' solids and places: along the path, plank by plank */
 export const planksOf = (path: Ledge): number => Math.round((path.half * 2) / SZE.plank);
@@ -94,12 +95,12 @@ export class SzeFight {
   state: 'on' | 'won' | 'lost' = 'on'; part: 1 | 2 | 3 = 1; readonly foe: Foe; readonly rope: Shared; mind!: SzeMind;
   /** by plank: whole, loose, gone; and how long each loose one has had his weight on it */ readonly planks: ('whole' | 'loose' | 'gone')[]; readonly bears: number[];
   /** s since the line took his arm, -1 while it has not; and how much of the haul he has done, 0 to 1 */ winds = -1; hauled = 0; hauls = 0; drags = 0;
-  open = 0; /** s that she is still off her heels from his haul */ heels = 0; private cutT = 1.5; private readonly all: Cut[]; private readonly name: (n: number) => string;
+  open = 0; /** s that she is still off her heels from his haul */ heels = 0; private cutT = 1.5; private readonly all: Cut[];
   constructor(readonly fight: Fight, readonly hero: Carrier, readonly o: SzeSetup) {
-    const n = o.tries ?? 0, set = blows(pick(SZE.eases, n), pick(SZE.slower, n)); this.all = Object.values(set); this.name = o.name ?? plankName; this.planks = Array.from({ length: planksOf(o.path) }, () => 'whole' as const); this.bears = this.planks.map(() => 0);
+    const n = o.tries ?? 0, set = blows(pick(SZE.eases, n), pick(SZE.slower, n)); this.all = Object.values(set); this.planks = Array.from({ length: planksOf(o.path) }, () => 'whole' as const); this.bears = this.planks.map(() => 0);
     this.rope = new Shared(fight, hero, o.path);
     const kind = { family: 'cutoff', id: 'sze', name: 'Old Sze', zh: '', levels: [1, 20], outline: '', asks: '', speed: SZE.backs, keep: SZE.off, poise: 999, radius: 0.3, height: 1.55, elite: true, hp: 11, attacks: this.all, mind: (f: Foe, b: Grip) => (this.mind = new SzeMind(f, b, this)) } as unknown as OwnKind;
-    const at = this.rope.spot(o.she, 0.6); this.foe = fight.spawn('cleaver_boy', o.level ?? 15, at, { own: this.rope.wants(kind), committed: true }); this.foe.change(this.all, SZE.backs, this.floor()); this.foe.wake();
+    const at = this.rope.spot(o.she, 0.6); this.foe = fight.spawn('cleaver_boy', o.level ?? 15, at, { own: this.rope.wants(kind), committed: true, ...(o.nav ? { nav: o.nav } : {}) }); this.foe.change(this.all, SZE.backs, this.floor()); this.foe.wake();
   }
   tell(e: SzeEvent): void { this.o.on?.(e); }
   /** she has had his arm in her line; before that the third part does not end */ get pulled(): boolean { return this.hauls + this.drags > 0; }
@@ -163,7 +164,7 @@ export class SzeFight {
   /** off his feet and out: whoever is only shoved stops at a deadly edge (src/move/climber.ts, guardEdge) */
   private heaves(): void { const { hero, rope: { path } } = this; hero.drive(path.out.x * 7, path.out.z * 7, hero.grounded ? 3.2 : undefined); }
   /** that plank goes down */
-  private drops(n: number): void { this.planks[n] = 'gone'; this.fight.phys.removeBuilding(this.name(n)); this.tell({ type: 'falls', plank: n, at: this.rope.spot(this.middle(n), this.rope.path.wide / 2) }); }
+  private drops(n: number): void { this.planks[n] = 'gone'; if (this.o.falls) this.o.falls(n); else this.fight.phys.removeBuilding(plankName(n)); this.tell({ type: 'falls', plank: n, at: this.rope.spot(this.middle(n), this.rope.path.wide / 2) }); }
   /** (the planks that went are the place's to lay again: it knows their solids) */
   stop(): void { this.rope.end(); if (!this.foe.gone) this.fight.remove(this.foe); }
 }
