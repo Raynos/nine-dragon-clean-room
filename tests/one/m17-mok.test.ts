@@ -26,6 +26,10 @@ describe('General Mok', () => {
     expect(k.filter((a) => a.won && a.n === 1).length).toBeGreaterThanOrEqual(3); expect(f.filter((a) => a.won && a.n <= 3).length).toBeGreaterThanOrEqual(4); expect(c.filter((a) => a.won).length).toBeGreaterThanOrEqual(3);
   }, 110_000);
   it.each(['attack', 'heavy', 'parry'] as const)('does not fall to %s alone', async (only) => { const b = await played(2, { ...WHO.knows, only }, 0, 'cut', 90); console.log(only, b.w.stage, b.w.state, Math.round(b.t)); expect(b.w.state).not.toBe('won'); }, 60_000);
+  it('tells whoever strikes first twice to let him cut first, until one of his has been turned aside', async () => {
+    const b = await bout(6), said = (): string | undefined => b.w.offer?.text; expect(said()).toBeUndefined();
+    b.w.first(); expect(said()).toBeUndefined(); b.w.first(); expect(said()).toMatch(/^Let him cut first/); b.w.stopped('cut'); expect(said()).toBeUndefined(); expect((await bout(6, 1)).w.offer).toBeNull();
+  }, 60_000);
   it('says when, long enough before: a ring before every cut', async () => { const b = await played(3, WHO.knows); const rings = b.told.filter((e) => e.type === 'ring'); expect(rings.length).toBeGreaterThan(5); for (const r of rings) if (r.type === 'ring' && r.blow === 'cut') expect(r.in).toBeGreaterThan(0.5); }, 60_000);
   it('has the last part end only when he goes on holding, and shows it until then', async () => {
     const no = await played(4, { ...WHO.knows, holds: -99 }, 0, 'hers', 40); console.log(no.told.map((e) => (e.type === 'second' ? e.how : e.type)).join(' ')); expect(no.w.state).not.toBe('won'); expect(no.count('second')).toBeGreaterThan(1);

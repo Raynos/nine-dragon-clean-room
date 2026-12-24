@@ -149,7 +149,7 @@ function fights(from: Stage, next: Stage | 'won'): Beat {
     };
     const mok: MokFight = new MokFight(game.fight, { at: lawn(0, -8.4), tries, from, level: LEVEL, on, nav: floor17(game, lawn(0, -4)) }); const he = new Mok(mok.foe, game, from === 'hers'); game.wears(mok.foe, he); if (from === 'hers') mok.goes(); if (from === 'cut') mok.mind.rests(tries ? 2 : 3.4);
     return {
-      mok, fight: { mok }, duel: true, armed: true, skip() { ended = true; }, get prompt() { return mok.offer ? { ...mok.offer, hold: 1 } : null; }, get shot() { return { boom: 1.05, tilt: 0.1 }; }, /** no health bar in the last part */ get bare() { return !mok.bar; },
+      mok, fight: { mok }, duel: true, armed: true, skip() { ended = true; }, get prompt() { return mok.offer ? { ...mok.offer, ...(mok.stage === 'cut' ? {} : { hold: 1 }) } : null; }, get shot() { return { boom: 1.05, tilt: 0.1 }; }, /** no health bar in the last part */ get bare() { return !mok.bar; },
       tick(dt: number) { words.tick(dt); if (!ended) { mok.tick(); if (mok.state === 'lost') return 'lost'; } return ended && (over += dt) > 1.1 ? 'done' : 'on'; }, stop() { words.stop(); shown.hide?.(); mok.stop(); },
     } as unknown as Playing;
   };

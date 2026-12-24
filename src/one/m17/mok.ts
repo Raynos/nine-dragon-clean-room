@@ -28,7 +28,7 @@ export const MOK = {
   /** the sword goes home: after a cut that was stopped, by stage; after one that found him or nothing (s) */ home: [1.2, 0.5], after: 0.7,
   /** of his full health, whatever his level: the cut, the cut that is first, the left one alone, the second */ share: { cut: 0.11, first: 0.07, left: 0.05, hers: 0.1 },
   /** what a cut does to him while the sword goes home, and at least and at most (of his health): it takes four or five openings, whoever comes; how many Draws take him from two thirds to one */ soft: 1.2, cuts: [0.018, 0.028], draws: 4,
-  /** nobody has found it after so long (s), and again after: he says it */ hint: 60,
+  /** nobody has found it after so long (s), and again after: he says it */ hint: 60, /** struck first so often in a row: it stands there */ early: 2,
   /** after the left one, and before he shows it again; how long he waits once the other is up (s) */ breath: 1.5, up: 1.3,
   /** a parry that has been held so long is the hold, and not a second press (s) */ holds: 0.22,
   /** lost never, once, twice: so much of his cuts is left, and so much slower they come */ eases: [1, 0.75, 0.5], slower: [1, 1.12, 1.25],
@@ -99,10 +99,11 @@ export class MokFight {
   state: 'on' | 'won' | 'lost' = 'on'; stage: Stage; readonly foe: Foe; mind!: MokMind;
   /** he has the health to be seen: there is no bar in the last part */ get bar(): boolean { return this.stage !== 'hers'; }
   /** he may come: not while they talk */ comes = true; /** the first and the second, and no longer the left by itself */ both = false; /** it follows now */ second = false;
+  /** cut first so often, one after the other, without one of his turned aside in between: then the page says what to do */ early = 0;
   draws = 0; firsts = 0; lefts = 0; fell = 0; took = false; readonly ease: number;
   private readonly slower: number; private readonly before: MoveLayer | null; private readonly moves: Moves; private secs = 0; private quiet = 0;
   constructor(readonly fight: Fight, readonly o: MokSetup) {
-    const n = o.tries ?? 0; this.ease = pick(MOK.eases, n); this.slower = pick(MOK.slower, n); this.stage = o.from ?? 'cut'; this.before = fight.moves;
+    const n = o.tries ?? 0; /* (who has lost to him has been told, and is told again at once if he strikes first) */ this.early = Math.min(n, MOK.early - 1); this.ease = pick(MOK.eases, n); this.slower = pick(MOK.slower, n); this.stage = o.from ?? 'cut'; this.before = fight.moves;
     // (the Draw and the second hold are his to teach, so here they can be done before they are learnt; neither before its stage)
     const had = (fight.moves as { knows?: { does(id: string): boolean } } | null)?.knows; this.moves = new Moves(fight, { does: (id) => id === 'stop' || (id === 'draw' ? this.stage !== 'cut' : !!had?.does(id)) }); fight.moves = this.moves;
     this.foe = fight.spawn('cleaver_boy', o.level ?? 17, o.at, { own: kindOf({ attacks: this.cuts(), mind: (f, b) => (this.mind = new MokMind(f, b, this)) }), committed: true, ...(o.nav ? { nav: o.nav } : {}) });
@@ -115,15 +116,16 @@ export class MokFight {
   private cuts(): Attack[] { return Object.values(CUTS).map((a) => ({ ...a, wind: a.wind * (a.id === 'hers' ? 1 : this.slower) })); }
   private floor(): void { this.foe.change(this.cuts(), MOK.pace, Math.ceil(this.foe.maxHp * (this.stage === 'cut' ? 2 : 1) * THIRD)); }
   /** what to press, while he has not found it by himself */
-  get offer(): { text: string; press: 'heavy' | 'parry' } | null { return this.state !== 'on' ? null : this.stage === 'draw' && !this.draws && this.quiet > MOK.hint / 2 ? { text: 'Hold it back', press: 'heavy' } : this.stage === 'hers' && this.both && this.fell > 0 ? { text: 'Keep holding', press: 'parry' } : null; }
+  get offer(): { text: string; press: 'heavy' | 'parry' } | null { return this.state !== 'on' ? null : this.stage === 'cut' && this.early >= MOK.early && this.mind.open <= 0 ? { text: 'Let him cut first, and parry', press: 'parry' } : this.stage === 'draw' && !this.draws && this.quiet > MOK.hint / 2 ? { text: 'Hold it back', press: 'heavy' } : this.stage === 'hers' && this.both && this.fell > 0 ? { text: 'Keep holding', press: 'parry' } : null; }
   /** cut before his own blow came */
   first(): void {
-    const { fighter, hero } = this.fight, p = this.foe.pos, d = { x: hero.pos.x - p.x, y: 0, z: hero.pos.z - p.z }, l = Math.hypot(d.x, d.z) || 1; this.firsts++; fighter.act = null; fighter.counter = 0; d.x /= l; d.z /= l;
+    const { fighter, hero } = this.fight, p = this.foe.pos, d = { x: hero.pos.x - p.x, y: 0, z: hero.pos.z - p.z }, l = Math.hypot(d.x, d.z) || 1; this.firsts++; this.early++; fighter.act = null; fighter.counter = 0; d.x /= l; d.z /= l;
     this.fight.freeze(5, this.foe); this.tell({ type: 'first' }); fighter.scathe('the first cut', MOK.share.first * this.ease * (this.firsts > 2 ? 1 : 0.5), d, 4, 'flinch'); this.mind.rests(1.2);
   }
   drew(): void { this.draws++; this.quiet = 0; this.fight.freeze(9, this.foe); this.tell({ type: 'drew', n: this.draws }); this.mind.home(1.1); }
   /** his cut met a blade */
   stopped(id: keyof typeof CUTS): void {
+    this.early = 0;
     if (this.stage !== 'hers') return this.mind.home(this.stage === 'cut' ? MOK.home[0] * this.slower : MOK.home[1]);
     if (id === 'cut') { this.second = true; return; }
     if (id === 'left') { this.lefts++; this.shows(); return; }
