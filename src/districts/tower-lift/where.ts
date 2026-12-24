@@ -5,7 +5,7 @@ import type { Vec } from '../../core/hook';
 import type { Box } from '../../zone/city/district';
 import { MID, RAD, Y as HALL, on } from '../round-hall/where';
 
-/** One word opens them: the card, and the gap in the rail of The Well's street (../the-well/street.ts). They stay shut until they are walked by keys (tools/walks/tower-lift.mjs) */ export const STANDS: boolean = false;
+/** One word opens them: the card, and the gap in the rail of The Well's street (../the-well/street.ts). They stay shut until they are walked by keys (tools/walks/tower-lift.mjs) */ export const STANDS: boolean = true;
 export { MID, RAD, on }; export const LOW = HALL + .02, RIM = 64.14, STREET = 211.06;
 /** which way the cage looks, below and above: there its door is */ export const LOOKS = -56;
 export const out = (deg: number): readonly [x: number, z: number] => [Math.sin(deg * RAD), Math.cos(deg * RAD)];
@@ -33,5 +33,10 @@ export const GONE: readonly Box[] = [
  *  builds them again with an opening. Each bar: along x or z, where it lies across, from where to where; and the opening */
 export const GRATE = { y: 99.5, high: .5, half: .175 } as const, HOLE = { x0: FOOT.x - 1.95, x1: FOOT.x + 1.95, z0: FOOT.z - 1.95, z1: FOOT.z + 1.95 } as const;
 export const BARS = [{ along: 'x', at: 7.1, from: -12.06, to: 16.06 }, { along: 'z', at: -4.2, from: -9, to: 17 }] as const;
-export const UNPAINTED: readonly Box[] = [{ min: { x: 1.8, y: 99.3, z: 6.9 }, max: { x: 2.2, y: 99.7, z: 7.3 } }, { min: { x: -4.4, y: 99.3, z: 3.8 }, max: { x: -4, y: 99.7, z: 4.2 } }];
+export const UNPAINTED: readonly Box[] = [{ min: { x: 1.8, y: 99.3, z: 6.9 }, max: { x: 2.2, y: 99.7, z: 7.3 } }, { min: { x: -4.4, y: 99.3, z: 3.8 }, max: { x: -4, y: 99.7, z: 4.2 } },
+  // the city's stall that fills the gap between the two houses at the river bank: its table, its four posts, its awning and its sign
+  { min: { x: -50.1, y: 64.5, z: -33 }, max: { x: -49.7, y: 64.8, z: -32.6 } }, { min: { x: -48.62, y: 65.5, z: -33.84 }, max: { x: -48.42, y: 65.75, z: -33.64 } }, { min: { x: -50.03, y: 65.5, z: -34.55 }, max: { x: -49.83, y: 65.75, z: -34.35 } }, { min: { x: -49.91, y: 65.5, z: -31.27 }, max: { x: -49.71, y: 65.75, z: -31.07 } }, { min: { x: -51.32, y: 65.5, z: -31.98 }, max: { x: -51.12, y: 65.75, z: -31.78 } }, { min: { x: -50.7, y: 67.2, z: -34.3 }, max: { x: -49.1, y: 67.3, z: -31.45 } }, { min: { x: -48.2, y: 69.3, z: -33.1 }, max: { x: -47.9, y: 69.5, z: -32.8 } },
+];
+/** Out of the gate and between two houses to the river bank: slabs on the bare ground, corner by corner [x, z], and two lamps beside them */
+export const OUTSIDE = [[-31.7, -37], [-37, -36.2], [-41.4, -33.4], [-45.4, -32.9], [-51.4, -32.8]] as const, BESIDE = [[-36, -39], [-40.4, -31]] as const;
 /** a corner of paving beside the gate, behind the wall's end */ export const NOOK = { deg: -144.6, r0: 42.6, r1: 46.3, half: 1.3 } as const;

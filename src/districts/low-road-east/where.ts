@@ -1,5 +1,5 @@
 // The low road's eastern half, in city metres: what its card, its plan and its people all need. (The card is loaded by every player at the start: nothing heavy here.)
-/** One word opens it: the card, and the gate in the river bank's fence (../river-bank/plan.ts). It stays shut until it is walked by keys (tools/walks/low-road-east.mjs) */ export const STANDS: boolean = false;
+/** One word opens it: the card, and the gate in the river bank's fence (../river-bank/plan.ts). It stays shut until it is walked by keys (tools/walks/low-road-east.mjs) */ export const STANDS: boolean = true;
 /** the city's own ground, on which everything here stands */ export const Y = 64;
 /** the gate in the river bank's fence, and where the drowned market's lane begins */ export const BANK = { x: -43.06, z: 87.8, wide: 3.6, facing: 99 } as const, LANE = { x: 104, z: 86, wide: 11 } as const;
 type XZ = readonly [x: number, z: number];

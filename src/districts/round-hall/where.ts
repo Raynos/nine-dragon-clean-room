@@ -5,7 +5,7 @@ import type { Room } from '../../page/rock';
 import type { Box } from '../../zone/city/district';
 
 export const RAD = Math.PI / 180;
-/** One word opens it: its card, and the opening in the wall of the wheels' nave (../first-station/hall.ts). It stays shut until it is walked by keys (tools/walks/round-hall.mjs) */ export const STANDS: boolean = false;
+/** One word opens it: its card, and the opening in the wall of the wheels' nave (../first-station/hall.ts). It stays shut until it is walked by keys (tools/walks/round-hall.mjs) */ export const STANDS: boolean = true;
 /** the hall's middle, and its paving: a hand over the city's own ground */
 export const MID = { x: 2, z: 4 } as const, Y = 4.14;
 /** the houses' fronts, the pillars (their middle and half their size, one every 22.5 degrees from 11.25 on), the hole in the roof, the roof */

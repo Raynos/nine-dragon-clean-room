@@ -9,8 +9,8 @@ const spot = (deg: number, r: number, y: number, turn: number): Mark => { const 
 const BOX: Box = { min: { x: -36, y: 3.2, z: -40 }, max: { x: 15.4, y: 176, z: 24.2 } };
 export const card: Card = {
   ...(STANDS ? { open: true } : { waits: true }), id: 'tower-lift', partOf: 'first-station', number: 13, name: 'First Station', stops: {},
-  box: BOX,
-  joins: [{ at: joint(STAIR.from - 360 + 6, 10.7, LOW), to: 'round-hall' }, { at: joint(-140.6, 53, RIM), to: 'riverside' }, { at: joint(LOOKS, GANGWAY.to + .6, STREET), to: 'the-well' }], rides: [[FOOT, HEAD]],
+  box: BOX, walk: [BOX, { min: { x: -50.4, y: 62.5, z: -44 }, max: { x: -30, y: 72, z: -30 } }],
+  joins: [{ at: joint(STAIR.from - 360 + 6, 10.7, LOW), to: 'round-hall' }, { at: joint(LOOKS, GANGWAY.to + .6, STREET), to: 'the-well' }], rides: [[FOOT, HEAD]],
   gone: GONE, unpainted: UNPAINTED,
   // (nothing unseen stands over these rails, all the way up the tower: whoever leaps over one falls, and his umbrella opens)
   leaps: [BOX],

@@ -18,7 +18,12 @@ export default [
   ['stair', 260, async (w) => {
     await w.put(p(172, 16, Y + .1), 0, 3000); if (!(await goes(w, 'up all 300 steps', [...HALL, ...stairs]))) return; await goes(w, 'over the bridge and the rim and through the gate', OVER);
   }],
-  ['riverside', 120, async (w) => { await w.put(p(-140.6, 50, RIM + .1), 0, 3000); await goes(w, 'from the gate into Riverside', [p(-140.6, 56, RIM), p(-140.6, 64, RIM - .5)]); const v = await w.is(); w.say('   he stands at', w.text(v)); }],
+  // (out of the gate, between two houses, through the gap in the fence of the river bank, some way along it to both sides, and back in)
+  ['riverside', 200, async (w) => {
+    const PASSAGE = [p(-140.6, 52, RIM), [-37, 64, -36.2], [-41.4, 64, -33.2], [-45.4, 64, -32.9], [-51.4, 64, -32.8], [-54.5, 64, -31]], BACK = [...PASSAGE].reverse();
+    await w.put(p(-138, 26, RIM + .1), 0, 3000); if (!(await goes(w, 'over the rim, out of the gate and by the passage to the river bank', [...OVER.slice(4), ...PASSAGE]))) return;
+    await goes(w, 'along the bank to the north and to the south', [[-52.9, 64, -45], [-54.5, 64, -31], [-52, 64, -14], [-54.5, 64, -31]]); await goes(w, 'back through the passage and the gate onto the rim', [...BACK, ...[...OVER.slice(3)].reverse()]);
+  }],
   ['home', 260, async (w) => { await w.put(p(-140.6, 52, RIM + .1), 0, 3000); await goes(w, 'back through the gate and down all the steps', [...[...OVER].reverse(), ...[...stairs].reverse(), ...[...HALL].reverse()]); }],
   ['finds', 60, async (w) => { await w.find(p(-141.6, 10.4, RIM + .05), 0, 'satchel at the stair\'s head'); await w.find(p(-145.2, 45.3, RIM + .05), -145 * RAD, 'bundle beside the gate'); }],
   // (no unseen wall over the rails: whoever leaps comes down alive by his umbrella)

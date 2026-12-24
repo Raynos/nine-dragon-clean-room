@@ -13,6 +13,15 @@ const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
 export interface Lane { min: Vec; max: Vec; dx: number; dz: number }
 /** the lane of a flight that runs along z at that x, from y0 to y1; none where the grid's own line lies well enough on it */
 export const laneAt = (x: number, z0: number, z1: number, y0: number, y1: number): Lane[] => { const line = Math.round(x / PITCH) * PITCH; return Math.abs(x - line) < 0.12 ? [] : [{ min: { x: line - 0.01, y: Math.min(y0, y1) - 0.3, z: Math.min(z0, z1) }, max: { x: line + 0.01, y: Math.max(y0, y1) + 0.3, z: Math.max(z0, z1) }, dx: x - line, dz: 0 }]; };
+/** the lanes of a flight that runs askew to the grid, from `a` to `b`: every column near its middle is felt on that middle, so many of them that one gets from each to the next without a corner */
+export const laneAlong = (a: readonly [number, number, number], b: readonly [number, number, number]): Lane[] => {
+  const ux = b[0] - a[0], uz = b[2] - a[2], long = Math.hypot(ux, uz), out: Lane[] = [], low = (p: number, q: number): number => Math.floor(Math.min(p, q) / PITCH) - 1, high = (p: number, q: number): number => Math.ceil(Math.max(p, q) / PITCH) + 1;
+  for (let i = low(a[0], b[0]); i <= high(a[0], b[0]); i++) for (let k = low(a[2], b[2]); k <= high(a[2], b[2]); k++) {
+    const x = i * PITCH, z = k * PITCH, t = ((x - a[0]) * ux + (z - a[2]) * uz) / long ** 2, dx = a[0] + ux * t - x, dz = a[2] + uz * t - z, y = a[1] + (b[1] - a[1]) * t;
+    if (t >= 0 && t <= 1 && Math.hypot(dx, dz) <= 0.7 * PITCH) out.push({ min: { x: x - 0.01, y: y - 0.6, z: z - 0.01 }, max: { x: x + 0.01, y: y + 0.6, z: z + 0.01 }, dx, dz });
+  }
+  return out;
+};
 export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonly Vec[] | 'all', anchors: readonly Anchor[], lanes: readonly Lane[] = []): FlatData {
   const { min, max } = box, nx = Math.floor((max.x - min.x) / PITCH) + 1, nz = Math.floor((max.z - min.z) / PITCH) + 1;
   const body = new RAPIER.Capsule(0.32, M.bodyRadius - 0.02), solid = groups(0xffff, G_WORLD | G_PLATFORM), flat = Math.cos(((M.slopeClimb - 8) * Math.PI) / 180);

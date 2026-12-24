@@ -4,11 +4,12 @@ import type { Block } from '../../look/kit/block';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { GOLD, KERB, RED, STONE, WARM } from '../quarter';
 import { Y as HALL } from '../round-hall/where';
-import { BARS, BRIDGE, CAGE, DOOR, FOOT, GANGWAY, GATE, GRATE, HEAD, HOLE, KNEE, LEAN, LOOKS, MID, NOOK, PLATE, RIM, RISE, STAIR, STREET, TURN, WALL, WAY, heightAt, on, out } from './where';
+import { BARS, BRIDGE, CAGE, DOOR, FOOT, GANGWAY, GATE, GRATE, HEAD, HOLE, KNEE, LEAN, LOOKS, MID, NOOK, OUTSIDE, BESIDE, PLATE, RAD, RIM, RISE, STAIR, STREET, TURN, WALL, WAY, heightAt, on, out } from './where';
 
 const IRON: Paint = { scan: 'metal-green', tint: [.3, .42, .38], wet: .7, grime: .7 }, TREAD: Paint = { scan: 'metal-green', tint: [.62, .7, .62], wet: .5, grime: .6 }, BOARDS: Paint = { scan: 'wood-planks', tint: [.8, .64, .46], wet: .4, grime: .6 }, PAVED: Paint = { scan: 'paving-slabs', tint: [.84, .8, .74], wet: .4, grime: .6 }, WALLS: Paint = { scan: 'concrete-stained', tint: [.62, .6, .58], wet: .4, grime: 1 }, BULB: Paint = { ...GOLD, tint: [3, 2.1, 1] };
 const mid = (a: number, b: number): number => (a + b) / 2, p3 = (deg: number, r: number, y: number): V3 => { const [x, z] = on(deg, r); return [x, y, z]; };
 /** the posts the stair hangs on: outside it, from the hall's floor to its head */ const POSTS = [20, 65, 110, 155, 200, 245, 290, 335] as const, POST = STAIR.r1 + .35;
+/** the bare ground outside the gate */ const GROUND = 64;
 /** the rail beside the stair, in stretches of so many steps */ const RUN = 6;
 function stair(s: Shape): void {
   const { r0, r1, steps, from } = STAIR, wide = (r1 - r0) / 2, r = mid(r0, r1), deep = r1 * TURN * Math.PI / 180;
@@ -31,6 +32,9 @@ function head(s: Shape): void {
   for (const up of [.58, 1.08]) s.tube(Array.from({ length: 41 }, (_, i) => p3(BRIDGE.deg + 9 + i * 342 / 40, 15, RIM + up)), up > 1 ? .035 : .02, up > 1 ? GOLD : IRON, 6, true); for (let i = 0; i <= 40; i++) s.tube([p3(BRIDGE.deg + 9 + i * 342 / 40, 15, 63.9), p3(BRIDGE.deg + 9 + i * 342 / 40, 15, RIM + 1.08)], .03, IRON, 5);
   for (const { deg, r0, r1, half } of WAY) strip(s, deg, r0, r1, half, RIM + (deg === BRIDGE.deg ? 0 : .003), .3, PAVED);
   strip(s, NOOK.deg, NOOK.r0, NOOK.r1, NOOK.half, RIM + .006, .3, PAVED);
+  // (flat on the ground, which carries him: nothing of it is solid but the posts of the lamps, and those stand beside the way)
+  OUTSIDE.slice(1).forEach(([x, z], i) => { const [x0, z0] = OUTSIDE[i]!, long = Math.hypot(x - x0, z - z0), n = Math.round(long / 1.25), turn = Math.atan2(x - x0, z - z0) / RAD; for (let k = 0; k < n; k++) for (const v of [-1, 1]) { const r = ((i * 7 + k * 3 + (v > 0 ? 5 : 0)) * 37 % 17) / 17, t = (k + .5) / n; s.at([x0 + (x - x0) * t, GROUND, z0 + (z - z0) * t], turn, () => s.box([v * .72 - .66, -.06, -long / n / 2 + .03], [v * .72 + .66 - r * .2, .035 + r * .02, long / n / 2 - .03 - r * .12], PAVED, { bevel: .015 })); } });
+  for (const [x, z] of BESIDE) { s.box([x - .2, GROUND - .3, z - .2], [x + .2, GROUND + .3, z + .2], KERB, { bevel: .03 }); s.tube([[x, GROUND, z], [x, GROUND + 3, z]], .05, RED, 6); s.box([x - .17, GROUND + 2.8, z - .17], [x + .17, GROUND + 3.2, z + .17], BULB, { bevel: .04 }); s.lamp({ at: [x, GROUND + 2.6, z], colour: WARM, power: 36, reach: 11, kind: 'lamp' }); }
   for (const [d, r] of [[-129.5, 16.4], [-128, 25], [-147, 24.4], [-137.6, 33], [-143.8, 41]] as const) { const [x, z] = on(d, r); s.box([x - .2, RIM - .1, z - .2], [x + .2, RIM + .3, z + .2], KERB, { bevel: .03 }); s.tube([[x, RIM, z], [x, RIM + 3, z]], .05, RED, 6); s.box([x - .17, RIM + 2.8, z - .17], [x + .17, RIM + 3.2, z + .17], BULB, { bevel: .04 }); s.lamp({ at: [x, RIM + 2.6, z], colour: WARM, power: 36, reach: 12, kind: 'lamp' }); }
 }
 function gate(b: Block): void {
