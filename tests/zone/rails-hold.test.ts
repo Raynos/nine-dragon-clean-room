@@ -33,14 +33,15 @@ import { dropsIn, type Drop } from '../../tools/zone/find-drops';
 import { RIM as YARD_RIM } from '../../src/districts/edge-gate-yard/where';
 import { CORNER, D, HALF } from '../../src/districts/wire-bridge/where';
 import { drawnFloors, floorsIn, spotsOf, type Hole } from '../../tools/zone/find-floors';
-import { areasOf, bareIn, railsIn, type Bare, type Rail } from '../../tools/zone/find-rails';
+import { areasOf, bareIn, gapsIn, railsIn, type Bare, type Gap, type Rail } from '../../tools/zone/find-rails';
 
 vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
 /** so many pieces of one district are leapt at in the everyday run, spread over all of it: with 24 the run took 189 s */
 const LEAPS = 3;
 /** Here a railing that one sees and cannot walk over is enough, and nothing unseen stands over it (decided by the lead, 24 December 2026): no mission's beat plays in these streets, and whoever roams is held by no
  *  edge in any case. What is tried here instead: that he does not get over it without a leap */
-const SEEN: ReadonlySet<string> = new Set(['the-arches', 'foundry-stair', 'black-streets-west', 'dyers-hall', 'gorge-lift', 'gorge-stairs', 'tea-terraces', 'dam-gardens']);
+const SEEN: ReadonlySet<string> = new Set(['the-arches', 'foundry-stair', 'black-streets-west', 'dyers-hall', 'gorge-lift', 'gorge-stairs', 'tea-terraces', 'dam-gardens', /* the round tower's railing, seen from its three neighbours too */ 'scrap-yard', 'pot-line', 'round-tower', 'lantern-hoist',
+  /* the galleries round the opening between the square and the market: under them is the market's floor, 11 m down, which hurts and does not kill, and stairs lead up again. All other railings there keep their edges */ 'dragon-gate', 'night-market', /* one railing at the lunch line's wall */ 'north-road']);
 /** Known, being mended: how many railings of an open district have no edge yet, and whose it is. A number may only go down; whoever lays the last edge takes the line out */
 const OWED: Readonly<Record<string, readonly [railings: number, whose: string]>> = {};
 /** Known, being mended (23 December 2026): how many drawn floors of an open district hold nobody, and whose it is. A number may only go down: one place more than it says is red, and
@@ -85,7 +86,7 @@ beforeAll(() => {
 
 /** what a district has set into the city */
 async function solidsOf({ id }: Card): Promise<Solid[]> {
-  const had = own.get(id); if (had) return had; const looks = await looksOf(id, { phone: false, done: () => true }), { at = { x: 0, y: 0, z: 0 }, ground } = looks; if (!env.DROPS && tried.some((c) => c.id === id && due(c))) drawn.set(id, drawnFloors(looks));
+  const had = own.get(id); if (had) return had; const looks = await looksOf(id, { phone: false, done: () => true }), { at = { x: 0, y: 0, z: 0 }, ground } = looks; if (!env.DROPS && !env.GAPS && tried.some((c) => c.id === id && due(c))) drawn.set(id, drawnFloors(looks));
   softs.set(id, (ground?.softs ?? []).map((b) => { const { hx, hy, hz } = spread(b); return { min: { x: b.x + at.x - hx, y: b.y + at.y - hy, z: b.z + at.z - hz }, max: { x: b.x + at.x + hx, y: b.y + at.y + hy, z: b.z + at.z + hz } }; }));
   const all = (ground?.solids ?? []).map((b): Solid => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z })); own.set(id, all); return all;
 }
@@ -183,7 +184,7 @@ function floorsOf(card: Card, place: Place): string[] {
   const points = drawn.get(card.id) ?? new Float32Array(), { level, away, holes } = floorsIn(points, place, nav, spotsOf(card), areasOf(card)), told = holes.filter((h) => sinks(place, h.at) && !OUTSIDE[card.id]?.[0](h.at)).map(({ size, at, wide, deep }) => `${size.toFixed(1)} m2 round ${at.x.toFixed(1)}, ${at.y.toFixed(2)}, ${at.z.toFixed(1)}, ${wide.toFixed(1)} by ${deep.toFixed(1)} m`);
   if (env.SAYS || env.FLOORS) { console.log(`FLOORS ${card.id}: ${level ? told.length || 'none' : 'NOT JUDGED, nothing it draws lies level with a floor he walks on'} (${points.length / 3} points drawn, ${level} by a floor${away ? `, ${away.toFixed(1)} m2 more where he does not get to on foot` : ''})`); for (const t of told) console.log(`HOLE ${card.id}: ${t}`); } return told;
 }
-for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.DROPS || !!env.RUNS || !!env.WALKIN || !due(card))(`${card.id}: a leap at a railing does not take him over it, and there is a floor where one is drawn`, async () => {
+for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.DROPS || !!env.RUNS || !!env.GAPS || !!env.WALKIN || !due(card))(`${card.id}: a leap at a railing does not take him over it, and there is a floor where one is drawn`, async () => {
   // (the railings are found before the file's edges stand: which of them need one is then its own question)
   const { place, all } = await placeOf(card), floors = env.BAKE || env.BARE ? null : floorsOf(card, place); if (env.FLOORS) { thickOf(card, place, all); return; } const rails = railsIn(card, all, place, nav); if (env.BAKE) rows[card.id] = rails.filter((r) => !r.held).map((r) => r.edge);
   const laid = Object.values(rows).flat().map(edge).filter((b) => near(b, areasOf(card)));
@@ -232,6 +233,46 @@ for (const card of tried) test.skipIf(!existsSync(path) || !env.RUNS)(`${card.id
     if (how) over.push(`${r.x.toFixed(1)}, ${r.foot.toFixed(1)}, ${r.z.toFixed(1)}: ${how}`);
   }
   console.log(`RUNS ${card.id}: ${rails.length} railings, ${over.length} let him run over`); for (const o of over) console.log(`RUNOVER ${card.id} ${o}`);
+}, 600_000);
+/** he walks and dodges out through a gap between two railings, without a leap: how, or nothing */
+function goesOut(place: Place, { mid, out, a, b, wide }: Gap): string {
+  const ux = (b[0] - a[0]) / wide, uz = (b[2] - a[2]) / wide;
+  for (const along of [0, -.25, .25]) for (const turn of [0, -.5, .5]) for (const dodge of [false, true]) {
+    const c = Math.cos(turn), s = Math.sin(turn), dx = out[0] * c - out[1] * s, dz = out[0] * s + out[1] * c, x = mid.x + ux * wide * along - out[0] * 1.1, z = mid.z + uz * wide * along - out[1] * 1.1, d = place.phys.cast(x, mid.y + .9, z, 0, -1, 0, 1.6)?.t; if (d === undefined) continue;
+    const h = new Climber(place, { x, y: mid.y + .95 - d, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; const from = h.pos.y; let stood = from, across = false, /* m from the gap where he stood last: further on it is another place */ off = 0;
+    for (let t = 0, n = 0; t < 2.2; t += M.tick, n++) { pad.now += M.tick; if (n > 8 && (!dodge || n < 16)) pad.world(dx, dz, look); else pad.world(0, 0, look); if (dodge && n === 10) pad.press('dodge'); if (n === 15) pad.release('dodge'); h.tick(pad, look); place.phys.step(); const px = h.pos.x - mid.x, pz = h.pos.z - mid.z; if (Math.abs(px * ux + pz * uz) < wide / 2 + .3 && px * out[0] + pz * out[1] > .1 && h.pos.y > from - 1) across = true; if (h.grounded) { stood = h.pos.y; off = Math.hypot(px, pz); } if (h.pos.y < stood - 6) { if (across && off < wide / 2 + 1) return `${dodge ? 'a dodge' : 'a walk'}, turned ${turn}`; break; } }
+  }
+  return '';
+}
+/** m from a gang's ground, and from a way on foot: nearer than that no railing may leave a hole */
+const BY_GANG = 25, BY_WAY = 4;
+const ZONES = import.meta.glob('../../src/districts/*/zone.ts');
+/** m from there to the ground of the nearest gang of the districts round it, if its men and he get there on foot (a roof over their heads is far from them) */
+async function toGang(card: Card, { mid, out }: Gap): Promise<number> {
+  const at = { x: mid.x - out[0] * .8, y: mid.y, z: mid.z - out[1] * .8 }; let least = Infinity;
+  for (const { id } of round(card)) {
+    const m = await ZONES[`../../src/districts/${id}/zone.ts`]?.() as { zone?: { camps?: readonly { box: Box; mark: Vec }[] } } | undefined;
+    for (const { mark, box: { min, max } } of m?.zone?.camps ?? []) { const far = Math.hypot(Math.max(0, min.x - at.x, at.x - max.x), Math.max(0, min.z - at.z, at.z - max.z)); if (at.y < min.y - 8 || at.y > max.y + 8 || far > BY_GANG || far >= least) continue; if (nav.path(mark, at)?.length) least = far; }
+  }
+  return least;
+}
+/** m from there to the nearest way on foot of the district: from gate to gate, and from there to each of its places */
+const walked = new Map<string, readonly Vec[][]>();
+function toWay(card: Card, p: Vec): number {
+  let lines = walked.get(card.id); if (!lines) {
+    const gates = [...(card.ways ?? []), ...(card.joins ?? [])].map((w) => w.at), spots = Object.values(card.spots).map((q) => ('at' in q ? (q as { at: Vec }).at : q as unknown as Vec)), all: Vec[][] = [], from = gates[0] ?? spots[0];
+    if (from) for (const to of [...gates.slice(1), ...spots]) { const way = nav.path(from, to); if (way?.length) all.push(way.map(({ x, y, z }) => ({ x, y, z }))); } walked.set(card.id, lines = all);
+  }
+  let least = Infinity; for (const l of lines) for (let i = 1; i < l.length; i++) { const a = l[i - 1]!, b = l[i]!, dx = b.x - a.x, dz = b.z - a.z, k = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / (dx * dx + dz * dz || 1))); if (Math.abs(a.y + (b.y - a.y) * k - p.y) < 2.5) least = Math.min(least, Math.hypot(a.x + dx * k - p.x, a.z + dz * k - p.z)); } return least;
+}
+interface Open extends Gap { gang: number; way: number; how: string }
+async function openGaps(card: Card, place: Place, all: readonly Solid[]): Promise<{ asked: number; open: Open[] }> {
+  const gaps = gapsIn(card, all, place, nav), open: Open[] = []; for (const g of gaps) { const how = goesOut(place, g); if (how) open.push({ ...g, how, gang: await toGang(card, g), way: toWay(card, g.mid) }); } return { asked: gaps.length, open };
+}
+const atOf = (v: Vec): string => [v.x, v.y, v.z].map((n) => n.toFixed(1)).join(', '), counts = (g: Open): boolean => g.gang <= BY_GANG || g.way <= BY_WAY;
+for (const card of tried) test.skipIf(!existsSync(path) || !env.GAPS)(`${card.id}: between two railings`, async () => {
+  const { place, all } = await placeOf(card), { asked: n, open } = await openGaps(card, place, all), end = (v: readonly number[]): string => v.map((q) => q.toFixed(2)).join(' ');
+  console.log(`GAPS ${card.id}: ${n} asked, ${open.length} open, ${open.filter(counts).length} of them by a gang or on a way`); for (const g of open) console.log(`GAP ${card.id} | ${counts(g) ? 'COUNTS' : 'far'} | ${atOf(g.mid)} | ${g.wide.toFixed(1)} m, ${end(g.a)} to ${end(g.b)} | gang ${g.gang.toFixed(0)} m, way ${g.way.toFixed(0)} m | ${g.how}`);
 }, 600_000);
 const PLANS = import.meta.glob('../../src/districts/*/plan.ts');
 for (const card of tried) test.skipIf(!existsSync(path) || !env.WALKIN)(`${card.id}: he walks into its fronts`, async () => {

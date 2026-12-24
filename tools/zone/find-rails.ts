@@ -57,6 +57,31 @@ export function under(nav: TileNav, [x, y, z, half, high, deg]: Row): number {
   return Infinity;
 }
 
+/** An open piece of edge between the end of one railing and the next railing or wall */
+export interface Gap { a: V; b: V; /** where he goes through it, on the floor he stands on */ mid: Vec; out: readonly [number, number]; wide: number }
+/** Where a railing ends and the next one, or a wall, begins .7 to 4 m further on, with a floor on one side and more than 6 m to fall on the other. Whether he gets out there has to be tried:
+ *  a post, a stall or a step may stand in it. (Beside the gate of West Market's bridge 2.6 m stood open, and a shove and a dodge took him out, 51 m down: 24 December 2026) */
+export function gapsIn(card: Card, all: readonly Solid[], { phys }: Place, nav: TileNav): Gap[] {
+  const areas = areasOf(card), out: Gap[] = [], seen = new Set<string>(), ray = (x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number): number => phys.cast(x, y, z, dx, dy, dz, max, G_WORLD | G_PLATFORM)?.t ?? Infinity;
+  const lines = all.filter((b) => !b.edge && Math.min(b.hx, b.hz) <= THIN && Math.max(b.hx, b.hz) > .3 && b.hy > .06 && b.hy <= .8).flatMap((b) => { const long = Math.max(b.hx, b.hz), d = axis(b, b.hx >= b.hz ? 0 : 2), flat = Math.hypot(d[0], d[2]); return flat < .7 ? [] : [{ b, long, d, ux: d[0] / flat, uz: d[2] / flat }]; });
+  const near = (x: number, y: number, z: number, but: Solid): boolean => lines.some(({ b, long, d }) => { if (b === but || Math.abs(b.y - y) > 1.2 + long * Math.abs(d[1])) return false; const t = Math.max(-long, Math.min(long, (x - b.x) * d[0] + (y - b.y) * d[1] + (z - b.z) * d[2])); return Math.hypot(x - b.x - d[0] * t, z - b.z - d[2] * t) < .5 && Math.abs(y - b.y - d[1] * t) < 1; });
+  const ends = lines.flatMap(({ b, long, d, ux, uz }) => [1, -1].map((s) => ({ b, x: b.x + d[0] * long * s, y: b.y + d[1] * long * s, z: b.z + d[2] * long * s, ux: ux * s, uz: uz * s }))).filter((e) => areas.some((q) => within(e, q)) && !near(e.x, e.y, e.z, e.b));
+  for (const e of ends) {
+    const to: V[] = ends.filter((f) => f.b !== e.b && Math.abs(f.y - e.y) < .9).map((f): V => [f.x, f.y, f.z]);
+    for (const turn of [0, .8, -.8, 1.57, -1.57]) { const dx = e.ux * Math.cos(turn) - e.uz * Math.sin(turn), dz = e.ux * Math.sin(turn) + e.uz * Math.cos(turn), /* (past the post it ends at) */ t = ray(e.x + dx * .3, e.y, e.z + dz * .3, dx, 0, dz, 4) + .3; if (t < 4) to.push([e.x + dx * t, e.y, e.z + dz * t]); }
+    for (const f of to) {
+      const fx = f[0] - e.x, fz = f[2] - e.z, far = Math.hypot(fx, fz); if (far < .7 || far > 4) continue;
+      /* (what stands on the way there is the gap's other side: a post, a lion) */ const wide = Math.min(far, ray(e.x + fx / far * .3, e.y, e.z + fz / far * .3, fx / far, 0, fz / far, far - .3) + .3), wx = fx * wide / far, wz = fz * wide / far; if (wide < .7) continue;
+      const x = e.x + wx / 2, z = e.z + wz / 2, y = (e.y + f[1]) / 2; for (const s of [1, -1]) {
+        const ox = wz / wide * s, oz = -wx / wide * s, foot = y + .5 - ray(x - ox * .8, y + .5, z - oz * .8, 0, -1, 0, 2.4); if (!(y - foot > .2 && y - foot < 1.5) || !nav.nearest({ x: x - ox * .8, y: foot, z: z - oz * .8 }, 1.2)) continue;
+        if (/* (a narrow beam below holds nobody) */ [1.3, 2].every((k) => ray(x + ox * k, foot + .5, z + oz * k, 0, -1, 0, DROP + .5) < Infinity) || ray(x - ox * .3, foot + .9, z - oz * .3, ox, 0, oz, 1.6) < Infinity || card.leaps?.some((q) => within({ x, y: foot + 1, z }, q))) continue;
+        const key = [x, foot, z, Math.atan2(ox, oz)].map(Math.round).join(); if (seen.has(key)) continue; seen.add(key); out.push({ a: [e.x, e.y, e.z], b: [e.x + wx, f[1], e.z + wz], mid: { x, y: foot, z }, out: [ox, oz], wide });
+      }
+    }
+  }
+  return out;
+}
+
 export interface Bare { /** on the floor, near its end */ p: Vec; /** the way over it */ out: readonly [number, number]; drop: number }
 /** Every place where a floor that he gets to on foot ends over a drop, and nothing stands there: no railing, no wall, no unseen edge. `from`: places he is known to stand at */
 export function bareIn(card: Card, all: readonly Solid[], { phys }: Place, nav: TileNav, from: readonly Vec[]): Bare[] {
