@@ -43,15 +43,15 @@ export function pieces(w: Wall, glazed: boolean, near = 0, far = T): Six[] {
 export interface Flight { id: string; from: readonly [x: number, z: number]; way: readonly [dx: number, dz: number]; y0: number; y1: number; half: number }
 export const ON = .27, stepsOf = (f: Flight): number => Math.ceil((f.y1 - f.y0) / .195), headOf = (f: Flight): readonly [number, number] => [f.from[0] + f.way[0] * ON * stepsOf(f), f.from[1] + f.way[1] * ON * stepsOf(f)];
 export const FLIGHTS: readonly Flight[] = [
-  { id: 'loft 1', from: [-198.9, -105.9], way: [0, -1], y0: Y, y1: F1, half: .7 }, { id: 'loft 2', from: [-197.2, -113.3], way: [0, 1], y0: F1, y1: R, half: .7 },
+  { id: 'loft 1', from: [-198.9, -105.9], way: [0, -1], y0: Y, y1: F1, half: .7 }, /* (its middle on a half metre, as the floors are felt: 20 cm beside it no way led up to the roof) */ { id: 'loft 2', from: [-197, -113.3], way: [0, 1], y0: F1, y1: R, half: .7 },
   { id: 'tea 1', from: [-192.6, -102.1], way: [-1, 0], y0: Y, y1: F1, half: .7 }, { id: 'tea 2', from: [-199.9, -100.4], way: [1, 0], y0: F1, y1: R, half: .7 },
 ];
 /** the openings over them: free at the stair's head, a rail on the other sides */
 export const HOLES: readonly { y: number; rect: Rect; open: 'n' | 's' | 'w' | 'e' }[] = [
-  { y: F1, rect: [-199.64, -198.15, -112.95, -107.9], open: 'n' }, { y: R, rect: [-197.95, -196.45, -112.1, -107.1], open: 's' }, { y: F1, rect: [-199.65, -194.6, -102.84, -101.35], open: 'w' }, { y: R, rect: [-198.7, -193.7, -101.15, -99.65], open: 'e' },
+  { y: F1, rect: [-199.64, -198.15, -112.95, -107.9], open: 'n' }, { y: R, rect: [-197.75, -196.25, -112.1, -107.1], open: 's' }, { y: F1, rect: [-199.65, -194.6, -102.84, -101.35], open: 'w' }, { y: R, rect: [-198.7, -193.7, -101.15, -99.65], open: 'e' },
 ];
 /** the way over the lane, from the loft's floor to the terraces */ export const BRIDGE: Rect = [-206.75, -199.7, -115.1, -113.5];
-/** on the loft's roof: three drying floors, each one leap higher */ export const DRY = [[-192, -114.4, .7], [-192, -112.2, 1.4], [-192, -110, 2.1]].map(([x, z, up]) => ({ x: x!, z: z!, half: 1, top: R + up! }));
+/** On the loft's roof: three drying floors, each one leap higher. (2 m from the parapets, with rods on that side: rooms.ts, RAILS. And no higher: the tower's belly hangs 3.6 m over the roof, and on 2.1 he could not stand up) */ export const DRY = [[-192.6, -113.8, .55], [-192.6, -111.6, 1.1], [-192.6, -109.4, 1.6]].map(([x, z, up]) => ({ x: x!, z: z!, half: 1, top: R + up! }));
 /** where one leaps from roof to roof over the alley: the parapets are open there */ export const LEAP = { x: -195.4, half: 1.1 } as const;
 
 /** the yard under the tower: its rail on the north, and the wheel that is being tried there */

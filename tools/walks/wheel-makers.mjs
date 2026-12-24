@@ -17,7 +17,7 @@ export default [
   }],
   ['lower', 200, async (w) => { await w.put([-184.4, Y, -117], Math.PI, 1500); if (await goes(w, 'down the stair to the lower walk and to its end', DOWN)) await goes(w, 'and up again', [...DOWN].reverse()); }],
   ['houses', 240, async (w) => {
-    await w.put([-187.6, Y, -111], -Math.PI / 2, 1500); await goes(w, 'into the sail loft, up its two flights and out on the roof', [[-190.8, -111, Y, .4], [-194, -112.4, Y, .5], [-197.7, -112.4, Y, .4], [-197.5, -106.1, Y, .3], [-198.9, -106.2, Y + .3, .4], [-198.9, -113.4, F1, .4], [-197.2, -113.7, F1, .3], [-197.2, -106.4, R, .5], [-194, -106.4, R]]);
+    await w.put([-187.6, Y, -111], -Math.PI / 2, 1500); await goes(w, 'into the sail loft, up its two flights and out on the roof', [[-190.8, -111, Y, .4], [-194, -112.4, Y, .5], [-197.7, -112.4, Y, .4], [-197.5, -106.1, Y, .3], [-198.9, -106.2, Y + .3, .4], [-198.9, -113.4, F1, .4], [-197, -113.7, F1, .3], [-197, -106.4, R, .5], [-194, -106.4, R]]);
     await w.put([-187.6, Y, -100.6], -Math.PI / 2, 1500); await goes(w, 'into the tea house, up its two flights and out on the roof', [[-191.6, -100.6, Y, .4], [-192, -102.1, Y, .3], [-200.2, -102.1, F1, .4], [-200.4, -100.4, F1, .3], [-193, -100.4, R, .5], [-193, -97, R]]);
   }],
   ['work', 200, async (w) => {
@@ -27,12 +27,12 @@ export default [
     await w.put([-192.4, Y, -119.6], -Math.PI * .8, 1500); await goes(w, 'to the wheel on trial', [[-194.2, -122.4, Y, .4]]); v = await w.until((q) => /sail/i.test(q.use ?? ''), 5); w.check('he takes the sail', /sail/i.test(v.use ?? ''), w.text(v)); const had = v.coins; await w.key('KeyE'); await w.wait(1800); v = await w.is(); w.check('and it is paid', v.coins > had, w.text(v));
   }],
   ['floors', 150, async (w) => {
-    await whole(w, 19); await w.put([-194.6, R, -114.4], Math.PI / 2, 1500);
-    for (const [x, z, top] of [[-192, -114.4, .7], [-192, -112.2, 1.4], [-192, -110, 2.1]]) {
-      for (let i = 0; i < 5; i++) { const q = await w.is(); if (Math.hypot(x - q.x, z - q.z) < .8 && Math.abs(q.y - R - top) < .3) break; await w.p.evaluate((f) => { window.one.game.cam.yaw = f + Math.PI; }, Math.atan2(x - q.x, z - q.z)); await w.p.keyboard.down('KeyW'); await w.key('Space', 60); await w.wait(420); await w.p.keyboard.up('KeyW'); await w.wait(900); }
-      const v = await w.is(); w.check(`by jumping on to the drying floor ${top} m over the roof`, Math.abs(v.y - R - top) < .4, w.text(v));
+    await whole(w, 19); await w.put([-195.2, R, -113.8], Math.PI / 2, 1500);
+    for (const [x, z, top] of [[-192.6, -113.8, .55], [-192.6, -111.6, 1.1], [-192.6, -109.4, 1.6]]) {
+      for (let i = 0; i < 5; i++) { const q = await w.is(); if (Math.hypot(x - q.x, z - q.z) < .8 && Math.abs(q.y - R - top) < .3) break; await w.p.evaluate((f) => { window.one.game.cam.yaw = f + Math.PI; }, Math.atan2(x - q.x, z - q.z)); await w.p.keyboard.down('KeyW'); await w.key('Space', 60); /* (held as a player holds it: at the edge his hands take hold, and he has to pull himself up) */ await w.wait(i ? 1300 : 420); await w.p.keyboard.up('KeyW'); await w.wait(900); }
+      const v = await w.is(); w.check(`by jumping on to the drying floor ${top} m over the roof`, Math.abs(v.y - R - top) < .15, w.text(v));
     }
-    await w.find([-192, R + 2.12, -110], 0, 'iron chest on the topmost floor'); await w.find([-178.6, LOW, -97], 0, 'satchel on the lower walk');
+    await w.shot?.('the topmost drying floor'); await w.find([-192.6, R + 1.62, -108.8], 0, 'iron chest on the topmost floor'); await w.find([-178.6, LOW, -97], 0, 'satchel on the lower walk');
   }],
   ['edges', 200, async (w) => {
     for (const [what, x, z, turn, y] of [['the street over the lower walk', -183, -128, 90, Y], ['the rail beside the great wheel', -185.4, -96.4, 90, Y], ['the yard\'s north', -196, -126, 180, Y], ['the lower walk', -177, -110, 90, LOW]]) {
