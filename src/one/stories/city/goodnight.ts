@@ -5,11 +5,12 @@ import type * as THREE from 'three/webgpu';
 import type { Beat, Cue, Game, Mark, Playing } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
 import type { BoxCol } from '../../../core/physics';
+import { people } from '../../../districts/riverside-street/people';
 import { Set4 } from '../../../look/hall/build';
 import { CARDS } from '../../../zone/city/district';
 import { comesTo, lends, power } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
-import { street } from '../../../zone/people';
+import { planOf, street } from '../../../zone/people';
 import { as } from '../../../zone/stories/as';
 import { Beats, type BeatPart } from '../../../zone/stories/beats';
 import { Inside, type Lamp } from '../../../zone/stories/inside';
@@ -37,7 +38,8 @@ const START = out(GATE_AT, GATE_MARKS.start), HOUSE = out(GATE_AT, GATE_MARKS.ho
 /** where a beat is waited for, or gone on with */ const waits = (b: Row): Vec => (b.place === 'rock' ? BURIAL_AT.at : b.id === 'stair' ? START.at : b.place === 'rail' ? RAIL.at : HOUSE.at);
 type Quat = { x: number; y: number; z: number; w: number };
 const solids = (d: Doorway, all: readonly (BoxCol & { rot?: Quat })[]): BoxCol[] => { const s = Math.sin(d.out / 2), c = Math.cos(d.out / 2); return all.map((b) => { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }; /* (all of them stand upright) */ return { ...b, ...d.to(b.x, b.y, b.z), rot: { x: 0, y: s * q.w + c * q.y, z: 0, w: c * q.w - s * q.y } }; }); };
-/** whoever stands at the rail otherwise makes room there */ const AT_RAIL = ['riverside-street/at-the-rail', 'riverside-street/looks-on'];
+/** whoever of the street stands or walks where they talk at the rail, or in the lens behind them (m) */ const CLEAR = 5.5;
+const AT_RAIL = planOf(people, 'riverside-street').plan.residents.filter((r) => r.role !== 'sitter' && [...r.stops.map((p): Vec => p.spot), ...r.walks.flatMap(({ pts }) => Array.from({ length: pts.length / 4 }, (_, i): Vec => ({ x: pts[i * 4]!, y: pts[i * 4 + 1]!, z: pts[i * 4 + 2]! })))].some((p) => far(p, RAIL.at) < CLEAR)).map((r) => r.id);
 
 /** Every lamp of the riverside, from her street down: off while `NIGHT` says so. What comes near later is asked again */
 class Off {
