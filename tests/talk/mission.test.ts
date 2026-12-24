@@ -158,6 +158,12 @@ describe('the words on a page', () => {
     // (a main mission plays in the city like a side story, on a page that was opened for no mission or for another)
     words.say('m2/wall.legs')(); expect(words.saying).toBeNull();
   });
+  it('fetches the first line of a talk whose beat has begun, that line alone, and only once there is a picture', () => {
+    const warmed: string[] = [], words = new Words('m7', { log: { lines: [], add() {} }, voices: { say: () => Promise.resolve(0), stop() {}, warm: (v: readonly string[]) => warmed.push(...v) } } as never);
+    words.soon('forty'); expect(warmed).toEqual([]);
+    for (let i = 0; i < 3; i++) words.tick(DT, { fight: false } as never); expect(warmed).toEqual(['m7/forty.sent']);
+    expect(() => words.soon('nobody')).not.toThrow();
+  });
   it('a scene is over when nothing of it is left to say, however long the voices take', async () => {
     const took: number[] = [];
     for (const secs of [0, 6]) {

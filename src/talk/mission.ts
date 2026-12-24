@@ -3,6 +3,7 @@
 // (`cue`) and how things stand (`tick`); who says what, and how long it stays, is known here and in moving.ts.
 //
 //   const words = new Words(quest, { log, voices, known: quests, after: (text) => goal.flash(text) });
+//   words.soon('bucket')                a beat has begun that has this talk: the voice of its first line is fetched, so that it comes with its words
 //   words.talk('bucket', () => ...)      the talk box. The fight and the captions wait while `words.talking`
 //   words.talk('seven-doors/ask'), words.enter('seven-doors/stair')     of another quest: a side story in the free street
 //   words.enter('roof'); words.cue('first-on-his-line');
@@ -17,7 +18,7 @@ import { fits } from './fit';
 import { TalkBox, type Over } from './box';
 import { LINES, portrait, TALKS } from './book';
 import { Captions } from './caption';
-import type { TalkData } from './data';
+import { isChoice, isLine, type TalkData } from './data';
 import type { Log } from './log';
 import { isSaid, type Outside, type Scene } from './lines';
 import { CALM, Moving, readFor, type Around } from './moving';
@@ -95,7 +96,7 @@ export class Words {
   private anew: Captions | null = null;
   /** a line said by itself. It is up over a film too: there its beat asks for it */
   private one: { scene: string; captions: Captions } | null = null;
-  private readonly early = new Map<string, number>(); private readonly begun = new Set<string>();
+  private readonly next = new Set<string>(); private readonly early = new Map<string, number>(); private readonly begun = new Set<string>();
   private people: { id: string; street: Street } | null = null;
   /** their faces, here before their first word, and kept: the browser lets go of a picture that nobody holds */
   readonly faces: readonly HTMLImageElement[];
@@ -117,6 +118,11 @@ export class Words {
   /** what he has heard, by scene, for the save */
   get heard(): Record<string, string[]> { this.keep(); return Object.fromEntries([...this.had].map(([id, s]) => [id, [...s]])); }
 
+  /** The beat of this talk has begun. Only its first line is fetched, and not before there is a picture (`tick`); one that doesn't come holds nobody up */
+  soon(name: string): void {
+    const data = TALKS[`${this.quest}/${name}`] ?? TALKS[name], first = data?.steps.find((s) => isChoice(s) || (isLine(s) && holds(s.if, this.o.known ?? NOTHING)));
+    if (first && isLine(first)) this.next.add(`${data.id}.${first.id}`);
+  }
   /** Opens a talk: one of this mission's own, or any by its full name ('luk/before'), which is how the open city asks. `over` is told of its end, tapped through or skipped alike */
   talk(name: string, over: (end: Over) => void): void {
     const data = TALKS[`${this.quest}/${name}`] ?? TALKS[name];
@@ -174,6 +180,7 @@ export class Words {
     this.people = id === null ? null : { id, street: new Street(this.scene(id), this.had.get(id), this.o.known) };
   }
   tick(dt: number, now: Now): void {
+    if (this.next.size) { this.o.voices?.warm([...this.next]); this.next.clear(); }
     for (const [name, left] of this.early) if (left <= dt) this.early.delete(name); else this.early.set(name, left - dt);
     const busy = !!now.busy || this.talking;
     if (this.one) { const { scene, captions } = this.one; captions.tick(dt, { ...now, busy: this.talking }); if (captions.talk.quiet) { for (const l of captions.talk.said) this.heardAt(scene, l); captions.remove(); this.one = null; } }
