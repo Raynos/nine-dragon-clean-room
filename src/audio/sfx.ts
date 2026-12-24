@@ -65,6 +65,8 @@ function growl(s: S, t: number, f: number, f2: number, dur: number, peak: number
 
 // ---------------------------------------------------------------- recipes
 
+type StairBell = `stair_bell_${1 | 2 | 3 | 4 | 5 | 6 | 7}`;
+const stairBells = Object.fromEntries([587, 494, 440, 370, 330, 294, 220].map((f, i) => [`stair_bell_${i + 1}`, { g: 0.7, sp: 0, ref: 25, fn: (s: S) => bell(s, 0, f, 0.6, 4.5) }])) as Record<StairBell, Recipe>;
 export const RECIPES: Record<SfxId, Recipe> = {
   // ---- movement
   step_stone: { g: 0.22, sp: 1.5, fn: (s) => {
@@ -609,6 +611,8 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.ring({ t: 0.92, f: 300, r: [1, 2.3], dur: 0.45, peak: 0.12 });
   } },
   bell: { g: 0.7, sp: 0.3, ref: 25, fn: (s) => bell(s, 0, rand(415, 440), 0.6, 4) },
+  // the seven bells of the stairs under Red Door, from the top down: always the same seven notes, so that they are a tune
+  ...stairBells,
   gong: { g: 0.8, sp: 0.2, ref: 25, fn: (s) => gong(s, 0, rand(96, 104), 0.7, 5) },
   lantern_pop: { g: 0.5, sp: 1, fn: (s) => {
     s.tone({ f: 620, f2: 240, dur: 0.07, peak: 0.3 });

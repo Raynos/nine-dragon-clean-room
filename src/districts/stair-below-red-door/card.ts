@@ -16,6 +16,8 @@ export const card: Card = {
   // (a board beside the flight at 176: no picture showed it, and he ran into it)
   unpainted: [{ min: { x: 140.4, y: 176.3, z: 27.4 }, max: { x: 141, y: 176.9, z: 28 } }],
   ways: [{ at: { x: HEAD.x, y: HEAD.y, z: HEAD.z }, facing: HEAD.facing, wide: HEAD.wide, high: 2.6, to: 'red-door' }, { at: { x: FOOT.x, y: FOOT.y, z: FOOT.z }, facing: FOOT.facing, wide: FOOT.wide, high: 3.4, to: 'drowned-market' }],
-  spots: { /** where he gets up after he was beaten */ rise: spot(125.4, FOOT.y, 42.1, 130), middle: spot(120.8, MIDDLE, 36.8, 60), head: spot(136.3, UPPER.streets.at(-1)! + 2 * UPPER.storey, 23, 120) },
+  spots: { /** where he gets up after he was beaten */ rise: spot(125.4, FOOT.y, 42.1, 130), middle: spot(120.8, MIDDLE, 36.8, 60), head: spot(136.3, UPPER.streets.at(-1)! + 2 * UPPER.storey, 23, 120),
+    // (at the railing of the gallery at 158; behind the crates at 104, and at the back of the street where one crosses at 124)
+    view: spot(133.3, 158, 24.2, -57), 'find 1': spot(125.9, 104, 44, -49), 'find 2': spot(120.6, 124, 34.4, 130) },
   open: true, stops: {},
 };
