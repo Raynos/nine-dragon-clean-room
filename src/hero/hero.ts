@@ -1,6 +1,6 @@
 // Puts a person together: skeleton, body, clothes, materials, cloth and the
 // animator, behind create() and update().
-import { ROOM, onceDrawn } from './sight';
+import { ROOM, onceDrawn, seldomMoved } from './sight';
 import { hairUnder } from './cuts';
 import * as THREE from 'three/webgpu';
 import { roadKit } from './road-kit';
@@ -29,6 +29,7 @@ type Deck = { x: number; y: number; z: number; yaw: number };
 /** The names create() gives its sockets. */
 export type SocketName = 'gripR' | 'gripL' | 'hook' | 'sheath' | 'back' | 'head';
 
+let turns = 0;
 export class Hero {
   /** Add this to the scene. update() places and turns it. */
   readonly group = new THREE.Group();
@@ -143,9 +144,12 @@ export class Hero {
    * Call once a frame with the frame's dt. With no state it idles where it stands.
    */
   /** moves only in some pictures (standing.ts `idle`): his clothes then take one step and do not make up for what was left out, which would cost as much as before */
-  calm = false;
+  calm = false; /** s since his limbs last moved, and the count of pictures (each begins with another, so that not all move in the same) */ private owed = 0; private turn = turns++;
   update(dt: number, state: HeroState | null = null) {
-    const t0 = performance.now();
+    const t0 = performance.now(), left = state ?? this.rest;
+    // (far off or out of the picture he only goes on, and his limbs follow a little later. A blow, a shove and a load are never left out)
+    this.owed += dt; if (this.laid && !left.blow && !left.contact && !left.load && !left.clip) { const every = seldomMoved(left.pos); if (every > 1 && ++this.turn % every) { this.group.position.set(left.pos.x, left.carried ? left.pos.y : Number.isNaN(this.visY) ? left.pos.y : this.visY, left.pos.z); this.group.rotation.set(0, left.facing, 0); this.lastMs = 0; return; } }
+    const calm = this.calm || this.owed > dt * 1.5; dt = Math.min(0.15, this.owed); this.owed = 0;
     const s = this.body.s, src = state ?? this.rest, st = this.st;
     // stairs arrive as jumps in height; the eye gets a ramp
     this.visY = Number.isNaN(this.visY) || !src.grounded || src.carried || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
@@ -192,7 +196,7 @@ export class Hero {
       // seated, a coat's skirt and a scarf's tail lie on the seat behind its edge
       this.sim.seat = st.mode === 'sit' ? { x: st.pos.x, y: st.pos.y + (st.seat ?? 0.46), z: st.pos.z, fx: Math.sin(st.facing), fz: Math.cos(st.facing), front: 0.13 * s } : null;
       this.lastPos.copy(this.group.position);
-      const steps = this.sim.update(this.calm ? Math.min(dt, 1 / 60) : dt, (bone) => {
+      const steps = this.sim.update(calm ? Math.min(dt, 1 / 60) : dt, (bone) => {
         let f = this.frames.get(bone);
         if (!f) { f = { pos: new THREE.Vector3(), q: new THREE.Quaternion() }; this.frames.set(bone, f); }
         this.bones[bone].matrixWorld.decompose(f.pos, f.q, _s);

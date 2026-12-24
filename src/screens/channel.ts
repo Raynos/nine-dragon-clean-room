@@ -5,6 +5,7 @@
 // bright it is, column by column, comes back from the graphics chip a few frames late, for the lamps of the screens.
 import * as THREE from 'three/webgpu';
 import { clamp, mix, texture, uniform, uv, vec2, vec4 } from 'three/tsl';
+import { filmed } from '../hero/sight';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -58,7 +59,7 @@ export class Live implements Source {
   }
   meter(middle: number): void { this.exposure = expose(this.exposure, middle); }
   fresh(): boolean { const t = performance.now() / 1000; if (t - this.last < this.each) return false; this.last = t; return true; }
-  draw(renderer: THREE.WebGPURenderer): void { const was = this.hide.map((o) => o.visible); this.hide.forEach((o) => { o.visible = false; }); renderer.setRenderTarget(this.target); renderer.clear(); renderer.render(this.scene, this.camera); this.hide.forEach((o, i) => { o.visible = was[i]; }); }
+  draw(renderer: THREE.WebGPURenderer): void { filmed(); const was = this.hide.map((o) => o.visible); this.hide.forEach((o) => { o.visible = false; }); renderer.setRenderTarget(this.target); renderer.clear(); renderer.render(this.scene, this.camera); this.hide.forEach((o, i) => { o.visible = was[i]; }); }
 }
 
 export class Channel {

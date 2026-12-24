@@ -4,6 +4,21 @@ import * as THREE from 'three/webgpu';
 
 /** m, for somebody of 1.75 m: round his hips there is room for a leap, a coat that flies and a pole held out */
 export const ROOM = 2.6;
+
+/** the lens the player looks through; null: whoever draws a body has a lens of his own, and it moves in every picture */
+let lens: THREE.PerspectiveCamera | null = null;
+export function looksThrough(camera: THREE.PerspectiveCamera | null): void { lens = camera; }
+/** a second lens films for a screen (src/screens/channel.ts, 12 pictures a second): whoever is far off or out of the player's picture may be large on it */
+let films = -1e9;
+export function filmed(): void { films = performance.now(); }
+const /** m, through a lens of 60 degrees: past it he moves in every second picture. `NEAR`: his shadow can still fall into the picture */ FAR = 36, NEAR = 18, WIDE = Math.tan(Math.PI / 6), AT = new THREE.Vector3(), VIEW = new THREE.Frustum(), M = new THREE.Matrix4(), BALL = new THREE.Sphere();
+/** In every how many pictures his bones, face and cloth have to move. His place moves in all of them. From 36 m he is some 40 pixels high; out of the picture there is only
+ *  his shadow, and whoever comes back into it has moved no more than an eighth of a second before */
+export function seldomMoved(at: { x: number; y: number; z: number }): 1 | 2 | 8 {
+  if (!lens) return 1; const away = AT.setFromMatrixPosition(lens.matrixWorld).distanceTo(BALL.center.set(at.x, at.y + 0.9, at.z)); if (away < 6) return 1;
+  BALL.radius = ROOM; VIEW.setFromProjectionMatrix(M.multiplyMatrices(lens.projectionMatrix, lens.matrixWorldInverse), lens.coordinateSystem); if (!VIEW.intersectsSphere(BALL)) return away < NEAR || performance.now() - films < 1000 ? 2 : 8;
+  const as = away * Math.tan(lens.fov * Math.PI / 360) / lens.zoom / WIDE; return as < FAR ? 1 : 2;
+}
 const drawn = (r: unknown): number => (r as THREE.WebGPURenderer).info.render.drawCalls;
 
 /** From now on `mesh` is left out while `ball` (in its own space, moved by whoever moves the body) is out of the picture */
