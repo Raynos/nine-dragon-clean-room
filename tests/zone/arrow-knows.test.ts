@@ -11,6 +11,8 @@ import { Mmo } from '../../src/mmo/state';
 import part from '../../src/zone/open/road';
 import { MARKS, upTo } from '../../src/one/m16/ridge';
 import { Wide, WIDE } from '../../src/ways/wide';
+import { ROOF_DOWN } from '../../src/districts/red-door/roof-homes';
+import { OUT } from '../../src/one/m4/where';
 import { all, follows, gap, nav, spot, ways } from './follows';
 
 it.each([['The Cut, from the stair up the cliff', { x: 171.9, y: 392.3, z: -107.7 }, BALUSTRADE], ['The Cut, from the travel stop', spot('kite-roofs', 'stop'), BALUSTRADE],
@@ -21,6 +23,10 @@ it.each([['The Cut, from the stair up the cliff', { x: 171.9, y: 392.3, z: -107.
 it.each([['the red door', 'door'], ['the travel stop', 'stop']])('to the table on the roof beside the theatre it leads by the stair\'s door, from %s', async (_, from) => {
   const table = { x: 158.4, y: 223.1, z: 16.2 }, door = spot('red-door', 'roof-door'), r = await follows(all.nearest(spot('red-door', from), 3)!, table, door); expect(gap(r.at, door), JSON.stringify(r)).toBeLessThan(3.1); expect(gap(table, spot('red-door', 'roof'))).toBeLessThan(45);
 }, 60_000);
+it('and from up there to the door that leads down again, not over the edge', async () => {
+  expect(gap(CLIMBS[0]![3], ROOF_DOWN)).toBeLessThan(0.01); const r = await runs({ x: 157.6, y: 223, z: 10.3 }, spot('hum-street', 'stop'), 12); expect(gap(r.pos, ROOF_DOWN), JSON.stringify(r)).toBeLessThan(2); expect(gap(r.at, ROOF_DOWN)).toBeLessThan(1);
+}, 60_000);
+it('but in the middle of a beat it leaves the way to the beat: in mission 4 he flies from that roof', async () => { const r = await runs({ x: 157.6, y: 223, z: 10.3 }, OUT, 1, null, M8, true); expect(gap(r.at, ROOF_DOWN), JSON.stringify(r)).toBeGreaterThan(5); const w = await runs({ x: 157.6, y: 223, z: 10.3 }, OUT, 1); expect(gap(w.at, ROOF_DOWN), JSON.stringify(w)).toBeLessThan(1); }, 60_000);
 it('and every stair of that kind is known to it', () => {
   const ways = Object.entries(import.meta.glob<string>('../../src/districts/*/zone.ts', { query: '?raw', import: 'default', eager: true })).flatMap(([, s]) => [...s.matchAll(/spot: '([a-z-]+)\/([a-z-]+)', within: true/g)].map((m) => [m[1]!, m[2]!] as const)); expect(ways.length).toBeGreaterThan(0);
   for (const [of, out] of ways) expect(CLIMBS.some(([id, door, up]) => id === of && (out === up || out === door)), `${of}/${out}`).toBe(true);
@@ -64,9 +70,9 @@ it('through the gap to the last street it leads on, up to the tower\'s stair, an
 }, 60_000);
 // (mission 8, 24 December 2026: 50 minutes on a stair of Coffin Row that folds back, half an hour on bare rock over the river, and on a ledge under Temple Street's head)
 const M8 = (m: string): boolean => /^m[1-7]$/.test(m);
-async function runs(from: V3, goal: V3, secs: number, side: V3 | null = null, done = M8) {
+async function runs(from: V3, goal: V3, secs: number, side: V3 | null = null, done = M8, played = false) {
   for (const id of ways.ids) all.gates(id, ways.gates(id)); for (const id of nav.loaded) nav.drop(id); const hero = { pos: { ...from }, grounded: true }, mmo = new Mmo(); mmo.log('test', [{ id: 'm8', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }, ...(side ? [{ id: 'side', name: 'S', kind: 'side' as const, state: 'running' as const, lines: [], at: side }] : [])]);
-  const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done } } } as never))!; let at: V3 | null = null;
+  const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done } }, played } as never))!; let at: V3 | null = null;
   // (he runs straight at the point, and stands when he is within a hand of it)
   for (let i = 0; i < 60 * secs; i++) { round.tick(hero.pos); run.tick!(1 / 60); at = mmo.roads[0]?.at ?? null; if (!at || i < 60 || gap(hero.pos, at) < 0.3) continue; const k = Math.min(1, 0.1 / gap(hero.pos, at)), to = { x: hero.pos.x + (at.x - hero.pos.x) * k, y: hero.pos.y + (at.y - hero.pos.y) * k, z: hero.pos.z + (at.z - hero.pos.z) * k }, on = all.nearest(to, 0.8); if (on) hero.pos = { ...to, y: on.y }; }
   return { pos: hero.pos, at: at!, long: mmo.roads[0]?.long ?? 0, two: mmo.roads.length > 1 };
