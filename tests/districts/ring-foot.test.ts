@@ -3,7 +3,10 @@ import { describe, expect, test } from 'vitest';
 import type { Solid } from '../../src/core/place';
 import { shaftSolids } from '../../src/districts/ring-foot/shaft';
 import { shapes, solids } from '../../src/districts/ring-foot/shapes';
-import { BAYS, DECKS, FLIGHTS, on, type Deck } from '../../src/districts/ring-foot/where';
+import { card } from '../../src/districts/ring-foot/card';
+import { people } from '../../src/districts/ring-foot/people';
+import { zone } from '../../src/districts/ring-foot/zone';
+import { AT, BAYS, DECKS, FLIGHTS, on, type Deck } from '../../src/districts/ring-foot/where';
 
 type P = readonly [number, number, number];
 const ALL = solids(), FLOORS = shaftSolids().filter((s) => s.tone === 'floor'), WALLS = ALL.filter((s) => s.tone === 'wall');
@@ -20,3 +23,15 @@ describe('the stairs across the hollow', () => {
   test('every gate leads on: its floor meets the street and a stair or a floor', () => { for (const d of DECKS.filter((q) => q.id === `gate${q.bay}`)) for (let z = 3.6; z < 6.7; z += .2) { const p = mid(d, -2.17, z); expect(borne(p) || z < 4.4, `${d.id} ${z.toFixed(1)}`).toBe(true); expect(WALLS.find((w) => within(w, [p[0], p[1] + .8, p[2]], .25)), `${d.id} ${z.toFixed(1)}`).toBeUndefined(); } });
 });
 test('what it draws', () => { const { look, lamps } = shapes({ phone: false }); let n = 0; for (const s of Object.values(look.shapes)) n += s.triangles; const small = Object.values(shapes({ phone: true }).look.shapes).reduce((k, s) => k + s.triangles, 0); console.log(n, small, lamps.length); expect(n).toBeLessThan(700_000); expect(lamps.length).toBeLessThan(260); });
+describe('who is there', () => {
+  const near = (p: { x: number; y: number; z: number }): P => [p.x - AT.x, p.y - AT.y, p.z - AT.z], free = (p: P, more: number, sits = false): Solid | undefined => ALL.find((b) => within(b, [p[0], p[1] + (sits ? 1.2 : .7), p[2]], more));
+  test('nobody stands or walks in a thing, or over the hollow', () => {
+    for (const { id, at, role } of people.stands) { const p = near(at); expect(borne([p[0], p[1] - .03, p[2]]) || borne([p[0], p[1] - .33, p[2]]), `${id} has no floor`).toBe(true); expect(free(p, role === 'sitter' ? .02 : .16, role === 'sitter'), id).toBeUndefined(); }
+    for (const { id, along } of people.rounds) for (const q of along) expect(free(near(q), .2), id).toBeUndefined();
+  });
+  test('his places, the gangs, the views and the finds stand free on a floor', () => {
+    for (const [name, { at }] of Object.entries(card.spots)) { const p = near(at); expect(free(p, name.endsWith('-keeper') ? .1 : .25), name).toBeUndefined(); expect(borne([p[0], p[1] - .05, p[2]]), name).toBe(true); }
+    for (const c of zone.camps) for (const { at } of c.bands.flat()) { const p = near(at); expect(free(p, .3), `${c.id} ${JSON.stringify(at)}`).toBeUndefined(); expect(at.x > c.box!.min.x && at.x < c.box!.max.x && at.z > c.box!.min.z && at.z < c.box!.max.z, c.id).toBe(true); }
+    for (const f of [...zone.finds!.views, ...zone.finds!.hidden]) { const p = near(f.on!.at); expect(free([p[0], p[1] - .35, p[2]], .1), f.id).toBeUndefined(); }
+  });
+});

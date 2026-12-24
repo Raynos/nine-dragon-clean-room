@@ -5,6 +5,7 @@ import { Shape } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
 import { HALF, RAD } from '../white-wards/where';
 import { bayOf, railsOf } from './fronts';
+import { stops } from './put';
 import { STANDS } from './rooms';
 import { block, shaft, shaftSolids } from './shaft';
 import { BAYS, CEILING, DEEP, HOUSES, NEXT, RAIL, ROOMS_AT, SKIN, on, tradeOf, turnOf } from './where';
@@ -15,7 +16,8 @@ function street(): Solid[] {
     const kind = ROOMS_AT[bay]; if (kind) { out.push(block(bay, -HALF, -2.09, 0, CEILING, -.3, .05), block(bay, 2.09, HALF, 0, CEILING, -.3, .05), block(bay, -HALF, HALF, CEILING, SKIN, -.3, .1)); if (kind !== 'door') out.push(block(bay, -2.9, 2.9, 0, CEILING, -DEEP - .3, -DEEP)); for (const [a, b, y, c, d] of STANDS[kind]) out.push(block(bay, a, b, 0, y, c, d)); }
     else { const high = Math.min(HOUSES[bay]![0], SKIN); out.push(block(bay, -HALF, HALF, 0, high + (high < SKIN ? .8 : 0), -.3, .02)); }
     for (const [a, b] of railsOf(bay)) if (b - a > .15) out.push(block(bay, a - .02, b + .05, -1.1, 1.18, RAIL.z - .06, RAIL.z + .06));
-  } return out;
+  }
+  for (const { bay, at: [ax, ay, az], half: [hx, hy, hz], turn } of stops()) { const [x, y, z] = on(bay, ax, ay, az), h = (turnOf(bay) + turn) * RAD / 2; out.push({ x, y, z, hx, hy, hz, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' }); } return out;
 }
 /** in the tower's own metres */
 export const solids = (): Solid[] => [...street(), ...shaftSolids()];

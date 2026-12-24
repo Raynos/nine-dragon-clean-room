@@ -6,7 +6,7 @@
 //   Landmark   the dance floor in the middle of the tower, lit from under its glass
 //   Trouble    copper thieves in the wire store, and a gang that wants the benders' yard
 import type { Card } from '../../zone/city/district';
-import { AT, BAYS, DANCE, FIRST, LAST, ROOMS_AT, floorOf, mark, on, toCity } from './where';
+import { AT, BAYS, DANCE, FIRST, LAST, LOFT, ROOMS_AT, YARD, floorOf, mark, on, toCity } from './where';
 
 const R = 28.2, low = AT.y + floorOf(LAST) - 1.1, top = AT.y + floorOf(FIRST) + 6, box = { min: { x: AT.x - R, y: low, z: AT.z - R }, max: { x: AT.x + R, y: top, z: AT.z + R } };
 /** all that was painted on the bare city in a bay, over the steps: awnings, shutters, signs, rails; and in a room the beam that leant across it */
@@ -15,6 +15,9 @@ const way = (bay: number, x: number, z: number, turn: number, wide: number, to: 
 export const card: Card = {
   id: 'ring-foot', partOf: 'hum-street', number: 6, name: 'Hum Street', box, walk: [box], unpainted: bare,
   ways: [way(FIRST, 1.9, 2.2, 90, 4.8, 'ring-below'), way(LAST, -3.2, 2.2, -90, 4.8, 'ring-deep'), way(-122, 0, -6.4, 180, 4.2, 'hum-street'), way(-131, 0, -6.4, 180, 4.2, 'coffin-walk')],
-  spots: { rise: mark(-114, -1.4, 2.6, 90), stop: mark(-112, -2.1, 5.6, 0), tailors: mark(-98, -.4, 1.6, 180), radios: mark(-109, -.8, -.9, 180), store: mark(-118, -.4, -1.6, 0), dance: mark(DANCE, 0, 11.4, 0), benders: mark(-127, -.8, -1.0, 180), west: mark(-131, 0, -2.4, 180) },
+  spots: {
+    rise: mark(-114, -1.4, 2.6, 90), stop: mark(-108, -1.6, 2.7, -90), tailor: mark(-91, -.9, -1.6, 180), 'tailor-keeper': mark(-91, -.9, -3.65, 0), tea: mark(DANCE, 4.8, 9.6, 180), 'tea-keeper': mark(DANCE, 4.8, 7.72, 0), view: mark(LOFT, .2, 12.7, 0),
+    store: mark(-118, .2, -1.8, 0), yard: mark(YARD, -.7, 10.8, 0), dance: mark(DANCE, 0, 14.4, 180), west: mark(-131, 0, -2.4, 180),
+  },
   stops: { stop: 'The Spiral' },
 };
