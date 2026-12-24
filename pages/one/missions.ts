@@ -10,7 +10,7 @@ export const HERE: readonly string[] = Object.keys(files).sort((a, b) => nth(a) 
 export const SEEN: readonly string[] = ['m3', 'm6'];
 /** The missions that play inside the city, on its own floors. Only these are offered there: the others still open a small level of their own, and the owner wants one world (23 December 2026).
  *  One is put in here in the same commit that brings it into the city and takes its old level away */
-export const INSIDE: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13'];
+export const INSIDE: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14'];
 /** those whose look is finished too. Over every other one stands "Rough version. Not finished." */
 export const FINISHED: readonly string[] = [];
 /** as the story calls them. index.html has them once more: it shows the name before any script is there */

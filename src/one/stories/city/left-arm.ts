@@ -83,7 +83,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (whole, and shut until missions 2 to 13 are in the city as well)
-  untried: true, quest: ID, giver: 'ward-sister', roles: {}, before: act, /* (behind the wall: at its door he isn't there yet) */ places: { 'white-room': WHITE_AT.at, 'ring-breaker': MARKS.breaker!.at, 'lin-stool': spot('white-door').at, 'ward-beds': spot('ward-door').at },
+  quest: ID, giver: 'ward-sister', roles: {}, before: act, /* (behind the wall: at its door he isn't there yet) */ places: { 'white-room': WHITE_AT.at, 'ring-breaker': MARKS.breaker!.at, 'lin-stool': spot('white-door').at, 'ward-beds': spot('ward-door').at },
   acts: { ring: act, blood: act, lin: act, breaker: act, hand: act, ward: act },
   // (the company's men in the yard and on the bridge stand where he runs to the breaker)
   rests: zone.camps.filter((c) => !c.id.endsWith('pumps')).map((c) => c.id),
