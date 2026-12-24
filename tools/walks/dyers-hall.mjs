@@ -1,4 +1,4 @@
-// The Dyers' Hall under the Night Market by keys: down its hanging stair, once round the hall between the vats and the lines, and up again; both gangs; the cloth to the blue vat; and up the scaffold to the catwalk.
+// The Dyers' Hall under the Night Market by keys: down its hanging stair, once round the hall between the vats and the lines, and up again; both gangs; the cloth to the blue vat; up the scaffold to the catwalk; tea, the trader and the finds.
 export const save = 'after-mission-6', as = { level: 6, coins: 200 };
 const UPPER = 226, Y = 211;
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x, y, z }; }), say = (q) => [q.x, q.y, q.z].map((v) => v.toFixed(1)).join(', ');
@@ -6,6 +6,7 @@ async function goes(w, what, way) {
   for (const [x, y, z] of way) { await w.e.walk(x, z, .7, 20, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > 1.6 || Math.abs(q.y - y) > 1.2) return w.check(what, false, `on the way to ${x}, ${y}, ${z}: ${say(q)}`); }
   return w.check(what, true, say(await here(w)));
 }
+const spot = (w, name) => w.p.evaluate((id) => { const m = window.one.game.marks[`dyers-hall/${id}`]; return [[m.at.x, m.at.y, m.at.z], m.facing]; }, name);
 const STAIR = [[34.3, UPPER, 98.7], [34.3, Y, 126.6], [30, Y, 127.1]];
 export default [
   // (the gangs first: on his round he runs through the one at the lines, and then it is no longer three)
@@ -18,6 +19,9 @@ export default [
     if (!(await goes(w, 'into its south on both sides of the opening, and back', [[13, Y, 126.4], [11, Y, 131.6], [21, Y, 139.6], [11, Y, 131.6], [13, Y, 126.4], [-10.4, Y, 126], [-23.4, Y, 125.6], [-23.4, Y, 140], [-23.4, Y, 125.6], [-10.4, Y, 126], [13, Y, 126.4], [28, Y, 127.1]]))) return;
     await goes(w, 'and up again on to the great floor', [[34.3, Y, 126.6], [34.3, UPPER, 98.7], [28, UPPER, 98.7]]);
   }],
+  ['tea', 45, async (w) => { if (!(await w.arrives('dyers-hall/stop'))) return; const [p, f] = await spot(w, 'tea'); await w.counter(p, f, 'tea counter'); }],
+  ['trader', 25, async (w) => { const [p, f] = await spot(w, 'trader'); await w.counter(p, f, 'trader'); }],
+  ['finds', 60, async (w) => { for (const [id, what] of [['find 1', 'satchel on the catwalk'], ['find 2', 'bundle behind the last line'], ['find 3', 'suitcase in the south corner'], ['find 4', 'fourth find']]) { const [p, f] = await spot(w, id); await w.find(p, f, what); } }],
   ['climb', 90, async (w) => {
     await w.put([11, Y + 1.2, 101.6], w.WEST, 2500);
     for (const [x, z, up] of [[8.6, 101.6, 2.4], [5.6, 101.4, 4.8], [2.2, 101.4, 7.2], [-.6, 101.4, 9.35]]) {
