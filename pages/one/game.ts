@@ -88,7 +88,7 @@ export class OneGame implements PlayedGame {
     return OneGame.dressed(new OneGame(id, screen, view, parts, comes.place.phys, drift, input, told, parts.marks[mark], await heroParts(), comes));
   }
   private static async dressed(game: OneGame): Promise<OneGame> {
-    await Worn.on(game.him, 'ren-tao', { close: true }).then((w) => { game.head = w; }).catch((e: unknown) => { console.warn('his finished head does not come:', e); }); return game;
+    await Worn.on(game.him, 'ren-tao', { close: true, later: true }).then((w) => { game.head = w; }).catch((e: unknown) => { console.warn('his finished head does not come:', e); }); return game;
   }
   get scene(): Scenery['scene'] { return this.view.scene; }
   get camera(): Screen['camera'] { return this.screen.camera; }

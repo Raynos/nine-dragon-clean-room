@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { inSight } from '../hero/sight';
 import { ends } from '../draw/ends';
+import { finer, good, RANK } from '../look/finer';
 import { geometryAhead, PHONE, readHead } from './file';
 import { lookOf, Person } from './person';
 import { Ground } from './sway';
@@ -24,8 +25,8 @@ const SAME: Record<typeof MORPHS[number], Way> = {
 /** how far the body's jaw drops (radians) when it is wide open, and what that is here */
 const JAW = .24, OPEN = .55;
 /** from this many pixels of picture between chin and crown on, the finer size is drawn; and the finest, where it was asked for */
-const NEAR = 105, CLOSE = 300, /** below it eyes and teeth are less than a pixel and are left out: three draws of the eight that somebody far off costs */ DOT = 16;
-export interface WornOptions { /** load the size for a face that fills the picture as well */ close?: boolean; /** the body keeps its own hat or helmet */ keep?: boolean }
+const NEAR = 105, CLOSE = 300, /** from here on the finest size is fetched, if it came without */ SOON = 170, /** below it eyes and teeth are less than a pixel and are left out: three draws of the eight that somebody far off costs */ DOT = 16;
+export interface WornOptions { /** load the size for a face that fills the picture as well */ close?: boolean; /** but only once he can move, quietly, or as soon as the lens comes near: while he plays, his head is some 40 pixels tall in a picture of 720 */ later?: boolean; /** the body keeps its own hat or helmet */ keep?: boolean }
 
 const DARK = new THREE.Color(0, 0, 0);
 /** as the body does (hero/materials.ts): a flash of its own, and going dark and out of the picture grain by grain */
@@ -59,6 +60,9 @@ export class Worn {
   private readonly raw = new Map<Person, Set<THREE.Object3D>>();
   /** the body still shows the head it came with */
   private old = true;
+  /** makes the finest size, if he came without */ private fine_: (() => Promise<Person>) | null = null; private comes: Promise<Person> | null = null; private asked = false;
+  /** it came while the lens was on his face: the size that stands there stays until the lens is away or the picture jumps */ private late: Person | null = null;
+  private uncut = true; private readonly hung: { piece: THREE.Object3D; on: boolean; all: THREE.Object3D[] }[] = [];
   /** every size of it has been in a picture */ get ready(): boolean { return !this.raw.size; }
 
   private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, private readonly keep: boolean, size = 1, private readonly tone?: readonly number[]) {
@@ -66,7 +70,13 @@ export class Worn {
     // the eyes of the head come where the body's eyes are
     const { rig } = body;
     for (const bone of ['chest', 'neck', 'head'] as const) this.rest[bone].compose(rig.restPos[rig.id[bone]], rig.restQ[rig.id[bone]], new THREE.Vector3(1, 1, 1)).invert();
-    for (const p of people) {
+    for (const p of people) this.takes(p, place);
+    this.hat(true); this.cut();
+    const { update } = body; body.update = (dt, state = null): void => { update.call(body, dt, state); this.follow(dt); };
+  }
+  /** a size more: from now on it is there to be drawn */
+  private takes(p: Person, place: THREE.Vector3): void {
+    const { body, size } = this; {
       p.group.position.copy(place); p.group.scale.setScalar(size); body.group.add(p.group);
       p.group.traverse((o) => {
         const mesh = o as THREE.Mesh; if (!mesh.isMesh) return;
@@ -80,37 +90,44 @@ export class Worn {
         if (!this.raw.has(p)) this.raw.set(p, new Set()); this.raw.get(p)!.add(mesh);
       });
     }
-    this.hat(true); this.cut();
-    const { update } = body; body.update = (dt, state = null): void => { update.call(body, dt, state); this.follow(dt); };
+  }
+  /** the finest size, once. If it does not come, it may be asked for again a little later: the network may be gone */
+  private brings(): Promise<Person> { return (this.comes ??= this.fine_!().catch((e: unknown) => { setTimeout(() => { this.comes = null; this.asked = false; }, 10_000); throw e; })); }
+  /** it stands as the others do, with whatever they have on */
+  private grows(p: Person): void {
+    const one = this.people[0]!; if (this.people.includes(p) || !this.body.group.parent) return; this.fine_ = null; p.whole(this.uncut); p.hat.visible = one.hat.visible; for (const h of this.hung) { const c = h.piece.clone(); c.visible = h.on; p.skull.add(c); h.all.push(c); }
+    this.takes(p, one.group.position); this.people.unshift(p); this.late = p; this.set(p); p.settle();
   }
 
   /** only the files of that head, for whoever puts it on soon */
-  static async files(name: string, { close }: Pick<WornOptions, 'close'> = {}): Promise<void> { await readHead(name, close && !PHONE ? ['close', 'hair', 'play', 'far'] : ['play', 'far']); }
+  static async files(name: string, { close, later }: Pick<WornOptions, 'close' | 'later'> = {}): Promise<void> { await readHead(name, close && !later && !PHONE ? ['close', 'hair', 'play', 'far'] : ['play', 'far']); }
   /** That head's shapes while the page still waits for its pictures of the walls: 0.2 s that nobody has to wait for later. `on` takes them */
-  static async ahead(name: string, o: Pick<WornOptions, 'close'> = {}): Promise<void> {
-    const close = !!o.close && !PHONE, head = await readHead(name, close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']);
+  static async ahead(name: string, o: Pick<WornOptions, 'close' | 'later'> = {}): Promise<void> {
+    const close = !!o.close && !o.later && !PHONE, head = await readHead(name, close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']);
     for (const s of close ? ['close', 'play', 'far'] : ['play', 'far']) for (const [part, turn, slim] of [[s, true, true], [`hair${s === 'close' ? '' : ` ${s}`}`, false, false]] as const) { await geometryAhead(head, part, turn, slim, true); await new Promise((r) => setTimeout(r)); }
   }
   /** put the head called `name` on that body, once its files are there */
   static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
-    /* (on a phone the size of the game does for a film too, seen from half a metre: the body with its head takes 10 to 19 MB of the graphics card then, not 45 to 52) */ const close = !!o.close && !PHONE;
+    /* (on a phone the size of the game does for a film too, seen from half a metre: the body with its head takes 10 to 19 MB of the graphics card then, not 45 to 52) */ const near = !!o.close && !PHONE, close = near && !o.later;
     const head = await readHead(name, close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
     await Person.ahead(head, close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true });
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000), size = sizeOn(body, name); mid.x = 0;
     const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).addScaledVector(mid, -size); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + size * head.file.lips.chin[1] / 1000);
     const cloth = chains.length ? shoulders(body, place, size) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
-    return new Worn(body, Person.of(name, head, close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: lookOf(name, head.file)?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined }), place, !!o.keep, size, neckTone(head.file.skin, lookOf(name, head.file)?.sun ?? 0));
+    const as = { worn: true, over, back, chest, top: lookOf(name, head.file)?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined };
+    const worn = new Worn(body, Person.of(name, head, close ? ['close', 'play', 'far'] : ['play', 'far'], as), place, !!o.keep, size, neckTone(head.file.skin, lookOf(name, head.file)?.sun ?? 0));
+    if (near && !close) { worn.fine_ = async () => { /* (all four, as the films ask for them: his body there shares these) */ const fine = await readHead(name, ['close', 'hair', 'play', 'far']); await Person.ahead(fine, ['close'], { worn: true }); return Person.of(name, fine, ['close'], as)[0]!; }; finer(RANK.walls, () => worn.brings(), async (p) => { await good(); worn.grows(p); }); } return worn;
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
-  cut(): void { this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
+  cut(): void { if (this.late && !this.raw.has(this.late)) this.late = null; this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
 
   /** Ren Tao's hat: whole, as it is until Zhen cuts it (mission 1, C3), or with the piece gone; in every size, and at once */
-  hat(whole: boolean): void { for (const p of this.people) p.whole(whole); }
+  hat(whole: boolean): void { this.uncut = whole; for (const p of this.people) p.whole(whole); }
   /** the piece she cuts out, in the world, where it is at this moment; whoever asks adds it to the scene and moves it. Ask once while loading, so that it is ready to be drawn; asked again, the same piece is back in its place */
   slice(): THREE.Group { this.set(this.people[0]); return this.people[0].slice(); }
 
   /** a piece that hangs on the head, in the head's own measure (a false beard): on it in every size at once. What comes back puts it on and takes it off */
-  hang(piece: THREE.Object3D): (on: boolean) => void { const all = this.people.map((p) => { const c = piece.clone(); p.skull.add(c); return c; }); return (on) => { for (const c of all) c.visible = on; }; }
+  hang(piece: THREE.Object3D): (on: boolean) => void { const all = this.people.map((p) => { const c = piece.clone(); p.skull.add(c); return c; }), h = { piece, on: true, all }; this.hung.push(h); return (on) => { h.on = on; for (const c of all) c.visible = on; }; }
 
   /** the body's own head and hat are not drawn any more */
   private takeOff(): void {
@@ -146,13 +163,14 @@ export class Worn {
 
   /** once a frame, after the body has moved */
   follow(dt: number): void {
-    this.measure();
+    this.measure(); if (this.fine_ && !this.asked && !this.old && this.tall > SOON) { this.asked = true; this.brings().then((p) => { this.grows(p); }, (e: unknown) => { console.warn('the finest size of a head does not come:', e); }); }
     const at = this.people.indexOf(this.now_), n = this.people.length, big = (i: number): number => (i === n - 1 ? 0 : i === n - 2 ? NEAR : CLOSE) * (i === at ? .9 : 1);
     for (const [q, left] of this.raw) { let missing = false; q.group.traverseVisible((o) => { missing ||= left.has(o); }); if (q.group.visible && !missing) { this.raw.delete(q); q.group.traverse((o) => { if (o.userData.gone === UNSEEN) o.userData.gone = this.body.gone; if ((o as THREE.SkinnedMesh).isSkinnedMesh) inSight(o as THREE.Mesh, this.ball); else if ((o as THREE.Mesh).isMesh) o.frustumCulled = true; }); } }
     this.ball.center.copy(this.body.ball.center).sub(this.people[0]!.group.position).divideScalar(this.size); this.ball.radius = this.body.ball.radius / this.size;
     // a size that cannot be drawn yet leaves the one before it standing, and the first of all the body's own head: nobody is ever without one
     if (this.old && this.raw.size < this.people.length) this.takeOff();
-    const want = this.people.find((_, i) => this.tall >= big(i))!, p = this.raw.has(want) ? this.people.find((q) => !this.raw.has(q)) ?? want : want, { face } = this.body.anim, here = this.body.gone.value < .99, skin = this.body.meshes[0];
+    if (this.late && !this.raw.has(this.late) && this.tall < CLOSE) this.late = null;
+    const want = this.people.find((q, i) => q !== this.late && this.tall >= big(i))!, p = this.raw.has(want) ? this.people.find((q) => !this.raw.has(q)) ?? want : want, { face } = this.body.anim, here = this.body.gone.value < .99, skin = this.body.meshes[0];
     // it is drawn for the same cameras and throws its shadow as long as the body does
     for (const [m, casts] of this.pieces) { m.layers.mask = skin.layers.mask; m.castShadow = casts && skin.castShadow && m.userData.gone !== UNSEEN; }
     for (const q of this.people) q.group.visible = here && (q === p || this.raw.has(q));

@@ -29,10 +29,10 @@ function draws(told: Coming): void {
  *  rest itself, and nothing is made twice */
 async function lays({ phone, done, ...told }: Coming, city: Promise<Begun>): Promise<void> {
   const at = firstAt('start', told) ?? MARKS.start?.at, { built } = await city, late = async (): Promise<boolean> => { await rest(); return on !== city; }; if (await late()) return;
-  /* (its files side by side with all that follows) */ const face = import('../../faces/worn'); void face.then((m) => m.Worn.files('ren-tao', { close: true })).catch(() => undefined);
+  /* (its files side by side with all that follows) */ const face = import('../../faces/worn'); void face.then((m) => m.Worn.files('ren-tao')).catch(() => undefined);
   const [{ cellsAhead }, { hollows }, land] = await Promise.all([import('./stream'), import('./bodies'), landAhead(now.city)]); if (await late()) return;
   hollows(built.geo.solids); await cellsAhead(built, land); if (await late()) return; if (at) begins(at, { phone, done }); if (await late()) return;
-  const [{ heroParts }, { Worn }] = await Promise.all([import('../../yard/parts'), face]); if (await late()) return; void heroParts(); await Worn.ahead('ren-tao', { close: true });
+  const [{ heroParts }, { Worn }] = await Promise.all([import('../../yard/parts'), face]); if (await late()) return; void heroParts(); await Worn.ahead('ren-tao');
 }
 export type Coming = Parameters<typeof firstAt>[1] & { phone: boolean; done?(mission: string): boolean };
 /** Once the cards are settled (district.ts): what the districts do without is taken out of it. `told`: by what name he comes, or where he stood */
