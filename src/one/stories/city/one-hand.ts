@@ -34,7 +34,7 @@ const LANDING: Vec = { x: X, y: FLOOR + 0.05, z: 74.7 };
 /** kept once he has read why he goes there, and s that takes */ const READ = 'm1 why', READS = 60;
 /** m: so near he comes before anybody is made for it */ const MAKES = 60;
 
-/** what throws a man, by its key as he has set it; on glass by the word on its button */ const THROWS = (device: Tools['o']['input']['device']): string => `Weaken them, then ${device === 'touch' ? 'Hook' : press('grapple', device, settings.keys).caps.at(-1) ?? 'the hook'} to throw`;
+/** what throws a man, by its key as he has set it; on glass by the word on its button */ const THROWS = (device: Tools['o']['input']['device']): string => `Weaken them, then ${device === 'touch' ? 'tap Hook' : press('grapple', device, settings.keys).caps.at(-1) ?? 'the hook'} to throw`;
 /** plain directions for the beats whose step has no words, or whose words are done with */
 const WAYS: Readonly<Record<string, string | typeof THROWS>> = { three: THROWS, five: THROWS, over: 'Hook back to your own car', ten: THROWS };
 
@@ -105,7 +105,7 @@ function act(t: Tools): Act {
   /** (he left it, or the page, down in the hall: there it goes on, and not up at the lookout) */ const at = (): Vec => (BELOW.includes(beat() ?? '') ? it.hall.marks.lies!.at : LANDING);
   const offer = { id: 'one hand', get at() { return at(); }, reach: 3.2, get word() { return (beat() ?? FIRST) === FIRST ? 'Get in' : 'Go on: One Hand'; }, press: () => plays(t, it) };
   /** (told once: for the first minute he is about the square, before he has got in. Not asked of the quest: that is on from the opening) */ let told = 0; const why = (): boolean => told < READS && !it.beats && !beat() && !o.visit.quests.done(ID) && !(READ in o.visit.file.mine.get(beatPart).at) && o.near(LANDING, MAKES);
-  const words = (id: string): string | null => { const w = WAYS[id]; return typeof w === 'function' ? w(o.input.device) : w ?? null; };
+  const words = (id: string): string | null => { /* (he is on it already, on the platform behind it, and nothing there can be hooked) */ if (id === 'over' && it.line.under) return 'Jump twice, up to the roof'; const w = WAYS[id]; return typeof w === 'function' ? w(o.input.device) : w ?? null; };
   return { says: () => (it.beats ? words(it.beats.beat) : BELOW.includes(beat() ?? '') ? 'Go back to where you fell, in the Night Market' : /* (and why: a new player was told to get into a car, and not whom he goes for) */ `Get into the cable car at Dragon Gate's lookout${why() ? '\nZhen will come. Make her use both hands' : ''}`), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()), tick(dt) { if (!it.beats && why() && (told += dt) >= READS) { o.visit.file.mine.get(beatPart).at[READ] = 'yes'; o.soon(); } lesson.part = it.beats ? PARTS[it.beats.beat] ?? null : beat() || o.visit.quests.done(ID) ? null : 'square'; if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } } };
 }
 
