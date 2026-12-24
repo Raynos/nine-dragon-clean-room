@@ -47,8 +47,17 @@ export default [
   }],
   ['finds', 60, async (w) => { await well(w); await w.find([-84.9, 158.6, -122.6], w.NORTH, 'chest at the north end'); await w.find([-101.2, LOW, -52.2], w.SOUTH, 'bag behind the cable crew'); }],
   ['again', 90, async (w) => { await w.put([-85.6, HIGH, -96], w.NORTH, 2200); await w.again('on the upper road'); }],
+  // through the gap over the climb without a leap, and along the roof behind it to both its ends: its bars hold him (he walked off the end of it, 7 m down)
+  ['gap', 60, async (w) => {
+    await well(w); const y = () => w.p.evaluate(() => window.one.game.hero.pos.y);
+    for (const z of [-91.4, -90.9]) for (const side of ['KeyA', 'KeyD']) {
+      await w.put([-86.9, HIGH, z], w.EAST, 900); let low = 999; const held = async (keys, ms) => { for (const k of keys) await w.p.keyboard.down(k); for (const end = Date.now() + ms; Date.now() < end; await w.wait(40)) low = Math.min(low, await y()); for (const k of keys) await w.p.keyboard.up(k); };
+      await held(['KeyW'], 1600); const out = await w.is(); await held([side], 1800); await held(['KeyW', side], 1200); w.check(`through the gap at ${z}, then ${side.slice(3)}: he stays on the roof`, out.y < 158 && low > 157, `after W: ${out.x.toFixed(1)}, ${out.y.toFixed(1)}, ${out.z.toFixed(1)}; lowest ${low.toFixed(1)}; ${w.text(await w.is())}`);
+    }
+  }],
   ['leaps', 60, async (w) => {
-    for (const [what, at, low] of [['the lower railing at the climb', [-85.4, LOW, -88.2], 149.5], ['the lower railing at the south end', [-100.8, LOW, -52], 149.5], ['the upper railing at the stop', [-84.9, HIGH, -107], 149.5], ['the upper railing at the south end', [-101.3, 158.15, -52], 149.5], ['the upper road on to the roof of the climb', [-87.2, HIGH, -91], 156]]) await w.leaps(what, at, w.EAST, low);
+    // (over a railing he may leap in the free city, and falls: nothing unseen holds him there since 24 December)
+    await w.leaps('the upper road on to the roof of the climb', [-87.2, HIGH, -91], w.EAST, 156);
     await w.leaps('the shut north end of the lower road', [-85, LOW, -121.4], w.NORTH, 149.5);
   }],
 ];
