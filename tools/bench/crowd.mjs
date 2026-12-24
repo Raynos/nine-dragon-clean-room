@@ -10,6 +10,7 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { cpus, loadavg, tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { endsWithMe } from '../browser-ends.mjs';
 import { over, overWhenStopped } from './chrome.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : process.argv[i + 1]; };
@@ -19,7 +20,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function run(address) {
   const port = 47800 + (process.pid % 90), dir = mkdtempSync(join(tmpdir(), 'nd-crowd-'));
-  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--enable-unsafe-webgpu', '--window-size=1440,900', 'about:blank'], { stdio: 'ignore' }), calm = overWhenStopped(chrome, dir);
+  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--enable-unsafe-webgpu', '--window-size=1440,900', 'about:blank'], { stdio: 'ignore' }), calm = overWhenStopped(chrome, dir); endsWithMe(chrome, dir, { away: true });
   let ws;
   try {
     let page;

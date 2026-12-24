@@ -35,6 +35,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renam
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { endsWithMe } from './browser-ends.mjs';
 import { shared } from './pages.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..'), PORT = Number(process.env.PAGES_PORT ?? 47353), pause = (s) => new Promise((r) => setTimeout(r, s * 1000));
@@ -173,7 +174,7 @@ async function browser(n = 0) {
   const send = (method, params = {}, ms = 100_000) => new Promise((yes, no) => { const n = ++id, late = setTimeout(() => { open.delete(n); no(new Error(`${method}: no answer after ${ms / 1000} s`)); }, ms); open.set(n, (d) => { clearTimeout(late); if (d.error) no(new Error(d.error.message)); else yes(d.result); }); ws.send(JSON.stringify({ id: n, method, params })); });
   const start = async () => {
     const dir = join(folder, `chrome${n || ''}`), said = join(dir, 'DevToolsActivePort'); port = 0; for (const old of [said, join(dir, 'SingletonLock')]) rmSync(old, { force: true });
-    chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=0' /* (a free one of its own choice, written into its folder: a helper's run once took hold of the fixed one) */, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--hide-scrollbars', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
+    chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=0' /* (a free one of its own choice, written into its folder: a helper's run once took hold of the fixed one) */, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--hide-scrollbars', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' }); endsWithMe(chrome, dir);
     let page = null; for (let i = 0; i < 150 && !page; i++) { await pause(.2); port = portOf(said); if (port) page = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).then((l) => l.find((t) => t.type === 'page')).catch(() => null); } if (!page) { end(); throw new Error('Chrome did not start'); }
     await speak(page);
   };
