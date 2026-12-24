@@ -16,7 +16,7 @@ export const people: People = {
   ],
   rounds: [
     { id: 'carries', along: [at(87.4, .6), at(87.2, 9.6), at(88.8, 15), at(89.4, 22), at(86.2, 27.6), at(83.8, 33), at(84.4, 37)], pace: .95, carries: 'crate', voice: 'porter', stops: [{ at: 0, secs: 6 }, { at: 3, secs: 7, does: 'hip' }, { at: 6, secs: 6 }] },
-    { id: 'home', along: [at(108.6, 32), at(105, 25.6), at(100.6, 20.6), at(92, 17.4), at(88.6, 19.6)], pace: .85, carries: 'bag', voice: 'shop', stops: [{ at: 0, secs: 7 }, { at: 4, secs: 14, does: 'watch', facing: W * RAD }] },
+    { id: 'home', along: [at(108.6, 32), at(107.4, 27.6), at(105, 25.2), at(100.6, 20.6), at(92, 17.4), at(88.6, 19.6)], pace: .85, carries: 'bag', voice: 'shop', stops: [{ at: 0, secs: 7 }, { at: 5, secs: 14, does: 'watch', facing: W * RAD }] },
   ],
   crowd: { most: 6, phone: 3, places: [{ does: 'walks', along: [at(87.6, 2), at(88.8, 15), at(86.4, 27)], many: 3 }, { does: 'walks', along: [at(107, 30), at(100, 20), at(90.4, 23.6)], many: 3 }] },
 };
