@@ -14,7 +14,9 @@ const CITY = '?city=city', ALL = '&stories=all', /** m */ APART = 3;
 /** (in the page) he and those who are after him, so that a part that stops says where */
 const MEN = () => { const g = window.one.game, f = (v) => v.toFixed(1), h = g.hero.pos, p = window.one.playing, near = g.fight.foes.filter((x) => x.awake && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < 14); return `he ${f(h.x)} ${f(h.y)} ${f(h.z)} ${g.hero.st} ${g.hero.hold?.id ?? ''}, ${p?.offer?.text ?? ''} ${p?.prompt?.text ?? ''} ${p?.count ?? ''}; ${near.map((x) => `${x.id}${x.alive ? '' : ' dead'} ${f(x.pos.x)} ${f(x.pos.y)} ${f(x.pos.z)} ${Math.round(x.hp)}`).join(', ')}`; };
 
+/** by mission: where its walks begin in the middle of it, [step, beat, [x, y, z]]. tests/zone/in-the-way.test.ts lays the ways between them */ export const BEGINS = {};
 export function mission({ id, hands, begins = {}, open = false }) {
+  BEGINS[id] = { ...BEGINS[id], ...begins };
   const PAGE = open ? CITY : `${CITY}${ALL}`;
   /** where the story stands. (In the free city something is always `playing`: what counts is whether his hands are his) */
   const story = (w) => w.p.evaluate((m) => { const o = window.one, q = o?.visit?.quests, p = o?.playing; return { beat: o?.visit?.file.mine.live.get('beat')?.at[m] ?? null, step: q?.step(m)?.id ?? null, done: !!q?.done(m), talking: !!o?.words?.talking, plays: !!p && p.hands === 'none', black: p?.black ?? null }; }, id);
