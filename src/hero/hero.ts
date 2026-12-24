@@ -1,6 +1,6 @@
 // Puts a person together: skeleton, body, clothes, materials, cloth and the
 // animator, behind create() and update().
-import { ROOM, onceDrawn, seldomMoved } from './sight';
+import { ROOM, onceDrawn, seenFromAbove, seldomMoved } from './sight';
 import { hairUnder } from './cuts';
 import * as THREE from 'three/webgpu';
 import { roadKit } from './road-kit';
@@ -167,7 +167,7 @@ export class Hero {
     this.bones[0].position.copy(S.hipsPos); this.ball.center.copy(S.hipsPos);
     if (this.head?.morphTargetInfluences) { const w = this.anim.face.weights, inf = this.head.morphTargetInfluences; for (let i = 0; i < w.length; i++) inf[i] = w[i]; }
     if (this.armedShown !== this.anim.swordInHand) { this.armedShown = this.anim.swordInHand; this.setWeapon(this.armedShown ? 'drawn' : 'sheathed'); }
-    if (this.umbrella) { const u = this.anim.umbrella; this.umbrella.visible = u > 0.02; this.umbrella.scale.set(u, 0.4 + 0.6 * u, u); }
+    if (this.umbrella) { const u = this.anim.umbrella; /* (seen from above it folds to a third of its width, or it hides the city he looks down on) */ const w = u * (1 - 0.66 * seenFromAbove(this.st.pos)); this.umbrella.visible = u > 0.02; this.umbrella.scale.set(w, 0.4 + 0.6 * u, w); }
     for (const u of this.uniforms) u.glow.value = st.edgeGlow ?? 0;
     if (st.wind) this.wind.set(st.wind.x, st.wind.y, st.wind.z); else this.wind.set(0, 0, 0);
     if (!this.caps.length && this.sim.patches.length) {

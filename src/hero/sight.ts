@@ -19,6 +19,11 @@ export function seldomMoved(at: { x: number; y: number; z: number }): 1 | 2 | 8 
   BALL.radius = ROOM; VIEW.setFromProjectionMatrix(M.multiplyMatrices(lens.projectionMatrix, lens.matrixWorldInverse), lens.coordinateSystem); if (!VIEW.intersectsSphere(BALL)) return away < NEAR || performance.now() - films < 1000 ? 2 : 8;
   const as = away * Math.tan(lens.fov * Math.PI / 360) / lens.zoom / WIDE; return as < FAR ? 1 : 2;
 }
+/** 0 to 1: how far the player's lens looks down on him from close by. Whoever flies and looks down has his own open umbrella between him and the city */
+export function seenFromAbove(at: { x: number; y: number; z: number }): number {
+  if (!lens) return 0; AT.setFromMatrixPosition(lens.matrixWorld); const up = AT.y - at.y - 1.6, away = Math.hypot(AT.x - at.x, up, AT.z - at.z);
+  return away > 14 || up <= 0 ? 0 : Math.min(1, Math.max(0, (up / away - 0.35) / 0.35));
+}
 const drawn = (r: unknown): number => (r as THREE.WebGPURenderer).info.render.drawCalls;
 
 /** From now on `mesh` is left out while `ball` (in its own space, moved by whoever moves the body) is out of the picture */
