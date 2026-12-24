@@ -7,6 +7,9 @@
 // download. Films still never enter the repository: they are fetched each time the site is published.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
+import { deflateRawSync, gunzipSync, gzipSync } from 'node:zlib';
+import { isDeepStrictEqual } from 'node:util';
+import { packCity, packedName, unpackCity } from '../src/page/city-pack.ts';
 
 const out = process.argv[2];
 if (!out) throw new Error('usage: node tools/films.mjs <folder>');
@@ -32,3 +35,10 @@ for (const film of new Set([...(process.argv.includes('--city') ? [] : looks.fla
   writeFileSync(join(out, basename(film)), bytes);
   console.log(`${basename(film)}: ${(bytes.length / 1e6).toFixed(1)} MB`);
 }
+// The game takes a second one, half as large (src/page/city-pack.ts), but only if the same city comes out of it. Without it the game takes the first.
+if (!process.argv.includes('--city')) try {
+  const plain = JSON.parse(gunzipSync(readFileSync(join(out, basename(city)))).toString()), packed = packCity(plain, (b) => deflateRawSync(b, { level: 6 }).length), back = unpackCity(packed);
+  if (plain.light) back.light.cells = Buffer.from(back.light.cells).toString('base64');
+  if (!isDeepStrictEqual(back, plain)) throw new Error('another city comes out of it');
+  const bytes = gzipSync(packed, { level: 9 }); writeFileSync(join(out, packedName(basename(city))), bytes); console.log(`${packedName(basename(city))}: ${(bytes.length / 1e6).toFixed(1)} MB`);
+} catch (e) { console.log(`::warning title=The city goes out as it is::${e.message}`); }

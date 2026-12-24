@@ -4,7 +4,7 @@ import { toSun } from '../../src/look/light/hours';
 
 type RGB = readonly [number, number, number];
 /** what the tool made: 4 m cells, the lowest corner `low`; `cells`: six pictures one after the other, a byte a cell, x first and then y: the root of the light of lamps and walls in red, green and blue, the share of open sky, and the share of the evening's and of the noon's sun that gets there */
-export interface CityLightFile { cell: number; n: [number, number, number]; low: [number, number, number]; lamps: number; cells: string }
+export interface CityLightFile { cell: number; n: [number, number, number]; low: [number, number, number]; lamps: number; /** as text (base64) in the city's own file, as bytes in the smaller one */ cells: string | Uint8Array<ArrayBuffer> }
 export interface Hour {
   /** the sun's light, the sky's on a face turned up, and what comes from below */ sun: RGB; sky: RGB; ground: RGB;
   /** as seen: overhead, at the skyline, round the sun, a strip of the last light along the skyline, and the air under it */ zenith: RGB; skyline: RGB; glow: RGB; strip: RGB; under: RGB; cloud: number;

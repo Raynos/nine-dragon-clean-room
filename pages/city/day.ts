@@ -37,7 +37,7 @@ export class Day {
 
   constructor(private readonly file: CityLightFile = OPEN, /** without these, to measure what each costs: shade, glow, sun */ private readonly without: ReadonlySet<string> = new Set()) {
     const make = (data: Uint8Array<ArrayBuffer>, format: THREE.PixelFormat): THREE.Data3DTexture => { const t = new THREE.Data3DTexture(data, ...file.n); t.format = format as never; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t; };
-    const all = bytesOf(file.cells), n = all.length / 6, some = (from: number, many: number): Uint8Array<ArrayBuffer> => { const to = new Uint8Array(n * many); for (let k = 0; k < many; k++) for (let i = 0, o = (from + k) * n; i < n; i++) to[i * many + k] = all[o + i]!; return to; };
+    const all = typeof file.cells === 'string' ? bytesOf(file.cells) : file.cells, n = all.length / 6, some = (from: number, many: number): Uint8Array<ArrayBuffer> => { const to = new Uint8Array(n * many); for (let k = 0; k < many; k++) for (let i = 0, o = (from + k) * n; i < n; i++) to[i * many + k] = all[o + i]!; return to; };
     this.gets = some(4, 2); this.light = make(some(0, 4), THREE.RGBAFormat); this.suns = make(this.gets, THREE.RGFormat);
   }
   /** TSL: a place in the two pictures */

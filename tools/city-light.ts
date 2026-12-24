@@ -29,7 +29,7 @@ export function lampsOf(solids: readonly Solid[]): Float32Array {
   return Float32Array.from(out);
 }
 
-export function lightOf(city: CityFile, drawn: DrawnFile, block = BLOCK): CityLightFile {
+export function lightOf(city: CityFile, drawn: DrawnFile, block = BLOCK): CityLightFile & { cells: string } {
   const { nx, ny, nz, cell } = block, n = nx * ny * nz, low: [number, number, number] = [-nx / 2, 0, -nz / 2], solids = [...cityOf(city).geo.solids, ...drawnOf(drawn).solids], lamps = lampsOf(solids);
   const baker = new Baker(block, new Boxes(upright(solids)), new Map()), power = new Float32Array(256).fill(1), cells = new Uint8Array(n * 6);
   // (in steps, each picture for itself: so it packs to a third)

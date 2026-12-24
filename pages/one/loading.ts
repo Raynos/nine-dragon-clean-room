@@ -14,7 +14,7 @@ const PARTS: readonly Part[] = ['files', 'streets', 'people', 'shaders', 'lamps'
 /** how much of the sum each is. The curve makes time of it, so these only have to be about right */
 const WEIGH: Counts = { files: .25, streets: .3, people: .12, shaders: .28, lamps: .05 };
 /** the square, opened for the first time (measured on the public page, 23 December 2026: between a fast line and one of 10 Mbit/s), and a journey from there to the next district */
-export const FIRST: Took = { of: { files: 68e6, streets: 470, people: 45, shaders: 155, lamps: 140 }, curve: [0, .01, .028, .07, .08, .12, .2, .255, .284, .306, .36, .38, .42, .5, .63, .655, .68, .7, .8, .9, .96] };
+export const FIRST: Took = { of: { files: 64.5e6, streets: 470, people: 45, shaders: 155, lamps: 140 }, curve: [0, .01, .028, .07, .08, .12, .2, .255, .284, .306, .36, .38, .42, .5, .63, .655, .68, .7, .8, .9, .96] };
 export const ROAD: Took = { of: { files: 6e6, streets: 260, people: 12, shaders: 30, lamps: 128 }, curve: Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS) };
 
 /** Of so many expected, n are there: 0 to 1. The last tenth is never quite full, however many more come: only whoever knows that all are there may say so */

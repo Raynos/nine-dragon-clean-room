@@ -16,7 +16,7 @@ const SITE = 'https://x.y/game/next', HAIR = `${SITE}/assets/hair-B7JVMFwF.bin`;
 beforeEach(() => { vi.useFakeTimers(); }); afterEach(() => { vi.useRealTimers(); });
 
 it('takes whatever is named by its content out of the store', async () => {
-  for (const url of [HAIR, `${SITE}/assets/rock-dark.relief-BKW_mq-p.ktx2`, `${SITE}/assets/head--8XyLRdR.json`, `${SITE}/assets/physics-17cfa80e.wasm`, `${SITE}/films/878defec-a805d49a.city.gz`, new URL(HAIR), new Request(HAIR, { headers: { a: 'b' } })]) {
+  for (const url of [HAIR, `${SITE}/assets/rock-dark.relief-BKW_mq-p.ktx2`, `${SITE}/assets/head--8XyLRdR.json`, `${SITE}/assets/physics-17cfa80e.wasm`, `${SITE}/films/878defec-a805d49a.city.gz`, `${SITE}/films/878defec-a805d49a.city.v1.gz`, new URL(HAIR), new Request(HAIR, { headers: { a: 'b' } })]) {
     const p = page([200]); await p.fetch(url); expect(p.asked.map((a) => a.cache), String(url)).toEqual(['force-cache']);
   }
 });
