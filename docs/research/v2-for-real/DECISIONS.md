@@ -656,3 +656,5 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The Drowned Market's eels know who has fed them** (the builder's own choice, 24 December). All six contracts there
   were fights. Now one is to throw shells into the black water of the flooded hall; from then on 240 glowing glass eels
   (110 on a phone) circle round his feet wherever he wades in it, also while he fights. They hurt nobody and light nothing.
+- **Beaten in the free city, he gets up on the floor where he fell** (the builder's own choice): the nearest place still
+  counts, but one more than 5 m higher or lower counts 60 m more. In the Night Market he had got up a street below.

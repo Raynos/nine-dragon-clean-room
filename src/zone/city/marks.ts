@@ -33,10 +33,12 @@ const inTower = (at: { x: number; y: number; z: number }): Mark | null => {
   const c = CARDS.find(({ open, spots, box: { min, max } }) => open && spots['rise 2'] && at.x > min.x && at.x < max.x && at.y > min.y - 1 && at.y < max.y && at.z > min.z && at.z < max.z); if (!c?.spots.rise) return null;
   return Object.entries(c.spots).reduce((a, [k, m]) => (k.startsWith('rise ') && m.at.y < at.y - 4 && m.at.y > a.at.y ? m : a), c.spots.rise);
 };
-/** The nearest of them, for whoever was beaten at `at`. A floor up or down counts double */
+/** m: from so much up or down on it is another floor, and so many it counts more */ const FLOOR = 5, OTHER = 60;
+/** The nearest of them, for whoever was beaten at `at`. A height counts double, and another floor much more: beaten in the Night Market he got up in the Dyers' Hall below it, three
+ *  metres nearer, among other gangs (tests/zone/up-again.test.ts) */
 export function nearest(at: { x: number; y: number; z: number }): Mark {
   const own = inTower(at); if (own) return own;
-  const far = ({ at: b }: Mark): number => Math.hypot(b.x - at.x, (b.y - at.y) * 2, b.z - at.z); return up.reduce((a, b) => (far(b) < far(a) ? b : a));
+  const far = ({ at: b }: Mark): number => Math.hypot(b.x - at.x, (b.y - at.y) * 2, b.z - at.z) + (Math.abs(b.y - at.y) > FLOOR ? OTHER : 0); return up.reduce((a, b) => (far(b) < far(a) ? b : a));
 }
 /** where he comes in: there, once the square is open, or else at the nearest place to get up. (Never asked of `nearest` alone: it knows only the places after a defeat) */
 export const FIRST: Mark = openSpots['dragon-gate/start'] ?? (some ? nearest(HOME.at) : HOME);
