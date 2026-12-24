@@ -55,7 +55,7 @@ describe('the side stories without the main quest', () => {
   });
   it('those he can begin stand in the log with their district, all of them and none twice; one that goes through the whole city needs its spot', () => {
     const q = at(20), all = offered(q); expect(all.map((x) => x.id).sort()).toEqual(Object.keys(FREE).sort()); expect(all.filter((x) => !x.area).map((x) => x.id)).toEqual([]); expect(all.every((x) => x.state === 'new' && x.lines.length === 1)).toBe(true); expect(listed(q).some((x) => all.some((y) => y.id === x.id))).toBe(false);
-    expect(offered(at(1)).map((x) => x.id).sort()).toEqual(sides.filter((s) => FREE[s.id] && s.level <= 1).map((s) => s.id).sort()); expect(lies('the-odds')).toBe('station-road'); expect(lies('the-dark-tour')).toBe('sparrow-town'); expect(sides.filter((s) => !lies(s.id)).map((s) => s.id).sort()).toEqual(['complaint-number-one', 'twelve-a-minute']);
+    expect(offered(at(1)).map((x) => x.id).sort()).toEqual(Object.keys(FREE).filter((id) => FREE[id]! <= 1).sort()); expect(lies('the-odds')).toBe('station-road'); expect(lies('the-dark-tour')).toBe('sparrow-town'); expect(sides.filter((s) => !lies(s.id)).map((s) => s.id).sort()).toEqual(['complaint-number-one', 'twelve-a-minute']);
     expect(q.start('the-odds')).toBe(true); expect(offered(q).some((x) => x.id === 'the-odds')).toBe(false);
   });
 });

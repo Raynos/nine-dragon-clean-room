@@ -23,7 +23,7 @@ export const early = (quests: Quests, q: Quest): boolean => q.kind === 'side' &&
 /** What the quest log lists: those he has asked for, and those he has the level for */
 export const listed = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.book.quests.filter((q) => early(quests, q) && (quests.flag(asked(q.id)) || quests.level() >= q.level)).map((q) => entry(q, 'later', 'Not yet. Go on with the main quest first', at[q.id]));
 /** Those he can begin now, wherever in the city they are to be had: with an ! on the map (mmo/hud/city-map.ts). Of what they are about nothing is said */
-export const offered = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.offers().filter((q) => q.kind === 'side' && quests.level() >= q.level).map((q) => entry(q, 'new', 'Somebody there has work for you', at[q.id]));
+export const offered = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.offers().filter((q) => q.kind === 'side').map((q) => entry(q, 'new', 'Somebody there has work for you', at[q.id]));
 /** where whoever has it to give stands, for those that no district's folder tells: by quest */ type Spots = Readonly<Record<string, Vec>>;
 const entry = (q: Quest, state: 'later' | 'new', text: string, at?: Vec): Logged => { const id = lies(q.id) ?? (at ? nearest(at) : null), area = id ? SHEETS[id]!.name : undefined; return { id: q.id, name: q.name, kind: 'side', state, level: q.level, at: at ?? null, ...(area ? { area } : {}), lines: [{ text }] }; };
 
