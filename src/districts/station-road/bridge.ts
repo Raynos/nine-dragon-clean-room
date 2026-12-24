@@ -13,7 +13,9 @@ export const GAP = { x: BRIDGE.x - BRIDGE.half, z: -.7, half: .85 } as const;
 /** the landing at the stair's foot, out from between the last two pillars */
 const LAND = { x0: 186.2, x1: 190.35, z0: 15.2, z1: 17.35 } as const, STEPS = 33, HIGH = 1.02;
 /** The platform's own railing between its tiled pillars (x, and from where to where in z). The city's ran past the stair's landing, too: hidden, but firm, and nobody came on to it (card.ts, `gone`) */
-const EDGE = { x: 190.5, runs: [[5.9, 9.45], [10.35, 13.85], [14.75, LAND.z0], [LAND.z1, 18.3]] } as const;
+const EDGE = { x: 190.5, runs: [/* (its end by the track, open once over 20 m) */ [1.6, 5], [5.9, 8.5], [10.35, 13.85], [14.75, LAND.z0], [LAND.z1, 18.3]] } as const;
+/** Whoever misses the train may land on the girders under the platform's edge, 1.7 m down, and no leap took him up again: six iron steps, between two of the columns there, and the railing is open at their head */
+const BACK = { x: 190.1, z0: 8.5, z1: 9.38, foot: 277.38, /** (and across from them a railing: whoever runs down them would run on over the girders' far edge) */ guard: 187.95, rim: 277.8, steps: 6, run: .25, rise: (BRIDGE.foot - 277.38) / 7 } as const;
 /** two posts that carry its lamps, by the ends of the deck. One can stand half behind them */
 export const POSTS: readonly number[] = [-4.6, 4.7];
 const { x: X, half: W, foot: F, deck: D, z0: Z0, z1: Z1, stair: S } = BRIDGE, RUN = (S - Z1) / STEPS, RISE = (D - F) / (STEPS + 1), POST = { x: X + W - .16, half: .13, high: 2.9 } as const;
@@ -41,6 +43,10 @@ export function bridge(s: Shape): void {
   s.box([LAND.x0, F - .1, LAND.z0], [LAND.x1, F, LAND.z1], DARK, { bevel: .01 }); for (const z of [LAND.z0 + .1, LAND.z1 - .1]) { s.box([LAND.x0, F - .28, z - .05], [LAND.x1, F - .1, z + .05], IRON); s.tube([[LAND.x0 + .3, F - .25, z], [190.3, F - 1.6, z]], .035, IRON, 5); }
   // the stair: plates between two long irons
   for (const x of [X - W, X + W]) for (const up of [-.02, -.2]) s.tube([[x, F + up, S], [x, D + up, Z1]], .04, IRON, 5); for (let i = 0; i < STEPS; i++) { const y = F + RISE * (i + 1), z = S - RUN * i; s.box([X - W, y - .035, z - RUN - .02], [X + W, y, z], DARK); s.box([X - W, y - .005, z - .035], [X + W, y + .004, z], STRIPE); }
+  // the steps from the girders back to the platform
+  for (let i = 1; i <= BACK.steps; i++) { const y = F - BACK.rise * i, x = BACK.x - BACK.run * i; s.box([x - .02, y - .035, BACK.z0], [x + BACK.run, y, BACK.z1], DARK); s.box([x - .025, y - .005, BACK.z0], [x + .02, y + .004, BACK.z1], STRIPE); }
+  for (const z of [BACK.z0, BACK.z1]) s.tube([[BACK.x + .1, F - .06, z], [BACK.x - BACK.run * BACK.steps - .1, BACK.foot, z]], .035, IRON, 5);
+  railing(s, [BACK.guard, BACK.rim, 7.2], [BACK.guard, BACK.rim, 10.7]);
   // the planks, on two irons
   for (const x of [X - W + .1, X + W - .1]) s.box([x - .06, D - .36, Z0], [x + .06, D - .06, Z1], IRON); const n = Math.floor((Z1 - Z0) / .2); for (let i = 0; i < n; i++) s.box([X - W - .03 + (i * 7 % 5) * .008, D - .055, Z0 + i * .2 + .008], [X + W + .03 - (i * 5 % 7) * .006, D, Z0 + (i + 1) * .2 - .006], BARE);
   leg(s, 6.2, 271.5, D - .5); leg(s, -6.9, 271.5, D - .1); leg(s, LAND.z1 - .2, 277.4, F - .1);
@@ -61,6 +67,8 @@ const between = (x0: number, x1: number, y0: number, y1: number, z0: number, z1:
 export function bridgeSolids(): Solid[] {
   const w = X - W, e = X + W, T = .05, UP = 1.15, all: Solid[] = [between(LAND.x0, LAND.x1, F - .12, F, LAND.z0, LAND.z1), between(w, e, D - .3, D, Z0, Z1)], wall = (x0: number, x1: number, y: number, z0: number, z1: number): number => all.push({ ...between(x0, x1, y, y + UP, z0, z1), tone: 'wall' });
   for (let i = 0; i < STEPS; i++) all.push(between(w, e, F + RISE * (i + 1) - .3, F + RISE * (i + 1), S - RUN * (i + 1) - .02, S - RUN * i));
+  // (a slope under those steps, 46 degrees: they are steeper than he climbs step by step)
+  { const x0 = BACK.x - BACK.run * BACK.steps - .15, x1 = BACK.x + .05, m: Solid = between(x0, x1, BACK.foot - .3, F, BACK.z0, BACK.z1), hull = [[x0, BACK.foot - .3], [x0, BACK.foot], [x1, F], [x1, BACK.foot - .3]].flatMap(([x, y]) => [BACK.z0, BACK.z1].flatMap((z) => [x! - m.x, y! - m.y, z - m.z])); all.push({ ...m, hull }, bar([BACK.guard, BACK.rim, 7.2], [BACK.guard, BACK.rim, 10.7])); }
   // (upright at their ends: turned with the stair they left a hole at its foot)
   for (const x of [w - T, e + T]) all.push(bar([x, F, S], [x, D, Z1], undefined, T));
   wall(e, e + 2 * T, D, Z0, Z1); wall(w - 2 * T, w, D, Z0, GAP.z - GAP.half); wall(w - 2 * T, w, D, GAP.z + GAP.half, Z1); wall(w, e, D, Z0 - 2 * T, Z0);
@@ -69,6 +77,7 @@ export function bridgeSolids(): Solid[] {
   // (and over them what no leap gets past: along the line, at the landing's two sides, east of the stair and of the planks, and at the platform's edge)
   const edge = (x: number, z: number, half: number, y: number, out: 'east' | 'west' | 'north' | 'south'): number => { const t = out === 'east' || out === 'west' ? Math.PI / 4 : 0; return all.push({ tone: 'wall', x, y: y + UP + 4, z, hx: half, hy: 4, hz: T, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, edge: out === 'east' || out === 'south' ? 1 : -1 }); }, mid = (LAND.x0 + LAND.x1) / 2;
   edge(mid, LAND.z1 + T, (LAND.x1 - LAND.x0) / 2, F, 'south'); edge((e + LAND.x1) / 2, LAND.z0 - T, (LAND.x1 - e) / 2, F, 'north'); edge(e + T, (Z0 + Z1) / 2, (Z1 - Z0) / 2, D, 'east'); for (const [a, b] of EDGE.runs) edge(EDGE.x, (a + b) / 2, (b - a) / 2, F, 'west');
+  edge(BACK.guard, 8.95, 1.75, BACK.rim, 'west');
   for (let i = 0; i < 6; i++) { const z = S - (S - Z1) * (i + .5) / 6; edge(e + T, z, (S - Z1) / 12, F + (D - F) * i / 6, 'east'); }
   for (const z of POSTS) all.push({ ...between(POST.x - POST.half, POST.x + POST.half, D, D + POST.high, z - POST.half, z + POST.half), tone: 'wall' }); return all;
 }
