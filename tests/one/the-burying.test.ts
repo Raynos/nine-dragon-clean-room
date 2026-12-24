@@ -6,6 +6,9 @@ import { describe, expect, it } from 'vitest';
 import now from '../../pages/city/now.json';
 import places from '../../pages/city/places.json';
 import type { Vec } from '../../src/core/hook';
+import { card as templeStreet } from '../../src/districts/temple-street/card';
+import { SHEETS } from '../../src/mmo/hud/city-map';
+import { besideOf, postAt } from '../../src/zone/city/stop-post';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { cellMid } from '../../src/core/space';
@@ -53,6 +56,10 @@ describe.skipIf(!existsSync(path))('on the city\u2019s own ground', () => {
       pad.now += M.tick; coffin.tick(hero as never, pad as never, look); over = p.x > CORNER - 3 && p.z - MID > LANE.end; stuck = `${p.x.toFixed(1)} ${p.z.toFixed(1)} way ${at}`;
     }
     console.log('BURYING', t.toFixed(0), 's, knocks', coffin.knocks, 'downs', coffin.downs, 'at', stuck, 'high', (coffin.bearers[0]!.at.y - LEG.at.y).toFixed(2)); expect(over, stuck).toBe(true); expect(coffin.downs).toBe(0); expect(coffin.bearers[0]!.at.y - LEG.at.y).toBeCloseTo(TOP, 1);
+  });
+  it('the post of the travel stop, which only the page puts up, stands beside the way of the coffin', () => {
+    const [x, y, z] = postAt(templeStreet.spots.stop!, besideOf(SHEETS['temple-street']?.post, 'stop', 'temple-street')), p = LEG.from({ x, y, z }), way = [[LANE.from, MID], [CORNER, MID], [CORNER, MID + LANE.end + 3]] as const;
+    for (const [i, [bx, bz]] of way.slice(1).entries()) { const [ax, az] = way[i]!, l = Math.hypot(bx - ax, bz - az), k = Math.max(0, Math.min(1, ((p.x - ax) * (bx - ax) + (p.z - az) * (bz - az)) / l ** 2)); expect(Math.hypot(p.x - ax - k * (bx - ax), p.z - az - k * (bz - az))).toBeGreaterThan(2.2); }
   });
   it('whoever cuts the corner before the door knocks on the column and still gets round it, though he only ever pushes on', { timeout: 60_000 }, async () => {
     const place = await street([...turned(LEG, laneSolids()), ...turned(WALL, stepSolids())]);

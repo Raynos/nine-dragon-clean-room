@@ -5,7 +5,10 @@ import { Place } from '../../src/core/place';
 import { Set4 } from '../../src/look/hall/build';
 import { Shape } from '../../src/look/parts/shape';
 import { BACK, GUARDS, HATCH, ROOFS, roofOf, tops, WALL } from '../../src/one/m8/roofs';
+import { ROOFS_AT } from '../../src/one/m8/where';
 import { Hands } from '../move/hands';
+import { now } from './by-keys';
+import { hands8 } from './m8-keys';
 
 const built = new Set4(new Shape()); tops(built);
 const place = async (without?: 'wall'): Promise<Place> => new Place(await Physics.create(), { solids: built.solids.filter((s) => without !== 'wall' || Math.abs(s.x - s.hx - WALL.x) > 0.01), anchors: [], updrafts: [], labels: [], spawn: BACK[0].at });
@@ -27,3 +30,11 @@ it('from the first ridge to the opening', async () => {
   h.run(4, () => { const p = h.hero.pos; h.stick(Math.max(-1, Math.min(1, (HATCH.x - p.x) * 2)), -1); return Math.hypot(p.x - HATCH.x, p.z - HATCH.z) < 1.7; }); note('hatch'); console.log(log.join('\n')); expect(h.hero.pos.y).toBeGreaterThan(HATCH.y - 0.7);
 });
 it('without the wall two jumps are not enough', async () => { for (const z of [-24.4, -25]) { const h = new Hands(await place('wall'), { x: 1, y: ROOFS.second.ridge + 0.05, z: -20 }); leaps(h, z, 1, true); expect(h.hero.pos.y, `${h.hero.pos.z}`).toBeLessThan(4); } });
+it('the hands of its walk get over all four roofs, also when their keys come four ticks late', async () => {
+  for (const late of [0, 4]) {
+    const solids = built.solids.map((s) => ({ ...s, ...ROOFS_AT.to(s.x, s.y, s.z) })), b = BACK[0].at, h = new Hands(new Place(await Physics.create(), { solids, anchors: [], updrafts: [], labels: [], spawn: ROOFS_AT.to(b.x, b.y, b.z) }), ROOFS_AT.to(b.x, b.y + 0.05, b.z));
+    const n = now('roofs', { hero: h.hero, fight: { foes: [], fighter: {} } } as never, { hands: 'all' } as never, 0, h.look), did: { y: number; jump: boolean }[] = []; hands8.begins(n); let p = ROOFS_AT.from(h.hero.pos);
+    for (let t = 0; t < 20 && p.y > 3 && !(roofOf(p) === 3 && h.hero.grounded); t += 1 / 60) { n.t = t; hands8.acts(n); did.push({ y: n.hand.move.y, jump: n.hand.isHeld('jump') }); const q = did.at(-1 - late) ?? { y: 0, jump: false }; h.pad.push(0, q.y); if (q.jump) h.pad.press('jump'); else h.pad.release('jump'); h.tick(); p = ROOFS_AT.from(h.hero.pos); }
+    expect([late, roofOf(p), p.y > 6]).toEqual([late, 3, true]);
+  }
+});
