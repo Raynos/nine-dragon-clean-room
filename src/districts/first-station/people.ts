@@ -37,6 +37,8 @@ export const people: People = {
     { id: 'noodles-keeper', ...card.spots['noodles-keeper']!, does: 'pot', role: 'vendor', dry: true }, ...table(1, L[3], 0), ...table(0, L[3], 2),
     { id: 'trader-keeper', ...card.spots['trader-keeper']!, does: 'sell', role: 'vendor', dry: true }, keeper('east', 3), stand('buys-1', -57.3, -11.3, 90, 'over', 'customer'), ...table(0, L[2], 1), ...table(1, L[2], 3), keeper('west', 1),
     stand('talk-1', -58.3, -7.9, 200, 'tells', 'watcher'), stand('talk-2', -58.7, -9, 20, 'hears', 'watcher'),
+    // the stores' street, along the east wall: two before the notices on the pier, one of whom reads them out, and a porter who ties up his load
+    stand('reads-1', -59.1, -23.75, -100, 'over', 'customer'), stand('reads-2', -58.75, -22.65, -145, 'tells', 'watcher'), stand('loads', -59.2, -13.5, 60, 'strap', 'watcher'), stand('stores-talk', -57.1, -19.3, -120, 'phone', 'watcher'),
     ...table(1, L[1], 1), ...table(0, L[1], 0), keeper('west', 0), ...table(0, L[0], 3), ...table(1, L[0], 2),
     // (at the bench by the third pier, with her back to the west wall)
     stand('mender', -76.15, -33, 90, 'fold', 'vendor', { ...MENDS, hours: [6, 12] }), free('mender-noon', 0, 1, 0, 'eat', { ...MENDS, hours: [12, 14] }), stand('mender-late', -76.15, -33, 90, 'fold', 'vendor', { ...MENDS, hours: [14, 19] }),
@@ -49,6 +51,8 @@ export const people: People = {
     goes('soup-noon', [on(-67.5, -10.4), on(-67.5, -17.5), on(-67.5, -26)], 0.6, { ...SOUP, carries: 'bowl', stops: [{ at: 0, secs: 8 }, { at: 1, secs: 10 }, { at: 2, secs: 10 }], hours: [11, 17] }),
     goes('bowls', [on(-70, -5.4), on(-67.5, -9.6), on(-67.5, -17.5), on(-67.5, -26), on(-67.5, -34), on(-67.5, -43.4)], 1, { carries: 'crate', stops: [{ at: 0, secs: 10 }, { at: 5, secs: 9 }] }),
     goes('round', [on(-71, -5.6), on(-63.8, -5.6), on(-58.7, -6), on(-58.7, -21), on(-61.6, -21)], 0.95, { stops: [{ at: 0, secs: 8 }, { at: 4, secs: 14, does: 'behind' }] }),
+    goes('stores-1', [on(-57.5, 5), on(-57.5, -4), on(-57.6, -9), on(-58.2, -12), on(-58.1, -20.3)], 1, { carries: 'pole', stops: [{ at: 0, secs: 9, does: 'strap' }, { at: 4, secs: 8, does: 'up' }] }),
+    goes('stores-2', [on(-58, -19.6), on(-58.2, -14.6), on(-57.7, -9), on(-57.5, 1)], 0.9, { carries: 'crate', stops: [{ at: 0, secs: 7 }, { at: 3, secs: 14, does: 'tells' }] }),
     goes('child', [on(-58.4, -3.6), on(-58.8, -9), on(-59, -13), on(-62.4, -13.2)], 1.3, { child: true, stops: [{ at: 0, secs: 6 }, { at: 3, secs: 8 }] }),
   ],
 };
