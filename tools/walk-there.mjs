@@ -14,7 +14,8 @@ import { join, resolve } from 'node:path';
 const MOST = 8, flags = process.argv.slice(2).filter((x) => x.startsWith('--')), [walk, commit = 'main', parts = ''] = process.argv.slice(2).filter((x) => !x.startsWith('--')), rest = (s) => new Promise((done) => { setTimeout(done, s * 1000); });
 if (!walk) { console.log(`usage: node tools/walk-there.mjs <walk> [commit] [part,part]\nwalks here: ${readdirSync(join(import.meta.dirname, 'walks')).map((f) => f.replace(/\.mjs$/, '')).join(', ')}`); process.exit(2); }
 const gh = (...args) => { const { status, stdout, stderr } = spawnSync('gh', args, { cwd: resolve(import.meta.dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 28 }); if (status !== 0) throw new Error(stderr.trim() || `gh ${args[0]} did not work`); return stdout.trim(); };
-/** GitHub may not answer once: that ends no walk */ const asks = async (...args) => { for (let i = 0; ; i++) try { return gh(...args); } catch (e) { if (i === 4) throw e; await rest(15); } };
+/** GitHub may not answer once: that ends no walk. Nor does it that all of us together have asked too often: that is over within the hour */
+const asks = async (...args) => { for (let i = 0, full = 0; ; i++) try { return gh(...args); } catch (e) { if (/rate limit/i.test(e.message) && full++ < 40) { if (full === 1) console.log('GitHub takes no more questions this hour: this one waits.'); i--; await rest(90 + 20 * Math.random()); continue; } if (i >= 4) throw e; await rest(15); } };
 const no = (why) => { console.error(why); process.exit(2); };
 
 let sha = ''; try { sha = gh('api', `repos/{owner}/{repo}/commits/${commit}`, '--jq', '.sha'); } catch { no(`GitHub does not know the commit ${commit}: is it pushed?`); }
