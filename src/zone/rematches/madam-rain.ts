@@ -13,7 +13,7 @@ export default {
   learns: { slash: 'Turn her cut aside, and she is open. One quiet cut finds her, two in a row do not.', long: 'Turn the long cut aside, and she is open.' },
   stands({ o: { fight }, mark, level, parts, nav, beaten }) {
     let told = false; const kind = rainKind((f, b) => new Rain(f, b, { lamps() {}, stage() {}, listened() {} }, { at: mark.at, round: ROUND }), () => false);
-    const foe = fight.spawn('cleaver_boy', level, { ...mark.at }, { nav, facing: mark.facing, committed: true, own: kind }), body = new FoeBody(foe, 'npc', { ...HER, holds: true }, parts), knee = new Knee(body.body, foe); if (typeof document !== 'undefined') void headed(body.body, 'madam-rain');
+    const foe = fight.spawn('cleaver_boy', level, { ...mark.at }, { nav, facing: mark.facing, committed: true, own: kind }), body = new FoeBody(foe, 'npc', { ...HER, holds: true }, parts), knee = new Knee(body.body, foe); if (typeof document !== 'undefined') void headed(body.body, kind.id);
     return { foe, wears: { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); } }, tick() { if (foe.yielded && !told) { told = true; beaten(); } }, up() { knee.up(); } };
   },
 } satisfies Head;

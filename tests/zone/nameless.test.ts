@@ -20,6 +20,7 @@ const LISTS: Record<string, { why: string; names: string[] }> = {
   'faces/person.ts': { why: 'how each person of the story looks: a row for each head', names: ['madam-rain', 'foreman-wu'] },
   'film/noise.ts': { why: 'two recorded lines of a scene, which the tryout leaves silent', names: ['m1'] },
   'look/market/hall.ts': { why: 'the plan of one market, by its name', names: ['m1'] },
+  'zone/rematches/roster.ts': { why: 'the table of who comes back to the ring in the square: after which mission each does, and when the ring itself is open', names: ['m15', 'm19', 'm20'] },
   'look/street/by-hand.ts': { why: 'one street furnished by hand; a washing line is also a thing that hangs there', names: ['washing-line'] },
 };
 const shares = Object.values(import.meta.glob<Share>('../../districts/*/share.json', { eager: true, import: 'default' }));
