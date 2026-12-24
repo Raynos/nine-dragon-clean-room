@@ -86,10 +86,17 @@ export interface City {
 export interface Road { goal: Vec; at: Vec; long: number; name?: string; /** in place of 'By way of' that name */ says?: string }
 /** the room he is in (zone/open/rooms.ts): the inside of its door, and what lies in it */
 export interface InRoom { door: Vec; holds(p: Vec): boolean }
+/** m from him to the arrow in the picture at least, as long as it shows him a corner */ export const SHOWN = 3;
 export class Mmo {
   /** the ways to what the tracker shows (zone/open/road.ts); none for what lies before him or can't be reached on foot */ roads: readonly Road[] = []; within: InRoom | null = null;
   road(goal: Vec | null | undefined): Road | null { return (goal && this.roads.find((r) => Math.hypot(r.goal.x - goal.x, r.goal.y - goal.y, r.goal.z - goal.z) < 0.5)) || null; }
   /** where he has to go for that now: the next corner of the way there, or the thing itself */ lead(goal: Vec | null): Vec | null { return this.road(goal)?.at ?? goal; }
+  /** The same for the arrow in the picture. It goes when he is at the thing itself (hud/over.ts), but a corner of the way so near is none: then it stands SHOWN metres off where that corner lies from him, or
+   *  whoever stood still beside one had nothing on his screen at all */
+  shows(goal: Vec | null, from: Vec): Vec | null {
+    const at = this.lead(goal); if (!at || !goal || at === goal || Math.hypot(at.x - goal.x, at.y - goal.y, at.z - goal.z) < 0.5) return at; const x = at.x - from.x, z = at.z - from.z, flat = Math.hypot(x, z), d = Math.hypot(x, at.y - from.y, z); if (d >= SHOWN || flat < 0.05) return at;
+    const k = Math.sqrt(Math.max(0, SHOWN ** 2 - (at.y - from.y) ** 2)) / flat; return { x: from.x + x * k, y: at.y, z: from.z + z * k };
+  }
   /** who he is by now: written by whoever pays him, from the save (visit.earner) */
   level = 1; xp = 0; /** experience from this level to the next; 0: there is none above it */ next = 0; coins = 0;
   /** the level he fights at here: in an earlier mission lower than his own, and what he can do is that level's. Null: his own */ fights: number | null = null;
