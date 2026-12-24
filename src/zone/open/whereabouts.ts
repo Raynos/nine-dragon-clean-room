@@ -27,7 +27,7 @@ export default {
       /** his own spot, or else the nearest one by it. (Not into a box without a way out, and not behind a shut gate: from there the felt floors lead nowhere) */
       const floor = (p: Vec, r: number): Vec | null => { if (isOpenGround(phys, p.x, p.y, p.z)) return p; for (let from = 0; from < r; from += 3) { const q = findOpenGround(phys, p.x, p.y, p.z, Math.min(r, from + 3), from); if (q && Math.abs(q.y - p.y) < 2 && (r < 2 || good(q))) return q; } return null; };
       await cityNow()?.round(spot.at); phys.refreshQueries();
-      const near = nearest(spot.at), back = comeBack(spot, { place: () => near.at, shape: () => now.city, floor: (p, r) => (open.inside(p) ? floor(p, r) : null), ride: () => null, start: near.at });
+      const near = nearest(spot.at), back = comeBack(spot, { place: () => near.at, shape: () => now.city, floor, ride: () => null, start: near.at });
       await comesTo(back.at); game.put({ at: back.at, facing: back.how === 'there' ? hero.facing : near.facing });
     }
     /* (he came by a spot's name: he stands there already) */ else await comesTo({ ...hero.pos });
