@@ -2,7 +2,7 @@
 // her best come two at a time and she turns the room against him, up to the last of the six wheels. The beats are src/one/m19/*.ts; here is only where they are, what each step
 // of the quest is done with, and how he begins and goes on.
 //
-// It is not whole: after talk F on the stage all that comes then is missing, up to the desk. So it is shut, and nobody is offered it (`untried`).
+// It is not whole: after cutscene C5 the last talk is missing, at the desk. So it is shut, and nobody is offered it (`untried`).
 import type * as THREE from 'three/webgpu';
 import type { Beat, Cue, Game, Mark, Playing } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
@@ -19,6 +19,7 @@ import { ticks } from '../../../zone/stories/ticks';
 import { fights } from '../../m1/hall';
 import { Downhill, downhill } from '../../m19/downhill';
 import type { Closed } from '../../m19/closed';
+import { afterIt, everyScreen } from '../../m19/every-screen';
 import { gateRoom, hour } from '../../m19/gate19';
 import { pairs } from '../../m19/hall';
 import { WaterMain, waterMain } from '../../m19/main19';
@@ -50,7 +51,7 @@ export const ROWS: readonly Row[] = [
   { id: 'last-wheel', in: 'hall', play: lastWheel, step: 'valves', mark: 'last' }, { id: 'sixth', in: 'hall', play: sixth, mark: 'last' },
   { id: 'lights-out', in: 'market', play: lightsOut, dark: true },
   { id: 'main', in: 'main', play: (c) => waterMain(here.get(c.game)!.main)(c), dark: true },
-  { id: 'stage', in: 'stage', play: stage, dark: true },
+  { id: 'stage', in: 'stage', play: stage, dark: true }, /* cutscene C5: Zhen kills Shing, and every screen shows it */ { id: 'every-screen', in: 'stage', play: everyScreen }, { id: 'after-it', in: 'stage', play: afterIt },
 ];
 const FIRST = ROWS[0]!, rowOf = (id: string | undefined): Row => ROWS.find((r) => r.id === id) ?? FIRST, ROSE = FRAMED.to(PLAN_MARKS.start!.at.x, 0.05, PLAN_MARKS.start!.at.z), STAIR = MARKET.to(12.6, 0.05, 0), DOOR = MARKET.to(SEATS.fong.x, 0.05, 11.2);
 /** who of the terrace's own people is away while the four stand there */ const STAYS = ['digs-low', 'listens', 'foreman', 'waits', 'waits-too', 'calls-top', 'carries', 'brings'].map((id) => `red-door/${id}`);
