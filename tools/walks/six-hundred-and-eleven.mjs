@@ -15,8 +15,8 @@ const hooks = ['beaten by the hooks', 220, async (w) => {
   let s = await M.story(w), is = await w.is(); for (const end = Date.now() + 40_000; Date.now() < end && (v.down || s.black || s.plays || Math.abs(is.y - PLANK[1]) > 2);) { await w.wait(300); v = await M.body(w); s = await M.story(w); is = await w.is(); } w.check('he is up again before the plank, at the same step', !v.down && s.step === 'faces' && Math.hypot(is.x - PLANK[0], is.z - PLANK[2]) < 3, `${JSON.stringify(s)} ${w.text(is)}`);
 }];
 export const save = 'night-market', url = M.page, brings = [HANDS];
+// (no `opens` before the first: a part begins from its own save only if the one before it did not hold, and the opened page is still in the free city)
 export default M.parts([
-  M.opens(),
   M.plays('book', 'way-down', 200),
   M.again('under the heap again', 150),
   M.plays('way-down', 'roll-call', 260),
