@@ -103,7 +103,7 @@ function gate(s: Shape): void {
   s.lamp({ at: [x + 1, head - .3, mid], colour: [1, .25, .1], power: 22, reach: 9, kind: 'lamp' }); s.at([x + .5, head - .1, mid], 0, () => lantern(s, { size: .16, colour: [1, .16, .05] }));
 }
 /** fences where the yard's earth goes on: from corner to corner */
-const FENCES: readonly (readonly [readonly [number, number], readonly [number, number]])[] = [[[-31.9, -72.6], [-30.2, -72.6]], [[-20.9, -72.4], [-19.2, -72.4]], [[-6.8, -76.8], [.9, -76.8]], [[3.4, -86.8], [3.4, -80.6]], [[8, -108.6], [8, -95.8]], [[-20.7, -111.2], [-16.6, -111.2]], [[-38.2, -89.7], [-38.2, -85.2]]];
+const FENCES: readonly (readonly [readonly [number, number], readonly [number, number]])[] = [[[-31.9, -72.6], [-30.2, -72.6]], [[-20.9, -72.4], [-19.2, -72.4]], /* (between these two the way to the lantern makers: ../lantern-yard) */ [[-6.8, -76.8], [-5.1, -76.8]], [[-.5, -76.8], [.9, -76.8]], [[3.4, -86.8], [3.4, -80.6]], [[8, -108.6], [8, -95.8]], [[-20.7, -111.2], [-16.6, -111.2]], [[-38.2, -89.7], [-38.2, -85.2]]];
 
 export function drawn(b: Block): void {
   const s = b.walls; banks(s); outs(s); way(s); hump(s); gate(s); (Object.keys(BOATS) as BoatName[]).forEach((name, k) => { boat(s, name, k); }); wares(b); walls(b); for (const z of [-100.1, -101.3]) s.at([-17.95, DECK, z], 0, () => { stove(s, true); }); const r = dice(53); for (const f of FENCES) boards(s, f, r);
