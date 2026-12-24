@@ -6,7 +6,7 @@
 export const UPRIGHT = { width: 390, height: 844 }, ACROSS = { width: 844, height: 390 };
 const PUSH = 54, /** px: a full run, and past the rim, which sprints */ SPRINT = 80, STICK = 1;
 export const byFinger = (parts) => parts.map(([name, secs, play]) => [name, secs, Object.assign(async (w) => {
-  const down = new Set(); let base = null;
+  const down = new Set(); let base = null, talked = 0;
   const middle = (what) => w.p.evaluate((q) => { const box = [...document.querySelectorAll(q)].map((e) => e.getBoundingClientRect()).find((c) => c.width > 0); return box ? [box.x + box.width / 2, box.y + box.height / 2] : null; }, what);
   const stick = async () => {
     const x = Number(down.has('KeyD')) - Number(down.has('KeyA')), y = Number(down.has('KeyS')) - Number(down.has('KeyW')), l = Math.hypot(x, y), far = down.has('ShiftLeft') ? SPRINT : PUSH;
@@ -14,7 +14,7 @@ export const byFinger = (parts) => parts.map(([name, secs, play]) => [name, secs
   };
   const DISC = { Space: 'jump', KeyQ: 'grapple', KeyX: 'parry', KeyC: 'attack', ShiftLeft: 'dodge' };
   const key = async (code) => {
-    if (code === 'KeyE' || code === 'Enter') { const talks = await middle('.talk-words'), at = talks ?? await middle('.hint-box.pressed-here'); if (!at) { w.check(`a button for ${code}`, false, await w.words(300)); return; } await w.tap(at[0], at[1]); return; }
+    if (code === 'KeyE' || code === 'Enter') { const talks = await middle('.talk-words'), at = talks ?? await middle('.hint-box.pressed-here'); if (!at) { w.check(`a button for ${code}`, false, await w.words(300)); return; } /* (played here with pictures: what he sees before he touches it) */ if (talks ? talked++ % 4 === 0 : true) await w.shot?.(`${name} ${code}`); await w.tap(at[0], at[1]); return; }
     if (DISC[code]) { await w.thumb(DISC[code]); return; } throw new Error(`no finger for ${code}`);
   };
   const keyboard = { down: async (code) => { down.add(code); await stick(); }, up: async (code) => { down.delete(code); await stick(); }, press: key };

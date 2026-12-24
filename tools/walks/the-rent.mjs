@@ -26,7 +26,7 @@ export default M.parts([
   }],
   ['the drop', 90, async (w) => {
     if (!(await along(w, 'he stands at the gap in the railing', [[187, 285, -.7]]))) return; const v = await w.until((q) => /Jump/.test(q.use ?? ''), 50); if (!w.check('there is a roof under it to jump on to', /Jump/.test(v.use ?? ''), w.text(v))) return;
-    await w.key('KeyE'); let s = await story(w), dark = 0; const from = Date.now(); while (Date.now() - from < 40_000 && !(s.beat === 'thieves' && !s.plays && s.black !== true)) { await w.wait(200); dark += s.black === true ? .2 : 0; s = await story(w); }
+    await w.key('KeyE'); let s = await story(w), dark = 0; const from = Date.now(); while (Date.now() - from < 40_000 && !(s.beat === 'thieves' && s.step === 'king' && !s.plays && s.black !== true)) { await w.wait(200); dark += s.black === true ? .2 : 0; s = await story(w); }
     w.check('he lands on the 6:10, and there is light again in car nine', s.beat === 'thieves' && s.step === 'king' && s.black !== true, `${dark.toFixed(1)} s of darkness, ${JSON.stringify(s)} ${w.text(await w.is())}`);
   }],
   plays('thieves', 'king', 240),
