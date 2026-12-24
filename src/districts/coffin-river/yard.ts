@@ -62,6 +62,8 @@ export const aloft = (): Solid[] => [{ tone: 'floor', x: LX, y: TOP - .1, z: (L0
 /** what stands in the way of him who walks here */
 export const posts = (): Solid[] => [
   ...GRAVES.map(([x, z, turn, high]) => turned(x, Y + high / 2, z, .4, high / 2, .2, turn)), ...BLOCKS.map(([x, z, turn, w, h, d]) => turned(x, Y + h / 2 + (x === -75.5 ? .4 : 0), z, w / 2, h / 2 + (x === -75.5 ? .4 : 0), d / 2, turn)), turned(HOIST.x, Y + .9, HOIST.z, .75, .9, .7, 0),
+  // (the beam over each mouth and the rock over that: else he pulls himself up through it)
+  ...MOUTHS.map((z): Solid => ({ tone: 'wall', x: face(z) - .14, y: (Y + 2.42 + 120.6) / 2, z, hx: .36, hy: (120.6 - Y - 2.42) / 2, hz: HALF + .2 })),
   ...MOUTHS.flatMap((z) => [-1, 1].map((q): Solid => ({ tone: 'wall', x: face(z) - .19, y: Y + 1.2, z: z + q * (HALF - .1), hx: .31, hy: 1.2, hz: .14 }))), ...[HEAD.z0 + .7, HEAD.z1 - .55].map((z) => post(HEAD.x1 - .48, z, Y, .16, 3.3)),
   ...MADE.flatMap(([name, x, z, turn, up = 0]): Solid[] => { const { size, wall } = MOURNING[name]; return wall || up > 1 || name === 'wreath' ? [] : [turned(x, Y + up + size[1]! / 2, z, size[0]! * .46, size[1]! / 2, size[2]! * .46, turn)]; }),
 ];

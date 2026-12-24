@@ -71,6 +71,8 @@ export const posts = (): Solid[] => [
   beam(REST.x, Y + .55, REST.z, .33, .55, 1.02),
   ...ARCHES.flatMap((z) => [face(z) + .42, rim(z) - .42].map((x) => post(x, z, Y, .16, 4.6))), ...HALL.gate.map((z) => beam(SQUARE.x - .17, Y + 1.5, z, .36, 1.5, .22)),
   ...[-1, 1].flatMap((u) => [-1, 1].map((v) => post(LX + u * (H - .12), LZ + v * (H - .12), Y, .14, 4.1))),
+  // the stair's mouth: its posts, and the beam with the rock over it (he pulled himself up through that, on to the passage's ceiling)
+  ...[-1, 1].map((q) => beam(-92.4, MOUTH.y + 1.15, MOUTH.z + q * (MOUTH.half + .12), .34, 1.25, .16)), beam(-92.33, 210.68, MOUTH.z, .42, 2.72, MOUTH.half + .5),
   ...[-1, 1].map((q) => beam((-91.9 + MOUTH.x1) / 2, Y + .49, MOUTH.z + q * (MOUTH.half + .05), (MOUTH.x1 + 91.9) / 2, .49, .07)),
   ...MADE.filter(([name, , , , up]) => !up || name === 'coffin').flatMap(([name, x, z, turn, up = 0]): Solid[] => { const { size, wall } = MOURNING[name]; if (wall || name === 'wood-shavings' || name === 'wreath') return []; const t = turn * Math.PI / 360; return [{ ...beam(x, Y + up + size[1]! / 2, z, size[0]! * .46, size[1]! / 2, size[2]! * .46), rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }]; }),
 ];
