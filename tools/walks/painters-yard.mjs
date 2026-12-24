@@ -13,6 +13,11 @@ export default [
     if (!(await w.arrives('low-road-east/stop'))) return; await w.put([87, Y, 1.4], w.SOUTH, 1500);
     await goes(w, 'from the north through the yard to the south lane', NORTH); await goes(w, 'and back to the north', [...NORTH].reverse()); await goes(w, 'to the stair in the east', [...NORTH.slice(0, 3), ...EAST]); await goes(w, 'and back into the yard', [...EAST].reverse());
   }],
+  /* (from outside: from where he gets up at the foot of the stair, through the arches into the yard, and back) */
+  ['door', 160, async (w) => {
+    if (!(await w.arrives('low-road-east/stop'))) return; await w.put([125.4, Y, 42.1], w.WEST, 1500); const IN = [[119.6, 38.6], [113.6, 33], [109, 31], [105, 25.6], [100.4, 20], [92, 17]];
+    await goes(w, 'from the foot of the stair into the yard', IN); await goes(w, 'and out again to the stair', [...IN].reverse());
+  }],
   ['stage', 120, async (w) => {
     await w.arrives('low-road-east/stop'); await w.put([86.4, Y, 16.4], w.WEST, 1500); await w.e.walk(80.4, 16.8, .5, 10, { flat: true }); await w.e.walk(78.4, 16.7, .6, 10, { flat: true });
     const v = await w.is(); w.check('he walks up onto the stage', v.y > 64.25 && v.x < 79.4, w.text(v)); await w.e.walk(82, 16.8, .6, 10, { flat: true }); const d = await w.is(); w.check('and down again', d.y < 64.25 && d.x > 80.6, w.text(d));
