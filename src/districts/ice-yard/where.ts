@@ -1,5 +1,5 @@
 // The ice yard, in city metres: what its card, its plan and its people all need. (The card is loaded by every player at the start: nothing heavy here.)
-/** One word opens it. It stays shut until it is walked by keys (tools/walks/ice-yard.mjs) */ export const STANDS: boolean = false;
+/** One word opens it. It stays shut until it is walked by keys (tools/walks/ice-yard.mjs) */ export const STANDS: boolean = true;
 /** the city's own ground, behind the Drowned Market */ export const Y = 64;
 /** the carp out of ice, and which way it leaps (degrees) */ export const CARP = { x: 44.5, z: 110, turn: 24 } as const;
 /** the ice the children slide on */ export const RINK = { x0: 36.6, x1: 43.4, z0: 118.2, z1: 124 } as const;
