@@ -9,7 +9,7 @@ import { BAY, DRAINS, HOLE, round, there } from './where';
 const v = (x: number, y: number, z: number) => ({ x, y, z }), low = DEEP - 1.2, all = (x0: number, x1: number, z0: number, z1: number, high: number) => round({ min: v(x0, low, z0), max: v(x1, high, z1) });
 const [sx, sy, sz] = city(BAY, 3.99, -1.57), hole = DRAINS.to(0, 0, (Z.back + HEAD) / 2);
 export const card: Card = {
-  id: 'the-drains', partOf: 'black-streets', number: 12, name: 'Black Streets',
+  id: 'the-drains', partOf: 'black-streets', number: 12, name: 'Black Streets', open: true,
   box: all(-WALL - 1, HALL.x1 + 1, Z.back - 2.5, CISTERN.z1 + 1, 7.2),
   walk: [all(-WALL - 1, WALL + 5, Z.back - 1, Z.end + 1, HIGH + 1), all(-1.4, 1.4, HEAD - 1.5, Z.back + 1, TOP + 2.6), all(CISTERN.x0 - 1, CISTERN.x1 + 5, Z.end, CISTERN.z1 + 1, 7.2), all(FLOW.x0 - 2.4, FLOW.x1 + 2.4, HALL.z1, FLOW.z1 + 1, 4.6), all(HALL.x0 - 1, HALL.x1 + 1, HALL.z0 - 1, HALL.z1 + 2, 7.2), all(BACK.x0 - 3, HALL.x0, -3.2, 16, 3.6)],
   // the slab over the stair's head (the floor round the hole is laid anew: shapes.ts), and a wall of the storey under it, where nobody comes
