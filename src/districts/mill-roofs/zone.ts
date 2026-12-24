@@ -12,7 +12,7 @@ const man = (id: string, x: number, z: number, turn = 0): DenFoe => ({ kind: 'cl
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [16, 18], fixed: true, rares: [], spots: card.spots, people, keepers: ['noodles', 'tea', 'smith'], levers: [HANDLES.roof], quiet: [card.spots.stop!.at, card.spots.noodles!.at],
   finds: {
-    views: [{ id: 'gorge', name: 'Over the gorge', on: card.spots.gorge!, from: -2.6, to: -.6, shows: 110, down: .3 }, { id: 'city', name: 'From the last roof', on: card.spots.city!, from: -2.4, to: -.7, shows: 110, down: .25 }],
+    views: [{ id: 'gorge', name: 'From the first mill', on: card.spots.gorge!, from: -2.6, to: -.6, shows: 110, down: .3 }, { id: 'city', name: 'From the last roof', on: card.spots.city!, from: -2.4, to: -.7, shows: 110, down: .25 }],
     hidden: [{ id: 'lofts', look: 'suitcase', on: card.spots['find 1']!, holds: { pockets: 6 } }, { id: 'mill', look: 'satchel', on: card.spots['find 2']!, holds: { pockets: 4 } }, { id: 'screen', look: 'bundle', on: card.spots['find 3']!, holds: { pockets: 5 } }],
   },
   camps: [{ id: ROPES, name: 'Rope men', level: 17, respawn: 120, mark: M, box: { min: { x: LOFTS.x - 5, y: M.y - 1.5, z: M.z - 6.5 }, max: { x: LOFTS.x + 5, y: M.y + 2.5, z: M.z + 6.5 } }, bands: [

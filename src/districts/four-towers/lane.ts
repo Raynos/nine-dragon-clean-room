@@ -2,6 +2,7 @@
 // lane where a hundred and forty people work: pipes, sheets on lines, crates, a hatch out of the kitchen. Nothing here can be seen from the road but the door.
 import type { Block } from '../../look/kit/block';
 import type { Shape } from '../../look/parts/shape';
+import { HOIST } from '../mill-roofs/plan';
 import { DICE, DOOR, HATCH, LANE, LIFT, ROCK } from './plan';
 import { shop } from './shop';
 import { BRONZE, BULB, COVE, DOORGREEN, PALE, PLASTER, TILES, WALL, WARM, YARD, shaded } from './stone';
@@ -45,6 +46,8 @@ export function lane(b: Block): void {
   // the kitchen's hatch: a counter of steel, light and steam behind it, a tin roof over it
   s.at([HATCH.x, y, z0], 0, () => { const h = HATCH.half; s.box([-h - .05, HATCH.from - .05, -.5], [h + .05, HATCH.from, .34], { scan: 'plain', tint: [.42, .43, .44], metal: 1, wet: .5, grime: .4 }, { bevel: .01 }); s.quad([-h - .4, .6, -1.6], [h + .4, .6, -1.6], [h + .4, HATCH.to + .3, -1.6], [-h - .4, HATCH.to + .3, -1.6], { ...TILES, glow: .012 }); for (const e of [-1, 1]) s.box([e * (h + .3) - .1, .6, -1.6], [e * (h + .3) + .1, HATCH.to + .3, -.14], TILES, { skip: 'zZy' }); for (let i = 0; i < 6; i++) s.box([-h + .2 + i * .42, HATCH.from + .62, -1.58], [-h + .5 + i * .42, HATCH.from + .8, -1.42], { scan: 'plain', tint: [.7, .7, .66], wet: .9 }); s.lamp({ at: [0, 1.95, -.5], colour: BULB, power: 30, reach: 6, kind: 'room' }); s.lamp({ at: [0, 2.3, .6], colour: BULB, power: 30, reach: 7, kind: 'lamp' }); });
   b.draw('roof', [HATCH.x, y + 2.6, z0 + .02], 0, { seed: 4, wide: 3 });
+  // the water carriers' hoist: a door of bars, the shaft behind it, its two ropes up the wall, a jar that waits, and a lamp (../mill-roofs/hoist.ts)
+  s.at([HOIST.lane, y, z0], 0, () => { const RED = { scan: 'metal-flaking', tint: [1.9, .34, .18], wet: .5, grime: .45 } as const; s.quad([-.7, 0, .012], [.7, 0, .012], [.7, 2.3, .012], [-.7, 2.3, .012], { scan: 'plain', tint: [.012, .011, .012], wet: .1 }); for (const e of [-1, 1]) { s.box([e * .72 - .07, 0, 0], [e * .72 + .07, 2.45, .13], RED, { bevel: .015 }); s.tube([[e * .3, 2.4, .1], [e * .3, high + .6, .1]], .018, { scan: 'plain', tint: [.3, .24, .15], grime: .5 }, 5); } for (const h of [.06, 1.15, 2.38]) s.box([-.72, h - .05, .02], [.72, h + .05, .11], RED, { bevel: .012 }); for (let i = 1; i < 9; i++) s.tube([[-.72 + i * .16, .05, .07], [-.72 + i * .16, 2.35, .07]], .013, RED, 5); s.lamp({ at: [0, 2.75, .45], colour: BULB, power: 20, reach: 5, kind: 'lamp' }); s.box([-.05, 2.68, .02], [.05, 2.78, .5], DOORGREEN, {}); });
   // pipes up the walls, and what is delivered in the morning
   for (const [x, seed] of [[139.4, 3], [146.6, 8], [155.2, 5], [160.4, 12]] as const) b.draw('pipes', [x, y + .1, z0 + .03], 0, { seed, high: 8.5 });
   for (const [x, seed] of [[141.6, 6], [150.6, 9], [157.6, 2]] as const) b.draw('pipes', [x, y + .1, z1 - .03], 180, { seed, high: 8.8 });

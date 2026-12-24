@@ -11,7 +11,7 @@ import { bodies, drawn } from '../../zone/city/roof-shapes';
 import { KINDS, thing, type RoofRow } from '../../zone/city/roofs';
 import type { Shapes } from '../../zone/city/shapes';
 import { yardLamp } from '../station-road/along';
-import { BENCHES, CAGE, DECKS, FEET, FILM, FOOT, GOODS, HANGS, HOIST, HUTS, IRON, LAMPS, LINES, LOFTS, MARKET, MILLS, PLANKS, PLINTH, RAILS, ROOM, ROOMS, SCREEN, SEATS, STEPS, THINGS, benchAt, block, on, pieces, slope, type Deck, type Link } from './plan';
+import { BENCHES, CAGE, DECKS, FEET, FILM, FOOT, GOODS, HANGS, HOIST, HUTS, IRON, LAMPS, LEDGE, LINES, LOFTS, MARKET, MILLS, NEST, PLANKS, PLINTH, RAILS, ROOM, ROOMS, SCREEN, SEATS, STEPS, THINGS, benchAt, block, on, pieces, slope, type Deck, type Link } from './plan';
 
 const BOARD: Paint = { scan: 'wood-planks', tint: [2, 1.75, 1.6], wet: .25, grime: .55 }, OLD: Paint = { scan: 'wood-dark', tint: [1.7, 1.35, 1.1], wet: .3, grime: .6 }, RED: Paint = { scan: 'metal-flaking', tint: [1.9, .34, .18], wet: .5, grime: .45 }, IRONWORK: Paint = { scan: 'metal-flaking', tint: [.9, .85, .85], wet: .4, grime: .7 }, CAST: Paint = { scan: 'concrete-cast', tint: [1.4, 1.5, 1.8], wet: .35, grime: .7 }, SLAB: Paint = { scan: 'paving-slabs', tint: [.92, .82, .8], wet: .45, grime: .55 }, TIN: Paint = { scan: 'metal-sheet', tint: [.62, 1.1, 1], wet: .45, grime: .7 }, ROPE: Paint = { scan: 'plain', tint: [.32, .25, .15], grime: .5 };
 const PLASTER: readonly Paint[] = [{ scan: 'plaster-teal', tint: [.9, .95, .9], wet: .3, grime: .7 }, { scan: 'plaster-pink', tint: [1.25, 1.3, 1.1], wet: .3, grime: .7 }, { scan: 'concrete-stained', tint: [2, 1.6, .85], wet: .3, grime: .7 }, { scan: 'plaster-mossy', tint: [1.1, 1.2, 1.4], wet: .3, grime: .7 }];
@@ -24,6 +24,10 @@ function deck(s: Shape, d: Deck, paint: Paint, across: number): void {
     const n = Math.round(d.hz * 2 / across); for (let i = 0; i < n; i++) { const a = -d.hz + i * 2 * d.hz / n, b = a + 2 * d.hz / n; s.quad([-d.hx, 0, b], [d.hx, 0, b], [d.hx, 0, a], [-d.hx, 0, a], paint, { normal: [0, 1, 0], uv: [[-d.hx, b], [d.hx, b], [d.hx, a], [-d.hx, a]] }); }
     for (const e of [-1, 1]) { s.box([-d.hx - .1, -.35, e * d.hz - .1], [d.hx + .1, .05, e * d.hz + .1], CAST, { bevel: .015 }); s.box([e * d.hx - .1, -.35, -d.hz - .1], [e * d.hx + .1, .05, d.hz + .1], CAST, { bevel: .015 }); }
   });
+}
+/** loose planks on two beams, seen from below as well */
+function boards(s: Shape, d: Deck): void {
+  s.at([d.x, d.y, d.z], d.turn, () => { const n = Math.round(d.hx * 2 / .3); for (let i = 0; i < n; i++) { const x = -d.hx + (i + .5) * 2 * d.hx / n, k = Math.sin(i * 5.7) * .06; s.box([x - .14, -.06, -d.hz + k], [x + .14, 0, d.hz + k], i % 6 === 2 ? OLD : BOARD, { bevel: .01 }); } for (const e of [-1, 1]) s.box([-d.hx - .15, -.24, e * (d.hz - .3) - .08], [d.hx + .15, -.06, e * (d.hz - .3) + .08], RED, { bevel: .015 }); });
 }
 /** a railing of iron posts, a red hand rail and two ropes, from a to b */
 function rail(s: Shape, a: V3, b: V3): void {
@@ -109,7 +113,7 @@ export const stood = (): Solid[] => [
 export const ground = (): Solid[] => {
   const bridge = pieces(HANGS, 8), side = aside(HANGS), walk = aside(PLANKS), steps = STEPS.map(upTo);
   return [
-    ...DECKS.map((d) => ({ ...block([d.x, d.y - .3, d.z], d.turn, d.hx, .3, d.hz, 'floor') })), block([SEATS.x, FILM.y - .1, SEATS.z], SEATS.turn, PLINTH, SEATS.y - FILM.y + .1, PLINTH, 'floor'), slope(PLANKS.from, PLANKS.to, PLANKS.wide), ...[-1, 1].map((e) => railSolidUp(off(PLANKS.from, walk, e * PLANKS.wide / 2), off(PLANKS.to, walk, e * PLANKS.wide / 2))).flat(),
+    ...[...DECKS, LEDGE, NEST].map((d) => ({ ...block([d.x, d.y - .2, d.z], d.turn, d.hx, .2, d.hz, 'floor') })), block([SEATS.x, FILM.y - .1, SEATS.z], SEATS.turn, PLINTH, SEATS.y - FILM.y + .1, PLINTH, 'floor'), slope(PLANKS.from, PLANKS.to, PLANKS.wide), ...[-1, 1].map((e) => railSolidUp(off(PLANKS.from, walk, e * PLANKS.wide / 2), off(PLANKS.to, walk, e * PLANKS.wide / 2))).flat(),
     ...bridge.slice(1).flatMap((b, i) => [slope(bridge[i]!, b, HANGS.wide), ...[-1, 1].map((e) => railSolid(off(bridge[i]!, side, e * HANGS.wide / 2), off(b, side, e * HANGS.wide / 2)))]),
     ...flights().map(({ a, b }) => slope(a, b, IRON.half * 2)), ...plates().map(([x0, x1, z0, z1, y]) => block([(x0 + x1) / 2, y - .1, (z0 + z1) / 2], 0, (x1 - x0) / 2, .1, (z1 - z0) / 2, 'floor')), ...stairRails().flatMap(([a, b]) => railSolidUp(a, b)),
     ...steps.map(({ at, turn, rise, wide }) => { const t = turn * Math.PI / 180, far = N * RUN; return slope([at[0] + Math.sin(t) * far, at[1], at[2] + Math.cos(t) * far], [at[0], at[1] + rise, at[2]], wide); }),
@@ -122,7 +126,7 @@ function railSolidUp(a: V3, b: V3): Solid[] { const n = Math.max(1, Math.ceil(Ma
 export const PLAN: StreetPlan = { id: 'mill-roofs', seed: 1957, bare: true, way: [[153, MARKET.y, -146], [146, MARKET.y, -153], [152, MARKET.y, -160.6], [157, MARKET.y, -161.5], [157, HUTS.y, -171], [157, HUTS.y, -197], [154.5, FILM.y, -212.4], [150.6, FILM.y, -222]].map((at, i) => ({ at: at as [number, number, number], free: 2, ...(i === 3 || i === 5 ? { steps: 20 } : {}) })), yard: 5, fronts: [] };
 export const shapes: Shapes = () => {
   const { look, solids: _, lamps, prints } = streetShapes(PLAN, (b) => {
-    const s = b.walls; deck(s, MARKET, SLAB, 3); deck(s, HUTS, BOARD, 1.8); deck(s, LOFTS, BOARD, 1.8); deck(s, FILM, SLAB, 3);
+    const s = b.walls; deck(s, MARKET, SLAB, 3); deck(s, HUTS, BOARD, 1.8); deck(s, LOFTS, BOARD, 1.8); deck(s, FILM, SLAB, 3); boards(s, LEDGE); boards(s, NEST); s.lamp({ at: on(NEST, 0, 0, 2.4), colour: WARM, power: 13, reach: 7, kind: 'lamp' });
     for (const m of Object.values(MILLS)) s.at([m.x, m.top, m.z], m.turn, () => { s.quad([-PLINTH, .012, PLINTH], [PLINTH, .012, PLINTH], [PLINTH, .012, -PLINTH], [-PLINTH, .012, -PLINTH], BOARD, { normal: [0, 1, 0], uv: [[-4.5, 4.5], [4.5, 4.5], [4.5, -4.5], [-4.5, -4.5]] }); for (const e of [-1, 1]) { s.box([-PLINTH - .06, -.22, e * PLINTH - .06], [PLINTH + .06, .05, e * PLINTH + .06], RED, { bevel: .015 }); s.box([e * PLINTH - .06, -.22, -PLINTH - .06], [e * PLINTH + .06, .05, PLINTH + .06], RED, { bevel: .015 }); } });
     s.at([SEATS.x, 0, SEATS.z], SEATS.turn, () => s.box([-PLINTH, FILM.y - .05, -PLINTH], [PLINTH, SEATS.y - .02, PLINTH], CAST, { skip: 'y' }));
     for (const { at, turn } of feet()) s.at(at, turn, () => s.box([-FOOT, 0, -FOOT], [FOOT, .4, FOOT], CAST, { skip: 'y', bevel: .03 }));

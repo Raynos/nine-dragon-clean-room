@@ -22,13 +22,15 @@ export const PLINTH = 4.5, FEET = 3.3, FOOT = 1.1;
 /** up onto a plinth: which of its sides (degrees more than the mill's turn), how wide */
 export const STEPS: readonly (readonly [mill: keyof typeof MILLS, side: number, wide: number])[] = [['market', -90, 3], ['market', 90, 3], ['huts', 0, 3.4], ['huts', 180, 3.4], ['film', 0, 3], ['film', -90, 3]];
 
+/** Up the first mill by the hook: a ledge of planks on the side to the sun, and over it the lookout round its four legs, from which one sees the whole city */
+export const LEDGE: Deck = { x: MILLS.market.x + Math.sin(-20 * Math.PI / 180) * 3.75, z: MILLS.market.z + Math.cos(-20 * Math.PI / 180) * 3.75, turn: -20, hx: 2.3, hz: 1.3, y: 460 }, NEST: Deck = { x: MILLS.market.x, z: MILLS.market.z, turn: -20, hx: 3.3, hz: 3.3, y: 466.2 };
 /** a way between two roofs: from, to, how wide, and how deep it hangs */
 export interface Link { from: V3; to: V3; wide: number; sag: number }
 export const PLANKS: Link = { from: [157, MARKET.y, -162.1], to: [157, HUTS.y, -170.95], wide: 2.6, sag: 0 }, HANGS: Link = { from: on(HUTS, .2, -13.2), to: on(FILM, 5.2, 9.2), wide: 2.4, sag: .55 };
 /** The iron stair between the slabs: from the huts' west side down to a landing by the core, and back down to the lofts. x of its two flights, half their width, z where they begin and turn */
 export const IRON = { x: [150.3, 148.45], half: .8, from: -172.6, turn: -185.4, mid: (HUTS.y + LOFTS.y) / 2, far: -187.2 } as const;
 /** the hoist's cage at the market's corner, and its door in the lane's north wall far below */
-export const HOIST = { x: 145, z: -145.6, lane: 146.9 } as const;
+export const HOIST = { x: 145, z: -145.6, lane: 140.7 } as const;
 export const SCREEN = { z: -7.5, wide: 7.6, high: 4.2, up: 1.1 } as const;
 
 const yaw = (deg: number, tilt = 0): NonNullable<Solid['rot']> => { const a = deg * Math.PI / 360, b = tilt / 2; return { x: Math.cos(a) * Math.sin(b), y: Math.sin(a) * Math.cos(b), z: -Math.sin(a) * Math.sin(b), w: Math.cos(a) * Math.cos(b) }; };
@@ -43,8 +45,10 @@ export const slope = (a: V3, b: V3, wide: number): Solid => {
 export const pieces = ({ from, to, sag }: Link, n: number): V3[] => Array.from({ length: n + 1 }, (_, i): V3 => { const k = i / n; return [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k - Math.sin(k * Math.PI) * sag, from[2] + (to[2] - from[2]) * k]; });
 
 /** Railings, each from its left to its right end as one sees it from the roof, on its deck: along the edges but for the ways */
+/** (the ledge and the lookout are open where one comes up) */
 export const RAILS: readonly (readonly [deck: Deck, ax: number, az: number, bx: number, bz: number])[] = [
   [MARKET, 10.1, -8.6, 10.1, 8.6], [MARKET, 10.1, 8.6, -6.6, 8.6], [MARKET, -10.1, 8.6, -10.1, -8.6], [MARKET, -10.1, -8.6, 2.4, -8.6], [MARKET, 5.2, -8.6, 10.1, -8.6],
+  [LEDGE, 2.25, -1.25, 2.25, 1.25], [LEDGE, -2.25, 1.25, -2.25, -1.25], [NEST, 3.2, -3.2, 3.2, 3.2], [NEST, -3.2, 3.2, -3.2, -3.2], [NEST, -3.2, -3.2, 3.2, -3.2], [NEST, 3.2, 3.2, 1.3, 3.2], [NEST, -1.3, 3.2, -3.2, 3.2],
   [HUTS, 5.35, -13.2, 5.35, 13.2], [HUTS, 5.35, 13.2, 1.6, 13.2], [HUTS, -1.7, 13.2, -5.35, 13.2], [HUTS, -5.35, 10.6, -5.35, -13.2], [HUTS, -5.35, -13.2, -1.1, -13.2], [HUTS, 1.5, -13.2, 5.35, -13.2],
   [FILM, 9.2, -9.2, 9.2, 9.2], [FILM, 9.2, 9.2, 6.5, 9.2], [FILM, 3.9, 9.2, -9.2, 9.2], [FILM, -9.2, 9.2, -9.2, -9.2], [FILM, -9.2, -9.2, 9.2, -9.2],
   [LOFTS, 5.4, -13.2, 5.4, 9.4], [LOFTS, 5.4, 13.2, -5.4, 13.2], [LOFTS, -5.4, 13.2, -5.4, -13.2], [LOFTS, -5.4, -13.2, 5.4, -13.2],
@@ -82,5 +86,6 @@ export const LAMPS: readonly (readonly [Deck, number, number, number])[] = [[MAR
 /** paper lanterns: from deck, x, z, up to deck, x, z, up */
 export const LINES: readonly (readonly [Deck, number, number, number, Deck, number, number, number])[] = [
   [MARKET, -9.9, -7.8, 3.6, MARKET, -2.6, -2.2, 4.6], [MARKET, -9.9, 7.9, 3.8, MARKET, -2.4, 2.6, 4.6], [MARKET, 9.9, -7.9, 3.8, MARKET, 2.5, -2.4, 4.6], [MARKET, 9.9, 7.9, 3.8, MARKET, 2.6, 2.4, 4.6],
+  [NEST, -3.1, -3.1, 1.05, MARKET, 2.4, -8.6, 3.2], [NEST, 3.1, 3.1, 1.05, MARKET, 9.9, 7.9, 3.8],
   [HUTS, -2.4, 9.4, 2.85, HUTS, 2.4, 6.7, 2.85], [HUTS, -2.4, -7.9, 2.85, HUTS, 2.4, -11.4, 2.85], [FILM, -9, 9, 3.4, FILM, 6.4, 6.4, 3], [FILM, -9, 9, 3.4, FILM, -9, -7.8, 4],
 ];
