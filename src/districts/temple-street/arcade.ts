@@ -9,6 +9,7 @@ import { fringe } from './round';
 
 /** measured in the city (d.tem0): the rooms' fronts, the piers, how high the floor above hangs; the walls between the rooms, and the rooms */
 const FRONT = -5.2, PIER = { q: -1.3, hq: 1.085, hs: 1.205 } as const, HIGH = 8.2, WALLS = [-14.2, -17.9, -21.6, -25.2, -28.9] as const, ROOMS = [-16.2, -19.6, -23.5, -26.9] as const, PIERS = [-14.2, -21.6, -28.9] as const;
+/** the two of them he can go into (indoors.ts), and the middle of their fronts */ const OPEN = 2; export const INTO = ROOMS.slice(0, OPEN).map((s) => ({ q: FRONT + 0.03, s }));
 /** the vat with red wax, and the wheel over it */
 export const VAT = { q: -3.95, s: -21.6 } as const;
 const STONE: Paint = { scan: 'concrete-cast', tint: [0.72, 0.68, 0.6], grime: 0.7, wet: 0 }, DARK: Paint = { scan: 'concrete-dark', tint: [0.6, 0.56, 0.52], grime: 0.9, wet: 0 }, BAMBOO: Paint = { scan: 'plain', tint: [0.36, 0.23, 0.09], wet: 0.1 }, WAX: Paint = { scan: 'plain', tint: [0.42, 0.018, 0.012], wet: 0.6 }, WICK: Paint = { scan: 'plain', tint: [0.55, 0.48, 0.36], wet: 0 };
@@ -24,8 +25,8 @@ function drying(s: Shape, at: number, y: number, seed: number): void {
 }
 /** One room's front, 2.3 m wide, front at z = 0: the shop below, its cloth, somebody's window over it and another over that */
 function room(s: Shape, i: number): void {
-  const w = 1.18, r = (k: number): number => hash2(i + 1950, k), shut = i === 3; wallWith(s, [-w, 0, w, HIGH], [[-0.95, shut ? 0 : 0.85, 0.95, 2.55], [-0.6, 3.75, 0.6, 5.15], [-0.5, 6.1, 0.4, 7.2]], FRONTS[i]!, 0.16);
-  if (shut) { for (let y = 0.04; y < 2.5; y += 0.115) s.box([-0.95, y, -0.12], [0.95, y + 0.1, -0.06], { ...P.black, tint: [0.3, 0.36, 0.36] }, { skip: 'xX' }); s.at([0.3, 1.35, -0.05], 0, () => signBoard(s, 'tolet', { wide: 0.36, tall: 0.95 })); }
+  const w = 1.18, r = (k: number): number => hash2(i + 1950, k), door = i < OPEN, shut = i === 3 || door; wallWith(s, [-w, 0, w, HIGH], [...(door ? [] : [[-0.95, shut ? 0 : 0.85, 0.95, 2.55] as const]), [-0.6, 3.75, 0.6, 5.15], [-0.5, 6.1, 0.4, 7.2]], FRONTS[i]!, 0.16);
+  if (door) { /* its door hangs there with the room behind it: indoors.ts */ } else if (shut) { for (let y = 0.04; y < 2.5; y += 0.115) s.box([-0.95, y, -0.12], [0.95, y + 0.1, -0.06], { ...P.black, tint: [0.3, 0.36, 0.36] }, { skip: 'xX' }); s.at([0.3, 1.35, -0.05], 0, () => signBoard(s, 'tolet', { wide: 0.36, tall: 0.95 })); }
   else {
     s.at([0, 0, -0.02], 0, () => window(s, { at: [-0.95, 0.85], wide: 1.9, tall: 1.7, lit: 0.75, room: 2 + i, panes: 3, sill: false, tint: [0.95, 0.42, 0.28] })); s.box([-1, 0.76, 0], [1, 0.84, 0.5], P.planks, { bevel: 0.015 }); for (const x of [-0.85, 0.85]) s.box([x - 0.04, 0, 0.36], [x + 0.04, 0.76, 0.44], P.wood, { skip: 'yY' });
     // candles for sale, thick and thin, in rows by size; three of them burn
@@ -34,7 +35,7 @@ function room(s: Shape, i: number): void {
   s.at([0, 0, -0.02], 0, () => { window(s, { at: [-0.6, 3.75], wide: 1.2, tall: 1.4, lit: r(1) < 0.7 ? 0.6 : 0.05, room: 4 + i, tint: [0.4, 0.8, 0.75] }); window(s, { at: [-0.5, 6.1], wide: 0.9, tall: 1.1, lit: r(2) < 0.5 ? 0.5 : 0.04, room: 6 + i, cage: i === 1 }); });
   // the cloth over the counter, hanging through in the middle
   const n = 6, at = (k: number, j: number): V3 => { const u = k / n; return [(u * 2 - 1) * 1.12, 3.1 - j * 0.4 - 0.22 * u * (1 - u), 0.03 + j * 0.85]; }; if (!shut) for (let k = 0; k < n; k++) { s.quad(at(k, 1), at(k + 1, 1), at(k + 1, 0), at(k, 0), CLOTHS[i]!); s.quad(at(k + 1, 1), at(k, 1), at(k, 0), at(k + 1, 0), CLOTHS[i]!); } if (!shut) fringe(s, Array.from({ length: n + 1 }, (_, k) => at(k, 1)), 0.18, () => CLOTHS[(i + 2) % 4]!);
-  if (i < 2) s.at([i ? -1.02 : 1.02, 4.6, 0.1], 0, () => signBoard(s, 'incense', { wide: 0.42, tall: 1.2 }));
+  if (i === 1) s.at([i ? -1.02 : 1.02, 4.6, 0.1], 0, () => signBoard(s, 'incense', { wide: 0.42, tall: 1.2 }));
   if (!shut) s.lamp({ at: [0, 1.9, 0.75], colour: CANDLE, power: 9, reach: 5, kind: 'lamp' });
 }
 /** the vat on its fire, red wax to the brim, and over it the wheel from which candles are let down, pair by pair */
@@ -67,5 +68,5 @@ export function arcade(s: Shape): void {
 const BAYS = [[-15.45, -20.35], [-22.85, -27.65]] as const, RAILED = [[-18.6, -20.35], [-22.85, -25.4]] as const;
 export const ARCADE_SOLID: readonly Solid[] = [
   ...RAILED.map(([a, b]): Solid => ({ x: -0.42, y: 0.5, z: (a + b) / 2, hx: 0.1, hy: 0.6, hz: (a - b) / 2, tone: 'wall' })), { x: VAT.q, y: 0.5, z: VAT.s, hx: 0.5, hy: 0.5, hz: 0.5, tone: 'wall' },
-  ...ROOMS.slice(0, 3).map((z): Solid => ({ x: FRONT + 0.27, y: 0.42, z, hx: 0.25, hy: 0.42, hz: 1, tone: 'wall' })),
+  ...ROOMS.slice(OPEN, 3).map((z): Solid => ({ x: FRONT + 0.27, y: 0.42, z, hx: 0.25, hy: 0.42, hz: 1, tone: 'wall' })),
 ];

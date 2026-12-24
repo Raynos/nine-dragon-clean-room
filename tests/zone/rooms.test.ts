@@ -65,7 +65,8 @@ it.each(all)('$of/$id has nothing hidden within 3 m of its door', ({ of, c }) =>
 const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(...a.map((v, i) => v - b[i]!)), WALLS = Object.values(FINISHES).flat().length;
 it.each((Object.keys(KINDS) as KindId[]).map((kind) => [kind, all.filter(({ c }) => c.kit?.kind === kind)] as const))('has no %s that is another one over again', (_, rooms) => {
   const twice: string[] = [], had = new Map<unknown, number>(); rooms.forEach((a, i) => { for (const b of rooms.slice(0, i)) { const both = `${a.of}/${a.id} and ${b.of}/${b.id}`; if (a.c.kit!.who === b.c.kit!.who) twice.push(`${both}: the same person`); if (a.c.kit!.find === b.c.kit!.find) twice.push(`${both}: the same find`); if (far(a.c.front!.cloth, b.c.front!.cloth) < 0.09) twice.push(`${both}: nearly the same cloth`); } const f = finishOf(a.c); had.set(f, (had.get(f) ?? 0) + 1); });
-  for (const [f, n] of had) if (n > Math.ceil(rooms.length / WALLS)) twice.push(`${rooms.filter(({ c }) => finishOf(c) === f).map((q) => `${q.of}/${q.id}`).join(' and ')}: the same walls (another \`taste\` or \`finish\`)`); expect(twice).toEqual([]);
+  const free = Object.entries(FINISHES).flatMap(([taste, l]) => l.flatMap((f, i) => ((had.get(f) ?? 0) < Math.ceil(rooms.length / WALLS) ? [`taste: '${taste}', finish: ${i}`] : [])));
+  for (const [f, n] of had) if (n > Math.ceil(rooms.length / WALLS)) twice.push(`${rooms.filter(({ c }) => finishOf(c) === f).map((q) => `${q.of}/${q.id}`).join(' and ')}: the same walls. Still free for this kind: ${free.join(', ')}`); expect(twice).toEqual([]);
 });
 it('has no two rooms with one name, or with the same one thing that is true of them', () => {
   for (const k of ['id', 'only', 'name'] as const) { const say = all.map(({ of, c }) => (k === 'id' ? `${of}/${c.id}` : c[k])); expect(new Set(say).size).toBe(say.length); }
