@@ -25,10 +25,10 @@ const wheel = (s: Set4, x: number, y: number, z: number, r: number): void => { s
 
 /** The stair: 32 steps under the street, a roof that comes down with them, a handrail of pipe. Its head lies open in the street */
 export function stair(s: Set4): void {
-  const { n, rise, run, half: w } = STAIR, foot = Z.back, open = HEAD + 3.05, lid = TOP - 0.6; s.stair(-w, w, 0, foot, -1, n, rise, run, FLOOR);
+  const { n, rise, run, half: w } = STAIR, foot = Z.back, open = HEAD + 3.05, /* (on the steps' edges he stands 0.4 m over their middle: with less room he knocked his head and stuck) */ lid = TOP - 0.08; s.stair(-w, w, 0, foot, -1, n, rise, run, FLOOR);
   for (let i = 0; i < n; i += 4) {
-    const z1 = foot - i * run, z0 = foot - (i + 4) * run, low = i * rise, inside = z1 > open + 0.01, high = Math.min(lid, (i + 4) * rise + 2.35);
-    for (const e of [-1, 1]) s.box(e < 0 ? -w - 0.35 : w, e < 0 ? -w : w + 0.35, low - 0.6, inside ? high : TOP - 0.02, z0, z1, BRICK); if (inside) s.box(-w - 0.35, w + 0.35, high, /* (as thick as the next one lies higher, or the sky shows between the two) */ Math.min(lid + 0.35, high + 4 * rise + 0.06), Math.max(z0, open), z1, BRICK);
+    const z1 = foot - i * run, z0 = foot - (i + 4) * run, low = i * rise, inside = z1 > open + 0.01, high = Math.min(lid, (i + 4) * rise + 2.6);
+    for (const e of [-1, 1]) s.box(e < 0 ? -w - 0.35 : w, e < 0 ? -w : w + 0.35, low - 0.6, inside ? high : TOP - 0.02, z0, z1, BRICK); if (inside) s.box(-w - 0.35, w + 0.35, high, /* (as thick as the next one lies higher, or the sky shows between the two) */ Math.min(TOP - 0.02, high + 4 * rise + 0.06), Math.max(z0, open), z1, BRICK);
   }
   s.box(-w - 0.35, w + 0.35, TOP - 1.2, TOP - 0.02, HEAD - 0.3, HEAD, BRICK);
   s.shape.tube([[w - 0.09, 0.95, foot], [w - 0.09, TOP + 0.9, HEAD]], 0.03, IRON, 6); for (let i = 1; i < n; i += 5) s.shape.tube([[w - 0.09, i * rise, foot - i * run], [w - 0.09, i * rise + 0.95, foot - i * run]], 0.02, IRON, 5);
