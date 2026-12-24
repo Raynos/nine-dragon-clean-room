@@ -12,14 +12,17 @@ import { player, WHO, type Plays as Yips } from './m12-player';
 const DT = 1 / 60, flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
 /** the game as he has it, with his own hands and his own look in place of the page's */
 export const mine = (n: Now): Bare => new Proxy(n.g, { get: (g, k) => (k === 'hand' ? n.hand : k === 'cam' ? n.look : Reflect.get(g, k, g)) });
-const ways = new WeakMap<Now, { path: Vec[]; looked: number; /** where he stood last, since when, and until when he goes straight */ at: Vec; since: number; straight: number }>();
+const ways = new WeakMap<Now, { path: Vec[]; looked: number; /** where he stood last, since when, and until when he goes straight */ at: Vec; since: number; straight: number; /** the same in the city, and until when he goes by its floors */ held: Vec; from: number; round: number }>();
+interface Floors { path(a: Vec, b: Vec): Vec[] | null; far?: Floors | null }
 /** he goes to the mark by the ground's own ways, presses what is offered, and holds what is to be held */
 export function plain(n: Now, /** whoever has not come on for a while goes straight there, and leaps: the ground's ways can end where he stands */ frees = false): void {
   const { g, p, hand } = n, h = g.hero.pos, { prompt } = p, to = (p as { to?: Vec | null }).to, tap = (a: 'interact' | 'jump'): void => { if (n.t - n.pressed > 0.6) { n.pressed = n.t; hand.tap(a); } }; hand.now += DT; hand.move.x = hand.move.y = 0;
   if (prompt?.hold) { if (!hand.isHeld('interact')) hand.press('interact'); return; } if (hand.isHeld('interact')) hand.release('interact'); if (prompt?.press === 'jump') tap('jump'); if (p.use?.()) { tap('interact'); return; } if (p.hands === 'none' || !to) return;
-  let w = ways.get(n); if (!w) ways.set(n, (w = { path: [], looked: -9, at: { ...h }, since: n.t, straight: -9 }));
+  let w = ways.get(n); if (!w) ways.set(n, (w = { path: [], looked: -9, at: { ...h }, since: n.t, straight: -9, held: { ...h }, from: n.t, round: -9 }));
   if (!frees || flat(h, w.at) > 0.4) { w.at = { ...h }; w.since = n.t; } else if (n.t - w.since > 1.5 && flat(h, to) > 1) { w.straight = n.t + 1.6; w.since = n.t; hand.tap('jump'); } if (n.t < w.straight) { n.look.yaw = Math.atan2(h.x - to.x, h.z - to.z); hand.move.y = 1; return; }
-  if (n.t - w.looked > 1) { w.looked = n.t; w.path = [...(g.ways?.path(h, to) ?? [to])]; } while (w.path.length > 1 && flat(h, w.path[0]!) < 0.45) w.path.shift();
+  // (in the city a place has no ways of its own, and he went straight: into the Foundry's wall, when he came to mission 10 on foot from the other side. Who is held goes by the city's floors)
+  if (flat(h, w.held) > 0.4) { w.held = { ...h }; w.from = n.t; } else if (!g.ways && n.t - w.from > 2 && flat(h, to) > 1) { w.round = n.t + 20; w.from = n.t; } const floors = g.fight.nav as unknown as Floors, by = g.ways ?? (n.t < w.round ? (floors.far ?? floors) : null);
+  if (n.t - w.looked > 1) { w.looked = n.t; w.path = [...(by?.path(h, to) ?? [to])]; } while (w.path.length > 1 && flat(h, w.path[0]!) < 0.45) w.path.shift();
   const a = w.path[0] ?? to; if (flat(h, a) > 0.15) { n.look.yaw = Math.atan2(h.x - a.x, h.z - a.z); hand.move.y = 1; }
 }
 /** where one swings a sword, a bot does it, and what he wants goes out as keys */
