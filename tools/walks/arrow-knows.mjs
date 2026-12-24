@@ -48,7 +48,7 @@ const part = (quest) => [quest, 1500, async (w) => {
 const LOST = [['m19', [158.7, 64, 154.4]], ['m19', [162, 64, 88.8]], ['m19', [130.1, 72.7, 39]], ['m19', [57.5, 250, 143.4]], ['m15', [-178.5, 337.8, -69.7]], ['m15', [-47.1, 250, 144]], ['m15', [-167.5, 253.1, -54]]];
 const lost = ['lost', 600, async (w) => {
   let open = ''; for (const [quest, [x, y, z]] of LOST) {
-    if (open !== quest) { if (!(await w.open(PAGE(quest, '')))) continue; open = quest; await w.wait(3000); } await w.p.evaluate(([X, Y, Z]) => window.one.game.hero.teleport({ x: X, y: Y + .1, z: Z }, 0), [x, y, z]);
+    if (open !== quest) { if (!(await w.open(PAGE(quest, '')))) continue; open = quest; await w.wait(3000); } for (let k = 0; k < 8; k++) { await w.put([x, y + .1, z], 0, k ? 2500 : 200); if (Math.abs((await w.is()).y - y) < 1.5) break; }
     // (at once something true, and in some seconds the way itself, though he doesn't stand still)
     await w.wait(1200); const soon = await w.p.evaluate(next, { round: ROUND, quest }); let s = soon, n = 0; for (; n < 24 && !s.good; n++) { await w.wait(500); s = await w.p.evaluate(next, { round: ROUND, quest }); }
     w.say(`   after 1.2 s: ${soon.none ? 'none' : `${xyz(soon.to)}, ${soon.straight.toFixed(0)} m off${soon.good ? '' : ', no way there on the floors'}`}`); if (!w.check(`${quest}, lost at ${x}, ${y}, ${z}: the arrow shows a corner that the floors know`, s.good === true, s.none ? 'no arrow' : `after ${(1.2 + n / 2).toFixed(1)} s, ${xyz(s.to)}`)) continue; await follows(w, quest, `${quest}, lost at ${x}, ${y}, ${z}`, s.at);
