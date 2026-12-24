@@ -17,7 +17,7 @@ import { ring } from '../combat/ring';
 const ID = 'the-dark-tour', shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 async function open(s: Shelf, option: 'home' | 'behind') {
   const visit = new Visit(new City(s), s), { quests } = visit; if (!quests.save.over.some((o) => o.id === 'm13')) quests.save.over.push({ id: 'm13', how: 'done' });
-  const mmo = new Mmo(), r = await ring({ level: 14 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], cues: string[] = []; haul.free = true; haul.joins(r.fight);
+  const mmo = new Mmo(), r = await ring({ level: 14 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], cues: string[] = []; haul.free = true; visit.earner.person.level = 14; quests.rises(14); haul.joins(r.fight);
   const talk = (id: string): Playing => ({ hands: 'none', tick: () => 'done', stop() { heard.push(id); if (id.endsWith('/visitor')) quests.heard({ [`${ID}.visitor`]: option }); } });
   const game = { scene: new Scene(), hero: r.hero, fight: r.fight, camera: { aspect: 1.6 }, cam: { yaw: 0 }, extras: new Set(), light: {}, armed: true, line: null, talk, enter() {}, cue: (n: string) => cues.push(n), said: () => true, put: (m: { at: { x: number; y: number; z: number } }) => r.hero.teleport({ ...m.at }), sound() {}, hand: { isHeld: () => false } } as unknown as Game;
   const base = { place: 'x', game, visit, fight: r.fight, input: { move: { x: 0, y: 0 } }, clock: visit.city.clock, mmo, haul, ground: { name: 'Somewhere' }, soon: () => visit.keep() } as unknown as Base; let run!: Run;

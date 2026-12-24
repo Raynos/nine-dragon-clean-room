@@ -22,10 +22,10 @@ import { City, Visit } from '../../src/zone/visit';
 
 const ID = 'four-families-one-grandmother', shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 const at = (x: number, z: number, up = 0.1) => { const [a, y, b] = onRoof(x, z, up); return { x: a, y, z: b }; };
-async function open(s: Shelf, option: string, over: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5']) {
+async function open(s: Shelf, option: string, over: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5'], level = 3) {
   const visit = new Visit(new City(s), s), { quests } = visit; for (const id of over) if (!quests.done(id)) quests.save.over.push({ id, how: 'done' });
   const phys = await Physics.create(), [cx, y, cz] = ROOF.at, floor: Solid = { tone: 'floor', x: cx, y: y - 0.47, z: cz, hx: 40, hy: 0.5, hz: 40 }, place = new Place(phys, { solids: [floor, ...roofHomeSolids()], anchors: [], updrafts: [], labels: [], spawn: at(10, 1.5) }), hero = new Carrier(place, at(10, 1.5));
-  const fight = new Fight({ place, hero, level: 6, seed: 3, nav: new GridNav(phys, { min: { x: cx - 12, y: y - 1, z: cz - 12 }, max: { x: cx + 12, y: y + 5, z: cz + 12 } }) }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], cues: string[] = []; haul.free = true; haul.joins(fight);
+  const fight = new Fight({ place, hero, level: 6, seed: 3, nav: new GridNav(phys, { min: { x: cx - 12, y: y - 1, z: cz - 12 }, max: { x: cx + 12, y: y + 5, z: cz + 12 } }) }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], cues: string[] = []; haul.free = true; visit.earner.person.level = level; quests.rises(level); haul.joins(fight);
   const talk = (id: string): Playing => ({ hands: 'none', tick: () => 'done', stop() { heard.push(id); if (id === `${ID}/forms`) quests.heard({ [`${ID}.forms`]: option }); } });
   const him = bodyOf('tao', true), game = { scene: new Scene(), hero, him, fight, camera: { aspect: 1.6, position: { x: 0, y: 0, z: 0 } }, cam: { yaw: 0 }, extras: new Set(), light: {}, armed: true, line: null, talk, enter() {}, cue: (c: string) => cues.push(c), said: () => true, put: (m: { at: { x: number; y: number; z: number } }) => hero.teleport({ ...m.at }), sound() {}, hand: { isHeld: () => false } } as unknown as Game;
   const base = { place: 'x', game, visit, fight, input: { move: { x: 0, y: 0 } }, clock: visit.city.clock, mmo: new Mmo(), haul, ground: { name: 'Somewhere' }, soon: () => visit.keep(), covered: async (work: () => Promise<void> | void) => { await work(); } } as unknown as Base; let run!: Run, n = 0;
@@ -35,7 +35,7 @@ async function open(s: Shelf, option: string, over: readonly string[] = ['m1', '
 }
 
 describe('four families, one grandmother', () => {
-  it('is nobody\'s before mission 6', async () => { const one = await open(shelf(), 'one', ['m1']); one.stands(5.1, 0.8); one.go(0.5); expect(one.run.mark).toBe(null); expect(one.press()).toBeUndefined(); one.end(); }, 60_000);
+  it('is nobody\'s before level 3', async () => { const one = await open(shelf(), 'one', ['m1'], 2); one.stands(5.1, 0.8); one.go(0.5); expect(one.run.mark).toBe(null); expect(one.press()).toBeUndefined(); one.end(); }, 60_000);
   for (const option of ['one', 'four'] as const) it(`goes from the landing to the pay, and is there a week later: ${option}`, async () => {
     const s = shelf(), one = await open(s, option); one.stands(5.1, 0.8); one.go(0.5); expect(one.run.mark).toMatchObject({ id: ID, kind: 'giver' }); expect(one.press()).toBe('Talk'); one.go(1.2); expect(one.heard).toEqual([`${ID}/landing`]); expect(one.step()).toBe('race'); expect(one.hero.people.length).toBe(1);
     // on the coal shed it begins, and the inspector sets out below

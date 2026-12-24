@@ -21,9 +21,9 @@ const upTo = (n: number): string[] => Array.from({ length: n }, (_, i) => `m${i 
 /** he stands on that floor, and the street's card lets him */
 const edges = new Edge([card]), inRoom = (p: { x: number; y: number; z: number }, floor: number): boolean => Math.abs(p.y - floor) < 0.6 && edges.inside(p);
 /** the ledge as a bare floor */
-async function place(s: Shelf, option = 'back', over: readonly string[] = upTo(8)) {
+async function place(s: Shelf, option = 'back', over: readonly string[] = upTo(8), level = 7) {
   const visit = new Visit(new City(s), s), { quests } = visit; for (const id of over) if (!quests.done(id)) quests.save.over.push({ id, how: 'done' });
-  const r = await ring({ level: 9, boxes: [{ x: -118, y: 109.5, z: -15, hx: 30, hy: 0.5, hz: 30 }], at: { ...STEPS, y: 110.05 } }), { hero } = r, talks: string[] = [], cues: string[] = [], haul = new Haul(visit, quests.book.get('m3')!); haul.free = true; haul.joins(r.fight); let run!: Run;
+  const r = await ring({ level: 9, boxes: [{ x: -118, y: 109.5, z: -15, hx: 30, hy: 0.5, hz: 30 }], at: { ...STEPS, y: 110.05 } }), { hero } = r, talks: string[] = [], cues: string[] = [], haul = new Haul(visit, quests.book.get('m3')!); haul.free = true; visit.earner.person.level = level; quests.rises(level); haul.joins(r.fight); let run!: Run;
   const game = { id: 'city', scene: new THREE.Scene(), hero, fight: r.fight, camera: new THREE.PerspectiveCamera(), extras: new Set(), light: {}, armed: true, line: null, cam: { yaw: 0, kick() {} }, marks: {}, enter() {}, sound() {}, put: ({ at, facing }: { at: { x: number; y: number; z: number }; facing: number }) => hero.teleport(at, facing), hand: { isHeld: () => holds }, said: () => true, cue: (c: string) => cues.push(c), talk: (id: string) => { talks.push(id); let n = 0; return { hands: 'none', tick: () => (n++ ? 'done' : 'on'), stop() { if (id.endsWith('/cards')) quests.heard({ [`${ID}.cards`]: option }); } }; } } as unknown as Game; let holds = false;
   const base = { place: 'x', game, visit, fight: r.fight, input: { move: { x: 0, y: 0 } }, clock: visit.city.clock, mmo: new Mmo(), haul, ground: { name: card.name }, soon: () => visit.keep() } as unknown as Base;
   const zone = await Open.begin(base, [{ id: 'one', async begin(o) { run = new Run(o, is); await run.begin(); return { tick: (dt) => { run.tick(dt); o.offers(run.offers()); }, end: () => run.end() }; } }]);
@@ -34,12 +34,12 @@ async function place(s: Shelf, option = 'back', over: readonly string[] = upTo(8
   await go(0.3); return { visit, quests, run, zone, hero, go, by, press, talks, cues, holds: (on: boolean) => { holds = on; }, step: () => quests.step(ID)?.id ?? null };
 }
 
-it('lies in the candle makers\' arcade and its court, and waits for mission 8', async () => {
+it('lies in the candle makers\' arcade and its court, and waits for level 7', async () => {
   for (const [k, p] of Object.entries(places)) { const { q, s } = toHollow(p); expect(s, k).toBeGreaterThan(-29); expect(s, k).toBeLessThan(1); expect(q, k).toBeGreaterThan(-13); expect(q, k).toBeLessThan(-1.5); }
-  const early = await place(shelf(), 'back', upTo(6)); expect(early.run.wanted).toBe(false); expect(early.run.mark).toBe(null); early.zone.end();
+  const early = await place(shelf(), 'back', upTo(6), 6); expect(early.run.wanted).toBe(false); expect(early.run.mark).toBe(null); early.zone.end();
 }, 30000);
 
-it('is there from mission 8 on: supper on the steps, and she gives it', async () => {
+it('is there from level 7 on: supper on the steps, and she gives it', async () => {
   const one = await place(shelf()); expect(one.run.mark).toMatchObject({ id: ID, kind: 'giver', quest: 'new' }); await one.by('cards-woman'); expect(one.zone.playing.use?.()?.word).toBe('Talk'); one.zone.playing.use!()!.press(); await one.go(1.5); expect(one.step()).toBe('hall'); expect(one.talks).toEqual([`${ID}/stair`]);
   await one.press('Climb up', { ...HALL, y: 110.05 }); expect(inRoom(one.hero.pos, 116)).toBe(true); one.zone.end();
 }, 60000);

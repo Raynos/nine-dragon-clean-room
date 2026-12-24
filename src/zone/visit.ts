@@ -94,7 +94,7 @@ export class Visit {
     this.spot = this.file.hero.get(spotPart);
     this.counter = new Counter(this.file.mine.get(counterPart));
     this.looked = new Looked(this.file.mine.get(lookedPart));
-    this.earner = new Earner(this.file.hero.get(personPart), `${slot}/${city.clock.now}`);
+    this.earner = new Earner(this.file.hero.get(personPart), `${slot}/${city.clock.now}`); this.quests.rises(this.earner.person.level);
     this.quests.onEvent((e) => { if (e.type === 'step_done' && typeof e.step.goal.foes === 'string') delete this.won.fallen[e.step.goal.foes]; });
     this.quests.onEvent((e) => { if (e.type === 'over' && e.how === 'done' && !e.quest.stands) this.earner.over(e.quest); });
     this.wheels = this.file.mine.get(wheelsPart);

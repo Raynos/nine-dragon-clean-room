@@ -20,9 +20,9 @@ import { Climber } from '../../src/move/climber';
 import { ring } from '../combat/ring';
 
 const ID = 'the-wall', shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
-async function open(s: Shelf, over: readonly string[] = ['m7']) {
+async function open(s: Shelf, over: readonly string[] = [], level = 7) {
   const visit = new Visit(new City(s), s), { quests } = visit; for (const id of over) if (!quests.done(id)) quests.save.over.push({ id, how: 'done' });
-  const r = await ring({ level: 8 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], eyes: Vec[] = []; let held = false; haul.free = true; haul.joins(r.fight);
+  const r = await ring({ level: 8 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], eyes: Vec[] = []; let held = false; haul.free = true; visit.earner.person.level = level; quests.rises(level); haul.joins(r.fight);
   const talk = (id: string): Playing => { let n = 0; return { hands: 'none', tick: () => (++n > 5 ? 'done' : 'on'), stop() { heard.push(id); } }; };
   const game = { scene: new Scene(), hero: r.hero, fight: r.fight, camera: { aspect: 1.6, position: { x: 0, y: 0, z: 0 } }, cam: { yaw: 0 }, extras: new Set(), light: {}, armed: true, line: null, talk, enter() {}, cue() {}, said: () => true, put(m: { at: object }) { Object.assign(r.hero.pos, m.at); }, sound() {}, hand: { isHeld: () => held } } as unknown as Game;
   const base = { place: 'x', game, visit, fight: r.fight, input: { move: { x: 0, y: 0 } }, clock: visit.city.clock, mmo: new Mmo(), haul, ground: { name: 'Somewhere' }, soon: () => visit.keep() } as unknown as Base; let run!: Run;
@@ -32,7 +32,7 @@ async function open(s: Shelf, over: readonly string[] = ['m7']) {
 }
 const YARD = gable(7.35, 5, 64), HERE = gable(GAP.u + 0.4, 0.9, LEDGE), wireAt = (i: number): Vec => { const { over, at } = AERIALS[i]!, d = Math.hypot(over.x - at.x, over.z - at.z); return { x: over.x - ((over.x - at.x) / d) * 0.7, y: ROOF, z: over.z - ((over.z - at.z) / d) * 0.7 }; };
 
-it('is nobody\'s before mission 7', async () => { const one = await open(shelf(), []); one.stands(YARD); expect(one.run.mark).toBe(null); expect(one.step()).toBe(null); one.end(); }, 60000);
+it('is nobody\'s before level 7', async () => { const one = await open(shelf(), [], 6); one.stands(YARD); expect(one.run.mark).toBe(null); expect(one.step()).toBe(null); one.end(); }, 60000);
 it('goes from the yard over the roof to the voice, is paid there, and then rests', async () => {
   const s = shelf(), one = await open(s), was = one.coins(); one.stands(gable(7.35, 30, 64)); expect(one.run.mark).toMatchObject({ id: ID, kind: 'giver', at: YARD }); expect(one.step()).toBe(null);
   one.stands(YARD); expect(one.step()).toBe('wire'); expect(one.run.log?.lines[0]?.text).toContain('wire'); expect(one.run.offers()).toContainEqual(expect.objectContaining({ by: 'grapple', word: 'Hook' }));

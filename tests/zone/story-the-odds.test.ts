@@ -27,7 +27,7 @@ async function open(s: Shelf, done: readonly string[], coins = 7, comes = BEFORE
 }
 
 describe('The Odds, one coin, one Friday, and two hundred months', () => {
-  it('is not there before mission 4', async () => { const t = await open(shelf(), []); expect(t.run.wanted).toBe(false); expect(t.run.cast.has('miss-chau')).toBe(false); expect(t.press()).toBeUndefined(); });
+  it('is there from the first minute, with nothing of the main quest done', async () => { const t = await open(shelf(), []); expect(t.run.wanted).toBe(true); expect(t.run.cast.has('miss-chau')).toBe(true); expect(t.press()).toBe('Talk'); });
   it('takes one coin of his, once, and then rests until the Friday after mission 6 with nothing in the log', async () => {
     const s = shelf(), t = await open(s, ['m4']); expect(t.run.mark).toMatchObject({ quest: 'new' }); expect(t.press()).toBe('Talk'); t.go(); expect(t.heard).toEqual(['the-odds/cupboard']); expect(t.step()).toBe('coin'); expect(t.run.log?.lines[0]?.text).toBe("Put a coin on yourself, or don't");
     const was = t.coins(); expect(t.press()).toBe('Put it in'); expect(t.coins()).toBe(was - 1); expect(t.press()).toBeUndefined(); t.go(2.5); expect(t.quests.chose('the-odds', 'bet')).toBe('coin'); expect(t.step()).toBe('friday');

@@ -53,6 +53,8 @@ export class Quests implements Known {
     return this.how(id) === 'late' || (!!q && !this.on(id) && !this.done(id) && this.tooLate(q));
   }
   level(): number { return this.hero; }
+  /** (his level, also before the first tick) */
+  rises(level: number): void { this.hero = level; }
   flag(name: string): boolean { return this.save.flags.includes(name); }
   raise(name: string): void { if (!this.flag(name)) this.save.flags.push(name); }
   holds(w: When | undefined): boolean { return holds(w, this); }

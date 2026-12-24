@@ -20,7 +20,7 @@ import { rng, stand } from '../side/stand';
 const ID = 'put-out-that-light', shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 async function open(s: Shelf, option: 'out' | 'brick') {
   const visit = new Visit(new City(s), s), { quests } = visit; if (!quests.save.over.some((o) => o.id === 'm12')) quests.save.over.push({ id: 'm12', how: 'done' });
-  const mmo = new Mmo(), r = await ring({ level: 12 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], cues: string[] = []; haul.free = true; haul.joins(r.fight);
+  const mmo = new Mmo(), r = await ring({ level: 12 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], cues: string[] = []; haul.free = true; visit.earner.person.level = 12; quests.rises(12); haul.joins(r.fight);
   const talk = (id: string): Playing => ({ hands: 'none', tick: () => 'done', stop() { heard.push(id); if (id.endsWith('/corner')) quests.heard({ [`${ID}.gas`]: option }); } });
   const game = { scene: new Scene(), hero: r.hero, fight: r.fight, camera: { aspect: 1.6 }, cam: { yaw: 0 }, extras: new Set(), light: {}, armed: true, line: null, talk, enter() {}, cue: (n: string) => cues.push(n), said: () => true, put: (m: { at: { x: number; y: number; z: number } }) => r.hero.teleport({ ...m.at }), sound() {}, hand: { isHeld: () => false } } as unknown as Game;
   const base = { place: 'x', game, visit, fight: r.fight, input: { move: { x: 0, y: 0 } }, clock: visit.city.clock, mmo, haul, ground: { name: 'Somewhere' }, soon: () => visit.keep() } as unknown as Base; let run!: Run;

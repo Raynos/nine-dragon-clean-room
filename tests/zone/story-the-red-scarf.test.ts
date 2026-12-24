@@ -17,9 +17,9 @@ const ID = 'the-red-scarf', { places } = is, ROAD = places['chair-lane']!, HIDES
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
 const M9 = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9'];
 /** the ledge as a bare floor */
-async function place(s: Shelf, option = 'hidden', over: readonly string[] = M9) {
+async function place(s: Shelf, option = 'hidden', over: readonly string[] = M9, level = 8) {
   const visit = new Visit(new City(s), s), { quests } = visit; for (const id of over) if (!quests.done(id)) quests.save.over.push({ id, how: 'done' });
-  const r = await ring({ level: 10, boxes: [{ x: ROAD.x, y: 109.53, z: ROAD.z, hx: 22, hy: 0.5, hz: 22 }], at: { ...HIDES, y: 110.05 } }), { hero } = r, talks: string[] = [], cues: string[] = [], haul = new Haul(visit, quests.book.get('m3')!); haul.free = true; haul.joins(r.fight); let run!: Run;
+  const r = await ring({ level: 10, boxes: [{ x: ROAD.x, y: 109.53, z: ROAD.z, hx: 22, hy: 0.5, hz: 22 }], at: { ...HIDES, y: 110.05 } }), { hero } = r, talks: string[] = [], cues: string[] = [], haul = new Haul(visit, quests.book.get('m3')!); haul.free = true; visit.earner.person.level = level; quests.rises(level); haul.joins(r.fight); let run!: Run;
   const game = { id: 'city', scene: new THREE.Scene(), hero, fight: r.fight, camera: new THREE.PerspectiveCamera(), extras: new Set(), light: {}, armed: true, line: null, cam: { yaw: 0, kick() {} }, marks: {}, enter() {}, sound() {}, hand: { isHeld: () => false }, said: () => true, cue: (c: string) => cues.push(c), talk: (id: string) => { talks.push(id); let n = 0; return { hands: 'none', tick: () => (n++ ? 'done' : 'on'), stop() { if (id.endsWith('/chair')) quests.heard({ [`${ID}.chor`]: option }); } }; }, put: (w: { at: { x: number; y: number; z: number }; facing: number }) => hero.teleport(w.at, w.facing) } as unknown as Game;
   const base = { place: 'x', game, visit, fight: r.fight, input: { move: { x: 0, y: 0 } }, clock: visit.city.clock, mmo: new Mmo(), haul, ground: { name: card.name }, soon: () => visit.keep() } as unknown as Base;
   const zone = await Open.begin(base, [{ id: 'one', async begin(o) { run = new Run(o, is); await run.begin(); return { tick: (dt) => { run.tick(dt); o.offers(run.offers()); }, end: () => run.end() }; } }]);
@@ -28,9 +28,9 @@ async function place(s: Shelf, option = 'hidden', over: readonly string[] = M9) 
   await go(0.3); return { visit, quests, run, zone, hero, go, by, talks, cues, step: () => quests.step(ID)?.id ?? null };
 }
 
-it('lies on the ledge, whole, and not in anybody\'s way before mission 9', async () => {
+it('lies on the ledge, whole, and not in anybody\'s way before level 8', async () => {
   for (const [k, p] of Object.entries(places)) { const { q, s } = toHollow(p); expect(s, k).toBeGreaterThan(-8); expect(s, k).toBeLessThan(1); expect(q, k).toBeGreaterThan(-3); expect(q, k).toBeLessThan(6); }
-  const early = await place(shelf(), 'hidden', M9.slice(0, 6)); expect(early.run.open).toBe(false); expect(early.run.mark).toBe(null); expect(early.run.cast.has('mr-chor')).toBe(false); early.zone.end();
+  const early = await place(shelf(), 'hidden', M9.slice(0, 6), 7); expect(early.run.open).toBe(false); expect(early.run.mark).toBe(null); expect(early.run.cast.has('mr-chor')).toBe(false); early.zone.end();
 }, 30000);
 
 for (const [option, talks] of [['hidden', ['barrel', 'chair']], ['told', ['barrel', 'chair', 'told']]] as const) it(`goes from the talk to the pay: ${option}`, async () => {

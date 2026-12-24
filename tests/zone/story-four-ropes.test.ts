@@ -13,9 +13,9 @@ import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
 
 const ID = 'four-ropes', STORE = story.places['rope-store']!, LEDGE = story.places['riggers-ledge']!, FLAT = story.places['ninth-floor-window']!, shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
-async function open(s: Shelf, option: string, over: readonly string[] = ['m13']) {
+async function open(s: Shelf, option: string, over: readonly string[] = [], level = 14) {
   const visit = new Visit(new City(s), s), { quests } = visit; for (const id of over) if (!quests.done(id)) quests.save.over.push({ id, how: 'done' });
-  const r = await ring({ level: 14 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], cues: string[] = []; haul.free = true; haul.joins(r.fight); let held = false;
+  const r = await ring({ level: 14 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = [], cues: string[] = []; haul.free = true; visit.earner.person.level = level; quests.rises(level); haul.joins(r.fight); let held = false;
   const talk = (id: string): Playing => ({ hands: 'none', tick: () => 'done', stop() { heard.push(id); if (id === `${ID}/ledge`) quests.heard({ [`${ID}.wing`]: option }); } });
   const game = { scene: new Scene(), hero: r.hero, fight: r.fight, camera: { aspect: 1.6 }, cam: { yaw: 0 }, extras: new Set(), light: {}, armed: true, line: null, talk, enter() {}, cue: (c: string) => cues.push(c), said: () => true, put(m: { at: object }) { Object.assign(r.hero.pos, m.at); }, sound() {}, hand: { isHeld: () => held } } as unknown as Game;
   const base = { place: 'x', game, visit, fight: r.fight, input: { move: { x: 0, y: 0 } }, clock: visit.city.clock, mmo: new Mmo(), haul, ground: { name: 'Somewhere' }, soon: () => visit.keep(), covered: async (work: () => Promise<void> | void) => { await work(); } } as unknown as Base; let run!: Run;
@@ -28,7 +28,7 @@ const page = (): void => { const el = (): object => ({ append() {}, setAttribute
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe('four ropes', () => {
-  it('is nobody\'s before mission 13', async () => { const one = await open(shelf(), 'down', []); one.stands(STORE); one.go(1); expect(one.run.mark).toBe(null); expect(one.press()).toBeUndefined(); one.end(); }, 60000);
+  it('is nobody\'s before level 14', async () => { const one = await open(shelf(), 'down', [], 13); one.stands(STORE); one.go(1); expect(one.run.mark).toBe(null); expect(one.press()).toBeUndefined(); one.end(); }, 60000);
   for (const option of ['down', 'fall'] as const) it(`goes from the store to the pay: ${option}`, async () => {
     const s = shelf(), one = await open(s, option); one.stands(STORE); one.go(.5); expect(one.run.mark).toMatchObject({ id: ID, kind: 'giver' }); expect(one.press()).toBe('Talk'); one.go(.5); expect(one.step()).toBe('climb'); expect(one.heard).toEqual([`${ID}/store`]); expect(one.run.cast.get('wing').st.mode).toBe('sit'); one.end();
     // up there, on another day: it begins by itself when he stands beside him
