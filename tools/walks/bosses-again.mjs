@@ -6,9 +6,9 @@ import { begins, whole } from './by-a-slow-hand.mjs';
 export const save = 'after-mission-6', as = { level: 20, coins: 900 }, opens = ['hanging-village', 'golden-carp', 'the-drains'], brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'], touch = true, size = UPRIGHT;
 
 /** s from the blow to the next fight, by the page's own time. Most of it is his way back and what the other says */ const SOON = 20;
-const his = (w, name) => w.p.evaluate((who) => { const g = window.one.game, f = g.fight.foes.find((x) => x.name === who), m = g.fight.fighter, p = g.hero.pos; return { time: g.fight.time, down: m.down || !m.alive, at: [p.x, p.y, p.z].map((v) => +v.toFixed(1)), zone: window.one.mmo?.zone, foe: f ? { awake: f.awake, blows: +f.kind.attacks.reduce((n, a) => n + (a.mul ?? 1), 0).toFixed(2), winds: +f.kind.attacks.reduce((n, a) => n + (a.wind ?? 0), 0).toFixed(2), hp: Math.round(f.maxHp), at: [f.pos.x, f.pos.z] } : null }; }, name);
-const loses = (name, id, stop, level, place = stop.split('/')[0]) => [id, 420, async (w) => {
-  for (let i = 0; i < 30 && await w.p.evaluate(() => !!window.one?.words?.talking); i++) { await w.key('KeyE', 60); await w.wait(700); } if (!(await w.arrives(stop))) return; await whole(w, level); await w.wait(1500);
+const his = (w, name) => w.p.evaluate((who) => { const g = window.one.game, f = g.fight.foes.find((x) => x.name === who), m = g.fight.fighter, p = g.hero.pos; return { time: g.fight.time, down: m.down || !m.alive, at: [p.x, p.y, p.z].map((v) => +v.toFixed(1)), zone: window.one.mmo?.zone, foe: f ? { awake: f.awake, blows: +(f.attacks ?? f.kind.attacks).reduce((n, a) => n + (a.mul ?? 1), 0).toFixed(2), winds: +(f.attacks ?? f.kind.attacks).reduce((n, a) => n + (a.wind ?? 0), 0).toFixed(2), hp: Math.round(f.maxHp), at: [f.pos.x, f.pos.z] } : null }; }, name);
+/** `url`: null when the page stands already. (Fung, who comes only after the ending: tools/walks/fung.mjs, 'twice beaten') */ export const loses = (name, id, stop, level, place = stop.split('/')[0], url = '?city=city&stories=all') => [id, 480, async (w) => {
+  /* (the last one is still after him, and in a fight nobody travels: the page anew) */ if (url && !(await w.open(url))) return; if (!(await w.arrives(stop))) return; await whole(w, level); await w.wait(1500);
   const e = eyes(w.p, (...x) => w.say('  ', ...x), { ...HANDS.fair, still: true }), marks = await w.p.evaluate(([a, b]) => [a, b].map((k) => { const m = window.one.game.marks[k]; return m ? { at: [m.at.x, m.at.y, m.at.z], facing: m.facing } : null; }), [`${place}/${id}-in`, `${place}/${id}`]), [way, spot] = marks; if (!w.check(`there is a way in to ${name}`, !!way && !!spot, JSON.stringify(marks))) return;
   await w.put(way.at, way.facing, 2500); const all = []; let fell = null;
   for (let i = 0; i <= 2; i++) {
@@ -21,7 +21,7 @@ const loses = (name, id, stop, level, place = stop.split('/')[0]) => [id, 420, a
 }];
 export default byFinger([
   ['opens', 90, async (w) => { await w.open(); }],
-  loses('Tsang', 'tsang', 'station-road/travel', 3), loses('Luk', 'luk', 'west-market/stop', 4), loses('Pui', 'pui', 'night-market/stop', 6), loses('Yiu', 'yiu', 'the-well/stop', 7), loses('Chow', 'chow', 'coffin-row/stop', 10), loses('The Stoker', 'stoker', 'foundry-homes/stop', 12, 'slag-heap'),
-  loses('Fok', 'fok', 'black-streets/stop', 14), loses('Szeto', 'szeto', 'sparrow-town/stop', 16), loses('Kwok', 'kwok', 'golden-carp/stop', 17), loses('Yeung', 'yeung', 'four-towers/stop', 18), loses('Tsui', 'tsui', 'goodnight-bridge/stop', 20), loses('Fung', 'fung', 'engine-row/stop', 20),
-  ['mak', 480, async (w) => { if (await w.open('?city=city&stories=all&from=m19')) await loses('Mak', 'mak', 'letter-walk/stop', 18, 'door-room')[2](w); }],
+  loses('Tsang', 'tsang', 'station-road/travel', 3), loses('Luk', 'luk', 'west-market/stop', 4), loses('Pui', 'pui', 'night-market/stop', 6), loses('Mrs Yiu', 'yiu', 'the-well/stop', 7), loses('Chow', 'chow', 'coffin-row/stop', 10), loses('The Stoker', 'stoker', 'foundry-homes/stop', 12, 'slag-heap'),
+  loses('Fok', 'fok', 'black-streets/stop', 14), loses('Szeto', 'szeto', 'sparrow-town/stop', 16), loses('Kwok', 'kwok', 'golden-carp/stop', 17), loses('Yeung', 'yeung', 'four-towers/stop', 18), loses('Tsui', 'tsui', 'goodnight-bridge/stop', 20),
+  ['mak', 480, async (w) => { if (await w.open('?city=city&stories=all&from=m19')) await loses('Mak', 'mak', 'letter-walk/stop', 18, 'door-room', null)[2](w); }],
 ]);
