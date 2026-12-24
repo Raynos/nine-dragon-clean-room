@@ -28,8 +28,8 @@ it('leads from the stair\'s foot over the slab to Lady Sung\'s street and down t
 }, 60_000);
 // (Kitchen Line's card named a gate to the Hanging Village, 83 m below it, and the arrow led there, 23 December 2026)
 it('leads to the nearest travel stop when nobody can walk to the goal, and says so', async () => {
-  const stair = CARDS.find((c) => c.id === 'last-stair')! as { open?: true }, a = spot('kitchen-line', 'from the tables'), stop = spot('kitchen-line', 'stop'); delete stair.open;
-  try { const there = await follows(a, spot('engine-row', 'stop'), stop); expect(gap(there.at, stop), JSON.stringify(there)).toBeLessThan(3.1); expect(there.names).toEqual(['a travel stop']); } finally { stair.open = true; }
+  /* (the stair and the lantern car: the only two ways up to it) */ const ways = CARDS.filter((c) => c.id === 'last-stair' || c.id === 'sky-cable') as { open?: true }[], a = spot('kitchen-line', 'from the tables'), stop = spot('kitchen-line', 'stop'); expect(ways.every((c) => c.open)).toBe(true); for (const c of ways) delete c.open;
+  try { const there = await follows(a, spot('engine-row', 'stop'), stop); expect(gap(there.at, stop), JSON.stringify(there)).toBeLessThan(3.1); expect(there.names).toEqual(['a travel stop']); } finally { for (const c of ways) c.open = true; }
 }, 60_000);
 // (at the foot of the stair from Coffin Row up to The Well he ran against the railing's end for 50 s: the arrow had already passed on to the corner behind it, 23 December 2026)
 it('leads him round a railing\'s end, where his body needs more room than the floors say', async () => {
