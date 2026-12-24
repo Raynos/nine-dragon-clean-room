@@ -10,7 +10,7 @@ import { Set4 } from '../../../look/hall/build';
 import { comesTo } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
 import { as } from '../../../zone/stories/as';
-import { Beats, type BeatPart, type Still, type Waits } from '../../../zone/stories/beats';
+import { Beats, type BeatPart, type Still, stillOf } from '../../../zone/stories/beats';
 import { Inside } from '../../../zone/stories/inside';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { finishes, ticks } from '../../../zone/stories/ticks';
@@ -89,7 +89,7 @@ function plays(t: Tools, it: Here): void {
 
 function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], row = (): Row => rowOf(beat());
-  const goes = (): void => { void (o.covered?.(() => { plays(t, it); }) ?? plays(t, it)); }, offer = { id: 'the gate', get at() { return waits(row()); }, reach: 2.4, get word() { return row().place === 'foundry' ? 'Go in to Master Lo' : 'Go on: The Gate'; }, press: goes }, still = (): Still | null => (it.beats?.playing as Partial<Waits> | undefined)?.still ?? null;
+  const goes = (): void => { void (o.covered?.(() => { plays(t, it); }) ?? plays(t, it)); }, offer = { id: 'the gate', get at() { return waits(row()); }, reach: 2.4, get word() { return row().place === 'foundry' ? 'Go in to Master Lo' : 'Go on: The Gate'; }, press: goes }, still = (): Still | null => stillOf(it.beats);
   return {
     says: () => { if (it.beats) return still()?.text ?? null; const b = row(); return b.place === 'hall' ? 'Go up the Foundry\u2019s street to Master Lo\u2019s small door' : b.place === 'foundry' ? 'Go back to Master Lo\u2019s small door, in the hall before the gate' : 'Go back to the hall before the Foundry\u2019s gate'; },
     count: () => still(),

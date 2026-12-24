@@ -15,6 +15,7 @@ import type { Lends } from '../../zone/city/lent';
 import { flat, shot } from '../m2/talks';
 import type { Doorway } from '../m3/where';
 import { CLIMB, FALL, FOOT, TOP, YARD } from './where';
+import { nearestOf, stillMen } from '../../zone/stories/beats';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 /** the water he walks through, in the door's metres: how far out, half as wide, and how high it falls from */
@@ -118,9 +119,9 @@ export class Nine {
 }
 /** Then the sun, and the whole valley */
 export const shaft: Beat = ({ game, tries }) => {
-  game.put('yard'); const nine = (gang = new Nine(game, tries)); let sun = 0;
+  game.put('yard'); const nine = (gang = new Nine(game, tries)), next = nearestOf(() => nine.up, () => game.hero.pos, (p) => YARD.from(p)); let sun = 0;
   return {
-    nine, get hands() { return sun > 0.8 ? 'none' as const : 'all' as const; }, tick(dt: number) { nine.tick(dt); if (nine.state === 'lost') return 'lost'; if (nine.state === 'won') sun += dt; return sun > NINE.sun ? 'done' : 'on'; },
+    nine, get still() { return stillMen(nine.up.length, NINE.who.length, 'Beat the guards at the pumps', 'Beat the last guard at the pumps'); }, get to() { return next(); }, get hands() { return sun > 0.8 ? 'none' as const : 'all' as const; }, tick(dt: number) { nine.tick(dt); if (nine.state === 'lost') return 'lost'; if (nine.state === 'won') sun += dt; return sun > NINE.sun ? 'done' : 'on'; },
     lens: () => { if (sun <= 0.8) return null; const k = (sun - 0.8) / (NINE.sun - 0.8), h = game.hero.pos; return shot(V(h.x + 1.2, h.y + 1.5, h.z + 2.2 + 0.4 * k), V(h.x - 0.4, h.y + 3.4 + 2.5 * k, h.z - 9), 58); }, stop() { nine.stop(); gang = null; },
   } as unknown as Playing;
 };

@@ -14,6 +14,7 @@ import { Crowd4, type Sits } from './crowd';
 import { Party } from './fights';
 import { FEI, FONG, YUN } from './folk';
 import { BOARDS, DOWN, HALL_DOOR, onBridge, OUT, SEATS, STAIR, TABLE } from './where';
+import { nearestOf, stillMen, type Waits } from '../../zone/stories/beats';
 
 const PI = Math.PI, BOARD: Paint = { scan: 'wood-planks', tint: [0.6, 0.48, 0.34], wet: 0.5, grime: 0.6 }, RUN = BOARDS.from - BOARDS.to, LONG = Math.hypot(RUN, BOARDS.high), LEAN = Math.atan2(BOARDS.high, RUN);
 /** three boards from the roof's floor up to the rail of its wall, and two blocks under them (the table's metres; drawn along +x, and turned) */
@@ -85,8 +86,8 @@ const on = (p: Vec): boolean => p.y < STAIR.head.y - 0.5 || (Math.hypot(p.x - ST
 export const stairs: Beat = ({ game, fresh }) => {
   const { hero } = game; if (fresh) game.put('ward'); queue(game);
   const party = new Party(game, HALL_DOOR), { head, foot } = STAIR; let came = false, trod = 0, done = false, t = 0, past = 0;
-  const playing: Goes = {
-    get to() { const p = hero.pos; return party.up.length ? null : /* (in at the gap of the ring's railing, and round on to the first step) */ !came || (p.y > head.y - 0.6 && p.z > 23.2) ? { ...STAIR.gap } : p.y > 1.2 ? { .../* (from landing to landing: seventeen flights) */ (FLIGHTS.find((f) => f.from.y < p.y - 0.45)?.from ?? foot) } : /* (round the noodle bar) */ p.z < -11.6 ? (p.x > 3.7 ? { x: 4.3, y: 0, z: -10.8 } : { x: 4.3, y: 0, z: -15 }) : game.marks.mid!.at; },
+  const next = nearestOf(() => party.up, () => hero.pos, (p) => HALL_DOOR.from(p)), playing: Goes & Pick<Waits, 'still'> = {
+    get still() { return came && !done ? stillMen(party.up.length, 4, 'Beat the guards on the ring', 'Beat the last guard on the ring') : null; }, get to() { const p = hero.pos; return party.up.length ? next() : /* (in at the gap of the ring's railing, and round on to the first step) */ !came || (p.y > head.y - 0.6 && p.z > 23.2) ? { ...STAIR.gap } : p.y > 1.2 ? { .../* (from landing to landing: seventeen flights) */ (FLIGHTS.find((f) => f.from.y < p.y - 0.45)?.from ?? foot) } : /* (round the noodle bar) */ p.z < -11.6 ? (p.x > 3.7 ? { x: 4.3, y: 0, z: -10.8 } : { x: 4.3, y: 0, z: -15 }) : game.marks.mid!.at; },
     tick(dt) {
       t += dt; if (game.fight.fighter.down || hero.dead) return 'lost'; const h = hero.pos;
       if (!came && h.y > head.y - 2 && (Math.hypot(h.x - head.x, h.z - head.z) < 8 || t > 40)) { came = true; for (const [i, k] of ['shield', 'baton', 'shield', 'baton'].entries()) { const a = -0.86 - 0.05 * i, r = 26 + 1.2 * (i % 2); party.comes(k, { x: Math.sin(a) * r, y: head.y, z: Math.cos(a) * r }, a + PI / 2, k === 'baton' ? CREW[i] : undefined); } }

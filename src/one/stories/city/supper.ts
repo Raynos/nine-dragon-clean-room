@@ -10,7 +10,7 @@ import { Set4 } from '../../../look/hall/build';
 import { comesTo } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
 import { as } from '../../../zone/stories/as';
-import { Beats, type BeatPart } from '../../../zone/stories/beats';
+import { Beats, type BeatPart, stillOf } from '../../../zone/stories/beats';
 import { Inside, type Lamp } from '../../../zone/stories/inside';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { finishes, ticks } from '../../../zone/stories/ticks';
@@ -107,7 +107,7 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, kept = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], row = (): Row => rowOf(kept()), goes = (): void => { void (o.covered?.(() => { plays(t, it); }) ?? plays(t, it)); };
   const offer = { id: 'supper', get at() { return waits(row()); }, reach: 2.6, get word() { const { id } = row(); return id === 'path' ? 'Out on to the path of planks' : id === 'supper' ? 'Go in to supper' : 'Go on: Supper'; }, press: goes };
   return {
-    says: () => (it.beats ? null : nth(row().id) >= nth('under') && row().in === 'path' ? 'Go back under the houses of the Hanging Village' : SAYS[row().in]),
+    count: () => stillOf(it.beats), says: () => (it.beats ? stillOf(it.beats)?.text ?? null : nth(row().id) >= nth('under') && row().in === 'path' ? 'Go back under the houses of the Hanging Village' : SAYS[row().in]),
     offers: () => (it.beats || row().id === 'square' ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : waits(row())),
     tick() {
       const { pos, dead } = o.game.hero, b = row(), near = far(pos, waits(b)) < MAKES; it.hall.tick(); it.door.visible = b.in === 'supper' && !it.hall.on; if (near) void makes(t, it, b.place); if (it.beats || !o.calm || dead) return;

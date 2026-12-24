@@ -15,8 +15,9 @@ import { PUBLIC } from '../m4/folk';
 import type { Doorway } from '../m3/where';
 import type { Goes } from '../plain';
 import { headed, Standing } from '../standing';
-import { Blades, type Breaks } from './blades';
+import { BLADES, Blades, type Breaks } from './blades';
 import { LEVEL } from './hall';
+import { nearestOf, stillMen, type Waits } from '../../zone/stories/beats';
 
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 export const SEATS = {
@@ -70,8 +71,8 @@ export const blades: Beat = ({ game, fresh, tries }) => {
     if (e.type === 'breaks') { const i = rules.things.indexOf(e.thing); game.show(e.thing.id === 'tank' ? 'tank' : `stall ${i + 1}`, 'broken'); game.sound('stall', e.thing.at); if (e.thing.id === 'tank') { folk.fish.st.contact = undefined; game.sound('water_runs', e.thing.at); } else folk.smash.wood(e.thing.at, { x: e.dx, z: e.dz }, e.thing.hx, e.thing.hz, 0, i === 5 ? 'fish' : i === 4 ? 'greens' : undefined); }
     if (e.type === 'leave') { end = 0; for (const s of folk.six) s.back = SEATS.back; }
   });
-  const playing: Goes = {
-    get hands() { return 'all' as const; }, get count() { return rules.state === 'on' ? `Down ${rules.downed} of 4` : null; }, get to() { return end < 0 ? null : V(SEATS.fong.x, 1.2, SEATS.fong.z - SEATS.talks); }, skip() { if (rules.state === 'on') for (const f of rules.up) fight.remove(f); },
+  const next = nearestOf(() => rules.up, () => game.hero.pos, (p) => marketIn.get(game)?.from(p) ?? p), playing: Goes & Pick<Waits, 'still'> = {
+    get hands() { return 'all' as const; }, get count() { return rules.state === 'on' ? `Down ${rules.downed} of 4` : null; }, get still() { return rules.state === 'on' ? stillMen(BLADES.fight - rules.downed, BLADES.fight, 'Beat the hired blades', 'Beat the last hired blade') : null; }, get to() { return end < 0 ? next() : V(SEATS.fong.x, 1.2, SEATS.fong.z - SEATS.talks); }, skip() { if (rules.state === 'on') for (const f of rules.up) fight.remove(f); },
     tick(dt) {
       if (end < 0) { rules.tick(dt); return rules.state === 'lost' ? 'lost' : 'on'; } end += dt;
       if (nod < 0 && end > 1.2 && flat(game.hero.pos, SEATS.fish) < 4) { nod = 0; folk.fish.st.contact = undefined; if (rules.whole('tank')) nods(game); }

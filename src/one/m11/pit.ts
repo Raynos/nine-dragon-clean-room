@@ -19,6 +19,7 @@ import { carried } from './flame';
 import { SERGEANT } from './people';
 import { among, queued, voice } from './queue';
 import { BATH, FANS, LID, RIVER, riverAir, V } from './river';
+import { nearestOf, stillMen } from '../../zone/stories/beats';
 
 export const PIT = { /** so many men, so many at him at once */ men: 14, most: 5, /** both hands under the hatch for so long (s) */ lifts: 2.5, near: 1.7, /** the top of the steps: whoever has no mask runs there */ out: V(5.2, 0, -14.5) } as const;
 const { hatch } = RIVER;
@@ -85,9 +86,9 @@ export const sealed: Beat = ({ game, fresh }) => {
   return among(game, 'sealed', { 'm11-sergeant': voice(s, 1.6) }, { first: 'm11-sergeant', lens: (l) => (l === 'pumps' ? shot(V(hero.pos.x - 0.7, 1.35, hero.pos.z - 2), V(hero.pos.x, 1.5, hero.pos.z), 42) : shot(V(1.5, -1.1, -18.6), V(0, -1.6, hatch.z + 0.3), 44)) });
 };
 export const pit: Beat = ({ game, fresh, tries }) => {
-  if (fresh || tries) game.put('rim'); pitted(game); hangs(game, true); sergeant(game).hide(true); const place = closedOf(game), { pit: P } = RIVER, f = new PitFight(game.fight, game.fight.fighter.level, place.door, place.ways(V(-RIVER.ledge, P.floor - 0.6, RIVER.back), V(RIVER.ledge, 1.6, P.z1 + 3))), b = bath(game), air = blows(game); b.fight = f; let open = false, t = 0;
+  if (fresh || tries) game.put('rim'); pitted(game); hangs(game, true); sergeant(game).hide(true); const place = closedOf(game), { pit: P } = RIVER, f = new PitFight(game.fight, game.fight.fighter.level, place.door, place.ways(V(-RIVER.ledge, P.floor - 0.6, RIVER.back), V(RIVER.ledge, 1.6, P.z1 + 3))), b = bath(game), air = blows(game); b.fight = f; let open = false, t = 0; const next = nearestOf(() => f.up, () => game.hero.pos, (p) => place.door.from(p));
   const playing: Playing = {
-    hands: 'all', get prompt() { return open ? null : f.prompt; }, get to() { return f.free ? hatch : null; }, get count() { return f.free ? null : `${f.left} left`; }, skip() { f.stop(); f.sent = PIT.men; open = true; air.starts(); t = 9; },
+    hands: 'all', get prompt() { return open ? null : f.prompt; }, get to() { return f.free ? hatch : next(); }, get still() { return stillMen(f.left, PIT.men, 'Beat the guards on the hatch', 'Beat the last guard on the hatch'); }, get count() { return f.free ? null : `${f.left} left`; }, skip() { f.stop(); f.sent = PIT.men; open = true; air.starts(); t = 9; },
     tick(dt) { if (open) return (t += dt) > 1.6 ? 'done' : 'on'; if (game.fight.fighter.down || !game.fight.fighter.alive) return 'lost'; if (f.tick(game.hand)) { open = true; air.starts(); game.sound('door', hatch); game.sound('flame_burst', hatch); } return 'on'; },
     draw() { if (!open) air.lifts(f.lifted * 0.5); }, stop() { f.stop(); b.fight = null; if (!open) air.lifts(0); },
   } as Playing;

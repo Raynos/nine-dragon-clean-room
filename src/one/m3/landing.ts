@@ -12,6 +12,7 @@ import { CHEST } from '../../look/terrace/stair';
 import { told, under } from './beats';
 import { beside, Folk } from './folk';
 import { Doorway } from './where';
+import { stillMen } from '../../zone/stories/beats';
 
 const PI = Math.PI, ease = (k: number): number => { const t = Math.min(1, Math.max(0, k)); return t * t * (3 - 2 * t); };
 /** the outer edge of the landing, between the two flights; it looks out over the gorge */
@@ -81,6 +82,7 @@ export const wardrobeFight = (city: Game): Beat => ({ game, fresh }) => {
   return under(city, {
     hands: 'all', /** the foot of the flight, then whoever of them stands nearest */
     get to() { const h = hero.pos, all = left().map((f) => LANDING.from(f.pos)), far = (p: Vec): number => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z), next = all.sort((a, b) => far(a) - far(b))[0]; return h.z > run + 0.6 && h.y < -2 ? { x: 0.7, y: 0.9 - rise, z: run } : next ? { ...next, y: next.y + 0.9 } : null; },
+    get still() { return stillMen(left().length, men.length, 'Beat the men on the stair', 'Beat the last man on the stair'); },
     tick(dt) {
       t += dt; brought.tick(city.cam.look); const h = hero.pos, near = (h.y > -1.9 && h.z < run) || cart.state !== 'up' || men.some((f) => f.hp < f.maxHp);
       if (near) awake += dt; men.forEach((f, i) => { if (!f.awake && awake > i * 0.9) f.wake(); });

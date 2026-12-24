@@ -2,12 +2,22 @@
 // brings it. Nobody else has his hands or the lens between two of them, and nothing is loaded. Whoever is beaten, or leaves, begins again at `at`.
 //
 //   const all = new Beats(parts, { at: 'five', on: (id) => kept(id), done: (step) => t.done() });   t.o.plays(all.playing, (how) => ...);
+import type { Vec } from '../../core/hook';
 import { mayFall } from '../../../pages/one/rules';
 import type { Playing } from '../../../pages/one/types';
 
 /** What a beat waits for besides the words of its step, for the goal line: `have` of `of` are done. A door that waits for men says so with it (Playing `still`), and its `to` leads to the next of them */
 export interface Still { readonly text: string; readonly have: number; readonly of: number }
 export type Waits = Playing & { readonly still: Still | null }
+/** `left` men of `of`: the goal's words for several and for the last one. Null: nobody is waited for */
+export const stillMen = (left: number, of: number, many: string, last: string): Still | null => (left > 0 ? { text: left > 1 ? many : last, have: of - left, of } : null);
+/** what the beat that is on waits for */
+export const stillOf = (b: { readonly playing: Playing } | null): Still | null => (b?.playing as Partial<Waits> | undefined)?.still ?? null;
+/** Where the nearest of them stands, for `to`; `local` when the beat tells its places in other metres than the city's. Whoever runs has a new place only every three metres, for the arrow asks for the way to each */
+export function nearestOf(up: () => readonly { readonly pos: Vec }[], from: () => Vec, local: (p: Vec) => Vec = (p) => p): () => Vec | null {
+  let aim: Vec | null = null; const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+  return () => { const h = from(); let best: Vec | null = null; for (const { pos } of up()) { const p = local(pos); if (!best || far(p, h) < far(best, h)) best = p; } if (!best) return (aim = null); if (!aim || far(aim, best) > 3) aim = { ...best }; return aim; };
+}
 export interface BeatPart { id: string; /** this step of the quest is done with it */ step?: string; /** come back to, it begins at that earlier one */ back?: string; /** nothing is to be seen until it is there: he is put to another place, or people are made */ dark?: true; /** `fresh`: he comes in here and not from the one before */ start(fresh: boolean): Playing | Promise<Playing> }
 export interface BeatsOf { /** the beat to begin with; left out or unknown: the first */ at?: string; on?(id: string): void; done?(step: string): void; /** he has fallen to his death, and is not beaten: that loses no beat, unless it says so itself (`fallLoses`) */ fell?(): boolean; /** he has walked away from it: it ends as if lost, and whoever plays it says how he comes back */ left?(): boolean }
 

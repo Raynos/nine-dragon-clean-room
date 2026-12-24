@@ -13,7 +13,7 @@ import { loaded } from '../../../look/terrace/stair';
 import { looksOf, piece } from '../../../look/things/all';
 import beatPart from '../../../zone/parts/beat';
 import { ticks } from '../../../zone/stories/ticks';
-import { Beats, type BeatPart } from '../../../zone/stories/beats';
+import { Beats, type BeatPart, stillOf } from '../../../zone/stories/beats';
 import { as } from '../../../zone/stories/as';
 import { Inside, type Lamp } from '../../../zone/stories/inside';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
@@ -103,7 +103,7 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], door = RED_DOOR.to(0, onTerrace(2.6) + 0.9, 2.6), foot = L.LANDING.to(L.WAITS.x, 0.9 - L.FLIGHT.rise, L.WAITS.z), low = (): boolean => { const b = beat(); return !b || UNDER.includes(b); }, where = (): Vec => (low() ? foot : door);
   const offer = { id: 'the door', get at() { return where(); }, reach: 3, get word() { return beat() ? 'Go on: The Door' : 'Talk to Yun'; }, press: () => goes(t, it) }; let stands = false;
   return {
-    says: () => (it.beats ? null : !beat() ? 'Find Yun on the stair under the red door' : low() ? 'Go back to the stair under the red door' : 'Go back to the red door'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : where()),
+    count: () => stillOf(it.beats), says: () => (it.beats ? stillOf(it.beats)?.text ?? null : !beat() ? 'Find Yun on the stair under the red door' : low() ? 'Go back to the stair under the red door' : 'Go back to the red door'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : where()),
     tick() { if (far(o.game.hero.pos) < MAKES) { void makes(it).then(() => { if (!stands && !it.beats && all.get(t) === it) { stands = true; waits(it, !!beat()); } }); } if (it.again && o.calm && !o.game.hero.dead) { it.again = false; goes(t, it); } it.room.tick(); },
   };
 }

@@ -15,6 +15,7 @@ import { shot, type Standing } from '../standing';
 import { BLADES, lets, looked, PALACE, room, type Cast } from './palace';
 import { card, laid, OVER, Phone, stool } from './table';
 import { stands } from './where';
+import { nearestOf, stillMen, type Waits } from '../../zone/stories/beats';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), PI = Math.PI, { table: T, bars: BARS, hx: WALL } = PALACE;
 export const DINING = {
@@ -73,7 +74,8 @@ export const dining: Beat = ({ game, tries }) => {
   const begins = (): void => { over?.goes(9); game.put('fight'); behind = new Behind(game, c); comes(); };
   if (tries) begins(); else { game.put('seat'); game.enter('dining-room'); }
   const rings = (dt: number): void => { const t = leans - BLADES.bars, P = DINING.phone, was = t - dt, g = c.guards[1]!, k = clamp(t / P.still, 0, 1), at = DINING.rings; if (t < 0) return; phone.group.visible = t < P.gone; phone.on = t < P.dark; phone.group.position.set(lerp(c.fei.pos.x - 0.4, at.x, 1 - (1 - k) ** 2), 0, lerp(c.fei.pos.z, at.z, 1 - (1 - k) ** 2)); phone.group.rotation.y = -PI / 2 + 5 * (1 - k) ** 2 + (t < P.dark && Math.floor(t * 2.5) % 2 ? 0.02 * Math.sin(t * 90) : 0); if (was < 0) { game.sound('scrape', at); g.goes(at.x + 0.3, at.z - 0.1, -PI / 2, 2.2); } if (t < P.dark && Math.floor(t / 0.8) !== Math.floor(was / 0.8)) game.sound('ward_phone', at); if (was < P.boot && t >= P.boot) game.sound('boots', at); if (was < P.bends && t >= P.bends) { g.st.mode = 'cower'; g.st.contact = { weight: 1, right: { x: at.x, y: 0.04, z: at.z, curl: 0.6 } }; } if (was < P.gone && t >= P.gone) { g.st.mode = 'move'; g.st.contact = undefined; } };
-  const playing: Playing = {
+  const next = nearestOf(() => men.filter((f) => f.alive && !f.gone), () => hero.pos, (p) => door.from(p)), playing: Playing & Pick<Waits, 'still'> & { readonly to: Vec | null } = {
+    get still() { return behind && !end ? stillMen(2 * BLADES.each - men.length + up(), 2 * BLADES.each, 'Beat the hired blades', 'Beat the last hired blade') : null; }, get to() { return behind ? next() : null; },
     get hands() { return first < OVER.all || end || (leans >= 0 && leans < leaned) ? 'none' as const : 'all' as const; }, get prompt() { return behind && !end ? found.prompt : null; }, skip() { if (first < OVER.all) first = OVER.all - 0.001; },
     // (his foot and the table; and the lens turns to the bars when nobody is left to strike at him)
     lens(): Lens | null { const k = game.camera.aspect; if (first < OVER.all) return shot(V(5.1, 1.15, -8.3), V(T.x + 0.1, 0.62, T.z), 46, k); if (leans < 0 || leans >= leaned) return null; return leans < BLADES.bars ? shot(V(3.4, 1.9, -7.4), V(8.3, 0.95, -10.5), 48, k) : shot(V(3.7, 0.62, -8.6), V(DINING.rings.x + 0.1, 0.12, DINING.rings.z), 40, k); },

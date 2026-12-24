@@ -30,6 +30,7 @@ import { among, voice } from './queue';
 import { as } from '../../zone/stories/as';
 import { RUNGS_THERE } from './rooms';
 import { V } from './river';
+import { stillMen } from '../../zone/stories/beats';
 
 const EAST = Math.PI / 2, /** s: so long one sees them come down the shaft */ WATCHES = 24;
 /** from where the lamp breakers come, and when; and how near he is when a dropper on her pipe or a slinger on his sees him (m) */
@@ -69,7 +70,7 @@ export const forks: Beat = ({ game, fresh, tries }) => {
   const his: Lit = { at: V(0, -99, 0), r: 5, lit: true }; let ears: Ears | null = null, hears: EarsView | null = null, over = false, still = 0, looks = tries ? 99 : -1; const sky = above(game), queue = behind(game); field.lamps.push(his); const up = (all: Foe[]): number => all.filter((f) => f.alive && !f.gone && !f.yielded).length;
   return {
     get hands() { return looks >= 0 && looks < LOOKS ? 'none' as const : 'all' as const; }, /** four hundred metres, and very small, going up, a lift full of people who wave */ lens: () => { if (looks < 0 || looks >= LOOKS) return null; const e = Math.min(1, looks / LOOKS); return shot(V(GRATING.x + 1.05 - 0.2 * e, TOP + 0.45, GRATING.z + 1.75 - 0.25 * e), V(GRATING.x - 0.45, TOP + 6, GRATING.z - 0.75), game.camera.aspect < 1 ? 70 : 66); },
-    get prompt() { return looks >= 0 && looks < LOOKS ? null : d.prompt; }, get count() { return dark.length && up(dark) ? `${up(dark)} left` : null; }, /** at the shaft already, and one of them is still behind him in the dark; or nobody has struck for a while: each waits for the other round a corner */ get to() { const f = hero.pos.x > 33 || still > 6 ? dark.find((m) => m.alive && !m.gone && !m.yielded) : null; return f ? door.from(f.pos) : null; }, skip() { if (looks >= 0 && looks < LOOKS) looks = LOOKS; else over = true; },
+    get prompt() { return looks >= 0 && looks < LOOKS ? null : d.prompt; }, get count() { return dark.length && up(dark) ? `${up(dark)} left` : null; }, get still() { return stillMen(up(dark), dark.length, 'Beat the men in the dark', 'Beat the last man in the dark'); }, /** at the shaft already, and one of them is still behind him in the dark; or nobody has struck for a while: each waits for the other round a corner */ get to() { const f = hero.pos.x > 33 || still > 6 ? dark.find((m) => m.alive && !m.gone && !m.yielded) : null; return f ? door.from(f.pos) : null; }, skip() { if (looks >= 0 && looks < LOOKS) looks = LOOKS; else over = true; },
     tick(dt) {
       d.tick(dt); const h = hero.pos, c = city.hero.pos; Object.assign(his.at, V(c.x, c.y + 1.2, c.z)); if (over) { game.put('head'); return 'done'; }
       for (const f of men) if (f.open && !f.awake && flat(f.pos, c) < THIEVES.sees) f.wake();

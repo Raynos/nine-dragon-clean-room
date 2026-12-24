@@ -13,7 +13,7 @@ import type { Lends } from '../../../zone/city/lent';
 import beatPart from '../../../zone/parts/beat';
 import { street } from '../../../zone/people';
 import { as } from '../../../zone/stories/as';
-import { Beats, type BeatPart } from '../../../zone/stories/beats';
+import { Beats, type BeatPart, stillOf } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { finishes, ticks } from '../../../zone/stories/ticks';
 import { AtDoor, Doorway } from '../../m3/where';
@@ -113,7 +113,7 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID];
   const offer = { id: 'nobody believes a screen', at: STEPS, reach: 2.4, get word() { return beat() ? 'Go on: Nobody Believes a Screen' : 'Walk out through the water'; }, press: () => { void o.covered?.(() => { plays(t, it); }); } };
   return {
-    says: () => (it.beats ? it.now?.todo?.text ?? null : 'Go to the front door of the First Station'), offers: () => (it.beats ? [] : [offer]),
+    count: () => stillOf(it.beats), says: () => (it.beats ? stillOf(it.beats)?.text ?? it.now?.todo?.text ?? null : 'Go to the front door of the First Station'), offers: () => (it.beats ? [] : [offer]),
     to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : STEPS),
     tick() { const { hero } = o.game; if (far(hero.pos, STEPS) < MAKES) void makes(t, it); it.studio.room.tick(); it.valves.room.tick(); if (it.again && o.calm && !hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } },
   };

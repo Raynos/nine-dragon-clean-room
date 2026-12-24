@@ -13,7 +13,7 @@ import { comesTo, lends } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
 import { street } from '../../../zone/people';
 import { as } from '../../../zone/stories/as';
-import { Beats, type BeatPart } from '../../../zone/stories/beats';
+import { Beats, type BeatPart, stillOf } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { ticks } from '../../../zone/stories/ticks';
 import { fights } from '../../m1/hall';
@@ -114,7 +114,7 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], at = (): Vec => ({ door: ROSE, train: ROSE, gate: ROSE, hall: DOOR, market: STAIR, main: DOOR, stage: DOOR, studio: DOOR, out: DOOR })[rowOf(beat()).in];
   const offer = { id: 'the last day', get at() { return at(); }, reach: 2.6, get word() { return beat() === undefined ? 'Talk to Fei' : 'Go on: The Last Day'; }, press: () => { void o.covered?.(() => { plays(t, it); }); } };
   return {
-    says: () => (it.beats ? null : ({ door: "Go to Kang's door, on Red Door's terrace", train: "Go to Kang's door, on Red Door's terrace", gate: "Go to Kang's door, on Red Door's terrace", hall: 'Go back to the hall behind the Night Market', main: 'Go back to the hall behind the Night Market', stage: 'Go back to the hall behind the Night Market', studio: 'Go back to the hall behind the Night Market', out: 'Go back to the hall behind the Night Market', market: 'Go to the Night Market' })[rowOf(beat()).in]), offers: () => (it.beats ? [] : [offer]),
+    count: () => stillOf(it.beats), says: () => (it.beats ? stillOf(it.beats)?.text ?? null : ({ door: "Go to Kang's door, on Red Door's terrace", train: "Go to Kang's door, on Red Door's terrace", gate: "Go to Kang's door, on Red Door's terrace", hall: 'Go back to the hall behind the Night Market', main: 'Go back to the hall behind the Night Market', stage: 'Go back to the hall behind the Night Market', studio: 'Go back to the hall behind the Night Market', out: 'Go back to the hall behind the Night Market', market: 'Go to the Night Market' })[rowOf(beat()).in]), offers: () => (it.beats ? [] : [offer]),
     to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()),
     tick() { it.hall.room.tick(); it.gate.room.tick(); it.main.room.tick(); it.stage.room.tick(); it.studio.room.tick(); lightsUp(t, it); if (far(o.game.hero.pos, at()) < MAKES) void (rowOf(beat()).in === 'door' ? it.rooms.readies() : makes(t, it)); if (it.again && !it.beats && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } },
   };

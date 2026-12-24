@@ -18,7 +18,7 @@ import { says } from '../cabin';
 import { flat, once } from '../m2/talks';
 import { RAIN_TALKS } from '../m4/folk';
 import { headed, shot as framed, Standing } from '../standing';
-import { Collectors } from './collectors';
+import { Collectors, COMERS } from './collectors';
 import { COMPANY, COMPANY_LIFT, Goes, rider } from './company';
 import { AT, bars, GATE as RULES, holdsHim, WindingGate } from './gate';
 import { inChest as keys, type At } from '../../foes/clips/key';
@@ -30,6 +30,7 @@ import { burns, bundle, AT as LIGHTS } from './candles';
 import { COMES, groundAt, STREET, WAY } from './place';
 import { FRAME, GATE, HANDLE, STEEL, TABLES } from './things';
 import { GATE_AT, RAIL_TURN, railFromGate } from './where';
+import { nearestOf, stillMen } from '../../zone/stories/beats';
 
 /** one turn of the handle, 0 to 3: his right hand goes round with it, his left lies on the wall */
 const turn = (t: number): At => { const a = (t / 3) * Math.PI * 2; return { t, hand: [-0.06 - Math.sin(a) * 0.24, -0.16 + Math.cos(a) * 0.26, 0.42], to: [0, 0.2, 1], trunk: [-6 - Math.sin(a) * 8, 6 - Math.cos(a) * 5, 14 - Math.cos(a) * 9, 0], hips: [-0.02 - Math.sin(a) * 0.03, 0.08 - Math.cos(a) * 0.04, 0.02], off: [0.3, 0.02, 0.4] }; };
@@ -102,7 +103,7 @@ const forty = (game: Game): 'wave' | 'home' => (game.chose('m7/forty') === 'home
 /** Down the last street, past the family, and through her collectors */
 export const stair: Beat = ({ game, fresh, tries }) => {
   if (tries) game.put('again'); else if (fresh) game.put('start'); dark(game, false); gateAt(game, 0); const { hero } = game, people = state(game).people; people?.shows('street'); if (!tries) people?.passes(forty(game)); let talk: Playing | null = null, stage: 'walks' | 'talks' | 'goes' | 'fights' | 'wins' = tries ? 'goes' : 'walks', t = 0, all: Collectors | null = null, last = 'm9-father', high = 0;
-  const { father, door } = STREET, said: (() => void)[] = [];
+  const { father, door } = STREET, said: (() => void)[] = [], next = nearestOf(() => all?.foes.filter((f) => f.alive && !f.gone && !f.yielded) ?? [], () => hero.pos, (p) => GATE_AT.from(p));
   const after = (): void => {
     // (what he told them is what they do: home, under the gate that is wound up for them, or to the tables and through her door)
     const home = game.chose('family') !== 'tables'; stage = 'goes'; t = 0;
@@ -110,7 +111,7 @@ export const stair: Beat = ({ game, fresh, tries }) => {
   };
   return {
     get hands() { return stage === 'talks' ? 'none' as const : stage === 'fights' ? 'all' as const : 'walk' as const; }, skip() { talk?.skip?.(); }, draw(dt, k) { talk?.draw?.(dt, k); },
-    /** to the father, to the collectors at the gate, and to her door when they lie there */ get to() { return stage === 'walks' ? V(father.x, 1.9, father.z) : stage === 'goes' ? V(-1.6, 1.6, 2.3) : stage === 'wins' ? V(door.x, 1.4, door.z) : null; },
+    /** to the father, to the collectors at the gate, and to her door when they lie there */ get to() { return stage === 'walks' ? V(father.x, 1.9, father.z) : stage === 'goes' ? V(-1.6, 1.6, 2.3) : stage === 'wins' ? V(door.x, 1.4, door.z) : stage === 'fights' ? next() : null; }, get still() { return stage === 'fights' && all ? stillMen(all.left, COMERS.length, 'Beat the collectors', 'Beat the last collector') : null; },
     use: () => (stage === 'walks' && flat(hero.pos, father) < 2.6 ? { at: V(father.x, 1.6, father.z), word: 'Talk', press() { stage = 'talks'; talk = game.talk('m9/family'); } } : null),
     tick(dt) {
       t += dt; const g = game.scene.getObjectByName(GATE); if (g) { const up = stage === 'goes' && high && !tries ? (t < 13 ? Math.min(high, t * 0.55) : Math.max(0, high - (t - 13) * 1.1)) : 0; if (Math.floor(up * 4) !== Math.floor(g.position.y * 4)) game.sound('clack', STREET.post); g.position.y = up; } bars(hero, false);

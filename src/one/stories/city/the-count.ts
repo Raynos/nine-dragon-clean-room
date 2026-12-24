@@ -7,7 +7,7 @@ import type { Closed } from '../../../drains/closed';
 import beatPart from '../../../zone/parts/beat';
 import { comesTo } from '../../../zone/city/now';
 import { as } from '../../../zone/stories/as';
-import { Beats, type BeatPart } from '../../../zone/stories/beats';
+import { Beats, type BeatPart, stillOf } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { finishes, ticks } from '../../../zone/stories/ticks';
 import { M11, type M11Beat } from '../../m11/beats';
@@ -65,7 +65,7 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID];
   const offer = { id: 'the count', get at() { return behind(o.game.hero.pos) ? BEHIND : GATE.at; }, reach: 2.4, get word() { return beat() !== undefined ? 'Go on: The Count' : behind(o.game.hero.pos) ? 'On into the dark' : 'Go in under the gate'; }, press: () => { void o.covered?.(() => { plays(t, it); }); } };
   return {
-    says: () => (it.beats ? null : beat() === undefined && behind(o.game.hero.pos) ? 'Go on along the tunnel, into the dark' : beat() === undefined ? 'Go in under the gate, at the end of the Foundry\u2019s hall' : 'Go back in under the Foundry\u2019s gate'),
+    count: () => stillOf(it.beats), says: () => (it.beats ? stillOf(it.beats)?.text ?? null : beat() === undefined && behind(o.game.hero.pos) ? 'Go on along the tunnel, into the dark' : beat() === undefined ? 'Go in under the gate, at the end of the Foundry\u2019s hall' : 'Go back in under the Foundry\u2019s gate'),
     offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : behind(o.game.hero.pos) ? BEHIND : GATE.at),
     tick() {
       const { pos, dead } = o.game.hero; if (far(pos, GATE.at) < MAKES) void makes(it); for (const { room } of [it.road, it.drains]) room.tick();

@@ -15,7 +15,7 @@ import { door as leaf, DOORWAY } from '../../../look/terrace/leaves';
 import beatPart from '../../../zone/parts/beat';
 import { comesTo } from '../../../zone/city/now';
 import { as } from '../../../zone/stories/as';
-import { Beats, type BeatPart } from '../../../zone/stories/beats';
+import { Beats, type BeatPart, stillOf } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { AtDoor } from '../../m3/where';
 import { finishes, ticks } from '../../../zone/stories/ticks';
@@ -112,7 +112,7 @@ function act(t: Tools): Act {
   const where = (): Vec => { switch (place()) { case 'roof': return TALK; case 'ring': return HEAD; case 'hall': return FOOT; default: return STEPS; } };
   const offer = { id: 'the show', get at() { return where(); }, reach: 2.4, get word() { return !beat() ? 'Sit down with them' : beat() === NIGHT ? 'Knock' : 'Go on: The Show'; }, press: () => { void o.covered?.(() => { plays(t, it); }); } };
   return {
-    says: () => (it.beats ? null : !beat() ? 'Go up to the table on the roof beside the theatre' : beat() === NIGHT ? 'Go home, and knock at the red door' : place() === 'roof' ? 'Go back to the table on the roof beside the theatre' : place() === 'ring' ? 'Go back to the head of the market’s stair' : place() === 'hall' ? 'Go back down into the flooded hall' : 'Go back to the red door'),
+    count: () => stillOf(it.beats), says: () => (it.beats ? stillOf(it.beats)?.text ?? null : !beat() ? 'Go up to the table on the roof beside the theatre' : beat() === NIGHT ? 'Go home, and knock at the red door' : place() === 'roof' ? 'Go back to the table on the roof beside the theatre' : place() === 'ring' ? 'Go back to the head of the market’s stair' : place() === 'hall' ? 'Go back down into the flooded hall' : 'Go back to the red door'),
     offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : where()),
     tick() {
       const { hero } = o.game, w = place(), near = far(hero.pos, where()) < MAKES; if (near) void makes(t, it); const day = !rowOf(beat()).night;
