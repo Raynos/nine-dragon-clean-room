@@ -1,5 +1,5 @@
 # Where does one railing end and the next one begin, over a drop of more than 6 m, so that he walks or dodges out between them (tests/zone/rails-hold.test.ts with GAPS=1)?
-# On this machine: node tools/zone/rails.mjs --gaps <id>,<id>. All open districts take more than an hour there, and some ten minutes here, in eight parts. The lists are in each part's log.
+# Or, with `what` drawn: where is a railing only drawn, and nothing solid stands there? On this machine: node tools/zone/rails.mjs --gaps <id>,<id>, or --drawn. All open districts take more than an hour there, and some ten minutes here, in eight parts. The lists are in each part's log.
 name: Gaps
 
 on:
@@ -8,6 +8,12 @@ on:
       only:
         description: Districts, with commas between them. Empty means all that are open
         default: ''
+
+      what:
+        description: gaps, or drawn
+        type: choice
+        options: [gaps, drawn]
+        default: gaps
 
 permissions:
   contents: read
@@ -37,12 +43,13 @@ jobs:
       - env:
           ASKED: ${{ inputs.only }}
           PART: ${{ matrix.part }}
+          WHAT: ${{ inputs.what }}
           # (the pieces of twenty districts are more than a run may hold by itself)
           NODE_OPTIONS: --max-old-space-size=12000
         run: |
           set -o pipefail
           IDS=${ASKED:-$(grep -lE "^ *open: true|[{,] open: true" src/districts/*/card.ts | cut -d/ -f3 | paste -sd, -)}
           MINE=$(echo "$IDS" | tr ',' '\n' | awk -v p="$PART" 'NR % 8 == p' | paste -sd, -); [ -n "$MINE" ] || exit 0
-          node tools/zone/rails.mjs --gaps "$MINE" | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^GAP|FAIL|rror|Tests|FATAL"
+          node tools/zone/rails.mjs "--$WHAT" "$MINE" | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^GAP|^DRAWN|^SEENONLY|^BODIES|FAIL|rror|Tests|FATAL"
           # (each district that was asked has to have answered)
           echo "asked: $MINE"
