@@ -71,7 +71,7 @@ const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), pick 
 
 /** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
 const SOFT = { word: 'Too light', line: 'Bright iron is soft. One heavy blow folds it.' }, DULL = { word: 'Rings', line: 'Dull iron turns every cut. Wait for the next bright blade, then strike it hard.' };
-const BLACK = { word: 'Blocked', line: 'The black blade stops yours. Turn it aside, then take it from her with a heavy blow.' }, WALL = { word: 'Blocked', line: 'Hold a heavy blow, take one small cut, and go through her guard.' };
+const BLACK = { word: 'Blocked', line: 'The black blade stops yours. Turn it aside, then take it with a heavy blow.' }, WALL = { word: 'Blocked', line: 'Hold a heavy blow, take one small cut, and go through her guard.' };
 export class LoMind implements Mind {
   /** `heat`: 1 out of the fire, 0 cold. `sag`: how far the blade hangs and whips; none when it is hard */
   readonly look: Shown & { heat: number; sag: number; iron: Iron } = { stance: 'lo_holds', k: 0, heat: 1, sag: 1, iron: 'soft' };
