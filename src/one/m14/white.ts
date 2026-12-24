@@ -30,7 +30,7 @@ export const MARKS: Readonly<Record<string, Mark>> = { start: mark(0, 3.7), ligh
 /** what stands still in it; what gives light goes with the machine, for both hang on one lever */
 export function still(s: Set4): void {
   const { shape } = s, { hx, hz, high, table: t, lies } = WHITE;
-  s.floor(-hx, hx, 0, -hz, hz, { ...TILE, tint: [0.62, 0.68, 0.66], wet: 0.75, grime: 0.6 }); shape.box([-hx, high, -hz], [hx, high + 0.2, hz], P.plaster);
+  s.floor(-hx, hx, 0, -hz, hz, { ...TILE, tint: [0.62, 0.68, 0.66], wet: 0.75, grime: 0.6 }); /* (solid too: on a phone the lens went up through it) */ s.box(-hx - 0.3, hx + 0.3, high, high + 0.2, -hz - 0.3, hz + 0.3, P.plaster, { clear: true });
   // walls in two bands, jade as high as a hand leaves marks, white over it, and a line of dark tiles between
   const wall = (x0: number, x1: number, z0: number, z1: number): void => { s.box(x0, x1, 0, 1.35, z0, z1, JADE); s.box(x0, x1, 1.35, 1.41, z0, z1, { ...JADE, tint: [0.1, 0.2, 0.17] }); s.box(x0, x1, 1.41, high, z0, z1, TILE); };
   wall(-hx - 0.3, -hx, -hz - 0.3, hz + 0.3); wall(hx, hx + 0.3, -hz - 0.3, hz + 0.3); wall(-hx, hx, -hz - 0.3, -hz); wall(-hx, -0.95, hz, hz + 0.3); wall(0.95, hx, hz, hz + 0.3);

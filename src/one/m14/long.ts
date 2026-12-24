@@ -75,7 +75,7 @@ export function still(s: Set4): BoxCol[] {
   for (let i = 0; i < BEND.many; i++) {
     const n = s.solids.length, wide = (R + e1) * k, in_ = (R + hx) * k;
     shape.at([0, 0, 0], yawOf(i) / RAD, () => {
-      lies(-hx, e0, 0, FLOOR, true); lies(e0, e1, 0, LEDGE, true); lies(-hx, hx, H, P.plaster, false); s.box(R - hx - 0.3, R + e1, -0.5, 0, -wide, wide, LEDGE, { tone: 'floor', unseen: true, clear: true }); shape.box([R - hx - 0.3, H + 0.02, -in_], [R + e0, H + 0.4, in_], P.plaster);
+      lies(-hx, e0, 0, FLOOR, true); lies(e0, e1, 0, LEDGE, true); lies(-hx, hx, H, P.plaster, false); s.box(R - hx - 0.3, R + e1, -0.5, 0, -wide, wide, LEDGE, { tone: 'floor', unseen: true, clear: true }); s.box(R - hx - 0.3, R + e0, H + 0.02, H + 0.4, -in_, in_, P.plaster, { clear: true });
       wall(-hx - 0.3, -hx, -(R - hx) * k, (R - hx) * k); const edges = [-(R + e0) * k, -aside - half, -aside + half, aside - half, aside + half, (R + e0) * k]; for (let j = 0; j < edges.length; j += 2) wall(hx, e0, edges[j]!, edges[j + 1]!);
       for (const z of [-aside, aside]) {
         s.box(R + hx, R + e0, 2.6, H, z - half, z + half, TILE); shape.box([R + hx - 0.02, 2.56, z - half], [R + e0 + 0.02, 2.64, z + half], CREAM);
