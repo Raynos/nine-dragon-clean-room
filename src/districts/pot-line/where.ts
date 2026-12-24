@@ -26,3 +26,4 @@ export const COLD: readonly (readonly [x: number, z: number, size: number, hot: 
 /** along the rails, on the tower's side, to the heap; and through the lane behind the houses */
 export const WAY: readonly XZ[] = [FOOT, round(-48, 43.4), ...[-42, -36, -30, -24, -18, -12, -6, 0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 58].map((d) => round(d, 39.1))];
 export const LANE: readonly XZ[] = [[-147.4, 80], [-139.4, 80], [-107, 79.9], [-101.4, 80.2], [-98.2, 82], [-97.7, 86.4], FOOT];
+/** where the last car is now (train.ts moves it): quiet ground that goes along, so the crew lets whoever rides by */ export const RIDES = { x: round(LAST, RAILS.r)[0], y: Y, z: round(LAST, RAILS.r)[1] };

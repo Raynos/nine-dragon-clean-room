@@ -6,7 +6,7 @@ import type { BoxCol, Physics } from '../../core/physics';
 import { Ride, drawn } from '../../core/rides';
 import { Shape, type Lamp, type Paint, type V3 } from '../../look/parts/shape';
 import { FIRE, IRON, luck, OCHRE, RUST, WOOD } from './made';
-import { CAR, CHEST, HALF, RAILS, round, STOPS, TOWER, Y } from './where';
+import { CAR, CHEST, HALF, RAILS, RIDES, round, STOPS, TOWER, Y } from './where';
 
 const { hx: W, hz: L, floor: F, pitch, many, pace } = CAR, PER = 180 / Math.PI / RAILS.r, BLACK: Paint = { scan: 'metal-flaking', tint: [.24, .2, .19], wet: .5, grime: .8 }, HOT: Paint = { scan: 'plain', tint: [1, .5, .14], glow: .95 }, SKIN: Paint = { scan: 'plain', tint: [.9, .16, .03], glow: .4 }, CRUST: Paint = { scan: 'concrete-dark', tint: [.7, .4, .3], grime: .8 };
 const WHERE = (deg: number): { x: number; y: number; z: number } => { const [x, z] = round(deg, RAILS.r); return { x, y: Y + F, z }; };
@@ -65,7 +65,7 @@ export function train(): { lamp: Lamp; movers: { shape: Shape; at(s: number, m: 
       const waits = (): boolean => { if (own.to === null) return false; const deg = middle(), way = own.to === 1 ? 1 : -1; return (own.aboard === null && blocked(deg, way, hero.pos)) || fight.foes.some((f) => f.alive && blocked(deg, way, f.pos)); };
       const own: Ride = make(phys, hero.pos.z > TOWER.z ? 1 : 0, () => (waits() ? 0 : pace)); ride = own; game.rides.rides.push(own); let went = false;
       return {
-        tick() { const goes = own.at === null, p = at(0); if (goes !== went && Math.hypot(hero.pos.x - p.x, hero.pos.z - p.z) < 40) game.sound(goes ? 'bell' : 'land_heavy', p); went = goes; },
+        tick() { const goes = own.at === null, p = at(0), { x, z } = own.cars[many - 1]!.pose; RIDES.x = x; RIDES.z = z; if (goes !== went && Math.hypot(hero.pos.x - p.x, hero.pos.z - p.z) < 40) game.sound(goes ? 'bell' : 'land_heavy', p); went = goes; },
         stop() { game.rides.rides.splice(game.rides.rides.indexOf(own), 1); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; },
       };
     },
