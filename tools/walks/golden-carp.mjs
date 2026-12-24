@@ -3,8 +3,6 @@
 // staff's food; Kwok, up to three goes at him with the slow hand of by-a-slow-hand.mjs; and the page opened again inside.
 import { bout, whole } from './by-a-slow-hand.mjs';
 export const save = 'after-mission-6', as = { level: 17, coins: 300 }, opens = ['hanging-village', 'golden-carp'], brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'];
-// (he waits, as agreed in tools/zone/bar.mjs: this walk alone lets him in)
-export const sets = [['src/zone/open/kwok.ts', 'closed: true, ', '']];
 const O = [-150, 372, -108], at = (x, y, z) => [O[0] + x, O[1] + y + .05, O[2] + z], UP = 6.9, ROOF = 11.9, DOWN = -5.6;
 const here = (w) => w.p.evaluate(([a, b, c]) => { const { x, y, z } = window.one.game.hero.pos; return { x: +(x - a).toFixed(2), y: +(y - b).toFixed(2), z: +(z - c).toFixed(2) }; }, O);
 /** in the house's own metres: [x, z, y] */
