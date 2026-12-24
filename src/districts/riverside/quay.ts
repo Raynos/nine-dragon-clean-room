@@ -12,10 +12,11 @@ import { BANK, HOMES, NORTH, SHOPS, SOUTH, STREET, arcade, by, over } from './wh
 
 /** where the shops' houses begin and end, from south to north, and what they sell: the ends of the city's own bays */
 const HOUSES: readonly (readonly [z0: number, z1: number, sells: Front['sells']])[] = [[-73, -78.4, ['fish']], [-78.7, -85, ['tea']], [-85.3, -91.6, ['hardware', 'fish']], [-91.9, -98, ['noodles']], [-100.6, -109, ['fish', 'herbs']], [-109.3, -117.4, ['hardware', 'tea']], [-117.8, -125.6, ['fish', 'fruit']]];
+/** the houses one can go into (indoors.ts): which, and m from its southern end to the middle of the door */ const DOORS: Readonly<Record<number, number>> = { 1: 4.4, 2: 5.2, 3: 1.2, 5: 6.9, 6: 1.2 };
 const WALK = 0.03, line = (z: number): WayPoint => { const [x, y] = arcade(z, -0.1); return { at: [x, STREET, y], free: 3, over: 5.1 }; };
 export const PLAN: StreetPlan = {
   id: 'riverside-quay', seed: 1009, bare: true, way: [SOUTH - 1.5, -82, -88.5, -95, -105, -113.4, NORTH + 1].map(line), yard: 14,
-  fronts: HOUSES.map(([a, b, sells], i): Front => ({ id: `quay ${i}`, left: arcade(a, SHOPS), right: arcade(b, SHOPS), foot: [STREET, STREET], top: STREET + 5.1, deep: 5.8, doors: [], lid: false, corner: true, sells })),
+  fronts: HOUSES.map(([a, b, sells], i): Front => ({ id: `quay ${i}`, left: arcade(a, SHOPS), right: arcade(b, SHOPS), foot: [STREET, STREET], top: STREET + 5.1, deep: 5.8, doors: DOORS[i] === undefined ? [] : [{ id: `quay ${i} door`, at: DOORS[i], y: STREET + WALK, wide: 1.2, high: 2.5, open: false }], lid: false, corner: true, sells })),
 };
 const SLABS: Paint = { scan: 'paving-granite', tint: [1.85, 1.36, 0.98], wet: 0.8, grime: 0.6 }, JOINT: Paint = { scan: 'plain', tint: [0.012, 0.01, 0.009], wet: 0.5 };
 /** from the shops to the bank, in worn brown stones of 0.9 by 0.7 m, each a little other than the next, over the dark earth of their joints: a hair over the bare ground */
