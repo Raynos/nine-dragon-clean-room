@@ -23,3 +23,8 @@ it('whoever ends a step for a word ends it only where he would press it', () => 
 function plays(body: (k: number) => number, most: number): number | null { const turns = rounds(); let clock = 0; for (let k = 0; k < most; k++) { if (turns.round(clock)) return k; if (turns.n) clock += 100; turns.begins(clock); clock += body(k); } return null; }
 it('a circle is noticed after fifty rounds, although the loop itself waits a little in each', () => { expect(plays(() => 0, 1000)).toBe(MOST); });
 it('and whoever waits now and then goes round in none', () => { expect(plays((k) => (k % 10 ? 0 : 50), 1000)).toBeNull(); expect(plays(() => 16, 1000)).toBeNull(); expect(plays((k) => (k < 100 ? 16 : 0), 1000)).toBe(100 + MOST); });
+it('from a ledge, with somebody after him, he climbs up twice and then lets go; a new place or a while later begins anew', async () => {
+  interface Ledge extends At { t: number; n: number; up: boolean } const { offLedge } = (await import('../../tools/chain/rounds.mjs' as string)) as { offLedge(last: Ledge | null, s: At, now: number): Ledge };
+  let last: Ledge | null = null; const ups: boolean[] = []; for (let k = 0; k < 6; k++) { last = offLedge(last, corner, k * 1000); ups.push(last.up); } expect(ups).toEqual([true, true, false, true, true, false]);
+  expect(offLedge(last, far, 6000)).toMatchObject({ n: 0, up: true }); expect(offLedge(last, corner, 60_000)).toMatchObject({ n: 0, up: true });
+});

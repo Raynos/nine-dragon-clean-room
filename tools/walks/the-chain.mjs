@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { BUILT, HANDS_OF, usual } from '../chain/missions.mjs';
-import { presses, REACH, rounds } from '../chain/rounds.mjs';
+import { offLedge, presses, REACH, rounds } from '../chain/rounds.mjs';
 import { counts } from '../chain/tumbles.mjs';
 
 const ID = process.env.MISSION ?? process.argv.find((x) => /^m\d+$/.test(x)) ?? 'm1', LEFT = join(import.meta.dirname, '../saves/left.json'), had = existsSync(LEFT) ? JSON.parse(readFileSync(LEFT, 'utf8')) : null, { HANDS_DIR, LEAVES, SLOW, WAY } = process.env;
@@ -110,7 +110,7 @@ const plays = [ID, 3000, async (w) => {
   const rings = clock(w); try { await played(w); } finally { rings(); }
 }];
 async function played(w) {
-  const [at, name] = await handsIn(w); await w.p.evaluate(counts); let hung = null, health = 100, played = 0, fell = 0, him = false, was = null, still = Date.now(), log = 0, falls = 0, drops = 0, tumbled = 0, caught = 0, looked = 0, waits = 0, waited = -1e9, downs = false, knows = 0, dropped = 0, rose = 0, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1, foes = 0, hint = null, through = { k: '', n: 0 }, freed = 0, nears = 0, leaves = 0, hands = null; const trail = [], looks = [], begun = Date.now(), turns = rounds();
+  const [at, name] = await handsIn(w); await w.p.evaluate(counts); let hung = null, ledge = null, health = 100, played = 0, fell = 0, him = false, was = null, still = Date.now(), log = 0, falls = 0, drops = 0, tumbled = 0, caught = 0, looked = 0, waits = 0, waited = -1e9, downs = false, knows = 0, dropped = 0, rose = 0, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1, foes = 0, hint = null, through = { k: '', n: 0 }, freed = 0, nears = 0, leaves = 0, hands = null; const trail = [], looks = [], begun = Date.now(), turns = rounds();
   const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
   const news = () => { still = Date.now(); };
   /* (to and fro over one corner is no headway: in mission 8 he did it for 2,300 s and nothing said so. A place counts as new until he has come to it four times within two minutes. 24 December 2026) */ const seen = new Map(), fresh = (q) => { const k = [q.x, q.y, q.z].map((v) => Math.round(v / 3)).join(), t = Date.now(), all = (seen.get(k) ?? []).filter((x) => t - x < 120_000); all.push(t); seen.set(k, all); return all.length < 4; };
@@ -138,6 +138,7 @@ async function played(w) {
     off = 0; await stops(); if (s.veiled || s.down || s.black) { await w.wait(500); continue; }
     if (s.asks) { await w.key('Digit1', 1800); await w.wait(500); continue; } if (s.talks) { await w.key('Enter'); await w.wait(700); news(); continue; }
     /* (his last fight went on for a minute and hardly a blow of his landed: he walks on for a while, as anybody does. The net man on Goodnight Bridge took 1,102 from him in mission 20 while he stood in one spot and hit nothing. 24 December 2026) */
+    if (s.st === 'hang' && s.after && s.fights) { await w.e.free(); ledge = offLedge(ledge, s, Date.now()); await w.key(ledge.up ? 'Space' : 'ShiftLeft'); await w.wait(900); w.say(`   he hangs by his hands at ${text(s)}, with somebody after him: he ${ledge.up ? 'climbs up' : 'lets go'}, and is ${text(await reads(w, IS, ID))}`); continue; }
     if (s.after && s.fights && Date.now() > leaves) { const r = await w.e.fight(60, () => false); w.say(`   a fight: ${JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, low: r.low, max: r.max, by: r.by })}`); if (!r.won) { const them = await reads(w, () => window.one.game.fight.foes.filter((x) => x.alive && x.awake && !x.yielded && !x.gone).map((x) => ({ name: x.name ?? x.kind, st: x.st, hp: Math.round(x.hp), at: [x.pos.x, x.pos.y, x.pos.z].map((v) => +v.toFixed(1)) })).slice(0, 5)); w.say(`   NOT WON: he stands at ${text(s)}, and they: ${JSON.stringify(them)}`); if (!r.down && r.blows < 6) leaves = Date.now() + 12_000; } if (r.blows) news(); health = 0; moved = Date.now(); /* (who fights doesn't hang) */ continue; }
     if (!s.goal) { await w.wait(500); continue; } if (s.area !== been) { been = s.area; w.say(`   he comes to ${been || 'nowhere'}: ${s.goal.long ?? '?'} m on foot by ${s.goal.by || 'here'}`); }
     const { to, by } = s.goal;

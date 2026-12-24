@@ -12,6 +12,11 @@ export function presses(s, near = REACH) {
   if (STANDS[word] && !STANDS[word].test(goal.says ?? '')) return null;
   return flat(s, goal.at) < REACH || ON.test(word) ? word : null;
 }
+/** He hangs by his hands while somebody is after him: up, and once more, and the third time in one place he lets go. `last`: what this said before, or null. (In mission 15 he struck at the air from a ledge for forty minutes, a man with 13 health 2 m above him, 24 December 2026) */
+export function offLedge(last, s, now) {
+  const n = last && Math.hypot(last.x - s.x, last.y - s.y, last.z - s.z) < 2 && now - last.t < 15_000 ? last.n + 1 : 0;
+  return { x: s.x, y: s.y, z: s.z, t: now, n, up: n % 3 < 2 };
+}
 /** so many rounds one after the other in which he waited for nothing: then he goes round in a circle */ export const MOST = 50;
 /** Counts them. `clock`: the walk's own time at the head of a round, compared with that at the beginning of the one before (`begins`, told after whatever the counter's owner waits himself:
  *  otherwise his own wait would hide the circle); true: it is one */
