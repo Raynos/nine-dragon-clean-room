@@ -14,7 +14,8 @@ import { create, type Hero } from '../../src/hero/hero';
 
 const made = (r: GangRole): Hero => create(r.params, r.seed, 'npc', { outfit: r.outfit });
 const lens = (away: number) => ({ isPerspectiveCamera: true, fov: 60, matrixWorld: { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, away, 1] } });
-const drawn = (b: Hero, away: number): number => (b.meshes as Mesh[]).reduce((n, m) => { (m.onBeforeRender as (...a: unknown[]) => void)(null, null, lens(away)); return n + Math.min(m.geometry.index!.count, m.geometry.drawRange.count) / 3; }, 0);
+/** (what it counts of the renderer: src/hero/sight.ts) */ const RENDERER = { info: { render: { drawCalls: 0 } } };
+const drawn = (b: Hero, away: number): number => (b.meshes as Mesh[]).reduce((n, m) => { (m.onBeforeRender as (...a: unknown[]) => void)(RENDERER, null, lens(away)); return n + Math.min(m.geometry.index!.count, m.geometry.drawRange.count) / 3; }, 0);
 
 describe('what a man in a fight costs', () => {
   it('a guard: 22,500 triangles close by, 15,000 from 12 m on', () => {
