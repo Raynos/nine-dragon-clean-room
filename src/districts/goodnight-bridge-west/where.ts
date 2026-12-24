@@ -22,11 +22,20 @@ export const STAIR = { n: 35, tread: .28, head: -179.2, turn: -189, end: -191.4,
 /** the landing at its head: z from the deck's northern corner on */ export const HEAD = { x0: STAIR.head, x1: FROM, z0: MID - 10, z1: -60.6 } as const;
 /** the height of tread i (0 is the first below its landing) of the upper or the lower flight, and its x from, to */
 export const step = (low: boolean, i: number): { y: number; x0: number; x1: number } => { const { n, tread, head, turn, half } = STAIR, top = low ? half : DECK, foot = low ? LEDGE : half, x = low ? turn + i * tread : head - (i + 1) * tread; return { y: top - (top - foot) * (i + 1) / (n + 1), x0: x, x1: x + tread }; };
+/** The hanging bridge to the village's second row: a level floor of boards round that row's last house (x, z of its corners), and from there the span to the landing at the stair's head,
+ *  its middle line from `a` to `b`, half its width, and how far it hangs through */
+export const ROW = 339.69, TERRACE = { x0: -180.6, x1: -177.15, z0: -88.62, z1: -85.4 } as const;
+export const SPAN = { a: [-179.1, ROW, TERRACE.z1], b: [-178.1, DECK, MID - 10], half: .95, sag: .25 } as const;
+/** a point of it: t from 0 at the village to 1 at the deck, `side` metres to the east, `up` over its boards */
+export const onSpan = (t: number, side = 0, up = 0): V3 => { const { a, b, sag } = SPAN; return [a[0] + (b[0] - a[0]) * t + side, a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * sag + up, a[2] + (b[2] - a[2]) * t]; };
 /** the railings of the deck's end and of the stair's landings, level: from, to (x, z), their height, and which way is out (degrees) */
 export interface Level { from: readonly [number, number]; to: readonly [number, number]; y: number; out: number }
 export const LEVELS: readonly Level[] = [
   { from: [FROM + .1, HEAD.z1], to: [FROM + .1, MID + 10], y: DECK, out: -90 },
-  { from: [HEAD.x0, HEAD.z0 + .12], to: [HEAD.x1, HEAD.z0 + .12], y: DECK, out: 180 }, { from: [HEAD.x0, HEAD.z1 - .12], to: [HEAD.x1 + .1, HEAD.z1 - .12], y: DECK, out: 0 }, { from: [HEAD.x0 + .1, STAIR.upper[1]], to: [HEAD.x0 + .1, HEAD.z1 - .1], y: DECK, out: -90 },
+  // (the landing's north side is open where the span comes in, and so is the terrace's south side)
+  { from: [HEAD.x1 - .05, HEAD.z0 + .12], to: [HEAD.x1, HEAD.z0 + .12], y: DECK, out: 180 },
+  { from: [TERRACE.x1 - .1, TERRACE.z0], to: [TERRACE.x1 - .1, TERRACE.z1], y: ROW, out: 90 }, { from: [SPAN.a[0] + SPAN.half, TERRACE.z1 - .1], to: [TERRACE.x1, TERRACE.z1 - .1], y: ROW, out: 0 }, { from: [TERRACE.x0, TERRACE.z1 - .1], to: [SPAN.a[0] - SPAN.half, TERRACE.z1 - .1], y: ROW, out: 0 }, { from: [TERRACE.x0 + .1, TERRACE.z0], to: [TERRACE.x0 + .1, TERRACE.z1], y: ROW, out: -90 },
+  { from: [HEAD.x0, HEAD.z1 - .12], to: [HEAD.x1 + .1, HEAD.z1 - .12], y: DECK, out: 0 }, { from: [HEAD.x0 + .1, STAIR.upper[1]], to: [HEAD.x0 + .1, HEAD.z1 - .1], y: DECK, out: -90 },
   { from: [STAIR.end + .1, STAIR.upper[0]], to: [STAIR.end + .1, STAIR.lower[1]], y: STAIR.half, out: -90 }, { from: [STAIR.end, STAIR.upper[0] + .1], to: [STAIR.turn, STAIR.upper[0] + .1], y: STAIR.half, out: 180 },
   { from: [STAIR.end, STAIR.lower[1] - .1], to: [STAIR.turn, STAIR.lower[1] - .1], y: STAIR.half, out: 0 }, { from: [STAIR.turn - .1, STAIR.upper[1]], to: [STAIR.turn - .1, STAIR.lower[0]], y: STAIR.half, out: 90 },
 ];

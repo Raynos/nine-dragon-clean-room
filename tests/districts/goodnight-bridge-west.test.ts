@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/goodnight-bridge-west/card';
 import { people } from '../../src/districts/goodnight-bridge-west/people';
 import { PLAN, solidsOf } from '../../src/districts/goodnight-bridge-west/plan';
-import { DRY, FROM, HOMES, LEDGE, RAILS, RUN, STAIR, step, TO, YARD } from '../../src/districts/goodnight-bridge-west/where';
+import { DRY, FROM, HOMES, LEDGE, onSpan, RAILS, ROW, RUN, SPAN, STAIR, step, TERRACE, TO, YARD } from '../../src/districts/goodnight-bridge-west/where';
 import { zone } from '../../src/districts/goodnight-bridge-west/zone';
 import { DECK, MID } from '../../src/districts/goodnight-bridge/where';
 import { faults } from '../../src/look/street/plan';
@@ -29,4 +29,8 @@ test('nobody stands in a wall, and the gang not either', () => {
   for (const { id, at } of people.stands) expect(clear(at.x, at.y, at.z), id).toBeGreaterThan(id.startsWith('looks-') ? .18 : .25); for (const { id, along } of people.rounds) for (const { x, y, z } of along) expect(clear(x, y, z), id).toBeGreaterThan(.45);
   for (const c of zone.camps) for (const f of c.bands.flat()) expect(clear(f.at.x, f.at.y, f.at.z)).toBeGreaterThan(.6);
   for (const [n, { at }] of Object.entries(card.spots)) expect(clear(at.x, at.y, at.z), n).toBeGreaterThan(n.startsWith('smith') ? .3 : .6);
+});
+test('the hanging bridge is open at both ends, no step on it is higher than a stair\'s, and its ropes stand on both sides', () => {
+  for (const [x, y, z] of [[-177.9, ROW, TERRACE.z0 + .4], [-178.6, ROW, TERRACE.z1 - .8], [-178.1, DECK, MID - 9.4]] as const) expect(clear(x, y, z), `${x} ${z}`).toBeGreaterThan(.45);
+  for (let i = 0; i <= 40; i++) { const [x, y, z] = onSpan(i / 40), next = onSpan(Math.min(1, i / 40 + .5 / 14.4)); expect(clear(x, y, z), `${i}`).toBeGreaterThan(.75); expect(Math.abs(next[1] - y)).toBeLessThan(.12); for (const e of [-1, 1]) expect(clear(x + e * (SPAN.half - .1), y, z), `${i} ${e}`).toBeLessThan(.2); }
 });

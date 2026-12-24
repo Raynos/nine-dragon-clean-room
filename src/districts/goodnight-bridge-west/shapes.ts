@@ -12,7 +12,7 @@ import { DECK, MID } from '../goodnight-bridge/where';
 import { cords } from '../west-market/dressing';
 import { LEGS, PLAN, solidsOf } from './plan';
 import { PUT } from './props';
-import { deck, DERRICK, DRUMS, DRY, FROM, HEAD, HOMES, LEDGE, LEVELS, RAILS, RUN, STAIR, step, TO, WHEEL } from './where';
+import { deck, DERRICK, DRUMS, DRY, FROM, HEAD, HOMES, LEDGE, LEVELS, onSpan, RAILS, ROW, RUN, SPAN, STAIR, step, TERRACE, TO, WHEEL } from './where';
 
 const PLANK: Paint = p('wood-planks', [.95, .7, .46], { grime: .65, wet: .3 }), OLD: Paint = p('wood-planks', [.62, .5, .38], { grime: .8, wet: .4 }), TEAL: Paint = p('wood-planks', [.3, .62, .55], { grime: .6, wet: .35 }), IRON = painted([.05, .13, .1], { wet: .5, grime: .6 }), STEEL: Paint = p('metal-flaking', [.42, .46, .44], { wet: .5, grime: .7 }), RUST: Paint = p('metal-flaking', [.62, .3, .16], { wet: .4, grime: .8 }), GRATE: Paint = p('metal-sheet', [.52, .54, .54], { wet: .6, grime: .75 }), NOSE: Paint = p('metal-flaking', [.78, .62, .2], { wet: .4, grime: .8 }), GRIP: Paint = p('wood-planks', [.95, .62, .38], { wet: .3, grime: .5 }), DARK = plain([.03, .03, .03]);
 /** what they dye with: red for the show, saffron, blue-green, and rope as it grows */ const DYES: readonly RGB[] = [[.42, .045, .03], [.56, .27, .045], [.035, .25, .25], [.44, .34, .2]];
@@ -86,8 +86,21 @@ function derrick(b: Block): void {
   // the load: three coils in a sling
   for (const [dy, dye] of [[0, 0], [.24, 1], [.48, 2]] as const) { const n = 16; s.tube(Array.from({ length: n + 1 }, (_, i): V3 => [low[0] + Math.cos(i / n * Math.PI * 2) * .42, low[1] - .95 + dy, low[2] + Math.sin(i / n * Math.PI * 2) * .42]), .12, rope(dye), 7); } for (const [dx, dz] of [[.55, 0], [-.55, 0], [0, .55], [0, -.55]] as const) s.tube([low, [low[0] + dx, low[1] - .5, low[2] + dz], [low[0] + dx * .6, low[1] - 1.1, low[2] + dz * .6]], .014, DARK, 4);
 }
+/** The hanging bridge: boards on two ropes as thick as an arm, side ropes tied to them at every metre, a gate of posts at each end, and lanterns on the eastern rope */
+function hanging(b: Block): void {
+  const s = b.walls, { a, b: z, half } = SPAN, n = 58, { x0, x1, z0, z1 } = TERRACE;
+  for (let x = x0, i = 0; x < x1 - .05; x += .25, i++) s.box([x + .01, ROW - .06, z0], [Math.min(x1, x + .24), ROW - (i % 3) * .003, z1], i % 4 ? PLANK : OLD, { bevel: .006 });
+  for (let i = 0; i < n; i++) { const [x, y, at] = onSpan((i + .5) / n), k = (i * 7 % 5) * .02; s.box([x - half - .06 + k, y - .05, at - .108], [x + half + .08 - k, y - (i % 3) * .004, at + .108], i * 5 % 7 ? PLANK : OLD, { bevel: .008 }); }
+  const line = (side: number, up: (t: number) => number, m = 14): V3[] => Array.from({ length: m + 1 }, (_, i) => onSpan(i / m, side, up(i / m)));
+  for (const e of [-1, 1]) {
+    s.tube(line(e * (half - .1), () => -.1), .055, rope(3), 7); s.tube(line(e * half, (t) => 1.05 + (2 * t - 1) ** 2 * .5), .03, rope(0), 7); s.tube(line(e * half, () => .52), .018, rope(2), 5);
+    for (let i = 1; i < 14; i++) { const t = i / 14, top = 1.05 + (2 * t - 1) ** 2 * .5; s.tube([onSpan(t, e * (half - .06), -.08), onSpan(t, e * half, top)], .016, rope(3), 5); if (i % 2) s.tube([onSpan(t, e * half, top - .09), onSpan(t, e * half, top + .06)], .055, rope(1), 7, true); }
+  }
+  for (const [end, y, dz] of [[a, ROW, -.14], [z, DECK, .14]] as const) { for (const e of [-1, 1]) { s.tube([[end[0] + e * (half + .03), y - .4, end[2] + dz], [end[0] + e * (half + .03), y + 2.75, end[2] + dz]], .085, OLD, 8, true); for (const h of [1.5, 2.45]) s.tube([[end[0] + e * (half + .03), y + h, end[2] + dz], [end[0] + e * (half + .03), y + h + .16, end[2] + dz]], .105, rope(3), 8); } s.box([end[0] - half - .3, y + 2.6, end[2] + dz - .07], [end[0] + half + .3, y + 2.74, end[2] + dz + .07], TEAL, { bevel: .015 }); }
+  cords(s)([a[0] + half, ROW + 2.55, a[2]], [z[0] + half, DECK + 2.55, z[2]], 5, .5, 5); cords(s)([a[0] - half, ROW + 2.55, a[2]], [x0 + .1, ROW + 2.5, z0 + .3], 2, .2, 1);
+}
 export function byHand(b: Block): void {
-  const s = b.walls; bars(s, FROM, TO, []); railings(b, RAILS, []); backs(b, HOMES, 773); sides(b); strands(b); wheel(b); hanks(b); stair(b); derrick(b);
+  const s = b.walls; bars(s, FROM, TO, []); railings(b, RAILS, []); backs(b, HOMES, 773); sides(b); strands(b); wheel(b); hanks(b); stair(b); derrick(b); hanging(b);
   for (const [x, q, r, half, dye, turn] of DRUMS) { if (turn === undefined) b.at(deck(x, q), 0, () => { drum(s, r, half, dye); }); else b.at(deck(x, q, r), turn, () => { onItsRim(s, r, half, dye); }); }
   // bulbs under the bars, and one over the bench
   const cord = cords(s); for (const [x, y] of [[-116.1, 3.5], [-130.1, 3.5], [-152.7, 4.0], [-159.5, 4.0], [-166.5, 4.6]] as const) cord([x, DECK + y + .9, MID + 3.1], [x - 1.4, DECK + y + .9, MID - 3.1], 4, .5, 2);

@@ -1,7 +1,7 @@
 // Who is in the ropemakers' street: they who twist, dye and wind, and they who come up the stair for it.
 import type { People, Stands } from '../../zone/people';
 import { DECK, EAST, MID, SQUARE, WARD, WEST } from '../goodnight-bridge/where';
-import { LEDGE, STAIR, WHEEL } from './where';
+import { LEDGE, onSpan, ROW, STAIR, TERRACE, WHEEL } from './where';
 
 const RAD = Math.PI / 180, at = (x: number, q: number) => ({ x, y: DECK + .02, z: MID + q });
 const one = (id: string, x: number, q: number, turn: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => ({ id, at: at(x, q), facing: turn * RAD, does, ...more });
@@ -16,6 +16,8 @@ export const people: People = {
   rounds: [
     { id: 'walks-the-rope', along: [at(-113, -2.1), at(-126, -2), at(-140.5, -2)], pace: .8, stops: [{ at: 0, secs: 12, does: 'over' }, { at: 1, secs: 7, does: 'watch' }, { at: 2, secs: 12, does: 'watch' }] },
     { id: 'goes-home', along: [at(-111, 1.1), at(-128, 1.5), at(-148, .9), at(-164, 1.2)], carries: 'bag', pace: 1.05, stops: [{ at: 0, secs: 11 }, { at: 3, secs: 9, does: 'phone' }] },
+    // over the hanging bridge with somebody's supper
+    { id: 'over-the-ropes', along: [stair(-177.9, ROW, TERRACE.z0 + 1), stair(-178.9, ROW, TERRACE.z1 - .5), ...[.08, .3, .5, .7, .92].map((t) => { const [x, y, z] = onSpan(t); return stair(x, y, z); }), stair(-178.1, DECK, MID - 9.2), stair(-175.4, DECK, MID - 8)], carries: 'crate', pace: .85, stops: [{ at: 0, secs: 12 }, { at: 4, secs: 6, does: 'watch' }, { at: 8, secs: 15, does: 'tells' }] },
     // up from the ledge and down again, with what the village has ordered
     { id: 'up-and-down', along: [stair(-178.2, LEDGE, -62.9), stair(-179.4, LEDGE, -62.9), stair(STAIR.turn, STAIR.half, -62.9), stair(-190.2, STAIR.half, -64.4), stair(-190.2, STAIR.half, -68.7), stair(STAIR.turn, STAIR.half, -68.7), stair(STAIR.head, DECK, -68.7), stair(-178.2, DECK, -68.6)], carries: 'crate', pace: .9, stops: [{ at: 0, secs: 14 }, { at: 7, secs: 14, does: 'watch' }] },
   ],
