@@ -205,7 +205,9 @@ export class Mover {
     if (was && dy === 0 && want > 1e-4 && Math.hypot(o.x, o.z) < want * 0.5) this.place.phys.stepUp(this.cap, dx / want, dz / want, o, by);
     this.pos.x += o.x; this.pos.y += o.y; this.pos.z += o.z;
     if (v.y > 0 && o.y < dy * 0.5 - 1e-4) v.y = 0; // a ceiling
-    this.grounded = touch && v.y <= 0.5;
+    // (a dodge is too quick for the controller's own hold on the floor: down a stair he left the treads, flew on level and went over the rail at the flight's end. What holds him at a run holds him here; off anything higher he goes as before)
+    const steps = was && !touch && st === 'dodge' && v.y <= 0 && this.treads && this.steps();
+    this.grounded = (touch || steps) && v.y <= 0.5;
     // blocked: let go of the speed that did not happen (a climb is not a wall)
     const got = Math.hypot(o.x, o.z, Math.max(0, o.y));
     if (want > 1e-5 && got < want * 0.5 && this.st !== 'dodge') {
@@ -218,6 +220,15 @@ export class Mover {
       if (v.y < 0) v.y = STICK;
       this.coyote = M.coyoteTime; this.airJumps = M.airJumps; this.airT = 0;
     } else { this.coyote -= DT; this.airT += DT; }
+  }
+
+  /** a dodge follows the treads of a stair: the hero's alone */ protected get treads(): boolean { return false; }
+  private steps(): boolean {
+    const r = M.bodyRadius - 0.02, { pos, vel } = this, v = Math.hypot(vel.x, vel.z) || 1, under = (on: number, max: number): number => this.place.phys.sweepBall(r, pos.x + (vel.x / v) * on, pos.y + r + 0.02, pos.z + (vel.z / v) * on, 0, -1, 0, max + 0.02) - 0.02;
+    // (a tread is one of several: a little further on it goes down again. A single edge as high as a step is a ledge, and there he goes on through the air)
+    const down = under(0, M.stepHeight); if (!(down < M.stepHeight)) return false;
+    if (down >= M.groundSnap) { const next = under(M.bodyRadius * 2, M.stepHeight * 3); if (!(next > down + 0.1 && next < M.stepHeight * 3)) return false; }
+    pos.y -= Math.max(0, down); this.place.phys.teleport(this.cap, pos.x, pos.y + this.middle, pos.z); return true;
   }
 
   protected land(): void {

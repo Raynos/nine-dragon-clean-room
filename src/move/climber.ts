@@ -38,6 +38,7 @@ class Kept implements Controls {
 }
 
 export class Climber extends Mover {
+  protected override get treads(): boolean { return true; }
   readonly catches: Catches;
   readonly fall = new Fall();
   /** his health; the fight's own when there is one */
