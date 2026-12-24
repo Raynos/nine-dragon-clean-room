@@ -9,7 +9,7 @@ import './the-cut.mjs';
 import './quiet.mjs';
 import './the-last-day.mjs';
 import './both-hands.mjs';
-const PAGE = (quest, step) => `?city=city&new=1&stories=all&from=${quest}.${step}`, /** m: a goal so near is reached */ THERE = 4, /** he is led to a corner by that much more than the straight line at most */ ROUND = 2.2, LOOKS = 260;
+const PAGE = (quest, step) => `?city=city&new=1&stories=all&from=${quest}.${step}`, /** m: a goal so near is reached */ THERE = 4, /** he is led to a corner by that much more than the straight line at most */ ROUND = 2.2, LOOKS = 500;
 
 /** (in the page) the goal of the step, and the travel stops nearest to it */
 const asks = (quest) => { const o = window.one, q = o.visit.quests, s = o.mmo.city?.stops ?? [], t = o.mmo.quests?.find?.((x) => x.id === quest), goal = t?.at ?? null, far = (a) => Math.hypot(a.x - goal.x, a.y - goal.y, a.z - goal.z), marks = goal ? s.map((x) => ({ id: x.id, at: o.game.marks[x.id]?.at ?? x.at })).filter((x) => x.at).sort((a, b) => far(a.at) - far(b.at)) : []; return { step: q.step(quest)?.id ?? null, goal: goal && { ...goal }, says: t?.lines?.map?.((l) => l.text ?? l).join(' / ') ?? '', stop: marks[0] ? { id: marks[0].id, at: { ...marks[0].at }, m: far(marks[0].at) } : null }; };
@@ -44,4 +44,14 @@ const part = (quest) => [quest, 1500, async (w) => {
     if (it.stop) await follows(w, quest, `${name}, from the stop ${it.stop.id}`, it.stop.at); if (before) await follows(w, quest, `${name}, from the place before`, before); before = it.goal;
   }
 }];
-export default [['the page', 120, async (w) => { await w.open('?city=city'); }], ...['m14', 'm15', 'm16', 'm17', 'm18', 'm19', 'm20'].map(part)];
+/** where a player on foot stood on 24 December 2026 and the arrow pointed through a wall, over his head, at his own feet or nowhere: [who saw it in, quest, place] */
+const LOST = [['m19', [158.7, 64, 154.4]], ['m19', [162, 64, 88.8]], ['m19', [130.1, 72.7, 39]], ['m19', [57.5, 250, 143.4]], ['m15', [-178.5, 337.8, -69.7]], ['m15', [-47.1, 250, 144]], ['m15', [-167.5, 253.1, -54]]];
+const lost = ['lost', 600, async (w) => {
+  let open = ''; for (const [quest, [x, y, z]] of LOST) {
+    if (open !== quest) { if (!(await w.open(PAGE(quest, '')))) continue; open = quest; await w.wait(3000); } await w.p.evaluate(([X, Y, Z]) => window.one.game.hero.teleport({ x: X, y: Y + .1, z: Z }, 0), [x, y, z]);
+    // (at once something true, and in some seconds the way itself, though he doesn't stand still)
+    await w.wait(1200); const soon = await w.p.evaluate(next, { round: ROUND, quest }); let s = soon, n = 0; for (; n < 24 && !s.good; n++) { await w.wait(500); s = await w.p.evaluate(next, { round: ROUND, quest }); }
+    w.say(`   after 1.2 s: ${soon.none ? 'none' : `${xyz(soon.to)}, ${soon.straight.toFixed(0)} m off${soon.good ? '' : ', no way there on the floors'}`}`); if (!w.check(`${quest}, lost at ${x}, ${y}, ${z}: the arrow shows a corner that the floors know`, s.good === true, s.none ? 'no arrow' : `after ${(1.2 + n / 2).toFixed(1)} s, ${xyz(s.to)}`)) continue; await follows(w, quest, `${quest}, lost at ${x}, ${y}, ${z}`, s.at);
+  }
+}];
+export default [['the page', 120, async (w) => { await w.open('?city=city'); }], ...['m14', 'm15', 'm16', 'm17', 'm18', 'm19', 'm20'].map(part), lost];
