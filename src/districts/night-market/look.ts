@@ -1,12 +1,12 @@
 // The market's hall for the city (src/zone/city/district.ts): the same as the free place's (src/night), moved to where it lies under the square. What is
 // drawn is in shapes.ts, for a worker; here is what needs pictures, and what moves.
 import type { Asked, Looks } from '../../zone/city/district';
-import { shapesOf } from '../../zone/city/shapes';
+import { shapesOf, type Drawn } from '../../zone/city/shapes';
 import { HALL, LIES } from '../../kit/wreck-hall';
 import { streaks } from '../../look/light/lines';
 import type { Print, PrintName } from '../../look/market/prints';
 import { laid } from '../../night/dress';
-import { hall, stands, standsAs } from '../../night/hall';
+import { stands, standsAs } from '../../night/hall';
 import { people } from '../../night/people';
 import { Band } from '../../night/band';
 import { MIDDLE, ROUND } from '../../night/life';
@@ -15,37 +15,36 @@ import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
 import { awningMaterial, awningSheets } from '../../look/green/leaf-material';
 import { goodsMaterial, goodsSheets } from '../../look/green/goods';
-import { marketBetween } from '../../look/market/market';
-import { CARDS } from '../../zone/city/district';
+import { falls, gate } from '../../look/market/moves';
+import { Kept, States } from '../../look/market/states';
+import type { Shape } from '../../look/parts/shape';
+import { foughtIn } from '../../zone/city/district';
 import { withCamps } from './camps-look';
 import { card } from './card';
-import { colours, damp, hanging, lying } from './colours';
-import { isUp } from './shapes';
+import { damp, lying } from './colours';
 import { Steam } from './steam';
 
 /** as the hall hangs them; the one half of the great sign that still burns is lit again here, for the worker sends names and places only */
 const painted = (all: readonly { name: string; at: Print['at'] }[]): Print[] => all.map(({ name, at }) => ({ name: name as PrintName, at, ...(name === 'market' ? { burns: 1 } : {}) }));
 
-/** The missions that are fought in it, and what is over before each. Then the stalls can break, the roofs come down and the grille shuts: so all of it is drawn here and not in the worker, for what changes has to be at hand */
-const FOUGHT: readonly { mission: string; after?: string }[] = [{ mission: 'm1' }, { mission: 'm19', after: 'm18' }];
 /** the three on the round stage, heard */
 const band = (game: Game): Band => new Band(game, { x: MIDDLE.x, y: LIES.y + ROUND.high + 1, z: MIDDLE.z }, () => Sounds.now?.audio.into('music'));
-async function breaks(phone: boolean): Promise<Looks> {
-  const m = await marketBetween(false, !isUp()); hall(m, { city: true, phone, breaks: true, down: CARDS.some((c) => c.id === 'the-well' && !!c.spots['stair-head']) });
-  colours(m.look.shapes.peace!, m.lamps); hanging(m.look.green); m.look.awnings.dyed([.6, .47, .42]);
-  const { goods, awnings, ...look } = m.look, [{ things, feet, shade, kept }, cloth, fruit] = await Promise.all([laid(m.prints), awningSheets(), goodsSheets()]), steam = new Steam(m.lamps, LIES), blown = awningMaterial(cloth, { plain: false }); m.states.takes(kept); /* (a stall that breaks writes into them again: their arrays stay here) */ for (const t of things) (t as THREE.Mesh).geometry.userData.changes = true;
+/** A mission is fought in it that he has before him (`fought` on the card): the stalls can break, the roofs come down and the grille shuts. The worker sends what moves on its own, and which of the goods and cloth belong to it */
+async function breaks(drawn: Promise<Drawn>, phone: boolean): Promise<Looks> {
+  const [d, { things, feet, shade, kept }, cloth, fruit] = await Promise.all([drawn, laid(drawn.then((q) => painted(q.prints))), awningSheets(), goodsSheets()]), all = d.loose!, bars = gate(all.at(-1)!.shape as Shape), goods = Kept.of(d.kept!.goods!), awnings = Kept.of(d.kept!.awnings!), states = new States([goods, awnings]);
+  for (const q of all.slice(0, -1)) { const [name, look] = q.name.split(': ') as [string, string]; states.takesIn(name, look, q.shape as Shape); } falls(states); for (const [name, look] of d.standing!) states.show(name, look, true);
+  const { lamps = [] } = d, steam = new Steam(lamps, LIES), blown = awningMaterial(cloth, { plain: false }); states.takes(kept); /* (a stall that breaks writes into them again: their arrays stay here) */ for (const t of things) (t as THREE.Mesh).geometry.userData.changes = true;
   const mesh = (g: THREE.BufferGeometry, by: THREE.Material, throws: boolean): THREE.Mesh => { const x = new THREE.Mesh(g, by); x.castShadow = throws; x.receiveShadow = true; return x; };
   let fight = false, folk: (Extra & { sleeps?(yes: boolean): void }) | null = null, asleep = false, solid: { body: ReturnType<Game['fight']['phys']['platform']>; of: Game } | null = null;
-  const peace = (): void => { for (const i of HALL.stalls.keys()) m.states.show(`stall ${i + 1}`, standsAs(i + 1)); for (const r of HALL.roofs) m.states.show(`roof ${r.id}`, 'up', true); m.states.show('peace', 'there'); m.grille(false, true); };
+  const peace = (): void => { for (const i of HALL.stalls.keys()) states.show(`stall ${i + 1}`, standsAs(i + 1)); for (const r of HALL.roofs) states.show(`roof ${r.id}`, 'up', true); states.show('peace', 'there'); bars.grille(false, true); };
   const lies = (): void => { if (solid) solid.of.fight.phys.movePlatform(solid.body, LIES.x, fight ? -900 : LIES.y, LIES.z); };
   return {
-    look: { ...look, lens: m.lens, damp: streaks(lying(LIES, phone), damp(phone)) }, things: [...things, steam.mesh, mesh(awnings.build(), blown.material, true), mesh(goods.build(), goodsMaterial(fruit, { plain: false }), false)], solids: [...m.solids, ...shade], at: LIES, ground: { solids: [...m.ground.solids, ...feet] },
-    // (the last one over the lamp post, and only when every other light has gone)
-    lamps: [...m.lamps, { at: m.bulb, colour: [1, .74, .42], power: 60, reach: 9, kind: 'lamp', spare: true }],
-    draw: (dt) => { steam.draw(dt); m.tick(dt); }, end: () => { steam.dispose(); },
+    look: { ...d.look, movers: [...states.movers.filter((q) => q.shape.triangles), bars.mover], damp: streaks(lying(LIES, phone), damp(phone)) }, things: [...things, steam.mesh, mesh(awnings.build(), blown.material, true), mesh(goods.build(), goodsMaterial(fruit, { plain: false }), false)], solids: [...d.solids!, ...shade], at: LIES, ground: { solids: [...d.ground.solids, ...feet] },
+    lamps,
+    draw: (dt) => { steam.draw(dt); states.tick(dt); bars.tick(dt); }, end: () => { steam.dispose(); },
     shows(name, how) {
-      if (name === 'market') { fight = how === 'fight'; peace(); if (fight) m.states.show('peace', 'gone'); lies(); folk?.sleeps?.(asleep); return true; }
-      if (name === 'grille') { m.grille(how === 'down'); return true; } if (!m.states.names.includes(name)) return false; m.states.show(name, how); return true;
+      if (name === 'market') { fight = how === 'fight'; peace(); if (fight) states.show('peace', 'gone'); lies(); folk?.sleeps?.(asleep); return true; }
+      if (name === 'grille') { bars.grille(how === 'down'); return true; } if (!states.names.includes(name)) return false; states.show(name, how); return true;
     },
     async begin(game) {
       const all = await people(game, LIES), plays = band(game), { phys } = game.fight, body = phys.platform(stands().map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz }))); solid = { body, of: game }; lies();
@@ -55,9 +54,9 @@ async function breaks(phone: boolean): Promise<Looks> {
   };
 }
 const market = async ({ phone, done }: Asked = { phone: false }): Promise<Looks> => {
-  if (done && FOUGHT.some((f) => !done(f.mission) && (!f.after || done(f.after)))) return breaks(phone);
   // (the art and the signs are fetched while the worker draws)
-  const drawn = shapesOf(card.id, { phone }), [{ look, lamps, solids, ground }, { things, feet, shade, kept }] = await Promise.all([drawn, laid(drawn.then((d) => painted(d.prints)))]), steam = new Steam(lamps, LIES);
+  const loose = !!done && foughtIn(card.id), drawn = shapesOf(card.id, { phone, breaks: loose }); if (loose) return breaks(drawn, phone);
+  const [{ look, lamps, solids, ground }, { things, feet, shade, kept }] = await Promise.all([drawn, laid(drawn.then((d) => painted(d.prints)))]), steam = new Steam(lamps, LIES);
   // (what lies on a stall is there only if that stall stands so)
   for (const i of HALL.stalls.keys()) for (const how of ['whole', 'broken']) kept.show(`stall ${i + 1}: ${how}`, how === standsAs(i + 1));
   return {

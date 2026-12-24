@@ -22,6 +22,7 @@ import { turned } from '../things/make';
 import { build, dress } from '../street/dress';
 import { PILLARS, PLAN, ROOM, STAIR, TABLE, WELL } from './hall';
 import type { Print, PrintName } from './prints';
+import { falls, gate, GRILLE } from './moves';
 import { Kept, States, type Moving } from './states';
 
 interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw?: number }
@@ -37,7 +38,6 @@ const WARM: RGB = [1, .66, .34], COLD: RGB = [.75, .95, 1], RED: RGB = [1, .12, 
 const STONE: Paint = { scan: 'paving-slabs', tint: [.58, .56, .55], wet: .82, grime: .6 }, RAW: Paint = { scan: 'concrete-stained', tint: [.95, .93, .9], wet: .6, grime: .9 }, DARK: Paint = { scan: 'concrete-dark', tint: [.95, .95, .95], wet: .6, grime: .9 }, IRON: Paint = { scan: 'metal-flaking', tint: [.8, .74, .7], wet: .8, grime: .9 }, PALE: Paint = { scan: 'tile-white', tint: [.95, 1, .95], wet: .5, grime: .8 }, TILE: Paint = { scan: 'tile-worn', tint: [1.2, 1.16, 1.05], wet: .7, grime: .9 };
 /** the post with the key box: Mrs Fong's. It looks at the pillar he leans on */
 export const POST = { x: 8.6, z: 5.3, turn: -90 } as const;
-const GRILLE = { x: 14.35, turn: -90, high: 3.95 } as const;
 
 /** a bulb under an enamel shade, `at` its lower edge. All lamps of the hall that are not the kit's */
 function shade(s: Shape, [x, y, z]: V3, o: { size?: number; cold?: boolean; power: number; reach: number }): void {
@@ -150,7 +150,7 @@ function* building(stair = true, sign = true): Generator<undefined, MarketPlace>
     if (!lies) { const z = at[2] + (south ? -.35 : .35), x = q.at.x + (i % 2 ? .5 : -.5); s.tube([[x, 0, at[2]], [x, 2.55, at[2]], [x, 2.62, z]], .018, IRON, 5); shade(s, [x, 2.44, z], { size: .13, cold: i % 4 === 3, power: 24, reach: 6 }); }
   }); yield;
   // the two striped roofs he can hook down, and four that stay
-  for (const q of HALL.roofs) { const west = q.id === 'west', at: V3 = [west ? ROOM.x0 : ROOM.x1, 3.15, q.at.z], ask: Ask = { seed: west ? 15 : 28, wide: q.hz * 2, high: 3.15, reach: 2.6, cloth: west ? 'red' : 'teal' }; states.add(`roof ${q.id}`, 'up', (into) => sharing(into).draw('awning', at, west ? 90 : -90, ask)); states.add(`roof ${q.id}`, 'down', (into) => sharing(into).draw('awningDown', at, west ? 90 : -90, ask)); states.comesDown(`roof ${q.id}`, { from: 'up', to: 'down', secs: .42, sinks: 2.3, edge: (x) => Math.min(1, Math.abs(x - at[0]) / 2.6) }); } yield;
+  for (const q of HALL.roofs) { const west = q.id === 'west', at: V3 = [west ? ROOM.x0 : ROOM.x1, 3.15, q.at.z], ask: Ask = { seed: west ? 15 : 28, wide: q.hz * 2, high: 3.15, reach: 2.6, cloth: west ? 'red' : 'teal' }; states.add(`roof ${q.id}`, 'up', (into) => sharing(into).draw('awning', at, west ? 90 : -90, ask)); states.add(`roof ${q.id}`, 'down', (into) => sharing(into).draw('awningDown', at, west ? 90 : -90, ask)); } falls(states); yield;
   for (const [x, cloth] of AWNINGS) { put('awning', x, -5.75, 0, { wide: 3.4, high: 3.2, cloth, seed: Math.round(x * 3) + 20 }, 3.2); for (const e of [-1.6, 1.6]) s.tube([[x + e, 0, -5.72], [x + e, 3.24, -5.72]], .035, { scan: 'wood-planks', tint: [.5, .4, .3], wet: .4, grime: 1 }, 6); } yield;
   // the wreck he lies in: the great sign on the broken stall in the north row, 夜 dark and 市 alight, ice and red glass on the floor
   const SIGN: V3 = [-.4, .1, -4.7], TURN = 6; if (sign) put('marketSignDown', SIGN[0], SIGN[2], TURN, { seed: 5 }, SIGN[1]); yield;
@@ -173,7 +173,7 @@ function* building(stair = true, sign = true): Generator<undefined, MarketPlace>
 
   // the grille before the stair: up in its box, or down
   const bars = new Block(); bars.draw('grille', [0, 0, 0], 0, { seed: 4, wide: ROOM.door.wide, high: GRILLE.high }); put('grilleFrame', GRILLE.x, 0, GRILLE.turn, { seed: 4, wide: ROOM.door.wide, high: GRILLE.high }); s.at([GRILLE.x, 0, 0], GRILLE.turn, () => s.box([-ROOM.door.wide / 2, GRILLE.high + .4, -.06], [ROOM.door.wide / 2, ROOM.door.high, .06], { scan: 'metal-sheet', tint: [.7, .7, .7], wet: .6, grime: 1 })); yield;
-  let want = 0, down = 0; const turn = new THREE.Matrix4().makeRotationY(GRILLE.turn * Math.PI / 180); const gate: Moving = { shape: bars.walls, at: (_, m) => { m.copy(turn).setPosition(GRILLE.x, down > 0 ? (1 - down * down) * (GRILLE.high - .2) : -4000, 0); } }; yield;
+  const shut = gate(bars.walls); yield;
 
   const { x0, x1, z0, z1, top } = ROOM, box = (X0: number, X1: number, Y0: number, Y1: number, Z0: number, Z1: number): Box => ({ x: (X0 + X1) / 2, y: (Y0 + Y1) / 2, z: (Z0 + Z1) / 2, hx: (X1 - X0) / 2, hy: (Y1 - Y0) / 2, hz: (Z1 - Z0) / 2 }), h = ROOM.door.high, half = ROOM.door.wide / 2, solid = (tone: Solid['tone'], q: Box): Solid => ({ tone, ...q });
   // the walls with their doorways, for feet and for light: between the doors, and over them
@@ -190,12 +190,12 @@ function* building(stair = true, sign = true): Generator<undefined, MarketPlace>
   const cloths = [...AWNINGS.flatMap(([x]) => cloth((a, c, y0, y1) => box(x - 1.76, x + 1.76, y0, y1, -5.75 + a, -5.75 + c))), ...HALL.roofs.flatMap((q) => cloth((a, c, y0, y1) => (q.id === 'west' ? box(x0 + a, x0 + c, y0, y1, q.at.z - q.hz - .06, q.at.z + q.hz + .06) : box(x1 - c, x1 - a, y0, y1, q.at.z - q.hz - .06, q.at.z + q.hz + .06))))];
   const paper = LANTERNS.flatMap(([x, X]) => Array.from({ length: 5 }, (_, i) => { const t = (i + .5) / 5, y = 6.4 - .1 * t - Math.sin(t * Math.PI) * 12.9 * .06; return solid('wall', box(x + (X - x) * t - .2, x + (X - x) * t + .2, y - .72, y, -6 + 12.8 * t - .2, -6 + 12.8 * t + .2)); }));
   return {
-    look: { shapes: { market: s, far }, green: b.leaves, cloth: b.washing, awnings, goods, movers: [...states.movers, gate], wet },
+    look: { shapes: { market: s, far }, green: b.leaves, cloth: b.washing, awnings, goods, movers: [...states.movers, shut.mover], wet },
     ground: { solids: [solid('floor', floor), ...first.map((q) => solid('floor', q)), ...[...sides, ...pillars, ...blocks, ...things, ...ends, ...rails, ...well].map((q) => solid('wall', q)), solid('wall', roof)] },
     solids: [floor, roof, ...pillars.map((q) => ({ ...q, hx: .33, hz: .33 })), ...sides, ...solids.map(({ rot, ...q }) => ({ ...q, yaw: rot ? 2 * Math.atan2(rot.y, rot.w) : 0 }))], lamps: [...s.lamps, ...far.lamps], wet: 0, bulb: [POST.x - .66, 2.86, POST.z],
     marks: { lies: { at: P(HALL.lies.at), facing: HALL.lies.facing }, stair: mark({ x: 12.6, y: 0, z: 0 }, -Math.PI / 2), pillar: { at: P(HALL.pillar.at), facing: HALL.pillar.facing }, lamp: mark({ x: POST.x - .75, y: 0, z: POST.z + .35 }, Math.PI / 2), sergeant: mark(HALL.sergeant, -Math.PI / 2), 'over-1': mark(g[0]!, to(g[0]!)), 'over-2': mark(g[1]!, to(g[1]!)), 'over-3': mark(g[2]!, to(g[2]!)), 'over-4': mark(g[3]!, to(g[3]!)) },
     lens: [...cloths, ...paper], prints, box: { min: { x: x0, y: -1, z: z0 }, max: { x: x1, y: 3, z: z1 } }, states,
-    grille(on, atOnce = false) { want = on ? 1 : 0; if (atOnce) down = want; }, tick(dt) { states.tick(dt); down = want > down ? Math.min(want, Math.max(down, .02) + dt * .85) : Math.max(want, down - dt * .5); },
+    grille: shut.grille, tick(dt) { states.tick(dt); shut.tick(dt); },
   };
 }
 

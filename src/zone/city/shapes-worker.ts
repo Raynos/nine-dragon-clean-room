@@ -10,6 +10,6 @@ const roofs = async ({ n, roofs: rows, what }: RoofWish): Promise<void> => {
 };
 self.onmessage = async ({ data }: MessageEvent<Wish | RoofWish>) => {
   if ('roofs' in data) return roofs(data);
-  const { id, phone, n } = data;
-  try { const shapes = await all[`../../districts/${id}/shapes.ts`]!(); /* (nothing may wait from here on: another district would set the cards for itself meanwhile) */ asThere(data); const made = pack(shapes({ phone })); post({ n, made }, buffers(made)); } catch (e) { post({ n, wrong: String(e) }); }
+  const { id, phone, breaks, n } = data;
+  try { const shapes = await all[`../../districts/${id}/shapes.ts`]!(); /* (nothing may wait from here on: another district would set the cards for itself meanwhile) */ asThere(data); const made = pack(shapes({ phone, breaks })); post({ n, made }, buffers(made)); } catch (e) { post({ n, wrong: String(e) }); }
 };

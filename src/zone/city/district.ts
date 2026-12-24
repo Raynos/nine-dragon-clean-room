@@ -57,6 +57,7 @@ export interface Card {
   /** Once he has finished that mission, this lies over the card (`settle`): another `walk`, other `spots`, pieces that are `gone` from then on, or, with
    *  `open: undefined`, a district that is shut for him. The enemies' floors stay those of the card without it.
    *  `then`: what lies over it after later missions, in their order. The last one he has finished counts, alone: each is written whole, as it differs from the card itself */ after?: Later & { then?: readonly Later[] };
+  /** The missions in which something of it breaks or moves, each with what is over before it: until they are done its shapes come loose where they have to (`breaks`, shapes.ts) */ fought?: readonly { mission: string; after?: string }[];
 }
 export interface Later { readonly mission: string; readonly card: Partial<Omit<Card, 'id' | 'after'>> }
 /** all that a card is after its missions, in their order */
@@ -155,10 +156,14 @@ settles(() => { const all = SPOTS as Record<string, Mark>; for (const k of Objec
 let known: readonly string[] = [];
 /** the missions behind the cards as they are now: with these, `settle` makes the same ones somewhere else, such as in a worker (shapes.ts) */
 export const settledBy = (): readonly string[] => known;
+let fought: ReadonlySet<string> = new Set();
+/** is one of the missions that are fought in that district still before him? Until `settle` was called: no */
+export const foughtIn = (id: string): boolean => fought.has(id);
 /** The cards as they are for whoever has finished these missions (`after`). Asked as soon as his save is known and whenever a place opens; twice does no
  *  harm, and with another save it goes back */
 export function settle(done: (mission: string) => boolean, cards: readonly Card[] = CARDS): void {
   known = [...new Set(cards.flatMap((c) => laters(c).filter((l) => done(l.mission)).map((l) => l.mission)))].sort();
+  fought = new Set(cards.filter((c) => c.fought?.some((f) => !done(f.mission) && (!f.after || done(f.after)))).map((c) => c.id));
   for (const c of cards) {
     const all = laters(c); if (!all.length) continue; const first = was.get(c) ?? { ...c }, now: Partial<Card> = all.filter((l) => done(l.mission)).at(-1)?.card ?? {}; was.set(c, first);
     // (whatever one of its missions changes is as the last of them has it, and else as the card itself does: nothing of an earlier one stays)

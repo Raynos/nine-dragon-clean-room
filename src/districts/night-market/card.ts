@@ -19,6 +19,8 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 export const card: Card = {
   // The enemies' floors are felt with this card (src/zone/city/bake.ts): whoever changes `box`, `covers`, `gone` or `unpainted` has them felt again
   open: true, id: 'night-market', number: 14, name: 'Night Market',
+  // then its stalls can break, the roofs come down and the grille shuts (look.ts)
+  fought: [{ mission: 'm1' }, { mission: 'm19', after: 'm18' }],
   box: box(-51, 61, 224.5, 248.8, 55, 149),
   // the square in the north and the hall behind it, but not what is under the opening in the middle: its galleries, higher up, are the square's above
   floor: [[-50, 62], [-16, 62], [-16, 56], [14, 56], [14, 65], [60, 65], [60, 82.8], [33, 82.8], [33, 104], [-9, 104], [-9, 124], [11, 124], [11, 104.01], [33, 104.01], [33, 148.4], [-31, 148.4], [-31, 82.8], [-50, 82.8]],

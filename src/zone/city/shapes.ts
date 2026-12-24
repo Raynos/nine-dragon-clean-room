@@ -11,14 +11,18 @@ import * as THREE from 'three/webgpu';
 import type { Solid } from '../../core/place';
 import { tilesOf } from '../../draw/tiles';
 import { drawn, plain, type Plain } from '../../look/far/cells';
+import type { Parted } from '../../look/market/states';
 import type { Shape } from '../../look/parts/shape';
 import type { StreetPrint } from '../../look/street/signs';
 import { didNotCome } from './again';
-import { CARDS, FENCE, settle, settledBy, type Looks } from './district';
+import { CARDS, FENCE, foughtIn, settle, settledBy, type Looks } from './district';
 import type { RoofRow } from './roofs';
 
-export interface Drawn extends Pick<Looks, 'solids' | 'lamps'> { look: Omit<NonNullable<Looks['look']>, 'movers'>; ground: { solids: Solid[] }; /** the street's painted signs, for streetThings */ prints: StreetPrint[] }
-export interface For { readonly phone: boolean }
+export interface Drawn extends Pick<Looks, 'solids' | 'lamps'> { look: Omit<NonNullable<Looks['look']>, 'movers'>; ground: { solids: Solid[] }; /** the street's painted signs, for streetThings */ prints: StreetPrint[];
+  /** What can move or change while he is there, each by its name: it is not cut into tiles, and stays the look's own */ loose?: { name: string; shape: Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> & { build(): THREE.BufferGeometry } }[];
+  /** goods and cloth of which parts come and go (Kept.of) */ kept?: Record<string, Parted>; /** how all that stands */ standing?: [name: string, look: string][] }
+/** `breaks`: a mission is fought there that he has before him (`fought` on its card), so what it changes has to come loose */
+export interface For { readonly phone: boolean; readonly breaks?: boolean }
 export type Shapes = (o: For) => Drawn;
 
 /** m, the tiles in which a shape is drawn: its walls, and all the rest */
@@ -26,7 +30,8 @@ export const TILE = { walls: 32, rest: 80 };
 type Kind = 'shapes' | 'green' | 'cloth' | 'awnings' | 'goods' | 'rock' | 'wet';
 const REST = ['green', 'cloth', 'awnings', 'goods', 'rock', 'wet'] as const;
 interface Cut extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { kind: Kind; name: string; tiles: Plain[] }
-export interface Packed { cut: Cut[]; rest: Omit<Drawn, 'look' | 'prints'>; lens: NonNullable<Looks['look']>['lens']; prints: { name: StreetPrint['name']; at: number[] }[] }
+export interface Packed { cut: Cut[]; rest: Omit<Drawn, 'look' | 'prints' | 'loose' | 'kept'>; lens: NonNullable<Looks['look']>['lens']; prints: { name: StreetPrint['name']; at: number[] }[]; loose: Loose[]; kept: { name: string; g: Plain; parts: Parted['parts'] }[] }
+interface Loose extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { name: string; g: Plain }
 
 /** as much of a Shape as is needed to put it into the picture */
 class Ready { constructor(readonly tiles: THREE.BufferGeometry[], readonly triangles: number, readonly panes: Shape['panes'], readonly boards: Shape['boards'], readonly bills: Shape['bills']) {}
@@ -37,15 +42,17 @@ export const cut = (s: { build(): THREE.BufferGeometry }, size: number): THREE.B
 export function cutIn(all: object, name: string, size: number): THREE.BufferGeometry[] { const of = all as Record<string, Shape>, s = of[name]!; if (!(s instanceof Ready)) of[name] = new Ready(cut(s, size), s.triangles, s.panes, s.boards, s.bills) as unknown as Shape; return cut(of[name]!, size); }
 
 /** what the worker sends: arrays only */
-export function pack({ look, prints, ...rest }: Drawn): Packed {
+export function pack({ look, prints, loose = [], kept = {}, ...rest }: Drawn): Packed {
   const one = (kind: Kind, name: string, s: Shape): Cut => ({ kind, name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, tiles: s.triangles ? tilesOf(s.build(), kind === 'shapes' ? TILE.walls : TILE.rest).map(plain) : [] });
-  return { cut: [...Object.entries(look.shapes).map(([name, s]) => one('shapes', name, s)), ...REST.flatMap((k) => (look[k] ? [one(k, k, look[k] as Shape)] : []))], rest, lens: look.lens, prints: prints.map(({ name, at }) => ({ name, at: at.toArray() })) };
+  return { cut: [...Object.entries(look.shapes).map(([name, s]) => one('shapes', name, s)), ...REST.flatMap((k) => (look[k] ? [one(k, k, look[k] as Shape)] : []))], rest, lens: look.lens, prints: prints.map(({ name, at }) => ({ name, at: at.toArray() })),
+    loose: loose.map(({ name, shape: s }) => ({ name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, g: plain(s.build()) })), kept: Object.entries(kept).map(([name, { g, parts }]) => ({ name, g: plain(g), parts })) };
 }
 /** the buffers in it, which change hands instead of being copied */
-export const buffers = (p: Packed): ArrayBuffer[] => [...new Set(p.cut.flatMap((c) => c.tiles.flatMap((t) => [t.index.buffer, ...t.attrs.map((a) => a.array.buffer)])))] as ArrayBuffer[];
-export function unpack({ cut: all, rest, lens, prints }: Packed): Drawn {
+export const buffers = (p: Packed): ArrayBuffer[] => [...new Set([...p.cut.flatMap((c) => c.tiles), ...p.loose.map((q) => q.g), ...p.kept.map((q) => q.g)].flatMap((t) => [t.index.buffer, ...t.attrs.map((a) => a.array.buffer)]))] as ArrayBuffer[];
+export function unpack({ cut: all, rest, lens, prints, loose, kept }: Packed): Drawn {
   const made = all.map((c) => [c, new Ready(c.tiles.map(drawn), c.triangles, c.panes, c.boards, c.bills) as unknown as Shape] as const), of = (k: Kind): [string, Shape][] => made.filter(([c]) => c.kind === k).map(([c, s]) => [c.name, s]);
-  return { ...rest, look: { shapes: Object.fromEntries(of('shapes')), ...Object.fromEntries(REST.flatMap(of)), lens }, prints: prints.map(({ name, at }) => ({ name, at: new THREE.Matrix4().fromArray(at) })) };
+  return { ...rest, look: { shapes: Object.fromEntries(of('shapes')), ...Object.fromEntries(REST.flatMap(of)), lens }, prints: prints.map(({ name, at }) => ({ name, at: new THREE.Matrix4().fromArray(at) })),
+    ...(loose.length && { loose: loose.map(({ name, g, ...s }) => ({ name, shape: { ...s, build: () => drawn(g) } })) }), ...(kept.length && { kept: Object.fromEntries(kept.map(({ name, g, parts }) => [name, { g: drawn(g), parts }])) }) };
 }
 
 const here = import.meta.glob<Shapes>('../../districts/*/shapes.ts', { import: 'shapes' }), path = (id: string): string => `../../districts/${id}/shapes.ts`;
@@ -75,7 +82,7 @@ function sends(wish: (n: number) => Wish | RoofWish, phone: boolean): Promise<An
   /* (whoever is at work already is taken only when there may be no more) */ const h = hands.length < most(phone) ? begins() : hands.reduce((a, b) => (b.waits.size < a.waits.size ? b : a));
   return new Promise((yes, no) => { const n = ++last; h.waits.set(n, { yes, no }); h.worker.postMessage(wish(n)); });
 }
-const asks = async (id: string, { phone }: For): Promise<Packed> => (await sends((n) => ({ id, phone, n, done: settledBy(), fence: FENCE }), phone)).made!;
+const asks = async (id: string, { phone, breaks }: For): Promise<Packed> => (await sends((n) => ({ id, phone, ...(breaks && { breaks }), n, done: settledBy(), fence: FENCE }), phone)).made!;
 /** see RoofWish. Without a worker there is none of it, and the plain boxes stay */
 export const roofsDrawn = async (roofs: readonly RoofRow[], what: RoofWish['what'], phone: boolean): Promise<THREE.BufferGeometry> => drawn((await sends((n) => ({ n, roofs, what }), phone)).roofs!);
 /** the districts whose shapes are here */
@@ -83,8 +90,8 @@ export const drawnNow = (): string[] => [...new Set([...made.keys()].map((k) => 
 /** he is far from it: up to 60 MB each, and the worker draws them again if he comes back */
 export const forgetsShapes = (id: string): void => { for (const k of made.keys()) if (k.startsWith(`${id} `)) made.delete(k); };
 /** The shapes of a district: made once, and kept until `forgetsShapes`. Ask a little early (dress.ts), and they are there when he comes */
-export function shapesOf(id: string, { phone }: For): Promise<Drawn> {
-  const key = [id, phone, ...settledBy()].join(' '); let p = made.get(key); if (p) return p; forgetsShapes(id); /* (as they were before a mission changed the cards) */
-  p = asks(id, { phone }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); if (didNotCome(e)) dispatchEvent(new Event('filegone')); /* (the page can't see what a worker missed: pages/one/newer.ts) */ return (await here[path(id)]!())({ phone }); });
+export function shapesOf(id: string, { phone, breaks = foughtIn(id) }: For): Promise<Drawn> {
+  const key = [id, phone, ...(breaks ? ['breaks'] : []), ...settledBy()].join(' '); let p = made.get(key); if (p) return p; forgetsShapes(id); /* (as they were before a mission changed the cards) */
+  p = asks(id, { phone, breaks }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); if (didNotCome(e)) dispatchEvent(new Event('filegone')); /* (the page can't see what a worker missed: pages/one/newer.ts) */ return (await here[path(id)]!())({ phone, breaks }); });
   made.set(key, p); p.catch(() => { made.delete(key); }); return p;
 }
