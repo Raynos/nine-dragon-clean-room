@@ -5,7 +5,7 @@ const Y = 250.1;
 export const save = 'after-mission-14';
 
 /** runs in the page: from now on it is known who makes each array over 0.3 MB */
-const WATCH = () => {
+export const WATCH = () => {
   if (window.madeBy) return; const all = (window.madeBy = []), real = new WeakMap(), { get } = Map.prototype; Error.stackTraceLimit = 16;
   // (three looks up what an array is by its constructor, in a list it wrote before this)
   Map.prototype.get = function (k) { const v = get.call(this, k); return v === undefined && typeof k === 'function' && real.has(k) ? get.call(this, real.get(k)) : v; };
@@ -16,7 +16,7 @@ const WATCH = () => {
   }
 };
 /** and what of it is still there, the largest first; and the arrays that hang in the scene, by kind */
-const COUNT = () => {
+export const COUNT = () => {
   const by = {}, seen = new Set(), kinds = {}, add = (k, a) => { const b = a?.buffer; if (b && !seen.has(b)) { seen.add(b); kinds[k] = (kinds[k] ?? 0) + b.byteLength / 1e6; } }; let sum = 0;
   for (const { ref, who } of window.madeBy) { const b = ref.deref(); if (!b?.byteLength) continue; const q = (by[who] ??= [0, 0]); q[0] += b.byteLength / 1e6; q[1]++; sum += b.byteLength / 1e6; }
   const g = window.one.game, R = window.one.screen.renderer, bodies = new Set(); let hidden = 0;
