@@ -1,7 +1,7 @@
 // What a stranger reads in the first hour: one line for men of one name, and one number for one goal, on the arrow as in the tracker.
 import { expect, it } from 'vitest';
 import { Mmo } from '../../src/mmo/state';
-import { tells } from '../../src/mmo/hud/tally';
+import { tells, titled } from '../../src/mmo/hud/tally';
 
 it('tells one man as before, and several in one line by their name', () => {
   expect(tells({ from: 'Baton guard', men: 1, xp: 20, coins: 3 })).toEqual({ who: 'Baton guard', xp: '+20 experience', coins: '+3 coins', first: false });
@@ -11,4 +11,8 @@ it('tells one man as before, and several in one line by their name', () => {
 it('tells the whole way on foot, in tens when it is far, and straight there without a way', () => {
   const mmo = new Mmo(), goal = { x: 30, y: 0, z: 0 }, him = { x: 0, y: 0, z: 0 }, at = { x: 5, y: 0, z: 5 }; expect(mmo.metres(goal, him)).toBe(30);
   mmo.roads = [{ goal, at, long: 41.6 }]; expect(mmo.metres(goal, him)).toBe(42); mmo.roads = [{ goal, at, long: 1853 }]; expect(mmo.metres(goal, him)).toBe(1850); expect(mmo.metres({ x: 0, y: 0, z: 12 }, him)).toBe(12);
+});
+it('calls a mission a mission, a side story a story, and only a job from the board a contract', () => {
+  expect(titled({ what: 'done', of: 'mission' })).toBe('Mission done'); expect(titled({ what: 'done', of: 'story' })).toBe('Story done');
+  expect(titled({ what: 'new' })).toBe('New contract'); expect(titled({ what: 'failed' })).toBe('Contract failed');
 });

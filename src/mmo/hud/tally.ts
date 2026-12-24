@@ -6,3 +6,8 @@ export const APART = 20;
 export function tells({ from, men, xp, coins }: Tally): { who: string; xp: string; coins: string; first: boolean } {
   return { who: men > 1 ? `${from} x${men}` : from, xp: `+${xp} experience`, coins: coins ? `+${coins} coins` : '', first: men > 1 };
 }
+
+/** what stands over the name of a job, a side story or a mission when it begins or ends */
+export function titled(n: { what: 'new' | 'done' | 'failed'; of?: 'mission' | 'story' }): string {
+  const word = n.of === 'mission' ? 'Mission' : n.of === 'story' ? 'Story' : 'Contract'; return n.what === 'new' ? `New ${word.toLowerCase()}` : `${word} ${n.what}`;
+}
