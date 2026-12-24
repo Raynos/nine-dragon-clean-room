@@ -1,0 +1,23 @@
+// The gardens behind the dam, by keys: from the north road through the opening in its wall, along the beds to the terrace over the water and round the pine, and all the way back; the railing at the
+// drop, which no leap takes him over; the lane before the houses; and the three small jobs.
+export const opens = ['dam-gardens', 'north-road-east'];
+import { run } from '../zone/by-the-floors.mjs';
+const Y = 250.12;
+const go = async (w, what, way) => {
+  for (const [i, [x, z, near = .8]] of way.entries()) { await w.e.walk(x, z, near, 16, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .8 || Math.abs(v.y - Y) > .8) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); }
+  return w.check(what, true, w.text(await w.is()));
+};
+const use = async (w, what) => { const v = await w.until((q) => q.use, 5); const ok = w.check(what, !!v.use, w.text(v)); if (ok) { await w.key('KeyE'); await w.wait(1800); } return ok; };
+const IN = [[87.8, -196], [88, -187.4], [94, -187.3], [98.8, -187.3], [98.8, -204], [98.8, -216], [98.8, -230], [98.8, -241]], TERRACE = [[100.4, -241.1], [100.2, -247], [98.6, -241], [90.4, -241.2]], PINE = [[91, -237], [91, -230.6], [98.8, -230]], LANE = [[98.8, -202.8], [107, -202.8], [107.1, -190], [107.1, -180.2], [98.8, -180.2]], FIELD = [[98.8, -233.3], [106.2, -233.3], [118, -233.3], [111.9, -240.4]];
+/** the page, opened by the first part that is asked for */ let open = false; const opened = async (w) => { open ||= await w.arrives('north-dam/stop'); return open; };
+export default [
+  ['in', 300, async (w) => { if (!(await opened(w))) return; await w.put([87.8, Y, -199], w.NORTH, 3000);
+    if (!(await go(w, 'from the north road through the opening to the terrace', IN))) return; await go(w, 'along the terrace', TERRACE); await go(w, 'round the pine', PINE); await go(w, 'over the field to the hens', FIELD); await go(w, 'back to the way', [...FIELD.slice(0, 3).reverse(), [98.8, -230]]);
+    await go(w, 'along the lane before the houses', LANE); await go(w, 'and out to the road again', [[98.8, -187.3], [94, -187.3], [88, -187.4], [87.8, -196]]); }],
+  ['rail', 200, async (w) => { if (!(await opened(w))) return; for (const [what, at, facing] of [['to the water', [100.2, Y, -242], Math.PI], ['beside the bench', [92, Y, -230.4], -Math.PI / 2], ['behind the pavilion', [90.8, Y, -240.6], -1.75]]) { const { low, v } = await run(w, at, facing); w.check(`the railing holds him: ${what}`, low > Y - 1 && Math.abs(v.y - Y) < 1.6, `lowest ${low.toFixed(1)}, ${w.text(v)}`); } }],
+  ['work', 300, async (w) => { if (!(await opened(w))) return;
+    await w.put([98.4, Y, -181.2], -Math.PI / 2, 2500); await w.e.walk(97.8, -181.2, .5, 8, { flat: true }); if (await use(w, 'Uncle Bing has a can for him')) { await go(w, 'with it to the melons', [[98.8, -184], [99, -193.5, .5]]); await use(w, 'Mrs Lo takes it'); }
+    await w.put([111.4, Y, -239.4], Math.PI / 2, 2500); await w.e.walk(113, -239.4, .5, 8, { flat: true }); if (await use(w, 'Auntie Fei has eggs for him')) { await go(w, 'with them to the roof over the tables', [[111, -240.4], [109.2, -243.4, .5]]); await use(w, 'Old Tam takes them'); }
+    await w.put([100.2, Y, -186.3], Math.PI / 2, 2500); for (const [i, way] of [[[102.2, -186.25, .5]], [[99, -186.3], [98.8, -206.7], [101.2, -206.75, .5]], [[99, -206.7], [98.8, -233.3], [107.6, -233.3, .5]]].entries()) { if (!(await go(w, `to asked no. ${i + 1}`, way))) return; const v = await w.until((q) => q.use, 4); w.say('   there:', w.text(v)); if (!v.use) break; await w.key('KeyE'); await w.wait(1500); }
+    const paid = Object.keys(await w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.paid ?? {})); for (const id of ['water', 'eggs', 'shears']) w.check(`dam-gardens.${id} is paid`, paid.includes(`dam-gardens.${id}`)); }],
+];

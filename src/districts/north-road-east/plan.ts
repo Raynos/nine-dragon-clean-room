@@ -1,10 +1,10 @@
 // The eastern cliff's piece of the north road, as a list out of which ../quarter.ts makes it; the wall, the gateway and the floors are ../north-road/road.ts's.
 import { edgeOf, gateway, gatePosts, HALF, named, planOf, put, seeded, walled, wallSolids, Y, type Run } from '../north-road/road';
 import type { Quarter } from '../quarter';
-import { M, STALL, WAY } from './where';
+import { GAP, M, STALL, WAY } from './where';
 
 const p = (along: number, across: number, turn = 0) => put(M, along, across, turn), thing = named(M), good = seeded(M);
-/** the low wall at the rock's side */ export const WALL: readonly Run[] = edgeOf(M, -HALF, 0, M.LONG);
+/** the low wall at the rock's side, with the opening to the gardens */ export const WALL: readonly Run[] = [...edgeOf(M, -HALF, 0, GAP[0]), ...edgeOf(M, -HALF, GAP[1], M.LONG)];
 /** the board over the road, and how wide it stands */ const GATE = [p(M.LONG - 9, 0, 90), 8.5] as const;
 const line = (along: number): Quarter['lines'][number] => { const [a, b] = p(along, -3.6), [c, d] = p(along, 3.6); return [a, b, c, d, 4.3]; };
 export const QUARTER: Quarter = {

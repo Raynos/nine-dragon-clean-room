@@ -434,3 +434,7 @@ whole run comes after it is open. This replaces "one clean whole run first".
   stays, up in the incense makers' loft, for he was written into the scene. Whoever plays it for the
   first time has to win within three tries at most. If that doesn't hold, he shoots slower or there is
   one more thing to hide behind; there won't be fewer guards.
+- **The gardens behind the dam (24 December, decided by the lead for the owner):** the bare rock behind
+  the north road, at both ends of the dam, becomes the one quiet place: beds, hens, old people at cards,
+  the best view of the dam. No gang, no boss, three small jobs (src/districts/dam-gardens). The eastern
+  end comes first. The way in is an opening in the road's low wall. It is a part of Kitchen Line.
