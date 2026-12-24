@@ -44,7 +44,7 @@ export async function roomThings(): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return [];
   const one = async (put: () => Promise<THREE.Object3D>): Promise<THREE.Object3D[]> => { try { return [await put()]; } catch (e) { console.warn('the room on the roof stands without some of its things:', e); return []; } };
   return (await Promise.all([
-    one(async () => { const props = await openHome(), g = new Green(); for (const [name, x, y, z, turn] of STANDS) g.at([X + x, Y + y + .03, Z + z], turn, () => { props.put(g, name); }); g.at([X - .9, Y + .031, Z + .35], 0, () => { props.put(g, 'rug', { near: 0 }); }); g.at([X - 2.2 + .72, Y, Z - 2.66], 180, () => { props.put(g, 'door-lamp'); }); g.at([X + 2.35, Y + 1.15, Z + 2.48], 180, () => { props.put(g, 'curtain'); }); return props.mesh(g); }),
-    one(async () => { const props = await openNewTower(), g = new Green(); g.at([X + BUNK.x, Y + .03, Z + BUNK.z], 180, () => { props.put(g, 'bunk'); }); return props.mesh(g); }),
+    one(async () => { const props = await openHome(...STANDS.map(([name]) => name), 'rug', 'door-lamp', 'curtain'), g = new Green(); for (const [name, x, y, z, turn] of STANDS) g.at([X + x, Y + y + .03, Z + z], turn, () => { props.put(g, name); }); g.at([X - .9, Y + .031, Z + .35], 0, () => { props.put(g, 'rug', { near: 0 }); }); g.at([X - 2.2 + .72, Y, Z - 2.66], 180, () => { props.put(g, 'door-lamp'); }); g.at([X + 2.35, Y + 1.15, Z + 2.48], 180, () => { props.put(g, 'curtain'); }); return props.mesh(g); }),
+    one(async () => { const props = await openNewTower('bunk'), g = new Green(); g.at([X + BUNK.x, Y + .03, Z + BUNK.z], 180, () => { props.put(g, 'bunk'); }); return props.mesh(g); }),
   ])).flat();
 }

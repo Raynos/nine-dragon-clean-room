@@ -15,4 +15,4 @@ import pageUrl from './new-tower.ktx2?url';
 
 export type NewTowerName = keyof typeof list.props;
 export const NEW_TOWER = list.props as unknown as Readonly<Record<NewTowerName, PropFacts>>;
-export const openNewTower = opener(NEW_TOWER, binUrl, pageUrl);
+export const openNewTower = opener(NEW_TOWER, binUrl, pageUrl, 'new-tower');

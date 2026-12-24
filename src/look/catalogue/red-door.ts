@@ -28,7 +28,7 @@ export const GATE_HOOKS: readonly (readonly [number, number, number])[] = [[-.52
 export type HomesName = keyof typeof homes.props;
 /** what stands in the flats, and on their roofs */
 export const HOMES = homes.props as unknown as Readonly<Record<HomesName, PropFacts>>;
-export const openHomes = opener(HOMES, homesBin, homesPage);
+export const openHomes = opener(HOMES, homesBin, homesPage, 'red-door-homes');
 
 export type TheatreName = keyof typeof theatre.props;
 /** the stage, what is behind it, and the cloakroom */

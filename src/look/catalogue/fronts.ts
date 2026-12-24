@@ -15,4 +15,4 @@ import pageUrl from './fronts.ktx2?url';
 
 export type FrontsName = keyof typeof list.props;
 export const FRONTS = list.props as unknown as Readonly<Record<FrontsName, PropFacts>>;
-export const openFronts = opener(FRONTS, binUrl, pageUrl);
+export const openFronts = opener(FRONTS, binUrl, pageUrl, 'fronts');

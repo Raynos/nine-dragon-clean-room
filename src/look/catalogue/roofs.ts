@@ -14,4 +14,4 @@ import pageUrl from './roofs.ktx2?url';
 export type RoofName = keyof typeof list.props;
 export const ROOFS = list.props as unknown as Readonly<Record<RoofName, PropFacts>>;
 export const ROOF_NAMES = Object.keys(ROOFS) as RoofName[];
-export const openRoofs = opener(ROOFS, binUrl, pageUrl);
+export const openRoofs = opener(ROOFS, binUrl, pageUrl, 'roofs');

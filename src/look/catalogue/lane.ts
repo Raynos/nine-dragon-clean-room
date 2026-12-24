@@ -15,4 +15,4 @@ import pageUrl from './lane.ktx2?url';
 
 export type LaneName = keyof typeof list.props;
 export const LANE_PROPS = list.props as unknown as Readonly<Record<LaneName, PropFacts>>;
-export const openLane = opener(LANE_PROPS, binUrl, pageUrl);
+export const openLane = opener(LANE_PROPS, binUrl, pageUrl, 'lane');

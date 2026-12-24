@@ -31,7 +31,7 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints: _, ...s } = await shapesOf(card.id, { phone });
   const things: THREE.Object3D[] = []; let draw: ((dt: number) => void) | undefined, end: (() => void) | undefined, ride: ReturnType<typeof hoist> | undefined;
   if (typeof document !== 'undefined') try {
-    const [west, kitchen, night, own, bags, school] = await Promise.all([openWestMarket(), openKitchenStreet(), openNightMarket(), openWell(), layLuggage(BAGS), layLuggage([{ name: 'satchel', at: [0, -0.5, 0], paint: 'brown' }])]);
+    const [west, kitchen, night, own, bags, school] = await Promise.all([openWestMarket(), openKitchenStreet(...KITCHEN.map(([name]) => name)), openNightMarket(...NIGHT.map(([name]) => name), 'bird-cages'), openWell(), layLuggage(BAGS), layLuggage([{ name: 'satchel', at: [0, -0.5, 0], paint: 'brown' }])]);
     await between((function* (): Generator<undefined, void> {
       const [a, b, c, w] = [new Green(), new Green(), new Green(), new Green()];
       yield; lay(a, west, WEST); for (const [name, x, z, turn, y = 0] of LOADS) a.at([x, y, z], turn, () => west.put(a, name, { dirt: 0.65 })); yield; lay(b, kitchen, KITCHEN); lay(c, night, NIGHT); if (GANGWAY.shut) w.at([GANGWAY.at[0], 0, GANGWAY.at[1]], GANGWAY.turn, () => own.put(w, 'lift-gate', { dirt: 0.3 })); onSide(w, () => { for (const [name, { u, y }] of [['rope-neon', SIGN], ['rope-tubes', SIGN], ['teal-peel', PEEL]] as const) w.at([u, y, 0.1], 0, () => own.put(w, name, { dirt: 0.3 })); }); yield;

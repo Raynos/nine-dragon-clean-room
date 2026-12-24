@@ -33,7 +33,7 @@ export const fullAt = (d: number, was: boolean): boolean => d < (was ? LIGHT : F
 /** none without a browser: the catalogue has a picture */
 export async function props(): Promise<{ things: THREE.Object3D[]; draw(eye: { x: number; z: number }): void }> {
   if (typeof document === 'undefined') return { things: [], draw() { /* nothing is there */ } };
-  const set = await openSquare(), form = (of: readonly Put[], near: 0 | 2): THREE.Mesh => { const g = new Green(); for (const { name, x, z, turn, up = .01 } of of) g.at([x, FLOOR + up, z], turn, () => { set.put(g, name, { near }); }); return set.mesh(g); };
+  const set = await openSquare(...[...PLACED, ...BY_TEMPLE].map((q) => q.name)), form = (of: readonly Put[], near: 0 | 2): THREE.Mesh => { const g = new Green(); for (const { name, x, z, turn, up = .01 } of of) g.at([x, FLOOR + up, z], turn, () => { set.put(g, name, { near }); }); return set.mesh(g); };
   const groups = [PLACED, BY_TEMPLE].map((of) => ({ of, full: form(of, 2), light: form(of, 0) })); for (const { full } of groups) full.visible = false;
   return { things: groups.flatMap(({ full, light }) => [full, light]), draw({ x, z }) { for (const { of, full, light } of groups) { full.visible = fullAt(nearest(x, z, of), full.visible); light.visible = !full.visible; } } };
 }

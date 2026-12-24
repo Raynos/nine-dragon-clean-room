@@ -12,6 +12,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import type { Green } from '../green/green';
 import { attribute, float, max, mix, normalView, normalWorldGeometry, positionWorld, smoothstep, step, texture, uv, vec3 } from '../tsl';
 import { bakeNoise } from '../noise';
+import few from './few.json';
 import binUrl from './market.bin?url';
 import list from './market.json';
 import pageUrl from './market.ktx2?url';
@@ -74,12 +75,24 @@ export class Props<K extends string = PropName> {
   }
 }
 
-/** How a list is opened: its shapes and its page are fetched once, however often it is asked for */
-export function opener<K extends string>(facts: Readonly<Record<K, PropFacts>>, bin: string, pageAt: string): () => Promise<Props<K>> {
-  let opened: Promise<Props<K>> | null = null;
-  return () => opened ??= Promise.all([fetch(bin).then((r) => { if (!r.ok) throw new Error(`props: ${r.status}`); return r.arrayBuffer(); }), pictureAt(pageAt), MeshoptDecoder.ready]).then(([bytes, page]) => {
-    page.colorSpace = THREE.SRGBColorSpace; page.flipY = false; page.anisotropy = 4; page.name = 'props of the catalogue'; page.needsUpdate = true; return new Props(facts, new Uint8Array(bytes), page);
-  }).catch((e: Error) => { opened = null; throw e; });
+/** where the things of each place's small file lie in it (tools/look/catalogue/few.mjs), and those files */
+const FEW = few as unknown as Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, readonly { v: number[]; i: number[] }[]>>>>>>, FILES = import.meta.glob<string>('./few/*.bin', { query: '?url', import: 'default', eager: true }), had = new Map<string, Promise<Uint8Array>>();
+const bytesOf = (file: string): Promise<Uint8Array> => fetch(file).then((r) => { if (!r.ok) throw new Error(`props: ${r.status}`); return r.arrayBuffer(); }).then((b) => new Uint8Array(b));
+/** a place's file: once, however many lists have things in it */
+const fewOf = (place: string): Promise<Uint8Array> => { let is = had.get(place); if (!is) { is = bytesOf(FILES[`./few/${place}.bin`]!); had.set(place, is); is.catch(() => had.delete(place)); } return is; };
+
+/** the things he names, and no others; or the whole list */
+export interface Opens<K extends string> { <N extends K>(first: N, ...names: N[]): Promise<Props<N>>; (...names: readonly K[]): Promise<Props<K>> }
+
+/** How a list is opened: its shapes and its page are fetched once, however often it is asked for. Whoever says what he needs of it, `openFinds('street-shrine')`, gets that alone, out of the small
+ *  file of a place that has all of it; if there is none, or the list is here already, he gets the list. `list`: its name in few.json */
+export function opener<K extends string>(facts: Readonly<Record<K, PropFacts>>, bin: string, pageAt: string, list = ''): Opens<K> {
+  let opened: Promise<Props<K>> | null = null, page: Promise<THREE.Texture> | null = null; const some = new Map<string, Promise<Props<K>>>();
+  const paged = (): Promise<THREE.Texture> => page ??= pictureAt(pageAt).then((p) => { p.colorSpace = THREE.SRGBColorSpace; p.flipY = false; p.anisotropy = 4; p.name = 'props of the catalogue'; p.needsUpdate = true; return p; }).catch((e: Error) => { page = null; throw e; });
+  const made = (its: Readonly<Record<K, PropFacts>>, bytes: Promise<Uint8Array>): Promise<Props<K>> => Promise.all([bytes, paged(), MeshoptDecoder.ready]).then(([b, p]) => new Props(its, b, p));
+  const whole = (): Promise<Props<K>> => opened ??= made(facts, bytesOf(bin)).catch((e: Error) => { opened = null; throw e; });
+  const part = (place: string): Promise<Props<K>> => { let is = some.get(place); if (!is) { const its = Object.fromEntries(Object.entries(FEW[place]![list]!).map(([name, at]) => { const f = facts[name as K]; return [name, { ...f, near: f.near.map((l, n) => ({ ...l, ...at[n] })) }]; })) as Record<K, PropFacts>; is = made(its, fewOf(place)); some.set(place, is); is.catch(() => some.delete(place)); } return is; };
+  return (...names: readonly K[]) => { const place = opened || !names.length ? undefined : Object.keys(FEW).find((p) => FEW[p]![list] && names.every((n) => n in FEW[p]![list]!)); return place ? part(place) : whole(); };
 }
 export const openProps = opener(PROPS, binUrl, pageUrl);
 

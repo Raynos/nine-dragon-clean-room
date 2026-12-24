@@ -15,4 +15,4 @@ import pageUrl from './night-market.ktx2?url';
 
 export type NightMarketName = keyof typeof list.props;
 export const NIGHT_MARKET = list.props as unknown as Readonly<Record<NightMarketName, PropFacts>>;
-export const openNightMarket = opener(NIGHT_MARKET, binUrl, pageUrl);
+export const openNightMarket = opener(NIGHT_MARKET, binUrl, pageUrl, 'night-market');

@@ -34,7 +34,7 @@ export class Laid {
   private readonly meshes: THREE.Mesh[] = []; private brass: THREE.Material | null = null; private late = 0; private readonly scopes: (Stands | null | undefined)[]; private readonly floors: (number | null)[]; private readonly bodies: ReturnType<Physics['addStatic']>[] = [];
   private constructor(private readonly props: Awaited<ReturnType<typeof openFinds>>, private readonly phys: Physics, private readonly things: readonly Lying[], private readonly posts: readonly Post[], private readonly isOpen: (id: string) => boolean) { this.group.name = 'finds of the catalogue'; this.scopes = posts.map(() => undefined); this.floors = things.map(() => null); this.feels(); this.lays(); }
   /** nothing of the catalogue in the place: null, and nothing is fetched */
-  static async of(phys: Physics, things: readonly Lying[], posts: readonly Post[], isOpen: (id: string) => boolean): Promise<Laid | null> { return things.length || posts.length ? new Laid(await openFinds(), phys, things, posts, isOpen) : null; }
+  static async of(phys: Physics, things: readonly Lying[], posts: readonly Post[], isOpen: (id: string) => boolean): Promise<Laid | null> { return things.length || posts.length ? new Laid(await openFinds(...things.map((q) => q.look), ...(posts.length ? ['telescope' as const] : [])), phys, things, posts, isOpen) : null; }
   /** asks for each floor that was not there yet; whether one has come */
   private feels(): boolean {
     let more = false; this.things.forEach(({ at }, i) => { if (this.floors[i] === null && (this.floors[i] = floor(this.phys, at.x, at.y, at.z)) !== null) more = true; });

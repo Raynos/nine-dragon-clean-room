@@ -62,7 +62,7 @@ export const HERE = [...STANDS.filter((q) => !(q.name === 'stool' && q.at[0] ===
  *  `kept`: what lies on the stalls, in parts called `stall 5: whole` */
 export async function laid(hung: readonly Print[] | Promise<readonly Print[]>): Promise<{ things: THREE.Object3D[]; feet: Solid[]; shade: NightMarket['solids']; kept: Kept; power: { value: number } }> {
   const { at: his } = HALL.stalls[TRADER - 1], back = his.z + TABLE.deep / 2, feet: Solid[] = [];
-  const [lane, night, wares, props, painted] = await Promise.all([openLane(), openNightMarket(), layLuggage(WARES.map(({ at: [x, y, z], turn, ...w }) => ({ ...w, at: [his.x - x, 0.75 + y, back - z] as V3, turn: turn + 180 }))), marketProps(HERE, LAID), hung]);
+  const [lane, night, wares, props, painted] = await Promise.all([openLane(...THINGS.map((q) => q.name)), openNightMarket(...SHOWS.map((q) => q.name)), layLuggage(WARES.map(({ at: [x, y, z], turn, ...w }) => ({ ...w, at: [his.x - x, 0.75 + y, back - z] as V3, turn: turn + 180 }))), marketProps(HERE, LAID), hung]);
   // (a piece of it in every picture: he walks about on the square meanwhile)
   const g = new Green(), n = new Green(), meshes = await between((function* (): Generator<undefined, THREE.Object3D[]> {
     for (const { name, at, turn, paint, solid } of THINGS) { g.at(at, turn, () => lane.put(g, name, { near: 1, ...(paint ? { paint } : {}) })); if (solid) feet.push(box(at[0], at[2], solid[0], solid[1], solid[2], at[1])); yield; }

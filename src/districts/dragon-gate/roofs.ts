@@ -46,6 +46,6 @@ export function roofStops(kit: readonly Roof[]): Solid[] {
 /** the things themselves, one draw for each of the two lists. If one does not come, the roofs stand without it */
 export async function roofThings(): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return [];
-  const one = async <K extends string>(open: () => Promise<Props<K>>, all: readonly Stands<K>[]): Promise<THREE.Object3D[]> => { try { const props = await open(), g = new Green(); for (const q of all.map(place)) g.at([q.x, q.y, q.z], q.turn, () => { props.put(g, q.name as K); }); return [props.mesh(g)]; } catch (e) { console.warn('the roofs of the square stand without some of their things:', e); return []; } };
+  const one = async <K extends string>(open: (...names: K[]) => Promise<Props<K>>, all: readonly Stands<K>[]): Promise<THREE.Object3D[]> => { try { const props = await open(...all.map((q) => place(q).name as K)), g = new Green(); for (const q of all.map(place)) g.at([q.x, q.y, q.z], q.turn, () => { props.put(g, q.name as K); }); return [props.mesh(g)]; } catch (e) { console.warn('the roofs of the square stand without some of their things:', e); return []; } };
   return (await Promise.all([one<RoofName>(openRoofs, PLANT), one<HomesName>(openHomes, HOUSEHOLD)])).flat();
 }

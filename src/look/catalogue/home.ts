@@ -15,4 +15,4 @@ import pageUrl from './home.ktx2?url';
 
 export type HomeName = keyof typeof list.props;
 export const HOME = list.props as unknown as Readonly<Record<HomeName, PropFacts>>;
-export const openHome = opener(HOME, binUrl, pageUrl);
+export const openHome = opener(HOME, binUrl, pageUrl, 'home');

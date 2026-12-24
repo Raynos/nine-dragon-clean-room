@@ -15,4 +15,4 @@ import pageUrl from './kitchen-street.ktx2?url';
 
 export type KitchenStreetName = keyof typeof list.props;
 export const KITCHEN_STREET = list.props as unknown as Readonly<Record<KitchenStreetName, PropFacts>>;
-export const openKitchenStreet = opener(KITCHEN_STREET, binUrl, pageUrl);
+export const openKitchenStreet = opener(KITCHEN_STREET, binUrl, pageUrl, 'kitchen-street');

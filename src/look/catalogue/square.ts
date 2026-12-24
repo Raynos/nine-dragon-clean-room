@@ -18,4 +18,4 @@ import pageUrl from './square.ktx2?url';
 
 export type SquareName = keyof typeof list.props;
 export const SQUARE = list.props as unknown as Readonly<Record<SquareName, PropFacts>>;
-export const openSquare = opener(SQUARE, binUrl, pageUrl);
+export const openSquare = opener(SQUARE, binUrl, pageUrl, 'square');

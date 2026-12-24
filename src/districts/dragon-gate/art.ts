@@ -17,9 +17,9 @@ export async function artThings(): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return [];
   const one = async (put: () => Promise<THREE.Object3D>): Promise<THREE.Object3D[]> => { try { return [await put()]; } catch (e) { console.warn('the square stands without one of its catalogue things:', e); return []; } };
   return (await Promise.all([
-    one(async () => { const props = await openFronts(), g = new Green(); g.at([X - .01, FLOOR, Z], 270, () => { props.put(g, 'teahouse-front'); }); return props.mesh(g); }),
-    one(async () => { const props = await openFinds(), g = new Green(); g.at([SHRINE.x, FLOOR, SHRINE.z], 0, () => { props.put(g, 'street-shrine'); }); return props.mesh(g); }),
+    one(async () => { const props = await openFronts('teahouse-front'), g = new Green(); g.at([X - .01, FLOOR, Z], 270, () => { props.put(g, 'teahouse-front'); }); return props.mesh(g); }),
+    one(async () => { const props = await openFinds('street-shrine'), g = new Green(); g.at([SHRINE.x, FLOOR, SHRINE.z], 0, () => { props.put(g, 'street-shrine'); }); return props.mesh(g); }),
     // (the stand with the playbills, where the work hangs out)
-    one(async () => { const props = await openSquare(), g = new Green(); g.at([STAND.x, FLOOR, STAND.z], STAND.turn, () => { props.put(g, 'poster-stand-lit'); }); return props.mesh(g); }),
+    one(async () => { const props = await openSquare('poster-stand-lit'), g = new Green(); g.at([STAND.x, FLOOR, STAND.z], STAND.turn, () => { props.put(g, 'poster-stand-lit'); }); return props.mesh(g); }),
   ])).flat();
 }
