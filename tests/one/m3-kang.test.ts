@@ -1,4 +1,6 @@
 // Kang's rules (src/one/m3/kang.ts): what a cut, a dash and an empty breath cost, when he begins, and when he says what to do.
+import movesPart from '../../src/zone/parts/moves';
+import { School } from '../../src/moves/school';
 import { expect, it } from 'vitest';
 import { every, fights, near, stands } from './kang-stair';
 
@@ -8,6 +10,11 @@ it('says "Feet first." after the second throw, shows then what to do, and begins
   expect(r.cues).toEqual(['again']); expect(seen.slice(0, 3)).toEqual(['0 false', '1 false', '2 true']);
 }, 60_000);
 it('the same hands without the Stop do not move him either', async () => { const r = await fights(stands(0.35), { knows: false, cap: 60 }); expect(r.heel).toBe(0); expect(r.is).not.toBe('done'); }, 60_000);
+it('whoever comes on foot through the city beats him too: there the school has set what he knows before', async () => {
+  const school = new School(movesPart.fresh()); expect(school.does('stop')).toBe(false); const r = await fights(stands(0.35), { school }); expect(r.is).toBe('done'); expect(r.back).toBe(true);
+  // (it was only lent: he learns it where the story says, and on a loss it is taken back as well)
+  expect(school.does('stop')).toBe(false); const lost = await fights(() => {}, { school, cap: 5 }); expect(lost.is).not.toBe('done'); expect(lost.back).toBe(true); school.step('m3', 'one-step'); expect(school.does('stop')).toBe(true);
+}, 60_000);
 it('a cut costs six steps, and a dash twelve', async () => {
   const c = await fights((s) => { near(s, 2); if (s.n > 40 && s.n < 60) every(s, 10, 'attack'); if (s.n > 60) s.hand.move.y = 0; }, { cap: 3 }), d = await fights((s) => { if (s.n < 45) near(s, 1.9); else if (s.n < 60) { s.hand.move.y = 1; if (s.n === 46) s.hand.tap('dodge'); } }, { cap: 4 });
   console.log('STAIRS', c.low.toFixed(2), d.low.toFixed(2)); expect(c.low).toBeGreaterThan(4.8); expect(c.low).toBeLessThan(6.2); expect(d.low).toBeGreaterThan(6.8); expect(d.low).toBeLessThan(8.6);

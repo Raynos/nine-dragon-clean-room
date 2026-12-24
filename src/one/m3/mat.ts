@@ -9,7 +9,7 @@ import { OWN } from '../../foes/kinds';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { Stand } from '../../kit/stand';
 import type { MoveLayer } from '../../moves/layer';
-import { Moves } from '../../moves/moves';
+import { lends } from '../../moves/lent';
 import { Folk } from './folk';
 import { groundAt } from '../../look/terrace/stair';
 import { Doorway } from './where';
@@ -62,7 +62,7 @@ class InFront implements Mind {
  *  place's own, told in the door's metres (AtDoor) */
 export const matAt = (door: Doorway, high: (z: number) => number, from: number): Beat => ({ game, fresh }) => {
   const { fight } = game, { hero } = fight, down = door.dir(0, 1), kangs = door.to(MAT.kangs, 0, 0.12), folk = Folk.of(game); if (fresh) game.put('mat');
-  fight.moves ??= new Moves(fight, { does: (id) => id === 'stop' });
+  const back = lends(fight, 'stop');
   const kang = folk.put('kang', MAT.kangs, 0.12, 0, 0), stand = new Two(fight, { at: door.to(0, 0, 0.1), out: door.out, wide: 1.1, inside: door.to(0, 0, -6) });
   kang.looks = null;
   let sent = 0, next = 0.4, inside = 0, quiet = 0, told = false, beside = 0, went = 0, waited = 0, his = -9, bar = -9, over = false; const falls: { f: Foe; at: number }[] = [];
@@ -134,7 +134,7 @@ export const matAt = (door: Doorway, high: (z: number) => number, from: number):
       if (fight.fighter.down || game.hero.dead || inside >= MAT.most) return 'lost';
       quiet = sent === MAT.all && !n ? quiet + dt : 0; return quiet > 1.2 ? 'done' : 'on';
     },
-    stop() { over = true; free(); stand.end(); for (const f of men) if (f.alive && !f.gone) fight.remove(f); },
+    stop() { over = true; free(); back(); stand.end(); for (const f of men) if (f.alive && !f.gone) fight.remove(f); },
   } as Playing;
 };
 /** on the old stair */

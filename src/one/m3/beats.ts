@@ -5,6 +5,7 @@ import { send } from '../../foes/kinds';
 import type { Foe } from '../../foes/foe';
 import { Brought, Cart } from '../../kit/brought';
 import { LinesView } from '../../kit/lines-view';
+import { sets as knows } from '../../moves/lent';
 import { Moves } from '../../moves/moves';
 import { beside, Folk, street } from './folk';
 import { GATE, downTo } from './gate';
@@ -29,7 +30,8 @@ export function wardrobe(game: Game, x: number, y: number, z: number, yaw: numbe
   game.show('wardrobe', [x, y, z, yaw].join()); const { phys } = game.fight; let b = chests.get(game); if (!b && !rests) return;
   if (!b) chests.set(game, (b = phys.platform([{ x: 0, y: CHEST[2] / 2, z: 0, hx: CHEST[0] / 2, hy: CHEST[2] / 2, hz: CHEST[1] / 2 }]))); phys.movePlatform(b, x, rests ? y : -900, z, { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) });
 }
-const stops = (game: Game): void => { game.fight.moves ??= new Moves(game.fight, { does: (id) => id === 'stop' }); };
+/** Kang has taught him by now. (In the city the school knows; this is for a door that stands by itself) */
+const stops = (game: Game): void => { knows(game.fight, () => new Moves(game.fight, { does: (id) => id === 'stop' })); };
 
 /** A talk of the script, seen from beside the two who have it */
 export const told = (id: string, o: { sets?(c: Cue): void | Promise<void>; lens?(c: Cue): Lens | null; then?(game: Game): void; line?(game: Game, line: string | null): void }): Beat => async (c) => {

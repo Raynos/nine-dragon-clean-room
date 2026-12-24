@@ -10,7 +10,7 @@ import type { Blow, Foe } from '../../foes/foe';
 import type { Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { dressed } from '../../foes/m1';
 import { M } from '../../metrics';
-import { Moves } from '../../moves/moves';
+import { lends } from '../../moves/lent';
 import { cut } from '../../moves/page/people';
 import { KANG } from './kang-look';
 import { Doorway } from './where';
@@ -173,7 +173,7 @@ const TASK = quest.steps.find((s) => s.id === 'one-step')!.text;
 /** the fight as the page plays it, and `kang` for a test that wants to look at him */
 export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tries'>, door = new Doorway()): { kang: Kang; playing: Playing } {
   const { fight, marks } = game; if (fresh) game.put('before-kang');
-  fight.moves ??= new Moves(fight, { does: (id) => id === 'stop' });
+  /* (what he is about to learn here he can do here already) */ const back = lends(fight, 'stop');
   const at = marks.kang ? door.from(marks.kang.at) : { x: 0, y: 0, z: RULES.stands }; let mind!: Kang, look = 0, side = 1, left: number = RULES.after, on = true;
   const f = fight.spawn('cleaver_boy', fight.fighter.level, door.to(at.x, at.y, RULES.stands), { own: kind((m) => { mind = m; }, at, (e) => {
     if (e === 'click') game.sound('table_tap', f.chest);
@@ -195,7 +195,7 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
     tick(dt: number) { if (fight.fighter.down || game.hero.dead) return 'lost' as const; if (!mind.over) return 'on' as const; return (left -= dt) <= 0 ? 'done' as const : 'on' as const; },
     lens(dt: number) { return (look -= dt) > 0 ? shoes(mind.spot, side, door) : null; },
     get prompt() { return mind.hints ? { press: 'parry' as const, text: 'Stand still. Block.' } : null; },
-    stop() { on = false; if (!f.gone) fight.remove(f); },
+    stop() { on = false; back(); if (!f.gone) fight.remove(f); },
   } as Playing & { only: true; todo: { text: string; share: number } } };
 }
 export const kang: Beat = (c) => kangOn(c).playing;

@@ -10,6 +10,7 @@ import { block, steps } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
 import { Climber } from '../../src/move/climber';
 import { Moves } from '../../src/moves/moves';
+import type { School } from '../../src/moves/school';
 import { kangOn, type Kang } from '../../src/one/m3/kang';
 import { Doorway } from '../../src/one/m3/where';
 import type { Solid } from '../../src/core/place';
@@ -24,13 +25,13 @@ export const turned = (all: readonly Solid[], d: Doorway): Solid[] => all.map((b
 const marks = (d: Doorway) => ({ kang: { at: d.to(0, 0, 0.62), facing: d.out }, 'before-kang': { at: d.at.y ? d.to(0, -0.65, 3.2) : { x: 0, y: 0, z: 2.4 }, facing: Math.PI + d.out } });
 export type Now = { hand: Hand; t: number; n: number; /** to him (m) */ d: number; /** till his blow lands (s) */ left: number; /** it stands on the screen */ told: boolean; /** an empty breath */ breathes: boolean; tick: number };
 export type Way = (s: Now) => void;
-export async function fights(way: Way, o: { cap?: number; tries?: number; knows?: boolean; door?: Doorway; each?: (k: Kang) => void } = {}) {
+export async function fights(way: Way, o: { cap?: number; tries?: number; /** false: nobody lends him the Stop */ knows?: boolean; /** he came on foot through the city, where the school has set what he knows before Kang is there: nothing yet */ school?: School; door?: Doorway; each?: (k: Kang) => void } = {}) {
   const door = o.door ?? new Doorway(), MARKS = marks(door), place = await yard(o.door ? turned(FRONT, door) : STAIR), hero = new Climber(place, o.door ? door.to(0, -0.55, 3.2) : { x: 0, y: 0.05, z: 2.4 }, Math.PI + door.out), fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(place.phys, o.door ? { min: { x: door.at.x - 12, y: door.at.y - 2, z: door.at.z - 4 }, max: { x: door.at.x + 4, y: door.at.y + 3, z: door.at.z + 12 } } : { min: { x: -4, y: -6, z: -1 }, max: { x: 4, y: 3, z: 21 } }) });
-  if (o.knows === false) fight.moves = new Moves(fight, { does: () => false });
+  if (o.school) fight.moves = new Moves(fight, o.school); const had = fight.moves;
   const shown: string[] = [], sounds: string[] = [], cues: string[] = [], hand = new Hand(), look = { yaw: 0, pitch: -0.12 };
   const game = { id: 'stair', scene: new THREE.Scene(), hero, fight, marks: MARKS, wears: () => {}, sound: (s: string) => sounds.push(s), cue: (s: string) => cues.push(s), show: (n: string, h: string) => { shown.push(`${n} ${h}`); return true; }, put: (m: keyof typeof MARKS) => { hero.teleport(MARKS[m].at as Vec, MARKS[m].facing); } } as unknown as Game;
-  const { kang, playing } = kangOn({ game, fresh: true, tries: o.tries ?? 0 } as unknown as Cue, door); let hurts = 0, least = 9, low = 0, began = -1; fight.on((e) => { if (e.type === 'hurt' || e.type === 'scathed') hurts++; });
-  const end = (is: string, t: number) => { playing.stop(); return { is, t, heel: kang.heel, tried: kang.tried, hurts, hp: fight.fighter.hp / fight.fighter.maxHp, least, low, began, shown, cues, sounds, throws: sounds.filter((s) => s === 'land_heavy').length, left: fight.foes.length }; };
+  const { kang, playing } = kangOn({ game, fresh: true, tries: o.tries ?? 0 } as unknown as Cue, door); if (o.knows === false) fight.moves = new Moves(fight, { does: () => false }); let hurts = 0, least = 9, low = 0, began = -1; fight.on((e) => { if (e.type === 'hurt' || e.type === 'scathed') hurts++; });
+  const end = (is: string, t: number) => { playing.stop(); return { is, t, heel: kang.heel, tried: kang.tried, hurts, hp: fight.fighter.hp / fight.fighter.maxHp, least, low, began, shown, cues, sounds, throws: sounds.filter((s) => s === 'land_heavy').length, left: fight.foes.length, /** what he knows is what he knew before */ back: fight.moves === had }; };
   for (let n = 0; n < (o.cap ?? 180) * 60; n++) {
     const f = kang.f, a = f.act, t = n / 60; hand.now += M.tick; hand.move.x = hand.move.y = 0;
     look.yaw = Math.atan2(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z) - Math.PI;
