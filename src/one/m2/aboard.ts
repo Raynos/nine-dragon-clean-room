@@ -54,7 +54,7 @@ export class Aboard {
   // ---------------------------------------------------------------- the drop
   /** He stands over it and it pulls out under him; if he lets it go, it comes again out of the western rock. `lands`: he is on it */
   drop(lands: () => void): Act {
-    const { t } = this, { o } = t, { game } = o, { hero } = game, over: Vec = { x: GAP.x, y: BRIDGE.deck + 1, z: GAP.z }; let ready = false, off = -1, shuts: (() => void) | null = null; const shut = (): void => { shuts?.(); shuts = null; };
+    const { t } = this, { o } = t, { game } = o, { hero } = game, over: Vec = { x: GAP.x, y: BRIDGE.deck + 1, z: GAP.z }; let ready = false, off = -1, /** s that he stands on it */ stood = 0, shuts: (() => void) | null = null; const shut = (): void => { shuts?.(); shuts = null; };
     const under = (): boolean => { const x = GAP.x - .7, { six } = this; return !!six && six.train.x + AHEAD + 8.5 > x && six.train.x - AHEAD - 7 < x; };
     const jump = { id: 'on to the 6:10', at: over, reach: 2.6, word: 'Jump', press: () => { off = 0; shut(); shuts = opens(game.fight.phys); hero.walk = { to: { x: GAP.x - 1.3, y: hero.pos.y, z: GAP.z }, pace: 1, facing: -Math.PI / 2 }; } };
     void this.makes().then(() => { ready = true; }, (e: unknown) => { console.warn('the 6:10 does not come:', e); });
@@ -63,7 +63,7 @@ export class Aboard {
       tick: (dt) => {
         const { six } = this; if (!six || !ready) return; if (off >= 0 && (off += dt) > 2.5) { off = -1; hero.walk = null; shut(); } six.on(true);
         const { train } = six; if (train.x > EAST) train.stands(WEST); if (train.ride.aboard === null) six.goes('east', train.x < NEARS ? FAST : SLOW);
-        if (six.aboard && hero.grounded && o.calm) { hero.walk = null; lands(); }
+        /* (whoever only brushed its edge slid on past it into the gorge, and no umbrella opened: from the ride's first tick on he is no more in the free city) */ stood = six.aboard && hero.grounded ? stood + dt : 0; if (stood > .25 && o.calm) { hero.walk = null; lands(); }
       },
       end() { hero.walk = null; shut(); },
     };
