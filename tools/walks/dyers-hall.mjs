@@ -21,7 +21,12 @@ export default [
   }],
   ['tea', 45, async (w) => { if (!(await w.arrives('dyers-hall/stop'))) return; const [p, f] = await spot(w, 'tea'); await w.counter(p, f, 'tea counter'); }],
   ['trader', 25, async (w) => { const [p, f] = await spot(w, 'trader'); await w.counter(p, f, 'trader'); }],
-  ['finds', 60, async (w) => { for (const [id, what] of [['find 1', 'satchel on the catwalk'], ['find 2', 'bundle behind the last line'], ['find 3', 'suitcase in the south corner'], ['find 4', 'fourth find']]) { const [p, f] = await spot(w, id); await w.find(p, f, what); } }],
+  // (the fourth lies far from both gangs; the suitcase lies among the colour cutters, and nothing is opened with them after him)
+  ['finds', 200, async (w) => {
+    const look = async (id, what) => { const [p, f] = await spot(w, id); await w.find(p, f, what); };
+    await look('find 1', 'satchel on the catwalk'); await look('find 2', 'bundle behind the last line'); await look('find 4', 'find by the northern wall');
+    await w.gang('dyers-hall.cut', [13, Y + .1, 131.6], Math.PI / 4, { men: 3 }); await look('find 3', 'suitcase in the south corner');
+  }],
   ['climb', 90, async (w) => {
     await w.put([11, Y + 1.2, 101.6], w.WEST, 2500);
     for (const [x, z, up] of [[8.6, 101.6, 2.4], [5.6, 101.4, 4.8], [2.2, 101.4, 7.2], [-.6, 101.4, 9.35]]) {

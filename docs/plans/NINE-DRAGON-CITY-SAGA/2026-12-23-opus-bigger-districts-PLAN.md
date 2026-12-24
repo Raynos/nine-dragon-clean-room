@@ -69,10 +69,10 @@ table "stands" means that the floor is there and has to be dressed.
 | W1  | Dragon Gate, Station Road       | two walks round the tower | open     |
 | W2  | Dragon Gate, New Tower          | the five southern lanes   | open     |
 | W3  | Night Market, New Tower         | stair, 226 to 247 m       | to build |
-| W4  | Night Market, Foundry           | W7's lift, the back door  | built    |
+| W4  | Night Market, Foundry           | W7's lift, the back door  | open     |
 | W5  | Riverside, Drowned Market       | the low road, 112 m       | stands   |
 | W6  | Riverside, Red Door             | the low road, 157 m       | stands   |
-| W7  | Night Market, low road          | dyers' lift, 211 to 64 m  | built    |
+| W7  | Night Market, low road          | dyers' lift, 211 to 64 m  | open     |
 | W8  | Temple Street, Foundry          | street at 110 m           | stands   |
 | W9  | Temple Street, The Well         | the low bridge at 160 m   | to check |
 | W10 | Hum Street, White Wards         | the spiral street, 460 m  | stands   |
