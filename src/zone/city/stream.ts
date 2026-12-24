@@ -29,6 +29,10 @@ const meets = (id: CellId, { min, max }: Box, more = 0): boolean => { const c = 
 /** ticks */ const AWAITED = 90 * 60;
 interface Him { pos: Vec; vel: Vec; grounded: boolean; dead: boolean }
 
+/** Its cells need the city's file and its land only, no graphics chip: laid out while the page waits for the pictures of the walls (early.ts). `open` takes them, once */
+const laid = new WeakMap<Built, Cells>();
+export async function cellsAhead(built: Built, land: Land | null): Promise<void> { if (!laid.has(built)) laid.set(built, new Cells(built, land)); await Physics.ready(); }
+
 export class CityGround {
   readonly place: Place; readonly nav = new TileNav(); private readonly wide: Wide | null; readonly stream: CellStream; readonly far: FarView<Mesh>;
   /** boxes whose plain pieces are not drawn: a district has its own look there (dress.ts) */
@@ -73,7 +77,7 @@ export class CityGround {
   }
   static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; ways: Ways | null; /** cut beforehand */ land?: Land | null }): Promise<CityGround> {
     const drawing = new Drawing(o.renderer, o.tier, o.camera); await drawing.use(look, o.tier);
-    return new CityGround(await Physics.create(), new Cells(built, o.land), drawing, o.seen, o.ways);
+    const cells = laid.get(built) ?? new Cells(built, o.land); laid.delete(built); return new CityGround(await Physics.create(), cells, drawing, o.seen, o.ways);
   }
 
   /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */

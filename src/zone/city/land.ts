@@ -28,7 +28,11 @@ export function unpackLand(file: ArrayBuffer): Land {
 }
 
 /** the land of that city, or null: then it is cut on the spot, which takes some seconds */
+const begun = new Map<string, Promise<Land | null>>();
+/** asked for early (early.ts): whoever asks next gets the same, once */
+export function landAhead(city: string): Promise<Land | null> { let p = begun.get(city); if (!p) { begun.set(city, p = landOf(city)); p.catch(() => { begun.delete(city); }); } return p; }
 export async function landOf(city: string): Promise<Land | null> {
+  const had = begun.get(city); if (had) { begun.delete(city); return had; }
   const url = landFile(city), answer = url ? await fetch(url) : null; if (!answer?.ok || !answer.body) { console.warn(`no land cut beforehand for the city ${city}`); return null; }
   return unpackLand(await new Response(answer.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }

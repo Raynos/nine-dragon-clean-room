@@ -16,7 +16,7 @@ import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '..
 import { paneMaterial, paneMesh, roomPictures } from '../../src/look/parts/panes';
 import { dirtPictures, scanMaterial } from '../../src/look/scans/material';
 import { sendsWith } from '../../src/look/finer';
-import { SCANS, Scans } from '../../src/look/scans/scans';
+import { SCANS, Scans, scansAhead } from '../../src/look/scans/scans';
 import { aheadOf } from '../../src/look/ahead';
 import { forgetsLoose } from '../../src/zone/city/forgets';
 import type { OneLight, PlaceParts } from './types';
@@ -36,10 +36,11 @@ export class Screen {
     addEventListener('resize', this.size); this.size();
   }
   static async open(canvas: HTMLCanvasElement, ask: URLSearchParams): Promise<Screen> {
+    const all = SCANS.map((s) => s.id), others = Promise.all([dirtPictures(), roomPictures()]); others.catch(() => undefined); /* (whoever waits below hears of it) */ scansAhead(all);
     const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
     renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; thinShadows(); halfShapes(); await renderer.init(); onePass(renderer); plainShadows(renderer); fits(renderer); const shaders = inBackground(renderer);
-    const [scans, dirt, rooms] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), matchMedia('(pointer: coarse)').matches), dirtPictures(), roomPictures()]);
-    const screen = new Screen(renderer, ask, shaders, { scans, dirt, rooms }); sendsWith(renderer, screen.camera); scans.sharpen(); return screen;
+    const [scans, [dirt, rooms]] = await Promise.all([Scans.begin(renderer, all, matchMedia('(pointer: coarse)').matches), others]);
+    const screen = new Screen(renderer, ask, shaders, { scans, dirt, rooms }); sendsWith(renderer, screen.camera); /* (whoever shows a picture waits for the last of them: page.ts) */ void scans.all.then(() => { scans.sharpen(); }, () => undefined); return screen;
   }
   private readonly size = (): void => { const { renderer, camera, ask } = this, w = Number(ask.get('w')) || innerWidth, h = Number(ask.get('h')) || innerHeight; renderer.setPixelRatio(Number(ask.get('ratio')) || Math.min(devicePixelRatio, 1.5)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
 

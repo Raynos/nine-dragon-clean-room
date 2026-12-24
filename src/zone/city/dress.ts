@@ -161,7 +161,7 @@ export class Dress {
   }
   /** the one he waits for when he is put there: the district he stands in, or else the nearest */
   first(at: Vec): Card | undefined { const own = whose(at, null, CARDS); return own && this.cards.includes(own) ? own : this.cards.filter((c) => c.id !== GATES && away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; }
-  /** Before he is put to a spot: the district he stands in is in, and whatever stands right beside it and can be seen from there (the hall under the square can't: half a second). The rest come once the cover has gone, as they do on foot, the nearest first: till then the city's own front stands there */
+  /** Before he is put to a spot: the district he stands in is in, and whatever stands right beside it and can be seen from there by its card's `unseen` (from most of the square the hall under it can't; from the spot where a new player starts it counts as seen, so there he waits for it). The rest come once the cover has gone, as they do on foot, the nearest first: till then the city's own front stands there */
   async round(at: Vec): Promise<void> {
     this.to = { x: at.x, y: at.y, z: at.z }; this.till = this.seconds + 60;
     const far = (c: Card): number => away(at, c.box), near = this.cards.filter((c) => far(c) < NEAR).sort((a, b) => far(a) - far(b)), first = this.first(at), waits = (c: Card): boolean => c === first || (far(c) < FIRST && !hidden(c, at));

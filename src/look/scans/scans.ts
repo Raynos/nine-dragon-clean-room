@@ -47,6 +47,12 @@ export function place(into: { data: Uint8Array }[], from: { data: ArrayLike<numb
   });
 }
 
+/** The files alone need no graphics chip: asked for while that is still starting, 1.4 to 2.1 s on a first visit in which nothing was fetched (24 December 2026). Each is handed on once */
+const sent = new Map<string, Promise<Uint8Array<ArrayBuffer>>>(), first = (url: string | [low: string, sharp: string]): string => (typeof url === 'string' ? url : url[0]);
+export function scansAhead(ids: readonly string[]): void { for (const id of ids) for (const kind of KINDS) { const url = urls[`./files/${id}.${kind}.ktx2`]; if (!url || sent.has(first(url))) continue; const p = got(first(url)); p.catch(() => undefined); sent.set(first(url), p); } }
+/** (one that did not come ahead is asked for again) */
+const takes = (url: string): Promise<Uint8Array<ArrayBuffer>> => { const p = sent.get(url); sent.delete(url); return p ? p.catch(() => got(url)) : got(url); };
+
 export class Scans {
   readonly colour!: THREE.CompressedArrayTexture;
   readonly relief!: THREE.CompressedArrayTexture;
@@ -66,21 +72,29 @@ export class Scans {
     await s.add(ids);
     return s;
   }
+  /** all that was asked for at the start is in, or one of them never came */ all: Promise<void> = Promise.resolve();
+  /** The same, but it ends with the first of them. Materials can be made then, and a place built, while the others come in, each into its own layer: on a first visit that is a second and more in which the page
+   *  had nothing to do. Whoever shows a picture waits for `all` */
+  static async begin(renderer: THREE.WebGPURenderer, ids: readonly string[], phone = false): Promise<Scans> {
+    const s = new Scans(renderer, phone ? 1 : 0); let one = (): void => undefined; const first = new Promise<void>((r) => { one = r; });
+    s.all = s.brings(ids, one); s.all.catch(() => undefined); await Promise.race([first, s.all]); return s;
+  }
 
   /** Fetch these surfaces unless they are here already. */
-  async add(ids: readonly string[]): Promise<void> {
+  async add(ids: readonly string[]): Promise<void> { await this.all; await this.brings(ids); }
+  private async brings(ids: readonly string[], one?: () => void): Promise<void> {
     const fresh = [...new Set(ids)].filter((id) => !this.here.has(id));
     await Promise.all(fresh.map(async (id) => {
       const layer = layerOf(id), [colour, relief] = await Promise.all(KINDS.map((kind) => this.fetch(id, kind)));
       this.put('colour', colour, layer); this.put('relief', relief, layer);
-      this.here.add(id);
+      this.here.add(id); one?.();
     }));
   }
 
   private async fetch(id: string, kind: Kind): Promise<THREE.CompressedTexture> {
     const url = urls[`./files/${id}.${kind}.ktx2`];
     if (!url) throw new Error(`the ${kind} of ${id} has not been packed`);
-    const two = typeof url !== 'string', file = await got(two ? url[0] : url); if (two && !this.skip) this.low.set(`${id}.${kind}`, file.slice());
+    const two = typeof url !== 'string', file = await takes(first(url)); if (two && !this.skip) this.low.set(`${id}.${kind}`, file.slice());
     const t = await this.decoded(file);
     if (!two) t.mipmaps!.splice(0, this.skip);
     return t;

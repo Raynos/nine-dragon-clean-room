@@ -128,8 +128,8 @@ export function geometry(head: Head, name: string, turn: boolean, slim = false):
 /** shapes made beforehand, each for one body: `geometry` hands them out */
 const ahead = new WeakMap<Head, Map<string, THREE.BufferGeometry>>();
 /** The same shape a few milliseconds a picture, while something is on the screen: a face's moves take 60 to 130 ms, which in one go is a jerk. Before that nobody waits for a picture, and it is made at once */
-export async function geometryAhead(head: Head, name: string, turn: boolean, slim = false): Promise<void> {
-  if (typeof document === 'undefined' || document.documentElement.dataset?.shown !== 'yes') return;
+export async function geometryAhead(head: Head, name: string, turn: boolean, slim = false, /** before the first picture too: the page only waits for the network just then */ early = false): Promise<void> {
+  if (!early) if (typeof document === 'undefined' || document.documentElement.dataset?.shown !== 'yes') return;
   const g = await between(shape(head, name, turn, slim)); let all = ahead.get(head); if (!all) ahead.set(head, (all = new Map())); all.set(`${name} ${turn} ${slim}`, g);
 }
 /** it stops for breath after every move of the face */

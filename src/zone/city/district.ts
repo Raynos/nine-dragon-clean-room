@@ -99,7 +99,7 @@ export const away = (p: Vec, { min, max }: Box): number => Math.hypot(Math.max(m
 
 /** Is it drawn, with the lens there? What is drawn goes only once the lens is 1 m deep in what hides it, so that it does not flicker at an edge */
 export const seen = ({ unseen = [] }: Pick<Card, 'unseen'>, { x, y, z }: Vec, was: boolean): boolean => !unseen.some(({ min, max }) => Math.min(x - min.x, max.x - x, y - min.y, max.y - y, z - min.z, max.z - z) > (was ? 1 : 0));
-/** Nothing of it is seen by whoever is put there, wherever the lens goes round him: 5 m each way, a little over his head */
+/** Nothing of it is seen by whoever is put there, wherever the lens goes round him: 5 m each way, a little over his head. (What lies far under his feet he does wait for: the Well took 0.3 to 0.5 s of the first steps when it came after them, 24 December 2026) */
 export const hidden = (c: Pick<Card, 'unseen'>, { x, y, z }: Vec): boolean => [[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]].every(([a, b]) => !seen(c, { x: x + a!, y: y + 2, z: z + b! }, false));
 
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });

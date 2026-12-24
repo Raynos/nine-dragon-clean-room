@@ -1,0 +1,16 @@
+// The page goes on with the first surface, and the cover waits for the last.
+import * as THREE from 'three/webgpu';
+import { expect, it, vi } from 'vitest';
+import { SCANS, Scans } from '../../src/look/scans/scans';
+
+const ids = SCANS.map((s) => s.id), renderer = { isWebGPURenderer: true, hasFeature: () => false } as unknown as THREE.WebGPURenderer;
+const picture = (n: number): THREE.CompressedTexture => new THREE.CompressedTexture([{ data: new Uint8Array(4).fill(n), width: 2, height: 2 }] as never, 2, 2);
+const comes = (ms: (id: string) => number, no?: string) => vi.spyOn(Scans.prototype as unknown as { fetch(id: string, kind: string): Promise<THREE.CompressedTexture> }, 'fetch').mockImplementation(async (id) => { await new Promise((r) => { setTimeout(r, ms(id)); }); if (id === no) throw new Error('did not come'); return picture(ids.indexOf(id) + 1); });
+
+it('ends with the first surface, in a picture with room for all; each of the others goes into its own layer', async () => {
+  const got = comes((id) => (id === ids[3] ? 1 : 60)), s = await Scans.begin(renderer, ids), { data } = (s.colour.mipmaps as unknown as { data: Uint8Array }[])[0]!;
+  expect(data.length).toBe(4 * ids.length); expect([...data].filter((x) => x).length).toBe(4); expect(data[3 * 4]).toBe(4); expect(s.nodes.colour && s.nodes.relief).toBeTruthy();
+  /* the graphics chip has it as it is now: from here on every layer is named */ s.colour.onUpdate!(s.colour); await s.all; expect([...data].filter((_, i) => i % 4 === 0)).toEqual(ids.map((_, i) => i + 1)); expect(s.colour.layerUpdates.size).toBe(ids.length - 1); got.mockRestore();
+});
+it('whoever waits for all hears of one that never comes', async () => { const got = comes((id) => (id === ids[0] ? 1 : 20), ids[5]), s = await Scans.begin(renderer, ids); await expect(s.all).rejects.toThrow('did not come'); got.mockRestore(); });
+it('if none comes at all, so does whoever began it', async () => { const got = vi.spyOn(Scans.prototype as unknown as { fetch(): Promise<never> }, 'fetch').mockRejectedValue(new Error('no network')); await expect(Scans.begin(renderer, ids)).rejects.toThrow('no network'); got.mockRestore(); });

@@ -61,8 +61,10 @@ export class Physics {
   /** what is not stone. Rapier hands back the same object for a collider as long as it is in, and nobody has to take it out of here */
   private readonly floors = new WeakMap<RAPIER.Collider, Floor>();
 
+  /** its engine is there, without a world yet */
+  static async ready(): Promise<void> { await (ready ??= RAPIER.init().catch(error => { ready = undefined; throw error; })); }
   static async create(): Promise<Physics> {
-    await (ready ??= RAPIER.init().catch(error => { ready = undefined; throw error; }));
+    await Physics.ready();
     const p = new Physics();
     p.world = new RAPIER.World({ x: 0, y: -30, z: 0 });
     p.world.timestep = M.tick;

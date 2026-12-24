@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { inSight } from '../hero/sight';
 import { ends } from '../draw/ends';
-import { PHONE, readHead } from './file';
+import { geometryAhead, PHONE, readHead } from './file';
 import { lookOf, Person } from './person';
 import { Ground } from './sway';
 import { t, type N } from './tsl';
@@ -84,6 +84,13 @@ export class Worn {
     const { update } = body; body.update = (dt, state = null): void => { update.call(body, dt, state); this.follow(dt); };
   }
 
+  /** only the files of that head, for whoever puts it on soon */
+  static async files(name: string, { close }: Pick<WornOptions, 'close'> = {}): Promise<void> { await readHead(name, close && !PHONE ? ['close', 'hair', 'play', 'far'] : ['play', 'far']); }
+  /** That head's shapes while the page still waits for its pictures of the walls: 0.2 s that nobody has to wait for later. `on` takes them */
+  static async ahead(name: string, o: Pick<WornOptions, 'close'> = {}): Promise<void> {
+    const close = !!o.close && !PHONE, head = await readHead(name, close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']);
+    for (const s of close ? ['close', 'play', 'far'] : ['play', 'far']) for (const [part, turn, slim] of [[s, true, true], [`hair${s === 'close' ? '' : ` ${s}`}`, false, false]] as const) { await geometryAhead(head, part, turn, slim, true); await new Promise((r) => setTimeout(r)); }
+  }
   /** put the head called `name` on that body, once its files are there */
   static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
     /* (on a phone the size of the game does for a film too, seen from half a metre: the body with its head takes 10 to 19 MB of the graphics card then, not 45 to 52) */ const close = !!o.close && !PHONE;

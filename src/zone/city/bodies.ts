@@ -20,5 +20,6 @@ const gone = new Set(Object.entries(GONE).flatMap(([f, list]) => (f.includes(`/$
 const metre = (x: number, y: number, z: number): number => ((Math.floor(x) + 2048) * 4096 + Math.floor(y) + 2048) * 4096 + Math.floor(z) + 2048, EDGE = [-0.006, 0.006];
 const near = new Set<number>(); for (const k of gone) { const [x, y, z] = k.split(',').map(Number); for (const a of EDGE) for (const b of EDGE) for (const c of EDGE) near.add(metre(x + a, y + b, z + c)); }
 export const isUnseen = ({ x, y, z }: { x: number; y: number; z: number }): boolean => near.has(metre(x, y, z)) && gone.has(key(x, y, z));
-/** the city's solid pieces, with those that nobody sees marked */
-export function hollows(solids: Solid[]): Solid[] { for (const b of solids) if (isUnseen(b)) b.hollow = true; return solids; }
+const marked = new WeakSet<Solid[]>();
+/** the city's solid pieces, with those that nobody sees marked. A second time costs nothing */
+export function hollows(solids: Solid[]): Solid[] { if (marked.has(solids)) return solids; marked.add(solids); for (const b of solids) if (isUnseen(b)) b.hollow = true; return solids; }
