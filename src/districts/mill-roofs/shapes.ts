@@ -113,7 +113,7 @@ export const stood = (): Solid[] => [
 export const ground = (): Solid[] => {
   const bridge = pieces(HANGS, 8), side = aside(HANGS), walk = aside(PLANKS), steps = STEPS.map(upTo);
   return [
-    ...[...DECKS, LEDGE, NEST].map((d) => ({ ...block([d.x, d.y - .2, d.z], d.turn, d.hx, .2, d.hz, 'floor') })), block([SEATS.x, FILM.y - .1, SEATS.z], SEATS.turn, PLINTH, SEATS.y - FILM.y + .1, PLINTH, 'floor'), slope(PLANKS.from, PLANKS.to, PLANKS.wide), ...[-1, 1].map((e) => railSolidUp(off(PLANKS.from, walk, e * PLANKS.wide / 2), off(PLANKS.to, walk, e * PLANKS.wide / 2))).flat(),
+    ...[...DECKS, LEDGE, NEST].map((d) => ({ ...block([d.x, d.y - .2, d.z], d.turn, d.hx, .2, d.hz, 'floor') })), /* (all three: the city's own under the huts' mill was no hindrance in the game, and he walked into it) */ ...Object.values(MILLS).map((m) => block([m.x, m.top - 1.18, m.z], m.turn, PLINTH, 1.18, PLINTH, 'floor')), slope(PLANKS.from, PLANKS.to, PLANKS.wide), ...[-1, 1].map((e) => railSolidUp(off(PLANKS.from, walk, e * PLANKS.wide / 2), off(PLANKS.to, walk, e * PLANKS.wide / 2))).flat(),
     ...bridge.slice(1).flatMap((b, i) => [slope(bridge[i]!, b, HANGS.wide), ...[-1, 1].map((e) => railSolid(off(bridge[i]!, side, e * HANGS.wide / 2), off(b, side, e * HANGS.wide / 2)))]),
     ...flights().map(({ a, b }) => slope(a, b, IRON.half * 2)), ...plates().map(([x0, x1, z0, z1, y]) => block([(x0 + x1) / 2, y - .1, (z0 + z1) / 2], 0, (x1 - x0) / 2, .1, (z1 - z0) / 2, 'floor')), ...stairRails().flatMap(([a, b]) => railSolidUp(a, b)),
     ...steps.map(({ at, turn, rise, wide }) => { const t = turn * Math.PI / 180, far = N * RUN; return slope([at[0] + Math.sin(t) * far, at[1], at[2] + Math.cos(t) * far], [at[0], at[1] + rise, at[2]], wide); }),
@@ -128,7 +128,7 @@ export const shapes: Shapes = () => {
   const { look, solids: _, lamps, prints } = streetShapes(PLAN, (b) => {
     const s = b.walls; deck(s, MARKET, SLAB, 3); deck(s, HUTS, BOARD, 1.8); deck(s, LOFTS, BOARD, 1.8); deck(s, FILM, SLAB, 3); boards(s, LEDGE); boards(s, NEST); s.lamp({ at: on(NEST, 0, 0, 2.4), colour: WARM, power: 13, reach: 7, kind: 'lamp' });
     for (const m of Object.values(MILLS)) s.at([m.x, m.top, m.z], m.turn, () => { s.quad([-PLINTH, .012, PLINTH], [PLINTH, .012, PLINTH], [PLINTH, .012, -PLINTH], [-PLINTH, .012, -PLINTH], BOARD, { normal: [0, 1, 0], uv: [[-4.5, 4.5], [4.5, 4.5], [4.5, -4.5], [-4.5, -4.5]] }); for (const e of [-1, 1]) { s.box([-PLINTH - .06, -.22, e * PLINTH - .06], [PLINTH + .06, .05, e * PLINTH + .06], RED, { bevel: .015 }); s.box([e * PLINTH - .06, -.22, -PLINTH - .06], [e * PLINTH + .06, .05, PLINTH + .06], RED, { bevel: .015 }); } });
-    s.at([SEATS.x, 0, SEATS.z], SEATS.turn, () => s.box([-PLINTH, FILM.y - .05, -PLINTH], [PLINTH, SEATS.y - .02, PLINTH], CAST, { skip: 'y' }));
+    for (const m of Object.values(MILLS)) s.at([m.x, m.top, m.z], m.turn, () => s.box([-PLINTH - .01, -1.13, -PLINTH - .01], [PLINTH + .01, -.02, PLINTH + .01], CAST, { skip: 'y' }));
     for (const { at, turn } of feet()) s.at(at, turn, () => s.box([-FOOT, 0, -FOOT], [FOOT, .4, FOOT], CAST, { skip: 'y', bevel: .03 }));
     for (const { at, turn, rise, wide } of STEPS.map(upTo)) s.at(at, turn, () => { for (let i = 0; i < N; i++) s.box([-wide / 2, 0, (N - 1 - i) * RUN - .06], [wide / 2, rise * (i + 1) / N, (N - i) * RUN], CAST, { skip: 'yz', bevel: .015 }); });
     for (const [d, ax, az, bx, bz] of RAILS) rail(s, on(d, ax, az), on(d, bx, bz)); planks(s); hangs(s); ironStair(s); hoist(s); screen(s);

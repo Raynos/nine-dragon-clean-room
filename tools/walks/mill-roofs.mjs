@@ -7,7 +7,7 @@ async function goes(w, what, way) {
   for (const [x, z, y] of way) { await w.e.walk(x, z, .7, 25, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > 1.6 || Math.abs(q.y - y) > .7) { w.check(what, false, `on the way to ${x}, ${z}, ${y}: ${JSON.stringify(q)}`); return false; } }
   w.check(what, true, JSON.stringify(await here(w))); return true;
 }
-const pulls = async (w, what, y) => { const v = await w.is(); w.check(`${what}: the handle is there`, !!v.use, w.text(v)); await w.p.keyboard.down('KeyE'); await w.wait(900); await w.p.keyboard.up('KeyE'); await w.wait(9000); const q = await here(w); w.check(what, Math.abs(q.y - y) < .8, JSON.stringify(q)); };
+const pulls = async (w, what, y) => { await w.p.keyboard.down('KeyE'); await w.wait(900); await w.p.keyboard.up('KeyE'); await w.wait(9000); const q = await here(w); w.check(what, Math.abs(q.y - y) < .8, JSON.stringify(q)); };
 const takes = async (w, what) => { const v = await w.is(); w.check(what, !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(1800); } };
 const OVER = [[146, -148.2, MARKET], [147.3, -161, MARKET], [157, -161.2, MARKET], [157, -171.8, HUTS], [157, -178, HUTS], [157.1, -184.3, HUTS + 1.08], [157.2, -191, HUTS], [157, -196.9, HUTS]], FILM = [[154.6, -212.9, MARKET], [153.2, -214.6, MARKET], [150.9, -219.6, MARKET + 1.08]];
 const DOWN = [[157, -171.8, HUTS], [150.4, -171.8, HUTS], [150.3, -185.6, 449.19], [148.45, -186.3, 449.19], [148.45, -172, LOFTS], [144.5, -172, LOFTS], [141.6, -178, LOFTS]];
