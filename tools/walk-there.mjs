@@ -15,11 +15,11 @@ const MOST = 8, flags = process.argv.slice(2).filter((x) => x.startsWith('--')),
 if (!walk) { console.log(`usage: node tools/walk-there.mjs <walk> [commit] [part,part]\nwalks here: ${readdirSync(join(import.meta.dirname, 'walks')).map((f) => f.replace(/\.mjs$/, '')).join(', ')}`); process.exit(2); }
 const gh = (...args) => { const { status, stdout, stderr } = spawnSync('gh', args, { cwd: resolve(import.meta.dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 28 }); if (status !== 0) throw new Error(stderr.trim() || `gh ${args[0]} did not work`); return stdout.trim(); };
 /** GitHub may not answer once: that ends no walk. Nor does it that all of us together have asked too often: that is over within the hour */
-const asks = async (...args) => { for (let i = 0, full = 0; ; i++) try { return gh(...args); } catch (e) { if (/rate limit/i.test(e.message) && full++ < 40) { if (full === 1) console.log('GitHub takes no more questions this hour: this one waits.'); i--; await rest(90 + 20 * Math.random()); continue; } if (i >= 4) throw e; await rest(15); } };
+const asks = async (...args) => { for (let i = 0, full = 0; ; i++) try { return gh(...args); } catch (e) { if (/rate limit/i.test(e.message) && full++ < 40) { if (full === 1) console.log('GitHub takes no more questions this hour: this one waits.'); i--; await rest(90 + 20 * Math.random()); continue; } if (i >= 4 || /HTTP 4(04|22)/.test(e.message)) throw e; await rest(15); } };
 const no = (why) => { console.error(why); process.exit(2); };
 
-let sha = ''; try { sha = gh('api', `repos/{owner}/{repo}/commits/${commit}`, '--jq', '.sha'); } catch { no(`GitHub does not know the commit ${commit}: is it pushed?`); }
-try { gh('api', `repos/{owner}/{repo}/contents/tools/walks/${walk}.mjs`, '--jq', '.sha'); } catch { no(`There is no tools/walks/${walk}.mjs on main at GitHub: push it first.`); }
+/* (the limit is no answer: it was taken for a walk that isn't there) */ let sha = ''; try { sha = await asks('api', `repos/{owner}/{repo}/commits/${commit}`, '--jq', '.sha'); } catch { no(`GitHub does not know the commit ${commit}: is it pushed?`); }
+try { await asks('api', `repos/{owner}/{repo}/contents/tools/walks/${walk}.mjs`, '--jq', '.sha'); } catch { no(`There is no tools/walks/${walk}.mjs on main at GitHub: push it first.`); }
 const others = async () => JSON.parse(await asks('api', 'repos/{owner}/{repo}/actions/workflows/walk.yml/runs?per_page=30', '--jq', '[.workflow_runs[] | select(.status != "completed")] | length'));
 /** Who waits on this Mac: a file each, named by the time he came and his process. Without it whoever asked at the right second went first, and some waited as long as others kept coming */
 /** The missions' whole walks go before all others, in the order they open in: whoever waits for his turn is named by the mission's number instead of the time */
