@@ -265,17 +265,25 @@ export class Grounds {
   private where(c: Camp): Vec { const one = c.walks && this.fight.dens.of(c.id).find((f) => f.alive); return one ? { ...one.pos } : c.mark; }
   private about({ c, back }: { c: Camp; back: number }): string { if (this.ground.closed && back > 0) return 'Beaten until you come another time'; if (back === Infinity) { const who = this.holder(c.id, c.mark); return who ? `First beat: ${who}` : 'They wait until you move on'; } const n = this.save.bands[c.id] ?? 0, half = this.fresh && !c.hard ? this.half(c) : null, now = half?.men.length ?? 0;
     if (back > 0) return half && !half.after && n % 2 ? `${now} more ${now > 1 ? 'come' : 'comes'} in ${clock(back)}` : `They come back in ${clock(back)}`; if (half?.after) return `Level ${this.stand(c)}, ${now} now and ${half.after} after ${now > 1 ? 'them' : 'him'}`; const men = this.dens.find((d) => d.id === c.id)!.foes; return `Level ${this.stand(c)}, ${men.length} of them${men.some(eliteOf) ? ', one of them hard' : ''}`; }
-  private takes(): void { const { save: { on }, job } = this; /* (also one he brought along from another visit) */ if (job && this.on(job)) { if (this.above(job)) this.unsaid = job.id; else if (this.unsaid === job.id) this.signs(job); } if (!job || this.on(job) || this.hurt || this.idle) return; on[this.key(job)] = { id: job.id, have: 0 }; this.signs(job); this.soon(); }
+  private takes(): void { const { save: { on }, job } = this; /* (also one he brought along from another visit) */ if (job && this.on(job)) { if (this.above(job)) this.unsaid = job.id; else if (this.unsaid === job.id) this.signs(job); } if (!job || this.on(job) || this.hurt || this.idle) return; const { bands } = this.save, k = `${job.id}.ahead`; on[this.key(job)] = { id: job.id, have: bands[k] ?? 0 }; delete bands[k]; this.signs(job); this.soon(); }
   private fell(f: Foe): void {
     const { visit, job } = this;
     for (const [id, { den }] of this.out) if (f.den === den) { visit.city.takeRare(id); if (!visit.won.rares.includes(id)) visit.won.rares.push(id); this.out.delete(id); this.soon(); }
-    if (job && !job.in && !job.deed && job.counts(f)) this.counts(job, f.rank === 'common' ? 1 : 3);
+    const n = f.rank === 'common' ? 1 : 3; if (job && !job.in && !job.deed && job.counts(f)) this.counts(job, n); else if (this.ground.closed) this.ahead(f, n);
     // (the first time that he beats the strong one of a gang something falls for certain; after that it is as the dice say)
     const { bands } = this.save; if (f.rank === 'elite' && f.den && !bands[`${f.den}.strong`]) { bands[`${f.den}.strong`] = 1; this.haul.prize(); this.soon(); }
   }
+  /** In a dungeon he may take the gangs in any order, and none comes back: whoever he beats for a contract that is not his yet counts for it all the same. (The deck of the Golden Carp before the
+   *  lodging under it: four men for nothing, and its contract was never to be had again) */
+  private ahead(f: Foe, n: number): void {
+    const { save: { bands, paid }, visit } = this, job = this.ground.jobs.find((j) => !j.work && !j.in && !j.deed && !this.on(j) && !this.shut(j) && !((paid[j.id] ?? 0) > visit.city.clock.now) && j.counts(f)); if (!job) return;
+    const k = `${job.id}.ahead`, have = (bands[k] ?? 0) + n; if (have < job.of) bands[k] = have; else { delete bands[k]; this.pays(job); } this.soon();
+  }
   private counts(job: Job, n: number): void {
-    const { visit, save: s } = this, on = this.on(job); if (!on) return; on.have = Math.min(job.of, on.have + n); this.soon(); if (on.have < job.of) return;
-    delete s.on[this.key(job)]; s.done++; s.paid[job.id] = visit.city.clock.now + AGAIN; this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('contract', job.pays), `Contract: ${job.name}`); if (s.done % PRIZE === 0) this.haul.prize(); if (job.chain?.reward) this.haul.reward(job.chain.reward);
+    const { save: s } = this, on = this.on(job); if (!on) return; on.have = Math.min(job.of, on.have + n); this.soon(); if (on.have < job.of) return; delete s.on[this.key(job)]; this.pays(job);
+  }
+  private pays(job: Job): void {
+    const { visit, save: s } = this; s.done++; s.paid[job.id] = visit.city.clock.now + AGAIN; this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('contract', job.pays), `Contract: ${job.name}`); if (s.done % PRIZE === 0) this.haul.prize(); if (job.chain?.reward) this.haul.reward(job.chain.reward);
   }
   /** a rare is there while the city says so. Whoever is fighting it goes on fighting it */
   private rounds(): void { for (const r of this.ground.rares) this.round(r); }

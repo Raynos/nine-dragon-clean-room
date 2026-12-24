@@ -52,6 +52,12 @@ describe('the street once its mission is over', () => {
     r.look.yaw = 0; run(25); expect(camp().length, 'he looks at the place').toBe(0); expect(mmo.tasks[0].lines[1].text, 'and is told so').toBe('They wait until you move on'); expect(mmo.marks.some((m) => m.id === 'g.camp')).toBe(false);
     r.look.yaw = Math.PI; run(1); expect(camp().map((f) => f.kind.id), 'behind his back, and others').toEqual(['cleaver', 'cleaver']); expect(mmo.marks[0].back).toBeUndefined();
   });
+  it('pays in a dungeon for whichever gang he beats first, though the contract he has is on another one', async () => {
+    const like = (p: { x: number; y: number; z: number }): Ground => { const g = at(p), [c] = g.camps; return { ...g, closed: true, rares: [], camps: [{ ...c!, id: 'g.first', mark: { ...p, z: p.z + 60 }, box: { min: { x: p.x - 3, y: p.y - 1, z: p.z + 58 }, max: { x: p.x + 3, y: p.y + 2, z: p.z + 62 } } }, c!], jobs: ['first', 'camp'].map((id) => ({ id: `g.${id}-job`, name: id, text: '', of: 2, counts: (f) => f.den === `g.${id}`, at: p })) }; };
+    const r = await ring({ level: 3 }), { visit, run, camp, falls } = await open(shelf(), like({ ...r.hero.pos })); run(0.5); const save = () => visit.file.hero.get(jobsPart);
+    expect(save().on.g?.id).toBe('g.first-job'); const [one, two] = [...camp()]; falls(one!); run(0.5); expect(save().paid).toEqual({}); expect(save().bands['g.camp-job.ahead']).toBe(1);
+    falls(two!); run(0.5); expect(Object.keys(save().paid), 'paid at once').toEqual(['g.camp-job']); expect(save().bands['g.camp-job.ahead']).toBeUndefined(); expect(save().on.g?.id, 'and he keeps the one he has').toBe('g.first-job');
+  });
   it('does not wait for a man who gave up and still stands there: he goes once nobody looks, and the next ones come when it says so', async () => {
     const { visit, r, run, camp, falls } = await open(); r.look.yaw = 0; run(0.5); const [one, two] = [...camp()]; falls(one); quits(two); run(0.5); expect(camp().map((f) => f.yielded), 'he sees him').toEqual([true]);
     run(4); expect(camp(), 'still in the picture').toEqual([two]); r.look.yaw = Math.PI; run(1); expect(camp(), 'he is gone').toEqual([]); run(16); expect(camp().map((f) => [f.kind.id, f.yielded])).toEqual([['cleaver', false], ['cleaver', false]]);

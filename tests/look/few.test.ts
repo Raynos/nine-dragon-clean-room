@@ -17,3 +17,4 @@ describe.each(Object.entries(few))('%s', (place, lists) => {
     }
   });
 });
+test('a place that has a chest has it open as well: it becomes the other one when he opens it (src/zone/laid.ts)', () => { for (const [place, lists] of Object.entries(few)) if (lists.finds?.['iron-chest']) expect(Object.keys(lists.finds), place).toContain('iron-chest-open'); });
