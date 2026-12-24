@@ -1,5 +1,5 @@
 // The north road (W16) by keys, for somebody of level 3: from Kitchen Line along the western cliff, over the dam past the valve house, along the eastern cliff to the public stair at Station Road,
-// and the whole way back; the men who take a spoonful of every bowl, and their contract; the bowl for Auntie Bik; soup on the dam; and the railing, the low wall over the sea and the opening in it.
+// and the whole way back; the men who take a spoonful of every bowl, and their contract; the bowl for Auntie Bik; soup on the dam; and the railing, both low walls and the two openings to the stairs in the gorge.
 
 export const save = 'after-mission-6', as = { level: 3, coins: 600 }, opens = ['north-road', 'north-dam', 'north-road-east'];
 const Y = 250.12, GANG = 'north-dam.toll', back = (way) => [...way].reverse();
@@ -11,8 +11,10 @@ const go = async (w, what, way) => {
   for (const [i, [x, z]] of way.entries()) { await heals(w); await w.e.walk(x, z, 1.2, 22, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 2.2 || Math.abs(v.y - Y) > 1.1) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); }
   return w.check(what, true, w.text(await w.is()));
 };
-/** what stands there holds him who walks against it for three seconds */
-const holds = async (w, what, x, z, yaw) => { await w.put([x, Y + .05, z], yaw, 1000); await w.p.keyboard.down('KeyW'); await w.wait(3000); await w.p.keyboard.up('KeyW'); const v = await w.is(); w.check(`${what} holds him who walks`, Math.abs(v.y - Y) < .5, w.text(v)); };
+/** What stands there holds him who walks against it for three seconds: he is still at that height, and no more than `far` metres from where he set out (the edge is 4 to 5 m away, and a gate that let him through once passed by its height alone) */
+const holds = async (w, what, x, z, yaw, far = 5) => { await w.put([x, Y + .05, z], yaw, 1000); await w.p.keyboard.down('KeyW'); await w.wait(3000); await w.p.keyboard.up('KeyW'); const v = await w.is(), went = Math.hypot(v.x - x, v.z - z); w.check(`${what} holds him who walks`, Math.abs(v.y - Y) < .5 && went < far, `${went.toFixed(1)} m on, ${w.text(v)}`); };
+/** through an opening he gets, and finds ground at that height behind it */
+const passes = async (w, what, x, z, yaw) => { await w.put([x, Y + .05, z], yaw, 1000); await w.p.keyboard.down('KeyW'); await w.wait(1400); await w.p.keyboard.up('KeyW'); await w.wait(700); const v = await w.is(), went = Math.hypot(v.x - x, v.z - z); w.check(`${what} lets him through onto firm ground`, Math.abs(v.y - Y) < .5 && went > 4, `${went.toFixed(1)} m on, ${w.text(v)}`); };
 const paid = (w) => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.done ?? 0);
 const use = async (w, what) => { const v = await w.until((q) => q.use, 6); w.check(what, !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(1800); w.say('   it says:', (await w.words(500)).slice(-200)); } };
 
@@ -28,5 +30,5 @@ export default [
     const had = await paid(w); await w.put([-107.6, Y + .05, -133], w.WEST, 1500); await w.e.walk(-109.6, -132.5, .6, 12, { flat: true }); await use(w, 'the bowl is to be had'); await go(w, 'with it back along the road', back(WEST.slice(2, 6))); await w.e.walk(-125.4, -72, .6, 12, { flat: true }); await use(w, 'and Auntie Bik takes it'); w.check('that one is paid', (await paid(w)) > had);
   }],
   ['soup', 90, async (w) => { await w.counter([24.7, Y + .05, -237.5], w.NORTH, 'warm soup on the dam'); await w.counter([-111.7, Y + .05, -85.4], -2.3, 'hot soup on the road'); }],
-  ['edges', 160, async (w) => { await w.arrives('north-dam/stop'); await holds(w, 'the railing over the gorge', -101.4, -110, w.EAST); await holds(w, 'the low wall over the sea', 20, -236.2, w.NORTH); await holds(w, 'the low wall over the city', -60, -229.2, w.SOUTH); await holds(w, 'the shut opening to the stairs in the gorge', -99, -182.5, w.EAST); await holds(w, 'the shut opening in the rock', -102.4, -182.5, w.WEST); }],
+  ['edges', 160, async (w) => { await w.arrives('north-dam/stop'); await holds(w, 'the railing over the gorge', -101.4, -110, w.EAST); await holds(w, 'the low wall over the sea', 20, -236.2, w.NORTH); await holds(w, 'the low wall over the city', -60, -229.2, w.SOUTH, 6.5); await passes(w, 'the opening to the stairs in the gorge', -99.4, -182.5, w.EAST); await passes(w, 'the opening to the gold street', -102.4, -182.5, w.WEST); }],
 ];
