@@ -57,4 +57,5 @@ export default [
     const down = await w.until((q) => q.y < 470, 30); let q = await here(w), last = q.y + 1; for (const end = Date.now() + 90_000; Date.now() < end && Math.abs(q.y - last) > .02;) { last = q.y; await w.wait(700); q = await here(w); } const is = await w.is(); w.check('he leaps from the roof and lands alive', down.y < 470 && is.hp > 0, `${tells(q)}, ${w.text(is)}`);
   }],
   ['again', 90, async (w) => { await w.put(at(19, F[7], 11), w.WEST, 1500); await w.again('beside the stove'); }],
+  /* every contract of the house has been paid by now */ ['paid', 30, async (w) => { const paid = Object.keys(await w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.paid ?? {})); for (const id of ['last-roof.watch-off', 'last-roof.shift-ends', 'last-roof.blades-out', 'last-roof.governor-stops', 'last-roof.coal']) w.check(`the contract ${id} is paid`, paid.includes(id)); }],
 ];

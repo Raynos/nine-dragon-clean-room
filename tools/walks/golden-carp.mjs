@@ -52,4 +52,5 @@ export default [
   }],
   ['kwok', 620, async (w) => { await whole(w, 17); await bout('Kwok', 'kwok', 'golden-carp/stop')(w); }],
   ['again', 90, async (w) => { await w.put(at(0, 0, 9.6), w.SOUTH, 2500); await w.again('in the dining hall'); }],
+  /* every contract of the house has been paid by now */ ['paid', 30, async (w) => { const paid = Object.keys(await w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.paid ?? {})); for (const id of ['golden-carp.gaming', 'golden-carp.lodging', 'golden-carp.deck', 'golden-carp.supper']) w.check(`the contract ${id} is paid`, paid.includes(id)); }],
 ];
