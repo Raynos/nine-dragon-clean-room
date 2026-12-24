@@ -33,7 +33,7 @@ export const BRIDGE = [-.66, 1.77] as const;
 export function railLines(): (readonly [V3, V3])[] {
   const OUT = HALF - .06, all: (readonly [V3, V3])[] = [];
   for (const road of [LOW, HIGH]) {
-    const at = (p: Plate, q: number): V3 => onPlate(p, q, OUT); let from = at(road[0]!, -road[0]![3] / 2 - .08);
+    const at = (p: Plate, q: number): V3 => onPlate(p, q, OUT); /* (first across the northern end, from the rock to the gorge: it was open, 5 m before a house's wall) */ const north = .06 - road[0]![3] / 2; let from = at(road[0]!, north); all.push([onPlate(road[0]!, north, -HALF), from]);
     road.forEach((p, i) => {
       const next = road[i + 1], end = p[3] / 2, q = next && at(next, -next[3] / 2 + .05), e = at(p, end), aside = q ? Math.max(0, Math.hypot(q[0] - e[0], q[2] - e[2]) - .35) : 0, till = at(p, next ? end - Math.min(.35, aside) : end + (road === HIGH ? -.06 : .08));
       if (p[2] > 155 && p[1] === -91.67) { all.push([from, at(p, GAP[0])], [at(p, GAP[1]), till]); } else all.push([from, till]);
