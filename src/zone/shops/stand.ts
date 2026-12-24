@@ -8,7 +8,7 @@ import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Zone } from '../open';
 
-export interface Keeper { /** the mark he stands on (game.marks), the pin and the shop */ id: string; name: string; /** the button */ word: string; /** a finished head (src/faces/heads) */ head: string; role: GangRole; /** how near one has to come, over the counter (m) */ reach: number; /** he holds this out in both hands, level (its middle at the origin) */ tray?: () => THREE.Object3D }
+export interface Keeper { /** the mark he stands on (game.marks), the pin and the shop */ id: string; name: string; /** the button */ word: string; /** a finished head (src/faces/heads) */ head: string; role: GangRole; /** how near one has to come, over the counter (m) */ reach: number; /** whose voice (src/zone/aside/counters.ts) */ speaks?: string; /** he holds this out in both hands, level (its middle at the origin) */ tray?: () => THREE.Object3D }
 const HAIR: RGB = [0.014, 0.012, 0.012];
 export const HIDE: RGB = [0.1, 0.05, 0.028], SOOT: RGB = [0.05, 0.052, 0.058];
 /** a working coat to the hip, and what goes over it */
@@ -20,7 +20,7 @@ const NEAR = 34, GONE = 42, L = new THREE.Vector3(), R = new THREE.Vector3();
 export class Stand {
   /** what is in his hands */ tray: THREE.Object3D | null = null;
   private body: Standing | null = null; private asked = false; private over = false;
-  constructor(private readonly o: Zone, private readonly k: Keeper, readonly mark: { at: { x: number; y: number; z: number }; facing: number }) {}
+  constructor(private readonly o: Zone, readonly k: Keeper, readonly mark: { at: { x: number; y: number; z: number }; facing: number }) {}
   private async comes(): Promise<void> {
     const { o, k, mark: { at, facing } } = this, parts = await partsOf(k.role, 'npc', true); if (this.over) return;
     const make = await Standing.making(o.game.scene, k.role, { ...at, facing }, { parts }); if (this.over) return;

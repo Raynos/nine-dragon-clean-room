@@ -3,6 +3,7 @@ import type { Mark, Mmo, Task } from '../../mmo/state';
 import type { Page } from '../../menu/data';
 import { Grounds } from '../grounds';
 import { errand } from '../pay';
+import { hands } from '../aside/aside';
 import type { Offer, Part } from '../open';
 import { Props } from '../stories/props';
 import { Doing } from '../works';
@@ -19,7 +20,7 @@ export default {
     /** a street without a gang and without a board: each of them asks him himself */
     let asking: readonly Offer[] = [], askers = ''; const asked = (): readonly Offer[] => {
       const all = grounds.askers, now = all.map((j) => j.id).join(); if (now === askers) return asking; askers = now;
-      return (asking = all.map((j) => ({ id: `${j.id}.asks`, at: j.at, reach: 1.8, word: j.work!.kind === 'bring' ? j.work!.take.word : 'Lend a hand', press: () => { o.game.sound('cloth', o.game.hero.pos); grounds.take(j.id); o.mmo.job = j.id; } })));
+      return (asking = all.map((j) => ({ id: `${j.id}.asks`, at: j.at, reach: 1.8, word: j.work!.kind === 'bring' ? j.work!.take.word : 'Lend a hand', press: () => { o.game.sound('cloth', o.game.hero.pos); grounds.take(j.id); o.mmo.job = j.id; if (j.work!.kind === 'bring') hands(o, j.id, 0, j.work!.take.at); } })));
     };
     // what he carries for somebody is on his back, and made only where there is something to carry
     const props = o.ground.jobs.some((j) => j.work?.kind === 'bring') ? new Props(o.game) : null, thing = props?.add(parcel); void props?.readies();

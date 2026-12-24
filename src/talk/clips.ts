@@ -34,11 +34,13 @@ export function fresh(paths: Readonly<Record<string, string>>, words: Readonly<R
   return out;
 }
 type Takes = ReadonlyMap<string, readonly string[]>;
+/** What is said in passing (src/zone/aside): their names hold their words, so an old one is never asked for */
+export const ASIDES: readonly string[] = ['counters', 'givers', 'asks', 'rooms', 'gangs'];
 const known = new Map<string, Takes | Promise<Takes>>(), NONE: Takes = new Map();
 function takesIn(quest: string): Takes | Promise<Takes> {
   const list = lists[`./voices/${quest}.ts`], had = known.get(quest); if (had) return had; if (OWN_ONLY || !list) return NONE;
   // (a list that did not come is no fault: the words go on without a voice, and the next line asks again)
-  const comes = list().then((l) => { const takes = fresh(l.files, l.said, captions(quest)); known.set(quest, takes); return takes; }, () => { known.delete(quest); return NONE; });
+  const comes = list().then((l) => { const takes = fresh(l.files, l.said, ASIDES.includes(quest) ? new Map(Object.entries(l.said)) : captions(quest)); known.set(quest, takes); return takes; }, () => { known.delete(quest); return NONE; });
   known.set(quest, comes); return comes;
 }
 /** the takes of a voice, best first; at once when its quest has spoken before */

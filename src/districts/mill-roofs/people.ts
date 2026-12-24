@@ -9,7 +9,7 @@ const one = (id: string, d: Deck, x: number, z: number, turn: number, does: Stan
 const seat = (id: string, k: number, side: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => { const [x, z] = BENCHES[k]!, [X, Y, Z] = benchAt([x + side * .36, z], .03); return { ...one(id, SEATS, x, z, N, does, { role: 'sitter', seat: .46, ...more }), at: { x: X, y: Y, z: Z } }; };
 export const people: People = {
   stands: [
-    one('reel', MARKET, 1.2, 7.1, N, 'crate', { voice: 'porter', name: 'Water carrier' }), one('shows', FILM, 3.4, 7, S, 'hip', { voice: 'shop', name: 'Projectionist' }),
+    one('reel', MARKET, 1.2, 7.1, N, 'crate', { voice: 'porter', name: 'Water carrier' }), one('shows', FILM, 3.4, 7, S, 'hip', { voice: 'tiles', name: 'Projectionist' }),
     one('corn', MARKET, -8, -3, E, 'sack', { voice: 'granny', name: 'Mrs Pang' }), one('birds', LOFTS, .5, 10.2, N, 'cage', { voice: 'tiles', name: 'Pigeon keeper' }),
     one('fruit', MARKET, -9.4, -4.6, E, 'calls', { role: 'vendor', voice: 'bun' }), one('greens', MARKET, -9.4, 2.2, E, 'over', { role: 'vendor', voice: 'granny' }), one('fish', MARKET, 9.4, -3.8, W, 'calls', { role: 'vendor', voice: 'skewer' }), one('cloth', MARKET, 9.4, 3.2, W, 'fold', { role: 'vendor', voice: 'shop' }), one('sweets', MARKET, 6.2, 7.9, N, 'over', { role: 'vendor', voice: 'bun' }),
     one('buys-1', MARKET, -7.4, 2.4, W, 'haggles', { role: 'customer', voice: 'porter', hours: [7, 23] }), one('buys-2', MARKET, 7.5, -3.5, E, 'haggles', { role: 'customer', voice: 'tiles', hours: [8, 23] }), one('looks', MARKET, 9.5, -7, 135, 'rail', { voice: 'bun' }), one('smokes', MARKET, -9.4, 7.8, W, 'chats', { voice: 'porter' }),

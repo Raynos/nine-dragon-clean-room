@@ -4,6 +4,7 @@
 import type { Vec } from '../core/hook';
 import type { DenFoe } from '../foes/dens';
 import type { Mark } from '../mmo/state';
+import { hands, no, yes } from './aside/aside';
 import type { Offer, Zone } from './open';
 
 /** a place of it, and the word on the button there */
@@ -35,7 +36,7 @@ export class Doing {
   lines: { text: string }[] = []; at: Vec | null = null; marks: readonly Mark[] = []; offers: readonly Offer[] = []; /** he has it on his back */ carries = false;
   private left = Infinity; private next = 0; private on = false; private readonly asked = new Set<number>(); private wave = 0; private since = 0; /** s since he knocked at the right one, whose answer comes first */ private heard: number | null = null; private readonly dens: string[] = []; private may = true;
   constructor(readonly id: string, private readonly name: string, private readonly text: string, readonly work: Work, /** steps behind him */ private have: number, /** another one each time: who knows it */ private readonly turn: number,
-    private readonly o: Pick<Zone, 'fight' | 'game' | 'mmo' | 'haul'>, private readonly steps: (have: number) => void) { if (work.kind === 'bring' && have) this.left = work.secs ?? Infinity; this.shows(); }
+    private readonly o: Pick<Zone, 'fight' | 'game' | 'mmo' | 'haul'> & Partial<Pick<Zone, 'voice' | 'film'>>, private readonly steps: (have: number) => void) { if (work.kind === 'bring' && have) this.left = work.secs ?? Infinity; this.shows(); }
 
   private far(p: Vec): number { const h = this.o.game.hero.pos; return Math.hypot(p.x - h.x, p.z - h.z) + (Math.abs(p.y - h.y) > 2.2 ? 99 : 0); }
   private says(text: string): void { this.o.mmo.note({ type: 'say', text }); }
@@ -49,12 +50,12 @@ export class Doing {
     this.carries = w.kind === 'bring' && have === 1; this.offers = [];
     if (w.kind === 'bring') {
       w.tells?.(have); const to = have ? w.give : w.take; this.lines = [{ text: `${time}${have ? w.to : this.text}` }]; this.at = to.at; this.marks = [goal(to.at)];
-      this.may = to.lets?.() ?? true; if (this.may) this.offers = [offer(have ? 'give' : 'take', to, () => { this.o.game.sound('cloth', this.o.game.hero.pos); if (!have) this.left = w.secs ?? Infinity; this.step(); if (this.have < 2) this.shows(); })]; return;
+      this.may = to.lets?.() ?? true; if (this.may) this.offers = [offer(have ? 'give' : 'take', to, () => { this.o.game.sound('cloth', this.o.game.hero.pos); hands(this.o, id, have ? 1 : 0, to.at); if (!have) this.left = w.secs ?? Infinity; this.step(); if (this.have < 2) this.shows(); })]; return;
     }
     if (w.kind === 'find') {
       if (this.heard !== null) { this.lines = [{ text: this.text }]; this.at = null; this.marks = []; return; }
       const open = w.at.map((at, i) => ({ at, i })).filter(({ i }) => !this.asked.has(i)); this.lines = [{ text: this.text }]; this.at = open.reduce((a, b) => (this.far(b.at) < this.far(a.at) ? b : a)).at; this.marks = open.map(({ at, i }) => goal(at, i));
-      this.offers = open.map(({ at, i }) => offer(`ask${i}`, { at, word: w.word }, () => { if (w.knocks) this.o.game.sound(w.knocks.sound, at); if (i === this.turn % w.at.length) { if (w.knocks) { this.heard = 0; this.shows(); } else { if (w.yes) this.says(w.yes); this.step(); } return; } this.asked.add(i); this.says(typeof w.no === 'string' ? w.no : w.no[i] ?? w.no[0]!); this.shows(); })); return;
+      this.offers = open.map(({ at, i }) => offer(`ask${i}`, { at, word: w.word }, () => { if (w.knocks) this.o.game.sound(w.knocks.sound, at); if (i === this.turn % w.at.length) { if (w.knocks) { this.heard = 0; this.shows(); } else { if (w.yes) this.says(w.yes); else yes(this.o, id, at); this.step(); } return; } this.asked.add(i); const text = typeof w.no === 'string' ? w.no : w.no[i] ?? w.no[0]!; this.says(text); if (!w.knocks) no(this.o, id, text, at); this.shows(); })); return;
     }
     if (w.kind === 'run') {
       const at = w.through[this.next]!; this.lines = [{ text: `${time}${this.text}` }]; this.at = at; this.marks = [goal(at)];
