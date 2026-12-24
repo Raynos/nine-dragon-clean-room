@@ -10,7 +10,7 @@ const spot = (d: Deck, x: number, z: number, turn: number): Mark => { const [X, 
 const round = (n: number, y0: number, y1: number, z1 = OUT + .1) => { const d = deck(0, n), h = half(z1), p = [[-h, 0], [h, 0], [-h, z1], [h, z1]].map(([x, z]) => on(d, x!, z!)), xs = p.map((q) => q[0]), zs = p.map((q) => q[2]); return { min: { x: Math.min(...xs), y: y0, z: Math.min(...zs) }, max: { x: Math.max(...xs), y: y1, z: Math.max(...zs) } }; };
 const LOW = FLOORS[0] - 1.3, HIGH = NEST.y + 4, walk = SLICES.map((n) => round(n, LOW, FLOORS[3] + 5)), all = [...walk, ...[CRANE, NEST].map((d) => ({ min: { x: d.x - 3.2, y: d.y - 1, z: d.z - 3.2 }, max: { x: d.x + 3.2, y: d.y + 4, z: d.z + 3.2 } }))];
 export const card: Card = {
-  id: 'hanging-galleries', partOf: 'new-tower', number: 21, name: 'The New Tower', stops: { stop: 'The Hanging Galleries' },
+  open: true, id: 'hanging-galleries', partOf: 'new-tower', number: 21, name: 'The New Tower', stops: { stop: 'The Hanging Galleries' },
   box: { min: { x: Math.min(...walk.map((b) => b.min.x)), y: LOW, z: Math.min(...walk.map((b) => b.min.z)) }, max: { x: Math.max(...walk.map((b) => b.max.x)), y: HIGH, z: Math.max(...walk.map((b) => b.max.z)) } }, walk: all,
   // what the city hangs on the tower's face where the galleries are now: it was only hidden, and would stand in his way unseen. (The tower's walls are longer than such a box, and stay)
   gone: SLICES.map((n) => { const [x, , z] = on(deck(0, n), 0, 1.7); return { min: { x: x - 6.3, y: UP + 4.5, z: z - 6.3 }, max: { x: x + 6.3, y: NEST.y + 4, z: z + 6.3 } }; }), covers: SLICES.map((n) => { const [x, , z] = on(deck(0, n), 0, 1.7); return { min: { x: x - 6.3, y: UP + 4.5, z: z - 6.3 }, max: { x: x + 6.3, y: TOP + .5, z: z + 6.3 } }; }),

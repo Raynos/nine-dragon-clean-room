@@ -1,6 +1,6 @@
 // The Hanging Galleries before the New Tower, by keys: up from the letter walk by the scaffold stair, along all four storeys and back down again; up to the crane and the lookout by the hook; the toll
 // men and their foreman; and the curtains for the top. As one is who comes there: on level 18.
-export const save = 'after-mission-6', as = { level: 18, coins: 600 }, opens = ['hanging-galleries'];
+export const save = 'after-mission-6', as = { level: 18, coins: 600 };
 // (slices of the tower as in src/districts/tower-walk/plan.ts: x along the wall, z out from it)
 const UP = 250.04, F = [0, 1, 2, 3].map((k) => 259.5 + k * 205.5 / 54), at = (n, x, z, y) => { const a = (n + .5) * 11.25 * Math.PI / 180, t = Math.PI / 2 - a; return [120 + Math.cos(a) * 45 + Math.cos(t) * x + Math.sin(t) * z, y, 140 + Math.sin(a) * 45 - Math.sin(t) * x + Math.cos(t) * z]; }, faces = (n, turn) => (90 - (n + .5) * 11.25 + turn) * Math.PI / 180;
 const TOLL = 'hanging-galleries.toll', TOP = 'hanging-galleries.foreman', here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x, y, z }; });
