@@ -1,6 +1,7 @@
 // A mission's place once the mission is over: the street is his to walk, its camps fill again, a rare comes by, and there is always a contract.
 // What stands where is the place's own (src/districts/<id>/zone.ts); this keeps it to the save and tells the screen. It draws nothing.
 import { RULES } from '../combat/data';
+import type { TalkerAt } from './open/talkers';
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
 import { PATIENCE, type Den, type DenFoe } from '../foes/dens';
@@ -69,6 +70,7 @@ export interface Ground {
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
   /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** its rounds: a row of rivets, the bad one found by ear (src/zone/open/rounds.ts) */ rounds?: readonly RoundAt[]; /** trays on a rope, pulled up to somebody's window (src/zone/open/hoists.ts) */ hoists?: readonly HoistAt[]; /** kites flown against each other, line over line (src/zone/open/kite-fights.ts) */ kiteFights?: readonly KiteFightAt[]; /** a bed whose machine has stopped: he breathes for whoever lies there, by hand and on the beat (src/zone/open/breaths.ts) */ breaths?: readonly BreathAt[]; /** lamps he lights against the clock, in any order (src/zone/open/lamps.ts) */ lamps?: readonly LampsAt[]; /** post that he sorts into nine boxes against the clock (src/zone/open/sorting.ts) */ sorting?: readonly SortingAt[]; /** races against a rival who goes beside him (src/zone/open/chases.ts) */ chases?: readonly ChaseAt[]; /** where they fight for money (src/zone/open/arena.ts) */ arena?: ArenaAt; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[]; /** where he may simply sit (src/zone/open/seats.ts) */ seats?: readonly SeatAt[];
   /** what he pulls and lets go again, by a hold (src/zone/open/levers.ts); `show`: the name its own look knows it by, `on` and `off` */ levers?: readonly { id: string; at: Vec; /** m */ reach?: number; /** s */ hold?: number; /** the word that pulls it */ on: string; /** the word that lets it go */ off: string; show: string }[];
+  /** who says something when he asks, a line at a time (src/zone/open/talkers.ts) */ talkers?: readonly TalkerAt[];
   /** who lives there (src/zone/open/people.ts) */ people?: People;
 }
 export interface Rare extends Round { name: string; level: number; /** where the city's own ways don't reach, as for a camp */ roof?: Box3; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }
