@@ -33,6 +33,7 @@ export const HEARD: Readonly<Record<string, Hears>> = {
   'swallow-walk': { bed: { market: .22, wind: .2, town: 1.1 }, calls: [['paper', 3, 8], ['cup', 12, 26, ['tea']], ['rope', 14, 32, ['bridge']]] },
   'painters-yard': { bed: { market: .24, town: .7, below: .2 }, calls: [['broom', 14, 34], ['wood', 9, 22, ['stage']], ['cup', 10, 24]] },
   'ice-yard': { bed: { market: .3, drips: .34, below: .24 }, calls: [['saw', 8, 20, ['carp']], ['drop', 5, 14], ['cup', 12, 28]] },
+  /* (the market through 48 m of ceiling: of the band only the drum) */ 'under-market': { bed: { market: .3, drips: .34, below: .16, hum: .05 }, calls: [['plates', 2.5, 7, ['wash']], ['band-above', 6, 13], ['pulley', 9, 21, ['rope']], ['drop', 7, 16]] },
   'sign-yard': { bed: { hum: .7, market: .2, below: .2 }, calls: [['tuning', 14, 34, ['phoenix']], ['click', 5, 13], ['cup', 14, 30]] },
   'bell-round': { bed: { wind: .5, town: .5, market: .08 }, calls: [['glass-bells', 3.5, 9], ['small-bell', 9, 24, ['row']], ['bell', 30, 70, ['bell'], .8]] },
   'kite-roofs': { bed: { market: .1, wind: .22, town: 1.2, hum: .1 }, calls: [['paper', 4, 11], ['cloth', 9, 22, ['lane', 'yard']]] },
