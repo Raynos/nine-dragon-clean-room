@@ -17,7 +17,7 @@ import { seat } from './where';
 /** the shutter in the theatre's own frame (src/kit/rooms/seats.ts): the floor before it, and where it hangs. `knees`: how far it is open while he runs up to it */
 export const STEEL = { y: 28 * Math.sin(0.21), z: -28 * Math.cos(0.21) - 4.2, half: 3.8, knees: 1.1, back: 1.66, tall: 2.3 } as const;
 /** how far it is open now (m) */
-export const shutter = { open: STEEL.knees as number };
+export const shutter = { open: STEEL.knees as number, /** how strong the lamp is that stands outside, on the lens' side, while they hold it (inner.ts): without it all of them were black on dark red. It has to be near the lens: the room counts no lamp further than 11 m from it */ glow: 0 };
 /** the steel and the iron bar under it: both go with `shutter.open` */
 export function steel(): { shape: Shape; at(t: number, m: Matrix4): void }[] {
   const s = new Shape(), bar = new Shape(), { half, tall, y, z } = STEEL;
@@ -44,7 +44,7 @@ const paler = (game: Game, share: number): (() => void) => {
 export const c8: Beat = ({ game }) => {
   const at = (x: number, out: number, up = 0.03): Vec => ({ x, y: STEEL.y + up, z: STEEL.z - out }), him = at(1.4, 2.7), was = game.armed; let t = 0, n = 0, over = false, folk: Residents | null = null, gone = false, kang: Standing | null = null, her: HeroState | null = null, far: Across | null = null, held = 0;
   const done = new Set<string>(), once = (what: string, from: number, f: () => void): void => { if (t >= from && !done.has(what)) { done.add(what); f(); } };
-  game.hero.empty(); game.armed = false; game.put({ at: him, facing: Math.PI }); shutter.open = STEEL.back; void children(game).then((r) => { if (!gone) folk = r; });
+  game.hero.empty(); game.armed = false; game.put({ at: him, facing: Math.PI }); shutter.open = STEEL.back; shutter.glow = 16; void children(game).then((r) => { if (!gone) folk = r; });
   let hush: (() => void) | null = null; if (painted()) void across(game).then((a) => { if (gone) a?.stop(); else if (t < AT.cut - AHEAD) { far = a; void a?.readies(); } else { a?.stop(); console.warn('the block falls behind the black: its picture came too late'); } });
   const dark = (): number => AT.cut + (far ? AT.quiet : 0), full = painted() ? paler(game, 0.2) : null;
   return {
@@ -71,6 +71,6 @@ export const c8: Beat = ({ game }) => {
     },
     // (an upright picture is opened so far that all three at the steel are in it)
     lens: () => { if (far?.shown) { /* (the city's own metres: everything else here is told in the theatre's) */ const l = far.lens(), { door } = seat(game); return { ...l, eye: door.from(l.eye), look: { ...l.look, yaw: l.look.yaw - door.out } }; } const wide = game.camera.aspect < 1 ? 1.62 : 1; return t < AT.turns ? shot(at(-2.5, 5.9, 0.7), at(wide > 1 ? -0.45 : 0.2, 0.6, 1.12), 40 * wide) : shot(at(2.9, 5.6, 1.75), at(-0.2, 0, 1.05), 38 * wide); },
-    stop() { gone = true; full?.(); hush?.(); far?.stop(); game.armed = was; shutter.open = STEEL.knees; Cast.of(game).give('kang', done); her && game.zhen?.group.removeFromParent(); folk?.away('boy'); folk?.away('sister'); folk?.draw(0); },
+    stop() { gone = true; full?.(); hush?.(); far?.stop(); game.armed = was; shutter.open = STEEL.knees; shutter.glow = 0; Cast.of(game).give('kang', done); her && game.zhen?.group.removeFromParent(); folk?.away('boy'); folk?.away('sister'); folk?.draw(0); },
   } satisfies Playing;
 };

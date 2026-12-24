@@ -3,7 +3,7 @@
 // clear when the roof cracks, not whether he fought. Then her cart: he strikes, or takes the other end. The two are kept apart.
 //
 // The doorway's sill is the zero point of the whole place, and he looks +z out of it. She and the squad are the fight's, and that is the city's: `here` says where one of them is on the roof.
-import { BLOCK } from './ground';
+import { BLOCK, strayed } from './ground';
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -89,6 +89,7 @@ export class Roof implements Extra {
   private stood: Vec = V(0, 0, 3);
   edge(): void {
     const { hero, fight } = this.game, h = hero.pos; if (hero.grounded && h.y > -0.5 && Math.abs(h.x) < BLOCK.side - 1.5 && h.z < BLOCK.front - 1.2 && h.z > 0) this.stood = { ...h };
+    if (strayed(h, hero.grounded)) { puts(this.game, { ...this.stood, y: this.stood.y + 0.05 }); this.game.sound('wall_crack', this.stood); return; }
     if (h.y < -12 && hero.st !== 'zip') { const { fighter } = fight; puts(this.game, { ...this.stood, y: this.stood.y + 0.05 }); fighter.hp = Math.max(Math.ceil(fighter.maxHp * 0.15), fighter.hp - Math.ceil(fighter.maxHp * 0.2)); this.game.sound('wall_crack', this.stood); }
     for (const f of this.squad) if (this.here(f.pos).y < -4 && !f.gone && fight.foes.includes(f)) { f.yielded = true; fight.remove(f); }
   }

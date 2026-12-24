@@ -11,6 +11,7 @@ import { cartThings, painted } from '../../look/terrace/furnish';
 
 /** where they stand; the crack runs behind them (roof.ts, `line`) */
 const TAO: Vec = { x: -0.5, y: 0, z: 4.3 }, ZHEN: Vec = { x: 2.2, y: 0, z: 3.7 };
+/** the dust out of the crack: half as bright as other dust */ const HAZE = [0.25, 0.225, 0.19] as const;
 /** when (s): the first drop, high over it, the crack opens, she speaks, he slides, black, the end; and how far it drops (m) */
 const AT = { drops: 1.1, high: 3, opens: 3.5, speaks: 6.2, slides: 9.2, black: 11.4, over: 12.2 } as const, DEEP = 0.5;
 /** where the crack is, 0 to 1 from corner to corner */
@@ -37,12 +38,13 @@ function rooms(wide: number): { mesh: THREE.Mesh; on(k: number): void } {
 }
 
 export const c7: Beat = ({ game }) => {
-  let t = 0, over = false, gone = false, hush: (() => void) | null = null; const was = game.armed, own = new THREE.Group(), puffs = new Puffs(200), dark = [crack(), crack(4.6)], lit = rooms(3.4), done = new Set<string>();
+  let t = 0, over = false, gone = false, hush: (() => void) | null = null; const was = game.armed, own = new THREE.Group(), puffs = new Puffs(400), dark = [crack(), crack(4.6)], lit = rooms(3.4), done = new Set<string>();
   const once = (what: string, from: number, f: () => void): void => { if (t >= from && !done.has(what)) { done.add(what); f(); } };
   const him: HeroState = { ...idleState(), pos: { ...TAO }, facing: Math.atan2(ZHEN.x - TAO.x, ZHEN.z - TAO.z), armed: true }, her: HeroState = { ...idleState(), pos: { ...ZHEN }, facing: him.facing + Math.PI, armed: true, tied: true };
   game.put({ at: { ...TAO, y: 0.03 }, facing: him.facing }); game.armed = true; if (game.zhen) game.scene.add(game.zhen.group); own.add(puffs.mesh, ...dark, lit.mesh); game.scene.add(own); dark[1].visible = false; lit.on(0);
   if (painted()) { const cart = new THREE.Group(); cart.position.set(-3, 0, 3.4); cart.rotation.z = -0.1; own.add(cart); void cartThings().then((c) => { if (!gone) cart.add(...c.cart); }).catch((e: unknown) => console.warn('the cart does not come:', e)); }
-  const pours = (n: number, size: number): void => { for (let i = 0; i < n; i++) puffs.dust(crackAt(0.28 + 0.5 * Math.random()), 1, size * (0.6 + 0.8 * Math.random()), undefined, 0.2, 1.3); };
+  // (many, wide and thin, from under the edge of it: a few dense ones lay on the roof like cushions, and the low sun is full on them)
+  const pours = (n: number, size: number): void => { for (let i = 0; i < 3 * n; i++) puffs.dust({ ...crackAt(0.28 + 0.5 * Math.random()), y: -0.5 }, 1, 2 * size * (0.6 + 0.8 * Math.random()), HAZE, 0.07, 1.3); };
   /** how far the roof has gone (m), at once and with a jolt; and how far they still hang over it */
   const fell = (from: number): number => { const s = t - from; return s <= 0 ? 0 : Math.min(DEEP, 0.5 * 9.8 * s * s); }, hang = (from: number): number => { const s = t - from - 0.1; return s <= 0 || s > 0.32 ? 0 : 0.2 * Math.sin((Math.PI * s) / 0.32); };
   const shake = (from: number, k: number): number => { const s = t - from; return s < 0 ? 0 : k * Math.exp(-3.2 * s) * Math.sin(s * 47); };

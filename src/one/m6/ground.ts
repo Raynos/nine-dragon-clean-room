@@ -40,6 +40,8 @@ export const BLOCK = { floor: 2.78, down: -50, front: 8, side: 12, back: -6 } as
 export const CLIMB: readonly { x: number; y: number }[] = [{ x: -3.4, y: -41.6 }, { x: 3.2, y: -33.2 }, { x: -3.4, y: -24.9 }, { x: 3.2, y: -16.6 }, { x: -3.4, y: -8.2 }, { x: 0.6, y: 0 }];
 /** the boards he stands on under them, from and to so far out from the wall (m): before the real front's own cages, which reach 2.3 */
 export const DECK = { from: 2.4, to: 4.2 } as const;
+/** he stands on another house: in the city one can leap from this roof to the next, and nothing leads back up from there (`h` in the roof's metres) */
+export const strayed = (h: { x: number; z: number }, grounded: boolean): boolean => grounded && (h.z > BLOCK.front + 9 || h.z < BLOCK.back - 14 || Math.abs(h.x) > BLOCK.side + 6);
 /** how far out from the wall the poles hang: past the boards' edge, or the next ones hide them from under it */
 export const POLE = 4.8;
 /** where they have eaten, at the foot of the wall */

@@ -151,6 +151,8 @@ describe.skipIf(!existsSync(path))('in the city\'s own plan', () => {
       for (let i = 0; i < 9 * 60; i++) { pad.now += M.tick; pad.move.x = 0; pad.move.y = i < 240 ? 1 : 0; if (i < 240 && i % 40 === 30) pad.tap('jump'); fight.shield = true; fight.tick(pad, look); p.tick(M.tick); low = Math.min(low, ROOF_AT.from(hero.pos).y); }
       const h = ROOF_AT.from(hero.pos); if (low < -4) fell++; if (!hero.grounded || h.y < -0.6 || h.y > 4) out.push(`from ${x},${z} at ${k * 45}: ${[h.x, h.y, h.z].map((v) => v.toFixed(1)).join(' ')} ${hero.st}`); await new Promise((r) => { setTimeout(r); });
     }
+    // (with a run he gets as far as the roof across the gap, 5 m lower: no catch below it, and nothing leads back up)
+    g.put({ at: { x: 170, y: 236.75, z: 62.8 }, facing: 0 }); for (let i = 0; i < 90; i++) { pad.now += M.tick; pad.move.x = pad.move.y = 0; fight.tick(pad, look); p.tick(M.tick); } expect(ROOF_AT.from(hero.pos).y, 'back from the next house').toBeGreaterThan(-0.6); expect(ROOF_AT.from(hero.pos).z).toBeLessThan(9);
     p.stop(); expect(fell, 'he did go over it').toBeGreaterThan(3); expect(out).toEqual([]);
   }, 100_000);
   it('begins before the red door', () => { expect(flat(RED_DOOR.to(0, 0, 3.5), story.places['red-door-steps']!)).toBeLessThan(3); });

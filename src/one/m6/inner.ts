@@ -16,6 +16,7 @@ import type { Tools } from '../../zone/stories/story';
 import { AtDoor, Doorway } from '../m3/where';
 import { houseLamps, lampsOf } from './fall';
 import { fallen, theatre } from './ground';
+import { shutter, STEEL } from './shutter';
 import { AISLE_AT, FALL_AT, sits } from './where';
 
 const MANY = 4;
@@ -58,10 +59,10 @@ export async function theHouse(t: Tools, g: Game): Promise<Inner> {
 export async function theAisle(t: Tools, g: Game): Promise<Inner & { at: AtDoor }> {
   const p = await theatre({} as never), door = AISLE_AT, marks = p.marks, at = new AtDoor(g, door, marks, { id: 'theatre' }), { shapes, movers: goes = [] } = p.look!, still = drawn(t, shapes.theatre!, door.at), moved = movers(skinOf(still), goes); at.group.add(...(p.things ?? []) as THREE.Object3D[], moved.group); at.group.visible = false;
   /* (his feet too, which the page keeps between two ticks: whoever is in his arms goes by them) */ const game: Game = as(at.game, { get feet() { const { feet } = g as Game & { feet?: Vec }; return feet && door.from(feet); } } as object); sits(game, g, door);
-  const hung = turned(p.lamps ?? [], door.at), air = airOf(18.2, 0.32); let secs = 0;
+  const hung = turned(p.lamps ?? [], door.at), air = airOf(18.2, 0.32), by = door.to(-1.6, STEEL.y + 1.5, STEEL.z - 4.4), held: Omit<Lamp, 'power'> = { at: [by.x, by.y, by.z], colour: [1, 0.62, 0.3] }; let secs = 0;
   const room = new Inside(t, {
     sunless: true, shows: [at.group, still], air: () => air, solids: () => p.ground.solids.map((b) => ({ ...b, ...door.to(b.x, b.y, b.z) })), holds: (q) => { const h = door.from(q); return Math.abs(h.x) < 6 && h.y > -4 && h.y < 16 && h.z > -45 && h.z < 7; }, lamp: () => ({ at: g.hero.pos, power: 0, reach: 1 }),
-    burns: () => nearest(g.camera.position, g.hero.pos, [], hung),
+    burns: () => nearest(g.camera.position, g.hero.pos, shutter.glow ? [{ ...held, power: shutter.glow }] : [], hung),
   });
   return { game, room, at, draw(dt) { at.follow(); if (!room.on) return; secs += dt; moved.draw(secs); }, stop() { room.stop(); at.stop(); moved.stop(); } };
 }
