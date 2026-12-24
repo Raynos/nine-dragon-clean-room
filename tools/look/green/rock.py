@@ -3,7 +3,7 @@
 # The sheet is 14 m wide and repeats sideways. Its upper half is the top of the wall with roots and leaves, its lower half the bare
 # wall below, which repeats downwards too. The pictures are joined along the line where they differ least, never by a straight cut.
 # rock-form.webp: slopes to the right (red) and down (green), 128 is level; blue is how wet it is. rock-form.json: how far it stands out.
-# The game loads rock.ktx2: after a change, tools/look/catalogue/compress.py <basisu> flip src/look/green/rock.webp makes it anew.
+# The game loads rock.ktx2 and rock-form.ktx2: after a change, tools/look/catalogue/compress.py <basisu> flip src/look/green/rock.webp src/look/green/rock-form.webp makes them anew.
 import json, sys
 from pathlib import Path
 import numpy as np

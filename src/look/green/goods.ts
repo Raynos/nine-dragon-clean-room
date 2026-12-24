@@ -12,7 +12,7 @@ import { dice } from '../stand/street';
 import { between, pick } from '../things/make';
 import type { Green, Near, RGB } from './green';
 import form from './goods.json';
-import formUrl from './goods-form.webp';
+import formUrl from './goods-form.ktx2?url';
 import paintUrl from './goods.ktx2?url';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

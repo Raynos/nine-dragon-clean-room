@@ -18,7 +18,7 @@ import { between } from '../things/make';
 import type { Green } from './green';
 import { climber } from './plants';
 import form from './rock-form.json';
-import formUrl from './rock-form.webp';
+import formUrl from './rock-form.ktx2?url';
 import paintUrl from './rock.ktx2?url';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
