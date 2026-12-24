@@ -6,7 +6,7 @@ import type { Vec } from '../../src/core/hook';
 import type { Looks } from '../../src/zone/city/district';
 
 /** m over the floor between which a railing has its bars; how far out from the last floor it may stand; half of the piece of it that is looked at, and in how many cuts; m, thicker is no railing */
-const LOW = .4, HIGH = 1.35, OUT = 1.5, /** m: and how far in, before the last floor */ IN = 1.2, HALF = .45, CUTS = 5, THICK = .45, /** m, a cell of the grid */ CELL = 2;
+const LOW = .4, HIGH = 1.35, OUT = 1.5, /** m: and how far in, before the last floor */ IN = 1.2, HALF = .45, CUTS = 5, THICK = .45, /** m, a cell of the grid */ CELL = 2, /** m: what is lower is a kerb, and he may step over it */ KNEE = .55;
 interface Built { triangles: number; build(): THREE.BufferGeometry }
 /** all that a look draws, in the city's metres: nine numbers a triangle, and which of them lie in which cell */
 export interface Drawn { at: Float32Array; cells: ReadonlyMap<string, readonly number[]> }
@@ -42,7 +42,7 @@ export function railDrawn({ at, cells }: Drawn, p: Vec, [ox, oz]: readonly [numb
     if (from === Infinity) return null; cuts.push({ from, to, top });
   }
   // (it runs along the edge, thin, and ends at a rail's height: no house, no tree, no heap)
-  const mid = (k: 'from' | 'to' | 'top'): number => [...cuts].sort((a, b) => a[k] - b[k])[CUTS >> 1]![k]; if (mid('to') - mid('from') > THICK || mid('top') > HIGH + .3) return null;
+  const mid = (k: 'from' | 'to' | 'top'): number => [...cuts].sort((a, b) => a[k] - b[k])[CUTS >> 1]![k]; if (mid('to') - mid('from') > THICK || mid('top') > HIGH + .3 || mid('top') < KNEE) return null;
   return { off: mid('from'), high: mid('top') };
 }
 
