@@ -133,13 +133,14 @@ export const rideIn = (lift: Lift): Ride | undefined => rides.get(lift);
 let last: Ride | null = null; /** the ride that is on now, whoever asks */ export const riding = (): Ride | null => last;
 
 /** what a beat on the lift says and asks (`todo`: said beside the quest's step), in the car's metres */
-type OnLift = Goes & { readonly todo: { text: string; at?: Vec } | null };
+type OnLift = Goes & { /** for whoever plays it by keys (tests/one/m7-keys.ts) */ readonly ride: Ride; readonly todo: { text: string; at?: Vec } | null };
 /** The first stretch: up the plank, over from it on to the roof, the counting, and the two with their hooks, up to the second bridge. As long as he is not on it the rail's unseen edge is
  *  open there: whoever misses the roof is caught by aboard.ts */
 export const faces = (lift: Lift): Beat => ({ fresh }) => {
   if (fresh) lift.city.put({ at: HEAP.to(PLANK_MARK.at.x, PLANK_MARK.at.y, PLANK_MARK.at.z), facing: HEAP.out }); lift.stands(STOPS[0]); lift.holds(); const ride = Ride.of(lift, true), rail = HEAP.to(PLANK.x, 2.6, 18.5), shut = lift.city.fight.phys.opens(rail, 1.2); let open = true;
   const shuts = (): void => { if (open) { open = false; shut(); } }, local = (x: number, y: number, z: number): Vec => lift.at.door.from(HEAP.to(x, y, z));
   const playing: OnLift = {
+    ride,
     /* (up the steps first, and over the rail: straight at the roof the rail is in his way) */ get to() { if (ride.aboard) return null; const p = HEAP.from(lift.city.hero.pos), by = Math.abs(p.x - PLANK.x) < PLANK.half + 0.2; return p.z > PLANK.z1 - 0.2 && p.y > PLANK.high - 0.4 ? { x: 2.6, y: 0, z: -1.4 } : by && p.z > PLANK.z0 - 0.7 ? local(PLANK.x, PLANK.high, PLANK.z1 + 0.4) : local(PLANK.x, 0, PLANK.z0 - 0.4); },
     get count() { return ride.aboard ? `Faces ${ride.seen.size} / ${RIDE.all}` : null; }, get todo() { return !ride.aboard ? { text: 'Jump on the lift' } : ride.seen.size < RIDE.all && !ride.up.length ? { text: 'Walk over the glass' } : null; },
     tick() { ride.play(); if (ride.aboard) shuts(); return ride.done ? 'done' : 'on'; }, draw(_dt, k) { lift.shares(k); }, skip() { ride.skip(); }, stop() { shuts(); },
@@ -152,6 +153,7 @@ const stretch = (n: 2 | 3 | 4, kind: string, text: string) => (lift: Lift): Beat
   lift.holds(); const had = rideIn(lift), ride = had && !fresh ? had : Ride.of(lift, true); ride.begins(n, fresh);
   const eye = (): Foe | undefined => ride.up.find((f) => (f.kind.id as string) === kind && f.alive && !f.yielded);
   const playing: OnLift = {
+    ride,
     // (the drone hangs 3.9 m up and 5.5 m off: just over the upper edge of the picture, unless the lens looks up a little)
     get shot() { return n === 2 && eye() ? (ride.game.camera.aspect < 1 ? { tilt: 0.16, boom: 1.35 } : { tilt: 0.12 }) : undefined; },
     get todo() { if (n === 3 && ride.arm.danger) return { text: 'Slide under the beam' }; const f = eye(); return f ? { text, at: lift.at.door.from(f.pos) } : null; },

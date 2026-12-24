@@ -4,11 +4,11 @@ import type { Playing } from '../../pages/one/types';
 import type { Vec } from '../../src/core/hook';
 import { Rng } from '../../src/core/rng';
 import type { Dance } from '../../src/one/m17/kwan';
-import { CLOUD, hidden, LINES, lineAt } from '../../src/one/m17/ledge';
+import { hidden, LINES, lineAt } from '../../src/one/m17/ledge';
 import type { MokFight } from '../../src/one/m17/mok';
 import type { Rank } from '../../src/one/m17/rank';
 import { LEDGE_AT } from '../../src/one/m17/where';
-import { byKeys, type Now, type Plays, type Where } from './by-keys';
+import { byKeys, itself, type Now, type Plays, type Where } from './by-keys';
 import { dancer, DANCERS } from './m17-dancer';
 import { swordsman, WHO } from './m17-swordsman';
 
@@ -27,7 +27,7 @@ export const hands17: Plays = {
     else if (id === 'footbridge') n.think = when(n, () => { const r = (n.p as Of17).fight!.rank!; return () => { const a = r.foe.act, h = g.hero.pos, f = r.foe.pos; if (r.state === 'over') { if (hand.isHeld('parry')) hand.release('parry'); /* (the bridge bends) */ if ((n.p as Of17).to) { const q = r.o.at(r.along(g.hero.pos) + 1.5).at; go(n, q.x, q.z); } return; } n.look.yaw = Math.atan2(h.x - f.x, h.z - f.z); if (a && !a.hit && down < 0 && a.tell.strikeAt - g.fight.time < 0.12) { hand.press('parry'); down = n.t; } if (down >= 0 && n.t - down > 0.7) { hand.release('parry'); down = -1; } }; });
     else if (id === 'cloud') n.think = () => {
       const h = LEDGE_AT.from(g.hero.pos), { z } = h, at = -1.25; if ((n.p as Of17).use?.()) { if (n.t - n.pressed > 0.6) { n.pressed = n.t; hand.tap('interact'); } return; }
-      const ahead = LINES.all.findIndex((l) => z > l.z[1] - 1 && z < l.z[0] + 1.6); if (ahead >= 0) { const now = lineAt(ahead, CLOUD.t), soon = lineAt(ahead, CLOUD.t + 0.4); if (Math.abs(now - z) < 1.6 && now < z + 0.3 && hidden({ ...h, x: -1.2 })) return; if (now < z && z - now < 1.8 && soon > now) { go(n, at, z + 2, h); return; } } go(n, at, z - 3, h);
+      const ahead = LINES.all.findIndex((l) => z > l.z[1] - 1 && z < l.z[0] + 1.6); if (ahead >= 0) { const { swept = 0 } = itself<{ swept: number }>(n), now = lineAt(ahead, swept), soon = lineAt(ahead, swept + 0.4); if (Math.abs(now - z) < 1.6 && now < z + 0.3 && hidden({ ...h, x: -1.2 })) return; if (now < z && z - now < 1.8 && soon > now) { go(n, at, z + 2, h); return; } } go(n, at, z - 3, h);
     };
   },
   acts(n) {

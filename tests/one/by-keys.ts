@@ -8,6 +8,9 @@ import type { Bare } from './m12-bare';
 
 /** One beat while it is played. `hand` and `look` are his; what he does with them goes to the fight (tests) or to the keys (the page) */
 export interface Now { id: string; g: Bare; p: Playing; t: number; tries: number; hand: Hand; look: { yaw: number; pitch: number }; pressed: number; /** his own way of playing this beat, tick by tick; null: he goes where `acts` sends him */ think: (() => void) | null }
+/** The beat that is on, itself: what a player sees of it (where the lamp's line falls, who is still up). In the city one thing is played for all beats of a mission, and shows it as `now`
+ *  (src/zone/stories/beats.ts). Hands ask that and no module of the game: the public page gives none out, and a copy of one knows nothing of the game that runs */
+export const itself = <T>(n: Pick<Now, 'p'>): Partial<T> => ((n.p as { now?: Partial<T> | null }).now ?? n.p) as Partial<T>;
 export interface Plays { /** a beat has begun */ begins(n: Now): void; /** one tick of it: `hand` and `look` are set afterwards */ acts(n: Now): void }
 export const now = (id: string, g: Bare, p: Playing, tries: number, look: Now['look']): Now => ({ id, g, p, t: 0, tries, hand: new Hand(), look, pressed: -9, think: null });
 

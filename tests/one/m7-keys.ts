@@ -4,11 +4,10 @@
 import type { Playing } from '../../pages/one/types';
 import { Bot, ORDINARY } from '../../src/combat/bot';
 import type { Vec } from '../../src/core/hook';
-import { Digger } from '../../src/kit/bouts/heap';
-import { digging, under } from '../../src/one/m7/inside';
-import { riding, STAND } from '../../src/one/m7/ride';
+import { Digger, type Heap } from '../../src/kit/bouts/heap';
+import { type Ride, STAND } from '../../src/one/m7/ride';
 import { HEAP, HOIST, PLANK, RAILS } from '../../src/one/m7/where';
-import { byKeys, type Now, type Plays, type Where } from './by-keys';
+import { byKeys, itself, type Now, type Plays, type Where } from './by-keys';
 import { plain } from './m12-hands';
 
 const DT = 1 / 60, flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
@@ -19,7 +18,7 @@ const goes = (n: Now, to: { x: number; z: number }, near = 0.3): number => { con
 /** under the heap: its own metres, and its own way of thinking */
 function digs(n: Now): () => void {
   let who: Digger | null = null, of: unknown = null; return () => {
-    const heap = under(), scene = digging(); if (!heap || !scene) { rests(n); return; } if (heap !== of) { of = heap; who = new Digger(heap, scene, 'well'); n.hand = who.hand as unknown as Now['hand']; }
+    const { heap, scene } = itself<{ heap: Heap; scene: Heap['s'] }>(n); if (!heap || !scene) { rests(n); return; } if (heap !== of) { of = heap; who = new Digger(heap, scene, 'well'); n.hand = who.hand as unknown as Now['hand']; }
     who!.think(); n.look.yaw = who!.look.yaw; n.look.pitch = who!.look.pitch;
   };
 }
@@ -27,7 +26,7 @@ function digs(n: Now): () => void {
 /** up the crates, over the rail, and on to the car's roof; there he counts, and fights whoever comes up */
 function rides(n: Now): () => void {
   const own = n.hand; let bot: Bot | null = null; return () => {
-    const ride = riding(), h = n.g.hero.pos; if (!ride) { rests(n); return; }
+    const { ride } = itself<{ ride: Ride }>(n), h = n.g.hero.pos; if (!ride) { rests(n); return; }
     if (!ride.aboard) {
       n.hand = own; rests(n); const p = HEAP.from(h), at = (x: number, z: number): Vec => HEAP.to(x, 0, z); if (!n.g.hero.grounded) { goes(n, RAILS.at, 0.2); return; }
       if (p.y < 0.2 && (Math.abs(p.x - PLANK.x) > 0.3 || p.z > PLANK.z0)) { plain(n, true); return; } if (goes(n, p.z < PLANK.z2 - 0.5 ? at(PLANK.x, p.z + 1.2) : RAILS.at, 0.1) && p.y > PLANK.high - 0.3 && p.z > PLANK.z2 - 0.6 && n.t - n.pressed > 0.6) { n.pressed = n.t; n.hand.tap('jump'); } return;

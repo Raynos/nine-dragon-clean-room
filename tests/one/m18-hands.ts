@@ -9,7 +9,7 @@ import type { Hush } from '../../src/kit/hush';
 import type { Soft } from '../../src/kit/soft';
 import { CLIMB } from '../../src/one/m18/climb';
 import { Doorway } from '../../src/one/m3/where';
-import { standsAt } from '../../src/one/m18/front';
+import { GATE_STANDS } from '../../src/one/m18/city';
 import { at, beside, degOf, DOOR, doorAt, lies, RING, rOf, up } from '../../src/one/m18/where';
 import type { Rules } from '../../src/one/stories/city/quiet';
 import { byKeys, type Now, type Plays } from './by-keys';
@@ -37,7 +37,7 @@ export const hands18: Plays = {
       const { hush } = own<{ hush?: Hush }>(p), door = r?.door ?? HERE, me = door.from(h), walks = (to: Vec, near: number): boolean => go(door.to(to.x, to.y, to.z), near); if (!hush) return; if (hush.held) { if (hush.heldT > 0.6) tap(); return; } if (hush.offer) { tap(); return; }
       const w = hush.watches.filter((q) => q.up).sort((a, b) => flat(a.pos, me) - flat(b.pos, me))[0]; if (!w) { go((p as { to?: Vec }).to!); return; } const s = Math.sin(w.facing), c = Math.cos(w.facing), back = (me.x - w.pos.x) * s + (me.z - w.pos.z) * c < -0.2, to = { x: w.pos.x - s * 0.95, y: 0, z: w.pos.z - c * 0.95 };
       // (while he comes the other way he waits, behind the people)
-      if (back || flat(me, w.pos) < 1.4) walks(to, 0.1); else walks({ x: Math.sign(w.pos.x) * 0.6, y: 0, z: r ? standsAt({ id: 'm18 gate' }).waits : 8.2 }, 0.3); return;
+      if (back || flat(me, w.pos) < 1.4) walks(to, 0.1); else walks({ x: Math.sign(w.pos.x) * 0.6, y: 0, z: r ? GATE_STANDS.waits : 8.2 }, 0.3); return;
     }
     if (id === 'climb') { // up over the crates, and out through the floor above
       const from = degOf(h); if (from < CLIMB.crates - 5.5) { go(round(h, beside(CLIMB.crates, 1.6, -0.9))); return; } const i = h.y < up(0.9) ? 0 : h.y < up(1.9) ? 1 : h.y < up(2.85) ? 2 : 3, to = [beside(CLIMB.crates, 1.2, -0.9), beside(CLIMB.crates, 0.1, -0.9), beside(CLIMB.crates, -1.1, -0.9), beside(CLIMB.crates, -2.6, -0.9)][i]!; go(to); if (g.hero.grounded && n.t - n.pressed > 0.5) { n.pressed = n.t; hand.press('jump'); } else if (n.t - n.pressed > 0.25) hand.release('jump'); return;

@@ -169,9 +169,10 @@ export function knows(h: Heap, known: Set<Fork>): void {
 export const down = (sill: boolean): Beat => ({ game, fresh }) => {
   const f = Inside.of(game, sill, fresh), h = f.heap, known = new Set<Fork>(), waits = (): boolean => h.part === 'forks' && !!h.fork && !known.has(h.fork);
   return {
+    /** for whoever plays it by keys (tests/one/m7-keys.ts) */ heap: h, scene: h.s,
     get prompt() { return listens(h); }, get count() { return h.count ?? null; }, get shot() { return h.shot; }, get to() { return h.part === 'sill' ? { x: DOOR.x + 1, y: 0, z: DOOR.z } : h.part === 'in' || h.part === 'forks' ? leads(h.s.hero.pos, (q) => known.has(q)) : null; },
     /** (at a fork; between them it is the quest's own line) */ get todo() { return waits() ? { text: 'Stand still and listen' } : null; },
     tick() { h.tick(game.hand); knows(h, known); if (h.ended === 'failed') return 'lost'; return (sill ? h.part === 'out' || h.ended === 'done' : h.part === 'sill') ? 'done' : 'on'; },
     /* (its floors stay under him until he is out of there: `ends`) */ stop() { /* */ },
-  } as Playing;
+  } as unknown as Playing;
 };

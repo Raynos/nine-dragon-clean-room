@@ -30,7 +30,7 @@ export class Beats {
     const k = Math.max(0, parts.findIndex((p) => p.id === o.at)), back = parts[k]!.back; this.i = back === undefined ? k : Math.max(0, parts.findIndex((p) => p.id === back));
     const own = { tick: (dt: number) => this.tick(dt), stop: () => this.stop() } as Playing; Object.defineProperty(own, 'hands', { get: () => (this.now ? this.now.hands ?? 'all' : 'none') });
     for (const k of ASKED) Object.defineProperty(own, k, { get: () => { if (k === 'black' && !this.now) return this.held; if (k === 'lens') return this.now?.lens || this.seen ? (dt: number) => (this.now ? (this.seen = this.now.lens?.(dt) ?? null) : this.held === true ? this.seen : null) : undefined; const v = (this.now as unknown as Record<string, unknown> | null)?.[k]; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(this.now) : v; } });
-    Object.defineProperty(own, 'comesBack', { get: () => this.backs }); this.playing = own; this.begins(true);
+    Object.defineProperty(own, 'comesBack', { get: () => this.backs }); /* (for whoever plays it by keys, on the public page too: that one gives no module out, only what is played) */ Object.defineProperty(own, 'now', { get: () => this.now }); this.playing = own; this.begins(true);
   }
   private get backs(): boolean { return !!this.o.fell && !this.now?.fallLoses && mayFall(this.now); }
   get beat(): string { return this.parts[this.i]!.id; }

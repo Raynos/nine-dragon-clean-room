@@ -6,11 +6,11 @@ import { Bot, ORDINARY } from '../../src/combat/bot';
 import type { Vec } from '../../src/core/hook';
 import { STAGES } from '../../src/duel/both';
 import type { Foe } from '../../src/foes/foe';
-import { tagsNow } from '../../src/one/m20/tags';
+import type { Tags } from '../../src/one/m20/tags';
 import { STAIRS, TOP } from '../../src/one/m20/where';
 import { ROOF } from '../../src/one/roof/roof';
 import { BothBot } from '../duel/both-bot';
-import { byKeys, type Now, type Plays, type Where } from './by-keys';
+import { byKeys, itself, type Now, type Plays, type Where } from './by-keys';
 
 const { house: H } = ROOF;
 /** in at the door, or out of it, by its middle */
@@ -21,12 +21,13 @@ const her = (n: Now): Foe | undefined => (n.p as { foe?: Foe }).foe ?? n.g.fight
 const WAYS = { cut: 'Digit1', turn: 'Digit2', hand: 'Digit3' } as const, way = (): keyof typeof WAYS => (sessionStorage.getItem('m20 way') as keyof typeof WAYS | null) ?? 'cut';
 /** a key that he keeps down, for the buttons that are held (by-keys.ts knows taps) */
 const down = new Set<string>(), holds = (code: string, on: boolean): void => { if (on === down.has(code)) return; if (on) down.add(code); else down.delete(code); window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code, key: code, bubbles: true })); }, free = (): void => { for (const c of [...down]) holds(c, false); };
+/** what hangs over the picture to be held, as long as it does */ const hangs = (n: Now): boolean => !!itself<{ tags: Tags | null }>(n).tags?.tags.length;
 /** the end, beat by beat. True: there is nothing else for him to do in it */
 function ends(n: Now): boolean {
   const { id, p, t, hand } = n;
   if (id === 'clash') { if ((p as { asks?: unknown }).asks && t - n.pressed > 0.5) { n.pressed = t; hand.tap('attack'); } return true; }
-  if (id === 'choice') { const there = tagsNow().length > 0; holds(WAYS[way()], there && t > 1.5); return there; }
-  /* (he lets go once, after it has touched: it goes back up, and he begins again) */ if (id === 'lever') { const on = tagsNow().length > 0 && t > 1 && !(t > 3.4 && t < 4.6); holds('KeyE', on); holds('KeyC', on && way() !== 'hand'); return true; }
+  if (id === 'choice') { const there = hangs(n); holds(WAYS[way()], there && t > 1.5); return there; }
+  /* (he lets go once, after it has touched: it goes back up, and he begins again) */ if (id === 'lever') { const on = hangs(n) && t > 1 && !(t > 3.4 && t < 4.6); holds('KeyE', on); holds('KeyC', on && way() !== 'hand'); return true; }
   if (id === 'last' && p.prompt?.hold) { holds('KeyE', true); return true; } if (id === 'evening' || id === 'last') { holds('KeyE', false); if (p.use?.() && t - n.pressed > 0.6) { n.pressed = t; hand.tap('interact'); return true; } } return id === 'deed' || id === 'answers';
 }
 export const hands: Plays = {

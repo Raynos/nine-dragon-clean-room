@@ -45,7 +45,7 @@ export const ledge = (s: Set4): { things: readonly THREE.Object3D[]; draw(dt: nu
 export const cloud: Beat = ({ game, fresh, tries }) => {
   if (fresh || tries) game.put('start'); const { hero, fight } = game, end = LEDGE.window; let left = false, rest = 0; const band = playing(game, 1); CLOUD.hot.fill(0);
   return {
-    hands: 'walk', to: end, skip() { left = true; }, use: () => (Math.hypot(hero.pos.x - end.x, hero.pos.z - end.z) < 1.7 ? { at: { ...end, y: 1.3 }, word: 'Climb in', press() { left = true; game.sound('grille', end); } } : null),
+    hands: 'walk', to: end, /** s that the red lines have swept: for whoever plays it by keys (tests/one/m17-hands.ts) */ get swept() { return CLOUD.t; }, skip() { left = true; }, use: () => (Math.hypot(hero.pos.x - end.x, hero.pos.z - end.z) < 1.7 ? { at: { ...end, y: 1.3 }, word: 'Climb in', press() { left = true; game.sound('grille', end); } } : null),
     tick(dt: number) {
       CLOUD.t += dt; rest -= dt; if (hero.pos.z < -14) band.tick(dt, Math.max(0.55, Math.min(1, 0.55 + (hero.pos.z - end.z) / 40)));
       LINES.all.forEach((_, i) => { const on = rest <= 0 && !hidden(hero.pos) && Math.abs(hero.pos.z - lineAt(i, CLOUD.t)) < LINES.near; CLOUD.hot[i] = Math.max(0, Math.min(1, CLOUD.hot[i]! + (on ? dt / LINES.sees : -dt * 3))); if (CLOUD.hot[i]! >= 1) { CLOUD.hot[i] = 0; rest = LINES.rest; game.sound('hit_metal', hero.pos); fight.fighter.scathe('a shot out of the cloud', LINES.costs, { x: 1, y: 0, z: 0 }, 2, 'flinch'); } });
