@@ -46,7 +46,7 @@ const all = new WeakMap<Tools, Here>();
 /** what is not decided: the quest stays there, nothing is offered and nothing leads anywhere. He is only brought down from the roof */
 const closed = (t: Tools): Act => ({ offers: () => [], to: () => null, tick() {
   const it = all.get(t); if (!it?.ends || it.back) return; it.back = true; const { game, fight: { fighter } } = t.o;
-  void (t.o.covered?.(async () => { await comesTo(BEGIN); shows(it, null); game.put({ at: BEGIN, facing: Math.PI }); fighter.hp = fighter.maxHp; it.ends = false; }) ?? Promise.resolve()).finally(() => { it.back = false; });
+  void (t.o.covered?.(async () => { await comesTo(BEGIN); shows(it, null); game.put({ at: BEGIN, facing: Math.PI }); fighter.hp = fighter.maxHp; it.ends = false; }, /* (300 m, and the street is loaded meanwhile: as on a journey) */ { place: 'city', name: 'Engine Row' }) ?? Promise.resolve()).finally(() => { it.back = false; });
 } });
 
 /** `first`: the beat he comes in with, and nothing is to be seen until it is there */
