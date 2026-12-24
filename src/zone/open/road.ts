@@ -54,6 +54,8 @@ export default {
       const low = Math.min(p.y, at.y) - LEVEL, high = Math.max(p.y, at.y) + LEVEL, [best] = Object.values(CARDS.find((c) => c.id === of)?.spots ?? {}).map((s) => s.at).filter((s) => { const a = gap(p, s); return a > HOP[0]! && a < FAR - 10 && s.y > low && s.y < high && gap(s, at) < d - BRINGS; }).sort((a, b) => Number(gap(p, a) > HOP[1]!) - Number(gap(p, b) > HOP[1]!) || gap(p, a) + gap(a, at) - gap(p, b) - gap(b, at));
       between = best ? { to: { ...at }, at: { ...best } } : null; return best ?? at;
     };
+    /** What lies at the other end of a lift: first to the end on his side. (On the washers' terrace the arrow pointed over the gorge at the landing 145 m below, and the cage hung 8 m beside him) */
+    const cage = (at: Vec, of: string | undefined): Vec => { for (const ends of CARDS.find((c) => c.id === of)?.rides ?? []) { const side = (y: number): Vec => (Math.abs(ends[0].y - y) < Math.abs(ends[1].y - y) ? ends[0] : ends[1]), his = side(hero.pos.y); if (his !== side(at.y)) return his; } return at; };
     /** Every travel stop, and the one he should go to for a goal nobody can walk to: from any stop he comes to all others. Asked anew every few seconds: he walks on */
     const stops = CARDS.filter((c) => c.open).flatMap((c) => Object.keys(c.stops ?? {}).flatMap((n) => c.spots[n]?.at ?? [])); let rides: { goal: Vec; at: Vec | null; asked: number } | null = null;
     const byStop = (goal: Vec, from: string | undefined): Vec | null => {
@@ -64,7 +66,7 @@ export default {
     const to = (goal: Vec): Road | null => {
       const on = whose(hero.pos, null)?.id; if (on && on !== last && !(on === before && stood && gap(hero.pos, stood) < BACK)) { before = last; last = on; } if (on === last) stood = { ...hero.pos }; const is = last; /* (on a long stair between two he is in neither, however far down, and a terrace may go on beside the next one's road: he has turned round only if he is further from where the way goes than the gate) */ if (past && (is !== past.from || (on && gap(hero.pos, past.at) > BEHIND && gap(hero.pos, past.next) > gap(past.at, past.next)))) past = null;
       const stop = road(hero.pos, goal, CARDS, gates, past?.to ?? is) ? null : byStop(goal, past?.to ?? is), aim = stop ?? goal; let all = road(hero.pos, aim, CARDS, gates, past?.to ?? is); if (!all) return null; if (all.length && gap(hero.pos, all[0]!.at) < PASSED) { past = { ...all[0]!, from: is, next: all[1]?.at ?? aim }; all = all.slice(1); }
-      const [first] = all, at = corner(over(first?.at ?? aim, past?.to ?? is)), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;
+      const [first] = all, at = corner(over(cage(first?.at ?? aim, past?.to ?? is), past?.to ?? is)), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;
       return { goal, at, long: long(hero.pos, all, aim), ...(stop ? { name: 'a travel stop' } : name && name !== here ? { name } : {}) };
     };
     return { tick(dt) { clock += dt; reached(); if ((t += dt) < EVERY) return; t = 0; mmo.roads = tracked(mmo).flatMap((q) => (q.at ? to(q.at) ?? [] : [])); }, end() { mmo.roads = []; } };

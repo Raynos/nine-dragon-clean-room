@@ -49,6 +49,7 @@ export interface Card {
    *  touch have to overlap by more than 2 m */ unseen?: readonly Box[];
   /** Where a leap over a railing at a drop is meant, the railing inside these boxes: tests/zone/rails-hold.test.ts lets it be. Everywhere else an unseen edge holds him (`edge`) */ leaps?: readonly Box[];
   /** Where it runs on into another one without a gate between them, for the way on foot (road.ts) */ joins?: readonly { at: Vec; to: string; /** behind it no floor leads down on foot: so many m more to whatever lies lower there */ round?: number }[];
+  /** Where he rides from one of its floors to another and nothing leads there on foot, a cage or a hoist: its two ends. The arrow leads him to the one on his side (../open/road.ts) */ rides?: readonly (readonly [Vec, Vec])[];
   /** its hidden climb: every district has one (climb.ts) */ climb?: Climb;
   /** Not in the city yet, as if there were no card: finished, but it waits for something. Take the line out and it is there */ waits?: true;
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;

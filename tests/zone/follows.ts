@@ -22,6 +22,7 @@ for (const w of [...closed(CARDS, () => false), ...CARDS.filter((c) => c.open).f
 // (and what the parts of the road have put up of their own, railings and walls, and the fan houses behind the New Tower)
 for (const q of [...[north({ phone: false }), stair({ phone: false })].flatMap((s) => s.ground.solids), ...tower(), /* (the porters' hoist shuts its own square) */ CRADLE]) if (!q.edge && q.tone !== 'floor') { const { min, max, on } = shuts(q); for (const n of [all, nav]) n.close(min, max, '', on); }
 export const spot = (id: string, name: string): Vec => ({ ...CARDS.find((c) => c.id === id)!.spots[name]!.at }), gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+const RIDES = CARDS.filter((c) => c.open).flatMap((c) => c.rides ?? []).flatMap(([a, b]) => [[a, b], [b, a]] as const);
 const REACH = Number(process.env.REACH ?? WIDE.reach);
 /** where he comes to, who starts at `from` and only ever goes straight at the arrow's next corner */
 export async function follows(from: Vec, goal: Vec, /** where he stops, if not at the goal itself */ till = goal): Promise<{ left: number; steps: number; names: string[]; at: Vec }> {
@@ -29,6 +30,7 @@ export async function follows(from: Vec, goal: Vec, /** where he stops, if not a
   const round = new Wide(nav, ways, REACH); while (!round.tick(hero.pos)); const run = await part.begin({ game: { hero }, mmo, fight: { nav }, visit: { quests: { done: () => false } } } as never), dt = 0.25; let steps = 0;
   for (; steps < 6000 && gap(hero.pos, till) > 3; steps++) {
     while (!round.tick(hero.pos)); run!.tick!(dt); nav.work(1e6); const [r] = mmo.roads; if (r?.name && names.at(-1) !== r.name) names.push(r.name);
+    /* (where the arrow leads him into a cage or to a hoist, he rides) */ const ride = RIDES.find(([a]) => r && gap(r.at, a) < .5 && gap(hero.pos, a) < 3); if (ride) { hero.pos = { ...all.nearest(ride[1], 3)! }; continue; }
     const to = r?.at ?? goal, d = Math.hypot(to.x - hero.pos.x, to.z - hero.pos.z) || 1, go = Math.min(d, .5), p = { x: hero.pos.x + (to.x - hero.pos.x) / d * go, y: hero.pos.y + (to.y - hero.pos.y) / d * go, z: hero.pos.z + (to.z - hero.pos.z) / d * go };
     // (he stands on what is under him there: within a step or two of where he was)
     const on = all.nearest(p, 1.2) ?? all.nearest(p, 2.2);

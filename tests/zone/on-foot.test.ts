@@ -8,14 +8,10 @@ import { all as floors } from './follows';
 
 /** a hall behind one door of an open district, and the mission that opens this door: it waits by design, and is reached on foot after it */
 const WAITS: Readonly<Record<string, string>> = { 'first-station-wheels': 'm12' };
-/** a street over the roofs that has no gate, only a hoist, and the open district at whose door that stands (tools/walks/mill-roofs.mjs rides it up and down) */
-const HOIST: Readonly<Record<string, string>> = { 'mill-roofs': 'four-towers' };
-/** landings that a cage joins to the rest of their street, and no floor: the washers' lift, 145 m up (tools/walks/kite-lift.mjs rides it both ways) */
-const CAGE: readonly string[] = ['kite-lift: station-road'];
 const open = CARDS.filter((c) => c.open), gates = doors(CARDS, () => false), spot = (id: string, name: string) => CARDS.find((c) => c.id === id)!.spots[name]!.at;
 const reached = (to: typeof gates): Set<string> => { const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) for (const w of to.get(todo.pop()!) ?? []) if (!seen.has(w.to)) { seen.add(w.to); todo.push(w.to); } return seen; };
 it('from the square he can walk to every open district but the one that waits for a mission', () => {
-  const seen = reached(gates), not = open.map((c) => c.id).filter((id) => !seen.has(id) && !seen.has(HOIST[id] ?? '')).sort(), locked = open.flatMap((c) => (c.ways ?? []).filter((w) => w.until).map((w) => `${c.id} to ${w.to} after ${w.until}`));
+  const seen = reached(gates), not = open.map((c) => c.id).filter((id) => !seen.has(id)).sort(), locked = open.flatMap((c) => (c.ways ?? []).filter((w) => w.until).map((w) => `${c.id} to ${w.to} after ${w.until}`));
   console.log(`ON FOOT ${seen.size} of ${open.length} open cards; not: ${not.join(', ')}\nlocked: ${locked.join('; ')}`); expect(not).toEqual(Object.keys(WAITS).sort());
   for (const [id, mission] of Object.entries(WAITS)) expect(reached(doors(CARDS, (m) => m === mission)).has(id), `${id} after ${mission}`).toBe(true);
 });
@@ -34,10 +30,12 @@ it('in every open district the felt floors join each gate to an open neighbour w
     const ends = [...[...(c.ways ?? []), ...(c.joins ?? [])].map((w) => ({ name: w.to, at: w.at })), ...theirs].filter(({ name }) => free(name)); for (const n of Object.keys(c.stops ?? {})) ends.push({ name: `its own ${n}`, at: c.spots[n]!.at });
     if (ends.length < 2) continue;
     // every floor within a metre and a half of each end; from one end's floors as far as one comes inside the district, never by a step higher than he climbs. The piece that most ends touch counts
+    // (a cage or a hoist joins the floors at its two ends: tools/walks/kite-lift.mjs and mill-roofs.mjs ride both, up and down)
+    const hop = new Map((c.rides ?? []).flatMap(([a, b]) => { const f = floors.nearestId(a, 3), g = floors.nearestId(b, 3); return f < 0 || g < 0 ? [] : [[f, g], [g, f]] as const; }));
     const near = ends.map(({ at }) => { const l = new Set<number>(); for (let x = -1.5; x <= 1.5; x += .5) for (let z = -1.5; z <= 1.5; z += .5) { const f = floors.nearestId({ x: at.x + x, y: at.y, z: at.z + z }, 1.2); if (f >= 0) l.add(f); } return [...l]; }), of = new Map<number, number>(); let pieces = 0;
-    for (const f of near.flat()) { if (of.has(f)) continue; const n = pieces++, todo = [f]; of.set(f, n); while (todo.length) for (const g of floors.beside(todo.pop()!)) if (g >= 0 && !of.has(g) && here(floors.point(g))) { of.set(g, n); todo.push(g); } }
+    for (const f of near.flat()) { if (of.has(f)) continue; const n = pieces++, todo = [f]; of.set(f, n); while (todo.length) { const now = todo.pop()!, ride = hop.get(now); if (ride !== undefined && !of.has(ride)) { of.set(ride, n); todo.push(ride); } for (const g of floors.beside(now)) if (g >= 0 && !of.has(g) && (here(floors.point(g)) || (hop.size > 0 && ends.some((e) => Math.hypot(e.at.x - floors.point(g).x, e.at.y - floors.point(g).y, e.at.z - floors.point(g).z) < 4)))) { of.set(g, n); todo.push(g); } } }
     const touch = (n: number): boolean[] => near.map((l) => l.some((f) => of.get(f) === n)), best = Array.from({ length: pieces }, (_, n) => touch(n)).sort((a, b) => b.filter(Boolean).length - a.filter(Boolean).length)[0] ?? [];
-    ends.forEach(({ name, at }, i) => { asked++; const what = `${c.id}: ${name}`; if (!best[i] && !(CAGE.includes(what) && near[i]!.length)) bad.push(`${what} at ${[at.x, at.y, at.z].map((v) => v.toFixed(0)).join(', ')}${near[i]!.length ? '' : ', no floor there'}`); });
+    ends.forEach(({ name, at }, i) => { asked++; const what = `${c.id}: ${name}`; if (!best[i]) bad.push(`${what} at ${[at.x, at.y, at.z].map((v) => v.toFixed(0)).join(', ')}${near[i]!.length ? '' : ', no floor there'}`); });
   }
   console.log(`FLOORS: ${asked} gates and stops asked; not joined: ${bad.join('; ') || 'none'}`); expect(bad).toEqual([]);
 }, 60_000);
