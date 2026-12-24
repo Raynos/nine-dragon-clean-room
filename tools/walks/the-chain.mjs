@@ -117,7 +117,7 @@ async function played(w) {
     /* (beaten in a beat, he waits until it begins again: the walk's own fists took up Brother Shek in that gap for 60 s, with none of his rules. 24 December 2026) */ if (s.beat && Date.now() - played < 3000) { await w.wait(300); continue; }
     off = 0; await stops(); if (s.veiled || s.down || s.black) { await w.wait(500); continue; }
     if (s.asks) { await w.key('Digit1', 1800); await w.wait(500); continue; } if (s.talks) { await w.key('Enter'); await w.wait(700); news(); continue; }
-    if (s.after && s.fights) { const r = await w.e.fight(60, () => false); w.say(`   a fight: ${JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, low: r.low, max: r.max, by: r.by })}`); if (r.blows) news(); moved = Date.now(); /* (who fights doesn't hang) */ continue; }
+    if (s.after && s.fights) { const r = await w.e.fight(60, () => false); w.say(`   a fight: ${JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, low: r.low, max: r.max, by: r.by })}`); if (r.blows) news(); health = 0; moved = Date.now(); /* (who fights doesn't hang) */ continue; }
     if (!s.goal) { await w.wait(500); continue; } if (s.area !== been) { been = s.area; w.say(`   he comes to ${been || 'nowhere'}: ${s.goal.long ?? '?'} m on foot by ${s.goal.by || 'here'}`); }
     const { to, by } = s.goal;
     if (by === 'a travel stop' && far(s, to) < 3) {
