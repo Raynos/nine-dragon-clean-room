@@ -9,7 +9,7 @@ const row = (id: string, a: number, b: number, does: Stands['does'], more: Parti
 const bench = (id: string, k: number, along: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => { const [x, z, turn] = BENCHES[k]!, t = turn * RAD; return one(id, x + Math.cos(t) * along, z - Math.sin(t) * along, turn, does, { role: 'sitter', seat: .46, ...more }); };
 export const people: People = {
   stands: [
-    one('paints', 136.2, -.4, -90, 'fold', { voice: 'granny', name: 'Mask painter Lo' }), one('waits-mask', 131.6, 13.6, -150, 'behind', { voice: 'porter', name: 'Second Player Wen' }), row('knows-1', -3.6, 9.8, 'hears', { voice: 'tiles' }), one('knows-2', 135.4, -7, 90, 'tells', { voice: 'shop' }), row('knows-3', 4.3, 6.2, 'points', { voice: 'skewer' }),
+    one('paints', 136.2, -.4, -90, 'fold', { voice: 'granny', name: 'Mask painter Lo' }), one('waits-mask', 134.6, 11.9, -120, 'behind', { voice: 'porter', name: 'Second Player Wen' }), row('knows-1', -3.6, 9.8, 'hears', { voice: 'tiles' }), one('knows-2', 135.4, -7, 90, 'tells', { voice: 'shop' }), row('knows-3', 4.3, 6.2, 'points', { voice: 'skewer' }),
     bench('front-1', 0, .3, 'old', { voice: 'granny' }), bench('front-2', 1, -.3, 'cup', { voice: 'tiles' }), bench('middle-1', 2, .2, 'laughs', { voice: 'bun' }), bench('middle-2', 3, -.3, 'points', { voice: 'porter' }), bench('middle-3', 4, .3, 'cup', { voice: 'shop' }), bench('back-1', 5, 0, 'phone', { voice: 'bun' }), bench('back-2', 6, .3, 'old', { voice: 'tiles' }),
     one('stall-1', 138, 5.6, -58, 'calls', { role: 'vendor', voice: 'porter' }), one('buys-1', 135.7, 7, 122, 'over', { role: 'customer' }), row('child-1', .2, 9.5, 'laughs', { child: true }), row('child-2', -.7, 9.7, 'points', { child: true }),
   ],

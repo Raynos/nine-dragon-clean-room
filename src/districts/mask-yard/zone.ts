@@ -16,7 +16,7 @@ export const zone: Ground = {
     views: [{ id: 'gorge', name: 'The gorge from the mask yard', on: S.gorge!, from: -1.4, to: .4, shows: 120, down: .1 }, { id: 'towers', name: 'Red Door from its yard', on: S.towers!, from: -1.2, to: .5, shows: 90, down: .1 }],
     hidden: [{ id: 'costumes', look: 'satchel', on: S['find 1']!, holds: { pockets: 7 } }, { id: 'wings', look: 'suitcase', on: S['find 2']!, holds: { pockets: 10 } }, { id: 'bridge', look: 'bundle', on: S['find 3']!, holds: { pockets: 7 } }],
   },
-  camps: [{ id: TOOK, name: 'Stage takers', level: 4, respawn: 70, mark: M, /* (down to the ground before the steps: whoever comes up to them wakes them) */ box: { min: { x: 121.6, y: Y - .6, z: 3.4 }, max: { x: 129.6, y: Y + STAGE.high + 3, z: 12.8 } }, bands: [
+  camps: [{ id: TOOK, name: 'Stage takers', level: 4, respawn: 70, mark: M, /* (down to the ground before the steps: whoever comes up to them wakes them) */ box: { min: { x: 121.6, y: Y - .6, z: 2.6 }, max: { x: 129.6, y: Y + STAGE.high + 3, z: 14 } }, bands: [
     [man('cleaver', -2, .4), man('runner', 2, .2)], [man('runner', -1.6, 1), man('cleaver', 0, -.6), man('docker', 2.2, .8)], [{ ...man('docker', 0, .3), own: HEAD }, man('cleaver', -2.4, .6), man('runner', 2.4, .6)],
   ] }],
   jobs: [
