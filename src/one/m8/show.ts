@@ -17,7 +17,7 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), PI = Math.PI;
 const LADY: GangRole = { ...COLD_LADY, seed: 1194, params: { ...COLD_LADY.params, age: 57, height: 1.64, build: -0.25 }, outfit: { ...COLD_LADY.outfit, coat: { ...COLD_LADY.outfit.coat!, col: [0.62, 0.57, 0.48], hem: 0.9 } } };
 /** ten years old; he sits at the end of the first row, in his good jacket */
 const LOK: GangRole = { seed: 71, params: { height: 1.3, build: -0.7, muscle: -0.3, sex: 0, age: 10, skin: 0.42, headScale: 1.16 }, outfit: { ...COLD_LADY.outfit, coat: { ...COLD_LADY.outfit.coat!, col: [0.3, 0.2, 0.05], trim: [0.18, 0.12, 0.03], hem: 0.76 }, trousers: [0.05, 0.05, 0.06], hair: { col: [0.012, 0.01, 0.01], style: 'short' } } };
-/** where he sits, and his way: out past the rows, round the door's frame and on to the mat */ const HIS = V(-2.9, 0, 0.9), ROUND: readonly Vec[] = [V(-3.4, 0, 1.5), V(-3.4, 0, 4.4), V(-1.1, 0, 5.3), V(-0.3, 0, 5.05)];
+/** where he sits, and his way: out past the rows, between the tailor's table and the door's frame, and on to the mat */ const HIS = V(-2.9, 0, 0.9), ROUND: readonly Vec[] = [V(-3.1, 0, 1.6), V(-3.1, 0, 3.7), V(-1.35, 0, 4.1), V(-1.3, 0, 5.1), V(-0.3, 0, 5.05)];
 /** the door that she knocks at: here it can be opened. Its far side is the street's */
 export const DOOR = { z: 4.4, near: 3.55, mat: V(0, 0, 5.05), half: 0.52, high: 2.2, slab: "Kang's door" } as const;
 /** s, from when he sits: her line, the lamp out, she gets up; how fast she walks (m/s); from one knock to the next; from his question to her answer, and to the open door */

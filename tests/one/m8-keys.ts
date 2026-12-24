@@ -21,8 +21,8 @@ const press = (n: Now): boolean => { if (!n.p.use?.()) return false; if (n.t - n
 
 /** the way of the coffin's front, in the ledge's metres */ const WAY = [[LANE.beam, MID], [CORNER - 4, MID - 0.3], [CORNER - 0.9, MID - 0.5], [CORNER, MID + 1.2], [CORNER, MID + 5], [CORNER, MID + LANE.end + 3]] as const;
 function carries(n: Now): () => void {
-  let i = 0; const c = (n.p as unknown as { fight?: Coffin }).fight!; return () => {
-    rests(n); const { hand } = n, at = LEG.from({ x: c.x, y: 0, z: c.z }), { prompt } = n.p, holds = (a: 'interact' | 'parry', yes: boolean): void => { if (yes && !hand.isHeld(a)) hand.press(a); else if (!yes && hand.isHeld(a)) hand.release(a); };
+  let i = 0; return () => {
+    rests(n); /* (it is there a moment after the beat) */ const c = (n.p as unknown as { fight?: Coffin }).fight; if (!c?.box) return; const { hand } = n, at = LEG.from({ x: c.x, y: 0, z: c.z }), { prompt } = n.p, holds = (a: 'interact' | 'parry', yes: boolean): void => { if (yes && !hand.isHeld(a)) hand.press(a); else if (!yes && hand.isHeld(a)) hand.release(a); };
     if (c.wait) { holds('parry', false); if (hand.isHeld('interact')) hand.release('interact'); else if (n.t - n.pressed > 0.8) { n.pressed = n.t; hand.tap('interact'); } return; }
     holds('parry', !!c.slip && c.slip.t > 0.3); /* (until the back of it is through as well) */ const beam = Math.abs(at.x - LANE.beam - 0.7) < 2.9; holds('interact', beam); if (c.slip || c.downT > 0) return; if (beam && prompt?.hold && c.low < 0.9) return;
     while (i < WAY.length - 1 && Math.hypot(WAY[i]![0] - at.x, WAY[i]![1] - at.z) < 0.7) i++; const q = LEG.to(WAY[i]![0], UP, WAY[i]![1]); n.look.yaw = Math.atan2(c.x - q.x, c.z - q.z); n.look.pitch = -0.25; hand.move.y = 1;
@@ -31,8 +31,8 @@ function carries(n: Now): () => void {
 /** up to the coffin, and there he waits for the others */ const mourns = (n: Now) => (): void => { rests(n); if (press(n)) return; if (n.p.hands !== 'none') goes(n, WALL.to(BIER.x - 2, TOP, BIER.z), 0.3); };
 /** He sits down, gets up at the knock, goes round the door on to the mat and asks; and when she has said it he goes */
 function sits(n: Now): () => void {
-  let sat = 0, i = 0, asked = 0; const { mine } = SEAT, side = Math.sign(mine.x) || -1, round = [[side * 2.4, mine.z], [side * 2.4, DOOR.mat.z], [0, DOOR.mat.z]] as const; return () => {
-    rests(n); const word = n.p.use?.()?.word; if (!sat) { if (word === 'Sit down') { press(n); sat = n.t; return; } goes(n, NOON.to(mine.x, 0, mine.z), 0.3); return; }
+  let sat = 0, tried = false, i = 0, asked = 0; const { mine } = SEAT, side = Math.sign(mine.x) || -1, /* (past the rows, and between the tailor's table and the frame) */ round = [[side * 2.9, mine.z + 0.4], [side * 3, 3.7], [side * 1.35, 4.1], [side * 1.3, DOOR.mat.z], [0, DOOR.mat.z]] as const; return () => {
+    rests(n); const word = n.p.use?.()?.word; if (!sat) { if (word === 'Sit down') { tried = press(n); return; } if (tried && n.p.hands === 'none') { sat = n.t; return; } goes(n, NOON.to(mine.x, 0, mine.z), 0.3); return; }
     if (word) { press(n); asked = n.t; return; } if (asked) { if (n.t - asked > 11) goes(n, NOON.to(3, 0, DOOR.mat.z)); return; }
     /* (seated he pushes the stick, and gets up as soon as he may) */ if (n.p.hands === 'none') { if (n.t - sat > 8) n.hand.move.y = 1; return; } if (goes(n, NOON.to(round[i]![0], 0, round[i]![1]), 0.2) < 0.45 && i < round.length - 1) i++;
   };
@@ -48,6 +48,7 @@ function leaps(n: Now): () => void {
 }
 export const hands8: Plays = {
   begins(n) {
+    /* (why he begins again: the walk's log has it) */ if (n.tries && n.tries < 12) { const { pos, dead, st } = n.g.hero as unknown as { pos: Vec; dead: boolean; st: string }, f = n.g.fight.fighter; console.info(`him: ${n.id} again, ${n.tries}: ${[pos.x, pos.y, pos.z].map((v) => v.toFixed(1)).join(' ')} ${st}, hp ${Math.round(f.hp)}${f.down ? ', down' : ''}${dead ? ', dead' : ''}, ${(n.p as { roams?: unknown }).roams ? 'in the open' : 'in the beat'}, hands ${n.p.hands}`); }
     const { id } = n, w = (n.p as unknown as { fight?: ShekFight }).fight;
     n.think = id === 'carry' ? carries(n) : id === 'flowers' ? mourns(n) : id === 'sit' ? sits(n) : id === 'hats' ? fights(n, 'm8 hats') : id === 'roofs' ? leaps(n) : id === 'shek' && w ? ((does) => () => { n.hand.now += DT; does(); })(player({ rng: new Rng(30 + n.tries), w, hand: n.hand, hero: n.g.hero, look: n.look, fight: n.g.fight, get t() { return n.t; } }, WHO.knows)) : null;
   },

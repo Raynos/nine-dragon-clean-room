@@ -63,7 +63,7 @@ function shows(t: Tools, it: Here, id: M8Beat | null): void {
   if (!way) { Cast.in(it.wall.game).clear(); if (it.made) scatters(it.wall.game); } if (!noon) { Cast.in(it.noon.game).clear(); if (it.made) empties(it.noon.game); }
 }
 /** whoever of the two streets stands or walks where it is played */
-const ON_THE_WAY = planOf(people, 'temple-street').plan.residents.filter((r) => [...r.stops.map((p): Vec => p.spot), ...r.walks.flatMap(({ pts }) => Array.from({ length: pts.length / 4 }, (_, i): Vec => ({ x: pts[i * 4]!, y: pts[i * 4 + 1]!, z: pts[i * 4 + 2]! })))].some(inTheWay)).map((r) => r.id), ON_THE_TERRACE = ['calls-top', 'foreman', 'waits', 'waits-too', 'carries', 'brings'].map((r) => `red-door/${r}`);
+const ON_THE_WAY = planOf(people, 'temple-street').plan.residents.filter((r) => [...r.stops.map((p): Vec => p.spot), ...r.walks.flatMap(({ pts }) => Array.from({ length: pts.length / 4 }, (_, i): Vec => ({ x: pts[i * 4]!, y: pts[i * 4 + 1]!, z: pts[i * 4 + 2]! })))].some(inTheWay)).map((r) => r.id), ON_THE_TERRACE = ['calls-top', 'foreman', 'waits', 'waits-too', 'carries', 'brings', 'cook', 'eats', 'eats-too', 'painter-eats'].map((r) => `red-door/${r}`);
 
 const START = (it: Here): Readonly<Record<M8Beat, Beat>> => ({ carry: carry(it.city), flowers: wall, sit, hats, roofs: roof.roofs(ROOFS_AT, it.tops.nav), temple, shek: shek(it.city, YARD_AT, it.yard.nav), lamp });
 const parts = (t: Tools, it: Here, stretch: Stretch): BeatPart[] => ROWS.filter((b) => b.in === stretch).map(({ id, step: over, place }): BeatPart => ({ id, ...(over ? { step: over } : {}), ...(DARK.includes(id) ? { dark: true as const } : {}), async start(fresh) {
