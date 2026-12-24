@@ -2,4 +2,4 @@
 import { loses } from '../zone/loses.mjs';
 import * as walk from './their-windows.mjs';
 export const { save, as, url, opens, brings } = walk;
-export default loses(walk.default, { id: 'm16', hands: 'tests/one/m16-hands.ts', plays: 'plays16' });
+export default loses(walk.default, { id: 'm16', hands: 'tests/one/m16-hands.ts', plays: 'plays16', /* (a climb: whoever strikes him there is the city's) */ not: ['ridge'] });
