@@ -2,6 +2,7 @@
 // it the panes of glass, the lights and the shut or open doorways the part brings along. Lengths are metres. A part is a
 // plain function that draws round its own origin; `at` moves it to where it stands.
 import * as THREE from 'three/webgpu';
+import { bounded } from '../../draw/bounds';
 import { SCANS, layerOf } from '../scans/scans';
 
 export type V3 = readonly [number, number, number];
@@ -221,7 +222,7 @@ export class Shape {
     g.setAttribute('aSurf', new THREE.BufferAttribute(of(d.s), 4, true));
     g.setAttribute('aRun', new THREE.BufferAttribute(of(d.r), 2));
     g.setIndex(new THREE.BufferAttribute(of(d.index), 1));
-    g.computeBoundingSphere(); g.computeBoundingBox();
+    bounded(g);
     return g;
   }
   private closes(): Done {

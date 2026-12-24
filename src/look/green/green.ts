@@ -5,6 +5,7 @@
 //   28 bytes a corner: place 12, normal 4, picture 4, tint and openness 4, wind, roundness and gloss 4. 
 //   Triangles a leaf: 30 close to the lens, 10 across a street, 2 from about 15 m on.
 import * as THREE from 'three/webgpu';
+import { bounded } from '../../draw/bounds';
 import type { V3 } from '../parts/shape';
 import sheet from './leaves.json';
 
@@ -88,7 +89,7 @@ export class Green {
     const d = (this.done ??= this.closes()), of = <T extends Done[keyof Done]>(a: T): T => a.slice() as T, g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(of(d.p), 3)); g.setAttribute('normal', new THREE.BufferAttribute(of(d.n), 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(of(d.t), 2, true)); g.setAttribute('aTint', new THREE.BufferAttribute(of(d.c), 4, true));
     g.setAttribute('aWind', new THREE.BufferAttribute(of(d.w), 4, true));
-    g.setIndex(new THREE.BufferAttribute(of(d.index), 1)); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+    g.setIndex(new THREE.BufferAttribute(of(d.index), 1)); return bounded(g);
   }
   private closes(): Done {
     const count = this.points, /* (a loop: `from` with a function takes many times as long, and a market has 600,000 of these) */ whole = <T extends Uint8Array | Uint16Array>(out: T, a: readonly number[], most: number): T => { for (let i = 0; i < a.length; i++) out[i] = Math.min(most, Math.max(0, Math.round(a[i]! * most))); return out; }, bytes = (a: readonly number[]): Uint8Array => whole(new Uint8Array(a.length), a, 255);
