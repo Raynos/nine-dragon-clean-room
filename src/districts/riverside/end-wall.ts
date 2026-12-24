@@ -20,7 +20,7 @@ export const INTO = Math.atan2(-N.x, -N.z), ALONG = Math.atan2(E.x, E.z);
 /** the roof, the top of the bare wall, the ledge, and where the wire goes in; the wall's face, and that of the homes, which lies further back */
 export const ROOF = 77, LEDGE = 73.8, FACE = 0.475, BACK = -0.49, GAP = { u: 0.06, y: 75.02 } as const;
 /** the balcony, and the ledge along the wall */
-const CAGE = { u0: 3.02, u1: 6.55, out: 1.55, top: 76.35 } as const, SHELF = { u0: -3, u1: 3.02, out: 1.45 } as const, /* the tin on the cage */ TOP = { u0: 5.2, u1: 6.47, v0: -0.03, v1: 1.5 } as const;
+const CAGE = { u0: 3.02, u1: 6.55, out: 1.55, top: 76.35, /** its front and its end, higher than the roof he runs off: with the bars no higher than its top he ran out over them and down into the yard */ front: ROOF + 1.1 } as const, SHELF = { u0: -3, u1: 3.02, out: 1.45 } as const, /* the tin on the cage */ TOP = { u0: 5.2, u1: 6.47, v0: -0.03, v1: 1.5 } as const;
 
 /** the roofs of the row from the gable on: middle and turn. `a` to the river, `b` to the south */
 const ROOFS = [[-77.24, -76.01, -8.3], [-76.44, -82.36, -6.04], [-75.88, -88.71, -4.02], [-75.5, -95.05, -2.86]] as const;
@@ -86,11 +86,11 @@ function bricks(s: Shape): void {
 }
 /** an iron cage on a slab, with what a household puts out there; and the ledge on its struts, with a pipe along it that was a rail once */
 function balcony(s: Shape): void {
-  const { u0, u1, out, top } = CAGE, y = LEDGE; s.box([u0, y - 0.16, BACK - 0.02], [u1, y, out], SLAB, { bevel: 0.015 }); s.box([SHELF.u0, y - 0.13, FACE - 0.02], [SHELF.u1 + 0.02, y, SHELF.out], SLAB, { bevel: 0.02 });
+  const { u0, u1, out, top, front } = CAGE, y = LEDGE; s.box([u0, y - 0.16, BACK - 0.02], [u1, y, out], SLAB, { bevel: 0.015 }); s.box([SHELF.u0, y - 0.13, FACE - 0.02], [SHELF.u1 + 0.02, y, SHELF.out], SLAB, { bevel: 0.02 });
   for (const u of [-2.6, -1.3, 0, 1.3, 2.6]) { s.tube([[u, y - 0.12, SHELF.out - 0.12], [u, y - 0.95, FACE]], 0.028, IRON, 6); s.tube([[u, y - 0.15, FACE], [u, y - 0.15, SHELF.out - 0.06]], 0.024, IRON, 6); } for (const u of [u0 + 0.3, u1 - 0.3]) s.tube([[u, y - 0.15, out - 0.15], [u, y - 1.35, BACK]], 0.034, IRON, 6);
   // the cage: two rows of bars, bellied a little below, and open above, where the roof is
-  const bar = (u: number, v: number, du: number, dv: number): void => s.tube([[u, y, v], [u + du * 0.09, y + 0.5, v + dv * 0.09], [u, y + 1.15, v], [u, top, v]], 0.0095, CAGED, 5); for (let u = u0 + 0.06; u <= u1 + 0.01; u += 0.135) bar(u, out - 0.02, 0, 1); for (let v = 0.84; v < out - 0.1; v += 0.135) bar(u1, v, 1, 0); for (let v = SHELF.out + 0.02; v < out; v += 0.05) bar(u0, v, 0, 0);
-  for (const h of [0.03, 1.15, 1.9, top - y]) { s.tube([[u0, y + h, out - 0.02], [u1, y + h, out - 0.02], [u1, y + h, 0.74]], 0.015, CAGED, 6); } for (const u of [u0, u1]) s.tube([[u, y, out - 0.02], [u, top, out - 0.02]], 0.022, CAGED, 7);
+  const bar = (u: number, v: number, du: number, dv: number): void => s.tube([[u, y, v], [u + du * 0.09, y + 0.5, v + dv * 0.09], [u, y + 1.15, v], [u, du || dv ? front : top, v]], 0.0095, CAGED, 5); for (let u = u0 + 0.06; u <= u1 + 0.01; u += 0.135) bar(u, out - 0.02, 0, 1); for (let v = 0.84; v < out - 0.1; v += 0.135) bar(u1, v, 1, 0); for (let v = SHELF.out + 0.02; v < out; v += 0.05) bar(u0, v, 0, 0);
+  for (const h of [0.03, 1.15, 1.9, top - y]) { s.tube([[u0, y + h, out - 0.02], [u1, y + h, out - 0.02], [u1, y + h, 0.74]], 0.015, CAGED, 6); } for (const u of [u0, u1]) s.tube([[u, y, out - 0.02], [u, front, out - 0.02]], 0.022, CAGED, 7); for (const h of [ROOF + 0.4, front]) s.tube([[u0, h, out - 0.02], [u1, h, out - 0.02], [u1, h, 0.74]], 0.015, CAGED, 6);
   for (const v of [0.2, 0.95]) s.tube([[u0 + 1.7, top, v], [u1, top, v]], 0.015, CAGED, 6); s.tube([[u0 + 1.7, top, out], [u0 + 1.7, top, 0]], 0.015, CAGED, 6); s.box([TOP.u0, top + 0.03, TOP.v0], [TOP.u1, top + 0.05, TOP.v1], TIN);
   // what is kept in it: pots with what is left of an onion bed, a basin, a broom, a stool, a shirt that was forgotten
   for (const [u, v, r, h] of [[6.2, 1.2, 0.15, 0.24], [5.85, 1.27, 0.11, 0.18], [6.25, 0.86, 0.12, 0.2]] as const) { s.tube([[u, y, v], [u, y + h, v]], r, plain(0.3, 0.12, 0.06), 11, true); for (let k = 0; k < 9; k++) { const a = k * 2.4, l = 0.16 + 0.2 * hash2(k, u * 10); s.tube([[u + Math.cos(a) * r * 0.5, y + h, v + Math.sin(a) * r * 0.5], [u + Math.cos(a) * r, y + h + l, v + Math.sin(a) * r], [u + Math.cos(a) * (r + 0.1), y + h + l * 1.2, v + Math.sin(a) * (r + 0.1)]], 0.006, plain(0.07, 0.19, 0.05), 4); } }
@@ -111,14 +111,12 @@ export function endWall(s: Shape): void { wires(s); s.at([MID.x, 0, MID.z], TURN
 
 const Q = { x: 0, y: Math.sin((TURN * RAD) / 2), z: 0, w: Math.cos((TURN * RAD) / 2) };
 const box = (u0: number, u1: number, y0: number, y1: number, v0: number, v1: number, more: Partial<BoxCol> = {}): BoxCol => ({ ...gable((u0 + u1) / 2, (v0 + v1) / 2, (y0 + y1) / 2), hx: (u1 - u0) / 2, hy: (y1 - y0) / 2, hz: (v1 - v0) / 2, rot: Q, ...more });
-/** the same across the balcony's two ends: `out` degrees from the way over the yard */
-const end = (u: number, v0: number, v1: number, out: number): BoxCol => { const a = ((TURN + out) * RAD) / 2; return { ...gable(u, (v0 + v1) / 2, (LEDGE + ROOF + 4.8) / 2), hx: (v1 - v0) / 2, hy: (ROOF + 4.8 - LEDGE) / 2, hz: 0.06, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }, edge: 1 }; };
-/** The two slabs, the tin at the end, and what holds him in the cage and at the rail: him only, and no lens. The masts are thin enough to go round */
+/** The two slabs, the tin at the end, and the cage and the rail as high as they are drawn. Nothing unseen holds him there: whoever leaps over them, leaps. The masts are thin enough to go round */
 export const endSolids = (): BoxCol[] => [
   box(CAGE.u0, CAGE.u1, LEDGE - 0.16, LEDGE, BACK, CAGE.out), box(SHELF.u0, SHELF.u1, LEDGE - 0.13, LEDGE, FACE - 0.05, SHELF.out), box(SHELF.u0 - 0.06, SHELF.u0, LEDGE, LEDGE + 1.8, FACE, SHELF.out),
-  // (higher than his two leaps from the roof: whoever ran off it came to rest on the top of a lower one, in the air, and went down into the yard)
-  box(SHELF.u0, CAGE.u0, LEDGE, ROOF + 4.8, SHELF.out - 0.06, SHELF.out + 0.06, { edge: 1 }), box(CAGE.u0, CAGE.u1, LEDGE, ROOF + 4.8, CAGE.out - 0.08, CAGE.out + 0.04, { edge: 1 }),
-  end(CAGE.u1 - 0.02, BACK, CAGE.out, 90), end(SHELF.u0 - 0.03, FACE, SHELF.out, -90),
+  // (whoever runs off the roof catches the bars from inside, and is told how to let go: src/play/hemmed.ts)
+  box(SHELF.u0, CAGE.u0, LEDGE, LEDGE + 1.1, SHELF.out - 0.09, SHELF.out - 0.01), box(CAGE.u0, CAGE.u1, LEDGE, CAGE.front, CAGE.out - 0.05, CAGE.out + 0.01),
+  box(CAGE.u1 - 0.04, CAGE.u1 + 0.02, LEDGE, CAGE.front, 0.74, CAGE.out),
   // the sheet of tin over half the cage: one comes down on it, and through the open half beside it
   box(TOP.u0, TOP.u1, CAGE.top + 0.03, CAGE.top + 0.05, TOP.v0, TOP.v1),
   /* the city's own water tank on the first roof: it is drawn there and had nothing in it */ { x: -73.3, y: ROOF + 0.75, z: -76.35, hx: 0.55, hy: 0.75, hz: 0.55 },

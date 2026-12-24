@@ -43,9 +43,11 @@ const CORNERS: readonly (readonly [number, number])[] = [[BACK.x0, FRONT.x0 + .2
 const WHITE: Paint = { scan: 'concrete-cast', tint: [2, 1.98, 1.9], wet: .2, grime: .35 }, SLAB: Paint = { scan: 'paving-slabs', tint: [1.5, 1.48, 1.42], wet: .3, grime: .5 }, GLASS = plain([1, .84, .6], { glow: .25 }), GRAVEL: Paint = { scan: 'concrete-stained', tint: [1.45, 1.38, 1.22], wet: .2, grime: .5 };
 const flat = (s: Shape, { x0, x1, z0, z1 }: Rect, y: number, paint: Paint): void => { s.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], paint, { normal: [0, 1, 0], uv: [[x0, z1], [x1, z1], [x1, z0], [x0, z0]] }); };
 
+/** the two halves of the rail along the valley, beside the pool */
+const SIDES = [[FRONT.x0 + .5, POOL.x0 - POOL.rim - .16], [POOL.x1 + POOL.rim + .16, FRONT.x1 - .5]] as const;
 /** A low stone rail along the valley on both sides of the pool, knee high, so that the view stays open, with a small lantern at each end by the water */
 function lowRail(s: Shape): void {
-  const z = FRONT.z0 + .14; for (const [a, b] of [[FRONT.x0 + .5, POOL.x0 - POOL.rim - .16], [POOL.x1 + POOL.rim + .16, FRONT.x1 - .5]] as const) {
+  const z = FRONT.z0 + .14; for (const [a, b] of SIDES) {
     s.box([a, .4, z - .07], [b, .49, z + .07], WHITE, { bevel: .02 }); const n = Math.round((b - a) / 1.7); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; s.box([x - .08, .1, z - .08], [x + .08, .56, z + .08], WHITE, { bevel: .015, skip: 'y' }); }
     const x = a > 0 ? a : b; s.box([x - .13, .56, z - .13], [x + .13, .6, z + .13], WHITE, { bevel: .01 }); s.box([x - .075, .6, z - .075], [x + .075, .8, z + .075], GLASS, { skip: 'yY' }); s.box([x - .17, .8, z - .17], [x + .17, .86, z + .17], WHITE, { bevel: .025 }); s.lamp({ at: [x, .72, z], colour: [1, .74, .42], power: 9, reach: 8, kind: 'lamp' });
   }
@@ -79,7 +81,9 @@ export function lastSolids(): Solid[] {
   return [
     block(BACK.x0, BACK.x1, 0, 9, 5.8, 6.2), ...ENDS.map(([[a, c], [, d]]) => block(a - .13, a + .13, 0, 1.05, c - .13, d + .13)), ...LOW.map(({ from, to }) => block(from[0], to[0], 0, .5, from[1] - .27, from[1] + .27)),
     ...PINES.map(({ at: [x, z], high }) => block(x - .2, x + .2, 0, high * .6, z - .2, z + .2)), block(BENCH.x - BENCH.hx, BENCH.x + BENCH.hx, 0, .5, BENCH.z - BENCH.hz, BENCH.z + BENCH.hz), ...LIGHTS.map(([x, z]) => block(x - .2, x + .2, 0, .9, z - .2, z + .2)),
-    // the whole side of the valley, where there is no railing, from the floor up; and over every balustrade
+    // the low rail along the valley, as high as it is drawn: he hops over it, but doesn't walk over it. Between its halves the pool runs out into the sky, and there one goes off
+    ...SIDES.map(([a, b]) => block(a, b, 0, .58, FRONT.z0 + .06, FRONT.z0 + .22)),
+    // for whoever is held on foot in a story, the whole side from the floor up; and over every balustrade
     { ...block(FRONT.x0 - .1, FRONT.x1 + .1, 0, 9, FRONT.z0 + .02, FRONT.z0 + .12), edge: -1 }, ...ENDS.map(([[a, c], [, d]]) => brink(a, c - .2, d + .2, a < 0 ? -1 : 1, 1.05)),
     ...CORNERS.flatMap(([a, b]) => [block(a, b, 0, 1.05, -6.3, -6), { ...block(a, b, 1.05, 9, -6.25, -6.15), edge: -1 as const }]),
   ];

@@ -41,6 +41,13 @@ it('no leap takes him over an edge, and without the unseen edges some do', () =>
   const over = (place: Place): string[] => TRIES.flatMap((t) => [false, true].filter((twice) => lowest(place, t, twice) < t.y - 1).map((twice) => t.name + (twice ? ', twice' : '')));
   const free = over(places[0]!); console.log(TRIES.length, 'places; over without the edges:', free.length); expect(over(places[1]!)).toEqual([]); expect(free.length).toBeGreaterThan(20);
 }, 110_000);
+it('as he is in the city, where nothing unseen holds him, he runs through no railing: the drawn stone stops him. Only the pool is open, where it ends in the sky', () => {
+  const through = TRIES.filter((t) => !(t.name.startsWith('valley') && Math.abs(Number(t.name.split('x ')[1])) < POOL.x1 + POOL.rim + .8)).filter(({ at: [x, z], y, out }) => {
+    const h = new Climber(places[1]!, { x, y: y + .05, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(out[0], out[1]) + Math.PI, pitch: 0 }; h.roams = true; let low = y;
+    for (let k = 0; k < 2 / M.tick; k++) { pad.now += M.tick; if (k > 8) pad.world(out[0], out[1], look); h.tick(pad, look); places[1]!.phys.step(); low = Math.min(low, h.pos.y); } return low < y - 1;
+  }).map((t) => t.name);
+  expect(through).toEqual([]);
+}, 60_000);
 it('on foot he comes from the landing over the bridge and along the lawn to the pool, and through the water', () => {
   // (five times, stepping onto the steel at another place each time: between the city's landing and its steel is a gap)
   for (const x0 of [229, 229.4, 229.7, 229.9, 230.4]) {

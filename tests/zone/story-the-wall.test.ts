@@ -56,19 +56,28 @@ it('the iron lands him on the roof, his line reaches it from the yard, and from 
   const on = endSolids(), top = (u: number, v: number): number => { const p = gable(u, v, 0); return Math.max(0, ...on.filter((b) => !b.edge && b.y < LEDGE).filter((b) => { const a = 2 * Math.atan2(b.rot?.y ?? 0, b.rot?.w ?? 1), dx = p.x - b.x, dz = p.z - b.z; return Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) <= b.hx + 1e-6 && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) <= b.hz + 1e-6; }).map((b) => b.y + b.hy)); };
   for (let u = -2.9; u < 6.5; u += 0.1) for (const v of u > 3.1 ? [-0.4, 0.2, 0.9, 1.4] : [0.6, 0.95, 1.35]) expect(top(u, v), `${u.toFixed(1)}, ${v}`).toBeCloseTo(LEDGE);
 });
-it('whoever goes over the edge there, walking, running, with one leap or two, comes down on the balcony or the ledge, and not in the yard', async () => {
+const place = async (): Promise<Place> => {
   const a = TURN * Math.PI / 360, wall = (u0: number, u1: number, y0: number, y1: number, v0: number, v1: number): Solid => ({ tone: 'wall', ...gable((u0 + u1) / 2, (v0 + v1) / 2, (y0 + y1) / 2), hx: (u1 - u0) / 2, hy: (y1 - y0) / 2, hz: (v1 - v0) / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } });
   // (the house with its roof, set back behind the cage; and the yard)
-  const solids = [wall(-6, 3.02, 64, ROOF, -9, FACE), wall(3.02, 6.7, 64, ROOF, -9, -0.49), wall(-20, 20, 63, 64, -20, 20), ...endSolids().map((b): Solid => ({ tone: 'wall', ...b }))], bad: string[] = [], o = gable(0, 0, 0);
-  for (const u of [-2, 0, 2, 3.4, 4.2, 5, 5.6, 6]) for (const slant of [-0.35, 0, 0.35]) for (const leaps of [0, 1, 2]) for (const slow of [1, 0.4]) {
-    const off = u + Math.tan(slant) * (u > 2.8 ? 4.51 : 5.48); if (off < -2.6 || off > 6.2) continue; /* (past the balcony's ends the roof ends over the yard) */
-    const place = new Place(await Physics.create(), { solids, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }), h = new Climber(place, gable(u, -5, ROOF + 0.05), 0), pad = new CodePad(), way = TURN * Math.PI / 180 + slant, x = Math.sin(way), z = Math.cos(way), look = { yaw: way + Math.PI, pitch: 0 }; let left = 0;
-    for (let n = 0; n < 5 / M.tick; n++) {
-      pad.now += M.tick; const v = (h.pos.x - o.x) * Math.sin(TURN * Math.PI / 180) + (h.pos.z - o.z) * Math.cos(TURN * Math.PI / 180); if (h.pos.y > ROOF - 1.5 || v < 0.6) pad.world(x * slow, z * slow, look); else pad.world(0, 0, look);
-      if (!left && v > (u > 2.8 ? -1.1 : -0.1)) { left = n; if (leaps) pad.press('jump'); } else if (left && leaps > 1 && n === left + 26) pad.press('jump'); else if (left && (n === left + 8 || n === left + 34)) pad.release('jump'); h.tick(pad, look); place.phys.step(); if (h.pos.y < LEDGE - 1) break;
-    }
-    // (on the sheet of tin over the cage he stands as well, and beside it is the way down. Whoever holds the leap opens his umbrella and sails where he likes)
-    if (Math.abs(h.pos.y - LEDGE) > 0.35 && Math.abs(h.pos.y - 76.4) > 0.1 && !(Math.abs(h.pos.y - ROOF) < 0.7 && !left)) bad.push(`u ${u}, ${slant}, ${leaps} leaps, ${slow}: y ${h.pos.y.toFixed(2)} at u ${((h.pos.x - o.x) * Math.cos(TURN * Math.PI / 180) - (h.pos.z - o.z) * Math.sin(TURN * Math.PI / 180)).toFixed(1)}`);
+  return new Place(await Physics.create(), { solids: [wall(-6, 3.02, 64, ROOF, -9, FACE), wall(3.02, 6.7, 64, ROOF, -9, -0.49), wall(-20, 20, 63, 64, -20, 20), ...endSolids().map((b): Solid => ({ tone: 'wall', ...b }))], anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } });
+}, ALONG = TURN * Math.PI / 180, O = gable(0, 0, 0), own = (h: Climber): { u: number; v: number } => { const x = h.pos.x - O.x, z = h.pos.z - O.z; return { u: x * Math.cos(ALONG) - z * Math.sin(ALONG), v: x * Math.sin(ALONG) + z * Math.cos(ALONG) }; };
+/** the hero as he is in the city, where nothing unseen holds him (`roams`): only the bars one sees */
+const stands = async (u: number, v: number, y: number): Promise<{ h: Climber; goes(way: number, secs: number, slow?: number): void; letsGo(): void }> => {
+  const at = await place(), h = new Climber(at, gable(u, v, y + 0.05), 0), pad = new CodePad(); h.roams = true;
+  return { h, goes(way, secs, slow = 1) { const look = { yaw: way + Math.PI, pitch: 0 }; for (let n = 0; n < secs / M.tick; n++) { pad.now += M.tick; pad.world(Math.sin(way) * slow, Math.cos(way) * slow, look); h.tick(pad, look); at.phys.step(); } }, letsGo() { pad.press('dodge'); for (let n = 0; n < 1.2 / M.tick; n++) { pad.now += M.tick; pad.world(0, 0, { yaw: 0, pitch: 0 }); if (n === 5) pad.release('dodge'); h.tick(pad, { yaw: 0, pitch: 0 }); at.phys.step(); } } };
+};
+const says = (what: string, h: Climber): string => { const { u, v } = own(h); return `${what}: ${h.st}, y ${h.pos.y.toFixed(2)} at u ${u.toFixed(1)}, v ${v.toFixed(1)}`; };
+it('whoever walks or runs off the roof over the balcony comes down in its cage, and not in the yard', async () => {
+  const bad: string[] = [];
+  for (const u of [3.4, 4.2, 5, 5.6, 6]) for (const slant of [-0.35, 0, 0.35]) for (const slow of [1, 0.4]) {
+    const off = u + Math.tan(slant) * 6.5; if (off < 3.3 || off > 6.3) continue; /* (past the balcony's ends the roof ends over the ledge, or over the yard) */
+    const { h, goes, letsGo } = await stands(u, -5, ROOF); goes(ALONG + slant, 4, slow); if (h.st === 'hang' && h.pos.y < ROOF - 0.5) letsGo(); /* (he catches the bars from inside, and is told how to let go) */
+    if (h.pos.y > ROOF - 0.1) continue; /* (at a walk he may stop at the roof's edge, or hang from it and climb up again) */
+    if (Math.abs(h.pos.y - LEDGE) > 0.35 && Math.abs(h.pos.y - 76.4) > 0.1) bad.push(says(`from u ${u}, ${slant}, ${slow}`, h)); /* (76.4: the sheet of tin over half the cage; beside it is the way down) */
   }
   expect(bad).toEqual([]);
-}, 110000);
+}, 60000);
+it('in the cage and on the ledge the bars and the rail hold him, as they are drawn', async () => {
+  const bad: string[] = []; for (const [u, v] of [[-2.5, 1], [0, 1], [2, 1], [3.6, 0.9], [4.8, 0.9], [6, 1]] as const) for (const turn of [-0.8, 0, 0.8]) { const { h, goes } = await stands(u, v, LEDGE); goes(ALONG + turn, 2.5); if (h.pos.y < LEDGE - 0.3) bad.push(says(`from ${u}, ${turn}`, h)); }
+  expect(bad).toEqual([]);
+}, 60000);

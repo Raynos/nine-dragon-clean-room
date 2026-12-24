@@ -12,7 +12,7 @@ import { Climber } from '../../src/move/climber';
 const TOWER: Solid[] = [{ tone: 'wall', x: 157.1, y: 405, z: -184.3, hx: 5.1, hy: 52, hz: 13 }, { tone: 'floor', x: 163.5, y: 418.5, z: -193.5, hx: .95, hy: .1, hz: 2.5 }, { tone: 'floor', x: 163.5, y: 426.1, z: -193.5, hx: .95, hy: .1, hz: 2.5 }, { tone: 'floor', x: 165, y: 330, z: -185, hx: 40, hy: 1, hz: 40 }];
 async function climb(x: number, y: number, z: number): Promise<Climber> {
   const place = new Place(await Physics.create(), { solids: [...TOWER, ...riggersSolids(), ...riggersRims()], anchors: [], updrafts: [], labels: [], spawn: { x, y, z } }); place.phys.step(); place.phys.refreshQueries();
-  const h = new Climber(place, { x, y, z }, 0); h.catches.grips('riggers', ROPES); place.phys.refreshQueries(); return h;
+  const h = new Climber(place, { x, y, z }, 0); h.roams = true; h.catches.grips('riggers', ROPES); place.phys.refreshQueries(); return h;
 }
 /** toward a point until `done`; says how long it took, or null */
 function toward(h: Climber, x: number, z: number, secs: number, done: () => boolean, tap = false): number | null {

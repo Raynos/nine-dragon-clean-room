@@ -5,6 +5,7 @@ import type { Solid } from '../../core/place';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { p } from '../../look/things/make';
 import type { Yawed } from '../../look/street/look';
+import { bar } from '../../zone/city/railing';
 import type { Shapes } from '../../zone/city/shapes';
 import { HALF, LONG, OUT } from '../sparrow-town/where';
 import { beam, DARK, hangs, IRON, PLANK, rod, ROPE } from '../sparrow-town/steel';
@@ -73,10 +74,11 @@ const walks = (): Yawed[] => Array.from({ length: STEPS + 2 }, (_, i) => FROM + 
 const crates = (): Yawed[] => CRATES.map(([x, , high]) => box(x, 0, -1.7, .59, high / 2, .72));
 const bars = (): Yawed[] => Array.from({ length: 10 }, (_, i) => FROM - 2 + i * 4).map((x) => box(x, rise(x) + BEAMS - .34, 0, .09, .12, HALF));
 /** what stands outside the homes, and the carriers' load */ const owned = (): Yawed[] => stopsOf(PUTS).map(({ at, half, turn }) => box(...at, ...half, turn));
-/** the cloths as what keeps the day out; the way out over the drop is held by the same wall, unseen, for him alone */
+/** the cloths as what keeps the day out */
 const shade = (): Yawed[] => Array.from({ length: 11 }, (_, n) => FROM - 6 + n * 4).flatMap((x) => [box(x + 2, rise(x) + .5, POSTS + .12, 1.95, (CLOTH - .5) / 2, .04), box(x + 2, rise(x) + CLOTH + .2, 0, 2, .05, HALF)]);
-const edge = (): Solid[] => [box(LONG / 2, 1.1, POSTS + .02, LONG / 2, 4.5, .05), box(END - .02, 3, 0, .05, 4, HALF)].map((b) => ({ ...solid(b), edge: 1 }));
 const ends = (): Yawed[] => [...ENDS.map(([a, b]) => box((a + b) / 2, TOPS + .5, POSTS + .12, (b - a) / 2, (CLOTH - .5) / 2, .04)), box((48 + END) / 2, TOPS + CLOTH + .2, 0, (END - 48) / 2, .05, HALF)];
+/** The cloths hold him as they hang, and past them the iron rail on its two bars: whoever ran at them ran through them, down to the river. Nothing unseen stands there */
+const side = (): Solid[] => [...[...shade(), ...ends()].filter((b) => b.hy > .1).map(solid), bar(spot(TO + 2, POSTS - .02, TOPS), spot(END, POSTS - .02, TOPS))];
 /** (up to the storey above: he climbs whatever ends lower) */ const end = (): Yawed => box(END - .1, 0, 0, .08, 7.4, HALF);
 /** all that one stands on here, or that stands in the way, and the city hasn't got (floors.ts) */
 export const laid = (): Solid[] => [...steps(), ...walks(), ...crates(), ...owned(), end()].map(solid);
@@ -86,5 +88,5 @@ export const shapes: Shapes = () => {
     // the grey that comes in between the cloths, so that a hand's breadth of each step is to be seen: no lamp of anybody's
     for (const x of [4, 13, 22, 31, 40, 50]) walls.lamp({ at: [x, rise(x) + 2.7, -.1], colour: [.46, .54, .76], power: 46, reach: 13, kind: 'lamp' });
   });
-  return { look: { shapes: { walls }, /* (or from the beams one looks down on the cloths, and he is gone under them) */ lens: [...shade(), ...ends()].map((b) => ({ ...b, /* (they sag .45 m under what holds the light: over the outer beams the lens stood on top of them) */ ...(b.hy < .1 ? { y: b.y - .55 } : {}), rot: solid(b).rot! })) }, lamps: walls.lamps, prints: [], solids: [...steps(), ...shade(), ...ends(), ...crates(), ...owned(), end()], ground: { solids: [...steps().map(solid), ...walks().map(solid), ...bars().map(solid), ...crates().map(solid), ...owned().map(solid), solid(end()), ...edge()] } };
+  return { look: { shapes: { walls }, /* (or from the beams one looks down on the cloths, and he is gone under them) */ lens: [...shade(), ...ends()].map((b) => ({ ...b, /* (they sag .45 m under what holds the light: over the outer beams the lens stood on top of them) */ ...(b.hy < .1 ? { y: b.y - .55 } : {}), rot: solid(b).rot! })) }, lamps: walls.lamps, prints: [], solids: [...steps(), ...shade(), ...ends(), ...crates(), ...owned(), end()], ground: { solids: [...steps().map(solid), ...walks().map(solid), ...bars().map(solid), ...crates().map(solid), ...owned().map(solid), solid(end()), ...side()] } };
 };

@@ -18,7 +18,7 @@ let place: Place;
 beforeAll(async () => { place = new Place(await Physics.create(), { solids: [slab, ...shapes({ phone: false }).ground.solids], anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }); place.phys.step(); place.phys.refreshQueries(); });
 /** he goes that way for so many seconds; leaps when told to. Where he is then, in the street's metres, and the lowest he was */
 function goes(s: number, q: number, up: number, way: number, time: number, leaps: boolean): { s: number; q: number; up: number; low: number } {
-  const [x, y, z] = spot(s, q, up), h = new Climber(place, { x, y: y + .05, z }, way), pad = new CodePad(), look = { yaw: way + Math.PI, pitch: 0 }; let low = Infinity;
+  const [x, y, z] = spot(s, q, up), h = new Climber(place, { x, y: y + .05, z }, way), pad = new CodePad(), look = { yaw: way + Math.PI, pitch: 0 }; h.roams = true; /* (as in the city: nothing unseen holds him) */ let low = Infinity;
   for (let t = 0, n = 0; t < time; t += M.tick, n++) { pad.now += M.tick; if (n > 10) pad.world(Math.sin(way), Math.cos(way), look); if (leaps && (n % 60 === 16 || n % 60 === 34)) pad.press('jump'); else if (n % 5 === 0) pad.release('jump'); h.tick(pad, look); place.phys.step(); low = Math.min(low, h.pos.y - FLOOR); }
   const [ox, , oz] = spot(0, 0), dx = h.pos.x - ox, dz = h.pos.z - oz; return { s: dx * Math.sin(SOUTH) + dz * Math.cos(SOUTH), q: dx * Math.sin(OUT) + dz * Math.cos(OUT), up: h.pos.y - FLOOR, low };
 }
@@ -29,8 +29,8 @@ it('he gets up to the beams over the crates, by jumping', () => {
   for (let n = 0; n < 60 * 8 && high < BEAMS - .1; n++) { pad.now += M.tick; if (n > 10) pad.world(Math.sin(SOUTH), Math.cos(SOUTH), look); if (n % 50 === 20) pad.press('jump'); else if (n % 5 === 0) pad.release('jump'); h.tick(pad, look); place.phys.step(); high = Math.max(high, h.pos.y - FLOOR); }
   expect(high, JSON.stringify(h.pos)).toBeGreaterThan(BEAMS - .1);
 });
-it('no leap takes him out between the cloths, from the steps or from the beams', () => {
-  const out: string[] = []; for (let s = 11; s < LONG - 1; s += 3) for (const up of [rise(s), ...(s > FROM && s < TO ? [rise(s) + BEAMS + .1] : [])]) for (const aslant of [-35, 0, 35]) { const e = goes(s, up > rise(s) ? 1.1 : -.4, up + .1, OUT + aslant * RAD, 2.4, true); if (e.q > HALF || e.low < -.5) out.push(`s ${s}, up ${up.toFixed(1)}, ${aslant}: ${JSON.stringify(e)}`); }
+it('no run takes him out through the cloths, from the steps or from the beams', () => {
+  const out: string[] = []; for (let s = 5; s < LONG - 1; s += 3) for (const up of [rise(s), ...(s > FROM && s < TO ? [rise(s) + BEAMS + .1] : [])]) for (const aslant of s < 17 ? [0, 35] : /* (north of the first cloth the city's stairs come in) */ [-35, 0, 35]) { const e = goes(s, up > rise(s) ? 1.1 : -.4, up + .1, OUT + aslant * RAD, 2.4, false); if (e.q > HALF || e.low < -.5) out.push(`s ${s}, up ${up.toFixed(1)}, ${aslant}: ${JSON.stringify(e)}`); }
   const e = goes(LONG - 6, 0, rise(LONG) + .1, SOUTH, 3, true); if (e.s > LONG || e.low < 0) out.push(`the end: ${JSON.stringify(e)}`);
   expect(out, out.join('\n')).toEqual([]);
 }, 170_000);

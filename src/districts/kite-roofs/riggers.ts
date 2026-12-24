@@ -7,6 +7,7 @@ import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import type { HoldFace } from '../../move/catches';
 import { luck, slack } from '../hanging-village/houses';
+import { bar } from '../../zone/city/railing';
 import { STREET } from './where';
 
 /** the wall stands at x 162.2 there; the boards reach from in here to out there */
@@ -33,8 +34,8 @@ const slab = (b: Board): Solid => ({ tone: 'floor', x: (b.x0 + b.x1) / 2, y: b.y
 export const riggersSolids = (): Solid[] => [...BOARDS, ...ROUND].map(slab);
 type Rail = readonly [x: number, z: number, long: number, y: number, out: number];
 const NORTH = 180, SOUTH = 0, EAST = 90, WEST = 270;
-/** along a drop he is held on foot, as elsewhere here; `out`: which way it is, in degrees as a facing. Where a rope comes up it is open */
-const rim = ([x, z, long, y, out]: Rail): Solid => { const a = out * Math.PI / 360; return { tone: 'wall', x, y: y + 1.2, z, hx: long / 2, hy: 1.3, hz: .05, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }, edge: 1 }; };
+/** the drawn rail along a drop has a body as high as its posts, and nothing unseen stands over it; `out`: which way the drop is, in degrees as a facing. Where a rope comes up it is open */
+const rim = ([x, z, long, y, out]: Rail): Solid => { const a = out * Math.PI / 180, dx = Math.cos(a) * long / 2, dz = -Math.sin(a) * long / 2; return bar([x - dx, y, z - dz], [x + dx, y, z + dz]); };
 const RAILS: readonly Rail[] = (() => {
   const [store, one, two, three, four] = BOARDS, [corner, dark] = ROUND, IT = .06, east = (b: Board): Rail => [b.x1 - IT, (b.z0 + b.z1) / 2, b.z1 - b.z0, b.y, EAST], end = (b: Board, out: number): Rail => [(b.x0 + b.x1) / 2, out === NORTH ? b.z0 + IT : b.z1 - IT, b.x1 - b.x0, b.y, out];
   // (the store is open to the street, where that ends before it)
