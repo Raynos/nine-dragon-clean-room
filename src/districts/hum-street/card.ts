@@ -40,7 +40,7 @@ export const card: Card = {
     { min: { x: 20.8, y: FLOOR - .4, z: -171 }, max: { x: 66.2, y: FLOOR + 9, z: -146.6 } }],
   // (the hall's door in the south is mission 5's, and shut)
   // (at the bridge's far end, before the arch, and on through a city that nobody has dressed: no district has that name, so it stays shut. The White Wards lie 116 m higher)
-  ways: [{ at: FAR, facing: AWAY, wide: 4.84, high: 4, over: 4, to: 'gauge-bridge' },
+  ways: [{ at: FAR, facing: AWAY, wide: 4.84, high: 4, over: 4, to: 'ring-foot' },
     // (the small gate in the rail at the street's end: down the Hum stair to the public way)
     ...(STEPS.open ? [{ at: mark((STEPS.from + STEPS.to) / 2, EDGE - .1, 0).at, facing: -90 * RAD, wide: STEPS.to - STEPS.from, high: 2.4, to: 'hum-stair' }] : [])],
   // up on Auntie Kiu's umbrella roof from the landing: the cloth hangs between her shop and the house door
