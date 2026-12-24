@@ -2,6 +2,7 @@
 // (src/districts/cloud-gardens). What only the mission has is here: a clean
 // tablecloth with a hat on it, Ho and his bucket, an iron door, the rank of shields, and the pool that shows who has moved.
 import * as THREE from 'three/webgpu';
+import { breathes } from '../../duel/breathes';
 import type { Beat, Game, Lens, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
@@ -141,8 +142,8 @@ class Mok { private readonly body: FoeBody; private readonly things: ReturnType<
 }
 /** One part of his fight, from `from` until the next one begins */
 function fights(from: Stage, next: Stage | 'won'): Beat {
-  return ({ game, tries }) => {
-    const c = cast(game), words = new Words(game, 'm17/pool'); only(c, c.yun, c.fei, c.eleven); onLawn(c); game.put('pool'); if (tries) words.say('water'); let over = 0, ended = false; const pool = { ring: (x: number, z: number, k: number): void => STILL.pool?.ring(x, z, k) }, shown = { hide: null as (() => void) | null };
+  return ({ game, fresh, tries }) => {
+    if (from !== 'cut') breathes({ game, fresh, tries }); const c = cast(game), words = new Words(game, 'm17/pool'); only(c, c.yun, c.fei, c.eleven); onLawn(c); game.put('pool'); if (tries) words.say('water'); let over = 0, ended = false; const pool = { ring: (x: number, z: number, k: number): void => STILL.pool?.ring(x, z, k) }, shown = { hide: null as (() => void) | null };
     const on = (e: MokEvent): void => {
       if (e.type === 'ring') { pool.ring(e.at.x, e.at.z, 1.25); game.sound('duel_point', e.at); } if (e.type === 'first' || e.type === 'drew') game.sound('jian_swing', e.type === 'first' ? game.hero.pos : mok.foe.pos); if (e.type === 'home') game.sound('dry_fire', mok.foe.pos); if (e.type === 'rushing') words.only('rushing');
       if (e.type === 'hide') { shown.hide = game.says('m17/second-cut.hide'); } if (e.type === 'stage' && e.stage === next) ended = true; if (e.type === 'second' && e.how === 'fell') pool.ring(game.hero.pos.x, game.hero.pos.z, 1.6); if (e.type === 'won') { ended = true; game.sound('dry_fire', mok.foe.pos); }

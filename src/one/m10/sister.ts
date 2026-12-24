@@ -1,5 +1,6 @@
 // Zhen at the gate, the third time. In the yard and on the way to it, before the fight, across the pump, and in the three parts of the fight itself
 // (rules: src/duel/zhen.ts, WAYS.wall, comes and last). One body for all of it.
+import { breathes } from '../../duel/breathes';
 import { learn, LOCK } from '../../duel/clips';
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
@@ -70,6 +71,7 @@ export const pump: Beat = ({ game }) => {
 type Part = 'wall' | 'comes' | 'last';
 /** One part of the fight. The page's lens for two keeps her beside him in every picture (`duel`) */
 const duel = (part: Part, o: { mark: string; done?(one: OneOnOne): Playing | null }): Beat => ({ game, fresh, tries }) => {
+  if (part !== 'wall') breathes({ game, fresh, tries });
   const w = works(game), { fight, scene } = game, /** the fight is the city's, and so are its metres */ city = cityOf(game); cheekOf(game, false); if (fresh || tries || part === 'wall') game.put(o.mark); w.yard.runs = part !== 'last'; if (part === 'last') w.yard.pump = null; if (part !== 'wall') w.yard.drum = null; else w.yard.drum = YARD.drum.z, w.yard.rolls = false;
   const was = fight.moves, arts = (fight.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) })), floor = new THREE.Group(); city.add(floor); let over = 0, held = 0, said = 0, talks: (() => void) | null = null, end: Playing | null = null;
   const LINES = ['m10/locked.elbow', 'm10/locked.dropped'], starts = part === 'wall' ? YARD.at : V(0, 0, 3.4), rim = (at: Vec): number => { const p = HERE.from(at); return Math.min(YARD.hx - 0.7 - Math.abs(p.x), p.z - 0.6, 21 - p.z); }, chest = (): Vec => HERE.from(one.foe.chest);
