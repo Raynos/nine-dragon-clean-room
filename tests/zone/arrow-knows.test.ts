@@ -123,3 +123,7 @@ it('where nothing leads to it at all it points at the nearest floor he can get t
   // (and a goal in the air, with no floor under it: then at itself, and nothing breaks)
   const air = { x: from.x + 14, y: from.y + 30, z: from.z + 4 }; expect(all.nearest(air, 4)).toBeNull(); expect((await runs(from, air, 4)).at).toEqual(air);
 }, 60_000);
+it('in a lift it shows the end he rides to, not the streets he passes, and counts the way from there', async () => {
+  const [top, foot] = CARDS.find((c) => c.id === 'kite-lift')!.rides![0]!, at = (k: number): V3 => ({ x: foot.x + (top.x - foot.x) * k, y: foot.y + (top.y - foot.y) * k, z: foot.z + (top.z - foot.z) * k }), goal = spot('kite-roofs', 'stop');
+  for (const k of [.3, .5, .72, .8]) { const up = await runs(at(k), goal, 0.6), down = await runs(at(k), spot('hum-street', 'stop'), 0.6); expect(gap(up.at, top), `${k} up ${JSON.stringify(up)}`).toBeLessThan(1); expect(up.long).toBeLessThan(320); expect(gap(down.at, foot), `${k} down ${JSON.stringify(down)}`).toBeLessThan(1); }
+}, 60_000);
