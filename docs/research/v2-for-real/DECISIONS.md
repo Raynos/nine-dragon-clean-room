@@ -456,6 +456,9 @@ whole run comes after it is open. This replaces "one clean whole run first".
   furnace man of level 10 to 12 with one furnace of his own, in which he burns doors. He was to stand in a cold
   foundry on the lip, which the city hasn't got. His rule is the script's: a hose of six metres, and then he
   has to pump. The two gangs are pickers and guards of the works. All light there is fire, and no lantern.
+- **The hall of pillars north of the slag road is the casting floor (24 December):** two furnaces are tapped in
+  turn, and the iron runs through the sand into eighteen pigs and a wheel. It hurts nobody. The scrap yard to
+  climb goes into the round tower's court; the strip beside the tower is dressed with the slag road.
 
 ## What the stand-in decided in the night (24 December, 03:12 to 04:22)
 
