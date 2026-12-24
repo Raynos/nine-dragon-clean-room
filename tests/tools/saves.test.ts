@@ -32,7 +32,7 @@ export function faults(s: Saved): string[] {
   return out;
 }
 
-/** (kept: what the one player of the clean run left. The folder goes again when that is through) */ const KEPT = 'tools/chain/kept', all = ['tools/saves', 'tools/chain/made', ...(existsSync(join(ROOT, KEPT)) ? [KEPT] : [])].flatMap((dir) => readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.json') && f !== 'left.json').map((f) => `${dir}/${f}`));
+/** (kept: what the one player of the clean run left, really played: from.txt there says when, and on which commit) */ const KEPT = 'tools/chain/kept', all = ['tools/saves', 'tools/chain/made', ...(existsSync(join(ROOT, KEPT)) ? [KEPT] : [])].flatMap((dir) => readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.json') && f !== 'left.json').map((f) => `${dir}/${f}`));
 it('the check sees what nobody can have', () => {
   const him: Saved = { level: 3, learned: ['slide'], gear: [3, 4], heads: [], over: ['m1', 'm2'], past: {}, on: { m3: 'climb' }, carry: [] }; expect(faults(him)).toEqual([]);
   expect(faults({ ...him, learned: ['slide', 'stop'] })).toEqual(['he knows "stop", which Kang teaches him only in m3']); expect(faults({ ...him, learned: ['slide', 'stop'], past: { m3: ['climb', 'one-step'] } })).toEqual([]);

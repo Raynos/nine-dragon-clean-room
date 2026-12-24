@@ -1,0 +1,22 @@
+The clean run, 24 December 2026: one new player, one save, the main missions one after the other on the public page. mN.json is what the page itself had kept of him when mission N was over.
+Really played, by a program with keys: what is made by hand is in ../made and says MADE. Only the game's own data. The walks begin with them (run=kept in chain.yml, by-finger.mjs).
+
+mission, over at, public commit it was played on
+m1 07:06 e1a7bf56b
+m2 07:21 e32a89d6e
+m3 07:42 57024002c
+m4 07:55 80b0c585c
+m5 08:01 e23be582c
+m6 08:13 0abac5414
+m7 08:21 3ae02ae42
+m8 09:22 64064a79c
+m9 09:31 a0b46d764
+m10 09:41 99f6d3e98
+m11 09:52 22f670565
+m12 09:57 8cecdc9d0
+m13 10:06 abf4ed702
+m14 10:12 69d18b174
+m15 11:43 8ac75d90f
+m16 14:28 d939a6ea5
+m17 14:37 0da5fda36
+m18 14:56 d1e801bb8
