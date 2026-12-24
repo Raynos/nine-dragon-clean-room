@@ -646,3 +646,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   stop nobody, and go home by themselves.
 - **The hot tea goes to the goose cook** (the builder's own choice): its goal, the stair street, was a place of its own and
   is no longer there, so whoever took the pot could never hand it over. Now it is a run across the Night Market in 30 s.
+- **A contract is done in its own street** (lane 5's own choice): a step over its street's line it offers nothing. So the
+  soap seller of the galleries stands one storey higher, the kite woman a few steps down from the tower stair's top, and the
+  coil for the cliff is handed over on the landing halfway down from Goodnight Bridge, no longer on the ledge.
