@@ -71,7 +71,7 @@ export class Dragon implements Extra {
     const { pos } = this.game.hero; if (Math.hypot(pos.x - 1, (pos.y - FLOOR) * 1.5, pos.z - 122) > 85) { this.frees(); return; }
     const { goes, round, s, up } = stage(this.t), story = this.story; if (up > 0 && !this.game.hero.roams && this.game.light.film) { this.t = (round + 1) * ALL; this.at.puts(this.t, 0, 0); this.frees(); return; } this.past = Math.max(0, this.past - dt); const before = goes && !story && this.past <= 0 && this.stands; this.stood = before ? this.stood + dt : 0; if (this.stood > PACE.waits) { this.past = 9; this.stood = 0; }
     /* (at rest its time goes on, but not over the edge at which it sets off) */ const sets = up === 0 && this.t % ALL + dt >= PACE.rests && this.t % ALL < PACE.rests, halts = (goes && this.stood > 0) || (story && (up > 0 || sets)), trots = !round && goes && s < PACE.first;
-    if (!halts) this.t += dt * (trots ? PACE.trots / PACE.goes : 1); this.at.puts(this.t, dt, this.stood > 0 ? 1 : 0, halts, Math.abs(pos.y - FLOOR) < 1.6 ? pos : null); Object.assign(this.head.pos, this.at.all[0]!.a.pos); Object.assign(this.head.vel, this.at.all[0]!.a.vel);
+    if (!halts) this.t += dt * (trots ? PACE.trots / PACE.goes : 1); this.at.puts(this.t, dt, this.stood > 0 ? 1 : 0, halts, Math.abs(pos.y - FLOOR) < 1.6 ? pos : null, (this.game.camera as THREE.Camera | undefined)?.position ?? null); Object.assign(this.head.pos, this.at.all[0]!.a.pos); Object.assign(this.head.vel, this.at.all[0]!.a.vel);
     if (goes && !halts) { if (!street.runs) { street.runs = this.head; this.ran = true; } if (this.seen !== round) { this.seen = round; street.turns?.(this.head.pos, 9); } } else this.frees();
   }
   private frees(): void { if (this.ran && street.runs === this.head) street.runs = null; this.ran = false; }
@@ -79,6 +79,7 @@ export class Dragon implements Extra {
   stop(): void { this.frees(); this.gone(); this.drums.stop(); }
 }
 
+/** m from the lens to the middle of one of its pieces: nearer than that it isn't drawn. (He stood by the card tables, and it went through the picture for seconds as bands of orange) */ export const CLEAR = 1.15;
 /** All that moves of it: its people, its pieces, and where its two lights are */
 export class Moves {
   readonly all: readonly One[]; readonly lights: readonly [Vec, Vec] = [{ x: 0, y: FLOOR + 2, z: 0 }, { x: 0, y: FLOOR + 2, z: 0 }]; readonly movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[];
@@ -92,7 +93,7 @@ export class Moves {
   }
   get drummer(): Vec { return this.all[1 + this.poles.length]!.a.pos; }
   private put(i: number, x: number, y: number, z: number, yaw: number, pitch = 0, roll = 0): void { this.m[i]!.compose(this.v.set(x, y, z), this.q.setFromEuler(this.e.set(pitch, yaw, roll)), this.n); }
-  puts(t: number, dt: number, bows: number, halts = false, hero: Vec | null = null): void {
+  puts(t: number, dt: number, bows: number, halts = false, hero: Vec | null = null, eye: Vec | null = null): void {
     const { s, up } = stage(t); this.danced += dt * (.25 + .75 * up); this.bow += (bows - this.bow) * Math.min(1, dt * 3); const d = this.danced, bow = this.bow, y = (back: number): number => FLOOR + high(back, d, up) - bow * .55 * Math.max(0, 1 - back / 3);
     for (const o of this.all) {
       const { a } = o, m = onRing(s - o.back), yaw = heads(s - o.back), hx = hero ? hero.x - m.x : 9, hz = hero ? hero.z - m.z : 9, to = steps(hx * Math.sin(yaw) + hz * Math.cos(yaw), hx * Math.cos(yaw) - hz * Math.sin(yaw), o.step); o.step += (to - o.step) * Math.min(1, dt * 7); const side = o.aside + o.step, x = m.x + Math.cos(yaw) * side, z = m.z - Math.sin(yaw) * side, vx = dt && !halts ? (x - a.pos.x) / dt : 0, vz = dt && !halts ? (z - a.pos.z) / dt : 0, v = Math.hypot(vx, vz);
@@ -109,5 +110,6 @@ export class Moves {
     const near = (i: number, a: Live, ahead: number, up2: number, left: number, turn = 0): void => { this.put(i, a.pos.x + Math.sin(a.facing) * ahead + Math.cos(a.facing) * left, FLOOR + up2, a.pos.z + Math.cos(a.facing) * ahead - Math.sin(a.facing) * left, a.facing + turn); }, beats = this.all[1 + this.poles.length]!.a, claps = this.all[2 + this.poles.length]?.a, w = .06 + .15 * (.5 + .5 * Math.sin(d * 8.2));
     near(PIECE.drum, beats, .36, .98, 0); for (const [i, k] of [[PIECE.left, 1], [PIECE.right, -1]] as const) if (claps) near(i, claps, .4, 1.22, w * k, Math.PI / 2); else this.put(i, 0, FLOOR - 40, 0, 0);
     const mid = onRing(s - 10), [a, b] = this.lights; a.x = px; a.z = pz; a.y = py - .4; b.x = mid.x; b.z = mid.z; b.y = y(10) - 1.2;
+    if (eye) for (const q of this.m) { const e = q.elements; if (Math.hypot(e[12]! - eye.x, e[13]! - eye.y, e[14]! - eye.z) < CLEAR) q.scale(this.v.setScalar(1e-4)); }
   }
 }

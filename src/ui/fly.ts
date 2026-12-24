@@ -10,6 +10,6 @@ export class FlySign {
   shows(can: boolean, flies: boolean, device: 'touch' | 'desktop' | 'gamepad'): void {
     const { keys } = settings, is = !can ? '' : `${flies} ${device} ${keys.fly} ${keys.jump} ${keys.dodge}`; if (is === this.is) return; this.is = is; this.el.hidden = !can; if (!can) return;
     this.el.classList.toggle('on', flies); const key = device === 'touch' ? '' : device === 'gamepad' ? 'L3 + LB' : keyName(keys.fly), up = device === 'gamepad' ? 'A' : keyName(keys.jump), fast = device === 'gamepad' ? 'B' : keyName(keys.dodge);
-    this.el.replaceChildren(...(key ? [Object.assign(document.createElement('kbd'), { textContent: key })] : []), !flies ? 'Fly' : device === 'touch' ? /* (nothing on the glass said how he gets higher) */ Object.assign(document.createElement('span'), { innerHTML: 'Come down<small>Hold Jump: up</small>' }) : `Come down    ${up}: up    ${fast}: fast`);
+    this.el.replaceChildren(...(key ? [Object.assign(document.createElement('kbd'), { textContent: key })] : []), !flies ? 'Fly' : device === 'touch' ? /* (nothing on the glass said how he gets higher) */ Object.assign(document.createElement('span'), { innerHTML: 'Come down<small>Hold Jump: up</small>' }) : /* (the three ran into one line: "Come down Space: up Shift: fast") */ Object.assign(document.createElement('span'), { innerHTML: `Come down<small>${up}: up, ${fast}: fast</small>` }));
   }
 }
