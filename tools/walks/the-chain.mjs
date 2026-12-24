@@ -40,8 +40,22 @@ async function handsIn(w) {
   return [`${new URL(w.p.url()).origin}/walk-hands/walk-0.js`, name];
 }
 
+/** A page that works at one thing for ever answers nothing, and whoever asks it waits as long: mission 3 stood so for 24 minutes, and its log said nothing (24 December 2026). So it is asked every
+ *  10 s by the wall clock. No answer for 90 s: it is stopped where it is, the log says in which functions, and the walk ends */
+async function dog(w) {
+  const real = w.p.context().pages().at(-1), cdp = await w.p.context().newCDPSession(real); let heard = performance.now(), asked = false, last = 'nothing yet'; await cdp.send('Debugger.enable', { maxScriptsCacheSize: 1 });
+  const nap = (ms) => new Promise((r) => { setTimeout(r, ms); }), stack = (f) => f.slice(0, 14).map((c) => `      ${c.functionName || '(nameless)'} ${c.url.split('/').at(-1)}:${c.location.lineNumber + 1}:${c.location.columnNumber + 1}`).join('\n');
+  const looks = setInterval(async () => {
+    if (!asked) { asked = true; cdp.send('Runtime.evaluate', { expression: 'window.one?.game ? JSON.stringify(window.one.game.hero.pos) : "no game"', returnByValue: true }).then((r) => { heard = performance.now(); last = r.result?.value ?? last; asked = false; }, () => { asked = false; }); }
+    if (performance.now() - heard < 90_000) return; clearInterval(looks);
+    console.log(`   NOT THE PAGE HANGS: no answer for 90 s. He was last at ${last}`);
+    // (three looks, a second apart: what is in all of them is what never ends)
+    for (let i = 0; i < 3; i++) { const paused = new Promise((r) => { cdp.once('Debugger.paused', r); }); await Promise.race([cdp.send('Debugger.pause'), nap(5000)]).catch(() => {}); const at = await Promise.race([paused, nap(15_000)]); console.log(at ? `   it is in\n${stack(at.callFrames)}` : '   and it can\'t be stopped: no script of the game is at work'); if (!at) break; await cdp.send('Debugger.resume').catch(() => {}); await nap(1000); }
+    process.exit(1);
+  }, 10_000); looks.unref?.();
+}
 const page = ['the page', 240, async (w) => {
-  if (!(await w.open())) return; if (ID === 'm20' && WAY) await w.p.evaluate((x) => { sessionStorage.setItem('m20 way', x); }, WAY); await w.wait(3000); const is = await reads(w, HAS); w.say('   he has', JSON.stringify(is));
+  if (!(await w.open())) return; await dog(w); if (ID === 'm20' && WAY) await w.p.evaluate((x) => { sessionStorage.setItem('m20 way', x); }, WAY); await w.wait(3000); const is = await reads(w, HAS); w.say('   he has', JSON.stringify(is));
   if (!had) { w.check('nobody has played here before: he is new', is && !is.over.length && is.level === 1, JSON.stringify(is)); return; }
   if (had.made) { w.say(`   HIS SAVE IS MADE, ${had.made}`); w.check('the made save opens', is?.over.includes(had.after), JSON.stringify(is)); return; }
   const { is: was } = had; for (const k of ['level', 'xp', 'coins', 'bag', 'worn', 'parts', 'over']) w.check(`his ${k} ${k === 'over' ? '(what he has done) ' : ''}came with him`, JSON.stringify(is?.[k]) === JSON.stringify(was[k]), JSON.stringify(is?.[k]) === JSON.stringify(was[k]) ? '' : `he left with ${JSON.stringify(was[k])}, and now it is ${JSON.stringify(is?.[k])}`);
