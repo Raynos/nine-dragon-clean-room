@@ -1,5 +1,5 @@
-// The gardens behind the dam, by keys: from the north road through the opening in its wall, along the beds to the terrace over the water and round the pine, and all the way back; the railing at the
-// drop, which no leap takes him over; the lane before the houses; and the three small jobs.
+// The gardens behind the dam, by keys: from the north road through the opening in its wall, along the beds to the terrace over the water and round the pine, and all the way back; a leap over the
+// railing at the drop; the lane before the houses; and the three small jobs.
 export const opens = ['dam-gardens', 'north-road-east'];
 import { run } from '../zone/by-the-floors.mjs';
 const Y = 250.12;
@@ -14,7 +14,9 @@ export default [
   ['in', 300, async (w) => { if (!(await opened(w))) return; await w.put([87.8, Y, -199], w.NORTH, 3000);
     if (!(await go(w, 'from the north road through the opening to the terrace', IN))) return; await go(w, 'along the terrace', TERRACE); await go(w, 'round the pine', PINE); await go(w, 'over the field to the hens', FIELD); await go(w, 'back to the way', [...FIELD.slice(0, 3).reverse(), [98.8, -230]]);
     await go(w, 'along the lane before the houses', LANE); await go(w, 'and out to the road again', [[98.8, -187.3], [94, -187.3], [88, -187.4], [87.8, -196]]); }],
-  ['rail', 200, async (w) => { if (!(await opened(w))) return; for (const [what, at, facing] of [['to the water', [100.2, Y, -242], Math.PI], ['beside the bench', [92, Y, -230.4], -Math.PI / 2], ['behind the pavilion', [90.8, Y, -240.6], -1.75]]) { const { low, v } = await run(w, at, facing); w.check(`the railing holds him: ${what}`, low > Y - 1 && Math.abs(v.y - Y) < 1.6, `lowest ${low.toFixed(1)}, ${w.text(v)}`); } }],
+  // (since 23 December nothing unseen holds whoever roams the city: he may leap over any railing on purpose, and his umbrella opens by itself)
+  ['rail', 200, async (w) => { if (!(await opened(w))) return; for (const [what, at, facing] of [['to the water', [100.2, Y, -242], Math.PI], ['beside the bench', [92, Y, -230.4], -Math.PI / 2], ['behind the pavilion', [90.8, Y, -240.6], -1.75]]) {
+    const { low } = await run(w, at, facing); let v = await w.is(), still = 0; for (let i = 0; i < 40 && still < 4; i++) { await w.wait(500); const n = await w.is(); still = Math.abs(n.y - v.y) < .05 ? still + 1 : 0; v = n; } w.check(`whoever leaps over the railing comes down unhurt: ${what}`, v.hp >= 100 && still >= 4, `lowest ${low.toFixed(1)}, ${w.text(v)}`); } }],
   ['sits', 90, async (w) => { if (!(await opened(w))) return; for (const [what, at, facing] of [['on the bench under the pine', [88, Y, -234.4], -Math.PI / 2], ['at the second table', [107, Y, -243.4], Math.PI]]) {
     await w.put(at, facing, 2500); if (!(await use(w, `he can sit down ${what}`))) continue; const mode = () => w.p.evaluate(() => window.one.playing?.body?.()?.mode ?? window.one.game.playing?.body?.()?.mode ?? null), sat = await w.is(); w.say('   he sits:', await mode(), w.text(sat)); w.check('and is asked to get up', /get up/i.test(await w.words(500)));
     await w.key('KeyE'); await w.wait(1200); await w.p.keyboard.down('KeyS'); await w.wait(900); await w.p.keyboard.up('KeyS'); const v = await w.is(); w.check('he gets up and walks away', Math.hypot(v.x - at[0], v.z - at[2]) > .8, w.text(v)); } }],
