@@ -16,6 +16,7 @@ import { endless, real } from '../core/ends';
 const ROOM = 1 << 21;
 const S = M.cellSize;
 /** a step up or down in cm, and each of the eight sides as a column further on in the same tile */
+/** so many floors round him are looked at first (ask) */ const ROUND = 4000;
 /** more than any way across the city needs: floors looked at in one go, corners of one way, steps along one line */ const FLOORS = 400_000, NODES = 200_000, STEPS = 20_000;
 const REACH = Math.round(STEP * 100), BY = DIRS.map(([x, z]) => z * SIDE + x);
 /** what a search writes on the floors it meets */
@@ -171,12 +172,19 @@ export class TileNav implements Nav {
 class Search {
   looked = 0;
   private readonly heap = new FloorHeap();
-  private run = 0; private s = -1; private e = -1; private most = 0; private walks = false;
+  private run = 0; private s = -1; private e = -1; private most = 0; private walks = false; /** it goes from the goal to him */ private turned = false; /** if the first look round him isn't enough, it begins from the other end, and may look at so many */ private then = 0;
   private gx = 0; private gy = 0; private gz = 0;
   constructor(private readonly nav: TileNav, private readonly lane: 0 | 1) {}
   begin(a: Vec, b: Vec, most: number, walks = false): void {
     const { nav, heap } = this; this.looked = 0; this.walks = walks; this.most = most; heap.size = 0; this.run++;
     this.s = nav.nearestId(a, 2.5); this.e = nav.nearestId(b, 2.5); if (this.s < 0 || this.e < 0) return;
+    // (on foot a way is the same both ways, and from the higher end it is found sooner: from the foot of a long stair all the ground at the river was looked over first, till the arrow's search gave
+    // up. But first a little round him: on a ledge from where nothing leads on, that is all there is, and the answer comes at once)
+    this.turned = false; this.then = 0; if (walks && most > ROUND && nav.high(this.s) < nav.high(this.e)) { this.then = most; this.most = ROUND; }
+    this.sets();
+  }
+  private sets(): void {
+    const { nav } = this;
     const g = nav.point(this.e); this.gx = g.x; this.gy = g.y; this.gz = g.z;
     this.reach(this.s, -1, 0, 0);
   }
@@ -190,13 +198,14 @@ class Search {
     }
     m.g[n] = cost; m.from[n] = by; m.byDrop[n] = drop; this.heap.push(cost + m.h[n], f);
   }
+  private says(f: number): string { const { x, y, z } = this.nav.point(f); return `${x.toFixed(1)} ${y.toFixed(1)} ${z.toFixed(1)}`; }
   /** undefined: not done yet */
   step(floors: number): Found | undefined {
     const { nav, heap, lane } = this; if (this.s < 0 || this.e < 0) return null;
     let turns = 0; for (let left = floors; heap.size;) {
       if (++turns > FLOORS) { endless('the way over the city\'s floors', FLOORS); return null; } const f = heap.pop(); if (f === this.e) return this.way();
       const m = nav.marks(f, lane), n = f % ROOM, cost = m.g[n]; if (heap.poppedCost > cost + m.h[n] + 1e-3) continue; // an old entry
-      if (++this.looked > this.most) return null;
+      if (++this.looked > this.most) { if (!this.then) { if (lane) /* (a way that is only dear looks like none: whoever reads the log sees that the ground has grown too big for it) */ console.info(`The way from ${this.says(this.s)} to ${this.says(this.e)}: given up after ${this.most} floors`); return null; } this.most = this.then; this.then = 0; this.turned = true; [this.s, this.e] = [this.e, this.s]; heap.size = 0; this.run++; this.sets(); continue; }
       const side = nav.beside(f), y = nav.high(f); let dear = 1; for (let k = 0; k < 8; k++) if (side[k] < 0) { dear = 1.6; break; } // (a little off walls and edges)
       for (let k = 0; k < 8; k++) { const to = side[k]; if (to < 0) continue; const across = k < 4 ? PITCH : PITCH * Math.SQRT2, rise = nav.high(to) - y; this.reach(to, f, cost + (rise === 0 ? across : Math.sqrt(across * across + rise * rise)) * dear, 0); }
       const t = nav.at(f), drops = this.walks ? undefined : t.dropAt.get(n);
@@ -207,8 +216,8 @@ class Search {
   }
   private way(): Way[] {
     const { nav, lane } = this, nodes: number[] = []; for (let f = this.e; f >= 0 && nodes.length <= NODES; f = nav.marks(f, lane).from[f % ROOM]) nodes.push(f);
-    if (nodes.length > NODES) { endless('the corners of a way over the city\'s floors', NODES); return [nav.point(this.e)]; }
-    nodes.reverse();
+    if (nodes.length > NODES) { endless('the corners of a way over the city\'s floors', NODES); return [nav.point(this.turned ? this.s : this.e)]; }
+    if (!this.turned) nodes.reverse();
     // pull the string tight, but never across a drop
     const drop = (f: number): boolean => nav.marks(f, lane).byDrop[f % ROOM] === 1, out: Way[] = [];
     for (let i = 0; i < nodes.length - 1;) {
@@ -217,7 +226,7 @@ class Search {
       while (j + 1 < nodes.length && !drop(nodes[j + 1]) && nav.lineClear(nav.point(nodes[i]), nav.point(nodes[j + 1]))) j++;
       out.push(nav.point(nodes[j])); i = j;
     }
-    if (!out.length) out.push(nav.point(this.e));
+    if (!out.length) out.push(nav.point(this.turned ? this.s : this.e));
     return out;
   }
 }
