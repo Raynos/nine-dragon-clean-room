@@ -130,7 +130,9 @@ export class Aboard {
     const six = await this.inside(), { hero } = this.game, at = six.nine.point(-1.4, 6.2, 1); six.van.bag = 'locked'; let secs = -1;
     return { get hands() { return secs < 0 ? 'walk' as const : 'none' as const; }, get to() { return secs < 0 ? at : null; }, use: () => (secs < 0 && flat(hero.pos, at) < 1.9 ? { at, word: 'Open', press() { secs = 0; six.van.bag = 'open'; } } : null), tick: (dt) => (secs >= 0 && (secs += dt) > 4.2 ? 'done' : 'on'), skip() { if (secs >= 0) secs = 9; }, lens: () => (secs < 0 ? null : /* (from the King's side, over the rack: from his own there was only his hat) */ shot(six.nine.point(-.92, 7.02, 1.6), six.nine.point(-1.38, 6.15, .98), 46)), stop() {} } as Playing;
   }
-  private async envelope(): Promise<Playing> { const six = await this.inside(); six.van.bag = 'open'; return this.talk('envelope', 'rail-king'); }
+  private async envelope(): Promise<Playing> {
+    const six = await this.inside(), { at } = six.nine.mark('bag'), king = this.t.cast.get('rail-king').pos; six.van.bag = 'open'; /* (from the bag he turns round to the King: he said his line to the shelf, and one saw his back) */ this.game.put({ at, facing: Math.atan2(king.x - at.x, king.z - at.z) }); six.train.ride.aboard = NINE; return this.talk('envelope', 'rail-king');
+  }
   /** He is on the platform when it is light again, and the train stands there as it always does */
   private async leaves(): Promise<Playing> { this.alone(); this.game.put(OFF); this.ends(); let secs = 0; return { hands: 'none', get black() { return secs < .5 ? true as const : undefined; }, tick: (dt) => ((secs += dt) > .5 ? 'done' : 'on'), stop() {} }; }
 }

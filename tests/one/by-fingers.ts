@@ -9,7 +9,7 @@ const DISC: Readonly<Record<string, string>> = { KeyC: 'attack', KeyV: 'attack',
 export interface Fingers { sends: Sends; turns: Turns; /** what he wanted to press and could not, and how often */ missed: Record<string, number> }
 
 export function fingers(): Fingers {
-  const missed: Record<string, number> = {}, walks = new Set<string>(), held = new Map<string, { id: number; x: number; y: number; on: Element }>(); let next = 20, base: { x: number; y: number } | null = null;
+  /* (one for the page: a mission's walk begins its hands anew for each beat) */ const missed = ((globalThis as { missedByFinger?: Record<string, number> }).missedByFinger ??= {}), walks = new Set<string>(), held = new Map<string, { id: number; x: number; y: number; on: Element }>(); let next = 20, base: { x: number; y: number } | null = null;
   const fires = (type: string, f: { id: number; x: number; y: number; on: Element }): void => { f.on.dispatchEvent(new PointerEvent(type, { pointerId: f.id, pointerType: 'touch', isPrimary: false, clientX: f.x, clientY: f.y, bubbles: true, cancelable: true })); };
   const middle = (e: Element | null | undefined): { x: number; y: number } | null => { const c = e?.getBoundingClientRect(); return c && c.width > 0 ? { x: c.x + c.width / 2, y: c.y + c.height / 2 } : null; };
   const lands = (name: string, at: { x: number; y: number } | null): void => { const on = at && document.elementFromPoint(at.x, at.y); if (!at || !on) { missed[name] = (missed[name] ?? 0) + 1; return; } const f = { id: next++, ...at, on }; held.set(name, f); fires('pointerdown', f); };
