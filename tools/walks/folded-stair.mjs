@@ -6,7 +6,7 @@ const HUNG = [[-175, 353.15, -162], [-174.6, 346, -159.8], [-176.4, 346.9, -161.
 const xyz = (v) => `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.z.toFixed(2)}`;
 
 /** (in the page) where he is and what the arrow shows him; he can't be beaten here, for it is the way that is asked about */
-const looks = () => { const o = window.one, f = o.game.fight.fighter, p = o.game.hero.pos, r = o.mmo.roads[0]; f.hp = f.maxHp; return { x: p.x, y: p.y, z: p.z, to: r ? { x: r.at.x, y: r.at.y, z: r.at.z } : null, says: r?.says ?? '', beat: o.visit.file.mine.live.get('beat')?.at.m16 ?? null }; };
+const looks = () => { const o = window.one, f = o.game.fight.fighter, p = o.game.hero.pos, r = o.mmo.roads[0]; f.hp = f.maxHp; return { x: p.x, y: p.y, z: p.z, st: `${o.game.hero.st}${o.game.hero.grounded ? '' : ' in the air'}`, to: r ? { x: r.at.x, y: r.at.y, z: r.at.z } : null, says: r?.says ?? '', beat: o.visit.file.mine.live.get('beat')?.at.m16 ?? null }; };
 /** (in the page) how far it is to something solid on eight sides of him, at the shin, the hip and the head, and who stands near him */
 const bars = () => {
   const o = window.one, p = o.game.hero.pos, ph = o.game.fight.phys, rows = [];
@@ -15,14 +15,14 @@ const bars = () => {
 };
 /** `up`: he goes up it, till he is over `foot`. `dash`: he dashes on every flight and into every landing, as somebody in a hurry does */
 async function down(w, what, from, foot, most, { up = false, dash = false } = {}) {
-  const over = (v) => (up ? v.y >= foot : v.y <= foot); let fell = 0, held = null;
+  const over = (v) => (up ? v.y >= foot : v.y <= foot); let fell = 0, held = null; const trail = [];
   for (let n = 0; n < 8; n++) { await w.put([from[0], from[1] + .1, from[2]], 0, 2500); if (Math.abs((await w.is()).y - from[1]) < 1) break; }
   let v = await w.p.evaluate(looks), was = v, still = Date.now(), hung = 0, longest = 0; const begun = Date.now();
   if (dash) held = setInterval(() => { w.p.keyboard.press('ShiftLeft', { delay: 60 }).catch(() => {}); }, 1100);
   while (!over(v) && Date.now() - begun < most * 1000) {
     if (!v.to) await w.wait(300); else { const { to } = v; await w.e.walk(to.x, to.z, .3, 2, { flat: true, until: async () => { const n = await w.p.evaluate(looks); return !n.to || Math.hypot(n.to.x - to.x, n.to.y - to.y, n.to.z - to.z) > .4; } }); if (Math.hypot(v.x - to.x, v.z - to.z) < .3) await w.wait(150); }
-    const last = v; v = await w.p.evaluate(looks); if (last.y - v.y > 5) { fell++; w.say(`   he falls from ${xyz(last)} to ${xyz(v)}`); } const stands = (Date.now() - still) / 1000; longest = Math.max(longest, stands);
-    if (Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z) > 1) { was = v; still = Date.now(); hung = 0; } else if (stands > HANGS && !hung++) w.say(`   he hangs at ${xyz(v)}, the arrow at ${v.to ? xyz(v.to) : 'none'} ${v.says}\n      ${await w.p.evaluate(bars)}`);
+    const last = v; v = await w.p.evaluate(looks); if (Math.hypot(v.x - last.x, v.y - last.y, v.z - last.z) > .2) trail.push(`${xyz(v)} ${v.st}`); if (last.y - v.y > 5) { fell++; w.say(`   he falls from ${xyz(last)} to ${xyz(v)}`); } const stands = (Date.now() - still) / 1000; longest = Math.max(longest, stands);
+    if (Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z) > 1) { was = v; still = Date.now(); hung = 0; } else if (stands > HANGS && !hung++) w.say(`   he hangs at ${xyz(v)} (${v.st}), before it ${trail.slice(-12).join(' | ')}; the arrow at ${v.to ? xyz(v.to) : 'none'} ${v.says}\n      ${await w.p.evaluate(bars)}`);
   }
   clearInterval(held); w.check(`${what}: he comes ${up ? 'up' : 'down'} by the arrow, hangs nowhere and doesn't fall`, over(v) && longest <= HANGS && !fell, `${((Date.now() - begun) / 1000).toFixed(0)} s, longest in one place ${longest.toFixed(1)} s, now at ${xyz(v)}`);
 }

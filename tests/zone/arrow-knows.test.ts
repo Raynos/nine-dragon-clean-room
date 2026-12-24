@@ -5,6 +5,7 @@ import { BOARDS, GAP } from '../../src/districts/last-stair/plan';
 import { LAST, LAST_MARKS } from '../../src/one/m20/where';
 import { GAP_AT, leads, THROUGH } from '../../src/one/stories/city/both-hands';
 import { BALUSTRADE } from '../../src/one/stories/city/the-cut';
+import { Physics } from '../../src/core/physics';
 import { CARDS, whose } from '../../src/zone/city/district';
 import type { Solid } from '../../src/core/place';
 import { shuts } from '../../src/zone/city/edge';
@@ -178,3 +179,10 @@ it('takes nobody at the end of the village\'s first row for somebody in the grea
 it('leads Engine Row to The Four Towers past the great wheel', async () => { for (const id of ways.ids) all.gates(id, ways.gates(id)); const first = (id: string): string => { const c = CARDS.find((q) => q.id === id)!; return Object.keys(c.stops ?? {}).find((k) => c.spots[k])!; }; expect((await follows(spot('engine-row', first('engine-row')), spot('four-towers', first('four-towers')))).left).toBeLessThan(3.1); }, 60_000);
 // (mission 16, 24 December 2026: the stair up the cliff from The Four Towers)
 it.each([[166.7, 387.3, -127.5], [165.5, 392.3, -126.5], [165.5, 389.6, -132]])('up the stair up the cliff it leads to the Kite Roofs: %f, %f, %f', async (x, y, z) => { const under = upTo({ x, y, z }, MARKS.start!.at), r = await runs({ x, y, z }, under, 40); expect(gap(r.pos, under), JSON.stringify(r)).toBeLessThan(2.5); }, 60_000);
+// (mission 15, 24 December 2026: on the hanging boards the arrow pointed at the street 5.6 m under them, wherever a corner of the way ahead was open)
+it.each([['a corner open', 2, true, true], ['half of it open', 5, true, false], ['a corner open, and nothing played', 2, false, false]] as const)('on the boards under the houses it points at the beat\'s own next step: %s', async (_, open, played, straight) => {
+  const y = 330.6, x = -173.9, z = -112, goal = { x, y, z: z + 7 }, board = (from: number, to: number): { x: number; y: number; z: number; hx: number; hy: number; hz: number } => ({ x, y: y - 0.1, z: (from + to) / 2, hx: 0.6, hy: 0.1, hz: (to - from) / 2 });
+  const phys = await Physics.create(); phys.addStatic([board(z - 2, z + 1), board(z + 1 + open, z + 9)]); phys.refreshQueries(); for (const id of ways.ids) all.gates(id, ways.gates(id));
+  const hero = { pos: { x, y, z }, grounded: true }, mmo = new Mmo(); mmo.log('test', [{ id: 'm15', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]); for (const id of nav.loaded) nav.drop(id); const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); const run = (await part.begin({ game: { hero }, mmo, fight: { phys, nav: { far: nav, trips: all.trips } }, visit: { quests: { done: M8 } }, played } as never))!;
+  for (let i = 0; i < 120; i++) { round.tick(hero.pos); run.tick!(1 / 60); } const at = mmo.roads[0]?.at; if (straight) expect(at).toEqual(goal); else expect(at).not.toEqual(goal); run.end!();
+}, 60_000);
