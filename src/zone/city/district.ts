@@ -65,7 +65,8 @@ export interface Later { readonly mission: string; readonly card: Partial<Omit<C
 export const laters = ({ after }: Pick<Card, 'after'>): readonly Later[] => (after ? [after, ...(after.then ?? [])] : []);
 export interface Asked { readonly phone: boolean;
   /** has he finished that mission? It cannot change while he is in the city: a mission is another place, and the city opens anew after it.
-   *  A look that asks needs an `end`, or it is kept as it was. Left out (tests): no */ done?(mission: string): boolean }
+   *  A look that asks needs an `end`, or it is kept as it was. Left out (tests): no */ done?(mission: string): boolean;
+  /** where he is about to be put down, if that is why it is asked for: what nobody sees from there may come a little later. Left out: he comes on foot */ readonly at?: Vec }
 export interface Hands { carry(lamp: number, x: number, y: number, z: number): void; /** where it was carried last */ putDown(lamp: number): void; level(lamp: number, much: number, grids?: boolean): void }
 /** what a mission's place is made of (pages/one/types.ts), as streetLook and nightMarket give it */
 export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | 'lamps'> {
@@ -139,7 +140,7 @@ export function awaited(at: Vec): Card[] {
 /** Their looks, while the city's file is still on its way: they are what he waits for longest. All at once: they are put in one after the other, and each asked for its files only when the one before stood, four times
  *  the way to the server and back (24 December 2026). Once the cards are settled */
 export function begins(at: Vec, o: Asked): void {
-  for (const { id } of awaited(at)) { if (kept.has(id) || begun.has(id)) continue; const look = looksOf(id, o); look.catch(() => {}); /* (whoever asks for it hears of it) */ begun.set(id, look); }
+  for (const { id } of awaited(at)) { if (kept.has(id) || begun.has(id)) continue; const look = looksOf(id, { ...o, at }); look.catch(() => {}); /* (whoever asks for it hears of it) */ begun.set(id, look); }
 }
 /** the nearest of those that come after him (`later`), once all he waits for is on the page and the line has nothing to do: at 20 Mbit it stood 3 s sooner */
 export function beginsNext(at: Vec, o: Asked): void {

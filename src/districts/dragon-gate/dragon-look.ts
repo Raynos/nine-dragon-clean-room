@@ -72,5 +72,8 @@ function brass(): Shape { const s = new Shape(); s.tube([[0, 0, -.006], [0, 0, .
 
 /** every piece in the order of `PIECE` */
 export const PIECE = { head: 0, jaw: 1, tail: 2, pearl: 3, drum: 4, left: 5, right: 6, ribs: 7 } as const;
-export const pieces = (poles: number): Shape[] => [head(), jaw(), tail(), pearl(), drum(), brass(), brass(), ...Array.from({ length: RIBS }, (_, n) => rib(n)), ...Array.from({ length: poles }, pole)];
+/** one after the other: all of them take 28 ms (core/breath.ts) */
+export function* drawing(poles: number): Generator<undefined, Shape[]> {
+  const all: Shape[] = []; for (const make of [head, jaw, tail, pearl, drum, brass, brass, ...Array.from({ length: RIBS }, (_, n) => () => rib(n)), ...Array.from({ length: poles }, () => () => pole())]) { all.push(make()); yield; } return all;
+}
 export const noted = (n: number): THREE.Matrix4[] => Array.from({ length: n }, () => new THREE.Matrix4());

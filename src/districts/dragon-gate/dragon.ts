@@ -16,7 +16,8 @@ import type { RGB } from '../../town/clothes';
 import type { Doll } from '../../town/jobs';
 import { brings, street } from '../../zone/people';
 import { Drums } from './dragon-drums';
-import { noted, PIECE, pieces, RIB, RIBS } from './dragon-look';
+import { atOnce, between } from '../../core/breath';
+import { drawing, noted, PIECE, RIB, RIBS } from './dragon-look';
 import { FLOOR } from './plan';
 
 /** the ring, x and z, from where its head rests */
@@ -80,17 +81,19 @@ export class Dragon implements Extra {
 }
 
 /** m from the lens to the middle of one of its pieces: nearer than that it isn't drawn. (He stood by the card tables, and it went through the picture for seconds as bands of orange) */ export const CLEAR = 1.15;
+const bearers = (few: boolean): number => (few ? 5 : 9);
 /** All that moves of it: its people, its pieces, and where its two lights are */
 export class Moves {
   readonly all: readonly One[]; readonly lights: readonly [Vec, Vec] = [{ x: 0, y: FLOOR + 2, z: 0 }, { x: 0, y: FLOOR + 2, z: 0 }]; readonly movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[];
   private readonly poles: readonly One[]; private readonly m: THREE.Matrix4[]; private bow = 0; private danced = 0;
   private readonly q = new THREE.Quaternion(); private readonly e = new THREE.Euler(0, 0, 0, 'YXZ'); private readonly v = new THREE.Vector3(); private readonly n = new THREE.Vector3(1, 1, 1);
   /** `few`: on a phone every second pole has nobody, and isn't there */
-  constructor(few = false) {
-    const bears = few ? 5 : 9, last = RIB * (RIBS - 1); this.poles = Array.from({ length: bears }, (_, i) => one(i + 1, .1 + i / (bears - 1) * last, 0, i % 2 ? GOLD : CRIMSON, BEARS));
+  constructor(few = false, shapes: readonly Shape[] = atOnce(drawing(bearers(few)))) {
+    const bears = bearers(few), last = RIB * (RIBS - 1); this.poles = Array.from({ length: bears }, (_, i) => one(i + 1, .1 + i / (bears - 1) * last, 0, i % 2 ? GOLD : CRIMSON, BEARS));
     this.all = [one(0, -2.5, 0, GOLD, BEARS), ...this.poles, one(20, last + 2.6, 0, CRIMSON, BEATS), ...(few ? [] : [one(21, last + 3.8, .1, GOLD, CLAPS)])];
-    const shapes = pieces(bears); this.m = noted(shapes.length); this.movers = shapes.map((shape, i) => ({ shape, at: (_: number, to: THREE.Matrix4) => { to.copy(this.m[i]!); } })); this.puts(0, 0, 0);
+    this.m = noted(shapes.length); this.movers = shapes.map((shape, i) => ({ shape, at: (_: number, to: THREE.Matrix4) => { to.copy(this.m[i]!); } })); this.puts(0, 0, 0);
   }
+  /** the same, its pieces drawn a few in each picture */ static async drawn(few = false): Promise<Moves> { return new Moves(few, await between(drawing(bearers(few)))); }
   get drummer(): Vec { return this.all[1 + this.poles.length]!.a.pos; }
   private put(i: number, x: number, y: number, z: number, yaw: number, pitch = 0, roll = 0): void { this.m[i]!.compose(this.v.set(x, y, z), this.q.setFromEuler(this.e.set(pitch, yaw, roll)), this.n); }
   puts(t: number, dt: number, bows: number, halts = false, hero: Vec | null = null, eye: Vec | null = null): void {

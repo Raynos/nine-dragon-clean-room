@@ -1,4 +1,7 @@
 // The square's look for the city (src/zone/city/district.ts): fetched when he is within 90 m of it. What is drawn and what is solid is in shapes.ts. The furniture of the home on the roof is in rooms.ts.
+import { Group } from 'three/webgpu';
+import { turn } from '../../core/breath';
+import type { Vec } from '../../core/hook';
 import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
 import type { Ground } from '../../zone/grounds';
@@ -26,10 +29,16 @@ const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], 
   tables: [{ spot: DICE, game: 'dice', name: 'Dice table', word: 'Sit down and play dice', hat: 'opera-hat' },
     { spot: CARD_TABLE, game: 'cards', name: 'Three cards', word: 'Sit down and play cards', hat: 'opera-hat' }] };
 
-export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
-  // (all five at once: none needs another, and whoever comes for the first time waits for the slowest only)
-  const [{ prints, ...drawn }, { things: pieces, draw }, roofs, rooms, art] = await Promise.all([shapesOf(card.id, { phone }), props(), roofThings(), roomThings(), artThings()]);
+/** What stands on the roofs, 12 m up and more, and in the room up there: 1.4 MB with its pictures. Whoever is put down where a new player starts does not wait for it: from there nothing of it is seen, whichever way he looks
+ *  (painted and counted, 24 December 2026). It comes as soon as the game has begun, one mesh a picture. Everybody else finds it there */
+const aloft = async (to: Group): Promise<void> => { for (const all of await Promise.all([roofThings(), roomThings()])) for (const o of all) { await turn(); to.add(o); } };
+const unseenFrom = ({ x, y, z }: Vec): boolean => Math.hypot(x - card.spots.start!.at.x, y - card.spots.start!.at.y, z - card.spots.start!.at.z) < 2;
+
+export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone: false }): Promise<Looks> => {
+  const up = new Group(); let comes: Promise<void> | null = at && unseenFrom(at) ? null : aloft(up);
+  // (all at once: none needs another, and whoever comes for the first time waits for the slowest only)
+  const [{ prints, ...drawn }, { things: pieces, draw }, art, dragon] = await Promise.all([shapesOf(card.id, { phone }), props(), artThings(), Moves.drawn(phone), comes]);
   // the dragon that goes round the square (dragon.ts), with a light in its pearl and one in its middle
-  const dragon = new Moves(phone), first = drawn.lamps?.length ?? 0, lamps: NonNullable<Looks['lamps']> = [...drawn.lamps ?? [], ...dragon.lights.map(({ x, y, z }, i) => ({ at: [x, y, z] as const, colour: [1, .5, .2] as const, power: i ? 22 : 18, reach: i ? 9 : 7, kind: 'lamp' as const }))];
-  return { ...drawn, lamps, carries(hands) { dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); }); }, begin: (game) => new Dragon(game, dragon), look: { ...drawn.look, movers: dragon.movers, damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) }, things: [...streetThings(PLAN, prints), ...roofs, ...rooms, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
+  const first = drawn.lamps?.length ?? 0, lamps: NonNullable<Looks['lamps']> = [...drawn.lamps ?? [], ...dragon.lights.map(({ x, y, z }, i) => ({ at: [x, y, z] as const, colour: [1, .5, .2] as const, power: i ? 22 : 18, reach: i ? 9 : 7, kind: 'lamp' as const }))];
+  return { ...drawn, lamps, carries(hands) { dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); }); }, begin: (game) => { comes ??= aloft(up); return new Dragon(game, dragon); }, look: { ...drawn.look, movers: dragon.movers, damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) }, things: [...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
 };
