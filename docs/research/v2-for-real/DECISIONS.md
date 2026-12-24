@@ -366,8 +366,8 @@ disagree. Nothing waits for the owner any more.
 7. **Helpers:** at most 15 at once.
 
 **From now on:** a small question of design or story is answered by whoever builds, with their
-own best answer, and written down here. A big one goes to the owner's stand-in. No mission is parked to
-wait for an answer.
+own best answer, and written down here. A big one goes to the owner through the lead (until 24 December,
+07:00, it went to the owner's stand-in). No mission is parked to wait for an answer.
 
 **When a mission opens (23 December, 22:35, by the owner's stand-in for the owner):** as soon as
 every scene and every join between two scenes has passed by real keys on current main, even in
@@ -442,3 +442,30 @@ whole run comes after it is open. This replaces "one clean whole run first".
   nothing before his yard shows it, and nobody beats him without it. Until it is done once, his throws
   for the blade come slowly, the strap stays round the sword for four seconds, blocked or not, and the
   screen names the button. After that he throws as before.
+
+## What the stand-in decided in the night (24 December, 03:12 to 04:22)
+
+Decided by the owner's stand-in for the owner. The owner may overrule any of these later.
+
+- **The bare pieces of the city get built,** four big jobs. What the script or the plan has for a place wins
+  over the idea here. A piece nobody can reach is struck from the count instead.
+  - **Round the Foundry and the slag road:** where the Foundry's workers live. A canteen, washing lines,
+    furnaces, a scrap yard to climb, two gangs, a boss at the slag heap. Half the lanterns stay out, for the
+    light comes from fire. Something huge is seen from everywhere: smoking chimneys or a crane with a
+    glowing ladle. A steam whistle goes, and the shift comes in to eat.
+  - **Along the river:** a floating market. Boats tied together to walk across, people selling on them,
+    lamps on the water, a ferryman who talks.
+  - **Behind Kitchen Line and the dam:** the quiet gardens described above.
+  - **The seven small pieces:** light, stalls, people and one thing to find in each. No boss.
+- **When a new place opens:** without asking, as soon as it is walked by keys, holds 60 pictures a second and
+  there is one good picture of it.
+- **When the districts are done:** every open street is dressed, the bare pieces are built or struck, and every
+  district has its 5 to 8 rooms. The other 60,000 square metres of edges, ledges and corners don't count.
+- **A boss with a rule nobody has shown before** teaches it in the fight: slowly the first time, with a big
+  prompt, and until it is done once neither of the two can lose.
+- **Loading:** if the first picture is what takes longest, a simpler one comes at once and gets prettier while he
+  already walks.
+- **The whole run from mission 1 to 20** is played on the live game by a new player with one save, kept after
+  every mission. If it breaks, the fault is mended and he goes on from that save. Missions 7, 13, 14, 17, 18 and
+  20 may be played on a build of the same commit this time, for the test's hands can't play them on the public
+  page yet.
