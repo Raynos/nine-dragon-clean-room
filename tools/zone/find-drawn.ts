@@ -43,7 +43,7 @@ export function railDrawn({ at, cells }: Drawn, p: Vec, [ox, oz]: readonly [numb
   }
   // (it runs along the edge, thin, and ends at a rail's height: no house, no tree, no heap)
   const mid = (k: 'from' | 'to' | 'top'): number => [...cuts].sort((a, b) => a[k] - b[k])[CUTS >> 1]![k]; if (mid('to') - mid('from') > THICK || mid('top') > HIGH + .3 || mid('top') < KNEE) return null;
-  const climbs = (cuts.at(-1)!.top - cuts[0]!.top) / (2 * HALF); return { off: mid('from'), high: mid('top'), climbs: Math.abs(climbs) < .15 ? 0 : climbs };
+  const climbs = (cuts.at(-1)!.top - cuts[0]!.top) / (2 * HALF); return { off: mid('from'), high: mid('top'), climbs: Math.abs(climbs) < .15 || Math.abs(climbs) > STEEP ? 0 : climbs };
 }
 
 /** a place where he goes through: the last floor, the way out, how far out the railing stands, how high it goes over the floor */
