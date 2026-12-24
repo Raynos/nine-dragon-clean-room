@@ -18,11 +18,12 @@ export type Of17 = Playing & { fight?: { dance?: Dance; rank?: Rank; mok?: MokFi
 const when = (n: Now, make: () => () => void): (() => void) => { let does: (() => void) | null = null; return () => { if (!does && !(n.p as Of17).fight) return; (does ??= make())(); }; };
 /** towards a place; near it he stands still */
 const go = (n: Now, x: number, z: number, h: Vec = n.g.hero.pos): void => { const d = Math.hypot(x - h.x, z - h.z); n.look.yaw = Math.atan2(h.x - x, h.z - z); n.hand.move.y = d > 0.15 ? Math.min(1, d) : 0; };
+let as: 'knows' | 'fresh' | 'clumsy' = 'knows', luck = 0;
 export const hands17: Plays = {
   begins(n) {
     const { g, hand, id, tries } = n; let down = -1, x = 0;
-    if (['hold', 'figure', 'chorus'].includes(id)) n.think = when(n, () => { const d = (n.p as Of17).fight!.dance!, does = dancer(d, DANCERS.knows, 40 + tries); let was = d.at; /* (by the music, however many pictures the page draws) */ return () => { const s = does(Math.max(0, d.at - was) * d.beat); was = d.at; if (s.parry) hand.tap('parry'); if (s.light) hand.tap('attack'); x = s.x; hand.move.x = x; }; });
-    else if (['cut', 'draw', 'hers'].includes(id)) n.think = when(n, () => swordsman({ rng: new Rng(9 + tries), w: (n.p as Of17).fight!.mok!, hand, hero: g.hero, look: n.look, fight: g.fight, get t() { return n.t; } } as never, WHO.knows));
+    if (['hold', 'figure', 'chorus'].includes(id)) n.think = when(n, () => { const d = (n.p as Of17).fight!.dance!, does = dancer(d, DANCERS[as], 40 + luck + tries); let was = d.at; /* (by the music, however many pictures the page draws) */ return () => { const s = does(Math.max(0, d.at - was) * d.beat); was = d.at; if (s.parry) hand.tap('parry'); if (s.light) hand.tap('attack'); x = s.x; hand.move.x = x; }; });
+    else if (['cut', 'draw', 'hers'].includes(id)) n.think = when(n, () => swordsman({ rng: new Rng(9 + luck + tries), w: (n.p as Of17).fight!.mok!, hand, hero: g.hero, look: n.look, fight: g.fight, get t() { return n.t; } } as never, WHO[as]));
     else if (id === 'footbridge') n.think = when(n, () => { const r = (n.p as Of17).fight!.rank!; return () => { const a = r.foe.act, h = g.hero.pos, f = r.foe.pos; if (r.state === 'over') { if (hand.isHeld('parry')) hand.release('parry'); const { to } = n.p as Of17; if (to) go(n, to.x, to.z); return; } n.look.yaw = Math.atan2(h.x - f.x, h.z - f.z); if (a && !a.hit && down < 0 && a.tell.strikeAt - g.fight.time < 0.12) { hand.press('parry'); down = n.t; } if (down >= 0 && n.t - down > 0.7) { hand.release('parry'); down = -1; } }; });
     else if (id === 'cloud') n.think = () => {
       const h = LEDGE_AT.from(g.hero.pos), { z } = h, at = -1.25; if ((n.p as Of17).use?.()) { if (n.t - n.pressed > 0.6) { n.pressed = n.t; hand.tap('interact'); } return; }
@@ -37,4 +38,5 @@ export const hands17: Plays = {
 interface City { visit: { quests: { done(id: string): boolean }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } }; playing?: unknown }
 const where: Where = () => { const one = (window as unknown as { one: City }).one, { visit } = one, id = visit.file.mine.live.get('beat')?.at.m17 ?? '', over = visit.quests.done('m17'); return { id, on: !!id && !over && !!one.playing, over }; };
 /** in the page */
-export const plays = () => byKeys(hands17, where);
+/** `who`: how good he is (m17-dancer.ts and m17-swordsman.ts, by the same names); `seed`: another go of the same man */
+export const plays = (who: typeof as = 'knows', seed = 0) => { as = who; luck = seed; return byKeys(hands17, where); };

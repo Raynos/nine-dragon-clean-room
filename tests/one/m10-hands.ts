@@ -11,7 +11,8 @@ import { type Hands, player, sister, WHO, type Who } from './m10-player';
 import { fights, plain } from './m12-hands';
 
 const DT = 1 / 60, flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
-const own = (n: Now): Hands => ({ rng: new Rng(20 + n.tries), hand: n.hand, hero: n.g.hero, look: n.look, fight: n.g.fight, get t() { return n.t; } }) as Hands;
+let who: Who = WHO.knows, luck = 0;
+const own = (n: Now): Hands => ({ rng: new Rng(20 + luck + n.tries), hand: n.hand, hero: n.g.hero, look: n.look, fight: n.g.fight, get t() { return n.t; } }) as Hands;
 /** past the torch men: he fights whoever is awake near him, and goes on where he is led */
 const street = (n: Now): (() => void) => { const blow = fights(n, 'm10 street'); return () => { const h = n.g.hero.pos; if (n.g.fight.foes.some((f) => f.alive && f.awake && !f.gone && !f.yielded && flat(f.pos, h) < 10 && Math.abs(f.pos.y - h.y) < 2.5)) blow(); else plain(n); }; };
 const PARTS = { wall: 'wall', comes: 'comes', cheek: 'last' } as const;
@@ -21,7 +22,7 @@ function before(n: Now, part: 'wall' | 'comes' | 'last'): () => void {
   const seen = { ...b, get t() { return n.t; }, hero: { get pos() { return GATE_YARD.from(n.g.hero.pos); } }, look: { get yaw() { return n.look.yaw - out; }, set yaw(v: number) { n.look.yaw = v + out; }, pitch: 0 } } as Hands;
   return sister(seen, { foe: { get pos() { return GATE_YARD.from(foe.pos); }, get facing() { return foe.facing - out; }, get act() { return foe.act; } } as never, her: one.her, yard: works.yard, part, offer: () => !!n.p.prompt });
 }
-let who: Who = WHO.knows;
+
 /** (the beat is named before its fight stands) */
 const when = (n: Now, make: () => () => void): (() => void) => { let does: (() => void) | null = null; return () => { if (!does && !(n.p as Playing & { fight?: unknown }).fight) return; (does ??= make())(); }; };
 export const hands: Plays = {
@@ -36,5 +37,5 @@ export const hands: Plays = {
 };
 interface City { visit: { quests: { done(id: string): boolean }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } }; playing?: unknown }
 const where: Where = () => { const one = (window as unknown as { one: City }).one, { visit } = one, id = visit.file.mine.live.get('beat')?.at.m10 ?? '', over = visit.quests.done('m10'); return { id, on: !!id && !over && !!one.playing, over }; };
-/** `as`: how good he is (m10-player.ts, WHO) */
-export const plays = (as: keyof typeof WHO = 'knows'): ReturnType<typeof byKeys> => { who = WHO[as]; return byKeys(hands, where); };
+/** `as`: how good he is (m10-player.ts, WHO); `seed`: another go of the same man */
+export const plays = (as: keyof typeof WHO = 'knows', seed = 0): ReturnType<typeof byKeys> => { who = WHO[as]; luck = seed; return byKeys(hands, where); };
