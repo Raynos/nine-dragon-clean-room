@@ -7,18 +7,14 @@
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Lens, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
-import type { BoxCol } from '../../core/physics';
 import type { GangRole } from '../../hero/gang';
 import type { ContactPoint } from '../../hero/state';
 import { Set4 } from '../../look/hall/build';
 import { P, type Paint, type Shape } from '../../look/hall/paints';
-import type { V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
-import { Inside, type Lamp } from '../../zone/stories/inside';
 import type { Tools } from '../../zone/stories/story';
 import { RAIL_KING } from '../m2/folk';
 import { once } from '../m2/talks';
-import { AtDoor } from '../m3/where';
 import { Crowd4 } from '../m4/crowd';
 import { LATE, MOTHER, PUBLIC } from '../m4/folk';
 import { WU_ROLE } from '../m5-folk';
@@ -26,6 +22,7 @@ import { fronts } from '../m8/fronts';
 import type { Goes } from '../plain';
 import { headed, shot, Standing } from '../standing';
 import { neon } from './boards';
+import { Closed, type Mover } from './closed';
 import { VALVES_AT } from './room';
 
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing = PI): Mark => ({ at: V(x, 0.02, z), facing });
@@ -88,7 +85,7 @@ function builds(s: Set4): THREE.Object3D[] {
   return things;
 }
 /** what moves: the train's front, and the two halves of the gate. `o` is where it is in the gate's metres */
-const m = new THREE.Matrix4(), MOVERS: readonly { draw: (l: Shape) => void; at(o: THREE.Matrix4): void }[] = [
+const m = new THREE.Matrix4(), MOVERS: readonly Mover[] = [
   { draw: train, at: (o) => { o.makeTranslation(0, 0, NOW.front); } }, { draw: lattice, at: (o) => { o.makeRotationX(-NOW.fold); } },
   { draw: lattice, at: (o) => { const h = HOUR.high / 2, c = Math.cos(NOW.fold), q = Math.sin(NOW.fold); o.makeRotationX(NOW.fold); m.makeTranslation(0, h * c, -h * q); o.premultiply(m); } },
 ];
@@ -142,25 +139,8 @@ export const hour: Beat = ({ game, fresh }) => {
   return playing;
 };
 
-/** the place itself: its walls, what moves in it, and its lamps, of which the four nearest to the lens burn */
-export class GateRoom {
-  readonly at: AtDoor; readonly room: Inside; private readonly bulbs: Lamp[] = []; private readonly movers: { at(o: THREE.Matrix4): void; mesh: THREE.Object3D }[]; private made: Promise<void> | null = null;
-  constructor(private readonly t: Tools, private readonly city: Game) {
-    const door = VALVES_AT, { props } = t; let set!: Set4, things: THREE.Object3D[] = []; this.at = new AtDoor(city, door, GATE_MARKS, { id: 'by the hour' });
-    const place = ([x, y, z]: V3): [number, number, number] => { const p = door.to(x, y, z); return [p.x, p.y, p.z]; }, shell = props.add((s) => {
-      set = new Set4(s); const lamp = set.lamp.bind(set); set.lamp = (at, colour, power, reach) => { this.bulbs.push({ at: place([at[0], at[1] - 0.18, at[2]]), colour, power: power * BURNS }); lamp(at, colour, power, reach); }; things = builds(set);
-    }, door.at, door.out);
-    this.movers = MOVERS.map(({ draw, at }) => { const g = props.add(draw, door.at, door.out), mesh = g.children[0]!; mesh.matrixAutoUpdate = false; return { at, mesh }; }); this.at.group.visible = false; this.at.group.add(...things);
-    this.room = new Inside(t, {
-      sunless: true, shows: [shell, this.at.group, ...this.movers.map((x) => x.mesh.parent!)], solids: () => set.solids.map((b): BoxCol => ({ ...b, ...door.to(b.x, b.y, b.z) })), burns: () => this.burns(), lamp: () => ({ at: city.hero.pos, power: 0, reach: 1 }),
-      holds: (p) => { const q = door.from(p); return q.x > HOUR.left - 1.5 && q.x < HOUR.right + 1.5 && q.z > HOUR.end - 3.5 && q.z < HOUR.mouth + 1 && q.y > -2 && q.y < 5; }, air: () => ({ sky: [0.085, 0.08, 0.085], ground: [0.055, 0.045, 0.04] }),
-    });
-  }
-  private burns(): Lamp[] { const { position: e } = this.city.camera; return [...this.bulbs].sort((a, b) => Math.hypot(a.at[0] - e.x, a.at[1] - e.y, a.at[2] - e.z) - Math.hypot(b.at[0] - e.x, b.at[1] - e.y, b.at[2] - e.z)).slice(0, 4); }
-  draw(): void { this.at.follow(); if (this.room.on) for (const { at, mesh } of this.movers) { at(mesh.matrix); mesh.matrixWorldNeedsUpdate = true; } }
-  /** its people and its shaders, before he is there */
-  readies(): Promise<void> { return (this.made ??= (async () => { folkOf(this.at.game); await this.t.props.makes(this.at.group); })()); }
-  goes(to: string): Promise<void> { const { door, marks } = this.at, k = marks[to]!; return new Promise((yes) => { this.room.moves({ at: door.to(k.at.x, k.at.y, k.at.z), facing: k.facing + door.out }, yes); }); }
-  leaves(to: { at: Vec; facing: number }): Promise<void> { return new Promise((yes) => { this.room.leaves(to, yes); }); }
-  stop(): void { this.room.stop(); this.at.stop(); }
-}
+/** the place itself (closed.ts) */
+export const gateRoom = (t: Tools, city: Game): Closed => new Closed(t, city, {
+  id: 'by the hour', at: VALVES_AT, marks: GATE_MARKS, builds, movers: MOVERS, burns: BURNS, folk: folkOf, air: () => ({ sky: [0.085, 0.08, 0.085], ground: [0.055, 0.045, 0.04] }),
+  holds: (q) => q.x > HOUR.left - 1.5 && q.x < HOUR.right + 1.5 && q.z > HOUR.end - 3.5 && q.z < HOUR.mouth + 1 && q.y > -2 && q.y < 5,
+});

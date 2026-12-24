@@ -1,7 +1,9 @@
 // Mission 19 in the running city, by real key events: for the walk tools/walks/the-last-day.mjs, which brings this module into the page. He fights whoever is near him, and
 // when nobody is he goes where he is led: to Mrs Fong's table, and from wheel to wheel with his hands on each. No test is in here.
 import { byKeys, type Now, type Plays, type Where } from './by-keys';
+import { type Climbs, MAIN_AT } from '../../src/one/m19/main19';
 import { fights, plain } from './m12-hands';
+import { climbs19 } from './m19-main-hands';
 
 const bots = new WeakMap<Now, () => void>(), held = new WeakMap<Now, string>();
 interface City { visit: { quests: { done(id: string): boolean; on(id: string): unknown }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } } }
@@ -10,10 +12,11 @@ const where: Where = () => { const { visit } = (window as unknown as { one: City
 /** m: nearer than this somebody of hers is answered first, and a wheel can wait. In water he has to come this near himself */
 const NEAR = 5.5, SEEKS: readonly string[] = ['blades'];
 
+/** his way up the water main: m19-main-hands.ts */ const ups = new WeakMap<Now, ReturnType<typeof climbs19>>();
 export const hands19: Plays = {
   begins() { /* (a hand of his own for every beat: byKeys) */ },
   acts(n) {
-    const { g, p } = n, h = g.hero.pos; if (p.hands === 'none') return;
+    const { g, p } = n, h = g.hero.pos; if (p.hands === 'none') return; if (n.id === 'main') { let up = ups.get(n); if (!up) ups.set(n, (up = climbs19({ hero: n.g.hero, hand: n.hand, look: n.look }, MAIN_AT))); n.hand.now += 1 / 60; up(p as unknown as Climbs, n.t); return; }
     const men = g.fight.foes.filter((f) => f.alive && f.awake && !f.yielded && Math.abs(f.pos.y - h.y) < 3), near = men.some((f) => Math.hypot(f.pos.x - h.x, f.pos.z - h.z) < NEAR);
     // (another thing to hold wants his hand off the last one first: her hand, and then the wheel under it)
     const thing = p.prompt?.hold ? p.prompt.text : ''; if (thing !== (held.get(n) ?? '')) { held.set(n, thing); if (n.hand.isHeld('interact')) { n.hand.release('interact'); return; } }
