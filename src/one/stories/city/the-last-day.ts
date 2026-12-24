@@ -14,6 +14,7 @@ import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { ticks } from '../../../zone/stories/ticks';
 import { fights } from '../../m1/hall';
 import { pairs } from '../../m19/hall';
+import { lightsOut, relit } from '../../m19/lights-out';
 import { lastWheel, sixth } from '../../m19/last';
 import { before, blades, folkOf, marketIn, peopled, SEATS, tea } from '../../m19/market';
 import { ValveRoom } from '../../m19/room';
@@ -31,19 +32,20 @@ export const ROWS: readonly Row[] = [
   { id: 'blades', in: 'market', play: blades, armed: true, dark: true }, { id: 'before', in: 'market', play: before, step: 'streets' },
   { id: 'steam', in: 'hall', play: pairs(0), armed: true, dark: true, mark: 'start' }, { id: 'water', in: 'hall', play: pairs(1), armed: true, mark: 'water' }, { id: 'dark', in: 'hall', play: pairs(2), armed: true, mark: 'dark' },
   { id: 'last-wheel', in: 'hall', play: lastWheel, step: 'valves', mark: 'last' }, { id: 'sixth', in: 'hall', play: sixth, mark: 'last' },
+  { id: 'lights-out', in: 'market', play: lightsOut, dark: true },
 ];
 const FIRST = ROWS[0]!, rowOf = (id: string | undefined): Row => ROWS.find((r) => r.id === id) ?? FIRST, STAIR = MARKET.to(12.6, 0.05, 0), DOOR = MARKET.to(SEATS.fong.x, 0.05, 11.2);
-/** m: so near he comes before anybody is made for it, and so far off he has walked away */ const MAKES = 45, AWAY = 40;
+/** m: so near he comes before anybody is made for it, and so far off he has walked away */ const MAKES = 45, AWAY = 40, GONE = 60;
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 type Body = ReturnType<Game['fight']['phys']['addStatic']>;
 interface Here { readonly city: Game; readonly market: AtDoor; readonly hall: ValveRoom; table: Body | null; beats: Beats | null; made: Promise<void> | null; again: boolean; tries: number; undo(): void }
 const all = new WeakMap<Tools, Here>();
 
-/** the market is his to break and has her people in it, or it is as people live in it */
+/** the market is his to break and has her people in it, or it is as people live in it. (What he broke stays so while he is in her hall) */
 function sets(t: Tools, it: Here, on: boolean): void {
-  const { phys } = t.o.fight, { x, z } = SEATS.table; it.market.group.visible = on; fights(it.city, on);
-  if (on && !it.table) it.table = phys.addStatic([{ ...MARKET.to(x, 0.37, z), hx: 0.36, hy: 0.37, hz: 0.36 }]); if (!on && it.table) { phys.removeBody(it.table); it.table = null; }
+  const { phys } = t.o.fight, { x, z } = SEATS.table; if (on === !!it.table) return; it.market.group.visible = on; fights(it.city, on);
+  if (on) it.table = phys.addStatic([{ ...MARKET.to(x, 0.37, z), hx: 0.36, hy: 0.37, hz: 0.36 }]); else { phys.removeBody(it.table!); it.table = null; }
 }
 /** her people and the market's, and hers in the hall: before he is there */
 const makes = (t: Tools, it: Here): Promise<void> => (it.made ??= (async () => { await peopled(it.market.game); await t.props.makes(it.market.group); await it.hall.readies(); })().catch((e: unknown) => { console.warn('not made beforehand:', e); }));
@@ -52,7 +54,7 @@ const makes = (t: Tools, it: Here): Promise<void> => (it.made ??= (async () => {
 export const parts = (t: Tools, it: Here): BeatPart[] => ROWS.map((r): BeatPart => ({ id: r.id, ...(r.step ? { step: r.step } : {}), ...(r.dark ? { dark: true as const } : {}), async start(fresh) {
   t.scene(null); it.city.armed = !!r.armed; await makes(t, it); const { room, at } = it.hall, cue = (game: Game): Cue => ({ game, place: game, other: () => null, tries: it.tries, fresh });
   if (r.in === 'hall') { if (!room.on) await it.hall.goes(r.mark!); return at.tells(r.play)(cue(at.game)); }
-  await comesTo(LIES); sets(t, it, true); return it.market.tells(r.play)(cue(it.market.game));
+  await comesTo(LIES); if (room.on) await it.hall.leaves({ at: MARKET.to(SEATS.fong.x, 0.05, 11.2), facing: PI }); sets(t, it, true); return it.market.tells(r.play)(cue(it.market.game));
 } }));
 
 function plays(t: Tools, it: Here): void {
@@ -63,13 +65,13 @@ function plays(t: Tools, it: Here): void {
     fell: () => game.hero.dead, left: () => !game.hero.dead && !it.hall.room.on && !it.hall.room.busy && (gone = far(game.hero.pos, LIES) > AWAY),
   });
   const over = (how: string): void => {
-    it.beats = null; game.armed = armed; t.scene(null); t.o.hears?.(null); if (how === 'done') { delete kept[AMID]; kept[ID] = 'over'; t.o.soon(); void leaves(t, it); return; }
-    it.tries++; it.again = !gone; if (gone) { delete kept[AMID]; sets(t, it, false); } t.o.soon();
+    it.beats = null; game.armed = armed; t.scene(null); t.o.hears?.(null); if (how === 'done') { delete kept[AMID]; kept[ID] = 'over'; t.o.soon(); return; }
+    it.tries++; it.again = !gone; if (gone) { delete kept[AMID]; if (it.table) relit(it.market.game); sets(t, it, false); } t.o.soon();
   };
   if (!t.o.plays(beats.playing, over)) { beats.playing.stop(); return; } it.beats = beats; kept[AMID] = 'yes';
 }
-/** out of her hall again, into a market that is whole */
-async function leaves(t: Tools, it: Here): Promise<void> { const back = { at: DOOR, facing: PI }; await comesTo(LIES); if (it.hall.room.on) await it.hall.leaves(back); sets(t, it, false); }
+/** no lamp burns in the market, and it stays so until he is out of its sight: then it is as people live in it */
+function lightsUp(t: Tools, it: Here): void { if (it.beats || !it.table || far(t.o.game.hero.pos, LIES) < GONE) return; relit(it.market.game); sets(t, it, false); }
 
 function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], at = (): Vec => (rowOf(beat()).in === 'hall' ? DOOR : STAIR);
@@ -81,7 +83,7 @@ function act(t: Tools): Act {
   };
 }
 
-/** nothing of these two is there yet: he is sent nowhere */ const unbuilt = (): Act => ({ says: () => null, offers: () => [], to: () => null });
+/** nothing of these two is there yet: he is sent nowhere */ const unbuilt = (t: Tools): Act => { const it = all.get(t)!; return { says: () => null, offers: () => [], to: () => null, tick() { it.hall.room.tick(); lightsUp(t, it); } }; };
 
 export const story: Story = {
   untried: true, quest: ID, giver: 'fong', roles: {}, before: act, places: { 'fong-market-seat': MARKET.to(SEATS.fong.x, 0, SEATS.fong.z), 'fong-valve-hall': DOOR }, acts: { streets: act, valves: act, studio: unbuilt, highest: unbuilt },
@@ -92,5 +94,5 @@ export const story: Story = {
     all.set(t, { city, market, hall, table: null, beats: null, made: null, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), tries: 0, undo: () => { city.extras.delete(follows); } });
   },
   sets() { /* (its people are its own) */ },
-  end(t) { const it = all.get(t); if (!it) return; if (it.made) folkOf(it.market.game).stop(); sets(t, it, false); it.hall.stop(); it.market.stop(); it.undo(); all.delete(t); },
+  end(t) { const it = all.get(t); if (!it) return; if (it.made) { relit(it.market.game); folkOf(it.market.game).stop(); } sets(t, it, false); it.hall.stop(); it.market.stop(); it.undo(); all.delete(t); },
 };

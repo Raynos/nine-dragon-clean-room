@@ -1,13 +1,13 @@
 import { mission } from '../zone/mission-kit.mjs';
 // Mission 19, The Last Day, as far as it is built, in the city by real keys: the four blades in the Night Market, Mrs Fong at her tea, her best in the valve hall behind it, two at a
-// time with steam, water and the dark, and the last wheel. tests/one/m19-keys.ts plays. It is shut: only this walk and `stories=all` meet it.
+// time with steam, water and the dark, the last wheel, and the market's lamps that go out one by one. tests/one/m19-keys.ts plays. It is shut: only this walk and `stories=all` meet it.
 const HANDS = 'tests/one/m19-keys.ts', STAIR = [8.2, 226.03, 89], M = mission({ id: 'm19', hands: HANDS, begins: {
   'blades to before': ['streets', 'blades', STAIR], 'before to steam': ['streets', 'before', STAIR], 'steam to water': ['valves', 'steam', STAIR], 'beaten in the hall': ['valves', 'steam', STAIR],
-  'water to dark': ['valves', 'water', STAIR], 'dark to last-wheel': ['valves', 'dark', STAIR], 'opened again in the hall': ['valves', 'last-wheel', STAIR], 'last-wheel to over': ['valves', 'last-wheel', STAIR],
+  'water to dark': ['valves', 'water', STAIR], 'dark to last-wheel': ['valves', 'dark', STAIR], 'opened again in the hall': ['valves', 'last-wheel', STAIR], 'last-wheel to lights-out': ['valves', 'last-wheel', STAIR], 'lights-out to over': ['studio', 'lights-out', STAIR],
 } }), { plays, again, beaten, story } = M;
 export const save = 'night-market', url = M.page, brings = [HANDS];
 export default M.parts([
   M.opens(), plays('blades', 'before', 240), plays('before', 'steam', 90), beaten('beaten in the hall'), plays('steam', 'water', 240), plays('water', 'dark', 240), plays('dark', 'last-wheel', 240),
-  again('opened again in the hall'), plays('last-wheel', 'over', 150),
+  again('opened again in the hall'), plays('last-wheel', 'lights-out', 150), plays('lights-out', 'over', 120),
   ['back in the market', 60, async (w) => { await w.wait(3000); const s = await story(w), v = await w.is(); w.check('he stands in the Night Market again', Math.abs(v.y - 226) < 1.5 && !s.black, `${w.text(v)} ${JSON.stringify(s)}`); }],
 ]);

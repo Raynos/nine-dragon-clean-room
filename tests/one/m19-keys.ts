@@ -3,7 +3,7 @@
 import { byKeys, type Now, type Plays, type Where } from './by-keys';
 import { fights, plain } from './m12-hands';
 
-const bots = new WeakMap<Now, () => void>();
+const bots = new WeakMap<Now, () => void>(), held = new WeakMap<Now, string>();
 interface City { visit: { quests: { done(id: string): boolean; on(id: string): unknown }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } } }
 /** (it is not whole yet: after its last beat the save says `over`, and the quest is still on) */
 const where: Where = () => { const { visit } = (window as unknown as { one: City }).one, id = visit.file.mine.live.get('beat')?.at.m19 ?? '', over = visit.quests.done('m19') || id === 'over'; return { id, on: !!id && !over, over }; };
@@ -15,6 +15,8 @@ export const hands19: Plays = {
   acts(n) {
     const { g, p } = n, h = g.hero.pos; if (p.hands === 'none') return;
     const men = g.fight.foes.filter((f) => f.alive && f.awake && !f.yielded && Math.abs(f.pos.y - h.y) < 3), near = men.some((f) => Math.hypot(f.pos.x - h.x, f.pos.z - h.z) < NEAR);
+    // (another thing to hold wants his hand off the last one first: her hand, and then the wheel under it)
+    const thing = p.prompt?.hold ? p.prompt.text : ''; if (thing !== (held.get(n) ?? '')) { held.set(n, thing); if (n.hand.isHeld('interact')) { n.hand.release('interact'); return; } }
     // (while his hands are on a wheel nobody pulls them off it but a hit)
     if (p.prompt?.hold && !men.some((f) => Math.hypot(f.pos.x - h.x, f.pos.z - h.z) < 2.6)) { plain(n); return; }
     if (men.length && (near || SEEKS.includes(n.id) || !(p as { to?: unknown }).to)) { let b = bots.get(n); if (!b) bots.set(n, (b = fights(n, 'm19'))); if (n.hand.isHeld('interact')) n.hand.release('interact'); b(); return; }

@@ -47,7 +47,7 @@ export function mission({ id, hands, begins = {}, open = false }) {
     while (s.talking && n++ < 40) { await w.key('Enter'); await w.wait(700); s = await story(w); } w.check(`after ${who} the story goes on`, s.step === step && !s.talking, JSON.stringify(s));
   };
   /** the page opens: the first part, which everybody's walk needs */
-  const opens = (name = 'the page', secs = 120) => [name, secs, async (w) => { await w.open(PAGE); }];
+  const opens = (name = 'the page', secs = 120) => [name, secs, Object.assign(async (w) => { await w.open(PAGE); }, { opens: true })];
   /** by keys from one beat to another; `end`: until the mission is over */
   const plays = (beat, to, secs) => [`${beat} to ${to}`, secs + 40, async (w) => { const { held, says } = await by(w, to, secs); w.check(`by keys from ${beat} to ${to}`, held, says); }];
   /** the page is shut in the middle and opened again: he is at the same step, and his hands come back */
@@ -70,10 +70,10 @@ export function mission({ id, hands, begins = {}, open = false }) {
     /* (behind him may stand what he has just sat on: one way that is free is enough, and all four are told) */ const far = {}; for (const key of ['KeyS', 'KeyA', 'KeyD', 'KeyW']) { const a = await w.is(); await w.p.keyboard.down(key); await w.wait(1200); await w.p.keyboard.up(key); await w.wait(300); const b = await w.is(); far[key] = +Math.hypot(b.x - a.x, b.z - a.z).toFixed(1); }
     w.check('and he can walk on', Math.max(...Object.values(far)) > 1.5, `${JSON.stringify(far)} ${w.text(await w.is())}`);
   }];
-  /** Each part goes on from the one before it if that one held; or else, and asked for by itself, from its own save. (One that left the page somewhere else spoils nothing) */
+  /** Each part goes on from the one before it if that one held; or else, and asked for by itself, from its own save. After `opens` too: there he only stands where the walk's save has him. (One that left the page somewhere else spoils nothing) */
   const parts = (all) => { let held = null; return all.map(([name, secs, play], i) => [name, secs + (begins[name] ? 60 : 0), async (w) => {
     const { check } = w; let ok = true; w.check = (what, yes, ...more) => { ok &&= !!yes; return check(what, yes, ...more); };
-    try { if (!begins[name] || (i > 0 && held === all[i - 1][0]) || (await from(w, name))) await play(w); } catch (e) { ok = false; throw e; } finally { w.check = check; held = ok ? name : null; }
+    try { if (!begins[name] || (i > 0 && held === all[i - 1][0] && !all[i - 1][2].opens) || (await from(w, name))) await play(w); } catch (e) { ok = false; throw e; } finally { w.check = check; held = ok ? name : null; }
   }]); };
   return { page: PAGE, story, body, from, goes, along, speaks, opens, plays, again, beaten, ends, parts };
 }
