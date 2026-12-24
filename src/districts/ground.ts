@@ -11,7 +11,7 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 export const TERRITORY: Readonly<Record<string, readonly Box[]>> = {
   // round the start, 210 to 320 m
   'dragon-gate': [box(-100, 34, 236, 310, 68, 165), box(-100, 66, 236, 310, 165, 250), /* the way to its south-east, past the tower's foot */ box(34, 46, 236, 310, 146, 165)],
-  'west-market': [box(-250, -100, 236, 320, 90, 250), box(-250, -204, 236, 320, 20, 90), /* the street under the porters' road */ box(-250, -190, 104, 236, 174, 250)],
+  'west-market': [box(-250, -100, 236, 320, 90, 250), box(-250, -204, 236, 320, 20, 90), /* the street under the porters' road */ box(-250, -190, 104, 236, 174, 250), box(-190, -186, 104, 215, 174, 224)],
   'kitchen-line': [box(-204, -100, 215, 320, -60, 90), box(-250, -204, 236, 320, -60, 20)],
   'station-road': [box(100, 250, 248, 320, -130, 88), box(166, 250, 236, 320, 88, 250), box(66, 166, 236, 264, 165, 196)],
   'new-tower': [box(46, 166, 236, 370, 88, 165), box(34, 46, 236, 370, 88, 146), /* the stair to it from the market's square */ box(60, 80, 221, 236, 75, 137), box(60, 80, 236, 260, 75, 88)],
@@ -23,7 +23,7 @@ export const TERRITORY: Readonly<Record<string, readonly Box[]>> = {
   'the-well': [box(-62, 64, 100, 236, -62, 56), box(-62, 54, 176, 226, 56, 82)],
   'coffin-row': [box(-190, -62, 100, 215, -210, -42), box(-190, -62, 215, 248, -210, -60)],
   'temple-street': [box(-180, -62, 88, 215, -42, 74)],
-  'foundry': [box(-190, -46, 62, 215, 82, 250), box(-140, -62, 62, 88, 38, 82)],
+  'foundry': [box(-186, -46, 104, 215, 82, 250), box(-190, -46, 62, 104, 82, 250), box(-190, -186, 104, 215, 82, 174), box(-190, -186, 104, 215, 224, 250), box(-140, -62, 62, 88, 38, 82)],
   'drowned-market': [box(66, 206, 60, 126, 38, 176), box(66, 178, 60, 126, 176, 194)],
   'sparrow-town': [box(166, 250, 126, 236, 74, 250), box(66, 250, 62, 126, 194, 250), box(206, 250, 62, 126, 74, 176), box(178, 250, 62, 126, 176, 194)],
   'riverside': [box(-100, 100, 62, 100, -250, -42), box(-62, 100, 62, 88, -42, 38), box(-62, 66, 62, 82, 38, 82), box(-46, 66, 62, 82, 82, 151)],
