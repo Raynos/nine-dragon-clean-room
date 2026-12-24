@@ -28,6 +28,7 @@ export default {
       const ground = groundOf(place), job = ground?.jobs.find((j) => j.id === id); if (!ground || !job) return null; const pay = errand('contract', haul.level), times = job.pays ?? 1;
       return { id, kind: 'contract', name: job.name, at: goalOf(job, ground, game.hero.pos), lines: [{ text: job.text, have: on.have, of: job.of }, { text: `At ${CARDS.find((c) => c.id === place)?.name ?? ground.name}` }], pays: { xp: Math.round(pay.xp * times), coins: Math.round(pay.coins * times) } };
     };
+    /* (nobody saves which one he had chosen: opened again it is the one he took last, unless he follows a story) */ if (!o.visit.quests.save.tracked) o.mmo.job ??= Object.values(o.visit.file.hero.get(jobsPart).on).at(-1)?.id ?? null;
     return {
       tick(): void {
         const t = task(), is = t ? JSON.stringify(t) : ''; if (is === was) return; was = is; mine = t; o.tasks(t ? [t] : []);
