@@ -21,7 +21,7 @@ export interface Tools {
   /** nothing of it is left to say */ readonly quiet: boolean;
 }
 export interface Story {
-  /** nobody has played it through on the page yet: only whoever says `?stories=all` in the address meets it */ untried?: true;
+  /** nobody has played it through on the page yet: only whoever says `?stories=all` in the address meets it. (A mission's needs none: it opens with its place in INSIDE, pages/one/missions.ts) */ untried?: true;
   quest: string;
   /** whoever has it to give: a name in `roles` */ giver: string;
   roles: Readonly<Record<string, Role>>;

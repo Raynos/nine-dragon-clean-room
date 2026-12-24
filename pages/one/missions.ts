@@ -9,7 +9,8 @@ export const HERE: readonly string[] = Object.keys(files).sort((a, b) => nth(a) 
 /** the missions the end of the one before leads into: those that have been played on this page from start to end. The others are there with ?m=N */
 export const SEEN: readonly string[] = ['m2', 'm3', 'm5', 'm6', 'm7'];
 /** The missions that play inside the city, on its own floors. Only these are offered there: the others still open a small level of their own, and the owner wants one world (23 December 2026).
- *  One is put in here in the same commit that brings it into the city and takes its old level away */
+ *  One is put in here in the same commit that brings it into the city and takes its old level away,
+ *  and this is what opens it (src/zone/open/stories.ts). Whoever comes last leads on to the next goal: districts/<place>/onward.json, `after` */
 export const INSIDE: readonly string[] = ['m1', 'm2', 'm3'];
 /** those whose look is finished too. Over every other one stands "Rough version. Not finished." */
 export const FINISHED: readonly string[] = [];
