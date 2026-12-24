@@ -58,7 +58,7 @@ function poles(s: Shape, [ax, az]: readonly [number, number], [bx, bz]: readonly
 }
 /** the planks' rails, from there to there; the terrace is open to the west, where the city's own ground goes on */
 export const RAILS = [[[-183.6, z0 + .1], [x1 - .1, z0 + .1]], [[x1 - .1, z0 + .1], [x1 - .1, Z - h - .12]], [[x1 - .1, Z + h + .12], [x1 - .1, z1 - .1]], [[x1 - .1, z1 - .1], [-183.6, z1 - .1]]] as const;
-/** a reel of rope on its side: x, z, radius */ const REELS = [[-183.9, -94.2, .62], [-182.3, -94.4, .5], [-184.2, -87.8, .68]] as const;
+/** a reel of rope on its side: x, z, radius. (None between the shed and the rail in the north: there the way goes on to the wheel makers) */ const REELS = [[-182.75, -87.85, .62], [-182.3, -94.4, .5], [-184.2, -87.8, .68]] as const;
 export function more(b: Block): void {
   const s = b.walls; let n = 0;
   for (let z = z0; z < z1 - .05; z += .26) { const c = luck('deck', n++); s.box([x0 + (c - .5) * .2, HIGH - .05, z + .006], [x1 + (luck('tip', n) - .5) * .08, HIGH + .004 + (c - .5) * .012, z + .254], wood(.74 + c * .55), { skip: 'x' }); }
