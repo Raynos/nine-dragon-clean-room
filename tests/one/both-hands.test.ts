@@ -55,4 +55,4 @@ it('nothing of the plain city stands on the roof while he is there', () => {
   const rows = ROWS[`../../src/zone/city/roofs/${now.city}.json`]!, on = roofSolids(rows, undefined, EVERY).filter((s) => { const q = TOP.from(s), r = Math.hypot(s.hx, s.hz); return Math.abs(q.x) < ROOF.hx + r && Math.abs(q.z) < ROOF.hz + r && q.y + s.hy > 0 && q.y - s.hy < 12; }), { min, max } = CLEARED; expect(on.length).toBeGreaterThan(5);
   const stays = on.filter((s) => { const r = Math.hypot(s.hx, s.hz); return s.x - r < min.x || s.x + r > max.x || s.z - r < min.z || s.z + r > max.z || s.y - s.hy < min.y || s.y + s.hy > max.y; }); expect(stays.map((s) => [TOP.from(s), s.hx, s.hy, s.hz])).toEqual([]);
 });
-it('is shut', () => { expect(story.untried).toBe(true); expect(INSIDE).not.toContain(ID); });
+it('is open, and in its place among the others', () => { expect(story.untried).toBeUndefined(); expect(INSIDE.at(-1)).toBe(ID); });
