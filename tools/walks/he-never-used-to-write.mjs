@@ -26,4 +26,15 @@ const plays = (key, what) => async (w) => {
   await listens(w); await w.wait(4000); v = await now(w); w.say('   after it:', said(v)); await listens(w); v = await until(w, (x) => x.xp > was.xp, 25); await w.wait(5000); v = await now(w);
   w.check('the first part is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`); w.check('the log shows no step he can\'t do', !v.log, said(v));
 };
-export default [['tell her', 200, plays('Digit1', 'tell')], ['keep writing', 200, plays('Digit2', 'write')]];
+/** her son: from the First Station's stop along the west table to its first gap, by keys; he writes; and with his letter up to her mat. Between the two mission 13 is marked as done */
+const bottom = async (w) => {
+  if (!there) { if (!(await w.open())) return; there = true; }
+  await w.p.evaluate((id) => { const { quests: q } = window.one.visit; for (let n = 5; n <= 12; n++) { delete q.save.on[`m${n}`]; if (!q.done(`m${n}`)) q.save.over.push({ id: `m${n}`, how: 'done' }); } q.save.over = q.save.over.filter((x) => x.id !== id && x.id !== 'm13'); q.save.past[id] = ['landing', 'round', 'hui', 'tell']; q.save.chose[`${id}.hui`] = 'tell'; q.save.on[id] = 'boy'; q.save.carry = q.save.carry.filter((x) => x !== 'ko-boys-letter'); q.track(id); }, ID);
+  if (!(await w.arrives('first-station/stop'))) return; let v = await until(w, (x) => x.log && x.shown.includes('ko-boy'), 40); w.check('the log says whom to look for, and he is there', v.log && v.shown.includes('ko-boy'), said(v)); const was = v;
+  for (const [x, z] of [[-67.5, -8.5], [-67.5, -34], [-68.6, -34.2]]) await w.e.walk(x, z, 0.5, 14); v = await until(w, (x) => x.use === 'Ask for Ko', 6); if (!w.check('he can be asked', v.use === 'Ask for Ko' && v.step === 'boy', said(v))) return;
+  await w.key('KeyE'); v = await until(w, (x) => x.step === 'letter', 15); await w.wait(1500); v = await now(w); w.check('he has his letter and is paid for the way', v.step === 'letter' && v.xp > was.xp && (await w.p.evaluate(() => window.one.visit.quests.save.carry.includes('ko-boys-letter'))), said(v)); w.check('until mission 13 is over nothing asks for more', !v.log, said(v));
+  await w.p.evaluate(() => { const { quests: q } = window.one.visit; delete q.save.on.m13; q.save.over.push({ id: 'm13', how: 'done' }); }); await w.put(LANDING, w.SOUTH, 1500); v = await until(w, (x) => x.shown.includes('mrs-ko') && x.log, 40); for (let i = 0; i < 5 && Math.abs(v.at[1] - 158.6) > 0.6; i++) { await w.put(LANDING, w.SOUTH, 1500); v = await now(w); } const then = v;
+  if (!w.check('she is on the landing, and the log leads to her', v.shown.includes('mrs-ko') && v.log, said(v))) return; await w.e.walk(-86.7, -83, 0.35, 5); v = await until(w, (x) => x.use === 'Talk', 6); if (!w.check('she can be given it', v.use === 'Talk', said(v))) return;
+  await w.key('KeyE'); await w.wait(1200); w.check('she reads it', (await now(w)).talk, said(await now(w))); await listens(w); await w.wait(4000); v = await now(w); w.check('it is over, and paid', await w.p.evaluate((id) => window.one.visit.quests.done(id), ID) && v.xp > then.xp && v.coins > then.coins && !v.log, said(v));
+};
+export default [['tell her', 200, plays('Digit1', 'tell')], ['keep writing', 200, plays('Digit2', 'write')], ['the bottom', 200, bottom]];

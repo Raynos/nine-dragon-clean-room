@@ -6,7 +6,7 @@
     { "id": "round", "text": "Keep up with the postman for one round", "goal": { "do": "play", "what": "postmans-round" }, "from": "The landing" },
     { "id": "hui", "text": "", "goal": { "do": "choose", "at": "fourth-letterbox", "talk": "he-never-used-to-write/thumb", "options": [ { "id": "tell", "text": "Tell her who writes them." }, { "id": "write", "text": "Keep writing." } ] }, "shown": false, "from": "The landing" },
     { "id": "tell", "text": "", "goal": { "do": "talk", "to": "mrs-ko", "talk": "he-never-used-to-write/tell" }, "shown": false, "only": { "chose": [ "he-never-used-to-write", "hui", "tell" ] }, "from": "The landing" },
-    { "id": "boy", "text": "Look for Mrs Ko's son at the long tables", "goal": { "do": "go", "at": "station-long-tables" }, "waits": { "done": "m12" }, "unbuilt": true, "only": { "chose": [ "he-never-used-to-write", "hui", "tell" ] }, "gives": "ko-boys-letter", "from": "The bottom" },
+    { "id": "boy", "text": "Look for Mrs Ko's son at the long tables", "goal": { "do": "go", "at": "station-long-tables" }, "waits": { "done": "m12" }, "only": { "chose": [ "he-never-used-to-write", "hui", "tell" ] }, "gives": "ko-boys-letter", "from": "The bottom" },
     { "id": "letter", "text": "Take Mrs Ko a letter", "goal": { "do": "talk", "to": "mrs-ko", "talk": "he-never-used-to-write/real-letter" }, "waits": { "done": "m13" }, "only": { "chose": [ "he-never-used-to-write", "hui", "tell" ] }, "takes": "ko-boys-letter", "from": "The bottom" }
   ],
   "street": [

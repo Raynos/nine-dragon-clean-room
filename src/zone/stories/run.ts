@@ -31,16 +31,17 @@ export class Run implements Tools {
   private step: string | null = null; private act: Act | null = null; private had = { xp: 0, coins: 0 }; private talking = false; /** the step before ended just now, with him there */ private fresh = false; private on = false; private words: string | null = null; private waits = false;
   constructor(readonly o: Zone, private readonly story: Story) {
     const q = o.visit.quests.book.get(story.quest); if (!q) throw new Error(`no quest ${story.quest}`); this.quest = q; this.cast = new Cast(o.game); this.props = new Props(o.game);
-    this.off = o.visit.quests.onEvent((e) => { if (this.on && e.type === 'over' && e.quest === q && e.how === 'done' && !story.traces) this.paid(); });
+    this.off = o.visit.quests.onEvent((e) => { if (this.on && e.type === 'over' && e.quest === q && e.how === 'done' && !story.traces && this.told(this.step)) this.paid(); });
   }
   private get quests() { return this.o.visit.quests; }
+  /** this file has that step to tell (Story.tells) */ private told(step: string | null): boolean { return this.story.tells?.(step) ?? true; }
   /** it may be begun, or is running, or is over and has left something behind */
-  get open(): boolean { return this.quests.open(this.quest) && !this.story.apart?.some((id) => this.quests.on(id)); }
+  get open(): boolean { return this.told(null) && this.quests.open(this.quest) && !this.story.apart?.some((id) => this.quests.on(id)); }
   /** somebody or something of it is there, or soon: until then nobody makes its people */
-  get wanted(): boolean { const { quests, quest, story } = this; if (story.traces) return story.traces(this.o); return quests.open(quest) || quests.on(quest.id) || quests.done(quest.id) || quests.late(quest.id); }
+  get wanted(): boolean { const { quests, quest, story } = this; if (story.traces) return story.traces(this.o); if (!this.told(null)) { const s = quests.on(quest.id) && quests.step(quest.id); return !!s && this.told(s.id); } return quests.open(quest) || quests.on(quest.id) || quests.done(quest.id) || quests.late(quest.id); }
   async begin(): Promise<void> {
     const { story, cast, props, o } = this; o.knows(story.places); for (const [who, role] of Object.entries(story.roles)) await cast.makes(who, role, (g) => props.makes(g));
-    await story.begin?.(this); await props.readies(); this.on = true; this.owed = !story.traces && this.quests.done(this.quest.id); o.game.extras.add(this.after); this.counts(); this.enters(false);
+    await story.begin?.(this); await props.readies(); this.on = true; this.owed = !story.traces && this.told(null) && this.quests.done(this.quest.id); o.game.extras.add(this.after); this.counts(); this.enters(false);
   }
   get shot() { return this.on ? this.story.shot?.(this) : undefined; }
   /** What people who pass near its places say of it: what they always say, until something he has done in it has words of its own (`if` in story/lines). Null: nothing */
@@ -61,10 +62,10 @@ export class Run implements Tools {
   /** the step he is at now, if it is another one: who was there goes, who is there comes */
   private enters(fresh: boolean): void {
     if (this.story.traces) { this.story.sets(this, null); return; }
-    this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.later = !!s && !this.quests.ready(s); this.alone(!!s && !this.later);
-    this.act = (this.later ? null : s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) ? this.story.after?.(this, fresh) : this.waits ? this.story.before?.(this) : null) ?? null;
+    const was = this.step; this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.later = !!s && !(this.told(s.id) && this.quests.ready(s)); this.alone(!!s && !this.later);
+    this.act = (this.later ? null : s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) && this.told(null) ? this.story.after?.(this, fresh) : this.waits ? this.story.before?.(this) : null) ?? null;
     // (its next part comes many missions later: what he has done so far is paid now)
-    if (this.later && fresh) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'done' }); this.counts(); this.o.soon(); }
+    if (s && fresh && !this.quests.ready(s) && this.told(was)) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'done' }); this.counts(); this.o.soon(); }
   }
   /** The gangs whose ground it needs keep off it while it runs. Whoever stands there goes at once: it begins with a talk, and the lens has just gone beside the two (later, he looks at them all the
    *  while, and they would stand in the middle of it). Also those who are after him already: he opened the game in the middle of it, and they were there before the story was */
@@ -93,7 +94,7 @@ export class Run implements Tools {
     // (somewhere else it has gone on, or is over: what lies here is as the save says, and changes only out of his sight)
     if (this.story.traces) { this.traces(); return; }
     const { quests, quest, act, o } = this, now = quests.on(quest.id) ? quests.step(quest.id) : null;
-    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; } if (this.later) { if (now && quests.ready(now)) { this.enters(false); /* (long after the part before: he is told that it goes on) */ o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); o.soon(); } return; }
+    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; } if (this.later) { if (now && this.told(now.id) && quests.ready(now)) { this.enters(false); /* (long after the part before: he is told that it goes on) */ o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); o.soon(); } return; }
     if (now && !act && this.fresh && !this.talking) { const talk = talkOf(now), who = talk && whom(talk); if (who && this.cast.has(who) && this.cast.far(who) < WITH && this.follows(now)) this.says(now, talk); else this.fresh = false; }
     act?.tick?.(dt); if (o.calm) { this.counts(); if (this.owed) this.gives(); }
   }

@@ -38,6 +38,7 @@ export interface Story {
   /** how near his own lens stands while he walks and fights in a room of this story (Running.shot of the open zone); nothing: as everywhere */ shot?(t: Tools): { readonly boom?: number; readonly rise?: number } | undefined;
   /** Two places may have the same name: a district of the big city, and a place of its own with numbers round zero. True: this story is at home in the city only; false: in the other one only */ inside?: boolean;
   /** Not the story itself, only what it has left in another district, as long as this holds: nobody is met here for it, and no mark, log or word of the street comes from here */ traces?(o: Zone): boolean;
+  /** A story whose way leads into another district has a file more, in `city/`, for the steps down there: each file tells its own (`null`: nobody has taken it yet, or it is over), and is silent about the rest. Left out: all of them */ tells?(step: string | null): boolean;
   /** not to be begun while one of these is running: both need the same ground */ apart?: readonly string[]; /** what the quest log says of it meanwhile */ kept?: string;
   /** it is over, and he is there: what they say and do now */ after?(t: Tools, /** it ended a moment ago */ fresh: boolean): Act;
   /** what one may press there whatever the step is: a paper to read. Not while somebody speaks */ beside?(t: Tools): readonly Offer[];
