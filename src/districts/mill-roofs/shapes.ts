@@ -30,12 +30,12 @@ function boards(s: Shape, d: Deck): void {
   s.at([d.x, d.y, d.z], d.turn, () => { const n = Math.round(d.hx * 2 / .3); for (let i = 0; i < n; i++) { const x = -d.hx + (i + .5) * 2 * d.hx / n, k = Math.sin(i * 5.7) * .06; s.box([x - .14, -.06, -d.hz + k], [x + .14, 0, d.hz + k], i % 6 === 2 ? OLD : BOARD, { bevel: .01 }); } for (const e of [-1, 1]) s.box([-d.hx - .15, -.24, e * (d.hz - .3) - .08], [d.hx + .15, -.06, e * (d.hz - .3) + .08], RED, { bevel: .015 }); });
 }
 /** a railing of iron posts, a red hand rail and two ropes, from a to b */
-function rail(s: Shape, a: V3, b: V3): void {
+export function rail(s: Shape, a: V3, b: V3): void {
   const long = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(long / 1.7)), at = (k: number, up: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + up, a[2] + (b[2] - a[2]) * k];
   for (let i = 0; i <= n; i++) { s.tube([at(i / n, -.05), at(i / n, HIGH)], .028, IRONWORK, 6, true); s.tube([at(i / n, 0), at(i / n, .05)], .07, IRONWORK, 6, true); }
   s.tube([at(0, HIGH), at(1, HIGH)], .042, RED, 7, true); for (const up of [.38, .74]) for (let i = 0; i < n; i++) s.tube([at(i / n, up), at((i + .5) / n, up - .035), at((i + 1) / n, up)], .014, ROPE, 4);
 }
-const railSolid = (a: V3, b: V3): Solid => { const flat = Math.hypot(b[0] - a[0], b[2] - a[2]), high = HIGH + .05, t = Math.atan2(-(b[2] - a[2]), b[0] - a[0]) * 180 / Math.PI; return block([(a[0] + b[0]) / 2, Math.min(a[1], b[1]), (a[2] + b[2]) / 2], t, flat / 2, high + Math.abs(a[1] - b[1]), .05); };
+export const railSolid = (a: V3, b: V3): Solid => { const flat = Math.hypot(b[0] - a[0], b[2] - a[2]), high = HIGH + .05, t = Math.atan2(-(b[2] - a[2]), b[0] - a[0]) * 180 / Math.PI; return block([(a[0] + b[0]) / 2, Math.min(a[1], b[1]), (a[2] + b[2]) / 2], t, flat / 2, high + Math.abs(a[1] - b[1]), .05); };
 
 /** steps up a plinth's side */
 const upTo = ([mill, side, wide]: (typeof STEPS)[number]): { at: V3; turn: number; rise: number; wide: number } => { const m = MILLS[mill], d: Deck = { market: MARKET, huts: HUTS, film: FILM }[mill], turn = m.turn + side, t = turn * Math.PI / 180; return { at: [m.x + Math.sin(t) * PLINTH, d.y, m.z + Math.cos(t) * PLINTH], turn, rise: m.top - d.y, wide }; };
@@ -74,7 +74,7 @@ function ironStair(s: Shape): void {
   for (const [a, b] of stairRails()) rail(s, a, b); s.lamp({ at: [IRON.x[1], IRON.mid + 2.3, IRON.far + .25], colour: WARM, power: 13, reach: 9, kind: 'lamp' }); s.box([IRON.x[1] - .1, IRON.mid + 2.3, IRON.far], [IRON.x[1] + .1, IRON.mid + 2.45, IRON.far + .3], IRONWORK, {});
 }
 /** a hut with an open front: its walls, its roof of ribbed tin, the shop in it */
-function room(b: Block, q: (typeof ROOMS)[number], i: number): void {
+export function room(b: Block, q: (typeof ROOMS)[number], i: number): void {
   const s = b.walls, w = q.wide / 2, { deep, high } = ROOM, wall = PLASTER[i % PLASTER.length]!, hole = q.wide - .5; b.at(on(q.deck, q.x, q.z), q.turn + q.deck.turn, () => {
     s.box([-w, 0, -deep], [w, high, -deep + .1], wall, { skip: 'y' }); for (const e of [-1, 1]) { s.box([e < 0 ? -w : w - .1, 0, -deep], [e < 0 ? -w + .1 : w, high, 0], wall, { skip: 'y' }); s.box([e < 0 ? -w : hole / 2, 0, -.12], [e < 0 ? -hole / 2 : w, high, .04], OLD, { skip: 'y', bevel: .015 }); }
     s.box([-w, 2.45, -.12], [w, high, .05], OLD, { bevel: .015 }); s.box([-w - .02, 0, -deep - .02], [w + .02, .16, -deep + .02], CAST, { skip: 'y' });
@@ -121,7 +121,7 @@ export const ground = (): Solid[] => {
   ];
 };
 /** a railing that rises: in pieces, so that none is higher than a railing */
-function railSolidUp(a: V3, b: V3): Solid[] { const n = Math.max(1, Math.ceil(Math.abs(a[1] - b[1]) / .5)), at = (k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; return Array.from({ length: n }, (_, i) => railSolid(at(i / n), at((i + 1) / n))); }
+export function railSolidUp(a: V3, b: V3): Solid[] { const n = Math.max(1, Math.ceil(Math.abs(a[1] - b[1]) / .5)), at = (k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; return Array.from({ length: n }, (_, i) => railSolid(at(i / n), at((i + 1) / n))); }
 
 export const PLAN: StreetPlan = { id: 'mill-roofs', seed: 1957, bare: true, way: [[153, MARKET.y, -146], [146, MARKET.y, -153], [152, MARKET.y, -160.6], [157, MARKET.y, -161.5], [157, HUTS.y, -171], [157, HUTS.y, -197], [154.5, FILM.y, -212.4], [150.6, FILM.y, -222]].map((at, i) => ({ at: at as [number, number, number], free: 2, ...(i === 3 || i === 5 ? { steps: 20 } : {}) })), yard: 5, fronts: [] };
 export const shapes: Shapes = () => {
