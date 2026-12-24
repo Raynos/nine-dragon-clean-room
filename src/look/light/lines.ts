@@ -11,20 +11,21 @@ import type { Lamp } from '../parts/shape';
 type N = any;
 
 type Lying = Pick<Lamp, 'at' | 'colour' | 'power'> & { wide?: number };
-interface Drawn { lamps: readonly Lying[]; /** by lamp, in full: where, and its colour */ spots: THREE.Vector4[]; full: THREE.Vector4[]; /** by lamp, how much of it burns */ burns: number[]; /** what the shader reads: only those that draw a line now, `count` of them */ where: THREE.Vector4[]; what: THREE.Vector4[]; count: N }
+interface Drawn { lamps: readonly Lying[]; /** by lamp, in full: where, and its colour */ spots: THREE.Vector4[]; full: THREE.Vector4[]; /** by lamp, how much of it burns */ burns: number[]; /** what the shader reads: only those that draw a line now, `count` of them */ where: THREE.Vector4[]; what: THREE.Vector4[]; count: N; /** no more than so many at a time, the nearest */ most: number }
 /** all that anybody has drawn, as long as its material lives */
 const DRAWN = new Set<WeakRef<Drawn>>();
 /** m from the eye to the lamp: past the second its line is too thin and dim to be seen, and is left out */
 const SEEN = [34, 46] as const;
 const eye = new THREE.Vector3(1e9, 0, 0);
-function remembered(lamps: readonly Lying[], spot: (l: Lying, i: number) => number, /** what a line's colour is multiplied by */ much = (l: Lying): number => l.power): Drawn {
+function remembered(lamps: readonly Lying[], spot: (l: Lying, i: number) => number, /** what a line's colour is multiplied by */ much = (l: Lying): number => l.power, most = Infinity): Drawn {
   const full = lamps.map((l) => { const k = much(l); return new THREE.Vector4(l.colour[0] * k, l.colour[1] * k, l.colour[2] * k, l.wide ?? .2); }), spots = lamps.map((l, i) => new THREE.Vector4(...l.at, spot(l, i)));
-  const own: Drawn = { lamps, full, spots, burns: lamps.map(() => 1), where: spots.map((v) => v.clone()), what: full.map((v) => v.clone()), count: uniform(lamps.length, 'int') }; DRAWN.add(new WeakRef(own)); return own;
+  const own: Drawn = { lamps, full, spots, burns: lamps.map(() => 1), where: spots.map((v) => v.clone()), what: full.map((v) => v.clone()), count: uniform(Math.min(most, lamps.length), 'int'), most }; DRAWN.add(new WeakRef(own)); /* (he may be standing still when a district comes in) */ if (eye.x < 1e8) settle(own); return own;
 }
 const drawn = (): Drawn[] => [...DRAWN].flatMap((ref) => { const d = ref.deref(); if (!d) DRAWN.delete(ref); return d ?? []; });
 function settle(d: Drawn): void {
-  let n = 0; d.lamps.forEach((l, i) => { const far = Math.hypot(l.at[0] - eye.x, l.at[1] - eye.y, l.at[2] - eye.z), k = d.burns[i]! * (eye.x > 1e8 ? 1 : Math.min(1, Math.max(0, (SEEN[1] - far) / (SEEN[1] - SEEN[0]))));
-    if (k > .02) { const { x, y, z, w } = d.full[i]!; d.where[n]!.copy(d.spots[i]!); d.what[n++]!.set(x * k, y * k, z * k, w); } }); d.count.value = n;
+  const away = d.lamps.map((l) => Math.hypot(l.at[0] - eye.x, l.at[1] - eye.y, l.at[2] - eye.z)), /* (where there are too many the last ones fade as he walks, and none jumps) */ end = d.lamps.length > d.most ? [...away].sort((a, b) => a - b)[d.most]! : Infinity;
+  let n = 0; d.lamps.forEach((_, i) => { const far = away[i]!, k = d.burns[i]! * (eye.x > 1e8 ? 1 : Math.min(1, Math.max(0, (SEEN[1] - far) / (SEEN[1] - SEEN[0]))) * Math.min(1, Math.max(0, (end - far) / 4)));
+    if (k > .02 && n < d.most) { const { x, y, z, w } = d.full[i]!; d.where[n]!.copy(d.spots[i]!); d.what[n++]!.set(x * k, y * k, z * k, w); } }); d.count.value = n;
 }
 /** The hour is another one: a lamp that is out by day draws no line either (light.ts says how much of each burns) */
 export function linesBurn(much: (at: readonly [number, number, number]) => number): void { for (const d of drawn()) { d.lamps.forEach((l, i) => { d.burns[i] = much(l.at); }); settle(d); } }
@@ -71,10 +72,10 @@ const stone = (): N => { const { at, to } = slab(), wide: N = max(fwidth(positio
 /** The same as a picture, and no reckoning of light: each line is as bright as its lamp is told to be, whatever the distance, narrow across and long toward the
  *  eye, and the stone's own slopes break it up. For a street that lays its lines by hand (districts/night-market/colours.ts); its ground is soaked.
  *  `rough`: how much the stone's own grain breaks a line up, 1 at most; the coarser the picture, the more it marbles.
- *  `thin`: how narrow a line is, 1 as on a desktop */
-export function streaks(lamps: readonly (Pick<Lamp, 'at' | 'colour' | 'power'> & { wide?: number })[], { rough: grains = .55, thin: slim = 1 }: { rough?: number; thin?: number } = {}): ((rough: N, slope: N) => N) & { soaked: () => N } {
-  const own = remembered(lamps, (l) => (l.wide ?? .2) / 2, (l) => Math.min(1, l.power / FULL) / Math.max(...l.colour, .01)), where: N = uniformArray(own.where, 'vec4'), what: N = uniformArray(own.what, 'vec4'), { count } = own; what.of = own;
-  return Object.assign((rough: N, grain: N): N => {
+ *  `thin`: how narrow a line is, 1 as on a desktop. `most`: so many are reckoned at a time, the nearest: each costs time in every dot of the ground */
+export function streaks(lamps: readonly (Pick<Lamp, 'at' | 'colour' | 'power'> & { wide?: number })[], { rough: grains = .55, thin: slim = 1, most }: { rough?: number; thin?: number; most?: number } = {}): ((rough: N, slope: N) => N) & { soaked: () => N } {
+  const own = remembered(lamps, (l) => (l.wide ?? .2) / 2, (l) => Math.min(1, l.power / FULL) / Math.max(...l.colour, .01), most), where: N = uniformArray(own.where, 'vec4'), what: N = uniformArray(own.what, 'vec4'), { count } = own; what.of = own;
+  const draws = Object.assign((rough: N, grain: N): N => {
     const { at: which } = slab(), slope: N = grain.mul(1.5 * grains).add(vec2(fract(sin(dot(which, vec2(41.3, 28.9))).mul(2371.3)), fract(sin(dot(which, vec2(17.7, 63.1))).mul(3517.9))).sub(.5).mul(LEVEL)).toVar();
     const P: N = positionWorld, view: N = normalize(cameraPosition.sub(P)).toVar(), to: N = normalize(view.xz.add(1e-4)).toVar(), off: N = vec2(to.y.negate(), to.x).toVar(), sum: N = vec3(0).toVar(), soft: N = rough.mul(2.2).toVar();
     Loop(count, ({ i }: { i: N }) => {
@@ -86,4 +87,5 @@ export function streaks(lamps: readonly (Pick<Lamp, 'at' | 'colour' | 'power'> &
     // (looked at from straight above, damp stone throws back little)
     const flat: N = clamp(view.y, 0, 1).oneMinus(); return sum.mul(stone()).mul(mix(.5, 2.6, flat.mul(flat)));
   }, { soaked: stone });
+  OWN.set(draws, own); return draws;
 }
