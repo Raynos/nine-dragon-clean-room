@@ -170,7 +170,7 @@ export function drawDoor({ shape }: Set4): void {
 export const count: Beat = ({ game }) => {
   game.put('start'); game.light.reset(); const { hero } = game, car = game.scene.getObjectByName('the lift'); let t = 0, clicked = 0; const at = (): Vec => { const k = clamp(t / 26, 0, 1); return V(-46 + 80 * k, 23.5 + 16.9 * k, -52.8 - 9.2 * k); };
   return {
-    get hands() { return clicked ? 'none' as const : 'walk' as const; }, get prompt() { return !clicked && t > 7 ? { press: 'interact' as const, text: 'Click' } : null; },
+    get hands() { return clicked || t < 7 ? 'none' as const : 'walk' as const; }, get prompt() { return !clicked && t > 7 ? { press: 'interact' as const, text: 'Click' } : null; },
     lens(): Lens | null { const k = game.camera.aspect; return t < 7 ? shot(V(hero.pos.x + 0.7, 1.35, hero.pos.z + 1.5), at(), 34, k) : clicked ? shot(V(hero.pos.x + 0.5, 1.5, hero.pos.z - 1.15), V(hero.pos.x, 1.35, hero.pos.z), 40, k) : null; },
     tick(dt) { t += dt; if (!clicked && t > 7 && game.hand.consume('interact')) { clicked = 0.001; game.click('out'); game.sound('table_tap', hero.pos); } return clicked && (clicked += dt) > 4 ? 'done' : 'on'; },
     draw() { if (car) { const p = at(); car.position.set(p.x, p.y, p.z); } }, stop() { /* nothing stays */ },
