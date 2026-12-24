@@ -546,3 +546,7 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   drops into the net over the yard, a burning paper lantern, an umbrella, a case, and the net gives and creaks. Seven
   things in all; they lie there until he is 75 m away. What was found hangs with paper tags on the bare pillars west of
   it and stands on shelves in the three bays. One sorts it at a table; it is no shop and tells no story.
+- **The sign over a plain enemy names its key below level 4** (the builder's own choice): "X Parry", "Shift Dodge".
+  From level 4 on only the word stands there. On touch it never names a key.
+- **Mission 1 says why he goes, once** (the builder's own choice): "Zhen will come. Make her use both hands" stands
+  small under the first task, for the first minute near the square and until he gets in.
