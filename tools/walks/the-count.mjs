@@ -8,6 +8,7 @@ const M = mission({ id: 'm11', hands: HANDS, begins: {
 } }), { plays } = M;
 const use = async (w, word, secs) => { const v = await w.until((q) => word.test(q.use ?? ''), secs); if (!w.check(`${word.source} is offered`, word.test(v.use ?? ''), w.text(v))) return false; await w.key('KeyE'); return true; };
 const far = (v) => Math.hypot(v.x - GATE[0], v.z - GATE[2]);
+/** from the rim into the pit, where they are */ const down = (w) => w.e.walk(-57.4, 93.4, 1.5, 10, { flat: true }), [, , lost] = M.beaten('beaten in the pit', 150, down);
 export const save = 'night-market', url = M.page, brings = [HANDS];
 export default M.parts([
   ['in and out', 150, async (w) => {
@@ -16,7 +17,8 @@ export default M.parts([
     await w.wait(2000); await use(w, /in under the gate|Go on: The Count/, 20); v = await w.until((q) => q.y > 90, 40); w.check('and goes in again', v.y > 90, w.text(v));
   }],
   plays('dark', 'pit', 200),
-  M.beaten('beaten in the pit', 150),
+  // (he stands on the rim, and they wait 3 m below him: he goes down to them, before and after)
+  ['beaten in the pit', 150, async (w) => { await down(w); await lost(w); }],
   plays('pit', 'forks', 300),
   plays('forks', 'drop', 200),
   M.again('again', 150),
