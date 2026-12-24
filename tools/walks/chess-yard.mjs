@@ -26,7 +26,7 @@ export default [
   }],
   ['lantern', 160, async (w) => {
     await w.arrives('low-road-east/stop'); await board(w, 'One soldier short'); const had = await paid(w); await w.put([68, Y, -16], w.SOUTH, 1500); await w.e.walk(68.4, -13.8, .4, 8, { flat: true }); await takes(w, 'the mended lantern is to be had');
-    for (const [x, z] of [[73, -15.2], [79, -12.4]]) await w.e.walk(x, z, .8, 12, { flat: true }); await w.e.walk(87.8, -9.8, .4, 14, { flat: true }); await takes(w, 'and he gives it to the caller'); w.check('that is paid as well', (await paid(w)) > had, w.text(await w.is()));
+    for (const [x, z] of [[73, -15.2], [79, -12.4]]) await w.e.walk(x, z, .8, 12, { flat: true }); await w.e.walk(88.5, -9.7, .3, 14, { flat: true }); await takes(w, 'and he gives it to the caller'); w.check('that is paid as well', (await paid(w)) > had, w.text(await w.is()));
   }],
   ['sits', 90, async (w) => { await w.arrives('low-road-east/stop'); await w.put([88.4, Y, -14.6], w.EAST, 1500); await w.e.walk(90.4, -15, .4, 8, { flat: true }); await takes(w, 'there is a place on the steps'); await w.wait(2500); w.say('   he sits:', w.text(await w.is())); await w.key('KeyE'); await w.wait(1500); await w.e.walk(87, -12, .8, 8, { flat: true }); const v = await w.is(); w.check('and he gets up again and walks on', Math.hypot(v.x - 87, v.z + 12) < 1.4, w.text(v)); }],
 ];
