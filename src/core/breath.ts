@@ -1,6 +1,7 @@
 // Work that is too long for one picture, written as a generator that says `yield` wherever it may stop for a moment.
 //   atOnce(work())        all of it now
 //   between(work())       a few milliseconds a picture while the game is on the screen; at once while the page still loads, when nobody sees a jerk
+//   each(all, does)       the same for a list: does(it) for each of them
 //   turn()                ends at the beginning of a picture's share: for a piece that can't be cut up, such as a kit. If it was a small one, the next comes in the same picture
 // All of it has ONE purse. Each work once took its 4 ms for itself, and on the way down into the market ten of them did so in the same picture, beside
 // two bodies and a new shader: pictures of 50 to 130 ms (24 December 2026).
@@ -42,6 +43,10 @@ export async function between<T>(work: Generator<undefined, T>): Promise<T> {
     try { do { const is = work.next(); if (is.done) { yes(is.value); return true; } } while (performance.now() < until); return false; } catch (e) { no(e); return true; }
   } }));
 }
+/** One thing after the other: what a kit is laid out of. Only a long list is cut, after every WHOLE ms: with a turn for each single thing the kits held up the rest, and a district stood later */
+export const each = <T>(all: Iterable<T>, does: (it: T) => void): Promise<void> => between(some(all, does));
+const WHOLE = 12;
+export function* some<T>(all: Iterable<T>, does: (it: T) => void): Generator<undefined, void> { let t = performance.now(); for (const it of all) { if (performance.now() - t > WHOLE) { yield; t = performance.now(); } does(it); } }
 export const turn = (): Promise<void> => (seen() ? new Promise((yes) => joins({ since: performance.now(), whole: true, goes() { yes(); return true; } })) : Promise.resolve());
 /** Work that goes on piece by piece, and that somebody may need at once before it is done: now() does what is left of it there and then */
 export class Slowly<T> {
