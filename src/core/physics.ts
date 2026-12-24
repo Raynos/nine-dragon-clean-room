@@ -95,13 +95,21 @@ export class Physics {
     if (!this.edges.length) return G_WORLD | G_PLATFORM;
     for (const e of this.edges) {
       const x = p.x - e.x, z = p.z - e.z; if (Math.hypot(x, z) > e.r + 3) continue;
-      const on = x * e.nx + z * e.nz < 0; if (on !== e.on) { e.on = on; e.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); }
+      const on = !this.isOpen(e) && x * e.nx + z * e.nz < 0; if (on !== e.on) { e.on = on; e.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); }
     }
     return G_WORLD | G_PLATFORM | G_EDGE;
+  }
+  private readonly gaps = new Set<{ x: number; y: number; z: number; r: number }>();
+  /** every edge that comes within `r` m of that point, the whole of it, lets him through on foot, until what this gives back is called: for a leap that a story asks for */
+  opens({ x, y, z }: { x: number; y: number; z: number }, r: number): () => void { const gap = { x, y, z, r }; this.gaps.add(gap); return () => { this.gaps.delete(gap); }; }
+  private isOpen(e: (typeof this.edges)[number]): boolean {
+    for (const g of this.gaps) { const x = g.x - e.x, z = g.z - e.z, along = Math.max(0, Math.abs(x * e.nz - z * e.nx) - e.half), up = Math.max(0, e.low - g.y, g.y - e.top); if (Math.hypot(along, x * e.nx + z * e.nz, up) < g.r) return true; }
+    return false;
   }
   /** does the way from `a` to a place to stand at `b` lead over such an edge, from its floor to its drop? (Whoever pulls himself up on a wall's top is not moved but put there: no edge would stop him) */
   overEdge(a: { x: number; z: number }, b: { x: number; y: number; z: number }): boolean {
     return this.edges.some((e) => {
+      if (this.isOpen(e)) return false;
       const from = (a.x - e.x) * e.nx + (a.z - e.z) * e.nz, to = (b.x - e.x) * e.nx + (b.z - e.z) * e.nz; if (from >= 0 || to < 0 || b.y > e.top || b.y + 1.7 < e.low) return false;
       const k = from / (from - to), x = a.x + (b.x - a.x) * k - e.x, z = a.z + (b.z - a.z) * k - e.z; return Math.abs(x * e.nz - z * e.nx) < e.half;
     });

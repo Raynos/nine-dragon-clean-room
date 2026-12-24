@@ -16,3 +16,9 @@ it('and from outside he climbs in over the same parapet', async () => {
   const h = new Hands(await roof(true), { x: 0, y: 40.8, z: -.5 }, undefined, 0); h.hero.umbrella = false; h.stick(0, 1); h.run(2.5);
   expect(h.hero.pos.z).toBeGreaterThan(.3); expect(h.hero.pos.y).toBeGreaterThan(39.9);
 });
+it('a story opens it for a leap, there and nowhere else, and shuts it again', async () => {
+  const place = await roof(true), goes = async (gap?: { x: number; y: number; z: number }, then?: true): Promise<number> => {
+    const shut = gap && place.phys.opens(gap, 1.2); if (then) shut?.(); const h = new Hands(place, { x: 0, y: 40.03, z: 8 }); h.hero.umbrella = false; h.stick(0, -1); h.pad.press('sprint'); h.run(3, () => h.hero.pos.z < 2.4); h.pad.press('jump'); h.run(.1); h.pad.release('jump'); h.run(3); shut?.(); return h.hero.pos.z;
+  };
+  expect(await goes({ x: 0, y: 42.4, z: .3 })).toBeLessThan(-.5); expect(await goes()).toBeGreaterThan(.3); expect(await goes({ x: 0, y: 42.4, z: .3 }, true)).toBeGreaterThan(.3); expect(await goes({ x: 30, y: 42.4, z: .3 })).toBeGreaterThan(.3);
+});
