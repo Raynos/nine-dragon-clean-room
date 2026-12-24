@@ -37,10 +37,11 @@ function walls(b: Block, h: House, i: number): void {
   if (!shop) return;
   // the street's side below: a workshop that is open, and a door
   const w = h.hz, open = i !== 4, wide = Math.min(4.4, w * 2 - 2.9), a = -w + .5;
+  // (in the city's metres: its poles reach down to the ground of the block, and from a height told in the house's own frame they went 390 m up, out of the cube)
+  if (i % 2 === 0) b.hang('awning', [x0 - .14, STREET + 2.95, h.z + a + wide / 2], -90, { seed: 5 + i * 3, wide: wide + .3, reach: 1.7 });
   b.at([x0, STREET, h.z], -90, () => {
     wallWith(b.walls, [-w, 0, w, FLOOR], [[a, .06, a + wide, 2.66], [w - 1.75, .06, w - .65, 2.4]], mod(PLASTER, i), .3); b.walls.box([-w, FLOOR - .22, 0], [w, FLOOR, .14], DARK, { bevel: .02 });
     b.hang('shop', [a + wide / 2, .06, 0], 0, { seed: 60 + i * 7, wide, high: 2.6, open, trade: mod(['tailor', 'hardware', 'tea', 'electric'] as const, i) }); b.hang('door', [w - 1.2, .06, 0], 0, { seed: 91 + i, wide: 1.1, high: 2.34 });
-    if (i % 2 === 0) b.hang('awning', [a + wide / 2, 2.95, .14], 0, { seed: 5 + i * 3, wide: wide + .3, reach: 1.7 });
     b.walls.lamp({ at: [a + wide / 2, 2.3, .9], colour: [1, .74, .46], power: 26, reach: 8, kind: 'room' });
   });
 }
