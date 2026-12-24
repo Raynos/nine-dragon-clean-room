@@ -20,7 +20,7 @@ export const zone: Ground = {
   ] }],
   jobs: [
     { id: 'coffin-wall.plots', name: 'Sold twice', text: 'Beat the men who sell the same grave twice', of: 3, counts: (f) => f.den === PLOTS, at: M },
-    workOf('coffin-wall.handles', 'Eight brass handles', 'Bring the master his handles', { kind: 'bring', take: { at: by('smith'), word: 'Take the handles' }, give: { at: by('master'), word: 'Give him the handles' }, to: 'Bring them to the hall in the rock' }),
+    workOf('coffin-wall.handles', 'Eight brass handles', 'Bring the master his handles', { kind: 'bring', take: { at: /* in the street before him: behind his work the floors know no way */ { ...by('smith'), x: -89 }, word: 'Take the handles' }, give: { at: by('master'), word: 'Give him the handles' }, to: 'Bring them to the hall in the rock' }),
     workOf('coffin-wall.lanterns', 'Two white lanterns', 'Carry the lanterns to the altar', { kind: 'bring', take: { at: by('painter'), word: 'Take the lanterns' }, give: { at: by('widow'), word: 'Give her the lanterns' }, to: 'She waits at the altar by the bridge' }),
   ],
 };

@@ -12,7 +12,7 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 /** the passages that lead out of it on the way, to roads nobody has dressed, and its next flight up */
 const shut = (y: number) => ({ at: { x: -98.3, y, z: -122.81 }, facing: Math.PI / 2, wide: 1.4, high: 2.4, to: 'coffin-middle' });
 export const card: Card = {
-  id: 'coffin-wall', partOf: 'coffin-row', number: 8, name: 'Coffin Row', stops: { stop: 'Long Life Street' },
+  id: 'coffin-wall', partOf: 'coffin-row', number: 8, name: 'Coffin Row', open: true, stops: { stop: 'Long Life Street' },
   box: box(-102, -77.4, 166.6, 216, -176.6, -82.6), walk: [SHAFT, box(-99.4, -84.8, 204.5, 214, -169.1, -82.9), box(-93.3, -78, 204.5, 214, -176.4, -169.1), box(-99, -89, 205, 208.3, -124, -121.6)],
   // the plank road's small homes, its railing and lamps: the street is 7 m wide now, and its houses stand at the rock. (The plates of the road stay under it; in the middle they lie 45 cm lower)
   gone: [box(-97, -87.4, 205.95, 214.8, -150.4, -124.45), box(-97, -87.4, 205.5, 214.8, -124.4, -106.6), box(-97, -87.4, 205.95, 214.8, -106.6, -82.6),

@@ -11,6 +11,6 @@ const ends = [[-3.2, NEAR], [3.2, NEAR], [-3.2, FAR], [3.2, FAR]].map(([x, z]) =
 const box = { min: { x: Math.min(...ends.map((p) => p.x)), y: y - 3, z: Math.min(...ends.map((p) => p.z)) }, max: { x: Math.max(...ends.map((p) => p.x)), y: y + 9, z: Math.max(...ends.map((p) => p.z)) } };
 const way = (z: number, turn: number, to: string) => ({ at: mark(BAY, 0, z, turn, 0).at, facing: mark(BAY, 0, 0, turn).facing, wide: 4.8, high: 4, over: 5, to });
 export const card: Card = {
-  id: 'tower-bridge', partOf: 'hum-street', number: 6, name: 'Hum Street', box, walk: [box], ways: [way(NEAR, 0, 'ring-foot'), way(FAR, 180, 'coffin-wall')],
+  id: 'tower-bridge', partOf: 'hum-street', number: 6, name: 'Hum Street', open: true, box, walk: [box], ways: [way(NEAR, 0, 'ring-foot'), way(FAR, 180, 'coffin-wall')],
   spots: { rise: mark(BAY, 0, -12, 180), lamps: mark(BAY, -.5, (STALL.z0 + STALL.z1) / 2, 90), gorge: mark(BAY, -1.7, -52, -90), west: mark(BAY, 0, -61.5, 180) }, stops: {},
 };
