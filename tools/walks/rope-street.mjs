@@ -15,7 +15,7 @@ const STREET = [[-201.6, Y, 187.4], [-201.6, Y, 190.8], [-203.6, Y, 194.2], [-20
 const ROCK = [[-209.4, Y, 226.2], [-213.6, Y, 226.2, .5], [-219, 180, 226.2, .5], ...Array.from({ length: 8 }, (_, i) => { const y = 180 + i * 6.363; return [[-223.6, y, 226.2, .35], [-223.75, y + 3.18, 232, .35], [-225.05, y + 3.18, 232, .35], [-225, y + 6.36, 226.2, .35]]; }).flat(), [-219.6, 230.9, 226, .5], [-215.4, 230.9, 225.8]];
 const gang = async (w, id, at, facing) => { await w.put(at, facing, 2500); for (let i = 0; i < 2; i++) { await w.until((q) => q.men, 60, id); if (!(await w.gang(id, at, facing, { pays: false }))) return; await w.wait(2500); } };
 const use = async (w, what) => { const v = await w.is(); w.check(what, !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(1800); } };
-/** the page, opened by the first part that is asked for */ const opened = async (w) => !!w.p || w.arrives('west-market/stop');
+/** the page, opened by the first part that is asked for */ let open = false; const opened = async (w) => { open ||= await w.arrives('west-market/stop'); return open; };
 export default [
   ['stair', 400, async (w) => { if (!(await opened(w))) return; await w.put([-222, 250.05, 181.7], Math.PI / 2, 3500); if (await go(w, 'from the porters\' road down the whole stair', back([...CLIMB, [0, 0, 0]]), 2)) await go(w, 'and up it again to the road', CLIMB.slice(1), 2); }],
   ['street', 300, async (w) => { if (!(await opened(w))) return; await w.put([-201.6, Y, 185], 0, 3000); if (await go(w, 'along the street to the yard over the sea', STREET)) { if (await go(w, 'up the back lane', LANE)) await go(w, 'out of it again', back(LANE)); await go(w, 'and back to the stair', back(STREET)); } }],
