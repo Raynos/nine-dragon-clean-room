@@ -29,10 +29,10 @@ const LINES: Quarter['lines'] = [[SQUARE.x + .1, -152, rim(-152) - .3, -153.4, 5
 /** out of the kit: part, x, z, turned by, seed. A stall stands with its back at the place */
 const GOODS: Quarter['goods'] = [
   ['stall', -85.35, -128, -90, 13], ['stall', -86.35, -101.4, -90, 29], ['stall', -85.45, -139.6, -90, 34], ['crates', -92.6, -98.3, 90, 3], ['carton', -91.4, -113.9, 20, 4], ['pot', -91.5, -132, 0, 14], ['pot', -91.5, -139.8, 0, 18], ['pot', -85.6, -134, 0, 23], ['pot', -87.5, -88.2, 0, 31], ['gas', -91.6, -124.6, 0, 3],
-  ['cart', -86.3, -118, 4, 7], ['basket', -86.4, -100, 0, 6], ['pot', -90.6, -168.7, 0, 37], ['stall', -89.6, NORTH.z0 + .35, 0, 41], ['crates', -92.5, -172.2, 90, 9],
+  ['cart', -86.3, -118, 4, 7], ['basket', -86.4, -100, 0, 6], ['pot', -90.6, -168.7, 0, 37], ['stall', -89.6, NORTH.z0 + .35, 0, 41],
 ];
 /** benches at the rail: he who sits looks along +z of it */
-export const BENCHES: Quarter['benches'] = [[-87.75, -85, 90], [-86.1, -108.4, 90], [-85.55, -136.6, 90], [-85.55, -156.2, 90], [-83.2, -169.75, 0]];
+export const BENCHES: Quarter['benches'] = [[-87.75, -85, 90], [-86.1, -108.4, 90], [-85.55, -136.6, 90], [-85.55, -152.4, 90], [-92.5, -173.3, 90]];
 /** the mourners' tea counter: x, z, turned by */ export const TEA = [-88.4, -175.2, 0] as const;
 const THINGS: Quarter['things'] = [['tea-counter', ...TEA], ['rice-jar', -91.6, -125.2, 0], ['jute-sack', -92.4, -97.5, 0], ['hanging-balance', -91.2, -122, 90], ['rope-coils', -85.8, -120.2, 0], ['loading-basket', -86, -115.6, 30]];
 

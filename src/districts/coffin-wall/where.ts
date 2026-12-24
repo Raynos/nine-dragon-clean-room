@@ -13,6 +13,8 @@ export const SQUARE = { x: -91.5, z0: -169.1, z1: -150.8 } as const, NORTH = { x
 /** where the passage of the stair in the rock comes out, lower than the street: its floor, its middle, and how far its steps reach into the street */
 export const MOUTH = { y: 205.56, z: -122.81, half: .8, x1: -89.9, steps: 5 } as const;
 
+/** where the funeral rests before the hall: on two trestles so high (funeral.ts) */ export const REST = { x: -89.3, z: -157, high: .55 } as const;
+
 /** white lanterns over the way, from house to post (hall.ts, ARCHES), and red ones before the hall and in the north */
 export const ARCHES = [-86.6, -105.95, -124.6, -150.9] as const;
 /** what the makers have standing about: name, x, z, turned by, and how high over the paving */
@@ -21,7 +23,7 @@ export const MADE: readonly (readonly [name: MourningName, x: number, z: number,
   ['joiner-bench', -95.6, -156, 0], ['trestle-bench', -95.6, -162.4, 180], ['open-coffin', -97.9, -159.1, 90], ['coffin', -98.6, -154.6, 90], ['coffin', -98.6, -154.6, 90, .76], ['coffin', -98.6, -163.6, 90], ['coffin', -98.6, -163.6, 90, .76], ['plank-shelves', -94.4, -165, 0], ['plank-shelves', -96.3, -165, 0], ['plank-shelves', -94.4, -153.2, 180],
   ['wood-shavings', -95.2, -157.3, 30], ['wood-shavings', -96.2, -161.1, 200], ['saw-stand', -93.2, -153.5, 180],
   // before the hall
-  ['coffin', -90.5, -153.6, 90], ['coffin', -90.5, -153.6, 90, .76], ['wreath', -91.42, -162.6, 90, 1.5], ['wreath', -91.42, -163.4, 90, 1.7], ['flower-bank', -91, -164.7, 90], ['flower-bank', -91, -166.2, 90],
+  ['coffin', -90.95, -153.6, 90], ['coffin', -90.95, -153.6, 90, .76], ['wreath', -91.42, -162.6, 90, 1.5], ['wreath', -91.42, -163.4, 90, 1.7], ['flower-bank', -91, -164.7, 90], ['flower-bank', -91, -166.2, 90],
   // the mourners' end: the altar with its incense, and the burner for paper
   ['incense-table', -84.6, -175.3, 0], ['altar-table', -82.4, -175.5, 0], ['flower-bank', -80.6, -175.5, 0], ['paper-burner', -85.6, -167.9, -90],
   // the stone cutters

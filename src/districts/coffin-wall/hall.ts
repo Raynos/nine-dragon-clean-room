@@ -8,10 +8,10 @@ import type { Paint } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { GOLD, KERB, RED, STONE, WARM, post } from '../quarter';
 import { drop } from '../station-road/drop';
-import { ARCHES, HALL, MADE, MOUTH, SQUARE, Y, face, rim } from './where';
+import { ARCHES, HALL, MADE, MOUTH, REST, SQUARE, Y, face, rim } from './where';
 
 const LOG: Paint = { scan: 'wood-dark', tint: [1.7, 1.3, .98], wet: .3, grime: .5 }, BOARD: Paint = { scan: 'wood-planks', tint: [1.35, 1.05, .8], wet: .2, grime: .55 }, IRON: Paint = { scan: 'metal-flaking', tint: [.6, .55, .5], wet: .5, grime: .6 }, GLOW: Paint = { scan: 'plain', tint: [1, .72, .45], glow: .8, wet: 0, grime: 0 };
-/** the lookout: its middle, half its width, its floor */ export const LOOKOUT = { x: -86.45, z: -161.4, half: 1.3, y: Y + 4.3 } as const;
+/** the lookout: its middle, half its width, its floor */ export const LOOKOUT = { x: -86.15, z: -161.4, half: 1.15, y: Y + 4.3 } as const;
 const { x: LX, z: LZ, half: H, y: TOP } = LOOKOUT;
 /** its railing on three sides: he comes up on the fourth, from the square */
 export const crow = drop([[LX - H, LZ - H, LX + H, LZ - H], [LX + H, LZ - H, LX + H, LZ + H], [LX + H, LZ + H, LX - H, LZ + H]], [], [], TOP);
@@ -57,7 +57,9 @@ function arches({ walls: s }: Block): void {
 function timbers({ walls: s }: Block): void {
   for (let z = -167.5; z < -84; z += 3.1) { const a = z < SQUARE.z1 ? -91.8 : face(z), c = rim(z); s.box([a, Y - .8, z - .14], [c - .1, Y - .5, z + .14], LOG, { bevel: .02, shift: z }); s.box([c - 2.8, Y - .5, z], [c - .1, Y - .42, z + 3.1], BOARD, { shift: z * .3 }); s.tube([[c - .5, Y - .75, z], [a + 1.2, Y - 5.2, z]], .1, LOG, 6); }
 }
-export const hall = (b: Block): void => { makers(b); mouth(b); arches(b); timbers(b); lookout(b); stairs(b); };
+/** the two trestles before the hall, where the funeral puts the coffin down */
+function trestles({ walls: s }: Block): void { for (const v of [-.68, .68]) s.at([REST.x, Y, REST.z + v], 0, () => { s.box([-.3, REST.high - .08, -.05], [.3, REST.high, .05], LOG, { bevel: .015 }); for (const u of [-1, 1]) for (const w of [-1, 1]) s.tube([[u * .2, REST.high - .06, 0], [u * .25, 0, w * .17]], .024, LOG, 6); }); }
+export const hall = (b: Block): void => { trestles(b); makers(b); mouth(b); arches(b); timbers(b); lookout(b); stairs(b); };
 
 const beam = (x: number, y: number, z: number, hx: number, hy: number, hz: number, tone: Solid['tone'] = 'wall'): Solid => ({ tone, x, y, z, hx, hy, hz });
 /** the steps at the stair's mouth: seen from the street they lie lower */
@@ -66,6 +68,7 @@ export const steps = (): Solid[] => { const { y, z, half, x1, steps: N } = MOUTH
 export const aloft = (): Solid[] => [beam(LX, TOP - .1, LZ, H, .1, H, 'floor'), ...crow.solids()];
 /** what stands in the way of him who walks here */
 export const posts = (): Solid[] => [
+  beam(REST.x, Y + .55, REST.z, .33, .55, 1.02),
   ...ARCHES.flatMap((z) => [face(z) + .42, rim(z) - .42].map((x) => post(x, z, Y, .16, 4.6))), ...HALL.gate.map((z) => beam(SQUARE.x - .17, Y + 1.5, z, .36, 1.5, .22)),
   ...[-1, 1].flatMap((u) => [-1, 1].map((v) => post(LX + u * (H - .12), LZ + v * (H - .12), Y, .14, 4.1))),
   ...[-1, 1].map((q) => beam((-91.9 + MOUTH.x1) / 2, Y + .49, MOUTH.z + q * (MOUTH.half + .05), (MOUTH.x1 + 91.9) / 2, .49, .07)),
