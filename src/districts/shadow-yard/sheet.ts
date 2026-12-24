@@ -2,7 +2,8 @@
 // he does, and it is as large as he stands near the lamp.
 import * as THREE from 'three/webgpu';
 import { modelWorldMatrix, modelWorldMatrixInverse, positionLocal, positionWorld, texture, time, uv, varyingProperty } from 'three/tsl';
-import { Fn, abs, clamp, float, length, mix, sin, smoothstep, vec2, vec3, vec4 } from '../../look/tsl';
+import { abs, clamp, float, length, mix, sin, smoothstep, vec2, vec3, vec4 } from '../../look/tsl';
+import { placed } from '../../look/before';
 import { bakeNoise } from '../../look/noise';
 import { LAMP, PLAY, SELF, STAGE, Y } from './where';
 
@@ -29,7 +30,7 @@ export class OwnShadow {
   private ink(from: THREE.Material): THREE.Material {
     const have = this.drawn.get(from); if (have) return have; const its = from as N, m = new THREE.MeshBasicNodeMaterial({ fog: false, side: THREE.DoubleSide }); m.name = 'his shadow'; const lamp: N = vec3(LAMP.x, Y + LAMP.y, LAMP.z), plane = SELF.z + BEFORE, place: N = varyingProperty('float', 'hisPlace');
     const here: N = (modelWorldMatrix as N).mul(vec4(its.positionNode ?? positionLocal, 1)).xyz;
-    (m as N).positionNode = Fn(() => { const p: N = here.toVar(), way: N = p.sub(lamp), k: N = float(plane - LAMP.z).div(way.z.min(-.35)); /* (what is behind the lamp, or at it, throws nothing) */ place.assign(smoothstep(-.3, -.36, way.z)); return (modelWorldMatrixInverse as N).mul(vec4(lamp.add(way.mul(k)), 1)).xyz; })();
+    /* (without saying where a point was one picture ago its edge stood in steps, src/look/before.ts) */ (m as N).positionNode = placed(() => { const p: N = here.toVar(), way: N = p.sub(lamp), k: N = float(plane - LAMP.z).div(way.z.min(-.35)); /* (what is behind the lamp, or at it, throws nothing) */ place.assign(smoothstep(-.3, -.36, way.z)); return (modelWorldMatrixInverse as N).mul(vec4(lamp.add(way.mul(k)), 1)).xyz; });
     const w: N = positionWorld, on: N = place.greaterThan(.98).and(abs(w.x.sub(SELF.x)).lessThan(SELF.half - .06)).and(w.y.greaterThan(Y + SELF.low + .05)).and(w.y.lessThan(Y + SELF.high - .06)); (m as N).maskNode = its.maskNode ? on.and(its.maskNode) : on;
     (m as N).colorNode = vec3(.018, .006, .003); this.drawn.set(from, m); return m;
   }
