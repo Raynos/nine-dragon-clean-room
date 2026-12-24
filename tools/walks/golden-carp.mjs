@@ -28,6 +28,13 @@ export default [
     if (!await goes(w, 'cold store, carp cellar, the lodging, the coal hoist', [[8.6, -28.9, DOWN], [3.4, -23, DOWN], [0, -21.5, DOWN], [-6.8, -21.4, DOWN], [-6.8, -17.4, DOWN], [-5.5, -16, DOWN], [-4, -13, DOWN], [-2.6, -5, DOWN], [-.1, -2, DOWN], [2, 3, DOWN]])) return;
     await goes(w, 'out by the east wall and up to the terrace', [[9.6, 6.9, DOWN], [12.6, 6.9, DOWN], [12.6, 17.4], [8, 14.6]]);
   }],
+  // he stands still among them and loses; whoever comes back finds the same four there, whole (src/zone/grounds.ts: in a dungeon they are the way on)
+  ['lost', 200, async (w) => {
+    const men = () => w.p.evaluate(() => window.one.game.fight.dens.of('golden-carp.gaming').filter((f) => f.alive && !f.yielded).map((f) => `${f.name} ${Math.round(100 * f.hp / f.maxHp)}%`)), id = 'golden-carp.gaming';
+    await w.put(at(0, UP, 1.6), w.NORTH, 1500); const there = await w.until((q) => q.men >= 4, 20, id); if (!w.check('four stand on the gaming floor', there.men === 4, w.text(there))) return;
+    const down = await w.until((q) => q.hp <= 0, 100, id); if (!w.check('they beat him', down.hp <= 0, w.text(down))) return; const up = await w.until((q) => q.hp > 0, 60, id); await w.wait(4000); w.check('he gets up again at the gate', up.hp > 0 && Math.abs((await here(w)).y) < 1, `${JSON.stringify(await here(w))} ${w.text(await w.is(id))}`);
+    await w.put(at(-9.4, UP, 10.4), w.NORTH, 1500); await w.until((q) => q.men >= 4, 20, id); const again = await men(); w.check('the same four are there again, whole', again.length === 4 && again.every((m) => / (9\d|100)%$/.test(m)), JSON.stringify(again));
+  }],
   ['gaming', 260, async (w) => { await gang(w, 'gaming', -9.4, UP, 10.4); }],
   ['deck', 260, async (w) => { await gang(w, 'deck', -6, ROOF, -14); }],
   ['above', 240, async (w) => {
