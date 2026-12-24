@@ -1,0 +1,10 @@
+{
+  "id": "pui/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Pui's fire watch, the Night Market",
+  "hears": "near",
+  "steps": [
+    { "id": "wet", "who": "pui", "text": "Wet his coat, Wai. We'll go again.", "tone": "level" }
+  ],
+  "skip": ""
+}

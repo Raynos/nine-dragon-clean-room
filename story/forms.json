@@ -9,6 +9,6 @@
   { "id": "half-step", "from": "Yeung", "head": "yeung", "district": "The Four Towers", "level": 16, "of": "slide", "name": "Half Step", "how": "Dodge as the blow comes.", "why": "It misses by a hand, and you are still in reach." },
   { "id": "wedge", "from": "Mak", "head": "mak", "district": "The New Tower", "level": 18, "finisher": true, "name": "Wedge", "how": "A heavy blow on somebody with a wall behind them.", "why": "It pins them for two seconds." },
   { "id": "swerve", "from": "Tsui", "head": "tsui", "district": "Goodnight Bridge", "level": 19, "of": "false-cut", "name": "Swerve", "how": "Begin a heavy blow and dodge out of it.", "why": "The blow they wait for goes past them." },
-  { "id": "relay", "from": "Pui's fire watch", "head": "fire-watch", "district": "The Night Market", "level": 19, "of": "change", "name": "Relay", "how": "Give the second cut to somebody else.", "why": "Your third cut stays the third." },
+  { "id": "relay", "from": "Pui's fire watch", "head": "pui", "district": "The Night Market", "level": 14, "of": "change", "name": "Relay", "how": "Give the second cut to somebody else.", "why": "Your third cut stays the third." },
   { "id": "stoop", "from": "Fung", "head": "fung", "district": "Engine Row", "level": 20, "of": "drop", "name": "Stoop", "how": "Strike while you hang from the umbrella.", "why": "You fall on them sword first." }
 ]

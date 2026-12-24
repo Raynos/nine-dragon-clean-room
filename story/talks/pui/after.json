@@ -1,0 +1,10 @@
+{
+  "id": "pui/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Pui's fire watch, the Night Market",
+  "hears": "near",
+  "steps": [
+    { "id": "fifth", "who": "pui", "text": "We've wanted a fifth on that hose for years.", "tone": "level" }
+  ],
+  "skip": ""
+}

@@ -29,7 +29,7 @@ export const YEUNG = {
   staff: { pace: 1.35, stops: 1.5, knocks: 0.62, walks: 1.2, door: 1.2, every: 3.4, /** and so many times as long with only servants on their stair */ few: 1.7 },
   /** so near the table he can put his cup down (m) */
   table: 1.7,
-  eases: [1, 0.6, 0.36],
+  eases: [0.9, 0.5, 0.3],
 } as const;
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, does: 'parry', strike: 'arc', from: [0, 3.2], wind: 1.2, recover: 0.5, cd: 0.2, mul: 0.8, reach: 2.8, arc: 130, lunge: 0.7, lock: 0.2, knock: 1.5, ...o });
 export const YEUNG_BLOWS: Readonly<Record<'long' | 'turn' | 'free' | 'first' | 'second' | 'third', Attack>> = {
@@ -140,7 +140,7 @@ export class Yeung implements Mind {
 }
 export const yeungKind = (o: YeungSetup, made?: (m: Yeung) => void): OwnKind => ({
   id: 'yeung', family: 'company', name: 'Yeung', zh: '', levels: [1, 20], outline: 'A black jacket, white hair cut short, a cup in the left hand that never moves.', asks: 'Turn his cuts aside, and do not spill.',
-  hp: 17.5, speed: YEUNG.pace[0], keep: YEUNG.keeps, poise: 1000, radius: 0.34, height: 1.76, elite: true, attacks: Object.values(YEUNG_BLOWS),
+  hp: 16, speed: YEUNG.pace[0], keep: YEUNG.keeps, poise: 1000, radius: 0.34, height: 1.76, elite: true, attacks: Object.values(YEUNG_BLOWS),
   mind: (f: Foe, b: Grip) => { const m = new Yeung(f, b, o); made?.(m); return m; },
 } as unknown as OwnKind);
 /** Yeung, there; `foe.wake()` begins it */

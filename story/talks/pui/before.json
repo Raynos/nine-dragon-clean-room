@@ -1,0 +1,12 @@
+{
+  "id": "pui/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Pui's fire watch, the Night Market",
+  "hears": "near",
+  "steps": [
+    { "id": "stoves", "who": "pui", "text": "Last time you came through, we lost two stoves.", "tone": "level" },
+    { "id": "passing", "who": "tao", "text": "I'm only passing.", "tone": "flat" },
+    { "id": "light", "who": "pui", "text": "So were you then. Come back when it's light.", "tone": "level" }
+  ],
+  "skip": ""
+}

@@ -446,6 +446,9 @@ whole run comes after it is open. This replaces "one clean whole run first".
   five kitchens, seven galleries, a silk dragon, neon up to the ceiling, a band one hears from afar, and one
   in four of the crowd in the lamps' colours. Six hawkers with invented voices call out, one at a time, and
   keep quiet while somebody speaks to him and in a fight. Nobody has judged the band or the calls by ear yet.
+- **Pui's fire watch comes early (24 December):** the script has them at level 19, in mission 19. They stand in
+  the Night Market from the second mission on, at level 3 to 5, for that is where a new player looks for a first
+  boss. Hose, canvas and stove are there as written; whoever only follows the signs can win without them.
 
 ## What the stand-in decided in the night (24 December, 03:12 to 04:22)
 
@@ -488,6 +491,3 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The free ground behind the Drowned Market is its ice yard** (the builder's own choice): stacked
   ice in cold light, a carp carved out of it, children on a small rink, and a lane beside the Drum with lanterns
   of ice. Nobody fights there, and no new story words.
-- **The free ground under the Cloud Gardens is the bell makers' round** (the builder's own choice): glass bells on
-  poles over the way, one great bell before the drop, and a row of brass ones in which one is cracked. One goes in
-  by a new gate in Kite Roofs' cane fence.

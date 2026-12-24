@@ -1,0 +1,10 @@
+{
+  "id": "pui/after-hit",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Pui's fire watch, the Night Market",
+  "hears": "near",
+  "steps": [
+    { "id": "out", "who": "pui", "text": "It's out. No thanks to you.", "tone": "level" }
+  ],
+  "skip": ""
+}
