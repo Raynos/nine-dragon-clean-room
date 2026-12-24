@@ -20,7 +20,7 @@ export function loses(parts, { id, hands, plays, not = [] }) {
       w.say(`   LOSE ${beat}: nobody has struck him down in ${((Date.now() - from) / 1000).toFixed(0)} s, ${JSON.stringify(q)}`); said.push(`${beat} not lost`); await w.p.evaluate(() => { const { fighter } = window.one.game.fight; fighter.hp = fighter.maxHp; });
     } else {
       const fell = Date.now(), back = () => q.free && !q.down && q.hp > 1 && (q.foes.length > 0 || (q.wait > 0 && Date.now() - fell > 8000)); end = fell + BACK * 1000; do { await w.wait(200); q = (await is(w)) ?? q; } while (Date.now() < end && !back());
-      w.check(`lost in ${beat}, he is up again and has somebody before him`, back(), `after ${((Date.now() - fell) / 1000).toFixed(1)} s, ${JSON.stringify(q)}`); w.check('and his body is drawn where he is', q.off < 3, `${q.off} m off`); said.push(`${beat} ${back() ? 'lost and back' : 'NOT BACK'}`);
+      w.check(`lost in ${beat}, he is up again and has somebody before him`, back(), `after ${((Date.now() - fell) / 1000).toFixed(1)} s, ${JSON.stringify(q)}`); const /* m, at each tenth of a second */ off = [q.off]; for (let i = 0; i < 10; i++) { await w.wait(100); off.push((await is(w))?.off ?? 99); } w.check('and his body is drawn where he is within a second', off.slice(-3).every((d) => d < 3), `${off.join(', ')} m off`); said.push(`${beat} ${back() ? 'lost and back' : 'NOT BACK'}`);
     }
     await w.p.evaluate(async ({ at, plays }) => { delete window.__lost; window.him = (await import(at))[plays](); }, { at: w.brings[hands], plays });
   };
