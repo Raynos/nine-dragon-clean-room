@@ -1,6 +1,6 @@
 // The Windows Still Dark, its last part, by keys: Mr Chiu at the rail after the ending, three doors and what each of them needs, his own room with both answers, and a week later.
 // By script: the save (all missions over), the ways between the doors (he is put before each), and the story taken back for the second answer. All else is by the keys.
-export const save = 'after-mission-6', as = { level: 20, coins: 600 }, url = '?city=city&stories=all';
+export const save = 'after-mission-6', as = { level: 20, coins: 600 }, url = '?city=city';
 const ID = 'the-windows-still-dark', STEPS = ['rail', 'columns', 'book', 'landing', 'round', 'doors', 'own', 'window'];
 /** the four rooms as src/one/stories/city/windows/homes.ts has them: the middle of the floor, the way out, and the door's foot */
 const ROOMS = [[-45.387, 21, 110.537, -1.5916, -48.986, 110.463], [222.273, 253.12, 106.836, 0.34592, 223.494, 110.222], [-181.939, 342.73, -109.226, 1.55544, -174.84, -109.117], [184.83, 398.07, -102.8, -1.5708, 181.38, -101.05]], STALL = [220.448, 111.799], RAIL = [-207.7, 250.2, 112.3];
