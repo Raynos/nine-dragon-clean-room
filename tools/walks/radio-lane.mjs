@@ -10,7 +10,7 @@ async function goes(w, what, way) {
 export default [
   ['round', 300, async (w) => {
     if (!(await w.arrives('dragon-gate/stop'))) return;
-    await goes(w, 'from the travel stop through the gate in the south-east onto the terrace', [[-4, 90], [-4, 97.4], [-11.55, 100.4], [-11.55, 126.8], [-11.5, 143], [1, 148.5], [18, 148.5], [31.6, 151], [35.2, 154.6], [36, 158], [37.4, 166]]);
+    await goes(w, 'from the travel stop through the gate in the south-east onto the terrace', [[-4, 90], [-4, 97.4], [-11.55, 100.4], [-11.55, 126.8], [-11.5, 143], [1, 148.5], [18, 147.8], [29.8, 146.5], [33, 149.4], [35.4, 154.2], [36, 158], [37.4, 166]]);
     await goes(w, 'down the terrace to the sea, and along it to the shut stalls', [[38.4, 178], [39.2, 190], [39.2, 210], [39.2, 230], [39.6, 247], [22, 248.2], [4, 247.8]]);
     await goes(w, 'up their street, by the cross street into the lane, and through the yard back to the terrace', [[1, 240], [1, 236], [1, 200], [1, 176], [1, 165.4], [13, 165.4], [21.8, 165.4], [21.8, 184], [21.8, 203.8], [31, 203.8], [38.5, 203.8]]);
   }],
