@@ -14,8 +14,10 @@ async function boards(w, end, deg) {
   await w.put(at(deg, 39.2), (90 - deg) * RAD, 1500); await till(w, (t) => t.at === null, 40); const t = await till(w, (q) => q.at === end, 90); if (!w.check(`the train comes to the ${end ? 'heap' : 'workshops'} by itself`, t?.at === end, JSON.stringify(t))) return false;
   const [x, , z] = at(deg, 40.9); await w.e.walk(x, z, .35, 5, { flat: true }); await w.wait(500); const n = await train(w), h = await here(w); return w.check('he steps onto its last car', n.aboard === 3 && h.y > Y + .3, `${JSON.stringify(h)}, aboard ${n.aboard}`);
 }
+/** who is after him, and from how far */
+const after = (w) => w.p.evaluate(() => { const { hero, fight } = window.one.game; return fight.foes.filter((f) => f.alive && f.awake).map((f) => `${f.den} ${f.name} ${Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z).toFixed(1)} m`).join(', '); });
 async function rides(w, to) {
-  const a = await here(w), end = Date.now() + 70e3; let t = await train(w), v = await w.is(), hp = v.hp; while (t.at !== to && Date.now() < end) { await w.wait(400); t = await train(w); const n = await w.is(); if (n.hp < hp || (n.men && !v.men)) w.say('   ', `on the train: ${w.text(n)}, aboard ${t.aboard}`); hp = n.hp; v = n; }
+  const a = await here(w), end = Date.now() + 70e3; let t = await train(w), v = await w.is(), hp = v.hp; while (t.at !== to && Date.now() < end) { await w.wait(400); t = await train(w); const n = await w.is(); if (n.hp < hp || (n.men && !v.men)) w.say('   ', `on the train: ${w.text(n)}, aboard ${t.aboard}; ${await after(w)}`); hp = n.hp; v = n; }
   const h = await here(w), c = t.cars[3]; return w.check(`it takes him to the ${to ? 'heap' : 'workshops'}`, t.at === to && t.aboard === 3 && Math.hypot(h.x - c.x, h.z - c.z) < 1.4 && Math.hypot(h.x - a.x, h.z - a.z) > 30, `${JSON.stringify(h)}, aboard ${t.aboard}`);
 }
 export default [
