@@ -13,18 +13,22 @@ const STEPS = [[-96, 75.6, .6], [-95, 80, .8], [-94.9, 84.6, .8], [-93, 86.9, .6
 export default [
   ['there', 300, async (w) => {
     if (!(await w.arrives('temple-street/stop'))) return;
-    if (!(await goes(w, 'from the travel stop through the hollow and down the lane to the lift\'s landing', [[-135.6, 23], [-141, 32], [-147.4, 41.4], ...LANE], Y))) return; await w.shot('the lift');
+    if (!(await goes(w, 'from the travel stop through the hollow and down the lane to the lift\'s landing', [[-135.6, 23], [-141, 32], [-147.4, 41.4], ...LANE], Y))) return;
     await w.wait(9000); if (!(await goes(w, 'into the lift', [[...HEAD, .4]], Y))) return; await rides(w, false);
-    if (!(await goes(w, 'out and along the slag road', ROAD, LOW))) return; await goes(w, 'up the steps into the Foundry\'s street', STEPS, LOW + 1, 1.3); await w.shot('the Foundry');
+    if (!(await goes(w, 'out and along the slag road', ROAD, LOW))) return; await goes(w, 'up the steps into the Foundry\'s street', STEPS, LOW + 1, 1.3);
   }],
   ['back', 260, async (w) => {
     if (!(await goes(w, 'down the steps again', [...STEPS].reverse().slice(1), LOW + 1, 1.3))) return; if (!(await goes(w, 'along the slag road to the lift', [...ROAD].reverse(), LOW))) return;
     await w.wait(16_000); if (!(await goes(w, 'it has come for him, and he steps in', [[...HEAD, .4]], LOW))) return; await rides(w, true); await goes(w, 'up the lane and through the gate into Temple Street', [...[...LANE].reverse(), [-147.4, 41.4], [-141, 32]], Y);
   }],
-  ['rims', 200, async (w) => {
-    for (const [what, x, z, tx, tz] of [['the rail by the gate', -149.6, 47.6, -145, 45.8], ['the north rim', -147.6, 53.4, -144, 48.4], ['the nose', -140, 60, -132, 56.6], ['the east rim', -146.6, 67.4, -140, 62.6], ['the east rim by the stalls', -155.4, 79.4, -150, 75.6], ['the south rim', -167, 92.4, -168.6, 100], ['the corner by the lift', -176.4, 88.2, -178.2, 95], ['the lane\'s end', -181.6, 91.6, -176, 95], ['the landing', -174.8, 91.6, -168, 95]]) await w.leaps(what, [x, Y, z], Math.atan2(tx - x, tz - z), Y - 1);
+  ['rims', 260, async (w) => {
+    // (nothing unseen holds him in the free city: a railing holds whoever walks, and whoever leaps over it comes down under his umbrella)
+    for (const [what, x, z, tx, tz] of [['the rail by the gate', -149.6, 47.6, -145, 45.8], ['the north rim', -147.6, 53.4, -144, 48.4], ['the nose', -140, 60, -132, 56.6], ['the east rim', -146.6, 67.4, -140, 62.6], ['the east rim by the stalls', -155.4, 79.4, -150, 75.6], ['the south rim', -167, 92.4, -168.6, 100], ['the corner by the lift', -176.4, 88.2, -178.2, 95], ['the lane\'s end', -181.6, 91.6, -176, 95], ['the landing', -174.8, 91.6, -168, 95]]) {
+      const turn = Math.atan2(tx - x, tz - z); await w.put([x, Y, z], turn, 600); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(2600); await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(400);
+      const v = await w.is(); w.check(`${what} holds whoever runs at it`, v.y > Y - .6 && v.hp > 0, w.text(v)); await w.leaps(`${what}`, [x, Y, z], turn, LOW - 3);
+    }
   }],
   ['fight', 160, (w) => w.gang('temple-yard.handles', [-161, Y, 71.6], 0.6, { men: 3 })],
-  ['work', 160, async (w) => { for (const [what, x, z, turn] of [['bag by the gate', -149.6, 52.2, 1], ['case at the lane\'s end', -183.2, 92.4, 0], ['bundle by the shed', -142.9, 60.6, -1.57]]) await w.find([x, Y, z], turn, what); await w.find([-151.6, LOW, 81], Math.PI, 'bag at the corner below'); await w.find([-175.4, LOW, 101.6], -1.57, 'case by the lift below'); }],
+  ['work', 160, async (w) => { for (const [what, x, z, turn] of [['bag by the gate', -149.6, 52.2, 1], ['case at the lane\'s end', -183.2, 92.4, 0], ['bundle by the shed', -142.9, 60.6, -1.57]]) await w.find([x, Y, z], turn, what); await w.find([-151.6, LOW, 81], Math.PI, 'bag at the corner below'); await w.find([-171.4, LOW, 102.8], -1.57, 'case by the lift below'); }],
   ['again', 90, async (w) => { await w.put([-172, Y, 87], w.SOUTH, 1500); await w.again('in the yard'); }],
 ];

@@ -10,5 +10,5 @@ export const card: Card = {
   box: { min: { x: -178, y: Y - 2, z: 72 }, max: { x: -92, y: Y + 9, z: 104 } },
   walk: [{ min: { x: -178, y: Y - 1, z: 89 }, max: { x: -145, y: Y + 8, z: 104 } }, { min: { x: -153, y: Y - 1, z: 72 }, max: { x: -144, y: Y + 8, z: 92 } }, { min: { x: -150, y: Y - 1, z: 72 }, max: { x: -92, y: Y + 8, z: 78 } }, { min: { x: -99, y: Y - 1, z: 72 }, max: { x: -80, y: Y + 9, z: 90 } }],
   ways: [{ at: { x: LIFT.x, y: Y, z: LIFT.z }, facing: -Math.PI / 2, wide: 2.2, high: 3, to: 'temple-yard' }, { at: { x: STREET.x, y: Y + 1, z: STREET.z }, facing: Math.PI / 2, wide: 5, high: 3.4, over: 4, to: 'foundry' }],
-  spots: { /** where he gets up after he was beaten */ rise: spot(-168.6, 99, 90), view: spot(-159.6, 97.4, -96), 'find 1': spot(-151.6, 80, 180), 'find 2': spot(-176.4, 101.6, 90) },
+  spots: { /** where he gets up after he was beaten */ rise: spot(-168.6, 99, 90), view: spot(-159.6, 97.4, -96), 'find 1': spot(-151.6, 80, 180), 'find 2': spot(-172.4, 102.8, 90) },
 };
