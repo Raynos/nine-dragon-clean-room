@@ -1,7 +1,7 @@
 // From the coffin makers' street up to the Hanging Village on foot and back down: out of the street on to the terrace, the iron steps round the bay window, seven storeys up to the north road, over its rock to
 // the second public stair, twelve storeys up to the gold street, along it and through the alley into the village's yards. Then the gang there, and a run at the railings (who leaps over one means to: nobody is held in the open city).
-export const as = { level: 13, coins: 300 }, url = '?city=city', save = 'after-mission-6', opens = ['gorge-stairs', 'gold-street'];
-import { along, says } from '../zone/by-the-floors.mjs';
+export const as = { level: 13, coins: 300 }, url = '?city=city', save = 'after-mission-6';
+import { along, says, spotOf } from '../zone/by-the-floors.mjs';
 
 const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; }), SHARE = 'gold-street.share', STOP = 'gold-street/stop', LONG_LIFE = 'coffin-wall/stop';
 /** two flights up from a landing over the gorge, and two more: from corner to corner, x, y, z */
@@ -21,4 +21,6 @@ export default [
   ['back', 600, async (w) => { await w.put([-171.5, 325.2, -118], Math.PI / 2, 1500); if ((await goes(w, 'back through the alley to the stop', back(STREET))) === false) return; if ((await goes(w, 'to the stair\'s head', back(TO))) === false) return; if ((await goes(w, 'twelve storeys down', back(SECOND))) === false) return; if ((await goes(w, 'over the north road', back(ROAD))) === false) return; if ((await goes(w, 'seven storeys down', back(FIRST))) === false) return; await goes(w, 'down the iron steps to the coffin makers', back(LOW)); await says(w); }],
   ['gang', 300, async (w) => { if (!(await w.arrives(STOP))) return; await w.put([-150.4, 325.2, -145], 0, 2000); await w.until((q) => q.men, 60, SHARE); await w.gang(SHARE, [-150.4, 325.2, -134], 0, { men: 3, pays: false }); }],
   ['rails', 200, async (w) => { for (const [what, at, facing, low] of [['the terrace', [-79.4, 206.6, -178.4], 90, 206], ['the iron deck', [-79, 209.3, -187.1], 90, 206], ['the landing at 232', [-80.6, 232.6, -189.8], 90, 229], ['its open end', [-81, 232.6, -190.5], 180, 229], ['the ledge\'s head', [-123.4, 325.1, -183], 90, 322], ['its open end', [-123.6, 325.1, -189.6], 180, 322]]) { await w.put(at, facing * Math.PI / 180, 900); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(1800); await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(1200); const v = await w.is(); w.check(`${what}: whoever runs at the railing stays on this side`, v.y > low && Math.hypot(v.x - at[0], v.z - at[2]) < 9, w.text(v)); } }],
+  /* by the baked floors, which the arrow goes by too: from Coffin Row's stop to the gold street's, and down again */
+  ['floors', 600, async (w) => { if (!(await w.arrives(LONG_LIFE))) return; await w.wait(1500); await along(w, [['the arrow\'s way up to the gold street\'s stop', await spotOf(w, STOP)], ['and its way down to Coffin Row\'s stop', await spotOf(w, LONG_LIFE)]]); }],
 ];
