@@ -18,7 +18,7 @@ export const people: People = {
   stands: [
     ...corn, ...oiler, ...captain,
     // the two of the contract: she waits before a shutter that isn't hers any more, and he has the box with the old keys
-    one('waits', 6.9, 162.2, E, 'hip', { voice: 'bun' }), one('keys', -5, 192.4, E, 'fold', { voice: 'shop' }),
+    one('waits', 6.9, 172.2, E, 'hip', { voice: 'bun' }), one('keys', -5, 192.4, E, 'fold', { voice: 'shop' }),
     one('buys-corn', -3.2, 171.1, W, 'haggles', { role: 'customer', voice: 'skewer', hours: [9, 21] }), one('talks', 4.4, 179.2, W, 'chats', { voice: 'bun' }), one('listens', 3.4, 179, E, 'listen', { voice: 'tiles' }),
     one('sweeps', 6.4, 233.4, HOME, 'over', { voice: 'granny', hours: [5, 20] }), one('sea-1', 5.6, rail, SEA, 'rail', { voice: 'shop' }), one('sea-2', 6.5, rail, SEA - 20, 'point', { voice: 'porter', hours: [15, 23] }),
   ],

@@ -11,7 +11,7 @@ import { yardLamp } from '../station-road/along';
 import { drop } from '../station-road/drop';
 import { CORN, EAST, LAMPS, LINES, NORTH, PLAN, SOUTH, WEST, Y, guards } from './plan';
 
-const RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .7, grime: .6 }, STONE: Paint = { scan: 'concrete-stained', tint: [.95, .86, .74], wet: .5, grime: .8 }, WARM = [1, .62, .3] as const;
+const RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .7, grime: .6 }, WALK: Paint = { scan: 'paving-slabs', tint: [.84, .8, .74], wet: .4, grime: .55 }, STONE: Paint = { scan: 'concrete-stained', tint: [.95, .86, .74], wet: .5, grime: .8 }, WARM = [1, .62, .3] as const;
 /** the railing where the paving ends, from its left to its right end as one sees it from the street */
 export const edge = drop([[EAST, SOUTH, WEST, SOUTH]], [], [], Y);
 
@@ -25,10 +25,10 @@ function back({ walls: s, ...b }: Block, all: Block): void {
   lanterns(s, [p0, y + high - .1, z + .4], [p1, y + high - .1, z + .4], { seed: 37, count: 5 });
   for (const [x, sign] of [[-3.9, 'store'], [5.9, 'pharmacy']] as const) all.draw('board', [x, y + 2.75, z + .05], 0, { seed: Math.round(x) + 80, wide: 2.6, sign, open: false });
 }
-export const streetSolids = (): Solid[] => [...edge.solids(), ...LAMPS.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + 1.6, z, hx: .12, hy: 1.6, hz: .12 }))];
+export const streetSolids = (): Solid[] => [...edge.solids(), { tone: 'floor', x: (WEST + EAST) / 2, y: Y - .25, z: (245.95 + SOUTH) / 2, hx: (EAST - WEST) / 2, hy: .25, hz: (SOUTH - 245.95) / 2 }, ...LAMPS.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + 1.6, z, hx: .12, hy: 1.6, hz: .12 }))];
 export const shapes: Shapes = () => {
   const { look, solids, lamps, prints } = streetShapes(PLAN, (b) => {
-    back(b, b); edge.kerb(b.walls); /* (outside the railing the city's plain ground goes on for 4 m, and shows through the bars) */ b.walls.box([WEST - .6, Y - .5, SOUTH + .7], [EAST + .6, Y - .03, SOUTH + 4.05], STONE); for (const [x, z, turn] of LAMPS) b.walls.at([x, Y, z], turn, () => yardLamp(b.walls));
+    back(b, b); edge.kerb(b.walls); /* (the sea walk before the last houses, where the city has only plain ground) */ b.walls.box([WEST, Y - .5, 245.95], [EAST, Y, SOUTH], WALK, { skip: 'y' }); for (const [x, z, turn] of LAMPS) b.walls.at([x, Y, z], turn, () => yardLamp(b.walls));
     b.draw('stall', [CORN[0], Y, CORN[1]], CORN[2], { seed: 23, wide: CORN[3], out: .9 }); b.walls.lamp({ at: [CORN[0] - .3, Y + 2.3, CORN[1]], colour: WARM, power: 22, reach: 6, kind: 'lamp' });
     for (const [i, z] of LINES.entries()) lanterns(b.walls, [WEST + .1, Y + 5.2, z], [EAST - .1, Y + 5.4, z + 1.2], { seed: 60 + i, count: 7 });
   });

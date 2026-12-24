@@ -18,6 +18,7 @@ export const OVER = [-6, 8, 151.3, 157, 262] as const, PASSAGE = [-1.7, 3.7, 4.2
 const STONE: Paint = { scan: 'concrete-stained', tint: [.86, .8, .72], wet: .8, grime: .8 }, RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .5 }, KERB: Paint = { scan: 'paving-granite', tint: [.86, .8, .72], wet: .85, grime: .45 }, GOLD: Paint = { scan: 'plaster-pink', tint: [1.5, .95, .3], wet: .8, grime: .3 };
 const WARM = [1, .62, .3] as const, RAD = Math.PI / 180;
 /** the wall between the bridge to the west and the first house: from, to */ const WALL = [[-29, 151.7], [-35.4, 153]] as const;
+/** the gate in it: from, to (metres along it) and how high */ const GATE = [1.5, 5, 2.9] as const;
 /** the wall between the last house of the row and the slanted one: x0, x1, z0, z1 */ const NOOK = [17.1, 18.9, 155.1, 155.4] as const;
 
 /** the slanted house's end that looks at the tower's bridge, as one sees it: left, right */ const END = [[34.62, 155.22], [30.62, 148.29]] as const;
@@ -59,14 +60,19 @@ export function south(b: Block): void {
   for (const [x, sign] of [[-3.9, 'store'], [5.9, 'pharmacy']] as const) b.draw('board', [x, y + 2.75, z0 - .02], 180, { seed: Math.round(x) + 50, wide: 3, sign, open: true });
   // the wall that ends the terrace in the west
   const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az);
-  s.at([ax, y, az], Math.atan2(-(bz - az), bx - ax) / RAD, () => { s.box([0, -.4, -.2], [long, 3.4, .2], STONE, { skip: 'y' }); s.box([-.05, 3.4, -.32], [long + .05, 3.55, .32], RED); });
+  // with the gate to the terrace over the gorge (../lantern-terrace): red posts, a beam, its board and lanterns
+  s.at([ax, y, az], Math.atan2(-(bz - az), bx - ax) / RAD, () => {
+    const [g0, g1, up] = GATE; for (const [a, c] of [[0, g0], [g1, long]] as const) s.box([a, -.4, -.2], [c, 3.4, .2], STONE, { skip: 'y' }); s.box([g0, up, -.2], [g1, 3.4, .2], STONE, { skip: 'xX' }); s.box([-.05, 3.4, -.32], [long + .05, 3.55, .32], RED);
+    for (const x of [g0, g1]) s.box([x - .17, 0, -.3], [x + .17, up + .1, .3], RED, { bevel: .04 }); s.box([g0, up - .02, -.3], [g1, up + .16, .3], RED, { bevel: .03 }); s.box([g0, -.1, -.3], [g1, .1, .3], KERB, { skip: 'y', bevel: .03 });
+    lanterns(s, [g0 + .2, up - .05, -.36], [g1 - .2, up - .05, -.36], { seed: 97, count: 3 });
+  });
   // (the rock between the terrace, the wall and the bridge is the city's, and bare)
   s.quad([-28.9, y + .015, 151.75], [-31.5, y + .015, 146.9], [-35.8, y + .015, 150.2], [-35.4, y + .015, 153], { ...KERB, scan: 'paving-slabs' });
   // the wall is where the porters' notices hang: two boards under a lamp each, crates and green at its foot
-  s.at([ax, y, az], Math.atan2(-(bz - az), bx - ax) / RAD + 180, () => { for (const x of [-1.7, -4.7]) { s.tube([[x, 3.05, .2], [x, 3.12, .75]], .02, { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 }, 5); s.lamp({ at: [x, 2.85, .75], colour: WARM, power: 26, reach: 6, kind: 'lamp' }); } });
+  s.at([ax, y, az], Math.atan2(-(bz - az), bx - ax) / RAD + 180, () => { for (const x of [-.95, -5.75]) { s.tube([[x, 3.05, .2], [x, 3.12, .75]], .02, { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 }, 5); s.lamp({ at: [x, 2.85, .75], colour: WARM, power: 26, reach: 6, kind: 'lamp' }); } });
   { const turn = Math.atan2(-(bz - az), bx - ax) / RAD + 180, on = (d: number, up: number, out: number): V3 => { const k = d / long; return [ax + (bx - ax) * k - (bz - az) / long * -out, y + up, az + (bz - az) * k + (bx - ax) / long * out]; };
-    b.draw('board', on(1.7, 1.75, .22), turn, { seed: 61, wide: 2.2, high: 1.1, sign: 'tea', open: true }); b.draw('board', on(4.7, 1.75, .22), turn, { seed: 64, wide: 2.2, high: 1.1, sign: 'store', open: true });
-    b.draw('crates', on(3.2, 0, .8), turn, { seed: 7 }); b.draw('pot', on(.7, 0, .55), 20, { seed: 31, high: .8 }); b.draw('pot', on(5.9, 0, .5), 80, { seed: 34, high: .6 }); }
+    b.draw('board', on(5.75, 1.75, .22), turn, { seed: 64, wide: 1.5, high: 1, sign: 'store', open: true });
+    b.draw('crates', on(.75, 0, .75), turn, { seed: 7 }); b.draw('pot', on(5.9, 0, .5), 80, { seed: 34, high: .6 }); }
   // and one in the cleft beside the slanted house, through which he would get behind the row
   s.box([NOOK[0], y - .1, NOOK[2]], [NOOK[1], y + 3.4, NOOK[3]], STONE, { skip: 'y' }); s.box([NOOK[0], y + 3.4, NOOK[2] - .12], [NOOK[1], y + 3.55, NOOK[3] + .12], RED);
   // the slanted house's end towards the tower's bridge, and the ground before it up to the gate south
@@ -100,10 +106,10 @@ export function south(b: Block): void {
 export function southStops(): Solid[] {
   const [x0, x1, z0, z1, top] = OVER, [p0, p1, high] = PASSAGE, [hx0, hx1, hz0, hz1, htop] = HOUSES.south0!;
   const box = (a: number, c: number, lo: number, hi: number, e: number, f: number, yaw = 0): Solid => ({ tone: 'wall', x: (a + c) / 2, y: (lo + hi) / 2, z: (e + f) / 2, hx: (c - a) / 2, hy: (hi - lo) / 2, hz: (f - e) / 2, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
-  const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az), mid: V3 = [(ax + bx) / 2, 0, (az + bz) / 2], turn = Math.atan2(-(bz - az), bx - ax);
+  const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az), turn = Math.atan2(-(bz - az), bx - ax);
   return [
     /* (the strip outside the terrace in the east: it was drawn, and held nobody) */ { ...box(31.6, TERRACE[1], FLOOR - .4, FLOOR, TERRACE[2], 148.6), tone: 'floor' },
-    box(x0, p0, FLOOR, top, z0, z1), box(p1, x1, FLOOR, top, z0, z1), box(p0, p1, FLOOR + high, top, z0, z1), box(hx0, hx1, FLOOR, htop, hz0, hz1), /* (far higher than it is drawn: he would climb over it and fall) */ box(mid[0] - long / 2, mid[0] + long / 2, FLOOR, FLOOR + 12, mid[2] - .2, mid[2] + .2, turn),
+    box(x0, p0, FLOOR, top, z0, z1), box(p1, x1, FLOOR, top, z0, z1), box(p0, p1, FLOOR + high, top, z0, z1), box(hx0, hx1, FLOOR, htop, hz0, hz1), /* (far higher than it is drawn: he would climb over it and fall) */ ...([[0, GATE[0], 0], [GATE[0], GATE[1], GATE[2]], [GATE[1], long, 0]] as const).map(([a, c, up]) => { const k = (a + c) / 2 / long, x = ax + (bx - ax) * k, z = az + (bz - az) * k; return box(x - (c - a) / 2, x + (c - a) / 2, FLOOR + up, FLOOR + 12, z - .2, z + .2, turn); }),
     ...(shut() ? [box(BARRIER.at[0] - BARRIER.half, BARRIER.at[0] + BARRIER.half, FLOOR, FLOOR + 1.2, BARRIER.at[1] - .3, BARRIER.at[1] + .3, BARRIER.turn * RAD)] : []), ...[-1, 1].map((e) => box(DICE.at.x - .12, DICE.at.x + .12, FLOOR, FLOOR + 3.3, DICE.at.z + e * TENT - .12, DICE.at.z + e * TENT + .12)), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([u, e]) => box(CARD_TABLE.at.x + u! * TIN - .09, CARD_TABLE.at.x + u! * TIN + .09, FLOOR, FLOOR + 3, CARD_TABLE.at.z + e! * TIN - .09, CARD_TABLE.at.z + e! * TIN + .09)), box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(LEDGE.x - .07, LEDGE.x + .07, FLOOR, FLOOR + 1.1, LEDGE.z0, LEDGE.z1), box(32.05, LEDGE.x, FLOOR, FLOOR + 1.1, LEDGE.z0 - .07, LEDGE.z0 + .07),
   ];
 }

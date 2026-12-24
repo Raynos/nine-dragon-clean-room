@@ -10,11 +10,11 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 /** by the folder of the whole district; x east, y up, z south, in the city's metres */
 export const TERRITORY: Readonly<Record<string, readonly Box[]>> = {
   // round the start, 210 to 320 m
-  'dragon-gate': [box(-100, 34, 236, 310, 68, 165), box(-100, 66, 236, 310, 165, 250)],
+  'dragon-gate': [box(-100, 34, 236, 310, 68, 165), box(-100, 66, 236, 310, 165, 250), /* the way to its south-east, past the tower's foot */ box(34, 46, 236, 310, 146, 165)],
   'west-market': [box(-250, -100, 236, 320, 90, 250), box(-250, -204, 236, 320, 20, 90)],
   'kitchen-line': [box(-204, -100, 215, 320, -60, 90), box(-250, -204, 236, 320, -60, 20)],
   'station-road': [box(100, 250, 248, 320, -130, 88), box(166, 250, 236, 320, 88, 250), box(66, 166, 236, 264, 165, 196)],
-  'new-tower': [box(34, 166, 236, 370, 88, 165)],
+  'new-tower': [box(46, 166, 236, 370, 88, 165), box(34, 46, 236, 370, 88, 146)],
   // the halls under the square, storey under storey, and the open square north of them
   'night-market': [box(-46, 60, 82, 236, 82, 151), box(-50, 60, 226, 300, 56, 68), box(-50, 60, 226, 236, 68, 82), box(-46, 60, 100, 176, 68, 82)],
   // below it

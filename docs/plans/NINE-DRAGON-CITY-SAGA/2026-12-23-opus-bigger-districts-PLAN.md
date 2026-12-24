@@ -1,7 +1,7 @@
 # Nine Dragon: bigger districts, more ways
 
-> **State:** open, 2026-12-23, 20:00. The ground of all 24 districts is fixed in
-> `src/districts/ground.ts` and has its test. The first street is being opened.
+> **State:** open, 2026-12-23, 21:10. The ground of all 24 districts is fixed in
+> `src/districts/ground.ts` and has its test. South of the square five ways lie open.
 > Part of [the open zone](2026-12-22-opus-open-zone-PLAN.md).
 
 The owner, 23 December: the Night Market is tiny and feels claustrophobic; far more content
@@ -66,9 +66,8 @@ table "stands" means that the floor is there and has to be dressed.
 
 | Row | Between                         | How                       | Today    |
 |-----|---------------------------------|---------------------------|----------|
-| W1  | Dragon Gate, Station Road       | street at 250 m, 32 m     | stands   |
-| W2  | Dragon Gate, West Market, New   | the five southern lanes   | stands   |
-|     | Tower                           |                           |          |
+| W1  | Dragon Gate, Station Road       | two walks round the tower | open     |
+| W2  | Dragon Gate, New Tower          | the five southern lanes   | open     |
 | W3  | Night Market, New Tower         | stair, 226 to 247 m       | to build |
 | W4  | Night Market, Foundry           | gallery and lift, 211 m   | to build |
 | W5  | Riverside, Drowned Market       | the low road, 112 m       | stands   |
@@ -124,8 +123,8 @@ Above and below the start stay equal: the work of step 4 is taken in turns from 
 | Row | Work | State | Evidence or next check |
 | --- | --- | --- | --- |
 | G1 | The ground of all 24, no overlap | Done | `tests/zone/territory.test.ts` |
-| G2 | Open the street of shut stalls | Open | Its walk by keys |
-| G3 | Dress the four lanes beside it, with W1 and W2 | Open | Not begun |
+| G2 | Open the street of shut stalls | Done | Its walk by keys, on GitHub |
+| G3 | Dress the four lanes beside it, with W1 and W2 | Open | Built and open; walks by keys next |
 | G4 | Night Market: halls below, north square | Open | Its builder has begun |
 | G5 | The four dead ends | Open | Not begun |
 | G6 | Temple Street, Red Door and Hum Street at size | Open | Not begun |

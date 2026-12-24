@@ -34,8 +34,8 @@ export const card: Card = {
   ways: [
     { at: { x: 1, y: FLOOR, z: 151.9 }, facing: 0, wide: 5.4, high: 4.2, to: 'shutter-street' }, { at: { x: -33.3, y: FLOOR, z: 149.8 }, facing: -125.7 * RAD, wide: 8, high: 4, /* from the barrier he could jump onto the shutter and over it */ over: 8, to: 'west-market' },
     { at: { x: 34.6, y: FLOOR, z: 152.4 }, facing: 2.116, wide: 8, high: 5, to: 'new-tower' },
-    // south of the bridge to the tower one walked out into the bare city
-    { at: { x: 35.2, y: FLOOR, z: 156.2 }, facing: 0, wide: 6, high: 4.2, over: 8, to: 'south' },
+    { at: { x: -32.2, y: FLOOR, z: 152.4 }, facing: -.2, wide: 3.3, high: 2.9, to: 'lantern-terrace' },
+    { at: { x: 35.2, y: FLOOR, z: 156.2 }, facing: 0, wide: 6, high: 4.2, over: 8, to: 'radio-lane' },
   ],
   // all that the city itself draws on the deck: its plain houses with the shelves, kiosks and lamps painted before them, the temple, the stair's rails
   covers: [{ min: { x: DECK[0] - 3, y: FLOOR - .03, z: DECK[2] - .4 }, max: { x: DECK[1] + 3, y: FLOOR + 34, z: DECK[3] + .6 } },

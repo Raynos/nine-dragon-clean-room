@@ -1,0 +1,15 @@
+// The look of a part that is made out of a list (quarter.ts): what the worker drew, the rail at the drop, and the benches and porters' things in one draw.
+import { openWestMarket, type WestMarketName } from '../look/catalogue/west-market';
+import { Green } from '../look/green/green';
+import { streetThings } from '../look/street/look';
+import type { Asked, Looks } from '../zone/city/district';
+import { shapesOf } from '../zone/city/shapes';
+import type { Ground } from '../zone/grounds';
+import type { Quarter } from './quarter';
+import type { Drop } from './station-road/drop';
+
+export const lookOf = (id: string, { plan, y, benches, things }: Quarter, edge: Drop, zone: Ground) => async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
+  const [{ prints, ...drawn }, rail, market] = await Promise.all([shapesOf(id, { phone }), edge.railing(), openWestMarket()]), g = new Green(), put = (name: WestMarketName, x: number, z: number, turn: number): void => g.at([x, y + .012, z], turn, () => market.put(g, name));
+  for (const [x, z, turn] of benches) put('market-bench', x, z, turn + 180); for (const t of things) put(...t);
+  return { ...drawn, things: [...streetThings(plan, prints), ...rail.things, market.mesh(g)], zone, draw: (_, eye) => { rail.draw(eye); } };
+};
