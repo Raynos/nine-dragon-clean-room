@@ -20,5 +20,6 @@ export const zone: Ground = {
   jobs: [
     { id: TIMBER, name: 'That was to be a boat', text: 'Beat the men who take the timber', of: 3, counts: (f) => f.den === TIMBER, at: M },
     workOf('boat-yards.tar', 'Before it goes hard', 'Bring the tar to the shipwright', { kind: 'bring', take: { at: by('tar'), word: 'Take the tar' }, give: { at: by('builder'), word: 'Give her the tar' }, to: 'She is at the hull' }),
+    workOf('boat-yards.supper', 'He can\'t come down', 'Bring fish to the crane hand', { kind: 'bring', take: { /* (before her counter) */ at: { ...by('fish-1'), z: by('fish-1').z + 2.4 }, word: 'Take the fish' }, give: { at: by('crane-hand'), word: 'Give him the fish' }, to: 'He is at the foot of the crane' }),
   ],
 };
