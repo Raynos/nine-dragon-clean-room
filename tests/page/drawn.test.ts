@@ -30,6 +30,12 @@ it('a roof plate too low for him stops him, one he fits under does not, and an a
   expect((await walk(drawnOf(file([arch])).solids, 0, -1)).z).toBeLessThan(-5); expect((await walk(drawnOf(file([[...arch.slice(0, 9), 1]])).solids, 0, -1)).z).toBeGreaterThan(-3);
 });
 
+it('leaves out the arms that have no bodies, and gives a table of four bare legs its top, on which he stands and goes on', async () => {
+  const leg = (x: number, z: number): number[] => [x, 60, z, x, 60.69, z, .04, 1, 3], arm = [0, 61.4, -2, .3, 61, -2.3, .09, 63, 0], { solids } = drawnOf(file([], [leg(-.24, -1.3), leg(.24, -1.3), leg(-.24, -.7), leg(.24, -.7), arm]));
+  expect(solids.length).toBe(5); const [top] = solids; expect([top!.x, top!.z].map((n) => +n.toFixed(2))).toEqual([0, -1]); expect(top!.hx).toBeCloseTo(.29); expect(top!.hz).toBeCloseTo(.35);
+  const p = await Physics.create(); p.addCell(cellOf(0, 60, 0), { boxes: [DECK, FLOOR, ...solids] }); p.refreshQueries(); const b = new Bot(new Place(p), { x: .05, y: 61.4, z: -1.05 }); b.run(.6); expect(b.hero.pos.y).toBeGreaterThan(60.65); b.stick(1, 0); b.run(2); expect(b.hero.pos.x).toBeGreaterThan(2); p.world.free();
+});
+
 it('is only near by, belongs to no building, and leaves out what is only seen', () => {
   const { solids, bad } = drawnOf(file([[0, 60, 0, 1, 1, 1, 0, 0, 0, 1], [0, 60, 0, 1, 1, 1, 0, 0, 0, 0], [0, 60, 0, 3, 3, 1, 0, 0, 0, 2, 0.9, 1, 0.9]]));
   expect(bad).toBe(0); expect(solids.length).toBeGreaterThan(5); expect(solids.every((s) => s.near === true && s.of === undefined && s.piece === undefined)).toBe(true);

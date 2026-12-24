@@ -24,6 +24,19 @@ export function stallPosts(file: DrawnFile): Solid[] {
   });
   return out;
 }
+type Bar = readonly number[];
+/** The file has the arms of the people who once were painted at every stall and table, and no bodies to them: 11,700 pairs of sticks in the air, each of which stopped him */
+const isArm = ([, y0, , , y1, , thick, , surface]: Bar): boolean => thick === .09 && surface === 0 && y1! < y0!;
+const isLeg = (b: Bar | undefined): boolean => !!b && b[6] === .04 && b[8] === 3 && b[0] === b[3] && b[2] === b[5] && b[4]! - b[1]! > .6 && b[4]! - b[1]! < .8;
+/** Its small tables are four thin legs without a top. Whoever came down between them stood on their ends and was held for good: each gets its top */
+export function tableTops({ bars, tints }: DrawnFile): Solid[] {
+  const out: Solid[] = []; for (let i = 0; i + 3 < bars.length; i++) {
+    const four = bars.slice(i, i + 4), a = four[0]!, b = four[1]!, c = four[2]!; if (!isLeg(a) || !four.every((l) => isLeg(l) && l[4] === a[4] && Math.hypot(l[0]! - a[0]!, l[2]! - a[2]!) < 1.2)) continue; i += 3;
+    const mean = (k: number): number => four.reduce((n, l) => n + l[k]!, 0) / 4, wide = Math.hypot(b[0]! - a[0]!, b[2]! - a[2]!), deep = Math.hypot(c[0]! - a[0]!, c[2]! - a[2]!), half = Math.atan2(-(b[2]! - a[2]!), b[0]! - a[0]!) / 2; if (!inside(mean(0), a[4]!, mean(2))) continue;
+    out.push({ x: mean(0), y: a[4]! + .02, z: mean(2), hx: wide / 2 + .05, hy: .025, hz: deep / 2 + .05, tone: 'wall', near: true, ...(tints ? { paint: paintOf(11, a[7]!) } : {}), rot: { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) } });
+  }
+  return out;
+}
 /** The parts as solids for the cells, near him only (`near`: the far picture leaves them out), and how many could not be read. `bars`: with the round and leaning ones */
 export function drawnOf(file: DrawnFile, bars = true): { solids: Solid[]; bad: number } {
   const has = [file.rows.length, file.bars.length], says = [file.counts.rows, file.counts.bars]; if (has.join() !== says.join()) throw new Error(`the painted parts' file says ${says.join(' and ')}, and holds ${has.join(' and ')}`);
@@ -34,7 +47,8 @@ export function drawnOf(file: DrawnFile, bars = true): { solids: Solid[]; bad: n
     if (solid === 2) for (const { of: _, piece: __, ...s } of solidsOf({ id: '', kind: '', g: '', dist: 0, shape: 'arch', c: [x, y, z], size: [l, h, w], yaw, arch: [half, straight, rise] }, 0)) solids.push({ ...s, ...floor, near: true });
     else solids.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, tone: h < 0.6 && Math.min(l, w) > 0.6 ? 'floor' : 'wall', near: true, ...floor, ...(Math.abs(Math.sin(a)) > 1e-6 ? { rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } } : {}) });
   }
-  if (bars) for (const [x0, y0, z0, x1, y1, z1, thick, tint, surface] of file.bars) {
+  if (bars) solids.push(...tableTops(file)); if (bars) for (const bar of file.bars) {
+    if (isArm(bar)) continue; const [x0, y0, z0, x1, y1, z1, thick, tint, surface] = bar as [number, number, number, number, number, number, number, number, number];
     const d = [x1 - x0, y1 - y0, z1 - z0], flat = Math.hypot(d[0], d[2]), long = Math.hypot(flat, d[1]); if (!(long > 0) || !(thick > 0) || !inside(x0, y0, z0) || !inside(x1, y1, z1)) { bad++; continue; }
     const y = flat > 1e-3 ? Math.atan2(-d[2], d[0]) / 2 : 0, t = Math.atan2(d[1], flat) / 2;
     solids.push({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: long / 2, hy: thick / 2, hz: thick / 2, tone: 'wall', near: true, ...(surfaceFloor(surface) === 'metal' ? { floor: 'metal' as const } : {}), ...(file.tints ? { paint: paintOf(surface, tint) } : {}), rot: { x: Math.sin(y) * Math.sin(t), y: Math.sin(y) * Math.cos(t), z: Math.cos(y) * Math.sin(t), w: Math.cos(y) * Math.cos(t) } });
