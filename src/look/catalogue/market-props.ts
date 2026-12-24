@@ -16,8 +16,8 @@ export const STANDS: readonly Stood[] = [
   // dumplings and noodles before the shop in the east, with something to sit on
   { name: 'dumpling-stall', at: [11.35, 0, 6.25], turn: 180 }, { name: 'steamer', at: [11.93, .92, 6.3], turn: 160, small: true }, { name: 'noodle-cart', at: [9.35, 0, 6.32], turn: 180, near: 2 }, { name: 'soup-boiler', at: [8.75, 1, 6.34], turn: 170, small: true },
   { name: 'stool', at: [10.9, 0, 5.1], turn: 20, small: true }, { name: 'stool', at: [11.75, 0, 5.25], turn: -35, paint: 'blue', small: true }, { name: 'stool', at: [9.75, 0, 4.95], turn: 60, paint: 'green', small: true }, { name: 'folding-chair', at: [12.75, 0, 4.7], turn: 215, small: true },
-  // tea at the mouth of the passage between the shops
-  { name: 'tea-cart', at: [5.62, 0, 7.75], turn: 188, paint: 'cream' }, { name: 'folding-chair', at: [5.1, 0, 6.35], turn: 20, small: true },
+  // tea in the passage between the shops, against the wall behind the tank: where it stood, .44 m were left between the two, and nobody got to Mrs Fong's table in mission 19
+  { name: 'tea-cart', at: [3.3, 0, 8.35], turn: 92, paint: 'cream' }, { name: 'folding-chair', at: [5.95, 0, 7.4], turn: 280, small: true },
   // the north side: a telephone on the pillar, and what stands behind and between the tables
   { name: 'payphone', at: [4.5, 1.02, -4.36], turn: 0, small: true }, { name: 'bin', at: [-4.42, 0, -2.35], turn: 60 }, { name: 'steamer-shelf', at: [10.63, 0, -4.35], turn: 8 }, { name: 'carrots', at: [4.42, 0, -3.1], turn: 12, small: true }, { name: 'pears', at: [7.8, 0, -3.35], turn: -15, small: true }, { name: 'sugar-fruit', at: [-1.85, 0, -3.4], turn: 10, small: true },
 ];
