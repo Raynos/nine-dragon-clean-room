@@ -41,6 +41,8 @@ export const BEDS: Readonly<Record<string, Readonly<Record<string, Bed>>>> = {
   m10: { hall: at({ behind: 0.3, below: 0.24, hum: 0.14 }), foundry: at({ behind: 0.34, below: 0.18, hum: 0.12 }), gate: at({ pumps: 0.45, below: 0.28, wind: 0.14 }), lip: at({ below: 0.24, wind: 0.12 }, 1) },
   // (the band is its own instrument: waltz.ts. In the cloud nothing but wind; in the hall two hundred people who speak low; the gardens before the first shears; and the dark under them)
   m17: { ledge: at({ wind: 0.5, below: 0.14, wet: 0.2 }), ballroom: at({ inside: 0.3, below: 0.08 }), garden: at({ wind: 0.2, town: 0.32, below: 0.06 }), cells: at({ drips: 0.42, below: 0.22 }) },
+  // (Engine 3 stands still: the lower city is quieter than on any other day. Only her six streets hum. The hall is all pipes; and when the market's lamps go, its noise goes with them)
+  m19: { door: at({ town: 0.42, wind: 0.2, drips: 0.15, below: 0.1 }), gate: at({ market: 0.45, hum: 0.3, drips: 0.2, below: 0.14 }), market: at({ hum: 0.18, market: 0.7, hush: 0.4, below: 0.12 }), hall: at({ pumps: 0.42, drips: 0.25, below: 0.26 }, 1), 'lights-out': at({ hush: 0.35, market: 0.2, below: 0.12 }, 12) },
   // (a city that switches itself off: each time he is a flight further up less of it is heard, and after the last lamp there is only the wind on the wet roof)
   m20: {
     street: at({ town: 0.55, hum: 0.16, wind: 0.12, below: 0.1 }), click: at({ town: 0.35, hum: 0.08, wind: 0.14, below: 0.1 }, 6), stairs: at({ drips: 0.35, wind: 0.2, town: 0.35, below: 0.1 }), 'stairs-two': at({ drips: 0.35, wind: 0.24, town: 0.18, below: 0.1 }, 8), students: at({ drips: 0.35, wind: 0.26, town: 0.08, below: 0.1 }, 8),
