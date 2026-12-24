@@ -8,7 +8,8 @@ const M = mission({ id: 'm15', hands: HANDS, begins: {
   'beaten in the dining room': ['out', 'dining-room', DOOR], 'dining-room to kitchen': ['out', 'dining-room', DOOR], 'kitchen to ledge': ['out', 'kitchen', DOOR], 'ledge to count': ['out', 'ledge', DOOR], 'count to end': ['out', 'count', DOOR],
 } }), { plays } = M;
 /** (between its three stretches he goes over the city as he likes, 970 m and 400 m: the ways are walks of their own, and here he is put to the next one's beginning) */
-const there = (at, [name, secs, does]) => [name, secs + 20, async (w) => { const v = await w.is(); if (Math.hypot(v.x - at[0], v.y - at[1], v.z - at[2]) > 12) { w.say('   he is put where the next stretch begins'); await w.put(at, 0, 9000); } await does(w); }];
+const there = (at, [name, secs, does]) => [name, secs + 20, async (w) => { const v = await w.is(); if (Math.hypot(v.x - at[0], v.y - at[1], v.z - at[2]) > 12) { w.say('   he is put where the next stretch begins'); await w.put(at, 0, 9000); for (let i = 0; i < 12 && !(await amid(w)); i++) { await w.p.keyboard.press('KeyE'); await w.wait(2000); } w.check('it goes on at his key', await amid(w)); } await does(w); }];
+const amid = (w) => w.p.evaluate(() => !!window.one.playing && !!window.one.visit.file.mine.live.get('beat')?.at['m15 amid']);
 export const save = 'night-market', url = M.page, brings = [HANDS];
 export default M.parts([
   M.opens(), plays('square', 'path', 120), there(PATH, plays('path', 'sze', 120)), M.beaten('beaten by Old Sze', 150), M.again('on the path again', 150), plays('sze', 'rope', 260), plays('rope', 'under', 120), plays('under', 'anchor', 120), plays('anchor', 'supper', 160),
