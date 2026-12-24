@@ -22,7 +22,7 @@ export const groups = (member: number, filter: number) => ((member << 16) | filt
 export type Floor = 'stone' | 'wood' | 'metal' | 'tile' | 'wet' | 'dirt';
 export interface Quat { x: number; y: number; z: number; w: number }
 /** a solid box: its middle, its half sizes, and any turn (none: upright) */
-export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; floor?: Floor; /** not a wall but what stands unseen over a rail at a deadly drop: he on foot is held by it, and nobody and nothing else: no rope, no umbrella, no lens, no shot. On which side of its own z the drop is; from there he comes through */ edge?: 1 | -1; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
+export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; floor?: Floor; /** not a wall but what stands unseen over a rail at a deadly drop: he on foot is held by it, and nobody and nothing else: no rope, no umbrella, no lens, no shot. On which side of its own z the drop is; from there he comes through */ edge?: 1 | -1; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** drawn from afar, and in nobody's way: a district hides it and draws nothing there */ hollow?: true; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
 /** solid triangles, wound counter-clockwise seen from outside */
 export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number>; floor?: Floor }
 export interface Veil extends BoxCol { fixed?: boolean }
@@ -82,6 +82,7 @@ export class Physics {
 
   private addBoxes(body: RAPIER.RigidBody, boxes: readonly Veil[], g: number) { for (const b of boxes) this.addBox(body, b, g); }
   private addBox(body: RAPIER.RigidBody, b: Veil, g: number) {
+    if (b.hollow) return;
     // (a hull with no body to it comes back as null: then the box it fits in)
     const d = ((b.hull && RAPIER.ColliderDesc.convexHull(new Float32Array(b.hull))) ?? RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz))).setTranslation(b.x, b.y, b.z)
       .setCollisionGroups(b.edge ? groups(G_EDGE, 0xffff) : g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);

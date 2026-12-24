@@ -18,6 +18,7 @@ import { waterSheet } from '../../page/water';
 import { TIERS } from '../../render/tier';
 import { Ways } from '../../ways/bundle';
 import { begins, CARDS, away, laters, settle } from './district';
+import { hollows } from './bodies';
 import { Shower } from './shower';
 import { Dress } from './dress';
 import { Contact } from '../../yard/contact';
@@ -48,7 +49,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const screen = host.screen as unknown as Screen, { renderer, camera } = screen, tier = TIERS[host.told.phone ? 'phone' : 'desktop']; let t = performance.now(); const took = (what: string): void => { const n = performance.now(); TOOK[what] = Math.round(n - t); t = n; };
   /** over in the city, though not in the save (`anew`) */ const over = new Set<string>(), done = (id: string): boolean => over.has(id) || (host.told.done?.(id) ?? false);
   /* (first the cards: the marks are made anew by it) */ settle(done); const { marks, mark } = marksFor(at, firstAt(at, host.told)), from = marks[mark]!.at; begins(from, { phone: host.told.phone, done }); void heroParts(); sheetsAhead();
-  const floors = waysOf(now.city), land = landOf(now.city), rails = edgesOf(now.city), { file, built } = await takes(); took('file'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
+  const floors = waysOf(now.city), land = landOf(now.city), rails = edgesOf(now.city), { file, built } = await takes(); took('file'); hollows(built.geo.solids); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
   const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
   if (clock > 8 && clock < 16) day.now = 'noon';

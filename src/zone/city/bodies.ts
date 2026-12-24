@@ -12,8 +12,10 @@ export async function bodiesOf(id: string): Promise<Solid[]> {
   return (await get()).map(bodyOf);
 }
 
-/** And the other way round: the city's own pieces that a district hides, and draws nothing where they stand. They are not there at all (undress.ts), or he runs into nothing. Their middles, by the same
- *  tool, unseen/<city>/<id>.json: whoever changes what a district draws there runs it again */
-const GONE = import.meta.glob<readonly (readonly [number, number, number])[]>('./unseen/*/*.json', { eager: true, import: 'default' }), key = (x: number, y: number, z: number): string => `${Math.round(x * 100)},${Math.round(y * 100)},${Math.round(z * 100)}`;
+/** And the other way round: the city's own pieces that a district hides, and draws nothing where they stand. From afar they are seen, and near by they are in nobody's way, or he runs into nothing.
+ *  Their middles, by the same tool, unseen/<city>/<id>.json: whoever changes what a district draws there runs it again */
+const GONE = import.meta.glob<readonly (readonly [number, number, number])[]>('./unseen/*/*.json', { eager: true, import: 'default' }), key = (...p: number[]): string => p.map((v) => +v.toFixed(2) || 0).join();
 const gone = new Set(Object.entries(GONE).flatMap(([f, list]) => (f.includes(`/${now.city}/`) ? list.map((p) => key(...p)) : [])));
-export const isUnseen = (x: number, y: number, z: number): boolean => gone.size > 0 && gone.has(key(x, y, z));
+export const isUnseen = ({ x, y, z }: { x: number; y: number; z: number }): boolean => gone.has(key(x, y, z));
+/** the city's solid pieces, with those that nobody sees marked */
+export function hollows(solids: Solid[]): Solid[] { for (const b of solids) if (isUnseen(b)) b.hollow = true; return solids; }
