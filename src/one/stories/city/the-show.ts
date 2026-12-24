@@ -81,11 +81,13 @@ function frame(s: Shape): void { const { x, y, z } = DOOR.screen, IRON = { scan:
     s.box([-0.72, 0, 0.005], [0.72, 2.02, 0.03], { scan: 'plain', tint: [0.012, 0.011, 0.01] }); s.box([-0.6, 0.02, 0.03], [-0.42, 1.9, 0.034], { scan: 'plain', tint: [1, 0.6, 0.28], glow: 0.55 }); for (const [a, b, c, d] of [[-0.82, 0, -0.72, 2.12], [0.72, 0, 0.82, 2.12], [-0.82, 2.02, 0.82, 2.12]] as const) s.box([a, b, 0], [c, d, 0.12], IRON, { bevel: 0.01 });
     for (let i = 0; i < 9; i++) s.tube([[-0.36 + i * 0.13, 0.03, 0.07], [-0.36 + i * 0.13, 1.98, 0.07]], 0.014, IRON, 6); for (const h of [0.35, 1.05, 1.75]) s.box([-0.38, h, 0.055], [0.7, h + 0.05, 0.085], IRON);
   }); }
+/** the open leaves are solid too, as they are drawn in `furnishes`: the lens went through one into the hall, and upright nothing but its boards was to be seen */
+const LEAVES = [-1, 1].map((a) => { const hx = (DOORWAY.half - 0.03) / 2, turn = (-a * 84 * Math.PI) / 180; return { x: a * (2 * hx - hx * Math.cos(turn)), y: DOORWAY.high / 2, z: -0.06 - hx * Math.abs(Math.sin(turn)), hx, turn }; });
 /** what of it is there now: by day the roof's, in the evening the door's */
 function shows(t: Tools, it: Here, what: 'roof' | 'door' | null): void {
   const { things } = it, { phys } = t.o.fight, was = things.door[0]?.visible ? 'door' : things.roof[0]?.visible ? 'roof' : null; if (was === what || !things.roof.length) return; for (const o of things.roof) o.visible = what === 'roof'; for (const o of things.door) o.visible = what === 'door';
   if (things.solid) phys.removeBody(things.solid); const { rack } = DOOR, turn = (y: number): { x: number; y: number; z: number; w: number } => ({ x: 0, y: Math.sin(y / 2), z: 0, w: Math.cos(y / 2) });
-  things.solid = what === 'roof' ? phys.addStatic([...boardSolids(), { ...TABLE.to(0, TOP.high / 2, 0), hx: TOP.x, hy: TOP.high / 2, hz: TOP.z, rot: turn(TABLE.out) }]) : what === 'door' ? phys.addStatic([{ ...RED_DOOR.to(rack.x, LOW + 0.8, rack.z), hx: 1.5, hy: 0.8, hz: 0.2, rot: turn(RED_DOOR.out) }]) : null; if (what === 'door') red.hangs(it.door.game, true);
+  things.solid = what === 'roof' ? phys.addStatic([...boardSolids(), { ...TABLE.to(0, TOP.high / 2, 0), hx: TOP.x, hy: TOP.high / 2, hz: TOP.z, rot: turn(TABLE.out) }]) : what === 'door' ? phys.addStatic([{ ...RED_DOOR.to(rack.x, LOW + 0.8, rack.z), hx: 1.5, hy: 0.8, hz: 0.2, rot: turn(RED_DOOR.out) }, ...LEAVES.map((l) => ({ ...RED_DOOR.to(l.x, l.y, l.z), hx: l.hx, hy: l.y, hz: 0.04, rot: turn(RED_DOOR.out + l.turn) }))]) : null; if (what === 'door') red.hangs(it.door.game, true);
 }
 /** the things and the two rooms, made while he is still on his way there */
 const makes = (t: Tools, it: Here): Promise<void> => (it.made ??= (async () => { await furnishes(t, it); await t.props.readies(); })().catch((e: unknown) => { console.warn('not made beforehand:', e); }));
