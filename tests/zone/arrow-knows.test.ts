@@ -117,3 +117,9 @@ it('a goal close by on his own floor it shows itself, if nothing stands between 
   const from = { x: -72.7, y: 65, z: 76.8 }, goal = { x: -73.6, y: 65, z: 73.7 }, shows = async (wall: boolean, floor: boolean): Promise<number> => { for (const id of nav.loaded) nav.drop(id); const hero = { pos: from, grounded: true }, mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]); const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); const phys = { cast: (_x: number, _y: number, _z: number, _dx: number, dy: number) => (dy ? floor : wall) || null }, run = (await part.begin({ game: { hero }, mmo, fight: { nav, phys }, visit: { quests: { done: () => true } } } as never))!; for (let i = 0; i < 4; i++) run.tick!(0.25); return mmo.roads[0]!.long; };
   expect(await shows(false, true)).toBeCloseTo(gap(from, goal), 5); expect(await shows(true, true)).toBeGreaterThan(20); expect(await shows(false, false)).toBeGreaterThan(20);
 }, 60_000);
+it('where nothing leads to it at all it points at the nearest floor he can get to, not at the thing over his head', async () => {
+  // (the nest on the tea terraces: a hook leads up there, and no floor)
+  const from = spot('tea-terraces', 'stop'), goal = spot('tea-terraces', 'nest'), r = await runs(from, goal, 12); expect(all.nearest(goal, 2)).toBeTruthy(); expect(gap(r.at, goal), JSON.stringify([r, from, goal])).toBeGreaterThan(1); expect(all.nearest(r.at, 1)).toBeTruthy(); expect(gap(r.pos, goal)).toBeLessThan(gap(from, goal));
+  // (and a goal in the air, with no floor under it: then at itself, and nothing breaks)
+  const air = { x: from.x + 14, y: from.y + 30, z: from.z + 4 }; expect(all.nearest(air, 4)).toBeNull(); expect((await runs(from, air, 4)).at).toEqual(air);
+}, 60_000);

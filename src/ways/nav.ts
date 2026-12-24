@@ -32,7 +32,7 @@ export class TileNav implements Nav {
   private readonly side = new Int32Array(8);
   private readonly now = new Search(this, 0);
   private readonly slow = new Search(this, 1);
-  private readonly queue: { a: Vec; b: Vec; done: (way: Found) => void; walks: boolean; most: number }[] = [];
+  private readonly queue: { a: Vec; b: Vec; done: (way: Found, /** no way: the floor it got to that lies nearest to where he wants to go */ near?: Vec) => void; walks: boolean; most: number }[] = [];
   /** counts whatever changes the ground: a search that goes on over frames begins again */
   changes = 0;
   readonly trips = new Trips();
@@ -132,7 +132,7 @@ export class TileNav implements Nav {
   /** At once. `most`: floors looked at before it gives up, so that a wish can never hold a frame. For the long way, `ask` */
   path(a: Vec, b: Vec, most = 20_000): Found { this.now.begin(a, b, most); return this.now.step(Infinity) as Found; }
   /** The same, but a few floors a tick, one asking after another. `done` is called from work() */
-  ask(a: Vec, b: Vec, done: (way: Found) => void, /** on his feet all the way: never down off an edge */ walks = false, /** floors looked at before it gives up: it holds up whoever asks after it */ most = Infinity): void { this.queue.push({ a: { ...a }, b: { ...b }, done, walks, most }); }
+  ask(a: Vec, b: Vec, done: (way: Found, /** no way: the floor it got to that lies nearest to where he wants to go */ near?: Vec) => void, /** on his feet all the way: never down off an edge */ walks = false, /** floors looked at before it gives up: it holds up whoever asks after it */ most = Infinity): void { this.queue.push({ a: { ...a }, b: { ...b }, done, walks, most }); }
   get waiting(): number { return this.queue.length; }
   private asked = -1;
   /** once a tick: 300 floors take about 0.5 ms (measured on a fast Mac while others worked) */
@@ -140,7 +140,7 @@ export class TileNav implements Nav {
     const q = this.queue[0]; if (!q) return;
     if (this.asked !== this.changes) { this.slow.begin(q.a, q.b, q.most, q.walks); this.asked = this.changes; }
     const way = this.slow.step(floors); if (way === undefined) return;
-    this.queue.shift(); this.asked = -1; q.done(way);
+    this.queue.shift(); this.asked = -1; q.done(way, way ? undefined : this.slow.nearest);
   }
   /** (about 0.2 ms with 400 gates) A trip as far as anywhere: legs over gates and rides. Walk to each leg's `at` with path(), whose tiles are in by the time he is near.
    *  `toKey`: the piece the goal is on, for a goal whose tile is not in. */
@@ -174,18 +174,20 @@ export class TileNav implements Nav {
 class Search {
   looked = 0;
   private readonly heap = new FloorHeap();
-  private run = 0; private s = -1; private e = -1; private most = 0; private walks = false; /** it goes from the goal to him */ private turned = false; /** if the first look round him isn't enough, it begins from the other end, and may look at so many */ private then = 0;
+  private run = 0; private s = -1; private e = -1; private most = 0; private walks = false; /** it goes from the goal to him */ private turned = false; /** if the first look round him isn't enough, it begins from the other end, and may look at so many */ private then = 0; /** the floor nearest to the goal of all it looked at */ private best = -1; private off = Infinity;
   private gx = 0; private gy = 0; private gz = 0;
   constructor(private readonly nav: TileNav, private readonly lane: 0 | 1) {}
   begin(a: Vec, b: Vec, most: number, walks = false): void {
-    const { nav, heap } = this; this.looked = 0; this.walks = walks; this.most = most; heap.size = 0; this.run++;
+    const { nav, heap } = this; this.looked = 0; /* (or it named a floor of the last search, in a tile that is gone) */ this.best = -1; this.turned = false; this.walks = walks; this.most = most; heap.size = 0; this.run++;
     this.s = nav.nearestId(a, 2.5); this.e = nav.nearestId(b, 2.5); if (this.s < 0 || this.e < 0) return;
     // (on foot a way is the same both ways, and from the higher end it is found sooner: from the foot of a long stair all the ground at the river was looked over first, till the arrow's search gave
     // up. But first a little round him: on a ledge from where nothing leads on, that is all there is, and the answer comes at once)
     this.turned = false; this.then = 0; if (walks && most > ROUND && nav.high(this.s) < nav.high(this.e)) { this.then = most; this.most = ROUND; }
     this.sets();
   }
+  /** (asked from the goal's end it says nothing about him) */ get nearest(): Vec | undefined { return this.turned || this.best < 0 ? undefined : this.nav.point(this.best); }
   private sets(): void {
+    this.best = -1; this.off = Infinity;
     const { nav } = this;
     const g = nav.point(this.e); this.gx = g.x; this.gy = g.y; this.gz = g.z;
     this.reach(this.s, -1, 0, 0);
@@ -198,6 +200,7 @@ class Search {
       const c = Math.floor(f / ROOM), col = this.nav.at(f).col[n], x = ORIGIN + (Math.floor(c / (CELLS * CELLS)) * SIDE + (col & (SIDE - 1))) * PITCH - this.gx, z = ORIGIN + ((c % CELLS) * SIDE + (col >> 7)) * PITCH - this.gz, y = this.nav.high(f) - this.gy;
       m.h[n] = Math.sqrt(x * x + y * y + z * z);
     }
+    if (m.h[n]! < this.off) { this.off = m.h[n]!; this.best = f; }
     m.g[n] = cost; m.from[n] = by; m.byDrop[n] = drop; this.heap.push(cost + m.h[n], f);
   }
   private says(f: number): string { const { x, y, z } = this.nav.point(f); return `${x.toFixed(1)} ${y.toFixed(1)} ${z.toFixed(1)}`; }
