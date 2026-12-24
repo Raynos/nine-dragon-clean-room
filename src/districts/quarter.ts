@@ -14,7 +14,7 @@ import { PARTS, type Block, type PartName } from '../look/kit/block';
 import type { Paint, Shape } from '../look/parts/shape';
 import { facade } from '../look/street/dress';
 import { streetShapes } from '../look/street/look';
-import type { StreetPlan } from '../look/street/plan';
+import { turnOf, type StreetPlan } from '../look/street/plan';
 import type { Shapes } from '../zone/city/shapes';
 import { yardLamp } from './station-road/along';
 import { drop, type Drop } from './station-road/drop';
@@ -39,6 +39,7 @@ export interface Quarter {
   /** what stands about, out of the kit, with its seed. Its front is +z; a stall stands with its back at the place */ goods: readonly (readonly [part: PartName, x: number, z: number, turn: number, seed: number])[];
   /** he who sits looks along +z of it */ benches: readonly (readonly [x: number, z: number, turn: number])[]; /** out of the porters' catalogue */ things: readonly (readonly [name: WestMarketName, x: number, z: number, turn: number])[];
   /** what only this part has: drawn, and what is solid of it */ more?(b: Block): void; also?(): Solid[];
+  /** no house of the city stands behind its fronts: what one sees of them is solid by itself, a shop's floor, sides and far wall, a home's wall, a shut door (or he walks in and falls down behind them) */ alone?: true;
 }
 export const RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .7, grime: .6 }, GOLD: Paint = { scan: 'plaster-pink', tint: [1.5, .95, .3], wet: .7, grime: .4 }, KERB: Paint = { scan: 'paving-granite', tint: [.86, .8, .72], wet: .7, grime: .6 }, STONE: Paint = { scan: 'concrete-stained', tint: [.95, .86, .74], wet: .5, grime: .8 };
 export const WARM = [1, .62, .3] as const; const SLAB: Paint = { scan: 'paving-slabs', tint: [.84, .8, .74], wet: .4, grime: .55 };
@@ -73,7 +74,14 @@ export function quarter(q: Quarter): { edge: Drop; stood(): Solid[]; ground(): S
     ...q.goods.map(([part, x, z, turn]) => stands(PARTS[part].size, x, z, turn, part.startsWith('stall') ? PARTS.stall.size[1] / 2 : 0)), ...q.benches.map(([x, z, turn]) => stands(WEST_MARKET['market-bench'].size, x, z, turn)), ...q.things.map(([name, x, z, turn]) => stands(WEST_MARKET[name].size, x, z, turn)),
     ...q.lamps.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + 1.6, z, hx: .12, hy: 1.6, hz: .12 })), ...q.also?.() ?? [],
   ];
-  const ground = (): Solid[] => [...floorsOf(q.ground, Y), ...floorsOf(q.bare ?? [], Y), ...edge.solids(), ...stood()];
+  const fronts = (): Solid[] => q.plan.fronts.flatMap((f) => {
+    const [ax, az] = f.left, [bx, bz] = f.right, long = Math.hypot(bx - ax, bz - az), t = turnOf(f) * Math.PI / 180, c = Math.cos(t), n = Math.sin(t), rot = { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) };
+    /** along the front from its left end, up, and out of it (below 0: behind it) */
+    const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, tone: Solid['tone'] = 'wall'): Solid => { const x = (x0 + x1) / 2, z = (z0 + z1) / 2; return { tone, x: ax + c * x + n * z, y: Y + (y0 + y1) / 2, z: az - n * x + c * z, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, rot }; };
+    if (f.ground !== 'shops') return [box(0, long, -.4, 3, -.3, 0)]; const D = 1.4;
+    return [box(0, long, -.4, .02, -D, .05, 'floor'), box(0, long, -.4, 3, -D - .3, -D), box(-.15, .15, -.4, 3, -D, -.05), box(long - .15, long + .15, -.4, 3, -D, -.05), ...f.doors.filter((d) => !d.open).map((d) => box(d.at - d.wide / 2, d.at + d.wide / 2, 0, d.high, -.3, -.02))];
+  });
+  const ground = (): Solid[] => [...floorsOf(q.ground, Y), ...floorsOf(q.bare ?? [], Y), ...(q.alone ? fronts() : []), ...edge.solids(), ...stood()];
   const shapes: Shapes = () => {
     const { look, solids, lamps, prints } = streetShapes(q.plan, (b) => {
       const s = b.walls; edge.kerb(s); q.more?.(b); q.ends.forEach((e, i) => { end(b, e, Y, i); }); for (const [x, z, turn] of q.lamps) s.at([x, Y, z], turn, () => yardLamp(s));

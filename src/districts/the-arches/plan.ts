@@ -54,6 +54,7 @@ export const QUARTER: Quarter = {
   ground: [...beside(EDGE, at(-198.1), 179.9, 193.1, 'east'), [at(HOMES[0]), OUTER, 193.1, 194.4], [at(HOMES[0]), OUTER, 194.4, HOMES[1]], ...beside(EDGE, at(BACK), HOMES[1], END, 'east')],
   rails: [[-198.1, 179.9, -189.4, 179.9], ...EDGE.slice(1).map(([x, z], i) => [x, z, EDGE[i]![0], EDGE[i]![1]] as const).reverse(), [EDGE[0]![0], END, BACK, END]],
   lamps: [[-189.75, 181.6, -90], [rimAt(203.9) - .45, 203.9, -90], [rimAt(214.2) - .45, 214.2, -90], [-204.8, 213.45, 90], [-199.6, 222, 180], [-194.6, 194, 200]],
+  alone: true,
   lines: [[BACK + .1, 199.4, LEGS[0].x - 1.3, 196.6, 4.7], [BACK + .1, 212.2, rimAt(214.2) - .5, 214.2, 4.5], [BACK + .1, 218, LEGS[1].x - 1.3, 221.8, 4.7]],
   also: () => [...heaps(), ...DRUMS.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + .5, z, hx: .32, hy: .5, hz: .32 })), ...LEGS.map(({ x, z }): Solid => ({ tone: 'wall', x, y: Y + 10, z, hx: THICK / 2, hy: 10, hz: THICK / 2 }))],
 };

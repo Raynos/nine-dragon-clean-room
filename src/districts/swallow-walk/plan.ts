@@ -14,12 +14,14 @@ const run = (line: readonly (readonly [number, number])[]) => line.slice(1).map(
 export const QUARTER: Quarter = {
   plan: { id: 'swallow-walk', seed: 1758, bare: true, way: ([165, 157, 149, 119, 112, 105, 97, 89, 81] as const).map((z) => ({ at: [middle(z), Y, z], free: 2 })), yard: 3, fronts: FRONTS }, y: Y, benches: BENCHES, lines: [], ends: [],
   ground: [...beside(SOUTH.rim, (z) => shops(z) + .1, 143.6, 169.9), ...beside(NORTH.rim, (z) => shops(z) + .1, 69.6, 123.6)],
-  rails: [...run(SOUTH.rim), [OVER.x1, OVER.foot, 199, OVER.foot], [195, OVER.end, OVER.x1, OVER.end], ...run(NORTH.rim.slice(0, 9))],
+  rails: [...run(SOUTH.rim), [OVER.x1, OVER.foot, 199, OVER.foot], [195, OVER.end, OVER.x1, OVER.end], ...run(NORTH.rim.slice(0, 9)),
+    // where no house stands beside the next: he stepped off the paving there, into the dark behind them
+    [199, OVER.foot, shops(144.4), 144.4], [shops(122.8), 122.8, 195, OVER.end], [shops(98.8), 98.8, shops(102.4), 102.4], [shops(92.6), 92.6, shops(93.2), 93.2]],
   lamps: [],
   goods: [
     ['stall', 199.4, 158.4, -90, 21], ['stall', 199.2, 154.6, -90, 26], ['stall', 193.2, 118.8, -83, 31], ['cart', 178.8, 91, 88, 28], ['crates', 198.9, 147, -82, 33], ['crates', 188.9, 104.6, -64, 37], ['crates', 185.1, 85.6, -105, 41], ['carton', 199.6, 151.2, 20, 5], ['basket', 200.3, 165.2, 0, 8], ['basket', 200.4, 164.4, 0, 12], ['gas', 193.4, 114.4, 0, 3],
     ['pot', 193.9, 164.6, 0, 43], ['pot', 194.3, 158.3, 0, 46], ['pot', 191.6, 149.9, 0, 48], ['pot', 188.5, 116.8, 0, 51], ['pot', 183.4, 105, 0, 54], ['pot', 178.2, 87.4, 0, 57], ['pot', 181.6, 76.4, 0, 61], ['pot', 198.4, 144.3, 0, 63],
   ],
   things: [['tea-counter', ...TEA], ['hamper', 192.6, 107.4, -72], ['grain-bins', 200.2, 161.6, -90], ['jute-sack', 186.6, 100.4, 20], ['loading-basket', 186.2, 79.6, 30]],
-  more: own, also: solids,
+  more: own, also: solids, alone: true,
 };
