@@ -180,7 +180,7 @@ function draws(t: Tools, dt: number): void {
 /** The two steps that only say "go there" end when he has been in the room, and not six metres before its door, as such a goal does by itself: so its place lies on the house's next floor but one */
 const over2 = (p: Vec): Vec => ({ ...p, y: p.y + 7 });
 export const story: Story = {
-  untried: true, quest: ID, giver: SHE, roles: ROLES, places: { 'company-front-hall': over2(DOOR.hall), 'orchid-room': over2(DOOR.green), 'stair-rail': C.RAIL_AT.at, 'dead-stair-fan': C.FAN_AT.at, 'market-half-sign': C.HAULS.at, 'list-square': C.READS, 'market-sign-top': C.HAULS.at },
+  quest: ID, giver: SHE, roles: ROLES, places: { 'company-front-hall': over2(DOOR.hall), 'orchid-room': over2(DOOR.green), 'stair-rail': C.RAIL_AT.at, 'dead-stair-fan': C.FAN_AT.at, 'market-half-sign': C.HAULS.at, 'list-square': C.READS, 'market-sign-top': C.HAULS.at },
   acts: { desk: (t) => there(t, 'desk', 'desk'), tap, back, first: (t) => there(t, 'first', 'withdrawn'), rail, fan, sign },
   shot: (t) => { const it = things.get(t); return it?.room ? it.lens.shot(t.o.game.camera.aspect) : undefined; },
   begin(t) {
