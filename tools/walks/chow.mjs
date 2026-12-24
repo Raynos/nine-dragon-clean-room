@@ -8,5 +8,5 @@ export default [
     const goes = async (all) => { for (const [what, x, z] of all) { const r = await w.e.walk(x, z, 0.6, 14); if (!w.check(what, r.d < 0.8 && Math.abs(r.y - Y) < 0.5, `${r.x.toFixed(1)}, ${r.z.toFixed(1)}, y ${r.y.toFixed(2)}, ${r.took.toFixed(1)} s, stuck ${r.side} times`)) return false; } return true; };
     if (await goes(way)) await goes([...way].reverse().map(([what, x, z]) => [`back: ${what}`, x, z]));
   }],
-  ['chow', 620, async (w) => { await bout('Chow', 'chow', 'coffin-row/stop')(w); }],
+  ['chow', 620, async (w) => { /* (she is there once mission 7 is over) */ if (await w.open('?city=city&stories=all&from=m8')) await bout('Chow', 'chow', 'coffin-row/stop')(w); }],
 ];

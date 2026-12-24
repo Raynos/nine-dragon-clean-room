@@ -21,7 +21,7 @@ const his = (w, name) => w.p.evaluate((who) => { const g = window.one.game, f = 
 }];
 export default byFinger([
   ['opens', 90, async (w) => { await w.open(); }],
-  loses('Tsang', 'tsang', 'station-road/travel', 3), loses('Luk', 'luk', 'west-market/stop', 4), loses('Pui', 'pui', 'night-market/stop', 6), loses('Mrs Yiu', 'yiu', 'the-well/stop', 7), loses('Chow', 'chow', 'coffin-row/stop', 10), loses('The Stoker', 'stoker', 'foundry-homes/stop', 12, 'slag-heap'),
+  loses('Tsang', 'tsang', 'station-road/travel', 3), loses('Luk', 'luk', 'west-market/stop', 4), loses('Pui', 'pui', 'night-market/stop', 6), loses('Mrs Yiu', 'yiu', 'the-well/stop', 7), loses('Chow', 'chow', 'coffin-row/stop', 10, undefined, '?city=city&stories=all&from=m8'), loses('The Stoker', 'stoker', 'foundry-homes/stop', 12, 'slag-heap'),
   loses('Fok', 'fok', 'black-streets/stop', 14), loses('Szeto', 'szeto', 'sparrow-town/stop', 16), loses('Kwok', 'kwok', 'golden-carp/stop', 17), loses('Yeung', 'yeung', 'four-towers/stop', 18), loses('Tsui', 'tsui', 'goodnight-bridge/stop', 20),
   ['mak', 480, async (w) => { if (await w.open('?city=city&stories=all&from=m19')) await loses('Mak', 'mak', 'letter-walk/stop', 18, 'door-room', null)[2](w); }],
 ]);

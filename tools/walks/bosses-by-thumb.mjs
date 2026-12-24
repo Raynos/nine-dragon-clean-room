@@ -28,14 +28,14 @@ export const tells = async (w, name) => {
 /** Fok: whoever only strikes never wins, for his health stays where it is until the windows burn. So he does what the signs tell him: puts his lamp down and walks off, lights a window and walks off, and strikes when Fok stands in the light */
 const lamps = async (w, e, most) => {
   const c = Date.now(), r = { won: false, down: false, blows: 0, answers: 0, missed: 0, low: 9999, max: 0, by: {} }, secs = () => (Date.now() - c) / 1000; let lit = 0, put = 0;
-  const his = () => w.p.evaluate(() => { const g = window.one.game, f = g.fight.foes.find((x) => x.name === 'Fok'), m = f?.mind, h = g.hero.pos, at = (v) => v && [v.x, v.z]; return { over: !f || f.yielded || !f.alive, down: g.fight.fighter.down, round: m?.round, light: !!m?.lit, me: at(h), way: at(g.marks['black-streets/fok-in']?.at), lamp: m?.lamp ? { at: at(m.lamp.at), burns: m.lamp.burns } : null, burning: at(m?.burning?.at), panes: (m?.panes ?? []).map((q) => at(q.at)).sort((a, b) => Math.hypot(a[0] - h.x, a[1] - h.z) - Math.hypot(b[0] - h.x, b[1] - h.z)) }; });
+  const his = () => w.p.evaluate(() => { const g = window.one.game, f = g.fight.foes.find((x) => x.name === 'Fok'), m = f?.mind, h = g.hero.pos, at = (v) => v && [v.x, v.z]; return { over: !f || f.yielded || !f.alive, down: g.fight.fighter.down, round: m?.round, light: !!m?.lit, fok: at(f?.pos), me: at(h), way: at(g.marks['black-streets/fok-in']?.at), lamp: m?.lamp ? { at: at(m.lamp.at), burns: m.lamp.burns } : null, burning: at(m?.burning?.at), panes: (m?.panes ?? []).map((q) => at(q.at)).sort((a, b) => Math.hypot(a[0] - h.x, a[1] - h.z) - Math.hypot(b[0] - h.x, b[1] - h.z)) }; });
   const some = async (s) => { const q = await e.fight(s); for (const x of ['blows', 'answers', 'missed']) r[x] += q[x]; r.low = Math.min(r.low, q.low); r.max = q.max; for (const [x, n] of Object.entries(q.by)) r.by[x] = (r.by[x] ?? 0) + n; };
-  const off = async (from, q) => { for (const k of [1, -1]) { const x = q.way[0] - from[0], z = q.way[1] - from[1], l = (5 * k) / (Math.hypot(x, z) || 1); await e.walk(from[0] + x * l, from[1] + z * l, .8, 4); const { me } = await his(); if (Math.hypot(me[0] - from[0], me[1] - from[1]) > 2.6) return; } };
+  const off = async (from, q) => { for (const k of [1, -1]) { const x = q.way[0] - from[0], z = q.way[1] - from[1], l = (5 * k) / (Math.hypot(x, z) || 1); await e.walk(from[0] + x * l, from[1] + z * l, .8, 4, { flat: true, until: async () => (await his()).light }); const { me, light } = await his(); if (light) return; if (Math.hypot(me[0] - from[0], me[1] - from[1]) > 2.6) return; } };
   while (secs() < most) {
-    await w.wait(60); const q = await his(); if (q.over || q.down) { r.down = q.down; r.won = !q.down; break; } if (q.light) { await some(1.2); continue; }
+    await w.wait(60); const q = await his(); if (q.over || q.down) { r.down = q.down; r.won = !q.down; break; } if (q.light) { { if (q.fok) await e.walk(...q.fok, 1.6, 2, { flat: true }); await some(1.2); continue; } }
     if (q.round === 1 && !q.lamp) { await w.key('KeyE'); put++; await w.wait(250); const v = await his(); if (v.lamp) await off(v.lamp.at, v); }
-    else if (q.round === 1 && !q.lamp.burns) await e.walk(...q.lamp.at, .7, 4);
-    else if (q.round === 3 && q.panes.length) { await e.walk(...q.panes[0], .8, 7); if (/Light/.test((await w.is()).use ?? '')) { await w.p.keyboard.down('KeyE'); await w.wait(900); await w.p.keyboard.up('KeyE'); } const v = await his(); if (v.burning) { lit++; await off(v.burning, v); } else await some(1); }
+    else if (q.round === 1 && !q.lamp.burns) await e.walk(...q.lamp.at, .7, 4, { flat: true });
+    else if (q.round === 3 && q.panes.length) { await e.walk(...q.panes[0], .8, 7, { flat: true }); if (/Light/.test((await w.is()).use ?? '')) { await w.p.keyboard.down('KeyE'); await w.wait(900); await w.p.keyboard.up('KeyE'); } const v = await his(); if (v.burning) { lit++; await off(v.burning, v); } else await some(1); }
     else await some(1.5);
   }
   await e.free(); r.secs = +secs().toFixed(1); w.say(`   the lamp put down ${put} times, ${lit} windows lit`); return r;
@@ -55,7 +55,7 @@ const ZERO = [-45.946, 10, 153.5929], TURN = 1.182635, S = Math.sin(TURN), C = M
 export default byFinger([
   ['opens', 90, async (w) => { await w.open(); }],
   head('Pui', 'pui', 'night-market/stop', 6), head('The Stoker', 'stoker', 'foundry-homes/stop', 12, 'slag-heap'), head('Yeung', 'yeung', 'four-towers/stop', 18), head('Kwok', 'kwok', 'golden-carp/stop', 17),
-  head('Tsang', 'tsang', 'station-road/travel', 3), head('Luk', 'luk', 'west-market/stop', 4), head('Mrs Yiu', 'yiu', 'the-well/stop', 7), head('Chow', 'chow', 'coffin-row/stop', 10), head('Fok', 'fok', 'black-streets/stop', 14, undefined, lamps),
+  head('Tsang', 'tsang', 'station-road/travel', 3), head('Luk', 'luk', 'west-market/stop', 4), head('Mrs Yiu', 'yiu', 'the-well/stop', 7), /* (she is there once mission 7 is over) */ ['chow', 700, async (w) => { if (await w.open('?city=city&stories=all&from=m8')) await head('Chow', 'chow', 'coffin-row/stop', 10)[2](w); }], head('Fok', 'fok', 'black-streets/stop', 14, undefined, lamps),
   head('Szeto', 'szeto', 'sparrow-town/stop', 16), head('Tsui', 'tsui', 'goodnight-bridge/stop', 20),
   guard('Sluice Master', 'drains.chief', drain(21.7, .25, 32.6), TURN + Math.PI, 12), guard('The Governor', 'last-roof.governor', [-213.05 + 6, 480, -153.45 + 11.4], Math.PI / 2, 20, [-193.05, 472.05, -144.2]),
   /* (he stands in his gate only once mission 18 is over) */ ['mak', 700, async (w) => { if (await w.open('?city=city&stories=all&from=m19')) await head('Mak', 'mak', 'letter-walk/stop', 18, 'door-room')[2](w); }],
