@@ -59,13 +59,14 @@ const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = 
 
 const /** so much longer is the list of a tile in order; where that isn't enough a second set takes the rest */ LONGER = 2.6, /** m past FAR in which what is drawn already stays, so that nothing is drawn over and over for somebody who walks to and fro */ STAYS = 30, FRESH = 3, /** m: so much further off it counts when all of it lies behind the lens */ BEHIND = 40;
 /** the next turn of the page: a picture may come between */ const turn = (): Promise<void> => new Promise((r) => { setTimeout(r, 16); });
+/** the darkest that anything in the city looks: slate blue, where a white wall under a lamp gives back about 1 (CityLight.shade) */ const SHADE = [.09, .108, .138] as const;
 export class Dress {
   readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
   private readonly cards: readonly Card[]; /** where the eye is, for all that gets thinner */ readonly over = new HandOver(); private readonly tiles: { q: In; tile: Tile }[] = []; private orders = false; private ended = false;
   constructor(private readonly city: City, /** closed (edge.ts) */ private readonly ways: readonly Way[] = [], cards: readonly Card[] = CARDS) {
     this.sent = new Uploaded(city.renderer); this.cards = [...cards, ...(ways.length ? [gatesCard(ways)] : []), ...(cards === CARDS && skylineOf() ? [skylineCard] : [])];
     // (its lights stand in a scene of their own that nobody draws: in the city's they would light the plain city as well)
-    this.air = new CityAir(city.renderer, this.holds, { solids: city.stands, lamps: [], clock: city.clock, phone: city.phone, middle: 250, without: new Set(['haze', 'rain', 'mirror']) }); this.air.adapts = false;
+    this.air = new CityAir(city.renderer, this.holds, { solids: city.stands, lamps: [], clock: city.clock, phone: city.phone, middle: 250, without: new Set(['haze', 'rain', 'mirror']) }); this.air.adapts = false; (this.air.light.shade.value as THREE.Color).setRGB(...SHADE);
     this.now = Object.assign(weather(), this.air.weather()); this.own = lights([this.air.light, this.air.hours.sun]) as unknown as THREE.Node; this.skin = this.lit(thinning(scanMaterial(city.wear.scans, city.wear.dirt, this.now), this.over));
   }
   /** made when the first district needs it, and kept */
@@ -91,7 +92,7 @@ export class Dress {
   greets(o: THREE.Object3D): void {
     if (!this.guests) return;
     const by = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
-    if (by) for (const m of Array.isArray(by) ? by : [by]) if (!this.looked.has(m)) { this.looked.add(m); if (!this.plain.has(m)) this.borrows(m); }
+    if (by) for (const m of Array.isArray(by) ? by : [by]) if (!this.looked.has(m)) { this.looked.add(m); if (!this.plain.has(m)) { m.userData.guest = true; this.borrows(m); } }
   }
 
   /** once a frame, before it is drawn */
