@@ -375,3 +375,8 @@ wait for an answer.
   The glide goes from the crown's deck over the arch, the street and the bridge to Kang's door
   frame in four goes. The hour of the day stays as it is, so "ten past nine" is told by Yun's
   phone and by one window that lights up. Shing keeps the general face.
+- **Mission 20 (23 December):** the three ways are held, not pressed: keys 1, 2 and 3, a finger
+  on the words, or looking at one and holding the use key. The city's answer has three small
+  places that hang before the tower. The evening is on the terrace by the red door, on mission
+  8's stage; the show, the walk through the door and the count last as long in all three. After
+  the title he stands on the kite ridge, and the city is his.
