@@ -2,9 +2,12 @@
 // pass, draws, triangles, and what he would really see (pictures a second, the slowest hundredth).
 //
 //   node tools/bench/speed.mjs http://localhost:47353/one/            every spot and the flight
-//   --only square,market    those alone (`flight` is one of them)     --size 1440x810 --ratio 1     how big the picture is
+//   --only square,market    those alone, in that order (`flight` too) --size 1440x810 --ratio 1     how big the picture is
 //   --each shadow,ao        every spot once more without each of those, each between two runs with it: shadow, ao, bloom, traa, eye,
-//                           people, near, far, districts, half (half the pixels each way)
+//                           people, near, far, districts, half (half the pixels each way), sight (people out of the picture are drawn too)
+//                           Any other word is a function of the page's own: `--each folk` calls window.folk(true), which leaves something out and
+//                           says how many, and window.folk(false) to bring it back
+//   --at name:x,y,z,turn,tilt;name:...   spots of one's own (degrees; tilt may be left out), after those of --only, or alone
 //   --profile               which functions the processor's time goes to      --shots <folder>       a picture of every spot
 //   --json <file>           all of it, to compare two runs                    --secs 6               how long each spot is played
 //   --who                   whose the draws of one picture are, pass by pass
@@ -37,11 +40,12 @@ const SPOTS = {
 };
 /** the flight: from the square up and across the cube, over the west side and down to the river. 16 m/s, about 50 s */
 const WAY = [[-2.6, 256, 100], [-2.6, 290, 60], [90, 285, -40], [150, 262, -120], [40, 300, -190], [-120, 270, -150], [-190, 210, -40], [-150, 120, 60], [-90, 60, 40], [-58, 20, 29]];
-const [w, h] = arg('size', '1440x810').split('x').map(Number), only = arg('only')?.split(','), each = arg('each')?.split(',') ?? [], secs = Number(arg('secs', 6));
+for (const own of arg('at')?.split(';') ?? []) { const [name, at] = own.split(':'), [x, y, z, turn = 0, tilt = -4] = at.split(',').map(Number); SPOTS[name] = { at: { x, y, z }, turn, tilt }; }
+const [w, h] = arg('size', '1440x810').split('x').map(Number), mine = arg('at')?.split(';').map((s) => s.split(':')[0]) ?? [], only = arg('only') || mine.length ? [...arg('only')?.split(',') ?? [], ...mine] : null, each = arg('each')?.split(',') ?? [], secs = Number(arg('secs', 6));
 
 /** runs in the page */
 function rig() {
-  const { screen } = window.one, R = screen.renderer, B = R.backend, city = () => window.__city, S = window.__speed = {}, game = () => window.one.game;
+  const { screen } = window.one, R = screen.renderer, B = R.backend, city = () => window.__city, S = window.__speed = { from: performance.now() }, game = () => window.one.game;
   const real = R.setAnimationLoop.bind(R), rest = (ms = 0) => new Promise((r) => setTimeout(r, ms)), names = new Map();
   const begins = B.beginRender; B.beginRender = function (c) { const t = c.textures?.[0], d = c.depthTexture; names.set(String(B.getTimestampUID(c)), `${t?.name || (d ? d.name || 'depth' : 'screen')} ${c.width}x${c.height}`); return begins.call(this, c); };
   const q = (l, k) => { const s = [...l].sort((a, b) => a - b); return +(s[Math.min(s.length - 1, Math.floor(s.length * k))] ?? 0).toFixed(2); }, spread = (l) => ({ mid: q(l, .5), busy: q(l, .95), worst: q(l, 1) });
@@ -55,7 +59,7 @@ function rig() {
   const holds = () => { const g = game(); if (S.flies) { Object.assign(g.hero.pos, S.at); g.hero.vel.x = g.hero.vel.y = g.hero.vel.z = 0; } S.look?.(); g.fight.fighter.hp = g.fight.fighter.maxHp; };
   S.calm = async () => {
     const d = city().dress, f = city().ground.far, t = performance.now(), at = { ...S.at }; await city().ground.round(at); await d.round(at); let still = 0, asked = -1;
-    while (still < 150 && performance.now() - t < 90000) { holds(); draws(1 / 60); await rest(1); const wait = d.busy || d.orders || [...d.all.values()].some((x) => x === 'comes' || x.entering) || f.counts.missing || screen.shaders.here < screen.shaders.asked || screen.shaders.asked !== asked || !d.air.light.still; asked = screen.shaders.asked; still = wait ? 0 : still + 1; }
+    /* (in his first 7 s a laptop's sharpest surfaces come in: src/look/scans) */ while ((still < 150 || performance.now() - S.from < 9000) && performance.now() - t < 90000) { holds(); draws(1 / 60); await rest(1); const wait = d.busy || d.orders || [...d.all.values()].some((x) => x === 'comes' || x.entering) || f.counts.missing || screen.shaders.here < screen.shaders.asked || screen.shaders.asked !== asked || !d.air.light.still; asked = screen.shaders.asked; still = wait ? 0 : still + 1; }
     return Math.round(performance.now() - t);
   };
   S.still = async (n) => {
@@ -78,17 +82,24 @@ function rig() {
     if (pass) { const met = new Set(), f = R._animation.nodes.nodeFrame, was = f.updateBeforeNode; f.updateBeforeNode = function (n) { if (n.constructor.type === pass) met.add(n); return was.call(this, n); }; draws(1 / 60); delete f.updateBeforeNode; for (const n of met) sets(n, 'updateBefore', () => undefined); return met.size; }
     if (name === 'shadow') { for (const s of [dress.air.hours.sun, day.sun]) { sets(s.shadow, 'needsUpdate', false); sets(s.shadow, 'autoUpdate', false); } return 2; }
     if (name === 'people') { let n = 0; for (const o of scene.children) { let any = false; o.traverse((x) => { any ||= !!x.isSkinnedMesh; }); if (any) { sets(o, 'visible', false); n++; } } return n; }
+    if (name === 'sight') { let n = 0; scene.traverse((o) => { if (o.isMesh && o.frustumCulled && (o.isSkinnedMesh || o.name === 'cloth') && Object.hasOwn(o, 'boundingSphere')) { sets(o, 'frustumCulled', false); n++; } }); return n; }
     if (name === 'near') { sets(ground.drawing.shared.group, 'visible', false); return 1; }
     if (name === 'far') { sets(ground.drawing.farWhole.mesh, 'visible', false); return 1; }
     if (name === 'districts') { let n = 0; for (const x of dress.all.values()) if (x.group) { sets(x.group, 'visible', false); n++; } return n; }
     if (name === 'half') { const was = R.getPixelRatio(); R.setPixelRatio(was / 2); undo.push(() => R.setPixelRatio(was)); return 1; }
+    if (typeof window[name] === 'function') { const n = window[name](true); undo.push(() => window[name](false)); return n; }
     return 0;
   };
   /** whose the draws of one picture are, and in which pass: [things, draws, triangles] */
   S.who = () => {
-    const was = B.draw, all = new Map(), top = (o) => { let at = o, person = false; for (; at.parent && !at.parent.isScene; at = at.parent) person ||= at.parent.children.some((c) => c.isSkinnedMesh); return `${person || at.isSkinnedMesh ? 'person' : at.name || o.name || o.material?.name || o.type}`; };
+    const T = window.one.THREE, cam = game().camera, seen = new T.Frustum(), m = new T.Matrix4(), v = new T.Vector3(), eye = new T.Vector3(), people = {};
+    const was = B.draw, all = new Map(), top = (o) => {
+      let at = o, who = null; for (; at.parent && !at.parent.isScene; at = at.parent) if (at.parent.children.some((c) => c.isSkinnedMesh)) who = at.parent; if (!who && !at.isSkinnedMesh) return at.name || o.name || o.material?.name || o.type; who ??= at;
+      cam.updateMatrixWorld(); seen.setFromProjectionMatrix(m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem); v.setFromMatrixPosition(who.matrixWorld); v.y += .9; const far = v.distanceTo(eye.setFromMatrixPosition(cam.matrixWorld));
+      const where = seen.intersectsSphere(new T.Sphere(v.clone(), 1.8)) ? `in the picture, ${far < 8 ? 'under 8 m' : far < 25 ? '8 to 25 m' : 'over 25 m'}` : 'OUT OF THE PICTURE'; const q = people[where] ??= { who: new Set(), parts: {} }; q.who.add(who.uuid); const part = o.name || o.material?.name || o.type; q.parts[part] = (q.parts[part] ?? 0) + 1; return `person ${where}`;
+    };
     B.draw = function (x, info) { const a = R.info.render.drawCalls, b = R.info.render.triangles; was.call(this, x, info); const t = x.context.textures?.[0], k = `${t?.name || (x.context.depthTexture ? 'depth' : 'screen')} | ${top(x.object)}`, q = all.get(k) ?? [0, 0, 0]; q[0]++; q[1] += R.info.render.drawCalls - a; q[2] += R.info.render.triangles - b; all.set(k, q); };
-    draws(1 / 60); delete B.draw; return Object.fromEntries([...all].sort((a, b) => b[1][1] - a[1][1]));
+    draws(1 / 60); delete B.draw; S.people = Object.entries(people).map(([k, q]) => `${k}: ${q.who.size} people, ${Object.entries(q.parts).sort((a, b) => b[1] - a[1]).map(([n, c]) => `${c} ${n}`).join(', ')}`); return Object.fromEntries([...all].sort((a, b) => b[1][1] - a[1][1]));
   };
   /** how long each part of a picture takes this thread, whatever it calls counted in */
   S.parts = async (n) => {
@@ -120,7 +131,8 @@ const out = { when: new Date().toISOString(), load: loadavg()[0], url, size: `${
 await withPage(to.href, "document.documentElement.dataset.shown === 'yes' && !document.body.classList.contains('loading') && !!window.__city", async ({ ask, send }) => {
   const is = await ask(`(${rig})()`); console.log(`${is.gpu}, ${is.size.join(' x ')}, clock on the chip: ${is.time ? 'yes' : 'NO'}${has('capped') ? ', at most 60 a second' : ''}. ${shared()}`); out.is = is; await ask(run('stops()')); await ask(run('hands()'));
   console.log(`${'spot'.padEnd(10)}${['own', '1 in 20', 'chip', 'both', 'many', 'draws', 'triang.', 'fps', 'low 1%', 'worst'].map((x) => fit(x)).join('')}`);
-  for (const name of [...Object.keys(SPOTS), 'flight'].filter((k) => !only || only.includes(k))) try {
+  for (const name of only ?? [...Object.keys(SPOTS), 'flight']) try {
+    if (name !== 'flight' && !SPOTS[name]) throw new Error('no such spot');
     const flight = name === 'flight', wrong = await ask(run(`place(${JSON.stringify(flight ? { at: { x: WAY[0][0], y: WAY[0][1], z: WAY[0][2] }, flies: true } : SPOTS[name])})`)); if (wrong) throw new Error(wrong);
     const ready = await ask(run('calm()')), s = flight ? null : await ask(run('still(60)')), parts = flight ? null : await ask(run('parts(60)')), who = flight ? null : await ask(run('who()'));
     if (has('profile')) { await send('Profiler.enable'); await send('Profiler.setSamplingInterval', { interval: 200 }); await send('Profiler.start'); }
@@ -128,7 +140,7 @@ await withPage(to.href, "document.documentElement.dataset.shown === 'yes' && !do
     console.log(`${name.padEnd(10)}${[s?.own.mid ?? r.own.mid, s?.own.busy ?? r.own.busy, s?.chip.mid ?? '', s?.both.mid ?? '', s?.many ?? '', s?.draws ?? '', s ? `${(s.triangles / 1e6).toFixed(2)}M` : '', r.fps, r.low, r.gap.worst].map((x) => fit(x)).join('')}`);
     if (s) console.log(`  passes (they overlap): ${Object.entries(s.passes).sort((a, b) => b[1].ms - a[1].ms).map(([k, v]) => `${k}${v.times > 1 ? ` x${v.times}` : ''} ${v.ms}`).join(' | ')}`);
     if (parts) console.log(`  this thread: ${Object.entries(parts).map(([k, v]) => `${k} ${v}`).join(' | ')}`);
-    if (who && has('who')) console.log(Object.entries(who).slice(0, 40).map(([k, [n, d, t]]) => `    ${fit(n, 4)} things ${fit(d, 4)} draws ${fit((t / 1000).toFixed(0), 6)}k  ${k}`).join('\n'));
+    if (who && has('who')) console.log((await ask('__speed.people')).map((x) => `    ${x}\n`).join('') + Object.entries(who).slice(0, 40).map(([k, [n, d, t]]) => `    ${fit(n, 4)} things ${fit(d, 4)} draws ${fit((t / 1000).toFixed(0), 6)}k  ${k}`).join('\n'));
     if (r.slow.length) console.log(`  over 50 ms: ${r.slow.length} pictures of ${r.pictures}, the longest: ${[...r.slow].sort((x, y) => y.gap - x.gap).slice(0, 10).map((x) => `${x.gap} at ${x.at.join(',')} (own ${x.own})`).join('  ')}`);
     if (p) {
       const at = new Map(p.nodes.map((n) => [n.id, n])), self = new Map(), all = p.timeDeltas.reduce((a, b) => a + b, 0);
@@ -140,6 +152,6 @@ await withPage(to.href, "document.documentElement.dataset.shown === 'yes' && !do
       const d = (f) => `${f(a).toFixed(1)} and ${f(c).toFixed(1)} with, ${f(b).toFixed(1)} without`; console.log(`  ${k.padEnd(9)} ${n ? '' : 'NOTHING FOUND TO LEAVE OUT  '}chip ${d((x) => x.chip.mid)};  own ${d((x) => x.own.mid)};  many ${d((x) => x.many)};  draws ${a.draws}, ${b.draws}`);
     }
     if (arg('shots')) { mkdirSync(arg('shots'), { recursive: true }); const { data } = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(arg('shots'), `${name}.png`), Buffer.from(data, 'base64')); }
+    if (arg('json')) writeFileSync(arg('json'), JSON.stringify(out, null, 1)); /* (after each, so that a run cut short keeps what it has) */
   } catch (e) { console.log(`${name}: NOT MEASURED: ${e.message.slice(0, 3000)}`); process.exitCode = 1; }
 }, { free: !has('capped'), lets: true });
-if (arg('json')) writeFileSync(arg('json'), JSON.stringify(out, null, 1));
