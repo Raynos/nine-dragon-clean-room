@@ -73,7 +73,7 @@ export const PATIENCE = 10;
 /** so far (m) from their ground he has to be before a gang comes back that kept off it for a story */ const LEFT = 12;
 const SEEN = 45;
 /** Whoever has just been set down (the page opened, a travel stop, set free, up again after a defeat) gets a breath: s of play, and m he may come nearer to one of them before they notice him after all */
-export const BREATH = { secs: 10, nearer: 2 } as const;
+export const BREATH = { secs: 10, nearer: 2, /** s after which they walk in from the edge, if he opened the page on their ground and is still there: he may have a contract against them */ back: 20 } as const;
 
 export class Dens {
   /** ground where nobody fights him: no camp wakes while he stands there, and whoever followed him turns back */
@@ -84,7 +84,7 @@ export class Dens {
   steps: (() => number) | null = null; private readonly next = new Map<string, number>();
   /** A story has their ground for itself now: these camps don't come and don't wake, and whoever stands there goes once nobody looks */
   readonly rests = new Set<string>(); /** Patrols that let him by, for as long as he leaves them alone */ readonly passes = new Set<string>(); /** those who kept off, until he has left their ground: they don't stand there all at once as the story ends */ private readonly away = new Set<string>();
-  private live = new Map<string, Camp>(); private breath: { at: Vec; from: number; opened: boolean } | null = null;
+  private live = new Map<string, Camp>(); private breath: { at: Vec; from: number; opened: boolean } | null = null; private readonly walksIn = new Map<string, number>();
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
   add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming, retryAt: 0, tries: 0 }); }
   has(id: string): boolean { return this.live.has(id); }
@@ -96,7 +96,11 @@ export class Dens {
   }
   private notBack(d: Camp): void {
     const b = this.breath; if (!b?.opened || !(d.den.unseen || d.den.street) || this.fight.time - b.from >= BREATH.secs || outside(b.at, d.den.box) > 0 || d.foes.some((x) => x.awake)) return;
-    if (d.in) this.empty(d); this.away.add(d.den.id);
+    if (d.in) this.empty(d); this.away.add(d.den.id); this.walksIn.set(d.den.id, b.from + BREATH.back);
+  }
+  private backNow(d: Camp, far: number): void {
+    const { id } = d.den, at = this.walksIn.get(id); if (at === undefined) return; if (far >= LEFT) { this.walksIn.delete(id); return; }
+    if (this.fight.time >= at) { this.walksIn.delete(id); this.away.delete(id); d.den.enters = true; }
   }
   private lets(d: Camp, h: Vec): boolean {
     const b = this.breath; if (!b || !(d.den.unseen || d.den.street)) return false; if (this.fight.time - b.from >= BREATH.secs) { this.breath = null; return false; }
@@ -182,7 +186,7 @@ export class Dens {
     for (const d of this.live.values()) {
       const far = outside(h, d.den.box), rests = this.rests.has(d.den.id);
       if (rests && d.in && !d.foes.some((x) => x.alive && (x.awake || (Math.hypot(h.x - x.pos.x, h.y - x.pos.y, h.z - x.pos.z) < SEEN && f.seesAt(x.pos))))) this.empty(d);
-      this.notBack(d); if (rests) this.away.add(d.den.id); else if (far >= LEFT) this.away.delete(d.den.id);
+      this.notBack(d); this.backNow(d, far); if (rests) this.away.add(d.den.id); else if (far >= LEFT) this.away.delete(d.den.id);
       if (!rests && !this.away.has(d.den.id) && !d.in && far < FOES.spawnFrom && this.ready(d, far)) this.fill(d);
       // (in a street camp who gave up is out of it like the dead: he goes with the others, and they come back without him)
       if (d.in && d.den.wounds) for (const x of d.foes) if (x.yielded && x.place >= 0) this.remember(d, x.place);

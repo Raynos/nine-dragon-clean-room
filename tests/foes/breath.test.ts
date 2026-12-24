@@ -21,6 +21,10 @@ it('notices him as soon as he walks towards it, and not when he walks away', asy
   const a = await beside(true); a.r.fight.dens.breathes(); a.r.run(1); a.r.hero.pos.z += 2.6; a.r.run(2); expect(a.awake()).toBe(false); a.r.hero.pos.z -= 5.2; a.r.run(1); expect(a.awake()).toBe(true);
 });
 it('notices him when one of them has been struck', async () => { const { r, awake } = await beside(true); r.fight.dens.breathes(); r.run(1); r.fight.foes[0]!.wake(); r.run(.5); expect(r.fight.foes.every((f) => f.awake)).toBe(true); expect(awake()).toBe(true); });
+it('sees them walk in from the edge, not beside him, when he opened the page on their ground and stays there', async () => {
+  const { r } = await beside(true); r.fight.dens.breathes(true); r.run(BREATH.back - .5); expect(r.fight.foes.length).toBe(0); expect(r.run(14, () => r.fight.foes.length === 2)).toBe(true);
+  for (const f of r.fight.foes) expect(Math.hypot(f.pos.x - r.hero.pos.x, f.pos.z - r.hero.pos.z)).toBeGreaterThan(4.4); expect(r.run(12, () => r.fight.foes.some((f) => f.awake))).toBe(true);
+});
 it('finds nobody there who opened the page on their ground, and they are back once he has left it', async () => {
   const { r, awake } = await beside(true); r.fight.dens.breathes(); r.run(.05); expect(r.fight.foes.length).toBe(2); r.fight.dens.breathes(true); r.run(BREATH.secs + 5); expect(r.fight.foes.length).toBe(0); expect(awake()).toBe(false);
   r.hero.teleport({ x: 0, y: 50, z: 25 }); r.run(1); r.hero.teleport({ x: 0, y: 50, z: 10 }); r.run(1); expect(r.fight.foes.length).toBe(2);
