@@ -36,6 +36,7 @@ const PIECES = {
   first: [1, 21, 24, 18, 20, 'tea', 23, 22], second: [22, 16, 'gold', 'gorge', 8, 6, 15, 19, 17], third: [17, 4, 'west', 10, 'east', 5, 11, 12, 13], fourth: [13, 7, 'low', 9, 'brass', 11, 'arches', 2, 3], fifth: [3, 'north', 'dam', 24, 21, 'stair', 14, 1], sixth: [13, 'bank', 'lift', 14, 11],
   /* the upper half as a stranger sees it, in two halves: from the square to the bird market, and from Station Road over the heights */ upper: [1, 'lantern', 21, 'galleries', 'birds', 24], heights: [24, 18, 'makers', 20, 'tea', 19, 15],
   /* the end of the second alone, for a mend there */ sparrow: [15, 19, 17],
+  /* one long trip that the arrow once lost in the Hanging Village */ towers: [23, 19],
 };
 const place = (id) => { const [name, [x, y, z]] = D[id] ?? BY[id]; return { id, name, at: { x, y, z }, street: !D[id] }; };
 
