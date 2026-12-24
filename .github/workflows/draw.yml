@@ -53,6 +53,11 @@ jobs:
         with:
           version: 10
       - run: npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
+      # (a street that is still shut: opened as the walk of that name opens it for itself)
+      - name: What a walk opens
+        run: |
+          walk=$(node -p "JSON.parse(require('node:fs').readFileSync('wish.json', 'utf8')).walk ?? ''")
+          if [ -n "$walk" ]; then node tool/tools/walk.mjs --prepare "$walk" game; fi
       - run: pnpm install --frozen-lockfile
         working-directory: game
       - run: npx vite build --config vite.pages.config.ts --outDir "$GITHUB_WORKSPACE/site/next" --logLevel warn

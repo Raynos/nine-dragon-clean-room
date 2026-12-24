@@ -1,13 +1,14 @@
 // Pictures of what is on main, drawn on one of GitHub's machines (draw.yml, tools/draw.mjs) instead of in the line here. About 4 min, and 1 to 2 more for each picture after the first.
 //   node tools/draw-there.mjs page='/one/?city=city&hud=0' at=west-market/stop go=1 shot=/path/a.png        the steps of tools/stills.mjs, without press= and save=
 //   node tools/draw-there.mjs commit=4c1d8c84 page=...                                                      the game of that commit
+//   node tools/draw-there.mjs walk=dyers-hall page=...                                                      with what that walk opens or sets for itself (its opens, sets and reads): a street that is still shut
 // stills.mjs does the same by itself for a wish with main=1 while many wait. At most three at once, and none while GitHub lets others of ours wait: publishing and tests go first.
 // The repo is public, and so are the wish, its log and the pictures (for a day): files are only called 1, 2, 3 there, and what leaves is looked through with the rules every push goes
 // through (ship/checks/private.mjs). A script of yours (js=) may go too, but only from here, where you ask for GitHub yourself: with main=1 none does. It runs in the page and nowhere else.
 // The job takes only what this tool sent: one started by hand ends at once.
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
@@ -25,11 +26,12 @@ export function thereOf(wish, address, port, js = false) {
   const files = [], there = { page: `/one/${url.search}`, view: wish.view, steps: wish.steps.map(([what, how]) => (what === 'shot' ? [what, String(files.push(how))] : [what, how])) }, wrong = unfit(JSON.stringify(there));
   return wrong.length ? { no: `it ${wrong.join(', ')}, and everybody can read it there` } : { files, wish: there };
 }
+/** a walk's name, and nothing else */ const WALK = /^[a-z0-9][a-z0-9-]*$/;
 /** what may not be read by everybody in it */ const unfit = (text) => privacy([{ path: 'wish', to: true, text, before: () => '' }]).map((line) => line.replace(/^wish:\d+: |\.$/g, ''));
 /** the mark of a wish that this tool has looked through. It keeps nobody out who wants in: it stops who starts the job by hand without thinking of the check */ const seal = (text) => createHash('sha256').update(`looked through: ${text}`).digest('hex');
 export const sealed = (wish) => { const text = JSON.stringify(wish); return { wish: text, checked: seal(text) }; };
 /** In the job, before anything is drawn. Gives why the wish is refused, or '' */
-export const refusedThere = ({ wish = '', checked = '' }) => { if (checked !== seal(wish)) return 'This was not started by tools/draw-there.mjs, which looks through what everybody can read here. Use that.'; const wrong = unfit(wish); return wrong.length ? `The wish ${wrong.join(', ')}.` : ''; };
+export const refusedThere = ({ wish = '', checked = '' }) => { if (checked !== seal(wish)) return 'This was not started by tools/draw-there.mjs, which looks through what everybody can read here. Use that.'; const { walk } = JSON.parse(wish); if (walk !== undefined && !WALK.test(walk)) return 'There is no walk of that name.'; const wrong = unfit(wish); return wrong.length ? `The wish ${wrong.join(', ')}.` : ''; };
 /** is there room for one more of ours? */
 export async function roomThere() {
   const all = JSON.parse(await gh('api', `${RUNS}?per_page=60`, '--jq', '[.workflow_runs[] | select(.status != "completed") | {name, status}]'));
@@ -53,8 +55,8 @@ if (import.meta.main && process.argv[2] === '--takes') {
   const { inputs } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')), no = refusedThere(inputs); if (no) { console.log(`::error::${no}`); process.exit(1); } writeFileSync(process.argv[3], inputs.wish); console.log('looked through');
 } else if (import.meta.main) {
   /* (only here: stills.mjs itself asks this file while it runs, and the two would wait for each other) */ const { addressOf, noteThere, wishOf } = await import('./stills.mjs'), port = process.env.PAGES_PORT ?? 47353;
-  const words = process.argv.slice(2), commit = words.find((w) => w.startsWith('commit='))?.slice(7); let is, wish;
-  try { wish = wishOf(words.filter((w) => !w.startsWith('commit='))); is = thereOf(wish, addressOf(wish.page), port, true); if (is.no) throw new Error(is.no); } catch (e) { console.error(e.message); process.exit(2); }
+  const words = process.argv.slice(2), commit = words.find((w) => w.startsWith('commit='))?.slice(7), walk = words.find((w) => w.startsWith('walk='))?.slice(5); let is, wish;
+  try { wish = wishOf(words.filter((w) => !/^(commit|walk)=/.test(w))); is = thereOf(wish, addressOf(wish.page), port, true); if (is.no) throw new Error(is.no); if (walk !== undefined) { if (!WALK.test(walk) || !existsSync(join(import.meta.dirname, 'walks', `${walk}.mjs`))) throw new Error(`there is no walk ${walk}`); is.wish.walk = walk; } } catch (e) { console.error(e.message); process.exit(2); }
   for (let said = false; ; said = true) {
     if (await roomThere().catch(() => false)) try { console.log((await drawsThere(is, commit)).join('\n')); noteThere(wish, 'asked', true); break; } catch (e) { /* (somebody else was quicker by a second) */ if (!/No room for this one/.test(e.message)) { noteThere(wish, 'asked', false, e.message); console.error(e.message); process.exit(1); } }
     if (!said) console.log('GitHub is full with ours: this one waits for its turn.'); await rest(30 + 30 * Math.random());

@@ -145,6 +145,7 @@ test('lets a script go to GitHub only when it is asked for there, looked through
   expect(of('one.run.beat.id').no).toContain('js='); expect(of('one.run.beat.id', true).wish.steps).toEqual([['js', 'one.run.beat.id'], ['shot', '1']]); expect(of(`import('${home}')`, true).no).toContain('a machine path');
   const good = sealed(of('one.run.beat.id', true).wish); expect(refusedThere(good)).toBe(''); expect(refusedThere({ wish: good.wish })).toContain('draw-there.mjs'); expect(refusedThere({ ...good, wish: good.wish.replace('ridge', 'siu') })).not.toBe('');
   expect(refusedThere(sealed({ page: '/one/', steps: [['js', home]] }))).toContain('a machine path');
+  /* (a walk's name goes to the job's shell: a name and nothing else) */ expect(refusedThere(sealed({ page: '/one/', steps: [], walk: 'dyers-hall' }))).toBe(''); for (const walk of ['a b', '../x', '$(x)', '']) expect(refusedThere(sealed({ page: '/one/', steps: [], walk }))).toContain('no walk');
 });
 
 test('takes a small window for a phone, unless phone=0 says that it is a computer\'s', () => {
