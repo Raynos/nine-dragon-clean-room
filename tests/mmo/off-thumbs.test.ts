@@ -1,6 +1,7 @@
 // An arrow at the edge of a phone's picture lies on none of the buttons, and not on the stick: it lay on the blade, upright (23 December 2026).
 import { expect, it } from 'vitest';
-import { offTasks, offThumbs } from '../../src/mmo/hud/over';
+import { farAt, offTasks, offThumbs } from '../../src/mmo/hud/over';
+import { onThumbs } from '../../src/mmo/hud/signs';
 import { thumbLayout } from '../../src/ui/thumbs';
 
 const safe = { top: 0, right: 0, bottom: 0, left: 0 }, EDGE = 26, TOP = 118, LOW = 92;
@@ -17,4 +18,11 @@ for (const [w, h] of [[390, 844], [375, 667], [844, 390], [667, 375]] as const) 
 it('stands under the box with his tasks, not behind it', () => {
   const box = { left: 1036, right: 1260, top: 206, bottom: 375 };
   expect(offTasks(1226, 350, box)).toBeGreaterThan(box.bottom + 20); expect(offTasks(1226, 520, box)).toBe(520); expect(offTasks(600, 300, box)).toBe(300); expect(offTasks(1226, 350, null)).toBe(350);
+});
+it('a shop\u2019s sign goes while it lies on a button, and stays beside them, over them and on a desk', () => {
+  for (const left of [false, true]) { const x = (n: number): number => (left ? 390 - n : n), on = (n: number, y: number, w = 390, h = 844): boolean => onThumbs(x(n), y, 17, 56, w, h, left); expect(on(326, 790)).toBe(true); expect(on(326, 500)).toBe(false); expect(on(100, 790)).toBe(false); }
+  expect(onThumbs(1200, 780, 17, 56, 1280, 800)).toBe(false);
+});
+it('the metres of four digits stand whole in the picture', () => {
+  for (const text of ['5 m', '190 m', '1120 m']) for (const x of [26, 195, 364]) { const half = text.length * 4.3, starts = half > 20 ? x - 20 : x - half, l = starts + farAt(x, text, 390); expect(l).toBeGreaterThanOrEqual(3.9); expect(l + 2 * half).toBeLessThanOrEqual(386.1); }
 });

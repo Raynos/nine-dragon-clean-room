@@ -2,6 +2,8 @@
 // Small from afar, with the name from near by, and behind a wall not there at all. The same small pictures stand on both maps.
 import { Vector3 } from 'three/webgpu';
 import { PICTURES, picture, type PictureId } from '../../ui/icons';
+import { settings } from '../../ui/settings';
+import { thumbLayout } from '../../ui/thumbs';
 import type { Mark, Mmo } from '../state';
 import { touch, type Box } from './city-map';
 import { h, say } from './dom';
@@ -22,6 +24,13 @@ export function imageOf(m: Mark): HTMLImageElement | null {
   const id = ART[m.kind]; if (!id) return null; let i = images.get(id); if (!i) { i = new Image(); i.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">${PICTURES[id]}</svg>`)}`; images.set(id, i); }
   return i.complete && i.naturalWidth ? i : null;
 }
+/** A sign on a phone's thumb buttons, low in the picture: "Tailor" and its coin lay on the blade's, and he saw neither. It goes while it is there, and a dungeon's too; the round map still shows the place.
+ *  `x`, `y`: the foot of its drawing (px); `half`, `tall`: how far it reaches */
+export function onThumbs(x: number, y: number, half: number, tall: number, w: number, h: number, left = false): boolean {
+  if (Math.min(w, h) >= 500) return false; const { attack, dodge, parry, jump, grapple } = thumbLayout(w, h, NO_INSETS, left).buttons;
+  return [attack, dodge, parry, jump, grapple].some((d) => !!d && Math.abs(d.x - x) < d.r + half && y > d.y - d.r && y - tall < d.y + d.r);
+}
+const NO_INSETS = { top: 0, right: 0, bottom: 0, left: 0 } as const;
 interface Sign { el: HTMLElement; art: HTMLElement; name: HTMLElement; is: string; seen: boolean; look: number }
 
 /** a sign in the picture: the foot of its small drawing, how large it is drawn, the name it would like, and whether it has it now */
@@ -57,7 +66,7 @@ export class Signs {
     for (const m of now) {
       let s = this.all.get(m.id); if (!s) { const art = h('i'), name = h('span'), el = h('div', 'mmo-sign', name, art); this.root.append(el); this.all.set(m.id, (s = { el, art, name, is: '', seen: false, look: 0 })); }
       const is = `${m.kind} ${m.quest ?? ''}`; if (is !== s.is) { s.is = is; s.el.className = `mmo-sign ${m.kind} ${m.quest ?? ''}`; const id = ART[m.kind]; if (id) s.art.innerHTML = picture(id); else s.art.textContent = glyph(m) ?? WORD[m.kind] ?? ''; }
-      const d = far(m), y = m.at.y + (m.over ?? OVER), v = this.v.set(m.at.x, y, m.at.z).project(camera), on = v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1; s.el.hidden = !on || covered((v.x * 0.5 + 0.5) * innerWidth, (0.5 - v.y * 0.5) * innerHeight, 34, 56); if (s.el.hidden) continue;
+      const d = far(m), y = m.at.y + (m.over ?? OVER), v = this.v.set(m.at.x, y, m.at.z).project(camera), on = v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1; s.el.hidden = !on || covered((v.x * 0.5 + 0.5) * innerWidth, (0.5 - v.y * 0.5) * innerHeight, 34, 56) || onThumbs((v.x * 0.5 + 0.5) * innerWidth, (0.5 - v.y * 0.5) * innerHeight, 17, 56, innerWidth, innerHeight, settings.left); if (s.el.hidden) continue;
       if ((s.look -= dt) <= 0) { s.look = 0.25; const c = camera.position, dx = m.at.x - c.x, dy = y - c.y, dz = m.at.z - c.z, l = Math.hypot(dx, dy, dz); s.seen = l < 0.6 || deep(m) || !fight.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l - 0.6); }
       const x = (v.x * 0.5 + 0.5) * innerWidth, low = (0.5 - v.y * 0.5) * innerHeight, scale = Math.max(0.6, Math.min(1, 1.12 - d / 60)), name = deep(m) ? `${m.name}, level ${m.level}` : d < NAMED ? m.name ?? '' : '';
       s.el.classList.toggle('hid', !s.seen); s.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${low.toFixed(1)}px) scale(${scale.toFixed(2)})`;

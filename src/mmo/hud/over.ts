@@ -24,6 +24,8 @@ const POINTERS = 4;
 const SMALL = [26, 26, 118, 92] as const, LARGE = [54, 54, 140, 150] as const;
 /** An arrow at the edge of a phone's picture, off both thumbs: it lay on the blade's button, and he tapped blind there. Upright it stays over them all; on its side it stands between the round map and the bow at the right, and over the stick at the left */
 export const offThumbs = (x: number, y: number, w: number, h: number, /** the buttons are at his left */ left = false): number => { const off = left ? x : w - x; return Math.min(w, h) >= 500 ? y : h > w ? Math.min(y, h - 256) : off < 205 ? Math.min(y, 128) : w - off < 170 ? Math.min(y, h - 194) : y; };
+/** px that its metres go to the side of where they start (the arrow is 40 wide): under the middle of it, and whole in the picture. Those of four digits stood off it, and were cut at the right edge ("1120 n") */
+export const farAt = (x: number, text: string, w: number): number => { const half = text.length * 4.3; return Math.max(half + 4, Math.min(w - half - 4, x)) - x + (half > 20 ? 20 - half : 0); };
 /** and on a desk or an upright phone off the box with his tasks, under the round map: it lay behind it, and only its metres looked out. It stands under it */
 export const offTasks = (x: number, y: number, box: { left: number; right: number; top: number; bottom: number } | null): number => { if (!box || x < box.left - 24 || x > box.right + 24 || y < box.top - 34 || y > box.bottom + 22) return y; return box.bottom + 24; };
 /** Under a long box in a low window there is no room any more: the arrow lay on the menu's buttons there. Then it stands to the left of the box, as high as it was */
@@ -77,7 +79,7 @@ export class Over {
     const coming = men.length > 0 && Math.min(...men.map((f) => far(f.pos))) > 14 ? men.reduce((a, b) => (far(b.pos) < far(a.pos) ? b : a)) : null;
     for (const f of men) add({ x: f.pos.x, y: f.pos.y + (f === coming ? 2.6 : 1.2), z: f.pos.z }, f.act && !f.act.tell.done ? 'foe hot' : 'foe', f === coming && !this.plates.some((p) => p.foe === f && p.seen)); if (comes && !men.length) add(comes, 'foe', true);
     while (this.pointers.length < all.length) { const way = h('i'), far = h('span'), el = h('div', 'mmo-pointer', way, far); this.root.append(el); this.pointers.push({ el, way, far }); }
-    this.pointers.forEach((p, i) => { const s = all[i]; p.el.hidden = !s; if (!s) return; const cls = `mmo-pointer ${s.cls}`; if (p.el.className !== cls) p.el.className = cls; p.el.style.transform = `translate(-50%, -50%) translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`; put(p.way, 'transform', `rotate(${s.turn.toFixed(2)}rad)`); say(p.far, s.text); });
+    this.pointers.forEach((p, i) => { const s = all[i]; p.el.hidden = !s; if (!s) return; const cls = `mmo-pointer ${s.cls}`; if (p.el.className !== cls) p.el.className = cls; p.el.style.transform = `translate(-50%, -50%) translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`; put(p.way, 'transform', `rotate(${s.turn.toFixed(2)}rad)`); say(p.far, s.text); put(p.far, 'transform', `translateX(${farAt(s.x, s.text, innerWidth).toFixed(1)}px)`); });
   }
 
   /** he is asked to hold his blade up, and has no breath for it: the frame's breath flashes (hud.ts) */ winded = false; /** this hold has stopped its one blow, and he still has the key down */ private used = false;
