@@ -78,6 +78,7 @@ const HEARD: Partial<Record<ShekEvent['type'], readonly [string, 'his' | 'mine' 
 export const shek = (city: Game, door: Doorway, nav: () => Nav | null = () => null): Beat => ({ game, fresh, tries }) => {
   const to = (p: Vec): Vec => door.to(p.x, p.y, p.z), his = (): Vec => door.from(fight.foe.pos);
   if (fresh || !tries) { game.put('start'); game.light.reset(); } keeper(game).away();
+  /* (the guards and the roofs lie before him: with what they have left him of his health nobody begins this. Whoever has lost to him gets up whole) */ { const { fighter } = city.fight; if (fighter.alive) fighter.hp = Math.max(fighter.hp, Math.round(fighter.maxHp * .8)); }
   const air = airOf(game); air.clears(); let over = 0; const { him, scene } = game;
   const fight = new ShekFight(city.fight, { at: to(YARD.at), trough: to(YARD.trough), pipe: to(YARD.pipe), spots: YARD.spots.map(to), nav: nav(), tries, level: LEVEL, on: (e) => {
     const s = HEARD[e.type]; if (s) city.sound(s[0], s[1] === 'his' ? fight.foe.pos : s[1] === 'mine' ? city.hero.pos : fight.pipe.pos); if (e.type === 'cord') air.comes();
