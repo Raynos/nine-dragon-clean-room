@@ -27,3 +27,7 @@ it('while the place is being built, only what lies over the picture goes through
   g.as('over', () => { came = [g.lets(over, glow), g.lets(wall, wall.material)]; }); expect(came).toEqual([true, false]); expect(g.mode).toBe('first'); expect(g.lets(wall, wall.material)).toBe(true);
   expect(() => g.as('over', () => { throw new Error('no picture'); })).toThrow('no picture'); expect(g.mode).toBe('first');
 });
+it('lets the street\'s people into the first picture, all with one shader, and their shade on the floor later', () => {
+  const g = new Gate(personOf), scene = new THREE.Scene(), folk = lit('crowd, far'), shade = lit('crowd, floor shade'); shade.transparent = true; g.mode = 'first'; const [a, b, s] = [at(20, folk, scene), at(30, folk, scene), at(20, shade, scene)];
+  expect([g.lets(a, folk), g.lets(b, folk), g.lets(s, shade)]).toEqual([true, true, false]); const wash = lit('washing'); expect(g.lets(at(5, wash, scene), wash)).toBe(false);
+});

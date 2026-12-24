@@ -12,8 +12,8 @@ import * as THREE from 'three/webgpu';
 
 export type Mode = 'over' | 'first' | 'slow' | 'all';
 /** pictures from one new thing to the next while he walks */ export const EVERY = 3;
-/** lit and solid, and yet nobody misses them in the first second */
-const LATER = /^(Bills|Prints|StreetPrints|washing|leaves|travel stop|old bronze|crowd|eye shade)/;
+/** Lit and solid, and yet nobody misses them in the first second. (Not the street's people: they were in it, and the square stood empty in his first picture. One shader is enough for all of them, 24 December 2026) */
+const LATER = /^(Bills|Prints|StreetPrints|washing|leaves|travel stop|old bronze|eye shade)/;
 
 /** the outermost thing it hangs in below the scene; null: it is in no scene, and lies over the whole picture */
 const top = (o: THREE.Object3D): THREE.Object3D | null => { let at = o; while (at.parent) { if ((at.parent as THREE.Scene).isScene) return at; at = at.parent; } return null; };
