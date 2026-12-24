@@ -4,12 +4,15 @@ import { one } from './climbs.mjs';
 
 export const save = 'square', as = { level: 1, coins: 0 }, opens = ['shutter-street'];
 const Y = 250.12, here = (w) => w.p.evaluate(() => { const { hero, fight } = window.one.game; return { st: hero.st, x: hero.pos.x, y: hero.pos.y, z: hero.pos.z, hp: Math.round(fight.fighter.hp) }; });
-const GANG = 'shutter-street.locks', use = async (w, what) => { const v = await w.is(); w.check(what, !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(1800); w.say('   it says:', (await w.words(500)).slice(-220)); } };
+const GANG = 'shutter-street.locks', JOB = 'Whose lock is it?', use = async (w, what) => { const v = await w.is(); w.check(what, !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(1800); w.say('   it says:', (await w.words(500)).slice(-220)); } };
 export default [
-  ['gang', 240, async (w) => {
+  ['gang', 300, async (w) => {
     if (!(await w.arrives('dragon-gate/stop'))) return;
-    /* (round the temple in the east: it stands between the stop and the gate) */ for (const [x, z] of [[12, 105.5], [11.5, 126.5], [10, 133.5], [9, 141.5], [1, 149.5], [1, 164], [1, 180], [1, 194]]) { await w.e.walk(x, z, 1, 16, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > 3) { w.check('on the way to the gate', false, `${x}, ${z}: ${JSON.stringify(q)}`); break; } } const v = await here(w); w.check('through the passage and down the street by keys', v.z > 190 && Math.abs(v.y - Y) < .4, JSON.stringify(v));
-    await w.gang(GANG, [1, Y, 200], w.SOUTH, { pays: true });
+    /* (round the well and the temple in the west, as the square's own people go: at the well's north-east corner a stair goes down) */ for (const [x, z] of [[-4, 90], [-4, 97.4], [-11.55, 100.4], [-11.55, 126.8], [-11.5, 143], [1, 149.5], [1, 164], [1, 180], [1, 194]]) { await w.e.walk(x, z, 1, 16, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > 3) { w.check('on the way to the gate', false, `${x}, ${z}: ${JSON.stringify(q)}`); break; } } const v = { ...(await here(w)), coins: (await w.is()).coins }; w.check('through the passage and down the street by keys', v.z > 190 && Math.abs(v.y - Y) < .4, JSON.stringify(v));
+    // (a beginner meets two of them at a time, and the contract wants three: the next two come to him. Paid it is when its name is gone from his screen, not when he has coins)
+    const has = async () => (await w.words(4000)).includes(JOB); w.check('the contract is his', await has(), JOB);
+    for (let i = 0; i < 3 && (await has()); i++) { await w.until((q) => q.men, 60, GANG); if (!(await w.gang(GANG, [1, Y, 200], w.SOUTH, { pays: false }))) return; await w.wait(3000); }
+    const v2 = await w.is(); w.check('the contract is paid', !(await has()) && v2.coins > v.coins, w.text(v2));
   }],
   // (contracts come one after the other: this one is his once the gang's is paid)
   ['key', 150, async (w) => {
