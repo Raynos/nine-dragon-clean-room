@@ -5,11 +5,12 @@ import { copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { UPRIGHT, byFinger } from '../zone/by-finger.mjs';
 
-export async function onGlass(id, size = UPRIGHT) {
+/** `from`: opened in that beat of it (src/zone/stories/from.ts), for a mission too long for one machine */
+export async function onGlass(id, size = UPRIGHT, from = null) {
   process.env.MISSION = id; process.env.COMMIT ||= 'this one';
   // (only for whoever plays it: a list of all walks must write nothing)
   if (/walk[\w-]*\.mjs$/.test(process.argv[1] ?? '')) copyFileSync(/* (what the clean run left, or while it hasn't come so far a made one) */ ['kept', 'made'].map((x) => join(import.meta.dirname, `${x}/m${Number(id.slice(1)) - 1}.json`)).find(existsSync), join(import.meta.dirname, '../saves/left.json'));
-  const { save, url, brings, default: parts } = await import('../walks/the-chain.mjs');
+  const { save, url: whole, brings, default: parts } = await import('../walks/the-chain.mjs'), url = from ? `${whole}&from=${from}` : whole;
   const all = byFinger(parts, { gentle: true }), [name, secs, play] = all.at(-1);
   // (played here with pictures, tools/walk.mjs has none: one every six seconds, whatever is done just then)
   all[all.length - 1] = [name, secs, async (w) => {
