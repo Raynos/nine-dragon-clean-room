@@ -43,7 +43,7 @@ function leaps(n: Now): () => void {
     const h = n.g.hero, p = ROOFS_AT.from(h.pos), near = n.g.fight.foes.some((f) => f.alive && f.awake && !f.yielded && flat(f.pos, h.pos) < 5 && Math.abs(f.pos.y - h.pos.y) < 1.6); if (near && h.grounded) { blow(); return; }
     n.hand = his; rests(n); if (press(n)) return; const k = roofOf(p), to = (x: number, z: number): void => { goes(n, ROOFS_AT.to(x, 0, z), 0.1); }; off = h.grounded ? 0 : off + DT; const jump = (yes: boolean): void => { if (yes && !n.hand.isHeld('jump')) n.hand.press('jump'); else if (!yes && n.hand.isHeld('jump')) n.hand.release('jump'); };
     if (h.st === 'wallrun') { off += DT; to(3.6, p.z - 4); jump(off > 0.9 && off < 1.3); return; } if (k === 3) { jump(false); to(HATCH.x, HATCH.z + 1); return; }
-    const [x, edge, over] = k === 0 ? [0, -13.2, -19] : k === 1 ? [2.6, -24.6, -40] : [-1.4, -48.8, -53]; if (h.grounded) { jump(p.z <= edge); to(p.z <= edge + 0.6 && k === 1 ? 5 : x, p.z <= edge + 0.6 ? p.z - 4 : Math.min(p.z - 1.5, edge - 1)); } else { jump(off < 0.3); to(k === 1 && p.z < -29 ? -0.5 : k === 1 ? 5 : x, over); }
+    const [x, edge, over] = k === 0 ? [0, -13.2, -19] : k === 1 ? [2.6, -24.6, -40] : [-1.4, -48.8, -53]; if (h.grounded) { /* (from the second roof he runs at the wall from close by it: from its middle he would not reach it) */ if (k === 1 && p.x < 2.1 && p.z < edge + 2.2) { jump(false); to(2.6, edge + 2.6); return; } jump(p.z <= edge); to(p.z <= edge + 0.6 && k === 1 ? 5 : x, p.z <= edge + 0.6 ? p.z - 4 : Math.min(p.z - 1.5, edge - 1)); } else { /* (longer, and his umbrella opens: he would sail over the roof) */ jump(off < 0.16); to(k === 1 && p.z < -29 ? -0.5 : k === 1 ? 5 : x, over); }
   };
 }
 export const hands8: Plays = {
