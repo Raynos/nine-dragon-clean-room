@@ -10,10 +10,10 @@ const way = (to: string) => ({ at: { x: 20, y: 0, z: 10 }, facing: Math.PI / 2, 
 const card = (id: string, x: number, more: Partial<Card> = {}): Card => ({ id, number: x, name: id, box: box(x), spots: {}, ...more });
 const him = (x: number, grounded = true) => ({ pos: { x, y: 0, z: 10 }, facing: 0, grounded, dead: false });
 
-test('a way is closed while the district behind it is not open, and opens with it', () => {
-  const a = card('a', 0, { open: true, ways: [way('b')] });
-  expect(closed([a, card('b', 20)], () => false)).toHaveLength(1); expect(closed([a, card('b', 20, { open: true })], () => false)).toHaveLength(0);
-  expect(closed([card('a', 0, { ways: [way('b')] })], () => false)).toHaveLength(0);
+test('a way is closed only into a district that a mission has shut for him, never into what is not dressed yet', () => {
+  const a = card('a', 0, { open: true, ways: [way('b')] }), after = { mission: 'm9', card: {} };
+  expect(closed([a], () => false)).toHaveLength(0); expect(closed([a, card('b', 20)], () => false)).toHaveLength(0); expect(closed([a, card('b', 20, { open: true, after })], () => false)).toHaveLength(0);
+  expect(closed([a, card('b', 20, { after })], () => false)).toHaveLength(1); expect(closed([card('a', 0, { ways: [way('b')] }), card('b', 20, { after })], () => false)).toHaveLength(0);
 });
 test('outside he is set back to where he last stood, later from the air than from the ground', () => {
   for (const [grounded, s] of [[true, 1], [false, 3]] as const) {
@@ -50,7 +50,7 @@ test('a long wall counts as it stands, turned by a quarter', () => {
   const { hx, hz } = spread({ x: 0, y: 0, z: 0, hx: 4.5, hy: 1, hz: 0.2, yaw: Math.PI / 2 }); expect(hx).toBeCloseTo(0.2); expect(hz).toBeCloseTo(4.5);
 });
 test('a gate that a mission opens is its district\'s own until then', () => {
-  const all = [card('a', 0, { open: true, ways: [{ ...way('b'), until: 'm18' }] })]; expect(closed(all, () => false)).toHaveLength(0); expect(closed(all, () => true)).toHaveLength(1);
+  const all = [card('a', 0, { open: true, ways: [{ ...way('b'), until: 'm18' }] })]; expect(closed(all, () => false)).toHaveLength(0); expect(closed(all, () => true)).toHaveLength(0);
 });
 test('nothing is a border while no district is open', () => { const e = new Edge([card('a', 0)]); for (let i = 0; i < 100; i++) expect(e.tick(him(500), 0.1)).toBeNull(); });
 test('the cells to bake are those a box touches, and two boxes in one column make it taller', () => {

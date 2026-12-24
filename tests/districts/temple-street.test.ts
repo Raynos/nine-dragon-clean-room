@@ -29,7 +29,7 @@ test('nobody lives in the robbers\' bay', () => { const { min, max } = zone.camp
 
 test('it is open: every spot is inside, and both ends are shut', () => {
   const mine = CARDS.find((c) => c.id === card.id)!, e = new Edge([mine]); expect(mine.open).toBe(true);
-  for (const [k, { at }] of Object.entries(mine.spots)) expect(e.inside(at), k).toBe(true); expect(closed([mine], () => true).map((w) => w.to).sort()).toEqual(['riverside-street', 'temple-stair-low', 'temple-stair-low', 'temple-yard']);
+  for (const [k, { at }] of Object.entries(mine.spots)) expect(e.inside(at), k).toBe(true); expect(mine.ways!.map((w) => w.to).sort()).toEqual(['riverside-street', 'temple-stair-low', 'temple-stair-low', 'temple-yard']); expect(closed([mine], () => true)).toEqual([]);
   expect(e.inside(toCity(0, -20, 20))).toBe(false); expect(e.inside(toCity(-3, 0, 70))).toBe(false);
 });
 

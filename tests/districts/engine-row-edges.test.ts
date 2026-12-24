@@ -68,5 +68,5 @@ describe('the edge of Engine Row', () => {
 
 it('is open: every spot of it is inside, and one way leads out of it on foot, the stair out of the gorge', () => {
   const mine = () => CARDS.find((c) => c.id === card.id)!; expect(mine().open).toBe(true); const e = new Edge([mine()]);
-  for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true).map((w) => w.to), 'shut without the stair').toEqual(['last-stair']);
+  for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true), 'no shutter').toEqual([]);
 });
