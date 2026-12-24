@@ -59,6 +59,8 @@ const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId
   'lights-out': { with: 'hum-stops', till: 'blackout_down' }, bulb: { till: 'neon_buzz' }, 'lamps-on': { with: 'hum-back', till: 'blackout_up' }, grille: { till: 'wall_fall' },
   // (mission 4: three knocks from inside, and eighty-eight people clap, for a long time)
   clapping: { gain: 0.6 },
+  // (mission 19: the house laughs at a joke; and once more, up to the cut 2.35 s later, where it stops dead. Two names, for the takes of one are drawn by lot)
+  laughing: { gain: 0.7, film: true }, 'laughing-cut': { gain: 0.8, film: true },
   // (mission 6: the Red Door's second fall, 13 s in one piece)
   'house-falls': { gain: 0.8, till: 'block_fall', film: true },
 };

@@ -5,6 +5,8 @@ one-boots.*        computed by tools/sound/crowd.py: forty heels at once.
 all others         machine-made by MOSS-SoundEffect v2 (Apache 2.0) from a
                    written description, cut as tools/sound/picks-m1.json says.
 one-clapping.*     computed by tools/sound/rooms.py: eighty-eight people.
+one-laughing*      computed by tools/sound/laugh.py: a hundred and seventy
+                   people. No recording and no model.
 one-house-falls.*  computed by tools/sound/house_falls.py from the recording of
                    the Red Door's fall. The drips and far voices at its end are
                    our own loops one-drips and one-market (see loops/SOURCE.txt).
