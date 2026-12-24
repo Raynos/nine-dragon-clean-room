@@ -20,5 +20,5 @@ export const card: Card = {
     rise: mark(15, -1.6, 2.4, 90), bath: mark(17, -1, 1.6, 180), landing: mark(24, .4, 1.5, 180), clinic: roof(25, -1.2, -9.6, 0), trader: roof(30, 1.25, -8.1, 0), 'trader-keeper': roof(30, 1.1, -6.35, 180), noodles: roof(35, -1.1, -8.6, 0), 'noodles-keeper': roof(35, -1.1, -6.45, 180),
     board: roof(34, .9, -7.5, 0), camp: roof(37, -.8, -9.6, 180), boilers: roof(44, -.8, -9.8, 180), city: roof(36, -.6, -11.7, 180), top: roof(47, .6, -11.6, 180), /** on the sixth of the seven houses */ 'house-roof': mark(32, -1, -8, 180, 11.65),
   },
-  stops: {},
+  open: true, stops: {},
 };
