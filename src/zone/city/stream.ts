@@ -25,18 +25,22 @@ import { Cleared } from './cleared';
 import { inside, spread, type Box, type Card } from './district';
 import type { Land } from './land';
 
-const meets = (id: CellId, { min, max }: Box): boolean => { const c = cellMid(id), h = M.cellSize / 2; return (['x', 'y', 'z'] as const).every((a) => c[a] - h < max[a] && c[a] + h > min[a]); };
+const meets = (id: CellId, { min, max }: Box, more = 0): boolean => { const c = cellMid(id), h = M.cellSize / 2 + more; return (['x', 'y', 'z'] as const).every((a) => c[a] - h < max[a] && c[a] + h > min[a]); };
 interface Him { pos: Vec; vel: Vec; grounded: boolean; dead: boolean }
 
 export class CityGround {
   readonly place: Place; readonly nav = new TileNav(); private readonly wide: Wide | null; readonly stream: CellStream; readonly far: FarView<Mesh>;
   /** boxes whose plain pieces are not drawn: a district has its own look there (dress.ts) */
   private readonly hidden = new Map<string, readonly Box[]>();
-  private readonly bare = (b: BoxCol): boolean => { if (!this.hidden.size) return false; const s = spread(b); for (const all of this.hidden.values()) for (const box of all) if (inside(s, box)) return true; return false; };
+  /** Is a piece of this cell hidden? The boxes that touch the cell are picked out once: most cells touch none, and one has up to 5,000 pieces */
+  private bareIn(id: CellId): (b: BoxCol) => boolean {
+    const l: Box[] = []; for (const all of this.hidden.values()) for (const box of all) if (meets(id, box, 0.01)) l.push(box); if (!l.length) return () => false;
+    return (b) => { let s: ReturnType<typeof spread> | null = null; for (const box of l) { const { min, max } = box; if (b.x >= min.x && b.x <= max.x && b.y >= min.y && b.y <= max.y && b.z >= min.z && b.z <= max.z && inside(s ??= spread(b), box)) return true; } return false; };
+  }
   /** How often that has changed, and what it was when a cell was made. A cell waits some ticks between being made and being put in: if a
    *  district came meanwhile, it would be drawn with the plain pieces under the district's own */
   private turns = 0; private readonly madeAt = new Map<CellId, number>();
-  private fresh(id: CellId): PageCell { did('streets'); this.madeAt.set(id, this.turns); return this.cells.make(id, (b) => this.phys.absent(b) || this.bare(b)); }
+  private fresh(id: CellId): PageCell { did('streets'); this.madeAt.set(id, this.turns); const bare = this.bareIn(id); return this.cells.make(id, (b) => this.phys.absent(b) || bare(b)); }
   hides(card: Card, yes: boolean): void {
     if (!card.covers?.length || yes === this.hidden.has(card.id)) return; this.turns++; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
     for (const id of this.cells.ids) if (card.covers.some((b) => meets(id, b))) this.far.again(id);
@@ -63,7 +67,7 @@ export class CityGround {
       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); },
     });
     const ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b))]));
-    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || this.bare(b)).mesh; } }, drawing.whole(rooms), seen);
+    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || bare(b)).mesh; } }, drawing.whole(rooms), seen);
     for (const id of ways?.ids ?? []) this.nav.gates(id, ways!.gates(id));
   }
   static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; ways: Ways | null; /** cut beforehand */ land?: Land | null }): Promise<CityGround> {
