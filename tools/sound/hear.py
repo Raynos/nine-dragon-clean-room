@@ -32,11 +32,11 @@ def number(n):
 
 NUMBERS = {**{str(n): number(n) for n in [*range(1000), *range(1000, 100000, 1000)]}, '640': 'six forty', '610': 'six ten', '610s': 'six tens', 'alright': 'all right', 'mister': 'mr', 'goodnight': 'good night'}
 # (what sounds the same is the same: buy and by)
-SAME = {'kwang': 'kwong', 'cue': 'queue', 'soared': 'sword', 'residence': 'residents', 'sheck': 'shek', 'bohs': 'bos', 'buy': 'by', 'bye': 'by', 'their': 'there', 'theyre': 'there', 'youre': 'your', 'to': 'two', 'too': 'two', 'for': 'four', 'hear': 'here', 'know': 'no', 'right': 'write', 'hole': 'whole', 'sea': 'see', 'sun': 'son', 'threw': 'through', 'wear': 'where', 'knew': 'new', 'won': 'one', 'ate': 'eight', 'grey': 'gray', 'colour': 'color', 'metres': 'meters', 'metre': 'meter', 'mock': 'mok', 'sze': 'see', 'tsay': 'tse', 'xie': 'tse', 'syoo': 'siu', 'sue': 'siu', 'oh': 'au', 'ow': 'au', 'loh': 'lo', 'low': 'lo', 'boh': 'bo', 'beau': 'bo', 'bow': 'bo', 'kwahn': 'kwan', 'quan': 'kwan', 'soong': 'sung', 'song': 'sung', 'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighbours', 'neighbor': 'neighbour', '6th': 'sixth', 'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
+SAME = {'mom': 'mum', 'moms': 'mums', 'seung': 'sung', 'kyoo': 'kiu', 'q': 'kiu', 'tie': 'tai', 'thai': 'tai', 'tahk': 'tak', 'tack': 'tak', 'ung': 'ng', 'tahm': 'tam', 'tom': 'tam', 'chung': 'cheung', 'kwang': 'kwong', 'cue': 'queue', 'soared': 'sword', 'residence': 'residents', 'sheck': 'shek', 'bohs': 'bos', 'buy': 'by', 'bye': 'by', 'their': 'there', 'theyre': 'there', 'youre': 'your', 'to': 'two', 'too': 'two', 'for': 'four', 'hear': 'here', 'know': 'no', 'right': 'write', 'hole': 'whole', 'sea': 'see', 'sun': 'son', 'threw': 'through', 'wear': 'where', 'knew': 'new', 'won': 'one', 'ate': 'eight', 'grey': 'gray', 'colour': 'color', 'metres': 'meters', 'metre': 'meter', 'mock': 'mok', 'sze': 'see', 'tsay': 'tse', 'xie': 'tse', 'syoo': 'siu', 'sue': 'siu', 'oh': 'au', 'ow': 'au', 'loh': 'lo', 'low': 'lo', 'boh': 'bo', 'beau': 'bo', 'bow': 'bo', 'kwahn': 'kwan', 'quan': 'kwan', 'soong': 'sung', 'song': 'sung', 'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighbours', 'neighbor': 'neighbour', '6th': 'sixth', 'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
 
 
-def words(text, digits=False):
-    text = re.sub(r'(?<=\d),(?=\d{3})', '', re.sub(r'\[.*?\]|\(.*?\)', ' ', text)).lower().replace('’', "'").replace("'ll", ' will').replace("'ve", ' have').replace("'re", ' are').replace("'s", ' is').replace("'", '').replace(',000', '000').replace('any more', 'anymore').replace('hundred and ', 'hundred ').replace('a hundred', 'one hundred').replace('a thousand', 'one thousand').replace('ive a ', 'i have a ')
+def words(text, digits=False, short=False):
+    text = re.sub(r'(?<=\d),(?=\d{3})', '', re.sub(r'\[.*?\]|\(.*?\)', ' ', text)).lower().replace('’', "'").replace("'ll", ' will').replace("'ve", ' have').replace("'re", ' are').replace("'s", 's' if short else ' is').replace("'", '').replace(',000', '000').replace('any more', 'anymore').replace('hundred and ', 'hundred ').replace('a hundred', 'one hundred').replace('a thousand', 'one thousand').replace('ive a ', 'i have a ')
     if digits:
         text = re.sub(r'\d(?=\d)', r'\g<0> ', text)
     out = []
@@ -58,9 +58,9 @@ def distance(a, b):
 
 
 def wrong(want, said):
-    """Wrong words over right words. Watergate and water gate are the same, and so are 417 and four-one-seven"""
+    """Wrong words over right words. Watergate and water gate are the same, and so are 417 and four-one-seven, and stairs and stair's"""
     a, tries = words(want), [words(said), words(said, True)]
-    return 0 if ''.join(a) in [''.join(b) for b in tries] else round(min(distance(a, b) for b in tries) / max(1, len(a)), 2)
+    return 0 if ''.join(a) in [''.join(b) for b in tries] or words(want, False, True) == words(said, False, True) else round(min(distance(a, b) for b in tries) / max(1, len(a)), 2)
 
 
 heard = {}
