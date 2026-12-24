@@ -72,6 +72,6 @@ export const GRILLE = { s: sOf(118), q: .7, half: 1.15 } as const;
 /** a place by name */
 export const mark = (s: number, q: number, more = 0): { at: { x: number; y: number; z: number }; facing: number } => { const [x, y, z] = spot(s, q, .05); return { at: { x, y, z }, facing: (south(s) + more) * Math.PI / 180 }; };
 /** The lamps of the melt, the first of the street's: over the channel every 3.3 m, and one over the bed. `u` is how far down the channel */
-export const GLOWS: readonly { s: number; q: number; u: number; power: number }[] = [...[0, 1, 2, 3, 4, 5].map((i) => ({ s: 32 + i * 3.3, q: CHANNEL.q, u: 1.4 + i * 3.3, power: 46 })), /* (the bed's: weak, or the floor before it outshines the iron) */ { s: 52.5, q: -2.6, u: 21.5, power: 36 }];
+export const GLOWS: readonly { s: number; q: number; u: number; power: number }[] = [...[0, 1, 2, 3].map((i) => ({ s: 32 + i * 5.5, q: CHANNEL.q, u: 1.4 + i * 5.5, power: 69 })), /* (the bed's: weak, or the floor before it outshines the iron) */ { s: 52.5, q: -2.6, u: 21.5, power: 36 }];
 /** where on the street a place of the city lies */
 export function outOf(x: number, z: number): { s: number; q: number } { let s = sOf(z); for (let i = 0; i < 4; i++) { const r = road(s); s = Math.min(LONG, Math.max(0, s + (x - r.x) * r.ax + (z - r.z) * r.az)); } const r = road(s); return { s, q: (x - r.x) * r.az - (z - r.z) * r.ax }; }
