@@ -73,8 +73,8 @@ table "stands" means that the floor is there and has to be dressed.
 | W5  | Riverside, Drowned Market       | the low road, 112 m       | open     |
 | W6  | Riverside, Red Door             | the low road, 157 m       | open     |
 | W7  | Night Market, low road          | dyers' lift, 211 to 64 m  | open     |
-| W8  | Temple Street, Foundry          | street at 110 m           | built    |
-| W9  | Temple Street, The Well         | the low bridge at 160 m   | built    |
+| W8  | Temple Street, Foundry          | street at 110 m           | open     |
+| W9  | Temple Street, The Well         | the low bridge at 160 m   | open     |
 | W10 | Hum Street, White Wards         | the spiral street, 460 m  | open     |
 | W11 | Hum Street, Coffin Row          | the tower's lamp bridge   | open     |
 | W12 | First Station, The Well         | lift under the main tower | open     |
@@ -85,9 +85,9 @@ table "stands" means that the floor is there and has to be dressed.
 | W17 | Coffin Row, Hanging Village     | two stairs, 206 to 325 m  | open     |
 | W18 | Goodnight Bridge, Hanging Vill. | bridge at 338 m, 55 m     | open     |
 | W19 | Engine Row, Goodnight Bridge    | stair down to W18         | open     |
-| W20 | Engine Row, Cloud Gardens       | cable car over the city   | built    |
+| W20 | Engine Row, Cloud Gardens       | cable car over the city   | open     |
 | W21 | Kite Roofs, Station Road        | lift, 250 to 395 m        | open     |
-| W22 | West Market, Foundry            | stair in the south-west   | built    |
+| W22 | West Market, Foundry            | stair in the south-west   | open     |
 
 W17 is no street at 396 m, as this table said (that was its length). It is the chain of
 public stairs in the gorge's west wall: 206 to 250 m, over the north road (W16), 250 to
