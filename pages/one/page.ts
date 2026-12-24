@@ -61,6 +61,7 @@ import { beforeLens, fadeBodies } from '../../src/town/clearing';
 import { More } from './more';
 import { newerHere } from './newer';
 import { AMID, ANEW, arrived, FROM, NOW, Pause, paused, wipe, STAY, STOOD, WORLD } from './pause';
+import { Quiet } from './quiet';
 import { verdict } from './rules';
 import { Spent } from './spent';
 import { scansAfter } from '../../src/look/scans/scans';
@@ -104,7 +105,7 @@ const WITH = ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) < 8 ? 
 interface Goes { place?: string; mission?: string; fresh?: boolean; at?: string }
 /** One stay: a mission, or a place of the city, from the moment he comes in until he leaves. Its fights, words, screen and places are its own. What all of them
  *  share is made once in `boot`: the graphics card, the save, his hands, the sound, the pause */
-interface Stay { readonly game: PlayedGame | null; readonly talking: boolean; readonly film: Scenes; /** he sees it, and plays */ readonly there: boolean; frame(dt: number): void; paused(): ReturnType<typeof paused>; refits(): void; ease(id: EaseId): void; skip(): void; /** the page goes away */ saves(): void; /** he goes, and nothing of it stays behind */ leave(): void; readonly one: object }
+interface Stay { readonly game: PlayedGame | null; readonly talking: boolean; /** a line is up, in a talk or beside it */ readonly speaks: boolean; readonly film: Scenes; /** he sees it, and plays */ readonly there: boolean; frame(dt: number): void; paused(): ReturnType<typeof paused>; refits(): void; ease(id: EaseId): void; skip(): void; /** the page goes away */ saves(): void; /** he goes, and nothing of it stays behind */ leave(): void; readonly one: object }
 async function boot(): Promise<void> {
   if (coarse) { step('waits'); await warned(); } step('begins');
   document.body.classList.add('loading');
@@ -129,11 +130,12 @@ async function boot(): Promise<void> {
   /** the city's file and the shapes of the districts he comes into, side by side and before anything else is asked for */ const soon = (to: Goes): void => { if (to.place !== 'city') return; /* (a mission he has just finished may have opened a district) */ settle(done); scansAfter(import('../../src/zone/city/early').then((m) => m.early({ phone: coarse, done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null }))); }; soon(first);
   const missionAt = (g: Goes): Promise<Mission> => missionOf(g.place !== undefined ? PLACES[g.place].mission : g.mission!), [screen] = await Promise.all([Screen.open(canvas, q), missionAt(first)]); step('screen');
   let now: Stay | null = null; const kept = new KeptPlaces(most(coarse), () => !(now?.game as OneGame | null | undefined)?.fight.fighting);
-  const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), spoken = ctx?.createGain(), voices = ctx && new Voices(ctx, takesOf, spoken); if (spoken) { spoken.connect(ctx!.destination); onSettings((v) => { spoken.gain.value = v.speech * v.master; }); } if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { if (!pause.on) void ctx!.resume(); }); }
+  const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), spoken = ctx?.createGain(), voices = ctx && new Voices(ctx, takesOf, spoken); if (spoken) { spoken.connect(ctx!.destination); onSettings((v) => { spoken.gain.value = v.speech * v.master; }); } if (silent) audio.setMuted(true); else listenToPage(audio, document, window);
+  /* (after the engine's own ear for the page) */ const quiet = new Quiet(audio, ctx, () => !!now?.speaks, document, window);
   if (q.has('new') || q.has('at') || ask) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
   const one = new OneSound(audio);
   screen.renderer.info.autoReset = false; visit.onEase((id) => now?.ease(id));
-  const pause: Pause = new Pause(input, () => now!.paused(), (on) => { /* (he may have put something on) */ if (!on) now?.refits(); if (on) { audio.suspend(); void ctx?.suspend(); } else { audio.resume(); void ctx?.resume(); } });
+  const pause: Pause = new Pause(input, () => now!.paused(), (on, beside) => { /* (he may have put something on) */ if (!on) now?.refits(); quiet.set(on, beside); });
   // (the end's button has the focus. Enter may still be down from leaving a film: that is not pressing it)
   addEventListener('keydown', (e) => { if (e.repeat && document.body.classList.contains('over') && !pause.on) e.preventDefault(); }, true);
   addEventListener('pagehide', () => now?.saves());
@@ -339,7 +341,7 @@ async function boot(): Promise<void> {
   const marksIt = (): void => { if (where && game && !game.hero.dead && game.hero.grounded) { const { pos: { x, y, z }, facing } = game.hero; shelf?.setItem(STOOD, JSON.stringify({ place: goes.place!, at: { x, y, z }, facing, name: free?.where?.(game.hero.pos)?.name ?? free?.ground.name } satisfies Stood)); } };
   let wrote = 0; const saves = (): void => { haul.leaves(); keeper.now(); marksIt(); };
   now = {
-    get game() { return game; }, get talking() { return words.talking; }, get film() { return playingFilm(); }, get there() { return !veiled && !!game; }, frame, skip: () => (town ? town.skip() : run.skip()),
+    get game() { return game; }, get talking() { return words.talking; }, get speaks() { return words.talking || !!words.saying || words.passing; }, get film() { return playingFilm(); }, get there() { return !veiled && !!game; }, frame, skip: () => (town ? town.skip() : run.skip()),
     paused: () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), unstuck: where && goes.place === 'city' ? unstuck : undefined, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, leaves: where ? undefined : () => enters(ARRIVES) }), refits: () => haul.refits(), ease(id) { for (const f of fights) { const is = f.deref(); if (is) is.ease = EASE[id]; } }, saves,
     leave() {
       if (gone) return; gone = true; saves(); haul.ends(); keep(); visit.before.splice(visit.before.indexOf(keep), 1);

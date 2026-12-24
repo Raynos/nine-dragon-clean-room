@@ -43,7 +43,7 @@ export const paused = (o: Does): Page => ({
 
 export class Pause {
   private menu: Menu | null = null; private free = -Infinity; private locked = false; private since = 0; private over = false; private talks = false; private apart = false;
-  constructor(private readonly input: Input, private readonly page: () => Page, private readonly quiet: (on: boolean) => void) {
+  constructor(private readonly input: Input, private readonly page: () => Page, /** `beside`: for a window over the game, and not for the pause itself */ private readonly quiet: (on: boolean, beside?: boolean) => void) {
     // (a hold that goes again at once was never his: the browser takes it back while Escape is still down)
     document.addEventListener('pointerlockchange', () => { const was = this.locked, now = performance.now(); this.locked = !!document.pointerLockElement; if (this.locked) { this.since = now; return; } if (was && !input.gaveBack && !this.menu && now - this.since > 400) { this.free = now; this.stop(); } });
   }
@@ -63,7 +63,7 @@ export class Pause {
   /** a window of somebody else's over the game (his bag): everything stands still as in the pause, without this menu. That window minds its own keys */
   aside(on: boolean): void {
     if (on === this.apart || (on && (this.menu || this.over))) return; this.apart = on; const { input } = this;
-    if (on) { input.letGo(); input.blocked = true; this.quiet(true); this.lets(); return; }
+    if (on) { input.letGo(); input.blocked = true; this.quiet(true, true); this.lets(); return; }
     this.quiet(false); input.update(input.now); input.letGo(); input.blocked = false; input.lock();
   }
   /** the end stands there with its buttons: the game takes the mouse no more */
