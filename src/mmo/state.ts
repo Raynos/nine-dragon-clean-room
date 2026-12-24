@@ -83,9 +83,11 @@ export interface City {
 }
 
 /** The way on foot to a goal: `at` is the next gate or corner on it, `long` about how far it is (m), `name` the next district by its name, or 'a travel stop': nobody can walk there, and `at` and `long` are the stop's */
-export interface Road { goal: Vec; at: Vec; long: number; name?: string }
+export interface Road { goal: Vec; at: Vec; long: number; name?: string; /** in place of 'By way of' that name */ says?: string }
+/** the room he is in (zone/open/rooms.ts): the inside of its door, and what lies in it */
+export interface InRoom { door: Vec; holds(p: Vec): boolean }
 export class Mmo {
-  /** the ways to what the tracker shows (zone/open/road.ts); none for what lies before him or can't be reached on foot */ roads: readonly Road[] = [];
+  /** the ways to what the tracker shows (zone/open/road.ts); none for what lies before him or can't be reached on foot */ roads: readonly Road[] = []; within: InRoom | null = null;
   road(goal: Vec | null | undefined): Road | null { return (goal && this.roads.find((r) => Math.hypot(r.goal.x - goal.x, r.goal.y - goal.y, r.goal.z - goal.z) < 0.5)) || null; }
   /** where he has to go for that now: the next corner of the way there, or the thing itself */ lead(goal: Vec | null): Vec | null { return this.road(goal)?.at ?? goal; }
   /** who he is by now: written by whoever pays him, from the save (visit.earner) */

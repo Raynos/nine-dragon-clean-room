@@ -56,7 +56,7 @@ export default {
      *  places that lies least out of the way, till he is there or near enough to the gate */
     let between: { to: Vec; at: Vec } | null = null;
     const over = (at: Vec, of: string | undefined): Vec => {
-      const p = hero.pos, d = gap(p, at); if (d < LONG) { between = null; return at; } if (between && gap(between.to, at) < 1 && gap(p, between.at) > 6) return between.at;
+      const p = hero.pos, d = gap(p, at); /* (till he is there, or nearer to the gate than it is: on the line itself the arrow turned with every half step) */ if (between && gap(between.to, at) < 1 && gap(p, between.at) > 6 && d > gap(between.at, at)) return between.at; if (d < LONG) { between = null; return at; }
       const low = Math.min(p.y, at.y) - LEVEL, high = Math.max(p.y, at.y) + LEVEL, [best] = Object.values(CARDS.find((c) => c.id === of)?.spots ?? {}).map((s) => s.at).filter((s) => { const a = gap(p, s); return a > HOP[0]! && a < FAR - 10 && s.y > low && s.y < high && gap(s, at) < d - BRINGS; }).sort((a, b) => Number(gap(p, a) > HOP[1]!) - Number(gap(p, b) > HOP[1]!) || gap(p, a) + gap(a, at) - gap(p, b) - gap(b, at));
       between = best ? { to: { ...at }, at: { ...best } } : null; return best ?? at;
     };
@@ -76,6 +76,7 @@ export default {
     /** Between two districts he is in none: whoever begins there is in the one of the nearest place that has a name. (Between the square and West Market he had no arrow at all) */
     const nearby = (p: Vec): string | undefined => { let id: string | undefined, least = Infinity; for (const c of CARDS) if (c.open) for (const s of Object.values(c.spots)) { const d = gap(p, s.at); if (d < least) { least = d; id = c.id; } } return id; };
     const to = (goal: Vec): Road | null => {
+      /* (out of a room first: in Tailor Siu's the arrow pointed through the wall at a corner of the street) */ const { within } = mmo; if (within) return within.holds(goal) ? null : { goal, at: within.door, long: gap(hero.pos, within.door) + gap(within.door, goal), says: 'Go out first' };
       const on = whose(hero.pos, null)?.id; if (on && on !== last && !(on === before && stood && gap(hero.pos, stood) < BACK)) { before = last; last = on; } if (on === last) stood = { ...hero.pos }; if (last === undefined) last = nearby(hero.pos); const is = last; /* (on a long stair between two he is in neither, however far down, and a terrace may go on beside the next one's road: he has turned round only if he is further from where the way goes than the gate) */ if (past && (is !== past.from || (on && gap(hero.pos, past.at) > BEHIND && gap(hero.pos, past.next) > gap(past.at, past.next)))) past = null;
       const stop = road(hero.pos, goal, CARDS, gates, past?.to ?? is) ? null : byStop(goal, past?.to ?? is), aim = stop ?? goal; let all = road(hero.pos, aim, CARDS, gates, past?.to ?? is); if (!all) return null; if (all.length && gap(hero.pos, all[0]!.at) < PASSED) { past = { ...all[0]!, from: is, next: all[1]?.at ?? aim }; all = all.slice(1); }
       const [first] = all, at = corner(over(climb(cage(first?.at ?? aim, past?.to ?? is), past?.to ?? is), past?.to ?? is)), name = first && CARDS.find((c) => c.id === first.to)?.name, here = CARDS.find((c) => c.id === is)?.name;

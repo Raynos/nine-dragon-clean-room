@@ -25,6 +25,7 @@ import type { Anchor } from '../../core/hook';
 import { brings } from '../people';
 import './rooms.css';
 import roomsPart from '../parts/rooms';
+import type { InRoom } from '../../mmo/state';
 import { comesIn, faces, goesOut, holds, hull, into, placeIn, type Does, type Lives, type Piece, type RoomCard, type Side } from '../rooms/card';
 import { LAMP, POWER, front } from '../rooms/front';
 import { RoomLens } from '../rooms/lens';
@@ -73,18 +74,20 @@ class Made {
   }
 }
 /** the room he is in (a story that has one of its own opens it so too: src/one/stories/city/twelve-a-minute.ts) */
+/** for the arrow (road.ts): the inside of the door, where 'Go out' stands; and is a goal in this very room? */
+export const roomOf = (card: RoomCard): InRoom => ({ door: placeIn(card, 0, card.size[1] / 2 - 0.3), holds: (p) => holds(card, p, 0.5) });
 export class Within {
   /** his hands are at one of them: the lens is there, and nothing stands before it */ busy = false; /** walls that are not drawn just now: a story has its own there, with an open door in it */ readonly without = new Set<Side>();
   private readonly body; private readonly off = new Set<number>(); private wait = 0; private readonly black: THREE.Mesh; private readonly gone: () => void;
   /** (no iron of the street's holds his line in here: it would pull him out through the wall) */ private readonly none = (): readonly Anchor[] => []; private readonly irons;
-  private readonly quiet = (): boolean => true; private readonly was;
+  private readonly quiet = (): boolean => true; private readonly was; private readonly his: InRoom;
   constructor(private readonly o: Zone, readonly of: string, readonly card: RoomCard, private readonly props: Props, private readonly made = new Made(o, card, props)) {
     const { phys } = o.fight, m = hull(card); props.group.visible = true;
     this.body = phys.platform(solids(card)); phys.movePlatform(this.body, 0, 0, 0); this.clears(); /* (or he would stand on nothing for a tick) */ phys.step();
     const dark = new THREE.MeshBasicNodeMaterial({ color: 0, side: THREE.BackSide, fog: false }); this.black = new THREE.Mesh(new THREE.BoxGeometry((m.hx + ROUND) * 2, m.hy * 2 + ROUND, (m.hz + ROUND) * 2), dark); this.black.name = 'round the room'; /* (it begins right under the floor: whoever walks in the street below is behind it) */ this.black.position.set(m.x, m.y + ROUND / 2, m.z); this.black.rotation.y = card.door.out; o.game.scene.add(this.black);
     indoors(card.lamps.map((l) => { const p = placeIn(card, l.at[0], l.at[2], l.at[1]); return { at: [p.x, p.y, p.z] as const, colour: l.colour, power: l.power, shade: shadeOf(card, l) }; }));
     const all = (card.lives ?? []).filter((l) => !l.hours || o.clock.between(l.hours[0], l.hours[1])).map((l, i) => this.man(l, i)), r = Math.hypot(m.hx, m.hz); this.gone = brings(o.game.scene, { on: of, box: { min: { x: m.x - r, y: m.y - m.hy, z: m.z - r }, max: { x: m.x + r, y: m.y + m.hy, z: m.z + r } }, now: () => all });
-    this.irons = o.game.hero.moreHooks; o.game.hero.moreHooks = this.none; this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
+    o.mmo.within = this.his = roomOf(card); this.irons = o.game.hero.moreHooks; o.game.hero.moreHooks = this.none; this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
   }
   get tables(): readonly Table[] { return this.made.tables; }
   private man(l: Lives, i: number): Live {
@@ -105,7 +108,7 @@ export class Within {
   tick(dt: number): void { const { hum } = this.card; if (hum && (this.hum -= dt) <= 0) { this.hum = hum.every * (0.6 + Math.random() * 0.8); this.o.game.sound(hum.id, placeIn(this.card, 0, -this.card.size[1] / 2, 1)); } if ((this.wait -= dt) <= 0) { this.wait = AGAIN; this.clears(); } }
   end(): void {
     const { phys, dens } = this.o.fight, { world } = phys; for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); }
-    world.removeRigidBody(this.body); phys.platforms.delete(this.body); this.props.stop(); this.black.removeFromParent(); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); indoors(null); this.gone(); this.o.game.hero.wade = 1; if (dens.quiet === this.quiet) dens.quiet = this.was; const { hero } = this.o.game; if (hero.moreHooks === this.none) hero.moreHooks = this.irons;
+    world.removeRigidBody(this.body); phys.platforms.delete(this.body); this.props.stop(); this.black.removeFromParent(); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); indoors(null); this.gone(); this.o.game.hero.wade = 1; if (dens.quiet === this.quiet) dens.quiet = this.was; if (this.o.mmo.within === this.his) this.o.mmo.within = null; const { hero } = this.o.game; if (hero.moreHooks === this.none) hero.moreHooks = this.irons;
   }
 }
 
