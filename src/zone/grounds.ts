@@ -204,6 +204,7 @@ export class Grounds {
   private felled: string | null = null;
   private after(): void {
     const { felled: id, fight, visit, save: { on }, ground, job } = this, { fighter } = fight, c = ground.camps.find((x) => x.id === id); if (!c || !fighter.alive || fighter.down) return; this.felled = null;
+    /* (in a dungeon they are the way on: whoever loses to them finds them there again, all of them, and keeps his contract. They went for half an hour, and he walked past) */ if (ground.closed) { fight.dens.leaves(c.id, 0); this.t = 0; return; }
     if (job && on[this.key()] && this.camp(job)?.c.id === id) delete on[this.key()]; if (this.fresh && !c.hard) { const { bands, less } = this.save; less[c.id] = 1; /* (the same ones again, not those after them) */ if (!this.empty.get(c.id)) bands[c.id] = (bands[c.id] ?? 0) - 1; } visit.city.beat(c.id); if (this.fresh && !c.hard) visit.city.hurry(c.id, NEW.next, c.respawn); fight.dens.leaves(c.id, c.respawn ?? 0); this.t = 0; this.soon();
   }
   private get save() { return this.visit.file.hero.get(jobsPart); }
