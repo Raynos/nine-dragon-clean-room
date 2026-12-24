@@ -5,6 +5,7 @@ export const opens = ['coffin-stair', 'cliff-stair', 'last-stair', 'goodnight-br
 const LOW = [['the lookout\'s end, to the gorge', -8.9, 249.1, 76.4, -20, 60], ['the Long Line at 211', -118, 211, -11.3, -118, 6], ['the steel stair, to the north', -134.7, 213, -28.3, -138, -35], ['the landing at 203', -125.4, 203.33, -37.5, -118, -30], ['the street at 250, to the gorge', -125, 250, -34.5, -118, -28], ['Red Door\'s stair', 136.3, 186.4, 23, 150, 30]];
 const HIGH = [['the wide landing at 306', -163.2, 306.3, -46.9, -156, -39], ['the head of the cliff stair', -163, 325.1, -46, -156, -38], ['the brink of the ledge', -174, 325.2, -61.5, -165, -57], ['Goodnight Bridge\'s square, to the south', 160, 337.75, -53.5, 160.5, -40], ['Goodnight Bridge\'s square, to the east', 173, 337.75, -60.2, 186, -60.6], ['the court at its end, to the east', 178, 330.5, -92, 184, -102]];
 const TOP = [['the bridge under the last stair', -177, 360, -160.4, -170, -162.5], ['the landing at 393', -178.4, 393.8, -164.6, -171, -164.6], ['the fence on the rock, in the south', -192, 400, -159.8, -192, -152], ['the street at 450, to the gorge', -210.6, 450, -183, -202, -183], ['the street at 450, at its northern end', -211, 450, -186.8, -211, -194]];
+/** over a drawn railing with a drop behind it: his freedom goes over those as well */ const RAILS = [['the lofts\' railing on the mill roofs, to the east', 144.2, 440.7, -196.2, 158, -196.5], ['the lofts\' railing on the mill roofs, to the south', 142.3, 440.7, -174.6, 142.6, -160]];
 const is = (w) => w.p.evaluate(() => { const g = window.one.game, h = g.hero, f = g.fight.fighter; return { x: h.pos.x, y: h.pos.y, z: h.pos.z, st: h.st, down: h.grounded || h.st === 'swim' || h.st === 'hang', dead: !!h.dead || !!f.down, hp: Math.round(f.hp), most: Math.round(f.maxHp), roams: h.roams }; });
 const at = (v) => `${v.x.toFixed(1)}, ${v.y.toFixed(1)}, ${v.z.toFixed(1)} ${v.st}`;
 const leaps = async (w, [what, x, y, z, tx, tz]) => {
@@ -20,7 +21,7 @@ const leaps = async (w, [what, x, y, z, tx, tz]) => {
 const all = (name, rows) => [name, 90 * rows.length, async (w) => { for (const row of rows) await leaps(w, row); }];
 export default [
   ['begins', 90, async (w) => { await w.arrives('the-well/stop'); }],
-  all('low', LOW), all('high', HIGH), all('top', TOP),
+  all('low', LOW), all('high', HIGH), all('top', TOP), all('railings', RAILS),
   ['by G', 90, async (w) => {
     await w.put([-8.9, 249.1, 76.4], w.SOUTH, 1500); const a = await is(w); await w.key('KeyG'); await w.p.keyboard.down('Space'); await w.wait(2500); await w.p.keyboard.up('Space'); let v = await is(w); w.check('G and Space take him up', v.y > a.y + 15 && !v.down, `${at(a)} to ${at(v)}`);
     await w.key('KeyG'); const end = Date.now() + 40_000; while (!v.down && Date.now() < end) { await w.wait(200); v = await is(w); } w.check('G sets him down alive', v.down && !v.dead && v.hp > 0, `${at(v)}, ${v.hp} of ${v.most}`);
