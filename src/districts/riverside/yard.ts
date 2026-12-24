@@ -62,9 +62,13 @@ export function yard(s: Shape): void {
   // the bank's kerb, from where the quay's own ends to the lane's end, and a chain between low posts: here the river is deep
   for (let z = -70; z < END; z += 1.5) { const a = by(z, BANK), b = by(z + 1.5, BANK), l = Math.hypot(b.x - a.x, b.z - a.z), m = by(z + 0.75, BANK + 0.15); s.at([m.x, STREET, m.z], over(z + 0.75) * RAD, () => s.box([-l / 2 + 0.01, -0.5, -0.32], [l / 2 - 0.01, 0.13, 0.32], STONE, { bevel: 0.03, skip: 'y' })); }
   for (let z = -68.5; z < END; z += 3) { const a = by(z, BANK + 0.2), b = by(z + 3, BANK + 0.2); s.tube([[a.x, STREET + 0.1, a.z], [a.x, STREET + 0.78, a.z]], 0.075, IRON, 9, true); if (z + 3 < END) s.tube(Array.from({ length: 8 }, (_, i): V3 => { const t = i / 7; return [a.x + (b.x - a.x) * t, STREET + 0.7 - 0.8 * t * (1 - t), a.z + (b.z - a.z) * t]; }), 0.02, IRON, 5); }
+  // and from its first post on to the foot of the bridge stair's railing, where the bank stood open for two and a half metres (its body with the chain's: src/zone/city/bodies)
+  { const a = by(-68.5, BANK + 0.2), b = CHAIN_END; s.tube([[b.x, STREET - 0.1, b.z], [b.x, STREET + 0.78, b.z]], 0.075, IRON, 9, true); s.tube(Array.from({ length: 8 }, (_, i): V3 => { const t = i / 7; return [a.x + (b.x - a.x) * t, STREET + 0.7 - 0.7 * t * (1 - t), a.z + (b.z - a.z) * t]; }), 0.02, IRON, 5); }
   // one more lamp half way down the lane
   { const p = by(-53, BANK + 1), f = over(-53) * RAD + 180; s.at([p.x, STREET, p.z], f, () => { s.tube([[0, 0, 0], [0, 3.4, 0], [0, 3.65, 0.25], [0, 3.65, 1]], 0.045, IRON, 8); s.at([0, 3.5, 0.95], 0, () => lantern(s, { size: 0.2, colour: WARM })); s.lamp({ at: [0, 3.05, 0.95], colour: WARM, power: 34, reach: 14, kind: 'lamp' }); }); }
 }
+/** the chain's last post, by the foot of the bridge stair's railing (crossing.ts) */
+const CHAIN_END = { x: -60.1, z: -72.75 } as const;
 /** The paving's last metre to the river and the kerb: the city's own ground ends short of them, and he would fall through what is drawn */
 export function yardFloor(): Solid[] {
   return Array.from({ length: Math.ceil((END - FROM + 4.5) / 1.5) }, (_, i): Solid => { const z = FROM - 0.5 + i * 1.5, p = by(z, BANK + 0.7), a = over(z) / 2; return { tone: 'floor', x: p.x, y: STREET - 0.4, z: p.z, hx: 0.86, hy: 0.4, hz: 1, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; });

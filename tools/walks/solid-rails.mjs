@@ -18,7 +18,8 @@ export default [
   ['quay', 300, async (w) => {
     if (!(await w.arrives('riverside/stop'))) return; await w.wait(1200);
     // along the chain, and over the bridge from end to end
-    await w.put([-68.8, 64.1, -53], 0, 900); await along(w, [['along the chain', [-65.8, 64, -62]], ['to its northern end', [-63.4, 64, -69]]]);
+    await w.put([-68.8, 64.1, -53], 0, 900); await along(w, [['along the chain', [-65.8, 64, -62]], ['to its northern end', [-63.4, 64, -69]]]); // (from there on to the bridge's stair the bank stood open once)
+    for (const deg of [100, 130, 60]) await at(w, 'the chain by the bridge stair', [-62.8, 64, -71.4], deg, 63);
     for (const [x, z, deg] of [[-65.6, -60, 72], [-65.6, -60, 40], [-63.4, -67, 100]]) await at(w, 'the chain', [x, 64, z], deg, 63);
     await w.put([-43, 67.9, -82], 0, 900); await along(w, [['over the bridge', [-57, 67.8, -82]]]); for (const [x, deg] of [[-50, 0], [-50, 180], [-46, 215], [-54, 30]]) await at(w, 'the bridge\'s parapet', [x, 67.8, -82], deg, 67);
     for (const deg of [0, 180, 215]) await at(w, 'the covered bridge\'s stair', [-56.6, 67.8, -112], deg, 63.5);
