@@ -438,6 +438,9 @@ whole run comes after it is open. This replaces "one clean whole run first".
   the north road, at both ends of the dam, becomes the one quiet place: beds, hens, old people at cards,
   the best view of the dam. No gang, no boss, three small jobs (src/districts/dam-gardens). The eastern
   end comes first. The way in is an opening in the road's low wall. It is a part of Kitchen Line.
+  The western end is a meadow in long grass (src/districts/dam-meadow): one bench, a boat that was never
+  launched, fireflies, two small jobs. Whoever falls into the lake gets out on foot by a stair at either
+  end of the dam, or flies: water holds nobody who flies.
 - **Brother Shek teaches the Wrap himself (24 December, decided for the owner by their stand-in):**
   nothing before his yard shows it, and nobody beats him without it. Until it is done once, his throws
   for the blade come slowly, the strap stays round the sword for four seconds, blocked or not, and the
@@ -491,3 +494,7 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The free ground behind the Drowned Market is its ice yard** (the builder's own choice): stacked
   ice in cold light, a carp carved out of it, children on a small rink, and a lane beside the Drum with lanterns
   of ice. Nobody fights there, and no new story words.
+- **Mission 17 says after a hit "Keep behind the stone"** (decided by the lead): for six
+  seconds, on the ledge with the red lines. Nothing else there said where one is safe. It is the one line on the
+  screen that isn't in the script.
+- **Two iron steps lead out of the ditch round the opening of Dragon Gate Square** (decided by the lead), up to the landing of the market's stair. Before that one could only leap out.
