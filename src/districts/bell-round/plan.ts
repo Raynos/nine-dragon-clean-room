@@ -7,7 +7,7 @@ import { BELL, BENCHES, OVEN, POLES, ROW, TREES, WAY, Y } from './where';
 
 const box = (x: number, z: number, high: number, hx: number, hz: number): Solid => ({ tone: 'wall', x, y: Y + high / 2, z, hx, hy: high / 2, hz });
 /** (the bell looks along x: its frame is 3.5 m long in z) */ const solids = (): Solid[] => [
-  ...[-1, 1].map((e) => box(BELL.x, BELL.z + e * 1.75, 4.3, 1.05, .24)), { ...box(BELL.x, BELL.z, 2.2, .92, .92), y: Y + 1.15 + 1.1 }, ...TREES.map(([x, z, high]) => box(x, z, high, .3, .3)), ...POLES.flatMap(([z]) => [207.7, 213.3].map((x) => box(x, z, 3.6, .08, .08))),
+  ...[-1, 1].map((e) => box(BELL.x, BELL.z + e * 1.75, 4.3, 1.05, .24)), { ...box(BELL.x, BELL.z, 2.2, .92, .92), y: Y + 1.15 + 1.1 }, ...TREES.map(([x, z, high]) => box(x, z, high, .3, .3)), ...POLES.map(([z]) => box(207.7, z, 3.6, .08, .08)),
   box(OVEN.x, OVEN.z, 2.7, .72, .72), box(OVEN.x + 2.1, OVEN.z + .1, .86, .92, .32), ...[ROW.x0 - .5, (ROW.x0 + ROW.x1) / 2, ROW.x1 + .5].map((x) => box(x, ROW.z, 1.8, .06, .3)), box(213, -147.4, 1.9, .12, .92),
 ];
 export const QUARTER: Quarter = {

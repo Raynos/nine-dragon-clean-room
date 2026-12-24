@@ -2,6 +2,7 @@
 import type { Solid } from '../../core/place';
 import type { Soft } from '../../move/catches';
 import { card as lift } from '../kite-lift/card';
+import { GATE, STANDS as ROUND } from '../bell-round/where';
 import { STREET_END } from '../kite-lift/where';
 import { BRIDGE, CLOCK, ENGINE, NET, STACK, STACKS, STAIR, STREET, houseOf } from './where';
 
@@ -52,5 +53,5 @@ export const solidsOf = (): Solid[] => [
   box(CLOCK.x - CLOCK.half, CLOCK.x + CLOCK.half, CLOCK.y, CLOCK.y + CLOCK.high + 1.2, CLOCK.z - CLOCK.half, CLOCK.z + CLOCK.half), ...STACKS.map((c) => box(c.x - c.hx, c.x + c.hx, STACK.y, STACK.y + STACK.high, c.z - c.hz, c.z + c.hz)),
   ...PLANKS.map((p) => box(p.x0, p.x1, p.y - .08, p.y, p.z - .52, p.z + .52)),
   // (a loft that is turned looks to the east: its body lies behind its front)
-  ...LOFTS.map((l, i) => { const [x, z] = i % 2 ? [l.x - l.half, l.z] : [l.x, l.z - l.half]; return box(x - l.half, x + l.half, l.y, l.y + l.high + .5, z - l.half, z + l.half); }), box(204.95, 205.25, 395, 398.6, -170, -98), box(SHOPS.x0, SHOPS.x1, STREET - .22, STREET + 3.2, SHOPS.z0, SHOPS.z1),
+  ...LOFTS.map((l, i) => { const [x, z] = i % 2 ? [l.x - l.half, l.z] : [l.x, l.z - l.half]; return box(x - l.half, x + l.half, l.y, l.y + l.high + .5, z - l.half, z + l.half); }), /* the cane fence, and the gate in it */ ...(ROUND ? [[-170, GATE.z - GATE.wide / 2], [GATE.z + GATE.wide / 2, -98]] as const : [[-170, -98]] as const).map(([a, b]) => box(204.95, 205.25, 395, 398.6, a, b)), box(SHOPS.x0, SHOPS.x1, STREET - .22, STREET + 3.2, SHOPS.z0, SHOPS.z1),
 ];

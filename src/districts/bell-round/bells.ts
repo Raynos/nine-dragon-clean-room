@@ -14,9 +14,9 @@ function glass(s: Shape, x: number, y: number, z: number, long: number, n: numbe
   turned(s, [x, low, z], [[.088 * k, 0], [.106 * k, .045 * k], [.1 * k, .1 * k], [.062 * k, .15 * k], [0, .165 * k]], plain(c, { wet: 1, glow: .11 }), 10); turned(s, [x, low, z], [[.09 * k, -.004], [.093 * k, .008]], plain([.95, .95, .9], { wet: 1, glow: .1 }), 10);
   const a0: V3 = [x - dx + blown, low - .3 * k, z - dz], b0: V3 = [x + dx + blown, low - .3 * k, z + dz], b1: V3 = [x + dx, low - .06, z + dz], a1: V3 = [x - dx, low - .06, z - dz], paper = dyed(n % 3 ? [.82, .76, .6] : [.76, .2, .12]); s.quad(a0, b0, b1, a1, paper); s.quad(a1, b1, b0, a0, paper);
 }
-/** a pole over the way, from the fence to the pier, on two canes */
+/** a pole over the way, from a cane to the pier's wall */
 function pole(s: Shape, z: number, many: number, n: number): void {
-  const x0 = 207.7, x1 = 213.3, y = Y + 3.5; for (const x of [x0, x1]) s.tube([[x, Y, z], [x, y + .3, z]], .055, CANE, 7); s.tube([[x0 - .3, y, z], [(x0 + x1) / 2, y - .05, z], [x1 + .3, y, z]], .045, CANE, 7);
+  const x0 = 207.7, x1 = 213.3, y = Y + 3.5; /* (its other end lies in the pier's wall: the way there is narrow) */ s.tube([[x0, Y, z], [x0, y + .3, z]], .055, CANE, 7); s.tube([[x0 - .3, y, z], [(x0 + x1) / 2, y - .05, z], [x1 + .6, y, z]], .045, CANE, 7);
   for (let i = 0; i < many; i++) glass(s, x0 + .5 + (x1 - x0 - 1) * i / (many - 1), y - .04, z + .03, .12 + .34 * dice(n, i), n * 9 + i); if (n % 2 === 0) s.lamp({ at: [(x0 + x1) / 2, y - .9, z + .5], colour: n % 4 ? [1, .78, .5] : [.7, .95, 1], power: 17, reach: 7, kind: 'lamp' });
 }
 /** a mast with three wheels of canes, each smaller than the one below, and bells on all of them */
