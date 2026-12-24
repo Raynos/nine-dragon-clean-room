@@ -1,5 +1,6 @@
 // Where things lie in the chess yard: the open field north of the painters' yard, the square with the stone tables west of it, and the lane up to the carousel's fence. City metres.
-/** One word opens it. It stays shut until it is walked by keys (tools/walks/chess-yard.mjs) */ export const STANDS: boolean = false;
+/** One word opens it. Walked by keys and by thumb (tools/walks/chess-yard.mjs, chess-yard-touch.mjs) */ export const STANDS: boolean = true;
+/** The arrow may lead over the gap in the fence between the carousel and this yard. Not before the enemies' floors are baked with it: until then they still have the fence there, and it stands still before it (tests/zone/trips.test.ts) */ export const LOOP: boolean = false;
 /** the city's own ground */ export const Y = 64;
 /** The board in the paving: file 0 and rank 0 (the south-western corner, of whoever has the warm lanterns), and m from point to point. Files run east, ranks north */ export const BOARD = { x: 75.4, z: -2.2, step: 1.65 } as const;
 /** m over the paving: the middle of a lantern in the game, and the wires they run on */ export const HANG = 3.55, WIRES = 7;

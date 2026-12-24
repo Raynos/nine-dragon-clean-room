@@ -6,7 +6,7 @@ import type { StreetPlan } from '../street/plan';
 export const ROOM = { x0: -4.9, x1: 13.9, z0: -6.2, z1: 15, top: 23, /** lower edge of the beams */ beam: 21.2, /** how thick its west and east walls are */ wall: 1.2, door: { wide: 3.4, high: 4.6 } } as const;
 /** its three pillars, 1.26 m square */
 export const PILLARS = [[4.5, -5], [4.5, 5], [4.5, 15]] as const;
-/** the light well in the south: open to the sky, and 15 m deep below this floor */
+/** the light well in the south: 15 m below this floor lies the Dyers' Hall */
 export const WELL = { z0: 15.6, z1: 34.4, low: -15 } as const;
 /** the room behind the stair's doorway, and its flights from the bottom up, 18 steps each, 2.6 m wide */
 export const STAIR = { x0: 15.3, x1: 24, half: 3.3, wide: 2.6, steps: 18, flights: [[[17.1, 0, -1.575], [21.43, 3, -1.575]], [[21.18, 3, 1.575], [16.85, 6, 1.575]], [[17.1, 6, -1.575], [21.43, 9, -1.575]], [[21.18, 9, 1.575], [16.85, 12, 1.575]]] } as const;
