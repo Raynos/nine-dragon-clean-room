@@ -43,6 +43,7 @@ export const HEARD: Readonly<Record<string, Hears>> = {
   'radio-lane': { bed: { market: .3, hum: .16, town: .95 }, calls: [['tuning', 7, 17, ['yard']], ['click', 5, 13], ['chopsticks', 11, 24, ['noodles']]] },
   'shutter-street': { bed: { market: .28, wind: .18 }, calls: [['wood', 9, 21], ['cloth', 11, 26, ['sea']], ['cup', 14, 30]] },
   'kitchen-line-arm': { bed: { market: .7, hum: .06, wind: .08 }, calls: [['chopsticks', 3, 8, ['tables']], ['plates', 6, 15, ['tables']], ['sizzle', 6, 14], ['cleaver', 11, 26]] },
+  'low-bridge': { bed: { market: .2, below: .2, wind: .24, drips: .1 }, calls: [['paper', 2.4, 7, ['middle', 'stop', 'gate']], ['cloth', 9, 21, ['arcade']], ['small-bell', 16, 36, ['gate']], ['cup', 12, 26, ['tea']]] },
   'the-well-west': { bed: { market: .36, below: .13, wind: .1 }, calls: [['pulley', 4, 11, ['view', 'bend']], ['rope', 10, 24], ['wood', 13, 29, ['camp']]] },
   'boat-yards': { bed: { market: .2, pumps: .34, drips: .18 }, calls: [['mallet', 7, 17, ['slip']], ['saw', 11, 25, ['slip']], ['rope', 14, 32, ['bridge']], ['cup', 14, 30, ['tea']]] },
   'wash-steps': { bed: { market: .16, pumps: .3, drips: .34 }, calls: [['cloth', 3.5, 9, ['steps', 'stage']], ['drop', 4, 11, ['steps']], ['wood', 10, 24, ['steps']]] },

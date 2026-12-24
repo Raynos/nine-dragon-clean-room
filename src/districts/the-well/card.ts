@@ -12,6 +12,7 @@
 //   Only here  a dial in the winch house that says where her lift is.
 //   Sound      pulleys, a bell, somebody calling up a price.
 import type { Card } from '../../zone/city/district';
+import { STANDS as LOW_BRIDGE } from '../low-bridge/where';
 import { BRACES, CLIMB, RAD, SOUTH, THROAT, TOP, on, toCity } from './where';
 
 /** `turn`: 0 looks out to the houses, 180 in over the edge, 90 back to the south bridge, -90 on to the west */
@@ -22,7 +23,7 @@ export const card: Card = {
   climb: { name: 'the terrace', sign: { at: [-11.35, 216.1, 39.05], turn: 59 }, from: [-7.6, 211.05, 39.7], steps: [{ line: 'terrace' }], view: 'terrace', prize: 'terrace' },
   open: true, stops: { stop: 'The Well' }, /* over the rails of the tower lift's gangway (../tower-lift): he falls down the tower, and his umbrella opens */ leaps: [{ min: { x: -28, y: 210, z: 15 }, max: { x: -18, y: 214, z: 24.2 } }], id: 'the-well', number: 7, name: 'The Well', /* from the streets and terraces south of the square: it stands between */ unseen: [{ min: { x: -46, y: 250.2, z: 160 }, max: { x: 46, y: 263, z: 250 } }, /* and from the middle of the market's floor, whose edges hide all that lies under it: six views with it and without were the same */ { min: { x: -22, y: 225.5, z: 105 }, max: { x: 26, y: 230.5, z: 143 } }], box: { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 228, z: 95.4 } }, covers: [TOP, SOUTH, THROAT, CLIMB], gone: BRACES, unpainted: [TOP, SOUTH, { min: { x: -1, y: 210, z: 82 }, max: { x: 33, y: 225.9, z: 104 } }],
   // (CLIMB is the stair's topmost flight: it ends in the Night Market's floor, and there the market's own `covers` begin)
-  walk: [{ min: { x: -50, y: 209, z: -10 }, max: { x: 40, y: 226, z: 54 } }, { min: { x: 2, y: 209, z: 50 }, max: { x: 12, y: 218, z: 84 } }, { min: { x: 1, y: 209, z: 82 }, max: { x: 20.4, y: 226, z: 94.5 } }],
+  walk: [{ min: { x: -50, y: 209, z: -10 }, max: { x: 40, y: 226, z: 54 } }, { min: { x: 2, y: 209, z: 50 }, max: { x: 12, y: 218, z: 84 } }, { min: { x: 1, y: 209, z: 82 }, max: { x: 20.4, y: 226, z: 94.5 } }, /* the stair up from the low bridge, past two rings nobody has dressed */ ...(LOW_BRIDGE ? [{ min: { x: 0, y: 177, z: 0 }, max: { x: 38, y: 200, z: 41 } }, { min: { x: -33, y: 195, z: 2 }, max: { x: 6, y: 214, z: 41 } }] : [])],
   // the head of the stair on the Night Market's floor, and the deck in the west, which nobody has dressed yet: no district has that name, so it stays shut
   ways: [{ at: { x: 13.6, y: 226, z: 90.6 }, facing: -90 * RAD, wide: 2.4, high: 3, to: 'night-market' }, { at: { x: -49.4, y: 211, z: -0.7 }, facing: -90 * RAD, wide: 8, high: 3.4, to: 'the-well-west' }],
   spots: {

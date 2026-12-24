@@ -1,10 +1,12 @@
 // Nobody is killed by a jump at a rail: over every rail with the deep behind it stands an unseen edge (core/physics.ts, `edge`), which holds him on foot and
 // lets rope, umbrella, lens and shots through. The street's inner edge, the deck from the south, the terrace, and the crooked bridge.
 import type { Solid } from '../../core/place';
+import { STANDS as LOW_BRIDGE } from '../low-bridge/where';
 import { hash2 } from '../../core/rng';
 import { DECK } from './deck';
 import type { Set4 } from './own';
 import { P, type V3 } from '../../look/hall/paints';
+import { BELOW } from './below';
 import { CROOKED, RAD, RING, TERRACE, round } from './where';
 
 /** m over the floor: as high as a jump off the rail's top can take him */
@@ -21,7 +23,8 @@ export function guards(s: Set4, open: readonly (readonly [deg: number, half: num
   const a = T.deg * RAD, at = (along: number, R: number): readonly [number, number] => [Math.sin(a) * R + Math.cos(a) * along, Math.cos(a) * R - Math.sin(a) * along], [ix, iz] = at(0, T.in + 0.05); s.solids.push(edge(ix, iz, T.deg + 180, T.half, T.y, T.y + HIGH));
   for (const q of [-1, 1]) { const [x, z] = at(q * (T.half - 0.05), (T.in + RING.edge) / 2); s.solids.push(edge(x, z, T.deg + q * 90, (RING.edge - T.in) / 2, T.y + RAIL, T.y + HIGH)); }
   // the landing of the stair that is barred: over the city's two rails, and over the bars themselves
-  s.solids.push(edge(-30.3, 0.4, 90, 1.9, RAIL, HIGH), edge(-31.6, -1.33, 180, 1.4, RAIL, HIGH)); { const [x, z] = round(-86.2, 31.6); s.solids.push(edge(x, z, 3.8, 1.5, 2.2, HIGH)); }
+  s.solids.push(edge(-30.3, 0.4, 90, 1.9, RAIL, HIGH), edge(-31.6, -1.33, 180, 1.4, RAIL, HIGH)); if (!LOW_BRIDGE) { const [x, z] = round(-86.2, 31.6); s.solids.push(edge(x, z, 3.8, 1.5, 2.2, HIGH)); }
+  for (const { y, deg, half: wide, r: R } of BELOW) { const [x, z] = round(deg, R); s.solids.push(edge(x, z, deg + 180, wide, y + RAIL, y + HIGH)); }
   crooked(s);
 }
 /** Where the gangway to Mrs Yiu's platform (lift.ts) leaves the crooked bridge, a gate as wide as this stands in the rope: `shut: true` puts

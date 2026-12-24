@@ -1,10 +1,12 @@
 // The Well's first street: 60 m of the ring from the bridge in the south (0) round to the bridge in the west (-96), dressed. Goods, dinner, the
 // chicken and the school bag go up and down past it (ropes.ts). Metres and angles as in where.ts.
+import { STANDS as LOW_BRIDGE } from '../low-bridge/where';
 import { STANDS } from '../tower-lift/where';
 import { climber } from '../../look/green/plants';
 import { hang } from '../../look/green/washing';
 import { hash2 } from '../../core/rng';
 import type { Solid } from '../../core/place';
+import { BELOW } from './below';
 import { guards } from './guards';
 import { GAP, frame } from './hoist';
 import { behind, marks } from './marks';
@@ -14,7 +16,7 @@ import type { Set4 } from './own';
 import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { line as washing } from '../../look/green/washing';
 import { STAND, house, jib, openOf, type House } from './house';
-import { CROOKED, ENDS, RAD, RING, TERRACE, on, round } from './where';
+import { AT, CROOKED, ENDS, RAD, RING, TERRACE, on, round } from './where';
 import { SHRINE, nook, piers } from './piers';
 import { tap } from './tap';
 
@@ -155,6 +157,24 @@ function ends(s: Set4): void {
   for (const [i, deg] of ENDS.entries()) { const [x, z] = round(deg, 39.9); wall([x, 0, z], deg + 90, 13.6, 4.4, 20 + i * 9); block(s, deg, 39.9, 0, 0, [13.6, 5.6, 0.3], true, 90); }
   const [x, z] = CROOKED[4]!, [a, b] = CROOKED[3]!, turn = Math.atan2(x - a, z - b) / RAD; wall([x - 1.6 * Math.sin(turn * RAD), 0, z - 1.6 * Math.cos(turn * RAD)], turn, 2.6, 3.2, 41); s.solids.push({ x: x - 1.6 * Math.sin(turn * RAD), y: 2.3, z: z - 1.6 * Math.cos(turn * RAD), hx: 1.6, hy: 2.6, hz: 0.15, rot: half(turn), tone: 'wall' } as Solid);
 }
+/** The lowest flight of the tower's two stairs, from the ring at 178 m up: the city's own is hidden with all the rest up here, and well.json has it not. (Its body is the city's.) First and last tread, city metres */
+const LOWEST = [27.742, 178.171, 22.243, 24.914, 181.429, 25.688] as const, TREADS = 20;
+function lowest({ shape }: Set4): void {
+  for (const e of [1, -1]) {
+    const [x0, y0, z0, x1, y1, z1] = LOWEST, a: V3 = [e * (x0 - AT.x), y0 - AT.y, e * (z0 - AT.z)], b: V3 = [e * (x1 - AT.x), y1 - AT.y, e * (z1 - AT.z)], turn = Math.atan2(a[2] - b[2], b[0] - a[0]) / RAD, run = Math.hypot(b[0] - a[0], b[2] - a[2]), up = b[1] - a[1], step = up / (TREADS - 1);
+    shape.at(a, turn, () => {
+      for (let k = 0; k < TREADS; k++) { const x = run * k / (TREADS - 1), y = step * k; shape.box([x - 0.13, y - 0.3, -1.25], [x + 0.13, y, 1.25], P.paving, { bevel: 0.012 }); }
+      for (const z of [-1.2, 1.2]) { for (const h of [0.95, 0.5]) shape.tube([[0, h, z], [run, up + h, z]], h > 0.9 ? 0.03 : 0.016, P.iron, 6); for (let k = 0; k <= 4; k++) shape.tube([[run * k / 4, up * k / 4 - 0.1, z], [run * k / 4, up * k / 4 + 0.95, z]], 0.02, P.iron, 5); }
+    });
+  }
+}
+/** (the list: below.ts) */
+function below(s: Set4): void {
+  for (const { y, deg, half, r } of BELOW) {
+    const [x, z] = round(deg, r); s.shape.at([x, y, z], deg, () => { for (const h of [0.12, 0.6, 1.08]) s.shape.tube([[-half, h, 0], [half, h, 0]], h > 1 ? 0.035 : 0.02, P.iron, 6); for (let k = 0; k <= 4; k++) { const at = -half + half * k / 2; s.shape.tube([[at, 0, 0], [at, 1.08, 0]], k % 4 ? 0.014 : 0.035, P.iron, 5); } });
+    block(s, deg, r, 0, y, [half * 2, 1.1, 0.1]);
+  }
+}
 /** the inner edge: a rail all the way round, open where a stair or the bridge begins, and hung with whatever has to dry */
 function edge(s: Set4): void {
   const { shape } = s, n = 128, open = [[-102, 2.4], [82, 2.4], [-88.4, 3.3], [91.6, 3.3], /* the gangway of the lift from the round hall (../tower-lift) */ ...(STANDS ? [[-56, 2] as const] : [])] as const, r = RING.edge + 0.1; guards(s, open);
@@ -163,8 +183,9 @@ function edge(s: Set4): void {
     for (const [h, q] of [[1.08, 0.028], [0.6, 0.015], [0.18, 0.015]] as const) shape.tube([[ax, h, az], [bx, h, bz]], q, P.iron, 6); shape.tube([[ax, 0, az], [ax, 1.08, az]], 0.024, P.iron, 6); block(s, mid, r, 0, 0, [1.66, 1.1, 0.1]);
     if (mid > 260 && k % 3 === 0 && hash2(k, 9) < 0.7) s.wash.at([ax, 1.11, az], mid, () => { const c = hash2(k, 10); hang(s.dyed(c < 0.35 ? [0.55, 0.075, 0.068] : c < 0.65 ? [0.075, 0.24, 0.27] : [0.8, 0.72, 0.58]), 'towel', [-0.35, 0, 0.03], { seed: k + 3, near: 1, size: 1.05 }); });
   }
-  // the stair down in the west is barred until the next ring is dressed
-  const [x, z] = round(-86.2, 31.6); shape.at([x, 0, z], -86.2 + 90, () => { for (let k = 0; k <= 9; k++) shape.tube([[-1.3 + k * 0.29, -0.6, 0], [-1.3 + k * 0.29, 2.3, 0]], k % 9 ? 0.014 : 0.04, P.iron, 5); for (const h of [0.1, 1.2, 2.25]) shape.box([-1.33, h, -0.03], [1.34, h + 0.06, 0.03], P.iron); }); block(s, -86.2, 31.6, 0, -0.6, [2.8, 3, 0.12], false, 90);
+  lowest(s); below(s);
+  // the stair down in the west is barred until the low bridge at its foot is open
+  if (LOW_BRIDGE) return; const [x, z] = round(-86.2, 31.6); shape.at([x, 0, z], -86.2 + 90, () => { for (let k = 0; k <= 9; k++) shape.tube([[-1.3 + k * 0.29, -0.6, 0], [-1.3 + k * 0.29, 2.3, 0]], k % 9 ? 0.014 : 0.04, P.iron, 5); for (const h of [0.1, 1.2, 2.25]) shape.box([-1.33, h, -0.03], [1.34, h + 0.06, 0.03], P.iron); }); block(s, -86.2, 31.6, 0, -0.6, [2.8, 3, 0.12], false, 90);
 }
 /** worn stone in the middle of the way, a gutter along the houses, boards where the loads come down */
 function floor(s: Set4): void {

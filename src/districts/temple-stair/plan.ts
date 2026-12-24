@@ -3,6 +3,7 @@
 import type { Solid } from '../../core/place';
 import type { V3 } from '../../look/parts/shape';
 import type { Flights } from '../station-road/stair';
+import { STANDS } from '../low-bridge/where';
 import told from './stair.json';
 
 const HIGH = 1.1, HOLDS = 4.6;
@@ -24,7 +25,7 @@ const along = (a: number, s0: number, s1: number): Bar => { const p = on(s0, a, 
 export const BRIDGE: readonly Bar[] = [RAIL, -RAIL].flatMap((a) => [along(a, near(a) + .05, S0 - .15), along(a, S0 - .15, S1 - .15), along(a, S1 - .15, far(a) - .02)]);
 
 /** the northern and southern ends of the stair's streets; the city has no railing there */
-const NORTH = [-95.7, -38.2, -100.1, -40.7] as const, SOUTH = [-102.5, -26, -106.9, -28.4] as const;
+const NORTH = [-95.7, -38.2, -100.1, -40.7] as const, SOUTH = [-102.5, -26, -106.9, -28.4] as const, /* (beside the steps down to the low bridge only its eastern half) */ WEST_HALF = STANDS ? [-102.5, -26, -104.62, -27.16] as const : SOUTH;
 const bar = (y: number, [a, b, c, d]: readonly [number, number, number, number]): Bar => [a, y + HIGH / 2, b, c, y + HIGH / 2, d, HIGH, .1];
 const flat = ([x, , z]: V3): Flat => [x, z];
 /** round the path over the rock at 180: to the north with a gap for the yard under the arch, to the south along the stair's open well */
@@ -36,7 +37,7 @@ const LINE: readonly (readonly [readonly [number, number, number, number], Flat]
 /** each railing of ours, and a place on his side of it */
 const [w0, e0] = [on(far(RAIL), RAIL), on(far(-RAIL), -RAIL)];
 const MORE: readonly (readonly [Bar, Flat])[] = [
-  [bar(STREET, [NORTH[0], NORTH[1], ...flat(e0)]), [-99, -35]], [bar(STREET, [...flat(w0), NORTH[2], NORTH[3]]), [-99, -35]], [bar(STREET, SOUTH), [-102, -31]],
+  [bar(STREET, [NORTH[0], NORTH[1], ...flat(e0)]), [-99, -35]], [bar(STREET, [...flat(w0), NORTH[2], NORTH[3]]), [-99, -35]], [bar(STREET, WEST_HALF), [-102, -31]],
   [bar(TOP, NORTH), [-99, -35]], [bar(TOP, SOUTH), [-102, -31]], ...LINE.map(([q, inside]) => [bar(TOP, q), inside] as const),
 ];
 /** a low wall of the city's beside the well's southern side, which he could leap over: an edge stands on it */ const PARAPET = bar(TOP, [-106.7, -28.9, -111.5, -31.6]);

@@ -2,6 +2,7 @@
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
 import stair from './covers.json';
+import { HEAD, STANDS } from '../low-bridge/where';
 import { DOWN, LOW, near, on, STREET, TOP, WEST, YARD } from './plan';
 
 const spot = (x: number, y: number, z: number, degrees: number): Mark => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 }), [bx, , bz] = on(near(0) + .12, 0), [cx, , cz] = on(4.6, 0), [ex, , ez] = on(.4, 0);
@@ -18,6 +19,7 @@ export const card: Card = {
   ways: [
     { at: { x: bx, y: LOW, z: bz }, facing: Math.atan2(-.244, -.97), wide: 2.5, high: 2.8, over: 4, to: 'coffin-row' }, { at: { x: YARD.x, y: TOP, z: YARD.z }, facing: Math.PI, wide: YARD.wide, high: 2.8, over: 4, to: 'arch-foot' },
     { at: { x: WEST.at[0], y: TOP, z: WEST.at[2] }, facing: WEST.facing, wide: WEST.wide, high: 3, over: 4, to: 'coffin-stair' }, { at: { x: DOWN.at[0], y: STREET, z: DOWN.at[2] }, facing: DOWN.facing, wide: DOWN.wide, high: 3, to: 'temple-stair-low' },
+    ...(STANDS ? [{ at: HEAD.at, facing: HEAD.facing + Math.PI, wide: HEAD.wide, high: HEAD.high, over: 4, to: 'low-bridge' }] : []),
   ],
   spots: { /** where he gets up after he was beaten */ rise: spot(-99.6, STREET, -34, 24), bridge: spot(cx, 160.4, cz, 24), foot: spot(ex, LOW, ez, 24), middle: spot(-104.4, 168.33, -31.4, 61), top: spot(-101, TOP, -32.5, -119), yard: spot(-114.6, TOP, -42.2, -60) },
   stops: {},
