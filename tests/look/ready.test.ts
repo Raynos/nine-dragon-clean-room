@@ -1,7 +1,7 @@
 // Shaders in the background: nobody waits for one while drawing, and all() ends only when the last is there and no picture asks for more.
 import { expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
-import { firstPictures, inBackground } from '../../src/look/ready';
+import { firstPictures, inBackground, reaches } from '../../src/look/ready';
 
 const rest = (ms: number) => new Promise((done) => setTimeout(done, ms));
 function chip(webgpu = true) {
@@ -66,10 +66,21 @@ it("waits for the lamps' light when the shaders are there already, and lets the 
   came = true; await rest(90); expect(steps).toEqual(['arrived', 'heads', 'shaders', 'light', 'eye']); expect(over).toBe(true); clearInterval(draws);
 });
 
+it("draws the sun's shadow again while it waits, so that who came in late is asked for his shade in time, and stops with the wait", async () => {
+  let came = false, pictures = 0, anew = 0, over = false; const draws = setInterval(() => { pictures++; }, 4); void firstPictures({ arrived() {}, shaders: { all: async () => {} }, light: () => came, anew: () => { anew++; }, pictures: () => pictures, step() {} }).then(() => { over = true; });
+  await rest(620); expect(anew).toBe(2); came = true; await rest(90); expect(over).toBe(true); const n = anew; await rest(300); expect(anew).toBe(n); clearInterval(draws);
+});
+
 it('draws whoever is still held back after 3 s as he is, and says who it was', async () => {
   const { picture, comes, him, skin, clothes, head, hat } = street(), warns = vi.spyOn(console, 'warn').mockImplementation(() => {}), real = performance.now.bind(performance); let more = 0; const clock = vi.spyOn(performance, 'now').mockImplementation(() => real() + more);
   try {
     him.name = 'Tsang'; clothes.name = 'coat'; await picture(); await comes(skin, head, hat); more = 2500; expect(await picture([skin, clothes, head, hat])).toEqual([]); expect(warns).not.toHaveBeenCalled();
     more = 3200; expect(await picture([skin, clothes, head, hat])).toEqual([skin, head, hat]); expect(warns).toHaveBeenCalledTimes(1); expect(warns.mock.calls[0]![0]).toMatch(/Tsang.*coat/); await comes(clothes); expect(await picture([skin, clothes])).toEqual([skin, clothes]);
   } finally { clock.mockRestore(); warns.mockRestore(); }
+});
+
+it('waits for what stands near him and for what lies over the whole picture, not for a house far off', () => {
+  const scene = new THREE.Scene(), house = (x: number): THREE.Mesh => { const m = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10)); m.position.x = x; scene.add(m); m.updateMatrixWorld(); m.geometry.computeBoundingSphere(); return m; }, him = { x: 0, y: 0, z: 0 };
+  expect(reaches(house(20), him, 40)).toBe(true); /* (its wall is 39 m off, its middle 47) */ expect(reaches(house(47), him, 40)).toBe(true); expect(reaches(house(80), him, 40)).toBe(false);
+  expect(reaches(new THREE.Mesh(new THREE.PlaneGeometry()), him, 40)).toBe(true); const bare = new THREE.Mesh(); scene.add(bare); bare.position.x = 500; bare.updateMatrixWorld(); expect(reaches(bare, him, 40)).toBe(true);
 });

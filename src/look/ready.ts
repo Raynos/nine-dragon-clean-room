@@ -13,7 +13,7 @@
 //
 // So cover the picture until all() has ended, or show only what may come piece by piece. Whatever is drawn only once in a
 // while (a sun's shadow, a meter's first reading) has to be drawn again after it. WebGL2 is left as it is.
-import type * as THREE from 'three/webgpu';
+import * as THREE from 'three/webgpu';
 import { did, works } from '../core/works';
 import { letsTextsGo } from './modules';
 import { OnceMore, type Wants } from './once-more';
@@ -30,6 +30,7 @@ export interface Ready {
   /** whose shaders the chip has refused, each time it did (once-more.ts); and how many of them are missing now. Both are for whoever checks a page */ readonly failed: readonly string[]; readonly missing: number;
   /** ends when nothing is on its way and two pictures in a row have asked for nothing. `pictures`: how many were drawn so far */
   all(pictures: () => number): Promise<void>;
+  /** ends when nothing within `r` m of him has been missing for two pictures, and nothing that lies over the whole picture. What is farther off comes in while he plays */ near(him: THREE.Vector3Like, r: number, pictures: () => number): Promise<void>;
   /** ends when no part of whoever this is has been missing for two pictures */ stands(person: THREE.Object3D, pictures: () => number): Promise<void>;
 }
 
@@ -41,6 +42,14 @@ export function personOf(o: THREE.Object3D): THREE.Object3D | null {
   let is: THREE.Object3D | null = null; for (let at = o.parent; at && !(at as THREE.Scene).isScene; at = at.parent) if (at.children.some((c) => (c as THREE.SkinnedMesh).isSkinnedMesh)) is = at; return is;
 }
 
+const ball = new THREE.Sphere();
+/** does it reach within `r` m of him? What is in no scene lies over the whole picture, and what has no size yet might be anywhere: both do */
+export function reaches(o: THREE.Object3D, him: THREE.Vector3Like, r: number): boolean {
+  let top: THREE.Object3D = o; while (top.parent) top = top.parent; if (!(top as THREE.Scene).isScene) return true;
+  const m = o as THREE.Mesh & { boundingSphere?: THREE.Sphere | null }, size = m.boundingSphere ?? m.geometry?.boundingSphere; if (!size || !(size.radius >= 0)) return true;
+  ball.copy(size).applyMatrix4(m.matrixWorld); return ball.center.distanceTo(him) - ball.radius < r;
+}
+
 /** ms: so long the cover waits for the lamps' light at most, for where the sun moves it is worked out again and again */
 const LIGHT = 8000;
 /**
@@ -49,6 +58,10 @@ const LIGHT = 8000;
  * were there already, and the street stood there dark and clear, without the lamps' mist, until the light came in (22 December 2026).
  */
 export async function firstPictures(o: { arrived(): unknown; shaders: Pick<Ready, 'all'>; /** has the lamps' light come in? undefined: there is none */ light(): boolean | undefined; /** the eye measures anew */ anew(): void; pictures(): number; step(what: string): void }): Promise<void> {
+  /* (The sun's shadow is drawn once in a while only. Whoever came in after its first drawing was asked for a shader of his shade when the light was in, and the cover waited once more: 26 shaders, 1.5 s on a Mac that has never seen them, 23 December 2026. So it is drawn again and again while the cover waits anyway) */ let last = o.pictures(); const again = setInterval(() => { if (o.pictures() > last) { last = o.pictures(); o.anew(); } }, 250);
+  try { await whole(o); } finally { clearInterval(again); }
+}
+async function whole(o: Parameters<typeof firstPictures>[0]): Promise<void> {
   const rests = (): Promise<unknown> => new Promise((r) => setTimeout(r, 8)); await o.arrived(); o.step('heads'); await o.shaders.all(o.pictures); o.step('shaders'); { const by = performance.now() + LIGHT; while (o.light() === false && performance.now() < by) await rests(); } o.step('light');
   /* (the eye measures the lit place, not the dark one) */ o.anew(); const n = o.pictures(); while (o.pictures() < n + 3) await rests();
 }
@@ -77,6 +90,7 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
   return {
     get asked() { return asked; }, get here() { return here; }, names, failed: more.failed, get missing() { return more.missing; },
     async stands(person, pictures) { for (let from = pictures(); pictures() < from + 2 || misses(person);) { if (misses(person)) from = pictures(); await new Promise((done) => setTimeout(done, 8)); } },
+    async near(him, r, pictures) { const lacks = (): boolean => { for (const o of coming.keys()) if (reaches(o, him, r)) return true; return false; }; for (let from = pictures(); pictures() < from + 2 || lacks();) { if (lacks()) from = pictures(); await new Promise((done) => setTimeout(done, 8)); } },
     async all(pictures) {
       for (let seen = -1, since = 0; ;) {
         if (asked !== seen || here < asked) { seen = asked; since = pictures(); } else if (pictures() >= since + 2) return;

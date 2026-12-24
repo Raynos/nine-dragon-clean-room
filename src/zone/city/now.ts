@@ -29,7 +29,10 @@ export const weather = (): Weather | null => by?.weather ?? null;
 /** Its floors and halls are in the picture: before that, whoever lives there would sit in the air. Where there is no city, nothing is waited for */
 export const stands: Stands = (id) => by?.stands(id) ?? true;
 /** Before he is put there under the cover: its floors and what stands on them. Else he sees bare ground for a second */
-export const comesTo: Comes = async (at) => { await city?.round(at); await by?.round(at); };
+export const comesTo: Comes = async (at) => {
+  /* (side by side, as when the city opens: one after the other, he stood in the dark for both. The district first: it hides the city's own pieces where it will stand, or they would be made for nothing) */ const dressed = by?.round(at), ground = city?.round(at);
+  await Promise.all([dressed, ground]); /* (a district that did not come gives those pieces back: then they are waited for too. Else all of it is there, and this is over at once) */ await city?.round(at);
+};
 /** the ground of the district he is in, for Free.where; null between them, and where a district brings none */
 export const where: Where = (at) => by?.where(at) ?? null;
 /** the grounds of the districts that have something near him, for Free.beside */
