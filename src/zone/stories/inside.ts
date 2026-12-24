@@ -12,6 +12,7 @@ import { indoors } from '../city/now';
 import type { Tools } from './story';
 
 /** (nothing in a story's room stops its lamps: the city's own sum would, for the room lies in a solid house) */ let open: Float32Array | null = null;
+/** the one he is in: whoever goes from one straight into another leaves the first */ let last: Inside | null = null;
 export type Lamp = Omit<Burns, 'shade'>;
 export interface InsideOf {
   solids: () => readonly BoxCol[]; /** what is drawn of it */ shows: readonly THREE.Object3D[]; /** that point is in it */ holds: (at: Vec) => boolean;
@@ -31,7 +32,7 @@ export class Inside {
     void (o.covered?.(work) ?? Promise.resolve(work())).finally(() => { this.busy = false; then?.(); });
   }
   private sets(on: boolean): void {
-    const { phys } = this.t.o.fight; if (on === this.on) return; if (on) this.body = phys.addStatic([...this.of.solids()]); else { phys.world.removeRigidBody(this.body!); this.body = null; indoors(null); } this.burn();
+    const { phys } = this.t.o.fight; if (on === this.on) return; if (on) { if (last !== this) last?.sets(false); last = this; } else if (last === this) last = null; if (on) this.body = phys.addStatic([...this.of.solids()]); else { phys.world.removeRigidBody(this.body!); this.body = null; indoors(null); } this.burn();
     for (const g of this.of.shows) g.visible = on; (this.t.o.game.light as { indoors?: number }).indoors = on ? 1 : 0; this.of.turned?.(on);
   }
   /** (he fell and stood up elsewhere, or a script put him there) */

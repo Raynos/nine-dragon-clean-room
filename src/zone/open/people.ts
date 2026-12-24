@@ -61,7 +61,7 @@ export default {
     const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) if (away(game.hero.pos, coming[i]!.c.box) < NEAR) { const [{ c, get }] = coming.splice(i, 1) as [(typeof coming)[number]]; void again(get).then((p) => live(p, c.id, c)).catch((e: unknown) => { console.warn(`nobody lives in ${c.id}:`, e); }); } };
     /** by the hour, and never before his eyes */
     const isHere = (p: Live, h: Own): boolean => {
-      const { id } = p.who, now = here.get(id), due = (!h.hours || clock.between(h.hours[0], h.hours[1])) && (!h.beaten || o.visit.city.campBack(...h.beaten) > 0) && !h.off?.some((e) => e === street.event || e === street.soon); if (now === undefined) { here.set(id, due); return due; }
+      const { id } = p.who; if (street.gone.has(id)) { here.set(id, false); return false; } const now = here.get(id), due = (!h.hours || clock.between(h.hours[0], h.hours[1])) && (!h.beaten || o.visit.city.campBack(...h.beaten) > 0) && !h.off?.some((e) => e === street.event || e === street.soon); if (now === undefined) { here.set(id, due); return due; }
       if (now !== due && (p.far > FAR || !o.fight.seesAt(p.pos))) { here.set(id, due); return due; } return now;
     };
     /** an umbrella up, or a lamp to look after: they go on in the rain */ const covered = ({ id }: Live['who']): boolean => { const h = own.get(id); return !!h && (!!h.lamp || h.way.holds.includes('umbrella') || h.at.some((x) => x.holds.includes('umbrella'))); };
@@ -85,7 +85,7 @@ export default {
         // (not over somebody who runs from a fight)
         const names = next.flatMap((a) => { const name = own.get(a.who.id)?.name; return name && a.far < KNOWN && !(a as Somebody).scared ? [{ id: `name ${a.who.id}`, kind: 'friend' as const, at: a.pos, name, over: a.seat ? SITS + a.seat : a.who.kind === 'child' ? 1.5 : 1.95 }] : []; }); if (names.length || told) o.mmo.named = names; told = names.length > 0;
       },
-      draw(dt: number) { view.draw(dt); }, end() { list = []; if (told) o.mmo.named = []; street.turns = null; street.folk = null; street.mouths = null; street.posts.clear(); held.told(); view.end(); },
+      draw(dt: number) { view.draw(dt); }, end() { list = []; if (told) o.mmo.named = []; street.turns = null; street.folk = null; street.mouths = null; street.posts.clear(); street.gone.clear(); held.told(); view.end(); },
     };
     /* (they came in with the first tick, and that comes after the cover has gone: the square stood empty for a second, and then all of them were there at once) */
     return { ...all, early() { /* (never 0: how fast somebody goes is a way through that) */ all.tick(1e-3); } };
