@@ -9,7 +9,8 @@ const NEAR = 3.2, SWERVE = 2.4;
 
 class Runner implements Mind {
   readonly look: Shown = { stance: 'run' };
-  readonly dogged = true;
+  /** as long as somebody is after the hero with him he does not turn back. Alone he goes home as anybody does, and does not stand there for good */
+  get dogged(): boolean { return this.fetched < 1 || pack(this.f).length > 0; }
   /** help he has fetched, and how many times he will */
   fetched = 0;
   private swerved = 0;
@@ -17,10 +18,12 @@ class Runner implements Mind {
   constructor(private f: Foe, private b: Grip) {}
   tick(): void { this.swerved -= 1 / 60; }
   private door() { const { f } = this; return f.fight.dens.callAt(f) ?? fieldOf(f.fight).exit(f) ?? f.home; }
+  /** is one of his own still unbeaten, awake or not? (Two who had noticed nothing sat at their post, and he gave himself up unhurt) */
+  private friends(): boolean { const { f } = this; return f.fight.foes.some((o) => o !== f && o.alive && !o.yielded && !o.gone && (f.den ? o.den === f.den : flat(o.pos, f.pos) < 30)); }
   fight(): boolean {
     const { f, b } = this, h = f.fight.hero.pos, w = way(h, f.pos), to = this.door(), mates = pack(f);
     if (f.hp < f.maxHp * 0.5) { this.caught = true; quits(f); return true; }
-    if (this.fetched >= 1 && !mates.length) { quits(f); return true; }
+    if (this.fetched >= 1 && !mates.length && !this.friends()) { quits(f); return true; }
     if (w.d < NEAR && this.swerved <= 0) {
       // round him, on the side the way out is
       const t = way(f.pos, to), s = w.x * t.z - w.z * t.x > 0 ? 1 : -1;

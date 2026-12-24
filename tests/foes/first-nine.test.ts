@@ -2,6 +2,7 @@
 import { expect, it } from 'vitest';
 import { angDiff } from '../../src/core/rng';
 import { box } from '../bot';
+import { send } from '../../src/foes/kinds';
 import { cut, lesson, unhurt, watch } from './lessons';
 import { yard } from './yard';
 
@@ -54,6 +55,13 @@ lesson({ id: 'docker', says: 'step aside in front of a wall and the wall stops h
   return f.soft > 1 && f.st === 'stagger' && y.of('hurt').length === 0;
 } });
 
+it('runner: friends who sit at their post and noticed nothing are friends still. He gives up when they are beaten, and goes home when the hero has gone', async () => {
+  for (const how of ['beaten', 'gone'] as const) {
+    const y = await yard(); y.field.exits.push({ x: 0, y: 50, z: -20 }); const sits = send(y.fight, 'docker', y.fighter.level, { x: 12, y: 50, z: -14 }), f = y.add('runner', 0, -8); let up = 0;
+    expect(watch(y, 12, () => y.of('called').length > 0)).toBe(true); y.fight.remove(y.of('called')[0]!.friend); watch(y, 2); expect(sits.awake).toBe(false); expect(f.yielded).toBe(false); expect(f.awake).toBe(true);
+    if (how === 'beaten') { y.fight.remove(sits); /* (he may be on his way to another spot just then) */ expect(watch(y, 8, () => f.yielded)).toBe(true); } else { watch(y, 20, () => { up++; y.hero.teleport({ x: 0, y: 50 + 40, z: 0 }); return !f.awake; }); expect(up).toBeGreaterThan(30); expect(f.awake).toBe(false); expect(f.yielded).toBe(false); expect(f.alive).toBe(true); }
+  }
+});
 it('docker: two steps above the hero, with no straight way to run at him, he comes down and does not wait for his run-up for good', async () => {
   const y = await yard({ boxes: [box(0, 50.5, -10, 3, 0.5, 4)] }), f = y.add('docker', 0, -7.6, 51); expect(watch(y, 8, () => y.at(f) < 2.5 || f.act?.a.id === 'charge')).toBe(true);
 });
