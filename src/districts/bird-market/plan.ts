@@ -16,7 +16,7 @@ const PAVED: readonly Piece[] = [[at(BRIDGE.x0), at(BRIDGE.x1), BRIDGE.z0, BRIDG
 export const QUARTER: Quarter = {
   plan: { id: 'bird-market', seed: 1747, bare: true, way, yard: 3, fronts: FRONTS }, y: Y, ground: PAVED, ends: [], benches: BENCHES, lines: [],
   // along the gorge; round the southern end; the northern end on both sides of the bridge, and the bridge's own two sides up to the landing
-  rails: [...RIM.slice(1).map(([x, z], i) => [...RIM[i]!, x, z] as const), [204.2, 247.25, 190.8, 247.8], [188.76, 189.5, BRIDGE.x0, 189.45], [BRIDGE.x0, 189.45, BRIDGE.x0, BRIDGE.z0], [BRIDGE.x1, BRIDGE.z0, BRIDGE.x1, 189.2], [BRIDGE.x1, 189.2, 202, 188.95]],
+  rails: [...RIM.slice(1).map(([x, z], i) => [...RIM[i]!, x, z] as const), [204.2, 247.25, 190.8, 247.8], [188.76, 189.5, BRIDGE.x0, 189.4], [BRIDGE.x0, 189.4, BRIDGE.x0, BRIDGE.z0], [BRIDGE.x1, BRIDGE.z0, BRIDGE.x1, 189.2], [BRIDGE.x1, 189.2, 202, 188.95]],
   lamps: [[190.35, 186.4, 90], [191.4, 245.6, 90]],
   goods: [
     ['stall', 197.5, 193, -90, 31], ['stall', 197.6, 196.6, -90, 36], ['stall', 197.7, 200.2, -90, 44], ['stall', 197.9, 220.4, -90, 52], ['pot', 189.7, 191.4, 0, 21], ['pot', 189.9, 198.8, 0, 26], ['pot', 190.2, 207.6, 0, 33], ['pot', 190.4, 216, 0, 38], ['pot', 190.7, 224.2, 0, 41], ['pot', 191.1, 233.6, 0, 47], ['pot', 196.4, 203.2, 0, 53],

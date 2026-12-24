@@ -11,7 +11,7 @@ export const rim = lineOf(RIM);
 /** the shops' fronts in the arcade, before the feet of the ledge's struts */
 const SHOPS: readonly XZ[] = [[204.1, 247.3], [203.75, 239], [203.35, 230.7], [203, 222.4], [202.8, 213.8], [202.65, 205.5], [202.35, 197.2], [202, 188.9]];
 export const shops = lineOf(SHOPS);
-/** the bridge from the public stair's landing in the north */ export const BRIDGE = { x0: 189.8, x1: 195.4, z0: 183.75, z1: 189.5 } as const;
+/** the bridge from the public stair's landing in the north */ export const BRIDGE = { x0: 188.35, x1: 196.6, z0: 183.75, z1: 189.5 } as const;
 /** The stair up to the ledge: its outer and its inner side, two flights with a landing between, from its foot to its head */
 export const STAIR = { x0: 196.95, x1: 198.7, foot: 236.6, low: 231.2, high: 229.9, head: 224.5, end: 222.7 } as const;
 /** the bars of the singing contest, where the best birds hang: from z to z, and the height of the hooks */
