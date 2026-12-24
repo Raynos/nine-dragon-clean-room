@@ -181,7 +181,7 @@ export class Foe {
   private want = { x: 0, z: 0, speed: 0 };
   private readonly out: Vec = { x: 0, y: 0, z: 0 };
 
-  private readonly committed: boolean;
+  private readonly committed: boolean; /** sent for this fight and at rest: he comes again by himself, once that is over and the hero stands. (Woken while he went home or rested, a boss once slept on, and the fight never ended) */ private again = false;
   /** whoever sent him pays for him (haul.ts) */ readonly unpaid: boolean;
 
   constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { /** one of kinds/: it has a mind of its own (mind.ts) */ own?: OwnKind; variant?: VariantId; facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav; /** The encounter owns retreat and retry. */ committed?: boolean; /** he is somebody: combat/boss.ts */ boss?: boolean; /** beating him pays nothing by itself, no experience, coins or things: whoever sent him pays for it */ unpaid?: boolean } = {}) {
@@ -337,8 +337,9 @@ export class Foe {
   private drop(): boolean { return this.perched && this.attacks.some((a) => a.id === 'drop'); }
 
   wake(): void {
+    if (!this.awake && this.committed && this.alive && !this.yielded && (this.st === 'home' || this.rest > 0)) this.again = true;
     if (this.awake || !this.open || this.rest > 0) return;
-    this.sparWith(null); this.race = null; this.way = null;
+    this.again = false; this.sparWith(null); this.race = null; this.way = null;
     this.awake = true;
     this.lost = this.noWay = this.leashT = 0;
     if (this.st === 'idle') this.enter('fight');
@@ -453,6 +454,7 @@ export class Foe {
     for (const [k, v] of this.cds) this.cds.set(k, v - DT);
     this.poise = Math.max(0, this.poise - DT * FOES.poiseBack);
     if (this.softT > 0 && (this.softT -= DT) <= 0) this.soft = 1;
+    if (this.again && this.rest <= 0 && this.st === 'idle' && !this.fight.fighter.down && this.fight.fighter.alive) this.wake();
     this.steady -= DT; this.rest -= DT; this.hookRest -= DT; this.slipT -= DT; this.slipRest -= DT;
     this.want.speed = 0;
     this.sound -= DT;
@@ -512,7 +514,7 @@ export class Foe {
 
   private tickFight(): void {
     const f = this.fight, hero = f.hero, g = f.heroGround;
-    if (f.fighter.down) { this.awake = false; return this.goHome(); }
+    if (f.fighter.down) { this.again = this.committed; this.awake = false; return this.goHome(); }
     if (this.giveUp()) return;
     if (this.goesOn()) return;
     if (this.mind?.fight?.()) return;
@@ -617,7 +619,7 @@ export class Foe {
   private tickHome(): void {
     const f = this.fight;
     // (what was done to them stays done)
-    const keeps = !f.dens.heals(this.den);
+    const keeps = this.committed || !f.dens.heals(this.den);
     if (!keeps) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * FOES.homeHeal * DT);
     const there = flat(this.pos, this.home) < 0.8 && Math.abs(this.pos.y - this.home.y) < 1.5;
     const lostWay = !there && !this.follow(this.home, this.speed * FOES.homeSpeed);
