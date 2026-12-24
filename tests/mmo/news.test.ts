@@ -19,3 +19,7 @@ test('what begins in the street and stands in no list is told where it is, and w
   const news = new News(), n = taken('Big'), done: Note = { type: 'task', name: 'One', what: 'done' }; news.tells(n, 10, 'here'); news.tells(done, 10, 'here');
   expect(news.gone(n, 20, 'here', [])).toBe(false); expect(news.gone(n, 20, null, [])).toBe(false); expect(news.gone(done, 20, 'there', [])).toBe(false);
 });
+test('a district\'s large name goes as soon as the round map says another, and stays while it says the same or nothing', () => {
+  const news = new News(), n: Note = { type: 'zone', name: 'Here' }, room: Note = { type: 'zone', name: 'A room' }; news.names(n, 'here');
+  expect(news.gone(n, 1, 'here', [])).toBe(false); expect(news.gone(n, 1, null, [])).toBe(false); expect(news.gone(n, 1, 'there', [])).toBe(true); expect(news.gone(room, 1, 'there', [])).toBe(false);
+});
