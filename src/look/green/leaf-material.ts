@@ -42,7 +42,7 @@ class LeafMaterial extends THREE.MeshStandardNodeMaterial {
 }
 
 /** The same for washing (washing.ts): dull, its own colour on both sides, and it swings further. `cloth` is given with clothSheet(). */
-export const clothMaterial = (sheet: THREE.Texture, o: { toSun?: readonly [number, number, number] } = {}): Leaves => { const all = leafMaterial(sheet, { ...o, cloth: true }); all.material.name = 'washing'; return all; };
+export const clothMaterial = (sheet: THREE.Texture, o: { toSun?: readonly [number, number, number] } = {}): Leaves => { const all = leafMaterial(sheet, { ...o, cloth: true, parts: [1.3, 2.3] }); all.material.name = 'washing'; return all; };
 /** Old canvas (awning.ts): thick, dull, creased, and little light comes through it. It is held at the wall and the bar, so it hardly moves.
  *  Its creases are slopes on a sheet that repeats every 2 m; they fade where they are smaller than a point of the picture. `plain`: its shape alone, all in one chalk. */
 /** the mean colour of wear.webp (linear), as tools/look/green/wear.py says it */
@@ -66,7 +66,7 @@ export function awningMaterial(sheets: { paint: THREE.Texture; creases: THREE.Te
 }
 /** `calm`, 0 to 1: how far the colours are held back, for a film that adds colour of its own (the sunny street: 1).
  *  `toSun`: the way to the sun. The shade on a leaf is asked a hand's breadth nearer the sun, or every leaf would shade its own far side. */
-export function leafMaterial(sheet: THREE.Texture, o: { toSun?: readonly [number, number, number]; cloth?: boolean; calm?: number } = {}): Leaves {
+export function leafMaterial(sheet: THREE.Texture, o: { toSun?: readonly [number, number, number]; cloth?: boolean; /** m before the lens: gone, and whole */ parts?: readonly [number, number]; calm?: number } = {}): Leaves {
   const mat = new LeafMaterial({ side: THREE.DoubleSide }), tint: N = attribute('aTint', 'vec4'), how: N = attribute('aWind', 'vec4'), blow = common(new THREE.Vector3(1.2, 0, .8)), time = common(0);
   const paint: N = texture(sheet, uv()).rgb.mul(tint.rgb).mul(2), round: N = how.z, gloss: N = how.w, under: N = float(1).sub(float(frontFacing as N));
   // (a photograph of a leaf is brighter than the leaf)
@@ -84,6 +84,7 @@ export function leafMaterial(sheet: THREE.Texture, o: { toSun?: readonly [number
   const beat: N = how.y.mul(6.283), at: N = positionLocal, slow: N = sin(time.mul(1.5).add(beat).add(at.x.mul(.9)).add(at.z.mul(.7))), quick: N = sin(time.mul(4.7).add(beat.mul(3)).add(at.y.mul(2.1)));
   mat.positionNode = at.add(blow.mul(how.x).mul(slow.mul(.6).add(quick.mul(.28)).add(.35)).mul(o.cloth ? .045 : .02)).add(vec3(0, 1, 0).mul(quick.mul(how.x).mul(clamp(length(blow), 0, 4)).mul(.004)));
   // a leaf close before the lens would fill a quarter of the picture: it goes in a fine grain between 1.7 m and 1 m (none is that near to a lamp, so shade keeps it)
-  if (!o.cloth) { const spot: N = screenCoordinate.xy.floor(), grain: N = fract(float(52.9829189).mul(fract(dot(spot, vec2(.06711056, .00583715))))); mat.maskNode = smoothstep(1, 1.7, length(positionView)).greaterThan(grain.mul(.98).add(.01)); mat.maskShadowNode = float(1).greaterThan(0); }
+  // (so does a sheet on a line, a little sooner, for it is wider; an awning is a roof, and stays)
+  const parts = o.parts ?? (o.cloth ? null : [1, 1.7] as const); if (parts) { const spot: N = screenCoordinate.xy.floor(), grain: N = fract(float(52.9829189).mul(fract(dot(spot, vec2(.06711056, .00583715))))); mat.maskNode = smoothstep(parts[0], parts[1], length(positionView)).greaterThan(grain.mul(.98).add(.01)); mat.maskShadowNode = float(1).greaterThan(0); }
   return { material: mat, wind: ({ now, gust, time: t }) => { const w = Math.min(6, now.wind) * gust; (blow.value as THREE.Vector3).set(Math.cos(now.from) * w, 0, Math.sin(now.from) * w); time.value = t; } };
 }
