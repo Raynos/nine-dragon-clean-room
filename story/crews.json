@@ -2,6 +2,11 @@
   "luk": { "rope": "west-market.loads", "water": "west-market.cans" },
   "tsang": { "clean": "station-road.toll" },
   "tsui": { "card": "goodnight-bridge.guards", "oak": "goodnight-bridge.blades" },
-  "chow": { "after": "m7" },
-  "mak": { "after": "m18", "nailed": "hanging-galleries.toll", "alone": "letter-walk.quiet" }
+  "chow": { "after": "m7", "friends": "coffin-row.emptying", "lamps": "coffin-row.cable", "home": "coffin-row.patrol" },
+  "mak": { "after": "m18", "nailed": "hanging-galleries.toll", "alone": "letter-walk.quiet", "bow": "four-towers.blades" },
+  "yiu": { "above": "the-well.toll", "pool": "the-well-west.first" },
+  "fok": { "stones": "black-streets.lookouts", "dry": "black-streets.strippers", "filled": "black-streets.clearers" },
+  "szeto": { "planks": "sparrow-town-below.patrol", "lamps": "sparrow-town-below.night", "rifle": "sparrow-town.strip" },
+  "yeung": { "servants": "four-towers.names", "blade": "four-towers.blades" },
+  "kwok": { "pass": "golden-carp.lodging", "cold": "golden-carp.gaming" }
 }

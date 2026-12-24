@@ -110,6 +110,10 @@ export class Mak implements Mind {
     for (const d of all) { const a = Math.abs(angDiff(h.facing, Math.atan2(d.at.x - h.pos.x, d.at.z - h.pos.z))), near = flat(d.at, h.pos), k = a + (d.n === this.went ? -1.2 : 0) + (near < 1.5 ? -1.5 : 0) + (((d.n * 7 + this.n * 5) % 12) / 12) * 1.3; if (k > most) { most = k; best = d.n; } }
     return best;
   }
+  /** the hero has gone out of the room: Mak doesn't follow him there, for behind his doors there is no floor that is his */
+  private get alone(): boolean { const { mid, r } = this.o.round; return flat(this.f.fight.hero.pos, mid) > r + 0.6; }
+  /** the same place, or the last of the room on the way to it */
+  private inside(p: { x: number; z: number }): { x: number; z: number } { const { mid, r } = this.o.round, l = flat(p, mid), k = l > r - 0.4 ? (r - 0.4) / l : 1; return { x: mid.x + (p.x - mid.x) * k, z: mid.z + (p.z - mid.z) * k }; }
   private puts(p: { x: number; z: number }): void { this.b.put({ x: p.x, y: this.o.round.mid.y, z: p.z }); }
   /** in a straight line there, so fast; true when he is there */
   private moves(to: { x: number; z: number }, speed: number, near = 0.05): boolean {
@@ -126,7 +130,7 @@ export class Mak implements Mind {
     if (this.part === 3) { this.third(h); return; }
     switch (this.state) {
       case 'behind': {
-        this.puts(this.past(this.went || 4, 1)); if (this.t > 0) return;
+        this.puts(this.past(this.went || 4, 1)); if (this.t > 0 || this.alone) return;
         if (this.part === 2 && this.held.size && this.n % MAK.every[this.o.alone ? 1 : 0] === 1) { this.n++; const all = [...this.held]; this.tapping = all[this.n % all.length]; this.tapped = 0; this.goes('taps', MAK.tap); return; }
         this.n++; this.door = this.picks(); if (!this.door) { this.goes('behind', 0.5); return; }
         this.goes('draught', MAK.draught * MAK.slower[this.ease]); this.tell({ type: 'draught', door: this.door }); return;
@@ -141,9 +145,10 @@ export class Mak implements Mind {
         if (flat(this.at(this.door).at, h) < MAK.beside) { this.puts(this.past(this.door, -0.5)); this.tell({ type: 'caught' }); this.reels(MAK.caught); } return;
       }
       case 'in': {
-        if (f.act) { if (!f.act.tell.struck && flat(f.pos, h) > 1.5) this.moves(this.run ?? h, MAK.runs * 0.55, 1.4); return; }
+        if (f.act) { if (!f.act.tell.struck && flat(f.pos, h) > 1.5) this.moves(this.inside(this.run ?? h), MAK.runs * 0.55, 1.4); return; }
+        if (this.alone) { this.struck_ = false; this.leaves(); return; }
         if (this.struck_) { this.struck_ = false; this.goes('stands', MAK.stands); return; }
-        if (flat(f.pos, h) > MAK.strikes) { this.moves(h, MAK.runs); return; }
+        if (flat(f.pos, h) > MAK.strikes) { this.moves(this.inside(h), MAK.runs); return; }
         b.face(h, 30); b.rest('mallet', 0); this.run = { x: h.x, z: h.z }; b.ask('mallet', { blind: true, far: true }); return;
       }
       case 'stands': { if (this.t > 0) { b.face(h, 2); return; } this.struck_ = false; this.leaves(); return; }

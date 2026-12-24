@@ -14,11 +14,16 @@ async function room(o: { nailed?: readonly number[]; alone?: boolean; seed?: num
   const { foe, mak } = makIn(r.fight, 18, { round, nailed: o.nailed, alone: o.alone, from: { at: { x: 0, y: Y + .05, z: 0 }, facing: Math.PI / 2 }, on: (e) => said.push({ ...e, t: r.fight.time }) }); foe.wake(); return { r, foe, mak, said, of: (type: MakEvent['type']) => said.filter((e) => e.type === type) };
 }
 describe('Mak in his round room', () => {
-  it('has a mark in the middle, and a way in outside the wall', () => { const { mak, 'mak-in': out } = card.spots; expect(Math.hypot(mak!.at.x - ROOM.x, mak!.at.z - ROOM.z)).toBeLessThan(.1); expect(Math.hypot(out!.at.x - ROOM.x, out!.at.z - ROOM.z)).toBeGreaterThan(ROOM.r + .6); expect(Object.keys(crews.mak)).toEqual(['after', 'nailed', 'alone']); });
+  it('has a mark in the middle, and a way in outside the wall', () => { const { mak, 'mak-in': out } = card.spots; expect(Math.hypot(mak!.at.x - ROOM.x, mak!.at.z - ROOM.z)).toBeLessThan(.1); expect(Math.hypot(out!.at.x - ROOM.x, out!.at.z - ROOM.z)).toBeGreaterThan(ROOM.r + .6); expect(Object.keys(crews.mak)).toEqual(['after', 'nailed', 'alone', 'bow']); });
   it('goes out by a door first, and then it begins', async () => { const y = await room(); y.r.run(6, () => y.of('in').length > 0); expect(y.said.slice(0, 3).map((e) => e.type)).toEqual(['out', 'draught', 'in']); expect(y.of('out')[0]!.t).toBeGreaterThan(.3); });
   it('never comes by one that is nailed up, and a wedge still shuts what is left of three', async () => {
     const y = await room({ nailed: NAILED }); y.r.run(40, () => { y.r.fighter.hp = y.r.fighter.maxHp; return false; }); const by = y.of('in').map((e) => (e as { door: number }).door); expect(by.length).toBeGreaterThan(5); for (const n of by) expect(NAILED).not.toContain(n);
     y.mak.does({ group: 1, does: 'wedge' }); expect([3, 4, 5].map((n) => y.mak.shut(n))).toEqual([true, true, true]); expect([12, 1].map((n) => y.mak.shut(n))).toEqual([false, false]);
+  });
+  it('stays in his room when the hero runs out of it, and waits there', async () => {
+    const y = await room(), far = (): number => Math.hypot(y.foe.pos.x, y.foe.pos.z); y.r.run(12, () => { y.r.fighter.hp = y.r.fighter.maxHp; return y.mak.state === 'in' && far() < 3.4; }); let out = 0;
+    y.r.run(8, () => { y.r.hero.teleport({ x: 9, y: Y + .05, z: 0 }); out = Math.max(out, far()); return false; }); expect(y.foe.alive).toBe(true); expect(out).toBeLessThan(ROOM.r + 1.6); expect(y.mak.state).toBe('behind');
+    const n = y.of('in').length; y.r.hero.teleport({ x: 1.9, y: Y + .05, z: 0 }); y.r.run(5, () => { y.r.fighter.hp = y.r.fighter.maxHp; return false; }); expect(y.of('in').length).toBeGreaterThan(n);
   });
   it('lets nobody out through ten of the twelve while they fight, and through the east one always', async () => {
     const y = await room(); y.r.run(.2, () => false); for (const { n, at: { x, z } } of round.doors) { const k = .7, from = { x: x * k, y: Y + .05, z: z * k }; y.r.hero.teleport(from); y.r.run(1.2, () => { y.r.to(x * 1.6, z * 1.6); y.r.fighter.hp = y.r.fighter.maxHp; return false; }); const d = Math.hypot(y.r.hero.pos.x, y.r.hero.pos.z); if (n === 7) expect(d, `door ${n}`).toBeGreaterThan(5); else expect(d, `door ${n}`).toBeLessThan(4.7); }

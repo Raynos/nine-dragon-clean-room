@@ -7,6 +7,8 @@ import { DOORS, GROUPS, LEAVES, ROOM, atRest, shows, turned } from '../../distri
 import { makIn, type Mak, type Round } from '../../foes/bosses/mak';
 import { MAK_BODY, makThings, type MakThings } from '../../foes/bosses/mak-body';
 import { FoeBody } from '../../yard/bodies';
+import { throwsUntil } from '../thrown';
+import type { Part } from '../open';
 import { worldBoss } from '../world-boss';
 
 const ID = 'mak', LEVELS = [16, 18] as const, CREWS = crews.mak, SILLS = [1, 4, 7, 10] as const, RAD = Math.PI / 180;
@@ -20,7 +22,8 @@ const shutOnes = (y: number): Solid[] => DOORS.filter(({ n }) => n !== WEST && n
 const swings = (to: (door: number, open: number, was: number, dt: number) => number, dt: number): void => { LEAVES.forEach((l, i) => { turned[i] = to(l.door, l.open, turned[i]!, dt); }); };
 const quiet = atRest();
 
-export default worldBoss({
+// (`beside`: his room's box ends at the gate, and from the bridge one looks right through it. Without this he stood there only from 6 m off, out of the air)
+export default { ...worldBoss({
   id: ID, name: 'Mak', body: MAK_BODY, reach: 3, greets: true, near: 30, /* (behind his doors as well: whoever lands where there is none is lost) */ floor: [6.4, 3], left: { m: 9, s: 3 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   open: (o) => o.visit.quests.behind(CREWS.after),
   learns: { mallet: 'A door swings before he comes through it. Kick wedges in: three of them, and nine doors are walls.', all: 'He aims until the last moment. Step aside then, and cut while he hangs in the wall.', poke: 'The frame leaves his mallet no room. Parry the chisel, and stay close to him.' },
@@ -34,6 +37,8 @@ export default worldBoss({
       else if (e.type === 'wall') game.sound('land_heavy', foe.pos); else if (e.type === 'part' && e.part === 3) says('Eleven are shut. In the last frame his mallet has no room: go up to him.');
       else if (e.type === 'beaten') { on = false; over = true; presses([]); shows(); beaten(); }
     } }, { nav });
+    // (a crossbow through a letter box: of a door that leads nowhere, is not nailed up, and lies across the room from him)
+    const bow = throwsUntil(o, foe, CREWS.bow, { straight: true, from: (h) => { const all = DOORS.filter(({ n }) => n !== WEST && n !== EAST && !nailed.includes(n)), off = ({ at: [x, , z] }: (typeof DOORS)[number]): number => Math.hypot(x - h.x, z - h.z), { at: [x, , z], turn } = all.reduce((a, b) => (off(b) > off(a) ? b : a)), t = turn * RAD; return { x: x + Math.sin(t) * .15, y: floor + 1.05, z: z + Math.cos(t) * .15 }; } });
     const body = new FoeBody(foe, 'npc', { ...MAK_BODY, holds: true }, parts), things: MakThings = makThings(body.body);
     const wedges = GROUPS.map((_, g) => { const w = things.wedge(), { at: [x, , z], turn } = DOORS[SILLS[g]! - 1]!, t = turn * RAD; w.scale.setScalar(LARGE); w.position.set(x + Math.sin(t) * .1, floor + .015, z + Math.cos(t) * .1); w.rotation.y = t + Math.PI; w.visible = false; stuff.add(w); return w; });
     // (two boards across each that is nailed up)
@@ -43,14 +48,14 @@ export default worldBoss({
     return {
       foe, wears: { group, draw: (dt, him) => { body.draw(dt, him, ''); /* (behind his doors nobody sees him but as a shadow on a pane) */ body.body.group.visible = !on || mak.here; } },
       begins() { on = true; says(nailed.length ? 'Four are nailed up already. Of the others one wedge shuts three.' : 'Twelve doors. One wedge shuts three, and you have three wedges.'); },
-      tick() {
-        if (!on) return; shows(mak.state === 'draught' ? mak.door : mak.state === 'taps' ? SILLS[mak.tapping]! : null);
+      tick(dt) {
+        if (!on) return; if (mak.part < 3) bow.tick(dt); shows(mak.state === 'draught' ? mak.door : mak.state === 'taps' ? SILLS[mak.tapping]! : null);
         const it = mak.offer(), now = it ? `${it.group} ${it.does}` : ''; if (now === offered) return; offered = now;
         presses(it ? [{ id: 'wedge', at: sillOf(it.group), reach: 1.7, word: it.does === 'wedge' ? 'Kick a wedge in' : 'Pull the wedge out', press: () => { mak.does(it); offered = '-'; } }] : []);
       },
-      draw(dt) { swings(on ? (n, open, was, d) => mak.turnOf(n, open, was, d) : (n, open, was, d) => was + ((n === WEST || n === EAST ? open : 0) - was) * Math.min(1, d * 5), dt); wedges.forEach((w, g) => { w.visible = !over && mak.part < 3 && mak.held.has(g); }); },
+      draw(dt) { bow.draw(dt); swings(on ? (n, open, was, d) => mak.turnOf(n, open, was, d) : (n, open, was, d) => was + ((n === WEST || n === EAST ? open : 0) - was) * Math.min(1, d * 5), dt); wedges.forEach((w, g) => { w.visible = !over && mak.part < 3 && mak.held.has(g); }); },
       count: () => (mak.part === 3 ? 'One door is left' : `${mak.left} ${mak.left === 1 ? 'wedge' : 'wedges'}`),
-      end() { over = true; on = false; mak.end(); shows(); quiet.forEach((v, i) => { turned[i] = v; }); game.scene.remove(stuff); plank.dispose(); pale.dispose(); },
+      end() { bow.end(); over = true; on = false; mak.end(); shows(); quiet.forEach((v, i) => { turned[i] = v; }); game.scene.remove(stuff); plank.dispose(); pale.dispose(); },
     };
   },
-});
+}), beside: true } satisfies Part;
