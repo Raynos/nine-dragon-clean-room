@@ -497,7 +497,14 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **Mission 17 says after a hit "Keep behind the stone"** (decided by the lead): for six
   seconds, on the ledge with the red lines. Nothing else there said where one is safe. It is the one line on the
   screen that isn't in the script.
+- **The shots on that ledge take health now, 14 % each** (decided by the lead): before, they struck him and took nothing,
+  because he is shielded wherever he only walks. No line sees him for three seconds after a hit, and whoever is beaten
+  begins again at the start of the ledge with full health. Every other walking beat stays shielded.
 - **Two iron steps lead out of the ditch round the opening of Dragon Gate Square** (decided by the lead), up to the landing of the market's stair. Before that one could only leap out.
 - **The free ground between the Drum and the bay is the sign menders' yard** (the builder's own choice): signs that
   went dark in the city come down there and burn again, before Lampless Lane's black wall. A phoenix in neon tube,
   street lamps of five kinds, and the bay at the lane's end. Nobody fights there.
+- **A railing one sees is enough** (24 December, decided by the lead): in The Arches, the Foundry's stair, Black
+  Streets West, the dyers' hall, the gorge's lift and stairs, the tea terraces and the dam gardens nothing unseen
+  stands over the railings. One can't walk over them; whoever leaps over falls, and the umbrella opens. No mission's
+  beat plays there. The test asks for just that (`SEEN` in `tests/zone/rails-hold.test.ts`).
