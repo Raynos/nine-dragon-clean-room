@@ -9,11 +9,11 @@ export const save = 'after-mission-6', as = { level: 20, coins: 900 }, opens = [
 const THUMB = { ...HANDS.fair, still: true };
 /** what of the screen may lie on him */
 const BOXES = { sign: '.mmo-warn', bar: '.mmo-target', lines: '.mmo-log p', count: '#count', map: '.mmo-disc', button: '#touch .button', use: '.hint-box', news: '.mmo-toast', talk: '.talk-words' };
-/** (in the page) from now on, whoever has that name */ const looks = ([name, boxes]) => {
+/** (in the page) from now on, whoever has that name; '': whoever has the bar */ const looks = ([name, boxes]) => {
   const g = window.one.game, b = (window.hangs = { n: 0, out: 0, behind: 0, on: {} }), V = g.camera.position.constructor; if (window.hangsT) clearInterval(window.hangsT);
   const px = (p, up) => { const v = new V(p.x, p.y + up, p.z).project(g.camera); return v.z > 1 ? null : { x: (v.x / 2 + .5) * innerWidth, y: (.5 - v.y / 2) * innerHeight }; };
   window.hangsT = setInterval(() => {
-    const f = g.fight.foes.find((x) => x.name === name && x.alive && x.awake); if (!f || g.filmed || window.one.words?.talking) return; b.n++; const h = f.kind.height ?? 1.75, top = px(f.pos, h * 1.12), low = px(f.pos, h * .55); if (!top || !low || top.x < 0 || top.x > innerWidth || low.y < 0 || top.y > innerHeight) { b.out++; return; }
+    const who = name || document.querySelector('.mmo-target:not([hidden]) strong')?.textContent, f = g.fight.foes.find((x) => x.name === who && x.alive && x.awake); if (!f || g.filmed || window.one.words?.talking) return; b.n++; const h = f.kind.height ?? 1.75, top = px(f.pos, h * 1.12), low = px(f.pos, h * .55); if (!top || !low || top.x < 0 || top.x > innerWidth || low.y < 0 || top.y > innerHeight) { b.out++; return; }
     const half = Math.max(8, (low.y - top.y) * .28), his = { l: top.x - half, r: top.x + half, t: top.y, b: low.y }, all = (his.r - his.l) * (his.b - his.t), share = (r) => Math.max(0, Math.min(his.r, r.r) - Math.max(his.l, r.l)) * Math.max(0, Math.min(his.b, r.b) - Math.max(his.t, r.t)) / all;
     // (between them the hero himself: of the other's chest, head and raised hand two are behind him, he a post of 0.28 m round and 1.85 high)
     const e = g.camera.position, m = g.hero.pos, lies = [.62, .92, 1.1].filter((up) => { const dx = f.pos.x - e.x, dz = f.pos.z - e.z, t = ((m.x - e.x) * dx + (m.z - e.z) * dz) / (dx * dx + dz * dz), y = e.y + (f.pos.y + h * up - e.y) * t - m.y; return t > 0 && t < 1 && y > 0 && y < 1.85 && Math.hypot(m.x - e.x - dx * t, m.z - e.z - dz * t) < .28; }).length; if (lies > 1) b.behind++;
