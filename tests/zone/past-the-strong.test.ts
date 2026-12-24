@@ -1,0 +1,22 @@
+// The main quest leads him along streets where gangs stand that are far above him, and there is no other way. Whoever only follows the arrow there isn't noticed by one of them: every second player was beaten
+// on Goodnight Bridge in Supper, by a camp he had not asked for (24 December 2026). Only the places that keep their own level are asked: everywhere else a gang comes down to his.
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import type { Vec } from '../../src/core/hook';
+import { CARDS, settle } from '../../src/zone/city/district';
+import type { Camp, Ground } from '../../src/zone/grounds';
+import { follows, spot } from './follows';
+
+settle(() => true);
+const camps = Object.values(import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../../src/districts/*/zone.ts', { eager: true })).flatMap((m) => { const g = m.zoneNow?.() ?? m.zone; return g?.fixed ? g.camps : []; });
+const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), SQUARE = V(1, 250, 87), PATH = V(-175.6, 362.5, -154.2), TABLE = V(-179.4, 325, -66), RIDGE = V(175.7, 376.8, -155.4), GATE = V(-186.4, 400, -170.4);
+/** does it come for him, standing there at that level? */
+const comes = ({ box: { min, max }, walks, bands, lets = 0 }: Camp, p: Vec, level: number): boolean => {
+  if (level <= lets || p.x < min.x || p.x > max.x || p.y < min.y || p.y > max.y || p.z < min.z || p.z > max.z) return false; if (!walks) return true; const { by, notices } = walks, l = by.x * by.x + by.z * by.z || 1;
+  return bands.some((b) => b.some(({ at }) => { const k = Math.max(0, Math.min(1, ((p.x - at.x) * by.x + (p.z - at.z) * by.z) / l)); return Math.hypot(p.x - at.x - by.x * k, p.z - at.z - by.z * k) < notices; }));
+};
+it.each([['m15', 'to the square', spot('hanging-village', 'stop'), SQUARE], ['m15', 'to the plank path', SQUARE, PATH], ['m16', 'from the table to the ridge', TABLE, RIDGE], ['m20', 'to the last street', SQUARE, GATE]] as [string, string, Vec, Vec][])('in %s, %s', async (id, _what, from, to) => {
+  const level = JSON.parse(readFileSync(`story/quests/${id}.json`, 'utf8')).level as number, met = new Set<string>(); let on = 0, still = 0, last = from;
+  await follows(from, to, to, (m) => Number(m.slice(1)) < Number(id.slice(1)), (p) => { on += Math.hypot(p.x - last.x, p.z - last.z); still = p.x === last.x && p.z === last.z ? still + 1 : 0; last = { ...p }; if (still > 80) throw new Error(`he stands at ${JSON.stringify(p)}`); for (const c of camps) if (comes(c, p, level)) met.add(`${c.id}, level ${c.level}`); }).catch((e: Error) => { console.log(`${id}: ${e.message}`); });
+  console.log(`${id}: ${on.toFixed(0)} m, ${camps.length} camps in ${CARDS.length} places`); expect(on).toBeGreaterThan(200); expect([...met]).toEqual([]);
+}, 120_000);

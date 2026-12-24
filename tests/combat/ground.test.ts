@@ -122,6 +122,15 @@ describe('the chase', () => {
     expect(f.st).toBe('fight');
     expect(r.of('give_up').length).toBe(0);
   });
+  it('a gang three levels above him lets him go after 25 m, one of his own level comes on', async () => {
+    const gone = async (level: number) => { const r = await ring({ level: 10, at: { x: 0, y: 50, z: -26 } }), f = r.fight.spawn('cleaver_boy', level, { x: 0, y: 50, z: -28 }); f.wake(); f.hurtAt = -Infinity; r.run(12, () => { Object.assign(r.hero.pos, { x: 0, z: Math.min(27, f.pos.z + 5) }); f.hurtAt = -Infinity; return r.of('give_up').length > 0; }); return r.of('give_up').length ? f.pos.z + 28 : null; };
+    const strong = await gone(13); expect(strong).toBeGreaterThan(23); expect(strong).toBeLessThan(33); expect(await gone(10)).toBeNull();
+  });
+  it('who stands on the main way lets a weaker one by, until he strikes', async () => {
+    const met = async (level: number) => { const r = await ring({ level, at: { x: 0, y: 50, z: -12 }, dens: [{ id: 'd', name: 'd', level: 19, lets: 17, box: { min: { x: -5, y: 49, z: -25 }, max: { x: 5, y: 55, z: -10 } }, foes: [-1, 1].map((x) => ({ kind: 'cleaver_boy' as const, at: { x, y: 50, z: -18 } })) }] }); r.run(4); return r; };
+    const weak = await met(17); expect(weak.fight.foes.some((f) => f.awake)).toBe(false); weak.fight.foes[0]!.hit({ amount: 1, poise: 1, knock: 1, heavy: false, dx: 0, dz: -1 }); weak.run(1); expect(weak.fight.foes.every((f) => f.awake)).toBe(true);
+    expect((await met(18)).fight.foes.every((f) => f.awake)).toBe(true);
+  });
   it('gives up 40 m off or 15 m up for three seconds, goes home, heals, and takes no harm on the way', async () => {
     for (const off of [at(0, 0.03, -52), at(-20, 22, 30)]) {
       const r = await arenaRing(3, { at: at(-20, 0.03, 30), dens: [], });

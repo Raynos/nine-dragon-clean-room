@@ -658,7 +658,7 @@ export class Foe {
       this.leashT = 0;
       // measured along the ground, so one flight of stairs is one flight, not a wall
       const back = this.nav.path(this.home, this.pos);
-      if (back && pathLength(this.home, back) > FOES.leash) this.lost = Infinity;
+      if (back && pathLength(this.home, back) > (this.level - this.fight.fighter.level >= FOES.above.levels ? FOES.above.leash : FOES.leash)) this.lost = Infinity;
     }
     if (this.lost < FOES.loseTime * (sent ? 4 : 1) && (this.noWay < FOES.loseNoWay || (sent && fresh))) return false;
     this.fight.emit({ type: 'give_up', foe: this });

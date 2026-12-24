@@ -564,3 +564,9 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The scrap yard lies in the court of the Foundry's round tower** (the builder's own choice): a hill of scrap one climbs
   by eleven blocks, a flywheel on top, a claw that swings over the yard and a press that comes down on what it lets go.
   It never comes down on whoever stands on top. The painted huts of the court are gone; its stair is the city's own.
+- **No gang far above him lies across the main quest's street** (decided by the lead): on Goodnight Bridge the net crew
+  keeps its strength and its reward, but only its yard is its ground now, marked by bundled nets and baskets along the
+  front; the whole street before it, more than six metres, is free. The set guards and the hired blades stand in the
+  street itself, where there is no other way: up to level 17 they let him by until he strikes one of them. And a gang
+  three levels or more above him lets him go after 25 m instead of 55, everywhere. Asked in every place that
+  keeps its own level, of the ways of missions 2 to 10 and 14 to 20 as far as the arrow leads on foot: no other was met.

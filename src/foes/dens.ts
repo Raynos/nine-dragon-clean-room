@@ -24,6 +24,8 @@ export interface Den {
   once?: boolean;
   /** A patrol: all of it walks so far and back again, until he is within `notices` of one of them (m). `box` holds the whole way */
   walks?: { by: Vec; pace: number; notices: number };
+  /** They stand where the main way leads through: whoever is of this level or below isn't worth their while, and goes by unhurt until he strikes one of them */
+  lets?: number;
   /** nobody comes here yet, for as long as this says so */
   waits?: () => boolean;
   /** as long as some of it are down, the rest keep their wounds */
@@ -177,7 +179,7 @@ export class Dens {
       if (!rests && !d.den.passive && far === 0 && !f.fighter.down && this.noticed(d, h) && !this.quiet?.(h) && !this.holds?.(d.den.id)) this.comes(d, h);
     }
   }
-  private noticed({ den: { id, walks }, foes }: Camp, h: Vec): boolean { return !walks || foes.some((x) => x.awake || !this.passes.has(id) && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < walks.notices); }
+  private noticed({ den: { id, walks, lets = 0 }, foes }: Camp, h: Vec): boolean { if (this.fight.fighter.level <= lets && !foes.some((x) => x.awake)) return false; return !walks || foes.some((x) => x.awake || !this.passes.has(id) && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < walks.notices); }
   private ready(d: Camp, far: number): boolean {
     const { den, clearedAt, first } = d, f = this.fight;
     if (d.retryAt > f.time || den.waits?.()) return false;

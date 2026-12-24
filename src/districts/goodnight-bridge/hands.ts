@@ -35,12 +35,14 @@ export const HANDS: readonly Hand[] = [
   ['market-bench', -9.4, 7.7, 0], ['market-bench', -3.2, 7.7, 0], ['red-stool', -6.2, 7.6, 0], ['tea-cart', -9.6, 5.1, N],
   ['shadow-screen', 3.6, -3.2, 0], ['folding-screen', 8.2, 3.2, N], ['folding-screen', 9.6, 3.1, 176], ['pipa', 13.6, -3.1, 0], ['erhus', 14.6, -3.1, 10], ['red-robe', 19.4, -3.7, 0, 1], ['blue-robe', 20.4, -3.7, 0, 1], ['costume-rail', 24.6, 3.1, N], ['round-table', 28.4, 2.7, 0], ['stool', 27.6, 2.7, 0], ['stool', 29.2, 2.7, 0], ['spotlight', 32.2, -3.3, E],
   // the yard in the west: hens and pigeons, a pump, the neighbours' shrine, chairs that look down
-  ['street-shrine', -90.45, -5.1, E], ['hen-coop', -90.3, -8.1, E], ['pigeon-loft', -81.5, -7.6, W], ['hand-pump', -81.4, -4.3, W], ['buckets', -82.1, -5.1, 0], ['buckets', -81.5, -5.4, 40], ['firewood', -90.7, -6.9, E], ['weighed-tarp', -88, -4.4, 8], ['cane-chair', -87.4, -8.9, N], ['cane-chair', -86.6, -8.8, 168], ['camellia-pot', -90.6, -3.7, 0], ['kumquat-pot', -90.55, -9.3, 0],
+  ['street-shrine', -90.45, -5.1, E], ['hen-coop', -90.3, -8.1, E], ['pigeon-loft', -81.5, -7.6, W], ['hand-pump', -81.4, -4.3, W], ['buckets', -82.1, -5.1, 0], ['buckets', -81.5, -5.4, 40], ['firewood', -90.7, -6.9, E], ['weighed-tarp', -88, -4.4, 8], ['cane-chair', -89.35, -9.2, N], ['cane-chair', -88.5, -9.15, 168], ['camellia-pot', -90.6, -3.7, 0], ['kumquat-pot', -90.55, -9.3, 0],
+  // the net crew's side of the street: what they haul lies along the yard's front, with the way in between. In a fight nobody hangs on it
+  ['net-bundle', -89.2, -3.95, 8], ['fish-basket', -88.1, -3.8, 20], ['net-bundle', -82.7, -3.95, 174], ['rope-coils', -83.9, -3.8, 60], ['fish-basket', -81.7, -3.75, 0],
   // the street in the west
   ...LOFT_HANDS,
   ['bicycle', -96.6, 2.92, 0], ['kumquat-pot', -91, 2.85, 0], ['cane-chair', -82.6, 2.9, N], ['cane-chair', -76.6, -2.9, 10], ['camellia-pot', -75.2, -2.85, 0], ['carry-basket', -73.6, 2.85, 0],
 ];
-const SOFT = new Set(['coat', 'weighed-tarp', 'buckets', 'carry-basket', 'poster-stand', 'rope-coils', 'red-robe', 'blue-robe', 'pipa', 'erhus', 'masks', 'stool', 'red-stool', 'mask-red', 'mask-pale', 'mask-jade', 'masks-wall', 'masks-column', 'mask-demon', 'mask-monkey', 'mask-halves', 'mask-old', 'masks-scraps', 'paint-pots', 'stage-weights']);
+const SOFT = new Set(['cane-chair', 'net-bundle', 'fish-basket', 'coat', 'weighed-tarp', 'buckets', 'carry-basket', 'poster-stand', 'rope-coils', 'red-robe', 'blue-robe', 'pipa', 'erhus', 'masks', 'stool', 'red-stool', 'mask-red', 'mask-pale', 'mask-jade', 'masks-wall', 'masks-column', 'mask-demon', 'mask-monkey', 'mask-halves', 'mask-old', 'masks-scraps', 'paint-pots', 'stage-weights']);
 const SIZES = { ...PROPS, ...WEST_MARKET, ...LANE_PROPS, ...STREET, ...THEATRE, ...HANGING_VILLAGE, ...POSTERS, ...BRIDGE, ...STAGE } as unknown as Readonly<Record<string, { size: readonly number[] }>>;
 export const handStops = (all: readonly Hand[] = HANDS): { at: [number, number, number]; half: [number, number, number]; turn: number }[] => all.filter(([n]) => !SOFT.has(n)).map(([n, x, q, turn, up = 0]) => { const [w = 1, h = 1, d = 1] = SIZES[n]!.size; return { at: [x, DECK + up, MID + q], half: [w / 2, h / 2, d / 2], turn }; });
 /** one mesh for each set and each 32 m; a pause after every few pieces */

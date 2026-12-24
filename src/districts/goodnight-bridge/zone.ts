@@ -21,13 +21,14 @@ const from = (f: Foe): boolean => f.den === BLADES;
 const CREW = 'goodnight-bridge.crew', GUARDS = 'goodnight-bridge.guards', YX = (YARD.x0 + YARD.x1) / 2, YQ = -6.2;
 const NET_MAN = { ...OWN.spear!, look: 'net-man', elite: true, name: 'Net man', hp: OWN.spear!.hp * 4, dmg: 1.6 }, HOOK = { ...OWN.hookman!, look: 'smocks' }, STRONG = { ...OWN.docker!, look: 'smocks' };
 const crew = (own: DenFoe['own'], x: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own, at: at(YX + x, YQ + q), facing: 0 });
-/** the yard and the street before it. They keep to this ground until the floors are felt without the city's house in the yard */
-const GROUND = { min: { x: YARD.x0, y: DECK - 1, z: MID - 9.8 }, max: { x: YARD.x1, y: DECK + 2.6, z: MID + 2.4 } };
+/** Only the yard itself, not the street before it: whoever just comes by on the main way, five levels below them, is left alone. */
+const GROUND = { min: { x: YARD.x0, y: DECK - 1, z: MID - 9.8 }, max: { x: YARD.x1, y: DECK + 2.6, z: MID - 3.4 } };
+/** The main quest leads along this street at levels 15 and 16, and there is no other: up to this level the blades and the guards let him by, until he strikes */ const BY = 17;
 /** the guards' street: from here to the east, and back */
 const BEAT = { x: -77, q: .6, long: 15 } as const, guard = (id: string, x: number, q: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(BEAT.x + x, BEAT.q + q), facing: 90 * RAD });
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [19, 20], fixed: true, people, rares: [], keepers: ['tea'], quiet: [at(-7, 5), /* (Tsui's loft: the set guards ran after him up the stair and into her fight. Two metres over the boards, so that the street under it is no quiet ground) */ { x: (LOFT.x0 + LOFT.x1) / 2, y: LOFT.floor + 2, z: (LOFT.z0 + LOFT.door) / 2 }],
-  camps: [{ id: BLADES, name: 'Hired blades', level: 19, respawn: 120, mark: at(X, 0), box: { min: { x: X - HX, y: DECK - 1, z: MID - HQ }, max: { x: X + HX, y: DECK + 2.6, z: MID + HQ } }, bands: [
+  camps: [{ id: BLADES, name: 'Hired blades', level: 19, lets: BY, respawn: 120, mark: at(X, 0), box: { min: { x: X - HX, y: DECK - 1, z: MID - HQ }, max: { x: X + HX, y: DECK + 2.6, z: MID + HQ } }, bands: [
     [man('knives', -3, .8), man('spear', -.4, -1.4), man('dashsword', 2.6, .7)],
     [man('dashsword', -3, -1), man('spear', -.4, 1.4), man('spear', 2.6, -1.1)],
   ] },
@@ -35,7 +36,7 @@ export const zone: Ground = {
     [crew(NET_MAN, 0, -.6), crew(HOOK, -1.9, .9), crew(STRONG, 1.7, 1)],
     [crew(NET_MAN, 0, -.6), crew(STRONG, -1.8, 1), crew(HOOK, 1.8, .8)],
   ] },
-  { id: GUARDS, name: 'Set guards', level: 19, hard: true, respawn: 90, mark: at(BEAT.x, BEAT.q), walks: { by: { x: BEAT.long, y: 0, z: 0 }, pace: 1.15, notices: 6 }, box: { min: { x: BEAT.x - 2.2, y: DECK - 1, z: MID - 3 }, max: { x: BEAT.x + BEAT.long + 2.2, y: DECK + 2.6, z: MID + 3 } }, bands: [[guard('baton', 0, 0), guard('marksman', -1.5, -1.3)]] }],
+  { id: GUARDS, name: 'Set guards', level: 19, lets: BY, hard: true, respawn: 90, mark: at(BEAT.x, BEAT.q), walks: { by: { x: BEAT.long, y: 0, z: 0 }, pace: 1.15, notices: 6 }, box: { min: { x: BEAT.x - 2.2, y: DECK - 1, z: MID - 3 }, max: { x: BEAT.x + BEAT.long + 2.2, y: DECK + 2.6, z: MID + 3 } }, bands: [[guard('baton', 0, 0), guard('marksman', -1.5, -1.3)]] }],
   jobs: [{ id: 'goodnight-bridge.props', name: 'Out of the prop store', text: 'Beat the hired blades under the studio', of: 3, counts: from, at: at(X, 0) },
     workOf('goodnight-bridge.robe', 'What the wind took', 'Fetch the red robe out of the net', { kind: 'bring', take: { at: at(ROBE.x, ROBE.q, IN_NET), word: 'Take the robe' }, give: { at: at(-31.2, .9), word: 'Hand it over' }, to: 'Bring it to the wardrobe hand' }),
     { id: CREW, name: 'What falls is theirs', text: 'Beat the net crew in the yard', of: 3, counts: (f) => f.den === CREW, at: at(YX, YQ) },

@@ -357,6 +357,7 @@ export const FOES = {
   duck: 3,
   /** or this far from home along the ground, stairs and all */
   leash: 55,
+  /** who stands so many levels above him lets him go much sooner: a stronger gang he has blundered into he can run away from */ above: { levels: 3, leash: 25 },
   homeSpeed: 1.2,
   homeHeal: 0.3,
 
