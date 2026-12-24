@@ -28,6 +28,6 @@ it('counts in the page itself, from its pictures', () => {
   expect(page.hisFalls).toEqual([{ how: 'fell', says: '25 m, from 0.0 25.0 0.0 to 0.0 0.0 0.0' }]);
 });
 it('tells his own fall from one he catches himself in and from one a scene makes', () => {
-  hows.length = 0; plays(4, (t) => ({ y: drops(25, 0)(t) })); plays(9, (t) => (t < 1 ? { y: 40 - 10 * t * t } : { y: Math.max(0, 30 - 5 * (t - 1)), st: 'glide' })); plays(4, (t) => ({ y: drops(25, 0)(t), off: true }));
-  expect(hows).toEqual(['fell', 'caught', 'scene']);
+  hows.length = 0; plays(4, (t) => ({ y: drops(25, 0)(t) })); plays(9, (t) => (t < 1 ? { y: 40 - 10 * t * t } : { y: Math.max(0, 30 - 5 * (t - 1)), st: 'glide' })); plays(4, (t) => ({ y: drops(25, 0)(t), off: true })); plays(4, (t) => (t < 1.5 ? { y: drops(40, 0)(t) } : { y: 17.5, st: 'mantle' }));
+  expect(hows).toEqual(['fell', 'caught', 'scene', 'fell']);
 });
