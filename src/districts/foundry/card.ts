@@ -21,7 +21,7 @@ const passage = (z: number) => { const [x, y, c] = inPassage(0, z, .05); return 
 export const WHOLE = { until: 'm10' } as const;
 export const card: Card = {
   // from the noodle stall up on the tin roof over the smith's
-  climb: { name: 'the tin roof', sign: { at: [-52.9, 70.5, 130.65], turn: -8 }, from: [-52.4, 65.05, 134.6], steps: [{ line: 'city/123' }], view: 'tin-roof', prize: 'tin-roof' },
+  climb: { name: 'the tin roof', sign: { at: [-52.9, 70.5, 130.65], turn: -8 }, from: [-52.4, 65.05, 134.6], steps: [{ line: 'city/-51.48_74.95_130.85' }], view: 'tin-roof', prize: 'tin-roof' },
   id: 'foundry', number: 11, name: 'The Foundry', open: true, stops: { stop: 'The Foundry' },
   box: { min: { x: -92, y: DECK - 2, z: 74 }, max: { x: -46, y: DECK + 20, z: 172 } },
   walk: [{ min: { x: -81, y: DECK - .5, z: 76 }, max: { x: -53, y: DECK + 17, z: 106 } }, { min: { x: -78.6, y: DECK - .5, z: 104 }, max: { x: -46, y: DECK + 9, z: 137 } }, { min: { x: -92, y: DECK - .5, z: 135 }, max: { x: -46, y: DECK + 9, z: 163 } }],

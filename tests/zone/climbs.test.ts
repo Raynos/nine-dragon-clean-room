@@ -4,12 +4,12 @@ import type { Vec } from '../../src/core/hook';
 import { faults } from '../../src/zone/city/climb';
 import type { Card } from '../../src/zone/city/district';
 import type { Finds } from '../../src/zone/finds';
-import type { Hook, OwnHooks } from '../../src/zone/hooks';
+import { hookOf, type Hook, type OwnHooks, type Row } from '../../src/zone/hooks';
 import irons from '../../src/zone/city/hooks/878defec.json';
 
 const cards = import.meta.glob<Card>('../../src/districts/*/card.ts', { eager: true, import: 'card' }), hooks = import.meta.glob<OwnHooks>('../../src/districts/*/hooks.ts', { eager: true }), finds = import.meta.glob<{ finds?: Finds; findsNow?: (down: boolean) => Finds }>('../../src/districts/*/finds.ts', { eager: true }), zones = import.meta.glob<{ zone?: { finds?: Finds } }>('../../src/districts/*/zone.ts', { eager: true });
 /** the city's own irons, by the names they have in the game */
-const CITY: readonly Hook[] = (irons as [number, number, number, number, number, number][]).map(([x, y, z, turn, floor, into], i) => ({ id: `city/${i}`, at: [x, y, z], turn, floor, in: into }));
+const CITY: readonly Hook[] = (irons as unknown as Row[]).map((r) => ({ ...hookOf(r), id: `city/${hookOf(r).id}` }));
 /** a district's finds: its own file has them, or its zone.ts */
 const findsOf = (id: string): Finds => { const own = finds[`../../src/districts/${id}/finds.ts`]; return own?.finds ?? own?.findsNow?.(false) ?? zones[`../../src/districts/${id}/zone.ts`]?.zone?.finds ?? { views: [], hidden: [] }; };
 const all = Object.values(cards).filter((c) => c?.climb).map((c) => ({ id: c.id, climb: c.climb! }));

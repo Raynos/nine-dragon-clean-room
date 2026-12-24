@@ -65,7 +65,7 @@ function hidden(city: readonly Hook[]): Spot[] {
   const own = (id: string): readonly Hook[] => HOOKS[`../../districts/${id}/hooks.ts`]?.hooks ?? [], out: Spot[] = [];
   for (const { id, climb } of EVERY) if (climb) {
     let was: Spot = climb.from; out.push(was, climb.sign.at);
-    for (const to of stepsOf(climb, [...own(id), ...city.map((h, i) => ({ ...h, id: `city/${i}` }))])) { if (!to) continue; const n = Math.ceil(Math.hypot(to[0] - was[0], to[1] - was[1], to[2] - was[2]) / 2), a = was; for (let k = 1; k <= n; k++) out.push([a[0] + (to[0] - a[0]) * k / n, a[1] + (to[1] - a[1]) * k / n, a[2] + (to[2] - a[2]) * k / n]); was = to; }
+    for (const to of stepsOf(climb, [...own(id), ...city.map((h) => ({ ...h, id: `city/${h.id}` }))])) { if (!to) continue; const n = Math.ceil(Math.hypot(to[0] - was[0], to[1] - was[1], to[2] - was[2]) / 2), a = was; for (let k = 1; k <= n; k++) out.push([a[0] + (to[0] - a[0]) * k / n, a[1] + (to[1] - a[1]) * k / n, a[2] + (to[2] - a[2]) * k / n]); was = to; }
   }
   for (const { finds } of Object.values(FINDS)) for (const { on } of [...finds?.views ?? [], ...finds?.hidden ?? []]) if (on) out.push([on.at.x, on.at.y, on.at.z]);
   for (const { hooks } of Object.values(HOOKS)) for (const h of hooks ?? []) out.push(...landing(h)); return out;

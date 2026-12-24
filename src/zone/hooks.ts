@@ -10,7 +10,7 @@ export interface Hook { id: string; at: readonly [x: number, y: number, z: numbe
 export interface OwnHooks { hooks?: readonly Hook[]; without?: readonly Box[] }
 /** as the rule's file has them */
 export type Row = readonly [x: number, y: number, z: number, turn: number, floor: number, into: number];
-export const rowOf = (h: Hook): Row => [...h.at, h.turn, h.floor, h.in ?? 1.05], hookOf = ([x, y, z, turn, floor, into]: Row, i: number): Hook => ({ id: `${i}`, at: [x, y, z], turn, floor, in: into });
+export const rowOf = (h: Hook): Row => [...h.at, h.turn, h.floor, h.in ?? 1.05], /** (its name is where it stands: as a number in a row it was another iron as soon as a new district had some of its own, and four climbs lost theirs) */ hookOf = ([x, y, z, turn, floor, into]: Row): Hook => ({ id: `${x}_${y}_${z}`, at: [x, y, z], turn, floor, in: into });
 const HANGS = new WeakMap<Anchor, number>();
 /** the length of its chain; 0: it is bolted to an edge */
 export const hangs = (a: Anchor): number => HANGS.get(a) ?? 0;

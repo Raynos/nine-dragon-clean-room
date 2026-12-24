@@ -8,7 +8,7 @@ import type { Hook } from '../hooks';
 import type { Finds } from '../finds';
 
 type At = readonly [x: number, y: number, z: number];
-/** one piece of the way. `line`: his line takes the iron of that name (`city/21`: the 21st of the city's own, src/zone/city/hooks). `holds`: up by both hands, hatch or ladder, to there. `goes`: on foot, with a leap if need be. `runs`: with a run at the wall, and a leap up it */
+/** one piece of the way. `line`: his line takes the iron of that name (`city/12.6_239.35_92.6`: the city's own that stands there, src/zone/city/hooks). `holds`: up by both hands, hatch or ladder, to there. `goes`: on foot, with a leap if need be. `runs`: with a run at the wall, and a leap up it */
 export type Step = { line: string } | { holds: At } | { goes: At } | { runs: At };
 export interface Climb {
   /** for us */ name: string;

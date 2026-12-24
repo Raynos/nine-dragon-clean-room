@@ -11,7 +11,7 @@ import { kept, KINDS, roofSolids, type RoofRow } from '../../src/zone/city/roofs
 
 vi.mock('../../src/zone/city/files', () => ({ roofsFile: () => null }));
 const files = import.meta.glob<readonly RoofRow[]>('../../src/zone/city/roofs/*.json', { eager: true, import: 'default' }), rows = files[`../../src/zone/city/roofs/${now.city}.json`]!;
-const own = import.meta.glob<OwnHooks>('../../src/districts/*/hooks.ts', { eager: true }), city: readonly Hook[] = (irons as unknown as Row[]).map((r, i) => ({ ...hookOf(r, i), id: `city/${i}` }));
+const own = import.meta.glob<OwnHooks>('../../src/districts/*/hooks.ts', { eager: true }), city: readonly Hook[] = (irons as unknown as Row[]).map((r) => ({ ...hookOf(r), id: `city/${hookOf(r).id}` }));
 /** those within `r` m of there whose foot is as high as that place */
 const at = ([x, y, z]: readonly [number, number, number], r: number): string[] => rows.filter((q) => Math.abs(q[2] - y) < 1.5 && Math.hypot(q[1] - x, q[3] - z) < r).map((q) => `${KINDS[q[0]]!.name} at ${q.slice(1, 4).join(' ')}`);
 
