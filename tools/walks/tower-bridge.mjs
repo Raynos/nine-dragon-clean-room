@@ -14,4 +14,9 @@ export default [
     if (!(await goes(w, 'out at the lowest door and over to the makers\' street', [on(0, -1.2), on(0, -8), on(-.9, -14), on(-.9, -24), on(0, -30), on(0, -43), on(-.6, -50), on(-.4, -58), on(0, -62), on(0, -67)]))) return;
     await goes(w, 'and back into the tower', [on(0, -62), on(-.4, -50), on(0, -36), on(-.9, -22), on(-.9, -14), on(0, -8), on(0, -1.2), on(-1.4, 2.4)]);
   }],
+  ['lamp', 160, async (w) => {
+    if (!(await w.arrives('ring-foot/stop'))) return; const paid = () => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.done ?? 0), had = await paid(); await w.put(on(-.4, -17), OUT, 2500); await goes(w, 'to her counter', [on(0, -21.2)]);
+    const a = await w.until((q) => /Take the lamp/.test(q.use ?? ''), 8); if (!w.check('the lamp is to be had', /Take the lamp/.test(a.use ?? ''), w.text(a))) return; await w.key('KeyE'); await w.wait(1200); if (!(await goes(w, 'over the bridge with it', [on(0, -30), on(0, -43), on(-.6, -50), on(-.9, -55.8)]))) return;
+    const b = await w.until((q) => /Give her the lamp/.test(q.use ?? ''), 8); if (!w.check('the widow takes it', /Give her the lamp/.test(b.use ?? ''), w.text(b))) return; await w.key('KeyE'); await w.wait(9000); w.check('that is paid', (await paid()) > had, w.text(await w.is()));
+  }],
 ];

@@ -1,10 +1,11 @@
-// What the painters' yard looks like: out of its plan (../quarter.ts, ../quarter-look.ts), and beside it what the theatre has left there to be mended: its costumes, drums and masks, and two lions.
+// What the painters' yard looks like: out of its plan (../quarter.ts, ../quarter-look.ts), and beside it what the theatre has left there to be mended: its costumes, drums and masks, and two lions; and the sea that begins to move (living-sea.ts).
 import { openTheatre, type TheatreName } from '../../look/catalogue/red-door';
 import { openStage, type StageName } from '../../look/catalogue/stage';
 import { Green } from '../../look/green/green';
 import type { Asked, Looks } from '../../zone/city/district';
 import { lookOf } from '../quarter-look';
 import { card } from './card';
+import { LivingSea, SEA } from './living-sea';
 import { QUARTER } from './plan';
 import { edge } from './shapes';
 import { STAGE, Y, stage } from './where';
@@ -16,5 +17,5 @@ const LEFT: readonly (readonly [StageName, number, number, number, number])[] = 
 export const load = async (asked: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
   const [q, theatre, left] = await Promise.all([street(asked), openTheatre(), openStage()]), a = new Green(), b = new Green();
   for (const [name, x, y, z, turn] of HOUSE) a.at([x, y, z], turn, () => theatre.put(a, name, { dirt: .3 })); for (const [name, x, y, z, turn] of LEFT) b.at([x, y, z], turn, () => left.put(b, name, { dirt: .3 }));
-  return { ...q, things: [...q.things ?? [], theatre.mesh(a), left.mesh(b)] };
+  const sea = (SEA.is = new LivingSea()); return { ...q, things: [...q.things ?? [], theatre.mesh(a), left.mesh(b), sea.mesh], draw: (dt, eye) => { q.draw?.(dt, eye); sea.draw(); }, begin: (game) => sea.begin(game), end: () => { q.end?.(); sea.end(); } };
 };
