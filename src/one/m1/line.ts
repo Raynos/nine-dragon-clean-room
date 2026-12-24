@@ -7,7 +7,7 @@
 import * as THREE from 'three/webgpu';
 import type { Drift, Game, Lens, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
-import { fromCar, Rides, type RideSpec } from '../../core/rides';
+import { fromCar, Rides, toCar, type RideSpec } from '../../core/rides';
 import { M } from '../../metrics';
 import type { Back } from '../../move/back';
 import { CABLE_CAR, cableLine, HATCH, openingCar, WayBack } from '../../move/cars';
@@ -17,6 +17,7 @@ import { farCar as farView } from '../../rides/cable-far';
 import { CableLook, LINE_UP } from '../../rides/cable-look';
 import { hatchLight } from '../../rides/hatch-light';
 import { as, Frame } from '../../zone/stories/as';
+import { Rails } from './rails';
 
 const { roof } = CABLE_CAR;
 /** the middle of his line, and the floor of the car: level with the last step of the lookout */
@@ -24,7 +25,7 @@ export const X = -8.9, FLOOR = 249;
 /** the car's middle along the line (z): with its end at the lookout, and out over the gorge, clear of the towers of the great bridge */
 export const STOPS = { home: 66.4, out: 28 } as const;
 /** m/s; so far under its roof he has fallen (m); and the other car comes from so far, for it hangs beside the lookout too (m) */
-const PACE = 2.5, UNDER = 16, LEAD = 37, RUN = 420, /** s he may stand under the roof in a fight */ LOW = 7;
+const PACE = 2.5, UNDER = 16, LEAD = 37, RUN = 420, /** s he may stand under the roof in a fight */ LOW = 7, /** the cars' own hooks (move/gap.ts) */ CARS = /^(own|far)-(lamp|end)/;
 
 const his = (): RideSpec => ({ ...cableLine('roof', [{ x: X, y: FLOOR, z: -20 }, { x: X, y: FLOOR, z: 90 }], [{ id: 'home', at: { x: X, y: FLOOR, z: STOPS.home } }, { id: 'out', at: { x: X, y: FLOOR, z: STOPS.out } }]), car: openingCar(), sway: undefined });
 /** the other car's own numbers count from where his stands while the two are side by side */
@@ -40,14 +41,14 @@ const MARKS: Readonly<Record<string, Mark>> = {
 export class Line {
   readonly rides: Rides; readonly deck: Deck; readonly drift: Drift = { gone: 0, speed: 0, to: 0 }; readonly game: Game; readonly car: Game;
   private readonly group = new THREE.Group(); private readonly look = new CableLook(); private readonly own; private readonly far; private readonly falls = hatchLight(); private readonly fight: DeckFight; private readonly way: WayBack;
-  /** told in his car's own metres: the passengers */ private readonly frame: Frame;
+  /** told in his car's own metres: the passengers */ private readonly frame: Frame; /** round his car's roof */ readonly rails: Rails; /** somebody goes over its side now, on that of the other car or on the far one: the leaf there hangs folded */ parts: 'near' | 'far' | null = null;
   private speed = 0; private was: { hooks: Game['hero']['moreHooks']; aboard: Back['aboard'] } | null = null;
 
   /** `says`: a film's own spoken line, by the name of its voice */
   constructor(readonly city: Game, says: (id: string) => void = () => undefined) {
     this.rides = new Rides(city.fight.phys, [his(), other()]); const ride = this.rides.get('roof'); ride.spec.speed = () => this.speed;
     this.deck = new Deck(ride, 0, roof); this.fight = new DeckFight(city.fight, this.deck); this.way = new WayBack(city.hero, this.rides.rides); this.way.fight = city.fight;
-    this.own = this.look.car({ hatch: true }); this.own.add(this.falls.group); this.far = farView(this.look); const ropes = [0, APART].map((x) => { const r = this.look.ropes(-60, 73, LINE_UP + roof); r.position.set(X + x, FLOOR, 0); return r; });
+    this.own = this.look.car({ hatch: true }); this.own.add(this.falls.group); this.rails = new Rails(city.fight.phys, this.look); this.own.add(this.rails.group); this.far = farView(this.look); const ropes = [0, APART].map((x) => { const r = this.look.ropes(-60, 73, LINE_UP + roof); r.position.set(X + x, FLOOR, 0); return r; });
     this.group.add(this.own, this.far.group, ...ropes); city.scene.add(this.group);
     const line = this, marks = Object.fromEntries(Object.entries(MARKS).map(([n, m]) => [n, { get at() { return fromCar(line.pose, m.at); }, facing: m.facing }]));
     this.game = as(city, { id: 'car', rides: this.rides, deck: this.deck, drift: this.drift, lead: LEAD, marks: { ...city.marks, ...marks }, talk: (id: string) => city.talk(id.includes('/') ? id : `m1/${id}`), sound: (id: string, at?: Vec) => { if (id.startsWith('m1/')) says(id); else city.sound(id, at); }, put: (m: string | Mark) => city.put(typeof m === 'string' ? marks[m] ?? m : m) });
@@ -69,23 +70,27 @@ export class Line {
   on(yes: boolean): void {
     const { city } = this, back = (city as unknown as { back?: Back }).back;
     if (yes === !!this.was) return;
-    if (yes) { this.was = { hooks: city.hero.moreHooks, aboard: back?.aboard ?? null }; twoCars(this.game); if (back) back.aboard = () => this.way.find(); city.moves = () => this.moves(); city.aboard = () => this.fight.aboard || this.rides.get('far').aboard === 0; return; }
+    if (yes) { this.was = { hooks: city.hero.moreHooks, aboard: back?.aboard ?? null }; twoCars(this.game); if (back) back.aboard = () => /* (he had touched other ground on his way down, a ledge under the lookout: there he was set back, and fell to his death again, three times over) */ this.again(); city.moves = () => this.moves(); city.aboard = () => this.fight.aboard || this.rides.get('far').aboard === 0; return; }
     city.hero.moreHooks = this.was!.hooks; if (back) back.aboard = this.was!.aboard; this.was = null; city.moves = city.aboard = null;
   }
+  /** where he is set back to after a fall: on the roof he left, wherever that is by now. In a fight never lower, and never on other ground */
+  private again(): { at: Vec; facing: number } { const from = this.way.find(); return from && (from.at.y > this.deck.point(0, 0).y - 1 || !this.city.fight.fighting) ? from : { at: this.clear(), facing: this.city.hero.facing }; }
+  /** on his car's roof, as far from the men as it goes */
+  private clear(): Vec { const men = this.city.fight.foes.filter((f) => f.alive), far = (v: Vec): number => Math.min(...men.map((f) => Math.hypot(f.pos.x - v.x, f.pos.z - v.z))), at = [-4.5, -2.5, 0, 2.5, 4.5].map((z) => this.deck.point(0, z)).sort((a, b) => (men.length ? far(b) - far(a) : 0))[0]!; return { ...at, y: at.y + 0.04 }; }
   private low = 0;
   private moves(): void {
     const { city, drift, rides } = this, r = rides.get('roof'); if (r.at !== null) { this.speed = 0; r.dwell({ least: M.railDwell }); }
-    city.cam.ease(rides.tick(city.hero)); this.fight.moved(); this.way.tick(); drift.speed = r.v; const { hero } = city;
-    /* (a film may let him fall) */ if ((city as { filmed?: boolean }).filmed || hero.dead) return; const { y } = this.deck.point(0, 0); if (!hero.grounded) { if (!hero.hook && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
+    city.cam.ease(rides.tick(city.hero)); this.rails.tick(this.pose, toCar(this.pose, city.hero.pos)); this.fight.moved(); this.way.tick(); drift.speed = r.v; const { hero } = city;
+    /* (a film may let him fall) */ if ((city as { filmed?: boolean }).filmed || hero.dead) return; const { y } = this.deck.point(0, 0); if (!hero.grounded) { /* (over the city there is always something his hook could take, and he hung on his umbrella all the way down into The Well: only on the rope is he left alone, and while a hook of the two cars offers itself) */ if (hero.st !== 'zip' && !CARS.test(hero.hook?.id ?? '') && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
     // (a fight on the roof does not find him on the platform behind the car, or on whatever stands under it: after a while there he is on the roof again, as far from the men as it goes)
     const { fight } = city; this.low = fight.fighting && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < LOW) return; this.low = 0;
-    const men = fight.foes.filter((f) => f.alive), far = (v: Vec): number => Math.min(...men.map((f) => Math.hypot(f.pos.x - v.x, f.pos.z - v.z))), at = [-4.5, -2.5, 0, 2.5, 4.5].map((z) => this.deck.point(0, z)).sort((a, b) => far(b) - far(a))[0]!; city.put({ at: { ...at, y: at.y + 0.04 }, facing: hero.facing });
+    city.put({ at: this.clear(), facing: hero.facing });
   }
   private place(): void { const { x, y, z } = this.pose; this.own.position.set(x, y, z); }
   draw(dt: number, k = 1): void {
     const far = this.rides.get('far'), { pose, prev } = this.rides.get('roof').cars[0]!, { camera } = this.city; this.own.position.set(pose.x, pose.y, prev.z + (pose.z - prev.z) * k);
-    this.frame.follow();
+    this.frame.follow(); /* (a film's fight stands still, and its railing folds all the same) */ this.rails.open[0] = this.parts === 'near' || !!twoCars(this.game).plank; this.rails.open[1] = this.parts === 'far'; this.rails.draw(dt);
     this.falls.draw(dt, this.away < 12 && this.city.hero.pos.y < FLOOR + roof - 0.3 ? 1 : 0); this.far.update(far, twoCars(this.game), k);
   }
-  stop(): void { this.on(false); this.group.removeFromParent(); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const r of this.rides.rides) for (const c of r.cars) this.city.fight.phys.world.removeRigidBody(c.body); }
+  stop(): void { this.on(false); this.rails.stop(); this.group.removeFromParent(); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const r of this.rides.rides) for (const c of r.cars) this.city.fight.phys.world.removeRigidBody(c.body); }
 }

@@ -28,7 +28,7 @@ import { AWAY as GONE } from '../../../night/people';
 import { AFTER, fights, hallOf } from '../../m1/hall';
 import { FLOOR, Line, STOPS, X } from '../../m1/line';
 
-const ID = 'm1', FIRST = 'bucket', /** those in the hall of the Night Market */ BELOW: readonly string[] = ['wreck', 'dark', 'fong'], /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm1 amid', /** m: so far from the car, or from the hall, he has walked away */ AWAY = 45;
+const ID = 'm1', FIRST = 'bucket', /** those in the hall of the Night Market */ BELOW: readonly string[] = ['wreck', 'dark', 'fong'], /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm1 amid', /** m: so far from the car, or from the hall, he has walked away */ AWAY = 45, /** somebody goes over the side of his car: its railing is folded there */ OVER: Readonly<Record<string, 'near' | 'far'>> = { ho: 'near', c2: 'near', c3: 'far' };
 /** the last step of the lookout: there the car's end hangs */
 const LANDING: Vec = { x: X, y: FLOOR + 0.05, z: 74.7 };
 /** kept once he has read why he goes there, and s that takes */ const READ = 'm1 why', READS = 60;
@@ -64,7 +64,7 @@ const three: Beat = async (c) => {
 /** the beats in their order. `where`: how his car hangs when he comes in there; `scene`: whose lines may be said */
 export function parts(t: Tools, it: Here): BeatPart[] {
   const { line, hall } = it, city = t.o.game, cue = (game: Game, fresh: boolean): Cue => ({ game, place: game, other: () => null, tries: 0, fresh });
-  const on = (id: string, beat: Beat, o: { step?: string; back?: string; scene?: string | null; where?: keyof typeof STOPS; goes?: keyof typeof STOPS } = {}): BeatPart => ({ id, ...(o.step ? { step: o.step } : {}), ...(o.back ? { back: o.back } : {}), start(fresh) { if (fresh) line.stands(o.where ?? 'out'); if (o.goes) line.goes(o.goes); if (o.scene !== undefined) t.scene(o.scene); return beat(cue(line.game, fresh)); } });
+  const on = (id: string, beat: Beat, o: { step?: string; back?: string; scene?: string | null; where?: keyof typeof STOPS; goes?: keyof typeof STOPS } = {}): BeatPart => ({ id, ...(o.step ? { step: o.step } : {}), ...(o.back ? { back: o.back } : {}), start(fresh) { if (fresh) line.stands(o.where ?? 'out'); line.parts = OVER[id] ?? null; if (o.goes) line.goes(o.goes); if (o.scene !== undefined) t.scene(o.scene); return beat(cue(line.game, fresh)); } });
   /** told in the car's own frame: the people in the cabin */
   const inside = (beat: Beat): Beat => async (c) => { const p = await beat({ ...c, game: line.car, place: line.car }), { lens } = p; return lens ? Object.assign(p, { lens: (dt: number) => line.shows(lens.call(p, dt)) }) : p; };
   const out: Beat = async (c) => { const climbs = await hatch(c), { to } = climbs as { to?: Vec }, leave = await inside(leaves(() => climbs))(c); /* (the car goes, and the mark with it) */ return Object.defineProperty(leave, 'to', { get: () => to && fromCar(line.pose, to) }); };

@@ -93,9 +93,10 @@ export class Physics {
     if (b.edge) { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }; this.edges.push({ c, body, x: b.x, z: b.z, nx: 2 * (q.x * q.z + q.w * q.y) * b.edge, nz: (1 - 2 * (q.x * q.x + q.y * q.y)) * b.edge, r: Math.hypot(b.hx, b.hz), half: b.hx, low: b.y - b.hy, top: b.y + b.hy, on: true }); }
   }
   private edges: { c: RAPIER.Collider; body: RAPIER.RigidBody; x: number; z: number; nx: number; nz: number; r: number; half: number; low: number; top: number; on: boolean }[] = [];
+  /** so many railings ride along with something, and hold him alone too. Who made them says when (src/one/m1/rails.ts) */ riding = 0;
   /** what holds a hero on foot at `p`: walls, floors and the unseen edges over rails. An edge that has him on the side of its drop lets him in */
   edgesFor(p: { x: number; z: number }): number {
-    if (!this.edges.length) return G_WORLD | G_PLATFORM;
+    if (!this.edges.length && !this.riding) return G_WORLD | G_PLATFORM;
     for (const e of this.edges) {
       const x = p.x - e.x, z = p.z - e.z; if (Math.hypot(x, z) > e.r + 3) continue;
       const on = !this.isOpen(e) && x * e.nx + z * e.nz < 0; if (on !== e.on) { e.on = on; e.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); }
