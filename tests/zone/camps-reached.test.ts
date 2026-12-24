@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
-import { CARDS, EVERY, settle } from '../../src/zone/city/district';
+import { CARDS, EVERY, settle, whose } from '../../src/zone/city/district';
 import type { Ground } from '../../src/zone/grounds';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
@@ -67,3 +67,12 @@ for (const card of EVERY.filter((c) => (process.env.POSTS === 'all' || (c.open &
   }
   expect(bare).toEqual([]);
 });
+/** A contract is only worked at in its own street's ground: a step over its line nothing is offered, though its mark shines there (a kite, a coil and a bar of soap could not be handed over until
+ *  24 December 2026). These two runs still have a point over the line */
+const OVER: readonly string[] = ['the-arches.stair, place 4', 'lantern-yard.round, place 2'];
+test('each place of a contract lies in the ground of its own street', async () => {
+  const out: string[] = [], all = EVERY.filter((c) => c.open);
+  for (const card of open) { const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.();
+    for (const { id, work, in: far } of zone?.jobs ?? []) if (work && !far) pointsOf(work).forEach((p, i) => { const is = whose(p, card.id, all)?.id, n = `${id}, place ${i + 1}`; if (is !== card.id && !OVER.includes(n)) out.push(`${n}: ${is}`); }); }
+  expect(out).toEqual([]);
+}, 60_000);

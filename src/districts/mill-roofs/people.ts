@@ -10,7 +10,7 @@ const seat = (id: string, k: number, side: number, does: Stands['does'], more: P
 export const people: People = {
   stands: [
     one('reel', MARKET, 1.2, 7.1, N, 'crate', { voice: 'porter', name: 'Water carrier' }), one('shows', FILM, 3.4, 7, S, 'hip', { voice: 'shop', name: 'Projectionist' }),
-    one('corn', MARKET, -8, -3, E, 'sack', { voice: 'granny', name: 'Mrs Pang' }), one('birds', LOFTS, -1.2, 10.2, N, 'cage', { voice: 'tiles', name: 'Pigeon keeper' }),
+    one('corn', MARKET, -8, -3, E, 'sack', { voice: 'granny', name: 'Mrs Pang' }), one('birds', LOFTS, .5, 10.2, N, 'cage', { voice: 'tiles', name: 'Pigeon keeper' }),
     one('fruit', MARKET, -9.4, -4.6, E, 'calls', { role: 'vendor', voice: 'bun' }), one('greens', MARKET, -9.4, 2.2, E, 'over', { role: 'vendor', voice: 'granny' }), one('fish', MARKET, 9.4, -3.8, W, 'calls', { role: 'vendor', voice: 'skewer' }), one('cloth', MARKET, 9.4, 3.2, W, 'fold', { role: 'vendor', voice: 'shop' }), one('sweets', MARKET, 6.2, 7.9, N, 'over', { role: 'vendor', voice: 'bun' }),
     one('buys-1', MARKET, -7.4, 2.4, W, 'haggles', { role: 'customer', voice: 'porter', hours: [7, 23] }), one('buys-2', MARKET, 7.5, -3.5, E, 'haggles', { role: 'customer', voice: 'tiles', hours: [8, 23] }), one('looks', MARKET, 9.5, -7, 135, 'rail', { voice: 'bun' }), one('smokes', MARKET, -9.4, 7.8, W, 'chats', { voice: 'porter' }),
     one('eats', HUTS, 1.1, 10.1, E, 'eat', { voice: 'porter', hours: [10, 24] }), one('mends', HUTS, -4.7, -4.4, W, 'over', { voice: 'shop' }), one('street-1', HUTS, -1.3, -12, 45, 'talk', { voice: 'granny' }), one('street-2', HUTS, -.6, -11.2, 225, 'chats', { voice: 'tiles' }),

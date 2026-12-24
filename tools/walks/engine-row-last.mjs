@@ -4,7 +4,7 @@ export const save = 'after-mission-6', as = { level: 18, coins: 300 };
 const Y = 400.08, NORTH = [[-203, -166], [-196, -161.8], [-188.6, -163.6], [-186.5, -164.6], [-186.5, -167.6], [-186.7, -174], [-187.15, -181], [-187.7, -187], [-188.2, -191.7], [-188, -196.2]];
 const paid = (w) => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.done ?? 0), names = (w) => w.p.evaluate(() => window.one.mmo.area?.name ?? null);
 const go = async (w, what, way) => { for (const [i, [x, z]] of way.entries()) { await w.e.walk(x, z, .5, 12, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.3 || Math.abs(v.y - Y) > 1) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); } return w.check(what, true, w.text(await w.is())); };
-/** the six doors at which he may knock, a step before each (zone.ts) */ const DOORS = [[-189.73, -187], [-189.36, -182.5], [-188.58, -173.1], [-186.5, -191.8], [-185.3, -176.7], [-184.9, -168.4]];
+/** the six doors at which he may knock, a step before each (zone.ts) */ const DOORS = [[-189.73, -187], [-189.36, -182.5], [-188.58, -173.1], [-186.5, -191.8], [-185.3, -176.7], [-185.1, -173.1]];
 export default [
   ['in', 150, async (w) => { if (!(await w.arrives('last-stair/shelf'))) return; await w.wait(2500); await go(w, 'over the rock, through the gap and up the whole street', NORTH); w.say('   the map says', await names(w)); await w.shot?.('north'); }],
   ['parcel', 40, async (w) => { await w.find([-189, Y, -196.4], w.WEST, 'parcel by the meters'); }],

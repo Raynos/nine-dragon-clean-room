@@ -11,7 +11,7 @@ const climbs = (x: number): Vec[] => [at(x, LOW, 79), ...[0, 1, 2, 3].flatMap((i
 export const people: People = {
   stands: [
     one('kite-maker', KITES[0] + 0.85, kites, KITES[1], W, 'over', { role: 'vendor', voice: 'granny', name: 'Kite maker Pui' }), one('kite-child', 73.6, kites, 101.6, E, 'up', { voice: 'bun', child: true }), one('kite-buys', 74.9, kites, 104.8, E, 'haggles', { role: 'customer', voice: 'tiles', hours: [8, 22] }),
-    one('has-letter', X1 - 1, HIGH, 135.2, E, 'fold', { voice: 'granny', name: 'Woman with a letter' }), one('out-of-breath', 64.1, tea, 92.2, E, 'rail', { voice: 'porter' }),
+    /* (north of z 133 the ground is another street's, and there she took no kite) */ one('has-letter', X1 - 1, HIGH, 131.8, E, 'fold', { voice: 'granny', name: 'Woman with a letter' }), one('out-of-breath', 64.1, tea, 92.2, E, 'rail', { voice: 'porter' }),
     sits('drinks-1', 0, 1, 'cup', { voice: 'tiles' }), sits('drinks-2', 0, -1, 'chats', { voice: 'porter' }), sits('eats-1', 1, 1, 'eat', { voice: 'shop', hours: [7, 23] }), sits('drinks-3', 2, -1, 'cup', { voice: 'granny' }), sits('plays-1', 3, 1, 'chats', { voice: 'tiles', hours: [9, 24] }), sits('plays-2', 3, -1, 'old', { voice: 'porter', hours: [9, 24] }),
     one('waits-foot', 68, LOW, 77.2, W, 'phone', { voice: 'shop' }), one('points-up', 64.2, LOW, 80, S, 'point', { voice: 'bun' }), one('looks-down', 77.9, kites, 103, E, 'rail', { voice: 'skewer', hours: [6, 21] }),
   ],

@@ -16,7 +16,7 @@ export const card: Card = {
   gone: [{ min: { x: -191, y: HIGH + .1, z: -97.2 }, max: { x: -182.4, y: HIGH + 4, z: -86.4 } }],
   joins: [{ at: { x: ROW_END.x, y: LOW, z: FOOT.z }, to: 'hanging-village' }], rides: [[{ ...FOOT }, { ...HEAD }]],
   spots: {
-    /** where he gets up after he was beaten */ rise: spot(-179.6, -91, 90), lift: spot(-177.6, -91, 90), view: spot(-176.6, -87.5, 90), coil: spot(-177.8, -91.7, 90, LOW),
+    /** where he gets up after he was beaten */ rise: spot(-179.6, -91, 90), lift: spot(-177.6, -91, 90), view: spot(-176.6, -87.5, 90), /** in the basket's gate: a step west of it he is in the village's first row, where this ground has no say */ coil: spot(-176.4, -91, 90, LOW),
     'find 1': spot(-190.2, -90.6, 90), 'find 2': spot(-176.5, -94.7, 90),
   },
 };
