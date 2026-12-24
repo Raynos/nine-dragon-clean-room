@@ -12,6 +12,8 @@ export const card: Card = {
   box: box(HALL.x0 - 0.8, STAIR.x1 + 0.6, Y - 2, UPPER - 1.6, HALL.z0 - 0.4, HALL.z1 + 0.8), walk: [box(HALL.x0 - 0.2, HALL.x1 + 0.2, Y - 1, UPPER - 0.6, HALL.z0, HALL.z1 + 0.2), box(STAIR.x0 - 0.6, STAIR.x1 + 0.4, Y - 1, UPPER + 6, STAIR.gap[0] - 0.4, STAIR.end + 0.4)],
   // the plain stalls and kiosks of the storey, and the inner walls that made nine rooms of it
   gone: [box(-30.4, 32.6, Y - 0.02, 218.2, 94.7, 145.4), ...[104, 124].map((z) => box(-30.4, 32.6, Y - 0.02, 224.6, z - 0.85, z + 0.85)), ...[-9, 11].flatMap((x) => [[94.7, 104.2], [123.8, 145.6]].map(([a, c]) => box(x - 0.85, x + 0.85, Y - 0.02, 224.6, a!, c!)))], unpainted: [box(-30.6, 32.7, Y - 0.02, 224.6, 94.6, 145.6)],
+  // south of the bow from (-31, 139) through (1, 127) to (31, 141) the hall lies inside the cliff
+  rooms: [{ c: [1, 217.9, 133.2], half: [32, 7.5, 13.2], yaw: 0 }],
   ways: [], joins: [{ at: { x: 32.2, y: UPPER, z: (STAIR.gap[0] + STAIR.gap[1]) / 2 }, to: 'night-market' }],
   spots: {
     stop: spot(29.4, 127.2, -90), /** where he gets up after he was beaten */ rise: spot(29.6, 121.4, -120), trader: spot(shop('trader'), 96.9, 180), 'trader-keeper': spot(shop('trader'), 94.4, 0), tea: spot(shop('tea'), 96.9, 180), 'tea-keeper': spot(shop('tea'), 94.4, 0),
