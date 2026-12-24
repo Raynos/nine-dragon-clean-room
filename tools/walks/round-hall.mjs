@@ -24,7 +24,7 @@ export default [
     await w.put([...p(-140.6, 24)], 0, 2500); if (!(await goes(w, 'up the passage and out into the nave', [...THROUGH].reverse()))) return; await goes(w, 'and back to the travel stop', [...IN].reverse());
   }],
   // (his health back first: on the way the station's own men have been at him)
-  ['gang', 200, async (w) => { await heals(w); await w.gang('round-hall.seats', p(33.75, 23.8, Y + .1), Math.PI / 2, { men: 3 }); }],
+  ['gang', 200, async (w) => { await heals(w); await w.gang('round-hall.seats', p(33.75, 23.8, Y + .1), Math.PI / 2); }],
   ['finds', 90, async (w) => { await heals(w); await w.find(p(135, 4.6, Y + .05), 180 * RAD, 'thing by the offices'); await w.find(p(56.25, 28.6, Y + .05), 180 * RAD, 'thing behind the gang'); await w.find([-42.3, NAVE + .05, -38.5], -45 * RAD, 'thing in the room before the passage'); }],
   ['counters', 60, async (w) => { await w.counter(p(-90, 18.6, Y + .05), Math.PI / 2, 'noodles'); await w.counter(p(112.5, 18.6, Y + .05), -67.5 * RAD, 'trader'); }],
   ['again', 90, async (w) => { await w.put(p(-146.2, 23.6, Y + .1), w.SOUTH, 1500); await w.again('in the round hall'); }],

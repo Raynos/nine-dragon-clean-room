@@ -25,5 +25,7 @@ export const ROOMS: readonly Room[] = [
 ];
 /** the two blocks of concrete that stand in the passage's way: whole, for they lie in the rock and nobody sees them */
 export const GONE: readonly Box[] = [{ min: { x: -23.8, y: 3.9, z: -29.6 }, max: { x: -9.8, y: 47.6, z: -18.6 } }, { min: { x: -35.3, y: 3.9, z: -39.8 }, max: { x: -18.3, y: 58.1, z: -22.4 } }];
+/** three boards of an old tunnel that ends in the corner of the room before the passage */
+export const UNPAINTED: readonly Box[] = [{ min: { x: -32.3, y: 7, z: -47.8 }, max: { x: -31.7, y: 9, z: -44.8 } }];
 /** the opening in the nave's wall, which is the city's: cut out of that one block */
 export const CARVED: Box = { min: { x: OPENING.x0, y: PASSAGE.top, z: OPENING.z0 }, max: { x: OPENING.x1, y: PASSAGE.top + OPENING.high, z: OPENING.z1 } };

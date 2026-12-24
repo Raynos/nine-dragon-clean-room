@@ -45,8 +45,8 @@ function room({ walls: s }: Block): void {
   for (const x of [OPENING.x0, OPENING.x1]) s.box([x - .2, y, OPENING.z0 - .12], [x + .2, y + OPENING.high, OPENING.z1 + .3], RED, { bevel: .03 }); s.box([OPENING.x0 - .4, y + OPENING.high - .1, OPENING.z0 - .16], [OPENING.x1 + .4, y + OPENING.high + .3, OPENING.z1 + .32], GOLD, { bevel: .03 });
   s.lamp({ at: [mid(x0, OPENING.x1), y + 3.4, mid(z0, z1)], colour: WARM, power: 30, reach: 9, kind: 'lamp' }); s.lamp({ at: [mid(OPENING.x0, OPENING.x1), y + 3.2, OPENING.z0 - 1], colour: WARM, power: 24, reach: 8, kind: 'lamp' });
 }
-/** where the passage leaves the room: its two walls end here */
-const MOUTH = { x0: along(P.end - 1.2, 1)[0] - 2.2, z1: along(P.end - 1.2, -1)[1] - 2 } as const;
+/** where the passage's two walls go through the room's: so far the room's walls reach, a hand further, and nobody looks past them into the rock */
+const [SIN, COS] = [Math.sin(P.deg * Math.PI / 180), Math.cos(P.deg * Math.PI / 180)], MOUTH = { x0: along((ROOM.z1 - MID.z + SIN * P.half) / COS, P.half)[0] + .1, z1: along((ROOM.x1 - MID.x + COS * P.half) / SIN, -P.half)[1] + .1 } as const;
 function pillars({ walls: s }: Block): void {
   for (const [i, d] of PILLARS.entries()) { const [x, z] = on(d, R.pillar), h = R.half; s.at([x, Y, z], d, () => {
     s.box([-h - .16, 0, -h - .16], [h + .16, .55, h + .16], KERB, { skip: 'y', bevel: .04 }); s.box([-h - .05, .55, -h - .05], [h + .05, 2.5, h + .05], TILES, { skip: 'yY' }); s.box([-h - .1, 2.5, -h - .1], [h + .1, 2.8, h + .1], RED, { bevel: .03 }); s.box([-h - .07, 4.35, -h - .07], [h + .07, 4.55, h + .07], GOLD, { bevel: .02 });
