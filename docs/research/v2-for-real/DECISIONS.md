@@ -535,6 +535,10 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   no loss; the raft carries him down it on a rope. The lantern makers hang patterns to dry over the yards. The shadow
   players' puppets stop when somebody strikes before their stage. The carousel turns with him on it, three times
   round for a ride, and its music box slows as it does. Small names only; nobody of the story is there.
+- **The market ends in noodles, and the washers' bank in sails** (the builder's own choice, after the lead's word that one
+  should not notice where the market stops): north-east of the shadow players noodles hang to dry like white curtains with
+  lamps behind them, and the way leads between them. Behind the round tower junk sails as high as a house glow over a yard,
+  and he hoists the largest himself, at a winch. The city's two pump houses stand between the noodles and stay.
 - **The empty storey under the Night Market is its washing-up** (the builder's own choice, after the lead's word that
   the place should live from the market above it): the bowls come down a tin chute, and go up again on a rope that has
   no end. The ropes stop under two hatches at 210 m: the Dyers' Hall lies over the light well. Nobody fights there.
