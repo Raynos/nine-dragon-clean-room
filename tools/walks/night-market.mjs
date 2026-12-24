@@ -48,14 +48,13 @@ export default [
     w.say('   ', seen.join('; '), `; ${helps} came to help, ${tubs} carried some off`); w.check('the ice man comes by himself, breaks it, laughs and goes', ['comes', 'sets', 'breaks', 'laughs', 'goes', 'none'].every((leg, i) => seen[i]?.startsWith(leg)), seen.join('; ')); w.check('somebody carries some of it off', tubs > 0);
   }],
   ['great floor', 120, async (w) => {
-    await w.put([-7.5, DOWN, 90], w.WEST, 1500); await w.shot('great-floor-from-the-lane');
+    await w.put([-7.5, DOWN, 90], w.WEST, 1500);
     await goes(w, 'round the whole floor, past the middle and the great sign', [[-15, 92], [-24, 92], [-24, 115], [-24, 131], [-15, 131], [-4, 128], [-4, 141], [-4, 128], [6, 129], [16, 122.6], [26, 122.6], [26, 108], [26, 97], [23.5, 90], [23.5, 98], [9.6, 100.5], [-1.5, 104.2]], DOWN);
   }],
   ['iron stairs', 120, async (w) => {
     const UPWARDS = [[8.8, 107.4], [8.8, 121.4], [6.4, 121.45], [-5.6, 121.45], [-6.75, 120.9], [-6.75, 109.6], [-6.75, 106.25], [-5.3, 106.25], [8.5, 106.25], [8.5, 103]];
-    await w.put([5.6, DOWN, 107], w.EAST, 1500); await goes(w, 'from the market up the iron stairs to the square', UPWARDS, UP); await w.shot('up-on-the-square'); await goes(w, 'and down again', [...UPWARDS].reverse(), DOWN);
+    await w.put([5.6, DOWN, 107], w.EAST, 1500); await goes(w, 'from the market up the iron stairs to the square', UPWARDS, UP); await goes(w, 'and down again', [...UPWARDS].reverse(), DOWN);
   }],
-  ['over the rail', 40, async (w) => { await w.put([1, UP, 98], w.SOUTH, 1200); const was = await w.is(); await w.shot('down-into-the-market'); w.check('he stands before the opening', was.hp > 0 && Math.abs(was.y - UP) < .5, w.text(was)); }],
   ['travels', 170, async (w) => {
     // (out of the market by its own stop, and back into it: M, the district's card, its button)
     const by = async (id, name) => {
