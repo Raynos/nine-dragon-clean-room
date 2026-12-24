@@ -48,6 +48,11 @@ test('when the list is crowded, nobody waits half a minute: but whoever has only
   const all = new Set<{ object: THREE.Object3D; scene: THREE.Scene; dispose(): void }>(), list = (o: THREE.Object3D): void => { const k = { object: o, scene, dispose: () => { all.delete(k); } }; all.add(k); }, at = (s: number): void => loose.tick({ _objects: { _renderObjects: all } }, scene, s, [spare]), has = (o: THREE.Object3D): boolean => [...all].some((k) => k.object === o);
   for (let i = 0; i <= CROWD; i++) list(wall); list(man); list(spare); expect(HASTE).toBeLessThan(LOOSE); at(0); at(HASTE - 1); expect(has(man)).toBe(true); at(HASTE); expect([has(man), has(spare), has(wall)]).toEqual([false, true, true]);
 });
+test('of the bodies that wait for their turn only the last few stay on a crowded list, and all of them on a short one', async () => {
+  const { CROWD, HASTE, LOOSE, Loose, READY } = await import('../../src/zone/city/forgets'), scene = new THREE.Scene(), wall = new THREE.Object3D(), spare = Array.from({ length: 24 }, () => new THREE.Object3D()); scene.add(wall);
+  const left = (walls: number): number[] => { const all = new Set<{ object: THREE.Object3D; scene: THREE.Scene; dispose(): void }>(), loose = new Loose(); for (const o of [...Array.from({ length: walls }, () => wall), ...spare]) { const k = { object: o, scene, dispose: () => { all.delete(k); } }; all.add(k); } for (let s = 0; s <= LOOSE * 2; s += HASTE) loose.tick({ _objects: { _renderObjects: all } }, scene, s, spare); return spare.flatMap((o, i) => ([...all].some((k) => k.object === o) ? [i] : [])); };
+  expect(left(10)).toHaveLength(24); expect(left(CROWD)).toEqual(Array.from({ length: READY }, (_, i) => 24 - READY + i));
+});
 
 test("the sky hangs nowhere, since three draws it by itself, and it's never let go: it was black for two pictures", async () => {
   const { LOOSE, Loose } = await import('../../src/zone/city/forgets'), scene = new THREE.Scene(), sky = new THREE.Object3D(), loose = new Loose(); let gone = 0; const renderer = { _objects: { _renderObjects: new Set([{ object: sky, scene, dispose: () => { gone++; } }]) }, _background: { get: (of: THREE.Scene) => (of === scene ? { backgroundMesh: sky } : {}) } };

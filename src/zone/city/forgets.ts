@@ -17,13 +17,14 @@ export function forgetsScene(renderer: unknown, scene: THREE.Scene): void { for 
 export function forgetsLoose(renderer: unknown, scene: THREE.Scene, keeps: Iterable<THREE.Object3D> = []): void { const but = [...keeps]; for (const k of [...keptBy(renderer)]) if (k.scene === scene && !under(k.object, scene) && !but.some((b) => under(k.object, b))) k.dispose(); }
 
 /** s: what has hung nowhere in the scene for so long doesn't come back. (If it does, three lists it again) */ export const LOOSE = 30;
-/** s: and so long when three's list is longer than CROWD already. (In mission 19 some 550 of 2,520 things were in no scene any more: men of the ride and the climb, who came quicker than they were let go) */ export const HASTE = 8, CROWD = 1800;
+/** s: and so long when three's list is longer than CROWD already */ export const HASTE = 8, CROWD = 1800, /** so many of those who wait stay listed then, the last to have come. (In mission 19, of 2,618 things 537 were the 24 bodies kept for the next man of their kind, 24 December 2026.
+ *  They are kept all the same: only what three knows of them goes, and is made anew when one of them gets up) */ READY = 8;
 /** The same while he walks about, for everybody who takes something out and says no more about it (whoever knows that it is for good says so: src/draw/ends.ts). Ask now and then */
 export class Loose {
   private since = new Map<THREE.Object3D, number>();
   tick(renderer: unknown, scene: THREE.Scene, now: number, /** wait outside the scene for their turn */ waits: Iterable<THREE.Object3D> = []): void {
     /* (the sky: three draws it by itself, so it hangs nowhere, and thrown out it was black for two pictures while its shader was made again) */ const sky = (renderer as { _background?: { get(scene: THREE.Scene): { backgroundMesh?: THREE.Object3D } } })._background?.get(scene).backgroundMesh;
-    const all = keptBy(renderer), wait = all.size > CROWD ? HASTE : LOOSE, stay = new Set(sky ? [...waits, sky] : waits), had = this.since, next = new Map<THREE.Object3D, number>(), gone: Kept[] = [];
+    const all = keptBy(renderer), full = all.size > CROWD, wait = full ? HASTE : LOOSE, ready = full ? [...waits].slice(-READY) : waits, stay = new Set(sky ? [...ready, sky] : ready), had = this.since, next = new Map<THREE.Object3D, number>(), gone: Kept[] = [];
     for (const k of all) { if (k.scene !== scene) continue; let top = k.object; while (top.parent && !stay.has(top)) top = top.parent; if (top === (scene as THREE.Object3D) || stay.has(top)) continue; const t = had.get(top) ?? now; next.set(top, t); if (now - t >= wait) gone.push(k); }
     for (const k of gone) k.dispose(); this.since = next;
   }
