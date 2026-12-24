@@ -2,11 +2,6 @@
 // harm; the city's stair to the first gallery; the dogs and their keeper; the page opened again there.
 import { whole } from './by-a-slow-hand.mjs';
 export const save = 'after-mission-6', as = { level: 11, coins: 600 };
-/** it is shut still: its card, and the way in from the slag road */
-export const sets = [
-  ['src/districts/scrap-yard/card.ts', 'STANDS = false', 'STANDS = true'],
-  ['src/districts/slag-road/card.ts', "high: 3.6, over: 6, to: 'foundry-homes' }", "high: 3.6, over: 6, to: 'foundry-homes' }, { at: { x: -146.1, y: Y, z: 95.8 }, facing: 37 * Math.PI / 180, wide: 5, high: 3.6, to: 'scrap-yard' }"],
-];
 const Y = 64.28, DOGS = 'scrap-yard.dogs', RAD = Math.PI / 180, HILL = { x: -126, z: 121.5 };
 /** the blocks (src/districts/scrap-yard/where.ts) */ const STEPS = (() => { let a = -62; return Array.from({ length: 11 }, (_, k) => { const r = 6.7 - 4 * k / 10, q = a * RAD; a += 2.3 / r / RAD; return { x: HILL.x + Math.sin(q) * r, z: HILL.z + Math.cos(q) * r, top: .9 * (k + 1) }; }); })();
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2) }; }), heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
