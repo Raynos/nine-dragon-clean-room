@@ -21,7 +21,7 @@ import type { StreetVoiceId } from '../town/lines';
 import { partsOf } from '../yard/parts';
 import { street } from '../zone/people';
 import { IceRound, ROUND } from './ice-round';
-import { AUDIENCE, BUYERS, DANCE, DINERS, FLOWS, LOOKERS, MIDDLE, PLAYERS, ROUND as STAGE, SELLERS, SINGERS, type Robe, type Stays } from './life';
+import { AUDIENCE, BUYERS, DANCE, DINERS, FLOWS, LIONS, LOOKERS, MIDDLE, OUTSIDE, PLAYERS, ROUND as STAGE, SELLERS, SINGERS, type Robe, type Stays } from './life';
 import { Walker, type Body, type Way } from './walk';
 
 const VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'shop', 'skewer', 'porter'], S = 0, N = Math.PI, E = Math.PI / 2, W = -Math.PI / 2;
@@ -59,7 +59,7 @@ export const EATS: readonly { at: readonly [number, number]; face: number; seat?
 ];
 
 class One implements Live {
-  readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing = 0; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; many?: boolean; wears?: Live['wears']; job: Live['job'] = null; seat?: number; pose: Pose | null = null; holds: readonly Thing[] = [];
+  readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing = 0; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; many?: boolean; wears?: Live['wears']; job: Live['job'] = null; seat?: number; pose: Pose | null = null; holds: readonly Thing[] = []; own?: Live['own'];
   constructor(id: string, seed: number, voice: StreetVoiceId, child = false) { this.who = { id, role: 'watcher', kind: child ? 'child' : undefined, voice, seed, pace: 0, stops: [], walks: [] }; this.pos = { x: 0, y: 0, z: 0 }; }
 }
 /** he is looked at by whoever he comes so near to (m), for a while, now and then */
@@ -85,12 +85,13 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   /** they serve: noodles out of the pot, tea by the bowl */ const serves = new Map(([[9.35, 6.5, 'pot', ['pan', 'ladle']], [5.55, 8.9, 'bowl', ['bowl']]] as const).map(([x, z, pose, holds]) => [STAND.findIndex((q) => q.x === x && q.z === z), { pose, holds }]));
   for (const [i, { holds }] of serves) stand[i].holds = holds;
   // the great floor's: they stand and sit where they are, and walk ways of their own, which the ice does not cross
-  const by = LIES, own = (id: string, i: number): One => { const o = new One(`night/${id}/${i}`, 1600 + i * 19 + id.length * 7, VOICES[(i * 5 + 2) % VOICES.length]); o.pos.y = at.y; return o; };
-  const stays = (Object.entries({ sells: SELLERS, buys: BUYERS, dines: DINERS, plays: PLAYERS, sings: SINGERS, hears: AUDIENCE, looks: LOOKERS }) as [string, readonly Stays[]][]).flatMap(([id, list]) => list.map((q, i) => { const o = own(id, i); Object.assign(o.pos, { x: at.x + q.x - by.x, y: at.y + (q.y ?? 0), z: at.z + q.z - by.z }); o.facing = q.face; o.pose = q.pose; o.holds = q.holds ?? []; o.many = q.many; if (q.seat) { o.seat = q.seat; o.job = 'sit'; } if (q.robe) o.wears = ROBES[q.robe]; return o; }));
+  const by = LIES, own = (id: string, i: number, child = false): One => { const o = new One(`night/${id}/${i}`, 1600 + i * 19 + id.length * 7, VOICES[(i * 5 + 2) % VOICES.length], child); o.pos.y = at.y; return o; };
+  const stays = (Object.entries({ sells: SELLERS, buys: BUYERS, dines: DINERS, plays: PLAYERS, sings: SINGERS, hears: AUDIENCE, looks: LOOKERS, outside: OUTSIDE }) as [string, readonly Stays[]][]).flatMap(([id, list]) => list.map((q, i) => { const o = own(id, i, q.child); Object.assign(o.pos, { x: at.x + q.x - by.x, y: at.y + (q.y ?? 0), z: at.z + q.z - by.z }); o.facing = q.face; o.pose = q.pose; o.holds = q.holds ?? []; o.many = q.many; if (q.seat) { o.seat = q.seat; o.job = 'sit'; } if (q.robe) o.wears = ROBES[q.robe]; return o; }));
   const roams = FLOWS.map(({ way, start }, i) => new Walker({ ...way, stops: way.stops.map(([x, z]) => [x - by.x, z - by.z] as const) }, 2210 + i * 23, start)), roam = FLOWS.map(({ holds }, i) => { const o = own('roams', i); o.many = true; o.holds = holds; return o; });
   /** the dancers: round and round on the stage, each under an umbrella */ const dance = Array.from({ length: DANCE.count }, (_, i) => { const o = own('dances', i); o.pos.y = at.y + STAGE.high; o.holds = ['umbrella']; o.pose = 'umbrella'; o.doing = 'walk'; o.wears = ROBES[i % 2 ? 'jade' : 'red']; return o; });
+  /** the lions on the square: two people under each, the first with the head */ const lions = Array.from({ length: LIONS.count * 2 }, (_, i) => { const o = own('lions', i); o.wears = ROBES[i < 2 ? 'red' : 'gold']; o.doing = 'walk'; if (i % 2) o.pose = 'over'; else { o.pose = 'up'; o.holds = ['lion']; o.own = i ? [0.03, 0.26, 0.18] : [0.6, 0.035, 0.02]; } return o; });
   /** only to measure what they cost: with `few` those of the great floor are not there */ const crowd = { few: false };
-  const old = [...stand, ...walk, ...eat], all = [...old, ...stays, ...roam, ...dance], lamp = { x: POST.x - 0.75, z: POST.z + 0.35 }, eats = EATS.map((e) => ({ x: e.at[0], z: e.at[1] })); for (const p of [...stand, ...walk]) p.pos.y = at.y; await view.make();
+  const old = [...stand, ...walk, ...eat], all = [...old, ...stays, ...roam, ...dance, ...lions], lamp = { x: POST.x - 0.75, z: POST.z + 0.35 }, eats = EATS.map((e) => ({ x: e.at[0], z: e.at[1] })); for (const p of [...stand, ...walk]) p.pos.y = at.y; await view.make();
   const fong = new Standing(game.scene, FONG, { x: at.x + lamp.x, z: at.z + lamp.z, y: at.y, facing: W }, { parts: await partsOf(FONG, 'npc', true) }); await headed(fong.body, 'mrs-fong', false, false); game.light.edge?.on(fong.body.group); fong.looks = () => { const { pos } = game.hero; return Math.hypot(pos.x - at.x - lamp.x, pos.y - at.y, pos.z - at.z - lamp.z) < 6 ? pos : null; };
   /** the fishmonger, before his counter */ const fish = STAND.findIndex((q) => q.x === 0.35 && q.z === 5.9), ID = 'ice-round', round = new IceRound(goes, (what, q) => { game.sound(what === 'bell' ? 'bell' : 'clack', { x: at.x + q.x, y: at.y + 1.1, z: at.z + q.z }); });
   /** other things may happen in the city again (nobody ticks a crowd that sleeps, so it must not keep the street to itself) */ const frees = (): void => { if (street.event === ID) street.event = null; };
@@ -109,6 +110,11 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
     // (forty and more of them: each keeps off those of its own stretch only, a few of whom think in each frame)
     if (!crowd.few) roams.forEach((g, i) => { g.tick(dt, near(i), him, lens); const p = roam[i], goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; p.doing = goesOn ? 'walk' : 'stand'; p.pose = FLOWS[i].pose; });
     dance.forEach((p, i) => { const a = clock * DANCE.pace / DANCE.r + i / DANCE.count * Math.PI * 2, r = DANCE.r + Math.sin(clock * 1.3 + i * Math.PI) * 0.16, c = Math.cos(a), d = Math.sin(a); p.pos.x = at.x + MIDDLE.x - by.x + d * r; p.pos.z = at.z + MIDDLE.z - by.z + c * r; p.vel.x = c * DANCE.pace; p.vel.z = -d * DANCE.pace; p.facing = Math.atan2(c, -d) + Math.sin(clock * 0.9 + i) * 0.5; });
+    // (each goes round behind the other, in and out, now and then with a leap; the second follows the first)
+    for (let i = 0; i < LIONS.count; i++) {
+      const at0 = (t: number): { x: number; z: number } => { const a = t * LIONS.pace / LIONS.r + i * Math.PI * 2 / LIONS.count, r = LIONS.r + Math.sin(t * 1.7 + i * 2) * 0.35; return { x: LIONS.x - by.x + Math.sin(a) * r, z: LIONS.z - by.z + Math.cos(a) * r }; }, p = at0(clock), n = at0(clock + 0.05), way = Math.atan2(n.x - p.x, n.z - p.z), facing = way + Math.sin(clock * 2.3 + i) * 0.3, hop = Math.max(0, Math.sin(clock * 3.1 + i * 1.7) - 0.55) * 0.5;
+      [0, 1].forEach((k) => { const o = lions[i * 2 + k]!; o.pos.x = at.x + p.x - Math.sin(facing) * LIONS.behind * k; o.pos.z = at.z + p.z - Math.cos(facing) * LIONS.behind * k; o.pos.y = at.y + (k ? 0 : hop); o.vel.x = Math.sin(way) * LIONS.pace; o.vel.z = Math.cos(way) * LIONS.pace; o.facing = facing; });
+    }
     const there = round.at, sees = there && { x: at.x + there.x, y: at.y + 0.4, z: at.z + there.z };
     for (const p of all) p.look = sees && Math.hypot(p.pos.x - sees.x, p.pos.z - sees.z) < ROUND.looks ? sees : Math.hypot(p.pos.x - pos.x, p.pos.y - pos.y, p.pos.z - pos.z) < NOTICED && Math.sin(clock * 0.5 + p.who.seed) > -0.2 ? eyes : null;
     fong.tick(dt);

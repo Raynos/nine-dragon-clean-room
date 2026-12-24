@@ -7,7 +7,7 @@ import { fruit, greens } from './produce';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod', 'ice', 'block', 'half', 'chips'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod', 'ice', 'block', 'half', 'chips', 'lion'] as const;
 export type Thing = (typeof THINGS)[number];
 export const onHead = (t: Thing): boolean => t === 'cut hat' || t === 'helmet';
 
@@ -31,6 +31,22 @@ function canopy(odd: 0 | 1, rows: readonly number[]): THREE.BufferGeometry {
     for (let y = 0; y < rows.length - 1; y++) for (let i = 0; i < n; i++) { const a = base + y * (n + 1) + i, b = a + n + 1; if (rows[y]) idx.push(a, b, a + 1); idx.push(a + 1, b, b + 1); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+/** The dancing lion, over two people: its head before the first, its cloth back to behind the second, who goes 1.35 m after him. From the ground between the first one's feet; all that is cloth in the colour of who wears it */
+function lion(): Bit[] {
+  const GILT = hex(0xe0a030), FUR = hex(0xe8dcc4), INK = hex(0x120c0a), out: Bit[] = [], ball = (r: number, x: number, y: number, z: number, sx = 1, sy = 1, sz = 1): THREE.BufferGeometry => new THREE.SphereGeometry(r, 14, 9).scale(sx, sy, sz).translate(x, y, z);
+  // a tuft: a cone from there, leaning to (dx, dy, dz)
+  const tuft = (x: number, y: number, z: number, dx: number, dy: number, dz: number, long: number, wide: number): THREE.BufferGeometry => new THREE.ConeGeometry(wide, long, 5).translate(0, long / 2, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dx, dy, dz).normalize())).translate(x, y, z);
+  out.push({ g: ball(0.36, 0, 1.56, 0.5, 1.05, 0.86, 1), c: [1, 1, 1], own: 1, rough: 0.6 }, { g: ball(0.25, 0, 1.27, 0.62, 1.15, 0.36, 1.05), c: [0.9, 0.9, 0.9], own: 1, rough: 0.6 }, { g: ball(0.27, 0, 1.38, 0.62, 1.1, 0.3, 1), c: INK }, { g: ball(0.09, 0, 1.52, 0.88, 1.5, 0.8, 0.9), c: GILT, rough: 0.35 });
+  for (const e of [-1, 1]) out.push({ g: ball(0.1, e * 0.18, 1.69, 0.77), c: hex(0xf4efe2), rough: 0.25, glow: 0.12 }, { g: ball(0.05, e * 0.19, 1.69, 0.85), c: INK, rough: 0.2 }, { g: new THREE.TorusGeometry(0.115, 0.028, 5, 14).translate(e * 0.18, 1.7, 0.77), c: GILT, rough: 0.35 }, { g: tuft(e * 0.32, 1.72, 0.38, e, 0.9, -0.2, 0.26, 0.09), c: [1, 1, 1], own: 1 }, { g: ball(0.07, e * 0.2, 1.42, 0.84), c: GILT, rough: 0.35 });
+  out.push({ g: tuft(0, 1.82, 0.52, 0, 1, 0.25, 0.3, 0.075), c: GILT, rough: 0.35 }, { g: new THREE.CylinderGeometry(0.075, 0.075, 0.02, 14).rotateX(1.25).translate(0, 1.79, 0.72), c: hex(0xfff0c8), rough: 0.1, glow: 0.3 });
+  // its mane, its brows and its beard, white
+  for (let i = 0; i < 18; i++) { const a = -2.2 + i * 4.4 / 17; out.push({ g: tuft(Math.sin(a) * 0.32, 1.54 + Math.cos(a) * 0.28, 0.27, Math.sin(a), Math.cos(a), -0.35, 0.24, 0.07), c: FUR, rough: 0.95 }); }
+  for (let i = 0; i < 9; i++) out.push({ g: tuft((i - 4) * 0.055, 1.23, 0.8 - Math.abs(i - 4) * 0.03, (i - 4) * 0.1, -1, 0.25, 0.22, 0.04), c: FUR, rough: 0.95 });
+  // the back: seven bands of cloth from the mane to the tail, each a bent sheet, a white fringe under it
+  const top = (z: number): number => 1.72 - 0.34 * Math.min(1, Math.max(0, (0.3 - z) / 1.6)), N = 8, at = (z: number, k: number): number[] => { const a = (k / N * 2 - 1) * 1.72; return [Math.sin(a) * 0.37, top(z) - 0.42 + Math.cos(a) * 0.42 - (Math.abs(a) > 1.4 ? 0.12 : 0), z]; };
+  for (let j = 0; j < 7; j++) { const z0 = 0.3 - j * 0.3, z1 = z0 - 0.3, pos: number[] = []; for (let k = 0; k < N; k++) pos.push(...at(z0, k), ...at(z0, k + 1), ...at(z1, k), ...at(z0, k + 1), ...at(z1, k + 1), ...at(z1, k)); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); out.push(j % 2 ? { g, c: GILT, rough: 0.5 } : { g, c: [1, 1, 1], own: 1, rough: 0.7 }); for (const k of [0, N]) for (const z of [z0 - 0.08, z0 - 0.22]) { const [x, y] = at(z, k); out.push({ g: tuft(x!, y! + 0.02, z, Math.sign(x!) * 0.2, -1, 0, 0.2, 0.06), c: FUR, rough: 0.95 }); } }
+  out.push({ g: tuft(0, 1.34, -1.78, 0, 1, -0.9, 0.46, 0.1), c: FUR, rough: 0.95 }); return out;
 }
 /** a full soft bag: a ball pressed towards a box */
 function sack(x: number, y: number, z: number): THREE.BufferGeometry {
@@ -116,6 +132,7 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   block: () => [...jagged(0.46, 0.3, 0.3, 0, 1.35), ...bits(9, 1.35, 0.42)],
   half: () => [...jagged(0.24, 0.2, 0.26, 0, 1.35), ...bits(22, 1.35, 0.5)],
   chips: () => [{ g: new THREE.CylinderGeometry(0.2, 0.165, 0.17, 16, 1, true).translate(0, 0.085, 0), c: hex(0x7c5836) }, { g: new THREE.TorusGeometry(0.196, 0.009, 5, 18).rotateX(Math.PI / 2).translate(0, 0.13, 0), c: IRON, rough: 0.5 }, { g: new THREE.CircleGeometry(0.17, 16).rotateX(-Math.PI / 2).translate(0, 0.03, 0), c: hex(0x3a2a1a) }, ...bits(26, 0, 0.15, 0.15)],
+  lion,
   pack: () => [{ g: sack(0.145, 0.19, 0.085).translate(0, -0.05, -0.05), c: [1, 1, 1], own: 1 }, { g: sack(0.1, 0.075, 0.035).translate(0, -0.12, -0.13), c: HIDE }, { g: sack(0.13, 0.05, 0.07).translate(0, 0.11, -0.06), c: HIDE }],
 };
 
@@ -206,7 +223,7 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
     case 'sword': p.copy(w('hips', 0, 0.98, 0)); p.x += 0.19 * k; p.y += 0.03; p.z += 0.02; q.setFromEuler(_e.set(-0.98, 0.1, 0)); return;
     case 'crate': case 'ice': case 'chips': p.copy(w('handL', 0.2, 0.93, 0.3)); if (d) p.add(d.wp[d.rig.id.handR]).multiplyScalar(0.5); else p.x = 0; p.y += 0.01; p.z += 0.07; return;
     case 'rod': { const to = _far.copy(w('handL', 0.03, 0.86, 0.52)); if (d) to.addScaledVector(along('L'), 0.07); p.copy(w('handR', -0.17, 1.05, 0.1)); if (d) p.addScaledVector(along('R'), 0.07); q.setFromUnitVectors(Z, to.sub(p).normalize()); return; }
-    case 'tub': case 'stand': case 'block': case 'half': p.set(0, 0, 0); return;
+    case 'tub': case 'stand': case 'block': case 'half': case 'lion': p.set(0, 0, 0); return;
     // (as high over the head's joint as the street's own hats: hero/garments.ts, hat)
     case 'cut hat': case 'helmet': {
       if (!d) { p.set(0, tall + 0.09, 0.01); return; }

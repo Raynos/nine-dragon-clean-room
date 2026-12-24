@@ -8,15 +8,15 @@ import type { Paint, Shape, V3 } from '../look/parts/shape';
 import { dice } from '../look/stand/street';
 import { facade } from '../look/street/dress';
 import { turned } from '../look/things/make';
-import { HOUSES, TREE, type House } from './life';
+import { DRUM, HOUSES, KITCHEN, LIONS, TREE, VIEWS, type House } from './life';
 import { CORD, EDGE, edge, GOLD, IRON, paper, RAW, RED, rgb, SHAFT, solid, WOOD, X, Z, type RGB } from './parts';
 
 /** its three decks: the middle one reaches out farthest */
 export const DECKS = { west: { x0: -50, x1: -16, z0: 62 }, middle: { x0: -16, x1: 14, z0: 56 }, east: { x0: 14, x1: 60, z0: 65 } } as const;
-const STONE: Paint = { scan: 'paving-slabs', tint: [1.05, 1, 0.96], wet: 0.18, grime: 0.5 }, DARK: Paint = { scan: 'paving-slabs', tint: [0.62, 0.54, 0.52], wet: 0.24, grime: 0.5 }, ROOF: Paint = { scan: 'tile-brown', tint: [0.9, 0.7, 0.58], wet: 0.4, grime: 0.7 }, BARK: Paint = { scan: 'wood-dark', tint: [0.75, 0.62, 0.5], wet: 0.2, grime: 0.6 };
+const STONE: Paint = { scan: 'paving-slabs', tint: [1.05, 1, 0.96], wet: 0.3, grime: 0.5 }, DARK: Paint = { scan: 'paving-slabs', tint: [0.62, 0.54, 0.52], wet: 0.24, grime: 0.5 }, ROOF: Paint = { scan: 'tile-brown', tint: [0.9, 0.7, 0.58], wet: 0.4, grime: 0.7 }, BARK: Paint = { scan: 'wood-dark', tint: [0.75, 0.62, 0.5], wet: 0.2, grime: 0.6 };
 const WARM: RGB = [1, 0.66, 0.34], ROSE: RGB = [1, 0.2, 0.06], JADE: RGB = [0.05, 0.85, 0.5], SUN: RGB = [1, 0.5, 0.08], south = EDGE.north;
 /** poles with a string of lanterns from one to the next. None is higher than 5.4 m: over the middle deck the cable cars come in */
-const POLES: readonly (readonly (readonly [number, number])[])[] = [[[-49, 75.5], [-37.5, 65.4], [-17, 66.4], [-6, 66.2], [4.6, 66.2], [17, 67], [31, 66.4]], [[-31.6, 75.6], [-17, 76.4], [-6, 76.2], [4.6, 76.2], [16.6, 77.4]], [[32.6, 76], [49.4, 75], [58.6, 66]]];
+const POLES: readonly (readonly (readonly [number, number])[])[] = [[[-49, 75.5], [-37.5, 65.4], [-17, 66.4], [-6, 66.2], [5.9, 66.2], [17, 67], [31, 66.4]], [[-31.6, 75.6], [-17, 76.4], [-6, 76.2], [4.6, 76.2], [16.6, 77.4]], [[32.6, 76], [49.4, 75], [58.6, 66]]];
 
 /** steps from their foot up to so high, so wide, and the slope he goes up on. They lead along z, north to south */
 function flight(s: Shape, x: number, z0: number, z1: number, high: number, wide: number): Solid[] {
@@ -63,6 +63,28 @@ function tree(b: Block, feet: Solid[]): void {
   s.lamp({ at: [cx, 2.4, cz - 1.6], colour: rgb(WARM), power: 150, reach: 11, kind: 'lamp' });
 }
 
+const flat = (r: number, g: number, bl: number, glow = 0): Paint => ({ scan: 'plain', tint: [r, g, bl], wet: 0.25, ...(glow && { glow }) }), BLOOD = flat(0.3, 0.03, 0.025), BRASS = flat(0.8, 0.46, 0.12), CREAM = flat(0.74, 0.6, 0.4), TIN: Paint = { scan: 'metal-sheet', tint: [0.6, 0.6, 0.6], wet: 0.6, grime: 0.8 }, BRICK: Paint = { scan: 'tile-brown', tint: [0.75, 0.42, 0.3], wet: 0.4, grime: 0.8 };
+/** what one walks towards: the ring of the lions, the kitchen, the view with its benches and glasses. It lies flat or stands no higher than 3 m */
+function sights(b: Block, feet: Solid[]): void {
+  const s = b.walls, disc = (r0: number, r1: number, y: number, p: Paint): void => { const n = 48; for (let i = 0; i < n; i++) { const at = (k: number, r: number): V3 => { const a = k / n * Math.PI * 2; return [X(LIONS.x) + Math.sin(a) * r, y, Z(LIONS.z) + Math.cos(a) * r]; }; s.quad(at(i, r1), at(i + 1, r1), at(i + 1, r0), at(i, r0), p); } };
+  // the ring is painted on the stone: red, a rim of gold, a wheel in the middle
+  disc(0, LIONS.ring, 0.02, BLOOD); disc(LIONS.ring - 0.24, LIONS.ring - 0.12, 0.026, BRASS); disc(1.2, 1.28, 0.026, BRASS); disc(0.34, 0.9, 0.026, CREAM); disc(0.42, 0.82, 0.032, BLOOD);
+  turned(s, [X(DRUM.x), 0.34, Z(DRUM.z)], [[0.3, 0], [0.4, 0.16], [0.4, 0.3], [0.32, 0.46], [0.3, 0.47], [0, 0.47]], RED, 16, { paints: [RED, RED, RED, BRASS, CREAM] }); for (const [dx, dz] of [[-0.24, -0.24], [0.24, -0.24], [-0.24, 0.24], [0.24, 0.24]] as const) s.tube([[X(DRUM.x) + dx * 1.3, 0, Z(DRUM.z) + dz * 1.3], [X(DRUM.x) + dx, 0.42, Z(DRUM.z) + dz]], 0.025, WOOD, 5); feet.push(solid(DRUM.x - 0.38, DRUM.x + 0.38, 0, 0.82, DRUM.z - 0.38, DRUM.z + 0.38));
+  // the stove: brick, three pans over their fires, a tower of steamers at its end, a hood of tin on four posts and a string of lamps under it
+  const { x, z, hx, hz } = KITCHEN; s.box([X(x - hx), 0, Z(z - hz)], [X(x + hx), 0.86, Z(z + hz)], BRICK, { bevel: 0.02, skip: 'y' }); s.box([X(x - hx) - 0.05, 0.86, Z(z - hz) - 0.05], [X(x + hx) + 0.05, 0.92, Z(z + hz) + 0.05], TIN, { bevel: 0.01 }); feet.push(solid(x - hx, x + hx, 0, 1, z - hz, z + hz));
+  for (const d of [-1.5, 0, 1.5]) { turned(s, [X(x + d), 0.9, Z(z)], [[0.16, 0.02], [0.36, 0.12], [0.42, 0.2], [0.4, 0.2], [0.3, 0.12], [0, 0.1]], IRON, 16); s.box([X(x + d) - 0.2, 0.24, Z(z + hz) - 0.03], [X(x + d) + 0.2, 0.52, Z(z + hz) + 0.012], flat(1, 0.34, 0.06, 0.5)); s.lamp({ at: [X(x + d), 0.45, Z(z + hz) + 0.5], colour: [1, 0.42, 0.12], power: 26, reach: 5, kind: 'lamp' }); }
+  for (let i = 0; i < 4; i++) turned(s, [X(x + hx) + 0.45, 0.72 + i * 0.22, Z(z)], [[0.3, 0], [0.31, 0.19], [0.27, 0.21], [0, 0.21]], CREAM, 16, { paints: [CREAM, BRASS, CREAM] }); s.box([X(x + hx) + 0.14, 0, Z(z) - 0.3], [X(x + hx) + 0.76, 0.72, Z(z) + 0.3], WOOD, { skip: 'y' }); feet.push(solid(x + hx + 0.1, x + hx + 0.8, 0, 1.6, z - 0.32, z + 0.32));
+  for (const a of [-1, 1]) for (const c of [-1, 1]) { const px = x + a * (hx + 0.95), pz = z + c * 1.35; s.tube([[X(px), 0, Z(pz)], [X(px), 2.7, Z(pz)]], 0.045, IRON, 6); feet.push(solid(px - 0.06, px + 0.06, 0, 2.7, pz - 0.06, pz + 0.06)); }
+  for (const c of [-1, 1]) s.quad(...((q: V3[]): [V3, V3, V3, V3] => (c > 0 ? [q[0]!, q[1]!, q[2]!, q[3]!] : [q[1]!, q[0]!, q[3]!, q[2]!]))([[X(x - hx - 1.15), 2.62, Z(z + c * 1.6)], [X(x + hx + 1.15), 2.62, Z(z + c * 1.6)], [X(x + hx + 1.15), 3.1, Z(z)], [X(x - hx - 1.15), 3.1, Z(z)]]), { scan: 'roof-tin', tint: [0.75, 0.34, 0.24], wet: 0.6, grime: 0.8 });
+  s.box([X(x - hx - 1.1), 2.6, Z(z) - 1.4], [X(x + hx + 1.1), 2.66, Z(z) + 1.4], WOOD, { skip: 'Y' }); b.draw('lanterns', [X(x - hx - 1), 2.5, Z(z + 1.7)], 0, { seed: 301, open: true, to: [hx * 2 + 2, 0, 0] }); for (const d of [-1.4, 1.4]) s.lamp({ at: [X(x + d), 2.3, Z(z)], colour: rgb(WARM), power: 110, reach: 8, kind: 'lamp' });
+  // the view: benches with their backs to the lions, and two glasses on their posts
+  for (const [x0, x1] of VIEWS.benches) { s.box([X(x0), 0.41, Z(VIEWS.z) - 0.18], [X(x1), 0.46, Z(VIEWS.z) + 0.18], WOOD, { bevel: 0.01 }); for (const e of [x0 + 0.25, x1 - 0.25]) s.box([X(e) - 0.05, 0, Z(VIEWS.z) - 0.15], [X(e) + 0.05, 0.41, Z(VIEWS.z) + 0.15], IRON, { skip: 'yY' }); feet.push(solid(x0, x1, 0, 0.46, VIEWS.z - 0.18, VIEWS.z + 0.18)); }
+  for (const [gx, gz] of VIEWS.glasses) { const c: V3 = [X(gx), 1.36, Z(gz)]; s.tube([[c[0], 0, c[2]], [c[0], 1.3, c[2]]], 0.045, IRON, 8); s.box([c[0] - 0.16, 0, c[2] - 0.16], [c[0] + 0.16, 0.05, c[2] + 0.16], IRON); s.tube([[c[0], c[1] + 0.06, c[2] + 0.3], [c[0], c[1], c[2] - 0.12]], 0.05, BRASS, 10); s.tube([[c[0], c[1], c[2] - 0.12], [c[0], c[1] - 0.05, c[2] - 0.46]], 0.075, BRASS, 10); feet.push(solid(gx - 0.12, gx + 0.12, 0, 1.4, gz - 0.12, gz + 0.12)); }
+}
+
+/** small lights over the ways, between the poles: many of them and none strong, so that no place is black and none burns */
+const POOLS: readonly (readonly [x: number, z: number, colour: RGB])[] = [[-45, 70, WARM], [-38, 72.6, SUN], [-30, 71, ROSE], [-23, 77.6, WARM], [-14, 72, SUN], [-14, 79, WARM], [-1, 63.4, [1, 0.5, 0.3]], [-1, 58, WARM], [3, 72.6, WARM], [10, 65.6, JADE], [10, 75.4, SUN], [18, 78.6, WARM], [28.6, 71, SUN], [27, 79, WARM], [33, 68.6, ROSE], [41, 70.4, WARM], [48.6, 69.8, JADE], [55, 73, SUN], [54, 78.6, WARM]];
+
 /** Draws it into `b`, its damp paving into `wet`. `feet` stops him, `shade` the light */
 export function openSquare(b: Block, wet: Shape): { feet: Solid[]; shade: Solid[] } {
   const s = b.walls, feet: Solid[] = [], shade: Solid[] = [], { west, middle, east } = DECKS;
@@ -79,10 +101,10 @@ export function openSquare(b: Block, wet: Shape): { feet: Solid[]; shade: Solid[
   low(west.x0 + i, south - i, EDGE.west, south - i); low(west.x0 + i, west.z0 + i, west.x0 + i, south - i); low(west.x0 + i, west.z0 + i, middle.x0 + i, west.z0 + i); low(middle.x0 + i, middle.z0 + i, middle.x0 + i, west.z0 + i); low(middle.x0 + i, middle.z0 + i, middle.x1 - i, middle.z0 + i); low(middle.x1 - i, middle.z0 + i, middle.x1 - i, east.z0 + i); low(middle.x1 - i, east.z0 + i, east.x1 - i, east.z0 + i); low(east.x1 - i, east.z0 + i, east.x1 - i, south - i); low(EDGE.east, south - i, east.x1 - i, south - i);
   // the back of mission 1's hall and of the stair: house fronts too, no higher than the cars that come in over them
   facade(b, { left: [X(21.1), Z(south - 0.1)], right: [X(-8.5), Z(south - 0.1)], from: 0, top: 5.8, seed: 733, reach: 0.4, bare: true }); { const q = solid(-8.5, 21.1, 0, 5.8, south - 0.1, south + 0.4); feet.push(q); shade.push(q); }
-  for (const h of HOUSES) house(b, h, feet, shade); tree(b, feet);
+  for (const h of HOUSES) house(b, h, feet, shade); tree(b, feet); sights(b, feet); for (const [x, z, colour] of POOLS) s.lamp({ at: [X(x), 4.4, Z(z)], colour: rgb(colour), power: 150, reach: 9.5, kind: 'lamp' });
   for (const [n, line] of POLES.entries()) for (const [k, [x, z]] of line.entries()) {
     s.tube([[X(x), 0, Z(z)], [X(x), 5.3, Z(z)]], 0.06, RED, 7); s.box([X(x) - 0.16, 0, Z(z) - 0.16], [X(x) + 0.16, 0.5, Z(z) + 0.16], RAW, { bevel: 0.03, skip: 'y' }); feet.push(solid(x - 0.16, x + 0.16, 0, 3, z - 0.16, z + 0.16));
-    const to = line[k + 1]; if (to) b.draw('lanterns', [X(x), 5.2, Z(z)], 0, { seed: 171 + n * 9 + k, open: true, to: [to[0] - x, 0, to[1] - z] }); if ((k + n) % 2 === 0) s.lamp({ at: [X(x), 4.5, Z(z)], colour: rgb(n === 1 ? SUN : WARM), power: 330, reach: 14, kind: 'lamp' });
+    const to = line[k + 1]; if (to) b.draw('lanterns', [X(x), 5.2, Z(z)], 0, { seed: 171 + n * 9 + k, open: true, to: [to[0] - x, 0, to[1] - z] }); s.lamp({ at: [X(x), 4.5, Z(z)], colour: rgb((k + n) % 2 ? SUN : WARM), power: 120, reach: 9, kind: 'lamp' });
   }
   // over the two western ways in, a gate of red beams: from the square one sees where it goes in
   for (const [a, c, text, colour] of [[-28.3, -19.7, '夜市', ROSE], [21.7, 30.3, '麵', JADE]] as const) { const m = (a + c) / 2; s.box([X(a), 5.2, Z(south) - 0.12], [X(c), 5.5, Z(south) + 0.12], RED, { bevel: 0.03 }); s.box([X(a), 6, Z(south) - 0.16], [X(c), 6.25, Z(south) + 0.16], RED, { bevel: 0.03 }); for (const e of [0, 180]) s.at([X(m), 5.8, Z(south) + (e ? -0.2 : 0.2)], e, () => { hangSign(s, text, { size: 1.5, colour: rgb(colour), edge: rgb(ROSE), power: 60, off: 0.3, turn: 0 }); }); }

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { HERE, SHOWS, THINGS } from '../../src/night/dress';
 import { shapes } from '../../src/districts/night-market/shapes';
 import { LIES } from '../../src/kit/wreck-hall';
-import { AUDIENCE, BENCHES, BUYERS, DINERS, FLOWS, LOOKERS, SELLERS, STREAMS, TABLES } from '../../src/night/life';
+import { AUDIENCE, BENCHES, BUYERS, DINERS, FLOWS, LOOKERS, OUTSIDE, SELLERS, STREAMS, TABLES } from '../../src/night/life';
 import { Walker } from '../../src/night/walk';
 
 /** what comes out of the art catalogue and stands on the floor: how wide, how high and how deep the half of it is */
@@ -16,7 +16,7 @@ const hit = (x: number, z: number, r: number): string | null => {
 };
 describe('the people of the great floor', () => {
   it('stand free of everything', () => {
-    const faults: string[] = []; for (const [name, list] of Object.entries({ SELLERS, BUYERS, LOOKERS, AUDIENCE: AUDIENCE.filter((q) => !q.seat) })) for (const { x, z } of list) { const h = hit(x, z, 0.12); if (h) faults.push(`${name} at ${x.toFixed(1)}, ${z.toFixed(1)}: ${h}`); }
+    const faults: string[] = []; for (const [name, list] of Object.entries({ SELLERS, BUYERS, LOOKERS, OUTSIDE: OUTSIDE.filter((q) => !q.seat), AUDIENCE: AUDIENCE.filter((q) => !q.seat) })) for (const { x, z } of list) { const h = hit(x, z, 0.12); if (h) faults.push(`${name} at ${x.toFixed(1)}, ${z.toFixed(1)}: ${h}`); }
     expect(faults).toEqual([]);
   });
   it('are three times as many as they were', () => { expect(SELLERS.length + BUYERS.length + DINERS.length + AUDIENCE.length + LOOKERS.length + FLOWS.length).toBeGreaterThan(200); expect(BENCHES.length + TABLES.length).toBeGreaterThan(20); });
