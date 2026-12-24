@@ -33,7 +33,7 @@ export const hands1: Plays = {
       const t = (aired.get(n) ?? 0) + DT; aired.set(n, t); if (t > 0.28 && t < 0.32) hand.tap('jump'); /* (there is nothing to hold in the middle of it: up, and then to its edge) */ sees({ ...to, z: to.z + 3 }); if (t > 0.45) hand.move.y = 1; return;
     }
     if (p.use?.()) { tap('interact', 0.8); return; }
-    if (id === 'gap') { if (!to) return; const d = sees(to); if (Math.abs(h.x - to.x) > 5) { look.pitch = 0.06; if (hero.grounded) tap('grapple', 1.2); } else if (d > 1) hand.move.y = 1; return; }
+    if (id === 'gap') { if (!to) return; const d = sees(to); if (Math.abs(h.x - to.x) > 5) { look.pitch = 0.06; /* (put back after a loss he is 0.1 m too far for his hook: a step to the edge) */ if (hero.grounded && !hero.hook && Math.abs(h.x - X) < 1.6) hand.move.y = 1; else if (hero.grounded) tap('grapple', 1.2); } else if (d > 1) hand.move.y = 1; return; }
     // (back: the lamp of his own car is where the lens turns by itself)
     if (id === 'over') { look.yaw = Math.PI / 2; look.pitch = 0.06; if (hero.grounded) tap('grapple', 0.9); }
   },
