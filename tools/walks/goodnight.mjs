@@ -16,11 +16,11 @@ const reopened = (name, beat, to, secs) => [name, secs + 260, async (w) => {
   if (!(await into(w))) return; await M.again()[2](w); let s = await M.story(w); for (const end = Date.now() + 40_000; Date.now() < end && s.beat !== beat;) { await w.wait(500); s = await M.story(w); }
   if (w.check('and in the same scene', s.beat === beat, `${JSON.stringify(s)} ${w.text(await w.is())}`)) await plays(beat, to, secs)[2](w);
 }];
-/** he stands there and lets her: she wins, and it begins anew with him on his feet */
+/** he stands there and lets her: she wins, and it begins anew with him on his feet. (That she has won shows for a moment only: the next bout counts) */
 const loses = (name, beat) => [name, 160, async (w) => {
-  let f = await fight(w); for (const end = Date.now() + 90_000; Date.now() < end && f?.state !== 'lost';) { await w.wait(100); f = await fight(w); } const n = f?.n; if (!w.check('she wins', f?.state === 'lost', JSON.stringify(f))) return;
-  for (const end = Date.now() + 40_000; Date.now() < end && !(f && f.n !== n && f.state === 'on');) { await w.wait(300); f = await fight(w); } await w.wait(1500); const s = await M.story(w), b = await M.body(w);
-  w.check('it begins anew, and he is on his feet', !!f && f.n !== n && s.beat === beat && !b.down && b.near > 0, `${JSON.stringify(f)} ${JSON.stringify(s)} ${JSON.stringify(b)}`);
+  let f = await fight(w), first = f?.n ?? null; for (const end = Date.now() + 120_000; Date.now() < end && !(f && first !== null && f.n > first && f.state === 'on');) { await w.wait(200); f = await fight(w); first ??= f?.n ?? null; }
+  if (!w.check('she wins, and it begins anew', f && f.n > first, JSON.stringify(f))) return; await w.wait(800); const s = await M.story(w), b = await M.body(w);
+  w.check('he is on his feet, in the same scene', s.beat === beat && !b.down && b.hp > 0, `${JSON.stringify(s)} ${JSON.stringify(b)}`);
 }];
 export const save = 'night-market', url = M.page, brings = [HANDS];
 export default M.parts([
@@ -34,8 +34,9 @@ export default M.parts([
   plays('out', 'leave', 200),
   plays('leave', 'end', 120),
   M.ends(),
-  reopened('opened again in the street fight', 'stair', 'cup', 300),
-  reopened('opened again at the second bet', 'himself', 'dark', 300),
+  // (the losing one first: a story goes on from a save, never back)
   ['beaten in the street', 260, async (w) => { if (await into(w)) await M.beaten()[2](w); }],
+  reopened('opened again in the street fight', 'stair', 'cup', 300),
   loses('beaten by Lady Sung', 'himself'),
+  reopened('opened again at the second bet', 'himself', 'dark', 300),
 ]);
