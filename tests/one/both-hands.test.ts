@@ -1,4 +1,4 @@
-// Both Hands in the city, as far as numbers can say: its steps are done in their order and it stops before the last clash, its places are where they should be, and nobody is lost who leaps
+// Both Hands in the city, as far as numbers can say: its steps are done in their order whichever way he chooses, its places are where they should be, and nobody is lost who leaps
 // off the stair or the roof. How it plays is for the walk by keys (tools/walks/both-hands.mjs); the beats themselves are in m20-beats.test.ts.
 import { expect, it, vi } from 'vitest';
 import { INSIDE } from '../../pages/one/missions';
@@ -13,14 +13,13 @@ import { OwnWays } from '../../src/one/m20/city';
 import { PAIR } from '../../src/one/m20/seniors';
 import { flights, STAIR, WIDE } from '../../src/one/m20/stairs';
 import { CLEARED, LANE, LAST_MARKS, STAIRS, SUN, TOP, TOWERS } from '../../src/one/m20/where';
-import { parts, story } from '../../src/one/stories/city/both-hands';
+import { parts, passes, story } from '../../src/one/stories/city/both-hands';
 import { ROOF } from '../../src/one/roof/roof';
 import { CARDS, EVERY } from '../../src/zone/city/district';
 import now from '../../pages/city/now.json';
 import { roofSolids, type RoofRow } from '../../src/zone/city/roofs';
 import { Beats } from '../../src/zone/stories/beats';
 import type { Tools } from '../../src/zone/stories/story';
-import { ticks } from '../../src/zone/stories/ticks';
 import { City, Visit } from '../../src/zone/visit';
 
 vi.mock('../../src/zone/city/files', () => ({ folder: () => '', waysFile: () => null, landFile: () => null, raisedIn: () => null, roofsFile: () => null }));
@@ -28,12 +27,14 @@ const ROWS = import.meta.glob<readonly RoofRow[]>('../../src/zone/city/roofs/*.j
 const ID = 'm20', tools = (visit: Visit): Tools => ({ o: { visit, game: {} }, scene() {} }) as unknown as Tools, box = (id: string) => CARDS.find((c) => c.id === id)!.box;
 const begun = (): Visit => { const visit = new Visit(new City(null), null), { quests } = visit; for (let i = 1; i < 20; i++) quests.save.over.push({ id: `m${i}`, how: 'done' }); expect(quests.start(ID)).toBe(true); return visit; };
 
-it('played from its first beat to its last it stands before the choice, and is not over', () => {
+/** the steps in their order, with that way chosen at the choice */
+const played = (way: 'cut' | 'turn' | 'hand' | null): { visit: Visit; done: string[] } => {
   const visit = begun(), { quests } = visit, done: string[] = [], all = parts(tools(visit), {} as never); expect(all.map((p) => p.id)).toEqual(M20.map((b) => b.id));
-  const b = new Beats(all.map((p) => ({ ...p, start: () => ({ tick: () => 'done', stop() {} }) as unknown as Playing })), { done: (s) => { expect(quests.step(ID)!.id).toBe(s); ticks(visit, ID, s); done.push(s); } });
-  let is = 'on'; for (let i = 0; i < 99 && is === 'on'; i++) is = b.playing.tick(1 / 60); expect(is).toBe('done'); expect(done).toEqual(['street', 'tower', 'lamp', 'paper', 'duel']); expect(quests.step(ID)!.id).toBe('zhen'); expect(quests.done(ID)).toBe(false);
-});
-it('brings nothing for the steps that are not decided', () => { for (const s of ['zhen', 'lever', 'lever-shared', 'home']) { const a = story.acts![s]!({} as Tools); expect(Object.keys(a)).toEqual(['offers', 'to', 'tick']); expect(a.offers!()).toEqual([]); expect(a.to!()).toBe(null); expect(M20.map((b) => (b as { step?: string }).step)).not.toContain(s); } });
+  const b = new Beats(all.map((p) => ({ ...p, start: () => ({ tick: () => { if (p.id === 'choice' && way) quests.choose(ID, 'zhen', way); return 'done'; }, stop() {} }) as unknown as Playing })), { done: (s) => { passes(visit, s); done.push(s); } });
+  let is = 'on'; for (let i = 0; i < 99 && is === 'on'; i++) is = b.playing.tick(1 / 60); expect(is).toBe('done'); return { visit, done };
+};
+it.each(['cut', 'turn', 'hand'] as const)('played from its first beat to its last it goes on to his evening, whatever he did with her: %s', (way) => { const { visit: { quests }, done } = played(way); expect(done).toEqual(['street', 'tower', 'lamp', 'paper', 'duel', 'zhen', 'lever']); expect(quests.chose(ID, 'zhen')).toBe(way); expect(quests.step(ID)!.id).toBe('home'); });
+it('whoever comes in behind the choice by a save that has none has made one all the same', () => { const { visit: { quests } } = played(null); expect(quests.chose(ID, 'zhen')).toBe('hand'); expect(quests.step(ID)!.id).toBe('home'); });
 it('begins on the real last street, its twelve doors facing each other from the south to the screen in the north', () => {
   const { min, max } = box('engine-row-last'), zs = LANE.doors.map(([w, e]) => { expect(w.x).toBeLessThan(e.x); for (const p of [w, e]) { expect(p.x).toBeGreaterThan(min.x); expect(p.x).toBeLessThan(max.x); expect(p.z).toBeGreaterThan(min.z); expect(p.z).toBeLessThan(max.z); } return w.z; });
   expect(zs).toHaveLength(6); expect(zs).toEqual([...zs].sort((a, b) => b - a)); expect(LANE.end.z).toBeLessThan(zs.at(-1)!); /* (beside the first pair, with the board wall behind him and room there for the lens) */ expect(LAST_MARKS.start!.at.z).toBeGreaterThan(zs[1]!); expect(LAST_MARKS.start!.at.z).toBeLessThan(BOARDS.z - 4); expect(ROAD).toBeGreaterThan(min.y);

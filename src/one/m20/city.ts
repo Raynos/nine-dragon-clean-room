@@ -13,13 +13,14 @@ import { CARDS } from '../../zone/city/district';
 import type { Lends } from '../../zone/city/lent';
 import { cityNow, power } from '../../zone/city/now';
 import type { Tools } from '../../zone/stories/story';
-import type { Doorway } from '../m3/where';
+import { Doorway } from '../m3/where';
 import { Lit } from '../roof/lit';
 import { deck, moves } from '../roof/roof';
+import { drawn, PLACES } from './answers';
 import type { Hill } from './hill';
 import { flights, setsHill, STAIR, STAIR_MARKS, WIDE } from './stairs';
 import { setsStreet, STREET } from './street';
-import { paper, setsTop, sunColour, TOP_MARKS, UP, type Top } from './up';
+import { paper, setsTop, sunColour, TOP_MARKS, UP, type Answers, type Top } from './up';
 import { CLEARED, LANE, LAST, STAIRS, SUN, TOP, TOWERS } from './where';
 
 const IRON: Paint = { scan: 'plain', tint: [0.14, 0.13, 0.12], metal: 0.6, wet: 0.5, grime: 0.3 }, HOT: Paint = { scan: 'plain', tint: [1, 0.7, 0.4], glow: 1 };
@@ -31,7 +32,7 @@ export class Dark {
   private readonly off = new Set<string>(); private readonly order = CARDS.filter((c) => c.id !== 'four-towers').sort((a, b) => a.box.min.y - b.box.min.y).map((c) => c.id); private since = 0;
   /** a district that is dark whatever the rest does: the street that began it */ always: string | null = null;
   /** `k`: 0 all lit, 1 all dark; `towers`: theirs, window after window for so long (s). Asked before every picture, and once a second it asks again those that have come near since */
-  shows(k: number, towers: boolean, dt: number): void { if ((this.since += dt) < 0.4) return; this.since = 0; const n = Math.floor(k * this.order.length + 1e-6); this.order.forEach((id, i) => { this.sets(id, i < n || id === this.always); }); this.sets('four-towers', towers, 15); }
+  shows(k: number, towers: boolean, dt: number, /** how much of it has light again, from below */ dawn = 0): void { if ((this.since += dt) < 0.4) return; this.since = 0; const n = Math.floor(k * this.order.length + 1e-6), m = Math.ceil(dawn * this.order.length); this.order.forEach((id, i) => { this.sets(id, i >= m && (i < n || id === this.always)); }); this.sets('four-towers', towers, 15); }
   private sets(id: string, dark: boolean, secs = 1.5): void { if (dark === this.off.has(id)) return; if (!dark) { power(id, true, 0.5); this.off.delete(id); } else if (power(id, false, secs)) this.off.add(id); }
   /** all of it as it was */ back(): void { this.always = null; for (const id of this.off) power(id, true, 0.5); this.off.clear(); }
 }
@@ -49,8 +50,8 @@ export class OwnWays implements Nav {
 const solidsAt = (d: Doorway, all: readonly Solid[]): BoxCol[] => all.map(({ x, y, z, hx, hy, hz }) => ({ ...d.to(x, y, z), hx, hy, hz, rot: turn('y', d.out) }));
 export type Where20 = 'street' | 'stairs' | 'top';
 export class Places {
-  readonly street = { doors: new Lit(), screen: new Lit(), hill: hill() }; readonly slope = hill(); readonly up: Top = { hill: hill(), sun: { power: 1, warm: 0 }, paper: null }; readonly dark = new Dark();
-  private readonly shown: Record<Where20, THREE.Object3D[]> = { street: [], stairs: [], top: [] }; private readonly boxes: Record<Where20, BoxCol[]> = { street: [], stairs: [], top: [] }; private body: ReturnType<Game['fight']['phys']['addStatic']> | null = null; at: Where20 | null = null; /** where feet find their way on the stair and on the roof */ readonly ways: Partial<Record<Where20, Nav>> = {}; private readonly lamps: Partial<Record<Where20, Lends[]>> = {}; /** the last lamp over the switch house still burns */ lamp = true; private last: Vec | null = null; private readonly glow = new THREE.Color(); private readonly hot = new THREE.MeshBasicNodeMaterial({ color: 0xffffff, fog: false }); private readonly glare = new THREE.MeshBasicNodeMaterial({ color: 0xffffff, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  readonly street = { doors: new Lit(), screen: new Lit(), hill: hill() }; readonly slope = hill(); readonly up: Top = { hill: hill(), sun: { power: 1, warm: 0 }, paper: null, dawn: 0 }; readonly dark = new Dark();
+  private readonly shown: Record<Where20, THREE.Object3D[]> = { street: [], stairs: [], top: [] }; private readonly boxes: Record<Where20, BoxCol[]> = { street: [], stairs: [], top: [] }; private readonly three = {} as Record<Answers, THREE.Object3D>; private body: ReturnType<Game['fight']['phys']['addStatic']> | null = null; at: Where20 | null = null; /** where feet find their way on the stair and on the roof */ readonly ways: Partial<Record<Where20, Nav>> = {}; private readonly lamps: Partial<Record<Where20, Lends[]>> = {}; /** the last lamp over the switch house still burns */ lamp = true; private last: Vec | null = null; private readonly glow = new THREE.Color(); private readonly hot = new THREE.MeshBasicNodeMaterial({ color: 0xffffff, fog: false }); private readonly glare = new THREE.MeshBasicNodeMaterial({ color: 0xffffff, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   /* (the street's doors are known before anybody is made to stand at them: the twelve once stood where the old level's were, in the air) */
   constructor(private readonly t: Tools) { setsHill(this.slope); setsStreet(LANE, this.street); }
   /** drawn once, before he is there. `id`: what the game of the roof is called */
@@ -58,8 +59,11 @@ export class Places {
     const { t, shown, boxes, up } = this, own = (d: Doorway, draw: (s: Set4) => void): [THREE.Object3D, readonly Solid[], Lends[]] => { let set!: Set4; const o = t.props.add((s: Shape) => { set = new Set4(s); draw(set); }, d.at, d.out); return [o, set.solids, set.shape.lamps.map(({ at: [x, y, z], colour, power: p }) => { const q = d.to(x, y, z); return { at: [q.x, q.y, q.z], colour, power: p }; })]; };
     const [stairs, a, burnsA] = own(STAIRS, flights), [top, b, burnsB] = own(TOP, (s) => { deck(s, { water: UP.water }, false); }), { arm, face } = moves({ water: UP.water }, id); if (face) face.mesh.visible = false; setsTop(id, up); boxes.stairs = solidsAt(STAIRS, a); boxes.top = solidsAt(TOP, b); this.lamps.stairs = burnsA; this.lamps.top = burnsB; const { landing } = STAIR, w = WIDE.landing; this.ways.stairs = await OwnWays.of(STAIRS, a, { min: { x: -w, y: landing.y - 1, z: landing.z1 }, max: { x: w, y: landing.y + 3, z: landing.z0 } }); this.ways.top = await OwnWays.of(TOP, b, { min: { x: -12, y: -1, z: -9 }, max: { x: 12, y: 2.5, z: 9 } });
     const from = (p: Vec): Vec => TOP.from(p); up.views = { sun: { eye: { x: -7, y: 3, z: -4.6 }, goes: 0.3, look: from(SUN), fov: 34 }, towers: { eye: { x: 1.5, y: 2.9, z: -5.4 }, goes: -0.02, look: from(TOWERS), fov: 34 } }; shown.stairs.push(stairs); shown.top.push(top, arm); roof.add(arm);
+    for (const k of Object.keys(PLACES) as Answers[]) { const p = PLACES[k]; this.three[k] = t.props.add((s: Shape) => { drawn[k](s); }, TOP.to(p.x, p.y, p.z), TOP.out); } up.answers = (which) => { for (const [k, o] of Object.entries(this.three)) o.visible = k === which; };
     shown.street.push(t.props.add((s) => { this.frame(s); }, LAST.at, LAST.out)); if (typeof document !== 'undefined') { const [panes, face2] = this.panes(); last.add(panes, face2); shown.street.push(panes, face2); const sheet = (up.paper = paper()); roof.add(sheet); shown.top.push(sheet, this.sun()); } for (const all of Object.values(shown)) for (const o of all) o.visible = false; await t.props.readies();
   }
+  /** the stair as well, for a picture that is taken there from the roof */
+  alsoStairs(yes: boolean): void { for (const o of this.shown.stairs) o.visible = yes || this.at === 'stairs'; }
   /** the screen's iron, on two posts over the north end */
   private frame(s: Shape): void { const { x, z } = LANE.end; for (const e of [-1, 1]) s.box([x + e * 2.75 - 0.08, 0, z - 0.16], [x + e * 2.75 + 0.08, 7.3, z], IRON); s.box([x - 2.9, 3.4, z - 0.1], [x + 2.9, 7, z + 0.06], IRON, { bevel: 0.02 }); }
   /** over every door a pane, and one beside it: the pairs go out one after the other */
@@ -71,9 +75,9 @@ export class Places {
   /** white light out of the hole in the cliff, towards the tower */
   private sun(): THREE.Object3D { const g = new THREE.Group(), far = new THREE.Vector3(TOP.at.x - SUN.x, TOP.at.y - SUN.y, TOP.at.z - SUN.z).length(), beam = new THREE.Mesh(new THREE.ConeGeometry(46, far * 0.6, 40, 1, true).translate(0, -far * 0.3, 0).rotateX(-Math.PI / 2), this.glare); g.add(new THREE.Mesh(new THREE.CircleGeometry(7, 40), this.hot), beam); g.position.set(SUN.x, SUN.y, SUN.z); g.lookAt(TOP.at.x, TOP.at.y, TOP.at.z); beam.frustumCulled = false; this.t.o.game.scene.add(g); return g; }
   /** that place is there, drawn and solid, and no other */
-  goes(at: Where20 | null): void { if (at === this.at) return; if (at === 'top' || this.at === 'top') cityNow()?.clears('Both Hands', at === 'top' ? [CLEARED] : null); this.at = at; const { phys } = this.t.o.fight; if (this.body) phys.removeBody(this.body); this.body = null; for (const [k, all] of Object.entries(this.shown)) for (const o of all) o.visible = k === at; if (at && this.boxes[at].length) this.body = phys.addStatic(this.boxes[at]); if (at === 'street') setsStreet(LANE, this.street); }
+  goes(at: Where20 | null): void { if (at === this.at) return; if (at === 'top' || this.at === 'top') cityNow()?.clears('Both Hands', at === 'top' ? [CLEARED] : null); this.at = at; /* (and their finer shapes, zone/city/roof-near.ts, which are drawn over the plain ones and know nothing of `clears`: from up here only this roof's own are near enough) */ const near = this.t.o.game.scene.getObjectByName('roofs, near'); if (near) near.visible = at !== 'top'; const { phys } = this.t.o.fight; if (this.body) phys.removeBody(this.body); this.body = null; for (const [k, all] of Object.entries(this.shown)) for (const o of all) o.visible = k === at; if (at && this.boxes[at].length) this.body = phys.addStatic(this.boxes[at]); if (at === 'street') setsStreet(LANE, this.street); }
   /** What burns there of its own: the four nearest. On the roof only the glow of the next valley, once the last lamp is out */
-  get burns(): Lends[] | null { const { at } = this; if (!at || at === 'street') return null; const glow = [-7, 0, 7].map((z): Lends => { const q = TOP.to(-10.5, 4.5, z); return { at: [q.x, q.y, q.z], colour: [1, 0.66, 0.36], power: this.lamp ? 26 : 46 }; }); return at === 'stairs' ? this.lamps.stairs! : [...(this.lamp ? this.lamps.top! : []), ...glow]; }
+  get burns(): Lends[] | null { const { at } = this; if (!at || at === 'street') return null; if (at === 'top' && this.up.lends) return this.up.lends.map(({ at: p, colour, power: w }) => { const q = TOP.to(p.x, p.y, p.z); return { at: [q.x, q.y, q.z], colour, power: w }; }); const glow = [-7, 0, 7].map((z): Lends => { const q = TOP.to(-10.5, 4.5, z); return { at: [q.x, q.y, q.z], colour: [1, 0.66, 0.36], power: this.lamp ? 26 : 46 }; }); return at === 'stairs' ? this.lamps.stairs! : [...(this.lamp ? this.lamps.top! : []), ...glow]; }
   /** Asked every tick: he has leapt over the low wall of the stair or of the roof. Then he is back where he last stood well inside it */
   fallen(p: Vec, grounded: boolean): Vec | null {
     const { at } = this; if (!at || at === 'street') { this.last = null; return null; } const d = at === 'stairs' ? STAIRS : TOP, q = d.from(p), inside = at === 'stairs' ? Math.abs(q.x) < 1.6 && q.z < 5.6 && q.z > -51.6 : Math.abs(q.x) < 10.6 && Math.abs(q.z) < 7.6;
@@ -82,7 +86,7 @@ export class Places {
   private starts(at: 'stairs' | 'top'): Vec { const m = at === 'stairs' ? STAIR_MARKS.start! : TOP_MARKS.lamp!; return (at === 'stairs' ? STAIRS : TOP).to(m.at.x, m.at.y, m.at.z); }
   draw(dt: number): void {
     const { at, up, dark, hot, glare, glow } = this; if (!at) return; const { power: p, warm } = up.sun; if (at === 'top') { sunColour(warm, glow); hot.color.copy(glow).multiplyScalar(4 * p); glare.color.copy(glow).multiplyScalar(0.05 * p); }
-    const lit = at === 'street' ? this.street.hill.lit.gone.value : at === 'stairs' ? this.slope.lit.gone.value : 1, first = up.hill.towers[0]!; dark.shows(lit, at === 'top' && first.gone.value > 0, dt);
+    const lit = at === 'street' ? this.street.hill.lit.gone.value : at === 'stairs' ? this.slope.lit.gone.value : 1, first = up.hill.towers[0]!; dark.shows(lit, at === 'top' && first.gone.value > 0 && up.dawn < 1, dt, at === 'top' ? up.dawn : 0);
   }
-  stop(): void { this.goes(null); this.dark.back(); for (const all of Object.values(this.shown)) for (const o of all) o.removeFromParent(); }
+  stop(): void { this.up.answers?.(null); this.goes(null); this.dark.back(); for (const all of Object.values(this.shown)) for (const o of all) o.removeFromParent(); }
 }

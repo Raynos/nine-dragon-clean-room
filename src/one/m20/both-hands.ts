@@ -34,10 +34,10 @@ export const blades = once((game: Game) => {
   const own = bodyOf(game)?.sword, one = (name: string): THREE.Group => { const g = new THREE.Group(); if (own) { g.add(swordLike(own)); } g.name = name; g.visible = false; g.traverse((o) => { o.frustumCulled = false; }); game.scene.add(g); return g; }, second = one('the second sword'), leans = one('the first sword, against the door post');
   return { second, leans, hangs(): void { game.scene.attach(second); second.visible = true; second.scale.setScalar(1); second.position.set(UP.hook.x, UP.hook.y, UP.hook.z); second.rotation.set(Math.PI, EAST, 0); }, left(): void { const g = bodyOf(game)?.sockets.gripL; if (!g) return; g.add(second); second.position.set(0, 0, 0); second.rotation.set(0, 0, 0); second.visible = true; } };
 });
-const stands = (at: Vec, facing: number, more: object = {}): HeroState => ({ pos: { ...at, y: at.y - M.bodySkin }, facing, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: true, action: null, clip: null, blow: null, ...more }) as HeroState;
-const hand = (p: Vec): Vec & { curl: number } => ({ ...p, curl: 1 });
-/** where he stands at the lever, and before the paper */
-const AT = V(L.x - 1.02, 0, L.z), READS = V(H.x1 - 1.3, 0, H.door.z + 0.22);
+export const stands = (at: Vec, facing: number, more: object = {}): HeroState => ({ pos: { ...at, y: at.y - M.bodySkin }, facing, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: true, action: null, clip: null, blow: null, ...more }) as HeroState;
+export const hand = (p: Vec): Vec & { curl: number } => ({ ...p, curl: 1 });
+/** where he stands at the lever */ export const AT = V(L.x - 1.02, 0, L.z);
+/** and before the paper */ const READS = V(H.x1 - 1.3, 0, H.door.z + 0.22);
 
 export const paperBeat: Beat = ({ game, fresh, tries }) => {
   if (fresh || tries) game.put('lamp'); game.light.reset(); const { hero } = game, roof = roofOf(game), her = new Hers(game, BEFORE, -EAST), inside = game.marks.inside!.at, lever = game.marks.lever!.at, by = V(H.x0 - 1, 0, H.door.z + 1.7); roof.lever(0); blades(game).hangs(); her.looks = () => hero.pos; let on: 'comes' | 'reads' | 'back' | 'tries' = 'comes', t = 0, out = false, stood = false;
@@ -88,5 +88,3 @@ export const c10: Beat = ({ game }) => {
   };
   step(); return playing;
 };
-/** What the owner has not decided yet is not here: the last clash, the choice, the switch, and afterwards. Whoever comes this far stands on the roof */
-export const closed: Beat = () => ({ hands: 'walk', tick: () => 'on', stop() { /* nothing began */ } });

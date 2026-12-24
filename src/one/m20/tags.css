@@ -1,0 +1,10 @@
+/* what he can do, hung in the world: mission 20's choice, and the two sides of the switch (tags.ts) */
+.m20-tags { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.m20-tags[hidden] { display: none; }
+.m20-tags button { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; min-width: 96px; max-width: 46vw; padding: 6px 16px; overflow: hidden; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
+  font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.2; color: #f4efe4; background: #0e1319d9; border: 1px solid #d63a26; border-radius: 3px; box-shadow: inset 3px 0 0 #d63a26, 0 2px 18px #0008; }
+.m20-tags button::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #8f1f12, #d63a26); transform: scaleX(var(--full, 0)); transform-origin: 0 50%; }
+.m20-tags button > * { position: relative; }
+.m20-tags button b { font-size: 15px; font-weight: 600; color: #ffb4a6; }
+.m20-tags button b:empty { display: none; }
+@media (pointer: coarse) { .m20-tags button b { display: none; } .m20-tags button { min-height: 60px; } }

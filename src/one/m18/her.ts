@@ -25,7 +25,7 @@ export function swordLike(own: THREE.Object3D): THREE.Object3D {
 export class Hers implements Extra {
   readonly pos: Vec; readonly st: HeroState; private way: Vec[] = []; private pace = 1.6; private turns: number; private clip: { name: ZhenClip; t: number; secs: number } | null = null;
   /** whom she looks at; the word is hers; her sword lies somewhere else; a hand on something */
-  looks: (() => Vec | null) | null = null; speaks: (() => boolean) | null = null; bare = false; hand: { at: Vec; side: 'left' | 'right' } | null = null;
+  looks: (() => Vec | null) | null = null; speaks: (() => boolean) | null = null; bare = false; hand: { at: Vec; side: 'left' | 'right' } | null = null; /** and both of them on something */ holds: HeroState['contact'] | null = null;
   constructor(private readonly game: Game, at: Vec, public facing: number) { this.pos = { ...at }; this.turns = facing; this.st = { pos: { ...at }, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true, tied: true }; const b = bodies.get(game); if (b) b.group.visible = true; game.extras.add(this); }
   goes(way: readonly Vec[], facing: number, pace = 1.6): void { this.way = way.map((v) => ({ ...v })); this.turns = facing; this.pace = pace; }
   put(at: Vec, facing: number): void { this.way = []; Object.assign(this.pos, at); this.facing = this.turns = facing; }
@@ -42,7 +42,7 @@ export class Hers implements Extra {
   }
   draw(dt: number): void {
     const b = bodies.get(this.game); if (!b) return; const { st, pos, clip, hand } = this, look = this.looks?.() ?? null; Object.assign(st.pos, pos); st.facing = this.facing; st.lookAt = look ? { x: look.x, y: look.y + 1.5, z: look.z } : null; st.speak = this.speaks?.() ? 1 : 0; st.armed = !this.bare; st.clip = clip ? { name: clip.name, u: clamp(clip.t / clip.secs, 0, 1) } : null;
-    st.contact = hand ? { weight: 1, [hand.side]: { ...hand.at, curl: 0.1 }, lean: 0 } as HeroState['contact'] : undefined; if (b.sword) b.sword.visible = !this.bare; b.update(dt, st);
+    st.contact = this.holds ? this.holds : hand ? { weight: 1, [hand.side]: { ...hand.at, curl: 0.1 }, lean: 0 } as HeroState['contact'] : undefined; if (b.sword) b.sword.visible = !this.bare; b.update(dt, st);
   }
   stop(): void { this.game.extras.delete(this); rests(this.game); }
 }

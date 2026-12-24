@@ -4,7 +4,7 @@ import type { Mission } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import { herself } from '../m18/her';
 import type { Beat as Listed } from '../run';
-import { blades, c10, closed, paperBeat } from './both-hands';
+import { blades, c10, paperBeat } from './both-hands';
 import { gap, hers, pairs, runs } from './duel';
 import { lastLamp, roofTalk } from './lamps';
 import { seniors } from './seniors';
@@ -14,6 +14,8 @@ import { nine, students } from './students';
 import { top } from './up';
 import { waterOf } from './water';
 import { stairsOne, stairsTwo } from './windows';
+
+/** the end is played in the city only (../stories/city/both-hands.ts) */ const closed = () => ({ hands: 'walk' as const, tick: () => 'on' as const, stop() { /* nothing began */ } });
 
 /** the story's level for it (story/quests/m20.json) */
 export const LEVEL = 20;
