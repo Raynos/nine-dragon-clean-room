@@ -19,13 +19,15 @@ export const PITCH = 2 * CAR.hz + CAR.gap;
 export const NINE = CARS - 1;
 
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): BoxCol => ({ x, y, z, hx, hy, hz });
-/** A low rail along both sides of every roof, over the gaps too: so high, half as thick as that (m). It stops a step, a run and a dodge; a leap goes over it */
+/** A low rail along both sides of every roof, over the gaps too, and across the two ends of the train: so high, half as thick as that (m). It stops a step, a run and a dodge; a leap goes over it */
 export const RAIL = { high: 0.72, half: 0.05 } as const;
 const rails = (): BoxCol[] => [1, -1].map((s) => box(s * (CAR.hx - RAIL.half), CAR.roof + RAIL.high / 2, 0, RAIL.half, RAIL.high / 2, CAR.hz + CAR.gap / 2));
+/** across the end of the first car and of the last one; 0 for all between */ export const endOf = (i: number): 1 | -1 | 0 => (i === 0 ? 1 : i === NINE ? -1 : 0);
+const across = (i: number): BoxCol[] => (endOf(i) ? [box(0, CAR.roof + RAIL.high / 2, endOf(i) * (CAR.hz - RAIL.half), CAR.hx, RAIL.high / 2, RAIL.half)] : []);
 /** One solid car: nobody is inside. The plate before it goes over the gap to the car ahead, so that nothing can fall between them */
 export function coach(/** what is solid of the last one, instead of a block: somebody goes into it (car-nine.ts) */ nine?: readonly BoxCol[], /** with that rail (TrainView draws it when it is told the same) */ railed = false): CarShape {
   const { hx, hz, roof, gap } = CAR, plate = box(0, roof - 0.06, hz + gap / 2, hx - 0.25, 0.04, gap / 2 + 0.12);
-  const block = box(0, roof / 2, 0, hx, roof / 2, hz); return { boxes: [...(nine ? [] : [block]), ...(railed ? rails() : [])], doors: [], hx, hz, roof, own: Array.from({ length: CARS }, (_, i) => [...(nine ? i === NINE ? nine : [block] : []), ...(i ? [plate] : [])]) };
+  const block = box(0, roof / 2, 0, hx, roof / 2, hz); return { boxes: [...(nine ? [] : [block]), ...(railed ? rails() : [])], doors: [], hx, hz, roof, own: Array.from({ length: CARS }, (_, i) => [...(nine ? i === NINE ? nine : [block] : []), ...(i ? [plate] : []), ...(railed ? across(i) : [])]) };
 }
 export function trainSpec(course: Course, speed: () => number): RideSpec {
   const at = (s: number): Vec => ({ ...course.points[Math.round(s)] });

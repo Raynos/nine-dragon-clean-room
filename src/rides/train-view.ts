@@ -26,7 +26,8 @@ export class TrainView {
   private readonly m = new THREE.Matrix4(); private readonly back: THREE.Matrix4;
   /** `turn`: how its cars stand in the world for good, about the upright (rad). The scanned surfaces are read along each car's own axes, and those have to be the world's */
   constructor(turn = 0, /** the last one is a room, with a hatch in its roof (car-nine.ts) */ private readonly hollow = false, /** with the low rail along its roofs that is solid there (train.ts, RAIL) */ railed = false) {
-    { const c = Math.cos(turn), s = Math.sin(turn), p = positionGeometry, x = p.x.mul(c).sub(p.z.mul(s)), z = p.x.mul(s).add(p.z.mul(c)), H = HATCH; this.whole = instanceIndex.notEqual(NINE).or(p.y.lessThan(2.5)).or(this.hatch.lessThan(0.5)).or(x.lessThan(H.x0)).or(x.greaterThan(H.x1)).or(z.lessThan(H.z0)).or(z.greaterThan(H.z1)); }
+    { const c = Math.cos(turn), s = Math.sin(turn), p = positionGeometry, x = p.x.mul(c).sub(p.z.mul(s)), z = p.x.mul(s).add(p.z.mul(c)), H = HATCH; const whole = instanceIndex.notEqual(NINE).or(p.y.lessThan(2.5)).or(this.hatch.lessThan(0.5)).or(x.lessThan(H.x0)).or(x.greaterThan(H.x1)).or(z.lessThan(H.z0)).or(z.greaterThan(H.z1));
+      /* (every coach has the rail across both its ends, and it is seen at the train's own two alone) */ this.whole = !railed ? whole : whole.and(p.y.lessThan(CAR.roof + 0.03).or(x.abs().greaterThan(CAR.hx - 0.12)).or(z.abs().lessThan(CAR.hz - 0.12)).or(z.abs().greaterThan(CAR.hz + 0.01)).or(instanceIndex.equal(0).and(z.greaterThan(0))).or(instanceIndex.equal(NINE).and(z.lessThan(0)))); }
     this.back = new THREE.Matrix4().makeRotationY(-turn);
     const { hx, hz, roof, rails } = CAR, id = new THREE.Matrix4(), body = new Shape(), top = new Shape(), glow = new Bake(), r = new Rng('nine coaches'), pick = (a: number, z: number): number => a + (z - a) * r.next();
     const P = (scan: string, x: number, y: number, z: number, more: Partial<Paint> = {}): Paint => ({ scan, tint: [x, y, z], grime: 0.8, wet: 0.25, ...more }), b = { box: (_: THREE.Matrix4, x: number, y: number, z: number, hx: number, hy: number, hz: number, c: Paint): void => body.box([x - hx, y - hy, z - hz], [x + hx, y + hy, z + hz], c, { bevel: Math.min(hx, hy, hz) > 0.02 ? 0.012 : 0 }) };
@@ -70,6 +71,9 @@ export class TrainView {
     if (railed) for (const s of [1, -1]) {
       const x = s * (hx - RAIL.half), to = hz + CAR.gap / 2; body.tube([[x, roof + RAIL.high - 0.04, -to], [x, roof + RAIL.high - 0.04, to]], 0.04, brass, 8); body.tube([[x, roof + 0.36, -to], [x, roof + 0.36, to]], 0.024, steel, 6);
       for (let k = 0; k <= 12; k++) { const z = (k - 6) * ((hz - 0.1) / 6); b.box(id, x, roof + (RAIL.high - 0.06) / 2, z, 0.024, (RAIL.high - 0.06) / 2, 0.024, steel); b.box(id, x, roof + 0.016, z, 0.05, 0.016, 0.07, dark); }
+    }
+    if (railed) for (const s of [1, -1]) {
+      const z = s * (hz - RAIL.half), to = hx - 0.13; body.tube([[-to, roof + RAIL.high - 0.04, z], [to, roof + RAIL.high - 0.04, z]], 0.04, brass, 8); body.tube([[-to, roof + 0.36, z], [to, roof + 0.36, z]], 0.024, steel, 6); for (const x of [-0.8, 0, 0.8]) b.box(id, x, roof + 0.05 + (RAIL.high - 0.1) / 2, z, 0.024, (RAIL.high - 0.1) / 2, 0.024, steel);
     }
     // the plate over the gap
     b.box(id, 0, roof - 0.06, hz + CAR.gap / 2, hx - 0.25, 0.04, CAR.gap / 2 + 0.1, steel);

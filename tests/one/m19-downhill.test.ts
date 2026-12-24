@@ -14,7 +14,7 @@ import { DOWN19, type Downhill, downhill } from '../../src/one/m19/downhill';
 import { LEVEL } from '../../src/one/m19/hall';
 import type { SixTen } from '../../src/one/m2/line';
 import { CityTrain, type End, TRACK } from '../../src/rides/city-train';
-import { CAR } from '../../src/rides/train';
+import { CAR, NINE } from '../../src/rides/train';
 import { WayBack } from '../../src/move/cars';
 
 /** as the real train has it (SixTen.moves): so long off the roof (s), and he is on it again */ const LOW = 3;
@@ -47,8 +47,8 @@ it('ends at the cliff for whoever only stands there, and leaves nobody of hers o
 });
 
 /** on to his place on the rolling train, a dodge or a run that way, and the furthest he came to the side: in the car's own frame */
-const goesTo = (a: Awaited<ReturnType<typeof aboard>>, x: number, z: number, turn: number, how: 'dodge' | 'run' | 'twice' | 'leap'): { side: number; up: number; st: string } => {
-  const { hero, train, fight } = a, hand = new Hand(), look = { yaw: turn, pitch: 0 }, car = DOWN19.car, at = train.roofs.point(car, x, z);
+const goesTo = (a: Awaited<ReturnType<typeof aboard>>, x: number, z: number, turn: number, how: 'dodge' | 'run' | 'twice' | 'leap', car: number = DOWN19.car): { side: number; up: number; st: string } => {
+  const { hero, train, fight } = a, hand = new Hand(), look = { yaw: turn, pitch: 0 }, at = train.roofs.point(car, x, z);
   hero.teleport({ ...at, y: at.y + 0.04 }, 0); train.ride.aboard = car; hero.stamina = M.staminaMax; let side = 0;
   for (let i = 0; i < 100; i++) {
     hand.now += M.tick; train.goes('west', DOWN19.rolls); hand.move = i >= 20 && i < 80 ? { x: 0, y: 1 } : { x: 0, y: 0 };
@@ -61,5 +61,8 @@ it('has a rail that he does not dodge or run over, from the middle or from half 
     const r = goesTo(a, x, z, (k * Math.PI) / 10, how); tried++; far = Math.max(far, r.side); if (r.side > CAR.hx || Math.abs(r.up) > 0.3) over.push(`${how} from ${x.toFixed(2)} ${z.toFixed(1)} to ${k * 18} deg: ${r.side.toFixed(2)} m to the side, ${r.up.toFixed(1)} up, ${r.st}`);
   }
   console.log(`RAIL ${tried} tried, ${far.toFixed(2)} m to the side at most; over it: ${over.join(' | ') || 'none'}`); expect(over).toEqual([]); expect(far, 'and he did get to it').toBeGreaterThan(1);
+  // (and at the two ends of the train: on the last car, where he is put back, a dodge went off behind it)
+  for (const [car, z] of [[0, CAR.hz - 0.6], [NINE, 0.6 - CAR.hz]] as const) for (let k = 0; k < 20; k++) for (const how of ['dodge', 'twice', 'run'] as const) { const r = goesTo(a, 0, z, (k * Math.PI) / 10, how, car); if (r.side > CAR.hx || Math.abs(r.up) > 0.3) over.push(`car ${car}: ${how} to ${k * 18} deg: ${r.up.toFixed(1)} up, ${r.st}`); }
+  expect(over).toEqual([]);
   expect([0, Math.PI].map((yaw) => goesTo(a, 0, 0, yaw, 'leap').side > CAR.hx), 'a leap').toEqual([true, true]); a.train.end();
 });
