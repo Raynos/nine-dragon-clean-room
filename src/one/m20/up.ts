@@ -18,9 +18,10 @@ export const UP = {
   /** how deep the rain stands on it (m) */ water: 0.02, /** the paper on the back wall of the switch house: its middle, and half its width and height (m) */ paper: { x: H.x1 - 0.2, y: 1.52, z: H.door.z, w: 0.62, h: 0.4 },
   /** the hook with the second sword, on the front, beside the lever */ hook: V(H.x0 - 0.07, 1.62, L.z + 0.95), /** the small sun: where the hole in the cliff is */ sun: V(-26, -34, -168),
 } as const;
-export interface Top { hill: Hill; sun: { power: number; warm: number }; paper: THREE.Mesh | null }
+export interface Top { hill: Hill; sun: { power: number; warm: number }; paper: THREE.Mesh | null; /** where the small sun and the four towers are, if not where the old level had them: from where the lens looks at each, how it moves (m/s), what it looks at, and how wide */ views?: Readonly<Record<'sun' | 'towers', { eye: Vec; goes: number; look: Vec; fov: number }>> }
 const made = new Map<string, Top>();
 export const topOf = (id: string): Top => { const t = made.get(id); if (!t) throw new Error(`${id} is not the tower's roof`); return t; };
+/** what the beats up there mean by it: in the city that is the city (city.ts) */ export const setsTop = (id: string, t: Top): void => { made.set(id, t); };
 
 /** the next cities: slope over slope beyond the edge of this valley, and nobody has switched anything off there */
 function beyond(): Piece[] {
@@ -28,7 +29,7 @@ function beyond(): Piece[] {
   return all;
 }
 /** ruled, with a thin upright line for every second: the top line falls off a cliff, the bottom one climbs over two of them, and then there is a stain */
-function paper(): THREE.Mesh {
+export function paper(): THREE.Mesh {
   const c = document.createElement('canvas'), g = c.getContext('2d')!; c.width = 1240; c.height = 800; g.fillStyle = '#d9cda9'; g.fillRect(0, 0, 1240, 800); const step = 78, fall = 5 * step + 60; g.lineWidth = 2; g.strokeStyle = 'rgba(70,52,30,.34)';
   for (let x = 60; x < 1240; x += step) { g.beginPath(); g.moveTo(x, 20); g.lineTo(x, 780); g.stroke(); } g.strokeStyle = 'rgba(70,52,30,.16)'; for (let y = 60; y < 800; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(1240, y); g.stroke(); } g.fillStyle = '#2a2118';
   g.font = '700 40px "PingFang TC", "Noto Sans CJK TC", sans-serif'; g.fillText('風力發電', 26, 58); g.fillText('第一發電站', 26, 458); g.font = '600 25px sans-serif'; g.fillText('POWER TO THE CITY, FROM THE ENGINES', 212, 54); g.fillText('POWER TO THE CITY, FROM THE FIRST STATION', 250, 454);
@@ -41,15 +42,17 @@ function paper(): THREE.Mesh {
 export const onPaper = (u: number, v: number): Vec => ({ x: UP.paper.x - 0.03, y: UP.paper.y - UP.paper.h + 2 * UP.paper.h * v, z: UP.paper.z - UP.paper.w + 2 * UP.paper.w * u });
 
 const mark = (x: number, z: number, facing: number): Mark => ({ at: V(x, 0.02, z), facing }), EAST = Math.PI / 2;
+export const TOP_MARKS: Readonly<Record<string, Mark>> = { lamp: mark(H.x0 - 0.9, H.door.z + 0.9, EAST), inside: mark(H.x1 - 1.25, H.door.z, EAST), begins: mark(3.4, 0, -EAST), hers: mark(-1.6, 0, EAST) };
+/** its white light, that sets and goes red */ export const sunColour = ((): ((warm: number, into: THREE.Color) => THREE.Color) => { const white = new THREE.Color(1, 0.97, 0.9), low = new THREE.Color(1, 0.55, 0.12), red = new THREE.Color(0.9, 0.12, 0.03); return (warm, into) => (warm < 0.5 ? into.lerpColors(white, low, warm * 2) : into.lerpColors(low, red, warm * 2 - 1)); })();
 export const top = (id: 'top' | 'dark'): BuildPlace => (drift) => {
-  const lit = id === 'top', built = roof({ clock: WEATHER.clock, water: UP.water, upper: [0.5, 0], lower: [0, 0], candles: 0, lamps: lit ? 1 : 0, open: true, beyond: beyond(), lights: WEATHER, marks: { lamp: mark(H.x0 - 0.9, H.door.z + 0.9, EAST), inside: mark(H.x1 - 1.25, H.door.z, EAST), begins: mark(3.4, 0, -EAST), hers: mark(-1.6, 0, EAST) } }, id)(drift) as Awaited<ReturnType<BuildPlace>> & { things: THREE.Object3D[]; lamps: object[]; draw?(dt: number): void };
+  const lit = id === 'top', built = roof({ clock: WEATHER.clock, water: UP.water, upper: [0.5, 0], lower: [0, 0], candles: 0, lamps: lit ? 1 : 0, open: true, beyond: beyond(), lights: WEATHER, marks: TOP_MARKS }, id)(drift) as Awaited<ReturnType<BuildPlace>> & { things: THREE.Object3D[]; lamps: object[]; draw?(dt: number): void };
   const seen = typeof document !== 'undefined', hill = hillside(V(0, 0, 0)), sun = { power: 1, warm: 0 }, own: Top = { hill, sun, paper: null }; made.set(id, own); hill.lit.gone.value = 1.1; if (!lit) { for (const t of hill.towers) t.gone.value = 1.1; sun.power = 0; }
   // (its light on them: not a lamp of the house, so nothing turns it off)
   for (const z of [-7, 0, 7]) built.lamps.push({ at: [-15.5, 5.5, z], colour: [1, 0.66, 0.36], power: lit ? 26 : 46, reach: 30, kind: 'lamp' }); if (!seen) return built;
   /* (whole storeys down: town.ts) */ for (const t of hill.things) { t.position.set(0, -33, 0); t.rotation.y = EAST; }
   const glare = new THREE.MeshBasicNodeMaterial({ color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), hot = new THREE.MeshBasicNodeMaterial({ color: 0xffffff }), hole = new THREE.Mesh(new THREE.CircleGeometry(9, 40), hot), beam = new THREE.Mesh(new THREE.ConeGeometry(46, 130, 40, 1, true).translate(0, -65, 0).rotateX(-Math.PI / 2), glare); hole.position.set(UP.sun.x, UP.sun.y, UP.sun.z); beam.position.copy(hole.position); hole.name = 'the small sun'; beam.name = 'its light across the rain'; beam.frustumCulled = false; glare.side = THREE.DoubleSide;
-  const white = new THREE.Color(1, 0.97, 0.9), low = new THREE.Color(1, 0.55, 0.12), red = new THREE.Color(0.9, 0.12, 0.03), now = new THREE.Color(), clock = built.things.find((t) => t.name === 'the company clock'); if (clock) clock.visible = false; const sheet = (own.paper = paper()), was = built.draw?.bind(built);
+  const now = new THREE.Color(), clock = built.things.find((t) => t.name === 'the company clock'); if (clock) clock.visible = false; const sheet = (own.paper = paper()), was = built.draw?.bind(built);
   built.things.push(...hill.things, hole, beam, sheet);
-  built.draw = (dt: number): void => { was?.(dt); const { power, warm } = sun; if (warm < 0.5) now.lerpColors(white, low, warm * 2); else now.lerpColors(low, red, warm * 2 - 1); hot.color.copy(now).multiplyScalar(4 * power); glare.color.copy(now).multiplyScalar(0.05 * power); hole.visible = beam.visible = power > 0.002; };
+  built.draw = (dt: number): void => { was?.(dt); const { power, warm } = sun; sunColour(warm, now); hot.color.copy(now).multiplyScalar(4 * power); glare.color.copy(now).multiplyScalar(0.05 * power); hole.visible = beam.visible = power > 0.002; };
   return built;
 };

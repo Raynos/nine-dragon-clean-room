@@ -50,9 +50,9 @@ export const paperBeat: Beat = ({ game, fresh, tries }) => {
     body(): HeroState | null { if (on === 'reads') return stands(READS, EAST, { armed: false, lookAt: { ...UP.paper } }); if (on !== 'tries') return null; const k = Math.sin(Math.PI * clamp(t / PAPER.tries, 0, 1)), g = roof.grip(0.035 * k); return stands(AT, EAST, { lookAt: t > PAPER.tries ? V(AT.x + 0.1, 0.7, AT.z + 0.4) : g, contact: { weight: clamp(t / 0.35, 0, 1) * clamp((PAPER.tries + 0.5 - t) / 0.4, 0, 1), left: hand(g), lean: 0.12 } }); },
     tick(dt) {
       if (out) return 'done'; t += dt;
-      if (on === 'comes') { if (hero.pos.x > H.x0 + 0.5 && flat(hero.pos, inside) < 1.1) { on = 'reads'; t = 0; game.sound('lever', inside); hero.teleport({ ...READS, y: 0.02 }, EAST); } }
+      if (on === 'comes') { if (hero.pos.x > H.x0 + 0.5 && flat(hero.pos, inside) < 1.1) { on = 'reads'; t = 0; game.sound('lever', inside); game.put({ at: { ...READS, y: 0.02 }, facing: EAST }); } }
       else if (on === 'reads') { if (t > PAPER.alone) { if (!stood) { stood = true; her.bare = true; her.looks = null; her.put(V(H.x1 - 0.98, 0, H.door.z - 0.72), EAST - 0.35); } her.hand = t < PAPER.palm ? { at: finger(), side: 'right' } : { at: onPaper(0.47, 0.2), side: 'right' }; } if (t > PAPER.free) { on = 'back'; t = 0; her.hand = null; her.bare = false; her.looks = () => hero.pos; } }
-      else if (on === 'back') { if (flat(hero.pos, lever) < 0.9) { on = 'tries'; t = 0; hero.teleport({ ...AT, y: 0.02 }, EAST); her.put(V(H.x0 - 3.4, 0, H.door.z + 0.6), EAST); } }
+      else if (on === 'back') { if (flat(hero.pos, lever) < 0.9) { on = 'tries'; t = 0; game.put({ at: { ...AT, y: 0.02 }, facing: EAST }); her.put(V(H.x0 - 3.4, 0, H.door.z + 0.6), EAST); } }
       else { const k = clamp(t / PAPER.tries, 0, 1); roof.lever(0.035 * Math.sin(Math.PI * k)); if (t - dt < PAPER.tries && t >= PAPER.tries) game.sound('hit_metal', lever); if (t > PAPER.tries + PAPER.looks) return 'done'; }
       return 'on';
     }, stop() { roof.lever(0); her.stop(); },
@@ -84,7 +84,7 @@ export const c10: Beat = ({ game }) => {
     // his hand comes off the iron, he turns, and his sword is up while she walks past the end of it
     body(): HeroState { const { n, k } = pictureAt(t); if (n === 1 || (n === 2 && k < 1.9)) { const g = roof.grip(0); return stands(AT, EAST, { contact: { weight: n === 1 ? 1 : clamp((1.9 - k) / 0.4, 0, 1), left: hand(g), lean: 0.12 } }); } if (n >= 5) return stands(BEGINS.he, -EAST, { lookAt: { ...BEGINS.she, y: 1.5 } }); const turned = n > 2 ? 1 : clamp((k - 1.9) / 0.8, 0, 1); return stands(AT, EAST + Math.PI * turned, { lookAt: { ...her.pos, y: 1.5 } }); },
     tick(dt) { t += dt; step(); return out || t >= C10.ends.at(-1)! ? 'done' : 'on'; },
-    stop() { for (const s of said) s(); her.clipAt(null); her.stop(); b.leans.visible = false; game.hero.teleport({ ...BEGINS.he, y: 0.02 }, -EAST); },
+    stop() { for (const s of said) s(); her.clipAt(null); her.stop(); b.leans.visible = false; game.put({ at: { ...BEGINS.he, y: 0.02 }, facing: -EAST }); },
   };
   step(); return playing;
 };

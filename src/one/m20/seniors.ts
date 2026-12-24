@@ -12,6 +12,7 @@ import { way } from '../../foes/field';
 import type { Blow, Foe } from '../../foes/foe';
 import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from '../../foes/mind';
 import { OWN } from '../../foes/kinds';
+import { Doorway } from '../m3/where';
 import type { Goes } from '../plain';
 import { STAIR, WATER, WIDE } from './stairs';
 import { waterOf } from './water';
@@ -28,12 +29,12 @@ type Side = 'right' | 'left';
 export class Pair {
   readonly halves: Half[] = []; /** pairs so far; and which of them leads this one */ pairs = 0; first: Side = 'right';
   phase: 'stands' | 'strikes' | 'open' = 'stands'; private t = 0; private second = false; private at: Vec; private facing = 0; private rest: number = PAIR.rests[0]; readonly gaps: number[] = [];
-  constructor(private readonly game: Game, at: Vec, private readonly lifts: (h: Half, up: boolean) => void) { this.at = { ...at }; }
+  constructor(private readonly game: Game, /** in the landing's own metres; where the two stand is told in the fight's */ at: Vec, private readonly lifts: (h: Half, up: boolean) => void, private readonly door = new Doorway()) { this.at = { ...at }; this.facing = 0; }
   get gap(): number { return Math.max(PAIR.gap[1], PAIR.gap[0] - PAIR.closer * Math.max(0, this.pairs - 1)); }
   private get up(): Half[] { return this.halves.filter((h) => h.f.alive && !h.f.yielded); }
   half(side: Side): Half | undefined { return this.up.find((h) => h.side === side); }
   /** where that one stands */
-  spot(side: Side): Vec { const s = this.up.length < 2 ? 0 : side === 'right' ? -1 : 1; return { x: this.at.x + Math.cos(this.facing) * PAIR.side * s, y: this.at.y, z: this.at.z - Math.sin(this.facing) * PAIR.side * s }; }
+  spot(side: Side): Vec { const s = this.up.length < 2 ? 0 : side === 'right' ? -1 : 1; return this.door.to(this.at.x + Math.cos(this.facing) * PAIR.side * s, this.at.y, this.at.z - Math.sin(this.facing) * PAIR.side * s); }
   tick(dt: number): void {
     const { hero, fight } = this.game, h = hero.pos, up = this.up; if (!up.length) return; this.t += dt; const dx = h.x - this.at.x, dz = h.z - this.at.z, d = Math.hypot(dx, dz) || 1;
     if (this.phase !== 'strikes') { this.facing += clamp(angDiff(this.facing, Math.atan2(dx, dz)), -2.2 * dt, 2.2 * dt); const go = this.phase === 'open' ? 0 : clamp(d - PAIR.off, -PAIR.walks * dt * 0.5, PAIR.walks * dt), w = WIDE.landing - 1.2; this.at.x = clamp(this.at.x + (dx / d) * go, -w, w); this.at.z = clamp(this.at.z + (dz / d) * go, STAIR.landing.z1 + 0.9, STAIR.landing.z0 - 0.9); }
@@ -61,11 +62,12 @@ export class Half implements Mind {
   /** down on the stair, and holds the wrist */
   out(): void { this.look.stance = this.f.stT > 0.5 ? 'wrist' : 'one_hand'; const w = way(this.f.fight.hero.pos, this.f.pos); this.b.face(this.f.fight.hero.pos, 3); if (this.f.stT < 2.5 && w.d < 5) this.b.step(w.x, w.z, 1.2); this.b.move(); }
 }
-export const seniors: Beat = ({ game, fresh, tries }) => {
+/** `door`: where the stair stands (its own metres); the fight is in the city's */
+export const seniorsAt = (door: Doorway): Beat => ({ game, fresh, tries }) => {
   if (fresh || tries) game.put('landing'); game.light.reset(); const { landing } = STAIR, { fight } = game, water = waterOf(game), y = landing.y + WATER, mid = { x: 0, y: landing.y, z: landing.z0 - 6.4 }; let over = 0, out = false;
   /** the point of that one's sword, where it rests */
-  const point = (h: Half): Vec => { const a = h.f.facing + (h.side === 'right' ? -0.35 : 0.35); return { x: h.f.pos.x + Math.sin(a) * 0.85, y, z: h.f.pos.z + Math.cos(a) * 0.85 }; };
-  const pair = new Pair(game, mid, (h, up) => water.ring(point(h), y, up, h.side)), foes = (['right', 'left'] as const).map((side) => { const at = pair.spot(side), f = fight.spawn('cleaver_boy', 20, at, { facing: 0, committed: true, own: { ...OWN.senior!, id: 'senior', name: side === 'right' ? 'Senior' : 'Other senior', asks: '', hp: 1, attacks: [CUT('right'), CUT('left')], mind: (q, b) => new Half(q, b, pair, side) } }); f.wake(); return f; }); game.cue('first-landing');
+  const point = (h: Half): Vec => { const a = h.f.facing - door.out + (h.side === 'right' ? -0.35 : 0.35), p = door.from(h.f.pos); return { x: p.x + Math.sin(a) * 0.85, y, z: p.z + Math.cos(a) * 0.85 }; };
+  const pair = new Pair(game, mid, (h, up) => water.ring(point(h), y, up, h.side), door), foes = (['right', 'left'] as const).map((side) => { const at = pair.spot(side), f = fight.spawn('cleaver_boy', 20, at, { facing: door.out, committed: true, own: { ...OWN.senior!, id: 'senior', name: side === 'right' ? 'Senior' : 'Other senior', asks: '', hp: 1, attacks: [CUT('right'), CUT('left')], mind: (q, b) => new Half(q, b, pair, side) } }); f.wake(); return f; }); game.cue('first-landing');
   const playing: Goes & Playing & { readonly pair: Pair } = {
     pair, hands: 'all', get to() { return over > 0 ? { x: 0, y: landing.y, z: landing.z1 + 0.6 } : null; }, skip() { out = true; },
     tick(dt) { if (fight.fighter.down || !fight.fighter.alive) return 'lost'; pair.tick(dt); if (foes.every((f) => f.yielded)) over += dt; return out || over > 2.2 ? 'done' : 'on'; },
@@ -73,3 +75,4 @@ export const seniors: Beat = ({ game, fresh, tries }) => {
   };
   return playing;
 };
+export const seniors = seniorsAt(new Doorway());

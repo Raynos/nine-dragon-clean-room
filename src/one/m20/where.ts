@@ -1,0 +1,22 @@
+// Where mission 20 is in the city: on Engine Row's last street, twelve doors that face each other; on a stair that is put against the New Tower's west side for it, in free air, with its
+// windows over the square; and on that tower's own top, which is level over eleven of its slices. Each place in metres of its own (where.ts of mission 3).
+import type { Mark } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { FRONTS, faceAt, frontAt, HOUSES, ROAD } from '../../districts/engine-row-last/where';
+import { TOP as HIGHEST, TOWER } from '../../districts/new-tower/plan';
+import { Doorway } from '../m3/where';
+import type { Lane } from './street';
+
+const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
+/** the street in the city's own x and z, y 0 its ground. He comes from the south, from the bench; the first pair of doors is the southernmost, and the screen hangs over the north end */
+export const LAST = new Doorway(V(0, ROAD, 0));
+export const LANE: Lane = { doors: [5, 4, 3, 2, 1, 0].map((i) => [V(faceAt(HOUSES[i]!.door), 0, HOUSES[i]!.door), V(frontAt(FRONTS[i]!.door), 0, FRONTS[i]!.door)] as const), end: V(-187.6, 0, -198.4) };
+const first = LANE.doors[0]![0];
+export const LAST_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(-186.2, 0.03, -162), facing: PI }, door: { at: V(first.x + 1.3, 0.03, first.z), facing: -PI / 2 }, end: { at: V(-188, 0.03, -196.4), facing: PI } };
+
+/** the stair: up from north to south, its windows (+x) look west */ export const STAIRS = new Doorway(V(69.2, 450, 117), PI);
+/** m from the tower's middle to the roof's, and the slice it stands on: the highest */ const OUT = (TOWER.inner + TOWER.outer) / 2, SLICE = (21.5 * 2 * PI) / TOWER.slices;
+/** the roof: -z out over the city to the north, the switch house at its east end. Lifted a hand's width off the tower's own */
+export const TOP = new Doorway(V(TOWER.x + OUT * Math.cos(SLICE), HIGHEST + 0.12, TOWER.z + OUT * Math.sin(SLICE)), Math.atan2(-Math.cos(SLICE), -Math.sin(SLICE)));
+/** the hole in the cliff where the steel door was: Mr Tse's small sun */ export const SUN: Vec = V(-169.6, 354, -167.5);
+/** the middle of the four towers, a little under their tops */ export const TOWERS: Vec = V(147, 415, -190);

@@ -12,6 +12,7 @@ import { toward, track } from '../../hero/anim/blows';
 import type { HeroState } from '../../hero/state';
 import { M } from '../../metrics';
 import { bodyOf, rests } from '../m18/her';
+import { Doorway } from '../m3/where';
 import { blades } from './both-hands';
 import { UP } from './up';
 import { waterOf } from './water';
@@ -27,7 +28,8 @@ function handAt(name: ZhenClip, u: number, mirrored: boolean, hand: THREE.Vector
 }
 export class Twin {
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true, tied: false }; private readonly up: Record<Side, Up | null> = { right: null, left: null }; private readonly hand = new THREE.Vector3(); private readonly blade = new THREE.Vector3(0, -0.5, 0.8); private readonly to = new THREE.Vector3(); private readonly dir = new THREE.Vector3(); private readonly tips: Record<Side, THREE.Vector3> = { right: new THREE.Vector3(), left: new THREE.Vector3() }; private readonly q = new THREE.Quaternion(); private readonly m = new THREE.Matrix4(); private begun = false; private cut = 9; private from = 0; private last: unknown = null;
-  constructor(private readonly game: Game, private readonly foe: Foe) { const b = bodyOf(game); if (b) b.group.visible = true; const { second } = blades(game); game.scene.attach(second); second.visible = true; }
+  /** where she is and which way she looks, in the roof's own metres */ private get here(): { pos: Vec; facing: number } { return { pos: this.door.from(this.foe.pos), facing: this.foe.facing - this.door.out }; }
+  constructor(private readonly game: Game, private readonly foe: Foe, private readonly door = new Doorway()) { const b = bodyOf(game); if (b) b.group.visible = true; const { second } = blades(game); game.scene.attach(second); second.visible = true; }
   private get her(): BothHands { return this.foe.mind as unknown as BothHands; }
   /** what her points do: a ring for each, and a note for each */
   hears(e: BothEvent): void {
@@ -35,20 +37,21 @@ export class Twin {
     if (e.type === 'rests') { if (up[e.side]) waterOf(game).ring(this.point(e.side), UP.water, false, e.side); up[e.side] = null; }
   }
   /** where the point of that sword is, or near enough before she has been drawn */
-  private point(side: Side): Vec { const t = this.tips[side], { pos, facing } = this.foe, a = facing + (side === 'right' ? -0.4 : 0.4); return this.begun && Number.isFinite(t.x) ? { x: t.x, y: 0, z: t.z } : { x: pos.x + Math.sin(a) * 0.8, y: 0, z: pos.z + Math.cos(a) * 0.8 }; }
+  private point(side: Side): Vec { const t = this.tips[side], { pos, facing } = this.here, a = facing + (side === 'right' ? -0.4 : 0.4); return this.begun && Number.isFinite(t.x) ? { x: t.x, y: 0, z: t.z } : { x: pos.x + Math.sin(a) * 0.8, y: 0, z: pos.z + Math.cos(a) * 0.8 }; }
   private phase(side: Side): { clip: ZhenClip; u: number } {
     const o = this.up[side], now = this.game.fight.time; if (!o) return { clip: 'zhen rest', u: 1 }; const g = this.her.going, at = g && !g.second && g.lead !== side && g.shape !== 'cross' ? g.at : o.at; if (now <= at) return { clip: o.clip, u: clamp((now - o.t0) / Math.max(0.05, at - o.t0), 0, 1) };
     // (while both blades are out in front of her they stay there: that is his turn)
     return { clip: o.clip, u: Math.min(this.her.open || g ? 1.35 : 2.6, 1 + (now - at) / LETS) };
   }
   draw(dt: number, him: Vec): void {
-    const b = bodyOf(this.game), { foe, st, hand, blade, to, dir } = this, { second } = blades(this.game); if (!b) return; const held = this.game.fight.holds(foe) ? 0 : dt, { x, y, z } = foe.pos, f = foe.facing, c = Math.cos(f), s = Math.sin(f), H = 1.72 / 1.75;
-    if (foe.struck !== this.last) { this.last = foe.struck; if (foe.struck) { this.cut = 0; this.from = Math.atan2(-foe.struck.x, -foe.struck.z); } } else this.cut += dt;
+    const b = bodyOf(this.game), { foe, st, hand, blade, to, dir } = this, { second } = blades(this.game); if (!b) return; const held = this.game.fight.holds(foe) ? 0 : dt, { pos: { x, y, z }, facing: f } = this.here, c = Math.cos(f), s = Math.sin(f), H = 1.72 / 1.75;
+    if (foe.struck !== this.last) { this.last = foe.struck; if (foe.struck) { this.cut = 0; this.from = Math.atan2(-foe.struck.x, -foe.struck.z) - this.door.out; } } else this.cut += dt;
     const walks = Math.hypot(foe.vel.x, foe.vel.z) > 0.5 && !this.up.right && !this.up.left, right = this.phase('right'), left = this.phase('left'); st.clip = walks ? null : { name: right.clip, u: right.u }; handAt(left.clip, left.u, true, to, dir); const k = this.begun ? 1 - Math.exp(-dt * SHARP) : 1; hand.lerp(to, k); blade.lerp(dir, k).normalize(); this.begun = true;
     // from her chest into the world: her left is (cos, -sin)
-    const px = hand.x * H, py = hand.y * H + 1.36, pz = hand.z * H + 0.04, at = { x: x + c * px + s * pz, y: y + py, z: z - s * px + c * pz }; Object.assign(st.pos, { x, y: y - M.bodySkin, z }); st.facing = f; st.vel.x = foe.vel.x; st.vel.z = foe.vel.z; st.lookAt = { x: him.x, y: him.y + 1.5, z: him.z }; st.contact = { weight: 1, left: { ...at, curl: 1 }, lean: 0 } as HeroState['contact']; st.blow = this.cut < 0.45 ? { from: this.from, t: this.cut, power: 0.8 } as never : null; st.tied = false; b.update(held, st);
-    b.group.updateMatrixWorld(true); second.position.setFromMatrixPosition(b.sockets.gripL.matrixWorld); dir.set(c * blade.x + s * blade.z, blade.y, -s * blade.x + c * blade.z).normalize(); to.set(0, 1, 0); const e = Math.abs(dir.y) > 0.98 ? to.set(s, 0, c) : to, side = new THREE.Vector3().crossVectors(e, dir).normalize(), edge = new THREE.Vector3().crossVectors(side, dir).normalize(); this.m.makeBasis(new THREE.Vector3().crossVectors(dir, edge), dir, edge); second.quaternion.copy(this.q.setFromRotationMatrix(this.m));
-    this.tips.left.copy(second.position).addScaledVector(dir, 0.825); this.tips.right.set(0, 0.825, 0).applyMatrix4(b.sockets.gripR.matrixWorld);
+    const px = hand.x * H, py = hand.y * H + 1.36, pz = hand.z * H + 0.04, at = { x: x + c * px + s * pz, y: y + py, z: z - s * px + c * pz }; Object.assign(st.pos, { x, y: y - M.bodySkin, z }); st.facing = f; { const v = this.door.from({ x: foe.vel.x + this.door.at.x, y: this.door.at.y, z: foe.vel.z + this.door.at.z }); st.vel.x = v.x; st.vel.z = v.z; } st.lookAt = { x: him.x, y: him.y + 1.5, z: him.z }; st.contact = { weight: 1, left: { ...at, curl: 1 }, lean: 0 } as HeroState['contact']; st.blow = this.cut < 0.45 ? { from: this.from, t: this.cut, power: 0.8 } as never : null; st.tied = false; b.update(held, st);
+    b.group.updateMatrixWorld(true); second.position.setFromMatrixPosition(b.sockets.gripL.matrixWorld); this.inner(second.position); dir.set(c * blade.x + s * blade.z, blade.y, -s * blade.x + c * blade.z).normalize(); to.set(0, 1, 0); const e = Math.abs(dir.y) > 0.98 ? to.set(s, 0, c) : to, side = new THREE.Vector3().crossVectors(e, dir).normalize(), edge = new THREE.Vector3().crossVectors(side, dir).normalize(); this.m.makeBasis(new THREE.Vector3().crossVectors(dir, edge), dir, edge); second.quaternion.copy(this.q.setFromRotationMatrix(this.m));
+    this.tips.left.copy(second.position).addScaledVector(dir, 0.825); this.tips.right.set(0, 0.825, 0).applyMatrix4(b.sockets.gripR.matrixWorld); this.inner(this.tips.right);
   }
+  /** a point of the city, seen from the roof: that is where all of this is drawn */ private inner(p: THREE.Vector3): void { const q = this.door.from(p); p.set(q.x, q.y, q.z); }
   stop(): void { blades(this.game).second.visible = false; this.st.contact = undefined; rests(this.game); }
 }

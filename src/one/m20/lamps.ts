@@ -37,7 +37,7 @@ export const roofTalk: Beat = ({ game, fresh, tries }) => {
     lens(dt): Lens | null { const own = talk?.lens?.(dt); if (own) return own;
       // (two people and an open door: each from beside the other's shoulder, or he stands before her all through it)
       if (talk) { const h = hero.pos, e = BEFORE, a = game.camera.aspect, d = flat(h, e) || 1, x = (e.x - h.x) / d, z = (e.z - h.z) / d, his = (game.line ?? '').endsWith('.there'); return his ? shot(V(e.x - x * 0.2 - z * 1.15, 1.6, e.z - z * 0.2 + x * 1.15), V(h.x, 1.45, h.z), 34, a) : shot(V(h.x - x * 0.5 + z * -1.25, 1.62, h.z - z * 0.5 + x * 1.25), V(e.x, 1.42, e.z), 30, a); }
-      if (t < 0) return null; const k = clamp(t / GOES.all, 0, 1); return t < 6.6 ? shot(V(-7 + 0.3 * t, 3.4, 5.5), V(-20, -13, -90), 48, game.camera.aspect) : shot(V(2 - 1.2 * k, 2.9, 7.2), V(-6 + 4 * k, 24, -120), 46, game.camera.aspect); },
+      if (t < 0) return null; const k = clamp(t / GOES.all, 0, 1), v = topOf(game.id).views?.[t < 6.6 ? 'sun' : 'towers']; if (v) return shot(V(v.eye.x + v.goes * t, v.eye.y, v.eye.z), v.look, v.fov, game.camera.aspect); return t < 6.6 ? shot(V(-7 + 0.3 * t, 3.4, 5.5), V(-20, -13, -90), 48, game.camera.aspect) : shot(V(2 - 1.2 * k, 2.9, 7.2), V(-6 + 4 * k, 24, -120), 46, game.camera.aspect); },
     draw(dt, b) { talk?.draw?.(dt, b); }, body: (dt) => talk?.body?.(dt) ?? null,
     tick(dt) {
       if (!talk && t < 0 && (out || flat(hero.pos, BEFORE) < GOES.near)) talk = game.talk('roof');

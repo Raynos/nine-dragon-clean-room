@@ -1,0 +1,40 @@
+// Both Hands in the city, as far as numbers can say: its steps are done in their order and it stops before the last clash, its places are where they should be, and nobody is lost who leaps
+// off the stair or the roof. How it plays is for the walk by keys (tools/walks/both-hands.mjs); the beats themselves are in m20-beats.test.ts.
+import { expect, it } from 'vitest';
+import { INSIDE } from '../../pages/one/missions';
+import type { Playing } from '../../pages/one/types';
+import { ROAD } from '../../src/districts/engine-row-last/where';
+import { TOP as HIGHEST } from '../../src/districts/new-tower/plan';
+import { M20 } from '../../src/one/m20/beats';
+import { STAIR } from '../../src/one/m20/stairs';
+import { LANE, LAST_MARKS, STAIRS, SUN, TOP, TOWERS } from '../../src/one/m20/where';
+import { parts, story } from '../../src/one/stories/city/both-hands';
+import { ROOF } from '../../src/one/roof/roof';
+import { CARDS } from '../../src/zone/city/district';
+import { Beats } from '../../src/zone/stories/beats';
+import type { Tools } from '../../src/zone/stories/story';
+import { ticks } from '../../src/zone/stories/ticks';
+import { City, Visit } from '../../src/zone/visit';
+
+const ID = 'm20', tools = (visit: Visit): Tools => ({ o: { visit, game: {} }, scene() {} }) as unknown as Tools, box = (id: string) => CARDS.find((c) => c.id === id)!.box;
+const begun = (): Visit => { const visit = new Visit(new City(null), null), { quests } = visit; for (let i = 1; i < 20; i++) quests.save.over.push({ id: `m${i}`, how: 'done' }); expect(quests.start(ID)).toBe(true); return visit; };
+
+it('played from its first beat to its last it stands before the choice, and is not over', () => {
+  const visit = begun(), { quests } = visit, done: string[] = [], all = parts(tools(visit), {} as never); expect(all.map((p) => p.id)).toEqual(M20.map((b) => b.id));
+  const b = new Beats(all.map((p) => ({ ...p, start: () => ({ tick: () => 'done', stop() {} }) as unknown as Playing })), { done: (s) => { expect(quests.step(ID)!.id).toBe(s); ticks(visit, ID, s); done.push(s); } });
+  let is = 'on'; for (let i = 0; i < 99 && is === 'on'; i++) is = b.playing.tick(1 / 60); expect(is).toBe('done'); expect(done).toEqual(['street', 'tower', 'lamp', 'paper', 'duel']); expect(quests.step(ID)!.id).toBe('zhen'); expect(quests.done(ID)).toBe(false);
+});
+it('brings nothing for the steps that are not decided', () => { for (const s of ['zhen', 'lever', 'lever-shared', 'home']) { expect(Object.keys(story.acts!)).not.toContain(s); expect(M20.map((b) => (b as { step?: string }).step)).not.toContain(s); } });
+it('begins on the real last street, its twelve doors facing each other from the south to the screen in the north', () => {
+  const { min, max } = box('engine-row-last'), zs = LANE.doors.map(([w, e]) => { expect(w.x).toBeLessThan(e.x); for (const p of [w, e]) { expect(p.x).toBeGreaterThan(min.x); expect(p.x).toBeLessThan(max.x); expect(p.z).toBeGreaterThan(min.z); expect(p.z).toBeLessThan(max.z); } return w.z; });
+  expect(zs).toHaveLength(6); expect(zs).toEqual([...zs].sort((a, b) => b - a)); expect(LANE.end.z).toBeLessThan(zs.at(-1)!); expect(LAST_MARKS.start!.at.z).toBeGreaterThan(zs[0]!); expect(ROAD).toBeGreaterThan(min.y);
+});
+it('puts the stair and the roof into free air, and out of each other', () => {
+  const foot = STAIRS.to(0, 0, STAIR.foot.z0), top = STAIRS.to(0, STAIR.top.y, STAIR.top.z1), corners = [-1, 1].flatMap((x) => [-1, 1].map((z) => TOP.to(x * ROOF.hx, 0, z * ROOF.hz))); expect(TOP.at.y - HIGHEST).toBeGreaterThan(0); expect(TOP.at.y - HIGHEST).toBeLessThan(0.2);
+  for (const { id, box: { min, max } } of CARDS) for (const p of [foot, top, ...corners]) expect(p.x > min.x && p.x < max.x && p.y > min.y && p.y < max.y && p.z > min.z && p.z < max.z, id).toBe(false); for (const p of corners) expect(p.x).toBeGreaterThan(foot.x + 6);
+});
+it('looks from the roof at the real four towers and at the hole of the steel door, both below it and over its wall', () => {
+  const { min, max } = box('four-towers'); expect(TOWERS.x > min.x && TOWERS.x < max.x && TOWERS.z > min.z && TOWERS.z < max.z).toBe(true); const d = box('steel-door'); expect(Math.hypot(SUN.x - d.max.x, SUN.z - (d.min.z + d.max.z) / 2)).toBeLessThan(2);
+  for (const p of [TOWERS, SUN]) { const q = TOP.from(p); expect(q.y).toBeLessThan(0); expect(q.z).toBeLessThan(-ROOF.hz); }
+});
+it('is shut', () => { expect(story.untried).toBe(true); expect(INSIDE).not.toContain(ID); });

@@ -6,6 +6,7 @@ import type { Vec } from '../../core/hook';
 import { STAGES, zhenBoth, type BothEvent, type BothHands, type StageId } from '../../duel/both';
 import type { Foe } from '../../foes/foe';
 import { Moves } from '../../moves/moves';
+import { Doorway } from '../m3/where';
 import { roofOf } from '../roof/roof';
 import { Twin } from './twin';
 
@@ -16,11 +17,12 @@ const HERE: Readonly<Record<StageId, { she: Vec; he: Vec }>> = { gap: { she: { x
 const stood = new WeakMap<Game, { at: Vec; facing: number }>();
 /** they look at each other after the last cut of a stage (s): after the first she asks him something */
 const ENDS: Readonly<Record<StageId, number>> = { gap: 5, pairs: 1.4, runs: 3.2, hers: 1.2 };
-const stage = (id: StageId): Beat => ({ game, fresh, tries }) => {
+/** `door`: where the roof is (its own metres); the fight is in the city's */
+export const stageAt = (id: StageId, door: Doorway): Beat => ({ game, fresh, tries }) => {
   const { fight, hero } = game, from = id === 'gap' || fresh || tries ? null : stood.get(game) ?? null, { she, he } = HERE[id]; game.light.reset(); roofOf(game).lever(0); if (!from) game.put({ at: { ...he, y: 0.02 }, facing: -Math.PI / 2 });
-  const was = fight.moves; fight.moves = new Moves(fight, { does: (x) => KNOWS.includes(x) }); let twin: Twin | null = null, over = 0, landed = false, asked = false; const start = from ?? { at: she, facing: Math.PI / 2 };
-  const hears = (e: BothEvent): void => { twin?.hears(e); if (e.type === 'lands' && !landed) { landed = true; game.cue('first-left-cut-lands'); } else if (e.type === 'stopped') game.sound('parry', foe.chest); else if (e.type === 'cut') game.sound('jian_hit', foe.chest); };
-  const foe: Foe = fight.spawn('cleaver_boy', fight.fighter.level, { ...start.at }, { own: zhenBoth(id, hears), facing: start.facing, nav: game.ways as never, committed: true }), her = foe.mind as unknown as BothHands; foe.hp = foe.maxHp * STAGES[id].from; foe.wake(); twin = new Twin(game, foe); const t = twin; game.wears(foe, { group: new THREE.Group(), draw: (dt, him) => { t.draw(dt, him); } });
+  const was = fight.moves; fight.moves = new Moves(fight, { does: (x) => KNOWS.includes(x) }); let twin: Twin | null = null, over = 0, landed = false, asked = false; const start = from ?? { at: door.to(she.x, she.y, she.z), facing: Math.PI / 2 + door.out }, inner = (p: Vec): Vec => door.from(p);
+  const hears = (e: BothEvent): void => { twin?.hears(e); if (e.type === 'lands' && !landed) { landed = true; game.cue('first-left-cut-lands'); } else if (e.type === 'stopped') game.sound('parry', inner(foe.chest)); else if (e.type === 'cut') game.sound('jian_hit', inner(foe.chest)); };
+  const foe: Foe = fight.spawn('cleaver_boy', fight.fighter.level, { ...start.at }, { own: zhenBoth(id, hears), facing: start.facing, nav: game.ways as never, committed: true }), her = foe.mind as unknown as BothHands; foe.hp = foe.maxHp * STAGES[id].from; foe.wake(); twin = new Twin(game, foe, door); const t = twin; game.wears(foe, { group: new THREE.Group(), draw: (dt, him) => { t.draw(dt, inner(him)); } });
   const playing: Playing & { her: BothHands; foe: Foe } = {
     her, foe, duel: true, get hands() { return over > 0 ? 'walk' as const : 'all' as const; }, skip() { /* there is nothing to skip in it */ },
     tick(dt) {
@@ -30,4 +32,4 @@ const stage = (id: StageId): Beat => ({ game, fresh, tries }) => {
   };
   return playing;
 };
-export const gap = stage('gap'), pairs = stage('pairs'), runs = stage('runs'), hers = stage('hers');
+const HOME = new Doorway(); export const gap = stageAt('gap', HOME), pairs = stageAt('pairs', HOME), runs = stageAt('runs', HOME), hers = stageAt('hers', HOME);

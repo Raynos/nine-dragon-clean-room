@@ -25,9 +25,11 @@ const STONE: Paint = { scan: 'concrete-plain', tint: [0.46, 0.45, 0.43], wet: 0.
 export const WEATHER = { clock: 23.9, rain: 0.45, open: 0.1, faces: 0.8 } as const;
 const made: { hill: Hill | null } = { hill: null };
 export const hillOf = (): Hill => made.hill!;
+/** what the beats of the stair mean by it: in the city that is the city (city.ts) */ export const setsHill = (h: Hill): void => { made.hill = h; };
 
-export const stairs: BuildPlace = () => {
-  const s = new Set4(), { foot, first, landing, second, top } = STAIR, T = 0.3, high = 3.3;
+/** the stair itself, drawn and solid, with nothing round it */
+export function flights(s: Set4): void {
+  const { foot, first, landing, second, top } = STAIR, T = 0.3, high = 3.3;
   // ---- the floors; under each its own thickness, so that one sees it from the flight below
   for (const [l, w] of [[foot, WIDE.window], [first, WIDE.window], [landing, WIDE.landing], [second, WIDE.window], [top, WIDE.landing]] as const) s.floor(-w, w, l.y, l.z1, l.z0, STONE, 0.4, { wet: l === landing });
   // ---- the flights: a wall on the tower's side, a wall with a hand rail on the other, a sloped roof of steps over them
@@ -42,10 +44,14 @@ export const stairs: BuildPlace = () => {
     for (const z of [l.z0, l.z1]) for (const e of [-1, 1]) s.box(Math.min(e * WIDE.flight, e * (w + T)), Math.max(e * WIDE.flight, e * (w + T)), l.y - 1, l.y + 3.6, z - 0.15, z + 0.15, WALL); for (const z of [l.z0 - 2.6, l.z1 + 2.6]) s.lamp([-w + 0.16, l.y + 2.7, z], WARM, 26, 10); }
   // ---- the door to the roof, and what he comes in by
   const end = top.z1; s.box(-WIDE.flight, -0.75, top.y, top.y + 3.6, end - 0.15, end + 0.15, WALL); s.box(0.75, WIDE.flight, top.y, top.y + 3.6, end - 0.15, end + 0.15, WALL); s.box(-0.75, 0.75, top.y + 2.3, top.y + 3.6, end - 0.15, end + 0.15, WALL); s.box(-0.75, 0.75, top.y, top.y + 2.3, end - 0.1, end + 0.02, RAIL, { bevel: 0.02 });
-  const hill = (made.hill = hillside(V(0, 0, STAIR.landing.z0 + 4))), mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y + 0.02, z), facing });
+}
+const mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y + 0.02, z), facing });
+export const STAIR_MARKS: Readonly<Record<string, Mark>> = ((): Record<string, Mark> => { const { foot, first, landing, second, top } = STAIR; return { start: mark(0, foot.y, foot.z0 - 1.2), window: mark(looks(first).x, first.y, looks(first).z, Math.PI / 2), landing: mark(0, landing.y, landing.z0 - 1), 'landing-end': mark(0, landing.y, landing.z1 + 1), window2: mark(looks(second).x, second.y, looks(second).z, Math.PI / 2), top: mark(0, top.y, top.z0 - 1), door: mark(0, top.y, top.z1 + 1) }; })();
+export const stairs: BuildPlace = () => {
+  const s = new Set4(), { foot, landing, top } = STAIR; flights(s); const hill = (made.hill = hillside(V(0, 0, STAIR.landing.z0 + 4)));
   return {
     look: { shapes: { all: s.shape } }, ground: { solids: s.solids }, solids: s.light, lamps: s.shape.lamps, wet: landing.y + WATER, things: hill.things, lights: WEATHER, gone: -9,
-    marks: { start: mark(0, foot.y, foot.z0 - 1.2), window: mark(looks(first).x, first.y, looks(first).z, Math.PI / 2), landing: mark(0, landing.y, landing.z0 - 1), 'landing-end': mark(0, landing.y, landing.z1 + 1), window2: mark(looks(second).x, second.y, looks(second).z, Math.PI / 2), top: mark(0, top.y, top.z0 - 1), door: mark(0, top.y, top.z1 + 1) },
+    marks: { ...STAIR_MARKS },
     box: { min: V(-6, -1, top.z1), max: V(6, top.y + 2, foot.z0) },
   };
 };
