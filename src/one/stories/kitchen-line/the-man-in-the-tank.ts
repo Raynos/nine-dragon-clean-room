@@ -1,6 +1,7 @@
 // The Man in the Tank, its first part. A stair's water tastes of boots. In the round iron tank on the roof over the gate floats a clerk of the company,
 // a page of sums in his shoe, and three guards drop into the water for the same page. In it nobody is quick, and its waves tell who moves. Then the stair
-// stands on the roof with a blanket. Then, up a stair in the cooks' row, who had washing line to spare (tank/flat.ts); and it rests until mission 13.
+// stands on the roof with a blanket. Then, up a stair in the cooks' row, who had washing line to spare (tank/flat.ts); and it rests until mission 13. Then the station's register
+// says where Kam's family is (../city/kams-register.ts), and here on the stair he says who it was, or tells Kam.
 import * as THREE from 'three/webgpu';
 import type { Extra } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
@@ -17,6 +18,7 @@ import { BARE, cloth, dyed, INOX, plain, PLANK, STEEL, turned, worn } from '../.
 import { floorRound } from '../../../zone/floor';
 import { Band } from '../../../zone/stories/band';
 import { stool } from '../../../zone/stories/things';
+import type { Offer } from '../../../zone/open';
 import type { Act, Role, Story, Tools } from '../../../zone/stories/story';
 import type { Corner } from '../../../zone/stories/way';
 import { BEFORE, Flat } from './tank/flat';
@@ -144,14 +146,50 @@ function page(t: Tools): Act {
     end: () => band.end(),
   };
 }
+/** her kettle on its stool, beside her */
+const sits = (it: Things): void => { const s = side(-0.62, 0.05), k = side(-0.62, 0.05, 0.42); it.stool.position.set(s.x, s.y, s.z); it.kettle.position.set(k.x, k.y, k.z); it.kettle.rotation.y = 0.6; };
 /** the two of them come up on to the roof */
 function ups({ cast }: Tools): void { for (const [i, who] of (['kettle-woman', 'kam'] as const).entries()) { const s = cast.put(who, { x: FROM[i].x, z: FROM[i].z, y: C.y, facing: PI }); s.bears = i ? 'before' : 'folded'; s.goes(TO[i].x, TO[i].z, Math.atan2(BLANKET.x - TO[i].x, BLANKET.z - TO[i].z), 1.4); } }
 
+// ---------------------------------------------------------------- weeks later, on the stair
+/** where he comes from with his buckets, and where the woman with the kettle goes in */ const FAR = side(9, 2.1), INDOORS = side(-8, 1.9), PACES = 1.25;
+/** a bucket on either side of him, in his hands; or put down beside his place */
+function bears(t: Tools, held: boolean): void {
+  const { pos, facing } = t.cast.get('kam'); for (const [i, b] of things.get(t)!.buckets.entries()) { const e = i ? 1 : -1, p = held ? { x: pos.x + Math.cos(facing) * e * 0.34, y: pos.y + 0.2, z: pos.z - Math.sin(facing) * e * 0.34 } : side(1.95 + i * 0.36, 0.3); b.visible = true; b.rotation.x = 0; b.position.set(p.x, p.y, p.z); }
+}
+const comes = (t: Tools): void => { const k = t.cast.put('kam', { x: FAR.x, y: KETTLE.y, z: FAR.z, facing: PI / 2 }); k.bears = null; k.looks = null; k.goes(KAM.x, KAM.z, STREET.facing, PACES); };
+/** he has said nothing to her: she has gone in, there was a bolt, and he waits for Kam */
+function kept(t: Tools): Act {
+  const { o } = t, k = (): ReturnType<Tools['cast']['get']> => t.cast.get('kam'); let set = false; comes(t); o.game.sound('door', KETTLE);
+  const word: Offer = { id: `${ID} kept`, at: KAM, reach: 2.4, word: 'Talk', press: () => { t.talks(`${ID}/kept`, () => t.done()); } };
+  return { tick() { if (!set && !k().walking) { set = true; k().bears = 'before'; k().looks = () => (t.cast.far('kam') < 7 ? o.game.hero.pos : null); o.game.sound('table_tap', KAM); } }, offers: () => (set ? [word] : []), to: () => KAM, draw: () => bears(t, !set) };
+}
+/** It is over. Told: Kam comes up, and she has shut her door. Not told: he goes off to find them. And whoever comes by another time hears what has become of it */
+function after(t: Tools, fresh: boolean): Act {
+  const { o, cast } = t, told = o.visit.quests.chose(ID, 'stair') === 'told', kam = (): ReturnType<Tools['cast']['get']> => cast.get('kam'), she = (): ReturnType<Tools['cast']['get']> => cast.get('kettle-woman'); let part = 0, time = 0;
+  if (!fresh) return { offers: () => [], tick() { if (part || !o.calm || cast.far(told ? 'kettle-woman' : 'kam') > 5) return; part = 1; t.scene('week-later'); t.cue('passing-by'); } };
+  const goes = (): void => { kam().bears = null; kam().looks = null; kam().goes(FAR.x, FAR.z, -PI / 2, PACES); part = 9; };
+  if (told) { comes(t); she().looks = () => kam().pos; }
+  return {
+    offers: () => [], draw: () => { if (told) bears(t, part < 3); },
+    tick(dt) {
+      time += dt; if (!told) { if (!part && time > 1.2) goes(); }
+      // (she sees him come, and goes in)
+      else if (part === 0 && cast.far('kam') < 90 && Math.hypot(kam().pos.x - KAM.x, kam().pos.z - KAM.z) < 4.6) { part = 1; she().looks = null; she().bears = null; she().goes(INDOORS.x, INDOORS.z, 0, 1.7); }
+      else if (part === 1 && !kam().walking && !she().walking) { part = 2; time = 0; cast.hide('kettle-woman'); o.game.sound('door', INDOORS); t.scene('told'); }
+      else if (part === 2 && time > 1.3) { part = 3; time = 0; t.cue('her-shut-door'); o.game.sound('table_tap', KAM); kam().bears = 'before'; }
+      else if (part === 3 && time > 3 && t.quiet) goes();
+      if (part === 9 && !kam().walking) { part = 10; cast.hide('kam'); }
+    },
+    end: () => t.scene(null),
+  };
+}
+
 export const story: Story = {
-  quest: ID, giver: 'kettle-woman', roles: ROLES,
+  quest: ID, giver: 'kettle-woman', tells: (step) => step !== 'register', roles: ROLES,
   places: { 'roof-tank-stair': KETTLE, 'roof-tank': on(0, R + 0.5), 'washing-line': BEFORE },
-  stands: { [`${ID}/kettle`]: { at: side(0.55, 1.6), facing: STREET.facing + PI - 0.3 } },
-  follows: ['page'], acts: { tank, page, line: (t) => things.get(t)!.flat.search(), kam: (t) => things.get(t)!.flat.comes() }, ways: { tank: UP, page: UP, line: IN, kam: IN },
+  stands: { [`${ID}/kettle`]: { at: side(0.55, 1.6), facing: STREET.facing + PI - 0.3 }, [`${ID}/landing`]: { at: side(0.55, 1.6), facing: STREET.facing + PI - 0.3 }, [`${ID}/kept`]: { at: side(1.05, 1.7), facing: STREET.facing + PI + 0.25 } },
+  follows: ['page'], acts: { tank, page, line: (t) => things.get(t)!.flat.search(), kam: (t) => things.get(t)!.flat.comes(), kept }, after, ways: { tank: UP, page: UP, line: IN, kam: IN },
   beside: (t) => things.get(t)?.flat.beside(t.o.visit.quests.step(ID)?.id ?? null) ?? [],
   begin(t) {
     const { props } = t, pond = new Pond(), rack = new THREE.Group(); rack.position.set(C.x, C.y, C.z); rack.rotation.y = -PI / 2; props.group.add(pond.mesh, rack);
@@ -164,8 +202,15 @@ export const story: Story = {
     it.drum.visible = it.pond.mesh.visible = true; it.off = step === 'page' || found || quests.done(ID) ? 1 : 0; for (const g of it.lids) g.visible = true; lids(it); veils(t); it.shoe.visible = step === 'page'; it.blanket.visible = it.line.visible = up;
     if (there && !found) cast.put('clerk', { x: C.x, y: C.y, z: C.z, facing: 0 }).looks = () => null; else cast.hide('clerk');
     // (a moment after it they still stand up there; whoever comes back later meets her in the street, and Kam with his buckets)
-    if (up) return; const mine = there && !(step && quests.on(ID) && found), away = step === 'line' || step === 'kam'; it.kettle.visible = it.stool.visible = there; for (const b of it.buckets) b.visible = there && !away; if (!there) return cast.hide('kettle-woman', 'kam');
-    const { facing } = STREET; cast.put('kettle-woman', { ...KETTLE, facing }).bears = 'folded'; if (away) cast.hide('kam'); else { const k = cast.put('kam', { ...KAM, facing: facing - (mine ? 0.35 : 0) }); k.bears = 'before'; k.looks = () => (t.cast.far('kam') < 7 ? t.o.game.hero.pos : null); } const s = side(-0.62, 0.05), k = side(-0.62, 0.05, 0.42); it.stool.position.set(s.x, s.y, s.z); it.kettle.position.set(k.x, k.y, k.z); it.kettle.rotation.y = 0.6;
+    if (up) return; const told = quests.chose(ID, 'stair');
+    // (weeks later: she alone; then he alone, with what he carries; and when all is over, she beside his washed buckets, or he with them as ever)
+    if (told || (step === 'stair' && quests.ready(quests.step(ID)!))) {
+      const over = quests.done(ID), hers = step === 'stair' || (over && told === 'told'), his = over && told === 'kept', { facing } = STREET; it.kettle.visible = it.stool.visible = hers; if (hers) { cast.put('kettle-woman', { ...KETTLE, facing }).bears = 'folded'; sits(it); } else cast.hide('kettle-woman');
+      if (his) { const k = cast.put('kam', { ...KAM, facing }); k.bears = 'before'; k.looks = () => (cast.far('kam') < 7 ? o.game.hero.pos : null); } else cast.hide('kam');
+      for (const [i, b] of it.buckets.entries()) { const p = side(1.95 + i * 0.36, 0.3, hers && over ? 0.27 : 0); b.visible = over; b.position.set(p.x, p.y, p.z); b.rotation.x = hers && over ? PI : 0; } return;
+    }
+    const mine = there && !(step && quests.on(ID) && found), away = step === 'line' || step === 'kam'; it.kettle.visible = it.stool.visible = there; for (const b of it.buckets) b.visible = there && !away; if (!there) return cast.hide('kettle-woman', 'kam');
+    const { facing } = STREET; cast.put('kettle-woman', { ...KETTLE, facing }).bears = 'folded'; if (away) cast.hide('kam'); else { const k = cast.put('kam', { ...KAM, facing: facing - (mine ? 0.35 : 0) }); k.bears = 'before'; k.looks = () => (t.cast.far('kam') < 7 ? t.o.game.hero.pos : null); } sits(it);
     for (const [i, b] of it.buckets.entries()) { const p = side(1.95 + i * 0.36, 0.3); b.position.set(p.x, p.y, p.z); }
   },
   end(t) { const it = things.get(t); if (!it) return; it.pond.stop(); it.flat.stop(); t.o.game.extras.delete(it.rooms); (t.o.game.hero as { wade?: number }).wade = 1; if (it.solid) { t.o.fight.phys.world.removeRigidBody(it.solid); it.solid = null; } if (it.veil) { t.o.fight.phys.world.removeRigidBody(it.veil); it.veil = null; } },

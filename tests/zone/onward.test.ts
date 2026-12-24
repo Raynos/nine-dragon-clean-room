@@ -20,7 +20,7 @@ it('leads him on also when the next mission is on in his save already, but shut:
   const c = city(INSIDE), { before } = ALL[0]!; if (!before) return; c.visit.quests.save.on[before] = 'first'; expect(c.now()).toEqual([]); c.visit.quests.elsewhere = (id) => id === before; expect(c.now()[0]!.name).toBe(ALL[0]!.name);
 });
 it('sends nobody to a story that is too late to begin', () => {
-  const late = ALL.find((g) => g.job && story().get(g.job)!.until && story().get(g.job)!.until !== 'never'); if (!late) return; const c = city(INSIDE); if (c.visit.quests.late(late.job!)) expect(c.now()[0]!.name).not.toBe(late.name);
+  const late = ALL.find((g) => g.after === INSIDE.at(-1) && g.job); if (!late) return; const c = city(INSIDE); expect(c.now()[0]!.name).toBe(late.name); c.visit.quests.save.over.push({ id: late.job!, how: 'late' }); expect(c.now()[0]!.name).not.toBe(late.name); expect(c.now()).toHaveLength(1);
 });
 it('knows only quests, open districts and spots that there are, and follows the last mission that is in the city', () => {
   const ids = story().quests.map((q) => q.id); for (const g of ALL) { expect(ids).toContain(g.after); if (g.before) expect(ids).toContain(g.before); const card = CARDS.find((c) => c.id === g.to)!; expect(card.open).toBe(true); expect(card.spots?.[g.spot]).toBeTruthy(); }

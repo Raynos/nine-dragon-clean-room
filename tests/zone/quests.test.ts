@@ -157,13 +157,14 @@ describe('a story whose mission is not played in the city yet', () => {
     s.level = 1; s.tick(); expect(sides.filter((q) => s.quests.open(q)).map((q) => q.id)).toEqual([]); expect(Object.keys(s.quests.save.on)).toEqual(['m1']);
     s.level = 3; s.tick(); expect(s.quests.offers().map((q) => q.id)).toContain('the-man-in-the-tank');
   });
+  /** (every part has been built, or soon will be: here that one isn't yet) */ const unbuilt = (q: Quest, id: string): void => { Object.assign(q.steps.find((x) => x.id === id)!, { unbuilt: true }); };
   it('goes on with a part that waited for such a mission at its level, and rests before one that nobody has built, however far he is', () => {
-    const s = new Stage(story()), { quests } = s, ID = 'the-man-in-the-tank'; quests.elsewhere = (id) => /^m\d+$/.test(id); quests.whole = false; s.level = 3; s.tick(); expect(quests.start(ID)).toBe(true);
+    const s = new Stage(story()), { quests } = s, ID = 'the-man-in-the-tank'; unbuilt(quests.book.get(ID)!, 'register'); quests.elsewhere = (id) => /^m\d+$/.test(id); quests.whole = false; s.level = 3; s.tick(); expect(quests.start(ID)).toBe(true);
     const plays = (): string[] => { const out: string[] = []; for (let l = quests.live().find((x) => x.quest.id === ID); l && out.length < 9; l = quests.live().find((x) => x.quest.id === ID)) { out.push(l.step.id); s.act(l.quest, l.step.goal, l.step.id); } return out; };
     expect(plays()).toEqual(['kettle', 'tank', 'page']); expect(quests.step(ID)?.id).toBe('line'); s.level = 7; s.tick(); expect(plays()).toEqual(['line', 'kam']); s.level = 20; s.tick(); expect(plays()).toEqual([]); expect(quests.step(ID)?.id).toBe('register');
   });
   it('is not taken from him as too late while it rests before a part that nobody has built', () => {
-    const s = new Stage(story()), { quests } = s, ID = 'the-wall'; quests.whole = false; quests.save.over.push({ id: 'm7', how: 'done' }); s.level = 9; s.tick(); expect(quests.start(ID)).toBe(true); quests.save.on[ID] = 'ming';
+    const s = new Stage(story()), { quests } = s, ID = 'the-wall'; unbuilt(quests.book.get(ID)!, 'ming'); quests.whole = false; quests.save.over.push({ id: 'm7', how: 'done' }); s.level = 9; s.tick(); expect(quests.start(ID)).toBe(true); quests.save.on[ID] = 'ming';
     quests.save.over.push({ id: 'm9', how: 'done' }); s.at = 'nowhere'; s.tick(); expect(quests.late(ID)).toBe(false); expect(quests.live().map((l) => l.quest.id)).not.toContain(ID); quests.whole = true; s.tick(); expect(quests.late(ID)).toBe(true);
   });
   it('waits for the mission itself once that is played in the city', () => {
