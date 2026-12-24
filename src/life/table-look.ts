@@ -9,7 +9,9 @@ import type { BaseId } from '../game/items';
 import type { GangRole } from '../hero/gang';
 import type { Outfit, RGB } from '../hero/garments';
 import { block } from '../kit/grey';
+import { Worn } from '../faces/worn';
 import { openGames, type GamesName } from '../look/catalogue/games';
+import { finer, good, RANK } from '../look/finer';
 import { Green } from '../look/green/green';
 import type { Lamp } from '../look/parts/shape';
 import { headed, Standing } from '../one/standing';
@@ -27,7 +29,7 @@ export interface Gambling { spot: TableAt; game: Kind; name: string; word: strin
 /** the lamp: its top, and how high it is itself */
 const LAMP = 2.42, SHADE = 0.6, FAR = 0.86;
 /** m from him to the table: from further off its people sit still, and nobody reckons them. `HEADS`: s they go on after their heads have come, for a head is on only when it has been drawn */
-const ASLEEP = 32, HEADS = 8;
+const ASLEEP = 32, HEADS = 8, /** and from here on they put their finished heads on: 5 pixels high, so nobody sees it happen */ HEADED = 45;
 /** from its own directions to the place's */
 export const placed = (t: TableAt, x: number, y: number, z: number): Vec => ({ x: t.at.x + x * Math.cos(t.turn) + z * Math.sin(t.turn), y: t.at.y + y, z: t.at.z - x * Math.sin(t.turn) + z * Math.cos(t.turn) });
 /** his stool */
@@ -62,7 +64,7 @@ const LIE = [[-0.045, -0.03, 0.4], [0.05, -0.02, -0.7], [0.0, 0.055, 1.3]] as co
 const HEAP = 84, COUNT = 3.2;
 export class TableLook implements Extra {
   readonly group = new THREE.Group(); private readonly folk: Standing[] = []; private readonly dice: THREE.InstancedMesh; private readonly cup = new THREE.Group(); private readonly stakes: THREE.Object3D[] = [];
-  /** 0: the cup stands over the dice; 1: it is off, beside them */ lifted = 1; /** 0 to 1, how hard it is shaken */ shaken = 0; private t = 0; private raised = 1; /** s until its people may sleep */ private wakes = Infinity;
+  /** 0: the cup stands over the dice; 1: it is off, beside them */ lifted = 1; /** 0 to 1, how hard it is shaken */ shaken = 0; private t = 0; private raised = 1; /** s until its people may sleep */ private wakes = HEADS; private heads: Promise<void> | null = null; private over = false;
   /** he sits there: the others look at the cup, and at him between rounds */ played = false;
   /** at cards: where the dealer's right hand is, in the table's own directions; null: on the cloth before him */ hand: Vec | null = null;
   private readonly beads: THREE.InstancedMesh; private heap = 0; private drawn = 0;
@@ -87,10 +89,10 @@ export class TableLook implements Extra {
     const lid = one((add) => add('dice-lid', 0, 0, 0)); lid.scale.setScalar(CUP); look.cup.add(lid);
     for (const name of ['coins-few', 'coins-pile', 'coins-heap'] as const) { const m = one((add) => add(name, 0, 0, 0)); m.position.set(0.36, TOP, 0.12); m.visible = false; look.stakes.push(m); look.group.add(m); }
     game.scene.add(look.group);
-    const faces: Promise<void>[] = []; for (const [i, f] of FOLK.entries()) {
-      const parts = heads[i], s = new Standing(game.scene, f.role, { ...placed(spot, f.x, 0, f.z), facing: f.facing + spot.turn }, parts ? { parts } : {}); s.st.mode = 'sit'; s.st.seat = STOOL; look.folk.push(s); faces.push(headed(s.body, f.head, false, false));
+    for (const [i, f] of FOLK.entries()) {
+      const parts = heads[i], s = new Standing(game.scene, f.role, { ...placed(spot, f.x, 0, f.z), facing: f.facing + spot.turn }, parts ? { parts } : {}); s.st.mode = 'sit'; s.st.seat = STOOL; look.folk.push(s);
     }
-    void Promise.all(faces).then(() => { look.wakes = HEADS; });
+    /* (he starts 62 m off, and their heads were 1.9 MB before his first picture) */ if (look.off < HEADED) void look.wears(); else finer(RANK.near, () => Promise.all(FOLK.map((f) => Worn.files(f.head))), () => Promise.resolve());
     look.folk[0]!.looks = () => (look.played && look.raised > 0.7 ? game.hero.pos : look.low()); look.folk[1]!.looks = () => look.low(); look.folk[2]!.looks = () => (look.played && look.raised > 0.7 ? { ...game.hero.pos, y: spot.at.y - 0.4 } : look.low());
     game.extras.add(look); return look;
   }
@@ -117,10 +119,15 @@ export class TableLook implements Extra {
   /** his coins on the table, a larger heap for a larger stake; 0: none */
   stake(coins: number): void { const n = coins <= 0 ? -1 : coins < 20 ? 0 : coins < 60 ? 1 : 2; this.stakes.forEach((m, i) => { m.visible = i === n; }); }
   tick(dt: number): void { this.t += dt; for (const s of this.folk) s.tick(dt); }
+  /** m from him to it */ private get off(): number { const { pos } = this.game.hero, { at } = this.spot; return Math.hypot(pos.x - at.x, pos.y - at.y, pos.z - at.z); }
   /** nobody plays here, and he is too far off to see whether they move */
-  private get asleep(): boolean { const { pos } = this.game.hero, { at } = this.spot; return !this.played && this.wakes <= 0 && Math.hypot(pos.x - at.x, pos.y - at.y, pos.z - at.z) > ASLEEP; }
+  private get asleep(): boolean { return !this.played && this.wakes <= 0 && this.off > ASLEEP; }
+  /** their finished heads, once: one after the other as he comes, or at once when he is there. Until then each has the one of their own body */
+  private wears(): Promise<void> {
+    return (this.heads ??= (async () => { const all: Promise<void>[] = []; this.wakes = Infinity; for (const [i, s] of this.folk.entries()) { if (this.over) return; const on = headed(s.body, FOLK[i]!.head, false, false); all.push(on); if (this.off > ASLEEP) { await on; await good(); } } await Promise.all(all); this.wakes = HEADS; })());
+  }
   draw(dt: number): void {
-    if (this.asleep) return; this.wakes -= dt;
+    if (!this.heads && this.off < HEADED) void this.wears(); if (this.asleep) return; this.wakes -= dt;
     this.raised += Math.sign(this.lifted - this.raised) * Math.min(Math.abs(this.lifted - this.raised), dt * 2.6); const k = this.raised, e = k * k * (3 - 2 * k), up = Math.sin(Math.PI * e) * 0.16, j = this.shaken;
     // (off the dice it stands beside the tray, on the dealer's side)
     if (this.kind === 'beads') this.lay();
@@ -129,5 +136,5 @@ export class TableLook implements Extra {
       dealer.st.contact = on ? { weight: 1, right: { ...h, palm: { fingers: [c, -0.25, -w], back: [0, 1, 0] }, curl: 0.55 } } : undefined; }
     for (const s of this.folk) { s.idle = this.played ? null : this.game.camera; s.draw(dt); }
   }
-  stop(): void { for (const s of this.folk) s.stop(); this.group.removeFromParent(); ends(this.group); this.game.extras.delete(this); }
+  stop(): void { this.over = true; for (const s of this.folk) s.stop(); this.group.removeFromParent(); ends(this.group); this.game.extras.delete(this); }
 }
