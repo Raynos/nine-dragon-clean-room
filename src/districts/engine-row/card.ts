@@ -13,6 +13,7 @@
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
 import { ROW } from '../last-stair/where';
+import { STANDS as SKY } from '../sky-cable/gap';
 import { BRAKE, ROAD, SHEDS, YARD } from './where';
 
 const RAD = Math.PI / 180, mark = (x: number, z: number, degrees: number, y: number = ROAD): Mark => ({ at: { x, y: y + .05, z }, facing: degrees * RAD });
@@ -32,8 +33,8 @@ export const card: Card = {
   covers: [{ min: { x: -250.4, y: 449, z: -164 }, max: { x: -217, y: 490, z: -127 } }, { min: { x: -250.4, y: 449, z: -127.1 }, max: { x: -223.2, y: 490, z: -123.9 } }, { min: { x: -250.4, y: 449, z: -132.4 }, max: { x: -223.2, y: 490, z: -120 } }, { min: { x: -250.4, y: 449, z: -124 }, max: { x: -217, y: 490, z: -84 } }, { min: { x: -250.4, y: 457, z: -229 }, max: { x: -217, y: 490, z: -164 } }, /* the two sheds in the north */ ...SHEDS.map((s) => ({ min: { x: s.x0 - 1, y: 448, z: s.z0 - 1 }, max: { x: s.x1 + 1, y: s.top + 2, z: s.z1 + 1 } }))],
   // what the city has painted on the roofs, sheds and tanks: nothing of ours stands in their place, and he would run into nothing. In the north all of it, and the block behind the end of the rock, where the water tower is
   unpainted: ([[-233.31, 458.65, -187.42], [-233.09, 461.84, -104.36], [-230.86, 458.56, -150.84], [-236.25, 459.81, -150.09], [-238.65, 458.44, -152.01], [-232.62, 458.31, -104.9], [-232.82, 458.5, -103.36]] as const).map(([x, y, z]) => ({ min: { x: x - .2, y: y - .2, z: z - .2 }, max: { x: x + .2, y: y + .2, z: z + .2 } })).concat(/* a hut in the yard, where the spare blade lies: hidden, its walls would still stand there */ { min: { x: -238.2, y: 451, z: -108.7 }, max: { x: -237.4, y: 452.9, z: -107.9 } }, { min: { x: -246, y: 449.6, z: -243.5 }, max: { x: -222, y: 466, z: -163.6 } }),
-  open: true, stops: { stop: 'Engine Row' },
+  open: true, stops: { stop: 'Engine Row', /* the upper end of ../sky-cable */ ...(SKY ? { lantern: 'Lantern Car' } : {}) },
   spots: {
-    rise: mark(-225.6, -146, 0), stop: mark(-224.6, -141, -90), row: mark(-225.6, -128.6, 0), brake: mark(BRAKE.x, BRAKE.z - .9, 0), yard: mark(-235.6, -118.4, 45), gust: mark(-226.9, -98, 180), south: mark(-228.2, -92.8, 180), meters: mark(-227, -167.6, -90), wheels: mark(-227.2, -182, 180), last: mark(-236.3, -211.7, 180), gate: mark(-239.6, -106.4, -90),
+    rise: mark(-225.6, -146, 0), stop: mark(-224.6, -141, -90), row: mark(-225.6, -128.6, 0), brake: mark(BRAKE.x, BRAKE.z - .9, 0), yard: mark(-235.6, -118.4, 45), gust: mark(-226.9, -98, 180), south: mark(-228.2, -92.8, 180), meters: mark(-227, -167.6, -90), wheels: mark(-227.2, -182, 180), last: mark(-236.3, -211.7, 180), gate: mark(-239.6, -106.4, -90), ...(SKY ? { lantern: mark(-226.62, -100.97, 76.3) } : {}),
   },
 };

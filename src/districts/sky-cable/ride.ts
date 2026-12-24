@@ -51,7 +51,7 @@ export function lift(): { movers: { shape: Shape; at(s: number, m: THREE.Matrix4
       const { phys } = game.fight, { cam, hero } = game, own = make(phys, hero.pos.x > 0 ? 1 : 0); ride = own; game.rides.rides.push(own);
       const shut: (ReturnType<Physics['addStatic']> | null)[] = GATES.map((_, i) => phys.addStatic(barred(i))), riders = new Riders(game, own); let went = false, mine = false, air: Bed | null = null;
       // (the lens goes through its low sides, so that he can look round as he likes)
-      const lens = (on: boolean): void => { if (on === mine) return; mine = on; cam.riding = on; };
+      const lens = (on: boolean): void => { if (on === mine) return; mine = on; cam.riding = cam.aloft = on; };
       return {
         tick(dt) {
           if (hero.grounded) calls(own, hero.pos); const goes = own.at === null; if (goes !== went) game.sound(goes ? 'lever' : 'gong', at()); went = goes; lens(own.aboard !== null); riders.tick(dt);

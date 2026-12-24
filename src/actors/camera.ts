@@ -59,6 +59,8 @@ export class SpringCamera {
   speedFov = 0;
   /** aboard a ride: its own rails and walls do not stop the lens (a closed car must be drawn cut away) */
   riding = false;
+  /** he looks out of a cabin high over the city: how far it is on foot says nothing there (src/mmo/hud/compass.ts) */
+  aloft = false;
   /** ... and where a rider who leaves the camera alone looks, from how high over where it is on foot (core/rides.ts) */
   outlook: { yaw: number; lift: number } | null = null;
   private lift = 0;
