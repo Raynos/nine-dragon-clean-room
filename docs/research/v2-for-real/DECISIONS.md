@@ -409,3 +409,7 @@ whole run comes after it is open. This replaces "one clean whole run first".
   and the winding stair ends at a gate in the tower's wall beside Riverside. Their rails are what one
   sees, with no unseen wall over them (`leaps` in the card): whoever leaps over one falls, as anywhere in
   the free city, and his umbrella is to open by itself. The walk tries both rails before they open.
+- **The Tea Terraces (24 December, D20):** Cloud Gardens' large street is no road along the edge but
+  four round terraces one under another, open to the west, so that the evening sun stands in all of
+  them. Its eight rooms are open niches one walks into, without a door or a key. The gate and the house
+  of the old city under them stay; nobody uses the plain slab at 395 m between.

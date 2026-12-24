@@ -7,6 +7,8 @@ import { LINE, RAILINGS, footSolids } from '../../src/districts/cloud-gardens/fo
 import { BACK, FRONT, MIDDLE, POOL, inCity, lastSolids } from '../../src/districts/cloud-gardens/last';
 import { steps, wades } from '../../src/districts/cloud-gardens/pool';
 import { zone } from '../../src/districts/cloud-gardens/zone';
+import { ground } from '../../src/districts/tea-terraces/shapes';
+import { STANDS } from '../../src/districts/tea-terraces/stands';
 import { GridNav } from '../../src/foes/nav';
 import { TOP, type XZ } from '../../src/districts/cloud-gardens/where';
 import { M } from '../../src/metrics';
@@ -28,7 +30,7 @@ const TRIES: readonly Try[] = [
   ...[-1, 1].flatMap((e) => Array.from({ length: 12 }, (_, i): Try => { const z = -12.3 + i * 1.5, end = (z < -6.2 ? FRONT : BACK)[e < 0 ? 'x0' : 'x1']; return { name: `${e < 0 ? 'north' : 'south'} end, z ${z.toFixed(1)}`, at: inCity(end - e * 2.4, z), y: MIDDLE.y, out: n(inCity(0, 0), inCity(e, 0)) }; })),
 ];
 const places: Place[] = [];
-beforeAll(async () => { for (const own of [false, true]) { const p = new Place(await Physics.create(), { solids: [...city, ...[...footSolids(), ...lastSolids()].filter((q) => own || !q.edge)], anchors: [], updrafts: [], labels: [], spawn: { x: 230, y: TOP, z: -120 } }); p.phys.step(); p.phys.refreshQueries(); places.push(p); } }, 60_000);
+beforeAll(async () => { for (const own of [false, true]) { const p = new Place(await Physics.create(), { solids: [...city, ...[...footSolids(), ...lastSolids(), /* (what begins behind its north end) */ ...(STANDS ? ground() : [])].filter((q) => own || !q.edge)], anchors: [], updrafts: [], labels: [], spawn: { x: 230, y: TOP, z: -120 } }); p.phys.step(); p.phys.refreshQueries(); places.push(p); } }, 60_000);
 /** the lowest he gets, running from there towards `out` and leaping once, or twice */
 function lowest(place: Place, { at: [x, z], y, out }: Try, twice: boolean): number {
   const h = new Climber(place, { x, y: y + .05, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(out[0], out[1]) + Math.PI, pitch: 0 }; let low = y;

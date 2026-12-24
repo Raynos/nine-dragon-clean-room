@@ -89,13 +89,13 @@ export function petals(g: Green, seed: number, { x0, x1, z0, z1 }: Rect, floor: 
   for (let i = 0; i < count; i++) { const x = between(r, x0, x1), z = between(r, z0, z1), [kind, tone] = PINKS[Math.floor(r() * 3)]!, m = between(r, .75, 1.1); g.leaf({ at: [x, floor(x, z) + .012, z], long: between(r, .035, .06), kind, near: 0, yaw: r() * 6.28, rise: between(r, .05, .5), droop: between(r, .2, .8), roll: between(r, -.4, .4), fold: .2, wide: 1.3, tint: [tone[0] * m, tone[1] * m, tone[2] * m], open: .9, sway: 0, beat: r() }); }
 }
 /** a hedge from one place to another, cut square with its edges a little rounded */
-export function hedge(g: Green, s: Shape, seed: number, from: XZ, to: XZ, y: number, half: number, high: number, /** its leaves' tone. In the open, under a bright sky, they need a darker one than between walls */ tint: RGB = [.7, .95, .5]): void {
+export function hedge(g: Green, s: Shape, seed: number, from: XZ, to: XZ, y: number, half: number, high: number, /** its leaves' tone. In the open, under a bright sky, they need a darker one than between walls */ tint: RGB = [.7, .95, .5], /** how many of its leaves: fewer are larger */ full = 1): void {
   const r = dice(seed * 59 + 5), dx = to[0] - from[0], dz = to[1] - from[1], long = Math.hypot(dx, dz), ux = dx / long, uz = dz / long, turn = Math.atan2(-uz, ux) * 180 / Math.PI;
   s.at([from[0], y, from[1]], turn, () => { s.box([.04, 0, -half + .06], [long - .04, high - .06, half - .06], HEART, { skip: 'y' }); });
-  const round = 2 * high + 2 * half, n = Math.round((long * round + 4 * half * high) * 125);
+  const round = 2 * high + 2 * half, n = Math.round((long * round + 4 * half * high) * 125 * full);
   for (let i = 0; i < n; i++) {
     const end = r() < 4 * half * high / (long * round + 4 * half * high), u = end ? (r() < .5 ? 0 : long) : r() * long, q = r() * round, side = q < high ? -1 : q < high * 2 ? 1 : 0, across = end ? between(r, -half, half) : side ? side * half : between(r, -half, half), up = end ? r() * high : side ? (q % high) : high, N: V3 = end ? [ux * (u ? 1 : -1), .3, uz * (u ? 1 : -1)] : side ? [-uz * side, .3, ux * side] : [0, 1, 0], off = between(r, -.05, .035);
-    clipped(g, r, [from[0] + ux * u - uz * across + N[0] * off, y + Math.max(.02, up + N[1] * off + (side || end ? .04 : 0)), from[1] + uz * u + ux * across + N[2] * off], unit(...N), .105, tint, side || end ? .45 + .4 * up / high : 1, .12, !!side || end);
+    clipped(g, r, [from[0] + ux * u - uz * across + N[0] * off, y + Math.max(.02, up + N[1] * off + (side || end ? .04 : 0)), from[1] + uz * u + ux * across + N[2] * off], unit(...N), .105 / Math.sqrt(full), tint, side || end ? .45 + .4 * up / high : 1, .12, !!side || end);
   }
 }
 /** stalks of bamboo over a strip of ground, as dense as a wall: they stand on the shelf below, and only their crowns are seen from the garden */

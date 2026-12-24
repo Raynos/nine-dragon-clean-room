@@ -9,6 +9,7 @@ import { plain } from '../../look/things/make';
 import type { PondName } from '../../look/catalogue/pond';
 import { blades, cloudPine, flowerbed, hedge } from './plants';
 import { balustrade, stoneLantern, wall } from './stone';
+import { STANDS } from '../tea-terraces/stands';
 import { Y, type Rect, type XZ } from './where';
 
 /** the middle of the city's large slab, its floor, and how it is turned (degrees) */
@@ -21,16 +22,16 @@ export const BACK: Rect = { x0: -17.75, x1: 17.75, z0: -6.2, z1: 6.15 }, FRONT: 
 /** The water (pool.ts draws it), 10 m by 10, a finger deep; `rim`: the stone round it, narrow on the side of the valley */
 export const POOL = { x0: -5, x1: 5, z0: -12.85, z1: -2.85, y: .035, rim: .34 } as const;
 /** the way from the footbridge along the wall, and its branch to the pool */
-const WAY: Rect = { x0: -9, x1: 17.75, z0: 2.2, z1: 4.2 }, BRANCH: Rect = { x0: -1, x1: 1, z0: POOL.z1 + POOL.rim, z1: 2.2 };
+const WAY: Rect = { x0: STANDS ? BACK.x0 : -9, x1: 17.75, z0: 2.2, z1: 4.2 }, BRANCH: Rect = { x0: -1, x1: 1, z0: POOL.z1 + POOL.rim, z1: 2.2 };
 export const LAST_LAWNS: readonly Rect[] = [
-  { x0: BACK.x0 + .3, x1: -1.12, z0: POOL.z1 + POOL.rim + .1, z1: 2.08 }, { x0: 1.12, x1: BACK.x1 - .3, z0: POOL.z1 + POOL.rim + .1, z1: 2.08 }, { x0: BACK.x0 + .3, x1: -9.12, z0: 2.08, z1: 5.7 }, { x0: -9.12, x1: BACK.x1 - .3, z0: 4.32, z1: 5.7 },
+  { x0: BACK.x0 + .3, x1: -1.12, z0: POOL.z1 + POOL.rim + .1, z1: 2.08 }, { x0: 1.12, x1: BACK.x1 - .3, z0: POOL.z1 + POOL.rim + .1, z1: 2.08 }, ...(STANDS ? [{ x0: BACK.x0 + .3, x1: -9.12, z0: 4.32, z1: 5.7 }] : [{ x0: BACK.x0 + .3, x1: -9.12, z0: 2.08, z1: 5.7 }]), { x0: -9.12, x1: BACK.x1 - .3, z0: 4.32, z1: 5.7 },
   { x0: FRONT.x0 + .3, x1: POOL.x0 - POOL.rim - .1, z0: FRONT.z0 + .3, z1: POOL.z1 + POOL.rim + .1 }, { x0: POOL.x1 + POOL.rim + .1, x1: FRONT.x1 - .3, z0: FRONT.z0 + .3, z1: POOL.z1 + POOL.rim + .1 },
 ];
 const PINES: readonly { at: XZ; high: number; lean: number }[] = [{ at: [11.8, -9.6], high: 4.8, lean: 150 }, { at: [-12.4, -1.4], high: 5.4, lean: 20 }, { at: [8.2, .4], high: 2.9, lean: 260 }, /* (this one leans out over the water) */ { at: [-6.7, -9.8], high: 4.4, lean: 8 }], LIGHTS: readonly XZ[] = [[-6.1, -2.1], [6.1, -2.1], [12.6, 1.75], [-8.6, 1.8]];
 /** a low clipped hedge before the wall, open where the climbers come down to the ground */
 const LOW: readonly { from: XZ; to: XZ }[] = [{ from: [-16.8, 5.35], to: [-6.4, 5.35] }, { from: [-2.6, 5.35], to: [8.8, 5.35] }];
-/** balustrades over the drop: both ends of the lawn. In the south the footbridge comes in */
-const ENDS: readonly (readonly [XZ, XZ])[] = [[[BACK.x0 + .15, -6.1], [BACK.x0 + .15, 5.85]], [[BACK.x1 - .15, -6.1], [BACK.x1 - .15, 1.9]], [[BACK.x1 - .15, 4.5], [BACK.x1 - .15, 5.85]], [[FRONT.x0 + .15, -12.9], [FRONT.x0 + .15, -6.1]], [[FRONT.x1 - .15, -12.9], [FRONT.x1 - .15, -6.1]]];
+/** balustrades over the drop: both ends of the lawn. In the south the footbridge comes in, in the north one goes on to the tea terraces */
+const ENDS: readonly (readonly [XZ, XZ])[] = [...(STANDS ? [[[BACK.x0 + .15, -6.1], [BACK.x0 + .15, 1.9]], [[BACK.x0 + .15, 4.5], [BACK.x0 + .15, 5.85]]] as const : [[[BACK.x0 + .15, -6.1], [BACK.x0 + .15, 5.85]]] as const), [[BACK.x1 - .15, -6.1], [BACK.x1 - .15, 1.9]], [[BACK.x1 - .15, 4.5], [BACK.x1 - .15, 5.85]], [[FRONT.x0 + .15, -12.9], [FRONT.x0 + .15, -6.1]], [[FRONT.x1 - .15, -12.9], [FRONT.x1 - .15, -6.1]]];
 /** flower beds: middle, turn, length */
 const BEDS: readonly (readonly [x: number, z: number, turn: number, wide: number])[] = [[13.4, -2.2, 24, 2.4], [-9.6, -4.6, 100, 2], [-14.6, -9.4, 150, 2.2]];
 /** in the water, in two of its corners only, so that its middle stays still: what, where, turned how */
