@@ -76,7 +76,7 @@ export class LoBody {
     this.was.lerpVectors(this.grip, this.tip, 0.45 + 0.55 * Math.random()); this.drops.draw(dt, iron === 'soft' ? this.was : null, this.game.camera.quaternion);
     this.down.forEach((m, i) => { if (!m.visible) return; const t = (this.fell[i] += dt), y = Math.max(0.012, 0.9 - 4.9 * t * t); m.position.y = this.floor + y; m.rotation.set(Math.PI / 2, y > 0.02 ? t * 5 : 0, 0.7 + i * 2.1); (m.material as THREE.MeshStandardNodeMaterial).emissiveIntensity = Math.max(0, 1.6 - t * 0.35); });
     // (the steam comes in two seconds and goes in three)
-    this.steam += ((fight.steam || 0) - this.steam) * Math.min(1, dt * (fight.steam ? 1.6 : 1)); STEAM.light.value = this.steam; if (STEAM.mesh) STEAM.mesh.visible = this.steam > 0.004 || this.t < 0.6;
+    this.steam += ((fight.steam || 0) - this.steam) * Math.min(1, dt * (fight.steam ? 1.6 : 1)); STEAM.light.value = this.steam; /* (upright the lens stands farther back: there he was gone in it as well as she, for seconds, and nothing was left but the signs) */ { const { camera, hero } = this.game, c = camera.position, h = hero.pos; STEAM.clear.value = camera.aspect < 1 ? Math.max(4.4, Math.hypot(c.x - h.x, c.y - h.y - 1, c.z - h.z) + 1.4) : 4.4; } if (STEAM.mesh) STEAM.mesh.visible = this.steam > 0.004 || this.t < 0.6;
   }
   end(): void { STEAM.light.value = 0; GLOW.power = 0; if (this.good) this.good.visible = true; }
 }

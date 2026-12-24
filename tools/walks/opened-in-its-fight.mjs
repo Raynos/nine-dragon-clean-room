@@ -5,12 +5,11 @@
 //   node tools/walk-there.mjs opened-in-its-fight main m8       one mission's fights; without a part all of them, which takes longer than one machine has
 export const save = null;
 
-/** quest, step, beat */
+/** quest, step, beat: those where somebody stands there as soon as the beat does. (The Rail King, Kang, Foreman Wu, the lifts, the queue, the first counters and a few more come only after a talk
+ *  or a way he has to go first: they are played in the whole missions, by keys and by finger) */
 const FIGHTS = {
-  m2: ['king.king'], m3: ['one-step.kang'], m4: ['rain.rain', 'in.squad'], m5: ['strip.wu'], m7: ['forty.guards', 'forty.winchman'], m8: ['hats.hats', 'temple.roofs', 'shek.shek'], m9: ['stair.stair', 'himself.himself'],
-  m10: ['find.floor', 'lo.lo', 'wall.wall', 'pump.comes'], m11: ['pit.pit', 'ahead.forks', 'rings.door'], m12: ['past.yip'], m13: ['guards.ten'], m14: ['ring.counters', 'blood.hound', 'lin.lin'],
-  m15: ['sze.sze', 'out.dining-room'], m16: ['lift.siu', 'door.clash'], m17: ['cells.footbridge', 'mok.cut', 'mok.hers'], m18: ['forty.loud', 'forty.softly'], m19: ['streets.blades', 'valves.steam'],
-  m20: ['tower.seniors', 'duel.gap', 'zhen.clash'],
+  m4: ['rain.rain', 'in.squad'], m8: ['hats.hats', 'temple.roofs', 'shek.shek'], m9: ['himself.himself'], m10: ['lo.lo'], m11: ['pit.pit'], m12: ['past.yip'], m14: ['lin.lin'],
+  m15: ['sze.sze', 'out.dining-room'], m16: ['lift.siu', 'door.clash'], m17: ['cells.footbridge', 'mok.cut', 'mok.hers'], m18: ['forty.loud'], m19: ['streets.blades', 'valves.steam'], m20: ['tower.seniors', 'duel.gap'],
 };
 const men = (w) => w.p.evaluate(() => {
   const { game, playing, veiled } = window.one, h = game?.hero.pos, far = (p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); if (!h) return null;

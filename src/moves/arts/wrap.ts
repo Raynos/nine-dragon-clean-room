@@ -11,9 +11,9 @@ export const WRAP: Move = { id: 'wrap', wind: 0.12, active: 0.06, next: 0.3, end
 export const LOCKS = 1;
 
 /** a thumb that stays down so long out of a parry means this (s) */
-const THUMB = 0.16;
+export const THUMB = 0.16;
 /** his hand without the cut in it */
-const without = (c: FightControls): FightControls => ({ move: c.move, isHeld: (a) => a !== 'attack' && c.isHeld(a), heldFor: (a) => (a === 'attack' ? 0 : c.heldFor(a)), consume: (a, b) => a !== 'attack' && c.consume(a, b) });
+export const without = (c: FightControls): FightControls => ({ move: c.move, isHeld: (a) => a !== 'attack' && c.isHeld(a), heldFor: (a) => (a === 'attack' ? 0 : c.heldFor(a)), consume: (a, b) => a !== 'attack' && c.consume(a, b) });
 
 export class Wrap implements Art {
   readonly id = 'wrap'; readonly button = 'heavy';

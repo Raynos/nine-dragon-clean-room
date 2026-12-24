@@ -7,7 +7,7 @@ import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { steamMesh, type Steam } from '../../look/parts/steam';
 import { dice } from '../../look/stand/street';
-import { float, mx_noise_float, positionLocal } from 'three/tsl';
+import { cameraPosition, float, mix, mx_noise_float, positionLocal, positionWorld, smoothstep } from 'three/tsl';
 import { uniform, vec3 } from '../../look/tsl';
 import { Set4 } from '../../look/hall/build';
 import { signShape } from '../../look/doors/fronts';
@@ -139,7 +139,7 @@ export function yard(s: Set4, out: (x: number, y: number, z: number) => [number,
   const inCity = (all: Steam[]): Steam[] => all.map((q) => ({ ...q, at: out(...q.at as [number, number, number]) })), lamps = shape.lamps.map((l) => ({ ...l, at: out(...l.at as [number, number, number]) }));
   const noise = clouds(), wisps = steamMesh(inCity(little), lamps, noise), light = uniform(0), smoke = steamMesh(inCity(much), lamps, noise, () => vec3(0.05, 0.047, 0.043)); SMOKE.light = light; SMOKE.time = smoke.time; SMOKE.high = wisps.time; smoke.mesh.name = 'the smoke'; SMOKE.mesh = smoke.mesh;
   // (without light it would be black and still stand there: it has to thin out as well)
-  { const m = smoke.mesh.material as any; m.opacityNode = m.opacityNode.mul(light); }
+  { const m = smoke.mesh.material as any; /* (and between the lens and the two who fight it is thin: on an upright phone both of them were gone for seconds, with nothing left but the signs over the picture) */ m.opacityNode = m.opacityNode.mul(light).mul(mix(float(0.16), float(1), smoothstep(5, 10, positionWorld.distance(cameraPosition)))); }
   return { things: [...coils(), water, fire(), ...behind()], city: [wisps.mesh, smoke.mesh], lamps: shape.lamps };
 }
 const { hx, hz } = YARD;

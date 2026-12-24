@@ -57,3 +57,12 @@ describe('Master Lo', () => {
   }, 60_000);
   it('leaves nothing of itself behind', async () => { const b = await bout(1); b.w.stop(); expect(b.fight.moves).toBeNull(); expect(b.fight.foes).toHaveLength(0); expect(b.fight.fighter.instead).toBeNull(); }, 60_000);
 });
+/** a phone's hand: one button for both, and the heavy one is that button held for 17 ticks (by-fingers.ts) */
+class Thumb extends Hand { private left = 0; override tap(a: Action): void { if (a === 'heavy') { this.release('attack'); this.press('attack'); this.left = 17; } else if (a !== 'attack' || !this.left) super.tap(a); } ticks(): void { if (this.left && --this.left === 0) this.release('attack'); } }
+it('falls to a thumb too, whose one button is the light blow and, held, the heavy one: folded, wrapped and gone through', async () => {
+  let won = 0; for (const seed of [1, 2, 3, 4, 5, 6]) {
+    const b = await bout(seed), hand = new Thumb(), think = player({ ...b, hand, get t() { return b.t; } } as never, WHO.knows); b.fight.thumb = true;
+    while (b.w.state === 'on' && b.t < 200) { think(); hand.ticks(); Object.assign(b.hand, { move: hand.move, down: (hand as never as { down: unknown }).down, pressed: (hand as never as { pressed: unknown }).pressed }); b.step(); hand.now = b.hand.now; }
+    console.log(`thumb ${seed}: ${b.w.state}, stage ${b.w.stage}, through ${b.w.through}, ${b.t.toFixed(0)} s, hp ${Math.round(b.fight.fighter.hp)}`); if (b.w.state === 'won') won++;
+  } expect(won).toBeGreaterThanOrEqual(5);
+}, 120_000);

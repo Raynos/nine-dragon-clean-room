@@ -24,7 +24,7 @@ export const ROOM = {
 /** by name in the scene: the plain sword on its pegs, and the blades of the rack, one mesh */
 export const GOOD = 'the good sword', BLADES = 'the thirty rough blades', WATER = 'the water in her trough';
 /** the steam of the second part: how much light there is to see it by, 0 none of it, and its clock */
-export const STEAM = { mesh: null as THREE.Object3D | null, light: { value: 0 }, time: { value: 0 } };
+export const STEAM = { mesh: null as THREE.Object3D | null, light: { value: 0 }, time: { value: 0 }, /** m from the lens: nearer than that it thins out, so that he himself is always seen */ clear: { value: 4.4 } };
 
 /** the blade in her hand, while it is bright: the fourth lamp of the room (city) */
 export const GLOW = { power: 0, at: [0, 0, 0] as [number, number, number] };
@@ -90,7 +90,7 @@ export function built(s: Set4): { things: THREE.Object3D[]; draw(dt: number): vo
   s.lamp([-5.4, 2.55, 1.3], LAMP, 34, 7); s.lamp([4.9, 2.9, 4.4], LAMP, 26, 8); s.lamp([-1.6, 2.9, 5.9], LAMP, 18, 7);
   // steam: a wisp over the trough always; and all of the room full of it, dark until she dips the black one
   const wisps: Steam[] = [[t.x - 0.5, 0.6, t.z - 0.7], [t.x + 0.5, 0.6, t.z - 0.7]].map(([x, y, z]) => ({ at: [x, y, z], high: 2.2, wide: 0.35, thick: 0.3 })), much: Steam[] = []; for (let i = 0; i < 20; i++) { const a = i * 2.39996, u = Math.sqrt((i + 0.5) / 20); much.push({ at: [Math.cos(a) * u * 6, 0, Math.sin(a) * u * 6 - 0.3], high: 3, wide: 2.1, thick: 0.5 }); }
-  const noise = bakeNoise(), light = uniform(0), few = steamMesh(wisps, shape.lamps, noise), full = steamMesh(much, shape.lamps, noise, () => vec3(0.055, 0.05, 0.046)); { const mat = full.mesh.material as unknown as { opacityNode: { mul(x: unknown): { mul(x: unknown): unknown } } }; /* (it hides her from him, and never him from the lens, which is some four metres behind him) */ mat.opacityNode = mat.opacityNode.mul(light).mul(smoothstep(1.4, 4.4, positionWorld.distance(cameraPosition))) as never; } STEAM.light = light; STEAM.time = full.time; STEAM.mesh = full.mesh; full.mesh.name = 'the steam of her trough';
+  const noise = bakeNoise(), light = uniform(0), clear = uniform(4.4), few = steamMesh(wisps, shape.lamps, noise), full = steamMesh(much, shape.lamps, noise, () => vec3(0.055, 0.05, 0.046)); { const mat = full.mesh.material as unknown as { opacityNode: { mul(x: unknown): { mul(x: unknown): unknown } } }; /* (it hides her from him, and never him from the lens, which is some four metres behind him) */ mat.opacityNode = mat.opacityNode.mul(light).mul(smoothstep(clear.mul(0.32), clear, positionWorld.distance(cameraPosition))) as never; } STEAM.light = light; STEAM.clear = clear; STEAM.time = full.time; STEAM.mesh = full.mesh; full.mesh.name = 'the steam of her trough';
   for (const [name, [x, y, z], turn] of TOOLS) { const [wide, tall, thick] = WORKSHOP[name].size, across = Math.abs(Math.sin((turn * Math.PI) / 180)) > 0.7, ax = (across ? thick : wide) / 2, az = (across ? wide : thick) / 2; if (y < 0.2 && name !== 'boots') s.box(x - ax, x + ax, y, y + tall, z - az, z + az, P.iron, { unseen: true }); }
   return { things: [blades, water, good, few.mesh, full.mesh], draw(dt) { few.time.value += dt; full.time.value += dt; } };
 }
