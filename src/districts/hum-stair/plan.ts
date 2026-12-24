@@ -18,9 +18,9 @@ export const { on, LONG } = measure(WAY.map(([x, z]) => [x, Y, z]));
 export const EDGE = -3.98, KERB = 3.7, BACK = 7.1;
 export const PLAN: StreetPlan = { id: 'hum-stair', seed: 24211, bare: true, way: WAY.map(([x, z]) => ({ at: [x, Y, z], free: 6 })), fronts: [] };
 const flat = (along: number, across: number): readonly [number, number] => { const { at } = on(along, across); return [at[0], at[2]]; };
-/** the wall behind the road, in pieces of some 8 m, and across its end */
+/** the wall behind the road, in pieces of some 8 m, and across the end of the raised strip */
 const N = 5, behind = Array.from({ length: N + 1 }, (_, i) => flat(LONG * i / N, BACK));
-export const WALLS: readonly Wall[] = [...behind.slice(1).map((to, i): Wall => ({ from: behind[i]!, to, ...(i === 2 && { gates: 4 }) })), { from: flat(LONG, BACK), to: flat(LONG, EDGE - .3) }];
+export const WALLS: readonly Wall[] = [...behind.slice(1).map((to, i): Wall => ({ from: behind[i]!, to, ...(i === 2 && { gates: 4 }) })), /* the north road goes on beside it */ { from: flat(LONG, BACK), to: flat(LONG, 4.3) }];
 /** the head of the stair, z: there the railing at the drop is open */ export const HEAD = [-110.2, -103.9] as const;
 const line = [0, 5, 10, 15, 20, 24.6, 28.4].map((a) => flat(a, EDGE));
 export const EDGES = drop([...line.slice(1).map((q, i) => [...line[i]!, ...q] as const), [84.05, HEAD[0], ...flat(LONG, EDGE)]]);

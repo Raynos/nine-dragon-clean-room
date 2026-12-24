@@ -12,7 +12,7 @@ export const TERRITORY: Readonly<Record<string, readonly Box[]>> = {
   // round the start, 210 to 320 m
   'dragon-gate': [box(-100, 34, 236, 310, 68, 165), box(-100, 66, 236, 310, 165, 250), /* the way to its south-east, past the tower's foot */ box(34, 46, 236, 310, 146, 165)],
   'west-market': [box(-250, -100, 236, 320, 90, 250), box(-250, -204, 236, 320, 20, 90), /* the street under the porters' road */ box(-250, -190, 104, 236, 174, 250), box(-190, -186, 104, 215, 174, 224)],
-  'kitchen-line': [box(-204, -100, 215, 320, -60, 90), box(-250, -204, 236, 320, -60, 20)],
+  'kitchen-line': [box(-204, -100, 215, 320, -60, 90), box(-250, -204, 236, 320, -60, 20), /* the north road, over the dam */ box(-128, -94, 248, 262, -212, -60), box(-128, 98, 248, 262, -245, -212), box(-94, 98, 248, 262, -212, -200), box(84, 104, 248, 262, -200, -130), box(84, 100, 248, 262, -130, -117)],
   'station-road': [box(100, 250, 248, 320, -130, 88), box(166, 250, 236, 320, 88, 250), box(66, 166, 236, 264, 165, 196)],
   'new-tower': [box(46, 166, 236, 370, 88, 165), box(34, 46, 236, 370, 88, 146), /* the stair to it from the market's square */ box(60, 80, 221, 236, 75, 137), box(60, 80, 236, 260, 75, 88)],
   // the halls under the square, storey under storey, and the open square north of them
@@ -30,8 +30,8 @@ export const TERRITORY: Readonly<Record<string, readonly Box[]>> = {
   'black-streets': [box(-160, -30, 0, 62, 60, 250)],
   'first-station': [box(-110, 40, 0, 58, -210, 60)],
   // above it
-  'hanging-village': [box(-250, -110, 248, 395, -215, -71), box(-204, -136, 320, 395, -71, -40)],
-  'white-wards': [box(-70, 70, 248, 410, -215, -108)],
+  'hanging-village': [box(-250, -128, 248, 395, -215, -71), box(-128, -110, 262, 395, -215, -71), box(-204, -136, 320, 395, -71, -40)],
+  'white-wards': [box(-70, 70, 262, 410, -215, -200), box(-70, 70, 248, 410, -200, -108)],
   'goodnight-bridge': [box(-100, 104, 320, 410, -108, -40), box(104, 205, 320, 385, -95, -40)],
   'four-towers': [box(104, 205, 320, 385, -250, -95), box(70, 104, 320, 385, -250, -108), box(70, 155, 385, 470, -250, -108), box(104, 155, 385, 470, -108, -60)],
   'kite-roofs': [box(155, 205, 385, 500, -250, 10)],
