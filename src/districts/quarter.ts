@@ -79,7 +79,9 @@ export function quarter(q: Quarter): { edge: Drop; stood(): Solid[]; ground(): S
     /** along the front from its left end, up, and out of it (below 0: behind it) */
     const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, tone: Solid['tone'] = 'wall'): Solid => { const x = (x0 + x1) / 2, z = (z0 + z1) / 2; return { tone, x: ax + c * x + n * z, y: Y + (y0 + y1) / 2, z: az - n * x + c * z, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, rot }; };
     if (f.ground !== 'shops') return [box(0, long, -.4, 3, -.3, 0)]; const D = 1.4;
-    return [box(0, long, -.4, .02, -D, .05, 'floor'), box(0, long, -.4, 3, -D - .3, -D), box(-.15, .15, -.4, 3, -D, -.05), box(long - .15, long + .15, -.4, 3, -D, -.05), ...f.doors.filter((d) => !d.open).map((d) => box(d.at - d.wide / 2, d.at + d.wide / 2, 0, d.high, -.3, -.02))];
+    return [box(0, long, -.4, .02, -D, .05, 'floor'), box(0, long, -.4, 3, -D - .3, -D), box(-.15, .15, -.4, 3, -D, -.05), box(long - .15, long + .15, -.4, 3, -D, -.05), ...f.doors.filter((d) => !d.open).map((d) => { const a = d.at - d.wide / 2, b = d.at + d.wide / 2;
+      // (behind a shut door, and between it and the side wall next to it, all is solid: a niche of 70 cm was left there, in which a fight held him for five minutes)
+      return box(a < 1.2 ? 0 : a, long - b < 1.2 ? long : b, 0, d.high, -D, -.02); })];
   });
   const ground = (): Solid[] => [...floorsOf(q.ground, Y), ...floorsOf(q.bare ?? [], Y), ...(q.alone ? fronts() : []), ...edge.solids(), ...stood()];
   const shapes: Shapes = () => {
