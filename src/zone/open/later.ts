@@ -33,7 +33,7 @@ export default {
     const { quests } = o.visit, city = o.place === 'city', cast = new Cast(o.game), props = new Props(o.game), here: { story: Story; quest: Quest; made: 'no' | 'soon' | 'yes'; on: boolean }[] = [], at: Record<string, Vec> = {}; let wait = 0, over = false, said = '';
     void (async () => {
       for (const [path, get] of Object.entries(files)) {
-        if (path.split('/').at(-2) !== o.place) continue; const { story } = await comes(get), quest = quests.book.get(story.quest); if (over) return; const spot = story.early?.at ?? Object.values(story.places)[0]; if (quest?.kind === 'side' && spot?.y !== undefined) at[quest.id] = { x: spot.x, y: spot.y, z: spot.z };
+        if (path.split('/').at(-2) !== o.place) continue; const { story } = await comes(get), quest = quests.book.get(story.quest); if (over) return; /* (only where he really stands. The first of its places lay in another district, and so did the ! on the map) */ const spot = quest?.kind === 'side' ? story.early?.at ?? story.places[quest.place] : undefined; if (quest && spot?.y !== undefined) at[quest.id] = { x: spot.x, y: spot.y, z: spot.z };
         if (story.early && quest && (story.inside === undefined || story.inside === !!o.inside)) here.push({ story, quest, made: 'no', on: false });
       }
     })().catch((e: unknown) => { console.warn('nobody says that it is too early:', e); });

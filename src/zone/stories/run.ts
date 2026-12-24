@@ -74,7 +74,7 @@ export class Run implements Tools {
   private alone(on: boolean): void { const { dens } = this.o.fight, { rests } = dens; for (const id of this.story.rests ?? []) if (!on) rests.delete(id); else if (!rests.has(id)) { rests.add(id); dens.leaves(id, 0); } }
   /** the step he is at waits for a later mission: nobody speaks of it until then */ private later = false;
   // ---------------------------------------------------------------- what an act may ask for
-  begins(): void { const { quests, quest, o } = this; if (!quests.start(quest.id)) return; quests.track(quest.id); /* (what he takes last goes before the contract he took before it) */ o.mmo.job = null; o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); this.enters(false); o.soon(); }
+  begins(): void { const { quests, quest, o } = this; if (!quests.start(quest.id)) return; quests.track(quest.id); /* (what he takes last goes before the contract he took before it) */ o.mmo.job = null; o.mmo.note({ type: 'task', name: quest.name, what: 'new', of: quest.kind === 'main' ? 'mission' : 'story' }); this.enters(false); o.soon(); }
   done(): void {
     const s = this.quests.step(this.quest.id); if (!s || s.id !== this.step) return;
     // (a goal that holds by itself is not told that it is done: what it looks at is made true)
@@ -98,7 +98,7 @@ export class Run implements Tools {
     if (this.story.traces) { this.traces(); return; }
     const { quests, quest, act, o } = this, now = quests.on(quest.id) ? quests.step(quest.id) : null;
     if (quests.rests(quest) !== this.resting) { this.enters(false); o.soon(); return; }
-    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; } if (this.later) { if (now && !this.resting && this.told(now.id) && quests.ready(now)) { this.enters(false); /* (long after the part before: he is told that it goes on) */ o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); o.soon(); } return; }
+    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; } if (this.later) { if (now && !this.resting && this.told(now.id) && quests.ready(now)) { this.enters(false); /* (long after the part before: he is told that it goes on) */ o.mmo.note({ type: 'task', name: quest.name, what: 'new', of: quest.kind === 'main' ? 'mission' : 'story' }); o.soon(); } return; }
     if (now && !act && this.fresh && !this.talking) { const talk = talkOf(now), who = talk && whom(talk); if (who && this.cast.has(who) && this.cast.far(who) < WITH && this.follows(now)) this.says(now, talk); else this.fresh = false; }
     act?.tick?.(dt); if (o.calm) { this.counts(); if (this.owed) this.gives(); }
   }
