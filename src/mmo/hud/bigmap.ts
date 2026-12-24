@@ -3,7 +3,7 @@
 import type { Vec } from '../../core/hook';
 import type { Mark, Mmo } from '../state';
 import { ASLEEP, chart, COLOUR, FOE, sized, type Ground, type Paper } from './chart';
-import { CityMap } from './city-map';
+import { CityMap, talesOf } from './city-map';
 import { h, say } from './dom';
 import type { Seen } from './hud';
 import type { Hold } from './pane';
@@ -18,6 +18,7 @@ interface Look { on: Box; turned: boolean; want: number; from: { x: number; z: n
 const WORDS: Partial<Record<Mark['kind'], string>> = { stop: 'Travel stop', goal: 'Goal', giver: 'Work', board: 'Contracts', shop: 'Shop', food: 'Food', activity: 'Activity', view: 'Viewpoint', mission: 'Mission', camp: 'Camp', elite: 'Elite', boss: 'Boss', rare: 'Rare', door: 'Way out', friend: 'Friend', loot: 'Loot' };
 
 const CITY = [['You', '#ffffff', false], ['Main quest', '#ffcf5a', true], ['Travel stop', '#63e6d2', false], ['Open', '#e9b95c', true], ['Still closed', '#5d4c42', true]] as const;
+/** (its sign is a letter, no dot) */ const TALE = 'Side story';
 const button = (word: string, does: () => void): HTMLButtonElement => { const b = h('button', '', word); b.type = 'button'; b.addEventListener('click', (e) => { e.stopPropagation(); does(); }); return b; };
 
 export class BigMap {
@@ -74,7 +75,7 @@ export class BigMap {
   shut(): void { if (this.on) this.turn(); }
   draw(dt: number, now: Seen, to: Vec | null): void { this.last = { now, to }; if (this.on && !this.still) this.paint(dt, now, to); }
   private paint(dt: number, now: Seen, to: Vec | null): void {
-    this.out.hidden = !this.mmo.city; if (this.whole) { if (!this.mmo.city) { this.wide(false); return; } say(this.name, this.mmo.zone && !this.mmo.area ? this.mmo.zone : 'Nine Dragon'); say(this.found, ''); say(this.how, ''); this.city.aims(to); this.city.draw(this.g, sized(this.canvas), dt); this.legend(this.mmo.pins.some((m) => m.kind === 'boss' && m.district) ? [...CITY, ['Boss', COLOUR.boss, false]] : CITY); return; }
+    this.out.hidden = !this.mmo.city; if (this.whole) { if (!this.mmo.city) { this.wide(false); return; } say(this.name, this.mmo.zone && !this.mmo.area ? this.mmo.zone : 'Nine Dragon'); say(this.found, ''); say(this.how, ''); this.city.aims(to); this.city.draw(this.g, sized(this.canvas), dt); this.legend([...CITY, ...(talesOf(this.mmo).length ? [[TALE, '#ffd76a', false] as const] : []), ...(this.mmo.pins.some((m) => m.kind === 'boss' && m.district) ? [['Boss', COLOUR.boss, false] as const] : [])]); return; }
     this.beat += dt; const { mmo } = this; if (!this.plan) { this.plan = new Plan(HALF, 6); this.plan.light = true; } const { plan } = this, p = now.hero.pos; let paper = sized(this.canvas);
     if (!this.look || Math.hypot(p.x - this.look.from.x, p.z - this.look.from.z) > 15) { const first = !this.look; this.look = this.looks(now, to, paper); if (first) { this.frames(this.look); paper = sized(this.canvas); this.look = this.looks(now, to, paper); } }
     plan.follow(now.fight.phys, p, dt, 12, !!now.deck); say(this.name, mmo.area?.name ?? mmo.zone ?? this.quest); say(this.found, (mmo.area?.found ?? []).map((f) => `${f.word} ${f.have}/${f.of}`).join('   '));
@@ -90,6 +91,6 @@ export class BigMap {
     this.legend(rows);
   }
   private legend(rows: readonly (readonly [string, string, boolean])[]): void {
-    const is = JSON.stringify(rows); if (is === this.keyIs) return; this.keyIs = is; this.key.replaceChildren(...rows.map(([word, colour, square]) => { const i = h('i', square ? 'square' : ''); i.style.setProperty('--c', colour); return h('span', '', i, word); }));
+    const is = JSON.stringify(rows); if (is === this.keyIs) return; this.keyIs = is; this.key.replaceChildren(...rows.map(([word, colour, square]) => { const i = h('i', word === TALE ? 'call' : square ? 'square' : '', word === TALE ? '!' : ''); i.style.setProperty('--c', colour); return h('span', '', i, word); }));
   }
 }

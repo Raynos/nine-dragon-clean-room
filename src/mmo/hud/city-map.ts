@@ -6,7 +6,7 @@ import { bites, metAt } from '../../zone/reach';
 import type { Vec } from '../../core/hook';
 import type { City, Mark, Mmo } from '../state';
 import type { Paper } from './chart';
-import { crown } from './crown';
+import { calls, crown } from './crown';
 import { h } from './dom';
 import { threat } from './target';
 
@@ -52,7 +52,17 @@ export interface Box { x: number; foot: number; half: number; high: number }
 /** a name there: the district it chooses, its lines and the size of the first */
 export interface Name extends Box { id: string; name: string; size: number; free: boolean; /** a place of its own in the district: its dot */ dot?: [number, number] }
 interface Floor { at: On; cy: number; from: number; to: number; /** its corners: far left, far right, near right, near left */ c: [number, number][] }
-type Look = Pick<City, 'open' | 'him' | 'goal' | 'stops'> & { /** (they stand on it, and no name on them) */ bosses?: readonly Mark[] };
+type Look = Pick<City, 'open' | 'him' | 'goal' | 'stops'> & { /** (they stand on it, and no name on them) */ bosses?: readonly Mark[]; tales?: readonly Tale[] };
+/** A side story that is his to begin. `at`: where whoever has it to give stands, or beside the middle of the district if nobody knows yet: the main quest's own sign may stand there */
+export interface Tale { name: string; district: string; at: { x: number; z: number } }
+/** m */ const ASIDE = 16;
+/** those the log has as new: the quest names its district by the word on the map, or its spot does (tests/mmo/tales.test.ts) */
+export function talesOf(mmo: Pick<Mmo, 'quests' | 'city'>): Tale[] {
+  return mmo.quests.flatMap(({ kind, state, name, area, at }) => {
+    if (kind !== 'side' || state !== 'new') return []; const id = (at && mmo.city?.find?.(at)) ?? Object.keys(SHEETS).find((k) => SHEETS[k]!.name === area), s = id ? SHEETS[id] : undefined;
+    return id && s ? [{ name, district: id, at: at ? { x: at.x, z: at.z } : { x: middle(s).x + ASIDE, z: middle(s).z } }] : [];
+  });
+}
 /** is it a small one: a phone, where only one floor shows its names */
 const isSmall = ({ w, dpr }: Paper): boolean => w / dpr < 620;
 /** the four floors on this paper, each as high as its part */
@@ -68,12 +78,13 @@ export const touch = (a: Box, b: Box, gap = 0): boolean => Math.abs(a.x - b.x) <
 /** how far a name may go from the place it means, in its own heights; the nearest first */
 const SHIFTS = Array.from({ length: 33 }, (_, i) => (i - 16) / 8).flatMap((up) => Array.from({ length: 25 }, (_, i) => (i - 12) / 4).map((side) => [side, up] as const)).sort((a, b) => Math.hypot(a[0] * 1.3, a[1]) - Math.hypot(b[0] * 1.3, b[1]));
 /** The names on the floors that show any. None touches another, nor him, the goal or a travel stop: what is open is set first, with the places in it, and a name that finds no room stays away (tests/mmo/city-map.test.ts: none does). */
-export function names(paper: Paper, parts: readonly number[], floor: number, { open, him, goal, stops, bosses }: Look, wide: (text: string, size: number, weight: number) => number): Name[] {
+export function names(paper: Paper, parts: readonly number[], floor: number, { open, him, goal, stops, bosses, tales }: Look, wide: (text: string, size: number, weight: number) => number): Name[] {
   const { dpr } = paper, small = isSmall(paper), { all, left } = floors(paper, parts), set: Name[] = [], taken: Box[] = [];
   const on = (district: string | null | undefined): Floor | undefined => all[SHEETS[district ?? '']?.floor ?? -1];
   for (const t of stops) { const f = on(t.district); if (f) { const [x, y] = f.at(t.at.x, t.at.z); taken.push({ x, foot: y + 8 * dpr, half: 8 * dpr, high: 16 * dpr }); } }
   if (him) { const [x, y] = all[him.floor]!.at(him.x, him.z); taken.push({ x, foot: y + 9 * dpr, half: 9 * dpr, high: 18 * dpr }); }
   for (const b of bosses ?? []) { const f = on(b.district); if (f) { const [x, y] = f.at(b.at.x, b.at.z); taken.push({ x, foot: y, half: 11 * dpr, high: 22 * dpr }); } }
+  for (const t of tales ?? []) { const f = on(t.district); if (f) { const [x, y] = f.at(t.at.x, t.at.z); taken.push({ x, foot: y, half: 7 * dpr, high: 24 * dpr }); } }
   if (goal) { const f = on(goal.district); if (f) { const m = goal.at ?? middle(SHEETS[goal.district]!), [x, y] = f.at(m.x, m.z); taken.push({ x, foot: y - 5 * dpr, half: 9 * dpr, high: 18 * dpr }); } }
   all.forEach(({ at, c }, f) => {
     if (small && f !== floor) return; const here = Object.entries(SHEETS).filter(([, s]) => s.floor === f), before = set.length;
@@ -112,6 +123,7 @@ export class CityMap {
   /** where the arrow of the main quest points in the end */ aims(to: Vec | null): void { this.to = to; }
   /** where the main quest goes on now. (Its diamond stood where the mission began: on Station Road, while Mrs Fong sat 8 m before him in the Night Market) */
   private get goal(): City['goal'] { const { city, to } = this, { goal } = city, id = goal && to && city.find?.(to); return id && SHEETS[id] ? { ...goal, district: id, at: { x: to!.x, z: to!.z } } : goal; }
+  private get tales(): readonly Tale[] { return talesOf(this.mmo); }
   /** those he knows of */ private get bosses(): readonly Mark[] { return this.mmo.pins.filter((m) => m.kind === 'boss' && m.district); }
   /** the floor that lies open: that of the one he has chosen. (Not of the one under the mouse: the floors moved away under it, and he clicked on a neighbour) */
   private get floor(): number { return SHEETS[this.at]?.floor ?? 1; }
@@ -146,11 +158,12 @@ export class CityMap {
 
   /** the card: what he has chosen, and where he can go from here */
   private fill(): void {
-    const id = this.at, s = SHEETS[id]!, { open, him, stops, go, not } = this.city, { goal } = this, far = ({ at }: (typeof stops)[number]): number => (goal?.at ? Math.hypot(at.x - goal.at.x, at.z - goal.at.z) : 0), free = open.includes(id), /* (the one nearest to where the quest goes on first) */ mine = stops.filter((t) => t.district === id).sort((a, b) => (goal?.district === id ? far(a) - far(b) : 0)), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id);
-    const is = JSON.stringify([id, this.mmo.level, free, goal, him?.district, mine, not, area?.found, bosses.map((b) => [b.name, b.level, b.done, b.pale])]); if (is === this.cardIs) return; this.cardIs = is;
+    const id = this.at, s = SHEETS[id]!, { open, him, stops, go, not } = this.city, { goal } = this, far = ({ at }: (typeof stops)[number]): number => (goal?.at ? Math.hypot(at.x - goal.at.x, at.z - goal.at.z) : 0), free = open.includes(id), /* (the one nearest to where the quest goes on first) */ mine = stops.filter((t) => t.district === id).sort((a, b) => (goal?.district === id ? far(a) - far(b) : 0)), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id), tales = this.tales.filter((t) => t.district === id).map((t) => t.name);
+    const is = JSON.stringify([id, this.mmo.level, free, goal, him?.district, mine, not, area?.found, bosses.map((b) => [b.name, b.level, b.done, b.pale]), tales]); if (is === this.cardIs) return; this.cardIs = is;
     this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', warns(this.foes(id)) ? 'above' : '', `level ${this.levels(id)}`)), ...((is) => (is && warns(is) ? [h('p', 'above', SAYS[is])] : is && free ? [h('p', 'dim', SAYS[is])] : []))(this.foes(id)),
       ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? part ? [h('p', 'dim', part)] : [] : [h('p', 'dim', 'Still closed')]),
       ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop')] : []),
+      ...tales.map((t) => h('p', 'goal', `Side story: ${t}`)),
       ...bosses.map((b) => h('p', b.done || b.pale ? 'dim' : 'boss', tellsBoss(b))),
       ...(area?.id === id ? area.found.map((f) => h('p', 'dim', `${f.word} ${f.have}/${f.of}`)) : []),
       /* (as long as he can't go, one line says why: it stood on a button for each stop, the same words twice, and which stop was which nobody could tell) */ ...(go && not && mine.some((t) => !t.here) ? [h('p', 'dim', `Travel stops: ${mine.filter((t) => !t.here).map((t) => t.name).join(', ')}`), h('p', '', not)] : []),
@@ -178,13 +191,14 @@ export class CityMap {
       if (!small || on) for (const [, s] of here) this.stands(g, s, at, dpr, k);
     }
     if (him) { g.setLineDash([3 * dpr, 5 * dpr]); g.lineWidth = 1.5 * dpr; g.strokeStyle = '#ffffffa0'; g.beginPath(); ons.forEach((at, i) => { const p = at(him.x, him.z); if (i) g.lineTo(...p); else g.moveTo(...p); }); g.stroke(); g.setLineDash([]); ons.forEach((at, i) => { if (i === him.floor) return; const [x, y] = at(him.x, him.z); g.beginPath(); g.ellipse(x, y, 6 * dpr, 3 * dpr, 0, 0, 7); g.strokeStyle = '#ffffffc0'; g.stroke(); }); }
-    this.names = names({ w, h: high, dpr }, this.parts, floor, { ...this.city, goal: this.goal, bosses: this.bosses }, (t, size, weight) => { g.font = `${weight} ${size * dpr}px ${FONT}`; return g.measureText(t).width; });
+    this.names = names({ w, h: high, dpr }, this.parts, floor, { ...this.city, goal: this.goal, bosses: this.bosses, tales: this.tales }, (t, size, weight) => { g.font = `${weight} ${size * dpr}px ${FONT}`; return g.measureText(t).width; });
     for (const { id, name, x, foot, size, free, dot } of this.names) {
       if (dot) { disc(g, dot[0], dot[1], 3.2 * dpr, '#fff1d6', '#0b0809', 1.4 * dpr); text(name, x, foot - 1.5 * dpr, size, '#fff1d6'); continue; }
       text(name, x, foot - size * 1.05 * dpr, size, free ? '#fff1d6' : '#b9ab99', free ? 700 : 600); text(this.part(id) ?? (small ? this.levels(id) : `Level ${this.levels(id)}`), x, foot - 2 * dpr, Math.max(12, size * 0.86), warns(this.foes(id)) && !this.part(id) ? (free ? '#ff8a78' : '#cc7a6c') : free ? '#ffcf7a' : '#978978');
     }
     this.dots = stops.flatMap((t) => { const f = all[SHEETS[t.district]?.floor ?? -1]; return f && (!small || f === all[floor]) ? [{ id: t.district, p: f.at(t.at.x, t.at.z) }] : []; }); this.finger = 22 * dpr;
     for (const t of stops) { const s = SHEETS[t.district]; if (!s) continue; const [x, y] = ons[s.floor]!(t.at.x, t.at.z), r = (small && s.floor !== floor ? 4 : 7) * dpr; disc(g, x, y, r, '#0e2b2a', COLOURS.stop, 2 * dpr); disc(g, x, y, r * 0.34, COLOURS.stop); }
+    for (const t of this.tales) { const s = SHEETS[t.district]!; if (small && s.floor !== floor) continue; const [x, y] = ons[s.floor]!(t.at.x, t.at.z); calls(g, x, y - 3 * dpr, dpr); }
     for (const b of this.bosses) { const s = SHEETS[b.district!]; if (!s || (small && s.floor !== floor)) continue; const [x, y] = ons[s.floor]!(b.at.x, b.at.z); crown(g, b, x, y - 11 * dpr, dpr); }
     if (goal && SHEETS[goal.district]) { const m = goal.at ?? middle(SHEETS[goal.district]!), [x, y0] = ons[SHEETS[goal.district]!.floor]!(m.x, m.z), r = (7.5 + Math.sin(this.beat * 4) * 0.8) * dpr, y = y0 - 14 * dpr; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); g.fillStyle = COLOURS.goal; g.fill(); g.lineWidth = 1.6 * dpr; g.strokeStyle = '#0b0809'; g.stroke(); }
     if (him) { const [x, y] = ons[him.floor]!(him.x, him.z), a = him.facing, r = 9 * dpr, sx = Math.sin(a), sy = Math.cos(a) * 0.75; g.beginPath(); g.moveTo(x + sx * r, y + sy * r); g.lineTo(x + -sx * r * 0.7 + sy * r * 0.8, y - sy * r * 0.7 - sx * r * 0.6); g.lineTo(x - sx * r * 0.25, y - sy * r * 0.25); g.lineTo(x - sx * r * 0.7 - sy * r * 0.8, y - sy * r * 0.7 + sx * r * 0.6); g.closePath(); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 1.5 * dpr; g.strokeStyle = '#0b0809'; g.stroke(); }
