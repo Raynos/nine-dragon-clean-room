@@ -214,6 +214,12 @@ const weighs = async () => {
 process.on('unhandledRejection', (e) => say('   (', String(e).slice(0, 200), ')'));
 const asked = only?.split(',').filter(Boolean), strange = asked?.filter((a) => !PARTS.some(([is]) => is === a)) ?? [];
 console.log(`WALK ${name}${asked?.length ? `, only ${asked.join(', ')}` : ''}, ${REAL ? 'in real time' : 'its time held at 60 pictures a second'}`); if (strange.length) check(`there is a part ${strange.join(', ')}`, false, `there are ${PARTS.map(([is]) => is).join(', ')}`);
+/** s by the wall clock in which a part asks for no picture at all: then it goes round in a circle or waits for something that never comes, and no limit that counts by the page's time will ever speak
+ *  (mission 3 of the long run, 24 December 2026: 44 minutes without a word) */
+const SILENT = +(process.env.SILENT ?? 300); { let had = -1, since = performance.now(); const looks = setInterval(() => {
+  if (made !== had || ends === Infinity || REAL) { had = made; since = performance.now(); return; } if (performance.now() - since < SILENT * 1000) return;
+  clearInterval(looks); say(`NOT THE WALK STANDS STILL: ${part} has asked for no picture for ${SILENT} s by the wall clock. It goes round in a circle, or a question to the page has no answer`); console.log(`NOT RIGHT: ${bad + 1}, and the walk ends here`); process.exit(1);
+}, 1000); looks.unref?.(); }
 for (const [i, [is, secs, run]] of PARTS.entries()) {
   if (asked?.length && i && !asked.includes(is)) continue; const from = Date.now(), wall = clock(), pictures = made, busy = spent, before = bad; part = is; ends = from + secs * 1000; say(`-- ${is}`);
   try { await run(w); } catch (e) { if (!(e instanceof Still)) check(is, false, e instanceof Late ? `its ${secs} s are over` : String(e.stack ?? e).split('\n').slice(0, 3).join(' | ').slice(0, 400)); }

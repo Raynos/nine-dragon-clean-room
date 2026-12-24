@@ -10,6 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { BUILT, HANDS_OF, usual } from '../chain/missions.mjs';
+import { presses, REACH, rounds } from '../chain/rounds.mjs';
 
 const ID = process.env.MISSION ?? process.argv.find((x) => /^m\d+$/.test(x)) ?? 'm1', LEFT = join(import.meta.dirname, '../saves/left.json'), had = existsSync(LEFT) ? JSON.parse(readFileSync(LEFT, 'utf8')) : null, { HANDS_DIR, LEAVES, SLOW, WAY } = process.env;
 /** (tools/walk.mjs looks into the save's parts: they lie open in the file, and it writes them as the page does) */ const opened = (v) => { try { const o = JSON.parse(v); return JSON.stringify(o) === v ? o : v; } catch { return v; } };
@@ -74,26 +75,28 @@ const page = ['the page', 240, async (w) => {
 /** where he is just now, for whoever asks from outside the page */
 let last = 'he has not begun';
 /** Whoever goes round and round finds something new for ever: at twice the mission's usual time the log says so, with place and step, and so does the file slow.txt in SLOW (chain-piece.yml hands it out
- *  while he plays on). At three times it ends */
+ *  while he plays on). At three times it ends. By the wall clock: in a walk Date.now() is the page's time, and that stands still in a circle */
 function clock(w) {
-  const begun = Date.now(), most = usual(ID) * 1000, says = (word) => { const line = `NOT SO FAST: ${ID} ${word} after ${((Date.now() - begun) / 60_000).toFixed(0)} min, usual are ${(most / 60_000).toFixed(0)}: ${last}`; console.log(`   ${line}`); if (SLOW) { mkdirSync(SLOW, { recursive: true }); writeFileSync(join(SLOW, 'slow.txt'), `${line}\n`); } };
+  const begun = performance.now(), most = usual(ID) * 1000, says = (word) => { const line = `NOT SO FAST: ${ID} ${word} after ${((performance.now() - begun) / 60_000).toFixed(0)} min, usual are ${(most / 60_000).toFixed(0)}: ${last}`; console.log(`   ${line}`); if (SLOW) { mkdirSync(SLOW, { recursive: true }); writeFileSync(join(SLOW, 'slow.txt'), `${line}\n`); } };
   const looks = setInterval(async () => {
-    const t = Date.now() - begun; if (t > 3 * most) { says('is ended'); if (SLOW) writeFileSync(join(SLOW, 'ended'), ''); process.exit(1); }
+    const t = performance.now() - begun; if (t > 3 * most) { says('is ended'); if (SLOW) writeFileSync(join(SLOW, 'ended'), ''); process.exit(1); }
     if (t < 2 * most || clock.said) return; clock.said = true; if (SLOW) { mkdirSync(SLOW, { recursive: true }); await Promise.race([w.p.screenshot({ path: join(SLOW, 'slow.jpg'), type: 'jpeg', quality: 70 }).catch(() => {}), new Promise((r) => { setTimeout(r, 20_000); })]); } says('still plays');
   }, 5000); looks.unref?.(); return () => clearInterval(looks);
 }
 
 /** s without anything new until he gives up: he has gone nowhere, no beat and no step has come */
-const STUCK = 75, /** m from the arrow's point, where he presses what is offered */ REACH = 3.2;
+const STUCK = 75;
 const plays = [ID, 3000, async (w) => {
   const rings = clock(w); try { await played(w); } finally { rings(); }
 }];
 async function played(w) {
-  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0; const trail = [], begun = Date.now();
+  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0; const trail = [], begun = Date.now(), turns = rounds();
   const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
   const news = () => { still = Date.now(); };
   while (w.left() > 30) {
-    const s = await reads(w, IS, ID); if (!s) { await w.wait(500); if (Date.now() - still > 120_000) { w.check('the game stays there', false, 'no game for 120 s'); return; } continue; } if (s.done) break;
+    // (a round in which he waited for nothing: the page's time has stood still. Fifty of them are a circle, and no limit that counts by that time would ever speak)
+    if (turns.round(Date.now())) { await stops(); w.check(`${ID} goes on`, false, `HE GOES ROUND IN A CIRCLE: ${turns.n} rounds without a single picture, pressing nothing and walking nowhere: ${last}; corner ${JSON.stringify(corner)}; pressed last ${JSON.stringify(pressed)}`); return; }
+    if (turns.n) await w.wait(100); turns.begins(Date.now()); const s = await reads(w, IS, ID); if (!s) { await w.wait(500); if (Date.now() - still > 120_000) { w.check('the game stays there', false, 'no game for 120 s'); return; } continue; } if (s.done) break;
     last = `${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off` : 'none'}`;
     const deed = `${s.on} ${s.step} ${s.beat} ${s.roams}`; if (deed !== deeds) { deeds = deed; news(); backs = 0; w.say(`   ${s.on ? '' : 'not begun yet, '}${text(s)}`); } if (!was || Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z) > 2.5) { was = s; moved = Date.now(); if (backs < 8) news(); } { const l = trail.at(-1); if (s.roams && (!l || far(s, l) > 1)) { trail.push({ x: s.x, y: s.y, z: s.z }); if (trail.length > 40) trail.shift(); } }
     if (s.down && !downs) { falls++; w.say(`   HE IS BEATEN, or has fallen: ${text(s)}`); } downs = s.down;
@@ -107,14 +110,13 @@ async function played(w) {
     if (s.asks) { await w.key('Digit1', 1800); await w.wait(500); continue; } if (s.talks) { await w.key('Enter'); await w.wait(700); news(); continue; }
     if (s.after && s.fights) { const r = await w.e.fight(60, () => false); w.say(`   a fight: ${JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, low: r.low, max: r.max, by: r.by })}`); if (r.blows) news(); continue; }
     if (!s.goal) { await w.wait(500); continue; } if (s.area !== been) { been = s.area; w.say(`   he comes to ${been || 'nowhere'}: ${s.goal.long ?? '?'} m on foot by ${s.goal.by || 'here'}`); }
-    const { to, by } = s.goal, near = Math.min(far(s, to), far(s, s.goal.at)), level = Math.min(Math.abs(s.y - to.y), Math.abs(s.y - s.goal.at.y)) < 3;
+    const { to, by } = s.goal;
     if (by === 'a travel stop' && far(s, to) < 3) {
       const id = await reads(w, (g) => { const c = window.one.mmo.city, best = c.stops.filter((x) => !x.here).sort((a, b) => Math.hypot(a.at.x - g.x, a.at.z - g.z) - Math.hypot(b.at.x - g.x, b.at.z - g.z))[0]; if (best && !c.not) c.go?.(best.id); return best?.id ?? null; }, s.goal.at); w.say(`   nobody can walk there: by the map he travels to ${id}`); await w.wait(6000); continue;
     }
     // what is offered where the arrow points: at the goal itself whatever it is, at a corner on the way only what takes him on. (He ate at every cart that stood at a corner, 24 December 2026)
-    const word0 = s.use ?? s.prompt?.text ?? '', takesOn = far(s, s.goal.at) < REACH || /^(Go|Get|Ride|Step|Climb|Jump|Call|Take the lift|Open|Let|Cross|Swing|Slide)\b/.test(word0);
-    if (takesOn && near < REACH && level && (s.use || s.prompt?.hold || s.prompt?.press)) {
-      const word = s.use ?? s.prompt.text; if (word !== pressed.word) pressed = { word, at: -1e9, n: 0 };
+    const word = presses(s); if (word !== null) {
+      if (word !== pressed.word) pressed = { word, at: -1e9, n: 0 };
       if (Date.now() - pressed.at > 4000 && pressed.n < 6) { pressed.at = Date.now(); pressed.n++; w.say(`   he presses "${word}" at ${text(s)}`); if (s.prompt?.hold) { await w.p.keyboard.down('KeyE'); await w.wait(s.prompt.hold * 1000 + 400); await w.p.keyboard.up('KeyE'); } else await w.key({ jump: 'Space', grapple: 'KeyQ', attack: 'KeyC' }[s.use ? '' : s.prompt.press] ?? 'KeyE'); await w.wait(1500); continue; }
     }
     if (far(s, to) < 0.5) { await w.wait(400); continue; }
@@ -124,7 +126,7 @@ async function played(w) {
     if (Date.now() - moved > 5000 && Date.now() - moved < 9000) { w.say(`   he hangs at ${text(s)}, and leaps`); await w.e.free(); await w.p.evaluate((yaw) => { window.one.game.cam.yaw = yaw; }, Math.atan2(corner.x - s.x, corner.z - s.z) + Math.PI); for (let i = 0; i < 2; i++) { await w.e.hold('KeyW', true); await w.wait(250); await w.e.hold('Space', true); await w.wait(150); await w.e.hold('Space', false); await w.wait(1100); await w.e.hold('KeyW', false); await w.wait(200); } const n = await reads(w, IS, ID); if (n && Math.hypot(n.x - s.x, n.z - s.z) > 1) continue; }
     // (hung somewhere: back the way he came, further each time, and once more)
     if (Date.now() - moved > 9000 && backs < 8 && trail.length > 2) { backs++; w.say(`   he hangs at ${text(s)}, and goes back ${Math.min(trail.length, 2 + 2 * backs)} steps`); for (const t of trail.splice(-(2 + 2 * backs)).reverse()) await w.e.walk(t.x, t.z, 0.5, 3, { flat: true }); moved = Date.now(); corner = null; continue; }
-    await w.e.walk(corner.x, corner.z, 0.35, 5, { flat: Date.now() - still < 12_000, run: true, until: async () => { const n = await reads(w, IS, ID); return !n || !n.roams || n.talks || n.down || (n.after && n.fights) || !n.goal || Math.hypot(n.goal.to.x - to.x, n.goal.to.y - to.y, n.goal.to.z - to.z) > 0.6 || (n.use && n.use !== pressed.word && Math.min(far(n, n.goal.to), far(n, n.goal.at)) < REACH - 0.7); } });
+    await w.e.walk(corner.x, corner.z, 0.35, 5, { flat: Date.now() - still < 12_000, run: true, until: async () => { const n = await reads(w, IS, ID); return !n || !n.roams || n.talks || n.down || (n.after && n.fights) || !n.goal || Math.hypot(n.goal.to.x - to.x, n.goal.to.y - to.y, n.goal.to.z - to.z) > 0.6 || ![null, pressed.word].includes(presses(n, REACH - 0.7)); } }); /* (only for what he will press: at a food cart every step ended before it began) */
   }
   await stops(); const s = await reads(w, IS, ID); if (!w.check(`${ID} is over`, !!s?.done, `${((Date.now() - begun) / 1000).toFixed(0)} s, beaten ${falls} times; ${text(s)}`)) return;
   // the film after it, and a word or two: then he is free

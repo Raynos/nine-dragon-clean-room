@@ -1,0 +1,21 @@
+// The long run's player (tools/walks/the-chain.mjs) on his way: he stops only for what he will press, and whoever goes round in a circle is noticed.
+import { expect, it } from 'vitest';
+
+interface At { x: number; y: number; z: number }
+const { MOST, presses, REACH, rounds } = (await import('../../tools/chain/rounds.mjs' as string)) as { MOST: number; REACH: number; presses(s: object, near?: number): string | null; rounds(most?: number): { n: number; round(clock: number): boolean; begins(clock: number): void } };
+const cart: At = { x: 78.5, y: 250.1, z: 119.9 }, corner: At = { x: 79, y: 250, z: 119 }, far: At = { x: 160, y: 281, z: 70 };
+const at = (here: At, word: string, to: At = corner, goal: At = far): object => ({ ...here, use: word, prompt: null, goal: { at: goal, to } });
+
+it('on his way he stops for nothing that he will not press: food, seats, shops, side jobs, travel stops, games', () => {
+  for (const word of ['Eat', 'Eat a bowl of noodles', 'Sit down', 'Talk to the keeper', 'Buy', 'Look at the wares', 'Take the job', 'Travel', 'Play', 'Read', 'Look out', 'Hang here', 'Pick up', 'Search']) for (const near of [REACH, REACH - 0.7]) expect(presses(at(cart, word), near), word).toBeNull();
+});
+it('but for what takes him on, and at the goal for whatever it is', () => {
+  for (const word of ['Open', 'Go in', 'Ride up', 'Climb', 'Call the lift', 'Step aboard']) expect(presses(at(cart, word)), word).toBe(word);
+  expect(presses(at(cart, 'Eat', corner, corner))).toBe('Eat'); expect(presses({ ...at(cart, ''), use: null, prompt: { press: 'jump', text: 'Jump', hold: 0 } })).toBe('Jump');
+});
+it('not for a word on another floor, nor far from the arrow', () => { expect(presses(at({ ...cart, y: 256 }, 'Open'))).toBeNull(); expect(presses(at({ ...cart, x: 60 }, 'Open'))).toBeNull(); expect(presses({ ...cart, use: 'Open', prompt: null, goal: null })).toBeNull(); });
+it('whoever ends a step for a word ends it only where he would press it', () => { for (const word of ['Eat', 'Open']) for (let d = 0; d < 5; d += 0.1) { const s = at({ ...corner, x: corner.x + d }, word); if (presses(s, REACH - 0.7)) expect(presses(s)).toBe(word); } });
+/** the head of the player's loop, with a clock of its own; `body` says how many ms each round waited */
+function plays(body: (k: number) => number, most: number): number | null { const turns = rounds(); let clock = 0; for (let k = 0; k < most; k++) { if (turns.round(clock)) return k; if (turns.n) clock += 100; turns.begins(clock); clock += body(k); } return null; }
+it('a circle is noticed after fifty rounds, although the loop itself waits a little in each', () => { expect(plays(() => 0, 1000)).toBe(MOST); });
+it('and whoever waits now and then goes round in none', () => { expect(plays((k) => (k % 10 ? 0 : 50), 1000)).toBeNull(); expect(plays(() => 16, 1000)).toBeNull(); expect(plays((k) => (k < 100 ? 16 : 0), 1000)).toBe(100 + MOST); });
