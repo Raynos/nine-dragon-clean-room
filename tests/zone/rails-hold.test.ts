@@ -30,7 +30,7 @@ import { Edge, closed, gateSolid, shuts } from '../../src/zone/city/edge';
 import { unpackLand, type Land } from '../../src/zone/city/land';
 import { undress } from '../../src/zone/city/undress';
 import { dropsIn, type Drop } from '../../tools/zone/find-drops';
-import { bodyOf } from '../../src/zone/city/bodies';
+import { bodiesOf, bodyOf } from '../../src/zone/city/bodies';
 import { drawnOf, piecesOf, railDrawn, rowOf, type Drawn, type SeenOnly, lies, type Piece } from '../../tools/zone/find-drawn';
 import { RIM as YARD_RIM } from '../../src/districts/edge-gate-yard/where';
 import { CORNER, D, HALF } from '../../src/districts/wire-bridge/where';
@@ -43,7 +43,7 @@ const LEAPS = 3;
 /** Here a railing that one sees and cannot walk over is enough, and nothing unseen stands over it (decided by the lead, 24 December 2026): no mission's beat plays in these streets, and whoever roams is held by no
  *  edge in any case. What is tried here instead: that he does not get over it without a leap */
 const SEEN: ReadonlySet<string> = new Set(['the-arches', 'foundry-stair', 'black-streets-west', 'dyers-hall', 'gorge-lift', 'gorge-stairs', 'tea-terraces', 'dam-gardens', /* the round tower's railing, seen from its three neighbours too */ 'scrap-yard', 'pot-line', 'round-tower', 'lantern-hoist',
-  /* the galleries round the opening between the square and the market: under them is the market's floor, 11 m down, which hurts and does not kill, and stairs lead up again. All other railings there keep their edges */ 'dragon-gate', 'night-market', /* one railing at the lunch line's wall */ 'north-road', /* the quay's chain, both bridges: mission 11 plays in a room under the quay, and west of it */ 'riverside', 'wheel-makers', /* one short railing before the hall in the south */ 'coffin-row']);
+  /* the galleries round the opening between the square and the market: under them is the market's floor, 11 m down, which hurts and does not kill, and stairs lead up again. All other railings there keep their edges */ 'dragon-gate', 'night-market', /* one railing at the lunch line's wall */ 'north-road', /* the quay's chain, both bridges: mission 11 plays in a room under the quay, and west of it */ 'riverside', 'wheel-makers']);
 /** Known, being mended: how many railings of an open district have no edge yet, and whose it is. A number may only go down; whoever lays the last edge takes the line out */
 const OWED: Readonly<Record<string, readonly [railings: number, whose: string]>> = {};
 /** Known, being mended (23 December 2026): how many drawn floors of an open district hold nobody, and whose it is. A number may only go down: one place more than it says is red, and
@@ -192,7 +192,8 @@ for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.D
   const { place, all } = await placeOf(card), floors = env.BAKE || env.BARE ? null : floorsOf(card, place); if (env.FLOORS) { thickOf(card, place, all); return; } const rails = railsIn(card, all, place, nav); if (env.BAKE) rows[card.id] = rails.filter((r) => !r.held).map((r) => r.edge);
   const laid = Object.values(rows).flat().map(edge).filter((b) => near(b, areasOf(card)));
   // (all of them, not only those that he leaps at)
-  const bare = railsIn(card, [...all, ...laid], place, nav).filter((r) => !r.held);
+  /* (the bodies a tool laid along a drawn railing need none: one sees them and cannot walk through) */ const seenOnes = await bodiesOf(card.id), along = (r: Rail): boolean => seenOnes.some((b) => { const q = spread(b); return Math.abs(r.x - q.x) < q.hx + .3 && Math.abs(r.z - q.z) < q.hz + .3 && Math.abs(r.foot - (q.y - q.hy)) < 2 * q.hy; });
+  const bare = railsIn(card, [...all, ...laid], place, nav).filter((r) => !r.held && !along(r));
   const [owed, by] = env.ALL ? [0, ''] : OWED[card.id] ?? [0, '']; if (owed) console.warn(bare.length ? `KNOWN ${card.id} (${by}): ${bare.length} of ${owed} railings over a drop still have no edge: node tools/zone/rails.mjs ${card.id}` : `MENDED ${card.id}: take its line out of OWED`);
   const seen = !env.ALL && SEEN.has(card.id); if (seen) expect(Array.from({ length: Math.min(8, bare.length) }, (_, i) => bare[Math.floor(i * bare.length / Math.min(8, bare.length))]!).filter((r) => runsOver(place, r, [false])).map((r) => [r.x, r.foot, r.z].map((v) => v.toFixed(1)).join(', ')), 'railings he walks over, without a leap').toEqual([]);
   if (!env.BARE && !seen && bare.length > owed) expect(bare.map((r) => [r.x, r.foot, r.z].map((v) => v.toFixed(1)).join(', ')), `railings over a drop without an edge: node tools/zone/rails.mjs ${card.id}`).toEqual([]);
