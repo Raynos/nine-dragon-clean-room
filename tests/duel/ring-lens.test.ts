@@ -26,3 +26,13 @@ it.each([['wide', 16 / 9], ['upright', 390 / 844]] as const)('the lens stays low
   }
   expect(deg).toBeLessThan(15); expect(bad).toBe(0);
 });
+// Captain Yip sent him past her, and by thumb on an upright phone he did not get round to her again: with a wall near, the lens looked for room on the far side while he pulled towards her.
+it('goes no further from the other one, once out of the picture, while his thumb is on it', { timeout: 60_000 }, async () => {
+  const phys = await Physics.create(), place = new Place(phys, { solids: [block(-9, 9, -1, 0, -9, 9, 'floor'), block(-9, -1.6, 0, 4, -9, 9), block(1.6, 9, 0, 4, -9, 9)], anchors: [], updrafts: [], labels: [] } as never); let away = 0, stuck = 0;
+  for (const side of [1, -1]) for (const x of [-1.1, 0, 1.1]) for (const off of [1.2, 1.6, 2, 2.4]) {
+    const at = { x, y: 0.03, z: 0 }, hero = new Climber(place, at, 0), fight = new Fight({ level: 12, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -9, y: -1, z: -9 }, max: { x: 9, y: 4, z: 9 } }) } as never), foe = fight.spawn('cleaver_boy', 12, { x: 0, y: 0, z: -3 }), cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(); foe.wake(); foe.begin = () => {}; foe.hold(1e6); framing.duel = true;
+    const to = Math.atan2(at.x - foe.pos.x, at.z - foe.pos.z); cam.yaw = to + side * off; fight.halfView = 0.36; let was = off;
+    for (let i = 0; i < 90; i++) { hand.now += 1 / 60; hero.teleport(at); fight.tick(hand, { yaw: cam.yaw, pitch: cam.pitch }); fight.fighter.hp = fight.fighter.maxHp; cam.turn(0, 0.00001); framing.update(1 / 60, hero.pos, 390 / 844); cam.update(1 / 60, framing.hangs(hero.pos, 1 / 60), 390 / 844); const now = Math.abs(angDiff(cam.yaw, to)); if (was > 0.4) away = Math.max(away, now - was); if ((framing as unknown as { stuck: boolean }).stuck) stuck++; was = now; }
+  }
+  expect(stuck).toBeGreaterThan(0); expect(away).toBeLessThan(0.002);
+});

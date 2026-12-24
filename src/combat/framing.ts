@@ -245,7 +245,7 @@ export class Framing {
       if (free) for (const o of FRAME.round) for (const s of [1, -1]) look(to + o * s, s);
     }
     // No room behind him, and the player's hand is on the picture or his feet are going: it may go round all the same, to the nearest side with room. (Not while it still stands far off and sees him: that is only something going by)
-    if (!free && (tight || (!this.duel && this.close(feet) && here < (this.lose || this.stuck ? FRAME.enough : FRAME.stuck)))) { const from = best; for (const o of FRAME.aside) for (const s of [1, -1]) look(cam.yaw + o * s, 0); this.stuck = best > from && Math.abs(angDiff(cam.yaw, yaw)) > 0.02; }
+    if (!free && (tight || (!this.duel && this.close(feet) && here < (this.lose || this.stuck ? FRAME.enough : FRAME.stuck)))) { const from = best, off = Math.abs(angDiff(cam.yaw, to)); /* (in a duel, with the other one out of the picture, only towards him: it pulled the other way while the thumb went round to him, and neither got there) */ for (const o of FRAME.aside) for (const s of [1, -1]) if (!this.duel || off < this.fight.halfView || Math.abs(angDiff(cam.yaw + o * s, to)) < off) look(cam.yaw + o * s, 0); this.stuck = best > from && Math.abs(angDiff(cam.yaw, yaw)) > 0.02; }
     else this.stuck = !this.duel && free && this.lose && this.close(feet) && here < FRAME.enough;
     // (nose to nose there is no line to step off)
     if (free && near > 0.6) for (const o of this.duel ? this.own.off : FRAME.off) for (const s of o ? [1, -1] : [0]) look(to + o * s, s);
