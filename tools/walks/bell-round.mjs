@@ -1,6 +1,6 @@
 // The bell makers' round, by keys: out of Kite Roofs' lane through the gate in the cane fence, round three sides of the gardens' pier to the south's end and all the way back; through the arch into the lane of poles; the cracked bell, found by ear three times;
 // the bar of tin for the tuner; what lies behind the houses; and the view. As one is who comes there: on level 16.
-export const reads = [['src/districts/bell-round/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']], save = 'after-mission-6', as = { level: 16, coins: 300 };
+export const save = 'after-mission-6', as = { level: 16, coins: 300 };
 const Y = 395.1, RING = [[203, -133], [205.6, -133], [209, -134.6], [208.8, -145], [210.5, -150.5], [210.6, -157.4], [213.5, -158.8], [218, -160.9], [226, -161.4], [230.6, -161.8], [231.6, -156.4], [241, -155.6], [248.6, -153.4], [247.6, -141], [243, -138], [240.5, -134], [239, -118.5], [234, -114.8], [230, -112.2], [220, -112.9]], ARM = [[209, -133.6], [211.9, -131.4], [212.2, -127], [212.3, -121], [210.4, -118]];
 async function goes(w, what, way) {
   for (const [i, [x, z]] of way.entries()) { await w.e.walk(x, z, .7, 16, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > 1.4 || Math.abs(v.y - 395) > .8 || v.hp <= 0) return w.check(what, false, `corner ${i + 1} of ${way.length}, meant ${x}, ${z}; ${w.text(v)}`); }

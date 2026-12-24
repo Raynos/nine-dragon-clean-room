@@ -1,7 +1,6 @@
 // The four small yards by fingers on an upright phone: in at the way in by the thumb on the stick, and each one's job done, taken and handed over by a tap on the word that the screen shows.
 // (Their walks by keys: painters-yard, ice-yard, sign-yard, bell-round.)
 export const touch = true, save = 'after-mission-6', as = { level: 16, coins: 60 }, size = { width: 390, height: 844 };
-export const reads = [['src/districts/bell-round/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
 const STICK = [86, 640], S = 0, E = Math.PI / 2;
 /** the box with these words, if nothing lies over it: its middle (as in rooms-seven.mjs) */
 const word = (w, says) => w.p.evaluate((says) => { for (const e of document.querySelectorAll('.hint-box')) { const r = e.getBoundingClientRect(); if (!r.width || !e.textContent.includes(says)) continue; const x = r.x + r.width / 2, y = r.y + r.height / 2, top = document.elementFromPoint(x, y); if (top && (top === e || e.contains(top))) return [x, y]; } return null; }, says);

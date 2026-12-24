@@ -1,5 +1,5 @@
 // The bell makers' round, in city metres: what its card, its plan and its people all need. (The card is loaded by every player at the start: nothing heavy here.)
-/** One word opens it: the card, and the gate in the cane fence of Kite Roofs (../kite-roofs). It stays shut until it is walked by keys (tools/walks/bell-round.mjs) */ export const STANDS: boolean = false;
+/** One word opens it: the card, and the gate in the cane fence of Kite Roofs (../kite-roofs). It stays shut until it is walked by keys (tools/walks/bell-round.mjs) */ export const STANDS: boolean = true;
 /** the city's own ground, 16 m under the Cloud Gardens */ export const Y = 395;
 /** the gate in Kite Roofs' cane fence */ export const GATE = { x: 205, z: -133, wide: 3 } as const;
 type XZ = readonly [x: number, z: number];
