@@ -10,7 +10,7 @@ import { KITCHEN, RACK, bricked, kitchen, overhead, slag } from './bend';
 import { rail } from '../../look/parts/parts';
 import { hall, hallShade, hallSolids, inHall } from './hall';
 import { CUT, STAIR, around, east, rails, stairHead, west } from './stair';
-import { BED, CHANNEL, COOLING, DEEP, FLOOR, FURNACE, GLOWS, GRATE, GRILLE, HAMMER, OPEN, PASSAGE, PIECE, PLATE, PLATES, SHOPS, TAP, inPassage, south, spot } from './where';
+import { BED, CHANNEL, COOLING, DEEP, FLOOR, FURNACE, GLOWS, GRATE, GRILLE, HAMMER, OPEN, PASSAGE, PIECE, PLATE, PLATES, SHOPS, TAP, WEST, inPassage, south, spot } from './where';
 import { BRICK, EMBER, IRON, RUST, SAND, SOOT, TIN, WHITE, WOOD, works } from './works';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
@@ -125,8 +125,8 @@ export function solidsOf(): Flat[] {
   out.push(flat(KITCHEN.s, KITCHEN.q, KITCHEN.half, KITCHEN.deep, 0, KITCHEN.high));
   for (const o of SHOPS) if (o.kind === 'bricked') { const a = o.turn * Math.PI / 180, d = DEEP / 2 + RACK.out / 2 + .02; out.push({ x: o.x + Math.sin(a) * d + Math.cos(a) * RACK.x, y: FLOOR + RACK.high / 2, z: o.z + Math.cos(a) * d - Math.sin(a) * RACK.x, hx: RACK.half + .1, hy: RACK.high / 2, hz: RACK.out / 2 + .04, yaw: a }); }
   // the workshop one walks through: its two sides, what is over the passage, and the screens behind it
-  { const o = SHOPS[PASSAGE.shop]!, { half: w, high, out: far } = PASSAGE, yaw = o.turn * Math.PI / 180, h = o.wide / 2, part = (x0: number, x1: number, z0: number, z1: number, low: number, top: number): void => { const [x, , z] = inPassage((x0 + x1) / 2, (z0 + z1) / 2); out.push({ x, y: FLOOR + (low + top) / 2, z, hx: (x1 - x0) / 2, hy: (top - low) / 2, hz: (z1 - z0) / 2, yaw }); };
-    part(-h, -w, -DEEP, 0, 0, o.high); part(w, h, -DEEP, 0, 0, o.high); part(-w, w, -DEEP, 0, high, o.high); for (const k of [-1, 1]) part(k * (w + .05) - .05, k * (w + .05) + .05, -DEEP - far, -DEEP, 0, 2.9); }
+  for (const { shop, out: far } of [PASSAGE, WEST]) { const o = SHOPS[shop]!, { half: w, high } = PASSAGE, yaw = o.turn * Math.PI / 180, h = o.wide / 2, part = (x0: number, x1: number, z0: number, z1: number, low: number, top: number): void => { const [x, , z] = inPassage((x0 + x1) / 2, (z0 + z1) / 2, 0, shop); out.push({ x, y: FLOOR + (low + top) / 2, z, hx: (x1 - x0) / 2, hy: (top - low) / 2, hz: (z1 - z0) / 2, yaw }); };
+    part(-h, -w, -DEEP, 0, 0, o.high); part(w, h, -DEEP, 0, 0, o.high); part(-w, w, -DEEP, 0, high, o.high); if (far) for (const k of [-1, 1]) part(k * (w + .05) - .05, k * (w + .05) + .05, -DEEP - far, -DEEP, 0, 2.9); }
   out.push(...hallSolids(), ...GAPS.map((g) => ({ x: g.x, y: FLOOR + g.high / 2, z: g.z, hx: g.half, hy: g.high / 2, hz: .1, yaw: g.turn * Math.PI / 180 })));
   for (const [u, k, turn] of COOLING) { const b = flat(u, k, 1.25, 1.05, 0, .27); out.push({ ...b, yaw: b.yaw + turn * Math.PI / 180 }); }
   for (let i = 1; i < EDGE.length; i++) { const [ax, , az] = spot(EDGE[i - 1]!, OPEN.q), [bx, , bz] = spot(EDGE[i]!, OPEN.q); out.push({ x: (ax + bx) / 2, y: FLOOR + HOLDS / 2, z: (az + bz) / 2, hx: .06, hy: HOLDS / 2, hz: Math.hypot(bx - ax, bz - az) / 2 + .1, yaw: Math.atan2(bx - ax, bz - az) }); }
@@ -147,8 +147,8 @@ function doors(s: Shape): void {
 }
 export const shapes: Shapes = () => {
   const b = new Block({ ground: FLOOR }), s = b.walls, wet = new Shape(); for (const g of GLOWS) s.lamp({ at: spot(g.s, g.q, 1.5), colour: colour(.6), power: g.power * USUAL, reach: 9, kind: 'lamp' });
-  floor(wet); patches(wet); { const { half: w, out } = PASSAGE, z = -DEEP - out; wet.quad(inPassage(-w, .5), inPassage(w, .5), inPassage(w, z), inPassage(-w, z), SLAB, { normal: [0, 1, 0], uv: [[-w, .5], [w, .5], [w, z], [-w, z]] }); } channel(s); furnace(s); tapLever(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
-  SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 3, bricked)); }); overhead(s); slag(s); kitchen(s); doors(s); dusk(s); if (STAIR.open) stairHead(s);
+  floor(wet); patches(wet); for (const { shop, out } of [PASSAGE, WEST]) { const { half: w } = PASSAGE, z = -DEEP - out, p = (x: number, q: number) => inPassage(x, q, 0, shop); wet.quad(p(-w, .5), p(w, .5), p(w, z), p(-w, z), SLAB, { normal: [0, 1, 0], uv: [[-w, .5], [w, .5], [w, z], [-w, z]] }); } channel(s); furnace(s); tapLever(s); bed(s); grille(s); about(s); cooling(s); hall(s, wet); gaps(s); rail(s, EDGE.map((u) => spot(u, OPEN.q)), { paint: RUST });
+  SHOPS.forEach((o, i) => { const a = o.turn * Math.PI / 180; s.at([o.x + Math.sin(a) * DEEP / 2, FLOOR, o.z + Math.cos(a) * DEEP / 2], o.turn, () => works(s, o, i + 3, bricked, i === WEST.shop)); }); overhead(s); slag(s); kitchen(s); doors(s); dusk(s); if (STAIR.open) stairHead(s);
   const own = solidsOf(), shade = [...own.filter((q) => q.hx * q.hz > .4), ...bodies(), ...hallShade()];
   const lens = overWay([s], shade, [...[2.5, 8, 14, 20].map((z) => inHall(3.8, z)), ...[27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 86].map((u) => spot(u, 1))].map((at) => ({ at, free: 6 })));
   return { look: { shapes: { foundry: s }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: s.lamps, prints: [], solids: shade, ground: { solids: own.map(stops) } };

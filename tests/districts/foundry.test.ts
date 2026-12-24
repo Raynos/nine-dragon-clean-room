@@ -25,7 +25,7 @@ test('nobody stands or walks in what is solid or in the melt, and the grille lie
 });
 test('the melt\'s lamps are the first of the street, and all of it is light enough for a phone', () => {
   const s = shapes({ phone: false }); GLOWS.forEach((g, i) => { expect(s.lamps[i]!.at[0]).toBeCloseTo(spot(g.s, g.q)[0], 5); }); const [fx, , fz] = spot(FURNACE.s, FURNACE.q), f = s.lamps[GLOWS.length]!.at; expect(Math.hypot(f[0] - fx, f[2] - fz)).toBeLessThan(3);
-  const n = Object.values(s.look.shapes).reduce((a, q) => a + q.triangles, 0) + s.look.wet!.triangles; expect(n).toBeGreaterThan(20_000); expect(n).toBeLessThan(400_000); /* (one of them over the board to the dyers' lift; a phone takes the strongest six) */ expect(s.lamps.length).toBeLessThan(41);
+  const n = Object.values(s.look.shapes).reduce((a, q) => a + q.triangles, 0) + s.look.wet!.triangles; expect(n).toBeGreaterThan(20_000); expect(n).toBeLessThan(400_000); /* (one of them over the board to the dyers' lift, one in the passage to the slag road; a phone takes the strongest six) */ expect(s.lamps.length).toBeLessThan(42);
 });
 test('the tap opened by hand begins a new pour, closed it ends this one, and by itself it opens again', () => {
   const go = (s: number): void => { for (let i = 0; i < s * 10; i++) passes(.1); }; tap(false); go(90); expect(heat(5)).toBeLessThan(BURNS); tap(true); expect(since()).toBe(0); go(4); expect(heat(5)).toBe(1); expect(heat(19)).toBeLessThan(BURNS);

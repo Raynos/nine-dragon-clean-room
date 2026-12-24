@@ -5,7 +5,7 @@ import { awning, pipes, shutFront, wallWith, window } from '../../look/parts/par
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { STANDS as LIFT } from '../gorge-lift/where';
-import { DEEP, PASSAGE, type Shop } from './where';
+import { DEEP, PASSAGE, WEST, type Shop } from './where';
 
 export const SOOT: Paint = { scan: 'concrete-dark', tint: [.62, .56, .52], grime: 1, wet: .15 }, WALL: Paint = { scan: 'concrete-stained', tint: [.66, .58, .52], grime: 1, wet: .15 }, TIN: Paint = { scan: 'roof-tin', tint: [.62, .5, .42], grime: 1, wet: .2 }, IRON: Paint = { scan: 'metal-flaking', tint: [.42, .39, .38], grime: .8, wet: .15 }, RUST: Paint = { scan: 'metal-flaking', tint: [.85, .5, .34], grime: .9, wet: .1 }, WOOD: Paint = { scan: 'wood-dark', tint: [.62, .5, .42], grime: .9 }, SAND: Paint = { scan: 'plain', tint: [.075, .06, .05], wet: 0 }, BRICK: Paint = { scan: 'paving-blocks', tint: [.72, .42, .32], grime: 1, wet: .05 };
 /** a bar's bare cut, and what still glows in a hearth */
@@ -48,29 +48,29 @@ function moulds(s: Shape, w: number, r: () => number): void {
 
 /** old paint, worn: the one cool colour among rust and soot, so that the fire beside it is orange and not everything */
 const TEAL = [.2, .46, .45] as const;
-/** The workshop one walks through to the river: walls black from a fire that is out, old bars along them, and a lamp in the middle of its ceiling */
-function through(s: Shape, half: number, top: number, r: () => number): void {
-  const { half: w, high, out } = PASSAGE, z = -DEEP;
+/** The workshop one walks through, to the river or, in the `west`, to the slag road: walls black from a fire that is out, old bars along them, and a lamp in the middle of its ceiling */
+function through(s: Shape, half: number, top: number, r: () => number, west: boolean): void {
+  const { half: w, high } = PASSAGE, { out } = west ? WEST : PASSAGE, z = -DEEP;
   for (const k of [-1, 1]) {
     const a = k * w; if (k < 0) s.quad([a, 0, 0], [a, 0, z], [a, high, z], [a, high, 0], { ...SOOT, tint: [.5, .42, .38] }); else s.quad([a, 0, z], [a, 0, 0], [a, high, 0], [a, high, z], { ...SOOT, tint: [.5, .42, .38] });
     s.box([Math.min(a, a - k * .1), 0, z], [Math.max(a, a - k * .1), .14, 0], SOOT, { bevel: .02, skip: 'yzZ' });
     // behind it a screen of tin on each side, out to the edge of the deck: one gets to the bank, and not behind the houses
-    s.box([Math.min(a, a + k * .06), 0, z - out], [Math.max(a, a + k * .06), 2.9, z], TIN, { skip: 'y' }); for (const y of [.5, 1.7, 2.7]) s.box([Math.min(a, a - k * .06), y, z - out], [Math.max(a, a - k * .06), y + .08, z], IRON, { skip: 'zZ' });
+    if (out) { s.box([Math.min(a, a + k * .06), 0, z - out], [Math.max(a, a + k * .06), 2.9, z], TIN, { skip: 'y' }); for (const y of [.5, 1.7, 2.7]) s.box([Math.min(a, a - k * .06), y, z - out], [Math.max(a, a - k * .06), y + .08, z], IRON, { skip: 'zZ' }); }
     for (let i = 0; i < 7; i++) { const q = -1 - i * .16 - (k > 0 ? 2.2 : .6), h = 1.6 + r() * 1.2; s.tube([[a - k * .34, .02, q], [a - k * .05, h, q - .04]], .02 + r() * .016, i % 3 ? IRON : RUST, 6, true); }
   }
   // over it, to the street: this is also the way up to the Night Market, by the dyers' lift
-  if (LIFT) s.at([0, high + .22, .04], 0, () => shopBoard(s, 'night-market', { wide: 3, tall: .8, seed: 41 }));
+  if (LIFT && !west) s.at([0, high + .22, .04], 0, () => shopBoard(s, 'night-market', { wide: 3, tall: .8, seed: 41 }));
   s.quad([-w, high, z], [w, high, z], [w, high, 0], [-w, high, 0], SOOT); for (const q of [-1.3, -3.1, -4.9]) s.box([-w, high - .2, q - .08], [w, high, q + .08], IRON, { skip: 'xXY' });
   s.at([0, 0, z], 180, () => { wallWith(s, [-half, 0, half, top], [[-w, 0, w, high]], WALL, .3, SOOT); s.box([-w - .1, high, 0], [w + .1, high + .16, .1], IRON, { bevel: .02, skip: 'z' }); });
   s.tube([[0, high - .2, -3.1], [0, high - .55, -3.1]], .01, SAND, 4); s.tube([[0, high - .56, -3.1], [0, high - .7, -3.1]], .13, IRON, 10, true); s.tube([[0, high - .7, -3.1], [0, high - .8, -3.1]], .05, WHITE, 8, true); s.lamp({ at: [0, high - 1, -3.1], colour: [1, .5, .22], power: 34, reach: 9, kind: 'room' });
 }
 /** `bricked`: what is drawn where the shutter was, `w` to both sides of the middle and `high` (bend.ts) */
-export function works(s: Shape, o: Shop, seed: number, bricked: (s: Shape, w: number, high: number) => void): void {
+export function works(s: Shape, o: Shop, seed: number, bricked: (s: Shape, w: number, high: number) => void, west = false): void {
   const r = dice(seed * 31 + 5), half = o.wide / 2, w = half - .24, top = o.high, back = -DEEP, floors = Math.round((top - HIGH) / 2.7), side = seed % 2 ? 1 : -1, wall = seed % 3 === 1 ? { ...WALL, tint: [.72, .54, .44] as const } : WALL;
   const wins: [number, number, number, number][] = []; for (let f = 0; f < floors; f++) for (const x of [-half * .52, half * .42]) wins.push([x - .62, HIGH + .75 + f * 2.75, x + .62, HIGH + 1.95 + f * 2.75]);
   wallWith(s, [-half, 0, half, top], [o.kind === 'through' ? [-PASSAGE.half, 0, PASSAGE.half, PASSAGE.high] : [-w, 0, w, HIGH - .35], ...wins], wall, .3, SOOT); for (const k of [-1, 1]) s.box([k > 0 ? half - .02 : -half, 0, back], [k > 0 ? half : -half + .02, top, 0], TIN, { skip: k > 0 ? 'yYzZx' : 'yYzZX' });
   wins.forEach((h, i) => window(s, { at: [h[0], h[1]], wide: 1.24, tall: 1.2, lit: r() < .55 ? .42 : 0, room: 3 + ((seed * 5 + i) % 6), tint: [.55, .5, .46], cage: r() < .35, cool: r() < .25 }));
-  if (o.kind === 'through') through(s, half, top, r); else if (o.kind === 'bricked') s.at([0, 0, 0], 0, () => bricked(s, w, HIGH - .35)); else if (o.kind === 'shut') s.at([0, 0, 0], 0, () => shutFront(s, { wide: w * 2, high: HIGH - .35, tint: TEAL }));
+  if (o.kind === 'through') through(s, half, top, r, west); else if (o.kind === 'bricked') s.at([0, 0, 0], 0, () => bricked(s, w, HIGH - .35)); else if (o.kind === 'shut') s.at([0, 0, 0], 0, () => shutFront(s, { wide: w * 2, high: HIGH - .35, tint: TEAL }));
   else {
     s.quad([-w, 0, 0], [w, 0, 0], [w, 0, -ROOM], [-w, 0, -ROOM], { ...SOOT, tint: [.4, .36, .34] }); s.quad([-w, 0, -ROOM], [w, 0, -ROOM], [w, HIGH, -ROOM], [-w, HIGH, -ROOM], SOOT); s.quad([-w, 0, 0], [-w, 0, -ROOM], [-w, HIGH, -ROOM], [-w, HIGH, 0], SOOT); s.quad([w, 0, -ROOM], [w, 0, 0], [w, HIGH, 0], [w, HIGH, -ROOM], SOOT); s.quad([-w, HIGH, -ROOM], [w, HIGH, -ROOM], [w, HIGH, 0], [-w, HIGH, 0], SOOT);
     s.at([0, 0, 0], 0, () => { if (o.kind === 'forge') hearth(s, -side * .7, side); else if (o.kind === 'bars') bars(s, w - .1, r); else moulds(s, w - .05, r); if (o.sells) counter(s, -side * SELLS.at); });

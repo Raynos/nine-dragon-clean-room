@@ -9,16 +9,16 @@ async function goes(w, what, way, y, slack = .7) {
 }
 const rides = async (w, up) => { const from = Date.now(); let v = await w.until((q) => (up ? q.y > Y - .3 : q.y < LOW + .5), 75); await w.wait(1400); v = await w.is(); w.check(up ? 'it takes him up to the yard' : 'it takes him down to the slag road', Math.abs(v.y - (up ? Y : LOW)) < .4, `${w.text(v)}, ${((Date.now() - from) / 1000).toFixed(0)} s by the wall clock`); };
 const LANE = [[-150.7, 45], [-151.2, 49], [-154.4, 53.6], [-157.2, 58.6], [-159.8, 63], [-162, 66.4], [-168.4, 70.4], [-172, 75], [-175.6, 81], [-178.2, 86], [-176, 88.6], [-174.8, 90, .5], [HEAD[0], 92.4, .4]], ROAD = [[-171.4, 95.4, .6], [-166.6, 95.3], [-154, 95.2], [-149.4, 93.4], [-147.8, 90], [-147.8, 80], [-146, 76.9], [-128, 76.9], [-114, 76.4], [-101.6, 76.3], [-98.8, 75.8, .6]];
-const STEPS = [[-96, 75.6, .6], [-95, 80, .8], [-94.9, 84.6, .8], [-93, 86.9, .6], [-87.4, 86.9, .8], [-84.4, 89.8, .8], [-83.8, 96]];
+const STEPS = [[-96, 75.6, .6], [-95, 80, .8], [-94.9, 84.6, .8], [-93, 86.9, .6], [-87.4, 86.9, .8], [-84.4, 89.8, .8], [-83.2, 96], [-81.5, 98.7, .6], [-78.6, 97.7, .6], [-75.4, 96.7, .6], [-72.7, 95.8, .6], [-69.4, 95.2]];
 export default [
   ['there', 300, async (w) => {
     if (!(await w.arrives('temple-street/stop'))) return;
     if (!(await goes(w, 'from the travel stop through the hollow and down the lane to the lift\'s landing', [[-135.6, 23], [-141, 32], [-147.4, 41.4], ...LANE], Y))) return;
     await w.wait(9000); if (!(await goes(w, 'into the lift', [[...HEAD, .4]], Y))) return; await rides(w, false);
-    if (!(await goes(w, 'out and along the slag road', ROAD, LOW))) return; await goes(w, 'up the steps into the Foundry\'s street', STEPS, LOW + 1, 1.3);
+    if (!(await goes(w, 'out and along the slag road', ROAD, LOW))) return; await goes(w, 'up the steps and through the workshop into the Foundry\'s street', STEPS, LOW + 1, 1.3);
   }],
   ['back', 260, async (w) => {
-    if (!(await goes(w, 'down the steps again', [...STEPS].reverse().slice(1), LOW + 1, 1.3))) return; if (!(await goes(w, 'along the slag road to the lift', [...ROAD].reverse(), LOW))) return;
+    if (!(await goes(w, 'through the workshop and down the steps again', [...[...STEPS].reverse().slice(1), [-98.8, 75.8, .6], [-101.6, 76.3]], LOW + 1, 1.3))) return; if (!(await goes(w, 'along the slag road to the lift', [...ROAD].reverse().slice(2), LOW))) return;
     await w.wait(16_000); if (!(await goes(w, 'it has come for him, and he steps in', [[...HEAD, .4]], LOW))) return; await rides(w, true); await goes(w, 'up the lane and through the gate into Temple Street', [...[...LANE].reverse(), [-147.4, 41.4], [-141, 32]], Y);
   }],
   ['rims', 260, async (w) => {

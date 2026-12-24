@@ -4,8 +4,8 @@ import { lookOf } from '../quarter-look';
 import { card } from './card';
 import { QUARTER } from './plan';
 import { edge } from './shapes';
-import { SIGNS } from './where';
+import { SIGNS, UPPER } from './where';
 import { zone } from './zone';
 
 const all = lookOf(card.id, QUARTER, edge, zone);
-export const load: typeof all = async (o) => { const l = await all(o); return { ...l, things: [...l.things ?? [], ...signs(SIGNS)] }; };
+export const load: typeof all = async (o) => { const l = await all(o), upper = signs(UPPER); for (const m of upper) m.position.y += 1.03; return { ...l, things: [...l.things ?? [], ...signs(SIGNS), ...upper] }; };

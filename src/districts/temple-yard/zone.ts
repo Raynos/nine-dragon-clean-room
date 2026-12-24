@@ -15,7 +15,7 @@ export const zone: Ground = {
   ] }],
   jobs: [
     { id: 'temple-yard.handles', name: 'Let them keep the handles', text: 'Beat the handle men', of: 3, counts: (f) => f.den === MEN, at: S.takers!.at },
-    workOf('temple-yard.knobs', 'Four knobs of one bed', 'Bring a bed\'s brass to the lift', { kind: 'bring', take: { at: by('handles'), word: 'Take the bed knobs' }, give: { at: by('liftman'), word: 'Give him the knobs' }, to: 'Down the lane to the lift, to the man with his hands on his hips' }),
+    workOf('temple-yard.knobs', 'Four knobs of one bed', 'Bring a bed\'s brass to the lift', { kind: 'bring', take: { at: { x: -142.85, y: Y + .05, z: 56.3 }, word: 'Take the bed knobs' }, give: { at: by('liftman'), word: 'Give him the knobs' }, to: 'Down the lane to the lift, to the man with his hands on his hips' }),
     workOf('temple-yard.note', 'The wrong note', 'Ask who sold the bell that rings flat', { kind: 'find', at: [by('oil'), by('soup'), by('bells')], word: 'Ring the bell', no: 'Not from here. Ours are only loud.' }),
   ],
 };
