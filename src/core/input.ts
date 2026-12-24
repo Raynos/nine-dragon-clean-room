@@ -30,6 +30,8 @@ export class Input {
   private pressedAt = new Map<Action, number>();
   private releasedAt = new Map<Action, number>();
   private downAt = new Map<Action, number>();
+  /** still held, and used up: `spends` */
+  private spent = new Set<Action>();
   private keys = new Set<string>();
   private touchMove = { x: 0, y: 0, active: false };
   now = 0;
@@ -69,6 +71,7 @@ export class Input {
     this.keys.clear();
     this.owners.clear();
     this.held.clear();
+    this.spent.clear();
     this.pressedAt.clear();
     this.releasedAt.clear();
     this.downAt.clear();
@@ -178,6 +181,7 @@ export class Input {
     this.owners.delete(owner);
     for (const held of this.owners.values()) if (held === a) return;
     this.held.delete(a);
+    if (this.spent.delete(a)) return;
     if (cancel) this.pressedAt.delete(a); else this.releasedAt.set(a, this.now);
   }
   tap(a: Action) {
@@ -187,7 +191,7 @@ export class Input {
 
   // ---- read by the game
   isHeld(a: Action): boolean {
-    return !this.blocked && this.held.has(a);
+    return !this.blocked && this.held.has(a) && !this.spent.has(a);
   }
   /** seconds the action has been held, 0 if not held */
   heldFor(a: Action): number {
@@ -200,6 +204,12 @@ export class Input {
     if (t === undefined || this.now - t > buffer) return false;
     this.pressedAt.delete(a);
     return true;
+  }
+  /** That press has done its work: nobody hears of it any more, held or not, until it is let go and he presses again */
+  spends(a: Action): void {
+    this.pressedAt.delete(a);
+    this.releasedAt.delete(a);
+    if (this.held.has(a)) this.spent.add(a);
   }
   /** like consume but ignores `blocked` (menus) */
   consumeUi(a: Action): boolean {

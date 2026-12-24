@@ -58,6 +58,7 @@ import { More } from './more';
 import { newerHere } from './newer';
 import { AMID, ANEW, arrived, FROM, NOW, Pause, paused, wipe, STAY, STOOD, WORLD } from './pause';
 import { verdict } from './rules';
+import { Spent } from './spent';
 import { Screen } from './stage';
 import { Steady } from '../../src/draw/steady';
 import { choose, goes, wasAt, stands, still, titled } from './title';
@@ -280,13 +281,13 @@ async function boot(): Promise<void> {
   let down = 0; const plain: Scenes = { ...NO_SCENES, main: {} as Scenes['main'], framed: true, skips: true, hold: (on, dt) => { down = on ? down + dt : 0; if (down < SKIP_HOLD) return down / SKIP_HOLD; down = 0; if (town) town.skip(); else run.skip(); return 0; } };
   const playingFilm = (): Scenes => { const p = live() ? playing as (Playing & { scenes?: Scenes; film?: boolean }) | null : null; return p?.scenes ?? (p?.film && p.skip && !p.black && !veiled ? plain : NO_SCENES); };
   const keep = (): void => { shelf?.setItem('heard', JSON.stringify(words.heard)); }; visit.before.push(keep);
-  const clock = new TickClock();
+  const clock = new TickClock(), spent = new Spent(input);
 
   const tick = (): void => {
     time += M.tick; input.update(time); const ends = drift.end === undefined ? Infinity : Math.max(0.15, (drift.end - drift.gone) / 20); drift.speed += Math.max(-2.2 * M.tick, Math.min(1.2 * M.tick, Math.min(drift.to, ends) - drift.speed)); drift.gone += drift.speed * M.tick;
-    game?.tick(live() ? playing : null, words.talking || !live());
+    spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live());
     /* (not behind the big map: he sees no door there) */ const u = live() && !round.hud.map.on ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
-    const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game);
+    const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game); spent.tick(words.talking, playing);
     if (game && live()) { hintsOf(game).tick(M.tick / game.hero.pace); weakOf(game).tick(M.tick); } if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
   };
   let opening = 0, filmed = false;
