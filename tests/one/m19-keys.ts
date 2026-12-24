@@ -16,7 +16,7 @@ const NEAR = 5.5, SEEKS: readonly string[] = ['blades'];
 export const hands19: Plays = {
   begins() { /* (a hand of his own for every beat: byKeys) */ },
   acts(n) {
-    const { g, p } = n, h = g.hero.pos; if (p.hands === 'none') return; if (n.id === 'main' && 'leg' in p) { let up = ups.get(n); if (!up) ups.set(n, (up = climbs19({ hero: n.g.hero, hand: n.hand, look: n.look }, MAIN_AT))); n.hand.now += 1 / 60; up(p as unknown as Climbs, n.t); return; }
+    const { g, p } = n, h = g.hero.pos; if (p.hands === 'none') return; if (n.id === 'main' && (p as Partial<Climbs>).leg !== undefined) { let up = ups.get(n); if (!up) ups.set(n, (up = climbs19({ hero: n.g.hero, hand: n.hand, look: n.look }, MAIN_AT))); n.hand.now += 1 / 60; up(p as unknown as Climbs, n.t); return; }
     const men = g.fight.foes.filter((f) => f.alive && f.awake && !f.yielded && Math.abs(f.pos.y - h.y) < 3), near = men.some((f) => Math.hypot(f.pos.x - h.x, f.pos.z - h.z) < NEAR);
     // (another thing to hold wants his hand off the last one first: her hand, and then the wheel under it)
     const thing = p.prompt?.hold ? p.prompt.text : ''; if (thing !== (held.get(n) ?? '')) { held.set(n, thing); if (n.hand.isHeld('interact')) { n.hand.release('interact'); return; } }

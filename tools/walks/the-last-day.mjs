@@ -9,5 +9,6 @@ export const save = 'night-market', url = M.page, brings = [HANDS];
 export default M.parts([
   M.opens(), plays('plan', 'downhill', 90), plays('downhill', 'hour', 200), plays('hour', 'blades', 90), plays('blades', 'before', 240), plays('before', 'steam', 90), beaten('beaten in the hall'), plays('steam', 'water', 240), plays('water', 'dark', 240), plays('dark', 'last-wheel', 240),
   again('opened again in the hall'), plays('last-wheel', 'lights-out', 150), plays('lights-out', 'main', 120), plays('main', 'stage', 150), plays('stage', 'after-it', 120), plays('after-it', 'three', 60), plays('three', 'over', 150),
-  ['back in the market', 60, async (w) => { await w.wait(3000); const s = await story(w), v = await w.is(); w.check('he stands in the Night Market again', Math.abs(v.y - 226) < 1.5 && !s.black, `${w.text(v)} ${JSON.stringify(s)}`); }],
+  // (from the lift he comes out in Engine Row's last street, where mission 20 begins)
+  ['where mission 20 begins', 60, async (w) => { await w.wait(3000); const s = await story(w), v = await w.is(); w.check("he stands in Engine Row's last street, and 19 is done", s.done && Math.hypot(v.x + 186.4, v.z + 170.4) < 3 && Math.abs(v.y - 400.1) < 1.5 && !s.black, `${w.text(v)} ${JSON.stringify(s)}`); }],
 ]);
