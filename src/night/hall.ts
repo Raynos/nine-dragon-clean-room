@@ -38,7 +38,7 @@ function pillars(s: Shape): void {
 export const stands = (): Solid[] => [...HALL.stalls.flatMap((q, i) => (i + 1 === GAP ? [] : [box(q.at.x, q.at.z, q.hx, i + 1 === HEAP ? 0.6 : 1, q.hz)])), box(COUNTER.x, COUNTER.z, COUNTER.hx, 1, COUNTER.hz)];
 /** `city`: in the great city, where the hall has the city over it: no slab of its own under the square's opening. `down`: the flights to the district below it
  *  are open. `up`: the way to the square is open, and this draws it. All is drawn into `m`, which it changes */
-export function hall(m: MarketPlace, { city = false, down = false, up = null, breaks = false }: { city?: boolean; down?: boolean; up?: ((s: Shape) => void) | null; /** a mission is fought here yet: the stalls, and what stands here in peace only (`peace`: there, gone), can change, and whoever asks for it makes them solid (`stands`) */ breaks?: boolean } = {}): void {
+export function hall(m: MarketPlace, { city = false, down = false, up = null, breaks = false, phone = false }: { city?: boolean; phone?: boolean; down?: boolean; up?: ((s: Shape) => void) | null; /** a mission is fought here yet: the stalls, and what stands here in peace only (`peace`: there, gone), can change, and whoever asks for it makes them solid (`stands`) */ breaks?: boolean } = {}): void {
   const { look, states, ground, solids, lamps } = m, b = Object.assign(new Block(), { goods: look.goods, awnings: look.awnings, leaves: look.green, washing: look.cloth }), s = b.walls;
   const put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [x, y, z], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
   if (city) {
@@ -69,7 +69,7 @@ export function hall(m: MarketPlace, { city = false, down = false, up = null, br
   // (the lamp by the western passage burns the white tiles beside it out, seen from this darker side)
   for (const [i, l] of lamps.entries()) if (Math.hypot(l.at[0] + 3.5, l.at[2] - 10.6) < 0.3) lamps[i] = { ...l, power: l.power * 0.35 };
   for (const [x, z, t] of [[13.55, 12.4, 90]] as const) put('crates', x, z, t);
-  pillars(s); up?.(s); if (city) { const { feet, shade, lens } = greatFloor(b, look.wet); ground.solids.push(...feet); solids.push(...shade); m.lens.push(...lens); }
+  pillars(s); up?.(s); if (city) { const { feet, shade, lens } = greatFloor(b, look.wet, phone); ground.solids.push(...feet); solids.push(...shade); m.lens.push(...lens); }
   (look.shapes as Record<string, typeof s>).peace = s; m.lamps.push(...s.lamps, ...GLOWS);
   // A lamp ends where it gives less than 1, which among so many nobody sees: every spot then reckons with fewer of them (1.3 ms of 16 at 1920x1200).
   // Tried side by side: a half saves nothing, and at 1.6 crates and walls between the stalls sink into the dark

@@ -3,6 +3,7 @@
 import type { Pose } from '../crowd/poses';
 import type { Thing } from '../crowd/things';
 import type { Way } from './walk';
+import { MORE } from './loud';
 
 /** the square's middle under the open sky, with the round stage */
 export const MIDDLE = { x: 1, z: 114, wide: 20 } as const, ROUND = { r: 2.6, high: 0.46 } as const;
@@ -21,24 +22,28 @@ export const STALLS: readonly (readonly [x: number, z: number, turn: number])[] 
   /* (none before the stair down to the dyers, z 96.6 to 100.8) */ ...[109.4, 102.8, 106.1, 118, 121.3, 137.5, 140.8].map((z) => [30, z, -90] as const),
   // on the square: along its northern railing, two groups back to back on the middle deck, and before the house fronts in the south
   ...[-46, -42.7, -26.6, -23.3].map((x) => [x, 63.6, 0] as const), ...[-13.4, -10.1, 7.6, 10.9].flatMap((x) => [[x, 62.6, 0], [x, 61.4, 180]] as const), ...[37, 40.3, 46, 49.3].map((x) => [x, 66.6, 0] as const), ...[-6, -2.7, 5.5, 8.8, 14, 17.3].map((x) => [x, 81.2, 180] as const),
+  // and the second half of them (loud.ts)
+  ...MORE,
 ];
 /** round tables with four stools each: round the middle, in the islands of the street along the gorge, before the kitchens, and in the long hall */
 export const TABLES: readonly (readonly [x: number, z: number, /** on a roof */ y?: number])[] = [
   [-6.9, 109.4], [-7.2, 119.4], [12.6, 110.4], [-2.8, 122.6], [5.2, 123.4], [-17.6, 107.4], [-17.2, 110.4], [-17.4, 118], [-17.2, 121.2], [15.5, 107.5], [18.9, 107.1], [16.8, 110.2], [19.4, 118], [15.8, 119.8], [19.2, 121.8],
   [5.4, 134.2], [8.6, 133.8], [11.8, 134.2], [15, 133.8],
+  // by the house of the stair, and in the west street's northern end
+  [20.6, 98], [20.4, 101.3], [-20.4, 87.3], [-20.6, 98.7],
   // on the square, and on the two roofs
-  [-32.2, 78.4], [-32, 81], [-19.2, 64.6], [-39.6, 64.9], [-39.2, 67.5], [-30.2, 64.9], [-30.6, 67.5], [26.8, 67.5], [33.6, 67.4], [18.6, 68.4], [52, 79.8], [55.2, 79.6], [52.4, 76.4],
+  [-32.2, 78.4], [-32, 81], [-19.2, 64.6], [-35.2, 64.9], [-35, 67.4], [-30.2, 64.9], [-30.6, 67.5], [26.8, 67.5], [33.6, 67.4], [18.6, 68.4], [52, 79.8], [55.2, 79.6], [52.4, 76.4],
   ...HOUSES.flatMap(({ x0, x1, z0, z1, high }): [number, number, number][] => [[x0 + 1.6, z0 + 1.6, high + 0.1], [(x0 + x1) / 2, (z0 + z1) / 2, high + 0.1], [x1 - 1.6, z0 + 1.6, high + 0.1]]),
 ];
 /** rugs on the ground: their middle, half their length and width, which way they lie, and their colour (0 red, 1 blue, 2 green) */
-export const RUGS: readonly (readonly [x: number, z: number, hx: number, hz: number, tint: 0 | 1 | 2])[] = [[-17.4, 98.4, 1.3, 2.2, 0], [-17.4, 108.9, 1.9, 3.4, 1], [-17.3, 119.6, 1.9, 3.3, 0], [17.1, 108.4, 3.2, 3.1, 0], [17.6, 119.9, 3.5, 3.5, 2], [10.2, 134, 6.6, 1.6, 1], [-4.4, 126.6, 1.7, 1.2, 2]];
+export const RUGS: readonly (readonly [x: number, z: number, hx: number, hz: number, tint: 0 | 1 | 2])[] = [[-17.4, 98.4, 1.3, 2.2, 0], [-17.4, 108.9, 1.9, 3.4, 1], [-17.3, 119.6, 1.9, 3.3, 0], [17.1, 108.4, 3.2, 3.1, 0], [17.6, 119.9, 3.5, 3.5, 2], [10.2, 134, 6.6, 1.6, 1], [-21.7, 127, 1.7, 1.2, 0]];
 /** what lies on the rugs of those who sell on the ground, and what stands beside the lanes: porters' goods */
 export const HEAPS: readonly (readonly [part: 'basket' | 'crates' | 'crate' | 'carton', x: number, z: number, turn: number])[] = [
-  ['basket', -18.1, 97, 0], ['basket', -16.8, 97.2, 30], ['basket', -18, 98.4, 60], ['basket', -16.7, 98.7, 10], ['crate', -17.9, 99.8, 20], ['basket', -5.2, 126.2, 0], ['basket', -3.6, 126.3, 40], ['crate', -4.4, 127.1, 80],
-  ['crates', -19, 111.9, 10], ['crates', -18.4, 116, 200], ['carton', -17.6, 116, 15], ['crates', 21, 110.2, 100], ['carton', 21.2, 111, 40], ['crates', 21.2, 116.4, 260], ['crates', 18.4, 134.2, 0], ['carton', 19.2, 134.6, 30], ['crates', 14, 125.4, 180], ['crates', 26, 125.3, 170], ['carton', 25.2, 125.5, 65], ['crates', -9.7, 132.3, 90],
+  ['basket', -18.1, 97, 0], ['basket', -16.8, 97.2, 30], ['basket', -18, 98.4, 60], ['basket', -16.7, 98.7, 10], ['crate', -17.9, 99.8, 20],
+  ['crates', 21, 110.2, 100], ['carton', 21.2, 111, 40], ['crates', 21.2, 116.4, 260], ['crates', 14, 125.4, 180], ['crates', 26, 125.3, 170], ['carton', 25.2, 125.5, 65], ['crates', -9.7, 132.3, 90],
 ];
 /** carts with their turn */
-export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[-18.6, 91.2, 90], [-15.8, 134.6, 95], [22.8, 134, 85], [-17.6, 125.6, 10], [30.2, 88.4, 80]];
+export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[-18.6, 91.2, 90], [30.2, 88.4, 80]];
 /** benches before the opera, one behind the other: x0, x1, z */
 export const BENCHES: readonly (readonly [x0: number, x1: number, z: number])[] = [[-7.6, -4.6, 142], [-3.4, -0.4, 142], [-7.6, -4.6, 140.4], [-3.4, -0.4, 140.4], [-7.6, -4.6, 138.8], [-3.4, -0.4, 138.8]];
 
@@ -48,7 +53,7 @@ export type Robe = 'red' | 'gold' | 'jade' | 'white';
 const pick = <T>(list: readonly T[], i: number): T => list[((i % list.length) + list.length) % list.length]!;
 
 /** at every stall somebody sells: with pan and ladle over the steam, calling, or behind his goods */
-export const SELLERS: readonly Stays[] = STALLS.map(([x, z, turn], i) => { const a = turn * D, cooks = i % 4 === 1; return { x: x - Math.sin(a) * 0.55, z: z - Math.cos(a) * 0.55, face: a, pose: cooks ? 'pot' : pick(['behind', 'calls', 'fold', 'haggles'] as const, i), ...(cooks && { holds: ['pan', 'ladle'] as const }) }; });
+export const SELLERS: readonly Stays[] = STALLS.map(([x, z, turn], i) => { const a = turn * D, cooks = i % 4 === 1, /* (back to back with another: each a step to his own side, or two stand in one place) */ by = STALLS.some(([u, w], k) => k !== i && Math.hypot(u - x, w - z) < 1.9) ? 0.55 : 0; return { x: x - Math.sin(a) * 0.55 + Math.cos(a) * by, z: z - Math.cos(a) * 0.55 - Math.sin(a) * by, face: a, pose: cooks ? 'pot' : pick(['behind', 'calls', 'fold', 'haggles'] as const, i), ...(cooks && { holds: ['pan', 'ladle'] as const }) }; });
 const BUYS: readonly (readonly [Pose, readonly Thing[]])[] = [['bag', ['bag']], ['listen', []], ['haggles', []], ['bowl', ['bowl', 'sticks']], ['strap', ['pack']], ['fold', []], ['talk', []]];
 /** and before it one or two who buy */
 export const BUYERS: readonly Stays[] = STALLS.flatMap(([x, z, turn], i) => { const a = turn * D, c = Math.cos(a), s = Math.sin(a); return (i % 3 === 0 ? [0.1] : [-0.55, 0.5]).map((along, k) => { const [pose, holds] = pick(BUYS, i * 2 + k * 3); return { x: x + s * 1.72 + c * along, z: z + c * 1.72 - s * along, face: a + Math.PI + along * 0.3, pose, holds, many: true as const }; }); });
@@ -105,24 +110,27 @@ export interface Stream { readonly ring: readonly (readonly [number, number])[];
 export const CART = { ahead: 1.75, room: 1.5 } as const;
 export const STREAMS: readonly Stream[] = [
   // the street along the gorge, all its length
-  { ring: [[-24.9, 71.6], [-24.9, 139.6], [-22.4, 139.6], [-22.4, 71.6]], count: 16 },
+  // (nobody passes where the gangs are to stand: -22, 114, then 24, 134 and -42, 70, and x -28 to -14, z 132 to 141)
+  { ring: [[-24.9, 71.6], [-24.9, 107.8], [-22.4, 107.8], [-22.4, 71.6]], count: 17 }, { ring: [[-26.4, 120.2], [-26.4, 131], [-25, 131], [-25, 120.2]], count: 5 },
   // between the islands and the hall
-  { ring: [[-15.4, 92], [-15.4, 124.6], [-13.2, 135.4], [-13.6, 124.6], [-13, 104.6], [-14.5, 100.6], [-14.5, 92], [-15.4, 89.4], [-15.4, 86], [-12.4, 80], [-15.4, 79], [-17, 86], [-17, 89]], count: 9 },
+  { ring: [[-15.4, 92], [-15.4, 124.6], [-13.2, 135.4], [-13.6, 124.6], [-13, 104.6], [-14.5, 100.6], [-14.5, 92], [-15.4, 89.4], [-15.4, 86], [-12.4, 80], [-15.4, 79], [-17, 86], [-17, 89]], count: 13 },
   // round the round stage
-  { ring: [[1, 108], [5.2, 109.8], [7, 114], [5.2, 118.2], [1, 120], [-3.2, 118.2], [-5, 114], [-3.2, 109.8]], count: 6 },
+  { ring: [[1, 108], [5.2, 109.8], [7, 114], [5.2, 118.2], [1, 120], [-3.2, 118.2], [-5, 114], [-3.2, 109.8]], count: 9 },
   // the long hall in the south, there and back on both sides of its tables
-  { ring: [[-8.2, 131], [1, 131.6], [26.4, 130.6], [26.4, 137.4], [2.6, 136.6], [-8.2, 135.4]], count: 12 },
+  { ring: [[-8.2, 131], [1, 131.6], [17.4, 131], [17.4, 137], [2.6, 136.6], [-8.2, 135.4]], count: 17 },
   // the kitchens' street
-  { ring: [[26.6, 78], [26.6, 92], [27, 124], [24, 124], [24, 92], [24.6, 78]], count: 11 },
+  { ring: [[26.6, 78], [26.6, 92], [27, 124], [24, 124], [24.6, 97], [25.3, 92], [25.3, 78]], count: 18 },
   // over the square from end to end, and the long way round by its stalls
-  { ring: [[-46, 67.6], [-42, 69.6], [-28, 69.6], [-17.6, 69], [-7, 69.2], [5, 69.2], [16, 71.8], [18, 75.6], [27.6, 77], [30, 72], [36, 69.6], [50, 69.4], [50, 71.4], [36, 71.6], [26, 68.4], [17.8, 71], [4, 71.2], [-17, 71], [-30, 71], [-46, 70.4]], count: 12 },
-  { ring: [[-44, 69.2], [14, 69.4], [18, 70], [22, 70.2], [28, 71.6], [50, 70.2], [54.6, 71], [50, 72.2], [34, 72.4], [30, 74.4], [21, 78.2], [12, 73.2], [-31, 72.8], [-44, 72.4]], count: 18 },
+  { ring: [[-36.3, 69.7], [-28, 69.6], [-17.6, 69], [-7, 69.2], [5, 69.2], [16, 71.8], [18, 75.6], [27.6, 77], [30, 72], [36, 69.6], [50, 69.4], [50, 71.4], [36, 71.6], [26, 68.4], [17.8, 71], [4, 71.2], [-17, 71], [-30, 71], [-36.3, 70.9]], count: 17 },
+  { ring: [[-36.3, 69.3], [14, 69.4], [18, 70], [22, 70.2], [28, 71.6], [50, 70.2], [54.6, 71], [50, 72.2], [34, 72.4], [30, 74.4], [21, 78.2], [12, 73.2], [-31, 72.8], [-36.3, 72.5]], count: 24 },
   // round the lions' ring, along the view
-  { ring: [[-6.4, 58.6], [4.6, 58.6], [5, 68], [2.8, 76], [-3.8, 76], [-6.8, 68]], count: 7 },
+  { ring: [[-6.4, 58.6], [4.6, 58.6], [5, 68], [2.8, 76], [-3.8, 76], [-6.8, 68]], count: 10 },
   // carts for the stalls: in along the open lane, round the tree and back
-  { ring: [[-43, 73.4], [-30, 73.2], [-8, 73.2], [6, 73.4], [13.4, 74], [18, 75.7], [22, 77.4], [27, 77], [30.6, 73.4], [30, 70], [26, 69.8], [16.4, 69.9], [6, 69.9], [-8, 69.9], [-30, 69.9], [-42.6, 70.2], [-44.8, 71.6]], count: 2, carts: true },
+  { ring: [[-36.3, 73.3], [-30, 73.2], [-8, 73.2], [6, 73.4], [13.4, 74], [18, 75.7], [22, 77.4], [27, 77], [30.6, 73.4], [30, 70], [26, 69.8], [16.4, 69.9], [6, 69.9], [-8, 69.9], [-30, 69.9], [-36.3, 70.1]], count: 2, carts: true },
   // from the kitchens to the gorge
-  { ring: [[22, 104.9], [22, 103], [13.4, 104.1], [9.8, 104.35], [1, 105.4], [-5, 104.2], [-20, 103.8], [-20, 105], [-7.8, 106.3], [1, 106.8], [9.8, 106.6], [13, 105.9]], count: 8 },
+  { ring: [[22, 104.9], [22, 103], [13.4, 104.1], [9.8, 104.35], [1, 105.4], [-5, 104.2], [-20, 103.8], [-20, 105], [-7.8, 106.3], [1, 106.8], [9.8, 106.6], [13, 105.9]], count: 14 },
+  // round the island of kitchens south of the round stage
+  { ring: [[-8.6, 124.7], [-1, 125.2], [2.4, 125.4], [9.6, 125], [10.4, 130.6], [-8.6, 130.6]], count: 12 },
 ];
 const LOADS: readonly (readonly [Pose | null, readonly Thing[]])[] = [[null, ['bag']], [null, []], ['sack', ['sack']], [null, ['pack']], [null, []], ['crate', ['crate']], [null, []], ['pole', ['pole']], [null, ['bag']], [null, []]];
 /** everybody in the streams: his way, where on it he begins, and what he carries */

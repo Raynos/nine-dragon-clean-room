@@ -1,6 +1,8 @@
 // The spots of the night market that have a name (metres, zero where he lay after the fall; +x to the stair in the east, +z to the shops in the south).
 // Every part takes them by name, so that they move with the place when it lies in the whole city.
 import type { Mark } from '../../pages/one/types';
+import { BEHIND, FRONT, HEARTHS, off } from './loud';
+import { X, Z } from './parts';
 
 const at = (x: number, z: number, facing: number): Mark => ({ at: { x, y: 0.05, z }, facing }), N = Math.PI, S = 0, E = Math.PI / 2, W = -Math.PI / 2;
 export const SPOTS: Readonly<Record<string, Mark>> = {
@@ -18,4 +20,6 @@ export const SPOTS: Readonly<Record<string, Mark>> = {
   /** where the city's contracts are done (src/districts/night-market/zone.ts): the bills on the pillar, the ice under its sign, the goldfish, and the stalls whose scales are looked at */
   bills: at(3.2, 5, E), ice: at(4.5, -2.4, N), goldfish: at(-8.3, 9.7, N), 'scale-fish': at(0.4, 5.1, S), 'scale-fruit': at(6.9, 1.2, S), 'scale-greens': at(2.3, -2.4, N), 'scale-east': at(8.9, -2.4, N),
   /** where something lies hidden: 0.35 m behind him */ 'find ice': at(-4.05, -4.65, E), 'find lane': at(3.3, 11.8, E), 'find shops': at(5.75, 12.6, W), 'find passage': at(-12.4, 11.1, N), 'find wreck': at(1.75, -5.2, S), 'find corner': at(13.2, -4.95, W),
+  /** before each of the five kitchens (loud.ts), and who cooks there: src/zone/open/food.ts sells its dish */
+  ...Object.fromEntries(HEARTHS.flatMap(({ id, x, z, turn }): [string, Mark][] => { const front = off(x, z, turn, FRONT), back = off(x, z, turn, BEHIND), a = (turn * Math.PI) / 180; return [[id, at(X(front.x), Z(front.z), a + N)], [`${id}-keeper`, at(X(back.x), Z(back.z), a)]]; })),
 };

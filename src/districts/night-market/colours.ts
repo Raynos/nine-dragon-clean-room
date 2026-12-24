@@ -33,6 +33,8 @@ const LYING: readonly { at: V3; colour: RGB; much: number; wide: number }[] = [
     [-35, 1.6, 65.4, ORANGE, 1, .5], [-44.5, 2.4, 64.4, CYAN, .7, .24], [-25, 2.4, 64.4, PINK, .9, .28], [-11.7, 2.4, 63.6, JADE, .8, .24], [9.2, 2.4, 63.6, JADE, .8, .24], [38.6, 2.4, 67.4, PINK, .8, .24], [47.6, 2.4, 67.4, CYAN, .7, .24], [-42, 3.6, 74.6, CYAN, .8, .4], [42, 3.8, 74.2, JADE, .8, .4], [-24, 5.8, 82.4, PINK, .9, .5], [26, 5.8, 82.4, JADE, .8, .5],
     [32.4, 1.4, 80.8, GOLD, .9, .7], [-49, 3.6, 66, PINK, .8, .8], [-49, 3.6, 73, AMBER, .9, .8],
     [58.6, 1.8, 69, PINK, .9, .7], [58.6, 2.8, 71, ORANGE, 1, .8], [58.6, 2.2, 73, AMBER, .9, .7],
+    // and what is new and loud (src/night/loud.ts): galleries and kitchens
+    [24.2, 5.4, 88.9, JADE, .8, .4], [16.3, 5.4, 97.2, PINK, .9, .4], [-12.6, 5.4, 93.4, PINK, .9, .4], [-6.4, 2.6, 125.4, ORANGE, .9, .3], [5.4, 2.6, 125.4, JADE, .8, .3], [-20, 2.6, 75.4, PINK, .8, .3],
   ] as const).map(([x, y, z, colour, much, wide]) => ({ at: [x + 3.5, y, z - 89] as V3, colour, much, wide })),
 ];
 /** on a phone the picture is narrow and the floor half of it: there three thin ones lie before him wherever he looks, and dark stone between them. (On the great floor the signs' and the pole's) */

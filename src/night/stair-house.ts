@@ -1,5 +1,5 @@
 // The stair from the market's halls up to Dragon Gate Square, 24 m in eight flights, for the city: it lies on the city's own steps and landings
-// (docs/research/v2-for-real/big/tools/city/startstair.py), which bear him and are not drawn. Open to the gorge in the north, homes on the other sides. In the hall's metres.
+// (docs/research/v2-for-real/big/tools/city/startstair.py), which bear him and are not drawn. Open to the gorge in the north, homes in the south, the kitchens' street behind the wall in the east (floor.ts). In the hall's metres.
 import { dice } from '../look/stand/street';
 import type { Lamp, Paint, Shape, V3 } from '../look/parts/shape';
 import type { Block } from '../look/kit/block';
@@ -22,9 +22,9 @@ function gate(s: Shape): void {
 }
 
 /** The well round it: homes in the south and the east, the river side open. The city's own columns, beams and slabs stand in it and are clad here */
-const WELL = { south: 5.12, east: 28, north: -6.2, wall: 14.64, high: 23 } as const, COLUMN = 24.5;
+const WELL = { south: 5.12, /** where the wall to the kitchens' street stands: homes beyond it would stand in that street, and people walked through them */ east: 24.5, north: -6.2, wall: 14.64, high: 23 } as const, COLUMN = 24.5;
 /** the lens stays in the well: middle x, z, half x, height, half z */
-export const WELL_WALLS = [[21.5, 5.3, 6.9, 24, 0.1], [28.18, -0.5, 0.1, 24, 5.8]] as const;
+export const WELL_WALLS = [[19.6, 5.3, 5, 24, 0.1], [24.5, -0.5, 0.1, 24, 5.8]] as const;
 
 /** the hole in this floor for the flights to the district below: x, z, x, z */
 export const HOLE = [17.1, 0.1, 21.5, 3.1] as const;
@@ -85,7 +85,7 @@ export function homes(b: Block, at: V3, turn: number, long: number, seed: number
 }
 function well(b: Block, down: boolean): void {
   const s = b.walls, { south, east, north, wall, high } = WELL;
-  homes(b, [(wall + east) / 2, 0, south], 180, east - wall, 311); homes(b, [east, 0, (south + north) / 2], -90, south - north, 523);
+  homes(b, [(wall + east) / 2, 0, south], 180, east - wall, 311);
   // the floor, also over the flights that go on down behind the shutter; and the square's deck from below, round the hole he comes up through
   const hole = HOLE, floor = (x0: number, z0: number, x1: number, z1: number): void => s.box([x0, -0.1, z0], [x1, 0.012, z1], STONE);
   if (!down) floor(wall, north, east, south); else { floor(wall, north, hole[0], south); floor(hole[2], north, east, south); floor(hole[0], north, hole[2], hole[1]); floor(hole[0], hole[3], hole[2], south); for (const z of [hole[1], hole[3]]) railing(s, [hole[0], 0, z], [hole[2], 0, z]); railing(s, [hole[2], 0, hole[1]], [hole[2], 0, hole[3]]); }
@@ -97,5 +97,5 @@ function well(b: Block, down: boolean): void {
   for (const [z0, z1] of [[-5.66, -4.34], [4.22, south]] as const) { s.box([COLUMN - 0.78, 0, z0], [COLUMN + 0.78, high, z1], RAW, { bevel: 0.03 }); s.box([COLUMN - 0.82, 0, z0 - 0.04], [COLUMN + 0.82, 1.5, Math.min(south, z1 + 0.04)], TILE, { bevel: 0.01 }); }
   for (let k = 0; k < 4; k++) s.box([EAST - 0.03, 2 + k * 6, -4.4], [COLUMN + 0.6, 3.015 + k * 6, 4.3], RAW, { bevel: 0.02 });
   // cloth on lines over the open side, and two strings of lanterns up the well
-  for (let k = 0; k < 3; k++) { b.draw('line', [COLUMN + 0.7, 4.9 + k * 6, -5.2], 0, { seed: 61 + k, to: [2.7, 0.1, 9.4] }); b.draw('lanterns', [WEST + 0.6, 5.3 + k * 6, -4.6], 0, { seed: 71 + k, to: [9, -0.3, 0], open: true }); }
+  b.draw('line', [COLUMN + 0.7, 16.9, -5.2], 0, { seed: 63, to: [2.7, 0.1, 9.4] }); for (let k = 0; k < 3; k++) { b.draw('lanterns', [WEST + 0.6, 5.3 + k * 6, -4.6], 0, { seed: 71 + k, to: [9, -0.3, 0], open: true }); }
 }

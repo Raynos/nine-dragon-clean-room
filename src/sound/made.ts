@@ -16,6 +16,8 @@ const hum = (f: number, gain: number, secs: number) => (t: number): number => ga
 const drum = (f: number, gain: number) => (t: number): number => gain * Math.exp(-t * 7) * Math.sin(TAU * (f * t + (f * 0.09) * (1 - Math.exp(-t * 28)))) * Math.min(1, t / 0.002);
 /** the same grains every time */
 const rough = (n: number): number => { const s = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return 2 * (s - Math.floor(s)) - 1; };
+/** a bow on two strings: trembling a little, which begins a little after the note */
+const bowed = (f: number, gain: number, secs: number) => (t: number): number => { const d = t + 0.00026 * Math.sin(TAU * 5.7 * t) * Math.min(1, t / 0.3); let s = 0; for (let k = 1; k <= 9; k++) s += Math.sin(TAU * f * k * d) / k * (k > 2 && k < 6 ? 1.5 : 1); return s * gain * Math.min(1, t / 0.05) * Math.min(1, (secs - t) / 0.08); };
 const tick = (gain: number, fast: number) => (t: number): number => gain * Math.exp(-t * fast) * rough(Math.round(t * RATE)) * Math.min(1, t / 0.001);
 
 /** a line of music: one sign for each step, '.' is a rest, 0-9 are steps up the scale */
@@ -29,7 +31,23 @@ const calm = (bed: number, line: string, octave: number, extra: Made['write'] = 
     ...extra,
   },
 });
+/** What the three on the Night Market's round stage play (src/zone/open/band.ts): a drum, a plucked lute and two bowed strings. Three times eight bars: the lute alone with
+ *  the drum, both, and the strings high over them. Heard over a whole market, so it has no soft places */
+const LUTE = ['5.55 7.57 9.79 7.5.', '4.44 5.45 7.54 2...', '5.55 7.57 9.79 7.9.', '7.75 4.42 2.24 5...', '9.99 7.97 5.57 9.7.', '5.54 2.45 7.54 2...', '0.23 5.57 9.97 5.4.', '2.24 5.42 0.02 0...'], BOW = ['5...7.9.', '7.....5.', '4...5.7.', '5.......', '9...7.5.', '7...4...', '2.4.5.4.', '5.......'];
+const BAND: Made = {
+  secs: (96 * 60) / 128, bars: 24, bpm: 128, key: 'A', layers: ['drum', 'lute', 'bow'],
+  write: {
+    drum: (add, beat) => {
+      sing('0..00.0.0..00.00'.repeat(24), beat / 4, (at) => add(at, drum(78, 0.26), 0.5)); sing('..1...1...1.1.1.'.repeat(24), beat / 4, (at) => add(at, tick(0.078, 38), 0.4));
+      // (two cymbals at every eighth bar, and wood under all of it)
+      for (let b = 0; b < 24; b += 4) add(b * 4 * beat, tick(b % 8 ? 0.055 : 0.1, 5), 1.4); sing('5...5.5.'.repeat(48), beat / 4, (at) => add(at, pluck(980, 0.04), 0.12));
+    },
+    lute: (add, beat) => [0, 1, 2].forEach((round) => LUTE.forEach((bar, b) => sing(bar, beat / 4, (at, n) => { const t = at + (round * 8 + b) * 4 * beat; add(t, pluck(hz(n, 4), 0.155), 0.9); if (round === 2) add(t, pluck(hz(n - 5, 4), 0.078), 0.7); }))),
+    bow: (add, beat) => [1, 2].forEach((round) => { const line = BOW.join(''), step = beat / 2; [...line].forEach((c, i) => { if (c === '.') return; let long = 1; while (line[i + long] === '.') long++; const secs = long * step * 0.96; add((round * 32 * beat) + i * step, bowed(hz(Number(c) + (round === 2 ? 5 : 0), 4), round === 2 ? 0.085 : 0.125, secs), secs); }); }),
+  },
+};
 const MADE: Readonly<Record<string, Made>> = {
+  market: BAND,
   under: calm(1, '0....... ....3... 2....... ........ 0...1... ....2... 1....... ........', 2, { drip: (add, beat) => sing('......5. ........ ...7.... ........ ........ .5...... ........ ....8...', beat / 2, (at, n) => add(at, pluck(hz(n, 8), 0.05), 1.2)) }),
   street: calm(2, '0..3..2. 1..2.... 0..3..5. 4....... 5..4..3. 2..3.... 1..2..1. 0.......', 4, { beat: (add, beat) => sing('0...1.1. 0...1... 0...1.1. 0..01... 0...1.1. 0...1... 0...1.1. 0..01...', beat / 2, (at, n) => add(at, n ? tick(0.08, 60) : drum(62, 0.3), 0.6)) }),
   high: calm(4, '5.7.8... 7.5.4... 5....... 4.5.7... 8.9.8... 7.5.7... 5.4.3... 5.......', 4),

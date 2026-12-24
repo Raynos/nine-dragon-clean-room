@@ -5,6 +5,8 @@ import type * as THREE from 'three/webgpu';
 import { bakeNoise } from '../../look/noise';
 import { steamMesh, type Steam as Puffs } from '../../look/parts/steam';
 import type { Lamp, V3 } from '../../look/parts/shape';
+import { STEAMS } from '../../night/loud';
+import { X, Z } from '../../night/parts';
 import { vec3 } from '../../look/tsl';
 
 /** where it rises, in the hall's own metres, and how much of it, 0 to 1 */
@@ -12,6 +14,8 @@ export const POTS: readonly { at: V3; much: number }[] = [
   { at: [9.35, 1.15, 6.3], much: 1 }, { at: [11.93, 1.2, 6.3], much: .9 }, { at: [10.63, 1.35, -4.35], much: .75 }, { at: [-4.15, 1.35, 4.6], much: .8 }, { at: [-4.15, 1.35, -4.5], much: .65 },
   // the kitchen on the square in the north (src/night/life.ts, KITCHEN), and its tower of steamers
   { at: [-33, 1.15, -24.4], much: .45 }, { at: [-31.5, 1.15, -24.4], much: .55 }, { at: [-30, 1.15, -24.4], much: .45 }, { at: [-28.6, 1.75, -24.4], much: .35 },
+  // the five kitchens, and a pan here and there (src/night/loud.ts)
+  ...STEAMS.map(([x, y, z, much]) => ({ at: [X(x), y, Z(z)] as V3, much })),
 ];
 
 const white = (c: number): number => .55 + c * .45;

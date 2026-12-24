@@ -8,6 +8,9 @@ import type { Print, PrintName } from '../../look/market/prints';
 import { laid } from '../../night/dress';
 import { hall, stands, standsAs } from '../../night/hall';
 import { people } from '../../night/people';
+import { Band } from '../../night/band';
+import { MIDDLE, ROUND } from '../../night/life';
+import { Sounds } from '../../kit/sounds';
 import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
 import { awningMaterial, awningSheets } from '../../look/green/leaf-material';
@@ -25,8 +28,10 @@ const painted = (all: readonly { name: string; at: Print['at'] }[]): Print[] => 
 
 /** The missions that are fought in it, and what is over before each. Then the stalls can break, the roofs come down and the grille shuts: so all of it is drawn here and not in the worker, for what changes has to be at hand */
 const FOUGHT: readonly { mission: string; after?: string }[] = [{ mission: 'm1' }, { mission: 'm19', after: 'm18' }];
+/** the three on the round stage, heard */
+const band = (game: Game): Band => new Band(game, { x: MIDDLE.x, y: LIES.y + ROUND.high + 1, z: MIDDLE.z }, () => Sounds.now?.audio.into('music'));
 async function breaks(phone: boolean): Promise<Looks> {
-  const m = await marketBetween(false, !isUp()); hall(m, { city: true, breaks: true, down: CARDS.some((c) => c.id === 'the-well' && !!c.spots['stair-head']) });
+  const m = await marketBetween(false, !isUp()); hall(m, { city: true, phone, breaks: true, down: CARDS.some((c) => c.id === 'the-well' && !!c.spots['stair-head']) });
   colours(m.look.shapes.peace!, m.lamps); hanging(m.look.green); m.look.awnings.dyed([.6, .47, .42]);
   const { goods, awnings, ...look } = m.look, [{ things, feet, shade, kept }, cloth, fruit] = await Promise.all([laid(m.prints), awningSheets(), goodsSheets()]), steam = new Steam(m.lamps, LIES), blown = awningMaterial(cloth, { plain: false }); m.states.takes(kept); /* (a stall that breaks writes into them again: their arrays stay here) */ for (const t of things) (t as THREE.Mesh).geometry.userData.changes = true;
   const mesh = (g: THREE.BufferGeometry, by: THREE.Material, throws: boolean): THREE.Mesh => { const x = new THREE.Mesh(g, by); x.castShadow = throws; x.receiveShadow = true; return x; };
@@ -43,9 +48,9 @@ async function breaks(phone: boolean): Promise<Looks> {
       if (name === 'grille') { m.grille(how === 'down'); return true; } if (!m.states.names.includes(name)) return false; m.states.show(name, how); return true;
     },
     async begin(game) {
-      const all = await people(game, LIES), { phys } = game.fight, body = phys.platform(stands().map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz }))); solid = { body, of: game }; lies();
+      const all = await people(game, LIES), plays = band(game), { phys } = game.fight, body = phys.platform(stands().map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz }))); solid = { body, of: game }; lies();
       // (while it is fought here the mission has its own people)
-      const own: Extra & { sleeps(yes: boolean): void; readonly round: typeof all.round; readonly crowd: typeof all.crowd } = { /** (the ice man's: walks and pictures ask for it) */ round: all.round, crowd: all.crowd, tick: (dt) => { if (!fight) all.tick?.(dt); }, draw: (dt) => { if (!fight) all.draw?.(dt); }, nearest: () => (fight ? Infinity : all.nearest?.() ?? Infinity), sleeps(yes) { asleep = yes; all.sleeps?.(yes || fight); }, stop() { all.stop(); phys.removeBody(body); solid = folk = null; } }; folk = own; own.sleeps(false); return own;
+      const own: Extra & { sleeps(yes: boolean): void; readonly round: typeof all.round; readonly crowd: typeof all.crowd } = { /** (the ice man's: walks and pictures ask for it) */ round: all.round, crowd: all.crowd, tick: (dt) => { if (!fight) all.tick?.(dt); }, draw: (dt) => { if (!fight) all.draw?.(dt); plays.draw(dt, fight); }, nearest: () => (fight ? Infinity : all.nearest?.() ?? Infinity), sleeps(yes) { asleep = yes; all.sleeps?.(yes || fight); if (yes) plays.hush(); }, stop() { plays.end(); all.stop(); phys.removeBody(body); solid = folk = null; } }; folk = own; own.sleeps(false); return own;
     },
   };
 }
@@ -57,6 +62,6 @@ export const load = async ({ phone, done }: Asked = { phone: false }): Promise<L
   for (const i of HALL.stalls.keys()) for (const how of ['whole', 'broken']) kept.show(`stall ${i + 1}: ${how}`, how === standsAs(i + 1));
   return {
     look: { ...look, damp: streaks(lying(LIES, phone), damp(phone)) }, things: [...things, steam.mesh], solids: [...solids, ...shade], lamps, at: LIES, ground: { solids: [...ground.solids, ...feet] },
-    draw: (dt) => { steam.draw(dt); }, end: () => { steam.dispose(); }, zone, begin: (game) => people(game, LIES),
+    draw: (dt) => { steam.draw(dt); }, end: () => { steam.dispose(); }, zone, begin: async (game) => { const all = await people(game, LIES), plays = band(game); return { ...all, draw(dt) { all.draw?.(dt); plays.draw(dt); }, sleeps(yes: boolean) { all.sleeps?.(yes); if (yes) plays.hush(); }, stop() { plays.end(); all.stop?.(); } }; },
   };
 };

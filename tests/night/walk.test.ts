@@ -4,6 +4,7 @@ import { HALL } from '../../src/kit/wreck-hall';
 import { GAP, HERE } from '../../src/night/dress';
 import { COUNTER } from '../../src/night/hall';
 import { GROUND } from '../../src/night/ground';
+import { HEARTHS } from '../../src/night/loud';
 import { WAYS } from '../../src/night/people';
 import { SPOTS } from '../../src/night/spots';
 import { Walker } from '../../src/night/walk';
@@ -17,7 +18,7 @@ const inside = (x: number, z: number, by = 0): string | null => THINGS.find((b) 
 const hall = (x: number, z: number): boolean => (x > ROOM.x0 && x < ROOM.x1 && z > ROOM.z0 && z < ROOM.z1) || (Math.abs(z) < 1.7 && x < 0 && x > -15.9) || (Math.abs(z - 10) < 1.7 && x > -13.9 && x < 22.9);
 
 describe('the people who go through the night market', () => {
-  it('has every spot with a name on free floor', () => { for (const [name, { at }] of Object.entries(SPOTS)) { expect(inside(at.x, at.z, 0.3), name).toBeNull(); expect(hall(at.x, at.z), name).toBe(true); } });
+  it('has every spot with a name on free floor', () => { for (const [name, { at }] of Object.entries(SPOTS)) { expect(inside(at.x, at.z, 0.3), name).toBeNull(); /* (the five kitchens stand on the great floor outside: loud.test.ts looks at theirs) */ if (!HEARTHS.some(({ id }) => name === id || name === `${id}-keeper`)) expect(hall(at.x, at.z), name).toBe(true); } });
   it('has a spot for each thing that is hidden here, and for each view', () => { const { finds } = GROUND; for (const { id } of finds!.hidden) expect(SPOTS[`find ${id}`], id).toBeDefined(); for (const { id } of finds!.views) expect(SPOTS[`view ${id}`], id).toBeDefined(); });
   it('has no way that leads through a stall, a pillar or a wall', () => {
     const faults: string[] = []; for (const [i, { stops, ring }] of WAYS.entries()) for (let k = 0; k < stops.length - (ring ? 0 : 1); k++) { const a = stops[k], b = stops[(k + 1) % stops.length]; for (let t = 0; t <= 1; t += 0.02) { const x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, hit = inside(x, z, 0.15) ?? (hall(x, z) ? null : 'wall'); if (hit) { faults.push(`way ${i}, leg ${k}: ${hit} at ${x.toFixed(1)} ${z.toFixed(1)}`); break; } } }

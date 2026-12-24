@@ -77,7 +77,7 @@ export default [
   }],
   // (the hall has no walls to the west and east any more: he comes out onto the great floor on all three sides, and its railings hold him)
   ['ends', 60, async (w) => {
-    for (const [what, x, z, to] of [['west', -16.5, 89, -31], ['south-west', -15, 99.4, -31], ['south-east', 16, 99, 33]]) {
+    for (const [what, x, z, to] of [['west', -16.5, 89, -31], ['south-west', -15, 99.4, -31], /* (at 99 the railing has the gate to the dyers' stair) */ ['south-east', 16, 102.5, 33]]) {
       await w.put([x, DOWN, z], to < 0 ? w.WEST : w.EAST, 600); await w.e.walk(to, z, .5, 7); const v = await w.is(); w.check(`${what} he crosses the great floor, and the railing holds him`, v.x > -30.3 && v.x < 32.3 && Math.abs(v.x) > 26 && Math.abs(v.y - DOWN) < 1.4, w.text(v));
     }
   }],

@@ -22,6 +22,7 @@ import { partsOf } from '../yard/parts';
 import { street } from '../zone/people';
 import { IceRound, ROUND } from './ice-round';
 import { AUDIENCE, BUYERS, CART, DANCE, DINERS, FLOWS, LIONS, LOOKERS, MIDDLE, OUTSIDE, PLAYERS, ROUND as STAGE, SELLERS, SINGERS, type Robe, type Stays } from './life';
+import { ABOVE, COOKS, QUEUES, RING } from './loud';
 import { Walker, type Body, type Way } from './walk';
 
 const VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'shop', 'skewer', 'porter'], S = 0, N = Math.PI, E = Math.PI / 2, W = -Math.PI / 2;
@@ -74,9 +75,14 @@ const ROBES: Readonly<Record<Robe, NonNullable<Live['wears']>>> = { red: dyed(0x
 /** a story has Mrs Fong for itself just now, on the same spot: then this one is not to be seen */
 export const AWAY = { fong: false };
 
+/** the lamps' colours, for one in four: among so many in brown and grey they glow like the stalls (the look's judge, 24 December) */
+const LIT = ([[0xb3261c, 0x6a2018], [0xd08a24, 0x7a3a18], [0x2a8c72, 0x1c4a40], [0xc4451c, 0xc79a3c], [0xe0b040, 0x8a2a1c], [0xa81f3c, 0xc79a3c]] as const).map(([coat, trim]) => dyed(coat, trim, 0x2b2320));
+/** as everybody at night, but for those */
+export const marketDye: typeof nightDye = (seed) => { const k = hash2(seed, 181); return k < 0.25 ? LIT[Math.floor(k / 0.25 * LIT.length)]! : nightDye(seed); };
+
 /** `at`: where the hall's zero lies, if not at 0. Who goes where is reckoned in the hall's own metres, and only what is drawn stands in the city's */
 export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promise<Extra & { readonly round: IceRound; readonly crowd: { few: boolean } }> {
-  const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 40, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(64), layer: 1 });
+  const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 72, dye: marketDye, night: true, shade: new FloorShade(), things: new Things(128), layer: 1 });
   // (the numbers they go by in MARKET change when some are left out)
   const place = new Map(STAND.map((p, i) => [MARKET.indexOf(p as (typeof MARKET)[number]), i])), calm = new Startle(STAND.map((p) => ({ ...p, with: p.with === undefined ? undefined : place.get(p.with), pulls: p.pulls === undefined ? undefined : place.get(p.pulls) })));
   const stand = STAND.map((p, i) => new One(`night/${i}`, 830 + i * 11, p.pulls === undefined ? VOICES[i % VOICES.length] : 'shop', p.child));
@@ -86,7 +92,7 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   for (const [i, { holds }] of serves) stand[i].holds = holds;
   // the great floor's: they stand and sit where they are, and walk ways of their own, which the ice does not cross
   const by = LIES, own = (id: string, i: number, child = false): One => { const o = new One(`night/${id}/${i}`, 1600 + i * 19 + id.length * 7, VOICES[(i * 5 + 2) % VOICES.length], child); o.pos.y = at.y; return o; };
-  const stays = (Object.entries({ sells: SELLERS, buys: BUYERS, dines: DINERS, plays: PLAYERS, sings: SINGERS, hears: AUDIENCE, looks: LOOKERS, outside: OUTSIDE }) as [string, readonly Stays[]][]).flatMap(([id, list]) => list.map((q, i) => { const o = own(id, i, q.child); Object.assign(o.pos, { x: at.x + q.x - by.x, y: at.y + (q.y ?? 0), z: at.z + q.z - by.z }); o.facing = q.face; o.pose = q.pose; o.holds = q.holds ?? []; o.many = q.many; if (q.seat) { o.seat = q.seat; o.job = 'sit'; } if (q.robe) o.wears = ROBES[q.robe]; return o; }));
+  const stays = (Object.entries({ sells: SELLERS, buys: BUYERS, dines: DINERS, plays: PLAYERS, sings: SINGERS, hears: AUDIENCE, looks: LOOKERS, outside: OUTSIDE, cooks: COOKS, queues: QUEUES, above: ABOVE, ring: RING }) as [string, readonly Stays[]][]).flatMap(([id, list]) => list.map((q, i) => { const o = own(id, i, q.child); Object.assign(o.pos, { x: at.x + q.x - by.x, y: at.y + (q.y ?? 0), z: at.z + q.z - by.z }); o.facing = q.face; o.pose = q.pose; o.holds = q.holds ?? []; o.many = q.many; if (q.seat) { o.seat = q.seat; o.job = 'sit'; } if (q.robe) o.wears = ROBES[q.robe]; return o; }));
   const roams = FLOWS.map(({ way, start }, i) => new Walker({ ...way, stops: way.stops.map(([x, z]) => [x - by.x, z - by.z] as const) }, 2210 + i * 23, start)), roam = FLOWS.map(({ holds }, i) => { const o = own('roams', i); o.many = true; o.holds = holds; return o; });
   /** the dancers: round and round on the stage, each under an umbrella */ const dance = Array.from({ length: DANCE.count }, (_, i) => { const o = own('dances', i); o.pos.y = at.y + STAGE.high; o.holds = ['umbrella']; o.pose = 'umbrella'; o.doing = 'walk'; o.wears = ROBES[i % 2 ? 'jade' : 'red']; return o; });
   /** the lions on the square: two people under each, the first with the head */ const lions = Array.from({ length: LIONS.count * 2 }, (_, i) => { const o = own('lions', i); o.wears = ROBES[i < 2 ? 'red' : 'gold']; o.doing = 'walk'; if (i % 2) o.pose = 'over'; else { o.pose = 'up'; o.holds = ['lion']; o.own = i ? [0.03, 0.26, 0.18] : [0.6, 0.035, 0.02]; } return o; });

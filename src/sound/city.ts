@@ -67,7 +67,7 @@ export class CityMusic {
   update(s: Street | null, dt: number): void {
     if (!this.music) { const to = this.make && this.engine.into('music'); if (!to) return; const m = this.music = new Music(to.ctx, to.to, this.make!); m.out.gain.value = LEVEL; void m.ready().then(() => { this.ready = true; }); }
     if (!this.ready) return;
-    const want = s && this.ear.hear({ ...s, tune: streetTune.loud > 0.02 }, dt); this.music.wants(want, !s || s.quiet ? SOON : SOFT);
+    const want = s && this.ear.hear({ ...s, tune: Math.max(streetTune.loud, streetTune.band) > 0.02 }, dt); this.music.wants(want, !s || s.quiet ? SOON : SOFT);
     /* (with none wanted as it was: it still fades) */ if (want) this.fight = want.play === FIGHT.play; const loud = (s?.said ? UNDER : 1) * (this.fight ? FIGHTS : 1); if (loud !== this.loud) { const down = loud < this.loud; this.loud = loud; this.music.out.gain.setTargetAtTime(LEVEL * loud, this.music.out.context.currentTime, down ? 0.1 : 0.6); }
   }
 }

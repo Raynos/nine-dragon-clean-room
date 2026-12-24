@@ -15,7 +15,7 @@ import { HEAD, NOODLE_MAN } from '../shops/noodle-man';
 import { counter, faces, ours, plain, type Counter, type Keeper } from '../shops/stand';
 
 const mat = (color: number, roughness = 0.6): THREE.Material => new THREE.MeshStandardNodeMaterial({ color, roughness });
-const FILLED: Readonly<Record<string, number>> = { 'beef-noodles': 0x8a5526, 'wonton-soup': 0xc99b52, 'rice-porridge': 0xe9e2d0, 'herbal-tea': 0x4a2412 };
+const FILLED: Readonly<Record<string, number>> = { 'beef-noodles': 0x8a5526, 'wonton-soup': 0xc99b52, 'rice-porridge': 0xe9e2d0, 'herbal-tea': 0x4a2412, 'roast-goose-rice': 0x9a4a1c, 'fish-balls': 0xe09a20, 'clay-pot-rice': 0x6b4a2a, 'stinky-tofu': 0xb08038, 'snake-soup': 0x8f6a2c };
 /** what he has in his hand: a bowl with something in it, a bun, a stick of dough. In metres, for a hand of somebody 1.75 m tall */
 function food(id: string): THREE.Group {
   const g = new THREE.Group(), put = (geo: THREE.BufferGeometry, m: THREE.Material, y = 0): void => { const mesh = new THREE.Mesh(geo, m); mesh.position.y = y; mesh.castShadow = true; g.add(mesh); };
@@ -44,6 +44,8 @@ const STALLS: readonly Stall[] = [
   { id: COOK.id, name: COOK.name, keeper: COOK, dishes: ['beef-noodles', 'wonton-soup', 'steamed-buns', 'rice-porridge', 'fried-dough'] },
   { id: 'noodles', name: 'Noodle counter', dishes: ['beef-noodles', 'wonton-soup', 'steamed-buns', 'fried-dough'], ours: NOODLES },
   { id: 'tea', name: 'Tea cart', dishes: ['herbal-tea', 'egg-tart'], ours: TEA },
+  // the five kitchens of the Night Market, each with one dish that nobody else cooks (src/night/loud.ts). Who serves there is one of the market's own people
+  { id: 'goose', name: 'Roast goose', dishes: ['roast-goose-rice'] }, { id: 'fish-balls', name: 'Curry fish balls', dishes: ['fish-balls'] }, { id: 'clay-pots', name: 'Clay pot rice', dishes: ['clay-pot-rice'] }, { id: 'tofu', name: 'Stinky tofu', dishes: ['stinky-tofu'] }, { id: 'snake-soup', name: 'Snake soup', dishes: ['snake-soup'] },
 ];
 /** Where the lens may stand while he eats: so far to his left (or, below nought, to his right) and behind him (m). The first is the one we like: nothing
  *  hangs before the cook, and the bowl shows. The others are for a counter in a corner, where a wall would fill half the picture:

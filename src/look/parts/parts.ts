@@ -299,7 +299,7 @@ type Bent = Record<string, readonly (readonly (readonly [number, number])[])[]>;
 const strokes = neon as unknown as Bent, rings = outline as unknown as Bent;
 
 /** A neon sign: a steel box, and in front of it the characters bent in glass tube, once in white fire and with a border. */
-export function neonSign(s: Shape, text: string, o: { size: number; colour: RGB; edge?: RGB; upright?: boolean; both?: boolean; power?: number; glow?: number; /** what the box behind the tubes wears */ board?: Paint; /** metres the tubes stand off it */ stand?: number; /** bent round the edge of a bold letter, where neon.py has traced one, and no border */ round?: boolean }): { wide: number; tall: number } {
+export function neonSign(s: Shape, text: string, o: { size: number; colour: RGB; edge?: RGB; upright?: boolean; both?: boolean; power?: number; glow?: number; /** what the box behind the tubes wears */ board?: Paint; /** metres the tubes stand off it */ stand?: number; /** bent round the edge of a bold letter, where neon.py has traced one, and no border */ round?: boolean; /** of those tubes: 8, fewer for a sign high up or on a phone */ sides?: number }): { wide: number; tall: number } {
   const chars = [...text], z = o.size, pad = z * (o.round ? .1 : .2), wide = (o.upright ? z : z * chars.length) + pad * 2, tall = (o.upright ? z * chars.length : z) + pad * 2, glow = o.glow ?? .8;
   const tube: Paint = { scan: 'plain', tint: o.colour, glow }, rim: Paint = { scan: 'plain', tint: o.edge ?? o.colour, glow: glow * .8 }, r = Math.max(.012, z * (z > 1.2 ? .024 : .021)), d = .13;
   s.box([-wide / 2, 0, -d], [wide / 2, tall, d], o.board ?? p('metal-flaking', [.36, .33, .35], { wet: .8, grime: .6 }), { bevel: .02 });
@@ -311,7 +311,7 @@ export function neonSign(s: Shape, text: string, o: { size: number; colour: RGB;
     chars.forEach((char, i) => {
       const ox = o.upright ? -z / 2 : -wide / 2 + pad + i * z, oy = o.upright ? tall - pad - (i + 1) * z : pad;
       const edge = o.round ? rings[char] : undefined;
-      if (edge) { for (const ring of edge) { const at = ring.map(([x, y]): V3 => [ox + x * z, oy + y * z, f]); s.tube(at, z * .0115, { ...tube, glow }, 8); // and the clips that hold the glass
+      if (edge) { for (const ring of edge) { const at = ring.map(([x, y]): V3 => [ox + x * z, oy + y * z, f]); s.tube(at, z * .0115, { ...tube, glow }, o.sides ?? 8); // and the clips that hold the glass
         for (let q = 0; q < at.length; q += 14) s.tube([[at[q][0], at[q][1], d], at[q]], .009, STEEL, 4); } return; }
       const lines = strokes[char]; if (!lines) throw new Error(`${char} has not been bent: add its word to words.json and run tools/look/neon.py`);
       for (const run of lines) s.tube(run.map(([x, y]) => [ox + x * z, oy + y * z, f]), r, tube, z > 1.2 ? 10 : 6, true);
@@ -323,9 +323,9 @@ export function neonSign(s: Shape, text: string, o: { size: number; colour: RGB;
 
 /** One great character in tube before a painted board, on steel brackets, turned towards those who walk up the street.
  *  The wall is at z = 0. `turn`: degrees away from the wall, 90 is square to it. Plus turns its face to the left. */
-export function hangSign(s: Shape, text: string, o: { size: number; colour: RGB; edge?: RGB; power?: number; /** metres from the wall to the middle of the sign */ off?: number; turn?: number; board?: Paint }): void {
+export function hangSign(s: Shape, text: string, o: { size: number; colour: RGB; edge?: RGB; power?: number; /** metres from the wall to the middle of the sign */ off?: number; turn?: number; board?: Paint; /** as neonSign */ sides?: number }): void {
   const wide = o.size * 1.2, tall = o.size * ([...text].length + .2), off = o.off ?? wide / 2 + .3, turn = o.turn ?? 90, dir = turn * Math.PI / 180, far = off + Math.abs(Math.sin(dir)) * wide * .42;
-  s.at([0, 0, off], -turn, () => { neonSign(s, text, { size: o.size, colour: o.colour, edge: o.edge, upright: true, both: Math.abs(turn) > 80, power: o.power ?? 15, glow: .62, round: true, board: o.board ?? p('wood-planks', [.5, .2, .16], { wet: .9, grime: 1 }), stand: .1 }); });
+  s.at([0, 0, off], -turn, () => { neonSign(s, text, { size: o.size, colour: o.colour, edge: o.edge, upright: true, both: Math.abs(turn) > 80, power: o.power ?? 15, glow: .62, round: true, sides: o.sides, board: o.board ?? p('wood-planks', [.5, .2, .16], { wet: .9, grime: 1 }), stand: .1 }); });
   for (const y of [.12, tall - .12]) for (const x of [-.5, .5]) s.tube([[x * wide * .7, y, 0], [x * wide * .5 * Math.cos(dir), y, far - .1]], .032, STEEL, 6);
   for (const x of [-.6, .6]) s.tube([[x, tall + .9, 0], [x * .4, tall, off]], .01, STEEL, 4);
 }

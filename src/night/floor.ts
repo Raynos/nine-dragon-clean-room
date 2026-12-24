@@ -11,6 +11,7 @@ import { turned } from '../look/things/make';
 import { GAP, STANDS } from '../districts/dyers-hall/stands';
 import { CORD, edge, EDGE, GOLD, IRON, paper, RAW, RED, rgb, SHAFT, solid, TILE, WOOD, X, Z, type RGB } from './parts';
 import { MIDDLE, STALLS } from './life';
+import { loud } from './loud-look';
 import { openSquare } from './square';
 import { stages } from './stages';
 
@@ -33,8 +34,8 @@ const AMBER: RGB = [1, 0.5, 0.2], BLUE: RGB = [0.45, 0.72, 1];
 const OVER: readonly (readonly [x: number, z: number, colour: RGB])[] = [[-24, 90, WARM], [-15, 97, AMBER], [-24, 110, WARM], [-14, 112, AMBER], [-23, 130, AMBER], [-16, 124, WARM], [-5, 131, WARM], [11, 134, AMBER], [26, 133, WARM], [16, 114, AMBER], [26, 113, WARM], [-19, 104, WARM], [-17, 139, WARM], [2, 140, WARM], [21, 126, WARM], [19, 100, WARM], [27, 90, BLUE], [27, 141, AMBER], [-5, 124.5, AMBER], [6.5, 126.5, WARM], [-6, 105, WARM], [7.5, 107, AMBER]];
 
 
-/** Draws it into `b`, its damp paving into `wet`. `feet` stops him, `shade` the light, `lens` only the lens */
-export function greatFloor(b: Block, wet: Shape): { feet: Solid[]; shade: Solid[]; lens: Solid[] } {
+/** Draws it into `b`, its damp paving into `wet`. `phone`: the small setting, with half of what hangs far over the heads. `feet` stops him, `shade` the light, `lens` only the lens */
+export function greatFloor(b: Block, wet: Shape, phone = false): { feet: Solid[]; shade: Solid[]; lens: Solid[] } {
   const s = b.walls, r = dice(226), feet: Solid[] = [], shade: Solid[] = [], lens: Solid[] = [], put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [X(x), y, Z(z)], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
   // the paving, over the city's plain slabs; round the middle a ring of dark stone
   for (const [x0, x1, z0, z1] of [[EDGE.west, -8.4, EDGE.north - 0.4, EDGE.south], [-8.4, EDGE.east, 104.4, EDGE.south], [10.4, EDGE.east, 94.2, 104.4], [21, EDGE.east, EDGE.north - 0.4, 94.2], [PORCH.x0, PORCH.x1, EDGE.south, PORCH.z]] as const) {
@@ -48,12 +49,12 @@ export function greatFloor(b: Block, wet: Shape): { feet: Solid[]; shade: Solid[
   const { west, east, north, south } = EDGE; low(west, north, west, south); for (const [a, c] of STANDS ? [[north, GAP[0]], [GAP[1], south]] : [[north, south]]) low(east, a!, east, c!); const open = openSquare(b, wet); feet.push(...open.feet); shade.push(...open.shade); low(PORCH.x0, south, PORCH.x0, PORCH.z); low(PORCH.x1, south, PORCH.x1, PORCH.z);
   feet.push(solid(PORCH.x0, PORCH.x1, 0, 4.4, PORCH.z - 0.1, PORCH.z + 0.1));
   // the stair's house from the street behind it: kitchens and homes over them, as high as the storey
-  facade(b, { left: [X(11.6), Z(94.6)], right: [X(21), Z(94.6)], from: 0, top: 20.6, seed: 447, reach: 0.55, bare: true }); s.box([X(20.9), 0, Z(82.8)], [X(21.1), 20.6, Z(94.6)], RAW);
+  facade(b, { left: [X(11.6), Z(94.6)], right: [X(21), Z(94.6)], from: 0, top: 20.6, seed: 447, reach: 0.55, bare: true, clear: [4.5, 10] }); s.box([X(20.9), 0, Z(82.8)], [X(21.1), 22.9, Z(94.6)], RAW);
   for (const q of [solid(11.6, 21.1, 0, 21, 94.2, 94.6), solid(20.9, 21.1, 0, 21, 82.8, 94.6)]) { feet.push(q); shade.push(q); }
   // the flanks of mission 1's hall, bare as they were: homes over its doors, to the gorge and to the kitchens
-  facade(b, { left: [X(-9.66), Z(83)], right: [X(-9.66), Z(103.7)], from: 5, top: 20.6, seed: 613, reach: 0.4, bare: true }); facade(b, { left: [X(11.66), Z(103.7)], right: [X(11.66), Z(94.7)], from: 5, top: 20.6, seed: 631, reach: 0.4, bare: true });
+  facade(b, { left: [X(-9.66), Z(83)], right: [X(-9.66), Z(103.7)], from: 5, top: 20.6, seed: 613, reach: 0.4, bare: true, clear: [4.9, 10.4] }); facade(b, { left: [X(11.66), Z(103.7)], right: [X(11.66), Z(94.7)], from: 5, top: 20.6, seed: 631, reach: 0.4, bare: true });
   // south, before the cut rock: two rows of houses, the tunnel's mouth between them
-  for (const [i, [x0, x1]] of ([[west, PORCH.x0 - 0.3], [PORCH.x1 + 0.3, 16.4], [16.4, east]] as const).entries()) { facade(b, { left: [X(x1), Z(south + 0.1)], right: [X(x0), Z(south + 0.1)], from: 0, top: [20.6, 17.4, 20.6][i]!, seed: 521 + i * 37, reach: 0.55, bare: true }); const q = solid(x0, x1, 0, 21, south + 0.1, south + 0.5); feet.push(q); shade.push(q); }
+  for (const [i, [x0, x1]] of ([[west, PORCH.x0 - 0.3], [PORCH.x1 + 0.3, 16.4], [16.4, east]] as const).entries()) { facade(b, { left: [X(x1), Z(south + 0.1)], right: [X(x0), Z(south + 0.1)], from: 0, top: [20.6, 17.4, 20.6][i]!, seed: 521 + i * 37, reach: 0.55, bare: true, clear: [4.2, 9.8] }); const q = solid(x0, x1, 0, 21, south + 0.1, south + 0.5); feet.push(q); shade.push(q); }
   // the columns: those round the square red as the ones above them, the others tiled, with bills over bills
   for (const [x, z] of RIM) { s.box([X(x) - 0.74, 0, Z(z) - 0.74], [X(x) + 0.74, 6.3, Z(z) + 0.74], RED, { bevel: 0.05, skip: 'yY' }); for (const y of [0, 5.9]) s.box([X(x) - 0.8, y, Z(z) - 0.8], [X(x) + 0.8, y + 0.4, Z(z) + 0.8], GOLD, { bevel: 0.04 }); feet.push(solid(x - 0.74, x + 0.74, 0, 6.3, z - 0.74, z + 0.74)); }
   for (const [list, wide] of [[COLUMNS, 0.8], [EDGES, 0.66]] as const) for (const [x, z] of list) {
@@ -78,6 +79,8 @@ export function greatFloor(b: Block, wet: Shape): { feet: Solid[]; shade: Solid[
   }
   // the two stages, and the islands between the lanes (stages.ts)
   feet.push(...stages(b));
+  // the other half of it: kitchens, galleries, neon, lanterns and the dragon
+  feet.push(...loud(b, phone));
   for (const [x, z] of POTS) put('pot', x, z, x * 40, { high: 0.9, seed: Math.round(z) * 4 + 1 });
   for (const [x, z, colour] of OVER) s.lamp({ at: [X(x), 5.7, Z(z)], colour: rgb(colour), power: 430, reach: 15, kind: 'lamp' });
   return { feet, shade, lens };
