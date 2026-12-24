@@ -11,7 +11,7 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 export const TERRITORY: Readonly<Record<string, readonly Box[]>> = {
   // round the start, 210 to 320 m
   'dragon-gate': [box(-100, 34, 236, 310, 68, 165), box(-100, 66, 236, 310, 165, 250), /* the way to its south-east, past the tower's foot */ box(34, 46, 236, 310, 146, 165)],
-  'west-market': [box(-250, -100, 236, 320, 90, 250), box(-250, -204, 236, 320, 20, 90)],
+  'west-market': [box(-250, -100, 236, 320, 90, 250), box(-250, -204, 236, 320, 20, 90), /* the street under the porters' road */ box(-250, -190, 104, 236, 174, 250)],
   'kitchen-line': [box(-204, -100, 215, 320, -60, 90), box(-250, -204, 236, 320, -60, 20)],
   'station-road': [box(100, 250, 248, 320, -130, 88), box(166, 250, 236, 320, 88, 250), box(66, 166, 236, 264, 165, 196)],
   'new-tower': [box(46, 166, 236, 370, 88, 165), box(34, 46, 236, 370, 88, 146), /* the stair to it from the market's square */ box(60, 80, 221, 236, 75, 137), box(60, 80, 236, 260, 75, 88)],
