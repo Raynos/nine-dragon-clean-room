@@ -23,7 +23,7 @@ export const zone: Ground = {
   jobs: [
     { id: 'the-well.pole', name: 'The pole stays open', text: 'Beat the toll men in the yard', of: 3, counts: from, at: at(-83, 38.5) },
     // the hen that won't go up: she runs from him, and tires (hen-way.ts). What he takes is where she is
-    workOf('the-well.hen', 'Not her idea', 'Catch the hen. She tires before you do', { kind: 'bring', take: { at: HEN.at, word: 'Pick up the hen' }, give: { at: GIVE, word: 'Put her in' }, to: 'Bring her to the basket at the rail', tells: HEN.tells }),
+    workOf('the-well.hen', 'Not her idea', 'Catch the hen. She tires before you do', { kind: 'bring', take: { at: HEN.at, word: 'Pick up the hen', lets: () => HEN.tired }, give: { at: GIVE, word: 'Put her in' }, to: 'Bring her to the basket at the rail', tells: HEN.tells }),
     // the one tap runs for an hour only, and the hall over the deck cooks all evening
     workOf('the-well.kettle', 'While it still runs', 'Fetch water at the tap for the hall', { kind: 'bring', take: { at: card.spots.tap!.at, word: 'Fill the can' }, give: { at: card.spots.kettle!.at, word: 'Pour it in' }, to: 'Bring it to the pots in the hall', secs: 60 }),
     { id: 'the-well.six', name: 'Nobody pays twice', text: 'Beat them and those who come after', of: 6, counts: from, at: at(-83, 38.5) },

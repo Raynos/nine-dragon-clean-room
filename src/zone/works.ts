@@ -7,7 +7,7 @@ import type { Mark } from '../mmo/state';
 import type { Offer, Zone } from './open';
 
 /** a place of it, and the word on the button there */
-interface Stop { at: Vec; word: string }
+interface Stop { at: Vec; word: string; /** only while this is so can he: what lives may not let him yet */ lets?: () => boolean }
 export type Work =
   /** taken at one place and given at another. `secs`: it is wanted hot, or not at all; `to`: the line in the tracker once he has it */
   | { kind: 'bring'; take: Stop; give: Stop; to: string; secs?: number; /** who wants to know how far it is, for what is brought may live: 0 it is to be fetched, 1 he has it, 2 it is given */ tells?: (have: number) => void }
@@ -33,7 +33,7 @@ export const pointsOf = (w: Work): readonly Vec[] => (w.kind === 'bring' ? [w.ta
 export class Doing {
   /** for the tracker, the maps and the use button */
   lines: { text: string }[] = []; at: Vec | null = null; marks: readonly Mark[] = []; offers: readonly Offer[] = []; /** he has it on his back */ carries = false;
-  private left = Infinity; private next = 0; private on = false; private readonly asked = new Set<number>(); private wave = 0; private since = 0; /** s since he knocked at the right one, whose answer comes first */ private heard: number | null = null; private readonly dens: string[] = [];
+  private left = Infinity; private next = 0; private on = false; private readonly asked = new Set<number>(); private wave = 0; private since = 0; /** s since he knocked at the right one, whose answer comes first */ private heard: number | null = null; private readonly dens: string[] = []; private may = true;
   constructor(readonly id: string, private readonly name: string, private readonly text: string, readonly work: Work, /** steps behind him */ private have: number, /** another one each time: who knows it */ private readonly turn: number,
     private readonly o: Pick<Zone, 'fight' | 'game' | 'mmo' | 'haul'>, private readonly steps: (have: number) => void) { if (work.kind === 'bring' && have) this.left = work.secs ?? Infinity; this.shows(); }
 
@@ -49,7 +49,7 @@ export class Doing {
     this.carries = w.kind === 'bring' && have === 1; this.offers = [];
     if (w.kind === 'bring') {
       w.tells?.(have); const to = have ? w.give : w.take; this.lines = [{ text: `${time}${have ? w.to : this.text}` }]; this.at = to.at; this.marks = [goal(to.at)];
-      this.offers = [offer(have ? 'give' : 'take', to, () => { this.o.game.sound('cloth', this.o.game.hero.pos); if (!have) this.left = w.secs ?? Infinity; this.step(); if (this.have < 2) this.shows(); })]; return;
+      this.may = to.lets?.() ?? true; if (this.may) this.offers = [offer(have ? 'give' : 'take', to, () => { this.o.game.sound('cloth', this.o.game.hero.pos); if (!have) this.left = w.secs ?? Infinity; this.step(); if (this.have < 2) this.shows(); })]; return;
     }
     if (w.kind === 'find') {
       if (this.heard !== null) { this.lines = [{ text: this.text }]; this.at = null; this.marks = []; return; }
@@ -72,7 +72,7 @@ export class Doing {
   }
   tick(dt: number): void {
     const { work: w } = this, was = Math.ceil(this.left);
-    if (w.kind === 'bring') { if (this.have === 1 && (this.left -= dt) <= 0) { this.again('Too late. Fetch it again'); this.shows(); return; } }
+    if (w.kind === 'bring') { if (this.have < 2 && ((this.have ? w.give : w.take).lets?.() ?? true) !== this.may) this.shows(); if (this.have === 1 && (this.left -= dt) <= 0) { this.again('Too late. Fetch it again'); this.shows(); return; } }
     if (w.kind === 'find' && w.knocks && this.heard !== null) { const n = Math.floor((this.heard - ANSWERS) / BETWEEN); this.heard += dt; const now = Math.floor((this.heard - ANSWERS) / BETWEEN); if (now > n && now >= 0 && now < 3) this.o.game.sound(w.knocks.sound, w.knocks.answers); if (now >= 4) { this.heard = null; this.step(); return; } }
     if (w.kind === 'run' && this.on) {
       this.left -= dt; if (this.left <= 0) { this.again('Out of time. Try it again'); this.shows(); return; }
