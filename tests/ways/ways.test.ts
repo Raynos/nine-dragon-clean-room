@@ -61,6 +61,12 @@ describe('routes in tiles', () => {
     nav.close(...box, 'x'); expect(nav.nearest(p, .6)).toBeNull(); nav.drop(id); nav.put(id, baked.tiles.get(id)!); expect(nav.nearest(p, .6)).toBeNull(); nav.open('x'); expect(nav.nearest(p, .6)).not.toBeNull();
   });
 
+  it('opens one of many tile by tile, and is then as if that one had never been shut', () => {
+    let s = 11; const r = (): number => (s = (s * 16807) % 2147483647) / 2147483647, all = Array.from({ length: 24 }, (_, i) => { const x = r() * 60 - 30, z = r() * 60 - 30, y = 50 + r() * 80, core = i % 3 ? undefined : (px: number, _y: number, pz: number): boolean => Math.hypot(px - x, pz - z) < 2; return { min: v(x - 1 - r() * 9, y - 3, z - 1 - r() * 9), max: v(x + 1 + r() * 9, y + 9, z + 1 + r() * 9), by: `g${i % 4}`, core }; });
+    const shuts = (nav: TileNav): string => nav.loaded.map((id) => { const n = nav.tile(id)!.cm.length; return Array.from({ length: n }, (_, f) => (nav.shut(nav.code(id, f)) ? 2 : nav.narrow(nav.code(id, f)) ? 1 : 0)).join(''); }).join('|'), nav = full(), never = full(), none = shuts(full());
+    for (const c of all) nav.close(c.min, c.max, c.by, undefined, c.core); for (const c of all) if (c.by !== 'g1') never.close(c.min, c.max, c.by, undefined, c.core);
+    const before = shuts(nav); nav.open('g1'); expect(shuts(nav)).toBe(shuts(never)); expect(shuts(nav)).not.toBe(before); for (const by of ['g0', 'g2', 'g3']) nav.open(by); expect(shuts(nav)).toBe(none);
+  });
   it('what was shut before the wider floors came is shut in them too, and opens in both', () => {
     const nav = full(), p = v(9, level(3), 14), id = cellOf(p.x, p.y, p.z), far = (): Vec | null => nav.far!.nearest(p, .6);
     nav.close(v(8, level(3) - .5, 13), v(10, level(3) + .5, 15), 'x'); nav.widens().put(id, baked.tiles.get(id)!); expect(far()).toBeNull(); nav.open('x'); expect(far()).not.toBeNull();

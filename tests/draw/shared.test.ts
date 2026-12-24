@@ -71,3 +71,8 @@ it('knows where it lies from its pieces, so that three never goes through all it
   const s = new SharedMeshes(new THREE.MeshBasicMaterial()), far = box(4).translate(100, 0, 0); s.add('a', box(2), at(0)); const [{ geometry: g }] = meshes(s); expect(g.boundingSphere!.center.x).toBeCloseTo(0); s.add('b', far, at(0));
   const ball = g.boundingSphere!; expect(ball.center.x).toBeGreaterThan(45); expect(ball.center.x).toBeLessThan(55); for (const x of [-1, 102]) expect(ball.containsPoint(new THREE.Vector3(x, 0.5, 0.5))).toBe(true);
 });
+
+it('lets a piece that was put in unseen take the place of another in one go', () => {
+  const s = new SharedMeshes(new THREE.MeshBasicMaterial()); s.add('a', box(2), at(0)); s.add('next a', box(6), at(0)); s.show('next a', false); const [mesh] = meshes(s); expect([mesh.getVisibleAt(0), mesh.getVisibleAt(1)]).toEqual([true, false]);
+  s.become('next a', 'a'); expect(s.has('next a')).toBe(false); expect(s.stats).toMatchObject({ pieces: 1, holes: 1 }); expect(mesh.getVisibleAt(1)).toBe(true); expect(drawn(s, 1)).toEqual([-3, 3, 36]);
+});

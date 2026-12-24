@@ -27,6 +27,9 @@ export type Found = Way[] | null;
 /** asked for each floor in the box: does he who stands on it stand in the thing? */
 type On = (x: number, y: number, z: number) => boolean;
 
+/** may this box shut something in that tile? */
+const touches = (id: CellId, { min, max }: { min: Vec; max: Vec }): boolean => { const [i, j, k] = id.split(',').map(Number) as [number, number, number], x = ORIGIN + i * S, z = ORIGIN + k * S; return max.x >= x - PITCH && min.x <= x + S + PITCH && max.y >= j * S && min.y <= (j + 1) * S && max.z >= z - PITCH && min.z <= z + S + PITCH; };
+
 export class TileNav implements Nav {
   private readonly tiles: (In | null)[] = new Array<In | null>(CELLS ** 3).fill(null);
   private readonly side = new Int32Array(8);
@@ -153,15 +156,18 @@ export class TileNav implements Nav {
    *  box is of what was lost, a hand's width over its top. `by`: whose it was, to open it again
    *  (and before a tile felt anew is put in: that one knows what is gone) */
   close(min: Vec, max: Vec, by = '', /** only these floors within the box: for what stands askew or leans */ on?: On, /** and of them only these for good, the others are narrow */ core?: On): number { this.far?.close(min, max, by, on, core); this.closed.push({ min: { ...min }, max: { ...max }, by, on, core }); return this.shutIn(min, max, on, undefined, core); }
-  open(by: string): void {
-    this.far?.open(by);
-    this.closed = this.closed.filter((c) => c.by !== by); this.changes++;
-    for (const t of this.tiles) if (t?.shut) t.shut = null; for (const c of this.closed) this.shutIn(c.min, c.max, c.on, undefined, c.core);
+  open(by: string): void { for (const _ of this.opening(by)) { /* all of it now */ } }
+  /** the same tile by tile (core/breath.ts), and only those that its boxes touch: what else is shut in them is shut anew. (All tiles and all boxes of the city took a picture 8 to 17 ms for each district that left) */
+  *opening(by: string): Generator<undefined, void> {
+    if (this.far) yield* this.far.opening(by);
+    const its = this.closed.filter((c) => c.by === by); this.closed = this.closed.filter((c) => c.by !== by); this.changes++;
+    for (const t of this.tiles) if (t?.shut && its.some((c) => touches(t.id, c))) { t.shut = null; for (const c of this.closed) if (touches(t.id, c)) this.shutIn(c.min, c.max, c.on, t.id, c.core); this.changes++; yield; }
   }
   private shutIn(min: Vec, max: Vec, there?: On, only?: CellId, core?: On): number {
     let n = 0; this.changes++;
     const on = (v: number) => (v - ORIGIN) / PITCH, I0 = Math.max(0, Math.ceil(on(min.x))), I1 = Math.min(LINE - 1, Math.floor(on(max.x))), K0 = Math.max(0, Math.ceil(on(min.z))), K1 = Math.min(LINE - 1, Math.floor(on(max.z)));
-    for (let j = Math.max(0, Math.floor(min.y / S)); j <= Math.min(CELLS - 1, Math.floor(max.y / S)); j++) for (let K = K0; K <= K1; K++) for (let I = I0; I <= I1; I++) {
+    /* (one tile alone: only its own columns) */ const [oi, oj, ok] = only ? only.split(',').map(Number) as [number, number, number] : [-1, -1, -1], A0 = only ? Math.max(I0, oi * SIDE) : I0, A1 = only ? Math.min(I1, oi * SIDE + SIDE - 1) : I1, B0 = only ? Math.max(K0, ok * SIDE) : K0, B1 = only ? Math.min(K1, ok * SIDE + SIDE - 1) : K1;
+    for (let j = Math.max(0, Math.floor(min.y / S)); j <= Math.min(CELLS - 1, Math.floor(max.y / S)); j++) if (!only || j === oj) for (let K = B0; K <= B1; K++) for (let I = A0; I <= A1; I++) {
       const t = this.tiles[((I >> 7) * CELLS + j) * CELLS + (K >> 7)]; if (!t || (only && t.id !== only)) continue;
       const c = (K & (SIDE - 1)) * SIDE + (I & (SIDE - 1));
       for (let f = t.t.first[c]; f < t.t.first[c + 1]; f++) { const y = j * S + t.t.cm[f] / 100; if (y >= min.y && y <= max.y && (!there || there(ORIGIN + I * PITCH, y, ORIGIN + K * PITCH))) { const all = t.shut ??= new Uint8Array(t.t.cm.length), x = ORIGIN + I * PITCH, z = ORIGIN + K * PITCH; if (!core || core(x, y, z)) all[f] = SHUT; else if (!(all[f]! & SHUT)) { let is = all[f]! | NARROW; for (const [dx, dz, bit] of SIDES) if (core(x + dx * BESIDE, y, z + dz * BESIDE)) is |= bit; all[f] = (is & 6) === 6 || (is & 24) === 24 ? SHUT : is; } n++; } }

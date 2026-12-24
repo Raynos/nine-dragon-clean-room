@@ -88,6 +88,9 @@ export class SharedMeshes {
   move(id: string, matrix: THREE.Matrix4): void { const p = this.need(id); p.set.mesh.setMatrixAt(p.instance, matrix); }
   show(id: string, shown: boolean): void { const p = this.need(id); p.set.mesh.setVisibleAt(p.instance, shown); }
 
+  /** the piece `id` takes the place and the name of `as`, and is drawn: it was put in ahead, unseen */
+  become(id: string, as: string): void { const p = this.need(id); this.remove(as); this.pieces.delete(id); this.pieces.set(as, p); p.set.mesh.setVisibleAt(p.instance, true); }
+
   /** Pieces whose box passes are not drawn until what this gives back is called */
   without(passes: (box: THREE.Box3) => boolean): () => void {
     const box = new THREE.Box3(), m = new THREE.Matrix4(), gone: string[] = [];

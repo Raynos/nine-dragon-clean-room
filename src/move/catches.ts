@@ -79,9 +79,11 @@ export class Catches {
     this.drop(name); const all = softs.map((s) => ({ s, body: this.phys.addStatic([s]), broken: false }));
     for (const x of all) { this.softs.push(x); this.byBody.set(x.body.handle, x); } this.named.set(name, all); this.phys.refreshQueries();
   }
-  drop(name: string): void {
+  drop(name: string): void { for (const _ of this.dropping(name)) { /* all of it now */ } }
+  /** net by net (core/breath.ts), for a district he has left far behind: a hundred of them took a picture 45 ms */
+  *dropping(name: string): Generator<undefined, void> {
     const all = this.named.get(name); if (!all) return; this.named.delete(name);
-    for (const x of all) { this.softs.splice(this.softs.indexOf(x), 1); this.byBody.delete(x.body.handle); this.phys.world.removeRigidBody(x.body); } this.phys.refreshQueries();
+    for (const x of all) { this.softs.splice(this.softs.indexOf(x), 1); this.byBody.delete(x.body.handle); this.phys.world.removeRigidBody(x.body); yield; } this.phys.refreshQueries();
   }
 
   softOf(c: RAPIER.Collider | null | undefined): Soft | null { const b = c?.parent(); return (b && this.byBody.get(b.handle)?.s) || null; }

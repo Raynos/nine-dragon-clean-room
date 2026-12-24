@@ -5,6 +5,7 @@
 // Cost: a few solids put in a tick; one draw for each cell in view, near or far, and one more for each that throws a shadow.
 import type * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
+import { atOnce } from '../../core/breath';
 import { Physics, type BoxCol } from '../../core/physics';
 import { Place } from '../../core/place';
 import { cellMid, cellOf, type CellId } from '../../core/space';
@@ -38,19 +39,30 @@ export class CityGround {
   /** boxes whose plain pieces are not drawn: a district has its own look there (dress.ts) */
   private readonly hidden = new Map<string, readonly Box[]>();
   /** Is a piece of this cell hidden? The boxes that touch the cell are picked out once: most cells touch none, and one has up to 5,000 pieces */
-  private bareIn(id: CellId): (b: BoxCol) => boolean {
-    const l: Box[] = []; for (const all of this.hidden.values()) for (const box of all) if (meets(id, box, 0.01)) l.push(box); if (!l.length) return () => false;
+  private bareIn(id: CellId, hidden: ReadonlyMap<string, readonly Box[]> = this.hidden): (b: BoxCol) => boolean {
+    const l: Box[] = []; for (const all of hidden.values()) for (const box of all) if (meets(id, box, 0.01)) l.push(box); if (!l.length) return () => false;
     return (b) => { let s: ReturnType<typeof spread> | null = null; for (const box of l) { const { min, max } = box; if (b.x >= min.x && b.x <= max.x && b.y >= min.y && b.y <= max.y && b.z >= min.z && b.z <= max.z && inside(s ??= spread(b), box)) return true; } return false; };
   }
   /** How often that has changed, and what it was when a cell was made. A cell waits some ticks between being made and being put in: if a
    *  district came meanwhile, it would be drawn with the plain pieces under the district's own */
   private turns = 0; private readonly madeAt = new Map<CellId, number>();
-  private fresh(id: CellId): PageCell { did('streets'); this.madeAt.set(id, this.turns); const bare = this.bareIn(id); return this.cells.make(id, (b) => this.phys.absent(b) || bare(b)); }
-  hides(card: Card, yes: boolean): void {
-    if (!card.covers?.length || yes === this.hidden.has(card.id)) return; this.turns++; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
-    for (const id of this.cells.ids) if (card.covers.some((b) => meets(id, b))) this.far.again(id);
-    for (const id of this.cells.ids) if (this.drawing.has(id) && card.covers.some((b) => meets(id, b))) this.drawing.again(id, this.fresh(id));
+  private fresh(id: CellId): PageCell { did('streets'); this.madeAt.set(id, this.turns); return this.made(id, this.bareIn(id)); }
+  private made(id: CellId, bare: (b: BoxCol) => boolean): PageCell { return this.cells.make(id, (b) => this.phys.absent(b) || bare(b)); }
+  hides(card: Card, yes: boolean): void { atOnce(this.hiding(card, yes))(); }
+  /** The same in two steps: cell by cell (core/breath.ts) all is made and put in unseen, and what this gives back then shows it in one picture, so that the city's houses never stand inside the
+   *  district's. In one go, a dozen cells of a large district took a picture 24 to 52 ms */
+  *hiding(card: Card, yes: boolean): Generator<undefined, () => void> {
+    const { covers, id: by } = card; if (!covers?.length || yes === this.hidden.has(by)) return () => { /* it is so already */ };
+    const at = this.turns, then = new Map(this.hidden), its = this.cells.ids.filter((id) => covers.some((b) => meets(id, b))); if (yes) then.set(by, covers); else then.delete(by); yield;
+    for (const id of its) if (this.drawing.has(id)) { did('streets'); this.drawing.readies(id, by, this.made(id, this.bareIn(id, then))); yield; }
+    return () => {
+      if (yes === this.hidden.has(by)) { this.unready(card); return; } this.turns++; if (yes) this.hidden.set(by, covers); else this.hidden.delete(by);
+      // (a cell that came in meanwhile, or in which something else has changed, is made now)
+      for (const id of its) { this.far.again(id); if (this.drawing.has(id) && ((this.changed.get(id) ?? 0) > at || !this.drawing.shows(id, by))) this.drawing.again(id, this.fresh(id)); this.changed.set(id, this.turns); } this.unready(card);
+    };
   }
+  /** what was made for that and is not shown goes again */ unready(card: Card): void { this.drawing.unreadies(card.id); }
+  /** when something in a cell changed last (`turns`) */ private readonly changed = new Map<CellId, number>();
   /** the solids of what is out of the city while he plays, and whose boxes those are */
   private readonly cleared: Cleared; private readonly clear = new Map<string, readonly Box[]>();
   /** Whatever lies wholly in these boxes is taken out of the city, without a load: neither drawn nor solid, and no floor for anybody. A house that falls while he plays; a roof on which a story
@@ -58,7 +70,7 @@ export class CityGround {
   clears(id: string, boxes: readonly Box[] | null): void {
     const was = this.clear.get(id), by = `cleared ${id}`; if (!was && !boxes) return; const all = [...was ?? [], ...boxes ?? []]; this.turns++; if (was) this.nav.open(by);
     if (boxes) { this.clear.set(id, boxes); this.hidden.set(by, boxes); for (const { min, max } of boxes) this.nav.close(min, max, by); } else { this.clear.delete(id); this.hidden.delete(by); }
-    for (const c of this.cells.ids) if (all.some((b) => meets(c, b))) { this.far.again(c); if (this.drawing.has(c)) this.drawing.again(c, this.fresh(c)); }
+    for (const c of this.cells.ids) if (all.some((b) => meets(c, b))) { this.changed.set(c, this.turns); this.far.again(c); if (this.drawing.has(c)) this.drawing.again(c, this.fresh(c)); }
     this.cleared.set(id, boxes); this.phys.refreshQueries();
   }
   /** is what stood there out of the city just now (`clears`)? For a district that has drawn something of its own on it */

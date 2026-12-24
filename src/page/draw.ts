@@ -107,6 +107,19 @@ export class Drawing implements CellMeshes {
   has(id: CellId): boolean { return this.sizes.has(id); }
   /** the same cell with other blocks in it: a room has opened, a building is gone. Its light stays as it was */
   again(id: CellId, data: PageCell): void { this.put(id, data.mesh); }
+  /** The same in two steps, for many cells that have to change in one picture: each is put in unseen, `by` whom (a district), and later they change places with those that are drawn */
+  readies(id: CellId, by: string, { mesh: m }: PageCell): void {
+    const name = `${by} next ${id}`; this.shared?.remove(name); if (!m.idx.length) { this.ready.set(name, { triangles: 0, bytes: 0 }); return; }
+    const g = toGeometry(m), all = this.near(); all.add(name, g, AT.makeTranslation(...m.at)); all.show(name, false); this.ready.set(name, { triangles: m.idx.length / 3, bytes: size(g) });
+  }
+  /** false: nothing was put in for it */
+  shows(id: CellId, by: string): boolean {
+    const name = `${by} next ${id}`, is = this.ready.get(name); if (!is) return false; this.ready.delete(name); this.take(id);
+    if (this.shared?.has(name)) this.shared.become(name, id); this.sizes.set(id, is); this.triangles += is.triangles; this.bytes += is.bytes; return true;
+  }
+  /** whatever is still unseen of his goes */ unreadies(by: string): void { for (const name of this.ready.keys()) if (name.startsWith(`${by} next `)) { this.shared?.remove(name); this.ready.delete(name); } }
+  private readonly ready = new Map<string, { triangles: number; bytes: number }>();
+  private near(): SharedMeshes { if (!this.shared) { this.shared = new SharedMeshes(this.material, { shadow: true, name: 'the city, near' }); this.scene.add(this.shared.group); } return this.shared; }
   /** all the storeys of a building that are in, as one piece: a draw a house and not a draw a storey (joining 500 boxes takes about 0.4 ms) */
   rooms(building: string, storeys: readonly RoomStorey[]): void {
     const id = `rooms ${building}`, r = storeys[0]; if (!r) { this.take(id); return; }
@@ -132,9 +145,8 @@ export class Drawing implements CellMeshes {
 
   private put(id: string, m: Mesh): void {
     this.take(id); if (!m.idx.length) { this.sizes.set(id, { triangles: 0, bytes: 0 }); return; }
-    if (!this.shared) { this.shared = new SharedMeshes(this.material, { shadow: true, name: 'the city, near' }); this.scene.add(this.shared.group); }
     const g = toGeometry(m), is = { triangles: m.idx.length / 3, bytes: size(g) };
-    this.shared.add(id, g, AT.makeTranslation(...m.at)); this.sizes.set(id, is); this.triangles += is.triangles; this.bytes += is.bytes;
+    this.near().add(id, g, AT.makeTranslation(...m.at)); this.sizes.set(id, is); this.triangles += is.triangles; this.bytes += is.bytes;
   }
   private take(id: string): void {
     const is = this.sizes.get(id); if (!is) return;
