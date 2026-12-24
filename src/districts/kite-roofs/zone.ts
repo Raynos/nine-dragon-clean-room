@@ -40,7 +40,7 @@ export const zone: Ground = {
   ] }, { id: WATCH, name: 'Roof watch', level: 17, respawn: 120, roof: BOARDS, mark: beat(0, 0), box: { min: { x: BOARDS.min.x - 1, y: WALK - 1.5, z: BOARDS.min.z }, max: { x: BOARDS.max.x + 1, y: WALK + 3, z: BOARDS.max.z } },
     walks: { by: { x: BEAT.to.x - BEAT.from.x, y: 0, z: BEAT.to.z - BEAT.from.z }, pace: 1.2, notices: 7 }, bands: [[man('baton', 0, 0, 180, beat), man('rifle', .5, 1.7, 180, beat)]] }],
   jobs: [
-    { id: 'kite-roofs.free-stair', name: 'The stair is free', text: 'Beat the gang at the bridge stair', of: 3, counts: from(TOLL), at: at(0, 0) },
+    { id: 'kite-roofs.free-stair', name: 'Up without paying', text: 'Beat the gang at the bridge stair', of: 3, counts: from(TOLL), at: at(0, 0) },
     workOf('kite-roofs.kite', 'A kite for the engine', 'Fetch the kite from the seller', { kind: 'bring', take: { at: { x: SELLER.x - 1.3, y: STREET + .05, z: SELLER.z }, word: 'Take the kite' }, give: { at: card.spots.top!.at, word: 'Tie it on' }, to: 'Bring it up to the wind engine' }),
     { id: 'kite-roofs.cut-kites', name: 'Cut kites', text: 'Beat whoever cuts the kites down', of: 1, counts: (f) => f.den === GLASS && f.rank === 'elite', at: yard(0, 0) },
     // (from the last post along the ridge, off it on to the wind engine's slab and across, down the footbridge)

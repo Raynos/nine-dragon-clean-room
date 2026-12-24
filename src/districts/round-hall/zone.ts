@@ -23,6 +23,6 @@ export const zone: Ground = {
     { id: 'round-hall.seats', name: 'Nobody\'s seats', text: 'Beat the men who sell seats in the round hall', of: 3, counts: (f) => f.den === SEATS, at: M },
     workOf('round-hall.soup', 'Soup for the offices', 'Bring soup to the man at the ticket offices', { kind: 'bring', take: { at: up(-97, 18.5), word: 'Take the soup' }, give: { at: { ...by('clerk'), z: by('clerk').z + .9 }, word: 'Give him the soup' }, to: 'Bring it to the ticket offices' }),
     workOf('round-hall.train', 'The last train', 'Ask who still has a ticket for it', { kind: 'find', at: ['waits', 'old', 'mends', 'washes'].map(by), word: 'Ask', no: 'I sold mine years ago.' }),
-    workOf('round-hall.ring', 'Once round', 'Run once round the hall', { kind: 'run', word: 'Start running', secs: 34, through: [-100, -67, -34, 0, 34, 80, 112, 146, 180, -160, -132].map((d) => up(d, 23.6)) }),
+    workOf('round-hall.ring', 'Round the hall', 'Run once round the hall', { kind: 'run', word: 'Start running', secs: 34, through: [-100, -67, -34, 0, 34, 80, 112, 146, 180, -160, -132].map((d) => up(d, 23.6)) }),
   ],
 };

@@ -15,7 +15,7 @@ export const zone: Ground = {
   id: 'the-well-west', name: 'The Well', levels: [4, 6], spots: card.spots, rares: [],
   jobs: [
     { id: 'the-well-west.dinner', name: 'Dinner gets home', text: 'Beat the thieves at the end of the wire', of: 3, counts: (f) => f.den === 'the-well-west.line', at: a },
-    { id: 'the-well-west.water', name: 'Water costs nothing', text: 'Beat the water carrier and his two', of: 3, counts: (f) => f.den === 'the-well-west.first', at: mark(FIRST - 6, 0, 0).at },
+    { id: 'the-well-west.water', name: 'A bucket is free', text: 'Beat the water carrier and his two', of: 3, counts: (f) => f.den === 'the-well-west.first', at: mark(FIRST - 6, 0, 0).at },
   ],
   camps: [{ id: 'the-well-west.round', name: 'Line walkers', level: 5, respawn: 90, mark: from, walks: { by: { x: to.x - from.x, y: 0, z: to.z - from.z }, pace: 1.1, notices: 5 }, box: { min: { x: to.x - 4, y: from.y - 1, z: from.z - 3.6 }, max: { x: from.x + 4, y: from.y + 3, z: from.z + 3.6 } }, bands: [[man('cleaver', BEAT.from, -0.7), man('runner', BEAT.from + 1, 0.9)]] },
     { id: 'the-well-west.first', name: 'Water carrier', level: 6, respawn: 90, mark: mark(FIRST, 0, 0).at, box: { min: { x: d.x - 1, y: c.y - 1, z: d.z - 4 }, max: { x: c.x + 1, y: c.y + 3, z: c.z + 4 } }, bands: [[{ ...man('docker', FIRST, 0), own: CARRIER }, man('runner', FIRST - 1.8, 1.9), man('cleaver', FIRST + 2, -1.9)]] },

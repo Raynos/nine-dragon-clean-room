@@ -19,7 +19,7 @@ export const zone: Ground = {
     [man('cleaver', -1.8, -.8), man('tollgun', 1.6, -1.4), man('runner', .2, 1.8)], [man('docker', -1.4, .9), man('cleaver', 1.4, 1.2), man('tollgun', 0, -2)], [{ ...man('tollgun', .2, .2), own: HEAD }, man('docker', -2, -1), man('cleaver', 1.8, 1)],
   ] }],
   jobs: [
-    { id: 'east-stairs.toll', name: 'Nobody owns a stair', text: 'Beat the toll men on the half-way terrace', of: 3, counts: (f) => f.den === TOLL, at: M },
+    { id: 'east-stairs.toll', name: 'Pay with your legs', text: 'Beat the toll men on the half-way terrace', of: 3, counts: (f) => f.den === TOLL, at: M },
     workOf('east-stairs.bowl', 'One bowl, one flight up', 'Carry the noodles up to Porter Shek', { kind: 'bring', take: { at: at(1, -.5, -.9), word: 'Take the bowl' }, give: { at: by('waits-for-bowls'), word: 'Give him the bowl' }, to: 'Up the stair while it is hot' }),
     workOf('east-stairs.lamp', 'Who lights the ropes', 'Ask who lights the red lanterns', { kind: 'find', at: ['asks-1', 'asks-2', 'asks-3', 'keeps-shrine'].map(by), word: 'Ask about the lanterns', no: 'Not me. Ask higher up.' }),
     { id: 'east-stairs.kwan', name: 'Half-way Kwan', text: 'Beat Half-way Kwan', of: 1, counts: (f) => f.den === TOLL && f.rank === 'elite', at: M },

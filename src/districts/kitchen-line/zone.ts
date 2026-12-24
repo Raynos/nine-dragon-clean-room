@@ -40,7 +40,7 @@ export const zone: Ground = {
   ] }) }),
   jobs: each<Job>('kitchen-line', 'contract', {
     'kitchen-line.water': (id) => ({ id, name: 'Water for the kitchens', text: 'Beat the gang at the locked tap', of: 3, counts: (f) => f.den === TAP, at: { x: post.at.x, y: FOOT + 0.05, z: post.at.z } }),
-    'kitchen-line.hot-pot': (id) => workOf(id, 'While it is hot', 'Fetch a pot from the cook in the yard', { kind: 'bring', take: { at: who('cook-1'), word: 'Take the pot' }, give: { at: who('waits-bag'), word: 'Hand it over' }, to: 'Bring it to the station, still hot', secs: 30 }),
+    'kitchen-line.hot-pot': (id) => workOf(id, 'Straight off the fire', 'Fetch a pot from the cook in the yard', { kind: 'bring', take: { at: who('cook-1'), word: 'Take the pot' }, give: { at: who('waits-bag'), word: 'Hand it over' }, to: 'Bring it to the station, still hot', secs: 30 }),
     'kitchen-line.bowls-back': (id) => ({ id, name: 'Bowls for the cooks', text: 'Beat the men who take them', of: 3, counts: from(BOWLS), at: { x: deck.x, y: FOOT + 0.05, z: deck.z } }),
     'kitchen-line.key': (id) => workOf(id, 'Who has the key', 'Ask who saw the key to the tap', { kind: 'find', at: ['mender', 'table-3-0', 'waits-train', 'table-1-0'].map(who), word: 'Ask about the key', no: 'Nobody here has seen it' }),
     'kitchen-line.badge': (id) => ({ id, name: 'No badge in the yard', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: { x: beat.x, y: FOOT + 0.05, z: beat.z } }),
