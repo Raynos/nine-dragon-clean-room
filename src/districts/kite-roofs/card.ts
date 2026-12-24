@@ -25,7 +25,7 @@ export const card: Card = {
   walk: [{ min: { x: 161, y: 389.5, z: -179.4 }, max: { x: 205, y: 446, z: -98 } }, /* (the ridge: only up there, over its nets) */ { min: { x: 169.5, y: 416, z: -227.5 }, max: { x: 196, y: 446, z: -179 } }, /* (the riggers' climb on the tower's east wall, and round its corner: riggers.ts) */ { min: { x: 158.5, y: 394, z: -199.6 }, max: { x: 167, y: 446, z: -176 } }],
   ways: [
     // the street goes on along the lip in the north; and the gardeners' stair climbs from the back lane into the gardens (theirs: cloud-gardens/climb.ts)
-    { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-ridge' },
+    { ...street(-178.6, NORTH), wide: 8, high: 4, over: 8, to: 'kite-makers' },
     // (the street's south end is none: it stops over the drop, behind a rope)
     // (nor is the red bridge, which is the gardens', nor the lanes, which end at a cane fence)
     { at: FOOT, facing: 0, wide: 1.2, high: 2.4, to: 'cloud-gardens' },

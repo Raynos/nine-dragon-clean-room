@@ -8,6 +8,12 @@ import * as yards from '../../src/districts/boat-yards/plan';
 import * as yardsShapes from '../../src/districts/boat-yards/shapes';
 import { zone as yardsZone } from '../../src/districts/boat-yards/zone';
 import { card as square } from '../../src/districts/dragon-gate/card';
+import { card as kiteCard } from '../../src/districts/kite-makers/card';
+import { people as kitePeople } from '../../src/districts/kite-makers/people';
+import * as kite from '../../src/districts/kite-makers/plan';
+import * as kiteShapes from '../../src/districts/kite-makers/shapes';
+import { zone as kiteZone } from '../../src/districts/kite-makers/zone';
+import { card as kiteRoofs } from '../../src/districts/kite-roofs/card';
 import { card as terraceCard } from '../../src/districts/lantern-terrace/card';
 import { people as terracePeople } from '../../src/districts/lantern-terrace/people';
 import * as terrace from '../../src/districts/lantern-terrace/plan';
@@ -27,6 +33,7 @@ const PARTS = [
   { card: terraceCard, people: terracePeople, zone: terraceZone, q: terrace.QUARTER, made: terraceShapes, ways: [{ wide: 4.9, along: [[-37.2, 171], [-38.6, 186], [-38.6, 245]] }, { wide: 4.9, along: [[-19.85, 171], [-19.85, 246]] }, { wide: 5.5, along: [[-15, 165.4], [-6, 165.4]] }, { wide: 1.8, along: [[-38, 248.1], [-6, 248.1]] }, { wide: 5, along: [[-33, 242], [-25, 242]] }, { wide: 3, along: [[-33.6, 156], [-35, 160]] }, { wide: 5, along: [[-34, 163.6], [-16, 163.6]] }] as { wide: number; along: XZ[] }[] },
   { card: laneCard, people: lanePeople, zone: laneZone, q: lane.QUARTER, made: laneShapes, ways: [{ wide: 4.9, along: [[38.2, 171], [39.2, 186], [39.2, 245]] }, { wide: 4.9, along: [[21.85, 171], [21.85, 246]] }, { wide: 5.5, along: [[8, 165.4], [17, 165.4]] }, { wide: 1.8, along: [[40, 248.1], [8, 248.1]] }, { wide: 2.2, along: [[35.9, 157], [36.6, 163], [21.85, 165.9], [21.85, 171]] }, { wide: 5, along: [[27, 204], [35, 204]] }] as { wide: number; along: XZ[] }[] },
   { card: yardsCard, people: yardsPeople, zone: yardsZone, q: yards.QUARTER, made: yardsShapes, ways: [{ wide: 4.4, along: [[-58, -129.6], [-57.9, -142]] }, { wide: 3.6, along: [[-57.9, -142], [-61.4, -147.2]] }, { wide: 3.6, along: [[-70.2, -150.4], [-69.6, -156.4], [-72.4, -168], [-70.6, -178], [-70.6, -194], [-69, -200]] }, { wide: 1.6, along: [[-56.4, -167], [-56.4, -186]] }, { wide: 5, along: [[-72, -204], [-65, -204]] }] as { wide: number; along: XZ[] }[] },
+  { card: kiteCard, people: kitePeople, zone: kiteZone, q: kite.QUARTER, made: kiteShapes, ways: [{ wide: 5, along: [[170.8, -179], [170.9, -194], [171.2, -203], [173, -212], [176.8, -221.5]] }, { wide: 2.4, along: [[178.6, -196.6], [179, -204], [180.4, -213]] }, { wide: 2.4, along: [[195.7, -180], [195.6, -185.8]] }, { wide: 3.4, along: [[193.4, -187], [193.5, -195.4]] }, { wide: 4, along: [[194.4, -205.6], [195.6, -218], [196.4, -226]] }, { wide: 5.5, along: [[180, -227.6], [186, -233.6], [198, -233.6]] }] as { wide: number; along: XZ[] }[] },
 ];
 const yawOf = (b: Solid): number => (b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0);
 const within = (b: Solid, x: number, z: number, more = 0): boolean => { const yaw = yawOf(b), dx = x - b.x, dz = z - b.z; return Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) <= b.hx + more && Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw)) <= b.hz + more; };
@@ -61,3 +68,4 @@ describe.each(PARTS)('$card.id', ({ card, people, zone, q, made, ways }) => {
 test('the square and the street between them know the same ways', () => {
   for (const { card } of PARTS.filter((p) => p.card.partOf === square.id)) { const here = card.ways!.find((w) => w.to === square.id)!, there = square.ways!.find((w) => w.to === card.id)!; expect(Math.hypot(there.at.x - here.at.x, there.at.z - here.at.z), card.id).toBeLessThan(1); expect(stalls.joins!.filter((j) => j.to === card.id)).toHaveLength(card.joins!.length); }
 });
+test('the Kite Roofs\' first street and the makers\' know the same way', () => { const here = kiteCard.ways![0]!, there = kiteRoofs.ways!.find((w) => w.to === kiteCard.id)!; expect(here.to).toBe(kiteRoofs.id); expect(Math.hypot(there.at.x - here.at.x, there.at.z - here.at.z)).toBeLessThan(1); });
