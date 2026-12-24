@@ -65,7 +65,7 @@ const STEP = M.stepHeight + 0.02;
 /** the furthest a foe steps down off an edge on its own */
 export const MAX_FALL = 5;
 /** more than any place felt here needs: things under one another, floors looked at, corners of a way, steps along a line */
-const DEEP = 5000, FLOORS = 5_000_000, NODES = 200_000, STEPS = 20_000;
+const DEEP = 5000, FLOORS = 200_000, NODES = 200_000, STEPS = 20_000;
 const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]] as const;
 

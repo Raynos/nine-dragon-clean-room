@@ -16,7 +16,7 @@ import { endless, real } from '../core/ends';
 const ROOM = 1 << 21;
 const S = M.cellSize;
 /** a step up or down in cm, and each of the eight sides as a column further on in the same tile */
-/** more than any way across the city needs: floors looked at in one go, corners of one way, steps along one line */ const FLOORS = 5_000_000, NODES = 200_000, STEPS = 20_000;
+/** more than any way across the city needs: floors looked at in one go, corners of one way, steps along one line */ const FLOORS = 400_000, NODES = 200_000, STEPS = 20_000;
 const REACH = Math.round(STEP * 100), BY = DIRS.map(([x, z]) => z * SIDE + x);
 /** what a search writes on the floors it meets */
 interface Marks { g: Float32Array; h: Float32Array; seen: Uint32Array; from: Int32Array; byDrop: Uint8Array }

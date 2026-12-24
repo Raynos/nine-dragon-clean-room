@@ -49,7 +49,7 @@ export interface Leg { at: Vec; then?: Vec; by?: string }
 
 /** walking is never quite straight: what a straight line between two gates of one piece is taken as */
 const BENDS = 1.15;
-/** more than all the gates of the city met again and again; more than any trip has legs */ const TURNS = 500_000, LEGS = 5000;
+/** more than all the gates of the city met again and again; more than any trip has legs */ const TURNS = 200_000, LEGS = 5000;
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 interface Edge { a: Vec; b: Vec; /** the piece it leads to */ key: string; cost: number; by?: string; /** of the search that met it last */ run: number; g: number; last: Edge | null; done: boolean }

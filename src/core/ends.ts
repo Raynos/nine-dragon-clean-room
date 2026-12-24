@@ -1,5 +1,5 @@
-// A loop that ends only if what it is given is right. On 24 December 2026 the page stood still for 24 minutes in one that nobody has named: no error, no crash, a dead tab. So each such loop counts its
-// turns, and past a number no real place comes near it stops, says its name once, and its caller goes on with nothing found.
+// A loop that ends only if what it is given is right would leave whoever plays in a dead tab, with no error and no crash. (Found by reading, on 24 December 2026: a floor asked for at infinity.) So each such
+// loop counts its turns, and past a number no real place comes near it stops, says its name once, and its caller goes on with nothing found.
 //
 //   let n = 0; while (more() && ++n <= MOST) work();
 //   if (n > MOST) endless('the way over the gates', MOST);
