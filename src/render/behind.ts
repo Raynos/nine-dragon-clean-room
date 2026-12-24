@@ -101,7 +101,7 @@ export class Behind {
 
   /** once a picture, after it was drawn: how far one saw in it is worked out and sent for */
   looks(): void {
-    this.tested = false; this.picture++; const { gpu, camera } = this, target = this.pass()?.renderTarget; if (this.ended || !gpu || !target?.depthTexture || target.samples > 1) return;
+    this.tested = false; if (++this.picture % 300 === 0) this.forgets(); const { gpu, camera } = this, target = this.pass()?.renderTarget; if (this.ended || !gpu || !target?.depthTexture || target.samples > 1) return;
     const from = gpu.free.pop(); if (!from) return; const { texture } = this.r.backend.get(target.depthTexture); if (!texture || texture.sampleCount > 1) { gpu.free.push(from); return; }
     if (gpu.of !== texture) { gpu.of = texture; gpu.group = gpu.device.createBindGroup({ layout: gpu.pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: texture.createView({ aspect: 'depth-only' }) }, { binding: 1, resource: { buffer: gpu.out } }] }); }
     from.lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); from.eye.setFromMatrixPosition(camera.matrixWorld); camera.getWorldDirection(from.ahead);
@@ -111,7 +111,7 @@ export class Behind {
 
   /** is it left out of the picture that is being drawn */
   private hides(o: THREE.Mesh, material: THREE.Material): boolean {
-    const { r } = this; if (this.off || r._compilationPromises || r.getRenderTarget() !== this.pass()?.renderTarget) return false;
+    const { r } = this; /* (without a first answer nothing is hidden, so nothing is noted either: on a phone, whose depth has several samples, none ever comes) */ if (!this.has || this.off || r._compilationPromises || r.getRenderTarget() !== this.pass()?.renderTarget) return false;
     if (!this.tested) try { this.tests(); } catch (e) { /* (better all of it drawn than no picture) */ console.error('what is hidden is drawn from now on:', e); this.off = true; return false; }
     let t = this.things.get(o); if (!t) { if (!this.may(o, material)) return false; this.things.set(o, t = { ...asked(), o, material, version: material.version, drawn: 0, last: 0, places: -1, lively: 0, pieces: (o as unknown as Batch).isBatchedMesh ? [] : null }); if (t.pieces) this.wraps(o as unknown as Batch, t.pieces); }
     t.last = this.picture; if (t.material !== material || t.version !== material.version) { t.material = material; t.version = material.version; t.drawn = 0; }
@@ -141,7 +141,6 @@ export class Behind {
       this.fresh = false; this.turn = (this.turn + 1) % TURNS; let left = BOXES, n = 0; const round = Math.max(1, Math.ceil(this.holds * cells)), now = turned > TURN || this.swing > TURN ? this.lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements : null, wide = 1 + this.swing * 2.5 * camera.projectionMatrix.elements[5]!;
       /* (as long as the lens stands still, what is hidden is asked every other time) */ const still = this.speed < 0.002 && this.swing < 0.0005 && this.turn % 2 === 1, judge = (q: Asked): void => { if (q.ready && seen.hides(q.box, round, now, wide, q.by)) { if (++q.row >= SURE) q.hidden = true; } else { q.row = 0; q.hidden = false; } };
       for (const t of this.things.values()) {
-        if (t.last < this.picture - 600) { this.things.delete(t.o); this.unwraps(t.o); continue; }
         /* (it isn't in the scene just now) */ if (t.last < this.picture - 2) continue; const { o, pieces } = t; if (pieces && !(o as unknown as Batch)._matricesTexture) { /* its buffers were given up */ this.things.delete(o); this.unwraps(o); continue; }
         if (!pieces) { if (t.row ? still && t.hidden : n++ % TURNS !== this.turn) continue; if (left > 0 || t.ready) left -= this.stands(t); judge(t); continue; }
         const b = o as unknown as Batch, all = b._instanceInfo; let some = false, any = false;
@@ -155,6 +154,8 @@ export class Behind {
     }
     told.ms = performance.now() - t0;
   }
+  /** What wasn't drawn for long is let go, whether answers come or not: held here, a district that went away kept every corner it had */
+  private forgets(): void { for (const t of this.things.values()) if (t.last < this.picture - 600 || (t.pieces && !(t.o as unknown as Batch)._matricesTexture)) { this.things.delete(t.o); this.unwraps(t.o); } }
   private unwraps(o: THREE.Object3D): void { const b = o as unknown as Batch; if (this.batches.delete(b)) delete (b as { _updateDrawParameters?: unknown })._updateDrawParameters; }
   /** Its box, if it isn't known or no longer right; 1 if that took work. What was moved since is seen for now */
   private stands(t: Thing): number {
