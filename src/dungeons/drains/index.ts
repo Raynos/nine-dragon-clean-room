@@ -31,7 +31,9 @@ export const ground: Ground = {
     { id: CHIEF, name: 'Sluice Master', level: LEVEL, hard: true, respawn: HALF_AN_HOUR, mark: v(WHEEL.x, DRY + 0.05, 12.4), box: { min: v(HALL.x0, DEEP - 1, HALL.z0), max: v(HALL.x1, 3, HALL.z1) }, bands: [[{ ...man('winchman', WHEEL.x, 12.2, DRY, 0), own: MASTER }]] },
   ],
   jobs: [
-    { id: 'drains.front', name: 'The main drain', text: 'Beat the thieves in the drain', of: 6, counts: (f) => f.den === FRONT || f.den === MIDDLE, at: v(0, 0.05, 20) },
+    // (one for each gang: they come back only after half an hour, so one contract for both was stuck for whoever had beaten the first without it)
+    { id: 'drains.front', name: 'The main drain', text: 'Beat the thieves in the drain', of: 3, counts: from(FRONT), at: v(0, 0.05, 15) },
+    { id: 'drains.middle', name: 'Further down the drain', text: 'Beat the gang before the cistern', of: 3, counts: from(MIDDLE), at: v(0, 0.05, 29) },
     { id: 'drains.sluice', name: 'Shut the sluice', text: 'Beat the Sluice Master', of: 1, counts: from(CHIEF), at: v(WHEEL.x, 0.05, 14) },
   ],
   finds: { views: [], hidden: [
