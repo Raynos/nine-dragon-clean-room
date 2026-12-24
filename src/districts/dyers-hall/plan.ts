@@ -7,7 +7,7 @@ import { GAP } from './stands';
 /** its floor: The Well's strip lies north of it, whose houses turn their backs to it */ export const HALL = { x0: -30.2, x1: 32.2, z0: 95, z1: 145.2 } as const;
 /** the stair outside: the gap in the great floor's railing, and the flight down along the hall's edge to its lower landing */
 export const STAIR = { x0: 32.2, x1: 36.4, gap: GAP, from: 101, to: 124.8, end: 129.2, steps: 84 } as const;
-/** where the city's floor was open: borne now; the one in the south stays open, with a railing round it */ export const NEW = [[-9.4, 11.4, 103.6, 124.4], [-19, -10, 134.6, 143.4], [12, 21.4, 134.6, 143.4]] as const, WELL = [-7.4, 9.4, 135, 143] as const;
+/** where the city's floor was open: borne now; the one in the south stays open, with a railing round it */ export const NEW = [[-9.4, 11.4, 103.6, 124.4], [-19, -10, 134.6, 143.4], [12, 21.4, 134.6, 143.4], /* (south of the opening one gets by the city's column at (1, 144)) */ [-10, 12, 141.2, 143.4]] as const, WELL = [-7.4, 9.4, 135, 141.2] as const;
 /** the columns: x, z */ export const COLUMNS: readonly (readonly [number, number])[] = [...[-19, -9, 1, 11, 21].flatMap((x) => [104, 114, 124, 134].map((z) => [x, z] as const)).filter(([x, z]) => !(x > -10 && x < 12 && z === 114) && !(x === 1 && z < 130)), ...[-29, 31].flatMap((x) => [104, 114, 124, 134, 144].map((z) => [x, z] as const))];
 export type Dye = 'red' | 'blue' | 'gold' | 'green' | 'plum';
 /** the great vat in the middle, in four parts, a colour each */ export const GREAT = { x: 1, z: 114, r: 5.2, high: 1.15 } as const;

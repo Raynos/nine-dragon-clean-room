@@ -15,7 +15,7 @@ const FLOOR: Paint = { scan: 'tile-brown', tint: [1.15, 0.82, 0.62], wet: 0.85, 
 const bath = (d: Dye): Paint => ({ scan: 'plain', tint: BATH[d], wet: 1, glow: 0.045 });
 
 function floor(s: Shape, wet: Shape): void {
-  const { x0, x1, z0, z1 } = HALL; for (const [a, b, c, d] of [[x0, x1, z0, 103.6], [x0, -9.4, 103.6, 124.4], [-9.4, 11.4, 103.6, 124.4], [11.4, x1, 103.6, 124.4], [x0, x1, 124.4, 134.6], [x0, WELL[0], 134.6, 143.4], [WELL[1], x1, 134.6, 143.4], [x0, x1, 143.4, z1]] as const) paved(wet, a, b, c, d, Y, (b - a) > 50 ? OLD : FLOOR); for (const [a, b, c, d] of NEW) s.box([a, Y - 0.5, c], [b, Y, d], RAW, { skip: 'Y' });
+  const { x0, x1, z0, z1 } = HALL; for (const [a, b, c, d] of [[x0, x1, z0, 103.6], [x0, -9.4, 103.6, 124.4], [-9.4, 11.4, 103.6, 124.4], [11.4, x1, 103.6, 124.4], [x0, x1, 124.4, 134.6], [x0, WELL[0], 134.6, 143.4], [WELL[1], x1, 134.6, 143.4], [WELL[0], WELL[1], WELL[3], 143.4], [x0, x1, 143.4, z1]] as const) paved(wet, a, b, c, d, Y, (b - a) > 50 ? OLD : FLOOR); for (const [a, b, c, d] of NEW) s.box([a, Y - 0.5, c], [b, Y, d], RAW, { skip: 'Y' });
   // the channels: from each vat to the great one, a hand wide, in the vat's own colour
   for (const [x, z, dye] of VATS) { const dx = GREAT.x - x, dz = GREAT.z - z, m = Math.hypot(dx, dz), nx = dx / m, nz = dz / m, a: V3 = [x + nx * VAT.r, Y + 0.022, z + nz * VAT.r], e: V3 = [GREAT.x - nx * (GREAT.r - 0.1), Y + 0.022, GREAT.z - nz * (GREAT.r - 0.1)]; for (const [w, y, p] of [[0.3, 0, DARK], [0.17, 0.006, bath(dye)]] as const) { const q = (o: V3, k: number): V3 => [o[0] - nz * w * k, o[1] + y, o[2] + nx * w * k]; s.quad(q(a, 1), q(e, 1), q(e, -1), q(a, -1), p, { normal: [0, 1, 0] }); } }
   // the way that leads through it, a band of darker stone from the stair to the west

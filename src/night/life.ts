@@ -18,7 +18,7 @@ export const TREE = { x: 22, z: 73.4, r: 2.1, high: 8.6 } as const;
 export const STALLS: readonly (readonly [x: number, z: number, turn: number])[] = [
   ...[99.5, 102.8, 106.1, 119.5, 122.8, 126.1, 138, 141.3].map((z) => [-28, z, 90] as const), ...[126.5, 129.8, 137, 140.3].map((z) => [-11, z, -90] as const),
   ...[-25.5, -22.2, -15.5, -12.2, 4.2, 7.5, 10.8, 15, 18.3, 24.5, 27.8].map((x) => [x, 143.2, 180] as const), ...[14, 17.3, 24.5, 27.8].map((x) => [x, 126.6, 0] as const),
-  ...[99.5, 102.8, 106.1, 118, 121.3, 137.5, 140.8].map((z) => [30, z, -90] as const),
+  /* (none before the stair down to the dyers, z 96.6 to 100.8) */ ...[109.4, 102.8, 106.1, 118, 121.3, 137.5, 140.8].map((z) => [30, z, -90] as const),
   // on the square: along its northern railing, two groups back to back on the middle deck, and before the house fronts in the south
   ...[-46, -42.7, -26.6, -23.3].map((x) => [x, 63.6, 0] as const), ...[-13.4, -10.1, 7.6, 10.9].flatMap((x) => [[x, 62.6, 0], [x, 61.4, 180]] as const), ...[37, 40.3, 46, 49.3].map((x) => [x, 66.6, 0] as const), ...[-6, -2.7, 5.5, 8.8, 14, 17.3].map((x) => [x, 81.2, 180] as const),
 ];
