@@ -78,5 +78,7 @@ export const FRONTS: readonly Front[] = BAYS.flatMap((n, k): Front[] => {
 /** a place on a front: x along it, `out` before it, `up` over the floor */
 export function before({ at, turn }: Pick<Front, 'at' | 'turn'>, x: number, out: number, up = 0): V3 { const c = Math.cos(turn * RAD), s = Math.sin(turn * RAD); return [at[0] + x * c + out * s, FLOOR + up, at[2] - x * s + out * c]; }
 export const DOOR = { wide: 1.05, high: 2.15 } as const;
+/** Behind these somebody lives again, and one can go in (indoors.ts): their numbers. Their old door is walled up, and the open one hangs before it */
+export const OPEN = [1, 16, 23, 26, 36] as const, opened = (n: number): boolean => (OPEN as readonly number[]).includes(n);
 /** each door's two windows, beside it and in the room above: from its wall's middle */
 export function windows(d: Front['doors'][number]): { x: number; y: number; wide: number; tall: number }[] { return [{ x: d.x + d.side * (DOOR.wide / 2 + 0.17 + d.pane / 2), y: 1.0, wide: d.pane, tall: 1.05 }, { x: d.x + d.side * 0.45, y: 3.75, wide: 1.25, tall: 1.15 }]; }

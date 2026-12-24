@@ -14,7 +14,7 @@ import { PANELS } from './gorge';
 import { CLIMB, ROWS } from './climb';
 import { POWER, type Lights } from './lamps';
 import { NEST } from './nest';
-import { ABOVE, CRATE, FRONTS, QUAY, SHELF, UPPER, before, city, turnOf, type V3 } from './where';
+import { ABOVE, CRATE, FRONTS, QUAY, SHELF, UPPER, before, city, opened, turnOf, type V3 } from './where';
 
 /** an arch, x along and z out in its frame, the turn from it, and how high over the floor */
 type Put<K> = readonly [name: K, n: number, x: number, z: number, turn: number, up?: number];
@@ -36,7 +36,7 @@ const HOME: readonly Put<HomeName>[] = [['bird-cage', 10, 5.05, -1.1, 15, NEST],
   // (on the landings, going up: somebody's chair with a view and his tea; the birds that were too many to carry; an alarm clock; and at the top a drum)
   ['cane-chair', 8, -0.72, 3.05, 0, ROWS[0]], ['teacups', 8, -0.8, 3.6, 40, ROWS[0]], ['kettle', 8, -0.8, 3.85, 100, ROWS[0]], ['bird-cage', 8, -0.76, 3.1, 10, ROWS[1]], ['bird-cage', 8, -0.78, 3.6, 60, ROWS[1]], ['alarm-clock', 8, -0.8, 3.2, 0, ROWS[2]], ['festival-drum', 8, -0.7, 3.1, 0, ROWS[3]]];
 /** slippers before every third door, side by side */
-const SLIPPERS = FRONTS.flatMap((f) => f.doors.filter((d) => d.n % 3 === 1).map((d) => ({ at: before(f, d.x + d.side * 0.28, 0.42), turn: f.turn + 180 })));
+const SLIPPERS = FRONTS.flatMap((f) => f.doors.filter((d) => d.n % 3 === 1 && !opened(d.n)).map((d) => ({ at: before(f, d.x + d.side * 0.28, 0.42), turn: f.turn + 180 })));
 const TOWER: readonly Put<NewTowerName>[] = [['umbrella-stand', 9, 2.55, -1.35, 0], ['umbrella-stand', 12, 2.55, -1.35, 0], ['stacked-doors', 12, 5.4, -3.4, 0, U], ['stacked-doors', 7, 3, -3.4, 0, U], ['stacked-doors', 11, 3.1, -3.4, 0, U]];
 /** what was packed and then stood in the way: one bag each, they said */
 const BAGS: readonly (readonly [LaidPiece['name'], number, number, number, number])[] = [['bundle', 9, 1.6, -0.35, 20], ['suitcase', 9, 5.9, -3.3, 80], ['bundle', 8, 2.7, -1.4, 140], ['cane-case', 8, 6.3, -3.2, 100], ['sack', 11, 1.5, -0.35, 0], ['parcels', 6, 1.5, -0.4, 60], ['valise', 7, 2.9, -1.3, 20], ['kitbag', 12, 5.6, -3.2, 40]];
