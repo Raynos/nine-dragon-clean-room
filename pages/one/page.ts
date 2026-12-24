@@ -212,14 +212,14 @@ async function boot(): Promise<void> {
   let town: Open | null = null, lies = 0;
   let covers = 0; const live = (): boolean => (run.phase === 'on' || !!town) && !covers;
   /** straight from the still into the picture, with no black in between */
-  const lifts = (): void => { const first = document.getElementById('first'); if (!first || first.classList.contains('gone')) return; if (!behind) { black.style.transition = 'none'; void black.offsetWidth; black.style.transition = ''; } first.classList.add('gone'); setTimeout(() => first.remove(), 900); };
+  const lifts = (): void => { const first = document.getElementById('first'); if (!first || first.classList.contains('gone')) return; if (!behind) { black.style.transition = 'none'; void black.offsetWidth; black.style.transition = ''; } first.classList.add('gone'); setTimeout(() => first.remove(), 900); /* (the page has just been opened: whoever has his ground right here isn't back yet) */ game?.fight.dens.breathes(true); };
   /** In the city: whose shaders are asked for (src/look/turns.ts). Anywhere else all at once: those places are small */
   const turns = (mode: Mode): void => { const { gate } = screen.shaders; gate.mode = free && goes.place === 'city' ? mode : 'all'; gate.him = () => (game as OneGame | null)?.him?.group; };
   /** `to`: it is a way to another part of the same place, a journey by the map. Then that part's first picture stands there meanwhile, as at a door, and goes when what is seen of it is whole */
   let away = false; const covered = async (work: () => Promise<void> | void, to?: { place: string; spot?: string; name: string }): Promise<void> => {
     const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)); covers++; dark(true); turns(to ? 'first' : 'all'); if (to) { stands(to, false); wait.textContent = ''; document.body.classList.add('loading'); }
     try { await rest(200); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) { (game as OneGame | null)?.view?.anew(); await atMost(stands40(() => screen.pictures), /* (as at a door) */ 40000); await looks(); followed(); } }
-    finally { covers--; if (!gone && !covers) { turns('slow'); document.body.classList.remove('loading'); wait.textContent = ''; /* (a beat that holds the black goes on holding it) */ dark(behind); lifts(); } }
+    finally { covers--; if (!gone && !covers) { turns('slow'); document.body.classList.remove('loading'); wait.textContent = ''; /* (his breath beside a gang counts from the first picture) */ game?.fight.dens.breathes(); /* (a beat that holds the black goes on holding it) */ dark(behind); lifts(); } }
   };
   /** "Unstuck" in the menu: under the dark to the nearest place where he would get up after a defeat. What he was at goes on from there, nothing is lost */
   let freed = false; const unstuck = (): void => {

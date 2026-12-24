@@ -25,7 +25,7 @@ import { lane, laneSolids, steps, stepSolids } from '../../m8/lane';
 import * as roof from '../../m8/roofs';
 import { keeper, lamp, temple } from '../../m8/staged';
 import { doors, hatsAt } from '../../m8/street';
-import { BACK, BESIDE, GATE, GATHERS, HATS, LEG, LEG_MARKS, NOON, NOON_MARKS, inTheWay, ROOFS_AT, WALL, YARD_AT } from '../../m8/where';
+import { AFTER, BACK, BESIDE, GATE, GATHERS, HATS, LEG, LEG_MARKS, NOON, NOON_MARKS, inTheWay, ROOFS_AT, WALL, YARD_AT } from '../../m8/where';
 import * as yard from '../../m8/yard';
 
 const ID = 'm8', /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm8 amid', /** m: so near he comes before anything is made for it */ MAKES = 60;
@@ -84,10 +84,10 @@ export const past = (t: Pick<Tools, 'o'>, step: string): void => { const { visit
 function plays(t: Tools, it: Here): void {
   const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at, { game } = t.o, stretch = rowOf(kept[ID]).in, armed = game.armed; let gone = false; for (const p of ROWS.slice(0, Math.max(0, nth(kept[ID])))) if (p.step) past(t, p.step);
   const beats: Beats = new Beats(parts(t, it, stretch), { at: kept[ID], on: (id) => { if (kept[ID] !== id) it.tries = 0; kept[ID] = id; t.o.hears?.({ mission: ID, beat: id, place: rowOf(id).place }); t.o.soon(); }, done: (s) => { past(t, s); }, fell: () => game.hero.dead, left: () => !game.hero.dead && (gone = away(it, rowOf(kept[ID]))) });
-  const out = (): void => { for (const c of [it.tops, it.yard]) if (c.room.on) c.leaves(BACK); };
+  const out = (to = BACK): void => { for (const c of [it.tops, it.yard]) if (c.room.on) c.leaves(to); };
   const over = (how: string): void => {
     it.beats = null; game.armed = armed; t.scene(null); t.o.hears?.(null);
-    if (how === 'done') { delete kept[AMID]; const next = NEXT[stretch]; if (next) kept[ID] = next; else { delete kept[ID]; finishes(t.o.visit, ID); } void dark(t, () => { out(); shows(t, it, null); }); t.o.soon(); return; }
+    if (how === 'done') { delete kept[AMID]; const next = NEXT[stretch]; if (next) kept[ID] = next; else { delete kept[ID]; finishes(t.o.visit, ID); } void dark(t, () => { out(next ? BACK : AFTER); shows(t, it, null); }); t.o.soon(); return; }
     it.tries++; it.again = !gone; if (gone) { delete kept[AMID]; out(); void dark(t, () => { shows(t, it, null); }); } t.o.soon();
   };
   if (!t.o.plays(beats.playing, over)) { beats.playing.stop(); return; } it.beats = beats; kept[AMID] = 'yes';

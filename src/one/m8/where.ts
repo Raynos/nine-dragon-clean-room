@@ -33,6 +33,7 @@ export const HATS: Readonly<Record<string, Mark>> = {
  *  to Kang's door 6: so the planks lie over the rail, and the street sits in three rows */
 export const NOON = new Doorway((([x, y, z]) => V(x, y, z))(spot(28, 10.3)), IN), NOON_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(-2.7, 0.05, 0.9), facing: PI }, seat: { at: V(-0.42, 0.05, 0.75), facing: PI } };
 /** the gate he goes in by, and stands before again */ export const GATE = on(-4.4, 49.4, 0), BACK = on(-4.4, 48.6, 180);
+/** where he stands when all of it is over: on along the ledge to the north. Before the gate the coffin thieves have their ground, and between it and here the grave robbers */ export const AFTER = on(2.6, 20.5, 180);
 /** where the burying gathers: at the head of the wall stair, in the arcade */ export const GATHERS = on(2.4, -25.6, 0);
 /** at the burial door, where he goes on after it */ export const BESIDE = on(1.6, 14.3, -90);
 /** he takes hold of the coffin's front, under the arcade */ export const LEG_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(-5.4, UP + 0.05, MID), facing: PI / 2 } };

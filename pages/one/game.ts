@@ -106,7 +106,7 @@ export class OneGame implements PlayedGame {
   put(mark: string | Mark): void {
     const m = typeof mark === 'string' ? this.marks[mark] : mark; if (!m) throw new Error(`${this.id} has no place called ${String(mark)}`);
     if (this.hero.dead || this.fight.fighter.down) this.whole(m);
-    this.hero.teleport(m.at, m.facing); this.back.placed(); Object.assign(this.was, this.hero.pos); Object.assign(this.feet, this.hero.pos); this.cam.yaw = m.facing + Math.PI; this.cam.pitch = -0.1; this.cam.cut();
+    this.hero.teleport(m.at, m.facing); this.back.placed(); Object.assign(this.was, this.hero.pos); Object.assign(this.feet, this.hero.pos); this.cam.yaw = m.facing + Math.PI; this.cam.pitch = -0.1; this.cam.cut(); this.fight.dens.breathes();
   }
   private whole(m: Mark): void { this.hero.revive(m.at, m.facing, this.fight.fighter.maxHp); this.fight.fighter.revive(); }
   /** before a beat begins again: nobody is here but him, and he is well */

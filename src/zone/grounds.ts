@@ -298,7 +298,7 @@ export class Grounds {
     // (one he has beaten leaves its empty den behind: the next one needs the name)
     if (!at || out.has(rare.id)) return; fight.dens.remove(den); out.set(rare.id, { den, at });
     const box = { min: { x: at.x - NOTICES, y: at.y - 1.5, z: at.z - NOTICES }, max: { x: at.x + NOTICES, y: at.y + 2.5, z: at.z + NOTICES } };
-    fight.dens.add({ id: den, name: rare.name, level: this.level(rare.level, true), box, foes: [{ ...rare.foe, at, ...(rare.foe.own ? { rare: true } : {}) }], once: true, waits: () => this.waits(den, at, false), ...(rare.roof ? { nav: new GridNav(fight.phys, rare.roof) } : {}) });
+    fight.dens.add({ id: den, name: rare.name, level: this.level(rare.level, true), box, foes: [{ ...rare.foe, at, ...(rare.foe.own ? { rare: true } : {}) }], once: true, street: true, waits: () => this.waits(den, at, false), ...(rare.roof ? { nav: new GridNav(fight.phys, rare.roof) } : {}) });
   }
   /** once he has emptied it, the next band makes ready; and while nobody stands there it grows with him */
   private camps(d: Den, c: Camp): void {

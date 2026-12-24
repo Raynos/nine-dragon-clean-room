@@ -614,3 +614,15 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   mission the blows are worth 0.85 of themselves after one defeat, 0.7 after two and 0.6 from the third on, until he is
   past it. Missions 1, 2, 4, 7 and 20 had no such help in the city. Bosses who ease by themselves get it on top. Nothing
   says so on the screen. After a loss to a head of the city he gets up at that head's own way in.
+- **Three empty public stairs got people, a contract each and one thing one remembers, no new streets** (the builder's
+  own choice, 24 December). Under Red Door seven bells hang from the top gallery to the foot: whoever runs by rings
+  them, each lights a lantern over the gorge, and when all seven burn they sound once more. Over Coffin Row the
+  kitchens' supper goes down in a basket on a rope, which sets off when he does; whoever is down before it is paid.
+  In the yard under the Foundry's iron stair a founder flings melted iron up, and it rains down as sparks; whoever
+  brings him old pans gets five in a row. Neither bells nor iron hurt anybody or are needed for anything.
+- **Whoever has just been set down gets a breath** (decided by the lead, 24 December): when the page opens beside a gang
+  of the street, after Unstuck, after a travel stop and after a defeat, the gang doesn't notice him for 10 s of play,
+  counted from the first picture, or until he walks 2 m nearer to one of them or strikes. The men of missions and
+  stories don't wait. Whoever opens the page right on a gang's own ground finds nobody there until he has left it by
+  12 m (the builder's own choice). No stop sets him down on such ground, and no mission leaves him there but 17, which
+  ends on the lawn it was fought on; 8 leaves him 28 m further on (tests/foes/breath).
