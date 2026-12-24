@@ -26,8 +26,8 @@ test('a district whose lamps change colours its own among all of them, wherever 
 test('a tile that can\'t be put in order stays whole by itself, and those after it still get thinner', async () => {
   class Broken { onmessage: ((e: { data: unknown }) => void) | null = null; terminate(): void {} postMessage({ id, attrs, index }: { id: number; attrs: unknown[]; index: unknown }): void { setTimeout(() => this.onmessage?.({ data: id === 1 ? { id, wrong: 'Assertion failed' } : { id, made: { attrs, index, levels: [], low: [0, 0, 0], high: [1, 1, 1] } } })); } }
   vi.stubGlobal('Worker', Broken); const said = vi.spyOn(console, 'warn').mockImplementation(() => {});
-  const q = { card: { id: 'here' }, looks: {}, thin: [] as unknown[] }, geometry = new THREE.BoxGeometry(), tiles = [0, 1, 2].map(() => ({ q, tile: { geometry, puts: () => () => {} } }));
-  const dress = Object.assign(Object.create(Dress.prototype) as object, { key: { draw() {} }, lent: { draw() {} }, indoors: { settles() {}, draw() {} }, all: new Map([['here', q]]), tiles, orders: false, ended: false }) as unknown as { order(): Promise<void>; orders: boolean };
+  const q = { card: { id: 'here' }, looks: {}, thin: [] as unknown[] }, geometry = new THREE.BoxGeometry(), tiles = [0, 1, 2].map(() => ({ q, tile: { geometry, puts: () => () => {} }, low: [0, 0, 0], high: [1, 1, 1], triangles: 12 }));
+  const dress = Object.assign(Object.create(Dress.prototype) as object, { key: { draw() {} }, lent: { draw() {} }, indoors: { settles() {}, draw() {} }, all: new Map([['here', q]]), tiles, over: { near: () => 0 }, orders: false, ended: false }) as unknown as { order(): Promise<void>; orders: boolean };
   await dress.order(); expect(q.thin).toHaveLength(2); expect(dress.orders).toBe(false); expect(said).toHaveBeenCalledTimes(1); expect(String(said.mock.calls[0]![0])).toContain('here'); vi.unstubAllGlobals(); said.mockRestore();
 });
 
