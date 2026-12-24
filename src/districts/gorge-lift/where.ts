@@ -2,7 +2,7 @@
 // nothing stands in its way. City metres.
 
 /** One word opens it: the card, the gap in the hall's western railing (../dyers-hall/plan.ts) and the gate in the river bank's fence (../river-bank/plan.ts). It stays shut until it is walked by keys */
-export const STANDS: boolean = false;
+export const STANDS: boolean = true;
 export const Y = 64.02, LOW = Y + .02, HIGH = 211.02;
 /** the middle of the cage's floor at its two stops */ export const FOOT = { x: -33.5, y: LOW, z: 108.7 } as const, HEAD = { x: -33.5, y: HIGH, z: 108.7 } as const;
 /** the cage: half its width, its height, how high over its floor the cable holds it; m/s with him in it, and empty */ export const CAGE = { half: 1.6, high: 2.7, cable: 3.5, pace: 8, empty: 20 } as const;
