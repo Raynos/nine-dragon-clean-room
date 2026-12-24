@@ -6,9 +6,10 @@ import { painted, plain } from '../../look/things/make';
 import { over } from '../engine-row/edge';
 import { ROAD, gap } from '../engine-row/where';
 import { block, on, type Deck } from '../mill-roofs/plan';
-import { CABIN, LINE, ROW, TEA, TURN } from './where';
+import { lanterns } from './village';
+import { CABIN, ROW, TEA, TURN } from './where';
 
-const RED = painted([.42, .035, .02], { wet: .5 }), GOLD = plain([.78, .55, .2], { metal: 1, wet: .8 }), IRON: Paint = { scan: 'metal-green', tint: [.3, .42, .38], wet: .7, grime: .7 }, ROPE = plain([.16, .16, .17], { metal: .8, wet: .6 }), BOARDS: Paint = { scan: 'wood-planks', tint: [1.5, 1.08, .74], wet: .3, grime: .35 };
+const RED = painted([.42, .035, .02], { wet: .5 }), GOLD = plain([.78, .55, .2], { metal: 1, wet: .8 }), IRON: Paint = { scan: 'metal-green', tint: [.3, .42, .38], wet: .7, grime: .7 }, BOARDS: Paint = { scan: 'wood-planks', tint: [1.5, 1.08, .74], wet: .3, grime: .35 };
 const ROOF: Paint = { scan: 'metal-green', tint: [.36, .74, .62], wet: .5, grime: .45 }, UNDER: Paint = { scan: 'wood-planks', tint: [1.9, .5, .3], wet: .3, grime: .3 }, PAPER = plain([1, .62, .28], { glow: .42 }), CLOTH = plain([.62, .12, .08], { grime: .2 });
 const { hx, hz, high, rail, gate: G, cable, sill } = CABIN, WARM = [1, .66, .34] as const, WIDE = 1.25;
 
@@ -67,10 +68,8 @@ function landing(s: Shape, d: Deck, v: 1 | -1): void {
   });
 }
 export function more(b: Block): void {
-  const s = b.walls; landing(s, ROW, 1); landing(s, TEA, -1);
-  // two strands: the thick one it hangs on, the thin one that pulls it
-  const ends = [on(ROW, 0, sill + .1, cable + .12), on(TEA, 0, -sill - .1, cable + .12)] as const, [ox, , oz] = on({ ...ROW, x: 0, z: 0 }, .34, 0), run: V3[] = [ends[0], ...LINE.map(({ x, y, z }): V3 => [x, y + cable + .02, z]), ends[1]];
-  s.tube(run, .042, ROPE, 6); s.tube(run.map(([x, y, z]): V3 => [x + ox, y + .38, z + oz]), .02, ROPE, 5);
+  // (its two strands are in rope.ts)
+  const s = b.walls; landing(s, ROW, 1); landing(s, TEA, -1); lanterns(s);
 }
 /** The gate at a landing (0: Engine Row's, 1: the terraces'), shut. On Engine Row nobody leaps over a rail on foot (../engine-row/edge.ts), and neither over this */
 export const barred = (i: number): Solid[] => { const d = i ? TEA : ROW, z = i ? -.06 : .06; return [block(on(d, 0, z, rail / 2), TURN, G + .3, rail / 2, .05), ...(i ? [] : [over(gap(-1), gap(1), ROAD + rail, -1)])]; };

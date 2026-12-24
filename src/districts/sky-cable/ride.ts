@@ -9,6 +9,7 @@ import type { Shape } from '../../look/parts/shape';
 import { barred, cabin, gate, lid } from './made';
 import { Riders } from './riders';
 import { bed, type Bed } from './sound';
+import { moving, wavers } from './village';
 import { CABIN, END, GATES, LINE, PACE, TOP, YAW } from './where';
 
 const { hx, hz, high, rail, gate: g } = CABIN, H = rail / 2, box = (x: number, y: number, z: number, a: number, b: number, c: number): BoxCol => ({ x, y, z, hx: a, hy: b, hz: c }), smooth = (k: number): number => { const t = Math.max(0, Math.min(1, k)); return t * t * (3 - 2 * t); };
@@ -37,32 +38,33 @@ export function calls(ride: Ride, p: { x: number; y: number; z: number }): boole
   const i = GATES.findIndex(([x, y, z]) => Math.hypot(p.x - x, p.z - z) < WAITS && Math.abs(p.y - y) < 1.2); if (i < 0 || ride.at === i || ride.to === i) return false;
   return ride.bring(i, FROM, p, UNSEEN) || ride.send(ride.spec.stops[i]!.id);
 }
-export function lift(): { movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; begin(game: Game): Extra } {
+export function lift(ropes?: { clears(yes: boolean): void }): { movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; begin(game: Game): Extra } {
   let ride: Ride | null = null, bare = false; const at = (): { x: number; y: number; z: number } => (ride ? drawn(ride.cars[0]!, 1) : TOP), opens = (i: number): number => ride?.doorAt[0]?.[i] ?? 0, s = Math.sin(YAW), c = Math.cos(YAW), DOWN = rail + .1;
   return {
     movers: [
       { shape: cabin(), at: (_, m) => { const { x, y, z } = at(); m.makeRotationY(YAW).setPosition(x, y, z); } },
       { shape: lid(), at: (_, m) => { const { x, y, z } = at(); m.makeRotationY(YAW).setPosition(x, y, z); if (bare) m.scale(NONE); } },
+      ...moving(),
       // (its gates sink beside the boards, out of the way)
       ...[-1, 1].map((v, i) => ({ shape: gate(), at: (_: number, m: THREE.Matrix4): void => { const { x, y, z } = at(); m.makeRotationY(YAW).setPosition(x + s * v * hz, y - opens(i) * DOWN, z + c * v * hz); } })),
       ...GATES.map(([x, y, z], i) => ({ shape: gate(), at: (_: number, m: THREE.Matrix4): void => { m.makeRotationY(YAW).setPosition(x, y - (ride?.at === i ? opens(i) : 0) * DOWN, z); } })),
     ],
     begin(game) {
       const { phys } = game.fight, { cam, hero } = game, own = make(phys, hero.pos.x > 0 ? 1 : 0); ride = own; game.rides.rides.push(own);
-      const shut: (ReturnType<Physics['addStatic']> | null)[] = GATES.map((_, i) => phys.addStatic(barred(i))), riders = new Riders(game, own); let went = false, mine = false, air: Bed | null = null;
+      const shut: (ReturnType<Physics['addStatic']> | null)[] = GATES.map((_, i) => phys.addStatic(barred(i))), riders = new Riders(game, own), there = wavers(game, at); let went = false, mine = false, air: Bed | null = null;
       // (the lens goes through its low sides, so that he can look round as he likes)
       const lens = (on: boolean): void => { if (on === mine) return; mine = on; cam.riding = cam.aloft = on; };
       return {
         tick(dt) {
-          if (hero.grounded) calls(own, hero.pos); const goes = own.at === null; if (goes !== went) game.sound(goes ? 'lever' : 'gong', at()); went = goes; lens(own.aboard !== null); riders.tick(dt);
+          if (hero.grounded) calls(own, hero.pos); const goes = own.at === null; if (goes !== went) game.sound(goes ? 'lever' : 'gong', at()); went = goes; lens(own.aboard !== null); riders.tick(dt); there.tick(dt);
           shut.forEach((b, i) => { const bars = own.at !== i || (own.doorAt[0]?.[i] ?? 0) < .5; if (bars === (b !== null)) return; if (b) phys.removeBody(b); shut[i] = bars ? phys.addStatic(barred(i)) : null; });
         },
         draw(dt) {
           // (from over the eaves the city is what he looks at, and not the roof)
-          const up = own.aboard === null ? 0 : toCar(own.cars[0]!.pose, cam.eye).y; bare = up > high - (bare ? .3 : .1); riders.draw(dt); if (!air) { const to = Sounds.now?.audio.into('ambience'); if (to) air = bed(to.ctx, to.to); } const p = at(); air?.tick(Math.hypot(hero.pos.x - p.x, hero.pos.y - p.y, hero.pos.z - p.z), own.v, own.aboard !== null);
+          const up = own.aboard === null ? 0 : toCar(own.cars[0]!.pose, cam.eye).y; bare = up > high - (bare ? .3 : .1); ropes?.clears(bare); there.draw(dt); riders.draw(dt); if (!air) { const to = Sounds.now?.audio.into('ambience'); if (to) air = bed(to.ctx, to.to); } const p = at(); air?.tick(Math.hypot(hero.pos.x - p.x, hero.pos.y - p.y, hero.pos.z - p.z), own.v, own.aboard !== null);
         },
         stop() {
-          lens(false); riders.stop(); air?.stop(); game.rides.rides.splice(game.rides.rides.indexOf(own), 1);
+          lens(false); riders.stop(); there.stop(); air?.stop(); game.rides.rides.splice(game.rides.rides.indexOf(own), 1);
           for (const b of shut) if (b) phys.removeBody(b); for (const q of own.cars) { phys.platforms.delete(q.body); phys.world.removeRigidBody(q.body); } if (ride === own) ride = null;
         },
       };

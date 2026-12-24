@@ -13,6 +13,8 @@ import { cabin, lid } from '../../src/districts/sky-cable/made';
 import { lift, paceAt } from '../../src/districts/sky-cable/ride';
 import { RIDERS } from '../../src/districts/sky-cable/riders';
 import { ground, shapes } from '../../src/districts/sky-cable/shapes';
+import { Shape } from '../../src/look/parts/shape';
+import { FLAG, LANTERNS, LENGTHS, lanterns, moving } from '../../src/districts/sky-cable/village';
 import { CABIN, END, HIGH, LINE, LOW, ROW, TEA, TOP, TURN } from '../../src/districts/sky-cable/where';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
@@ -57,4 +59,11 @@ describe('the sky cable', () => {
     expect(card.partOf).toBe('cloud-gardens'); expect(LINE[8]!.y).toBeLessThan((HIGH + LOW) / 2 - 10); expect(paceAt(.5)).toBeLessThan(4); expect(paceAt(0)).toBeGreaterThan(7); for (const r of RIDERS) { expect(Math.abs(r.x)).toBeLessThan(CABIN.hx - .25); expect(Math.abs(r.z)).toBeLessThan(CABIN.hz - .3); expect(Math.abs(r.x)).toBeGreaterThan(CABIN.gate + .3); }
     let n = cabin().triangles + lid().triangles; const { look } = shapes({ phone: false }); for (const s of [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet]) n += s?.triangles ?? 0; expect(n).toBeLessThan(90_000);
   });
+});
+
+it('hangs nothing of the village\'s upper rows into mission 15\'s way up the cliff, and costs little', () => {
+  // (its two strips before the galleries: x from, to; y from, to; z from, to)
+  const ways = [[-175, -172.5, 374.5, 382, -157, -111], [-175.5, -172, 384, 388.5, -162, -100]] as const, into = ([x, y, z]: readonly [number, number, number], r: number): boolean => ways.some(([a, b, c, d, e, f]) => x + r > a && x - r < b && y + r > c && y - r < d && z + r > e && z - r < f);
+  expect(LANTERNS.filter((p) => into(p, .24))).toEqual([]); for (const { at: [x, y, z], long } of LENGTHS) for (let k = 0; k <= long; k++) expect(into([x, y - k, z], .3)).toBe(false); expect(into(FLAG, 1)).toBe(false);
+  const s = new Shape(); lanterns(s); expect(s.triangles).toBeLessThan(45_000); expect(moving().reduce((n, m) => n + m.shape.triangles, 0)).toBeLessThan(12_000);
 });
