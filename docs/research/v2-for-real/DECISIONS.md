@@ -542,3 +542,7 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   its broad middle wants one thing to walk round): an old ship's mast with three hoops of keys and locks, which turn in
   the wind and ring when he runs through under them; behind it her capstan, by the sea her anchor, and between them a
   chain of brass in the paving. The ground of the locks' gang stays empty: a beginner has his first fight there.
+- **What falls off the city lands on the low road** (the builder's own choice): every quarter of a minute something
+  drops into the net over the yard, a burning paper lantern, an umbrella, a case, and the net gives and creaks. Seven
+  things in all; they lie there until he is 75 m away. What was found hangs with paper tags on the bare pillars west of
+  it and stands on shelves in the three bays. One sorts it at a table; it is no shop and tells no story.
