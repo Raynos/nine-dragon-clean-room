@@ -12,14 +12,15 @@ import { bakeNoise } from './noise';
 import type { Lamp } from './parts/shape';
 
 type N = any; // eslint-disable-line @typescript-eslint/no-explicit-any
-export interface WaterAsks { phone: boolean; /** where the lamps' own zero lies in the world */ zero?: { x: number; y: number; z: number }; /** how many lamps lie in it at a time; 32, on a phone 12 */ many?: number; /** how far a lamp's bar reaches (m), 60 */ reach?: number; /** how big a lamp looks in it: 1 on open water, less where he stands close beside one */ big?: number }
+export interface WaterAsks { phone: boolean; /** where the lamps' own zero lies in the world */ zero?: { x: number; y: number; z: number }; /** how many lamps lie in it at a time; 32, on a phone 12 */ many?: number; /** how far a lamp's bar reaches (m), 60 */ reach?: number; /** how big a lamp looks in it: 1 on open water, less where he stands close beside one */ big?: number; /** lamps that swim or are carried: their `at` is read anew in every picture, and they count for more than those that stay */ moving?: readonly Lamp[] }
 export interface Lying { /** TSL: what of the lamps is seen here in a water that leans by `lean` (x, z) */ light(lean: N): N; /** the mesh's onBeforeRender: picks the nearest lamps anew when the eye has gone a metre */ follow: THREE.Object3D['onBeforeRender'] }
 
 export function lampsIn(lamps: readonly Lamp[], o: WaterAsks): Lying {
   const { x, y, z } = o.zero ?? { x: 0, y: 0, z: 0 }, many = o.many ?? (o.phone ? 12 : 32), reach = o.reach ?? 60, big = o.big ?? 1;
   // (a sign or a tank is worth twice the way: the water is there for their colours)
-  const all = lamps.map((l) => ({ x: l.at[0] + x, y: l.at[1] + y, z: l.at[2] + z, hue: l.colour, much: Math.sqrt(l.power / 10), size: (l.kind === 'sign' ? 0.21 : 0.1) * big, worth: l.kind === 'sign' ? 4 : 1, off: 0 }));
+  const swims = new Set(o.moving), all = [...lamps, ...swims].map((l) => ({ l, x: l.at[0] + x, y: l.at[1] + y, z: l.at[2] + z, hue: l.colour, much: Math.sqrt(l.power / 10), size: (l.kind === 'sign' ? 0.21 : 0.1) * big, worth: swims.has(l) ? 9 : l.kind === 'sign' ? 4 : 1, off: 0 }));
   const places = Array.from({ length: many }, () => new THREE.Vector4(0, -999, 0, 0)), tints = Array.from({ length: many }, () => new THREE.Vector4()), was = new THREE.Vector3(0, 1e6, 0), eye = new THREE.Vector3(), at: N = uniformArray(places), hue: N = uniformArray(tints);
+  /** where a lamp that moves was when the nearest were picked */ const picked = new Map<object, THREE.Vector3>();
   return {
     light: (lean) => Fn(() => {
       const p: N = positionWorld, v: N = normalize((cameraPosition as N).sub(p)).toVar(), near: N = smoothstep(45, 8, length((cameraPosition as N).sub(p)));
@@ -33,6 +34,7 @@ export function lampsIn(lamps: readonly Lamp[], o: WaterAsks): Lying {
     })(),
     // (the last of them fade out by themselves at the end of their reach)
     follow: (_r, _s, camera) => {
+      if (swims.size) for (const [i, a] of all.entries()) if (swims.has(a.l)) { a.x = a.l.at[0] + x; a.y = a.l.at[1] + y; a.z = a.l.at[2] + z; places[i]?.set(a.x, a.y, a.z, a.size); if ((picked.get(a.l)?.distanceToSquared(a) ?? 1e9) > 16) { picked.set(a.l, new THREE.Vector3(a.x, a.y, a.z)); was.set(0, 1e6, 0); } }
       eye.setFromMatrixPosition(camera.matrixWorld); if (eye.distanceToSquared(was) < 1) return; was.copy(eye); for (const l of all) l.off = ((l.x - eye.x) ** 2 + (l.y - eye.y) ** 2 + (l.z - eye.z) ** 2) / l.worth; all.sort((a, b) => a.off - b.off);
       for (const [i, q] of places.entries()) { const l = all[i]; if (l) { q.set(l.x, l.y, l.z, l.size); tints[i]!.set(l.hue[0] * l.much, l.hue[1] * l.much, l.hue[2] * l.much, 0); } }
     },

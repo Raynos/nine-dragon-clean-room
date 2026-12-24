@@ -9,6 +9,8 @@ import { shapesOf } from '../../zone/city/shapes';
 import { card } from './card';
 import { fall } from './fall';
 import { LANES, QUAYS, RIVERS, SEATS, Y } from './plan';
+import { Rafts, fishers } from './rafts';
+import { FIRES } from '../riverside/fishers';
 import { zone } from './zone';
 
 export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
@@ -17,5 +19,8 @@ export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): 
   for (const [name, x, z, turn] of RIVERS) { a.at([x, Y + .012, z], turn, () => river.put(a, name)); stands(RIVERSIDE[name].size, x, z, turn); }
   for (const [name, x, z, turn] of [...LANES, ...SEATS.slice(0, 2).map(([sx, sz], i) => ['freight-crate', sx, sz, 20 + i * 50] as const)]) { b.at([x, Y + .012, z], turn, () => lane.put(b, name)); stands(LANE_PROPS[name].size, x, z, turn); }
   for (const [name, x, z, turn] of QUAYS) { c.at([x, Y + .012, z], turn, () => quay.put(c, name)); stands(QUAY[name].size, x, z, turn); }
-  return { ...drawn, things: [river.mesh(a), lane.mesh(b), quay.mesh(c)], zone, ground: { solids: [...ground.solids, ...stood] }, begin: fall };
+  // the night fishers on the water before it, with a fire each
+  const rafts = new Rafts(), first = drawn.lamps?.length ?? 0;
+  return { ...drawn, look: { ...drawn.look, movers: rafts.movers }, lamps: [...drawn.lamps ?? [], ...FIRES.map((f) => ({ ...f, at: [f.at[0], f.at[1], f.at[2]] as const, kind: 'lamp' as const }))], carries(hands) { rafts.carries(hands, first); }, draw(dt) { rafts.puts(dt); }, end() { rafts.gone(); },
+    things: [river.mesh(a), lane.mesh(b), quay.mesh(c), ...rafts.meshes], zone, ground: { solids: [...ground.solids, ...stood] }, begin(game) { const a1 = fall(game), a2 = fishers(game, rafts); return { draw(dt) { a1.draw?.(dt); a2.draw?.(dt); }, stop() { a1.stop?.(); a2.stop?.(); } }; } };
 };

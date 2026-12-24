@@ -518,3 +518,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The low road's lent lanterns come from its lantern makers** (the builder's own choice): a yard with a lantern
   taller than a door, two courts where they mend, arches over the way. Round the wick men the lanterns are blown
   out, and behind them it is light again.
+- **The river bank has its night fishers** (the builder's own choice): three bamboo rafts with a basket fire and
+  cormorants that dive, on the 60 m of water that lay black before it. They are not solid: whoever leaps for one
+  lands in the river, and gets out again as anywhere else there. They say nothing.
