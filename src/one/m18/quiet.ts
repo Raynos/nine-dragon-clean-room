@@ -7,7 +7,6 @@
 //   edge     she stops hiding how tired the arm is. At her last quarter the knot slips, and four fingers come out of the sash
 //   tassel   her sword falls, point first; he has one press
 import * as THREE from 'three/webgpu';
-import { breathes } from '../../duel/breathes';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { angDiff, clamp, lerp } from '../../core/rng';
@@ -52,7 +51,6 @@ const stood = new WeakMap<Game, { her: Vec; facing: number }>();
 export const milk = once((game: Game) => { const all = [bottleThing(), bottleThing()]; for (const b of all) { b.visible = false; game.scene.add(b); } return all; });
 
 const duel = (part: QuietPart): Beat => ({ game, fresh, tries }) => {
-  if (part !== 'softly') breathes({ game, fresh, tries });
   const { fight, scene, hero } = game, from = part === 'softly' || fresh || tries ? null : stood.get(game) ?? null; game.light.reset(); landing(game); if (!from) game.put({ at: along(QUIET.she - QUIET.he), facing: facing(QUIET.she - QUIET.he, 'on') });
   const was = fight.moves, moves = (fight.moves = new Moves(fight, { does: (id) => (QUIET.knows as readonly string[]).includes(id) })), floor = new THREE.Group(), starts = from ?? { her: along(QUIET.she), facing: facing(QUIET.she, 'back') }; scene.add(floor);
   let gives = 0, over = 0, t = 0, listens = 0, booms = 0, slips = -1, bottle: { n: 0 | 1; t: number; from: Vec; to: Vec; got: 'he' | 'she' | null; done: number } | null = null, rolled = 0, cuts = 0; const [one1, one2] = milk(game);

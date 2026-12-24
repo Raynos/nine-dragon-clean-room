@@ -1,6 +1,5 @@
 // Lady Sung's two bets as beats of the ninth mission: rules in sung.ts, how she looks in body.ts, how she comes in staged.ts. The room thinks in its own metres; the fight itself, and all
 // that is drawn of it, are the city's (`city`).
-import { breathes } from '../../duel/breathes';
 import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Foe } from '../../foes/foe';
@@ -18,7 +17,6 @@ export const PLACES = { at: inCity(ROOM.at), tables: ROOM.over.map(({ a, b }) =>
 /** the clear floor and the tables round it, for her ways over it */ const FLOOR = { min: inCity({ x: -ROOM.hx, y: -0.3, z: -ROOM.hz }), max: inCity({ x: ROOM.hx, y: 1.5, z: ROOM.hz }) };
 
 export const bet = (which: 1 | 2, city: Game): Beat => ({ game, fresh, tries }) => {
-  if (which === 2) breathes({ game: city, fresh, tries });
   if (fresh || !tries) game.put('floor'); lights(game.scene, 'lamp'); lady(game).away(); const { hero } = city, { right, folk } = stateOf(game); let over = 0, clock = which === 1 ? 32 : 57, talk: Playing | null = null;
   const fight = new SungFight(city.fight, {
     bet: which, ...PLACES, nav: new GridNav(city.fight.phys, FLOOR), tries, level: city.fight.fighter.level, ...(which === 1 && !tries && right !== null ? { first: right ? 'his' as const : 'hers' as const } : {}),

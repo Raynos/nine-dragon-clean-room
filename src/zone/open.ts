@@ -12,6 +12,7 @@ import type { AudioEngine } from '../audio/engine';
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
 import type { Input } from '../core/input';
+import { Breath } from '../duel/breathes';
 import type { Page } from '../menu/data';
 import type { Mark, Mmo, Task } from '../mmo/state';
 import type { Clock } from './clock';
@@ -75,7 +76,8 @@ const within = (game: Game, id: string): Game => { const marks = { ...game.marks
 
 export class Open {
   private readonly all: One[] = []; private now: { p: Playing; then?: (how: 'done' | 'lost') => void; /** whose offers can be pressed in it */ of: One | null; /** who asked for it */ by: One } | null = null; private changed = true; private readonly known = new Map<string, Vec>(); private held = 0; private holds: Offer | null = null;
-  private constructor(private readonly base: Base) {}
+  /** whoever comes into a mission's next fight with little health takes a breath first */ private readonly breath: Breath;
+  private constructor(private readonly base: Base) { this.breath = new Breath(base.fight, base.game); }
   static async begin(base: Base, parts?: readonly Part[]): Promise<Open> { /* (the city's cards as his save has them, before any part reads one) */ const { quests } = base.visit ?? {}, { CARDS, settle } = await import('./city/district'); if (quests) settle((id) => quests.done(id)); const open = new Open(base); open.whole = (id) => CARDS.find((c) => c.id === id)?.partOf ?? id; open.parts = parts ?? await partsOf(); await open.adds(base, null); return open; }
   private parts: readonly Part[] = []; /** ms until each part had begun: the cover waits for all of them */ readonly took: Record<string, number> = {};
   private async adds(base: Base, of: Ground | null): Promise<void> {
@@ -143,7 +145,7 @@ export class Open {
   tick(dt: number): void {
     const { base: { mmo, visit }, now } = this; this.feet(); this.crosses(); visit.city.tick(dt); this.hand(dt);
     visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: (x) => visit.rode.has(x) }); this.each((r) => r.tick?.(dt));
-    this.eases(now?.p); if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { if (is === 'lost') this.loses(now.p); this.now = null; this.changed = true; now.p.stop(); now.then?.(is); } }
+    this.eases(now?.p); this.breath.tick(now?.p); if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { if (is === 'lost') this.loses(now.p); this.now = null; this.changed = true; now.p.stop(); now.then?.(is); } }
     if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => (/* (two counters of one name, here and next door, are two signs) */ o.of && o.of.id !== this.inner?.id ? o.marks.map((m) => ({ ...m, id: `${o.of!.id}/${m.id}` })) : o.marks)), ...mmo.marks.filter((m) => m.kind === 'loot')]; /* (while something is played: nobody is sent to look for work in the middle of it) */ const on = this.now; mmo.tasks = this.all.flatMap((o) => (on && !on.of && on.by !== o ? [] : o.tasks));
   }
   draw(dt: number): void { this.each((r) => r.draw?.(dt)); }
