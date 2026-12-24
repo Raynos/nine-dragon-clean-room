@@ -55,11 +55,12 @@ export function mission({ id, hands, begins = {}, open = false }) {
     const was = await story(w); await w.wait(3000); if (!(await w.open(PAGE))) return; let s = await story(w); const eye = watch(); for (const end = Date.now() + 45_000; Date.now() < end && (s.black || s.plays);) { await w.wait(500); await eye.look(w, s.beat); s = await story(w); }
     w.check('opened again, he is at the same step', !!s.step && s.step === was.step, `${JSON.stringify(was)} then ${JSON.stringify(s)} ${w.text(await w.is())}`); eye.says(w);
   }];
-  /** He loses that fight once, on purpose: one blow from the end, and he doesn't defend himself. Then he stands before foes who are awake, at the same step */
-  const beaten = (name = 'beaten once', secs = 120) => [name, secs, async (w) => {
+  /** He loses that fight once, on purpose: one blow from the end, and he doesn't defend himself. Then he stands before foes who are awake, at the same step.
+   *  `goes`: where they don't come to him by themselves, his way back to them once he is up */
+  const beaten = (name = 'beaten once', secs = 120, goes = null) => [name, secs, async (w) => {
     let v = await body(w); for (const end = Date.now() + 30_000; Date.now() < end && !v.near;) { await w.wait(300); v = await body(w); } const was = await story(w); if (!w.check('somebody fights him', v.near > 0, JSON.stringify(v))) return;
     for (const end = Date.now() + 40_000; Date.now() < end && !v.down;) { await w.p.evaluate(() => { const f = window.one.game.fight.fighter; if (f.alive) f.hp = Math.min(f.hp, 1); }); await w.wait(60); v = await body(w); } if (!w.check('he is struck down', v.down, JSON.stringify(v))) return;
-    const since = Date.now(); for (await w.wait(1500), v = await body(w); Date.now() - since < 40_000 && (v.down || !v.near);) { await w.wait(200); v = await body(w); }
+    const since = Date.now(); let went = false; for (await w.wait(1500), v = await body(w); Date.now() - since < 40_000 && (v.down || !v.near);) { await w.wait(200); v = await body(w); if (goes && !went && !v.down && !(await story(w)).black) { went = true; await goes(w); v = await body(w); } }
     const s = await story(w); w.check('he is up again, and they fight on', !v.down && v.near > 0 && s.step === was.step, `after ${((Date.now() - since) / 1000).toFixed(1)} s, ${JSON.stringify(v)} ${JSON.stringify(s)} ${w.text(await w.is())}`);
   }];
   /** it is over, the log says so, and something is named as the next goal */
