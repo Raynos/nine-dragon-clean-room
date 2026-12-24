@@ -26,16 +26,18 @@ const RISE = 0.15, RUN = 0.46, HALF = 0.5;
 /** A roof: its ridge runs along `along` through the middle (x, z), `n` courses fall off to each side, and it is `long` from end to end */
 export interface Roof { x: number; z: number; along: 'x' | 'z'; long: number; n: number; ridge: number }
 export const ROOFS = {
-  first: { x: 0, z: -5, along: 'z', long: 17, n: 8, ridge: 6 }, second: { x: -2.4, z: -21, along: 'x', long: 11.2, n: 8, ridge: 5.9 },
-  third: { x: -1.4, z: -43.4, along: 'z', long: 11.6, n: 8, ridge: 6 }, temple: { x: -1.4, z: -56.4, along: 'x', long: 15, n: 10, ridge: 7.9 },
+  first: { x: 0, z: -5.5, along: 'z', long: 18, n: 8, ridge: 6 }, second: { x: -2.4, z: -21, along: 'x', long: 11.2, n: 8, ridge: 5.9 },
+  third: { x: -1.4, z: -42.9, along: 'z', long: 12.6, n: 8, ridge: 6 }, temple: { x: -1.4, z: -56.4, along: 'x', long: 15, n: 10, ridge: 7.9 },
 } as const satisfies Record<string, Roof>;
 export const wide = (r: Roof): number => HALF + r.n * RUN, eave = (r: Roof): number => r.ridge - r.n * RISE;
 /** the great hall's wall: its face, from where to where, and how high */
 export const WALL = { x: 3.2, from: -17, to: -40, high: 11.5 } as const;
 /** the opening the smoke of the coils goes out by, and he in */
 export const HATCH = { x: -1.4, y: ROOFS.temple.ridge, z: -56.4, half: 0.95 } as const;
-/** where he stands again after a fall: on the roof he had reached */
-export const BACK: readonly Mark[] = [at(0, 6, 1.6), at(0.6, eave(ROOFS.second) + RISE, -17.3), at(-1.4, 6, -38.4), at(-1.4, eave(ROOFS.temple) + RISE, -51.6)];
+/** Where he stands again after a fall: on the roof he had reached, more than two metres from every edge, and he looks where it goes on (from the second at the wall he is to run along) */
+export const BACK: readonly Mark[] = [at(0, 6, 1.2), at(0.6, ROOFS.second.ridge - 3 * RISE, -19.2, Math.atan2(2, -5.4)), at(-1.4, 6, -39.4), at(-1.4, ROOFS.temple.ridge - 6 * RISE, -53.5)];
+/** so many falls from one roof, and he gets up on the next: whoever doesn't find the way over a gap is not kept there */ export const FALLS = 3;
+export const fell = (been: { roof: number; falls: number }): void => { if (++been.falls >= FALLS && been.roof < BACK.length - 1) { been.roof++; been.falls = 0; } };
 /** the guards, and the roof each of them keeps */
 export const GUARDS: readonly { kind: 'baton' | 'shield'; roof: number; at: Mark }[] = [
   { kind: 'baton', roof: 0, at: at(0, 6, -8.5, 0) }, { kind: 'shield', roof: 1, at: at(-0.6, 5.9, -21, 0) }, { kind: 'baton', roof: 1, at: at(-4, 5.9, -21, 0.5) }, { kind: 'baton', roof: 2, at: at(-1.4, 6, -45.5, 0) },
@@ -89,7 +91,7 @@ export function tops(s: Set4, out: (x: number, y: number, z: number) => V3 = (x,
   // down on the left the gates, shut, with the chain across them, and the lantern of the men who did it
   { const z = -33, x = -13; s.box(x - 5, x + 5, 0, 4.4, z - 1, z, P.pink, { ghost: true }); shape.box([x - 5.3, 4.4, z - 1.3], [x + 5.3, 4.6, z + 0.3], P.tiles); for (const k of [-1, 1]) { shape.box([x + Math.min(0.03 * k, 1.7 * k), 0, z], [x + Math.max(0.03 * k, 1.7 * k), 3.4, z + 0.09], P.red); shape.tube([[x + k * 1.2, 1.9, z + 0.12], [x + k * 0.5, 1.45, z + 0.17], [x, 1.35, z + 0.18]], 0.045, P.iron, 6); } s.lamp([x + 2.3, 2.7, z + 0.4], [1, 0.72, 0.42], 26, 9); }
   // lanterns along his way, under the eaves and on the ridge
-  for (const [x, y, z] of [[0, 4.2, -14.1], [-5.8, 4, -16.2], [2.6, 7.2, -24], [2.6, 7.2, -37.6], [-1.4, 6.2, -50.2]] as const) { s.lamp([x, y, z], [1, 0.62, 0.3], 16, 8); if (y > 7) { shape.tube([[WALL.x, y + 0.42, z], [x, y + 0.42, z]], 0.025, P.iron); shape.tube([[x, y + 0.42, z], [x, y + 0.1, z]], 0.01, P.iron, 5); } }
+  for (const [x, y, z] of [[0, 4.2, -15.1], [-5.8, 4, -16.2], [2.6, 7.2, -24], [2.6, 7.2, -37.6], [-1.4, 6.2, -50.2]] as const) { s.lamp([x, y, z], [1, 0.62, 0.3], 16, 8); if (y > 7) { shape.tube([[WALL.x, y + 0.42, z], [x, y + 0.42, z]], 0.025, P.iron); shape.tube([[x, y + 0.42, z], [x, y + 0.1, z]], 0.01, P.iron, 5); } }
   // more halls on both sides, and behind them the houses of the city with their windows
   for (const [x, z, along, long, n, ridge] of [[-13, -8, 'z', 14, 7, 4.8], [11.5, -4, 'z', 16, 8, 6.4], [-15, -22, 'x', 9, 6, 4.4], [14, -28, 'z', 20, 9, 10.5], [-15, -47, 'z', 15, 8, 5.4], [13, -52, 'z', 14, 8, 6.2], [-24, -30, 'z', 18, 8, 6.8], [2, 14, 'x', 16, 8, 5.2]] as const) hall(s, { x, z, along, long, n, ridge }, n === 9 ? GLAZE : P.tiles, true);
   // (to the west they are low: from there the last sun comes over the roofs)
@@ -105,13 +107,13 @@ export const MARKS: Readonly<Record<string, Mark>> = { start: BACK[0]!, hatch: a
 export const AIR = { sky: [0.5, 0.44, 0.5], ground: [0.1, 0.085, 0.08], sun: { colour: [2.6, 1.25, 0.55], way: [-1, 0.24, 0.35] } } as const, SKY = [[1.05, 0.46, 0.2], [0.2, 0.2, 0.3], [0.06, 0.08, 0.15]] as const;
 
 /** how far he had come: a fall costs him the roof he fell from and not the way */
-const far = once((_: Game) => ({ roof: 0, out: new Set<number>() }));
+const far = once((_: Game) => ({ roof: 0, falls: 0, out: new Set<number>() }));
 /** down at the gates: one still has the chain in his hands, the other looks out over the court. Neither looks up */
 const chainers = once((game: Game) => ([[CREW[1], -12.8, -32.45, PI, 'before'], [CREW[2], -10.9, -31.3, 0.7, 'hip']] as const).map(([role, x, z, facing, how]) => { const s = new Standing(game.scene, role, { x, z, facing }); s.bears = how; game.extras.add(s); return s; }));
 /** `door`: the guards are the city's, the roofs are told in their own metres */
 export const roofs = (door = new Doorway(), nav: () => Nav | null = () => null): Beat => ({ game, fresh, tries }) => {
   const ways = nav(), his = (f: Foe): Vec => door.from(f.pos);
-  const been = far(game), { hero } = game; if (fresh && !tries) { been.roof = 0; been.out.clear(); } if (fresh || tries) game.put(BACK[been.roof]); game.light.reset();
+  const been = far(game), { hero } = game; if (fresh && !tries) { been.roof = been.falls = 0; been.out.clear(); } if (fresh || tries) game.put(BACK[been.roof]); game.light.reset();
   const men = GUARDS.map((g, i): Foe | null => { if (been.out.has(i)) return null; const f = send(game.fight, g.kind, game.fight.fighter.level, door.to(g.at.at.x, g.at.at.y, g.at.at.z), { facing: g.at.facing + door.out, committed: true, ...(ways ? { nav: ways } : {}) }); f.falls = 'his'; return f; });
   const gone = (f: Foe): boolean => !f.alive || f.gone || f.yielded, near = (p: Vec, d: number): boolean => Math.hypot(p.x - hero.pos.x, p.z - hero.pos.z) < d; let inside = false, toll = 2, chain = 1.5; chainers(game);
   return {
@@ -119,9 +121,9 @@ export const roofs = (door = new Doorway(), nav: () => Nav | null = () => null):
     get to() { const k = roofOf(hero.pos); return k === 3 ? HATCH : k === 0 ? { x: 0, y: 6, z: -21 } : k === 1 ? { x: 1.6, y: 6, z: -38 } : { x: -1.4, y: 6.6, z: -51 }; },
     use: () => (near(HATCH, 2.3) && hero.grounded && hero.pos.y > HATCH.y - 0.7 ? { at: HATCH, word: 'Go in at the top', press: () => { inside = true; game.sound('cloth', HATCH); } } : null),
     tick(dt) {
-      if (game.fight.fighter.down || hero.dead || hero.pos.y < FALLEN) return 'lost'; if ((toll -= dt) < 0) { toll = 17; game.sound('bell', { x: ROOFS.second.x - 4.6, y: 7, z: -21 }); }
+      if (game.fight.fighter.down || hero.dead) return 'lost'; if (hero.pos.y < FALLEN) { fell(been); return 'lost'; } if ((toll -= dt) < 0) { toll = 17; game.sound('bell', { x: ROOFS.second.x - 4.6, y: 7, z: -21 }); }
       if ((chain -= dt) < 0) { chain = 2.6 + 2 * Math.random(); game.sound('rattle', { x: -12.8, y: 1.3, z: -32.8 }); }
-      if (hero.grounded) been.roof = Math.max(been.roof, roofOf(hero.pos));
+      if (hero.grounded && roofOf(hero.pos) > been.roof) { been.roof = roofOf(hero.pos); been.falls = 0; }
       for (const [i, f] of men.entries()) { if (!f) continue; if (gone(f)) { been.out.add(i); continue; } if (his(f).y < FALLEN) { game.fight.remove(f); been.out.add(i); } else if (GUARDS[i].roof === roofOf(hero.pos) && near(his(f), 9)) f.wake(); }
       return inside ? 'done' : 'on';
     },
