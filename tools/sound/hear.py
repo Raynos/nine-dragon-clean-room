@@ -32,11 +32,13 @@ def number(n):
 
 NUMBERS = {**{str(n): number(n) for n in [*range(1000), *range(1000, 100000, 1000)]}, '640': 'six forty', '610': 'six ten', '610s': 'six tens', 'alright': 'all right', 'mister': 'mr', 'goodnight': 'good night'}
 # (what sounds the same is the same: buy and by)
-SAME = {'soared': 'sword', 'residence': 'residents', 'sheck': 'shek', 'bohs': 'bos', 'buy': 'by', 'bye': 'by', 'their': 'there', 'theyre': 'there', 'youre': 'your', 'to': 'two', 'too': 'two', 'for': 'four', 'hear': 'here', 'know': 'no', 'right': 'write', 'hole': 'whole', 'sea': 'see', 'sun': 'son', 'threw': 'through', 'wear': 'where', 'knew': 'new', 'won': 'one', 'ate': 'eight', 'grey': 'gray', 'colour': 'color', 'metres': 'meters', 'metre': 'meter', 'mock': 'mok', 'sze': 'see', 'tsay': 'tse', 'xie': 'tse', 'syoo': 'siu', 'sue': 'siu', 'oh': 'au', 'ow': 'au', 'loh': 'lo', 'low': 'lo', 'boh': 'bo', 'beau': 'bo', 'bow': 'bo', 'kwahn': 'kwan', 'quan': 'kwan', 'soong': 'sung', 'song': 'sung', 'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighbours', 'neighbor': 'neighbour', '6th': 'sixth', 'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
+SAME = {'kwang': 'kwong', 'cue': 'queue', 'soared': 'sword', 'residence': 'residents', 'sheck': 'shek', 'bohs': 'bos', 'buy': 'by', 'bye': 'by', 'their': 'there', 'theyre': 'there', 'youre': 'your', 'to': 'two', 'too': 'two', 'for': 'four', 'hear': 'here', 'know': 'no', 'right': 'write', 'hole': 'whole', 'sea': 'see', 'sun': 'son', 'threw': 'through', 'wear': 'where', 'knew': 'new', 'won': 'one', 'ate': 'eight', 'grey': 'gray', 'colour': 'color', 'metres': 'meters', 'metre': 'meter', 'mock': 'mok', 'sze': 'see', 'tsay': 'tse', 'xie': 'tse', 'syoo': 'siu', 'sue': 'siu', 'oh': 'au', 'ow': 'au', 'loh': 'lo', 'low': 'lo', 'boh': 'bo', 'beau': 'bo', 'bow': 'bo', 'kwahn': 'kwan', 'quan': 'kwan', 'soong': 'sung', 'song': 'sung', 'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighbours', 'neighbor': 'neighbour', '6th': 'sixth', 'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
 
 
-def words(text):
-    text = re.sub(r'(?<=\d),(?=\d{3})', '', re.sub(r'\[.*?\]|\(.*?\)', ' ', text)).lower().replace('’', '').replace("'", '').replace(',000', '000').replace('any more', 'anymore').replace('hundred and ', 'hundred ').replace('a hundred', 'one hundred').replace('a thousand', 'one thousand').replace('ive a ', 'i have a ')
+def words(text, digits=False):
+    text = re.sub(r'(?<=\d),(?=\d{3})', '', re.sub(r'\[.*?\]|\(.*?\)', ' ', text)).lower().replace('’', "'").replace("'ll", ' will').replace("'ve", ' have').replace("'re", ' are').replace("'s", ' is').replace("'", '').replace(',000', '000').replace('any more', 'anymore').replace('hundred and ', 'hundred ').replace('a hundred', 'one hundred').replace('a thousand', 'one thousand').replace('ive a ', 'i have a ')
+    if digits:
+        text = re.sub(r'\d(?=\d)', r'\g<0> ', text)
     out = []
     for word in re.findall(r"[a-z0-9']+", text):
         # (Shek's as well as Shek)
@@ -55,6 +57,12 @@ def distance(a, b):
     return row[-1]
 
 
+def wrong(want, said):
+    """Wrong words over right words. Watergate and water gate are the same, and so are 417 and four-one-seven"""
+    a, tries = words(want), [words(said), words(said, True)]
+    return 0 if ''.join(a) in [''.join(b) for b in tries] else round(min(distance(a, b) for b in tries) / max(1, len(a)), 2)
+
+
 heard = {}
 with tempfile.TemporaryDirectory() as tmp:
     for job in json.loads(args.jobs.read_text()):
@@ -68,10 +76,9 @@ with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(clip), '-af', 'adelay=700,apad=pad_dur=1', '-ar', '16000', '-ac', '1', flat], check=True)
             said = subprocess.run(['whisper-cli', '-m', str(args.model), '-l', 'zh' if han else 'en', '-nt', '-np', '-t', '4', *([] if han else ['--prompt', 'Ren Tao, Zhen, Uncle Shing, Ho, Mrs Fong, Kang, Fei, Yun, Madam Rain, Foreman Wu, Mrs Peng, Su Wan, Bo, Wen, Ping, Kit, Mrs Au, Mr Tse, Miss Kwan, Mr Gao, Lady Sung, Master Lo, Captain Yip, Old Sze, Siu, General Mok.']), '-f', flat],
                                   capture_output=True, text=True).stdout.strip().replace('\n', ' ')
-            want, got = words(job['text']), words(said)
             # (Chinese is only written down here: whoever reads it says whether it is right)
-            error = 1 if han else distance(want, got) / max(1, len(want))
-            heard[f"{job['id']}.{take}"] = {'error': round(error, 2), 'heard': said}
+            error = 1 if han else wrong(job['text'], said)
+            heard[f"{job['id']}.{take}"] = {'error': error, 'heard': said}
             if error:
                 print(f"{job['id']}.{take}  {error:.2f}  {said}   <- {job['text']}", flush=True)
 (args.folder / 'heard.json').write_text(json.dumps(heard, indent=1))
