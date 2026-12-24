@@ -59,6 +59,8 @@ def distance(a, b):
 
 def wrong(want, said):
     """Wrong words over right words. Watergate and water gate are the same, and so are 417 and four-one-seven, and stairs and stair's"""
+    if re.search(r'\[[^\]]*laugh', want):  # (a laugh that was asked for isn't a word too many)
+        said = re.sub(r'\b(?:ha[\s,-]*)+\b', '', said, flags=re.I)
     a, tries = words(want), [words(said), words(said, True)]
     return 0 if ''.join(a) in [''.join(b) for b in tries] or words(want, False, True) == words(said, False, True) else round(min(distance(a, b) for b in tries) / max(1, len(a)), 2)
 
