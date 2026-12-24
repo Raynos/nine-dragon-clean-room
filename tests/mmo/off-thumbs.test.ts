@@ -1,6 +1,6 @@
 // An arrow at the edge of a phone's picture lies on none of the buttons, and not on the stick: it lay on the blade, upright (23 December 2026).
 import { expect, it } from 'vitest';
-import { farAt, offTasks, offThumbs } from '../../src/mmo/hud/over';
+import { farAt, offTasks, offThumbs, underSaid } from '../../src/mmo/hud/over';
 import { onThumbs } from '../../src/mmo/hud/signs';
 import { thumbLayout } from '../../src/ui/thumbs';
 
@@ -25,4 +25,9 @@ it('a shop\u2019s sign goes while it lies on a button, and stays beside them, ov
 });
 it('the metres of four digits stand whole in the picture', () => {
   for (const text of ['5 m', '190 m', '1120 m']) for (const x of [26, 195, 364]) { const half = text.length * 4.3, starts = half > 20 ? x - 20 : x - half, l = starts + farAt(x, text, 390); expect(l).toBeGreaterThanOrEqual(3.9); expect(l + 2 * half).toBeLessThanOrEqual(386.1); }
+});
+it('no arrow to a man lies on a lesson: it stands under the box, and beside it nothing moves', () => {
+  const lesson = { left: 528, right: 752, top: 137, bottom: 182 };
+  for (const x of [510, 625, 725]) expect(underSaid(x, 150, [lesson]), `${x}`).toBeGreaterThan(lesson.bottom + 20);
+  expect(underSaid(380, 150, [lesson])).toBe(150); expect(underSaid(625, 400, [lesson])).toBe(400); expect(underSaid(625, 150, [])).toBe(150);
 });
