@@ -3,7 +3,7 @@
 import { expect, it } from 'vitest';
 import { BOARDS, GAP } from '../../src/districts/last-stair/plan';
 import { LAST, LAST_MARKS } from '../../src/one/m20/where';
-import { GAP_AT, leads } from '../../src/one/stories/city/both-hands';
+import { GAP_AT, leads, THROUGH } from '../../src/one/stories/city/both-hands';
 import { BALUSTRADE } from '../../src/one/stories/city/the-cut';
 import { CLIMBS } from '../../src/zone/open/road';
 import { CARDS, whose } from '../../src/zone/city/district';
@@ -26,7 +26,7 @@ it('and every stair of that kind is known to it', () => {
 });
 it('and at the gap in the board wall he is shown the street behind it', () => {
   expect(GAP_AT.x).toBeCloseTo((GAP.x0 + GAP.x1) / 2, 1); expect(GAP_AT.z - BOARDS.z).toBeGreaterThan(.8); expect(GAP_AT.z - BOARDS.z).toBeLessThan(1.5);
-  const { x, y, z } = LAST_MARKS.start!.at, at = LAST.to(x, y, z); expect(leads(at, spot('last-stair', 'shelf'))).toBe(GAP_AT); expect(leads(at, GAP_AT)).toBe(at); expect(leads(at, { ...at, z: at.z + 1 })).toBe(at); expect(leads(at, { x: -199, y: 400, z: -166.5 })).toBe(GAP_AT);
+  const { x, y, z } = LAST_MARKS.start!.at, at = LAST.to(x, y, z); expect(leads(at, spot('last-stair', 'shelf'))).toBe(GAP_AT); expect(leads(at, GAP_AT)).toBe(THROUGH); expect(leads(at, THROUGH)).toBe(at); expect(leads(at, { ...at, z: at.z + 1 })).toBe(at); expect(leads(at, { x: -199, y: 400, z: -166.5 })).toBe(GAP_AT);
 });
 // (mission 15 on foot, 24 December 2026: nine minutes with the arrow at his own feet, and over a minute with it 31 m over his head after a fall)
 const GALLERY = { x: -175.6, y: 362.6, z: -154.2 };
@@ -50,6 +50,16 @@ it('and points at something true from the first moment, never through the wall a
   for (const id of nav.loaded) nav.drop(id); for (const id of ways.ids) all.gates(id, ways.gates(id)); const hero = { pos: { x: 158.7, y: 64, z: 154.4 }, grounded: true }, mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: spot('red-door', 'stop') }]);
   const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: () => true } } } as never))!, seen: number[] = [];
   for (let i = 0; i < 60 * 4; i++) { round.tick(hero.pos); run.tick!(1 / 60); const at = mmo.roads[0]?.at; if (at) seen.push(at.y); } expect(seen.length).toBeGreaterThan(100); expect(Math.max(...seen)).toBeLessThan(80);
+}, 60_000);
+it('through the gap to the last street it leads on, up to the tower\'s stair, and not down into the gorge', async () => {
+  const end = { x: -188, y: 400.11, z: -196.4 }, mmo = new Mmo(), hero = { pos: { ...GAP_AT }, grounded: true }; for (const id of nav.loaded) nav.drop(id); for (const id of ways.ids) all.gates(id, ways.gates(id)); const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos));
+  const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: () => true } } } as never))!;
+  for (let i = 0; i < 60 * 30 && gap(hero.pos, end) > 3; i++) {
+    mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: leads(end, hero.pos) }]); while (!round.tick(hero.pos)); run.tick!(1 / 60); const to = mmo.roads[0]?.at; if (!to) continue; const d = gap(hero.pos, to) || 1, k = Math.min(1, 0.1 / d); hero.pos = { x: hero.pos.x + (to.x - hero.pos.x) * k, y: 400.11, z: hero.pos.z + (to.z - hero.pos.z) * k };
+    // (the boards stand at z -166, but for the gap)
+    if (Math.abs(hero.pos.z + 166) < 0.3) expect(Math.abs(hero.pos.x - GAP_AT.x), JSON.stringify(hero.pos)).toBeLessThan(0.6);
+  }
+  expect(gap(hero.pos, end), JSON.stringify(hero.pos)).toBeLessThan(3.1);
 }, 60_000);
 it('is asked anew after a fall', async () => {
   const foot = { x: -167.5, y: 253.13, z: -54 }, it = await shown(foot); let top = it.for(3)!;
