@@ -1,8 +1,9 @@
 // The flat roof 8 m under Station Road's railing. It is the top of Red Door's theatre, but one sees it only from up here: tar, a low wall round it, the hut
 // over its stair, tanks, aerials and washing. When the theatre has fallen (mission 6) the city's roof is gone, and so is this.
-import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { type Paint, Shape, type V3 } from '../../look/parts/shape';
 import { can, CLOTHS, dyed, hung, painted, plain, turned, wire } from '../../look/things/make';
 import type { Card } from '../../zone/city/district';
+import { cityNow } from '../../zone/city/now';
 
 /** its middle and turn, half its length and width, and the hut's, as the city has them (metres) */
 const AT: V3 = [172.7, 242.09, 38.9], TURN = 132.813, LONG = 11.95, WIDE = 6.7, HUT = { x: 3.13, z: 2.78, high: 2.72 } as const;
@@ -11,7 +12,11 @@ const TIN: Paint = { scan: 'roof-tin', tint: [.8, .62, .5], wet: .7, grime: 1 },
 /** does the roof still stand? */
 export const stands = (cards: readonly Card[]): boolean => !cards.some((c) => c.id === 'red-door' && c.gone?.length);
 
-export function roof(s: Shape): void {
+/** It is a piece by itself, and isn't there while the city's hut under it is out (CityGround.clears): somebody has something else on that roof then, or the house has just fallen */
+export const roofPiece = (): { shape: Shape; at(now: number, m: { makeScale(x: number, y: number, z: number): unknown }): void } => { const s = new Shape(), hutAt = { x: AT[0], y: AT[1] + 1.3, z: AT[2] }; roof(s); return { shape: s, at(_, m) { const k = cityNow()?.isOut(hutAt) ? 0 : 1; m.makeScale(k, k, k); } }; };
+/** the bulb over the hut's door burns all the same: every shader is written again when a lamp goes */
+export const roofLamp = (s: Shape): void => { s.at(AT, TURN, () => { s.lamp({ at: [0, 2.25, HUT.z + .4], colour: [1, .74, .44], power: 34, reach: 9, kind: 'lamp' }); }); };
+function roof(s: Shape): void {
   s.at(AT, TURN, () => { // (9 cm over the city's slabs, which are not all as high)
     s.box([-LONG, -1.4, -WIDE], [LONG, 0, WIDE], TAR, { skip: 'y' });
     for (const [a, b, c, d] of [[-LONG, LONG, -WIDE, -WIDE + .2], [-LONG, LONG, WIDE - .2, WIDE], [-LONG, -LONG + .2, -WIDE + .2, WIDE - .2], [LONG - .2, LONG, -WIDE + .2, WIDE - .2]] as const) { s.box([a, .03, c], [b, .56, d], TAR, { skip: 'yY' }); s.box([a - .05, .56, c - .05], [b + .05, .65, d + .05], COPING, { bevel: .02 }); }
@@ -29,7 +34,6 @@ function hut(s: Shape): void {
   s.box([-.72, .03, z], [.72, 2.24, z + .05], RUST); s.box([-.6, .05, z + .05], [.6, 2.12, z + .09], DOOR, { bevel: .01 }); s.box([.4, 1.02, z + .09], [.5, 1.1, z + .16], STEEL);
   s.box([1.35, 1.05, z], [2.55, 1.95, z + .04], RUST); s.box([1.42, 1.12, z + .04], [2.48, 1.88, z + .05], GLASS); for (let i = 0; i < 6; i++) s.tube([[1.5 + i * .18, 1.06, z + .09], [1.5 + i * .18, 1.94, z + .09]], .012, IRON, 5);
   turned(s, [0, 2.4, z + .32], [[.17, 0], [.18, .01], [.12, .07], [.04, .12], [0, .13]], IRON, 12); s.tube([[0, 2.5, z], [0, 2.54, z + .32]], .014, IRON, 5); turned(s, [0, 2.34, z + .32], [[0, 0], [.04, .03], [.03, .08], [0, .09]], plain([1, .74, .42], { glow: .7 }), 8);
-  s.lamp({ at: [0, 2.25, z + .4], colour: [1, .74, .44], power: 34, reach: 9, kind: 'lamp' });
   // two pipes up its side
   for (const e of [-2.2, -2.42]) s.tube([[e, .03, z + .08], [e, high, z + .08]], .035, RUST, 7);
 }

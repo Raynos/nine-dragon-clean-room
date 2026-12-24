@@ -52,6 +52,8 @@ export class CityGround {
     for (const c of this.cells.ids) if (all.some((b) => meets(c, b))) { this.far.again(c); if (this.drawing.has(c)) this.drawing.again(c, this.fresh(c)); }
     this.cleared.set(id, boxes); this.phys.refreshQueries();
   }
+  /** is what stood there out of the city just now (`clears`)? For a district that has drawn something of its own on it */
+  isOut(p: Vec): boolean { for (const all of this.clear.values()) for (const { min, max } of all) if (p.x >= min.x && p.x <= max.x && p.y >= min.y && p.y <= max.y && p.z >= min.z && p.z <= max.z) return true; return false; }
   /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
   private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, ways: Ways | null) {
     this.cleared = new Cleared(phys, (boxes) => cells.ids.filter((id) => boxes.some((b) => meets(id, b))));

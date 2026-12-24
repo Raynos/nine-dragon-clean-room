@@ -13,6 +13,8 @@ import type { Anchor, Vec } from '../../src/core/hook';
 import { type BoxCol, Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { RED_DOOR } from '../../src/districts/red-door/doorway';
+import { THEATRE } from '../../src/districts/red-door/m6';
+import { roofPiece } from '../../src/districts/station-road/roof';
 import { DuelBot } from '../../src/duel/bots';
 import { Faller } from '../../src/kit/bouts/house';
 import { Keeper, type Step } from '../../src/kit/bouts/stands';
@@ -32,7 +34,8 @@ import { AISLE_AT, CLEARED, FALL_AT, HEAP_AT, HEAP_MARKS, ROOF_AT, ROOF_MARKS, s
 import { finishes, parts, story } from '../../src/one/stories/city/one-more-cut';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { story as book } from '../../src/zone/book';
-import { inside, spread } from '../../src/zone/city/district';
+import { type Box, inside, spread } from '../../src/zone/city/district';
+import { cityIs } from '../../src/zone/city/now';
 import { undress } from '../../src/zone/city/undress';
 import { Beats } from '../../src/zone/stories/beats';
 import type { Tools } from '../../src/zone/stories/story';
@@ -59,6 +62,11 @@ const cleared = (b: Solid): boolean => { const s = spread(b); return CLEARED.som
 const turn = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0);
 /** does a box reach into that one, which stands upright in the doorway's metres? (what is turned against it, a pipe on its end too, is measured by the box round it) */
 const cuts = (door: Doorway, a: { x: number; y: number; z: number; hx: number; hy: number; hz: number }, b: Solid): boolean => { const p = door.from(b), q = turn.setFromAxisAngle(UP, -door.out).multiply(new THREE.Quaternion(b.rot?.x ?? 0, b.rot?.y ?? 0, b.rot?.z ?? 0, b.rot?.w ?? 1)), s = spread({ ...p, hx: b.hx, hy: b.hy, hz: b.hz, rot: { x: q.x, y: q.y, z: q.z, w: q.w } }); return Math.abs(p.x - a.x) < a.hx + s.hx - 0.05 && Math.abs(p.y - a.y) < a.hy + s.hy - 0.05 && Math.abs(p.z - a.z) < a.hz + s.hz - 0.05; };
+
+it('what Station Road draws on that roof goes with the city\'s own hut: while he is up there, and when it has fallen', () => {
+  const piece = roofPiece(), m = new THREE.Matrix4(), size = (out: readonly Box[]): number => { cityIs({ isOut: (p: Vec) => out.some((b) => inside({ ...p, hx: 0, hy: 0, hz: 0 }, b)) } as never, {} as never); piece.at(0, m); cityIs(null); return m.elements[0]!; };
+  expect(size([])).toBe(1); expect(size(CLEARED)).toBe(0); expect(size(THEATRE)).toBe(0);
+});
 
 describe.skipIf(!existsSync(path))('in the city\'s own plan', () => {
   it('its roof is the theatre\'s, and only the stair house and the tank go from it', () => {
