@@ -7,8 +7,10 @@ const M = mission({ id: 'm15', hands: HANDS, begins: {
   'under to anchor': ['saw', 'under', UNDER], 'anchor to supper': ['saw', 'anchor', UNDER], 'supper to table': ['supper', 'supper', DOOR], 'table to chopsticks': ['chopsticks', 'table', DOOR], 'at the table again': ['chopsticks', 'chopsticks', DOOR], 'chopsticks to dining-room': ['chopsticks', 'chopsticks', DOOR],
   'beaten in the dining room': ['out', 'dining-room', DOOR], 'dining-room to kitchen': ['out', 'dining-room', DOOR], 'kitchen to ledge': ['out', 'kitchen', DOOR], 'ledge to count': ['out', 'ledge', DOOR], 'count to end': ['out', 'count', DOOR],
 } }), { plays } = M;
+/** (between its three stretches he goes over the city as he likes, 970 m and 400 m: the ways are walks of their own, and here he is put to the next one's beginning) */
+const there = (at, [name, secs, does]) => [name, secs + 20, async (w) => { const v = await w.is(); if (Math.hypot(v.x - at[0], v.y - at[1], v.z - at[2]) > 12) { w.say('   he is put where the next stretch begins'); await w.put(at, 0, 9000); } await does(w); }];
 export const save = 'night-market', url = M.page, brings = [HANDS];
 export default M.parts([
-  M.opens(), plays('square', 'path', 120), plays('path', 'sze', 120), M.beaten('beaten by Old Sze', 150), plays('sze', 'rope', 260), plays('rope', 'under', 120), plays('under', 'anchor', 120), plays('anchor', 'supper', 160),
-  plays('supper', 'table', 120), plays('table', 'chopsticks', 120), M.again('at the table again', 150), plays('chopsticks', 'dining-room', 120), M.beaten('beaten in the dining room', 150), plays('dining-room', 'kitchen', 300), plays('kitchen', 'ledge', 120), plays('ledge', 'count', 120), plays('count', 'end', 100), M.ends(),
+  M.opens(), plays('square', 'path', 120), there(PATH, plays('path', 'sze', 120)), M.beaten('beaten by Old Sze', 150), plays('sze', 'rope', 260), plays('rope', 'under', 120), plays('under', 'anchor', 120), plays('anchor', 'supper', 160),
+  there(DOOR, plays('supper', 'table', 120)), plays('table', 'chopsticks', 120), M.again('at the table again', 150), plays('chopsticks', 'dining-room', 120), M.beaten('beaten in the dining room', 150), plays('dining-room', 'kitchen', 300), plays('kitchen', 'ledge', 120), plays('ledge', 'count', 120), plays('count', 'end', 100), M.ends(),
 ]);
