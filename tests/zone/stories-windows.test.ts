@@ -4,6 +4,7 @@ import { expect, it } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import { Mmo } from '../../src/mmo/state';
 import { HE, story as book } from '../../src/one/stories/city/chius-book';
+import { story as doors } from '../../src/one/stories/city/four-front-doors';
 import { story as home } from '../../src/one/stories/west-market/the-windows-still-dark';
 import { Haul } from '../../src/zone/haul';
 import { type Base, Open } from '../../src/zone/open';
@@ -26,8 +27,9 @@ async function opens(done: readonly string[], step = 'book', past = ['rail', 'co
   return { zone, r, visit, hero, talks, tick, men, run: () => run!, step: () => quests.step(ID)?.id, falls: (...all: number[]) => { for (const i of all) visit.fell(FOES, i); } };
 }
 
-it('each step is told by one of the two files', () => {
-  for (const step of ['rail', 'columns', 'book', 'landing', 'round', null]) expect([home, book].filter((s) => s.tells!(step)), String(step)).toHaveLength(1);
+it('each step is told by one of the three files, and its end by the last', () => {
+  for (const step of ['rail', 'columns', 'book', 'landing', 'round', 'doors', 'own', 'window', null]) expect([home, book, doors].filter((s) => s.tells!(step, false)), String(step)).toHaveLength(1);
+  expect([home, book, doors].filter((s) => s.tells!(null, true))).toEqual([doors]);
 });
 it('before mission 9 nobody is on the terrace', async () => {
   const q = await opens(upTo(8)); q.tick(30); expect(q.men()).toHaveLength(0); expect(q.run().cast.has('mr-chiu')).toBe(false); expect(q.run().log).toBeNull(); q.zone.end();

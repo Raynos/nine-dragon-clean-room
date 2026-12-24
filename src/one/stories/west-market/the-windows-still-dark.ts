@@ -1,6 +1,6 @@
 // The Windows Still Dark, its first part. Whoever lives here pays by the meter, and some of them have the man who reads it bent back over the railing.
 // They have nothing in their hands and they aren't bad people: each lets go when he has had enough, and walks off. His book has fallen open. He writes
-// every number low. (After mission 9 men are sent for that book, on another stair: ../city/chius-book.ts. The windows come after the ending: until then the story rests.)
+// every number low. (After mission 9 men are sent for that book, on another stair: ../city/chius-book.ts. After the ending he stands here once more, and takes him along: ../city/four-front-doors.ts.)
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../../core/hook';
 import { way } from '../../../foes/field';
@@ -89,18 +89,19 @@ function rail(t: Tools): Act {
 }
 
 export const story: Story = {
-  quest: ID, giver: 'mr-chiu', tells: (step) => step !== 'book' && step !== 'landing', before,
+  quest: ID, giver: 'mr-chiu', tells: (step, over) => !over && (step === null || ['rail', 'columns', 'round'].includes(step)), before,
   roles: { 'mr-chiu': CHIU },
   places: { 'meter-stair': RAIL },
-  stands: { [`${ID}/columns`]: { at: at(-0.95, -0.35), facing: OUT + 0.2 } },
+  stands: { [`${ID}/columns`]: { at: at(-0.95, -0.35), facing: OUT + 0.2 }, [`${ID}/round`]: { at: at(-1.05, 0.15), facing: OUT } },
   follows: ['columns'], acts: { rail },
   async begin(t) {
     const { props, o } = t, it: Things = { shut: props.add(shut), open: props.add(open), men: [], band: null }; things.set(t, it);
     if (!o.visit.quests.past(ID, 'rail')) for (const role of MEN) { const b = new FoeBody({ kind: KIND, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); (o.game.light as { edge?: { on(x: THREE.Object3D): void } }).edge?.on(b.body.group); await props.makes(b.body.group); it.men.push(b); }
   },
   sets(t, step) {
-    const it = things.get(t)!, { cast, o, props } = t, { quests } = o.visit, waits = quests.open(t.quest), held = waits || step === 'rail', reads = step === 'columns', /* (until they are after his book: ../city/chius-book.ts) */ round = step === 'book' && !quests.ready(quests.step(ID)!); it.shut.visible = it.open.visible = false; cast.hide('mr-chiu');
-    if (!held && !reads && !round) return; const who = cast.put('mr-chiu', { ...(round ? at(0.3, -1.2) : reads ? at(0.1, 0) : HIS), facing: TO_STREET }); who.bears = held ? 'folded' : 'before';
+    const it = things.get(t)!, { cast, o, props } = t, { quests } = o.visit, waits = quests.open(t.quest), held = waits || step === 'rail', reads = step === 'columns', /* (until they are after his book: ../city/chius-book.ts) */ round = step === 'book' && !quests.ready(quests.step(ID)!), /* (the last part: nobody holds him, and he has the last register in his hand) */ asks = step === 'round' && quests.ready(quests.step(ID)!); it.shut.visible = it.open.visible = false; cast.hide('mr-chiu');
+    if (!held && !reads && !round && !asks) return; const who = cast.put('mr-chiu', { ...(round ? at(0.3, -1.2) : reads || asks ? at(0.1, 0) : HIS), facing: TO_STREET }); who.bears = held ? 'folded' : 'before';
+    if (asks) { const p = at(-0.2, 0); props.group.add(it.open); it.open.visible = true; it.open.position.set(p.x, p.y + 1.06, p.z); it.open.rotation.set(-0.95, OUT + PI, 0, 'YXZ'); return; }
     if (reads) { const p = at(-0.35, 0.3); props.group.add(it.open); it.open.visible = true; it.open.position.set(p.x, p.y - 0.045, p.z); it.open.rotation.set(-PI / 2, OUT + PI, 0, 'YXZ'); return; }
     // (against his chest while they have him, buttoned into his coat afterwards)
     if (held) { who.body.bones[who.body.rig.id.chest].add(it.shut); it.shut.visible = true; it.shut.position.set(0, -0.14, 0.125); it.shut.rotation.set(0, 0, 0.12); return; }

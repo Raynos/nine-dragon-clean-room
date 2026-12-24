@@ -34,7 +34,7 @@ export class Run implements Tools {
     this.off = o.visit.quests.onEvent((e) => { if (this.on && e.type === 'over' && e.quest === q && e.how === 'done' && !story.traces && this.told(this.step)) this.paid(); });
   }
   private get quests() { return this.o.visit.quests; }
-  /** this file has that step to tell (Story.tells) */ private told(step: string | null): boolean { return this.story.tells?.(step) ?? true; }
+  /** this file has that step to tell (Story.tells) */ private told(step: string | null): boolean { return this.story.tells?.(step, step === null && (this.quests.done(this.quest.id) || this.quests.late(this.quest.id))) ?? true; }
   /** it may be begun, or is running, or is over and has left something behind */
   get open(): boolean { return this.told(null) && this.quests.open(this.quest) && !this.story.apart?.some((id) => this.quests.on(id)); }
   /** somebody or something of it is there, or soon: until then nobody makes its people */

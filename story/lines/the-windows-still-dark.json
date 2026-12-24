@@ -8,13 +8,13 @@
     ] },
     { "id": "bulb", "from": "Three doors", "hears": "near", "lines": [
       { "note": "The player unscrews the meter from the wall, and gives it to her. She turns it over. She shuts it in a drawer, and holds the drawer shut, and tries the switch. The second is half way up. It has four people in it, and four empty sockets." },
-      { "id": "weeks", "who": "bulbs-father", "how": "moving", "text": "We sold them. We had a week's rice off those bulbs.", "tone": "plain, ashamed", "cue": "bulb-goes-in" },
+      { "id": "weeks", "who": "bulbs-father", "how": "moving", "text": "We sold them. We had a week's rice off those bulbs.", "tone": "plain, ashamed", "cue": "four-empty-sockets" },
       { "note": "Bring one. There's a stall on the corner. He lifts the girl up to screw it in." },
       { "id": "cross", "who": "bulbs-girl", "how": "moving", "text": "It's hot. Is it cross?", "tone": "a little frightened", "cue": "bulb-goes-in" }
     ] },
     { "id": "chair", "from": "Three doors", "hears": "near", "lines": [
       { "note": "The third. A man with a stick has put a chair under the lamp, in the middle of the room, by itself." },
-      { "id": "first", "who": "stick-man", "how": "moving", "text": "You first. Sit there. I'll watch.", "tone": "ordering", "cue": "sits-under-it" },
+      { "id": "first", "who": "stick-man", "how": "moving", "text": "You first. Sit there. I'll watch.", "tone": "ordering", "cue": "a-chair-under-it" },
       { "note": "Sit down. Five seconds, in the light, being looked at." },
       { "id": "is", "who": "stick-man", "how": "moving", "text": "Is that all it does?", "tone": "disappointed, and relieved", "cue": "sits-under-it" }
     ] },
