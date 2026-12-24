@@ -4,6 +4,7 @@
 import type { Beat, Cue, Game, Playing } from '../../../../pages/one/types';
 import type { Vec } from '../../../core/hook';
 import type { BoxCol } from '../../../core/physics';
+import { people as terrace } from '../../../districts/red-door/people';
 import { people } from '../../../districts/temple-street/people';
 import { AT } from '../../../districts/temple-street/where';
 import { comesTo } from '../../../zone/city/now';
@@ -59,11 +60,13 @@ const makes = (t: Tools, it: Here): Promise<void> => (it.made ??= furnishes(t, i
 function shows(t: Tools, it: Here, id: M8Beat | null): void {
   const { things, solid } = it, { phys } = t.o.fight, set = (k: keyof Here['solid'], on: boolean, make: () => BoxCol[]): void => { if (on === !!solid[k]) return; if (on) solid[k] = phys.addStatic(make()); else { phys.world.removeRigidBody(solid[k]!); solid[k] = null; } };
   const way = id === 'carry' || id === 'flowers', noon = id === 'sit', street_ = id === 'hats'; for (const o of things.way) o.visible = way; for (const o of things.noon) o.visible = noon; for (const o of things.doors) o.visible = street_; if (!street_) it.helmet.visible = false;
-  set('way', way, () => [...inCity(LEG, laneSolids()), ...inCity(WALL, stepSolids())]); set('shut', id === 'flowers', () => inCity(WALL, SHUT)); set('noon', noon, () => inCity(NOON, noonSolids())); for (const who of ON_THE_WAY) if (way || street_) street.gone.add(who); else street.gone.delete(who); for (const who of ON_THE_TERRACE) if (noon) street.gone.add(who); else street.gone.delete(who);
+  set('way', way, () => [...inCity(LEG, laneSolids()), ...inCity(WALL, stepSolids())]); set('shut', id === 'flowers', () => inCity(WALL, SHUT)); set('noon', noon, () => inCity(NOON, noonSolids())); for (const who of ON_THE_WAY) if (way || street_) street.gone.add(who); else street.gone.delete(who); if (noon) for (const who of onTheTerrace()) { street.gone.add(who); SENT.add(who); } else { for (const who of SENT) street.gone.delete(who); SENT.clear(); }
   if (!way) { Cast.in(it.wall.game).clear(); if (it.made) scatters(it.wall.game); } if (!noon) { Cast.in(it.noon.game).clear(); if (it.made) empties(it.noon.game); }
 }
 /** whoever of the two streets stands or walks where it is played */
-const ON_THE_WAY = planOf(people, 'temple-street').plan.residents.filter((r) => [...r.stops.map((p): Vec => p.spot), ...r.walks.flatMap(({ pts }) => Array.from({ length: pts.length / 4 }, (_, i): Vec => ({ x: pts[i * 4]!, y: pts[i * 4 + 1]!, z: pts[i * 4 + 2]! })))].some(inTheWay)).map((r) => r.id), ON_THE_TERRACE = ['calls-top', 'foreman', 'waits', 'waits-too', 'carries', 'brings', 'cook', 'eats', 'eats-too', 'painter-eats'].map((r) => `red-door/${r}`);
+const goes = (of: typeof people, id: string, where: (p: Vec) => boolean): string[] => planOf(of, id).plan.residents.filter((r) => [...r.stops.map((p): Vec => p.spot), ...r.walks.flatMap(({ pts }) => Array.from({ length: pts.length / 4 }, (_, i): Vec => ({ x: pts[i * 4]!, y: pts[i * 4 + 1]!, z: pts[i * 4 + 2]! })))].some(where)).map((r) => r.id);
+/** (who lives on the terrace now hangs on what has happened there: asked each time) */ const SENT = new Set<string>(), onTheTerrace = (): string[] => goes(terrace, 'red-door', (p) => { const q = NOON.from(p); return Math.abs(q.y) < 2.5 && Math.abs(q.x) < 5 && q.z > -6 && q.z < 5.6; });
+const ON_THE_WAY = goes(people, 'temple-street', inTheWay);
 
 const START = (it: Here): Readonly<Record<M8Beat, Beat>> => ({ carry: carry(it.city), flowers: wall, sit, hats, roofs: roof.roofs(ROOFS_AT, it.tops.nav), temple, shek: shek(it.city, YARD_AT, it.yard.nav), lamp });
 const parts = (t: Tools, it: Here, stretch: Stretch): BeatPart[] => ROWS.filter((b) => b.in === stretch).map(({ id, step: over, place }): BeatPart => ({ id, ...(over ? { step: over } : {}), ...(DARK.includes(id) ? { dark: true as const } : {}), async start(fresh) {
