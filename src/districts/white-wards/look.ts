@@ -1,7 +1,7 @@
 // The White Wards as the city calls them when he comes near (src/zone/city/district.ts). What is drawn and what is solid is in shapes.ts; here is what
 // breathes: the light of the tubes, the three signs, the bellows, and the click.
 import * as THREE from 'three/webgpu';
-import { Sounds } from '../../kit/sounds';
+import { PAGE } from '../../sound/page';
 import { EVERY, STREET } from '../../kit/breath';
 import type { Shape } from '../../look/parts/shape';
 import type { Asked, Looks } from '../../zone/city/district';
@@ -28,7 +28,7 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const cold = lit.find((q) => q.name === 'wards-cold')!;
   return {
     ...drawn, at: AT, look: { ...look, shapes }, things, zone,
-    draw(dt) { const clicks = breath.tick(Math.min(dt, EVERY / 2)); shine(dt); art?.breathes(breath.swell); art?.turns(dt); if (clicks && here) { Sounds.now?.play('xp_tick', { pos: { ...WARD }, volume: 0.55, pitch: 0.55 }); Sounds.now?.play('xp_tick', { pos: { ...HALL }, volume: 0.6, pitch: 0.36 }); } },
+    draw(dt) { const clicks = breath.tick(Math.min(dt, EVERY / 2)); shine(dt); art?.breathes(breath.swell); art?.turns(dt); if (clicks && here) { PAGE.audio?.play('xp_tick', { pos: { ...WARD }, volume: 0.55, pitch: 0.55 }); PAGE.audio?.play('xp_tick', { pos: { ...HALL }, volume: 0.6, pitch: 0.36 }); } },
     carries(hands) { for (const { i, by } of goes) hands.level(i, by ? by.now : cold.now * (0.8 + 0.2 * breath.swell)); },
     // (it is heard only while there is a game: not under a menu's picture of the city)
     begin() { here = true; return { stop() { here = false; } }; },

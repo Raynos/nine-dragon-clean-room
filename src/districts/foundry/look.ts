@@ -1,5 +1,5 @@
 // The Foundry as the city calls it when he comes near (src/zone/city/district.ts). What is drawn and what is solid is in shapes.ts, the pour's clock in beat.ts.
-import { Sounds } from '../../kit/sounds';
+import { PAGE } from '../../sound/page';
 import { lines, strongest } from '../../look/light/lines';
 import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
@@ -24,7 +24,7 @@ export async function load({ phone, done }: Asked): Promise<Looks> {
     burns(tint) { GLOWS.forEach((g, i) => { const h = heat(g.u), k = g.power * light(h), [r, y, b] = colour(h); tint(i, r * k, y * k, b * k); }); const f = 9 + 24 * light(heat(0)); /* (and the furnace's mouth, right after them) */ tint(GLOWS.length, f, f * .42, f * .13); },
     begin(game) {
       const burnt = scorches(game), gate = rolls(game); let on: Bed | null = null;
-      return { tick(dt) { burnt.tick?.(dt); gate.tick?.(dt); }, draw(dt) { if (!on) { const to = Sounds.now?.audio.into('ambience'); if (!to) return; on = bed(to.ctx, to.to); } on.tick(dt, game.cam.eye, game.cam.look.yaw); }, stop() { on?.stop(); on = null; gate.stop(); } };
+      return { tick(dt) { burnt.tick?.(dt); gate.tick?.(dt); }, draw(dt) { if (!on) { const to = PAGE.audio?.into('ambience'); if (!to) return; on = bed(to.ctx, to.to); } on.tick(dt, game.cam.eye, game.cam.look.yaw); }, stop() { on?.stop(); on = null; gate.stop(); } };
     },
     end: () => { melt.end(); fume.end(); after?.end(); },
   };

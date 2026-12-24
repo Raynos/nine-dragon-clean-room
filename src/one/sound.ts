@@ -10,6 +10,7 @@ import type { AudioEngine, SfxId } from '../audio/engine';
 import { SFX_IDS } from '../audio/engine';
 import { loopNames, openLoop, takes } from '../sound/book';
 import { CityMusic, type Street } from '../sound/city';
+import { PAGE } from '../sound/page';
 import { Sounds } from '../sound/play';
 import { onSettings } from '../ui/settings';
 
@@ -20,7 +21,7 @@ import { MadeAhead } from './made-ahead';
 
 type V = { x: number; y: number; z: number };
 export interface Ear { readonly eye: V; readonly look: { readonly yaw: number } }
-type Engine = Pick<AudioEngine, 'play' | 'into'> & Partial<Pick<AudioEngine, 'setVolumes'>>;
+type Engine = Pick<AudioEngine, 'play' | 'into'> & Partial<Pick<AudioEngine, 'setVolumes' | 'work'>>;
 /** what the sliders are parts of: the engine's own mix, which the beds are reckoned with. (The voices ask their slider themselves: talk/voice.ts) */
 const FULL = { master: 0.9, music: 0.55, sfx: 0.9, ambience: 0.6 } as const;
 
@@ -74,7 +75,7 @@ export class OneSound {
   /** computed while he is still on the first page: the drums take half a second */ private readonly ahead = new MadeAhead((Object.keys(MADE) as MadeId[]).filter((l) => !loopNames().includes(`one-${l}`)));
   private place: Mix = {}; private low = false; private next: number = TRAINS.first; private trains: Sounds | null = null;
   private city: CityMusic | null = null; private readonly bed = new CityBed();
-  constructor(private readonly engine: Engine) { onSettings((s) => engine.setVolumes?.({ master: FULL.master * s.master, music: FULL.music * s.music, sfx: FULL.sfx * s.sfx, ambience: FULL.ambience * s.ambience })); this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
+  constructor(private readonly engine: Engine) { PAGE.audio = engine; onSettings((s) => engine.setVolumes?.({ master: FULL.master * s.master, music: FULL.music * s.music, sfx: FULL.sfx * s.sfx, ambience: FULL.ambience * s.ambience })); this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
 
   beat(id: M1Beat): void { this.cut(); this.bed.out(); const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
   /** when a beat of any mission begins: what that beat sounds like, or else its place */

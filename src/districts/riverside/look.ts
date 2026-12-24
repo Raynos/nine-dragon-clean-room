@@ -1,6 +1,6 @@
 // Riverside's west quay as the city calls it when he comes near (src/zone/city/district.ts): the river that comes and goes, its bar and boats, and the quay's houses.
 // What stands still is in shapes.ts.
-import { Sounds } from '../../kit/sounds';
+import { PAGE } from '../../sound/page';
 import type { Lamp } from '../../look/parts/shape';
 import { lines } from '../../look/light/lines';
 import { streetThings } from '../../look/street/look';
@@ -38,7 +38,7 @@ export async function load({ phone }: Asked): Promise<Looks> {
   const draw = (dt: number): void => { t += dt; hour = (hour + dt / HOUR) % 24; const y = level(held ?? hour); river.set(y); at.draw(t, y); dial.set(held ?? hour); }; draw(0);
   return { ...drawn, look: { ...drawn.look, movers: at.strings, damp }, things: [...streetThings(PLAN, prints), ...put, ...far, river.mesh, at.group, dial.group], zone: { ...zone, spots: { ...card.spots } }, draw, end: () => river.end(),
     // (there is no sound before his first tap or key, so it is asked for when it is needed)
-    begin(game) { let horn: Siren | null = null; const heard = new Heard(), gone = brings(game.scene, { on: card.id, box: card.box, now: () => [man] }); return { draw() { const times = heard.next(warns(held ?? hour)); if (!times) return; const to = Sounds.now?.audio.into('ambience'); if (to) (horn ??= siren(to.ctx, to.to)).calls(times, game.hero.pos); }, stop() { gone(); horn?.stop(); horn = null; } }; },
+    begin(game) { let horn: Siren | null = null; const heard = new Heard(), gone = brings(game.scene, { on: card.id, box: card.box, now: () => [man] }); return { draw() { const times = heard.next(warns(held ?? hour)); if (!times) return; const to = PAGE.audio?.into('ambience'); if (to) (horn ??= siren(to.ctx, to.to)).calls(times, game.hero.pos); }, stop() { gone(); horn?.stop(); horn = null; } }; },
     // for whoever builds here: the river as it stands at an hour, or let go again
     shows(name, how) { if (name !== 'river') return false; held = how === 'high' ? 8 : how === 'low' ? 2 : how === 'warns' ? 5.9 : null; return true; } };
 }

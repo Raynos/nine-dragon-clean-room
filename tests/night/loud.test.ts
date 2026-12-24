@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { shapes } from '../../src/districts/night-market/shapes';
 import { LIES } from '../../src/kit/wreck-hall';
 import { heardAt } from '../../src/night/band';
+import { next, WHO } from '../../src/night/hawkers';
 import { ABOVE, COOKS, GALLERIES, HEARTHS, MORE, QUEUES, RING } from '../../src/night/loud';
 import { SPOTS } from '../../src/night/spots';
+import { takes } from '../../src/sound/book';
 
 /** where the market's own gangs are to stand: x, z, m */
 const FREE = [[24, 134, 6], [-22, 114, 5], [-42, 70, 6]] as const;
@@ -26,5 +28,9 @@ describe('the loud market', () => {
     for (const p of ABOVE) expect(solids.some((s) => Math.abs(p.x - s.x) < s.hx && Math.abs(p.z - s.z) < s.hz && Math.abs(s.high - p.y!) < 0.05), `${p.x}, ${p.z}`).toBe(true);
   });
   it('is heard two streets away, and not beyond', () => { expect(heardAt(5).left).toBe(1); expect(heardAt(60).left).toBeGreaterThan(0.1); expect(heardAt(60).to).toBeLessThan(heardAt(10).to); expect(heardAt(151).left).toBe(0); });
+  it('lets the hawkers take turns', () => {
+    const had: number[] = []; let last = -1; for (let i = 0; i < 40; i++) { const n = next({ x: 1, z: 122 }, last, (i * 0.37) % 1); expect(n).not.toBe(last); had.push(n); last = n; }
+    expect(new Set(had).size).toBeGreaterThan(3); expect(next({ x: 400, z: 400 }, 0, 0.5)).toBe(-1); for (const { voice } of WHO) expect(takes('effects', voice).length, voice).toBe(2);
+  });
   it('has nobody of the ring stand in anything', () => { for (const p of RING) expect(solids.find((s) => s.high > 0.2 && s.low < 1.8 && Math.abs(s.x - p.x) < s.hx + 0.2 && Math.abs(s.z - p.z) < s.hz + 0.2), `${p.x}, ${p.z}`).toBeUndefined(); });
 });

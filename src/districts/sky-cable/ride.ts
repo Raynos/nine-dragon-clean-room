@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
 import type { BoxCol, Physics } from '../../core/physics';
 import { Ride, drawn, toCar } from '../../core/rides';
-import { Sounds } from '../../kit/sounds';
+import { PAGE } from '../../sound/page';
 import type { Shape } from '../../look/parts/shape';
 import { barred, cabin, gate, lid } from './made';
 import { Riders } from './riders';
@@ -61,7 +61,7 @@ export function lift(ropes?: { clears(yes: boolean): void }): { movers: { shape:
         },
         draw(dt) {
           // (from over the eaves the city is what he looks at, and not the roof)
-          const up = own.aboard === null ? 0 : toCar(own.cars[0]!.pose, cam.eye).y; bare = up > high - (bare ? .3 : .1); ropes?.clears(bare); there.draw(dt); riders.draw(dt); if (!air) { const to = Sounds.now?.audio.into('ambience'); if (to) air = bed(to.ctx, to.to); } const p = at(); air?.tick(Math.hypot(hero.pos.x - p.x, hero.pos.y - p.y, hero.pos.z - p.z), own.v, own.aboard !== null);
+          const up = own.aboard === null ? 0 : toCar(own.cars[0]!.pose, cam.eye).y; bare = up > high - (bare ? .3 : .1); ropes?.clears(bare); there.draw(dt); riders.draw(dt); if (!air) { const to = PAGE.audio?.into('ambience'); if (to) air = bed(to.ctx, to.to); } const p = at(); air?.tick(Math.hypot(hero.pos.x - p.x, hero.pos.y - p.y, hero.pos.z - p.z), own.v, own.aboard !== null);
         },
         stop() {
           lens(false); riders.stop(); there.stop(); air?.stop(); game.rides.rides.splice(game.rides.rides.indexOf(own), 1);

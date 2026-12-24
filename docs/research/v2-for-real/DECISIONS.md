@@ -442,6 +442,10 @@ whole run comes after it is open. This replaces "one clean whole run first".
   nothing before his yard shows it, and nobody beats him without it. Until it is done once, his throws
   for the blade come slowly, the strap stays round the sword for four seconds, blocked or not, and the
   screen names the button. After that he throws as before.
+- **The Night Market is loud (24 December, decided for the owner by their stand-in):** 25 more stalls and
+  five kitchens, seven galleries, a silk dragon, neon up to the ceiling, a band one hears from afar, and one
+  in four of the crowd in the lamps' colours. Six hawkers with invented voices call out, one at a time, and
+  keep quiet while somebody speaks to him and in a fight. Nobody has judged the band or the calls by ear yet.
 
 ## What the stand-in decided in the night (24 December, 03:12 to 04:22)
 

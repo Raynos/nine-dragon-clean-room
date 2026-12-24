@@ -3,7 +3,7 @@
 import type * as THREE from 'three/webgpu';
 import { Curtain } from '../../kit/curtain';
 import { CurtainView } from '../../kit/curtain-view';
-import { Sounds } from '../../kit/sounds';
+import { PAGE } from '../../sound/page';
 import { openGarden } from '../../look/catalogue/garden';
 import { Green } from '../../look/green/green';
 import { streetThings } from '../../look/street/look';
@@ -26,7 +26,7 @@ export const load = async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): 
   return { ...drawn, things: [...streetThings(PLAN, prints), garden.mesh(g), ...(typeof document === 'undefined' ? [] : [lawn()])], zone,
     begin(game) {
       const falls = RINGS.map((k) => { const d = at(WATER, R[k + 1]!, FLOOR[k + 1]!), a = on(d, -RILL, .3), b = on(d, RILL, .3); return new CurtainView(game.scene, new Curtain({ a: { x: a[0], z: a[2] }, b: { x: b[0], z: b[2] }, top: FLOOR[k]! + .05, foot: FLOOR[k + 1]! + .06 }), game.hero); }); let on2: Bed | null = null;
-      return { draw(dt) { for (const f of falls) f.draw(dt, null); if (!on2) { const to = Sounds.now?.audio.into('ambience'); if (!to) return; on2 = bed(to.ctx, to.to); } on2.tick(game.hero.pos, game.cam.eye, game.cam.look.yaw); }, stop() { for (const f of falls) f.end(); on2?.stop(); on2 = null; } };
+      return { draw(dt) { for (const f of falls) f.draw(dt, null); if (!on2) { const to = PAGE.audio?.into('ambience'); if (!to) return; on2 = bed(to.ctx, to.to); } on2.tick(game.hero.pos, game.cam.eye, game.cam.look.yaw); }, stop() { for (const f of falls) f.end(); on2?.stop(); on2 = null; } };
     },
   };
 };

@@ -7,7 +7,7 @@ import type { Vec } from '../../core/hook';
 import { clamp } from '../../core/rng';
 import type { Bend } from '../../crowd/poses';
 import type { Live } from '../../crowd/view';
-import { Sounds } from '../../kit/sounds';
+import { PAGE } from '../../sound/page';
 import { Shape, type Paint } from '../../look/parts/shape';
 import type { RGB } from '../../town/clothes';
 import type { Doll } from '../../town/jobs';
@@ -78,7 +78,7 @@ export class Funeral implements Extra {
     }
     const { a } = this.all[0]!; Object.assign(this.head.pos, a.pos); Object.assign(this.head.vel, a.vel); this.at.puts(b, up, this.all[1]!.a, this.all[2]!.a, this.all[3]!.a, dt);
   }
-  draw(): void { const { goes } = stage(this.t), h = this.game.hero.pos, b = this.all[3]!.a.pos, d = Math.hypot(h.x - b.x, (h.y - b.y) * 1.6, h.z - b.z), to = Sounds.now?.audio.into('ambience'); if (to) this.band.plays(to.ctx, to.to, goes && this.held <= 0, d); }
+  draw(): void { const { goes } = stage(this.t), h = this.game.hero.pos, b = this.all[3]!.a.pos, d = Math.hypot(h.x - b.x, (h.y - b.y) * 1.6, h.z - b.z), to = PAGE.audio?.into('ambience'); if (to) this.band.plays(to.ctx, to.to, goes && this.held <= 0, d); }
   stop(): void { this.frees(); this.gone(); this.band.stop(); }
 }
 

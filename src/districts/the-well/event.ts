@@ -16,7 +16,7 @@ import type { Foe } from '../../foes/foe';
 import { hairOf } from '../../hero/cuts';
 import type { Outfit } from '../../hero/garments';
 import type { RGB } from '../../look/things/make';
-import { Sounds } from '../../kit/sounds';
+import { PAGE } from '../../sound/page';
 import { headed, shot, type Standing } from '../../one/standing';
 import type { Been, BigEvent, How, Staged } from '../../zone/big';
 import { onPhone } from '../../zone/city/now';
@@ -80,7 +80,7 @@ export class OneTap implements Staged {
   private get m(): number { return Math.abs(this.hero.y - TAP.y) > 4 ? Infinity : flat(this.hero, TAP); }
   private get ears(): number { const { hero } = this; return Math.hypot(hero.x - TAP.x, hero.y - TAP.y, hero.z - TAP.z); }
   private show(name: string, yes: boolean): void { const g = this.things[name]; if (g) g.visible = yes; }
-  private get tins(): Tins | null { if (!this.sound) { const to = Sounds.now?.audio.into('ambience'); if (to) this.sound = tins(to.ctx, to.to); } return this.sound; }
+  private get tins(): Tins | null { if (!this.sound) { const to = PAGE.audio?.into('ambience'); if (to) this.sound = tins(to.ctx, to.to); } return this.sound; }
   private men(den: string): Foe[] { return this.o.fight.dens.of(den).filter((f) => f.alive); }
 
   can(): boolean { const { o } = this, d = Math.hypot(this.hero.x - TAP.x, this.hero.y - TAP.y, this.hero.z - TAP.z); return this.warm.done && !o.fight.fighting && this.phase === 'rest' && !this.guests && d > 12 && d < 110 && (d > TAP_RULES.appears || !o.fight.seesAt({ ...TAP, y: TAP.y + 1.2 })); }

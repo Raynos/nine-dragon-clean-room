@@ -14,7 +14,7 @@ export const EAST: readonly Home[] = [{ work: 'bowls', every: [3, 8] }, { once: 
 /** m: from here on a home is heard */ export const NEAR = 7;
 export interface Door { readonly home: Home; readonly at: { x: number; y: number; z: number } }
 export const doors = (): Door[] => [WEST, EAST].flatMap((row, k) => row.map((home, i): Door => { const [x, y, z] = lampAt(k === 0, i); return { home, at: { x: x + (k ? .9 : -.9), y: y - 1.2, z } }; }));
-export function homes(game: Pick<Game, 'sound' | 'hero'>, audio: () => AudioEngine | null | undefined, dice: () => number = Math.random): Extra {
+export function homes(game: Pick<Game, 'sound' | 'hero'>, audio: () => (Pick<AudioEngine, 'into'> & Partial<Pick<AudioEngine, 'work'>>) | null | undefined, dice: () => number = Math.random): Extra {
   const all = doors().map((d) => ({ ...d, t: dice() * 3, n: 0, next: 0 })); let box: { ctx: AudioContext; out: GainNode; to: BiquadFilterNode } | null = null;
   const note = (hz: number, wave: OscillatorType, at: number, lasts: number, loud: number): void => { const { ctx, to } = box!, o = ctx.createOscillator(), g = ctx.createGain(); o.type = wave; o.frequency.value = hz; g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(loud, at + .02); g.gain.exponentialRampToValueAtTime(.0008, at + lasts); o.connect(g).connect(to); o.start(at); o.stop(at + lasts + .02); };
   return {
@@ -22,7 +22,7 @@ export function homes(game: Pick<Game, 'sound' | 'hero'>, audio: () => AudioEngi
       const p = game.hero.pos, radio = all.reduce<(typeof all)[number] | null>((a, d) => ('radio' in d.home && far(d.at, p) < NEAR && (!a || far(d.at, p) < far(a.at, p)) ? d : a), null);
       for (const d of all) {
         const { home } = d; if ('radio' in home || far(d.at, p) > NEAR || (d.t -= dt) > 0) continue; d.t = home.every[0] + dice() * (home.every[1] - home.every[0]);
-        if ('work' in home) audio()?.work(home.work, d.at, .5, home.pitch); else game.sound(home.once, d.at);
+        if ('work' in home) audio()?.work?.(home.work, d.at, .5, home.pitch); else game.sound(home.once, d.at);
       }
       // the radio behind a wall: only its low notes come through. One at a time, the nearer
       const bus = radio && !box ? audio()?.into('ambience') : null; if (bus) { const { ctx, to: end } = bus, out = ctx.createGain(), to = ctx.createBiquadFilter(); to.type = 'lowpass'; to.frequency.value = 620; out.gain.value = 0; to.connect(out).connect(end); box = { ctx, out, to }; }
