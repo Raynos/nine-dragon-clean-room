@@ -13,6 +13,10 @@ it('but for what takes him on, and at the goal for whatever it is', () => {
   for (const word of ['Open', 'Go to Roof homes', 'Go up', 'Ride up', 'Climb', 'Call the lift', 'Step aboard']) expect(presses(at(cart, word)), word).toBe(word);
   expect(presses(at(cart, 'Eat', corner, corner))).toBe('Eat'); expect(presses(at(cart, 'Go in', corner, corner))).toBe('Go in'); expect(presses({ ...at(cart, ''), use: null, prompt: { press: 'jump', text: 'Jump', hold: 0 } })).toBe('Jump');
 });
+it('nor at the goal for a telescope or a tailor, unless the step asks for them', () => {
+  for (const word of ['Look out', 'Clothes']) { const s = at(cart, word, corner, corner) as { goal: object }; expect(presses(s), word).toBeNull(); expect(presses({ ...s, goal: { ...s.goal, says: 'Be on the ridge by nine. Shing said no' } }), word).toBeNull(); }
+  const s = at(cart, 'Clothes', corner, corner) as { goal: object }; expect(presses({ ...s, goal: { ...s.goal, says: 'Put on the grey coat' } })).toBe('Clothes');
+});
 it('not for a word on another floor, nor far from the arrow', () => { expect(presses(at({ ...cart, y: 256 }, 'Open'))).toBeNull(); expect(presses(at({ ...cart, x: 60 }, 'Open'))).toBeNull(); expect(presses({ ...cart, use: 'Open', prompt: null, goal: null })).toBeNull(); });
 it('whoever ends a step for a word ends it only where he would press it', () => { for (const word of ['Eat', 'Open']) for (let d = 0; d < 5; d += 0.1) { const s = at({ ...corner, x: corner.x + d }, word); if (presses(s, REACH - 0.7)) expect(presses(s)).toBe(word); } });
 /** the head of the player's loop, with a clock of its own; `body` says how many ms each round waited */

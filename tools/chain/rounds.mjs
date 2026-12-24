@@ -3,11 +3,13 @@
 
 /** m from the arrow's point, where he presses what is offered */ export const REACH = 3.2;
 /** what takes him on; all else (a room's "Go in", where he stood for good in the tailor's shop; food, seats, shops, side jobs, travel stops) he leaves alone on his way and presses only where the arrow ends */ const ON = /^(Go(?! in\b)|Get|Ride|Step|Climb|Jump|Call|Take the lift|Open|Let|Cross|Swing|Slide)\b/;
+/** what is always offered at its place, a telescope and a tailor's rail: no mission asks for either in these words, so he takes them only where the step itself says so. (Two metres from Zhen on the deck he looked out over the city for ever, and under the iron he opened the tailor's window at every try. Mission 16, 24 December 2026) */ const STANDS = { 'Look out': /\blook out\b/i, Clothes: /\b(clothes|coat|wear)\b/i };
 const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 /** The word he presses where he is now, or null. The step he takes ends for the same word and for no other: both ask here. `near`: so near the arrow's point */
 export function presses(s, near = REACH) {
   const { goal, use, prompt } = s, word = use ?? prompt?.text ?? ''; if (!goal || !(use || prompt?.hold || prompt?.press)) return null;
   if (Math.min(flat(s, goal.to), flat(s, goal.at)) >= near || Math.min(Math.abs(s.y - goal.to.y), Math.abs(s.y - goal.at.y)) >= 3) return null;
+  if (STANDS[word] && !STANDS[word].test(goal.says ?? '')) return null;
   return flat(s, goal.at) < REACH || ON.test(word) ? word : null;
 }
 /** so many rounds one after the other in which he waited for nothing: then he goes round in a circle */ export const MOST = 50;
