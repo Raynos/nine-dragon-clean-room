@@ -14,6 +14,12 @@ const where: Where = () => { const { visit } = (window as unknown as { one: City
 const keeps = (n: Now): void => {
   const h = n.g.hero.pos, m = n.hand.move, mid = Math.abs(h.x - X) < APART / 2 ? X : X + APART; if (h.y < FLOOR + 2.5) return; const s = Math.sin(n.look.yaw), c = Math.cos(n.look.yaw), x = m.x * c - m.y * s, z = -m.x * s - m.y * c; if (Math.abs(h.x - mid) < 0.7 || x * (h.x - mid) <= 0) return; m.x = -s * z; m.y = -c * z;
 };
+/** He is new: a move is his only once the screen has named it. What it never names he does after 20 s all the same, and the walk's log has it */
+const told = new Set<string>(), asked = new Map<string, number>();
+const taught = (n: Now, word: string): boolean => {
+  if (told.has(word)) return true; const box = document.querySelector<HTMLElement>('.hint-box'), says = box && !box.hidden ? box.textContent ?? '' : '', from = asked.get(word) ?? n.t; asked.set(word, from);
+  if (!says.includes(word) && n.t - from < 20) return false; told.add(word); console.info(says.includes(word) ? `him: the screen teaches him "${says}" after ${(n.t - from).toFixed(0)} s` : `him: NOTHING ON THE SCREEN taught him "${word}" for 20 s, and he does it all the same`); return true;
+};
 export const hands1: Plays = {
   begins() {},
   acts(n) {
@@ -29,11 +35,11 @@ export const hands1: Plays = {
     if (id === 'hatch') {
       // (under it, a jump, another in the air, the edge, and up)
       if (!to || h.y > to.y + 0.6) return; if (hero.st === 'hang') { hand.move.y = 1; tap('jump', 0.5); return; }
-      if (hero.grounded) { aired.set(n, 0); if (sees({ ...to, z: to.z + 0.15 }) > 0.2) hand.move.y = 1; else tap('jump', 0.7); return; }
+      if (hero.grounded) { aired.set(n, 0); if (sees({ ...to, z: to.z + 0.15 }) > 0.2) hand.move.y = 1; else if (taught(n, 'Jump')) tap('jump', 0.7); return; }
       const t = (aired.get(n) ?? 0) + DT; aired.set(n, t); if (t > 0.28 && t < 0.32) hand.tap('jump'); /* (there is nothing to hold in the middle of it: up, and then to its edge) */ sees({ ...to, z: to.z + 3 }); if (t > 0.45) hand.move.y = 1; return;
     }
     if (p.use?.()) { tap('interact', 0.8); return; }
-    if (id === 'gap') { if (!to) return; const d = sees(to); if (Math.abs(h.x - to.x) > 5) { look.pitch = 0.06; /* (put back after a loss he is 0.1 m too far for his hook: a step to the edge) */ if (hero.grounded && !hero.hook && Math.abs(h.x - X) < 1.6) hand.move.y = 1; else if (hero.grounded) tap('grapple', 1.2); } else if (d > 1) hand.move.y = 1; return; }
+    if (id === 'gap') { if (!to) return; const d = sees(to); if (Math.abs(h.x - to.x) > 5) { look.pitch = 0.06; /* (put back after a loss he is 0.1 m too far for his hook: a step to the edge) */ if (hero.grounded && !hero.hook && Math.abs(h.x - X) < 1.6) hand.move.y = 1; else if (hero.grounded && taught(n, 'Hook')) tap('grapple', 1.2); } else if (d > 1) hand.move.y = 1; return; }
     // (back: the lamp of his own car is where the lens turns by itself)
     if (id === 'over') { look.yaw = Math.PI / 2; look.pitch = 0.06; if (hero.grounded) tap('grapple', 0.9); }
   },

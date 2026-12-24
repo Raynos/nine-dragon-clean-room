@@ -37,6 +37,10 @@ function sits(n: Now): () => void {
     /* (seated he pushes the stick, and gets up as soon as he may) */ if (n.p.hands === 'none') { if (n.t - sat > 8) n.hand.move.y = 1; return; } if (goes(n, NOON.to(round[i]![0], 0, round[i]![1]), 0.2) < 0.45 && i < round.length - 1) i++;
   };
 }
+/** He steps back from Shek, and with a wall behind him he did so for 75 s: whoever has stood still for 3 s goes out to the middle of the yard for 2 */
+function outOfCorners(n: Now, middle: { x: number; z: number }, does: () => void): () => void { let at = { ...n.g.hero.pos }, since = n.t, out = -9; return () => { n.hand.now += DT; const h = n.g.hero.pos; if (flat(h, at) > 0.4) { at = { ...h }; since = n.t; } else if (n.t - since > 3) { out = n.t + 2; since = n.t; } if (n.t < out && flat(h, middle) > 1) { n.hand.move.x = n.hand.move.y = 0; goes(n, middle); } else does(); }; }
+/** Who is near him is fought; else he goes where the goal says, and through the door there: up to the marksman no blow reaches */
+function streets(n: Now): () => void { const blow = fights(n, 'm8 hats'); return () => { const h = n.g.hero.pos, near = n.g.fight.foes.some((f) => f.alive && f.awake && !f.gone && !f.yielded && flat(f.pos, h) < 9 && Math.abs(f.pos.y - h.y) < 2.5); if (near) blow(); else plain(n); }; }
 /** Over the roofs: up to each edge and off it, on the second down to the wall and along it. A guard who stands on the same roof is fought first */
 function leaps(n: Now): () => void {
   const blow = fights(n, 'm8 roofs'), his = n.hand; let off = 0, ran = 0, since = 9; return () => {
@@ -51,7 +55,7 @@ export const hands8: Plays = {
   begins(n) {
     /* (why he begins again: the walk's log has it) */ if (n.tries && n.tries < 12) { const { pos, dead, st } = n.g.hero as unknown as { pos: Vec; dead: boolean; st: string }, f = n.g.fight.fighter; console.info(`him: ${n.id} again, ${n.tries}: ${[pos.x, pos.y, pos.z].map((v) => v.toFixed(1)).join(' ')} ${st}, hp ${Math.round(f.hp)}${f.down ? ', down' : ''}${dead ? ', dead' : ''}, ${(n.p as { roams?: unknown }).roams ? 'in the open' : 'in the beat'}, hands ${n.p.hands}`); }
     const { id } = n, w = (n.p as unknown as { fight?: ShekFight }).fight;
-    n.think = id === 'carry' ? carries(n) : id === 'flowers' ? mourns(n) : id === 'sit' ? sits(n) : id === 'hats' ? fights(n, 'm8 hats') : id === 'roofs' ? leaps(n) : id === 'shek' && w ? ((does) => () => { n.hand.now += DT; does(); })(player({ rng: new Rng(30 + n.tries), w, hand: n.hand, hero: n.g.hero, look: n.look, fight: n.g.fight, get t() { return n.t; } }, WHO.knows)) : null;
+    n.think = id === 'carry' ? carries(n) : id === 'flowers' ? mourns(n) : id === 'sit' ? sits(n) : id === 'hats' ? streets(n) : id === 'roofs' ? leaps(n) : id === 'shek' && w ? outOfCorners(n, w.o.at, player({ rng: new Rng(30 + n.tries), w, hand: n.hand, hero: n.g.hero, look: n.look, fight: n.g.fight, get t() { return n.t; } }, WHO.knows)) : null;
   },
   acts(n) { if (n.think && (n.p.hands !== 'none' || n.id === 'sit')) n.think(); else plain(n); },
 };
