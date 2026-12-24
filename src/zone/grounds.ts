@@ -62,7 +62,7 @@ export interface Ground {
   /** where the next mission begins, if it names no door of its own */ missions?: Vec;
   /** the places in it that missions and travel call by name: where he stands, and how he faces */ spots?: Readonly<Record<string, { at: Vec; facing: number }>>;
   /** counters where nobody of the place stands: the shops bring a keeper of their own to `<id>-keeper` (src/zone/shops/stand.ts) */ keepers?: readonly string[];
-  /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them (while the story doesn't lead that high: reach.ts) */ fixed?: true;
+  /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them (while the story doesn't lead that high: reach.ts). A part does as its district says on the map (tests/zone/titles.test.ts) */ fixed?: true;
   /** A dungeon: each gang keeps to its own part and hears nothing of the next one's fight, and whoever is beaten stays away until he comes another time */ closed?: true;
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[]; /** where work hangs out: after the first contract, which comes by itself, he chooses the next one here. Left out: they all come by themselves */ board?: Vec;
   /** Middles of more quiet ground: within ten metres nobody waits for him, and nobody follows him in. Its stops and counters are quiet by themselves (`quietOf`) */ quiet?: readonly Vec[]; /** where its smith buys and sells */ smith?: Vec;

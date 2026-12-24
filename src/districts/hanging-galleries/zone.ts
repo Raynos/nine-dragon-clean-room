@@ -11,7 +11,7 @@ const men = (k: number) => (id: string, n: number, x: number, z: number, turn = 
 /** the planks from the middle of one slice to that of another, as a box */
 const between = (k: number, a: number, b: number) => { const p = [a, (a + b) / 2, b].flatMap((n) => [.3, 4.9].map((z) => on(deck(k, n), 0, z))), xs = p.map((q) => q[0]), zs = p.map((q) => q[2]), y = p[0]![1]; return { min: { x: Math.min(...xs), y: y - .8, z: Math.min(...zs) }, max: { x: Math.max(...xs), y: y + 2.8, z: Math.max(...zs) } }; };
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [17, 19], fixed: true, rares: [], spots: card.spots, people, keepers: ['noodles', 'tea', 'smith'], quiet: [card.spots.stop!.at, card.spots.noodles!.at],
+  id: card.id, name: card.name, levels: [17, 19], rares: [], spots: card.spots, people, keepers: ['noodles', 'tea', 'smith'], quiet: [card.spots.stop!.at, card.spots.noodles!.at],
   finds: {
     views: [{ id: 'city', name: 'From the fourth storey', on: card.spots.city!, from: card.spots.city!.facing - 1, to: card.spots.city!.facing + 1, shows: 110, down: .2 }, { id: 'nest', name: 'Over the crane', on: card.spots.gorge!, from: card.spots.gorge!.facing - 1, to: card.spots.gorge!.facing + 1, shows: 110, down: .3 }],
     hidden: [{ id: 'cupboard', look: 'suitcase', on: card.spots['find 1']!, holds: { pockets: 6 } }, { id: 'nest', look: 'cash-box', on: card.spots['find 2']!, holds: { base: 'steel-shoulder-plate', grade: 3 } }, { id: 'last', look: 'satchel', on: card.spots['find 3']!, holds: { pockets: 5 } }, { id: 'cloth', look: 'bundle', on: card.spots['find 4']!, holds: { pockets: 4 } }],
