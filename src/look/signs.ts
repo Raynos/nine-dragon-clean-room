@@ -182,6 +182,18 @@ export async function signLetters(
   });
 }
 
+const FACES = [{ name: 'Nine Dragon Song', weight: '900', file: () => new URL('./letters/song.woff2', import.meta.url) }, { name: 'Nine Dragon Kai', weight: '700', file: () => new URL('./letters/kai.woff2', import.meta.url) }];
+/** A face of the style sheet that broke off on its way is never fetched again by the browser, and all signs stayed in some other hand. So it comes by `fetch`, which asks up to four times (pages/one/index.html) */
+export function faceAgain(font: string): Promise<void> {
+  const is = FACES.find((f) => font.includes(f.name)); if (!is) return Promise.resolve();
+  let p = again.get(is.name); if (!p) { again.set(is.name, (p = fetches(is))); p.catch(() => { again.delete(is.name); }); } return p;
+}
+/** (once for all the sheets that wait for it) */ const again = new Map<string, Promise<void>>();
+async function fetches(is: typeof FACES[number]): Promise<void> {
+  const answer = await fetch(is.file()); if (!answer.ok) throw new Error(`${is.name}: ${answer.status}`);
+  document.fonts.add(await new FontFace(is.name, await answer.arrayBuffer(), { weight: is.weight }).load());
+}
+
 export class SignAtlas {
   readonly canvas: HTMLCanvasElement;
   readonly texture: THREE.CanvasTexture;
@@ -218,7 +230,7 @@ export class SignAtlas {
     const t0 = performance.now();
     // (here and not at the top: whoever only wants the list, such as a worker, has no page to put the letters on)
     await import('./letters/signs.css');
-    await signLetters(specs, (font, text) => document.fonts.load(font, text), () => this.paint(specs));
+    await signLetters(specs, (font, text) => document.fonts.load(font, text).catch(() => faceAgain(font)), () => this.paint(specs));
     this.loadMs = performance.now() - t0;
   }
 

@@ -4,6 +4,7 @@ import type { AudioEngine } from '../audio/engine';
 import type { Want } from './deck';
 import { Ear } from './ear';
 import { made, type render } from './made';
+import { SureWorker } from '../core/sure-worker';
 import { Music } from './music';
 import { FIGHT, PIECES } from './score';
 import { streetTune } from './tunes';
@@ -49,7 +50,7 @@ export class CityEar {
 type Layer = ReturnType<typeof render>;
 /** every layer of the list, asked for at once. Without a worker there is no music: computed here, it would stop the picture */
 function ahead(): (name: string, layer: string) => Promise<Layer> {
-  const waiting = new Map<string, { done(x: Layer): void; fails(e: unknown): void }>(), coming = new Map<string, Promise<Layer>>(), w = new Worker(new URL('./made-worker.ts', import.meta.url), { type: 'module' });
+  const waiting = new Map<string, { done(x: Layer): void; fails(e: unknown): void }>(), coming = new Map<string, Promise<Layer>>(), w = new SureWorker(() => new Worker(new URL('./made-worker.ts', import.meta.url), { type: 'module' }));
   w.onmessage = ({ data: { id, x } }: MessageEvent<{ id: string; x: Layer }>) => { waiting.get(id)?.done(x); waiting.delete(id); if (!waiting.size) w.terminate(); };
   w.onerror = (e) => { w.terminate(); for (const x of waiting.values()) x.fails(new Error(e.message)); waiting.clear(); };
   for (const p of PIECES) if (p.startsWith('made:')) for (const layer of made(p.slice(5)).layers) {

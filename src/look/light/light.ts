@@ -39,15 +39,16 @@ class CityLightNode extends (THREE as N).AnalyticLightNode {
     if (parts.near) near.each(p, (way, colour) => builder.lightsNode.setupDirectLight(builder, this, { lightDirection: way.transformDirection(cameraView()), lightColor: colour }));
   }
 }
+import { SureWorker } from '../../core/sure-worker';
 import { cameraViewMatrix } from '../tsl';
 const cameraView = (): N => cameraViewMatrix;
 
 export interface LightOpts { phone?: boolean; /** the height of the wide grid's middle, m: 0 without it */ middle?: number; most?: number; parts?: Partial<Record<'grid' | 'near', boolean>> }
 
 export class CityLight extends THREE.Light {
-  readonly grids: Grids; readonly near: Near; private readonly worker: Worker;
+  readonly grids: Grids; readonly near: Near; private readonly worker: SureWorker;
   /** a second worker for what cannot wait two seconds behind a bake: what a new lamp sees, and where the rain lands */
-  private readonly quick: Worker;
+  private readonly quick: SureWorker;
   /** the sky's light on a face turned up, and what comes from below; the grids' and the soft mirror's gain */
   readonly sky = common(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = common(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = common(0.4); /** the same for light that walls throw back, from one side and from all round: more by day (hours.ts) */ readonly thrown = common(0.4); readonly round = common(new THREE.Color(0, 0, 0)); readonly shine = common(0.4);
   /** the open sky's part on every face: times this, and at least so much of it, so that no wall sinks to black */
@@ -94,8 +95,8 @@ export class CityLight extends THREE.Light {
     this.parts = { grid: true, near: true, ...o.parts };
     const size = o.phone ? PHONE : { fine: FINE, coarse: COARSE }, list = pack(lamps); this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.grids = new Grids(renderer, size.fine, size.coarse);
     this.mid = Math.round((o.middle ?? 0) / size.coarse.cell); this.near = new Near(list, (l) => this.send({ do: 'round', lamps: l, at: l.flatMap((n) => this.near.at(n)) }), o.most ?? (o.phone ? 12 : NEAREST));
-    this.worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
-    this.quick = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+    this.worker = new SureWorker(() => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }));
+    this.quick = new SureWorker(() => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }));
     this.worker.onmessage = this.quick.onmessage = ({ data }) => {
       // (worked out for the lamps before these: it would leave some of them without a number, and what they light black)
       // (but the grids go by the place and not by a lamp's number: those worked out for the list before are far better than none)

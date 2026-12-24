@@ -25,13 +25,18 @@ export function whole(g: THREE.BufferGeometry): THREE.BufferGeometry {
   g.setAttribute('aFar', new THREE.BufferAttribute(far, 4, true)); return g;
 }
 
+/** its script did not come: the browser drops whatever is under way when the network changes, and then says nothing of why (seen on the live address, 23 December 2026). ms before each new try */
+class NotHere extends Error {} const TRIES = [300, 1500] as const;
 let worker: Worker | null = null, last = 0; const waits = new Map<number, { yes(m: NonNullable<Answer['made']>): void; no(e: Error): void }>();
 const breaks = (e: Error): void => { for (const w of waits.values()) w.no(e); waits.clear(); worker?.terminate(); worker = null; }, idle = new Idle(() => { if (!waits.size) { worker?.terminate(); worker = null; } });
 /** The same thing in order. The worker gets copies: what is drawn meanwhile stays as it is. Ask for one after the other, or all the copies are there at once */
 export async function ordered(g: THREE.BufferGeometry, many?: Many): Promise<Ordered> {
+  for (const ms of TRIES) { try { return await asks(g, many); } catch (e) { if (!(e instanceof NotHere)) throw e; } await new Promise((r) => { setTimeout(r, ms); }); } return asks(g, many);
+}
+async function asks(g: THREE.BufferGeometry, many?: Many): Promise<Ordered> {
   idle.works();
   if (!worker) { worker = new Worker(new URL('./cells-worker.ts', import.meta.url), { type: 'module' });
-    worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = waits.get(data.id); waits.delete(data.id); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); if (!waits.size) idle.rests(); }; worker.onerror = (e) => { breaks(new Error(e.message || 'the worker that puts things in order broke')); }; }
+    worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = waits.get(data.id); waits.delete(data.id); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); if (!waits.size) idle.rests(); }; worker.onerror = (e) => { breaks(e.message ? new Error(e.message) : new NotHere('the worker that puts things in order did not come')); }; }
   const { attrs, index } = plain(g), id = ++last, order: Order = { id, many, index: index.slice(), attrs: attrs.filter((a) => a.name !== 'aFar').map((a) => ({ ...a, array: a.array.slice() as THREE.TypedArray })) };
   const { levels, low, high, ...made } = await new Promise<NonNullable<Answer['made']>>((yes, no) => { waits.set(id, { yes, no }); worker!.postMessage(order, [order.index.buffer, ...order.attrs.map((a) => a.array.buffer)] as ArrayBuffer[]); });
   const geometry = drawn(made); geometry.boundingBox = new THREE.Box3(new THREE.Vector3(...low as [number, number, number]), new THREE.Vector3(...high as [number, number, number])); geometry.boundingSphere = geometry.boundingBox.getBoundingSphere(new THREE.Sphere()); return { geometry, levels };

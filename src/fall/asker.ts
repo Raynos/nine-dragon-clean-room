@@ -2,6 +2,7 @@
 // ground, is known at once (Ties, a millisecond) and falls in the same picture. What gives way after that, under the load the rest
 // has to take over, is a long sum: it runs in a thread of its own (worker.ts) and comes round by round, half a second or so apart,
 // as a building does it that creaks before it goes.
+import { SureWorker } from '../core/sure-worker';
 import type { Graph } from './graph';
 import { Judge } from './judge';
 import { BEAT, Standing, type Fell, type Measured, type Past } from './measured';
@@ -69,7 +70,7 @@ export class Asker {
   private readonly ties = new Map<string, { ties: Ties | null; gone: Uint8Array }>();
   constructor(private readonly post: (q: Ask) => void) {}
   /** a worker that answers, and an asker for it */
-  static thread(): { asker: Asker; end: () => void } { const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), asker = new Asker((q) => w.postMessage(q)); w.onmessage = (e: MessageEvent<Answer>) => asker.hear(e.data); return { asker, end: () => w.terminate() }; }
+  static thread(): { asker: Asker; end: () => void } { const w = new SureWorker(() => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })), asker = new Asker((q) => w.postMessage(q)); w.onmessage = (e: MessageEvent<Answer>) => asker.hear(e.data); return { asker, end: () => w.terminate() }; }
   open(of: string, what: Building, gone: number[] = []): void { this.ties.set(of, 'measured' in what ? { ties: new Ties(what.measured), gone: new Uint8Array(what.measured.nb) } : { ties: null, gone: new Uint8Array(what.graph.pieces.length) }); if (gone.length) { const b = this.ties.get(of)!; for (const i of gone) b.gone[i] = 1; b.ties?.lose(gone); } this.post({ open: of, what, ...(gone.length ? { gone } : {}) }); }
   /** how many houses beside the one that was hit may come down with it */ extra(n: number): void { this.post({ extra: n }); }
   close(of: string): void { this.ties.delete(of); this.post({ close: of }); if (this.plan?.of === of) { this.fired += this.plan.steps.length; this.plan = null; this.free(); } }
