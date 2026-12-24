@@ -9,8 +9,8 @@ import { BRIDGE } from './bridge-where';
 import { STOPS, street } from './dressing';
 import { BAYS, EDGE, FLOOR, FROM, FRONT, HALVES, IN, LANDING, LINK, ORIGIN, RAILS, STEPS, TURN, boxAt } from './where';
 
-/** what they take of the way */
-const TAKES: typeof STOPS = [[14.55, 15.41, 2.12, 3.08, 3.56], [37.98, 38.82, 2.12, 3.08, 3.56], [31.26, 32.14, 1.05, 3.1, 3.58], [13.3, 14.5, .68, 2.75, 3.5], [23.8, 24.4, .56, 2.4, 3.3], [29, 29.8, .56, 2.2, 3], [39.2, 40.6, 1.33, 2.65, 3.6], [2.65, 3.15, 2.4, 3.05, 3.55]];
+/** what they take of the way (the two crates by the grating a little higher than they are drawn, or he walks up on them and over the rail) */
+const TAKES: typeof STOPS = [[14.55, 15.41, 2.12, 3.08, 3.56], [37.98, 38.82, 2.12, 3.08, 3.56], [31.26, 32.14, 1.05, 3.1, 3.58], [13.3, 14.5, .68, 2.75, 3.5], [23.8, 24.4, .63, 2.4, 3.3], [29, 29.8, .63, 2.2, 3], [39.2, 40.6, 1.33, 2.65, 3.6], [2.65, 3.15, 2.4, 3.05, 3.55]];
 
 /** what one bumps into or stands on: the things in the street, and the two gratings, under which there is nothing of the city */
 export const solidsOf = (): Solid[] => [...[...STOPS, ...TAKES].map(([x0, x1, high, z0, z1]) => boxAt(x0, x1, 0, high, z0, z1)), ...[LINK, IN].map((g) => boxAt(g.from - .1, g.to + .1, -.3, 0, g.near, g.far))].map((b) => ({ tone: 'wall', ...b }));
