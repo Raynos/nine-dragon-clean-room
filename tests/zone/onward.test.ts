@@ -14,11 +14,11 @@ function city(done: readonly string[]) {
 it('says nothing to a new player, whose first goal is the first mission', () => { expect(city([]).now()).toEqual([]); });
 it('leads him on once that is over, says what there is to do while he is there, and goes when the next part begins', () => {
   const c = city(INSIDE), [goal] = c.now(), there = CARDS.find((x) => x.id === ALL[0]!.to)!.spots![ALL[0]!.spot]!.at; expect(goal).toMatchObject({ at: there }); expect(goal!.lines[0]!.text).toBeTruthy();
-  Object.assign(c.pos, there); const [here] = c.now(); expect(here!.lines[0]!.text).toBe(ALL[0]!.there); expect(!!here!.at).toBe(!!ALL[0]!.job); Object.assign(c.pos, { x: 0, y: 250, z: 100 }); expect(c.now()).toHaveLength(1); c.visit.quests.save.on[ALL[0]!.before] = 'first'; expect(c.now()).toEqual([]);
+  Object.assign(c.pos, there); const [here] = c.now(); expect(here!.lines[0]!.text).toBe(ALL[0]!.there); expect(!!here!.at).toBe(!!ALL[0]!.job); Object.assign(c.pos, { x: 0, y: 250, z: 100 }); expect(c.now()).toHaveLength(1); const { before } = ALL[0]!; if (before) { c.visit.quests.save.on[before] = 'first'; expect(c.now()).toEqual([]); }
 });
 it('knows only quests, open districts and spots that there are, and follows the last mission that is in the city', () => {
-  const ids = story().quests.map((q) => q.id); for (const g of ALL) { expect(ids).toContain(g.after); expect(ids).toContain(g.before); const card = CARDS.find((c) => c.id === g.to)!; expect(card.open).toBe(true); expect(card.spots?.[g.spot]).toBeTruthy(); }
-  expect(ALL.some((g) => g.after === INSIDE.at(-1) && !INSIDE.includes(g.before))).toBe(true); for (const g of ALL) if (g.job) expect(ids).toContain(g.job);
+  const ids = story().quests.map((q) => q.id); for (const g of ALL) { expect(ids).toContain(g.after); if (g.before) expect(ids).toContain(g.before); const card = CARDS.find((c) => c.id === g.to)!; expect(card.open).toBe(true); expect(card.spots?.[g.spot]).toBeTruthy(); }
+  expect(ALL.some((g) => g.after === INSIDE.at(-1) && (g.before ? !INSIDE.includes(g.before) : g.after === 'm20'))).toBe(true); for (const g of ALL) if (g.job) expect(ids).toContain(g.job);
 });
 it('has a goal for him after the last mission whatever else he has done: job after job, and then one that never runs out', () => {
   const mine = ALL.filter((g) => g.after === INSIDE.at(-1)), jobs = mine.flatMap((g) => g.job ?? []), done = [...INSIDE]; expect(mine.filter((g) => !g.job)).toHaveLength(1);

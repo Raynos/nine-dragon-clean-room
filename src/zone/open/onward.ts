@@ -7,7 +7,7 @@
 import { CARDS, whose } from '../city/district';
 import type { Part } from '../open';
 
-export interface Onward { /** the quest it follows, and the one that takes its place */ after: string; before: string; /** the district he is sent to, and the spot of it */ to: string; spot: string; name: string; says: string; /** the same, once he is in that district */ there: string; level: number; /** the side quest that begins at that spot */ job?: string }
+export interface Onward { /** the quest it follows, and the one that takes its place: none after the last mission, for the city is free then */ after: string; before?: string; /** the district he is sent to, and the spot of it */ to: string; spot: string; name: string; says: string; /** the same, once he is in that district */ there: string; level: number; /** the side quest that begins at that spot */ job?: string }
 export const ALL = Object.values(import.meta.glob<Onward>('../../../districts/*/onward.json', { eager: true, import: 'default' })).sort((a, b) => Number(!a.job) - Number(!b.job) || a.level - b.level);
 /** s between two looks */
 const EVERY = 0.25;
@@ -17,7 +17,7 @@ export default {
   begin(o) {
     if (o.inside) return; const { game, mmo, visit: { quests } } = o; let t = 0, on: Onward | null = null, was = false;
     const shows = (): void => {
-      const x = ALL.find((g) => quests.done(g.after) && !quests.on(g.before) && !quests.done(g.before) && !(g.job && quests.done(g.job))) ?? null, now = x?.job && quests.on(x.job) ? null : x, there = !!now && whose(game.hero.pos, null)?.id === now.to; if (now === on && there === was) return; on = now; was = there;
+      const x = ALL.find((g) => quests.done(g.after) && !(g.before && (quests.on(g.before) || quests.done(g.before))) && !(g.job && quests.done(g.job))) ?? null, now = x?.job && quests.on(x.job) ? null : x, there = !!now && whose(game.hero.pos, null)?.id === now.to; if (now === on && there === was) return; on = now; was = there;
       const at = now && CARDS.find((c) => c.id === now.to)?.spots?.[now.spot]?.at; if (!now || !at) { mmo.log('onward', []); o.marks([]); return; }
       const id = `onward ${now.to}`; mmo.log('onward', [{ id, name: now.name, kind: 'main', state: 'running', area: o.ground.name, lines: [{ text: there ? now.there : now.says }], ...(there && !now.job ? {} : { at }), level: now.level }]); o.marks(there && !now.job ? [] : [{ id, kind: 'goal', at, name: now.name, rim: true }]);
     };
