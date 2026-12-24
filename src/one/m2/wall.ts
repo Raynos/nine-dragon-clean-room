@@ -77,7 +77,7 @@ class Climb implements Extra {
     yun.update(dt, { ...bodyState(hero, feet, { wind }), load: hero.pose }); lendHat(him, yun); this.reach += ((hero.zip || (hero.hook && hero.st === 'climb') ? 1 : 0) - this.reach) * (1 - Math.exp(-10 * dt));
     this.state = null; seat(this.rider, yun, 'onBack', hero.facing, dt, this.reach, wind); const is = this.state as HeroState | null;
     // (in the city whoever plays the beat there turns all it says out of the wall's metres into the city's (m3/where.ts), and he sits on her in the city's already: else he hung at twice his own place, unseen)
-    return is && Object.assign(is, { action: null, clip: null, blow: null }, this.door ? { pos: this.door.from(is.pos), facing: is.facing - this.door.out } : {});
+    return is && Object.assign(is, { action: null, clip: null, blow: null }, this.door ? { pos: this.door.from(is.pos), facing: is.facing - this.door.out, /* (and so do his hands on her shoulders: else they reached up for a place far over her) */ contact: is.contact && { ...is.contact, ...(is.contact.left ? { left: { ...is.contact.left, ...this.door.from(is.contact.left) } } : {}), ...(is.contact.right ? { right: { ...is.contact.right, ...this.door.from(is.contact.right) } } : {}) } } : {});
   }
   /** he gets up from her back where he stands */
   stop(): void { lendHat(this.game.him, null); this.out.scene.remove(this.yun.group); this.game.scene.remove(this.group); }
