@@ -20,7 +20,7 @@ import { AISLE_AT, FALL_AT, sits } from './where';
 
 const MANY = 4;
 /** that hour's sky and sun, as a place that had the page to itself had them; `sky`: so much of it gets in */
-function airOf(clock: number, sky: number, bearing?: number): Air { const own = hourAt(clock), h = bearing === undefined ? own : { ...own, bearing }, by = (c: readonly number[], k: number): [number, number, number] => [c[0]! * k, c[1]! * k, c[2]! * k]; return { sky: by(h.sky, sky), ground: by(h.ground, sky), sun: { colour: by(h.sun, 1), way: toSun(h) } }; }
+export function airOf(clock: number, sky: number, bearing?: number): Air { const own = hourAt(clock), h = bearing === undefined ? own : { ...own, bearing }, by = (c: readonly number[], k: number): [number, number, number] => [c[0]! * k, c[1]! * k, c[2]! * k]; return { sky: by(h.sky, sky), ground: by(h.ground, sky), sun: { colour: by(h.sun, 1), way: toSun(h) } }; }
 /** at most four of them: those that burn now in the play, then the nearest to him. The room is his only while its first one is near the lens, so that goes first, and if none is it goes with the lens itself */
 export function nearest(eye: Vec, him: Vec, own: readonly Lamp[], all: readonly Lamp[]): Lamp[] {
   const far = (l: Lamp, p: Vec): number => Math.hypot(l.at[0] - p.x, l.at[1] - p.y, l.at[2] - p.z), rest = [...all].filter((l) => !own.some((o) => far(l, { x: o.at[0], y: o.at[1], z: o.at[2] }) < 1.6)).sort((a, b) => far(a, him) - far(b, him)), on = [...own, ...rest].slice(0, MANY).sort((a, b) => far(a, eye) - far(b, eye)), here: Lamp = { at: [eye.x, eye.y, eye.z], colour: [1, 0.9, 0.75], power: 0 };
@@ -28,7 +28,7 @@ export function nearest(eye: Vec, him: Vec, own: readonly Lamp[], all: readonly 
 }
 const turned = (all: readonly Lit[], at: Vec): Lamp[] => all.map((l): Lamp => ({ at: [l.at[0] + at.x, l.at[1] + at.y, l.at[2] + at.z], colour: l.colour, power: l.power }));
 /** a shape that is drawn already, as a thing of the story's */
-const drawn = (t: Tools, made: Shape, at?: Vec): THREE.Group => t.props.add((s) => { Object.assign(s, made); }, at);
+export const drawn = (t: Tools, made: Shape, at?: Vec): THREE.Group => t.props.add((s) => { Object.assign(s, made); }, at);
 type Moves = { shape: Shape; at(t: number, m: THREE.Matrix4): void };
 /** What goes by itself (floors, doors, a shutter), asked where it is once a picture. All in one set, as a district draws its own: a mesh each, the house alone brought the page over the 2500 things it may draw */
 function movers(by: THREE.Material, all: readonly Moves[]): { group: THREE.Group; draw(secs: number): void; stop(): void } {

@@ -14,7 +14,7 @@ import type { Goes } from '../plain';
 import { Lit } from '../roof/lit';
 import { Eye } from './eye';
 import { Round } from './tower';
-import { at, beside, DOOR, doorAt, mark, on, RAD, RING } from './where';
+import { at, beside, DOOR, doorAt, mark, on, plain, RAD, RING, up as over } from './where';
 
 const { storey } = RING;
 export const CLIMB = {
@@ -25,7 +25,7 @@ export const CLIMB = {
 } as const;
 const IRON: Paint = { scan: 'plain', tint: [0.16, 0.15, 0.14], metal: 0.6, wet: 0.4, grime: 0.5 }, CRATE: Paint = { scan: 'wood-planks', tint: [0.95, 0.8, 0.6], wet: 0.12, grime: 0.2 }, PAPER: Paint = { scan: 'plain', tint: [0.66, 0.6, 0.46], wet: 0.02 };
 const top = storey * (1 + CLIMB.floors);
-export const well: BuildPlace = () => {
+export const well: BuildPlace = () => plain(() => {
   const s = new Round(), lit = new Lit(), { crates, gap, steps, weight, sheet } = CLIMB, phone = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
   // the lower landing whole; the upper one with the hole over the crates, and with no rail where the weight comes by; and the one he gets off at
   s.walk(RING.from, RING.to); for (let n = 1; n <= DOOR.many; n++) s.door(n, 0, { wedge: n === 7 }); s.wall(RING.from, doorAt(1) - DOOR.step / 2); s.wall(doorAt(DOOR.many) + DOOR.step / 2, RING.to); s.grilles();
@@ -46,32 +46,32 @@ export const well: BuildPlace = () => {
     ground: { solids: s.solids, rides: [{ id: 'weight', kind: 'lift', corners: [low, high], stops: [{ id: 'low', at: low }, { id: 'landing', at: there }, { id: 'high', at: high }], yaw: Math.PI / 2 - weight.deg * RAD, speed: CLIMB.pace, car: { boxes: [{ x: 0, y: -0.08, z: 0, hx: h, hy: 0.08, hz: h }], doors: [], hx: h, hz: h } }] },
     lights: { clock: 20.2, faces: 0.6 }, gone: -7, marks: { start: mark(217.5, RING.mid, 'on'), upper: mark(292, RING.mid, 'back', storey + 0.02), off: mark(weight.deg, RING.mid + 0.3, 'doors', top + 0.02) }, box: { min: { x: -26, y: -1, z: -26 }, max: { x: 22, y: storey + 3, z: -10 } },
   };
-};
+});
 const named = (m: THREE.Mesh): THREE.Mesh => { m.name = 'the counterweight'; m.castShadow = m.receiveShadow = true; m.rotation.y = Math.PI / 2 - CLIMB.weight.deg * RAD; const w = at(CLIMB.weight.deg, CLIMB.weight.r, storey); m.position.set(w.x, w.y, w.z); return m; };
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 
 /** Past ten doors that are all the same, and up through the floor that was never laid */
 export const climb: Beat = ({ game }) => {
   game.put('start'); game.light.reset(); const to = at(CLIMB.crates, RING.mid - 0.2), { hero } = game; let t = 0, coughs = 6;
-  const playing: Goes = { hands: 'walk', get to() { return { ...to, y: hero.pos.y > 2 ? storey : 0 }; }, skip() { t = 999; }, tick(dt) { t += dt; if ((coughs -= dt) <= 0) { coughs = 40; game.sound('rustle', at(256, 26, 1)); } return t >= 999 || (hero.grounded && hero.pos.y > storey - 0.1) ? 'done' : 'on'; }, stop() { /* nothing */ } };
+  const playing: Goes = { hands: 'walk', get to() { return { ...to, y: over(hero.pos.y > over(2) ? storey : 0) }; }, skip() { t = 999; }, tick(dt) { t += dt; if ((coughs -= dt) <= 0) { coughs = 40; game.sound('rustle', at(256, 26, 1)); } return t >= 999 || (hero.grounded && hero.pos.y > over(storey - 0.1)) ? 'done' : 'on'; }, stop() { /* nothing */ } };
   return playing;
 };
 /** The weight comes by and waits; whoever is on it goes up */
 export const lift: Beat = ({ game, fresh, tries }) => {
   if (fresh || tries) game.put('upper'); game.light.reset(); const { hero } = game, ride = game.rides.get('weight'), mesh = game.scene.getObjectByName('the counterweight'), stop = at(CLIMB.weight.deg, RING.mid, storey), off = at(CLIMB.weight.deg, RING.mid, top); let t = 0, up = false, out = false, was = 0, caught = 0; const eye = new Eye(game, storey); const said = new Set<string>(), cue = (n: string): void => { if (!said.has(n)) { said.add(n); game.cue(n); } };
   ride.load({ reached: ['low', 'landing', 'high'], shut: [], at: 'landing' });
-  const deckY = (): number => ride.cars[0]!.pose.y, aboard = (): boolean => ride.aboard !== null;
+  const deckY = (): number => ride.cars[0]!.pose.y - over(), aboard = (): boolean => ride.aboard !== null;
   const playing: Goes & Playing & { readonly weight: { y: number; up: boolean }; eye: Eye } = {
     eye, hands: 'walk', fallLoses: true, get weight() { return { y: deckY(), up }; }, get to() { return up ? off : stop; }, skip() { out = true; },
     get prompt() { return !up && ride.at === 1 && !aboard() && flat(hero.pos, stop) < 2.6 ? { press: 'jump' as const, text: 'On to the weight' } : null; },
     draw() { if (mesh) mesh.position.y = deckY(); },
     tick(dt) {
-      t += dt; if (eye.found && !up) return (caught += dt) > 0.9 ? 'lost' : 'on'; if (Math.abs(hero.pos.y - storey) < 1 && flat(hero.pos, at(CLIMB.sheet, RING.mid)) < 2.5) cue('a-landing');
+      t += dt; if (eye.found && !up) return (caught += dt) > 0.9 ? 'lost' : 'on'; if (Math.abs(hero.pos.y - over(storey)) < 1 && flat(hero.pos, at(CLIMB.sheet, RING.mid)) < 2.5) cue('a-landing');
       if (!up && aboard() && hero.grounded && ride.at === 1) { up = true; was = t; ride.send('high'); game.sound('lever', hero.pos); cue('lower-landings'); }
       else if (!up && !aboard()) { // it goes down out of reach for a moment, and comes back
         if (ride.at === 1 && t - was > CLIMB.waits) { was = t; ride.send('low'); game.sound('lift', stop); } else if (ride.at === 0 && t - was > CLIMB.away) { was = t; ride.send('landing'); }
       }
-      if (up && deckY() > storey * 7) cue('near-thirty'); if (up && ride.at === 2 && hero.grounded && hero.pos.y > top - 0.5 && !aboard()) out = true; return out ? 'done' : 'on';
+      if (up && deckY() > storey * 7) cue('near-thirty'); if (up && ride.at === 2 && hero.grounded && hero.pos.y > over(top - 0.5) && !aboard()) out = true; return out ? 'done' : 'on';
     }, stop() { /* the weight stays where it is */ eye.stop(); },
   };
   return playing;

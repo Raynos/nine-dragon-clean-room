@@ -4,7 +4,7 @@
 import type { Game, Mission } from '../../../pages/one/types';
 import { expectedTier } from '../../combat/balance';
 import { roof } from '../roof/roof';
-import type { Beat as Listed } from '../run';
+import { M18 } from './beats';
 import { climb, lift, well } from './climb';
 import { after, door, folk, front, street } from './front';
 import { lampOf } from './eye';
@@ -17,13 +17,6 @@ import { cast, thatNight } from './that-night';
 
 /** the story's level for it (story/quests/m18.json) */
 export const LEVEL = 18;
-export const M18 = [
-  { id: 'door', place: 'gate', goal: true }, { id: 'climb', place: 'well', goal: true }, { id: 'lift', place: 'well', goal: true },
-  { id: 'loud', place: 'thirty-one', goal: true }, { id: 'loud-talk', place: 'thirty-one', goal: false }, { id: 'door-talk', place: 'forty', goal: true },
-  { id: 'softly', place: 'forty', goal: false }, { id: 'bottles', place: 'forty', goal: false }, { id: 'edge', place: 'forty', goal: false }, { id: 'tassel', place: 'forty', goal: false },
-  { id: 'knock', place: 'forty', goal: false }, { id: 'that-night', place: 'roof', goal: false }, { id: 'next', place: 'forty', goal: false, step: 'forty' },
-  { id: 'street', place: 'gate-night', goal: true, step: 'home' },
-] as const satisfies readonly Listed[];
 export const mission: Mission = {
   id: 'm18', beats: M18, places: { gate: { build: front }, 'gate-night': { build: after }, well: { build: well }, 'thirty-one': { build: thirtyOne }, forty: { build: forty }, roof: { build: roof({ clock: 23.98, upper: [0.78, 1], lower: [0, 1] }) } },
   starts: { door, climb, lift, loud, 'loud-talk': loudTalk, 'door-talk': doorTalk, softly, bottles, edge, tassel, knock, 'that-night': thatNight, next, street },

@@ -12,7 +12,7 @@ import { Hers } from './her';
 import { along, landing, swings } from './landings';
 import { lays } from './quiet';
 import { bowl, orange } from './small';
-import { at, beside, DOOR, doorAt, facing, HOME, RING, seen } from './where';
+import { at, beside, DOOR, doorAt, facing, HOME, RING, seen, up } from './where';
 
 const SIXTH = doorAt(DOOR.sixth);
 export const KNOCK = {
@@ -26,7 +26,7 @@ export const table = once((game: Game) => { const g = new THREE.Group(), b = bow
 export const bag = once((game: Game) => { const g = new THREE.Group(), paper = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.2, 7, 1, true).translate(0, 0.1, 0), new THREE.MeshStandardNodeMaterial({ color: 0x8f6f45, roughness: 0.95, side: THREE.DoubleSide })); paper.castShadow = true; g.add(paper); for (let i = 0; i < 3; i++) { const o = orange(); o.position.set(0.045 * Math.cos(i * 2.1), 0.12, 0.045 * Math.sin(i * 2.1)); g.add(o); } const p = beside(SIXTH, -0.95, -0.22, 0); g.position.set(p.x, p.y, p.z); g.name = 'the oranges'; game.scene.add(g); return g; });
 /** everything on this floor at the beginning of a beat: which of the leaves stand open, is there light, is the bag there */
 export function floor(game: Game, o: { open?: readonly number[]; dark?: boolean; bag?: boolean; sword?: boolean } = {}): void {
-  const { lit, leaves } = landing(game); for (const n of leaves.keys()) if (o.open?.includes(n)) swings(game, n, 1); game.light.reset(); if (o.dark) game.light.blackout(); lit.power.value = 1; lit.down.value = o.dark ? -99 : 1e4; bag(game).visible = o.bag ?? true; table(game); if (o.sword) lays(game);
+  const { lit, leaves } = landing(game); for (const n of leaves.keys()) if (o.open?.includes(n)) swings(game, n, 1); else if (landing(game).stops) swings(game, n, 0); game.light.reset(); if (o.dark) game.light.blackout(); lit.power.value = 1; lit.down.value = o.dark ? up(-99) : 1e4; bag(game).visible = o.bag ?? true; table(game); if (o.sword) lays(game);
 }
 /** she knocks: three, with the knuckle of her right hand */
 const raps = (game: Game, n: number, t: number, was: number): void => { for (const k of [0, 0.34, 0.68]) if (was < k && t >= k) game.sound('table_tap', beside(doorAt(n), 0, -0.05, 1.45)); };
@@ -38,7 +38,7 @@ export const doorTalk: Beat = ({ game }) => {
   let talk: Playing | null = null, t = 0, last = 0, turned = false; const line = (): string => (game.line ?? '').split('.').pop()!, hers = (): boolean => ['quiet', 'wait'].includes(line()); her.speaks = hers;
   const playing: Goes & { duel: boolean } = {
     duel: true, get hands() { return talk || last ? 'none' as const : 'walk' as const; }, to: stand, skip() { if (talk) talk.skip?.(); else t = 99; },
-    lens(dt): Lens | null { const own = talk?.lens?.(dt); if (own) return own; if (!talk && !last) return null; const w = last ? at(SIXTH + 3.2, RING.rail + 0.5, 1.35) : hers() ? at(SIXTH + 1.6, RING.rail + 0.35, 1.5) : at(SIXTH - 0.4, RING.rail + 0.3, 1.55), p = last ? beside(SIXTH, 0.3, -0.3, 1.05) : hers() ? { ...her.pos, y: 1.5 } : { ...hero.pos, y: 1.5 }; return shot(w, p, last ? 40 : 33, game.camera.aspect); },
+    lens(dt): Lens | null { const own = talk?.lens?.(dt); if (own) return own; if (!talk && !last) return null; const w = last ? at(SIXTH + 3.2, RING.rail + 0.5, 1.35) : hers() ? at(SIXTH + 1.6, RING.rail + 0.35, 1.5) : at(SIXTH - 0.4, RING.rail + 0.3, 1.55), p = last ? beside(SIXTH, 0.3, -0.3, 1.05) : hers() ? { ...her.pos, y: up(1.5) } : { ...hero.pos, y: up(1.5) }; return shot(w, p, last ? 40 : 33, game.camera.aspect); },
     draw(dt, b) { talk?.draw?.(dt, b); }, body: (dt) => talk?.body?.(dt) ?? null,
     tick(dt) {
       t += dt; if (!talk && !last && (t > 90 || Math.hypot(hero.pos.x - stand.x, hero.pos.z - stand.z) < 1.7)) { hero.teleport(stand, facing(he, 'on')); talk = game.talk('door'); }
@@ -61,7 +61,7 @@ export const knock: Beat = ({ game, fresh, tries }) => {
       if (past(opens)) game.sound('door', beside(SIXTH, 0, 0)); if (t >= opens && t < opens + 1.6) swings(game, DOOR.sixth, clamp((t - opens) / 1.5, 0, 1)); if (past(KNOCK.in)) her.goes([beside(SIXTH, 0, 0.55), beside(SIXTH, 0.05, 1.1), palm], facing(SIXTH, 'back') + 0.4, 1.1);
       if (t > on && t < off) { her.hand = { at: pipe, side: 'right' }; her.looks = null; if (t > on + 1) cue('hand-on-the-pipe'); } if (past(off)) { her.hand = null; her.looks = () => hero.pos; }
       // (a page, every four seconds, until nine o'clock: the box stops in the middle of one)
-      if (t < nine && (page += dt) > 4.1) { page = 0; game.sound('rustle', box); } if (past(nine)) { game.sound('rustle', box); game.sound('blackout_down', at(SIXTH, 10, 20)); } if (t >= nine && !dark) { lit.down.value = 24 - 44 * clamp((t - nine) / falls, 0, 1); if (t >= nine + falls * 0.55) { dark = true; game.light.blackout(); } } if (dark) lit.down.value = Math.max(-99, 24 - 44 * ((t - nine) / falls));
+      if (t < nine && (page += dt) > 4.1) { page = 0; game.sound('rustle', box); } if (past(nine)) { game.sound('rustle', box); game.sound('blackout_down', at(SIXTH, 10, 20)); } if (t >= nine && !dark) { lit.down.value = up(24 - 44 * clamp((t - nine) / falls, 0, 1)); if (t >= nine + falls * 0.55) { dark = true; game.light.blackout(); } } if (dark) lit.down.value = up(Math.max(-99, 24 - 44 * ((t - nine) / falls)));
       if (t > word) cue('lamps-out'); if (t > off + 0.6) cue('off-the-pipe'); return left || (t > KNOCK.least && game.said('knock', 'night')) || t > KNOCK.most ? 'done' : 'on';
     }, stop() { her.stop(); },
   };

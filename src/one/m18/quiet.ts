@@ -21,7 +21,7 @@ import { shot } from '../standing';
 import { bodyOf, Hers, rests, swordLike } from './her';
 import { bottleThing } from './small';
 import { along, landing } from './landings';
-import { at, degOf, DOOR, doorAt, facing, RAD, RING, rOf } from './where';
+import { at, degOf, DOOR, doorAt, facing, RAD, RING, rOf, up } from './where';
 
 export const QUIET = {
   /** all twelve lessons work on her; these are the ones that end in a blow */ knows: ['stop', 'listen', 'slide', 'wrap', 'false-cut', 'break', 'change', 'drop', 'draw'],
@@ -57,7 +57,7 @@ const duel = (part: QuietPart): Beat => ({ game, fresh, tries }) => {
   const hears = (e: DuelEvent | { type: 'opens' }): void => {
     if (e.type === 'lifts') game.sound('duel_point', one.foe.chest); else if (e.type === 'cut') { cuts++; if (part === 'softly') last = e.by; game.sound('jian_hit', one.foe.chest); if (e.left > 0) gives = 0.35; if (part === 'edge' && e.left === 1) { slips = 0; her.listens(QUIET.slips); game.sound('rustle', one.foe.chest); } } else if (e.type === 'rolls') game.sound('duel_roll', one.foe.chest);
   };
-  const one: OneOnOne = new OneOnOne(fight, part, { start: () => ({ at: { ...starts.her }, facing: starts.facing }), floor, y: 0, spare, edge: (him, she) => { const d = degOf(him), way = Math.sign(d - degOf(she)) || -1; return facing(d, way > 0 ? 'on' : 'back'); } }, hears, game.him, bodyOf(game)), her: OneHand = one.her;
+  const one: OneOnOne = new OneOnOne(fight, part, { start: () => ({ at: { ...starts.her }, facing: starts.facing }), floor, y: up(), ...(game.ways ? { nav: game.ways } : {}), spare, edge: (him, she) => { const d = degOf(him), way = Math.sign(d - degOf(she)) || -1; return facing(d, way > 0 ? 'on' : 'back'); } }, hears, game.him, bodyOf(game)), her: OneHand = one.her;
   if (part === 'softly') last = null; else if (part === 'bottles' && last) her.remembers(last);
   her.careful = () => doorBehind(hero.pos, one.foe.pos); /* the landing has no room to walk round him */ her.walks = () => {}; game.wears(one.foe, { group: new THREE.Group(), draw: () => { /* `one` draws her */ } }); scene.add(one.group); if (one.body.body) one.body.body.group.visible = true;
   let gone = false; moves.on((e) => { if (e.type === 'did' && e.id === 'change') her.changed(); });
@@ -66,10 +66,10 @@ const duel = (part: QuietPart): Beat => ({ game, fresh, tries }) => {
   const rolls = (dt: number): void => {
     const b = bottle!, thing = b.n ? one2! : one1!, p = one.foe.pos; b.t += dt; thing.visible = true;
     if (b.n === 0) { // it goes over, she has it on the flat before it touches the stone, and sets it down
-      const k = clamp(b.t / 0.55, 0, 1), s = clamp((b.t - 0.9) / 0.9, 0, 1); thing.position.set(lerp(b.from.x, b.to.x, k), b.t < 0.55 ? 0.03 : lerp(0.34, 0.02, s) * (b.t < 0.8 ? clamp((b.t - 0.55) / 0.25, 0, 1) : 1), lerp(b.from.z, b.to.z, k)); thing.rotation.set(0, facing(degOf(b.from), 'well'), (1 - s) * (b.t < 0.55 ? 1.45 : 1.45 * (1 - clamp((b.t - 0.55) / 0.5, 0, 1)))); if (b.t - dt < 0.55 && b.t >= 0.55) game.sound('duel_touch', b.to); if (b.t >= QUIET.sets) bottle = null; return;
+      const k = clamp(b.t / 0.55, 0, 1), s = clamp((b.t - 0.9) / 0.9, 0, 1); thing.position.set(lerp(b.from.x, b.to.x, k), up(b.t < 0.55 ? 0.03 : lerp(0.34, 0.02, s) * (b.t < 0.8 ? clamp((b.t - 0.55) / 0.25, 0, 1) : 1)), lerp(b.from.z, b.to.z, k)); thing.rotation.set(0, facing(degOf(b.from), 'well'), (1 - s) * (b.t < 0.55 ? 1.45 : 1.45 * (1 - clamp((b.t - 0.55) / 0.5, 0, 1)))); if (b.t - dt < 0.55 && b.t >= 0.55) game.sound('duel_touch', b.to); if (b.t >= QUIET.sets) bottle = null; return;
     }
-    if (b.got) { b.done += dt; const k = clamp(b.done / 0.5, 0, 1); if (b.got === 'he') { const { gripL } = game.him.sockets ?? {}; if (gripL && k < 1) { gripL.updateWorldMatrix(true, false); thing.position.setFromMatrixPosition(gripL.matrixWorld); } else thing.position.set(b.to.x, 0.02, b.to.z); } else thing.position.lerp(new THREE.Vector3(b.to.x, 0.02, b.to.z), k); thing.rotation.set(0, 0, 0); if (b.done > 0.9) bottle = null; return; }
-    const k = clamp(b.t / QUIET.rolls, 0, 1); thing.position.set(lerp(b.from.x, b.to.x, k), 0.035, lerp(b.from.z, b.to.z, k)); thing.rotation.set(0, facing(degOf(b.from), 'on'), Math.PI / 2); thing.rotateY(b.t * 9);
+    if (b.got) { b.done += dt; const k = clamp(b.done / 0.5, 0, 1); if (b.got === 'he') { const { gripL } = game.him.sockets ?? {}; if (gripL && k < 1) { gripL.updateWorldMatrix(true, false); thing.position.setFromMatrixPosition(gripL.matrixWorld); } else thing.position.set(b.to.x, up(0.02), b.to.z); } else thing.position.lerp(new THREE.Vector3(b.to.x, up(0.02), b.to.z), k); thing.rotation.set(0, 0, 0); if (b.done > 0.9) bottle = null; return; }
+    const k = clamp(b.t / QUIET.rolls, 0, 1); thing.position.set(lerp(b.from.x, b.to.x, k), up(0.035), lerp(b.from.z, b.to.z, k)); thing.rotation.set(0, facing(degOf(b.from), 'on'), Math.PI / 2); thing.rotateY(b.t * 9);
     if (hero.grounded && Math.hypot(hero.pos.x - thing.position.x, hero.pos.z - thing.position.z) < QUIET.near && game.hand.consume('interact')) { b.got = 'he'; game.sound('pickup', hero.pos); her.guard.opened(QUIET.thanks); her.gives(p, QUIET.thanks); } else if (k >= 1) { b.got = 'she'; game.sound('duel_touch', b.to); her.guard.opened(QUIET.else); her.gives(p, QUIET.else); }
   };
   const playing: Playing & { readonly todo: Todo | null; one: OneOnOne; readonly booms: number; readonly bottle: { n: 0 | 1; got: 'he' | 'she' | null } | null } = {
@@ -100,15 +100,15 @@ export const tassel: Beat = ({ game, fresh, tries }) => {
   const from = fresh || tries ? null : stood.get(game) ?? null; if (!from) game.put({ at: along(QUIET.she - 2.6), facing: facing(QUIET.she - 2.6, 'on') }); const { hero } = game, she = from?.her ?? along(QUIET.she), her = new Hers(game, she, Math.atan2(hero.pos.x - she.x, hero.pos.z - she.z)); her.looks = () => hero.pos; her.bare = true;
   const sword = swordOf(game), mid = { x: (she.x + hero.pos.x) / 2, z: (she.z + hero.pos.z) / 2 }, d = Math.hypot(hero.pos.x - she.x, hero.pos.z - she.z) || 1; let t = 0, by: 'he' | 'she' | null = null, down = 0, left = false; sword.visible = true; hero.rooted = true; game.sound('duel_roll', she);
   // (how far its point is under its middle: it must stop a finger over the floor and not go through it; and its flat is turned to the lens)
-  const tip = -((sword.userData.low as number | undefined) ?? -0.75), flat = Math.atan2(mid.x, mid.z) + Math.PI / 2; sword.rotation.set(0, flat, 0);
+  const tip = -((sword.userData.low as number | undefined) ?? -0.75), flat = facing(degOf(mid), 'doors') + Math.PI / 2; sword.rotation.set(0, flat, 0);
   const playing: Playing & { readonly by: 'he' | 'she' | null } = {
     get by() { return by; }, hands: 'walk', get prompt() { return by ? null : { text: 'Catch it', press: 'interact' as const }; }, skip() { by ??= 'she'; left = true; },
     // (from inside the rail, or its bars stand across the one thing one has to see; low, and so near that the sword falls through the whole picture)
-    lens(): Lens { const k = clamp(t / 2.4, 0, 1), from = at(degOf(mid), RING.rail + 0.17, 0.8 - 0.25 * k); return shot(from, { x: mid.x, y: 0.82 - 0.26 * k, z: mid.z }, 66, game.camera.aspect); },
+    lens(): Lens { const k = clamp(t / 2.4, 0, 1), from = at(degOf(mid), RING.rail + 0.17, 0.8 - 0.25 * k); return shot(from, { x: mid.x, y: up(0.82 - 0.26 * k), z: mid.z }, 66, game.camera.aspect); },
     body(): HeroState | null { if (!by) return null; const k = Math.min(1, down / 0.4); return { pos: { ...hero.pos, y: hero.pos.y - M.bodySkin }, facing: hero.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', /* (his own is put away: that hand catches hers) */ armed: by !== 'he', action: null, clip: null, blow: null, ...(by === 'he' ? { contact: { weight: k, right: { x: sword.position.x, y: sword.position.y + 0.1, z: sword.position.z, curl: 1 }, lean: 0.4 * k } } : {}) } as HeroState; },
     tick(dt) {
-      t += dt; const k = clamp(t / QUIET.falls, 0, 1), y = tip + 0.025 + 0.8 * (1 - k * k); if (!by) { sword.position.set(mid.x, y, mid.z); if (game.hand.consume('interact')) by = 'he'; else if (k >= 1) by = 'she'; if (by) game.sound('duel_touch', sword.position); }
-      else { down += dt; const u = clamp((down - 0.5) / 0.8, 0, 1); sword.position.y = lerp(tip + 0.025, 0.03, u * u * (3 - 2 * u)); /* (over along the landing, and onto its flat) */ sword.rotation.set(0, flat, 0); sword.rotateX(u * Math.PI / 2); sword.rotateY(u * Math.PI / 2); } return left || down > QUIET.lies ? 'done' : 'on';
+      t += dt; const k = clamp(t / QUIET.falls, 0, 1), y = up(tip + 0.025 + 0.8 * (1 - k * k)); if (!by) { sword.position.set(mid.x, y, mid.z); if (game.hand.consume('interact')) by = 'he'; else if (k >= 1) by = 'she'; if (by) game.sound('duel_touch', sword.position); }
+      else { down += dt; const u = clamp((down - 0.5) / 0.8, 0, 1); sword.position.y = up() + lerp(tip + 0.025, 0.03, u * u * (3 - 2 * u)); /* (over along the landing, and onto its flat) */ sword.rotation.set(0, flat, 0); sword.rotateX(u * Math.PI / 2); sword.rotateY(u * Math.PI / 2); } return left || down > QUIET.lies ? 'done' : 'on';
     }, stop() { hero.rooted = false; her.stop(); lays(game); },
   };
   return playing;

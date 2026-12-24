@@ -12,6 +12,8 @@ import { herBody } from '../m6/her';
 const DT = 1 / 60, bodies = new WeakMap<Game, Hero>();
 /** made once for a place, before anybody sees it */
 export async function herself(game: Game): Promise<void> { if (typeof document === 'undefined' || bodies.has(game)) return; learn(); const b = await herBody(); b.group.visible = false; game.scene.add(b.group); game.light.edge?.on(b.group); bodies.set(game, b); }
+/** the same body, for another part of the same game: a roof told in metres of its own */
+export function lent(from: Game, to: Game): void { const b = bodies.get(from); if (b) { bodies.set(to, b); to.scene.add(b.group); } }
 export const bodyOf = (game: Game): Hero | undefined => bodies.get(game);
 /** back in the place's own scene, and unseen: whoever had her last is done */
 export function rests(game: Game): void { const b = bodies.get(game); if (b) { game.scene.add(b.group); b.group.visible = false; if (b.sword) b.sword.visible = true; } }
