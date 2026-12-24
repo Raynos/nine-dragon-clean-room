@@ -46,13 +46,14 @@ export interface Signal { /** where the middle of the train stands (x) */ x: num
 
 const ALONG = new THREE.Matrix4().makeRotationY(Math.PI / 2);
 export class SixTen {
-  readonly train: CityTrain; private readonly rides: Rides; private readonly view = new TrainView(Math.PI / 2, true); /** car nine from inside, as it is seen; `van.bag` says how the brown bag lies there */ readonly van: Van; private readonly hooks = new CarHooks(); private readonly way: WayBack;
+  readonly train: CityTrain; private readonly rides: Rides; private readonly view: TrainView; /** car nine from inside, as it is seen; `van.bag` says how the brown bag lies there */ readonly van: Van; private readonly hooks = new CarHooks(); private readonly way: WayBack;
   private readonly cars: THREE.Matrix4[]; private was: { hooks: Game['hero']['moreHooks']; aboard: Back['aboard'] } | null = null;
   /** what hangs in car nine, and sees him and the lens from there */ private readonly room: Frame;
   private readonly masts = new Signals(); private his: CityKing | null = null; private parts: Parts | undefined; private worn: object | null = null; private rises: (() => void) | null = null;
   private low = 0; private looked = 0; private plan: Signal[] = []; private waits = 0; private pace = PACE;
-  constructor(readonly city: Game) {
-    this.rides = new Rides(city.fight.phys, []); this.train = new CityTrain(city.fight.phys, this.rides, city.fight); this.way = new WayBack(city.hero, this.rides.rides); this.way.fight = city.fight;
+  constructor(readonly city: Game, /** a low rail along both sides of its roofs, for a fight in which he dodges to the side */ railed = false) {
+    this.view = new TrainView(Math.PI / 2, true, railed);
+    this.rides = new Rides(city.fight.phys, []); this.train = new CityTrain(city.fight.phys, this.rides, city.fight, undefined, railed); this.way = new WayBack(city.hero, this.rides.rides); this.way.fight = city.fight;
     this.hooks.add(this.train.ride, IRONS.map((h) => ({ ...h, /* (not from under the roof) */ on: () => !this.nine.on(city.hero.pos) }))); this.cars = this.train.ride.cars.map(() => new THREE.Matrix4()); line.taken = true; this.train.clears(); this.view.group.name = 'the 6:10 on its way'; this.room = new Frame(city, () => this.nine.pose); this.van = new Van(Math.PI / 2, city.light); city.scene.add(this.view.group, this.van.group, this.room.group, this.masts.group); this.draw(0, 1);
   }
   /** Its scanned surfaces and its shaders, before the first picture of it: until then it is painted plainly. Call it while nobody looks */

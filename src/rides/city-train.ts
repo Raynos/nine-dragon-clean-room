@@ -27,9 +27,9 @@ const CLEAR = 7;
 const BRAKES = 0.8;
 export type End = 'west' | 'east';
 
-const spec = (speed: () => number): RideSpec => ({
+const spec = (speed: () => number, railed: boolean): RideSpec => ({
   id: 'city-train', kind: 'rail', loop: false, corners: [{ x: WEST, y: FLOOR, z: TRACK.z }, { x: EAST, y: FLOOR, z: TRACK.z }],
-  stops: [{ id: 'west', at: { x: WEST + AHEAD + PITCH, y: FLOOR, z: TRACK.z } }, { id: 'east', at: { x: EAST - AHEAD - PITCH, y: FLOOR, z: TRACK.z } }], car: coach(hollow()), cars: CARS, pitch: PITCH, speed,
+  stops: [{ id: 'west', at: { x: WEST + AHEAD + PITCH, y: FLOOR, z: TRACK.z } }, { id: 'east', at: { x: EAST - AHEAD - PITCH, y: FLOOR, z: TRACK.z } }], car: coach(hollow(), railed), cars: CARS, pitch: PITCH, speed,
 });
 
 export class CityTrain {
@@ -37,9 +37,9 @@ export class CityTrain {
   /** m/s that it is to go; 0: a signal is against it */ private pace = 0;
   /** where the middle of the train is to stand (x); null: it goes on */ private signal: number | null = null;
   private way: End = 'west';
-  /** `x`: the middle of the train as it begins, standing */
-  constructor(private readonly phys: Physics, private readonly rides: Rides, readonly fight: Fight, x: number = AT_PLATFORM) {
-    this.ride = new Ride(phys, spec(() => this.may())); this.roofs = new Roofs(this.ride); this.nine = new CarNine(this.ride); this.all = new RoofFight(fight, this.roofs, this.nine); rides.rides.push(this.ride); this.stands(x);
+  /** `x`: the middle of the train as it begins, standing; `railed`: with a low rail along its roofs */
+  constructor(private readonly phys: Physics, private readonly rides: Rides, readonly fight: Fight, x: number = AT_PLATFORM, railed = false) {
+    this.ride = new Ride(phys, spec(() => this.may(), railed)); this.roofs = new Roofs(this.ride); this.nine = new CarNine(this.ride); this.all = new RoofFight(fight, this.roofs, this.nine); rides.rides.push(this.ride); this.stands(x);
   }
   /** the middle of the train */
   get x(): number { return WEST + this.ride.s; }

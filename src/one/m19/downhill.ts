@@ -26,7 +26,7 @@ export class Downhill {
   private get game(): Game { return this.t.o.game; }
   /** it takes the place of the one at the platform */
   readies(): Promise<void> {
-    return (this.made ??= (async () => { const six = (this.six = new SixTen(this.game)); this.game.extras.add((this.extra = { draw: (dt) => { six.draw(dt); this.rolls(six); }, stop: () => undefined })); six.dead(true); await six.readies(); })());
+    return (this.made ??= (async () => { const six = (this.six = new SixTen(this.game, true)); this.game.extras.add((this.extra = { draw: (dt) => { six.draw(dt); this.rolls(six); }, stop: () => undefined })); six.dead(true); await six.readies(); })());
   }
   private rolls({ train }: SixTen): void { this.t.o.audio?.loop('monorail', DOWN19.loud * Math.min(1, train.v / 2.5), 0.55 + 0.05 * train.v); }
   /** he is on its roof, and the city is round him */

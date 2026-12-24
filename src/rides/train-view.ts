@@ -10,7 +10,7 @@ import { scanMaterial, weather } from '../look/scans/material';
 import type { Surfaces } from './rail-skin';
 import { Bake } from './scenery';
 import { HATCH } from './car-nine';
-import { CAR, CARS, IRONS, NINE } from './train';
+import { CAR, CARS, IRONS, NINE, RAIL } from './train';
 
 const hue = (hex: number, k = 1): [number, number, number] => { const c = new THREE.Color(hex); return [c.r * k, c.g * k, c.b * k]; };
 const ONE = new THREE.Vector3(1, 1, 1);
@@ -25,7 +25,7 @@ export class TrainView {
   private readonly nine: THREE.Mesh;
   private readonly m = new THREE.Matrix4(); private readonly back: THREE.Matrix4;
   /** `turn`: how its cars stand in the world for good, about the upright (rad). The scanned surfaces are read along each car's own axes, and those have to be the world's */
-  constructor(turn = 0, /** the last one is a room, with a hatch in its roof (car-nine.ts) */ private readonly hollow = false) {
+  constructor(turn = 0, /** the last one is a room, with a hatch in its roof (car-nine.ts) */ private readonly hollow = false, /** with the low rail along its roofs that is solid there (train.ts, RAIL) */ railed = false) {
     { const c = Math.cos(turn), s = Math.sin(turn), p = positionGeometry, x = p.x.mul(c).sub(p.z.mul(s)), z = p.x.mul(s).add(p.z.mul(c)), H = HATCH; this.whole = instanceIndex.notEqual(NINE).or(p.y.lessThan(2.5)).or(this.hatch.lessThan(0.5)).or(x.lessThan(H.x0)).or(x.greaterThan(H.x1)).or(z.lessThan(H.z0)).or(z.greaterThan(H.z1)); }
     this.back = new THREE.Matrix4().makeRotationY(-turn);
     const { hx, hz, roof, rails } = CAR, id = new THREE.Matrix4(), body = new Shape(), top = new Shape(), glow = new Bake(), r = new Rng('nine coaches'), pick = (a: number, z: number): number => a + (z - a) * r.next();
@@ -66,6 +66,11 @@ export class TrainView {
     for (const s of [1, -1]) { top.box([s * hx - (s > 0 ? 0.06 : 0), roof - 0.02, -hz], [s * hx + (s > 0 ? 0 : 0.06), roof + 0.018, hz], P('plain', 0.36, 0.3, 0.19, { wet: 0.25 }), { bevel: 0.006 }); top.box([-hx, roof - 0.02, s * hz - (s > 0 ? 0.08 : 0)], [hx, roof + 0.018, s * hz + (s > 0 ? 0 : 0.08)], P('plain', 0.36, 0.3, 0.19, { wet: 0.25 }), { bevel: 0.006 }); }
     // the irons his hook takes
     for (const i of IRONS) if (i.car === 0) { const o = Math.sign(i.at.x); b.box(id, o * (hx + 0.05), roof + 0.1, i.at.z, 0.045, 0.2, 0.045, brass); b.box(id, o * (hx + 0.05), roof + 0.3, i.at.z, 0.09, 0.03, 0.13, brass); glow.box(id, o * (hx + 0.05), roof + 0.24, i.at.z, 0.045, 0.045, 0.045, hue(0xffa040, 1.6)); }
+    // the rail along both sides, for a fight up there: two pipes on posts, the upper one of brass, and on over the gap to the next car
+    if (railed) for (const s of [1, -1]) {
+      const x = s * (hx - RAIL.half), to = hz + CAR.gap / 2; body.tube([[x, roof + RAIL.high - 0.04, -to], [x, roof + RAIL.high - 0.04, to]], 0.04, brass, 8); body.tube([[x, roof + 0.36, -to], [x, roof + 0.36, to]], 0.024, steel, 6);
+      for (let k = 0; k <= 12; k++) { const z = (k - 6) * ((hz - 0.1) / 6); b.box(id, x, roof + (RAIL.high - 0.06) / 2, z, 0.024, (RAIL.high - 0.06) / 2, 0.024, steel); b.box(id, x, roof + 0.016, z, 0.05, 0.016, 0.07, dark); }
+    }
     // the plate over the gap
     b.box(id, 0, roof - 0.06, hz + CAR.gap / 2, hx - 0.25, 0.04, CAR.gap / 2 + 0.1, steel);
     const tint = attribute('color', 'vec3') as unknown as ReturnType<typeof vec3>, plain = new THREE.MeshStandardNodeMaterial({ metalness: 0.15, roughness: 0.6 }); plain.colorNode = (attribute('aTint', 'vec4') as unknown as { rgb: ReturnType<typeof vec3> }).rgb.mul(mx_noise_float(positionGeometry.mul(3)).mul(0.05).add(0.12));
