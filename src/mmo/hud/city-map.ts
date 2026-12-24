@@ -35,6 +35,9 @@ export const foesOf = (id: string, done: (quest: string) => boolean, his: number
 /** What he is told of the place he stands in: of a district, of a part of one (`in`), or of a place in a matched district that keeps its own levels (`fixed`).
  *  A part whose own levels are his has nothing to tell: over the stair up the New Tower, levels 3 to 5, stood what is true of its floors 16 to 18 */
 export const foesIn = (a: { id: string; in?: string; fixed?: true; levels?: readonly number[] }, done: (quest: string) => boolean, his: number): Foes | null => (a.fixed ? (!farAbove(a.levels, his) ? null : metAt(a.levels![0]!, his) < a.levels![0]! ? 'above' : 'far') : a.levels && !farAbove(a.levels, his) && !bites(a.levels[0]!, his) ? null : foesOf(a.in ?? a.id, done, his, true));
+/** The place whose title comes up as he walks in: its name, and whether it warns him. The parts of a district have one name, and 'Red Door' came large four times on the way from its
+ *  stage to its stair, each time with other levels */
+export const calledAs = (a: Parameters<typeof foesIn>[0] & { name: string }, done: (quest: string) => boolean, his: number): string => `${a.name}${warns(foesIn(a, done, his)) ? ', above him' : ''}`;
 export type Foes = 'far' | 'above' | 'bites' | 'meets';
 /** is that a warning? */ export const warns = (is: Foes | null | undefined): boolean => is === 'far' || is === 'above';
 export const SAYS: Readonly<Record<Foes, string>> = { far: 'Far above your level', above: 'Above your level', bites: 'Gangs a level above you', meets: 'Gangs matched to your level' };
