@@ -615,7 +615,8 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   behind one of the doors misses; he knocks and hears another home at each. A rail stands across its north end.
 - **Winning a stage is never a worse way in than losing it** (24 December 2026): a stage that is lost begins again with
   all his health, so whoever comes from the stage before takes a breath and has at least 60 % of it; whoever has more
-  keeps it. In the last duel, and wherever else a duel's stages are beats of their own (missions 9, 10, 17 and 18).
+  keeps it. For every mission, 1 to 20 (decided by the lead): as a beat begins that holds a fight, once a beat, not between
+  the waves of one fight, and never in the open city.
 - **Whoever loses finds the same fight a little kinder** (the builder's own choice, asked for by the lead): in a beat of a
   mission the blows are worth 0.85 of themselves after one defeat, 0.7 after two and 0.6 from the third on, until he is
   past it. Missions 1, 2, 4, 7 and 20 had no such help in the city. Bosses who ease by themselves get it on top. Nothing
