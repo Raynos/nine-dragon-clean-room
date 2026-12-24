@@ -9,7 +9,7 @@ const spot = (n: number, along: number, out: number, turn: number, y = Y): Mark 
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 const SPAN = box(-66.5, BRIDGE.east, 11, 30, BRIDGE.z0 - .4, BRIDGE.z1 + .4), BANK = box(-90, -64.6, 11, 31, Z0 - 1, Z1 + 1);
 export const card: Card = {
-  id: 'black-streets-west', partOf: 'black-streets', number: 12, name: 'Black Streets', stops: { stop: 'Lamp Bank' },
+  id: 'black-streets-west', partOf: 'black-streets', number: 12, name: 'Black Streets', open: true, stops: { stop: 'Lamp Bank' },
   box: BANK, walk: [BANK, SPAN], joins: [{ at: { x: BRIDGE.east + .3, y: Y, z: (BRIDGE.z0 + BRIDGE.z1) / 2 }, to: 'black-streets' }],
   spots: {
     stop: spot(9, 3.6, 2.2, 180), /** where he gets up after he was beaten */ rise: spot(10, 3.6, 2.4, 90), contract: spot(10, 1, 2.2, -90),

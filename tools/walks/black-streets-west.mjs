@@ -22,6 +22,6 @@ export default [
   ['crate', 120, async (w) => {
     await w.put([-69.3, Y, 125.4], w.WEST, 1500); const v = await w.until((q) => q.use, 6); w.check('the board has work', v.use === 'Look for work', w.text(v)); await w.key('KeyE'); await w.wait(900); w.say('   it says:', await w.words(400)); w.check('he takes the crate\'s', await w.press('It came by boat'), ''); /* (the board closes by itself) */ await w.wait(1500);
     await goes(w, 'to the boatman', [[-68.8, 120.3], [-68.8, 114]]); await w.e.walk(-67.4, 112.4, .5, 8, { flat: true }); await use(w, 'the crate is to be had');
-    await goes(w, 'with it to the hall', [[-68.8, 114], [-68.8, 120.3], [-70.6, 127.4], [-72.2, 129.3], [-73, 131.2], [-74.2, 135], [-76.6, 138.5], [-77.6, 143], [-79.4, 147.2]]); await use(w, 'and he takes it');
+    await goes(w, 'with it to the hall', [[-68.8, 114], [-68.8, 120.3], [-70.6, 127.4], [-72.2, 129.3], [-73, 131.2], [-74.2, 135], [-76.6, 138.5], [-77.6, 143], [-79.4, 147.2]]); await w.e.walk(-78, 147.8, .4, 8, { flat: true }); await use(w, 'and he takes it');
   }],
 ];
