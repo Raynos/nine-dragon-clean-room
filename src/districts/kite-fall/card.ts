@@ -16,7 +16,7 @@ export const card: Card = {
     // (and short sticks that hang in the air over the way, knee high)
     ...[[190.6, 195.6, -61.4, -53.4], [207, 216.6, -12.4, -2.8]].map(([x0, x1, z0, z1]) => ({ min: { x: x0!, y: Y + .6, z: z0! }, max: { x: x1!, y: Y + 1.3, z: z1! } })),
     // (and what is left of old chairs, before the bridge: there one fights)
-    ...[[213.8, 217.7, 19.9, 31], [218, 221.8, 27, 31], [215.6, 218.4, 33.4, 34.8]].map(([x0, x1, z0, z1]) => ({ min: { x: x0!, y: Y + .1, z: z0! }, max: { x: x1!, y: Y + 1.35, z: z1! } }))] } : {}),
+    ...[[212.6, 217.7, 13.6, 31], [218, 221.8, 27, 31], [215.6, 218.4, 33.4, 34.8]].map(([x0, x1, z0, z1]) => ({ min: { x: x0!, y: Y + .1, z: z0! }, max: { x: x1!, y: Y + 1.35, z: z1! } }))] } : {}),
   joins: [{ at: { x: 181.4, y: Y, z: -70.6 }, to: 'goodnight-bridge-end' }],
   spots: {
     /** where he gets up after he was beaten */ rise: spot(184.4, -61.4, 40), yard: spot(201, -37, 180), camp: spot(224.6, 32.6, 180), end: spot(PLATFORM.x, PLATFORM.z, PLATFORM.turn, BRIDGE), view: spot(178.4, 76.4, -47, BRIDGE),
