@@ -10,6 +10,8 @@ const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 export const card: Card = {
   id: 'floating-market', partOf: 'riverside', number: 10, name: 'Riverside', open: true, stops: { stop: 'Floating Market' },
   box: box(-37.9, 9, 59, 82, -112, -70.8),
+  // (the lantern makers' box lies over its southern quay, and there its board said nothing)
+  floor: [[-38.4, -112], [9, -112], [9, -95.4], [3.4, -95.4], [3.4, -76.9], [-20.2, -76.9], [-20.2, -70.9], [-38.4, -70.9]],
   // the yard's earth is dug out between the houses, down to the bed of the basin and the canal
   rooms: PITS,
   // what was painted on the yard's earth, and would hang over the water
