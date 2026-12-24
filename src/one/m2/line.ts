@@ -12,6 +12,7 @@
 //   const king = six.king(3, (e) => {});       the Rail King on the last roof (src/rides/city-king.ts), and Tao before him; king.begins(): from there the train is his, and goes to and fro.
 //                                             king.yielded: he kneels; king.asks: what to press under an arm, for the beat's `prompt`. A fall ends on the roof before him by itself
 //                                             (event 'again'); a lost beat goes on with six.again(). six.kingless() takes him away, and the train is this one's again
+//   six.dead(true);  six.glow = 0.6;         no power and no lamp in it (mission 19); how bright the sparks of its brake are, by the car he is on
 //   six.puts('start');                        him, at one of those places
 //   six.inside                                the game told from the middle of its floor, with the city's own axes (Standing, talks): put people at six.nine.told('king')
 //   in the part's own draw: six.draw(dt, k);   in its end: six.stop();
@@ -28,7 +29,7 @@ import { CityTrain, line, TRACK, type End } from '../../rides/city-train';
 import { RAIL_SCANS } from '../../rides/rail-skin';
 import type { CarNine, NineMark } from '../../rides/car-nine';
 import { CAR, IRONS, NINE, type Roofs } from '../../rides/train';
-import { TrainView } from '../../rides/train-view';
+import { BrakeSparks, TrainView } from '../../rides/train-view';
 import { Frame } from '../../zone/stories/as';
 import { partsOf, type Parts } from '../../yard/parts';
 import { RAIL_KING } from './folk';
@@ -43,6 +44,7 @@ const UNDER = 12, LOW = 3, LEDGE = 3, LOOKS = 1, BESIDE = 14;
 /** m/s: slow enough that the city stays round a whole fight, 300 m of it */ export const PACE = 4;
 export interface Signal { /** where the middle of the train stands (x) */ x: number; /** so long (s) */ secs: number }
 
+const ALONG = new THREE.Matrix4().makeRotationY(Math.PI / 2);
 export class SixTen {
   readonly train: CityTrain; private readonly rides: Rides; private readonly view = new TrainView(Math.PI / 2, true); /** car nine from inside, as it is seen; `van.bag` says how the brown bag lies there */ readonly van: Van; private readonly hooks = new CarHooks(); private readonly way: WayBack;
   private readonly cars: THREE.Matrix4[]; private was: { hooks: Game['hero']['moreHooks']; aboard: Back['aboard'] } | null = null;
@@ -59,8 +61,11 @@ export class SixTen {
     this.parts = await partsOf(RAIL_KING, 'npc').catch(() => undefined);
     await this.van.fills().catch((e: unknown) => { console.warn('nothing lies on the racks of car nine:', e); });
     // (the city gives whatever is new in it its own lamps, a picture or two later: a shader made before that is made twice, and until then the cars have no sides)
-    if (view?.makes) for (let n = 0; n < 2; n++) { for (let i = 0; i < 4; i++) await new Promise((ok) => requestAnimationFrame(ok)); await view.makes(this.view.group); await view.makes(this.van.group); await view.makes(this.masts.group); }
+    if (view?.makes) for (let n = 0; n < 2; n++) { for (let i = 0; i < 4; i++) await new Promise((ok) => requestAnimationFrame(ok)); await view.makes(this.view.group); await view.makes(this.van.group); await view.makes(this.masts.group); if (this.sparks) await view.makes(this.sparks.group); }
   }
+  /** 0 to 1 */ glow = 0; private sparks: BrakeSparks | null = null;
+  /** with no power, or as it always is */
+  dead(yes: boolean): void { this.view.power.value = yes ? 0 : 1; if (yes && !this.sparks) { this.sparks = new BrakeSparks(0); this.city.scene.add(this.sparks.group); } }
   /** the ground for whoever fights on it */
   get roofs(): Roofs { return this.train.roofs; }
   get aboard(): boolean { return this.train.aboard; }
@@ -110,11 +115,12 @@ export class SixTen {
     const to = this.way.find(); if (to) { city.put({ at: { ...to.at, y: to.at.y + 0.04 }, facing: to.facing }); return; }
     const at = this.roofs.nearest(hero.pos), men = fight.foes.filter((f) => f.alive); if (at && !men.some((f) => Math.hypot(f.pos.x - at.x, f.pos.z - at.z) < CAR.hx)) city.put({ at: { ...at, y: at.y + 0.04 }, facing: hero.facing });
   }
-  private readonly q = new THREE.Quaternion(); private readonly at = new THREE.Vector3(); private readonly one = new THREE.Vector3(1, 1, 1);
+  private readonly turned = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly at = new THREE.Vector3(); private readonly one = new THREE.Vector3(1, 1, 1);
   /** Once a picture, `k` of the way from the last tick to the next. A car that is whole in the rock is not drawn: behind the cliff lies the open sea */
   draw(dt: number, k = 1): void { this.train.ride.cars.forEach(({ pose, prev }, i) => { if (pose.x < TRACK.from - CAR.hz || pose.x > TRACK.to + CAR.hz) { this.cars[i]!.makeScale(0, 0, 0); return; } this.cars[i]!.compose(this.at.set(prev.x + (pose.x - prev.x) * k, pose.y, pose.z), this.q.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w), this.one); }); this.view.draw(this.cars);
+    /* (the cars' own shapes are turned in the city, and the sparks know only a car that lies along z) */ this.sparks?.update(dt, this.glow, this.turned.copy(this.cars[this.train.ride.aboard ?? NINE]!).multiply(ALONG), this.train.v);
     this.masts.draw(dt, this.his?.arms ?? null); this.view.hatch.value = this.nine.open ? 1 : 0; this.van.draw(dt, this.cars[NINE]!, this.nine, this.city.camera.position, this.train.ride.aboard === NINE);
     this.room.group.position.setFromMatrixPosition(this.cars[NINE]!); this.room.group.visible = this.room.group.position.y > 1; this.room.follow();
   }
-  stop(): void { this.kingless(); this.on(false); this.masts.stop(); this.van.stop(); line.taken = false; this.train.end(); this.room.group.removeFromParent(); this.view.group.removeFromParent(); this.view.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); }
+  stop(): void { this.kingless(); this.on(false); this.masts.stop(); this.van.stop(); line.taken = false; this.train.end(); this.room.group.removeFromParent(); this.sparks?.group.removeFromParent(); this.view.group.removeFromParent(); this.view.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); }
 }
