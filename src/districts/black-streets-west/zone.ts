@@ -1,4 +1,4 @@
-// What there is to do on the west bank: the men who take their share of every boat, a crate and a purse to carry; three finds, one of them up the pipes, and the long view.
+// What there is to do on the west bank: the men who take their share of every boat, a crate and a purse to carry; three finds, one of them at the foot of the pipes behind the gang, and two long views.
 import type { DenFoe } from '../../foes/dens';
 import { OWN } from '../../foes/kinds';
 import { each, workOf, type Ground, type Job } from '../../zone/grounds';
@@ -15,7 +15,7 @@ const M = at(5, 4.4, 2.8), round = (m: typeof M) => ({ min: { x: m.x - ROUND, y:
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [10, 12], rares: [], spots, people, keepers: ['tea', 'trader'], quiet: [spots.tea!.at, spots.trader!.at], board: spots.contract!.at,
   finds: {
-    views: [{ id: 'river', name: 'Lamps on the black river', on: spots.river!, from: spots.river!.facing - 1.1, to: spots.river!.facing + 1.1, shows: 70, down: .2 }, { id: 'up', name: 'Over Lamp Bank', on: spots.up!, from: spots.up!.facing - 1.1, to: spots.up!.facing + 1.1, shows: 70, down: .4 }],
+    views: [{ id: 'river', name: 'Lamps on the black river', on: spots.river!, from: spots.river!.facing - 1.1, to: spots.river!.facing + 1.1, shows: 70, down: .2 }, { id: 'down', name: 'Down Lamp Bank', on: spots.down!, from: spots.down!.facing - 1.1, to: spots.down!.facing + 1.1, shows: 70, down: .2 }],
     hidden: [{ id: 'crates', look: 'satchel', on: spots['find 1']!, holds: { pockets: 8 } }, { id: 'hall', look: 'bundle', on: spots['find 2']!, holds: { pockets: 9 } }, { id: 'pipes', look: 'red-chest', on: spots['find 3']!, holds: { pockets: 13 } }],
   },
   camps: [
