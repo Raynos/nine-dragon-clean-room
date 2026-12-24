@@ -1,7 +1,5 @@
 // The Dyers' Hall under the Night Market by keys: down its hanging stair, once round the hall between the vats and the lines, and up again; both gangs; the cloth to the blue vat; and up the scaffold to the catwalk.
 export const save = 'after-mission-6', as = { level: 6, coins: 200 };
-// (its one word is not on the card: it opens the gap in the great floor's railing too)
-export const reads = [['src/districts/dyers-hall/stands.ts', 'STANDS = false', 'STANDS = true']];
 const UPPER = 226, Y = 211;
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x, y, z }; }), say = (q) => [q.x, q.y, q.z].map((v) => v.toFixed(1)).join(', ');
 async function goes(w, what, way) {
