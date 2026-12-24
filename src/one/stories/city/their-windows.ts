@@ -31,6 +31,7 @@ type Where = 'ridge' | 'ledge' | 'beach' | 'night';
 const START: Readonly<Record<M16Beat, Beat>> = { ridge, siu, lamps, cable, door, clash, beach, wheel, supper, count, nine, goes };
 /** whose lines may be said, from that beat on */ const SCENES: Partial<Readonly<Record<M16Beat, string | null>>> = { ridge: null, siu: 'run', lamps: null, count: 'count-play', goes: null };
 /** he is put somewhere else there, or things are made: nothing is to be seen until it is done */ const DARK: readonly M16Beat[] = ['door', 'beach', 'count'];
+/** where on the roofs he is put if he comes in there and not from the beat before */ const FRESH: Partial<Readonly<Record<M16Beat, keyof typeof MARKS>>> = { siu: 'ridge', cable: 'end', count: 'beside', nine: 'beside', goes: 'beside' };
 /** come back to, it begins at that earlier one */ const BACK: Partial<Readonly<Record<M16Beat, M16Beat>>> = { lamps: 'siu', wheel: 'beach', nine: 'count' };
 const placeOf = (id: string | undefined): Where => (M16.find((b) => b.id === id)?.place ?? 'ridge') as Where, after = (id: string | undefined, than: M16Beat): boolean => M16.findIndex((b) => b.id === id) > M16.findIndex((b) => b.id === than);
 /** the day ends with the supper; then he goes his own way, until he stands beside her */ const NIGHT: M16Beat = 'count';
@@ -53,8 +54,9 @@ const hers = (it: Here): Promise<void> => (it.body ??= (async () => { await hers
 /** the beats in their order: those of the day, or those of the night */
 export const parts = (t: Tools, it: Here, night: boolean): BeatPart[] => M16.filter((b) => (b.place === 'night') === night).map(({ id, step }: { id: M16Beat; step?: string }): BeatPart => ({ id, ...(step ? { step } : {}), ...(BACK[id] ? { back: BACK[id] } : {}), ...(DARK.includes(id) ? { dark: true as const } : {}), async start(fresh) {
   if (id in SCENES) t.scene(SCENES[id]!); await makes(it); const at = placeOf(id), cue = (game: Game, fresh_ = fresh): Cue => ({ game, place: game, other: () => null, tries: it.lost === id ? it.tries : 0, fresh: fresh_ }); stands(it, id);
+  /* (the page opened in it: he was put where there was no floor yet, fell 3 m from the ridge before Siu and 20 m from the ledge before Zhen, 24 December 2026) */ if (fresh && FRESH[id]) await comesTo(MARKS[FRESH[id]!]!.at);
   if (at === 'ridge' || at === 'night') return START[id](cue(it.roofs));
-  if (at === 'ledge') { if (id === 'door') { await comesTo(DOOR.at); it.ledge.game.put('start'); } return it.ledge.tells(START[id])(cue(it.ledge.game)); }
+  if (at === 'ledge') { if (id === 'door' || fresh) await comesTo(DOOR.at); if (id === 'door') it.ledge.game.put('start'); return it.ledge.tells(START[id])(cue(it.ledge.game)); }
   if (!it.sand.room.on) { await comesTo(DOOR.at); shored(it.sand.at.game); const m = IN.start!; await new Promise<void>((yes) => { it.sand.room.moves({ at: SAND.to(m.at.x, m.at.y, m.at.z), facing: m.facing + SAND.out }, yes); }); }
   return it.sand.at.tells(START[id])(cue(it.sand.at.game));
 } }));
