@@ -18,7 +18,9 @@ export const BUNKS_FREE: Readonly<Record<'empty' | 'open' | 'kept', readonly (re
 /** the one cable that goes up out of the hall */
 export const CABLE = { x: -77.2, z: -42.1, r: 1.15 } as const;
 /** shopfronts: the middle of each and its width, along the west wall and the east one */
-export const SHOPS = { west: [[-35.5, 4.4], [-30, 4.4], [-24.6, 4.4]], east: [[-39.5, 4.6], [-33.8, 4.4], [-16.6, 4.6], [-11, 4.4], [-5.4, 4.4]] } as const;
+export const SHOPS = { west: [[-30, 4.4], [-24.6, 4.4]], east: [[-39.5, 4.6], [-33.8, 4.4], [-16.6, 4.6], [-11, 4.4]] } as const;
+/** and the doors one goes in at (indoors.ts): along the west wall, along the east one, and x in the nave's south wall, by the telephone */
+export const INTO = { west: [-35.8], east: [-5.6, -1, 3.6], nave: [-53.9] } as const;
 /** the telephone hangs on the far wall, straight ahead of whoever comes through the wooden doors */
 export const PHONE: Vec = { x: -50.4, y: FLOOR, z: -46.2 };
 /** the double doors in the wooden wall. The city has them at x -50.4, where one looks at a bare wall; ours open on the tables */

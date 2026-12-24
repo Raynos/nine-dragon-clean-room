@@ -35,9 +35,9 @@ export const people: People = {
     stand('soup', -67, -2.05, 0, 'pot', 'vendor', { ...SOUP, hours: [5, 11] }), stand('cook-1', -67, -2.05, 0, 'pot', 'vendor', { voice: 'bun', hours: [11, 5] }), free('soup-eats', 0, 3, 0, 'eat', { ...SOUP, hours: [17, 21] }), stand('soup-night', -76.1, -3, 90, 'cup', 'watcher', { ...SOUP, hours: [21, 5] }),
     free('rice-noon', 1, 3, 0, 'eat', { ...RICE, hours: [12, 14] }), stand('rice-evening', -57, -13.9, -90, 'cup', 'watcher', { ...RICE, hours: [20, 24] }), stand('rice-night', -60.9, 3.3, 180, 'pockets', 'watcher', { ...RICE, hours: [0, 5] }),
     { id: 'noodles-keeper', ...card.spots['noodles-keeper']!, does: 'pot', role: 'vendor', dry: true }, ...table(1, L[3], 0), ...table(0, L[3], 2),
-    { id: 'trader-keeper', ...card.spots['trader-keeper']!, does: 'sell', role: 'vendor', dry: true }, keeper('east', 3), stand('buys-1', -57.3, -11.3, 90, 'over', 'customer'), ...table(0, L[2], 1), ...table(1, L[2], 3), keeper('east', 4), keeper('west', 2),
+    { id: 'trader-keeper', ...card.spots['trader-keeper']!, does: 'sell', role: 'vendor', dry: true }, keeper('east', 3), stand('buys-1', -57.3, -11.3, 90, 'over', 'customer'), ...table(0, L[2], 1), ...table(1, L[2], 3), keeper('west', 1),
     stand('talk-1', -58.3, -7.9, 200, 'tells', 'watcher'), stand('talk-2', -58.7, -9, 20, 'hears', 'watcher'),
-    ...table(1, L[1], 1), ...table(0, L[1], 0), keeper('west', 1), keeper('west', 0), ...table(0, L[0], 3), ...table(1, L[0], 2),
+    ...table(1, L[1], 1), ...table(0, L[1], 0), keeper('west', 0), ...table(0, L[0], 3), ...table(1, L[0], 2),
     // (at the bench by the third pier, with her back to the west wall)
     stand('mender', -76.15, -33, 90, 'fold', 'vendor', { ...MENDS, hours: [6, 12] }), free('mender-noon', 0, 1, 0, 'eat', { ...MENDS, hours: [12, 14] }), stand('mender-late', -76.15, -33, 90, 'fold', 'vendor', { ...MENDS, hours: [14, 19] }),
     free('mender-evening', 0, 0, 1, 'chats', { ...MENDS, hours: [19, 23] }), stand('mender-night', -78.2, -27.3, 90, 'pockets', 'watcher', { ...MENDS, hours: [23, 6] }),
