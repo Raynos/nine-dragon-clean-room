@@ -1,4 +1,4 @@
-// The wheel makers' street (D23), while it waits: the street kit takes its plan, and its shapes can be made.
+// The wheel makers' street (D23): the street kit takes its plan, and its shapes can be made.
 import { expect, test } from 'vitest';
 import { QUARTER } from '../../src/districts/wheel-makers/plan';
 import { ground, shapes, stood } from '../../src/districts/wheel-makers/shapes';

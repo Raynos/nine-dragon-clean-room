@@ -72,6 +72,8 @@ export const solids = (): Solid[] => [
   ...STANDS.map(([, x, y, z, hx, hz, high]) => solid([x - hx, x + hx, y, y + high, z - hz, z + hz])), solid([WHEEL.x - WHEEL.r - .1, WHEEL.x + WHEEL.r + .1, Y, WHEEL.y + WHEEL.r, WHEEL.z - .6, WHEEL.z + .6]),
 ];
 
+/** what is painted over a house's own doors */
+const OVER = (q: Wall): string => (q.paint === 'loft' ? 'sail-loft' : q.paint === 'tea' ? 'tea' : q.from >= COUNT[2] - .2 ? 'count-house' : 'winding-shop');
 const TRADES: readonly Trade[] = ['noodles', 'hardware', 'tea'];
 function wall(b: Block, q: Wall, n: number): void {
   const s = b.walls, foot = q.paint === 'inner' ? 0 : q.y0 === Y ? 1.2 : 0;
@@ -81,7 +83,7 @@ function wall(b: Block, q: Wall, n: number): void {
   for (const [i, h] of q.holes.entries()) {
     const seed = 400 + n * 11 + i * 3, y = q.y0 + h.from;
     if (h.is === 'window') { b.draw('window', at(h.at, y), q.out, { seed, wide: h.wide, high: h.high, open: (n + i) % 4 !== 1 }); if (q.paint !== 'shed' && q.y0 > Y) { if (i % 3 === 0) b.draw('washing', at(h.at, y - .3), q.out, { seed }); else if (i % 3 === 2) b.draw('cooler', at(h.at + .2, y - .75), q.out, { seed }); } }
-    if (h.is === 'door') { for (const e of [h.at - h.wide / 2 - .08, h.at + h.wide / 2 + .08]) draw(s, slabOf(q, e - .08, e + .08, q.y0, q.y0 + h.high + .1, -.05, T + .05), RED); draw(s, slabOf(q, h.at - h.wide / 2 - .16, h.at + h.wide / 2 + .16, q.y0 + h.high, q.y0 + h.high + .2, -.07, T + .07), RED); if (q.paint !== 'inner' && q.y0 === Y) { b.draw('board', at(h.at, Y + h.high + .35, .02), q.out, { seed, wide: Math.min(3, h.wide + .6), high: .7, open: true }); s.lamp({ at: at(h.at, Y + h.high + .1, .9), colour: WARM, power: 20, reach: 8, kind: 'lamp' }); } }
+    if (h.is === 'door') { for (const e of [h.at - h.wide / 2 - .08, h.at + h.wide / 2 + .08]) draw(s, slabOf(q, e - .08, e + .08, q.y0, q.y0 + h.high + .1, -.05, T + .05), RED); draw(s, slabOf(q, h.at - h.wide / 2 - .16, h.at + h.wide / 2 + .16, q.y0 + h.high, q.y0 + h.high + .2, -.07, T + .07), RED); if (q.paint !== 'inner' && q.y0 === Y) { b.draw('board', at(h.at, Y + h.high + .35, .02), q.out, { seed, wide: Math.min(3, h.wide + .6), high: .7, sign: OVER(q), open: true }); s.lamp({ at: at(h.at, Y + h.high + .1, .9), colour: WARM, power: 20, reach: 8, kind: 'lamp' }); } }
     if (h.is === 'shop') { const k = (n + i) % 3; b.draw('shop', at(h.at, Y), q.out, { seed: seed + 1, wide: h.wide, high: h.high, open: true, trade: TRADES[k]! }); b.draw('board', at(h.at, Y + 2.95, .02), q.out, { seed: seed + 2, wide: 3.2, high: .8, trade: TRADES[k]!, open: true }); s.lamp({ at: at(h.at, Y + 2.45, 1.15), colour: WARM, power: 30, reach: 8, kind: 'room' }); }
   }
   // a band between the storeys, and a sign out over the street from the corner of each front
@@ -121,8 +123,8 @@ export function more(b: Block): void {
   for (let x = YARD.x0 + 1.4; x < YARD.x1; x += 4.2) draw(s, [x - .2, x + .2, Y - 1, Y - .4, YARD.z, -117], DARK); const { x, y, z } = WHEEL; for (const e of [-.5, .5]) { for (const u of [-1.7, 1.7]) s.tube([[x + u, Y, z + e], [x, y, z + e]], .11, RED, 8); s.tube([[x - 1.1, Y + 1.4, z + e], [x + 1.1, Y + 1.4, z + e]], .07, DARK, 6); } s.tube([[x, y, z - .75], [x, y, z + .75]], .14, GOLD, 12, true); draw(s, [x - 2.1, x + 2.1, Y, Y + .16, z - .7, z + .7], OLD);
   for (const [lx, lz] of [[-203.4, -121.4], [-195.4, -121.6], [-187.8, -125.6]] as const) hangs(s, lx, 410.5, lz, 5.6, 60);
   // the lower walk: boards on arms, a lamp at every shed
-  draw(s, [WALK[0], WALK[1], LOW - .16, LOW, WALK[2], WALK[3]], PLANK); for (let q = WALK[2] + 1; q < WALK[3]; q += 4.5) draw(s, [WALK[0], WALK[1] - .1, LOW - .5, LOW - .16, q - .12, q + .12], DARK); for (const q of [-119.6, -110.5, -101]) { s.tube([[WALK[1] - .05, LOW, q], [WALK[1] - .05, LOW + 2.9, q], [WALK[1] - .7, LOW + 3.1, q]], .05, RED, 6); s.tube([[WALK[1] - .7, LOW + 2.72, q], [WALK[1] - .7, LOW + 3.04, q]], .15, { scan: 'plain', tint: [3.4, 1, .3], glow: .6 }, 12, true); s.lamp({ at: [WALK[1] - .9, LOW + 2.6, q], colour: [1, .5, .24], power: 24, reach: 9, kind: 'lamp' }); }
+  draw(s, [WALK[0], WALK[1], LOW - .16, LOW, WALK[2], WALK[3]], PLANK); for (let q = WALK[2] + 1; q < WALK[3]; q += 4.5) draw(s, [WALK[0], WALK[1] - .1, LOW - .5, LOW - .16, q - .12, q + .12], DARK); for (const q of [-119.6, -110.5, -101]) { /* (the lanterns along the rail are the sky cable's) */ s.tube([[WALK[1] - .05, LOW, q], [WALK[1] - .05, LOW + 2.75, q], [WALK[1] + .42, LOW + 2.75, q]], .05, RED, 6); s.lamp({ at: [WALK[1] - .9, LOW + 2.6, q], colour: [1, .5, .24], power: 24, reach: 9, kind: 'lamp' }); }
   // red lanterns on the tower's side, one after the other, on to its door; and over the way in to them a beam
   for (let q = STRIP.z1; q > STRIP.z0; q -= 3.9) { s.tube([[STRIP.x, Y + 3.3, q], [STRIP.x + .7, Y + 3.3, q]], .04, DARK, 5); s.tube([[STRIP.x + .6, Y + 2.7, q], [STRIP.x + .6, Y + 3.15, q]], .19, { scan: 'plain', tint: [3.6, .8, .2], glow: .6 }, 12, true); s.lamp({ at: [STRIP.x + .8, Y + 2.6, q], colour: [1, .4, .18], power: 22, reach: 7, kind: 'lamp' }); }
-  draw(s, [-184.7, -180.9, Y + 4, Y + 4.5, -131.9, -131.6], RED, { bevel: .03 }); b.draw('board', [-182.8, Y + 4.55, -131.55], 0, { seed: 921, wide: 3, high: .9, open: true }); for (const e of [-184.52, -181]) draw(s, [e - .16, e + .16, Y, Y + 4, -131.9, -131.6], RED);
+  draw(s, [-184.7, -180.9, Y + 4, Y + 4.5, -131.9, -131.6], RED, { bevel: .03 }); b.draw('board', [-182.8, Y + 4.55, -131.55], 0, { seed: 921, wide: 3, high: .9, sign: 'last-stair', open: true }); for (const e of [-184.52, -181]) draw(s, [e - .16, e + .16, Y, Y + 4, -131.9, -131.6], RED);
 }

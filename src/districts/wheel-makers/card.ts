@@ -1,4 +1,4 @@
-// The wheel makers' street, Engine Row (D23), 400 m up behind the tower with the last roof. It waits until it has been walked by keys and by thumb.
+// The wheel makers' street, Engine Row (D23), 400 m up behind the tower with the last roof.
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
 import { DRY, F1, GAP, LOW, PLANKS, R, STRIP, Y } from './where';
@@ -6,7 +6,7 @@ import { DRY, F1, GAP, LOW, PLANKS, R, STRIP, Y } from './where';
 const spot = (x: number, z: number, facing: number, y = Y): Mark => ({ at: { x, y: y + .05, z }, facing: facing * Math.PI / 180 });
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
-  id: 'wheel-makers', partOf: 'engine-row', number: 23, name: 'Engine Row', waits: true, stops: {},
+  id: 'wheel-makers', partOf: 'engine-row', number: 23, name: 'Engine Row', open: true, stops: {},
   box: box(-220, -174.4, 394, 416, STRIP.z0 - 1, -84.6), walk: [box(-219.6, -175.4, 394.5, 416, -131.9, -84.7), box(-182.9, -179.8, 399, 405, STRIP.z0 - 1, -131)],
   floor: [[-182.9, -157], [-180, -157], [-180, -131.9], [-174.6, -131.9], [-174.6, GAP.z], [PLANKS, GAP.z], [PLANKS, -84.6], [-211, -84.6], [-211, -95], [-219.6, -95], [-219.6, -121], [-207.2, -121], [-207.2, -131.9], [-182.9, -131.9]],
   // two low houses, the ground storeys of four terraces, two huts, the stubs of old props in the street, and what hangs over the lower walk
