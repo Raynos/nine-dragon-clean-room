@@ -9,7 +9,7 @@ import * as THREE from 'three/webgpu';
 import { abs, attribute, cameraPosition, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorld, positionWorld, select, smoothstep, step, texture, vec2, vec3 } from 'three/tsl';
 import { commonList } from '../../src/look/common';
 import { bakeNoise } from '../../src/look/noise';
-import { facade, roofTop } from './facade';
+import { concrete, facade, roofTop } from './facade';
 import { bayOf, digitAt, lampOf, shopFront } from './fronts';
 import { ROWS, letters } from './letters';
 
@@ -41,7 +41,7 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
     // the fronts of homes (storeys of 3 m, a window to every 2.9 m or so of wall, whose number along the wall comes with the corner) and of bare back walls (3.2 m): facade.ts
     const up = p.y.div(3).sub(as.sub(64).div(12)) as unknown as F, tall = select(back, float(3.2), float(3)) as unknown as F, floors = select(back, p.y.div(3.2), up) as unknown as F, un = floor(t.z), across = fract(t.z) as unknown as F, own = floor(t.w.add(0.5)), side = (fwidth(t.z) as unknown as F).max(0.004), soft = max(fwidth(p.y), 0.02) as unknown as F, storey = floor(floors);
     const front0 = facade({ no: un, across, storey, high: fract(floors).mul(tall), tall, own, side, soft, base: paint, patch, stain, y: p.y, along, near: by }), wall = worn(front0.colour as V);
-    let q = paint.mul(select(is(0).or(back), line(p.y.div(3.2) as unknown as F, 0.016).mul(0.22).oneMinus(), float(1))) as unknown as V;
+    let q = select(is(0), concrete({ at: on, flat, own, base: paint, stain, patch, y: p.y, near: by }), paint) as unknown as V;
     q = select(is(2).and(flat), paint.mul(max(line(p.x.div(0.9) as unknown as F, 0.03), line(p.z.div(0.9) as unknown as F, 0.03)).mul(0.25).oneMinus()).mul(hash(floor(p.x.div(0.9)).add(20000).add(floor(p.z.div(0.9)).mul(57))).mul(0.2).add(0.9)), q) as unknown as V;
     q = select(is(3).or(is(22)), paint.mul(line((select(flat, p.x, along) as unknown as F).div(0.5) as unknown as F, 0.3).mul(0.2).oneMinus()), q) as unknown as V;
     // glass in bands, 3.8 m a storey; and paper walls between posts. From far off the frames go dark and sink into the glass: a bright grid stood before all that was near. One office of eight still works

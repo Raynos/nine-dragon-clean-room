@@ -69,3 +69,12 @@ export function roofTop({ at, own, base, stain, trod, y, soft }: { /** its place
   const path: N = smoothstep(.06, .015, abs(trod.sub(.5))), wet: N = smoothstep(.62, .72, stain.mul(.6).add(trod.mul(.45)));
   let c: N = mix(base.mul(.7), felt, up.mul(.5).add(.35)); c = mix(c, vec3(.13, .13, .135), mended.mul(.7)); c = c.mul(seam.mul(.45).oneMinus()); c = mix(c, c.mul(1.35).add(.05), path.mul(.6)); return c.mul(wet.mul(.35).oneMinus());
 }
+
+/** Bare concrete, the city's beams, piers, arches and terraces, as it was cast: boards of 2.4 by 1.2 m with joints and tie holes, a tone for every pour, rust under the
+ *  holes, and on some high beams a coat of old paint, worn off along its foot */
+export function concrete({ at, flat, own, base, stain, patch, y, near }: { /** along the wall and up, or over the ground (m) */ at: N; flat: N; own: N; base: N; stain: N; patch: N; y: N; near: N }): N {
+  const h = (n: number): N => fract(hash(own.mul(19).add(6100)).mul(n)), up: N = smoothstep(120, 300, y), row: N = floor(at.y.div(1.2)), board: N = vec2(at.x.div(2.4).add(row.mod(2).mul(.5)), at.y.div(1.2)), one: N = hash(floor(board.x).mul(7).add(row.mul(113)).add(own).add(8200)), pour: N = hash(floor(at.y.div(3.6)).mul(31).add(own).add(floor(at.x.div(9.6)).mul(select(flat, float(17), float(0)))).add(8800));
+  const joint: N = max(lines(board.x, .012), lines(board.y, .024)), q: N = fract(board).sub(.5), wide: N = fwidth(board.x), hole: N = vec2(abs(q.x).sub(.32).mul(2.4), abs(q.y).sub(.27).mul(1.2)).length(), dot1: N = smoothstep(.055, .035, hole).mul(smoothstep(.06, .015, wide)), run: N = box(abs(q.x).mul(2.4), .755, .78, .02).mul(step(.62, one)).mul(smoothstep(.06, .015, wide)).mul(select(flat, float(0), float(1)));
+  const coat: N = list([[.4, .15, .09], [.2, .36, .3], [.42, .33, .15]], h(5)), painted: N = step(.62, h(11)).mul(up).mul(select(flat, float(0), float(1))).mul(patch.oneMinus()).mul(stain.mul(.5).oneMinus()).mul(.6);
+  let c: N = base.mul(one.mul(.16).add(pour.mul(.3)).add(.78)); c = mix(c, coat.mul(pour.mul(.3).add(.85)), painted); c = c.mul(joint.mul(.34).oneMinus()).mul(dot1.mul(.6).oneMinus()); return mix(c, vec3(.2, .085, .035), run.mul(near.mul(.15).add(.4)));
+}
