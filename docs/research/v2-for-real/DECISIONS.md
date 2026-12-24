@@ -430,3 +430,7 @@ whole run comes after it is open. This replaces "one clean whole run first".
   and then to the nearest free spot (sameSpot in src/core/safe-ground.ts).
 - **Rooms and coming back (24 December, decided by the lead for the owner):** nobody comes back inside a
   room. Whoever closes the page in one stands right before the door he went in by, and looks at it.
+- **The marksman in Temple Street (24 December, mission 8, decided by the lead for the owner):** he
+  stays, up in the incense makers' loft, for he was written into the scene. Whoever plays it for the
+  first time has to win within three tries at most. If that doesn't hold, he shoots slower or there is
+  one more thing to hide behind; there won't be fewer guards.

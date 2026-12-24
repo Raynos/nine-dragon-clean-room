@@ -14,7 +14,7 @@ export class Party {
   readonly men: Foe[] = []; private still = 0; private live = true;
   /** `door`: whose metres the places are in that they come to. The fight itself is the city's */
   constructor(readonly game: Game, private readonly door = new Doorway(), /** the ground's own ways, where the city knows none: whoever has no floor under him counts as lost there, and goes */ private readonly nav?: Nav) { game.fight.on((e) => { if (this.live && (e.type === 'hit' || e.type === 'hurt' || e.type === 'parry' || e.type === 'evade')) this.still = 0; }); }
-  comes(kind: string, at: Vec, facing: number, role?: GangRole): Foe { const { game, door } = this, f = send(game.fight, kind, game.fight.fighter.level, door.to(at.x, at.y, at.z), { facing: facing + door.out, committed: true, ...(this.nav ? { nav: this.nav } : {}) }); f.falls = 'his'; if (role) dressed(game, f, role); f.wake(); this.men.push(f); return f; }
+  comes(kind: string, at: Vec, facing: number, role?: GangRole, /** whoever stands where the others' ways don't lead */ own?: Nav): Foe { const { game, door } = this, f = send(game.fight, kind, game.fight.fighter.level, door.to(at.x, at.y, at.z), { facing: facing + door.out, committed: true, ...(own ?? this.nav ? { nav: own ?? this.nav } : {}) }); f.falls = 'his'; if (role) dressed(game, f, role); f.wake(); this.men.push(f); return f; }
   static out(f: Foe): boolean { return !f.alive || f.gone || f.yielded; }
   get up(): Foe[] { return this.men.filter((f) => !Party.out(f)); }
   tick(dt: number): void {

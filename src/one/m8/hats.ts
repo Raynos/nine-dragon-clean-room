@@ -8,6 +8,8 @@ import type { Vec } from '../../core/hook';
 import { fieldOf, type Perch } from '../../foes/field';
 import type { Foe } from '../../foes/foe';
 import { Party } from '../m4/fights';
+import { GridNav, type Nav, type Way } from '../../foes/nav';
+import { nearestOf, stillMen, type Waits } from '../../zone/stories/beats';
 
 export type Guard = 'shield' | 'baton' | 'marksman';
 export interface Door { id: 'barber' | 'stair'; word: string; /** before it, in the street */ at: Vec; /** where it lets him out */ out: Mark; /** and back the same way, from there. Left out: it is shut for good */ back?: Mark }
@@ -65,17 +67,29 @@ export class Street {
   end(): void { const field = fieldOf(this.o.fight), i = field.perches.indexOf(this.perch); if (i >= 0) field.perches.splice(i, 1); for (const e of this.ground.exits) { const k = field.exits.indexOf(e); if (k >= 0) field.exits.splice(k, 1); } }
 }
 
+/** The marksman's ways: his loft, where no way on foot leads, and so the city's floors know nothing of it; and down in the street the city's own. (Without the loft he had no floor under him, and was
+ *  taken for lost in the moment he came: nobody ever met him) */
+export class Lofty implements Nav {
+  private readonly loft: GridNav; private readonly split: number;
+  constructor(fight: Fight, private readonly street: Nav, { x, y, z }: Vec) { this.split = y - 1.5; this.loft = new GridNav(fight.phys, { min: { x: x - 3, y: y - 1, z: z - 3 }, max: { x: x + 3, y: y + 2.4, z: z + 3 } }); }
+  private of(p: Vec): Nav { return p.y > this.split ? this.loft : this.street; }
+  nearest(p: Vec, r?: number): Vec | null { return this.of(p).nearest(p, r); }
+  path(from: Vec, to: Vec, most?: number): Way[] | null { const nav = this.of(from); return nav === this.of(to) ? nav.path(from, to, most) : null; }
+  lineClear(from: Vec, to: Vec): boolean { const nav = this.of(from); return nav === this.of(to) && nav.lineClear(from, to); }
+}
+
 /** The fight as a beat. The officer shouts, the noodle man answers him, and when the last guard has gone the place shows the helmet: show('hats helmet', 'lies') */
 export const hats: Beat = ({ game }) => {
   const ground = groundOf(game.marks) ?? plain(game.marks.hats?.at.y ?? 0), party = new Party(game); let t = 0, hush: (() => void) | null = null, said = 0; game.put(ground.start);
-  const street = new Street({ fight: game.fight, sends: (kind, m) => party.comes(kind, m.at, m.facing), puts: (m) => { game.put(m); }, through: () => { game.sound('door'); } }, ground);
+  const street = new Street({ fight: game.fight, sends: (kind, m) => party.comes(kind, m.at, m.facing, undefined, kind === 'marksman' && !game.fight.nav.nearest(m.at, 1) ? new Lofty(game.fight, game.fight.nav, m.at) : undefined), puts: (m) => { game.put(m); }, through: () => { game.sound('door'); } }, ground);
+  /* (up to the marksman leads the stair behind the second door, and no other way) */ const next = nearestOf(() => party.up, () => game.hero.pos), high = (): boolean => street.left === 1 && party.up.some((f) => f.pos.y > game.hero.pos.y + 3);
   return {
-    hands: 'all',
+    hands: 'all', get still() { return stillMen(street.left, ALL, 'Beat the guards in the street', high() ? 'Beat the marksman up in the loft' : 'Beat the last guard in the street'); }, get to() { return high() ? ground.doors[1]!.at : next(); },
     use: () => { const d = street.door(); return d && { at: d.back ? d.door.out.at : d.door.at, word: d.back ? 'Go down again' : d.door.word, press: () => { street.goes(d); } }; },
     tick(dt) {
       t += dt; if (said === 0 && t > 0.6) { said = 1; hush = game.says('m8/hats.offence'); } if (said === 1 && t > 4.2) { said = 2; hush?.(); hush = game.says('m8/hats.funeral'); }
       street.tick(dt); party.tick(dt); if (game.fight.fighter.down) return 'lost'; if (!street.over) return 'on'; game.show('hats helmet', 'lies'); return 'done';
     },
     stop() { hush?.(); street.end(); party.clear(); },
-  };
+  } as Waits;
 };

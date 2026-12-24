@@ -11,7 +11,7 @@ import { comesTo } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
 import { planOf, street } from '../../../zone/people';
 import { as } from '../../../zone/stories/as';
-import { Beats, type BeatPart } from '../../../zone/stories/beats';
+import { Beats, type BeatPart, stillOf } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { finishes, ticks } from '../../../zone/stories/ticks';
 import { AtDoor, type Doorway } from '../../m3/where';
@@ -96,7 +96,7 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], row = (): Row => rowOf(beat()), inner = (): boolean => INNER.includes(row().id);
   const offer = { id: 'the burying', get at() { return waits(row()); }, reach: 2.4, get word() { return inner() ? 'Go on: The Burying' : COMES[row().in].word; }, press: () => { void o.covered?.(() => { plays(t, it); }); } };
   return {
-    says: () => (it.beats ? null : inner() ? 'Go back to the temple\u2019s gate in Temple Street' : COMES[row().in].says), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : waits(row())),
+    count: () => stillOf(it.beats), says: () => (it.beats ? stillOf(it.beats)?.text ?? null : inner() ? 'Go back to the temple\u2019s gate in Temple Street' : COMES[row().in].says), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : waits(row())),
     tick() { const { pos, dead } = o.game.hero; for (const c of [it.tops, it.yard]) c.room.tick(); if (far(pos, waits(row())) < MAKES) void makes(t, it); if (it.beats || !it.again || !o.calm || dead) return; it.again = false; void o.covered?.(() => { plays(t, it); }); },
   };
 }
