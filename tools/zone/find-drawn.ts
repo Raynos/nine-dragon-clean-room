@@ -51,6 +51,8 @@ export interface SeenOnly { p: Vec; out: readonly [number, number]; off: number;
 /** m: how far a point may lie off a piece's line, across it and up and down; between two points of one piece; the shortest piece; half a body's thickness; and the least height it has */
 const STRAY = .12, STEP = .2, APART = 1.7, SHORT = .5, HALF_THICK = .05, /** m: how high a body goes over a level floor, and over steps, which drop away under whoever runs down them */ LEVEL = 1.1, SLOPES = 1.4;
 /** One long body for each straight piece of such a railing: from a, to b, the floor's height at both, and how high it goes */
+/** m a metre: no railing climbs more, those are two storeys, one over the other */
+const STEEP = 1.2;
 export interface Piece { a: readonly [number, number, number]; b: readonly [number, number, number]; high: number }
 /** `runs(p, out)`: is the railing still drawn there? By it a body goes on to the railing's own end */
 export function piecesOf(found: readonly SeenOnly[], runs: (p: Vec, out: readonly [number, number]) => boolean = () => false): Piece[] {
@@ -61,7 +63,7 @@ export function piecesOf(found: readonly SeenOnly[], runs: (p: Vec, out: readonl
     // (the longest line through two of them that others lie on, with no wide gap between: taken first)
     let best: typeof pts = []; const all = [...left];
     for (const a of all) for (const b of all) {
-      const dx = b.x - a.x, dz = b.z - a.z, long = Math.hypot(dx, dz); if (a === b || long > APART * 2 || long < .3) continue; const ux = dx / long, uz = dz / long, up = (b.y - a.y) / long, t = (q: typeof a): number => (q.x - a.x) * ux + (q.z - a.z) * uz;
+      const dx = b.x - a.x, dz = b.z - a.z, long = Math.hypot(dx, dz); if (a === b || long > APART * 2 || long < .3) continue; const ux = dx / long, uz = dz / long, up = (b.y - a.y) / long, t = (q: typeof a): number => (q.x - a.x) * ux + (q.z - a.z) * uz; if (Math.abs(up) > STEEP) continue;
       const on = all.filter((q) => Math.abs((q.x - a.x) * uz - (q.z - a.z) * ux) < STRAY && Math.abs(q.y - a.y - up * t(q)) < STEP).sort((p, q) => t(p) - t(q)), at = on.indexOf(a); let i = at, k = at; while (i > 0 && t(on[i]!) - t(on[i - 1]!) < APART) i--; while (k < on.length - 1 && t(on[k + 1]!) - t(on[k]!) < APART) k++;
       if (k - i + 1 > best.length) best = on.slice(i, k + 1);
     }

@@ -23,7 +23,7 @@ import { Climber } from '../../src/move/climber';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
-import { CARDS, laters, looksOf, spread, type Box, type Card } from '../../src/zone/city/district';
+import { CARDS, laters, looksOf, settle, spread, type Box, type Card } from '../../src/zone/city/district';
 import { edge, type Row } from '../../src/zone/city/edges';
 import type { Game } from '../../pages/one/types';
 import { Edge, closed, gateSolid, shuts } from '../../src/zone/city/edge';
@@ -290,7 +290,8 @@ function passes3(place: Place, p: Vec, [ox, oz]: readonly [number, number], /** 
 /** Of the pieces for one district those that shut no way: with them he comes from each of its places and gates to the same others as before. One that shuts a way is halved, and the half that still does is
  *  left out: a railing's row of finds may run on across the head of a flight */
 function openOnly(card: Card, pieces: readonly Piece[]): Piece[] {
-  const starts = [...Object.values(card.spots).map((q) => q.at), ...(card.ways ?? []).map((w) => w.at), ...(card.joins ?? []).map((w) => w.at)].map((at) => nav.nearestId(at, 1.5)).filter((f) => f >= 0);
+  const spots: Vec[] = []; /* (with the places of a later part of the story) */ for (const over of [false, true]) { settle(() => over); spots.push(...Object.values(card.spots).map((q) => q.at)); } settle(() => false);
+  const starts = [...spots, ...(card.ways ?? []).map((w) => w.at), ...(card.joins ?? []).map((w) => w.at)].map((at) => nav.nearestId(at, 1.5)).filter((f) => f >= 0);
   const groups = (): string => { const of = new Map<number, number>(); return starts.map((f, i) => { if (!of.has(f)) { const todo = [f]; of.set(f, i); while (todo.length) for (const g of nav.beside(todo.pop()!)) if (g >= 0 && !of.has(g)) { of.set(g, i); todo.push(g); } } return of.get(f)!; }).join(); };
   const by = `laid ${card.id}`, was = groups(), kept: Piece[] = [], todo = [...pieces], close = (q: Piece): void => { const { min, max, on } = shuts(bodyOf(rowOf(q) as unknown as Parameters<typeof bodyOf>[0])); nav.close(min, max, by, on); };
   while (todo.length) {
