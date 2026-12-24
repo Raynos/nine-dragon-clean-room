@@ -1,6 +1,6 @@
 // What joins the city's floors in this hall, for good: plates flush with them, solid and not drawn. Whoever feels the enemies' floors (src/zone/city/bake.ts) needs them too.
 import type { Solid } from '../../core/place';
-import { FLIGHTS, FLOOR, HALL, REEL, STAIR_X as X, STANDING } from './where';
+import { DOORS, FLIGHTS, FLOOR, HALL, REEL, STAIR_X as X, STANDING } from './where';
 
 /** from x to x, from z to z */
 const PLATES = [
@@ -12,6 +12,8 @@ const PLATES = [
   [-63.3, HALL.x1 - 0.1, -0.5, 1.6],
   // the nave, whose slabs meet with the same slits right across it (x -61.3, -51.8 and -48.8)
   [-70, -36, -58.5, -46.2],
+  // the sill under the captain's doors: between this floor and the wheels' lay a slot of a metre, 3 m deep, and no arrow led out of the wheels' hall once its doors were open (the leaves turn a hand's breadth over it)
+  [DOORS.x - DOORS.half, DOORS.x + DOORS.half, -59.5, -58.45],
 ] as const;
 export const plates = (): Solid[] => PLATES.map(([x0, x1, z0, z1]) => ({ x: (x0 + x1) / 2, y: FLOOR - 0.25, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: 0.25, hz: (z1 - z0) / 2, tone: 'floor' }));
 /** the drum of wire in the nave */
