@@ -1,0 +1,10 @@
+{
+  "id": "stoker/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, The Stoker, moved to the slag heap",
+  "hears": "near",
+  "steps": [
+    { "id": "take", "who": "stoker", "text": "Take the gloves. I've got nothing left to burn that needs them.", "tone": "tired" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,10 @@
+{
+  "id": "stoker/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, The Stoker, moved to the slag heap",
+  "hears": "near",
+  "steps": [
+    { "id": "still", "who": "stoker", "text": "Still no door.", "tone": "level" }
+  ],
+  "skip": ""
+}

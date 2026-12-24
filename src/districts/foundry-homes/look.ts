@@ -12,6 +12,7 @@ import { card } from './card';
 import { breath, Crane } from './crane';
 import { QUARTER } from './plan';
 import { edge } from './shapes';
+import { STANDS as HEAP } from '../slag-heap/card';
 import { bars, barsAt, begin, Shift } from './shift';
 import { bed, WHISTLE, type Bed } from './sound';
 import { RANGE, SIGNS, TUBS, Y } from './where';
@@ -19,7 +20,7 @@ import { BREATHES, FIRE, RIDES } from './works';
 import { zone } from './zone';
 
 const all = lookOf(card.id, QUARTER, edge, zone);
-/** what is tipped behind the wall: its glow over the roofs, and the sparks that fly up from it */ const TIPS = { x: -121.5, z: 165 } as const;
+/** what is tipped behind the wall: its glow over the roofs, and the sparks that fly up from it; as long as the heap itself (slag-heap) is shut */ const TIPS = { x: -121.5, z: 165 } as const;
 class Embers {
   private readonly by = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(9, 2.9, .5) }); readonly mesh: THREE.InstancedMesh; private t = 0; private readonly m = new THREE.Matrix4();
   constructor(private readonly many: number) { this.mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(.05, .05, .05), this.by, many); this.mesh.frustumCulled = false; this.mesh.name = 'embers over the wall'; this.draw(0); }
@@ -40,7 +41,7 @@ export const load: typeof all = async (o) => {
   const fume = steamMesh(([[0, 0, 13, 4.5], [1.5, 2.5, 17, 5], [.5, -3, 15, 4]] as const).map(([x, z, high, wide]) => ({ at: [TIPS.x + x, Y + 1, TIPS.z + z] as const, high, wide, thick: .6 })), [red], noise);
   const puff = steamMesh([{ at: [WHISTLE.x, WHISTLE.y, WHISTLE.z], high: 6, wide: 1.1, thick: 1 }, { at: [WHISTLE.x + .2, WHISTLE.y, WHISTLE.z], high: 4.5, wide: .8, thick: 1 }], [{ ...red, at: [WHISTLE.x + 1, WHISTLE.y, WHISTLE.z], colour: [1, .7, .5], power: 60 }], noise), runs = (s: { time: unknown }, by: number): void => { (s.time as { value: number }).value += by; };
   return {
-    ...l, look: { ...look, movers: [...look.movers, ...crane.movers] }, things: [...l.things ?? [], ...signs(SIGNS), steam.mesh, fume.mesh, puff.mesh, crane.group, embers.mesh],
+    ...l, look: { ...look, movers: [...look.movers, ...crane.movers] }, things: [...l.things ?? [], ...signs(SIGNS), steam.mesh, puff.mesh, crane.group, ...(HEAP ? [] : [fume.mesh, embers.mesh])],
     draw(dt, eye) { l.draw?.(dt, eye); crane.draw(dt); embers.draw(dt); runs(steam, dt); runs(fume, dt * .6); runs(puff, dt * 1.6); puff.mesh.visible = shift.whistles > 0 && shift.t < 4.5; },
     burns(tint) { const [r, g, b] = FIRE; for (const { i, lamp, power, how } of mouths) if (lamp >= 0) { const k = power * (how === 'mouth' ? breath(crane.t, i) : crane.now.pours ? 1.6 : .35); tint(lamp, r * k, g * k, b * k); } },
     carries(hands) { l.carries?.(hands); if (rides < 0) return; const q = crane.light(); hands.carry(rides, q.x, q.y, q.z); hands.level(rides, q.much); },

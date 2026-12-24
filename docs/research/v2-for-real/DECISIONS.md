@@ -452,6 +452,10 @@ whole run comes after it is open. This replaces "one clean whole run first".
 - **Pui's fire watch comes early (24 December):** the script has them at level 19, in mission 19. They stand in
   the Night Market from the second mission on, at level 3 to 5, for that is where a new player looks for a first
   boss. Hose, canvas and stove are there as written; whoever only follows the signs can win without them.
+- **The boss at the slag heap is the Stoker (24 December):** the script has nobody at a slag heap, but it has a
+  furnace man of level 10 to 12 with one furnace of his own, in which he burns doors. He was to stand in a cold
+  foundry on the lip, which the city hasn't got. His rule is the script's: a hose of six metres, and then he
+  has to pump. The two gangs are pickers and guards of the works. All light there is fire, and no lantern.
 
 ## What the stand-in decided in the night (24 December, 03:12 to 04:22)
 

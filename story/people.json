@@ -200,5 +200,6 @@
   "tsui": { "name": "Tsui" },
   "kwok": { "name": "Kwok" },
   "mak": { "name": "Mak" },
-  "pui": { "name": "Captain Pui" }
+  "pui": { "name": "Captain Pui" },
+  "stoker": { "name": "The Stoker" }
 }

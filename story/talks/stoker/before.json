@@ -1,0 +1,12 @@
+{
+  "id": "stoker/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, The Stoker, moved to the slag heap",
+  "hears": "near",
+  "steps": [
+    { "id": "bring", "who": "stoker", "text": "Did you bring a door?", "tone": "level" },
+    { "id": "no", "who": "tao", "text": "No.", "tone": "flat" },
+    { "id": "warm", "who": "stoker", "text": "Then what do you want at my fire?", "tone": "level" }
+  ],
+  "skip": ""
+}

@@ -7,6 +7,7 @@ import type { Live } from '../../crowd/view';
 import { Shape } from '../../look/parts/shape';
 import type { StreetVoiceId } from '../../town/lines';
 import { brings } from '../../zone/people';
+import { STANDS as HEAP } from '../slag-heap/card';
 import { card } from './card';
 import { people } from './people';
 import { GATE, LONG, TABLES, WAY, Y } from './where';
@@ -14,7 +15,7 @@ import { IRON } from './works';
 
 type XZ = readonly [x: number, z: number];
 /** s from whistle to whistle, from it to the first who goes and between two of them; m/s */ export const SHIFT = { every: 125, rests: 3.5, apart: 1.05, pace: 1.3 } as const;
-/** behind the wall beside the gate, where they come from */ const OUT: readonly XZ[] = [[-124.6, 170.4], [-124.4, 166.4]];
+/** where they come from: a door in the brick house (slag-heap/where.ts, DOOR), or, as long as nobody can look there, behind the wall beside the gate */ const OUT: readonly XZ[] = HEAP ? [[-122.4, 173.3], [-123.4, 170.6], [-124.4, 166.4]] : [[-124.6, 170.4], [-124.4, 166.4]];
 /** seats at the tables that nobody of the street has: table, side, and the place */
 export const SEATS: readonly { k: number; side: -1 | 1; x: number; z: number }[] = TABLES.flatMap(([tx, tz], k) => ([-1, 1] as const).flatMap((side) => {
   const z = tz + side * .82, got = people.stands.filter((p) => p.seat !== undefined && Math.abs(p.at.z - z) < .4 && Math.abs(p.at.x - tx) < LONG).map((p) => p.at.x);
@@ -61,7 +62,7 @@ export class Shift {
       }
     }
     // (up from the whistle until the last has gone through, and for whoever stands under them)
-    const under = hero !== null && Math.abs(hero.x - GATE.x) < 1.2 && Math.abs(hero.z - GATE.z) < GATE.half + .4 && hero.y < Y + 3, open = near || under || (this.whistles > 0 && this.t < 24); this.up += Math.max(-dt * .7, Math.min(dt * .9, (open ? 2.5 : 0) - this.up));
+    const under = hero !== null && Math.abs(hero.x - GATE.x) < (HEAP ? 4 : 1.2) && Math.abs(hero.z - GATE.z) < GATE.half + .4 && hero.y < Y + 3, open = near || under || (this.whistles > 0 && this.t < 24); this.up += Math.max(-dt * .7, Math.min(dt * .9, (open ? 2.5 : 0) - this.up));
   }
 }
 /** the bars, which slide up between their posts */

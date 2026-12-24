@@ -7,6 +7,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { grown, solids as corners } from './grown';
 import { solids as iron, works } from './works';
+import { STANDS as HEAP } from '../slag-heap/card';
 import { BOARDS, BRICKS, CANTEEN, CARDS, DECK, GATE, HIGH, LONG, POTS, RANGE, SLAG, TABLES, TUBS, Y } from './where';
 
 const IRON: Paint = { scan: 'metal-flaking', tint: [.42, .3, .24], wet: .5, grime: .9 }, TIN: Paint = { scan: 'roof-tin', tint: [.6, .46, .36], wet: .5, grime: .8 }, WOOD: Paint = { scan: 'wood-planks', tint: [1.3, .95, .62], wet: .4, grime: .6 }, STONE: Paint = { scan: 'concrete-stained', tint: [.86, .78, .68], wet: .6, grime: .8 }, BRICK: Paint = { scan: 'paving-blocks', tint: [1, .5, .34], wet: .3, grime: .8 };
@@ -49,10 +50,10 @@ export function own(b: Block): void {
   // the wall of slag bricks round the gate, behind which it glows (the gate itself goes up for the shift: shift.ts)
   const { x, z, half, z0, z1, high: H } = GATE; for (const [a, e] of [[z0, z - half], [z + half, z1]] as const) { s.box([x - .25, Y - .1, a], [x + .25, Y + H, e], BRICK, { bevel: .03 }); s.box([x - .32, Y + H, a], [x + .32, Y + H + .14, e], STONE, { bevel: .03 }); }
   for (const e of [-1, 1]) s.box([x - .36, Y - .1, z + e * half - .3], [x + .36, Y + H + 1.2, z + e * half + .3], STONE, { bevel: .04 }); s.box([x - .2, Y + H + .75, z - half - .3], [x + .2, Y + H + 1.05, z + half + .3], IRON);
-  // (a bowl of slag burns on each of its posts, and more of it cools behind the bars)
+  // (a bowl of slag burns on each of its posts, and more of it cools behind the bars, as long as the heap behind them, slag-heap, is shut)
   for (const e of [-1, 1]) { const q = z + e * half, up = Y + H + 1.2; s.tube([[x, up, q], [x, up + .14, q]], .2, IRON, 8); s.tube([[x, up + .14, q], [x, up + .5, q]], .46, IRON, 12); s.tube([[x, up + .2, q], [x, up + .56, q]], .4, GLOW, 12, true); s.lamp({ at: [x - .5, up + .9, q], colour: FIRE, power: 34, reach: 12, kind: 'lamp' }); }
-  for (let k = 0; k < 6; k++) { const q = z - half + .6 + k * (2 * half - 1.2) / 5; s.box([x + .3, Y - .05, q - .3], [x + .7, Y + .28 + (k % 3) * .12, q + .3], k % 2 ? GLOW : CINDER, { bevel: .08 }); }
-  s.lamp({ at: [x + .9, Y + 1.1, z], colour: FIRE, power: 90, reach: 18, kind: 'lamp' });
+  if (!HEAP) for (let k = 0; k < 6; k++) { const q = z - half + .6 + k * (2 * half - 1.2) / 5; s.box([x + .3, Y - .05, q - .3], [x + .7, Y + .28 + (k % 3) * .12, q + .3], k % 2 ? GLOW : CINDER, { bevel: .08 }); }
+  if (!HEAP) s.lamp({ at: [x + .9, Y + 1.1, z], colour: FIRE, power: 90, reach: 18, kind: 'lamp' });
 }
 const box = (x: number, z: number, hx: number, hz: number, high: number, y = Y): Solid => ({ tone: 'wall', x, y: y + high / 2, z, hx, hy: high / 2, hz });
 export const solids = (): Solid[] => [
