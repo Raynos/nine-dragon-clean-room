@@ -56,6 +56,13 @@ test('a district brings people of its own: once its look stands, while he is nea
   } finally { cityIs(null); }
 });
 
+test('who carries something together never has a line of the street; other guests have, and both are still people of the street', async () => {
+  const scene = {}, pos = { x: 500, y: 0, z: 500 }; shares(scene, { joins() {} }); const box = { min: { x: 495, y: 0, z: 495 }, max: { x: 505, y: 5, z: 505 } }, who = (id: string): Live => ({ who: { id }, pos: { ...pos } }) as unknown as Live;
+  const o = { place: 'city', ground: { id: 'city' }, game: { scene, marks: SPOTS, hero: { pos, vel: { x: 0, y: 0, z: 0 } } }, clock: { between: () => true }, fight: { foes: [], seesAt: () => true, place: { phys: { cast: () => null, below: () => null } } } } as unknown as Zone, bearers = [who('hall/bears')], others = [who('hall/looks-on')];
+  const goes = [brings(scene, { on: 'hall', box, mute: true, now: () => bearers }), brings(scene, { on: 'hall', box, now: () => others })]; cityIs({} as never, { where: () => null, round: async () => {}, stands: (id) => id === 'hall', phone: false, indoors() {}, power: () => false, weather: { now: 0, dry: () => false, begins() {} } });
+  try { const run = await part.begin(o); run!.tick!(1 / 30); expect(street.mouths!().map((a) => a.who.id)).toEqual(['hall/looks-on']); expect(street.folk!().map((f) => f.id)).toEqual(['hall/bears', 'hall/looks-on']); run!.end?.(); } finally { for (const go of goes) go(); cityIs(null); }
+});
+
 test('work clothes are dark, and one coat in about ten is warm', () => {
   const light = (c: readonly number[]): number => Math.max(...c), coats = Array.from({ length: 400 }, (_, i) => workDye(i * 17 + 1).coat), warm = coats.filter((c) => c[0]! > 0.1).length;
   expect(Math.max(...coats.map(light))).toBeLessThan(0.25); expect(warm).toBeGreaterThan(20); expect(warm).toBeLessThan(65);

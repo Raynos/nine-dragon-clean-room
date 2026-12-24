@@ -1,6 +1,8 @@
 // The dragon after which gate and square are named: 20 m of lit paper that nine people carry on poles, after a pearl. It rests on the terrace behind the temple; then the drum begins, and it goes once
 // round the whole square, over everybody's head: up beside the opening, across the big floor before the gate, down the other side and home. Its way is a ring, so nobody of them ever comes into being
-// before his eyes or goes. Nothing of it is solid. Whoever stands in its way is bowed to, and then it goes on; where there is a fight it waits.
+// before his eyes or goes. Nothing of it is solid. Whoever stands in its way is bowed to, and then it goes on. While there is a film, a talk or a fight
+// it doesn't set off; and if one begins on its way, it stands still and the drums are silent until that is over. A mission's film finds it at
+// home: it goes there behind the film's first cut.
 import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
@@ -26,10 +28,11 @@ export function onRing(s: number): { x: number; z: number } { const k = ((s / LO
 const heads = (s: number): number => { const a = onRing(s + .5), b = onRing(s - .5); return Math.atan2(a.x - b.x, a.z - b.z); };
 
 /** m/s; s at rest, and to lift it; and so long it waits for whoever stands in its way before it goes on past them */
-export const PACE = { goes: 1.02, rests: 48, lifts: 3, waits: 5 } as const;
+export const PACE = { goes: 1.02, rests: 48, lifts: 3, waits: 5, /** the first time it comes at a trot, as far as the big floor (m), so that whoever has just come sees it within half a minute */ trots: 1.9, first: 46 } as const;
+/** s from one setting off to the next */ export const ALL = PACE.rests + PACE.lifts * 2 + LONG / PACE.goes;
 /** where its head is on the ring, and how high it is lifted, 0 to 1 */
 export function stage(t: number): { s: number; up: number; goes: boolean; round: number } {
-  const { goes, rests, lifts } = PACE, walks = LONG / goes, all = rests + lifts + walks + lifts, round = Math.floor(t / all); let u = t - round * all;
+  const { goes, rests, lifts } = PACE, walks = LONG / goes, round = Math.floor(t / ALL); let u = t - round * ALL;
   if (u < rests) return { s: 0, up: 0, goes: false, round }; u -= rests; if (u < lifts) return { s: 0, up: u / lifts, goes: false, round }; u -= lifts;
   return u < walks ? { s: u * goes, up: 1, goes: true, round } : { s: LONG, up: 1 - (u - walks) / lifts, goes: false, round };
 }
@@ -55,22 +58,24 @@ const CLAPS: (o: One) => Bend = () => (d, t) => { const w = .06 + .15 * (.5 + .5
 
 export class Dragon implements Extra {
   private readonly gone: () => void; private readonly drums = new Drums(); private readonly head: { pos: Vec; vel: Vec } = { pos: { x: 0, y: FLOOR, z: 0 }, vel: { x: 0, y: 0, z: 0 } };
-  /** (he who comes to the square for the first time sees it come up beside the opening) */ private t = PACE.rests + PACE.lifts + 30 / PACE.goes; private stood = 0; private past = 0; private ran = false; private seen = -1;
+  /** (it is ready to go when he comes) */ private t: number = PACE.rests - .02; private stood = 0; private past = 0; private ran = false; private seen = -1;
   constructor(private readonly game: Game, private readonly at: Moves) {
     this.at.puts(this.t, 0, 0); const live = this.at.all.map((o) => o.a), box = { min: { x: -16, y: FLOOR - 1, z: 96 }, max: { x: 17, y: FLOOR + 4, z: 151 } };
-    this.gone = brings(game.scene, { on: 'dragon-gate', box, wakes: 45, now: () => live });
+    this.gone = brings(game.scene, { on: 'dragon-gate', box, wakes: 45, mute: true, now: () => live });
   }
   /** he stands before one of them, or before the head */
   private get stands(): boolean { const h = this.game.hero.pos, { s } = stage(this.t); if (Math.abs(h.y - FLOOR) > 1.6) return false; return [-3.4, -2.2, -.9].some((b) => { const q = onRing(s - b); return Math.hypot(h.x - q.x, h.z - q.z) < .8; }); }
-  private get fights(): boolean { const { x, z } = this.head.pos; return this.game.fight.foes.some((f) => f.alive && f.awake && !f.yielded && Math.abs(f.pos.y - FLOOR) < 4 && Math.hypot(f.pos.x - x, f.pos.z - z) < 26); }
+  /** a film, a talk, a mission's beat, or a fight on the square: that comes first */
+  private get story(): boolean { const { light, line, fight, hero } = this.game; return !!light.film || line !== null || !hero.roams || fight.foes.some((f) => f.alive && f.awake && !f.yielded && Math.abs(f.pos.y - FLOOR) < 4 && Math.hypot(f.pos.x - 1, f.pos.z - 118) < 42); }
   tick(dt: number): void {
     const { pos } = this.game.hero; if (Math.hypot(pos.x - 1, (pos.y - FLOOR) * 1.5, pos.z - 122) > 85) { this.frees(); return; }
-    const { goes, round } = stage(this.t); this.past = Math.max(0, this.past - dt); const before = goes && this.past <= 0 && this.stands; this.stood = before ? this.stood + dt : 0; if (this.stood > PACE.waits) { this.past = 9; this.stood = 0; }
-    const halts = goes && (this.stood > 0 || this.fights); if (!halts) this.t += dt; this.at.puts(this.t, dt, this.stood > 0 ? 1 : 0, halts, Math.abs(pos.y - FLOOR) < 1.6 ? pos : null); Object.assign(this.head.pos, this.at.all[0]!.a.pos); Object.assign(this.head.vel, this.at.all[0]!.a.vel);
+    const { goes, round, s, up } = stage(this.t), story = this.story; if (up > 0 && !this.game.hero.roams && this.game.light.film) { this.t = (round + 1) * ALL; this.at.puts(this.t, 0, 0); this.frees(); return; } this.past = Math.max(0, this.past - dt); const before = goes && !story && this.past <= 0 && this.stands; this.stood = before ? this.stood + dt : 0; if (this.stood > PACE.waits) { this.past = 9; this.stood = 0; }
+    /* (at rest its time goes on, but not over the edge at which it sets off) */ const sets = up === 0 && this.t % ALL + dt >= PACE.rests && this.t % ALL < PACE.rests, halts = (goes && this.stood > 0) || (story && (up > 0 || sets)), trots = !round && goes && s < PACE.first;
+    if (!halts) this.t += dt * (trots ? PACE.trots / PACE.goes : 1); this.at.puts(this.t, dt, this.stood > 0 ? 1 : 0, halts, Math.abs(pos.y - FLOOR) < 1.6 ? pos : null); Object.assign(this.head.pos, this.at.all[0]!.a.pos); Object.assign(this.head.vel, this.at.all[0]!.a.vel);
     if (goes && !halts) { if (!street.runs) { street.runs = this.head; this.ran = true; } if (this.seen !== round) { this.seen = round; street.turns?.(this.head.pos, 9); } } else this.frees();
   }
   private frees(): void { if (this.ran && street.runs === this.head) street.runs = null; this.ran = false; }
-  draw(): void { const h = this.game.hero.pos, b = this.at.drummer, d = Math.hypot(h.x - b.x, (h.y - b.y) * 1.6, h.z - b.z), to = PAGE.audio?.into('ambience'); if (to) this.drums.plays(to.ctx, to.to, stage(this.t).up > .3 && !this.fights, HERE.low ? d + 16 : d); }
+  draw(): void { const h = this.game.hero.pos, b = this.at.drummer, d = Math.hypot(h.x - b.x, (h.y - b.y) * 1.6, h.z - b.z), to = PAGE.audio?.into('ambience'); if (to) this.drums.plays(to.ctx, to.to, stage(this.t).up > .3 && !this.story, HERE.low ? d + 16 : d); }
   stop(): void { this.frees(); this.gone(); this.drums.stop(); }
 }
 

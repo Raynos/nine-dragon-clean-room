@@ -68,7 +68,7 @@ export default {
     const feel = (from: Vec, x: number, z: number): number | null => footing(o.fight.place.phys, from, x, z);
     const view = await crowdOf(o, () => list, () => roofs.find((r) => away(game.hero.pos, r.box) === 0)?.sky ?? OPEN_SKY), held = new LampsHeld(game.scene); street.turns = (at, secs) => { crowd.notice(at, secs); };
     street.folk = () => (list as Somebody[]).flatMap((a) => { const h = own.get(a.who.id); if (a.scared || a.haven) return []; return [(h && folkOf(a, !!a.walk, h, h.at[a.i])) || { id: a.who.id, pos: a.pos, free: false, stays: true as const }]; });
-    street.mouths = () => (list as Somebody[]).filter((a) => !a.scared && !a.haven && a.who.kind !== 'child');
+    const mute = new Set<Live>(); street.mouths = () => (list as Somebody[]).filter((a) => !a.scared && !a.haven && a.who.kind !== 'child' && !mute.has(a));
     const all = {
       tick(dt: number) {
         comes(); const { hero } = game, rain = weather(); danger.length = 0; if (!o.ground.people?.brave) for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
@@ -80,7 +80,7 @@ export default {
           /* (whoever says something to him looks at him, and their hands speak too if there is nothing in them) */ if (street.speaks?.id === a.who.id && !flees) { a.look = street.speaks.to; if (!a.pose && !a.holds.length && !a.job && !a.seat && Math.hypot(a.vel.x, a.vel.z) < 0.4) a.pose = 'talk'; }
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
-        for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) next.push(...g.now(dt));
+        mute.clear(); for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) { const now = g.now(dt); next.push(...now); if (g.mute) for (const a of now) mute.add(a); }
         list = next; held.told();
         // (not over somebody who runs from a fight)
         const names = next.flatMap((a) => { const name = own.get(a.who.id)?.name; return name && a.far < KNOWN && !(a as Somebody).scared ? [{ id: `name ${a.who.id}`, kind: 'friend' as const, at: a.pos, name, over: a.seat ? SITS + a.seat : a.who.kind === 'child' ? 1.5 : 1.95 }] : []; }); if (names.length || told) o.mmo.named = names; told = names.length > 0;

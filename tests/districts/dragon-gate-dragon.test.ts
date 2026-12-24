@@ -1,15 +1,16 @@
 // The dragon that goes round Dragon Gate Square (src/districts/dragon-gate/dragon.ts): through nothing and nobody, over his head, in one piece, home again, and cheap.
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
+import type { Game } from '../../pages/one/types';
 import type { Solid } from '../../src/core/place';
-import { high, LONG, Moves, onRing, PACE, stage } from '../../src/districts/dragon-gate/dragon';
+import { ALL, Dragon, high, LONG, Moves, onRing, PACE, stage } from '../../src/districts/dragon-gate/dragon';
 import { PIECE, RIB, RIBS } from '../../src/districts/dragon-gate/dragon-look';
 import { people } from '../../src/districts/dragon-gate/people';
 import { FLOOR, HOUSES, KIOSKS, STAIR, TEMPLE, WELL } from '../../src/districts/dragon-gate/plan';
 import { propStops } from '../../src/districts/dragon-gate/props';
 import { southStops } from '../../src/districts/dragon-gate/south';
 
-const hard: readonly Solid[] = [...propStops(), ...southStops().filter((b) => b.tone !== 'floor')], ALL = PACE.rests + PACE.lifts * 2 + LONG / PACE.goes;
+const hard: readonly Solid[] = [...propStops(), ...southStops().filter((b) => b.tone !== 'floor')];
 const into = (x: number, z: number, r: number): string | undefined => {
   for (const [id, [x0, x1, z0, z1]] of Object.entries(HOUSES)) if (x > x0 - r && x < x1 + r && z > z0 - r && z < z1 + r) return id;
   for (const [name, [x0, x1, z0, z1]] of [['opening', WELL], ['stair', STAIR], ['temple', [TEMPLE.x - TEMPLE.hall[0], TEMPLE.x + TEMPLE.hall[0], TEMPLE.z - TEMPLE.hall[1], TEMPLE.z + TEMPLE.hall[1]]]] as const) if (x > x0 - r && x < x1 + r && z > z0 - r && z < z1 + r) return name;
@@ -26,6 +27,15 @@ it('stays in one piece, goes no faster than people walk, and comes home where it
   expect(stage(0).s).toBe(0); expect(stage(ALL - .01).s).toBe(LONG); v.set(onRing(0).x - onRing(LONG).x, 0, onRing(0).z - onRing(LONG).z); expect(v.length()).toBeLessThan(.01);
 });
 it('bows to him by lowering its head and nothing else', () => { const m = new Moves(), to = new THREE.Matrix4(), y = (i: number): number => { m.movers[i]!.at(0, to); return to.elements[13]!; }; m.puts(100, 0, 0); const head = y(PIECE.head), back = y(PIECE.ribs + 12); for (let i = 0; i < 90; i++) m.puts(100, 1 / 60, 1, true); expect(head - y(PIECE.head)).toBeGreaterThan(.2); expect(Math.abs(back - y(PIECE.ribs + 12))).toBeLessThan(.7); expect(m.all.every(({ a }) => a.doing === 'stand')).toBe(true); });
+it('waits behind the temple for films, talks and fights, and comes to whoever is new within half a minute', () => {
+  const foes: unknown[] = [], light = { film: true as boolean }, game = { scene: {}, light, line: null as string | null, hero: { roams: true, pos: { x: -9, y: FLOOR, z: 84 } }, fight: { foes } }, m = new Moves(), d = new Dragon(game as unknown as Game, m), head = (): number => m.all[1]!.a.pos.z, goes = (secs: number): void => { for (let i = 0; i < secs * 60; i++) d.tick(1 / 60); };
+  goes(40); expect(head()).toBeGreaterThan(144); light.film = false; game.line = 'a'; goes(20); expect(head()).toBeGreaterThan(144); game.line = null;
+  let t = 0; while (head() > 101 && t < 60) { goes(.5); t += .5; } expect(t).toBeLessThan(30); expect(t).toBeGreaterThan(18);
+  // (a fight begins while it is on its way: it stands, and goes on afterwards)
+  foes.push({ alive: true, awake: true, yielded: false, pos: { x: -2, y: FLOOR, z: 94 } }); goes(1); const was = head(); goes(10); expect(head()).toBeCloseTo(was, 5); foes.length = 0; goes(5); expect(Math.hypot(head() - was, 0)).toBeGreaterThan(.2);
+  // (a mission's beat: it stands; and its film finds it at home)
+  game.hero.roams = false; goes(1); const there = head(); goes(5); expect(head()).toBeCloseTo(there, 5); light.film = true; goes(.1); expect(head()).toBeGreaterThan(144); goes(90); expect(head()).toBeGreaterThan(144); d.stop();
+});
 it('steps round whoever stays in its way', () => {
   const m = new Moves(), hero = { ...onRing(60), y: FLOOR }, from = PACE.rests + PACE.lifts + 54 / PACE.goes; let near = 9; for (let t = 0; t < 34; t += 1 / 60) { m.puts(from + t, 1 / 60, 0, false, hero); if (t > 1) for (const { a } of m.all) near = Math.min(near, Math.hypot(a.pos.x - hero.x, a.pos.z - hero.z)); } expect(near).toBeGreaterThan(.55);
   for (let t = 0; t < 34; t += 1 / 60) m.puts(from + 34 + t, 1 / 60, 0, false, null); expect(m.all.every((o) => Math.abs(o.step) < .01)).toBe(true);

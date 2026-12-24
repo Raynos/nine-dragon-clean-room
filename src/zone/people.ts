@@ -97,7 +97,7 @@ export function folkOf(a: Live, walks: boolean, h: Pick<Own, 'way' | 'lamp'>, at
   const hands = walks ? h.way : at ?? h.way, { who } = a; if (a.greets || a.doing === 'sit' || (a.job && a.job !== 'wave' && a.job !== 'point') || who.role === 'vendor' || who.role === 'runner' || who.carries || (hands.pose && (walks ? TIED.has(hands.pose) : !LEAVES.has(hands.pose)))) return null;
   return { id: who.id, pos: a.pos, free: hands.holds.every((x) => x === 'umbrella') && !h.lamp && who.kind !== 'child' && who.voice !== 'granny' };
 }
-export interface Guests { on: string; box: Box; wakes?: number; now(dt: number): readonly Live[] }
+export interface Guests { on: string; box: Box; wakes?: number; now(dt: number): readonly Live[]; /** they carry or play something together: nobody of them says a line of the street */ mute?: true }
 const guests = new WeakMap<object, Set<Guests>>();
 export const guestsIn = (scene: object): Iterable<Guests> => guests.get(scene) ?? [];
 /** they are there from now on; what it gives back sends them away again (a district's `begin` and `stop`) */

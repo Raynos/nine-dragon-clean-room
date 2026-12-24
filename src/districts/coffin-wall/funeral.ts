@@ -56,7 +56,7 @@ export class Funeral implements Extra {
       one(8, -3.1, .1, 'granny', 'old', WHITE), one(9, -3.9, -.5, 'shop', 'listen', WHITE), one(10, -4.2, .5, 'bun', 'fold', WHITE), one(11, -5.2, -.3, 'shop', 'fold', HEMP), one(12, -5.6, .45, 'tiles', 'listen', HEMP),
     ];
     this.all[2]!.a.job = 'drum'; this.puts(0); const live = this.all.map((o) => o.a), box = { min: { x: -92, y: Y - 1, z: -175 }, max: { x: -79, y: Y + 3, z: -128 } };
-    this.gone = brings(game.scene, { on: 'coffin-wall', box, wakes: 40, now: () => live });
+    this.gone = brings(game.scene, { on: 'coffin-wall', box, wakes: 40, mute: true, now: () => live });
   }
   /** somebody stands in their way, or there is a fight */
   private get waits(): boolean {
