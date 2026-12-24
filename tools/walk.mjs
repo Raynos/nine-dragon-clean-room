@@ -197,6 +197,8 @@ const w = {
   /** a hidden thing: it can be taken, and gives something */
   find: async (at, facing, what = 'find') => { const was = await w.is(); await w.put(at, facing, 1000); let v = await w.until((q) => q.use, 4); if (!check(`the ${what} can be opened`, !!v.use, w.text(v))) return false; await w.key('KeyE'); v = await w.until((q) => q.coins > was.coins || q.xp > was.xp || q.level > was.level, 6); return check(`the ${what} gives something`, v.coins > was.coins || v.xp > was.xp || v.level > was.level, `${was.coins} to ${v.coins} coins, xp ${was.xp} to ${v.xp}`); },
   /** he sprints and leaps twice over an edge, and comes down on something higher than `low`, alive */
+  /** MB the page holds now, with what is not yet thrown away: for a look on the way, how it grows. null where it isn't to be had */
+  holds: async () => { try { const h = await Promise.race([devtools.send('Runtime.getHeapUsage'), rest(3000)]); return h ? Math.round((h.usedSize + (h.backingStorageSize ?? 0)) / 1e6) : null; } catch { return null; } },
   leaps: async (what, at, facing, low) => {
     await w.put(at, facing, 500); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await wait(140); await w.key('Space', 60); await wait(350); await w.key('Space', 60); let deep = Infinity; for (let i = 0; i < 16; i++) { await wait(90); deep = Math.min(deep, (await w.is()).y ?? Infinity); }
     await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await wait(700); const v = await w.is(); return check(`two leaps over ${what} end on something`, deep > low && v.hp > 0, `${w.text(v)}, lowest ${deep.toFixed(1)}`);

@@ -6,6 +6,6 @@ export const HANDS_OF = Object.fromEntries(Object.entries({
 }).map(([n, x]) => { const [file, name = 'plays'] = x.split(' '); return [`m${n}`, [`tests/one/${file}.ts`, name]]; }));
 /** These hands ask a module of the running game what is going on (which lift he rides, which flight he is on). The public game gives no module out, so they play in a build of the very commit
  *  that is public, with the hands in it. All others play the public game itself */
-export const BUILT = ['m7', 'm13', 'm14', 'm17', 'm18', 'm20'];
+export const BUILT = ['m13', 'm14', 'm17', 'm18', 'm20'];
 /** s by the wall clock that a mission usually takes from save to save, as the long runs have shown it; for the others a quarter of an hour. At twice that a piece says that it is slow, at three times it ends */
 export const usual = (id) => ({ m2: 600, m8: 2100, m9: 330, m10: 980, m11: 320, m12: 410, m13: 680, m14: 340, m15: 1500, m17: 1320, m18: 1260 })[id] ?? 900;
