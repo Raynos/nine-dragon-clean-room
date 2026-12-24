@@ -33,7 +33,7 @@ export const planks = Array.from({ length: planksOf(PATH) }, (_, n) => ({ ...blo
 /** What is built there: firm boards and a gate of posts at both ends, the ropes down from the lip, a few houses over its ends, and rough rock behind it, where the cliff is the city's own */
 export function drawPath(s: Set4): void {
   const { shape } = s, r = dice(1505), { half, wide } = PATH;
-  for (let i = 0; i < 90; i++) { const y = -4 + r() * 10, z = WAY.to - 1 + r() * (WAY.from - WAY.to), h = 0.5 + r() * 2.2, d = 0.03 + r() * (y > 2.6 || y < -1.5 ? 0.6 : 0.05), w = 0.6 + r() * 2.2; shape.box([-0.6, y, z], [d, y + h, z + w], { ...ROCK, tint: [0.5 + 0.2 * r(), 0.44 + 0.14 * r(), 0.36 + 0.1 * r()] }, { bevel: 0.08 }); }
+  for (let i = 0; i < 90; i++) { const y = -4 + r() * 10, z = WAY.to - 1 + r() * (WAY.from - WAY.to), h = 0.5 + r() * 2.2, d = 0.03 + r() * (y > 2.6 || y < -1.5 ? 0.6 : 0.05), w = 0.6 + r() * 2.2, tint: Paint['tint'] = [0.5 + 0.2 * r(), 0.44 + 0.14 * r(), 0.36 + 0.1 * r()]; /* (none higher than his ankles: the lens goes behind the wall in the fight, and one filled the whole picture) */ if (y < 0) shape.box([-0.6, y, z], [d, Math.min(0.15, y + h), z + w], { ...ROCK, tint }, { bevel: 0.08 }); }
   for (const [a, b] of [[half, WAY.from], [WAY.to, -half]] as const) { s.box(-0.6, wide, -0.3, 0, a, b, BOARD, { tone: 'floor' }); for (let z = a + 0.9; z < b; z += 1.8) { shape.box([0.05, -0.62, z], [wide + 0.05, -0.3, z + 0.16], P.wood); shape.tube([[0.05, -1.7, z + 0.08], [wide - 0.1, -0.45, z + 0.08]], 0.05, P.wood, 6, true); } }
   for (const z of [WAY.from, WAY.to - 0.3]) s.box(-0.3, wide + 0.4, 0, 3, z, z + 0.3, P.wood);
   // under the planks that may go: only the two beams on their struts, at the wall, where nobody falls on them
