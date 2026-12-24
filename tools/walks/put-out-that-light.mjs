@@ -22,7 +22,7 @@ const goes = async (w, what, s, q, near = 0.6) => { const [x, , z] = W(s, q), r 
 const use = async (w, word, secs, hold = 0) => { const q = await till(w, (s) => s.word === word, secs); if (!w.check(`"${word}" is offered`, q.word === word, short(q))) return false; await w.key('KeyE', hold || 70); await w.wait(300); return true; };
 
 const scarf = (walksOn) => async (w) => {
-  await w.put(W(1, 0), w.SOUTH, 6000); let q = await till(w, (s) => s.marks.length > 0, 20); w.check('the mark is where the scarf falls, and he sees nobody', q.marks.length === 1, q.marks.join());
+  /* (whoever comes from the bank is still on it for the lane's first 3 m, and its mark is the lane's own) */ await w.put(W(3.2, 0), w.SOUTH, 6000); let q = await till(w, (s) => s.marks.length > 0, 20); w.check('the mark is where the scarf falls, and he sees nobody', q.marks.length === 1, q.marks.join());
   await goes(w, 'down the lane', 7, 0); q = await till(w, (s) => s.step === 'scarf', 8); if (!w.check('a scarf has fallen, and it is his', q.step === 'scarf', short(q))) return;
   if (walksOn) { await goes(w, 'past it, with his lamp', 12.6, 0.2); await w.wait(3500); q = await now(w); w.check('the story still waits at the scarf', q.step === 'scarf', short(q)); await goes(w, 'and back to it', 9.6, 0.1); }
   else await goes(w, 'to it', 9, 0.1); if (!(await use(w, 'Put it on', 6))) return; await talks(w, 'Sau has said why', (s) => s.step === 'lamps' && !s.talking);

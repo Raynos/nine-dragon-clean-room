@@ -7,8 +7,8 @@ import { findOpenGround, onPlatform, sameSpot } from '../../core/safe-ground';
 import { comeBack } from '../comeback';
 import type { Part } from '../open';
 
-/** s between two looks at where he is */
-const EVERY = 1;
+/** s between two looks at where he is; in a fight, where the floors are asked too, it is seldom. (Once a second everywhere: who closed the page as he ran stood 4.5 m behind) */
+const EVERY = .1, FIGHTS = 1;
 /** m: a fight that has carried him so far from his last calm step has a place of its own, and so far from the men he stands there when he opens the page again */
 const CARRIED = 25, CLEAR = 8;
 const apart = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -34,7 +34,7 @@ export default {
     came.byName = false; let t = 0;
     return { tick(dt) {
       /* (and at once wherever a journey has set him down: whoever closed the page in the first second stood where he had left) */
-      const p = hero.pos, last = visit.spot.on === 'city' ? visit.spot.at : null; if ((t += dt) < EVERY && last && apart(p, last) <= CARRIED) return; t = 0;
+      const p = hero.pos, last = visit.spot.on === 'city' ? visit.spot.at : null; if ((t += dt) < (fight.fighting ? FIGHTS : EVERY) && last && apart(p, last) <= CARRIED) return; t = 0;
       if (hero.dead || !hero.grounded || onPlatform(phys, p.x, p.y, p.z)) return;
       const men = fight.fighting ? fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos) : [];
       const at = keptAt(p, last, men, (q, from) => { const by = findOpenGround(phys, q.x, q.y, q.z, from + 6, from); return by && Math.abs(by.y - q.y) < 2 && nav.path(by, q, 20_000) ? { x: by.x, y: by.y, z: by.z } : null; }); if (!at) return;
