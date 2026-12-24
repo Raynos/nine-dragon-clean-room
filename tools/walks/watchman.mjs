@@ -26,8 +26,13 @@ const guards = async (w, yes, secs) => {
 };
 /** while he stands in some light: up to him, and cut */
 const cuts = async (w) => { let q = await his(w); for (let i = 0; i < 10 && q.lit && !q.done && !q.down; i++) { await w.e.fight(0.7); q = await his(w); } };
-/** 5 m away from a light, along the street */
-const leaves = async (w, from, q) => { const ends = [q.way, { x: 2 * from.x - q.way.x, z: 2 * from.z - q.way.z }], far = (p) => Math.hypot(p.x - from.x, p.z - from.z), to = ends.sort((a, b) => Math.hypot(a.x - q.me.x, a.z - q.me.z) - Math.hypot(b.x - q.me.x, b.z - q.me.z))[0], k = 5 / (far(to) || 1); await w.e.walk(from.x + (to.x - from.x) * k, from.z + (to.z - from.z) * k, 0.8, 5, { flat: true }); };
+/** 5 m away from a light, along the street; and where a house stands in that way, the other way, as anybody would: beside it Fok never comes */
+const leaves = async (w, from, q) => {
+  const ends = [q.way, { x: 2 * from.x - q.way.x, z: 2 * from.z - q.way.z }], far = (p) => Math.hypot(p.x - from.x, p.z - from.z);
+  for (const to of ends.sort((a, b) => Math.hypot(a.x - q.me.x, a.z - q.me.z) - Math.hypot(b.x - q.me.x, b.z - q.me.z))) {
+    const k = 5 / (far(to) || 1); await w.e.walk(from.x + (to.x - from.x) * k, from.z + (to.z - from.z) * k, 0.8, 5, { flat: true }); if (far((await his(w)).me) > 2.6) return;
+  }
+};
 const duel = async (w, secs, { round = 9 } = {}) => {
   const c = Date.now(), says = [], panes = []; let q = await his(w), was = 0, kept = 0;
   // (a walk's clock stands still unless somebody waits)
