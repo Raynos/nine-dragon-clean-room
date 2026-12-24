@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { Mark } from '../../../pages/one/types';
 import crews from '../../../story/crews.json';
+import { turn } from '../../core/breath';
 import type { Vec } from '../../core/hook';
 import type { Foe } from '../../foes/foe';
 import { puiIn, type Ground, type Place, type Watch } from '../../foes/bosses/pui';
@@ -21,6 +22,7 @@ export const groundOf = ({ at, facing }: Mark): Ground => {
   return { mid: on(-1.7, -0.9), half: [5.6, 3], hose: [on(3.8, -3.5), on(1.6, -2.1), on(-1.2, -2.6), on(-3.8, -0.6), on(-7, -2.8)], canvas: { at: on(-5, 0.1), rope: on(-7.4, 2.2) }, stove: on(3, 1.6) };
 };
 let parts: Partial<Record<Watch, Awaited<ReturnType<typeof partsOf>>>> = {};
+/** their bodies, made before they stand up */ const ahead: Partial<Record<Watch, FoeBody>> = {};
 /** one of the three behind: he stands, walks and looks as the rules say, and nobody can hit him there */
 function shown(foe: Foe): { is: Foe; at(p: Place, stance: string): void } {
   const pos = { ...foe.pos }, vel = { x: 0, y: 0, z: 0 }, look = { stance: '' }, is = Object.create(foe) as Foe, own = (o: Record<string, unknown>): void => { for (const [k, value] of Object.entries(o)) Object.defineProperty(is, k, { value, writable: true, configurable: true }); };
@@ -34,7 +36,8 @@ export default worldBoss({
   last: (o) => (o.visit.file.mine.get(watchPart).how === 'hit' ? 'after-hit' : 'after'),
   rule: 'The one in front hardly feels it. Two taps on his shoulder, and he leaves: hit him then.',
   learns: { bar: 'Parry the bar.', axe: 'Step aside from the axe.', hook: 'Parry the long hook.', nozzle: 'Parry her nozzle.' },
-  load: async () => { parts = Object.fromEntries(await Promise.all(ALL.map(async (w) => [w, await partsOf(PUI_WATCH[w], 'npc')]))); },
+  /* (their bodies too, one a picture, while he is still on his way: all four made as they stood up held one picture for 80 ms) */
+  load: async () => { parts = Object.fromEntries(await Promise.all(ALL.map(async (w) => [w, await partsOf(PUI_WATCH[w], 'npc')]))); for (const w of ALL) { await turn(); ahead[w] ??= new FoeBody({ kind: { id: 'pui' }, id: 0, gone: true, struck: null } as unknown as Foe, 'npc', { ...PUI_WATCH[w], holds: true }, parts[w]); } },
   stands({ o, mark, tries, level, nav, beaten, presses }) {
     const { game, fight, visit } = o, has = (id: string): boolean => visit.won.camps.includes(id), ground = groundOf(mark), things = new PuiThings(ground), group = new THREE.Group(), says = (text: string): void => { o.mmo.note({ type: 'say', text }); }; let on = false, offered = '', told = false;
     const { foe, watch } = puiIn(fight, level, { ...mark.at }, mark.facing, { ground, tries, half: has(CREWS.pump), roof: !has(CREWS.roof), on: (e) => {
@@ -45,7 +48,7 @@ export default worldBoss({
     } }, { nav });
     // (Hoi, up on the canvas while his ladder man is there; and somebody of the company behind the last stall, for whom this is none of his business)
     const roof = throwsUntil(o, foe, CREWS.roof, { from: (h) => ({ x: h.x + 2, y: h.y + 7, z: h.z + 1.5 }) }), joins = throwsUntil(o, foe, CREWS.joins, { straight: true, from: () => ({ x: ground.stove.x, y: mark.at.y + 1.3, z: ground.stove.z - 1 }) });
-    const bodies = Object.fromEntries(ALL.map((w) => { const body = new FoeBody(foe, 'npc', { ...PUI_WATCH[w], holds: true }, parts[w]), as = shown(foe); group.add(body.body.group); return [w, { body, as, thing: watchThing(body.body, w), front: true }]; })) as unknown as Record<Watch, { body: FoeBody; as: ReturnType<typeof shown>; thing: THREE.Group; front: boolean }>;
+    const bodies = Object.fromEntries(ALL.map((w) => { const body = ahead[w]?.takes(foe) ?? new FoeBody(foe, 'npc', { ...PUI_WATCH[w], holds: true }, parts[w]), as = shown(foe); delete ahead[w]; group.add(body.body.group); return [w, { body, as, thing: watchThing(body.body, w), front: true }]; })) as unknown as Record<Watch, { body: FoeBody; as: ReturnType<typeof shown>; thing: THREE.Group; front: boolean }>;
     game.scene.add(things.group); const tip = new THREE.Vector3();
     return {
       foe,
