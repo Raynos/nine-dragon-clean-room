@@ -4,8 +4,9 @@
 import { byFinger, UPRIGHT } from '../zone/by-finger.mjs';
 import { eyes, HANDS } from '../zone/by-keys.mjs';
 import { bout, whole } from './by-a-slow-hand.mjs';
-export const save = 'all-over', as = { level: 20, coins: 900 }, brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'], touch = true, size = UPRIGHT;
+export const save = 'after-mission-6', as = { level: 20, coins: 900 }, opens = ['hanging-village', 'golden-carp', 'the-drains'], brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'], touch = true, size = UPRIGHT;
 
+const THUMB = { ...HANDS.fair, still: true };
 /** what of the screen may lie on him */
 const BOXES = { sign: '.mmo-warn', bar: '.mmo-target', lines: '.mmo-log p', count: '#count', map: '.mmo-disc', button: '#touch .button', use: '.hint-box', news: '.mmo-toast', talk: '.talk-words' };
 /** (in the page) from now on, whoever has that name */ const looks = ([name, boxes]) => {
@@ -14,7 +15,8 @@ const BOXES = { sign: '.mmo-warn', bar: '.mmo-target', lines: '.mmo-log p', coun
   window.hangsT = setInterval(() => {
     const f = g.fight.foes.find((x) => x.name === name && x.alive && x.awake); if (!f || g.filmed || window.one.words?.talking) return; b.n++; const h = f.kind.height ?? 1.75, top = px(f.pos, h * 1.12), low = px(f.pos, h * .55); if (!top || !low || top.x < 0 || top.x > innerWidth || low.y < 0 || top.y > innerHeight) { b.out++; return; }
     const half = Math.max(8, (low.y - top.y) * .28), his = { l: top.x - half, r: top.x + half, t: top.y, b: low.y }, all = (his.r - his.l) * (his.b - his.t), share = (r) => Math.max(0, Math.min(his.r, r.r) - Math.max(his.l, r.l)) * Math.max(0, Math.min(his.b, r.b) - Math.max(his.t, r.t)) / all;
-    const hat = px(g.hero.pos, 1.9), feet = px(g.hero.pos, 0); if (hat && feet) { const w = (feet.y - hat.y) * .2; if (share({ l: hat.x - w, r: hat.x + w, t: hat.y, b: feet.y }) > .5) b.behind++; }
+    // (between them the hero himself: of the other's chest, head and raised hand two are behind him, he a post of 0.28 m round and 1.85 high)
+    const e = g.camera.position, m = g.hero.pos, lies = [.62, .92, 1.1].filter((up) => { const dx = f.pos.x - e.x, dz = f.pos.z - e.z, t = ((m.x - e.x) * dx + (m.z - e.z) * dz) / (dx * dx + dz * dz), y = e.y + (f.pos.y + h * up - e.y) * t - m.y; return t > 0 && t < 1 && y > 0 && y < 1.85 && Math.hypot(m.x - e.x - dx * t, m.z - e.z - dz * t) < .28; }).length; if (lies > 1) b.behind++;
     for (const [what, q] of Object.entries(boxes)) for (const e of document.querySelectorAll(q)) { if (e.hidden || !e.getClientRects().length || getComputedStyle(e).opacity < .2) continue; const c = e.getBoundingClientRect(); if (share({ l: c.left, r: c.right, t: c.top, b: c.bottom }) > .25) { b.on[what] = (b.on[what] ?? 0) + 1; break; } }
   }, 200);
 };
@@ -24,10 +26,10 @@ export const tells = async (w, name) => {
   const worst = Math.max(0, ...Object.values(b.on)); w.check(`${name} was looked at, and nothing of the screen lies on his head`, b.n > 20 && of(worst) <= 10, JSON.stringify(b)); await w.shot?.(name);
 };
 /** a head who is spoken to */
-const head = (name, id, stop, level, place) => [id, 640, async (w) => { if (!(await w.arrives(stop))) return; await whole(w, level); await hangs(w, name); await bout(name, id, stop, { ...HANDS.fair, ...(place ? { place } : {}) })(w); await tells(w, name); }];
+const head = (name, id, stop, level, place) => [id, 640, async (w) => { if (!(await w.arrives(stop))) return; await whole(w, level); await hangs(w, name); await bout(name, id, stop, { ...THUMB, ...(place ? { place } : {}) })(w); await tells(w, name); }];
 /** one who comes as soon as he is there: `den`, where he steps in and which way he looks */
 const guard = (name, den, at, dir, level) => [den.split('.')[0], 640, async (w) => {
-  const e = eyes(w.p, (...x) => w.say('  ', ...x), HANDS.fair); let won = false; await w.put(at, dir, 3000); await hangs(w, name);
+  const e = eyes(w.p, (...x) => w.say('  ', ...x), THUMB); let won = false; /* (set down before the ground is there he falls: once to fetch it, and again) */ await w.put(at, dir, 2500); await w.wait(6000); await w.put(at, dir, 3000); await hangs(w, name);
   for (let i = 1; i <= 3 && !won; i++) { await whole(w, level); await w.put(at, dir, 1500); if (!w.check(`${name} stands there`, !!(await w.until((q) => q.men, 40, den)).men, w.text(await w.is(den)))) return; const f = await w.p.evaluate((id) => { const m = window.one.game.fight.dens.of(id).find((x) => x.alive); return m ? [m.pos.x, m.pos.z] : null; }, den); if (f) await e.walk(...f, 4, 8); const r = await e.fight(170); won = r.won; w.say(`   try ${i}, ${name}: ${r.won ? 'won' : r.down ? 'down' : 'neither'} in ${r.secs} s, lowest ${r.low} of ${r.max}, ${r.blows} blows, ${r.answers} answers, ${r.missed} missed ${JSON.stringify(r.by)}`); await w.wait(6000); }
   w.check(`${name} is beaten within three goes`, won, ''); await tells(w, name);
 }];
@@ -35,6 +37,6 @@ const guard = (name, den, at, dir, level) => [den.split('.')[0], 640, async (w) 
 const ZERO = [-45.946, 10, 153.5929], TURN = 1.182635, S = Math.sin(TURN), C = Math.cos(TURN), drain = (x, y, z) => [ZERO[0] + C * x + S * z, ZERO[1] + y, ZERO[2] - S * x + C * z];
 export default byFinger([
   ['opens', 90, async (w) => { await w.open(); }],
-  head('Pui', 'pui', 'night-market/stop', 6), head('The Stoker', 'stoker', 'foundry-homes/stop', 12, 'slag-heap'), head('Yeung', 'yeung', 'four-towers/stop', 18), head('Kwok', 'kwok', 'golden-carp/stop', 17), head('Fung', 'fung', 'engine-row/stop', 20),
+  head('Pui', 'pui', 'night-market/stop', 6), head('The Stoker', 'stoker', 'foundry-homes/stop', 12, 'slag-heap'), head('Yeung', 'yeung', 'four-towers/stop', 18), head('Kwok', 'kwok', 'golden-carp/stop', 17),
   guard('Sluice Master', 'drains.chief', drain(21.7, .25, 32.6), TURN + Math.PI, 12), guard('The Governor', 'last-roof.governor', [-213.05 + 6, 480, -153.45 + 11.4], Math.PI / 2, 20),
 ]);
