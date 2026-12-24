@@ -32,7 +32,7 @@ export function stone(s: Set4, alone = false): void {
   // (6 cm before the city's own rock, which has lit windows painted on it)
   s.box(FORE.x0 - 1.2, FORE.x0 + 0.06, F - 2, ROOF, FORE.z0 - 3.6, z0 - 1.2, ROCK); s.box(FORE.x1 - 0.06, FORE.x1 + 1.2, F - 2, ROOF, FORE.z0 - 3.6, FORE.z1 + 1.2, ROCK);
   for (const x of ROWS) for (const z of PIERS) pier(s, x, z, alone); for (const x of [-68.6, -59.5, -46.5, -37.4]) pier(s, x, -51.75, alone);
-  ground([x0, F - 0.4, z0], [x1, F, 0], PAVING); ground([FORE.x0, F - 0.4, FORE.z0 - 1], [FORE.x1, F, z0], PAVING); ground([-63.4, F - 0.4, 0], [x1, F, z1 + 1.2], PAVING);
+  ground([x0, F - 0.4, z0], [x1, F, 0], PAVING); ground([FORE.x0, F - 0.4, FORE.z0 - 1], [x1 + 1.2, F, z0], PAVING); /* (east of the hall only as far as the nave's south wall: behind it lies the room before the round hall) */ ground([x1 + 1.2, F - 0.4, FORE.z0 - 1], [FORE.x1, F, FORE.z1 + 1.2], PAVING); ground([-63.4, F - 0.4, 0], [x1, F, z1 + 1.2], PAVING);
   for (let i = 0; i < 17; i++) { const y = F + (2.8 / 17) * (i + 1); ground([x0, y - 0.3, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.34 + 0.3 * i : z1], TREAD); s.shape.box([-63.42, F, 0.02 + 0.3 * i], [-63.4, y, i < 16 ? 0.32 + 0.3 * i : z1], STONE); }
   for (let i = 0; i < 17; i++) { const y = 10 + (2.9 / 17) * (i + 1), z = 6 + (4.8 / 17) * i; ground([-77.5, y - 0.3, z], [-72.5, y, i < 16 ? z + 0.3 : 12], TREAD); }
   // the wooden wall with the doorway of Captain Yip's doors (doors.ts): not where the city has them, so that he looks down the tables from them

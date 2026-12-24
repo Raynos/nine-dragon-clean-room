@@ -406,4 +406,5 @@ whole run comes after it is open. This replaces "one clean whole run first".
   stage are not from the story.
 - **The round hall's two ways up (23 December, W12, W13):** the lift lands on The Well's street at 211 m
   and the winding stair ends at a gate in the tower's wall beside Riverside. Their rails are what one
-  sees, with no unseen wall over them: whoever leaps over the gangway's rail falls.
+  sees, with no unseen wall over them (`leaps` in the card): whoever leaps over one falls, as anywhere in
+  the free city, and his umbrella is to open by itself. The walk tries both rails before they open.

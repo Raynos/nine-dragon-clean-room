@@ -21,5 +21,13 @@ export default [
   ['riverside', 120, async (w) => { await w.put(p(-140.6, 50, RIM + .1), 0, 3000); await goes(w, 'from the gate into Riverside', [p(-140.6, 56, RIM), p(-140.6, 64, RIM - .5)]); const v = await w.is(); w.say('   he stands at', w.text(v)); }],
   ['home', 260, async (w) => { await w.put(p(-140.6, 52, RIM + .1), 0, 3000); await goes(w, 'back through the gate and down all the steps', [...[...OVER].reverse(), ...[...stairs].reverse(), ...[...HALL].reverse()]); }],
   ['finds', 60, async (w) => { await w.find(p(40, 15.4, RIM + .05), 220 * RAD, 'satchel on the rim'); await w.find(p(-170, 30, RIM + .05), -170 * RAD, 'bundle at the wall'); }],
+  // (no unseen wall over the rails: whoever leaps comes down alive by his umbrella)
+  ['leaps', 200, async (w) => {
+    for (const [what, at, facing] of [['the stair, half way up', p(-135 + 360, 10.7, 4.14 + (FROM - 225) / (FROM - TO) * 60 + .3), 225 * RAD], ['the gangway of the lift', p(LOOKS, 31, STREET + .1), 34 * RAD]]) {
+      await w.put(at, facing, 1500); const a = await w.is(); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(150); for (let i = 0; i < 3; i++) { await w.key('Space', 60); await w.wait(360); } await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft');
+      let still = 0, low = 1e9, last = a, jump = 0; const end = Date.now() + 90_000; while (still < 10 && Date.now() < end) { await w.wait(100); const v = await w.is(); low = Math.min(low, v.hp); jump = Math.max(jump, Math.hypot(v.x - last.x, v.y - last.y, v.z - last.z)); still = Math.abs(v.y - last.y) < .02 ? still + 1 : 0; last = v; }
+      w.check(`over ${what}: down, alive, not set back`, still >= 10 && low > 0 && jump < 12 && last.y < a.y - 8, `from ${a.y.toFixed(1)} to ${w.text(last)}, longest step ${jump.toFixed(1)} m, lowest health ${low}`);
+    }
+  }],
   ['again', 90, async (w) => { await w.put(p(-138, 26, RIM + .1), 0, 1500); await w.again('on the rim'); }],
 ];
