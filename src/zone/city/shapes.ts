@@ -15,6 +15,7 @@ import type { Shape } from '../../look/parts/shape';
 import type { StreetPrint } from '../../look/street/signs';
 import { didNotCome } from './again';
 import { CARDS, FENCE, settle, settledBy, type Looks } from './district';
+import type { RoofRow } from './roofs';
 
 export interface Drawn extends Pick<Looks, 'solids' | 'lamps'> { look: Omit<NonNullable<Looks['look']>, 'movers'>; ground: { solids: Solid[] }; /** the street's painted signs, for streetThings */ prints: StreetPrint[] }
 export interface For { readonly phone: boolean }
@@ -53,9 +54,11 @@ export const hasShapes = (id: string): boolean => path(id) in here;
 export interface Wish extends For { id: string; n: number; done: readonly string[]; fence: boolean }
 /** in the worker, before it draws: the same cards as on the page. A district may ask whether its neighbour is open */
 export function asThere({ done, fence }: Pick<Wish, 'done' | 'fence'>): void { settle((m) => done.includes(m)); if (!fence) for (const c of CARDS) Object.assign(c, { open: undefined }); }
-export interface Answer { n: number; made?: Packed; wrong?: string }
+/** things on roofs as they look from near by, or the clothes on their lines (roof-shapes.ts) */
+export interface RoofWish { n: number; roofs: readonly RoofRow[]; what: 'things' | 'clothes' }
+export interface Answer { n: number; made?: Packed; roofs?: Plain; wrong?: string }
 
-interface Waits { yes(p: Packed): void; no(e: Error): void }
+interface Waits { yes(a: Answer): void; no(e: Error): void }
 /** one worker, and who waits for it */ interface Hand { worker: Worker; waits: Map<number, Waits> }
 /** Those at work. Where he comes in up to four districts are waited for, and one worker drew them one after the other: 2.2 s at the square, of which its own shapes are 1.4 (23 December 2026) */
 const hands: Hand[] = [], made = new Map<string, Promise<Drawn>>(); let last = 0;
@@ -65,13 +68,16 @@ const most = (phone: boolean): number => (phone ? 1 : Math.max(1, Math.min(3, Ma
 const ends = (h: Hand, e?: Error): void => { if (e) { for (const w of h.waits.values()) w.no(e); h.waits.clear(); } if (h.waits.size) return; h.worker.terminate(); const i = hands.indexOf(h); if (i >= 0) hands.splice(i, 1); };
 function begins(): Hand {
   const h: Hand = { worker: new Worker(new URL('./shapes-worker.ts', import.meta.url), { type: 'module' }), waits: new Map() }; hands.push(h);
-  h.worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = h.waits.get(data.n); h.waits.delete(data.n); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); ends(h); }; h.worker.onerror = (e) => { ends(h, new Error(e.message || 'the worker for shapes did not start')); }; return h;
+  h.worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = h.waits.get(data.n); h.waits.delete(data.n); if (data.wrong === undefined) w?.yes(data); else w?.no(new Error(data.wrong)); ends(h); }; h.worker.onerror = (e) => { ends(h, new Error(e.message || 'the worker for shapes did not start')); }; return h;
 }
-function asks(id: string, { phone }: For): Promise<Packed> {
+function sends(wish: (n: number) => Wish | RoofWish, phone: boolean): Promise<Answer> {
   if (typeof Worker === 'undefined') return Promise.reject(new Error('no workers here'));
   /* (whoever is at work already is taken only when there may be no more) */ const h = hands.length < most(phone) ? begins() : hands.reduce((a, b) => (b.waits.size < a.waits.size ? b : a));
-  return new Promise((yes, no) => { const n = ++last; h.waits.set(n, { yes, no }); h.worker.postMessage({ id, phone, n, done: settledBy(), fence: FENCE } satisfies Wish); });
+  return new Promise((yes, no) => { const n = ++last; h.waits.set(n, { yes, no }); h.worker.postMessage(wish(n)); });
 }
+const asks = async (id: string, { phone }: For): Promise<Packed> => (await sends((n) => ({ id, phone, n, done: settledBy(), fence: FENCE }), phone)).made!;
+/** see RoofWish. Without a worker there is none of it, and the plain boxes stay */
+export const roofsDrawn = async (roofs: readonly RoofRow[], what: RoofWish['what'], phone: boolean): Promise<THREE.BufferGeometry> => drawn((await sends((n) => ({ n, roofs, what }), phone)).roofs!);
 /** the districts whose shapes are here */
 export const drawnNow = (): string[] => [...new Set([...made.keys()].map((k) => k.split(' ')[0]!))];
 /** he is far from it: up to 60 MB each, and the worker draws them again if he comes back */
