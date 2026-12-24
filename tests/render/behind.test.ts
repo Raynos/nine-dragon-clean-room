@@ -31,8 +31,8 @@ describe('what stands behind something', () => {
     const wide = through(eye, -10, -100, 100), side = [-60, 8, -22, -40, 12, -18]; expect(wide.hides(side)).toBe(true);
     expect(wide.hides(side, 1, lens(eye, 0.5).elements, 1)).toBe(false); expect(wide.hides(side, 1, lens(eye, -0.5).elements, 1)).toBe(true);
   });
-  it('says nothing of a shape with a corner that is no number, and writes no error of it', () => {
+  it('takes the ball for a shape whose corners were given back, and writes no error of it', () => {
     const said = vi.spyOn(console, 'error').mockImplementation(() => undefined), g = (...at: number[]): THREE.BufferGeometry => new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
-    expect(bounds(g(0, 0, 0, NaN, 1, 1))).toBe(false); expect(bounds(g())).toBe(false); const fine = g(0, 0, 0, 1, 2, 3); expect(bounds(fine)).toBe(true); expect(fine.boundingBox!.max.toArray()).toEqual([1, 2, 3]); expect(said).not.toHaveBeenCalled(); said.mockRestore();
+    expect(bounds(g(0, 0, 0, NaN, 1, 1))).toBe(false); expect(bounds(g())).toBe(false); const fine = g(0, 0, 0, 1, 2, 3); expect(bounds(fine)).toBe(true); expect(fine.boundingBox!.max.toArray()).toEqual([1, 2, 3]); const given = g(NaN, NaN, NaN); given.boundingSphere = new THREE.Sphere(new THREE.Vector3(1, 0, 0), 2); expect(bounds(given)).toBe(true); expect(given.boundingBox!.min.toArray()).toEqual([-1, -2, -2]); expect(said).not.toHaveBeenCalled(); said.mockRestore();
   });
 });

@@ -175,12 +175,14 @@ export class Behind {
 }
 
 const V = new THREE.Vector3(), A = new THREE.Vector3(), M = new THREE.Matrix4(), BOX = new THREE.Box3();
-/** shapes with a corner that is nowhere: nothing can be said of them, so they are always drawn */
+/** shapes of which nothing can be said, so they are always drawn */
 const BROKEN = new WeakSet<THREE.BufferGeometry>();
-/** Its box, worked out here: three's own writes an error to the console for a corner that is no number, and the check before a new version goes out stops at any error. False: it has none */
+/** Its box, worked out here: three's own writes an error to the console if a corner is no number, and the check before a new version goes out stops at any error. And here every corner is none
+ *  once a shape is on the graphics card, for its lists are given back then (src/look/let-go.ts). The ball round it is still known: the box round that is a little large, and right. False: it has none */
 export function bounds(g: THREE.BufferGeometry): boolean {
-  if (BROKEN.has(g)) return false; const at = g.attributes.position, box = new THREE.Box3(); let fine = !!at && at.count > 0;
+  if (BROKEN.has(g)) return false; const at = g.attributes.position, box = new THREE.Box3(), ball = g.boundingSphere; let fine = !!at && at.count > 0;
   if (at) for (let i = 0; i < at.count && fine; i++) { V.set(at.getX(i), at.getY(i), at.getZ(i)); fine = Number.isFinite(V.x + V.y + V.z); box.expandByPoint(V); }
+  if (!fine && ball && ball.radius > 0 && Number.isFinite(ball.radius + ball.center.x + ball.center.y + ball.center.z)) { ball.getBoundingBox(box); fine = true; }
   if (fine) g.boundingBox = box; else BROKEN.add(g); return fine;
 }
 const same = (a: Float64Array, e: readonly number[]): boolean => { for (let i = 0; i < 16; i++) if (Math.abs(a[i]! - e[i]!) > 1e-4) return false; return true; };
