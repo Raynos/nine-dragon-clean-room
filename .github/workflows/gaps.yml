@@ -10,9 +10,9 @@ on:
         default: ''
 
       what:
-        description: gaps, or drawn, or lay (drawn, and long bodies along what lets him through, one file a part)
+        description: gaps, or drawn, or runs (over which railing he gets on foot, by a step or a thing beside it), or lay (drawn, and long bodies along what lets him through, one file a part)
         type: choice
-        options: [gaps, drawn, lay]
+        options: [gaps, drawn, runs, lay]
         default: gaps
 
 permissions:
@@ -51,7 +51,7 @@ jobs:
           IDS=${ASKED:-$(grep -lE "^ *open: true|[{,] open: true" src/districts/*/card.ts | cut -d/ -f3 | paste -sd, -)}
           MINE=$(echo "$IDS" | tr ',' '\n' | awk -v p="$PART" 'NR % 8 == p' | paste -sd, -); [ -n "$MINE" ] || exit 0
           [ "$WHAT" = lay ] && export LAY=1 WHAT=drawn
-          node tools/zone/rails.mjs "--$WHAT" "$MINE" | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^GAP|^DRAWN|^SEENONLY|^BODIES|FAIL|rror|Tests|FATAL"
+          node tools/zone/rails.mjs "--$WHAT" "$MINE" | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^GAP|^RUN|^DRAWN|^SEENONLY|^BODIES|FAIL|rror|Tests|FATAL"
           # (each district that was asked has to have answered)
           echo "asked: $MINE"
       - if: inputs.what == 'lay'
