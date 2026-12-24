@@ -13,7 +13,7 @@ const said = (v) => `${v.x.toFixed(1)}, ${v.y.toFixed(1)}, ${v.z.toFixed(1)} ${v
 /** from `at` after the arrow for at most `secs`, till `past` says he is by; `high`: over that height he has no business */
 const after = async (w, what, at, past, { secs = 20, high = Infinity, goal = SQUARE } = {}) => {
   await w.put(at, 0, 1200); await look(w, goal); await w.wait(1500); let v = await look(w, goal), t = 0, top = v.y, told = 0, hangs = 0; w.say(`   ${what}:`, said(v)); await w.p.keyboard.down('KeyW');
-  for (; t < secs && !past(v); t += .05) { await w.wait(50); v = await look(w, goal); top = Math.max(top, v.y); /* (he hangs from an edge: the prompt says how to let go) */ hangs = v.st === 'hang' ? hangs + .05 : 0; if (hangs > 3.5) { hangs = 0; await w.key('ShiftLeft', 60); w.say('     he lets go, as the prompt says:', await w.p.evaluate(() => document.querySelector('.hint-box:not([hidden])')?.textContent ?? 'nothing')); } if (t - told >= .5) { told = t; w.say('    ', t.toFixed(1), said(v)); } }
+  for (; t < secs && !past(v); t += .05) { await w.wait(50); v = await look(w, goal); top = Math.max(top, v.y); /* (he hangs from an edge: the prompt says how to let go) */ hangs = v.st === 'hang' ? hangs + .05 : 0; if (hangs > 3.5) { hangs = 0; const says = await w.p.evaluate(() => document.querySelector('.hint-box:not([hidden])')?.textContent ?? 'nothing'); await w.key('ShiftLeft', 60); w.check('the prompt says how to let go of an edge', /Let go/.test(says), says); } if (t - told >= .5) { told = t; w.say('    ', t.toFixed(1), said(v)); } }
   await w.p.keyboard.up('KeyW'); return w.check(what, past(v) && top < high, `${t.toFixed(1)} s, highest ${top.toFixed(1)}; ${said(v)}`);
 };
 export default [
@@ -25,4 +25,5 @@ export default [
   // The two ledges in Sparrow Town he fell on to in mission 19, behind a house: the arrow showed the stair on the other side of its wall, and he stood there. By the arrow alone down to the travel stop, wherever that takes him
   ['ledge', 200, async (w) => { if (!(await w.arrives('sparrow-town/stop'))) return; const { x, y, z } = await w.is(); await after(w, 'off the ledge under Station Road', [201, 184.5, 183.8], (v) => Math.hypot(v.x - x, v.z - z) < 6 && Math.abs(v.y - y) < 3, { secs: 170, goal: { x, y, z } }); }],
   ['roof', 200, async (w) => { if (!(await w.arrives('sparrow-town/stop'))) return; const { x, y, z } = await w.is(); await after(w, "off the shop's roof under it", [203.5, 133.5, 183.9], (v) => Math.hypot(v.x - x, v.z - z) < 6 && Math.abs(v.y - y) < 3, { secs: 170, goal: { x, y, z } }); }],
+  ['alley', 120, async (w) => { if (!(await w.arrives('sparrow-town/stop'))) return; const { x, y, z } = await w.is(); await after(w, 'off the shop roof at the bottom', [199.2, 73.2, 183.9], (v) => v.y < 66 || Math.hypot(v.x - x, v.z - z) < 6 && Math.abs(v.y - y) < 3, { secs: 90, goal: { x, y, z } }); }],
 ];
