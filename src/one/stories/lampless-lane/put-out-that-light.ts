@@ -166,7 +166,7 @@ function goBy(t: Tools): Act {
 function pool(): THREE.Mesh { const g = new THREE.CircleGeometry(2.4, 28).rotateX(-Math.PI / 2), n = g.attributes.position!.count, c = new Float32Array(n * 3); c.set([.5, .3, .11], 0); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const m = new THREE.MeshBasicNodeMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.name = 'His lamp on the floor'; const o = new THREE.Mesh(g, m); o.visible = false; o.renderOrder = 2; return o; }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'sau', before: dark, roles: ROLES,
+  quest: ID, giver: 'sau', before: dark, roles: ROLES,
   places: { 'wet-scarf': LIES, 'sau-overhead': HERS.at, 'sau-corner': CORNER, 'last-row': LAYS },
   stands: { [`${ID}/dark`]: { at: at(SCARF - .3, .35), facing: facing(SOUTH - 20) }, [`${ID}/corner`]: { at: at(2.1, .15), facing: facing(SOUTH) } },
   acts: { scarf: dark, dark: speaks, lamps, row },
