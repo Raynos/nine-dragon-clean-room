@@ -25,7 +25,7 @@ const IS = (m) => {
   const panes = [...document.querySelectorAll('.mmo-pane, [role=dialog], dialog[open]')].filter((e) => e.getClientRects().length);
   return { x: h.x, y: h.y, z: h.z, st: g.hero.st, done: q.done(m), on: !!q.on(m), step: q.step(m)?.id ?? null, beat: o.visit.file.mine.live.get('beat')?.at[m] ?? null, roams: !!p?.roams, hands: p?.hands ?? 'all', talks: !!o.words?.talking, asks: !!document.querySelector('.asks .talk-reply'), veiled: !!o.veiled,
     black: p?.black ?? null, down: f.fighter.down || !f.fighter.alive || !!g.hero.dead, hp: Math.round((100 * f.fighter.hp) / f.fighter.maxHp), fights: !!f.fighting, after: f.foes.filter((x) => x.alive && x.awake && !x.yielded && !x.gone && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < 25 && Math.abs(x.pos.y - h.y) < 4).length,
-    use: use?.word ?? null, prompt: p?.prompt ? { press: p.prompt.press, text: p.prompt.text ?? '', hold: p.prompt.hold ?? 0 } : null, pane: panes.length ? (panes[0].querySelector('strong, h1, h2')?.textContent ?? 'a window').trim().slice(0, 40) : null, paused: document.body.classList.contains('paused'),
+    use: use?.word ?? null, prompt: p?.prompt ? { press: p.prompt.press, text: p.prompt.text ?? '', hold: p.prompt.hold ?? 0 } : null, pane: panes.length ? ((panes[0].querySelector('strong, h1, h2')?.textContent || panes[0].getAttribute('aria-label') || '').trim().slice(0, 40) || 'a window') : null, paused: document.body.classList.contains('paused'),
     goal: goal && { id: goal.id, name: goal.name, says: goal.lines?.[0]?.text ?? '', at: xyz(goal.at), to: xyz(r?.at ?? goal.at), road: !!r, long: r ? Math.round(r.long) : null, by: r?.name ?? '' }, mains: main.map((x) => `${x.id}: ${x.lines?.[0]?.text ?? ''}`), area: o.mmo.area?.name ?? '' };
 };
 /** (in the page) all he owns and has done, to be compared where the next piece begins */
@@ -59,7 +59,7 @@ const plays = [ID, 3000, async (w) => {
     if (s.down && !downs) { falls++; w.say(`   HE IS BEATEN, or has fallen: ${text(s)}`); } downs = s.down;
     if (Date.now() - log > 20_000) { log = Date.now(); w.say(`      ${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off, arrow at ${s.goal.to.x.toFixed(1)} ${s.goal.to.y.toFixed(1)} ${s.goal.to.z.toFixed(1)}${s.goal.road ? `, ${s.goal.long} m on foot by ${s.goal.by || 'here'}` : ', no way on foot'}` : `none (${s.mains.join('; ') || 'no main quest in the log'})`}`); }
     if (Date.now() - still > STUCK * 1000) { await stops(); w.check(`${ID} goes on`, false, `nothing new for ${STUCK} s: ${text(s)}; goal ${JSON.stringify(s.goal)}; on the screen: ${(await w.words(500))}`); return; }
-    if (s.pane && s.roams) { w.say(`   the window "${s.pane}" is open: he shuts it`); await w.key('Escape'); await w.wait(700); continue; }
+    if (s.pane && !s.talks && !s.asks) { w.say(`   the window "${s.pane}" is open: he shuts it`); await w.key('Escape'); await w.wait(700); continue; }
     // a beat: the mission's own hands
     if (!s.roams) { if (s.beat || s.on) { await starts(); const t = await reads(w, () => window.him?.told()); if (t?.broke) { w.check(`the hands of ${ID} can play`, false, t.broke); return; } /* (a film moves nobody, and he waits for it) */ if (s.hands === 'none' && off++ < 400) news(); if (t?.phase !== 'on' && s.talks) await w.key('KeyE'); } else if (s.asks) await w.key('Digit1', 1800); else if (s.talks) await w.key('KeyE'); await w.wait(500); continue; }
     off = 0; await stops(); if (s.veiled || s.down || s.black) { await w.wait(500); continue; }
@@ -70,8 +70,9 @@ const plays = [ID, 3000, async (w) => {
     if (by === 'a travel stop' && far(s, to) < 3) {
       const id = await reads(w, (g) => { const c = window.one.mmo.city, best = c.stops.filter((x) => !x.here).sort((a, b) => Math.hypot(a.at.x - g.x, a.at.z - g.z) - Math.hypot(b.at.x - g.x, b.at.z - g.z))[0]; if (best && !c.not) c.go?.(best.id); return best?.id ?? null; }, s.goal.at); w.say(`   nobody can walk there: by the map he travels to ${id}`); await w.wait(6000); continue;
     }
-    // what is offered where the arrow points
-    if (near < REACH && level && (s.use || s.prompt?.hold || s.prompt?.press)) {
+    // what is offered where the arrow points: at the goal itself whatever it is, at a corner on the way only what takes him on. (He ate at every cart that stood at a corner, 24 December 2026)
+    const word0 = s.use ?? s.prompt?.text ?? '', takesOn = far(s, s.goal.at) < REACH || /^(Go|Get|Ride|Step|Climb|Jump|Call|Take the lift|Open|Let|Cross|Swing|Slide)\b/.test(word0);
+    if (takesOn && near < REACH && level && (s.use || s.prompt?.hold || s.prompt?.press)) {
       const word = s.use ?? s.prompt.text; if (word !== pressed.word) pressed = { word, at: -1e9, n: 0 };
       if (Date.now() - pressed.at > 4000 && pressed.n < 6) { pressed.at = Date.now(); pressed.n++; w.say(`   he presses "${word}" at ${text(s)}`); if (s.prompt?.hold) { await w.p.keyboard.down('KeyE'); await w.wait(s.prompt.hold * 1000 + 400); await w.p.keyboard.up('KeyE'); } else await w.key({ jump: 'Space', grapple: 'KeyQ', attack: 'KeyC' }[s.use ? '' : s.prompt.press] ?? 'KeyE'); await w.wait(1500); continue; }
     }
