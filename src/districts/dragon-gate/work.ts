@@ -9,7 +9,7 @@ import { FLOOR } from './plan';
 export const STAND = { x: -7.5, z: 93.5, turn: 145, half: .48 } as const;
 /** where he reads them */
 export const board = { x: STAND.x + .7, y: FLOOR + .05, z: STAND.z - 1 };
-const down = () => ({ in: 'red-door', way: 'At Red Door, past the Night Market', at: card.spots.stair!.at, counts: () => false });
+const down = () => ({ in: 'red-door', /* (past the Night Market he never got there: on foot it is 740 m the other way round) */ way: 'At Red Door, by the travel stop', at: card.spots.stair!.at, counts: () => false });
 export const jobs: readonly Job[] = each<Job>('dragon-gate', 'contract', {
   'dragon-gate.pickpocket': (id) => ({ id, name: 'The pickpocket', text: 'Catch him in the west lane', of: 1, deed: 'thief', counts: () => false, at: { x: -11.5, y: FLOOR + .05, z: 114 } }),
   'red-door.no-toll': (id) => ({ id, name: 'Nobody pays to climb', text: 'Beat the gang on the stair tower', of: 4, ...down() }),

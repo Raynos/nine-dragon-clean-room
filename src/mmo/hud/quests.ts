@@ -10,8 +10,8 @@ const KIND: Record<Quest['kind'], string> = { main: 'Main quest', side: 'Side qu
 
 /** a contract, or what a camp has put into the tracker: it has no entry in the log of its own */
 const asQuest = (t: Task): Quest => ({ id: t.id, name: t.name, kind: t.kind === 'camp' ? 'side' : t.kind, state: 'running', lines: t.lines, at: t.at ?? null, ...(t.pays ? { pays: t.pays } : {}) });
-/** the contract he has here, if there is a place to go for it (the board itself is none) */
-const jobOf = (mmo: Mmo): Quest | null => { const t = mmo.tasks.find((x) => x.kind === 'contract' && x.id !== 'board' && !!x.at); return t ? asQuest(t) : null; };
+/** the contract he has chosen, or the one he has here, if there is a place to go for it (the board itself is none) */
+const jobOf = (mmo: Mmo): Quest | null => { const all = mmo.tasks.filter((x) => x.kind === 'contract' && x.id !== 'board' && !!x.at), t = all.find((x) => x.id === mmo.job) ?? all[0]; return t ? asQuest(t) : null; };
 
 /** What the tracker shows: the main quest first, whatever he follows, and then the one he has chosen; or else the first that is ready or runs, or his contract.
  *  The way on foot is looked for to these, and to no others (zone/open/road.ts) */
