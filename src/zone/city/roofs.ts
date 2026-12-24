@@ -66,8 +66,11 @@ export function thing([kind, x, y, z, deg, no, long = 0]: RoofRow, tint: (rgb: n
 /** m round a thing that must be free of a district's boxes */
 const ROUND = 1;
 const meets = ({ min, max }: Box, x: number, y: number, z: number, r: number, high: number): boolean => x + r > min.x && x - r < max.x && z + r > min.z && z - r < max.z && y + high > min.y && y < max.y;
+/** Where a mission lets him come down on the plain city under his umbrella, and the edge he leaps from again: missions 7 and 13 (their where.ts; tests/zone/roofs.test.ts compares them). On the bridge
+ *  over Station Road a hut stood between the two, and a parapet on the edge */
+const LANDED: readonly Box[] = [[113, 211, -17, 124, -6], [58, 288, -50, 68, -42], [122, 250, -61, 132, -51], [160, 192, 48, 170, 60], [220.5, 351.55, 17.5, 228.5, 25.5], [189.5, 292.1, -3, 197.5, 5]].map(([x0, y, z0, x1, z1]) => ({ min: { x: x0!, y: y! - 1, z: z0! }, max: { x: x1!, y: y! + 4, z: z1! } }));
 /** where a district keeps the plain city's things out: its streets, what it covers and what it clears; of the shut ones too, for whoever builds them sees them */
-export const kept = (cards: readonly Card[]): Box[] => cards.flatMap((c) => [...c.walk ?? [c.box], ...c.covers ?? [], ...c.gone ?? []]);
+export const kept = (cards: readonly Card[]): Box[] => [...LANDED, ...cards.flatMap((c) => [...c.walk ?? [c.box], ...c.covers ?? [], ...c.gone ?? []])];
 /** those that no district wants away */
 export function standing(rows: readonly RoofRow[], cards: readonly Card[]): RoofRow[] {
   const out = kept(cards); return rows.filter(([kind, x, y, z, , , long]) => { const k = KINDS[kind]!, r = Math.max(k.half[1], long ? long / 2 : k.half[0]) + ROUND; return !out.some((b) => meets(b, x, y, z, r, k.high)); });

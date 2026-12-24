@@ -7,6 +7,8 @@ import { EVERY } from '../../src/zone/city/district';
 import irons from '../../src/zone/city/hooks/878defec.json';
 import now from '../../pages/city/now.json';
 import { hookOf, type Hook, type OwnHooks, type Row } from '../../src/zone/hooks';
+import { ROOFS } from '../../src/one/m7/where';
+import { EDGES, LANDS } from '../../src/one/m13/where';
 import { kept, KINDS, roofSolids, type RoofRow } from '../../src/zone/city/roofs';
 
 vi.mock('../../src/zone/city/files', () => ({ roofsFile: () => null }));
@@ -33,5 +35,9 @@ it('none stands where somebody is set down, where his line lands him, or on a hi
 it('the game leaves out what a district has taken since', () => {
   const out = kept(EVERY), holds = (v: Vec): boolean => out.some(({ min, max }) => v.x > min.x && v.x < max.x && v.y > min.y && v.y < max.y && v.z > min.z && v.z < max.z);
   expect(roofSolids(rows, undefined, EVERY).filter(holds).length).toBe(0);
+});
+it('none stands where a mission brings him down under his umbrella, or on the edge he leaps from there', () => {
+  const near: [string, Vec, number][] = [...LANDS.slice(1).map((l, i) => [`mission 13, landing ${i + 1}`, l, 3.5] as [string, Vec, number]), ...EDGES.slice(1).map((l, i) => [`mission 13, edge ${i + 1}`, l, 1.5] as [string, Vec, number]), ...ROOFS.slice(0, 2).map((l, i) => [`mission 7, roof ${i + 1}`, l, 3.5] as [string, Vec, number])], all = roofSolids(rows, undefined, EVERY);
+  expect(near.flatMap(([name, p, r]) => all.filter((s) => s.y + s.hy > p.y + 0.1 && s.y - s.hy < p.y + 4 && Math.hypot(s.x - p.x, s.z - p.z) < r + Math.min(s.hx, s.hz)).map((s) => `${name}: ${[s.x, s.y, s.z].map(Math.round).join(' ')}`))).toEqual([]);
 });
 it('they are not more than the frame rate has room for: 300,000 triangles in the whole city', () => { expect(roofSolids(rows, undefined, EVERY).length * 12).toBeLessThan(300_000); });
