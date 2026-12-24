@@ -7,7 +7,7 @@ import { COVER, GROUND, LINES, RIM, Y, rim } from './plan';
 const spot = (x: number, z: number, facing: number, y = Y): Mark => ({ at: { x, y: y + .05, z }, facing: facing * Math.PI / 180 });
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
-  id: 'kite-makers', partOf: 'kite-roofs', number: 18, name: 'Kite Roofs', stops: { stop: 'Kite makers' },
+  open: true, id: 'kite-makers', partOf: 'kite-roofs', number: 18, name: 'Kite Roofs', stops: { stop: 'Kite makers' },
   // (up to under the ridge's nets: whoever walks up there is on the ridge, which is ../kite-roofs)
   box: box(164.5, 204.8, 388, 415.5, -242.2, -178.4), walk: [box(165.5, 204.6, 389.5, 415, -241.8, -178.4)],
   // the shed at the street's corner, and the roof on posts beyond it: there the flying ground is
