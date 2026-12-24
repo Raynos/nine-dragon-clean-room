@@ -14,12 +14,13 @@ class Docker implements Mind {
   private side = 1;
   constructor(private f: Foe, private b: Grip) {}
   fight(): boolean {
-    const { f, b } = this, h = f.fight.heroGround, w = way(h, f.pos);
+    const { f, b } = this, h = f.fight.heroGround, w = way(h, f.pos), clear = f.nav.lineClear(f.pos, h);
     this.look.stance = 'broad';
     b.face(f.fight.hero.pos, 4);
-    if (w.d >= RUN && f.nav.lineClear(f.pos, h) && b.ask('charge')) return true;
+    if (w.d >= RUN && clear && b.ask('charge')) return true;
     if (w.d < 1.9 && b.ask('heave')) return true;
-    if (w.d > 9) b.go(h, f.kind.speed);
+    // (no straight way to run, over steps or round a corner: he comes nearer until there is one. He kept his six metres for good, two steps above the hero)
+    if (w.d > 9 || !clear) b.go(h, f.kind.speed);
     // wants his run-up
     else if (w.d < RUN + 1.5 && b.ready('charge')) { if (!b.step(w.x, w.z, f.kind.speed) && !b.step(w.z * this.side, -w.x * this.side, f.kind.speed)) this.side = -this.side; }
     else if (!b.step(w.z * this.side, -w.x * this.side, 1.6)) this.side = -this.side;

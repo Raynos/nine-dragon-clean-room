@@ -1,7 +1,9 @@
 // The nine kinds of levels 1 to 6: each does the thing the others do not.
+import { expect, it } from 'vitest';
 import { angDiff } from '../../src/core/rng';
 import { box } from '../bot';
 import { cut, lesson, unhurt, watch } from './lessons';
+import { yard } from './yard';
 
 lesson({ id: 'baton', says: 'they come one at a time, and the rest wait round you', level: 1, play: (y) => {
   const all = [-3, 0, 3, 5].map((x) => y.add('baton', x, -6));
@@ -51,6 +53,10 @@ lesson({ id: 'docker', says: 'step aside in front of a wall and the wall stops h
   });
   return f.soft > 1 && f.st === 'stagger' && y.of('hurt').length === 0;
 } });
+
+it('docker: two steps above the hero, with no straight way to run at him, he comes down and does not wait for his run-up for good', async () => {
+  const y = await yard({ boxes: [box(0, 50.5, -10, 3, 0.5, 4)] }), f = y.add('docker', 0, -7.6, 51); expect(watch(y, 8, () => y.at(f) < 2.5 || f.act?.a.id === 'charge')).toBe(true);
+});
 
 lesson({ id: 'shield', says: 'nothing goes through the front, heavy or light; behind, it does', play: (y) => {
   const f = y.add('shield', 0, -4), hp = f.hp;
