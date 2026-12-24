@@ -9,9 +9,9 @@ import type { Shape, V3 } from '../../look/parts/shape';
 import { indoors } from '../city/now';
 import type { Zone } from '../open';
 import type { Props } from '../stories/props';
-import { comesIn, holds, hull, placeIn, type RoomCard, type Side } from './card';
+import { type Bulb, comesIn, holds, hull, into, type Piece, placeIn, type RoomCard, type Side } from './card';
 import { RoomLens } from './lens';
-import { behind, draws, shadeOf, SIDES, solids } from './shell';
+import { alone, before, behind, draws, shadeOf, sideOf, SIDES, solids, thing } from './shell';
 
 /** what stands in his way: from x0 to x1, y1 high from its floor, or from y0 */
 export type Block = readonly [x0: number, x1: number, y1: number, z0: number, z1: number, y0?: number];
@@ -22,16 +22,22 @@ export interface Home {
 }
 export class StoryRoom {
   /** he is on his way in or out */ busy = false; readonly all = new THREE.Group();
-  private readonly sides = new Map<Side | 'middle', THREE.Object3D>(); private readonly black: THREE.Mesh; private readonly lens: RoomLens;
+  private readonly sides = new Map<Side | 'middle', THREE.Object3D>(); private readonly stands: (readonly [Piece, Side | null, THREE.Object3D])[] = []; private readonly black: THREE.Mesh; private readonly lens: RoomLens;
   private body: RAPIER.RigidBody | null = null; private readonly off = new Set<number>(); private wait = 0; private was: ((at: Vec) => boolean) | null = null; private readonly quiet = (): boolean => true;
   constructor(private readonly o: Zone, private readonly props: Props, readonly home: Home, private readonly dressed: (on: boolean) => void) {
     const { card } = home, at = placeIn(card, 0, 0), { all } = this; this.lens = new RoomLens(o.game.cam); all.position.set(at.x, at.y, at.z); all.rotation.y = card.door.out; all.visible = false; props.group.add(all);
     for (const side of ['middle', ...SIDES] as const) this.sides.set(side, this.put((s) => { if (!home.alone?.includes(side as Side)) draws(card, s, side, 0); home.own[side]?.(s); }));
+    // (what stands on its floor is drawn piece by piece, so that it can go out of the lens's way)
+    card.pieces.forEach((p, i) => { if (alone(p)) this.stands.push([p, sideOf(card, p), this.put((s) => { thing(card, s, i); })]); });
     const m = hull(card); this.black = new THREE.Mesh(new THREE.BoxGeometry((m.hx + 6) * 2, (m.hy + 6) * 2, (m.hz + 6) * 2), new THREE.MeshBasicNodeMaterial({ color: 0, side: THREE.BackSide, fog: false })); this.black.name = `round ${card.id}`; all.add(this.black);
   }
   /** a thing of its own in it, in the room's metres. `to`: it goes with that wall */
   put(draw: (s: Shape) => void, [x, y, z]: V3 = [0, 0, 0], to?: Side | 'middle'): THREE.Group { const g = this.props.add(draw, { x, y, z }); g.visible = true; g.traverse((q) => { q.castShadow = false; }); ((to && this.sides.get(to)) ?? this.all).add(g); return g; }
   spot(x: number, z: number, up = 0): Vec { return placeIn(this.home.card, x, z, up); }
+  /** the lamps that burn in it from now on, four at most; those of its card until somebody says so */
+  burns(all: readonly Bulb[]): void { this.lamps = all; if (this.on) this.lights(); }
+  private lamps: readonly Bulb[] | null = null;
+  private lights(): void { const { card } = this.home; indoors((this.lamps ?? card.lamps).map((l) => { const q = this.spot(l.at[0], l.at[2], l.at[1]); return { at: [q.x, q.y, q.z] as const, colour: l.colour, power: l.power, shade: shadeOf(card, l) }; })); }
   /** which way in the city that is, for a way in here (0 looks to the door) */ way(f: number): number { return f + this.home.card.door.out; }
   /** its ground, for whoever finds his way in it */
   get ground(): { min: Vec; max: Vec } { const [w, d] = this.home.card.size, all = [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([a, b]) => this.spot(a! * w / 2, b! * d / 2)), { y } = all[0]!, xs = all.map((p) => p.x), zs = all.map((p) => p.z); return { min: { x: Math.min(...xs), y: y - .3, z: Math.min(...zs) }, max: { x: Math.max(...xs), y: y + 1.8, z: Math.max(...zs) } }; }
@@ -50,7 +56,7 @@ export class StoryRoom {
     if (on === this.on) return; const { phys, dens } = this.o.fight, { world } = phys, { card } = this.home;
     if (on) {
       this.body = phys.platform(this.walls()); phys.movePlatform(this.body, 0, 0, 0); this.clears(); /* (or he would stand on nothing for a tick) */ phys.step();
-      indoors(card.lamps.map((l) => { const q = this.spot(l.at[0], l.at[2], l.at[1]); return { at: [q.x, q.y, q.z] as const, colour: l.colour, power: l.power, shade: shadeOf(card, l) }; })); this.was = dens.quiet; dens.quiet = this.quiet;
+      this.lights(); this.was = dens.quiet; dens.quiet = this.quiet;
     } else {
       for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); } this.off.clear(); world.removeRigidBody(this.body!); phys.platforms.delete(this.body!); this.body = null;
       indoors(null); if (dens.quiet === this.quiet) dens.quiet = this.was; this.lens.update(0, null);
@@ -61,7 +67,10 @@ export class StoryRoom {
   tick(dt: number): void { if (!this.on) return; const { card } = this.home, him = this.o.game.hero.pos, there = holds(card, him, .6); if (!this.busy && !there) { this.sets(false); return; } if ((this.wait -= dt) <= 0) { this.wait = .5; this.clears(); } this.lens.update(dt, there ? { card, him } : null); }
   /** how near the lens stands to him in here */
   get shot(): { readonly boom: number; readonly rise: number } | undefined { return this.on ? this.lens.shot(this.o.game.camera.aspect) : undefined; }
-  /** a wall the lens stands behind isn't drawn */
-  draw(): void { if (!this.on) return; const hide = behind(this.home.card, this.o.game.camera.position); for (const [side, g] of this.sides) g.visible = side === 'middle' || !hide.has(side); }
+  /** a wall the lens stands behind isn't drawn, nor a thing that is in its face or between it and him */
+  draw(): void {
+    if (!this.on) return; const { card } = this.home, { camera, hero: { pos } } = this.o.game, hide = behind(card, camera.position), eye = into(card, camera.position), him = into(card, { x: pos.x, y: pos.y + 1.1, z: pos.z }); for (const [side, g] of this.sides) g.visible = side === 'middle' || !hide.has(side);
+    for (const [p, side, g] of this.stands) g.visible = !(side && hide.has(side)) && !before(p, eye, him);
+  }
   stop(): void { this.sets(false); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); }
 }
