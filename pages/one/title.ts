@@ -20,17 +20,17 @@ export function stands(to: { place?: string; /** where in the big city */ spot?:
   at.id = 'first'; at.className = 'comes'; if (to.place !== undefined) at.dataset.place = part; else at.dataset.m = to.mission!.slice(1); if (amid) at.dataset.amid = ''; at.append(Object.assign(document.createElement('h1'), { textContent: name })); document.title = `Nine Dragon: ${name}`; document.body.append(at); return at;
 }
 /** Where in the city he comes in, by his save: what loads behind the title */
-export interface Was { /** he has a save */ been: boolean; /** where he stood last. Shut in the middle of a mission: where he stood before it, and at its door he goes on with it */ place: string; /** what it is called there: in the big city that is the district */ called: string }
+export interface Was { /** he has a save */ been: boolean; /** where he stood last. Shut in the middle of a mission: where he stood before it, and at its door he goes on with it */ place: string; /** what it is called there: in the big city that is the district */ called: string; /** his level */ level?: number }
 export function wasAt(o: { /** the shelf's: his last mission, the place he is in, the place he stood in last */ mission: string | null; stay: string | null; stood: string | null; /** and what that was called */ called?: string }): Was {
   return { been: !!o.mission || o.stay !== null, place: ARRIVES, called: (o.stood === ARRIVES && o.called) || placeName(ARRIVES) };
 }
 /** index.html has decided it: the address asks for nothing, and he does not come from another place */
 export const titled = (): boolean => document.body.classList.contains('titled');
 
-export interface TitleDoes extends Was { play: () => void }
+export interface TitleDoes extends Was { play: () => void; /** how far the city behind it is, 0 to 1 (loading.ts) */ far?: () => number }
 export const title = (o: TitleDoes): Page => ({
   id: 'title', title: 'Nine Dragon', han: '九龍', first: true,
-  rows: () => [{ act: 'Play', note: o.been ? o.called : undefined, main: true, do: o.play },
+  rows: () => [{ act: 'Play', note: o.been ? `${o.called}${o.level ? `, level ${o.level}` : ''}` : undefined, main: true, do: o.play },
     { go: 'Settings', open: settingsPage },
     { go: 'Credits', open: credits },
   ] satisfies Row[],
@@ -38,5 +38,6 @@ export const title = (o: TitleDoes): Page => ({
 
 /** Shows it. Done when he has pressed Play; the menu is gone then */
 export const choose = (o: Omit<TitleDoes, 'play'>): Promise<true> => new Promise((done) => {
-  const menu = new Menu(title({ ...o, play: () => { menu.shut(); document.body.classList.remove('titled'); done(true); } }), { look: 'title' });
+  const at = document.querySelector<HTMLElement>('.t-far'), says = (): void => { const k = o.far?.() ?? 0; if (!at) return; at.style.setProperty('--far', String(k)); at.lastElementChild!.textContent = k < 1 ? `The city is getting ready: ${Math.floor(k * 100)}%` : 'The city is ready'; }, clock = setInterval(says, 200); says();
+  const menu = new Menu(title({ ...o, play: () => { clearInterval(clock); menu.shut(); document.body.classList.remove('titled'); done(true); } }), { look: 'title' });
 });

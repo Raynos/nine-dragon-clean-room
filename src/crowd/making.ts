@@ -1,4 +1,5 @@
 // Asks the workers for the crowd's people. Where there are none, or one fails, they are cut here: slower, and still right.
+import { did } from '../core/works';
 import type { Cast, Wanted } from './cut';
 
 /** cut before anybody has asked, by what they were asked for as; each goes to the first who wants just that person */
@@ -27,7 +28,7 @@ async function cuts(list: readonly Wanted[], have: (c: Cast, n: number) => void,
       const n = next++;
       const c = w ? await new Promise<Cast | null>((done) => { w!.onmessage = (e: MessageEvent<Cast>) => done(e.data); w!.onerror = (e) => { console.warn(`the crowd is cut without a worker: ${e.message}`); done(null); }; w!.postMessage(list[n]); }) : null;
       if (w && !c) { w.terminate(); w = null; }
-      have(c ?? await here(list[n]), n);
+      const is = c ?? await here(list[n]); did('people'); have(is, n);
     }
     w?.terminate();
   }));

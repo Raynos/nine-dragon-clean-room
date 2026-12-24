@@ -13,7 +13,7 @@ vi.stubGlobal('fetch', () => Promise.reject(new Error('no net in a test')));
 const { early, takes } = await import('../../src/zone/city/early');
 const { CARDS, settle, whose } = await import('../../src/zone/city/district'), { came, MARKS } = await import('../../src/zone/city/marks');
 afterEach(() => { asked.n = asked.fails = 0; drawn.length = 0; came.byName = false; });
-const file = async (): Promise<unknown> => (await takes(() => undefined)).file;
+const file = async (): Promise<unknown> => (await takes()).file;
 
 it('asked for early, it is fetched once, and the next place that takes it fetches its own', async () => { early(); early(); expect(await file()).toEqual({ n: 1 }); expect(await file()).toEqual({ n: 2 }); });
 it('nobody asked early: it is fetched when it is taken', async () => { expect(await file()).toEqual({ n: 1 }); });

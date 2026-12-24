@@ -14,7 +14,7 @@
 // So cover the picture until all() has ended, or show only what may come piece by piece. Whatever is drawn only once in a
 // while (a sun's shadow, a meter's first reading) has to be drawn again after it. WebGL2 is left as it is.
 import type * as THREE from 'three/webgpu';
-import { works } from '../core/works';
+import { did, works } from '../core/works';
 import { letsTextsGo } from './modules';
 import { OnceMore, type Wants } from './once-more';
 
@@ -72,7 +72,7 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
     const { material, object } = item as { material?: { name?: string; type?: string }; object?: { name?: string } }; const name = `${material?.name || material?.type || '?'} on ${object?.name || '?'}`; names.push(name);
     const thing = (item as { object?: THREE.Object3D }).object; if (thing) coming.set(thing, (coming.get(thing) ?? 0) + 1);
     void Promise.allSettled(mine.slice(from))
-      .then(() => { more.answered(p, name); here++; moved = performance.now(); if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); });
+      .then(() => { more.answered(p, name); here++; moved = performance.now(); if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); did('shaders'); });
   };
   return {
     get asked() { return asked; }, get here() { return here; }, names, failed: more.failed, get missing() { return more.missing; },

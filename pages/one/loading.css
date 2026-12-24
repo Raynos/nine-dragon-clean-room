@@ -1,0 +1,48 @@
+/* The loading screen (loading.ts, and index.html, where it stands): night, lacquer red and gold. The place's picture and name, a line from the street, and at the
+   right, or below on a phone, how far it is and of what. Every bar is as long as what was counted. */
+@font-face { font-family: 'Nine Dragon Title'; font-weight: 900; font-display: swap; src: url('./first/title.woff2') format('woff2'); /* Noto Serif TC, its Latin letters: OFL, src/look/letters/LICENSES.txt */ }
+.load { --gold: #f0c878; --red: #d5321f; --ink: #f3eee3; --dim: #c9c2b2; --side: clamp(20px, 4.5vw, 84px); --title: 'Nine Dragon Title', 'Songti TC', 'Noto Serif', Georgia, serif; --small: "Avenir Next Condensed", "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  position: absolute; inset: 0; color: var(--ink); font: 500 17px/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums; display: none; }
+.loading .load, body:not(.titled) #first:not(.gone) .load { display: block; } .titled #first .load { display: none; }
+:where(.load) :is(p, ul) { margin: 0; padding: 0; list-style: none; }
+/* (the picture goes dark where the words stand) */
+.load::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #05070af2, #05070a8c 34%, #05070a1f 62%, #05070a66), radial-gradient(90% 80% at 82% 78%, #05070ab3, #05070a00 70%); }
+.load > * { position: absolute; }
+#first:has(.load) h1 { position: absolute; z-index: 1; left: clamp(20px, 4.5vw, 84px); bottom: calc(228px + var(--safe-bottom)); max-width: 48vw; padding: 0 0 .16em; margin-bottom: -.16em; font: 900 clamp(40px, 5.4vw, 92px)/1.04 'Nine Dragon Title', 'Songti TC', 'Noto Serif', Georgia, serif; letter-spacing: 0; color: #ffe9bd; background: linear-gradient(#fff3d6 18%, #f0c878 58%, #b9782f); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 1px #000c) drop-shadow(0 6px 22px #000c); }
+.titled #first:has(.load) h1 { display: none; }
+.l-levels { left: var(--side); bottom: calc(180px + var(--safe-bottom)); display: flex; align-items: center; gap: 14px; min-height: 30px; font: 600 20px/1.2 var(--small); letter-spacing: .04em; color: var(--ink); text-shadow: 0 1px 4px #000; }
+.l-levels:not(:empty)::before { content: '九龍'; padding: 3px 7px 4px; font: 900 17px/1.1 'Nine Dragon Song', 'Songti TC', 'Noto Serif TC', 'Noto Serif CJK TC', serif; letter-spacing: .05em; color: #ffe9bd; background: var(--red); border-radius: 2px; box-shadow: 0 0 18px #d5321f66; }
+.l-lore { left: var(--side); bottom: calc(56px + var(--safe-bottom)); box-sizing: border-box; width: min(560px, 46vw); height: 104px; padding: 0 0 0 18px; text-shadow: 0 1px 4px #000; }
+.l-lore::before { content: ''; position: absolute; left: 0; top: 2px; width: 3px; height: 54px; background: var(--red); }
+.l-lore b { display: block; margin-bottom: 4px; font: 600 16px/1.2 var(--small); letter-spacing: .03em; color: var(--gold); } .l-lore span { display: block; font-size: 19px; line-height: 1.38; text-wrap: pretty; }
+.l-lore.new > * { animation: l-new .5s ease-out; } @keyframes l-new { from { opacity: 0; transform: translateY(5px); } }
+.l-box { right: var(--side); bottom: calc(48px + var(--safe-bottom)); box-sizing: border-box; width: min(500px, 40vw); padding: 14px 24px 14px; background: linear-gradient(#10151ae0, #0a0d11f0); border: 1px solid #f0c87840; border-top: 3px solid var(--red); border-radius: 3px; box-shadow: 0 18px 60px #000a; }
+.l-head { display: flex; align-items: baseline; gap: 18px; } .l-num { min-width: 2.1em; font: 900 64px/1.05 var(--title); color: var(--gold); text-shadow: 0 0 26px #f0a03855; } .l-num small { font-size: .5em; margin-left: .08em; color: #d9a24e; } .l-now { font: 600 19px/1.2 var(--small); color: var(--ink); }
+.l-bar { position: relative; height: 12px; margin: 6px 0 14px; overflow: hidden; background: #000a; border: 1px solid #f0c87855; border-radius: 2px; }
+.l-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--far, 0)); background: linear-gradient(90deg, #8f1a10, #d5321f 45%, #f08a3a 78%, #ffe2a0); transition: transform .28s ease-out; }
+.load li { position: relative; display: grid; grid-template-columns: 22px auto 1fr; align-items: center; column-gap: 10px; min-height: 36px; padding-bottom: 5px; color: #9d988d; } .load li b { font-weight: 600; font-size: 17px; } .load li span { justify-self: end; font: 500 16px/1.2 var(--small); white-space: nowrap; }
+.load li u { position: absolute; left: 32px; right: 0; bottom: 2px; height: 3px; background: #ffffff1c; } .load li u::before { content: ''; position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--n, 0)); background: #c9742f; transition: transform .28s ease-out; }
+/* the mark before each: a small seal that is stamped when all of it is there */
+.load li i { width: 16px; height: 16px; box-sizing: border-box; justify-self: center; border: 2px solid #6d675b; border-radius: 3px; transform: rotate(45deg) scale(.72); }
+.load li.now, .load li.done { color: var(--ink); } .load li.now i { border-color: var(--gold); box-shadow: 0 0 10px #f0c87899; } .load li.now u::before { background: var(--gold); }
+.load li.done i { position: relative; transform: none; border-color: var(--red); background: var(--red); animation: l-seal .3s ease-out; } .load li.done i::after { content: ''; position: absolute; left: 3.4px; top: .4px; width: 3px; height: 7px; border: solid #ffe9bd; border-width: 0 2px 2px 0; transform: rotate(42deg); } .load li.done u::before { background: #8f6a35; } @keyframes l-seal { from { transform: scale(1.9); opacity: 0; } }
+.load .l-foot { margin-top: 8px; font: 500 15px/1.3 var(--small); color: var(--dim); }
+#first.speaks .load, #first.speaks h1 { opacity: 0; transition: opacity .25s; }
+@media (min-width: 1700px) and (min-height: 950px) { .l-box { zoom: 1.24; width: 520px; } .l-lore { zoom: 1.18; } .l-levels { font-size: 24px; } }
+/* what goes wrong stands over it (index.html) */
+/* (nothing of it has begun) */ .load li:not(.now):not(.done) span:empty + u { opacity: .6; }
+.loading #wait { bottom: auto; top: calc(9vh + var(--safe-top)); width: fit-content; max-width: min(560px, 80vw); margin: 0 auto; padding: 14px 24px; background: #0b0e12f2; border: 1px solid #f0c87880; border-radius: 3px; text-shadow: none; }
+.loading #credits { opacity: 0; } .loading #rough { display: none; }
+@media (orientation: landscape) and (max-height: 520px) {
+  #first:has(.load) h1 { bottom: calc(150px + var(--safe-bottom)); font-size: clamp(30px, 5vw, 44px); max-width: 44vw; left: calc(20px + var(--safe-left)); }
+  .load { --side: calc(20px + var(--safe-left)); font-size: 15px; } .l-levels { bottom: calc(112px + var(--safe-bottom)); font-size: 17px; } .l-lore { bottom: calc(18px + var(--safe-bottom)); height: 86px; width: 42vw; padding-left: 12px; } .l-lore span { font-size: 15px; line-height: 1.3; } .l-lore b { font-size: 15px; margin-bottom: 2px; }
+  .l-box { right: calc(20px + var(--safe-right)); bottom: calc(16px + var(--safe-bottom)); width: 47vw; padding: 8px 16px 9px; } .l-num { font-size: 44px; } .l-now { font-size: 16px; } .l-bar { margin: 3px 0 8px; height: 10px; } .load li { min-height: 31px; } .load li b { font-size: 15px; } .load li span { font-size: 15px; } .load .l-foot { margin-top: 4px; }
+}
+@media (orientation: portrait) {
+  .load { --side: 16px; } .load::before { background: linear-gradient(0deg, #05070afa 30%, #05070aa6 56%, #05070a1a 78%, #05070a73); }
+  .l-box { left: 16px; right: 16px; width: auto; bottom: calc(20px + var(--safe-bottom)); padding: 10px 16px 12px; } .l-num { font-size: 56px; } .l-now { font-size: 18px; } .l-bar { margin-bottom: 10px; }
+  .l-lore { left: 16px; right: 16px; width: auto; bottom: calc(378px + var(--safe-bottom)); height: 98px; padding-left: 14px; } .l-lore span { font-size: 17px; line-height: 1.34; } .l-levels { bottom: calc(488px + var(--safe-bottom)); font-size: 18px; } .load .l-foot { white-space: nowrap; }
+  #first:has(.load) h1 { left: 16px; right: 16px; max-width: none; bottom: calc(530px + var(--safe-bottom)); font-size: clamp(36px, 12vw, 80px); text-align: left; }
+}
+@media (orientation: portrait) and (max-height: 700px) { .l-lore { display: none; } .l-levels { bottom: calc(350px + var(--safe-bottom)); } #first:has(.load) h1 { bottom: calc(392px + var(--safe-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .l-lore.new > *, .load li.done i { animation: none; } .l-bar i, .load li u::before { transition: none; } }

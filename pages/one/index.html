@@ -25,14 +25,14 @@
     window.openAgain = (reason) => {
       if (reason) why = reason; const at = /https?:\/\/\S+/.exec(reason ?? '')?.[0]; if (at) missing.add(at); if (on) return true; on = true;
       const say = (text) => { const w = document.getElementById('wait'); if (w) w.textContent = text; };
-      /* (without a network the page would not come either: it waits for that, however long) */ const line = async () => { while (!navigator.onLine) { say('No connection. The game goes on when it is back.'); await rest(1000); } say('Loading'); };
-      if (had < 2) { say('Loading'); void rest(300).then(line).then(() => Promise.all([...missing].map(comes))).then(line).then(() => { try { sessionStorage.setItem(KEY, String(had + 1)); } catch { /* then without */ } location.reload(); }); return true; }
+      /* (without a network the page would not come either: it waits for that, however long) */ const line = async () => { while (!navigator.onLine) { say('No connection. The game goes on when it is back.'); await rest(1000); } say(''); };
+      if (had < 2) { say(''); void rest(300).then(line).then(() => Promise.all([...missing].map(comes))).then(line).then(() => { try { sessionStorage.setItem(KEY, String(had + 1)); } catch { /* then without */ } location.reload(); }); return true; }
       document.getElementById('first')?.remove(); document.getElementById('black')?.classList.add('on'); say(`The game does not load. Check your connection and try again. Your save is safe.${why ? `\n${why}` : ''}`); document.getElementById('wait')?.append(Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: () => location.reload() })); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return true;
     };
     addEventListener('error', (e) => { const t = e.target, at = t?.src || t?.href; if (root.dataset.shown !== 'yes' && at && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) window.openAgain(`This file did not come: ${at}`); }, true);
     /* Does it go on? A new file, a step page.ts names, a piece of work it counts (src/core/works.ts: shaders, bodies, shapes. Not pictures: they go on while a shader hangs), or, for three minutes at most, a thread so busy that this clock came late. The browser's own
        list of files is no use for it: it ends at 250, and a page that was loading well was opened anew after 20 s, twice (22 December 2026) */
-    let files = 0; try { new PerformanceObserver((l) => { files += l.getEntries().length; }).observe({ type: 'resource', buffered: true }); } catch { /* then without them */ }
+    let files = 0; /* (and for the loading screen: how much has come, and how much of it over the line) */ const came = window.came = { files: 0, bytes: 0, sent: 0 }; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) { files++; came.files++; came.bytes += e.encodedBodySize || 0; came.sent += e.transferSize || 0; } }).observe({ type: 'resource', buffered: true }); } catch { /* then without them */ }
     let rang = false, lates = 0, last = performance.now(); try { rang = !!sessionStorage.getItem(`${KEY}.bell`); } catch { rang = true; }
     const bell = setInterval(() => {
       const now = performance.now(), late = now - last > 1500; last = now;
@@ -45,30 +45,42 @@
   })();
 </script>
 <link rel="stylesheet" href="./page.css" />
+<link rel="stylesheet" href="./loading.css" />
+<link rel="stylesheet" href="./title.css" />
 </head>
 <body>
 <canvas id="gl"></canvas>
 <div id="hp" role="img" aria-label="Your health"><i></i></div>
 <div id="black" class="on"></div>
 <!-- (the first picture of the mission and its name, there at once: the page fades from it into the same picture, moving. The pictures are in page.css) -->
-<div id="first" data-m="1"><h1>One Hand</h1></div>
+<div id="first" data-m="1"><h1>One Hand</h1>
+<!-- (what he reads while it loads. It stands here before any script does, and loading.ts takes it over) -->
+<div class="t-still"></div><div class="t-alive"><i class="t-glow"></i><i class="t-mist" style="--x:48%;--y:52%;--s:15s;--d:-3s"></i><i class="t-mist" style="--x:12%;--y:66%;--s:19s;--d:-11s"></i><i class="t-rain far"></i><i class="t-rain"></i></div><img class="t-logo" src="./first/logo.svg" alt="Nine Dragon" /><p class="t-far"><i></i><span></span></p>
+<div class="load" id="load"><p class="l-levels"></p><p class="l-lore"><b>Heard in the street</b><span>“Nine engines turning. There used to be ten.”</span></p>
+<div class="l-box"><p class="l-head"><strong class="l-num">0<small>%</small></strong><span class="l-now">Fetching the game</span></p><div class="l-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<ul><li data-part="files" class="now"><i></i><b>Game files</b><span></span><u></u></li><li data-part="streets"><i></i><b>Streets and houses</b><span></span><u></u></li><li data-part="people"><i></i><b>People</b><span></span><u></u></li><li data-part="shaders"><i></i><b>Paint and shaders</b><span></span><u></u></li><li data-part="lamps"><i></i><b>Lamps and light</b><span></span><u></u></li></ul>
+<p class="l-foot"></p></div></div></div>
+<script>
+  // Until loading.ts is here (on a slow line that is after a megabyte and more) only the files are counted: they are all that comes in till then. 63 MB and a tenth of the way: a first visit as it was measured
+  (() => { const at = document.getElementById('load'), q = (s) => at.querySelector(s); let far = 0; window.loadFirst = setInterval(() => { const { files, bytes } = window.came; far = Math.max(far, Math.min(.1, bytes / 63e6)); at.dataset.far = far; at.style.setProperty('--far', far); q('.l-num').firstChild.textContent = Math.floor(far * 100); q('[data-part=files] span').textContent = `${(bytes / 1e6).toFixed(1)} MB · ${files} files`; }, 100); })();
+</script>
 <script>
   // The title, or on the way from one place to the next: then the last picture of the place he left goes over into the first of this one (title.ts)
   (() => {
     let on, last, again; try { on = sessionStorage.getItem('nine-dragon on'); last = sessionStorage.getItem('nine-dragon last'); again = Number(sessionStorage.getItem('one.again')) > 0; for (const k of ['on', 'last']) sessionStorage.removeItem(`nine-dragon ${k}`); } catch { /* then the title */ }
-    if (!on && !again && [...new URLSearchParams(location.search).keys()].every((k) => k === 'mute')) document.body.classList.add('titled');
+    if (!on && !again && [...new URLSearchParams(location.search).keys()].every((k) => k === 'mute')) document.body.classList.add('titled'); else for (const at of document.querySelectorAll('[class^=t-]')) at.remove(); /* (title.css) */
     if (last) { const at = document.createElement('div'); at.id = 'last'; at.style.backgroundImage = `url(${last})`; at.addEventListener('animationend', () => at.remove()); document.body.append(at); }
   })();
   (() => {
     const titled = document.body.classList.contains('titled'); let kept, old = false; try { old = titled && localStorage.getItem('test-one.world') !== '2'; /* (pause.ts, WORLD) */ kept = old ? undefined : localStorage.getItem('test-one.mission')?.slice(1); } catch { /* then the first */ }
     let city; try { city = old ? null : localStorage.getItem('test-one.stay') ?? (titled ? JSON.parse(localStorage.getItem('test-one.stood') ?? 'null')?.place : null); } catch { /* then a mission */ }
     const asked = /[?&]city(?:=([\w-]+))?/.exec(location.search), free = !!asked || titled || (city && !/[?&](m|at|new)=/.test(location.search)), m = free ? '3' : /[?&]m=0*(\d+)/.exec(location.search)?.[1] ?? (/[?&](at|new)=/.test(location.search) ? '1' : kept ?? '1'), name = { 1: 'One Hand', 2: 'The Rent', 3: 'The Door', 4: 'The Show', 5: 'Nine O’Clock', 6: 'One More Cut', 7: 'Six Hundred and Eleven', 8: 'The Burying', 9: 'Goodnight', 10: 'The Gate', 11: 'The Count', 12: 'The First Station', 13: 'Nobody Believes a Screen', 14: 'Left Arm' }[m], first = document.getElementById('first');
-    /* (a place's name as missions.ts makes it from its id) */ const id = asked?.[1] ?? city ?? 'city', spot = (() => { try { return id === 'city' && localStorage.getItem('test-one.spot'); } catch { return ''; } })(), part = spot && spot.includes('/') ? spot.split('/')[0] : id, called = { 'city': 'Nine Dragon', 'dragon-gate': 'Dragon Gate Square', 'new-tower': 'The New Tower' }, here = !free ? name : called[part] ?? part.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    /* (a place's name as missions.ts makes it from its id) */ const id = asked?.[1] ?? city ?? 'city', spot = (() => { try { return id === 'city' && localStorage.getItem('test-one.spot'); } catch { return ''; } })(), stood = (() => { try { return JSON.parse(localStorage.getItem('test-one.stood') ?? 'null')?.name; } catch { return ''; } })(), part = spot && spot.includes('/') ? spot.split('/')[0] : id === 'city' && !stood ? 'dragon-gate' : id, called = { 'city': 'Nine Dragon', 'dragon-gate': 'Dragon Gate Square', 'new-tower': 'The New Tower' }, here = !free ? name : (part === 'city' && stood) || (called[part] ?? part.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
     if (!name) { first.remove(); return; }
     first.dataset.m = m; if (free) first.dataset.place = part; else { let amid; try { amid = localStorage.getItem('test-one.amid'); } catch { /* then its beginning */ } if (/[?&]at=/.test(location.search) || (amid === `m${m}` && !/[?&]new/.test(location.search))) first.dataset.amid = ''; } first.firstElementChild.textContent = here; document.title = `Nine Dragon: ${here}`;
   })();
 </script>
-<p id="wait" role="status">Loading</p>
+<p id="wait" role="status"></p>
 <div id="end"><button type="button" id="stay">Go on</button></div>
 <button type="button" id="menu">Menu</button>
 <p id="credits">Voices: built with Fish Audio, machine-made.</p>

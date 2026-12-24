@@ -1,0 +1,57 @@
+// The words on the loading screen: lines the streets of the game already say, and tips the game already gives. Nothing is written for it: tests/page/loading.test.ts
+// finds every line in story/, and every pair of levels in its district. Kept here in short, because the story's own files are too large to fetch while he waits.
+
+/** `from`: the mission he has to have reached: nobody gives away what is still before him */
+export const SAYS: readonly { say: string; of: string; from: number }[] = [
+  { say: "Will I get that cleaver back? It was my mother's.", of: 'm1/street-before/cleaver', from: 1 },
+  { say: "Nine engines turning. There used to be ten.", of: 'm1/street-before/nine', from: 1 },
+  { say: "She did that with one hand.", of: 'm1/street-after/one-hand', from: 2 },
+  { say: "That sign's been there since I was born.", of: 'm1/street-after/born', from: 2 },
+  { say: "Have you eaten? Sit down a minute.", of: 'm1/street-after/eaten', from: 2 },
+  { say: "We're next week. Don't touch the bags.", of: 'm2/street-before/bags', from: 2 },
+  { say: "The six-ten's never late. Not once.", of: 'm2/street-before/late', from: 2 },
+  { say: "They're up early over there. Look at all those lamps.", of: 'm2/street-before/lamps', from: 2 },
+  { say: "He put the bag back. I was watching.", of: 'm2/street-after/put-back', from: 3 },
+  { say: "My boy still asks when Fei's whale is coming back.", of: 'm2/street-after/whale', from: 3 },
+  { say: "He's never once left that step. People have tried.", of: 'm3/street-before/never', from: 3 },
+  { say: "Ten on the doorman. Nobody? Nobody ever.", of: 'm3/street-before/odds', from: 3 },
+  { say: "He asked my name. He's known me since I was four.", of: 'm3/street-before/name', from: 3 },
+  { say: "Have you seen Kang's cap?", of: 'm3/street-after/cap', from: 4 },
+  { say: "One step. That's all. One step.", of: 'm3/street-after/one-step', from: 4 },
+  { say: "I carried beds up there for two years. Lovely beds. Nobody in them yet.", of: 'm4/street-before/beds', from: 4 },
+  { say: "If it's not on the list, it doesn't move.", of: 'm4/street-before/list', from: 4 },
+  { say: "He mended our lift, you know. Uncle Shing. Himself.", of: 'm4/street-after/lift', from: 5 },
+  { say: "Those are Kang's boots. He doesn't lend things.", of: 'm5/street-before/boots', from: 5 },
+  { say: "Foreman Wu wired this street. Before there was a street.", of: 'm5/street-before/wired', from: 5 },
+  { say: "All our lights went off! And on. Then off.", of: 'm5/street-after/off', from: 6 },
+  { say: "There's always one, isn't there? Up reading.", of: 'm5/street-after/reading', from: 6 },
+  { say: "Night. Check the stove.", of: 'm5/street-after/night', from: 6 },
+];
+export const TIPS: readonly { say: string; of: string }[] = [
+  { say: "Parry just before it lands.", of: 'hints' },
+  { say: "Dash inside his swing.", of: 'hints' },
+  { say: "A heavy blow breaks a guard.", of: 'hints' },
+  { say: "Jump, and again in the air.", of: 'hints' },
+  { say: "Dodge out of the way.", of: 'hints' },
+  { say: "Yoke: after three light cuts, a heavy blow. One full turn throws back everybody in reach. Luk teaches it in West Market.", of: 'forms/yoke' },
+  { say: "Rise: straight after a dodge, a heavy blow. It comes up from the knees and lifts them. Tsang teaches it in Station Road.", of: 'forms/rise' },
+  { say: "Sink: stand still and hold parry, knees bent. It stops a charge as well. Mrs Yiu teaches it in the Well.", of: 'forms/sink' },
+  { say: "Short: strike from touching distance. The pommel opens a guard and makes room. Chow teaches it in Coffin Row.", of: 'forms/short' },
+  { say: "Snuff: strike somebody who has not seen you. One quiet cut, and nobody wakes. Fok teaches it in the Black Streets.", of: 'forms/snuff' },
+  { say: "Toss: parry a thing that was thrown, then move the way it should go. It goes where you lean. Szeto teaches it in Sparrow Town.", of: 'forms/toss' },
+  { say: "Joint: when a heavy blow has missed you, one light cut. It goes in where the armour bends. Kwok teaches it in the Carp.", of: 'forms/joint' },
+  { say: "Half Step: dodge as the blow comes. It misses by a hand, and you are still in reach. Yeung teaches it in the Four Towers.", of: 'forms/half-step' },
+  { say: "Wedge: a heavy blow on somebody with a wall behind them. It pins them for two seconds. Mak teaches it in the New Tower.", of: 'forms/wedge' },
+  { say: "Swerve: begin a heavy blow and dodge out of it. The blow they wait for goes past them. Tsui teaches it in Goodnight Bridge.", of: 'forms/swerve' },
+  { say: "Relay: give the second cut to somebody else. Your third cut stays the third. Pui's fire watch teaches it in the Night Market.", of: 'forms/relay' },
+  { say: "Stoop: strike while you hang from the umbrella. You fall on them sword first. Fung teaches it in Engine Row.", of: 'forms/stoop' },
+];
+export const LEVELS: Readonly<Record<string, readonly [number, number]>> = {
+  city: [1, 3],
+  'arch-foot': [7, 9], 'black-streets': [10, 12], 'cloud-gardens': [16, 18], 'coffin-row': [7, 9], 'dragon-gate': [1, 3],
+  'drowned-market': [4, 6], 'edge-gate-yard': [15, 17], 'engine-row': [19, 20], 'first-station': [10, 12], 'foundry': [10, 12],
+  'four-towers': [16, 18], 'goodnight-bridge': [19, 20], 'hanging-village': [13, 15], 'hatless-street': [18, 19], 'hum-street': [4, 6],
+  'kitchen-line': [1, 3], 'kite-roofs': [16, 18], 'lampless-lane': [12, 13], 'new-tower': [16, 18], 'night-market': [1, 3],
+  'red-door': [1, 3], 'riverside': [7, 9], 'sparrow-town': [13, 15], 'station-road': [1, 3], 'temple-street': [7, 9],
+  'the-well': [4, 6], 'west-market': [1, 3], 'white-wards': [13, 15],
+};

@@ -4,6 +4,7 @@
 //   new FoeBody(foe, 'npc', role, await partsOf(role, 'npc'))
 //
 // Parts are for one body: create() goes on working on the head it is given.
+import { did } from '../core/works';
 import * as THREE from 'three/webgpu';
 import { COURIER_OUTFIT } from '../hero/garments';
 import type { GangRole } from '../hero/gang';
@@ -35,6 +36,7 @@ export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): 
   if (!had) {
     hands ??= Array.from({ length: (navigator.hardwareConcurrency || 4) > 6 ? 3 : 2 }, () => new Tailoring());
     made.set(o.key, had = hands[turn++ % hands.length].make(o).then((m) => {
+      did('people');
       if (!m.face) return undefined;
       const face = new THREE.Texture(m.face as unknown as HTMLImageElement); face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = true;
       return { m, face };

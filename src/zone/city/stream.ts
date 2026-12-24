@@ -9,6 +9,7 @@ import { Physics, type BoxCol } from '../../core/physics';
 import { Place } from '../../core/place';
 import { cellMid, cellOf, type CellId } from '../../core/space';
 import { CellStream } from '../../core/stream';
+import { did } from '../../core/works';
 import { inOrder } from '../../draw/whole';
 import { FarView, showsFar } from '../../far/far';
 import type { Seen } from '../../far/seen';
@@ -35,7 +36,7 @@ export class CityGround {
   /** How often that has changed, and what it was when a cell was made. A cell waits some ticks between being made and being put in: if a
    *  district came meanwhile, it would be drawn with the plain pieces under the district's own */
   private turns = 0; private readonly madeAt = new Map<CellId, number>();
-  private fresh(id: CellId): PageCell { this.madeAt.set(id, this.turns); return this.cells.make(id, (b) => this.phys.absent(b) || this.bare(b)); }
+  private fresh(id: CellId): PageCell { did('streets'); this.madeAt.set(id, this.turns); return this.cells.make(id, (b) => this.phys.absent(b) || this.bare(b)); }
   hides(card: Card, yes: boolean): void {
     if (!card.covers?.length || yes === this.hidden.has(card.id)) return; this.turns++; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
     for (const id of this.cells.ids) if (card.covers.some((b) => meets(id, b))) this.far.again(id);
@@ -60,7 +61,7 @@ export class CityGround {
       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); },
     });
     const ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b))]));
-    this.far = new FarView({ ids, all: true, make: (id) => cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || this.bare(b)).mesh }, drawing.whole(rooms), seen);
+    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || this.bare(b)).mesh; } }, drawing.whole(rooms), seen);
     for (const id of ways?.ids ?? []) this.nav.gates(id, ways!.gates(id));
   }
   static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; ways: Ways | null; /** cut beforehand */ land?: Land | null }): Promise<CityGround> {

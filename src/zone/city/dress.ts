@@ -15,6 +15,7 @@ import type { Wear } from '../../../pages/one/stage';
 import type { Vec } from '../../core/hook';
 import type { Veil } from '../../core/physics';
 import type { Solid } from '../../core/place';
+import { did } from '../../core/works';
 import { SharedMeshes } from '../../draw/shared';
 import { Uploaded, empties } from '../../draw/uploaded';
 import { tilesOf } from '../../draw/tiles';
@@ -240,9 +241,9 @@ export class Dress {
     for (const q of [pieces, thin]) { g.add(q.group); own.push(q); }
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
     // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
-    const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true, name = 'rest'): void => { for (const part of q) { const x = new THREE.Mesh(many ? whole(part) : part, by); x.castShadow = throws; x.receiveShadow = true; g.add(x);
+    const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true, name = 'rest'): void => { for (const part of q) { did('streets'); const x = new THREE.Mesh(many ? whole(part) : part, by); x.castShadow = throws; x.receiveShadow = true; g.add(x);
       if (!many) this.sent.add(part); else tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); empties(part); this.sent.add(geometry); return (start, count) => { geometry.setDrawRange(start, count); }; } }); } };
-    for (const t of tiled) { const { id, part } = t; pieces.add(id, whole(part), one); tiles.push({ name: id, geometry: part, puts: ({ geometry }) => { thin.add(id, geometry, one); empties(geometry); pieces.remove(id); empties(part); late.delete(t); if (!late.size) { pieces.dispose(); tiled.length = 0; /* (or `opens` keeps every shape) */ this.sent.add(...thin.group.children.map((x) => (x as THREE.BatchedMesh).geometry)); } return (start, n) => { thin.part(id, start, n); }; } }); await breath(); }
+    for (const t of tiled) { const { id, part } = t; did('streets'); pieces.add(id, whole(part), one); tiles.push({ name: id, geometry: part, puts: ({ geometry }) => { thin.add(id, geometry, one); empties(geometry); pieces.remove(id); empties(part); late.delete(t); if (!late.size) { pieces.dispose(); tiled.length = 0; /* (or `opens` keeps every shape) */ this.sent.add(...thin.group.children.map((x) => (x as THREE.BatchedMesh).geometry)); } return (start, n) => { thin.part(id, start, n); }; } }); await breath(); }
     if (movers.length) {
       const all = movers.map((v) => ({ v, part: whole(v.shape.build()) })), moving = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => count(all) }); g.add(moving.group); own.push(moving);
       for (const [i, { v, part }] of all.entries()) { const m = new THREE.Matrix4(); v.at(0, m); moving.add(`mover ${i}`, part, m); shapes.push(v.shape); moves.push((s) => { v.at(s, m); moving.move(`mover ${i}`, m); }); }

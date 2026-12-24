@@ -11,9 +11,10 @@ import { undress } from './undress';
 
 export interface Begun { file: Packed; built: ReturnType<typeof builtCity> }
 const rest = (): Promise<void> => new Promise((r) => setTimeout(r));
-let on: Promise<Begun> | null = null, /** how much of the file is here, for whoever is asked meanwhile */ far = 0;
+let on: Promise<Begun> | null = null;
+const /** how much of the file is on the page, 0 to 1. The browser lists it only once all of it is here: the loading screen (pages/one/loading.ts) counts these bytes meanwhile */ tells = (k: number): void => { (globalThis as { coming?: number }).coming = k < 1 ? k * now.bytes : 0; };
 const begins = async (): Promise<Begun> => {
-  const file = await fetchCity(now, folder(), (k) => { far = k; }); undress(file); file.raised = raisedIn(now.city) ?? undefined; await rest(); const built = builtCity(file, places); return { file, built };
+  const file = await fetchCity(now, folder(), tells); undress(file); file.raised = raisedIn(now.city) ?? undefined; await rest(); const built = builtCity(file, places); return { file, built };
 };
 /** What stands round him when he comes in: his own district first, then whoever else is waited for (dress.ts). Their shapes are drawn in a worker, which needs no graphics
  *  chip, and it was what he waited for longest: 3.3 of 9 s */
@@ -24,11 +25,10 @@ function draws(told: Coming): void {
 export type Coming = Parameters<typeof firstAt>[1] & { phone: boolean };
 /** Once the cards are settled (district.ts): what the districts do without is taken out of it. `told`: by what name he comes, or where he stood */
 export function early(told?: Coming): void {
-  if (on) return; far = 0; on = begins(); on.catch(() => { on = null; }); if (told) draws(told); void import('./open').catch(() => undefined);
+  if (on) return; on = begins(); on.catch(() => { on = null; }); if (told) draws(told); void import('./open').catch(() => undefined);
   // (its floors and its land lie in the browser's own store when they are asked for)
   for (const url of [waysFile(now.city), landFile(now.city)]) if (url) void fetch(url).then((a) => a.arrayBuffer()).catch(() => undefined);
 }
-/** `says`: what he reads while he waits for it */
-export async function takes(says: (k: number) => void): Promise<Begun> {
-  const is = on ?? begins(); on = null; const tells = setInterval(() => says(far), 100); try { return await is; } catch { /* (the network, mostly: once more, and then whoever asked hears of it) */ return await begins(); } finally { clearInterval(tells); }
+export async function takes(): Promise<Begun> {
+  const is = on ?? begins(); on = null; try { return await is; } catch { /* (the network, mostly: once more, and then whoever asked hears of it) */ return await begins(); }
 }

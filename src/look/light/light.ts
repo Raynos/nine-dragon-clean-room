@@ -1,5 +1,6 @@
 // The city's light as one light of three.js: add it to a scene once, and every standard node material is lit by the two grids,
 // the sky and the nearest 128 lamps. It adds no draws. What it knows about the hour and the power comes from uniforms.
+import { did } from '../../core/works';
 import { common } from '../common';
 import * as THREE from 'three/webgpu';
 import { cameraPosition, clamp, dot, float, max, mix, normalize, positionWorld, smoothstep, sqrt, vec3 } from '../tsl';
@@ -100,7 +101,7 @@ export class CityLight extends THREE.Light {
       // (but the grids go by the place and not by a lamp's number: those worked out for the list before are far better than none)
       const old = data.age !== this.age; if (old && data.did === 'round') return;
       if (data.did === 'roofs') this.roofed?.(data);
-      else if (data.did === 'round') this.near.saw(data.lamp, data.map);
+      else if (data.did === 'round') { did('lamps'); this.near.saw(data.lamp, data.map); }
       else { this.busy = false; this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.airy) this.airy = { sky: data.airy, low: data.low }; if (data.open && !old) { this.open = data.open; this.settle(); } }
     };
     const boxes = upright(solids); this.worker.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list, quick: true } satisfies Ask);

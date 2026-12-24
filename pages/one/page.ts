@@ -25,6 +25,7 @@ import { takesOf } from '../../src/talk/clips';
 import { Log } from '../../src/talk/log';
 import { Words } from '../../src/talk/mission';
 import { Voices } from '../../src/talk/voice';
+import { farNow } from './loading';
 import { FlySign } from '../../src/ui/fly';
 import { Fps } from '../../src/ui/fps';
 import { onSettings, settings } from '../../src/ui/settings';
@@ -46,8 +47,8 @@ import { turnOf } from '../../src/news/before';
 import { SKIP_HOLD } from '../../src/scene/player';
 import type { Action } from '../../src/core/input';
 import { alone } from './alone';
-import { settle } from '../../src/zone/city/district';
-import { after, ARRIVES, FINISHED, INSIDE, missionOf, partOf, PLACES, SEEN, ZONES } from './missions';
+import { settle, whose } from '../../src/zone/city/district';
+import { after, ARRIVES, FINISHED, INSIDE, missionOf, partOf, placeName, PLACES, SEEN, ZONES } from './missions';
 import beatPart from '../../src/zone/parts/beat';
 import { OneGame } from './game';
 import { byFinger } from './finger';
@@ -111,12 +112,12 @@ async function boot(): Promise<void> {
   if (from) { sets(visit, from); if (from.at) shelf?.setItem(STOOD, JSON.stringify({ place: ARRIVES, at: from.at, facing: 0 } satisfies Stood)); keeper.now(); const to = new URL(location.href); for (const k of ['from', 'stand']) to.searchParams.delete(k); history.replaceState(history.state, '', to); }
   // (what is done is not opened again behind the title: he stands in the city, where that mission left him)
   settle(done); let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); const was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: stood?.name }); let moves: ((to: Goes) => boolean) | null = null;
-  const chosen = titled() ? choose(was) : null;
+  const chosen = titled() ? choose({ ...was, level: visit.earner.person.level, far: farNow }) : null;
   // (the city: `?city`, or he was in it last. Its place comes with the mission that is played there: missions.ts, PLACES)
   const bare = !ask && !q.has('at') && !q.has('new') && !q.has('m'), asked = q.has('city') ? q.get('city') || (shelf?.getItem(STAY) ?? ARRIVES) : bare ? (titled() ? was.place : shelf?.getItem(STAY) ?? null) : null;
   /** (a mission that plays in the city has no page of its own: the city it is) */ const stays = (to: Goes & { mission: string }): Goes => (INSIDE.includes(to.mission) ? { place: ARRIVES } : to);
   const first: Goes = asked !== null ? { place: asked in PLACES ? asked : ARRIVES } : stays({ mission: q.has('m') ? `m${Number(q.get('m'))}` : q.has('at') || q.has('new') ? 'm1' : shelf?.getItem('mission') ?? 'm1', at: q.get('at') ?? undefined, fresh: q.has('new') || !!ask });
-  if (titled() && first.place) { const at = $('first'); at.dataset.place = partOf(first.place, shelf?.getItem('spot')); at.firstElementChild!.textContent = was.called; document.title = `Nine Dragon: ${was.called}`; }
+  /* (the district he comes into: by the name he travels by, else where he stood last, else the square) */ if (first.place === ARRIVES) { const at = document.getElementById('first'), by = partOf(ARRIVES, shelf?.getItem('spot')), own = stood?.place === ARRIVES ? whose(stood.at, null) : null, part = by !== ARRIVES ? by : own ? own.partOf ?? own.id : 'dragon-gate'; if (at) { at.dataset.place = part; at.firstElementChild!.textContent = placeName(part); document.title = `Nine Dragon: ${placeName(part)}`; } }
   // (both at once: the one waits for the graphics chip and the surfaces, the other for its files. The city's own file meanwhile as well)
   /** the city's file and the shapes of the districts he comes into, side by side and before anything else is asked for */ const soon = (to: Goes): void => { if (to.place !== 'city') return; /* (a mission he has just finished may have opened a district) */ settle(done); void import('../../src/zone/city/early').then((m) => m.early({ phone: coarse, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null })).catch(() => undefined); }; soon(first);
   const missionAt = (g: Goes): Promise<Mission> => missionOf(g.place !== undefined ? PLACES[g.place].mission : g.mission!), [screen] = await Promise.all([Screen.open(canvas, q), missionAt(first)]); step('screen');
@@ -146,7 +147,7 @@ async function boot(): Promise<void> {
   const changes = (goes: Goes): boolean => {
     if (coarse || q.has('load') || !now) return false; const old = now; soon(goes); pause.shuts(); input.letGo(); input.blocked = true; now = null; if (location.search) history.replaceState(null, '', location.pathname);
     void (async () => {
-      const first = stands({ ...goes, spot: shelf?.getItem('spot') }, !goes.fresh && !!goes.mission && shelf?.getItem(AMID) === goes.mission); wait.textContent = 'Loading'; document.body.classList.add('loading'); /* (the still comes over the picture by itself, whatever the page does meanwhile. Under it nothing has to be made in small pieces) */ document.documentElement.dataset.shown = 'no'; await Promise.all([new Promise((r) => setTimeout(r, 60)), missionAt(goes)]); if (goes.mission) been.add(goes.mission);
+      const first = stands({ ...goes, spot: shelf?.getItem('spot') }, !goes.fresh && !!goes.mission && shelf?.getItem(AMID) === goes.mission); wait.textContent = ''; document.body.classList.add('loading'); /* (the still comes over the picture by itself, whatever the page does meanwhile. Under it nothing has to be made in small pieces) */ document.documentElement.dataset.shown = 'no'; await Promise.all([new Promise((r) => setTimeout(r, 60)), missionAt(goes)]); if (goes.mission) been.add(goes.mission);
       old.leave(); headsRest(); await Promise.resolve(); const card = (): number => (screen.renderer.info.memory as { total?: number }).total ?? 0; /* (what still stands goes first, the one he left longest ago before the other) */ while (kept.size && (single() || card() > WITH)) { kept.frees(); await Promise.resolve(); } if (card() > (kept.size ? WITH : FULL) || (/* (what still stands is not built again, and adds nothing) */ !(goes.place && kept.has(goes.place)) && ++changed >= OFTEN)) { opens(goes); return; } document.body.classList.add('loading'); if (!first.isConnected) document.body.append(first); dark(true); pause.begins(); await comesIn(goes, null); input.blocked = false;
     })().catch((e: unknown) => { console.error(e); if (goes.fresh && goes.mission) shelf?.setItem(ANEW, goes.mission); if (!anew(e)) again(); });
     return true;
@@ -207,7 +208,7 @@ async function boot(): Promise<void> {
   const lifts = (): void => { const first = document.getElementById('first'); if (!first || first.classList.contains('gone')) return; if (!behind) { black.style.transition = 'none'; void black.offsetWidth; black.style.transition = ''; } first.classList.add('gone'); setTimeout(() => first.remove(), 900); };
   /** `to`: it is a way to another part of the same place, a journey by the map. Then that part's first picture stands there meanwhile, as at a door, and goes when what is seen of it is whole */
   let away = false; const covered = async (work: () => Promise<void> | void, to?: { place: string; spot?: string; name: string }): Promise<void> => {
-    const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)); covers++; dark(true); if (to) { stands(to, false); wait.textContent = 'Loading'; document.body.classList.add('loading'); }
+    const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)); covers++; dark(true); if (to) { stands(to, false); wait.textContent = ''; document.body.classList.add('loading'); }
     try { await rest(400); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) { (game as OneGame | null)?.view?.anew(); await atMost(screen.shaders.all(() => screen.pictures), /* (as at a door) */ 40000); await looks(); } }
     finally { covers--; if (!gone && !covers) { document.body.classList.remove('loading'); wait.textContent = ''; /* (a beat that holds the black goes on holding it) */ dark(behind); lifts(); } }
   };
