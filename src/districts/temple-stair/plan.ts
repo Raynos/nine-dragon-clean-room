@@ -55,9 +55,13 @@ const cut = ([ax, ay, az, bx, by, bz, high, wide]: Bar): Bar[] => { const n = Ma
 const rot = { x: 0, y: Math.sin(TURN * Math.PI / 360), z: 0, w: Math.cos(TURN * Math.PI / 360) };
 const floor = (s0: number, s1: number, y: number, a0 = -HALF, a1 = HALF, deep = .14): Solid => { const [x, , z] = on((s0 + s1) / 2, (a0 + a1) / 2); return { tone: 'floor', x, y: y - deep / 2, z, hx: (s1 - s0) / 2, hy: deep / 2, hz: (a1 - a0) / 2, rot }; };
 /** the slanting ends in strips across */ const STRIPS = 8, strip = (i: number): [number, number] => [-HALF + 2 * HALF * i / STRIPS, -HALF + 2 * HALF * (i + 1) / STRIPS];
+/** At 180 no storey stands over him: unseen edges over the city's parapet in the north, from the yard under the arch to the stair's end. From a height to a height */
+const RIM: readonly Flat[] = [[-116.1, -43.75], [-108.5, -43.75], [-104.6, -42.9], [-100.6, -41.2], [-95.4, -38.2]];
+const round = (): Solid[] => [...RIM.slice(1).map(([x, z], i) => ({ ...guard(bar(TOP, [...RIM[i]!, x, z]), [-104, -34]), y: 187.6, hy: 6.4 })),
+  /* and over the bridge's western railing, where he could climb the rock behind it */ { ...guard(bar(STREET, [...flat(on(1, RAIL + .06)), ...flat(on(far(RAIL) + .3, RAIL + .06))]), flat(on(5, 0))), y: 168.5, hy: 7.5 }];
 export function solids(): Solid[] {
   const ends = Array.from({ length: STRIPS }, (_, i) => { const [a0, a1] = strip(i); return [floor(Math.min(near(a0), near(a1)), S0, LOW, a0, a1), floor(S1, Math.max(far(a0), far(a1)), STREET, a0, a1)]; }).flat();
-  return [...MORE.flatMap(([q, inside]) => [upright(q, -.1, HIGH, .04), guard(q, inside)]), guard(PARAPET, MID), guard(CORNER, [-99, -35]), ...RAILS.map((q) => guard(q, MID)),
+  return [...round(), ...MORE.flatMap(([q, inside]) => [upright(q, -.1, HIGH, .04), guard(q, inside)]), guard(PARAPET, MID), guard(CORNER, [-99, -35]), ...RAILS.map((q) => guard(q, MID)),
     ...BRIDGE.flatMap(cut).flatMap((q) => [upright(q, -.05, HIGH, .03), guard(q, flat(on(((q[0] + q[3]) / 2 - A[0]) * D[0] + ((q[2] + q[5]) / 2 - A[1]) * D[1], 0)))]), ...ends, ...treads().map((q) => floor(q.s0 - .02, q.s1, q.y))];
 }
 /** the paving over the bare rock, in pieces (x, z) */

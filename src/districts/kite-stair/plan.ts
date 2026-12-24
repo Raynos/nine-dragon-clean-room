@@ -26,7 +26,10 @@ const RAILS = (all.beams as unknown as readonly Bar[]).filter(([, ay, , , by, , 
 const upright = ([ax, ay, az, bx, by, bz]: Bar, low: number, high: number, more: number): Solid & { rot: NonNullable<Solid['rot']> } => { const t = Math.atan2(-(bz - az), bx - ax) / 2, foot = Math.min(ay, by) - HIGH / 2; return { tone: 'wall', x: (ax + bx) / 2, y: foot + (low + high) / 2, z: (az + bz) / 2, hx: Math.hypot(bx - ax, bz - az) / 2 + more, hy: (high - low) / 2, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }; };
 /** the unseen edge over a railing that holds him on foot, and him alone (src/core/physics.ts, `edge`) */
 const guard = (q: Bar, [x, z]: Flat, more = .3): Solid => { const s = upright(q, HIGH, HIGH + HOLDS, more), yaw = 2 * Math.atan2(s.rot.y, s.rot.w); return { ...s, edge: (s.x - x) * Math.sin(yaw) + (s.z - z) * Math.cos(yaw) > 0 ? 1 : -1 }; };
-export const solids = (): Solid[] => [...MORE.flatMap(([q, inside]) => [upright(q, -.1, HIGH, .04), guard(q, inside)]), ...[...RAILS, ...OVER].map(([q, inside]) => guard(q, inside))];
+/** At the top no storey stands over him: unseen edges over the drop in the north, between the street and the roofs beside it. A place on his side, from a height to a height */
+const ROUND: readonly (readonly [ax: number, az: number, bx: number, bz: number, inside: Flat, low: number, top: number])[] = [[159.6, -111.6, 171.4, -113.8, ROCK, 395.2, 408], [171.3, -113.6, 169.3, -121.6, [175, -117], 395.2, 408]];
+const high = ([ax, az, bx, bz, inside, low, top]: typeof ROUND[number]): Solid => ({ ...guard(bar(low, [ax, az, bx, bz]), inside, .1), y: (low + top) / 2, hy: (top - low) / 2 });
+export const solids = (): Solid[] => [...ROUND.map(high), ...MORE.flatMap(([q, inside]) => [upright(q, -.1, HIGH, .04), guard(q, inside)]), ...[...RAILS, ...OVER].map(([q, inside]) => guard(q, inside))];
 /** the landings: over the gorge and at the rock, and the underside over each (x, y, z, top) */
 export const LANDINGS: readonly (readonly [number, number, number, number])[] = Array.from({ length: 12 }, (_, i) => LOW + i * STOREY).flatMap((y, i) => [...(i % 3 ? [[LANDING[0], y, LANDING[1], y + STOREY - .7] as const] : []), ...(i < 11 ? [[ROCK[0], y + STOREY / 2, ROCK[1], y + STOREY * 1.5 - .5] as const] : [])]);
 export const flat = ([x, , z]: V3): Flat => [x, z];
