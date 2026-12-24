@@ -20,14 +20,14 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
   // (off the roof: what helps against a blow helps him no more. The hook does)
   const falls = (): boolean => !h.grounded && ((h as { drop?: number }).drop ?? 0) > 3;
   // (step by step: as a page opens he is put to his place and the lens turns with him, and neither is walking nor looking round: a second passes first. Each that is still to be learnt asks, so up to three times a tick)
-  let was = { ...h.pos }, from = { ...h.pos }, car = false, stood = false, lost = 0, faced = at.yaw?.() ?? 0, walked = 0, turned = 0, here = 0;
+  let was = { ...h.pos }, from = { ...h.pos }, car = false, stood = false, lost = 0, /** blows he has taken on the roof */ hit = 0, faced = at.yaw?.() ?? 0, walked = 0, turned = 0, here = 0;
   const goes = (): void => {
     const now = is('car'), yaw = at.yaw?.() ?? 0, by = Math.abs(Math.atan2(Math.sin(yaw - faced), Math.cos(yaw - faced))), step = Math.hypot(h.pos.x - was.x, h.pos.z - was.z); if (now && !car) from = { ...h.pos }; car = now; faced = yaw; was = { ...h.pos };
     if (!is('car', 'square')) { here = 0; return; } if (++here < 150) return; if (step < 0.5 && h.grounded && Math.hypot(h.vel.x, h.vel.z) > 0.5) walked += step; if (by < 0.5) turned += by;
   };
   /** under the hatch of his car */ const under = (): boolean => { const { x, z } = at.hatch?.() ?? HATCH; return Math.abs(h.pos.x - x) < UNDER && Math.abs(h.pos.z - z) < UNDER; };
   // (hit with nothing left to lose: in the duel nobody dies of it, and he has not found out yet what would spare him it)
-  fight.on((e) => { if (e.type === 'hurt' && is('duel') && him.hp <= him.maxHp * 0.11) lost++; });
+  fight.on((e) => { if (e.type !== 'hurt') return; if (is('duel') && him.hp <= him.maxHp * 0.11) lost++; if (is('roof', 'plank')) hit++; });
   // (once it goes over, the gap is behind him. Whoever only steps away from it, moving or not, has not pulled it: the words were gone for good then)
   const pulled = (): boolean => { const gap = is('gap'), gone = stood && !gap && him.alive; if (gap) stood = !!at.handle?.(); else stood = false; return gone; };
   return [
@@ -35,9 +35,9 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
     { id: 'look', way: 'look', say: 'Look round', can: () => is('square') && h.grounded, did: () => { goes(); return turned > 0.6; } },
     { id: 'jump', way: 'jump', say: 'Jump twice, then forward', can: () => is('car'), /* (two jumps that miss the edge have not brought him up: then he still needs it) */ did: () => { goes(); return is('car') && h.grounded && h.pos.y - from.y > 2; }, again: { here: under, after: 15 } },
     { id: 'cut', over: falls, way: 'attack', say: 'Cut', can: () => is('roof') && near(6), did: () => !!him.act },
+    /* (twice hit, he is told at the next blow: his man's sign says parry, but not with which key) */ { id: 'block', over: falls, way: 'parry', say: 'Parry as it lands', brief: true, can: () => is('roof', 'plank') && coming(), did: () => him.parrying > 0, fails: () => hit },
     { id: 'dash', over: falls, way: 'dodge', say: 'Dash inside his swing', brief: true, can: () => is('roof') && coming(), did: () => h.st === 'dodge' },
-    { id: 'block', over: falls, way: 'parry', say: 'Block as it lands', brief: true, can: () => is('plank') && coming(), did: () => him.parrying > 0 },
-    { id: 'block-her', over: falls, way: 'parry', say: 'Block as it lands', brief: true, can: () => is('duel') && lost > 0 && coming(), did: () => is('duel') && him.parrying > 0, fails: () => lost },
+    { id: 'block-her', over: falls, way: 'parry', say: 'Parry as it lands', brief: true, can: () => is('duel') && lost > 0 && coming(), did: () => is('duel') && him.parrying > 0, fails: () => lost },
     { id: 'hook', way: 'grapple', say: 'Hook', can: () => is('gap', 'wreck') && !!at.hooks?.(), /* (`hero.hook` is only what the hook would take: it flies when he hangs on it) */ did: () => h.st === 'zip', again: { here: () => is('gap'), after: 6 } },
     // (they go with the pull. Whoever stops just out of its reach loses them, too, and has them again as soon as he is back)
     { id: 'handle', over: () => !at.handle?.() && Math.hypot(h.vel.x, h.vel.z) < 1, way: 'interact', say: 'Pull the handle', can: () => is('gap') && !!at.handle?.(), did: pulled, again: { here: () => is('gap') && !!at.handle?.(), after: 0 } },
