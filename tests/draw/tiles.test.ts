@@ -20,3 +20,6 @@ test('a tile is no larger than it should be, and keeps the kind of its numbers',
   for (const t of tilesOf(strip(95), 20)) { t.computeBoundingBox(); expect(t.boundingBox!.max.x - t.boundingBox!.min.x).toBeLessThanOrEqual(21); expect(t.attributes.normal!.array).toBeInstanceOf(Int8Array); expect(t.attributes.normal!.normalized).toBe(true); }
 });
 test('what fits into one tile comes back as it is', () => { const g = strip(8); expect(tilesOf(g, 20)[0]).toBe(g); });
+test('is not cut in two because it lies across the zero of the world, or is a little larger than one tile', () => {
+  const g = strip(28); g.translate(-14, 0, 0); expect(tilesOf(g, 20)).toEqual([g]); expect(tilesOf(strip(31), 20).length).toBe(2);
+});
