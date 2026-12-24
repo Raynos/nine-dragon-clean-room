@@ -1,0 +1,14 @@
+// What a stranger reads in the first hour: one line for men of one name, and one number for one goal, on the arrow as in the tracker.
+import { expect, it } from 'vitest';
+import { Mmo } from '../../src/mmo/state';
+import { tells } from '../../src/mmo/hud/tally';
+
+it('tells one man as before, and several in one line by their name', () => {
+  expect(tells({ from: 'Baton guard', men: 1, xp: 20, coins: 3 })).toEqual({ who: 'Baton guard', xp: '+20 experience', coins: '+3 coins', first: false });
+  expect(tells({ from: 'Baton guard', men: 7, xp: 140, coins: 21 })).toEqual({ who: 'Baton guard x7', xp: '+140 experience', coins: '+21 coins', first: true });
+  expect(tells({ from: 'Baton guard', men: 2, xp: 40, coins: 0 }).coins).toBe('');
+});
+it('tells the whole way on foot, in tens when it is far, and straight there without a way', () => {
+  const mmo = new Mmo(), goal = { x: 30, y: 0, z: 0 }, him = { x: 0, y: 0, z: 0 }, at = { x: 5, y: 0, z: 5 }; expect(mmo.metres(goal, him)).toBe(30);
+  mmo.roads = [{ goal, at, long: 41.6 }]; expect(mmo.metres(goal, him)).toBe(42); mmo.roads = [{ goal, at, long: 1853 }]; expect(mmo.metres(goal, him)).toBe(1850); expect(mmo.metres({ x: 0, y: 0, z: 12 }, him)).toBe(12);
+});

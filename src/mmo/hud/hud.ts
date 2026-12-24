@@ -16,6 +16,7 @@ import { portrait } from '../../talk/book';
 import { deed, icon, NAMED, picture, type DeedId } from '../../ui/icons';
 import { settings } from '../../ui/settings';
 import type { Mmo, Note } from '../state';
+import { APART, tells, type Tally } from './tally';
 import type { AnswersSave } from '../../zone/parts/answers';
 import { Learned } from './answers';
 import { followed, QuestPane } from './quests';
@@ -52,13 +53,15 @@ const SHORT: Readonly<Record<string, string>> = { 'Left click': 'LMB', 'Right cl
 const STALE = 12;
 /** s a line is fresh in the log (on glass it goes after that), and how many stand there */
 const STAYS = 9, ROWS = 7;
+/** below that level the sign over a plain man names the key too */ const SURE = 4;
+interface Line { el: HTMLElement; left: number; /** what men of one name have brought */ tally?: Tally }
 
 export class Hud {
   readonly root = h('div', 'mmo'); readonly compass: Compass; readonly map: BigMap; readonly bag: Bag; readonly shop: ShopPane; readonly quests: QuestPane; private readonly signs = new Signs();
   private readonly over: Over; private readonly target: Target; private readonly learned: Learned;
   private readonly hp = new Meter('hp'); private readonly breath = new Meter('breath'); private readonly level = h('b', 'mmo-level'); private readonly frame: HTMLElement; private readonly buffs = h('div', 'mmo-buffs');
   private readonly slots: Slot[] = []; private readonly bar = h('div', 'mmo-bar'); private readonly xp = h('div', 'mmo-xp'); private readonly xpFill = h('i'); private readonly xpText = h('span');
-  private readonly log = h('div', 'mmo-log'); private readonly logRows = h('div', 'mmo-log-rows'); private readonly lines: { el: HTMLElement; left: number }[] = []; private readonly toast = h('div', 'mmo-toast'); private toasts: Note[] = []; /** the one that stands there now */ private stands: Note | null = null; private readonly news = new News(); /** when each was put in line */ private readonly since = new WeakMap<Note, number>(); private clock = 0; /** the better things he has been told of (null: not looked yet) */ private told: Set<number> | null = null; private toastLeft = 0;
+  private readonly log = h('div', 'mmo-log'); private readonly logRows = h('div', 'mmo-log-rows'); private readonly lines: Line[] = []; private readonly toast = h('div', 'mmo-toast'); private toasts: Note[] = []; /** the one that stands there now */ private stands: Note | null = null; private readonly news = new News(); /** when each was put in line */ private readonly since = new WeakMap<Note, number>(); private clock = 0; /** the better things he has been told of (null: not looked yet) */ private told: Set<number> | null = null; private toastLeft = 0;
   private readonly heard = new WeakSet<Fight>(); private fight: Fight | null = null; private shown = false; private buffsAre = ''; private readonly keys = h('div', 'mmo-keys'); private keysAre = ''; private readonly entering = new Entering(); private readonly has: readonly ('bag' | 'log' | 'map' | 'menu')[];
 
   /** `goal`: the page's own goal line, which moves in under the round map */
@@ -100,7 +103,7 @@ export class Hud {
     this.calm = g.fight.fighting ? 0 : this.calm + dt;
     const { fight, hero } = g, f = fight.fighter, low = f.hp > 0 && f.hp < f.maxHp * 0.3;
     this.hp.set(f.hp, f.maxHp, dt); this.breath.set(hero.stamina, M.staminaMax, dt); say(this.level, String(this.mmo.level)); this.frame.classList.toggle('low', low); this.frame.classList.toggle('winded', this.over.winded); this.root.classList.toggle('low', low); this.root.classList.toggle('fighting', fight.fighting);
-    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.drawKeys(); this.drawBetter(); this.learned.tick(dt, fight); this.target.draw(dt, fight, hero.pos); this.compass.draw(dt, g, now.to, now.comes, now.todo, now.only, now.share ?? null); this.over.draw(dt, g, [this.target.root, this.compass.root, this.frame, ...(this.toast.classList.contains('on') ? [this.toast] : [])]); this.signs.draw(dt, g, this.mmo, (x, low, half, tall) => this.over.covered(x, low, half, tall)); this.over.points(g, this.mmo.shows(now.to, hero.pos), now.comes ?? null, this.mmo.shows(followed(this.mmo)?.at ?? null, hero.pos), this.learned, (does) => (this.input.device === 'touch' ? '' : press(does, this.input.device, settings.keys).caps.map((c) => SHORT[c] ?? c).join('+'))); this.map.draw(dt, g, now.to); this.drawLog(dt); this.lays(dt);
+    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.drawKeys(); this.drawBetter(); this.learned.tick(dt, fight); this.target.draw(dt, fight, hero.pos); this.compass.draw(dt, g, now.to, now.comes, now.todo, now.only, now.share ?? null); this.over.draw(dt, g, [this.target.root, this.compass.root, this.frame, ...(this.toast.classList.contains('on') ? [this.toast] : [])]); this.signs.draw(dt, g, this.mmo, (x, low, half, tall) => this.over.covered(x, low, half, tall)); this.over.points(g, this.mmo.shows(now.to, hero.pos), now.comes ?? null, this.mmo.shows(followed(this.mmo)?.at ?? null, hero.pos), this.learned, (does) => (this.input.device === 'touch' ? '' : press(does, this.input.device, settings.keys).caps.map((c) => SHORT[c] ?? c).join('+')), [now.to, followed(this.mmo)?.at ?? null].map((at) => (at && !(g.cam.aloft && this.mmo.road(at)) ? this.mmo.metres(at, hero.pos) : null)) as [number | null, number | null], this.mmo.level < SURE); this.map.draw(dt, g, now.to); this.drawLog(dt); this.lays(dt);
   }
 
   private drawBuffs(g: Seen): void {
@@ -144,6 +147,11 @@ export class Hud {
   private hears(e: FightEvent, g: Seen): void { if (!this.shown) return; this.over.hears(e, g); this.target.hears(e); this.learned.hears(e, g.fight); if (blows.on) this.tells(e); }
 
   private line(cls: string, ...kids: (Node | string)[]): void { const el = h('p', cls, ...kids); this.logRows.append(el); this.lines.push({ el, left: STAYS }); while (this.lines.length > ROWS) this.lines.shift()!.el.remove(); }
+  /** one more of that name: his line comes down to the end again and counts on */
+  private counts(from: string, xp: number): void {
+    let l = this.lines.find((x) => x.tally?.from === from && x.left > STAYS - APART); if (l) { this.lines.splice(this.lines.indexOf(l), 1); this.lines.push(l); this.logRows.append(l.el); l.left = STAYS; l.tally!.men++; l.tally!.xp += xp; } else { this.line('xp'); l = this.lines.at(-1)!; l.tally = { from, men: 1, xp, coins: 0 }; } this.reads(l);
+  }
+  private reads(l: Line): void { const t = tells(l.tally!), who = h('small', '', t.who), coins = t.coins ? [h('b', '', t.coins)] : []; l.el.replaceChildren(...(t.first ? [who, t.xp, ...coins] : [t.xp, ...coins, who])); l.el.classList.toggle('and', !!t.coins); }
   /** the blows, if he wants them in the log */
   private tells(e: FightEvent): void {
     if (e.type === 'hit') { const { hit } = e; if (hit.amount > 0) this.line('blow', h('span', '', 'You hit ', h('b', '', hit.foe.name), ` for ${Math.round(hit.amount)}${hit.crit ? ', critical' : ''}`)); else if (hit.blocked) this.line('blow', h('span', '', h('b', '', hit.foe.name), ' blocks you')); }
@@ -152,10 +160,10 @@ export class Hud {
   /** a line in the log, and for what is rare a large one over the picture */
   private note(n: Note): void {
     const line = this.line.bind(this);
-    if (n.type === 'xp') { line('xp', `+${n.amount} experience`, ...(n.from ? [h('small', '', n.from)] : [])); if (n.at) this.over.number(n.at, `+${n.amount} XP`, 'xp'); }
+    if (n.type === 'xp') { if (n.from) this.counts(n.from, n.amount); else line('xp', `+${n.amount} experience`); if (n.at) this.over.number(n.at, `+${n.amount} XP`, 'xp'); }
     else if (n.type === 'coins') {
       // (what one man brings stands in one line)
-      const last = this.lines.at(-1), of = last?.el.querySelector('small'); if (last?.el.className === 'xp' && last.left > STAYS - 0.3 && (of?.textContent ?? '') === (n.from ?? '')) { const coins = h('b', '', `+${n.amount} coins`); if (of) of.before(coins); else last.el.append(coins); last.el.classList.add('and'); } else line('coins', `+${n.amount} coins`, ...(n.from ? [h('small', '', n.from)] : []));
+      const of = this.lines.find((l) => l.tally && l.tally.from === n.from && l.left > STAYS - 0.3); if (of) { of.tally!.coins += n.amount; this.reads(of); } else line('coins', `+${n.amount} coins`, ...(n.from ? [h('small', '', n.from)] : []));
     }
     else if (n.type === 'loot') { const art = h('i'); if (n.picture) art.innerHTML = picture(n.picture); line(`loot q${n.quality}`, ...(n.picture ? [art] : []), `${n.name}${(n.count ?? 1) > 1 ? ` x${n.count}` : ''}`); }
     else if (n.type === 'say') line('', n.text);

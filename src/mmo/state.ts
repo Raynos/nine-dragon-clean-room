@@ -86,10 +86,13 @@ export interface City {
 export interface Road { goal: Vec; at: Vec; long: number; name?: string; /** in place of 'By way of' that name */ says?: string }
 /** the room he is in (zone/open/rooms.ts): the inside of its door, and what lies in it */
 export interface InRoom { door: Vec; holds(p: Vec): boolean }
+/** m on foot from which the tracker says that it means the way */ export const FAR = 60;
 /** m from him to the arrow in the picture at least, as long as it shows him a corner */ export const SHOWN = 3;
 export class Mmo {
   /** the ways to what the tracker shows (zone/open/road.ts); none for what lies before him or can't be reached on foot */ roads: readonly Road[] = []; within: InRoom | null = null;
   road(goal: Vec | null | undefined): Road | null { return (goal && this.roads.find((r) => Math.hypot(r.goal.x - goal.x, r.goal.y - goal.y, r.goal.z - goal.z) < 0.5)) || null; }
+  /** m to it, as the tracker and the arrow in the picture both tell them: the whole way on foot, far off in tens; without a way, straight there. (The arrow told the metres to the next corner: 7 m beside the tracker's 15) */
+  metres(goal: Vec, from: Vec): number { const w = this.road(goal); return w ? (w.long > FAR ? Math.round(w.long / 10) * 10 : Math.round(w.long)) : Math.round(Math.hypot(goal.x - from.x, goal.y - from.y, goal.z - from.z)); }
   /** where he has to go for that now: the next corner of the way there, or the thing itself */ lead(goal: Vec | null): Vec | null { return this.road(goal)?.at ?? goal; }
   /** The same for the arrow in the picture. It goes when he is at the thing itself (hud/over.ts), but a corner of the way so near is none: then it stands SHOWN metres off where that corner lies from him, or
    *  whoever stood still beside one had nothing on his screen at all */
