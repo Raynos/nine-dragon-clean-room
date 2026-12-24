@@ -13,7 +13,7 @@ export const card: Card = {
   joins: [{ at: joint(STAIR.from - 360 + 6, 10.7, LOW), to: 'round-hall' }, { at: joint(-140.6, 53, RIM), to: 'riverside' }, { at: joint(LOOKS, GANGWAY.to + .6, STREET), to: 'the-well' }], rides: [[FOOT, HEAD]],
   gone: GONE, unpainted: UNPAINTED,
   // (nothing unseen stands over these rails, all the way up the tower: whoever leaps over one falls, and his umbrella opens)
-  leaps: [BOX, { min: { x: -28, y: STREET - 1, z: 15 }, max: { x: -18, y: STREET + 3, z: 24.2 } }],
+  leaps: [BOX],
   spots: {
     /** where he gets up after he was beaten */ rise: spot(-128, 16.6, RIM, -135), lift: { at: { x: FOOT.x + ox * (GATE + 1), y: LOW + .05, z: FOOT.z + oz * (GATE + 1) }, facing: (LOOKS + 180) * RAD }, stair: spot(STAIR.from - 360 + 8, 10.7, LOW, 60), head: spot(BRIDGE.deg, 15.6, RIM, BRIDGE.deg + 180), gate: spot(-140.6, 44, RIM, -140.6),
     'find 1': spot(-141.6, 10.4, RIM, 0), 'find 2': spot(-145.2, 45.3, RIM, -145),
