@@ -99,9 +99,9 @@ async function placeOf(card: Card): Promise<{ place: Place; all: Solid[] }> {
   place.phys.step(); place.phys.refreshQueries(); return { place, all };
 }
 /** how far below that floor he gets, running at the railing and jumping once or twice */
-function falls(place: Place, r: Rail, twice: boolean): number {
+function falls(place: Place, r: Rail, twice: boolean, roams = false): number {
   const at = { x: r.x - r.out[0] * r.run, y: r.foot + .4, z: r.z - r.out[1] * r.run }, d = place.phys.cast(at.x, at.y + .6, at.z, 0, -1, 0, 3)?.t ?? 1; at.y += .65 - d;
-  const h = new Climber(place, at, 0), pad = new CodePad(), look = { yaw: Math.atan2(r.out[0], r.out[1]) + Math.PI, pitch: 0 };
+  const h = new Climber(place, at, 0), pad = new CodePad(), look = { yaw: Math.atan2(r.out[0], r.out[1]) + Math.PI, pitch: 0 }; h.roams = roams;
   for (let t = 0, n = 0; t < 2.4; t += M.tick, n++) {
     pad.now += M.tick; if (n > 10) pad.world(r.out[0], r.out[1], look); if (n % 60 === 16 || (twice && n % 60 === 34)) pad.press('jump'); else if (n % 5 === 0) pad.release('jump');
     h.tick(pad, look); place.phys.step(); if (h.pos.y < r.foot - 5) break;
@@ -187,9 +187,13 @@ for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.D
   const bare = railsIn(card, [...all, ...laid], place, nav).filter((r) => !r.held);
   const [owed, by] = env.ALL ? [0, ''] : OWED[card.id] ?? [0, '']; if (owed) console.warn(bare.length ? `KNOWN ${card.id} (${by}): ${bare.length} of ${owed} railings over a drop still have no edge: node tools/zone/rails.mjs ${card.id}` : `MENDED ${card.id}: take its line out of OWED`);
   if (!env.BARE && bare.length > owed) expect(bare.map((r) => [r.x, r.foot, r.z].map((v) => v.toFixed(1)).join(', ')), `railings over a drop without an edge: node tools/zone/rails.mjs ${card.id}`).toEqual([]);
-  if (!env.BARE) { place.phys.addStatic(laid); place.phys.step(); place.phys.refreshQueries(); }
   // (not where the edge is known to be missing: there he goes over)
   const sure = rails.filter((q) => !bare.some((b) => b.x === q.x && b.z === q.z && b.foot === q.foot)), n = Math.min(LEAPS, sure.length), at = env.ALL ? rails : Array.from({ length: n }, (_, i) => sure[Math.floor(i * sure.length / n)]!);
+  // (in the free city he goes where he likes: where he gets over without the file's edges he gets over with them too)
+  const goes = (r: Rail): boolean => [false, true].some((twice) => falls(place, r, twice, true) > 3), free = env.BARE ? [] : at.filter((r) => !r.held && goes(r));
+  if (!env.BARE) { place.phys.addStatic(laid); place.phys.step(); place.phys.refreshQueries(); }
+  if (env.SAYS || env.BAKE) console.log(`FREE ${card.id}: a roaming hero leaps over ${free.length} of the ${at.filter((r) => !r.held).length} tried that have an edge of the file`);
+  expect(free.filter((r) => !goes(r)).map((r) => [r.x, r.foot, r.z].map((v) => v.toFixed(1)).join(', ')), 'railings where an unseen edge holds a hero who roams').toEqual([]);
   const over = at.flatMap((r) => [false, true].filter((twice) => falls(place, r, twice) > 3).slice(0, 1).map((twice) => `${r.x.toFixed(1)}, ${r.foot.toFixed(1)}, ${r.z.toFixed(1)}, towards ${r.out.map((q) => q.toFixed(1)).join(' ')}${twice ? ', with two leaps' : ''}`));
   // (said on every run: a count of nothing over is worth no more than what was tried)
   const wide = env.BAKE || env.BARE ? [] : railsIn(card, [...all, ...laid], place, nav, true); if (wide.length) console.warn(`LEFT OUT ${card.id}: tried ${at.length} of ${rails.length}, left out ${wide.length} for their thickness: node tools/zone/rails.mjs --floors ${card.id}`);
