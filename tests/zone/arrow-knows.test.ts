@@ -8,7 +8,8 @@ import { BALUSTRADE } from '../../src/one/stories/city/the-cut';
 import { CARDS, whose } from '../../src/zone/city/district';
 import { Mmo } from '../../src/mmo/state';
 import part, { CLIMBS, LEAP } from '../../src/zone/open/road';
-import { MARKS, upTo } from '../../src/one/m16/ridge';
+import { FOOT, MARKS, toHer, upTo } from '../../src/one/m16/ridge';
+import { SPAN } from '../../src/districts/kite-roofs/ridge';
 import { Wide, WIDE } from '../../src/ways/wide';
 import { ROOF_DOWN } from '../../src/districts/red-door/roof-homes';
 import { OUT } from '../../src/one/m4/where';
@@ -144,3 +145,7 @@ it.each([[91, 148.1, 175.8], [94.5, 113.9, 197.9], [89.6, 113, 198.5]])('where o
   const on = { x, y, z }, r = await says(on, {}); expect(r?.says, JSON.stringify(r)).toBe(LEAP); expect(all.nearest(r!.at, 1), 'a floor to land on').toBeTruthy(); expect(r!.at.y).toBeLessThan(y - 4);
   expect((await says(on, {}, false))?.says).not.toBe(LEAP); expect((await says(on, { umbrella: false }))?.says).not.toBe(LEAP); expect((await says(spot('red-door', 'stop'), {}))?.says).not.toBe(LEAP);
 }, 100_000);
+// (Their Windows, 24 December 2026: a step before the footbridge to her the arrow led back down to the street, a dozen times in eight minutes)
+it('from the footbridge\'s foot it leads up the footbridge, and all along it', async () => {
+  for (const p of [FOOT, { x: 198.7, y: 410, z: -148.2 }, ...SPAN.slice(2).map((s) => ({ ...s }))]) { const goal = toHer(p), r = await runs(p, goal, 0.5); expect(gap(r.at, p.y > SPAN[0]!.y - 0.9 ? goal : SPAN[0]!), JSON.stringify([p, r])).toBeLessThan(1); expect(r.long).toBeLessThan(35); }
+}, 60_000);
