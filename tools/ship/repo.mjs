@@ -409,11 +409,11 @@ export function buildTree(base, paths, { byHand = false } = {}) {
           // (also with --joined-by-hand: whoever did join them gets his own file back out of this, and whoever only said so loses nobody's work)
           if (both !== entry.sha) joined.push(path);
           entry = { mode: entry.mode, sha: both };
-        } else if (!byHand || (entry && turned[path] === `${entry.sha} ${theirs?.sha}`)) {
-          writeJson(TURNED, { ...turned, [path]: `${entry?.sha} ${theirs?.sha}` });
+        } else if (!byHand || (entry && untouched(path, turned[path], `${entry.sha} ${theirs?.sha}`))) {
+          writeJson(TURNED, { ...turned, [path]: { pair: `${entry?.sha} ${theirs?.sha}`, at: Date.now() } });
           throw new Refused(`${path}: the server changed the same lines while you were working${byHand ? ', and your file is still as it was when it was refused' : ''}.\n`
             + `  See both sides: node tools/ship.mjs --sides ${path}\n`
-            + '  Bring the server\'s changes into your file, then ship again with --joined-by-hand.');
+            + '  Bring the server\'s changes into your file' + (BAKED.test(path) ? ' (it is baked: take in main, then bake it again)' : '') + ', then ship again with --joined-by-hand.');
         }
       }
       if (entry || theirs) edits.push([path, entry]);
@@ -423,6 +423,14 @@ export function buildTree(base, paths, { byHand = false } = {}) {
   } finally {
     rmSync(index, { force: true });
   }
+}
+
+/** Files a tool bakes from the whole city: nobody joins those by hand, one bakes them again, and the same bytes can come out. */
+const BAKED = /^src\/zone\/city\/(ways|land|edges)\//;
+/** Is a refused file still the one that was refused? A baked one counts as new once it has been written again since. (Older notes are a bare text, with no time.) */
+function untouched(path, note, pair) {
+  if ((note?.pair ?? note) !== pair) return false;
+  return !(BAKED.test(path) && statSync(join(root, path)).mtimeMs > (note.at ?? 0));
 }
 
 /** Write a tree out into a folder of its own. The index remembers what is there, so the next time is quick. */

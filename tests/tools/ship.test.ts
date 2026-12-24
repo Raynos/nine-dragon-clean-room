@@ -136,6 +136,18 @@ describe('ship', () => {
     expect(online('shared.txt') + '\n').toBe(lines({ 2: 'theirs and mine' }));
   });
 
+  it('takes a baked file that came out the same when it was baked again since it was refused, and not before', () => {
+    const baked = 'src/zone/city/ways/a.ways', by = () => tool('-m', 'Bake the ways (B2)', '--joined-by-hand', '--', baked);
+    mkdirSync(join(here, 'src/zone/city/ways'), { recursive: true });
+    put(baked, 'first'); git(here, 'add', baked); expect(ship('Bake the ways (B2)', baked)).toMatchObject({ ok: true });
+    put(baked, 'mine'); fromBrowser(baked, 'theirs');
+    expect(ship('Bake the ways (B2)', baked).ok).toBe(false);
+    expect(by().said).toContain('still as it was');
+    const later = new Date(Date.now() + 5000); put(baked, 'mine'); utimesSync(join(here, baked), later, later);
+    expect(by()).toMatchObject({ ok: true });
+    expect(online(baked)).toBe('mine');
+  });
+
   it('loses nobody\'s work when "joined by hand" is said of a file that was not joined', () => {
     put('shared.txt', lines({ 2: 'mine' }));
     fromBrowser('shared.txt', lines({ 15: 'theirs' }));
