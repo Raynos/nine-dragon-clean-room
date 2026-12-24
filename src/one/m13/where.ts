@@ -20,8 +20,8 @@ export const CLIMB_MARKS: Readonly<Record<string, Mark>> = { foot: mark(8, FOOT,
 /** The pump pit at the head of the shaft, with its own pumps in it: only the rope is ours */
 export const YARD = new Doorway({ x: -30, y: 64.1, z: -101 });
 export const YARD_MARKS: Readonly<Record<string, Mark>> = { yard: mark(-1, 0, 6.8, PI) };
-/** Boards on the scaffold behind the giant screen: z from the lens to the cloth */
-export const SHOW_AT = new Doorway({ x: 36, y: 328, z: -77.5 });
+/** Boards on the scaffold behind the giant screen: z from the lens to the cloth. The light goes out between two of its pillars, x 35.7 and 57 */
+export const SHOW_AT = new Doorway({ x: 45, y: 328, z: -77.5 });
 /** Uncle Shing's studio, a closed place over the crown's deck, and the valve hall in the air that mission 19 has for it too (src/one/m19/room.ts): only one of the two is ever there */
 export const STUDIO_AT = new Doorway({ x: 0, y: 367.2, z: -38 }), VALVE_AT = new Doorway({ x: 45, y: 215, z: -85 });
 

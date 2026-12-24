@@ -78,7 +78,7 @@ export const STUDIO_MOVERS: readonly Mover[] = [-1, 1].map((k): Mover => ({ draw
 /** what hangs in a closed place, moved in every picture while he is in it */
 const alive = (room: Closed, of: () => readonly THREE.Object3D[]): Closed => { const { game } = room.at; game.extras.add({ draw(dt: number) { if (room.room.on) for (const o of of()) (o.userData.moves as Moves | undefined)?.(dt, game); }, stop: () => undefined }); return room; };
 const closed = (t: Tools, city: Game, of: Omit<ConstructorParameters<typeof Closed>[2], 'builds'>, builds: (s: Set4) => THREE.Object3D[]): Closed => { let all: THREE.Object3D[] = []; return alive(new Closed(t, city, { ...of, builds: (s) => (all = builds(s)) }), () => all); };
-export const studioRoom = (t: Tools, city: Game): Closed => closed(t, city, { id: 'studio', at: STUDIO_AT, marks: STUDIO_MARKS, movers: STUDIO_MOVERS, burns: 0.5, air: () => ({ sky: [0.075, 0.062, 0.05], ground: [0.05, 0.036, 0.026] }), holds: (q) => Math.abs(q.x) < ROOM.hx + 1 && q.z > -ROOM.hz - 1.5 && q.z < ROOM.lift.z1 + 1 && q.y > -2 && q.y < 5 }, buildsStudio);
+export const studioRoom = (t: Tools, city: Game): Closed => closed(t, city, { id: 'studio', at: STUDIO_AT, marks: STUDIO_MARKS, movers: STUDIO_MOVERS, burns: 1, air: () => ({ sky: [0.13, 0.105, 0.08], ground: [0.09, 0.064, 0.044] }), holds: (q) => Math.abs(q.x) < ROOM.hx + 1 && q.z > -ROOM.hz - 1.5 && q.z < ROOM.lift.z1 + 1 && q.y > -2 && q.y < 5 }, buildsStudio);
 /** twelve round him, all facing the doors; the one at his shoulder is Ho */
 const AROUND: readonly (readonly [number, number])[] = [[0.62, 6.75], [-0.62, 6.7], [-1.35, 6.4], [1.35, 6.45], [-0.45, 5.8], [0.5, 5.75], [1.3, 5.7], [-1.3, 5.75], [-1.4, 7.15], [-0.95, 7.9], [0.95, 7.95], [1.35, 7.2]];
 const shingOf = (game: Game): Standing => { const c = Cast.in(game), was = c.has('shing'); if (was) return was; const w = c.put('shing', SHING_BODY, { x: ROOM.sits.x, z: ROOM.sits.z, facing: 0 }); w.st.mode = 'sit'; return w; };
@@ -147,7 +147,7 @@ function buildsValves(s: Set4): THREE.Object3D[] {
   moves(pot, () => { const p = STUDIO.pours; pot.position.set(p ? cup.x + 0.02 : 0.3, p ? y + 0.24 : y + 0.06, p ? cup.z - 0.15 : -0.16); pot.rotation.x = p ? 0.55 : 0; const top = y + 0.205, low = y + 0.006 + 0.046 * STUDIO.cup; thread.position.set(cup.x + 0.02, p ? top : -9, cup.z - 0.035); thread.scale.y = Math.max(0.01, top - low); full.position.set(cup.x, low, cup.z); });
   return [pot, thread, full];
 }
-export const valveRoom = (t: Tools, city: Game): Closed => closed(t, city, { id: 'valves', at: VALVE_AT, marks: VALVE_MARKS, movers: VALVE_MOVERS, burns: 0.6, air: () => ({ sky: [0.055, 0.056, 0.052], ground: [0.036, 0.034, 0.028] }), holds: (q) => Math.abs(q.x) < 7 && q.z > -6 && q.z < 7 && q.y > -2 && q.y < 6 }, buildsValves);
+export const valveRoom = (t: Tools, city: Game): Closed => closed(t, city, { id: 'valves', at: VALVE_AT, marks: VALVE_MARKS, movers: VALVE_MOVERS, burns: 1.3, air: () => ({ sky: [0.12, 0.118, 0.1], ground: [0.08, 0.072, 0.056] }), holds: (q) => Math.abs(q.x) < 7 && q.z > -6 && q.z < 7 && q.y > -2 && q.y < 6 }, buildsValves);
 const fong = (game: Game): Standing => { const c = Cast.in(game), was = c.has('fong'); if (was) return was; const w = c.put('fong', FONG, { x: TABLE.hers.x, z: TABLE.hers.z, facing: 0 }); w.st.mode = 'sit'; return w; };
 /** She pours as long as they talk, and with her other hand she taps the pipe */
 export const POURS = 46;
