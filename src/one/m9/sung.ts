@@ -82,6 +82,8 @@ type Signed = { -readonly [K in keyof Tell]: Tell[K] };
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 const pick = <T>(a: readonly T[], i: number): T => a[Math.min(i, a.length - 1)];
 
+/** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
+const HERS = { word: 'Parried', line: 'She parries what you begin. Turn her real cut aside, the one that rings, then strike.' }, READS = { word: 'Parried', line: 'She reads every honest blow. Begin a heavy one, then let it go light.' };
 export class SungMind implements Mind {
   readonly look: Shown & { /** where her eyes are, and her head with them: his sword, a place on him, or him */ eyes: 'sword' | 'him' | Stroke['at']; /** 1 as a stroke begins that is meant, and out in SUNG.flash: her bracelets (in the first bet) and her glasses catch the light */ flash: number } = { stance: 'waits', eyes: 'him', flash: 0 };
   readonly dogged = true; readonly stays = true; readonly looms = 3;
@@ -163,7 +165,7 @@ export class SungMind implements Mind {
     if (this.falls && !b.bolt) { this.caught = 0; this.fell++; if (w.touches >= SUNG.touches - 1) w.darkens(); else w.touched(); return { amount: 0, poise: 0, knock: 0 }; }
     // (everything else she has on her sword. In the second bet an honest heavy blow is answered)
     if (w.state === 'on' && !this.acts) { w.tell({ type: 'caught' }); if (this.bluff > 0) this.comes(); if (this.second && !b.bolt && this.f.fight.time - this.caughtAt >= SUNG.shows.apart) { this.caught++; this.caughtAt = this.f.fight.time; } if (this.second && b.heavy && !this.f.act) { this.owes = true; this.wait = Math.min(this.wait, 0.1); } }
-    return { amount: 0, poise: 0, knock: 0, blocked: true };
+    return { amount: 0, poise: 0, knock: 0, blocked: true, ...(!this.acts && { weak: this.second ? READS : HERS }) };
   }
   /** she would take a plain blow for a lie now */ get falls(): boolean { return this.second && this.w.state === 'on' && !this.acts && !this.hop && this.caught >= pick(SUNG.shows.falls, this.fell); }
   /** she stands and lets him come: no table, no money, no stroke of hers on its way */ get stands(): boolean { return this.shy <= 0 && !this.hop && !this.row && this.fooledT <= 0 && this.w.paid <= 0; }

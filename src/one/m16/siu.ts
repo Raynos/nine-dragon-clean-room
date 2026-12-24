@@ -36,6 +36,9 @@ export interface SiuSetup {
 }
 type Mood = 'leaps' | 'waits' | 'closed' | 'open' | 'up' | 'fooled' | 'crossed';
 
+/** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
+const CLOSED = { word: 'Blocked', line: 'Closed hooks stop your blade. Turn both his strikes aside, then cut.' }, OPEN = { word: 'Caught', line: 'Open hooks catch a plain cut. Begin a heavy blow and let it go light.' };
+const CROSSED = { word: 'Blocked', line: 'Nothing gets through crossed hooks from the front. Come down on them from above.' };
 export class Siu implements Mind {
   readonly look: Shown = { stance: 'closed', k: 0 }; readonly dogged = true; readonly looms = 9; readonly swivel = 9; readonly stays = true;
   /** which post he keeps, 0 is the last */ post: number; mood: Mood = 'leaps'; /** s he is open */ open = 0; /** the string on its way: 0 to 1, or -1; and from which side */ swings = -1; side: 1 | -1 = 1;
@@ -118,10 +121,10 @@ export class Siu implements Mind {
   blow(b: Blow) {
     const none = { amount: 0, poise: 0, knock: 0, blocked: true };
     if (this.mood === 'leaps') return none;
-    if (this.last_) { if (!b.drop) { this.tell({ type: 'bounces' }); return none; } this.tell({ type: 'drop' }); return { amount: this.f.hp, poise: 0, knock: 0 }; }
+    if (this.last_) { if (!b.drop) { this.tell({ type: 'bounces' }); return { ...none, weak: CROSSED }; } this.tell({ type: 'drop' }); return { amount: this.f.hp, poise: 0, knock: 0 }; }
     if (this.open > 0 || b.drop) { this.struckBy = Math.max(this.struckBy, 1); return { amount: Math.max(1, this.f.hp - this.floors[this.post - 1]!), poise: 0, knock: 0 }; }
     if (this.mood === 'open' && !b.bolt) this.catches(); else this.tell({ type: 'bounces' });
-    return none;
+    return { ...none, weak: this.mood === 'open' ? OPEN : CLOSED };
   }
   /** a plain cut into open hooks: he has the sword, tugs, and closes them */
   private catches(): void {

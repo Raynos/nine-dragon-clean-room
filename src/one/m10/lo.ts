@@ -69,6 +69,9 @@ export interface LoSetup {
 }
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), pick = <T>(a: readonly T[], i: number): T => a[Math.min(i, a.length - 1)];
 
+/** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
+const SOFT = { word: 'Too light', line: 'Bright iron is soft. One heavy blow folds it.' }, DULL = { word: 'Rings', line: 'Dull iron turns every cut. Wait for the next bright blade, then strike it hard.' };
+const BLACK = { word: 'Blocked', line: 'The black blade stops yours. Turn it aside, then take it from her with a heavy blow.' }, WALL = { word: 'Blocked', line: 'Hold a heavy blow, take one small cut, and go through her guard.' };
 export class LoMind implements Mind {
   /** `heat`: 1 out of the fire, 0 cold. `sag`: how far the blade hangs and whips; none when it is hard */
   readonly look: Shown & { heat: number; sag: number; iron: Iron } = { stance: 'lo_holds', k: 0, heat: 1, sag: 1, iron: 'soft' };
@@ -152,7 +155,7 @@ export class LoMind implements Mind {
     if (iron === 'soft' && b.heavy && !b.bolt) { w.folds(); return { ...none, amount: 0, knock: 2 }; }
     if (iron === 'good' && b.heavy && f.fight.time - this.through < 0.7) { this.through = -9; w.goesThrough(); return { ...none, amount: 0, knock: 3 }; }
     if (this.bare) return { ...none, amount: b.amount * LO.bare * (b.bolt ? 0.5 : 1) };
-    w.tell({ type: 'rings' }); return { ...none, amount: b.amount * LO.held, blocked: true };
+    w.tell({ type: 'rings' }); return { ...none, amount: b.amount * LO.held, blocked: true, weak: iron === 'soft' ? SOFT : w.stage === 1 ? DULL : w.stage === 2 ? BLACK : WALL };
   }
   slips(): boolean { return false; }
   /** she doesn't die of it: she puts her good ear to the sword */

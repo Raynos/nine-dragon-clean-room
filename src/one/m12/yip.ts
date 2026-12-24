@@ -56,6 +56,8 @@ const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 const pick = <T>(a: readonly T[], i: number): T => a[Math.min(i, a.length - 1)];
 const kindOf = (o: Partial<OwnKind>): OwnKind => ({ id: 'yip', name: 'Captain Yip', family: 'cutoff', zh: '葉隊長', levels: [1, 20], outline: '', asks: '', speed: 3, keep: YIP.keep, poise: 999, radius: 0.42, height: 1.7, elite: true, attacks: [], hp: 8, ...o }) as OwnKind;
 
+/** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
+const FAR = { word: 'Too far', line: 'Her pike keeps you off. Turn a thrust aside, step inside the point, and cut.' }, WEIGHT = { word: 'Past her', line: 'She turns your own weight against you. Cut three times, then wait for her thrust.' }, TURN = { word: 'Blocked', line: 'Cuts will not end this. Stop her thrust, then lean back and let it pass.' };
 export class YipMind implements Mind {
   /** `gives` 0 to 1: how far her hands are open and her back foot is out. It is what one reads */
   readonly look: Shown & { gives: number } = { stance: 'points', k: 0, gives: 0 };
@@ -114,9 +116,9 @@ export class YipMind implements Mind {
   blow(b: Blow) {
     const { w, f } = this, now = f.fight.time; this.row = now - this.cutAt < YIP.apart ? this.row + 1 : 1; this.cutAt = now;
     if (this.rides && w.ball <= 0 && !b.bolt && (b.heavy || b.drop || (this.row >= YIP.row && !f.act))) { // (light cuts not while she thrusts: he would be past it before he could stop it)
-      this.row = 0; w.rides(b); return { amount: 0, poise: 0, knock: 0, blocked: true }; }
+      this.row = 0; w.rides(b); return { amount: 0, poise: 0, knock: 0, blocked: true, weak: WEIGHT }; }
     const share = this.open > 0 || w.round ? YIP.soft : this.far < YIP.inside ? YIP.near : YIP.held, k = w.stage === 3 && !w.round && this.open <= 0 ? YIP.held : share;
-    return { amount: b.amount * k * (b.bolt ? 0.5 : 1), poise: 0, knock: 0, blocked: k <= YIP.held };
+    return { amount: b.amount * k * (b.bolt ? 0.5 : 1), poise: 0, knock: 0, blocked: k <= YIP.held, ...(k <= YIP.held && { weak: w.stage === 3 ? TURN : FAR }) };
   }
   slips(): boolean { return false; }
   last(): boolean { return true; }

@@ -85,12 +85,14 @@ class SzeMind implements Mind {
   }
   during(act: Act, left: number): void { this.look.k = 1 - clamp(left / Math.max(0.01, act.tell.strikeAt - act.tell.t0), 0, 1); }
   parried(near: boolean): void { this.open = Math.max(this.open, near || this.saw?.a.id === 'head' ? SZE.open.met : SZE.open.missed); }
-  blow(b: Blow) { const soft = this.open > 0 || this.w.rope.braced || !!b.finish, k = soft ? SZE.soft : SZE.held; return { amount: b.amount * k, poise: 0, knock: 0, blocked: !soft }; }
+  blow(b: Blow) { const soft = this.open > 0 || this.w.rope.braced || !!b.finish, k = soft ? SZE.soft : SZE.held; return { amount: b.amount * k, poise: 0, knock: 0, blocked: !soft, ...(!soft && { weak: SHUT }) }; }
   /** (she is on a line: however she comes down on her planks, that is no fall, and costs her nothing) */ land(): void { if (this.f.st === 'air' && !this.w.rope.over) this.b.enter('fight'); }
   slips(): boolean { return false; }
   last(): boolean { return true; }
 }
 
+/** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
+const SHUT = { word: 'Blocked', line: 'Turn her lead aside, or drop off the edge: holding you takes both her hands.' };
 export class SzeFight {
   state: 'on' | 'won' | 'lost' = 'on'; part: 1 | 2 | 3 = 1; readonly foe: Foe; readonly rope: Shared; mind!: SzeMind;
   /** by plank: whole, loose, gone; and how long each loose one has had his weight on it */ readonly planks: ('whole' | 'loose' | 'gone')[]; readonly bears: number[];

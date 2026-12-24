@@ -40,6 +40,8 @@ export interface Ground { part: 'first' | 'second' | 'third'; /** he swings with
 
 /** what he has to know of the ride. On firm ground nothing comes: `due` is null, and the rest is never asked */
 export type Under = Pick<Passing, 'due' | 'ride' | 'way' | 'along'>;
+/** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
+const FRONT = { word: 'Blocked', line: 'His rail stops your blade. Dodge under the swing, then cut while it drags him round.' };
 export class King implements Mind {
   readonly look: Shown & { side: number } = { stance: 'drag', k: 0, side: 1 };
   readonly dogged = true;
@@ -106,7 +108,7 @@ export class King implements Mind {
     const { f } = this, hot = this.spent > 0 || Math.abs(angDiff(f.facing, Math.atan2(-b.dx, -b.dz))) > 1.9, least = KING.least[this.ground().part] * f.maxHp;
     if (!hot) f.fight.emit({ type: 'clang' });
     const amount = Math.max(0, Math.min(b.amount * (hot ? 1 : KING.front), f.hp - least));
-    return { amount, poise: 0, knock: 0, blocked: !hot };
+    return { amount, poise: 0, knock: 0, blocked: !hot, ...(!hot && { weak: FRONT }) };
   }
   struck(): void { if (this.ground().part === 'third' && this.f.hp <= KING.least.third * this.f.maxHp + 1) quits(this.f); }
   last(): boolean { quits(this.f); return true; }

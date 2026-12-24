@@ -151,14 +151,16 @@ export class ShekMind implements Mind {
     // (with the last of the water he keeps the strap between them, and looks at nothing but the sword: only the Wrap opens him, and his own run past whoever is gone)
     const k = w.stage >= 2 && w.wrapped <= 0 && this.past <= 0 ? Math.min(share, SHEK.held) : share;
     // (what can cost him nothing shows no number: the pipe has to go first, and at the very end only the Wrap is left)
-    if (w.spent) return { amount: 0, poise: 0, knock: 0, blocked: true };
-    return { amount: b.amount * k * (b.bolt ? 0.5 : 1), poise: 0, knock: 0, blocked: k <= SHEK.held };
+    if (w.spent) return { amount: 0, poise: 0, knock: 0, blocked: true, weak: w.dries ? WET : WRAPS };
+    return { amount: b.amount * k * (b.bolt ? 0.5 : 1), poise: 0, knock: 0, blocked: k <= SHEK.held, ...(k <= SHEK.held && { weak: w.stage > 1 ? WRAPS : HELD }) };
   }
   slips(): boolean { return false; }
   /** he does not die of it: he sits down on the edge of the trough */
   last(): boolean { return true; }
 }
 
+/** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
+const HELD = { word: 'Blocked', line: 'The strap stops your blade. Cut after a throw, while he looks at his hands.' }, WET = { word: 'Blocked', line: 'Water keeps his strap alive. Cut the pipe by the trough.' }, WRAPS = { word: 'Blocked', line: 'Only his own strap opens him now. Block a throw, then turn with a heavy blow.' };
 /** Between his buttons and his moves: the strap round his sword, and what he does about it */
 class Strap implements MoveLayer {
   readonly own: Moves;

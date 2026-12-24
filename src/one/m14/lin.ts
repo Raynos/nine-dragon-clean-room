@@ -113,11 +113,13 @@ export class LinMind implements Mind {
     if (d > LIN.near) this.walks({ x: h.pos.x + ((f.pos.x - h.pos.x) / d) * LIN.near * 0.95, y: 0, z: h.pos.z + ((f.pos.z - h.pos.z) / d) * LIN.near * 0.95 }, LIN.comes);
   }
   parried(near: boolean): void { if (near) { this.met = true; this.open = Math.max(this.open, LIN.open.met); this.w.warded(); } }
-  blow(b: Blow) { const soft = this.open > 0 || !!b.finish || this.w.less.falling !== null, k = soft ? LIN.soft : LIN.held; return { amount: b.amount * k, poise: 0, knock: 0, blocked: !soft }; }
+  blow(b: Blow) { const soft = this.open > 0 || !!b.finish || this.w.less.falling !== null, k = soft ? LIN.soft : LIN.held; return { amount: b.amount * k, poise: 0, knock: 0, blocked: !soft, ...(!soft && { weak: SHUT }) }; }
   slips(): boolean { return false; }
   /** she does not die of it */ last(): boolean { return true; }
 }
 
+/** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
+const SHUT = { word: 'Blocked', line: 'She guards herself between two breaths. Turn her cut aside, then strike while she stands open.' };
 export class LinFight {
   state: 'on' | 'won' | 'lost' = 'on'; stage: 1 | 2 | 3 = 1; readonly foe: Foe; readonly less: Less; readonly breath: Sleeper; mind!: LinMind;
   /** cuts he has pulled; blows warded with the good side; blows that came in on the dead one */ pulls = 0; wards = 0; opens = 0;
