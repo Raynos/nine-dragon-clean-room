@@ -9,10 +9,11 @@ export default [
   ['gang', 300, async (w) => {
     if (!(await w.arrives('dragon-gate/stop'))) return;
     /* (round the well and the temple in the west, as the square's own people go: at the well's north-east corner a stair goes down) */ for (const [x, z] of [[-4, 90], [-4, 97.4], [-11.55, 100.4], [-11.55, 126.8], [-11.5, 143], [1, 149.5], [1, 164], [1, 180], [1, 194]]) { await w.e.walk(x, z, 1, 16, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > 3) { w.check('on the way to the gate', false, `${x}, ${z}: ${JSON.stringify(q)}`); break; } } const v = { ...(await here(w)), coins: (await w.is()).coins }; w.check('through the passage and down the street by keys', v.z > 190 && Math.abs(v.y - Y) < .4, JSON.stringify(v));
-    // (a beginner meets two of them at a time, and the contract wants three: the next two come to him. Paid it is when its name is gone from his screen, not when he has coins)
+    // (a beginner meets two of them at a time, and the contract wants three: the next two come to him. Paid it is when his save counts one more: its name stays on his screen for a while, and the men alone give coins too)
     const has = async () => (await w.words(4000)).includes(JOB); w.check('the contract is his', await has(), JOB);
-    for (let i = 0; i < 3 && (await has()); i++) { await w.until((q) => q.men, 60, GANG); if (!(await w.gang(GANG, [1, Y, 200], w.SOUTH, { pays: false }))) return; await w.wait(3000); }
-    const v2 = await w.is(); w.check('the contract is paid', !(await has()) && v2.coins > v.coins, w.text(v2));
+    const paid = () => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.done ?? 0), had = await paid();
+    for (let i = 0; i < 3 && (await paid()) === had; i++) { await w.until((q) => q.men, 60, GANG); if (!(await w.gang(GANG, [1, Y, 200], w.SOUTH, { pays: false }))) return; await w.wait(3000); }
+    const v2 = await w.is(); w.check('the contract is paid', (await paid()) > had && v2.coins > v.coins, w.text(v2));
   }],
   // (contracts come one after the other: this one is his once the gang's is paid)
   ['key', 150, async (w) => {
