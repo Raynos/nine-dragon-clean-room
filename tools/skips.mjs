@@ -6,7 +6,7 @@ const MAC = 'only for the Mac that many share', HAND = 'a tool that one starts b
 export const MAY = {
   'tests/tools/room.test.ts': MAC, 'tests/tools/pack.test.ts': MAC, 'tests/tools/quiet-window.test.ts': MAC, 'tests/tools/test-line.test.ts': MAC, 'tests/tools/epic.test.ts': MAC,
   'tests/one/again.test.ts': HAND, 'tests/zone/in-the-worker.test.ts': HAND,
-  'tests/zone/rails-hold.test.ts': [/: leaps at every edge of a floor$|^the edges are written$|: where a floor ends over a drop and nothing stands there$|^the city is here to be tried$/, HAND],
+  'tests/zone/rails-hold.test.ts': [/: leaps at every edge of a floor$|^the edges are written$|: where a floor ends over a drop and nothing stands there$|^the city is here to be tried$|: nobody runs over a railing$|: between two railings$|: railings one only sees$|: he walks into its fronts$/, `${HAND}, or gaps.yml does`],
   'tests/zone/ghosts.test.ts': 'it has a run of its own: ghosts.yml',
   'tests/districts/kite-roofs-edges.test.ts': [/^the kite ridge |^the edges of the Kite Roofs /, SLOW], 'tests/districts/kite-roofs-six.test.ts': [/^flies his whole round between all that stands there/, SLOW], 'tests/districts/kite-roofs.test.ts': [/^on foot /, SLOW],
   'tests/air/plan.test.ts': 'STILL MISSING: a Python with the planner\'s packages',
