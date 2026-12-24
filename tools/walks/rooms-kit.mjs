@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 export const save = 'after-mission-6', as = { level: 6, coins: 100 };
 const ROOT = new URL('../../src/districts/', import.meta.url), read = (id) => { try { return readFileSync(new URL(`${id}/indoors.ts`, ROOT), 'utf8'); } catch { return ''; } };
+const stopOf = (id) => { const card = readFileSync(new URL(`${id}/card.ts`, ROOT), 'utf8'), own = /stops: \{[^}]*\bstop:/.test(card); return own ? id : /partOf: '([a-z-]+)'/.exec(card)?.[1] ?? id; };
 const DISTRICTS = readdirSync(ROOT).filter((id) => /\broomsOf\(/.test(read(id)));
 const KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'], text = (v) => JSON.stringify(v);
 /** the doors that are there now, and how the city is over each: how many of the eight corners of the room lie in a house */
@@ -30,5 +31,5 @@ async function room(w, c) {
   w.check(`${c.id}: he stands before its door, and the city is as it was`, !e.room && !e.riding && e.wade === 1 && Math.hypot(e.x - before.x, e.z - before.z) < 2 && Math.abs(e.y - c.at[1]) < 0.7, text(e));
 }
 export default DISTRICTS.map((of) => [of, 400, async (w) => {
-  await w.arrives(`${of}/stop`); await w.wait(1500); const all = await doors(w, of); w.check(`${of} has its open doors`, all.length > 0, all.map((c) => c.id).join(', ')); for (const c of all) await room(w, c);
+  /* (a part of a district may have no travel stop of its own: then the whole one's) */ await w.arrives(`${stopOf(of)}/stop`); await w.wait(1500); const all = await doors(w, of); w.check(`${of} has its open doors`, all.length > 0, all.map((c) => c.id).join(', ')); for (const c of all) await room(w, c);
 }]);
