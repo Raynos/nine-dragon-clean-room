@@ -291,8 +291,8 @@ const SEAM = 2, wider = ({ min, max }: Box): Box => ({ min: { x: min.x - SEAM, y
 for (const card of tried) test.skipIf(!existsSync(path) || !env.DRAWN)(`${card.id}: railings one only sees`, async () => {
   const { place } = await placeOf(card), seen = seenOf.get(card.id), id = card.id, by = `drawn ${id}`; if (!seen) throw new Error(`${id} has no look`);
   for (const b of await solidsOf(card)) { if (b.edge) continue; const { min, max, on } = shuts(b); if (max.y > min.y) nav.close(min, max, by, on); }
-  const { all: edges, edges: many } = dropsIn({ ...card, leaps: undefined, walk: (card.walk ?? [card.box]).map(wider) }, place, nav, spotsOf(card), .8, 3), found: SeenOnly[] = []; nav.open(by); let shown = 0;
-  for (const d of edges) { if (d.what !== 'nothing' && d.what !== 'ledge') continue; const rail = railDrawn(seen, d.p, d.out); if (!rail) continue; shown++; if (passes3(place, d.p, d.out, rail.off)) found.push({ p: d.p, out: d.out, ...rail }); }
+  const { all: edges, edges: many } = dropsIn({ ...card, leaps: undefined, walk: (card.walk ?? [card.box]).map(wider) }, place, nav, spotsOf(card), .8, 3, /* (behind the stair's railing in the Night Market stands a house, half a metre off, and he fell between them; and flights overhead are no wall) */ false), found: SeenOnly[] = []; nav.open(by); let shown = 0;
+  for (const d of edges) { const rail = railDrawn(seen, d.p, d.out); if (!rail) continue; shown++; if (passes3(place, d.p, d.out, rail.off)) found.push({ p: d.p, out: d.out, ...rail }); }
   const left = new Set(found), runs: (typeof found)[] = []; for (const first of left) { left.delete(first); const run = [first]; for (const r of run) for (const q of left) if (Math.hypot(q.p.x - r.p.x, q.p.z - r.p.z) < 1.8 && Math.abs(q.p.y - r.p.y) < .8) { left.delete(q); run.push(q); } runs.push(run); }
   console.log(`DRAWN ${id}: ${edges.length} edges with 3 m or more below (${many} in all), a railing is only seen at ${shown}, he goes through at ${found.length}, in ${runs.length} places`);
   // (what bodies along them would do; LAY=1 writes them to where the game takes them from, src/zone/city/bodies.ts)
