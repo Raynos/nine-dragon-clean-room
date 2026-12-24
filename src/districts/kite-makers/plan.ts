@@ -13,6 +13,8 @@ export const RIM: readonly XZ[] = [[166.8, -178.6], [167, -188], [167.3, -194], 
 export const rim = lineOf(RIM);
 /** the flying ground: from the street's corner to the gardens' wall */
 export const GROUND = { x1: 203.9, z0: -241.4, z1: -226 } as const;
+/** where two fly against each other, side by side along the lip: his hands' place, the other's to his right, and the way both look (degrees), square to the lip */
+export const LINES = { his: [180.6, -233.9], other: [181.76, -237.31], facing: -108.8 } as const;
 /** the hall of the kite makers: its pillars stand in pairs, and this is the middle of each; its ceiling */
 export const HALL = { x: 180.9, z: -206.5, ceiling: 402.1, pillars: [[176.5, -202.25, 86.5], [180.6, -202, 86.5], [184.7, -201.75, 86.5], [177.25, -207.35, 85], [181.35, -207, 85], [185.4, -206.6, 85], [178.7, -213.2, 83], [182.75, -212.7, 83], [186.85, -212.25, 83]] } as const;
 /** the roof over the yard, that one can climb: its middle, half its size and its top inside the parapet */

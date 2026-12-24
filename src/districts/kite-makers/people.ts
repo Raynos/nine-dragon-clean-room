@@ -2,7 +2,7 @@
 // (src/zone/people.ts). In the yard's north, from z -207 on, nobody stands: there the string men are.
 import type { Vec } from '../../core/hook';
 import type { People, Stands } from '../../zone/people';
-import { BENCHES, Y, rim } from './plan';
+import { BENCHES, LINES, Y, rim } from './plan';
 
 const at = (x: number, z: number): Vec => ({ x, y: Y + .03, z }), S = 0, N = 180, E = 90, W = -90, PI = Math.PI;
 const one = (id: string, x: number, z: number, turn: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => ({ id, at: at(x, z), facing: turn * PI / 180, does, role: 'watcher', ...more });
@@ -12,7 +12,7 @@ export const people: People = {
     // the makers at their benches: one of the four knows whose knot it is
     one('maker-1', 179.4, -198.5, E, 'fold', { voice: 'granny', name: 'Old Fan' }), one('maker-2', 182.5, -198.7, W, 'over', { voice: 'tiles' }), one('maker-3', 179.9, -204.5, E, 'fold', { voice: 'shop' }), one('maker-4', 183.3, -210, W, 'over', { voice: 'bun' }),
     // the flying ground: one who flies against anybody, and those who have come to see it
-    one('rival', rim(-237) + 3.2, -237.2, W, 'kite', { voice: 'porter', name: 'Ah Kit' }), one('flies', 192.6, -239.7, N, 'kite', { voice: 'skewer' }), one('judge', 186.6, -235.4, W, 'up', { voice: 'tiles' }), one('cheers', 187.8, -236.8, W, 'point', { voice: 'bun' }),
+    one('rival', LINES.other[0], LINES.other[1], LINES.facing, 'kite', { voice: 'porter', name: 'Ah Kit' }), one('flies', 192.6, -239.7, N, 'kite', { voice: 'skewer' }), one('judge', 184, -230.8, W, 'up', { voice: 'tiles' }), one('cheers', 185.4, -239.5, W, 'point', { voice: 'bun' }),
     bench('sees-1', 4, -.3, 'up', { voice: 'granny', hours: [9, 24] }), bench('sees-2', 4, .35, 'eat', { voice: 'skewer', hours: [10, 24] }), bench('sees-3', 5, 0, 'cup', { voice: 'porter' }),
     // the street
     one('sells', 175.1 - 2.6, -181.4, W, 'sell', { role: 'vendor', voice: 'shop' }), one('buys', 171.3, -181.2, E, 'haggles', { role: 'customer', voice: 'bun', hours: [8, 22] }), bench('rests', 1, 0, 'cup', { voice: 'porter' }), one('looks', rim(-191) + .75, -191, W, 'rail', { voice: 'tiles' }), one('phones', rim(-216) + 1.2, -216, W, 'phone', { voice: 'shop' }),
