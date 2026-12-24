@@ -58,10 +58,10 @@ function hall(s: Shape): void {
 /** The tables in the hall, and who sits at them (look.ts puts the things on them): along, out */
 export const TABLES: readonly (readonly [along: number, out: number])[] = [[2.2, 5.4], [5.1, 6.4], [8, 5.2]];
 
-/** Pipes from the river up to the street above, beside the first deck's rail: old valves and flanges on them, wide enough to stand on. along, out, and how high its top is */
-export const STEPS: readonly (readonly [along: number, out: number, top: number])[] = [[-.3, 1.75, 1.55], [1.3, 1.75, 3.1], [-.3, 1.75, 4.65], [1.3, 1.75, 6.2]], PIPES = 6;
+/** Pipes from the river up to the street above, in the corner by the upper end wall: old valves and flanges on them, wide enough to stand on. along, out, and how high its top is */
+export const STEPS: readonly (readonly [along: number, out: number, top: number])[] = [[1.5, 3.4, 1.55], [1.1, 1.9, 3.1], [1.5, 3.4, 4.65], [1.1, 1.9, 6.2]], PIPES = 5;
 function pipes(s: Shape): void {
-  const n = PIPES; for (const [a, o, r, k] of [[-.3, 2.35, .24, 0], [.5, 2.5, .34, 1], [1.3, 2.35, .24, 0], [.95, 2.75, .12, 1], [-.75, 2.6, .1, 0]] as const) { s.tube([p(n, a, o, WATER - 1), p(n, a, o, 47)], r, k ? GREEN : IRON, 10); for (let y = Y + .4; y < 46; y += 4.3) s.tube([p(n, a, o, y), p(n, a, o, y + .16)], r * 1.3, IRON, 10, true); }
+  const n = PIPES; for (const [a, o, r, k] of [[.32, 1.6, .22, 0], [.68, 2.35, .32, 1], [.95, 3.1, .24, 0], [1.15, 3.65, .1, 1], [.5, 1.95, .1, 1]] as const) { s.tube([p(n, a, o, WATER - 1), p(n, a, o, 47)], r, k ? GREEN : IRON, 10); for (let y = Y + .4; y < 46; y += 4.3) s.tube([p(n, a, o, y), p(n, a, o, y + .16)], r * 1.3, IRON, 10, true); }
   for (const [a, o, top] of STEPS) { const [x, , z] = p(n, a, o); s.at([x, Y + top, z], turnAt(n), () => { s.box([-.62, -.09, -.55], [.62, 0, .55], IRON, { bevel: .02 }); for (const k of [-.45, .45]) s.box([k - .04, -.5, -.45], [k + .04, -.09, .5], IRON); for (let i = -2; i <= 2; i++) s.box([-.56, 0, i * .2 - .015], [.56, .012, i * .2 + .015], GREEN); }); }
 }
 /** where work hangs out, on the decks before the stairwell */
@@ -81,7 +81,7 @@ export function also(): Solid[] {
   const { n, a: [a0, a1], out: [o0, o1] } = HALL_AT, { n: bn, along, out } = BOARD, [bx, bz] = west(bn, along, out);
   return [
     ...[a0, (a0 + a1) / 2, a1].flatMap((a) => [o0, o1].map((o) => box('wall', n, a, o, Y, Y + 3.5, .2, .2))), ...TABLES.map(([a, o]) => box('wall', n, a, o, Y, Y + .82, .55, .55)),
-    ...STEPS.map(([a, o, top]) => box('wall', PIPES, a, o, Y + top - .09, Y + top, .62, .55)), box('wall', PIPES, .5, 2.62, Y, ABOVE + 12, 1.1, .3),
+    ...STEPS.map(([a, o, top]) => box('wall', PIPES, a, o, Y + top - .09, Y + top, .62, .55)), box('wall', PIPES, .62, 2.35, Y, ABOVE + 12, .22, 1),
     { tone: 'wall', x: bx, y: Y + 1, z: bz, hx: .74, hy: 1, hz: .1, rot: turned(turnAt(bn) + 90) },
   ];
 }
