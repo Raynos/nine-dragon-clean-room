@@ -5,12 +5,13 @@ import type { Paint } from '../../look/parts/shape';
 import { painted, plain } from '../../look/things/make';
 import type { Quarter } from '../quarter';
 import { DAM, edgeOf, named, planOf, put, seeded, walled, wallSolids, Y, type Run } from '../north-road/road';
+import { GATE as MEADOW } from '../dam-meadow/where';
 import { CITY, HOUSE, M, SEA, SOUP, STALLS, WAY } from './where';
 
 const p = (along: number, across: number, turn = 0) => put(M, along, across, turn), thing = named(M), good = seeded(M);
 const corner = (along: number, across: number): readonly [number, number] => { const [x, z] = p(along, across); return [x, z]; };
 /** over the city, over the sea, and across both ends, where the roads on the cliffs come in from the south */
-export const WALL: readonly Run[] = [...edgeOf(M, DAM, ...CITY), ...edgeOf(M, -DAM, 0, SEA[0]), ...edgeOf(M, -DAM, SEA[1], M.LONG), [-104.6, -204.6, ...corner(0, -DAM)], [...corner(M.LONG, -DAM), 91.7, -204.6]];
+export const WALL: readonly Run[] = [...edgeOf(M, DAM, ...CITY), ...edgeOf(M, -DAM, 0, SEA[0]), ...edgeOf(M, -DAM, SEA[1], M.LONG), /* (open in its middle: the way into the meadow, ../dam-meadow) */ [-104.6, -204.6, ...MEADOW.from], [...MEADOW.to, ...corner(0, -DAM)], [...corner(M.LONG, -DAM), 91.7, -204.6]];
 const TILE: Paint = { scan: 'tile-worn', tint: [.8, .9, .84], wet: .6, grime: .8 }, PLASTER: Paint = { scan: 'plaster-pink', tint: [.98, .9, .72], wet: .5, grime: .9 }, IRON = painted([.05, .13, .1], { wet: .7, grime: .8 }), WHEEL = painted([.42, .05, .03], { wet: .6 }), LIT = plain([1, .66, .32], { glow: .11 }), SILL: Paint = { scan: 'paving-granite', tint: [.84, .82, .76], wet: .7, grime: .7 };
 type Walls = Block['walls'];
 /** tiles below, plaster above, a sill between and a cornice */

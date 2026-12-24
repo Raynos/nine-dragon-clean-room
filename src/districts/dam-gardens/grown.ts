@@ -9,12 +9,13 @@ import type { Piece } from '../quarter';
 import { BEDS, EARTH, FENCE, fences, GRASS, PINE, ROOF, TABLES, type Bed } from './plan';
 import { EAST, SOUTH, TERRACE, Y } from './where';
 
+export const TURF: Paint = { scan: 'plaster-mossy', tint: [.5, .72, .26], wet: .3, grime: .8 };
 type RGB = readonly [number, number, number];
-const SOIL: Paint = { scan: 'rock-dark', tint: [1.25, .82, .52], wet: .35, grime: .5 }, TURF: Paint = { scan: 'plaster-mossy', tint: [.5, .72, .26], wet: .3, grime: .8 }, DUG: Paint = { scan: 'rock-dark', tint: [.72, .44, .27], wet: .5, grime: .3 };
+const SOIL: Paint = { scan: 'rock-dark', tint: [1.25, .82, .52], wet: .35, grime: .5 }, DUG: Paint = { scan: 'rock-dark', tint: [.72, .44, .27], wet: .5, grime: .3 };
 const BOARD: Paint = { scan: 'wood-planks', tint: [1.7, 1.35, 1], wet: .3, grime: .7 }, OLD: Paint = { scan: 'wood-dark', tint: [1.5, 1.15, .85], wet: .3, grime: .7 }, CANE: Paint = { scan: 'plain', tint: [.42, .33, .13], wet: .2, grime: .3 }, TIN: Paint = { scan: 'roof-tin', tint: [1.3, .72, .5], wet: .4, grime: .8 }, STEEL: Paint = { scan: 'metal-flaking', tint: [.7, .9, .8], wet: .4, grime: .7 };
 
 /** level ground between two lines, in pieces of some 3 m, its picture as large as in the world */
-function sheet(s: Shape, pieces: readonly Piece[], paint: Paint, y: number): void {
+export function sheet(s: Shape, pieces: readonly Piece[], paint: Paint, y: number): void {
   for (const [west, east, z0, z1] of pieces) { const n = Math.max(1, Math.ceil((z1 - z0) / 3)); for (let i = 0; i < n; i++) {
     const a = z0 + (z1 - z0) * i / n, b = z0 + (z1 - z0) * (i + 1) / n, e = (b - a) * 1e-3, wide = Math.max(1, Math.round((east(a + e) - west(a + e)) / 4)), x = (z: number, k: number): number => west(z) + (east(z) - west(z)) * k / wide;
     for (let k = 0; k < wide; k++) { const q: V3[] = [[x(b - e, k), y, b], [x(b - e, k + 1), y, b], [x(a + e, k + 1), y, a], [x(a + e, k), y, a]]; s.quad(q[0]!, q[1]!, q[2]!, q[3]!, paint, { normal: [0, 1, 0], uv: q.map((p) => [p[0], p[2]] as const) }); }
