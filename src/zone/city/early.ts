@@ -3,9 +3,10 @@
 import now from '../../../pages/city/now.json';
 import places from '../../../pages/city/places.json';
 import { builtCity, fetchCity, type Packed } from '../../page/city-file';
-import { FIRST, away, CARDS, codeOf, whose } from './district';
+import { FIRST, away, CARDS, codeOf, EVERY, whose } from './district';
 import { folder, landFile, raisedIn, waysFile } from './files';
 import { firstAt, MARKS } from './marks';
+import { roofSolids, roofsOf } from './roofs';
 import { hasShapes, shapesOf } from './shapes';
 import { undress } from './undress';
 
@@ -14,7 +15,7 @@ const rest = (): Promise<void> => new Promise((r) => setTimeout(r));
 let on: Promise<Begun> | null = null;
 const /** how much of the file is on the page, 0 to 1. The browser lists it only once all of it is here: the loading screen (pages/one/loading.ts) counts these bytes meanwhile */ tells = (k: number): void => { (globalThis as { coming?: number }).coming = k < 1 ? k * now.bytes : 0; };
 const begins = async (): Promise<Begun> => {
-  const file = await fetchCity(now, folder(), tells); undress(file); file.raised = raisedIn(now.city) ?? undefined; await rest(); const built = builtCity(file, places); return { file, built };
+  const roofs = roofsOf(now.city), file = await fetchCity(now, folder(), tells); undress(file); file.raised = raisedIn(now.city) ?? undefined; await rest(); const built = builtCity(file, places); /* (after its starting places are found, and no floor for enemies: those are felt without them) */ for (const s of roofSolids(await roofs, file.palette, EVERY)) built.geo.solids.push(s); return { file, built };
 };
 /** What stands round him when he comes in: his own district first, then whoever else is waited for (dress.ts). Their shapes are drawn in a worker, which needs no graphics
  *  chip, and it was what he waited for longest: 3.3 of 9 s */
