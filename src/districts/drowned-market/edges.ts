@@ -3,6 +3,7 @@
 import type { Solid } from '../../core/place';
 import type { Set4 } from '../../look/hall/build';
 import { P } from '../../look/hall/paints';
+import { bar } from '../../zone/city/railing';
 import { BRIDGE, RING, round } from './where';
 
 const RAD = Math.PI / 180, /** m: as deep under him the stair is left open; a fall from there hurts and does not kill */ LOW = 20, /** so far over the floor it holds him */ HIGH = 12;
@@ -30,6 +31,15 @@ export function overStairs(rails: readonly (readonly number[])[]): Solid[] {
     return [edge(x, z, yaw, long / 2 + 0.2, low, Math.max(ay!, by!) + 6)];
   });
 }
+/** Along the climbing rails of the two stairs down, as far as the drop is deadly: the city's own lean with the flight, and at a flight's upper end their low corner is a ramp. In a roll down the steps he came up
+ *  over it and fell 20 m. These stand upright, and reach .3 m on to the landings' rails */
+export function stairBars(rails: readonly (readonly number[])[]): Solid[] {
+  return rails.flatMap(([ax, ay, az, bx, by, bz, high]) => {
+    const low = Math.min(ay!, by!) + high! / 2; if (Math.abs(ay! - by!) < .3 || low - high! < LOW || low > RING.y + 1.8) return [];
+    const k = .3 / Math.hypot(bx! - ax!, bz! - az!), dx = (bx! - ax!) * k, dy = (by! - ay!) * k, dz = (bz! - az!) * k, foot = high! / 2;
+    return [bar([ax! - dx, ay! - dy - foot, az! - dz], [bx! + dx, by! + dy - foot, bz! + dz])];
+  });
+}
 /** Over the bridge's rails and over the open middle, 39 m up: whoever glides in lands there, for an edge lets him in from its drop, and nobody leaps out on foot.
  *  (mission 4 has bridges of its own) */
 function overBridge(wide: number): Solid[] {
@@ -49,5 +59,5 @@ export function edges(s: Set4, rails: readonly (readonly number[])[], bridge: { 
     for (const [h, q] of [[1.08, 0.028], [0.62, 0.016], [0.2, 0.016]] as const) s.shape.tube([[ax, y + h, az], [bx, y + h, bz]], q, P.iron); for (const [px, pz] of [[ax, az], [bx, bz]] as const) s.shape.tube([[px, y - 0.3, pz], [px, y + 1.08, pz]], 0.024, P.iron);
     s.solids.push(upright(x, z, deg + to * 90, half, y - 0.3, y + RAIL.high), edge(x, z, deg + to * 90, half, y + RAIL.high, y + HIGH));
   }
-  s.solids.push(...underfoot(), ...overRing(), ...overStairs(rails), ...overBridge(bridge.wide));
+  s.solids.push(...underfoot(), ...overRing(), ...overStairs(rails), ...stairBars(rails), ...overBridge(bridge.wide));
 }

@@ -82,7 +82,10 @@ function shell(s: Set4): void {
     s.shape.at([x, 0, z], deg, () => s.shape.box([-4.7, -2, -0.1], [4.7, 38, 0.1], P.black)); s.light.push({ x, y: 18.4, z, hx: 4.7, hy: 20.4, hz: 0.1, yaw: deg * RAD });
   }
 }
-const turned = (b: Solid): Solid => { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }, h = (TURN * RAD) / 2, a = Math.atan2(q.y, q.w) + h; return { ...b, x: b.z, z: -b.x, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; };
+const turned = (b: Solid): Solid => {
+  // (a hull that stands upright is turned point by point: with a turn of its own the walking floors would take the whole box round it)
+  if (b.hull && !b.rot) return { ...b, x: b.z, z: -b.x, hx: b.hz, hz: b.hx, hull: b.hull.map((_, i, all) => (i % 3 === 0 ? all[i + 2]! : i % 3 === 1 ? all[i]! : -all[i - 2]!)) };
+  const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }, h = (TURN * RAD) / 2, a = Math.atan2(q.y, q.w) + h; return { ...b, x: b.z, z: -b.x, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; };
 /** what it is made of, in the order of building */
 const PARTS: readonly ((s: Set4) => void)[] = [
   furnish,

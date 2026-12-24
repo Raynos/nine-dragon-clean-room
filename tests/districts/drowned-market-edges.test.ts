@@ -33,8 +33,8 @@ beforeAll(async () => { place = new Place(await Physics.create(), { solids: [...
 type How = 'runs' | 'jumps' | 'twice' | 'rolls';
 interface Tried { /** the longest fall, m */ fell: number; at: string }
 /** from a place, `secs` long the same way (degrees, or towards a place): how far does he fall */
-function tries(p: { x: number; y: number; z: number }, to: number | { x: number; z: number }, how: How, secs = 2.6): Tried {
-  const h = new Climber(place, p, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; let top = p.y, fell = 0; const step = (): void => { pad.now += M.tick; h.tick(pad, look); place.phys.step(); top = h.grounded ? h.pos.y : Math.max(top, h.pos.y); fell = Math.max(fell, top - h.pos.y); };
+function tries(p: { x: number; y: number; z: number }, to: number | { x: number; z: number }, how: How, secs = 2.6, /** as in the free city: nothing unseen holds him */ roams = false): Tried {
+  const h = new Climber(place, p, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; h.roams = roams; let top = p.y, fell = 0; const step = (): void => { pad.now += M.tick; h.tick(pad, look); place.phys.step(); top = h.grounded ? h.pos.y : Math.max(top, h.pos.y); fell = Math.max(fell, top - h.pos.y); };
   for (let i = 0; i < 12; i++) step(); fell = 0; let n = 0;
   for (let t = 0; t < secs; t += M.tick, n++) {
     const a = typeof to === 'number' ? to * RAD : Math.atan2(to.x - h.pos.x, to.z - h.pos.z); look.yaw = a + Math.PI; pad.world(Math.sin(a), Math.cos(a), look);
@@ -61,6 +61,13 @@ describe('the edges of the Drowned Market', () => {
   it('hold him on the stairs where a fall kills', () => {
     const fell: string[] = [];
     for (const h of HEADS.down) for (let k = 1; k <= 3; k++) { const a = h + 1 + k * 22.5, y = RING.y - 2.3 * 2 * k + 0.35, [x, z] = round(a, 22.6); const f = place.phys.cast(x, y + 1.5, z, 0, -1, 0, 4); if (!f) { fell.push(`no floor at ${a}`); continue; } for (const aim of [0, 30, 180, 210]) for (const how of HOWS) { const from = { x, y: y + 1.55 - f.t, z }, t = tries(from, a + aim, how, 2); if (t.fell > 6) fell.push(`${a} deg, aim ${aim}, ${how}: ${t.at}`); } }
+    expect(fell).toEqual([]);
+  }, 240_000);
+  // (24 December 2026: in a roll down from the ring, at 337.5 degrees, over the low corner of the next flight's rail)
+  it('hold whoever roams, on the ring and the stairs, unless he leaps', () => {
+    const fell: string[] = [], on = ['runs', 'rolls'] as const;
+    for (let a = 0; a < 360; a += 12.5) { if (HEADS.down.some((h) => Math.abs(((a - h + 540) % 360) - 180) < 9)) continue; const [x, z] = round(a, 26.2); for (const aim of [180, 150, 210]) for (const how of on) { const t = tries({ x, y: RING.y + 0.1, z }, a + aim, how, 2.6, true); if (t.fell > 6) fell.push(`${a} deg, aim ${aim}, ${how}: ${t.at}`); } }
+    for (const h of HEADS.down) for (let k = 0; k <= 3; k++) { const a = h + 1 + k * 22.5, y = RING.y - 2.3 * 2 * k + 0.35, [x, z] = round(a, 22.6), f = place.phys.cast(x, y + 1.5, z, 0, -1, 0, 4); if (!f) { fell.push(`no floor at ${a}`); continue; } for (const aim of [0, 30, 60, 75, 105, 120, 150, 180, 210]) for (const how of on) { /* (aslant down the steps a second dash carries him off the last one, half a metre over the landing and so over its rail: a leap of his own) */ if (aim === 75 && how === 'rolls') continue; const t = tries({ x, y: y + 1.55 - f.t, z }, a + aim, how, 2, true); if (t.fell > 6) fell.push(`stair ${a.toFixed(1)} deg, aim ${aim}, ${how}: ${t.at}`); } }
     expect(fell).toEqual([]);
   }, 240_000);
   it('hold him on the whole bridge, its open middle too', () => {
