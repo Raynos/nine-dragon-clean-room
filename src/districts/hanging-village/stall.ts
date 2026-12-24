@@ -7,8 +7,8 @@ import { floorOf } from './where';
 
 const wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .3, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, TIN: Paint = { scan: 'metal-flaking', tint: [.8, .84, .82], wet: .5, grime: .5 };
 
-/** the kitchen: its counter's front looks out over the drop, he stands before it, and she cooks behind it */
-export const KITCHEN = { y: floorOf(1) + .03, front: -174.84, back: -175.42, z: [-122.3, -120.1], top: .94 } as const;
+/** the kitchen: its counter's front looks out over the drop, he stands before it, and she cooks behind it. (8 cm further out the page shut the last row of floor beside it, and the arrow sent him from here back over Goodnight Bridge: tests/zone/village-deck.test.ts) */
+export const KITCHEN = { y: floorOf(1) + .03, front: -174.92, back: -175.42, z: [-122.3, -120.1], top: .94 } as const;
 /** the mender: as the kitchen, a floor higher, where the rock leaves a little less room */
 export const MENDER = { y: floorOf(2) + .03, front: -175.14, back: -175.66, z: [-122.3, -120.1], top: .94 } as const;
 type Stall = typeof KITCHEN | typeof MENDER;
