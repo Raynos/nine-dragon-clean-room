@@ -15,7 +15,7 @@ export default [
   }],
   ['ice', 200, async (w) => {
     await w.arrives('low-road-east/stop'); const had = await paid(w); await w.put([44.6, Y, 100.4], w.WEST, 1500); await w.e.walk(42, 101, .4, 10, { flat: true }); await takes(w, 'the block of ice is to be had');
-    for (const [x, z] of [...WAY.slice(3, 10), [71.8, 151]]) await w.e.walk(x, z, .7, 16, { flat: true }); await takes(w, 'and he gives it to the fish seller'); w.check('that is paid', (await paid(w)) > had, w.text(await w.is()));
+    for (const [x, z] of WAY.slice(3, 10)) await w.e.walk(x, z, .7, 16, { flat: true }); await w.e.walk(72.5, 152.2, .35, 10, { flat: true }); await takes(w, 'and he gives it to the fish seller'); w.check('that is paid', (await paid(w)) > had, w.text(await w.is()));
   }],
   ['finds', 140, async (w) => {
     await w.arrives('low-road-east/stop'); await w.put([44.4, Y, 129.4], w.SOUTH, 1500); await w.e.walk(44.7, 133.4, .4, 10, { flat: true }); await takes(w, 'something lies behind the stack');

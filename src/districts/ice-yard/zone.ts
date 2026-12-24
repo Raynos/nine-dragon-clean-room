@@ -5,7 +5,7 @@ import { people } from './people';
 import { byDrum } from './plan';
 import { BENCHES, Y } from './where';
 
-const seat = (n: number, side: number) => { const [x, z, turn] = BENCHES[n]!, t = turn * Math.PI / 180; return { at: { x: x + side * Math.cos(t), y: Y + .02, z: z - side * Math.sin(t) }, facing: t, up: .46, word: 'Sit down' }; }, [fx, fz] = byDrum(151.6, 1.7);
+const seat = (n: number, side: number) => { const [x, z, turn] = BENCHES[n]!, t = turn * Math.PI / 180; return { at: { x: x + side * Math.cos(t), y: Y + .02, z: z - side * Math.sin(t) }, facing: t, up: .46, word: 'Sit down' }; }, [fx, fz] = byDrum(151.6, 2);
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [4, 6], rares: [], camps: [], spots: card.spots, people, seats: [{ id: 'rink', ...seat(1, -.35) }, { id: 'drum side', ...seat(2, .4) }],
   finds: { views: [], hidden: [{ id: 'cold', look: 'kitbag', on: card.spots['find 1']!, holds: { pockets: 6 } }, { id: 'behind', look: 'satchel', on: card.spots['find 2']!, holds: { pockets: 6 } }] },
