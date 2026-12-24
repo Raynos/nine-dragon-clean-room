@@ -3,11 +3,13 @@
 import type { Solid } from '../../core/place';
 import { at, type Quarter } from '../quarter';
 import { bells } from './bells';
-import { BELL, BENCHES, OVEN, POLES, ROW, TREES, WAY, Y } from './where';
+import { ARCH, BELL, BENCHES, OVEN, POLES, ROW, TREES, WALL, WAY, Y } from './where';
 
 const box = (x: number, z: number, high: number, hx: number, hz: number): Solid => ({ tone: 'wall', x, y: Y + high / 2, z, hx, hy: high / 2, hz });
+/** the yard wall's two halves, left and right of its opening, turned as the city had it */ const wall = (): Solid[] => { const t = WALL.turn * Math.PI / 180, [a, b] = WALL.open; return [[-WALL.half, a], [b, WALL.half]].map(([from, to]) => { const m = (from! + to!) / 2; return { ...box(WALL.x + Math.cos(t) * m, WALL.z - Math.sin(t) * m, 2.95, (to! - from!) / 2, .2), rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) } }; }); };
 /** (the bell looks along x: its frame is 3.5 m long in z) */ const solids = (): Solid[] => [
   ...[-1, 1].map((e) => box(BELL.x, BELL.z + e * 1.75, 4.3, 1.05, .24)), { ...box(BELL.x, BELL.z, 2.2, .92, .92), y: Y + 1.15 + 1.1 }, ...TREES.map(([x, z, high]) => box(x, z, high, .3, .3)), ...POLES.map(([z]) => box(207.7, z, 3.6, .08, .08)),
+  ...wall(), ...[ARCH.x0 + .05, ARCH.x1 - .05].map((x) => box(x, (ARCH.z0 + ARCH.z1) / 2, ARCH.high, .05, .5)),
   box(OVEN.x, OVEN.z, 2.7, .72, .72), box(OVEN.x + 2.1, OVEN.z + .1, .86, .92, .32), ...[ROW.x0 - .5, (ROW.x0 + ROW.x1) / 2, ROW.x1 + .5].map((x) => box(x, ROW.z, 1.8, .06, .3)), box(213, -147.4, 1.9, .12, .92),
 ];
 export const QUARTER: Quarter = {

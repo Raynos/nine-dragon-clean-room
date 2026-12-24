@@ -2,7 +2,7 @@
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dyed, plain, turned, type RGB } from '../../look/things/make';
 import type { Block } from '../../look/kit/block';
-import { BELL, OVEN, POLES, ROW, TREES, Y } from './where';
+import { ARCH, BELL, OVEN, POLES, ROW, TREES, WALL, Y } from './where';
 
 const CANE: Paint = { scan: 'wood-planks', tint: [1.1, 1, .5], wet: .1, grime: .3 }, WOOD: Paint = { scan: 'wood-dark', tint: [1.9, 1.2, .9], wet: .1, grime: .3 }, CORD = dyed([.3, .24, .16]), RED: Paint = { scan: 'wood-dark', tint: [3.4, .7, .5], wet: .1, grime: .3 }, BRASS = plain([.62, .42, .16], { metal: 1, wet: .55 }), BRONZE = plain([.34, .27, .16], { metal: 1, wet: .4 }), GREEN = plain([.2, .36, .28], { metal: .6, wet: .3 });
 const GLASS: readonly RGB[] = [[.35, .8, .78], [.95, .62, .24], [.9, .36, .4], [.45, .75, .36], [.5, .6, .95], [.9, .86, .74]];
@@ -18,6 +18,15 @@ function glass(s: Shape, x: number, y: number, z: number, long: number, n: numbe
 function pole(s: Shape, z: number, many: number, n: number): void {
   const x0 = 207.7, x1 = 213.3, y = Y + 3.5; /* (its other end lies in the pier's wall: the way there is narrow) */ s.tube([[x0, Y, z], [x0, y + .3, z]], .055, CANE, 7); s.tube([[x0 - .3, y, z], [(x0 + x1) / 2, y - .05, z], [x1 + .6, y, z]], .045, CANE, 7);
   for (let i = 0; i < many; i++) glass(s, x0 + .5 + (x1 - x0 - 1) * i / (many - 1), y - .04, z + .03, .12 + .34 * dice(n, i), n * 9 + i); if (n % 2 === 0) s.lamp({ at: [(x0 + x1) / 2, y - .9, z + .5], colour: n % 4 ? [1, .78, .5] : [.7, .95, 1], power: 17, reach: 7, kind: 'lamp' });
+}
+/** the yard wall in the north with its opening, and bells on a cane over that; and the red frame in the arch */
+function gates(s: Shape): void {
+  const [a, b] = WALL.open, stone: Paint = { scan: 'concrete-stained', tint: [.85, .8, .72], wet: .15, grime: .6 }, cap: Paint = { scan: 'roof-tiles', tint: [.6, .9, .8], wet: .4, grime: .4 };
+  s.at([WALL.x, Y, WALL.z], WALL.turn, () => {
+    for (const [from, to] of [[-WALL.half, a], [b, WALL.half]] as const) { s.box([from, 0, -.2], [to, 2.8, .2], stone, { bevel: .02 }); s.box([from - .1, 2.8, -.42], [to + .1, 2.98, .42], cap, { bevel: .05 }); }
+    for (const x of [a + .1, b - .1]) s.tube([[x, 0, 0], [x, 3.5, 0]], .08, RED, 8); s.tube([[a - .4, 3.4, 0], [b + .4, 3.4, 0]], .06, CANE, 7); for (let i = 0; i < 7; i++) glass(s, a + .4 + (b - a - .8) * i / 6, 3.36, 0, .12 + .2 * dice(77, i), 700 + i); s.lamp({ at: [(a + b) / 2, 2.7, .6], colour: [1, .8, .55], power: 18, reach: 8, kind: 'lamp' });
+  });
+  const z0 = ARCH.z0 - .06, z1 = ARCH.z1 + .06; for (const [x0, x1] of [[ARCH.x0, ARCH.x0 + .1], [ARCH.x1 - .1, ARCH.x1]] as const) s.box([x0, Y, z0], [x1, Y + ARCH.high, z1], RED, { bevel: .01 }); s.box([ARCH.x0 - .15, Y + ARCH.high - .14, z0 - .04], [ARCH.x1 + .15, Y + ARCH.high + .06, z1 + .04], RED, { bevel: .01 });
 }
 /** a mast with three wheels of canes, each smaller than the one below, and bells on all of them */
 function tree(s: Shape, high: number, n: number): void {
@@ -42,7 +51,7 @@ function oven(s: Shape): void {
   for (let i = 0; i < 10; i++) { const c = GLASS[(i * 5) % 6]!; turned(s, [1.36 + (i % 5) * .36, .865, -.04 + (i > 4 ? .28 : 0)], [[.09, 0], [.108, .045], [.1, .1], [.06, .15], [0, .165]], plain(c, { wet: 1, glow: .09 }), 10); }
 }
 export function bells(b: Block): void {
-  const s = b.walls; POLES.forEach(([z, many], i) => { pole(s, z, many, i); }); TREES.forEach(([x, z, high], i) => { s.at([x, Y + .02, z], i * 25, () => { tree(s, high, i + 3); }); }); s.at([BELL.x, Y + .02, BELL.z], BELL.turn + 180, () => { great(s); }); s.at([OVEN.x, Y + .02, OVEN.z], 0, () => { oven(s); });
+  const s = b.walls; gates(s); POLES.forEach(([z, many], i) => { pole(s, z, many, i); }); TREES.forEach(([x, z, high], i) => { s.at([x, Y + .02, z], i * 25, () => { tree(s, high, i + 3); }); }); s.at([BELL.x, Y + .02, BELL.z], BELL.turn + 180, () => { great(s); }); s.at([OVEN.x, Y + .02, OVEN.z], 0, () => { oven(s); });
   // the bar for the row of brass bells: what hangs on it is drawn by the round itself (src/life/rivets-look.ts)
   const { x0, x1, z, y } = ROW; for (const x of [x0 - .5, (x0 + x1) / 2, x1 + .5]) { s.tube([[x, Y, z - .35], [x, Y + y + .42, z], [x, Y, z + .35]], .035, CANE, 6); } s.tube([[x0 - .7, Y + y + .34, z], [x1 + .7, Y + y + .34, z]], .04, CANE, 7, true); for (let i = 0; i < 11; i++) { const x = x0 + (x1 - x0) * i / 10; s.tube([[x, Y + y + .34, z], [x, Y + y + .09, z]], .005, CORD, 4); } s.lamp({ at: [(x0 + x1) / 2, Y + 2.6, z + 1.2], colour: [1, .8, .52], power: 26, reach: 9, kind: 'lamp' });
   // a rack of finished brass bells beside the stall

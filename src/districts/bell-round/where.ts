@@ -3,8 +3,10 @@
 /** the city's own ground, 16 m under the Cloud Gardens */ export const Y = 395;
 /** the gate in Kite Roofs' cane fence */ export const GATE = { x: 205, z: -133, wide: 3 } as const;
 type XZ = readonly [x: number, z: number];
-/** the way, once round the gardens' pier: in at the gate, north, behind the houses, down the rim, over the bell's terrace and back along the south */
-export const WAY: readonly XZ[] = [[205.6, -133], [210.6, -133], [211.2, -144], [211.4, -157], [213, -161], [222, -161], [229.6, -160.6], [231.6, -156], [241, -155.4], [248.7, -153.6], [248.7, -141], [243, -136.6], [240.6, -127], [239.2, -117.6], [232, -113.6], [220, -114.4], [210.8, -115.6], [212.4, -120.4], [212.5, -130.8], [210.6, -133]];
+/** the arch cut into the city's wall south of the gate: the lane of poles lies behind it, and ends between two houses that stand closer than a man is wide */ export const ARCH = { x0: 210.4, x1: 213.3, z0: -129.96, z1: -129.08, high: 3 } as const;
+/** the yard wall in the north, which the card takes out and the plan lays again with an opening: its middle, its turn, and from where to where it is open along itself */ export const WALL = { x: 224.74, z: -164.93, turn: -86, half: 9.5, open: [1.7, 5.1] } as const;
+/** the way, from the lane of poles to the south's end, round three sides of the gardens' pier: through the arch, past the gate, north, through the yard wall, down the rim and over the bell's terrace */
+export const WAY: readonly XZ[] = [[210.4, -118], [212.3, -121], [212.2, -127], [211.9, -131.4], [209, -134.6], [208.8, -145], [210.5, -150.5], [210.6, -157.4], [213.5, -158.8], [218, -160.9], [226, -161.4], [230.6, -161.8], [231.6, -156.4], [241, -155.6], [248.6, -153.4], [247.6, -141], [243, -138], [240.5, -134], [239, -118.5], [234, -114.8], [230, -112.2], [220, -112.9]];
 /** the great bell in its frame, on the terrace before the drop */ export const BELL = { x: 245.6, z: -127.6, turn: 90 } as const;
 /** poles across the way with glass bells on them, west of the pier: z, and how many bells */ export const POLES: readonly (readonly [z: number, many: number])[] = [[-117.4, 7], [-120.4, 8], [-127.2, 7], [-131.8, 8], [-136.4, 8], [-140, 7]];
 /** masts with bells all round, like trees: x, z, how high */ export const TREES: readonly (readonly [x: number, z: number, high: number])[] = [[238.4, -137, 4.6], [247.6, -120.6, 4.2], [239.6, -110.4, 4.8], [229, -154.2, 4], [220.4, -164.9, 4.4]];
