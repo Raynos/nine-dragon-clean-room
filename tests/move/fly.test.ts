@@ -33,3 +33,8 @@ it('in the free city no unseen edge holds him, and off a high roof the umbrella 
   const held = go(false); expect(held.hero.pos.y).toBeGreaterThan(60); held.remove();
   const h = go(true), { hero } = h; expect(hero.pos.y).toBeLessThan(55); expect(h.run(30, () => hero.grounded)).toBe(true); h.run(1.5); expect(hero.dead).toBe(false); expect(hero.vital.hp).toBe(hero.vital.max); expect(hero.st).toBe('move'); h.remove();
 });
+// (east of Red Door nothing lies under him for 200 m and more: his umbrella opened, and carried him down out of the city to 660 m under it, 24 December 2026)
+it('whoever falls out of the city\'s bottom flies there, under his umbrella as well, and can go up again', async () => {
+  const h = new Hands(await yard([box(0, 60, 0, 8, 1, 8)]), { x: 0, y: 61.05, z: 0 }), { hero } = h; h.run(0.2); hero.roams = true; h.stick(0, -1); h.run(4, () => hero.pos.y < 55); h.stick(0, 0); let opened = false, low = 0;
+  h.run(60, () => { opened ||= hero.st === 'glide' && !hero.flies; low = Math.min(low, hero.pos.y); return hero.flies; }); expect(opened).toBe(true); expect(hero.flies).toBe(true); h.run(5, () => { low = Math.min(low, hero.pos.y); return false; }); expect(low).toBeGreaterThan(N.flyFloor - 12); expect(hero.dead).toBe(false); expect(hero.pos.y).toBeGreaterThan(N.flyFloor - 1); h.remove();
+});

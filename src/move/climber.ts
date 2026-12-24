@@ -232,6 +232,7 @@ export class Climber extends Mover {
     const w = this.catches.water(p);
     if (w && Catches.deep(w) && st !== 'swim' && st !== 'hang' && st !== 'mantle' && st !== 'climb' && p.y < w.top - N.swimDeep * 0.75) this.startSwim(w);
     if (this.grounded || st === 'hang' || st === 'mantle' || st === 'climb' || st === 'swim') { this.rested(p.y); this.ending = null; this.near = null; this.late = false; return; }
+    /* (under the city's bottom there is nothing he could land on: asked before the umbrella, which carried him down without end) */ if (this.roams && !this.flies && p.y < N.flyFloor) return this.fly(true);
     // the rope has bitten, or the umbrella holds
     if (st === 'zip' && this.zip && this.zip.t >= M.grappleWindup) { this.rested(p.y); this.ending = null; return; }
     // (it gives his legs nothing back: they have still nothing to push on)
@@ -240,7 +241,7 @@ export class Climber extends Mover {
     if (st === 'vault' || st === 'zip') { this.ending = null; this.last = null; return; }
     this.ending = this.catches.foresee(p, this.vel, this.drop);
     if (this.roams) {
-      const to = this.ending; if (p.y < N.flyFloor) return this.fly(true);
+      const to = this.ending;
       if (this.vel.y < 0 && (!to || to.what === 'dead') && (to ? p.y - to.at.y <= N.softFrom : this.drop > N.softDrop)) { this.softly = true; this.last = null; this.wall = null; this.enter('glide'); }
       return;
     }
