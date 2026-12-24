@@ -3,10 +3,13 @@ import { expect, it } from 'vitest';
 import type { Vec } from '../../src/core/hook';
 import type { Solid } from '../../src/core/place';
 import { card } from '../../src/districts/foundry-homes/card';
+import { tall } from '../../src/districts/foundry-homes/chimneys';
+import { crane, ROUND } from '../../src/districts/foundry-homes/crane';
 import { indoors } from '../../src/districts/foundry-homes/indoors';
 import { people } from '../../src/districts/foundry-homes/people';
 import { ground, shapes } from '../../src/districts/foundry-homes/shapes';
-import { HIGH, WAY, Y } from '../../src/districts/foundry-homes/where';
+import { SEATS, SHIFT, Shift } from '../../src/districts/foundry-homes/shift';
+import { CRANE, HIGH, WAY, Y } from '../../src/districts/foundry-homes/where';
 import { zone } from '../../src/districts/foundry-homes/zone';
 
 const walls = ground().filter((s) => s.tone !== 'floor');
@@ -30,3 +33,15 @@ it('is drawn by the worker, and costs little', async () => {
   const made = await shapes({ phone: false }), { look, lamps, solids, prints } = made; expect(() => structuredClone({ lamps, solids, prints, ground: made.ground })).not.toThrow();
   const n = [...Object.values(look!.shapes), look!.green, look!.cloth, look!.awnings, look!.goods].reduce((q, s) => q + (s?.triangles ?? 0), 0); console.log('triangles', n, 'lamps', lamps!.length); expect(n).toBeLessThan(400_000); for (const l of lamps!) expect(l.at.every(Number.isFinite)).toBe(true);
 }, 60_000);
+it('changes the shift at every whistle: one goes, the other comes in and sits down, and nobody walks through a wall', () => {
+  const s = new Shift(), wrong = new Set<string>(); expect(SEATS.length).toBeGreaterThanOrEqual(13); expect(s.now().length).toBe(13); let least = 99, up = 0;
+  for (let t = 0; t < SHIFT.every * 3; t += .1) {
+    s.moves(.1, null); least = Math.min(least, s.now().length); up = Math.max(up, s.up);
+    for (const a of s.now()) { expect(Number.isFinite(a.pos.x + a.pos.z + a.facing)).toBe(true); if (a.doing !== 'sit' && Math.hypot(a.pos.x + 170.4, (a.pos.z - 131) / 2) > 5.4 && into(a.pos, .15)) wrong.add(`${a.pos.x.toFixed(1)}, ${a.pos.z.toFixed(1)}`); }
+  }
+  expect([...wrong]).toEqual([]); expect(s.whistles).toBe(3); expect(least).toBeGreaterThanOrEqual(12); expect(up).toBeGreaterThan(2.2); expect(s.now().filter((a) => a.doing === 'sit').length).toBeGreaterThanOrEqual(13);
+});
+it('carries the ladle over everybody\'s head and never through a wall', () => {
+  for (let t = 0; t < ROUND; t += .25) { const { z, full } = crane(t); expect(full).toBeGreaterThan(0); expect(into({ x: CRANE.x, y: CRANE.rim - 1.9, z }, .95, walls.filter((b) => Math.abs(b.x - CRANE.x) > .4 || b.hx > .5))).toBeUndefined(); }
+  expect(tall(false)).toBeNull(); expect(Object.keys(tall(true)!.shapes)).toHaveLength(1);
+});

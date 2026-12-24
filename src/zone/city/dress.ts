@@ -34,6 +34,7 @@ import type { District } from '../../look/light/power';
 import { circuitAt, slot, streetsOf } from './streets';
 import { candleLamps, candles, type Candles } from '../../look/things/candles';
 import { Beside } from './beside';
+import { SKYLINE, skylineCard, skylineOf } from './skyline';
 import { CARDS, FAR, FENCE, NEAR, FIRST, away, codeOf, forgetsLook, hidden, inside, looksNow, looksOf, seen, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
 import { gatesOf } from './gates';
 import { TILE, cutIn, drawnNow, forgetsShapes, hasShapes, shapesOf } from './shapes';
@@ -62,7 +63,7 @@ export class Dress {
   readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
   private readonly cards: readonly Card[]; /** where the eye is, for all that gets thinner */ readonly over = new HandOver(); private readonly tiles: { q: In; tile: Tile }[] = []; private orders = false; private ended = false;
   constructor(private readonly city: City, /** closed (edge.ts) */ private readonly ways: readonly Way[] = [], cards: readonly Card[] = CARDS) {
-    this.sent = new Uploaded(city.renderer); this.cards = ways.length ? [...cards, gatesCard(ways)] : cards;
+    this.sent = new Uploaded(city.renderer); this.cards = [...cards, ...(ways.length ? [gatesCard(ways)] : []), ...(cards === CARDS && skylineOf() ? [skylineCard] : [])];
     // (its lights stand in a scene of their own that nobody draws: in the city's they would light the plain city as well)
     this.air = new CityAir(city.renderer, this.holds, { solids: city.stands, lamps: [], clock: city.clock, phone: city.phone, middle: 250, without: new Set(['haze', 'rain', 'mirror']) }); this.air.adapts = false;
     this.now = Object.assign(weather(), this.air.weather()); this.own = lights([this.air.light, this.air.hours.sun]) as unknown as THREE.Node; this.skin = this.lit(thinning(scanMaterial(city.wear.scans, city.wear.dirt, this.now), this.over));
@@ -160,7 +161,7 @@ export class Dress {
     this.asks = true; this.asked.add(c.id); try { await codeOf(c.id); if (!this.ended && hasShapes(c.id)) await shapesOf(c.id, { phone: false }); } catch (e) { console.warn(`${c.id} was not drawn ahead:`, e); } finally { this.asks = false; }
   }
   /** the one he waits for when he is put there: the district he stands in, or else the nearest */
-  first(at: Vec): Card | undefined { const own = whose(at, null, CARDS); return own && this.cards.includes(own) ? own : this.cards.filter((c) => c.id !== GATES && away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; }
+  first(at: Vec): Card | undefined { const own = whose(at, null, CARDS); return own && this.cards.includes(own) ? own : this.cards.filter((c) => c.id !== GATES && c.id !== SKYLINE && away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; }
   /** Before he is put to a spot: the district he stands in is in, and whatever stands right beside it and can be seen from there by its card's `unseen` (from most of the square the hall under it can't; from the spot where a new player starts it counts as seen, so there he waits for it). The rest come once the cover has gone, as they do on foot, the nearest first: till then the city's own front stands there */
   async round(at: Vec): Promise<void> {
     this.to = { x: at.x, y: at.y, z: at.z }; this.till = this.seconds + 60;
@@ -174,7 +175,7 @@ export class Dress {
   private async brings(card: Card, slowly: boolean): Promise<void> {
     this.all.set(card.id, 'comes'); this.busy = true;
     try {
-      const looks = card.id === GATES ? gatesOf(this.ways) : await looksOf(card.id, { phone: this.city.phone, done: this.city.done }), left = (): boolean => { if (this.ended) { /* (he left meanwhile: nobody else would end it, and the next city must not get it) */ looks.end?.(); if (card.id !== GATES) forgetsLook(card.id); } return this.ended; }; if (left()) return;
+      const always = card.id === GATES || card.id === SKYLINE, looks = card.id === GATES ? gatesOf(this.ways) : card.id === SKYLINE ? skylineOf()! : await looksOf(card.id, { phone: this.city.phone, done: this.city.done }), left = (): boolean => { if (this.ended) { /* (he left meanwhile: nobody else would end it, and the next city must not get it) */ looks.end?.(); if (!always) forgetsLook(card.id); } return this.ended; }; if (left()) return;
       const t = performance.now(), own: In['own'] = [], moves: In['moves'] = [], tiles: Tile[] = [], group = await this.make(looks, slowly, own, moves, tiles), at = looks.at ?? { x: 0, y: 0, z: 0 }; if (left()) { for (const o of own) o.dispose(); return; } group.position.set(at.x, at.y, at.z); group.name = card.id;
       const solid = looks.ground?.solids, body = solid?.length ? this.city.solid(solid.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))) : null;
       if (looks.look?.lens?.length) own.push(this.city.veils(looks.look.lens.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))));

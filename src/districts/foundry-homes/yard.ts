@@ -5,6 +5,7 @@ import { line } from '../../look/green/washing';
 import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
+import { solids as iron, works } from './works';
 import { BOARDS, BRICKS, CANTEEN, CARDS, DECK, GATE, HIGH, LONG, POTS, RANGE, SLAG, TABLES, TUBS, Y } from './where';
 
 const IRON: Paint = { scan: 'metal-flaking', tint: [.42, .3, .24], wet: .5, grime: .9 }, TIN: Paint = { scan: 'roof-tin', tint: [.6, .46, .36], wet: .5, grime: .8 }, WOOD: Paint = { scan: 'wood-planks', tint: [1.3, .95, .62], wet: .4, grime: .6 }, STONE: Paint = { scan: 'concrete-stained', tint: [.86, .78, .68], wet: .6, grime: .8 }, BRICK: Paint = { scan: 'paving-blocks', tint: [1, .5, .34], wet: .3, grime: .8 };
@@ -26,7 +27,7 @@ function underfoot(s: Shape): void {
 /** the range: brick, three mouths with fire in them, a pan over each, and a tin hood with its pipe */
 function range(s: Shape): void {
   const { x0, x1, z0, z1, high } = RANGE, mid = (x0 + x1) / 2, top = 2.75; s.box([x0, Y - .1, z0], [x1, Y + high, z1], BRICK, { bevel: .03 }); s.box([x0 - .05, Y + high, z0 - .05], [x1 + .08, Y + high + .07, z1 + .05], IRON, { bevel: .015 });
-  for (const [k, z] of [122, 123.6, 125.2].entries()) {
+  for (const [k, z] of [z0 + 1, z0 + 2.6, z0 + 4.2].entries()) {
     s.box([x1 - .02, Y + .2, z - .3], [x1 + .015, Y + .62, z + .3], GLOW); s.box([x1, Y + .62, z - .38], [x1 + .06, Y + .7, z + .38], IRON); for (const e of [-1, 1]) s.box([x1, Y + .14, z + e * .34 - .05], [x1 + .05, Y + .64, z + e * .34 + .05], IRON);
     if (k === 1) { s.tube([[mid, Y + high + .06, z], [mid, Y + high + .56, z]], .4, IRON, 14, true); } else { s.tube([[mid, Y + high + .06, z], [mid, Y + high + .14, z]], .34, IRON, 12); s.tube([[mid, Y + high + .14, z], [mid, Y + high + .26, z]], .5, IRON, 14); s.tube([[mid, Y + high + .1, z], [mid, Y + high + .2, z]], .44, WATER, 14, true); }
     s.lamp({ at: [x1 + .7, Y + .6, z], colour: FIRE, power: 30, reach: 11, kind: 'lamp' });
@@ -34,20 +35,19 @@ function range(s: Shape): void {
   for (const x of [x0 + .06, x1 + .3]) for (const z of [z0 + .05, z1 - .05]) s.tube([[x, Y, z], [x, Y + top, z]], .035, IRON, 5);
   s.quad([x1 + .5, Y + top - .3, z1 + .3], [x1 + .5, Y + top - .3, z0 - .3], [mid, Y + top + .6, z0 + .9], [mid, Y + top + .6, z1 - .9], TIN); s.quad([x0 - .2, Y + top - .3, z0 - .3], [x0 - .2, Y + top - .3, z1 + .3], [mid, Y + top + .6, z1 - .9], [mid, Y + top + .6, z0 + .9], TIN);
   for (const [z, q] of [[z0 - .3, z0 + .9], [z1 + .3, z1 - .9]] as const) { s.quad([x0 - .2, Y + top - .3, z], [x1 + .5, Y + top - .3, z], [mid, Y + top + .6, q], [mid, Y + top + .6, q], TIN); s.quad([x1 + .5, Y + top - .3, z], [x0 - .2, Y + top - .3, z], [mid, Y + top + .6, q], [mid, Y + top + .6, q], TIN); }
-  s.tube([[mid, Y + top + .5, 123.5], [mid, Y + 7.2, 123.5]], .24, IRON, 10); s.tube([[mid, Y + 7.1, 123.5], [mid, Y + 7.3, 123.5]], .34, IRON, 10, true);
+  const pipe = z0 + 2.5; s.tube([[mid, Y + top + .5, pipe], [mid, Y + 7.2, pipe]], .24, IRON, 10); s.tube([[mid, Y + 7.1, pipe], [mid, Y + 7.3, pipe]], .34, IRON, 10, true);
 }
 export function own(b: Block): void {
-  const s = b.walls; underfoot(s); range(s);
+  const s = b.walls; underfoot(s); range(s); works(b);
   for (const [i, [ax, az, bx, bz, up]] of HIGH.entries()) line(b.washing, s, [ax, Y + up, az], [bx, Y + up, bz], { seed: 40 + i, near: 1, ...(i % 3 === 0 ? { only: 'whites' as const } : {}), size: 1.5, sag: .05 });
   for (const z of TUBS.at) { const { x, wide: w, deep: d, high: h } = TUBS;
     s.box([x - w, Y - .1, z - d], [x + w, Y + h, z + d], STONE, { bevel: .04 }); s.box([x - w + .16, Y + h, z - d + .16], [x + w - .16, Y + h + .012, z + d - .16], WATER, { skip: 'y' }); s.box([x + w - .02, Y + h - .02, z - d], [x + w + .22, Y + h + .05, z + d], WOOD, { bevel: .015 }); }
   for (const p of POTS) pot(s, p);
   for (const [x, z] of TABLES) { s.box([x - LONG, Y + .7, z - .4], [x + LONG, Y + .76, z + .4], WOOD, { bevel: .012 }); for (const e of [-1, 1]) { s.box([x + e * (LONG - .3) - .05, Y - .02, z - .34], [x + e * (LONG - .3) + .05, Y + .7, z + .34], WOOD); s.box([x - LONG, Y + .42, z + e * .82 - .15], [x + LONG, Y + .47, z + e * .82 + .15], WOOD, { bevel: .01 }); for (const q of [-1, 1]) s.box([x + q * (LONG - .3) - .04, Y - .02, z + e * .82 - .12], [x + q * (LONG - .3) + .04, Y + .42, z + e * .82 + .12], WOOD); } }
   const [cx, cz] = CARDS.at; s.tube([[cx, Y + .68, cz], [cx, Y + .74, cz]], .52, WOOD, 16, true); s.tube([[cx, Y, cz], [cx, Y + .68, cz]], .06, IRON, 6); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 1.5, x = cx + Math.sin(a) * CARDS.sits, z = cz + Math.cos(a) * CARDS.sits; if (k < 3) s.tube([[x, Y, z], [x, Y + .4, z]], .17, IRON, 10, true); } s.lamp({ at: [cx, Y + 2.6, cz], colour: [1, .66, .36], power: 22, reach: 8, kind: 'lamp' });
-  // the wall of slag bricks, and in it the gate of iron bars, behind which it glows
+  // the wall of slag bricks round the gate, behind which it glows (the gate itself goes up for the shift: shift.ts)
   const { x, z, half, z0, z1, high: H } = GATE; for (const [a, e] of [[z0, z - half], [z + half, z1]] as const) { s.box([x - .25, Y - .1, a], [x + .25, Y + H, e], BRICK, { bevel: .03 }); s.box([x - .32, Y + H, a], [x + .32, Y + H + .14, e], STONE, { bevel: .03 }); }
   for (const e of [-1, 1]) s.box([x - .36, Y - .1, z + e * half - .3], [x + .36, Y + H + 1.2, z + e * half + .3], STONE, { bevel: .04 }); s.box([x - .2, Y + H + .75, z - half - .3], [x + .2, Y + H + 1.05, z + half + .3], IRON);
-  for (let k = 0; k <= 20; k++) { const q = z - half + .3 + (2 * half - .6) * k / 20; s.tube([[x, Y + .05, q], [x, Y + H + .7, q]], .02, IRON, 5); } for (const up of [.25, 1.4, 2.6]) s.box([x - .03, Y + up, z - half + .3], [x + .03, Y + up + .07, z + half - .3], IRON);
   // (a bowl of slag burns on each of its posts, and more of it cools behind the bars)
   for (const e of [-1, 1]) { const q = z + e * half, up = Y + H + 1.2; s.tube([[x, up, q], [x, up + .14, q]], .2, IRON, 8); s.tube([[x, up + .14, q], [x, up + .5, q]], .46, IRON, 12); s.tube([[x, up + .2, q], [x, up + .56, q]], .4, GLOW, 12, true); s.lamp({ at: [x - .5, up + .9, q], colour: FIRE, power: 34, reach: 12, kind: 'lamp' }); }
   for (let k = 0; k < 6; k++) { const q = z - half + .6 + k * (2 * half - 1.2) / 5; s.box([x + .3, Y - .05, q - .3], [x + .7, Y + .28 + (k % 3) * .12, q + .3], k % 2 ? GLOW : CINDER, { bevel: .08 }); }
@@ -58,5 +58,5 @@ export const solids = (): Solid[] => [
   box(CANTEEN.left[0] - CANTEEN.deep / 2 - .2, (CANTEEN.left[1] + CANTEEN.right[1]) / 2, CANTEEN.deep / 2, (CANTEEN.left[1] - CANTEEN.right[1]) / 2, CANTEEN.high), box((RANGE.x0 + RANGE.x1) / 2, (RANGE.z0 + RANGE.z1) / 2, (RANGE.x1 - RANGE.x0) / 2, (RANGE.z1 - RANGE.z0) / 2, RANGE.high),
   ...TUBS.at.map((z) => box(TUBS.x + .1, z, TUBS.wide + .1, TUBS.deep, TUBS.high)), ...POTS.map(([x, , z]) => box(x, z, .5, .5, .95)), box(CARDS.at[0], CARDS.at[1], .45, .45, .74),
   ...TABLES.map(([x, z]) => box(x, z, LONG, .4, .76)), ...TABLES.flatMap(([x, z]) => [-1, 1].map((e) => box(x, z + e * .82, LONG, .15, .47))),
-  box(GATE.x, (GATE.z0 + GATE.z - GATE.half) / 2, .3, (GATE.z - GATE.half - GATE.z0) / 2, GATE.high), box(GATE.x, (GATE.z1 + GATE.z + GATE.half) / 2, .3, (GATE.z1 - GATE.half - GATE.z) / 2, GATE.high), box(GATE.x, GATE.z, .08, GATE.half, GATE.high + .7),
+  box(GATE.x, (GATE.z0 + GATE.z - GATE.half) / 2, .3, (GATE.z - GATE.half - GATE.z0) / 2, GATE.high), box(GATE.x, (GATE.z1 + GATE.z + GATE.half) / 2, .3, (GATE.z1 - GATE.half - GATE.z) / 2, GATE.high), ...iron(),
 ];
