@@ -12,7 +12,7 @@ export const card: Card = {
   joins: [{ at: { x: (OPENING.x0 + OPENING.x1) / 2, y: PASSAGE.top, z: OPENING.z1 + .3 }, to: 'first-station' }],
   rooms: ROOMS, gone: GONE, unpainted: UNPAINTED, carved: [CARVED],
   spots: {
-    /** where he gets up after he was beaten */ rise: { at: { x: px, y: Y + .05, z: pz }, facing: (PASSAGE.deg + 180) * RAD }, stop: spot(-146.2, 23.6, 180), room: { at: { x: (ROOM.x0 + ROOM.x1) / 2, y: PASSAGE.top + .05, z: -41 }, facing: 45 * RAD },
+    /** where he gets up after he was beaten */ rise: { at: { x: px, y: Y + .05, z: pz }, facing: (PASSAGE.deg + 180) * RAD }, stop: spot(-146.2, 23.2, 180), room: { at: { x: (ROOM.x0 + ROOM.x1) / 2, y: PASSAGE.top + .05, z: -41 }, facing: 45 * RAD },
     noodles: spot(-90, 18.6, 180), 'noodles-keeper': spot(-90, 15.7, 0), trader: spot(112.5, 18.6, 180), 'trader-keeper': spot(112.5, 15.7, 0), board: spot(-121, 25.8, 0), middle: spot(33.75, 5.4, 180), camp: spot(56.25, 24.4, 180),
     'find 1': spot(135, 4.6, 180), 'find 2': spot(56.25, 28.6, 180), 'find 3': { at: { x: ROOM.x0 + .7, y: PASSAGE.top + .05, z: ROOM.z1 - .7 }, facing: -45 * RAD },
   },
