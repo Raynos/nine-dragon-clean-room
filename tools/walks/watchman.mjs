@@ -58,11 +58,11 @@ export default [
     if (!await asks(w)) return; const r = await duel(w, 12, { round: 1 }), { way } = await his(w); w.say('   twelve seconds', JSON.stringify(r)); if (r.down) { w.say('   he was beaten in them'); return; }
     await w.again('in the middle of the fight', [way.x, way.y, way.z]); const q = await comes(w); w.check('he stands there again, whole, and waits', q.there && !q.awake && q.hp === 100, JSON.stringify(q));
   }],
-  ['fight', 900, async (w) => {
+  ['fight', 1100, async (w) => {
     const was = await w.is(); let won = false, tries = 0;
     for (; tries < 4 && !won; tries++) {
-      if (!await asks(w)) return; const r = await duel(w, 200); won = r.won; w.say(`   try ${tries + 1}`, JSON.stringify(r));
-      if (!won) { await w.wait(6000); if (tries >= 2) w.check('from the third defeat on he reads what he missed', /Parry his stave|Jump over the low|shutter squeaks/.test(await w.words(6000))); }
+      if (!await asks(w)) return; const r = await duel(w, 260); won = r.won; w.say(`   try ${tries + 1}`, JSON.stringify(r));
+      if (!won) { /* (his time was over and the fight is not: he walks off, and Fok goes back) */ if (!r.down) { const { way } = await his(w); await w.put([way.x, way.y, way.z], way.f, 15_000); } await w.wait(6000); if (tries >= 2) w.check('from the third defeat on he reads what he missed', /Parry his stave|Jump over the low|shutter squeaks/.test(await w.words(6000))); }
     }
     if (!w.check('he beats him in four tries', won, `${tries}`)) return; const v = await w.until((q) => q.coins > was.coins, 8); w.check('he is paid', v.coins > was.coins && (v.xp > was.xp || v.level > was.level), `${was.coins} to ${v.coins} coins`); await w.wait(9000); w.say('   it says:', await w.words(1500));
   }],

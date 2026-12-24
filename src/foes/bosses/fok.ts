@@ -17,8 +17,8 @@ export const FOK = {
   keeps: 3.9, pace: 1.5, comes: 2.7, hurries: 4.4,
   /** a lamp is left alone when he is so far from it (m), for so long (s); so near to one that is out he takes it up again (m) */
   alone: 2.3, left: 0.5, takes: 1.3,
-  /** s he looks both ways, and s he bends over it; in round three s before a window */
-  looks: [0.9, 0.9, 0.45], bends: [3.2, 3, 3.2], /** s he stands in his own light when it met nobody, and when it did */ glares: 3, dazzles: 1.1,
+  /** s he looks both ways, and s he bends over it; in round three s before a window. (There the hero went five metres round a corner to be away from it: with 3.6 s in all he came back too late, and lit window after window for nothing) */
+  looks: [0.9, 0.9, 0.9], bends: [3.2, 3, 5], /** s he stands in his own light when it met nobody, and when it did */ glares: 3, dazzles: 1.1,
   /** s the hero sees nothing after it; and s the hot tin ticks */ blind: 1.5, ticks: 5, each: 0.45,
   /** what gets through: in the dark, after a blow of his, and at a lamp; the first heavy one there */
   dark: 0.22, spent: 0.6, tells: 1.45, heavy: 1.25,
