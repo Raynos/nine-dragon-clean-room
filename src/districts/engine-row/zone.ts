@@ -30,7 +30,7 @@ export const zone: Ground = {
     // the smith in the yard: the wheel lifts his hammer
     smith: { at: vec(BUYS), facing: Math.PI }, 'smith-keeper': { at: vec(SMITH), facing: 0 } },
   // The rail beside the gust hums with every blade, and one of its rivets is bad. Whoever taps along it has the wind to reckon with, or pulls the brake first
-  rounds: [{ id: 'engine-row.rail', name: 'The bad rivet', word: 'Tap along the rail', start: { x: -224.9, y: ROAD + .03, z: -108.6 }, facing: Math.PI / 2, from: { x: -223.42, y: ROAD + 1.1, z: -107 }, to: { x: -224.62, y: ROAD + 1.1, z: -98.2 }, heads: 12, finds: 3, medals: { bronze: 75, silver: 50, gold: 34 } }],
+  rounds: [{ id: 'engine-row.rail', name: 'The bad rivet', word: 'Tap along the rail', start: { x: -224.9, y: ROAD + .03, z: -108.6 }, facing: Math.PI / 2, from: { x: -223.27, y: ROAD + 1.1, z: -109.3 }, to: { x: -224.06, y: ROAD + 1.1, z: -101.75 }, heads: 12, finds: 3, medals: { bronze: 75, silver: 50, gold: 34 } }],
   // engine five's: the wheel runs down, and with it the gust and the lift
   levers: [{ id: 'five', at: { x: BRAKE.x, y: ROAD, z: BRAKE.z }, on: 'Pull the brake', off: 'Let the brake go', show: 'engine-row.brake' }],
   camps: [{ id: CAMP, name: 'Company gate', level: 19, respawn: 60, fewer: true, mark: at(0, 0), box: { min: { x: MID.x - 2.9, y: ROAD - 1, z: MID.z - 4.4 }, max: { x: MID.x + 2.7, y: ROAD + 2.5, z: MID.z + 3 } }, bands: [

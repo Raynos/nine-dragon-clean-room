@@ -9,6 +9,7 @@ import type { Solid } from '../../core/place';
 import type { V3 } from '../../look/parts/shape';
 import { MIDDLE as LAWN } from '../cloud-gardens/last';
 import { block, on, slope, type Deck } from '../mill-roofs/plan';
+import { RIM_GAP, STANDS as SKY } from '../sky-cable/gap';
 
 export { block, on, slope, type Deck };
 /** the middle of all rings; each terrace's back wall (m from there), the last one the open place's own edge; its floor; the first slice's beginning and the last one's end (degrees) */
@@ -80,7 +81,7 @@ export function rims(): (readonly [V3, V3])[] {
   const out: (readonly [V3, V3])[] = [], h = half(0, .15);
   for (const n of slices(0)) if (n !== NECK) out.push([on(deck(0, n), -h, .15), on(deck(0, n), h, .15)]);
   for (const k of RINGS) { const a = deck(k, 0), b = deck(k, MANY[k]! - 1), e = (z: number): number => half(k, z) - .14; out.push([on(a, -e(.15), .15), on(a, -e(DEEP), DEEP)], [on(b, e(DEEP), DEEP), on(b, e(.15), .15)]); }
-  for (let n = 0; n < SIDES; n++) { const d = side(n); if (n * 360 / SIDES < FROM - TO && n !== 0) continue; out.push([on(d, -d.hx, .15), on(d, d.hx, .15)]); }
+  for (let n = 0; n < SIDES; n++) { const d = side(n); if (n * 360 / SIDES < FROM - TO && n !== 0) continue; const w = SKY && n === RIM_GAP.side ? RIM_GAP.half : 0; if (w) out.push([on(d, -d.hx, .15), on(d, -w, .15)], [on(d, w, .15), on(d, d.hx, .15)]); else out.push([on(d, -d.hx, .15), on(d, d.hx, .15)]); }
   const { u0, u1, v1, short } = LINK; out.push([on(link, u0 + .15, short), on(link, u0 + .15, 6)], [on(link, u1 - .15, v1 - .15), on(link, u1 - .15, .2)], [on(link, -7.7, v1 - .15), on(link, u1 - .15, v1 - .15)]);
   return out;
 }
@@ -91,7 +92,7 @@ export const PILLARS: readonly (readonly [t: number, r: number, k: number])[] = 
 export const FOOT = 395;
 
 /** what stands there and can be walked round: kind of thing, frame, x, z, its half width, height and half depth */
-export const TABLES: readonly (readonly [x: number, z: number])[] = [[-6.2, -3.4], [-7.4, 1.4], [-3.4, 5.6], [2.2, 7.4], [-2.6, -7.2]];
+export const TABLES: readonly (readonly [x: number, z: number])[] = [[-6, -5.6], [-7.4, 1.4], [-3.4, 5.6], [2.2, 7.4], [-2.6, -7.2]];
 export const PINES: readonly { at: V3; high: number; lean: number }[] = [
   { at: on(link, -3.2, 5.9), high: 5.2, lean: 200 }, { at: on(link, 4.4, 7.4), high: 4.2, lean: 120 }, { at: on(deck(0, 9), 0, 1.1), high: 4.4, lean: 160 }, { at: on(deck(0, 13), .6, 1.2), high: 5, lean: 210 }, { at: on(deck(1, 10), 1, 1.1), high: 3.6, lean: 150 }, { at: on(deck(3, 5), .4, 1.2), high: 3.2, lean: 170 }, { at: [MID.x + 1.8, FLOOR[4], MID.z + 1], high: 6, lean: 190 },
 ];

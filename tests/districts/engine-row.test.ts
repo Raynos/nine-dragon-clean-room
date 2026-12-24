@@ -1,4 +1,5 @@
 // Engine Row: the plan holds, the way is free, the shadow always comes before the gust, and the gust never blows over the open edge.
+import { LIP_GAP } from '../../src/districts/sky-cable/gap';
 import { expect, test } from 'vitest';
 import { BEAT, FORCE, HEARD, SHADOW, WIND, Wheel, passed } from '../../src/districts/engine-row/beat';
 import { card } from '../../src/districts/engine-row/card';
@@ -9,7 +10,7 @@ import { PLAN } from '../../src/districts/engine-row/plan';
 import { shapes, solidsOf } from '../../src/districts/engine-row/shapes';
 import { BUYS, HARD, PIN, SMITH, lifted } from '../../src/districts/engine-row/forge';
 import { KEPT } from '../../src/districts/engine-row/keepers';
-import { BEFORE, DECK, ENGINES, GUST, HUB, LIP, RADIUS, ROAD, SHEDS, WAY, by } from '../../src/districts/engine-row/where';
+import { BEFORE, DECK, ENGINES, GUST, HUB, LIP, RADIUS, RAIL, ROAD, SHEDS, WAY, by } from '../../src/districts/engine-row/where';
 import { PINS, PRACTICE, zone } from '../../src/districts/engine-row/zone';
 import { faults } from '../../src/look/street/plan';
 import { QUIET } from '../../src/zone/grounds';
@@ -24,7 +25,7 @@ test('first the shadow, then a pause, then the gust; a braked wheel stops, and s
   const w = new Wheel('x'); let shadow = -9, last = 0, gusts = 0; for (let t = 0; t < BEAT * 6; t += 1 / 60) { w.tick(1 / 60); if (w.shadow !== null) shadow = t; const g = w.gust; if (g > 0 && !last && t > BEAT) { gusts++; expect(t - shadow).toBeGreaterThan(.3); expect(t - shadow).toBeLessThan(1); } expect(g).toBeLessThanOrEqual(FORCE); last = g; }
   expect(gusts).toBeGreaterThanOrEqual(4); w.braked = true; for (let t = 0; t < 6; t += 1 / 60) w.tick(1 / 60); expect(w.pace).toBe(0); expect(w.gust).toBe(0);
 });
-test('the gust blows along the rail, and the rail stands unbroken beside it', () => { const line = LIP[1]!; for (let z = GUST.from[1]; z <= GUST.to[1]; z += .5) { const i = line.findIndex((p) => p[1] >= z), a = line[i - 1]!, b = line[i]!, k = (z - GUST.from[1]) / (GUST.to[1] - GUST.from[1]), rail = a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]); expect(rail - (GUST.from[0] + (GUST.to[0] - GUST.from[0]) * k)).toBeGreaterThan(1.5); } });
+test('the gust blows along the rail, and the rail stands beside it, open only at the gate of the sky cable', () => { const line = RAIL; for (let z = GUST.from[1]; z <= GUST.to[1]; z += .5) { const i = line.findIndex((p) => p[1] >= z), a = line[i - 1]!, b = line[i]!, k = (z - GUST.from[1]) / (GUST.to[1] - GUST.from[1]), rail = a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]); expect(rail - (GUST.from[0] + (GUST.to[0] - GUST.from[0]) * k)).toBeGreaterThan(1.5); } });
 test('nobody on the deck is reached by a blade', () => { expect(DECK.y + 1.9 < HUB - RADIUS || DECK.v0 > BEFORE + .75).toBe(true); });
 test('it costs no more than it may', () => {
   const { look, lamps } = shapes({ phone: false }), n = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet].reduce((k, s) => k + (s?.triangles ?? 0), 0) + 5 * wheel().triangles; console.log('triangles', n, 'lamps', lamps.length); expect(n).toBeLessThan(550_000); expect(lamps.length).toBeLessThan(160);
@@ -39,7 +40,7 @@ test('the camp and the finds lie on free ground, off the gust, and the camp is w
   for (const h of zone.finds!.hidden ?? []) if ('on' in h && h.on!.at.y < ROAD + 1) expect(gap(h.on!.at.x, h.on!.at.z), h.id).toBeGreaterThan(.25);
 });
 test('every rivet of the round sits on the rail', () => {
-  const [r] = zone.rounds!, line = LIP[1]!; for (let i = 0; i < r!.heads; i++) { const k = i / (r!.heads - 1), x = r!.from.x + (r!.to.x - r!.from.x) * k, z = r!.from.z + (r!.to.z - r!.from.z) * k, n = line.findIndex((p) => p[1] >= z), a = line[n - 1]!, b = line[n]!; expect(Math.abs(a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) - x)).toBeLessThan(.12); }
+  const [r] = zone.rounds!, line = RAIL; for (let i = 0; i < r!.heads; i++) { const k = i / (r!.heads - 1), x = r!.from.x + (r!.to.x - r!.from.x) * k, z = r!.from.z + (r!.to.z - r!.from.z) * k, n = line.findIndex((p) => p[1] >= z), a = line[n - 1]!, b = line[n]!; expect(Math.abs(a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) - x)).toBeLessThan(.12); expect(Math.abs(z - LIP_GAP.z), 'none hangs in the opening for the sky cable').toBeGreaterThan(LIP_GAP.half + .1); }
   expect(gap(r!.start.x, r!.start.z)).toBeGreaterThan(.4);
 });
 test('the blade is heard once a beat, before its shadow, and the gust after it', () => {

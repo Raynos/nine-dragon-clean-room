@@ -417,3 +417,8 @@ whole run comes after it is open. This replaces "one clean whole run first".
   four round terraces one under another, open to the west, so that the evening sun stands in all of
   them. Its eight rooms are open niches one walks into, without a door or a key. The gate and the house
   of the old city under them stay; nobody uses the plain slab at 395 m between.
+- **The sky cable (24 December, W20):** the cable car from Engine Row to Cloud Gardens lands at the open
+  place of the Tea Terraces, not at the last lawn: only there is the line free for all of its 440 m. It
+  takes a minute and a half, slowest over the middle of the city, with no black picture. Whoever wants
+  to leaps out on the way; from its landing on Engine Row nobody can on foot, as along the whole row.
+  Its roof goes away while the lens is over it. The rivet round at the row's rail moved 2 m north for it.

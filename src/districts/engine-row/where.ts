@@ -1,4 +1,6 @@
 // Engine Row in the city's own metres: the highest shelf of the west cliff, flat rock 24 m deep under the wind engines. North is -z, the gorge is +x.
+import { LIP_GAP, STANDS as SKY } from '../sky-cable/gap';
+
 export type V3 = [number, number, number];
 export type V2 = readonly [x: number, z: number];
 
@@ -30,10 +32,16 @@ export const YARD = { x: -236.9, z: -219.6 } as const;
 export const CRATES = [{ x: -240.8, z: -212.75 }, { x: -240.8, z: -211.85 }] as const;
 /** the tea board before the wall at the end, and which way whoever sells there looks */
 export const TEA = { x: -235.6, z: -225, turn: 0 } as const;
+/** the lip before the sheds, up to where one steps into the sky cable (../sky-cable) and from there on */
+const NEAR: readonly V2[] = [[-223, -124.6], [-223.1, -114], [-223.3, -108], [-223.9, -103]], FAR: readonly V2[] = [[-224.7, -97.6], [-225.9, -92.2], [-226.6, -90.8]];
+/** the two sides of that opening: north -1, south 1 */
+export const gap = (k: number): V2 => [LIP_GAP.x + k * LIP_GAP.half * LIP_GAP.dx, LIP_GAP.z + k * LIP_GAP.half * LIP_GAP.dz];
+/** the whole of that lip, as if there were no opening in it */
+export const RAIL: readonly V2[] = [...NEAR, ...FAR];
 /** The open edge over the gorge, each list from north to south. The first two are the houses' and the sheds', with the gangway to the Last Stair between them; the others are the
  *  north's: round the end of the rock to the wind reader's hut, from there to the stair, and from the stair to the houses */
-export const LIP: readonly (readonly V2[])[] = [[[-223.4, -163.4], [-223.3, -150], [-223.1, -138], [-223, -126.4]], [[-223, -124.6], [-223.1, -114], [-223.3, -108], [-223.9, -103], [-224.7, -97.6], [-225.9, -92.2], [-226.6, -90.8]],
-  [[-234.5, -226.5], [-232.4, -221], [-230.3, -216.4]], [[-229.3, -213.6], [-228, -210], [-226.3, -204.6], [-225.9, -200.5], [-225.4, -193], [-225.25, -187.3]], [[-225.25, -183.5], [-225, -179], [-224.7, -172], [-224.4, -165.5], [-223.4, -163.4]]];
+export const LIP: readonly (readonly V2[])[] = [[[-223.4, -163.4], [-223.3, -150], [-223.1, -138], [-223, -126.4]], SKY ? [...NEAR, gap(-1)] : RAIL,
+  [[-234.5, -226.5], [-232.4, -221], [-230.3, -216.4]], [[-229.3, -213.6], [-228, -210], [-226.3, -204.6], [-225.9, -200.5], [-225.4, -193], [-225.25, -187.3]], [[-225.25, -183.5], [-225, -179], [-224.7, -172], [-224.4, -165.5], [-223.4, -163.4]], ...(SKY ? [[gap(1), ...FAR]] : [])];
 /** the parapet round the yard of engine five and behind the shed, what ends the row in the south, and the same in the north */
 export const BACK: readonly (readonly V2[])[] = [[[-239, -121.2], [-241.5, -119.6], [-241.5, -108.2]], [[-241.5, -104.6], [-241.5, -88.1], [-229.6, -88.1], [-226.6, -90.8]], [[-234.5, -226.5], [-241.5, -226.5], [-241.5, -204], [-241.5, -182], [-241.5, -160.6], [-239.9, -159.6]]];
 /** the bolted gate to the deck behind the sixth engine, between them */
