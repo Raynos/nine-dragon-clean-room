@@ -1,5 +1,6 @@
 // The eastern end of Goodnight Bridge as the street kit takes it, and its solids: seven homes, the feet of the house over the street, railings with the unseen edges over them,
 // and on the rock the boards and nets of the court, the stile, and the walls that shut the lanes nobody has dressed.
+import { STANDS as KITES } from '../kite-fall/where';
 import type { Solid } from '../../core/place';
 import type { Front, StreetPlan, WayPoint } from '../../look/street/plan';
 import type { Wall } from '../station-road/walls';
@@ -29,7 +30,7 @@ export const NETS: readonly (readonly [Flat, Flat])[] = [[COURT.nw, COURT.ne], [
 export const SILLS: readonly { at: Flat; turn: number; long: number }[] = [{ at: [east(11.72)[0] + .26, east(11.72)[1] + .15], turn: 60, long: 1.8 }, { at: [west(17.1)[0] - .26, west(17.1)[1] - .15], turn: 60, long: 2.2 }];
 /** Brick walls across the lanes between the towers, and the long one behind the last lane, with an iron gate in it where the road goes on */
 export const WALLS: readonly Wall[] = [
-  { from: [190.75, -81.8], to: [191.3, -80.7] }, { from: [193.85, -73.9], to: [191.8, -75.1] }, { from: [183.3, -71.9], to: [179.3, -72.4] }, { from: [177.6, -71.6], to: [170, -71.2] }, { from: [161.2, -86.45], to: [162.6, -85.6] },
+  { from: [190.75, -81.8], to: [191.3, -80.7] }, { from: [193.85, -73.9], to: [191.8, -75.1] }, /* (open in its middle, 2.6 m, once the kite yard behind it is) */ ...(KITES ? [{ from: [183.3, -71.9], to: [182.6, -71.99] }, { from: [180, -72.31], to: [179.3, -72.4] }] as const : [{ from: [183.3, -71.9], to: [179.3, -72.4] }] as const), { from: [177.6, -71.6], to: [170, -71.2] }, { from: [161.2, -86.45], to: [162.6, -85.6] },
   { from: [150.1, -92.2], to: [131.6, -91.2], gates: 13.5 }, { from: [131.6, -91.1], to: [131.6, -96.4] },
 ];
 
