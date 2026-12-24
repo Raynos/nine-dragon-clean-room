@@ -19,7 +19,7 @@ export default [
     if (!(await go(w, 'back along the bank', [...WAY].reverse(), 64))) return; await go(w, 'and up to the bridge', [[-41.6, -72.6], [-41.15, -73.2], [-41.15, -80.6], [-50, -82]], 67.8);
   }],
   // the river's side of the three houses, and the corner over the gorge
-  ['water', 100, async (w) => { await w.put([-55, Y, -21], w.WEST, 1500); await go(w, 'round the houses on the river\'s side to the fall', [[-60.8, -20], [-65.6, -14], [-69, -4, .5], [-69, 4], [-69.4, 8.4], [-65, 14.6]], 64); await go(w, 'and along the rail to the way', [[-63.6, 26], [-63.6, 38], [-56, 41]], 64); }],
+  ['water', 100, async (w) => { await w.put([-55.8, Y, -28.4], w.WEST, 1500); await go(w, 'round the houses on the river\'s side to the fall', /* over the night fishers' planks */ [[-59, -27.1], [-61.2, -24.4], [-63.7, -19.1], [-66.6, -13.4], [-68, -7.7, .5], [-69.6, 0, .5], [-70.2, 5.2], [-69.4, 8.4], [-65, 14.6]], 64); await go(w, 'and along the rail to the way', [[-63.6, 26], [-63.6, 38], [-56, 41]], 64); }],
   // off the kerb into the river: he gets out again, left alone or by keys. And over the fall: 50 m down, and he is set back unharmed or finds a way
   ['river', 150, async (w) => {
     const here = () => w.p.evaluate(() => { const { hero } = window.one.game; return { st: hero.st, x: hero.pos.x, y: hero.pos.y, z: hero.pos.z, hp: Math.round(window.one.game.fight.fighter.hp) }; }), said = (v) => `${v.st} ${v.x.toFixed(1)}, ${v.y.toFixed(1)}, ${v.z.toFixed(1)}, hp ${v.hp}`;
@@ -31,8 +31,9 @@ export default [
     await w.put([-77.5, 62.9, 3], w.SOUTH, 400); await w.p.keyboard.down('KeyW'); let low = Infinity; for (let i = 0; i < 24; i++) { await w.wait(250); low = Math.min(low, (await here()).y); } await w.p.keyboard.up('KeyW'); await w.wait(9000); const v = await here(); w.check('swept over the fall he lives, and stands on ground he can walk', v.hp > 0 && v.st === 'move', `lowest ${low.toFixed(1)}; ${said(v)}`);
   }],
   ['leaps', 170, async (w) => {
-    const S = w.SOUTH, N = w.NORTH, E = w.EAST, W = w.WEST;
-    for (const [what, x, z, turn, low] of [['the rail at the fall', -69.4, 9, S, 63], ['the corner over the gorge', -66.8, 10, S, 63], ['the rail over the gorge', -64.6, 24, W, 63], ['the same between two posts', -64.6, 18.6, W, 63], ['the same by its end', -64.4, 40, W, 63], ['the rail on the deck', -59.6, 48, W, 63], ['the deck farther on', -57, 66, W, 63], ['the boards behind the workshops', -50.6, 90, W, 63],
+    // (nothing unseen holds him in the free city: over the gorge he falls, the umbrella opens, and he lives. Its ground lies at 10)
+    const DEEP = 8, S = w.SOUTH, N = w.NORTH, E = w.EAST, W = w.WEST;
+    for (const [what, x, z, turn, low] of [['the rail at the fall', -69.4, 9, S, DEEP], ['the corner over the gorge', -66.8, 10, S, DEEP], ['the rail over the gorge', -64.6, 24, W, DEEP], ['the same between two posts', -64.6, 18.6, W, DEEP], ['the same by its end', -64.4, 40, W, DEEP], ['the rail on the deck', -59.6, 48, W, 63], ['the deck farther on', -57, 66, W, 63], ['the boards behind the workshops', -50.6, 90, W, 63],
       ['the first fence', -43.4, -61.4, E, 63], ['the fence by the baskets', -48.6, -47, E, 63], ['the fence at the drum', -46.4, -23, E, 63], ['the long fence', -45, 92, E, 63], ['the last fence', -43.4, 108.6, S, 63], ['the wall\'s fence', -50.6, 70, E, 63], ['the northern gap', -43, -70, E, 63]]) if (w.left() > 9) await w.leaps(what, [x, Y, z], turn, low);
   }],
 ];
