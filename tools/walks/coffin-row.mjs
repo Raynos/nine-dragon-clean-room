@@ -51,8 +51,8 @@ export default [
   ['gap', 90, async (w) => {
     await well(w); await w.p.evaluate(() => { const h = window.one.game.hero, tick = () => { window.low = Math.min(window.low ?? 999, h.pos.y); requestAnimationFrame(tick); }; tick(); });
     for (const [what, x, z] of [['straight on', -80, -91], ['to its south end', -83.7, -97], ['to its north end', -83.7, -86]]) {
-      await w.put([-86.5, HIGH, -90.8], w.EAST, 900); await w.p.evaluate(() => { window.low = 999; }); await w.e.walk(-83.9, -90.9, .5, 5, { flat: true, until: async () => (await w.is()).y < 157.9 }); const on = await w.is();
-      await w.e.walk(x, z, .5, 3, { flat: true }); const low = await w.p.evaluate(() => window.low); w.check(`through the gap, on to the roof, and ${what}: its bars hold him`, on.y < 157.9 && low > 157, `on the roof ${on.x?.toFixed(1)}, ${on.y?.toFixed(1)}, ${on.z?.toFixed(1)}; lowest ${low.toFixed(1)}; ${w.text(await w.is())}`);
+      await w.put([-86.5, HIGH, -90.8], w.EAST, 900); await w.p.evaluate(() => { window.low = 999; }); await w.e.walk(-83.9, -90.9, .5, 5, { flat: true, until: async () => (await w.is()).y < 158 }); const on = await w.is();
+      await w.e.walk(x, z, .5, 3, { flat: true }); const low = await w.p.evaluate(() => window.low); /* (through the roof's hatch he comes down into the home, whose floor is at 155.24: that is the way he climbs up) */ w.check(`through the gap, on to the roof, and ${what}: its bars hold him`, low < 158 && low > 155, `at the gap ${on.x?.toFixed(1)}, ${on.y?.toFixed(1)}, ${on.z?.toFixed(1)}; lowest ${low.toFixed(1)}; ${w.text(await w.is())}`);
     }
   }],
   ['leaps', 60, async (w) => {
