@@ -5,13 +5,14 @@ import type { Extra, Game } from '../../../pages/one/types';
 import type { BoxCol, Physics } from '../../core/physics';
 import { Ride, drawn } from '../../core/rides';
 import { hash2 } from '../../core/rng';
-import { Shape, type Paint, type V3 } from '../../look/parts/shape';
+import { Shape, type Lamp, type Paint, type V3 } from '../../look/parts/shape';
 import { paper } from './flats';
 import { DECK, FERRY, WATER } from './where';
 
 const { west, east, z: LANE, long, wide } = FERRY, half = long / 2, w = wide / 2, OLD: Paint = { scan: 'wood-dark', tint: [1, .74, .5], grime: .6, wet: .4 }, TAR: Paint = { scan: 'wood-dark', tint: [.34, .28, .24], grime: .7, wet: .8 }, BLUE: Paint = { scan: 'wood-dark', tint: [.42, 1.05, .95], grime: .6, wet: .55 }, ROPE: Paint = { scan: 'plain', tint: [.34, .26, .16], grime: .4 };
 /** m/s with somebody on it, and empty */ const PACE = 1.5, EMPTY = 3;
 /** the rope it is hauled along, on its far side */ const LINE = { z: LANE - w - .06, up: 1.02, from: -33.1, to: -9.5 } as const;
+/** the lantern on it, from its middle */ const LANTERN: V3 = [-half + .42, 1.98, -w + .1];
 /** m from where it lies that he is seen waiting */ const WAITS = 4.5;
 
 /** the raft, about its own middle: length along x */
@@ -25,7 +26,7 @@ export function raft(): Shape {
   const post = (x: number, z: number, high = .98): void => { s.tube([[x, -.1, z], [x, high, z]], .035, OLD, 7, true); }; for (const x of [-half + .12, 0, half - .12]) post(x, -w + .08); for (const e of [-1, 1]) { post(e * (half - .12), w - .5); s.tube([[e * (half - .12), .95, -w + .08], [e * (half - .12), .95, w - .5]], .028, OLD, 6); }
   for (const y of [.5, .95]) s.tube([[-half + .12, y, -w + .08], [half - .12, y, -w + .08]], .028, OLD, 6);
   for (const x of [-1.6, 1.6]) s.tube(Array.from({ length: 11 }, (_, i): V3 => { const a = i / 10 * 6.2832; return [x, LINE.up + Math.cos(a) * .07, -w - .06 + Math.sin(a) * .07]; }), .012, { scan: 'metal-flaking', tint: [.42, .4, .38] }, 5);
-  s.tube([[-half + .14, 0, -w + .1], [-half + .14, 2.1, -w + .1], [-half + .4, 2.2, -w + .1]], .028, OLD, 6); s.at([-half + .42, 1.98, -w + .1], 0, () => { paper(s, .15, [1, .42, .1]); }); s.box([.5, 0, -w + .16], [1.7, .42, -w + .5], OLD, { bevel: .02 }); s.lamps.length = 0; return s;
+  s.tube([[-half + .14, 0, -w + .1], [-half + .14, 2.1, -w + .1], [-half + .4, 2.2, -w + .1]], .028, OLD, 6); s.at(LANTERN, 0, () => { paper(s, .15, [1, .42, .1]); }); s.box([.5, 0, -w + .16], [1.7, .42, -w + .5], OLD, { bevel: .02 }); s.lamps.length = 0; return s;
 }
 /** the rope and its two posts, for the worker */
 export function line(s: Shape): void {
@@ -39,10 +40,11 @@ export const make = (phys: Physics, start = 0, rides: () => boolean = () => true
 }, start);
 /** calls it to the landing he waits at; false: he waits at none, or it is there */
 export function calls(ride: Ride, p: { x: number; y: number; z: number }): boolean { if (ride.aboard !== null) return false; const i = [west, east].findIndex((x) => Math.abs(p.x - x) < WAITS && p.z > LANE + w - .3 && p.z < LANE + w + 3.4 && Math.abs(p.y - DECK) < 1.2); return i >= 0 && ride.at !== i && ride.send(ride.spec.stops[i]!.id); }
-export function ferry(): { movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; begin(game: Game): Extra } {
+export function ferry(): { /** the lantern on its bow post, where it is now */ lantern: Lamp; movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; begin(game: Game): Extra } {
+  const hangs: [number, number, number] = [west + LANTERN[0], DECK + LANTERN[1], LANE + LANTERN[2]], lantern: Lamp = { at: hangs, colour: [1, .5, .18], power: 16, reach: 8, kind: 'lamp' };
   let ride: Ride | null = null; const at = (): { x: number; y: number; z: number } => (ride ? drawn(ride.cars[0]!, 1) : { x: west, y: DECK, z: LANE });
   return {
-    movers: [{ shape: raft(), at: (_, m) => { const { x, y, z } = at(); m.makeTranslation(x, y, z); } }],
+    lantern, movers: [{ shape: raft(), at: (_, m) => { const { x, y, z } = at(); m.makeTranslation(x, y, z); hangs[0] = x + LANTERN[0]; hangs[1] = y + LANTERN[1]; hangs[2] = z + LANTERN[2]; } }],
     begin(game) {
       const { phys } = game.fight, own: Ride = make(phys, game.hero.pos.x > (west + east) / 2 ? 1 : 0, (): boolean => own.aboard !== null); ride = own; game.rides.rides.push(own); let went = false;
       return {

@@ -7,13 +7,14 @@ import { swell } from '../../look/water';
 import { BASIN, CANAL, WATER } from './where';
 
 type N = any; // eslint-disable-line @typescript-eslint/no-explicit-any
-export interface Lying { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number }
+export interface Lying { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number; /** it goes about on a boat: its `at` is read anew in every picture */ swims?: true }
 /** m between two points of the sheet: at each it is known how much light falls into the water there */ const CELL = .6;
 /** the canal and the basin, one sheet of two pieces, with the lamps' light in it */
 function sheet(lamps: readonly Lying[]): THREE.BufferGeometry {
+  const still = lamps.filter((l) => !l.swims);
   const at: number[] = [], lit: number[] = [], index: number[] = [];
   for (const { x0, x1, z0, z1 } of [CANAL, BASIN]) { const n = Math.ceil((x1 - x0) / CELL), m = Math.ceil((z1 - z0) / CELL), first = at.length / 3;
-    for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, z = z0 + (z1 - z0) * j / m; let sum = 0; for (const { at: [a, b, c], power } of lamps) { const d = (a - x) ** 2 + (b - WATER) ** 2 + (c - z) ** 2; if (d < 60) sum += power / (d + .8); } at.push(x, WATER, z); lit.push(sum); }
+    for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, z = z0 + (z1 - z0) * j / m; let sum = 0; for (const { at: [a, b, c], power } of still) { const d = (a - x) ** 2 + (b - WATER) ** 2 + (c - z) ** 2; if (d < 60) sum += power / (d + .8); } at.push(x, WATER, z); lit.push(sum); }
     for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = first + j * (n + 1) + i, b = a + n + 1; index.push(a, b, a + 1, a + 1, b, b + 1); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(at.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('lit', new THREE.Float32BufferAttribute(lit, 1)); g.setIndex(index); return g;
@@ -42,6 +43,7 @@ export function water(lamps: readonly Lying[], phone: boolean): THREE.Mesh {
   // the nearest lamps before the lens, picked anew when it has gone a metre or turned a little
   const all = lamps.map((l) => ({ l, off: 0 })), was = new THREE.Vector3(0, 1e6, 0), eye = new THREE.Vector3(), looks = new THREE.Vector3(), looked = new THREE.Vector3();
   mesh.onBeforeRender = (_r, _s, camera) => {
+    for (const [i, { l }] of all.entries()) if (l.swims) places[i]?.set(l.at[0], l.at[1] - WATER, l.at[2], Math.sqrt(l.power / 10));
     eye.setFromMatrixPosition(camera.matrixWorld); looks.setFromMatrixColumn(camera.matrixWorld, 2); if (eye.distanceToSquared(was) < 1 && looks.dot(looked) > .985) return; was.copy(eye); looked.copy(looks);
     for (const q of all) { const x = q.l.at[0] - eye.x, z = q.l.at[2] - eye.z; q.off = x * x + z * z + (x * looks.x + z * looks.z > 2 ? 1e4 : 0); } all.sort((q, r) => q.off - r.off);
     for (const [i, q] of places.entries()) { const l = all[i]?.l; if (l) { q.set(l.at[0], l.at[1] - WATER, l.at[2], Math.sqrt(l.power / 10)); tints[i]!.set(l.colour[0], l.colour[1], l.colour[2], 0); } }
