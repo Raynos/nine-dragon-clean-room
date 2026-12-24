@@ -87,7 +87,7 @@ export const climbOf = once((game: Game) => new Climb(game));
 /** On a floor: the pipes he goes up by, 1.6 m over their foot, or the iron over him that his hook takes. (To the floor above, the arrow took the street round the whole cliff, 80 m on foot) */
 const PIPES = { carried: { x: 0, y: 1.6, z: .3, high: 6 }, burnt: { x: 2, y: 31.2, z: -2.9, high: 26 }, fair: { x: 0, y: 32.6, z: -5.7, high: 33 }, alone: { x: 0, y: 42.2, z: -8.7, high: 42 } } as const;
 /** where to: hanging on the wall, the next floor over him, and the roof last */
-const next = (id: keyof typeof FROM, hero: { readonly pos: Vec; readonly grounded: boolean }, up: Vec): Vec => { const { high, ...at } = PIPES[id]; return hero.grounded && hero.pos.y < high ? at : up; };
+const next = (id: keyof typeof FROM, hero: { readonly pos: Vec; readonly grounded: boolean }, up: Vec): Vec => { const { high, ...at } = PIPES[id]; return hero.grounded && hero.pos.y < high ? at : id === 'alone' ? /* (the top lies on the road: there it counted the street) */ { ...at, y: 45.4 } : up; };
 
 /** a piece of the wall on her back, or the last one without her */
 export const climbs = (id: keyof typeof FROM): Beat => ({ game, fresh }) => {
@@ -103,7 +103,7 @@ export const climbs = (id: keyof typeof FROM): Beat => ({ game, fresh }) => {
     tick(dt) {
       const { pair } = climb; pair.tick(game.hand, game.cam); if (pair.yun) climb.parted = true; if (pair.ended === 'failed') return 'lost';
       // (down from the ledges he may live, on some roof beside the wall or by his hands at its edge, with the arrow round the whole ledge: that is lost as well)
-      off = id !== 'alone' && id !== 'carried' && hero.st !== 'climb' && !pair.yun && hero.pos.y < UP.carried - 5 ? off + dt : 0; if (off > 1.6) return 'lost';
+      off = id !== 'carried' && hero.st !== 'climb' && hero.pos.y < (id === 'alone' ? game.marks.ledge.at.y : UP.carried) - 5 ? off + dt : 0; if (off > 1.6) return 'lost';
       lit = pair.torches.lit && !pair.yun ? 1.2 : lit - dt; climb.stands(); hangs = !pair.yun && hero.st === 'climb' && hero.hold?.id === 'b' && hero.pos.y > hero.hold.y1 - 2.2 ? hangs + dt : 0;
       below = id === 'burnt' && !pair.yun && hero.grounded && hero.pos.y > UP.carried ? below + dt : 0; climb.words.tick(dt, id);
       if (id === 'fair') { if (pair.yun) { if (!far) climb.down(); far = climb.parted = true; } return far ? 'done' : 'on'; }
