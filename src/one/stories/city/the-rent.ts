@@ -133,7 +133,7 @@ function tea(t: Tools): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'yun', before: act, places: { 'east-station': ROADSIDE.at },
+  quest: ID, giver: 'yun', before: act, places: { 'east-station': ROADSIDE.at },
   roles: ROLES,
   stands: { 'm2/rent': { at: BY_HER, facing: faces(BY_HER, HER) }, 'm2/footbridge': { at: BY_FEI, facing: faces(BY_FEI, FEI_AT) }, 'm2/late-fee': { at: { x: SEAT.x - 1.6, y: SEAT.y, z: SEAT.z }, facing: PI / 2 } }, ways: { tea: TO_TEA, footbridge: TO_FEI, train: TO_FEI },
   acts: { climb: act, tea, footbridge: bridge, train: ride, king: ride, bag: ride },

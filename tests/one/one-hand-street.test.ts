@@ -24,15 +24,15 @@ function fresh() {
   const o = { visit, ground: { name: 'the city' }, game: { hero: { pos: { x: 0, y: 250, z: 100 } } }, marks() {}, mmo: { log: (_: string, q: { name: string }[]) => { logs.push(q); } } };
   return { quests, next: () => { onward.begin(o as unknown as Zone)!.end?.(); return logs.at(-2)?.[0]?.name ?? null; } };
 }
-it('played from its first beat to its last it is over, and Red Door is the next goal', () => {
+it('played from its first beat to its last it is over, and The Rent is the next goal', () => {
   // (the roof's step ticked itself off by a place that was gone: he won everything, stood at the first step, and was offered it all again)
   const c = fresh(), done: string[] = [], all = parts({ o: { game: {} } } as unknown as Tools, { line: { game: {}, car: {} }, hall: {} } as unknown as Here); expect(c.quests.step('m1')!.id).toBe('roof'); expect(c.next()).toBeNull();
   const b = new Beats(all.map((p) => ({ ...p, start: () => ({ tick: () => 'done', stop() {} }) as unknown as Playing })), { done: (s) => { expect(c.quests.did('m1', s), s).toBe(true); done.push(s); } });
   let is = 'on'; for (let i = 0; i < 99 && is === 'on'; i++) is = b.playing.tick(1 / 60);
-  expect(is).toBe('done'); expect(done).toEqual(book().get('m1')!.steps.map((s) => s.id)); expect(c.quests.done('m1')).toBe(true); expect(c.next()).toBe('Red Door');
+  expect(is).toBe('done'); expect(done).toEqual(book().get('m1')!.steps.map((s) => s.id)); expect(c.quests.done('m1')).toBe(true); expect(c.quests.open(book().get('m2')!)).toBe(true); expect(c.next()).toBeNull();
 });
 it('no mission inside the city has a step that cannot be told that it is done', () => {
-  for (const id of INSIDE) { const { quests } = fresh(), of = book().get(id)!; quests.save.past[id] = []; quests.save.on[id] = of.steps[0]!.id; for (const s of of.steps) if (s.goal.do !== 'choose') expect(quests.did(id, s.id), `${id}, ${s.id}`).toBe(true); }
+  for (const id of INSIDE) { const { quests } = fresh(), of = book().get(id)!; /* (The Rent's beats tell where they led him, with `came`; and who has ridden is seen by the ride's own goal, made true: src/zone/stories/run.ts) */ const tells = (step: string): boolean => (id === 'm2' ? quests.came(id, step) : quests.did(id, step)); quests.save.past[id] = []; for (const s of of.steps) { quests.save.on[id] = s.id; if (!['choose', 'ride'].includes(s.goal.do)) expect(tells(s.id), `${id}, ${s.id}`).toBe(true); } }
 });
 it('counts as over for whoever played it through while it could not be, and for nobody else', () => {
   const heard = (scene: string) => scene === 'm1/ho', { quests } = fresh();

@@ -108,7 +108,7 @@ function act(t: Tools): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'yun', roles: {}, before: act, places: { 'the-red-door': RED_DOOR.at, 'the-last-flight': L.LANDING.at }, /* (their ground is on his way along the terrace) */ rests: ['red-door.tower', 'red-door.patrol'],
+  quest: ID, giver: 'yun', roles: {}, before: act, places: { 'the-red-door': RED_DOOR.at, 'the-last-flight': L.LANDING.at }, /* (their ground is on his way along the terrace) */ rests: ['red-door.tower', 'red-door.patrol'],
   acts: { climb: act, 'one-step': act, stair: act, slit: act, back: act, door: act, knock: act },
   begin(t) {
     const lamp = { on: false, from: 0, now: 0 }, door = new AtDoor(t.o.game, RED_DOOR, MARKS), { at, room, draw: draws } = below(t, lamp);

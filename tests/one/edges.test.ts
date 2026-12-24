@@ -11,7 +11,7 @@ vi.mock('../../src/one/m2/prints', () => ({ signs: async () => [] }));
 vi.mock('../../src/one/m2/heads', () => ({ head: async () => {} }));
 vi.mock('../../src/faces/worn', () => ({ Worn: { on: async () => null } }));
 
-const ALL: Record<string, () => Promise<{ mission: Mission }>> = { m2: () => import('../../src/one/m2-play'), m3: () => import('../../src/one/m3'), m5: () => import('../../src/one/m5-play'), m6: () => import('../../src/one/m6') };
+const ALL: Record<string, () => Promise<{ mission: Mission }>> = { m5: () => import('../../src/one/m5-play'), m6: () => import('../../src/one/m6') };
 /** marks inside a shop's body, where somebody else stands behind the counter and he never can */
 const OTHERS = new Set(['cook']);
 const FREE = { hands: 'all', tick: () => 'on', stop() {} } as unknown as Playing, HELD = ['hang', 'climb', 'mantle', 'swim'], SECS = 7, TICK = 1 / 60;

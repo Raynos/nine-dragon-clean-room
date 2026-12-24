@@ -1,11 +1,11 @@
-// The beats of the second mission, The Rent, in the order they are played (missions/m01-m05.md, M2). What each of them is, m2-play.ts brings.
+// The beats The Rent has, in their order, for the test of its sounds. It is played in the city (src/one/stories/city/the-rent.ts).
 import envelope from '../../story/talks/m2/envelope.json';
 import footbridge from '../../story/talks/m2/footbridge.json';
 import lateFee from '../../story/talks/m2/late-fee.json';
 import oneMinute from '../../story/talks/m2/one-minute.json';
 import rent from '../../story/talks/m2/rent.json';
 import sixForty from '../../story/talks/m2/six-forty.json';
-import type { Beat } from './run';
+import type { Beat } from '../../src/one/run';
 
 export const M2 = [
   /** black, and Yun's voice */
@@ -33,4 +33,3 @@ export const M2 = [
   { id: 'home', place: 'market', goal: true },
   { id: 'late-fee', place: 'market', step: 'carried-home', after: lateFee.skip },
 ] as const satisfies readonly Beat[];
-export type M2Beat = (typeof M2)[number]['id'];

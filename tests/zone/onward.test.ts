@@ -13,8 +13,8 @@ function city(done: readonly string[]) {
 }
 it('says nothing to a new player, whose first goal is the first mission', () => { expect(city([]).now()).toEqual([]); });
 it('leads him on once that is over, rests while he is there, and goes when the next part begins', () => {
-  const c = city(['m1']), [goal] = c.now(), there = CARDS.find((x) => x.id === ALL[0]!.to)!.spots![ALL[0]!.spot]!.at; expect(goal).toMatchObject({ at: there }); expect(goal!.lines[0]!.text).toBeTruthy();
-  Object.assign(c.pos, there); expect(c.now()).toEqual([]); Object.assign(c.pos, { x: 0, y: 250, z: 100 }); expect(c.now()).toHaveLength(1); c.visit.quests.save.on.m3 = 'climb'; expect(c.now()).toEqual([]);
+  const c = city(INSIDE), [goal] = c.now(), there = CARDS.find((x) => x.id === ALL[0]!.to)!.spots![ALL[0]!.spot]!.at; expect(goal).toMatchObject({ at: there }); expect(goal!.lines[0]!.text).toBeTruthy();
+  Object.assign(c.pos, there); expect(c.now()).toEqual([]); Object.assign(c.pos, { x: 0, y: 250, z: 100 }); expect(c.now()).toHaveLength(1); c.visit.quests.save.on[ALL[0]!.before] = 'first'; expect(c.now()).toEqual([]);
 });
 it('knows only quests, open districts and spots that there are, and follows the last mission that is in the city', () => {
   const ids = story().quests.map((q) => q.id); for (const g of ALL) { expect(ids).toContain(g.after); expect(ids).toContain(g.before); const card = CARDS.find((c) => c.id === g.to)!; expect(card.open).toBe(true); expect(card.spots?.[g.spot]).toBeTruthy(); }

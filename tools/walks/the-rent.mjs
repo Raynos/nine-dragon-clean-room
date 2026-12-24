@@ -1,9 +1,8 @@
 // Mission 2, The Rent, in the city by real keys, from the stair of the Night Market to the envelope in car nine, and then the last talk; the page is closed and opened again before the King. Each part goes on where the one before it ended, so the whole of it is one walk; where one does not hold, the next begins from a save of its own.
-// tests/one/m2-keys.ts plays. The mission is still shut to players: `stories=all`. No picture is drawn.
-const HANDS = 'tests/one/m2-keys.ts', PAGE = '?city=city&stories=all';
+// tests/one/m2-keys.ts plays. No picture is drawn.
+const HANDS = 'tests/one/m2-keys.ts', PAGE = '?city=city';
 export const save = 'night-market', url = PAGE, brings = [HANDS];
 const story = (w) => w.p.evaluate(() => { const o = window.one, q = o?.visit?.quests; return { beat: o?.visit?.file.mine.live.get('beat')?.at.m2 ?? null, step: q?.step('m2')?.id ?? null, done: !!q?.done('m2'), talking: !!o?.words?.talking, /* (in the free city something is always `playing`: what counts is whether he has his hands) */ plays: o?.playing?.hands === 'none', black: o?.playing?.black ?? null }; });
-/** (until it opens, a mission that isn't in the city yet is refused there) */ const lets = (w) => w.p.evaluate(() => { window.one.visit.quests.elsewhere = () => false; });
 const plays = (from, to, secs) => [`${from} to ${to}`, secs + 40, async (w) => {
   await w.p.evaluate(async (at) => { window.him = (await import(at)).plays(); }, w.brings[HANDS]); let was = '', t = {}, men = '', n = 0, off = 0, lost = ''; const end = Date.now() + secs * 1000, there = () => (to === 'end' ? t.over : t.beat === to);
   const IS = () => { const g = window.one.game, f = (v) => v.toFixed(1), h = g.hero.pos, near = g.fight.foes.filter((x) => x.awake && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < 14); return `he ${f(h.x)} ${f(h.y)} ${f(h.z)} ${g.hero.st} ${g.hero.hold?.id ?? ''}, ${window.one.playing?.offer?.text ?? ''} ${window.one.playing?.prompt?.text ?? ''}; ${near.map((x) => `${x.id}${x.alive ? '' : ' dead'} ${Math.round(x.hp)}`).join(', ')}`; };
@@ -41,7 +40,7 @@ const begins = async (w, name) => {
     }
     for (const k of Object.keys(localStorage)) if (/\.stood$/.test(k)) localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), place: 'city', at })); return n;
   }, { step, beat, at: { x, y, z }, past: STEPS.slice(0, STEPS.indexOf(step)) });
-  if (!w.check('its save is written', kept > 1, `${kept} parts`) || !(await w.open(PAGE))) return false; await lets(w); const s = await story(w); return w.check(`the story is at ${step}`, s.step === step, JSON.stringify(s));
+  if (!w.check('its save is written', kept > 1, `${kept} parts`) || !(await w.open(PAGE))) return false; const s = await story(w); return w.check(`the story is at ${step}`, s.step === step, JSON.stringify(s));
 };
 /** the last part that held: only the one right after it goes on from there. Asked for by itself, a part begins from its own save as well */
 let held = null;
@@ -51,7 +50,7 @@ const inTurn = ([name, secs, plays], i, all) => [name, secs + (BEGINS[name] ? 90
 }];
 export default [
   ['Yun', 180, async (w) => {
-    if (!(await w.open(PAGE))) return; await lets(w); const v = await w.until((q) => /The Rent|Yun/.test(q.use ?? ''), 40); if (!w.check('Yun waits by the stair', /The Rent|Yun/.test(v.use ?? ''), w.text(v))) return;
+    if (!(await w.open(PAGE))) return; const v = await w.until((q) => /The Rent|Yun/.test(q.use ?? ''), 40); if (!w.check('Yun waits by the stair', /The Rent|Yun/.test(v.use ?? ''), w.text(v))) return;
     await w.key('KeyE'); const from = Date.now(); let s = await story(w); while (s.beat !== 'carried' && Date.now() - from < 90_000) { await w.wait(200); s = await story(w); if (typeof s.black === 'string') w.black = s.black; } w.check('her words stand on the black', !!w.black, w.black); w.check('she has him on her back at the foot of the wall', s.beat === 'carried' && s.step === 'climb', `${((Date.now() - from) / 1000).toFixed(1)} s, ${JSON.stringify(s)}`);
   }],
   plays('carried', 'view', 200),
@@ -73,7 +72,7 @@ export default [
   }],
   plays('thieves', 'king', 240),
   ['again', 120, async (w) => {
-    await w.wait(3000); if (!(await w.open(PAGE))) return; await lets(w); let s = await story(w); for (const end = Date.now() + 70_000; Date.now() < end && !(s.plays === false && s.black !== true && s.beat === 'king' && Math.abs((await w.is()).y - 282.1) < .6);) { await w.wait(500); s = await story(w); }
+    await w.wait(3000); if (!(await w.open(PAGE))) return; let s = await story(w); for (const end = Date.now() + 70_000; Date.now() < end && !(s.plays === false && s.black !== true && s.beat === 'king' && Math.abs((await w.is()).y - 282.1) < .6);) { await w.wait(500); s = await story(w); }
     const v = await w.is(); w.check('opened again, he is on the roof before the King', s.beat === 'king' && s.step === 'king' && Math.abs(v.y - 282.1) < .6, `${JSON.stringify(s)} ${w.text(v)}`);
   }],
   ['beaten by the King', 90, async (w) => {

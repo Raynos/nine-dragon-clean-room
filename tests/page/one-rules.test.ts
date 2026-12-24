@@ -30,7 +30,7 @@ describe('a film in which he falls off the car', () => {
     const { beat, him } = pushed('none'), old = { fall: (p: Pick<Playing, 'duel'> | null) => !p?.duel, lose: () => true };
     expect(plays(await film('c3', beat)({ fresh: false } as Cue), him, old)).toMatch(/^lost after (19|20) s$/);
   });
-  it('finds the films of the missions', () => { expect(FILMS.map(([, id]) => id)).toEqual(expect.arrayContaining(['c2', 'c3', 'six-forty', 'coat', 'collar', 'nine', 'c7', 'c8'])); });
+  it('finds the films of the missions', () => { expect(FILMS.map(([, id]) => id)).toEqual(expect.arrayContaining(['c2', 'c3', 'view', 'slip', 'coat', 'collar', 'nine', 'c7', 'c8'])); });
   for (const [file, id] of FILMS) for (const hands of ['none', undefined] as const) it(`${id} of ${file} goes on to its end${hands ? '' : ', though its maker left him his hands'}`, async () => {
     const { beat, him } = pushed(hands); expect(plays(await film(id, beat)({ fresh: false } as Cue), him, { fall: mayFall, lose: mayLose })).toBe('done');
   });
