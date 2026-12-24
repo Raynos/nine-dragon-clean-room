@@ -76,7 +76,7 @@ table "stands" means that the floor is there and has to be dressed.
 | W8  | Temple Street, Foundry          | street at 110 m           | stands   |
 | W9  | Temple Street, The Well         | the low bridge at 160 m   | to check |
 | W10 | Hum Street, White Wards         | the spiral street, 460 m  | stands   |
-| W11 | Hum Street, Coffin Row          | the tower's two bridges   | stands   |
+| W11 | Hum Street, Coffin Row          | the tower's lamp bridge   | open     |
 | W12 | First Station, The Well         | lift under the main tower | to build |
 | W13 | First Station, Riverside        | stair out of the hall     | to build |
 | W14 | Sparrow Town, Station Road      | cliff stair, 444 m        | open     |
@@ -128,6 +128,6 @@ Above and below the start stay equal: the work of step 4 is taken in turns from 
 | G4 | Night Market: halls below, north square | Open | Its builder has begun |
 | G5 | The four dead ends | Open | Not begun |
 | G6 | Temple Street, Red Door and Hum Street at size | Open | Not begun |
-| G7 | The small districts at size | Open | Not begun |
+| G7 | The small districts at size | Open | Coffin Row's two streets open |
 
 Nobody has yet walked the ways that "stand": the machine has only followed their floors.
