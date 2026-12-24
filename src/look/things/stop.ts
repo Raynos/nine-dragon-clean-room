@@ -13,15 +13,21 @@ import '../letters/signs.css';
 export interface StopPost { at: readonly [number, number, number]; /** degrees */ turn: number; name: string; /** a line of signs under it, if src/look/letters has them */ signs?: string }
 const DISC = 256, WIDE = 512, HIGH = 208, RED = '#8c1c12', CREAM = '#f3dfb4', LACQUER = '#1c100c', GOLD = '#b98a42';
 
+/** Where each board lies on the picture: in columns, none taller than `TALL`. (24 December 2026: all in one column, at the 39th stop the picture was over 8,192 pixels high. No graphics
+ *  chip has to take more, and it refused everything that was drawn with it: the whole city stayed black. Phones may take 4,096) */
+const TALL = 4096, ROWS = Math.floor((TALL - DISC) / HIGH);
+export function sheetOf(n: number): { wide: number; high: number; at: (i: number) => readonly [number, number] } { const columns = Math.max(1, Math.ceil(n / ROWS)), rows = Math.ceil(n / columns); return { wide: WIDE * columns, high: DISC + rows * HIGH, at: (i) => [Math.floor(i / rows) * WIDE, DISC + i % rows * HIGH] }; }
+
 function picture(posts: readonly StopPost[], canvas: HTMLCanvasElement): void {
+  const { at } = sheetOf(posts.length);
   const g = canvas.getContext('2d')!; g.fillStyle = '#17171a'; g.fillRect(0, 0, canvas.width, canvas.height); g.textAlign = 'center'; g.textBaseline = 'middle';
   const c = DISC / 2; for (const [r, colour] of [[c, RED], [c * .8, CREAM]] as const) { g.fillStyle = colour; g.beginPath(); g.arc(c, c, r, 0, 7); g.fill(); }
   g.fillStyle = RED; g.font = `900 ${DISC * .56}px "Nine Dragon Song", "Songti TC", "Noto Serif CJK TC", serif`; g.fillText('站', c, c * 1.02);
   posts.forEach(({ name, signs }, i) => {
-    const y = DISC + i * HIGH, fit = (text: string, font: (px: number) => string, px: number): void => { g.font = font(px); const w = g.measureText(text).width; if (w > WIDE - 64) g.font = font(px * (WIDE - 64) / w); };
-    g.fillStyle = LACQUER; g.fillRect(0, y, WIDE, HIGH); g.strokeStyle = GOLD; g.lineWidth = 5; g.strokeRect(12, y + 12, WIDE - 24, HIGH - 24); g.fillStyle = CREAM;
-    fit(name, (px) => `700 ${px}px Georgia, "Times New Roman", serif`, 78); g.fillText(name, WIDE / 2, y + HIGH * (signs ? .66 : .5));
-    if (signs) { fit(signs, (px) => `900 ${px}px "Nine Dragon Song", "Songti TC", serif`, 62); g.fillText(signs, WIDE / 2, y + HIGH * .32); }
+    const [x, y] = at(i), fit = (text: string, font: (px: number) => string, px: number): void => { g.font = font(px); const w = g.measureText(text).width; if (w > WIDE - 64) g.font = font(px * (WIDE - 64) / w); };
+    g.fillStyle = LACQUER; g.fillRect(x, y, WIDE, HIGH); g.strokeStyle = GOLD; g.lineWidth = 5; g.strokeRect(x + 12, y + 12, WIDE - 24, HIGH - 24); g.fillStyle = CREAM;
+    fit(name, (px) => `700 ${px}px Georgia, "Times New Roman", serif`, 78); g.fillText(name, x + WIDE / 2, y + HIGH * (signs ? .66 : .5));
+    if (signs) { fit(signs, (px) => `900 ${px}px "Nine Dragon Song", "Songti TC", serif`, 62); g.fillText(signs, x + WIDE / 2, y + HIGH * .32); }
   });
 }
 
@@ -33,7 +39,7 @@ function wears(g: THREE.BufferGeometry, glow: number, at?: (x: number, y: number
 const DISC_AT = 2.34, R = .27, BOARD_AT = 1.72, HALF = [.46, .187] as const;
 
 export async function travelStop(posts: readonly StopPost[]): Promise<THREE.Mesh> {
-  const canvas = document.createElement('canvas'); canvas.width = WIDE; canvas.height = DISC + posts.length * HIGH; const H = canvas.height;
+  const canvas = document.createElement('canvas'), sheet = sheetOf(posts.length), W = canvas.width = sheet.wide, H = canvas.height = sheet.high;
   await Promise.race([document.fonts.load(`900 100px "Nine Dragon Song"`, `站${posts.map((p) => p.signs ?? '').join('')}`).catch(() => null), new Promise((r) => setTimeout(r, 2000))]);
   picture(posts, canvas); const page = new THREE.CanvasTexture(canvas); page.colorSpace = THREE.SRGBColorSpace; page.anisotropy = 4; page.flipY = false;
   const parts: THREE.BufferGeometry[] = []; posts.forEach(({ at, turn }, i) => {
@@ -41,8 +47,8 @@ export async function travelStop(posts: readonly StopPost[]): Promise<THREE.Mesh
     const foot = new THREE.LatheGeometry(([[.25, 0], [.25, .05], [.1, .1], [.055, .22], [.04, .3]] as const).map(([r, y]) => new THREE.Vector2(r, y)), 14), pole = new THREE.CylinderGeometry(.034, .04, DISC_AT - R - .28, 9, 1, true).translate(0, (DISC_AT - R + .28) / 2, 0);
     one.push(wears(foot, 0), wears(pole, 0), wears(new THREE.CylinderGeometry(R + .018, R + .018, .1, 28, 1, true).rotateX(Math.PI / 2).translate(0, DISC_AT, 0), 0), wears(new THREE.BoxGeometry(HALF[0] * 2 + .05, HALF[1] * 2 + .05, .09).translate(0, BOARD_AT, 0), 0));
     for (const side of [0, Math.PI]) {
-      const disc = new THREE.CircleGeometry(R + .018, 28).translate(0, 0, .05), board = new THREE.PlaneGeometry(HALF[0] * 2, HALF[1] * 2).translate(0, 0, .047), y0 = DISC + i * HIGH;
-      one.push(wears(disc, 1, (x, y) => [(DISC / 2 + x / (R + .018) * DISC * .498) / WIDE, (DISC / 2 - y / (R + .018) * DISC * .498) / H]).rotateY(side).translate(0, DISC_AT, 0), wears(board, .8, (x, y) => [(x / HALF[0] * .498 + .5), (y0 + (.5 - y / HALF[1] * .497) * HIGH) / H]).rotateY(side).translate(0, BOARD_AT, 0));
+      const disc = new THREE.CircleGeometry(R + .018, 28).translate(0, 0, .05), board = new THREE.PlaneGeometry(HALF[0] * 2, HALF[1] * 2).translate(0, 0, .047), [x0, y0] = sheet.at(i);
+      one.push(wears(disc, 1, (x, y) => [(DISC / 2 + x / (R + .018) * DISC * .498) / W, (DISC / 2 - y / (R + .018) * DISC * .498) / H]).rotateY(side).translate(0, DISC_AT, 0), wears(board, .8, (x, y) => [(x0 + (x / HALF[0] * .498 + .5) * WIDE) / W, (y0 + (.5 - y / HALF[1] * .497) * HIGH) / H]).rotateY(side).translate(0, BOARD_AT, 0));
     }
     parts.push(mergeGeometries(one).applyMatrix4(m));
   });
