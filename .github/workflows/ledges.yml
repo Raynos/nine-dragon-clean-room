@@ -1,0 +1,33 @@
+# Is there a ledge he can fall on to from a street, a stair or a camp above, and not get off again (tools/zone/ledges.mjs)? The whole city, in twelve parts; by hand, when floors or walls have changed in many places.
+# Nothing is put into the repository: SHUTIN in the log says where he lies, how big it is, and from where he fell. One place alone, on this machine: node tools/zone/ledges.mjs --at x,y,z
+name: Ledges
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ledges-${{ github.run_id }}
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/films.mjs .vite/films --city
+      - run: node --max-old-space-size=12000 tools/zone/ledges.mjs --part ${{ matrix.part }}/12

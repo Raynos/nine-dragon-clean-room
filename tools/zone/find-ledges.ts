@@ -1,0 +1,88 @@
+// Small ledges he can fall on to from a street, a stair or a camp above, and whether his real body gets off them again (ledges.mjs). On 24 December a fight threw him on to one 7 m under
+// Station Road; every edge with a deep drop was tried by then, but nobody had asked what becomes of him where he comes to lie half-way down.
+import now from '../../pages/city/now.json';
+import places from '../../pages/city/places.json';
+import type { Vec } from '../../src/core/hook';
+import { G_PLATFORM, G_WORLD, Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
+import type { CellId } from '../../src/core/space';
+import { DIRS } from '../../src/ground/flat-nav';
+import { M } from '../../src/metrics';
+import { CodePad } from '../../src/move/climb-bot';
+import { Climber } from '../../src/move/climber';
+import { Cells } from '../../src/page/cells';
+import { builtCity, type Packed } from '../../src/page/city-file';
+import { Ways } from '../../src/ways/bundle';
+import { TileNav } from '../../src/ways/nav';
+import { bodyOf, type Row } from '../../src/zone/city/bodies';
+import { CARDS, laters } from '../../src/zone/city/district';
+import { unpackLand } from '../../src/zone/city/land';
+import { undress } from '../../src/zone/city/undress';
+
+/** m: so much lower counts as a fall; so far out from the edge he is thrown; between two places that are asked; what he leaps over at the edge */
+const LOW = 1.5, FAR = [.5, .8, 1.1, 1.5, 2, 2.6, 3.3, 4.1, 5] as const, GRID = .5, OVER = 1.9;
+/** m: a floor he walks on so near the place is that floor; so far from where he lay he is away */
+const FLOOR = .55, AWAY = 6;
+/** cells of 64 m, as in core/space.ts */
+const CELL = 64, MID = 4, OWN = import.meta.glob<{ floors(): Parameters<Physics['addStatic']>[0] }>('../../src/districts/*/floors.ts', { eager: true });
+/** (all at once: the runner is shut by the time the city is made) */ const BODIES = import.meta.glob<readonly Row[]>('../../src/zone/city/bodies/*/*.json', { eager: true, import: 'default' });
+export interface Ledge { /** where he comes to lie */ at: Vec; /** the floor he fell from */ from: Vec; /** places of half a metre by half a metre */ size: number; /** he got off, and how; or null */ out: string | null }
+
+export function city(file: Packed, ways: ArrayBuffer, land: ArrayBuffer) {
+  undress(file); const rock = unpackLand(land), cells = new Cells(builtCity(file, places as never), rock), all = new Ways(ways), nav = new TileNav(); for (const id of all.ids) { const t = all.tile(id); if (t) nav.put(id, t); }
+  const open = CARDS.filter((c) => c.open || laters(c).some((l) => l.card.open)), walked = new Set<number>(), todo: number[] = [];
+  for (const c of open) for (const { at } of [...Object.values(c.spots), ...c.ways ?? [], ...c.joins ?? []]) { const f = nav.nearestId(at, 1.5); if (f >= 0 && !walked.has(f)) { walked.add(f); todo.push(f); } }
+  while (todo.length) for (const g of [...nav.beside(todo.pop()!)]) if (g >= 0 && !walked.has(g)) { walked.add(g); todo.push(g); }
+  const columns = new Map<string, number[]>(); for (const f of walked) { const p = nav.point(f), k = `${Math.floor(p.x / CELL) + MID},${Math.floor(p.z / CELL) + MID}`; const is = columns.get(k); if (is) is.push(f); else columns.set(k, [f]); }
+  const own = open.flatMap(({ id }) => [...OWN[`../../src/districts/${id}/floors.ts`]?.floors() ?? [], ...(BODIES[`../../src/zone/city/bodies/${now.city}/${id}.json`] ?? []).map(bodyOf)]);
+  return { cells, nav, walked, columns, own };
+}
+type City = ReturnType<typeof city>;
+
+const key = (x: number, y: number, z: number): string => `${Math.round(x / GRID)},${Math.round(y / GRID)},${Math.round(z / GRID)}`;
+/** every ledge under the edges of one column's floors */
+export async function ledgesIn({ cells, nav, walked, columns, own }: City, name: string, only?: { at: Vec; r: number }): Promise<{ ledges: Ledge[]; edges: number }> {
+  const [i, k] = name.split(',').map(Number) as [number, number], phys = await Physics.create(), place = new Place(phys), mine = columns.get(name) ?? [];
+  for (const id of cells.ids) { const [a, , c] = id.split(',').map(Number) as [number, number, number]; if (Math.abs(a - i) <= 1 && Math.abs(c - k) <= 1) place.addCell(id as CellId, cells.solid(id)); }
+  const x0 = (i - MID) * CELL, z0 = (k - MID) * CELL, near = own.filter((b) => { const r = Math.hypot(b.hx, b.hy, b.hz) + 20; return b.x + r > x0 && b.x - r < x0 + CELL && b.z + r > z0 && b.z - r < z0 + CELL; }); phys.addStatic(near); phys.step(); phys.refreshQueries();
+  const mask = G_WORLD | G_PLATFORM, ray = (x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number) => phys.cast(x, y, z, dx, dy, dz, max, mask);
+  /** one of the floors he walks on, and nothing solid between */
+  const floor = (p: Vec, r = FLOOR): boolean => { const f = nav.nearestId(p, r); if (f < 0 || !walked.has(f)) return false; const q = nav.point(f), l = Math.hypot(q.x - p.x, q.z - p.z); return Math.abs(q.y - p.y) < .6 && (l < .05 || !ray(p.x, p.y + .9, p.z, (q.x - p.x) / l, 0, (q.z - p.z) / l, l)); };
+  const places = new Map<string, { at: Vec; from: Vec }>(); let edges = 0;
+  for (const f of mine) {
+    const p = nav.point(f); if (only && Math.hypot(p.x - only.at.x, p.z - only.at.z) > only.r) continue; const beside = [...nav.beside(f)];
+    DIRS.slice(0, 4).forEach(([ox, oz], side) => {
+      if (beside[side]! >= 0) return; edges++;
+      const free = ray(p.x, p.y + OVER, p.z, ox, 0, oz, FAR.at(-1)!)?.t ?? Infinity;
+      for (const d of FAR) {
+        if (d > free - .3) break; const x = p.x + ox * d, z = p.z + oz * d, hit = ray(x, p.y + OVER, z, 0, -1, 0, 262); if (!hit) continue; const y = p.y + OVER - hit.t;
+        if (p.y - y < LOW || places.has(key(x, y, z)) || floor({ x, y, z })) continue; places.set(key(x, y, z), { at: { x, y, z }, from: p });
+      }
+    });
+  }
+  const left = new Set(places.values()), ledges: Ledge[] = [];
+  for (const first of left) {
+    left.delete(first); const group = [first]; for (const a of group) for (const b of left) if (Math.abs(a.at.x - b.at.x) < .8 && Math.abs(a.at.z - b.at.z) < .8 && Math.abs(a.at.y - b.at.y) < .55) { left.delete(b); group.push(b); }
+    // (its middle, and both ends of it: at one end he may get away and at the other not, and then he only has to walk there)
+    const by = [...group].sort((a, b) => a.at.x + a.at.z - b.at.x - b.at.z), tries = [...new Set([by[by.length >> 1]!, by[0]!, by.at(-1)!])]; let out: string | null = null;
+    for (const t of tries) if ((out = off(place, t.at, t.from, floor))) break;
+    ledges.push({ at: tries[0]!.at, from: tries[0]!.from, size: group.length, out });
+  }
+  phys.world.free(); return { ledges, edges };
+}
+
+const HOW: Readonly<Record<string, readonly (readonly [number, number])[]>> = { walks: [], leaps: [[12, 18]], 'leaps twice': [[12, 18], [32, 38]], 'leaps and holds': [[12, 80]] };
+/** He falls there from a little above, lies still, and then tries: in twelve directions on foot, with one leap, with two, and with the umbrella */
+function off(place: Place, at: Vec, from: Vec, floor: (p: Vec) => boolean): string | null {
+  const start = { x: at.x, y: Math.min(from.y, at.y + 2.5), z: at.z }, h = new Climber(place, start, 0), pad = new CodePad(), look = { yaw: 0, pitch: 0 }; h.roams = true;
+  for (let t = 0; t < 1.4; t += M.tick) { pad.now += M.tick; pad.world(0, 0, look); h.tick(pad, look); place.phys.step(); }
+  const lies = { ...h.pos }; if (Math.hypot(lies.x - at.x, lies.z - at.z) > 2 || lies.y < at.y - 1.5) return 'slides off'; if (h.grounded && floor(lies)) return 'a floor';
+  for (const [how, press] of Object.entries(HOW)) for (let q = 0; q < 12; q++) {
+    const s = Math.sin(q * Math.PI / 6), c = Math.cos(q * Math.PI / 6), h = new Climber(place, { ...lies, y: lies.y + .05 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(s, c) + Math.PI, pitch: 0 }; h.roams = true;
+    for (let n = 0; n * M.tick < 5; n++) {
+      pad.now += M.tick; pad.world(n > 6 ? s : 0, n > 6 ? c : 0, look); for (const [on, off] of press) { if (n % 100 === on) pad.press('jump'); if (n % 100 === off) pad.release('jump'); }
+      h.tick(pad, look); place.phys.step(); if (h.dead) break; if (Math.hypot(h.pos.x - lies.x, h.pos.y - lies.y, h.pos.z - lies.z) > AWAY || (n % 10 === 9 && h.heldFast && Math.hypot(h.pos.x - lies.x, h.pos.z - lies.z) > .5 && floor(h.pos))) return `${how} ${q * 30}`;
+    }
+  }
+  return null;
+}
