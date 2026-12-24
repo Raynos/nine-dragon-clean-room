@@ -4,6 +4,7 @@
 // Cost: one draw a cell a pass. Joining 1,000 boxes takes about 0.7 ms, and 1 to 3 the first time (measured on a fast Mac while others worked).
 import { cutPlace, type CellData, type PlaceGeo, type Solid, type Tone } from '../core/place';
 import { cellOf, type CellId } from '../core/space';
+import { squeeze } from '../draw/in-cube';
 import type { BoxCol, TriCol } from '../core/physics';
 import { M } from '../metrics';
 import type { Built, Land } from './ground';
@@ -138,6 +139,7 @@ export class Cells {
   /** `absent`: blocks to leave out of the picture (Physics.absent) */
   make(id: CellId, absent?: (b: BoxCol) => boolean): PageCell {
     const c = this.data.get(id)!, [i, j, k] = id.split(',').map(Number), s = M.cellSize, half = (Math.ceil(M.cubeSize / s) * s) / 2;
-    return { ...c, mesh: joinMesh(absent ? c.boxes.filter((b) => !absent(b)) : c.boxes, c.tris, [(i + 0.5) * s - half, (j + 0.5) * s, (k + 0.5) * s - half]) };
+    const mesh = joinMesh(absent ? c.boxes.filter((b) => !absent(b)) : c.boxes, c.tris, [(i + 0.5) * s - half, (j + 0.5) * s, (k + 0.5) * s - half]);
+    /* (only the outer ones reach a side, and their own is up to 6 m past it) */ if ([i, k].some((n) => n <= 0 || (n + 1) * s >= half * 2)) squeeze(mesh.pos, mesh.at); return { ...c, mesh };
   }
 }

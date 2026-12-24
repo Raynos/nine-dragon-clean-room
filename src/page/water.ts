@@ -4,6 +4,7 @@
 // Cost: one draw for all of them together, two triangles each.
 import * as THREE from 'three/webgpu';
 import { abs, color, fract, max, mix, positionWorld, smoothstep, fwidth, vec2 } from 'three/tsl';
+import { trimmed } from '../draw/in-cube';
 import type { Water } from '../move/catches';
 
 /** One stretch, as the file has it: a box turned about the upright. `yaw` in degrees, `depth` the mean one down to the next solid thing, `area` how much of it lies open: 0 means something solid covers it, or it is outside the cube */
@@ -19,13 +20,13 @@ export function watersOf(list: readonly CityWater[]): Water[] {
   return list.flatMap((w, i) => open(w) && w.depth > WADE ? [{ id: `water${i}`, x0: w.c[0] - w.half[0], x1: w.c[0] + w.half[0], z0: w.c[2] - w.half[2], z1: w.c[2] + w.half[2], yaw: (w.yaw * Math.PI) / 180, top: w.top, floor: w.top - w.depth }] : []);
 }
 
-/** The corners of the sheets, four to each water that lies open: nothing else of the file is seen */
+/** The corners of the sheets, four to each water that lies open, more where a side of the city's cube cuts one: nothing else of the file is seen */
 export function sheetsOf(list: readonly CityWater[]): { pos: Float32Array; idx: Uint32Array } {
   const pos: number[] = [], idx: number[] = [];
   for (const w of list) {
     if (!open(w)) continue; const a = (w.yaw * Math.PI) / 180, cs = Math.cos(a), sn = Math.sin(a), n = pos.length / 3;
-    for (const [s, t] of [[-1, -1], [-1, 1], [1, 1], [1, -1]]) { const u = s * w.half[0], v = t * w.half[2]; pos.push(w.c[0] + u * cs + v * sn, w.top, w.c[2] - u * sn + v * cs); }
-    idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
+    const ends = trimmed([[-1, -1], [-1, 1], [1, 1], [1, -1]].map(([s, t]) => { const u = s * w.half[0], v = t * w.half[2]; return [w.c[0] + u * cs + v * sn, w.c[2] - u * sn + v * cs]; }));
+    for (const [x, z] of ends) pos.push(x, w.top, z); for (let i = 2; i < ends.length; i++) idx.push(n, n + i - 1, n + i);
   }
   return { pos: new Float32Array(pos), idx: new Uint32Array(idx) };
 }
