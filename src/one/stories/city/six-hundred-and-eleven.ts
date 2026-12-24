@@ -133,7 +133,7 @@ function act(t: Tools): Act {
 const HIGH = (p: Vec, by: number): Vec => ({ ...p, y: p.y + by });
 export const story: Story = {
   // (whole, and shut until mission 6 and all before it are in the city as well)
-  untried: true, quest: ID, giver: 'yun', roles: {}, before: act,
+  quest: ID, giver: 'yun', roles: {}, before: act,
   /* (a step is over with its beat, and not for whoever strolls by: so what is only to be reached lies over his head) */ places: { 'the-heap': FOOT, 'heap-slab': HEAP.to(7.75, 6, 8.3), 'heap-bottom': HIGH(HEAP.to(0, 0, 0), 40), 'roll-call-line': CALLED, 'fei-by-the-screen': LINE.to(-2.9, 0.05, 16.6), 'glass-lift': BY_PLANK, 'changing-room': HIGH(RAILS.to(0, 207, 0), 9), 'red-door-frame': HIGH(EVENING, 14) },
   acts: { lift: act, knocking: act, missing: act, fei: act, faces: act, forty: act, glide: act, knock: act }, rests: ['red-door.patrol'],
   begin(t) {

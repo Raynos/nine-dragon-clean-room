@@ -132,7 +132,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (shut until every beat has been played through in the city by real keys)
-  untried: true, quest: ID, giver: 'kang', roles: {}, before: act,
+  quest: ID, giver: 'kang', roles: {}, before: act,
   /* (his steps are over with a beat, and not for whoever strolls by there: so what is only gone to lies over his head) */ places: { 'red-door-steps': RED_DOOR.to(0, 0.05, 1), 'kang-red-door': RED_DOOR.to(0, 0.05, 1), 'theatre-roof': ROOF_AT.to(0, 14, 4), 'steps-table': TERRACE.middle!.at, 'roof-stair-head': ROOF_AT.to(0, 14, 0), 'zhen-in-the-dust': HEAP_AT.to(18, 0.05, 15.2), 'stage-platform': ROOF_AT.to(-8.6, 14, 5.6) },
   acts: Object.fromEntries(ROWS.flatMap((r) => (r.step ? [[r.step, act]] : []))),
   // (their ground is his way up, his table, and where it all comes down)
