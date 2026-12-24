@@ -26,7 +26,7 @@ export const hands3: Plays = {
     }
     hand.now += DT; hand.move.x = hand.move.y = 0;
     if (id === 'climb') {
-      const on = [LANDING.to(FLIGHT.up, 0, -0.5), LANDING.to(FLIGHT.up, 0, FLIGHT.run + 0.5)], i = up.get(n) ?? 0; if (i < 2) { if (goes(n, on[i]!, 0.3) < 0.5) up.set(n, i + 1); return; }
+      const on = [LANDING.to(FLIGHT.up, 0, -0.5), LANDING.to(FLIGHT.up, 0, FLIGHT.run + 0.5)], i = /* (the fight may have gone up the flight with him: then he is there already) */ l.y > FLIGHT.rise - 0.6 ? 2 : up.get(n) ?? 0; if (i < 2) { if (goes(n, on[i]!, 0.3) < 0.5) up.set(n, i + 1); return; }
       let path = paths.get(n); if (!path) { const to = RED_DOOR.to(0, -0.6, 3.6); paths.set(n, (path = [...(fight.nav.path(h, to) ?? []), to])); } while (path.length > 1 && Math.hypot(path[0]!.x - h.x, path[0]!.z - h.z) < 0.6) path.shift(); goes(n, path[0]!); return;
     }
     if (id === 'kang') {
