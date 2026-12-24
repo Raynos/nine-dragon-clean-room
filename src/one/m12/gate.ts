@@ -57,7 +57,7 @@ export const gate: Beat = ({ game, fresh }) => {
     get hands() { return laid ? 'none' as const : 'walk' as const; }, to: at, skip() { k = 1; }, use: () => (!laid && flat(game.hero.pos, at) < 1.6 ? { at: V(GANTRY.x, y + 1, mine), word: 'Lay the sword down', press: lay } : null),
     get prompt() { return laid ? { press: 'interact' as const, text: 'Turn it with her', hold: 4, far: k } : null; },
     tick(dt) { if (laid && game.hand.isHeld('interact')) { k = Math.min(1, k + dt / 4); if ((creak -= dt) < 0) { creak = 0.9; game.sound('groan', at); } } RUNS.hands = k; if (laid) yip.st.contact = grips(hers, k); return k >= 1 ? 'done' : 'on'; }, body: () => (laid ? holds(game, k) : null),
-    lens: () => (laid ? shot(V(GANTRY.x + 3.1, y + 1.75, mine - 1.9), V(GANTRY.x + 0.5, y + 1.05, mine + 1.6), 48) : null),
+    /* (she stands 25 m on, at the other wheel. Upright neither of them was in it: there it looks past his shoulder along the grating to her) */ lens: () => (laid ? game.camera.aspect < 1 ? shot(V(GANTRY.x + 1.5, y + 1.95, mine - 1.8), V(GANTRY.x + 0.98, y + 1.55, mine + 1.2), 66) : shot(V(GANTRY.x + 3.1, y + 1.75, mine - 1.9), V(GANTRY.x + 0.5, y + 1.05, mine + 1.6), 48) : null),
     stop() { up?.(); game.armed = was; yip.looks = null; yip.st.contact = undefined; },
   } as Playing;
 };

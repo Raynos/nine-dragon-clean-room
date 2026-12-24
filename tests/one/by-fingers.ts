@@ -19,8 +19,9 @@ export function fingers(): Fingers {
     if (!f) { base = middle(document.querySelector('#touch .ring')); lands('stick', base); } const g = held.get('stick'); if (g && base) { g.x = base.x + (PUSH * x) / l; g.y = base.y - (PUSH * y) / l; fires('pointermove', g); }
   };
   /** the free picture on the right, above the discs: at its rim the finger is lifted and put down again, as a thumb is */ const room = (): { l: number; r: number; t: number; b: number } => ({ l: innerWidth * 0.52, r: innerWidth - 8, t: innerHeight * 0.3, b: innerHeight * 0.68 });
-  /** The game lets go of a finger when a scene takes his hands, and wants it lifted first: whoever pushes and sees the stick rest puts his thumb down again, after a third of a second */ let dead = 0;
-  const again = (): void => { const f = held.get('stick'), c = f && middle(document.querySelector('#touch .ring:not(.far)')), k = f && middle(document.querySelector('#touch .knob')); dead = c && k && Math.hypot(c.x - k.x, c.y - k.y) < 6 ? dead + 1 : 0; if (dead > 20) { dead = 0; lifts('stick'); base = null; stick(); } };
+  /** The game lets go of a finger when a scene takes his hands, and wants it lifted first: whoever pushes and sees the stick rest puts his thumb down again, after a third of a second */ let dead = 0, idle = 0, line: string | null = null;
+  const again = (): void => { const f = held.get('stick'), c = f && middle(document.querySelector('#touch .ring:not(.far)')), k = f && middle(document.querySelector('#touch .knob')); dead = c && k && Math.hypot(c.x - k.x, c.y - k.y) < 6 ? dead + 1 : 0; if (dead > 20) { dead = 0; lifts('stick'); base = null; stick(); }
+    /* (the same with a finger on "Hold": if the line under it does not grow, he presses once more) */ const b = held.has('KeyE') ? box() as HTMLElement | undefined : undefined, far = b?.textContent?.startsWith('Hold') ? b.style.getPropertyValue('--far') : null; idle = far !== null && far === line ? idle + 1 : 0; line = far; if (idle > 40) { idle = 0; lifts('KeyE'); lands('KeyE', middle(b)); } };
   const turns: Turns = (_cam, yaw, pitch) => {
     again();
     const go = (rad: number): number => Math.max(-FAST, Math.min(FAST, -rad / TURNS)), x = go(yaw), y = go(pitch), z = room(); let f = held.get('look'); if (Math.abs(x) + Math.abs(y) < 0.4) return;
@@ -33,6 +34,6 @@ export function fingers(): Fingers {
     if (code === 'Digit1') { lands(code, middle(document.querySelector('.asks .talk-reply'))); return; }
     // (a talk goes on wherever he touches the picture)
     if (code === 'KeyE') { lands(code, document.querySelector('.talk-words')?.getBoundingClientRect().width ? { x: innerWidth / 2, y: innerHeight * 0.6 } : middle(box())); return; }
-    const disc = document.querySelector(`#touch .button.${DISC[code] ?? 'none'}`), at = middle(disc); lands(DISC[code] ?? code, at); held.set(code, held.get(DISC[code] ?? code)!); held.delete(DISC[code] ?? code); if (!held.get(code)) held.delete(code);
+    const disc = document.querySelector(`#touch .button.${DISC[code] ?? 'none'}`), /* (where he only watches the discs are out of reach: then the box is all there is to press) */ bare = document.body.classList.contains('watches'), at = middle(bare ? box() : disc); if (bare && !at) return; lands(DISC[code] ?? code, at); held.set(code, held.get(DISC[code] ?? code)!); held.delete(DISC[code] ?? code); if (!held.get(code)) held.delete(code);
   } };
 }
