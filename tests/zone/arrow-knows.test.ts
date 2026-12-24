@@ -6,7 +6,10 @@ import { LAST, LAST_MARKS } from '../../src/one/m20/where';
 import { GAP_AT, leads } from '../../src/one/stories/city/both-hands';
 import { BALUSTRADE } from '../../src/one/stories/city/the-cut';
 import { CLIMBS } from '../../src/zone/open/road';
-import { all, follows, gap, spot } from './follows';
+import { Mmo } from '../../src/mmo/state';
+import part from '../../src/zone/open/road';
+import { Wide, WIDE } from '../../src/ways/wide';
+import { all, follows, gap, nav, spot, ways } from './follows';
 
 it.each([['The Cut, from the stair up the cliff', { x: 171.9, y: 392.3, z: -107.7 }, BALUSTRADE], ['The Cut, from the travel stop', spot('kite-roofs', 'stop'), BALUSTRADE],
   ['Both Hands, from the stop under it', spot('last-stair', 'shelf'), GAP_AT], ['Both Hands, from Engine Row', spot('engine-row', 'stop'), GAP_AT], ['Both Hands, from the Hanging Village', spot('hanging-village', 'stop'), GAP_AT]] as const)('%s', async (_, from, goal) => {
@@ -24,3 +27,18 @@ it('and at the gap in the board wall he is shown the street behind it', () => {
   expect(GAP_AT.x).toBeCloseTo((GAP.x0 + GAP.x1) / 2, 1); expect(GAP_AT.z - BOARDS.z).toBeGreaterThan(.8); expect(GAP_AT.z - BOARDS.z).toBeLessThan(1.5);
   const { x, y, z } = LAST_MARKS.start!.at, at = LAST.to(x, y, z); expect(leads(at, spot('last-stair', 'shelf'))).toBe(GAP_AT); expect(leads(at, GAP_AT)).toBe(at); expect(leads(at, { ...at, z: at.z + 1 })).toBe(at);
 });
+// (mission 15 on foot, 24 December 2026: nine minutes with the arrow at his own feet, and over a minute with it 31 m over his head after a fall)
+const GALLERY = { x: -175.6, y: 362.6, z: -154.2 };
+/** the arrow for somebody who stands where he is put */
+async function shown(at: { x: number; y: number; z: number }) {
+  for (const id of nav.loaded) nav.drop(id); const hero = { pos: { ...at }, grounded: true }, mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: GALLERY }]);
+  const round = new Wide(nav, ways, WIDE.reach), run = (await part.begin({ game: { hero }, mmo, fight: { nav }, visit: { quests: { done: () => true } } } as never))!;
+  return { hero, for: (s: number) => { for (let i = 0; i < s * 4; i++) { while (!round.tick(hero.pos)); run.tick!(0.25); nav.work(1e6); } return mmo.roads[0]?.at ?? null; } };
+}
+it('never lies at the feet of somebody who stands there', async () => { const at = { x: -178.85, y: 337.8, z: -69.91 }, r = (await shown(at)).for(6); expect(r && gap(r, at), JSON.stringify(r)).toBeGreaterThan(1.5); }, 60_000);
+it('is there on ground that belongs to no district', async () => { const at = { x: -47.1, y: 250, z: 144 }, r = (await shown(at)).for(6); expect(r && gap(r, at), JSON.stringify(r)).toBeGreaterThan(1.5); }, 60_000);
+it('is asked anew after a fall', async () => {
+  const foot = { x: -167.5, y: 253.13, z: -54 }, it = await shown(foot); let top = it.for(3)!;
+  for (let n = 0; n < 400 && it.hero.pos.y < 284; n++) { const p = it.hero.pos, d = gap(p, top) || 1, k = Math.min(1, 1.2 / d), on = all.nearest({ x: p.x + (top.x - p.x) * k, y: p.y + (top.y - p.y) * k, z: p.z + (top.z - p.z) * k }, 1.5); if (on) it.hero.pos = { ...on }; top = it.for(0.25)!; }
+  expect(it.hero.pos.y).toBeGreaterThan(283); it.hero.pos = { ...foot }; const r = it.for(4)!; expect(Math.abs(r.y - foot.y), JSON.stringify(r)).toBeLessThan(8);
+}, 60_000);

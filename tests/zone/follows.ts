@@ -25,9 +25,9 @@ export const spot = (id: string, name: string): Vec => ({ ...CARDS.find((c) => c
 const RIDES = CARDS.filter((c) => c.open).flatMap((c) => c.rides ?? []).flatMap(([a, b]) => [[a, b], [b, a]] as const);
 const REACH = Number(process.env.REACH ?? WIDE.reach);
 /** where he comes to, who starts at `from` and only ever goes straight at the arrow's next corner */
-export async function follows(from: Vec, goal: Vec, /** where he stops, if not at the goal itself */ till = goal): Promise<{ left: number; steps: number; names: string[]; at: Vec }> {
+export async function follows(from: Vec, goal: Vec, /** where he stops, if not at the goal itself */ till = goal, /** the missions he has behind him: they open gates */ done: (mission: string) => boolean = () => false): Promise<{ left: number; steps: number; names: string[]; at: Vec }> {
   const hero = { pos: { ...from }, grounded: true }, mmo = new Mmo(), names: string[] = []; mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
-  const round = new Wide(nav, ways, REACH); while (!round.tick(hero.pos)); const run = await part.begin({ game: { hero }, mmo, fight: { nav }, visit: { quests: { done: () => false } } } as never), dt = 0.25; let steps = 0;
+  const round = new Wide(nav, ways, REACH); while (!round.tick(hero.pos)); const run = await part.begin({ game: { hero }, mmo, fight: { nav }, visit: { quests: { done } } } as never), dt = 0.25; let steps = 0;
   for (; steps < 6000 && gap(hero.pos, till) > 3; steps++) {
     while (!round.tick(hero.pos)); run!.tick!(dt); nav.work(1e6); const [r] = mmo.roads; if (r?.name && names.at(-1) !== r.name) names.push(r.name);
     /* (where the arrow leads him into a cage or to a hoist, he rides) */ const ride = RIDES.find(([a]) => r && gap(r.at, a) < .5 && gap(hero.pos, a) < 3); if (ride) { hero.pos = { ...all.nearest(ride[1], 3)! }; continue; }
