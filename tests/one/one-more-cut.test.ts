@@ -138,5 +138,10 @@ describe.skipIf(!existsSync(path))('in the city\'s own plan', () => {
     const t = await theatre({} as never), m = t.marks.start!, h = await Bare.open(t.ground.solids.map((b) => ({ ...b, ...AISLE_AT.to(b.x, b.y, b.z) })) as never, [], { at: AISLE_AT.to(m.at.x, m.at.y, m.at.z), facing: m.facing }), real = h as unknown as Game, at = new AtDoor(real, AISLE_AT, t.marks, { id: 'theatre' }); sits(at.game, real, AISLE_AT);
     const beat = await at.tells(out)(cue(at.game)) as Playing & { theatre: Theatre }, b = rooms[0]!.bot(beat.theatre, at.game.hero as never, 'well'); const r = await plays(h, beat, () => { b.pad.now += M.tick; b.think(h.look); h.use = b.pad; }, 120); expect(r.is).toBe('done'); expect(AISLE_AT.from(h.hero.pos).z).toBeLessThan(-25);
   }, 110_000);
+  it('whoever begins a floor of the house again meets nobody of the try he lost', async () => {
+    const p = await houseOf({} as never), g = await Bare.open(p.ground.solids.map((b) => ({ ...b, x: b.x + FALL_AT.x, y: b.y + FALL_AT.y, z: b.z + FALL_AT.z })) as never, [], { at: { x: FALL_AT.x + 1, y: FALL_AT.y + 50.05, z: FALL_AT.z }, facing: -Math.PI / 2 }), game = g as unknown as Game; sits(game, game, new Doorway(FALL_AT));
+    const first = await fall('corridor')(cue(game)), at = { ...g.hero.pos }; g.fight.spawn('cleaver_boy', 6, { x: at.x + 2, y: at.y - 2.78, z: at.z }); g.fight.spawn('cleaver_boy', 6, { x: at.x, y: at.y, z: at.z + 90 }); expect(g.fight.foes.length).toBe(2);
+    first.stop(); const again = await fall('corridor')(cue(game)); expect(g.fight.foes.length, 'only who is far off, in the city').toBe(1); again.stop(); Fall.of(game, 'corridor', false).stop();
+  }, 60_000);
   it('begins before the red door', () => { expect(flat(RED_DOOR.to(0, 0, 3.5), story.places['red-door-steps']!)).toBeLessThan(3); });
 });

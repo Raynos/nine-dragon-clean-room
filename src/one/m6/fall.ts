@@ -248,6 +248,8 @@ export class Fall implements Extra {
     if (this.broken) return; this.broken = true; if (worn.by === this.house) worn.by = null; this.free(); const { game, house, scene } = this, { world } = game.fight.phys;
     for (const s of house.apart.sections) { for (const p of [...s.pieces, ...s.loads]) world.removeRigidBody(p.body); if (s.frame) world.removeRigidBody(s.frame); }
     world.removeRigidBody((house as unknown as Inside).bar); for (const r of house.rings) scene.place.anchors.removeBuilding(r.a.id);
+    // (and who is in it goes with it: in the city nobody else clears them away, and after a lost try a guard of the last one stood in the new corridor, a floor under him)
+    { const { o } = house; for (const f of [...game.fight.foes]) if (Math.abs(f.pos.x - o.x) < 40 && Math.abs(f.pos.z - o.z) < 45 && f.pos.y > o.y - 12 && f.pos.y < o.y + 66) game.fight.remove(f); }
     game.hero.empty(); game.hero.soft = null; game.cam.riding = false; cutaway.z = 0; game.fight.moves = this.moves as typeof game.fight.moves; game.extras.delete(this); falls.delete(game); worn.papers?.(null); this.homes.stop();
     this.own?.removeFromParent(); game.scene.fog = this.fog; { const l = lamps.get(game); if (l) l.swings.intensity = l.way.intensity = l.rim.intensity = l.bounce.intensity = 0; }
   }
