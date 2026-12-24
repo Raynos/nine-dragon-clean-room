@@ -7,7 +7,7 @@ async function goes(w, what, way) {
   for (const [x, z, near = .9] of way) { await w.e.walk(x, z, near, 22, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > 2.4 || Math.abs(q.y - Y) > .8) { w.check(what, false, `on the way to ${x}, ${z}: ${JSON.stringify(q)}`); return false; } }
   w.check(what, true, JSON.stringify(await here(w))); return true;
 }
-const IN = [[-171.4, 95.4], [-164.6, 95.6], /* (between the crates and the bench) */ [-164.4, 99, .5], [-164.4, 105], [-164, 116], [-164, 126], [-164.8, 139.6]], LANE = [[-169.8, 146.6, .7], [-170, 156, .8], [-160, 156.7], [-150, 157], [-143, 156.9], [-137.6, 158.6], [-131.2, 161.2], [-129.2, 164.4, .7]], BACK = [[-131, 169.6], [-143, 170.3], [-155, 170.2], [-164.6, 169.6], [-166.2, 162.4], [-168.6, 157, .8]];
+const IN = [[-171.4, 95.4], /* (west round the pillar and the crates) */ [-171.4, 98.6, .6], [-170.6, 101.4, .6], [-165.6, 104.6], [-164, 116], [-164, 126], [-164.8, 139.6]], LANE = [[-169.8, 146.6, .7], [-170, 156, .8], [-160, 156.7], [-150, 157], [-143, 156.9], [-137.6, 158.6], [-131.2, 161.2], [-129.2, 164.4, .7]], BACK = [[-131, 169.6], [-143, 170.3], [-155, 170.2], [-164.6, 169.6], [-166.2, 162.4], [-168.6, 157, .8]];
 /** what he has before him when he runs that way as long as it takes: he must stand on the ground at the end, alive */
 const RUNS = [['the canteen', -173, 143.4, -90], ['the row at the kitchen', -166, 124.6, -90], ['the tubs', -166, 110.8, -90], ['the pit', -164.6, 140.6, -90], ['the wall by the gate', -130, 160, 90], ['the lane\'s west end', -176, 157, -90], ['the back lane\'s west end', -174, 169.4, -90], ['the gate', -131, 165, 90]];
 export default [
