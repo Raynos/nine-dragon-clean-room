@@ -1,5 +1,5 @@
 // The Hanging Village's great wheel by fingers on an upright phone: along the first row to the basket, up to the lip, over the planks and back down. (By keys: village-wheel.)
-export const touch = true, save = 'after-mission-6', as = { level: 14, coins: 300 }, size = { width: 390, height: 844 }, sets = [['src/districts/village-wheel/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
+export const touch = true, save = 'after-mission-6', as = { level: 14, coins: 300 }, size = { width: 390, height: 844 };
 const STICK = [86, 640];
 /** by the thumb to a place; the lens turns as the other thumb would drag it. `leaves`: the thumb lets go as soon as this is so */
 async function goes(w, x, z, near = .5, secs = 14, leaves = () => false) {

@@ -1,6 +1,6 @@
 // D16's great wheel by keys: from the Hanging Village's travel stop along its first row to the basket at the end, up to the cliff's lip, over the planks and out on the city's own terrace, and all the way
-// back; then the basket called from both ends, runs and leaps at the planks' edges, the hidden things, and the page opened again up there.
-export const save = 'after-mission-6', as = { level: 14, coins: 300 }, sets = [['src/districts/village-wheel/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
+// back; then runs and leaps at the planks' edges (one leap: at the second his umbrella opens, and with that he may go anywhere), the hidden things, and the page opened again up there.
+export const save = 'after-mission-6', as = { level: 14, coins: 300 };
 const LOW = 333.47, HIGH = 400.11, IN = [-174.3, -91];
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2) }; });
 async function goes(w, what, way, Y) {
@@ -16,7 +16,7 @@ export default [
   ['down', 220, async (w) => { await w.put([-189.6, HIGH, -88.8], Math.PI / 2, 1200); if (!(await goes(w, 'back over the planks to the basket', [...LIP].reverse(), HIGH))) return; await calls(w, true); await goes(w, 'and along the first row to the travel stop', [...ROW].reverse(), LOW); }],
   ['edges', 200, async (w) => {
     for (const [what, x, z, turn, Y] of [['the south-east corner', -177, -88.4, 45, HIGH], ['the north-east corner', -177, -93.6, 135, HIGH], ['the north rail', -181, -93.6, 180, HIGH], ['the south rail', -181.4, -88.4, 0, HIGH], ['the end of the first row', -177.4, -91.4, 90, LOW]]) {
-      await w.put([x, Y, z], turn * Math.PI / 180, 700); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(500); await w.p.keyboard.press('Space'); await w.wait(400); await w.p.keyboard.press('Space'); await w.wait(1500); await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(900); const v = await w.is();
+      await w.put([x, Y, z], turn * Math.PI / 180, 700); await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(500); await w.p.keyboard.press('Space'); await w.wait(1900); await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(900); const v = await w.is();
       w.check(`he leaps at ${what} and stands there still`, (Math.abs(v.y - Y) < 1.6 || (v.x > -176 && Math.abs(v.z + 91) < 1.5)) && v.hp > 0, w.text(v));
     }
   }],

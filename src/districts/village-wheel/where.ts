@@ -2,7 +2,7 @@
 // city: on this line nothing stands in the basket's way. City metres.
 export const LOW = 333.47, HIGH = 400.11;
 /** One word opens it: the card, the gap in the rail at the first row's end (../hanging-village/way.ts), and the wheel, which one sees from afar. It stays shut until it is walked by keys */
-export const STANDS: boolean = false;
+export const STANDS: boolean = true;
 /** the middle of the basket's floor at its two stops */ export const FOOT = { x: -174.3, y: LOW, z: -91 } as const, HEAD = { x: -174.3, y: HIGH + .02, z: -91 } as const;
 /** the basket: half its width, its height, and how high over its floor the rope holds it. m/s with him in it, and empty */ export const CAGE = { half: 1.3, high: 2.6, rope: 3.5, pace: 5.5, empty: 16 } as const;
 /** m that a landing's gate stands from the middle of the basket */ export const GATE = 1.46;
