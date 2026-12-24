@@ -7,7 +7,7 @@
 // without any, with a cooler or a pipe. Within a house they are alike, but for one in five. A flat is two windows wide, and its lamp and its curtains are its own.
 //
 // Cost: arithmetic only, no picture is read. It stands in the place of two older ones, for homes and for back walls, that were both reckoned at every dot.
-import { abs, dot, float, floor, fract, fwidth, hash, max, min, mix, select as pick, smoothstep, step, vec2, vec3 } from 'three/tsl';
+import { abs, dot, float, floor, fract, fwidth, hash, max, min, mix, select as pick, smoothstep, step, vec2, vec3, vec4 } from 'three/tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -77,4 +77,15 @@ export function concrete({ at, flat, own, base, stain, patch, y, near }: { /** a
   const joint: N = max(lines(board.x, .012), lines(board.y, .024)), q: N = fract(board).sub(.5), wide: N = fwidth(board.x), hole: N = vec2(abs(q.x).sub(.32).mul(2.4), abs(q.y).sub(.27).mul(1.2)).length(), dot1: N = smoothstep(.055, .035, hole).mul(smoothstep(.06, .015, wide)), run: N = box(abs(q.x).mul(2.4), .755, .78, .02).mul(step(.62, one)).mul(smoothstep(.06, .015, wide)).mul(select(flat, float(0), float(1)));
   const coat: N = list([[.4, .15, .09], [.2, .36, .3], [.42, .33, .15]], h(5)), painted: N = step(.62, h(11)).mul(up).mul(select(flat, float(0), float(1))).mul(patch.oneMinus()).mul(stain.mul(.5).oneMinus()).mul(.6);
   let c: N = base.mul(one.mul(.16).add(pour.mul(.3)).add(.78)); c = mix(c, coat.mul(pour.mul(.3).add(.85)), painted); c = c.mul(joint.mul(.34).oneMinus()).mul(dot1.mul(.6).oneMinus()); return mix(c, vec3(.2, .085, .035), run.mul(near.mul(.15).add(.4)));
+}
+
+/** Old paving on the city's bare ground, where people have trodden for fifty years: flags of worn stone, each another grey and a little askew in height, moss in the joints, some gone and earth in
+ *  their place. x, y, z: the colour, w: how much of the ground it covers (0 where it has broken up) */
+export function oldPaving({ at, earth, slow, grit, close }: { /** the ground, m */ at: N; earth: N; /** a slow noise, 0 to 1: where the paving still holds */ slow: N; /** a fine one */ grit: N; /** 1 near by, 0 from afar */ close: N }): N {
+  const row: N = floor(at.y.div(.74)), cell: N = vec2(at.x.div(1.16).add(hash(row.add(3100)).mul(.8)), at.y.div(.74)), one: N = hash(floor(cell.x).mul(13).add(row.mul(173)).add(7700)), two: N = fract(one.mul(71)), q: N = fract(cell).sub(.5);
+  const blur: N = fwidth(at.x).add(fwidth(at.y)), seen: N = smoothstep(.55, .12, blur), wide: N = float(.028).add(grit.mul(.03)), edge: N = max(abs(q.x).mul(1.16).sub(float(.58).sub(wide)), abs(q.y).mul(.74).sub(float(.37).sub(wide))), joint: N = smoothstep(blur.mul(-.7).sub(.006), blur.mul(.7).add(.006), edge).mul(seen);
+  const holds: N = smoothstep(.62, .52, slow.add(grit.sub(.5).mul(.12))), gone: N = step(.93, two).mul(seen), stone: N = mix(vec3(.15, .145, .135), vec3(.27, .25, .22), mix(float(.5), one, seen)).mul(grit.mul(.5).mul(close).add(float(1).sub(close.mul(.22))));
+  // a worn edge catches the light, and the middle where everybody walks is a little paler
+  const rim: N = smoothstep(-.05, -.012, edge).mul(joint.oneMinus()).mul(close).mul(.2), moss: N = mix(vec3(.05, .056, .026), vec3(.085, .09, .038), grit);
+  return vec4(mix(mix(stone.mul(rim.add(1)), moss, joint), earth, gone), holds);
 }

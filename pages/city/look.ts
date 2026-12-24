@@ -9,7 +9,7 @@ import * as THREE from 'three/webgpu';
 import { abs, attribute, cameraPosition, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorld, positionWorld, select, smoothstep, step, texture, vec2, vec3 } from 'three/tsl';
 import { commonList } from '../../src/look/common';
 import { bakeNoise } from '../../src/look/noise';
-import { concrete, facade, roofTop } from './facade';
+import { concrete, facade, oldPaving, roofTop } from './facade';
 import { bayOf, digitAt, lampOf, shopFront } from './fronts';
 import { ROWS, letters } from './letters';
 
@@ -80,8 +80,16 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
   const broad = fract(big.r.mul(1.9).add(p.y.mul(0.083)).add(mid.g.mul(0.25))) as unknown as F, shelf = smoothstep(0.8, 0.94, broad).mul(smoothstep(0.94, 1, broad).oneMinus()) as unknown as F, cleft = smoothstep(0.46, 0.66, texture(noise, vec2(along.mul(0.019).add(big.g.mul(0.06)), p.y.mul(0.0045))).b) as unknown as F, face = mix(stone.mul(shelf.mul(0.55).oneMinus()).mul(cleft.mul(0.5).oneMinus()).mul(big.g.mul(0.6).add(0.72)), scrub, smoothstep(0, 0.12, broad).mul(smoothstep(0.12, 0.26, broad).oneMinus()).mul(smoothstep(0.42, 0.56, mid.r)).mul(0.8)) as unknown as V;
   const steep = select(as.equal(4), step(normalWorld.y.abs(), 0.45), float(0)) as unknown as F, room = vec2(along.div(2.7), p.y.div(3.1)), cell = floor(room), dug = hash(cell.x.add(8000).add(cell.y.mul(71))) as unknown as F, among = step(0.76, hash(floor(cell.x.div(5)).add(900).add(floor(cell.y.div(3)).mul(47)))), at = fract(room), blurX = fwidth(room.x).max(0.004), blurY = fwidth(room.y).max(0.004);
   const mouth = smoothstep(float(0.17).sub(blurX), float(0.17).add(blurX), abs(at.x.sub(0.5))).oneMinus().mul(smoothstep(float(0.19).sub(blurY), float(0.19).add(blurY), abs(at.y.sub(0.45))).oneMinus()).mul(among).mul(step(0.35, dug)).mul(steep) as unknown as F;
-  m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(mix(vec3(1, 0.5, 0.2), vec3(1, 0.7, 0.4), fract(dug.mul(37))).mul(mouth).mul(step(0.55, dug)).mul(0.9).mul(lit as F)) as unknown as V;
-  c = select(as.equal(4), mix(mix(face, vec3(0.03, 0.03, 0.035), mouth).mul(pores), rough.mul(mix(float(1), grit.r.mul(0.4).add(grit.g.mul(0.35)).add(0.62), close)), moss), c) as unknown as V;
+  // (close by each is a window, not a lit square: a frame with a bar across and one up, curtains drawn back, and a rim of masonry where they broke through)
+  const inX = at.x.sub(0.5).div(0.17) as unknown as F, inY = at.y.sub(0.45).div(0.19) as unknown as F, bars = max(step(0.86, max(abs(inX), abs(inY))), max(step(abs(inX), 0.06), step(abs(inY.sub(0.3)), 0.05))).mul(close) as unknown as F, drawn = smoothstep(fract(dug.mul(91)).mul(0.6).add(0.15), 0.95, abs(inX)).mul(0.6).add(smoothstep(-0.4, 1, inY).mul(0.25)).mul(close) as unknown as F;
+  const masonry = step(max(abs(at.x.sub(0.5)).div(0.205), abs(at.y.sub(0.445)).div(0.23)), 1).mul(among).mul(step(0.35, dug)).mul(steep).mul(mouth.oneMinus()).mul(close) as unknown as F;
+  m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(mix(vec3(1, 0.5, 0.2), vec3(1, 0.7, 0.4), fract(dug.mul(37))).mul(mouth).mul(bars.oneMinus()).mul(drawn.oneMinus()).mul(step(0.55, dug)).mul(0.9).mul(lit as F)) as unknown as V;
+  // (level ground is no meadow in a walled city: old paving, with earth where it has gone)
+  const bare = rough.mul(mix(float(1), grit.r.mul(0.4).add(grit.g.mul(0.35)).add(0.62), close)) as unknown as V, paved = oldPaving({ at: p.xz, earth: bare, slow: big.r.mul(0.5).add(mid.r.mul(0.5)), grit: grit.r, close }), level = paved.w.mul(step(0.985, normalWorld.y)) as unknown as F;
+  // (and the rock breaks up close by: thin beds with a pale upper edge and shade below each, and cracks across them)
+  const bed = fract(p.y.mul(1.25).add(mid.r.mul(2.2)).add(grit.r.mul(0.5))) as unknown as F, lip = smoothstep(0.8, 0.95, bed).mul(smoothstep(0.95, 1, bed).oneMinus()), under = smoothstep(0.22, 0, bed), crack = smoothstep(0.035, 0, abs(texture(noise, vec2(along.mul(0.23).add(grit.g.mul(0.06)), p.y.mul(0.11))).g.sub(0.5))) as unknown as F;
+  const hewn = face.mul(lip.mul(0.5).sub(under.mul(0.4)).sub(crack.mul(0.45)).mul(close).add(1)).mul(mix(float(1), fine.a.mul(0.6).add(0.7), by)) as unknown as V, built = mix(hewn, vec3(0.2, 0.185, 0.16).mul(grit.a.mul(0.4).add(0.75)), masonry) as unknown as V;
+  c = select(as.equal(4), mix(mix(built, mix(vec3(0.03, 0.03, 0.035), vec3(0.12, 0.085, 0.05), bars), mouth).mul(pores), mix(bare, (paved.xyz as unknown as V).mul(pores), level), moss), c) as unknown as V;
   m.colorNode = c;
   return m;
 }

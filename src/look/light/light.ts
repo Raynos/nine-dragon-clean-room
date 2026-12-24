@@ -4,7 +4,7 @@ import { did } from '../../core/works';
 import { common } from '../common';
 import * as THREE from 'three/webgpu';
 import { cameraPosition, clamp, dot, float, max, mix, normalize, positionWorld, smoothstep, sqrt, vec3 } from '../tsl';
-import { normalWorld, roughness } from 'three/tsl';
+import { diffuseColor, normalWorld, roughness } from 'three/tsl';
 import { LAMP, type Sun } from './bake';
 import { burning } from './hours';
 import { Grids, PHONE, FINE, COARSE } from './grids';
@@ -23,14 +23,20 @@ export interface Source { at: readonly [number, number, number]; colour: readonl
 export const burnsAt = (lamps: readonly Source[], open: ArrayLike<number>, day: number): Float32Array => Float32Array.from(open, (o, i) => (lamps[i]?.inside ? 1 : burning(o, day)));
 export const pack = (all: readonly Source[]): Float32Array => Float32Array.from(all.flatMap((s) => [...s.at, s.reach, ...s.colour.map((c) => c * s.power), s.circuit ?? 0]));
 
+/** what a thing gives back (what falls on it times its colour) from which on it needs no help */ const DARKEST = .2; /** how much of the shade's floor falls on whoever and whatever has come into the place (`userData.guest`) */ const GUESTS = .36;
 class CityLightNode extends (THREE as N).AnalyticLightNode {
   static get type(): string { return 'CityLightNode'; }
   setup(builder: N): void {
-    const { grids, near, sky, ground, gain, thrown, round, shine, lift, fill, wide, parts, mirrored } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
+    const { grids, near, sky, ground, gain, thrown, round, shine, lift, fill, wide, shade, parts, mirrored } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
     context.reflectedLight.directDiffuse.toStack(); context.reflectedLight.directSpecular.toStack();
     if (parts.grid) {
       const g = grids.read(p, n), up: N = n.y.mul(0.5).add(0.5), all: N = mix(ground, sky, up).mul(mix(g.sky, sqrt(max(g.sky, 0)), (fill as N).mul(.5)).mul((lift as N).x).add((lift as N).y).add((fill as N).mul(.05)));
-      context.irradiance.addAssign(g.lamps.mul(near.rest(p)).mul(gain).add(g.bounce.mul(thrown)).add(g.back.mul(round)).add(all));
+      const comes: N = g.lamps.mul(near.rest(p)).mul(gain).add(g.bounce.mul(thrown)).add(g.back.mul(round)).add(all);
+      // (the darkest a thing may look, whatever its colour and whatever falls on it: cool, a little less from below and on every second side, or a corner has no edge. In a room the sky is 0, and this with it)
+      const grey: N = vec3(.3, .55, .15), own: N = dot((diffuseColor as N).rgb, grey), none: N = smoothstep(0, DARKEST, dot(comes, grey).mul(own)).oneMinus().mul(clamp((sky as N).b.mul(4), 0, 1)), side: N = n.y.mul(.2).add(n.x.mul(.16)).add(n.z.mul(.09)).add(.8);
+      context.irradiance.addAssign(comes);
+      // (laid on as if a lamp threw it: soaked ground lets hardly any of the sky in, and stayed black. People get less of it and it is grey: they are the dark figures before the wall, in the colours of their cloth)
+      const floor: N = builder.material?.userData.guest ? vec3(dot(shade as N, grey)).mul(GUESTS) : shade; context.reflectedLight.directDiffuse.addAssign(floor.mul(none).mul(side).div(own.add(.03)).mul((diffuseColor as N).rgb).div(Math.PI));
       // what a wet face mirrors when no true mirror is there: the light of the air along the way it looks, soft
       const eye: N = normalize(p.sub(cameraPosition)), r: N = eye.sub(n.mul(dot(eye, n).mul(2))), one = grids.air(p.add(r.mul(2.6))), two = grids.air(p.add(r.mul(7.5)));
       const soft: N = mirrored ? float(1).sub(mirrored(p).mul(clamp(n.y, 0, 1))) : float(1);
@@ -56,6 +62,8 @@ export class CityLight extends THREE.Light {
   readonly sky = common(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = common(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = common(0.4); /** the same for light that walls throw back, from one side and from all round: more by day (hours.ts) */ readonly thrown = common(0.4); readonly round = common(new THREE.Color(0, 0, 0)); readonly shine = common(0.4);
   /** the open sky's part on every face: times this, and at least so much of it, so that no wall sinks to black */
   readonly lift = common(new THREE.Vector2(1, 0));
+  /** what a thing in the deepest shade gives back at least: 10 m into the dark one still tells wall, door and man apart. Black: nothing (the missions' own places are lit by hand) */
+  readonly shade = common(new THREE.Color(0, 0, 0));
   /** at least so much of the sky at this hour (hour-light.ts), whatever the eye is used to */
   least = 0;
   /** 0 by evening and night, 1 in full day: more sky gets in where only a little of it is seen, as under an awning or in the front of a shop. The open ground gains nothing.
