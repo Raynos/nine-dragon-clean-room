@@ -75,6 +75,30 @@ import { people as terracePeople } from '../../src/districts/lantern-terrace/peo
 import * as terrace from '../../src/districts/lantern-terrace/plan';
 import * as terraceShapes from '../../src/districts/lantern-terrace/shapes';
 import { zone as terraceZone } from '../../src/districts/lantern-terrace/zone';
+import { card as lowCard } from '../../src/districts/low-bridge/card';
+import { people as lowPeople } from '../../src/districts/low-bridge/people';
+import * as low from '../../src/districts/low-bridge/plan';
+import * as lowShapes from '../../src/districts/low-bridge/shapes';
+import { ARCADE, by, LANE } from '../../src/districts/low-bridge/where';
+import { zone as lowZone } from '../../src/districts/low-bridge/zone';
+import { card as damCard } from '../../src/districts/north-dam/card';
+import { people as damPeople } from '../../src/districts/north-dam/people';
+import * as dam from '../../src/districts/north-dam/plan';
+import * as damShapes from '../../src/districts/north-dam/shapes';
+import { M as damM } from '../../src/districts/north-dam/where';
+import { zone as damZone } from '../../src/districts/north-dam/zone';
+import { card as cliffCard } from '../../src/districts/north-road/card';
+import { people as cliffPeople } from '../../src/districts/north-road/people';
+import * as cliff from '../../src/districts/north-road/plan';
+import * as cliffShapes from '../../src/districts/north-road/shapes';
+import { M as cliffM } from '../../src/districts/north-road/where';
+import { zone as cliffZone } from '../../src/districts/north-road/zone';
+import { card as eastCard } from '../../src/districts/north-road-east/card';
+import { people as eastPeople } from '../../src/districts/north-road-east/people';
+import * as east from '../../src/districts/north-road-east/plan';
+import * as eastShapes from '../../src/districts/north-road-east/shapes';
+import { M as eastM } from '../../src/districts/north-road-east/where';
+import { zone as eastZone } from '../../src/districts/north-road-east/zone';
 import { card as laneCard } from '../../src/districts/radio-lane/card';
 import { people as lanePeople } from '../../src/districts/radio-lane/people';
 import * as lane from '../../src/districts/radio-lane/plan';
@@ -90,6 +114,8 @@ import { card as stalls } from '../../src/districts/shutter-street/card';
 import { groundOf } from '../../src/zone/city/territory';
 
 type XZ = readonly [number, number];
+/** a line along the north road, so far beside its middle */
+const beside = (m: typeof damM, from: number, to: number, across: number): XZ[] => { const n = Math.ceil((to - from) / 6); return Array.from({ length: n + 1 }, (_, i) => { const { at } = m.on(from + (to - from) * i / n, across); return [at[0], at[2]] as const; }); };
 /** `ways`: lines from corner to corner that he walks without a stop, and how wide they are at the least */
 const PARTS = [
   { card: terraceCard, people: terracePeople, zone: terraceZone, q: terrace.QUARTER, made: terraceShapes, ways: [{ wide: 4.9, along: [[-37.2, 171], [-38.6, 186], [-38.6, 245]] }, { wide: 4.9, along: [[-19.85, 171], [-19.85, 246]] }, { wide: 5.5, along: [[-15, 165.4], [-6, 165.4]] }, { wide: 1.8, along: [[-38, 248.1], [-6, 248.1]] }, { wide: 5, along: [[-33, 242], [-25, 242]] }, { wide: 3, along: [[-33.6, 156], [-35, 160]] }, { wide: 5, along: [[-34, 163.6], [-16, 163.6]] }] as { wide: number; along: XZ[] }[] },
@@ -107,6 +133,10 @@ const PARTS = [
   { card: yardCard, people: yardPeople, zone: yardZone, q: yard.QUARTER, made: yardShapes, ways: [{ wide: 2.4, along: [[135.7, -9.6], [135.2, -4], [134.8, 2]] }, { wide: 1.9, along: [[134.8, 1.6], [135.5, 4.6], [135.2, 7.8], [133.2, 11.4]] }, { wide: 2.4, along: [[132.4, 14], [132.8, 19]] }] as { wide: number; along: XZ[] }[] },
   { card: birdCard, people: birdPeople, zone: birdZone, q: bird.QUARTER, made: birdShapes, ways: [{ wide: 4.4, along: [[192.6, 184], [193, 191]] }, { wide: 4.4, along: [[193, 191], [193, 205]] }, { wide: 3, along: [[192, 207], [192, 217]] }, { wide: 5, along: [[193.6, 221.5], [193.8, 235]] }, { wide: 2.5, along: [[200, 191], [200, 198]] }, { wide: 2.6, along: [[199.8, 204], [200.6, 219], [200.8, 235]] }] as { wide: number; along: XZ[] }[] },
   { card: bankCard, people: bankPeople, zone: bankZone, q: bank.QUARTER, made: bankShapes, ways: [{ wide: 2.7, along: [west(5, 3, 3), west(6, 1, 3), west(6, 5, 3), west(7, 3, 3), west(8, 3, 3), west(9, 3, 3)] }, { wide: 1.8, along: [west(10, 5.4, .3), west(11, 1, .1), west(11, 5, 0), west(12, 2, 0)] }, { wide: 2.1, along: [west(12, 6.6, .8), west(13, 3, .9), west(13, 8, .9), west(14, 4, 3)] }, { wide: 2, along: [[-66, 119.5], [-57.2, 119.5]] }] },
+  { card: lowCard, people: lowPeople, zone: lowZone, q: low.QUARTER, made: lowShapes, ways: [{ wide: 2.4, along: [by(ARCADE, -.8, 2.6), by(ARCADE, -.8, 17)] }, { wide: 2.6, along: [by(ARCADE, -.8, 17), [-113.6, -7.4], [-95, -.8]] }, { wide: 4, along: [[-95, -.8], [-50, -.8]] }, { wide: 1.9, along: LANE }] },
+  { card: cliffCard, people: cliffPeople, zone: cliffZone, q: cliff.QUARTER, made: cliffShapes, road: true, ways: [{ wide: 4.4, along: beside(cliffM, .5, cliffM.LONG - .5, 0) }] },
+  { card: damCard, people: damPeople, zone: damZone, q: dam.QUARTER, made: damShapes, road: true, ways: [{ wide: 4.4, along: beside(damM, 6, 99, 1) }, { wide: 2.6, along: beside(damM, 99, 121, 3) }, { wide: 4.4, along: beside(damM, 121, damM.LONG - 6, 1) }] },
+  { card: eastCard, people: eastPeople, zone: eastZone, q: east.QUARTER, made: eastShapes, road: true, ways: [{ wide: 4.4, along: beside(eastM, .5, eastM.LONG - .5, 0) }] },
   { card: ringCard, people: ringPeople, zone: ringZone, q: ring.QUARTER, made: ringShapes, ways: [{ wide: 5, along: Array.from({ length: 33 }, (_, i) => on(-180 + i * 11.25, 23.8)) }, { wide: 3, along: [on(0, 23), on(0, 16)] }, { wide: 3, along: [on(-135, 23), on(-135, 10)] }] },
 ];
 const yawOf = (b: Solid): number => (b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0);
@@ -114,7 +144,7 @@ const within = (b: Solid, x: number, z: number, more = 0): boolean => { const ya
 /** places every `step` m along such a line, and the way it runs there */
 const places = (along: readonly XZ[], step: number): [x: number, z: number, dx: number, dz: number][] => along.slice(1).flatMap(([bx, bz], i) => { const [ax, az] = along[i]!, long = Math.hypot(bx - ax, bz - az), n = Math.ceil(long / step); return Array.from({ length: n + 1 }, (_, k): [number, number, number, number] => [ax + (bx - ax) * k / n, az + (bz - az) * k / n, (bx - ax) / long, (bz - az) / long]); });
 
-describe.each(PARTS)('$card.id', ({ card, people, zone, q, made, ways }) => {
+describe.each(PARTS)('$card.id', ({ card, people, zone, q, made, ways, ...more }) => {
   const THINGS = made.stood().filter((b) => b.tone !== 'floor' && b.y - b.hy < q.y + 2.4) /* (not a stage he can stand on, nor the rail of a ledge over his head) */, FLOOR = made.ground().filter((s) => s.tone === 'floor'), Y = q.y;
   const thing = (x: number, z: number, more: number): Solid | undefined => THINGS.find((b) => within(b, x, z, more)), paved = (x: number, z: number): boolean => FLOOR.some((b) => within(b, x, z));
   test('its ways are paved without a hole, and as wide as they should be', () => {
@@ -132,13 +162,14 @@ describe.each(PARTS)('$card.id', ({ card, people, zone, q, made, ways }) => {
     for (const { id, along } of people.rounds) for (const [x, z] of places(along.map((p) => [p.x, p.z] as const), .2)) { expect(paved(x, z), `${id} ${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(true); expect(thing(x, z, .25), `${id} ${x.toFixed(1)}, ${z.toFixed(1)}`).toBeUndefined(); }
   });
   test('its gang stands free, and nobody of the street in its midst', () => {
-    const { box, bands } = zone.camps[0]!; for (const { at: p } of bands.flat()) { expect(paved(p.x, p.z)).toBe(true); expect(thing(p.x, p.z, .4)).toBeUndefined(); expect(p.x > box.min.x && p.x < box.max.x && p.z > box.min.z && p.z < box.max.z).toBe(true); }
+    if (!zone.camps.length && 'road' in more) return; const { box, bands } = zone.camps[0]!; for (const { at: p } of bands.flat()) { expect(paved(p.x, p.z)).toBe(true); expect(thing(p.x, p.z, .4)).toBeUndefined(); expect(p.x > box.min.x && p.x < box.max.x && p.z > box.min.z && p.z < box.max.z).toBe(true); }
     for (const { id, at: p } of people.stands) expect(p.x < box.min.x || p.x > box.max.x || p.z < box.min.z - 3 || p.z > box.max.z + 3, id).toBe(true);
   });
-  test('his places are free, on the paving and on the district\'s own ground', () => { for (const [name, { at: p }] of Object.entries(card.spots).filter(([, m]) => m.at.y < Y + 1)) { if (!name.endsWith('-keeper')) { expect(paved(p.x, p.z), name).toBe(true); expect(thing(p.x, p.z, .25), name).toBeUndefined(); } expect(groundOf(p), name).toBe(card.partOf); expect(p.y - Y).toBeCloseTo(.05); } });
-  test('there is a reason to go there', () => { const { finds, camps, jobs, keepers } = zone; expect(camps.length).toBeGreaterThan(0); expect(jobs.length).toBeGreaterThan(2); expect(finds!.views.length).toBeGreaterThan(1); expect(finds!.hidden.length).toBeGreaterThan(2); expect(keepers!.length).toBeGreaterThan(0); });
+  test('his places are free, on the paving and on the district\'s own ground', () => { for (const [name, { at: p }] of Object.entries(card.spots).filter(([, m]) => m.at.y < Y + 1)) { if (!name.endsWith('-keeper')) { expect(paved(p.x, p.z), name).toBe(true); expect(thing(p.x, p.z, .25), name).toBeUndefined(); } expect([card.partOf, /* (a way from one district into the next lies on the ground of both) */ ...(card.id === 'low-bridge' ? ['the-well'] : [])], name).toContain(groundOf(p)); expect(p.y - Y).toBeCloseTo(.05); } });
+  test('there is a reason to go there', () => { if ('road' in more) return; /* (the north road's three pieces together, below) */ const { finds, camps, jobs, keepers } = zone; expect(camps.length).toBeGreaterThan(0); expect(jobs.length).toBeGreaterThan(2); expect(finds!.views.length).toBeGreaterThan(1); expect(finds!.hidden.length).toBeGreaterThan(2); expect(keepers!.length).toBeGreaterThan(0); });
   test('what it draws', () => { const { look, lamps } = made.shapes({ phone: false }); let n = 0; for (const s of [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet]) n += s?.triangles ?? 0; console.log(card.id, n, 'triangles,', lamps.length, 'lamps'); expect(n).toBeLessThan(430_000); expect(lamps.length).toBeLessThan(180); });
 });
+test('there is a reason to go over the north road', () => { const all = [cliffZone, damZone, eastZone]; expect(all.flatMap((z) => z.camps)).toHaveLength(1); expect(all.flatMap((z) => z.jobs).length).toBeGreaterThan(5); expect(all.flatMap((z) => z.finds!.views).length).toBeGreaterThan(2); expect(all.flatMap((z) => z.finds!.hidden).length).toBeGreaterThan(5); });
 test('the square and the street between them know the same ways', () => {
   for (const { card } of PARTS.filter((p) => p.card.partOf === square.id)) { const here = card.ways!.find((w) => w.to === square.id)!, there = square.ways!.find((w) => w.to === card.id)!; expect(Math.hypot(there.at.x - here.at.x, there.at.z - here.at.z), card.id).toBeLessThan(1); expect(stalls.joins!.filter((j) => j.to === card.id)).toHaveLength(card.joins!.length); }
 });
