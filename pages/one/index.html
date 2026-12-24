@@ -13,12 +13,20 @@
   (() => {
     const root = document.documentElement, KEY = 'one.again', get = window.fetch.bind(window), rest = (ms) => new Promise((r) => setTimeout(r, ms)), missing = new Set(); let was = '', idle = 0, why = '', on = false, had = 0;
     try { had = Number(sessionStorage.getItem(KEY)) || 0; } catch { had = 9; }
+    // A file whose name is made of what is in it is never another one. So it comes out of the browser's own store, however old, without a question to the server: GitHub lets a file be kept for ten minutes only, and after every
+    // publish it calls all of them new, 60 MB for whoever comes back. The page itself always comes from the server and names its files, so old and new can't mix. An answer that is no file is asked for anew, and after two
+    // starts that failed all of it is. To switch it off for everybody: `STORED = null`
+    const STORED = /\/assets\/[\w.-]+-[\w-]{8}\.\w+$|\/films\/[\da-f]{8}-[\da-f]{8}\.city\.gz$/;
+    const asks = async (what, how) => {
+      const at = String(what?.url ?? what).split(/[?#]/)[0]; if (had > 2 || !STORED?.test(at) || (how?.method ?? what?.method ?? 'GET') !== 'GET' || (how?.cache ?? what?.cache ?? 'default') !== 'default') return get(what, how);
+      const r = await get(what, { ...how, cache: had < 2 ? 'force-cache' : 'reload' }); return r.ok || r.status > 499 || had === 2 ? r : get(what, { ...how, cache: 'reload' });
+    };
     window.fetch = async (what, how) => {
       for (const ms of [400, 1200, 3000]) {
-        try { const r = await get(what, how); /* (a new version went out while he plays, and took it away) */ if (r.status === 404 && /\/assets\//.test(r.url)) { window.fileGone = r.url; dispatchEvent(new Event('filegone')); /* (newer.ts) */ } if (r.status < 500 || (how?.method ?? what?.method ?? 'GET') !== 'GET') return r; } catch (e) { if (how?.signal?.aborted || e?.name === 'AbortError' || (how?.method ?? what?.method ?? 'GET') !== 'GET') throw e; }
+        try { const r = await asks(what, how); /* (a new version went out while he plays, and took it away) */ if (r.status === 404 && /\/assets\//.test(r.url)) { window.fileGone = r.url; dispatchEvent(new Event('filegone')); /* (newer.ts) */ } if (r.status < 500 || (how?.method ?? what?.method ?? 'GET') !== 'GET') return r; } catch (e) { if (how?.signal?.aborted || e?.name === 'AbortError' || (how?.method ?? what?.method ?? 'GET') !== 'GET') throw e; }
         await rest(ms);
       }
-      return get(what, how);
+      return asks(what, how);
     };
     const comes = async (at) => { for (const ms of [500, 1500, 3000]) { await rest(ms); try { const r = await get(at, { cache: 'reload' }); if (r.ok || r.status === 404) return; /* (gone for good: the page as it is now names others) */ } catch { /* once more */ } } };
     // (in the middle of a mission too: its save is at this beat)
