@@ -35,7 +35,8 @@ export const AGREED = {
   23: { head: 'fung', until: 'the ending', ways: 1, stories: 0, why: 'its head, Fung, waits for the ending, which her quarrel gives away. One way on foot is enough, the stair up from the Hanging Village. And no side story is asked: the script gives it none. The Tenth Family plays in a freight yard 350 m below it' },
 };
 /** A head whose district is not one of the 24: by his own name */
-export const APART = { kwok: { until: 'mission 15', why: 'Kwok of the Carp waits for mission 15, which his quarrel is about, and the Carp is not in the city' } };
+/** @type {Record<string, { until: string, why: string }>} */
+export const APART = {};
 /** what is missing, from the numbers alone: [for "open", for "finished"] */
 export function lacks(d) {
   const less = AGREED[d.number] ?? {}, open = [], end = [], want = (list, has, least, what, many = `${what}s`) => { if (has < least) list.push(least === 1 ? what : `${least - has} ${least - has === 1 ? what : many}`); };

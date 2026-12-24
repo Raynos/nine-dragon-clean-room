@@ -102,7 +102,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (whole, and shut until missions 2 to 15 are in the city as well)
-  untried: true, quest: ID, giver: 'siu', roles: {}, before: act, places: { 'engine-four-mast': LIFT, 'sun-wheel': DOORWAY, 'zhen-ridge-end': HIS, 'rich-tower-ledge': SPAN.at(-1)! },
+  quest: ID, giver: 'siu', roles: {}, before: act, places: { 'engine-four-mast': LIFT, 'sun-wheel': DOORWAY, 'zhen-ridge-end': HIS, 'rich-tower-ledge': SPAN.at(-1)! },
   acts: { lift: act, door: act, sun: act, ridge: act, climb: act },
   // (the company's two men walk the boards on which Siu stands)
   rests: zone.camps.filter((c) => c.roof).map((c) => c.id),

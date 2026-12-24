@@ -95,7 +95,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (whole, and shut until the missions before it are in the city as well)
-  untried: true, quest: ID, giver: 'kwan', roles: {}, before: act, /* (both are told by its beats, and lie where he never stands: he would be done with the step by being there) */ places: { 'garden-ballroom': LEDGE_AT.to(-1.2, 0, LEDGE.window.z - 6), 'new-tower-lift': { x: 76.5, y: 250, z: 140 } }, acts: { climb: act, dance: act, cells: act, mok: act, tonight: act },
+  quest: ID, giver: 'kwan', roles: {}, before: act, /* (both are told by its beats, and lie where he never stands: he would be done with the step by being there) */ places: { 'garden-ballroom': LEDGE_AT.to(-1.2, 0, LEDGE.window.z - 6), 'new-tower-lift': { x: 76.5, y: 250, z: 140 } }, acts: { climb: act, dance: act, cells: act, mok: act, tonight: act },
   // (they walk their round on the last lawn otherwise)
   rests: ['cloud-gardens.round'],
   begin(t) {

@@ -120,7 +120,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (shut until it has been walked whole by keys)
-  untried: true, quest: ID, giver: 'sze', roles: {}, before: act, places: { 'start-square': BACK_AT.square, 'plank-path': PATH_AT.to(0.8, 0, WAY.sits), 'rope-anchor': ANCHOR_AT.to(ANCHOR.his.x, TOP, ANCHOR.his.z), 'fong-round-table': PALACE_AT.to(PALACE.seat.x, 0, PALACE.seat.z) },
+  quest: ID, giver: 'sze', roles: {}, before: act, places: { 'start-square': BACK_AT.square, 'plank-path': PATH_AT.to(0.8, 0, WAY.sits), 'rope-anchor': ANCHOR_AT.to(ANCHOR.his.x, TOP, ANCHOR.his.z), 'fong-round-table': PALACE_AT.to(PALACE.seat.x, 0, PALACE.seat.z) },
   acts: { ropes: act, sze: act, saw: act, supper: act, chopsticks: act, out: act }, rests: ['hanging-village.patrol'],
   begin(t) {
     const { o } = t, { visit } = o, own = (scene: string): string => (scene.includes('/') ? scene : `${ID}/${scene}`), mine = new Mine(o.game); let counted = 0;

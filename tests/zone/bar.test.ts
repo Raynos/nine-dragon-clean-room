@@ -25,7 +25,7 @@ it('asks one way of two districts and no story of four, and says why', () => {
 });
 it('names the heads that wait as waiting, not as missing, and none of them stands open in the city', () => {
   const d = { ...full, number: 21, head: 'closed' }; expect(lacks(d)[1].join()).not.toMatch(/its head/); expect(lacks({ ...d, number: 6 })[1].join()).toMatch(/its head/); expect(sheet(d)).toMatch(/agreed .*Mak, waits for mission 18/);
-  expect(waiting()).toMatch(/mak \(until mission 18\), fung \(until the ending\), kwok \(until mission 15\)/);
+  expect(waiting()).toMatch(/mak \(until mission 18\), fung \(until the ending\)/);
   const files = import.meta.glob<string>('../../src/zone/open/*.ts', { eager: true, query: '?raw', import: 'default' }), heads = [...Object.values(AGREED as Record<string, { head?: string }>).flatMap((a) => a.head ?? []), ...Object.keys(APART)];
   for (const id of heads) { const text = files[`../../src/zone/open/${id}.ts`]; if (text !== undefined) expect(text, `${id} waits: see AGREED in tools/zone/bar.mjs`).toMatch(/\bclosed: true\b|\bopen(: |\()/); }
 });

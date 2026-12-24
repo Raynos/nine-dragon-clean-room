@@ -104,7 +104,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (shut: nobody has played it through in the city by keys, and the missions before it are not all there)
-  untried: true, quest: ID, giver: 'zhen', roles: {}, before: act,
+  quest: ID, giver: 'zhen', roles: {}, before: act,
   places: { 'red-door-frame': RED_DOOR.to(0, 0.05, 1), 'new-tower-gate': BEGIN }, acts: { forty: act, home: act },
   begin(t) {
     const { visit } = t.o, own = (scene: string): string => (scene.includes('/') ? scene : `${ID}/${scene}`);
