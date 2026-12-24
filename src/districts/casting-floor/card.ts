@@ -9,7 +9,7 @@ import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
 import { DOOR, SAND, Y } from './where';
 
-/** shut until it was walked by keys from end to end */ export const STANDS = false;
+/** walked by keys from end to end on 24 December */ export const STANDS = true;
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: Y + .05, z }, facing: facing * Math.PI / 180 }), [x0, x1, z0, z1] = SAND;
 export const card: Card = {
   ...(STANDS ? { open: true } : {}), id: 'casting-floor', partOf: 'foundry', number: 11, name: 'The Foundry', /* (no stop of its own; the canteen is 80 m away) */ stops: {},

@@ -1,11 +1,6 @@
 // The casting floor by keys, for somebody of level 11: from the slag road between the pillars and round by the beds to the bench; over the running iron; the crew; the moulding boxes; the three hidden things; back out.
 import { whole } from './by-a-slow-hand.mjs';
 export const save = 'after-mission-6', as = { level: 11, coins: 600 };
-/** it is shut still: its card, and the way in from the slag road */
-export const sets = [
-  ['src/districts/casting-floor/card.ts', 'STANDS = false', 'STANDS = true'],
-  ['src/districts/slag-road/card.ts', "high: 3.6, over: 6, to: 'foundry-homes' }", "high: 3.6, over: 6, to: 'foundry-homes' }, { at: { x: -121.6, y: Y, z: 72 }, facing: Math.PI, wide: 4.6, high: 3.4, to: 'casting-floor' }"],
-];
 const Y = 64.1, CREW = 'casting-floor.crew', RAD = Math.PI / 180;
 const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2) }; }), heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 async function goes(w, what, way) { for (const [x, z, near = .8] of way) { await heals(w); await w.e.walk(x, z, near, 22, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > 2 || Math.abs(q.y - 64) > .5) return w.check(what, false, `on the way to ${x}, ${z}: ${JSON.stringify(q)}`); } return w.check(what, true, JSON.stringify(await here(w))); }
