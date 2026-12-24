@@ -1,4 +1,4 @@
-// What a place of missions 2 to 6 sounds like while nobody does anything: which layers of sound.ts, and how loud. By the place, and by the beat where
+// What a place of missions 2 to 20 sounds like while nobody does anything: which layers of sound.ts, and how loud. By the place, and by the beat where
 // a beat sounds different from the place it is in. Mission 1 has a table of its own (sound.ts, BEATS).
 //
 // By measure: a spoken line comes out at -22 LUFS, the quietest of them at -23. All layers of a bed together stay at -33 or under, 10 below those.
@@ -10,6 +10,7 @@ import type { Mix } from './sound';
 export const LIFT = 10 ** (4 / 20);
 export type Bed = readonly [Mix, secs: number];
 const at = (mix: Mix, secs = 2.5): Bed => [mix, secs];
+/** the same for several beats: in the city some missions name the beat only */ const each = (beats: readonly string[], bed: Bed): Record<string, Bed> => Object.fromEntries(beats.map((b) => [b, bed]));
 /** the stair street and the theatre's steps in heavy rain; `house`: how much of the audience comes out through the door */
 const RAIN: Mix = { rain: 0.55, wind: 0.1, below: 0.1 }, door = (house: number, rain = 0.45, secs = 4): Bed => at({ ...RAIN, rain, house }, secs);
 /** the stair street before the red door, wet and dripping, with the market under it */ const STAIR: Mix = { town: 0.7, market: 0.2, drips: 0.3, below: 0.1 };
@@ -39,10 +40,20 @@ export const BEDS: Readonly<Record<string, Readonly<Record<string, Bed>>>> = {
   m7: { gap: at({ town: 0.5, wind: 0.14, dust: 0.2, below: 0.1 }), heap: at({ dust: 0.35, drips: 0.35, below: 0.24 }, 1), lift: at({ wind: 0.36, town: 0.42, hum: 0.16, below: 0.08 }), room: at({ inside: 0.35, hum: 0.12, below: 0.1 }, 1), roofs: at({ ...HIGH, wind: 0.36, town: 0.5 }), evening: at(EVENING) },
   // (the Foundry's street and its hall are the city's own; her room over the works; and the hall before the flood wall, its pumps far below and the air through the open gate)
   m10: { hall: at({ behind: 0.3, below: 0.24, hum: 0.14 }), foundry: at({ behind: 0.34, below: 0.18, hum: 0.12 }), gate: at({ pumps: 0.45, below: 0.28, wind: 0.14 }), lip: at({ below: 0.24, wind: 0.12 }, 1) },
+  // (wind on the ledge and at the wall; noon in the shut theatre street; the roofs with their bell; and the temple's yard, where the street stays outside the wall)
+  m8: { ledge: at({ wind: 0.26, town: 0.3, below: 0.08 }), wall: at({ wind: 0.22, town: 0.3, hush: 0.2, below: 0.08 }), noon: at({ town: 0.6, market: 0.14, wind: 0.1, below: 0.1 }), street: at({ town: 0.6, hush: 0.25, drips: 0.12, below: 0.1 }), tops: at({ ...HIGH, wind: 0.34, town: 0.5 }), yard: at({ hush: 0.3, wind: 0.14, drips: 0.12, below: 0.1 }, 4) },
   // (the band is its own instrument: waltz.ts. In the cloud nothing but wind; in the hall two hundred people who speak low; the gardens before the first shears; and the dark under them)
   m17: { ledge: at({ wind: 0.5, below: 0.14, wet: 0.2 }), ballroom: at({ inside: 0.3, below: 0.08 }), garden: at({ wind: 0.2, town: 0.32, below: 0.06 }), cells: at({ drips: 0.42, below: 0.22 }) },
   // (Engine 3 stands still: the lower city is quieter than on any other day. Only her six streets hum. The hall is all pipes; and when the market's lamps go, its noise goes with them)
-  m19: { door: at({ town: 0.42, wind: 0.2, drips: 0.15, below: 0.1 }), gate: at({ market: 0.45, hum: 0.3, drips: 0.2, below: 0.14 }), market: at({ hum: 0.18, market: 0.7, hush: 0.4, below: 0.12 }), hall: at({ pumps: 0.42, drips: 0.25, below: 0.26 }, 1), 'lights-out': at({ hush: 0.35, market: 0.2, below: 0.12 }, 12) },
+  m19: { door: at({ town: 0.42, wind: 0.2, drips: 0.15, below: 0.1 }), train: at({ wind: 0.4, town: 0.3, below: 0.08 }), gate: at({ market: 0.45, hum: 0.3, drips: 0.2, below: 0.14 }), market: at({ hum: 0.18, market: 0.7, hush: 0.4, below: 0.12 }), hall: at({ pumps: 0.42, drips: 0.25, below: 0.26 }, 1), 'lights-out': at({ hush: 0.35, market: 0.2, below: 0.12 }, 12) },
+  // (the wheels in the nave turn the whole time. In the hall thousands eat, and hold their breath while the line is open; when the forty lamps are meant to go on, all of them listen)
+  m12: { ...each(['knock', 'helmets', 'yip', 'rim', 'gate', 'c9'], at({ pumps: 0.42, below: 0.26, drips: 0.2, wind: 0.08 })), ...each(['one-man', 'light', 'running', 'bunks', 'took-ages', 'wen', 'cable'], at({ inside: 0.36, below: 0.2, pumps: 0.1 })), ...each(['doors', 'telephone', 'lamps', 'five-seconds'], at({ inside: 0.1, below: 0.22 }, 0.8)) },
+  // (the ring is tiles, pipes and people who wait; the long ward and the pumps under it; and a white room in which nothing is heard but its tube)
+  m14: { ...each(['counters', 'round', 'bench', 'yes'], at({ inside: 0.28, pumps: 0.2, hum: 0.1, below: 0.08 })), ...each(['trail', 'bags'], at({ inside: 0.14, pumps: 0.24, hum: 0.12 })), hound: at({ pumps: 0.42, below: 0.2 }, 1), ...each(['room', 'lin', 'light', 'stool'], at({ hum: 0.2, below: 0.08 }, 1.5)) },
+  // (up on the ridge it blows, all day; the door's ledge lies in the lee; the beach is a painted room without a sound from outside, until its sun goes; and the ridge again, by night, with less of the town)
+  m16: { ...each(['ridge', 'siu', 'lamps', 'cable'], at({ wind: 0.42, town: 0.34, below: 0.06 })), ...each(['door', 'clash'], at({ wind: 0.24, town: 0.3, behind: 0.14, below: 0.1 })), ...each(['beach', 'wheel', 'supper'], at({ below: 0.16, hum: 0.08 })), ...each(['count', 'nine', 'goes'], at({ wind: 0.34, town: 0.2, below: 0.06 }, 4)) },
+  // (from the street into a stairwell, up past the loud floor to one where everybody goes on soft soles)
+  m18: { gate: at({ town: 0.55, wind: 0.14, drips: 0.2, below: 0.1 }), well: at({ inside: 0.34, wind: 0.1, below: 0.12 }), 'thirty-one': at({ inside: 0.42, behind: 0.2, hum: 0.12 }), forty: at({ inside: 0.14, town: 0.12, hum: 0.06, below: 0.08 }, 4), roof: at({ ...HIGH, wind: 0.3, town: 0.5 }), 'gate-night': at({ town: 0.36, wind: 0.18, drips: 0.2, below: 0.1 }, 4) },
   // (a city that switches itself off: each time he is a flight further up less of it is heard, and after the last lamp there is only the wind on the wet roof)
   m20: {
     street: at({ town: 0.55, hum: 0.16, wind: 0.12, below: 0.1 }), click: at({ town: 0.35, hum: 0.08, wind: 0.14, below: 0.1 }, 6), stairs: at({ drips: 0.35, wind: 0.2, town: 0.35, below: 0.1 }), 'stairs-two': at({ drips: 0.35, wind: 0.24, town: 0.18, below: 0.1 }, 8), students: at({ drips: 0.35, wind: 0.26, town: 0.08, below: 0.1 }, 8),

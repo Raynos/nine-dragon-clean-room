@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { SFX_IDS } from '../../src/audio/engine';
 import { BEDS } from '../../src/one/beds';
@@ -63,6 +64,12 @@ describe('missions 2 to 6', () => {
   it.each(Object.entries(missions))('%s is silent nowhere, and its table names nothing that is not there', (id, beats) => {
     const known = new Set(beats.flatMap((b) => [b.id, b.place])); for (const key of Object.keys(BEDS[id])) expect(known, key).toContain(key);
     for (const b of beats) { const one = new OneSound(quiet() as never); one.at(id, b.id, b.place); expect(Object.values(one.want).some((v) => v > 0), b.id).toBe(true); }
+  });
+  it.each(['m8', 'm12', 'm14', 'm16', 'm18'])('nor is %s, by place or by beat alone', (id) => {
+    // (read, not opened: their beats bring the whole play with them. m12, m14 and m16 tell the city no place: src/one/stories/city/{the-first-station,left-arm,their-windows}.ts)
+    const text = readFileSync(new URL(`../../src/one/${id}/beats.ts`, import.meta.url), 'utf8'), beats = [...text.slice(text.indexOf(`export const ${id.toUpperCase()} = [`)).matchAll(/\{ id: '([\w-]+)', place: '([\w-]+)'/g)], known = new Set(beats.flatMap(([, beat, place]) => [beat, place]));
+    expect(beats.length).toBeGreaterThan(7); for (const key of Object.keys(BEDS[id])) expect(known, key).toContain(key);
+    for (const [, beat, place] of beats) expect(BEDS[id][beat!] ?? (['m12', 'm14', 'm16'].includes(id) ? undefined : BEDS[id][place!]), beat).toBeDefined();
   });
   it('has a file or a sum for every layer that a bed asks for', () => {
     for (const [mix] of Object.values(BEDS).flatMap((m) => Object.values(m))) for (const l of Object.keys(mix)) expect(l === 'train' || l in MADE || loopNames().includes(`one-${l}`) || loopNames().includes((LAYERS as Record<string, { file?: string }>)[l].file ?? ''), l).toBe(true);
