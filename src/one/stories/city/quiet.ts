@@ -60,7 +60,7 @@ export const parts = (t: Tools, it: Here, first?: string): BeatPart[] => ROWS.ma
   await makes(it); const { land } = it, on = landingOf(place), at = place === 'roof' ? it.top : it.gate; let anew = fresh;
   if (on) { if (land.at !== on) { anew = true; await comesTo(AT[on]); await land.goes(on); } }
   else { const m = mark(at, place === 'gate' ? 'start' : place === 'roof' ? 'stairhead' : 'out'); if (land.on || fresh || place !== 'gate') { anew = true; await comesTo(m.at); await land.out(m); } }
-  shows(it, id); t.scene(SCENES[id]); t.o.game.armed = ARMED.includes(id); if (place === 'roof') lent(land.game, it.top.game); else if (on) lent(land.game, land.game);
+  shows(it, id); t.scene(SCENES[id]); /* ("Get up. Softly.", at every new try) */ if (it.lost === id && it.tries && SCENES[id] === 'fight') t.o.game.says(`${ID}/fight.softly`); t.o.game.armed = ARMED.includes(id); if (place === 'roof') lent(land.game, it.top.game); else if (on) lent(land.game, land.game);
   const game = on ? land.game : at.game, cue: Cue = { game, place: game, other: () => null, tries: it.lost === id ? it.tries : 0, fresh: anew }; return knows(at.door, on && AT[on], on ? await START[id](cue) : await at.tells(START[id])(cue));
 } }));
 const knows = (door: Doorway, at: Vec | null, p: Playing): Playing => Object.create(p, { fight: { value: Object.create(p, { door: { value: door }, at: { value: at } }) as Rules } }) as Playing;
