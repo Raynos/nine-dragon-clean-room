@@ -19,7 +19,7 @@ export const FRONTS: readonly Front[] = [
   { bay: 3, kind: 'glass', seed: 5 }, { bay: 4, kind: 'glass', seed: 6 }, { bay: 5, kind: 'open', cloth: CLOTH.white, seed: 7 }, { bay: 6, kind: 'gate', seed: 8 }, { bay: 7, kind: 'pane', cloth: CLOTH.blue, room: ROOMS.goods, seed: 9 },
   { bay: 8, kind: 'open', cloth: CLOTH.straw, seed: 10 }, { bay: 9, kind: 'open', cloth: CLOTH.rose, seed: 11 }, { bay: 10, kind: 'pane', cloth: CLOTH.green, room: ROOMS.tailor, seed: 12 }, { bay: 11, kind: 'shut', cloth: CLOTH.blue, seed: 13 }, { bay: 12, kind: 'yard', seed: 14 }, { bay: 13, kind: 'open', seed: 15 },
 ];
-/** gates of the city's own: the bridge from the east, the great arch, the bridge to the west */ const GATES = new Set([-1, 6, -12]); /** rooms as high as those */ const YARDS = new Set([12, -9, -10]);
+/** gates of the city's own: the bridge from the east, the great arch, the bridge to the west */ const GATES = new Set([-1, 6, -12]); /** rooms as high as those */ const YARDS = new Set([12, -9, -10, /* the bath house (../ring-above) */ 16, 17]);
 export interface Kit { s: Shape; glow: Glow }
 /** what glows is in shapes of its own: they go wherever the wall goes */
 export function along({ s, glow }: Kit, where: V3, turn: number, draw: () => void): void { Object.values(glow).reduce<() => void>((then, g) => () => g.at(where, turn, then), () => s.at(where, turn, draw))(); }
@@ -156,7 +156,8 @@ export function front(k: Kit, f: Front, far = false, within = INSIDE[f.bay]): vo
   });
 }
 /** the rest of what one sees across and down the hollow: the upper half of this turn and what lies below bay `from`, for no nearer than 15 m */
-export function farFronts(k: Kit, from = -1): void {
+/** `to`: what is higher has fronts of its own that are here as well (../ring-above) */
+export function farFronts(k: Kit, from = -1, to = 23): void {
   const kinds: Kind[] = ['pane', 'door', 'shut', 'pane', 'door', 'glass'], cloths = Object.values(CLOTH), rooms = [ROOMS.tea, ROOMS.goods, ROOMS.herbs, ROOMS.noodles, ROOMS.corridor];
-  for (let bay = -24; bay < 23; bay++) { if (bay >= from && bay <= 13) continue; const r = (n: number): number => hash2(bay + 300, n), gate = GATES.has(bay), kind = gate ? 'gate' : kinds[Math.floor(r(1) * kinds.length)]!; front(k, { bay, kind: kind === 'glass' ? 'pane' : kind, room: rooms[Math.floor(r(2) * rooms.length)]!, cloth: r(3) < 0.75 && !gate && /* (the first two past the upper end hang where his lens is) */ bay !== 14 && bay !== 15 ? cloths[Math.floor(r(4) * cloths.length)] : undefined, seed: 60 + bay }, true); }
+  for (let bay = -24; bay < Math.min(23, to + 1); bay++) { if (bay >= from && bay <= 13) continue; const r = (n: number): number => hash2(bay + 300, n), gate = GATES.has(bay), kind = gate ? 'gate' : kinds[Math.floor(r(1) * kinds.length)]!; front(k, { bay, kind: kind === 'glass' ? 'pane' : kind, room: rooms[Math.floor(r(2) * rooms.length)]!, cloth: r(3) < 0.75 && !gate && /* (the first two past the upper end hang where his lens is) */ bay !== 14 && bay !== 15 ? cloths[Math.floor(r(4) * cloths.length)] : undefined, seed: 60 + bay }, true); }
 }
