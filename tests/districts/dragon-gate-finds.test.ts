@@ -19,5 +19,5 @@ test('every find, viewpoint and landing of the square is on free floor, and he s
   const place = new Place(await Physics.create(), { solids: solids as never, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: FLOOR, z: 90 } });
   for (const { id, on } of [...finds.views, ...finds.hidden, ...hooks.map((h) => ({ id: `iron ${h.id}`, on: { at: anchorOf(h, '').land, facing: 0 } }))]) { const { at, facing } = on!, h = new Hands(place, at, undefined, facing); h.run(0.6); const p = h.hero.pos; expect([id, h.hero.grounded, Math.hypot(p.x - at.x, p.z - at.z) < 0.05, Math.abs(p.y - at.y) < 0.12]).toEqual([id, true, true, true]); h.remove(); }
   // beside a viewpoint stands a telescope that looks where he will look; on the high roof's narrow edge it would be in his way
-  const scopes = finds.views.map(({ id, on, from, to }) => { const s = scopeAt(place.phys, { at: on!.at, out: (from + to) / 2 }); return [id, s && Math.abs(s.y - on!.at.y) < .12]; }); expect(scopes).toEqual([['opening', true], ['south-edge', true], ['high-roof', null]]);
+  const scopes = finds.views.map(({ id, on, from, to }) => { const s = scopeAt(place.phys, { at: on!.at, out: (from + to) / 2 }); return [id, s && Math.abs(s.y - on!.at.y) < .12]; }); expect(scopes).toEqual([['opening', true], ['south-edge', true], ['high-roof', true]]);
 });
