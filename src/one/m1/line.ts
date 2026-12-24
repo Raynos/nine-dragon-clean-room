@@ -61,6 +61,9 @@ export class Line {
   /** m from him to the car's middle */
   get away(): number { const p = this.pose, h = this.city.hero.pos; return Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z); }
 
+  /** he stands on his own car, but not on its roof: on the platform at its end, after a fall */
+  get under(): boolean { const { hero } = this.city; return hero.grounded && this.away < 9 && hero.pos.y < this.deck.point(0, 0).y - 1; }
+
   goes(to: keyof typeof STOPS): void { this.speed = PACE; const r = this.rides.get('roof'); if (r.spec.stops[r.at ?? -1]?.id === to) return; r.at = null; r.to = r.spec.stops.findIndex((s) => s.id === to); }
   /** there at once, with nobody aboard */
   stands(at: keyof typeof STOPS): void { const r = this.rides.get('roof'); r.load({ reached: r.spec.stops.map((s) => s.id), shut: [], at }); this.speed = 0; }
@@ -80,7 +83,7 @@ export class Line {
   private low = 0;
   private moves(): void {
     const { city, drift, rides } = this, r = rides.get('roof'); if (r.at !== null) { this.speed = 0; r.dwell({ least: M.railDwell }); }
-    city.cam.ease(rides.tick(city.hero)); this.rails.tick(this.pose, toCar(this.pose, city.hero.pos)); this.fight.moved(); this.way.tick(); drift.speed = r.v; const { hero } = city;
+    city.cam.ease(rides.tick(city.hero)); const out = this.rails.tick(this.pose, toCar(this.pose, city.hero.pos)); if (out && !city.hero.dead) { const p = city.hero.pos; city.hero.carry({ x: p.x + out.x, y: p.y, z: p.z + out.z }, 0); } this.fight.moved(); this.way.tick(); drift.speed = r.v; const { hero } = city;
     /* (a film may let him fall) */ if ((city as { filmed?: boolean }).filmed || hero.dead) return; const { y } = this.deck.point(0, 0); if (!hero.grounded) { /* (over the city there is always something his hook could take, and he hung on his umbrella all the way down into The Well: only on the rope is he left alone, and while a hook of the two cars offers itself) */ if (hero.st !== 'zip' && !CARS.test(hero.hook?.id ?? '') && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
     // (a fight on the roof does not find him on the platform behind the car, or on whatever stands under it: after a while there he is on the roof again, as far from the men as it goes)
     const { fight } = city; this.low = fight.fighting && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < LOW) return; this.low = 0;

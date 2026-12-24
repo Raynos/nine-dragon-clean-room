@@ -17,13 +17,14 @@ import { floor, yard } from '../move/hands';
 
 /* (the car's number plates and bills are pictures) */ vi.mock('../../src/look/kit/prints', async (real) => ({ ...(await real<object>()), prints: async () => new Group(), carPrints: () => new Group() }));
 const { roof, hx, hz } = CABLE_CAR; let look: CableLook; beforeAll(() => { look = new CableLook(); });
-async function up(speed: number) {
-  const place = await yard([floor(-250, 900)]), rides = new Rides(place.phys, [{ ...cableLine('roof', [{ x: 0, y: 0, z: -4000 }, { x: 0, y: 0, z: 4000 }], [{ id: 'a', at: { x: 0, y: 0, z: 0 } }, { id: 'b', at: { x: 0, y: 0, z: 3990 } }]), car: openingCar(), sway: undefined, speed }]);
+async function up(speed: number, more: readonly object[] = []) {
+  let pace = speed; const place = await yard([floor(-250, 900), ...more as ReturnType<typeof floor>[]]), rides = new Rides(place.phys, [{ ...cableLine('roof', [{ x: 0, y: 0, z: -4000 }, { x: 0, y: 0, z: 4000 }], [{ id: 'a', at: { x: 0, y: 0, z: 0 } }, { id: 'b', at: { x: 0, y: 0, z: 3990 } }]), car: openingCar(), sway: undefined, speed: () => pace }]);
   const car = rides.get('roof'), deck = new Deck(car, 0, roof), hero = new Climber(place, { x: 0, y: roof + .05, z: 0 }, 0), rails = new Rails(place.phys, look), pose = () => car.cars[0]!.pose, at = () => toCar(pose(), hero.pos); hero.umbrella = false; let all: DeckFight;
-  const fight: Fight = new Fight({ level: 4, seed: 3, hero, place, nav: deck, aboard: () => all.aboard, moved: () => { rides.tick(hero); rails.tick(pose(), at()); all.moved(); } }), ring = new Ring(fight), { hand } = ring; all = new DeckFight(fight, deck); ring.look.yaw = Math.PI; ring.run(.3); if (speed) car.send('b');
+  const fight: Fight = new Fight({ level: 4, seed: 3, hero, place, nav: deck, aboard: () => all.aboard, moved: () => { rides.tick(hero); const out = rails.tick(pose(), at()); if (out) hero.carry({ x: hero.pos.x + out.x, y: hero.pos.y, z: hero.pos.z + out.z }, 0); all.moved(); } }), ring = new Ring(fight), { hand } = ring; all = new DeckFight(fight, deck); ring.look.yaw = Math.PI; ring.run(.3); if (speed) car.send('b');
   const tick = (): void => { fight.fighter.hp = fight.fighter.maxHp; ring.tick(); };
   const put = (x: number, z: number): void => { const p = pose(); Object.assign(hand.move, { x: 0, y: 0 }); hero.teleport({ x: p.x + x, y: p.y + roof + .04, z: p.z + z }, 0); for (let i = 0; i < 40; i++) tick(); };
-  return { hero, hand, rails, at, tick, put };
+  /** the car brakes until it stands; and on it goes */ const rests = (): void => { pace = 0; for (let i = 0; i < 300 && car.v > .001; i++) tick(); }, goes = (): void => { pace = speed; };
+  return { hero, hand, rails, car, at, tick, put, rests, goes };
 }
 const EDGE: [number, number][] = [...[-6.2, -3, 0, 1.4, 2.6, 3.6, 6.4].flatMap((z): [number, number][] => [[hx - .7, z], [.7 - hx, z]]), ...[-1.6, 0, 1.6].flatMap((x): [number, number][] => [[x, hz - .7], [x, .7 - hz]])];
 it.each([['going', 2.5], ['hanging still', 0]])('holds him there on a car that is %s, whichever way he goes', async (_, speed) => {
@@ -34,6 +35,28 @@ it.each([['going', 2.5], ['hanging still', 0]])('holds him there on a car that i
     if (c.at().y < roof - .3) off.push(`${how} from ${x.toFixed(1)} ${z}, ${i * 18} degrees`);
   }
   expect(off).toEqual([]);
+}, 120_000);
+// (he stood at the southern end with his body a hand's breadth in the railing, and no key took him away from it: the ten beat him there, three times in one run. 24 December 2026)
+it.each([['going', 4], ['that has come to rest', 4], ['hanging still', 0]])('lets go of him again, on a car %s', async (how, speed) => {
+  const c = await up(speed), stuck: string[] = [];
+  for (const [x, z] of EDGE) for (const by of ['walk', 'dodge', 'sprint', 'thrown'] as const) {
+    const out = Math.abs(Math.abs(x) - (hx - .7)) < .01 ? { x: Math.sign(x), y: 0 } : { x: 0, y: Math.sign(z) };
+    c.put(x, z); Object.assign(c.hand.move, by === 'thrown' ? { x: 0, y: 0 } : out); if (by === 'dodge' || by === 'sprint') c.hand.press(by); for (let t = 0; t < 1.1; t += M.tick) { if (by === 'thrown' && t < .4) c.hero.drive(out.x * 9, out.y * 9); c.tick(); } if (by === 'dodge' || by === 'sprint') c.hand.release(by);
+    if (how === 'that has come to rest') c.rests(); for (let i = 0; i < 20; i++) c.tick();
+    for (let i = 0; i < 5; i++) { const a = (i - 2) * Math.PI / 4, way = { x: -(out.x * Math.cos(a) - out.y * Math.sin(a)), y: -(out.y * Math.cos(a) + out.x * Math.sin(a)) }, from = c.at(); Object.assign(c.hand.move, way); for (let k = 0; k < 24; k++) c.tick(); const to = c.at(), went = Math.hypot(to.x - from.x, to.z - from.z); if (went < .5) stuck.push(`${by} at ${x.toFixed(1)} ${z}: ${went.toFixed(2)} m, way ${way.x.toFixed(1)} ${way.y.toFixed(1)} at ${from.x.toFixed(2)} ${from.z.toFixed(2)}`); Object.assign(c.hand.move, out); for (let k = 0; k < 40; k++) c.tick(); }
+    if (how === 'that has come to rest') c.goes();
+  }
+  expect(stuck).toEqual([]);
+}, 120_000);
+/* the four unseen edges of the lookout whose ends reach over the roof where the car hangs, in the car's frame: middle, half its length, and which way it looks */
+const LOOKOUT = ([[-.8, 7.82, 1.06, -90], [-.47, 8.1, .55, 180], [.47, 8.1, .56, 180], [1.2, 7.82, 1.06, 90]] as const).map(([x, z, half, yaw]) => ({ ...floor(0, 1), x, y: 5.05, z, hx: half, hy: 4, hz: .05, rot: { x: 0, y: Math.sin(yaw * Math.PI / 360), z: 0, w: Math.cos(yaw * Math.PI / 360) }, edge: 1 as const }));
+it('keeps no hold of him who comes down in the middle of it, nor where the lookout ends', async () => {
+  const c = await up(0, LOOKOUT), held: string[] = [];
+  for (const x of [-1.6, -.8, -.4, 0, .4, .8, 1.6]) for (const z of [7.2, 7.3, 7.4, 7.46]) for (let i = 0; i < 8; i++) {
+    c.put(x, 5); c.hero.teleport({ x, y: roof + .5, z }, 0); c.hand.tap('attack'); for (let k = 0; k < 45; k++) c.tick(); const from = c.at(); if (from.z > 7.12 && from.y > roof - .3) held.push(`rests at ${from.x.toFixed(2)} ${from.z.toFixed(2)}`);
+    const a = i * Math.PI / 4, way = { x: Math.sin(a), y: -Math.abs(Math.cos(a)) }; Object.assign(c.hand.move, way); for (let k = 0; k < 30; k++) c.tick(); const to = c.at(); if (Math.hypot(to.x - from.x, to.z - from.z) < .5) held.push(`from ${from.x.toFixed(2)} ${from.z.toFixed(2)} not to ${way.x.toFixed(1)} ${way.y.toFixed(1)}`);
+  }
+  expect(held).toEqual([]);
 }, 120_000);
 it('lets him leap over it', async () => {
   const c = await up(0); c.put(hx - 1.4, -2); Object.assign(c.hand.move, { x: -1, y: 0 }); c.hand.press('jump'); for (let t = 0; t < 1.2; t += M.tick) c.tick(); expect(Math.abs(c.at().x)).toBeGreaterThan(hx);

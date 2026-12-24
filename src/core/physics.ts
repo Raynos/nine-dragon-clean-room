@@ -99,7 +99,9 @@ export class Physics {
     if (!this.edges.length && !this.riding) return G_WORLD | G_PLATFORM;
     for (const e of this.edges) {
       const x = p.x - e.x, z = p.z - e.z; if (Math.hypot(x, z) > e.r + 3) continue;
-      const on = !this.isOpen(e) && x * e.nx + z * e.nz < 0; if (on !== e.on) { e.on = on; e.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); }
+      // (it closes only once he is clear of it: closing on him, who came round its end or down on it out of a leap, it held him fast in the middle of it)
+      const in_ = -(x * e.nx + z * e.nz), clear = in_ > 0.4 || Math.abs(x * e.nz - z * e.nx) > e.half + 0.35;
+      const on = !this.isOpen(e) && in_ > 0 && (e.on || clear); if (on !== e.on) { e.on = on; e.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); }
     }
     return G_WORLD | G_PLATFORM | G_EDGE;
   }

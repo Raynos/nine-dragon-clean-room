@@ -8,6 +8,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import { G_EDGE, groups, type Physics } from '../../core/physics';
 import { Shape, type V3 } from '../../look/parts/shape';
+import { M } from '../../metrics';
 import { CABLE_CAR } from '../../move/cars';
 import { PAINTS, type CableLook } from '../../rides/cable-look';
 
@@ -17,6 +18,7 @@ export const RAIL = { high: 1.1, in: .06, leaf: [.95, 3.95], folds: .45, chains:
 const X = hx - RAIL.in, Z = hz - RAIL.in, CUT = .42, [L0, L1] = RAIL.leaf;
 /** a side of it: its middle, half its length and height, and which way the drop is. `leaf`: only while that one stands up */
 interface Side { x: number; z: number; hx: number; hz: number; nx: number; nz: number; leaf?: 0 | 1 }
+/** m a tick he is moved out of it */ const OUT = .03;
 const T = .05, along = (nx: number, a: number, b: number, leaf?: 0 | 1): Side => ({ x: nx * (X + T), z: (a + b) / 2, hx: T, hz: (b - a) / 2, nx, nz: 0, ...(leaf === undefined ? {} : { leaf }) });
 export const SIDES: readonly Side[] = [along(1, -Z, L0), along(1, L0, L1, 0), along(1, L1, Z), along(-1, -Z, -L1), along(-1, -L1, -L0, 1), along(-1, -L0, Z), ...[-1, 1].map((nz): Side => ({ x: 0, z: nz * (Z + T), hx: X, hz: T, nx: 0, nz }))];
 
@@ -26,6 +28,7 @@ function chain(s: Shape, z: number, h: number): void { const n = 46, at = (i: nu
 
 export class Rails {
   readonly group = new THREE.Group(); private readonly leaves = [new THREE.Group(), new THREE.Group()] as const; private readonly body: RAPIER.RigidBody; private readonly sides: { s: Side; c: RAPIER.Collider; on: boolean }[]; /** each leaf: 0 it stands, 1 it hangs folded over the edge */ private readonly folded: [number, number] = [0, 0]; /** and whether it is to be folded */ readonly open: [boolean, boolean] = [false, false];
+  /** while he is up here the city's own unseen edges let him be */ private lets: { x: number; z: number; end(): void } | null = null;
   constructor(private readonly phys: Physics, look: CableLook) {
     this.body = phys.world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -900, 0)); phys.riding++;
     this.sides = SIDES.map((s) => ({ s, on: true, c: phys.world.createCollider(RAPIER.ColliderDesc.cuboid(s.hx, RAIL.high / 2, s.hz).setTranslation(s.x, roof + RAIL.high / 2, s.z).setCollisionGroups(groups(G_EDGE, 0xffff)), this.body) }));
@@ -39,11 +42,18 @@ export class Rails {
     const add = (s: Shape, to: THREE.Group): void => { const m = look.mesh(s); m.material = look.thin; to.add(m); }; add(all, this.group);
     this.leaves.forEach((g, i) => { const s = new Shape(), e = i ? -1 : 1, z = (k: number): V3 => [0, 0, e * k]; pipes(s, [z(L0 + .04), z(L1 - .04)], [z(L0 + .04), z((L0 + L1) / 2), z(L1 - .04)]); add(s, g); g.position.x = e * X; this.group.add(g); }); this.group.position.y = roof; this.group.name = 'the railing on the roof';
   }
-  /** once a tick, after the car has moved: `at` its middle, `him` where he stands in its own frame. A side holds him only from within, so that he can climb back up; and none holds him far under it */
-  tick(at: Vec, him: Vec): void {
+  /** once a tick, after the car has moved: `at` its middle, `him` where he stands in its own frame. A side holds him only from within, so that he can climb back up; and none holds him far under it.
+   *  Given back: how far he has to be moved in the car's frame, for whoever comes down out of a leap in the middle of the railing: it held him there, and a man's height of railing is no place to stand in */
+  tick(at: Vec, him: Vec): { x: number; z: number } | null {
     this.body.setTranslation(at, false);
+    // (where the car hangs at its lookout, two edges over the lookout's railings reach a metre in over the roof's southern end, a storey over their own floor. With the railing they made a corner there which his body did not come out of again, and the men beat him in it)
+    const up = him.y > roof - .3 && Math.abs(him.x) < hx + .4 && Math.abs(him.z) < hz + .4, { lets } = this;
+    if (lets && (!up || Math.hypot(at.x - lets.x, at.z - lets.z) > 1)) { lets.end(); this.lets = null; } if (up && !this.lets) this.lets = { x: at.x, z: at.z, end: this.phys.opens({ x: at.x, y: at.y + roof + 1, z: at.z }, hz + 4) };
     for (const x of this.sides) { const { s } = x, inside = (him.x - s.x) * s.nx + (him.z - s.z) * s.nz < 0, on = inside && !(s.leaf !== undefined && (this.open[s.leaf] || this.folded[s.leaf] > .5)); if (on !== x.on) { x.on = on; x.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); } }
+    if (!up || him.y > roof + RAIL.high - .1) return null; let x = 0, z = 0;
+    for (const { s, on } of this.sides) { if (!on || Math.abs((him.x - s.x) * s.nz - (him.z - s.z) * s.nx) > Math.max(s.hx, s.hz)) continue; const deep = (him.x - s.x) * s.nx + (him.z - s.z) * s.nz + T + M.bodyRadius + .005; if (deep > .02) { x -= s.nx * Math.min(deep, OUT); z -= s.nz * Math.min(deep, OUT); } }
+    return x || z ? { x, z } : null;
   }
   draw(dt: number): void { this.leaves.forEach((g, i) => { const k = this.folded[i] = Math.min(1, Math.max(0, this.folded[i]! + (this.open[i] ? dt : -dt) / RAIL.folds)); g.rotation.z = (i ? 1 : -1) * k * k * (3 - 2 * k) * 3.02; }); }
-  stop(): void { this.phys.riding--; this.phys.world.removeRigidBody(this.body); }
+  stop(): void { this.lets?.end(); this.lets = null; this.phys.riding--; this.phys.world.removeRigidBody(this.body); }
 }
