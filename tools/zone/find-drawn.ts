@@ -27,7 +27,7 @@ export function drawnOf({ look, at = { x: 0, y: 0, z: 0 } }: Pick<Looks, 'look' 
 }
 
 /** Is a railing drawn before him, whole across the piece he looks at? `p`: the last floor, `out`: towards the drop. How far out it stands and how high it goes, or nothing */
-export function railDrawn({ at, cells }: Drawn, p: Vec, [ox, oz]: readonly [number, number]): { off: number; high: number } | null {
+export function railDrawn({ at, cells }: Drawn, p: Vec, [ox, oz]: readonly [number, number]): { off: number; high: number; /** m that its top climbs for each metre along (-oz, ox) */ climbs: number } | null {
   const near = new Set<number>(), c = (v: number): number => Math.floor(v / CELL); for (const t of [-IN, 0, OUT / 2, OUT]) for (const l of [-HALF, 0, HALF]) for (const h of [LOW, HIGH]) for (const id of cells.get(`${c(p.x + ox * t - oz * l)},${c(p.y + h)},${c(p.z + oz * t + ox * l)}`) ?? []) near.add(id);
   /** in each cut across the edge: from where to where something is drawn, outwards, and its top */
   const cuts: { from: number; to: number; top: number }[] = [];
@@ -43,18 +43,20 @@ export function railDrawn({ at, cells }: Drawn, p: Vec, [ox, oz]: readonly [numb
   }
   // (it runs along the edge, thin, and ends at a rail's height: no house, no tree, no heap)
   const mid = (k: 'from' | 'to' | 'top'): number => [...cuts].sort((a, b) => a[k] - b[k])[CUTS >> 1]![k]; if (mid('to') - mid('from') > THICK || mid('top') > HIGH + .3 || mid('top') < KNEE) return null;
-  return { off: mid('from'), high: mid('top') };
+  const climbs = (cuts.at(-1)!.top - cuts[0]!.top) / (2 * HALF); return { off: mid('from'), high: mid('top'), climbs: Math.abs(climbs) < .15 ? 0 : climbs };
 }
 
 /** a place where he goes through: the last floor, the way out, how far out the railing stands, how high it goes over the floor */
-export interface SeenOnly { p: Vec; out: readonly [number, number]; off: number; high: number }
+export interface SeenOnly { p: Vec; out: readonly [number, number]; off: number; high: number; climbs: number }
 /** m: how far a point may lie off a piece's line, across it and up and down; between two points of one piece; the shortest piece; half a body's thickness; and the least height it has */
 const STRAY = .12, STEP = .2, APART = 1.7, SHORT = .5, HALF_THICK = .05, /** m: how high a body goes over a level floor, and over steps, which drop away under whoever runs down them */ LEVEL = 1.1, SLOPES = 1.4;
 /** One long body for each straight piece of such a railing: from a, to b, the floor's height at both, and how high it goes */
 export interface Piece { a: readonly [number, number, number]; b: readonly [number, number, number]; high: number }
 /** `runs(p, out)`: is the railing still drawn there? By it a body goes on to the railing's own end */
 export function piecesOf(found: readonly SeenOnly[], runs: (p: Vec, out: readonly [number, number]) => boolean = () => false): Piece[] {
-  const pts = found.map(({ p, out, off, high }) => ({ x: p.x + out[0] * off, y: p.y, z: p.z + out[1] * off, high, p, way: out })), /** m that it goes on from q along (ux, uz) */ on = (q: (typeof pts)[number], ux: number, uz: number, up: number): number => { let m = 0; while (m < 1.6 && runs({ x: q.p.x + ux * (m + .1), y: q.p.y + up * (m + .1), z: q.p.z + uz * (m + .1) }, q.way)) m += .1; return m + HALF; }, left = new Set(pts), out: Piece[] = [];
+  const pts = found.map(({ p, out, off, high, climbs }) => ({ x: p.x + out[0] * off, y: p.y, z: p.z + out[1] * off, high, p, way: out, climbs })), /** m that it goes on from q along (ux, uz) */ on = (q: (typeof pts)[number], ux: number, uz: number, up: number): number => { let m = 0; while (m < 1.6 && runs({ x: q.p.x + ux * (m + .1), y: q.p.y + up * (m + .1), z: q.p.z + uz * (m + .1) }, q.way)) m += .1; return m + HALF; }, left = new Set(pts), out: Piece[] = [];
+  /** one find by itself: along the railing it saw, which may climb */
+  const alone = (q: (typeof pts)[number], ux: number, uz: number): void => { const m = on(q, ux, uz, q.climbs), n = on(q, -ux, -uz, -q.climbs); out.push({ a: [q.x - ux * n, q.y - q.climbs * n, q.z - uz * n], b: [q.x + ux * m, q.y + q.climbs * m, q.z + uz * m], high: q.climbs ? SLOPES : LEVEL }); };
   while (left.size) {
     // (the longest line through two of them that others lie on, with no wide gap between: taken first)
     let best: typeof pts = []; const all = [...left];
@@ -63,10 +65,10 @@ export function piecesOf(found: readonly SeenOnly[], runs: (p: Vec, out: readonl
       const on = all.filter((q) => Math.abs((q.x - a.x) * uz - (q.z - a.z) * ux) < STRAY && Math.abs(q.y - a.y - up * t(q)) < STEP).sort((p, q) => t(p) - t(q)), at = on.indexOf(a); let i = at, k = at; while (i > 0 && t(on[i]!) - t(on[i - 1]!) < APART) i--; while (k < on.length - 1 && t(on[k + 1]!) - t(on[k]!) < APART) k++;
       if (k - i + 1 > best.length) best = on.slice(i, k + 1);
     }
-    if (best.length < 2) { for (const q of all) { left.delete(q); const ux = -q.way[1], uz = q.way[0], m = on(q, ux, uz, 0), n = on(q, -ux, -uz, 0); out.push({ a: [q.x - ux * n, q.y, q.z - uz * n], b: [q.x + ux * m, q.y, q.z + uz * m], high: LEVEL }); } break; }
+    if (best.length < 2) { for (const q of all) { left.delete(q); const ux = -q.way[1], uz = q.way[0]; alone(q, ux, uz); } break; }
     // (where no railing is drawn between two of them somebody is meant to go through: it ends there)
     const cut = best.findIndex((q, i) => { const n = best[i + 1]; return !!n && Math.hypot(n.p.x - q.p.x, n.p.z - q.p.z) > .9 && !runs({ x: (q.p.x + n.p.x) / 2, y: (q.p.y + n.p.y) / 2, z: (q.p.z + n.p.z) / 2 }, q.way); }); if (cut >= 0) best = cut + 1 >= best.length - cut - 1 ? best.slice(0, cut + 1) : best.slice(cut + 1);
-    if (best.length < 2) { const q = best[0]!, ux = -q.way[1], uz = q.way[0], m = on(q, ux, uz, 0), n = on(q, -ux, -uz, 0); left.delete(q); out.push({ a: [q.x - ux * n, q.y, q.z - uz * n], b: [q.x + ux * m, q.y, q.z + uz * m], high: LEVEL }); continue; }
+    if (best.length < 2) { const q = best[0]!; left.delete(q); alone(q, -q.way[1], q.way[0]); continue; }
     for (const q of best) left.delete(q); const a = best[0]!, b = best.at(-1)!, long = Math.hypot(b.x - a.x, b.z - a.z); if (long < SHORT) continue;
     const high = Math.abs(b.y - a.y) / long > .15 ? SLOPES : LEVEL, ux = (b.x - a.x) / long, uz = (b.z - a.z) / long, up = (b.y - a.y) / long, fore = on(b, ux, uz, up) / long, back = on(a, -ux, -uz, -up) / long, end = (k: number): readonly [number, number, number] => [a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k];
     out.push({ a: end(-back), b: end(1 + fore), high });

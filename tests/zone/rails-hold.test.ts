@@ -278,30 +278,43 @@ for (const card of tried) test.skipIf(!existsSync(path) || !env.GAPS)(`${card.id
   console.log(`GAPS ${card.id}: ${n} asked, ${open.length} open, ${open.filter(counts).length} of them by a gang or on a way`); for (const g of open) console.log(`GAP ${card.id} | ${counts(g) ? 'COUNTS' : 'far'} | ${atOf(g.mid)} | ${g.wide.toFixed(1)} m, ${end(g.a)} to ${end(g.b)} | gang ${g.gang.toFixed(0)} m, way ${g.way.toFixed(0)} m | ${g.how}`);
 }, 600_000);
 /** he goes over that edge on foot, straight or aslant, at a walk or in a dodge: how many metres he falls, or 0 */
-function passes3(place: Place, p: Vec, [ox, oz]: readonly [number, number], /** m out from p that the railing stands: he comes from before it */ rail = 0): number {
+function passes3(place: Place, p: Vec, [ox, oz]: readonly [number, number], /** m out from p that the railing stands: he comes from before it */ rail = 0, /** is the railing drawn at that place, over whoever's feet are so high? (Else he flew over it in a dash, and that is a leap of his own) */ there: (at: Vec) => boolean = () => true): number {
   const back = Math.max(.3, .5 - rail);
   for (const turn of [0, -.5, .5]) for (const dodge of [false, true]) {
-    const c = Math.cos(turn), s = Math.sin(turn), dx = ox * c - oz * s, dz = ox * s + oz * c, h = new Climber(place, { x: p.x - ox * back, y: p.y + .1, z: p.z - oz * back }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; let stood = p.y, off = 0;
-    for (let t = 0, n = 0; t < 1.8; t += M.tick, n++) { pad.now += M.tick; if (n > 6 && (!dodge || n < 14)) pad.world(dx, dz, look); else pad.world(0, 0, look); if (dodge && n === 8) pad.press('dodge'); if (n === 13) pad.release('dodge'); h.tick(pad, look); place.phys.step(); if (h.grounded) { stood = h.pos.y; off = Math.hypot(h.pos.x - p.x, h.pos.z - p.z); } if (h.pos.y < stood - 2.5) { if (off < 1.6) return stood - h.pos.y; break; } }
+    const c = Math.cos(turn), s = Math.sin(turn), dx = ox * c - oz * s, dz = ox * s + oz * c, h = new Climber(place, { x: p.x - ox * back, y: p.y + .1, z: p.z - oz * back }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; let stood = p.y, off = 0, was: Vec | null = null;
+    for (let t = 0, n = 0; t < 1.8; t += M.tick, n++) { pad.now += M.tick; if (n > 6 && (!dodge || n < 14)) pad.world(dx, dz, look); else pad.world(0, 0, look); if (dodge && n === 8) pad.press('dodge'); if (n === 13) pad.release('dodge'); h.tick(pad, look); place.phys.step(); if (h.grounded) { stood = h.pos.y; off = Math.hypot(h.pos.x - p.x, h.pos.z - p.z); } if (!was && (h.pos.x - p.x) * ox + (h.pos.z - p.z) * oz > rail) was = { x: h.pos.x - ox * rail, y: h.pos.y, z: h.pos.z - oz * rail };
+      if (h.pos.y < stood - 2.5) { if (off < 1.6 && (!was || there(was))) return stood - h.pos.y; break; } }
   }
   return 0;
+}
+/** Of the pieces for one district those that shut no way: with them he comes from each of its places and gates to the same others as before. One that shuts a way is halved, and the half that still does is
+ *  left out: a railing's row of finds may run on across the head of a flight */
+function openOnly(card: Card, pieces: readonly Piece[]): Piece[] {
+  const starts = [...Object.values(card.spots).map((q) => q.at), ...(card.ways ?? []).map((w) => w.at), ...(card.joins ?? []).map((w) => w.at)].map((at) => nav.nearestId(at, 1.5)).filter((f) => f >= 0);
+  const groups = (): string => { const of = new Map<number, number>(); return starts.map((f, i) => { if (!of.has(f)) { const todo = [f]; of.set(f, i); while (todo.length) for (const g of nav.beside(todo.pop()!)) if (g >= 0 && !of.has(g)) { of.set(g, i); todo.push(g); } } return of.get(f)!; }).join(); };
+  const by = `laid ${card.id}`, was = groups(), kept: Piece[] = [], todo = [...pieces], close = (q: Piece): void => { const { min, max, on } = shuts(bodyOf(rowOf(q) as unknown as Parameters<typeof bodyOf>[0])); nav.close(min, max, by, on); };
+  while (todo.length) {
+    const q = todo.shift()!; close(q); if (groups() === was) { kept.push(q); continue; } nav.open(by); kept.forEach(close);
+    const mid = q.a.map((v, i) => (v + q.b[i]!) / 2) as [number, number, number]; if (Math.hypot(q.b[0] - q.a[0], q.b[2] - q.a[2]) > 1) todo.unshift({ ...q, b: mid }, { ...q, a: mid }); else console.log(`SHUTS ${card.id}: left out ${q.a.map((v) => v.toFixed(1)).join(' ')} to ${q.b.map((v) => v.toFixed(1)).join(' ')}`);
+  }
+  nav.open(by); return kept;
 }
 /** a railing at the seam of two districts stands over the last floor of the other: so far beyond its own box each looks */
 const SEAM = 2, wider = ({ min, max }: Box): Box => ({ min: { x: min.x - SEAM, y: min.y - SEAM, z: min.z - SEAM }, max: { x: max.x + SEAM, y: max.y + SEAM, z: max.z + SEAM } });
 for (const card of tried) test.skipIf(!existsSync(path) || !env.DRAWN)(`${card.id}: railings one only sees`, async () => {
   const { place } = await placeOf(card), seen = seenOf.get(card.id), id = card.id, by = `drawn ${id}`; if (!seen) throw new Error(`${id} has no look`);
   for (const b of await solidsOf(card)) { if (b.edge) continue; const { min, max, on } = shuts(b); if (max.y > min.y) nav.close(min, max, by, on); }
-  const { all: edges, edges: many } = dropsIn({ ...card, leaps: undefined, walk: (card.walk ?? [card.box]).map(wider) }, place, nav, spotsOf(card), .8, 3, /* (behind the stair's railing in the Night Market stands a house, half a metre off, and he fell between them; and flights overhead are no wall) */ false), found: SeenOnly[] = []; nav.open(by); let shown = 0;
-  for (const d of edges) { const rail = railDrawn(seen, d.p, d.out); if (!rail) continue; shown++; if (passes3(place, d.p, d.out, rail.off)) found.push({ p: d.p, out: d.out, ...rail }); }
+  const { all: edges, edges: many } = dropsIn({ ...card, leaps: undefined, walk: (card.walk ?? [card.box]).map(wider) }, place, nav, spotsOf(card), .8, 3, /* (behind the stair's railing in the Night Market stands a house, half a metre off, and he fell between them; and flights overhead are no wall) */ false), found: SeenOnly[] = []; let shown = 0;
+  for (const d of edges) { const rail = railDrawn(seen, d.p, d.out); if (!rail) continue; shown++; if (passes3(place, d.p, d.out, rail.off, (at) => !!railDrawn(seen, at, d.out))) found.push({ p: d.p, out: d.out, ...rail }); }
   const left = new Set(found), runs: (typeof found)[] = []; for (const first of left) { left.delete(first); const run = [first]; for (const r of run) for (const q of left) if (Math.hypot(q.p.x - r.p.x, q.p.z - r.p.z) < 1.8 && Math.abs(q.p.y - r.p.y) < .8) { left.delete(q); run.push(q); } runs.push(run); }
   console.log(`DRAWN ${id}: ${edges.length} edges with 3 m or more below (${many} in all), a railing is only seen at ${shown}, he goes through at ${found.length}, in ${runs.length} places`);
   // (what bodies along them would do; LAY=1 writes them to where the game takes them from, src/zone/city/bodies.ts)
   const pieces: Piece[] = []; let still = found; for (let round = 0; round < 3 && still.length; round++) {
-    const more = piecesOf(still, (p, out) => !!railDrawn(seen, p, out)).filter((q) => !pieces.some((had) => lies(had, q))); if (!more.length) break; pieces.push(...more);
-    place.phys.addStatic(more.map((q) => bodyOf(rowOf(q) as unknown as Parameters<typeof bodyOf>[0]))); place.phys.step(); place.phys.refreshQueries(); still = found.filter((f) => passes3(place, f.p, f.out, f.off));
+    const more = piecesOf(still, (p, out) => !!railDrawn(seen, p, out)).filter((q) => !pieces.some((had) => lies(had, q))), free = openOnly(card, more); if (!free.length) break; pieces.push(...free);
+    place.phys.addStatic(free.map((q) => bodyOf(rowOf(q) as unknown as Parameters<typeof bodyOf>[0]))); place.phys.step(); place.phys.refreshQueries(); still = found.filter((f) => passes3(place, f.p, f.out, f.off, (at) => !!railDrawn(seen, at, f.out)));
   }
   console.log(`BODIES ${id}: ${pieces.length} long ones, ${pieces.reduce((n, { a, b }) => n + Math.hypot(b[0] - a[0], b[2] - a[2]), 0).toFixed(0)} m; with them he still goes through at ${still.length}${still.length ? `: ${still.slice(0, 20).map((f) => atOf(f.p)).join(' | ')}` : ''}`);
-  if (env.LAY && pieces.length) { const file = `src/zone/city/bodies/${now.city}/${id}.json`, had = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as unknown[] : []; writeFileSync(file, `[${[...had, ...pieces.map(rowOf)].map((q) => JSON.stringify(q)).join(',\n')}]\n`); }
+  nav.open(by); if (env.LAY && pieces.length) { const file = `src/zone/city/bodies/${now.city}/${id}.json`, had = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as unknown[] : []; writeFileSync(file, `[${[...had, ...pieces.map(rowOf)].map((q) => JSON.stringify(q)).join(',\n')}]\n`); }
   for (const run of runs.sort((a, b) => b.length - a.length)) { const lo = (k: 'x' | 'y' | 'z'): string => Math.min(...run.map((r) => r.p[k])).toFixed(1), hi = (k: 'x' | 'y' | 'z'): string => Math.max(...run.map((r) => r.p[k])).toFixed(1), g = { mid: run[0]!.p, out: run[0]!.out, a: [0, 0, 0], b: [0, 0, 0], wide: 1 } as Gap, gang = await toGang(card, g), way = toWay(card, g.mid);
     console.log(`SEENONLY ${id} | ${gang <= BY_GANG || way <= BY_WAY ? 'COUNTS' : 'far'} | ${run.length} | x ${lo('x')}..${hi('x')} y ${lo('y')}..${hi('y')} z ${lo('z')}..${hi('z')} | ${run[0]!.off.toFixed(1)} m out, ${run[0]!.high.toFixed(1)} m high | gang ${gang.toFixed(0)} m, way ${way.toFixed(0)} m`); }
 }, 900_000);
