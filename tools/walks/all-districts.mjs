@@ -33,6 +33,7 @@ const WAYS = [
 /** The pieces: from which district, and then where to. The sixth is one trip over what the round leaves out: the winding stair and the dyers' lift, down and up */
 const PIECES = {
   first: [1, 21, 24, 18, 20, 'tea', 23, 22], second: [22, 16, 'gold', 'gorge', 8, 6, 15, 19, 17], third: [17, 4, 'west', 10, 'east', 5, 11, 12, 13], fourth: [13, 7, 'low', 9, 'brass', 11, 'arches', 2, 3], fifth: [3, 'north', 'dam', 24, 21, 'stair', 14, 1], sixth: [13, 'bank', 'lift', 14, 11],
+  /* the end of the second alone, for a mend there */ sparrow: [15, 19, 17],
 };
 const place = (id) => { const [name, [x, y, z]] = D[id] ?? BY[id]; return { id, name, at: { x, y, z }, street: !D[id] }; };
 
