@@ -13,5 +13,5 @@ export const card: Card = {
   floor: [...FRONTS.flatMap(([x, a, b]) => [[x - 1.5, a], [x - 1.5, b]] as const), ...[...EDGE].reverse()],
   walk: [{ min: { x: -126.4, y: Y - 1, z: -99 }, max: { x: -105.4, y: Y + 9, z: -84.4 } }, { min: { x: -123.4, y: Y - 1, z: -130 }, max: { x: -104.6, y: Y + 9, z: -98 } }, { min: { x: -122.2, y: Y - 1, z: -146.4 }, max: { x: -109.6, y: Y + 9, z: -129 } }],
   ways: [{ at: { x: -105.3, y: Y, z: -101.6 }, facing: Math.PI / 2, wide: 4, high: 3, over: 4, to: 'north-road' }, { at: { x: -112.2, y: Y, z: -133.5 }, facing: Math.PI / 2 + .4, wide: 3.8, high: 3, over: 4, to: 'north-road' }],
-  spots: { /** where he gets up after he was beaten */ rise: spot(-108.4, -103.4, -90), view: spot(-108.6, -117.6, -56), start: spot(-117.4, -91.6, 180), 'find 1': spot(-112.2, -117.6, 0), 'find 2': spot(-122.2, -86, 90), 'find 3': spot(-120.2, -146, 0) },
+  spots: { /** where he gets up after he was beaten: by the packing shed, 19 m from the thieves. (Nobody follows him on to the ground round it) */ rise: spot(-115.6, -92.2, 180), view: spot(-108.6, -117.6, -56), start: spot(-117.4, -91.6, 180), 'find 1': spot(-112.2, -117.6, 0), 'find 2': spot(-122.2, -86, 90), 'find 3': spot(-120.2, -146, 0) },
 };

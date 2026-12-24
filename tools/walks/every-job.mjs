@@ -21,7 +21,7 @@ async function errand(w, job, had) {
   if (job.kind === 'find') { for (const p of job.points) { let use = await at(w, p, job.words?.[0]); if (!use) { await calm(w); use = await at(w, p, job.words?.[0]); } if (!use) continue; await w.key('KeyE'); if (await did(w, had, 5)) return ''; } return 'none of them was the right one'; }
   if (job.kind === 'run') { const [from, ...rest] = job.points; if (!(await at(w, from, job.words?.[0]))) return `nothing to press at ${from}`; await w.key('KeyE'); await w.wait(300); for (const [x, y, z] of rest) await w.put([x, y + .05, z], 0, 350); return ''; }
   /* he stands in the middle of his street, and the thief comes by */ if (job.kind === 'thief') { const until = Date.now() + 150_000; while (Date.now() < until) { const v = await w.until((q) => q.use === 'Stop him', 5); if (v.use === 'Stop him') { await w.key('KeyE'); if (await did(w, had, 3)) return ''; } } return 'nobody he could stop'; }
-  if (!(await at(w, job.points[0]))) return 'nothing to press'; await w.key('KeyE'); await w.wait(2500); /* (a door is held up to a minute, whether somebody comes or not) */ for (let t = 0; t < 40 && !(await did(w, had, 1)); t++) { await heals(w); if ((await w.e.see())?.men.length) await w.e.fight(60); await w.wait(1500); } return '';
+  if (!(await at(w, job.points[0]))) return 'nothing to press'; await w.key('KeyE'); await w.wait(2500); /* (a door is held up to a minute, whether somebody comes or not) */ for (let t = 0; t < 60 && !(await did(w, had, 1)); t++) { await heals(w); if ((await w.e.see())?.men.length) await w.e.fight(60); await w.wait(1500); } return '';
 }
 const part = (nr, fights, half = null) => async (w) => {
   const last = new Map(); /* (whoever is set down within ten seconds of opening the page, and again and again, finds the gangs of that ground gone: src/foes/dens.ts, `breathes`) */ if (fights) await w.wait(13_000);
@@ -35,7 +35,7 @@ const part = (nr, fights, half = null) => async (w) => {
       if (fights) { for (let n = 0; n < 3 && (await done(w)) === had; n++) {
         /* (a gang he has just beaten comes back in its time, and some contracts want the next one too) */ const again = last.get(job.camp); await heals(w); if (again) { await w.put([x, y + .05, z], 0, 800); const v = await w.until((q) => q.men > 0, (job.back ?? 120) + 30 - (Date.now() - again) / 1000, job.camp); w.say(`   they are back: ${v.men}`); if (!v.men) break; }
         /* (they walk in from the edge up to twenty seconds after he was set down on their ground) */ if (!again) { await w.put([x, y + .05, z], 0, 800); await w.until((q) => q.men > 0, 40, job.camp); }
-        await w.gang(job.camp, [x, y + .05, z], 0, { pays: false }); last.set(job.camp, Date.now()); await did(w, had, 3); } } else why = await errand(w, job, had);
+        await w.gang(job.camp, [x, y + .05, z], 0, { pays: false, most: 25 }); last.set(job.camp, Date.now()); await did(w, had, 3); } } else why = await errand(w, job, had);
       w.check(`${job.id} is paid`, await did(w, had), `${job.name}${why ? `: ${why}` : ''}, ${w.text(await w.is())}`);
     }
   }
