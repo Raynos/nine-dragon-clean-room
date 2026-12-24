@@ -38,29 +38,41 @@ const place = (id) => { const [name, [x, y, z]] = D[id] ?? BY[id]; return { id, 
 
 /** (in the page) his arrow to that place: a quest of its own, alone in the log, so that nothing else is followed; and how it is with him */
 const LEADS = (goal) => { const { mmo } = window.one; window.__goal = goal && [{ id: 'all-districts', name: 'All 24 districts', kind: 'main', state: 'running', area: goal.name, lines: [{ text: `Go to ${goal.name}` }], at: goal.at }]; if (!window.__led) { window.__led = true; const its = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(mmo), 'quests'); Object.defineProperty(mmo, 'quests', { configurable: true, get() { return window.__goal ?? its.get.call(mmo); } }); } };
+/** (in the page) What he can't see from outside, where up to 5 s of running lie between two looks: every time the game itself sets him down somewhere, and who does it; every picture in which he is further on than his feet or a
+ *  fall take him; and every fall, from where he left the ground to where he landed. What the walk itself does (`put`) is taken out again with `window.__seen = []` */
+const EYES = () => {
+  if (window.__seen) { window.__seen = []; return; } window.__seen = []; let hero = null, was = null, t = performance.now(), off = null;
+  const at = (p) => ({ x: +p.x.toFixed(1), y: +p.y.toFixed(1), z: +p.z.toFixed(1) }), gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), say = (what) => { if (window.__seen.length < 40) window.__seen.push(what); };
+  const look = () => {
+    requestAnimationFrame(look); const g = window.one?.game, h = g?.hero, now = performance.now(), dt = Math.max(1 / 60, Math.min(1, (now - t) / 1000)); t = now; if (!h) { hero = was = null; return; }
+    if (h !== hero) { hero = h; was = null; const sets = h.teleport; h.teleport = function (p, ...more) { const from = at(this.pos), to = at(p); if (gap(from, to) > 2.5) say({ kind: 'set', from, to, by: (new Error().stack ?? '').split('\n').slice(2, 7).map((l) => l.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\/(\S*\/)?/g, '')).join(' < ') }); was = null; return sets.call(this, p, ...more); }; }
+    const p = { ...h.pos }, rides = (g.rides?.rides ?? []).some((x) => x.aboard !== null); if (was && !rides && gap(p, was) > 2.5 + 60 * dt) say({ kind: 'jump', from: at(was), to: at(p), by: `${dt.toFixed(2)} s, ${h.st}` }); was = p;
+    if (rides || h.grounded) { if (off && !rides && off.y - p.y > 6) say({ kind: 'fall', from: at(off), to: at(p), by: `${(off.y - p.y).toFixed(0)} m` }); off = null; } else if (!off || p.y > off.y) off ??= p;
+  }; look();
+};
 const IS = () => {
   const o = window.one, g = o?.game; if (!g?.hero) return null; const p = o.playing, f = g.fight, h = g.hero.pos, [q] = window.__goal ?? [], r = q && o.mmo.road(q.at), use = p?.use?.(), xyz = (a) => ({ x: a.x, y: a.y, z: a.z });
   const panes = [...document.querySelectorAll('.mmo-pane, [role=dialog], dialog[open]')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })), rides = g.rides?.rides ?? [], ends = rides.flatMap((x) => x.spec.stops.map((s) => s.at)), d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-  return { ...xyz(h), st: g.hero.st, roams: !!p?.roams, talks: !!o.words?.talking, asks: !!document.querySelector('.asks .talk-reply'), veiled: !!o.veiled, black: p?.black ?? null, down: f.fighter.down || !f.fighter.alive || !!g.hero.dead, hp: Math.round((100 * f.fighter.hp) / f.fighter.maxHp), fights: !!f.fighting,
+  return { ...xyz(h), seen: (window.__seen ?? []).splice(0), st: g.hero.st, roams: !!p?.roams, talks: !!o.words?.talking, asks: !!document.querySelector('.asks .talk-reply'), veiled: !!o.veiled, black: p?.black ?? null, down: f.fighter.down || !f.fighter.alive || !!g.hero.dead, hp: Math.round((100 * f.fighter.hp) / f.fighter.maxHp), fights: !!f.fighting,
     after: f.foes.filter((x) => x.alive && x.awake && !x.yielded && !x.gone && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < 25 && Math.abs(x.pos.y - h.y) < 4).length, use: use?.word ?? null, prompt: p?.prompt ? { press: p.prompt.press, text: p.prompt.text ?? '', hold: p.prompt.hold ?? 0 } : null, pane: panes.length ? (panes[0].getAttribute('aria-label') || panes[0].textContent || 'a window').trim().slice(0, 40) : null,
     goal: q && { id: 'all-districts', at: xyz(q.at), to: xyz(r?.at ?? q.at), road: !!r, long: r ? Math.round(r.long) : null, by: r?.name ?? '' }, area: o.mmo.area?.name ?? '', /** he stands in a cage or a cabin; or the arrow's point is where one comes, and he is there */ aboard: rides.some((x) => x.aboard !== null), waits: !!r && ends.some((e) => d(e, r.at) < 4) && d(h, r.at) < 6 };
 };
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), xyz = (s) => `${s.x.toFixed(1)}, ${s.y.toFixed(1)}, ${s.z.toFixed(1)}`, text = (s) => `${xyz(s)} ${s.st}, ${s.area || 'nowhere'}`;
-/** s without 2.5 m of headway: he stands still, and the log says where; and so long that he gives this district up. s he waits for a lift or a cabin; m of a drop that counts as a fall */
-const STANDS = 6, GIVES = 60, CAGE = 150, FALL = 6;
+/** s without 2.5 m of headway: he stands still, and the log says where; and so long that he gives this district up. s he waits for a lift or a cabin */
+const STANDS = 6, GIVES = 60, CAGE = 150;
 
 /** where he has got to: the arrow's own goal within 3 m, on that floor */
 const there = (s, goal) => far(s, goal.at) < 3 && Math.abs(s.y - goal.at.y) < 2;
 async function goes(w, goal, said) {
-  await w.p.evaluate(LEADS, goal); await w.wait(700); const is = () => w.p.evaluate(IS).catch(() => null), begun = Date.now(), turns = rounds(), trail = [], stood = [], falls = [], names = []; let s = await is(), was = s, last = s, on = Date.now(), log = Date.now(), metres = 0, corner = null, backs = 0, side = 1, hung = false, rode = 0, stops = false, fights = 0, down = false, top = s.y, pressed = { word: '', at: -1e9, n: 0 }, why = '';
-  const first = s.goal.long, facts = () => ({ metres: Math.round(metres), minutes: +((Date.now() - begun) / 60_000).toFixed(1), falls, stood, fights });
+  await w.p.evaluate(EYES); await w.p.evaluate(LEADS, goal); await w.wait(700); const held = [], is = async () => { const v = await w.p.evaluate(IS).catch(() => null); if (v) held.push(...v.seen); return v; }, begun = Date.now(), turns = rounds(), trail = [], stood = [], falls = [], moved = [], names = []; let s = await is(), was = s, last = s, on = Date.now(), log = Date.now(), metres = 0, corner = null, backs = 0, side = 1, hung = false, rode = 0, stops = false, fights = 0, down = false, top = s.y, pressed = { word: '', at: -1e9, n: 0 }, why = '', seen = Date.now();
+  const first = s.goal.long, facts = () => ({ metres: Math.round(metres), minutes: +((Date.now() - begun) / 60_000).toFixed(1), falls, moved, stood, fights });
   while (!why) {
     if (w.left() < 20) { why = 'the piece\'s time is over'; break; } if (turns.round(Date.now())) { why = 'he goes round in a circle without a picture: a fault of this walk'; break; } if (turns.n) await w.wait(100); turns.begins(Date.now());
     s = await is(); if (!s) { await w.wait(500); if (Date.now() - on > 60_000) why = 'no game for 60 s'; continue; }
-    const step = gap(s, last); if (step < 25) metres += s.aboard ? 0 : step; else if (!s.aboard) { why = `he was moved ${step.toFixed(0)} m at once, from ${xyz(last)} to ${xyz(s)}`; break; } last = s;
+    if (!s.aboard && !last.aboard) metres += Math.min(gap(s, last), 60); last = s;
+    // (what the page saw in between. Whoever is beaten gets up elsewhere: that is the rule, and is told below)
+    for (const { kind, from, to, by } of held.splice(0)) { if (kind === 'fall') { falls.push(`${by} from ${xyz(from)} to ${xyz(to)}`); w.say(`   A FALL of ${falls.at(-1)}`); } else if (!s.down && !down) { moved.push(`${kind === 'set' ? 'set down' : 'jumped'} ${gap(from, to).toFixed(0)} m, from ${xyz(from)} to ${xyz(to)}`); w.say(`   THE GAME MOVES HIM: ${moved.at(-1)}, by ${by}`); } }
     if (s.st === 'glide') { why = `the umbrella opened at ${xyz(s)}: he has come over an edge`; break; }
-    // a fall: so much lower than where he last had his feet on something
-    if (s.st === 'move' || s.aboard) { if (top - s.y > FALL && !s.aboard && !down) { falls.push(`${(top - s.y).toFixed(0)} m to ${xyz(s)}`); w.say(`   A FALL of ${falls.at(-1)}`); } top = s.y; }
     if (s.down) { if (!down) w.say(`   HE IS BEATEN, or has fallen to his death: ${text(s)}`); down = true; await w.wait(500); if (Date.now() - on > 60_000) why = 'he lies there for 60 s'; continue; } if (down) { why = `he was beaten or fell to his death; now he stands at ${xyz(s)}`; break; }
     for (const way of WAYS) for (const [i, [x, y, z]] of way.at.entries()) if (!way.been[i] && gap(s, { x, y, z }) < way.m) { way.been[i] = true; if (way.been.every(Boolean)) w.say(`   ${way.id} IS WALKED: ${way.name}`); }
     if (there(s, goal)) break; if (s.area && s.area !== names.at(-1)) names.push(s.area);
@@ -71,13 +83,14 @@ async function goes(w, goal, said) {
     if (s.asks) { await w.key('Digit1', 1800); await w.wait(500); continue; } if (s.talks) { await w.key('Enter'); await w.wait(700); on = Date.now(); continue; } if (!s.roams || s.veiled || s.black) { await w.wait(400); if (Date.now() - on > 90_000) why = `something is played and never ends, at ${text(s)}`; continue; }
     if (s.after && s.fights) { const r = await w.e.fight(60, () => false); fights++; w.say(`   a fight at ${xyz(s)}: ${JSON.stringify({ won: r.won, down: r.down, secs: r.secs })}`); await w.p.evaluate(() => { const f = window.one.game.fight.fighter; if (f.alive && !f.down) f.hp = f.maxHp; }); on = Date.now(); continue; }
     // a lift: he stands where it comes, steps in, and lets it take him
-    if (s.aboard) { rode ||= Date.now(); on = Date.now(); if (Date.now() - rode > CAGE * 1000) why = `the lift has him and goes nowhere for ${CAGE} s, at ${xyz(s)}`; else await w.wait(500); continue; } rode = 0;
+    if (s.aboard) { rode ||= Date.now(); on = Date.now(); if (Date.now() - rode > CAGE * 1000) why = `the lift has him and goes nowhere for ${CAGE} s, at ${xyz(s)}`; /* (it stands at the storey of the arrow's point: there he steps out, as anybody does. Up and down he rode for 150 s in five lifts) */ else if (Math.abs(s.goal.to.y - s.y) < 0.6 && far(s, s.goal.to) > 0.8 && far(s, s.goal.to) < 12) await w.e.walk(s.goal.to.x, s.goal.to.z, 0.4, 1.5, { flat: true }); else await w.wait(300); continue; } rode = 0;
     const word = presses(s); if (word !== null && !/^(Take the lift to|Travel|Read|Eat|Sit|Buy)/.test(word)) { if (word !== pressed.word) pressed = { word, at: -1e9, n: 0 }; if (Date.now() - pressed.at > 4000 && pressed.n < 4) { pressed.at = Date.now(); pressed.n++; w.say(`   he presses "${word}" at ${text(s)}`); if (s.prompt?.hold) { await w.p.keyboard.down('KeyE'); await w.wait(s.prompt.hold * 1000 + 400); await w.p.keyboard.up('KeyE'); } else await w.key({ jump: 'Space', grapple: 'KeyQ', attack: 'KeyC' }[s.use ? '' : s.prompt.press] ?? 'KeyE'); await w.wait(1500); continue; } }
     const { to } = s.goal, still = (Date.now() - on) / 1000; if (s.waits) { if (still > CAGE) { why = `no lift came for ${CAGE} s, at ${xyz(s)}`; break; } if (far(s, to) > 0.5) await w.e.walk(to.x, to.z, 0.4, 2, { flat: true }); else await w.wait(400); continue; }
     if (still > STANDS && !hung) { hung = true; stood.push({ at: xyz(s), to: xyz(to), s: 0 }); w.say(`   HE STANDS STILL at ${text(s)}, the arrow at ${xyz(to)}`); } if (still > GIVES) { stood.at(-1).s = Math.round(still); why = `nothing brings him on from ${text(s)}, the arrow at ${xyz(to)}`; break; }
     if (!corner || far(s, corner) < 0.7 || Math.abs(corner.y - s.y) > 1.5 || Date.now() - corner.t > 5000 || gap(corner, to) < 0.6) corner = { ...to, t: Date.now() };
     // (through a corner he runs on, as anybody does: waiting before it he and the arrow waited for each other. And round a post he goes by a step to the side)
     if (far(s, corner) < 0.5 && far(corner, goal.at) > 0.5) { const l = trail.findLast((q) => far(q, corner) > 1) ?? s, d = far(l, corner) || 1, c = corner; corner = null; await w.e.walk(c.x + (c.x - l.x) / d, c.z + (c.z - l.z) / d, 0.2, 1, { flat: true }); await w.wait(100); continue; }
+    /* (standing still for a moment beside a corner moves the arrow on, running over it to and fro doesn't) */ if (still > 1.5 && still <= 2.5 && far(s, corner) < 2) { await w.wait(1200); continue; }
     if (still > 2.5 && still < STANDS - 1) { const d = far(s, corner) || 1, k = ((side = -side) * 0.9) / d; await w.e.walk(s.x + (corner.z - s.z) * k + ((corner.x - s.x) * 0.3) / d, s.z - (corner.x - s.x) * k + ((corner.z - s.z) * 0.3) / d, 0.2, 0.7, { flat: true }); await w.e.walk(corner.x, corner.z, 0.35, 0.8, { flat: true }); continue; }
     if (far(s, corner) < 0.3) { await w.wait(300); corner = null; continue; }
     // (hung somewhere: back a few steps the way he came, further each time, and once more. No leap: over a railing it would be a short cut)
@@ -85,8 +98,8 @@ async function goes(w, goal, said) {
     await w.e.walk(corner.x, corner.z, 0.35, 5, { flat: true, run: true, until: async () => { const n = await is(); return !n || !n.roams || n.talks || n.down || n.aboard || n.st === 'glide' || (n.after && n.fights) || gap(n.goal.to, to) > 0.6 || there(n, goal); } });
   }
   await w.e.free(); s = (await is()) ?? s; const f = facts(), right = !why; if (!right) said.whole = false;
-  const line = `${goal.street ? 'by way of ' : `D${goal.id} `}${goal.name}: ${right ? 'arrived' : 'NOT ARRIVED'}, ${f.metres} m on foot (the arrow said ${first ?? '?'}), ${f.minutes} min, ${f.falls.length} falls, stood still ${f.stood.length} times${f.stood.length ? ` (${f.stood.map((x) => `${x.at} for ${x.s} s, arrow at ${x.to}`).join('; ')})` : ''}, ${f.fights} fights`;
-  w.check(line, right && !f.falls.length, `${why || `over ${names.join(', ') || s.area}`}${f.falls.length ? `; falls: ${f.falls.join('; ')}` : ''}`); return right;
+  const line = `${goal.street ? 'by way of ' : `D${goal.id} `}${goal.name}: ${right ? 'arrived' : 'NOT ARRIVED'}, ${f.metres} m on foot (the arrow said ${first ?? '?'}), ${f.minutes} min, ${f.falls.length} falls, moved by the game ${f.moved.length} times, stood still ${f.stood.length} times${f.stood.length ? ` (${f.stood.map((x) => `${x.at} for ${x.s} s, arrow at ${x.to}`).join('; ')})` : ''}, ${f.fights} fights`;
+  w.check(line, right && !f.falls.length && !f.moved.length, `${why || `over ${names.join(', ') || s.area}`}${f.falls.length ? `; falls: ${f.falls.join('; ')}` : ''}${f.moved.length ? `; ${f.moved.join('; ')}` : ''}`); return right;
 }
 
 const piece = (name, all) => [name, 1100, async (w) => {
