@@ -14,6 +14,7 @@ import type { Green } from '../green/green';
 import { attribute, float, max, mix, normalView, normalWorldGeometry, positionWorld, smoothstep, step, texture, uv, vec3 } from '../tsl';
 import { bakeNoise } from '../noise';
 import few from './few.json';
+import type { Forms } from './forms';
 import binUrl from './market.bin?url';
 import list from './market.json';
 import pageUrl from './market.ktx2?url';
@@ -28,12 +29,15 @@ export const PROPS = list.props as unknown as Readonly<Record<PropName, PropFact
 export const PROP_NAMES = Object.keys(PROPS) as PropName[];
 
 export interface PutProp {
-  /** 2 (if left out): at hand. 0: from about 25 m, flat pictures of its sides (nearer than 20 m you see the change). 1: between them, for the few big things that have it; the others then wear 2 */ near?: 0 | 1 | 2;
+  /** 2: at hand. 0: from about 25 m, flat pictures of its sides (nearer than 20 m you see the change). 1: between them, for the few big things that have it; the others then wear 2. Left out: 2, and from far off 0 by itself (forms.ts) */ near?: 0 | 1 | 2;
   /** another of its paints; a name it does not have is an error */ paint?: string;
   /** how dirty, 0 to 1: .5 if left out */ dirt?: number;
 }
 /** what is laid out for one fineness of one prop: read once, then copied as often as it stands somewhere */
 interface Read { place: Float32Array; normal: Float32Array; at: Float32Array; mat: Uint8Array; rough: Uint8Array; open: Uint8Array; metal: Uint8Array; edge: Uint8Array; /** its own colour over the picture */ own: Float32Array; index: Uint32Array }
+
+/** the triangles of the light forms, for each lot of props that is being drawn, and how many numbers its full ones are */
+const lights = new WeakMap<Green, { far: number[]; full: number }>();
 
 /** the props of one list */
 export class Props<K extends string = PropName> {
@@ -44,13 +48,17 @@ export class Props<K extends string = PropName> {
   /** Draws a prop into `g`. Returns its triangles */
   put(g: Green, name: K, o: PutProp = {}): number {
     const p = this.facts[name], q = this.level(name, o.near ?? 2), way = o.paint === undefined ? 0 : p.paints.indexOf(o.paint), dirt = o.dirt ?? .5; if (way < 0) throw new Error(`${name} has no paint ${o.paint}, only ${p.paints.join(', ')}`);
+    const first = this.points(g, p, q, way, dirt); for (let i = 0; i < q.index.length; i += 3) g.tri(first + q.index[i]!, first + q.index[i + 1]!, first + q.index[i + 2]!);
+    let of = lights.get(g); if (!of) lights.set(g, of = { far: [], full: 0 }); of.full += q.index.length; /* (what has one form only wears it from everywhere) */ const l = o.near === undefined && p.near.length > 1 ? this.level(name, 0) : q, at = l === q ? first : this.points(g, p, l, way, dirt); for (const i of l.index) of.far.push(at + i);
+    return q.index.length / 3;
+  }
+  private points(g: Green, p: PropFacts, q: Read, way: number, dirt: number): number {
     const n = q.mat.length; let first = 0;
     for (let i = 0; i < n; i++) {
       const a = i * 3, b = i * 2, id = g.point([q.place[a]!, q.place[a + 1]!, q.place[a + 2]!], [q.normal[a]!, q.normal[a + 1]!, q.normal[a + 2]!], q.at[b]! + way * p.steps[q.mat[i]!]!, q.at[b + 1]!, [dirt * 2, q.edge[i]! / 127.5, q.own[a]! * 2], q.open[i]! / 255, q.rough[i]! / 255, q.metal[i]! / 256, q.own[a + 1]!, q.own[a + 2]!);
       if (!i) first = id;
     }
-    for (let i = 0; i < q.index.length; i += 3) g.tri(first + q.index[i]!, first + q.index[i + 1]!, first + q.index[i + 2]!);
-    return q.index.length / 3;
+    return first;
   }
   /**
    * One prop by itself, for whoever draws many of it with a material of their own: position, normal, uv and `paint`. Multiply the page's
@@ -62,8 +70,12 @@ export class Props<K extends string = PropName> {
     g.setAttribute('position', new THREE.BufferAttribute(q.place, 3)); g.setAttribute('normal', new THREE.BufferAttribute(q.normal, 3)); g.setAttribute('uv', new THREE.BufferAttribute(q.at, 2)); g.setAttribute('paint', new THREE.BufferAttribute(paint, 4)); g.setIndex(new THREE.BufferAttribute(q.index, 1)); g.name = name; return g;
   }
   get picture(): THREE.Texture { return this.page; }
-  /** Everything that was put into `g`, as one mesh */
-  mesh(g: Green): THREE.Mesh { const m = new THREE.Mesh(g.build(), this.material()); m.name = 'props of the catalogue'; m.castShadow = m.receiveShadow = true; return m; }
+  /** Everything that was put into `g`, as one mesh. Its light forms lie behind the full ones in the same index (`userData.forms`): a tenth of the triangles or less. Whoever draws it says which (forms.ts) */
+  mesh(g: Green): THREE.Mesh {
+    const m = new THREE.Mesh(g.build(), this.material()), { far = [], full = 0 } = lights.get(g) ?? {}, index = m.geometry.index!;
+    /* (something else is drawn in it as well: that has no light form, and all stays as it is) */ if (index.count === full && far.length < full * .7) { const Kind = index.array.constructor as new (n: number) => Uint16Array | Uint32Array, both = new Kind(full + far.length); both.set(index.array as Uint16Array); both.set(far, full); m.geometry.setIndex(new THREE.BufferAttribute(both, 1)); m.geometry.setDrawRange(0, full); m.geometry.userData.forms = { full, light: far.length } satisfies Forms; }
+    m.name = 'props of the catalogue'; m.castShadow = m.receiveShadow = true; return m;
+  }
   material(): THREE.MeshStandardNodeMaterial { return this.paint ??= propsMaterial(this.page); }
 
   private level(name: K, near: 0 | 1 | 2): Read {
