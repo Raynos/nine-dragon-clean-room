@@ -14,6 +14,9 @@ it('is one world: no list of missions or places, no new game, and out of a missi
   const rows = (leaves?: () => void): string[] => paused({ shelf: null, here: 'm2', resume: () => {}, ease: () => 'normal', setEase: () => {}, leaves }).rows().map((r) => ('act' in r ? r.act : 'go' in r ? r.go : ''));
   expect(rows()).toEqual(['Go on', 'Difficulty', 'Settings']); expect(rows(() => {})).toEqual(['Go on', 'Leave the mission', 'Difficulty', 'Settings']);
 });
+it('in the city he can always get free: Unstuck goes on with the game first, and then sets him on safe ground', () => {
+  const did: string[] = [], rows = paused({ shelf: null, here: '', resume: () => { did.push('on'); }, unstuck: () => { did.push('free'); }, ease: () => 'normal', setEase: () => {} }).rows(), r = rows[1]!; expect('act' in r && r.act).toBe('Unstuck'); if ('act' in r) r.do(); expect(did).toEqual(['on', 'free']);
+});
 it('keeps no mission that is only being tried', () => { const s = shelfOf(); arrived(s, 'm2'); arrived(s, 'm99'); expect(s.getItem('mission')).toBe('m2'); });
 it('how hard it is: chosen in the pause, there again on the next visit, and at once in the fight he is in', () => {
   const s = shelfOf(), visit = new Visit(new City(s), s), fight = { ease: EASE[visit.ease] }; visit.onEase((id) => { fight.ease = EASE[id]; }); expect(fight.ease.id).toBe('normal');

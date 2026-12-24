@@ -125,6 +125,7 @@ export class Open {
   }
   private press(o: Offer): void { try { o.press(); } catch (e) { const one = this.all.find((x) => x.offers.includes(o)); if (one) this.puts(one, e); } }
   private readonly walk: Playing = ((open: Open): Playing => ({
+    roams: true,
     hands: 'all', tick: () => 'on', stop() {}, get shot() { for (const { run } of open.all) if (run.shot) return run.shot; return undefined; }, use: () => { const o = open.offer(); return o ? (o.hold || o.by ? null : { at: o.at, word: o.word, press: () => open.press(o) }) : open.shut(); },
     get prompt() { const o = open.offer(); return o?.by ? { press: o.by, text: o.word } : o?.hold ? { press: 'interact' as const, text: o.word, hold: o.hold, far: Math.min(1, open.held / o.hold) } : null; },
   }))(this);

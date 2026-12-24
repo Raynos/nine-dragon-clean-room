@@ -10,7 +10,7 @@ export type Device = 'touch' | 'desktop' | 'gamepad';
 export type Gesture = 'tap' | 'hold' | 'slide';
 /** a disc under the thumb; the stick, or past its rim; a drag anywhere else; the disc that comes with something to use;
  *  a corner of the screen; a page of the menu */
-export type ThumbPlace = ThumbAction | 'stick' | 'rim' | 'drag' | 'ask' | 'corner-map' | 'corner-menu' | 'menu-bag' | 'menu-character' | 'menu-log';
+export type ThumbPlace = ThumbAction | 'stick' | 'rim' | 'drag' | 'ask' | 'corner-map' | 'corner-menu' | 'menu-bag' | 'menu-character' | 'menu-log' | 'fly';
 export interface Way {
   name: string;
   /** only with this in his hand; absent: always */
@@ -32,6 +32,7 @@ export const SHEET: Readonly<Record<WayId, Way>> = {
   glide: { name: 'Umbrella', keys: ['jump'], keyHow: 'hold', pad: 0, padHow: 'hold', thumb: 'jump', thumbHow: 'hold' },
   dodge: { name: 'Dodge', keys: ['dodge'], pad: 1, thumb: 'dodge' },
   grapple: { name: 'Hook', keys: ['grapple'], pad: 4, thumb: 'grapple' },
+  fly: { name: 'Fly', keys: ['fly'], pad: 4, held: true, thumb: 'fly' },
   interact: { name: 'Use', keys: ['interact'], pad: 13, thumb: 'ask' },
   attack: { name: 'Cut', hand: 'blade', keys: ['attack'], mouse: 'Left click', pad: 2, thumb: 'attack' },
   heavy: { name: 'Heavy blow', hand: 'blade', keys: ['aim'], mouse: 'Right click', pad: 3, thumb: 'attack', thumbHow: 'hold' },
@@ -77,7 +78,7 @@ export function clashes(sheet: Readonly<Record<string, Way>> = SHEET): string[] 
 }
 
 const PAD_NAMES = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'Left stick', 'Right stick', 'Up', 'Down', 'Left', 'Right'];
-const PLACES: Partial<Record<ThumbPlace, string>> = { stick: 'Left thumb', rim: 'Push the stick right out', drag: 'Drag', ask: 'Use', 'corner-map': 'Map', 'corner-menu': 'Menu' };
+const PLACES: Partial<Record<ThumbPlace, string>> = { stick: 'Left thumb', rim: 'Push the stick right out', drag: 'Drag', ask: 'Use', 'corner-map': 'Map', 'corner-menu': 'Menu', fly: 'Fly' };
 /** What to press, in words: `hold`, and what is written on it. On glass the name of the disc */
 export function press(id: WayId, on: Device, keys: Keys): { hold: boolean; caps: string[] } {
   const w = SHEET[id];

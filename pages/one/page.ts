@@ -25,6 +25,7 @@ import { takesOf } from '../../src/talk/clips';
 import { Log } from '../../src/talk/log';
 import { Words } from '../../src/talk/mission';
 import { Voices } from '../../src/talk/voice';
+import { FlySign } from '../../src/ui/fly';
 import { Fps } from '../../src/ui/fps';
 import { onSettings, settings } from '../../src/ui/settings';
 import { touchControls } from '../../src/ui/touch';
@@ -74,7 +75,7 @@ const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((
 /** `work`, or after `ms` whatever `late` gives. The clock ends with the work: left running, it held on to the whole place he had left, for 40 s (23 December 2026) */
 const atMost = (work: Promise<unknown>, ms: number, late: () => unknown = () => undefined): Promise<unknown> => { let clock = 0; return Promise.race([work, new Promise((done) => { clock = window.setTimeout(() => done(late()), ms); })]).finally(() => clearTimeout(clock)); };
 const step = (name: string): void => { document.documentElement.dataset.step = name; };
-/** (made with the page, so that it lasts through every change of place) */ const fps = new Fps();
+/** (both made with the page, so that they last through every change of place) */ const fps = new Fps(); let flyPress = (): void => undefined; const flySign = new FlySign(() => flyPress());
 /** a file that did not come: the page opens once more, if it has not done so already. True: it does */
 /** a picture that does not come says so with a bare event, and only its element knows which */
 const why = (e: unknown): string => (e instanceof Event ? `This file did not come: ${(e.target as Partial<HTMLImageElement> | null)?.src ?? 'a picture'}` : String(e));
@@ -210,6 +211,10 @@ async function boot(): Promise<void> {
     try { await rest(400); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) { (game as OneGame | null)?.view?.anew(); await atMost(screen.shaders.all(() => screen.pictures), /* (as at a door) */ 40000); await looks(); } }
     finally { covers--; if (!gone && !covers) { document.body.classList.remove('loading'); wait.textContent = ''; /* (a beat that holds the black goes on holding it) */ dark(behind); lifts(); } }
   };
+  /** "Unstuck" in the menu: under the dark to the nearest place where he would get up after a defeat. What he was at goes on from there, nothing is lost */
+  let freed = false; const unstuck = (): void => {
+    if (freed || !game) return; freed = true; void covered(async () => { const [{ nearest, FIRST }, { comesTo }] = await Promise.all([import('../../src/zone/city/marks'), import('../../src/zone/city/now')]), g = game!, p = g.hero.pos, to = [p.x, p.y, p.z].every(Number.isFinite) ? nearest(p) : FIRST; g.hero.fly(false); await comesTo(to.at); if (g.lost || g.hero.dead) { g.clean(); g.fight.revive(to.at); } g.put(to); }).catch((e: unknown) => console.warn('not set free:', e)).finally(() => { freed = false; });
+  };
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
     const bed = (): void => one.at(f.sounds?.mission ?? mission.id, run.beats.at(-1)!.id, f.sounds?.place ?? f.place);
     /* (in the big city its people take longest of all that begins after it is built, 1.5 s: they are cut meanwhile. Not on a street: there they only held up what builds it) */ if (!had && goes.place === 'city') void import('../../src/zone/open/people').then((m) => m.peopleAhead()).catch((e: unknown) => console.warn('its people begin with the place:', e));
@@ -299,6 +304,7 @@ async function boot(): Promise<void> {
     use.hidden = !says || (film && !pr); use.style.setProperty('--far', String(pr?.hold ? pr.far ?? 0 : 0)); use.classList.toggle('pressed-here', input.device === 'touch' && says?.press === 'interact' && !mute); use.classList.toggle('mute', mute); use.classList.toggle('by-finger', input.device === 'touch'); if (says) { const caps = mute ? [] : press(says.press as Parameters<typeof press>[0], input.device, settings.keys).caps, glass = input.device === 'touch', is = `${caps.join()} ${says.text} ${!!pr?.hold} ${glass}`; if (use.dataset.is !== is) { use.dataset.is = is; use.replaceChildren(...(pr?.hold ? ['Hold '] : []), /* (a finger presses the box itself: no letter) */ ...(glass ? [] : caps).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: says.text })); } if (o && offer > 12) shown.shown(`offer ${o.text}`); }
     const lit = box.draw(film || says || words.talking ? null : weakOf(now).now ?? hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); touch(now.hero.hook !== null, lit ? { ...kit, lit: [...kit.lit ?? [], lit] } : kit);
     document.body.classList.toggle('watches', words.talking || film && (p?.hands ?? 'none') === 'none'); if (words.talking || words.saying) document.getElementById('first')?.classList.add('speaks'); document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
+    flySign.shows(!!town && !veiled && (now.hero.flies || !film && !words.talking && !!now.mayFly?.(p, !live())), now.hero.flies, input.device);
     if (town && !veiled && (wrote += dt) > 3) { wrote = 0; marksIt(); }
     if (town && newer.tick(dt, live() && !veiled && !film && !words.talking && town.calm && now.hero.grounded && !now.hero.dead)) { covers++; renews(); }
     town?.draw(dt); round.draw(dt, now, p, live() && !film && !words.talking && !behind && !veiled);
@@ -312,7 +318,7 @@ async function boot(): Promise<void> {
   let wrote = 0; const saves = (): void => { haul.leaves(); keeper.now(); marksIt(); };
   now = {
     get game() { return game; }, get talking() { return words.talking; }, get film() { return playingFilm(); }, get there() { return !veiled && !!game; }, frame, skip: () => (town ? town.skip() : run.skip()),
-    paused: () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, leaves: where ? undefined : () => enters(ARRIVES) }), refits: () => haul.refits(), ease(id) { for (const f of fights) { const is = f.deref(); if (is) is.ease = EASE[id]; } }, saves,
+    paused: () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), unstuck: where && goes.place === 'city' ? unstuck : undefined, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, leaves: where ? undefined : () => enters(ARRIVES) }), refits: () => haul.refits(), ease(id) { for (const f of fights) { const is = f.deref(); if (is) is.ease = EASE[id]; } }, saves,
     leave() {
       if (gone) return; gone = true; saves(); haul.ends(); keep(); visit.before.splice(visit.before.indexOf(keep), 1);
       town?.end(); if (words.talking) words.close(); words.enter(null); words.street(null); words.remove(); voices?.stop(); run.stop(); if (free) { if (stay && stand && game) kept.puts(stay, stand); else game?.stop(); } round.stop();
@@ -325,6 +331,7 @@ async function boot(): Promise<void> {
   if (free) roam(free).catch((e: unknown) => { if (gone) return; /* (a place that does not open, mostly for the network: the page tries the same one again, and tells him in the end. His save stays as it is: he is still there) */ console.error(e); if (!openAgain(e)) again(); }); else { if (goes.fresh) run.forget(); run.begin(goes.at); }
   };
   await comesIn(first, chosen);
+  flyPress = () => { input.set('fly', true); input.set('fly', false); };
   let last = 0; const loop = (at: number): void => { const dt = last ? Math.min(0.1, (at - last) / 1000) : 0; last = at; const on = !!now && !pause.holds(); if (on) now!.frame(dt); fps.shown(at, on && now!.there); };
   if (!q.has('still')) await screen.renderer.setAnimationLoop(loop);
 }

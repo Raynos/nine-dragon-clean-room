@@ -80,6 +80,7 @@ export interface Game extends Place, Story {
   /** a body of one's own for a foe, in place of the plain one: called once, before he is first drawn */ wears(foe: Foe, body: { group: THREE.Object3D; draw(dt: number, him: Vec): void }): void;
 }
 export interface Playing extends Runs {
+  /** nothing is played: he walks about the open city as he likes (src/zone/open.ts) */ readonly roams?: true;
   /** it is a film (film.ts sets it): nobody dies or loses in it, whatever he does there */ readonly film?: true;
   /** it has the lens, and people go on speaking all the same: a small game, no film */ readonly speaks?: true;
   /** a number that stands in the corner, as it is to be read: 'Kang 212'. Read once a picture, as the next two are */ readonly count?: string | null;
@@ -98,7 +99,7 @@ export interface Host { screen: { readonly renderer: THREE.WebGPURenderer; reado
 /** what the page itself uses of a place's game. `tick`: one step of the rules, `still` while he may do nothing; `draw`: one picture, `between` of the way from the last tick to the next */
 /** what the page puts into a place's own game if it has none: his choices and the counter, no moving ground, nowhere for feet to find a way */
 type Given = keyof Story | 'says' | 'moves' | 'aboard' | 'ways';
-export interface PlayedGame extends Omit<Game, Given>, Partial<Pick<Game, Given>> { readonly kit: Kit; /** he lies there and does not get up by himself */ readonly lost: boolean; /** the last picture was a film's, and not his own lens's. Left out: it was if the beat has a lens */ readonly filmed?: boolean; tick(p: Playing | null, still: boolean): void; draw(dt: number, between: number, p: Playing | null): void; /** as if nobody had fought here yet */ clean(): void }
+export interface PlayedGame extends Omit<Game, Given>, Partial<Pick<Game, Given>> { readonly kit: Kit; /** he lies there and does not get up by himself */ readonly lost: boolean; /** the last picture was a film's, and not his own lens's. Left out: it was if the beat has a lens */ readonly filmed?: boolean; /** may he take to the air now? */ mayFly?(p: Playing | null, still: boolean): boolean; tick(p: Playing | null, still: boolean): void; draw(dt: number, between: number, p: Playing | null): void; /** as if nobody had fought here yet */ clean(): void }
 export interface Free {
   /** one of the mission's places; with `open` only its name */ place: string; /** where he comes in, and gets up again after a defeat */ mark: Mark; ground: Ground;
   /** src/zone/places/city.ts exports it as `free` */ open?(host: Host): Promise<PlayedGame>;

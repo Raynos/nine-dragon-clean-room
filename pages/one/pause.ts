@@ -27,12 +27,13 @@ export const FROM = 'from';
 /** which world his save is of. An older one, or none: it is wiped once (page.ts) */
 export const WORLD = 'world', NOW = '2';
 
-export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** out of the mission he is in, back to where he stood in the city */ leaves?: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void }
+export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** out of the mission he is in, back to where he stood in the city */ leaves?: () => void; /** he can't get on where he is: on his feet at the nearest safe place. Only in the city */ unstuck?: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void }
 /** No list of missions or places, and no new game: it is one world. He travels by its map, and takes a mission up where its mark stands */
 export const paused = (o: Does): Page => ({
   id: 'pause', title: 'Paused', han: '暫停', back: () => o.resume(false),
   rows: () => [
     { act: 'Go on', main: true, do: () => o.resume() },
+    ...(o.unstuck ? [{ act: 'Unstuck', note: 'Stand at the nearest safe place', do: () => { o.resume(); o.unstuck!(); } }] : []),
     ...(o.gear ? [{ go: 'Gear', note: 'What you wear and carry', open: o.gear }] : []),
     ...(o.leaves ? [{ act: 'Leave the mission', note: 'Go on with it later at its mark', do: o.leaves }] : []),
     { go: 'Difficulty', note: NAMES[o.ease()], open: () => easePage(o.ease, o.setEase) },

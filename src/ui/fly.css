@@ -1,0 +1,7 @@
+/* The way into the air (fly.ts): on glass a button, with keys a word on which one it is */
+#fly { position: fixed; z-index: 34; left: calc(18px + env(safe-area-inset-left, 0px)); top: calc(106px + env(safe-area-inset-top, 0px)); min-height: 30px; padding: 3px 12px 4px 4px; display: flex; align-items: center; gap: 8px; font: 600 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; color: #f3eee3; background: #0b0f14c9; border: 1px solid #f0c87866; border-radius: 4px; pointer-events: none; }
+#fly kbd { min-width: 22px; padding: 3px 5px; font: inherit; text-align: center; color: #14100d; background: #f0d9a4; border-radius: 3px; }
+#fly.on { border-color: #f0c878; background: #241a0de0; }
+#fly[hidden], .watches #fly, .loading #fly, .in-room #fly { display: none; }
+@media (pointer: coarse) { #fly { min-height: 44px; padding: 4px 16px; pointer-events: auto; touch-action: manipulation; } }
+@media (max-width: 700px) { #fly { left: calc(12px + env(safe-area-inset-left, 0px)); } }

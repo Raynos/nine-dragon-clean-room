@@ -191,6 +191,7 @@ export class Mover {
     }
   }
 
+  /** no unseen edge holds him, on foot either */ protected get unheld(): boolean { return false; }
   protected integrate(): void {
     const v = this.vel, o = this.out, was = this.grounded;
     // On the ground the controller's snap holds us down, and nothing else may: any press into the floor makes
@@ -199,7 +200,7 @@ export class Mover {
     const dx = v.x * DT, dz = v.z * DT, dy = was && v.y <= 0 ? 0 : v.y * DT;
     const want = Math.hypot(dx, dz);
     // (over a rail at a deadly drop he goes with the rope or the umbrella, and never by a jump)
-    const st = this.st, by = st === 'zip' || st === 'vault' || st === 'glide' || st === 'dive' ? G_WORLD | G_PLATFORM : this.place.phys.edgesFor(this.pos);
+    const st = this.st, by = st === 'zip' || st === 'vault' || st === 'glide' || st === 'dive' || this.unheld ? G_WORLD | G_PLATFORM : this.place.phys.edgesFor(this.pos);
     const touch = this.place.phys.move(this.cap, dx, dy, dz, o, groups(G_PLAYER, by));
     if (was && dy === 0 && want > 1e-4 && Math.hypot(o.x, o.z) < want * 0.5) this.place.phys.stepUp(this.cap, dx / want, dz / want, o, by);
     this.pos.x += o.x; this.pos.y += o.y; this.pos.z += o.z;

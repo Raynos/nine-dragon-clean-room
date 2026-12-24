@@ -184,6 +184,7 @@ export class Climber extends Mover {
     if (!c.isHeld('jump') || held < this.heldWas) this.jumpsWas = this.jumps;
     this.heldWas = held;
     super.tick(c, look);
+    if (this.flies || this.softly) this.stillFlies();
     this.watch(c);
   }
   override drive(x: number, z: number, y?: number): void { this.wasDriven = true; super.drive(x, z, y); }
@@ -234,10 +235,15 @@ export class Climber extends Mover {
     // the rope has bitten, or the umbrella holds
     if (st === 'zip' && this.zip && this.zip.t >= M.grappleWindup) { this.rested(p.y); this.ending = null; return; }
     // (it gives his legs nothing back: they have still nothing to push on)
-    if (st === 'glide' && this.vel.y > -N.umbrellaHeld) { this.fall.held(p.y); this.last = null; this.lastUsed = false; this.ending = null; return; }
+    if (st === 'glide' && (this.flies || this.softly || this.vel.y > -N.umbrellaHeld)) { this.fall.held(p.y); this.last = null; this.lastUsed = false; this.ending = null; return; }
     this.fall.at(p.y);
     if (st === 'vault' || st === 'zip') { this.ending = null; this.last = null; return; }
     this.ending = this.catches.foresee(p, this.vel, this.drop);
+    if (this.roams) {
+      const to = this.ending; if (p.y < N.flyFloor) return this.fly(true);
+      if (this.vel.y < 0 && (!to || to.what === 'dead') && (to ? p.y - to.at.y <= N.softFrom : this.drop > N.softDrop)) { this.softly = true; this.last = null; this.wall = null; this.enter('glide'); }
+      return;
+    }
     // (off the end of the world. By his height, and not by finding nothing under him: a city's ground comes in as he nears it)
     if (p.y < N.worldEnd) return this.die(this.drop);
     const e = this.ending, deadly = !e || e.what === 'dead', h = e ? p.y - e.at.y : Infinity;
@@ -336,6 +342,7 @@ export class Climber extends Mover {
     this.vault = null;
     if (under?.kind === 'net') { this.setVel(this.vel.x * 0.3, -2, this.vel.z * 0.3); this.enter(landing(drop) === 'clean' ? 'move' : 'stun'); this.tell({ type: 'land', drop, hurt: 0, on: 'net' }); return; }
     const what = landing(drop);
+    if (what === 'dead' && this.roams) { this.setVel(0, -2, 0); this.enter('stun'); this.tell({ type: 'land', drop, hurt: 0, on: 'ground' }); return; }
     if (what === 'dead') return this.die(drop);
     if (what === 'hurt') {
       const was = this.vital.hp;
@@ -364,7 +371,7 @@ export class Climber extends Mover {
     this.edge = null;
     if (!this.grounded || (this.st !== 'move' && this.st !== 'dodge' && this.st !== 'stun')) return;
     const v = this.vel, s = Math.hypot(v.x, v.z), p = this.pos;
-    if (this.stepsIn(s)) return;
+    if (this.stepsIn(s) || this.roams) return;
     if (this.st === 'move' && !this.wasDriven && this.woke <= 0 && (this.sprinting || (this.onFoot >= N.edgeRun && s > M.walkSpeed * 1.3))) return;
     // standing at it, with the stick still over the drop
     const pl = Math.hypot(this.push.x, this.push.z), use = s > 0.05 ? { x: v.x / s, z: v.z / s } : pl > 0.1 ? { x: this.push.x / pl, z: this.push.z / pl } : null;
@@ -484,7 +491,7 @@ export class Climber extends Mover {
     return null;
   }
   /** Over a railing at a deadly drop he does not pull himself up either: such a lip has no place to stand, as far as he is concerned */
-  private onHisSide(lip: Lip | null, p: { x: number; z: number } = this.pos): Lip | null { return lip?.stand && this.place.phys.overEdge(p, lip.stand) ? { ...lip, stand: null } : lip; }
+  private onHisSide(lip: Lip | null, p: { x: number; z: number } = this.pos): Lip | null { return !this.roams && lip?.stand && this.place.phys.overEdge(p, lip.stand) ? { ...lip, stand: null } : lip; }
   /** the nearest lip any way round him with his feet at `p`, over all he has fallen to get there (m) */
   private reach(p: Vec, fallen: number, out: number = N.handOutFalling): Lip | null {
     let best: Lip | null = null, least = Infinity;
@@ -827,6 +834,38 @@ export class Climber extends Mover {
     if (Math.abs(dy) > 1e-5 || Math.abs(ds - side) > 1e-5) this.stamina -= pace.cost * DT;
   }
 
+  // ---------------------------------------------------------------- flying
+  /** he flies wherever he looks: up, on and down, as long as he likes. It is the umbrella that carries him (`glide`), so no unseen edge holds him either */
+  flies = false; /** he goes wherever he likes: nothing unseen holds him, he walks and leaps off any edge, and a fall that would kill him opens his umbrella by itself (game.ts: in the free city) */ roams = false; protected override get unheld(): boolean { return this.roams; }
+  /** he has let himself go: it sets him down softly from any height, and costs no breath */ private softly = false;
+  fly(on = !this.flies): void {
+    if (this.dead || on === this.flies) return; this.flies = on; this.softly = !on && !this.grounded; if (!on) return;
+    this.wall = null; this.lip = null; this.hold = null; this.water = null; this.zip = null; this.vault = null; this.down = null; this.last = null; this.ending = null; this.sprinting = false;
+    if (this.grounded) this.setVel(this.vel.x, N.flyRise, this.vel.z); this.grounded = false; this.fall.held(this.pos.y); this.enter('glide');
+  }
+  /** the world's four sides (m from its middle): he slides along them, on foot, on a wall or in the air, and is never set back */
+  within(side: number): void {
+    const p = this.pos, x = clamp(p.x, -side, side), z = clamp(p.z, -side, side); if (x === p.x && z === p.z) return;
+    if (x !== p.x) this.vel.x = 0; if (z !== p.z) this.vel.z = 0; p.x = x; p.z = z; this.place.phys.teleport(this.cap, x, p.y + this.middle, z);
+  }
+  private tickFly(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
+    // (the lens looks down on him a little by itself: near level is level)
+    const p = look.pitch, tilt = Math.sign(p) * Math.max(0, Math.abs(p) - (N.flyLevel * Math.PI) / 180), on = c.move.y, speed = c.isHeld('dodge') ? N.flyFast : N.flySpeed, flat = Math.cos(tilt), v = this.vel;
+    let x = -Math.sin(look.yaw) * flat * on + Math.cos(look.yaw) * c.move.x, y = Math.sin(tilt) * on + (c.isHeld('jump') ? 1 : 0), z = -Math.cos(look.yaw) * flat * on - Math.sin(look.yaw) * c.move.x;
+    const l = Math.hypot(x, y, z); if (l > 1) { x /= l; y /= l; z /= l; }
+    c.consume('jump', 1); c.consume('dodge', 1);
+    const rises = this.stT < N.flyOff; v.x = damp(v.x, x * speed, N.flyTurn, DT); v.z = damp(v.z, z * speed, N.flyTurn, DT); v.y = rises ? Math.max(v.y, N.flyRise) : damp(v.y, y * speed, N.flyTurn, DT);
+    // (the cube has a lid and four sides)
+    const q = this.pos; if (q.y > N.flyTop && v.y > 0) v.y = 0; if (q.y < N.flyFloor && v.y < 2) v.y = 2; if (Math.abs(q.x) > N.flySide && v.x * q.x > 0) v.x = 0; if (Math.abs(q.z) > N.flySide && v.z * q.z > 0) v.z = 0;
+    if (wl > 0.1) this.face(wx, wz, M.glideTurn * 2);
+  }
+  /** after every tick: a blow or a shove takes nobody out of the air to his death */
+  private stillFlies(): void {
+    if (this.dead || this.grounded || this.st === 'swim') { this.flies = this.softly = false; return; }
+    if ((this.flies || this.softly) && this.st !== 'glide' && this.st !== 'hang' && this.st !== 'mantle' && this.st !== 'zip' && this.st !== 'vault') this.enter('glide');
+    if (this.flies || this.softly) this.stamina = Math.max(this.stamina, 20);
+  }
+
   // ---------------------------------------------------------------- the umbrella
   private get canOpen(): boolean { return this.umbrella && this.may('glide') && (this.stamina > 5 || this.last !== null); }
   protected override startGlide(c: Controls): void {
@@ -836,6 +875,8 @@ export class Climber extends Mover {
     this.enter('glide');
   }
   protected override tickGlide(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
+    if (this.flies) return this.tickFly(c, look, wx, wz, wl);
+    if (this.softly) { this.steer(wx * wl, wz * wl, M.glideSpeed, N.flyTurn); this.vel.y = damp(this.vel.y, this.airUnder() > N.flyNear ? -N.flySinks : -N.flyLands, N.flyTurn, DT); if (wl > 0.1) this.face(wx, wz, M.glideTurn * 2); c.consume('jump', 1); return; }
     const was = this.vel.y;
     // (it lands him, no more: an empty bar does not fold it again)
     if (this.late) this.stamina = Math.max(this.stamina, 0.5);

@@ -39,7 +39,7 @@ describe('the control sheet', () => {
   it('a gamepad button does one thing at a time', () => {
     for (let b = 0; b < 16; b++) for (const bow of [true, false]) for (const held of [true, false]) { const a = padAction(b, bow, held); if (a) expect(SHEET[a].hand === undefined || SHEET[a].hand === (bow ? 'bow' : 'blade'), `${b} ${a}`).toBe(true); }
   });
-  it.each(rows.filter(([, w]) => !/^(ask|corner|menu)/.test(w.thumb)))('%s by thumb', (a, w) => {
+  it.each(rows.filter(([, w]) => !/^(ask|corner|menu|fly)/.test(w.thumb)))('%s by thumb', (a, w) => {
     const { input, wait } = hands(), l = thumbLayout(402, 874, { top: 62, right: 0, bottom: 34, left: 0 }), t = new Thumbs(input, l); input.rangedMode = w.hand === 'bow';
     if (w.thumb === 'rim') { t.down(1, l.rest.x, l.rest.y); t.move(1, l.rest.x, l.rest.y - SPRINT_R - 2); wait(0.05); return void expect(came(input, a)).toBe(true); }
     const d = l.buttons[w.thumb as ThumbAction];

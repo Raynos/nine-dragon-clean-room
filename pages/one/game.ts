@@ -16,6 +16,7 @@ import type { Nav } from '../../src/foes/nav';
 import { Carrier } from '../../src/kit/carry';
 import { Ways } from '../../src/kit/ways';
 import { M } from '../../src/metrics';
+import { N } from '../../src/move/numbers';
 import { CABLE_CAR, CarHooks, WayBack } from '../../src/move/cars';
 import { Back } from '../../src/move/back';
 import { Deck, DeckFight } from '../../src/move/deck';
@@ -132,12 +133,14 @@ export class OneGame implements PlayedGame {
   }
   private low = 0; /** the height of the lowest spot of the place */ private readonly lowest: number;
   /** the last picture was a film's, and not his own lens's. (A beat may have a lens and use it only at its end) */ filmed = false;
+  /** may he go up now? Not in a mission's beat, with somebody on his back, on a ride or indoors */ mayFly(p: Playing | null, still: boolean): boolean { return !!this.comes && (!p || !!p.roams) && !still && !this.hero.dead && !this.hero.people.length && !this.deck && !this.aboard?.() && !document.body.classList.contains('in-room'); }
   /** one tick; `p`: what is played now */
   tick(p: Playing | null, still: boolean): void {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
     if (this.comes && !this.comes.tick(hero)) { fight.phys.step(); return; }
+    /* (in the free city he flies whenever he likes, and nothing unseen holds him; a mission's beat has him on his feet) */ hero.roams = !!this.comes && (!p || !!p.roams); if (input.consume('fly') && this.mayFly(p, still)) hero.fly(); else if (hero.flies && !hero.roams) hero.fly(false);
     input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all' || hero.dead; // (a blow on a man who has fallen to his death would count as his defeat)
-    fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee';
+    fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee'; if (this.comes && !hero.dead) hero.within(N.worldSide);
     if (mayFall(still ? null : p, this.filmed)) this.falls();
     this.back.tick(M.tick / hero.pace);
     if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos);

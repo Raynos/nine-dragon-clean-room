@@ -1,13 +1,13 @@
 // Which key does what. A key is kept by its place on the board (KeyboardEvent.code), so W A S D lies under the same
 // fingers on every board; what is written on it is asked of the browser where it can say. The player may change them
 // (ui/settings.ts); the arrows always walk too, and Escape always pauses.
-export type Deed = 'forward' | 'back' | 'left' | 'right' | 'jump' | 'dodge' | 'parry' | 'attack' | 'aim' | 'grapple' | 'interact' | 'holster' | 'nextMelee' | 'nextRanged' | 'rise' | 'reversal' | 'sweep' | 'ultimate' | 'reload' | 'map' | 'character' | 'bag' | 'log' | 'pause';
+export type Deed = 'forward' | 'back' | 'left' | 'right' | 'jump' | 'dodge' | 'parry' | 'attack' | 'aim' | 'grapple' | 'fly' | 'interact' | 'holster' | 'nextMelee' | 'nextRanged' | 'rise' | 'reversal' | 'sweep' | 'ultimate' | 'reload' | 'map' | 'character' | 'bag' | 'log' | 'pause';
 export type Keys = Record<Deed, string>;
 
 /** in the order they are listed */
 export const DEEDS: Record<Deed, readonly [name: string, usual: string]> = {
   forward: ['Walk forward', 'KeyW'], back: ['Walk back', 'KeyS'], left: ['Walk left', 'KeyA'], right: ['Walk right', 'KeyD'],
-  jump: ['Jump, hold to glide', 'Space'], dodge: ['Dodge, hold to run', 'ShiftLeft'], grapple: ['Throw the hook', 'KeyQ'], interact: ['Talk and use', 'KeyE'],
+  jump: ['Jump, hold to glide', 'Space'], dodge: ['Dodge, hold to run', 'ShiftLeft'], grapple: ['Throw the hook', 'KeyQ'], fly: ['Fly, and come down', 'KeyG'], interact: ['Talk and use', 'KeyE'],
   parry: ['Parry', 'KeyX'], attack: ['Strike or shoot', 'KeyC'], aim: ['Sights, or a heavy strike', 'KeyV'], holster: ['Blade or ranged', 'KeyF'],
   nextMelee: ['Cycle blades', 'Digit1'], nextRanged: ['Cycle ranged weapons', 'Digit5'], reload: ['Reload', 'KeyR'],
   rise: ['Rising Cut', 'Digit2'], reversal: ['Hook Reversal', 'Digit3'], sweep: ['Lantern Sweep', 'Digit4'], ultimate: ['Nine Dragons', 'KeyZ'],
@@ -29,7 +29,7 @@ export function rebind(keys: Keys, deed: Deed, code: string): Deed | null {
 }
 
 /** these came later than the others: keys kept before them say nothing of them */
-const NEWER: readonly Deed[] = ['map', 'character', 'bag', 'log', 'parry', 'nextRanged', 'rise', 'reversal', 'sweep', 'ultimate'];
+const NEWER: readonly Deed[] = ['fly', 'map', 'character', 'bag', 'log', 'parry', 'nextRanged', 'rise', 'reversal', 'sweep', 'ultimate'];
 /** Spare keys for migrating bindings made before these actions were added. */
 const SPARE = [...[...'GHLNTUXYZBO'].map((k) => `Key${k}`), ...[...'234567890'].map((k) => `Digit${k}`)];
 /** What was kept, as far as it can be believed: one key each, and no key twice. A newer deed has its usual key, or a free one when the player has given that away */

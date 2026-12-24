@@ -5,11 +5,11 @@ import { USUAL, type Deed, type Keys } from './keys';
 import { padAction, THUMB_HOLD } from './sheet';
 
 export type Action =
-  | 'jump' | 'dodge' | 'parry' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'interact'
+  | 'jump' | 'dodge' | 'parry' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'fly' | 'interact'
   | 'holster' | 'nextMelee' | 'nextRanged' | 'rise' | 'reversal' | 'sweep' | 'ultimate' | 'map' | 'menu' | 'bag' | 'character' | 'log';
 
 /** what each deed of the keys is to the game; the four ways to walk are read as they are held */
-const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', parry: 'parry', attack: 'attack', aim: 'aim', grapple: 'grapple', interact: 'interact', holster: 'holster', nextMelee: 'nextMelee',
+const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', parry: 'parry', attack: 'attack', aim: 'aim', grapple: 'grapple', fly: 'fly', interact: 'interact', holster: 'holster', nextMelee: 'nextMelee',
   nextRanged: 'nextRanged', reload: 'reload', rise: 'rise', reversal: 'reversal', sweep: 'sweep', ultimate: 'ultimate',
   map: 'map', bag: 'bag', character: 'character', log: 'log', pause: 'menu',
 };
