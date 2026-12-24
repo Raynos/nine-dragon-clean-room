@@ -1,7 +1,7 @@
 // The paper wind wheels of the low bridge: one on a stick every two metres of its rails, and two gates full of them. The draught out of the tower turns them all the same way, some faster than others.
 import * as THREE from 'three/webgpu';
-import { GATES } from './deck';
-import { BRIDGE, by, SLANT, Y } from './where';
+import { GATES, LOOT } from './deck';
+import { BRIDGE, by, ring, SLANT, Y } from './where';
 
 const SAILS = 6, COLOURS: readonly (readonly [number, number, number])[] = [[.72, .03, .02], [.86, .42, .03], [.03, .36, .3], [.75, .16, .24], [.05, .2, .5], [.8, .68, .42]];
 /** a wheel one metre across: six folded sails, each darker where it bends, and a brass pin */
@@ -18,6 +18,8 @@ function placed(): { all: One[]; sticks: (readonly [x: number, z: number, high: 
   const stick = (x: number, z: number, turn: number): void => { const high = 1.72 + ((i * 7) % 5) * .13; sticks.push([x, z, high]); all.push({ x, y: Y + high, z, turn, size: .52 + ((i * 5) % 4) * .09, speed: 1.3 + ((i * 11) % 7) * .32, colour: (i * 5 + (i >> 2)) % COLOURS.length }); i++; };
   for (const e of [-1, 1]) { for (let x = BRIDGE.x0 + 2; x < -50; x += 1.95) stick(x, BRIDGE.z + e * (BRIDGE.half + .02), -90); for (let k = 0; k < 7; k++) { const [x, z] = by(SLANT, -7.6 + k * 2.3, e * (SLANT.half + .02)); stick(x, z, -90 + SLANT.turn); } }
   for (const x of GATES) for (let k = -4; k <= 4; k++) for (const upper of [false, true]) all.push({ x: x - .1, y: Y + (upper ? 3.87 : 3.32), z: BRIDGE.z + k * .6 + (upper ? .3 : 0), turn: -90, size: .56, speed: 1.6 + ((k + 9) * 13 % 7) * .3, colour: (k + 4 + (upper ? 3 : 0)) % COLOURS.length });
+  // the breakers' loot on their walls, close together and with gaps: they have the wind now, so these turn twice as fast
+  for (const [w, deg] of LOOT.at.entries()) for (const [j, h] of LOOT.bars.entries()) for (let k = -4; k <= 4; k++) { const n = w * 60 + j * 9 + k + 4; if (n * 7 % 11 === 3 || (j === 0 && n * 5 % 3 === 0)) continue; const a = (deg + 180) * Math.PI / 180, u = k * .8 + (j % 2 ? .28 : -.06), [x, z] = ring(deg, LOOT.r - .1); all.push({ x: x + Math.cos(a) * u, y: Y + h, z: z - Math.sin(a) * u, turn: deg + 180, size: .58 + n * 5 % 4 * .11, speed: 2.8 + n * 11 % 7 * .5, colour: (n * 5 + (n >> 2)) % COLOURS.length }); }
   return { all, sticks };
 }
 export function wheels(): { things: THREE.Object3D[]; draw(dt: number): void } {

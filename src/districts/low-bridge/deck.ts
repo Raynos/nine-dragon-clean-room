@@ -23,6 +23,8 @@ export const floors = (): Solid[] => [
   ...SLICES.map((a) => { const deg = a + WIDE / 2, half = RING.wall * Math.tan(WIDE / 2 * RAD); return block({ at: ring(deg, 0), turn: deg }, -half, RING.edge, half, RING.wall, Y - .4, Y, 'floor'); }),
 ];
 /** the gates of wheels over the bridge: x along it; and half their width and their height */ export const GATES = [-90, -51.8] as const, POLE = 2.75, HIGH = 4.2;
+/** Where the breakers keep what they took: the back walls of their two alcoves, by the degrees of their middles, m from the tower's middle; the bars of bamboo there, by their height, and half as long */
+export const LOOT = { at: [-185.7, -196.9], r: 46.3, bars: [1.5, 2.3, 3.1, 3.9, 4.7], half: 3.5 } as const;
 export const solids = (): Solid[] => [
   // the steps' two sides, up to a hand's height
   block(ARCADE, STEPS.x0 - .16, STEPS.z0, STEPS.x0, STEPS.z0 + 1.3, Y - .1, STEPS.top + .9), block(ARCADE, STEPS.x0 - .16, STEPS.z0 + 1.3, STEPS.x0, STEPS.z1, Y - .1, Y + 1.5), block(ARCADE, STEPS.x1, 1, STEPS.x1 + .16, STEPS.z1, Y - .1, Y + 1.4),
@@ -55,5 +57,9 @@ export function own(b: Block): void {
     for (const e of [-1, 1]) { s.tube([[e * POLE, 0, 0], [e * POLE, HIGH, 0]], .085, BAMBOO, 9, true); for (const h of [.25, 2.3, 3.1]) s.tube([[e * POLE, h, 0], [e * POLE, h + .16, 0]], .1, RED, 9, true); }
     for (const h of [3, HIGH - .15]) s.tube([[-POLE - .45, h, 0], [0, h + .1, 0], [POLE + .45, h, 0]], .06, BAMBOO, 8, true); for (let k = -4; k <= 4; k++) s.tube([[k * .6, 3, 0], [k * .6, HIGH - .1, 0]], .012, GOLD, 4);
   });
+  for (const deg of LOOT.at) { const [x, z] = ring(deg, LOOT.r); s.at([x, Y, z], deg + 180, () => {
+    for (const h of LOOT.bars) s.tube([[-LOOT.half - .2, h, 0], [0, h + .03, 0], [LOOT.half + .2, h, 0]], .035, BAMBOO, 6, true); for (const e of [-1, 0, 1]) s.tube([[e * LOOT.half, 0, .02], [e * LOOT.half, 5.5, .02]], .055, BAMBOO, 7, true);
+    for (const e of [-2.1, 2.1]) { s.tube([[e, 5.5, 0], [e, 5.75, .5], [e, 5.6, 1.1]], .025, IRON, 5); lantern(s, [e, 5.3, 1.1], 44, 11); }
+  }); }
   for (const [deg, y] of LANDINGS) { const [x, z] = ring(deg, 33.3); s.at([x, y, z], deg + 180, () => { s.tube([[0, 0, 0], [0, 2.8, 0], [0, 3, .3], [0, 2.95, .7]], .03, IRON, 6, true); lantern(s, [0, 2.7, .7], 26, 11); }); }
 }
