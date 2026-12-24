@@ -5,6 +5,7 @@ import { line } from '../../look/green/washing';
 import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
+import { grown, solids as corners } from './grown';
 import { solids as iron, works } from './works';
 import { BOARDS, BRICKS, CANTEEN, CARDS, DECK, GATE, HIGH, LONG, POTS, RANGE, SLAG, TABLES, TUBS, Y } from './where';
 
@@ -38,7 +39,7 @@ function range(s: Shape): void {
   const pipe = z0 + 2.5; s.tube([[mid, Y + top + .5, pipe], [mid, Y + 7.2, pipe]], .24, IRON, 10); s.tube([[mid, Y + 7.1, pipe], [mid, Y + 7.3, pipe]], .34, IRON, 10, true);
 }
 export function own(b: Block): void {
-  const s = b.walls; underfoot(s); range(s); works(b);
+  const s = b.walls; underfoot(s); range(s); works(b); grown(b);
   for (const [i, [ax, az, bx, bz, up]] of HIGH.entries()) line(b.washing, s, [ax, Y + up, az], [bx, Y + up, bz], { seed: 40 + i, near: 1, ...(i % 3 === 0 ? { only: 'whites' as const } : {}), size: 1.5, sag: .05 });
   for (const z of TUBS.at) { const { x, wide: w, deep: d, high: h } = TUBS;
     s.box([x - w, Y - .1, z - d], [x + w, Y + h, z + d], STONE, { bevel: .04 }); s.box([x - w + .16, Y + h, z - d + .16], [x + w - .16, Y + h + .012, z + d - .16], WATER, { skip: 'y' }); s.box([x + w - .02, Y + h - .02, z - d], [x + w + .22, Y + h + .05, z + d], WOOD, { bevel: .015 }); }
@@ -58,5 +59,5 @@ export const solids = (): Solid[] => [
   box(CANTEEN.left[0] - CANTEEN.deep / 2 - .2, (CANTEEN.left[1] + CANTEEN.right[1]) / 2, CANTEEN.deep / 2, (CANTEEN.left[1] - CANTEEN.right[1]) / 2, CANTEEN.high), box((RANGE.x0 + RANGE.x1) / 2, (RANGE.z0 + RANGE.z1) / 2, (RANGE.x1 - RANGE.x0) / 2, (RANGE.z1 - RANGE.z0) / 2, RANGE.high),
   ...TUBS.at.map((z) => box(TUBS.x + .1, z, TUBS.wide + .1, TUBS.deep, TUBS.high)), ...POTS.map(([x, , z]) => box(x, z, .5, .5, .95)), box(CARDS.at[0], CARDS.at[1], .45, .45, .74),
   ...TABLES.map(([x, z]) => box(x, z, LONG, .4, .76)), ...TABLES.flatMap(([x, z]) => [-1, 1].map((e) => box(x, z + e * .82, LONG, .15, .47))),
-  box(GATE.x, (GATE.z0 + GATE.z - GATE.half) / 2, .3, (GATE.z - GATE.half - GATE.z0) / 2, GATE.high), box(GATE.x, (GATE.z1 + GATE.z + GATE.half) / 2, .3, (GATE.z1 - GATE.half - GATE.z) / 2, GATE.high), ...iron(),
+  box(GATE.x, (GATE.z0 + GATE.z - GATE.half) / 2, .3, (GATE.z - GATE.half - GATE.z0) / 2, GATE.high), box(GATE.x, (GATE.z1 + GATE.z + GATE.half) / 2, .3, (GATE.z1 - GATE.half - GATE.z) / 2, GATE.high), ...iron(), ...corners(),
 ];
