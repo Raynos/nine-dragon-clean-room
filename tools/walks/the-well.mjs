@@ -23,6 +23,18 @@ export default [
     await w.key('Enter'); await w.wait(900); const v = await w.is(); w.check('he buys one thing and pays for it', v.coins < was.coins, `${was.coins} coins, then ${v.coins}`); w.say('   it says:', await w.words()); await w.key('Escape'); await w.wait(600);
   }],
   ['gang', 130, (w) => w.gang('the-well.toll', [-33.2, Y, 17.4], -2.77, { men: 3 })],
+  // the hen runs from him, and sits down in the end; he picks her up and puts her into the basket at the rail. Then water from the tap to the hall
+  ['hen', 120, async (w) => {
+    const paid = () => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.done ?? 0), hen = () => w.p.evaluate(() => { const { x, y, z } = window.one.game.marks['the-well/hen'].at; return { x, y, z }; }), had = await paid(), first = await hen(); w.check('she is loose in the street', first.y < Y + .5, JSON.stringify(first));
+    let v = await w.is(), ran = 0, was = first; for (let i = 0; i < 40; i++) { const h = await hen(); if (Math.hypot(h.x - was.x, h.z - was.z) > 2) ran++; was = h; await w.e.walk(h.x, h.z, 1.1, 2.5, { flat: true }); v = await w.is(); if (/hen/i.test(v.use ?? '')) break; }
+    w.check('she runs from him, and he catches her in the end', /hen/i.test(v.use ?? '') && ran > 1, `${ran} times, ${w.text(v)}`); await w.key('KeyE'); await w.wait(900); await w.e.walk(-7.2, 36.8, .6, 14, { flat: true }); v = await w.until((q) => q.use, 5); w.check('at the rail he may put her in', !!v.use, w.text(v)); await w.key('KeyE'); await w.wait(2500); w.check('that is paid', (await paid()) > had, w.text(await w.is()));
+    await w.wait(7000); w.check('and up she goes', (await hen()).y > Y + 4, JSON.stringify(await hen()));
+  }],
+  ['kettle', 90, async (w) => {
+    const paid = () => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.done ?? 0), had = await paid(); await w.put([-31.5, Y, 19.4], w.WEST, 1500); let v = await w.until((q) => q.use, 5); w.check('the can is to be filled', !!v.use, w.text(v)); await w.key('KeyE'); await w.wait(800);
+    for (const [x, z] of [[-29.4, 22.2], [-27.2, 26.8], [-26.8, 29.9], [-24.4, 30.8], [-20.7, 33.1], [-13.6, 37.4], [-5.7, 40.1], [2, 40.9], [6.4, 46], [6.6, 60], [6.6, 72], [6, 82], [3.8, 86.6]]) await w.e.walk(x, z, .8, 9, { flat: true }); v = await w.until((q) => q.use, 5); w.check('he is at the pots in time', !!v.use, w.text(v)); await w.key('KeyE'); await w.wait(1500); w.check('that is paid', (await paid()) > had, w.text(await w.is()));
+  }],
+  ['roast', 25, async (w) => { const m = await w.p.evaluate(() => { const { at, facing } = window.one.game.marks['the-well/tea']; return { at: [at.x, at.y, at.z], facing }; }); await w.counter(m.at, m.facing, 'roast counter in the hall'); }],
   ['finds', 90, async (w) => { for (const [n, what] of [[5, 'toll box'], [3, 'school bag'], [6, 'case on the deck'], [4, 'bundle on the stair']]) { const m = await w.p.evaluate((k) => { const { at, facing } = window.one.game.marks[`the-well/find ${k}`]; return { at: [at.x, at.y, at.z], facing }; }, n); await w.find(m.at, m.facing, what); } }],
   ['street', 90, (w) => w.again('at the toll pole')],
 ];

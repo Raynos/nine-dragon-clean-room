@@ -1,8 +1,8 @@
-// Does a district have what its card says? Every counter where one can trade, in all 24 districts: it has a keeper, E opens it, and a thing is bought and paid for (a mender sells no gear: there it is
-// enough that his window opens). And ten first contracts of ten districts: the men stand there, and when they are beaten it is paid. He is set down before each by script. The save is made.
+// Does a district have what its card says? Every counter where one can trade, in all 24 districts: it has a keeper, E opens it, and a thing is bought and paid for (at a mender's and a tailor's it is
+// enough that the window opens). He is set down before each by script, and the save is made. (Contracts: what-the-cards-pay.mjs.)
 //
-//   node tools/walk-there.mjs what-the-cards-say main counters-1       (and -2, -3, -4, jobs-1, jobs-2, side by side)
-export const save = 'all-over', as = { level: 20, coins: 6000 };
+//   node tools/walk-there.mjs what-the-cards-say main counters-1       (and -2, -3, -4, side by side)
+export const save = 'all-over', as = { level: 20, coins: 90000 };
 /** [the street, whose counter, the travel stop next to it, where he stands, looking (rad)] */
 const COUNTERS = [
   ['black-streets-west', 'trader', 'black-streets-west/stop', [-67.72, 18.08, 114.67], 1.69],
@@ -41,32 +41,18 @@ const COUNTERS = [
   ['west-market', 'trader', 'west-market/stop', [-212.76, 250.05, 99.74], -1.82],
   ['white-wards', 'bench', 'white-wards/travel', [-3.39, 325.34, -161.19], -3.01],
 ];
-/** [the district, its stop, the gang of its first contract, where they stand, how many] */
-const JOBS = [
-  ['kitchen-line', 'kitchen-line/stop', 'kitchen-line.tap', [-183, 250.3, 16.8], 3],
-  ['drowned-market', 'drowned-market/stop', 'drowned-market.thieves', [120, 64.3, 140], 3],
-  ['hum-street', 'hum-street/stop', 'hum-street.contractors', [73.9, 215.2, -128.2], 3],
-  ['temple-street', 'temple-street/stop', 'temple-street.robbers', [-138.2, 110.1, 25.8], 3],
-  ['foundry', 'foundry/stop', 'foundry.cutters', [-70.2, 65.2, 151.4], 3],
-  ['white-wards', 'white-wards/travel', 'white-wards.list', [-22.6, 343.6, -142.6], 4],
-  ['sparrow-town', 'sparrow-town/stop', 'sparrow-town.strip', [192.5, 103.1, 236.0], 3],
-  ['four-towers', 'four-towers/stop', 'four-towers.names', [133, 330.3, -169.4], 3],
-  ['cloud-gardens', 'cloud-gardens/stop', 'cloud-gardens.yard', [217.6, 412.2, -134.6], 3],
-  ['engine-row', 'engine-row/stop', 'engine-row.gate', [-238.4, 450.2, -103], 3],
-];
 const counters = (n) => async (w) => {
   for (const [street, who, stop, at, facing] of COUNTERS.filter((_, i) => i % 4 === n)) {
     const what = `${street}: the ${who}`; await w.arrives(stop); await w.put(at, facing, 6000);
     const v = await w.until((q) => q.use, 12); if (!w.check(`${what} is there`, !!v.use, w.text(v))) continue;
     await w.key('KeyE'); await w.wait(1500); const says = JSON.stringify(await w.words()); w.say('   it says:', says);
-    if (who === 'bench') { w.check(`${what} opens`, /improve|better|sell|nothing/i.test(says), says.slice(0, 120)); await w.key('Escape'); await w.wait(800); continue; }
-    if (who === 'tailor') { await w.key('ArrowDown'); await w.key('Enter'); await w.wait(1200); await w.key('Enter'); } else await w.press('Buy for');
+    /* (a coat once bought costs nothing at the next tailor's) */ if (who === 'bench' || who === 'tailor') { w.check(`${what} opens`, /improve|better|sell|nothing|new cloth/i.test(says), says.slice(0, 120)); await w.key('Escape'); await w.wait(800); continue; }
+    await w.press('Buy for');
     const is = await w.until((q) => q.coins < v.coins, 6); w.check(`${what} sells him a thing`, is.coins < v.coins, `${v.coins} to ${is.coins} coins`);
-    /* (the tailor's window shuts by itself, for he looks at himself: there Escape would open the menu) */ if (who === 'tailor') await w.wait(5000); else { await w.key('Escape'); await w.wait(800); }
+    await w.key('Escape'); await w.wait(800);
   }
 };
-const jobs = (n) => async (w) => { for (const [street, stop, den, at, men] of JOBS.filter((_, i) => i % 2 === n)) { w.say(`   ${street}`); await w.arrives(stop); await w.gang(den, at, w.SOUTH, { men }); } };
 export default [
+  ['stands', 30, async (w) => { w.check('he stands in the city', (await w.is()).hp > 0, w.text(await w.is())); }],
   ...[0, 1, 2, 3].map((n) => [`counters-${n + 1}`, 600, counters(n)]),
-  ...[0, 1].map((n) => [`jobs-${n + 1}`, 700, jobs(n)]),
 ];

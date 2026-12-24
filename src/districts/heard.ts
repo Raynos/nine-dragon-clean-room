@@ -15,7 +15,7 @@ export const HEARD: Readonly<Record<string, Hears>> = {
   'mask-yard': { bed: { market: .34, town: 1.2, wind: .1 }, calls: [['bell', 18, 40, ['camp'], .8], ['wood', 7, 17, ['camp'], 1.3], ['cup', 12, 26, ['tea']]] },
   'drowned-market': { bed: { market: .1, below: .24, drips: .52, hum: .07 }, calls: [['drop', 3, 9], ['wood', 11, 26, ['boat', 'hall']]] },
   'hum-street': { bed: { market: .16, hum: .19, town: .9 }, calls: [['tuning', 16, 36, ['radio']], ['click', 4, 11, ['meter', 'shop']]] },
-  'the-well': { bed: { market: .42, below: .11, drips: .12 }, calls: [['pulley', 7, 18, ['rope']], ['small-bell', 14, 32], ['cup', 12, 26, ['noodles']]] },
+  'the-well': { bed: { market: .42, below: .11, drips: .12 }, calls: [['pulley', 7, 18, ['rope']], ['small-bell', 14, 32], ['cup', 12, 26, ['noodles']], ['cluck', 3, 9, ['hen']]] },
   'coffin-row': { bed: { market: .22, town: .6, inside: .1 }, calls: [['cloth', 9, 22], ['wood', 12, 28], ['cup', 14, 30, ['tea']]] },
   'temple-street': { bed: { market: .07, drips: .16, below: .2, hush: .4 }, calls: [['bell', 16, 36, ['burial', 'hollow']], ['gold-hammers', 9, 22, ['trader', 'paper']]] },
   riverside: { bed: { market: .34, pumps: .4, drips: .14 }, calls: [['wood', 6, 16, ['quay', 'steps']], ['siren', 70, 140, undefined, .5]] },

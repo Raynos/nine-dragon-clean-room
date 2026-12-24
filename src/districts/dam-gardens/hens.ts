@@ -4,7 +4,7 @@ import { RUNS, Y } from './where';
 
 const MANY = 15, HENS: readonly (readonly [run: 0 | 1, x: number, z: number, tint: number])[] = Array.from({ length: MANY }, (_, i) => [i < 6 ? 0 : 1, (i * 37 % 17) / 17, (i * 53 % 19) / 19, [0xb5602a, 0xe9e2d2, 0x5a3420, 0xc98a4a, 0x2e2a2c][i % 5]!] as const);
 /** a hen in one piece, looking along +z, its foot at 0: body, breast, tail, neck, head, comb, beak, legs. The tint is the hen's own; comb, beak and legs keep theirs */
-function hen(): THREE.BufferGeometry {
+export function hen(): THREE.BufferGeometry {
   const p: number[] = [], n: number[] = [], c: number[] = [], add = (g: THREE.BufferGeometry, at: readonly [number, number, number], size: readonly [number, number, number], lean: number, tint: readonly [number, number, number]): void => {
     const q = (g.index ? g.toNonIndexed() : g).applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), lean), new THREE.Vector3(...size))), a = q.getAttribute('position'), b = q.getAttribute('normal');
     for (let i = 0; i < a.count; i++) { p.push(a.getX(i), a.getY(i), a.getZ(i)); n.push(b.getX(i), b.getY(i), b.getZ(i)); c.push(...tint); }

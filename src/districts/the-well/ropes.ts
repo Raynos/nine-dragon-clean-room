@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { hash2 } from '../../core/rng';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { P, type Paint } from '../../look/hall/paints';
+import { BASKET as HEN_AT } from './hen-way';
 import { DIAL, HOUSES, WINCH } from './street';
 import { RAD, RING, on, round } from './where';
 
@@ -14,7 +15,7 @@ const before = (i: number, by: number, out: number): V3 => { const h = HOUSES[i]
 /** the jib of a house over 9 m stands 1.1 m in from its right side and 1.5 m out (house.ts) */
 const jibOf = (i: number): V3 => before(i, HOUSES[i]!.wide / 2 - 1.1, 1.5);
 /** a short beam along the rail, held by one boom from the gap between two houses */
-const BEAM = { y: 7.3, from: -6.9, to: -13.9, r: 32.2, held: -11 } as const;
+const BEAM = { y: 7.3, from: -6.9, to: -16.4, r: 32.2, held: -11 } as const;
 export const ROPES: readonly Rope[] = [
   // before the houses: dinner from the noodle shop up to the third floor, the chicken home, the school bag down again
   { id: 'dinner', at: jibOf(0), low: 1.15, high: 8.2, pace: 0.75, load: 'dinner', waits: 5, from: 0 }, { id: 'chicken', at: jibOf(2), low: 5.95, high: 11.1, pace: 0.55, load: 'chicken', waits: 7, from: 4 }, { id: 'school', at: jibOf(4), low: 1.05, high: 8, pace: 0.8, load: 'school', waits: 9, from: 11 },
@@ -31,6 +32,7 @@ export function booms(s: Shape): void {
     if (r.low >= 0) continue; const a = Math.atan2(x, z) / RAD, d = Math.hypot(x, z), [bx, bz] = round(a, RING.front + 0.4), [ex, ez] = round(a, d - 0.35);
     s.tube([[bx, top + 0.6, bz], [ex, top + 0.16, ez]], 0.075, P.wood, 7); s.tube([[bx, top + 3, bz], [x, top + 0.24, z]], 0.014, P.black, 4); s.tube([[bx, 0, bz], [bx, top + 3.1, bz]], 0.08, P.wood, 7); s.tube([[x - 0.12, top, z], [x + 0.12, top, z]], 0.17, P.iron, 14, true);
   }
+  /* the hen's (hen-way.ts), beside them */ for (const q of [-.09, .09]) { const [x, , z] = on(HEN_AT.deg, HEN_AT.r); s.tube([[x + q, BEAM.y - .15, z], [x + q, HEN_AT.low - .2, z]], .011, P.wood, 4); }
   const { y, from, to, r, held } = BEAM, p = (deg: number, R: number, h: number): V3 => { const [x, z] = round(deg, R); return [x, h, z]; }, foot = RING.front + 0.1;
   s.tube([p(from, r, y), p(held, r - 0.05, y), p(to, r, y)], 0.07, P.wood, 7); s.tube([p(held, foot, y + 0.5), p(held, r - 0.3, y + 0.12)], 0.075, P.wood, 7); s.tube([p(held, foot, 0), p(held, foot, y + 2.9)], 0.08, P.wood, 7);
   // (a bare lamp under it, and one low on the rail that shines up, or nobody sees what goes up and down)

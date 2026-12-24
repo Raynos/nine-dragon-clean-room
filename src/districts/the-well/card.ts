@@ -13,6 +13,7 @@
 //   Sound      pulleys, a bell, somebody calling up a price.
 import type { Card } from '../../zone/city/district';
 import { STANDS as LOW_BRIDGE } from '../low-bridge/where';
+import { HEN } from './hen-way';
 import { BRACES, CLIMB, RAD, SOUTH, THROAT, TOP, on, toCity } from './where';
 
 /** `turn`: 0 looks out to the houses, 180 in over the edge, 90 back to the south bridge, -90 on to the west */
@@ -31,6 +32,9 @@ export const card: Card = {
     /** where he comes in by the map, the post beside him towards the edge */ stop: mark(-1, 37, -90), street: mark(3, 37, -90), 'stair-head': { at: { x: 13, y: 226.05, z: 90.6 }, facing: 90 * RAD }, hall: { at: { x: 6, y: 211.05, z: 88 }, facing: 0 }, bridge: { at: { x: 6.9, y: 211.05, z: 74 }, facing: Math.PI }, 'west-end': mark(-97, 37, 90), crooked: { at: toCity(-2, 0.05, 16), facing: Math.PI }, terrace: mark(-31, 33.2, 180, 2.2, 5.45),
     // the noodle shop's counter; its edge is .13 m before the front
     noodles: mark(-5.8, 37.65, 0, 0.45), 'noodles-keeper': mark(-5.8, 39.45, 180, 0.45),
+    // the roast counter in the hall at the deck's end; and the pots there, which want water
+    tea: { at: toCity(6, 0.05, 88.85), facing: 0 }, 'tea-keeper': { at: toCity(6, 0.05, 90.4), facing: Math.PI }, kettle: { at: toCity(2.1, 0.05, 83.4), facing: -90 * RAD },
+    /** for her clucking: it goes with her */ hen: { at: HEN.at, facing: 0 },
     // the rope chandler's: he sells whatever has fallen off a hook as well
     trader: mark(-15.7, 37.65, 0, 0.45), 'trader-keeper': mark(-15.7, 39.45, 180, 0.45),
     // for the winch house's story, and for a contract under the shrine; 2 m free round each

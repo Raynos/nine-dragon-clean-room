@@ -10,7 +10,7 @@ import type { Offer, Zone } from './open';
 interface Stop { at: Vec; word: string }
 export type Work =
   /** taken at one place and given at another. `secs`: it is wanted hot, or not at all; `to`: the line in the tracker once he has it */
-  | { kind: 'bring'; take: Stop; give: Stop; to: string; secs?: number }
+  | { kind: 'bring'; take: Stop; give: Stop; to: string; secs?: number; /** who wants to know how far it is, for what is brought may live: 0 it is to be fetched, 1 he has it, 2 it is given */ tells?: (have: number) => void }
   /** somebody at one of these places knows it, another one each time. `no`: what is said to him at the others */
   | { kind: 'find'; at: readonly Vec[]; word: string; no: string }
   /** from the first of these places over all the others, in order, before the time is up */
@@ -37,7 +37,7 @@ export class Doing {
 
   private far(p: Vec): number { const h = this.o.game.hero.pos; return Math.hypot(p.x - h.x, p.z - h.z) + (Math.abs(p.y - h.y) > 2.2 ? 99 : 0); }
   private says(text: string): void { this.o.mmo.note({ type: 'say', text }); }
-  private step(): void { this.have++; this.steps(this.have); }
+  private step(): void { this.have++; if (this.work.kind === 'bring') this.work.tells?.(this.have); this.steps(this.have); }
   /** back to the beginning of it, and he is told why */
   private again(why: string): void { this.says(why); this.on = false; this.left = Infinity; this.next = 0; this.wave = 0; this.clears(); if (this.have) { this.have = 0; this.steps(0); } }
   private clears(): void { for (const d of this.dens.splice(0)) this.o.fight.dens.remove(d); }
@@ -46,7 +46,7 @@ export class Doing {
     const { work: w, id, name, have, left } = this, goal = (at: Vec, n = 0): Mark => ({ id: `${id}.${n}`, kind: 'goal', at, name, rim: true }), /* (in front: on a phone a fight leaves this one line, cut at its end) */ time = left < Infinity ? `${clock(Math.max(0, left))} ` : '', offer = (n: string, s: Stop, press: () => void): Offer => ({ id: `${id}.${n}`, at: s.at, reach: 1.8, word: s.word, shut: 'Not while they\'re after you', press });
     this.carries = w.kind === 'bring' && have === 1; this.offers = [];
     if (w.kind === 'bring') {
-      const to = have ? w.give : w.take; this.lines = [{ text: `${time}${have ? w.to : this.text}` }]; this.at = to.at; this.marks = [goal(to.at)];
+      w.tells?.(have); const to = have ? w.give : w.take; this.lines = [{ text: `${time}${have ? w.to : this.text}` }]; this.at = to.at; this.marks = [goal(to.at)];
       this.offers = [offer(have ? 'give' : 'take', to, () => { this.o.game.sound('cloth', this.o.game.hero.pos); if (!have) this.left = w.secs ?? Infinity; this.step(); if (this.have < 2) this.shows(); })]; return;
     }
     if (w.kind === 'find') {
