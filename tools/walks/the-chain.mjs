@@ -12,6 +12,8 @@ import { extname, join } from 'node:path';
 import { BUILT, HANDS_OF } from '../chain/missions.mjs';
 
 const ID = process.env.MISSION ?? process.argv.find((x) => /^m\d+$/.test(x)) ?? 'm1', LEFT = join(import.meta.dirname, '../saves/left.json'), had = existsSync(LEFT) ? JSON.parse(readFileSync(LEFT, 'utf8')) : null, { HANDS_DIR, LEAVES, WAY } = process.env;
+/** (tools/walk.mjs looks into the save's parts: they lie open in the file, and it writes them as the page does) */ const opened = (v) => { try { const o = JSON.parse(v); return JSON.stringify(o) === v ? o : v; } catch { return v; } };
+if (had) writeFileSync(LEFT, JSON.stringify({ ...had, kept: Object.fromEntries(Object.entries(had.kept).map(([k, v]) => [k, typeof v === 'string' ? opened(v) : v])) }));
 export const save = had ? 'left' : undefined, url = process.env.COMMIT ? '?stories=all' : '';
 /** hands that ask the running game's own modules come with a build of the same commit; the others lie beside the public game and are fetched into it */
 export const brings = process.env.COMMIT || BUILT.includes(ID) ? [HANDS_OF[ID][0]] : [];
@@ -81,7 +83,7 @@ const plays = [ID, 3000, async (w) => {
   for (const end = Date.now() + 90_000; Date.now() < end;) { const q = await reads(w, IS, ID); if (q?.roams && !q.talks && !q.veiled && !q.black && !q.down) break; if (q?.asks) await w.key('Digit1', 1800); else if (q?.talks) await w.key('KeyE'); await w.wait(500); }
   let n = await reads(w, IS, ID); w.check('and he is free', !!n?.roams, text(n)); for (const end = Date.now() + 15_000; Date.now() < end && !n?.mains.length;) { await w.wait(500); n = await reads(w, IS, ID); } w.check('the next goal is named within 15 s', !!n?.mains.length, n?.mains.join('; ') || 'nothing'); await w.wait(5000);
   const is = await reads(w, HAS); w.say('   he leaves with', JSON.stringify(is)); if (!LEAVES || !is) return;
-  await w.p.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await w.wait(600); const { origins } = await w.p.context().storageState(), kept = Object.fromEntries((origins[0]?.localStorage ?? []).map((x) => [x.name, x.value])); if (!w.check('there is a save to go on from', Object.keys(kept).length > 0)) return;
+  await w.p.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await w.wait(600); const { origins } = await w.p.context().storageState(), kept = Object.fromEntries((origins[0]?.localStorage ?? []).map((x) => [x.name, opened(x.value)])); if (!w.check('there is a save to go on from', Object.keys(kept).length > 0)) return;
   mkdirSync(LEAVES, { recursive: true }); writeFileSync(join(LEAVES, 'left.json'), JSON.stringify({ row: 'Continue', after: ID, is, kept })); w.say(`   the save after ${ID} is kept, ${Object.keys(kept).length} entries`);
 }];
 export default [page, plays];
