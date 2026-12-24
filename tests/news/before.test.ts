@@ -8,8 +8,9 @@ import { before } from '../../story/news.json';
 
 const ALL = Array.from({ length: 20 }, (_, i) => `m${i + 1}`), upTo = (n: number) => (id: string): boolean => Number(id.slice(1)) <= n;
 it('from when the one before is done until it is done itself, and not before it can be played', () => {
-  expect(turnOf(upTo(15), ALL)).toBe('m16/street-before'); expect(turnOf(upTo(16), ALL)).toBe('m17/street-before'); expect(turnOf(upTo(17), ALL), 'the next begins in a street').toBeNull();
-  expect(turnOf(upTo(0), ALL)).toBeNull(); expect(turnOf(upTo(20), ALL)).toBeNull(); expect(turnOf(upTo(16), ALL.slice(0, 7)), 'nobody can play it yet').toBeNull();
+  // (each that is opened in the city goes out of that list: its own story has its street then)
+  for (const [i, id] of ALL.entries()) expect(turnOf(upTo(i), ALL), id).toBe(id in before ? `${id}/street-before` : null);
+  expect(turnOf(upTo(20), ALL)).toBeNull(); expect(turnOf(upTo(16), ALL.slice(0, 7)), 'nobody can play it yet').toBeNull();
 });
 it('every mission has its street heard: in its own beats or in the city, never in both', () => {
   const ROOT = resolve(import.meta.dirname, '../..'), code = new Map<string, string>(), reads = (dir: string): void => { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) reads(p); else if (f.endsWith('.ts')) code.set(p, readFileSync(p, 'utf8')); } };

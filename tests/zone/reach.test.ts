@@ -17,7 +17,7 @@ it('sets a gang one above him where it is written at least three higher, never o
 });
 it('says over a way down at which level he will meet its people, and says it anew when he has risen', () => {
   const at = { x: 0, y: 0, z: 0 }, haul = { level: 8 }, words: string[] = [], names: string[] = [];
-  const o = { place: 'a', haul, ground: { spots: {}, ways: [{ id: 'down', from: at, name: 'the cellar', level: 18, to: 'cellar' }] }, marks: (m: { name: string }[]) => names.push(m[0]!.name), offers: (x: { word: string }[]) => words.push(x[0]!.word), goes: () => {} } as unknown as Zone;
+  const o = { place: 'a', haul, ground: { spots: {}, ways: [{ id: 'down', from: at, name: 'the cellar', /* (above whatever the story leads to) */ level: 30, to: 'cellar' }] }, marks: (m: { name: string }[]) => names.push(m[0]!.name), offers: (x: { word: string }[]) => words.push(x[0]!.word), goes: () => {} } as unknown as Zone;
   const on = ways.begin(o)!; on.tick(); haul.level = 9; on.tick(); on.tick();
   expect(names).toEqual([`the cellar, level ${8 + OVER}`, `the cellar, level ${9 + OVER}`]); expect(words).toEqual(names.map((n) => `Go to ${n}`));
 });
