@@ -1,6 +1,6 @@
 // Where the cut kites come down: the ledge of rock 65 m under the Kite Roofs, between Goodnight Bridge's ball court and the long truss bridge over Station Road. City metres.
 /** One word opens it: the card, and what one sees of it. It stays shut until it is walked by keys (tools/walks/kite-fall.mjs) */
-export const STANDS: boolean = false;
+export const STANDS: boolean = true;
 /** our slabs, 2 cm over the city's own, which lie at 330.08; the truss bridge's planks */ export const Y = 330.1, BRIDGE = 330.02;
 type XZ = readonly [x: number, z: number];
 /** The truss bridge, the city's: `s` metres along it from the yard, `q` metres from its middle (to the right as one walks out). Between two posts at its end it goes on to a platform on the tower */

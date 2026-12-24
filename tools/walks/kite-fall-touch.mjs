@@ -1,5 +1,5 @@
 // The yard where the cut kites come down by fingers on an upright phone: from the ball court to the bridge's head, over the long bridge to the platform, and back to the yard. (By keys: kite-fall.)
-export const touch = true, save = 'after-mission-6', as = { level: 17, coins: 300 }, size = { width: 390, height: 844 }, sets = [['src/districts/kite-fall/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
+export const touch = true, save = 'after-mission-6', as = { level: 17, coins: 300 }, size = { width: 390, height: 844 };
 const STICK = [86, 640];
 /** by the thumb to a place; the lens turns as the other thumb would drag it. `leaves`: the thumb lets go as soon as this is so */
 async function goes(w, x, z, near = .5, secs = 14, leaves = () => false) {

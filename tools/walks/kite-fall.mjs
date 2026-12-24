@@ -1,6 +1,6 @@
 // The yard where the cut kites come down (D18), by keys: from Goodnight Bridge's ball court along its way between the huts and houses, over the long bridge to the platform on the tower, and all the way
 // back; the men at the bridge's head; the mended kite carried out and let go; the run to where the red one lands; what is hidden; and the page opened again there.
-export const save = 'after-mission-6', as = { level: 17, coins: 300 }, sets = [['src/districts/kite-fall/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
+export const save = 'after-mission-6', as = { level: 17, coins: 300 };
 const Y = 330.1, WAY = [[181.4, -69], [183.6, -62], [189.6, -56.4], [196.6, -50], [200.9, -44], [201, -37], [201.6, -31], [202.9, -24], [203, -19], [204.6, -14], [207.6, -8], [209.4, 0], [213.6, 8.4], [215.7, 16.6], [216.6, 20.4], [218, 24.4], [219.6, 29], [220, 35]];
 const span = (s) => [218.6 - .767 * s, 37.5 + .641 * s], BRIDGE = [span(3), span(12), span(22), span(32), span(41), span(48), [174.6, 70.6], [171.8, 68.4]];
 /** on the court's side of the opening in its wall */ const IN = [181.3, -73.9];
