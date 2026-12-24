@@ -7,7 +7,7 @@ import type { Foe } from '../../src/foes/foe';
 import { Mmo, type Note } from '../../src/mmo/state';
 import { zoneNow as redDoor } from '../../src/districts/red-door/zone';
 import { GROUND } from './a-street';
-import { eliteOf, Grounds, QUIET, type Ground, type Job } from '../../src/zone/grounds';
+import { eliteOf, Grounds, QUIET, workOf, type Ground, type Job } from '../../src/zone/grounds';
 import { Haul } from '../../src/zone/haul';
 import { board } from '../../src/zone/haul-board';
 import type { Shelf } from '../../src/zone/saves';
@@ -336,4 +336,13 @@ describe.each([true, undefined] as const)('work in a place of peace, the road th
   it('a new hero can pay a bowl and a tea, and nothing at the tailor\'s', () => {
     const { visit } = (() => { const s = shelf(); return { visit: new Visit(new City(s), s) }; })(); expect(visit.earner.person.coins).toBe(PURSE); expect(priceOf('beef-noodles', 1) + priceOf('herbal-tea', 1)).toBeLessThanOrEqual(PURSE); expect(Math.min(...Object.values(CLOTHS).map((c) => c.coins).filter((c) => c > 0))).toBeGreaterThan(PURSE);
   });
+});
+it('has work in a street without a gang and without a board: whoever asks is asked at his own place, and nothing stands in the tracker before', async () => {
+  const s = shelf(), visit = new Visit(new City(s), s), haul = new Haul(visit, visit.quests.book.get('m1')!), mmo = new Mmo(), r = await ring({ level: 1 }), a = { x: 0, y: 0, z: 5 }, b = { x: 0, y: 0, z: -5 };
+  const jobs = [workOf('way.lamp', 'A lamp', 'Bring the lamp', { kind: 'bring', take: { at: a, word: 'Take the lamp' }, give: { at: b, word: 'Give it' }, to: 'To the bridge' }), workOf('way.asks', 'Whose is it?', 'Ask round', { kind: 'find', at: [b, a], word: 'Ask', no: 'No' })];
+  const g = new Grounds({ id: 'way', name: 'Way', levels: [1, 3], camps: [], rares: [], jobs }, r.fight, visit, haul, mmo), tick = (): void => { for (let i = 0; i < 40; i++) g.tick(1 / 60); }, on = () => visit.file.hero.get(jobsPart).on;
+  tick(); expect([on(), mmo.tasks]).toEqual([{}, []]); expect(g.askers.map((j) => j.id)).toEqual(['way.lamp', 'way.asks']); expect(mmo.marks.map((m) => [m.at, m.rim])).toEqual([[a, undefined], [b, undefined]]);
+  g.take('way.lamp'); tick(); expect(on().way, 'she has handed it to him').toMatchObject({ id: 'way.lamp', have: 1 }); expect(g.askers, 'one at a time').toEqual([]); const had = visit.earner.total;
+  g.steps(jobs[0]!, 2); tick(); expect(on()).toEqual({}); expect(visit.earner.total).toBeGreaterThan(had); expect(g.askers.map((j) => j.id), 'she rests, the other still asks').toEqual(['way.asks']); expect(mmo.tasks).toEqual([]);
+  g.take('way.asks'); expect(on().way).toMatchObject({ id: 'way.asks', have: 0 });
 });

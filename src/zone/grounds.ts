@@ -239,6 +239,10 @@ export class Grounds {
   private get hurt(): boolean { const { hp, maxHp } = this.fight.fighter; return hp < maxHp * REST.share; }
   /** none on, and the next one is his to choose at the board */
   get idle(): boolean { const { save: { done }, ground: { jobs, board, camps } } = this; return !!board && (done > 0 || !camps.length) && !!jobs.length && !jobs.some((j) => this.on(j)); }
+  /** A street without a gang and without a board: whoever has something to do there asks him himself, each at his own place, and the tracker is quiet until he has said yes */
+  private get asked(): boolean { const { jobs, board, camps } = this.ground; return !board && !camps.length && !!jobs.length && !jobs.some((j) => this.on(j)); }
+  /** those who ask him now */
+  get askers(): readonly Job[] { return this.asked ? this.ground.jobs.filter((j) => !!j.work && !this.rests(j) && (j.when?.(this.haul.level) ?? true)) : []; }
   /** what hangs there now: three at most, those first whose people are there. Up to a roof nobody is sent who has just begun */
   choices(): { job: Job; says: string }[] {
     const { ground: { jobs }, save: { on, done } } = this, all = jobs.map((_, i) => jobs[(done + i) % jobs.length]).filter((j) => !this.rests(j) && (!j.in || !on[j.in]) && (j.when?.(this.haul.level) ?? true)).map((job) => ({ job, to: this.camp(job) })).filter(({ to }) => !(this.fresh && (to?.c.roof || to?.c.hard))); const last = all.filter((x) => x.job.warden); return [...all.filter((x) => !x.job.warden).sort((a, b) => Number(!!b.job.chain) - Number(!!a.job.chain) || (a.to?.back ?? 0) - (b.to?.back ?? 0)).slice(0, 3 - last.length), ...last].map(({ job, to }) => ({ job, says: to ? this.about(to) : job.way ?? '' }));
@@ -250,7 +254,7 @@ export class Grounds {
   private meets(j: Job): boolean { return !j.warden && WARDENS.some((w) => far(standsAt(w), this.fight.hero.pos) < AWAITED && this.visit.headBack(w.id) <= 0); }
   private signs(j: Job): void { if (this.above(j) || this.meets(j)) this.unsaid = j.id; else { this.unsaid = null; this.mmo.note({ type: 'task', name: j.name, what: 'new' }); } }
   private unsaid: string | null = null;
-  take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !this.idle || this.rests(job)) return; on[this.key(job)] = { id, have: 0 }; this.t = 0; this.signs(job); this.soon(); }
+  take(id: string): void { const { save: { on }, ground } = this, job = ground.jobs.find((j) => j.id === id); if (!job || !(this.idle || this.asked) || this.rests(job)) return; /* (whoever hands him something himself has handed it over) */ on[this.key(job)] = { id, have: this.asked && job.work?.kind === 'bring' ? 1 : 0 }; this.t = 0; this.signs(job); this.soon(); }
   /** where a camp is now: a patrol is where it walks */
   private where(c: Camp): Vec { const one = c.walks && this.fight.dens.of(c.id).find((f) => f.alive); return one ? { ...one.pos } : c.mark; }
   private about({ c, back }: { c: Camp; back: number }): string { if (this.ground.closed && back > 0) return 'Beaten until you come another time'; if (back === Infinity) { const who = this.holder(c.id, c.mark); return who ? `First beat: ${who}` : 'They wait until you move on'; } const n = this.save.bands[c.id] ?? 0, half = this.fresh && !c.hard ? this.half(c) : null, now = half?.men.length ?? 0;
@@ -292,7 +296,7 @@ export class Grounds {
     for (const c of camps) if (back(c) === 0 && !fight.dens.of(c.id).length) fight.dens.prepare(c.id);
   }
   private work(): Task[] {
-    const { job, none } = this; if (none) return [{ id: 'board', kind: 'contract', name: 'Contracts', lines: [{ text: none }] }];
+    const { job, none } = this; if (!job && !this.ground.board && !this.ground.camps.length) return []; if (none) return [{ id: 'board', kind: 'contract', name: 'Contracts', lines: [{ text: none }] }];
     if (this.idle) return [{ id: 'board', kind: 'contract', name: 'Look for work', lines: [{ text: this.hurt ? 'You are hurt. Rest or eat first.' : 'Contracts hang at the board' }], at: this.ground.board }];
     if (!job) return []; const on = this.on(job), base = { id: job.id, kind: 'contract' as const, name: job.name };
     if (!on) return this.hurt && !this.fight.fighting ? [{ ...base, lines: [{ text: 'You are hurt. Rest or eat first.' }] }] : [];
@@ -308,6 +312,7 @@ export class Grounds {
     for (const r of ground.rares) { const is = this.out.get(r.id); if (is && !this.held.has(is.den)) marks.push({ id: is.den, kind: 'rare', at: is.at, name: r.name, level: this.level(r.level, true), rim: true }); }
     if (this.doing) marks.push(...this.doing.marks);
     if (ground.board && this.idle && !this.none) marks.push({ id: `${ground.id}.board`, kind: 'board', at: ground.board, name: 'Work', rim: true });
+    for (const j of this.askers) marks.push({ id: `${j.id}.asks`, kind: 'board', at: j.at, name: j.name });
     mmo.marks = [...marks, ...mmo.marks.filter((m) => m.kind === 'loot')];
     mmo.tasks = [...this.work(), ...this.trade, ...this.leads];
   }
