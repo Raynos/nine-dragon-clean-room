@@ -4,7 +4,7 @@ import type { Extra, Game } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { HOIST, LOW, on, TOP } from './homes';
 
-/** m/s down, and back up again */ export const DOWN = 1.7, UP = 3.2;
+/** m/s down (the walk by keys needs 65 s for the 250 m of stairs), and back up again */ export const DOWN = .95, UP = 3.2;
 /** how high its rope is tied when it stands: over the railing at the top, and at the foot */ export const HANGS = { top: TOP + 2.75, low: LOW + 2.1 } as const;
 /** s it waits at the foot before it goes up, and at the top when nobody is near */ const EATS = 14, IDLE = 25;
 const [HX, , HZ] = on(TOP, HOIST.a, 1.6);

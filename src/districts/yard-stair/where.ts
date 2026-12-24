@@ -27,3 +27,6 @@ export const LANDINGS: readonly Deck[] = FLIGHTS.map(({ to, y1 }, i): Deck => ({
 /** and from it to the gap in the yard's fence */ export const BRIDGE: Deck = { x0: RIM.east - .1, x1: X0 - .1, z0: GAP.z - GAP.half - .1, z1: SOUTH, y: YARD };
 /** the gates: in the rolling street's yard gate, and at the gap in the fence */
 export const HEAD = { x: RIM.east + .5, y: YARD, z: GAP.z, facing: -Math.PI / 2, wide: GAP.half * 2 } as const;
+
+/** The iron flower in the yard (iron-flower.ts): the pot on its little furnace, where the founder stands, and where it opens over the yard */
+export const POT = { x: -157.2, z: 226.1 } as const, STANDS = { x: -158.1, z: 226.7 } as const, OPENS = { x: -160.6, y: GROUND + 5.6, z: 224.3 } as const;

@@ -5,7 +5,7 @@ import { goes } from './all-districts.mjs';
 
 export const save = 'square', as = { level: 1, coins: 0 };
 const place = (name, x, y, z) => ({ id: name, name, at: { x, y, z }, street: true });
-const KITES = place('Kite Roofs', 172.4, 395.1, -163.6), BRIDGE = place('Goodnight Bridge', -45, 337.8, -62), VILLAGE = place('the Hanging Village', -174.9, 336.4, -128), ROW = place('Engine Row', -224.5, 450.1, -144);
+const KITES = place('Kite Roofs', 172.4, 395.1, -163.6), BRIDGE = place('Goodnight Bridge', -45, 337.8, -62), VILLAGE = place('the Hanging Village', -174.9, 333.45, -128), ROW = place('Engine Row', -224.5, 450.1, -144);
 /** (in the page) who comes for him, of which gang and where; and what stands over the place he enters, and whether it is red */
 const WATCH = () => {
   window.__came = new Map(); window.__told = new Map(); if (window.__watching) return; window.__watching = true;

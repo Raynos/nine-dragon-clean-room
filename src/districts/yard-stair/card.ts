@@ -21,6 +21,8 @@ export const card: Card = {
   covers: [{ min: { x: -135, y: 64.95, z: 209 }, max: { x: -111.5, y: 76, z: 242.5 } }, { min: { x: -113.5, y: 64.95, z: 217 }, max: { x: -91, y: 76, z: 250 } }, ...homes],
   // what the city has painted on the backs of the low houses, which nobody sees from here
   unpainted: [{ min: { x: -171, y: 63.9, z: 190 }, max: { x: -126, y: 100, z: 218.9 } }, { min: { x: -168.2, y: 63.9, z: 242 }, max: { x: -140, y: 100, z: 249 } }, { min: { x: -153.4, y: 63.9, z: 218 }, max: { x: -143, y: 100, z: 223.2 } }],
-  spots: { /** where he gets up after he was beaten */ rise: mark(PIECE.from + 3, -3), end: mark(PIECE.to - 3, -2), gallery: { at: { x: beyond(10, .9, 0)[0], y: 65.08, z: beyond(10, .9, 0)[2] }, facing: -113 * Math.PI / 180 }, lane: at(-142, GROUND, 233.5, -90), yard: at(-158, GROUND, 230, -90), foot: at(-166.5, GROUND, 234, 180), half: at(-165.7, LANDINGS[5]!.y, 233.4, 90), head: at(-168.1, HEAD.y, 232, 180) },
+  spots: { /** where he gets up after he was beaten */ rise: mark(PIECE.from + 3, -3), end: mark(PIECE.to - 3, -2), gallery: { at: { x: beyond(10, .9, 0)[0], y: 65.08, z: beyond(10, .9, 0)[2] }, facing: -113 * Math.PI / 180 }, lane: at(-142, GROUND, 233.5, -90), yard: at(-158, GROUND, 230, -90), foot: at(-166.5, GROUND, 234, 180), half: at(-165.7, LANDINGS[5]!.y, 233.4, 90), head: at(-168.1, HEAD.y, 232, 180),
+    // (behind the boxes in the yard's north-west corner, and beside the buffers at the street's end)
+    'find 1': at(-163.1, GROUND, 220.6, 0), 'find 2': mark(PIECE.to - 1.6, -7.2) },
   open: true, stops: {},
 };

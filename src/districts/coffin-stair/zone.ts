@@ -9,5 +9,5 @@ const at = ([x, y, z]: V3) => ({ x, y, z }), S = card.spots;
 export const zone: Ground = {
   id: 'coffin-stair', name: 'Coffin Row', levels: [7, 9], camps: [], rares: [], spots: S, people,
   finds: { views: [], hidden: [{ id: 'crates', look: 'bundle', on: S['find 1']!, holds: { pockets: 7 } }, { id: 'pots', look: 'satchel', on: S['find 2']!, holds: { pockets: 8 } }] },
-  jobs: [workOf('coffin-stair.basket', 'Down before the basket', 'Be at the foot of the stairs before the supper basket', { kind: 'run', word: 'Race the basket down', secs: 45, through: [at(on(TOP, HOIST.a, 1.9, .05)), at(on(LOW, HOIST.a, 1.3, .05))] })],
+  jobs: [workOf('coffin-stair.basket', 'Down before the basket', 'Be down before the supper basket', { kind: 'run', word: 'Race the basket down', secs: 78, through: [at(on(TOP, HOIST.a, 1.9, .05)), at(on(LOW, HOIST.a, 1.3, .05))] })],
 };

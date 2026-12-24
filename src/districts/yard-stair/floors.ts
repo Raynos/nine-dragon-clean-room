@@ -2,5 +2,6 @@
 import type { Solid } from '../../core/place';
 import { felt } from '../../zone/city/railing';
 import { solids } from './plan';
+import { yardSolids } from './yard';
 
-export const floors = (): Solid[] => felt(solids());
+export const floors = (): Solid[] => felt([...solids(), ...yardSolids()]);

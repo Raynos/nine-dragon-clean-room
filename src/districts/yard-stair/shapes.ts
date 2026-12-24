@@ -11,6 +11,7 @@ import { PAVING, SLAB, ribbon } from '../foundry/shapes';
 import { DEEP, FLOOR, spot } from '../foundry/where';
 import { works } from '../foundry/works';
 import { yardLamp } from '../station-road/along';
+import { yard, yardSolids } from './yard';
 import { COLUMNS, EDGE, FENCES, FENCE_HIGH, GAPS, LUMPS, STAIR, solids } from './plan';
 import { BRIDGE, EAST, FLIGHTS, GALLERY, GROUND, HALF, LANDINGS, NORTH, PIECE, SHOPS, SOUTH, TURN, WEST, beyond } from './where';
 
@@ -83,8 +84,8 @@ function stair(s: Shape): void {
   s.tube([[X, load + 1.5, Z], [X, load + 1.3, Z], [X + .08, load + 1.2, Z], [X, load + 1.12, Z]], .025, RUST, 6); for (const u of [-.9, .9]) for (const v of [-.55, .55]) s.tube([[X, load + 1.14, Z], [X + u, load + .72, Z + v]], .012, STEEL, 4); for (let k = 0; k < 5; k++) s.box([X - 1, load + k * .15, Z - .6], [X + 1, load + k * .15 + .09, Z + .6], k % 2 ? RUST : IRON, { bevel: .01 });
 }
 export const shapes: Shapes = () => {
-  const end = new Shape(), climb = new Shape(), wet = new Shape(); street(end, wet); gallery(end); for (const [a, b, y0, y1] of EDGE) rail(end, a, b, y0, y1); ground(end, wet); fences(end); lane(end); stair(climb); for (const [a, b, y0, y1] of STAIR) rail(climb, a, b, y0, y1);
+  const end = new Shape(), climb = new Shape(), wet = new Shape(); street(end, wet); gallery(end); for (const [a, b, y0, y1] of EDGE) rail(end, a, b, y0, y1); ground(end, wet); fences(end); lane(end); stair(climb); const forge = new Shape(); yard(forge); for (const [a, b, y0, y1] of STAIR) rail(climb, a, b, y0, y1);
   const shade = SHOPS.map((o) => { const a = o.turn * Math.PI / 180, back = o.kind === 'shut' ? 0 : 1.4; return { x: o.x - Math.sin(a) * back, y: FLOOR + o.high / 2, z: o.z - Math.cos(a) * back, hx: o.wide / 2, hy: o.high / 2, hz: DEEP / 2 - back, yaw: a }; });
   const way = [148, 154, 160, 166].map((u) => ({ at: spot(u, -1.5), free: 6 })), lens = overWay([end], shade, way);
-  return { look: { shapes: { 'the street\'s end': end, 'the iron stair': climb }, wet, lens }, lamps: [...end.lamps, ...climb.lamps], prints: [], solids: shade, ground: { solids: solids() } };
+  return { look: { shapes: { 'the street\'s end': end, 'the iron stair': climb, 'the pot in the yard': forge }, wet, lens }, lamps: [/* (the pot's first: the iron flower brightens it, look.ts) */ ...forge.lamps, ...end.lamps, ...climb.lamps], prints: [], solids: shade, ground: { solids: [...solids(), ...yardSolids()] } };
 };
