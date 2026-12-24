@@ -13,6 +13,7 @@ import { TURN, toCity } from './where';
 const RAD = Math.PI / 180, ROBBERS = 'temple-street.robbers', COFFINS = 'temple-street.coffins', PATROL = 'temple-street.papers', { spots } = card, of = (den: string) => (f: Foe): boolean => f.den === den;
 /** the bay between the coil maker's and the paper folder's: 10 m deep, its ends 4 m from both shops. They look north, to where he comes from */
 const BAY = { q: [-8.4, 3], s: [27.6, 36.2] } as const, man = (id: string, q: number, s: number, turn = 180): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: toCity(q, 0.05, s), facing: (TURN + turn) * RAD });
+const DIGGER = { ...OWN.spear!, look: 'ash-digger', elite: true, name: 'Ash digger', hp: OWN.spear!.hp * 3.25, dmg: 1.4 }, mourner = (id: string, q: number, s: number): DenFoe => ({ ...man(id, q, s), own: { ...OWN[id]!, look: 'mourners' } });
 /** between the last two columns, before the coffin maker's: 5 m from the shop to the rail */
 const JOINER = { q: [-3.5, 1.3], s: [45.4, 51] } as const;
 /** The patrol's round: from the court past the papers on the rock, 7 m and back. It looks where it goes. Whoever comes in at the shutter from the wall stair has 12 m of quiet, and
@@ -36,10 +37,10 @@ export const zone: Ground = {
     [man('docker', -2.8, 30.6), man('spear', -5, 32.4), man('knives', -1.6, 33.2)],
     [man('tollgun', -5.2, 33.6), man('spear', -2, 31), man('docker', -4.2, 30.8), man('knives', -2.6, 33.4)],
   ] },
-  // (whoever leads them digs where others burn: his own look and his own spade come later; until then a plain spear)
+  // the ash digger leads them: grey to the elbow, a basket on his back, a narrow spade. His men have dressed as mourners, for nobody stops a coffin with mourners behind it
   { id: COFFINS, name: 'Coffin thieves', level: 8, respawn: 60, mark: toCity(-1.2, 0.05, 48.2), box: boxOf(JOINER), bands: [
-    [man('spear', -1.4, 48.4), man('docker', -2.9, 49.6), man('runner', -0.6, 49.9)],
-    [man('docker', -2.4, 48.2), man('cleaver', -0.6, 49.9), man('runner', -0.9, 48.3)],
+    [{ ...man('spear', -1.4, 48.4), own: DIGGER }, mourner('docker', -2.9, 49.6), mourner('runner', -0.6, 49.9)],
+    [mourner('docker', -2.4, 48.2), mourner('cleaver', -0.6, 49.9), mourner('runner', -0.9, 48.3)],
   ] },
   { id: PATROL, name: 'Paper patrol', level: 9, hard: true, respawn: 90, mark: beat, walks: { by: { x: turn.x - beat.x, y: 0, z: turn.z - beat.z }, pace: 1.1, notices: 6 }, box: boxOf(SHELF),
     bands: [[{ ...guard('baton', 2, -4.9), own: Object.assign(sergeant(), { elite: true, name: 'Name taker', hp: 1.2, dmg: 0.6 }) }, guard('baton', 1.3, -4), guard('shield', 2.7, -3.9)]] }],
