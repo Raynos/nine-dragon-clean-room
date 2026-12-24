@@ -12,7 +12,7 @@ const bench = (id: string, k: number, along: number, does: Stands['does'], more:
 export const people: People = {
   stands: [
     // of the contracts: she has two cups to send, and he sits where he has sat for thirty years
-    one('sends-tea', -30.4, 169.2, W, 'hip', { voice: 'bun', name: 'Tea girl' }), bench('old-friend', 1, 0, 'old', { voice: 'tiles', name: 'Uncle Fai' }),
+    one('sends-tea', -28.4, 166.4, W, 'hip', { voice: 'bun', name: 'Tea girl' }), bench('old-friend', 1, 0, 'old', { voice: 'tiles', name: 'Uncle Fai' }),
     one('tailor', -23.6, 197.4, E, 'fold', { voice: 'shop', name: 'Tailor Kwan' }), rail('bird-1', 188.4, 'cage', { voice: 'tiles', hours: [5, 20] }), rail('bird-2', 190.2, 'chats', { voice: 'porter', hours: [5, 20] }),
     one('fruit', HALL.x - 1.6, 159.4, S, 'calls', { role: 'vendor', voice: 'granny' }), one('buys', HALL.x - 1.4, 161.6, N, 'haggles', { role: 'customer', voice: 'bun', hours: [8, 22] }), one('fish', HALL.x + 1.6, 159.4, S, 'over', { role: 'vendor', voice: 'skewer' }),
     rail('looks-down', 206.2, 'rail', { voice: 'bun' }), bench('eats', 2, .3, 'eat', { voice: 'porter', hours: [10, 23] }), bench('reads', 0, 0, 'cup', { voice: 'shop' }), one('sea-couple-1', -27.2, SEA - .85, S, 'rail', { voice: 'bun', hours: [15, 24] }), one('sea-couple-2', -26.4, SEA - .85, S - 25, 'talk', { voice: 'tiles', hours: [15, 24] }),
