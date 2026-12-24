@@ -1,20 +1,25 @@
 // The heap that Red Door left, as mission 7 finds it (7.1): Mrs Fong reads her book on the boards up there, Yun doesn't believe it, and somebody knocks. Behind the boards lie two
 // slabs, and under them is the way in. The heap itself is the city's own ground (src/districts/red-door/fallen.ts): the opening is drawn over it, and whoever steps before it is inside.
 import type { Beat } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { type Goes, walks } from '../plain';
 import { slabs, there } from './slabs';
 import { chat } from './talk';
-import { HEAP_MARKS, IN } from './where';
+import { BOARDS, HEAP_MARKS, IN } from './where';
 
 const flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
+/** The way up to the boards, corner by corner: to the treads' foot, up the treads as high as the boards lie, and then across. Straight at them he stood under their edge, 1.2 m too low */
+const LEVEL = { x: HEAP_MARKS.foot!.at.x, y: 5.1, z: 9.3 } as const, HIGH = 4.6;
+export function wayUp(p: Vec, at: Vec): Vec {
+  const { at: foot } = HEAP_MARKS.foot!, on = Math.abs(p.x - LEVEL.x) < 0.9; if (p.y > HIGH) return p.x > BOARDS.x + 1.3 ? { x: BOARDS.x + 0.8, y: BOARDS.y, z: BOARDS.z - 0.4 } : at; if (p.y < 0.5) return on && p.z < foot.z + 0.6 ? LEVEL : foot; return on ? LEVEL : { x: LEVEL.x, y: p.y, z: p.z };
+}
 export const book: Beat = ({ game }) => {
-  slabs.put(false); slabs.lay(game); const c = there(game), talk = chat(game, 'book', { who: { fong: c.has('fong')!, yun: c.has('yun')! } }), { at } = HEAP_MARKS.talk!, { at: foot } = HEAP_MARKS.foot!; let near = false, steps = false;
+  slabs.put(false); slabs.lay(game); const c = there(game), talk = chat(game, 'book', { who: { fong: c.has('fong')!, yun: c.has('yun')! } }), { at } = HEAP_MARKS.talk!; let near = false;
   // (he walks up to them himself: the talk begins when he is there)
   const playing: Goes & { readonly todo: { text: string } | null } = {
     get todo() { return near ? null : { text: 'Go up to Yun' }; }, get hands() { return near ? 'none' as const : 'walk' as const; },
-    // (straight at them he would come to the heap's foot: the mark leads to the treads first)
-    get to() { const p = game.hero.pos; if (flat(p, foot) < 1.1 || p.y > 1) steps = true; else if (p.y < 0.3 && flat(p, foot) > 3) steps = false; return steps ? at : foot; },
+    get to() { return wayUp(game.hero.pos, at); },
     get lens() { return near ? talk.lens : undefined; }, draw: (dt, k) => talk.draw?.(dt, k), stop: () => talk.stop(), skip() { if (near) talk.skip?.(); else { near = true; game.put('talk'); } },
     tick(dt) { const p = game.hero.pos; if (near) return talk.tick(dt); near = flat(p, at) < 1.1 && Math.abs(p.y - at.y) < 1; return 'on'; },
   };

@@ -45,6 +45,8 @@ function drawInside(s: Shape): { movers: Part[]; solids: Solid[] } {
   const [{ pieces, frame = [] }] = heap(), movers: Part[] = [], y = yard();
   // (behind him it is dark, and he does not go back up)
   const shut = block(-0.4, 0, IN - 1, IN + 6, -W, W), solids: Solid[] = [...y.solids, shut]; s.box(lo(shut), hi(shut), BLACK);
+  // (at the turn the lower passage's roof lay open: who came down on its side stood on top of it, outside of everything, in the dark)
+  const lid = block(X1 - 3.65, X1 - 3.35, LOW + 2.15, IN + 2.7, W, BACK + W + 0.3); solids.push(lid); s.box(lo(lid), hi(lid), DARK);
   // the passage he has come down, and the sill of the door with what is behind it: rock, and water
   for (const b of y.solids) if (b.y < IN + 4 && b.x > -3 && !b.rot && b.hz < 8) s.box(lo(b), hi(b), b.x < DOOR.x + 1 ? DARK : RAW); for (const b of y.solids) if (b.hz > 8) s.box(lo(b), hi(b), DARK); s.box([DRAIN.x - 2.6, DRAIN.y - 0.4, BACK - 14], [DOOR.x - 0.2, DRAIN.y + 0.3, BACK + 14], BLACK);
   for (const b of frame) {

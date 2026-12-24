@@ -23,6 +23,7 @@ function digs(n: Now): () => void {
     who!.think(); n.look.yaw = who!.look.yaw; n.look.pitch = who!.look.pitch;
   };
 }
+/** straight at the mark, corner by corner, as a player goes by the arrow */ const climbs = (n: Now) => (): void => { rests(n); const { to } = n.p as { to?: Vec | null }; if (to) goes(n, to, 0.15); };
 /** up the crates, over the rail, and on to the car's roof; there he counts, and fights whoever comes up */
 function rides(n: Now): () => void {
   const own = n.hand; let bot: Bot | null = null; return () => {
@@ -46,7 +47,7 @@ function flies(n: Now): () => void {
 /** by the rail of the hoist's open side he leaps */ const edge = (p: Vec): boolean => { const q = RAILS.from(p); return Math.abs(q.x - HOIST.x) < HOIST.half && q.z < HOIST.z - HOIST.half + 0.5 && Math.abs(q.y - HOIST.y) < 1; };
 
 export const hands: Plays = {
-  begins(n) { const { id } = n; n.think = id === 'way-down' || id === 'sill' ? digs(n) : ['faces', 'drone', 'guards', 'winchman'].includes(id) ? rides(n) : id === 'glide' ? flies(n) : null; },
+  begins(n) { const { id } = n; n.think = id === 'book' ? climbs(n) : id === 'way-down' || id === 'sill' ? digs(n) : ['faces', 'drone', 'guards', 'winchman'].includes(id) ? rides(n) : id === 'glide' ? flies(n) : null; },
   acts(n) { if (n.think && n.p.hands !== 'none') n.think(); else plain(n); },
 };
 interface City { visit: { quests: { done(id: string): boolean }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } }; playing?: Playing | null }

@@ -6,6 +6,7 @@ import type { Playing } from '../../pages/one/types';
 import { heap } from '../../src/kit/bouts/heap';
 import { M7 } from '../../src/one/m7/beats';
 import { gives } from '../../src/one/m7/glide';
+import { wayUp } from '../../src/one/m7/heap';
 import { STOPS } from '../../src/one/m7/lift';
 import { CHANGING, DEEP, FRAMED, FRAMED_MARKS, HEAP, HEAP_MARKS, HOIST, HUT_FRONT, LAMPS, LINE, LINE_MARKS, PLANK, RAILS, ROOFS } from '../../src/one/m7/where';
 import { parts, story } from '../../src/one/stories/city/six-hundred-and-eleven';
@@ -32,6 +33,10 @@ it('stands on the terrace before Red Door, and comes home to it', () => {
 });
 it('lays the plank to the roof of the car: near enough for one leap, and not below it', () => {
   const end = HEAP.to(PLANK.x, PLANK.high, PLANK.z2), on = RAILS.from(end); expect(on.y).toBeGreaterThan(0); expect(on.y).toBeLessThan(3); expect(Math.hypot(Math.max(0, Math.abs(on.x) - 3), Math.max(0, Math.abs(on.z) - 4))).toBeLessThan(3);
+});
+it('leads up the treads to the boards, and never under their edge', () => {
+  const { at } = HEAP_MARKS.talk!, /* (the slope, and the boards that lie level on it) */ hill = (p: P): number => (Math.abs(p.x - 9) < 1.3 && Math.abs(p.z - 9.8) < 0.85 && p.y > 4.4 ? 5.35 : Math.max(0, (16 - p.z) * 0.76));
+  for (const from of [HEAP_MARKS.start!.at, { x: 9.3, y: 4.2, z: 11 }, { x: 13.4, y: 0, z: 19 }, { x: 10, y: 1, z: 14.6 }]) { const p = { ...from }; let under = false; for (let i = 0; i < 3000 && Math.hypot(p.x - at.x, p.z - at.z) > 0.3; i++) { const to = wayUp(p, at), d = Math.hypot(to.x - p.x, to.z - p.z) || 1; p.x += ((to.x - p.x) / d) * 0.05; p.z += ((to.z - p.z) / d) * 0.05; p.y = hill(p); if (i > 100 && p.x < 10.3 && p.y < 4.3) under = true; } expect(Math.hypot(p.x - at.x, p.z - at.z), JSON.stringify(from)).toBeLessThan(0.31); expect(under).toBe(false); }
 });
 it('goes up past bridges the city has, to the head of the rails', () => { expect(STOPS).toEqual([...STOPS].sort((a, b) => a - b)); expect(RAILS.at.y + STOPS.at(-1)!).toBeLessThan(CHANGING.at.y); });
 it('keeps its two closed places out of each other and of the kit', () => { const [{ frame = [] }] = heap(); expect(frame.length).toBeGreaterThan(0); expect(CHANGING.at.y - DEEP.at.y).toBeGreaterThan(200); });
