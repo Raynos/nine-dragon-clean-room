@@ -28,6 +28,14 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = '
   return e;
 };
 
+/** the portraits that are here already: they stand there in the same picture as the words */ const loaded = new Set<string>(), wanted = new WeakMap<HTMLElement, string | null>();
+/** The frame comes with its portrait: on a slow line it stood there empty beside the first words. If the portrait never comes, there is no frame */
+function shows(side: HTMLElement, url: string | null): void {
+  const here = (): void => { side.style.backgroundImage = `url("${url!}")`; side.classList.add('here'); };
+  wanted.set(side, url); if (url && loaded.has(url)) { here(); return; } side.classList.remove('here'); if (!url) return;
+  const img = new Image(); img.onload = () => { loaded.add(url); if (wanted.get(side) === url) here(); }; img.src = url;
+}
+
 export class TalkBox {
   readonly root = el('div', 'talk');
   readonly talk: Talk;
@@ -81,9 +89,8 @@ export class TalkBox {
     this.root.classList.remove('asks', 'red', 'hush');
     this.root.classList.toggle('his', hero);
     const side = hero ? this.faces.hero : this.faces.them, url = portrait(said.who, said.face);
-    if (url) side.style.backgroundImage = `url("${url}")`;
     // (a stranger has no face, so nobody else's stays up in their place, nor beside their words)
-    side.classList.toggle('here', !!url); this.root.classList.toggle('faceless', !url);
+    this.root.classList.toggle('faceless', !url); shows(side, url);
     this.faces.hero.classList.toggle('speaks', hero);
     this.faces.them.classList.toggle('speaks', !hero);
     void this.o.voices?.say(...(after ? [after.voice, said.voice] : [said.voice]));
