@@ -3,7 +3,7 @@
 export const save = 'after-mission-6', as = { level: 8, coins: 100 };
 const Y = 64.1, WICK = 'low-road.wick';
 /** from the bank's paving through the gate and along the road (WAY in src/districts/low-road/where.ts), and on to the foot of the stair */
-const WAY = [[-55, 50.6], [-46, 50.6], [-40, 49], [-31, 49.4], [-22, 53], [-12, 57.6], [2, 59.4], [16, 58.6], [28, 56.4], [40, 54.6], [54, 54], [66, 54], [69.4, 58.6], [73, 60.6], [79, 59.6], [86, 57.2], [95.4, 56], [98.6, 50], [103, 48]], FOOT = [[112, 48], [123, 48.4], [125.4, 42.1]];
+const WAY = [[-55, 50.6], [-46, 50.6], [-40, 49], [-31, 49.4], [-22, 53], [-12, 57.6], [2, 59.4], [16, 58.6], [28, 56.4], [40, 54.6], [54, 54], [66, 54], [69.4, 58.6], [73, 60.6], [79, 59.6], [86, 57.2], [95.4, 56], [98.6, 50], [103, 48]], FOOT = [[112, 48], [123, 48.4], /* (round the pillar) */ [126.4, 45.9], [125.4, 42.1]];
 /** the wick men stand beside the way: if they come he fights them and goes on */
 async function goes(w, what, way) {
   for (const [i, [x, z]] of way.entries()) {
