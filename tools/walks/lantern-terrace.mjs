@@ -22,6 +22,6 @@ export default [
   }],
   ['tea', 150, async (w) => {
     await w.arrives('dragon-gate/stop'); await w.put([-34.5, Y, 165], w.SOUTH, 2500); for (const [x, z] of [[-31, 165.4], [-29.2, 166]]) await w.e.walk(x, z, .6, 12, { flat: true }); await use(w, 'the two cups are to be had');
-    for (const [x, z] of [[-30, 166], [-35.6, 165.6], [-37, 176]]) await w.e.walk(x, z, 1, 12, { flat: true }); await w.e.walk(-39.6, 196.4, .8, 16, { flat: true }); await use(w, 'and he takes them');
+    for (const [x, z] of [[-30, 166], [-35.6, 165.6], [-37, 176]]) await w.e.walk(x, z, 1, 12, { flat: true }); await w.e.walk(-39.6, 196.4, .8, 16, { flat: true }); await w.e.walk(-40, 197.7, .4, 6, { flat: true }); await use(w, 'and he takes them');
   }],
 ];
