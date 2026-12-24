@@ -75,6 +75,11 @@ function shows(it: Here, id: M20Beat | null): void {
 }
 
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), spot = (name: string): Vec => { const { at } = LAST_MARKS[name]!; return LAST.to(at.x, at.y, at.z); }, BEGIN = spot('start'), GOES_ON = spot('end'), /** (on the terrace itself: the boards over the gorge are there only while the evening is played) */ EVENING = NOON.to(-2.7, 0.05, 1.6);
+/** The last street lies behind a board wall that has a gap by now (districts/last-stair/plan.ts), but the felt floors have it whole: they know no way in, and the arrow led him down into the gorge. So whoever is not in
+ *  the street is led to the gap first, and through it he sees where he has to go */
+export const GAP_AT: Vec = { x: -186.51, y: 400.1, z: -164.9 }; const inStreet = (p: Vec): boolean => p.z < -165.8 && p.z > -201 && p.x > -201 && p.x < -181 && p.y > 396 && p.y < 414;
+/** the place the arrow shows him on the way to `at` */
+export const leads = (at: Vec, p: Vec): Vec => (inStreet(at) && !inStreet(p) && far(p, GAP_AT) > 1.6 ? GAP_AT : at);
 /** where that beat is waited for, or gone on with: the stair and the roof are there only while they are played, and the way up to them is at the street's end */
 const waits = ({ place, id }: Row): Vec => (place === 'street' ? (id === 'screen' ? BEGIN : spot('door')) : place === 'door' ? EVENING : place === 'ridge' ? HIS : GOES_ON);
 
@@ -96,7 +101,7 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], row = (): Row => rowOf(beat());
   const offer = { id: 'both hands', get at() { return waits(row()); }, reach: 2.4, get word() { return beat() ? 'Go on: Both Hands' : 'Watch the screen'; }, press: () => { void o.covered?.(() => { plays(t, it); }); } };
   return {
-    says: () => (/* (from the paper on nothing is asked of him in words: the last ones would stand there to the end) */ it.beats ? (nth(row().id) >= nth('paper') ? '' : null) : row().place === 'door' ? 'Go to where the theatre stood' : row().place === 'ridge' ? 'Go back up to the kite ridge' : 'Go to the last street of Engine Row'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : waits(row())),
+    says: () => (/* (from the paper on nothing is asked of him in words: the last ones would stand there to the end) */ it.beats ? (nth(row().id) >= nth('paper') ? '' : null) : row().place === 'door' ? 'Go to where the theatre stood' : row().place === 'ridge' ? 'Go back up to the kite ridge' : 'Go to the last street of Engine Row'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : leads(waits(row()), o.game.hero.pos)),
     tick() {
       const { hero } = o.game, { places } = it; if (far(hero.pos, waits(row())) < MAKES) void makes(it); if (it.again && o.calm && !hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); }
       const to = it.beats && !it.back ? places.fallen(hero.pos, hero.grounded) : null; if (to) { it.back = true; void (o.covered?.(() => { o.game.put({ at: to, facing: hero.facing }); }) ?? Promise.resolve()).finally(() => { it.back = false; }); }
