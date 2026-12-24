@@ -43,7 +43,7 @@ it('runs a way in its order before the time is up, and may try it again', async 
 });
 it('is come at in the end although he watches every place of theirs, or the door would never be his', async () => {
   const w = await begin((y) => ({ kind: 'hold', at: p(0, 0, y), word: 'Stand', reach: 4, secs: 20, level: 3, from: [p(0, 9, y), p(9, 0, y)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] })), { dens } = w.r.fight, up = () => w.r.fight.foes.filter((f) => f.alive).length;
-  w.r.fight.seesAt = () => true; w.goes(p(0, 0)); w.waits(1); w.press(); w.waits(6); dens.tick(); expect(up()).toBe(0); w.waits(3); dens.tick(); expect(up()).toBe(2);
+  w.r.fight.seesAt = () => true; w.goes(p(0, 0)); w.waits(1); w.press(); w.waits(6); dens.tick(); expect(up()).toBe(0); w.waits(3); dens.tick(); dens.tick(); expect(up()).toBe(2); expect(w.r.fight.foes.filter((f) => f.alive && f.awake).length, 'and both come at him').toBe(2);
 });
 it('holds a place against two pairs, loses it by leaving, and leaves nobody behind', async () => {
   const w = await begin((y) => ({ kind: 'hold', at: p(0, 0, y), word: 'Stand', reach: 4, secs: 20, level: 3, from: [p(0, 9, y), p(9, 0, y)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] })), { dens } = w.r.fight, up = () => w.r.fight.foes.filter((f) => f.alive).length;

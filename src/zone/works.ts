@@ -68,7 +68,7 @@ export class Doing {
     const { fight, haul } = this.o, late = this.since >= this.wave * NEXT + LATE, from = w.from.filter((p) => (late || !fight.seesAt(p)) && this.far(p) > 6).sort((a, b) => this.far(b) - this.far(a))[0]; if (!from) return false;
     const den = `${this.id}.men.${this.wave}`, half = w.reach + Math.max(...w.from.map((p) => Math.hypot(p.x - w.at.x, p.z - w.at.z))) + 3, to = Math.atan2(w.at.x - from.x, w.at.z - from.z), side = { x: Math.cos(to), z: -Math.sin(to) };
     fight.dens.remove(den); this.dens.push(den);
-    fight.dens.add({ id: den, name: this.name, level: Math.min(w.level, haul.level), once: true, box: { min: { x: w.at.x - half, y: w.at.y - 2, z: w.at.z - half }, max: { x: w.at.x + half, y: w.at.y + 3, z: w.at.z + half } },
+    fight.dens.add({ id: den, name: this.name, level: Math.min(w.level, haul.level), once: true, /* (else they may stand at their corner for good, and he loses the door when he fetches them) */ coming: true, box: { min: { x: w.at.x - half, y: w.at.y - 2, z: w.at.z - half }, max: { x: w.at.x + half, y: w.at.y + 3, z: w.at.z + half } },
       foes: [-0.7, 0.7].map((d, i) => ({ kind: 'cleaver_boy' as const, own: w.men[(this.wave * 2 + i) % w.men.length]!, at: { x: from.x + side.x * d, y: from.y, z: from.z + side.z * d }, facing: to })) }); return true;
   }
   tick(dt: number): void {
