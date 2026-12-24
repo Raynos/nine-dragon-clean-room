@@ -12,7 +12,7 @@ async function stairs(w, what, corners) {
   return w.check(what, true, w.text(await w.is()));
 }
 /** from 211 down to 178: from the western landing by the southern flight to the eastern one, half a storey lower, and by the northern flight back to the western */
-const DOWN = [[12.6, 211, 90.6], [19.4, 207.2, 90.6], [19.4, 207.2, 87.4], [12.6, 203.5, 87.4], [12.6, 203.5, 90.6], [19.4, 199.7, 90.6], [19.4, 199.7, 87.4], [12.6, 196, 87.4], [12.6, 196, 90.6], [19.2, 193, 90.6], [19.2, 193, 87.4], [12.6, 190, 87.4], [12.6, 190, 90.6], [19.2, 187, 90.6], [19.2, 187, 87.4], [12.6, 184, 87.4], [12.6, 184, 90.6], [19.2, 181, 90.6], [19.2, 181, 87.4], [12.6, 178, 87.4]];
+const DOWN = [[12.6, 211, 90], [19, 207.3, 90], [19, 207.3, 87.7], [12.8, 203.5, 87.7], [12.6, 203.5, 90], [19, 199.8, 90], [19, 199.8, 87.7], [12.8, 196, 87.7], [12.6, 196, 90], [19, 193.1, 90], [19, 193.1, 87.7], [12.8, 190, 87.7], [12.6, 190, 90], [19, 187.1, 90], [19, 187.1, 87.7], [12.8, 184, 87.7], [12.6, 184, 90], [19, 181.1, 90], [19, 181.1, 87.7], [12.8, 178, 87.7]];
 const takes = async (w, what) => { const v = await w.is(); w.check(what, !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(1800); } };
 const paid = (w) => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get('jobs')?.done ?? 0);
 export default [
@@ -30,6 +30,6 @@ export default [
     await w.put([-7.7, Y, 98.6], w.SOUTH, 1500); await w.e.walk(-7.6, 102.6, .4, 10, { flat: true }); await w.e.walk(-6.8, 103, .35, 8, { flat: true }); const v = await w.is(); w.check('the view is to be had', !!v.use, w.text(v));
   }],
   ['leap', 120, async (w) => {
-    /* (under the planks of the Dyers' Hall, between the two strands and their trays) */ await w.arrives('the-well/stop'); let low = 999; await w.put([-7.6, 205, 118.2], w.EAST, 0); for (let i = 0; i < 60; i++) { await w.wait(200); const v = await w.is(); low = Math.min(low, v.y); if (v.y < 150) break; } w.check('he falls past the ropes and the storey', low < 150, `lowest ${low}`);
+    /* (under the planks of the Dyers' Hall, between the two strands and their trays) */ await w.arrives('the-well/stop'); let low = 999; await w.put([-6.85, 205, 118.2], w.EAST, 0); for (let i = 0; i < 60; i++) { await w.wait(200); const v = await w.is(); low = Math.min(low, v.y); if (v.y < 150) break; } w.check('he falls past the ropes and the storey', low < 150, `lowest ${low}`);
   }],
 ];

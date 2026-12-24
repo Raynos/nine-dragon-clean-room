@@ -56,7 +56,8 @@ function ropes(s: Shape): void {
   }
   // the hatches they go through, with the light of the kitchens in them
   for (const { x, z, along } of LOOPS) { const [a, c] = along === 'x' ? [1.75, .75] : [.75, 1.75], y = COURT.top; s.box([x - a, y - .06, z - c], [x + a, y - .02, z + c], plain([1, .78, .46], { glow: .9 })); for (const e of [-1, 1]) { s.box([x - a - .16, y - .34, z + e * c - .08], [x + a + .16, y, z + e * c + .08], WOOD, { bevel: .02 }); s.box([x + e * a - .08, y - .34, z - c], [x + e * a + .08, y, z + c], WOOD, { bevel: .02 }); } s.lamp({ at: [x, y - 3, z], colour: [1, .76, .44], power: 60, reach: 14, kind: 'lamp' }); }
-  // the loader's table, with what goes up next
+  // the loader's table, with what goes up next, and the board he pushes it out on
+  s.box([-9.75, Y + 1.12, 116.8], [-7.36, Y + 1.17, 117.6], PLANK, { bevel: .008 }); for (const z of [116.95, 117.45]) s.tube([[-9.1, Y + .5, z], [-7.6, Y + 1.12, z]], .03, IRON, 5); pile(s, -9.45, Y + 1.17, 117.2, 7, 90); pile(s, -8.9, Y + 1.17, 117.3, 9, 91);
   s.box([-10.55, Y + .78, 120], [-9.55, Y + .84, 121.3], PLANK, { bevel: .01 }); for (const [a, c] of [[-10.45, 120.1], [-9.65, 120.1], [-10.45, 121.2], [-9.65, 121.2]] as const) s.box([a - .035, Y, c - .035], [a + .035, Y + .78, c + .035], WOOD); for (let i = 0; i < 15; i++) pile(s, -10.38 + (i % 4) * .24, Y + .84, 120.18 + Math.floor(i / 4) * .29, 6 + Math.floor(dice(i, 1) * 9), i + 50);
 }
 /** Lamplight of the storeys above through the cracks of the ceilings */

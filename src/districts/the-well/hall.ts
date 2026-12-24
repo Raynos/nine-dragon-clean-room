@@ -1,6 +1,7 @@
 // The Well's throat: the hall under the Night Market where the deck ends, and the stair that comes down into it from the market's floor. It is 15 m
 // high, and all of it is hoisting: ropes from the beams, dinner in baskets, steam. Whoever comes down smells the street before he sees it.
 // In metres from the middle of the tower: the hall is x -1 to 8.4, z 78.8 to 90; the stairwell x 9.6 to 19, z 81.7 to 88.3, its foot in the west.
+import { STANDS } from '../under-market/where';
 import { hash2 } from '../../core/rng';
 import type { Solid } from '../../core/place';
 import { ROOMS } from '../../look/parts/panes';
@@ -50,8 +51,8 @@ function basket(s: Set4, q: number, seed: number): void {
 
 /** the stair's own walls: homes in the south and east whose balconies hang into it, lamps at every landing, two ropes down its eye with a bell */
 export function stairwell(s: Set4): void {
-  // (the flight that goes on down is boarded over until the ring below is lived in: a lid of planks with sacks on it)
-  { const { shape } = s; for (let k = 0; k < 11; k++) shape.box([11.62 + k * 0.62, -0.06, 85.2], [11.62 + k * 0.62 + 0.6, hash2(k, 77) * 0.012, 88.3], { ...P.planks, tint: [0.7 + hash2(k, 78) * 0.3, 0.6 + hash2(k, 78) * 0.2, 0.46] }, { bevel: 0.01 }); wall(s, 15.03, -0.1, 86.75, 3.42, 0.1, 1.56, false);
+  // (the flight that goes on down is boarded over until the storey below is lived in: ../under-market)
+  if (!STANDS) { const { shape } = s; for (let k = 0; k < 11; k++) shape.box([11.62 + k * 0.62, -0.06, 85.2], [11.62 + k * 0.62 + 0.6, hash2(k, 77) * 0.012, 88.3], { ...P.planks, tint: [0.7 + hash2(k, 78) * 0.3, 0.6 + hash2(k, 78) * 0.2, 0.46] }, { bevel: 0.01 }); wall(s, 15.03, -0.1, 86.75, 3.42, 0.1, 1.56, false);
     for (const z of [86.1, 87.4]) shape.box([11.6, 0.012, z], [18.4, 0.05, z + 0.12], P.wood, { bevel: 0.008 }); }
   const { shape } = s; shape.at([14.4, 0, 90.2], 180, () => house(shape, { wide: 9.4, high: 14.7, deep: 0.5, under: true, flat: true, seed: 111, below: 'shut' })); wall(s, 14.4, 7.3, 90.55, 4.7, 7.3, 0.33);
   shape.at([20.6, 0, 84.4], -90, () => house(shape, { wide: 11, high: 14.7, deep: 0.5, under: true, flat: true, seed: 112, below: 'shut' })); wall(s, 20.95, 7.3, 84.4, 0.33, 7.3, 5.5);
