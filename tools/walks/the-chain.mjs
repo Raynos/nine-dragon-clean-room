@@ -25,7 +25,7 @@ const IS = (m) => {
   if (goal && o.mmo.followed !== goal.id) o.mmo.followed = goal.id; const r = goal && o.mmo.road(goal.at), xyz = (a) => a && { x: a.x, y: a.y, z: a.z }, use = p?.use?.();
   const panes = [...document.querySelectorAll('.mmo-pane, [role=dialog], dialog[open]')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })); /* (the map and his bag always lie in the page, unseen) */
   return { x: h.x, y: h.y, z: h.z, st: g.hero.st, done: q.done(m), on: !!q.on(m), step: q.step(m)?.id ?? null, beat: o.visit.file.mine.live.get('beat')?.at[m] ?? null, roams: !!p?.roams, hands: p?.hands ?? 'all', talks: !!o.words?.talking, asks: !!document.querySelector('.asks .talk-reply'), veiled: !!o.veiled,
-    black: p?.black ?? null, down: f.fighter.down || !f.fighter.alive || !!g.hero.dead, hp: Math.round((100 * f.fighter.hp) / f.fighter.maxHp), fights: !!f.fighting, after: f.foes.filter((x) => x.alive && x.awake && !x.yielded && !x.gone && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < 25 && Math.abs(x.pos.y - h.y) < 4).length,
+    black: p?.black ?? null, down: f.fighter.down || !f.fighter.alive || !!g.hero.dead, hp: Math.round((100 * f.fighter.hp) / f.fighter.maxHp), fights: !!f.fighting, foes: Math.round(f.foes.reduce((n, x) => n + (x.alive ? Math.max(0, x.hp ?? 0) : 0), 0)), after: f.foes.filter((x) => x.alive && x.awake && !x.yielded && !x.gone && Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < 25 && Math.abs(x.pos.y - h.y) < 4).length,
     use: use?.word ?? null, prompt: p?.prompt ? { press: p.prompt.press, text: p.prompt.text ?? '', hold: p.prompt.hold ?? 0 } : null, pane: panes.length ? ((panes[0].querySelector('strong, h1, h2')?.textContent || panes[0].getAttribute('aria-label') || '').trim().slice(0, 40) || 'a window') : null, paused: document.body.classList.contains('paused'),
     goal: goal && { id: goal.id, name: goal.name, says: goal.lines?.[0]?.text ?? '', at: xyz(goal.at), to: xyz(r?.at ?? goal.at), road: !!r, long: r ? Math.round(r.long) : null, by: r?.name ?? '' }, mains: main.map((x) => `${x.id}: ${x.lines?.[0]?.text ?? ''}`), area: o.mmo.area?.name ?? '' };
 };
@@ -90,7 +90,7 @@ const plays = [ID, 3000, async (w) => {
   const rings = clock(w); try { await played(w); } finally { rings(); }
 }];
 async function played(w) {
-  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1; const trail = [], begun = Date.now(), turns = rounds();
+  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1, foes = 0; const trail = [], begun = Date.now(), turns = rounds();
   const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
   const news = () => { still = Date.now(); };
   while (w.left() > 30) {
@@ -99,6 +99,7 @@ async function played(w) {
     if (turns.n) await w.wait(100); turns.begins(Date.now()); const s = await reads(w, IS, ID); if (!s) { await w.wait(500); if (Date.now() - still > 120_000) { w.check('the game stays there', false, 'no game for 120 s'); return; } continue; } if (s.done) break;
     last = `${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off` : 'none'}`;
     const deed = `${s.on} ${s.step} ${s.beat} ${s.roams}`; if (deed !== deeds) { deeds = deed; news(); backs = 0; w.say(`   ${s.on ? '' : 'not begun yet, '}${text(s)}`); } if (!was || Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z) > 2.5) { was = s; moved = Date.now(); if (backs < 8) news(); } { const l = trail.at(-1); if (s.roams && (!l || far(s, l) > 1)) { trail.push({ x: s.x, y: s.y, z: s.z }); if (trail.length > 40) trail.shift(); } }
+    /* (a long fight is news as long as his blows land: Madam Rain had 242 of 1841 left when he was called stuck, 24 December 2026) */ if (s.fights && s.foes < foes) news(); foes = s.foes;
     if (s.down && !downs) { falls++; w.say(`   HE IS BEATEN, or has fallen: ${text(s)}`); } downs = s.down;
     if (Date.now() - log > 20_000) { log = Date.now(); w.say(`      ${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off, arrow at ${s.goal.to.x.toFixed(1)} ${s.goal.to.y.toFixed(1)} ${s.goal.to.z.toFixed(1)}${s.goal.road ? `, ${s.goal.long} m on foot by ${s.goal.by || 'here'}` : ', no way on foot'}` : `none (${s.mains.join('; ') || 'no main quest in the log'})`}`); }
     if (Date.now() - still > STUCK * 1000) { await stops(); w.check(`${ID} goes on`, false, `nothing new for ${STUCK} s: ${text(s)}; goal ${JSON.stringify(s.goal)}; on the screen: ${(await w.words(500))}`); return; }
