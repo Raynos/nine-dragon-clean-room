@@ -16,7 +16,8 @@ const paper = ([r, g, b]: RGB, t: number, glow = .22): Paint => ({ scan: 'plain'
 /** a paper lantern about its middle, its hoops dark through the paper: round, tall or flat */
 export function globe(s: Shape, r: number, dye: RGB, tall = 1, glow = .22): void {
   const n = 10, m = 6, at = (j: number, k: number): V3 => { const f = j / m * Math.PI, w = r * (.42 + .58 * Math.sin(f)) + (j % 2 ? .012 * r / .2 : 0), a = k / n * 6.2832; return [Math.cos(a) * w, -Math.cos(f) * r * tall, Math.sin(a) * w]; };
-  for (let j = 0; j < m; j++) { const p = paper(dye, (j % 2 ? 1 : .68) * (.6 + .45 * Math.sin(j / m * 2.7 + .35)), glow); for (let k = 0; k < n; k++) s.quad(at(j, k + 1), at(j, k), at(j + 1, k), at(j + 1, k + 1), p); }
+  for (let j = 0; j < m; j++) { /* (its own light makes it bright, not the lamps round it: those washed a violet one out to one flat colour. Hottest at its middle, deep at both ends) */
+    const hot = Math.sin((j + .5) / m * Math.PI) ** 1.6, warm = glow > .1 ? hot * .12 : 0, p = paper([dye[0] + (1 - dye[0]) * warm, dye[1] + (.8 - dye[1]) * warm, dye[2] + (.6 - dye[2]) * warm * (dye[2] > .5 ? .3 : 1)], (j % 2 ? 1 : .7) * (.16 + .5 * hot), glow * (1 + 1.7 * hot)); for (let k = 0; k < n; k++) s.quad(at(j, k + 1), at(j, k), at(j + 1, k), at(j + 1, k + 1), p); }
   for (const e of [-1, 1]) s.tube([[0, e * r * tall - .012, 0], [0, e * r * tall + .015, 0]], r * .44, OLD, 7, true);
 }
 /** what falls on the ground of it: paler than the paper, for one must still see who stands there */ const light = ([r, g, b]: RGB): RGB => [.7 * r + .3, .7 * g + .24, .7 * b + .18];
@@ -66,9 +67,9 @@ function tubs(s: Shape): void {
 function sheets(s: Shape): void {
   for (const [k, [ax, az, bx, bz, dyes]] of SHEETS.entries()) { const l = Math.hypot(bx - ax, bz - az), turn = Math.atan2(-(bz - az), bx - ax) * 180 / Math.PI; s.at([ax, Y, az], turn, () => {
     for (const u of [0, l]) s.tube([[u, 0, 0], [u, 2.75, 0]], .04, CANE, 7); s.tube([[-.15, 2.68, 0], [l / 2, 2.62, 0], [l + .15, 2.68, 0]], .018, CANE, 5);
-    dyes.forEach((dye, i) => { const w = l / dyes.length, x0 = i * w + .08, x1 = (i + 1) * w - .08, N = 6, low = .45 + hash2(k, i) * .4, wave = (t: number, y: number): number => Math.sin(t * 5 + k + i * 2) * .05 * (2.7 - y); for (let j = 0; j < N; j++) for (let q = 0; q < 4; q++) {
-      const y = (a: number): number => 2.62 + (low - 2.62) * a / 4, p = (a: number, b: number): V3 => [x0 + (x1 - x0) * a / N, y(b), wave(a / N, y(b))], /* (light on the folds that turn to it, and the dye is deeper at the hem, where it dripped) */ c = paper(DYES[dye], (.52 + .2 * Math.cos((j + .5) / N * 5 + k + i * 2)) * (1 - q * .09), .07); s.quad(p(j, q + 1), p(j + 1, q + 1), p(j + 1, q), p(j, q), c); s.quad(p(j + 1, q + 1), p(j, q + 1), p(j, q), p(j + 1, q), c);
-    } }); s.lamp({ at: [l / 2, 1.6, -.6], colour: DYES[dyes[0]!], power: 18, reach: 6, kind: 'lamp' });
+    dyes.forEach((dye, i) => { const w = l / dyes.length, x0 = i * w + .08, x1 = (i + 1) * w - .08, N = 18, M = 5, low = .45 + hash2(k, i) * .4, /* uneven folds, as a curtain has, that open toward the hem */ fold = (t: number): number => t * 15 + Math.sin(t * 7 + i * 2.1 + k) * 1.7 + i * 2, wave = (t: number, y: number): number => (Math.sin(fold(t)) * .055 + Math.sin(t * 4 + k + i) * .03) * (.5 + (2.7 - y) * .45); for (let j = 0; j < N; j++) for (let q = 0; q < M; q++) {
+      const y = (a: number): number => 2.62 + (low - 2.62) * a / M, p = (a: number, b: number): V3 => [x0 + (x1 - x0) * a / N, y(b), wave(a / N, y(b))], /* (light on the folds that turn to it, and the dye is deeper at the hem, where it dripped) */ c = paper(DYES[dye], (.08 + .2 * (.5 + .5 * Math.cos(fold((j + .5) / N)))) * (1 - q * .035), /* (the lamp behind it comes through where the cloth is thin) */ .12 + .3 * Math.exp(-(((x0 + (x1 - x0) * (j + .5) / N - l / 2) / 1.5) ** 2))); s.quad(p(j, q + 1), p(j + 1, q + 1), p(j + 1, q), p(j, q), c); s.quad(p(j + 1, q + 1), p(j, q + 1), p(j, q), p(j + 1, q), c);
+    } }); s.lamp({ at: [l / 2, 1.7, -1.3], colour: light(DYES[dyes[0]!]), power: 8, reach: 6, kind: 'lamp' });
   }); }
 }
 /** a table with what is on it: hoops, a skeleton of cane, and one that has its paper; a pot of paste and the brush in it */

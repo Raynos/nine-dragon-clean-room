@@ -7,10 +7,10 @@ import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { P } from '../../look/hall/paints';
 import { drawTower, towerSolids } from './turns';
-import { BOAT, BRIDGE, CRANE, SLIP, TOP, Y } from './where';
+import { BOAT, BRIDGE, CRANE, DECK, SLIP, TARS, TOP, Y } from './where';
 
 const NEW: Paint = { scan: 'wood-planks', tint: [1.25, .86, .52], grime: .3, wet: .2 }, OLD: Paint = { scan: 'wood-dark', tint: [1, .74, .5], grime: .6, wet: .4 }, TAR: Paint = { scan: 'wood-dark', tint: [.2, .17, .15], grime: .5, wet: .9 }, STONE: Paint = { scan: 'concrete-stained', tint: [.7, .66, .58], grime: .9, wet: .6 };
-const IRON: Paint = { scan: 'metal-flaking', tint: [.42, .4, .38], grime: .8, wet: .5 }, ORANGE: Paint = { scan: 'metal-flaking', tint: [1.5, .5, .16], grime: .7, wet: .4 }, ROPE: Paint = { scan: 'plain', tint: [.42, .32, .2] }, FIRE: Paint = { scan: 'plain', tint: [1, .32, .06], glow: 2.2 };
+const IRON: Paint = { scan: 'metal-flaking', tint: [.42, .4, .38], grime: .8, wet: .5 }, ORANGE: Paint = { scan: 'metal-flaking', tint: [1.5, .5, .16], grime: .7, wet: .4 }, ROPE: Paint = { scan: 'plain', tint: [.42, .32, .2] }, FIRE: Paint = { scan: 'plain', tint: [1, .2, .03], glow: .8 }, BULB: Paint = { scan: 'plain', tint: [1, .78, .46], glow: 2.4 }, WORK: V3 = [1, .7, .38];
 const wall = (x: number, y0: number, y1: number, z: number, hx: number, hz: number, tone: Solid['tone'] = 'wall', turn = 0): Solid => ({ tone, x, y: (y0 + y1) / 2, z, hx, hy: (y1 - y0) / 2, hz, ...(turn ? { rot: { x: 0, y: Math.sin(turn / 2), z: 0, w: Math.cos(turn / 2) } } : {}) });
 
 interface Hull { long: number; half: number; deep: number; /** how far its planks reach up on either side, 0 to 1 */ planks: readonly [number, number]; paint: Paint; ribs: boolean }
@@ -36,12 +36,28 @@ function yard(s: Shape): void {
   for (const [i, [tx, tz]] of TIMBER.entries()) for (let k = 0; k < 9; k++) s.box([tx - 2.2 + (k % 2) * .16, Y + Math.floor(k / 3) * .16, tz - .5 + (k % 3) * .34], [tx + 2.2 - ((k + i) % 3) * .2, Y + .13 + Math.floor(k / 3) * .16, tz - .22 + (k % 3) * .34], k % 4 ? NEW : OLD, { bevel: .01 });
   s.at([SAW[0], Y, SAW[1]], 20, () => { for (const k of [-1, 1]) { for (const m of [-1, 1]) s.tube([[k * .9, .78, 0], [k * .9 + .05, 0, m * .34]], .035, OLD, 5); s.box([k * .9 - .05, .72, -.3], [k * .9 + .05, .8, .3], OLD); } s.box([-1.7, .8, -.13], [1.7, .85, .15], NEW); });
   // the tar: an iron pot on stones, coals under it
-  s.at([TARS[0], Y, TARS[1]], 0, () => { for (let k = 0; k < 5; k++) { const a = k * 1.257; s.box([Math.cos(a) * .38 - .12, 0, Math.sin(a) * .38 - .12], [Math.cos(a) * .38 + .12, .26, Math.sin(a) * .38 + .12], STONE, { bevel: .03 }); } s.box([-.22, .02, -.22], [.22, .1, .22], FIRE); s.tube([[0, .24, 0], [0, .72, 0]], .36, IRON, 10, true); s.tube([[0, .7, 0], [0, .735, 0]], .3, TAR, 10, true); s.lamp({ at: [.1, .5, .75], colour: [1, .42, .12], power: 20, reach: 7, kind: 'lamp' }); });
+  s.at([TARS[0], Y, TARS[1]], 0, () => { for (let k = 0; k < 5; k++) { const a = k * 1.257; s.box([Math.cos(a) * .38 - .12, 0, Math.sin(a) * .38 - .12], [Math.cos(a) * .38 + .12, .26, Math.sin(a) * .38 + .12], STONE, { bevel: .03 }); } s.box([-.3, .02, -.3], [.3, .13, .3], FIRE); s.tube([[0, .24, 0], [0, .72, 0]], .36, IRON, 10, true); s.tube([[0, .7, 0], [0, .735, 0]], .3, TAR, 10, true); /* (its light flickers: fire.ts) */ });
+  worked(s);
   // one that is done but for its paint, keel up on trestles at the fish square's edge
   s.at([OVER[0], Y + 1.62, OVER[1]], 84, () => hull(s, { long: 5.6, half: 1.05, deep: 1, planks: [1, 1], paint: TAR, ribs: false }), new THREE.Quaternion(1, 0, 0, 0)); for (const k of [-1.5, 1.5]) s.box([OVER[0] - 1.2, Y, OVER[1] + k - .1], [OVER[0] + 1.2, Y + .62, OVER[1] + k + .1], OLD, { bevel: .02 });
 }
+/** The boat is the first thing one sees: bulbs on a cord inside her, so that the light comes out between her ribs; two legs and a ridge over her with lanterns, tins on the ground that light her
+ *  planks from below, and boards across her stern with a lantern for whoever works up there. (Nothing one could walk against is new: the legs stand where her shores do) */
+function worked(s: Shape): void {
+  const { x, z } = BOAT, bulb = (at: V3, power: number, reach: number): void => { s.at(at, 0, () => { s.tube([[0, .1, 0], [0, .04, 0]], .035, IRON, 6, true); s.tube([[0, .05, 0], [0, 0, 0], [0, -.06, 0]], .05, BULB, 8, true); }); s.lamp({ at: [at[0], at[1] - .12, at[2]], colour: WORK, power, reach, kind: 'lamp' }); };
+  const inside = [-3.4, -1.1, 1.2, 3.4] as const, cord = Y + 2.05; s.tube([-4.6, ...inside, 4.6].map((u): V3 => [x + u, cord + Math.abs(u) * .05, z]), .012, ROPE, 4); for (const u of inside) bulb([x + u, cord - .22, z], 26, 6);
+  const top = Y + 5.3; for (const u of [-3.1, 3.1]) { for (const k of [-1, 1]) s.tube([[x + u, Y, z + k * 2.4], [x + u, top + .35, z - k * .16]], .075, OLD, 7); s.tube([[x + u, Y + 3.6, z - .86], [x + u, Y + 3.6, z + .86]], .05, OLD, 6); }
+  s.tube([[x - 4.3, top, z], [x + 4.3, top, z]], .09, NEW, 8); for (const [i, u] of [-3.9, -1.5, .9, 3.7].entries()) { s.tube([[x + u, top, z], [x + u, top - .5 - (i % 2) * .25, z]], .01, ROPE, 4); s.at([x + u, top - .78 - (i % 2) * .25, z], 0, () => lantern(s, { size: .24, colour: WARM })); }
+  // a tackle from the ridge, and the plank it holds, on its way to the open side
+  s.tube([[x + 1.9, top, z], [x + 1.9, Y + 3.5, z + .1]], .018, ROPE, 4); for (const u of [-1.2, 1.2]) s.tube([[x + 1.9, Y + 3.5, z + .1], [x + 1.9 + u, Y + 3.06, z + .2]], .014, ROPE, 4); s.box([x - .1, Y + 2.98, z + .08], [x + 3.9, Y + 3.04, z + .36], NEW, { bevel: .01 });
+  for (const [u, k] of [[-2.1, 1], [2.1, 1], [-2.1, -1], [2.1, -1]] as const) s.at([x + u, Y, z + k * 2.55], k > 0 ? 180 : 0, () => { s.box([-.17, 0, -.06], [.17, .24, .1], IRON, { bevel: .02 }); s.box([-.13, .05, .1], [.13, .2, .115], BULB); s.lamp({ at: [0, .4, .3], colour: WORK, power: 22, reach: 5.5, kind: 'lamp' }); });
+  // the boards across her stern, his box of irons and the pot with oakum
+  const { from, to, half, up } = DECK; for (let i = 0; i < 9; i++) { const a = from + (to - from) * i / 9; s.box([a + .012, Y + up - .05, z - half + (i % 3) * .05], [a + (to - from) / 9 - .012, Y + up, z + half - (i % 2) * .06], i % 4 ? NEW : OLD, { bevel: .008 }); }
+  s.box([from + .3, Y + up, z - .9], [from + .85, Y + up + .22, z - .55], IRON, { bevel: .02 }); s.tube([[to - .35, Y + up, z - .7], [to - .35, Y + up + .26, z - .7]], .15, IRON, 10, true);
+  s.tube([[from + .1, Y + up, z + 1.1], [from + .1, Y + up + 1.7, z + 1.1], [from + .5, Y + up + 1.85, z + 1.1]], .025, OLD, 5); s.at([from + .5, Y + up + 1.55, z + 1.1], 0, () => lantern(s, { size: .2, colour: WARM }));
+}
 /** stacks of timber, the saw horses, the pot of tar, and where the finished hull lies */
-const TIMBER = [[-63.5, -156.7], [-77.6, -166.4]] as const, SAW = [-58.9, -156.6] as const, TARS = [-68.6, -152.6] as const, OVER = [-78.7, -199.6] as const;
+const TIMBER = [[-63.5, -156.7], [-77.6, -166.4]] as const, SAW = [-58.9, -156.6] as const, OVER = [-78.7, -199.6] as const;
 
 /** the third bridge: cut stone over the city's plain one, parapets, steps down at both ends */
 function bridge(s: Shape): void {

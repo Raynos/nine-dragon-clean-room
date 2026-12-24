@@ -3,7 +3,7 @@
 import type { Vec } from '../../core/hook';
 import type { People, Stands } from '../../zone/people';
 import { BENCHES, NORTH, bank } from './plan';
-import { BRIDGE, TOP, CRANE, Y } from './where';
+import { BRIDGE, CRANE, DECK, GRINDS, TOP, Y } from './where';
 
 const at = (x: number, z: number, y = Y): Vec => ({ x, y, z }), S = 0, N = 180, E = 90, W = -90;
 const one = (id: string, x: number, z: number, turn: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => ({ id, at: at(x, z), facing: turn * Math.PI / 180, does, role: 'watcher', ...more });
@@ -14,7 +14,7 @@ export const people: People = {
     // of the contracts: she builds, he keeps the tar warm, he waits for his supper on the crane's foot
     one('builder', -57.8, -154.3, S, 'over', { voice: 'granny', name: 'Shipwright Ho' }), one('tar', -67.6, -153.6, E, 'over', { voice: 'porter', name: 'Tar boy' }), one('crane-hand', -64.6, -198.4, W, 'cup', { voice: 'tiles', name: 'Crane hand' }),
     one('fish-1', -78.4, NORTH + .3, S, 'calls', { role: 'vendor', voice: 'granny', name: 'Fishwife' }), one('fish-2', -74.6, NORTH + .3, S, 'over', { role: 'vendor', voice: 'skewer' }), one('buys', -78, -204.4, N, 'haggles', { role: 'customer', voice: 'bun', hours: [5, 21] }), one('cooks', -70.8, NORTH + .3, S, 'over', { role: 'vendor', voice: 'shop' }), one('eats', -70.4, -204.4, N, 'eat', { role: 'customer', voice: 'porter', hours: [10, 24] }),
-    one('caulks', -62.6, -154.3, S, 'over', { voice: 'porter' }), bench('waits', 0, .2, 'old', { voice: 'tiles' }), bench('mends', 2, 0, 'fold', { voice: 'granny' }), bench('smokes', 1, -.2, 'cup', { voice: 'shop', hours: [12, 24] }), rail('looks', -183.4, 'rail', { voice: 'bun' }), rail('talks', -135.8, 'talk', { voice: 'porter', hours: [8, 23] }),
+    one('caulks', -62.6, -154.3, S, 'over', { voice: 'porter' }), one('grinds', GRINDS[0], GRINDS[2] - .62, S, 'over', { at: at(GRINDS[0], GRINDS[2] - .62, Y + DECK.up), voice: 'tiles', hours: [6, 24] }), bench('waits', 0, .2, 'old', { voice: 'tiles' }), bench('mends', 2, 0, 'fold', { voice: 'granny' }), bench('smokes', 1, -.2, 'cup', { voice: 'shop', hours: [12, 24] }), rail('looks', -183.4, 'rail', { voice: 'bun' }), rail('talks', -135.8, 'talk', { voice: 'porter', hours: [8, 23] }),
     one('on-the-bridge', -49.4, BRIDGE.z + 1.3, S, 'rail', { at: at(-49.4, BRIDGE.z + 1.3, BRIDGE.deck + .03), voice: 'bun', hours: [15, 24] }), one('up-there', CRANE.x + .5, CRANE.z + .75, S, 'rail', { at: at(CRANE.x + .5, CRANE.z + .75, TOP), voice: 'tiles', hours: [6, 19] }),
   ],
   rounds: [
