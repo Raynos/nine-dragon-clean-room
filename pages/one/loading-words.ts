@@ -31,7 +31,7 @@ export const TIPS: readonly { say: string; of: string }[] = [
   { say: "Parry just before it lands.", of: 'hints' },
   { say: "Dash inside his swing.", of: 'hints' },
   { say: "A heavy blow breaks a guard.", of: 'hints' },
-  { say: "Jump, and again in the air.", of: 'hints' },
+  { say: "Jump twice, then forward.", of: 'hints' },
   { say: "Dodge out of the way.", of: 'hints' },
   { say: "Yoke: after three light cuts, a heavy blow. One full turn throws back everybody in reach. Luk teaches it in West Market.", of: 'forms/yoke' },
   { say: "Rise: straight after a dodge, a heavy blow. It comes up from the knees and lifts them. Tsang teaches it in Station Road.", of: 'forms/rise' },

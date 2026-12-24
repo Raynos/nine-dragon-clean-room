@@ -7,7 +7,9 @@ import type { Vec } from '../../../core/hook';
 import { fromCar } from '../../../core/rides';
 import { fightOne } from '../../../duel/beat';
 import * as roof from '../../../foes/m1';
+import { CABLE_CAR, HATCH } from '../../../move/cars';
 import { gap, hatch, over } from '../../../move/m1';
+import { lesson, type Part } from '../../../play/first-hints';
 import { comesTo } from '../../../zone/city/now';
 import { LINES } from '../../../talk/book';
 import beatPart from '../../../zone/parts/beat';
@@ -29,6 +31,9 @@ const LANDING: Vec = { x: X, y: FLOOR + 0.05, z: 74.7 };
 
 /** plain directions for the beats whose step has no words, or whose words are done with */
 const WAYS: Readonly<Record<string, string>> = { three: 'Throw them off the roof', five: 'Throw them off the roof', over: 'Get back to your own car', ten: 'Throw them off the roof' };
+
+/** which of the first lessons can be of use to him in which beat: how to jump, to cut, to block, to hook */
+const PARTS: Readonly<Record<string, Part>> = { hatch: 'car', three: 'roof', five: 'plank', gap: 'gap', over: 'gap', fight: 'duel', wreck: 'wreck' };
 
 export interface Here { line: Line; /** the hall of the Night Market, as the mission sees it */ hall: Game; /** its people for the fight, made while he talks on the roof */ folk: Promise<void> | null; beats: Beats | null; cabin: Cabin | null; made: Promise<void> | null; /** he was beaten: as soon as he is on his feet again it goes on where he was */ again: boolean }
 const all = new WeakMap<Tools, Here>();
@@ -80,14 +85,14 @@ function plays(t: Tools, it: Here): void {
   const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at; let away = false; it.line.on(true);
   /* (the steps before the beat he goes on with are behind him) */ const all_ = parts(t, it); for (const p of all_.slice(0, Math.max(0, all_.findIndex((x) => x.id === kept[ID])))) if (p.step) ticks(t.o.visit, ID, p.step);
   const beats: Beats = new Beats(all_, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { ticks(t.o.visit, ID, step); }, fell: () => t.o.game.hero.dead, left: () => !t.o.game.hero.dead && (away = BELOW.includes(kept[ID]!) ? out(t.o.game.hero.pos, it.hall.marks.lies!.at) : it.line.away > AWAY) });
-  if (t.o.plays(beats.playing, (how) => { it.beats = null; it.line.on(false); t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; fights(t.o.game, false); t.o.game.hat?.(true); t.o.soon(); } return; } delete kept[ID]; delete kept[AMID]; finishes(quests); t.o.soon(); void t.o.covered?.(() => ends(t, it)); })) it.beats = beats; else { beats.playing.stop(); it.line.on(false); return; }
+  if (t.o.plays(beats.playing, (how) => { it.beats = null; lesson.part = null; it.line.on(false); t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; fights(t.o.game, false); t.o.game.hat?.(true); t.o.soon(); } return; } delete kept[ID]; delete kept[AMID]; finishes(quests); t.o.soon(); void t.o.covered?.(() => ends(t, it)); })) it.beats = beats; else { beats.playing.stop(); it.line.on(false); return; }
   kept[AMID] = 'yes';
 }
 function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID];
   /** (he left it, or the page, down in the hall: there it goes on, and not up at the lookout) */ const at = (): Vec => (BELOW.includes(beat() ?? '') ? it.hall.marks.lies!.at : LANDING);
   const offer = { id: 'one hand', get at() { return at(); }, reach: 3.2, get word() { return (beat() ?? FIRST) === FIRST ? 'Get in' : 'Go on: One Hand'; }, press: () => plays(t, it) };
-  return { says: () => (it.beats ? WAYS[it.beats.beat] ?? null : BELOW.includes(beat() ?? '') ? 'Go back to where you fell, in the Night Market' : 'Get into the cable car at Dragon Gate\'s lookout'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()), tick() { if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } } };
+  return { says: () => (it.beats ? WAYS[it.beats.beat] ?? null : BELOW.includes(beat() ?? '') ? 'Go back to where you fell, in the Night Market' : 'Get into the cable car at Dragon Gate\'s lookout'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()), tick() { lesson.part = it.beats ? PARTS[it.beats.beat] ?? null : beat() || o.visit.quests.done(ID) ? null : 'square'; if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } } };
 }
 
 export const story: Story = {
@@ -99,10 +104,10 @@ export const story: Story = {
     // (his blood after the fall is written into his own shaders, and until they are made anew he is not drawn: it stood with the hall's people, who are made while he talks to
     // Zhen on the roof, and there he was gone for a moment, but for his head and hat)
     if (!t.o.visit.quests.done(ID)) bleeds(t.o.game.him);
-    const says = (id: string): void => { void t.o.voice?.say(id); }, line = new Line(t.o.game, says), it: Here = { line, hall: hallOf(t.o.game, says), folk: null, beats: null, cabin: null, made: null, again: !!t.o.visit.file.mine.get(beatPart).at[AMID] && t.o.visit.quests.on(ID) }; all.set(t, it);
+    const says = (id: string): void => { void t.o.voice?.say(id); }, line = new Line(t.o.game, says), it: Here = { line, hall: hallOf(t.o.game, says), folk: null, beats: null, cabin: null, made: null, again: !!t.o.visit.file.mine.get(beatPart).at[AMID] && t.o.visit.quests.on(ID) }; all.set(t, it); lesson.hatch = () => fromCar(line.pose, { x: HATCH.x, y: CABLE_CAR.roof, z: HATCH.z });
     { const { visit: { quests, file }, game } = t.o; if (was(quests, file.mine.get(beatPart).at[ID], (s, l) => game.said(s, l))) { finishes(quests); t.o.soon(); } }
     t.o.game.extras.add({ draw: (dt) => line.draw(dt), stop: () => undefined });
   },
   sets() { /* (nobody stands about for it: they are in the car) */ },
-  end(t) { const it = all.get(t); it?.cabin?.stop(); it?.line.stop(); },
+  end(t) { const it = all.get(t); it?.cabin?.stop(); it?.line.stop(); lesson.part = lesson.hatch = null; },
 };

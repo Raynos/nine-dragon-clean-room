@@ -16,7 +16,7 @@ export class HintBox {
     if (is !== this.was) {
       this.was = is; this.el.hidden = !h; this.el.classList.toggle('advice', !!h && !h.way);
       // ("Hold the lamp" says it itself)
-      if (h) this.el.replaceChildren(...(p?.hold && !/^hold /i.test(h.say) ? ['Hold'] : []), ...(p?.caps ?? []).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: h.say }));
+      if (h) this.el.replaceChildren(...(p?.hold && !/^hold /i.test(h.say) ? ['Hold'] : []), ...(p?.caps ?? []).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), /* (on glass the button's own word may be all there is to say) */ ...(p?.caps.length === 1 && p.caps[0] === h.say ? [] : [Object.assign(document.createElement('span'), { textContent: h.say })]));
     }
     return h?.way && on === 'touch' ? discOf(h.way) : null;
   }

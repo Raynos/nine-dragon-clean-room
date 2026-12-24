@@ -49,6 +49,11 @@ describe('when a prompt comes', () => {
     hero.grounded = false; hero.pos.y = 2.4; hero.vel.y = 3; runs(0.4); hero.grounded = true; hero.pos.y = 0.05; hero.vel.y = 0; runs(1); expect(h.now?.id).toBe('jump'); // (he missed the edge)
     hero.pos.y = 2.95; runs(0.1); expect(h.now).toBe(null); hero.pos.y = 0.05; expect(until(h, 40)).toBe(-1);
   });
+  it('in the city: how to walk and to look round on his first steps, and under the hatch how to jump, wherever the car hangs', () => {
+    let part = 'square', yaw = 0; const at = { x: 40, y: 250, z: 80 }, hero = { pos: { ...at }, vel: { x: 0, y: 0, z: 0 }, grounded: true, hook: null, st: 'run' }, h = new Hints(firstHints({ hero, fighter: { alive: true, act: null, parrying: 0 }, foes: [], on() {} } as never, { part: () => part as never, hatch: () => ({ x: -9, y: 251, z: 23 }), yaw: () => yaw }), toldOn(null)), runs = (secs: number): void => { for (let t = 0; t < secs; t += 1 / 60) h.tick(1 / 60); };
+    at.x = hero.pos.x += 9; yaw = 2; runs(0.1); runs(7); expect(h.now?.id, 'put there, he has not walked').toBe('walk'); hero.vel.x = 4; for (let i = 0; i < 20; i++) { hero.pos.x += 4 / 60; runs(1 / 60); } hero.vel.x = 0; runs(0.1); expect(h.now).toBe(null); runs(5); expect(h.now?.id).toBe('look'); for (let i = 0; i < 50; i++) { yaw += 0.02; runs(0.02); } expect(h.now).toBe(null);
+    part = 'car'; Object.assign(hero.pos, { x: -9, y: 249, z: 31 }); runs(1); expect(h.now).toBe(null); hero.pos.z = 23.5; runs(0.3); expect(h.now?.id).toBe('jump'); hero.pos.y = 251.9; runs(0.1); expect(h.now).toBe(null);
+  });
   it('of the hook over the gap: as soon as it would catch, until he has flown on it, and not only looked at the ring', () => {
     let near = false; const hero = { pos: { x: 0, y: 3, z: 0 }, vel: { x: 0, y: 0, z: 0 }, grounded: true, hook: null as object | null, st: 'move' }, h = new Hints(firstHints({ hero, fighter: { alive: true, act: null, parrying: 0 }, foes: [], on() {} } as never, { part: () => 'gap', hooks: () => near }), toldOn(null)), runs = (secs: number): void => { for (let t = 0; t < secs; t += 1 / 60) h.tick(1 / 60); };
     runs(9); expect(h.now).toBe(null); near = true; hero.hook = {}; runs(0.3); expect(h.now?.id).toBe('hook'); near = false; hero.hook = null; runs(2); expect(h.now).toBe(null);

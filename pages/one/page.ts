@@ -14,7 +14,7 @@ import { headsRest } from '../../src/faces/file';
 import { Input } from '../../src/core/input';
 import { apart } from '../../src/life/shelf';
 import { M } from '../../src/metrics';
-import { firstHints } from '../../src/play/first-hints';
+import { firstHints, lesson } from '../../src/play/first-hints';
 import { HintBox } from '../../src/play/hint-box';
 import { WeakCuts } from '../../src/play/weak-cuts';
 import { Hints, toldOn } from '../../src/play/hints';
@@ -39,7 +39,8 @@ import { board } from '../../src/zone/haul-board';
 import { HaulView } from '../../src/zone/haul-view';
 import { Keeper } from '../../src/zone/keeper';
 import { City, Visit } from '../../src/zone/visit';
-import { press } from '../../src/core/sheet';
+import type { ThumbAction } from '../../src/ui/thumbs';
+import { discOf, press, type WayId } from '../../src/core/sheet';
 import { gearPage } from '../../src/menu/pages/gear';
 import { Below } from '../../src/move/cars';
 import { NO_SCENES, scenePage, type Scenes } from '../../src/scene/page';
@@ -247,7 +248,7 @@ async function boot(): Promise<void> {
   // (on glass the box is the button itself: there is no other for what one takes hold of)
   byFinger(use, window, () => input.device === 'touch', (on) => input.set('interact', on));
   const weak = new WeakMap<PlayedGame, WeakCuts>(), weakOf = (g: PlayedGame): WeakCuts => { let w = weak.get(g); if (!w) weak.set(g, (w = new WeakCuts(g.fight))); return w; };
-  const hintsOf = (g: PlayedGame): Hints => { let h = hints.get(g); if (!h) hints.set(g, (h = new Hints(firstHints(g.fight, { part: () => mission.parts?.[run.beat.id] ?? null, handle: () => !!playing?.use?.(), /* (only when Q would catch) */ hooks: () => g.hero.hook !== null }), shown))); return h; };
+  const hintsOf = (g: PlayedGame): Hints => { let h = hints.get(g); if (!h) hints.set(g, (h = new Hints(firstHints(g.fight, { part: () => mission.parts?.[run.beat.id] ?? lesson.part, hatch: () => lesson.hatch?.() ?? null, yaw: () => g.cam.yaw, handle: () => !!playing?.use?.(), /* (only when Q would catch) */ hooks: () => g.hero.hook !== null }), shown))); return h; };
   /** he hangs from the car's edge, or stands on the platform behind it: after two seconds the page says how he gets up */
   const belows = new WeakMap<PlayedGame, Below>(), belowOf = (g: PlayedGame): Below | null => { const own = g.deck && g.rides.get('roof'); if (!own) return null; let b = belows.get(g); if (!b) belows.set(g, (b = new Below(g.hero, own))); return b; };
   const events: { type: string; id?: string; t: number }[] = []; let time = 0, offer = 0, dusk = 0, seen: string | null = null, veiled = false, /** so many ticks the place still goes on under its cover, so that what they ask for is there when he sees it */ rehearses = 0, behind = false, onBlack = '';
@@ -319,7 +320,7 @@ async function boot(): Promise<void> {
     /* (nobody speaks before there is a picture) */ if (!veiled) words.tick(dt, { fight: now.fight.fighting, /* (in a story's small game people go on speaking, or it never ends: tests/zone/stories-side.test.ts) */ busy: film && !p?.speaks, /* (one voice at a time in a street) */ passer: mmo.spoken ? null : passer }); goal.draw(dt, film || words.talking);
     offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = live() && !words.talking ? (film || run.beat.id === 'hatch' ? null : belowOf(now)?.prompt as NonNullable<Playing['prompt']> | null | undefined) ?? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && live() && !round.hud.map.on ? p?.use?.() ?? null : null, mute = !pr && !!u?.mute, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(live() ? p : null, film || words.talking);
     use.hidden = !says || (film && !pr); use.style.setProperty('--far', String(pr?.hold ? pr.far ?? 0 : 0)); use.classList.toggle('pressed-here', input.device === 'touch' && says?.press === 'interact' && !mute); use.classList.toggle('mute', mute); use.classList.toggle('by-finger', input.device === 'touch'); if (says) { const caps = mute ? [] : press(says.press as Parameters<typeof press>[0], input.device, settings.keys).caps, glass = input.device === 'touch', is = `${caps.join()} ${says.text} ${!!pr?.hold} ${glass}`; if (use.dataset.is !== is) { use.dataset.is = is; use.replaceChildren(...(pr?.hold ? ['Hold '] : []), /* (a finger presses the box itself: no letter) */ ...(glass ? [] : caps).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: says.text })); } if (o && offer > 12) shown.shown(`offer ${o.text}`); }
-    const lit = box.draw(film || says || words.talking ? null : weakOf(now).now ?? hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); touch(now.hero.hook !== null, lit ? { ...kit, lit: [...kit.lit ?? [], lit] } : kit);
+    const lit = box.draw(film || says || words.talking ? null : weakOf(now).now ?? hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); /* (a prompt that names a button lights it on glass: from the word alone nobody finds it) */ const asked = input.device === 'touch' && pr && !pr.hold && pr.press !== 'interact' ? discOf(pr.press as WayId) : null; touch(now.hero.hook !== null, lit || asked ? { ...kit, lit: [...kit.lit ?? [], ...[lit, asked].filter((x): x is ThumbAction => x !== null)] } : kit);
     document.body.classList.toggle('watches', words.talking || film && (p?.hands ?? 'none') === 'none'); if (words.talking || words.saying) document.getElementById('first')?.classList.add('speaks'); document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
     flySign.shows(!!town && !veiled && (now.hero.flies || !film && !words.talking && !!now.mayFly?.(p, !live())), now.hero.flies, input.device);
     if (town && !veiled && (wrote += dt) > 3) { wrote = 0; marksIt(); }
