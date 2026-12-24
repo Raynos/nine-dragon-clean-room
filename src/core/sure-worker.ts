@@ -1,6 +1,6 @@
 // A worker whose script may break off on its way. When the network changes the browser drops whatever is under way (net::ERR_NETWORK_CHANGED, seen on the live address on
 // 23 December 2026) and never asks for a worker's script again: the lamps' light never came, and the cover waited 40 s for it. Here it is opened anew, and told again
-// all that it was told. Only for a worker that is told things without handing buffers over: those would be gone. (src/look/far/cells.ts hands them over, and asks anew itself.)
+// all that it was told. Buffers are handed over only after its first answer: before that they would be gone. (src/look/far/cells.ts hands them over, and asks anew itself.)
 
 /** ms before each new try */
 const TRIES = [300, 1500, 4000] as const;
@@ -17,6 +17,7 @@ export class SureWorker {
       w.terminate(); setTimeout(() => { if (this.ended) return; this.opens(); for (const m of this.told ?? []) this.worker.postMessage(m); }, ms);
     };
   }
-  postMessage(m: unknown): void { this.told?.push(m); this.worker.postMessage(m); }
+  /** `gives`: buffers inside it that nobody here needs any more, handed over and not copied. (Until its first answer they are copied all the same: it may have to be told again) */
+  postMessage(m: unknown, gives: Transferable[] = []): void { if (!this.told) { this.worker.postMessage(m, gives); return; } this.told.push(m); this.worker.postMessage(m); }
   terminate(): void { this.ended = true; this.told = null; this.worker.terminate(); }
 }

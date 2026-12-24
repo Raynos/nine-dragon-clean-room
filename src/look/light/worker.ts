@@ -4,6 +4,7 @@ import { Boxes } from './boxes';
 import { lookRound } from './round';
 import { roofsRound } from './roofs';
 import { LAMP } from './bake';
+import { First, shelf } from './first';
 
 export type Ask =
   | { do: 'open'; /** the number of this list of lamps, which goes with every answer about it */ age: number; fine: Block; coarse: Block; boxes: Float32Array; lamps: Float32Array; /** no grids here: only shade maps and rain */ quick?: boolean }
@@ -16,17 +17,25 @@ export type Ask =
 
 let age = 0, boxes: Boxes, lamps: Float32Array, fine: Baker | null = null, coarse: Baker | null = null;
 const round = new Map<number, Float32Array>();
+let walls: Float32Array;
+/* (on the dev server the script's name says nothing about what is in it) */ const first = new First(import.meta.env.PROD ? shelf() : null, self.location.href);
 const send = (m: unknown, give: Transferable[] = []): void => (postMessage as (m: unknown, t: Transferable[]) => void)(m, give);
 
-onmessage = ({ data: q }: MessageEvent<Ask>): void => {
-  if (q.do === 'open') { age = q.age; boxes = new Boxes(q.boxes); lamps = q.lamps; round.clear(); if (q.quick) return; coarse = new Baker(q.coarse, boxes, round); fine = new Baker(q.fine, boxes, round, coarse); }
+/** what is asked is done in its order, also while the store is being asked */
+let line: Promise<void> | null = null;
+onmessage = ({ data: q }: MessageEvent<Ask>): void => { if (line || q.do === 'bake') { const mine: Promise<void> = (line ?? Promise.resolve()).then(() => does(q)).catch(breaks).then(() => { if (line === mine) line = null; }); line = mine; } else does(q).catch(breaks); };
+/** (a fault shows as the thread's own, and what was asked after it still gets its turn) */
+const breaks = (e: unknown): void => { setTimeout(() => { throw e; }); };
+
+async function does(q: Ask): Promise<void> {
+  if (q.do === 'open') { age = q.age; boxes = new Boxes(q.boxes); walls = q.boxes; lamps = q.lamps; round.clear(); if (q.quick) return; coarse = new Baker(q.coarse, boxes, round); fine = new Baker(q.fine, boxes, round, coarse); }
   else if (q.do === 'boxes') {
-    boxes = new Boxes(q.boxes); fine?.stand(boxes); coarse?.stand(boxes); const w = q.where;
+    boxes = new Boxes(q.boxes); walls = q.boxes; fine?.stand(boxes); coarse?.stand(boxes); const w = q.where;
     for (const n of [...round.keys()]) { const o = n * LAMP, r = lamps[o + 3]; if ([0, 1, 2].every((a) => lamps[o + a] + r >= w[a] && lamps[o + a] - r <= w[a + 3])) round.delete(n); }
-  } else if (q.do === 'bake') { const b = (q.which === 'fine' ? fine : coarse)!.bake(q.low, lamps, q.power, q.sun, q.burns); send({ did: 'bake', age, which: q.which, open: q.which === 'coarse' ? coarse!.open(lamps) : null, airy: q.which === 'coarse' ? coarse!.airy() : null, ...b }, [b.lamps.buffer, b.bounce.buffer, b.way.buffer]); }
+  } else if (q.do === 'bake') { const b = await first.of(q, age, walls, lamps, coarse!, fine!); send({ did: 'bake', age, which: q.which, ...b }, [b.lamps.buffer, b.bounce.buffer, b.way.buffer]); }
   else if (q.do === 'roofs') { const m = roofsRound(boxes, ...q.at, q.lean); send({ did: 'roofs', ...m }, [m.land.buffer, m.spare.buffer, m.drips.buffer]); }
   else if (q.do === 'set') { lamps.set(q.at, q.lamp * LAMP); round.delete(q.lamp); }
   else if (q.do === 'round') for (const [i, n] of q.lamps.entries()) {
     const o = n * LAMP; if ([0, 1, 2].some((a) => Math.abs(lamps[o + a] - q.at[i * 3 + a]) > 1e-3)) { lamps.set(q.at.slice(i * 3, i * 3 + 3), o); round.delete(n); } let map = round.get(n); if (!map) round.set(n, (map = lookRound(boxes, lamps[o], lamps[o + 1], lamps[o + 2], lamps[o + 3]))); send({ did: 'round', age, lamp: n, map: map.slice() });
   }
-};
+}

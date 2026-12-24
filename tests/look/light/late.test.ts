@@ -72,3 +72,22 @@ test('a lamp that is out by day stays out when a district comes in, and a new on
   const { nx, ny, nz } = light.grids.coarse.block; slow.onmessage!({ data: { ...(answer(slow.asked.find((q) => q.do === 'bake')!, 3, slow.asked[0]!.age) as object), airy: new Uint8Array(nx * ny * nz).fill(230), low: [-nx / 2, -ny / 2, -nz / 2] } }); expect(Math.max(...light.burns)).toBeLessThan(.5);
   light.relit([], [...lamps(5), { ...lamps(1)[0]!, at: [9, 2, 0], inside: true }]); expect(Math.max(...light.burns.slice(0, 5))).toBeLessThan(.5); expect(light.burns[5], 'in a room no daylight reaches').toBe(1);
 });
+
+test('the fine grid stays where it is while he goes to and fro over the line between two places, and follows whoever goes on', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
+  const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow] = Still.all as [Still], eye = new THREE.Vector3(), fine = (): [number, number, number][] => slow.asked.filter((q) => q.which === 'fine').map((q) => (q as unknown as { low: [number, number, number] }).low);
+  const goes = (z: number): void => { eye.z = z; for (let i = 0, had = -1; i < 60; i++) { light.follow(eye, .016); const asked = slow.asked.filter((q) => q.do === 'bake'), last = asked.at(-1)!; if (asked.length !== had && (light as unknown as { busy: boolean }).busy) slow.onmessage!({ data: answer(last, 3, slow.asked.find((q) => q.do === 'open')!.age) }); had = asked.length; } };
+  // (cells of 2 m: the middles lie 12 m apart, the line between them at 6)
+  goes(5); const made = fine().length; for (const z of [7, 5, 8, 4]) goes(z); expect(fine().length, 'to and fro').toBe(made);
+  goes(11); expect(fine().length, 'and on').toBe(made + 1); expect(fine().at(-1)![2]).toBe(fine()[made - 1]![2] + 6);
+});
+
+test('a new list goes to the two threads in two pictures, and nothing is worked out for its lamps before the slow one has it', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
+  const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow, quick] = Still.all as [Still, Still], eye = new THREE.Vector3(), opens = (w: Still): Ask[] => w.asked.filter((q) => q.do === 'open');
+  light.follow(eye, .016); slow.onmessage!({ data: answer(slow.asked.find((q) => q.do === 'bake')!, 3, opens(slow)[0]!.age) }); for (let i = 0; i < 200; i++) light.follow(eye, .016);
+  for (let i = 0; i < 9 && !light.still; i++) { const q = slow.asked.filter((x) => x.do === 'bake').at(-1)!; slow.onmessage!({ data: answer(q, 3, opens(slow)[0]!.age) }); for (let n = 0; n < 200; n++) light.follow(eye, .016); }
+  expect(light.still).toBe(true); const had = slow.asked.length; light.relit([], lamps(8));
+  light.follow(eye, .016); expect(opens(quick)).toHaveLength(2); expect(slow.asked.slice(had), 'the slow one has not heard of it, and is asked nothing').toEqual([]);
+  light.follow(eye, .016); expect(slow.asked.slice(had).map((q) => q.do)).toEqual(['open', 'bake']); expect(slow.asked.at(-1)!.burns).toHaveLength(8);
+});

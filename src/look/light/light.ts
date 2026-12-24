@@ -43,6 +43,9 @@ import { SureWorker } from '../../core/sure-worker';
 import { cameraViewMatrix } from '../tsl';
 const cameraView = (): N => cameraViewMatrix;
 
+/** cells: so far from the fine grid's middle it still stays. It reaches 7 cells farther than it is read (Grid.follow), so nothing is lost by it */
+const STAYS = 4.2;
+
 export interface LightOpts { phone?: boolean; /** the height of the wide grid's middle, m: 0 without it */ middle?: number; most?: number; parts?: Partial<Record<'grid' | 'near', boolean>> }
 
 export class CityLight extends THREE.Light {
@@ -126,11 +129,11 @@ export class CityLight extends THREE.Light {
   /** the list goes to the threads: once a picture, before anything is asked of them */
   private hands(): void {
     const { next, age, grids: { fine: { block: fine }, coarse: { block: coarse } } } = this; if (!next) return;
-    if (!next.boxes) { next.boxes = upright(next.solids); this.quick.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list, quick: true } satisfies Ask); }
-    if (!this.busy) { this.worker.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list } satisfies Ask); this.next = null; this.blank = true; this.again(); }
+    if (!next.boxes) { next.boxes = upright(next.solids); /* (a plain copy, given away: a message that copies 10 MB cost a picture 14 to 21 ms, each time a street came or went) */ const boxes = next.boxes.slice(); this.quick.postMessage({ do: 'open', age, fine, coarse, boxes, lamps: next.list, quick: true } satisfies Ask, [boxes.buffer]); return; }
+    if (!this.busy) { this.next = null; this.worker.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list } satisfies Ask, [next.boxes.buffer]); this.blank = true; this.again(); }
   }
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
-  rebuilt(solids: readonly Turned[], where: readonly number[]): void { const { next } = this, boxes = upright(solids); this.send({ do: 'boxes', boxes, where }); if (next) { next.solids = solids; if (next.boxes) next.boxes = boxes; } this.near.forget(where); this.again(); }
+  rebuilt(solids: readonly Turned[], where: readonly number[]): void { const { next } = this, boxes = upright(solids); this.send({ do: 'boxes', boxes, where }); if (next) { next.solids = solids; if (next.boxes) next.boxes = boxes.slice(); /* (its own: it is given away, and the quick thread may have to be told again) */ } this.near.forget(where); this.again(); }
 
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3, dt: number, flicker?: (lamp: number) => number): void {
@@ -138,10 +141,10 @@ export class CityLight extends THREE.Light {
     this.hands(); this.near.follow(eye, dt, this.power, (l) => this.burns[l] * this.levels[l] * (flicker?.(l) ?? 1)); linesFollow(eye); fine.follow(eye, dt);
     for (const g of [fine, coarse]) if (g.busy) { if (g.step() && !this.stale.fine && !this.stale.coarse && !this.busy && !this.next) for (const w of this.waiting.splice(0)) w(); break; }
     this.took.write = Math.max(this.took.write * 0.995, performance.now() - t);
-    // the fine grid's middle, in whole steps of six cells
-    const snap = (v: number, n: number): number => Math.round(v / f.cell / 6) * 6 - n / 2, low: [number, number, number] = [snap(eye.x, f.nx), snap(eye.y, f.ny), snap(eye.z, f.nz)];
+    // the fine grid's middle, in whole steps of six cells. It stays till the eye is well past the half way: whoever went to and fro there had it made anew each time, and as he begins the lens slides back over such a line
+    const snap = (v: number, n: number, was: number): number => (Math.abs(v / f.cell - n / 2 - was) <= STAYS ? was : Math.round(v / f.cell / 6) * 6 - n / 2), [x, y, z] = this.want, low: [number, number, number] = [snap(eye.x, f.nx, x), snap(eye.y, f.ny, y), snap(eye.z, f.nz, z)];
     if (low.some((v, i) => v !== this.want[i])) { this.want = low; this.stale.fine = true; }
-    if (this.busy) return;
+    if (this.busy || this.next) return; /* (the slow thread still has the old list: these lamps' numbers mean others there) */
     const which = this.stale.coarse && !coarse.busy && (this.blank || !this.stale.fine || this.took.bakes % 2) ? 'coarse' : this.stale.fine && !this.blank && !fine.busy ? 'fine' : null; if (!which) return;
     this.stale[which] = false; this.busy = true; if (which === 'coarse') this.blank = false;
     this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, this.mid - c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun, burns: this.burns.map((b, i) => (this.held[i] ? 0 : b * this.levels[i])) });

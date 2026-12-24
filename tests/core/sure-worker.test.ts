@@ -16,3 +16,7 @@ it('does not open it again when it came and broke, nor after its end', async () 
   const w = sure(); let broke = 0; w.onerror = () => { broke++; }; last().onerror!({ message: 'x is not a function' }); expect(broke).toBe(1); last().onmessage!({ data: 1 }); last().onerror!({}); expect(broke).toBe(2);
   const v = sure(); last().onerror!({}); v.terminate(); await vi.advanceTimersByTimeAsync(5000); expect(Thin.all.length).toBe(2);
 });
+it('hands buffers over only once it is known to be here: before that it may have to be told again', () => {
+  const w = sure(), gave: unknown[] = []; last().postMessage = ((_: unknown, gives?: unknown[]) => { gave.push(gives?.length ?? 0); }) as never; const b = new Float32Array(4);
+  w.postMessage({ b }, [b.buffer]); last().onmessage!({ data: 1 }); w.postMessage({ b }, [b.buffer]); expect(gave).toEqual([0, 1]);
+});
