@@ -9,7 +9,7 @@
 // The same function runs in both: in the worker if there is one, else here. What comes back is only to be looked at: nobody can draw on it any more.
 import * as THREE from 'three/webgpu';
 import type { Solid } from '../../core/place';
-import { tilesOf } from '../../draw/tiles';
+import { finely } from '../../draw/tiles';
 import { drawn, plain, type Plain } from '../../look/far/cells';
 import type { Parted } from '../../look/market/states';
 import type { Shape } from '../../look/parts/shape';
@@ -27,6 +27,8 @@ export type Shapes = (o: For) => Drawn;
 
 /** m, the tiles in which a shape is drawn: its walls, and all the rest */
 export const TILE = { walls: 32, rest: 80 };
+/** what has more triangles than this in one of them is cut finer, m */
+const DENSE = { most: 25_000, fine: 24 };
 type Kind = 'shapes' | 'green' | 'cloth' | 'awnings' | 'goods' | 'rock' | 'wet';
 const REST = ['green', 'cloth', 'awnings', 'goods', 'rock', 'wet'] as const;
 interface Cut extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { kind: Kind; name: string; tiles: Plain[] }
@@ -37,13 +39,13 @@ interface Loose extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> 
 class Ready { constructor(readonly tiles: THREE.BufferGeometry[], readonly triangles: number, readonly panes: Shape['panes'], readonly boards: Shape['boards'], readonly bills: Shape['bills']) {}
   build(): never { throw new Error('this shape is cut already (src/zone/city/shapes.ts): draw on it in the district\'s shapes.ts'); } }
 /** a shape in tiles, whoever cut it */
-export const cut = (s: { build(): THREE.BufferGeometry }, size: number): THREE.BufferGeometry[] => (s instanceof Ready ? s.tiles : tilesOf(s.build(), size));
+export const cut = (s: { build(): THREE.BufferGeometry }, size: number): THREE.BufferGeometry[] => (s instanceof Ready ? s.tiles : finely(s.build(), size, DENSE));
 /** The same for a look that stays: what was drawn on the page is let go once it is cut. Its lists of numbers are four times as large as its tiles, and nobody draws on it any more */
 export function cutIn(all: object, name: string, size: number): THREE.BufferGeometry[] { const of = all as Record<string, Shape>, s = of[name]!; if (!(s instanceof Ready)) of[name] = new Ready(cut(s, size), s.triangles, s.panes, s.boards, s.bills) as unknown as Shape; return cut(of[name]!, size); }
 
 /** what the worker sends: arrays only */
 export function pack({ look, prints, loose = [], kept = {}, ...rest }: Drawn): Packed {
-  const one = (kind: Kind, name: string, s: Shape): Cut => ({ kind, name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, tiles: s.triangles ? tilesOf(s.build(), kind === 'shapes' ? TILE.walls : TILE.rest).map(plain) : [] });
+  const one = (kind: Kind, name: string, s: Shape): Cut => ({ kind, name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, tiles: s.triangles ? finely(s.build(), kind === 'shapes' ? TILE.walls : TILE.rest, DENSE).map(plain) : [] });
   return { cut: [...Object.entries(look.shapes).map(([name, s]) => one('shapes', name, s)), ...REST.flatMap((k) => (look[k] ? [one(k, k, look[k] as Shape)] : []))], rest, lens: look.lens, prints: prints.map(({ name, at }) => ({ name, at: at.toArray() })),
     loose: loose.map(({ name, shape: s }) => ({ name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, g: plain(s.build()) })), kept: Object.entries(kept).map(([name, { g, parts }]) => ({ name, g: plain(g), parts })) };
 }

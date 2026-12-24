@@ -1,7 +1,7 @@
 // A street cut into tiles: no triangle is lost or moved, each tile keeps to its place, and what is small stays whole.
 import * as THREE from 'three/webgpu';
 import { expect, test } from 'vitest';
-import { tilesOf } from '../../src/draw/tiles';
+import { finely, tilesOf } from '../../src/draw/tiles';
 
 /** a strip of `n` squares of 1 m along x, with a normal in bytes as the leaves have it */
 function strip(n: number): THREE.BufferGeometry {
@@ -22,4 +22,8 @@ test('a tile is no larger than it should be, and keeps the kind of its numbers',
 test('what fits into one tile comes back as it is', () => { const g = strip(8); expect(tilesOf(g, 20)[0]).toBe(g); });
 test('is not cut in two because it lies across the zero of the world, or is a little larger than one tile', () => {
   const g = strip(28); g.translate(-14, 0, 0); expect(tilesOf(g, 20)).toEqual([g]); expect(tilesOf(strip(31), 20).length).toBe(2);
+});
+test('only what is full of triangles is cut finer, and nothing is lost', () => {
+  const whole = strip(95), as = tilesOf(whole, 48), fine = finely(whole, 48, { most: 90, fine: 12 }); expect(finely(whole, 48, { most: 100, fine: 12 }).length).toBe(as.length);
+  expect(as.length).toBe(2); expect(fine.length).toBe(8); expect(fine.flatMap(triangles).sort()).toEqual(triangles(whole).sort());
 });

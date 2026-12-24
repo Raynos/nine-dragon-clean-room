@@ -30,3 +30,6 @@ export function tilesOf(geometry: THREE.BufferGeometry, size: number): THREE.Buf
     out.setIndex(new THREE.BufferAttribute(old.length > 65535 ? new Uint32Array(next) : new Uint16Array(next), 1)); return out;
   });
 }
+/** The same, and what is full of triangles cut once more: a coarser step begins for a whole tile at its nearest corner, so all the goods of the Night Market in one tile of 98 m were drawn
+ *  to the last orange from everywhere in it (24 December 2026). `most`: triangles that a tile may have before it is cut again, to `fine` metres */
+export const finely = (geometry: THREE.BufferGeometry, size: number, { most, fine }: { most: number; fine: number }): THREE.BufferGeometry[] => tilesOf(geometry, size).flatMap((t) => (t.index!.count / 3 > most && fine < size ? tilesOf(t, fine) : [t]));
