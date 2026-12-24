@@ -75,3 +75,6 @@ describe('its edge', () => {
   it('holds him on the roofs of the narrow fronts too', () => { const fell: string[] = []; for (const h of FRONTS) for (const how of HOWS) for (const a of [90, 50, 130]) { const z = (h.north + h.south) / 2; if (falls(edgeAt(z) - .6, z, a * RAD, how, h.top + .1) > 3) fell.push(`${h.north}, ${a}, ${how}`); } expect(fell).toEqual([]); }, 120_000);
 });
 it('is no place to fight: no gang, no contract', () => { expect([zone.camps.length, zone.jobs.length, zone.rares.length]).toEqual([0, 0, 0]); });
+it('the board wall across its southern end has a gap one person wide, and only for whoever may go on there', () => {
+  const at = (x: number, open: boolean) => stair(open).some((q) => !q.edge && Math.abs(q.z + 166.05) < .1 && Math.abs(q.x - x) < q.hx && q.hy > 1.5); for (const x of [-189, -186.5, -182.5]) expect(at(x, false), String(x)).toBe(true); expect(at(-186.5, true)).toBe(false); expect(at(-189, true) && at(-182.5, true)).toBe(true);
+});

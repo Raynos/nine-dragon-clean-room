@@ -36,6 +36,7 @@ const fence = (line: readonly (readonly [number, number])[], side: 1 | -1): Rim[
 export const FENCE: readonly Rim[] = [...fence(NORTH, 1), ...fence(SOUTH, -1)];
 /** the board wall across the end of the street that is shut: from the ledge's rail to the corner of its last house, higher than the lens */
 export const BOARDS = { x0: -189.75, x1: -181.6, z: -166.05, high: 3.8 } as const;
+/** where it has a gap, one person wide, for whoever has finished the mission before the one that begins at that street's doors (states.json) */ export const GAP = { x0: -187.35, x1: -185.67 } as const;
 
 /** the public stair's storey */ const STOREY = 50 / 9;
 /** railings at both open ends of its three upper streets, and round the uppermost one's northern end */
@@ -56,7 +57,8 @@ const rail = ([ax, az, bx, bz, y0, y1, out]: Rim): Solid[] => {
   }).flat();
 };
 export const PLANKS: Solid = { tone: 'floor', x: (AX + BX) / 2, y: BRIDGE.y - .09, z: (AZ + BZ) / 2, hx: BRIDGE.wide / 2, hy: .1, hz: LONG / 2 + .1, rot: { x: 0, y: Math.sin(TURN / 2), z: 0, w: Math.cos(TURN / 2) } };
-export const solids = (): Solid[] => [PLANKS, ...[...NARROW, ...RAILS, ...FENCE, ...ENDS].flatMap(rail), ...OVER, { tone: 'wall', x: (BOARDS.x0 + BOARDS.x1) / 2, y: SHELF + BOARDS.high / 2, z: BOARDS.z, hx: (BOARDS.x1 - BOARDS.x0) / 2, hy: BOARDS.high / 2, hz: .06 }];
+/** `open`: with the gap */
+export const solids = (open = false): Solid[] => [PLANKS, ...[...NARROW, ...RAILS, ...FENCE, ...ENDS].flatMap(rail), ...OVER, ...(open ? [[BOARDS.x0, GAP.x0], [GAP.x1, BOARDS.x1]] as const : [[BOARDS.x0, BOARDS.x1]] as const).map(([a, b]): Solid => ({ tone: 'wall', x: (a + b) / 2, y: SHELF + BOARDS.high / 2, z: BOARDS.z, hx: (b - a) / 2, hy: BOARDS.high / 2, hz: .06 }))];
 /** the public stair's landings, and the underside over each (x, y, z, top) */
 export const LANDINGS: readonly (readonly [number, number, number, number])[] = Array.from({ length: 9 }, (_, i) => SHELF + i * STOREY).flatMap((y, i) => [...(i % 3 ? [[-212.8, y, -180.4, y + STOREY - .7] as const] : []), [-219.4, y + STOREY / 2, -179.6, y + STOREY * 1.5 - .5] as const]);
 /** iron lamps under every second landing of the narrow stair */

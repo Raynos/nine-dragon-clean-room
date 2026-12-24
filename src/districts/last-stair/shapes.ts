@@ -3,11 +3,13 @@ import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { streetShapes } from '../../look/street/look';
 import type { StreetPlan } from '../../look/street/plan';
 import { painted } from '../../look/things/make';
+import { settledBy } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
 import { yardLamp } from '../station-road/along';
 import { lampOver } from '../station-road/road';
 import { stair } from '../station-road/stair';
-import { BOARDS, ENDS, FENCE, FLIGHTS, LANDINGS, NARROW, POSTS, RAILS, UNDER, solids, type Rim } from './plan';
+import { BOARDS, ENDS, FENCE, FLIGHTS, GAP, LANDINGS, NARROW, POSTS, RAILS, UNDER, solids, type Rim } from './plan';
+import states from './states.json';
 import { BRIDGE, SHELF } from './where';
 
 export const PLAN: StreetPlan = { id: 'last-stair', seed: 2304, bare: true, way: [{ at: [-196, SHELF, -162], free: 4 }, { at: [-210, SHELF, -178], free: 3 }], fronts: [] };
@@ -26,9 +28,9 @@ export const shapes: Shapes = () => {
   climb.at([ax, BRIDGE.y, az], turn, () => { for (const e of [-.5, .5]) climb.tube([[e, -.14, -.1], [e, -.14, long + .1]], .07, OLD, 6, true); for (let i = 0; i < n; i++) { const c = luck(i); climb.box([-BRIDGE.wide / 2 - c * .05, -.05, i * long / n + .008], [BRIDGE.wide / 2 + luck(i + 50) * .05, .015, (i + 1) * long / n - .008], wood(.75 + c * .5)); } });
   RAILS.forEach((r, k) => { lashed(climb, r, k); }); FENCE.forEach((r, k) => { lashed(climb, r, k + 5); });
   // the board wall: boards of all lengths on two beams, a strip of tin along its foot
-  const count = Math.round((BOARDS.x1 - BOARDS.x0) / .24); for (let i = 0; i < count; i++) { const c = luck(i + 200), x = BOARDS.x0 + i * .24; climb.box([x + .004, SHELF + .02, BOARDS.z - .02], [x + .236, SHELF + BOARDS.high - c * .22, BOARDS.z + .02 + luck(i + 300) * .015], { ...wood(.6 + c * .5), turn: true }); }
-  for (const up of [.7, 2.7]) climb.box([BOARDS.x0, SHELF + up - .06, BOARDS.z + .03], [BOARDS.x1, SHELF + up + .06, BOARDS.z + .09], OLD);
+  const open = settledBy().includes(states.open), count = Math.round((BOARDS.x1 - BOARDS.x0) / .24); for (let i = 0; i < count; i++) { const c = luck(i + 200), x = BOARDS.x0 + i * .24; if (open && x > GAP.x0 - .01 && x + .24 < GAP.x1 + .01) continue; climb.box([x + .004, SHELF + .02, BOARDS.z - .02], [x + .236, SHELF + BOARDS.high - c * .22, BOARDS.z + .02 + luck(i + 300) * .015], { ...wood(.6 + c * .5), turn: true }); }
+  for (const up of [.7, 2.7]) for (const [a, c] of open ? [[BOARDS.x0, GAP.x0], [GAP.x1, BOARDS.x1]] as const : [[BOARDS.x0, BOARDS.x1]] as const) climb.box([a, SHELF + up - .06, BOARDS.z + .03], [c, SHELF + up + .06, BOARDS.z + .09], OLD);
   const { look, solids: more, lamps, prints } = streetShapes(PLAN, ({ walls: s }) => { for (const [x, y, z, t] of POSTS) s.at([x, y, z], t, () => yardLamp(s)); });
   look.shapes['the last stair'] = climb;
-  return { look, prints, solids: more, lamps: [...lamps, ...climb.lamps], ground: { solids: [...more.map((q) => ({ ...q, tone: 'wall' as const })), ...solids()] } };
+  return { look, prints, solids: more, lamps: [...lamps, ...climb.lamps], ground: { solids: [...more.map((q) => ({ ...q, tone: 'wall' as const })), ...solids(open)] } };
 };
