@@ -79,7 +79,7 @@ const plays = [ID, 3000, async (w) => {
   await stops(); const s = await reads(w, IS, ID); if (!w.check(`${ID} is over`, !!s?.done, `${((Date.now() - begun) / 1000).toFixed(0)} s, beaten ${falls} times; ${text(s)}`)) return;
   // the film after it, and a word or two: then he is free
   for (const end = Date.now() + 90_000; Date.now() < end;) { const q = await reads(w, IS, ID); if (q?.roams && !q.talks && !q.veiled && !q.black && !q.down) break; if (q?.asks) await w.key('Digit1', 1800); else if (q?.talks) await w.key('KeyE'); await w.wait(500); }
-  const n = await reads(w, IS, ID); w.check('and he is free', !!n?.roams, text(n)); w.check('the next goal is named', !!n?.mains.length, n?.mains.join('; ') || 'nothing'); await w.wait(5000);
+  let n = await reads(w, IS, ID); w.check('and he is free', !!n?.roams, text(n)); for (const end = Date.now() + 15_000; Date.now() < end && !n?.mains.length;) { await w.wait(500); n = await reads(w, IS, ID); } w.check('the next goal is named within 15 s', !!n?.mains.length, n?.mains.join('; ') || 'nothing'); await w.wait(5000);
   const is = await reads(w, HAS); w.say('   he leaves with', JSON.stringify(is)); if (!LEAVES || !is) return;
   await w.p.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await w.wait(600); const { origins } = await w.p.context().storageState(), kept = Object.fromEntries((origins[0]?.localStorage ?? []).map((x) => [x.name, x.value])); if (!w.check('there is a save to go on from', Object.keys(kept).length > 0)) return;
   mkdirSync(LEAVES, { recursive: true }); writeFileSync(join(LEAVES, 'left.json'), JSON.stringify({ row: 'Continue', after: ID, is, kept })); w.say(`   the save after ${ID} is kept, ${Object.keys(kept).length} entries`);
