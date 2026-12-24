@@ -267,11 +267,9 @@ export class Climber extends Mover {
   // ---------------------------------------------------------------- his place, tick by tick
   protected override integrate(): void {
     const st = this.st;
-    if (st === 'hang' || st === 'mantle' || st === 'climb') {
-      this.grounded = false;
-      this.place.phys.teleport(this.cap, this.pos.x, this.pos.y + this.middle, this.pos.z);
-      return;
-    }
+    // (the last tick of a pull over an edge as well: he is on foot again by now. Left behind, his body hung up to 0.7 m over his feet from then on, and they stood that deep in the floor)
+    if (this.wasPut || st === 'hang' || st === 'mantle' || st === 'climb') { this.wasPut = false; this.place.phys.teleport(this.cap, this.pos.x, this.pos.y + this.middle, this.pos.z); }
+    if (st === 'hang' || st === 'mantle' || st === 'climb') { this.grounded = false; return; }
     this.guardEdge();
     // an awning or a sign goes under a long fall; it holds him who only steps on to it
     if (this.vel.y < 0 && !this.grounded && st !== 'glide') this.goThrough();
@@ -542,7 +540,8 @@ export class Climber extends Mover {
   /** where he passes a lip that his hands go to: far enough out that his feet do not touch its rim */
   private passAt(lip: Lip): Vec { const at = this.hangAt(lip); return { x: at.x + lip.nx * N.ledgePass, y: at.y, z: at.z + lip.nz * N.ledgePass }; }
   private hangAt(lip: Lip): Vec { return { x: lip.x + lip.nx * OFF_WALL, y: lip.y - N.hangDrop, z: lip.z + lip.nz * OFF_WALL }; }
-  private put(x: number, y: number, z: number): void { this.pos.x = x; this.pos.y = y; this.pos.z = z; }
+  private put(x: number, y: number, z: number): void { this.pos.x = x; this.pos.y = y; this.pos.z = z; this.wasPut = true; }
+  /** his place was set this tick, and his body is still where it was */ private wasPut = false;
 
   private tickHang(c: Controls, wx: number, wz: number, wl: number): void {
     const lip = this.lip!, at = this.hangAt(lip), k = Math.min(1, this.stT / 0.1), e = this.ease;
