@@ -50,7 +50,7 @@ export interface Shop {
 /** Something he has on him for a while */
 export interface Buff { id: string; name: string; deed: DeedId; /** s that are left, of how many; null: until something ends it */ left: number | null; of: number | null; /** it harms him */ bad?: boolean }
 /** One thing in the quest tracker beside the main goal */
-export interface Task { id: string; kind: 'main' | 'side' | 'contract' | 'camp' | 'event'; name: string; lines: { text: string; have?: number; of?: number; done?: boolean; /** too strong for him still: it stands in red */ above?: boolean }[]; /** where it is: the tracker says how far */ at?: Vec | null; /** what it pays */ pays?: { xp?: number; coins?: number } }
+export interface Task { id: string; kind: 'main' | 'side' | 'contract' | 'camp' | 'event'; name: string; lines: { text: string; have?: number; of?: number; done?: boolean; /** too strong for him still: it stands in red */ above?: boolean; /** not what to do, but why: small under it */ why?: boolean }[]; /** where it is: the tracker says how far */ at?: Vec | null; /** what it pays */ pays?: { xp?: number; coins?: number } }
 /** One slot of the action bar beside what his hands can do: a thing to eat or to throw */
 export interface Item { id: string; name: string; picture: PictureId; count: number; /** 0 ready, 1 just used */ wait?: number; key?: string }
 

@@ -141,7 +141,7 @@ export class Run implements Tools {
   /** (the main quest needs nobody who gives it: it stands there from when it is his turn, with its first step and the way to it) */
   get log(): Logged | null {
     if (this.story.traces) return null; const { quest } = this, main = quest.kind === 'main'; if (this.step === null && !(main && this.open)) return this.kept; if (this.later) return null;
-    return { id: quest.id, name: quest.name, kind: main ? 'main' : 'side', state: 'running', area: this.o.ground.name, lines: this.step === null ? [{ text: this.act?.says?.() ?? quest.steps[0].text }] : this.lines, at: this.to, level: quest.level };
+    return { id: quest.id, name: quest.name, kind: main ? 'main' : 'side', state: 'running', area: this.o.ground.name, lines: this.step === null ? /* (before it has begun it may take two lines: what to do, and why) */ (this.act?.says?.() ?? quest.steps[0].text).split('\n').map((text, i) => (i ? { text, why: true } : { text })) : this.lines, at: this.to, level: quest.level };
   }
 
   end(): void { this.off(); this.alone(false); this.act?.end?.(); this.act = null; this.on = false; this.o.game.extras.delete(this.after); this.scene(null); this.story.end?.(this); this.cast.stop(); this.props.stop(); }

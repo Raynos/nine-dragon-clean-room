@@ -60,6 +60,7 @@ export const over: Beat = ({ game, fresh }): Move => {
   if (fresh) { two.set(true); game.put({ at: two.far.point(HANDLE.x, HANDLE.z - 1), facing: -Math.PI / 2 }); }
   two.on = (e) => { if (e === 'home') home = true; if (e === 'slammed') { game.sound('land-hard', hero.pos); game.cam.shake(0.8); } };
   return {
+    /** his own car, by the lamp the hook takes: a ring in the haze was all that said where that was */ get to() { return home ? null : two.hooks.get('own-lamp-0') ?? null; },
     tick(dt) { two.tick(); turn(dt); return fight.fighter.down || hero.dead ? 'lost' : home ? 'done' : 'on'; },
     stop() { two.on = null; },
   };

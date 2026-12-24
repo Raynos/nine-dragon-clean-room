@@ -9,6 +9,9 @@ import { fightOne } from '../../../duel/beat';
 import * as roof from '../../../foes/m1';
 import { CABLE_CAR, HATCH } from '../../../move/cars';
 import { gap, hatch, over } from '../../../move/m1';
+import { looksAt } from '../../../move/turns';
+import { press } from '../../../core/sheet';
+import { settings } from '../../../ui/settings';
 import { lesson, type Part } from '../../../play/first-hints';
 import { comesTo } from '../../../zone/city/now';
 import { LINES } from '../../../talk/book';
@@ -28,10 +31,12 @@ import { FLOOR, Line, STOPS, X } from '../../m1/line';
 const ID = 'm1', FIRST = 'bucket', /** those in the hall of the Night Market */ BELOW: readonly string[] = ['wreck', 'dark', 'fong'], /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm1 amid', /** m: so far from the car, or from the hall, he has walked away */ AWAY = 45;
 /** the last step of the lookout: there the car's end hangs */
 const LANDING: Vec = { x: X, y: FLOOR + 0.05, z: 74.7 };
+/** kept once he has read why he goes there, and s that takes */ const READ = 'm1 why', READS = 60;
 /** m: so near he comes before anybody is made for it */ const MAKES = 60;
 
+/** what throws a man, by its key as he has set it; on glass by the word on its button */ const THROWS = (device: Tools['o']['input']['device']): string => `Weaken them, then ${device === 'touch' ? 'Hook' : press('grapple', device, settings.keys).caps.at(-1) ?? 'the hook'} to throw`;
 /** plain directions for the beats whose step has no words, or whose words are done with */
-const WAYS: Readonly<Record<string, string>> = { three: 'Throw them off the roof', five: 'Throw them off the roof', over: 'Get back to your own car', ten: 'Throw them off the roof' };
+const WAYS: Readonly<Record<string, string | typeof THROWS>> = { three: THROWS, five: THROWS, over: 'Hook back to your own car', ten: THROWS };
 
 /** which of the first lessons can be of use to him in which beat: how to jump, to cut, to block, to hook */
 const PARTS: Readonly<Record<string, Part>> = { hatch: 'car', three: 'roof', five: 'plank', gap: 'gap', over: 'gap', fight: 'duel', wreck: 'wreck' };
@@ -50,6 +55,12 @@ const face: Beat = async (c) => {
 };
 const duel: Beat = async (c) => { await zhen(c.game); return fightOne(c); };
 
+/** Out of the hatch, and the three stand behind him: the lens comes round to them by itself, unless he turns it or walks. (Only two red arrows at the picture's edge told where they were) */
+const three: Beat = async (c) => {
+  const p = await roof.three(c), { hero, cam, fight } = c.game, tick = p.tick.bind(p), first = (): Vec | null => fight.foes.find((f) => f.awake && f.alive)?.pos ?? null; let left = 6;
+  const turns = looksAt(cam, first, hero.pos, () => Math.hypot(hero.vel.x, hero.vel.z) < 1.5); p.tick = (dt) => { if ((left -= dt) > 0) turns(dt); return tick(dt); }; return p;
+};
+
 /** the beats in their order. `where`: how his car hangs when he comes in there; `scene`: whose lines may be said */
 export function parts(t: Tools, it: Here): BeatPart[] {
   const { line, hall } = it, city = t.o.game, cue = (game: Game, fresh: boolean): Cue => ({ game, place: game, other: () => null, tries: 0, fresh });
@@ -63,7 +74,7 @@ export function parts(t: Tools, it: Here): BeatPart[] {
     if (o.scene !== undefined) t.scene(o.scene); line.on(false); line.stands('home'); city.hat?.(false); if (id === 'wreck') { await comesTo(hall.marks.lies!.at); hall.put('lies'); fights(city, true); } await peoples(it); return beat(cue(hall, fresh));
   } });
   return [
-    on(FIRST, inside(bucket), { where: 'home', goes: 'out', scene: null }), on('hatch', out, { step: 'roof', goes: 'out' }), on('three', roof.three, { scene: 'roof' }), on('five', roof.five, { step: 'three' }),
+    on(FIRST, inside(bucket), { where: 'home', goes: 'out', scene: null }), on('hatch', out, { step: 'roof', goes: 'out' }), on('three', three, { scene: 'roof' }), on('five', roof.five, { step: 'three' }),
     on('gap', gap, { step: 'car', scene: 'gap' }), on('over', over), on('ten', roof.ten, { goes: 'home' }), on('ho', roof.ho, { scene: 'ho', where: 'home' }), on('c2', filmed('c2'), { back: 'ho', scene: null, where: 'home' }),
     on('both-hands', talks, { step: 'ten', where: 'home' }), on('fight', duel, { step: 'zhen', scene: 'fight', where: 'home' }), on('c3', filmed('c3'), { scene: null, where: 'home' }),
     below('wreck', wreck, { scene: null }), below('dark', dark, { back: 'wreck' }), below('fong', fong, { step: 'stand', back: 'wreck' }),
@@ -93,7 +104,9 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID];
   /** (he left it, or the page, down in the hall: there it goes on, and not up at the lookout) */ const at = (): Vec => (BELOW.includes(beat() ?? '') ? it.hall.marks.lies!.at : LANDING);
   const offer = { id: 'one hand', get at() { return at(); }, reach: 3.2, get word() { return (beat() ?? FIRST) === FIRST ? 'Get in' : 'Go on: One Hand'; }, press: () => plays(t, it) };
-  return { says: () => (it.beats ? WAYS[it.beats.beat] ?? null : BELOW.includes(beat() ?? '') ? 'Go back to where you fell, in the Night Market' : 'Get into the cable car at Dragon Gate\'s lookout'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()), tick() { lesson.part = it.beats ? PARTS[it.beats.beat] ?? null : beat() || o.visit.quests.done(ID) ? null : 'square'; if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } } };
+  /** (told once: for the first minute he is about the square, before he has begun) */ let told = 0; const why = (): boolean => told < READS && !o.visit.quests.on(ID) && !(READ in o.visit.file.mine.get(beatPart).at) && o.near(LANDING, MAKES);
+  const words = (id: string): string | null => { const w = WAYS[id]; return typeof w === 'function' ? w(o.input.device) : w ?? null; };
+  return { says: () => (it.beats ? words(it.beats.beat) : BELOW.includes(beat() ?? '') ? 'Go back to where you fell, in the Night Market' : /* (and why: a new player was told to get into a car, and not whom he goes for) */ `Get into the cable car at Dragon Gate's lookout${why() ? '\nZhen will come. Make her use both hands' : ''}`), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()), tick(dt) { if (!it.beats && why() && (told += dt) >= READS) { o.visit.file.mine.get(beatPart).at[READ] = 'yes'; o.soon(); } lesson.part = it.beats ? PARTS[it.beats.beat] ?? null : beat() || o.visit.quests.done(ID) ? null : 'square'; if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } } };
 }
 
 export const story: Story = {

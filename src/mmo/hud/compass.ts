@@ -38,6 +38,6 @@ export class Compass {
   private drawTasks(p: Vec, aloft: boolean): void {
     const tasks = [...tracked(this.mmo).map(asTask), ...this.mmo.tasks].slice(0, 3);
     const { mmo } = this, /* (further off on foot than he sees it: that way counts, in tens) */ far = (at?: Vec | null): string => { const w = mmo.road(at); return !at || (aloft && w) ? '' : `${mmo.metres(at, p)} m${w && w.long > FAR ? ' on foot' : ''}`; }, by = (t: Task): string => { const r = aloft ? null : mmo.road(t.at); return r?.says ?? (r?.name ? `By way of ${r.name}` : ''); }, is = JSON.stringify(tasks.map((t) => [t, far(t.at), by(t)])); if (is === this.tasksAre) return; this.tasksAre = is;
-    this.tasks.replaceChildren(...tasks.map((t) => h('section', `${t.kind}${t.id === 'board' ? ' idle' : ''}`, h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', far(t.at))), ...(by(t) ? [h('p', 'mmo-by', by(t))] : []), ...t.lines.map((l) => h('p', l.done ? 'done' : l.above ? 'above' : '', h('span', '', l.text), ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))))));
+    this.tasks.replaceChildren(...tasks.map((t) => h('section', `${t.kind}${t.id === 'board' ? ' idle' : ''}`, h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', far(t.at))), ...(by(t) ? [h('p', 'mmo-by', by(t))] : []), ...t.lines.map((l) => h('p', l.done ? 'done' : l.above ? 'above' : l.why ? 'why' : '', h('span', '', l.text), ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))))));
   }
 }
