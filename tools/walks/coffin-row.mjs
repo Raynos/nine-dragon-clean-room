@@ -48,11 +48,11 @@ export default [
   ['finds', 60, async (w) => { await well(w); await w.find([-84.9, 158.6, -122.6], w.NORTH, 'chest at the north end'); await w.find([-101.2, LOW, -52.2], w.SOUTH, 'bag behind the cable crew'); }],
   ['again', 90, async (w) => { await w.put([-85.6, HIGH, -96], w.NORTH, 2200); await w.again('on the upper road'); }],
   // through the gap over the climb without a leap, and along the roof behind it to both its ends: its bars hold him (he walked off the end of it, 7 m down)
-  ['gap', 60, async (w) => {
-    await well(w); const y = () => w.p.evaluate(() => window.one.game.hero.pos.y);
-    for (const z of [-91.4, -90.9]) for (const side of ['KeyA', 'KeyD']) {
-      await w.put([-86.9, HIGH, z], w.EAST, 900); let low = 999; const held = async (keys, ms) => { for (const k of keys) await w.p.keyboard.down(k); for (const end = Date.now() + ms; Date.now() < end; await w.wait(40)) low = Math.min(low, await y()); for (const k of keys) await w.p.keyboard.up(k); };
-      await held(['KeyW'], 1600); const out = await w.is(); await held([side], 1800); await held(['KeyW', side], 1200); w.check(`through the gap at ${z}, then ${side.slice(3)}: he stays on the roof`, out.y < 158 && low > 157, `after W: ${out.x.toFixed(1)}, ${out.y.toFixed(1)}, ${out.z.toFixed(1)}; lowest ${low.toFixed(1)}; ${w.text(await w.is())}`);
+  ['gap', 90, async (w) => {
+    await well(w); await w.p.evaluate(() => { const h = window.one.game.hero, tick = () => { window.low = Math.min(window.low ?? 999, h.pos.y); requestAnimationFrame(tick); }; tick(); });
+    for (const [what, x, z] of [['straight on', -80, -91], ['to its south end', -83.7, -97], ['to its north end', -83.7, -86]]) {
+      await w.put([-86.5, HIGH, -90.8], w.EAST, 900); await w.p.evaluate(() => { window.low = 999; }); await w.e.walk(-83.9, -90.9, .5, 5, { flat: true, until: async () => (await w.is()).y < 157.9 }); const on = await w.is();
+      await w.e.walk(x, z, .5, 3, { flat: true }); const low = await w.p.evaluate(() => window.low); w.check(`through the gap, on to the roof, and ${what}: its bars hold him`, on.y < 157.9 && low > 157, `on the roof ${on.x?.toFixed(1)}, ${on.y?.toFixed(1)}, ${on.z?.toFixed(1)}; lowest ${low.toFixed(1)}; ${w.text(await w.is())}`);
     }
   }],
   ['leaps', 60, async (w) => {
