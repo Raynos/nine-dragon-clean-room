@@ -28,6 +28,7 @@ import { Voices } from '../../src/talk/voice';
 import { onSettings, settings } from '../../src/ui/settings';
 import { touchControls } from '../../src/ui/touch';
 import { GoalLine } from '../../src/zone/goal-line';
+import { fromOf, sets } from '../../src/zone/stories/from';
 import { Haul } from '../../src/zone/haul';
 import { Open, partsOf } from '../../src/zone/open';
 import { board } from '../../src/zone/haul-board';
@@ -102,7 +103,9 @@ async function boot(): Promise<void> {
   // (the title stands over the first picture while the place of the city he was in last loads behind it: Play sets him down there, whatever mission he was in)
   const city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), done = (id: string): boolean => visit.quests.done(id);
   // (a side story waits for no mission that isn't played in the city yet: it opens at that mission's level)
-  visit.quests.elsewhere = (id) => /^m\d+$/.test(id) && !INSIDE.includes(id);
+  const from = fromOf(q); visit.quests.elsewhere = (id) => /^m\d+$/.test(id) && !INSIDE.includes(id) && id !== from?.quest;
+  // (any beat from a save of its own, for whoever builds it: src/zone/stories/from.ts. It is written down and goes out of the address: opened again, the page goes on as a player's does)
+  if (from) { sets(visit, from); if (from.at) shelf?.setItem(STOOD, JSON.stringify({ place: ARRIVES, at: from.at, facing: 0 } satisfies Stood)); keeper.now(); const to = new URL(location.href); for (const k of ['from', 'stand']) to.searchParams.delete(k); history.replaceState(history.state, '', to); }
   // (what is done is not opened again behind the title: he stands in the city, where that mission left him)
   settle(done); let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); const was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: stood?.name }); let moves: ((to: Goes) => boolean) | null = null;
   const chosen = titled() ? choose(was) : null;
@@ -203,7 +206,7 @@ async function boot(): Promise<void> {
   let away = false; const covered = async (work: () => Promise<void> | void, to?: { place: string; spot?: string; name: string }): Promise<void> => {
     const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)); covers++; dark(true); if (to) { stands(to, false); wait.textContent = 'Loading'; document.body.classList.add('loading'); }
     try { await rest(400); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) { (game as OneGame | null)?.view?.anew(); await atMost(screen.shaders.all(() => screen.pictures), /* (as at a door) */ 40000); await looks(); } }
-    finally { covers--; if (!gone && !covers) { document.body.classList.remove('loading'); wait.textContent = ''; dark(false); lifts(); } }
+    finally { covers--; if (!gone && !covers) { document.body.classList.remove('loading'); wait.textContent = ''; /* (a beat that holds the black goes on holding it) */ dark(behind); lifts(); } }
   };
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
     const bed = (): void => one.at(f.sounds?.mission ?? mission.id, run.beats.at(-1)!.id, f.sounds?.place ?? f.place);
@@ -287,7 +290,7 @@ async function boot(): Promise<void> {
     // (a beat that follows in the same place opens for a picture or two: that is no film, and nobody's line is cut off by it)
     opening = run.phase === 'opens' ? opening + dt : 0; const film = live() ? now.filmed ?? !!p?.lens : run.phase === 'opens' && !veiled && !behind && run.beat.place === seen && opening < 0.3 ? filmed : run.phase !== 'over'; filmed = film;
     // (a beat may be played behind the black, with a line on it. And it stays black until the beat after it is ready)
-    const line = live() ? p?.black : run.phase === 'opens' && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; words.told(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); if (behind && p?.stays) pause.ends(); }
+    /* (a cover inside a black beat: the black stays, or he sees the place between the two) */ const line = live() ? p?.black : (run.phase === 'opens' || covers > 0) && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; words.told(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); if (behind && p?.stays) pause.ends(); }
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
     /* (nobody speaks before there is a picture) */ if (!veiled) words.tick(dt, { fight: now.fight.fighting, /* (in a story's small game people go on speaking, or it never ends: tests/zone/stories-side.test.ts) */ busy: film && !p?.speaks, /* (one voice at a time in a street) */ passer: mmo.spoken ? null : passer }); goal.draw(dt, film || words.talking);
     offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = live() && !words.talking ? (film || run.beat.id === 'hatch' ? null : belowOf(now)?.prompt as NonNullable<Playing['prompt']> | null | undefined) ?? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && live() && !round.hud.map.on ? p?.use?.() ?? null : null, mute = !pr && !!u?.mute, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(live() ? p : null, film || words.talking);
