@@ -131,7 +131,7 @@ export const hand: Beat = ({ game }) => {
   game.put('start'); const over = survivors(game, seat(game).city === game ? undefined : BY_THE_HEAP); const her = game.marks.zhen; let t: Playing | null = null, body: AtWork | null = null, wait = 0, up = false;
   const opens = (): void => { t ??= tells(game, { id: 'another-hand', who: [['zhen', 'zhen']], /* (she doesn't turn round to him: her face is seen from her other side, unless he stands there) */ ...(near(game.hero.pos, game.marks['zhen-eye'].at, 1) ? {} : { cuts: { know: { eye: 'zhen-eye', at: 'zhen', up: [1.42, 1.38], fov: 36 } } }) }, []); };
   return {
-    get to() { return t ? null : her.at; }, get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { up = true; wait += dt; if (t) return t.tick(dt); if (near(game.hero.pos, her.at, 2.6)) opens(); return 'on'; }, use: () => (!t && near(game.hero.pos, her.at, 12) && wait > 1 ? { at: her.at, word: 'Talk', press() { opens(); } } : null),
+    get to() { return t ? null : her.at; }, get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { up = true; wait += dt; if (t) return t.tick(dt); if (near(game.hero.pos, her.at, 2.6)) opens(); return 'on'; }, use: () => (!t && near(game.hero.pos, her.at, 4) && wait > 1 ? { at: her.at, word: 'Talk', press() { opens(); } } : null),
     draw(dt) { if (!game.zhen || !up) return; if (!body) { game.scene.add(game.zhen.group); body = new AtWork(game.zhen, { pos: her.at, facing: her.facing }); } body.draw(dt); }, lens: (dt) => t?.lens?.(dt) ?? null, body: (dt) => t?.body?.(dt) ?? null, stop() { t?.stop(); over(); },
   } as Going;
 };

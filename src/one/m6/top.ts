@@ -18,7 +18,7 @@ import { FLOORS, type Sign, signs } from './signs';
 import { CLEARED, ROOF_AT } from './where';
 
 const { down, front, side, back } = BLOCK, NAME = 'One More Cut';
-const FLAT: Paint = { scan: 'concrete-plain', grime: 0.7 }, DARK: Paint = { scan: 'concrete-dark', grime: 0.9 }, IRON: Paint = { scan: 'metal-flaking', grime: 0.8 }, BRICK: Paint = { scan: 'tile-brown', tint: [1.1, 0.72, 0.58], grime: 0.8 }, WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.6, 0.45], grime: 0.6 }, TIN: Paint = { scan: 'metal-sheet', tint: [0.9, 0.85, 0.75], grime: 0.9 }, CANE: Paint = { scan: 'wood-planks', tint: [0.98, 0.78, 0.42], grime: 0.45 };
+const FLAT: Paint = { scan: 'concrete-plain', grime: 0.7 }, DARK: Paint = { scan: 'concrete-dark', grime: 0.9 }, IRON: Paint = { scan: 'metal-flaking', grime: 0.8 }, BRICK: Paint = { scan: 'tile-brown', tint: [1.1, 0.72, 0.58], grime: 0.8 }, WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.6, 0.45], grime: 0.6 }, TIN: Paint = { scan: 'metal-sheet', tint: [0.9, 0.85, 0.75], grime: 0.9 }, TAR: Paint = { scan: 'concrete-stained', tint: [0.6, 0.58, 0.56], wet: 0.7, grime: 0.9 }, CANE: Paint = { scan: 'wood-planks', tint: [0.98, 0.78, 0.42], grime: 0.45 };
 /** its uprights, along the wall; the last one stands on a beam over the red door's steps, for they are walked on. And how far out both rows are */
 const POSTS = [[-5.25, down], [-1.55, down], [1.35, down], [5.05, -44]] as const, ROWS = [front + DECK.from + 0.05, front + DECK.to - 0.05] as const;
 const lo = (b: Solid): V3 => [b.x - b.hx, b.y - b.hy, b.z - b.hz], hi = (b: Solid): V3 => [b.x + b.hx, b.y + b.hy, b.z + b.hz];
@@ -47,6 +47,8 @@ export function irons(): Anchor[] {
 /** all that is drawn of it in the street's own surfaces */
 export function draws(s: Shape): void {
   for (const [b, p] of pieces()) if (p !== CANE) s.box(lo(b), hi(b), p);
+  // tar over the whole roof: under the city's own hut nothing is drawn, and he saw the city far below between his feet
+  s.box([-side, -0.4, back], [side, 0.008, front], TAR, { skip: 'y' });
   // bamboo: uprights in two rows, a rail every storey and a half, short ones across, and a long one aslant; bound where they meet
   const top = -0.35, x0 = POSTS[0][0] - 0.35, x1 = POSTS[3][0] + 0.35;
   for (const [i, [x, foot]] of POSTS.entries()) for (const [k, z] of ROWS.entries()) s.tube([[x, foot, z], [x + 0.05 * (dice(i, k) - 0.5), (foot + top) / 2, z + 0.03], [x, top, z]], 0.055, CANE, 7, true);

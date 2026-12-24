@@ -5,6 +5,8 @@ import * as THREE from 'three/webgpu';
 import type { Game } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
+import { SharedMeshes } from '../../draw/shared';
+import { whole } from '../../look/far/cells';
 import { hourAt, toSun } from '../../look/light/hours';
 import type { Lamp as Lit, Shape } from '../../look/parts/shape';
 import type { Air } from '../../zone/city/indoors';
@@ -28,35 +30,38 @@ const turned = (all: readonly Lit[], at: Vec): Lamp[] => all.map((l): Lamp => ({
 /** a shape that is drawn already, as a thing of the story's */
 const drawn = (t: Tools, made: Shape, at?: Vec): THREE.Group => t.props.add((s) => { Object.assign(s, made); }, at);
 type Moves = { shape: Shape; at(t: number, m: THREE.Matrix4): void };
-/** what goes by itself (floors, doors, a shutter): asked where it is once a picture */
-function movers(t: Tools, all: readonly Moves[], into?: THREE.Group): { groups: THREE.Group[]; draw(secs: number): void } {
-  const groups = all.map((v) => { const g = drawn(t, v.shape); g.matrixAutoUpdate = false; if (into) { into.add(g); g.visible = true; } return g; });
-  return { groups, draw(secs) { all.forEach((v, i) => { const g = groups[i]!; v.at(secs, g.matrix); g.matrixWorldNeedsUpdate = true; }); } };
+/** What goes by itself (floors, doors, a shutter), asked where it is once a picture. All in one set, as a district draws its own: a mesh each, the house alone brought the page over the 2500 things it may draw */
+function movers(by: THREE.Material, all: readonly Moves[]): { group: THREE.Group; draw(secs: number): void; stop(): void } {
+  const parts = all.map((v) => whole(v.shape.build())), sum = (of: (g: THREE.BufferGeometry) => number): number => parts.reduce((n, g) => n + of(g), 0), m = new THREE.Matrix4();
+  const set = new SharedMeshes(by, { name: 'what moves in there', shadow: true, pieces: parts.length, opens: () => ({ vertices: sum((g) => g.attributes.position!.count), indices: sum((g) => g.index!.count) }) }); parts.forEach((g, i) => { set.add(`${i}`, g, m); g.dispose(); });
+  return { group: set.group, draw(secs) { all.forEach((v, i) => { v.at(secs, m); set.move(`${i}`, m); }); }, stop() { set.dispose(); } };
 }
+/** the street's own surfaces, as that thing of the story's has them */
+const skinOf = (g: THREE.Group): THREE.Material => (g.children[0] as THREE.Mesh).material as THREE.Material;
 
 export interface Inner { readonly game: Game; readonly room: Inside; draw(dt: number): void; stop(): void }
 
 /** The house. It is told in the city's own metres, for its floors are bodies that fall: only its zero is another */
 export async function theHouse(t: Tools, g: Game): Promise<Inner> {
-  const p = await fallen(), door = new Doorway(FALL_AT), { shapes, movers: goes = [] } = p.look!, still = [drawn(t, shapes.ground!, FALL_AT), drawn(t, shapes.city!, FALL_AT)], own = new THREE.Group(), round = new THREE.Group(), moved = movers(t, goes);
-  round.position.set(FALL_AT.x, FALL_AT.y, FALL_AT.z); round.add(...p.round); own.add(...(p.things ?? []) as THREE.Object3D[], round); own.visible = false; g.scene.add(own);
+  const p = await fallen(), door = new Doorway(FALL_AT), { shapes, movers: goes = [] } = p.look!, still = [drawn(t, shapes.ground!, FALL_AT), drawn(t, shapes.city!, FALL_AT)], own = new THREE.Group(), round = new THREE.Group(), moved = movers(skinOf(still[0]!), goes);
+  round.position.set(FALL_AT.x, FALL_AT.y, FALL_AT.z); round.add(...p.round); own.add(...(p.things ?? []) as THREE.Object3D[], round, moved.group); own.visible = false; g.scene.add(own);
   const game: Game = as(g, { id: 'fall', marks: {} }); sits(game, game, door); houseLamps(game, false);
   const hung = turned(p.lamps ?? [], FALL_AT), air = airOf(18.1, 0.5, 119), solids = (): BoxCol[] => p.ground.solids.map((b) => ({ ...b, x: b.x + FALL_AT.x, y: b.y + FALL_AT.y, z: b.z + FALL_AT.z })); let secs = 0;
   const room = new Inside(t, {
-    sunless: true, shows: [own, ...still, ...moved.groups], solids, air: () => air, holds: (q) => { const h = door.from(q); return Math.abs(h.x) < 40 && h.y > -6 && h.y < 62 && h.z > -16 && h.z < 41; }, lamp: () => ({ at: g.hero.pos, power: 0, reach: 1 }),
+    sunless: true, shows: [own, ...still], solids, air: () => air, holds: (q) => { const h = door.from(q); return Math.abs(h.x) < 40 && h.y > -6 && h.y < 62 && h.z > -16 && h.z < 41; }, lamp: () => ({ at: g.hero.pos, power: 0, reach: 1 }),
     burns: () => nearest(g.camera.position, g.hero.pos, lampsOf(game).filter((l) => l.intensity > 0.01).map((l): Lamp => ({ at: [l.position.x, l.position.y, l.position.z], colour: [l.color.r, l.color.g, l.color.b], power: l.intensity })), hung),
   });
-  return { game, room, draw(dt) { if (!room.on) return; secs += dt; moved.draw(secs); }, stop() { room.stop(); own.removeFromParent(); } };
+  return { game, room, draw(dt) { if (!room.on) return; secs += dt; moved.draw(secs); }, stop() { room.stop(); own.removeFromParent(); moved.stop(); } };
 }
 
 /** The aisle, up to the steel and the terrace's stone outside it, in its own metres */
 export async function theAisle(t: Tools, g: Game): Promise<Inner & { at: AtDoor }> {
-  const p = await theatre({} as never), door = AISLE_AT, marks = p.marks, at = new AtDoor(g, door, marks, { id: 'theatre' }), { shapes, movers: goes = [] } = p.look!, still = drawn(t, shapes.theatre!, door.at), moved = movers(t, goes, at.group); at.group.add(...(p.things ?? []) as THREE.Object3D[]); at.group.visible = false;
+  const p = await theatre({} as never), door = AISLE_AT, marks = p.marks, at = new AtDoor(g, door, marks, { id: 'theatre' }), { shapes, movers: goes = [] } = p.look!, still = drawn(t, shapes.theatre!, door.at), moved = movers(skinOf(still), goes); at.group.add(...(p.things ?? []) as THREE.Object3D[], moved.group); at.group.visible = false;
   /* (his feet too, which the page keeps between two ticks: whoever is in his arms goes by them) */ const game: Game = as(at.game, { get feet() { const { feet } = g as Game & { feet?: Vec }; return feet && door.from(feet); } } as object); sits(game, g, door);
   const hung = turned(p.lamps ?? [], door.at), air = airOf(18.2, 0.32); let secs = 0;
   const room = new Inside(t, {
     sunless: true, shows: [at.group, still], air: () => air, solids: () => p.ground.solids.map((b) => ({ ...b, ...door.to(b.x, b.y, b.z) })), holds: (q) => { const h = door.from(q); return Math.abs(h.x) < 6 && h.y > -4 && h.y < 16 && h.z > -45 && h.z < 7; }, lamp: () => ({ at: g.hero.pos, power: 0, reach: 1 }),
     burns: () => nearest(g.camera.position, g.hero.pos, [], hung),
   });
-  return { game, room, at, draw(dt) { at.follow(); if (!room.on) return; secs += dt; moved.draw(secs); }, stop() { room.stop(); at.stop(); } };
+  return { game, room, at, draw(dt) { at.follow(); if (!room.on) return; secs += dt; moved.draw(secs); }, stop() { room.stop(); at.stop(); moved.stop(); } };
 }
