@@ -3,7 +3,8 @@
 import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
-import { LEAF, YARD } from './gate';
+import { RUNS, rests } from '../../districts/foundry/runs';
+import { YARD } from './gate';
 
 const DT = 1 / 60;
 /** s from one pump to the next, and to the first; its pace (m/s); where it comes in and where it is gone; how fast the third roller goes (m/s); s the leaf takes; s she still looks the wrong way once he is out from behind something */
@@ -49,24 +50,21 @@ function pump(): { group: THREE.Group; logs: THREE.Object3D[]; /** how much of i
   for (const x of [-0.85, 0.85]) { add(new THREE.BoxGeometry(0.34, 0.34, 6.6), wood, x, 0.62, 0); for (const z of [-1.5, 0.3, 2]) add(new THREE.BoxGeometry(0.3, 0.6, 0.4), dark, x * 0.85, 0.98, z); add(new THREE.TorusGeometry(0.12, 0.03, 8, 14), rust, x, 0.62, -3.42); }
   for (let i = 0; i < 7; i++) logs.push(add(new THREE.CylinderGeometry(0.21, 0.21, 2.5, 14).rotateZ(Math.PI / 2), rust, 0, 0.23, -3 + i)); const mats = new Set<THREE.Material>(); g.traverse((o) => { if (o instanceof THREE.Mesh) mats.add(o.material as THREE.Material); }); return { group: g, logs, thin(k: number): void { for (const m of mats) m.opacity = k; } };
 }
-/** an iron drum as long as a man lies, with its seams and a hole in each end */
-function drum(): THREE.Group {
-  const g = new THREE.Group(), { r, hx } = YARD.drum, iron = std(0x54514c, 0.55, 0.7), dark = std(0x2a2826, 0.7, 0.6), add = (geo: THREE.BufferGeometry, m: THREE.Material, x = 0): void => { const o = new THREE.Mesh(geo.rotateZ(Math.PI / 2), m); o.position.x = x; o.castShadow = o.receiveShadow = true; g.add(o); };
-  add(new THREE.CylinderGeometry(r, r, hx * 2, 36), iron); for (const x of [-hx + 0.08, -0.5, 0.5, hx - 0.08]) add(new THREE.CylinderGeometry(r + 0.03, r + 0.03, 0.1, 36), dark, x); for (const x of [-hx, hx]) add(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 16), dark, x); for (let i = 0; i < 8; i++) { const o = new THREE.Mesh(new THREE.BoxGeometry(hx * 1.9, 0.02, 0.09), dark); o.position.set(0, Math.cos(i * 0.785) * r, Math.sin(i * 0.785) * r); o.rotation.x = i * 0.785; g.add(o); } return g;
-}
 /** the yard as it is seen, for every beat that is played in it */
 export class Works implements Extra {
-  readonly yard = new Yard(); /** where she is, if it is her he hides from */ her: Vec | null = null; private readonly pump = pump(); private readonly roll = drum(); private readonly leaf: THREE.Object3D | undefined; private clank = 0; private seen = 1;
-  constructor(private readonly game: Game) { this.leaf = game.scene.getObjectByName(LEAF); game.scene.add(this.pump.group, this.roll); }
+  yard = new Yard(); /** where she is, if it is her he hides from */ her: (() => Vec) | null = null; private readonly pump = pump(); private clank = 0; private seen = 1; private on = false;
+  constructor(private readonly game: Game) { this.pump.group.visible = false; game.scene.add(this.pump.group); }
+  /** the yard is worked, and the leaf hangs over it; or nobody plays there, and all of it is as the street knows it */
+  works(on: boolean): void { if (on === this.on) return; this.on = on; this.yard = new Yard(); this.her = null; this.pump.group.visible = false; if (on) RUNS.up = this.yard.gap; else rests(); }
   tick(): void {
-    const { yard, game } = this, h = game.hero.pos; yard.tick(h, this.her ?? undefined); const by = h.y < YARD.pump.high ? yard.out(h) : null;
+    if (!this.on) return; const { yard, game } = this, h = game.hero.pos; yard.tick(h, this.her?.()); const by = h.y < YARD.pump.high ? yard.out(h) : null;
     // (it doesn't stop for him: it takes him along, or aside; and he keeps his pace, or he would stick to it)
     if (by) game.hero.carry({ x: h.x + by.x, y: h.y, z: h.z + by.z }, 0);
     if (yard.pump !== null && (this.clank -= DT) < 0) { this.clank = 0.5; game.sound('step_metal', { x: 0, y: 0.3, z: yard.pump }); }
   }
   draw(dt = DT): void {
-    const { yard, pump: p, roll, leaf } = this; const c = this.game.camera.position; /* (never drawn from within: his lens may go where he can't) */ p.group.visible = yard.pump !== null && !(Math.abs(c.x) < YARD.pump.hx + 0.35 && Math.abs(c.z - yard.pump) < YARD.pump.hz + 0.4 && c.y < YARD.pump.high + 0.3); if (yard.pump !== null) { /* (between his lens and him it goes thin: he is always to be seen) */ const { hx, hz } = YARD.pump, z = yard.pump; this.seen += ((hides({ x0: -hx - 0.2, x1: hx + 0.2, z0: z - hz - 0.2, z1: z + hz + 0.2 }, c, this.game.hero.pos) && c.y < 4.5 ? 0.16 : 1) - this.seen) * Math.min(1, dt * 9); p.thin(this.seen); p.group.position.z = yard.pump; for (const l of p.logs) l.rotation.x = yard.pump / 0.21; }
-    roll.visible = yard.drum !== null; if (yard.drum !== null) { roll.position.set(YARD.drum.x, YARD.drum.r + 0.03, yard.drum); roll.rotation.x = yard.drum / YARD.drum.r; } if (leaf) leaf.position.y = yard.gap;
+    if (!this.on) return; const { yard, pump: p } = this; const c = this.game.camera.position; /* (never drawn from within: his lens may go where he can't) */ p.group.visible = yard.pump !== null && !(Math.abs(c.x) < YARD.pump.hx + 0.35 && Math.abs(c.z - yard.pump) < YARD.pump.hz + 0.4 && c.y < YARD.pump.high + 0.3); if (yard.pump !== null) { /* (between his lens and him it goes thin: he is always to be seen) */ const { hx, hz } = YARD.pump, z = yard.pump; this.seen += ((hides({ x0: -hx - 0.2, x1: hx + 0.2, z0: z - hz - 0.2, z1: z + hz + 0.2 }, c, this.game.hero.pos) && c.y < 4.5 ? 0.16 : 1) - this.seen) * Math.min(1, dt * 9); /* (it comes out of the street's steam, and is gone in the dark behind the gate) */ p.thin(Math.min(this.seen, Math.max(0, Math.min(1, (WORKS.from - z) / 3, (z + 7) / 3)))); p.group.position.z = yard.pump; for (const l of p.logs) l.rotation.x = yard.pump / 0.21; }
+    RUNS.drum = yard.drum; RUNS.up = yard.gap;
   }
-  stop(): void { this.game.scene.remove(this.pump.group, this.roll); }
+  stop(): void { this.works(false); this.game.scene.remove(this.pump.group); }
 }

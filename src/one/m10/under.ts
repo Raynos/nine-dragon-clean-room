@@ -10,6 +10,7 @@ import type { HeroBody } from '../../yard/bodies';
 import { shot } from '../m2/talks';
 import { Standing } from '../standing';
 import { burns, HAND, YARD } from './gate';
+import { cityOf } from './where';
 import { LO } from './lo-view';
 import { cheekOf, locks, Stands, works } from './sister';
 import type { HeroState } from '../../hero/state';
@@ -29,7 +30,7 @@ const MAN = { ...LO, seed: 1043, params: { ...LO.params, sex: 0 as const, age: 3
 
 export const lip: Beat = ({ game }) => {
   const { pit } = YARD, w = works(game), edge = V(pit.x1 + 0.35, 0, 9.4), start = V(0.6, 0, 5.2); w.yard.runs = false; w.yard.pump = null; game.put('lip'); game.hero.facing = Math.atan2(edge.x - game.hero.pos.x, edge.z - game.hero.pos.z);
-  const her = new Stands(game, start, 0), man = new Standing(game.scene, MAN, { x: -1.6, y: 0, z: 10.6, facing: -Math.PI / 2 }), sword = lying(her); game.scene.add(sword); const { him, scene } = game;
+  const her = new Stands(game, start, 0), man = new Standing(game.scene, MAN, { x: -1.6, y: 0, z: 10.6, facing: -Math.PI / 2 }), sword = lying(her); game.scene.add(sword); const { him } = game, /** (whatever his half sword leaves lies in the city's metres) */ scene = cityOf(game);
   const update = Object.hasOwn(him, 'update') ? him.update : null, had = new Set(scene.children), less = new Less(game.fight); let presses = 0, low = 0; Object.defineProperty(less, 'sunk', { get: () => low * 2 }); new LessBody({ body: him, edge: () => null } as unknown as HeroBody, less, scene); const more = scene.children.filter((o) => !had.has(o));
   const seen: Extra = { draw(dt) { man.draw(dt); }, stop() { /* with the beat */ } }; game.extras.add(seen); let t = 0, stage = 0, said = 0, line: (() => void) | null = null; her.looks = () => man.pos;
   const at = (n: number, when: number): boolean => stage === n && t > when && !!++stage;
@@ -46,7 +47,7 @@ export const lip: Beat = ({ game }) => {
       if (at(3, LIP.back)) game.sound('hit_metal', sword.position); if (stage === 4) { const k = ease((t - LIP.back) / 0.9); sword.position.set(start.x - 0.4 + (her.pos.x + 0.4 - start.x) * k, 0.03, start.z + 0.5 + (her.pos.z - 0.35 - start.z - 0.5) * k); sword.rotation.set(Math.PI / 2, 0, 1.2 + 2.4 * k); if (k >= 1 && her.bare && t > LIP.back + 1.5) { her.bare = false; sword.visible = false; } }
       if (said === 0 && t > LIP.back + 1.8) { said = 1; line = game.says('m10/locked.waiting'); } if (said === 1 && t > LIP.back + 4.6) { said = 2; line = game.says('m10/locked.know'); } return t > LIP.over ? 'done' : 'on';
     },
-    stop() { line?.(); her.stop(); man.stop(); less.end(); scene.remove(sword); for (const o of more) scene.remove(o); game.extras.delete(seen); if (update) him.update = update; else delete (him as { update?: unknown }).update; if (him.sword) him.sword.visible = true; w.yard.runs = true; },
+    stop() { line?.(); her.stop(); man.stop(); less.end(); sword.removeFromParent(); for (const o of more) scene.remove(o); game.extras.delete(seen); if (update) him.update = update; else delete (him as { update?: unknown }).update; if (him.sword) him.sword.visible = true; w.yard.runs = true; },
   };
 };
 
@@ -60,7 +61,7 @@ export class Walked {
 
 export const under: Beat = ({ game, fresh, tries }) => {
   const w = works(game), { yard } = w, walk = new Walked(), her = new Stands(game, V(0, 0, BACK.from.z + LOCK.apart), Math.PI), light = game.scene.getObjectByName(HAND)!, LINES = ['crew', 'clock', 'goods', 'windows'], WHEN = [1.2, 3.6, 6.4, 8.8]; if (fresh || tries) game.put('under'); cheekOf(game, true); Object.assign(yard, { runs: false, pump: null, drum: null, shut: 0, falls: true });
-  let said = 0, line: (() => void) | null = null, slid = -1, rung = 0; her.looks = () => (said === 1 || said === 2 ? V(0, 1, -6) : game.hero.pos); burns(light, true); light.rotation.x = 0; light.position.set(1.3, 0.06, 2.6); game.put({ at: V(0, 0, BACK.from.z), facing: 0 });
+  let said = 0, line: (() => void) | null = null, slid = -1, rung = 0; her.looks = () => (said === 1 || said === 2 ? V(0, 1, -6) : game.hero.pos); burns(game, true); light.rotation.x = 0; light.position.set(1.3, 0.06, 2.6); game.put({ at: V(0, 0, BACK.from.z), facing: 0 });
   let back = 0; const slides = (): void => { slid = 0; her.locked = null; game.sound('slap', game.hero.pos); }, ready = (): boolean => slid < 0 && walk.asks(yard.gap);
   return {
     get hands() { return slid > 1.2 ? 'walk' as const : 'none' as const; }, get prompt() { return ready() ? { text: 'Slide', press: 'dodge' as const } : null; }, skip() { if (slid < 0) { yard.shut = Math.max(yard.shut, 0.75); slides(); } else slid = 99; },
@@ -77,6 +78,6 @@ export const under: Beat = ({ game, fresh, tries }) => {
       // (he can see her boots; one of them comes up beside the lamp)
       if (slid > 1.4) { yard.falls = yard.gap > 0.16 || slid > 5.2; const k = ease((slid - 2.6) / 2.2); if (from < 2.6 && slid >= 2.6) game.sound('table_tap', light.position); light.position.z = 1.3 - 3.2 * k; light.rotation.x = -k * 38; } return slid > 9 && yard.gap < 0.03 ? 'done' : 'on';
     },
-    stop() { line?.(); her.stop(); burns(light, false); yard.falls = false; yard.shut = 0; },
+    stop() { line?.(); her.stop(); burns(game, false); yard.falls = false; yard.shut = 0; },
   };
 };

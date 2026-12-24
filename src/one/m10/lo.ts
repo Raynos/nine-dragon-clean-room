@@ -15,6 +15,7 @@ import type { FightControls } from '../../combat/fighter';
 import type { Vec } from '../../core/hook';
 import type { Attack } from '../../foes/data';
 import type { Blow, Foe } from '../../foes/foe';
+import type { Nav } from '../../foes/nav';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { Hazards, heroOf, Plate, type Cue } from '../../kit/hazards';
 import { Less } from '../../kit/less';
@@ -64,6 +65,7 @@ export interface LoSetup {
   tries?: number; level?: number;
   /** where she stands at first; the rack with the thirty, the trough, the wall with the good one; where the plates lie, and half of one */ at: Vec; rack: Vec; trough: Vec; wall: Vec; plates: readonly Vec[]; half: number;
   on?: (e: LoEvent) => void;
+  /** the floor she walks on, where the fight's own ways know none */ nav?: Nav;
 }
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), pick = <T>(a: readonly T[], i: number): T => a[Math.min(i, a.length - 1)];
 
@@ -174,7 +176,7 @@ export class LoFight {
   constructor(readonly fight: Fight, readonly o: LoSetup) {
     const n = o.tries ?? 0; this.ease = pick(LO.eases, n); this.waits = pick(LO.waits, n);
     const kind = { id: 'lo', name: 'Master Lo', family: 'works', zh: '', levels: [1, 20], outline: 'Grey silk with the sleeves tied back, wooden clogs, a blade out of the fire.', asks: 'Bright iron is soft.', speed: LO.comes, keep: 2.4, poise: 999, radius: 0.36, height: 1.64, elite: true, strong: true, attacks: [], hp: 13, mind: (f: Foe, b: Grip) => (this.mind = new LoMind(f, b, this)) } as unknown as OwnKind;
-    this.foe = fight.spawn('cleaver_boy', o.level ?? 10, o.at, { own: kind, committed: true });
+    this.foe = fight.spawn('cleaver_boy', o.level ?? 10, o.at, { own: kind, committed: true, ...(o.nav ? { nav: o.nav } : {}) });
     this.before = fight.moves; this.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) }); fight.moves = new Edge(this, this.moves); this.less = new Less(fight);
     fight.on((e) => { if (e.type === 'parry' && this.stage === 2 && this.state === 'on' && (e as { tell: Tell }).tell.foe === this.foe) this.kept++; });
     this.plates = o.plates.map((at) => new Plate({ at, hx: o.half, hz: o.half })); this.floor = new Hazards([...this.plates]); this.floor.onCue((cue) => this.tell({ type: 'plate', cue }));

@@ -16,6 +16,7 @@ import { ZHEN } from '../../duel/body';
 import { Worn } from '../../faces/worn';
 import { flat, once, shot } from '../m2/talks';
 import { YARD } from './gate';
+import { GATE_YARD as HERE, cityOf } from './where';
 import { cutOn, Shown } from './shown';
 import { talkOf, type Talks } from './staged';
 import { Works } from './works';
@@ -69,28 +70,29 @@ export const pump: Beat = ({ game }) => {
 type Part = 'wall' | 'comes' | 'last';
 /** One part of the fight. The page's lens for two keeps her beside him in every picture (`duel`) */
 const duel = (part: Part, o: { mark: string; done?(one: OneOnOne): Playing | null }): Beat => ({ game, fresh, tries }) => {
-  const w = works(game), { fight, scene } = game; cheekOf(game, false); if (fresh || tries || part === 'wall') game.put(o.mark); w.yard.runs = part !== 'last'; if (part === 'last') w.yard.pump = null; if (part !== 'wall') w.yard.drum = null; else w.yard.drum = YARD.drum.z, w.yard.rolls = false;
-  const was = fight.moves, moves = (fight.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) })), floor = new THREE.Group(); scene.add(floor); let over = 0, held = 0, said = 0, talks: (() => void) | null = null, end: Playing | null = null;
-  const LINES = ['m10/locked.elbow', 'm10/locked.dropped'], starts = part === 'wall' ? YARD.at : V(0, 0, 3.4), rim = (p: Vec): number => Math.min(YARD.hx - 0.4 - Math.abs(p.x), p.z - 0.6, 21 - p.z);
-  const hears = (e: DuelEvent | { type: 'opens' }): void => { if (e.type === 'lifts') game.sound('duel_point', one.foe.chest); else if (e.type === 'pulls') game.sound('rustle', one.foe.chest); else if (e.type === 'cut') { game.sound('jian_hit', one.foe.chest); if (part === 'wall') w.yard.rolls = true; if (part === 'comes' && e.left === 1) held = 0.01; } };
-  const one: OneOnOne = new OneOnOne(fight, part, { start: () => ({ at: { ...starts }, facing: 0 }), floor, y: 0, spare: rim, middle: () => ({ x: 0, z: 7 }), edge: (him, her) => Math.atan2(him.x - her.x, him.z - her.z) }, hears, game.him, bodies.get(game)), her: OneHand = one.her;
-  her.veiled = () => w.yard.veiled; w.her = one.foe.pos; if (part === 'wall') { her.gives = her.walks = () => { /* she doesn't leave the line */ }; } game.wears(one.foe, { group: new THREE.Group(), draw: () => { /* `one` draws her */ } }); scene.add(one.group); if (one.body.body) one.body.body.group.visible = true;
+  const w = works(game), { fight, scene } = game, /** the fight is the city's, and so are its metres */ city = cityOf(game); cheekOf(game, false); if (fresh || tries || part === 'wall') game.put(o.mark); w.yard.runs = part !== 'last'; if (part === 'last') w.yard.pump = null; if (part !== 'wall') w.yard.drum = null; else w.yard.drum = YARD.drum.z, w.yard.rolls = false;
+  const was = fight.moves, arts = (fight.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) })), floor = new THREE.Group(); city.add(floor); let over = 0, held = 0, said = 0, talks: (() => void) | null = null, end: Playing | null = null;
+  const LINES = ['m10/locked.elbow', 'm10/locked.dropped'], starts = part === 'wall' ? YARD.at : V(0, 0, 3.4), rim = (at: Vec): number => { const p = HERE.from(at); return Math.min(YARD.hx - 0.7 - Math.abs(p.x), p.z - 0.6, 21 - p.z); }, chest = (): Vec => HERE.from(one.foe.chest);
+  /** she is moved by so much, told in the yard's metres */ const moves = (x: number, z: number): void => { const d = HERE.dir(x, z); one.foe.carry((p) => ({ x: p.x + d.x, y: p.y, z: p.z + d.z }), 0); };
+  const hears = (e: DuelEvent | { type: 'opens' }): void => { if (e.type === 'lifts') game.sound('duel_point', chest()); else if (e.type === 'pulls') game.sound('rustle', chest()); else if (e.type === 'cut') { game.sound('jian_hit', chest()); if (part === 'wall') w.yard.rolls = true; if (part === 'comes' && e.left === 1) held = 0.01; } };
+  const one: OneOnOne = new OneOnOne(fight, part, { start: () => ({ at: HERE.to(starts.x, 0.03, starts.z), facing: HERE.out }), floor, y: HERE.at.y, spare: rim, middle: () => HERE.to(0, 0, 7), edge: (him, her) => Math.atan2(him.x - her.x, him.z - her.z) }, hears, game.him, bodies.get(game)), her: OneHand = one.her;
+  her.veiled = () => w.yard.veiled; w.her = () => HERE.from(one.foe.pos); if (part === 'wall') { her.gives = her.walks = () => { /* she doesn't leave the line */ }; } game.wears(one.foe, { group: new THREE.Group(), draw: () => { /* `one` draws her */ } }); city.add(one.group); if (one.body.body) one.body.body.group.visible = true;
   /** a wall makes room for iron, and for nothing else */
-  const aside = (): void => { const { foe } = one, to = w.yard.comes ? YARD.aside : YARD.at, d = flat(foe.pos, to); if (d < 0.06 || (foe.act && !foe.act.tell.struck)) return; const by = Math.min(d, 2.6 * DT); foe.carry((p) => ({ x: p.x + ((to.x - p.x) / d) * by, y: p.y, z: p.z + ((to.z - p.z) / d) * by }), 0); };
+  const aside = (): void => { const { foe } = one, to = w.yard.comes ? YARD.aside : YARD.at, p = HERE.from(foe.pos), d = flat(p, to); if (d < 0.06 || (foe.act && !foe.act.tell.struck)) return; const by = Math.min(d, 2.6 * DT); moves(((to.x - p.x) / d) * by, ((to.z - p.z) / d) * by); };
   const playing: Playing & { readonly todo: Todo | null } = {
     duel: true, get hands() { return end ? 'none' as const : 'all' as const; }, lens: (dt) => end?.lens?.(dt) ?? null, skip() { end?.skip?.(); }, get todo() { return null; },
-    get prompt() { return part === 'last' && !end && moves.arts.find((a) => a.id === 'break')?.chance?.() ? { text: 'Go through', press: 'heavy' as const } : null; },
+    get prompt() { return part === 'last' && !end && arts.arts.find((a) => a.id === 'break')?.chance?.() ? { text: 'Go through', press: 'heavy' as const } : null; },
     draw(dt, between) { one.draw(dt, between); end?.draw?.(dt, between); },
     tick(dt) {
-      if (end) return end.tick(dt); one.tick(); if (part === 'wall') aside(); else { const p = one.foe.pos, by = w.yard.out(p, 0.5); if (by || p.z < 0.7) one.foe.carry((q) => ({ x: q.x + (by?.x ?? 0), y: q.y, z: Math.max(0.7, q.z + (by?.z ?? 0)) }), 0); }
+      if (end) return end.tick(dt); one.tick(); if (part === 'wall') aside(); else { const p = HERE.from(one.foe.pos), by = w.yard.out(p, 0.5); if (by || p.z < 0.7) moves(by?.x ?? 0, Math.max(0.7, p.z + (by?.z ?? 0)) - p.z); }
       // (they lock, and she teaches him out of habit)
       if (held > 0 && said < LINES.length) { held += dt; if (held > 0.5 + said * 3.4) talks = game.says(LINES[said++]); }
       if (fight.fighter.down || !fight.fighter.alive) return 'lost'; if (!one.over) return 'on'; over += dt; if (over < 0.7) return 'on'; end = o.done?.(one) ?? null; if (part === 'last') cheekOf(game, true); return end ? 'on' : 'done';
     },
-    stop() { talks?.(); end?.stop(); one.end(); if (one.foe && !one.foe.gone) fight.remove(one.foe); scene.remove(floor); fight.moves = was; w.her = null; const b = bodies.get(game); if (b) { scene.add(b.group); b.group.visible = false; } },
+    stop() { talks?.(); end?.stop(); one.end(); if (one.foe && !one.foe.gone) fight.remove(one.foe); city.remove(floor); fight.moves = was; w.her = null; const b = bodies.get(game); if (b) { scene.add(b.group); b.group.visible = false; } },
   };
-  return Object.assign(playing, { one, works: w });
+  return Object.assign(playing, { fight: { one, works: w } });
 };
 export const wall = duel('wall', { mark: 'fight' }), comes = duel('comes', { mark: 'fight' });
 /** She touches the blood on her cheek, and nods to him, as she would to a pupil */
-export const cheek = duel('last', { mark: 'fight', done: (one) => { let t = 0; const p = one.foe.pos, f = one.foe.facing; return { hands: 'none', skip() { t = 9; }, stop() { /* nothing */ }, tick: (dt) => ((t += dt) > 3 ? 'done' : 'on'), lens: (): Lens => shot(V(p.x + Math.sin(f + 0.5) * 1.5, 1.6, p.z + Math.cos(f + 0.5) * 1.5), V(p.x, 1.5, p.z), 34) }; } });
+export const cheek = duel('last', { mark: 'fight', done: (one) => { let t = 0; const p = HERE.from(one.foe.pos), f = one.foe.facing - HERE.out; return { hands: 'none', skip() { t = 9; }, stop() { /* nothing */ }, tick: (dt) => ((t += dt) > 3 ? 'done' : 'on'), lens: (): Lens => shot(V(p.x + Math.sin(f + 0.5) * 1.5, 1.6, p.z + Math.cos(f + 0.5) * 1.5), V(p.x, 1.5, p.z), 34) }; } });

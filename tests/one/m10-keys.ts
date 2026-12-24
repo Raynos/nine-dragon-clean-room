@@ -1,8 +1,7 @@
-// Plays mission 10 or 11 in the running page: the players of its tests think, and their hands are real key events. For the walks tools/walks/gate.mjs
-// and count.mjs, which bring this module into the page (tools/walk.mjs, `brings`). No test is in here.
+// Plays mission 11 in the running page: the players of its tests think, and their hands are real key events. For the walk
+// tools/walks/count.mjs, which brings this module into the page (tools/walk.mjs, `brings`). No test is in here.
 import type { Hand } from '../../src/combat/bot';
 import type { Action } from '../../src/core/input';
-import { thinks10 } from './m10-player';
 import { eight, type Now, plain } from './m10-walks';
 import { thinks11 } from './m11-player';
 
@@ -12,8 +11,8 @@ export interface Told { beat: string; phase: string; over: boolean; at: string; 
 interface Page { game: Now['g'] & { line: string | null }; playing: Now['p'] | null; veiled: boolean; words: { talking: boolean }; run: { phase: string; over: boolean; beat: { id: string } | null } }
 
 /** From now on he plays, picture by picture. Gives back how to ask him, and how to make him stop */
-export function plays(mission: 10 | 11): { told(): Told; stop(): void } {
-  const thinks = ({ 10: thinks10, 11: thinks11 }[mission]) as Partial<Record<string, (n: Now) => () => void>>, one = (): Page => (window as unknown as { one: Page }).one, want = new Set<string>(), down = new Set<string>(), taps: string[] = [], tries: Record<string, number> = {}, took: Record<string, number> = {};
+export function plays(_mission: 11): { told(): Told; stop(): void } {
+  const thinks = thinks11 as Partial<Record<string, (n: Now) => () => void>>, one = (): Page => (window as unknown as { one: Page }).one, want = new Set<string>(), down = new Set<string>(), taps: string[] = [], tries: Record<string, number> = {}, took: Record<string, number> = {};
   let now: Now | null = null, was: unknown = null, own: Hand | null = null, talk = 0, turn = false, keys = 0, broke: string | null = null, going = true; const code = (a: Action): string => CODE[a] ?? '';
   const hand = { now: 0, move: { x: 0, y: 0 }, press: (a: Action) => { want.add(code(a)); }, release: (a: Action) => { want.delete(code(a)); }, tap: (a: Action) => { taps.push(code(a)); }, isHeld: (a: Action) => want.has(code(a)), heldFor: () => 0, consume: () => false };
   const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); keys++; };

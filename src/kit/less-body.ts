@@ -38,7 +38,7 @@ function mirror(hero: Hero): void {
 
 export class LessBody {
   private readonly loose: Mesh; private readonly tip: Mesh; private readonly ring: Mesh;
-  private spin = 0; private lift = 0; private broke = 9;
+  private spin = 0; private lift = 0; private broke = 9; /** where he stood as it broke: the floor its point falls to */ private ground = 0;
   constructor(inner: HeroBody, private readonly less: Less, scene: Scene) {
     const { body } = inner, update = body.update.bind(body), edge = inner.edge.bind(inner), sword = body.sword!, whole = sword.geometry, half = whole.clone(), rest = whole.clone();
     // broken a little under the middle, on a slant
@@ -53,7 +53,7 @@ export class LessBody {
     for (const m of [this.loose, this.tip, this.ring]) { m.visible = false; m.castShadow = m !== this.ring; scene.add(m); }
     less.onEvent((e) => {
       const play = Sounds.now, p = less.fight.hero.pos, pos = { ...p };
-      if (e.type === 'snapped') { this.broke = 0; this.tip.position.set(p.x, p.y + 1.3, p.z); play?.play('parry', { volume: 1, pitch: 1.5, pos }); play?.play('table_tap', { volume: 0.9, pitch: 2.2, pos }); }
+      if (e.type === 'snapped') { this.broke = 0; this.ground = less.fight.hero.pos.y; this.tip.position.set(p.x, p.y + 1.3, p.z); play?.play('parry', { volume: 1, pitch: 1.5, pos }); play?.play('table_tap', { volume: 0.9, pitch: 2.2, pos }); }
       if (e.type === 'thrown') play?.play('grapple_zip', { volume: 0.5, pitch: 1.4, pos });
       if (e.type === 'dropped') play?.play('parry', { volume: 0.7, pitch: 0.7, pos });
       if (e.type === 'has' || e.type === 'caught') play?.play('grapple_hit', { volume: 0.7, pitch: 1.3, pos });
@@ -128,7 +128,7 @@ export class LessBody {
     if (less.blade === 'half') {
       const t = this.broke, y = Math.max(0.02, 1.3 + 2.6 * t - 7 * t * t), p = tip.position; tip.visible = true;
       if (t < 0.8) { p.x += dt * 1.4; p.z += dt * 0.6; tip.rotation.set(t * 15, 0, t * 5); } else tip.rotation.set(Math.PI / 2, 0, 1.1);
-      p.y = less.fight.hero.grounded && y <= 0.02 ? 0.02 : y;
+      p.y = this.ground + y;
     }
   }
 }

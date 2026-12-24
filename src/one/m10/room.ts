@@ -1,9 +1,9 @@
 // Master Lo's workshop in the tenth mission: a dark brick room behind a door without a sign, over the furnace flue. The rack of thirty rough blades in the
-// fire's mouth, the trough, one plain sword on the wall, her bench; and a floor of iron plates. A place of its own till The Foundry (D11) has it.
+// fire's mouth, the trough, one plain sword on the wall, her bench; and a floor of iron plates. It stands high in the open air over the Foundry's gate (where.ts), and one goes in at the small door in the hall.
 //
 // Metres, y up. He comes from +z and looks to -z, at the fire.
 import * as THREE from 'three/webgpu';
-import type { BuildPlace, Mark } from '../../../pages/one/types';
+import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { openWorkshop, WORKSHOP, type WorkshopName } from '../../look/catalogue/workshop';
 import { Green } from '../../look/green/green';
@@ -13,8 +13,9 @@ import { dice } from '../../look/stand/street';
 import { uniform, vec3 } from '../../look/tsl';
 import { Set4 } from '../../look/hall/build';
 import { P, type Paint } from '../../look/hall/paints';
+import { LO_ROOM } from './where';
 
-const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing = Math.PI): Mark => ({ at: V(x, 0, z), facing });
+const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: number, z: number, facing = Math.PI): Mark => ({ at: V(x, 0.03, z), facing });
 /** half the room's width, its two ends, and how high; and all that her fight has to know (lo.ts, LoSetup) */
 export const ROOM = {
   hx: 6.4, z0: -7, z1: 6.6, high: 4.7, half: 0.97, at: V(0, 0, -2), rack: V(0, 0, -5.75), trough: V(-3.7, 0, -5.5), wall: V(3.7, 0, -6.2), bench: V(-4.7, 0, 1.55), damper: V(1.75, 0, -5.9),
@@ -24,6 +25,14 @@ export const ROOM = {
 export const GOOD = 'the good sword', BLADES = 'the thirty rough blades', WATER = 'the water in her trough';
 /** the steam of the second part: how much light there is to see it by, 0 none of it, and its clock */
 export const STEAM = { mesh: null as THREE.Object3D | null, light: { value: 0 }, time: { value: 0 } };
+
+/** the blade in her hand, while it is bright: the fourth lamp of the room (city) */
+export const GLOW = { power: 0, at: [0, 0, 0] as [number, number, number] };
+/** the same places in the city, where her fight is */
+const city = (p: Vec): Vec => LO_ROOM.to(p.x, p.y, p.z);
+/** the floor of it, for who walks there: the city's own ways end on the roofs far below */
+export const WALKS = { min: city({ x: -ROOM.hx, y: -0.4, z: ROOM.z0 }), max: city({ x: ROOM.hx, y: 1.8, z: ROOM.z1 }) };
+export const THERE = { half: ROOM.half, at: city(ROOM.at), rack: city(ROOM.rack), trough: city(ROOM.trough), wall: city(ROOM.wall), damper: city(ROOM.damper), plates: ROOM.plates.map(city) };
 
 /** a straight blade of her length with its tang, the point up; `rough`: as it comes out of the forge, thick and without an edge */
 export function bladeGeo(rough = true, rows = 12): THREE.BufferGeometry {
@@ -35,14 +44,15 @@ const TOOLS: readonly (readonly [WorkshopName, readonly [number, number, number]
   ['workbench', [-5.95, 0, 1.2], 90], ['vise', [-5.9, 0.94, 0.2], 80], ['chisel-rack', [-5.95, 0.94, 1.9], 90], ['pegboard', [-6.37, 1.5, 0.75], 90], ['wrench-rack', [-6.05, 0.94, 1.1], 95], ['apron', [-6.36, 1.05, 3.3], 90], ['boots', [-6, 0, 3.4], 70],
   ['repair-stool', [-4.9, 0, 2.7], 30], ['parts-cabinet', [6.2, 1.5, 1.2], -90], ['wall-ladder', [6.37, 0, -2.6], -90], ['apron', [6.36, 1.05, 3.6], -90], ['wire-spool', [-5.7, 0.94, 1.45], 0], ['bench-fan', [-5.95, 0.94, 2.35], 100],
 ];
-async function tools(s: Set4): Promise<THREE.Object3D[]> {
-  for (const [n, [x, y, z], turn] of TOOLS) { const [w, h, d] = WORKSHOP[n].size, across = Math.abs(Math.sin((turn * Math.PI) / 180)) > 0.7, hx = (across ? d : w) / 2, hz = (across ? w : d) / 2; if (y < 0.2 && n !== 'boots') s.box(x - hx, x + hx, y, y + h, z - hz, z + hz, P.iron, { unseen: true }); }
+/** her tools, from the catalogue */
+export async function tools(): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return [];
   try { const props = await openWorkshop(), g = new Green(); for (const [n, at, turn] of TOOLS) g.at(at, turn, () => { props.put(g, n, { dirt: 0.7 }); }); const m = props.mesh(g); m.frustumCulled = false; return [m]; } catch (e) { console.warn("Lo's tools do not come:", e); return []; }
 }
 
-export const room: BuildPlace = async () => {
-  const s = new Set4(), { shape } = s, r = dice(1010), { hx, z0, z1, high } = ROOM, FIRE = [1, 0.42, 0.12] as const, LAMP = [1, 0.7, 0.42] as const;
+/** all of it that stands still, drawn into `s`; and what is a thing of its own */
+export function built(s: Set4): { things: THREE.Object3D[]; draw(dt: number): void } {
+  const { shape } = s, r = dice(1010), { hx, z0, z1, high } = ROOM, FIRE = [1, 0.42, 0.12] as const, LAMP = [1, 0.7, 0.42] as const;
   const BRICK: Paint = { scan: 'paving-blocks', tint: [0.4, 0.25, 0.19], wet: 0, grime: 1 }, IRON: Paint = { ...P.iron, tint: [0.2, 0.2, 0.21] }, SOOT: Paint = { ...P.dark, tint: [0.14, 0.13, 0.13], grime: 1 }, EMBER: Paint = { scan: 'plain', tint: [1, 0.3, 0.05], glow: 0.85 };
   // brick with iron along its foot, a floor of plates with the seams between them, and beams under a black roof
   s.floor(-hx - 0.5, hx + 0.5, 0, z0 - 0.5, z1 + 0.5, { scan: 'metal-sheet', tint: [0.2, 0.2, 0.21], wet: 0.1, grime: 0.8 }, 0.6); for (const side of [-1, 1]) s.box(Math.min(side * hx, side * (hx + 0.4)), Math.max(side * hx, side * (hx + 0.4)), 0, high, z0 - 0.4, z1 + 0.4, BRICK);
@@ -59,6 +69,8 @@ export const room: BuildPlace = async () => {
   shape.lamp({ at: [-1.2, 1.15, back + 0.5], colour: FIRE, power: 120, reach: 13, kind: 'lamp' }); shape.lamp({ at: [1.2, 1.15, back + 0.5], colour: FIRE, power: 120, reach: 13, kind: 'lamp' });
   // the rack before it: two rails, and the blades stand in them with their points in the coals
   for (const [y, z] of [[0.86, back + 0.42], [1.32, back + 0.3]]) shape.tube([[-2.1, y, z], [2.1, y, z]], 0.022, IRON, 8); for (const x of [-2.1, 2.1]) shape.tube([[x, 0, back + 0.46], [x, 1.4, back + 0.28]], 0.03, IRON, 8); s.box(-2.2, 2.2, 0, 1.2, back + 0.32, back + 0.5, IRON, { unseen: true, clear: true });
+  // (and the hood over it with all the air under it, or the lens stands in the chimney while they fight beside the fire)
+  s.box(-2.65, 2.65, 1.2, high, back - 0.4, back + 0.86, IRON, { unseen: true, clear: true });
   const n = 30, blades = new THREE.InstancedMesh(bladeGeo(), new THREE.MeshStandardNodeMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.75 }), n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), hot = new THREE.Color();
   for (let i = 0; i < n; i++) { const x = -1.95 + (i / (n - 1)) * 3.9 + (r() - 0.5) * 0.05; blades.setMatrixAt(i, m.compose(new THREE.Vector3(x, 1.5, back + 0.24), q.setFromEuler(e.set(Math.PI + 0.42 + (r() - 0.5) * 0.12, r() * 0.6, (r() - 0.5) * 0.1)), new THREE.Vector3(1, 1, 1))); blades.setColorAt(i, hot.setRGB(0.5 + 0.5 * r(), 0.16 + 0.08 * r(), 0.07)); } blades.name = BLADES; blades.castShadow = true; blades.frustumCulled = false;
   // the damper's pedal beside it
@@ -79,8 +91,7 @@ export const room: BuildPlace = async () => {
   // steam: a wisp over the trough always; and all of the room full of it, dark until she dips the black one
   const wisps: Steam[] = [[t.x - 0.5, 0.6, t.z - 0.7], [t.x + 0.5, 0.6, t.z - 0.7]].map(([x, y, z]) => ({ at: [x, y, z], high: 2.2, wide: 0.35, thick: 0.3 })), much: Steam[] = []; for (let i = 0; i < 20; i++) { const a = i * 2.39996, u = Math.sqrt((i + 0.5) / 20); much.push({ at: [Math.cos(a) * u * 6, 0, Math.sin(a) * u * 6 - 0.3], high: 3, wide: 2.1, thick: 0.5 }); }
   const noise = bakeNoise(), light = uniform(0), few = steamMesh(wisps, shape.lamps, noise), full = steamMesh(much, shape.lamps, noise, () => vec3(0.055, 0.05, 0.046)); { const mat = full.mesh.material as unknown as { opacityNode: { mul(x: unknown): unknown } }; mat.opacityNode = mat.opacityNode.mul(light) as never; } STEAM.light = light; STEAM.time = full.time; STEAM.mesh = full.mesh; full.mesh.name = 'the steam of her trough';
-  return {
-    look: { shapes: { all: shape }, wet: s.wet }, ground: { solids: s.solids }, solids: s.light, lamps: shape.lamps, things: [blades, water, good, few.mesh, full.mesh, ...(await tools(s))], lights: { clock: 11.6, bearing: 172, open: 0.5, faces: 1 }, draw: (dt) => { few.time.value += dt; full.time.value += dt; },
-    marks: { start: mark(0.6, 2.9), bench: { at: V(-3.35, 0, 1.75), facing: -Math.PI / 2 }, fight: mark(0, 3.6), lo: { at: ROOM.at, facing: 0 }, after: mark(0.4, -0.2) }, box: { min: V(-hx, -0.5, z0), max: V(hx, 2, z1) },
-  };
-};
+  for (const [name, [x, y, z], turn] of TOOLS) { const [wide, tall, thick] = WORKSHOP[name].size, across = Math.abs(Math.sin((turn * Math.PI) / 180)) > 0.7, ax = (across ? thick : wide) / 2, az = (across ? wide : thick) / 2; if (y < 0.2 && name !== 'boots') s.box(x - ax, x + ax, y, y + tall, z - az, z + az, P.iron, { unseen: true }); }
+  return { things: [blades, water, good, few.mesh, full.mesh], draw(dt) { few.time.value += dt; full.time.value += dt; } };
+}
+export const MARKS: Readonly<Record<string, Mark>> = { start: mark(0.6, 2.9), door: mark(0, 5.7), bench: { at: V(-3.35, 0.03, 1.75), facing: -Math.PI / 2 }, fight: mark(0, 3.6), lo: { at: ROOM.at, facing: 0 }, after: mark(0.4, -0.2) };

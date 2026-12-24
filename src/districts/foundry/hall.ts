@@ -22,14 +22,21 @@ const FEET = [-9, 9] as const;
 /** strips of roof along the hall, and in each how many of its six sheets are gone: through them the noon sun falls on the floor before the gate */
 const GONE: readonly (readonly number[])[] = [[], [2, 3], [2, 3, 4], [3], [], [1]];
 
+/** the leaf itself, its foot at 0 and the gate's line at z 0: it hangs in the frame by itself, for once in the story it goes up (runs.ts) */
+export function leaf(s: Shape): void {
+  s.box([LEAF.x0, .02, -.32], [LEAF.x1, LEAF.high, .32], RUST);
+  const n = 7, w = (LEAF.x1 - LEAF.x0) / n; for (let i = 0; i <= n; i++) s.box([LEAF.x0 + i * w - .09, .02, .32], [LEAF.x0 + i * w + .09, LEAF.high, .47], IRON, { bevel: .015, skip: 'z' }); for (const y of [.1, 1.7, 3.3, 4.8]) { s.box([LEAF.x0, y, .32], [LEAF.x1, y + .16, .44], IRON, { skip: 'z' }); for (let i = 0; i < n * 3; i++) s.tube([[LEAF.x0 + (i + .5) * w / 3, y + .08, .43], [LEAF.x0 + (i + .5) * w / 3, y + .08, .47]], .035, STEEL, 6, true); }
+}
+/** the third roller about its own middle */
+export function roller(s: Shape): void { s.tube([[-DRUM.half, 0, 0], [DRUM.half, 0, 0]], DRUM.r, STEEL, 32, true); for (const x of [-1.42, -.5, .5, 1.42]) s.tube([[x - .05, 0, 0], [x + .05, 0, 0]], DRUM.r + .02, RUST, 32, true); }
+
 export function hall(s: Shape, wet: Shape): void {
   const { x0, x1, west, east, long, high, axis } = HALL, zero = [GATE.x, FLOOR, GATE.z] as const;
   wet.at(zero, GATE.turn, () => { wet.quad([-11, -.01, long + .35], [19, -.01, long + .35], [19, -.01, 0], [-11, -.01, 0], { scan: 'concrete-dark', tint: [.5, .45, .42], grime: 1, wet: .45 }); });
   s.at(zero, GATE.turn, () => {
     // the gate: a wall of cast concrete, the leaf in a steel frame, its housing, two chains
     const cast = { ...WALL, scan: 'concrete-cast' }; for (const [a, b] of [[-19.4, LEAF.x0 - .5], [LEAF.x1 + .5, 20]] as const) s.box([a, 0, -.6], [b, high, .5], cast, { skip: 'y' }); s.box([LEAF.x0 - .5, LEAF.over, -.6], [LEAF.x1 + .5, high, .5], cast, { skip: 'xX' });
-    for (const x of [LEAF.x0 - .5, LEAF.x1]) s.box([x, 0, -.5], [x + .5, LEAF.over, .75], IRON, { bevel: .04, skip: 'y' }); s.box([LEAF.x0, .02, -.32], [LEAF.x1, LEAF.high, .32], RUST);
-    const n = 7, w = (LEAF.x1 - LEAF.x0) / n; for (let i = 0; i <= n; i++) s.box([LEAF.x0 + i * w - .09, .02, .32], [LEAF.x0 + i * w + .09, LEAF.high, .47], IRON, { bevel: .015, skip: 'z' }); for (const y of [.1, 1.7, 3.3, 4.8]) { s.box([LEAF.x0, y, .32], [LEAF.x1, y + .16, .44], IRON, { skip: 'z' }); for (let i = 0; i < n * 3; i++) s.tube([[LEAF.x0 + (i + .5) * w / 3, y + .08, .43], [LEAF.x0 + (i + .5) * w / 3, y + .08, .47]], .035, STEEL, 6, true); }
+    for (const x of [LEAF.x0 - .5, LEAF.x1]) s.box([x, 0, -.5], [x + .5, LEAF.over, .75], IRON, { bevel: .04, skip: 'y' });
     s.box([LEAF.x0, LEAF.high + .1, -.4], [LEAF.x1, LEAF.over, .55], SOOT, { skip: 'yY' }); for (let i = 1; i < 6; i++) s.box([LEAF.x0 + i * 2.33 - .1, LEAF.high + .1, .55], [LEAF.x0 + i * 2.33 + .1, LEAF.over, .7], IRON, { skip: 'z' }); s.box([LEAF.x0 - .5, LEAF.high, -.45], [LEAF.x1 + .5, LEAF.high + .5, .8], IRON, { bevel: .03 });
     // the winch room over it: a row of sooty windows with light behind them, dimmer to the sides
     for (let i = 0; i < 8; i++) { const a = LEAF.x0 + .5 + i * 1.65, k = [.05, .1, .035, .2, .13, .24, .07, .04][i]!; s.box([a, 11.5, .5], [a + 1.35, 13.7, .53], { scan: 'plain', tint: [1, .4, .12], glow: k }, { skip: 'z' }); for (const y of [12.2, 12.95]) s.box([a, y, .53], [a + 1.35, y + .05, .57], IRON, { skip: 'z' }); s.box([a + .65, 11.5, .53], [a + .7, 13.7, .57], IRON, { skip: 'z' }); }
@@ -52,7 +59,7 @@ export function hall(s: Shape, wet: Shape): void {
     // the pit in its rim, with a casting that is still red; the drum on its two blocks
     const { x0: a, x1: b, z0: c, z1: d, rim } = PIT; for (const [p, q, u, v] of [[a, b, c, c + .28], [a, b, d - .28, d], [a, a + .28, c + .28, d - .28], [b - .28, b, c + .28, d - .28]] as const) s.box([p, 0, u], [q, rim, v], BRICK, { bevel: .03, skip: 'y' }); s.box([a + .28, 0, c + .28], [b - .28, .2, d - .28], SAND, { skip: 'yxXzZ' });
     for (let i = 0; i < 4; i++) s.box([a + .75, .2, c + .8 + i * .95], [b - .75, .3, c + 1.15 + i * .95], { scan: 'plain', tint: [1, .13, .02], glow: .42 }, { bevel: .03, skip: 'y' }); s.lamp({ at: [(a + b) / 2, 1.3, (c + d) / 2], colour: [1, .28, .07], power: 85, reach: 14, kind: 'lamp' });
-    s.tube([[DRUM.x - DRUM.half, DRUM.r, DRUM.z], [DRUM.x + DRUM.half, DRUM.r, DRUM.z]], DRUM.r, STEEL, 32, true); for (const x of [-1.42, -.5, .5, 1.42]) s.tube([[DRUM.x + x - .05, DRUM.r, DRUM.z], [DRUM.x + x + .05, DRUM.r, DRUM.z]], DRUM.r + .02, RUST, 32, true); for (const k of [-1, 1]) s.box([DRUM.x - 1.2, 0, DRUM.z + k * .72 - .13], [DRUM.x + 1.2, .26, DRUM.z + k * .72 + .13], WOOD, { bevel: .02, skip: 'y' });
+    for (const k of [-1, 1]) s.box([DRUM.x - 1.2, 0, DRUM.z + k * .72 - .13], [DRUM.x + 1.2, .26, DRUM.z + k * .72 + .13], WOOD, { bevel: .02, skip: 'y' });
     // Lo's house: soot black, no sign, one small door that is newer than all round it, and a thin light over the lintel
     s.at([HOUSE.x, 0, 0], -90, () => { const h = HOUSE, m = h.door; s.box([h.z0, 0, -.3], [h.z1, h.high, 0], SOOT, { skip: 'y' }); s.box([m - .62, 0, 0], [m + .62, 2.32, .06], WOOD, { bevel: .02, skip: 'yz' }); s.box([m - .48, .05, .06], [m + .48, 2.16, .1], { ...WOOD, tint: [.95, .7, .5], grime: .3 }, { bevel: .01, skip: 'z' }); s.tube([[m + .36, 1.02, .12], [m + .36, 1.2, .12]], .02, STEEL, 6, true); s.box([m - .9, 0, 0], [m + .9, .1, .7], cast, { bevel: .02, skip: 'yz' }); s.box([h.z0 - .1, h.high, -.4], [h.z1 + .1, h.high + .12, .5], TIN, { bevel: .02 }); s.box([m - .4, 2.42, .02], [m + .4, 2.47, .08], { scan: 'plain', tint: [1, .7, .4], glow: .6 }); s.lamp({ at: [m, 2.3, .6], colour: [1, .68, .38], power: 14, reach: 6, kind: 'lamp' }); });
   });
@@ -63,7 +70,7 @@ const span = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: nu
 export const hallSolids = (): Part[] => [
   span(-19.4, 0, -.6, 26.5, HALL.high, .5), span(-11, 0, .5, HALL.x0 + .05, 7.5, 3.62), span(HALL.x1 - .05, 0, .5, 17.6, 7.5, 3.62), ...FEET.map((x) => span(x - .6, 0, -1.7, x + .6, .8, 1.7)),
   ...COLUMNS.west.map((z) => span(HALL.west - .35, 0, z - .4, HALL.west + .45, HALL.high, z + .4)), ...COLUMNS.east.map((z) => span(HALL.east - .8, 0, z - .4, HALL.east, HALL.high, z + .4)),
-  span(10.35, 0, 14, 11.45, 1.3, 15.2), span(10.2, 0, 16.5, 11.2, 1.2, 18.7), span(-3.5, 0, 20.8, -2.3, .95, 22.4), span(PIT.x0, 0, PIT.z0, PIT.x1, PIT.rim, PIT.z1), span(DRUM.x - DRUM.half, 0, DRUM.z - DRUM.r * .8, DRUM.x + DRUM.half, DRUM.r * 2, DRUM.z + DRUM.r * .8), span(HOUSE.x, 0, HOUSE.z0, HOUSE.x + .3, HOUSE.high, HOUSE.z1),
+  span(10.35, 0, 14, 11.45, 1.3, 15.2), span(10.2, 0, 16.5, 11.2, 1.2, 18.7), span(-3.5, 0, 20.8, -2.3, .95, 22.4), span(PIT.x0, 0, PIT.z0, PIT.x1, PIT.rim, PIT.z1), span(HOUSE.x, 0, HOUSE.z0, HOUSE.x + .3, HOUSE.high, HOUSE.z1),
 ];
 /** and for the light alone: the walls over the workshops, and the sheets of the roof that are left */
 export const hallShade = (): Part[] => {

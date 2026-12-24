@@ -5,6 +5,7 @@ import type { Extra, Game } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { LampArm } from '../../drains/flame';
 import type { Hero } from '../../hero/hero';
+import { GATE_YARD, cityOf } from './where';
 
 /** the page (m), and how far over his hand its middle is */
 const PAGE = { wide: 0.19, high: 0.27, over: 0.15 } as const;
@@ -20,13 +21,13 @@ export class Shown implements Extra {
   constructor(private readonly game: Game, private readonly to: Vec) {
     this.arm = new LampArm(game.him); if (typeof document === 'undefined') return; const c = document.createElement('canvas'); c.width = 380; c.height = 540; log(c.getContext('2d')!); const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
     const sheet = new THREE.PlaneGeometry(PAGE.wide, PAGE.high, 8, 10), p = sheet.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, 0.35 * p.getX(i) ** 2 - 0.22 * (p.getY(i) / PAGE.high) ** 2 * PAGE.high); sheet.computeVertexNormals();
-    this.mesh = new THREE.Mesh(sheet, new THREE.MeshStandardMaterial({ map, roughness: 0.9, side: THREE.DoubleSide })); this.mesh.castShadow = true; this.mesh.visible = false; game.scene.add(this.mesh);
+    this.mesh = new THREE.Mesh(sheet, new THREE.MeshStandardMaterial({ map, roughness: 0.9, side: THREE.DoubleSide })); this.mesh.castShadow = true; this.mesh.visible = false; cityOf(game).add(this.mesh);
   }
   tick(): void { /* it only shows */ }
   /** after his body is posed */
   draw(dt: number): void {
     this.up = Math.max(0, Math.min(1, this.up + (this.out ? dt : -dt) * 4)); this.arm.hold(dt, this.out, this.ring, true); const { mesh, ring, to } = this; if (!mesh) return;
-    mesh.visible = this.up > 0.2; mesh.position.set(ring.x, ring.y + 0.05 + PAGE.over, ring.z); mesh.rotation.set(0, Math.atan2(to.x - ring.x, to.z - ring.z), 0);
+    mesh.visible = this.up > 0.2; mesh.position.set(ring.x, ring.y + 0.05 + PAGE.over, ring.z); const at = GATE_YARD.to(to.x, to.y, to.z); mesh.rotation.set(0, Math.atan2(at.x - ring.x, at.z - ring.z), 0);
   }
   stop(): void { if (!this.mesh) return; const { geometry, material } = this.mesh; this.mesh.removeFromParent(); geometry.dispose(); (material as THREE.MeshStandardMaterial).map?.dispose(); (material as THREE.Material).dispose(); }
 }

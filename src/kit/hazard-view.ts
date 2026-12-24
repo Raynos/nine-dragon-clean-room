@@ -50,12 +50,12 @@ export class HazardView {
   private readonly bright = new Many(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicNodeMaterial(), 320);
   private readonly puffs: Many;
   private readonly live: Puff[] = [];
-  private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly p = new THREE.Vector3(); private readonly s = new THREE.Vector3(); private readonly d = new THREE.Vector3(); private readonly c = new THREE.Color();
+  private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly p = new THREE.Vector3(); private readonly s = new THREE.Vector3(); private readonly d = new THREE.Vector3(); private readonly hot = new THREE.Color(); private readonly c = new THREE.Color();
   private t = 0; private hum = 0; private tick_ = 0; private blink = 0; private blinkT = 0; private whine = 0; private spill = 0;
   private readonly face = new THREE.Quaternion();
-  constructor(private readonly all: Hazards, scene: THREE.Scene, private readonly fight: Fight, private readonly o: { damper?: Vec; turned?: () => number } = {}) {
+  constructor(private readonly all: Hazards, scene: THREE.Scene, private readonly fight: Fight, private readonly o: { damper?: Vec; turned?: () => number; /** a plate that is cold is the room's own iron, and only its heat is drawn, so bright (a dark room's lens is wide open: black came out as grey paint there) */ heat?: number } = {}) {
     const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false }), r = uv().sub(0.5).length();
-    mat.opacityNode = smoothstep(0.5, 0.0, r).mul(0.085);
+    mat.opacityNode = smoothstep(0, 0.5, r).oneMinus().mul(0.085);
     this.puffs = new Many(new THREE.PlaneGeometry(1, 1), mat, 420);
     this.puffs.mesh.renderOrder = 5;
     scene.add(this.solid.mesh, this.bright.mesh, this.puffs.mesh);
@@ -94,8 +94,8 @@ export class HazardView {
         if (h.state === 'on' && spill) for (let i = 0; i < 9; i++) { const v = ((h.len - 0.7) / 0.5) * (0.7 + 0.5 * Math.random()), a = 0.2; this.puff({ x: at.x + dir.x * 0.1, y: at.y, z: at.z + dir.z * 0.1 }, { x: (dir.x + j() * a) * v, y: (dir.y + j() * a) * v + 0.2, z: (dir.z + j() * a) * v }, 0.35 + 0.35 * Math.random(), h.r * (0.6 + 0.8 * Math.random()), 0.75 + 0.25 * Math.random()); }
         else if (h.state === 'warn' && spill && Math.random() < 0.4) this.puff(at, { x: dir.x * 1.2 + j(), y: 0.6, z: dir.z * 1.2 + j() }, 0.7, 0.35, 0.8);
       } else if (h instanceof Plate) {
-        const k = h.heat; c.copy(BLACK).lerp(RED, clamp(k * 2, 0, 1)); if (k > 0.5) c.lerp(ORANGE, (k - 0.5) * 2);
-        this.box(bright, h.at.x, h.at.y + 0.004, h.at.z, h.o.hx * 2, 0.012, h.o.hz * 2, c);
+        const k = h.heat; c.copy(BLACK).lerp(RED, clamp(k * 2, 0, 1)); if (k > 0.5) c.lerp(ORANGE, (k - 0.5) * 2); if (this.o.heat) c.copy(BLACK).multiplyScalar(0.15).lerp(k > 0.5 ? this.hot.copy(RED).lerp(ORANGE, (k - 0.5) * 2) : RED, clamp(k * 2, 0, 1)).multiplyScalar(this.o.heat);
+        if (!this.o.heat || k > 0.02) this.box(bright, h.at.x, h.at.y + 0.004, h.at.z, h.o.hx * 2, 0.012, h.o.hz * 2, c);
         if (h.state === 'warn' && this.tick_ <= 0) sound?.play('table_tap', { pos: h.at, volume: 0.25 + 0.2 * k, pitch: 0.7 + 0.5 * k });
         const soles = h.soles('tao');
         if (spill && soles > 0.5) { const p = this.fight.hero.pos; for (const s of [-0.12, 0.12]) this.puff({ x: p.x + s, y: p.y + 0.05, z: p.z + j() * 0.2 }, { x: j() * 0.4, y: 0.9, z: j() * 0.4 }, 0.8, 0.25 + 0.2 * soles, 0.25); }
