@@ -20,7 +20,7 @@ const D = {
 const BY = {
   tea: ['the tea terraces', [229.6, 404.1, 6.4]], gold: ['the cliff street', [-149.6, 325.2, -179]], gorge: ['the gorge stairs', [-80.4, 206.6, -177.4]], west: ['the low road, west', [4, 64.1, 59]], east: ['the low road, east', [56, 64, 85.6]], low: ['the low bridge', [-70, 160.1, -0.7]],
   brass: ['the brass yard', [-153.4, 110, 51.6]], arches: ['the arches', [-196.4, 110.1, 198]], north: ['the north road', [-106.5, 250.2, -137.9]], dam: ['the dam', [-4, 250.2, -235.3]], stair: ['the tower stair', [66, 226.1, 78.6]], bank: ['the river\'s bank', [-49.9, 64, -4]], lift: ['the dyers\' lift', [-38, 64.1, 94.8]],
-  lantern: ['Lantern Terrace', [-37, 250.1, 176]], birds: ['the bird market', [192.8, 124.1, 196]], galleries: ['the hanging galleries\' fourth storey', [156.9, 270.9, 109.7]], makers: ['the kite makers\' hall', [188.6, 395.1, -229]], foot: ['the lane at the gardeners\' stair', [200.5, 395.1, -144]], wicket: ['the wicket over the gardeners\' stair', [208.6, 412.1, -130]],
+  lantern: ['Lantern Terrace', [-37, 250.1, 176]], birds: ['the bird market', [192.8, 124.1, 196]], galleries: ['the hanging galleries\' fourth storey', [156.9, 270.9, 109.7]], makers: ['the kite makers\' hall', [188.6, 395.1, -229]], foot: ['the lane at the gardeners\' stair', [199.5, 395.1, -139.8]], wicket: ['the wicket over the gardeners\' stair', [208.6, 412.1, -130]],
 };
 /** The 22 ways, and places on each that he passes when he goes it, all of them; `m`: so near */
 const WAYS = [
