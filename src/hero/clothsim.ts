@@ -56,6 +56,9 @@ export interface Frame { pos: Vector3; q: Quaternion }
 const _g = new Vector3(), _l = new Vector3(), _d = new Vector3(), _n = new Vector3(), _u = new Vector3(), _v = new Vector3();
 const _qy = new Quaternion(), _y = new Vector3(0, 1, 0);
 
+/** a limb as Patch.relax wants it: its end, its way, that squared, its thickness, and the box round it */
+const CAP = 14; let C = new Float64Array(CAP * 32);
+
 export class Patch {
   readonly n: number;
   readonly pos: Float32Array; readonly prev: Float32Array; readonly goal: Float32Array; readonly nrm: Float32Array;
@@ -199,7 +202,7 @@ export class Patch {
         O[i] = P[i]; O[i + 1] = P[i + 1]; O[i + 2] = P[i + 2];
         P[i] += vx * keep + (G[i] - P[i]) * h; P[i + 1] += vy * keep + g + (G[i + 1] - P[i + 1]) * h; P[i + 2] += vz * keep + (G[i + 2] - P[i + 2]) * h;
         // never further from its cut than the row allows. Done first, so the body and the cloth's own length have the last word.
-        const dx = P[i] - G[i], dy = P[i + 1] - G[i + 1], dz = P[i + 2] - G[i + 2], d = Math.hypot(dx, dy, dz);
+        const dx = P[i] - G[i], dy = P[i + 1] - G[i + 1], dz = P[i + 2] - G[i + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (d > far0) { const s = far0 / d; P[i] = G[i] + dx * s; P[i + 1] = G[i + 1] + dy * s; P[i + 2] = G[i + 2] + dz * s; }
         if (ahead) { const f = (P[i] - G[i]) * fx + (P[i + 2] - G[i + 2]) * fz - ahead[r]; if (f > 0) { P[i] -= fx * f; P[i + 2] -= fz * f; } }
       }
@@ -207,7 +210,7 @@ export class Patch {
     this.relax(caps, floorY, passes);
     for (let i = pin * cols * 3; i < this.n * 3; i += 3) {
       // a particle that still moved too far this step has lost its speed
-      const dx = P[i] - O[i], dy = P[i + 1] - O[i + 1], dz = P[i + 2] - O[i + 2], d = Math.hypot(dx, dy, dz);
+      const dx = P[i] - O[i], dy = P[i + 1] - O[i + 1], dz = P[i + 2] - O[i + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz);
       if (d > far) { const s = far / d; O[i] = P[i] - dx * s; O[i + 1] = P[i + 1] - dy * s; O[i + 2] = P[i + 2] - dz * s; }
     }
     this.normals();
@@ -216,20 +219,29 @@ export class Patch {
   /** Length, then the body, a few times over: a knee under the cloth lifts it, and the cloth gives by sliding, not by stretching. */
   relax(caps: Capsule[], floorY: number, times: number) {
     const { cols, rows } = this.spec, pin = this.spec.pinRows ?? 1, P = this.pos, seat = this.seat, skin = this.spec.skin - 0.008 * this.laps; /* (a lap lies on the leg itself, or the hands on it sink in) */
+    // The limbs it can touch, worked out once for all points and passes: this is the innermost loop of everybody who wears cloth.
+    const end = this.n * 3; let many = 0;
+    for (const { a, b, r, group } of caps) {
+      if (!(group & this.spec.collide)) continue;
+      if (many + CAP > C.length) { const more = new Float64Array(C.length * 2); more.set(C); C = more; }
+      const x = b.x - a.x, y = b.y - a.y, z = b.z - a.z, rr = r + skin, far = Math.abs(rr);
+      C[many] = a.x; C[many + 1] = a.y; C[many + 2] = a.z; C[many + 3] = x; C[many + 4] = y; C[many + 5] = z; C[many + 6] = x * x + y * y + z * z; C[many + 7] = rr;
+      C[many + 8] = Math.min(a.x, b.x) - far; C[many + 9] = Math.max(a.x, b.x) + far; C[many + 10] = Math.min(a.y, b.y) - far; C[many + 11] = Math.max(a.y, b.y) + far; C[many + 12] = Math.min(a.z, b.z) - far; C[many + 13] = Math.max(a.z, b.z) + far;
+      many += CAP;
+    }
     // The body has the last word, but only half of it: where a knee comes up to the belt there is no room for
     // both, and a little of each (a few millimetres in, a little long) shows less than all of either.
     for (let it = 0; it <= times; it++) {
       const push = it === times ? ClothSim.LAST : 1;
-      for (let r = pin; r < rows; r++) for (let c = 0; c < cols; c++) {
-        const i = (r * cols + c) * 3;
-        for (const cp of caps) {
-          if (!(cp.group & this.spec.collide)) continue;
-          _d.subVectors(cp.b, cp.a);
-          const ll = _d.lengthSq();
-          let w = ll > 0 ? ((P[i] - cp.a.x) * _d.x + (P[i + 1] - cp.a.y) * _d.y + (P[i + 2] - cp.a.z) * _d.z) / ll : 0;
+      for (let i = pin * cols * 3; i < end; i += 3) {
+        for (let k = 0; k < many; k += CAP) {
+          const x = P[i], y = P[i + 1], z = P[i + 2];
+          // (outside the box round the capsule it is out of its reach)
+          if (y < C[k + 10] || y > C[k + 11] || x < C[k + 8] || x > C[k + 9] || z < C[k + 12] || z > C[k + 13]) continue;
+          const ax = C[k], ay = C[k + 1], az = C[k + 2], bx = C[k + 3], by = C[k + 4], bz = C[k + 5], ll = C[k + 6], rr = C[k + 7];
+          let w = ll > 0 ? ((x - ax) * bx + (y - ay) * by + (z - az) * bz) / ll : 0;
           w = w < 0 ? 0 : w > 1 ? 1 : w;
-          const qx = P[i] - (cp.a.x + _d.x * w), qy = P[i + 1] - (cp.a.y + _d.y * w), qz = P[i + 2] - (cp.a.z + _d.z * w);
-          const q2 = qx * qx + qy * qy + qz * qz, rr = cp.r + skin;
+          const qx = x - (ax + bx * w), qy = y - (ay + by * w), qz = z - (az + bz * w), q2 = qx * qx + qy * qy + qz * qz;
           if (q2 < rr * rr && q2 > 1e-10) { const s = (rr / Math.sqrt(q2) - 1) * push; P[i] += qx * s; P[i + 1] += qy * s; P[i + 2] += qz * s; }
         }
         if (P[i + 1] < floorY + skin) P[i + 1] = floorY + skin;
@@ -244,7 +256,7 @@ export class Patch {
       for (let r = pin; r < rows; r++) for (let c = 0; c < cols; c++) {
         const i = (r * cols + c) * 3, t = ((pin - 1) * cols + c) * 3;
         // never longer than the cloth from its pinned top
-        const dx = P[i] - P[t], dy = P[i + 1] - P[t + 1], dz = P[i + 2] - P[t + 2], d = Math.hypot(dx, dy, dz);
+        const dx = P[i] - P[t], dy = P[i + 1] - P[t + 1], dz = P[i + 2] - P[t + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz);
         const max = (this.lenTop[r * cols + c] - this.lenTop[(pin - 1) * cols + c]) * 1.03;
         if (d > max) { const s = max / d; P[i] = P[t] + dx * s; P[i + 1] = P[t + 1] + dy * s; P[i + 2] = P[t + 2] + dz * s; }
       }
@@ -255,7 +267,7 @@ export class Patch {
     if (pa && pb) return;
     const P = this.pos, i = a * 3, j = b * 3;
     const dx = P[j] - P[i], dy = P[j + 1] - P[i + 1], dz = P[j + 2] - P[i + 2];
-    const d = Math.hypot(dx, dy, dz);
+    const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
     if (d < 1e-7) return;
     let e = (d - rest) / d;
     e *= e > 0 ? stiff : stiff * 0.35; // cloth resists stretch far more than it resists folding
