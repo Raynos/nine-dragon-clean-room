@@ -9,6 +9,7 @@ import { zoneNow as redDoor } from '../../src/districts/red-door/zone';
 import { GROUND } from './a-street';
 import { eliteOf, Grounds, QUIET, workOf, type Ground, type Job } from '../../src/zone/grounds';
 import { Haul } from '../../src/zone/haul';
+import { OVER, STORY } from '../../src/zone/reach';
 import { board } from '../../src/zone/haul-board';
 import type { Shelf } from '../../src/zone/saves';
 import jobsPart from '../../src/zone/parts/jobs';
@@ -195,7 +196,7 @@ describe('the street once its mission is over', () => {
       new Grounds({ ...GROUND, fixed: true, rares: [], camps: [{ ...c, bands: [[a!, b!, { ...a!, own: { ...OWN.baton!, elite: true } }]] }] }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());
       const { foes } = (r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }).dens.live.get(c.id)!.den; return { n: foes.length, elite: foes.some((f) => !!f.own?.elite) };
     };
-    expect(await men(8, 19)).toEqual({ n: 2, elite: true }); expect(await men(17, 19)).toEqual({ n: 3, elite: true });
+    /* (only what lies above the story is held down, however far that leads) */ const above = STORY + OVER; expect(await men(8, above)).toEqual({ n: 2, elite: true }); expect(await men(STORY, above)).toEqual({ n: 3, elite: true });
   });
   it('lets nobody who fights stand in the way where a mission ends', () => {
     const inside = (b: { min: { z: number }; max: { z: number } }, z: number): boolean => z > b.min.z - 1 && z < b.max.z + 1; for (const [name, { at }] of Object.entries(GROUND.spots!)) {

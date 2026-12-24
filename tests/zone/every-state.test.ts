@@ -61,7 +61,7 @@ function faultsOfStory({ story }: { story: Story }, book: Book, playable: (missi
   const wrong = holes(story.places, 'places'), quest = book.get(story.quest); if (!quest) return [`there is no quest ${story.quest}`]; if (!(story.giver in story.roles) && !story.before) wrong.push(`its giver ${story.giver} has no role`);
   // (what a story has left in another district has no step of it there)
   if (!story.traces) for (const { id, goal, waits } of quest.steps) {
-    if (waits && 'done' in waits && !playable(waits.done)) break; const at = goal.at === undefined ? null : String(goal.at);
+    if (waits && 'done' in waits && !playable(waits.done)) break; /* (a story that leads into another district has a file for each part of the way) */ if (story.tells && !story.tells(id)) continue; const at = goal.at === undefined ? null : String(goal.at);
     if (at !== null && !(at in story.places) && !(at in story.roles) && !story.acts?.[id]) wrong.push(`step ${id} is at ${at}, which is none of its places and nobody in it`);
   }
   return [...wrong, ...holes(story.stands ?? {}, 'stands')];
