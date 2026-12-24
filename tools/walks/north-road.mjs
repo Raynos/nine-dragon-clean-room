@@ -1,5 +1,5 @@
 // The north road (W16) by keys, for somebody of level 3: from Kitchen Line along the western cliff, over the dam past the valve house, along the eastern cliff to the public stair at Station Road,
-// and the whole way back; the men who take a spoonful of every bowl, and their contract; the bowl for Auntie Bik; soup on the dam; and the railing, both low walls and the two openings to the stairs in the gorge.
+// and the whole way back; the men who take a spoonful of every bowl, and their contract, and once he loses to them; the bowl for Auntie Bik; soup on the dam; and the railing, both low walls and the two openings to the stairs in the gorge.
 
 export const save = 'after-mission-6', as = { level: 3, coins: 600 }, opens = ['north-road', 'north-dam', 'north-road-east'];
 const Y = 250.12, GANG = 'north-dam.toll', back = (way) => [...way].reverse();
@@ -25,6 +25,14 @@ export default [
     await w.arrives('north-dam/stop'); await w.put([-34, Y + .05, -235.6], w.WEST, 1500); const had = await paid(w);
     for (let i = 0; i < 3 && (await paid(w)) === had; i++) { await w.until((q) => q.men, 70, GANG); if (!(await w.gang(GANG, [-42, Y + .05, -234], w.WEST, { pays: false }))) return; await w.wait(3000); }
     w.check('the contract is paid', (await paid(w)) > had, w.text(await w.is()));
+  }],
+  // he stands still among them until they have beaten him: then he gets up on the dam, outside their ground, and they are there again, whole, when he comes back
+  ['lost', 260, async (w) => {
+    const men = () => w.p.evaluate((id) => window.one.game.fight.dens.of(id).filter((f) => f.alive && !f.yielded).map((f) => Math.round(100 * f.hp / f.maxHp)), GANG);
+    await w.arrives('north-dam/stop'); await w.put([-34, Y + .05, -235.6], w.WEST, 1500); await w.until((q) => q.men, 70, GANG); const stood = await men(); if (!w.check('they stand there', stood.length > 0, JSON.stringify(stood))) return;
+    await w.put([-54, Y + .05, -231], w.WEST, 500); const t = Date.now(), down = await w.until((q) => q.hp <= 0, 120); if (!w.check('they beat him who only stands there', down.hp <= 0, `after ${((Date.now() - t) / 1000).toFixed(0)} s, ${w.text(down)}`)) return; w.say('   it says:', (await w.words(500)).slice(-260));
+    const up = await w.until((q) => q.hp > 0 && q.st === 'move', 60); await w.wait(4000); const q = await w.is(); w.check('he gets up on the north road, outside their ground', up.hp > 0 && q.hp > 0 && Math.abs(q.y - Y) < 1 && Math.hypot(q.x + 56, q.z + 230.4) > 14, w.text(q));
+    await w.wait(6000); const calm = await w.is(); w.check('and nobody has come after him', calm.hp >= q.hp, w.text(calm)); await go(w, 'on his own feet he goes back to them', [[-28.8, -236.4], [-38, -234.9]]); await w.until((v) => v.men, 40, GANG); const again = await men(); w.check('they are there again, and whole', again.length === stood.length && again.every((n) => n > 95), JSON.stringify(again));
   }],
   ['errand', 200, async (w) => {
     const had = await paid(w); await w.put([-107.6, Y + .05, -133], w.WEST, 1500); await w.e.walk(-109.6, -132.5, .6, 12, { flat: true }); await use(w, 'the bowl is to be had'); await go(w, 'with it back along the road', back(WEST.slice(2, 6))); await w.e.walk(-125.4, -72, .6, 12, { flat: true }); await use(w, 'and Auntie Bik takes it'); w.check('that one is paid', (await paid(w)) > had);
