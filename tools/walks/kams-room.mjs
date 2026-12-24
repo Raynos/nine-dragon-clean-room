@@ -13,7 +13,7 @@ const last = (key, what) => async (w) => {
   if (!(await w.arrives('first-station/stop'))) return; await w.put([-70.5, 7.4, -28.6], w.WEST ?? w.SOUTH, 2500); v = await until(w, (x) => x.shown.includes('register-clerk'), 40); if (!w.check('the clerk stands at the register', v.shown.includes('register-clerk'), said(v))) return;
   await w.e.walk(-71.9, -28.8, 0.35, 6); v = await until(w, (x) => x.use === 'Ask for Kam', 6); if (!w.check('he can ask for Kam', v.use === 'Ask for Kam', said(v))) return;
   await w.key('KeyE'); v = await until(w, (x) => x.step === 'stair', 20); if (!w.check('he has heard where they are', v.step === 'stair', said(v))) return;
-  await w.put([-168.6, 250.1, 3.2], w.SOUTH, 3000); v = await until(w, (x) => x.shown.includes('kettle-woman'), 40); if (!w.check('she is on the stair, and Kam is not', v.shown.includes('kettle-woman') && !v.shown.includes('kam'), said(v))) return; const was = v;
+  if (!(await w.arrives('kitchen-line/stop'))) return; await w.put([-168.6, 250.1, 3.2], w.SOUTH, 3000); v = await until(w, (x) => x.shown.includes('kettle-woman'), 40); if (!w.check('she is on the stair, and Kam is not', v.shown.includes('kettle-woman') && !v.shown.includes('kam'), said(v))) return; const was = v;
   await w.e.walk(-169.4, 2.2, 0.35, 6); v = await until(w, (x) => x.use === 'Talk', 6); if (!w.check('she can be spoken to', v.use === 'Talk', said(v))) return;
   await w.key('KeyE'); await w.wait(1500); w.check('she speaks', (await now(w)).talk, said(await now(w))); await listens();
   await w.p.keyboard.down(key); for (let i = 0; i < 95; i++) await w.wait(17); await w.p.keyboard.up(key); await w.wait(1500); if (!w.check(`his answer is kept: ${what}`, (await chose()) === what, String(await chose()))) return; await listens();
@@ -25,7 +25,7 @@ const last = (key, what) => async (w) => {
   const seen = new Set(); for (let i = 0; i < 100 && !(seen.size && !(await now(w)).shown.includes('kam')); i++) { v = await now(w); if (v.shown.includes('kam')) seen.add('kam'); if (v.line) seen.add(v.line); await w.wait(250); }
   v = await now(w); w.check(what === 'told' ? 'Kam came to her shut door, and left' : 'Kam goes to find them', seen.has('kam') && !v.shown.includes('kam'), `${[...seen].join(' ')}, ${said(v)}`);
 };
-export default [['the register, and he tells her', 170, last('Digit1', 'told')], ['the register, and he tells Kam', 170, last('Digit2', 'kept')], ['up the stair and round his room', 170, async (w) => {
+export default [['register then her', 170, last('Digit1', 'told')], ['register then Kam', 170, last('Digit2', 'kept')], ['up the stair and round his room', 170, async (w) => {
   if (!(await w.open())) return;
   await w.p.evaluate((id) => { const { quests: q } = window.one.visit; q.save.over = q.save.over.filter((x) => x.id !== id); q.save.on[id] = 'line'; q.save.past[id] = ['kettle', 'tank', 'page']; }, ID);
   const listed = () => w.p.evaluate((id) => window.one.visit.quests.live().some((t) => t.quest.id === id), ID), level = () => w.p.evaluate(() => window.one.visit.earner.person.level);
