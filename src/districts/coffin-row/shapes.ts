@@ -11,6 +11,7 @@ import { doorLamps, insides, RAIL_GAP, WARM } from './homes-look';
 import { letters, letterSolids } from './letters';
 import { INSIDE, lived } from './lived';
 import { linings, mouths } from './mouths';
+import { kept, keptSolids } from './kept';
 import { cells, frame, FULL, hung as hangs, RACKS } from './racks';
 import { boardSolids } from './roads';
 import { growth, rock } from './rock';
@@ -35,9 +36,9 @@ function washing(c: Green, s: Shape): void {
 export const shapes: Shapes = () => {
   const inner = new Shape(), way = new Shape(), low = new Shape(), high = new Shape();
   inner.at(BAY.at, BAY.turn, () => { insides(inner); doorLamps(inner); }); doorway(way);
-  roads(way); workLamps(way); mouths(way); linings(way); stairs(way); stalls(way); letters(way); const dries = new Green(); washing(dries, way); for (const r of RACKS) { const into = r.y > 155 ? high : low; into.at([r.x, r.y, r.z], r.turn, () => { hangs(into, r); lived(into, r); frame(into, r, !RACKS.some((q) => q.up === r.up + 1 && Math.hypot(q.x - r.x, q.z - r.z) < 1 && Math.abs(q.y - r.y) < 4)); }); }
+  roads(way); workLamps(way); mouths(way); linings(way); stairs(way); stalls(way); kept(way); letters(way); const dries = new Green(); washing(dries, way); for (const r of RACKS) { const into = r.y > 155 ? high : low; into.at([r.x, r.y, r.z], r.turn, () => { hangs(into, r); lived(into, r); frame(into, r, !RACKS.some((q) => q.up === r.up + 1 && Math.hypot(q.x - r.x, q.z - r.z) < 1 && Math.abs(q.y - r.y) < 4)); }); }
   return {
     look: { rock: rock(142.5, 173, -126.5, -49.5), green: growth(), cloth: dries, shapes: { 'coffin-row-homes': inner, 'coffin-row-way': way, 'coffin-row-low': low, 'coffin-row-high': high } },
-    prints: [], lamps: [...inner.lamps, ...way.lamps, ...lamps()], solids: [...HOMES.map((h) => solidOf(h.box)), ...STANDS.filter((q) => q.what === 'balcony').map((b) => solidOf(b)), ...doorwaySolids(), ...shadeOfHall()], ground: { solids: [...rails(), ...railSolids(), ...guards(), balconyGuard(), ...roofGuard(), ...boardSolids(), ...counters(), ...letterSolids(), ...doorwaySolids(), ...hallSolids()] },
+    prints: [], lamps: [...inner.lamps, ...way.lamps, ...lamps()], solids: [...HOMES.map((h) => solidOf(h.box)), ...STANDS.filter((q) => q.what === 'balcony').map((b) => solidOf(b)), ...doorwaySolids(), ...shadeOfHall()], ground: { solids: [...rails(), ...railSolids(), ...guards(), balconyGuard(), ...roofGuard(), ...boardSolids(), ...counters(), ...keptSolids(), ...letterSolids(), ...doorwaySolids(), ...hallSolids()] },
   };
 };

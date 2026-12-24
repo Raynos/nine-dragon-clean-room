@@ -13,6 +13,7 @@ export interface Line<K extends string = string> {
   taste?: Taste; finish?: number; mirror?: true; seed?: number;
   /** what lies hidden there, in one sentence, and how many coins (12) */ find: string; coins?: number; /** hours of the day when a guest sits there too */ guests?: readonly [number, number];
   /** which of the kind's things there is for his hands (`games` below). Left out: by the room's name */ game?: string;
+  /** things that stand here and in no other room of its kind, in the room's own metres (`mirror` doesn't turn them) */ with?: readonly Piece[];
   shut?: true;
 }
 /** what a kind makes of it */

@@ -4,6 +4,7 @@ import { hash2 } from '../../core/rng';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { over } from '../engine-row/edge';
 import { HOMES, STANDS } from './climb';
+import { BOAT, GANGWAY } from './kept';
 import { boards, DEEP, HIGH, LOW, onPlate, type Plate } from './roads';
 import { into, LOWER, on, out, solidOf, UPPER } from './where';
 
@@ -41,6 +42,11 @@ export function railLines(): (readonly [V3, V3])[] {
   // round the upper road's south edge, up to the bridge on either side
   const last = HIGH.at(-1)!, edge = last[3] / 2 - .06, end = (out: number): V3 => onPlate(last, edge, out); all.push([end(OUT), end(BRIDGE[1])], [end(BRIDGE[0]), end(-HALF - 1.3)]); /* (on past the plate into the rock: between the two one got round it) */
   return all.filter(([a, b]) => Math.hypot(b[0] - a[0], b[2] - a[2]) > .04);
+}
+/** the same, open at the boat's gangway (kept.ts): there the boat itself closes it */
+function drawn([a, b]: readonly [V3, V3]): (readonly [V3, V3])[] {
+  const p = on(BOAT.road, BOAT.z, HALF - .06), dx = b[0] - a[0], dz = b[2] - a[2], long = Math.hypot(dx, dz), t = ((p.x - a[0]) * dx + (p.z - a[2]) * dz) / long; if (Math.abs(p.y - a[1]) > 1 || t < GANGWAY || t > long - GANGWAY || Math.hypot(a[0] + dx * t / long - p.x, a[2] + dz * t / long - p.z) > .3) return [[a, b]];
+  const at = (q: number): V3 => [a[0] + dx * q / long, a[1], a[2] + dz * q / long]; return [[a, at(t - GANGWAY)], [at(t + GANGWAY), b]];
 }
 /** posts, two bars, and boards at the foot so that no shoe goes over */
 function rail(s: Shape, [a, b]: readonly [V3, V3]): void {
@@ -82,7 +88,7 @@ export const guards = (): Solid[] => railSolids().flatMap((q) => {
  *  from the road. (Off its other sides one lands on the road.) Its drop lies the other way than the railings': `edge` counts along its own z, and that looks over the gorge */
 export const balconyGuard = (): Solid => { const { x: [x0, x1], y: [, y], z: [, z] } = STANDS.find((q) => q.what === 'balcony')!; return { ...solidOf({ x: [x0 - .1, x1 + .1], y: [y - .1, 5.2], z: [z - .05, z + .05] }), edge: 1 }; };
 export function roads(s: Shape): void {
-  [LOW, HIGH].forEach((road, k) => road.forEach((p, i) => deck(s, p, i + k * 20))); for (const line of railLines()) rail(s, line);
+  [LOW, HIGH].forEach((road, k) => road.forEach((p, i) => deck(s, p, i + k * 20))); for (const line of railLines()) for (const part of drawn(line)) rail(s, part);
   boards().forEach(({ at, long, thick, turn }, j) => s.at(at, turn, () => { const n = Math.max(2, Math.round(long / .17)); for (let i = 0; i < n; i++) s.box([-long / 2 + long * i / n + .006, -thick + .024, -HALF + .02 * (i % 3)], [-long / 2 + long * (i + 1) / n - .006, .024, HALF - .03 * (i % 2)], plank(i + j * 7 + 900), { bevel: .006, shift: i }); }));
 }
 /** The roof of the third home, on to which he comes out through the railing's gap: a leap from there went past everything, 95 m down. Held on its three open sides, on foot only */
