@@ -649,3 +649,7 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **A contract is done in its own street** (lane 5's own choice): a step over its street's line it offers nothing. So the
   soap seller of the galleries stands one storey higher, the kite woman a few steps down from the tower stair's top, and the
   coil for the cliff is handed over on the landing halfway down from Goodnight Bridge, no longer on the ledge.
+- **Whoever lights the first paper lantern at the Foundry's hoist is answered by the whole gorge** (the builder's own
+  choice, 24 December). The bridge at 164 had two people and nothing to do. For a minute and a half 460 lanterns (190 on a
+  phone) rise round the open cage that takes him up to the Lantern Terrace; for whoever has done it, a few go up now and
+  then for ever. They light nothing, stop nobody, and never come into the shaft.

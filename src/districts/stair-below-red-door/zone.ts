@@ -15,7 +15,7 @@ export const zone: Ground = {
     hidden: [{ id: 'washing', look: 'bundle', on: S['find 1']!, holds: { pockets: 5 } }, { id: 'landing', look: 'satchel', on: S['find 2']!, holds: { pockets: 6 } }],
   },
   jobs: [
-    workOf('stair-below-red-door.bells', 'Seven bells to supper', 'Ring all seven bells on the way down', { kind: 'run', word: 'Ring them to supper', secs: 170, through: [{ x: rx, y: ry, z: rz }, ...before] }),
+    workOf('stair-below-red-door.bells', 'Seven bells to supper', 'Ring all seven bells on the way down', { kind: 'run', word: 'Ring them to supper', secs: 200, through: [{ x: rx, y: ry, z: rz }, ...before] }),
     workOf('stair-below-red-door.soup', 'The soup goes down', 'Carry the pot to the porters at the foot', { kind: 'bring', take: { at: by('soup'), word: 'Take the pot of soup' }, give: { at: by('tea'), word: 'Put the pot down' }, to: 'To the porters\u2019 tea stall, at the foot' }),
   ],
 };
