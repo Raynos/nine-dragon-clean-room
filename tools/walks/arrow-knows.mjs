@@ -9,6 +9,7 @@ import './the-cut.mjs';
 import './quiet.mjs';
 import './the-last-day.mjs';
 import './both-hands.mjs';
+const HANDS1 = 'tests/one/m1-keys.ts'; export const brings = [HANDS1];
 const PAGE = (quest, step) => `?city=city&new=1&stories=all&from=${quest}.${step}`, /** m: a goal so near is reached */ THERE = 4, /** he is led to a corner by that much more than the straight line at most */ ROUND = 2.2, LOOKS = 500;
 
 /** (in the page) the goal of the step, and the travel stops nearest to it */
@@ -55,9 +56,10 @@ const lost = ['lost', 600, async (w) => {
   }
 }];
 /** mission 1, between the two cars over the city: the arrow showed the new player the way round by the Night Market, 370 m, with the brake 2 m from him */
-const over = ['gap', 200, async (w) => {
-  if (!(await w.open('?city=city&new=1'))) return; await w.p.evaluate(() => { const { at } = window.one.visit.file.mine.live.get('beat'); at.m1 = 'gap'; at['m1 amid'] = 'yes'; }); if (!(await w.open('?'))) return;
-  for (let k = 0; k < 80 && !(await w.p.evaluate(() => !!window.one.playing && !window.one.playing.roams && !window.one.veiled)); k++) await w.wait(500); await w.wait(2000);
+const over = ['gap', 420, async (w) => {
+  // (played from the lookout, as in one-hand.mjs: a save put there from outside is not gone on with)
+  if (!(await w.open('?city=city'))) return; await w.put([-8.9, 249.05, 76.4], w.SOUTH + Math.PI, 1500); const v = await w.until((q) => q.use === 'Get in', 30); if (!w.check('one can get in', v.use === 'Get in', w.text(v))) return; await w.key('KeyE');
+  await w.p.evaluate(async (at) => { window.him = (await import(at)).plays(); }, w.brings[HANDS1]); let t = {}; for (let k = 0; k < 1500 && t.beat !== 'gap' && !t.broke; k++) { await w.wait(200); t = await w.p.evaluate(() => window.him.told()); } await w.p.evaluate(() => window.him.stop()); if (!w.check('he comes to the gap', t.beat === 'gap', JSON.stringify(t))) return; await w.wait(600);
   const looks = () => w.p.evaluate(() => { const o = window.one, p = o.game.hero.pos, to = o.playing?.to, r = o.mmo.roads[0]; return { beat: o.visit.file.mine.live.get('beat').at.m1, p: { ...p }, to: to && { ...to }, at: r && { ...r.at }, long: r?.long, off: to && Math.hypot(p.x - to.x, p.y - to.y, p.z - to.z) }; });
   for (const where of ['at the gap', 'on the other car']) {
     if (where !== 'at the gap') { const { to } = await looks(); if (!to) { w.check('mission 1 goes on at the gap', false, 'nothing is played'); return; } await w.put([to.x - 1.2, to.y, to.z - 1.2], 0, 1500); } const s = await looks();
