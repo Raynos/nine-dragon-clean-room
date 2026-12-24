@@ -10,6 +10,7 @@ import { bytesOf } from '../../src/core/base64';
 import { mx_noise_float, normalWorld as faces } from 'three/tsl';
 import { Fn, cameraPosition, clamp, dot, exp, float, length, max, mix, normalize, output, positionWorld, positionWorldDirection, pow, smoothstep, texture3D, vec2, vec3, vec4 } from '../../src/look/tsl';
 import { darkPicture, type Dark } from '../../src/look/dark';
+import { inTurns, ShadeInTurns } from '../../src/draw/shade-turns';
 import { softShade } from '../../src/look/light/soft-shade';
 import { farTowers, lowCity, withHills } from '../../src/look/light/hills';
 import type { Look } from '../../src/page/draw';
@@ -63,7 +64,7 @@ export class Day {
   readonly look = (material: THREE.Material) => (renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier): Look => {
     renderer.toneMapping = THREE.NoToneMapping; scene.background = null; scene.fog = null;
     const phone = tier.name === 'phone', all = new THREE.AmbientLight(0xffffff, 1), s = this.sun, c = s.shadow.camera;
-    s.castShadow = !this.without.has('sun'); s.shadow.mapSize.setScalar(tier.shadowMap); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 320 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; (s.shadow as N).filterNode = softShade(!phone); s.shadow.autoUpdate = false;
+    s.castShadow = !this.without.has('sun'); s.shadow.mapSize.setScalar(tier.shadowMap); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 320 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; (s.shadow as N).filterNode = softShade(!phone); s.shadow.autoUpdate = false; (s.shadow as N).shadowNode = new ShadeInTurns(s);
     // (a place is read half a cell off the wall, so that no wall reads its own inside)
     const off: N = positionWorld.add(normalWorld.mul(this.file.cell * 0.6));
     (all as N).colorNode = Fn(() => { const { lamps, open } = this.air(off), to: N = positionWorld.sub(this.he), d: N = length(to);
@@ -89,10 +90,10 @@ export class Day {
   /** He is in a district that is dressed. Its floor, its walls and everybody in it stand in the districts' own light (src/zone/city/dress.ts), and this sun's shadow
    *  falls only on the plain city behind: then it isn't drawn anew in every frame */
   dressed = false;
-  /** Once a frame. Where the sun gets to him his shadow is drawn anew; in the shade, and in a dressed district, only when he has gone 4 m */
+  /** Once a frame. Where the sun gets to him his shadow is drawn anew; in the shade only when he has gone 4 m, and in a dressed district 12: there it falls only on what is far off */
   private follow(feet: { x: number; y: number; z: number }): void {
     const { file: { low, n, cell }, sun: s, at } = this, [i, j, k] = [feet.x, feet.y + 1.2, feet.z].map((v, a) => Math.min(n[a]! - 1, Math.max(0, Math.floor((v - low[a]!) / cell)))) as [number, number, number], here = this.gets[((k * n[1] + j) * n[0] + i) * 2 + (this.now === 'noon' ? 1 : 0)]!;
-    const gone = Math.hypot(at.x - feet.x, at.y - feet.y, at.z - feet.z) >= 4; if ((here < 12 || this.dressed) && !gone) return; s.shadow.needsUpdate = true;
+    const still = here < 12 || this.dressed, gone = Math.hypot(at.x - feet.x, at.y - feet.y, at.z - feet.z) >= (this.dressed ? 12 : 4); if (still && !gone) return; if (still) inTurns(s); else s.shadow.needsUpdate = true;
     if (!gone) return; at.set(feet.x, feet.y, feet.z);
     // whole steps of the map's own grid, seen from the sun, so that edges do not crawl
     const w = this.way.value as THREE.Vector3, step = (NEAR * 2) / s.shadow.mapSize.x, right = new THREE.Vector3(0, 1, 0).cross(w).normalize(), up = w.clone().cross(right), a = at.dot(right), b = at.dot(up);

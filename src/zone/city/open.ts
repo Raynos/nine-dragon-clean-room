@@ -27,6 +27,7 @@ import { Dress } from './dress';
 import { Contact } from '../../yard/contact';
 import { closed, shuts } from './edge';
 import { forgetsScene } from './forgets';
+import { atOnce } from '../../draw/shade-turns';
 import { walksSeen } from '../../draw/walks';
 import { edgesOf } from './edges';
 import { firstAt, marksFor } from './marks';
@@ -75,7 +76,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   walksSeen(scene, (o) => { dress.greets(o); });
   let drawn = 0; const ahead = aheadOf(screen, scene, camera, () => day.dark?.scenePass, () => drawn), behind = new Behind(renderer, camera, () => day.dark?.scenePass);
   const view: Scenery = {
-    flash, scene, light, dark: day.dark, ready: true, makes: ahead.makes, anew: () => { day.set(day.now); /* (and the shade of the districts' own sun: without it the evening sun shone through the houses, orange, for the first second) */ dress.air.hours.sun.shadow.needsUpdate = true; },
+    flash, scene, light, dark: day.dark, ready: true, makes: ahead.makes, anew: () => { day.set(day.now); /* (and the shade of the districts' own sun: without it the evening sun shone through the houses, orange, for the first second) */ atOnce(dress.air.hours.sun); },
     draw(dt) { dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
     stop() { looksThrough(null); behind.dispose(); forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };

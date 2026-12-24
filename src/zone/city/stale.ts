@@ -1,8 +1,8 @@
-// When the sun's shadow picture has to be drawn anew though he stands still. The light itself does it only when he has gone 4 m (HourLight.follow): what
+// When the sun's shadow picture has to be drawn anew though he stands still. The light itself does it only when he has gone 8 m (HourLight.follow): what
 // comes or goes meanwhile, as after travel, would throw no shadow, and the evening sun would shine through new walls.
 
-/** cells of the city come one after another while he walks: for them it is drawn anew no more often than this (s) */
-const EVERY = 0.4;
+/** cells of the city come one after another while he walks: for them it is drawn anew no more often than this (s): at every 0.4 s a lap of the Night Market drew it nearly as often for them as for his way, and whoever walks has a new one after 8 m anyway */
+const EVERY = 1.2;
 export class Stale {
   private is = false; private since = EVERY; private was: number | null = null;
   /** a district came or went: at the next picture */

@@ -47,6 +47,7 @@ import { Blocks } from './blocks';
 import { hallAt, tooMuch, weighs } from './held-back';
 import { Again, didNotCome } from './again';
 import { Entering, bodiesFor } from './entering';
+import { inTurns } from '../../draw/shade-turns';
 import { Stale } from './stale';
 import { talkShown } from '../../game/talk-view';
 import { Indoors, SPARE } from './indoors';
@@ -61,13 +62,14 @@ interface Tile { /** for whoever has to look for it */ name: string; geometry: T
 interface Waits { q: In; tile: Tile; low: number[]; high: number[]; triangles: number }
 /** things of the catalogue in one mesh, which wears its light forms from far off (look/catalogue/forms.ts) */
 interface Lot { mesh: THREE.Mesh; forms: Forms; light: boolean; low: number[]; high: number[]; /** where it stood when that was worked out */ at: THREE.Matrix4 | null }
-interface Thin { order: Ordered; low: number[]; high: number[]; part(start: number, count: number): void }
+interface Thin { order: Ordered; low: number[]; high: number[]; /** m from the eye, as the lens sees it */ d?: number; part(start: number, count: number): void }
 interface In { /** the streets that its lamps hang on (streets.ts) */ streets?: District; /** burning while its power is gone */ candles?: Candles; /** the place of its first lamp among all of them; -1 until it is lit */ first: number; /** its tiles in order, more and more of them */ thin: Thin[]; lots: Lot[]; card: Card; looks: Looks; group: THREE.Group; body: { /** in pieces (core/breath.ts) */ removing(): Generator<undefined, void> } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes'; /** its nets are the hero's too */ nets?: true; /** does the lens see it (Card.unseen)? Its people rest when not */ seen: boolean; awake: boolean; /** pictures that it is still drawn in whole, seen or not: so its shaders are there before he sees it */ fresh: number; /** and what is culled again after these */ culled: THREE.Object3D[]; /** he came near on foot: what of it isn't in the picture yet (entering.ts) */ entering: Entering | null; /** the city without what it stands over, made ready while it enters */ cover?: Slowly<() => void> }
 export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** nothing is seen yet: whatever comes in now would only keep the cover closed (it waits for every shader that is asked for) */ covered(): boolean; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** the same made ready cell by cell; what it gives back shows it, in one picture */ hiding(card: Card, yes: boolean): Generator<undefined, () => void>; /** what was made ready for that and isn't shown goes */ unready(card: Card): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { removing(): Generator<undefined, void> }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null; /** a number that changes when cells of the city come or go */ cells(): number }
 
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
 
 const /** so much longer is the list of a tile in order; where that isn't enough a second set takes the rest */ LONGER = 2.6, /** m past FAR in which what is drawn already stays, so that nothing is drawn over and over for somebody who walks to and fro */ STAYS = 30, FRESH = 3, /** s. (With 5, and one district after the other, up to nine still stood past FAR as he flew, all of them drawn: 62 FPS instead of 72) */ WAITS = 1, /** m: so much further off it counts when all of it lies behind the lens */ BEHIND = 40;
+/** m: how far off a tile counts while the sun's shadow is drawn. What is left out there is small, and its shadow with it. (Drawn as finely as the picture, one shadow in the Night Market had three times the triangles of the picture itself, 24 December 2026) */ const inShade = (d: number): number => Math.max(25, d * 2);
 /** the next turn of the page: a picture may come between */ const turn = (): Promise<void> => new Promise((r) => { setTimeout(r, 16); });
 /** the darkest that anything in the city looks: slate blue, where a white wall under a lamp gives back about 1 (CityLight.shade) */ const SHADE = [.09, .108, .138] as const;
 /** (what still breaks is written anew then, all of it: it keeps its full forms) */
@@ -113,14 +115,15 @@ export class Dress {
     if (this.to && (Math.hypot(eye.x - this.to.x, eye.y - this.to.y, eye.z - this.to.z) < NEAR || this.seconds > this.till)) this.to = null;
     for (const card of this.cards) {
       const d = this.far(eye, card); if (this.all.get(card.id) === 'broken' && this.again.now(card.id, this.seconds, d)) this.all.delete(card.id); const out = this.away.has(card.id); if (d < NEAR && !out && this.leaving.has(card.id)) this.finishes(card.id); const is = this.all.get(card.id);
-      if (is && typeof is !== 'string') { if (d > FAR || (out && this.city.phone)) { if (this.city.covered()) this.goes(is); else void this.leaves(is); } else { if (is.entering) this.enters(is, is.entering); else if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const t of is.thin) t.part(...range(t.order, this.over.near(t.low, t.high))); for (const l of is.lots) this.forms(l); for (const to of is.moves) to(this.seconds); is.candles?.burn(this.air.power.candles(is.card.id)); is.looks.draw?.(dt, eye); if (is.first >= 0) { const { light } = this.air, { first } = is; is.looks.burns?.((l, r, g, b) => { light.near.tint(first + l, r, g, b); }); is.looks.carries?.({ carry: (l, x, y, z) => { light.carry(first + l, x, y, z); }, putDown: (l) => { light.putDown(first + l); }, level: (l, much, grids) => { light.level(first + l, much, grids); } }); } } }
+      if (is && typeof is !== 'string') { if (d > FAR || (out && this.city.phone)) { if (this.city.covered()) this.goes(is); else void this.leaves(is); } else { if (is.entering) this.enters(is, is.entering); else if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const t of is.thin) t.part(...range(t.order, t.d = this.over.near(t.low, t.high))); for (const l of is.lots) this.forms(l); for (const to of is.moves) to(this.seconds); is.candles?.burn(this.air.power.candles(is.card.id)); is.looks.draw?.(dt, eye); if (is.first >= 0) { const { light } = this.air, { first } = is; is.looks.burns?.((l, r, g, b) => { light.near.tint(first + l, r, g, b); }); is.looks.carries?.({ carry: (l, x, y, z) => { light.carry(first + l, x, y, z); }, putDown: (l) => { light.putDown(first + l); }, level: (l, much, grids) => { light.level(first + l, much, grids); } }); } } }
     }
     if (this.seconds >= this.tended) { this.tended = this.seconds + 1; this.tends(eye); }
     if (!this.busy && !this.city.covered()) { const next = this.next(eye); if (next) void this.comes(next); }
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
-    const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) sun.shadow.needsUpdate = true;
+    const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) inTurns(sun);
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
-    for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye, sun.shadow.needsUpdate);
+    for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye);
+    const { shade } = this.air.hours; if (shade) shade.around = this.shades;
     this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.lent.draw(eye, this.air.light, this.spare, !!this.indoors.room); this.key.draw(dt, this.air.light, this.spare < 0 ? -1 : this.spare + SPARE.length, talkShown());
   }
   /** he is in a room of a house (indoors.ts), and where its lamps are in the list */ readonly indoors = new Indoors(); /** the same lamps, for what a story puts up outside */ readonly lent = new Lent(); private spare = -1; private readonly key = new KeyLight();
@@ -141,9 +144,10 @@ export class Dress {
     const e = this.city.camera.matrixWorld.elements, far = (c: Card): number => { const { min, max } = c.box; let ahead = -Infinity; for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) ahead = Math.max(ahead, -(e[8]! * (x - eye.x) + e[9]! * (y - eye.y) + e[10]! * (z - eye.z))); return away(eye, c.box) + (ahead > 0 ? 0 : BEHIND); };
     return this.cards.filter((c) => !this.all.has(c.id) && !this.away.has(c.id) && away(eye, c.box) < NEAR).map((c) => ({ c, d: far(c) })).sort((a, b) => a.d - b.d)[0]?.c;
   }
-  /** What the lens cannot see is not drawn. (It stays solid and lit, and in the pictures in which the sun's shadow is drawn anew it is there: a deck that is away would let the sun into the hall below) */
-  private shows(q: In, eye: Vec, shadow: boolean): void {
-    q.seen = seen(q.card, eye, q.seen); const whole = q.fresh > 0, on = q.seen || whole; q.group.visible = on || shadow;
+  /** What the lens cannot see is not drawn. (It stays solid and lit, and while the sun's shadow is drawn anew it is there: a deck that is away would let the sun into the hall below) */
+  private readonly shades = (on: boolean): void => { for (const q of this.all.values()) if (typeof q !== 'string') { if (q.card.unseen && !this.indoors.room) q.group.visible = on || q.seen || q.fresh > 0; for (const t of q.thin) if (t.d !== undefined) t.part(...range(t.order, on ? inShade(t.d) : t.d)); } };
+  private shows(q: In, eye: Vec): void {
+    q.seen = seen(q.card, eye, q.seen); const whole = q.fresh > 0, on = q.seen || whole; q.group.visible = on;
     if (whole) { q.fresh--; q.group.traverse((o) => { if (o.frustumCulled) { o.frustumCulled = false; q.culled.push(o); } }); } else for (const o of q.culled.splice(0)) o.frustumCulled = true;
     const { lives } = q; if (on === q.awake || !lives || lives === 'comes' || !lives.sleeps) return;
     q.awake = on; lives.sleeps(!on); const all = this.city.game()?.extras; if (on) all?.add(lives); else all?.delete(lives);

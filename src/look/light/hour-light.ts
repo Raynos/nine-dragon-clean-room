@@ -2,7 +2,7 @@
 // haze. One sun with one shadow map near the eye; past its edge the coarse grid says what stands in the sun, so far roofs and
 // walls are lit rightly without being drawn a second time.
 //
-// Cost: one shadow pass of what stands within 70 m, and only in a frame where he has gone 4 m or the sun has moved a degree.
+// Cost: one shadow pass of what stands within 70 m, and only when he has gone 8 m or the sun has moved a degree.
 import { common } from '../common';
 import { lowCity, withHills } from './hills';
 import * as THREE from 'three/webgpu';
@@ -12,11 +12,12 @@ import { filmAt, shadeAt, hourAt, lift, sunOf, another, type Hour } from './hour
 import { WEATHER, under, type Weather } from './storm';
 import type { CityLight } from './light';
 import type { Haze } from './haze';
+import { inTurns, ShadeInTurns } from '../../draw/shade-turns';
 import { softShade } from './soft-shade';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
-const NEAR = 64;
+const NEAR = 64, /** m he goes until the shadow is drawn anew: so far from its edge the coarse grid has taken over */ STEP = 8;
 /** how much of a full day it is, 0 to 1: nothing at the hours of dusk and dawn (a day of 1), all of it from ten to three */ export const clear = (day: number): number => Math.min(1, Math.max(0, (day - 1) / 2.5));
 /** The day's film, against the deep's (dark.ts DARK): times its exposure, saturation, contrast, glow and dark corners, and from where the glow begins. Found by the look rows on the sunny street: open shade, honest colours, no veil. */
 export const DAY = { exposure: 1.044, saturation: 1.22, contrast: 0.638, corners: 0.35, glow: 0.75, glowFrom: 6, shadow: new THREE.Vector3(0.92, 1, 1.19), light: new THREE.Vector3(1.02, 0.995, 1.02) };
@@ -42,9 +43,10 @@ export class HourLight {
   /** the sun, on every face: a room that no sunbeam reaches holds it at 0 (src/zone/city/indoors.ts) */ readonly colour = common(new THREE.Color()); private readonly eye = common(new THREE.Vector3()); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly drawn = new THREE.Vector3();
   /** 1; 0 in a room with a sun of its own, whose shadow map reaches to all its walls */ private readonly wide = common(1);
   private readonly zenith = common(new THREE.Color()); private readonly skyline = common(new THREE.Color()); private readonly glow = common(new THREE.Color()); private readonly way = common(new THREE.Vector3(0, 1, 0));
+  /** how its shadow map is drawn */ readonly shade: ShadeInTurns | null = null;
   constructor(scene: THREE.Scene, private readonly light: CityLight, private readonly haze: Haze | null, shadow = 2048) {
-    const s = this.sun, c = s.shadow.camera; s.castShadow = shadow > 0; s.shadow.mapSize.setScalar(shadow || 1); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 420 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; s.shadow.autoUpdate = false; (s.shadow as N).filterNode = softShade(shadow > 1024);
-    const far: N = shadow ? smoothstep(NEAR * 0.72, NEAR * 0.92, length(positionWorld.sub(this.eye))) : 1;
+    const s = this.sun, c = s.shadow.camera; s.castShadow = shadow > 0; s.shadow.mapSize.setScalar(shadow || 1); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, /* (from 300 m towards the sun to just behind the last spot it is asked for) */ far: 300 + NEAR }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; s.shadow.autoUpdate = false; (s.shadow as N).filterNode = softShade(shadow > 1024); if (shadow) (s.shadow as N).shadowNode = this.shade = new ShadeInTurns(s);
+    const far: N = shadow ? smoothstep(NEAR * 0.68, NEAR - STEP, length(positionWorld.sub(this.eye))) : 1;
     // (the colour is asked once a face, so the grid's answer rides in it)
     // The map holds what is drawn near him. A tower 100 m to the west isn't in it, and the evening sun, 6 degrees high, shone through it and burnt the floors behind it white: so near him too it is dark where the coarse
     // grid sees no sun at all. (Its cells are 5 m wide, so it says nothing about edges: those stay the map's. A room with a sun of its own asks the map alone)
@@ -103,8 +105,8 @@ export class HourLight {
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3): void {
     (this.eye.value as THREE.Vector3).copy(eye); const s = this.sun;
-    if (this.at.distanceTo(eye) < 4) return;
-    this.at.copy(eye); this.aims(eye, this.way.value as THREE.Vector3); s.shadow.needsUpdate = this.hour.sun[0] > 0.02;
+    if (this.at.distanceTo(eye) < STEP) return;
+    this.at.copy(eye); this.aims(eye, this.way.value as THREE.Vector3); if (this.hour.sun[0] > 0.02) inTurns(s); else s.shadow.needsUpdate = false;
   }
   private aims(eye: THREE.Vector3, w: THREE.Vector3): void {
     const s = this.sun;
