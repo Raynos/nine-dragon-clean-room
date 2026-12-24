@@ -302,7 +302,7 @@ async function boot(): Promise<void> {
     spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live());
     /* (not behind the big map: he sees no door there) */ const u = live() && !round.hud.map.on ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game); spent.tick(words.talking, playing);
-    if (game && live()) { hintsOf(game).tick(M.tick / game.hero.pace); weakOf(game).tick(M.tick); /* (only where the menu has "Unstuck") */ if (where && goes.place === 'city') stuckOf(game).tick(M.tick, game.hero, !game.fight.fighting && !words.talking && !filmed); } if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
+    if (game && live()) { hintsOf(game).tick(M.tick / game.hero.pace); weakOf(game).tick(M.tick); stuckOf(game).tick(M.tick, game.hero, !game.fight.fighting && !words.talking && !filmed, /* (only there the menu has "Unstuck") */ !!where && goes.place === 'city'); } if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
   };
   let opening = 0, filmed = false;
   const frame = (dt: number): void => {

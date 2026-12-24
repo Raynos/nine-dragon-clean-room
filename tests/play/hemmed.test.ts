@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { AGAIN, STAYS, Stuck, TRIES, type Hemmed } from '../../src/play/hemmed';
+import { AGAIN, HANGS, STAYS, Stuck, TRIES, type Hemmed } from '../../src/play/hemmed';
 
 const DT = 1 / 60;
 function open() {
@@ -19,4 +19,9 @@ it('is still for whoever walks against one door, stands and looks, or has got aw
 });
 it('goes as soon as he is away', () => { const { s, h, goes } = open(); goes(TRIES, 0); goes(1, 180); expect(s.now).not.toBeNull(); h.pos = { x: 4, y: 184, z: 0 }; goes(DT, 180); expect(s.now).toBeNull(); });
 it('goes when a fight begins, or he hangs somewhere', () => { for (const st of ['hang', 'climb', 'mantle', 'glide'] as const) { const { s, h, goes } = open(); goes(TRIES, 0); goes(1, 180); expect(s.now).not.toBeNull(); h.st = st; goes(DT, 0); expect(s.now, st).toBeNull(); } const { s, goes } = open(); goes(TRIES, 0); goes(1, 180); goes(DT, 180, false); expect(s.now).toBeNull(); });
+it('tells whoever stays hanging from an edge how to let go, until he has', () => {
+  const { s, h, goes } = open(); h.st = 'hang'; goes(HANGS - .1, 0); expect(s.now).toBeNull(); goes(.2, 0); expect(s.now).toMatchObject({ way: 'dodge', say: 'Let go' }); goes(30, null); expect(s.now?.id).toBe('hangs'); h.st = 'move'; goes(DT, 0); expect(s.now).toBeNull();
+  const other = open(); other.h.st = 'hang'; other.goes(9, 0, false); expect(other.s.now, 'not in a fight').toBeNull();
+});
+it('says nothing of the menu where it has no such line', () => { const s = new Stuck(), h: Hemmed = { pos: { x: 0, y: 0, z: 0 }, st: 'move', push: { x: 0, z: 1 }, jumps: 0 }; for (let i = 0; i < 1800; i++) { h.push = { x: 0, z: i % 200 < 100 ? 1 : -1 }; s.tick(DT, h, true, false); } expect(s.now).toBeNull(); });
 it('is still in a fight, and on a rope or under the umbrella', () => { const a = open(); a.goes(TRIES, 0, false); a.goes(TRIES, 180, false); expect(a.s.now).toBeNull(); const b = open(); b.h.st = 'glide'; b.goes(TRIES, 0); b.goes(TRIES, 180); expect(b.s.now).toBeNull(); });

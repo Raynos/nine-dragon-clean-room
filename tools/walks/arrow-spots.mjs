@@ -12,8 +12,8 @@ const look = (w, goal) => w.p.evaluate(([id, at]) => {
 const said = (v) => `${v.x.toFixed(1)}, ${v.y.toFixed(1)}, ${v.z.toFixed(1)} ${v.st}, ${v.left?.toFixed(0)} m left, the arrow at ${v.next}`;
 /** from `at` after the arrow for at most `secs`, till `past` says he is by; `high`: over that height he has no business */
 const after = async (w, what, at, past, { secs = 20, high = Infinity, goal = SQUARE } = {}) => {
-  await w.put(at, 0, 1200); await look(w, goal); await w.wait(1500); let v = await look(w, goal), t = 0, top = v.y, told = 0; w.say(`   ${what}:`, said(v)); await w.p.keyboard.down('KeyW');
-  for (; t < secs && !past(v); t += .05) { await w.wait(50); v = await look(w, goal); top = Math.max(top, v.y); if (t - told >= .5) { told = t; w.say('    ', t.toFixed(1), said(v)); } }
+  await w.put(at, 0, 1200); await look(w, goal); await w.wait(1500); let v = await look(w, goal), t = 0, top = v.y, told = 0, hangs = 0; w.say(`   ${what}:`, said(v)); await w.p.keyboard.down('KeyW');
+  for (; t < secs && !past(v); t += .05) { await w.wait(50); v = await look(w, goal); top = Math.max(top, v.y); /* (he hangs from an edge: the prompt says how to let go) */ hangs = v.st === 'hang' ? hangs + .05 : 0; if (hangs > 3.5) { hangs = 0; await w.key('ShiftLeft', 60); w.say('     he lets go, as the prompt says:', await w.p.evaluate(() => document.querySelector('.hint-box:not([hidden])')?.textContent ?? 'nothing')); } if (t - told >= .5) { told = t; w.say('    ', t.toFixed(1), said(v)); } }
   await w.p.keyboard.up('KeyW'); return w.check(what, past(v) && top < high, `${t.toFixed(1)} s, highest ${top.toFixed(1)}; ${said(v)}`);
 };
 export default [
