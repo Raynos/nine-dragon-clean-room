@@ -13,11 +13,11 @@ async function goes(w, what, way, quiet = false) {
 }
 /** (healed before each gang, as somebody is who eats first) */
 const beats = async (w, den, men) => { await heals(w); return w.gang(den, await now(w), TURN, { men, pays: false }); };
-const STAIR = [[0, -16, 8], [0, -13.9, 8], [0, -9.4, 4], [0, -4, 0]], FLOW = [[21.7, 57.6, -.6], [21.7, 51.6, -.6], [19.2, 51.5, 0]], FLOW_2 = [[21.7, 50.4, -.6], [21.7, 44.4, -.6], [19.2, 43.1, 0]], FLOW_3 = [[21.7, 42, -.6], [21.7, 37, 0], [21.7, 32.6, .2]];
+const STAIR = [[0, -14.7, 8], [0, -13.9, 8], [0, -9.4, 4], [0, -4, 0]], FLOW = [[21.7, 57.6, -.6], [21.7, 51.6, -.6], [19.2, 51.5, 0]], FLOW_2 = [[21.7, 50.4, -.6], [21.7, 44.4, -.6], [19.2, 43.1, 0]], FLOW_3 = [[21.7, 42, -.6], [21.7, 37, 0], [21.7, 32.6, .2]];
 export default [
   ['run', 560, async (w) => {
-    if (!(await w.arrives('black-streets/stop'))) return; await w.put(city(0, 8.05, -16), w.NORTH, 2500);
-    if (!(await goes(w, 'past the hatch along the street, and back to it', [[2.6, -16.2, 8], [-3, -16.2, 8], [0, -16, 8]]))) return;
+    if (!(await w.arrives('black-streets/stop'))) return; await w.put(city(0, 8.05, -14.7), w.NORTH, 2500);
+    if (!(await goes(w, 'past the hatch along the street, and back to it', [[2.4, -14.7, 8], [-2.6, -14.7, 8], [0, -14.7, 8]]))) return;
     await w.p.evaluate(() => { window.same = window.one.game; }); if (!(await goes(w, 'down the stair', STAIR.slice(1)))) return; w.check('without a load', await w.p.evaluate(() => window.same === window.one.game));
     if (!(await goes(w, 'into the main drain', [[3.6, 0, 0], [3.6, 6, 0]])) || !(await beats(w, 'drains.front', 3))) return;
     await goes(w, 'on along the east walkway', [[0, 20, -.6], [3.6, 21.5, 0]]); if (!(await beats(w, 'drains.middle', 3))) return;
@@ -30,7 +30,7 @@ export default [
     if (!(await beats(w, 'drains.chief', 1))) return; w.say('   it says:', await w.words());
     await w.wait(5000); if (!(await goes(w, 'through his gate', [[23, 16, -.6], [15.6, 14.4, -.6], [13, 12.1, .2], [10.4, 12.1, 0], [8.5, 12, 0]]))) return;
     await w.find(await now(w), TURN + Math.PI, "crew's chest"); if (!(await goes(w, 'by the short way to the foot of the stair', [[8.5, 11, 0], [8.5, 0, 0], [6.5, -1.4, 0], [3, -1.4, 0], [0, -3.5, 0]]))) return;
-    await goes(w, 'and up into the street', [[0, -9.4, 4], [0, -13.9, 8], [0, -16, 8]]);
+    await goes(w, 'and up into the street', [[0, -9.4, 4], [0, -13.9, 8], [0, -14.7, 8]]);
   }],
   ['find', 60, async (w) => { await w.arrives('black-streets/stop'); await w.find(city(7.2, -.25, 27.5), TURN + Math.PI / 2, 'thing in the side mouth'); }],
 ];

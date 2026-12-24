@@ -10,8 +10,8 @@ import { CISTERN, DEEP, DRY, HALL, WHEEL, v } from './where';
 export const LEVEL = 12;
 export const FRONT = 'drains.front', MIDDLE = 'drains.middle', POOL = 'drains.pool', CHIEF = 'drains.chief'; const HALF_AN_HOUR = 1800;
 const man = (id: string, x: number, z: number, y = 0, facing = Math.PI): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: v(x, y + 0.05, z), facing }), from = (den: string) => (f: Foe): boolean => f.den === den;
-/** The winch man of the sluice, three times as hard to bring down: he throws both his hooks and hauls them home, and whenever nobody keeps him busy he goes to the wheel and lets the water into his own hall */
-const MASTER = { ...OWN.winchman!, name: 'Sluice Master', elite: true, hp: OWN.winchman!.hp * 3, dmg: 1.1 };
+/** The winch man of the sluice, half as hard again to bring down (he is an elite already; the foundry's has as much): he throws both his hooks and hauls them home, and whenever nobody keeps him busy he goes to the wheel and lets the water into his own hall */
+const MASTER = { ...OWN.winchman!, name: 'Sluice Master', elite: true, hp: OWN.winchman!.hp * 1.5, dmg: 1.1 };
 export const ground: Ground = {
   id: 'the-drains', name: 'The Drains', levels: [LEVEL, LEVEL], fixed: true, rares: [], spots: SPOTS,
   camps: [

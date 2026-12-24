@@ -32,6 +32,8 @@ function corners(b: Bank, i: number, y: number): { e0: V3; e1: V3; b0: V3; b1: V
 const by = (v: V3, y: number): V3 => [v[0], y, v[2]];
 const face = (s: Shape, a: V3, c: V3, y0: number, y1: number, paint: Paint): void => s.quad(by(a, y0), by(c, y0), by(c, y1), by(a, y1), paint);
 
+/** The stair down to the drains goes through the back wall under the bay after arch 12 (../the-drains): x from, to in that arch's frame, and from which height. One of the city's own walls stood there too */
+const STAIR = { n: 12, x0: 3.4, x1: 5.4, y: 14.9 } as const, crosses = (x: number, z: number): boolean => Math.hypot(x + 55.5, z - 149.3) < 0.5;
 export function banks(s: Shape): void {
   for (const b of BANKS) for (let i = 0; i < b.frames.length; i++) {
     const f = b.frames[i]!, seed = b.first + i + (b.east ? 0 : 100), r = (k: number): number => hash2(seed + 700, k);
@@ -40,7 +42,10 @@ export function banks(s: Shape): void {
     const own = b.east && (BAYS as readonly number[]).some((n) => n === b.first + i || n + 1 === b.first + i); s.at([f[0], 0, f[1]], f[2], () => { for (const [y0, y1] of own ? [[WATER - 2, FLOOR - SLAB], [tops[ABOVE ? 3 : 2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) s.box([-3.5, y0, BACK], [3.5, y1, -2.2], WALL, { skip: 'yYz' }); });
     if (i + 1 >= b.frames.length) continue;
     // (behind the first street's homes there is none: where the street bends it stood before their walls and hid their windows)
-    { const { b0, b1 } = corners(b, i, 0); for (const [y0, y1] of b.east && (BAYS as readonly number[]).includes(b.first + i) ? [[WATER - 2, FLOOR - SLAB], [tops[ABOVE ? 3 : 2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) face(s, b0, b1, y0, y1, WALL); }
+    { const { b0, b1 } = corners(b, i, 0); for (const [y0, y1] of b.east && (BAYS as readonly number[]).includes(b.first + i) ? [[WATER - 2, FLOOR - SLAB], [tops[ABOVE ? 3 : 2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) {
+      if (!b.east || b.first + i !== STAIR.n || y0 > STAIR.y || y1 < STAIR.y) { face(s, b0, b1, y0, y1, WALL); continue; }
+      const long = Math.hypot(b1[0] - b0[0], b1[2] - b0[2]), on = (x: number): V3 => { const k = (x + 2) / long; return [b0[0] + (b1[0] - b0[0]) * k, 0, b0[2] + (b1[2] - b0[2]) * k]; }, l = on(STAIR.x0), q = on(STAIR.x1); face(s, b0, l, y0, y1, WALL); face(s, q, b1, y0, y1, WALL); face(s, l, q, y0, STAIR.y, WALL);
+    } }
     for (let j = 0; j < tops.length; j++) {
       const y = tops[j]!, { e0, e1, b0, b1 } = corners(b, i, y), mine = ours(b, i, j), down: V3 = [0, -1, 0];
       if (!mine) { s.quad(e0, e1, b1, b0, STONE, { normal: [0, 1, 0] }); face(s, e0, e1, y - SLAB, y, PIER); s.quad(by(e0, y - SLAB), by(e1, y - SLAB), by(b1, y - SLAB), by(b0, y - SLAB), UNDER, { normal: down }); }
@@ -48,9 +53,10 @@ export function banks(s: Shape): void {
       // two homes at the back, a door in the pier: what one sees of a street from the other bank
       const top = ceiling(j), dir = b.on, at: V3 = put(f, dir * 2, BACK + 0.06, y), g = b.frames[i + 1]!, to: V3 = put(g, -dir * 2, BACK + 0.06, y), l = dir > 0 ? at : to, q = dir > 0 ? to : at, turn = Math.atan2(-(q[2] - l[2]), q[0] - l[0]) / RAD, wide = Math.hypot(q[0] - l[0], q[2] - l[2]);
       s.at([(l[0] + q[0]) / 2, y, (l[2] + q[2]) / 2], turn, () => {
-        const w = wide / 2, lime = LIME[Math.floor(r(j * 9) * LIME.length)]!, high = Math.min(5.4, top - y - 0.4); s.quad([-w, 0, 0], [w, 0, 0], [w, high, 0], [-w, high, 0], lime);
+        const w = wide / 2, lime = LIME[Math.floor(r(j * 9) * LIME.length)]!, high = Math.min(5.4, top - y - 0.4); const stair = b.east && b.first + i === STAIR.n && y < STAIR.y && top > STAIR.y, half = (STAIR.x1 - STAIR.x0) / 2, sill = STAIR.y - y;
+        if (stair) { s.quad([-w, 0, 0], [w, 0, 0], [w, sill, 0], [-w, sill, 0], lime); for (const [x0, x1] of [[-w, -half], [half, w]] as const) s.quad([x0, sill, 0], [x1, sill, 0], [x1, high, 0], [x0, high, 0], lime); } else s.quad([-w, 0, 0], [w, 0, 0], [w, high, 0], [-w, high, 0], lime);
         for (const e of [-1, 1]) { const x = e * w * 0.5, door = DOORS[Math.floor(r(j * 9 + e + 2) * DOORS.length)]!; s.box([x - 0.5, 0, 0], [x + 0.5, 2.1, 0.05], door, { skip: 'zy' }); s.quad([x - e * 1.15 - 0.4, 1, 0.03], [x - e * 1.15 + 0.4, 1, 0.03], [x - e * 1.15 + 0.4, 2, 0.03], [x - e * 1.15 - 0.4, 2, 0.03], HOLE); if (high > 4.6) s.quad([x - 0.6, 3.3, 0.03], [x + 0.6, 3.3, 0.03], [x + 0.6, 4.4, 0.03], [x - 0.6, 4.4, 0.03], HOLE); }
-        s.box([-w, Math.min(2.55, high), 0], [w, Math.min(2.62, high), 0.7], IRON, { skip: 'z' });
+        for (const [x0, x1] of stair ? [[-w, -half], [half, w]] as const : [[-w, w]] as const) s.box([x0, Math.min(2.55, high), 0], [x1, Math.min(2.62, high), 0.7], IRON, { skip: 'z' });
       });
       if (r(j * 9 + 5) < 0.75) s.at(put(f, 0, -1, y), f[2], () => { const x = r(j * 9 + 6) < 0.5 ? -0.7 : 0.7; s.box([x - 0.5, 0, 0], [x + 0.5, 2.1, 0.06], DOORS[Math.floor(r(j * 9 + 7) * DOORS.length)]!, { skip: 'zy' }); s.quad([-x - 0.45, 1, 0.02], [-x + 0.45, 1, 0.02], [-x + 0.45, 2, 0.02], [-x - 0.45, 2, 0.02], HOLE); });
     }
@@ -92,7 +98,7 @@ export function wells(s: Shape): void {
       for (let i = 0; i < SHEETS.n; i++) { const m = -half! + (i + 0.5) * wide, top = 51.8 + rise! * Math.sqrt(Math.max(0, 1 - (m / half!) ** 2)) + 0.5, q = (r(i, 0) - 0.5) * 0.16; let y = SHEETS.foot + r(i, 1) * 0.9; while (y < top) { const to = Math.min(top, y + 5.4 + r(i, y) * 1.6); s.box([m - wide / 2 - 0.03, y, q - 0.02], [m + wide / 2 + 0.03, to, q + 0.02 + (Math.round(y) % 2) * 0.03], r(i, y + 1) < 0.3 ? { ...IRON, tint: [0.8, 0.75, 0.7] } : { ...IRON, scan: 'metal-green', tint: [0.8, 0.55, 0.42] }); if (to === top) break; y = to - 0.12; } }
       for (const y of [16.5, 24, 33, 42, 51]) s.box([-half!, y, 0.16], [half!, y + 0.24, 0.4], IRON);
     }); }
-  for (const [x, y, z, l, h, w, t] of gorge.walls as unknown as number[][]) s.at([x!, y!, z!], t!, () => s.box([-l! / 2, -h! / 2, -w! / 2], [l! / 2, h! / 2, w! / 2], h! > 2 ? WALL : PIER, { top: STONE }));
+  for (const [x, y, z, l, h, w, t] of gorge.walls as unknown as number[][]) if (!crosses(x!, z!)) s.at([x!, y!, z!], t!, () => s.box([-l! / 2, -h! / 2, -w! / 2], [l! / 2, h! / 2, w! / 2], h! > 2 ? WALL : PIER, { top: STONE }));
   for (const [ax, ay, az, bx, by_, bz, n, deep, wide] of gorge.flights as unknown as number[][]) {
     const turn = Math.atan2(bx! - ax!, bz! - az!) / RAD, rise = (by_! - ay!) / (n! - 1); for (let i = 0; i < n!; i++) { const k = i / (n! - 1); s.at([ax! + (bx! - ax!) * k, ay! + (by_! - ay!) * k, az! + (bz! - az!) * k], turn, () => s.box([-wide! / 2, -Math.abs(rise) - 0.06, -deep! / 2 - 0.02], [wide! / 2, 0, deep! / 2 + 0.02], STONE)); }
   }
@@ -107,13 +113,13 @@ export function gorgeSolids(): Yawed[] {
   const out: Yawed[] = [], add = ([x, , z]: V3, y0: number, y1: number, hx: number, hz: number, turn: number): void => { out.push({ x, y: (y0 + y1) / 2, z, hx, hy: (y1 - y0) / 2, hz, yaw: turn * RAD }); };
   for (const b of BANKS) b.frames.forEach((f, i) => {
     add(put(f, 0, (BACK - 1) / 2, 0), WATER - 2, SPRING, 2, (-1 - BACK) / 2, f[2]); const g = b.frames[i + 1]; if (!g) return;
-    const t = (f[2] + g[2]) / 2, m: V3 = [(f[0] + g[0]) / 2, 0, (f[1] + g[1]) / 2], c: Frame = [m[0], m[2], t], half = Math.hypot(g[0] - f[0], g[1] - f[1]) / 2; add(put(c, 0, BACK - 1.6, 0), WATER - 2, SPRING + 11, half + 1, 1.5, t); for (const y of tops) add(put(c, 0, (BACK + 1) / 2, 0), y - SLAB, y, half + 0.1, (1 - BACK) / 2, t);
+    const t = (f[2] + g[2]) / 2, m: V3 = [(f[0] + g[0]) / 2, 0, (f[1] + g[1]) / 2], c: Frame = [m[0], m[2], t], half = Math.hypot(g[0] - f[0], g[1] - f[1]) / 2; if (!b.east || b.first + i !== STAIR.n) add(put(c, 0, BACK - 1.6, 0), WATER - 2, SPRING + 11, half + 1, 1.5, t); else { const l = STAIR.x0 - half, q = STAIR.x1 - half; add(put(c, (l - half - 1) / 2, BACK - 1.6, 0), WATER - 2, SPRING + 11, (l + half + 1) / 2, 1.5, t); add(put(c, (q + half + 1) / 2, BACK - 1.6, 0), WATER - 2, SPRING + 11, (half + 1 - q) / 2, 1.5, t); add(put(c, (l + q) / 2, BACK - 1.6, 0), FLOOR, SPRING + 11, (q - l) / 2, 1.5, t); } for (const y of tops) add(put(c, 0, (BACK + 1) / 2, 0), y - SLAB, y, half + 0.1, (1 - BACK) / 2, t);
   });
   // the rock round the gate's stair and round the open hole before the station: the light does not know the city's land, and the sun would come straight through it
   for (const [x, , z, , , , turn, half] of ENDS) { add([x!, 0, z!], WATER - 2, 60, half!, 0.2, turn!); }
   GATE.slice(1).forEach(([bx, bz], i) => { if (i === 2) return; const [ax, az] = GATE[i]!, dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz), turn = Math.atan2(-dz, dx) / RAD, [ox, oz] = [dz / l, -dx / l]; add([(ax + bx) / 2 + ox * 1.6, 0, (az + bz) / 2 + oz * 1.6], WATER - 2, 64, l / 2 + 1.5, 1.5, turn); });
   for (const [x, z, hx, hz] of [[-97, 25, 3, 20], [-62, 25, 3, 16]] as const) add([x, 0, z], WATER - 2, 64, hx, hz, 0);
-  for (const [x, y, z, l, h, w, t] of gorge.walls as unknown as number[][]) if (l! * h! * w! > 1) out.push({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, yaw: t! * RAD });
+  for (const [x, y, z, l, h, w, t] of gorge.walls as unknown as number[][]) if (l! * h! * w! > 1 && !crosses(x!, z!)) out.push({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, yaw: t! * RAD });
   return out;
 }
 
