@@ -23,9 +23,9 @@ export function overWhenStopped(chrome, dir) {
 }
 
 /** `ready`: code that is true once the page may be timed. An error in the page is thrown here. `free`: pictures come as fast as they can, not 60 a second. */
-export async function withPage(address, ready, work, { free = false } = {}) {
+export async function withPage(address, ready, work, { free = false, /** what the page says is wrong is written out, and ends nothing */ lets = false } = {}) {
   const port = 47800 + (process.pid % 90), dir = mkdtempSync(join(tmpdir(), 'nd-bench-'));
-  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--window-size=1440,900', ...(free ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : []), 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--window-size=1440,900', ...(free ? ['--disable-frame-rate-limit', '--disable-gpu-vsync', '--enable-webgpu-developer-features'] : []), 'about:blank'], { stdio: 'ignore' });
   let ws;
   // (ended from outside, for example because a quiet window is over: the browser goes too)
   const calm = overWhenStopped(chrome, dir);
@@ -47,9 +47,9 @@ export async function withPage(address, ready, work, { free = false } = {}) {
       return r.result?.value;
     };
     await send('Runtime.enable'); await send('Page.enable'); await send('Page.navigate', { url: address });
-    for (const until = Date.now() + 90_000; !(await ask(ready).catch(() => false)); await wait(400)) if (wrong.length || Date.now() > until) throw new Error(`the page did not start. ${wrong[0] ?? ''}`);
-    const done = await work({ ask, slow: (rate) => send('Emulation.setCPUThrottlingRate', { rate }), hold: (code, key, n) => send('Input.dispatchKeyEvent', { type: 'keyDown', code, key, windowsVirtualKeyCode: n }) });
-    if (wrong.length) throw new Error(wrong[0]);
+    for (const until = Date.now() + 90_000; !(await ask(ready).catch(() => false)); await wait(400)) if ((!lets && wrong.length) || Date.now() > until) throw new Error(`the page did not start. ${wrong[0] ?? ''}`);
+    const done = await work({ ask, send, slow: (rate) => send('Emulation.setCPUThrottlingRate', { rate }), hold: (code, key, n) => send('Input.dispatchKeyEvent', { type: 'keyDown', code, key, windowsVirtualKeyCode: n }) });
+    if (wrong.length && !lets) throw new Error(wrong[0]); for (const x of new Set(wrong)) console.log(`the page said: ${x.slice(0, 300)}`);
     return done;
   } finally { ws?.close(); await over(chrome, dir); calm(); }
 }
