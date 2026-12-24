@@ -45,6 +45,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'teahouse-neon', text: '茶館', gloss: 'teahouse', style: 'neon', vertical: true, fg: '#ff4fb0' },
   { id: 'kowloon-cyan', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#35f0e0' },
   { id: 'kowloon-red', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#ff3a2a' },
+  { id: 'own-name', text: '任濤', gloss: 'Ren Tao, his own name over the Night Market (what Complaint Number One pays)', style: 'neon', vertical: true, fg: '#ff3a2a' },
   { id: 'temple', text: '福德廟', gloss: 'Fook Tak temple (the Earth God)', style: 'paint', fg: '#f2c14a', bg: '#3a0d08', font: 'kai' },
   { id: 'bounty', text: '懸賞榜', gloss: 'bounty board', style: 'paint', fg: '#f0e2b8', bg: '#7a1410', font: 'kai' },
   { id: 'tea', text: '茶', gloss: 'tea', style: 'box', fg: '#f4f1e0', bg: '#1f7a4c' },
