@@ -22,7 +22,7 @@ export const zone: Ground = {
   jobs: [
     { id: TOLL, name: 'A toll for the wind', text: 'Beat the men who take money at the bridge', of: 3, counts: (f) => f.den === TOLL, at: M },
     workOf('kite-fall.again', 'Up again', 'Let the mended kite go again', { kind: 'bring', take: { at: { ...by('mends'), x: by('mends').x + 1 }, word: 'Take the kite' }, give: { at: S.end!.at, word: 'Let it go' }, to: 'Over the long bridge to the platform' }),
-    workOf('kite-fall.name', 'Whose name is on it?', 'Look at the kites on the racks', { kind: 'find', at: [at(206.9, -37.6), at(212.6, 14.2), at(218.2, -26.8)], word: 'Read the name', no: 'It is somebody else\'s.' }),
+    workOf('kite-fall.name', 'Whose name is on it?', 'Look at the kites on the racks', { kind: 'find', at: [at(206.9, -37.6), at(214.9, 14.2), at(218.2, -26.8)], word: 'Read the name', no: 'It is somebody else\'s.' }),
     workOf('kite-fall.red', 'Before it lands', 'Run to where the red one comes down', { kind: 'run', word: 'Start running', secs: 26, through: [at(200.9, -45), at(201, -36), at(202.6, -26), at(203, -19), at(204.6, -14), at(207.6, -7.6), at(209.6, 1), at(213.6, 9)] }),
   ],
 };

@@ -22,6 +22,11 @@ export default [
     await comes(w, [201, Y, -42], w.SOUTH); const had = await paid(w); await w.put([201.4, Y, -39.6], w.WEST, 1500); await takes(w, 'the mender hands him a kite'); await w.put([176, 330, 71.4], w.WEST, 1500); await w.e.walk(171.6, 68.2, .4, 12, { flat: true });
     await takes(w, 'and he lets it go from the platform'); w.check('that is paid', (await paid(w)) > had, w.text(await w.is()));
   }],
+  // (the yard's contracts come one after another: the toll, the kite, the names, the run)
+  ['names', 200, async (w) => {
+    await comes(w, [201, Y, -42], w.SOUTH); const had = await paid(w); for (const [x, z, f] of [[205.9, -37.6, w.EAST], [215.4, 14.8, w.WEST], [217.1, -26.8, w.EAST]]) { if ((await paid(w)) > had) break; await w.put([x, Y, z], f, 1200); const v = await w.until((q) => q.use, 4); w.say(`   kites at ${x}, ${z}: ${v.use ?? 'nothing to read'}`); if (v.use) { await w.key('KeyE'); await w.wait(1500); } }
+    w.check('one of the names is the right one, and that is paid', (await paid(w)) > had, w.text(await w.is()));
+  }],
   ['red', 200, async (w) => {
     await comes(w, [201, Y, -42], w.SOUTH); const had = await paid(w); await w.put([200.9, Y, -45.4], w.SOUTH, 1500); await takes(w, 'the run is to be had'); for (const [x, z] of [[201, -36], [202.6, -26], [203, -19], [204.6, -14], [207.6, -7.6], [209.6, 1], [213.6, 9]]) await w.e.walk(x, z, .7, 12, { flat: true, run: true }); await w.wait(1500);
     w.check('he is there in time', (await paid(w)) > had, w.text(await w.is()));
