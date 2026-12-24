@@ -8,7 +8,7 @@ const TOP = [['the bridge under the last stair', -177, 360, -160.4, -170, -162.5
 /** over a drawn railing with a drop behind it: his freedom goes over those as well */ const RAILS = [['the lofts\' railing on the mill roofs, to the east', 144.2, 440.7, -196.2, 158, -196.5], ['the lofts\' railing on the mill roofs, to the south', 142.3, 440.7, -174.6, 142.6, -160]];
 const is = (w) => w.p.evaluate(() => { const g = window.one.game, h = g.hero, f = g.fight.fighter; return { x: h.pos.x, y: h.pos.y, z: h.pos.z, st: h.st, down: h.grounded || h.st === 'swim' || h.st === 'hang', dead: !!h.dead || !!f.down, hp: Math.round(f.hp), most: Math.round(f.maxHp), roams: h.roams }; });
 const at = (v) => `${v.x.toFixed(1)}, ${v.y.toFixed(1)}, ${v.z.toFixed(1)} ${v.st}`;
-const leaps = async (w, [what, x, y, z, tx, tz]) => {
+export const leaps = async (w, [what, x, y, z, tx, tz]) => {
   await w.put([x, y + .1, z], Math.atan2(tx - x, tz - z), 1500); await w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
   const from = await is(w); if (!w.check(`${what}: he stands there and is free`, from.down && from.roams && Math.abs(from.y - y) < 2, at(from))) return;
   let dead = false, umbrella = false, v = from, last = from, jump = 0; const looks = async () => { v = await is(w); dead ||= v.dead; umbrella ||= v.st === 'glide'; jump = Math.max(jump, Math.hypot(v.x - last.x, v.y - last.y, v.z - last.z)); last = v; };

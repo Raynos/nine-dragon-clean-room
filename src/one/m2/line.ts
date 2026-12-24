@@ -108,7 +108,7 @@ export class SixTen {
   private moves(): void {
     const { city, train } = this, { hero, fight } = city; if ((this.looked += M.tick) > LOOKS) { this.looked = 0; train.clears(); } this.signals();
     city.cam.ease(this.rides.tick(hero)); train.moved(); this.his?.tick(); this.wears(); this.nine.lets(hero); this.hooks.moved(); this.way.tick();
-    if ((city as { filmed?: boolean }).filmed || hero.dead) return; const y = this.point(0, 0, 0).y;
+    /* (while he waits for it on the footbridge he is in the free city, where a fall is his umbrella's: whoever leapt there 12 m under its roofs, anywhere near, died in the air) */ if ((city as { filmed?: boolean }).filmed || hero.dead || hero.roams) return; const y = this.point(0, 0, 0).y;
     const hangs = hero.st === 'hang' && hero.pos.y < y - LEDGE; if (!hero.grounded && !hangs) { if (!hero.hook && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
     // (beside it lies a ledge from which nobody gets up again: after a while there he is on the roof he fell from, as far from the men as it goes)
     this.low = !train.aboard && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < LOW) return; this.low = 0; if (this.his && !this.his.yielded) { this.again(); return; }
