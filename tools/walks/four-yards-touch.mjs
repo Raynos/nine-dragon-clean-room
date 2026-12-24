@@ -3,8 +3,8 @@
 export const touch = true, save = 'after-mission-6', as = { level: 16, coins: 60 }, size = { width: 390, height: 844 };
 export const reads = [['src/districts/bell-round/where.ts', 'STANDS: boolean = false', 'STANDS: boolean = true']];
 const STICK = [86, 640], S = 0, E = Math.PI / 2;
-/** where a word stands on the screen: the middle of the smallest thing that says it */
-const word = (w, says) => w.p.evaluate((says) => { const all = [...document.querySelectorAll('body *')].filter((e) => (e.textContent ?? '').trim().includes(says)).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height && r.x >= 0 && r.right <= innerWidth && r.y >= 0 && r.bottom <= innerHeight).sort((a, b) => a.width * a.height - b.width * b.height)[0]; return all ? [all.x + all.width / 2, all.y + all.height / 2] : null; }, says);
+/** the box with these words, if nothing lies over it: its middle (as in rooms-seven.mjs) */
+const word = (w, says) => w.p.evaluate((says) => { for (const e of document.querySelectorAll('.hint-box')) { const r = e.getBoundingClientRect(); if (!r.width || !e.textContent.includes(says)) continue; const x = r.x + r.width / 2, y = r.y + r.height / 2, top = document.elementFromPoint(x, y); if (top && (top === e || e.contains(top))) return [x, y]; } return null; }, says);
 /** by the thumb to a place; the lens turns as the other thumb would drag it */
 async function goes(w, x, z, near = .6, secs = 16) {
   const end = Date.now() + secs * 1000; let v = await w.is(), down = false;
