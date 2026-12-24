@@ -1,5 +1,6 @@
 // What stands in the middle of the street of shut stalls: the mast of an old ship, where whoever shuts for good hangs up the key. Three iron hoops full of keys and locks on red thread turn on it in the
 // wind from the sea (wheel.ts), high enough to walk under. Behind it stands her capstan, down by the railing her anchor, and on its chain are the locks that nobody has a key for any more.
+import { atOnce } from '../../core/breath';
 import type { Solid } from '../../core/place';
 import type { Block } from '../../look/kit/block';
 import { lantern } from '../../look/parts/parts';
@@ -28,11 +29,14 @@ export function key(s: Shape, long: number, paint: Paint): void {
 export function lock(s: Shape, high: number, paint: Paint): void { const w = high * .36; s.box([-w, -high, -w * .36], [w, -high * .38, w * .36], paint, { bevel: high * .04 }); s.tube([[-w * .62, -high * .4, 0], [-w * .55, -high * .1, 0], [0, 0, 0], [w * .55, -high * .1, 0], [w * .62, -high * .4, 0]], high * .055, metal(2), 5); s.box([-high * .05, -high * .78, w * .36], [high * .05, -high * .58, w * .39], IRON); }
 
 /** one hoop with all that hangs on it, round 0 at its own height */
-export function hoop(k: number): Shape {
+export const hoop = (k: number): Shape => atOnce(hooping(k));
+/** the same thread by thread (core/breath.ts) */
+export function* hooping(k: number): Generator<undefined, Shape> {
   const { r, threads, from, to } = HOOPS[k]!, s = new Shape(), d = dice(71 + k * 13), n = 40, round = (a: number, q: number, y = 0): V3 => [Math.cos(a) * q, y, Math.sin(a) * q];
   s.tube(Array.from({ length: n + 1 }, (_, i) => round(i / n * Math.PI * 2, r)), .05, IRON, 6); s.tube([[0, -.16, 0], [0, .16, 0]], .26, IRON, 10, true);
   for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; s.tube([round(a, .2), round(a, r)], .03, IRON, 5); s.tube([round(a, r * .96, .03), round(a, .2, .95)], .012, IRON, 3); }
   for (let i = 0; i < threads; i++) {
+    yield;
     const a = (i + d() * .5) / threads * Math.PI * 2, long = from + (to - from) * (.5 + .5 * Math.sin(a * 3 + k * 2)) * (.72 + d() * .28), own = Math.floor(d() * 90); s.at(round(a, r), -a * 180 / Math.PI + 90, () => {
       s.tube([[0, 0, 0], [0, -long, 0]], .009, THREAD, 3); for (let y = -.22 - d() * .2, q = 0; y > -long + .3; y -= .2 + d() * .13, q++) s.at([(q % 2 ? 1 : -1) * .035, y, 0], d() * 360, () => { key(s, .24 + d() * .16, metal(own + q * 3)); });
       s.at([0, -long, 0], d() * 360, () => { if (i % 3 === 1) key(s, .5, metal(own)); else lock(s, .2 + d() * .1, metal(own + 1)); });

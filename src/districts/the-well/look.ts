@@ -2,7 +2,7 @@
 // solid is in shapes.ts, which a worker reckons; where the art stands, in stands.ts.
 import type * as THREE from 'three/webgpu';
 import type { Game } from '../../../pages/one/types';
-import { between } from '../../core/breath';
+import { between, some } from '../../core/breath';
 import { openKitchenStreet } from '../../look/catalogue/kitchen-street';
 import { layLuggage } from '../../look/catalogue/luggage';
 import { openNightMarket } from '../../look/catalogue/night-market';
@@ -23,7 +23,7 @@ import { BAGS, KITCHEN, LOADS, NIGHT, WEST, type Put } from './stands';
 import { AT, RAD, on } from './where';
 import { zone } from './zone';
 
-function lay<K extends string>(g: Green, props: { put(g: Green, name: K, o?: { dirt?: number }): number }, all: readonly Put<K>[]): void { for (const [name, deg, r, turn, y = 0, by = 0] of all) g.at([...on(deg, r, y, by)] as [number, number, number], deg + turn, () => props.put(g, name, { dirt: 0.65 })); }
+const lay = <K extends string>(g: Green, props: { put(g: Green, name: K, o?: { dirt?: number }): number }, all: readonly Put<K>[]): Generator<undefined, void> => some(all, ([name, deg, r, turn, y = 0, by = 0]) => { g.at([...on(deg, r, y, by)] as [number, number, number], deg + turn, () => props.put(g, name, { dirt: 0.65 })); });
 /** What draws its line in the damp slabs of the first street: the neon, red and green, and the lamps in the open shops. (From the bridge round to the crooked house, up to the first floor) */
 const shining = (lamps: readonly Lamp[], most: number): Lamp[] => {
   const turn = (l: Lamp): number => Math.atan2(l.at[0], l.at[2]) / RAD, near = lamps.filter((l) => l.at[1] > 1 && l.at[1] < 6.5 && turn(l) < 6 && turn(l) > -62 && Math.hypot(l.at[0], l.at[2]) < 41.5), neon = near.filter((l) => l.kind === 'sign');
@@ -36,7 +36,7 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
     const [west, kitchen, night, own, bags, school] = await Promise.all([openWestMarket(), openKitchenStreet(...KITCHEN.map(([name]) => name)), openNightMarket(...NIGHT.map(([name]) => name), 'bird-cages'), openWell(), layLuggage(BAGS), layLuggage([{ name: 'satchel', at: [0, -0.5, 0], paint: 'brown' }])]);
     await between((function* (): Generator<undefined, void> {
       const [a, b, c, w] = [new Green(), new Green(), new Green(), new Green()];
-      yield; lay(a, west, WEST); for (const [name, x, z, turn, y = 0] of LOADS) a.at([x, y, z], turn, () => west.put(a, name, { dirt: 0.65 })); yield; lay(b, kitchen, KITCHEN); lay(c, night, NIGHT); if (GANGWAY.shut) w.at([GANGWAY.at[0], 0, GANGWAY.at[1]], GANGWAY.turn, () => own.put(w, 'lift-gate', { dirt: 0.3 })); onSide(w, () => { for (const [name, { u, y }] of [['rope-neon', SIGN], ['rope-tubes', SIGN], ['teal-peel', PEEL]] as const) w.at([u, y, 0.1], 0, () => own.put(w, name, { dirt: 0.3 })); }); yield;
+      yield; yield* lay(a, west, WEST); for (const [name, x, z, turn, y = 0] of LOADS) a.at([x, y, z], turn, () => west.put(a, name, { dirt: 0.65 })); yield; yield* lay(b, kitchen, KITCHEN); yield* lay(c, night, NIGHT); if (GANGWAY.shut) w.at([GANGWAY.at[0], 0, GANGWAY.at[1]], GANGWAY.turn, () => own.put(w, 'lift-gate', { dirt: 0.3 })); onSide(w, () => { for (const [name, { u, y }] of [['rope-neon', SIGN], ['rope-tubes', SIGN], ['teal-peel', PEEL]] as const) w.at([u, y, 0.1], 0, () => own.put(w, name, { dirt: 0.3 })); }); yield;
       /** what hangs on a hook: its own top just under it */
       const hung = <K extends string>(props: { put(g: Green, name: K, o?: { dirt?: number }): number; mesh(g: Green): THREE.Object3D }, all: readonly (readonly [K, V3, number])[]): THREE.Object3D => { const g = new Green(); for (const [name, at, turn] of all) g.at([...at] as [number, number, number], turn, () => props.put(g, name, { dirt: 0.6 })); const m = props.mesh(g); m.frustumCulled = true; return m; };
       const loads: Record<Load, THREE.Object3D> = {

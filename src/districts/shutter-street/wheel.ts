@@ -1,10 +1,11 @@
 // The hoops of keys on the mast turn: slowly by themselves, faster in a gust from the sea, and when somebody runs through under them they are set going and ring for a while.
 import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../../pages/one/types';
+import { between } from '../../core/breath';
 import type { Vec } from '../../core/hook';
 import type { Shape } from '../../look/parts/shape';
 import { PAGE } from '../../sound/page';
-import { HOOPS, MAST, hoop, pennant } from './keys';
+import { HOOPS, MAST, hoop, hooping, pennant } from './keys';
 import { Y } from './plan';
 
 /** how hard the wind blows from the sea, 0 to 1 */ export const gust = (t: number): number => Math.max(0, Math.sin(t * .23) * .6 + Math.sin(t * .071 + 2) * .5 + Math.sin(t * .61) * .15);
@@ -12,7 +13,9 @@ import { Y } from './plan';
 export class Wheel {
   readonly movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; t = 0; /** 0 to 1: how much of a push is left */ push = 0;
   private readonly turned = HOOPS.map((_, i) => i * 1.3); private readonly m = Array.from({ length: HOOPS.length + 1 }, () => new THREE.Matrix4()); private readonly e = new THREE.Euler(0, 0, 0, 'YXZ'); private readonly q = new THREE.Quaternion(); private readonly v = new THREE.Vector3(); private readonly one = new THREE.Vector3(1, 1, 1);
-  constructor() { this.movers = [...HOOPS.map((_, k) => hoop(k)), pennant()].map((shape, i) => ({ shape, at: (_s: number, to: THREE.Matrix4) => { to.copy(this.m[i]!); } })); this.puts(0); }
+  /** the same with its hoops made a few threads in each picture */
+  static async making(): Promise<Wheel> { const all: Shape[] = []; for (const k of HOOPS.keys()) all.push(await between(hooping(k))); return new Wheel(all); }
+  constructor(hoops: readonly Shape[] = HOOPS.map((_, k) => hoop(k))) { this.movers = [...hoops, pennant()].map((shape, i) => ({ shape, at: (_s: number, to: THREE.Matrix4) => { to.copy(this.m[i]!); } })); this.puts(0); }
   /** somebody at `at` moves `fast` m/s: under the lowest hoop that sets them going */
   passes({ x, y, z }: Vec, fast: number, dt: number): void { if (fast > 1 && y > Y - 1 && y < Y + 11 && Math.hypot(x - MAST[0], z - MAST[1]) < HOOPS[0].r + .5) this.push = Math.min(1, this.push + dt * fast * .16); }
   /** how lively they ring, 0 to 1 */ get rings(): number { return Math.min(1, .12 + gust(this.t) * .3 + this.push * .8); }
