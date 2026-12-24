@@ -15,7 +15,7 @@ import { toSun } from '../../src/look/light/hours';
 import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '../../src/look/parts/boards';
 import { paneMaterial, paneMesh, roomPictures } from '../../src/look/parts/panes';
 import { dirtPictures, scanMaterial } from '../../src/look/scans/material';
-import { inTurn, onceHeMoves } from '../../src/core/moves';
+import { sendsWith } from '../../src/look/finer';
 import { SCANS, Scans } from '../../src/look/scans/scans';
 import { aheadOf } from '../../src/look/ahead';
 import { forgetsLoose } from '../../src/zone/city/forgets';
@@ -38,8 +38,7 @@ export class Screen {
     const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
     renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; thinShadows(); halfShapes(); await renderer.init(); onePass(renderer); plainShadows(renderer); const shaders = inBackground(renderer);
     const [scans, dirt, rooms] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), matchMedia('(pointer: coarse)').matches), dirtPictures(), roomPictures()]);
-    /* (after the signs, the stalls and the faces: he walks up to those first) */ void onceHeMoves().then(() => inTurn(() => scans.sharpen(() => new Promise((r) => requestAnimationFrame(r)))));
-    return new Screen(renderer, ask, shaders, { scans, dirt, rooms });
+    const screen = new Screen(renderer, ask, shaders, { scans, dirt, rooms }); sendsWith(renderer, screen.camera); scans.sharpen(); return screen;
   }
   private readonly size = (): void => { const { renderer, camera, ask } = this, w = Number(ask.get('w')) || innerWidth, h = Number(ask.get('h')) || innerHeight; renderer.setPixelRatio(Number(ask.get('ratio')) || Math.min(devicePixelRatio, 1.5)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
 

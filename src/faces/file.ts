@@ -5,7 +5,7 @@ import { atOnce, between } from '../core/breath';
 import { unpack } from '../core/packed';
 import * as THREE from 'three/webgpu';
 import { whole } from '../look/let-go';
-import { compressed } from '../look/pictures';
+import { faceAt } from '../look/pictures';
 import type { Look } from './person';
 
 /** a phone's screen shows no pores: it gets the pictures of half the size for the close head too */
@@ -54,7 +54,7 @@ const skinOf = (name: string, what: string): string => (urls[`./heads/${name}/${
 /** Nobody is on the screen (he goes to another place): the heads' pictures leave the graphics card, for each person with a close head some 8 MB on Macs and phones and 17 on most PCs, for everybody else a quarter of that. The next body that wears them has them fetched again (let-go.ts) */
 export function headsRest(): void { for (const p of pictures.values()) void p.then((t) => t.dispose()).catch(() => { /* (it never came) */ }); }
 async function fetched(path: string, colour: boolean): Promise<THREE.Texture> {
-  const p = await (path.endsWith('.ktx2') ? compressed(url(path)) : new THREE.TextureLoader().loadAsync(url(path)));
+  const p = await (path.endsWith('.ktx2') ? faceAt(url(path), !path.includes('-half.')) : new THREE.TextureLoader().loadAsync(url(path)));
   p.flipY = false; p.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; p.anisotropy = 8;
   return p;
 }

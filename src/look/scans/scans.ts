@@ -12,7 +12,8 @@ import { decoders, type Idle } from '../../draw/idle';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { texture } from 'three/tsl';
 import { whole } from '../../core/ktx-cut';
-import { gently } from '../../core/moves';
+import { asked } from '../plain';
+import { finer, good, laid, RANK, sends, slices } from '../finer';
 import list from './sets.json';
 
 export interface ScanSet { id: string; kind: string; metres: number; note: string; mean: number[]; rough: number;
@@ -87,29 +88,29 @@ export class Scans {
   private decoded(file: Uint8Array<ArrayBuffer>): Promise<THREE.CompressedTexture> { return new Promise<THREE.CompressedTexture>((done, no) => { this.loader.parse(file.buffer, (t) => done(t as THREE.CompressedTexture), no); }).finally(() => { this.idle.rests(); }); }
 
   /**
-   * Fetches the sharpest step of all that is here and shows it. The new pictures go to the graphics chip one layer at a time, `turn` between
-   * two of them, and take the place of the old ones when they are whole: until then nothing changes. If one does not come, all stays as it is.
+   * Fetches the sharpest step of all that is here, a layer at a time when it is their turn (finer.ts), into a new picture beside the old one, and shows it when
+   * all its layers are up: until then nothing changes. If one does not come, all stays as it is.
    */
-  async sharpen(turn: () => Promise<unknown>): Promise<void> {
+  sharpen(): void {
     if (!this.low.size || this.here.size !== SCANS.length) return;
     for (const kind of KINDS) {
-      let all: THREE.CompressedArrayTexture | null = null; const was = this[kind];
-      const files = SCANS.map(({ id }) => [id, `./files/${id}.${kind}.ktx2`] as const);
-      // (four on their way at a time: the streets he walks into want the line too)
-      const one = async ([id, at]: (typeof files)[number]): Promise<THREE.CompressedTexture> => { const sharp = await got((urls[at] as [string, string])[1]); return gently(() => this.decoded(whole(this.low.get(`${id}.${kind}`)!, sharp)), 30); };
-      for (let i = 0; i < files.length; i += 4) for (const [j, more] of files.slice(i, i + 4).map((f) => { const p = one(f); /* (one fails while another is waited for: whoever waits hears of it) */ p.catch(() => {}); return p; }).entries()) {
-        const t = await more;
-        const steps = t.mipmaps as unknown as Steps; if (!all) { all = this.empty(kind, t, steps); all.onUpdate = null; }
-        place(all.mipmaps as never, steps, i + j); t.dispose(); all.addLayerUpdate(i + j); all.needsUpdate = true; this.renderer.initTexture(all); await turn();
-      }
-      for (const s of all!.mipmaps as unknown as Steps) s.data = NONE;
-      this.bytes += all!.userData.bytes - was.userData.bytes; (this as unknown as Record<Kind, THREE.CompressedArrayTexture>)[kind] = all!; this.nodes[kind]!.value = all!; was.dispose();
-      for (const [id] of files) this.low.delete(`${id}.${kind}`);
+      let all: THREE.CompressedArrayTexture | null = null, card: GPUTexture | null = null, up = 0;
+      for (const [layer, { id }] of SCANS.entries()) finer(RANK.walls, async () => {
+        const name = `${id}.${kind}`, sharp = await asked(() => got((urls[`./files/${name}.ktx2`] as [string, string])[1])), low = this.low.get(name)!; this.low.delete(name); return this.decoded(whole(low, sharp));
+      }, async (t) => {
+        const steps = t.mipmaps as unknown as Steps; if (!all) { await good(); const x = this.empty(kind, t, steps, true); card = laid(x); all = card ? x : this.empty(kind, t, steps); }
+        const parts = card && slices(steps); if (parts) await sends(steps, parts, card!, layer);
+        else { /* (without WebGPU three sends it, a layer in each picture of the game) */ await good(); place(all.mipmaps as never, steps, layer); all.addLayerUpdate(layer); all.needsUpdate = true; this.renderer.initTexture(all); }
+        t.dispose(); if (++up < SCANS.length) return; await good();
+        const was = this[kind]; for (const s of all.mipmaps as unknown as Steps) s.data = NONE;
+        this.bytes += all.userData.bytes - was.userData.bytes; (this as unknown as Record<Kind, THREE.CompressedArrayTexture>)[kind] = all; this.nodes[kind]!.value = all; was.dispose();
+      });
     }
   }
-  private empty(kind: Kind, from: THREE.CompressedTexture, steps: Steps): THREE.CompressedArrayTexture {
-    const all = steps.map(({ data, width, height }) => ({ data: new Uint8Array(data.length * SCANS.length), width, height })), into = new THREE.CompressedArrayTexture(all as never, steps[0].width, steps[0].height, SCANS.length, from.format, from.type);
-    into.userData.bytes = all.reduce((n, s) => n + s.data.length, 0);
+  /** room for all layers. `hollow`: only on the card, not in the page */
+  private empty(kind: Kind, from: THREE.CompressedTexture, steps: Steps, hollow = false): THREE.CompressedArrayTexture {
+    const all = steps.map(({ data, width, height }) => ({ data: hollow ? NONE : new Uint8Array(data.length * SCANS.length), width, height })), into = new THREE.CompressedArrayTexture(all as never, steps[0].width, steps[0].height, SCANS.length, from.format, from.type);
+    into.userData.bytes = steps.reduce((n, s) => n + s.data.length * SCANS.length, 0);
     into.name = `Scans • ${kind}`;
     into.colorSpace = kind === 'colour' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     into.wrapS = into.wrapT = THREE.RepeatWrapping;

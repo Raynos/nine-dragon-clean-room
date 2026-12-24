@@ -30,5 +30,7 @@ export function letsGo<T extends THREE.CompressedTexture>(t: T, again: () => Pro
 }
 /** when the picture has its bytes, or is up on the chip */
 export const whole = (t: THREE.Texture): Promise<void> => away.get(t)?.comes() ?? Promise.resolve();
-/** The same picture with one step more, `from`, takes the place of the one that is there, in every material at once. Off the chip nothing is done: whoever wants it again gets the sharper one from `again` */
-export function grows(t: THREE.CompressedTexture, from: THREE.CompressedTexture): void { const a = away.get(t); if (a?.off()) return; a?.back(); t.dispose(); takes(t, from); t.needsUpdate = true; }
+/** it was up and is off the chip again: nobody shows it now */
+export const isOff = (t: THREE.Texture): boolean => !!away.get(t)?.off();
+/** The same picture with one step more, `from`, takes the place of the one that is there, in every material at once. Off the chip nothing is done (false): whoever wants it again gets the sharper one from `again` */
+export function grows(t: THREE.CompressedTexture, from: THREE.CompressedTexture): boolean { const a = away.get(t); if (a?.off()) return false; a?.back(); t.dispose(); takes(t, from); t.needsUpdate = true; return true; }
