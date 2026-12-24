@@ -5,6 +5,7 @@ import type { AudioEngine } from '../../audio/engine';
 import type { WorkSound } from '../../audio/work-sounds';
 import { TUNES } from '../../zone/radio/heard';
 import { lampAt } from './dressing';
+import { endless } from '../../core/ends';
 
 /** `every`: s between two of them, from and to. `work`: at work, with a pitch; `once`: any sound of the game; `radio`: which tune of the old radio plays on and on */
 export type Home = { readonly every: readonly [number, number] } & ({ readonly work: WorkSound; readonly pitch?: number } | { readonly once: string }) | { readonly radio: number };
@@ -27,7 +28,7 @@ export function homes(game: Pick<Game, 'sound' | 'hero'>, audio: () => AudioEngi
       const bus = radio && !box ? audio()?.into('ambience') : null; if (bus) { const { ctx, to: end } = bus, out = ctx.createGain(), to = ctx.createBiquadFilter(); to.type = 'lowpass'; to.frequency.value = 620; out.gain.value = 0; to.connect(out).connect(end); box = { ctx, out, to }; }
       if (!box) return; box.out.gain.setTargetAtTime(radio ? .5 * (1 - far(radio.at, p) / NEAR) : 0, box.ctx.currentTime, .15); if (!radio) return;
       const t = TUNES[(radio.home as { radio: number }).radio]!, now = box.ctx.currentTime; if (radio.next < now) radio.next = now + .05;
-      while (radio.next < now + .2) { const a = t.line[radio.n % t.line.length], b = t.bass?.[radio.n % t.bass.length]; if (a != null) note(t.root * 2 ** (a / 12), t.wave, radio.next, t.lasts, t.loud); if (b != null) note(t.root * 2 ** (b / 12) * 2, 'triangle', radio.next, t.lasts * 1.6, .2); radio.n++; radio.next += 1 / t.pace; }
+      let n = 0; while (radio.next < now + .2 && ++n <= 1000) { const a = t.line[radio.n % t.line.length], b = t.bass?.[radio.n % t.bass.length]; if (a != null) note(t.root * 2 ** (a / 12), t.wave, radio.next, t.lasts, t.loud); if (b != null) note(t.root * 2 ** (b / 12) * 2, 'triangle', radio.next, t.lasts * 1.6, .2); radio.n++; radio.next += 1 / t.pace; } if (n > 1000) endless('the notes behind a wall', 1000);
     },
     stop() { box?.out.disconnect(); box = null; },
   };

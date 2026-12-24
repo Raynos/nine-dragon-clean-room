@@ -2,6 +2,7 @@
 // and nothing high gets through it.
 import { streetTune } from '../../sound/tunes';
 import { DIAL, type Tuning } from './tuning';
+import { endless } from '../../core/ends';
 
 /** a station: steps in a second, how its notes sound, and the notes themselves (half tones over its root; null: a rest) */
 interface Tune { pace: number; root: number; wave: OscillatorType; lasts: number; loud: number; slides?: boolean; line: readonly (number | null)[]; bass?: readonly (number | null)[]; ticks?: number }
@@ -28,7 +29,7 @@ export class Heard {
   draw(q: Tuning, loud: number, tuning: boolean): void {
     const { ctx } = this, now = ctx.currentTime, to = (p: AudioParam, v: number, soon = .04): void => { p.setTargetAtTime(v, now, soon); }, far = Math.abs(q.off) / DIAL.wide;
     to(this.out.gain, loud * .9, .08); streetTune.loud = tuning ? 1 : q.signal * loud; to(this.hiss.gain, (tuning ? .5 : .06) * (1 - q.signal * .93)); to(this.whine.gain, tuning && far < 3.2 ? .035 * Math.min(1, far) * (1 - far / 3.2) : 0); to(this.whistle.frequency, 180 + far * 900, .02);
-    this.each.forEach((e, i) => { const own = i === q.near ? q.signal : 0; to(e.gain.gain, own); if (own * loud < .01) { e.next = Math.max(e.next, now + .03); return; } while (e.next < now + AHEAD) { this.step(TUNES[i]!, e.gain, e.n++, Math.max(e.next, now)); e.next += 1 / TUNES[i]!.pace; } });
+    this.each.forEach((e, i) => { const own = i === q.near ? q.signal : 0; to(e.gain.gain, own); if (own * loud < .01) { e.next = Math.max(e.next, now + .03); return; } /* (the page lay hidden and the sound's clock went on: what he missed is not played after him) */ if (e.next < now - .5) e.next = now; let n = 0; while (e.next < now + AHEAD && ++n <= 1000) { this.step(TUNES[i]!, e.gain, e.n++, Math.max(e.next, now)); e.next += 1 / TUNES[i]!.pace; } if (n > 1000) endless('the notes of a radio', 1000); });
   }
   private step(t: Tune, to: AudioNode, n: number, at: number): void {
     const a = t.line[n % t.line.length], b = t.bass?.[n % t.bass.length]; if (a != null) this.note(t.root * 2 ** (a / 12), t, to, at, t.lasts, t.loud, t.slides); if (b != null) this.note(t.root * 2 ** (b / 12) * 2, { ...t, wave: 'triangle' }, to, at, t.lasts * 1.8, t.loud * 1.1);

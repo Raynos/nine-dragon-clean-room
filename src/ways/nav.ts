@@ -10,11 +10,13 @@ import type { Nav, Way } from '../foes/nav';
 import { M } from '../metrics';
 import { Trips, type Gates, type Leg } from './gates';
 import { COLS, LINE, ORIGIN, SIDE, type Tile } from './tiles';
+import { endless, real } from '../core/ends';
 
 /** a floor's number: its cell's times this, and its place in the tile. (a tile has 16,384 columns: 2 million floors is 128 to each) */
 const ROOM = 1 << 21;
 const S = M.cellSize;
 /** a step up or down in cm, and each of the eight sides as a column further on in the same tile */
+/** more than any way across the city needs: floors looked at in one go, corners of one way, steps along one line */ const FLOORS = 5_000_000, NODES = 200_000, STEPS = 20_000;
 const REACH = Math.round(STEP * 100), BY = DIRS.map(([x, z]) => z * SIDE + x);
 /** what a search writes on the floors it meets */
 interface Marks { g: Float32Array; h: Float32Array; seen: Uint32Array; from: Int32Array; byDrop: Uint8Array }
@@ -98,7 +100,7 @@ export class TileNav implements Nav {
 
   // ---- the three answers
   nearestId(p: Vec, r: number): number {
-    const I = Math.round((p.x - ORIGIN) / PITCH), K = Math.round((p.z - ORIGIN) / PITCH), w = Math.ceil(r / PITCH);
+    if (!real(p, 'the city\'s floors')) return -1; const I = Math.round((p.x - ORIGIN) / PITCH), K = Math.round((p.z - ORIGIN) / PITCH), w = Math.ceil(r / PITCH);
     let best = -1, bd = r * r + 1e-6;
     for (let k = K - w; k <= K + w; k++) for (let i = I - w; i <= I + w; i++) {
       const dx = ORIGIN + i * PITCH - p.x, dz = ORIGIN + k * PITCH - p.z, flat = dx * dx + dz * dz; if (flat >= bd) continue;
@@ -113,7 +115,7 @@ export class TileNav implements Nav {
 
   lineClear(a: Vec, b: Vec): boolean {
     const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (PITCH / 2)));
-    let y = a.y;
+    if (n > STEPS) { endless('a line over the city\'s floors', STEPS); return false; } let y = a.y;
     for (let s = 0; s <= n; s++) {
       const f = this.floor(Math.round((a.x + ((b.x - a.x) * s) / n - ORIGIN) / PITCH), Math.round((a.z + ((b.z - a.z) * s) / n - ORIGIN) / PITCH), y, s ? STEP : STEP * 2);
       if (f < 0) return false;
@@ -191,8 +193,8 @@ class Search {
   /** undefined: not done yet */
   step(floors: number): Found | undefined {
     const { nav, heap, lane } = this; if (this.s < 0 || this.e < 0) return null;
-    for (let left = floors; heap.size;) {
-      const f = heap.pop(); if (f === this.e) return this.way();
+    let turns = 0; for (let left = floors; heap.size;) {
+      if (++turns > FLOORS) { endless('the way over the city\'s floors', FLOORS); return null; } const f = heap.pop(); if (f === this.e) return this.way();
       const m = nav.marks(f, lane), n = f % ROOM, cost = m.g[n]; if (heap.poppedCost > cost + m.h[n] + 1e-3) continue; // an old entry
       if (++this.looked > this.most) return null;
       const side = nav.beside(f), y = nav.high(f); let dear = 1; for (let k = 0; k < 8; k++) if (side[k] < 0) { dear = 1.6; break; } // (a little off walls and edges)
@@ -204,7 +206,8 @@ class Search {
     return null;
   }
   private way(): Way[] {
-    const { nav, lane } = this, nodes: number[] = []; for (let f = this.e; f >= 0; f = nav.marks(f, lane).from[f % ROOM]) nodes.push(f);
+    const { nav, lane } = this, nodes: number[] = []; for (let f = this.e; f >= 0 && nodes.length <= NODES; f = nav.marks(f, lane).from[f % ROOM]) nodes.push(f);
+    if (nodes.length > NODES) { endless('the corners of a way over the city\'s floors', NODES); return [nav.point(this.e)]; }
     nodes.reverse();
     // pull the string tight, but never across a drop
     const drop = (f: number): boolean => nav.marks(f, lane).byDrop[f % ROOM] === 1, out: Way[] = [];

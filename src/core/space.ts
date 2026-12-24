@@ -1,6 +1,7 @@
 // The 500 m cube and its 64 m streaming cells. x and z run -half..half, y runs 0..size, up.
 import { M } from '../metrics';
 import type { BoxCol } from './physics';
+import { endless } from './ends';
 
 export const CUBE_HALF = M.cubeSize / 2;
 export const CUBE_TOP = M.cubeSize;
@@ -35,6 +36,7 @@ function spans(c: number, h: number, origin: number): [number, number][] {
   const out: [number, number][] = [];
   const end = c + h;
   for (let a = c - h; end - a > 1e-6;) {
+    if (out.length > 4 * CELLS) { endless('a box cut at the cells\' borders', 4 * CELLS); break; }
     const i = Math.floor((a - origin) / M.cellSize + 1e-9);
     // what sticks out of the cube stays with the outermost cell
     const border = i < 0 ? origin + M.cellSize : i >= CELLS - 1 ? Infinity : origin + (i + 1) * M.cellSize;

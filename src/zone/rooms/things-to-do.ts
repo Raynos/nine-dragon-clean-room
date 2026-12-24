@@ -5,6 +5,7 @@ import { clamp } from '../../core/rng';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { BARE, BLACK, BRASS, CHINA, DARK, PAPER, RED_WOOD, STEEL, WOOD, between, bowl, can, dye, dyed, p, plain, turned, type RGB } from '../../look/things/make';
 import { STILL, type Hands, type Now } from './hands';
+import { endless } from '../../core/ends';
 
 const near = (v: number, to: number, dt: number, k: number): number => v + (to - v) * (1 - Math.exp(-k * dt)), put = (o: Object3D, x: number, y: number, z: number): Object3D => { o.position.set(x, y, z); return o; };
 /** the stick as steps: one when it goes over, and another each `again` seconds while it stays there */
@@ -76,7 +77,7 @@ export const drawers: Hands = {
     drawer: (s) => { front(s, 0, 0, 0.004, 0.012); for (const x of [-1, 1]) s.box([x * (CW / 2 - 0.012) - 0.004, -CH / 2 + 0.012, -0.2], [x * (CW / 2 - 0.012) + 0.004, CH / 2 - 0.02, -0.008], BARE); s.box([-CW / 2 + 0.01, -CH / 2 + 0.01, -0.2], [CW / 2 - 0.01, -CH / 2 + 0.018, -0.008], BARE); s.quad([-CW / 2 + 0.008, CH / 2 - 0.03, -0.012], [CW / 2 - 0.008, CH / 2 - 0.03, -0.012], [CW / 2 - 0.008, CH / 2 - 0.03, -0.2], [-CW / 2 + 0.008, CH / 2 - 0.03, -0.2], dyed([0.16, 0.12, 0.05], { grime: 0.9 })); },
   },
   begins(r) {
-    const all: [number, number][] = []; while (all.length < 3) { const q: [number, number] = [Math.floor(r() * COLS), Math.floor(r() * ROWS)], last = all.at(-1); if (!last || Math.abs(last[0] - q[0]) + Math.abs(last[1] - q[1]) > 2) all.push(q); }
+    const all: [number, number][] = []; let n = 0; while (all.length < 3 && ++n <= 5000) { const q: [number, number] = [Math.floor(r() * COLS), Math.floor(r() * ROWS)], last = all.at(-1); if (!last || Math.abs(last[0] - q[0]) + Math.abs(last[1] - q[1]) > 2) all.push(q); } if (n > 5000) { endless('three drawers far apart', 5000); all.push([0, 0], [COLS - 1, ROWS - 1], [1, 0]); }
     let i = 0, c = 0, row = 0, out = 0.02, open = 0, wrong = 0; const sx = new Steps(), sy = new Steps(9), said = (): string => { const [a, b] = all[Math.min(i, 2)]!; return `${NTH[b]} row from the top, ${NTH[a]!.toLowerCase()} from the left`; };
     return {
       get done() { return i > 2 && open <= 0; }, get count() { return i > 2 ? 'All three' : said(); }, word: 'Open', get says() { return wrong ? '“That was the one for coughs. No harm done.”' : '“You listen. Most people only look.”'; },
@@ -128,7 +129,7 @@ export const crickets: Hands = {
     s.tube([[-0.014, 0.017, 0.01], [0.004, 0.019, 0.006], [0.012, 0.018, 0.004]], 0.0055, plain([0.05, 0.03, 0.012], { wet: 0.7 }), 10, true); for (const k of [-1, 1]) { s.tube([[-0.004, 0.017, 0.006], [-0.012, 0.03, 0.006 + k * 0.012], [-0.022, 0.011, 0.006 + k * 0.016]], 0.0011, BLACK, 5); s.tube([[0.013, 0.02, 0.004], [0.03, 0.034, 0.004 + k * 0.01]], 0.0005, BLACK, 4); }
   }])),
   begins(r) {
-    const order: number[] = []; while (order.length < 3) { const q = Math.floor(r() * CAGES); if (q !== order.at(-1)) order.push(q); } let i = 0, at = 2, quiet = 0.8, song = 0, wrong = 0, moved = 0; const steps = new Steps(0.4);
+    const order: number[] = []; let n = 0; while (order.length < 3 && ++n <= 5000) { const q = Math.floor(r() * CAGES); if (q !== order.at(-1)) order.push(q); } if (n > 5000) { endless('three cages one after another', 5000); order.push(0, 1, 2); } let i = 0, at = 2, quiet = 0.8, song = 0, wrong = 0, moved = 0; const steps = new Steps(0.4);
     return {
       get done() { return i > 2; }, get count() { return quiet > 0.9 ? 'They have all stopped' : `Found ${Math.min(i, 3)} of 3`; }, word: 'This one', get says() { return wrong ? '“They stop when one is unsure. So do I.”' : '“Good ears. Mine went with the looms.”'; },
       tick(dt, n) {

@@ -1,5 +1,8 @@
 // The ways through a part of the city: points with a name, and what leads from one to the next. Over stairs too: a point has its height.
 import type { Vec } from '../core/hook';
+import { endless } from '../core/ends';
+
+/** more than the city has places to walk by */ const TURNS = 100_000;
 
 /** x, y, z, and how far beside it there is still room to walk (m; a door has none) */
 export type Point = readonly [x: number, y: number, z: number, beside?: number];
@@ -31,9 +34,9 @@ export class Ways {
     const { points } = this.net, goal = points[b], far = new Map([[a, 0]]), from = new Map<string, string>(), done = new Set<string>(), heap: [number, string][] = [[between(points[a], goal), a]];
     const up = (i: number): void => { while (i) { const u = (i - 1) >> 1; if (heap[u][0] <= heap[i][0]) return; [heap[u], heap[i]] = [heap[i], heap[u]]; i = u; } };
     const down = (): void => { for (let i = 0; ;) { let k = 2 * i + 1; if (k >= heap.length) return; if (k + 1 < heap.length && heap[k + 1][0] < heap[k][0]) k++; if (heap[i][0] <= heap[k][0]) return; [heap[k], heap[i]] = [heap[i], heap[k]]; i = k; } };
-    while (heap.length) {
-      const at = heap[0][1], last = heap.pop()!; if (heap.length) { heap[0] = last; down(); }
-      if (at === b) { const out = [b]; while (out[0] !== a) out.unshift(from.get(out[0])!); return out; }
+    let turns = 0; while (heap.length) {
+      if (++turns > TURNS) { endless('a resident\'s way', TURNS); return null; } const at = heap[0][1], last = heap.pop()!; if (heap.length) { heap[0] = last; down(); }
+      if (at === b) { const out = [b]; while (out[0] !== a && out.length <= TURNS) out.unshift(from.get(out[0])!); if (out.length > TURNS) { endless('the places on a resident\'s way', TURNS); return null; } return out; }
       if (done.has(at)) continue;
       done.add(at);
       for (const n of this.next.get(at) ?? []) { const d = far.get(at)! + between(points[at], points[n]); if (d < (far.get(n) ?? Infinity)) { far.set(n, d); from.set(n, at); heap.push([d + between(points[n], goal), n]); up(heap.length - 1); } }

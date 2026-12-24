@@ -15,6 +15,7 @@ import { c03, T3 } from './scenes/c03';
 import { meet } from '../scene/clash';
 import { handsOf } from '../play/hands';
 import type { Action } from '../core/input';
+import { endless } from '../core/ends';
 
 export { people };
 
@@ -60,7 +61,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
       if (third && scenes.main && g.drift.end !== undefined) {
         const part = scenes.main.t < T3.cut ? 0 : scenes.main.t < T3.ho ? 1 : 2; if (part !== where) { where = part; const [e, speed] = part ? WELL : COMES; const from = Math.round((g.drift.end - REAL) / PYLONS) * PYLONS + BETWEEN; g.drift.end = from + REAL; g.drift.gone = from + e; g.drift.speed = g.drift.to = part === 2 ? 1.5 : speed; }
       }
-      while (due >= 1 - 1e-9 && scenes.main) { scenes.tick({ hands: handsOf(g.hand) }); due = Math.max(0, due - 1); }
+      let n = 0; while (due >= 1 - 1e-9 && scenes.main && ++n <= 1000) { scenes.tick({ hands: handsOf(g.hand) }); due = Math.max(0, due - 1); } if (n > 1000) { endless('the ticks of a film', 1000); due = 0; }
       return scenes.main ? 'on' : 'done';
     },
     draw(dt, between) {

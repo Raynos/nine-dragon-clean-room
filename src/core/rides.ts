@@ -16,6 +16,7 @@ import type { Vec } from './hook';
 import { angDiff } from './rng';
 import { G_PLATFORM, G_WORLD, groups, turn, type BoxCol, type Physics, type Quat } from './physics';
 import { along, Track } from './track';
+import { endless } from './ends';
 
 export interface RideStop {
   id: string;
@@ -295,7 +296,8 @@ export class Ride {
       }
       for (let n = 0; n <= 2 * this.stopS.length && k !== i; n++) {
         let to = k + dir;
-        while (this.stopS[to] !== undefined && !this.isOpen(to)) to += dir;
+        let m = 0; while (this.stopS[to] !== undefined && !this.isOpen(to) && ++m <= 1000) to += dir;
+        if (m > 1000) { endless('the next open stop of a line', 1000); return Infinity; }
         if (this.stopS[to] === undefined) { dir = -dir as 1 | -1; continue; }
         t += run(this.stopS[k], this.stopS[to]) + (k === this.at ? 0 : M.railDwell + slide);
         k = to;

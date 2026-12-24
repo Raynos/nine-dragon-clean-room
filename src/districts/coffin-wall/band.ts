@@ -1,3 +1,4 @@
+import { endless } from '../../core/ends';
 // What the funeral plays: a horn with a reed that draws a slow tune, a drum on every second step and a gong once a line. The five notes the whole city's music has (A C D E G). It gets fainter with
 // how far he is, and nobody hears it beyond FAR.
 const FAR = 38, LOUD = .1, /** s of one beat */ BEAT = 1.05;
@@ -15,7 +16,7 @@ export class Band {
     if (this.desk && this.desk.ctx !== ctx) this.stop(); if (!this.desk) { if (!on || far > FAR) return; this.desk = this.opens(ctx, to); }
     const { out } = this.desk, now = ctx.currentTime, loud = on && far < FAR ? LOUD * (1 - far / FAR) ** 1.7 : 0; out.gain.setTargetAtTime(loud, now, on ? .25 : .5);
     if (!on || far > FAR) { this.next = 0; return; } if (this.next < now) this.next = now + .12;
-    while (this.next < now + .5) { const [note, beats] = TUNE[this.i]!; if (this.beat < .01) this.gong(this.next); if (note !== null) this.horn(this.next, 220 * 2 ** (note / 12), beats * BEAT); for (let b = Math.ceil(this.beat - 1e-6); b < this.beat + beats - 1e-6; b++) if (b % 2 === 0) this.drum(this.next + (b - this.beat) * BEAT, b % 4 ? .55 : .9); this.next += beats * BEAT; this.beat += beats; this.i = (this.i + 1) % TUNE.length; if (!this.i) this.beat = 0; }
+    let n = 0; while (this.next < now + .5 && ++n <= 1000) { const [note, beats] = TUNE[this.i]!; if (this.beat < .01) this.gong(this.next); if (note !== null) this.horn(this.next, 220 * 2 ** (note / 12), beats * BEAT); for (let b = Math.ceil(this.beat - 1e-6); b < this.beat + beats - 1e-6; b++) if (b % 2 === 0) this.drum(this.next + (b - this.beat) * BEAT, b % 4 ? .55 : .9); this.next += beats * BEAT; this.beat += beats; this.i = (this.i + 1) % TUNE.length; if (!this.i) this.beat = 0; } if (n > 1000) endless('the notes of the coffin band', 1000);
   }
   private horn(t: number, hz: number, long: number): void {
     const { ctx, reed } = this.desk!, g = ctx.createGain(); g.connect(reed); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.42, t + .09); g.gain.setTargetAtTime(.3, t + .2, .3); g.gain.setTargetAtTime(0, t + long - .12, .05);

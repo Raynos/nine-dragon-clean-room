@@ -6,6 +6,7 @@ import { FloorHeap, PITCH } from '../ground/flat-nav';
 import { M } from '../metrics';
 import type { TileNav } from './nav';
 import { LINE, ORIGIN, SIDE } from './tiles';
+import { endless } from '../core/ends';
 
 /** a way from a piece of ground of this tile to one of another, or down off an edge to another of its own */
 export interface Gate { a: Vec; from: number; cell: CellId; b: Vec; to: number; cost: number; drop?: true }
@@ -48,6 +49,7 @@ export interface Leg { at: Vec; then?: Vec; by?: string }
 
 /** walking is never quite straight: what a straight line between two gates of one piece is taken as */
 const BENDS = 1.15;
+/** more than all the gates of the city met again and again; more than any trip has legs */ const TURNS = 500_000, LEGS = 5000;
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 interface Edge { a: Vec; b: Vec; /** the piece it leads to */ key: string; cost: number; by?: string; /** of the search that met it last */ run: number; g: number; last: Edge | null; done: boolean }
@@ -85,15 +87,15 @@ export class Trips {
       }
     };
     leave(fromKey, from, 0, null);
-    while (heap.size) {
-      const e = met[heap.pop()]; if (heap.poppedCost >= least) break;
+    let n = 0; while (heap.size) {
+      if (++n > TURNS) { endless('a trip over the gates', TURNS); break; } const e = met[heap.pop()]; if (heap.poppedCost >= least) break;
       if (e.done) continue; e.done = true;
       if (e.key === toKey) { const c = e.g + far(e.b, to) * BENDS; if (c < least) { least = c; end = e; } }
       leave(e.key, e.b, e.g, e);
     }
     if (!end) return null;
-    const legs: Leg[] = [{ at: to }]; for (let e: Edge | null = end; e; e = e.last) legs.push(e.by ? { at: e.a, then: e.b, by: e.by } : { at: e.b });
-    return legs.reverse();
+    const legs: Leg[] = [{ at: to }]; for (let e: Edge | null = end; e && legs.length <= LEGS; e = e.last) legs.push(e.by ? { at: e.a, then: e.b, by: e.by } : { at: e.b });
+    if (legs.length > LEGS) { endless('the legs of a trip', LEGS); return null; } return legs.reverse();
   }
 }
 export const cellsRound = (id: CellId): CellId[] => { const [i, j, k] = id.split(',').map(Number), out: CellId[] = []; for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) for (let c = k - 1; c <= k + 1; c++) if (Math.min(a, b, c) >= 0 && Math.max(a, b, c) < CELLS) out.push(`${a},${b},${c}`); return out; };

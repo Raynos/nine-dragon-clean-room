@@ -20,7 +20,7 @@ export default {
     /** The corners with the floor's height between them. A stair and its landing are one leg, and halfway down it he was so far under the line from end to end that the street behind the railing lay
      *  nearer: then the arrow took the stair's foot for passed */
     const floored = (all: readonly Vec[]): Leg[] => all.flatMap((b, i) => {
-      const a = all[i - 1]; if (!a) return [b]; const n = Math.floor(gap(a, b) / EACH), out: Leg[] = []; let last: Vec = a, y = a.y;
+      const a = all[i - 1]; if (!a) return [b]; const n = Math.min(5000, Math.floor(gap(a, b) / EACH)), out: Leg[] = []; let last: Vec = a, y = a.y;
       for (let k = 1; k < n; k++) { const at = (q: number): number => q * (k / n), p = { x: a.x + at(b.x - a.x), y, z: a.z + at(b.z - a.z) }, on = nav.nearest(p, 1.5); if (!on) continue; y = on.y; const left = Math.hypot(b.x - last.x, b.z - last.z) || 1, line = last.y + (b.y - last.y) * (Math.hypot(p.x - last.x, p.z - last.z) / left); if (Math.abs(y - line) > SAGS) { last = { ...p, y }; out.push({ ...last, mid: true }); } }
       return [...out, b];
     });

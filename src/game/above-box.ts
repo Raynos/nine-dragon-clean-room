@@ -3,6 +3,7 @@
 // over the box is too low for a whole face, the angle opens as well. The lens stays where it is, so nothing can come between.
 import type { Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
+import { endless } from '../core/ends';
 
 /** where the box and the replies over it begin, as a share of the picture's height from its top; 1: there is none */
 export const talkBox = { top: 1 };
@@ -24,8 +25,8 @@ export class AboveBox {
     const at = (f: Vec, up: number): number => Math.atan2(f.y + up - eye.y, Math.max(0.05, Math.hypot(f.x - eye.x, f.z - eye.z)));
     const chin = Math.min(...faces.map((f) => at(f, CHIN))), crown = Math.max(...faces.map((f) => at(f, CROWN)));
     // (the picture looks up by `pitch`: the crown wants it over one height, the chin under another)
-    let least = 0, room = 0;
-    for (;;) { least = crown - Math.atan(high * tv); room = chin - Math.atan(low * tv); if (least <= room || tv >= most) break; tv = Math.min(most, tv * 1.03); }
+    let least = 0, room = 0, turns = 0;
+    for (;;) { if (++turns > 1000) { endless('the lens over the box of a talk', 1000); return lens; } least = crown - Math.atan(high * tv); room = chin - Math.atan(low * tv); if (least <= room || tv >= most) break; tv = Math.min(most, tv * 1.03); }
     // (too near even so: the chin matters less than the eyes, but the box may not have them)
     const pitch = least <= room ? Math.min(room, Math.max(least, look.pitch)) : (least + room) / 2;
     return { ...lens, look: { yaw: look.yaw, pitch }, fov: (Math.atan(tv) * 360) / Math.PI };

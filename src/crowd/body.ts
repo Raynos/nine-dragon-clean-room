@@ -20,6 +20,7 @@ import type { Cast, Cut, Wanted } from './cut';
 import { liteMaterial } from './lite';
 import { dayAir, skyLight } from './sky';
 import { placed } from '../look/before';
+import { endless } from '../core/ends';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** s from one job to the next */
@@ -138,7 +139,7 @@ export class Body {
     for (const m of [this.near, this.far, this.small]) { const all = m.geometry.index!.array; m.geometry.setIndex(new THREE.BufferAttribute(Uint32Array.from(all).filter((_, i, a) => !own(a[i - (i % 3)])), 1)); }
   }
   /** the colour of their skin (linear), as it is on their hands */
-  get tone(): readonly [number, number, number] { const { mat } = this.near.geometry.attributes, c = this.colour.array; let v = 0; while (mat.getX(v) !== MAT.skin) v++; return [c[v * 4], c[v * 4 + 1], c[v * 4 + 2]]; }
+  get tone(): readonly [number, number, number] { const { mat } = this.near.geometry.attributes, c = this.colour.array; let v = 0; while (v < mat.count && mat.getX(v) !== MAT.skin) v++; if (v >= mat.count) { endless('a body without skin', mat.count); return [.3, .2, .14]; } return [c[v * 4], c[v * 4 + 1], c[v * 4 + 2]]; }
   /** old skin is uneven: patches a few centimetres wide, so much lighter or darker, the dark ones a little redder */
   mottle(by: number, /** and all of it so much more of each colour */ tone: readonly number[] = [1, 1, 1]): void {
     const { mat, position: p } = this.near.geometry.attributes, c = this.colour.array as Float32Array;

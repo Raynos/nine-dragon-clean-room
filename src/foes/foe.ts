@@ -18,6 +18,7 @@ import { IDLE, Restless } from './idle';
 import { WHOLE, type Grip, type Mind, type OwnKind } from './mind';
 import { pathLength, type Nav, type Way } from './nav';
 import { mindFor, variantKind, visitor, type VariantId } from './variants';
+import { endless } from '../core/ends';
 
 export type Rank = 'common' | 'rare' | 'elite' | 'boss';
 export type FoeState = 'perch' | 'idle' | 'fight' | 'attack' | 'stagger' | 'broken' | 'down' | 'air' | 'home' | 'fallen' | 'dead';
@@ -1196,7 +1197,7 @@ export class Foe {
       // no further than the corner it is making for, and only onto floor
       const air = FOES.beat / 2, next = this.way?.[0];
       let s = Math.min(w.speed * 1.7, next ? (flat(this.pos, next) + 0.2) / air : Infinity);
-      if (!this.way?.some((p) => p.drop)) while (s > 0.5 && !this.floor(w.x * s * air, w.z * s * air)) s *= 0.6;
+      if (!this.way?.some((p) => p.drop)) { let n = 0; while (s > 0.5 && !this.floor(w.x * s * air, w.z * s * air) && ++n <= 200) s *= 0.6; if (n > 200) { endless('how far a foe hops', 200); s = 0; } }
       v.y = (FOES.gravity * air) / 2;
       this.push(w.x * s, w.z * s);
       this.grounded = false;

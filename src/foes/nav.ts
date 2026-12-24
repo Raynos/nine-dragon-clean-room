@@ -5,6 +5,7 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import type { Vec } from '../core/hook';
 import { G_PLATFORM, G_WORLD, groups, type Physics } from '../core/physics';
 import { M } from '../metrics';
+import { endless, real } from '../core/ends';
 
 /** a corner of a path; `drop`: it is reached by stepping off an edge */
 export interface Way extends Vec { drop?: boolean }
@@ -63,6 +64,8 @@ const PITCH = 0.5;
 const STEP = M.stepHeight + 0.02;
 /** the furthest a foe steps down off an edge on its own */
 export const MAX_FALL = 5;
+/** more than any place felt here needs: things under one another, floors looked at, corners of a way, steps along a line */
+const DEEP = 5000, FLOORS = 5_000_000, NODES = 200_000, STEPS = 20_000;
 const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]] as const;
 
@@ -109,7 +112,8 @@ export class GridNav implements Nav {
   private feel(i: number, k: number): number[] {
     const x = this.box.min.x + i * PITCH, z = this.box.min.z + k * PITCH, out: number[] = [];
     const flat = Math.cos(((M.slopeClimb - 8) * Math.PI) / 180);
-    for (let y = this.box.max.y; y > this.box.min.y;) {
+    let n = 0; for (let y = this.box.max.y; y > this.box.min.y;) {
+      if (++n > DEEP) { endless('the floors under one spot', DEEP); break; }
       const h = this.phys.cast(x, y, z, 0, -1, 0, y - this.box.min.y);
       if (!h) break;
       if (h.t > 1e-4) {
@@ -172,7 +176,7 @@ export class GridNav implements Nav {
 
   // ---------------------------------------------------------------- asking
   private nearestId(p: Vec, r: number): number {
-    const i0 = this.at(p.x, this.box.min.x), k0 = this.at(p.z, this.box.min.z), w = Math.ceil(r / PITCH);
+    if (!real(p, 'a room\'s floors')) return -1; const i0 = this.at(p.x, this.box.min.x), k0 = this.at(p.z, this.box.min.z), w = Math.ceil(r / PITCH);
     let best = -1, bd = Infinity;
     for (let k = k0 - w; k <= k0 + w; k++) for (let i = i0 - w; i <= i0 + w; i++) for (const n of this.col(i, k)) {
       const q = this.pos[n], d = Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z);
@@ -184,7 +188,7 @@ export class GridNav implements Nav {
 
   lineClear(a: Vec, b: Vec): boolean {
     const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (PITCH / 2)));
-    let y = a.y;
+    if (n > STEPS) { endless('a line over a room\'s floors', STEPS); return false; } let y = a.y;
     for (let s = 0; s <= n; s++) {
       const x = a.x + ((b.x - a.x) * s) / n, z = a.z + ((b.z - a.z) * s) / n;
       const at = this.on(this.at(x, this.box.min.x), this.at(z, this.box.min.z), y, s ? STEP : STEP * 2);
@@ -202,8 +206,8 @@ export class GridNav implements Nav {
     const left = (n: number) => Math.hypot(pos[n].x - goal.x, pos[n].y - goal.y, pos[n].z - goal.z);
     g[s] = 0; seen[s] = run; from[s] = -1; byDrop[s] = 0;
     heap.push(left(s), s);
-    while (heap.size) {
-      const [f, n] = heap.pop();
+    let turns = 0; while (heap.size) {
+      if (++turns > FLOORS) { endless('the way over a room\'s floors', FLOORS); return null; } const [f, n] = heap.pop();
       if (n === e) break;
       if (f > g[n] + left(n) + 1e-9) continue; // an old entry
       for (const l of this.links[n]) {
@@ -215,7 +219,8 @@ export class GridNav implements Nav {
     }
     if (seen[e] !== run) return null;
     const nodes: number[] = [];
-    for (let n = e; n >= 0; n = from[n]) nodes.push(n);
+    for (let n = e; n >= 0 && nodes.length <= NODES; n = from[n]) nodes.push(n);
+    if (nodes.length > NODES) { endless('the corners of a way over a room\'s floors', NODES); return null; }
     nodes.reverse();
     // pull the string tight, but never across a drop
     const out: Way[] = [];

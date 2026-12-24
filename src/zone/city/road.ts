@@ -3,6 +3,7 @@
 import type { Vec } from '../../core/hook';
 import { whose, type Card, type Way } from './district';
 import { closed, locked } from './edge';
+import { endless } from '../../core/ends';
 
 /** a gate he goes through: where it stands, and the district behind it */
 export interface Door { at: Vec; to: string; /** m more from it to whatever lies lower behind it, and to it from whatever lies lower before it (`round` of a card's joins) */ after?: number; before?: number }
@@ -28,18 +29,20 @@ export function doors(cards: readonly Card[], done: (mission: string) => boolean
   return out;
 }
 
+/** each gate is looked at once: more than all of them; and more than any road goes through */ const TURNS = 20_000, DOORS = 1000;
 /** The gates from `a` to `b`, in order; none if both are in one district. Null: no way on foot, or one of the two is nowhere */
 export function road(a: Vec, b: Vec, cards: readonly Card[], gates: ReadonlyMap<string, readonly Door[]>, /** he is in that one already, though `a` still lies in the one before it */ into?: string): readonly Door[] | null {
   const from = into === undefined ? whose(a, null, cards) : cards.find((c) => c.id === into), to = whose(b, null, cards); if (!from?.open || !to?.open) return null; if (from === to) return [];
   interface Step { door: Door; long: number; last: Step | null; done?: true }
   const best = new Map<Door, Step>(), leaves = (id: string, at: Vec, long: number, last: Step | null): void => { for (const door of gates.get(id) ?? []) { const l = long + leg(at, last?.door ?? null, door.at, door), was = best.get(door); if (!was || l < was.long) best.set(door, { door, long: l, last }); } };
-  leaves(from.id, a, 0, null); let end: Step | null = null, least = Infinity;
+  leaves(from.id, a, 0, null); let end: Step | null = null, least = Infinity, turns = 0;
   for (;;) {
+    if (++turns > TURNS) { endless('the road through the districts', TURNS); return null; }
     let next: Step | null = null; for (const s of best.values()) if (!s.done && (!next || s.long < next.long)) next = s;
     if (!next || next.long >= least) break; next.done = true;
     if (next.door.to === to.id) { const long = next.long + leg(next.door.at, next.door, b, null); if (long < least) { least = long; end = next; } } leaves(next.door.to, next.door.at, next.long, next);
   }
-  if (!end) return null; const all: Door[] = []; for (let s: Step | null = end; s; s = s.last) all.unshift(s.door); return all;
+  if (!end) return null; const all: Door[] = []; for (let s: Step | null = end; s && all.length <= DOORS; s = s.last) all.unshift(s.door); if (all.length > DOORS) { endless('the gates of a road', DOORS); return null; } return all;
 }
 /** m on foot over those gates, about */
 export const long = (a: Vec, gates: readonly Door[], b: Vec): number => { let l = 0, at = a; for (const p of [...gates.map((d) => d.at), b]) { l += on(at, p); at = p; } return l; };

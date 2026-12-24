@@ -5,6 +5,7 @@ import type { Vec } from '../core/hook';
 import { DAY, type Clock } from '../zone/clock';
 import { DOINGS, doing, type Do } from './doings';
 import { Track, type Point, type Ways } from './ways';
+import { endless } from '../core/ends';
 
 export interface Spot { at: Point; /** the way they face there */ face: number; /** what they sit on, over the floor (m) */ seat?: number }
 export interface Place {
@@ -55,7 +56,7 @@ export class Days {
     const n = who.day.length, today = Math.floor(now / DAY);
     let k = (today + 1) * n + n - 1;
     const when = (i: number): number => this.begins(who, Math.floor(i / n), who.day[((i % n) + n) % n]);
-    while (when(k) > now) k--;
+    let turns = 0; while (when(k) > now && ++turns <= 5000) k--; if (turns > 5000) endless('the hour of a resident\'s day', 5000);
     const hour = who.day[((k % n) + n) % n], before = who.day[(((k - 1) % n) + n) % n], place = this.places.get(hour.at)!, from = when(k), to = when(k + 1);
     const way = this.track(who, before, hour), there = from + way.length / who.pace, spot = this.spot(hour), round: Part[] = [];
     let loop = 0;
