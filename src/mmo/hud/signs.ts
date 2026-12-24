@@ -21,8 +21,17 @@ export const glyph = (m: Mark): string | null => (m.kind === 'giver' ? (m.quest 
 /** the small picture as the maps want it: made once, there from the moment it is ready */
 const images = new Map<PictureId, HTMLImageElement>();
 export function imageOf(m: Mark): HTMLImageElement | null {
-  const id = ART[m.kind]; if (!id) return null; let i = images.get(id); if (!i) { i = new Image(); i.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">${PICTURES[id]}</svg>`)}`; images.set(id, i); }
-  return i.complete && i.naturalWidth ? i : null;
+  const id = ART[m.kind]; if (!id) return null; const i = image(id); return i.complete && i.naturalWidth ? i : null;
+}
+function image(id: PictureId): HTMLImageElement {
+  let i = images.get(id); if (!i) { i = new Image(); i.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">${PICTURES[id]}</svg>`)}`; images.set(id, i); }
+  return i;
+}
+/** The letters and small pictures of the round map drawn once, on a paper nobody sees, while the cover still lies over the game: the first letter in this face and the first of each picture take 20 to 40 ms, and fell into the first second of play */
+export async function drawsMarks(): Promise<void> {
+  const g = document.createElement('canvas').getContext('2d'); if (!g) return; const u = Math.min(2, devicePixelRatio || 1);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; for (const [size, weight, text] of [[12.5, 800, '!?'], [9.5, 700, 'N']] as const) { g.font = `${weight} ${size * u}px system-ui, sans-serif`; g.fillText(text, 20, 20); }
+  await Promise.all(Object.values(ART).map(async (id) => { const i = image(id); await i.decode(); g.drawImage(i, 0, 0, 14 * u, 14 * u); }));
 }
 /** A sign on a phone's thumb buttons, low in the picture: "Tailor" and its coin lay on the blade's, and he saw neither. It goes while it is there, and a dungeon's too; the round map still shows the place.
  *  `x`, `y`: the foot of its drawing (px); `half`, `tall`: how far it reaches */
