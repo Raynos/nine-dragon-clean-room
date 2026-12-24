@@ -5,6 +5,7 @@ import type { Turned } from '../../look/light/boxes';
 import { Shape } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
 import { mouth } from '../white-wards/front';
+import { rises } from '../ring-rail';
 import { RAIL, TOP as SKIN } from '../white-wards/tower';
 import { BOILERS, LINEN, POSTS, UP, crown, runs, type Run } from './crown';
 import { CRATES, CROWN, FIRST, FOOT, H, HALF, IN, LANDING, LAST, LEG, LEGS, RAD, STEP, STILTS, TOP, half, on, outOf, turnOf } from './where';
@@ -31,7 +32,7 @@ export function solids(): Solid[] {
   const out: Solid[] = [];
   for (const f of FRONTS) {
     const h = mouth(f)!, { bay, kind } = f; out.push(block(bay, -HALF, HALF, h[3], SKIN, -.3, 0)); if (kind === 'yard') out.push(block(bay, -HALF, h[0], 0, h[3], -.3, 0), block(bay, h[2], HALF, 0, h[3], -.3, 0)); else out.push(block(bay, -HALF, HALF, 0, h[3], -.3, 0));
-    for (const [a, b, y, c, d] of ROOM_STANDS[bay] ?? []) out.push(block(bay, a, b, 0, y, c, d)); out.push(block(bay, RAIL.x0 - .05, RAIL.x1 + .1, -1.1, 1.15, RAIL.z - .06, RAIL.z + .06));
+    for (const [a, b, y, c, d] of ROOM_STANDS[bay] ?? []) out.push(block(bay, a, b, 0, y, c, d)); for (const [p, q, up] of rises(RAIL.x0 - .05, RAIL.x1 + .1)) out.push(block(bay, p, q, -1.1, 1.15 + up, RAIL.z - .06, RAIL.z + .06));
   }
   for (const bay of LOW) out.push(block(bay, -HALF, HALF, 4.7, SKIN + .12, -6.1, -.3));
   // the steps on to the landing, the landing, the steps out to the boards

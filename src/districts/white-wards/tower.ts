@@ -6,6 +6,7 @@ import { ROOMS } from '../../look/parts/panes';
 import { balcony, cooler, pipes, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { P } from '../../look/hall/paints';
+import { line, posts, risen } from '../ring-rail';
 import { L, W } from './paint';
 import { HALF, RAD, STEP, floorOf, on, turnOf } from './where';
 import tower from './tower.json';
@@ -86,9 +87,9 @@ export function porch(s: Shape): void {
 export const RAIL = { x0: -3.55, x1: 0.8, z: 4.33, high: 1.12 } as const;
 export function rail(s: Shape, bay: number, far = false): void {
   const { x0, x1, z, high } = RAIL; s.at(on(bay, 0, 0, 0), turnOf(bay), () => {
-    for (const x of [x0, x0 + 1.45, x0 + 2.9, x1]) s.box([x - 0.03, -0.02, z - 0.03], [x + 0.03, high, z + 0.03], W.frame, { bevel: 0.01 });
-    s.tube([[x0, high + 0.03, z], [x1, high + 0.03, z]], 0.034, W.chrome, far ? 5 : 8); s.tube([[x0, 0.12, z], [x1, 0.12, z]], 0.02, W.frame, 5); if (far) { s.tube([[x0, 0.6, z], [x1, 0.6, z]], 0.015, W.frame, 4); return; }
-    s.box([x0, 0.82, z - 0.12], [x1, 0.91, z - 0.075], W.wood, { bevel: 0.015 }); for (let k = 1; k < 29; k++) { const x = x0 + (k * (x1 - x0)) / 29; s.tube([[x, 0.12, z], [x, high, z]], 0.008, W.frame, 4); }
+    for (const x of posts(x0, x1, 1.45)) s.box([x - 0.03, -0.02, z - 0.03], [x + 0.03, high + risen(x), z + 0.03], W.frame, { bevel: 0.01 });
+    s.tube(line(x0, x1, high + 0.03, z), 0.034, W.chrome, far ? 5 : 8); s.tube(line(x0, x1, 0.12, z), 0.02, W.frame, 5); if (far) { s.tube(line(x0, x1, 0.6, z), 0.015, W.frame, 4); return; }
+    s.tube(line(x0, x1, 0.865, z - 0.1), 0.036, W.wood, 6, true); for (let k = 1; k < 29; k++) { const x = x0 + (k * (x1 - x0)) / 29; s.tube([[x, 0.12 + risen(x), z], [x, high + risen(x), z]], 0.008, W.frame, 4); }
     // up the steps: a rail on each side, for one hand each
     for (const [zz, a] of [[3.35, -0.55], [0.45, 0.35]] as const) { const b = a + 1.55; s.tube([[a, 0, zz], [a, 0.92, zz], [b, 0.92 + STEP, zz], [b, STEP, zz]], 0.024, W.chrome, 7); }
   });

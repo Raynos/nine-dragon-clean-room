@@ -8,6 +8,7 @@ import type { Drawn, Shapes } from '../../zone/city/shapes';
 import { card as above } from '../ring-above/card';
 import { BELOW, STANDING, WITHIN } from './below';
 import { FRONTS, farFronts, front, mouth, type Front, type Kit } from './front';
+import { rises } from '../ring-rail';
 import { RAIL, TOP, clothe, rail, porch, porchSolids } from './tower';
 import { HALF, RAD, aside, on, turnOf } from './where';
 
@@ -33,7 +34,7 @@ export function solids(first = false): Solid[] {
   for (const [bay, a, b, y, c, d] of first ? STANDS : [...STANDS, ...STANDING]) out.push(block(bay, a, b, 0, y, c, d));
   for (const [ax, bx, ay, by, az, bz] of porchSolids) out.push({ x: (ax + bx) / 2, y: (ay + by) / 2, z: (az + bz) / 2, hx: (bx - ax) / 2, hy: (by - ay) / 2, hz: (bz - az) / 2, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' });
   // the rail reaches under its own floor, so that nothing is open where the next bay stands higher
-  for (let bay = -24; bay < 23; bay++) out.push(block(bay, x0 - 0.05, x1 + 0.1, -1.1, 1.15, z - 0.06, z + 0.06));
+  for (let bay = -24; bay < 23; bay++) for (const [p, q, up] of rises(x0 - 0.05, x1 + 0.1)) out.push(block(bay, p, q, -1.1, 1.15 + up, z - 0.06, z + 0.06));
   // and over all of it an unseen edge that holds him alone, or a leap at a run takes him over: tools/zone/rails.mjs passes over a rail as deep as this one. Each runs on to where it meets the next bay's (x 2.19), or he slides out between the two
   for (let bay = -24; bay < 23; bay++) out.push({ ...block(bay, x0 - 0.05, 2.35, 1, 9, z - 0.06, z + 0.06), edge: 1 });
   return out;
