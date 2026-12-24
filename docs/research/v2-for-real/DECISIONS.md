@@ -640,3 +640,9 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   stories don't wait. Whoever opens the page right on a gang's own ground finds nobody there until he has left it by
   12 m, or 20 s are over: then they walk in from the edge, for he may have a contract against them. No stop sets him down on such ground, and no mission leaves him there but 17, which
   ends on the lawn it was fought on; 8 leaves him 28 m further on (tests/foes/breath).
+- **The stair from Temple Street up to Coffin Row belongs to its cats** (the builder's own choice, 24 December). It had
+  nobody and nothing on it. Fourteen cats (nine on a phone) sit on its six lower storeys. Whoever carries the fish heads up
+  gets each one he passes for company; at the top they all sit and look at him until he fills the bowl. They hurt nobody,
+  stop nobody, and go home by themselves.
+- **The hot tea goes to the goose cook** (the builder's own choice): its goal, the stair street, was a place of its own and
+  is no longer there, so whoever took the pot could never hand it over. Now it is a run across the Night Market in 30 s.

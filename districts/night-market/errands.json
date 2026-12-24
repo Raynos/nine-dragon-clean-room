@@ -1,8 +1,8 @@
 [
   {
-    "id": "hot-tea", "name": "Hot tea, stair street", "text": "Bring it before it's cold", "late": "It's cold: half the pay", "back": "Take the empty pot back to the counter", "secs": 120, "levels": [1, 4],
+    "id": "hot-tea", "name": "Hot tea for the goose cook", "text": "To the roast goose stall before it's cold", "late": "It's cold: half the pay", "back": "Take the empty pot back to the counter", "secs": 30, "levels": [1, 4],
     "take": { "place": "night-market", "from": "errand", "stands": [0, 0.42, 0.92], "word": "Take the tea" },
-    "give": { "place": "stair-street", "from": { "x": 2.6, "y": -3.7, "z": 11.4 }, "stands": [0.6, 0, 0], "word": "Hand it over" },
+    "give": { "place": "night-market", "from": { "x": -5.4, "y": 226.05, "z": 123.9 }, "stands": [0.6, 0, 0], "word": "Hand it over" },
     "ends": "Give the pot back"
   }
 ]
