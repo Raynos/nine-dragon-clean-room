@@ -23,7 +23,7 @@ describe('what is thrown into a fight', () => {
     const n = a.said.length; (a.foe as { yielded: boolean }).yielded = true; a.goes(20); expect(a.said.length).toBe(n);
   });
   it('every camp that helps against a head is one of the city', () => {
-    const all = readdirSync('src/districts').map((d) => `src/districts/${d}/zone.ts`).filter((f) => existsSync(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
+    const all = readdirSync('src/districts').flatMap((d) => [`src/districts/${d}/zone.ts`, `src/districts/${d}/camps.ts`]).filter((f) => existsSync(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
     for (const [head, has] of Object.entries(crews)) for (const [what, camp] of Object.entries(has)) if (what !== 'after') { const [, name] = camp.split('.'), of = existsSync(`src/districts/${camp.split('.')[0]}/zone.ts`) ? readFileSync(`src/districts/${camp.split('.')[0]}/zone.ts`, 'utf8') : ''; expect(all.includes(`'${camp}'`) || of.includes(`camp('${name}'`), `${head}: ${what}, ${camp}`).toBe(true); }
   });
 });
