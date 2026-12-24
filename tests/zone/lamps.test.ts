@@ -1,3 +1,4 @@
+import { walksSeen } from '../../src/draw/walks';
 import * as THREE from 'three/webgpu';
 import { expect, test, vi } from 'vitest';
 import { Dress } from '../../src/zone/city/dress';
@@ -6,7 +7,7 @@ test('whoever comes into the city has the districts\' lamps while he is there an
   type Lit = THREE.MeshStandardNodeMaterial & { lightsNode: unknown }; const m = (): Lit => new THREE.MeshPhysicalNodeMaterial() as unknown as Lit, own = {} as Lit['lightsNode'], scene = new THREE.Scene(), wall = m(), sword = m(), late = m(), face = m(), sky = new THREE.MeshBasicNodeMaterial();
   const mesh = (by: THREE.Material): THREE.Mesh => new THREE.Mesh(new THREE.BufferGeometry(), by), his = {} as Lit['lightsNode']; face.lightsNode = his; scene.add(mesh(wall));
   // (only what this is about: the lamps themselves need a graphics card)
-  const dress = Object.assign(Object.create(Dress.prototype) as object, { city: { scene }, own, plain: new WeakSet(), looked: new WeakSet(), borrowed: new Set(), hung: new Map(), key: { draw() {} }, lent: { draw() {} }, indoors: { settles() {}, draw() {} }, tiles: [], all: new Map(), made: new Map(), holds: new THREE.Scene(), air: { dispose() {} } }) as unknown as Dress, look = (): void => { for (const o of scene.children) (dress as unknown as { greets(o: THREE.Object3D): void }).greets(o); };
+  const dress = Object.assign(Object.create(Dress.prototype) as object, { city: { scene }, own, plain: new WeakSet(), looked: new WeakSet(), borrowed: new Set(), hung: new Map(), key: { draw() {} }, lent: { draw() {} }, indoors: { settles() {}, draw() {} }, tiles: [], all: new Map(), made: new Map(), holds: new THREE.Scene(), air: { dispose() {} } }) as unknown as Dress, look = (): void => { scene.updateMatrixWorld(); }; walksSeen(scene, (o) => { dress.greets(o); });
   dress.settled(); const hero = new THREE.Group(), hand = new THREE.Bone(); hero.add(hand); hand.add(mesh(sword), mesh(face), mesh(sky)); scene.add(hero, mesh(wall)); look();
   expect([wall.lightsNode, sword.lightsNode, face.lightsNode]).toEqual([null, own, his]); expect(sword.lightsNode).toBe(own);
   hero.add(mesh(late)); look(); expect(late.lightsNode).toBe(own);

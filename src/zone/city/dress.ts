@@ -85,18 +85,18 @@ export class Dress {
 
   /** Whoever comes into the city stands in the districts' lamps like the walls round him: the hero, the people, who fights, what they carry and what lies about. They all
    *  go straight into its scene, where those lamps are not. `settled` is said once, before the first of them: what is there by then is the plain city's. They are looked
-   *  through before every picture, so that nobody is drawn without first (a material that changes its light afterwards is built anew, which one sees as a hitch) */
+   *  through before every picture, on the walk that says where each stands (src/draw/walks.ts), so that nobody is drawn without first (a material that changes its light afterwards is built anew, which one sees as a hitch) */
   private readonly plain = new WeakSet<THREE.Material>(); private guests = false; private readonly looked = new WeakSet<THREE.Material>();
   settled(): void { this.indoors.settles(this.city.scene); this.city.scene.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat()) this.plain.add(m); }); this.guests = true; }
-  private greets(o: THREE.Object3D): void {
+  greets(o: THREE.Object3D): void {
+    if (!this.guests) return;
     const by = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
     if (by) for (const m of Array.isArray(by) ? by : [by]) if (!this.looked.has(m)) { this.looked.add(m); if (!this.plain.has(m)) this.borrows(m); }
-    for (const c of o.children) this.greets(c);
   }
 
   /** once a frame, before it is drawn */
   draw(eye: THREE.Vector3, dt: number): void {
-    this.seconds += dt; this.over.look(eye, this.city.camera.fov); if (this.guests) for (const o of this.city.scene.children) this.greets(o);
+    this.seconds += dt; this.over.look(eye, this.city.camera.fov);
     if (this.to && (Math.hypot(eye.x - this.to.x, eye.y - this.to.y, eye.z - this.to.z) < NEAR || this.seconds > this.till)) this.to = null;
     for (const card of this.cards) {
       const d = this.far(eye, card); if (this.all.get(card.id) === 'broken' && this.again.now(card.id, this.seconds, d)) this.all.delete(card.id); const is = this.all.get(card.id);
