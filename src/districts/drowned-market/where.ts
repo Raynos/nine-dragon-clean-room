@@ -31,6 +31,8 @@ export const OUTSIDE = [{ min: { x: 104, y: 62.5, z: 42 }, max: { x: 178, y: 72,
 export const BOARDS = [-14, 14].map((z) => ({ min: { x: AT.x + z - 3.6, y: 63.5, z: AT.z - 3.6 }, max: { x: AT.x + z + 3.6, y: 66, z: AT.z + 3.6 } }));
 /** the hall within its walls, up to under ring 1: the plain stalls that were painted here go, ours stand in their place */
 export const HALL_AIR = { min: { x: AT.x - 31, y: 62, z: AT.z - 31 }, max: { x: AT.x + 31, y: 98, z: AT.z + 31 } } as const;
+/** where the stalls along the hall's wall stand, in degrees: each a little beside the middle of its bay, so that 1.2 m stay free into the recess behind it */
+export const stallAt = (k: number): number => k * 11.25 + 5.6 + 2.5;
 /** a point of the hall by angle (degrees from +z towards +x) and distance from the middle */
 export const round = (deg: number, r: number): readonly [x: number, z: number] => [Math.sin(deg * RAD) * r, Math.cos(deg * RAD) * r];
 /** the bridge in the east: */

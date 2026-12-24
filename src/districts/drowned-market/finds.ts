@@ -11,6 +11,8 @@ const roof = ([deg, high]: readonly [number, number], deep: number) => { const [
 const view = ([deg, high]: readonly [number, number]) => { const [x, z] = round(deg + 2.5, RING.front + 1.6); return { on: { at: toCity(x, RING.y + high + SLAB + .05, z), facing: facing(deg + 180) }, from: facing(deg + 130), to: facing(deg + 230) }; };
 /** on the lane's paving (lane.ts), in the hall's metres */
 const lane = (x: number, z: number, deg: number) => ({ at: toCity(x, -.13, z), facing: facing(deg) });
+/** deep in the recess between two of the hall's walls, its lid to the hall */
+const recess = (deg: number) => { const [x, z] = round(deg, 38); return { at: toCity(x, 0, z), facing: facing(deg + 180) }; };
 export const finds: Finds = {
   views: [{ id: 'bridge', name: 'The bridge', on: card.spots.view!, from: facing(BRIDGE.deg + 125), to: facing(BRIDGE.deg + 55), shows: 70, down: .3 },
     // where one comes round the corner of the lane, with the Drum and its fish before him
@@ -26,7 +28,9 @@ export const finds: Finds = {
     // by his line: on the lowest roof, and on the high one across the hall
     { id: 'low-roof', look: 'parcels', ...roof(ROOFS.low, 3), holds: { pockets: 8 } }, { id: 'far-roof', look: 'iron-chest', ...roof(ROOFS.far, 4.2), holds: { base: 'plate-coat', grade: 3 } },
     // on the way to the Drum: behind the eel seller's cart, and in the gap before the wall stair, by the rock
-    { id: 'eel-cart', look: 'bundle', paint: 'grey', on: lane(60.6, 26.9, 60), holds: { pockets: 6 } }, { id: 'gap', look: 'satchel', on: lane(-24.5, 64.2, -90), holds: { pockets: 6 } }],
+    { id: 'eel-cart', look: 'bundle', paint: 'grey', on: lane(60.6, 26.9, 60), holds: { pockets: 6 } }, { id: 'gap', look: 'satchel', on: lane(-24.5, 64.2, -90), holds: { pockets: 6 } },
+    // in the hall, at the back of a dark recess behind a stall
+    { id: 'behind-a-stall', look: 'iron-chest', on: recess(343.1), holds: { pockets: 8 } }],
 };
 /** in the blind yard across the ring from the bridge, dry under its net: the open side, its +x, is to the street */
 const YARD = -95.6, [x, z] = round(YARD, 35.2);

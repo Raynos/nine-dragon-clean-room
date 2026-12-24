@@ -14,7 +14,7 @@ import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { prints } from '../../look/hall/prints';
 import { stock } from '../../look/hall/stock';
 import { hanging, hungThings } from './hanging';
-import { round } from './where';
+import { round, stallAt } from './where';
 
 const RAD = Math.PI / 180, Z = 15, BULB: Paint = { scan: 'plain', tint: WARM, glow: 0.7 };
 const GLASS: Paint = { scan: 'plain', tint: [0.03, 0.2, 0.19], wet: 1, glow: 0.12 }, EEL: Paint = { scan: 'plain', tint: [0.02, 0.025, 0.02], wet: 1 };
@@ -120,7 +120,7 @@ const kept = (k: number): boolean => k % 3 !== 2 && ![0, 180, 61.9, -118.1, -129
 function sold(): Load[] {
   const out: Load[] = []; let n = 0;
   for (let k = 0; k < 32; k++) {
-    if (!kept(k)) continue; const deg = k * 11.25 + 5.6, a = (deg + 180) * RAD, [mx, mz] = round(deg, 29.6), put = (name: Load['name'], x: number, y: number, z: number, turned = 0): void => { out.push({ name, at: [mx + x * Math.cos(a) + z * Math.sin(a), y, mz - x * Math.sin(a) + z * Math.cos(a)], turn: deg + 180 + turned }); };
+    if (!kept(k)) continue; const deg = stallAt(k), a = (deg + 180) * RAD, [mx, mz] = round(deg, 29.6), put = (name: Load['name'], x: number, y: number, z: number, turned = 0): void => { out.push({ name, at: [mx + x * Math.cos(a) + z * Math.sin(a), y, mz - x * Math.sin(a) + z * Math.cos(a)], turn: deg + 180 + turned }); };
     const kinds = (['ice-fish', 'dried-stall', 'ice-shells', 'ice-fish', 'ice-shells'] as const), first = kinds[n % 5]!, side = n % 2 ? 1 : -1; put(first, side * -0.8, 0.91, 0.2);
     if (n % 3 === 0) put(first === 'ice-fish' ? 'ice-shells' : 'ice-fish', side * 0.82, 0.91, 0.2); else { put('fish-crate', side * 0.6, 0.91, 0.1, 6); put('fish-crate', side * 1.2, 0.91, 0.15, -9); if (n % 2) put('fish-crate', side * 0.9, 1.22, 0.1, 14); }
     n++;
@@ -138,7 +138,7 @@ export function market(s: Set4, open = false): void {
   });
   for (let k = 0; k < 32; k++) {
     // (free: where he comes in from the two stairs and through the three arches)
-    const deg = k * 11.25 + 5.6; if (!kept(k)) continue;
+    const deg = stallAt(k); if (!kept(k)) continue;
     const [x, z] = round(deg, 29.6), [a, b] = round(deg + 3, 27); stall(s, x, 0.45, z, 3.4, 0.9, 1.5, deg + 180);
     shape.at([x, 0.45, z], deg + 180, () => shape.box([-1.7, -0.45, -0.75], [1.7, 0.45, 0.75], P.counter, { bevel: 0.03 })); s.solids.push({ x, y: 0.45, z, hx: 1.75, hy: 0.45, hz: 0.8, rot: turn('y', deg * RAD), tone: 'wall' });
     knee(s, a, b, open ? 9 : 11);
