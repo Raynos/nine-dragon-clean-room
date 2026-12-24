@@ -143,5 +143,15 @@ describe.skipIf(!existsSync(path))('in the city\'s own plan', () => {
     const first = await fall('corridor')(cue(game)), at = { ...g.hero.pos }; g.fight.spawn('cleaver_boy', 6, { x: at.x + 2, y: at.y - 2.78, z: at.z }); g.fight.spawn('cleaver_boy', 6, { x: at.x, y: at.y, z: at.z + 90 }); expect(g.fight.foes.length).toBe(2);
     first.stop(); const again = await fall('corridor')(cue(game)); expect(g.fight.foes.length, 'only who is far off, in the city').toBe(1); again.stop(); Fall.of(game, 'corridor', false).stop();
   }, 60_000);
+  it('whoever runs and leaps off the roof, on any side, stands on it again or can go on from where he came down', async () => {
+    const own = around(ROOF_AT.to(0, -25, 0), 34, 40).filter((b) => !cleared(b)), g = await Bare.open([...own, ...solids()] as never, [], { at: ROOF_AT.to(1, 0.05, 4), facing: ROOF_AT.out }), real = g as unknown as Game, at = new AtDoor(real, ROOF_AT, ROOF_MARKS, { id: 'block' }); sits(at.game, real, ROOF_AT);
+    const p = await at.tells(hoist)(cue(at.game)), { pad, hero, fight, look } = g, out: string[] = []; let fell = 0;
+    for (const [x, z] of [[-8, 5], [0, 5], [8, 5]] as const) for (let k = 0; k < 8; k++) {
+      g.put({ at: ROOF_AT.to(x, 0.05, z), facing: 0 }); look.yaw = (k * Math.PI) / 4; look.pitch = -0.1; let low = 0;
+      for (let i = 0; i < 9 * 60; i++) { pad.now += M.tick; pad.move.x = 0; pad.move.y = i < 240 ? 1 : 0; if (i < 240 && i % 40 === 30) pad.tap('jump'); fight.shield = true; fight.tick(pad, look); p.tick(M.tick); low = Math.min(low, ROOF_AT.from(hero.pos).y); }
+      const h = ROOF_AT.from(hero.pos); if (low < -4) fell++; if (!hero.grounded || h.y < -0.6 || h.y > 4) out.push(`from ${x},${z} at ${k * 45}: ${[h.x, h.y, h.z].map((v) => v.toFixed(1)).join(' ')} ${hero.st}`); await new Promise((r) => { setTimeout(r); });
+    }
+    p.stop(); expect(fell, 'he did go over it').toBeGreaterThan(3); expect(out).toEqual([]);
+  }, 100_000);
   it('begins before the red door', () => { expect(flat(RED_DOOR.to(0, 0, 3.5), story.places['red-door-steps']!)).toBeLessThan(3); });
 });
