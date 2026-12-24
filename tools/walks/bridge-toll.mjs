@@ -16,5 +16,5 @@ const once = (from) => async (w) => {
   w.say(`   he leapt ${me.leaps} times, ${men} of them left, ${JSON.stringify({ won: r.won, down: r.down, secs: r.secs, blows: r.blows, answers: r.answers, by: r.by })}`); if (me.at) for (const [i, l] of me.ring.entries()) if (i % 3 === 0 || i > me.ring.length - 12) w.say(`     ${l}`);
   w.check('he stays on the bridge', !me.at && me.low > FLOOR - 2, `lowest ${me.low.toFixed(1)}${me.at ? `, falls at ${me.at.join(' ')}` : ''}`);
 };
-// (as he comes in mission 15, at a run from the square, and fights as soon as somebody is after him. The gang is back after a minute)
-export default [['arrive', 150, (w) => w.arrives('west-market/stop')], ...Array.from({ length: 7 }, (_, i) => [`time-${i + 1}`, 170, once([-178, 250.1, 140.6 + .3 * (i % 3)])])];
+// (as he comes in mission 15, at a run from the square, and fights as soon as somebody is after him. The gang is back after a minute, and gets up when he is within 30 m)
+export default [['arrive', 150, (w) => w.arrives('west-market/stop')], ...Array.from({ length: 7 }, (_, i) => [`time-${i + 1}`, 170, once([-190, 250.1, 140.4 + .6 * (i % 4)])])];
