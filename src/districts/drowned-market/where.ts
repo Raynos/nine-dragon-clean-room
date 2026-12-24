@@ -43,3 +43,5 @@ export const HOMES: readonly (readonly [deg: number, high: number])[] = [[-174.4
   [28.1, 4.2], [39.4, 4.2], [50.6, 7.2], [61.9, 7.2], [73.1, 7.2], [84.4, 7.2], [95.6, 18.1], [106.9, 18.1], [118.1, 18.1], [129.4, 18.1], [140.6, 18.1], [151.9, 18.1], [163.1, 13.2], [174.4, 13.2]];
 /** is the shop of that home open, or its shutter down? (by its number in HOMES) */
 export const isOpen = (i: number): boolean => hash2(i + 300, 2) < 0.5 || [-16.9, 28.1].includes(HOMES[i]![0]);
+/** the homes that one can go into (indoors.ts), by their number in HOMES: a wall with that door in it, and no shop and no shutter */
+export const ENTERED: readonly number[] = [0, 2, 20, 21, 24];

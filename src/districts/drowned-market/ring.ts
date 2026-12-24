@@ -7,7 +7,7 @@ import { ROOMS } from '../../look/parts/panes';
 import { COLD, PINK, TEAL, WARM, awning, balcony, cooler, hangSign, lantern, neonSign, pipes, shop, shutFront, wallWith, window, type Hole } from '../../look/parts/parts';
 import { ROOFS, SLAB } from './hooks';
 import { HEADS, RAIL, railed } from './edges';
-import { HOMES, RING, isOpen, round } from './where';
+import { ENTERED, HOMES, RING, isOpen, round } from './where';
 
 const WIDE = 4.2, FLOOR = 3.6, UP = 3.4;
 const WALLS: readonly Paint[] = [P.teal, P.plaster, P.cast, P.brick, { ...P.teal, tint: [0.7, 0.78, 0.74] }];
@@ -16,10 +16,10 @@ const WORDS = ['麵', '茶', '冰', '酒', '藥', '押'] as const;
 
 /** One home from the gallery's floor to its top: a shop or a shutter below, windows over it. `stand`: metres of real floor behind its counter, for whoever serves there */
 export function home(s: Set4, deg: number, high: number, seed: number, stand?: number): void {
-  const { shape } = s, r = (k: number): number => hash2(seed + 300, k), w = WIDE / 2 - 0.06, wall = WALLS[Math.floor(r(1) * WALLS.length)]!, open = seed >= HOMES.length || isOpen(seed), holes: Hole[] = [[-1.55, 0, 1.55, 2.75]], rooms = Object.values(ROOMS);
+  const { shape } = s, r = (k: number): number => hash2(seed + 300, k), w = WIDE / 2 - 0.06, wall = WALLS[Math.floor(r(1) * WALLS.length)]!, entered = ENTERED.includes(seed), open = seed >= HOMES.length || (!entered && isOpen(seed)), holes: Hole[] = [[-1.55, 0, 1.55, 2.75]], rooms = Object.values(ROOMS);
   const storeys = Math.max(0, Math.floor((high - FLOOR) / UP)); for (let k = 0; k < storeys; k++) { const y = FLOOR + k * UP + 0.75; if (r(k * 9 + 10) < 0.75) holes.push([-1.6, y, -0.2, y + 1.5]); if (r(k * 9 + 11) < 0.75) holes.push([0.35, y, 1.55, y + 1.5]); }
-  wallWith(shape, [-w, 0, w, high], holes, wall, stand ? stand + 0.52 : 0.3);
-  shape.at([0, 0, 0], 0, () => {
+  wallWith(shape, [-w, 0, w, high], /* (its door is hung before the wall: src/zone/rooms/front.ts) */ entered ? holes.slice(1) : holes, wall, stand ? stand + 0.52 : 0.3);
+  if (!entered) shape.at([0, 0, 0], 0, () => {
     if (open) shop(shape, { wide: 3.1, high: 2.75, room: [ROOMS.noodleShop, ROOMS.goods, ROOMS.herbs, ROOMS.repairs][Math.floor(r(3) * 4)]!, lit: 0.8, tube: r(4) < 0.4 ? TEAL : undefined, stools: r(5) < 0.4 ? 3 : 0, stand }); else shutFront(shape, { wide: 3.1, high: 2.75, tint: r(6) < 0.5 ? [0.42, 0.56, 0.54] : [0.6, 0.5, 0.42] });
     if (open || r(7) < 0.3) shape.at([0, 3.25, 0.02], 0, () => awning(shape, { wide: 3.7, out: 1.2, drop: 0.4, tin: r(8) < 0.5, tint: r(8) < 0.5 ? undefined : [0.16, 0.36, 0.36] }));
   });
