@@ -6,7 +6,7 @@ import { Y } from './where';
 
 const S = card.spots, at = (x: number, z: number) => ({ x, y: Y + .05, z }), by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [10, 12], rares: [], camps: [], spots: S, people, keepers: ['soup'], quiet: [S.rise!.at],
+  id: card.id, name: card.name, levels: [10, 12], rares: [], camps: [], spots: S, people, quiet: [S.rise!.at],
   finds: { views: [{ id: 'up', name: 'Up the brass lift', on: S.view!, from: -2, to: -1.1, shows: 90, down: -.3 }], hidden: [{ id: 'wall', look: 'satchel', on: S['find 1']!, holds: { pockets: 9 } }, { id: 'corner', look: 'suitcase', on: S['find 2']!, holds: { pockets: 10 } }] },
   jobs: [
     workOf('slag-road.brass', 'Before it is cold', 'Bring the furnace man his brass', { kind: 'bring', take: { at: at(-168.4, 97.6), word: 'Take the brass' }, give: { at: by('stoker'), word: 'Give him the brass' }, to: 'Along the road and round the corner, to the man with his hands on his hips' }),

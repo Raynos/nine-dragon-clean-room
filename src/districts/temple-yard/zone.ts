@@ -8,7 +8,7 @@ import { TAKERS, Y } from './where';
 
 const MEN = 'temple-yard.handles', S = card.spots, by = (id: string) => people.stands.find((p) => p.id === id)!.at, man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: TAKERS.x + x, y: Y + .05, z: TAKERS.z + z }, facing: -37 * Math.PI / 180 });
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [8, 10], rares: [], spots: S, people, keepers: ['bells', 'handles', 'soup', 'oil'], quiet: [S.lift!.at],
+  id: card.id, name: card.name, levels: [8, 10], rares: [], spots: S, people, quiet: [S.lift!.at],
   finds: { views: [{ id: 'gorge', name: 'The gorge from the brass yard', on: S.view!, from: .4, to: 2.2, shows: 90, down: .25 }, { id: 'yard', name: 'Temple Street from its yard', on: S.back!, from: 2, to: 3.1, shows: 90, down: .1 }], hidden: [{ id: 'gate', look: 'satchel', on: S['find 1']!, holds: { pockets: 7 } }, { id: 'lane-end', look: 'suitcase', on: S['find 2']!, holds: { pockets: 9 } }, { id: 'shed', look: 'bundle', on: S['find 3']!, holds: { pockets: 8 } }] },
   camps: [{ id: MEN, name: 'Handle men', level: 9, respawn: 80, mark: S.takers!.at, box: { min: { x: -160, y: Y - 1.5, z: 73 }, max: { x: -150, y: Y + 3, z: 81.4 } }, bands: [
     [man('hookman', -1.4, .8), man('docker', 1.2, -.6), man('knives', .4, 2)], [man('cleaver', -1.4, .8), man('hookman', 1.2, -.6), man('docker', .4, 2)],
