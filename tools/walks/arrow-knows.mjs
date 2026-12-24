@@ -40,7 +40,7 @@ const part = (quest) => [quest, 1500, async (w) => {
   for (const [step, beat] of [[rows[0]?.[0] ?? '', null], ...rows]) {
     if (!(await w.open(PAGE(quest, step)))) continue; if (beat) await w.p.evaluate(([q, b]) => { window.one.visit.file.mine.live.get('beat').at[q] = b; }, [quest, beat]); await w.wait(3000);
     const name = `${quest} ${step} ${beat ?? 'from its beginning'}`; let it = await w.p.evaluate(asks, quest); for (let n = 0; n < 20 && !it.goal; n++) { await w.wait(500); it = await w.p.evaluate(asks, quest); }
-    if (!w.check(`${name}: it has a goal in the city`, !!it.goal && it.step === step, JSON.stringify(it))) continue; if (before && Math.hypot(before.x - it.goal.x, before.y - it.goal.y, before.z - it.goal.z) < 1) continue;
+    if (!w.check(`${name}: it has a goal in the city`, !!it.goal && (!step || it.step === step), JSON.stringify(it))) continue; if (before && Math.hypot(before.x - it.goal.x, before.y - it.goal.y, before.z - it.goal.z) < 1) continue;
     if (it.stop) await follows(w, quest, `${name}, from the stop ${it.stop.id}`, it.stop.at); if (before) await follows(w, quest, `${name}, from the place before`, before); before = it.goal;
   }
 }];
@@ -56,10 +56,11 @@ const lost = ['lost', 600, async (w) => {
 }];
 /** mission 1, between the two cars over the city: the arrow showed the new player the way round by the Night Market, 370 m, with the brake 2 m from him */
 const over = ['gap', 200, async (w) => {
-  if (!(await w.open('?city=city&new=1'))) return; await w.p.evaluate(() => { const { at } = window.one.visit.file.mine.live.get('beat'); at.m1 = 'gap'; at['m1 amid'] = 'yes'; }); if (!(await w.open('?city=city'))) return; await w.wait(4000);
+  if (!(await w.open('?city=city&new=1'))) return; await w.p.evaluate(() => { const { at } = window.one.visit.file.mine.live.get('beat'); at.m1 = 'gap'; at['m1 amid'] = 'yes'; }); if (!(await w.open('?'))) return;
+  for (let k = 0; k < 80 && !(await w.p.evaluate(() => !!window.one.playing && !window.one.playing.roams && !window.one.veiled)); k++) await w.wait(500); await w.wait(2000);
   const looks = () => w.p.evaluate(() => { const o = window.one, p = o.game.hero.pos, to = o.playing?.to, r = o.mmo.roads[0]; return { beat: o.visit.file.mine.live.get('beat').at.m1, p: { ...p }, to: to && { ...to }, at: r && { ...r.at }, long: r?.long, off: to && Math.hypot(p.x - to.x, p.y - to.y, p.z - to.z) }; });
   for (const where of ['at the gap', 'on the other car']) {
-    if (where !== 'at the gap') { const { to } = await looks(); if (!to) return; await w.put([to.x - 1.2, to.y, to.z - 1.2], 0, 1500); } const s = await looks();
+    if (where !== 'at the gap') { const { to } = await looks(); if (!to) { w.check('mission 1 goes on at the gap', false, 'nothing is played'); return; } await w.put([to.x - 1.2, to.y, to.z - 1.2], 0, 1500); } const s = await looks();
     w.check(`mission 1, ${where}: the arrow points straight at what he is sent to`, s.beat === 'gap' && !!s.to && !!s.at && Math.hypot(s.at.x - s.to.x, s.at.y - s.to.y, s.at.z - s.to.z) < 0.5 && Math.abs(s.long - s.off) < 1.5, JSON.stringify(s));
   }
 }];
