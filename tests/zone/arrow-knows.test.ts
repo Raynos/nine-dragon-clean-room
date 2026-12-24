@@ -36,7 +36,7 @@ async function shown(at: { x: number; y: number; z: number }) {
   const round = new Wide(nav, ways, WIDE.reach), run = (await part.begin({ game: { hero }, mmo, fight: { nav }, visit: { quests: { done: () => true } } } as never))!;
   return { hero, for: (s: number) => { for (let i = 0; i < s * 4; i++) { while (!round.tick(hero.pos)); run.tick!(0.25); nav.work(1e6); } return mmo.roads[0]?.at ?? null; } };
 }
-it('never lies at the feet of somebody who stands there', async () => { const at = { x: -178.85, y: 337.8, z: -69.91 }, r = (await shown(at)).for(6); expect(r && gap(r, at), JSON.stringify(r)).toBeGreaterThan(1.5); }, 60_000);
+it.each([[-178.85, 337.8, -69.91], [-178.5, 337.8, -69.7]])('never holds up somebody at a corner that he can only come near to: %f, %f, %f', async (x, y, z) => { const r = await runs({ x, y, z }, GALLERY, 10); expect(gap(r.pos, { x, y, z }), JSON.stringify(r)).toBeGreaterThan(8); }, 60_000);
 it('is there on ground that belongs to no district', async () => { const at = { x: -47.1, y: 250, z: 144 }, r = (await shown(at)).for(6); expect(r && gap(r, at), JSON.stringify(r)).toBeGreaterThan(1.5); }, 60_000);
 it('leads to a goal on ground that belongs to no district', async () => { const goal = { x: -47.1, y: 250, z: 144 }, r = await follows(spot('west-market', 'stop'), goal); expect(whose(goal, null, CARDS)).toBeFalsy(); expect(r.left, JSON.stringify(r)).toBeLessThan(3.1); }, 60_000);
 // (at the Drowned Market's wall the way up takes the page 4 s to find, and whoever ran about asked anew every 3 s: he never got an answer, and stood two minutes under an arrow through the wall)
@@ -60,6 +60,21 @@ it('through the gap to the last street it leads on, up to the tower\'s stair, an
     if (Math.abs(hero.pos.z + 166) < 0.3) expect(Math.abs(hero.pos.x - GAP_AT.x), JSON.stringify(hero.pos)).toBeLessThan(0.6);
   }
   expect(gap(hero.pos, end), JSON.stringify(hero.pos)).toBeLessThan(3.1);
+}, 60_000);
+// (mission 8, 24 December 2026: 50 minutes on a stair of Coffin Row that folds back, half an hour on bare rock over the river, and on a ledge under Temple Street's head)
+const M8 = (m: string): boolean => /^m[1-7]$/.test(m);
+async function runs(from: V3, goal: V3, secs: number) {
+  for (const id of ways.ids) all.gates(id, ways.gates(id)); for (const id of nav.loaded) nav.drop(id); const hero = { pos: { ...from }, grounded: true }, mmo = new Mmo(); mmo.log('test', [{ id: 'm8', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
+  const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: M8 } } } as never))!; let at: V3 | null = null;
+  // (he runs straight at the point, and stands when he is within a hand of it)
+  for (let i = 0; i < 60 * secs; i++) { round.tick(hero.pos); run.tick!(1 / 60); at = mmo.roads[0]?.at ?? null; if (!at || i < 60 || gap(hero.pos, at) < 0.3) continue; const k = Math.min(1, 0.1 / gap(hero.pos, at)), to = { x: hero.pos.x + (at.x - hero.pos.x) * k, y: hero.pos.y + (at.y - hero.pos.y) * k, z: hero.pos.z + (at.z - hero.pos.z) * k }, on = all.nearest(to, 0.8); if (on) hero.pos = { ...to, y: on.y }; }
+  return { pos: hero.pos, at: at! };
+}
+type V3 = { x: number; y: number; z: number };
+it.each([[-99.9, 186.6, -117.5], [-99.5, 186.5, -117.8]])('leads up a stair that folds back, from %f, %f, %f', async (x, y, z) => { const r = await runs({ x, y, z }, { x: 173.5, y: 192, z: 61.9 }, 45); expect(r.pos.y, JSON.stringify(r)).toBeGreaterThan(205); }, 60_000);
+it.each([[-105.6, 152.1, -26.5], [-85.1, 120.6, -124.8]])('leads down to the next floor with a way from where nothing leads on: %f, %f, %f', async (x, y, z) => {
+  const r = await runs({ x, y, z }, { x: -103.6, y: 110.05, z: -20.6 }, 9), on = all.nearest(r.at, 1)!; expect(on, JSON.stringify(r)).toBeTruthy(); expect(r.at.y).toBeLessThan(y - 1); expect(Math.hypot(r.at.x - x, r.at.z - z)).toBeLessThan(31);
+  expect(all.trip(on, { x: -103.6, y: 110.05, z: -20.6 }, all.pieceAt({ x: -103.6, y: 110.05, z: -20.6 }, 4)!), JSON.stringify(r)).toBeTruthy();
 }, 60_000);
 it('is asked anew after a fall', async () => {
   const foot = { x: -167.5, y: 253.13, z: -54 }, it = await shown(foot); let top = it.for(3)!;
