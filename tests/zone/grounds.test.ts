@@ -66,6 +66,13 @@ describe('the street once its mission is over', () => {
     r.hero.pos.x += 9; run(1); r.hero.pos.x -= 9; run(1); const one = (id: string): Foe => r.fight.dens.of(id)[0]!, first = one('g.camp').awake ? 'g.camp' : 'g.next', other = first === 'g.camp' ? 'g.next' : 'g.camp'; expect([one(first).awake, one(other).awake]).toEqual([true, false]);
     falls(one(first)); run(1); expect(one(other).awake, 'then he is next').toBe(true); falls(one(other)); run(40); expect([...r.fight.dens.of('g.camp'), ...r.fight.dens.of('g.next')]).toEqual([]); expect(notes.filter((n) => n.type === 'task').map((n) => n.what)).toEqual(['new', 'done']); expect(mmo.tasks[0]?.lines[0]).toMatchObject({ text: 'No work just now' });
   });
+  it('in a dungeon offers the contracts in the order of the way, whatever he has done elsewhere, also while the first gang only waits for him', async () => {
+    const gang = (id: string, z: number) => ({ id, name: id, level: 3, respawn: 1800, mark: { x: 0, y: 50, z }, box: { min: { x: -4, y: 49, z: z - 2 }, max: { x: 4, y: 52, z: z + 2 } }, bands: [[{ ...man(0, z), at: { x: 0, y: 50, z } }]] }), job = (id: string, den: string, z: number): Job => ({ id, name: id, text: 'Beat him', of: 1, counts: (f) => f.den === den, at: { x: 0, y: 50, z } });
+    const s = shelf(), before = await open(s); before.visit.file.hero.get(jobsPart).done = 5; before.visit.keep();
+    const down = { closed: true as const, fixed: true as const, rares: [], camps: [gang('g.camp', -3), gang('g.next', 8)], jobs: [job('g.one', 'g.camp', -3), job('g.two', 'g.next', 8)] };
+    const waits = await open(s, down); waits.r.fight.dens.rests.add('g.camp'); waits.run(0.5); expect(waits.mmo.tasks[0]?.id, 'it only waits').toBe('g.one');
+    const beaten = await open(s, down); beaten.visit.city.beat('g.camp'); beaten.run(0.5); expect(beaten.mmo.tasks[0]?.id, 'it lies').toBe('g.two');
+  });
   it('knows on the next visit which camp is empty, how far the contract is, and that the rare is taken', async () => {
     const one = await open(); one.run(0.5); one.falls(one.camp()[0]); for (const f of [...one.r.fight.foes]) if (f.rare) one.falls(f); one.run(0.2); one.visit.keep();
     expect(one.visit.won.rares).toEqual(['g-rare']); const two = await open(one.s); two.run(0.5);

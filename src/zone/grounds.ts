@@ -219,22 +219,26 @@ export class Grounds {
   /** the one he has here. In a place of peace nothing comes by itself. Where a place has any, there is always one: the next is his as soon as the last is done. Null: this place has none */
   get job(): Job | null { const { jobs, camps } = this.ground, { done } = this.save, had = jobs.find((j) => this.on(j)); if (had || !jobs.length || !camps.length) return had ?? null; /* (not the one he has just been paid for) */ if (!jobs.some((j) => !this.rests(j) && !(j.warden && this.ground.board))) return null;
     // (the next in turn, or the first after it that somebody stands there for. In a dungeon they go by the way through it: with another one first he beat its gangs for nothing)
-    const from = this.ground.closed ? 0 : done, turn = jobs.map((_, i) => jobs[(from + i) % jobs.length]).filter((j) => !this.rests(j) && !(j.warden && this.ground.board)); return turn.find((j) => j.warden) ?? turn.find((j) => j.work || this.camp(j)?.back === 0) ?? turn.find((j) => !this.fresh || !this.camp(j)?.c.hard) ?? turn[0]; }
+    const from = this.ground.closed ? 0 : done, turn = jobs.map((_, i) => jobs[(from + i) % jobs.length]).filter((j) => !this.rests(j) && !(j.warden && this.ground.board)); return turn.find((j) => j.warden) ?? turn.find((j) => j.work || this.camp(j)?.back === 0 || (this.ground.closed && !this.fresh)) ?? turn.find((j) => !this.fresh || !this.camp(j)?.c.hard) ?? turn[0]; }
   /** s until they are there again; Infinity: they wait for their turn, or until he is no beginner any more */
   private back(c: Camp): number { return this.visit.city.campBack(c.id, c.respawn) || (this.held.has(c.id) || this.early.has(c.id) || this.fight.dens.rests.has(c.id) || this.later(c.id, c.mark, !!c.hard) || this.stays(c) ? Infinity : 0); }
   /** their time is up, but he stands there, or looks at the place from near by, and nobody comes out of the air: they are not there yet, and nothing says that they are */
   private stays(c: Camp): boolean { const { fight } = this; return (this.save.bands[c.id] ?? 0) > 0 && !this.late(c) && !fight.dens.of(c.id).length && far(c.mark, fight.hero.pos) < STAYS; }
+  /** does this contract count men of that gang? */
+  private wants(j: Job, c: Camp): boolean { return this.band(c, 20).some((f) => j.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe)); }
   /** where a job sends him: the nearest camp of its people that is there, else the one that is back first. Null: it is not about a camp */
   private camp(j: Job): { c: Camp; back: number } | null {
     const { ground, fight: { hero: { pos: h } } } = this;
-    return ground.camps.filter((c) => this.band(c, 20).some((f) => j.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe))).map((c) => ({ c, back: this.back(c) })).sort((a, b) => a.back - b.back || far(a.c.mark, h) - far(b.c.mark, h))[0] ?? null;
+    return ground.camps.filter((c) => this.wants(j, c)).map((c) => ({ c, back: this.back(c) })).sort((a, b) => a.back - b.back || far(a.c.mark, h) - far(b.c.mark, h))[0] ?? null;
   }
   /** s until this contract hangs there again (one that would take longer than any can is from another city's clock) */
   /** a link of a chain that is behind him, or that nobody offers yet */
   private shut({ id, chain, warden }: Job): boolean { const { paid } = this.save; if (warden) return id in paid || this.visit.won.heads.includes(warden.id) || !this.due(warden); return !!chain && (id in paid || !!chain.or?.some((x) => x in paid) || !!chain.through?.some((d) => !CARDS.find((c) => c.id === d)?.open) || (!!chain.after && !(chain.after in paid))); }
   /** The last contract hangs there for whoever has done two others here, or is strong enough. Where there is no board it comes by itself, and then he has to be both: nothing else comes until it is done */
   private due(w: Warden): boolean { const { ground: { jobs, board }, save: { paid }, haul: { level } } = this, some = jobs.filter((j) => !j.warden && j.id in paid).length >= ENOUGH; return board ? some || fits(w, level) : some && fits(w, level); }
-  private rests(j: Job): number { if (this.shut(j) || (this.ground.closed && !this.on(j) && (this.camp(j)?.back ?? 0) > 0)) return Infinity; const left = (this.save.paid[j.id] ?? 0) - this.visit.city.clock.now; return left > 0 && left <= AGAIN ? left : 0; }
+  /** in a dungeon: all the gangs of this contract lie. (One that only waits until he comes nearer doesn't: it counted as beaten too, and he got the contract for the gang behind it) */
+  private lies(j: Job): boolean { const to = this.camp(j); return !!to && to.back > 0 && this.ground.camps.filter((c) => this.wants(j, c)).every((c) => this.gone.has(c.id) || this.visit.city.campBack(c.id, c.respawn) > 0); }
+  private rests(j: Job): number { if (this.shut(j) || (this.ground.closed && !this.on(j) && this.lies(j))) return Infinity; const left = (this.save.paid[j.id] ?? 0) - this.visit.city.clock.now; return left > 0 && left <= AGAIN ? left : 0; }
   /** what is said where nothing is left to take. Null: there is work */
   get none(): string | null { const { ground: { jobs } } = this; if (!jobs.length || jobs.some((j) => this.on(j)) || (this.idle ? this.choices().length : jobs.some((j) => !this.rests(j)))) return null; const next = Math.min(...jobs.map((j) => this.rests(j)).filter((s) => s > 0 && s < Infinity)); return next < Infinity ? `New work in ${Math.ceil(next / 60)} min` : 'No work just now'; }
   private get hurt(): boolean { const { hp, maxHp } = this.fight.fighter; return hp < maxHp * REST.share; }
