@@ -3,7 +3,7 @@
 import { expect, it } from 'vitest';
 import type { Beat, Cue, Game } from '../../pages/one/types';
 import { M } from '../../src/metrics';
-import { mission } from '../../src/one/m19';
+import { mission } from './m19-room';
 import { hallOf, TURN } from '../../src/one/m19/hall';
 import { LAST, sixth, streetsOf } from '../../src/one/m19/last';
 import { HALL, VALVES } from '../../src/one/m19/valves';

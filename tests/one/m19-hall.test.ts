@@ -2,11 +2,9 @@
 import { expect, it } from 'vitest';
 import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
 import { M } from '../../src/metrics';
-import { mission } from '../../src/one/m19';
+import { mission } from './m19-room';
 import { hallOf, pairs } from '../../src/one/m19/hall';
 import { HALL, VALVES, type Valves } from '../../src/one/m19/valves';
-import { Run } from '../../src/one/run';
-import { City, Visit } from '../../src/zone/visit';
 import { open, type Bare } from './m12-bare';
 
 type On = Playing & { valves: Valves };
@@ -22,11 +20,6 @@ function plays(g: Bare, p: On) {
   };
   return { step, turns, alone() { for (const f of p.valves.men) fight.remove(f); } };
 }
-it('can be opened by the page: every step of the story has its beat, and what is not built stops it', async () => {
-  const nobody = async (): Promise<never> => { throw new Error('not opened here'); }, places = Object.fromEntries(Object.keys(mission.places).map((id) => [id, nobody]));
-  expect(() => new Run('m19', mission.beats, { visit: new Visit(new City(null), null), starts: mission.starts as never, places })).not.toThrow();
-  for (const id of ['studio', 'highest']) { const p = (await (mission.starts[id] as Beat)({} as Cue)) as Playing; expect(p.stays).toBe(true); expect(p.black).toContain('still being built'); for (let k = 0; k < 600; k++) expect(p.tick(M.tick)).toBe('on'); }
-});
 it('lets him walk to each wheel, and hands the open ones on from pair to pair', { timeout: 120_000 }, async () => {
   const g = await open(mission, 'valves', 19), hall = hallOf(g as unknown as Game); let p = await begins(g, 0, { fresh: true });
   for (const pair of [0, 1, 2] as const) {

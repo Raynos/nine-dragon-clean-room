@@ -2,8 +2,7 @@
 // stand before her, and walk backwards past her into the hall when four are down. A fishmonger stands before his new tank with his arms out. She is having her
 // tea at the back, and gets up when he has finished: talk C.
 import * as THREE from 'three/webgpu';
-import { market } from '../../../pages/one/market';
-import type { Beat, BuildPlace, Extra, Game, Playing } from '../../../pages/one/types';
+import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { GANG, type GangRole } from '../../hero/gang';
 import { Smash } from '../../kit/smash';
@@ -35,9 +34,6 @@ export function tea(): THREE.Object3D {
   put(new THREE.CylinderGeometry(0.19, 0.19, 0.04, 24), wood, f.x, 0.44, f.z); for (let i = 0; i < 4; i++) put(new THREE.CylinderGeometry(0.016, 0.02, 0.42, 8), wood, f.x + Math.cos(i * PI / 2 + 0.8) * 0.14, 0.21, f.z + Math.sin(i * PI / 2 + 0.8) * 0.14);
   put(new THREE.SphereGeometry(0.085, 20, 14), china, t.x + 0.16, 0.82, t.z - 0.08); put(new THREE.CylinderGeometry(0.012, 0.018, 0.11, 8).rotateZ(-0.9), china, t.x + 0.27, 0.84, t.z - 0.08); put(new THREE.SphereGeometry(0.016, 10, 8), china, t.x + 0.16, 0.915, t.z - 0.08); put(new THREE.CylinderGeometry(0.038, 0.026, 0.055, 18), china, t.x - 0.1, 0.772, t.z + 0.16); return g;
 }
-export const marketAgain: BuildPlace = async (drift) => {
-  const m = await market(drift), t = SEATS.table; return { ...m, things: [...(m.things ?? []), tea()], ground: { ...m.ground, solids: [...m.ground.solids, { tone: 'wall' as const, x: t.x, y: 0.37, z: t.z, hx: 0.36, hy: 0.37, hz: 0.36 }] }, marks: { ...m.marks, start: m.marks.stair!, tea: { at: V(t.x, 0.05, SEATS.fong.z - SEATS.talks), facing: 0 } } };
-};
 
 /** where the market lies in the city, by the game of the place. Not there: at zero, on a page of its own */
 export const marketIn = new WeakMap<object, Doorway>();
