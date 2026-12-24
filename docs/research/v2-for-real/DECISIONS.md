@@ -607,3 +607,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   flickers for itself, no cord. The wire that two lamps share stays a note for the owner and locks nothing. What one
   finds there (the builder's own choice): the view from the bench, a parcel by the meters, and a key that somebody
   behind one of the doors misses; he knocks and hears another home at each. A rail stands across its north end.
+- **Winning a stage is never a worse way in than losing it** (24 December 2026): a stage that is lost begins again with
+  all his health, so whoever comes from the stage before takes a breath and has at least 60 % of it; whoever has more
+  keeps it. In the last duel, and wherever else a duel's stages are beats of their own (missions 9, 10, 17 and 18).
