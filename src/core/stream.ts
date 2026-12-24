@@ -76,6 +76,10 @@ export class CellStream {
   private stood: Vec | null = null;
   private feet = 0;
 
+  /** Spots that are waited for besides the one it is asked about: nothing round them is called off or let go. Two that are asked about by turns would take each other's cells away for ever */
+  readonly also = new Set<Readonly<Vec>>();
+  private awaited(id: CellId): boolean { for (const p of this.also) if (boxDistance(id, p) <= M.streamNear) return true; return false; }
+
   private last: Vec | null = null;
   /** how they really move: someone aboard a train has little speed of their own */
   private going(p: Vec, v: Vec): Vec {
@@ -96,7 +100,7 @@ export class CellStream {
 
     // out: what nobody wants and is well behind. What was only asked for is called off at once.
     for (const [id, c] of this.cells) {
-      if (ids.has(id)) continue;
+      if (ids.has(id) || this.awaited(id)) continue;
       if (c.st === 'in' || c.st === 'going') { if (boxDistance(id, p) > M.streamKeep && !(this.left && boxDistance(id, this.left) <= LEFT)) this.drop(id); }
       else { if (c.st === 'loading') c.stop.abort(); this.cells.delete(id); }
     }

@@ -226,3 +226,12 @@ describe('everywhere else', () => {
     for (let i = 0; i < CELLS; i++) for (let j = 0; j < CELLS; j++) { const id: CellId = `${i},${j},${CELLS - 1 - i}`, c = cellMid(id); expect(cellOf(c.x, c.y, c.z)).toBe(id); }
   });
 });
+
+it('brings the ground of a spot that is waited for while the game goes on where he stands, and takes nothing from either', async () => {
+  const brings = async (keeps: boolean): Promise<{ here: number; there: number; asked: number }> => {
+    const city = new FakeCity(() => 0.3), stream = new CellStream(new Place(await Physics.create()), city), him = { x: 0, y: 5, z: 0 }, spot = { x: 190, y: 5, z: 0 }, still = { x: 0, y: 0, z: 0 }; if (keeps) stream.also.add(him).add(spot);
+    for (let i = 0; i < 900; i++) { city.tick(); stream.tick(him, still); stream.tick(spot, still); await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); }
+    const in_ = (p: Vec): number => { const [a, b] = stream.around(p); return a / b; }; return { here: in_(him), there: in_(spot), asked: city.asked };
+  };
+  const both = await brings(true), was = await brings(false); expect(both.here).toBe(1); expect(both.there).toBe(1); expect(was.here < 1 || was.there < 1, 'without it they take it from one another').toBe(true); expect(both.asked).toBeLessThan(was.asked / 4);
+}, 60_000);

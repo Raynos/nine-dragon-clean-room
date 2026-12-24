@@ -26,6 +26,7 @@ import { inside, spread, type Box, type Card } from './district';
 import type { Land } from './land';
 
 const meets = (id: CellId, { min, max }: Box, more = 0): boolean => { const c = cellMid(id), h = M.cellSize / 2 + more; return (['x', 'y', 'z'] as const).every((a) => c[a] - h < max[a] && c[a] + h > min[a]); };
+/** ticks */ const AWAITED = 90 * 60;
 interface Him { pos: Vec; vel: Vec; grounded: boolean; dead: boolean }
 
 export class CityGround {
@@ -76,17 +77,25 @@ export class CityGround {
   }
 
   /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */
-  tick(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.cleared.tick(); this.nav.work(); this.wide?.tick(h.pos); this.drawing.tick(); return !this.stream.holds(h.pos, h.vel); }
+  tick(h: Him): boolean {
+    Object.assign(this.him ??= { ...h.pos }, h.pos); const { also } = this.stream;
+    for (const [p, n] of this.spots) if (n > AWAITED || Math.hypot(p.x - h.pos.x, p.y - h.pos.y, p.z - h.pos.z) < 1) { this.spots.delete(p); also.delete(p); } else this.spots.set(p, n + 1);
+    return this.turn(h);
+  }
+  /** where he is, and the spots he is about to be put to, with the ticks since they were asked for */
+  private him: Vec | null = null; private readonly spots = new Map<Vec, number>();
+  private turn(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.cleared.tick(); this.nav.work(); this.wide?.tick(h.pos); this.drawing.tick(); return !this.stream.holds(h.pos, h.vel); }
   /** he has left the city: its ground and all that is drawn of it go. It can't be opened again after that */
   end(): void { this.drawing.dispose(); this.phys.world.free(); }
   /** is the ground there in? */
   ready(p: Vec): boolean { return this.stream.ready(cellOf(p.x, p.y, p.z)); }
-  /** everything worth having round a spot, before he is put there. `s`: longer than that nobody waits */
+  /** Everything worth having round a spot, before he is put there. `s`: longer than that nobody waits. The game goes on meanwhile and asks for the ground he still stands on: each keeps
+   *  the other's, or they took it from one another until the time was up (24 s in the dark). What was asked for ahead stays until he is there, or a minute and a half */
   async round(at: Vec, s = 12): Promise<void> {
-    const him: Him = { pos: at, vel: { x: 0, y: 0, z: 0 }, grounded: true, dead: false }, from = performance.now();
+    const him: Him = { pos: at, vel: { x: 0, y: 0, z: 0 }, grounded: true, dead: false }, from = performance.now(), spot = { ...at }; this.spots.set(spot, 0); this.stream.also.add(spot); if (this.him) this.stream.also.add(this.him);
     for (;;) {
       // (nobody sees a picture meanwhile: so not two far cells a turn, but as many as fit into 30 ms)
-      this.tick(him); this.phys.step(); const t = performance.now(); do this.far.look(at); while (this.far.counts.missing && performance.now() - t < 30); const [here, all] = this.stream.around(at);
+      this.turn(him); this.phys.step(); const t = performance.now(); do this.far.look(at); while (this.far.counts.missing && performance.now() - t < 30); const [here, all] = this.stream.around(at);
       if (here >= all && !this.far.counts.missing || performance.now() - from > s * 1000) return; await new Promise((r) => setTimeout(r));
     }
   }
