@@ -18,13 +18,13 @@ export const FRONTS: readonly Front[] = [
   ...ROWS.map(([a, b, top, sells, d], i) => house(`cliff ${i}`, [face(a), a], [face(b), b], top, sells, d === null ? {} : { doors: [door(`cliff ${i}`, d)] })),
   // the square, on both sides of the gate; the street north of it
   house('square south', [SQUARE.x, -151.0], [SQUARE.x, -156.4], 214.2, ['smith']), house('square north', [SQUARE.x, -161.8], [SQUARE.x, -168.9], 214.2, ['herbs', 'smith']),
-  house('corner', [NORTH.x0, -169.3], [NORTH.x0, -176], 213.6, ['cakes'], { doors: [door('corner', 5.6)] }), house('north 0', [NORTH.x0 + .1, NORTH.z0 + .02], [-86.2, NORTH.z0 + .02], 214.2, ['tea', 'tea']), house('north 1', [-86, NORTH.z0 + .02], [NORTH.x1 - .3, NORTH.z0 + .02], 212.2, ['fruit'], { doors: [door('north 1', 6)] }),
+  house('corner', [-91.7, -169.1], [-91.7, -176], 213.6, ['cakes'], { doors: [door('corner', 5.6)] }), house('north 0', [NORTH.x0 + .1, NORTH.z0 + .02], [-86.2, NORTH.z0 + .02], 214.2, ['tea', 'tea']), house('north 1', [-86, NORTH.z0 + .02], [NORTH.x1 - .3, NORTH.z0 + .02], 212.2, ['fruit'], { doors: [door('north 1', 6)] }),
 ];
 const way = ([[-91.1, -86, 4], [-90, -95, 4], [-88.9, -106, 4], [-88.4, -116, 4], [-88.2, -128, 4], [-88.1, -150, 4], [-88, -166, 4], [-86, -172.6, 5], [-79, -172.6, 5]] as const).map(([x, z, free]) => ({ at: [x, Y, z] as V3, free }));
 const PLAN: StreetPlan = { id: 'coffin-wall', seed: 8206, bare: true, way, yard: 3, fronts: FRONTS };
 
 /** lamps on posts at the rail: x, z, and where the arm points (degrees, 0 to +z) */
-const LAMPS: Quarter['lamps'] = [...[-90, -111, -131, -146.5].map((z) => [rim(z) - .45, z, -90] as const), [-79.2, -169.7, 180], [-92.4, -169.9, 90]];
+const LAMPS: Quarter['lamps'] = [...[-90, -111, -131, -146.5].map((z) => [rim(z) - .45, z, -90] as const), [-79.2, -169.7, 180], [-91.2, -169.6, 90]];
 const LINES: Quarter['lines'] = [[SQUARE.x + .1, -152, rim(-152) - .3, -153.4, 5.4], [SQUARE.x + .1, -167.6, rim(-166) - .3, -166, 5.4], [-91, NORTH.z0 + .2, -88.6, NORTH.z1 + .4, 5], [-83, NORTH.z0 + .2, -80.6, NORTH.z1 + .3, 5.2]];
 /** out of the kit: part, x, z, turned by, seed. A stall stands with its back at the place */
 const GOODS: Quarter['goods'] = [
@@ -32,7 +32,7 @@ const GOODS: Quarter['goods'] = [
   ['cart', -86.3, -118, 4, 7], ['basket', -86.4, -100, 0, 6], ['pot', -90.6, -168.7, 0, 37], ['stall', -89.6, NORTH.z0 + .35, 0, 41],
 ];
 /** benches at the rail: he who sits looks along +z of it */
-export const BENCHES: Quarter['benches'] = [[-87.75, -85, 90], [-86.1, -108.4, 90], [-85.55, -136.6, 90], [-85.55, -152.4, 90], [-92.5, -173.3, 90]];
+export const BENCHES: Quarter['benches'] = [[-87.75, -85, 90], [-86.1, -108.4, 90], [-85.55, -136.6, 90], [-85.55, -152.4, 90], [-91.05, -172.4, 90]];
 /** the mourners' tea counter: x, z, turned by */ export const TEA = [-88.4, -175.2, 0] as const;
 const THINGS: Quarter['things'] = [['tea-counter', ...TEA], ['rice-jar', -91.6, -125.2, 0], ['jute-sack', -92.4, -97.5, 0], ['hanging-balance', -91.2, -122, 90], ['rope-coils', -85.8, -120.2, 0], ['loading-basket', -86, -115.6, 30]];
 

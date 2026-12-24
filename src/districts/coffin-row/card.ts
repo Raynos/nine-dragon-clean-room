@@ -17,7 +17,7 @@ import { DESK, DOOR, LOWER, on, out, ROOMS, TURN, UPPER, type Road } from './whe
 const spot = (x: number, y: number, z: number, facing = 0): { at: { x: number; y: number; z: number }; facing: number } => ({ at: out(x, y + .05, z), facing: TURN + facing });
 /** on a road: at what z, how far out, and which way he looks (degrees: 0 south, 90 over the gorge, -90 at the homes) */
 const road = (which: Road, z: number, away: number, degrees: number): ReturnType<typeof spot> => ({ at: on(which, z, away, .05), facing: degrees * Math.PI / 180 });
-/** what is not built yet: the roads go on north and south, the stairs up and down. Nobody's folder has these names */
+/** what is not built yet: the roads go on north and south, the stairs up and down. A name that no folder has stays shut; 'coffin-wall' is the coffin makers' street over the upper road, by the northern stair alone */
 const end = (which: Road, z: number, facing: number, to: string): Way => ({ at: on(which, z, -1), facing, wide: 7.6, high: 3.2, /* (he runs up a wall and pulls himself over it: under the upper road there is no more room, on it there is) */ over: which === 'low' ? 5 : 8, to }), flight = (x: number, y: number, z: number, to: string, facing = 0, over = 0): Way => ({ at: { x, y, z }, facing, wide: 1.7, high: 2.3, over, to });
 /** in the bay, as [x, y, z] */ const bay = (x: number, y: number, z: number): readonly [number, number, number] => { const p = out(x, y, z); return [p.x, p.y, p.z]; };
 export const card: Card = {
@@ -42,6 +42,6 @@ export const card: Card = {
   stops: { stop: 'Coffin Row' },
   ways: [
     end('low', -123.9, Math.PI, 'coffin-north'), end('high', -123.9, Math.PI, 'coffin-north'), end('low', -50.5, -.17, 'coffin-south'), end('high', -50.5, -.17, 'temple-stair'),
-    flight(-100.9, LOWER, -121.9, 'coffin-river'), flight(-99.5, UPPER, -121.9, 'coffin-wall', 0, 2), flight(-97.75, UPPER, -124, 'coffin-north', Math.PI), flight(-109.1, LOWER, -60.3, 'coffin-river'), flight(-107.8, 158.09, -60.1, 'coffin-wall', 0, 2),
+    flight(-100.9, LOWER, -121.9, 'coffin-river'), flight(-99.5, UPPER, -121.9, 'coffin-wall', 0, 2), flight(-97.75, UPPER, -124, 'coffin-north', Math.PI), flight(-109.1, LOWER, -60.3, 'coffin-river'), flight(-107.8, 158.09, -60.1, 'coffin-heights', 0, 2),
   ],
 };
