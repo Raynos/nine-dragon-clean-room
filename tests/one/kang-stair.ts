@@ -25,7 +25,7 @@ export const turned = (all: readonly Solid[], d: Doorway): Solid[] => all.map((b
 const marks = (d: Doorway) => ({ kang: { at: d.to(0, 0, 0.62), facing: d.out }, 'before-kang': { at: d.at.y ? d.to(0, -0.65, 3.2) : { x: 0, y: 0, z: 2.4 }, facing: Math.PI + d.out } });
 export type Now = { hand: Hand; t: number; n: number; /** to him (m) */ d: number; /** till his blow lands (s) */ left: number; /** it stands on the screen */ told: boolean; /** an empty breath */ breathes: boolean; tick: number };
 export type Way = (s: Now) => void;
-export async function fights(way: Way, o: { cap?: number; tries?: number; /** false: nobody lends him the Stop */ knows?: boolean; /** he came on foot through the city, where the school has set what he knows before Kang is there: nothing yet */ school?: School; door?: Doorway; each?: (k: Kang) => void } = {}) {
+export async function fights(way: Way, o: { cap?: number; tries?: number; /** false: nobody lends him the Stop */ knows?: boolean; /** he came on foot through the city, where the school has set what he knows before Kang is there: nothing yet */ school?: School; door?: Doorway; each?: (k: Kang, says: string | null) => void } = {}) {
   const door = o.door ?? new Doorway(), MARKS = marks(door), place = await yard(o.door ? turned(FRONT, door) : STAIR), hero = new Climber(place, o.door ? door.to(0, -0.55, 3.2) : { x: 0, y: 0.05, z: 2.4 }, Math.PI + door.out), fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(place.phys, o.door ? { min: { x: door.at.x - 12, y: door.at.y - 2, z: door.at.z - 4 }, max: { x: door.at.x + 4, y: door.at.y + 3, z: door.at.z + 12 } } : { min: { x: -4, y: -6, z: -1 }, max: { x: 4, y: 3, z: 21 } }) });
   if (o.school) fight.moves = new Moves(fight, o.school); const had = fight.moves;
   const shown: string[] = [], sounds: string[] = [], cues: string[] = [], hand = new Hand(), look = { yaw: 0, pitch: -0.12 };
@@ -36,7 +36,7 @@ export async function fights(way: Way, o: { cap?: number; tries?: number; /** fa
     const f = kang.f, a = f.act, t = n / 60; hand.now += M.tick; hand.move.x = hand.move.y = 0;
     look.yaw = Math.atan2(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z) - Math.PI;
     way({ hand, t, n, d: Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z), left: a && !a.tell.struck && !a.tell.attack.feint ? a.tell.strikeAt - fight.time : Infinity, told: !!playing.prompt, breathes: !!a?.tell.attack.feint, tick: n });
-    fight.tick(hand, look); o.each?.(kang); const { z } = door.from(hero.pos); if (fight.fighter.alive) least = Math.min(least, z); low = Math.max(low, z); if (began < 0 && kang.strikes) began = t;
+    fight.tick(hand, look); o.each?.(kang, playing.prompt?.text ?? null); const { z } = door.from(hero.pos); if (fight.fighter.alive) least = Math.min(least, z); low = Math.max(low, z); if (began < 0 && kang.strikes) began = t;
     const is = playing.tick(M.tick); if (is !== 'on') return end(is, t);
   }
   return end('on', o.cap ?? 180);

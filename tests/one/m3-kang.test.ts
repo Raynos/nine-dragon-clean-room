@@ -28,3 +28,11 @@ it('nobody has to find out that nothing works: he begins by himself, and at once
   const idle = await fights((s) => near(s, 2.2), { cap: 30 }); expect(idle.began).toBeGreaterThan(15); expect(idle.began).toBeLessThan(25); expect(idle.hurts).toBeGreaterThan(0);
   const again = await fights((s) => near(s, 2.2), { cap: 6, tries: 1 }); expect(again.began).toBeLessThan(0.1); expect(again.hurts).toBeGreaterThan(0);
 }, 60_000);
+it('"Stand still. Block." stands there only where he strikes: from further off it first says that he has to go up to him', async () => {
+  const seen = new Set<string>(); await fights((s) => { near(s, s.n < 240 ? 5 : 2.2); }, { cap: 12, tries: 1, each: (k) => { const h = k.f.fight.hero.pos, d = Math.hypot(h.x - k.f.pos.x, h.z - k.f.pos.z); /* (a blow already on its way is blocked wherever he stands) */ if (k.hints && !k.f.act) seen.add(`${d > 3 ? 'off' : d < 2.7 ? 'near' : 'between'} ${k.far}`); if (k.f.act && d > 3.4) seen.add('strikes from afar'); } });
+  expect(seen).toContain('off true'); expect(seen).toContain('near false'); expect(seen).not.toContain('off false'); expect(seen).not.toContain('near true');
+}, 60_000);
+it('one hold stops one blow: who holds on is told to let go, and who does so stops the next one too', async () => {
+  const plays = async (lets: boolean) => { let says: string | null = null, told = 0, stood = 0; await fights((s) => { if (s.d > 2.3 && !stood) { near(s, 2.2); return; } if (lets && says === 'Let go. Block again.') s.hand.release('parry'); else s.hand.press('parry'); }, { cap: 10, tries: 1, each: (k, is) => { says = is; stood = Math.max(stood, k.stood); if (is === 'Let go. Block again.') told++; } }); return { told, stood }; };
+  const holds = await plays(false), lets = await plays(true); expect(holds.told).toBeGreaterThan(30); expect(holds.stood).toBe(1); expect(lets.told).toBeGreaterThan(0); expect(lets.stood).toBeGreaterThan(1);
+}, 60_000);

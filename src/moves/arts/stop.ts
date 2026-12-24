@@ -30,6 +30,7 @@ export class Stop implements Art {
   private was: 'stop' | 'listen' | null = null;
   /** the hold is used up by one blow, until General Mok has shown him how to keep it for a second */
   private spent = false;
+  /** he still holds on, and it stops nothing more: he has to let go first */ get used(): boolean { return this.spent; }
   constructor(private readonly m: Moves) {}
   private get stops(): boolean { return this.m.knows.does('stop') || this.m.knows.does('sink'); }
   get stance(): 'stop' | 'listen' | null { return this.held <= 0 ? null : this.held >= STOP.listens && this.m.knows.does('listen') ? 'listen' : 'stop'; }

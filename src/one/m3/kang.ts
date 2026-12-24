@@ -10,7 +10,9 @@ import type { Blow, Foe } from '../../foes/foe';
 import type { Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { dressed } from '../../foes/m1';
 import { M } from '../../metrics';
+import type { Stop } from '../../moves/arts/stop';
 import { lends } from '../../moves/lent';
+import type { Moves } from '../../moves/moves';
 import { cut } from '../../moves/page/people';
 import { KANG } from './kang-look';
 import { Doorway } from './where';
@@ -36,6 +38,8 @@ export const RULES = {
   open: 1.3,
   /** down the stair so often and not one blow stopped: he says where to look, it stands on the screen, and he begins (`tries`), so that whoever does as it says has something to block. Later on, missed so often on the same inch, it stands there again */
   says: 2, shows: 2, anew: 2,
+  /** from further off than this (m) it says first that he has to go up to him */
+  near: 2.8,
   /** missed this often on the same inch, each warning is so much longer */
   eases: 2, by: 1.3,
   /** the shoes and the sill are looked at for so long (s) */
@@ -82,6 +86,8 @@ export class Kang implements Mind {
   get over(): boolean { return this.heel >= RULES.inches; }
   /** it is time to say it in so many words */
   get hints(): boolean { return !this.over && (this.stood ? this.missed >= RULES.anew : this.thrown >= RULES.shows); }
+  /** He strikes nobody from here (`over`: 3 m), and each throw sends one down to 5: who blocks there blocks nothing */
+  get far(): boolean { const h = this.f.fight.hero.pos, p = this.f.pos; return !this.f.act && Math.hypot(h.x - p.x, h.z - p.z) > RULES.near; }
   /** he breathes in, and there is no blow in it */
   private get breathes(): boolean { return this.f.act?.tell.attack.feint === true; }
   /** where he is on his way back (m, out from the sill) */
@@ -194,7 +200,7 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
     hands: 'all', duel: true, only: true, get todo() { return { text: TASK, share: 1 - mind.heel / RULES.inches }; },
     tick(dt: number) { if (fight.fighter.down || game.hero.dead) return 'lost' as const; if (!mind.over) return 'on' as const; return (left -= dt) <= 0 ? 'done' as const : 'on' as const; },
     lens(dt: number) { return (look -= dt) > 0 ? shoes(mind.spot, side, door) : null; },
-    get prompt() { return mind.hints ? { press: 'parry' as const, text: 'Stand still. Block.' } : null; },
+    /* (one hold stops one blow. Who did as it says and held on stopped the first, and the second threw him down the stair) */ get prompt() { const stop = (fight.moves as Moves | null)?.arts?.find((a) => a.id === 'stop') as Stop | undefined; return !mind.over && stop?.used ? { press: 'parry' as const, text: 'Let go. Block again.' } : !mind.hints ? null : mind.far ? { press: 'walk' as const, text: 'Go up to him' } : { press: 'parry' as const, text: 'Stand still. Block.' }; },
     stop() { on = false; back(); if (!f.gone) fight.remove(f); },
   } as Playing & { only: true; todo: { text: string; share: number } } };
 }
