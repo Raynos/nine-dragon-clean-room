@@ -21,8 +21,8 @@ export type Work =
 
 /** m: so near to a point of the way he has passed it; so far from the ground he holds he has given it up (times its reach) */
 const PASSES = 2.6, LEAVES = 2.5;
-/** s from the first two to the next */
-const NEXT = 14;
+/** s from the first two to the next, and how late they come at last although he watches their places */
+const NEXT = 14, LATE = 8;
 /** s until somebody knocks back, and between his knocks */
 const ANSWERS = 1.4, BETWEEN = .55;
 const clock = (s: number): string => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
@@ -63,9 +63,9 @@ export class Doing {
     }
     this.lines = [{ text: `${time}${this.text}` }]; this.at = w.at; this.marks = [goal(w.at)]; if (!this.on) this.offers = [offer('hold', { at: w.at, word: w.word }, () => { this.on = true; this.left = w.secs; this.since = 0; this.shows(); })];
   }
-  /** two of them, from the farthest place of theirs where he doesn't see them come */
+  /** two of them, from the farthest place of theirs where he doesn't see them come; and if he looks at all of them for so long, from the farthest all the same: else the door is never his */
   private comes(w: Extract<Work, { kind: 'hold' }>): boolean {
-    const { fight, haul } = this.o, from = w.from.filter((p) => !fight.seesAt(p) && this.far(p) > 6).sort((a, b) => this.far(b) - this.far(a))[0]; if (!from) return false;
+    const { fight, haul } = this.o, late = this.since >= this.wave * NEXT + LATE, from = w.from.filter((p) => (late || !fight.seesAt(p)) && this.far(p) > 6).sort((a, b) => this.far(b) - this.far(a))[0]; if (!from) return false;
     const den = `${this.id}.men.${this.wave}`, half = w.reach + Math.max(...w.from.map((p) => Math.hypot(p.x - w.at.x, p.z - w.at.z))) + 3, to = Math.atan2(w.at.x - from.x, w.at.z - from.z), side = { x: Math.cos(to), z: -Math.sin(to) };
     fight.dens.remove(den); this.dens.push(den);
     fight.dens.add({ id: den, name: this.name, level: Math.min(w.level, haul.level), once: true, box: { min: { x: w.at.x - half, y: w.at.y - 2, z: w.at.z - half }, max: { x: w.at.x + half, y: w.at.y + 3, z: w.at.z + half } },

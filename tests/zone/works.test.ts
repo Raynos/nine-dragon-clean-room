@@ -41,6 +41,10 @@ it('runs a way in its order before the time is up, and may try it again', async 
   w.goes(p(0, -8)); w.waits(1); expect(w.steps, 'not the last before the one between').toEqual([]); w.waits(5.2); expect(w.says.length).toBe(1); expect(w.d.offers.length).toBe(1);
   w.goes(p(0, 8)); w.press(); w.goes(p(8, 0)); w.waits(1); w.goes(p(0, -8)); w.waits(0.2); expect(w.steps).toEqual([1]);
 });
+it('is come at in the end although he watches every place of theirs, or the door would never be his', async () => {
+  const w = await begin((y) => ({ kind: 'hold', at: p(0, 0, y), word: 'Stand', reach: 4, secs: 20, level: 3, from: [p(0, 9, y), p(9, 0, y)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] })), { dens } = w.r.fight, up = () => w.r.fight.foes.filter((f) => f.alive).length;
+  w.r.fight.seesAt = () => true; w.goes(p(0, 0)); w.waits(1); w.press(); w.waits(6); dens.tick(); expect(up()).toBe(0); w.waits(3); dens.tick(); expect(up()).toBe(2);
+});
 it('holds a place against two pairs, loses it by leaving, and leaves nobody behind', async () => {
   const w = await begin((y) => ({ kind: 'hold', at: p(0, 0, y), word: 'Stand', reach: 4, secs: 20, level: 3, from: [p(0, 9, y), p(9, 0, y)], men: [OWN.cleaver!, OWN.runner!, OWN.docker!, OWN.cleaver!] })), { dens } = w.r.fight, up = () => w.r.fight.foes.filter((f) => f.alive).length;
   w.r.fight.seesAt = () => false; w.goes(p(0, 0)); w.waits(1); expect(up()).toBe(0); w.press(); w.waits(0.2); dens.tick(); expect(up()).toBe(2); w.goes(p(0, -11)); w.waits(0.1); expect(w.says.length).toBe(1); expect(up(), 'they go too').toBe(0); expect(w.steps).toEqual([]);
