@@ -5,7 +5,7 @@ import type { LandingName } from '../../look/catalogue/landing';
 import type { WestMarketName } from '../../look/catalogue/west-market';
 import type { V3 } from '../../look/parts/shape';
 import type { Front, StreetPlan } from '../../look/street/plan';
-import { at, beside, lineOf, type Piece, type Quarter } from '../quarter';
+import { STONE, at, beside, lineOf, type Piece, type Quarter } from '../quarter';
 import type { Flights } from '../station-road/stair';
 import told from './stair.json';
 import { BACK, EDGE, ENDS, FRONT, LEVELS, on, PASS, RIM, rimAt, ROW, SEA, TEA, TO, Y, type Level } from './where';
@@ -65,11 +65,13 @@ const GROUND: readonly Piece[] = [
   // the lowest terrace: round the hole of the next flight, and over the hole of 2.5 m that the city left at the foot of the last one
   [at(-205.2), OUTER, 179.8, 185.2], [at(-206.55), OUTER, 185.2, 188.55], [at(-203.35), OUTER, 188.55, 191.8], [at(-206.4), OUTER, 191.8, 192.95],
   /* the back lane, between the houses and the rock */ [at(-214.8), at(-211.95), 193.6, ROW[1]],
-  [at(-206.4), rim, 192.95, ROW[0]], ...beside(EDGE, at(FRONT), ROW[0], ROW[1], 'east'), ...beside(EDGE, at(BACK), ROW[1], SEA, 'east'),
+  /* (up to the wall behind the houses' corner: a hole of half a metre was open there) */ [at(-207.4), rim, 192.95, ROW[0]], ...beside(EDGE, at(FRONT), ROW[0], ROW[1], 'east'), ...beside(EDGE, at(BACK), ROW[1], SEA, 'east'),
 ];
-const posts = (): Solid[] => [...LEGS.map(({ x, z }): Solid => ({ tone: 'wall', x, y: Y + 10, z, hx: THICK / 2, hy: 10, hz: THICK / 2 })), ...HOISTS.map(({ z, high }): Solid => ({ tone: 'wall', x: rim(z) - .34, y: Y + high / 2, z, hx: .15, hy: high / 2, hz: .15 }))];
+/** the piece of wall that joins the last house to the rock at the stair: from, to */
+const CORNER = [[-207.5, Y - .3, 193.85], [-207.2, Y + 4.4, 195.4]] as const;
+const posts = (): Solid[] => [{ tone: 'wall', x: (CORNER[0][0] + CORNER[1][0]) / 2, y: (CORNER[0][1] + CORNER[1][1]) / 2, z: (CORNER[0][2] + CORNER[1][2]) / 2, hx: .15, hy: 2.35, hz: .775 }, ...LEGS.map(({ x, z }): Solid => ({ tone: 'wall', x, y: Y + 10, z, hx: THICK / 2, hy: 10, hz: THICK / 2 })), ...HOISTS.map(({ z, high }): Solid => ({ tone: 'wall', x: rim(z) - .34, y: Y + high / 2, z, hx: .15, hy: high / 2, hz: .15 }))];
 export const QUARTER: Quarter = {
-  plan: PLAN, y: Y, ground: GROUND, benches: BENCHES, goods: GOODS, things: THINGS, also: posts,
+  plan: PLAN, y: Y, alone: true, ground: GROUND, benches: BENCHES, goods: GOODS, things: THINGS, also: posts, more: (b) => { b.walls.box([...CORNER[0]], [...CORNER[1]], STONE); },
   ends: [{ left: [FRONT - 4.7, ROW[1] + .05], right: [FRONT, ROW[1] + .05], top: 187.4, sign: 'inn' }],
   rails: [[-205.2, 179.8, -193.05, 179.8], [-194.1, 192.95, -198.5, 192.95], ...EDGE.slice(1).map(([x, z], i) => [x, z, EDGE[i]![0], EDGE[i]![1]] as const).reverse(), [-200.5, SEA, BACK, SEA]],
   lamps: [[-198.4, 180.4, 0], [-194.75, 186.6, -95], [-199.1, 194.2, -120], [rim(211) - .4, 211, -90], [rim(224.6) - .4, 224.6, -90], [-201, 240.6, -90], [-214, 233.4, 90], [-209.6, 248.6, 180], [-212.15, 207, -90]],
