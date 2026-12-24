@@ -158,15 +158,16 @@ it('shows him the way back to the head of the flight, however long the answer to
   const at = mmo.roads[0]!.at; expect(at.y, JSON.stringify(at)).toBeCloseTo(343.8, 0); expect(gap(at, hero.pos)).toBeLessThan(1.5);
 }, 60_000);
 // (from The Four Towers to Sparrow Town, 24 December 2026: 72 s at a railing before the gate, 28 m from the goal. He stood on its outer side, and the way was measured from the floor on the inner one)
-it.each([[188.1, 189.2], [188.4, 182], [190, 178]])('goes round the end of the railing at the gate into Sparrow Town, from %f, %f', async (x, z) => {
+// (`there`: so near he takes himself to be there, and stands still)
+it.each([[188.1, 189.2, 0.05], [188.4, 182, 0.05], [190, 178, 0.05], [188.1, 189.2, 0.4], [190, 178, 0.4]])('goes round the end of the railing at the gate into Sparrow Town, from %f, %f, there at %f m', async (x, z, there) => {
   const by = 'the railing', rail = { x: 188.55, y: 103.56, z: 189.73, hx: 0.75, hy: 0.56, hz: 0.05, rot: { x: 0, y: -0.6950976605020645, z: 0, w: 0.7189153235010065 }, tone: 'wall' } as Solid, s = shuts(rail); for (const n of [all, nav]) n.close(s.min, s.max, by, s.on, s.core);
   // (the same railing for his body: 5 cm to each side of x 188.55, from z 188.98 to 190.48, 1.1 m high)
   const hits = (px: number, pz: number, wide: number): boolean => Math.hypot(Math.max(0, Math.abs(px - 188.55) - 0.05), Math.max(0, 188.98 - pz, pz - 190.48)) <= wide, phys = { cast: (a: number, y: number, c: number, dx: number, dy: number, dz: number, far: number): boolean => { if (dy < -0.99) return true; for (let k = 0; k <= far; k += 0.02) if (y + dy * k < 104.12 && hits(a + dx * k, c + dz * k, 0)) return true; return false; } };
   try {
     for (const id of ways.ids) all.gates(id, ways.gates(id)); for (const id of nav.loaded) nav.drop(id); const goal = all.nearest({ x: 191, y: 103, z: 216 }, 3)!, hero = { pos: { x, y: z > 188 ? 103.2 : 104, z }, grounded: true }, mmo = new Mmo(), round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
-    const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips }, phys }, visit: { quests: { done: M8 } } } as never))!, trail: string[] = [];
-    for (let i = 0; i < 60 * 20; i++) { round.tick(hero.pos); run.tick!(1 / 60); nav.work(20_000); const at = mmo.roads[0]?.at; if (!at) continue; const d = Math.hypot(at.x - hero.pos.x, at.z - hero.pos.z), k = Math.min(1, 0.08 / d); if (i < 60 || d < 0.05) continue; if (i % 30 === 0) trail.push([hero.pos.x, hero.pos.z, at.x, at.z].map((v) => v.toFixed(1)).join(' '));
+    const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips }, phys }, visit: { quests: { done: M8 } } } as never))!, trail: string[] = []; let stood = 0;
+    for (let i = 0; i < 60 * 20; i++) { if (gap(hero.pos, goal) < 3) break; round.tick(hero.pos); run.tick!(1 / 60); nav.work(20_000); const at = mmo.roads[0]?.at; if (!at) continue; const d = Math.hypot(at.x - hero.pos.x, at.z - hero.pos.z), k = Math.min(1, 0.08 / d); if (d < there) stood++; if (i < 60 || d < there) continue; if (i % 30 === 0) trail.push([hero.pos.x, hero.pos.z, at.x, at.z].map((v) => v.toFixed(1)).join(' '));
       const nx = hero.pos.x + (at.x - hero.pos.x) * k, nz = hero.pos.z + (at.z - hero.pos.z) * k; if (!hits(nx, nz, 0.32)) hero.pos = { x: nx, y: all.nearest({ x: nx, y: hero.pos.y, z: nz }, 1.5)?.y ?? hero.pos.y, z: nz }; }
-    expect(gap(hero.pos, goal), trail.join(' | ')).toBeLessThan(3);
+    expect(gap(hero.pos, goal), trail.join(' | ')).toBeLessThan(3); expect(stood, trail.join(' | ')).toBeLessThan(60 * 2);
   } finally { for (const n of [all, nav]) n.open(by); }
 }, 60_000);
