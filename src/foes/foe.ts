@@ -516,6 +516,7 @@ export class Foe {
     const f = this.fight, hero = f.hero, g = f.heroGround;
     if (f.fighter.down) { this.again = this.committed; this.awake = false; return this.goHome(); }
     if (this.giveUp()) return;
+    if (this.cutOff()) return this.die('lost', true);
     if (this.goesOn()) return;
     if (this.mind?.fight?.()) return;
     if (this.st !== 'fight' || this.yielded) return;
@@ -662,6 +663,13 @@ export class Foe {
     this.fight.emit({ type: 'give_up', foe: this });
     this.goHome();
     return true;
+  }
+
+  /** He was sent for this fight and hangs somewhere he gets away from neither to the hero nor to where he came from: he counts as beaten, or the fight never ends.
+   *  (Only the hero is out of reach, on a roof: then he waits for him, however long that is) */
+  private cutOff(): boolean {
+    if (!this.committed || this.boss || this.raid || !this.grounded || this.noWay < FOES.cutOff || this.fight.time - this.hurtAt < FOES.cutOff) return false;
+    this.noWay = 0; return !this.nav.path(this.pos, this.home);
   }
 
   // ---------------------------------------------------------------- choosing an attack

@@ -350,6 +350,7 @@ export const FOES = {
   /** a way that ends so far below him or above him is no way to him (m) */
   under: 1.6,
   /** (a hero in the middle of a jump has no way to them either: an arrow only counts for that once there has been none for this long, s) */
+  /** s without a way for whoever was sent for a fight, and can't get home either: he counts as beaten */ cutOff: 12,
   loseSure: 1,
   loseShot: 1.5,
   /** a man on a perch ducks what comes from further than he can shoot, and this */
