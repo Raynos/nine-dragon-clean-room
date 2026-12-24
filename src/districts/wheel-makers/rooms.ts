@@ -31,7 +31,7 @@ type Run = readonly [ax: number, ay: number, az: number, bx: number, by: number,
 const RAILS: readonly Run[] = [
   ...HOLES.flatMap(({ y, rect: [x0, x1, z0, z1], open }): Run[] => ([['n', [x0, y, z0, x1, y, z0]], ['s', [x0, y, z1, x1, y, z1]], ['w', [x0, y, z0, x0, y, z1]], ['e', [x1, y, z0, x1, y, z1]]] as const).filter(([side, r]) => side !== open && !(side === 'w' && r[0] < LOFT[0] + .4) && !(side === 'n' && r[2] < TEA[2] + .4)).map(([, r]) => r)),
   [BRIDGE[0], F1, BRIDGE[2], BRIDGE[1] - .3, F1, BRIDGE[2]], [BRIDGE[0], F1, BRIDGE[3], BRIDGE[1] - .3, F1, BRIDGE[3]], [WALK[1], LOW, WALK[2], WALK[1], LOW, WALK[3]], [WALK[1] - .9, LOW, WALK[2], WALK[1], LOW, WALK[2]],
-  ...FLIGHTS.map((f): Run => { const [hx, hz] = headOf(f), side = f.id.startsWith('loft') ? [f.id === 'loft 1' ? .7 : .7, 0] : [0, f.id === 'tea 1' ? .7 : .7]; return [f.from[0] + side[0]!, f.y0, f.from[1] + side[1]!, hx + side[0]!, f.y1, hz + side[1]!]; }),
+  ...FLIGHTS.map((f): Run => { const [hx, hz] = headOf(f), side = f.id.startsWith('loft') ? [.7, 0] : [0, .7], /* (the wall stands close behind the loft's first step: one comes on to it from the side) */ free = f.id === 'loft 1' ? 4 : 0, up = (f.y1 - f.y0) / stepsOf(f); return [f.from[0] + side[0]! + f.way[0] * ON * free, f.y0 + up * free, f.from[1] + side[1]! + f.way[1] * ON * free, hx + side[0]!, f.y1, hz + side[1]!]; }),
 ];
 const HIGH = 1.05;
 /** in pieces, so that a sloping one follows its stair */
