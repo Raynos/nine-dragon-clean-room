@@ -6,12 +6,14 @@ import type { Shapes } from '../../zone/city/shapes';
 import { yardLamp } from '../station-road/along';
 import { lampOver } from '../station-road/road';
 import { stair } from '../station-road/stair';
+import { foot, footSolids, paved } from './foot';
 import { FLIGHTS, FOOT, LANDINGS, POSTS, solids } from './plan';
 
 export const PLAN: StreetPlan = { id: 'stair-below-red-door', seed: 1204, bare: true, way: [{ at: [122, FOOT.y, 38.3], free: 3 }, { at: [125.4, FOOT.y, 42.1], free: 3 }], fronts: [] };
 export const shapes: Shapes = () => {
   const climb = new Shape(); stair(climb, FLIGHTS); for (const [x, y, z, top] of LANDINGS) lampOver(climb, [x, y, z], top);
-  const { look, solids: more, lamps, prints } = streetShapes(PLAN, ({ walls: s }) => { for (const [x, y, z, turn] of POSTS) s.at([x, y, z], turn, () => yardLamp(s)); });
+  const { look, solids: more, lamps, prints } = streetShapes(PLAN, (b) => { const s = b.walls; for (const [x, y, z, turn] of POSTS) s.at([x, y, z], turn, () => yardLamp(s)); foot(b); });
+  paved(look.wet!);
   look.shapes['the stairs under Red Door'] = climb;
-  return { look, prints, solids: more, lamps: [...lamps, ...climb.lamps], ground: { solids: [...more.map((q) => ({ ...q, tone: 'wall' as const })), ...solids()] } };
+  return { look, prints, solids: more, lamps: [...lamps, ...climb.lamps], ground: { solids: [...more.map((q) => ({ ...q, tone: 'wall' as const })), ...solids(), ...footSolids()] } };
 };
