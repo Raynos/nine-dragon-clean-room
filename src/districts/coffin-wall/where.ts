@@ -8,7 +8,7 @@ export const FACE: readonly (readonly [x: number, z: number])[] = [[-94.95, -83.
 export const RIM: readonly (readonly [x: number, z: number])[] = [[-87.7, -83.4], [-86.8, -91.8], [-86.1, -97.7], [-85.4, -106], [-84.95, -115], [-84.9, -121], [-84.9, -169.1]];
 export const face = lineOf(FACE), rim = lineOf(RIM);
 /** the square before the hall: its western side; the street north of it; the bridge's head */
-export const SQUARE = { x: -91.5, z0: -169.1, z1: -150.8 } as const, NORTH = { x0: -93.1, x1: -78.5, z0: -176.2, z1: -169.1 } as const, BRIDGE = { x: -78.2, z: -172.55, facing: 112.7 } as const;
+export const SQUARE = { x: -91.5, z0: -169.1, z1: -150.8 } as const, NORTH = { x0: -93.1, x1: -78.5, z0: -176.2, z1: -169.1 } as const, BRIDGE = { x: -78.2, z: -172.55, facing: 67.4 } as const;
 /** the hall in the rock, and the gate to it */ export const HALL = { x0: -99.2, x1: -92.1, z0: -165.5, z1: -152.7, ceiling: 210.05, gate: [-161.25, -156.95] } as const;
 /** where the passage of the stair in the rock comes out, lower than the street: its floor, its middle, and how far its steps reach into the street */
 export const MOUTH = { y: 205.56, z: -122.81, half: .8, x1: -89.9, steps: 5 } as const;

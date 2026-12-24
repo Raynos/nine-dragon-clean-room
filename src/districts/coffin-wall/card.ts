@@ -23,7 +23,7 @@ export const card: Card = {
   ],
   spots: {
     stop: spot(-88.3, -165.8, 0), /** where he gets up after he was beaten */ rise: spot(-88.4, -148, 0), tea: spot(TEA[0], TEA[1] + 1.5, 180), 'tea-keeper': spot(TEA[0], TEA[1] - .75, 0),
-    camp: spot(-89.4, -94.8, 180), gorge: spot(rim(-123) - .85, -123, 90), bridge: spot(NORTH.x1 - 1, -172.6, 112), lookout: spot(LOOKOUT.x, LOOKOUT.z + .3, 90, LOOKOUT.y), south: spot(-90.6, -84.4, 0),
+    camp: spot(-89.4, -94.8, 180), gorge: spot(rim(-123) - .85, -123, 90), bridge: spot(NORTH.x1 - 1, -172.6, 67), lookout: spot(LOOKOUT.x, LOOKOUT.z + .3, 90, LOOKOUT.y), south: spot(-90.6, -84.4, 0),
     'find 1': spot(-93.4, -164, 180), 'find 2': spot(-91, -140.7, -90), 'find 3': spot(LOOKOUT.x + .7, LOOKOUT.z - .6, 0, LOOKOUT.y), mouth: spot(-88.8, -122.8, 90), square: spot(SQUARE.x + 3, -158.6, -90),
   },
 };

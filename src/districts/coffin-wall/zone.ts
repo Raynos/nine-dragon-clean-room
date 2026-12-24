@@ -11,7 +11,7 @@ const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy'
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [8, 10], rares: [], spots: card.spots, people, keepers: ['tea'], quiet: [card.spots.tea!.at],
   finds: {
-    views: [{ id: 'gorge', name: 'The whole gorge', on: card.spots.gorge!, from: .4, to: 2.7, shows: 90, down: .2 }, { id: 'bridge', name: 'The tower and its bridge', on: card.spots.bridge!, from: 1.2, to: 2.7, shows: 90, down: .1 }, { id: 'lookout', name: 'From the timber lookout', on: card.spots.lookout!, from: .3, to: 2.8, shows: 90, down: .25 }],
+    views: [{ id: 'gorge', name: 'The whole gorge', on: card.spots.gorge!, from: .4, to: 2.7, shows: 90, down: .2 }, { id: 'bridge', name: 'The tower and its bridge', on: card.spots.bridge!, from: .5, to: 1.9, shows: 90, down: .1 }, { id: 'lookout', name: 'From the timber lookout', on: card.spots.lookout!, from: .3, to: 2.8, shows: 90, down: .25 }],
     hidden: [{ id: 'shelves', look: 'satchel', on: card.spots['find 1']!, holds: { pockets: 4 } }, { id: 'boxes', look: 'bundle', on: card.spots['find 2']!, holds: { pockets: 4 } }, { id: 'lookout', look: 'red-chest', on: card.spots['find 3']!, holds: { pockets: 8 } }],
   },
   camps: [{ id: PLOTS, name: 'Plot sellers', level: 9, respawn: 60, mark: M, box: { min: { x: -93.4, y: M.y - 1.5, z: M.z - 7.4 }, max: { x: -86.6, y: M.y + 2.5, z: M.z + 7.4 } }, bands: [
