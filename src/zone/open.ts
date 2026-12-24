@@ -66,6 +66,8 @@ export const partsOf = async (): Promise<Part[]> => (await Promise.all(Object.en
   try { const { default: p } = await comes(get); if (p?.begin) return p; throw new Error('no part is its default export'); } catch (e) { console.warn(`the city goes on without ${path}:`, e); return null; }
 }))).filter((p) => p !== null);
 
+/** Lost in a beat of a mission never, once, twice, more often: so much of their worth the blows in it have. Half the missions had no such help at all */
+export const KINDER = [1, .85, .7, .6] as const;
 interface One { part: Part; run: Running; marks: readonly Mark[]; tasks: readonly Task[]; offers: readonly Offer[]; middle: Vec | null; out: boolean; /** the district it runs for; null: the place itself */ of: Ground | null }
 
 /** The game as a district sees it: its own marks by their own names ('smith' for 'west-market/smith'). All else is the game itself */
@@ -141,14 +143,17 @@ export class Open {
   tick(dt: number): void {
     const { base: { mmo, visit }, now } = this; this.feet(); this.crosses(); visit.city.tick(dt); this.hand(dt);
     visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: (x) => visit.rode.has(x) }); this.each((r) => r.tick?.(dt));
-    if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { this.now = null; this.changed = true; now.p.stop(); now.then?.(is); } }
+    this.eases(now?.p); if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { if (is === 'lost') this.loses(now.p); this.now = null; this.changed = true; now.p.stop(); now.then?.(is); } }
     if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => (/* (two counters of one name, here and next door, are two signs) */ o.of && o.of.id !== this.inner?.id ? o.marks.map((m) => ({ ...m, id: `${o.of!.id}/${m.id}` })) : o.marks)), ...mmo.marks.filter((m) => m.kind === 'loot')]; /* (while something is played: nobody is sent to look for work in the middle of it) */ const on = this.now; mmo.tasks = this.all.flatMap((o) => (on && !on.of && on.by !== o ? [] : o.tasks));
   }
   draw(dt: number): void { this.each((r) => r.draw?.(dt)); }
   /** once a picture while the place is still covered (Running.early) */ early(): void { this.each((r) => r.early?.()); }
   /** he is beaten: what was played is over */
   /** where he gets up, if what he lost says so (Playing.rises) */ rises: NonNullable<Playing['rises']> | null = null;
-  falls(): void { const { now } = this; this.rises = now?.p.rises ?? null; if (!now) return; this.now = null; this.changed = true; now.p.stop(); now.then?.('lost'); }
+  /** the beat he has lost last, and how often one after the other */ private lost: { beat: string; times: number } | null = null;
+  private loses(p: Playing): void { const { beat } = p; if (beat && this.base.fight.fighter.down) this.lost = { beat, times: this.lost?.beat === beat ? this.lost.times + 1 : 1 }; }
+  /** (the heads of the city count for themselves, and so do a few of the missions' own: with those it comes on top) */ private eases(p: Playing | undefined): void { const { lost, base: { fight } } = this, beat = p?.beat; if (lost && beat && beat !== lost.beat) this.lost = null; fight.kinder = beat && beat === lost?.beat ? KINDER[Math.min(lost.times, KINDER.length - 1)]! : 1; }
+  falls(): void { const { now } = this; if (now) this.loses(now.p); this.rises = now?.p.rises ?? null; if (!now) return; this.now = null; this.changed = true; now.p.stop(); now.then?.('lost'); }
   private over = false;
   /** He leaves the place. A part of a district that is only just starting ends as soon as it has begun, and the ones after it don't begin at all: else they would
    *  stay for good, and with them the whole city he has left (155 MB of heap and over 340 of buffers a visit, 22 December 2026) */

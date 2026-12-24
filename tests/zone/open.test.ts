@@ -5,7 +5,7 @@ import { Mmo } from '../../src/mmo/state';
 import { GROUND } from './a-street';
 import { groundAt } from '../../src/look/terrace/stair';
 import { Haul } from '../../src/zone/haul';
-import { CHASED, SAID, Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
+import { CHASED, KINDER, SAID, Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
 import camps from '../../src/zone/open/camps';
 import { ALONE, inStreet, ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { trouble as lane } from '../../src/districts/dragon-gate/trouble';
@@ -35,6 +35,11 @@ describe('the open zone', () => {
   });
   it('knows where the loser of a fight gets up, and forgets it when he is beaten in the street the next time', async () => {
     let o!: Zone; const { open, r } = await zone([{ id: 'a', begin(z) { o = z; } }]), rises = { at: { ...r.hero.pos }, facing: 1 }; o.plays({ hands: 'all', tick: () => 'on', stop() {}, rises }); open.falls(); expect(open.rises).toBe(rises); open.falls(); expect(open.rises).toBeNull();
+  });
+  it('is kinder each time to whoever has lost in the same beat of a mission, and no longer in the next one', async () => {
+    let o!: Zone, beat = 'pit'; const { open, r } = await zone([{ id: 'a', begin(z) { o = z; } }]), { fight } = r, plays = (): void => { o.plays({ hands: 'all', tick: () => (fight.fighter.down ? 'lost' : 'on'), stop() {}, get beat() { return beat; } }); open.tick(1 / 60); }, lies = (on: boolean): void => { Object.defineProperty(fight.fighter, 'down', { value: on, configurable: true }); }, worth: number[] = [];
+    for (let i = 0; i < 5; i++) { plays(); worth.push(fight.kinder); lies(true); if (i % 2) open.falls(); else open.tick(1 / 60); lies(false); open.tick(1 / 60); expect(fight.kinder, 'and nowhere else').toBe(1); } expect(worth).toEqual([...KINDER, KINDER.at(-1)]);
+    plays(); beat = 'rope'; open.tick(1 / 60); expect(fight.kinder).toBe(1); beat = 'pit'; open.tick(1 / 60); expect(fight.kinder).toBe(1);
   });
   it('shows the nearest offer, lets it be held, and plays what a part asks for until that is over', async () => {
     const done: string[] = []; let o!: Zone, left = 3; const { open, r, hold } = await zone([{ id: 'a', begin(z) { o = z; } }]), at = { ...r.hero.pos }, p: Playing = { hands: 'none', tick: () => (--left ? 'on' : 'done'), stop: () => { done.push('stop'); } };

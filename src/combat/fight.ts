@@ -65,8 +65,9 @@ export class Fight {
   private falling = false;
   /** the level each blow was shown on */
   private readonly shown = new WeakMap<Tell, Ease>();
+  /** so much of its worth a blow has for whoever has lost here before (zone/open.ts) */ kinder = 1;
   /** what a blow takes: by the gentler of the level it was shown on and the one there is now */
-  costs(tell: Tell, made: number, full: number): number { return Math.min(tell.foe.rank === 'common' && this.most < 1 ? Math.max(1, Math.floor(full * this.most)) : Infinity, eased(this.easeNow, made, full), eased(this.shown.get(tell) ?? this.easeNow, made, full)); }
+  costs(tell: Tell, blow: number, full: number): number { const made = blow * this.kinder; return Math.min(tell.foe.rank === 'common' && this.most < 1 ? Math.max(1, Math.floor(full * this.most)) : Infinity, eased(this.easeNow, made, full), eased(this.shown.get(tell) ?? this.easeNow, made, full)); }
   /** the share of his health one blow of an ordinary man takes at the most (1: whatever it takes). The open city sets it (zone/grounds.ts) */
   most = 1;
   readonly director = new Pace(() => this.ease, (f) => !!f.kind.hops || this.inView(f));
