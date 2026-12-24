@@ -55,7 +55,10 @@ export function one({ id, stop = `${id}/stop`, what, from, iron, floor, view, ch
     if (rounds) await w.until((q) => q.after, rounds);
     for (let i = 0; i < 4 && ((await w.e.see())?.men.length || (await w.is()).after); i++) { const r = await w.e.fight(90); w.say('   a fight first', JSON.stringify({ won: r.won, down: r.down, secs: r.secs, low: r.low })); if (r.down) return void w.check('he wins the fight at its foot', false, w.text(await w.is())); }
     await goes(w, [from[0], from[2]], 0.6, 12); const was = await w.is(); if (!(await line(w, `on to ${what}`, { at: iron, floor }))) return;
+    // (men down there who saw him climb: nothing is offered until they give up)
+    const alone = async () => { if ((await w.is()).after) await w.until((q) => !q.after, 30); }; await alone();
     let v = await goes(w, view, 0.6); if (!v.use) { const t = Date.now(); w.say('   nothing offered yet. The page says:', (await w.words(500)).slice(-260)); v = await w.until((q) => q.use, 14); w.say(`   then, after ${((Date.now() - t) / 1000).toFixed(1)} s:`, w.text(v)); } w.check('something is to be seen from here', !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(7000); v = await w.is(); w.check('and he stands there again after it', v.st === 'move' && Math.abs(v.y - floor) < 0.8, w.text(v)); }
+    await alone();
     v = await goes(w, chest, 0.9); w.check('there is something to open', /Open/.test(v.use ?? ''), w.text(v)); await w.key('KeyE'); await w.wait(1500); v = await w.is(); w.check('and it is open now', !/Open/.test(v.use ?? ''), w.text(v)); w.check('it cost him nothing', v.hp >= was.hp, `${was.hp} to ${v.hp}`);
     if (down) { const [gap, over, low] = down; await goes(w, gap, 0.4); await goes(w, over, 0.5, 3); await w.wait(1800); v = await w.is(); w.check('and a leap brings him down again', Math.abs(v.y - low) < 0.6 && v.hp > 0, w.text(v)); }
   }];
