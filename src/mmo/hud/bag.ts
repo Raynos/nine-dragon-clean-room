@@ -7,6 +7,7 @@ import { portrait } from '../../talk/book';
 import { deed, picture, type DeedId } from '../../ui/icons';
 import type { Mmo, Thing } from '../state';
 import { blows } from './blows';
+import { M } from '../../metrics';
 import { h } from './dom';
 
 const SLOTS: readonly (readonly [Thing['slot'], string, DeedId])[] = [['blade', 'Blade', 'blade'], ['bow', 'Bow', 'bow'], ['coat', 'Coat', 'parry'], ['boots', 'Boots', 'dodge'], ['module', 'Hat', 'chase']];
@@ -43,7 +44,7 @@ export class Bag {
   }
   fill(): void {
     const { mmo } = this, face = portrait(this.o.who), art = h('div', 'mmo-doll-face'); if (face) art.style.backgroundImage = `url("${face}")`;
-    this.worn.replaceChildren(art, h('div', 'mmo-worn', ...SLOTS.map(([id, word, d]) => h('div', '', this.cell(mmo.worn[id], deed(d), 'worn'), h('span', '', word)))), h('dl', '', ...([['Level', String(mmo.level)], ['Health', String(Math.round(this.o.health()))], ['To the next level', mmo.next ? `${(mmo.next - mmo.xp).toLocaleString('en')} XP` : 'None']] as const).flatMap(([k, v]) => [h('dt', '', k), h('dd', '', v)])));
+    this.worn.replaceChildren(art, h('div', 'mmo-worn', ...SLOTS.map(([id, word, d]) => h('div', '', this.cell(mmo.worn[id], deed(d), 'worn'), h('span', '', word)))), h('dl', '', ...([['Level', String(mmo.level)], ['Health', String(Math.round(this.o.health()))], /* (boots give 'breath a hit', and nothing said which bar that is) */ ['Breath', String(M.staminaMax)], ['To the next level', mmo.next ? `${(mmo.next - mmo.xp).toLocaleString('en')} XP` : 'None']] as const).flatMap(([k, v]) => [h('dt', k.toLowerCase().replaceAll(' ', '-'), k), h('dd', '', v)])));
     this.grid.replaceChildren(...Array.from({ length: Math.max(mmo.room, mmo.bag.length) }, (_, i) => this.cell(mmo.bag[i], ''))); this.count.textContent = `${mmo.bag.length} of ${mmo.room}`;
     const coin = h('i'), scrap = h('i'); coin.innerHTML = picture('coins'); scrap.innerHTML = picture('parts'); const say = h('button', 'mmo-blows', `Blows in the log: ${blows.on ? 'on' : 'off'}`); say.type = 'button'; say.addEventListener('click', () => { blows.on = !blows.on; this.fill(); }); this.purse.replaceChildren(h('span', '', coin, `${mmo.coins.toLocaleString('en')} coins`), h('span', '', scrap, `${mmo.parts} scrap`), say);
     const inBag = mmo.bag.find((t) => t.id === this.at), t = inBag ?? Object.values(mmo.worn).find((x) => x?.id === this.at); if (!t) { this.card.replaceChildren(h('p', 'dim', mmo.bag.length ? 'Choose something.' : 'Your bag is empty. Beaten enemies drop things: walk over them.')); return; }

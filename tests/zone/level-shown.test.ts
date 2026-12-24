@@ -13,3 +13,6 @@ it('says it on arrival too: red in a place that keeps its levels inside a matche
   expect(warns(foesIn(carp, none, 1))).toBe(true); expect(foesIn(carp, none, 15)).toBe(null);
   expect(foesIn({ id: 'tea-terraces', in: 'cloud-gardens', levels: [17, 19] }, none, 1)).toBe('meets'); expect(warns(foesIn({ id: 'mill-roofs', in: 'four-towers', levels: [16, 18] }, none, 1))).toBe(true);
 });
+it('tells a beginner at the foot of the new tower that its men are matched to him: mission 2 leads him through, and the map only calls it a way', () => {
+  const none = (): boolean => false; expect(foesOf('new-tower', none, 2)).toBe(null); expect(foesIn({ id: 'new-tower', levels: [16, 18] }, none, 2)).toBe('meets'); expect(foesIn({ id: 'new-tower', levels: [16, 18] }, none, 16)).toBe(null);
+});
