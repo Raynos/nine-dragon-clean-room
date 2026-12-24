@@ -1,17 +1,20 @@
 // The changing room at the head of the company's lift (mission 7, "6. The changing room"): low, warm, full of coats. Forty hooks with forty numbers, a tea urn, the lifts'
 // own log, and beside it four more lifts, GOODS 1 TO 4, each with a paper seal nobody has ever broken. Only the place; what happens in it is forty.ts's.
-// Its frame: y 0 the floor, -z the wall with the goods lifts, +z the wall with the hooks, -x the stair the boots come up, +x the way out to the hoist over the gorge.
+// Its frame: y 0 the floor, -z the wall with the goods lifts, +z the wall with the hooks, -x the stair the boots come up, +x the way out to the hoist over the gorge. In the city it is a closed
+// place beside the lift's head (where.ts, CHANGING), there only while he is in it: the hoist's door is shut, and behind it he is out in the open.
 import * as THREE from 'three/webgpu';
-import type { BuildPlace, Mark } from '../../../pages/one/types';
+import type { Game, Mark } from '../../../pages/one/types';
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import { block } from '../../kit/grey';
 import { Green } from '../../look/green/green';
 import { openTheatre } from '../../look/catalogue/red-door';
-import { Shape, type Paint, type V3 } from '../../look/parts/shape';
-import { airAt, around, dressed, sloping } from '../../look/terrace/city';
+import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { painted } from '../../look/terrace/furnish';
-import { STOPS } from './lift';
+import { Inside } from '../../zone/stories/inside';
+import type { Tools } from '../../zone/stories/story';
+import { AtDoor } from '../m3/where';
+import { CHANGING } from './where';
 
 export const ROOM = { x: 5.4, z: 3.6, high: 2.7, /** the goods lifts' doors */ goods: [-3.6, -1.6, 0.4, 2.4], /** the log beside them */ log: { x: 3.75, y: 1.5, z: -3.5 }, hoist: { z: -0.4, half: 1 }, stair: { z: 1.2, half: 0.7 } } as const;
 const { x: X, z: Z, high: H } = ROOM;
@@ -26,8 +29,6 @@ export function written(w: number, h: number, at: V3, yaw: number, draws: (c: Ca
   const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardNodeMaterial({ map, roughness: 0.85 })); mesh.position.set(...at); mesh.rotation.y = yaw; mesh.receiveShadow = true; return mesh;
 }
 const mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: { x, y: y + 0.03, z }, facing });
-/** the ride's own evening, a little later */
-const HOUR = 19.3, SUN = 122;
 export const SERIF = '"Songti SC", "Noto Serif CJK SC", serif';
 function words(): THREE.Object3D[] {
   if (!painted()) return []; const all: THREE.Object3D[] = [], front = -Z + 0.115;
@@ -46,12 +47,6 @@ function words(): THREE.Object3D[] {
   all.push(written(1.3, 0.24, [-X + 0.115, 2.36, ROOM.stair.z], Math.PI / 2, (c, w, h) => { c.fillStyle = '#7c1f16'; c.fillRect(0, 0, w, h); c.fillStyle = '#efe3c4'; c.font = `bold ${h * 0.6}px ${SERIF}`; c.fillText('非工作人員禁止入內', w / 2, h * 0.54); }));
   return all;
 }
-/** What stands beyond the hoist: the ride's own piece of the city, seen from its last stop, turned so that the gorge is at +x. Only what lies out there: from in here nobody sees the rest */
-async function outside(s: Shape): Promise<THREE.Object3D[]> {
-  if (!painted()) return []; const { default: cut } = await import('./lift-city.json'), all = cut.rows as unknown as NonNullable<Parameters<typeof around>[2]>, up = 3 - STOPS[3], from = X + 4;
-  const rows = all.flatMap((r): typeof all => { const far = Math.hypot(r[3], r[5]) / 2, x = r[2] + from; return x - far < X + 3 ? [] : [[x, r[1] + up, -r[0], r[3], r[4], r[5], r[6] + 90, ...r.slice(7)] as unknown as (typeof all)[number]]; });
-  around(s, 0, sloping(rows)); return [dressed([[X, 1.6, -1], [X + 2.4, 1.6, 0], [X, 1.6, 1]], airAt(HOUR, 0.55, 0.8, SUN), 0, rows)];
-}
 /** the rail with coats, the mirror and the chest: the theatre's set */
 async function furniture(): Promise<THREE.Object3D[]> {
   if (!painted()) return []; const props = await openTheatre(), g = new Green();
@@ -59,8 +54,8 @@ async function furniture(): Promise<THREE.Object3D[]> {
   const m = props.mesh(g); m.frustumCulled = false; return [m];
 }
 
-export const room: BuildPlace = async () => {
-  const s = new Shape(), { hoist, stair } = ROOM, T = 0.1;
+function drawRoom(s: Shape): Solid[] {
+  const { hoist, stair } = ROOM, T = 0.1;
   const walls: Solid[] = [
     block(-X, X, 0, H, -Z - T, -Z + T), block(-X, X, 0, H, Z - T, Z + T),
     block(-X - T, -X + T, 0, H, -Z, stair.z - stair.half), block(-X - T, -X + T, 0, H, stair.z + stair.half, Z), block(-X - T, -X + T, 2.2, H, stair.z - stair.half, stair.z + stair.half),
@@ -70,10 +65,11 @@ export const room: BuildPlace = async () => {
   const over: Solid[] = [block(-X, -0.6, H, H + 0.2, -Z, Z), block(0.6, X, H, H + 0.2, -Z, Z), block(-0.6, 0.6, H, H + 0.2, -Z, -0.2), block(-0.6, 0.6, H, H + 0.2, 1, Z)];
   // (over the hatch the shaft he came down, dark to its top)
   for (const [a, b] of [[[-0.7, H + 0.2, -0.3], [-0.6, H + 3, 1.1]], [[0.6, H + 0.2, -0.3], [0.7, H + 3, 1.1]], [[-0.6, H + 0.2, -0.3], [0.6, H + 3, -0.2]], [[-0.6, H + 0.2, 1], [0.6, H + 3, 1.1]], [[-0.7, H + 3, -0.3], [0.7, H + 3.1, 1.1]]] as [V3, V3][]) s.box(a, b, CEIL);
-  const floor = block(-X, X, -0.2, 0, -Z, Z, 'floor'), deck = block(X, X + 2.6, -0.2, 0, hoist.z - 1.6, hoist.z + 1.6, 'floor'), rails = [block(X, X + 2.6, 0, 1.05, hoist.z - 1.64, hoist.z - 1.56), block(X, X + 2.6, 0, 1.05, hoist.z + 1.56, hoist.z + 1.64)], landing = block(-X - 2.4, -X, -0.2, 0, stair.z - 0.9, stair.z + 0.9, 'floor'), bench = block(-4.5, 3.5, 0, 0.45, Z - 0.55, Z - T), table = block(-4.6, -3.2, 0, 0.8, -0.2, 0.6);
-  s.box(lo(floor), hi(floor), FLOOR); for (const b of walls) s.box(lo(b), hi(b), WALL); for (const b of over) s.box(lo(b), hi(b), CEIL); s.box(lo(deck), hi(deck), STEEL); s.box(lo(landing), hi(landing), CEIL);
+  const floor = block(-X, X, -0.2, 0, -Z, Z, 'floor'), landing = block(-X - 2.4, -X, -0.2, 0, stair.z - 0.9, stair.z + 0.9, 'floor'), bench = block(-4.5, 3.5, 0, 0.45, Z - 0.55, Z - T), table = block(-4.6, -3.2, 0, 0.8, -0.2, 0.6);
+  s.box(lo(floor), hi(floor), FLOOR); for (const b of walls) s.box(lo(b), hi(b), WALL); for (const b of over) s.box(lo(b), hi(b), CEIL); s.box(lo(landing), hi(landing), CEIL);
   for (const z of [-Z + T + 0.02, Z - T - 0.02]) s.box([-X, 0, z - 0.02], [X, 0.14, z + 0.02], WOOD);
-  for (const b of rails) { const z = b.z; for (const h of [0.5, 1.03]) s.box([X, h, z - 0.02], [X + 2.6, h + 0.05, z + 0.02], FRAME); for (let x = X + 0.2; x < X + 2.6; x += 0.8) s.box([x - 0.025, 0, z - 0.025], [x + 0.025, 1.05, z + 0.025], FRAME); }
+  // the hoist's door: two iron leaves, not quite shut, the evening between them, and a yellow bar to push
+  for (const e of [-1, 1]) { const a = hoist.z + e * 0.05, b = hoist.z + e * (hoist.half + 0.02); s.box([X - 0.04, 0.02, Math.min(a, b)], [X + 0.04, 2.25, Math.max(a, b)], STEEL, { bevel: 0.01 }); s.box([X - 0.1, 1, Math.min(a + e * 0.12, b - e * 0.12)], [X - 0.06, 1.07, Math.max(a + e * 0.12, b - e * 0.12)], { scan: 'plain', tint: [0.8, 0.55, 0.08] }); } s.box([X + 0.05, 0, hoist.z - 0.1], [X + 0.07, 2.25, hoist.z + 0.1], { scan: 'plain', tint: [1, 0.62, 0.36], glow: 0.5 });
   // the goods lifts: two leaves each, a frame, a lamp that is out
   for (const x of ROOM.goods) {
     const z = -Z + T; s.box([x - 0.82, 0, z], [x - 0.7, 2.22, z + 0.06], FRAME); s.box([x + 0.7, 0, z], [x + 0.82, 2.22, z + 0.06], FRAME); s.box([x - 0.82, 2.16, z], [x + 0.82, 2.25, z + 0.06], FRAME); for (const e of [-1, 1]) s.box([x + (e < 0 ? -0.7 : 0.006), 0.02, z - 0.01], [x + (e < 0 ? -0.006 : 0.7), 2.16, z + 0.012], STEEL);
@@ -87,14 +83,20 @@ export const room: BuildPlace = async () => {
   s.tube([[-4.2, 0.82, 0.2], [-4.2, 1.28, 0.2]], 0.17, BRASS, 18, true); s.tube([[-4.2, 1.28, 0.2], [-4.2, 1.34, 0.2]], 0.1, BRASS, 14, true); s.tube([[-4.04, 0.92, 0.2], [-3.95, 0.92, 0.2], [-3.95, 0.87, 0.2]], 0.014, BRASS, 6); for (let i = 0; i < 7; i++) s.tube([[-3.75 + 0.14 * (i % 4), 0.8, 0.05 + 0.2 * Math.floor(i / 4)], [-3.75 + 0.14 * (i % 4), 0.87, 0.05 + 0.2 * Math.floor(i / 4)]], 0.035, { scan: 'plain', tint: [0.85, 0.84, 0.78] }, 10, true);
   // behind them, for the next lot: fishermen's hats, stacked and hung
   for (let i = 0; i < 18; i++) { const x = 3.75 + 0.42 * (i % 3), y = i < 12 ? 1.72 + 0.045 * Math.floor(i / 3) : 0.02 + 0.045 * Math.floor((i - 12) / 3), z = i < 12 ? 2.75 : 2.1; for (let k = 0; k < 4; k++) s.tube([[x, y + k * 0.032, z], [x, y + (k + 1) * 0.032, z]], 0.2 - k * 0.05, STRAW, 14, true); }
-  // the hoist: a mast on the deck, its arm out over the edge, a hook on a chain
-  const hz = hoist.z - 1.2, end: V3 = [X + 4.4, 3.1, hz]; s.box([X + 1.9, 0, hz - 0.08], [X + 2.06, 3.3, hz + 0.08], FRAME); s.tube([[X + 1.98, 3.1, hz], end], 0.07, FRAME, 8, true); s.tube([[X + 1.98, 2.2, hz], [X + 3.4, 3.05, hz]], 0.04, FRAME, 6); s.tube([end, [end[0], 1.3, hz]], 0.014, STEEL, 5); s.tube([[end[0], 1.3, hz], [end[0] + 0.1, 1.16, hz], [end[0], 1.05, hz], [end[0] - 0.08, 1.14, hz]], 0.022, STEEL, 6);
   const lamps: V3[] = [[-3, 2.35, 0.6], [0, 2.35, -1.6], [3, 2.35, 0.8]]; for (const [x, y, z] of lamps) { s.tube([[x, H, z], [x, y + 0.08, z]], 0.008, FRAME, 4); s.tube([[x, y + 0.02, z], [x, y + 0.08, z]], 0.11, { scan: 'metal-green', tint: [0.9, 1, 0.9] }, 12, true); s.tube([[x, y - 0.05, z], [x, y + 0.02, z]], 0.035, BULB, 8, true); s.lamp({ at: [x, y - 0.12, z], colour: [1, 0.76, 0.46], power: 20, reach: 8, kind: 'lamp' }); }
-  const solids = [floor, deck, landing, bench, table, ...walls, ...over, ...rails];
-  const beyond = new Shape(), city = await outside(beyond);
-  return {
-    look: { shapes: { room: s, beyond } }, things: [...words(), ...await furniture(), ...city], ground: { solids: [...solids, /* (the hatch is open to the eye only: he caught its edge as he fell and climbed out again) */ block(-0.6, 0.6, H, H + 0.2, -0.2, 1), /* (the stair is theirs: he does not go down it) */ block(-X - 0.1, -X + 0.1, 0, 2.2, stair.z - stair.half, stair.z + stair.half)] }, solids: solids.map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz })), lamps: s.lamps, lights: { clock: HOUR, open: 1, bearing: SUN },
-    marks: { /* (in the air under the hatch, his hat just below the ceiling: any higher, and he comes out on top of it) */ start: mark(0, 0.7, 0.4, Math.PI), log: mark(ROOM.log.x, 0, -2.75, Math.PI), gao: mark(-1.6, 0, -1.3, Math.PI / 2), talk: mark(-0.5, 0, -1.5, -Math.PI / 2), hoist: mark(X + 1.7, 0, hoist.z, Math.PI / 2) },
-    box: { min: { x: -X, y: -0.5, z: -Z }, max: { x: X + 2.6, y: 2, z: Z } }, gone: -9,
-  };
-};
+  return [floor, landing, bench, table, ...walls, ...over, /* (the hatch is open to the eye only: he caught its edge as he fell and climbed out again) */ block(-0.6, 0.6, H, H + 0.2, -0.2, 1), /* (the stair is theirs, and the hoist's door leads out by itself) */ block(-X - 0.1, -X + 0.1, 0, 2.2, stair.z - stair.half, stair.z + stair.half), block(X - 0.05, X + 0.1, 0, 2.25, hoist.z - hoist.half, hoist.z + hoist.half)];
+}
+export const ROOM_MARKS: Readonly<Record<string, Mark>> = { /* (in the air under the hatch, his hat just below the ceiling: any higher, and he comes out on top of it) */ start: mark(0, 0.7, 0.4, Math.PI), log: mark(ROOM.log.x, 0, -2.75, Math.PI), gao: mark(-1.6, 0, -1.3, Math.PI / 2), talk: mark(-0.5, 0, -1.5, -Math.PI / 2), hoist: mark(X - 0.7, 0, ROOM.hoist.z, Math.PI / 2) };
+
+export class Changing {
+  readonly at: AtDoor; readonly room: Inside; private made: Promise<void> | null = null; private readonly things = new THREE.Group();
+  constructor(t: Tools, city: Game) {
+    const D = CHANGING, half = D.out / 2; let solids: Solid[] = []; this.at = new AtDoor(city, D, ROOM_MARKS, { id: 'room' }); const { group } = this.at; group.add(this.things); group.visible = false;
+    const shell = t.props.add((s) => { solids = drawRoom(s); }, D.at, D.out), lamps = ([[-3, 2.35, 0.6], [0, 2.35, -1.6], [3, 2.35, 0.8]] as const).map(([x, y, z]) => D.to(x, y - 0.12, z));
+    this.room = new Inside(t, { sunless: true, shows: [group, shell], solids: () => solids.map((b) => ({ ...b, ...D.to(b.x, b.y, b.z), rot: { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) } })), holds: (p) => { const q = D.from(p); return Math.abs(q.x) < X + 1 && Math.abs(q.z) < Z + 1 && q.y > -1 && q.y < H + 1; }, lamp: () => ({ at: lamps[1]!, power: 3, reach: 8 }), burns: () => lamps.map((l) => ({ at: [l.x, l.y, l.z] as const, colour: [1, 0.76, 0.46] as const, power: 20 })) });
+  }
+  readies(): Promise<void> { return (this.made ??= furniture().then((all) => { this.things.add(...words(), ...all); })); }
+  goes(to: string): Promise<void> { const m = ROOM_MARKS[to]!; return new Promise((yes) => { this.room.moves({ at: CHANGING.to(m.at.x, m.at.y, m.at.z), facing: m.facing + CHANGING.out }, yes); }); }
+  draw(): void { if (this.room.on) this.at.follow(); }
+  stop(): void { this.room.stop(); this.at.stop(); }
+}

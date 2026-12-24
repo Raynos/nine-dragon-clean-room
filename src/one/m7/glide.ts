@@ -1,10 +1,10 @@
-// Mission 7, "Glide back to the gap": off the hoist under Kang's umbrella, two hundred metres down in three goes. Each time it gives out: it carries him level at first, then
+// Mission 7, "Glide back to the gap": off the hoist under Kang's umbrella, two hundred metres down in three goes, over real roofs of the city (its own metres). Each time it gives out: it carries him level at first, then
 // goes down with him, as steeply as the next roof asks for. So whoever steers for the red lamp comes down on that roof, and whoever turns away is carried on until he turns back.
-import type { Beat } from '../../../pages/one/types';
+import type { Beat, Game, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { M } from '../../metrics';
 import type { Goes } from '../plain';
-import { DOOR, lampOf, ROOFS } from './roofs';
+import { HOIST, HUT, HUT_FRONT, LAMPS, RAILS, ROOFS } from './where';
 
 /** how fast it goes down with him at the most (m/s), over how long it begins to (s), and how gently he lands: the last metres of height, and the speed there */
 export const GIVES = { most: 13, over: 1.1, last: 7, lands: 4.5 } as const;
@@ -15,27 +15,30 @@ export function gives(high: number, far: number, t: number): { down: number; on:
   const down = M.glideSink + (soft - M.glideSink) * k; return { down, on: want > down ? Math.max(0.25, down / want) : 1 };
 }
 
-export const glide: Beat = ({ game, fresh }) => {
-  const { hero, marks } = game; hero.umbrella = true; if (fresh) { game.put('start'); /* (down there is the lamp, and the town: straight ahead there is only sky) */ game.cam.pitch = -0.42; }
-  let on = 0, air = 0, open = 0, gone = false, flown = false; const door = { x: DOOR.x + 1, y: 0, z: DOOR.z };
-  // (which roof he stands on, or -1)
-  const stands = (): number => (hero.grounded ? ROOFS.findIndex((r) => Math.abs(hero.pos.y - r.y) < 1.2 && flat(hero.pos, r) < Math.hypot(r.hx, r.hz) + 0.5) : -1);
+/** where he begins each of the three, and begins it again: the hoist, and the two roofs on the way, each time looking at the next */
+const FROM: readonly Vec[] = [RAILS.to(HOIST.x, HOIST.y + 0.05, HOIST.z + 0.3), ...ROOFS.slice(0, 2).map((r) => ({ x: r.x, y: r.y + 0.05, z: r.z }))];
+export const starts = (i: number): Mark => { const at = FROM[i]!, to = ROOFS[i]!; return { at, facing: Math.atan2(to.x - at.x, to.z - at.z) }; };
+/** s he may stand on some other roof on the way before he is set back */ const LOST = 6;
+export const glide = (city: Game, /** the place there is made */ comes: (at: Vec) => Promise<void>): Beat => ({ fresh }) => {
+  const { hero } = city, rides = city.aboard, end: Mark = { at: HUT_FRONT, facing: HUT.out + Math.PI }; hero.umbrella = true; /* (on the way he is over closed ground: this beat catches him, not the city's border) */ city.aboard = () => true;
+  let on = 0, air = 0, open = 0, gone = false, flown = false, lost = 0; const begins = (i: number): void => { hero.fold(); city.put(i < 3 ? starts(i) : end); /* (down there is the lamp, and the town: straight ahead there is only sky) */ city.cam.pitch = -0.42; air = open = lost = 0; gone = false; if (i < 3) void comes(ROOFS[i]!); };
+  if (fresh || flat(hero.pos, FROM[0]!) > 3) begins(0); else void comes(ROOFS[0]!); void comes(ROOFS[1]!);
+  const stands = (): number => (hero.grounded ? ROOFS.findIndex((r) => hero.pos.y > r.y - 1.2 && hero.pos.y < r.y + r.over && flat(hero.pos, r) < r.r) : -1);
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
-    hands: 'walk', get to() { return on < 3 ? ROOFS[on]! : door; },
-    get todo() { return on === 3 ? { text: 'Go to the door', at: { ...door, y: 1.8 } } : { text: hero.st === 'glide' ? 'Steer for the red lamp' : 'Jump, and open the umbrella', at: lampOf(on) }; },
+    hands: 'walk', get to() { return on < 3 ? ROOFS[on]! : HUT_FRONT; },
+    get todo() { return on === 3 ? { text: 'Go to the door', at: { ...HUT_FRONT, y: HUT_FRONT.y + 1.8 } } : { text: hero.st === 'glide' ? 'Steer for the red lamp' : 'Jump, and open the umbrella', at: LAMPS[on]! }; },
     get prompt() { return air > 0.25 && !flown ? { press: 'jump' as const, text: 'Hold: the umbrella' } : null; },
     tick(dt) {
-      const { pos, vel } = hero, gliding = hero.st === 'glide', at = stands(); air = hero.grounded || gliding ? 0 : air + dt; if (at >= on) on = at + 1;
+      const { pos, vel } = hero, gliding = hero.st === 'glide', at = stands(); air = hero.grounded || gliding ? 0 : air + dt; if (at >= on && on < 3) { on = at + 1; if (on < 3) void comes(ROOFS[on]!); }
       if (gliding && on < 3) {
         const r = ROOFS[on]!, { down, on: ahead } = gives(pos.y - r.y, flat(pos, r), (open += dt)); flown = true; vel.y = -down; if (ahead < 1) { vel.x *= ahead ** 0.12; vel.z *= ahead ** 0.12; }
-        if (!gone && open > 0.5 && down > 5) { gone = true; game.sound('umbrella_close', pos); }
+        if (!gone && open > 0.5 && down > 5) { gone = true; city.sound('umbrella_close', pos); }
       } else if (!gliding) { open = 0; gone = false; }
-      // (below the roof he was going to: once more from where he jumped)
-      const floor = on < 3 ? ROOFS[on]!.y : 0; if (pos.y < floor - 7 || hero.dead) { hero.fold(); game.put(on ? `roof${on}` : 'start'); air = open = 0; gone = false; }
-      return on === 3 && hero.grounded && pos.y > -1 && flat(pos, door) < 1.1 ? 'done' : 'on';
+      // (below the roof he was going to, or too long on one that is none of the three: once more from where he jumped)
+      const other = hero.grounded && on < 3 && at < 0 && flat(pos, FROM[on]!) > HOIST.half + 1.5; lost = other ? lost + dt : 0; if (pos.y < (on < 3 ? ROOFS[on]!.y : ROOFS[2]!.y) - 7 || hero.dead || lost > LOST) begins(on);
+      return on === 3 && hero.grounded && Math.abs(pos.y - HUT_FRONT.y) < 1.5 && flat(pos, HUT_FRONT) < 1.1 ? 'done' : 'on';
     },
-    skip() { hero.fold(); if (on < 3) { on++; game.put(`roof${on}`); } else game.put(marks.door); },
-    stop() { hero.umbrella = false; hero.fold(); },
+    skip() { if (on < 3) on++; begins(on); }, stop() { hero.umbrella = false; hero.fold(); city.aboard = rides; },
   };
   return playing;
 };

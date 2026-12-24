@@ -7,18 +7,20 @@ import type { Goes } from '../plain';
 import { FRAME, leaf, SHUT, TABLE } from './set';
 import { chat } from './talk';
 import { farLamp } from './far-lamp';
+import { FRAMED, FRAMED_MARKS } from './where';
+import { turn } from '../../core/physics';
 
 /** s after Yun begins to speak */
 const BUZZ = 1.6;
 
 export const frame: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('evening'); leaf.open = leaf.was = 0; const { hero, marks } = game, c = Cast.in(game), { phys } = game.fight, shut = phys.platform([SHUT]); phys.step();
-  const fong = c.put('fong', FONG, { x: 0.1, y: 0, z: TABLE.z - 1, facing: 0 }), yun = c.put('yun', YUN, { x: 1.55, y: 0, z: TABLE.z - 0.35, facing: -0.9 }), fei = c.put('fei', FEI, { x: -1.5, y: 0, z: TABLE.z - 0.3, facing: 1.1 }); fong.bears = 'before';
+  if (fresh) game.put('evening'); leaf.open = leaf.was = 0; const { hero } = game, marks = FRAMED_MARKS, c = Cast.in(game), { phys } = game.fight, shut = phys.platform([SHUT]), { x, y, z } = FRAMED.at; phys.movePlatform(shut, x, y, z, turn('y', FRAMED.out));
+  const fong = c.put('fong', FONG, { x: 0.1, y: 0, z: TABLE.z - 0.85, facing: 0 }), yun = c.put('yun', YUN, { x: 1.55, y: 0, z: TABLE.z - 0.35, facing: -0.9 }), fei = c.put('fei', FEI, { x: -1.5, y: 0, z: TABLE.z - 0.3, facing: 1.1 }); fong.bears = 'before';
   // (her phone, at ten past nine; and while the next one speaks, far off one window comes on: Bo's lamp)
-  let buzz = -1; const lamp = farLamp(game), talk = chat(game, 'frame', { who: { yun, fong, fei }, line: (l) => { if (l === 'went') buzz = 0; else if (buzz >= 0) { lamp?.on(); buzz = -1; } } }), knob: Vec = { x: FRAME.x + 0.6, y: 1.1, z: FRAME.z + 0.1 }, front = marks['kang-door'].at, seat = marks.table.at; let is: 'comes' | 'knocked' | 'open' | 'talks' = 'comes', t = 0, taps = 0;
+  let buzz = -1; const lamp = farLamp(game), talk = chat(game, 'frame', { who: { yun, fong, fei }, line: (l) => { if (l === 'went') buzz = 0; else if (buzz >= 0) { lamp?.on(); buzz = -1; } } }), knob: Vec = { x: FRAME.x + 0.6, y: 1.1, z: FRAME.z + 0.1 }, front = marks['kang-door']!.at, seat = marks.table!.at; let is: 'comes' | 'knocked' | 'open' | 'talks' = 'comes', t = 0, taps = 0;
   for (const s of [fong, yun, fei]) s.looks = () => (is === 'comes' ? null : hero.pos);
   const near = (p: { x: number; z: number }, d: number): boolean => Math.hypot(hero.pos.x - p.x, hero.pos.z - p.z) < d;
-  const knocks = (): void => { is = 'knocked'; t = 0; taps = 0; }, opens = (): void => { is = 'open'; phys.movePlatform(shut, 0, -60, 0); game.sound('door', knob); };
+  const knocks = (): void => { is = 'knocked'; t = 0; taps = 0; }, opens = (): void => { is = 'open'; phys.movePlatform(shut, 0, -900, 0); game.sound('door', knob); };
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
     get hands() { return is === 'talks' ? 'none' as const : 'walk' as const; }, get lens() { return is === 'talks' ? talk.lens : undefined; }, get to() { return is === 'talks' ? null : is === 'open' ? seat : front; },
     get todo() { return is === 'comes' ? { text: 'Go to the red door', at: { ...knob, y: 1.6 } } : is === 'knocked' ? null : is === 'open' ? { text: 'Go to the table', at: { ...seat, y: 1.4 } } : null; },
@@ -31,7 +33,7 @@ export const frame: Beat = ({ game, fresh }) => {
     },
     draw(dt, k) { if (is === 'talks') talk.draw?.(dt, k); },
     skip() { if (is === 'comes') { game.put('kang-door'); knocks(); } else if (is === 'knocked') opens(); else if (is === 'open') { game.put('table'); is = 'talks'; } else talk.skip?.(); },
-    stop() { talk.stop(); lamp?.stop(); phys.movePlatform(shut, 0, -60, 0); },
+    stop() { talk.stop(); lamp?.stop(); phys.removeBody(shut); },
   };
   return playing;
 };
