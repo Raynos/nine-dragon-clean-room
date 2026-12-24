@@ -138,14 +138,15 @@ it('does not take the landing over his head for the way, when he was driven unde
 it.each([[-173.6, 96.6], [-176, 96.6], [-174.8, 95.4]])('out of the lift at its head in Temple Yard it leads into the street, not down the shaft again: %f, %f', async (x, z) => {
   const r = await runs({ x, y: 110.1, z }, GALLERY, 3); expect(r.at.y, JSON.stringify(r)).toBeGreaterThan(105); const lift = CARDS.find((c) => c.id === 'temple-yard')!.rides![0]!, foot = await runs({ ...lift[1] }, GALLERY, 1); expect(foot.long, JSON.stringify(foot)).toBeGreaterThan(r.long);
 }, 60_000);
+const UNDER_THEM = { x: 97.5, y: 64, z: 190.5 };
 // (the bare cliff over Sparrow Town: the arrow went down, and nothing told him that he may)
 it.each([[91, 148.1, 175.8], [94.5, 113.9, 197.9], [89.6, 113, 198.5]])('where only a leap leads on it says so, but not in a fight, not over water, not without the umbrella and not in a street: %f, %f, %f', async (x, y, z) => {
-  for (const id of ways.ids) all.gates(id, ways.gates(id)); const says = async (pos: V3, more: object, calm = true): Promise<{ says?: string; at: V3 } | undefined> => {
-    for (const id of nav.loaded) nav.drop(id); const hero = { pos: { ...pos }, grounded: true, umbrella: true, ...more }, mmo = new Mmo(), round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: spot('hum-street', 'stop') }]);
+  for (const id of ways.ids) all.gates(id, ways.gates(id)); const says = async (pos: V3, more: object, calm = true, goal: V3 = UNDER_THEM): Promise<{ says?: string; at: V3 } | undefined> => {
+    for (const id of nav.loaded) nav.drop(id); const hero = { pos: { ...pos }, grounded: true, umbrella: true, ...more }, mmo = new Mmo(), round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
     const run = (await part.begin({ game: { hero }, mmo, calm, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: M8 } } } as never))!; for (let i = 0; i < 24; i++) { run.tick!(0.25); nav.work(20_000); } return mmo.roads[0];
   };
   const on = { x, y, z }, r = await says(on, {}); expect(r?.says, JSON.stringify(r)).toBe(LEAP); expect(all.nearest(r!.at, 1), 'a floor to land on').toBeTruthy(); expect(r!.at.y).toBeLessThan(y - 4);
-  expect((await says(on, {}, false))?.says).not.toBe(LEAP); expect((await says(on, { umbrella: false }))?.says).not.toBe(LEAP); expect((await says(on, { catches: { water: () => ({}) } }))?.says, 'over water').not.toBe(LEAP); expect((await says(spot('red-door', 'stop'), {}))?.says).not.toBe(LEAP);
+  expect((await says(on, {}, false))?.says).not.toBe(LEAP); expect((await says(on, { umbrella: false }))?.says).not.toBe(LEAP); expect((await says(on, { hook: {} }))?.says, 'under an iron').not.toBe(LEAP); expect((await says(on, {}, true, { ...spot('kite-roofs', 'stop') }))?.says, 'goal over him').not.toBe(LEAP); expect((await says(on, { catches: { water: () => ({}) } }))?.says, 'over water').not.toBe(LEAP); expect((await says(spot('red-door', 'stop'), {}))?.says).not.toBe(LEAP);
 }, 100_000);
 // (Their Windows, 24 December 2026: a step before the footbridge to her the arrow led back down to the street, a dozen times in eight minutes)
 it('from the footbridge\'s foot it leads up the footbridge, and all along it', async () => {
@@ -171,3 +172,9 @@ it.each([[188.1, 189.2, 0.05], [188.4, 182, 0.05], [190, 178, 0.05], [188.1, 189
     expect(gap(hero.pos, goal), trail.join(' | ')).toBeLessThan(3); expect(stood, trail.join(' | ')).toBeLessThan(60 * 2);
   } finally { for (const n of [all, nav]) n.open(by); }
 }, 60_000);
+it('takes nobody at the end of the village\'s first row for somebody in the great wheel\'s basket, 60 m over him', () => {
+  for (let z = -94; z <= -87; z += .5) { const p = all.nearest({ x: -178, y: 339.7, z }, 1); if (p) expect(whose(p, null)?.id, `z ${z}`).not.toBe('village-wheel'); } expect(whose(spot('village-wheel', 'lift'), null)?.id).toBe('village-wheel');
+});
+it('leads Engine Row to The Four Towers past the great wheel', async () => { for (const id of ways.ids) all.gates(id, ways.gates(id)); const first = (id: string): string => { const c = CARDS.find((q) => q.id === id)!; return Object.keys(c.stops ?? {}).find((k) => c.spots[k])!; }; expect((await follows(spot('engine-row', first('engine-row')), spot('four-towers', first('four-towers')))).left).toBeLessThan(3.1); }, 60_000);
+// (mission 16, 24 December 2026: the stair up the cliff from The Four Towers)
+it.each([[166.7, 387.3, -127.5], [165.5, 392.3, -126.5], [165.5, 389.6, -132]])('up the stair up the cliff it leads to the Kite Roofs: %f, %f, %f', async (x, y, z) => { const under = upTo({ x, y, z }, MARKS.start!.at), r = await runs({ x, y, z }, under, 40); expect(gap(r.pos, under), JSON.stringify(r)).toBeLessThan(2.5); }, 60_000);

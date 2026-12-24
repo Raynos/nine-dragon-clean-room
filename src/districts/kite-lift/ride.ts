@@ -22,13 +22,13 @@ export function lift(): { movers: { shape: Shape; at(s: number, m: THREE.Matrix4
     movers: [
       { shape: cage(), at: (_, m) => { const { x, y, z } = at(); m.makeTranslation(x, y, z); } },
       { shape: door(), at: (_, m) => { const { x, y, z } = at(); m.makeRotationY(m90).setPosition(x + h, y + opens(0) * 2.25, z); } }, { shape: door(), at: (_, m) => { const { x, y, z } = at(); m.makeTranslation(x, y + opens(1) * 2.25, z - h); } },
-      ...GATES.map((g, i) => ({ shape: door(), at: (_: number, m: THREE.Matrix4): void => { const up = ride?.at === i ? opens(i) * 2.25 : 0; if (i) m.makeTranslation(g.x, g.y - g.hy + up, g.z); else m.makeRotationY(m90).setPosition(g.x, g.y - g.hy + up, g.z); } })),
+      ...GATES.map((g, i) => ({ shape: door(), at: (_: number, m: THREE.Matrix4): void => { const up = Math.max(ride?.at === i ? opens(i) : 0, /* (for whoever stands in the shaft) */ ride?.letsOut[i] ?? 0) * 2.25; if (i) m.makeTranslation(g.x, g.y - g.hy + up, g.z); else m.makeRotationY(m90).setPosition(g.x, g.y - g.hy + up, g.z); } })),
     ],
     begin(game) {
       const { phys } = game.fight, { pos } = game.hero, own: Ride = make(phys, pos.y > (FOOT.y + HEAD.y) / 2 ? 1 : 0, (): boolean => own.aboard !== null); ride = own; game.rides.rides.push(own);
       const shut = GATES.map((g) => phys.addStatic([{ ...g }])); let went = false;
       return {
-        tick() { if (game.hero.grounded) calls(own, game.hero.pos); const goes = own.at === null; if (goes !== went) game.sound(goes ? 'lever' : 'gong', at()); went = goes; shut.forEach((b, i) => { b.collider(0).setEnabled(own.at !== i || (own.doorAt[0]?.[i] ?? 0) < .5); }); },
+        tick() { if (game.hero.grounded) calls(own, game.hero.pos); const goes = own.at === null; if (goes !== went) game.sound(goes ? 'lever' : 'gong', at()); went = goes; shut.forEach((b, i) => { b.collider(0).setEnabled(own.inShaft !== i && (own.at !== i || (own.doorAt[0]?.[i] ?? 0) < .5)); }); },
         stop() { game.rides.rides.splice(game.rides.rides.indexOf(own), 1); for (const b of shut) phys.world.removeRigidBody(b); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; },
       };
     },

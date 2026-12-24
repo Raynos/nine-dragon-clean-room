@@ -97,6 +97,8 @@ const STILL = 12;
 const EASE = 1.2;
 /** where a rail car's bogies are, as a part of the way from its middle to its ends */
 const BOGIE = 0.7;
+/** m past the car's own floor: from there on somebody is clear of its shaft and of the gate before it; and s that the gate takes to open for him */
+const CLEAR = 0.6, LETS = 0.4, /** m between his head and the car that holds over him */ OVER = 0.15;
 /** rides further off than this from the hero only move */
 const NEAR = 40;
 
@@ -140,6 +142,11 @@ export class Ride {
   readonly lidOn: boolean[];
   /** the car the hero rides, or null */
   aboard: number | null = null;
+  /** The stop of a lift in whose shaft the hero stands while its car is away, until he is well out of it: the gate there has to let him out. (Who may fly glides in from above; the car that is sent for him
+   *  holds over his head, and he was locked in for good) */
+  inShaft: number | null = null;
+  /** ... and how far the gate of each stop stands open for that, 0 to 1 */
+  readonly letsOut: number[];
   /** ... on its roof */
   get onTop(): boolean { return this.aboard !== null && this.lidOn[this.aboard]; }
   /** The stop the hero is to go to. A train of a line run out and back that has them aboard, or at its platform, goes on that
@@ -187,6 +194,7 @@ export class Ride {
     this.doorOpen = this.cars.map(() => spec.car.doors.map(() => false));
     this.doorAt = this.cars.map(() => spec.car.doors.map(() => 0));
     this.lidOn = this.cars.map(() => false);
+    this.letsOut = spec.stops.map(() => 0);
     if (spec.car.lid) for (const c of this.cars) c.body.collider(this.lidAt).setEnabled(false);
     this.gateBodies = spec.stops.map((st) => phys.addStatic(st.gates ?? []));
     this.gateOpen = spec.stops.map(() => false);
@@ -334,6 +342,7 @@ export class Ride {
     const near = this.cars.some((c) => Math.hypot(c.pose.x - h.pos.x, c.pose.y - h.pos.y, c.pose.z - h.pos.z) < NEAR);
     this.lids(h, near);
     this.board(h, near);
+    this.shaft(h);
     this.meet(h);
     this.think(h);
     let turned = 0;
@@ -342,6 +351,17 @@ export class Ride {
     return turned;
   }
 
+  private shaft(h: Mover): void {
+    const { kind, stops, car } = this.spec; if (kind !== 'lift') return;
+    const within = (i: number, more: number): boolean => { const { at } = stops[i]!; if (this.aboard !== null || this.at === i || Math.abs(h.pos.y - at.y) > 1.5 || Math.hypot(h.pos.x - at.x, h.pos.z - at.z) > car.hx + car.hz + more) return false; const l = toCar(this.poseOf(0, this.stopS[i]!), h.pos); return Math.abs(l.x) < car.hx + more && Math.abs(l.z) < car.hz + more; };
+    if (this.inShaft !== null) { if (!within(this.inShaft, CLEAR)) this.inShaft = null; } else if (h.grounded) { const i = stops.findIndex((_, k) => within(k, 0)); if (i >= 0) this.inShaft = i; }
+    for (let i = 0; i < stops.length; i++) this.letsOut[i] = Math.max(0, Math.min(1, this.letsOut[i]! + (this.inShaft === i ? DT : -DT) / LETS));
+  }
+  /** out of the shaft he stands in: a place before the gate, on the floor of that stop. Null: he stands in none, or the car has no door there */
+  get wayOut(): Vec | null {
+    const i = this.inShaft, { car, stops } = this.spec, d = i === null ? undefined : car.doors[stops[i]!.doors?.[0] ?? 0]; if (i === null || !d) return null;
+    const l = Math.hypot(d.x, d.z) || 1; return fromCar(this.poseOf(0, this.stopS[i]!), { x: d.x / l * (car.hx + 2), y: 0, z: d.z / l * (car.hz + 2) });
+  }
   /** a roof is solid under who is over it, and stays so until they are well down beside it */
   private lids(h: Mover, near: boolean): void {
     const { lid } = this.spec.car;
@@ -477,6 +497,8 @@ export class Ride {
   /** Move the cars `ds` on, and the hero as that asks. Null, with nothing moved, when they have nowhere to go. */
   private shift(ds: number, h: Mover, near: boolean): number | null {
     const next = this.cars.map((_, i) => this.poseOf(i, this.s + ds));
+    /* (over his head in the shaft it stops a hand higher than it must: resting on him it jammed him between itself and the floor, and he came out by luck) */
+    if (this.inShaft !== null && this.aboard === null && next[0]!.y < this.cars[0]!.pose.y && next[0]!.y > h.pos.y + 1) { const sole = Math.min(...this.boxes[0]!.map(({ b }) => b.y - b.hy)); if (next[0]!.y + sole < h.pos.y + 2 * BODY_C + OVER) return null; }
     let turned = 0;
     if (near) {
       let to: Vec = { ...h.pos }, under = -2e-3;

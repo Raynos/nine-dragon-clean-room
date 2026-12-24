@@ -22,13 +22,13 @@ export function lift(): { movers: { shape: Shape; at(s: number, m: THREE.Matrix4
   return {
     movers: [
       { shape: cage(), at: (_, m) => { const { x, y, z } = at(); m.makeRotationY(YAW).setPosition(x, y, z); } }, { shape: door(), at: (_, m) => { const { x, y, z } = at(); m.makeRotationY(LOOKS * RAD).setPosition(x + ox * h, y + opens() * 2.25, z + oz * h); } },
-      ...GATES.map((g, i) => ({ shape: door(), at: (_: number, m: THREE.Matrix4): void => { m.makeRotationY(LOOKS * RAD).setPosition(g.x, g.y + (ride?.at === i ? opens() * 2.25 : 0), g.z); } })),
+      ...GATES.map((g, i) => ({ shape: door(), at: (_: number, m: THREE.Matrix4): void => { m.makeRotationY(LOOKS * RAD).setPosition(g.x, g.y + Math.max(ride?.at === i ? opens() : 0, /* (for whoever stands in the shaft) */ ride?.letsOut[i] ?? 0) * 2.25, g.z); } })),
     ],
     begin(game) {
       const { phys } = game.fight, own: Ride = make(phys, game.hero.pos.y > 140 ? 1 : 0, (): boolean => own.aboard !== null); ride = own; game.rides.rides.push(own);
       const shut = BARRIERS.map((b) => phys.addStatic([{ ...b }])); let went = false;
       return {
-        tick() { if (game.hero.grounded) calls(own, game.hero.pos); const goes = own.at === null; if (goes !== went) game.sound(goes ? 'lever' : 'gong', at()); went = goes; shut.forEach((b, i) => { b.collider(0).setEnabled(own.at !== i || (own.doorAt[0]?.[0] ?? 0) < .5); }); },
+        tick() { if (game.hero.grounded) calls(own, game.hero.pos); const goes = own.at === null; if (goes !== went) game.sound(goes ? 'lever' : 'gong', at()); went = goes; shut.forEach((b, i) => { b.collider(0).setEnabled(own.inShaft !== i && (own.at !== i || (own.doorAt[0]?.[0] ?? 0) < .5)); }); },
         stop() { game.rides.rides.splice(game.rides.rides.indexOf(own), 1); for (const b of shut) phys.world.removeRigidBody(b); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; },
       };
     },
