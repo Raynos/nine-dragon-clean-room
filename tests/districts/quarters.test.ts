@@ -65,6 +65,12 @@ import { people as lanePeople } from '../../src/districts/radio-lane/people';
 import * as lane from '../../src/districts/radio-lane/plan';
 import * as laneShapes from '../../src/districts/radio-lane/shapes';
 import { zone as laneZone } from '../../src/districts/radio-lane/zone';
+import { card as ringCard } from '../../src/districts/round-hall/card';
+import { people as ringPeople } from '../../src/districts/round-hall/people';
+import * as ring from '../../src/districts/round-hall/plan';
+import * as ringShapes from '../../src/districts/round-hall/shapes';
+import { on } from '../../src/districts/round-hall/where';
+import { zone as ringZone } from '../../src/districts/round-hall/zone';
 import { card as stalls } from '../../src/districts/shutter-street/card';
 import { groundOf } from '../../src/zone/city/territory';
 
@@ -83,6 +89,7 @@ const PARTS = [
   { card: yardCard, people: yardPeople, zone: yardZone, q: yard.QUARTER, made: yardShapes, ways: [{ wide: 2.4, along: [[135.7, -9.6], [135.2, -4], [134.8, 2]] }, { wide: 1.9, along: [[134.8, 1.6], [135.5, 4.6], [135.2, 7.8], [133.2, 11.4]] }, { wide: 2.4, along: [[132.4, 14], [132.8, 19]] }] as { wide: number; along: XZ[] }[] },
   { card: birdCard, people: birdPeople, zone: birdZone, q: bird.QUARTER, made: birdShapes, ways: [{ wide: 4.4, along: [[192.6, 184], [193, 191]] }, { wide: 4.4, along: [[193, 191], [193, 205]] }, { wide: 3, along: [[192, 207], [192, 217]] }, { wide: 5, along: [[193.6, 221.5], [193.8, 235]] }, { wide: 2.5, along: [[200, 191], [200, 198]] }, { wide: 2.6, along: [[199.8, 204], [200.6, 219], [200.8, 235]] }] as { wide: number; along: XZ[] }[] },
   { card: bankCard, people: bankPeople, zone: bankZone, q: bank.QUARTER, made: bankShapes, ways: [{ wide: 2.2, along: [west(5, 1, 3), west(5, 5, 4.4), west(6, .5, 4.4), west(6, 5, 3)] }, { wide: 2.7, along: [west(6, 5, 3), west(7, 3, 3), west(8, 3, 3), west(9, 3, 3)] }, { wide: 1.8, along: [west(10, 5.4, .3), west(11, 1, .1), west(11, 5, 0), west(12, 2, 0)] }, { wide: 2.1, along: [west(12, 6.6, .8), west(13, 3, .9), west(13, 8, .9), west(14, 4, 3)] }, { wide: 2, along: [[-66, 119.5], [-57.2, 119.5]] }] },
+  { card: ringCard, people: ringPeople, zone: ringZone, q: ring.QUARTER, made: ringShapes, ways: [{ wide: 5, along: Array.from({ length: 33 }, (_, i) => on(-180 + i * 11.25, 23.8)) }, { wide: 3, along: [on(0, 23), on(0, 16)] }, { wide: 3, along: [on(-135, 23), on(-135, 10)] }] },
 ];
 const yawOf = (b: Solid): number => (b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0);
 const within = (b: Solid, x: number, z: number, more = 0): boolean => { const yaw = yawOf(b), dx = x - b.x, dz = z - b.z; return Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) <= b.hx + more && Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw)) <= b.hz + more; };
