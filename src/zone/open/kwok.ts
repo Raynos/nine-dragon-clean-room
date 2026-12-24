@@ -17,7 +17,7 @@ const EASES = [1, .85, .7] as const, HP = 7, DMG = 1.35;
 /** he can't be thrown further than this by the kitchen (m/s) */
 const KNOCK = 5;
 export default worldBoss({
-  id: ID, name: 'Kwok', body: KWOK_BODY, reach: 3.2, greets: true, near: 34, left: { m: 26, s: 5 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  id: ID, closed: true, name: 'Kwok', body: KWOK_BODY, reach: 3.2, greets: true, near: 34, left: { m: 26, s: 5 }, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   learns: { chop: 'His third chop goes in with all of him: step aside, and cut while the blade is stuck.', bury: 'His third chop goes in with all of him: step aside, and cut while the blade is stuck.' },
   walks: (o) => { const { x0, x1, z0, z1 } = KITCHEN, nav = new GridNav(o.fight.phys, { min: { x: O.x + x0, y: O.y - .6, z: O.z + z0 }, max: { x: O.x + x1, y: O.y + 2.4, z: O.z + z1 } }); return nav.pos.length ? nav : null; },
   stands({ o, mark, tries, level, parts, nav, beaten }) {

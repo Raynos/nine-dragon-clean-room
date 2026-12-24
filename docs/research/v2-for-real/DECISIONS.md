@@ -377,6 +377,11 @@ whole run comes after it is open. This replaces "one clean whole run first".
 
 ### Small answers by the builders
 
+- **The Golden Carp (23 December, the lead's answer):** it opens without Kwok. He waits for
+  mission 15, so that his quarrel gives nothing away; the push that opens 15 lets him in. Until
+  then the house ends on its cable deck, with the strongest of the third gang and a red chest
+  behind him. The house hangs on four cables, and its gate stands on arches at the cliff. For
+  later: Kwok's painted head and his recorded voice.
 - **Mission 13 (23 December):** the relay stands on boards behind Station Road's giant screen.
   The glide goes from the crown's deck over the arch, the street and the bridge to Kang's door
   frame in four goes. The hour of the day stays as it is, so "ten past nine" is told by Yun's
