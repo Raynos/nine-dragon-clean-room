@@ -8,7 +8,7 @@ import { trimmed } from '../draw/in-cube';
 import type { Water } from '../move/catches';
 
 /** One stretch, as the file has it: a box turned about the upright. `yaw` in degrees, `depth` the mean one down to the next solid thing, `area` how much of it lies open: 0 means something solid covers it, or it is outside the cube */
-export interface CityWater { c: readonly [number, number, number]; half: readonly [number, number, number]; yaw: number; top: number; area: number; depth: number }
+export interface CityWater { c: readonly [number, number, number]; half: readonly [number, number, number]; yaw: number; top: number; area: number; depth: number; /** where one gets out of it on foot (x, z): who swims and lets go makes for the nearest */ outs?: readonly (readonly [x: number, z: number])[] }
 
 /** deeper than this he cannot wade */
 const WADE = 0.5;
@@ -17,7 +17,7 @@ const open = (w: CityWater): boolean => w.area > 0 && w.half[0] > 0 && w.half[2]
 
 /** Those he falls into and swims in */
 export function watersOf(list: readonly CityWater[]): Water[] {
-  return list.flatMap((w, i) => open(w) && w.depth > WADE ? [{ id: `water${i}`, x0: w.c[0] - w.half[0], x1: w.c[0] + w.half[0], z0: w.c[2] - w.half[2], z1: w.c[2] + w.half[2], yaw: (w.yaw * Math.PI) / 180, top: w.top, floor: w.top - w.depth }] : []);
+  return list.flatMap((w, i) => open(w) && w.depth > WADE ? [{ id: `water${i}`, x0: w.c[0] - w.half[0], x1: w.c[0] + w.half[0], z0: w.c[2] - w.half[2], z1: w.c[2] + w.half[2], yaw: (w.yaw * Math.PI) / 180, top: w.top, floor: w.top - w.depth, ...(w.outs && { outs: w.outs.map(([x, z]) => ({ x, y: w.top, z })) }) }] : []);
 }
 
 /** The corners of the sheets, four to each water that lies open, more where a side of the city's cube cuts one: nothing else of the file is seen */

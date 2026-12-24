@@ -6,12 +6,13 @@ import { painted, plain } from '../../look/things/make';
 import type { Quarter } from '../quarter';
 import { DAM, edgeOf, named, planOf, put, seeded, walled, wallSolids, Y, type Run } from '../north-road/road';
 import { GATE as MEADOW } from '../dam-meadow/where';
-import { CITY, HOUSE, M, SEA, SOUP, STALLS, WAY } from './where';
+import { lakeSolids, lakeStairs } from './steps';
+import { CITY, GAPS, HOUSE, M, SEA, SOUP, STALLS, WAY } from './where';
 
 const p = (along: number, across: number, turn = 0) => put(M, along, across, turn), thing = named(M), good = seeded(M);
 const corner = (along: number, across: number): readonly [number, number] => { const [x, z] = p(along, across); return [x, z]; };
 /** over the city, over the sea, and across both ends, where the roads on the cliffs come in from the south */
-export const WALL: readonly Run[] = [...edgeOf(M, DAM, ...CITY), ...edgeOf(M, -DAM, 0, SEA[0]), ...edgeOf(M, -DAM, SEA[1], M.LONG), /* (open in its middle: the way into the meadow, ../dam-meadow) */ [-104.6, -204.6, ...MEADOW.from], [...MEADOW.to, ...corner(0, -DAM)], [...corner(M.LONG, -DAM), 91.7, -204.6]];
+export const WALL: readonly Run[] = [...edgeOf(M, DAM, ...CITY), /* (open where the stairs go down to the lake) */ ...edgeOf(M, -DAM, 0, GAPS[0][0]), ...edgeOf(M, -DAM, GAPS[0][1], SEA[0]), ...edgeOf(M, -DAM, SEA[1], GAPS[1][0]), ...edgeOf(M, -DAM, GAPS[1][1], M.LONG), /* (open in its middle: the way into the meadow, ../dam-meadow) */ [-104.6, -204.6, ...MEADOW.from], [...MEADOW.to, ...corner(0, -DAM)], [...corner(M.LONG, -DAM), 91.7, -204.6]];
 const TILE: Paint = { scan: 'tile-worn', tint: [.8, .9, .84], wet: .6, grime: .8 }, PLASTER: Paint = { scan: 'plaster-pink', tint: [.98, .9, .72], wet: .5, grime: .9 }, IRON = painted([.05, .13, .1], { wet: .7, grime: .8 }), WHEEL = painted([.42, .05, .03], { wet: .6 }), LIT = plain([1, .66, .32], { glow: .11 }), SILL: Paint = { scan: 'paving-granite', tint: [.84, .82, .76], wet: .7, grime: .7 };
 type Walls = Block['walls'];
 /** tiles below, plaster above, a sill between and a cornice */
@@ -43,5 +44,5 @@ export const QUARTER: Quarter = {
     good('pot', SEA[0] - .8, -4.4, 0, 14), good('pot', 78, 4.4, 0, 18), good('pot', 124, 4.4, 0, 23), good('pot', 146, -4.4, 0, 31), good('pot', 198.4, 4.4, 0, 37), good('basket', 166, 4.4, 0, 11),
   ],
   benches: [p(98, 4.2, 180), p(119.8, 4.2, 180), p(127, 4.2, 180), p(150, -4.2, 0), p(180, 4.2, 180)], things: [thing('tea-counter', SOUP, -3.9, 180), thing('rice-jar', SOUP - 3.2, -4.4, 0), thing('hamper', 72, -4.3, 200), thing('rope-coils', 160, -4.3, 20), thing('loading-basket', 189, 4.1, 10), thing('hanging-balance', STALLS[1] - 2.1, 4.4, 0)],
-  more: (b) => { walled(b.walls, WALL); house(b); }, also: () => [...wallSolids(WALL), { tone: 'wall', x: (HOUSE.x[0] + HOUSE.x[1]) / 2, y: Y + 2.5, z: (HOUSE.z[0] + HOUSE.z[1]) / 2, hx: (HOUSE.x[1] - HOUSE.x[0]) / 2, hy: 2.5, hz: (HOUSE.z[1] - HOUSE.z[0]) / 2 }, { tone: 'wall', x: HOUSE.x[0] + 6.1, y: Y + 1, z: HOUSE.z[1] + .3, hx: .6, hy: 1, hz: .35 }],
+  more: (b) => { walled(b.walls, WALL); house(b); lakeStairs(b); }, also: () => [...wallSolids(WALL), ...lakeSolids(), { tone: 'wall', x: (HOUSE.x[0] + HOUSE.x[1]) / 2, y: Y + 2.5, z: (HOUSE.z[0] + HOUSE.z[1]) / 2, hx: (HOUSE.x[1] - HOUSE.x[0]) / 2, hy: 2.5, hz: (HOUSE.z[1] - HOUSE.z[0]) / 2 }, { tone: 'wall', x: HOUSE.x[0] + 6.1, y: Y + 1, z: HOUSE.z[1] + .3, hx: .6, hy: 1, hz: .35 }],
 };
