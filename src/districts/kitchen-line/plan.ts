@@ -23,7 +23,7 @@ export const PLAN: StreetPlan = {
     front('gate, west wall', [-173.92, -10.42], [-170.24, -18.31], TOPS.ceiling, { deep: 1.2, ground: 'shops', sells: ['noodles', 'roast'] }), front('gate, east wall', [-163.85, -14.88], [-167.5, -7.02], TOPS.ceiling, { deep: 1.2, ground: 'shops', sells: ['cakes', 'tea'] }),
     front('valley house', [-152.5, -18.05], [-161.5, -18.05], TOPS.low, { ground: 'shops', sells: ['tea', 'fish'] }),
     // the cooks' own houses, behind their yard: low, with the comb's great walls over them
-    front('cooks 1', [-182.6, -16.6], [-180.1, -24.1], 256.4), front('cooks 2', [-180, -24.4], [-177.5, -31.9], 259.6), front('cooks 3', [-177.4, -32.2], [-174.9, -39.7], 257),
+    front('cooks 1', [-182.6, -16.6], [-180.1, -24.1], 256.4, { /* (a room's door is there: indoors.ts) */ tidy: true }), front('cooks 2', [-180, -24.4], [-177.5, -31.9], 259.6), front('cooks 3', [-177.4, -32.2], [-174.9, -39.7], 257),
     // the northern end: a low row before the high trestle's plinth. Before the long house stand the hairdresser and the repairs (NORTH in where.ts)
     front('north, tea', [-160.6, -39.4], [-157.38, -41.6], 256.8, { ground: 'shops', sells: ['tea'] }), front('north, homes', [-157.38, -41.6], [-150.95, -45.98], 259.4, { ground: 'blank' }),
     // and a row at the cliff's foot, or one looks from there at the bare rock
