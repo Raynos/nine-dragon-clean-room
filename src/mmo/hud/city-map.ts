@@ -106,7 +106,8 @@ export class CityMap {
   constructor(private readonly mmo: Mmo, private readonly leaving: () => void = () => {}) {}
   private get city(): City { return this.mmo.city!; }
   /** those he knows of */ private get bosses(): readonly Mark[] { return this.mmo.pins.filter((m) => m.kind === 'boss' && m.district); }
-  private get floor(): number { return SHEETS[this.over || this.at]?.floor ?? 1; }
+  /** the floor that lies open: that of the one he has chosen. (Not of the one under the mouse: the floors moved away under it, and he clicked on a neighbour) */
+  private get floor(): number { return SHEETS[this.at]?.floor ?? 1; }
   /** it opens at the district he is in */
   opens(): void { this.at = this.city.him?.district ?? this.city.goal?.district ?? Object.keys(SHEETS)[0]!; this.over = ''; this.cardIs = ''; this.parts = [0, 1, 2, 3].map((i) => (i === this.floor ? 2 : 1)); this.fill(); }
   /** the district there, in the paper's own dots; a strip that is not open yet gives any district of its floor */
