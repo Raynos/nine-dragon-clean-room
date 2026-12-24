@@ -7,6 +7,8 @@
 //                           people, near, far, districts, half (half the pixels each way), sight (people out of the picture are drawn too)
 //                           Any other word is a function of the page's own: `--each folk` calls window.folk(true), which leaves something out and
 //                           says how many, and window.folk(false) to bring it back
+//   --js <file>             a script for the page, run before anything is measured (the functions for --each, say)
+//   --tell <name>           after each spot what the page has written down under window.<name>, a list that begins anew each time
 //   --at name:x,y,z,turn,tilt;name:...   spots of one's own (degrees; tilt may be left out), after those of --only, or alone
 //   --profile               which functions the processor's time goes to      --shots <folder>       a picture of every spot
 //   --json <file>           all of it, to compare two runs                    --secs 6               how long each spot is played
@@ -21,7 +23,7 @@
 //
 // three draws a scene once for each number of its own clock, and that goes on only with requestAnimationFrame. Pictures asked for by hand
 // have to move it on (`draws`), or all but the first are one empty square: the first version of this bench measured that.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadavg } from 'node:os';
 import { join } from 'node:path';
 import { shared, withPage } from './chrome.mjs';
@@ -59,7 +61,7 @@ function rig() {
   const holds = () => { const g = game(); if (S.flies) { Object.assign(g.hero.pos, S.at); g.hero.vel.x = g.hero.vel.y = g.hero.vel.z = 0; } S.look?.(); g.fight.fighter.hp = g.fight.fighter.maxHp; };
   S.calm = async () => {
     const d = city().dress, f = city().ground.far, t = performance.now(), at = { ...S.at }; await city().ground.round(at); await d.round(at); let still = 0, asked = -1;
-    /* (in his first 7 s a laptop's sharpest surfaces come in: src/look/scans) */ while ((still < 150 || performance.now() - S.from < 9000) && performance.now() - t < 90000) { holds(); draws(1 / 60); await rest(1); const wait = d.busy || d.orders || [...d.all.values()].some((x) => x === 'comes' || x.entering) || f.counts.missing || screen.shaders.here < screen.shaders.asked || screen.shaders.asked !== asked || !d.air.light.still; asked = screen.shaders.asked; still = wait ? 0 : still + 1; }
+    /* (in his first 9 to 13 s a laptop's sharpest pictures come in: src/core/moves.ts) */ while ((still < 150 || performance.now() - S.from < 14000) && performance.now() - t < 90000) { holds(); draws(1 / 60); await rest(1); const wait = d.busy || d.orders || [...d.all.values()].some((x) => x === 'comes' || x.entering) || f.counts.missing || screen.shaders.here < screen.shaders.asked || screen.shaders.asked !== asked || !d.air.light.still; asked = screen.shaders.asked; still = wait ? 0 : still + 1; }
     return Math.round(performance.now() - t);
   };
   S.still = async (n) => {
@@ -129,7 +131,7 @@ function rig() {
 const to = new URL(url); for (const [k, v] of Object.entries({ city: 'city', mute: '1', time: '1', w, h, ratio: arg('ratio', '1') })) to.searchParams.set(k, v);
 const out = { when: new Date().toISOString(), load: loadavg()[0], url, size: `${w}x${h}`, ratio: arg('ratio', '1'), spots: {} }, fit = (n, k = 8) => String(n).padStart(k), run = (code) => `__speed.${code}`;
 await withPage(to.href, "document.documentElement.dataset.shown === 'yes' && !document.body.classList.contains('loading') && !!window.__city", async ({ ask, send }) => {
-  const is = await ask(`(${rig})()`); console.log(`${is.gpu}, ${is.size.join(' x ')}, clock on the chip: ${is.time ? 'yes' : 'NO'}${has('capped') ? ', at most 60 a second' : ''}. ${shared()}`); out.is = is; await ask(run('stops()')); await ask(run('hands()'));
+  const is = await ask(`(${rig})()`); console.log(`${is.gpu}, ${is.size.join(' x ')}, clock on the chip: ${is.time ? 'yes' : 'NO'}${has('capped') ? ', at most 60 a second' : ''}. ${shared()}`); out.is = is; if (arg('js')) await ask(`${readFileSync(arg('js'), 'utf8')};0`); await ask(run('stops()')); await ask(run('hands()'));
   console.log(`${'spot'.padEnd(10)}${['own', '1 in 20', 'chip', 'both', 'many', 'draws', 'triang.', 'fps', 'low 1%', 'worst'].map((x) => fit(x)).join('')}`);
   for (const name of only ?? [...Object.keys(SPOTS), 'flight']) try {
     if (name !== 'flight' && !SPOTS[name]) throw new Error('no such spot');
@@ -151,6 +153,7 @@ await withPage(to.href, "document.documentElement.dataset.shown === 'yes' && !do
       const a = await ask(run('still(30)')), n = await ask(run(`cut('${k}')`)), b = await ask(run('still(30)')); await ask(run('puts()')); const c = await ask(run('still(30)')); (spot.cuts ??= {})[k] = { n, before: a, without: b, after: c };
       const d = (f) => `${f(a).toFixed(1)} and ${f(c).toFixed(1)} with, ${f(b).toFixed(1)} without`; console.log(`  ${k.padEnd(9)} ${n ? '' : 'NOTHING FOUND TO LEAVE OUT  '}chip ${d((x) => x.chip.mid)};  own ${d((x) => x.own.mid)};  many ${d((x) => x.many)};  draws ${a.draws}, ${b.draws}`);
     }
+    if (arg('tell')) { const l = JSON.parse(await ask(`JSON.stringify((window[${JSON.stringify(arg('tell'))}] ?? []).splice(0))`)); spot.told = l; console.log(`  ${arg('tell')}: ${l.length}\n${l.slice(0, 80).map((x) => `    ${typeof x === 'string' ? x : Object.values(x).join('  ')}`).join('\n')}`); }
     if (arg('shots')) { mkdirSync(arg('shots'), { recursive: true }); const { data } = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(arg('shots'), `${name}.png`), Buffer.from(data, 'base64')); }
     if (arg('json')) writeFileSync(arg('json'), JSON.stringify(out, null, 1)); /* (after each, so that a run cut short keeps what it has) */
   } catch (e) { console.log(`${name}: NOT MEASURED: ${e.message.slice(0, 3000)}`); process.exitCode = 1; }
