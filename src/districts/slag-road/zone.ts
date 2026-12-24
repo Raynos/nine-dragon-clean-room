@@ -11,6 +11,6 @@ export const zone: Ground = {
   jobs: [
     workOf('slag-road.brass', 'Before it is cold', 'Bring the furnace man his brass', { kind: 'bring', take: { at: at(-168.4, 97.6), word: 'Take the brass' }, give: { at: by('stoker'), word: 'Give him the brass' }, to: 'Along the road and round the corner, to the man with his hands on his hips' }),
     workOf('slag-road.bowl', 'One bowl short', 'Ask who still has a bowl of the cook\'s', { kind: 'find', at: ['tells', 'waits', 'eats'].map(by), word: 'Ask for the bowl', no: 'I gave mine back. Look, clean hands.' }),
-    workOf('slag-road.coke', 'A pound of warm', 'Bring the soup cook her coke', { kind: 'bring', take: { at: by('weighs'), word: 'Take the coke' }, give: { at: by('soup'), word: 'Give her the coke' }, to: 'Along the road and round the corner, to the soup by the lift' }),
+    workOf('slag-road.coke', 'A pound of warm', 'Bring the soup cook her coke', { kind: 'bring', take: { at: by('weighs'), word: 'Take the coke' }, /* (over her counter: she stands too far behind it) */ give: { at: at(-158.6, 92.2), word: 'Give her the coke' }, to: 'Along the road and round the corner, to the soup by the lift' }),
   ],
 };
