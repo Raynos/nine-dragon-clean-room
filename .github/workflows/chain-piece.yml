@@ -36,6 +36,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: tool
+          # (the newest player and not the one of the run's beginning: a run takes hours, and what stopped him in mission 3 is mended by mission 4)
+          ref: main
           sparse-checkout: tools
       # Which commit is public just now: the newest one whose publishing has ended well. The hands are made from the same one.
       - id: live
