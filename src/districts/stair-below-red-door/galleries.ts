@@ -19,7 +19,7 @@ const IN = { upper: Math.atan2(EDGE.upper.n[0], EDGE.upper.n[1]) * 180 / Math.PI
 export interface Bell { at: V3; turn: number; /** the lantern hangs so far out, and so high */ out: number; high: number }
 const gallery = (side: Side, y: number): Bell => ({ at: on(side, y, 9.4, .42), turn: IN[side], out: -1.5, high: 3.25 });
 /** from the top down; the last one stands by the porters' tea */
-export const BELLS: readonly Bell[] = [gallery('upper', 175), gallery('upper', 158), gallery('upper', 141), gallery('lower', 124), gallery('lower', 104), gallery('lower', 84), { at: by(.3, 2.35), turn: -48.85 + 180, out: 0, high: 3.05 }];
+export const BELLS: readonly Bell[] = [gallery('upper', 175), gallery('upper', 158), gallery('upper', 141), gallery('lower', 124), gallery('lower', 104), gallery('lower', 84), /* (beside the stair's first step: before it, its post stood in the way) */ { at: by(-.9, 2.35), turn: -48.85 + 180, out: 0, high: 3.05 }];
 /** m over the foot: the bell's own crown */ export const CROWN = 2.06;
 
 const WOOD: Paint = { scan: 'wood-dark', tint: [1.1, .72, .46], wet: .3, grime: .4 };
