@@ -20,6 +20,7 @@ export const PLACES = {
   doors: [{ x: -1.95, z: 0, facing: Math.PI / 2 }, { x: 1.95, z: 0, facing: -Math.PI / 2 }],
   /** half the path they leave him (m): beyond it people stand, and he does not walk through them. Over so much of his height he is past them */
   path: 0.62, over: 0.9,
+  /** m from the middle of the car: whoever is further off is not in it */ off: 11,
 } as const;
 /** who has the line that is on the screen */
 export const says = (talk: string, line: string | null): string | null => { const s = line === null ? null : TALKS[talk].steps.find((q) => isLine(q) && q.id === line); return s && isLine(s) ? s.who : null; };
@@ -59,8 +60,12 @@ export class Cabin implements Extra {
   nearest(): number | null { return this.people.nearest(); }
   /** the talk is over, and they have made room */
   get clear(): boolean { return this.open; } private readonly out = new Set<Standing>();
+  /** s since they were drawn last, and pictures */ private due = 0; private turn = 0;
   draw(dt: number): void {
-    this.people.draw(dt); const { camera, hero } = this.game;
+    const { camera, hero } = this.game; this.due += dt;
+    // (the car hangs at the lookout all the time, and he may be anywhere in the square: from further off than this they move in every third picture)
+    if (Math.hypot(hero.pos.x, hero.pos.y, hero.pos.z) > PLACES.off && ++this.turn % 3) return; dt = Math.min(0.1, this.due); this.due = 0;
+    this.people.draw(dt);
     // (nobody fills the picture when he turns round among them)
     if (this.open) for (const s of this.all) { const was = this.out.has(s), is = inWay(camera.position, hero.pos, s.pos, was); if (is !== was) { s.hide(is); if (is) this.out.add(s); else this.out.delete(s); } }
     for (const s of this.all) s.draw(dt);
