@@ -61,7 +61,8 @@ export const dropEdges = (second: Pick<Stair, 'flights' | 'landings' | 'turns' |
 };
 /** the short rail before that way out */ const BESIDE: readonly V3[] = [[-175.98, ROW, -93.5], [-176.2, ROW, -92.5]];
 export const plankRails = (): Solid[] => [
-  ...(WHEEL ? [between(BESIDE[0]!, BESIDE[1]!), edge([(BESIDE[0]![0] + BESIDE[1]![0]) / 2, ROW + 1.1, (BESIDE[0]![2] + BESIDE[1]![2]) / 2, .6, 4.8, 90])] : []),
+  // (with the city's rail there, which went for the wheel's sake, the metre before it lost its body too)
+  ...(WHEEL ? [between([-175.72, ROW, -94.5], [-175.72, ROW, -93.5]), between(BESIDE[0]!, BESIDE[1]!), edge([(BESIDE[0]![0] + BESIDE[1]![0]) / 2, ROW + 1.1, (BESIDE[0]![2] + BESIDE[1]![2]) / 2, .6, 4.8, 90])] : []),
   ...flightRail(),
   ...OURS.flatMap((line) => line.slice(1).map((b, i) => between(line[i]!, b))),
   // (between the houses of the first row the city has its rail before the stair and at the end alone)
