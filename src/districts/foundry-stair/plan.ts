@@ -14,7 +14,7 @@ const turned = (deg: number): NonNullable<Solid['rot']> => ({ x: 0, y: Math.sin(
 type Bar = readonly [ax: number, ay: number, az: number, bx: number, by: number, bz: number, high: number, wide: number];
 const bar = (y: number, [ax, az]: readonly [number, number], [bx, bz]: readonly [number, number]): Bar => [ax, y + HIGH / 2, az, bx, y + HIGH / 2, bz, HIGH, .1];
 /** the ends of its terraces, where the city has no railing */
-const OWN: readonly Bar[] = ([0, 1] as const).flatMap((l) => ENDS.map((b) => bar(LEVELS[l], on(FROM, b), on(RIM, b))));
+const OWN: readonly Bar[] = [...([0, 1] as const).flatMap((l) => ENDS.map((b) => bar(LEVELS[l], on(FROM, b), on(RIM, b)))), /* from the old gangway's railing to the lower terrace's: one slipped out between the two */ bar(LEVELS[1], [-191.74, 178.85], [-191.85, 180])];
 const all = told as unknown as Flights;
 export const FLIGHTS: Flights = { ...all, beams: [...all.beams, ...OWN.map((q) => [...q])] };
 /** a lamp on a flex over each of its small landings: its middle, and the underside above it */
