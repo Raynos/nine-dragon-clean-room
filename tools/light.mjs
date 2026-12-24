@@ -3,7 +3,7 @@
 //
 //   node tools/light.mjs out/1.png [least]      the mean light of its middle, 0 to 255. Under `least` (20) it ends with 1. Dragon Gate Square has about 80, the black city had 3
 //
-// Is `first.json` beside it (tools/first-folk.mjs), it is asked as well whether the street's people were there when the cover went. Under FOLK of them it ends with 1.
+// Is `first.json` beside it (tools/first-folk.mjs), it is asked as well whether the street's people were there when the cover went. Under FOLK of them, or with somebody made and not drawn, it ends with 1.
 // No picture at all is no answer: it says so as a warning and ends with 0, for the software chip on GitHub's machines goes out at times.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -11,7 +11,7 @@ import { inflateSync } from 'node:zlib';
 
 /** so few of the square's people in his first picture is an empty square. It had none when they came too late */ const FOLK = 4;
 /** what is wrong with who stands in the first picture; null: nothing */
-export const missesFolk = (folk) => (typeof folk?.drawn !== 'number' || folk.drawn >= FOLK ? null : `only ${folk.drawn} people stand in a new player's first picture (${folk.there} are made), and ${FOLK} is the least`);
+export const missesFolk = (folk) => (typeof folk?.drawn !== 'number' || (folk.drawn >= FOLK && folk.drawn >= folk.there) ? null : `only ${folk.drawn} people stand in a new player's first picture (${folk.there} are made), and it has to be all of them, and ${FOLK} at least`);
 
 /** a png as Chrome writes it: 8 bits, red, green, blue and perhaps how solid, not interlaced */
 export function pixelsOf(png) {
