@@ -603,3 +603,7 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   railing, which turn for whoever runs past. In the Black Streets a contract without a fight: he knocks on the pipes
   until somebody knocks back. In Cloud Gardens he asks round whose shears lie in the water. Nobody was added to the
   Black Streets: they are empty on purpose. Under the Last Roof is a dungeon, so its three people are enough.
+- **Engine Row's last street opens as it is built** (decided by the lead): twelve lit doors and a quiet street, each lamp
+  flickers for itself, no cord. The wire that two lamps share stays a note for the owner and locks nothing. What one
+  finds there (the builder's own choice): the view from the bench, a parcel by the meters, and a key that somebody
+  behind one of the doors misses; he knocks and hears another home at each. A rail stands across its north end.

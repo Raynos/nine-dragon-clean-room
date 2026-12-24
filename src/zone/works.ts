@@ -12,7 +12,7 @@ export type Work =
   /** taken at one place and given at another. `secs`: it is wanted hot, or not at all; `to`: the line in the tracker once he has it */
   | { kind: 'bring'; take: Stop; give: Stop; to: string; secs?: number; /** who wants to know how far it is, for what is brought may live: 0 it is to be fetched, 1 he has it, 2 it is given */ tells?: (have: number) => void }
   /** somebody at one of these places knows it, another one each time. `no`: what is said to him at the others */
-  | { kind: 'find'; at: readonly Vec[]; word: string; no: string; /** He knocks instead of asking: what one hears, and from where it is answered, three times, when it was the right one */ knocks?: { sound: string; answers: Vec } }
+  | { kind: 'find'; at: readonly Vec[]; word: string; /** what a wrong one says, or each of them its own */ no: string | readonly string[]; /** and the right one */ yes?: string; /** He knocks instead of asking: what one hears, and from where it is answered, three times, when it was the right one: from there itself, if nothing else is said, and with the same sound */ knocks?: { sound: string; answers?: Vec; back?: string } }
   /** from the first of these places over all the others, in order, before the time is up */
   | { kind: 'run'; word: string; through: readonly Vec[]; secs: number }
   /** He stays on this ground so long, and somebody wants him off it: two of these come from where he doesn't look, then two more */
@@ -54,7 +54,7 @@ export class Doing {
     if (w.kind === 'find') {
       if (this.heard !== null) { this.lines = [{ text: this.text }]; this.at = null; this.marks = []; return; }
       const open = w.at.map((at, i) => ({ at, i })).filter(({ i }) => !this.asked.has(i)); this.lines = [{ text: this.text }]; this.at = open.reduce((a, b) => (this.far(b.at) < this.far(a.at) ? b : a)).at; this.marks = open.map(({ at, i }) => goal(at, i));
-      this.offers = open.map(({ at, i }) => offer(`ask${i}`, { at, word: w.word }, () => { if (w.knocks) this.o.game.sound(w.knocks.sound, at); if (i === this.turn % w.at.length) { if (w.knocks) { this.heard = 0; this.shows(); } else this.step(); return; } this.asked.add(i); this.says(w.no); this.shows(); })); return;
+      this.offers = open.map(({ at, i }) => offer(`ask${i}`, { at, word: w.word }, () => { if (w.knocks) this.o.game.sound(w.knocks.sound, at); if (i === this.turn % w.at.length) { if (w.knocks) { this.heard = 0; this.shows(); } else { if (w.yes) this.says(w.yes); this.step(); } return; } this.asked.add(i); this.says(typeof w.no === 'string' ? w.no : w.no[i] ?? w.no[0]!); this.shows(); })); return;
     }
     if (w.kind === 'run') {
       const at = w.through[this.next]!; this.lines = [{ text: `${time}${this.text}` }]; this.at = at; this.marks = [goal(at)];
@@ -73,7 +73,7 @@ export class Doing {
   tick(dt: number): void {
     const { work: w } = this, was = Math.ceil(this.left);
     if (w.kind === 'bring') { if (this.have < 2 && ((this.have ? w.give : w.take).lets?.() ?? true) !== this.may) this.shows(); if (this.have === 1 && (this.left -= dt) <= 0) { this.again('Too late. Fetch it again'); this.shows(); return; } }
-    if (w.kind === 'find' && w.knocks && this.heard !== null) { const n = Math.floor((this.heard - ANSWERS) / BETWEEN); this.heard += dt; const now = Math.floor((this.heard - ANSWERS) / BETWEEN); if (now > n && now >= 0 && now < 3) this.o.game.sound(w.knocks.sound, w.knocks.answers); if (now >= 4) { this.heard = null; this.step(); return; } }
+    if (w.kind === 'find' && w.knocks && this.heard !== null) { const n = Math.floor((this.heard - ANSWERS) / BETWEEN); this.heard += dt; const now = Math.floor((this.heard - ANSWERS) / BETWEEN); if (now > n && now >= 0 && now < 3) this.o.game.sound(w.knocks.back ?? w.knocks.sound, w.knocks.answers ?? w.at[this.turn % w.at.length]!); if (now >= 4) { this.heard = null; if (w.yes) this.says(w.yes); this.step(); return; } }
     if (w.kind === 'run' && this.on) {
       this.left -= dt; if (this.left <= 0) { this.again('Out of time. Try it again'); this.shows(); return; }
       if (this.far(w.through[this.next]!) < PASSES) { this.o.game.sound('coin', this.o.game.hero.pos); if (++this.next >= w.through.length) { this.on = false; this.left = Infinity; this.step(); return; } this.shows(); return; }

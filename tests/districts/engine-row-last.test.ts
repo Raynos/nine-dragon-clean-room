@@ -12,7 +12,7 @@ import { people } from '../../src/districts/engine-row-last/people';
 import { PLAN, RAILS } from '../../src/districts/engine-row-last/plan';
 import { shapes, solidsOf } from '../../src/districts/engine-row-last/shapes';
 import { solids as stair } from '../../src/districts/last-stair/plan';
-import { EDGE, FRONTS, HOUSES, MOUTH, PAIRS, ROAD, SOUTH, WAY, WEST, edgeAt, faceAt, frontAt, type V2 } from '../../src/districts/engine-row-last/where';
+import { EDGE, FRONTS, HOUSES, MOUTH, NORTH, PAIRS, ROAD, SOUTH, WAY, WEST, edgeAt, faceAt, frontAt, type V2 } from '../../src/districts/engine-row-last/where';
 import { zone } from '../../src/districts/engine-row-last/zone';
 import { doorPlan } from '../../src/look/doors/doors';
 import { dress } from '../../src/look/street/dress';
@@ -74,7 +74,10 @@ describe('its edge', () => {
   }, 240_000);
   it('holds him on the roofs of the narrow fronts too', () => { const fell: string[] = []; for (const h of FRONTS) for (const how of HOWS) for (const a of [90, 50, 130]) { const z = (h.north + h.south) / 2; if (falls(edgeAt(z) - .6, z, a * RAD, how, h.top + .1) > 3) fell.push(`${h.north}, ${a}, ${how}`); } expect(fell).toEqual([]); }, 120_000);
 });
-it('is no place to fight: no gang, no contract', () => { expect([zone.camps.length, zone.jobs.length, zone.rares.length]).toEqual([0, 0, 0]); });
-it('the board wall across its southern end has a gap one person wide, and only for whoever may go on there', () => {
+it('is no place to fight: no gang, and a contract that asks for a hand and no blade', () => {
+  expect([zone.camps.length, zone.rares.length]).toEqual([0, 0]); const work = zone.jobs.map((j) => j.work); expect(work.length).toBe(1); if (work[0]?.kind !== 'find') throw new Error('it is another one'); const { at, no } = work[0]; expect(no.length).toBe(at.length); expect(new Set(no).size).toBe(at.length);
+  for (const p of at) { expect(gap(p.x, p.z)).toBeGreaterThan(.6); expect(Math.min(...doors().map((d) => Math.hypot(d.at.x - p.x, d.at.z - p.z))), 'he hears that home there').toBeLessThan(1.8); } for (const h of zone.finds!.hidden) expect(gap(h.on!.at.x, h.on!.at.z), h.id).toBeGreaterThan(.3);
+});
+it('the board wall across its southern end has a gap one person wide, as long as the street is open', () => {
   const at = (x: number, open: boolean) => stair(open).some((q) => !q.edge && Math.abs(q.z + 166.05) < .1 && Math.abs(q.x - x) < q.hx && q.hy > 1.5); for (const x of [-189, -186.5, -182.5]) expect(at(x, false), String(x)).toBe(true); expect(at(-186.5, true)).toBe(false); expect(at(-189, true) && at(-182.5, true)).toBe(true);
 });

@@ -6,18 +6,21 @@
 //   Only here  every door is lit and shut, and behind each one hears another home
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
+import { GAP } from '../last-stair/where';
 import { BENCH, MOUTH, ROAD } from './where';
 
 const RAD = Math.PI / 180, mark = (x: number, z: number, degrees: number): Mark => ({ at: { x, y: ROAD + .05, z }, facing: degrees * RAD });
 export const card: Card = {
   id: 'engine-row-last', partOf: 'engine-row', number: 23, name: 'Engine Row',
   box: { min: { x: -201, y: 396, z: -200.4 }, max: { x: -181, y: 414, z: -158 } }, walk: [{ min: { x: -192, y: 398, z: -199.2 }, max: { x: -181.8, y: 414, z: -158.6 } }],
-  ways: [{ at: { x: -187.95, y: ROAD, z: -198.9 }, facing: Math.PI, wide: 7, high: 3, over: 5, to: 'engine-row-last-north' }, { at: { x: MOUTH.x, y: ROAD, z: (MOUTH.north + MOUTH.south) / 2 }, facing: 90 * RAD, wide: MOUTH.south - MOUTH.north, high: 3, over: 5, to: 'gold-street' }],
+  ways: [{ at: { x: MOUTH.x, y: ROAD, z: (MOUTH.north + MOUTH.south) / 2 }, facing: 90 * RAD, wide: MOUTH.south - MOUTH.north, high: 3, over: 5, to: 'gold-street' }],
+  // through the gap in the board wall, on to the rock
+  joins: [{ at: { x: (GAP.x0 + GAP.x1) / 2, y: ROAD, z: GAP.z }, to: 'last-stair' }],
   // the city's six houses, which are drawn here anew
   // (what hangs on them goes only if all of it is in the box: their bays, signs and posts stand a metre out over the ledge)
   covers: [{ min: { x: -199.5, y: 399.5, z: -195.4 }, max: { x: -187.6, y: 414, z: -164.6 } }],
   // and what lay about on its ledge: stools without seats, posts without an awning, washing on air
-  gone: [{ min: { x: -189, y: 400, z: -199.4 }, max: { x: -181.8, y: 414, z: -158 } }],
+  gone: [{ min: { x: -189, y: 400, z: -199.4 }, max: { x: -181.8, y: 414, z: -158 } }, /* (two seats before the third door) */ { min: { x: -190.4, y: 400, z: -186 }, max: { x: -181.8, y: 402, z: -178 } }],
   // the posts before their fronts reach from the street below through ours: no box of `covers` holds one whole
   unpainted: [{ min: { x: -191.9, y: 401.4, z: -195.2 }, max: { x: -188.4, y: 405, z: -164.8 } }],
   stops: { stop: 'The last street' },

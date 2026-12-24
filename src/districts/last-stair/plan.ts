@@ -7,7 +7,7 @@ import type { Flights } from '../station-road/stair';
 import told from './stair.json';
 import { card as tower } from '../last-roof/card';
 import { GAP as DOORWAY } from '../last-roof/where';
-import { BRIDGE, SHELF } from './where';
+import { BRIDGE, SHELF, GAP } from './where';
 
 const all = told as unknown as Flights;
 /** the stairs as they are drawn: the city's pieces */ export const FLIGHTS: Flights = all;
@@ -38,7 +38,7 @@ const fence = (line: readonly (readonly [number, number])[], side: 1 | -1): Rim[
 export const FENCE: readonly Rim[] = [...fence(NORTH, 1), ...(tower.open ? [...fence([...SOUTH, DOORWAY.from], -1), ...fence([DOORWAY.to, ...WEST], -1)] : fence([...SOUTH, ...WEST], -1))];
 /** the board wall across the end of the street that is shut: from the ledge's rail to the corner of its last house, higher than the lens */
 export const BOARDS = { x0: -189.75, x1: -181.6, z: -166.05, high: 3.8 } as const;
-/** where it has a gap, one person wide, for whoever has finished the mission before the one that begins at that street's doors (states.json) */ export const GAP = { x0: -187.35, x1: -185.67 } as const;
+export { GAP };
 
 /** the public stair's storey */ const STOREY = 50 / 9;
 /** railings at both open ends of its three upper streets, and round the uppermost one's northern end */

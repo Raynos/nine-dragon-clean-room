@@ -3,14 +3,15 @@ import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { streetShapes } from '../../look/street/look';
 import type { StreetPlan } from '../../look/street/plan';
 import { painted } from '../../look/things/make';
-import { settledBy } from '../../zone/city/district';
 import type { Shapes } from '../../zone/city/shapes';
 import { yardLamp } from '../station-road/along';
 import { lampOver } from '../station-road/road';
 import { stair } from '../station-road/stair';
 import { BOARDS, ENDS, FENCE, FLIGHTS, GAP, LANDINGS, NARROW, POSTS, RAILS, UNDER, solids, type Rim } from './plan';
-import { hung } from './ribbons';
+import { settledBy } from '../../zone/city/district';
 import states from './states.json';
+import { lastStreet } from './open';
+import { hung } from './ribbons';
 import { BRIDGE, SHELF } from './where';
 
 export const PLAN: StreetPlan = { id: 'last-stair', seed: 2304, bare: true, way: [{ at: [-196, SHELF, -162], free: 4 }, { at: [-210, SHELF, -178], free: 3 }], fronts: [] };
@@ -30,7 +31,7 @@ export const shapes: Shapes = () => {
   RAILS.forEach((r, k) => { lashed(climb, r, k); }); FENCE.forEach((r, k) => { lashed(climb, r, k + 5); });
   hung(climb);
   // the board wall: boards of all lengths on two beams, a strip of tin along its foot
-  const open = settledBy().includes(states.open), count = Math.round((BOARDS.x1 - BOARDS.x0) / .24); for (let i = 0; i < count; i++) { const c = luck(i + 200), x = BOARDS.x0 + i * .24; if (open && x > GAP.x0 - .01 && x + .24 < GAP.x1 + .01) continue; climb.box([x + .004, SHELF + .02, BOARDS.z - .02], [x + .236, SHELF + BOARDS.high - c * .22, BOARDS.z + .02 + luck(i + 300) * .015], { ...wood(.6 + c * .5), turn: true }); }
+  const open = lastStreet() || settledBy().includes(states.open), count = Math.round((BOARDS.x1 - BOARDS.x0) / .24); for (let i = 0; i < count; i++) { const c = luck(i + 200), x = BOARDS.x0 + i * .24; if (open && x > GAP.x0 - .01 && x + .24 < GAP.x1 + .01) continue; climb.box([x + .004, SHELF + .02, BOARDS.z - .02], [x + .236, SHELF + BOARDS.high - c * .22, BOARDS.z + .02 + luck(i + 300) * .015], { ...wood(.6 + c * .5), turn: true }); }
   for (const up of [.7, 2.7]) for (const [a, c] of open ? [[BOARDS.x0, GAP.x0], [GAP.x1, BOARDS.x1]] as const : [[BOARDS.x0, BOARDS.x1]] as const) climb.box([a, SHELF + up - .06, BOARDS.z + .03], [c, SHELF + up + .06, BOARDS.z + .09], OLD);
   const { look, solids: more, lamps, prints } = streetShapes(PLAN, ({ walls: s }) => { for (const [x, y, z, t] of POSTS) s.at([x, y, z], t, () => yardLamp(s)); });
   look.shapes['the last stair'] = climb;

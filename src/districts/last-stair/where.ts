@@ -6,3 +6,4 @@ export const HANGS = { x: -175.95, y: BRIDGE.y, z: -157.1, facing: Math.atan2(BR
 /** the gate at the row's rail, facing up the way: as ../engine-row/where.ts has it (STAIR) */
 export const ROW = { x: -225.25, y: 450, z: -185.4, facing: -Math.PI / 2, wide: 3.8 } as const;
 /** the rock between the two stairs */ export const SHELF = 400;
+/** the gap in the board wall across the last street, one person wide */ export const GAP = { x0: -187.35, x1: -185.67, z: -166.05 } as const;

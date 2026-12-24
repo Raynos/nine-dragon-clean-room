@@ -33,6 +33,9 @@ it('lets him take what lives only when it lets him', async () => {
   let still = false; const w = await begin((y) => ({ kind: 'bring', take: { at: p(0, 5, y), word: 'Take', lets: () => still }, give: { at: p(5, 0, y), word: 'Give' }, to: 'Bring it' })); w.waits(1); expect(w.d.offers).toEqual([]); expect(w.d.marks.length, 'he is told where it is').toBe(1);
   still = true; w.waits(.1); expect(w.d.offers.length).toBe(1); still = false; w.waits(.1); expect(w.d.offers).toEqual([]); still = true; w.waits(.1); w.press(); expect(w.steps).toEqual([1]); still = false; w.waits(.1); expect(w.d.offers.map((o) => o.word)).toEqual(['Give']);
 });
+it('lets each wrong one say its own, and the right one answers with its own sound', async () => {
+  const w = await begin((y) => ({ kind: 'find', at: [p(0, 5, y), p(5, 0, y), p(0, -5, y)], word: 'Knock', no: ['a', 'b', 'c'], yes: 'That was the one', knocks: { sound: 'table_tap', back: 'step_wood' } }), 2); w.press(1); w.press(0); expect(w.says).toEqual(['b', 'a']); w.press(0); w.waits(6); expect(w.says).toEqual(['b', 'a', 'That was the one']); expect(w.steps).toEqual([1]);
+});
 it('runs a way in its order before the time is up, and may try it again', async () => {
   const w = await begin((y) => ({ kind: 'run', word: 'Go', through: [p(0, 8, y), p(8, 0, y), p(0, -8, y)], secs: 6 })); w.goes(p(0, -8)); w.waits(1); expect(w.steps, 'not begun').toEqual([]); w.goes(p(0, 8)); w.press(); expect(w.d.offers).toEqual([]);
   w.goes(p(0, -8)); w.waits(1); expect(w.steps, 'not the last before the one between').toEqual([]); w.waits(5.2); expect(w.says.length).toBe(1); expect(w.d.offers.length).toBe(1);
