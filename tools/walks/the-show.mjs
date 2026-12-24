@@ -20,7 +20,7 @@ export default [
   }],
   plays('addresses', 'queue', 240),
   plays('queue', 'left-boot', 300),
-  ['again by day', 150, async (w) => { await w.again('the page is opened again before Madam Rain'); const q = await till(w, (s) => (s.beat === 'left-boot' || s.beat === 'rain') && s.on, 60); w.check('he goes on where he was, in the hall', q.on && q.step === 'rain' && q.y < 70, JSON.stringify(q)); }],
+  ['again by day', 150, async (w) => { /* (the beat has just set him down before her, and where he stands is kept once a second) */ await w.wait(2000); await w.again('the page is opened again before Madam Rain'); const q = await till(w, (s) => (s.beat === 'left-boot' || s.beat === 'rain') && s.on, 60); w.check('he goes on where he was, in the hall', q.on && q.step === 'rain' && q.y < 70, JSON.stringify(q)); }],
   plays('left-boot', 'list', 330),
   plays('list', 'home', 160),
   ['home', 200, async (w) => {

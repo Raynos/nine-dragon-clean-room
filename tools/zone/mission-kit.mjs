@@ -66,7 +66,8 @@ export function mission({ id, hands, begins = {}, open = false }) {
   const ends = (secs = 60) => ['when it is over', secs, async (w) => {
     let s = await story(w); for (const end = Date.now() + 20_000; Date.now() < end && !s.done;) { await w.wait(500); s = await story(w); } w.check('the mission is over', s.done, JSON.stringify(s)); await w.wait(4000);
     const next = await w.p.evaluate(() => window.one.game && [...document.querySelectorAll('.mmo-track')].map((e) => e.innerText.replace(/\s+/g, ' ')).join(' | ')); w.check('the tracker names a next goal', !!next, next || 'none');
-    const v = await w.is(), at = [v.x, v.z]; await w.p.keyboard.down('KeyS'); await w.wait(1200); await w.p.keyboard.up('KeyS'); const n = await w.is(); w.check('and he can walk on', Math.hypot(n.x - at[0], n.z - at[1]) > 1.5, w.text(n));
+    /* (behind him may stand what he has just sat on: one way that is free is enough, and all four are told) */ const far = {}; for (const key of ['KeyS', 'KeyA', 'KeyD', 'KeyW']) { const a = await w.is(); await w.p.keyboard.down(key); await w.wait(1200); await w.p.keyboard.up(key); await w.wait(300); const b = await w.is(); far[key] = +Math.hypot(b.x - a.x, b.z - a.z).toFixed(1); }
+    w.check('and he can walk on', Math.max(...Object.values(far)) > 1.5, `${JSON.stringify(far)} ${w.text(await w.is())}`);
   }];
   /** Each part goes on from the one before it if that one held; or else, and asked for by itself, from its own save. (One that left the page somewhere else spoils nothing) */
   const parts = (all) => { let held = null; return all.map(([name, secs, play], i) => [name, secs + (begins[name] ? 60 : 0), async (w) => {
