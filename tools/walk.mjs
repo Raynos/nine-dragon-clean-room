@@ -65,6 +65,10 @@ export default config;
   process.exit(0);
 }
 
+/** HEARS=1: the page is not silent, as for a person, and the walk ends with the sounds it fetched (each file once; its whole size, although it may come in parts).
+ *  The player skips some talks: a person who hears everything loads more. The browser itself stays mute */
+const HEARS = !!process.env.HEARS, heard = new Map();
+const hears = (r) => { const name = r.url().split('/').at(-1).split('?')[0]; if (r.status() >= 400 || !name.endsWith('.m4a')) return; const { 'content-range': part, 'content-length': size } = r.headers(); heard.set(name, Math.max(heard.get(name) ?? 0, Number(part?.split('/')[1]) || Number(size) || 0)); };
 const REAL = !!process.env.REAL, STEP = 1000 / 60, clock = Date.now.bind(Date), T0 = clock(), rest = (ms) => new Promise((done) => { setTimeout(done, ms); });
 /** ms of the page's time since the walk began */ let gone = 0;
 if (!REAL) Date.now = () => T0 + gone;
@@ -149,11 +153,11 @@ const w = {
   /** opens the page and presses the save's row at the title, until he stands there. The next time it opens another page with the save as it is then, as '?m=9&at=cup': so
    *  each part of a mission can begin at its beat, and still has what the parts before have saved */
   open: async (query = walk.url ?? '?city=city', secs = 90) => {
-    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: !!walk.touch, isMobile: !!walk.touch, storageState: kept }); after = null; await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); page = await ctx.newPage(); its = { p: REAL ? page : held(page) }; its.e = eyes(its.p, say, HANDS[walk.hand]);
+    if (ctx) { await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }).catch(() => {}); await rest(300); kept = await ctx.storageState(); await ctx.close(); } ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: !!walk.touch, isMobile: !!walk.touch, storageState: kept }); after = null; await ctx.addInitScript(NO_PICTURE); if (!REAL) await ctx.addInitScript(HELD); if (HEARS) await ctx.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); }); page = await ctx.newPage(); if (HEARS) page.on('response', hears); its = { p: REAL ? page : held(page) }; its.e = eyes(its.p, say, HANDS[walk.hand]);
     const wrong = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 1100); if (!errors.has(one)) { errors.add(one); say('   error in the page:', one); } };
     page.on('pageerror', (e) => wrong(e.stack ?? e)); page.on('response', (r) => { /* (a server that was busy for a moment, and gave it out when it was asked again) */ if (r.status() < 400) { const was = `503 for ${r.url()}`.replaceAll(`${ORIGIN}/`, '').slice(0, 500); if (errors.delete(was)) say('   it came at the next asking:', r.url().split('/').at(-1)); } if (r.status() >= 400 && !r.url().endsWith('/favicon.ico') && !after?.gone.has(r.url())) wrong(`${r.status()} for ${r.url()}`); }); page.on('console', (m) => { if (after?.old && /dynamically imported module|importing a module|unable to preload/i.test(m.text())) { say('   the page says:', m.text().split('\n')[0].slice(0, 300)); return; } if (m.type() === 'error' && !m.text().startsWith('Failed to load resource') || /^(the city goes on without|no city behind this place)/.test(m.text())) wrong(m.text()); });
     const cd = devtools = await ctx.newCDPSession(page); fingers.clear(); await cd.send('Emulation.setFocusEmulationEnabled', { enabled: true }); const from = clock();
-    await page.goto(`${ORIGIN}/${query}${query.includes('mute') ? '' : `${query.includes('?') ? '&' : '?'}mute=1`}`); let pressed = -1e9;
+    await page.goto(`${ORIGIN}/${query}${HEARS || query.includes('mute') ? '' : `${query.includes('?') ? '&' : '?'}mute=1`}`); let pressed = -1e9;
     const v = await w.until(async (q) => { const it = q.title?.find((r) => row && r.text.startsWith(row)) ?? q.title?.[0]; if (it && Date.now() - pressed > 2500) { pressed = Date.now(); say(`the title: ${q.title.map((r) => r.text).join(' | ')}. He presses "${it.text}"`); await w.tap(it.x, it.y); } if (walk.touch) await w.press('Play anyway'); return q.ready && !q.title.length && (q.city || !/[?&]city=/.test(query)); }, secs);
     if (PUBLIC) say('   the public game, version', await page.evaluate(() => performance.getEntriesByType('resource').map((r) => /assets\/(one-[\w-]+)\.js/.exec(r.name)?.[1]).find(Boolean) ?? 'unknown').catch(() => 'unknown'), 'at', new Date(clock()).toISOString().slice(0, 16));
     say('the page stands,', w.text(v), `(${((clock() - from) / 1000).toFixed(0)} s by the wall clock)`); return check('the page opens', v.ready, v.ready ? '' : `its last word: ${v.says}`);
@@ -231,6 +235,7 @@ for (const [i, [is, secs, run]] of PARTS.entries()) {
   if (stands) { say('   the walk ends here: the parts after this one were not played'); break; }
 }
 check('no error in the page', !errors.size, errors.size ? `${errors.size}: ${[...errors].join(' || ').slice(0, 1200)}` : '');
+if (HEARS) { console.log(`HEARS ${heard.size} sounds, ${([...heard.values()].reduce((a, b) => a + b, 0) / 1e6).toFixed(2)} MB`); for (const [name, size] of heard) console.log(`HEARS ${size} ${name}`); }
 const secs = (clock() - T0) / 1000; for (const line of fails) console.log(`${process.env.CI ? '::error::' : ''}${line.slice(0, 400)}`);
 console.log(`${bad ? `NOT RIGHT: ${bad}` : 'ALL RIGHT'} (${gone ? `${(gone / 1000).toFixed(0)} s of the page's time in ` : ''}${secs.toFixed(0)} s)`);
 await browser.close().catch(() => {}); server?.close(); process.exit(bad ? 1 : 0);
