@@ -13,7 +13,7 @@ export const people: People = {
     // of the contracts: she boils, he brings the ash over the water, she hangs the sheets up where the wind is
     one('boils', -32.6, -175.9, E, 'over', { voice: 'granny', name: 'Copper Auntie' }), one('ferryman', STAGE.x1 - .9, STAGE.z1 - .8, S, 'hip', { voice: 'tiles', name: 'Ferryman' }), one('hangs', TOWER.x - .5, TOWER.z - .5, S, 'over', { at: at(TOWER.x - .5, TOWER.z - .5, TOP), voice: 'bun', name: 'Sheet girl' }),
     one('scrubs', -35.4, -177, W, 'over', { voice: 'granny' }), one('stirs', -32.6, -174.1, E, 'over', { voice: 'skewer', hours: [5, 20] }), one('counts', -34.4, -183.4, N, 'fold', { voice: 'shop' }), one('looks-in', bank(-151.6) + .8, -151.6, W, 'rail', { voice: 'porter', hours: [14, 24] }),
-    one('buys', -31.2, -118.8, E, 'haggles', { role: 'customer', voice: 'bun', hours: [6, 22] }), one('chooses', -30.2, -159.4, E, 'haggles', { role: 'customer', voice: 'porter', hours: [8, 23] }), bench('waits', 0, .2, 'old', { voice: 'tiles' }), bench('rests', 1, -.2, 'cup', { voice: 'granny' }), bench('mends', 2, 0, 'fold', { voice: 'shop', hours: [7, 21] }),
+    one('buys', -31.2, -118.8, E, 'haggles', { role: 'customer', voice: 'bun', hours: [6, 22] }), one('chooses', -29.3, -162.9, E, 'haggles', { role: 'customer', voice: 'porter', hours: [8, 23] }), bench('waits', 0, .2, 'old', { voice: 'tiles' }), bench('rests', 1, -.2, 'cup', { voice: 'granny' }), bench('mends', 2, 0, 'fold', { voice: 'shop', hours: [7, 21] }),
     one('talks-1', -35.2, -134, S, 'talk', { voice: 'porter', hours: [8, 23] }), one('talks-2', -35.2, -132.6, N, 'talk', { voice: 'granny', hours: [8, 23] }),
   ],
   rounds: [

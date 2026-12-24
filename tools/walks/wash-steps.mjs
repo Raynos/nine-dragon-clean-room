@@ -13,7 +13,7 @@ const climbs = (w) => { const M = 1.92, corner = [[1, 1], [1, -1], [-1, -1], [-1
 export default [
   ['round', 300, async (w) => {
     if (!(await w.arrives('boat-yards/stop'))) return;
-    await w.put([-66, Y, -160], w.EAST, 1500); if (!await goes(w, 'from the boat builders over the third bridge', [[-62, -160], [-55, -160, 67.8], [-46, -160, 67.8], [-37.4, -160, 67.8], [-31, -160], [-31.6, -156.4]])) return;
+    await w.put([-66, Y, -160], w.EAST, 1500); if (!await goes(w, 'from the boat builders over the third bridge', [[-62, -160], [-55, -160, 67.8], [-46, -160, 67.8], [-37.4, -160, 67.8], [-28.6, -160], [-29, -157.4], [-33, -156]])) return;
     await goes(w, 'south along the bank to its end', [[-35.4, -154], [-35.4, -146], [-35, -134], [-34.6, -124], [-33.6, -118.4]]);
     await goes(w, 'and north past the houses and the coppers to the foot of the tower', [[-34.6, -124], [-35, -134], [-35.4, -146], [-35.4, -156], [-35.6, -164], [-34.4, -173], [-34.4, -182], [-34.4, -191], [-34.4, -198]]);
   }],
@@ -29,6 +29,7 @@ export default [
     await w.put([-36.4, Y, -128], w.WEST, 1500); await w.e.walk(-39.6, -128, .4, 12, { flat: true }); if (await use(w, 'the ash is to be had')) { await w.put([-35.6, Y, -173.2], w.NORTH, 1500); await w.e.walk(-33.7, -175.9, .4, 12, { flat: true }); await use(w, 'and she takes it'); }
     // (the thieves are at the tower's foot, and nobody hands him anything while they are after him)
     await w.put([-34.4, Y, -182], w.NORTH, 1500); await w.until((q) => q.men, 90, GANG); if (!(await w.gang(GANG, [-34, Y, -193.8], w.SOUTH, { pays: false }))) return; await w.wait(2500);
-    await w.put([-34.4, Y, -181], w.NORTH, 1200); if (!await use(w, 'the washing is to be had')) return; await w.put([-33.6, Y, -198.4], w.EAST, 1200); if (await climbs(w)) await use(w, 'and the girl on the tower takes it');
+    await w.put([-34.4, Y, -181.9], w.NORTH, 1200); if (!await use(w, 'the washing is to be had')) return; await w.put([-33.6, Y, -198.4], w.EAST, 1200); if (!await climbs(w)) return; const { coins } = await w.is();
+    /* (the look-out is up here too: he goes right up to her, and it counts when he is paid) */ await w.e.walk(X - .5, Z - .4, .25, 8, { flat: true }); await use(w, 'something is to be done by the girl on the tower'); const v = await w.until((q) => q.coins > coins, 6); w.check('she takes the washing and pays', v.coins > coins, w.text(v));
   }],
 ];

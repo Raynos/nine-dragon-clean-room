@@ -26,9 +26,9 @@ const LAMPS: Quarter['lamps'] = [...[-119.6, -136.4, -148, -170.6, -191.4, -204]
 const LINES: Quarter['lines'] = [[bank(-119.6) + .45, -119.6, -28, -121.4, 3.05], [bank(-136.4) + .45, -136.4, -33, -138.4, 3.05], [bank(-148) + .45, -148, -32.8, -146.4, 3.05], [bank(-170.6) + .45, -170.6, -34, -169.6, 3.05], [bank(-191.4) + .45, -191.4, -30, -188.6, 3.3]];
 const GOODS: Quarter['goods'] = [
   // against the ring's wall
-  ['stall', -29.2, -118.6, -90, 71], ['stall', -29.8, -122.4, -80, 76], ['basket', -30, -124.8, 0, 6], ['crates', -30.6, -125.8, -75, 5], ['stall', -28, -159.4, -90, 83], ['pot', -33.6, -133.4, 0, 14], ['gas', -33.8, -144.8, 0, 3], ['crates', -33.4, -149.2, -90, 8],
+  ['stall', -29.2, -118.6, -90, 71], ['stall', -29.8, -122.4, -80, 76], ['basket', -30, -124.8, 0, 6], ['crates', -30.6, -125.8, -75, 5], ['stall', -27.2, -162.9, -90, 83] /* (beside the bridge's steps: it stood at their foot, and nobody came past) */, ['pot', -33.6, -133.4, 0, 14], ['gas', -33.8, -144.8, 0, 3], ['crates', -33.4, -149.2, -90, 8],
   // in the yard, and by the houses
-  ['basket', -32.6, -179.2, 0, 11], ['basket', -32.2, -180, 0, 16], ['pot', -34.6, -163.4, 0, 18], ['pot', -30.6, -189.6, 0, 23], ['crates', -26.6, -193.6, -90, 4], ['carton', -26.4, -194.6, 30, 2], ['gas', -29.6, -173, 0, 7],
+  ['basket', -32.6, -179.2, 0, 11], ['basket', -32.2, -180, 0, 16], ['pot', -34.6, -163.4, 0, 18], ['pot', -26.2, -197.4, 0, 23] /* (in the corner: the sheet thieves stood behind it) */, ['crates', -26.6, -193.6, -90, 4], ['carton', -26.4, -194.6, 30, 2], ['gas', -29.6, -173, 0, 7],
 ];
 export const BENCHES: Quarter['benches'] = [[bank(-123) + .75, -123, -90], [bank(-141) + .75, -141, -90], [bank(-165) + .75, -165, -90], [bank(-195) + .75, -195, -90]];
 /** the tea counter against the ring's wall, half way to the third bridge */ export const TEA = [-32.7, -140.4, -90] as const;
