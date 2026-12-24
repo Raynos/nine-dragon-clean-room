@@ -1,6 +1,6 @@
 /** Up to this level a place that keeps its own meets him as written. It is 7 since seven missions could be played, and stays so while they open anew one by one in the city; it may
  *  never be below the last one that is open (INSIDE in pages/one/missions.ts; tests/zone/reach.test.ts) */
-export const STORY = 19;
+export const STORY = 20;
 /** a place above what the story reaches is felt as a danger, and can still be won: so many levels above him at the most */
 export const OVER = 3;
 /** The level its people have for him in a place that keeps its own (`fixed`). As written, once the main story leads that high; until then nobody there is more than `OVER` above him */

@@ -106,7 +106,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (shut until the missions before it are open)
-  untried: true, quest: ID, giver: 'zhen', roles: {}, before: act,
+  quest: ID, giver: 'zhen', roles: {}, before: act,
   places: { 'tower-last-street': BEGIN, 'zhen-tower-roof': TOP.to(ROOF_MARKS.middle.at.x, 40, 0), 'switch-house-lamp': TOP.to(TOP_MARKS.lamp!.at.x, 40, 0), 'tower-roof': TOP.to(0, 40, 0), 'city-lever': TOP.to(lever.x, 40, lever.z) },
   acts: { street: act, tower: act, lamp: act, paper: act, duel: act, zhen: act, lever: act, 'lever-shared': act, home: act },
   begin(t) {

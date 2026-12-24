@@ -18,7 +18,7 @@ export default {
     if (o.inside) return; const { game, mmo, visit: { quests } } = o; let t = 0, on: Onward | null = null, was = false;
     /* (a mission is on in his save as soon as the one before is done, also while nobody can play it here yet) */ const begun = (id: string): boolean => !quests.elsewhere(id) && (!!quests.on(id) || quests.done(id));
     const shows = (): void => {
-      const x = ALL.find((g) => quests.done(g.after) && !(g.before && begun(g.before)) && !(g.job && quests.done(g.job))) ?? null, now = x?.job && quests.on(x.job) ? null : x, there = !!now && whose(game.hero.pos, null)?.id === now.to; if (now === on && there === was) return; on = now; was = there;
+      const x = ALL.find((g) => quests.done(g.after) && !(g.before && begun(g.before)) && !(g.job && (quests.done(g.job) || /* (nobody can take it any more) */ quests.late(g.job)))) ?? null, now = x?.job && quests.on(x.job) ? null : x, there = !!now && whose(game.hero.pos, null)?.id === now.to; if (now === on && there === was) return; on = now; was = there;
       const at = now && CARDS.find((c) => c.id === now.to)?.spots?.[now.spot]?.at; if (!now || !at) { mmo.log('onward', []); o.marks([]); return; }
       const id = `onward ${now.to}`; mmo.log('onward', [{ id, name: now.name, kind: 'main', state: 'running', area: o.ground.name, lines: [{ text: there ? now.there : now.says }], ...(there && !now.job ? {} : { at }), level: now.level }]); o.marks(there && !now.job ? [] : [{ id, kind: 'goal', at, name: now.name, rim: true }]);
     };
