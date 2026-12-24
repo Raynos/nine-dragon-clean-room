@@ -1,8 +1,8 @@
 // Every room of the kit (src/zone/rooms/kinds.ts), one after the other: up to its open door, in by the key, to the thing one does there and to what lies hidden, and out again by its door.
 // One part for each district that has such rooms; a new line in a district's indoors.ts is walked without a word here. One district: node tools/walk-there.mjs rooms-kit main temple-street
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 export const save = 'after-mission-6', as = { level: 6, coins: 100 };
-const ROOT = new URL('../../src/districts/', import.meta.url), read = (id) => { try { return readFileSync(new URL(`${id}/indoors.ts`, ROOT), 'utf8'); } catch { return ''; } };
+/* (on GitHub only `tools` lies beside this walk, and the game of the commit in a folder `game`: .github/workflows/walk-there.yml) */ const ROOT = ['../../src/districts/', '../../../game/src/districts/'].map((p) => new URL(p, import.meta.url)).find((u) => existsSync(u)), read = (id) => { try { return readFileSync(new URL(`${id}/indoors.ts`, ROOT), 'utf8'); } catch { return ''; } };
 const stopOf = (id) => { const card = readFileSync(new URL(`${id}/card.ts`, ROOT), 'utf8'), own = /stops: \{[^}]*\bstop:/.test(card); return own ? id : /partOf: '([a-z-]+)'/.exec(card)?.[1] ?? id; };
 const DISTRICTS = readdirSync(ROOT).filter((id) => /\broomsOf\(/.test(read(id)));
 const KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'], text = (v) => JSON.stringify(v);
