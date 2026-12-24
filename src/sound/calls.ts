@@ -29,6 +29,10 @@ const calls = {
   thud: { level: 1.5, tones: [[47, 1, .9], [94, .5, .5]], noise: [160, .5, .25] },
   siren: { level: 0.8, tones: [[338, 1, 4.6], [507, .35, 4.2]], to: .82, swell: 1.4 },
   drop: { level: 2, tones: [[980, 1, .09], [1490, .5, .05]], to: 1.5, times: [1, 3], gap: .7 },
+  // (birds in cages: a trill that falls, two notes that rise, and a soft flutter of wings)
+  trill: { level: 1.3, tones: [[3650, 1, .075], [7300, .12, .04]], to: .8, swell: .012, times: [7, 15], gap: .088 },
+  chirp: { level: 1.5, tones: [[2550, 1, .1], [5100, .14, .06]], to: 1.42, swell: .014, times: [2, 4], gap: .21 },
+  wings: { level: 2, noise: [1150, 1, .055], swell: .012, times: [6, 12], gap: .07 },
 } as const satisfies Record<string, Call>;
 export type CallId = keyof typeof calls;
 export const CALLS: Readonly<Record<CallId, Call>> = calls;
