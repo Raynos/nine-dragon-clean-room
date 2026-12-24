@@ -28,11 +28,11 @@ const GOODS: Quarter['goods'] = [
   // against the ring's wall
   ['stall', -29.2, -118.6, -90, 71], ['stall', -29.8, -122.4, -80, 76], ['basket', -30, -124.8, 0, 6], ['crates', -30.6, -125.8, -75, 5], ['stall', -27.2, -162.9, -90, 83] /* (beside the bridge's steps: it stood at their foot, and nobody came past) */, ['pot', -33.6, -133.4, 0, 14], ['gas', -33.8, -144.8, 0, 3], ['crates', -33.4, -149.2, -90, 8],
   // in the yard, and by the houses
-  ['basket', -32.6, -179.2, 0, 11], ['basket', -32.2, -180, 0, 16], ['pot', -34.6, -163.4, 0, 18], ['pot', -26.2, -197.4, 0, 23] /* (in the corner: the sheet thieves stood behind it) */, ['crates', -26.6, -193.6, -90, 4], ['carton', -26.4, -194.6, 30, 2], ['gas', -29.6, -173, 0, 7],
+  ['basket', -32.6, -179.2, 0, 11], ['basket', -32.2, -180, 0, 16], ['pot', -34.6, -163.4, 0, 18], ['pot', -26.2, -197.4, 0, 23] /* (in the corner: the sheet thieves stood behind it) */, ['crates', -26.6, -193.6, -90, 4], ['carton', -26.4, -194.6, 30, 2], ['gas', -29.95, -175.6, 0, 7] /* (behind the coppers: past them in the south one comes to the sailmakers) */,
 ];
 export const BENCHES: Quarter['benches'] = [[bank(-123) + .75, -123, -90], [bank(-141) + .75, -141, -90], [bank(-165) + .75, -165, -90], [bank(-195) + .75, -195, -90]];
 /** the tea counter against the ring's wall, half way to the third bridge */ export const TEA = [-32.7, -140.4, -90] as const;
-const THINGS: Quarter['things'] = [['tea-counter', TEA[0], TEA[1], TEA[2]], ['hamper', -30.4, -180, 0], ['hamper', -30, -172.6, 30], ['loading-basket', -36.4, -188.8, 20], ['loading-basket', -35.6, -188.9, 70], ['hamper', -32.8, -189.4, 10], ['rice-jar', -29.8, -161.8, 0], ['back-basket', -37.2, -131, -90], ['jute-sack', -37.6, -124.9, 0], ['loading-basket', -27.2, -200.2, 0]];
+const THINGS: Quarter['things'] = [['tea-counter', TEA[0], TEA[1], TEA[2]], ['hamper', -30.4, -180, 0], ['hamper', -29.9, -174.4, 90], ['loading-basket', -36.4, -188.8, 20], ['loading-basket', -35.6, -188.9, 70], ['hamper', -32.8, -189.4, 10], ['rice-jar', -29.8, -161.8, 0], ['back-basket', -37.2, -131, -90], ['jute-sack', -37.6, -124.9, 0], ['loading-basket', -27.2, -200.2, 0]];
 
 /** both edges bend: cut wherever one of them does */
 const GROUND: readonly Piece[] = (() => { const cuts = [...new Set([...BANK, ...BACK].map(([, z]) => z))].sort((a, b) => a - b), back = lineOf(BACK); return cuts.slice(1).map((z, i): Piece => [bank, back, cuts[i]!, z]); })();

@@ -5,7 +5,7 @@ const go = async (w, what, way) => {
   for (const [i, [x, z, near = .5]] of way.entries()) { await heals(w); await w.e.walk(x, z, near, 14, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || Math.abs(v.y - Y) > .5) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); }
   return w.check(what, true, w.text(await w.is()));
 };
-const THROUGH = [[-32.4, -176.6], [-25, -176], [-20.4, -176.2], [-17.4, -178.4], [-5, -177.4], [1, -176.6], [6.4, -175.4], [12, -176.6]], END = [[18, -175], [24.4, -175], [25.4, -168.4], [25.4, -164.8]];
+const THROUGH = [[-33, -172.5], [-28.4, -172.4], [-24.6, -174.4], [-20.4, -176.2], [-17.4, -178.4], [-5, -177.4], [1, -176.6], [6.4, -175.4], [12, -176.6]], END = [[18, -175], [24.4, -175], [25.4, -168.4], [25.4, -164.8]];
 /** (what has to be held is offered as a prompt) */
 const asks = async (w, words) => { let is = null; for (let i = 0; i < 40; i++) { is = await w.p.evaluate(() => { const p = window.one.playing?.prompt; return p?.hold ? p.text : null; }); if (words.test(is ?? '')) break; await w.wait(100); } return is; };
 export default [
