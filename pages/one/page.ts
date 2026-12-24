@@ -242,9 +242,10 @@ async function boot(): Promise<void> {
     /* (while he looks round, the files of the big city come: its door is one step away) */ if (!coarse && goes.place !== 'city') setTimeout(() => { if (!gone) void import('../../src/zone/city/ahead').then((m) => m.ahead()).catch(() => undefined); }, 5000);
   };
   /** one tick of it. Beaten, he gets up where he came in; who is down stays down */
-  const walks = (g: PlayedGame): void => {
-    if (!town) return; if (free?.where) town.enters(free.where(g.hero.pos), free.beside?.(g.hero.pos)); town.tick(M.tick); playing = town.playing; if (!g.lost && (!g.hero.dead || playing.comesBack)) { lies = 0; return; } if (!lies) { town.falls(); playing = town.playing; } const was = lies; lies += M.tick; if (was < 1.8 && lies >= 1.8) dark(true); if (lies < 2.5) return;
-    lies = 0; const mark = town.rises ?? free!.rise?.({ ...g.hero.pos }) ?? free!.mark; g.clean(); g.fight.revive(mark.at); g.put(mark); dark(false);
+  let raises = false; const walks = (g: PlayedGame): void => {
+    if (!town || raises) return; if (free?.where) town.enters(free.where(g.hero.pos), free.beside?.(g.hero.pos)); town.tick(M.tick); playing = town.playing; if (!g.lost && (!g.hero.dead || playing.comesBack)) { lies = 0; return; } if (!lies) { town.falls(); playing = town.playing; } const was = lies; lies += M.tick; if (was < 1.8 && lies >= 1.8) dark(true); if (lies < 2.5) return;
+    lies = 0; const mark = town.rises ?? free!.rise?.({ ...g.hero.pos }) ?? free!.mark, ups = (): void => { raises = false; if (gone || game !== g) return; if (g.lost || g.hero.dead) { g.clean(); g.fight.revive(mark.at); g.put(mark); } dark(!!covers || behind); };
+    /* (still under the black, and nothing goes on meanwhile, as on a journey: far from where he fell its floor isn't there yet, and he would drop through it. Where it is, this is over at once) */ raises = true; void import('../../src/zone/city/now').then(({ comesTo }) => atMost(comesTo(mark.at), 20000)).catch((e: unknown) => { console.warn('the ground where he gets up does not come:', e); }).then(ups);
   };
 
   const hints = new WeakMap<PlayedGame, Hints>(), box = new HintBox(), more = new More(), shown = toldOn(shelf), use = Object.assign(document.createElement('div'), { className: 'hint-box' }); use.setAttribute('role', 'status'); use.hidden = true; document.body.append(use);
@@ -306,7 +307,7 @@ async function boot(): Promise<void> {
   };
   let opening = 0, filmed = false;
   const frame = (dt: number): void => {
-    if (away) return;
+    if (away || raises) return;
     pause.talking(words.talking);
     const g = game; if (!g) { for (let n = clock.advance(dt); n > 0; n--) tick(); return; }
     if (veiled) town?.early();
