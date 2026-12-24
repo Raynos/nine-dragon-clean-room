@@ -8,12 +8,12 @@ const spot = (x: number, y: number, z: number, turn: number): Mark => ({ at: cit
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: city(x0, y0, z0), max: city(x1, y1, z1) }), { gap } = WALK;
 export const card: Card = {
   id: 'golden-carp', partOf: 'hanging-village', number: 16, name: 'Hanging Village', stops: { stop: 'Golden Carp' },
-  box: box(gap.x, 14.6, -9.9, 20, gap.z0 - .1, TERRACE.z1 + .4),
+  box: box(gap.x, NET.x1 + .4, -9.9, 20, gap.z0 - .1, TERRACE.z1 + .4),
   // (only the house, the terrace and the gangway: the village's gallery beside it is the village's)
   floor: ([[gap.x, gap.z0], [WALK.x1, gap.z0], [WALK.x1, NORTH], [EAST, NORTH], [EAST, TERRACE.z1], [WALK.x0, TERRACE.z1], [WALK.x0, gap.z1], [gap.x, gap.z1]] as const).map(([x, z]) => { const p = city(x, 0, z); return [p.x, p.z] as const; }),
   joins: [{ at: city(gap.x + .4, WALK.foot, (gap.z0 + gap.z1) / 2), to: 'hanging-village' }],
   // out of the counting room's window into the net
-  leaps: [box(X - 1, EAST + 1, UP - 1, UP + 4, NET.z0 - 1, NET.z1 + 2)],
+  leaps: [box(X - 1, NET.x1 + 1, UP - 1, UP + 4, NET.z0 - 1, NET.z1 + 2)],
   spots: {
     stop: spot(-16, 0, 17.6, E), /** where he gets up after he was beaten */ rise: spot(-13, 0, 14.6, E), gate: spot(0, 0, 16.6, N), hall: spot(0, 0, 10.4, N), aisle: spot(-7.2, 0, -18, N),
     kwok: spot(1.8, 0, -24.4, S), 'kwok-in': spot(6.8, 0, -17.4, N), kitchen: spot(1.9, 0, -17.4, N), store: spot(3, DOWN, -19.4, N), cellar: spot(-7, DOWN, -18.4, N), lodging: spot(0, DOWN, -6.4, N), hoist: spot(1.6, DOWN, 3.6, S), east: spot(12.6, DOWN, 6.6, S),

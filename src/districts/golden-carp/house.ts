@@ -56,7 +56,9 @@ function galleries(s: S): void {
   s.floor(WEST, -X - .4, 0, NORTH, 12.4, P.planks, .3); s.floor(-X - .4, EAST, 0, NORTH, BACK - .4, P.planks, .3); s.floor(X + .4, EAST, 0, BACK - .4, -19.6, P.planks, .3); bars(s, [[WEST, 0, 12.4], [WEST, 0, NORTH], [EAST, 0, NORTH], [EAST, 0, -19.6], [X + .4, 0, -19.6]]); s.floor(-X - .4, X + .4, 0, BACK - .4, BACK, P.stone);
   // under the counting room's window hangs a net, for whoever leaves that way
   s.box(NET.x0, NET.x1, NET.y - .1, NET.y, NET.z0, NET.z1, P.wood, { unseen: true, clear: true, tone: 'floor' });
-  for (let i = 0; i <= 8; i++) s.shape.tube([[NET.x0, NET.y, NET.z0 + i * (NET.z1 - NET.z0) / 8], [(NET.x0 + NET.x1) / 2, NET.y - .18, NET.z0 + i * (NET.z1 - NET.z0) / 8], [NET.x1, NET.y, NET.z0 + i * (NET.z1 - NET.z0) / 8]], .025, P.wood, 5); for (let i = 0; i <= 5; i++) { const x = NET.x0 + i * (NET.x1 - NET.x0) / 5; s.shape.tube([[x, NET.y, NET.z0], [x, NET.y - .18, (NET.z0 + NET.z1) / 2], [x, NET.y, NET.z1]], .025, P.wood, 5); }
+  const mx = (NET.x0 + NET.x1) / 2, mz = (NET.z0 + NET.z1) / 2; for (let i = 0; i <= 14; i++) { const z = NET.z0 + i * (NET.z1 - NET.z0) / 14; s.shape.tube([[NET.x0, NET.y, z], [mx, NET.y - .16, z], [NET.x1, NET.y, z]], .025, P.wood, 5); } for (let i = 0; i <= 17; i++) { const x = NET.x0 + i * (NET.x1 - NET.x0) / 17; s.shape.tube([[x, NET.y, NET.z0], [x, NET.y - .16, mz], [x, NET.y, NET.z1]], .025, P.wood, 5); }
+  // (its frame, and the booms it hangs on: up from under the gallery, and back to the house by a rope each)
+  for (const z of [NET.z0, NET.z1]) { s.shape.tube([[NET.x0, NET.y, z], [NET.x1, NET.y, z]], .07, DARK, 6); s.shape.tube([[X + .4, -3.6, z], [NET.x1 - .2, NET.y - .05, z]], .13, DARK, 6); s.shape.tube([[X + .4, 5.6, z], [NET.x1, NET.y, z]], .03, P.wood, 5); } s.shape.tube([[NET.x1, NET.y, NET.z0], [NET.x1, NET.y, NET.z1]], .07, DARK, 6);
   lamps(s, [[WEST + 1.2, 2.7, -26], [WEST + 1.2, 2.7, -8], [WEST + 1.2, 2.7, 6], [-4, 2.7, NORTH + 1.2], [6.6, 2.7, NORTH + 1.2]], LIGHT, 15, 8);
 }
 /** the dining hall under its red pillars, and the long aisle behind it where they wash and plate */

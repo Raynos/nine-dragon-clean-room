@@ -27,7 +27,7 @@ export const zone: Ground = {
     camp('lodging', 'Hired blades', 0, DOWN, -9, box(-X + .2, X - .2, DOWN, -15.6, -2.4), [
       [man('knives', -3.4, DOWN, -8.4), man('dashsword', 3.4, DOWN, -8), man('knives', 3, DOWN, -12.6), man('spear', 0, DOWN, -13.4, BLADE)],
     ]),
-    camp('deck', 'Golden Carp Boys', 0, ROOF, 2, box(-X - .6, X + .6, ROOF, BACK - .6, FRONT + .6), [
+    /* (its mark 8 m from the gaming floor's under it: two gangs nearer to each other than 7 take turns, and the deck stood empty) */ camp('deck', 'Golden Carp Boys', 0, ROOF, -4.8, box(-X - .6, X + .6, ROOF, BACK - .6, FRONT + .6), [
       [man('cleaver', -4, ROOF, -.6), man('tollgun', 4.6, ROOF, 4.6), man('runner', 3.6, ROOF, -1), /* (the end of the house until mission 15 brings Kwok: before the pavilion, with the red chest behind him) */ man('docker', 0, ROOF, -4.6, WINCH)],
     ], { hard: true }),
   ],
@@ -35,7 +35,7 @@ export const zone: Ground = {
   jobs: [
     { id: 'golden-carp.gaming', name: 'The house always wins', text: 'Beat the men on the gaming floor', of: 4, counts: (f) => f.den === 'golden-carp.gaming', at: city(0, UP + .05, 1.6) },
     { id: 'golden-carp.lodging', name: 'Beds for hire', text: 'Beat the blades under the hall', of: 4, counts: (f) => f.den === 'golden-carp.lodging', at: city(0, DOWN + .05, -9) },
-    { id: 'golden-carp.deck', name: 'Four cables', text: 'Beat the boys on the cable deck', of: 4, counts: (f) => f.den === 'golden-carp.deck', at: city(0, ROOF + .05, 2) },
+    { id: 'golden-carp.deck', name: 'Four cables', text: 'Beat the boys on the cable deck', of: 4, counts: (f) => f.den === 'golden-carp.deck', at: city(0, ROOF + .05, -4.8) },
     workOf('golden-carp.supper', 'The staff eat last', 'Bring the stoker his bowl', { kind: 'bring', take: { at: by('pass'), word: 'Take the bowl' }, give: { at: by('stoker'), word: 'Give him the bowl' }, to: 'He is at the coal hoist, under the hall' }),
   ],
 };
