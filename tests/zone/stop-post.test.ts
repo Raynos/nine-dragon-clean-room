@@ -13,7 +13,7 @@ settle(() => true);
 const { city } = JSON.parse(readFileSync('pages/city/now.json', 'utf8')) as { city: string };
 const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${city}.ways`))).buffer), nav = new TileNav();
 for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
-const stops = CARDS.filter((c) => c.open).flatMap((c) => Object.keys(c.stops ?? {}).flatMap((n) => (c.spots[n] ? [{ id: `${c.id}/${n}`, mark: c.spots[n], beside: besideOf(SHEETS[c.partOf ?? c.id]?.post, n) }] : [])));
+const stops = CARDS.filter((c) => c.open).flatMap((c) => Object.keys(c.stops ?? {}).flatMap((n) => (c.spots[n] ? [{ id: `${c.id}/${n}`, mark: c.spots[n], beside: besideOf(SHEETS[c.partOf ?? c.id]?.post, n, c.id) }] : [])));
 
 /** Known, and being mended. This list only gets shorter: whoever mends one takes it out, and as long as it stands here although it is right, its test is red */
 const KNOWN: readonly string[] = [];
