@@ -23,7 +23,7 @@ import { pairs } from '../../m19/hall';
 import { lightsOut, relit } from '../../m19/lights-out';
 import { lastWheel, sixth } from '../../m19/last';
 import { before, blades, folkOf, marketIn, peopled, SEATS, tea } from '../../m19/market';
-import { Gift, plan, PLAN_MARKS } from '../../m19/plan';
+import { Gift, GIFT_STANDS, plan, PLAN_MARKS } from '../../m19/plan';
 import { ValveRoom } from '../../m19/room';
 import { Rooms19 } from '../../m19/rooms19';
 import { AtDoor, Doorway } from '../../m3/where';
@@ -64,7 +64,7 @@ function sets(t: Tools, it: Here, on: boolean): void {
 /** Kang's door with the crew's table, and Shing's gift before it, are there or not */
 function framed(t: Tools, it: Here, on: boolean): void {
   const { phys } = t.o.fight; if (on === !!it.stands) return; for (const o of [...it.framed, it.door.group]) o.visible = on; for (const who of STAYS) if (on) street.gone.add(who); else street.gone.delete(who);
-  if (on) it.stands = phys.addStatic([...STANDS, SHUT].map(({ x, y, z, hx, hy, hz }) => ({ ...FRAMED.to(x, y, z), hx, hy, hz, rot: turn('y', FRAMED.out) }))); else { phys.removeBody(it.stands!); it.stands = null; Cast.in(it.door.game).clear(); it.rooms.shows(-1); }
+  if (on) it.stands = phys.addStatic([...STANDS, SHUT, GIFT_STANDS].map(({ x, y, z, hx, hy, hz }) => ({ ...FRAMED.to(x, y, z), hx, hy, hz, rot: turn('y', FRAMED.out) }))); else { phys.removeBody(it.stands!); it.stands = null; Cast.in(it.door.game).clear(); it.rooms.shows(-1); }
   const lamp = (x: number, y: number, z: number, power: number): Lends => { const p = FRAMED.to(x, y, z); return { at: [p.x, p.y, p.z], colour: [1, 0.66, 0.38], power }; }; lends(on ? [lamp(FRAME.x, FRAME.high + 0.1, FRAME.z + 0.7, 34), lamp(TABLE.x + 0.7, TABLE.high + 0.75, TABLE.z + 0.1, 22)] : null);
 }
 /** her people and the market's, and hers in the hall: before he is there */

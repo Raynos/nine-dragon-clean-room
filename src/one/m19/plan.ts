@@ -11,6 +11,8 @@ import { FEI } from '../fei';
 import { RAIL_KING } from '../m2/folk';
 import { Cast } from '../m4/cast';
 import { WU_ROLE } from '../m5-folk';
+import type { Solid } from '../../core/place';
+import { block } from '../../kit/grey';
 import { chat } from '../m7/talk';
 import { FRAMED } from '../m7/where';
 import type { Goes } from '../plain';
@@ -21,10 +23,13 @@ import type { Rooms19 } from './rooms19';
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 export const PLAN = {
   /** all four stand along the rail and look out over it */ him: V(2.45, 0, 23.7), fei: V(2.55, 0, 25), wu: V(2.5, 0, 22.4), king: V(2.3, 0, 21.2),
-  /** where the gift leans, how high its band is, and how near one comes to take it */ gift: V(-1.9, 0, 20.4), band: 1.12, near: 1.9,
+  /** where the gift leans, against the wall of the house beside the frame; how high its band is, and how near one comes to take it */ gift: V(-2.95, 0, 21.1), band: 1.12, near: 1.9,
+  /** the way there from the rail: round the shut door, between its frame and the plants */ round: V(-1.4, 0, 23.1),
   /** a picture changes after so long (s) */ each: 1.9,
 } as const;
 export const PLAN_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(PLAN.him.x, 0.05, PLAN.him.z), facing: PI / 2 }, gift: { at: V(PLAN.gift.x + 1.5, 0.05, PLAN.gift.z), facing: -PI / 2 } };
+/** nobody walks through it */
+export const GIFT_STANDS: Solid = block(PLAN.gift.x - 0.7, PLAN.gift.x + 0.14, 0, 1.9, PLAN.gift.z - 1.3, PLAN.gift.z + 1.3);
 export const GIFTS = ['door', 'kang', 'nothing'] as const;
 
 /** the gold band he puts on everything */
@@ -67,7 +72,7 @@ export const plan = (gift: Gift, rooms: Rooms19): Beat => ({ game, fresh }) => {
   const over = (): void => { free = true; rooms.shows(-1); talk.stop(); /* (they go on ahead, to the train) */ wu.goes(2.4, 15.5, PI, 1.3); king.goes(2.2, 14.6, PI, 1.3); fei.looks = () => V(12, -9, 27); }, pull = (): void => { if (off >= 0) return; off = 0; gift.shows(game.chose('m13/gift'), false); game.sound('cloth', at); };
   const near = (): boolean => Math.hypot(hero.pos.x - at.x, hero.pos.z - at.z) < PLAN.near;
   const playing: Goes & { readonly todo: { text: string; at: Vec } | null } = {
-    get hands() { return free && off < 0 ? 'walk' as const : 'none' as const; }, get to() { return free && off < 0 ? at : null; }, get todo() { return free && off < 0 ? { text: "Go to Shing's gift", at } : null; },
+    get hands() { return free && off < 0 ? 'walk' as const : 'none' as const; }, get to() { return free && off < 0 ? (hero.pos.x > -1 ? PLAN.round : at) : null; }, get todo() { return free && off < 0 ? { text: "Go to Shing's gift", at } : null; },
     use: () => (free && off < 0 && near() ? { at, word: 'Pull the band off', press: pull } : null), skip() { if (!free) talk.skip?.(); else { pull(); off = 9; } },
     tick(dt) { since += dt; if (game.line !== line) { line = game.line; since = 0; } if (!free) { rooms.shows(pictureAt(line, since)); if (talk.tick(dt) === 'done') over(); return 'on'; } if (off >= 0) off += dt; return off > 1.3 ? 'done' : 'on'; },
     draw(dt, k) { if (!free) talk.draw?.(dt, k); rooms.draw(dt); },
