@@ -127,6 +127,8 @@ export const SIGNS: SignSpec[] = [
   { id: 'west-market', text: '西市', en: 'West Market', gloss: 'West Market (over the train, and on its platform)', style: 'paint', fg: '#f3ecd2', bg: '#12332a', font: 'kai' },
   { id: 'trains', text: '電車', en: 'Trains', gloss: 'trains (over each place where one gets on)', style: 'paint', fg: '#f3ecd2', bg: '#12332a', font: 'kai' },
   { id: 'night-market', text: '夜市', en: 'Night Market', gloss: 'night market (at the head of the stair down to it)', style: 'paint', fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
+  { id: 'riverside', text: '河岸', en: 'Riverside', gloss: 'the river\'s bank (at the head of the dyers\' lift down to it)', style: 'paint', fg: '#f3ecd2', bg: '#1f4a6b', font: 'kai' },
+  { id: 'foundry', text: '鑄造廠', en: 'The Foundry', gloss: 'the foundry (at the head of the dyers\' lift, and on the gate at its foot)', style: 'paint', fg: '#ffdb7e', bg: '#4a1c0c', font: 'kai' },
   { id: 'red-door', text: '紅門大廈', en: 'Red Door', gloss: 'the Red Door block (at the head of the stair to it; never 紅門 alone, which sounds like a secret society)', style: 'paint', fg: '#f3cf62', bg: '#4a100b', font: 'kai' },
   { id: 'goldfish-steps', text: '金魚階', en: 'Goldfish Steps', gloss: 'Goldfish Steps (at the foot of them)', style: 'paint', fg: '#fff4d8', bg: '#c2470c', font: 'kai' },
   { id: 'kites', text: '紙鳶', en: 'Kites', gloss: 'paper kites (on the kite-seller’s wall)', style: 'paint', fg: '#f3ecd2', bg: '#1f4a6b', font: 'kai' },

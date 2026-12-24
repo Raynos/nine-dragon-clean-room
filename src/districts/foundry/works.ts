@@ -1,8 +1,10 @@
 // A foundry street's workshop: one storey open to the street, and somebody's rooms over it. Soot, tin and iron; what light there is comes out of the hearth.
 // Drawn about the middle of its front: +x along it, +z out into the street, y 0 the paving.
+import { shopBoard } from '../../look/doors/fronts';
 import { awning, pipes, shutFront, wallWith, window } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
+import { STANDS as LIFT } from '../gorge-lift/where';
 import { DEEP, PASSAGE, type Shop } from './where';
 
 export const SOOT: Paint = { scan: 'concrete-dark', tint: [.62, .56, .52], grime: 1, wet: .15 }, WALL: Paint = { scan: 'concrete-stained', tint: [.66, .58, .52], grime: 1, wet: .15 }, TIN: Paint = { scan: 'roof-tin', tint: [.62, .5, .42], grime: 1, wet: .2 }, IRON: Paint = { scan: 'metal-flaking', tint: [.42, .39, .38], grime: .8, wet: .15 }, RUST: Paint = { scan: 'metal-flaking', tint: [.85, .5, .34], grime: .9, wet: .1 }, WOOD: Paint = { scan: 'wood-dark', tint: [.62, .5, .42], grime: .9 }, SAND: Paint = { scan: 'plain', tint: [.075, .06, .05], wet: 0 }, BRICK: Paint = { scan: 'paving-blocks', tint: [.72, .42, .32], grime: 1, wet: .05 };
@@ -56,6 +58,8 @@ function through(s: Shape, half: number, top: number, r: () => number): void {
     s.box([Math.min(a, a + k * .06), 0, z - out], [Math.max(a, a + k * .06), 2.9, z], TIN, { skip: 'y' }); for (const y of [.5, 1.7, 2.7]) s.box([Math.min(a, a - k * .06), y, z - out], [Math.max(a, a - k * .06), y + .08, z], IRON, { skip: 'zZ' });
     for (let i = 0; i < 7; i++) { const q = -1 - i * .16 - (k > 0 ? 2.2 : .6), h = 1.6 + r() * 1.2; s.tube([[a - k * .34, .02, q], [a - k * .05, h, q - .04]], .02 + r() * .016, i % 3 ? IRON : RUST, 6, true); }
   }
+  // over it, to the street: this is also the way up to the Night Market, by the dyers' lift
+  if (LIFT) s.at([0, high + .22, .04], 0, () => shopBoard(s, 'night-market', { wide: 3, tall: .8, seed: 41 }));
   s.quad([-w, high, z], [w, high, z], [w, high, 0], [-w, high, 0], SOOT); for (const q of [-1.3, -3.1, -4.9]) s.box([-w, high - .2, q - .08], [w, high, q + .08], IRON, { skip: 'xXY' });
   s.at([0, 0, z], 180, () => { wallWith(s, [-half, 0, half, top], [[-w, 0, w, high]], WALL, .3, SOOT); s.box([-w - .1, high, 0], [w + .1, high + .16, .1], IRON, { bevel: .02, skip: 'z' }); });
   s.tube([[0, high - .2, -3.1], [0, high - .55, -3.1]], .01, SAND, 4); s.tube([[0, high - .56, -3.1], [0, high - .7, -3.1]], .13, IRON, 10, true); s.tube([[0, high - .7, -3.1], [0, high - .8, -3.1]], .05, WHITE, 8, true); s.lamp({ at: [0, high - 1, -3.1], colour: [1, .5, .22], power: 34, reach: 9, kind: 'room' });
