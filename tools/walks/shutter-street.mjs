@@ -29,5 +29,5 @@ export default [
     await w.arrives('dragon-gate/stop'); await w.put([1, Y, 229], w.SOUTH, 2500); for (const [x, z] of [[-.8, 238], [-.8, 245], [1, 248.2]]) await w.e.walk(x, z, .5, 12, { flat: true }); const v = await w.is(); w.check('by the benches to the railing, and something is to be seen there', !!v.use, w.text(v));
     if (v.use) { await w.key('KeyE'); await w.wait(7000); w.check('and he stands there again after it', (await w.is()).st === 'move', w.text(await w.is())); }
   }],
-  one({ id: 'climb', stop: 'dragon-gate/stop', what: 'the roof over the shut stalls', from: [.2, Y, 185], iron: [-5.65, 185], floor: 260, view: [-6.3, 196.4], chest: [-7.1, 181.8], down: [[-6.2, 190], [-2.6, 190], Y] }),
+  one({ id: 'climb', of: 'shutter-street', stop: 'dragon-gate/stop', what: 'the roof over the shut stalls', from: [.2, Y, 185], iron: [-5.65, 185], floor: 260, view: [-6.3, 196.4], chest: [-7.1, 181.8], down: [[-6.2, 190], [-2.6, 190], Y] }),
 ];

@@ -5,10 +5,10 @@ export const save = 'after-mission-6', as = { level: 9, coins: 600 }, opens = ['
 const well = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 /** how many of a gang are awake */ const awake = (w, den) => w.p.evaluate((id) => window.one.game.fight.dens.of(id).filter((m) => m.alive && !m.yielded && m.awake).length, den);
 /** up through the homes, [x, z, height, a jump]: src/kit/rooms/homes.ts, in the city */
-const CLIMB = [[-85.06, -92.12, 150], [-86.86, -92.12, 150], [-86.97, -91.58, 150], [-87, -90.78, 150.7, 1], [-87, -90.78, 150.7], [-88.1, -90.81, 152.65, 1], [-87.35, -92.34, 152.65], [-85.55, -92.29, 152.65], [-85.37, -91.53, 152.65], [-84.18, -91.49, 152.65], [-84.15, -92.49, 152.65],
+export const CLIMB = [[-85.06, -92.12, 150], [-86.86, -92.12, 150], [-86.97, -91.58, 150], [-87, -90.78, 150.7, 1], [-87, -90.78, 150.7], [-88.1, -90.81, 152.65, 1], [-87.35, -92.34, 152.65], [-85.55, -92.29, 152.65], [-85.37, -91.53, 152.65], [-84.18, -91.49, 152.65], [-84.15, -92.49, 152.65],
   [-85.44, -92.53, 155.25, 1], [-85.47, -91.53, 155.25], [-83.78, -91.48, 155.25], [-83.9, -90.64, 156.35, 1], [-84.1, -90.64, 156.35], [-85.2, -90.67, 158.44, 1]];
 /** A hand on W, A, S and D, which goes by the picture: in the homes the lens looks in from the gorge, and he does not turn it. False: he did not get there */
-const steers = async (w, way, secs) => {
+export const steers = async (w, way, secs) => {
   const down = new Set(), hold = async (keys) => { for (const k of [...down]) if (!keys.has(k)) { down.delete(k); await w.p.keyboard.up(k); } for (const k of keys) if (!down.has(k)) { down.add(k); await w.p.keyboard.down(k); } };
   const end = Date.now() + secs * 1000; let at = 0, turns = 0, from = Date.now(); const took = [];
   while (at < way.length && Date.now() < end) {
