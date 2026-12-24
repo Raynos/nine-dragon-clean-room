@@ -54,7 +54,7 @@ export const hands: Plays = {
   begins(n) { if (n.id === 'stair') { const blow = fights(n, 'm9 stair'); let fought = false; n.think = () => { if (n.g.fight.foes.some((f) => f.alive && f.awake && !f.gone && !f.yielded)) { fought = true; blow(); } else if (fought) toHer(n); else plain(n); }; } },
   acts(n) {
     if (n.id === 'leave' && !n.think) n.think = home(n); ready(n);
-    if (n.id === 'ride') { n.hand.now += DT; n.hand.move.x = n.hand.move.y = 0; n.think!(); return; } if (n.think && n.p.hands !== 'none') { if (!['stair', 'out', 'leave'].includes(n.id)) n.hand.now += DT; n.think(); return; }
+    if (n.id === 'ride') { n.hand.now += DT; n.hand.move.x = n.hand.move.y = 0; n.think?.(); return; } if (n.think && n.p.hands !== 'none') { if (!['stair', 'out', 'leave'].includes(n.id)) n.hand.now += DT; n.think(); return; }
     if (n.id === 'cup' && n.p.hands === 'walk') { const { hero } = n.g, at = ROOM_AT.from(hero.pos), u = n.p.use?.(); n.hand.now += DT; n.hand.move.x = n.hand.move.y = 0; if (u) { if (n.t - n.pressed > 0.6) { n.pressed = n.t; n.hand.tap('interact'); } return; } const to = ROOM_AT.to(0.55, 0, -3.2); if (Math.hypot(at.x - 0.55, at.z + 3.2) > 0.15) { n.look.yaw = Math.atan2(hero.pos.x - to.x, hero.pos.z - to.z); n.hand.move.y = 1; } return; }
     plain(n);
   },
