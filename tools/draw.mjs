@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { WEBGPU, serve } from './built-page.mjs';
+import { countsFirst } from './first-folk.mjs';
 import { ANYWAY, LOOKS, placeOf, windowOf } from './stills.mjs';
 
 const [where, file, out = 'out'] = process.argv.slice(2); if (!where || !file) { console.error('usage: node tools/draw.mjs <folder of the built game> <wish.json> <folder for the pictures>'); process.exit(2); }
@@ -20,7 +21,7 @@ const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-ke
   // (what Chrome itself says of its chip's process)
   logger: { isEnabled: (name) => !!wish.log && name === 'browser', log: (_, __, text) => { const one = String(text); if (/ERROR|FATAL|GPU|gpu|signal|memory|exit/.test(one) && !/<launching>|dbus/.test(one)) say('   Chrome:', one.slice(0, 400)); } } });
 browser.on('disconnected', () => say('the browser ended'));
-const page = await (await browser.newContext({ viewport: SMALL, screen: { width, height }, deviceScaleFactor: 1, isMobile: phone, hasTouch: phone })).newPage(); page.setDefaultTimeout(600_000); await page.addInitScript(ANYWAY);
+const page = await (await browser.newContext({ viewport: SMALL, screen: { width, height }, deviceScaleFactor: 1, isMobile: phone, hasTouch: phone })).newPage(); page.setDefaultTimeout(600_000); await page.addInitScript(ANYWAY); if (wish.first) await page.addInitScript(countsFirst);
 let bad = 0; const wrong = new Set(), hears = (t) => { const one = String(t).split('\n').slice(0, 3).join(' | ').replaceAll(`${ORIGIN}/`, '').slice(0, 400); if (!wrong.has(one)) { wrong.add(one); say('   the page:', one); } };
 page.on('pageerror', (e) => hears(e.stack ?? e)); page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') hears(m.text()); }); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) hears(`${r.status()} for ${r.url()}`); });
 /** so many pictures, one after the other, and how long each took */
@@ -32,7 +33,7 @@ try {
     const is = await page.evaluate(() => { const o = window.one; if (o?.game && !o.veiled && !document.body.classList.contains('loading')) return ''; o?.frame?.(1 / 60); return document.getElementById('wait')?.textContent || document.body.innerText.slice(0, 120) || 'nothing yet'; });
     if (!is) break; if (is !== was) say('  ', was = is); if (Date.now() - T0 > 600_000) throw new Error(`the page did not open in 600 s: ${is}`); await rest(200);
   }
-  say('the page stands'); if (phone) { if (!await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) throw new Error('this should be a phone, and the page does not take it for one'); say(`a phone: ${width}x${height}, fingers`); } say('the chip:', JSON.stringify(await page.evaluate(async () => { const a = window.one.screen?.renderer?.backend?.device?.adapterInfo; return a ? { vendor: a.vendor, architecture: a.architecture, description: a.description } : 'no WebGPU device'; }))); say('a small picture takes', await frames(3), 'ms');
+  say('the page stands'); if (wish.first) { const folk = await page.evaluate(() => window.firstFolk ?? null); say('people in the first picture:', JSON.stringify(folk)); if (folk) writeFileSync(join(out, 'first.json'), JSON.stringify(folk)); } if (phone) { if (!await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) throw new Error('this should be a phone, and the page does not take it for one'); say(`a phone: ${width}x${height}, fingers`); } say('the chip:', JSON.stringify(await page.evaluate(async () => { const a = window.one.screen?.renderer?.backend?.device?.adapterInfo; return a ? { vendor: a.vendor, architecture: a.architecture, description: a.description } : 'no WebGPU device'; }))); say('a small picture takes', await frames(3), 'ms');
   for (const [what, as] of wish.steps) { /* (a place by its metres may be written as in stills.mjs) */ const how = what === 'at' && typeof as === 'string' ? placeOf(as) : as;
     if (what === 'at') { say(`at ${typeof how === 'string' ? how : JSON.stringify(how)}:`, await page.evaluate(async (to) => { const g = window.one.game, m = typeof to === 'string' ? g.marks[to] : to, c = window.__city; if (!m) throw new Error(`there is no mark ${to}`); if (c) { await c.ground.round(m.at); await c.dress.round(m.at); } g.put(m);
       const t = performance.now(), waits = () => (c ? [...c.dress.all].filter(([, q]) => q === 'comes' || q.entering).map(([id]) => id) : []); let n = 0; do { window.one.frame(1 / 60); n++; await new Promise((r) => { setTimeout(r, 30); }); } while ((n < 30 || waits().length) && performance.now() - t < 120_000); return `${n} pictures, ${Math.round((performance.now() - t) / 1000)} s; dressed ${c ? [...c.dress.all.keys()].join(', ') : '-'}; still coming: ${waits().join(', ') || 'none'}`; }, how)); }

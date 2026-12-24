@@ -1,7 +1,7 @@
 import { deflateSync } from 'node:zlib';
 import { expect, it } from 'vitest';
 // @ts-expect-error a plain script without types
-import { lightOf } from '../../tools/light.mjs';
+import { lightOf, missesFolk } from '../../tools/light.mjs';
 
 /** a small png: `at` gives the light of each place, and each line is written in another of the five ways */
 function png(wide: number, high: number, at: (x: number, y: number) => number): Buffer {
@@ -14,3 +14,4 @@ it('reads how light the middle of a picture is, whichever way its lines were wri
   expect(lightOf(png(40, 30, (x, y) => (x * 5 + y) & 127))).toBeCloseTo((() => { let s = 0, k = 0; for (let y = 6; y < 24; y++) for (let x = 8; x < 28; x++) { s += (x * 5 + y) & 127; k++; } return s / k; })(), 3);
 });
 it('takes a black city with a light HUD round it for black', () => { expect(lightOf(png(40, 30, (x, y) => (x < 8 || x >= 28 || y < 6 || y >= 24 ? 220 : 0)))).toBeLessThan(1); });
+it('takes a square without its people for empty, and says nothing where nobody has counted', () => { expect(missesFolk({ drawn: 0, there: 9 })).toContain('only 0 people'); expect(missesFolk({ drawn: 9, there: 9 })).toBeNull(); expect(missesFolk(null)).toBeNull(); expect(missesFolk({ error: 'x' })).toBeNull(); });

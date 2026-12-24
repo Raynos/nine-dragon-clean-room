@@ -1,7 +1,8 @@
 # After each publish: one real picture of the square as a new player sees it, worked out without a graphics chip. Is the city black? On 24 December 2026 it was, behind a HUD that looked
 # well: one sheet of signs was too high for the graphics chip. That fault stops a publish now (pages.yml, `shaders`); this finds black that comes without an error.
 # The publish doesn't wait for it, for one such picture takes minutes. It is about the newest publish only: a newer one ends it, and there is never more than one.
-# Red: the picture was black. It lies with the run, and the run's name has the commit. No picture at all is only a warning: the software chip goes out at times.
+# It also counts the street's people in the moment the cover goes: that morning the square stood empty then, and they came seconds later (tools/first-folk.mjs).
+# Red: the picture was black, or the square empty. It lies with the run, and the run's name has the commit. No picture at all is only a warning: the software chip goes out at times.
 name: Light
 run-name: Light of ${{ github.event.workflow_run.head_sha || inputs.run }}
 
@@ -67,7 +68,7 @@ jobs:
         run: |
           mkdir site && tar -xf artifact.tar -C site ./index.html ./next
           npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
-          echo '{"page":"/one/?city=city&hud=0","view":"640x460","steps":[["go",1],["shot","1"]]}' > wish.json
+          echo '{"page":"/one/?city=city&hud=0","first":true,"view":"640x460","steps":[["go",1],["shot","1"]]}' > wish.json
           node tool/tools/draw.mjs site wish.json out
         env:
           MADE_MOST: 700
