@@ -26,7 +26,7 @@ export const tells = async (w, name) => {
   const worst = Math.max(0, ...Object.values(b.on)); w.check(`${name} was looked at, and nothing of the screen lies on his head`, b.n > 20 && of(worst) <= 10, JSON.stringify(b)); await w.shot?.(name);
 };
 /** a head who is spoken to */
-const head = (name, id, stop, level, place) => [id, 640, async (w) => { if (!(await w.arrives(stop))) return; await whole(w, level); await hangs(w, name); await bout(name, id, stop, { ...THUMB, ...(place ? { place } : {}) })(w); await tells(w, name); }];
+const head = (name, id, stop, level, place) => [id, 640, async (w) => { /* (the last one's word is heard out: nobody travels in the middle of it) */ for (let i = 0; i < 30 && await w.p.evaluate(() => !!window.one?.words?.talking); i++) { await w.key('KeyE', 60); await w.wait(700); } if (!(await w.arrives(stop))) return; await whole(w, level); await hangs(w, name); await bout(name, id, stop, { ...THUMB, ...(place ? { place } : {}) })(w); await tells(w, name); }];
 /** one who comes as soon as he is there: `den`, where he steps in and which way he looks */
 const guard = (name, den, at, dir, level) => [den.split('.')[0], 640, async (w) => {
   const e = eyes(w.p, (...x) => w.say('  ', ...x), THUMB); let won = false; /* (set down before the ground is there he falls: once to fetch it, and again) */ await w.put(at, dir, 2500); await w.wait(6000); await w.put(at, dir, 3000); await hangs(w, name);
