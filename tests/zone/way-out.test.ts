@@ -18,7 +18,7 @@ const OUT: Readonly<Record<string, string>> = {
   'src/one/stories/city/one-hand.ts': 'the talk before the duel ends by itself, and its words have their own buttons',
   'src/one/stories/red-door/a-place-in-the-queue.ts': 'the wrist is a prompt one can tap, and Get up is a button of its own',
   'src/zone/head-talk.ts': 'a talk like every other: it goes on by itself, and has its Skip button',
-  'src/one/stories/station-road/the-odds.ts': 'dark for two seconds, and ends by itself',
+  'src/one/stories/station-road/the-odds.ts': 'dark for two seconds, and the two talks at the tin: all end by themselves',
   'src/one/stories/west-market/the-long-hour.ts': 'the shot of the light going round ends by itself',
   'src/zone/open/clothes.ts': 'ends by itself',
   'src/zone/open/coil.ts': 'let go, and after 5 s he puts it down; the button says so',

@@ -26,7 +26,7 @@ async function open(s: Shelf, done: readonly string[], coins = 7, comes = BEFORE
   stands(comes); go(); return { visit, quests, notes, heard, cues, run, go, press, stands, black, fight: r.fight, coins: () => earner.person.coins, step: () => quests.step('the-odds')?.id ?? null, reads: () => notes.flatMap((n) => (n.type === 'say' ? [n.text] : [])) };
 }
 
-describe('The Odds, as far as it goes before mission 18', () => {
+describe('The Odds, one coin, one Friday, and two hundred months', () => {
   it('is not there before mission 4', async () => { const t = await open(shelf(), []); expect(t.run.wanted).toBe(false); expect(t.run.cast.has('miss-chau')).toBe(false); expect(t.press()).toBeUndefined(); });
   it('takes one coin of his, once, and then rests until the Friday after mission 6 with nothing in the log', async () => {
     const s = shelf(), t = await open(s, ['m4']); expect(t.run.mark).toMatchObject({ quest: 'new' }); expect(t.press()).toBe('Talk'); t.go(); expect(t.heard).toEqual(['the-odds/cupboard']); expect(t.step()).toBe('coin'); expect(t.run.log?.lines[0]?.text).toBe("Put a coin on yourself, or don't");
@@ -55,4 +55,11 @@ const two = await open(s, ['m4'], 0, FAR); two.go(6); expect(two.step()).toBe('c
     // (after mission 7 the other half is in his own pocket, and fits; before it there is nothing to put to the slip)
     const on = "it comes", behind = "For the company's roof."; back.go(9); expect(back.reads()).not.toContain(on); back.visit.keep(); const last = await open(s, ['m7']); last.go(1); expect(last.press()).toBe('Read'); last.go(3); expect(last.reads()).toContain(on); expect(last.reads()).not.toContain(behind); last.go(3); expect(last.reads()).toContain(behind);
   });
+  it.each([['roof', 'count'], ['lid', 'lid']] as const)('after mission 18: %s, and it is over; a week later as he said', async (pay, talk) => {
+    const s = shelf(), all = Array.from({ length: 18 }, (_, i) => `m${i + 1}`), t = await open(s, all, 7, FAR); Object.assign(t.quests.save, { on: { 'the-odds': 'settle' }, past: { 'the-odds': ['cup', 'coin', 'friday', 'night'] } }); t.go(); expect(t.run.log?.lines[0]?.text).toBe("Go back to Miss Chau's counter"); t.visit.keep();
+    const u = await open(s, [], 7, FAR); u.stands(BEFORE); u.go(1); expect(u.step()).toBe('pay'); if (!u.heard.includes('the-odds/settled')) { expect(u.press()).toBe('Talk'); u.go(); } expect(u.heard).toContain('the-odds/settled'); u.quests.choose('the-odds', 'pay', pay); u.go(12); expect(u.heard).toContain(`the-odds/${talk}`); expect(u.quests.done('the-odds')).toBe(true);
+    expect(u.run.cast.has('miss-chau')).toBe(true); expect(u.run.cast.made('stool 1')).toBe(false); u.visit.keep();
+    const w = await open(s, [], 7, FAR); w.stands(BEFORE); w.go(2); expect(w.run.cast.made('stool 8')).toBe(pay === 'lid'); expect(w.run.cast.made('goes past')).toBe(pay === 'roof'); expect(w.cues.includes('passing-by')).toBe(pay === 'roof');
+  });
+  it('too late, after mission 19: no cupboard, and she says why', async () => { const t = await open(shelf(), Array.from({ length: 19 }, (_, i) => `m${i + 1}`)); t.go(1); expect(t.cues).toContain('no-slate'); expect(t.run.cast.has('miss-chau')).toBe(true); expect(t.press()).toBeUndefined(); });
 });
