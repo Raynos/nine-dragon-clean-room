@@ -1,13 +1,6 @@
 // One evening through the four quarters behind Riverside, by fingers on an upright phone: from the boats to the lantern makers, on to the shadow players, under the arch into the carousel yard, once round on the carousel,
 // and out by the other arch, back to the boats. No dead end, and never the same way twice. (By keys: floating-market, lantern-yard, shadow-yard, carousel-yard.)
-export const touch = true, save = 'after-mission-2', as = { level: 7, coins: 40 }, size = { width: 390, height: 844 }, opens = ['shadow-yard', 'carousel-yard'];
-/** the two quarters are shut still: the ways through their fences, and what the city had painted on their earth */
-export const sets = [
-  ['src/districts/lantern-yard/where.ts', '[[9, -55.1], [9, -46.6]], [[11.2, -72.4], [9.1, -63]]', '[[9, -55.1], [9, -53]], [[9, -49], [9, -46.6]], [[11.2, -72.4], [10.6, -69.7]], [[9.8, -66.1], [9.1, -63]]'],
-  ['src/districts/shadow-yard/where.ts', '[[20.5, -63.2], [24.4, -63.8]]', '[[20.5, -63.2], [21, -63.3]], [[23.9, -63.7], [24.4, -63.8]]'],
-  ['src/districts/shadow-yard/card.ts', '  joins: [', '  unpainted: [box(3.4, 39.2, Y - .13, Y + 3.9, -96, -62.8)],\n  joins: ['],
-  ['src/districts/carousel-yard/card.ts', '  joins: [', '  unpainted: [box(9, 55.2, Y - .13, Y + 3.9, -62.8, -40.2)],\n  joins: ['],
-];
+export const touch = true, save = 'after-mission-2', as = { level: 7, coins: 40 }, size = { width: 390, height: 844 };
 const STICK = [86, 640], Y = 64.03, C = { x: 30.4, z: -52.6 };
 /** the box with these words, if nothing lies over it: its middle */
 const word = (w, says) => w.p.evaluate((says) => { for (const e of document.querySelectorAll('.hint-box')) { const r = e.getBoundingClientRect(); if (!r.width || !e.textContent.includes(says)) continue; const x = r.x + r.width / 2, y = r.y + r.height / 2, top = document.elementFromPoint(x, y); if (top && (top === e || e.contains(top))) return [x, y]; } return null; }, says);

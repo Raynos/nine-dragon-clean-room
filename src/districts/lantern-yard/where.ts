@@ -49,4 +49,4 @@ export const SHEETS: readonly (readonly [ax: number, az: number, bx: number, bz:
 /** tables where the hoops are bent and the paper is pasted on: where, and the turn (degrees; whoever works there stands at its -z) */
 export const TABLES: readonly (readonly [x: number, z: number, turn: number, paper: Dye | null])[] = [[-12, -64.2, 10, 'yellow'], [-15.6, -62.2, -14, null], [-9.6, -61.4, 86, 'orange'], [4.6, -52.8, 20, 'violet']];
 /** the fences: across the ways out that lead nowhere yet */
-export const FENCES: readonly (readonly [P, P])[] = [[[-30.4, -61.1], [-25.9, -56.9]], [[-16.3, -50.4], [-16.3, -43.7]], [[9, -55.1], [9, -46.6]], [[11.2, -72.4], [9.1, -63]]];
+export const FENCES: readonly (readonly [P, P])[] = [[[-30.4, -61.1], [-25.9, -56.9]], [[-16.3, -50.4], [-16.3, -43.7]], [[9, -55.1], [9, -53]], [[9, -49], [9, -46.6]], [[11.2, -72.4], [10.6, -69.7]], [[9.8, -66.1], [9.1, -63]]];

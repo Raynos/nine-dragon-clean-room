@@ -1,13 +1,5 @@
 // The shadow players' yards by keys: from the floating market to the play, once round the house and past the second sheet both ways, out to the lantern makers and back; his own shadow on the sheet; the oil; the coin takers.
-export const save = 'after-mission-2', as = { level: 7, coins: 40 }, opens = ['shadow-yard', 'carousel-yard'];
-/** the two quarters are shut still: the ways through their fences, and what the city had painted on their earth */
-export const sets = [
-  ['src/districts/lantern-yard/where.ts', '[[9, -55.1], [9, -46.6]], [[11.2, -72.4], [9.1, -63]]', '[[9, -55.1], [9, -53]], [[9, -49], [9, -46.6]], [[11.2, -72.4], [10.6, -69.7]], [[9.8, -66.1], [9.1, -63]]'],
-  ['src/districts/shadow-yard/where.ts', '[[20.5, -63.2], [24.4, -63.8]]', '[[20.5, -63.2], [21, -63.3]], [[23.9, -63.7], [24.4, -63.8]]'],
-  ['src/districts/shadow-yard/card.ts', '  joins: [', '  unpainted: [box(3.4, 39.2, Y - .13, Y + 3.9, -96, -62.8)],\n  joins: ['],
-  ['src/districts/carousel-yard/card.ts', '  joins: [', '  unpainted: [box(9, 55.2, Y - .13, Y + 3.9, -62.8, -40.2)],\n  joins: ['],
-  ['src/districts/floating-market/make.ts', '[[3.4, -86.8], [3.4, -80.6]]', '[[3.4, -86.8], [3.4, -85.2]], [[3.4, -82], [3.4, -80.6]]'],
-];
+export const save = 'after-mission-2', as = { level: 7, coins: 40 };
 const Y = 64.03, heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
 const go = async (w, what, way) => {
   for (const [i, [x, z, near = .5]] of way.entries()) { await heals(w); await w.e.walk(x, z, near, 14, { flat: true }); const v = await w.is(); if (Math.hypot(v.x - x, v.z - z) > near + .6 || Math.abs(v.y - Y) > .5) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `meant ${x}, ${z}; is ${w.text(v)}`); }
