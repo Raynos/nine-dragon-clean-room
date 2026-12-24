@@ -144,7 +144,8 @@ const w = {
   /** the thumb button for that ('jump', 'attack' ...), pressed; false if it isn't shown */
   thumb: async (does, ms = 80) => { const at = await page.evaluate((a) => { const c = document.querySelector(`#touch .button.${a}`)?.getBoundingClientRect(); return c?.width ? [c.x + c.width / 2, c.y + c.height / 2] : null; }, does); if (at) await w.tap(...at, ms); return !!at; },
   /** puts him there, looking that way (radians: w.NORTH ...) */
-  put: async (at, facing = 0, ms = 800) => { await page.evaluate(([to, f]) => { window.one.game.put({ at: to, facing: f }); window.one.game.cam.yaw = f + Math.PI; }, [xyz(at), facing]); await wait(ms); },
+  /* (first the floors and what stands on them, as on a journey: far from where he was he once fell through a market whose floor hadn't come yet) */
+  put: async (at, facing = 0, ms = 800) => { await page.evaluate(async (to) => { const c = window.__city, h = window.one.game.hero.pos; if (c?.ground?.round && c.dress?.round && Math.hypot(to.x - h.x, to.y - h.y, to.z - h.z) > 12) await Promise.race([Promise.all([c.dress.round(to), c.ground.round(to)]).then(() => c.ground.round(to)).catch(() => {}), new Promise((r) => setTimeout(r, 15_000))]); }, xyz(at)); await page.evaluate(([to, f]) => { window.one.game.put({ at: to, facing: f }); window.one.game.cam.yaw = f + Math.PI; }, [xyz(at), facing]); await wait(ms); },
   /** opens the page and presses the save's row at the title, until he stands there. The next time it opens another page with the save as it is then, as '?m=9&at=cup': so
    *  each part of a mission can begin at its beat, and still has what the parts before have saved */
   open: async (query = walk.url ?? '?city=city', secs = 90) => {
