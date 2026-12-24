@@ -25,7 +25,7 @@ import type { Anchor } from '../../core/hook';
 import { brings } from '../people';
 import './rooms.css';
 import roomsPart from '../parts/rooms';
-import { comesIn, goesOut, holds, hull, into, placeIn, type Does, type Lives, type Piece, type RoomCard, type Side } from '../rooms/card';
+import { comesIn, faces, goesOut, holds, hull, into, placeIn, type Does, type Lives, type Piece, type RoomCard, type Side } from '../rooms/card';
 import { LAMP, POWER, front } from '../rooms/front';
 import { RoomLens } from '../rooms/lens';
 import { alone, before, behind, draws, shadeOf, sideOf, SIDES, solids, thing } from '../rooms/shell';
@@ -150,8 +150,9 @@ export default {
       if (d.gives && !took.took.includes(`${key} worn`)) { took.took.push(`${key} worn`); o.haul.finds({ id: visit.gear.next++, base: d.gives.base, grade: d.gives.grade, level: o.haul.level }, hero.pos); o.soon(); }
       if (d.sit) sits(w.card, d); if (d.to) out(w.card, d.to);
     };
+    /** the doors he may go in by: those he stands before, on their floor. (Through a thin wall it was offered from behind too) */ let open: readonly Door[] = [];
     const offers = (): void => {
-      const w = room; if (over || busy || rest > 0) return; if (!w) { o.offers(doors.map((d): Offer => { const { at: [x, y, z] } = d.card.door; return { id: `into ${d.of}/${d.card.id}`, at: { x, y, z }, reach: 1.5, word: 'Go in', press: () => { goes(d); } }; })); return; }
+      const w = room; if (over || busy || rest > 0) return; if (!w) { o.offers(open.map((d): Offer => { const { at: [x, y, z] } = d.card.door; return { id: `into ${d.of}/${d.card.id}`, at: { x, y, z }, reach: 1.5, word: 'Go in', press: () => { goes(d); } }; })); return; }
       const c = w.card, left = c.does.filter((d) => !d.coins || !!d.hands || !!d.says?.length || !took.took.includes(`${w.of}/${c.id}.${d.id}`));
       o.offers([{ id: 'out of the room', at: placeIn(c, 0, c.size[1] / 2 - 0.3), reach: 1.2, word: 'Go out', always: true, press: () => { out(c); } }, ...left.map((d): Offer => ({ id: `room ${d.id}`, at: placeIn(c, ...d.at), reach: 1.2, word: d.word, press: () => { does(w, d); } }))]);
     };
@@ -160,6 +161,7 @@ export default {
     const run: Running = {
       tick(dt) {
         /* (he fell, stood up elsewhere, or a journey has taken him) */ if (room && !busy && !holds(room.card, hero.pos, 0.6)) { leaves(); offers(); }
+        if (!room && !busy) { const now = doors.filter((d) => faces(d.card.door, hero.pos)); if (now.length !== open.length || now.some((d, i) => d !== open[i])) { open = now; offers(); } }
         if (rest > 0 && !busy && (rest -= dt) <= 0) offers(); room?.tick(dt); lens.update(dt, room && holds(room.card, hero.pos, 0.6) ? { card: room.card, him: hero.pos } : null); if ((wait -= dt) > 0) return; wait = 0.5; comes(); makes(); burns(); for (const d of doors) { const { x, y, z } = d.sign.position; d.sign.visible = !room && stands(d.of) && Math.hypot(hero.pos.x - x, hero.pos.y - y, hero.pos.z - z) < SEEN && !d.front; if (d.front) d.front.visible = !room && stands(d.of) && Math.hypot(hero.pos.x - x, hero.pos.y - y, hero.pos.z - z) < SEEN; }
       },
       draw(dt) { room?.draw(dt); }, get shot() { return room ? lens.shot(game.camera.aspect) : undefined; },

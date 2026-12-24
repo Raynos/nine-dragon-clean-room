@@ -42,7 +42,7 @@ export const pulls: Hands = {
 // ---- a seam: the cloth runs under the needle while he holds, and he keeps the chalk line there
 const SEAM = 1.5, PIECE = 0.06, PIECES = 30, chalk = (z: number): number => Math.sin(z * 5.2) * 0.035 + Math.sin(z * 11.3 + 1) * 0.011;
 export const stitches: Hands = {
-  from: [0, 0.3, 0.36], to: [0, 0.03, 0.01], fov: 38, half: 0.21, keys: 'Hold, and keep the line under the needle', glass: 'Hold, and slide to keep the line in place', holds: true,
+  from: [0, 0.3, 0.36], to: [0, 0.03, 0.01], fov: 38, half: 0.21, keys: 'Hold, and keep the line under the needle', glass: 'Hold, and keep the line in place', holds: true,
   parts: {
     machine: (s) => {
       const b = plain([0.02, 0.02, 0.024], { wet: 0.8 }); s.box([-0.2, 0, -0.1], [0.2, 0.012, 0.09], WOOD, { bevel: 0.004 }); s.box([-0.04, 0.012, -0.03], [0.04, 0.0135, 0.03], STEEL);
@@ -71,7 +71,7 @@ export const stitches: Hands = {
 
 // ---- a radio: three voices in the hiss, and a green eye that closes on each
 export const tunes: Hands = {
-  from: [0, 0.3, 0.6], to: [0, 0.14, 0], fov: 38, half: 0.28, keys: 'Turn until the green eye closes, and wait', glass: 'Slide until the green eye closes, and wait',
+  from: [0, 0.3, 0.6], to: [0, 0.14, 0], fov: 38, half: 0.28, keys: 'Turn until the green eye closes, and wait', glass: 'Slide till the green eye closes, wait',
   parts: {
     set: (s) => {
       s.box([-0.2, 0, -0.09], [0.2, 0.25, 0.07], RED_WOOD, { bevel: 0.012 }); s.box([-0.18, 0.145, 0.07], [0.18, 0.225, 0.074], plain([0.5, 0.36, 0.13], { glow: 0.25 })); for (let i = 0; i <= 16; i++) s.box([-0.16 + i * 0.02 - 0.0008, 0.155, 0.074], [-0.16 + i * 0.02 + 0.0008, i % 4 ? 0.166 : 0.176, 0.0748], BLACK);
@@ -151,7 +151,7 @@ export const sticks: Hands = {
 // ---- a pigeon that eats only from a slow hand: he keeps the seed under its beak
 const PECKS = 5;
 export const feeds: Hands = {
-  from: [0, 0.3, 0.72], to: [0, 0.11, 0], fov: 40, half: 0.36, keys: 'Keep the seed under its beak, and be slow', glass: 'Slide slowly: keep the seed under its beak',
+  from: [0, 0.3, 0.72], to: [0, 0.11, 0], fov: 40, half: 0.36, keys: 'Keep the seed under its beak, and be slow', glass: 'Slide slowly: the seed under its beak',
   parts: {
     shelf: (s) => { s.box([-0.34, -0.02, -0.16], [0.34, 0, 0.16], p('wood-planks', [1.4, 1.2, 1], { grime: 0.6 }), { bevel: 0.006 }); for (let k = 0; k < 40; k++) s.tube([[odd(k) * 0.62 - 0.31, 0.002, odd(k + 50) * 0.28 - 0.14], [odd(k) * 0.62 - 0.305, 0.0035, odd(k + 50) * 0.28 - 0.137]], 0.0028, dyed([0.5, 0.36, 0.12]), 5, true); },
     bird: (s) => {

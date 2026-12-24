@@ -44,6 +44,8 @@ export const LAMPS = 4;
 /** how thick its floor and walls are as something solid, and how wide its doorway is */
 export const THICK = 0.3, DOORWAY = 1;
 const sideways = (c: RoomCard): Vec => ({ x: Math.cos(c.door.out), y: 0, z: -Math.sin(c.door.out) });
+/** he stands before that door: on its side, within 4 m, and on its floor */
+export function faces({ at: [x, y, z], out }: RoomCard['door'], p: Vec): boolean { const dx = p.x - x, dz = p.z - z, on = dx * Math.sin(out) + dz * Math.cos(out); return on > 0 && on < 4 && Math.abs(dx * Math.cos(out) - dz * Math.sin(out)) < 4 && Math.abs(p.y - y) < 1; }
 /** the middle of its floor, in the city's metres */
 export function middle(c: RoomCard): Vec { const { at: [x, y, z], out } = c.door, r = sideways(c), d = (c.behind ?? 1) + c.size[1] / 2, a = c.aside ?? 0; return { x: x - Math.sin(out) * d + r.x * a, y: y + c.up, z: z - Math.cos(out) * d + r.z * a }; }
 /** a place in it, in the city's metres */

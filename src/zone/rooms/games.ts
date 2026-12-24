@@ -22,11 +22,11 @@ export const tray: Hands = {
     hands: (s) => { const skin = dyed([0.3, 0.17, 0.1]), blue = dyed([0.025, 0.045, 0.11]); for (const x of [-1, 1]) { s.tube([[x * 0.205, -0.014, 0], [x * 0.215, -0.016, 0.045], [x * 0.222, -0.026, 0.085]], 0.0135, skin, 12, true); s.tube([[x * 0.206, 0.014, 0.022], [x * 0.216, 0.002, 0.045]], 0.0075, skin, 9, true); /* (on past the lens, so that nobody ever sees where they end) */ s.tube([[x * 0.22, -0.024, 0.075], [x * 0.238, -0.03, 0.2], [x * 0.262, -0.036, 0.34]], 0.024, blue, 14, true); s.tube([[x * 0.255, -0.036, 0.3], [x * 0.3, -0.05, 0.6], [x * 0.36, -0.12, 1], [x * 0.42, -0.22, 1.5]], 0.032, blue, 14, true); /* (a hand on each end: four fingers under it, the thumb over the rim) */ s.tube([[x * 0.212, -0.004, -0.018], [x * 0.22, -0.006, 0.03], [x * 0.222, -0.016, 0.07]], 0.019, skin, 14, true); for (let k = 0; k < 4; k++) s.tube([[x * 0.224, 0.004, -0.034 + k * 0.0165], [x * 0.216, -0.013, -0.036 + k * 0.0165], [x * 0.19, -0.013, -0.036 + k * 0.0165]], 0.0082, skin, 10, true); s.tube([[x * 0.222, 0.008, 0.036], [x * 0.214, 0.036, 0.018], [x * 0.196, 0.046, 0.004], [x * 0.185, 0.04, -0.002]], 0.0085, skin, 10, true); s.tube([[x * 0.2195, -0.023, 0.072], [x * 0.222, -0.027, 0.086]], 0.0255, dyed([0.3, 0.02, 0.02]), 14, true); } },
   },
   begins(r) {
-    let a = 0.02 * (r() < 0.5 ? -1 : 1), v = 0, t = r() * 20, gone = 0, spilt = 0, wait = 0;
+    let a = 0.02 * (r() < 0.5 ? -1 : 1), v = 0, t = r() * 20, gone = 0, spilt = 0, wait = 0, still = 2.6;
     return {
       get done() { return gone >= PACES; }, get count() { return wait > 0 ? 'Spilt. She fills them again' : `Steps ${Math.floor(gone)} of ${PACES}`; }, word: null, get says() { return spilt ? '“The floor has had its cup. Now the guests.”' : '“Not a drop. You can start on the night shift.”'; },
       tick(dt, n) {
-        t += dt; if (gone >= PACES) return null; if (wait > 0) { wait -= dt; a = near(a, 0, dt, 6); v = 0; return null; }
+        /* (he takes the first step when his hand moves, or when he has read what to do) */ if (still > 0) { still = Math.abs(n.x) > 0.2 ? 0 : still - dt; return null; } t += dt; if (gone >= PACES) return null; if (wait > 0) { wait -= dt; a = near(a, 0, dt, 6); v = 0; return null; }
         /* (it stands on one hand and wants over; and every step gives it a push) */ v += (a * 5 + Math.sin(t * 1.9) * 0.22 + Math.sin(t * 3.7 + 1) * 0.16 - n.x * 1.9 - v * 1.4) * dt; a += v * dt; const was = Math.floor(gone); if (Math.abs(a) > TIPS) { spilt++; wait = 1.3; gone = Math.max(0, gone - 6); return 'splash'; }
         gone = Math.min(PACES, gone + dt * 1.7 * (Math.abs(a) < 0.17 ? 1 : 0.35)); return gone >= PACES ? 'coin' : Math.floor(gone) !== was && Math.floor(gone) % 4 === 0 ? 'step_wood' : null;
       },
@@ -75,7 +75,7 @@ export const lids: Hands = {
 // ---- she sews up a sleeve and the arm in it, by the lamp he holds: where it is dark she waits
 const STITCHES = 14, along = (k: number): [number, number] => { const u = k / (STITCHES - 1); return [-0.17 + u * 0.34, 0.022 - u * 0.036 + Math.sin(u * 7) * 0.009]; };
 export const lamp: Hands = {
-  from: [0, 0.44, 0.52], to: [0, 0.03, 0], fov: 38, half: 0.3, keys: 'Hold the light where her needle is', glass: 'Slide: hold the light where her needle is', back: true,
+  from: [0, 0.44, 0.52], to: [0, 0.03, 0], fov: 38, half: 0.3, keys: 'Hold the light where her needle is', glass: 'Slide: the light goes with her needle', back: true,
   parts: {
 // (a bare arm on a sheet, its sleeve pushed up, the hand open; and on it the cut that she still has to close)
     cloth: (s) => {
@@ -148,7 +148,7 @@ export const grinds: Hands = {
 // ---- six weights with the same stamp, and one of them is hollow: against the true one the beam says which
 const SET = 6;
 export const falses: Hands = {
-  from: [0, 0.34, 0.86], to: [0, 0.13, 0], fov: 38, half: 0.36, keys: 'One is hollow: watch the beam as you try them', glass: 'Slide from one to the next: one is hollow',
+  from: [0, 0.34, 0.86], to: [0, 0.13, 0], fov: 38, half: 0.36, keys: 'One is hollow: watch the beam as you try them', glass: 'Slide along them: one is hollow',
   parts: {
     stand: (s) => { s.box([-0.08, 0, -0.1], [0.08, 0.016, -0.02], WOOD, { bevel: 0.005 }); turned(s, [0, 0.016, -0.06], [[0.02, 0], [0.008, 0.012], [0.007, 0.24], [0.012, 0.25], [0, 0.262]], BRASS, 18); s.box([-0.0015, 0.262, -0.058], [0.0015, 0.29, -0.056], plain([0.5, 0.04, 0.03])); },
     beam: (s) => { s.tube([[-0.15, 0, 0], [0, 0.008, 0], [0.15, 0, 0]], 0.0045, BRASS, 10, true); s.box([-0.0012, 0, 0.002], [0.0012, 0.05, 0.005], STEEL); },
@@ -175,7 +175,7 @@ export const falses: Hands = {
 // ---- a crate swings on a hook: let go when it hangs over the others
 const CRATES = 5, WIDE = 0.12, TALL = 0.07;
 export const stacks: Hands = {
-  from: [0.08, 0.4, 1.16], to: [0, 0.27, 0], fov: 38, half: 0.33, keys: 'Let the crate go over the others', glass: 'Let the crate go over the others',
+  /* (high enough that the crate swings under the button on a phone held across) */ from: [0.08, 0.43, 1.16], to: [0, 0.325, 0], fov: 38, half: 0.33, keys: 'Let the crate go over the others', glass: 'Let the crate go over the others',
   parts: {
     ground: (s) => { s.box([-0.12, 0, -0.08], [0.12, 0.016, 0.08], TABLE, { bevel: 0.004 }); },
     hook: (s) => { s.tube([[0, 0.02, 0], [0, 0.22, 0]], 0.0016, STEEL, 5); s.tube([[0, 0.022, 0], [0.01, 0.01, 0], [0, 0, 0], [-0.01, 0.008, 0]], 0.0028, DARK, 7, true); },

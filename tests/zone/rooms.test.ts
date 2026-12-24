@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { IN, freeTo } from '../../src/zone/rooms/lens';
 import { Shape } from '../../src/look/parts/shape';
 import { alone, before, behind, draws, faults, shadeOf, SIDES, solids, stands, thing } from '../../src/zone/rooms/shell';
-import { comesIn, goesOut, holds, hull, into, placeIn, type RoomCard } from '../../src/zone/rooms/card';
+import { comesIn, faces, goesOut, holds, hull, into, placeIn, type RoomCard } from '../../src/zone/rooms/card';
 import { Indoors, SPARE } from '../../src/zone/city/indoors';
 import { TOWERS as ROW } from '../../src/districts/porters-row/plan';
 import { TOWERS as MARKET } from '../../src/districts/west-market/plan';
@@ -99,4 +99,10 @@ it('gives a room a sky of its own, and the city its own back as the hour has it 
   // (and a sun of its own: the city's is back in its colour, and from where the hour has it)
   const sun = { value: new Color(3, 2, 1) }, from: unknown[] = [], shines = (): void => i.draw({ x: 1, y: 2, z: 6 }, light as never, 7, [], { needsUpdate: false }, sun, { own: (way) => { from.push(way); } }); i.room = [{ at: [1, 2, 3], colour: [1, 1, 1], power: 5, shade: new Float32Array(1) }]; i.own = { sky: [0.5, 0.6, 0.7], ground: [0, 0, 0], sun: { colour: [0.5, 0.25, 0.125], way: [0, 1, -1] } };
   shines(); shines(); expect(sun.value.toArray()).toEqual([0.5, 0.25, 0.125]); sun.value.setRGB(6, 5, 4); shines(); expect(sun.value.toArray()).toEqual([0.5, 0.25, 0.125]); expect(from).toEqual([[0, 1, -1], [0, 1, -1], [0, 1, -1]]); i.room = i.own = null; shines(); expect(sun.value.toArray()).toEqual([6, 5, 4]); expect(from.at(-1)).toBeNull();
+});
+
+it('lets him in only from before the door, on its floor, and not through the wall behind it', () => {
+  const out = 0.7, door = { at: [10, 5, -3], out } as unknown as RoomCard['door'], at = (on: number, up = 0) => ({ x: 10 + Math.sin(out) * on, y: 5 + up, z: -3 + Math.cos(out) * on });
+  expect([at(0.6), at(1.4, 0.3)].every((p) => faces(door, p))).toBe(true); expect([at(-0.5), at(0.6, -2.5), at(0.6, 1.4), at(-1.4)].some((p) => faces(door, p))).toBe(false);
+  for (const { c } of all) expect(faces(c.door, goesOut(c).at), c.id).toBe(true);
 });

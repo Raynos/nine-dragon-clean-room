@@ -149,7 +149,7 @@ const flat = (s: Shape, z: number, ...line: readonly (readonly [number, number])
 const bird = (d: number) => (s: Shape): void => { const q = (x: number, y: number): readonly [number, number] => [x * d, y], l = (...a: (readonly [number, number])[]): void => { flat(s, 0, ...(d > 0 ? a : a.reverse())); }; l(q(-0.075, -0.004), q(-0.02, -0.03), q(0.035, -0.012), q(0.04, 0.012), q(-0.01, 0.016)); l(q(0.028, -0.008), q(0.044, -0.002), q(0.068, 0.062), q(0.058, 0.064), q(0.03, 0.014)); l(q(0.054, 0.058), q(0.07, 0.056), q(0.1, 0.06), q(0.074, 0.074), q(0.058, 0.072)); l(q(-0.012, -0.024), q(-0.006, -0.024), q(-0.016, -0.085), q(-0.02, -0.085)); l(q(0.004, -0.022), q(0.01, -0.02), q(0.012, -0.085), q(0.008, -0.085)); for (let i = 0; i < 4; i++) l(q(-0.06, -0.006 + i * 0.004), q(-0.05, 0.004 + i * 0.003), q(-0.11, 0.016 + i * 0.012), q(-0.115, 0.01 + i * 0.012)); };
 const wing = (d: number) => (s: Shape): void => { for (let i = 0; i < 6; i++) { const a = 1.0 + i * 0.2, b = a + 0.13, r = 0.092 - i * 0.005, l: [number, number][] = [[0.012 * d, 0], [Math.cos(a) * r * d, Math.sin(a) * r], [Math.cos(b) * r * 0.96 * d, Math.sin(b) * r * 0.96]]; flat(s, 0, ...(d > 0 ? l : l.reverse())); } };
 export const shadows: Hands = {
-  from: [0.02, 0.36, 1.05], to: [0, 0.3, 0], fov: 40, half: 0.64, keys: 'Keep your bird across from hers', glass: 'Slide a finger: keep across from her bird', back: true,
+  from: [0.02, 0.36, 1.05], to: [0, 0.3, 0], fov: 40, half: 0.64, keys: 'Keep your bird across from hers', glass: 'Slide: keep across from her bird', back: true,
   parts: {
     screen: (s) => { const N = 14, id: number[] = []; for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const u = i / N * 2 - 1, v = j / N * 2 - 1, k = 0.1 + 0.9 * Math.exp(-(u * u * 1.1 + (v + 0.15) ** 2 * 1.2)), weave = 1 - (i + j) % 2 * 0.03; id.push(s.point([u * SW, 0.3 + v * SH / 1.45, 0], [0, 0, 1], u, v, plain([1 * k * weave, 0.62 * k * weave, 0.26 * k * weave], { glow: 0.34 }))); } for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i; s.tri(id[a]!, id[a + 1]!, id[a + N + 2]!); s.tri(id[a]!, id[a + N + 2]!, id[a + N + 1]!); } const y0 = 0.3 - SH / 1.45, y1 = 0.3 + SH / 1.45; for (const y of [y0 - 0.03, y1]) s.box([-SW - 0.03, y, -0.02], [SW + 0.03, y + 0.03, 0.025], RED_WOOD, { bevel: 0.006 }); for (const x of [-SW - 0.03, SW]) s.box([x, y0, -0.02], [x + 0.03, y1, 0.025], RED_WOOD, { bevel: 0.006 }); for (let i = 0; i < 5; i++) { const x = -0.5 + i * 0.25; flat(s, 0.002, [x - 0.12, y0], [x + 0.13, y0], [x + 0.05, y0 + 0.03 + i % 2 * 0.025], [x - 0.04, y0 + 0.035]); } },
     hers: bird(1), 'her wing': wing(1), his: bird(-1), 'his wing': wing(-1),
@@ -167,7 +167,7 @@ export const shadows: Hands = {
 
 // ---- a wooden mould for cakes: she knocks it out, left and right, and he does it after her
 export const knocks: Hands = {
-  from: [0.02, 0.5, 0.62], to: [0, 0.05, 0], fov: 38, half: 0.32, keys: 'Watch her knock, then do the same: left, right', glass: 'Watch, then slide left and right as she did',
+  from: [0.02, 0.5, 0.62], to: [0, 0.05, 0], fov: 38, half: 0.32, keys: 'Watch her knock, then do the same: left, right', glass: 'Watch, then slide as she did',
   parts: {
     board: (s) => { s.box([-0.3, 0, -0.15], [0.3, 0.02, 0.15], p('wood-planks', [2.1, 1.8, 1.45], { grime: 0.2 }), { bevel: 0.006 }); turned(s, [0, 0.0202, 0.01], [[0.15, 0], [0.11, 0.0006], [0, 0.0008]], plain([0.6, 0.57, 0.5]), 28); },
     mould: (s) => { s.box([-0.045, 0, -0.05], [0.045, 0.035, 0.05], WOOD, { bevel: 0.01 }); s.tube([[0, 0.018, 0.05], [0, 0.018, 0.12], [0, 0.02, 0.19]], 0.013, WOOD, 16, true); turned(s, [0, 0.0352, 0], [[0.034, 0], [0.033, -0.003], [0, -0.004]], plain([0.4, 0.26, 0.09]), 28); },
@@ -198,7 +198,7 @@ function die(s: Shape): void {
   face(0, (u, v) => [u, e, v]); face(5, (u, v) => [u, -e, v]); face(1, (u, v) => [u, v, e]); face(4, (u, v) => [u, v, -e]); face(2, (u, v) => [e, u, v]); face(3, (u, v) => [-e, u, v]);
 }
 export const throws: Hands = {
-  from: [0, 0.4, 0.4], to: [0, 0.03, 0.01], fov: 38, half: 0.24, keys: 'Left small, right big. Hold to shake, let go', glass: 'Slide to small or big. Hold, and let go', holds: true,
+  from: [0, 0.4, 0.4], to: [0, 0.03, 0.01], fov: 38, half: 0.24, keys: 'Left small, right big. Hold to shake, let go', glass: 'Slide to small or big. Hold, let go', holds: true,
   parts: {
     mat: (s) => { s.box([-0.22, 0, -0.13], [0.22, 0.006, 0.13], dyed([0.05, 0.16, 0.09]), { bevel: 0.003 }); for (const [x, c] of [[-0.15, [0.08, 0.12, 0.3]], [0.15, [0.42, 0.05, 0.03]]] as const) { s.box([x - 0.055, 0.006, 0.02], [x + 0.055, 0.0075, 0.11], plain(c)); /* (one short stroke for small, three long ones for big) */ if (x < 0) s.box([x - 0.012, 0.0075, 0.06], [x + 0.012, 0.0082, 0.068], PAPER); else for (let i = 0; i < 3; i++) s.box([x - 0.035, 0.0075, 0.045 + i * 0.018], [x + 0.035, 0.0082, 0.053 + i * 0.018], PAPER); } },
     cup: (s) => { turned(s, [0, 0, 0], [[0.052, 0], [0.05, 0.01], [0.042, 0.085], [0.036, 0.09], [0, 0.091]], dyed([0.2, 0.07, 0.035], { wet: 0.5 }), 28); turned(s, [0, 0, 0], [[0.0525, 0.012], [0.0515, 0.018]], BRASS, 28); },
