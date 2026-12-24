@@ -14,9 +14,9 @@ export const fromBelow = (x: number): number => Math.max(.16, 1 - Math.max(0, Ma
 
 /** the plates, into the street's wet floor */
 /** under the hall's own lamps the same light went nearly white on both sides of a fight, so in there it is a third of that out in the gap */
-/** east of the hall the screen falls behind: none of its light is left 60 m on */
-const far = (x: number): number => Math.max(0, 1 - Math.max(0, x - TO) / 60);
-const inHall = (x: number): boolean => x > FRAMES[0]! && x < TO + .4, dim = (x: number): number => (inHall(x) ? .32 : x > TO ? .34 * far(x) : 1);
+/** east of the hall the screen falls behind: none of its light is left 60 m on. In the west the ropemakers' street has it for 24 m more */
+const far = (x: number): number => Math.max(0, 1 - (x < DRAWN ? (DRAWN - x) / 24 : Math.max(0, x - TO) / 60));
+const inHall = (x: number): boolean => x > FRAMES[0]! && x < TO + .4, dim = (x: number): number => (inHall(x) ? .32 : x > TO ? .34 * far(x) : far(x));
 /** the deck's paint beside a grating, for its three rows of points, from blue to the deck's own grey. What glows there glows in this colour, so in the hall it is
  *  as blue but darker: its lamps light the paint as well, and a pale blue went white under them */
 const paint = (x: number, row: number): [number, number, number] => { const k = [1, .5, 0][row]! * far(x), to = x > FRAMES[0]! ? [.05, .2, .32] : [.2, .64, .94]; return [.5, .52, .52].map((own, i) => own + (to[i]! - own) * k) as [number, number, number]; };
@@ -32,7 +32,7 @@ export function plates(wet: Shape, from = DRAWN, to = TO + .4): void {
       const k = .82 + r() * .32, worn = Math.abs(q0 + q1) < .5; flat(a + .012, b - .012, q0, q1, .014, { ...PLATE, tint: [.5 * k * (worn ? 1.25 : 1), .52 * k * (worn ? 1.2 : 1), .52 * k * (worn ? 1.12 : 1)], wet: worn ? .85 : .4 + r() * .3, grime: worn ? .35 : .75 });
     }
     // the hollow under the strips: dark, with the show's blue in it
-    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: a > TO ? [.02 + .01 * far(a), .025 + .115 * far(a), .03 + .17 * far(a)] : [.06, .27, .38], glow: (.22 + .34 * fromBelow((a + b) / 2)) * dim((a + b) / 2) });
+    for (const q of GRATES) flat(a, b, q - .36, q + .36, .01, { scan: 'plain', tint: a > TO ? [.02 + .01 * far(a), .025 + .115 * far(a), .03 + .17 * far(a)] : [.02 + .04 * far(a), .025 + .245 * far(a), .03 + .35 * far(a)], glow: (.22 + .34 * fromBelow((a + b) / 2)) * dim((a + b) / 2) });
   }
   // the light that comes up through them lies on the plates to each side, and fades within 1.1 m
   for (const q of GRATES) for (const k of [-1, 1]) for (let x = from; x < to - .4; x += 2.4) {
