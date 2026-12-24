@@ -1,0 +1,30 @@
+// The Dyers' Hall under the Night Market by keys: down its hanging stair, once round the hall between the vats and the lines, and up again; both gangs; the cloth to the blue vat; and up the scaffold to the catwalk.
+export const save = 'after-mission-6', as = { level: 6, coins: 200 };
+// (its one word is not on the card: it opens the gap in the great floor's railing too)
+export const reads = [['src/districts/dyers-hall/stands.ts', 'STANDS = false', 'STANDS = true']];
+const UPPER = 226, Y = 211;
+const here = (w) => w.p.evaluate(() => { const { x, y, z } = window.one.game.hero.pos; return { x, y, z }; }), say = (q) => [q.x, q.y, q.z].map((v) => v.toFixed(1)).join(', ');
+async function goes(w, what, way) {
+  for (const [x, y, z] of way) { await w.e.walk(x, z, .7, 20, { flat: true }); const q = await here(w); if (Math.hypot(q.x - x, q.z - z) > 1.6 || Math.abs(q.y - y) > 1.2) return w.check(what, false, `on the way to ${x}, ${y}, ${z}: ${say(q)}`); }
+  return w.check(what, true, say(await here(w)));
+}
+const STAIR = [[34.3, UPPER, 98.7], [34.3, Y, 126.6], [30, Y, 127.1]];
+export default [
+  ['round', 360, async (w) => {
+    if (!(await w.arrives('night-market/stop'))) return; await w.put([28, UPPER + .1, 98.7], w.EAST, 4000);
+    if (!(await goes(w, 'through the gap and down the hanging stair into the hall', STAIR))) return;
+    if (!(await goes(w, 'once round it: the vats, the lines, the shops, the tables', [[13, Y, 126.4], [-10.4, Y, 126], [-20.8, Y, 123], [-20.8, Y, 97.4], [4, Y, 97.6], [28, Y, 99], [28, Y, 127.1]]))) return;
+    if (!(await goes(w, 'into its south on both sides of the opening, and back', [[13, Y, 126.4], [11, Y, 131.6], [21, Y, 139.6], [11, Y, 131.6], [13, Y, 126.4], [-10.4, Y, 126], [-23.4, Y, 125.6], [-23.4, Y, 140], [-23.4, Y, 125.6], [-10.4, Y, 126], [13, Y, 126.4], [28, Y, 127.1]]))) return;
+    await goes(w, 'and up again on to the great floor', [[34.3, Y, 126.6], [34.3, UPPER, 98.7], [28, UPPER, 98.7]]);
+  }],
+  ['lines', 130, (w) => w.gang('dyers-hall.lines', [-22.6, Y + .1, 123.4], 0, { men: 3 })],
+  ['cut', 130, (w) => w.gang('dyers-hall.cut', [13, Y + .1, 131.6], Math.PI / 4, { men: 3 })],
+  ['climb', 90, async (w) => {
+    await w.put([11, Y + 1.2, 101.6], w.WEST, 2500);
+    for (const [x, z, up] of [[8.6, 101.6, 2.4], [5.6, 101.4, 4.8], [2.2, 101.4, 7.2], [-.6, 101.4, 9.35]]) {
+      await w.p.evaluate(([tx, tz]) => { const g = window.one.game, p = g.hero.pos; g.cam.yaw = Math.atan2(tx - p.x, tz - p.z) + Math.PI; }, [x, z]); await w.wait(120);
+      await w.p.keyboard.down('KeyW'); await w.wait(120); /* (one long press: a second one in the air opens the umbrella) */ await w.key('Space', 400); await w.wait(600); await w.p.keyboard.up('KeyW'); await w.wait(700);
+      const q = await here(w); if (!w.check(`on the deck ${up} m up`, Math.abs(q.y - Y - up) < .3, say(q))) return;
+    }
+  }],
+];
