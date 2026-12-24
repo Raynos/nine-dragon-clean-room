@@ -12,8 +12,8 @@ const MARKS: Readonly<Record<string, Mark>> = {
   lies: at(HALL.lies.at.x, HALL.lies.at.z, HALL.lies.facing), pillar: at(HALL.pillar.at.x, HALL.pillar.at.z, HALL.pillar.facing), sergeant: at(HALL.sergeant.x, HALL.sergeant.z, -Math.PI / 2),
   stair: at(12.6, 0, -Math.PI / 2), lamp: at(POST.x - 0.75, POST.z + 0.35, Math.PI / 2),
 };
-/** where he stands when it is over: the hall whole again, and people in it */
-export const AFTER: Mark = MARKS.pillar!;
+/** where he stands when it is over: the hall whole again, and people in it. In the aisle, with the stair before him where Yun waits (behind the pillar, where the fight ends, a third of the picture was wall) */
+export const AFTER: Mark = at(2, -.4, Math.PI / 2);
 /** `says`: as for the cars, line.ts */
 export const hallOf = (city: Game, says: (id: string) => void): Game => as(city, {
   id: 'market', marks: { ...city.marks, ...MARKS }, put: (m: string | Mark) => city.put(typeof m === 'string' ? MARKS[m] ?? m : m),
