@@ -11,9 +11,9 @@ const use = async (w, what, hold = 0) => { const v = await w.until((q) => q.use,
 const gang = async (w, id, x, y, z) => { await whole(w, 17); await w.gang(`golden-carp.${id}`, at(x, y, z), w.NORTH, { men: 4, pays: false, most: 110 }); };
 export default [
   ['way in', 200, async (w) => {
-    await w.open(); await w.put(at(-24.4, -9.47, -48.5), w.EAST, 4000);
-    if (!await goes(w, 'from the village\'s gallery up along the cliff to the gate', [[-20, -48.5, -9.47], [-20, -46.6, -9.27], [-20, -33, 0], [-20, -10], [-20, 14], [-4, 15.6], [0, 15.6]])) return;
-    await goes(w, 'and back to the village', [[-20, 15], [-20, -10], [-20, -33], [-20, -46.6, -9.27], [-20, -48.5, -9.47], [-24, -48.5, -9.47]]);
+    await w.open(); await w.put(at(-24.4, -9.47, -47.9), w.EAST, 4000);
+    if (!await goes(w, 'from the village\'s gallery up along the cliff to the gate', [[-20, -47.9, -9.47], [-20, -46.6, -9.27], [-20, -33, 0], [-20, -10], [-20, 14], [-4, 15.6], [0, 15.6]])) return;
+    await goes(w, 'and back to the village', [[-20, 15], [-20, -10], [-20, -33], [-20, -46.6, -9.27], [-20, -47.9, -9.47], [-24, -47.9, -9.47]]);
   }],
   ['below', 220, async (w) => {
     await w.put(at(0, 0, 16.6), w.NORTH, 2500);

@@ -5,13 +5,13 @@ import type { Card } from '../../zone/city/district';
 import { BACK, city, DOWN, EAST, FRONT, KITCHEN, NET, NORTH, ROOF, TERRACE, UP, WALK, X } from './where';
 
 const spot = (x: number, y: number, z: number, turn: number): Mark => ({ at: city(x, y + .05, z), facing: turn * Math.PI / 180 }), N = 180, S = 0, E = 90, W = -90;
-const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: city(x0, y0, z0), max: city(x1, y1, z1) }), foot = WALK.head - WALK.n * WALK.run;
+const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: city(x0, y0, z0), max: city(x1, y1, z1) }), { gap } = WALK;
 export const card: Card = {
   id: 'golden-carp', partOf: 'hanging-village', number: 16, name: 'The Golden Carp', stops: { stop: 'Golden Carp' },
-  box: box(-25.4, 14.6, -9.9, 20, foot - 3.2, TERRACE.z1 + .4),
+  box: box(gap.x, 14.6, -9.9, 20, gap.z0 - .1, TERRACE.z1 + .4),
   // (only the house, the terrace and the gangway: the village's gallery beside it is the village's)
-  floor: ([[-25, foot - 3], [WALK.x1, foot - 3], [WALK.x1, NORTH], [EAST, NORTH], [EAST, TERRACE.z1], [WALK.x0, TERRACE.z1], [WALK.x0, foot], [-25, foot]] as const).map(([x, z]) => { const p = city(x, 0, z); return [p.x, p.z] as const; }),
-  joins: [{ at: city(-24.6, WALK.foot, foot - 1.5), to: 'hanging-village' }],
+  floor: ([[gap.x, gap.z0], [WALK.x1, gap.z0], [WALK.x1, NORTH], [EAST, NORTH], [EAST, TERRACE.z1], [WALK.x0, TERRACE.z1], [WALK.x0, gap.z1], [gap.x, gap.z1]] as const).map(([x, z]) => { const p = city(x, 0, z); return [p.x, p.z] as const; }),
+  joins: [{ at: city(gap.x + .4, WALK.foot, (gap.z0 + gap.z1) / 2), to: 'hanging-village' }],
   // out of the counting room's window into the net
   leaps: [box(X - 1, EAST + 1, UP - 1, UP + 4, NET.z0 - 1, NET.z1 + 2)],
   spots: {

@@ -40,8 +40,8 @@ function carp(s: S, [x, y, z]: V3, long: number, turn: number, paint: Paint): vo
 
 /** the way in: up from the village's topmost gallery, along the cliff, and on to the terrace before the doors */
 function way(s: S): void {
-  const { x0, x1, head, n, run, foot } = WALK, rise = -foot / n, start = head - n * run; s.floor(-25, x1, foot, start - 3, start, P.planks, .3); s.stair(x0, x1, foot, start, 1, n, rise, run, P.planks, .1); s.floor(x0, x1, 0, head, TERRACE.z1, P.planks, .3); for (const x of [x0 + .15, x1 - .15]) s.shape.tube([[x, foot - .2, start], [x, -.25, head]], .12, DARK, 6);
-  for (const x of [x0, x1]) { rail(s.shape, [[x, foot, start], [x, 0, head]], { high: 1, paint: RED }); for (let i = 0; i < n; i++) s.box(x - .05, x + .05, foot + i * rise, foot + (i + 1) * rise + 1, start + i * run, start + (i + 1) * run, RED, { unseen: true, clear: true }); } bars(s, [[-25, foot, start - 3], [x1, foot, start - 3], [x1, foot, start]]);
+  const { x0, x1, head, n, run, foot, gap } = WALK, rise = -foot / n, start = head - n * run; s.floor(gap.x, x1, foot, gap.z0, start, P.planks, .3); s.stair(x0, x1, foot, start, 1, n, rise, run, P.planks, .1); s.floor(x0, x1, 0, head, TERRACE.z1, P.planks, .3); for (const x of [x0 + .15, x1 - .15]) s.shape.tube([[x, foot - .2, start], [x, -.25, head]], .12, DARK, 6);
+  for (const x of [x0, x1]) { rail(s.shape, [[x, foot, start], [x, 0, head]], { high: 1, paint: RED }); for (let i = 0; i < n; i++) s.box(x - .05, x + .05, foot + i * rise, foot + (i + 1) * rise + 1, start + i * run, start + (i + 1) * run, RED, { unseen: true, clear: true }); } bars(s, [[gap.x, foot, gap.z0], [x1, foot, gap.z0], [x1, foot, start]]); bars(s, [[gap.x, foot, start], [x0, foot, start]]);
   bars(s, [[x0, 0, head], [x0, 0, TERRACE.z1]]); bars(s, [[x1, 0, head], [x1, 0, 12.4]]);
   // it stands on arches at the cliff, and red gates stand over it with a lantern each
   for (let z = head + 3; z < TERRACE.z1; z += 6.5) { s.shape.box([x0 - 1, -9, z - .7], [x0 + .7, -.3, z + .7], STONE); s.shape.box([x0 - 6, -3.4, z - .6], [x0 + .5, -.3, z + .6], STONE, { bevel: .2 }); s.shape.tube([[x0 + .4, -5.6, z], [x1 - .2, -.3, z]], .16, DARK, 6); }
