@@ -25,6 +25,7 @@ import { takesOf } from '../../src/talk/clips';
 import { Log } from '../../src/talk/log';
 import { Words } from '../../src/talk/mission';
 import { Voices } from '../../src/talk/voice';
+import { Fps } from '../../src/ui/fps';
 import { onSettings, settings } from '../../src/ui/settings';
 import { touchControls } from '../../src/ui/touch';
 import { GoalLine } from '../../src/zone/goal-line';
@@ -73,6 +74,7 @@ const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((
 /** `work`, or after `ms` whatever `late` gives. The clock ends with the work: left running, it held on to the whole place he had left, for 40 s (23 December 2026) */
 const atMost = (work: Promise<unknown>, ms: number, late: () => unknown = () => undefined): Promise<unknown> => { let clock = 0; return Promise.race([work, new Promise((done) => { clock = window.setTimeout(() => done(late()), ms); })]).finally(() => clearTimeout(clock)); };
 const step = (name: string): void => { document.documentElement.dataset.step = name; };
+/** (made with the page, so that it lasts through every change of place) */ const fps = new Fps();
 /** a file that did not come: the page opens once more, if it has not done so already. True: it does */
 /** a picture that does not come says so with a bare event, and only its element knows which */
 const why = (e: unknown): string => (e instanceof Event ? `This file did not come: ${(e.target as Partial<HTMLImageElement> | null)?.src ?? 'a picture'}` : String(e));
@@ -323,7 +325,7 @@ async function boot(): Promise<void> {
   if (free) roam(free).catch((e: unknown) => { if (gone) return; /* (a place that does not open, mostly for the network: the page tries the same one again, and tells him in the end. His save stays as it is: he is still there) */ console.error(e); if (!openAgain(e)) again(); }); else { if (goes.fresh) run.forget(); run.begin(goes.at); }
   };
   await comesIn(first, chosen);
-  let last = 0; const loop = (at: number): void => { const dt = last ? Math.min(0.1, (at - last) / 1000) : 0; last = at; if (now && !pause.holds()) now.frame(dt); };
+  let last = 0; const loop = (at: number): void => { const dt = last ? Math.min(0.1, (at - last) / 1000) : 0; last = at; const on = !!now && !pause.holds(); if (on) now!.frame(dt); fps.shown(at, on && now!.there); };
   if (!q.has('still')) await screen.renderer.setAnimationLoop(loop);
 }
 picturesCome();

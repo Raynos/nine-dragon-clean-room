@@ -19,11 +19,13 @@ export interface Settings {
   left: boolean;
   /** the small map beside the pause (mini.ts) */
   mini: boolean;
+  /** pictures a second, at the top of the screen (fps.ts) */
+  fps: boolean;
   keys: Keys;
   /** 'auto': by the device. Read once, at the next start (main.ts) */
   picture: 'auto' | 'phone' | 'desktop';
 }
-export const DEFAULTS: Settings = { master: 1, speech: 1, sfx: 1, ambience: 1, music: 1, turn: 1, invert: false, shake: 1, captions: 'on', left: false, mini: true, keys: USUAL, picture: 'auto' };
+export const DEFAULTS: Settings = { master: 1, speech: 1, sfx: 1, ambience: 1, music: 1, turn: 1, invert: false, shake: 1, captions: 'on', left: false, mini: true, fps: true, keys: USUAL, picture: 'auto' };
 const usual = (): Settings => ({ ...DEFAULTS, keys: { ...USUAL } });
 
 type Slide = 'master' | 'speech' | 'sfx' | 'ambience' | 'music' | 'turn' | 'shake';
@@ -42,7 +44,7 @@ export function readSettings(raw: string | null): Settings {
   let kept: Record<string, unknown> = {};
   try { const x = JSON.parse(raw ?? '{}'); if (x && typeof x === 'object') kept = x; } catch { /* as if there were none */ }
   for (const [k, , lo, hi] of [...SOUND, ...CAMERA]) { const v = kept[k]; if (typeof v === 'number' && Number.isFinite(v)) out[k] = Math.min(hi, Math.max(lo, v)); }
-  for (const k of ['invert', 'left', 'mini'] as const) if (typeof kept[k] === 'boolean') out[k] = kept[k];
+  for (const k of ['invert', 'left', 'mini', 'fps'] as const) if (typeof kept[k] === 'boolean') out[k] = kept[k];
   if (kept.captions === 'off' || kept.captions === 'large') out.captions = kept.captions;
   if (kept.picture === 'phone' || kept.picture === 'desktop') out.picture = kept.picture;
   out.keys = readKeys(kept.keys);

@@ -5,7 +5,7 @@ import type { Page, Row } from '../data';
 
 type Level = 'master' | 'speech' | 'sfx' | 'ambience' | 'music' | 'turn' | 'shake';
 const slide = (k: Level, name: string, lo = 0, hi = 1): Row => ({ slide: name, lo, hi, step: 0.05, get: () => settings[k], set: (v: number) => change({ [k]: v }) });
-const flag = (k: 'invert' | 'mini' | 'left', name: string, off = 'Off', on = 'On'): Row => ({ pick: name, of: [['false', off], ['true', on]], get: () => String(settings[k]), set: (v: string) => change({ [k]: v === 'true' }) });
+const flag = (k: 'invert' | 'mini' | 'left' | 'fps', name: string, off = 'Off', on = 'On'): Row => ({ pick: name, of: [['false', off], ['true', on]], get: () => String(settings[k]), set: (v: string) => change({ [k]: v === 'true' }) });
 
 export const settingsPage = (): Page => ({
   id: 'settings', title: 'Settings', han: '設定',
@@ -18,7 +18,7 @@ export const settingsPage = (): Page => ({
     { head: 'Camera' },
     slide('turn', 'Speed', 0.4, 2), slide('shake', 'Shake'), flag('invert', 'Up looks down'),
     { head: 'Screen' },
-    flag('mini', 'Small map'), flag('left', 'Touch buttons', 'On the right', 'On the left'),
+    flag('mini', 'Small map'), flag('fps', 'FPS counter'), flag('left', 'Touch buttons', 'On the right', 'On the left'),
     { pick: 'Picture', note: 'From the next start', of: [['auto', 'By device'], ['phone', 'Lighter'], ['desktop', 'Fuller']], get: () => settings.picture, set: (v: string) => change({ picture: v as Settings['picture'] }) },
     { head: 'Keyboard' },
     { go: 'Change the keys', open: keysPage },
