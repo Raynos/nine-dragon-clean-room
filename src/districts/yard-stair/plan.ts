@@ -25,7 +25,7 @@ export const STAIR: readonly Rim[] = [
 /** Fences between the houses: nobody has a way there. From, to, the ground, and a place on his side */
 export const FENCE_HIGH = 2.4, FENCES: readonly (readonly [Flat, Flat, number, Flat])[] = [
   [[-145.3, 230.9], [-131.7, 231.2], GROUND, [-140, 234]], [[-131.7, 231.2], [-128.5, 231.3], 65, [-131, 234]], [[-141.7, 241.4], [-134.3, 241.4], GROUND, [-138, 236]], [[-134.3, 241.4], [-134.5, 238.9], GROUND, [-138, 238]],
-  [[-155.1, 236.5], [-150.4, 236.3], GROUND, [-153, 233]], [[-168.3, 236.5], [-164, 236.4], GROUND, [-166, 233]], [[-168.5, 219.4], [-164.5, 219.4], GROUND, [-166, 224]], [[-168.5, 224.9], [-168.5, 219.4], GROUND, [-166, 224]], [[-154.8, 219.4], [-153.5, 222.7], GROUND, [-158, 224]],
+  [[-155.1, 236.5], [-150.4, 236.3], GROUND, [-153, 233]], [[-168.3, 236.5], [-164, 236.4], GROUND, [-166, 233]], [[-168.5, 219.4], [-164.5, 219.4], GROUND, [-166, 224]], /* (the gate to the porters' stair, ../foundry-stair) */ [[-168.5, 224.9], [-168.5, 223.4], GROUND, [-166, 224]], [[-154.8, 219.4], [-153.5, 222.7], GROUND, [-158, 224]],
 ];
 /** iron columns of the stair, from the ground to under the yard */
 export const COLUMNS: readonly Flat[] = [W - .08, E + .08].flatMap((x) => [NORTH - 1.6, NORTH - .02, SOUTH + .02, SOUTH + 1.6].map((z): Flat => [x, z]));
