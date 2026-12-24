@@ -394,3 +394,7 @@ whole run comes after it is open. This replaces "one clean whole run first".
 - **Under the Last Roof stands in the tower with the highest roof** (23 December): Engine Row has no engine
   house. Nine floors with twelve rooms, three gangs and the Governor, a winch master, for no machine has a
   body yet. The way in is from the foot of the Last Stair, the way out a plank on the roof.
+
+- **Mission 15 (M15):** the palace hall is a room of the mission's own, high in the free air over the
+  Golden Carp; the lift is counted from the corner of the red door's ledge, the only one there with open
+  sky all along its wire.

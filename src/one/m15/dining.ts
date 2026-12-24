@@ -10,6 +10,7 @@ import { OWN } from '../../foes/kinds';
 import type { HeroState } from '../../hero/state';
 import { M } from '../../metrics';
 import { flat, once } from '../m2/talks';
+import type { Doorway } from '../m3/where';
 import { shot, type Standing } from '../standing';
 import { BLADES, lets, looked, PALACE, room, type Cast } from './palace';
 import { card, laid, OVER, Phone, stool } from './table';
@@ -61,6 +62,8 @@ class Behind {
   stop(): void { const { yun, fei, guards } = this.c; yun.looks = null; yun.pos.y = 0; for (const s of [yun, fei, ...guards]) { s.st.contact = undefined; s.st.down = undefined; s.st.mode = 'move'; } }
 }
 
+/** Whoever of them was past the bars as they came down, or is through with a leap: out again on the nearer side, or he can't be reached, and it never ends */
+const sets = (men: readonly Foe[], door: Doorway): void => { for (const f of men) { if (!f.alive || f.gone) continue; const p = door.from(f.pos), w = p.x - BARS.x, d = BARS.z - p.z; if (w < 0.1 || d < 0.1) continue; f.dropIn(door.to(w < d ? BARS.x - 0.7 : p.x, 0.02, w < d ? p.z : BARS.z + 0.7), 0); } };
 /** They are hired blades, and they want him dead. What is behind the bars he can only see */
 export const dining: Beat = ({ game, tries }) => {
   game.light.reset(); const c = room(game, { gone: PALACE.many, eight: false, table: true, taken: true }), { fight, hero } = game, { phone, card: white } = litter(game), { door, nav } = stands(game), over = laid(game.scene), found = lies(game), many = atOnce(tries); lets(game, false); c.fong.hide(true); white.visible = true; phone.group.visible = false;
@@ -77,7 +80,7 @@ export const dining: Beat = ({ game, tries }) => {
     body(): HeroState | null { if (first >= OVER.all) return null; const sits = first < OVER.kick, { seat: p } = PALACE; return { pos: V(p.x - (sits ? 0 : 0.15), -M.bodySkin, p.z), facing: PI / 2, vel: V(0, 0, 0), grounded: true, mode: sits ? 'sit' : 'move', ...(sits ? { seat: 0.46 } : {}), armed: false, action: null, clip: null, blow: null }; },
     tick(dt) {
       if (first < OVER.all) { const was = first; first += dt; if (was < OVER.kick && first >= OVER.kick) { game.sound('hit_wood', T); game.cam.shake(0.3); } const broke = over?.goes(first - OVER.kick) ?? 0; if (broke) game.sound(broke > 1 ? 'lantern_pop' : 'clack', V(T.x + 1.5, 0, T.z)); if (first >= OVER.all) begins(); return 'on'; }
-      if (fight.fighter.down) return 'lost'; behind?.tick(dt); found.tick(); const left = up();
+      if (fight.fighter.down) return 'lost'; behind?.tick(dt); if (behind?.slammed) sets(men, door); found.tick(); const left = up();
       if (leans < 0 && left === 0) { leans = 0; if (!behind!.slammed) behind!.tick(DINING.slams); behind!.holds(); game.cue('yun-is-held'); }
       if (leans >= 0 && leans < leaned) { leans += dt; if (leans > 1.9 && !c.yun.st.tied) { c.yun.st.tied = true; game.sound('rustle', c.yun.pos); } rings(dt); if (leans >= leaned) comes(); return 'on'; }
       if (leans >= leaned && left === 0) { if (men.length < 2 * BLADES.each) comes(); else end += dt; } return end > 1.2 ? 'done' : 'on';

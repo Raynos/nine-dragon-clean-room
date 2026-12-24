@@ -116,7 +116,7 @@ export const sze: Beat = ({ game, tries }) => {
     tick() { fight.tick(game.hand.isHeld('grapple')); if (fight.state === 'won') { hang.set(game, on); return 'done'; } return fight.state === 'lost' ? 'lost' : 'on'; },
     draw: (dt) => on.draw(dt), stop() { if (hang.get(game) !== on) on.ends(); },
   };
-  return Object.assign(playing, { sze: fight });
+  return Object.assign(playing, { sze: fight, /** (for whoever plays it in the city: src/zone/stories/beats.ts hands on no other name) */ fight: { sze: fight } });
 };
 /** They hang there, side by side, and talk. Whoever comes back to it hangs beside her at once, and has not to beat her twice */
 export const rope: Beat = ({ game }) => {
@@ -129,5 +129,5 @@ export const rope: Beat = ({ game }) => {
     tick(dt) { fight.tick(); if (fight.state === 'won') talk ??= game.talk('good-rope'); return talk ? talk.tick(dt) : 'on'; },
     draw(dt, k) { talk?.draw?.(dt, k); both.draw(dt); }, stop() { talk?.stop(); both.ends(); },
   };
-  return Object.assign(playing, { sze: fight });
+  return Object.assign(playing, { sze: fight, /** (for whoever plays it in the city: src/zone/stories/beats.ts hands on no other name) */ fight: { sze: fight } });
 };

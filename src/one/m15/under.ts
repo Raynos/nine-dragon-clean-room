@@ -9,7 +9,7 @@ import type { GangRole } from '../../hero/gang';
 import type { HeroState } from '../../hero/state';
 import { M } from '../../metrics';
 import { says } from '../cabin';
-import { BELOW } from '../../districts/hanging-village/below';
+import { BELOW, BOARDS } from '../../districts/hanging-village/below';
 import { flat, once } from '../m2/talks';
 import type { Set4 } from '../../look/hall/build';
 import { PUBLIC } from '../m4/folk';
@@ -22,6 +22,8 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 export const TOP = 26 * 0.34;
 /** the boards he runs along in the city (src/districts/hanging-village/below.ts): from one end to the other, and lower than that he has fallen off them */
 export const UNDER = { from: { x: -173.9, y: BELOW + 0.05, z: -116.4 }, to: { x: -175.4, y: BELOW, z: -95.6 }, gone: BELOW - 2.4 } as const;
+/** the way along them, at the side of the drop: struts of the houses stand at the rock's. Each piece hangs further back than the one before */
+export const ALONG: readonly Vec[] = BOARDS.slice(0, -1).filter((b) => b.deep < 1.5).map((b) => ({ x: b.front - 0.42, y: BELOW, z: b.to - 0.3 }));
 export const ANCHOR = {
   /** the drums, one beside the other, back from the lip, where the city's rock lets them stand */ drums: [-35, -47, -53, -17], x: -6.5, r: 1.15, /** which one's rope parts */ first: 1,
   /** the crank of that drum, and where each of the two stands at it */ crank: V(-6.5, TOP + 1.05, -45.55), his: V(-5.75, TOP, -45.2), other: V(-7.25, TOP, -45.2),
@@ -83,9 +85,9 @@ export const saws = once((game: Game) => { const s = new Standing(game.scene, YO
 export const beams: Beat = ({ game, fresh }) => {
   if (fresh || Math.hypot(game.hero.pos.x - UNDER.from.x, game.hero.pos.z - UNDER.from.z) > 3 || Math.abs(game.hero.pos.y - UNDER.from.y) > 2) game.put({ at: { ...UNDER.from }, facing: 0 }); let t = 0; const { hero } = game;
   return {
-    hands: 'walk', to: UNDER.to,
+    hands: 'walk', get to() { return ALONG.find((p) => p.z > hero.pos.z + 0.5) ?? UNDER.to; },
     tick(dt: number) { const was = t; t += dt; if (Math.floor(t / 0.9) !== Math.floor(was / 0.9)) game.sound('step_stone', { x: hero.pos.x - 3, y: hero.pos.y + 9, z: hero.pos.z }); if (hero.pos.y < UNDER.gone) game.put({ at: { ...UNDER.from }, facing: 0 }); return hero.pos.z > UNDER.to.z ? 'done' : 'on'; }, stop() { /* nothing of his stays */ },
-  } as Goes;
+  } satisfies Goes;
 };
 
 /** They were made so that one old woman could take up the slack. The ratchet holds what he wins */
@@ -96,7 +98,7 @@ export const anchor: Beat = ({ game, fresh, tries }) => {
   const playing: Goes = {
     get hands() { return is === 'winds' || is === 'done' ? 'none' as const : 'walk' as const; }, get to() { return is === 'runs' ? at() : null; }, skip() { talk?.skip?.(); },
     get prompt() { if (is === 'runs') return flat(hero.pos, at()) < ANCHOR.takes ? { press: 'interact' as const, text: 'Take the end of it' } : { press: 'walk' as const, text: 'Catch the end of the rope' }; return is === 'winds' ? { press: 'interact' as const, text: 'Wind it in', hold: turns * ANCHOR.turn, far: n / turns } : null; },
-    lens(): Lens | null { const k = game.camera.aspect; if (talk) return last === 'tao' ? shot(V(-3.9, TOP + 1.6, -43.4), V(-5.75, TOP + 1.4, -45), 40, k) : shot(V(-5.3, TOP + 1.55, -44.4), V(she.pos.x, TOP + 1.15, she.pos.z), 40, k); return is === 'winds' || is === 'done' ? shot(V(-3.2, TOP + 1.9, -41.9), V(-6.4, TOP + 1, -45.4), 46, k) : null; },
+    lens(): Lens | null { const k = game.camera.aspect; if (talk) return last === 'tao' ? shot(V(-3.9, TOP + 1.6, -43.4), V(-5.75, TOP + 1.4, -45), 40, k) : shot(V(-5.3, TOP + 1.55, -44.4), V(she.pos.x, TOP + 1.15, she.pos.z), 40, k); return is === 'winds' || is === 'done' ? /* (between the city's coolers and the rope) */ shot(V(-1.7, TOP + 1.75, -44.7), V(-6.3, TOP + 1.05, -45.7), 46, k) : null; },
     tick(dt) {
       t += dt; last = who() ?? last; if (talk) return talk.tick(dt);
       if (is === 'saws' && t > ANCHOR.parts) { is = 'runs'; if (whole) whole.visible = false; if (end) end.visible = true; game.cam.shake(0.5); game.sound('hit_metal', at()); game.sound('land_heavy', V(1, 3, tail.z)); man.st.mode = 'move'; man.goes(-3.4, tail.z + 2.6, 0.4); }
@@ -111,7 +113,7 @@ export const anchor: Beat = ({ game, fresh, tries }) => {
     body(): HeroState | null { if (is !== 'winds') return null; const p = hero.pos; return { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing: Math.PI, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, action: null, clip: null, blow: null, contact: { weight: 1, left: grip(n, 0, -1), right: grip(n, 0, 1), lean: 0.3 } }; },
     stop() { talk?.stop(); man.st.contact = undefined; man.looks = null; },
   };
-  return Object.assign(playing, { wound: (): number => n, tail: at });
+  return Object.assign(playing, { wound: (): number => n, tail: at, fight: { tail: at } });
 };
 /** where a hand is on the turning crank: the one has the upper grip, the other the lower */
 const grip = (n: number, other: 0 | 1, side: number): Vec & { curl: number } => { const a = n * Math.PI * 2 + other * Math.PI; return { x: ANCHOR.crank.x - Math.sin(a) * 0.42 + (other ? -0.12 : 0.12) + side * 0.05, y: clamp(ANCHOR.crank.y + Math.cos(a) * 0.42, TOP + 0.5, TOP + 1.6), z: ANCHOR.crank.z + 0.2, curl: 0.8 }; };

@@ -20,7 +20,8 @@ import { flat, once } from '../m2/talks';
 import { Set4 } from '../../look/hall/build';
 import { HO, PUBLIC, YUN } from '../m4/folk';
 import { P, type Paint } from '../../look/hall/paints';
-import { headed, Standing, shot } from '../standing';
+import { headed, type Standing, shot } from '../standing';
+import { company } from './company';
 import { laid, RoundTable } from './table';
 import { stands } from './where';
 
@@ -85,14 +86,13 @@ const JACKET = [0.07, 0.075, 0.095] as const, BOOT = [0.11, 0.05, 0.03] as const
 /** large men in new jackets, and their boots all match */
 const blade = (i: number): GangRole => { const r = PUBLIC[(i * 2) % PUBLIC.length]!; return { ...r, seed: 1540 + i, params: { ...r.params, sex: 0, age: 30 + i * 2, height: 1.82, build: 0.35, muscle: 0.8 }, outfit: { ...r.outfit, coat: { ...r.outfit.coat, col: [...JACKET], trim: [...JACKET] }, trousers: [0.05, 0.05, 0.06], boots: { ...r.outfit.boots, col: [...BOOT] } } } as GangRole; };
 const waiter = (i: number): GangRole => { const r = PUBLIC[(i * 3 + 1) % PUBLIC.length]!; return { ...r, seed: 1560 + i, outfit: { ...r.outfit, coat: { ...r.outfit.coat, col: [0.62, 0.6, 0.54], trim: [0.3, 0.05, 0.04] } } } as GangRole; };
-export const cast = once((game: Game) => {
-  const put = (role: GangRole, x: number, z: number, facing: number, sits = false, idle = true): Standing => { const s = new Standing(game.scene, role, { x, z, facing }); if (sits) { s.st.mode = 'sit'; s.st.seat = 0.46; } if (idle) s.idle = game.camera; game.extras.add(s); return s; };
-  const about = (x: number, z: number, R: number, n: number, i: number, role: (k: number) => GangRole): Standing[] => Array.from({ length: n }, (_, k) => { const a = (k / n) * PI * 2 + 0.5 + i; return put(role(k), x + Math.sin(a) * R, z + Math.cos(a) * R, a + PI, true); });
+export const cast = company((put) => {
+  const about = (x: number, z: number, R: number, n: number, i: number, role: (k: number) => GangRole): Standing[] => Array.from({ length: n }, (_, k) => { const a = (k / n) * PI * 2 + 0.5 + i; return put(role(k), { x: x + Math.sin(a) * R, z: z + Math.cos(a) * R, facing: a + PI, sits: true }); });
   const { table: t, eight: e } = PALACE, guests = TABLES.map(([x, z, n], i) => about(x, z, 1.35, n, i, (k) => ({ ...PUBLIC[(i * 3 + k) % PUBLIC.length]!, seed: 1600 + i * 7 + k }) as GangRole)), men = about(e.x, e.z, 1.6, 8, 0, blade);
-  const fong = put(FONG, t.x + 1.3, t.z, -PI / 2, true, false), yun = put(YUN, t.x, t.z - 1.3, 0, true, false), fei = put(FEI, t.x, t.z + 1.3, PI, true, false), ho = put(HO, 9.6, -14.4, -1, false, false), guards = Array.from({ length: 9 }, (_, i) => i).map((i) => put({ ...SERGEANT, seed: 1570 + i } as GangRole, -8 + i * 0.7, -14.8, 0)), waiters = [0, 1, 2].map((i) => put(waiter(i), -4.6 + i * 3.2, 4.2 - i * 3.6, 1 + i)), cooks = [0, 1, 2, 3].map((i) => put(waiter(4 + i), i % 2 ? -3.6 : -5.6, -20 - i * 2.3, i % 2 ? -PI / 2 : PI / 2)), girl = put(waiter(9), 2.6, PALACE.front - 1.4, -2.2);
-  if (typeof document !== 'undefined') { void headed(yun.body, 'yun'); void headed(fei.body, 'fei'); void headed(fong.body, 'mrs-fong'); void headed(ho.body, 'ho'); }
+  const fong = put(FONG, { x: t.x + 1.3, z: t.z, facing: -PI / 2, sits: true, busy: true }), yun = put(YUN, { x: t.x, z: t.z - 1.3, facing: 0, sits: true, busy: true }), fei = put(FEI, { x: t.x, z: t.z + 1.3, facing: PI, sits: true, busy: true }), ho = put(HO, { x: 9.6, z: -14.4, facing: -1, busy: true });
+  const guards = Array.from({ length: 9 }, (_, i) => put({ ...SERGEANT, seed: 1570 + i } as GangRole, { x: -8 + i * 0.7, z: -14.8, facing: 0 })), waiters = [0, 1, 2].map((i) => put(waiter(i), { x: -4.6 + i * 3.2, z: 4.2 - i * 3.6, facing: 1 + i })), cooks = [0, 1, 2, 3].map((i) => put(waiter(4 + i), { x: i % 2 ? -3.6 : -5.6, z: -20 - i * 2.3, facing: i % 2 ? -PI / 2 : PI / 2 })), girl = put(waiter(9), { x: 2.6, z: PALACE.front - 1.4, facing: -2.2 });
   return { guests, men, fong, yun, fei, ho, guards, waiters, cooks, girl };
-});
+}, ({ yun, fei, fong, ho }) => { if (typeof document !== 'undefined') { void headed(yun.body, 'yun'); void headed(fei.body, 'fei'); void headed(fong.body, 'mrs-fong'); void headed(ho.body, 'ho'); } });
 export type Cast = ReturnType<typeof cast>;
 /** the room at the beginning of a beat: so many tables have gone home; the eight, the three at his table, the guards */
 export function room(game: Game, o: { gone: number; eight: boolean; table: boolean; taken?: boolean }): Cast {
@@ -156,7 +156,7 @@ export const chopsticks: Beat = ({ game }) => {
 };
 // ---------------------------------------------------------------- the rail under the arches
 /** the wire and one thick cable, to the same mast; there the wire turns off level, and the cable goes on up into the cloud. The rail and the valley are the city's */
-export function drawWire({ shape }: Set4): void { shape.tube([[-70, 22, -50], [34, 44, -62]], 0.07, P.iron, 6); shape.tube([[34, 44, -62], [90, 45, -60]], 0.07, P.iron, 6); shape.tube([[-70, 19, -51], [34, 42, -63], [58, 96, -74]], 0.32, P.iron, 9); shape.box([33.4, 6, -63.6], [34.6, 47, -62.4], P.iron); }
+export function drawWire({ shape }: Set4): void { /* (straight on, out of a house's wall and over the valley) */ shape.tube([[-70, 22, -50], [242, 88, -86]], 0.07, P.iron, 6); shape.tube([[-70, 19, -51], [242, 85, -87]], 0.05, P.iron, 6); }
 export function lift(): THREE.Group {
   const g = new THREE.Group(), add = (geo: THREE.BufferGeometry, m: THREE.Material, y = 0, x = 0): void => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, 0.86); g.add(q); }; g.name = 'the lift'; add(new THREE.BoxGeometry(3.4, 2.4, 1.7).translate(0, 0, -0.86), new THREE.MeshStandardNodeMaterial({ color: 0xb9b4a6, roughness: 0.5 })); add(new THREE.PlaneGeometry(2.8, 1.1), new THREE.MeshBasicNodeMaterial({ color: 0x9b8a5c }), 0.2); add(new THREE.CircleGeometry(0.24, 16), new THREE.MeshBasicNodeMaterial({ color: 0xff7a1a }), 0.05, -0.5); add(new THREE.CircleGeometry(0.24, 16), new THREE.MeshBasicNodeMaterial({ color: 0x18c8c0 }), 0.05, 0.45); return g;
 }

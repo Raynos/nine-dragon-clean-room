@@ -13,20 +13,20 @@ import { byKeys, type Now, type Plays, type Where } from './by-keys';
 import { player, WHO } from './m15-player';
 
 const V = (x: number, z: number, y = 0): Vec => ({ x, y, z }), flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z), { hatch, ledge, seat } = PALACE;
-type Of15 = Playing & { sze?: SzeFight; tail?(): Vec };
+type Of15 = Playing & { fight?: { sze?: SzeFight; tail?(): Vec } };
 /** where each beat plays: he thinks in its metres */ const AT: Record<string, Doorway> = { square: SQUARE_AT, path: PATH_AT, sze: PATH_AT, rope: PATH_AT, under: CITY, anchor: ANCHOR_AT, supper: PALACE_AT, table: PALACE_AT, chopsticks: PALACE_AT, 'dining-room': PALACE_AT, kitchen: PALACE_AT, ledge: LEDGE_AT };
 /** where he goes in the beats that are no fight; `h`: where he is */
 const goes: Record<string, (p: Of15, h: Vec) => Vec | null> = {
-  square: () => V(0, 1), path: () => V(0.75, 0), under: () => V(UNDER.to.x, UNDER.to.z + 1), anchor: (p) => p.tail?.() ?? null, supper: (p, h) => (p.prompt?.text === 'Click' ? null : h.z > -7 ? V(1.8, -7.6) : seat),
+  square: () => V(0, 1), path: () => V(0.75, 0), under: (p) => { const to = (p as { to?: Vec | null }).to ?? UNDER.to; return V(to.x, to.z + 0.6); }, anchor: (p) => p.fight?.tail?.() ?? null, supper: (p, h) => (p.prompt?.text === 'Click' ? null : h.z > -7 ? V(1.8, -7.6) : seat),
   kitchen: (_p, h) => V(hatch.x, h.z - 2), ledge: (_p, h) => V(ledge.x1 - 0.6, h.z - 2),
 };
 const bots = new WeakMap<Playing, Bot>();
 /** (the beat is named before it stands there) */
-const when = (n: Now, make: () => () => void): (() => void) => { let does: (() => void) | null = null; return () => { if (!does && !(n.p as Of15).sze) return; (does ??= make())(); }; };
+const when = (n: Now, make: () => () => void): (() => void) => { let does: (() => void) | null = null; return () => { if (!does && !(n.p as Of15).fight?.sze) return; (does ??= make())(); }; };
 export const hands15: Plays = {
   begins(n) {
     const { id, g, hand, tries } = n;
-    if (id === 'sze') n.think = when(n, () => { const own = PATH_AT, hero = { get pos() { return own.from(g.hero.pos); }, get grounded() { return g.hero.grounded; } }; return player({ w: (n.p as Of15).sze!, hand, hero, look: n.look, rng: new Rng(11 + tries), fight: g.fight, get t() { return n.t; } }, WHO.knows); });
+    if (id === 'sze') n.think = when(n, () => player({ w: (n.p as Of15).fight!.sze!, hand, hero: g.hero, look: n.look, rng: new Rng(11 + tries), fight: g.fight, get t() { return n.t; } }, WHO.knows));
   },
   acts(n) {
     const { g, id, hand, look } = n, p = n.p as Of15, { hero } = g, door = AT[id] ?? CITY, h = door.from(hero.pos), hands = p.hands ?? 'all', { prompt } = p, aim = goes[id]?.(p, h) ?? null; hand.now += 1 / 60; if (n.think && hands === 'all') { n.think(); return; }

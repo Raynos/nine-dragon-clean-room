@@ -9,13 +9,9 @@ import { GridNav } from '../../foes/nav';
 import { Doorway } from '../m3/where';
 
 export const CITY = new Doorway(), /** (he comes in by the gate, from the north: its z runs against the city's) */ SQUARE_AT = new Doorway({ x: 1, y: 250, z: 94 }, Math.PI), PATH_AT = new Doorway({ x: -174.5, y: 375, z: -135 }), ANCHOR_AT = new Doorway({ x: -181, y: 400.05 - 26 * 0.34, z: -73 });
-export const PALACE_AT = new Doorway({ x: -150, y: 372, z: -108 }), LEDGE_AT = new Doorway({ x: -165, y: 385.6, z: -69 }), /** its -z looks out over the valley, to the east */ RAIL_AT = new Doorway({ x: -169.9, y: 325.03, z: -68.2 }, -Math.PI / 2), /** the red door in the cliff behind that ledge */ DOOR_AT = new Doorway({ x: -181, y: 325.03, z: -66 }, Math.PI / 2);
+export const PALACE_AT = new Doorway({ x: -150, y: 440, z: -108 }), LEDGE_AT = new Doorway({ x: -165, y: 385.6, z: -69 }), /** its -z looks out over the valley, to the south-east: on that ledge only here is there open sky all along the lift's wire */ RAIL_AT = new Doorway({ x: -163.5, y: 325, z: -50 }, (-Math.PI * 13) / 18), /** the red door in the cliff behind that ledge */ DOOR_AT = new Doorway({ x: -181, y: 325.03, z: -66 }, Math.PI / 2);
 /** where a stretch of it is begun or gone on with: the square, the village's topmost gallery, the boards under its houses, the red door on the ledge */
 export const BACK_AT = { square: SQUARE_AT.to(0, 0.05, 7), path: { x: -175.6, y: 362.55, z: -154.2 }, under: { x: -174.95, y: 333.5, z: -125.4 }, supper: DOOR_AT.to(0, 0.05, 1.6) } as const satisfies Record<string, Vec>;
-
-let supper = false;
-/** he sits in the palace now: whatever else stands in its place (PALACE_AT) is neither drawn nor solid meanwhile */ export const atSupper = (): boolean => supper;
-export const sitsDown = (is: boolean): void => { supper = is; };
 
 /** Solids with a name that go and come back: planks, bars */
 export interface Loose { gone(name: string): boolean; takes(name: string): void; puts(name: string, solids: readonly Solid[]): void }

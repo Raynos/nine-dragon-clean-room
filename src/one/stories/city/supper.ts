@@ -21,7 +21,7 @@ import { cast, chopsticks, count, drawDoor, drawLedge, drawPalace, drawWire, LED
 import { drawPath, PATH, PATH_MARKS, pathThings, planks, rope, sits, sze, walk, WAY } from '../../m15/path';
 import { card, drawTables, folk, SQUARE_MARKS } from '../../m15/square';
 import { anchor, ANCHOR, ANCHOR_MARKS, anchorThings, beams, drawAnchor, saws, TOP } from '../../m15/under';
-import { ANCHOR_AT, BACK_AT, CITY, DOOR_AT, Laid, LEDGE_AT, PALACE_AT, PATH_AT, RAIL_AT, sitsDown, SQUARE_AT, standsIn, ways } from '../../m15/where';
+import { ANCHOR_AT, BACK_AT, CITY, DOOR_AT, Laid, LEDGE_AT, PALACE_AT, PATH_AT, RAIL_AT, SQUARE_AT, standsIn, ways } from '../../m15/where';
 import { AtDoor, type Doorway } from '../../m3/where';
 
 const ID = 'm15', /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm15 amid', /** m: so near he comes before anybody is made for it, and so far he goes before they are gone */ MAKES = 45, GOES = 60;
@@ -39,6 +39,8 @@ const waits = (b: Row): Vec => (b.in === 'square' ? BACK_AT.square : b.in === 's
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), out = (d: Doorway, m: Mark): Mark => ({ at: d.to(m.at.x, m.at.y, m.at.z), facing: m.facing + d.out });
 /** m: so far from the middle of its place he has walked away; in the palace he can't */ const AWAY: Readonly<Record<Place15, number>> = { square: 45, path: 60, under: 45, anchor: 60, palace: 1e9, ledge: 90, rail: 40 };
 const MIDDLE: Readonly<Record<Place15, Vec>> = { square: SQUARE_AT.at, path: PATH_AT.at, under: BACK_AT.under, anchor: ANCHOR_AT.to(ANCHOR.x, TOP, ANCHOR.tail.z), palace: PALACE_AT.at, ledge: LEDGE_AT.to(-8.8, 0, -60), rail: RAIL_AT.at };
+/** What the city has to bring for a later scene is asked for while this one plays: up at the anchor it took 25 s, and he sat in the dark for them */
+const AHEAD: Partial<Readonly<Record<M15Beat, Place15>>> = { sze: 'anchor', rope: 'anchor', under: 'anchor', table: 'ledge', chopsticks: 'ledge', 'dining-room': 'ledge', kitchen: 'ledge', ledge: 'rail' };
 const nearest = (all: readonly Lamp[], eye: Vec): Lamp[] => [...all].sort((a, b) => Math.hypot(a.at[0] - eye.x, a.at[1] - eye.y, a.at[2] - eye.z) - Math.hypot(b.at[0] - eye.x, b.at[1] - eye.y, b.at[2] - eye.z)).slice(0, 4);
 /** whoever is brought into the city's scene by this mission, so that all of them can go with it */
 class Mine extends Set<Extra> { constructor(private readonly of: Game) { super(); } override add(e: Extra): this { this.of.extras.add(e); return super.add(e); } override delete(e: Extra): boolean { this.of.extras.delete(e); return super.delete(e); } }
@@ -52,7 +54,7 @@ const all = new WeakMap<Tools, Here>();
 /** its people, made before the beat that needs them, and nobody of them to be seen before */
 const makes = (t: Tools, it: Here, place: Place15): Promise<void> => { let p = it.made.get(place); if (!p) it.made.set(place, (p = (async () => {
   const { game, group } = it.at[place]; if (typeof document === 'undefined') return;
-  if (place === 'square') folk(game); else if (place === 'path') sits(game); else if (place === 'anchor') { sits(game).hide(true); saws(game); } else if (place === 'palace') { cast(game); litter(game); }
+  if (place === 'square') await folk.ahead(game); else if (place === 'path') sits(game); else if (place === 'anchor') { sits(game).hide(true); saws(game); } else if (place === 'palace') { await cast.ahead(game); litter(game); }
   await t.props.makes(group); await t.props.readies();
 })().catch((e: unknown) => { console.warn(`${place} is not made beforehand:`, e); }))); return p; };
 /** what is drawn and solid now: one place of it at a time. The palace is a room, and is so by itself */
@@ -67,19 +69,23 @@ const solids = (d: Doorway, s: Set4): BoxCol[] => s.solids.map((b) => ({ ...b, .
 function walks(t: Tools, it: Here, place: Place15): void {
   const { phys } = t.o.fight, { half, wide } = PATH, { kitchen: k, ledge, hx, front } = PALACE, v = (x: number, y: number, z: number): Vec => ({ x, y, z });
   const box = place === 'path' ? [v(-0.2, -0.6, -half - 1), v(wide + 0.2, 1.9, half + 1)] : place === 'palace' ? [v(-hx - 0.2, -0.6, k.far - 1), v(hx + 0.2, 2.4, front)] : place === 'ledge' ? [v(ledge.x0 - 0.4, -0.6, ledge.end - 0.5), v(ledge.x1 + 0.2, 2.2, k.far + 0.4)] : null;
-  if (box && !it.navs[place]) it.navs[place] = ways(phys, DOORS[place], box[0]!, box[1]!);
+  if (!box || it.navs[place]) return; const nav = ways(phys, DOORS[place], box[0]!, box[1]!), on = Object.values(MARKS[place]).map((m) => nav.nearest(out(DOORS[place], m).at, 2));
+  /* (read before its floor lay there it would be empty, and all who fight there would count as lost and be gone in four seconds: then it is read again at the next beat) */ if (place === 'palace' ? !on.every((q) => q && nav.path(on[0]!, q)) : !on.some((q) => q)) { /* (the planks have gaps) */ console.warn(`no ways yet: ${place}`); return; }
+  it.navs[place] = nav;
 }
+/** the mark he comes to for that beat; none on the city's own ground */
+const comesAt = ({ id, place }: Pick<Row, 'id' | 'place'>): Mark | undefined => { const own = MARKS[place]; return own[id === 'kitchen' ? 'kitchen' : id === 'dining-room' ? 'fight' : place === 'anchor' ? 'lip' : id === 'sze' || id === 'rope' ? 'fight' : 'start'] ?? own.start; };
 /** he is there: into the palace, or out of it, or carried over the city, always in the dark */
 async function comes(t: Tools, it: Here, row: Row, fresh: boolean): Promise<void> {
-  const { place } = row, { game } = t.o, own = MARKS[place], name = row.id === 'kitchen' ? 'kitchen' : row.id === 'dining-room' ? 'fight' : place === 'anchor' ? 'lip' : row.id === 'sze' || row.id === 'rope' ? 'fight' : 'start', m = own[name] ?? own.start, { hall } = it;
-  sitsDown(place === 'palace'); if (place === 'palace') { if (!hall.on) await new Promise<void>((yes) => { hall.moves(out(PALACE_AT, m!), yes); }); return; }
+  const { place } = row, { game } = t.o, m = comesAt(row), { hall } = it;
+  if (place === 'palace') { if (!hall.on) await new Promise<void>((yes) => { hall.moves(out(PALACE_AT, m!), yes); }); return; }
   if (!m) { await comesTo(MIDDLE[place]); if (hall.on) await new Promise<void>((yes) => { hall.leaves({ at: MIDDLE[place], facing: 0 }, yes); }); return; }
   const to = out(DOORS[place], m); if (hall.on) { await comesTo(to.at); await new Promise<void>((yes) => { hall.leaves(to, yes); }); return; } if (fresh || far(game.hero.pos, to.at) > 6) { await comesTo(to.at); game.put(to); }
 }
 /** the beats of one of its three stretches */
 export const parts = (t: Tools, it: Here, stretch: Stretch15): BeatPart[] => ROWS.filter((b) => b.in === stretch).map((row, i, own): BeatPart => { const { id, step, place } = row; return { id, ...(step ? { step } : {}), ...(own[i - 1]?.place !== place ? { dark: true as const } : {}), async start(fresh) {
-  const tries = it.lost === id ? it.tries : 0; if (id in SCENES) t.scene(SCENES[id]!); await makes(t, it, place); const anew = fresh || own[i - 1]?.place !== place; if (anew) await comesTo(MIDDLE[place]); shows(t, it, place); if (anew) await comes(t, it, row, fresh); walks(t, it, place);
-  it.city.armed = DRAWN.includes(id); const { game } = it.at[place]; stand(it, place, game); if (place === 'palace') lets(game, false); return it.at[place].tells(START[id])({ game, place: game, other: () => null, tries, fresh: anew } satisfies Cue);
+  const tries = it.lost === id ? it.tries : 0; if (id in SCENES) t.scene(SCENES[id]!); await makes(t, it, place); const anew = fresh || own[i - 1]?.place !== place; shows(t, it, place); if (anew) await comes(t, it, row, fresh); walks(t, it, place);
+  it.city.armed = DRAWN.includes(id); const { game } = it.at[place]; stand(it, place, game); if (place === 'palace') lets(game, false); const next = AHEAD[id]; if (next) { void makes(t, it, next); void comesTo(out(DOORS[next], comesAt({ id, place: next }) ?? MARKS[next].start!).at); } return it.at[place].tells(START[id])({ game, place: game, other: () => null, tries, fresh: anew } satisfies Cue);
 } }; });
 const stand = (it: Here, place: Place15, game: Game): void => { standsIn(game, { door: DOORS[place], loose: place === 'palace' ? it.laid.palace : it.laid.path, city: it.city, nav: it.navs[place] }); };
 
@@ -91,7 +97,7 @@ function plays(t: Tools, it: Here): void {
   const over = (how: string): void => {
     const row = rowOf(kept[ID]); it.beats = null; game.armed = armed; t.scene(null); t.o.hears?.(null);
     if (how === 'done') { delete kept[AMID]; const next = NEXT[stretch]; if (next) kept[ID] = next; else { delete kept[ID]; finishes(t.o.visit, ID); } if (stretch !== 'square') shows(t, it, null); t.o.soon(); return; }
-    it.again = !gone; if (gone) sitsDown(false); if (gone) { delete kept[AMID]; if (it.hall.on) it.hall.leaves({ at: waits(row), facing: 0 }); shows(t, it, null); } else { it.lost = kept[ID] ?? null; it.tries++; } t.o.soon();
+    it.again = !gone; if (gone) { delete kept[AMID]; if (it.hall.on) it.hall.leaves({ at: waits(row), facing: 0 }); shows(t, it, null); } else { it.lost = kept[ID] ?? null; it.tries++; } t.o.soon();
   };
   if (!t.o.plays(beats.playing, over)) { beats.playing.stop(); return; } it.beats = beats; kept[AMID] = 'yes';
 }
@@ -133,5 +139,5 @@ export const story: Story = {
     all.set(t, { city, mine, at, built, door, hall, laid: { path: new Laid(phys, PATH_AT), palace: new Laid(phys, PALACE_AT) }, navs: {}, beats: null, made: new Map(), body: new Map(), now: null, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), lost: null, tries: 0, undo() { for (const e of [...mine]) mine.delete(e); } });
   },
   sets() { /* (its people are its own) */ },
-  end(t) { const it = all.get(t); if (!it) return; sitsDown(false); shows(t, it, null); it.hall.stop(); it.door.visible = false; for (const p of Object.values(it.at)) p.stop(); it.undo(); all.delete(t); },
+  end(t) { const it = all.get(t); if (!it) return; shows(t, it, null); it.hall.stop(); it.door.visible = false; for (const p of Object.values(it.at)) p.stop(); it.undo(); all.delete(t); },
 };

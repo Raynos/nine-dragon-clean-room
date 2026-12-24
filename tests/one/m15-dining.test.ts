@@ -27,6 +27,10 @@ it('goes in the order of the script, and the grille never closes over him', asyn
   const falls = (): void => { for (const f of p.men) if (!f.gone) g.fight.remove(f); }; falls(); plays(g, p, 0.1); expect(marks).toEqual(['yun-is-held']); plays(g, p, BLADES.bars - 0.2); expect(yun.st.tied).toBe(true); plays(g, p, 1); expect(phone.group.visible).toBe(true); expect(up(p)).toBe(0);
   plays(g, p, DINING.phone.all); expect(phone.group.visible).toBe(false); expect(up(p)).toBe(4); falls(); g.hero.teleport({ ...DINING.card, y: 0.02 }, 0); plays(g, p, 0.2); expect(p.men).toHaveLength(8); expect(card.visible).toBe(true); p.stop(); expect(phys.isGone('m15-bars')).toBe(true); expect(guards.every((s) => s.st.mode === 'move')).toBe(true);
 });
+it('leaves none of them behind the grille, where he could not reach him', async () => {
+  const g = await open(mission, 'palace', 15), p = await begin(g, 3), { bars } = PALACE; plays(g, p, DINING.slams + 0.2); expect(g.fight.phys.isGone('m15-bars')).toBe(false); for (const [i, f] of p.men.entries()) f.dropIn({ x: bars.x + 1 + i * 2, y: 0.02, z: bars.z - 3 }, 0); plays(g, p, 0.5);
+  expect(up(p)).toBeGreaterThan(0); for (const f of p.men) expect(f.pos.x < bars.x || f.pos.z > bars.z, `${f.pos.x} ${f.pos.z}`).toBe(true); p.stop();
+}, 60000);
 it('comes in more and smaller waves for whoever has lost to them often, and eight they are all the same', async () => {
   const g = await open(mission, 'palace', 15), p = await begin(g, 3), waves: number[] = []; expect(p.hands).toBe('all'); for (let k = 0; k < 6 && (k === 0 || p.men.length < 8); k++) { waves.push(up(p)); for (const f of p.men) if (!f.gone) g.fight.remove(f); plays(g, p, 0.1); plays(g, p, k ? 0.1 : BLADES.bars + DINING.phone.all + 0.1); } waves.push(up(p)); expect(waves).toEqual([3, 3, 2]); expect(p.men).toHaveLength(8); p.stop();
 });
