@@ -369,6 +369,12 @@ disagree. Nothing waits for the owner any more.
 own best answer, and written down here. A big one goes to the owner's stand-in. No mission is parked to
 wait for an answer.
 
+**When a mission opens (23 December, 22:35, by the owner's stand-in for the owner):** as soon as
+every scene and every join between two scenes has passed by real keys on current main, even in
+pieces, each begun from its own save. A stop that is proven to be the test's own fault does not
+hold it shut. A player who gets stuck, falls through the world or loses progress still does. The
+whole run comes after it is open. This replaces "one clean whole run first".
+
 ### Small answers by the builders
 
 - **Mission 13 (23 December):** the relay stands on boards behind Station Road's giant screen.
