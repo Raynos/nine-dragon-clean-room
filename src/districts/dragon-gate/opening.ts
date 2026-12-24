@@ -19,8 +19,10 @@ const BROAD = 1.3;
 /** the floors at their ends: x0, x1, y, z0, z1 */
 const LANDINGS = [[-7.5, -6.1, 242.1, 105.5, 110.05], [-6.1, -4.95, 242.1, 105.5, 106.9], [7.85, 9.3, FLOOR, 104, 106.9], [6.55, 9.45, 231.55, 120.7, 122.15], [-7.5, -4.85, 237.1, 120.4, 122.5]] as const;
 /** rails along the open edges of the corner between the two stairs: x0, z0 to x1, z1, on the upper gallery's floor; and on the top landing */
-const EDGES = [[-6.1, 106.9, -6.1, 109.95, 242.1], [-6.1, 106.9, -4.95, 106.9, 242.1], [9.3, 104.1, 9.3, 106.9, FLOOR],
+const EDGES = [[-6.1, 106.9, -6.1, 109.95, 242.1], [-6.1, 106.9, -4.95, 106.9, 242.1], [9.3, 105.9, 9.3, 106.9, FLOOR],
   [6.6, 122.1, 9.4, 122.1, 231.55], [9.4, 120.75, 9.4, 122.1, 231.55], [6.6, 120.75, 8.1, 120.75, 231.55], [-6.05, 120.45, -4.9, 120.45, 237.1], [-7.5, 122.45, -4.9, 122.45, 237.1]] as const;
+/** Out of the ditch: whoever leaps over the deck's rail lands on the beams a metre lower, and had to leap back. Two iron steps lead from there up to the top landing, where its rail ends: x0, x1, top; and from where to where they are broad (z) */
+export const STEPS = { treads: [[9.28, 9.76, 249.67], [9.76, 10.24, 249.34]], z: [104.5, 105.8] } as const;
 /** where the galleries' rails and the deck's leave a way through: on the west side by z, on the north side by x */
 export const GAPS = { west: [105.5, 110.05], low: [120.4, 122.5], north: [-7.5, -4.95], deck: [7.85, 9.3] } as const;
 /** the galleries' floors: under each two storeys of homes less */ export const GALLERIES = [242.1, 237.1] as const;
@@ -80,6 +82,7 @@ function stairs(b: Block): void {
     }); }
   for (const [x0, z0, x1, z1, y] of EDGES) { for (const up of [.55, 1.05]) s.tube([[x0, y + up, z0], [x1, y + up, z1]], up > 1 ? .025 : .016, IRON, 5); const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 1.2)); for (let k = 0; k <= n; k++) s.tube([[x0 + (x1 - x0) * k / n, y, z0 + (z1 - z0) * k / n], [x0 + (x1 - x0) * k / n, y + 1.05, z0 + (z1 - z0) * k / n]], .02, IRON, 4); }
   for (const [x, z] of [[6.75, 120.9], [9.25, 120.9], [6.75, 121.95], [9.25, 121.95]] as const) s.tube([[x, 226, z], [x, 231.4, z]], .06, IRON, 6);
+  /* (as the stairs: open treads between two side beams) */ for (const [x0, x1, y] of STEPS.treads) { s.box([x0, y - .035, STEPS.z[0]], [x1, y, STEPS.z[1]], TREAD); for (const z of STEPS.z) s.box([x0, BEAM[1], z - .03], [x0 + .06, y - .035, z + .03], IRON); } for (const z of STEPS.z) s.tube([[STEPS.treads[0][0], FLOOR - .1, z], [STEPS.treads[1][1] + .1, BEAM[1] + .06, z]], .05, IRON, 5);
   for (const [x0, x1, y, z0, z1] of LANDINGS) { s.box([x0, y - .06, z0], [x1, y, z1], TREAD); s.box([x0, y - .18, z0], [x1, y - .06, z0 + .1], IRON); s.box([x0, y - .18, z1 - .1], [x1, y - .06, z1], IRON); }
 }
 /** solid: the homes on the four sides, the galleries and their rails */
@@ -91,7 +94,7 @@ export function openingStops(): Solid[] {
   const upper = GALLERIES[0], a = IN - .14, west = (z0: number, z1: number): Solid => box(X0 + a, X0 + IN, upper, upper + 1.05, z0, z1, 'wall'), north = (x0: number, x1: number): Solid => box(x0, x1, upper, upper + 1.05, Z0 + a, Z0 + IN, 'wall'), whole = rail(upper);
   return [...ring(DEEP, 0, HOMES, BEAM[0], 'wall'), ...GALLERIES.flatMap((y) => ring(0, IN, y - .2, y, 'floor')), ...rail(GALLERIES[1]).slice(1), ...[[Z0 + a, GAPS.low[0]], [GAPS.low[1], Z1 - a]].map(([z0, z1]) => box(X0 + a, X0 + IN, GALLERIES[1], GALLERIES[1] + 1.05, z0!, z1!, 'wall')),
     west(GAPS.west[1], Z1 - a), whole[1]!, north(GAPS.north[1], X1 - IN), whole[3]!, ...EDGES.map(([x0, z0, x1, z1, y]) => box(x0 - .04, x1 + .04, y, y + 1.05, z0 - .04, z1 + .04, 'wall')),
-    ...LANDINGS.map(([x0, x1, y, z0, z1]) => box(x0, x1, y - .12, y, z0, z1, 'floor')), ...STAIRS.map(ramp)];
+    ...LANDINGS.map(([x0, x1, y, z0, z1]) => box(x0, x1, y - .12, y, z0, z1, 'floor')), ...STEPS.treads.map(([x0, x1, y]) => box(x0, x1, BEAM[1], y, ...STEPS.z, 'floor')), ...STAIRS.map(ramp)];
 }
 /** a stair is a smooth slope to his feet, its upper side through the edges of the treads */
 function ramp({ from, to }: (typeof STAIRS)[number]): Solid {

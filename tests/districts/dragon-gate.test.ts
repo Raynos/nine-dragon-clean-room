@@ -7,6 +7,7 @@ import { zone as station } from '../../src/districts/station-road/zone';
 import { card } from '../../src/districts/dragon-gate/card';
 import { load } from '../../src/districts/dragon-gate/look';
 import { DECK, FLOOR, HOUSES, KIOSKS, PLAN, TEMPLE, isHole } from '../../src/districts/dragon-gate/plan';
+import { BEAM, openingStops, STEPS } from '../../src/districts/dragon-gate/opening';
 import { redDoor, stairwayStops } from '../../src/districts/dragon-gate/stairway';
 import { CARD_TABLE, DICE, TERRACE } from '../../src/districts/dragon-gate/south';
 import { faults, onWay } from '../../src/look/street/plan';
@@ -21,6 +22,11 @@ test('every spot is on the deck, in no house, no hole and not in the temple', ()
   }
 });
 test('the plain houses and all that the city paints before them are left out', () => { const { min, max } = card.covers![0]!; for (const [id, [x0, x1, z0, z1, top]] of Object.entries(HOUSES).filter(([n]) => !n.startsWith('south'))) expect(x0 > min.x && x1 < max.x && z0 > min.z && z1 < max.z && top < max.y, id).toBe(true); expect(min.y < 250 && min.y > 249.5, 'what stands on the floor, and not the floor').toBe(true); });
+test('out of the ditch round the opening two steps lead up to the landing of the stair, and no rail bars them', () => {
+  const all = openingStops().filter((q) => !q.rot), z = (STEPS.z[0] + STEPS.z[1]) / 2, over = (x: number, tone: string) => all.filter((q) => q.tone === tone && Math.abs(q.x - x) <= q.hx && Math.abs(q.z - z) <= q.hz + .3 && q.y + q.hy > BEAM[1] - .5 && q.y + q.hy < FLOOR + 2);
+  let y: number = BEAM[1]; for (let x = 10.8; x > 8.2; x -= .1) { const top = Math.max(BEAM[1], ...over(x, 'floor').map((q) => q.y + q.hy)); expect(top - y, x.toFixed(1)).toBeLessThan(.4); expect(top, x.toFixed(1)).toBeGreaterThanOrEqual(y - .001); expect(over(x, 'wall'), x.toFixed(1)).toEqual([]); y = top; }
+  expect(y).toBeCloseTo(FLOOR, 5);
+});
 test('the free way crosses no hole', () => { for (let x = DECK[0]; x < DECK[1]; x += .5) for (let z = DECK[2]; z < DECK[3]; z += .5) { const q = onWay(PLAN.way, x, z); if (q.off < q.free / 2) expect(isHole(x, z), `${x} ${z}`).toBe(false); } });
 test('it costs no more than 920,000 triangles, with its half of the bridge', async () => {
   const { look, lamps } = await load(), l = look!, all = [...Object.values(l.shapes), l.green, l.cloth, l.awnings, l.goods, l.wet].reduce((n, s) => n + (s?.triangles ?? 0), 0); console.log(all, 'triangles,', lamps!.length, 'lamps'); expect(all).toBeLessThan(920_000);
