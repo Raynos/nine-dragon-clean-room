@@ -278,22 +278,25 @@ for (const card of tried) test.skipIf(!existsSync(path) || !env.GAPS)(`${card.id
   console.log(`GAPS ${card.id}: ${n} asked, ${open.length} open, ${open.filter(counts).length} of them by a gang or on a way`); for (const g of open) console.log(`GAP ${card.id} | ${counts(g) ? 'COUNTS' : 'far'} | ${atOf(g.mid)} | ${g.wide.toFixed(1)} m, ${end(g.a)} to ${end(g.b)} | gang ${g.gang.toFixed(0)} m, way ${g.way.toFixed(0)} m | ${g.how}`);
 }, 600_000);
 /** he goes over that edge on foot, straight or aslant, at a walk or in a dodge: how many metres he falls, or 0 */
-function passes3(place: Place, p: Vec, [ox, oz]: readonly [number, number]): number {
+function passes3(place: Place, p: Vec, [ox, oz]: readonly [number, number], /** m out from p that the railing stands: he comes from before it */ rail = 0): number {
+  const back = Math.max(.3, .5 - rail);
   for (const turn of [0, -.5, .5]) for (const dodge of [false, true]) {
-    const c = Math.cos(turn), s = Math.sin(turn), dx = ox * c - oz * s, dz = ox * s + oz * c, h = new Climber(place, { x: p.x - ox * .3, y: p.y + .1, z: p.z - oz * .3 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; let stood = p.y, off = 0;
+    const c = Math.cos(turn), s = Math.sin(turn), dx = ox * c - oz * s, dz = ox * s + oz * c, h = new Climber(place, { x: p.x - ox * back, y: p.y + .1, z: p.z - oz * back }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; let stood = p.y, off = 0;
     for (let t = 0, n = 0; t < 1.8; t += M.tick, n++) { pad.now += M.tick; if (n > 6 && (!dodge || n < 14)) pad.world(dx, dz, look); else pad.world(0, 0, look); if (dodge && n === 8) pad.press('dodge'); if (n === 13) pad.release('dodge'); h.tick(pad, look); place.phys.step(); if (h.grounded) { stood = h.pos.y; off = Math.hypot(h.pos.x - p.x, h.pos.z - p.z); } if (h.pos.y < stood - 2.5) { if (off < 1.6) return stood - h.pos.y; break; } }
   }
   return 0;
 }
+/** a railing at the seam of two districts stands over the last floor of the other: so far beyond its own box each looks */
+const SEAM = 2, wider = ({ min, max }: Box): Box => ({ min: { x: min.x - SEAM, y: min.y - SEAM, z: min.z - SEAM }, max: { x: max.x + SEAM, y: max.y + SEAM, z: max.z + SEAM } });
 for (const card of tried) test.skipIf(!existsSync(path) || !env.DRAWN)(`${card.id}: railings one only sees`, async () => {
   const { place } = await placeOf(card), seen = seenOf.get(card.id), id = card.id, by = `drawn ${id}`; if (!seen) throw new Error(`${id} has no look`);
   for (const b of await solidsOf(card)) { if (b.edge) continue; const { min, max, on } = shuts(b); if (max.y > min.y) nav.close(min, max, by, on); }
-  const { all: edges, edges: many } = dropsIn({ ...card, leaps: undefined }, place, nav, spotsOf(card), .8, 3), found: SeenOnly[] = []; nav.open(by); let shown = 0;
-  for (const d of edges) { if (d.what !== 'nothing' && d.what !== 'ledge') continue; const rail = railDrawn(seen, d.p, d.out); if (!rail) continue; shown++; if (passes3(place, d.p, d.out)) found.push({ p: d.p, out: d.out, ...rail }); }
+  const { all: edges, edges: many } = dropsIn({ ...card, leaps: undefined, walk: (card.walk ?? [card.box]).map(wider) }, place, nav, spotsOf(card), .8, 3), found: SeenOnly[] = []; nav.open(by); let shown = 0;
+  for (const d of edges) { if (d.what !== 'nothing' && d.what !== 'ledge') continue; const rail = railDrawn(seen, d.p, d.out); if (!rail) continue; shown++; if (passes3(place, d.p, d.out, rail.off)) found.push({ p: d.p, out: d.out, ...rail }); }
   const left = new Set(found), runs: (typeof found)[] = []; for (const first of left) { left.delete(first); const run = [first]; for (const r of run) for (const q of left) if (Math.hypot(q.p.x - r.p.x, q.p.z - r.p.z) < 1.8 && Math.abs(q.p.y - r.p.y) < .8) { left.delete(q); run.push(q); } runs.push(run); }
   console.log(`DRAWN ${id}: ${edges.length} edges with 3 m or more below (${many} in all), a railing is only seen at ${shown}, he goes through at ${found.length}, in ${runs.length} places`);
   // (what bodies along them would do; LAY=1 writes them to where the game takes them from, src/zone/city/bodies.ts)
-  const pieces = piecesOf(found), laid = pieces.map((q) => bodyOf(rowOf(q) as unknown as Parameters<typeof bodyOf>[0])); place.phys.addStatic(laid); place.phys.step(); place.phys.refreshQueries(); const still = found.filter((f) => passes3(place, f.p, f.out));
+  const pieces = piecesOf(found, (p, out) => !!railDrawn(seen, p, out)), laid = pieces.map((q) => bodyOf(rowOf(q) as unknown as Parameters<typeof bodyOf>[0])); place.phys.addStatic(laid); place.phys.step(); place.phys.refreshQueries(); const still = found.filter((f) => passes3(place, f.p, f.out, f.off));
   console.log(`BODIES ${id}: ${pieces.length} long ones, ${pieces.reduce((n, { a, b }) => n + Math.hypot(b[0] - a[0], b[2] - a[2]), 0).toFixed(0)} m; with them he still goes through at ${still.length}${still.length ? `: ${still.slice(0, 6).map((f) => atOf(f.p)).join(' | ')}` : ''}`);
   if (env.LAY && pieces.length) { const file = `src/zone/city/bodies/${now.city}/${id}.json`, had = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as unknown[] : []; writeFileSync(file, `[${[...had, ...pieces.map(rowOf)].map((q) => JSON.stringify(q)).join(',\n')}]\n`); }
   for (const run of runs.sort((a, b) => b.length - a.length)) { const lo = (k: 'x' | 'y' | 'z'): string => Math.min(...run.map((r) => r.p[k])).toFixed(1), hi = (k: 'x' | 'y' | 'z'): string => Math.max(...run.map((r) => r.p[k])).toFixed(1), g = { mid: run[0]!.p, out: run[0]!.out, a: [0, 0, 0], b: [0, 0, 0], wide: 1 } as Gap, gang = await toGang(card, g), way = toWay(card, g.mid);
