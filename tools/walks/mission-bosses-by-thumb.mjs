@@ -11,7 +11,7 @@ const HALL = [73.9, 215.1, -117], PLANK = [169.75, 192.05, 59.7], HOUSE = [-92.9
 const GOES = 4, SECS = 420;
 const one = (name, n, step, beat, at) => { const id = `m${n}`, M = mission({ id, hands: '' }); return [name, SECS + 120, async (w) => {
   if (!await w.open(`${url}&from=${id}.${step}.${beat}&stand=${at.join(',')}`)) return; await whole(w, n); await hangs(w, '');
-  const e = eyes(w.p, (...x) => w.say('  ', ...x), { ...THUMB, heeds: heeds() }), is = () => w.p.evaluate(() => { const g = window.one.game, f = g.fight, l = f.foes.filter((x) => x.alive && x.awake && !x.yielded && !x.gone && !x.staged).map((x) => ({ d: Math.hypot(x.pos.x - g.hero.pos.x, x.pos.z - g.hero.pos.z), at: [x.pos.x, x.pos.z] })).sort((a, b) => a.d - b.d); return { down: f.fighter.down || !f.fighter.alive, near: l[0] ?? null, kinder: f.kinder ?? 1, talks: !!window.one.words?.talking, time: f.time }; });
+  const e = eyes(w.p, (...x) => w.say('  ', ...x), { ...THUMB, heeds: heeds((x) => w.say(x)) }), is = () => w.p.evaluate(() => { const g = window.one.game, f = g.fight, l = f.foes.filter((x) => x.alive && x.awake && !x.yielded && !x.gone && !x.staged).map((x) => ({ d: Math.hypot(x.pos.x - g.hero.pos.x, x.pos.z - g.hero.pos.z), at: [x.pos.x, x.pos.z] })).sort((a, b) => a.d - b.d); return { down: f.fighter.down || !f.fighter.alive, near: l[0] ?? null, kinder: f.kinder ?? 1, talks: !!window.one.words?.talking, time: f.time }; });
   const all = { secs: 0, blows: 0, answers: 0, missed: 0, low: 9999, max: 0 }; let lost = 0, s = await M.story(w), on = false, t0 = (await is()).time; const by = [];
   for (const end = Date.now() + SECS * 1000; Date.now() < end && lost < GOES;) {
     s = await M.story(w); if (on && s.beat !== beat) break; const q = await is();
