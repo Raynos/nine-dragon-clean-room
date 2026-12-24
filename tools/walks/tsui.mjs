@@ -2,7 +2,6 @@
 // wall stands at the edge of the picture too, and two times in three he strikes with something that isn't there. (Who only ever cuts would show how hard she is for a man with his eyes shut.)
 import { bout, whole } from './by-a-slow-hand.mjs';
 export const save = 'after-mission-6', as = { level: 19, coins: 300 }, brings = ['tests/foes/ledger.ts', 'src/combat/balance.ts'];
-export const sets = [['src/zone/open/tsui.ts', 'closed: true, ', '']];
 const CUT = 'KeyC', HEAVY = 'KeyV', READS = 0.67;
 const strikes = async (p) => {
   if (Math.random() > READS) return CUT;

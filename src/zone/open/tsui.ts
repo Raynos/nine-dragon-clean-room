@@ -1,6 +1,7 @@
 // Tsui in her rehearsal loft on Goodnight Bridge (story-v2/bosses-and-zone.md; her rules: src/foes/bosses/tsui.ts). A place without her mark has no Tsui. The wall with the cards is
 // two metres behind her mark; where her furniture stands the marks `tsui-rack-1`, `tsui-rack-2` and so on say. The numbers on the cards are his own (src/zone/habits.ts).
 import * as THREE from 'three/webgpu';
+import crews from '../../../story/crews.json';
 import type { Vec } from '../../core/hook';
 import { propAt, tsuiIn } from '../../foes/bosses/tsui';
 import { TSUI_BODY, tsuiThings } from '../../foes/bosses/tsui-body';
@@ -16,12 +17,13 @@ import habitsPart from '../parts/habits';
 import { worldBoss } from '../world-boss';
 
 const ID = 'tsui', LEVELS = [19, 20] as const, /** m from her mark back to the wall, and how high the middle of the cards hangs over it */ WALL = 1.96, HIGH = 1.95, /** s an oak chair lies where it fell */ LIES = 6;
+// (her camps, story/crews.json: whoever has beaten the set guards once finds a card gone from her wall, and with the blades out of the prop store she has no oak left)
 let chair: { geometry: THREE.BufferGeometry; material: THREE.Material | THREE.Material[] } | null = null;
 /** the wall with her cards is two metres behind her: three out there is no floor any more, and she never came */
 export const FLOOR = [12, 1.5] as const;
 const FRESH = 'Do something that isn\'t on her cards.';
 export default worldBoss({
-  id: ID, name: 'Tsui', body: TSUI_BODY, reach: 3, closed: true, floor: FLOOR, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
+  id: ID, name: 'Tsui', body: TSUI_BODY, reach: 3, floor: FLOOR, level: (o) => Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level)),
   learns: {
     down: `Parry it. ${FRESH}`, across: `Parry it. ${FRESH}`, late: 'She knows that you parry. The first swing never comes: parry the second.', rap: `That was a blow from her cards. ${FRESH}`, there: 'She knows which way you dash. Dash another way, or parry.',
     oak: 'She bends her knees for the oak. Dash as it flies.', balsa: 'A chair she only stoops for is balsa. Let it break on you, and strike.',
@@ -34,7 +36,7 @@ export default worldBoss({
     const board = new Board(), line = new Edge(), dust = new Smash(), all = new THREE.Group(), him = new THREE.Group(), flies = chair ? new THREE.Mesh(chair.geometry, chair.material) : null; let on = false, left = 0, spins = 0; const at = new THREE.Vector3(), a = new THREE.Vector3(), from = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), tilt = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0);
     // (counted now, and not again while they fight: what is on the wall stays there until the next try)
     const numbers = { ...did };
-    const { foe, tsui } = tsuiIn(fight, level, { ...mark.at }, mark.facing, { racks, habits: own, did: numbers, tries, on: (e) => {
+    const { foe, tsui } = tsuiIn(fight, level, { ...mark.at }, mark.facing, { racks, habits: own, did: numbers, tries, less: (['card', 'oak'] as const).filter((it) => visit.won.camps.includes(crews.tsui[it])), on: (e) => {
       if (e.type === 'knew') { line.struck(e.habit); if (e.from === 'card') board.struck(tsui.cards.indexOf(e.habit)); game.sound('clack', foe.pos); }
       else if (e.type === 'round') { if (e.round === 2) { game.sound('steel_snap', foe.pos); things.pencil.visible = false; o.mmo.note({ type: 'say', text: 'She breaks her pencil. What has landed won\'t land the next two times.' }); } else { game.sound('cloth', foe.pos); things.hat.visible = true; o.mmo.note({ type: 'say', text: 'She does your last five moves back to you. End it with one she has not seen.' }); } }
       else if (e.type === 'takes') game.sound(e.real ? 'scrape' : 'rustle', foe.pos); else if (e.type === 'throws') { from.copy(at); game.sound('swing', foe.pos); }

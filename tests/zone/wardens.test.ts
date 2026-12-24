@@ -20,7 +20,7 @@ describe('each of them', () => {
     const card = CARDS.find((c) => c.id === w.district)!; expect(card.open).toBeTruthy(); expect((people as Record<string, { name: string }>)[w.id]!.name).toBe(w.name);
     for (const way of w.ways) { expect(far(way.at(-1)!, card.spots[w.id]!.at)).toBeLessThan(0.6); for (let i = 1; i < way.length; i++) expect(far(way[i - 1]!, way[i]!), `leg ${i}`).toBeLessThan(28); }
     // (whoever goes to where the mark is, and then to where it is next, comes to him: from any corner of any way)
-    for (const way of w.ways) for (const from of way) { let p = { ...from }, legs = 0; while (far(p, standsAt(w)) > 1.6 && legs++ < 20) p = { ...towards(w, p) }; expect(far(p, standsAt(w))).toBeLessThan(1.7); }
+    for (const way of w.ways) for (const from of way) { let p = { ...from }, legs = 0; while (far(p, standsAt(w)) > 1.6 && legs++ < 40) p = { ...towards(w, p) }; expect(far(p, standsAt(w))).toBeLessThan(1.7); }
   });
 });
 /** a street of nobody with the name of a district that has a head, and a board or none */

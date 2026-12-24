@@ -57,7 +57,7 @@ export interface Prop { real: boolean; how: 'hand' | 'flies'; from: Vec; to: Vec
 export const propAt = ({ from, to, t, of }: Prop): Vec => { const u = Math.min(1, t / of); return { x: from.x + (to.x - from.x) * u, y: from.y + (to.y - from.y) * u + 2.8 * u * (1 - u), z: from.z + (to.z - from.z) * u }; };
 export type TsuiEvent = { type: 'round'; round: 2 | 3 } | /** she knew it: from a card, or for having just seen it, or it isn't new */ { type: 'knew'; habit: string; from: 'card' | 'eyes' | 'last' } | { type: 'takes'; real: boolean } | { type: 'throws' } | /** on him or on the boards */ { type: 'breaks'; at: Vec; real: boolean; on: boolean }
   | /** she begins his five */ { type: 'plays'; all: readonly string[] } | { type: 'beaten'; by: string };
-export interface TsuiSetup { /** where furniture stands against the wall */ racks: readonly Vec[]; /** the counter of this fight: what he does as he does it, and in what order */ habits: Pick<Habits, 'on' | 'row' | 'blow'>; /** his numbers from all he has fought so far. Only read */ did?: Readonly<Record<string, number>>; tries?: number; /** with these she does without a card, or without the oak (a camp of hers is beaten) */ less?: 'card' | 'oak'; on?: (e: TsuiEvent) => void }
+export interface TsuiSetup { /** where furniture stands against the wall */ racks: readonly Vec[]; /** the counter of this fight: what he does as he does it, and in what order */ habits: Pick<Habits, 'on' | 'row' | 'blow'>; /** his numbers from all he has fought so far. Only read */ did?: Readonly<Record<string, number>>; tries?: number; /** with these she does without a card, or without the oak (a camp of hers is beaten) */ less?: readonly ('card' | 'oak')[]; on?: (e: TsuiEvent) => void }
 
 /** the three on her wall */
 export function cardsOf(did: Readonly<Record<string, number>>): string[] { const own = most({ did: { ...did } }).map(([h]) => h); return [...own, ...GUESS.filter((h) => !own.includes(h))].slice(0, 3); }
@@ -68,7 +68,7 @@ export class Tsui implements Mind {
   /** what she plays now, and how far she is */ plays: readonly string[] = []; at = 0; prop: Prop | null = null;
   private wait = 0.9; private n = 0; private rows = 0; private quick: BlowId | null = null; private saw: Act | null = null; private step: { x: number; z: number; t: number } | null = null; private begun = false; private last_ = 0; private lifts: { rack: Vec; real: boolean; t: number } | null = null; private hatT = 0; private thrownN = 0;
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: TsuiSetup) {
-    this.cards = cardsOf(o.did ?? {}).slice(0, o.less === 'card' ? 2 : 3); this.deaf = o.habits.on((h) => { if (this.over || !f.awake || this.round !== 1 || this.open > 0) return; if (h.startsWith('dodge-') && this.cards.includes(h)) { this.knows(h, 'card'); this.quick = 'there'; } });
+    this.cards = cardsOf(o.did ?? {}).slice(0, o.less?.includes('card') ? 2 : 3); this.deaf = o.habits.on((h) => { if (this.over || !f.awake || this.round !== 1 || this.open > 0) return; if (h.startsWith('dodge-') && this.cards.includes(h)) { this.knows(h, 'card'); this.quick = 'there'; } });
   }
   /** she hears no more of him */ private readonly deaf: () => void; end(): void { this.deaf(); }
   private get over(): boolean { return !this.f.alive || this.f.yielded; }
@@ -108,7 +108,7 @@ export class Tsui implements Mind {
     if (this.lifts) { this.fetches(); return true; }
     b.face(h, this.open > 0 ? 1.5 : 8); if (this.open > 0 || this.hatT > 0) return true;
     if (this.quick) { const id = this.quick; if (d < (id === 'there' ? 6 : 3.2)) this.asks(id); else b.go(near, 4.5); return true; }
-    if (this.round === 2 && this.rows >= TSUI.throws && this.wait <= 0 && this.o.racks.length) { this.rows = 0; const rack = [...this.o.racks].sort((p, q) => Math.hypot(p.x - f.pos.x, p.z - f.pos.z) - Math.hypot(q.x - f.pos.x, q.z - f.pos.z))[0]!; this.lifts = { rack, real: this.o.less !== 'oak' && this.thrownN++ % 2 === 0, t: 0 }; return true; }
+    if (this.round === 2 && this.rows >= TSUI.throws && this.wait <= 0 && this.o.racks.length) { this.rows = 0; const rack = [...this.o.racks].sort((p, q) => Math.hypot(p.x - f.pos.x, p.z - f.pos.z) - Math.hypot(q.x - f.pos.x, q.z - f.pos.z))[0]!; this.lifts = { rack, real: !this.o.less?.includes('oak') && this.thrownN++ % 2 === 0, t: 0 }; return true; }
     if (this.round === 3) { this.echoes(d); return true; }
     if (d > TSUI.keeps + 0.7) { b.go(near, TSUI.pace[this.round - 1]!); return true; } if (this.wait > 0) { if (d < 1.4) this.steps(-1); return true; }
     this.asks(this.n % TSUI.row === 0 ? 'down' : this.sure && this.round === 1 ? 'sham' : 'across'); return true;

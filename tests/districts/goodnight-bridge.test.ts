@@ -1,6 +1,7 @@
 // Goodnight Bridge: no edge without a railing or a net, the way through is free, a fall through an opening ends in the net, and it costs what it may.
 import { RACK, RACKS } from '../../src/districts/goodnight-bridge/loft-where';
 import { expect, test } from 'vitest';
+import crews from '../../story/crews.json';
 import { card } from '../../src/districts/goodnight-bridge/card';
 import { ROBE } from '../../src/districts/goodnight-bridge/cart';
 import { FURNITURE, ROW, SIZE, furniture, struck, under } from '../../src/districts/goodnight-bridge/furniture';
@@ -136,3 +137,4 @@ test('it costs no more than it may', () => {
   const { look, lamps } = streetLook(PLAN, byHand), all = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods].reduce((n, s) => n + (s?.triangles ?? 0), 0);
   console.log('triangles', all, 'walls', look.shapes[PLAN.id]!.triangles, 'lamps', lamps.length, 'panes', look.shapes[PLAN.id]!.panes.length); expect(all).toBeLessThan(620_000); expect(lamps.length).toBeLessThan(300);
 }, 60_000);
+test('the camps that take a card and the oak from Tsui are here', () => { const ids = zone.camps.map((c) => c.id); expect(Object.keys(crews.tsui)).toEqual(['card', 'oak']); for (const id of Object.values(crews.tsui)) expect(ids).toContain(id); });

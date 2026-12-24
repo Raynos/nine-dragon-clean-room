@@ -12,7 +12,7 @@ const Y = 50, RACKS = [{ x: 4, y: Y, z: -1 }, { x: -4, y: Y, z: 1 }];
 /** misses one sign in three */
 const SLOW: Skill = { ...ORDINARY, react: [0.32, 0.45], heed: 0.67 };
 const wall = (x: number, z: number, hx: number, hz: number) => ({ x, y: Y + 2, z, hx, hy: 2, hz });
-async function loft(o: { did?: Record<string, number>; tries?: number; seed?: number; less?: 'card' | 'oak' } = {}) {
+async function loft(o: { did?: Record<string, number>; tries?: number; seed?: number; less?: ('card' | 'oak')[] } = {}) {
   const r = await yard({ level: 19, seed: o.seed ?? 5, at: { x: 0, y: Y, z: 2 }, boxes: [wall(-4.8, 0, 0.2, 4), wall(4.8, 0, 0.2, 4), wall(0, -3.8, 5, 0.2), wall(0, 3.8, 5, 0.2)] }), said: (TsuiEvent & { t: number })[] = [], habits = new Habits({ did: {} }, r.fight), ticks = r.fight.tick.bind(r.fight); r.fight.tick = (...a) => { ticks(...a); habits.tick(r.hand.heldFor('parry')); };
   const { foe, tsui } = tsuiIn(r.fight, 19, { x: 0, y: Y, z: -1.6 }, 0, { racks: RACKS, habits, did: o.did, tries: o.tries, less: o.less, on: (e) => said.push({ ...e, t: r.fight.time }) }); foe.wake();
   const whole = (): boolean => { r.fighter.hp = r.fighter.maxHp; return false; }, says = (type: TsuiEvent['type']) => said.filter((e) => e.type === type);
@@ -47,7 +47,7 @@ describe('Tsui', () => {
   it('round one: what hangs on her wall does nothing, and anything else goes through', async () => {
     const { r, hit, tsui, says, whole } = await loft({ did: { cut: 50, heavy: 30, parry: 20 } }); r.run(0.1, whole); expect(tsui.cards).toEqual(['cut', 'heavy', 'parry']);
     const cut = hit('cut'), heavy = hit('heavy'), thrust = hit('thrust'); expect(cut).toBeLessThan(thrust / 8); expect(heavy).toBeLessThan(thrust / 8); expect(says('knew').map((e) => (e as { habit: string }).habit)).toEqual(['cut', 'heavy']);
-    const fewer = await loft({ did: { cut: 50, heavy: 30, parry: 20 }, less: 'card' }); expect(fewer.tsui.cards).toEqual(['cut', 'heavy']);
+    const fewer = await loft({ did: { cut: 50, heavy: 30, parry: 20 }, less: ['card'] }); expect(fewer.tsui.cards).toEqual(['cut', 'heavy']);
   }, 30_000);
   it('round two: what has landed won\'t land the next two times', async () => {
     const { r, hit, to, whole } = await loft({ did: { jump: 9, hook: 8, shot: 7 } }); to(2); r.run(0.1, whole); const first = hit('cut', 20), again = [hit('cut', 20), hit('cut', 20)], then = hit('cut', 20); expect(first).toBeGreaterThan(0); for (const x of again) expect(x).toBeLessThan(first / 5); expect(then).toBeCloseTo(first, 1);
