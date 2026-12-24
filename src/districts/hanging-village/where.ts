@@ -37,3 +37,5 @@ export const FLIGHTS: readonly { x: number; y: number }[] = [-174.04, -175.29, -
 export const TURNS = { south: -124.46, north: -129.29, wide: 1.15, rise: 3.11, steps: 17 } as const;
 /** its landings: the middle, 1.5 m along the cliff, and how deep */
 export const LANDINGS: readonly { x: number; z: number; y: number; deep: number }[] = [-175.56, -175.66, -175.76, -175.99, -176.09, -176.36, -176.46, -176.74, -176.84].map((x, i) => ({ x, z: i % 2 ? -123.83 : -129.92, y: 336.52 + 3.125 * i, deep: i === 0 ? 4.3 : i === 1 ? 4.5 : 4.7 }));
+/** its floor: the middle, half of it, and its height (the terrace's own) */
+export const DECK = { x: -169.86, z: -137.4, half: 4.2, y: 362.5 } as const;

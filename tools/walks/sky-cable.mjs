@@ -11,7 +11,7 @@ const comes = async (w, stop, secs) => { const from = Date.now(); let q = await 
 const lands = async (w, stop, Y, what) => { const q = await comes(w, stop, 320); w.check(what, q.at === stop && q.aboard === 0 && Math.abs(q.y - Y) < .5, `${JSON.stringify(q)}, by the wall clock`); };
 export default [
   ['down', 420, async (w) => {
-    await w.put([...by(ROW, -3).slice(0, 1), HIGH, by(ROW, -3)[1]], w.EAST ?? 0, 2000); await comes(w, 0, 60);
+    if (!(await w.arrives('engine-row/stop'))) return; await w.put([by(ROW, -3)[0], HIGH, by(ROW, -3)[1]], 0, 2000); await comes(w, 0, 60);
     if (!(await goes(w, 'from the row over the boards into the cabin', [by(ROW, .6), by(ROW, IN)], HIGH))) return; await lands(w, 1, LOW, 'it takes him down over the city to the terraces'); await goes(w, 'and out on the open place', [by(TEA, -.6), by(TEA, 3)], LOW);
   }],
   ['up', 420, async (w) => {

@@ -6,9 +6,9 @@ import { edge } from '../../zone/city/edges';
 import { lantern, lashing, luck, slack } from './houses';
 import { rockAt } from './rock';
 import { poles } from './way';
+import { DECK } from './where';
 
-/** its floor: the middle, half of it, and its height (the terrace's own) */
-export const DECK = { x: -169.86, z: -137.4, half: 4.2, y: 362.5 } as const;
+export { DECK };
 /** where he steps on to it through the terrace's rail: from z, to z */
 export const GATE = [-138.15, -136.65] as const;
 /** how far the booms reach out, and where they leave the rock */

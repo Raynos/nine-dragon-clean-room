@@ -7,7 +7,7 @@ import { BELOW } from './below';
 import { SECOND, before } from './second';
 import { KITCHEN, MENDER } from './stall';
 import { HIDDEN } from './tops';
-import { GOLD, LANDINGS, ROW, floorOf } from './where';
+import { DECK, GOLD, LANDINGS, ROW, floorOf } from './where';
 
 const spot = (x: number, y: number, z: number, degrees: number): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
 const at = (id: string, along: number, degrees: number): ReturnType<typeof spot> => { const [x, y, z] = before(SECOND.find((h) => h.id === id)!, along, 2.2); return spot(x, y, z, degrees); };
@@ -47,6 +47,7 @@ export const card: Card = {
     /** where the train's stop is, and where he gets up when he was beaten: on the wide planks under the stair, with the row before him */ stop: spot(-174.95, ROW, -127.4, 0), rise: spot(-174.95, ROW, -125.4, 0),
     /** before the kitchen, and the cook behind it */ noodles: spot(KITCHEN.front + .72, KITCHEN.y - .03, -121.2, 270), 'noodles-keeper': spot(KITCHEN.back - .36, KITCHEN.y - .03, -121.2, 90),
     /** before the mender's bench on the third row, and the mender behind it */ bench: spot(MENDER.front + .6, MENDER.y - .03, -121.2, 270), 'bench-keeper': spot(MENDER.back - .38, MENDER.y - .03, -121.2, 90),
+    /** on the ropes' deck, in the air under the Golden Carp's stair: the village's own, though the Carp's outline lies over it */ deck: spot(DECK.x, DECK.y, DECK.z, 270),
     foot: spot(-173.6, GOLD, -153.4, -22), path: spot(-175.3, ROW, -132.4, 0), work: spot(-174.9, ROW, -121, 0), doors: spot(-174, ROW, -110, 0), end: spot(-176.9, ROW, -91.5, 180),
     second: spot(-175.7, floorOf(1), -121.4, 0), third: spot(-175, floorOf(2), -122.95, 0), view: spot(-175, LANDINGS[7]!.y, -123.8, 90),
     kitchens: at('b0h0', 0, 0), 'kitchens-second': at('b0h1', 0, 0), 'kitchens-high': at('b1h3', 0, 90),
