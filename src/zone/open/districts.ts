@@ -1,13 +1,15 @@
 // The name of the district he stands in, for the round map, the big one and the large name on entering. A district is the box on its card
-// (zone/city/district.ts), height included, so two above each other are told apart. On the way between two the last name stands until the next begins.
+// (zone/city/district.ts), height included, so two above each other are told apart; between its dressed streets the ground that is its own
+// (zone/city/territory.ts). In the open air over the gorge the last name stands until the next begins.
 import type { Vec } from '../../core/hook';
-import { CARDS, whose, type Card } from '../city/district';
+import { CARDS, type Card } from '../city/district';
+import { named } from '../city/territory';
 import type { Part } from '../open';
 
 /** s between two looks */
 const EVERY = 0.3;
 /** the district at that spot, by the one rule there is for it */
-export const districtAt = (p: Vec, was: Card | null, cards: readonly Card[] = CARDS): Card | null => whose(p, was?.id ?? null, cards);
+export const districtAt = (p: Vec, was: Card | null, cards: readonly Card[] = CARDS): Card | null => named(p, was?.id ?? null, cards);
 
 export default {
   id: 'districts', places: ['city'],

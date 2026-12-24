@@ -36,9 +36,9 @@ it('on the way out of an open district into the next open one no third name is r
   }
   settle(() => false); expect(ways).toBeGreaterThan(3);
 });
-it('on the bridge the last name stands until the next district begins', () => {
+it('on the bridge the name changes where the ground of the next district begins, 100 m west of the start, whichever way he goes', () => {
   const pos = { x: -216, y: 250.2, z: 138 }, mmo = { areas: [], area: null as { name: string } | null }, part = districts.begin({ game: { hero: { pos } }, mmo } as unknown as Parameters<typeof districts.begin>[0]) as { tick(dt: number): void }, at = (x: number, z = 141, twice = true): string | undefined => { pos.x = x; pos.z = z; part.tick(1); if (twice) part.tick(1); return mmo.area?.name; };
-  expect(mmo.area?.name).toBe('West Market'); expect(at(-150)).toBe('West Market'); expect(at(-60)).toBe('West Market'); expect(at(-10, 110)).toBe('Dragon Gate Square'); expect(at(-60)).toBe('Dragon Gate Square'); expect(at(-150)).toBe('Dragon Gate Square'); expect(at(-200)).toBe('West Market');
+  expect(mmo.area?.name).toBe('West Market'); expect(at(-150)).toBe('West Market'); expect(at(-60)).toBe('Dragon Gate Square'); expect(at(-10, 110)).toBe('Dragon Gate Square'); expect(at(-60)).toBe('Dragon Gate Square'); expect(at(-150)).toBe('West Market'); expect(at(-200)).toBe('West Market');
   // (23 December 2026, round Kitchen Line's tables: the name changed for 0.3 s where his way cut a corner of the next district)
   expect(at(-10, 110, false)).toBe('West Market'); expect(at(-200, 141, false)).toBe('West Market'); expect(at(-10, 110, false)).toBe('West Market'); expect(at(-10, 110, false)).toBe('Dragon Gate Square');
 });

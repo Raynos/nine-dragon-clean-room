@@ -1,0 +1,47 @@
+// How far each of the 24 districts reaches: together its boxes are the whole district, dressed or not. Its cards (src/districts/<id>/card.ts) are the parts
+// of it that are dressed, each a street or two, so that a phone holds only the part he is in. A district grows by one more card inside its own ground here.
+//
+// The rule (tests/zone/territory.test.ts): each has at least a hundredth of the cube, 1.25 million cubic metres, and no two lie over each other. The plan
+// behind it, with the ways between them: docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-23-opus-bigger-districts-PLAN.md.
+import type { Vec } from '../../core/hook';
+import { CARDS, whose, type Box, type Card } from './district';
+
+const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Box => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
+/** by the folder of the whole district; x east, y up, z south, in the city's metres */
+export const TERRITORY: Readonly<Record<string, readonly Box[]>> = {
+  // round the start, 210 to 320 m
+  'dragon-gate': [box(-100, 34, 236, 310, 68, 165), box(-100, 66, 236, 310, 165, 250)],
+  'west-market': [box(-250, -100, 236, 320, 90, 250), box(-250, -204, 236, 320, 20, 90)],
+  'kitchen-line': [box(-204, -100, 215, 320, -60, 90), box(-250, -204, 236, 320, -60, 20)],
+  'station-road': [box(100, 250, 248, 320, -130, 88), box(166, 250, 236, 320, 88, 250), box(66, 166, 236, 264, 165, 196)],
+  'new-tower': [box(34, 166, 236, 370, 88, 165)],
+  // the halls under the square, storey under storey, and the open square north of them
+  'night-market': [box(-46, 60, 82, 236, 82, 151), box(-50, 60, 226, 300, 56, 68), box(-50, 60, 226, 236, 68, 82), box(-46, 60, 100, 176, 68, 82)],
+  // below it
+  'red-door': [box(100, 250, 126, 244, -52, 74), box(108, 160, 62, 126, -52, 38)],
+  'hum-street': [box(10, 135, 120, 248, -210, -62)],
+  'the-well': [box(-62, 64, 100, 236, -62, 56), box(-62, 54, 176, 226, 56, 82)],
+  'coffin-row': [box(-190, -62, 100, 215, -210, -42), box(-190, -62, 215, 248, -210, -60)],
+  'temple-street': [box(-180, -62, 88, 215, -42, 74)],
+  'foundry': [box(-190, -46, 62, 215, 82, 250), box(-140, -62, 62, 88, 38, 82)],
+  'drowned-market': [box(66, 206, 60, 126, 38, 176), box(66, 178, 60, 126, 176, 194)],
+  'sparrow-town': [box(166, 250, 126, 236, 74, 250), box(66, 250, 62, 126, 194, 250), box(206, 250, 62, 126, 74, 176), box(178, 250, 62, 126, 176, 194)],
+  'riverside': [box(-100, 100, 62, 100, -250, -42), box(-62, 100, 62, 88, -42, 38), box(-62, 66, 62, 82, 38, 82), box(-46, 66, 62, 82, 82, 151)],
+  'black-streets': [box(-160, -30, 0, 62, 60, 250)],
+  'first-station': [box(-110, 40, 0, 58, -210, 60)],
+  // above it
+  'hanging-village': [box(-250, -110, 248, 395, -215, -71), box(-204, -136, 320, 395, -71, -40)],
+  'white-wards': [box(-70, 70, 248, 410, -215, -108)],
+  'goodnight-bridge': [box(-100, 104, 320, 410, -108, -40), box(104, 205, 320, 385, -95, -40)],
+  'four-towers': [box(104, 205, 320, 385, -250, -95), box(70, 104, 320, 385, -250, -108), box(70, 155, 385, 470, -250, -108), box(104, 155, 385, 470, -108, -60)],
+  'kite-roofs': [box(155, 205, 385, 500, -250, 10)],
+  'cloud-gardens': [box(205, 250, 385, 500, -250, 30)],
+  'engine-row': [box(-250, -110, 395, 500, -250, -60)],
+};
+const holds = ({ min, max }: Box, { x, y, z }: Vec): boolean => x >= min.x && x < max.x && y >= min.y && y < max.y && z >= min.z && z < max.z;
+/** the district on whose ground that is, by its folder; null: open air over the gorge, or rock that is nobody's */
+export const groundOf = (p: Vec): string | null => Object.keys(TERRITORY).find((id) => TERRITORY[id]!.some((b) => holds(b, p))) ?? null;
+/** The district he is in, for its name: the dressed part he stands in, and between two of them the district whose ground it is. */
+export function named(p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null {
+  const card = whose(p, was, all); if (card) return card; const id = groundOf(p); return id === null ? null : all.find((c) => c.id === id) ?? null;
+}
