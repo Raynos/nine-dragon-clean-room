@@ -8,8 +8,8 @@ const spot = (x: number, z: number, facing: number, y: number = Y): Mark => ({ a
 const on = (x: number, z: number, facing: number): Mark => { const [a, c] = over(x, z); return spot(a, c, facing); }, [ax, az] = over(BRIDGE.from, 0), MID = (GAP[0] + GAP[1]) / 2;
 export const card: Card = {
   ...(STANDS ? { open: true as const } : {}), id: 'lantern-hoist', partOf: 'foundry', number: 11, name: 'The Foundry', stops: {},
-  // (the box is the cage's line only, else it would claim the ground of the terrace beside it and the air over the bridge; the bridge is his by `floor`)
-  box: box(HEAD.x - 2, SILL.x1 + .2, 158, 256, 152.8, 158), floor: [[-95.5, 131.5], [-52, 147], [-43.5, 150.5], [-47, 161], [-55, 159], [-97, 139]],
+  // (no higher than the bridge: with the cage's whole line in it, it claimed the street over the bridge at 250 m, and between the square and West Market the arrow turned back)
+  box: box(-95.5, -43, 158, 171, 130, 162), floor: [[-95.5, 131.5], [-52, 147], [-43.5, 150.5], [-47, 161], [-55, 159], [-97, 139]],
   walk: [box(-95.5, -43, 162, 171, 130, 162), /* the cage, all the way, and the boards above */ box(HEAD.x - 2, HEAD.x + 2, Y - 1, TOP + 5, HEAD.z - 2, HEAD.z + 2), box(SILL.x0 - .2, SILL.x1, TOP - 1, TOP + 5, GAP[0] - .2, GAP[1] + .2)],
   // the shed and the barrels painted on the platform, where the cage comes down
   unpainted: [box(-54, -44.6, Y + .1, Y + 5, 150.4, 160)],
