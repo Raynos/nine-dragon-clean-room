@@ -24,6 +24,8 @@ export const endless = (f: Foe): boolean => f.maxHp >= 1e6;
 export const known = (f: Foe): boolean => !(f as { hidden?: boolean }).hidden;
 export const named = (f: Foe): boolean => !!f.boss || f.warden || faceOf(f) !== null;
 /** how hard it is for him: grey, green, white, orange, red */
+/** so far above him (levels) that a skull stands beside the number: who comes at level 8 to where they are 19 has to see it before he strikes */ const SKULL = 5;
+export const skull = (foe: number, his: number): boolean => foe - his >= SKULL;
 export const threat = (foe: number, his: number): string => { const d = foe - his; return d <= -4 ? 'grey' : d <= -2 ? 'green' : d < 2 ? 'even' : d < 4 ? 'hard' : 'deadly'; };
 /** What a stroke is, and what he does against it, as the fight has it (combat/fighter.ts): nothing heavy can be parried, what is low passes under a
  *  jump, `inside` does not touch who stands close, a taut line can be cut. A feint looks like the blow it pretends to be */
@@ -81,7 +83,7 @@ export class Target {
       this.notches.replaceChildren(...(f.boss?.parts.slice(1) ?? []).map((p) => { const n = h('i'); n.style.left = `${100 * p.at}%`; return n; })); if (this.meterOf !== f) { this.meterOf = f; this.hp.root.hidden = endless(f); this.hp.set(f.maxHp, f.maxHp, 0); }
     }
     const act = f.act, open = f.broken, k = comesIn(fight, f);
-    say(this.level, String(f.level)); this.level.dataset.is = threat(f.level, fight.fighter.level); say(this.name, f.name); say(this.rank, f.boss?.under ?? (f.warden ? 'Warden' : endless(f) ? '' : RANK[f.rank])); this.hp.set(f.hp, f.maxHp, dt);
+    say(this.level, String(f.level)); this.level.dataset.is = threat(f.level, fight.fighter.level); this.level.classList.toggle('skull', skull(f.level, fight.fighter.level)); say(this.name, f.name); say(this.rank, f.boss?.under ?? (f.warden ? 'Warden' : endless(f) ? '' : RANK[f.rank])); this.hp.set(f.hp, f.maxHp, dt);
     put(this.stagger.firstElementChild as HTMLElement, 'transform', `scaleX(${f.stagger.toFixed(3)})`); this.root.classList.toggle('broken', open);
     this.cast.classList.toggle('on', open || (named(f) && !!act && !act.tell.done)); put(this.cast.firstElementChild as HTMLElement, 'transform', `scaleX(${open ? 0 : k.toFixed(3)})`); say(this.cast.lastElementChild as HTMLElement, open ? 'Staggered' : act ? act.a.name : ''); this.cast.classList.toggle('heavy', !open && !!act?.a.heavy);
   }

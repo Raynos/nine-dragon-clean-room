@@ -8,7 +8,7 @@ import { h, put, say } from './dom';
 import type { Seen } from './hud';
 import { teaches, type Learned } from './answers';
 import { aside, type Frame } from './aside';
-import { answer, breathless, comesIn, endless, fights, holdsOnce, known, named, pressNow, threat } from './target';
+import { answer, breathless, comesIn, endless, fights, holdsOnce, known, named, pressNow, skull, threat } from './target';
 
 /** so many names at most, no further than this (m), and one who has not seen him only from near by */
 const NAMES = 10, FULL = 3, FAR = 32, ASLEEP = 16;
@@ -126,7 +126,7 @@ export class Over {
       // (nobody is given away through a wall: looked for a few times a second)
       if ((p.look -= dt) <= 0) { p.look = 0.18; const c = camera.position, dx = f.pos.x - c.x, dy = top - 0.4 - c.y, dz = f.pos.z - c.z, l = Math.hypot(dx, dy, dz); p.seen = l < 0.5 || !fight.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l - 0.5); }
       p.el.hidden = !on; p.top = NaN; if (!on) continue; const near = Math.max(0.72, Math.min(1, 1.15 - camera.position.distanceTo(f.pos as Vector3) / 40));
-      p.big = big.has(f) || f.rank !== 'common' || named(f) || (!f.awake && men.length < 5); p.el.classList.toggle('small', !p.big); p.el.classList.toggle('hid', !p.seen); p.el.classList.toggle('asleep', !f.awake); p.el.classList.toggle('broken', f.broken); say(p.level, String(f.level)); p.level.dataset.is = threat(f.level, fight.fighter.level);
+      p.big = big.has(f) || f.rank !== 'common' || named(f) || (!f.awake && men.length < 5); p.el.classList.toggle('small', !p.big); p.el.classList.toggle('hid', !p.seen); p.el.classList.toggle('asleep', !f.awake); p.el.classList.toggle('broken', f.broken); say(p.level, String(f.level)); p.level.dataset.is = threat(f.level, fight.fighter.level); p.level.classList.toggle('skull', skull(f.level, fight.fighter.level));
       // (the names of two who stand close stand one above the other)
       let up = 0; if (p.seen) { const wide = (p.big ? 122 : 62) * near, tall = (p.big ? 33 : 22) * near; for (let i = 0; i < 16 && taken.some((o) => Math.abs(o.x - v.x) < (o.w + wide) / 2 && v.y - up > o.y - o.h && v.y - up - tall < o.y); i++) up += 6; taken.push({ x: v.x, y: v.y - up, w: wide, h: tall }); } p.lift += (up - p.lift) * Math.min(1, dt * 9);
       if (this.covered(v.x, v.y - p.lift, (p.big ? 61 : 31) * near, 34 * near)) { p.el.hidden = true; continue; }

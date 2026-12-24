@@ -20,6 +20,8 @@
 /* his level: a brass lozenge */
 .mmo-level { position: relative; display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 3px; box-sizing: border-box; font-size: 13px; font-weight: 750; line-height: 1; color: #1b1210; background: linear-gradient(#ffe3a6, #d3a650 55%, #94692c); border-radius: 3px; box-shadow: 0 0 0 1px #0b0708; }
 .mmo-level[data-is=grey] { background: linear-gradient(#b8b4ac, #7f7a72); } .mmo-level[data-is=green] { background: linear-gradient(#bfe6a5, #5f9c4a); } .mmo-level[data-is=hard] { background: linear-gradient(#ffc08a, #e0702a); } .mmo-level[data-is=deadly] { color: #fff; background: linear-gradient(#ff6f5c, #a81d14); }
+/* (five levels above him and more: a skull before the number, as text and not as a coloured little picture) */
+.mmo-level.skull { flex: none; grid-auto-flow: column; gap: 3px; padding: 0 5px 0 4px; } .mmo-level.skull::before { content: "\2620\FE0E"; font: 700 1.3em/1 system-ui, sans-serif; }
 
 /* ---- he himself, top left */
 .mmo-me { position: absolute; left: var(--l); top: var(--t); display: flex; align-items: center; }
@@ -95,7 +97,7 @@
 .mmo-city { display: none; } .whole .mmo-sheet { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; } .mmo-map.whole canvas { width: 100%; height: min(calc(100vh - 170px), 860px); } .mmo-map.whole { width: min(calc(100vw - 40px), 1500px); }
 .whole .mmo-city { display: flex; flex-direction: column; align-self: start; gap: 9px; padding: 14px 16px 16px; background: #0c0809; border: 1px solid var(--brass-dark); border-radius: 6px; } .mmo-city strong { font-size: 21px; color: var(--brass-lit); } .mmo-city span { margin-top: -6px; font-size: 14px; color: var(--dim); } .mmo-city p { margin: 0; font-size: 14.5px; } .mmo-city .goal { color: #ffcf5a; font-weight: 650; } .mmo-city .him { font-weight: 650; } .mmo-city .dim { color: var(--dim); } .mmo-city button { min-height: 42px; color: #1b1210; background: linear-gradient(#ffe3a6, #d3a650); } .mmo-city button:disabled { color: var(--dim); background: #1a1213; cursor: default; }
 /* a district far above his level: on the map's card, on the large name and under the round map */
-.mmo-city span b { font-weight: inherit; } .mmo-city span b.above, .mmo-city p.above, .mmo-toast small.above, .mmo-zone.above { color: #ff8f7d; } .mmo-city p.above { font-weight: 650; } .mmo-city p.boss { color: #ffb48f; font-weight: 650; }
+.mmo-city span b { font-weight: inherit; } .mmo-city span b.above, .mmo-city p.above, .mmo-toast small.above, .mmo-toast strong.above, .mmo-zone.above { color: #ff8f7d; } .mmo-city p.above { font-weight: 650; } .mmo-city p.boss { color: #ffb48f; font-weight: 650; }
 .mmo-map footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 10px; font-size: 14px; } .mmo-map footer span { display: flex; align-items: center; gap: 7px; } .mmo-map footer i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #000; } .mmo-map footer i.square { border-radius: 1px; rotate: 45deg; }
 .touch .mmo-disc, .touch .has-bag .mmo-medal, .touch .has-bag .mmo-track { pointer-events: auto; } .mmo-map header em { flex: 1; font-style: normal; font-size: 14px; white-space: pre; color: var(--ink); }
 
