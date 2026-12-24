@@ -4,6 +4,7 @@ import { Hand } from '../../src/combat/bot';
 import type { Action } from '../../src/core/input';
 import { Rng } from '../../src/core/rng';
 import { open, type Bout } from '../../src/kit/bout';
+import type { Nav } from '../../src/foes/nav';
 import { block } from '../../src/kit/grey';
 import { M } from '../../src/metrics';
 import { ShekFight, type ShekEvent } from '../../src/one/m8/shek';
@@ -13,9 +14,9 @@ const V = (x: number, z: number) => ({ x, y: 0, z });
 const yard = { id: 'shek', level: 8, yard: () => ({ solids: [block(-9, 9, -1, 0, -10, 10, 'floor'), block(-9, -8.4, 0, 3, -10, 10), block(8.4, 9, 0, 3, -10, 10), block(-9, 9, 0, 3, -10, -9.4), block(-9, 9, 0, 3, 9.4, 10)], spawn: { x: 0, y: 0, z: 5 }, facing: Math.PI }) } as unknown as Bout;
 const WHERE = { at: V(0, -2), trough: V(0, -7.4), pipe: V(2.2, -8.6), spots: [V(-6, 5), V(6, 5), V(-6.5, -3), V(6.5, -3)] };
 type Fight = Awaited<ReturnType<typeof bout>>;
-async function bout(seed: number, tries = 0) {
+async function bout(seed: number, tries = 0, nav?: Nav) {
   const s = await open(yard, seed), told: { e: ShekEvent['type']; t: number }[] = [], hand = new Hand(), look = { yaw: 0, pitch: 0 }; let t = 0;
-  const w = new ShekFight(s.fight, { ...WHERE, tries, on: (e) => told.push({ e: e.type, t }) });
+  const w = new ShekFight(s.fight, { ...WHERE, tries, ...(nav ? { nav } : {}), on: (e) => told.push({ e: e.type, t }) });
   return { ...s, w, told, hand, look, rng: new Rng(seed), get t() { return t; }, step() { hand.now += M.tick; s.fight.tick(hand, look); w.tick(); t += M.tick; }, count: (e: ShekEvent['type']) => told.filter((x) => x.e === e).length };
 }
 const played = async (seed: number, o: Who, tries = 0, secs = 260) => { const b = await bout(seed, tries), think = player(b, o); while (b.w.state === 'on' && b.t < secs) { think(); b.step(); } return b; };
@@ -78,3 +79,7 @@ describe('Brother Shek', () => {
   }, 60_000);
   it('leaves nothing of itself behind', async () => { const b = await bout(1); b.w.stop(); expect(b.fight.moves).toBeNull(); expect(b.fight.foes).toHaveLength(0); expect(b.fight.fighter.instead).toBeNull(); }, 60_000);
 });
+it('is there and can be beaten though the ways he was given know nothing of his yard: he and the pipe were lost as they landed, and "Cut the pipe" stood there for good', async () => {
+  const b = await bout(3, 0, { nearest: () => null, path: () => null, lineClear: () => false } as unknown as Nav); for (let i = 0; i < 60 * 5; i++) b.step(); expect(b.w.foe.alive).toBe(true); expect(b.w.pipe.alive).toBe(true); expect(b.w.dries).toBe(false);
+  const think = player(b, WHO.knows); while (b.w.state === 'on' && b.t < 260) { think(); b.step(); } expect(b.w.stage).toBeGreaterThan(1);
+}, 120_000);

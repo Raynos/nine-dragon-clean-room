@@ -352,6 +352,7 @@ export const FOES = {
   /** (a hero in the middle of a jump has no way to them either: an arrow only counts for that once there has been none for this long, s) */
   /** s without a way for whoever was sent for a fight, and can't get home either: he counts as beaten */ cutOff: 12,
   loseSure: 1,
+  /** a mission's man put in before the ground is there: how deep a floor may lie (m), how near a way on foot (m), after how long (s) he looks for ways on the floor so far round him (m), and after how long he comes to the hero instead */ early: { below: 12, ways: 4, lays: 3, round: 12, secs: 10 },
   loseShot: 1.5,
   /** a man on a perch ducks what comes from further than he can shoot, and this */
   duck: 3,

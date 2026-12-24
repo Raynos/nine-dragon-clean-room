@@ -16,7 +16,7 @@ import type { SafetyLine } from '../move/line';
 import { afar, FOES, KINDS, type Attack, type Kind, type KindId } from './data';
 import { IDLE, Restless } from './idle';
 import { WHOLE, type Grip, type Mind, type OwnKind } from './mind';
-import { pathLength, type Nav, type Way } from './nav';
+import { GridNav, pathLength, type Nav, type Way } from './nav';
 import { mindFor, variantKind, visitor, type VariantId } from './variants';
 import { endless } from '../core/ends';
 
@@ -260,7 +260,7 @@ export class Foe {
   /** which of its den it is; none: a friend who came */
   place = -1;
   /** the ground it knows: its own District's, in the city */
-  readonly nav: Nav;
+  nav: Nav;
 
   get alive(): boolean { return this.st !== 'dead'; }
   /** the hero can hurt it, hook it, aim at it */
@@ -442,6 +442,7 @@ export class Foe {
   // ---------------------------------------------------------------- one tick
   tick(): void {
     if (this.gone) return; // taken away by another foe's tick
+    if (this.early >= 0) return this.awaits();
     this.stT += DT;
     if (this.yielded && this.alive) { this.want.speed = 0; this.mind?.out?.(); return; }
     if (this.fight.fighter.paired === this) {
@@ -1073,7 +1074,29 @@ export class Foe {
     this.enter('fight');
     this.fight.emit({ type: 'rise', foe: this });
   }
+  /** s that he waits at his place for a floor and a way on foot; -1: he is there */ private early = -1; /** he has looked for ways of his own */ private laid = false; /** put beside the hero in the end, where no way on foot was ever found */ private footless = false;
+  /** he is not there yet: his ground isn't */ get waitsForGround(): boolean { return this.early >= 0; }
+  /** A mission's man (sent for this fight, of no gang) whom the ground let fall before anybody struck him: a page opened straight in his fight puts him in before the floor or the ways are there.
+   *  He counted as lost, and the fight had no end: Brother Shek, 24 December 2026. A side story's men have a gang and their own rule (zone/stories/band.ts) */
+  private get tooEarly(): boolean { return this.committed && !this.den && !this.boss && !this.raid && !this.thrown && this.hurtAt === -Infinity; }
+  private stays(at: Vec): void {
+    Object.assign(this.pos, at); this.vel.x = this.vel.y = this.vel.z = 0; this.want.speed = 0; this.grounded = false; this.peak = at.y; this.way = null; this.fight.phys.teleport(this.cap, at.x, at.y + BODY_C, at.z);
+  }
+  private awaits(): void {
+    const { fight: f, home, nav } = this, { below } = FOES.early; this.early += DT; const there = !!f.phys.below(home.x, home.y + 0.5, home.z, below);
+    if (there && nav.nearest(home, FOES.early.ways)) { this.early = -1; return this.stays(home); }
+    // (a floor and no way on it: somebody asked for the ways of a room before it was there, and he knows only the city's. He gets the floor round him)
+    if (there && !this.laid && this.early > FOES.early.lays) { this.laid = true; const { x, y, z } = home, r = FOES.early.round, own = new GridNav(f.phys, { min: { x: x - r, y: y - 1.5, z: z - r }, max: { x: x + r, y: y + 2.4, z: z + r } }); if (own.nearest(home, FOES.early.ways)) { this.nav = own; this.early = -1; return this.stays(home); } }
+    if (this.early < FOES.early.secs) return this.stays(home);
+    // (a fight without an end is worse than a man who only fights where he stands: he comes to the hero)
+    const h = f.hero.pos, d = this.kind.radius + 1.2, yaw = f.hero.facing, by = [0, 1.6, -1.6, 3.1].map((a): Vec => ({ x: h.x + Math.sin(yaw + a) * d, y: h.y + M.bodySkin, z: h.z + Math.cos(yaw + a) * d })).find((p) => f.phys.below(p.x, p.y + 0.5, p.z, 1.5) && f.clear(this.up(h), this.up(p)));
+    if (!by || !f.hero.grounded) return this.stays(home);
+    this.early = -1; this.footless = true; const at = this.speed > 0 ? by : there ? home : by; this.home = { ...at }; this.stays(at); console.warn(`${this.name} has no way on foot at his place: he stands beside the hero`);
+  }
+  private up(p: Vec): Vec { return { x: p.x, y: p.y + 1.2, z: p.z }; }
+
   private die(cause: Cause, /* (lost is lost: the ground was missing under him, and nobody beat him) */ credited = cause === 'hero' || cause === 'talisman' || (cause !== 'lost' && this.fight.time - this.hurtAt < 8)): void {
+    if (cause === 'lost' && !credited && this.tooEarly) { this.early = 0; return this.stays(this.home); }
     if (this.boss?.routed && !this.yielded && (cause === 'fall' || cause === 'lost')) {
       this.hp = Math.max(this.hp, this.least + 1);
       this.cancelRoute();
@@ -1186,6 +1209,7 @@ export class Foe {
         if (now === 'up') { this.thrown = false; this.enter('stagger'); }
       }
     }
+    if (this.alive && this.home.y - this.pos.y > FOES.early.below && this.tooEarly && !f.phys.below(this.pos.x, this.pos.y + 0.5, this.pos.z, FOES.early.below)) return this.die('lost');
     if (this.pos.y < KILL_Y && this.alive) this.die(this.thrown && this.fight.time - this.hurtAt < 8 ? 'fall' : 'lost'); // (thrown over the edge by the hero is a fall like any other)
     this.watch(w);
   }
@@ -1251,7 +1275,7 @@ export class Foe {
     this.way = null;
     this.peak = this.pos.y;
     // come down somewhere no foot goes: back onto the floor beside it, or it is gone
-    if (this.alive && !this.nav.nearest(this.pos, 0.9)) {
+    if (this.alive && !this.footless && !this.nav.nearest(this.pos, 0.9)) {
       const back = this.nav.nearest(this.pos, 4);
       if (!back) return this.die('lost');
       Object.assign(this.vel, this.lob(back, 0.4));
