@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { SharedMeshes } from '../../src/draw/shared';
 import { tilesOf } from '../../src/draw/tiles';
-import { whole } from '../../src/look/far/cells';
+import { dearest, whole } from '../../src/look/far/cells';
 import { inOrder, range, ready } from '../../src/look/far/hand-over';
 import { Shape } from '../../src/look/parts/shape';
 
@@ -19,4 +19,9 @@ test('a shared mesh can draw a part of a piece, and all of it again', async () =
   await ready(); const [o] = tilesOf(row().build(), 16).map((g) => inOrder(g)), shared = new SharedMeshes(new THREE.MeshBasicMaterial(), { vertices: 64, indices: 64 }); shared.add('a', o!.geometry, new THREE.Matrix4());
   const is = info(shared), all = is.count, near = range(o!, 0), far = range(o!, 60);
   shared.part('a', ...far); expect(is.start).toBe(far[0]); expect(is.count).toBe(far[1]); expect(far[1]).toBeLessThan(near[1]); shared.part('a', ...near); expect(is.count).toBe(near[1]); expect(near[1]).toBeLessThanOrEqual(all);
+});
+test('of the tiles that wait, the one comes first that saves the most from where he stands', () => {
+  const at = (x: number, triangles: number, seen = true) => ({ low: [x, 0, 0], high: [x + 10, 10, 10], triangles, seen }), near = (low: readonly number[]): number => Math.max(0, low[0]!);
+  expect(dearest([], near)).toBe(-1); expect(dearest([at(0, 90_000), at(30, 20_000), at(150, 40_000)], near)).toBe(2);
+  expect(dearest([at(30, 60_000), at(150, 20_000)], near)).toBe(0); expect(dearest([at(150, 90_000, false), at(150, 20_000)], near)).toBe(1); expect(dearest([at(0, 5), at(5, 9)], near)).toBe(0);
 });

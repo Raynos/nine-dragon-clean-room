@@ -24,7 +24,9 @@ import { rockMaterial, rockSheets } from '../../look/green/cliff';
 import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../../look/green/leaf-material';
 import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '../../look/parts/boards';
 import { paneMaterial, paneMesh } from '../../look/parts/panes';
-import { ordered, rest, whole } from '../../look/far/cells';
+import { turn as share } from '../../core/breath';
+import { bounded } from '../../draw/bounds';
+import { dearest, ordered, rest, whole } from '../../look/far/cells';
 import { HandOver, range, thinning, type Many, type Ordered } from '../../look/far/hand-over';
 import { MANY } from '../../look/kit/blocks';
 import { CityAir } from '../../look/light/air';
@@ -51,6 +53,8 @@ import type { Extra, Game } from '../../../pages/one/types';
 
 /** a tile that waits for its order: how it is then put in its place, and what draws a part of it from then on */
 interface Tile { /** for whoever has to look for it */ name: string; geometry: THREE.BufferGeometry; many?: Many; puts(o: Ordered): (start: number, count: number) => void }
+/** a tile that is not in order yet, and is drawn whole */
+interface Waits { q: In; tile: Tile; low: number[]; high: number[]; triangles: number }
 interface Thin { order: Ordered; low: number[]; high: number[]; part(start: number, count: number): void }
 interface In { /** the streets that its lamps hang on (streets.ts) */ streets?: District; /** burning while its power is gone */ candles?: Candles; /** the place of its first lamp among all of them; -1 until it is lit */ first: number; /** its tiles in order, more and more of them */ thin: Thin[]; card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes'; /** its nets are the hero's too */ nets?: true; /** does the lens see it (Card.unseen)? Its people rest when not */ seen: boolean; awake: boolean; /** pictures that it is still drawn in whole, seen or not: so its shaders are there before he sees it */ fresh: number; /** and what is culled again after these */ culled: THREE.Object3D[]; /** he came near on foot: what of it isn't in the picture yet (entering.ts) */ entering: Entering | null }
 export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** nothing is seen yet: whatever comes in now would only keep the cover closed (it waits for every shader that is asked for) */ covered(): boolean; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null; /** a number that changes when cells of the city come or go */ cells(): number }
@@ -62,7 +66,7 @@ const /** so much longer is the list of a tile in order; where that isn't enough
 /** the darkest that anything in the city looks: slate blue, where a white wall under a lamp gives back about 1 (CityLight.shade) */ const SHADE = [.09, .108, .138] as const;
 export class Dress {
   readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
-  private readonly cards: readonly Card[]; /** where the eye is, for all that gets thinner */ readonly over = new HandOver(); private readonly tiles: { q: In; tile: Tile }[] = []; private orders = false; private ended = false;
+  private readonly cards: readonly Card[]; /** where the eye is, for all that gets thinner */ readonly over = new HandOver(); private readonly tiles: Waits[] = []; private orders = false; private ended = false;
   constructor(private readonly city: City, /** closed (edge.ts) */ private readonly ways: readonly Way[] = [], cards: readonly Card[] = CARDS) {
     this.sent = new Uploaded(city.renderer); this.cards = [...cards, ...(ways.length ? [gatesCard(ways)] : []), ...(cards === CARDS && skylineOf() ? [skylineCard] : [])];
     // (its lights stand in a scene of their own that nobody draws: in the city's they would light the plain city as well)
@@ -181,20 +185,21 @@ export class Dress {
       const solid = looks.ground?.solids, body = solid?.length ? this.city.solid(solid.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))) : null;
       if (looks.look?.lens?.length) own.push(this.city.veils(looks.look.lens.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))));
       const flames = looks.candles?.length ? candles(looks.candles) : undefined; if (flames) { this.lit(flames.mesh.material as THREE.Material); group.add(flames.mesh); own.push(flames); }
-      const q: In = { ...(flames && { candles: flames }), first: -1, card, looks, group, body, own, moves, thin: [], seen: true, awake: true, fresh: card.unseen ? FRESH : 0, culled: [], entering: slowly ? new Entering(group) : null }; this.city.scene.add(group); this.all.set(card.id, q); this.again.over(card.id); this.tiles.push(...tiles.map((tile) => ({ q, tile }))); void this.order(); if (!slowly) this.city.hides(card, true); else { this.took[card.id] = Math.round(performance.now() - t); await turn(); if (this.all.get(card.id) !== q) return; } this.relit(); this.took[card.id] = Math.round(performance.now() - t);
+      const q: In = { ...(flames && { candles: flames }), first: -1, card, looks, group, body, own, moves, thin: [], seen: true, awake: true, fresh: card.unseen ? FRESH : 0, culled: [], entering: slowly ? new Entering(group) : null }; this.city.scene.add(group); this.all.set(card.id, q); this.again.over(card.id); this.tiles.push(...tiles.map((tile) => { const { geometry: g } = tile, { min, max } = (g.boundingBox ?? bounded(g).boundingBox)!; return { q, tile, low: [min.x + at.x, min.y + at.y, min.z + at.z], high: [max.x + at.x, max.y + at.y, max.z + at.z], triangles: g.index!.count / 3 }; })); void this.order(); if (!slowly) this.city.hides(card, true); else { this.took[card.id] = Math.round(performance.now() - t); await turn(); if (this.all.get(card.id) !== q) return; } this.relit(); this.took[card.id] = Math.round(performance.now() - t);
     } catch (e) { console.warn(`the city goes on without the look of ${card.id}:`, e); this.all.set(card.id, 'broken'); if (didNotCome(e)) this.again.missed(card.id, this.seconds); else this.again.over(card.id); /* (the city's own pieces there are drawn again) */ this.city.hides(card, false); } finally { this.busy = false; }
   }
-  /** One tile after the other, as long as there are any. One that fails stays whole, and the next one comes */
+  private soonest(): Waits | undefined { const i = dearest(this.tiles.map(({ low, high, triangles, q }) => ({ low, high, triangles, seen: q.seen })), (low, high) => this.over.near(low, high)); return i < 0 ? undefined : this.tiles.splice(i, 1)[0]; }
+  /** One tile after the other, as long as there are any, and first whichever saves the most. One that fails stays whole, and the next one comes */
   private async order(): Promise<void> {
     if (this.orders || typeof Worker === 'undefined') return; this.orders = true;
-    try {
-      for (let next = this.tiles.shift(); next; next = this.tiles.shift()) {
+    /* (two at a time: the worker has the next one already while the last goes into the picture) */ const one = async (): Promise<void> => {
+      for (let next = this.soonest(); next; next = this.soonest()) {
         const { q, tile } = next, here = (): boolean => !this.ended && this.all.get(q.card.id) === q; if (!here()) continue;
         let order: Ordered; try { order = await ordered(tile.geometry, tile.many); } catch (e) { if (this.ended) return; const { index, attributes } = tile.geometry; console.warn(`${q.card.id}, ${tile.name}: a tile of ${(index?.count ?? 0) / 3} triangles (${attributes.position?.array.constructor.name}, ${Object.keys(attributes).join(' ')}) is drawn whole at every distance:`, e); continue; }
-        if (!here()) { order.geometry.dispose(); continue; }
+        await share(); if (!here()) { order.geometry.dispose(); continue; }
         const { x, y, z } = q.looks.at ?? { x: 0, y: 0, z: 0 }, { min, max } = order.geometry.boundingBox!; q.thin.push({ order, low: [min.x + x, min.y + y, min.z + z], high: [max.x + x, max.y + y, max.z + z], part: tile.puts(order) });
       }
-    } finally { this.orders = false; }
+    }; try { await Promise.all([one(), one()]); } finally { this.orders = false; }
   }
   /** A district may be there before the hero is: its nets go to him as soon as both are */
   private nets(q: In): void {

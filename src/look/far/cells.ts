@@ -41,5 +41,13 @@ async function asks(g: THREE.BufferGeometry, many?: Many): Promise<Ordered> {
   const { levels, low, high, ...made } = await new Promise<NonNullable<Answer['made']>>((yes, no) => { waits.set(id, { yes, no }); worker!.postMessage(order, [order.index.buffer, ...order.attrs.map((a) => a.array.buffer)] as ArrayBuffer[]); });
   const geometry = drawn(made); geometry.boundingBox = new THREE.Box3(new THREE.Vector3(...low as [number, number, number]), new THREE.Vector3(...high as [number, number, number])); geometry.boundingSphere = geometry.boundingBox.getBoundingSphere(new THREE.Sphere()); return { geometry, levels };
 }
+/** what a tile in order draws of its triangles from so far off (m), as a part of all of them: 40 tiles of the Night Market, the Red Door and the Drowned Market, 24 December 2026 */
+const DRAWS = [[256, .1], [128, .18], [64, .3], [24, .55]] as const;
+export interface Waiting { /** its box in the city */ low: readonly number[]; high: readonly number[]; triangles: number; /** he sees its district */ seen: boolean }
+/** Which of those that wait comes first: the one that saves the most triangles from where he stands. They came in the order of their districts, and on the way down into the market 125 waited
+ *  6 s after he stood there, all drawn whole, the far ones too: up to 5 million triangles in a picture. `near`: how far off a box is */
+export function dearest(all: readonly Waiting[], near: (low: readonly number[], high: readonly number[]) => number): number {
+  let best = -1, most = -1; for (const [i, t] of all.entries()) { const d = near(t.low, t.high), saves = t.triangles * (1 - (DRAWS.find(([from]) => d >= from)?.[1] ?? 1)) * (t.seen ? 1 : .1); if (saves > most) { most = saves; best = i; } } return best;
+}
 /** nobody needs it now: the worker and its memory go */
 export const rest = (): void => { breaks(new Error('no longer needed')); };
