@@ -1,7 +1,8 @@
-// Reads a head that tools/faces/pack.py made: 16-bit places, moves kept only where the skin moves, three pictures.
+// Reads a head that tools/faces/pack.py made: 16-bit places, moves kept only where the skin moves, three pictures. On the site its shapes are packed once more (tools/packed-heads.ts).
 // Millimetres in the file, metres on the page. Y is up, the face looks along +Z, the origin lies between the eyes.
 import { Few } from './few';
 import { atOnce, between } from '../core/breath';
+import { unpack } from '../core/packed';
 import * as THREE from 'three/webgpu';
 import { whole } from '../look/let-go';
 import { compressed } from '../look/pictures';
@@ -70,7 +71,7 @@ async function load(name: string, sizes: string[]): Promise<Head> {
   const get = async (f: string): Promise<Response> => { const r = await fetch(url(`${name}/${f}`)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
   const info = get('head.json').then((r) => r.json() as Promise<HeadFile>);
   const [file, bins, color, detail, mask, teeth, locks] = await Promise.all([
-    info, Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()))),
+    info, Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()).then(unpack))),
     picture(`${name}/color${size}.ktx2`, true), picture(skinOf(name, `detail${size}`), false), picture(`${name}/mask${size}.ktx2`, false), picture(`${name}/teeth.webp`, true), info.then((f) => picture(f.cards ? 'cards.webp' : 'locks.webp', false)),
   ]);
   return { file, data: Object.fromEntries(sizes.map((f, i) => [f, bins[i]])), color, detail, mask, teeth, locks };

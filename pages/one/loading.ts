@@ -13,7 +13,7 @@ const PARTS: readonly Part[] = ['files', 'streets', 'people', 'shaders', 'lamps'
 /** how much of the sum each is. The curve makes time of it, so these only have to be about right */
 const WEIGH: Counts = { files: .25, streets: .3, people: .12, shaders: .28, lamps: .05 };
 /** the square, opened for the first time (measured, 23 December 2026), and a journey from there to the next district */
-export const FIRST: Took = { of: { files: 63e6, streets: 525, people: 45, shaders: 160, lamps: 140 }, curve: [0, .01, .06, .1, .13, .2, .3, .38, .47, .52, .54, .56, .6, .65, .72, .78, .82, .85, .88, .92, .95] };
+export const FIRST: Took = { of: { files: 62e6, streets: 525, people: 45, shaders: 160, lamps: 140 }, curve: [0, .01, .06, .1, .13, .2, .3, .38, .47, .52, .54, .56, .6, .65, .72, .78, .82, .85, .88, .92, .95] };
 export const ROAD: Took = { of: { files: 6e6, streets: 260, people: 12, shaders: 30, lamps: 128 }, curve: Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS) };
 
 /** Of so many expected, n are there: 0 to 1. The last tenth is never quite full, however many more come: only whoever knows that all are there may say so */
