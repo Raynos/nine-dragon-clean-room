@@ -11,7 +11,7 @@ afterEach(() => { vi.restoreAllMocks(); looksOf.mockReset(); });
 function city(): { goes(s: number, x?: number): Promise<number>; is(): unknown; dress: InstanceType<typeof Dress> } {
   const card = { id: 'here', box: { min: { x: -50, y: 0, z: -50 }, max: { x: 50, y: 10, z: 50 } } }, all = new Map<string, unknown>();
   const dress = Object.assign(Object.create(Dress.prototype) as object, { all, cards: [card], again: new Again(), coming: new Map(), tiles: [], blown: [], took: {}, seconds: 0, busy: false, guests: false, stale: { tick: () => false }, over: { look() {}, near: () => 0 }, holds: new THREE.Scene(),
-    make: () => Promise.resolve(new THREE.Group()), tends() {}, to: null, till: 0, order() {}, relit() {}, nets() {}, enters() {}, key: { draw() {} }, indoors: { settles() {}, draw() {} }, air: { follow() {}, hours: { sun: { shadow: {} }, hour: { sun: [0] } } },
+    make: () => Promise.resolve(new THREE.Group()), tends() {}, to: null, till: 0, order() {}, relit() {}, nets() {}, enters() {}, key: { draw() {} }, lent: { draw() {} }, indoors: { settles() {}, draw() {} }, air: { follow() {}, hours: { sun: { shadow: {} }, hour: { sun: [0] } } },
     city: { scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(60), covered: () => false, game: () => null, cells: () => 0, hides() {} } }) as unknown as InstanceType<typeof Dress>;
   return { dress, is: () => all.get('here'), async goes(s, x = 0) { for (let t = 0; t < s; t += .5) { dress.draw(new THREE.Vector3(x, 1, 0), .5); await new Promise((r) => { setTimeout(r, 0); }); } return looksOf.mock.calls.length; } };
 }

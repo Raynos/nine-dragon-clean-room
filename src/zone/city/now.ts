@@ -2,13 +2,14 @@
 import type { Vec } from '../../core/hook';
 import type { Ground } from '../grounds';
 import type { Air, Burns } from './indoors';
+import type { Lends } from './lent';
 import type { CityGround } from './stream';
 
 type Where = (at: Vec) => Ground | null;
 type Comes = (at: Vec) => Promise<void>;
 type Stands = (id: string) => boolean;
 /** all of it has to be said: what was left out here once made people sit in the air again, and nothing showed it */
-interface Dressed { /** the ground of the district at a place */ where: Where; /** the grounds that have something near that place (beside.ts); left out (tests): none */ beside?: (at: Vec) => readonly Ground[]; /** the districts by a place are in, look and all */ round: Comes; /** does all of that district's look stand there, drawn and solid? */ stands: Stands; anew?: (mission: string) => Promise<void>; phone: boolean; weather: Weather; /** a district's power, off or on again; false: it has none here, or it is day and nothing would show it */ power(id: string, on: boolean, secs?: number): boolean; /** he is in a room with these lamps, and the city round it isn't drawn; null: he is out again */ indoors(lamps: readonly Burns[] | null, sunless: boolean, air: Air | null): void }
+interface Dressed { /** the ground of the district at a place */ where: Where; /** the grounds that have something near that place (beside.ts); left out (tests): none */ beside?: (at: Vec) => readonly Ground[]; /** the districts by a place are in, look and all */ round: Comes; /** does all of that district's look stand there, drawn and solid? */ stands: Stands; anew?: (mission: string) => Promise<void>; phone: boolean; weather: Weather; /** a district's power, off or on again; false: it has none here, or it is day and nothing would show it */ power(id: string, on: boolean, secs?: number): boolean; /** he is in a room with these lamps, and the city round it isn't drawn; null: he is out again */ indoors(lamps: readonly Burns[] | null, sunless: boolean, air: Air | null): void; /** lamps of something that a story has put up outside; null: it is gone */ lends?(lamps: readonly Lends[] | null): void }
 /** What that mission changes in the city once it is over, now and without a load: its districts' cards, their pieces that are gone, their look. For a mission that is played on to its end in what it has
  *  left there. The save is not asked and does not hear of it. Under the dark, in pieces; done when all of it stands */
 export const anew = (mission: string): Promise<void> => by?.anew?.(mission) ?? Promise.resolve();
@@ -22,6 +23,8 @@ export const onPhone = (): boolean => by?.phone ?? false;
 /** `secs`: all of it goes in that time, whatever the hour; left out: street after street, and not by day */
 export const power = (id: string, on: boolean, secs?: number): boolean => by?.power(id, on, secs) ?? false;
 export const indoors = (lamps: readonly Burns[] | null, /** no window lets the sun in, and nothing of the city shades it */ sunless = false, /** a sky of the room's own */ air: Air | null = null): void => { by?.indoors(lamps, sunless, air); };
+/** the lamps of a house front or a yard that a story has put up in the city: the nearest four burn (lent.ts). null: it is gone again */
+export const lends = (lamps: readonly Lends[] | null): void => { by?.lends?.(lamps); };
 export const weather = (): Weather | null => by?.weather ?? null;
 /** Its floors and halls are in the picture: before that, whoever lives there would sit in the air. Where there is no city, nothing is waited for */
 export const stands: Stands = (id) => by?.stands(id) ?? true;

@@ -16,8 +16,11 @@ import { climbWall } from '../../look/kit/climb-wall';
 import { boardAtlas, boardMaterial, boardMesh } from '../../look/parts/boards';
 import { paneMaterial, paneMesh } from '../../look/parts/panes';
 import { type Paint, Shape } from '../../look/parts/shape';
+import { can, painted, plain, turned } from '../../look/things/make';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
 import type { HoldFace } from '../../move/catches';
+import { lends } from '../../zone/city/now';
+import type { Lends } from '../../zone/city/lent';
 import { as } from '../../zone/stories/as';
 import { AtDoor, Doorway } from '../m3/where';
 
@@ -70,11 +73,18 @@ export function cut(geo: THREE.BufferGeometry, planes: readonly Plane[]): THREE.
   return made;
 }
 
-const PLASTER: Paint = { scan: 'concrete-stained', tint: [.8, .78, .74], grime: .85, wet: .4 }, SLAB: Paint = { scan: 'concrete-plain', tint: [.62, .62, .62], grime: .8, wet: .5 }, POLE: Paint = { scan: 'wood-planks', tint: [.62, .5, .3], grime: .7, wet: .3 };
+const PLASTER: Paint = { scan: 'concrete-stained', tint: [.8, .78, .74], grime: .85, wet: .4 }, SLAB: Paint = { scan: 'concrete-plain', tint: [.62, .62, .62], grime: .8, wet: .5 }, TIN: Paint = painted([.1, .12, .11], { wet: .5, grime: .8 }), POLE: Paint = { scan: 'wood-planks', tint: [.62, .5, .3], grime: .7, wet: .3 };
+/** Storm lanterns on the yard's low wall and on the edge of every ledge: the wall's own bulbs all hang over and before the two, and their backs, which one looks at the whole way up, stayed black */
+const LANTERNS = [[1.7, .9, YARD - .12], [3, 20, -.3], [1.7, 31, -3.3], [.9, 40, -6.3]] as const, FLAME = [1, .7, .38] as const;
+function lantern(s: Shape, [x, y, z]: readonly [number, number, number]): void {
+  turned(s, [x, y, z], [[.085, 0], [.09, .02], [.09, .07], [.05, .09]], TIN, 10); can(s, [x, y + .17, z], .052, .15, plain([1, .72, .4], { glow: .9 }), 10); turned(s, [x, y + .25, z], [[.075, 0], [.08, .012], [.045, .06], [.02, .09], [0, .092]], TIN, 10);
+  for (const a of [0, 1, 2, 3]) { const u = Math.cos(a * Math.PI / 2 + .6) * .066, v = Math.sin(a * Math.PI / 2 + .6) * .066; s.tube([[x + u, y + .06, z + v], [x + u, y + .27, z + v]], .005, TIN, 4); } s.tube([[x - .075, y + .24, z], [x - .05, y + .4, z], [x + .05, y + .4, z], [x + .075, y + .24, z]], .005, TIN, 4);
+}
 /** what the cut leaves open, and what the front needs here: its end walls, the slab under the yard with a low wall round it, and a builders' scaffold on the roof opposite that carries the upper guard's walkway */
 function ends(s: Shape): void {
   for (const [y0, y1, z] of FACES) s.box([LEFT - .2, y0, BACK], [LEFT, y1, z], PLASTER, { skip: 'yZ' });
   s.box([LEFT - .2, -1.3, -2], [RIGHT, -.07, YARD], SLAB); for (const [a, b] of [[[LEFT - .2, 0, YARD - .2], [RIGHT, .9, YARD]], [[LEFT - .2, 0, 0], [LEFT, .9, YARD]], [[RIGHT - .2, 0, 0], [RIGHT, .9, YARD]]] as const) s.box(a, b, PLASTER);
+  for (const at of LANTERNS) lantern(s, at);
   for (const x of [-3.6, 1.2, 6, 10.8]) for (const z of [13.1, 14.9]) s.tube([[x, 7.2, z], [x, 34.9, z]], .06, POLE, 6);
   for (let y = 9.4; y < 33; y += 3) { for (const z of [13.1, 14.9]) s.tube([[-4, y, z + .08], [11.2, y + .05, z + .08]], .045, POLE, 5); for (const x of [-3.6, 1.2, 6, 10.8]) s.tube([[x + .08, y + .1, 12.8], [x + .08, y + .1, 15.2]], .04, POLE, 5); }
 }
@@ -82,8 +92,8 @@ function ends(s: Shape): void {
 /** what the page's own games have, and a test's have not */
 interface Dressed { screen?: { wear?: Wear }; light?: { now?: Weather }; view?: { makes?(o: THREE.Object3D): Promise<void> } }
 /** All of it that is seen, in its own metres; and its shaders, before it is seen */
-async function drawn(game: Game): Promise<{ group: THREE.Group; stop(): void }> {
-  const group = new THREE.Group(), own: { dispose(): void }[] = [], { screen, light, view } = game as unknown as Dressed, wear = screen?.wear, now = light?.now ?? weather(), { look } = climbWall(), house = look.shapes.house!, more = new Shape(); group.name = 'the wall under Station Road'; ends(more);
+async function drawn(game: Game): Promise<{ group: THREE.Group; lamps: readonly Lends[]; stop(): void }> {
+  const group = new THREE.Group(), own: { dispose(): void }[] = [], { screen, light, view } = game as unknown as Dressed, wear = screen?.wear, now = light?.now ?? weather(), { look, lamps } = climbWall(), house = look.shapes.house!, more = new Shape(); group.name = 'the wall under Station Road'; ends(more);
   const mesh = (g: THREE.BufferGeometry, by: THREE.Material, casts = true): void => { own.push(g, by); const m = new THREE.Mesh(g, by); m.castShadow = casts; m.receiveShadow = true; group.add(m); };
   if (wear) {
     const { panes, boards } = house, here = ([x, y, z]: readonly number[]): boolean => x! > LEFT + .1 && z! > BACK && y! < HIGH; mesh(cut(house.build(), [...PLANES, [2, YARD, -1]]), scanMaterial(wear.scans, wear.dirt, now)); mesh(more.build(), scanMaterial(wear.scans, wear.dirt, now));
@@ -94,9 +104,11 @@ async function drawn(game: Game): Promise<{ group: THREE.Group; stop(): void }> 
     if (look.awnings.triangles) mesh(cut(look.awnings.build(), PLANES), awningMaterial(await awningSheets(), { plain: false }).material);
     if (look.goods.triangles) mesh(cut(look.goods.build(), PLANES), goodsMaterial(await goodsSheets(), { plain: false }));
   }
-  group.visible = false; const stop = (): void => { group.removeFromParent(); for (const o of own) o.dispose(); }; return { group, stop, ...(view?.makes ? { made: view.makes(group) } : {}) };
+  group.visible = false; const stop = (): void => { group.removeFromParent(); for (const o of own) o.dispose(); }; return { group, lamps: [...lamps, ...LANTERNS.map(([x, y, z]) => ({ at: [x, y + .45, z] as const, colour: FLAME, power: 9 }))].filter(({ at: [x, y, z] }) => x > LEFT && z > BACK && y < HIGH).map((l) => { const [x, y, z] = l.at, p = FRONT.to(x, y, z); return { at: [p.x, p.y, p.z] as const, colour: l.colour, power: l.power * MORE }; }), stop, ...(view?.makes ? { made: view.makes(group) } : {}) };
 }
 
+/** in the old level lamps and lens were tuned for the wall alone; here the bright evening over the gorge stands beside it in the same picture */
+const MORE = 1.6;
 const NAME = 'the wall under Station Road';
 /** The wall in the city. `stands(true)`: it is there, solid and seen, and he climbs by its pipes. `game` is the game as the climb knows it, in the wall's metres */
 export class Cliff {
@@ -111,10 +123,11 @@ export class Cliff {
     this.game = as(at.game, { hero, place, enter: scene, said: (id: string, line?: string) => city.said(`m2/${id}`, line) } as unknown as Partial<Game>);
   }
   /** its picture, made while nobody looks */
-  readies(): Promise<void> { return (this.made ??= drawn(this.city).then(async (look) => { if (this.over) { look.stop(); return; } this.look = look; this.at.group.add(look.group); await (look as { made?: Promise<void> }).made; look.group.visible = !!this.body; })); }
+  readies(): Promise<void> { return (this.made ??= drawn(this.city).then(async (look) => { if (this.over) { look.stop(); return; } this.look = look; this.at.group.add(look.group); await (look as { made?: Promise<void> }).made; this.lit(!!this.body); })); }
+  /** seen, and its lamps burn */ private lit(yes: boolean): void { if (!this.look) return; this.look.group.visible = yes; lends(yes ? this.look.lamps : null); }
   private over = false; get on(): boolean { return this.body !== null; }
   stands(yes: boolean): void {
-    const { city } = this, hero = city.hero as unknown as Carrier, { phys } = city.fight; if (yes === this.on || (yes && this.over)) return; if (this.look) this.look.group.visible = yes;
+    const { city } = this, hero = city.hero as unknown as Carrier, { phys } = city.fight; if (yes === this.on || (yes && this.over)) return; this.lit(yes);
     if (yes) {
       this.body = phys.addStatic(inCity(solids())); phys.refreshQueries(); hero.catches.grips(NAME, grips()); const more = hero.moreHooks; this.was = { hooks: more, aboard: city.aboard };
       hero.moreHooks = (eye) => [...more(eye), ...this.irons.filter((a) => Math.hypot(a.x - eye.x, a.y - eye.y, a.z - eye.z) < hero.hookReach)]; /* (it stands in no district: the city's border does not fetch him from it) */ city.aboard = () => true; return;

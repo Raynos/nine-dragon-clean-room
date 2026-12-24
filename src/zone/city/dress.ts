@@ -43,6 +43,7 @@ import { Stale } from './stale';
 import { talkShown } from '../../game/talk-view';
 import { Indoors, SPARE } from './indoors';
 import { KEY, KeyLight } from './key-light';
+import { Lent } from './lent';
 import type { Ground } from '../grounds';
 import type { Extra, Game } from '../../../pages/one/types';
 
@@ -105,9 +106,9 @@ export class Dress {
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) sun.shadow.needsUpdate = true;
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye, sun.shadow.needsUpdate);
-    this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.key.draw(dt, this.air.light, this.spare < 0 ? -1 : this.spare + SPARE.length, talkShown());
+    this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.lent.draw(eye, this.air.light, this.spare, !!this.indoors.room); this.key.draw(dt, this.air.light, this.spare < 0 ? -1 : this.spare + SPARE.length, talkShown());
   }
-  /** he is in a room of a house (indoors.ts), and where its lamps are in the list */ readonly indoors = new Indoors(); private spare = -1; private readonly key = new KeyLight();
+  /** he is in a room of a house (indoors.ts), and where its lamps are in the list */ readonly indoors = new Indoors(); /** the same lamps, for what a story puts up outside */ readonly lent = new Lent(); private spare = -1; private readonly key = new KeyLight();
   /** Where he is being taken, until he is there: what stands there stays, though he still looks out from where he was. (It came in, went out again with the next picture and had to come once more: 23 December 2026) */
   private to: Vec | null = null; private till = 0;
   private far(eye: Vec, { box }: Card): number { return Math.min(away(eye, box), this.to ? away(this.to, box) : Infinity); }
