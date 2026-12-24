@@ -14,5 +14,5 @@ export const card: Card = {
   unpainted: [box(-219.8, -183.3, 400, 410.3, -128, -88.4), box(-183.3, -180.8, 400, 401.6, -131, -116.2), box(-181, -174.6, 395.9, 401.6, -122.8, -95.6), /* (washing at the height of his face, across the way on to the square) */ box(-201.6, -198.9, 401, 402.6, -90.3, -86.5)],
   joins: [{ at: { x: -181.6, y: Y, z: STRIP.z0 }, to: 'last-stair' }, { at: { x: GAP.x, y: Y, z: GAP.z }, to: 'village-wheel' }],
   spots: { rise: spot(-185.4, -121, 180), loft: spot(-194.6, -113, 0, F1), roof: spot(-190.6, -111, 90, R), walk: spot(-177.6, -110, 180, LOW),
-    /* the topmost drying floor; the end of the lower walk; the strong room */ /* (at its back edge: in the middle it left him no room to stand up) */ 'find 1': spot(DRY[2]!.x, DRY[2]!.z + .62, 0, DRY[2]!.top), 'find 2': spot(-178.6, -97, 0, LOW), 'find 3': spot(-217.3, -98.6, -45) },
+    /* the topmost drying floor; the end of the lower walk; the strong room */ /* (behind its middle, so that he has room to land, and 2 m from the city's roof light behind it: tests/zone/roofs.test.ts) */ 'find 1': spot(DRY[2]!.x, DRY[2]!.z + .35, 0, DRY[2]!.top), 'find 2': spot(-178.6, -97, 0, LOW), 'find 3': spot(-217.3, -98.6, -45) },
 };

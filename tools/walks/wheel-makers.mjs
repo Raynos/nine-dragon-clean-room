@@ -32,7 +32,7 @@ export default [
       for (let i = 0; i < 5; i++) { const q = await w.is(); if (Math.hypot(x - q.x, z - q.z) < .8 && Math.abs(q.y - R - top) < .3) break; await w.p.evaluate((f) => { window.one.game.cam.yaw = f + Math.PI; }, Math.atan2(x - q.x, z - q.z)); await w.p.keyboard.down('KeyW'); await w.key('Space', 60); /* (held as a player holds it: at the edge his hands take hold, and he has to pull himself up) */ await w.wait(i ? 1300 : 420); await w.p.keyboard.up('KeyW'); await w.wait(900); }
       const v = await w.is(); w.check(`by jumping on to the drying floor ${top} m over the roof`, Math.abs(v.y - R - top) < .15, w.text(v));
     }
-    await w.shot?.('the topmost drying floor'); await w.find([-192.6, R + 1.62, -108.8], 0, 'iron chest on the topmost floor'); await w.find([-178.6, LOW, -97], 0, 'satchel on the lower walk');
+    await w.shot?.('the topmost drying floor'); await w.find([-192.6, R + 1.62, -109], 0, 'iron chest on the topmost floor'); await w.find([-178.6, LOW, -97], 0, 'satchel on the lower walk');
   }],
   ['edges', 200, async (w) => {
     for (const [what, x, z, turn, y] of [['the street over the lower walk', -183, -128, 90, Y], ['the rail beside the great wheel', -185.4, -96.4, 90, Y], ['the yard\'s north', -196, -126, 180, Y], ['the lower walk', -177, -110, 90, LOW]]) {
