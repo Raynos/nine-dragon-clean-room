@@ -50,12 +50,12 @@ const page = ['the page', 240, async (w) => {
 /** s without anything new until he gives up: he has gone nowhere, no beat and no step has come */
 const STUCK = 75, /** m from the arrow's point, where he presses what is offered */ REACH = 3.2;
 const plays = [ID, 3000, async (w) => {
-  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0; const begun = Date.now();
+  const [at, name] = await handsIn(w); let him = false, was = null, still = Date.now(), log = 0, falls = 0, downs = false, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0; const trail = [], begun = Date.now();
   const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
   const news = () => { still = Date.now(); };
   while (w.left() > 30) {
     const s = await reads(w, IS, ID); if (!s) { await w.wait(500); if (Date.now() - still > 120_000) { w.check('the game stays there', false, 'no game for 120 s'); return; } continue; } if (s.done) break;
-    const deed = `${s.on} ${s.step} ${s.beat} ${s.roams}`; if (deed !== deeds) { deeds = deed; news(); w.say(`   ${s.on ? '' : 'not begun yet, '}${text(s)}`); } if (!was || Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z) > 2.5) { was = s; news(); }
+    const deed = `${s.on} ${s.step} ${s.beat} ${s.roams}`; if (deed !== deeds) { deeds = deed; news(); backs = 0; w.say(`   ${s.on ? '' : 'not begun yet, '}${text(s)}`); } if (!was || Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z) > 2.5) { was = s; moved = Date.now(); if (backs < 8) news(); } { const l = trail.at(-1); if (s.roams && (!l || far(s, l) > 1)) { trail.push({ x: s.x, y: s.y, z: s.z }); if (trail.length > 40) trail.shift(); } }
     if (s.down && !downs) { falls++; w.say(`   HE IS BEATEN, or has fallen: ${text(s)}`); } downs = s.down;
     if (Date.now() - log > 20_000) { log = Date.now(); w.say(`      ${text(s)}; goal ${s.goal ? `${s.goal.name}: ${s.goal.says}, ${far(s, s.goal.at).toFixed(0)} m off, arrow at ${s.goal.to.x.toFixed(1)} ${s.goal.to.y.toFixed(1)} ${s.goal.to.z.toFixed(1)}${s.goal.road ? `, ${s.goal.long} m on foot by ${s.goal.by || 'here'}` : ', no way on foot'}` : `none (${s.mains.join('; ') || 'no main quest in the log'})`}`); }
     if (Date.now() - still > STUCK * 1000) { await stops(); w.check(`${ID} goes on`, false, `nothing new for ${STUCK} s: ${text(s)}; goal ${JSON.stringify(s.goal)}; on the screen: ${(await w.words(500))}`); return; }
@@ -76,7 +76,11 @@ const plays = [ID, 3000, async (w) => {
       if (Date.now() - pressed.at > 4000 && pressed.n < 6) { pressed.at = Date.now(); pressed.n++; w.say(`   he presses "${word}" at ${text(s)}`); if (s.prompt?.hold) { await w.p.keyboard.down('KeyE'); await w.wait(s.prompt.hold * 1000 + 400); await w.p.keyboard.up('KeyE'); } else await w.key({ jump: 'Space', grapple: 'KeyQ', attack: 'KeyC' }[s.use ? '' : s.prompt.press] ?? 'KeyE'); await w.wait(1500); continue; }
     }
     if (far(s, to) < 0.5) { await w.wait(400); continue; }
-    await w.e.walk(to.x, to.z, 0.35, 5, { flat: Date.now() - still < 12_000, run: true, until: async () => { const n = await reads(w, IS, ID); return !n || !n.roams || n.talks || n.down || (n.after && n.fights) || !n.goal || Math.hypot(n.goal.to.x - to.x, n.goal.to.y - to.y, n.goal.to.z - to.z) > 0.6 || (n.use && n.use !== pressed.word && Math.min(far(n, n.goal.to), far(n, n.goal.at)) < REACH - 0.7); } });
+    // (the arrow goes on to the next corner a little before he is round this one. He ends the corner first, as anybody does who sees the stair: straight on he stood under it, 23 December 2026)
+    if (!corner || corner.id !== s.goal.id || far(s, corner) < 0.7 || Math.abs(corner.y - s.y) > 1.5 || Date.now() - corner.t > 5000 || Math.hypot(corner.x - to.x, corner.y - to.y, corner.z - to.z) < 0.6) corner = { ...to, id: s.goal.id, t: Date.now() };
+    // (hung somewhere: back the way he came, further each time, and once more)
+    if (Date.now() - moved > 9000 && backs < 8 && trail.length > 2) { backs++; w.say(`   he hangs at ${text(s)}, and goes back ${Math.min(trail.length, 2 + 2 * backs)} steps`); for (const t of trail.splice(-(2 + 2 * backs)).reverse()) await w.e.walk(t.x, t.z, 0.5, 3, { flat: true }); moved = Date.now(); corner = null; continue; }
+    await w.e.walk(corner.x, corner.z, 0.35, 5, { flat: Date.now() - still < 12_000, run: true, until: async () => { const n = await reads(w, IS, ID); return !n || !n.roams || n.talks || n.down || (n.after && n.fights) || !n.goal || Math.hypot(n.goal.to.x - to.x, n.goal.to.y - to.y, n.goal.to.z - to.z) > 0.6 || (n.use && n.use !== pressed.word && Math.min(far(n, n.goal.to), far(n, n.goal.at)) < REACH - 0.7); } });
   }
   await stops(); const s = await reads(w, IS, ID); if (!w.check(`${ID} is over`, !!s?.done, `${((Date.now() - begun) / 1000).toFixed(0)} s, beaten ${falls} times; ${text(s)}`)) return;
   // the film after it, and a word or two: then he is free
