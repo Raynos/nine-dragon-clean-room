@@ -35,7 +35,7 @@ export interface Many { /** how far off the first one goes (m) */ from: number; 
 /** from how far off each coarser list of triangles is good enough (m) */
 export const LEVELS = [0, 24, 64, 128, 256] as const;
 export interface Level { from: number; /** where it begins in the index */ start: number; /** for each step of the byte: how many of its numbers belong to pieces that show from farther off than that step */ counts: Uint32Array }
-export interface Ordered { geometry: THREE.BufferGeometry; levels: Level[] }
+export interface Ordered { geometry: THREE.BufferGeometry; levels: Level[]; /** which corner of the thing before each one is: whoever has this, `aFar` and the lists has the order (kept.ts) */ from?: Int32Array }
 /** what cuts the triangles down is a small program of its own, and has to be there first */
 export const ready = (): Promise<void> => MeshoptSimplifier.ready;
 
@@ -76,9 +76,12 @@ export function inOrder(g: THREE.BufferGeometry, many?: Many): Ordered {
   for (const level of LEVELS) { if (level && many && !cutUp) break; const start = lists.length, counts = new Uint32Array(KEEPS + 1);
     for (const p of pieces) { if (metres(p.shows) <= level) break; const list = p.tris.flatMap((t) => [idx[t]!, idx[t + 1]!, idx[t + 2]!]), was = before.get(p) ?? list, wide = many ? p.wide / Math.max(1, level / many.from) : metres(p.shows) / SHOWS, now = level && p.tris.length > 12 ? coarser(g, list, bared(p, list), Math.min(level / SHOWS / (many ? Math.max(1, level / many.from) : 1), wide * .3)) : list, best = now.length < was.length ? now : was; before.set(p, best); for (let i = 0; i < best.length; i++) lists.push(to[best[i]!]!); const sum = lists.length - start; for (let b = 0; b < p.shows; b++) counts[b] = sum; if (p.shows >= KEEPS) counts[KEEPS] = sum; }
     levels.push({ from: level, start, counts }); }
-  const geometry = new THREE.BufferGeometry(); g.setAttribute('aFar', new THREE.BufferAttribute(far, 4, true));
-  for (const [name, a] of Object.entries(g.attributes) as [string, THREE.BufferAttribute][]) geometry.setAttribute(name, new THREE.BufferAttribute(some(a, from), a.itemSize, a.normalized));
-  geometry.setIndex(new THREE.BufferAttribute(n > 65535 ? Uint32Array.from(lists) : Uint16Array.from(lists), 1)); geometry.computeBoundingBox(); geometry.computeBoundingSphere(); g.deleteAttribute('aFar'); return { geometry, levels };
+  const order = Int32Array.from(from); return { geometry: placed(g, order, some(new THREE.BufferAttribute(far, 4, true), order) as unknown as Int8Array, n > 65535 ? Uint32Array.from(lists) : Uint16Array.from(lists)), levels, from: order };
+}
+/** a thing with its corners in this order, how each gets thin, and these lists of triangles */
+export function placed(g: THREE.BufferGeometry, from: Int32Array, far: Int8Array, lists: Uint32Array | Uint16Array): THREE.BufferGeometry {
+  const geometry = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes) as [string, THREE.BufferAttribute][]) if (name !== 'aFar') geometry.setAttribute(name, new THREE.BufferAttribute(some(a, from), a.itemSize, a.normalized));
+  geometry.setAttribute('aFar', new THREE.BufferAttribute(far, 4, true)); geometry.setIndex(new THREE.BufferAttribute(lists, 1)); geometry.computeBoundingBox(); geometry.computeBoundingSphere(); return geometry;
 }
 const levelAt = (o: Ordered, d: number): Level => { let l = o.levels[0]!; for (const q of o.levels) if (q.from <= d) l = q; return l; };
 /** which part of the index to draw from `d` metres off: its first number, and how many */
@@ -91,7 +94,7 @@ export function cut(o: Ordered, d: number): Ordered {
   geometry.setIndex(new THREE.BufferAttribute(from.length > 65535 ? Uint32Array.from(lists) : Uint16Array.from(lists), 1)); geometry.boundingBox = o.geometry.boundingBox!.clone(); geometry.boundingSphere = o.geometry.boundingSphere!.clone(); return { geometry, levels };
 }
 /** the numbers of some corners only */
-function some(a: THREE.BufferAttribute, from: number[]): Float32Array { const s = a.itemSize, was = a.array as Float32Array, now = new (was.constructor as Float32ArrayConstructor)(from.length * s); from.forEach((i, j) => { for (let k = 0; k < s; k++) now[j * s + k] = was[i * s + k]!; }); return now; }
+function some(a: THREE.BufferAttribute, from: ArrayLike<number>): Float32Array { const s = a.itemSize, was = a.array as Float32Array, now = new (was.constructor as Float32ArrayConstructor)(from.length * s); for (let j = 0; j < from.length; j++) { const i = from[j]!; for (let k = 0; k < s; k++) now[j * s + k] = was[i * s + k]!; } return now; }
 
 /** a piece without its paint, one corner a spot: the same for every step */
 interface Bare { /** the painted corners that lie in each spot */ here: number[][]; /** its triangles, by spots */ bare: number[]; pos: Float32Array; tint: Float32Array }

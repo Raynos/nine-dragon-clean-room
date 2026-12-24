@@ -46,8 +46,8 @@ export class First {
   }
 }
 
-/** the browser's own store. None: a private window, or no browser at all */
-export function shelf(name = 'first-light'): Shelf | null {
+/** the browser's own store, with room for so many. None: a private window, or no browser at all */
+export function shelf(name = 'first-light', rows = ROWS): Shelf | null {
   if (typeof indexedDB === 'undefined' || typeof crypto === 'undefined' || !crypto.subtle || typeof CompressionStream === 'undefined') return null;
   let open: Promise<IDBDatabase> | null = null;
   const db = (): Promise<IDBDatabase> => open ??= new Promise((done, no) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => { r.result.createObjectStore('rows', { keyPath: 'key' }).createIndex('at', 'at'); }; r.onsuccess = () => done(r.result); r.onerror = r.onblocked = () => no(r.error); });
@@ -58,7 +58,7 @@ export function shelf(name = 'first-light'): Shelf | null {
       return new Promise((done, no) => {
         const t = d.transaction('rows', 'readwrite'), s = t.objectStore('rows'); s.put(row);
         // (the oldest go: each build and each place he begins at has its own)
-        const all = s.index('at').getAllKeys(); all.onsuccess = () => { for (const k of all.result.slice(0, -ROWS)) s.delete(k); };
+        const all = s.index('at').getAllKeys(); all.onsuccess = () => { for (const k of all.result.slice(0, -rows)) s.delete(k); };
         t.oncomplete = () => done(); t.onerror = t.onabort = () => no(t.error);
       });
     },
