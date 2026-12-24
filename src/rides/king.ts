@@ -36,8 +36,10 @@ export const KING = {
 /** how much kinder he is from try to try */
 export interface Eases { readonly bite: readonly number[]; readonly waits: readonly number[] }
 /** which part of the ride it is, for him */
-export interface Ground { part: 'first' | 'second' | 'third'; /** he swings with the beams, twice, and from which side the roof is high (1 left, -1 right, 0 level) */ withBeams: boolean; twice: boolean; high: number }
+export interface Ground { part: 'first' | 'second' | 'third'; /** he swings with the beams, twice, and from which side the roof is high (1 left, -1 right, 0 level) */ withBeams: boolean; twice: boolean; high: number; /** he stands on firm ground, with no train under him: there is no front of it to go round to */ firm?: true }
 
+/** what he has to know of the ride. On firm ground nothing comes: `due` is null, and the rest is never asked */
+export type Under = Pick<Passing, 'due' | 'ride' | 'way' | 'along'>;
 export class King implements Mind {
   readonly look: Shown & { side: number } = { stance: 'drag', k: 0, side: 1 };
   readonly dogged = true;
@@ -52,7 +54,7 @@ export class King implements Mind {
   private rounds = 0;
   /** for which try his blows are made */
   private eased = 0;
-  constructor(readonly f: Foe, private readonly b: Grip, private readonly passing: Passing, private readonly ground: () => Ground, private readonly falls: () => number = () => 0, private readonly eases: Eases = KING.eases) {}
+  constructor(readonly f: Foe, private readonly b: Grip, private readonly passing: Under, private readonly ground: () => Ground, private readonly falls: () => number = () => 0, private readonly eases: Eases = KING.eases) {}
   /** which try it is: 0 the first, 2 the third and all after it */
   get easy(): number { return Math.min(this.falls(), this.eases.bite.length - 1); }
   /** seconds until he is under a beam */
@@ -67,6 +69,7 @@ export class King implements Mind {
   fight(): boolean {
     const { f, b } = this, h = f.fight.hero.pos, g = this.ground(), w = way(f.pos, h), at = Math.atan2(w.x, w.z), due = this.due;
     b.face(h, this.spent > 0 ? 1.2 : 5);
+    if (g.firm) { if (this.spent > 0) return true; if (w.d < 3.3 && Math.abs(angDiff(f.facing, at)) < 0.7) b.ask('slash'); if (w.d > 2.5) b.go(f.fight.heroGround, w.d > 5 ? 3.6 : 2.1); else if (w.d < 1.3) b.step(-w.x, -w.z, 1.4); return true; }
     // (right behind Tao he would be all that one sees of either: he drags himself out to the side, spent or not, as long as he need not bow)
     const { ride } = this.passing, me = carAt(ride, f.pos), he = carAt(ride, h), { way: goes } = this.passing, ahead = goes * (alongAt(ride, me.i, me.l.z) - alongAt(ride, he.i, he.l.z));
     if (ahead < 0.4 && ahead > -3 && Math.abs(me.l.x - he.l.x) < KING.clear && !f.act && due > KING.bow) { const side = Math.abs(he.l.x) > 0.25 ? -Math.sign(he.l.x) : me.l.x < 0 ? -1 : 1; b.go(fromCar(me.pose, { x: side * 1.15, y: CAR.roof, z: me.l.z }), KING.drags); return true; }
@@ -117,7 +120,7 @@ export function blows(level: number, easy = 0, eases: Eases = KING.eases): Attac
   return [blade('slash', { mul, cd }), blade('backhand', { mul: mul * 0.8, cd, wind: KING.again, chained: true })];
 }
 /** `falls`: how often he has thrown him off, or down. `hp`: his health, in that of a common man of his level */
-export function kingKind(level: number, passing: Passing, ground: () => Ground, falls?: () => number, hp = 6.5, eases: Eases = KING.eases): OwnKind {
+export function kingKind(level: number, passing: Under, ground: () => Ground, falls?: () => number, hp = 6.5, eases: Eases = KING.eases): OwnKind {
   return {
     id: 'red_pole', family: 'works', name: 'The Rail King', zh: '', levels: [1, 20], outline: '', asks: 'Under it. Not over, not round.', hp, speed: 3.6, keep: 2.4, poise: 99, radius: 0.5, height: 2, elite: true,
     attacks: blows(level, 0, eases),

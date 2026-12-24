@@ -8,6 +8,7 @@ import { HazardView } from '../kit/hazard-view';
 import { Hazards, type Cue, type Row } from '../kit/hazards';
 import { M } from '../metrics';
 import { FoeBody } from '../yard/bodies';
+import type { Parts } from '../yard/parts';
 import { WU_ROLE } from './m5-folk';
 import { hangGlasses } from './m5-glasses';
 import { burnsIn, STEAM, ways } from './m5-switch';
@@ -53,16 +54,16 @@ const HERS = new WeakMap<object, Promise<void>>();
 /** her finished head, once for each of her bodies: the one that talks and the one that fights */
 export function wuHead(body: Hero): Promise<void> { let p = HERS.get(body); if (!p) { if (typeof document === 'undefined') p = Promise.resolve(); else { hangGlasses(body); p = headed(body, 'foreman-wu'); } HERS.set(body, p); } return p; }
 /** her body in the fight, and the pole: insulated, yellow at its end, as long as there is of it */
-class WuBody {
+export class WuBody {
   readonly body: FoeBody; readonly group: THREE.Object3D; readonly pole = new THREE.Group(); private readonly rod: THREE.Mesh; private readonly tip: THREE.Mesh; private long: number = WU.pole;
-  private fight: WuFight | null = null;
-  constructor() {
-    this.body = new FoeBody({ kind: { id: 'spear' }, id: 0, gone: true, struck: null } as unknown as Foe, 'npc', WU_ROLE); this.group = this.body.body.group; const { gripR } = this.body.body.sockets; for (const o of gripR.children) if ((o as THREE.Mesh).isMesh) o.visible = false;
+  private fight: Pick<WuFight, 'foe' | 'pole'> | null = null;
+  constructor(parts?: Parts) {
+    this.body = new FoeBody({ kind: { id: 'spear' }, id: 0, gone: true, struck: null } as unknown as Foe, 'npc', WU_ROLE, parts); this.group = this.body.body.group; const { gripR } = this.body.body.sockets; for (const o of gripR.children) if ((o as THREE.Mesh).isMesh) o.visible = false;
     this.rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 1, 12).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0xb5541c, roughness: 0.55 })); this.tip = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.3, 12), new THREE.MeshStandardNodeMaterial({ color: 0xd8b021, roughness: 0.5 }));
     this.rod.castShadow = this.tip.castShadow = true; this.pole.add(this.rod, this.tip); gripR.add(this.pole);
   }
   /** (her hand is half a metre before her: the rest of the length is pole, and some of it sticks out behind) */
-  takes(fight: WuFight): this { this.fight = fight; this.long = WU.pole; this.body.takes(fight.foe); return this; }
+  takes(fight: Pick<WuFight, 'foe' | 'pole'>): this { this.fight = fight; this.long = WU.pole; this.body.takes(fight.foe); return this; }
   draw(dt: number, him: { x: number; y: number; z: number }): void { if (!this.fight) return; this.long += (this.fight.pole - this.long) * Math.min(1, dt * 9); this.rod.position.y = -0.6; this.rod.scale.y = this.long + 0.1; this.tip.position.y = this.long - 0.6; this.body.draw(dt, him, ''); }
 }
 /** the red rubber handle on its post: up while the row is live, down when he has turned it */

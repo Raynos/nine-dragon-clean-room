@@ -48,7 +48,7 @@ export type WuCue = 'stage-1' | 'stage-2' | 'stage-2-again' | 'strip-seen';
 /** what the picture and the ear have to know */
 export type WuEvent = 'handle' | 'inch' | 'blocked' | 'back' | 'station' | 'dark' | 'won';
 
-const kindOf = (o: Partial<OwnKind>): OwnKind => ({ family: 'works', zh: '', levels: [1, 20], outline: '', asks: '', speed: 3, keep: 4, poise: 999, radius: 0.35, height: 1.55, elite: true, attacks: [], hp: 6, ...o }) as OwnKind;
+export const kindOf = (o: Partial<OwnKind>): OwnKind => ({ family: 'works', zh: '', levels: [1, 20], outline: '', asks: '', speed: 3, keep: 4, poise: 999, radius: 0.35, height: 1.55, elite: true, attacks: [], hp: 6, ...o }) as OwnKind;
 /** the handle, as something he can hit: it stands there and does nothing */
 const handleOf = (touched: () => void): OwnKind => kindOf({ id: 'handle', name: 'Handle', radius: 0.3, height: 1.5, speed: 0, mind: () => ({ dogged: true, stays: true, look: {}, fight: () => true, blow: () => { touched(); return { amount: 0, poise: 0, knock: 0, blocked: true }; }, last: () => true }) });
 
