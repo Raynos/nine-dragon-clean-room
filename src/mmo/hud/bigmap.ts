@@ -53,6 +53,7 @@ export class BigMap {
     // (under a window that holds the game nobody else draws it)
     let was = performance.now(); const next = (t: number): void => { if (!this.on) return; const dt = Math.min(0.1, Math.max(0, (t - was) / 1000)); was = t; if (this.last) this.paint(dt, this.last.now, this.last.to); requestAnimationFrame(next); }; requestAnimationFrame(next);
   }
+  /** a travel stop asks where to */ trip(): void { if (!this.on) this.turn(); this.wide(true); }
   /** for good */ stop(): void { this.shut(); this.ends.abort(); this.last = null; }
   /** what is to be on the sheet: the whole street down to its foot if that fits, else the floor he is on; and every pin that is near enough. A long
    *  street that runs north and south lies on its side on a wide sheet: north is on the left then */

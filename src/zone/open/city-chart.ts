@@ -35,6 +35,7 @@ export default {
       go, get not() { return fight.fighting ? 'Not in a fight' : !o.calm ? 'Not now' : at() ? null : 'Walk to a travel stop first'; },
     };
     mmo.city = city; o.marks(posts.map(({ at: [x, y, z], name }) => ({ id: `stop ${name}`, kind: 'stop', at: { x, y, z }, name, over: null })));
+    /* (its sign did nothing: whoever stood before it never learned that one travels from the map) */ o.offers(posts.map(({ id, at: [x, y, z] }) => ({ id: `travel ${id}`, at: { x, y, z }, reach: 2.4, word: 'Travel', shut: false as const, press: () => { mmo.trip = true; } })));
     return { end() { if (mmo.city === city) mmo.city = null; if (drawn) endStop(drawn); if (solid) phys.world.removeRigidBody(solid); } };
   },
 } satisfies Part;

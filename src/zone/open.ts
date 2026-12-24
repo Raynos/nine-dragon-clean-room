@@ -114,7 +114,7 @@ export class Open {
   private far(at: Vec): number { const h = this.base.game.hero.pos; return Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z); }
   get calm(): boolean { return !this.now && !this.base.fight.fighting; }
   private offer(): Offer | null {
-    let best: Offer | null = null, d = Infinity; const { now } = this; if (now && !now.of) return null; const fights = !!now || this.base.fight.fighting; if (!fights) this.told.clear(); const middle = Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : [])));
+    let best: Offer | null = null, d = Infinity; const { now } = this; if ((now && !now.of) || /* (he lies there beaten) */ this.base.fight.fighter.down) return null; const fights = !!now || this.base.fight.fighting; if (!fights) this.told.clear(); const middle = Math.min(Infinity, ...this.all.flatMap((x) => (x.middle ? [this.far(x.middle)] : [])));
     for (const one of now?.of ? [now.of] : this.all) for (const o of one.offers) { const f = this.far(o.at), before = !best?.first === !o.first ? f < d : !!o.first; if (f <= (o.reach ?? 2) && before && (!fights || o.always) && middle > (o.waits ?? -1)) { d = f; best = o; } }
     return best;
   }
