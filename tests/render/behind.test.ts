@@ -36,13 +36,18 @@ describe('what stands behind something', () => {
     expect(bounds(g(0, 0, 0, NaN, 1, 1))).toBe(false); expect(bounds(g())).toBe(false); const fine = g(0, 0, 0, 1, 2, 3); expect(bounds(fine)).toBe(true); expect(fine.boundingBox!.max.toArray()).toEqual([1, 2, 3]); const given = g(NaN, NaN, NaN); given.boundingSphere = new THREE.Sphere(new THREE.Vector3(1, 0, 0), 2); expect(bounds(given)).toBe(true); expect(given.boundingBox!.min.toArray()).toEqual([-1, -2, -2]); expect(said).not.toHaveBeenCalled(); said.mockRestore();
   });
   /** a renderer whose depth has `samples`, and a mesh that is drawn with it */
-  function drawn(samples: number): { behind: Behind; picture: (o?: THREE.Mesh) => Promise<void>; held: () => number } {
-    const target = { samples, depthTexture: {} }, buffer = (): object => ({ destroy: () => undefined, unmap: () => undefined, mapAsync: async () => undefined, getMappedRange: () => new Float32Array(W * H).fill(1).buffer }), pass = { setPipeline: () => undefined, setBindGroup: () => undefined, dispatchWorkgroups: () => undefined, end: () => undefined };
+  function drawn(samples: number): { behind: Behind; picture: (o?: THREE.Mesh) => Promise<void>; held: () => number; /** how far one sees, 0 to 1, and how many were drawn */ it: { far: number; drawn: number } } {
+    const it = { far: 1, drawn: 0 };
+    const target = { samples, depthTexture: {} }, buffer = (): object => ({ destroy: () => undefined, unmap: () => undefined, mapAsync: async () => undefined, getMappedRange: () => new Float32Array(W * H).fill(it.far).buffer }), pass = { setPipeline: () => undefined, setBindGroup: () => undefined, dispatchWorkgroups: () => undefined, end: () => undefined };
     const device = { createShaderModule: () => ({}), createComputePipeline: () => ({ getBindGroupLayout: () => ({}) }), createBuffer: buffer, createBindGroup: () => ({}), createCommandEncoder: () => ({ beginComputePass: () => pass, copyBufferToBuffer: () => undefined, finish: () => ({}) }), queue: { submit: () => undefined } };
-    const camera = new THREE.PerspectiveCamera(), r = { renderObject: (..._: unknown[]) => undefined, _compilationPromises: null, getRenderTarget: () => target, backend: { isWebGPUBackend: true, device, get: () => ({ texture: { sampleCount: samples, createView: () => ({}) } }) } };
-    const behind = new Behind(r as never, camera, () => ({ renderTarget: target }) as never); return { behind, held: () => (behind as unknown as { things: Map<unknown, unknown> }).things.size, picture: async (o) => { if (o) r.renderObject(o, null, camera, o.geometry, o.material); behind.looks(); await Promise.resolve(); } };
+    const camera = new THREE.PerspectiveCamera(), r = { renderObject: (..._: unknown[]) => { it.drawn++; }, _compilationPromises: null, getRenderTarget: () => target, backend: { isWebGPUBackend: true, device, get: () => ({ texture: { sampleCount: samples, createView: () => ({}) } }) } };
+    const behind = new Behind(r as never, camera, () => ({ renderTarget: target }) as never); return { it, behind, held: () => (behind as unknown as { things: Map<unknown, unknown> }).things.size, picture: async (o) => { if (o) r.renderObject(o, null, camera, o.geometry, o.material); behind.looks(); await Promise.resolve(); } };
   }
   const box = (): THREE.Mesh => new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial());
   it('holds nothing on a phone, where no answer ever comes', async () => { const { picture, held } = drawn(4), o = box(); for (let i = 0; i < 20; i++) await picture(o); expect(held()).toBe(0); });
-  it('lets go what was not drawn for long', async () => { const { picture, held } = drawn(1), o = box(); for (let i = 0; i < 20; i++) await picture(o); expect(held()).toBe(1); for (let i = 0; i < 1000; i++) await picture(); expect(held()).toBe(0); });
+  it('shows again what was hidden, also when only every fourth step is a picture', async () => {
+    const { it: now, picture } = drawn(1), o = box(); o.position.z = -10; o.updateMatrixWorld(); const goes = async (n: number): Promise<number> => { const was = now.drawn; for (let i = 0; i < n; i++) { await picture(o); for (let k = 0; k < 3; k++) await picture(); } return now.drawn - was; };
+    expect(await goes(20)).toBe(20); now.far = 0; await goes(20); expect(await goes(10)).toBe(0); now.far = 1; expect(await goes(20)).toBeGreaterThan(15);
+  });
+  it('lets go what was not drawn for long', async () => { const { picture, held } = drawn(1), o = box(), other = box(); for (let i = 0; i < 20; i++) await picture(o); expect(held()).toBe(1); for (let i = 0; i < 1000; i++) await picture(other); expect(held()).toBe(1); });
 });

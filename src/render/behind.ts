@@ -85,7 +85,7 @@ interface Inner { renderObject: Draws; _compilationPromises: unknown; getRenderT
 export class Behind {
   /** drawn all the same, for whoever compares */ off = false;
   /** what the last picture asked for and what of it was hidden */ readonly told = { asked: 0, hidden: 0, pieces: 0, ms: 0, /** ms of the last tests that had a new answer */ last: 0 };
-  private readonly things = new Map<THREE.Object3D, Thing>(); private readonly seen = new Seen(); private has = false; private fresh = false; private tested = false; private turn = 0; private picture = 0; private jumped = true; /** m from where the last answer was taken: further on it says nothing */ private holds = 0; private speed = 0; private swing = 0; private readonly way = new THREE.Vector3(); private readonly lens = new THREE.Matrix4(); private readonly before = new THREE.Vector3();
+  private readonly things = new Map<THREE.Object3D, Thing>(); private readonly seen = new Seen(); private has = false; private fresh = false; private tested = false; /** something was asked for this picture, so it is drawn */ private drew = false; private turn = 0; private picture = 0; private jumped = true; /** m from where the last answer was taken: further on it says nothing */ private holds = 0; private speed = 0; private swing = 0; private readonly way = new THREE.Vector3(); private readonly lens = new THREE.Matrix4(); private readonly before = new THREE.Vector3();
   private readonly undo: () => void; private readonly batches = new Set<Batch>(); private ended = false;
   private gpu: { device: GPUDevice; pipeline: GPUComputePipeline; out: GPUBuffer; of: GPUTexture | null; group: GPUBindGroup | null; free: { buffer: GPUBuffer; lens: THREE.Matrix4; eye: THREE.Vector3; ahead: THREE.Vector3 }[] } | null = null;
 
@@ -101,7 +101,8 @@ export class Behind {
 
   /** once a picture, after it was drawn: how far one saw in it is worked out and sent for */
   looks(): void {
-    this.tested = false; if (++this.picture % 300 === 0) this.forgets(); const { gpu, camera } = this, target = this.pass()?.renderTarget; if (this.ended || !gpu || !target?.depthTexture || target.samples > 1) return;
+    /* (stills and tools take several steps of the game for one picture that is drawn. In the others the depth is still that of an older lens, and nothing is asked: they don't count) */ const { drew } = this; this.drew = this.tested = false; if (!drew) return;
+    if (++this.picture % 300 === 0) this.forgets(); const { gpu, camera } = this, target = this.pass()?.renderTarget; if (this.ended || !gpu || !target?.depthTexture || target.samples > 1) return;
     const from = gpu.free.pop(); if (!from) return; const { texture } = this.r.backend.get(target.depthTexture); if (!texture || texture.sampleCount > 1) { gpu.free.push(from); return; }
     if (gpu.of !== texture) { gpu.of = texture; gpu.group = gpu.device.createBindGroup({ layout: gpu.pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: texture.createView({ aspect: 'depth-only' }) }, { binding: 1, resource: { buffer: gpu.out } }] }); }
     from.lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); from.eye.setFromMatrixPosition(camera.matrixWorld); camera.getWorldDirection(from.ahead);
@@ -111,7 +112,7 @@ export class Behind {
 
   /** is it left out of the picture that is being drawn */
   private hides(o: THREE.Mesh, material: THREE.Material): boolean {
-    const { r } = this; /* (without a first answer nothing is hidden, so nothing is noted either: on a phone, whose depth has several samples, none ever comes) */ if (!this.has || this.off || r._compilationPromises || r.getRenderTarget() !== this.pass()?.renderTarget) return false;
+    const { r } = this; if (r._compilationPromises || r.getRenderTarget() !== this.pass()?.renderTarget) return false; this.drew = true; /* (without a first answer nothing is hidden, so nothing is noted either: on a phone, whose depth has several samples, none ever comes) */ if (!this.has || this.off) return false;
     if (!this.tested) try { this.tests(); } catch (e) { /* (better all of it drawn than no picture) */ console.error('what is hidden is drawn from now on:', e); this.off = true; return false; }
     let t = this.things.get(o); if (!t) { if (!this.may(o, material)) return false; this.things.set(o, t = { ...asked(), o, material, version: material.version, drawn: 0, last: 0, places: -1, lively: 0, pieces: (o as unknown as Batch).isBatchedMesh ? [] : null }); if (t.pieces) this.wraps(o as unknown as Batch, t.pieces); }
     t.last = this.picture; if (t.material !== material || t.version !== material.version) { t.material = material; t.version = material.version; t.drawn = 0; }
