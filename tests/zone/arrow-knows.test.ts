@@ -137,15 +137,21 @@ it.each([[-173.6, 96.6], [-176, 96.6], [-174.8, 95.4]])('out of the lift at its 
   const r = await runs({ x, y: 110.1, z }, GALLERY, 3); expect(r.at.y, JSON.stringify(r)).toBeGreaterThan(105); const lift = CARDS.find((c) => c.id === 'temple-yard')!.rides![0]!, foot = await runs({ ...lift[1] }, GALLERY, 1); expect(foot.long, JSON.stringify(foot)).toBeGreaterThan(r.long);
 }, 60_000);
 // (the bare cliff over Sparrow Town: the arrow went down, and nothing told him that he may)
-it.each([[91, 148.1, 175.8], [94.5, 113.9, 197.9], [89.6, 113, 198.5]])('where only a leap leads on it says so, but not in a fight, not without the umbrella and not in a street: %f, %f, %f', async (x, y, z) => {
-  const says = async (pos: V3, more: object, calm = true): Promise<{ says?: string; at: V3 } | undefined> => {
+it.each([[91, 148.1, 175.8], [94.5, 113.9, 197.9], [89.6, 113, 198.5]])('where only a leap leads on it says so, but not in a fight, not over water, not without the umbrella and not in a street: %f, %f, %f', async (x, y, z) => {
+  for (const id of ways.ids) all.gates(id, ways.gates(id)); const says = async (pos: V3, more: object, calm = true): Promise<{ says?: string; at: V3 } | undefined> => {
     for (const id of nav.loaded) nav.drop(id); const hero = { pos: { ...pos }, grounded: true, umbrella: true, ...more }, mmo = new Mmo(), round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: spot('hum-street', 'stop') }]);
     const run = (await part.begin({ game: { hero }, mmo, calm, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: M8 } } } as never))!; for (let i = 0; i < 24; i++) { run.tick!(0.25); nav.work(20_000); } return mmo.roads[0];
   };
   const on = { x, y, z }, r = await says(on, {}); expect(r?.says, JSON.stringify(r)).toBe(LEAP); expect(all.nearest(r!.at, 1), 'a floor to land on').toBeTruthy(); expect(r!.at.y).toBeLessThan(y - 4);
-  expect((await says(on, {}, false))?.says).not.toBe(LEAP); expect((await says(on, { umbrella: false }))?.says).not.toBe(LEAP); expect((await says(spot('red-door', 'stop'), {}))?.says).not.toBe(LEAP);
+  expect((await says(on, {}, false))?.says).not.toBe(LEAP); expect((await says(on, { umbrella: false }))?.says).not.toBe(LEAP); expect((await says(on, { catches: { water: () => ({}) } }))?.says, 'over water').not.toBe(LEAP); expect((await says(spot('red-door', 'stop'), {}))?.says).not.toBe(LEAP);
 }, 100_000);
 // (Their Windows, 24 December 2026: a step before the footbridge to her the arrow led back down to the street, a dozen times in eight minutes)
 it('from the footbridge\'s foot it leads up the footbridge, and all along it', async () => {
   for (const p of [FOOT, { x: 198.7, y: 410, z: -148.2 }, ...SPAN.slice(2).map((s) => ({ ...s }))]) { const goal = toHer(p), r = await runs(p, goal, 0.5); expect(gap(r.at, p.y > SPAN[0]!.y - 0.9 ? goal : SPAN[0]!), JSON.stringify([p, r])).toBeLessThan(1); expect(r.long).toBeLessThan(35); }
+}, 60_000);
+// (the folded stair in the Hanging Village, 24 December 2026, two runs: 0.9 m past the corner he stood beside the next flight, with the arrow at its foot)
+it('shows him the way back to the head of the flight, however long the answer took', async () => {
+  for (const id of ways.ids) all.gates(id, ways.gates(id)); for (const id of nav.loaded) nav.drop(id); const hero = { pos: { x: -176.9, y: 343.8, z: -156.5 }, grounded: true }, mmo = new Mmo(), round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: spot('kite-roofs', 'stop') }]);
+  const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: M8 } } } as never))!; for (let i = 0; i < 6; i++) run.tick!(0.25); nav.work(1e6); run.tick!(0.25); run.tick!(0.25);
+  const at = mmo.roads[0]!.at; expect(at.y, JSON.stringify(at)).toBeCloseTo(343.8, 0); expect(gap(at, hero.pos)).toBeLessThan(1.5);
 }, 60_000);
