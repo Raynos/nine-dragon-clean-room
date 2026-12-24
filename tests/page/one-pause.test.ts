@@ -17,7 +17,7 @@ it('is one world: no list of missions or places, no new game, and out of a missi
 it('in the city he can always get free: Unstuck goes on with the game first, and then sets him on safe ground', () => {
   const did: string[] = [], rows = paused({ shelf: null, here: '', resume: () => { did.push('on'); }, unstuck: () => { did.push('free'); }, ease: () => 'normal', setEase: () => {} }).rows(), r = rows[1]!; expect('act' in r && r.act).toBe('Unstuck'); if ('act' in r) r.do(); expect(did).toEqual(['on', 'free']);
 });
-it('keeps no mission that is only being tried', () => { const s = shelfOf(); arrived(s, 'm2'); arrived(s, 'm99'); expect(s.getItem('mission')).toBe('m2'); });
+it('keeps no mission that is only being tried', () => { const s = shelfOf(); arrived(s, 'm3'); arrived(s, 'm99'); expect(s.getItem('mission')).toBe('m3'); });
 it('how hard it is: chosen in the pause, there again on the next visit, and at once in the fight he is in', () => {
   const s = shelfOf(), visit = new Visit(new City(s), s), fight = { ease: EASE[visit.ease] }; visit.onEase((id) => { fight.ease = EASE[id]; }); expect(fight.ease.id).toBe('normal');
   const page = paused({ shelf: s, here: 'm1', resume: () => {}, ease: () => visit.ease, setEase: (id) => { visit.ease = id; visit.keep(); } }), row = (): Go => page.rows().find((r) => 'go' in r && r.go === 'Difficulty') as Go;
@@ -26,7 +26,7 @@ it('how hard it is: chosen in the pause, there again on the next visit, and at o
 });
 it('the whole game anew: nothing the missions keep is left', () => {
   const m = new Map<string, string>(), shelf: Shelf = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } };
-  const visit = new Visit(new City(shelf), shelf); visit.quests.start('m1'); visit.keep(); visit.keep(); arrived(shelf, 'm2'); shelf.setItem('heard', '{}'); toldOn(shelf).shown('jump'); expect(m.size).toBeGreaterThan(5);
+  const visit = new Visit(new City(shelf), shelf); visit.quests.start('m1'); visit.keep(); visit.keep(); arrived(shelf, 'm3'); shelf.setItem('heard', '{}'); toldOn(shelf).shown('jump'); expect(m.size).toBeGreaterThan(5);
   wipe(shelf); expect([...m.keys()]).toEqual([]);
 });
 it('index.html calls every mission as the list does', () => {
