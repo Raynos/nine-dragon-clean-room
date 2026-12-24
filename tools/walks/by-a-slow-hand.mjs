@@ -11,8 +11,8 @@ const begins = async (w, name) => {
   for (let i = 0; i < 40; i++) { await w.wait(700); if (await w.p.evaluate((who) => window.one.game.fight.foes.some((f) => f.name === who && f.awake), name)) return true; if (await w.p.evaluate(() => !!window.one.words?.talking)) await w.key('KeyE', 60); }
   return w.check('the fight begins', false, w.text(await w.is()));
 };
-/** he is of that level, with what one has by then */
-export const whole = (w, level) => w.p.evaluate(async ([at, to]) => { const { expectedTier } = await import(at), { game: { fight }, visit } = window.one; visit.earner.person.level = to; for (const g of Object.values(visit.gear.worn)) if (g) g.level = to; fight.fighter.grow(to, expectedTier(to)); }, [w.brings[brings[1]], level]);
+/** he is of that level, with what one has by then. (In the public game nothing can be brought in: there he is what the walk's `as` made him, and only whole again) */
+export const whole = (w, level) => !w.brings?.[brings[1]] ? w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; }) : w.p.evaluate(async ([at, to]) => { const { expectedTier } = await import(at), { game: { fight }, visit } = window.one; visit.earner.person.level = to; for (const g of Object.values(visit.gear.worn)) if (g) g.level = to; fight.fighter.grow(to, expectedTier(to)); }, [w.brings[brings[1]], level]);
 /** up to three goes at the head of a district, each from his way in */
 /** twice a second, for a go in which he hardly struck: how far she is, how far off his view, in the picture or not, what she and he are doing. `ends` gives it as lines of ten */
 const watches = (p, who) => p.evaluate((who) => {
@@ -26,8 +26,8 @@ export const bout = (name, id, stop, { place = stop.split('/')[0], ...more } = {
   if (!await w.arrives(stop)) return; await w.wait(1500); const e = eyes(w.p, (...x) => w.say('  ', ...x), { ...HANDS.slow, ...more }), goes = [], way = `${place}/${id}-in`; let won = false;
   for (let i = 1; i <= 3 && !won; i++) {
     const m = await w.p.evaluate((at) => { const m = window.one.game.marks[at]; return m ? { at: [m.at.x, m.at.y, m.at.z], facing: m.facing } : null; }, way); if (!w.check(`there is a way in to ${name}`, !!m, way)) return; await w.put(m.at, m.facing, 2500); const at = await w.p.evaluate((q) => { const m = window.one.game.marks[q]?.at; return m ? [m.x, m.z] : null; }, `${place}/${id}`); if (at) await e.walk(...at, 2, 12); if (!await begins(w, name)) return;
-    await w.p.evaluate(async ([at, who]) => { window.book = (await import(at)).keeps(window.one.game, who); }, [w.brings[brings[0]], name]); await watches(w.p, name); const r = await e.fight(170), seen = await w.p.evaluate(() => window.watched()), has = await w.p.evaluate((who) => { const f = window.one.game.fight.foes.find((x) => x.name === who); return f ? `${Math.round(f.hp)} of ${Math.round(f.maxHp)}, level ${f.level}` : 'none'; }, name);
-    won = r.won || await beaten(w, id); goes.push(r); w.say('   ', await w.p.evaluate(() => window.book?.text)); w.say(`   try ${i}, ${name} has ${has}:`, how(r)); if (r.blows < r.secs / 2) for (const l of seen) w.say('      ', l); await w.wait(5000);
+    if (w.brings?.[brings[0]]) await w.p.evaluate(async ([at, who]) => { window.book = (await import(at)).keeps(window.one.game, who); }, [w.brings[brings[0]], name]); await watches(w.p, name); const r = await e.fight(170), seen = await w.p.evaluate(() => window.watched()), has = await w.p.evaluate((who) => { const f = window.one.game.fight.foes.find((x) => x.name === who); return f ? `${Math.round(f.hp)} of ${Math.round(f.maxHp)}, level ${f.level}` : 'none'; }, name);
+    won = r.won || await beaten(w, id); goes.push(r); w.say('   ', await w.p.evaluate(() => window.book?.text ?? '')); w.say(`   try ${i}, ${name} has ${has}:`, how(r)); if (r.blows < r.secs / 2) for (const l of seen) w.say('      ', l); await w.wait(5000);
   }
   w.check('every fight with him had an end', goes.every((r) => r.won || r.down || won), won ? `beaten at try ${goes.length}` : 'not beaten');
 };
