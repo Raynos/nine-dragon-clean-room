@@ -22,7 +22,7 @@ const how = (id) => {
 
 /** `stories`: { id, level, parts: the walk's list, only: the parts of it to play, ends: 'done' or the step it has to rest at, because the next one waits for a mission } */
 export const free = (...stories) => {
-  const mine = (w) => { const g = Object.create(w); g.open = async (...a) => { const is = await w.open(...a); await w.p.evaluate(guards); return is; }; g.again = async (...a) => { const is = await w.again(...a); await w.p.evaluate(guards); return is; }; g.arrives = async (...a) => { const is = await w.arrives(...a); await w.p.evaluate(guards); return is; }; return g; };
+  const mine = (w) => { const g = Object.create(w); g.free = true; g.open = async (...a) => { const is = await w.open(...a); await w.p.evaluate(guards); return is; }; g.again = async (...a) => { const is = await w.again(...a); await w.p.evaluate(guards); return is; }; g.arrives = async (...a) => { const is = await w.arrives(...a); await w.p.evaluate(guards); return is; }; return g; };
   let there = false;
   return stories.flatMap(({ id, level, parts, only, ends = 'done' }) => {
     let was = null; const list = only.map((name) => { const p = parts.find(([is]) => is === name); if (!p) throw new Error(`${id} has no part "${name}": ${parts.map(([is]) => is).join(', ')}`); return p; });

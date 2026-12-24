@@ -53,6 +53,7 @@ const plays = (key, what) => async (w) => {
   }
   v = await now(w); w.check('it is paid', v.xp > was.xp && v.coins > was.coins, `${v.xp - was.xp} xp, ${v.coins - was.coins} coins`);
   await w.p.evaluate(() => window.one.visit.keep()); await w.again(`in the signal box (${what})`); let t = ''; const later = what === 'stop' ? /Car seven brought it/ : /Car two has got a cat/; for (let i = 0; i < 60 && !later.test(t); i++) { await w.wait(500); t = await w.words(900); } w.check('a week later she says how it is', later.test(t), t.slice(0, 300));
+  if (w.free) return; /* (from a new game nothing of a mission is done: tools/zone/free-kit.mjs) */
   // after the last mission
   await w.p.evaluate(() => { const s = window.one.visit.quests.save; for (let i = 16; i <= 20; i++) { delete s.on[`m${i}`]; s.over.push({ id: `m${i}`, how: 'done' }); } }); await w.put([-197.6, Y, 232.4], w.WEST, 2500); await w.p.evaluate(() => window.one.visit.keep()); await w.again('after the end, in the yard');
   v = await until(w, (q) => q.shown.includes('car-four-man'), 40); w.check('they are back', v.shown.includes('car-four-man') && v.shown.includes('car-seven-boy'), said(v)); const last = what === 'stop' ? /goes round a hill/ : /We kept you a place|He was there/; t = ''; for (let i = 0; i < 30 && !last.test(t); i++) { await w.wait(500); t = await w.words(900); } w.check('and one of them says so', last.test(t), t.slice(0, 300));
