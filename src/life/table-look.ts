@@ -44,27 +44,29 @@ const FOLK: readonly Sits[] = [
   { role: { seed: 143, params: { height: 1.58, build: 0.2, muscle: -0.1, sex: 1, age: 58, skin: 0.4 }, outfit: plain([0.13, 0.05, 0.06], { col: grey, style: 'bun' }) }, head: 'tea-seller', x: 0.05, z: FAR, facing: Math.PI },
 ];
 
-/** a face of a die: a red one and four, as they are here, the others black */
-function pips(n: number): THREE.CanvasTexture {
-  const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d')!; g.fillStyle = '#efe6cf'; g.fillRect(0, 0, 96, 96); g.fillStyle = n === 1 || n === 4 ? '#b3201a' : '#16110f';
+/** the six faces of a die beside each other in one picture, in the order of FACES: a red one and four, as they are here, the others black */
+function pips(): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = 96 * 6; c.height = 96; const g = c.getContext('2d')!; g.fillStyle = '#efe6cf'; g.fillRect(0, 0, 96 * 6, 96);
   const at: Record<number, [number, number][]> = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [0, 2], [2, 0], [2, 2]], 5: [[0, 0], [0, 2], [2, 0], [2, 2], [1, 1]], 6: [[0, 0], [0, 1], [0, 2], [2, 0], [2, 1], [2, 2]] };
-  for (const [x, y] of at[n]!) { g.beginPath(); g.arc(24 + x * 24, 24 + y * 24, n === 1 ? 15 : 9, 0, Math.PI * 2); g.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  FACES.forEach((n, i) => { g.fillStyle = n === 1 || n === 4 ? '#b3201a' : '#16110f'; for (const [x, y] of at[n]!) { g.beginPath(); g.arc(96 * i + 24 + x * 24, 24 + y * 24, n === 1 ? 15 : 9, 0, Math.PI * 2); g.fill(); } }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 /** which way up a die lies with that number on top: BoxGeometry's faces are +x −x +y −y +z −z, and here they carry 3 4 1 6 2 5 */
 const FACES = [3, 4, 1, 6, 2, 5] as const, UP: Readonly<Record<number, readonly [number, number]>> = { 1: [0, 0], 6: [Math.PI, 0], 2: [-Math.PI / 2, 0], 5: [Math.PI / 2, 0], 3: [0, Math.PI / 2], 4: [0, -Math.PI / 2] };
+/** all of a die with one material: six of them made 18 draws of three dice, as many as a district */
+function die(): THREE.BufferGeometry { const g = new THREE.BoxGeometry(DIE, DIE, DIE), { uv } = g.attributes; for (let v = 0; v < uv!.count; v++) uv!.setX(v, (Math.floor(v / 4) + uv!.getX(v)) / 6); g.clearGroups(); return g; }
 const LIE = [[-0.045, -0.03, 0.4], [0.05, -0.02, -0.7], [0.0, 0.055, 1.3]] as const;
 
 /** the most beads in a heap, and how long it takes to draw them off (s) */
 const HEAP = 84, COUNT = 3.2;
 export class TableLook implements Extra {
-  readonly group = new THREE.Group(); private readonly folk: Standing[] = []; private readonly dice: THREE.Mesh[] = []; private readonly cup = new THREE.Group(); private readonly stakes: THREE.Object3D[] = [];
+  readonly group = new THREE.Group(); private readonly folk: Standing[] = []; private readonly dice: THREE.InstancedMesh; private readonly cup = new THREE.Group(); private readonly stakes: THREE.Object3D[] = [];
   /** 0: the cup stands over the dice; 1: it is off, beside them */ lifted = 1; /** 0 to 1, how hard it is shaken */ shaken = 0; private t = 0; private raised = 1;
   /** he sits there: the others look at the cup, and at him between rounds */ played = false;
   /** at cards: where the dealer's right hand is, in the table's own directions; null: on the cloth before him */ hand: Vec | null = null;
   private readonly beads: THREE.InstancedMesh; private heap = 0; private drawn = 0;
   private constructor(private readonly game: Game, readonly spot: TableAt, private readonly kind: Kind) {
-    const { group } = this; group.name = `a table with ${kind}`; group.position.set(spot.at.x, spot.at.y, spot.at.z); group.rotation.y = spot.turn; const faces = FACES.map((n) => new THREE.MeshStandardNodeMaterial({ map: pips(n), roughness: 0.35 })), cube = new THREE.BoxGeometry(DIE, DIE, DIE);
-    for (let i = 0; i < 3; i++) { const d = new THREE.Mesh(cube, faces); d.castShadow = true; d.visible = kind === 'dice'; this.dice.push(d); group.add(d); }
+    const { group } = this; group.name = `a table with ${kind}`; group.position.set(spot.at.x, spot.at.y, spot.at.z); group.rotation.y = spot.turn;
+    this.dice = new THREE.InstancedMesh(die(), new THREE.MeshStandardNodeMaterial({ map: pips(), roughness: 0.35 }), LIE.length); this.dice.castShadow = true; this.dice.visible = kind === 'dice'; group.add(this.dice);
     group.add(this.cup);
     const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.155, 0.018, 36), new THREE.MeshStandardNodeMaterial({ color: 0x541712, roughness: 0.4 })); tray.position.set(0, TOP + 0.009, 0); tray.receiveShadow = true; tray.visible = this.cup.visible = kind !== 'cards'; group.add(tray);
     // the beads: white buttons, as many as a heap may have
@@ -91,7 +93,7 @@ export class TableLook implements Extra {
   }
   /** (a Standing looks 1.5 m over the point it is given) */
   private low(): Vec { return placed(this.spot, 0, TOP - 1.5, 0); }
-  shows(n: readonly number[]): void { this.dice.forEach((d, i) => { const [x, z, turn] = LIE[i]!, [rx, rz] = UP[n[i]!]!; d.position.set(x, TOP + 0.018 + DIE / 2, z); d.rotation.set(0, 0, 0); d.quaternion.setFromEuler(new THREE.Euler(0, turn, 0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, 0, rz))); }); }
+  shows(n: readonly number[]): void { const m = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1); LIE.forEach(([x, z, turn], i) => { const [rx, rz] = UP[n[i]!]!; this.dice.setMatrixAt(i, m.compose(new THREE.Vector3(x, TOP + 0.018 + DIE / 2, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, turn, 0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, 0, rz))), one)); }); this.dice.instanceMatrix.needsUpdate = true; this.dice.computeBoundingSphere(); }
   /** so many beads lie in a heap under the cup */
   counts(n: number): void { this.heap = n; this.drawn = 0; }
   /** the dealer draws them off by fours; true once only the last few lie there. `dt` s more of it */
