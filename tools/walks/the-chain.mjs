@@ -62,6 +62,7 @@ const plays = [ID, 3000, async (w) => {
     if (Date.now() - still > STUCK * 1000) { await stops(); w.check(`${ID} goes on`, false, `nothing new for ${STUCK} s: ${text(s)}; goal ${JSON.stringify(s.goal)}; on the screen: ${(await w.words(500))}`); return; }
     if (s.pane && !s.talks && !s.asks) { w.say(`   the window "${s.pane}" is open: he shuts it`); await w.key('Escape'); await w.wait(700); if ((await reads(w, IS, ID))?.pane) await w.p.evaluate(() => { [...document.querySelectorAll('.mmo-x')].find((e) => e.checkVisibility({ visibilityProperty: true }))?.click(); }); await w.wait(300); continue; }
     // a beat: the mission's own hands
+    if (!s.roams || s.talks || s.asks || s.veiled || s.black || s.down) moved = Date.now(); /* (who listens doesn't hang: right after a talk he leapt off the station's roof, 24 December 2026) */
     if (!s.roams) { if (s.beat || s.on) { await starts(); const t = await reads(w, () => window.him?.told()); if (t?.broke) { w.check(`the hands of ${ID} can play`, false, t.broke); return; } /* (a film moves nobody, and he waits for it) */ if (s.hands === 'none' && off++ < 400) news(); if (t?.phase !== 'on' && s.talks) await w.key('KeyE'); } else if (s.asks) await w.key('Digit1', 1800); else if (s.talks) await w.key('KeyE'); await w.wait(500); continue; }
     off = 0; await stops(); if (s.veiled || s.down || s.black) { await w.wait(500); continue; }
     if (s.asks) { await w.key('Digit1', 1800); await w.wait(500); continue; } if (s.talks) { await w.key('Enter'); await w.wait(700); news(); continue; }
