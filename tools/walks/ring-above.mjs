@@ -14,16 +14,20 @@ export default [
   ['landing', 60, async (w) => { if (await to(w, 'on to the landing', at(24, 0, 2)) && await to(w, 'up its eight steps', at(24, 0, -7.4))) w.check('over the landing on to the boards', true, w.text(await w.is())); }],
   ['crown', 300, async (w) => { await w.put(at(24, 0, -8.6, .2), face(24, 90), 1500); await go(w, 'round the crown to its last bay', 25, 47, -9.7); await says(w); }],
   ['down', 320, async (w) => { await go(w, 'and round the crown again', 46, 24, -9.7); if (await to(w, 'down from the boards', at(24, 0, 1.5))) await go(w, 'down past the bath house to the clinic\'s street', 23, 11, 2.6); await says(w); }],
-  ['climb', 60, async (w) => {
-    await w.put(at(34, -.6, -9.7), face(34, 0), 1200);
-    for (const [what, x, z, top] of [['first box', -.6, -7.4, 1.5], ['second box', -2, -7.4, 3], ['third box', -3.2, -7.4, 4.6], ['roof of the last house', -5, -7.6, 5.96]]) {
-      const [px, py, pz] = at(34, x, z, top); let v = await w.is();
-      for (let i = 0; i < 4 && Math.abs(v.y - py) > .4; i++) {
-        await w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game, p = hero.pos; cam.yaw = Math.atan2(x - p.x, z - p.z) + Math.PI; }, [px, pz]); await w.p.keyboard.down('KeyW'); await w.key('Space', what === 'third box' ? 400 : 220);
-        for (let q = 0; q < 24; q++) { v = await w.is(); if (Math.hypot(v.x - px, v.z - pz) < .45) break; await w.wait(33); } await w.p.keyboard.up('KeyW'); await w.wait(900); v = await w.is();
+  // (a player who misses a box begins again too: three times, from the boards)
+  ['climb', 90, async (w) => {
+    const TOPS = [['first box', -.6, -7.4, 1.5], ['second box', -2, -7.4, 3], ['third box', -3.2, -7.4, 4.6], ['roof of the last house', -5, -7.6, 5.96]]; const roof = at(34, -5, -7.6, 5.96), up = (q) => Math.abs(q.y - roof[1]) < .4 && Math.hypot(q.x - roof[0], q.z - roof[2]) < 2; let v, what, fine = false;
+    for (let round = 0; round < 3 && !fine; round++) {
+      await w.put(at(34, -.6, -9.7), face(34, 0), 1200); fine = true;
+      for (const [name, x, z, top] of TOPS) {
+        const [px, py, pz] = at(34, x, z, top); what = name; await w.p.evaluate(([x, z]) => { const { hero, cam } = window.one.game, p = hero.pos; cam.yaw = Math.atan2(x - p.x, z - p.z) + Math.PI; }, [px, pz]);
+        await w.p.keyboard.down('KeyW'); await w.key('Space', name === 'third box' ? 320 : 220); let was = Infinity;
+        for (let q = 0; q < 24; q++) { v = await w.is(); const far = Math.hypot(v.x - px, v.z - pz); if (far < .45 || far > was + .05) break; was = far; await w.wait(33); } await w.p.keyboard.up('KeyW'); await w.wait(900); v = await w.is();
+        /* (from the second box one good leap takes him on to the roof itself) */ if (up(v)) break;
+        if (Math.abs(v.y - py) > .4 || Math.hypot(v.x - px, v.z - pz) > 2) { fine = false; w.say('   missed the', what, w.text(v)); break; }
       }
-      if (!w.check(`on the ${what}`, Math.abs(v.y - py) < .4, w.text(v))) return;
     }
+    w.check('over the three boxes on to the roof of the last house', fine && up(v), w.text(v));
   }],
   ['roof', 40, (w) => w.find([...at(31, 1.6, -7.4)].map((v, i) => (i === 1 ? v - H + 11.65 : v)), face(31, 0), 'box on the houses')],
   ['bath', 40, (w) => w.find(at(16, 2.35, -1.5), face(16, -90), 'satchel by the pool')],
