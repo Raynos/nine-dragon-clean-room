@@ -60,6 +60,9 @@ const FACES = ([[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]] as const).map
   return { n: corner(0, 0), c: sign > 0 ? [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)] : [corner(-1, -1), corner(-1, 1), corner(1, 1), corner(1, -1)] };
 });
 
+/** the same corners in one row: the six faces, four corners each, three numbers a corner */
+const CORNERS = Float64Array.from(FACES.flatMap((f) => f.c.flat()));
+
 /** a hull's corner on this side of its middle (each -1 or 1) */
 const corner = (hull: readonly number[], [x, y, z]: readonly number[]): readonly number[] => { const i = ((x > 0 ? 1 : 0) + (y > 0 ? 2 : 0) + (z > 0 ? 4 : 0)) * 3; return [hull[i], hull[i + 1], hull[i + 2]]; };
 
@@ -92,20 +95,23 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
       }
       continue;
     }
-    // the box's own axes, turned
-    const ax = [1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy + qw * qz), 2 * (qx * qz - qw * qy), 2 * (qx * qy - qw * qz), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz + qw * qx), 2 * (qx * qz + qw * qy), 2 * (qy * qz - qw * qx), 1 - 2 * (qx * qx + qy * qy)];
-    for (const f of FACES) {
-      let fn = f.n;
-      if (b.hull) { // (its sides may lean: from three of their corners)
-        const [p, q, r] = f.c.map((c) => corner(b.hull!, c)), u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]], c = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(c[0], c[1], c[2]);
-        if (l > 1e-9) fn = [c[0] / l, c[1] / l, c[2] / l];
+    // the box's own axes, turned. (Nearly every box of the city comes this way, up to 5,000 in a cell: so no lists are made for them, but for a hull)
+    const a0 = 1 - 2 * (qy * qy + qz * qz), a1 = 2 * (qx * qy + qw * qz), a2 = 2 * (qx * qz - qw * qy), a3 = 2 * (qx * qy - qw * qz), a4 = 1 - 2 * (qx * qx + qz * qz), a5 = 2 * (qy * qz + qw * qx), a6 = 2 * (qx * qz + qw * qy), a7 = 2 * (qy * qz - qw * qx), a8 = 1 - 2 * (qx * qx + qy * qy);
+    const { x: bx, y: by, z: bz, hx, hy, hz, hull } = b, [mx, my, mz] = at, dye = paint && b.paint;
+    for (let f = 0; f < 6; f++) {
+      const axis = f >> 1, sign = f & 1 ? -1 : 1, first = f * 12; let n0 = axis === 0 ? sign : 0, n1 = axis === 1 ? sign : 0, n2 = axis === 2 ? sign : 0;
+      if (hull) { // (its sides may lean: from three of their corners)
+        const [p, q, r] = FACES[f].c.map((c) => corner(hull, c)), u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]], c = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(c[0], c[1], c[2]);
+        if (l > 1e-9) { n0 = c[0] / l; n1 = c[1] / l; n2 = c[2] / l; }
       }
-      const nx = fn[0] * ax[0] + fn[1] * ax[3] + fn[2] * ax[6], ny = fn[0] * ax[1] + fn[1] * ax[4] + fn[2] * ax[7], nz = fn[0] * ax[2] + fn[1] * ax[5] + fn[2] * ax[8];
+      const nx = Math.round((n0 * a0 + n1 * a3 + n2 * a6) * 127), ny = Math.round((n0 * a1 + n1 * a4 + n2 * a7) * 127), nz = Math.round((n0 * a2 + n1 * a5 + n2 * a8) * 127);
+      const side = axis === 0 ? 2 : 0, many = !dye ? 0 : dye.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? hz : hx)) / dye.pitch))) : 1;
       for (let i = 0; i < 4; i++) {
-        const p = f.c[i], [x, y, z] = b.hull ? corner(b.hull, p) : [p[0] * b.hx, p[1] * b.hy, p[2] * b.hz], o = (v + i) * 3;
-        pos[o] = b.x + x * ax[0] + y * ax[3] + z * ax[6] - at[0]; pos[o + 1] = b.y + x * ax[1] + y * ax[4] + z * ax[7] - at[1]; pos[o + 2] = b.z + x * ax[2] + y * ax[5] + z * ax[8] - at[2];
-        nrm[(v + i) * 4] = Math.round(nx * 127); nrm[(v + i) * 4 + 1] = Math.round(ny * 127); nrm[(v + i) * 4 + 2] = Math.round(nz * 127); nrm[(v + i) * 4 + 3] = kind;
-        if (paint && b.paint) { const o = (v + i) * 3, side = f.n[0] ? 2 : 0, many = b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? b.hz : b.hx)) / b.paint.pitch))) : 1; paint[o] = b.paint.tint; paint[o + 1] = p[side] > 0 ? many : 0; paint[o + 2] = own; if (b.paint.board) [paint[o + 1], paint[o + 2]] = onBoard(f.n, p, b.hx, b.hy, b.hz, own); }
+        const k = first + i * 3, p0 = CORNERS[k], p1 = CORNERS[k + 1], p2 = CORNERS[k + 2], o = (v + i) * 3, q = (v + i) * 4; let x = p0 * hx, y = p1 * hy, z = p2 * hz;
+        if (hull) { const h = ((p0 > 0 ? 1 : 0) + (p1 > 0 ? 2 : 0) + (p2 > 0 ? 4 : 0)) * 3; x = hull[h]; y = hull[h + 1]; z = hull[h + 2]; }
+        pos[o] = bx + x * a0 + y * a3 + z * a6 - mx; pos[o + 1] = by + x * a1 + y * a4 + z * a7 - my; pos[o + 2] = bz + x * a2 + y * a5 + z * a8 - mz;
+        nrm[q] = nx; nrm[q + 1] = ny; nrm[q + 2] = nz; nrm[q + 3] = kind;
+        if (dye) { paint[o] = dye.tint; paint[o + 1] = (side ? p2 : p0) > 0 ? many : 0; paint[o + 2] = own; if (dye.board) [paint[o + 1], paint[o + 2]] = onBoard(FACES[f].n, FACES[f].c[i], hx, hy, hz, own); }
       }
       idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
     }
