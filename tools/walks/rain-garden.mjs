@@ -17,6 +17,6 @@ export default [
   ['finds', 220, async (w) => {
     if (!(await begins(w))) return; await w.put([244.6, Y, -14.5], w.EAST, 1500); await w.e.walk(247.6, -11.6, .35, 10, { flat: true }); await takes(w, 'something lies by the rock in the east'); await w.put([222.6, Y, -57], w.SOUTH, 1500); await w.e.walk(223.6, -50.6, .35, 12, { flat: true }); await takes(w, 'and something behind a pier in the north');
     await w.put([234.4, Y, -7], w.WEST, 1500); await w.e.walk(231.8, -5.5, .35, 10, { flat: true }); const v = await w.is(); w.check('the view is to be had', !!v.use, w.text(v));
-    await w.put([243.4, Y, -5.4], w.EAST, 1500); await w.e.walk(245.3, -5.5, .4, 8, { flat: true }); const s = await w.is(); w.check('there is a place on the bench', !!s.use, w.text(s));
+    await w.put([243.4, Y, -5.4], w.EAST, 1500); await w.e.walk(245.7, -4.85, .3, 8, { flat: true }); const s = await w.is(); w.check('there is a place on the bench', !!s.use, w.text(s));
   }],
 ];
