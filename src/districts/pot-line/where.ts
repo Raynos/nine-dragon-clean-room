@@ -11,9 +11,9 @@ const RAD = Math.PI / 180;
 /** half as long as the whole train */ export const HALF = (CAR.many - 1) / 2 * CAR.pitch + CAR.hz;
 const PER = 180 / Math.PI / RAILS.r;
 /** where the middle of the train stands at its two ends, degrees: a little before the buffers */ export const STOPS = [RAILS.from + (HALF + .5) * PER, RAILS.to - (HALF + .5) * PER] as const;
-/** the chest on the last car, to climb on: its middle from the car's, half as wide and as long, its top over the car's floor */ export const CHEST = { z: -.5, hx: .5, hz: .5, high: .92 } as const;
+/** the chest on the last car, to climb on: its middle from the car's, half as wide and as long, its top over the car's floor */ export const CHEST = { z: -.72, hx: .5, hz: .36, high: .92 } as const;
 /** where the last car stands when the train is at the heap, degrees; and beside it the sand box on legs, whose lid one reaches only from there: half as wide, its top over the ground */
-export const LAST = STOPS[1] - (CAR.many - 1) / 2 * CAR.pitch * PER, SAND = { deg: LAST - .5 * PER, r: 43.25, half: .62, top: 2.28 } as const;
+export const LAST = STOPS[1] - (CAR.many - 1) / 2 * CAR.pitch * PER, SAND = { deg: LAST + CHEST.z * PER, r: 43.25, half: .62, top: 2.28 } as const;
 /** cones of slag, as they fell out of the pot, along the tower: degrees, m from the middle, how large, how hot still (0 to 1) */
 export const CONES: readonly (readonly [deg: number, r: number, size: number, hot: number])[] = [[-45, 37, 1, .2], [-41.4, 37.1, 1.1, .7], [-37.6, 36.9, .95, .35], [-27, 37, 1.08, .9], [-23.4, 36.9, 1, .15], [-19.8, 37.1, 1.12, .55], [19, 37, 1.1, .8], [22.8, 36.9, .96, .3], [26.4, 37.1, 1.04, .6]];
 /** and in the lane, between the city's pillars, x, z: the coldest at its far end */
