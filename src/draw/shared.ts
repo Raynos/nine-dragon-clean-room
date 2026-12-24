@@ -14,6 +14,7 @@
 // again. So a hole is kept, and given to the next piece that fits in it. When none fits and the buffers are full, another
 // set of buffers is opened, and never a big copy made in the middle of a frame.
 import * as THREE from 'three/webgpu';
+import { oneBuild } from './one-build';
 
 export interface SharedOptions {
   /** how much one set of buffers holds. A piece larger than this gets a set of its own */
@@ -45,6 +46,7 @@ export class SharedMeshes {
   private readonly most: { vertices: number; indices: number; pieces: number };
 
   constructor(readonly material: THREE.Material, private readonly o: SharedOptions = {}) {
+    oneBuild();
     this.most = { vertices: o.vertices ?? 262_144, indices: o.indices ?? 393_216, pieces: o.pieces ?? 512 };
     this.group.name = `Shared • ${o.name ?? (material.name || 'no name')}`;
     this.group.matrixAutoUpdate = false;
@@ -80,6 +82,13 @@ export class SharedMeshes {
 
   move(id: string, matrix: THREE.Matrix4): void { const p = this.need(id); p.set.mesh.setMatrixAt(p.instance, matrix); }
   show(id: string, shown: boolean): void { const p = this.need(id); p.set.mesh.setVisibleAt(p.instance, shown); }
+
+  /** Pieces whose box passes are not drawn until what this gives back is called */
+  without(passes: (box: THREE.Box3) => boolean): () => void {
+    const box = new THREE.Box3(), m = new THREE.Matrix4(), gone: string[] = [];
+    for (const [id, p] of this.pieces) { const { mesh } = p.set; if (!mesh.getVisibleAt(p.instance) || !mesh.getBoundingBoxAt(p.geometry, box)) continue; mesh.getMatrixAt(p.instance, m); if (passes(box.applyMatrix4(m))) { mesh.setVisibleAt(p.instance, false); gone.push(id); } }
+    return () => { for (const id of gone) if (this.has(id)) this.show(id, true); };
+  }
 
   /** Draws only a part of its triangles, by the numbers of its own index (src/look/far/hand-over.ts `range`) */
   part(id: string, start: number, count: number): void {
