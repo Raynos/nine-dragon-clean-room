@@ -17,12 +17,6 @@ const ROAD = [[178, TOP, 13], [173, TOP, 9.5], [170.5, TOP, 3.5], [167.5, TOP, -
 const DOWN = Array.from({ length: 9 }, (_, i) => TOP - i * STOREY).flatMap((y) => { const [p, q] = y - STOREY < 208 ? [[134.13, -39.9], [132.04, -41.75]] : [[134.5, -40.33], [132.41, -42.17]]; return [[128.5, y, -37.7, .6], [q[0] + .55, y - STOREY / 2, q[1] - .6, .6], [p[0] + .55, y - STOREY / 2, p[1] - .6, .6], [130.6, y - STOREY, -35.9, .6]]; });
 /** the ledge, Red Door's gate and its terrace up to the stop */
 const LEDGE = [[130.5, LOW, -27.5], [131.6, LOW, -20], [134.5, LOW, -14.4], [141.5, LOW, -13.4], [150, LOW, -13], [154.6, LOW, -9.4], [157, LOW, -3.4], [160, LOW, 4.5], [163, LOW, 10], [166.5, LOW, 15], [169.5, LOW, 20.5], [166.5, LOW, 26], [162, LOW, 30], [158, LOW, 35], [161.7, LOW, 42], [166, LOW, 50], [170.1, LOW, 57.6]];
-/** he sprints from `at` and leaps three times: how far he moved, his lowest, and where he is */
-async function run(w, at, facing) {
-  await w.put(at, facing, 900); let far = 0, low = Infinity, v = {}; await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(150);
-  for (let i = 0; i < 16; i++) { if (i % 4 === 0 && i < 12) await w.key('Space', 60); await w.wait(90); v = await w.is(); far = Math.max(far, Math.hypot(v.x - at[0], v.z - at[2])); low = Math.min(low, v.y); }
-  await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(900); return { far, low, v: await w.is() };
-}
 
 export default [
   ['road', 260, async (w) => { if (!(await w.arrives('station-road/travel'))) return; await w.wait(1500); await go(w, 'from the station along the road and through the gap to the stair\'s head', ROAD); }],
@@ -31,8 +25,4 @@ export default [
   ['back', 200, async (w) => { await w.put([LEDGE.at(-1)[0], LOW + .1, LEDGE.at(-1)[2]], Math.PI, 2000); await go(w, 'back over the ledge to the stair\'s foot', back(LEDGE)); }],
   ['up', 300, async (w) => { await w.put([130.6, LOW + .1, -35.9], Math.PI, 2000); await go(w, 'up all nine storeys', back(DOWN)); await go(w, 'and out to the road again', back(ROAD)); }],
   ['again', 120, async (w) => { await w.put([130.5, LOW + .1, -27.5], 0, 2000); await w.again('the ledge'); }],
-  ['holds', 200, async (w) => {
-    for (const [what, x, y, z, tx, tz, deep] of [['the ledge\'s railing in the west', 128, LOW, -27, 118, -20], ['the ledge\'s railing in the south', 133.4, LOW, -14, 126, -8], ['the head\'s railing at the drop', 132.4, TOP, -48.6, 125, -52], ['the head\'s railing at the well', 133.4, TOP, -48.4, 137, -42], ['the stair\'s street at 230', 125.8, 230.67, -38.2, 118, -43], ['the stair\'s street at 211', 128.6, 211.33, -35.8, 134, -30], ['the road beside the gap', 129, TOP, -55.6, 124, -48]]) {
-      const { far, low, v } = await run(w, [x, y + .1, z], Math.atan2(tx - x, tz - z)); w.check(`${what} holds him`, far > .5 && low > y - (deep ?? 1.5) && v.hp > 0, `moved ${far.toFixed(1)} m, lowest ${low.toFixed(1)}, ${w.text(v)}`); }
-  }],
 ];

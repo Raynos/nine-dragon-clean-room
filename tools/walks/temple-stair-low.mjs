@@ -23,8 +23,4 @@ export default [
   ['up', 260, async (w) => { await follows(w, 'through the gate and up nine storeys to the street at 162', STREET); await bridge(w, 'over the stepped bridge into Coffin Row', [on(8.6), on(4), on(.3), [ROW[0], ROW[2]]], ROW[1]); await follows(w, 'to Coffin Row\'s stop', await mark(w, 'coffin-row/stop')); await says(w); }],
   ['back', 300, async (w) => { await follows(w, 'from the stop back to the bridge', ROW); await bridge(w, 'over the bridge to the street', [on(.3), on(4), on(8.6), [STREET[0], STREET[2]]], STREET[1]); await follows(w, 'down nine storeys', [-102.9, 110, -29.9]); await follows(w, 'out by the shelf\'s gate', [-101.9, 110, -21.5]); await follows(w, 'to Temple Street\'s stop', await mark(w, 'temple-street/stop')); await says(w); }],
   ['again', 120, async (w) => { await w.put([-101, 127.6, -33.5], 1, 2000); await w.again('the street at 127'); }],
-  ['holds', 260, async (w) => {
-    for (const [what, x, y, z, tx, tz] of [['the lowest street over the gorge', -101, 110, -33, -92, -28], ['its northern end', -99, 110, -36.5, -95, -44], ['the street at 127, to the gorge', -101, 127.5, -33, -92, -28], ['its southern end', -103.5, 127.5, -29.5, -108, -21], ['the street at 145, its northern end', -99, 145, -36.5, -95, -44], ['the landing at 116', -104.6, 115.83, -31.2, -96, -26.5], ['the landing at 156', -104.6, 156.67, -31.2, -96, -26.5]]) {
-      const { far, low, v } = await run(w, [x, y + .1, z], Math.atan2(tx - x, tz - z)); w.check(`${what} holds him`, far > .4 && low > y - 3.2 && v.hp > 0, `moved ${far.toFixed(1)} m, lowest ${low.toFixed(1)}, ${w.text(v)}`); }
-  }],
 ];

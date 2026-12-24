@@ -1,5 +1,5 @@
 // From the Hanging Village up to Engine Row on foot, by somebody who has just begun: from the village's stop up its two rows' stairs to the topmost gallery, over the bridge of planks, up the narrow iron stair on
-// the cliff to the rock at 400, past the end of the last street, up the public stair to the row's rail and on to its stop; and all the way back down. And that its rails hold a sprint and leaps.
+// the cliff to the rock at 400, past the end of the last street, up the public stair to the row's rail and on to its stop; and all the way back down. (Leaps off its edges: leaps-down.mjs)
 export const opens = ['last-stair'];
 const LOW = 362.5, ROCK = 400, TOP = 450, FLIGHT = 37.54 / 12, STOREY = 50 / 9, back = (way) => [...way].reverse();
 const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighter; f.hp = f.maxHp; });
@@ -19,14 +19,6 @@ const NARROW = OUTER.flatMap((x, i) => { const y = LOW + 2 * i * FLIGHT, u = INN
 /** a storey of the public stair, by its outer flight to the rock and back by the other */ const PUBLIC = Array.from({ length: 9 }, (_, i) => ROCK + i * STOREY).flatMap((y) => [[-213, y, -181.4, .6], [-219, y + STOREY / 2, -180.6, .6], [-218.6, y + STOREY / 2, -178.5, .6], [-212.9, y + STOREY, -178.9, .6]]);
 /** out through the row's rail */ const OUT = [[-211.6, TOP, -183.4], [-214.6, TOP, -185.4], [-222, TOP, -185.4], [-227, TOP, -185.4]];
 const STOP = [-224.6, TOP + .1, -141], IN = [-227, TOP + .1, -185.4], GALLERY = [-175.6, LOW + .1, -154.2];
-/** he sprints from `at` and leaps three times: how far he moved, his lowest, and where he is */
-async function run(w, at, facing) {
-  await w.put(at, facing, 900); let far = 0, low = Infinity, v = {}; await w.p.keyboard.down('KeyW'); await w.p.keyboard.down('ShiftLeft'); await w.wait(150);
-  for (let i = 0; i < 16; i++) { if (i % 4 === 0 && i < 12) await w.key('Space', 60); await w.wait(90); v = await w.is(); far = Math.max(far, Math.hypot(v.x - at[0], v.z - at[2])); low = Math.min(low, v.y); }
-  await w.p.keyboard.up('KeyW'); await w.p.keyboard.up('ShiftLeft'); await w.wait(900); return { far, low, v: await w.is() };
-}
-
-
 
 export default [
   ['village', 280, async (w) => { if (!(await w.arrives('hanging-village/stop'))) return; await w.wait(1500); await w.put(GALLERY, Math.PI, 1500); await go(w, 'from the topmost gallery over the bridge', BRIDGE); }],
@@ -36,8 +28,4 @@ export default [
   ['back', 280, async (w) => { await follows(w, STOP, IN, 'from the stop back to the stair\'s head'); await go(w, 'in through the rail', back(OUT)); await go(w, 'down the nine storeys', back(PUBLIC)); }],
   ['down', 280, async (w) => { await go(w, 'back over the rock', back(ACROSS)); await go(w, 'down the twelve flights', back(NARROW)); await go(w, 'over the bridge to the village', back(BRIDGE)); w.say('   the map says', await w.p.evaluate(() => window.one.mmo.area?.name ?? null)); }],
   ['again', 120, async (w) => { await w.put([-203, ROCK + .1, -166], 0, 2000); await w.again('the rock at 400'); }],
-  ['holds', 280, async (w) => {
-    for (const [what, x, y, z, tx, tz] of [['the bridge, to the gorge', -177, LOW, -160.4, -170, -162.5], ['the narrow stair\'s first turn, to the gorge', -177, LOW + FLIGHT, -170.8, -170, -170.8], ['its northern side', -179, LOW + 3 * FLIGHT, -170.6, -179, -178], ['the landing at 393', -178.4, LOW + 10 * FLIGHT, -164.6, -171, -164.6], ['the fence on the rock, in the south', -192, ROCK, -159.8, -192, -152], ['the fence on the rock, in the north', -201, ROCK, -167.4, -197, -176], ['the street at 417, at its southern end', -210.6, ROCK + 3 * STOREY, -178.6, -210.6, -170], ['the street at 450, to the gorge', -210.6, TOP, -183, -202, -183], ['the street at 450, at its northern end', -211, TOP, -186.8, -211, -194]]) {
-      const { far, low, v } = await run(w, [x, y + .1, z], Math.atan2(tx - x, tz - z)); w.check(`${what} holds him`, far > .3 && low > y - 3.6 && v.hp > 0, `moved ${far.toFixed(1)} m, lowest ${low.toFixed(1)}, ${w.text(v)}`); }
-  }],
 ];
