@@ -4,6 +4,7 @@ import type { V3 } from '../../look/parts/shape';
 import type { Trade } from '../../look/doors/fronts';
 import type { Front, StreetPlan } from '../../look/street/plan';
 import { at, beside, lineOf, type End, type Piece, type Quarter } from '../quarter';
+import { GAP, STANDS as HOIST } from '../lantern-hoist/where';
 import { hall, posts } from './hall';
 
 /** the paving, level with that of the shut stalls' street */ export const Y = 250.1;
@@ -71,5 +72,7 @@ const GROUND: readonly Piece[] = [
 export const QUARTER: Quarter = {
   plan: PLAN, y: Y, ground: GROUND, ends: ENDS, lamps: LAMPS, lines: LINES, goods: GOODS, benches: BENCHES, things: [['tea-counter', TEA[0], TEA[1], TEA[2]], ...THINGS], more: hall, also: posts,
   // along the sea from the shut stalls to the corner, and from there up the gorge to the square's wall
-  rails: [[STALLS - .8, SEA, RIM[0]![0], SEA], ...RIM.slice(1).map(([x, z], i) => [RIM[i]![0], RIM[i]![1], x, z] as const)],
+  rails: [[STALLS - .8, SEA, RIM[0]![0], SEA], ...RIM.slice(1).map(([x, z], i) => [RIM[i]![0], RIM[i]![1], x, z] as const)
+    // (open where the boards of the hoist from the round tower come in: ../lantern-hoist)
+    .map((r) => (HOIST && r[1] > GAP[1] && r[3] <= GAP[0] ? [r[0], r[1], rim(GAP[1]), GAP[1]] as const : r))],
 };
