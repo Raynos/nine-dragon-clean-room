@@ -40,13 +40,13 @@ const NOODLES: Keeper = { ...COOK, id: 'noodles', name: 'Noodles', tray: undefin
 const TEA: Keeper = { id: 'tea', name: 'Tea', word: 'Eat', head: 'fishmonger', speaks: 'tea', reach: 2.9, role: { seed: 1373, params: { height: 1.58, build: 0.45, muscle: 0.1, sex: 1, age: 62, skin: 0.4 }, outfit: plain([0.06, 0.13, 0.13], { apron: { col: [0.36, 0.33, 0.27], edge: [0.05, 0.16, 0.15] } }) } };
 /** whose stomach it is: one of these parts looks after it, however many places of the city have a stall (each begins its own) */
 const FED = new WeakSet<object>();
-interface Stall { id: string; name: string; dishes: readonly string[]; /** he stands on the mark itself */ keeper?: Keeper; /** who serves where the place has a counter and nobody behind it (Ground.keepers) */ ours?: Keeper }
+interface Stall { id: string; name: string; dishes: readonly string[]; /** he stands on the mark itself */ keeper?: Keeper; /** who serves where the place has a counter and nobody behind it (Ground.keepers) */ ours?: Keeper; /** whose voice it is, where the place has its own cook */ cook?: string }
 const STALLS: readonly Stall[] = [
   { id: COOK.id, name: COOK.name, keeper: COOK, dishes: ['beef-noodles', 'wonton-soup', 'steamed-buns', 'rice-porridge', 'fried-dough'] },
   { id: 'noodles', name: 'Noodle counter', dishes: ['beef-noodles', 'wonton-soup', 'steamed-buns', 'fried-dough'], ours: NOODLES },
   { id: 'tea', name: 'Tea cart', dishes: ['herbal-tea', 'egg-tart'], ours: TEA },
   // the five kitchens of the Night Market, each with one dish that nobody else cooks (src/night/loud.ts). Who serves there is one of the market's own people
-  { id: 'goose', name: 'Roast goose', dishes: ['roast-goose-rice'] }, { id: 'fish-balls', name: 'Curry fish balls', dishes: ['fish-balls'] }, { id: 'clay-pots', name: 'Clay pot rice', dishes: ['clay-pot-rice'] }, { id: 'tofu', name: 'Stinky tofu', dishes: ['stinky-tofu'] }, { id: 'snake-soup', name: 'Snake soup', dishes: ['snake-soup'] },
+  { id: 'goose', cook: 'goose', name: 'Roast goose', dishes: ['roast-goose-rice'] }, { id: 'fish-balls', cook: 'fish-balls', name: 'Curry fish balls', dishes: ['fish-balls'] }, { id: 'clay-pots', cook: 'clay-pots', name: 'Clay pot rice', dishes: ['clay-pot-rice'] }, { id: 'tofu', cook: 'tofu', name: 'Stinky tofu', dishes: ['stinky-tofu'] }, { id: 'snake-soup', cook: 'snake-soup', name: 'Snake soup', dishes: ['snake-soup'] },
 ];
 /** Where the lens may stand while he eats: so far to his left (or, below nought, to his right) and behind him (m). The first is the one we like: nothing
  *  hangs before the cook, and the bowl shows. The others are for a counter in a corner, where a wall would fill half the picture:
@@ -103,7 +103,7 @@ export default {
     const { visit, mmo, fight, haul } = o, meal = mealOf(visit), rng = new Rng(`food/${visit.earner.person.played}`), here = STALLS.flatMap((s) => { const c = counter(o, s.id, s.keeper ?? ours(o, s.id, s.ours)); return c ? [{ s, c }] : []; }); let ate: { id: string; c: Counter } | null = null, wait = 0;
     const his = !FED.has(fight); let over = false, deaf: (() => void) | null = null;
     if (his) { FED.add(fight); deaf = fight.on((e) => { if (over || e.type !== 'kill' || !e.credited) return; const i = lucky(rng, visit, e.foe.level, haul.level); if (i) haul.finds(i, { ...e.foe.pos }); }); }
-    const opens = ({ s, c }: (typeof here)[number]): void => { const who = here.find((h) => h.s === s)?.c.stand?.k.speaks ?? c.by; faces(o, c.by); serves(o, s.id, 'hello', who); mmo.shop = stall({ id: s.id, name: s.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, s.dishes, visit, (id) => { ate = { id, c }; mmo.shop = null; serves(o, s.id, 'thanks', who); o.soon(); }); };
+    const opens = ({ s, c }: (typeof here)[number]): void => { const who = here.find((h) => h.s === s)?.c.stand?.k.speaks ?? s.cook ?? c.by; faces(o, c.by); serves(o, s.id, 'hello', who); mmo.shop = stall({ id: s.id, name: s.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, s.dishes, visit, (id) => { ate = { id, c }; mmo.shop = null; serves(o, s.id, 'thanks', who); o.soon(); }); };
     o.marks(here.map(({ s, c }) => ({ id: s.id, kind: 'food', at: c.at, name: s.name }))); o.offers(here.flatMap((h) => [{ id: h.s.id, at: h.c.at, reach: h.c.reach, word: COOK.word, press: () => opens(h) }, ...atEnd(h.c).map((c) => ({ id: `${h.s.id}-end`, at: c.at, reach: 1.3, word: COOK.word, press: () => opens({ s: h.s, c }) }))]));
     return {
       tick(dt) {

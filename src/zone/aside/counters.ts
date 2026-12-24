@@ -13,4 +13,10 @@ export const COUNTERS: Readonly<Record<string, Counters>> = {
   tiles: { hello: ['Evening. Nothing here bites.', 'Ask the price first. Everybody does.', 'Take your time. I’ve got plenty.'], thanks: ['Much obliged.', 'Good. One thing less to carry home.'] },
   porter: { hello: ['What do you need?', 'Have a look. I’m not going anywhere.', 'Good evening. Quick or cheap?'], thanks: ['Thanks. See you.', 'Good choice. I’d have taken that one too.'] },
   skewer: { hello: ['Come on up, there’s room.', 'You’re next. What’ll it be?', 'All good stuff. Well, nearly all.'], thanks: ['There you go, friend.', 'Thanks. Don’t tell the others what you paid.'] },
+  // the five kitchens of the Night Market, in the voices that call out over it (src/night/hawkers.ts)
+  goose: { hello: ['Leg or breast? The leg goes first.', 'You smelled it from the stairs, didn’t you?'], thanks: ['There. The skin is the best part.'] },
+  'fish-balls': { hello: ['Three on a stick. Four, if you’re quick.', 'Hot or very hot? There’s no mild.'], thanks: ['Blow on it first. No, really.'] },
+  'clay-pots': { hello: ['Sit down, sit down. The coals do the rest.', 'Hungry? Then don’t look in the other pots.'], thanks: ['Scrape the bottom. That’s where the good part is.'] },
+  tofu: { hello: ['Don’t make that face. Try it first.', 'Hold your nose if you like. Everybody does, once.'], thanks: ['See? You’ll be back.'] },
+  'snake-soup': { hello: ['Sit. You look like a man with bad knees.', 'I knew you’d come. They all come.'], thanks: ['Drink it slowly. It isn’t going anywhere now.'] },
 };
