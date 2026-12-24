@@ -1,5 +1,5 @@
 // The painters' yard, in city metres: what its card, its plan and its people all need. (The card is loaded by every player at the start: nothing heavy here.)
-/** One word opens it. It stays shut until it is walked by keys (tools/walks/painters-yard.mjs) */ export const STANDS: boolean = false;
+/** One word opens it. It stays shut until it is walked by keys (tools/walks/painters-yard.mjs) */ export const STANDS: boolean = true;
 /** the city's own ground, 128 m under Red Door's terrace */ export const Y = 64;
 /** The stage against the west house: the middle of the house's wall, and which way it looks (degrees). Half its width, how deep and how high */ export const STAGE = { x: 75.86, z: 16.5, turn: 94, half: 3.9, deep: 3.6, high: .36 } as const;
 /** `side` metres to the right on the stage as one sees it from the benches, `out` metres before the wall */

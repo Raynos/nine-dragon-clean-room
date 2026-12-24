@@ -485,3 +485,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   leaves the tables and another comes in through the gate. Nobody fights there, and no new story words.
 - **What one sees from afar and always** has a look of its own (`src/zone/city/skyline.ts`): so far the Foundry's
   chimneys and their smoke. It stays small, as every picture pays for it.
+- **The free ground behind the Drowned Market is its ice yard** (decided for the owner by their stand-in): stacked
+  ice in cold light, a carp carved out of it, children on a small rink, and a lane beside the Drum with lanterns
+  of ice. Nobody fights there, and no new story words.
