@@ -1,5 +1,6 @@
 // What stands of the two ways: the winding stair with its posts, the rim's paving and the gate in the tower's wall; the frames, wheels and cable of the lift, and the cage.
 import type { Solid } from '../../core/place';
+import { lanterns } from '../../look/doors/fronts';
 import type { Block } from '../../look/kit/block';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { GOLD, KERB, RED, STONE, WARM } from '../quarter';
@@ -35,7 +36,8 @@ function head(s: Shape): void {
   // (flat on the ground, which carries him: nothing of it is solid but the posts of the lamps, and those stand beside the way)
   OUTSIDE.slice(1).forEach(([x, z], i) => { const [x0, z0] = OUTSIDE[i]!, long = Math.hypot(x - x0, z - z0), n = Math.round(long / 1.25), turn = Math.atan2(x - x0, z - z0) / RAD; for (let k = 0; k < n; k++) for (const v of [-1, 1]) { const r = ((i * 7 + k * 3 + (v > 0 ? 5 : 0)) * 37 % 17) / 17, t = (k + .5) / n; s.at([x0 + (x - x0) * t, GROUND, z0 + (z - z0) * t], turn, () => s.box([v * .72 - .66, -.06, -long / n / 2 + .03], [v * .72 + .66 - r * .2, .035 + r * .02, long / n / 2 - .03 - r * .12], PAVED, { bevel: .015 })); } });
   for (const [x, z] of BESIDE) { s.box([x - .2, GROUND - .3, z - .2], [x + .2, GROUND + .3, z + .2], KERB, { bevel: .03 }); s.tube([[x, GROUND, z], [x, GROUND + 3, z]], .05, RED, 6); s.box([x - .17, GROUND + 2.8, z - .17], [x + .17, GROUND + 3.2, z + .17], BULB, { bevel: .04 }); s.lamp({ at: [x, GROUND + 2.6, z], colour: WARM, power: 36, reach: 11, kind: 'lamp' }); }
-  for (const [d, r] of [[-129.5, 16.4], [-128, 25], [-147, 24.4], [-137.6, 33], [-143.8, 41]] as const) { const [x, z] = on(d, r); s.box([x - .2, RIM - .1, z - .2], [x + .2, RIM + .3, z + .2], KERB, { bevel: .03 }); s.tube([[x, RIM, z], [x, RIM + 3, z]], .05, RED, 6); s.box([x - .17, RIM + 2.8, z - .17], [x + .17, RIM + 3.2, z + .17], BULB, { bevel: .04 }); s.lamp({ at: [x, RIM + 2.6, z], colour: WARM, power: 36, reach: 12, kind: 'lamp' }); }
+  const LIGHTS = [[-129.5, 16.4], [-128, 25], [-147, 24.4], [-137.6, 33], [-143.8, 41]] as const, high = (i: number): V3 => p3(LIGHTS[i]![0], LIGHTS[i]![1], RIM + 3.22); for (const [i, [a, c, many]] of ([[0, 2, 4], [2, 1, 4], [1, 3, 4], [2, 3, 5], [3, 4, 4]] as const).entries()) lanterns(s, high(a), high(c), { seed: 1410 + i, count: many });
+  for (const [d, r] of LIGHTS) { const [x, z] = on(d, r); s.box([x - .2, RIM - .1, z - .2], [x + .2, RIM + .3, z + .2], KERB, { bevel: .03 }); s.tube([[x, RIM, z], [x, RIM + 3, z]], .05, RED, 6); s.box([x - .17, RIM + 2.8, z - .17], [x + .17, RIM + 3.2, z + .17], BULB, { bevel: .04 }); s.lamp({ at: [x, RIM + 2.6, z], colour: WARM, power: 36, reach: 12, kind: 'lamp' }); }
 }
 function gate(b: Block): void {
   const s = b.walls, { deg, r0, r1, half, top } = WALL, { half: d, high } = DOOR, y = RIM - .2; s.at([MID.x, 0, MID.z], deg, () => {
