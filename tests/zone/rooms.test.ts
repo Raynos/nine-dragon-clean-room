@@ -9,12 +9,17 @@ import { Indoors, SPARE } from '../../src/zone/city/indoors';
 import { TOWERS as ROW } from '../../src/districts/porters-row/plan';
 import { TOWERS as MARKET } from '../../src/districts/west-market/plan';
 import type { Finds } from '../../src/zone/finds';
+import { FINISHES } from '../../src/look/things/room';
+import { finishOf } from '../../src/zone/rooms/shell';
+import { KINDS, roomOf, type KindId } from '../../src/zone/rooms/kinds';
 import { HOUSES } from '../../src/districts/west-market/stalls';
 import { SHELF, east, spot } from '../../src/districts/west-market/where';
 
 const all = Object.entries(import.meta.glob<readonly RoomCard[]>('../../src/districts/*/indoors.ts', { eager: true, import: 'indoors' })).flatMap(([path, rooms]) => rooms.map((c) => ({ of: path.split('/').at(-2)!, id: c.id, c })));
 
-describe.each(all)('$of/$id', ({ c }) => {
+/** every kind of the kit once more, both ways round, whether a district has it yet or not */
+const kit = (Object.keys(KINDS) as KindId[]).flatMap((kind) => [false, true].map((mirror) => ({ of: 'the kit', id: `${kind}${mirror ? ', the other way round' : ''}`, c: roomOf({ kind, id: kind, name: kind, only: kind, door: { at: [0, 0, 0], out: 0.7 }, who: 'Somebody', says: ['“One.”', '“Two.”'], cloth: [0.3, 0.1, 0.1], light: [1, 0.8, 0.5], find: 'Something.', ...(mirror && { mirror: true as const, seed: 8 }) }) })));
+describe.each([...all, ...kit])('$of/$id', ({ c }) => {
   it('keeps the lens inside wherever there is room behind him, and never nearer than its least', () => {
     const him = placeIn(c, 0, 0, 1.6), { out } = c.door, back = freeTo(c, him, { x: Math.sin(out), y: 0, z: Math.cos(out) }); expect(back).toBeCloseTo(c.size[1] / 2 - IN.off); expect(freeTo(c, him, { x: 0, y: 1, z: 0 })).toBeCloseTo(c.size[2] - 1.6 - IN.off);
   });
@@ -22,7 +27,7 @@ describe.each(all)('$of/$id', ({ c }) => {
     for (const p of c.pieces.filter(stands)) { const [x, z] = p.at, tall = 0.3, a = { x: x - 3, y: tall, z }, b = { x: x + 3, y: tall, z }; expect(before(p, a, b)).toBe(true); expect(before(p, { ...a, z: z + 3 }, { ...b, z: z + 3 })).toBe(false); }
   });
   it('takes a deep shelf on the wall out of the way too, when the lens is in it, and not when he only stands under it', () => {
-    for (const p of c.pieces.filter((q) => alone(q) && !stands(q))) { const [x, z] = p.at, y = p.up! + 0.2; expect(before(p, { x, y, z }, { x: 0, y: 1.1, z: 0 })).toBe(true); expect(before(p, { x: 0, y: 1.7, z: 1.4 }, { x, y: 1.1, z })).toBe(false); }
+    /* (a crate on a crate is no shelf: nobody stands under it) */ for (const p of c.pieces.filter((q) => alone(q) && !stands(q) && q.up! > 1.2)) { const [x, z] = p.at, y = p.up! + 0.2; expect(before(p, { x, y, z }, { x: 0, y: 1.1, z: 0 })).toBe(true); expect(before(p, { x: 0, y: 1.7, z: 1.4 }, { x, y: 1.1, z })).toBe(false); }
   });
   it('costs next to nothing: few draws, and far less than the 30 MB it may hold', () => {
     const shapes = [...(['middle', ...SIDES] as const).map((side) => { const s = new Shape(); draws(c, s, side); return s; }), ...c.pieces.flatMap((p, i) => { if (!alone(p)) return []; const s = new Shape(); thing(c, s, i); return [s]; })]; let bytes = 0, triangles = 0;
@@ -55,6 +60,12 @@ it.each(all.filter(({ of }) => TOWERS[of]))('$of/$id lies wholly inside one soli
 const FINDS = import.meta.glob<Finds>('../../src/districts/*/finds.ts', { eager: true, import: 'finds' });
 it.each(all)('$of/$id has nothing hidden within 3 m of its door', ({ of, c }) => {
   const [x, y, z] = c.door.at; for (const h of FINDS[`../../src/districts/${of}/finds.ts`]?.hidden ?? []) if (h.on) expect(Math.hypot(h.on.at.x - x, h.on.at.y - y, h.on.at.z - z), h.id).toBeGreaterThan(3);
+});
+// Two rooms of one kind, wherever they lie: another keeper, another find, another cloth, and other walls for as long as there are walls that no room of this kind has.
+const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(...a.map((v, i) => v - b[i]!)), WALLS = Object.values(FINISHES).flat().length;
+it.each((Object.keys(KINDS) as KindId[]).map((kind) => [kind, all.filter(({ c }) => c.kit?.kind === kind)] as const))('has no %s that is another one over again', (_, rooms) => {
+  const twice: string[] = [], had = new Map<unknown, number>(); rooms.forEach((a, i) => { for (const b of rooms.slice(0, i)) { const both = `${a.of}/${a.id} and ${b.of}/${b.id}`; if (a.c.kit!.who === b.c.kit!.who) twice.push(`${both}: the same person`); if (a.c.kit!.find === b.c.kit!.find) twice.push(`${both}: the same find`); if (far(a.c.front!.cloth, b.c.front!.cloth) < 0.09) twice.push(`${both}: nearly the same cloth`); } const f = finishOf(a.c); had.set(f, (had.get(f) ?? 0) + 1); });
+  for (const [f, n] of had) if (n > Math.ceil(rooms.length / WALLS)) twice.push(`${rooms.filter(({ c }) => finishOf(c) === f).map((q) => `${q.of}/${q.id}`).join(' and ')}: the same walls (another \`taste\` or \`finish\`)`); expect(twice).toEqual([]);
 });
 it('has no two rooms with one name, or with the same one thing that is true of them', () => {
   for (const k of ['id', 'only', 'name'] as const) { const say = all.map(({ of, c }) => (k === 'id' ? `${of}/${c.id}` : c[k])); expect(new Set(say).size).toBe(say.length); }

@@ -22,7 +22,7 @@ export class Props {
   add(draw: (s: Shape) => void, at: Vec = { x: 0, y: 0, z: 0 }, yaw = 0): THREE.Group {
     const s = new Shape(), g = new THREE.Group(); draw(s); const m = new THREE.Mesh(s.build(), this.skin); m.castShadow = m.receiveShadow = true; g.add(m);
     if (s.panes.length && this.glass) g.add(new THREE.Mesh(paneMesh(s.panes), this.glass));
-    const { wear } = this.game.screen ?? {}; if (s.boards.length && wear) this.boards.push(boardAtlas(s.boards).then((atlas) => { if (this.over) { atlas.texture.dispose(); return; } this.drawn.push(atlas.texture); const mat = boardMaterial(atlas, wear.dirt.noise, this.game.light?.now ?? weather()); this.drawn.push(mat); g.add(new THREE.Mesh(boardMesh(s.boards, atlas), mat)); }).catch((e: unknown) => { console.warn('a sign:', e); }));
+    const { wear } = this.game.screen ?? {}; if (s.boards.length && wear) this.boards.push(boardAtlas(s.boards, 512).then((atlas) => { if (this.over) { atlas.texture.dispose(); return; } this.drawn.push(atlas.texture); const mat = boardMaterial(atlas, wear.dirt.noise, this.game.light?.now ?? weather()); this.drawn.push(mat); g.add(new THREE.Mesh(boardMesh(s.boards, atlas), mat)); }).catch((e: unknown) => { console.warn('a sign:', e); }));
     g.position.set(at.x, at.y, at.z); g.rotation.y = yaw; g.visible = false; this.group.add(g); return g;
   }
   /** its shaders now, and not in the picture it is first seen in */

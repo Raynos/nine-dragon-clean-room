@@ -129,14 +129,14 @@ export default {
       ahead?.made.props.stop(); ahead = null; const props = new Props(game); try { const made = new Made(o, d.card, props); ahead = { d, made, ready: props.readies().then(() => { if (ahead?.made === made) props.group.visible = false; }) }; } catch (e) { props.stop(); console.warn(`the room ${d.of}/${d.card.id}:`, e); }
     };
     /** the lamps before the open doors: the four of the rooms, which nobody needs outside */
-    const burns = (): void => { const near = room ? [] : doors.filter((d) => d.front && Math.hypot(hero.pos.x - d.front.position.x, hero.pos.y - d.front.position.y, hero.pos.z - d.front.position.z) < BURNS); if (!near.length && !lit) return; if (!room) lends(near.length ? near.map(({ card: { door: { at: [x, y, z], out: a }, front: f } }) => ({ at: [x + Math.sin(a) * LAMP[2], y + LAMP[1], z + Math.cos(a) * LAMP[2]] as const, colour: f!.light, power: POWER })) : null); lit = near.length > 0; };
+    const burns = (): void => { const near = room ? [] : doors.filter((d) => d.front && Math.hypot(hero.pos.x - d.front.position.x, hero.pos.y - d.front.position.y, hero.pos.z - d.front.position.z) < BURNS); if (!near.length && !lit) return; if (!room) lends(near.length ? near.map(({ card: { door: { at: [x, y, z], out: a }, front: f } }) => ({ at: [x + Math.sin(a) * LAMP[2], y + LAMP[1], z + Math.cos(a) * LAMP[2]] as const, colour: f!.lamp, power: f!.hidden ? POWER * 0.3 : POWER })) : null); lit = near.length > 0; };
     const goes = (d: Door): void => { under(async () => {
       const was = ahead?.d === d ? ahead : null; if (!was) ahead?.made.props.stop(); ahead = null; const props = was?.made.props ?? new Props(game); game.sound('door', { x: d.card.door.at[0], y: d.card.door.at[1] + 1, z: d.card.door.at[2] }); try { room = new Within(o, d.of, d.card, props, was?.made); } catch (e) { props.stop(); throw e; }
       game.put(comesIn(d.card)); /* (a graphics card that hangs keeps him in the dark no longer than this: what isn't ready then comes when it is) */ document.body.classList.add('in-room'); await Promise.race([was?.ready ?? props.readies(), new Promise((r) => { setTimeout(r, LATEST); })]); mmo.note({ type: 'zone', name: d.card.name });
     }); };
     const out = (c: RoomCard, to = goesOut(c)): void => { under(() => { leaves(); game.put(to); game.sound('door', to.at); }); };
     const sits = (c: RoomCard, d: Does): void => {
-      const { sit } = d; if (!sit) return; let t = 0; const at = placeIn(c, d.at[0], d.at[1]), facing = c.door.out + sit.turn * Math.PI / 180;
+      const { sit } = d; if (!sit) return; let t = 0; const at = placeIn(c, ...(sit.at ?? d.at)), facing = c.door.out + sit.turn * Math.PI / 180;
       o.plays({ hands: 'none', use: () => null, /* (the press that sat him down is not the one that gets him up) */ get prompt() { return t > 0.4 ? { press: 'interact' as const, text: 'Get up' } : null; }, tick(dt) { t += dt; const { x, y } = o.input.move; return t > 0.4 && (Math.hypot(x, y) > 0.3 || o.input.consume('interact')) ? 'done' : 'on'; }, body: () => ({ pos: { ...at }, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'sit', seat: sit.up, armed: false, action: null, clip: null, blow: null }), stop() { o.input.letGo(); o.input.consume('interact', 9); } });
     };
     /** he bends over it, and the lens with him */

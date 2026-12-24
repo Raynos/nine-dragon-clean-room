@@ -21,7 +21,7 @@ export interface Piece { it: string | Look; at: readonly [x: number, z: number];
 export interface Bulb { at: readonly [x: number, y: number, z: number]; colour: RGB; /** candela: 3 to 9 in a room of 3 by 4 m */ power: number; /** a light nobody sees hang there: what the walls would throw back. There is no other light in here, so without one the corners are black. It throws no shadow */ bare?: true }
 /** What he can do in it. One of `says` is told each time, the next one the next time. `coins` lie there once and for all. `sit`: he sits there until he moves.
  *  `to`: a way on to somewhere else, a place in the city's metres */
-export interface Does { id: string; at: readonly [x: number, z: number]; word: string; says?: readonly string[]; coins?: number; /** and this to wear, once and for all */ gives?: { base: BaseId; grade: Grade }; sit?: { up: number; turn: number }; /** a small thing he does with his hands (things-to-do.ts), and where it stands: its foot, and which way its front looks. `coins` are for having done it, the first time; `says` only when it has no words of its own */ hands?: { what: Hands; at: readonly [x: number, y: number, z: number]; turn?: number }; to?: { at: Vec; facing: number } }
+export interface Does { id: string; at: readonly [x: number, z: number]; word: string; says?: readonly string[]; coins?: number; /** and this to wear, once and for all */ gives?: { base: BaseId; grade: Grade }; sit?: { up: number; turn: number; /** where, if not where he stands when he is asked: in a tub */ at?: readonly [x: number, z: number] }; /** a small thing he does with his hands (things-to-do.ts), and where it stands: its foot, and which way its front looks. `coins` are for having done it, the first time; `says` only when it has no words of its own */ hands?: { what: Hands; at: readonly [x: number, y: number, z: number]; turn?: number }; to?: { at: Vec; facing: number } }
 /** who is at home: nobody has a name */
 export interface Lives { at: readonly [x: number, z: number]; turn: number; does: 'stand' | 'sit'; seat?: number; seed: number; child?: true; /** which of the street's people it is, and so the body (src/town/looks.ts): 'granny', 'bun' a woman of fifty, 'shop' a young one, 'skewer' and 'porter' younger men; without it an old man in a straw hat */ voice?: StreetVoiceId; pose?: Pose; /** hours of the city's day when they are in; always without it */ hours?: readonly [number, number] }
 export interface RoomCard {
@@ -34,7 +34,8 @@ export interface RoomCard {
   size: readonly [wide: number, deep: number, high: number];
   /** what walls, floor and ceiling wear (src/look/things/room.ts, FINISHES) and which of that kind */ taste: Taste; finish?: number;
   /** an open door with a sign and a lamp of its own (front.ts); without it only the small brass sign hangs there */ front?: Front;
-  /** what one hears in it now and then: a sound of the game (src/audio/types.ts), how loud, and about so many seconds from one to the next */ hum?: { id: string; volume?: number; every: number };
+  /** what one hears in it now and then: a sound of the game (src/audio/types.ts), and about so many seconds from one to the next */ hum?: { id: string; every: number };
+  /** a room of the kit (kinds.ts): of which kind, whose, and what lies in it. For the check that no two of a kind are alike */ kit?: { kind: string; who: string; find: string };
   lamps: readonly Bulb[]; pieces: readonly Piece[]; lives?: readonly Lives[]; does: readonly Does[];
 }
 

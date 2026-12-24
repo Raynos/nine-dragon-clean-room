@@ -10,8 +10,9 @@ import billsUrl from '../painted/bills.webp?url';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 
-export async function boardAtlas(boards: readonly Board[]): Promise<SignAtlas> {
-  const ids = new Set(boards.map((b) => b.id)), atlas = new SignAtlas(1024);
+/** `size`: px of its sheet; 512 do for one sign over one door */
+export async function boardAtlas(boards: readonly Board[], size = 1024): Promise<SignAtlas> {
+  const ids = new Set(boards.map((b) => b.id)), atlas = new SignAtlas(size);
   await atlas.load(SIGNS.filter((w) => ids.has(w.id)));
   return atlas;
 }

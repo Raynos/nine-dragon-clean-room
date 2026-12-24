@@ -4,15 +4,28 @@ import { signBoard } from '../../look/parts/parts';
 import type { Paint, Shape } from '../../look/parts/shape';
 import { BLACK, BRASS, WOOD, dyed, hung, plain, type RGB } from '../../look/things/make';
 
-/** `sign`: a sign of src/look/signs.ts. `cloth`: the cloth in the door and the paint of its leaf. `light`: what comes out. `room`: which painted room one sees */
-export interface Front { sign: string; tall?: true; cloth: RGB; light: RGB; room: number }
+/** `sign`: a sign of src/look/signs.ts. `cloth`: the cloth in the door and the paint of its leaf. `light`: what comes out. `lamp`: the lamp over it, which also lights the ground before it. `room`: which painted room one sees.
+ *  `hidden`: only for whoever looks: no sign and no cloth, the leaf stands a hand wide open, light falls out through the gap, and somebody has drawn three strokes of chalk on it and tied a rag to its ring */
+export interface Front { sign: string; tall?: true; hidden?: true; cloth: RGB; light: RGB; lamp: RGB; room: number }
 /** m: how wide and how high the opening is; how far it stands out from the wall */
 const HALF = 0.62, HIGH = 2.2, OUT = 0.13;
-/** where its lamp burns: under the sign, before the door */ export const LAMP = [0, 1.9, 0.75] as const;
-/** candela */ export const POWER = 13;
+/** where its lamp burns: before the door and low, so that its light lies on the ground there */ export const LAMP = [-0.25, 1.35, 0.95] as const;
+/** candela */ export const POWER = 20;
 
+/** the hidden one */
+function ajar(s: Shape, f: Front): void {
+  const leaf: Paint = { scan: 'wood-planks', tint: [0.62, 0.55, 0.48], grime: 0.9 }, chalk = plain([0.62, 0.62, 0.58]);
+  s.box([-HALF, 0, OUT - 0.04], [HALF, HIGH, OUT - 0.03], plain([f.lamp[0] * 0.9, f.lamp[1] * 0.9, f.lamp[2] * 0.9], { glow: 0.5 }), { skip: 'z' }); for (const k of [-1, 1]) s.box([k * HALF - 0.06, 0, 0], [k * HALF + 0.06, HIGH + 0.1, OUT + 0.03], WOOD, { bevel: 0.012, skip: 'z' }); s.box([-HALF - 0.06, HIGH, 0], [HALF + 0.06, HIGH + 0.1, OUT + 0.03], WOOD, { bevel: 0.012, skip: 'z' });
+  s.at([HALF - 0.06, 0.02, OUT], 172, () => {
+    s.box([0, 0, -0.05], [HALF * 2 - 0.2, HIGH - 0.06, 0], leaf, { bevel: 0.008 }); for (const y of [0.35, 1.65]) s.box([0.05, y, -0.075], [HALF * 2 - 0.25, y + 0.12, -0.05], leaf, { bevel: 0.006 });
+    // (seen from the street its face looks to -z here)
+    for (let i = 0; i < 3; i++) s.at([0.5 + i * 0.1, 1.22 + (i % 2) * 0.02, -0.052], 0, () => { s.box([-0.008, 0, -0.002], [0.008, 0.22 - i * 0.03, 0.001], chalk); }); s.box([0.44, 1.18, -0.054], [0.76, 1.194, -0.051], chalk);
+    s.box([0.96, 0.98, -0.08], [1.0, 1.1, -0.05], BRASS); s.at([0.98, 1.0, -0.085], 180, () => { hung(s, [-0.07, 0.06], 0, 0.42, 0, dyed(f.cloth), { folds: 2, seed: 4, deep: 0.02 }); });
+  });
+}
 export function front(s: Shape, f: Front): void {
-  const leaf: Paint = dyed([f.cloth[0] * 0.6 + 0.02, f.cloth[1] * 0.6 + 0.02, f.cloth[2] * 0.6 + 0.02], { wet: 0.3 }), glow = plain(f.light, { glow: 0.9 });
+  if (f.hidden) { ajar(s, f); return; }
+  const leaf: Paint = dyed([f.cloth[0] * 0.6 + 0.02, f.cloth[1] * 0.6 + 0.02, f.cloth[2] * 0.6 + 0.02], { wet: 0.3 }), glow = plain(f.lamp, { glow: 0.9 });
   s.pane({ at: [-HALF, 0.1, OUT - 0.03], wide: HALF * 2, tall: HIGH - 0.1, room: f.room, lit: 0.55, colour: f.light });
   for (const k of [-1, 1]) s.box([k * HALF - 0.07, 0, 0], [k * HALF + 0.07, HIGH + 0.12, OUT + 0.05], WOOD, { bevel: 0.012, skip: 'z' }); s.box([-HALF - 0.07, HIGH - 0.02, 0], [HALF + 0.07, HIGH + 0.12, OUT + 0.05], WOOD, { bevel: 0.012, skip: 'z' });
   s.box([-HALF - 0.12, 0, 0], [HALF + 0.12, 0.1, 0.42], { scan: 'concrete-plain', tint: [0.8, 0.78, 0.74], grime: 0.8 }, { bevel: 0.015, skip: 'yz' });
