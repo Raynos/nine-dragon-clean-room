@@ -91,7 +91,7 @@ export const parts = (t: Tools, it: Here): BeatPart[] => ROWS.map((r): BeatPart 
   if (r.in === 'stage') { await it.stage.readies(); if (!it.stage.room.on) await it.stage.goes('start'); return it.stage.at.tells(r.play)(cue(it.stage.at.game)); }
   if (r.in === 'studio') { await it.studio.readies(); await threeMade(it.studio.at.game); it.last = true; if (!it.studio.room.on) await it.studio.goes('room'); return it.studio.at.tells(r.play)(cue(it.studio.at.game)); }
   if (r.in === 'out') { await comesTo(ROW); if (it.studio.room.on) await it.studio.leaves({ at: ROW, facing: PI }); return r.play(cue(it.city)); }
-  await comesTo(LIES); if (it.gate.room.on) await it.gate.leaves({ at: STAIR, facing: -PI / 2 }); if (room.on) await it.hall.leaves({ at: MARKET.to(SEATS.fong.x, 0.05, 11.2), facing: PI }); sets(t, it, true); return it.market.tells(r.play)(cue(it.market.game));
+  await comesTo(LIES); if (it.gate.room.on) await it.gate.leaves({ at: STAIR, facing: -PI / 2 }); if (room.on) await it.hall.leaves({ at: MARKET.to(SEATS.fong.x, 0.05, 11.2), facing: PI }); sets(t, it, true); /* (nobody fights in it any more: its stalls are solid as they stand. While he was in the hall the district went and came back like that by itself, and opened anew at this beat it did not) */ if (r.id === 'lights-out') fights(it.city, false); return it.market.tells(r.play)(cue(it.market.game));
 } }));
 
 function plays(t: Tools, it: Here): void {
