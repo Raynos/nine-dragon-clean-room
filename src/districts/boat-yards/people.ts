@@ -19,7 +19,7 @@ export const people: People = {
   ],
   rounds: [
     { id: 'carries', along: [at(-58, -131), at(-57.6, -141), at(-60.6, -146.2)], pace: 1, carries: 'bag', stops: [{ at: 0, secs: 6 }, { at: 2, secs: 9, does: 'hip', facing: Math.PI } ] },
-    { id: 'fish-walk', along: [at(-70.6, -181), at(-70.6, -193), at(-73.4, -202.6)], pace: .95, carries: 'bag', stops: [{ at: 0, secs: 5 }, { at: 2, secs: 8, does: 'haggles', facing: Math.PI }] },
+    { id: 'fish-walk', along: [at(-70.6, -181), at(-70.6, -193), at(-74.4, -204.3)], pace: .95, carries: 'bag', stops: [{ at: 0, secs: 5 }, { at: 2, secs: 8, does: 'haggles', facing: Math.PI }] },
     { id: 'river-walk', along: [at(-56.3, -169), at(-56.3, -178), at(-56.2, -190)], pace: .85, stops: [{ at: 0, secs: 8 }, { at: 2, secs: 7, does: 'phone' }] },
   ],
 };

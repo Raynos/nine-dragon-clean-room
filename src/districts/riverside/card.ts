@@ -30,6 +30,8 @@ export const card: Card = {
   unpainted: [{ min: { x: -80, y: 62, z: NORTH - 3 }, max: { x: -53, y: 76, z: SOUTH + 1.5 } }, /* and the sign boxes with nothing on them, on the edge of the arcade's roofs */ { min: { x: -80, y: 76, z: NORTH - 3 }, max: { x: -66.5, y: 82, z: SOUTH + 1.5 } }, /* and all that stands and hangs over the yard and the lane */ { min: { x: -83, y: 62, z: SOUTH + 1 }, max: { x: -60, y: 82, z: -45 } }, /* and the panes without a window round them on the bare rock behind it */ { min: { x: -96, y: 62, z: -82 }, max: { x: -82, y: 94, z: -56 } }, /* and what stands about on the landing over the river */ { min: { x: -45, y: 62, z: -87 }, max: { x: -38, y: 67, z: -71.5 } }],
   // over the southern bridge: on along the water to the Foundry, once that bank is built
   ways: [{ ...OUT, over: 3, to: 'river-bank' }],
+  // past the house that stands alone, on along the bank to the boat builders
+  joins: [{ at: { x: -58.4, y: STREET + 0.03, z: NORTH - 1.7 }, to: 'boat-yards' }],
   // from the yard at the end of the row up on its roof, 13 m, beside the caged balcony
   climb: { name: 'the end of the row', sign: { at: SIGN, turn: TURN }, from: YARD, steps: [{ line: 'end-of-the-row' }], view: 'row roof', prize: 'row roof' },
   open: true, stops: { stop: 'Riverside' },
