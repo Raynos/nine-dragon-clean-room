@@ -56,6 +56,10 @@ export const northRails = (gaps: readonly (readonly [number, number])[]): Front[
 /** does one of our own stalls stand at this piece of the railing? Then the kit sets none into it */
 const ours = (f: Front): boolean => { const a = outOf(...f.right).s, b = outOf(...f.left).s; return [...RAIL_STALLS, ...NORTH_STALLS].some(([s, wide]) => s + wide / 2 + 1.3 > a && s - wide / 2 - 1.3 < b); };
 
+/** Between the ends of the road's railing and those of the bridge's (they begin 1.6 m from the gate): 2.6 m of open edge on its north side, 2.4 on its south. In the toll fight a shove and a dodge
+ *  took him out there, 51 m down, in two crossings of three (24 December 2026). Where the bridge's begin: bridgeRails(WEST), held together by the test */
+export const CORNERS: readonly Front[] = ([['corner north', at(5.1, HALF - .12), [-210.04, 135.41]], ['corner south', [-211.63, 142.68], at(-4.9, HALF - .12)]] as const).map(([id, left, right]) => ({ id, kind: 'rail', left, right, foot: [ROAD, ROAD], top: ROAD, deep: 0, doors: [], clear: [0, 9] }));
+
 export const PLAN: StreetPlan = {
   id: 'west-market-1', seed: 2207, bare: true,
   way: [FROM, -26, -17, -8.5, 0, 9.5, 18, 27, FIRST, 50, 60, 70, 80, 90, TO].map(line), yard: -YARD.back,
@@ -71,7 +75,7 @@ export const PLAN: StreetPlan = {
     { id: 'porters lodge', left: at(39.4, -16.3), right: at(56.2, -16.3), foot: [SHELF, SHELF], top: SHELF + 10.4, deep: 2.6, doors: [], ground: 'homes', tidy: true },
     // the cliff itself, as real rock before the city's plain one; the homes that hang on it stand out through it
     { id: 'rock yard', kind: 'rock', left: at(YARD.from - 2, -21.6), right: at(YARD.to + 2, -20.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: at(26.9, -17.4), right: at(TO - 9, -17.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [], /* (behind the lodge and our houses, where nobody sees it) */ clear: [12.6, 67.1] },
-    ...[...rails(FROM, -4.9), ...northRails(gapsTo(terrace))].map((f): Front => (ours(f) ? { ...f, clear: [0, 9] } : f)),
+    ...[...rails(FROM, -4.9), ...northRails(gapsTo(terrace)), ...CORNERS].map((f): Front => (ours(f) ? { ...f, clear: [0, 9] } : f)),
     // on the shelf, houses of our own, each of another height, and the two old ones at the end
     ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: doorsOf(DOORS, h.id), walked: true, /* (the clock of The Long Hour hangs on the rope house) */ ...(i ? {} : { plain: [4, 12.6] as const }), sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles'], ['hardware', 'cakes']] as const)[i]! })),
     ...[2, 3].map((i): Front => ({ id: TOWERS[i]!.id, ...wallOf(TOWERS[i]!), foot: [SHELF, SHELF], top: KIT_TOP, deep: 12.4, doors: [], sells: i === 2 ? ['roast'] : ['electric'] })),

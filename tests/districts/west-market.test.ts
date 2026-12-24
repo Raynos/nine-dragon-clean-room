@@ -2,6 +2,7 @@
 // tower, and it stays within what one street may cost.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/west-market/card';
+import { WEST, bridgeRails } from '../../src/districts/west-market/bridge';
 import { byHand, paving } from '../../src/districts/west-market/dressing';
 import { solidsOf } from '../../src/districts/west-market/look';
 import { TOWER, roofedStall } from '../../src/districts/west-market/made';
@@ -67,4 +68,13 @@ test('the poles of a stall\'s awning reach down to its floor, and not up into th
 test("the radio mender's room: shut on every side with nothing to do in it, or open on every side", () => {
   const all = solidsOf(), closed = ([x, y, z]: readonly [number, number, number]): boolean => all.some((b) => gap(b, x, y, z) < .06), ways = [inRoom(-1.6, 2.22), inRoom(-3.22, .45, .4), /* (gap looks from .3 to 1.8 m over that place: under the beams of door and window) */ inRoom(.5, .1, 2.6)];
   for (const at of ways) expect(closed(at)).toBe(SHUT); expect(!!card.spots.radio).toBe(!SHUT); expect(people.stands.some((x) => x.id === 'mender')).toBe(!SHUT);
+});
+test('the railing goes round both corners between the road and the bridge from the square', () => {
+  // (in the toll fight he was shoved and dodged out between the two, 51 m down: 24 December 2026)
+  const solids = solidsOf(), rail = (id: string): (typeof PLAN.fronts)[number] => PLAN.fronts.find((f) => f.id === id)!, open: string[] = [];
+  for (const [id, ends] of [['corner north', bridgeRails(WEST)[0]!], ['corner south', bridgeRails(WEST)[1]!]] as const) {
+    const { left, right } = rail(id), t = ends.turn * Math.PI / 180, begins = [ends.at[0] - Math.cos(t) * ends.half[0], ends.at[2] + Math.sin(t) * ends.half[0]] as const, own = id === 'corner north' ? right : left; expect(Math.hypot(own[0] - begins[0], own[1] - begins[1]), id).toBeLessThan(.05);
+    const long = Math.hypot(right[0] - left[0], right[1] - left[1]), ox = (right[0] - left[0]) / long, oz = (right[1] - left[1]) / long; for (let k = 0; k <= long; k += .1) { const x = left[0] + ox * k, z = left[1] + oz * k; if (Math.min(...solids.map((b) => gap(b, x, ROAD, z))) > .15) open.push(`${id} ${k.toFixed(1)}`); }
+  }
+  expect(open).toEqual([]);
 });
