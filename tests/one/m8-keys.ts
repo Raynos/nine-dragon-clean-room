@@ -34,7 +34,7 @@ function sits(n: Now): () => void {
   let sat = 0, tried = false, i = 0, asked = 0; const { mine } = SEAT, side = Math.sign(mine.x) || -1, /* (past the rows, and between the tailor's table and the frame) */ round = [[side * 2.9, mine.z + 0.4], [side * 3, 3.7], [side * 1.35, 4.1], [side * 1.3, DOOR.mat.z], [0, DOOR.mat.z]] as const; return () => {
     rests(n); const word = n.p.use?.()?.word; if (!sat) { if (word === 'Sit down') { tried = press(n); return; } if (tried && n.p.hands === 'none') { sat = n.t; return; } goes(n, NOON.to(mine.x, 0, mine.z), 0.3); return; }
     if (word) { press(n); asked = n.t; return; } if (asked) { if (n.t - asked > 11) goes(n, NOON.to(3, 0, DOOR.mat.z)); return; }
-    /* (seated he pushes the stick, and gets up as soon as he may) */ if (n.p.hands === 'none') { if (n.t - sat > 8) n.hand.move.y = 1; return; } if (goes(n, NOON.to(round[i]![0], 0, round[i]![1]), 0.2) < 0.45 && i < round.length - 1) i++;
+    /* (seated he gets up as soon as it says so) */ if (n.p.hands === 'none') { if ((n.p as { prompt?: unknown }).prompt && n.t - n.pressed > 0.7) { n.pressed = n.t; n.hand.tap('interact'); } return; } if (goes(n, NOON.to(round[i]![0], 0, round[i]![1]), 0.2) < 0.45 && i < round.length - 1) i++;
   };
 }
 /** He steps back from Shek, and with a wall behind him he did so for 75 s: whoever has stood still for 3 s goes out to the middle of the yard for 2 */

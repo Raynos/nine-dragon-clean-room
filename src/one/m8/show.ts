@@ -41,6 +41,7 @@ export const show = ({ game }: Parameters<Beat>[0], crowd: Crowd4, { mine, stage
   return {
     // (he may get up as soon as she has knocked, and not before: till then it is her scene)
     get hands() { return sat && !up ? 'none' as const : 'walk' as const; }, skip() { skips = true; },
+    /* (on a phone there is no stick as long as he sits: he never got up, and Lok always asked in his place) */ get prompt() { return sat && !up && knocks ? { press: 'interact' as const, text: 'Get up' } : null; },
     use: () => (!sat && flat(hero.pos, mine) < 1.7 ? { at: mine, word: 'Sit down', press: () => { sat = 0.01; game.sound('step_wood', mine); } } : knocks && asked < 0 && onMat() ? { at: V(0, 1.2, DOOR.z), word: 'Who is it?', press: () => { asked = 0; says('who', 1.6); game.mark?.('door', 'tao'); } } : null),
     body: () => (sat && !up ? { pos: V(mine.x, 0, mine.z + 0.02), facing: PI, vel: V(0, 0, 0), grounded: true, mode: 'sit', seat: 0.46, armed: false } : null),
     lens: () => { if (!sat || up) return null; const a = game.camera.aspect; if (leg < 3) return shot(V(0.05, 1.75, 2.2), V(-0.1, 1.5, STAGE.table), a < 1 ? 50 : 44, a); /* (he turns round in his chair, as they all do) */ return shot(V(0.9, 2.35, -1.3), V(0, 0.9, DOOR.z), a < 1 ? 56 : 50, a); },
@@ -53,7 +54,7 @@ export const show = ({ game }: Parameters<Beat>[0], crowd: Crowd4, { mine, stage
       // (she is behind them now: they turn round on their stools, each over his nearer shoulder)
       if (leg >= WAY.length - 1) for (const p of crowd.people as unknown as { pos: Vec; facing: number }[]) { const to = PI + (p.pos.x > 0 ? 1 : -1) * 1.25; p.facing += Math.sign(to - p.facing) * Math.min(Math.abs(to - p.facing), 1.1 * dt); }
       if (leg === WAY.length && !lady.walking && asked < 0 && (due += dt) > (knocks ? SHOW.again : SHOW.first)) { if (!knocks) { since = 0; game.sound('violin-holds'); } knocks++; due = 0; for (let i = 0; i < 3; i++) game.sound('hit_wood', V(0, 1.4, DOOR.z)); }
-      if (sat && !up && knocks && wants()) { up = true; game.put({ at: V(mine.x, 0, mine.z + 0.75), facing: 0 }); game.sound('step_wood', mine); }
+      if (sat && !up && knocks && (wants() || game.hand.consume('interact'))) { up = true; game.put({ at: V(mine.x, 0, mine.z + 0.75), facing: 0 }); game.sound('step_wood', mine); }
       // (nobody has asked: Lok does. It works as well, and it is a different scene)
       if (since >= 0 && asked < 0 && (since += dt) > SHOW.waits) { if (his < 0) { his = 0; lok.st.mode = 'move'; lok.st.seat = undefined; } if (!lok.walking) { if (his < ROUND.length) { const p = ROUND[his++]!; lok.goes(p.x, p.z, PI, SHOW.lok); } else { asked = 0; by = 'lok'; game.mark?.('door', 'lok'); says('lok', 1.6); } } }
       if (asked >= 0) {

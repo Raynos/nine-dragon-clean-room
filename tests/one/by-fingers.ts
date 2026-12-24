@@ -19,7 +19,10 @@ export function fingers(): Fingers {
     if (!f) { base = middle(document.querySelector('#touch .ring')); lands('stick', base); } const g = held.get('stick'); if (g && base) { g.x = base.x + (PUSH * x) / l; g.y = base.y - (PUSH * y) / l; fires('pointermove', g); }
   };
   /** the free picture on the right, above the discs: at its rim the finger is lifted and put down again, as a thumb is */ const room = (): { l: number; r: number; t: number; b: number } => ({ l: innerWidth * 0.52, r: innerWidth - 8, t: innerHeight * 0.3, b: innerHeight * 0.68 });
+  /** The game lets go of a finger when a scene takes his hands, and wants it lifted first: whoever pushes and sees the stick rest puts his thumb down again, after a third of a second */ let dead = 0;
+  const again = (): void => { const f = held.get('stick'), c = f && middle(document.querySelector('#touch .ring:not(.far)')), k = f && middle(document.querySelector('#touch .knob')); dead = c && k && Math.hypot(c.x - k.x, c.y - k.y) < 6 ? dead + 1 : 0; if (dead > 20) { dead = 0; lifts('stick'); base = null; stick(); } };
   const turns: Turns = (_cam, yaw, pitch) => {
+    again();
     const go = (rad: number): number => Math.max(-FAST, Math.min(FAST, -rad / TURNS)), x = go(yaw), y = go(pitch), z = room(); let f = held.get('look'); if (Math.abs(x) + Math.abs(y) < 0.4) return;
     if (f && (f.x + x < z.l || f.x + x > z.r || f.y + y < z.t || f.y + y > z.b)) { lifts('look'); f = undefined; }
     if (!f) { lands('look', { x: x < 0 ? z.r - 4 : x > 0 ? z.l + 4 : (z.l + z.r) / 2, y: y < 0 ? z.b - 4 : z.t + 4 }); return; } f.x += x; f.y += y; fires('pointermove', f);
