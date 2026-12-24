@@ -3,7 +3,7 @@
 // crooked bridges hang huts, trusses cross at three heights, sails lie over and under each other. Only Mrs Yiu's column stays free.
 import { hash2 } from '../../core/rng';
 import { ROOMS } from '../../look/parts/panes';
-import { COLD, TEAL, WARM, lantern, wallWith, window, type Hole } from '../../look/parts/parts';
+import { COLD, TEAL, WARM, lantern, shutFront, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Set4 } from './own';
 import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { house, outlook } from './house';
@@ -33,7 +33,7 @@ export function walls(s: Set4): void {
   const { shape } = s;
   for (const [x, y, z, l, h, w, deg, arch] of well.boxes as Rows as readonly [number, number, number, number, number, number, number, (readonly number[])?][]) {
     const r = Math.hypot(x, z), top = y + h / 2, slab = l > 9 && l < 9.4 && w > 13, bridge = r < 45 && Math.abs(h - 1.1) < 0.01 && w === 2.4, low = y < -2, roof = h < 0.2 && w > 8;
-    const paint: Paint = roof ? TIN : bridge ? DECK : slab ? { ...P.cast, tint: [0.66, 0.64, 0.6], wet: 0.3 } : { scan: low ? 'concrete-stained' : 'concrete-dark', tint: low ? [0.66, 0.63, 0.57] : [0.78, 0.75, 0.69], grime: 0.85, wet: 0.25 };
+    const paint: Paint = roof ? TIN : bridge ? DECK : slab ? (low ? { ...P.paving, tint: [0.74, 0.72, 0.68] } : { ...P.cast, tint: [0.66, 0.64, 0.6], wet: 0.3 }) : { scan: low ? 'concrete-stained' : 'concrete-dark', tint: low ? [0.66, 0.63, 0.57] : [0.78, 0.75, 0.69], grime: 0.85, wet: 0.25 };
     shape.at([x, y, z], deg, () => {
       if (!arch) { shape.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint, h > 1 && r < 40 && y > -4 ? { bevel: 0.03 } : undefined); if (l > 9.8 && h < 2.7 && h > 2.5) rim(s, l, w); /* (the outer walls of the rings below: blank, they were one black drum from every street across) */ if (r > 46 && l > 9.8 && h > 4) shape.at([0, 0, w / 2], 0, () => outlook(shape, [-l / 2 + 0.4, l / 2 - 0.4], [-h / 2 + 1.1, h / 2 - 0.4], Math.round(deg * 3 + y))); return; }
       const [half, tall] = arch as readonly [number, number]; shape.box([-l / 2, -h / 2, -w / 2], [-half, h / 2, w / 2], paint); shape.box([half, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint); shape.box([-half, -h / 2 + tall, -w / 2], [half, h / 2, w / 2], paint);
@@ -70,7 +70,9 @@ const pair = (deg: number, r: number, y: number): V3 => { const [x, z] = round(d
 function front(s: Set4, wide: number, high: number, deep: number, seed: number): void {
   const { shape } = s, w = wide / 2, r = (k: number): number => hash2(seed + 1500, k), holes: Hole[] = [[-w + 0.6, 0, w - 0.6, 2.6]], rooms = [ROOMS.living, ROOMS.kitchen, ROOMS.bedroom, ROOMS.workshop]; for (let y = 3.6; y + 1.7 < high; y += 3) for (const x of [-2, 0, 2]) if (r(y * 3 + x) < 0.8) holes.push([x - 0.75, y, x + 0.75, y + 1.4]);
   wallWith(shape, [-w, 0, w, high], holes, [P.plaster, P.cast, P.teal, P.pink][Math.floor(r(1) * 4)]!, 0.25);
-  holes.forEach(([x0, y0, x1, y1], i) => { shape.pane({ at: [x0, y0, -0.18], wide: x1 - x0, tall: y1 - y0, room: i ? rooms[Math.floor(r(i + 20) * 4)]! : r(2) < 0.5 ? ROOMS.goods : ROOMS.noodleShop, lit: i ? (r(i + 40) < 0.5 ? 0.8 : 0) : r(3) < 0.65 ? 0.8 : 0 }); });
+  // (whoever has shut for the evening has let his shutter down: an unlit room behind five metres of glass was a black hole, and the stair up passes right by it)
+  const awake = r(3) < 0.65; if (!awake) shutFront(shape, { wide: wide - 1.2, high: 2.6, tint: r(6) < 0.5 ? [0.42, 0.56, 0.54] : [0.66, 0.5, 0.4] });
+  holes.forEach(([x0, y0, x1, y1], i) => { if (i || awake) shape.pane({ at: [x0, y0, -0.18], wide: x1 - x0, tall: y1 - y0, room: i ? rooms[Math.floor(r(i + 20) * 4)]! : r(2) < 0.5 ? ROOMS.goods : ROOMS.noodleShop, lit: i ? (r(i + 40) < 0.5 ? 0.8 : 0) : 0.8 }); });
   if (r(5) < 0.6) { shape.quad([-w, 2.7, 1.3], [w, 2.7, 1.3], [w, 3.1, 0], [-w, 3.1, 0], TIN); shape.quad([w, 2.68, 1.3], [-w, 2.68, 1.3], [-w, 3.08, 0], [w, 3.08, 0], TIN); } shape.box([-w, 0, -deep], [w, high, -0.3], { ...P.cast, tint: [0.5, 0.48, 0.45] });
 }
 
