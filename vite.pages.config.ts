@@ -3,6 +3,7 @@ import { join, relative, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { cutPictures } from './tools/cut-pictures';
 import { importsAgain } from './tools/import-again';
+import { joinedCode } from './tools/join-code';
 import { packedHeads } from './tools/packed-heads';
 import { physicsFile } from './tools/physics-file';
 
@@ -51,7 +52,7 @@ export default defineConfig({
     rolldownOptions: {
       input: findPages(),
       // Big, and the same from one build to the next, so a returning player keeps them.
-      output: { codeSplitting: { groups: [{ name: 'engine', test: /node_modules[\\/].*(three[\\/]build|rapier3d-compat)/ }] } },
+      output: { codeSplitting: { groups: [{ name: 'engine', test: /node_modules[\\/].*(three[\\/]build|rapier3d-compat)/, priority: 9 }, /* (what is always fetched together) */ ...joinedCode(ROOT)] } },
     },
   },
 });
