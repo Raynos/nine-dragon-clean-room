@@ -21,7 +21,7 @@ export function mission({ id, hands, begins = {}, open = false }) {
   /** where the story stands. (In the free city something is always `playing`: what counts is whether his hands are his) */
   const story = (w) => w.p.evaluate((m) => { const o = window.one, q = o?.visit?.quests, p = o?.playing; return { beat: o?.visit?.file.mine.live.get('beat')?.at[m] ?? null, step: q?.step(m)?.id ?? null, done: !!q?.done(m), talking: !!o?.words?.talking, plays: !!p && p.hands === 'none', black: p?.black ?? null }; }, id);
   /** he, and whether his body is drawn where he is: on Yun's back it once hung 249 m away, and no walk saw it */
-  const body = (w) => w.p.evaluate(() => { const { him, hero, filmed, fight } = window.one.game, a = him?.group.position, b = hero.pos; return { far: !a || filmed ? 0 : Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), hp: fight.fighter.hp, down: fight.fighter.down || hero.dead, near: fight.foes.filter((f) => f.alive && f.awake && !f.yielded).length }; });
+  const body = (w) => w.p.evaluate(() => { const { him, hero, filmed, fight } = window.one.game, a = him?.group.position, b = hero.pos; return { far: !a || filmed ? 0 : Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), hp: fight.fighter.hp, down: fight.fighter.down || hero.dead, near: fight.foes.filter((f) => f.alive && f.awake && !f.yielded).length, time: fight.time, kinder: fight.kinder ?? 1 }; });
   const from = async (w, name) => {
     const [step, beat, at] = begins[name]; w.say(`   begins from a save of its own: step ${step}, beat ${beat ?? 'none'}`);
     if (!(await w.open(`${CITY}${ALL}&from=${id}.${step}${beat ? `.${beat}` : ''}${at ? `&stand=${at.join(',')}` : ''}`))) return false;
@@ -62,8 +62,9 @@ export function mission({ id, hands, begins = {}, open = false }) {
   const beaten = (name = 'beaten once', secs = 120, goes = null) => [name, secs, async (w) => {
     let v = await body(w); for (const end = Date.now() + 30_000; Date.now() < end && !v.near;) { await w.wait(300); v = await body(w); } const was = await story(w); if (!w.check('somebody fights him', v.near > 0, `${JSON.stringify(v)} ${JSON.stringify(was)} ${await w.p.evaluate(MEN)}`)) return;
     let lone = 0; for (const end = Date.now() + (goes ? 80_000 : 40_000); Date.now() < end && !v.down;) { await w.p.evaluate(() => { const f = window.one.game.fight.fighter; if (f.alive) f.hp = Math.min(f.hp, 1); }); await w.wait(60); v = await body(w); /* (whoever was at him has lost him, in the dark for instance: he goes and is found again) */ lone = v.near ? 0 : lone + 1; if (goes && lone > 50 && !v.down) { lone = 0; await goes(w); v = await body(w); } } if (!w.check('he is struck down', v.down, JSON.stringify(v))) return;
-    const since = Date.now(); let went = false; for (await w.wait(1500), v = await body(w); Date.now() - since < 40_000 && (v.down || !v.near);) { await w.wait(200); v = await body(w); if (goes && !went && !v.down && !(await story(w)).black) { went = true; await goes(w); v = await body(w); } }
+    const since = Date.now(), fell = v.time; let went = false; for (await w.wait(1500), v = await body(w); Date.now() - since < 40_000 && (v.down || !v.near);) { await w.wait(200); v = await body(w); if (goes && !went && !v.down && !(await story(w)).black) { went = true; await goes(w); v = await body(w); } }
     const s = await story(w); w.check('he is up again, and they fight on', !v.down && v.near > 0 && s.step === was.step, `after ${((Date.now() - since) / 1000).toFixed(1)} s, ${JSON.stringify(v)} ${JSON.stringify(s)} ${w.text(await w.is())}`);
+    /* (by the page's own time: a slow machine is not the game) */ w.check('it goes on within 20 s, and a little kinder', v.time - fell <= 20 && v.kinder < 1, `${(v.time - fell).toFixed(1)} s, a blow is worth ${v.kinder}`);
   }];
   /** it is over, the log says so, and something is named as the next goal */
   const ends = (secs = 60) => ['when it is over', secs, async (w) => {
