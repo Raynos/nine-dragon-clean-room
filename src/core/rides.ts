@@ -352,7 +352,7 @@ export class Ride {
   }
 
   private shaft(h: Mover): void {
-    const { kind, stops, car } = this.spec; if (kind !== 'lift') return;
+    const { kind, stops, car } = this.spec; /* (nor a wheel's boards, which come round one after the other: they waited for him, and the wheel stood) */ if (kind !== 'lift' || this.track.loop) return;
     const within = (i: number, more: number): boolean => { const { at } = stops[i]!; if (this.aboard !== null || this.at === i || Math.abs(h.pos.y - at.y) > 1.5 || Math.hypot(h.pos.x - at.x, h.pos.z - at.z) > car.hx + car.hz + more) return false; const l = toCar(this.poseOf(0, this.stopS[i]!), h.pos); return Math.abs(l.x) < car.hx + more && Math.abs(l.z) < car.hz + more; };
     if (this.inShaft !== null) { if (!within(this.inShaft, CLEAR)) this.inShaft = null; } else if (h.grounded) { const i = stops.findIndex((_, k) => within(k, 0)); if (i >= 0) this.inShaft = i; }
     for (let i = 0; i < stops.length; i++) this.letsOut[i] = Math.max(0, Math.min(1, this.letsOut[i]! + (this.inShaft === i ? DT : -DT) / LETS));
