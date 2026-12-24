@@ -43,7 +43,7 @@ export const MAIN_MARKS: Readonly<Record<string, Mark>> = { start: mark(0, 2, 0)
 const PUTS = ['l1', 'l2', 'l3', 'l4', 'l5'] as const;
 /** 1 while it is full and shakes */ export const PIPE = { shakes: 1, t: 0 };
 
-const RUST: Paint = { scan: 'metal-flaking', tint: [0.42, 0.26, 0.18], wet: 0.6, grime: 0.6 }, STEEL: Paint = { scan: 'metal-flaking', tint: [0.42, 0.43, 0.45], wet: 0.7, grime: 0.5 }, SHOW: Paint = { scan: 'plain', tint: [0.5, 0.75, 1], glow: 1.5 };
+const RUST: Paint = { scan: 'metal-flaking', tint: [0.42, 0.26, 0.18], wet: 0.6, grime: 0.6 }, STEEL: Paint = { scan: 'metal-flaking', tint: [0.42, 0.43, 0.45], wet: 0.7, grime: 0.5 }, SHOW: Paint = { scan: 'plain', tint: [0.5, 0.75, 1], glow: 0.28 };
 function pipe(l: Shape): void {
   const { r, y, up } = MAIN.pipe, bend: V3[] = Array.from({ length: 7 }, (_, i) => { const a = (i / 6) * (PI / 2); return [0, y + 1.6 * (1 - Math.cos(a)), up + 1.6 - 1.6 * Math.sin(a)]; }); l.tube([[0, y, 3], ...bend, [0, 35, up]], r, RUST, 28);
   for (let z = 1.5; z > -26; z -= 3.4) l.tube([[0, y, z], [0, y, z - 0.22]], r + 0.07, STEEL, 28, true); for (let h = 4.5; h < 34; h += 3.4) l.tube([[0, h, up], [0, h + 0.22, up]], r + 0.09, STEEL, 28, true);
