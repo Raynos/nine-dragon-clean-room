@@ -498,3 +498,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   seconds, on the ledge with the red lines. Nothing else there said where one is safe. It is the one line on the
   screen that isn't in the script.
 - **Two iron steps lead out of the ditch round the opening of Dragon Gate Square** (decided by the lead), up to the landing of the market's stair. Before that one could only leap out.
+- **The free ground between the Drum and the bay is the sign menders' yard** (the builder's own choice): signs that
+  went dark in the city come down there and burn again, before Lampless Lane's black wall. A phoenix in neon tube,
+  street lamps of five kinds, and the bay at the lane's end. Nobody fights there.
