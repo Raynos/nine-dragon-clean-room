@@ -121,7 +121,7 @@ function act(t: Tools): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'fong', roles: {}, before: act, places: { 'fong-market-seat': MARKET.to(SEATS.fong.x, 0, SEATS.fong.z), 'fong-valve-hall': DOOR }, acts: { streets: act, valves: act, studio: act, highest: act },
+  quest: ID, giver: 'fong', roles: {}, before: act, places: { 'fong-market-seat': MARKET.to(SEATS.fong.x, 0, SEATS.fong.z), 'fong-valve-hall': DOOR }, acts: { streets: act, valves: act, studio: act, highest: act },
   begin(t) {
     const { visit } = t.o, own = (name: string): string => (name.includes('/') ? name : `${ID}/${name}`), city = as(t.o.game, { talk: (id: string) => t.o.game.talk(own(id)), said: (scene: string, line?: string) => t.o.game.said(own(scene), line), chose: (name: string) => t.o.game.chose(own(name)), mark: (name: string, option: string) => visit.quests.mark(ID, name, option) });
     const market = new AtDoor(city, MARKET, MARKS, { id: 'market' }), hall = new ValveRoom(t, city), gate = gateRoom(t, city), main = new WaterMain(t, city), stageRoom = new StageRoom(t, city), studio = studioRoom(t, city), ride = new Downhill(t), door = new AtDoor(city, FRAMED, PLAN_MARKS, { id: 'kang-door' }), rooms = new Rooms19(t, city), gift = new Gift(); marketIn.set(market.game, MARKET); market.group.visible = false; market.group.add(tea());
