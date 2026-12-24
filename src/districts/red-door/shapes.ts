@@ -4,11 +4,12 @@
 import type { Solid } from '../../core/place';
 import { rockface, rockLens, type Face } from '../../look/green/face';
 import type { Block, PartName } from '../../look/kit/block';
+import { rail as handrail } from '../../look/parts/parts';
 import type { Lamp, Paint, V3 } from '../../look/parts/shape';
 import { BY_HAND, handSolids, hangByHand, type Placed } from '../../look/street/by-hand';
 import { build, dress, facade } from '../../look/street/dress';
 import { streetShapes } from '../../look/street/look';
-import { joinRails, type StreetPlan } from '../../look/street/plan';
+import { joinRails, type Front, type StreetPlan } from '../../look/street/plan';
 import { theatreOf } from '../../look/street/terrace';
 import { inLane, ALONG, LANE_TURN, spot, withLane } from '../../look/street/where';
 import { PLAN } from '../../look/terrace/terrace';
@@ -71,7 +72,11 @@ const stall = (b: Block): void => {
   b.draw('awning', spot(PAINTER.s, .06, PAINTER.high), ALONG.turn, { seed: 12, wide: 3.6, reach: 1.45, cloth: 'teal' }); const [s, up, q] = PAINTER.lamp, w = b.walls;
   w.at(spot(0, 0), ALONG.turn, () => { w.tube([[s, up + .5, .04], [s, up + .56, q * .6], [s, up + .3, q], [s, up + .14, q]], .014, IRON, 5); w.tube([[s, up, q], [s, up + .14, q]], .15, SHADE, 10, true); w.tube([[s, up - .06, q], [s, up + .02, q]], .045, { scan: 'plain', tint: [1, .76, .46], glow: .9 }, 8, true); w.lamp({ at: [s, up - .14, q + .05], colour: [1, .74, .46], power: 17, reach: 4, kind: 'lamp' }); });
 };
+/** From the last post of the south steps' rail along the floor's edge, behind whoever stands at the tailor's table, and across the terrace's south end to the rail on its kerb: there was none, and he stepped down on to a
+ *  ledge from which no way leads back. Not in the plan: the terrace's free way ends at this very corner, and a front would stand in it */
+const END: readonly V3[] = [[177.9, 192, 65.89], [177, 192, 66.15], [176.5, 192, 65], spot(31.64, 8.12), /* (the noodle cook has his back to it after mission 6) */ spot(31.64, 11.7)];
 const own = (b: Block, down: boolean): void => {
+  handrail(b.walls, END, { every: 1.6, paint: IRON });
   const w = b.walls, on = (s: number, q: number, up: number): V3 => { const [x, y, z] = spot(s, q, up); return [x, y, z]; };
   for (const [k, [s0, s1, q0, q1]] of [...FLOORS, STRIP].entries()) { const up = k < FLOORS.length ? .02 : .008; w.quad(on(s0, q1, up), on(s1, q1, up), on(s1, q0, up), on(s0, q0, up), SLABS, { uv: [[s0, -q1], [s1, -q1], [s1, -q0], [s0, -q0]] }); }
   w.at(on(0, 0, 0), ALONG.turn, () => {
@@ -116,7 +121,7 @@ const HOARDING = [[-21.48, 8.7, -19.2, -4.2], [-21.45, 8.66, -24.93, 7.62], [-19
 const well = (): Solid[] => HOARDING.map(([s0, q0, s1, q1]): Solid => { const [x0, y, z0] = spot(s0, q0), [x1, , z1] = spot(s1, q1), t = Math.atan2(-(z1 - z0), x1 - x0); return { x: (x0 + x1) / 2, y: y + TALL / 2 - 1, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2, hy: TALL / 2 + 1, hz: .1, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; });
 /** The rails that the kit draws and the city has not: the kerbs by hand, and what leads one rail on to the next. As high as the city's own: he can climb over
  *  one, and back, but nobody walks through it on to the ledge outside. (`the gap beside it` is `rail` above) */
-export const kerbs = (): Solid[] => [TERRACE_PLAN, ...MORE].flatMap((p) => [...p.fronts.filter((f) => f.kind === 'rail' && f.id!.startsWith('kerb')), ...joinRails(p)]).map(({ left: [x0, z0], right: [x1, z1], foot }): Solid => { const t = Math.atan2(-(z1 - z0), x1 - x0); return { x: (x0 + x1) / 2, y: (foot[0] + foot[1]) / 2 + .56, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2 + .03, hy: .56, hz: .07, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; });
+export const kerbs = (): Solid[] => [TERRACE_PLAN, ...MORE].flatMap((p) => [...p.fronts.filter((f) => f.kind === 'rail' && (f.id!.startsWith('kerb') || /* (nor has it those of the south steps) */ p.id === SOUTH_STEPS.id)), ...joinRails(p)]).concat(END.slice(1).map((q, i): Front => ({ id: `end ${i}`, kind: 'rail', left: [END[i]![0], END[i]![2]], right: [q[0], q[2]], foot: [END[i]![1], q[1]], top: q[1], deep: 0, doors: [] }))).map(({ left: [x0, z0], right: [x1, z1], foot }): Solid => { const t = Math.atan2(-(z1 - z0), x1 - x0); return { x: (x0 + x1) / 2, y: (foot[0] + foot[1]) / 2 + .56, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2 + .03, hy: .56, hz: .07, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; });
 /** Over each rail with the gorge behind it an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): one jump took him over. Rope and
  *  umbrella pass. (`the gap beside it` drops nowhere, and something is hidden behind it) */
 export const guards = (plan: StreetPlan): Solid[] => [plan, LANE_PLAN, SOUTH_STEPS].flatMap((p) => [...p.fronts.filter((f) => f.kind === 'rail' && f.id !== 'the gap beside it'), ...joinRails(p)]).map(({ left: [x0, z0], right: [x1, z1], foot }): Solid => {

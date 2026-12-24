@@ -38,7 +38,8 @@ export const SOUTH_STEPS: StreetPlan = {
   fronts: [
     { id: '15.460', kind: 'house', left: [178.84, 62.45], right: [183.6, 67.59], foot: [192.6, 192.08], top: 248.5, deep: 12, doors: [{ id: '15.460.door0', at: 3.5, y: 192.34, wide: 1.2, high: 2.5, open: false }], ground: 'shops' },
     { id: '15.461', kind: 'house', left: [183.94, 67.95], right: [185.98, 70.15], foot: [192.08, 192.6], top: 248.5, deep: 12, doors: [], ground: 'shops' },
-    { kind: 'rail', left: [178.05, 68.06], right: [177.9, 65.89], foot: [190.88, 192], top: 192, deep: 0, doors: [], id: '15.462' },
+    { kind: 'rail', left: [178.05, 68.06], right: [177.9, 65.89], foot: [192, 192], top: 192, deep: 0, doors: [], id: '15.462' },
     { kind: 'rail', left: [179.9, 71.14], right: [179.39, 68.13], foot: [191.8, 191.84], top: 191.84, deep: 0, doors: [], id: '15.463' },
+    // (their left ends' feet had been measured on the ledge below; on round the corner: END in shapes.ts)
   ],
 };
