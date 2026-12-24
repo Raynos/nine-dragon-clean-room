@@ -33,6 +33,7 @@ const part = (nr, fights) => async (w) => {
       const had = await done(w); await his(w, s.ground, job.id); let why = ''; const [x, y, z] = job.points[0]; await w.put([x, y + .05, z], 0, 1500);
       if (fights) { for (let n = 0; n < 3 && (await done(w)) === had; n++) {
         /* (a gang he has just beaten comes back in its time, and some contracts want the next one too) */ const again = last.get(job.camp); await heals(w); if (again) { await w.put([x, y + .05, z], 0, 800); const v = await w.until((q) => q.men > 0, (job.back ?? 120) + 30 - (Date.now() - again) / 1000, job.camp); w.say(`   they are back: ${v.men}`); if (!v.men) break; }
+        /* (they walk in from the edge up to twenty seconds after he was set down on their ground) */ if (!again) { await w.put([x, y + .05, z], 0, 800); await w.until((q) => q.men > 0, 40, job.camp); }
         await w.gang(job.camp, [x, y + .05, z], 0, { pays: false }); last.set(job.camp, Date.now()); await did(w, had, 3); } } else why = await errand(w, job, had);
       w.check(`${job.id} is paid`, await did(w, had), `${job.name}${why ? `: ${why}` : ''}, ${w.text(await w.is())}`);
     }
