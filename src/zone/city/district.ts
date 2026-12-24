@@ -126,10 +126,15 @@ export const whose = (p: Vec, was: string | null, all: readonly Card[] = CARDS):
 const kept = new Map<string, Looks>();
 /** looks begun before their city stood; each is handed on once */
 const begun = new Map<string, Promise<Looks>>();
-/** The look of the district he begins in, while the city's file is still on its way: it is what he waits for longest. Once the cards are settled */
+/** whom he waits for when he is put to a spot: the district he stands in, or else the nearest, and then whatever stands right beside it and can be seen from there (dress.ts) */
+export function awaited(at: Vec): Card[] {
+  const open = CARDS.filter((c) => c.open), far = (c: Card): number => away(at, c.box), near = (a: Card, b: Card): number => far(a) - far(b), own = whose(at, null) ?? CARDS.filter((c) => far(c) < NEAR).sort(near)[0];
+  return [...(own ? [own] : []), ...open.filter((c) => c !== own && far(c) < FIRST && !hidden(c, at)).sort(near)];
+}
+/** Their looks, while the city's file is still on its way: they are what he waits for longest. All at once: they are put in one after the other, and each asked for its files only when the one before stood, four times
+ *  the way to the server and back (24 December 2026). Once the cards are settled */
 export function begins(at: Vec, o: Asked): void {
-  const card = whose(at, null) ?? CARDS.filter((c) => away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; if (!card || kept.has(card.id) || begun.has(card.id)) return;
-  const look = looksOf(card.id, o); look.catch(() => {}); /* (whoever asks for it hears of it) */ begun.set(card.id, look);
+  for (const { id } of awaited(at)) { if (kept.has(id) || begun.has(id)) continue; const look = looksOf(id, o); look.catch(() => {}); /* (whoever asks for it hears of it) */ begun.set(id, look); }
 }
 export const looksOf = async (id: string, o: Asked): Promise<Looks> => {
   const early = begun.get(id); if (early) { begun.delete(id); return early; }

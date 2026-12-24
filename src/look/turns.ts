@@ -1,6 +1,7 @@
 // Whose shader is made when. On a first visit the graphics chip builds each one for about 0.4 s, eight at a time, and before that the page writes its text: 122 of them were
 // 7.7 of the 17.5 s from Play to the first step (24 December 2026). None are twins, and a short one takes hardly less time than a long one: only their NUMBER counts.
 //
+//   gate.mode = 'over'     while the place is still being built: only what lies over the whole picture (its shade, its glow, its smoothing), which needs nothing of the place
 //   gate.mode = 'first'    under the cover: only what the first view can't do without goes through (`first`): he himself, the ground, the walls, what is solid and lit
 //   gate.mode = 'slow'     while he walks: whatever is new waits its turn, one thing every few pictures, the nearest and largest first
 //   gate.mode = 'all'      whatever comes goes through at once: missions' places, journeys
@@ -9,7 +10,7 @@
 // already drawn on a thing of the same make goes through at once, for its shader is there.
 import * as THREE from 'three/webgpu';
 
-export type Mode = 'first' | 'slow' | 'all';
+export type Mode = 'over' | 'first' | 'slow' | 'all';
 /** pictures from one new thing to the next while he walks */ export const EVERY = 3;
 /** lit and solid, and yet nobody misses them in the first second */
 const LATER = /^(Bills|Prints|StreetPrints|washing|leaves|travel stop|old bronze|crowd|eye shade)/;
@@ -46,10 +47,12 @@ export class Gate {
   /** so many wait. What no picture has wanted for a second doesn't: he looks elsewhere, or it is gone */ get held(): number { const t = performance.now(); let n = 0; for (const w of this.waiting.values()) if (t - w.t < 1000) n++; return n; }
   /** does a part of whoever this is wait? */ lacks(person: THREE.Object3D): boolean { for (const o of this.waiting.keys()) if (within(o, person)) return true; return false; }
 
+  /** One picture drawn in another mode */
+  as(mode: Mode, draws: () => void): void { const was = this.mode; this.mode = mode; try { draws(); } finally { this.mode = was; } }
   /** Is it drawn now? Asked for everything in every picture, before three.js looks at it */
   lets(o: THREE.Object3D, m: THREE.Material): boolean {
     if (this.through.has(o)) return true;
-    if (this.mode !== 'all' && !this.knows(o, m) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
+    if (this.mode !== 'all' && !this.knows(o, m) && !(this.mode === 'over' && !top(o)) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
       if (!this.open) { this.open = true; void Promise.resolve().then(() => this.ends()); }
       const w = this.waiting.get(o), t = performance.now(); if (w) { w.last = this.picture; w.t = t; } else this.waiting.set(o, { m, last: this.picture, t }); return false;
     }

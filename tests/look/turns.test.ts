@@ -22,3 +22,8 @@ it('then makes one new thing every few pictures, the nearest first, and what is 
 it('knows that part of somebody still waits', () => {
   const g = new Gate(personOf), scene = new THREE.Scene(), who = new THREE.Group(); scene.add(who); g.mode = 'first'; const hat = at(0, lit(), who); who.add(new THREE.SkinnedMesh(box, lit())); expect(g.lets(hat, hat.material)).toBe(false); expect(g.lacks(who)).toBe(true); expect(g.held).toBe(1);
 });
+it('while the place is being built, only what lies over the picture goes through, and the mode is as it was afterwards, also when a picture fails', () => {
+  const g = new Gate(personOf), scene = new THREE.Scene(), wall = at(0, lit(), scene), glow = new THREE.MeshBasicNodeMaterial(), over = new THREE.Mesh(box, glow); g.mode = 'first'; let came: boolean[] = [];
+  g.as('over', () => { came = [g.lets(over, glow), g.lets(wall, wall.material)]; }); expect(came).toEqual([true, false]); expect(g.mode).toBe('first'); expect(g.lets(wall, wall.material)).toBe(true);
+  expect(() => g.as('over', () => { throw new Error('no picture'); })).toThrow('no picture'); expect(g.mode).toBe('first');
+});

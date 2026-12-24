@@ -67,6 +67,8 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   // (in the districts' own material and light: private to dress.ts, and nobody else asks for them)
   const onRoofs = new RoofNear(dress['skin'], roofs, { phone: host.told.phone }); scene.add(onRoofs.group);
   const shower = new Shower(scene, dress.air, day.dark, host.told.phone);
+  /* (Before anything was ever shown: an empty picture, for the shaders of what lies over every picture. They need nothing of the street, and the page and the graphics chip have time while its files come in. With all the others they were asked for only when the street stood, 24 December 2026) */
+  if (document.documentElement.dataset.shown !== 'yes') try { camera.position.set(from.x, from.y + 1.9, from.z); ground.drawing.light(from); screen.shaders.gate.as('over', () => { ground.drawing.draw(); }); } catch (e) { console.warn('no shaders before the street:', e); }
   /* (both at once: while the district waits for its files, the ground by him is made, without what that district covers: else those cells would be made twice) */ const own = dress.first(from); if (own) ground.hides(own, true); const near = ground.round(from); near.catch(() => undefined); await dress.round(from); took('dress');
   let drawn = 0; const ahead = aheadOf(screen, scene, camera, () => day.dark?.scenePass, () => drawn), behind = new Behind(renderer, camera, () => day.dark?.scenePass);
   const view: Scenery = {

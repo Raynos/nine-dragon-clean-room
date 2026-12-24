@@ -3,7 +3,7 @@
 import now from '../../../pages/city/now.json';
 import places from '../../../pages/city/places.json';
 import { builtCity, fetchCity, type Packed } from '../../page/city-file';
-import { FIRST, away, begins, CARDS, codeOf, EVERY, hidden, whose } from './district';
+import { awaited, begins, codeOf, EVERY } from './district';
 import { landAhead } from './land';
 import { folder, landFile, raisedIn, waysFile } from './files';
 import { firstAt, MARKS } from './marks';
@@ -21,8 +21,8 @@ const fetches = async (): Promise<Begun> => {
 /** What stands round him when he comes in: his own district first, then whoever else is waited for (dress.ts). Their shapes are drawn in a worker, which needs no graphics
  *  chip, and it was what he waited for longest: 3.3 of 9 s */
 function draws(told: Coming): void {
-  const at = firstAt('start', told) ?? MARKS.start?.at; if (!at) return; const own = whose(at, null), all = CARDS.filter((c) => c.open && (c === own || (away(at, c.box) < FIRST && !hidden(c, at)))).sort((a, b) => Number(b === own) - Number(a === own) || away(at, a.box) - away(at, b.box));
-  for (const { id } of all) { void codeOf(id).catch(() => undefined); if (hasShapes(id)) void shapesOf(id, { phone: told.phone }).catch(() => undefined); /* (whoever needs them asks again, and hears of it) */ }
+  const at = firstAt('start', told) ?? MARKS.start?.at; if (!at) return; 
+  for (const { id } of awaited(at).filter((c) => c.open)) { void codeOf(id).catch(() => undefined); if (hasShapes(id)) void shapesOf(id, { phone: told.phone }).catch(() => undefined); /* (whoever needs them asks again, and hears of it) */ }
 }
 /** What needs no graphics chip either, one after the other: his own head, the things of the district he comes into, the city's cells. On a first visit the page had nothing to do for 1.4 s, while the pictures of the walls
  *  came in, and began all this only then (24 December 2026). Whoever needs it asks again, and hears of what went wrong. Once the city is being opened (`takes`) that does the
