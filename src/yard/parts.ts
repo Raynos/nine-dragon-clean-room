@@ -4,6 +4,7 @@
 //   new FoeBody(foe, 'npc', role, await partsOf(role, 'npc'))
 //
 // Parts are for one body: create() goes on working on the head it is given.
+import { turn as free } from '../core/breath';
 import { did } from '../core/works';
 import * as THREE from 'three/webgpu';
 import { COURIER_OUTFIT } from '../hero/garments';
@@ -42,7 +43,7 @@ export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): 
       return { m, face };
     }).catch((e: unknown) => { console.warn('a head is made on the page, not in a worker:', e); return undefined; }));
   }
-  const all = await had; if (!all) return undefined;
+  const all = await had; if (!all) return undefined; /* (his body is made of them next, in one go: 15 to 40 ms) */ await free();
   // (two men of one role share the painted face, and each has his own head)
   const { head } = all.m, cut = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, (v as number[]).slice()])) as T;
   return { face: all.face, head: headOf({ ...all.m, head: { ...head, geo: cut(head.geo), shade: head.shade && cut(head.shade), morphs: head.morphs.map((x) => x.slice()), normals: head.normals?.map((x) => x.slice()), marks: { ...head.marks } } }) };

@@ -2,7 +2,7 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { personOf } from '../../src/look/ready';
-import { Gate, first } from '../../src/look/turns';
+import { Gate, ROOM, first } from '../../src/look/turns';
 
 const box = new THREE.BoxGeometry(); box.computeBoundingSphere(); const lit = (name = '', transparent = false) => { const m = new THREE.MeshStandardNodeMaterial({ transparent }); m.name = name; return m; };
 const at = (x: number, m: THREE.Material, scene: THREE.Object3D) => { const o = new THREE.Mesh(box, m); o.position.x = x; scene.add(o); o.updateMatrixWorld(); return o; };
@@ -30,4 +30,10 @@ it('while the place is being built, only what lies over the picture goes through
 it('lets the street\'s people into the first picture, all with one shader, and their shade on the floor later', () => {
   const g = new Gate(personOf), scene = new THREE.Scene(), folk = lit('crowd, far'), shade = lit('crowd, floor shade'); shade.transparent = true; g.mode = 'first'; const [a, b, s] = [at(20, folk, scene), at(30, folk, scene), at(20, shade, scene)];
   expect([g.lets(a, folk), g.lets(b, folk), g.lets(s, shade)]).toEqual([true, true, false]); const wash = lit('washing'); expect(g.lets(at(5, wash, scene), wash)).toBe(false);
+});
+it('lets no more than so many bytes of new shapes into one picture while he walks, and one thing however large it is', async () => {
+  const g = new Gate(personOf), scene = new THREE.Scene(), stone = lit('stone'), big = (n: number): THREE.Mesh => { const m = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(n / 4), 3)), stone); m.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1); scene.add(m); return m; };
+  g.mode = 'first'; expect(g.lets(big(1200), stone)).toBe(true); await Promise.resolve(); g.mode = 'slow'; const all = [big(ROOM * 2), big(ROOM * 0.6), big(ROOM * 0.6), big(ROOM * 0.3)];
+  const picture = async (): Promise<boolean[]> => { const is = all.map((o) => g.lets(o, stone)); await new Promise((r) => { setTimeout(r, 0); }); return is; };
+  expect(await picture()).toEqual([true, false, false, false]); expect(await picture()).toEqual([true, true, false, true]); expect(await picture()).toEqual([true, true, true, true]);
 });

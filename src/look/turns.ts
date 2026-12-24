@@ -4,14 +4,18 @@
 //   gate.mode = 'over'     while the place is still being built: only what lies over the whole picture (its shade, its glow, its smoothing), which needs nothing of the place
 //   gate.mode = 'first'    under the cover: only what the first view can't do without goes through (`first`): he himself, the ground, the walls, what is solid and lit
 //   gate.mode = 'slow'     while he walks: whatever is new waits its turn, one thing every few pictures, the nearest and largest first
+//                          and of what needs no new shader, no more than ROOM bytes of shapes a picture
 //   gate.mode = 'all'      whatever comes goes through at once: missions' places, journeys
 //
 // What waits isn't in the picture. It is held back before three.js has looked at it, so it costs nothing: no text, no buffers. Only what is NEW waits. A thing whose material was
 // already drawn on a thing of the same make goes through at once, for its shader is there.
 import * as THREE from 'three/webgpu';
+import { full, takes } from '../core/breath';
 
 export type Mode = 'over' | 'first' | 'slow' | 'all';
 /** pictures from one new thing to the next while he walks */ export const EVERY = 3;
+/** bytes of new shapes the graphics card gets in one picture while he walks: a street once came with 12 MB in one. One thing goes through however large it is */ export const ROOM = 2e6;
+/** pictures a new shader steps back for a body or a kit that is put together (core/breath.ts) */ const POLITE = 8;
 /** Lit and solid, and yet nobody misses them in the first second. (Not the street's people: they were in it, and the square stood empty in his first picture. One shader is enough for all of them, 24 December 2026) */
 const LATER = /^(Bills|Prints|StreetPrints|washing|leaves|travel stop|old bronze|eye shade)/;
 
@@ -30,6 +34,13 @@ export function make(o: THREE.Object3D): string {
   return `${m.isInstancedMesh ? 'i' : ''}${m.isBatchedMesh ? 'b' : ''}${m.isSkinnedMesh ? 's' : ''}${m.isSprite ? 'p' : ''}${m.isPoints ? 'o' : ''}${m.receiveShadow ? 'r' : ''}${g ? Object.keys(g.attributes).sort().join() : ''}${g?.morphAttributes && Object.keys(g.morphAttributes).length ? 'm' : ''}`;
 }
 
+const sent = new WeakSet<object>();
+/** bytes the graphics card doesn't have yet of its shape */
+export function weighs(o: THREE.Object3D): number {
+  const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; if (!g?.attributes || sent.has(g)) return 0; let n = g.index?.array.byteLength ?? 0;
+  for (const a of Object.values(g.attributes)) n += ((a as THREE.InterleavedBufferAttribute).data ?? a as THREE.BufferAttribute).array?.byteLength ?? 0; return n;
+}
+
 const ball = new THREE.Sphere();
 /** the smaller, the sooner: how far its nearest side is from him, and less for what is large */
 export function rank(o: THREE.Object3D, him: THREE.Vector3Like): number {
@@ -43,7 +54,7 @@ export class Gate {
   /** whom a thing belongs to (ready.ts) */ constructor(private readonly personOf: (o: THREE.Object3D) => THREE.Object3D | null, private readonly every = EVERY) {}
   private readonly through = new WeakSet<THREE.Object3D>(); private readonly known = new WeakMap<THREE.Material, Set<string>>();
   /** what waits, and in which picture and when (ms) it was last wanted */ private readonly waiting = new Map<THREE.Object3D, { m: THREE.Material; last: number; t: number }>();
-  private picture = 0; private due = 0; private open = false;
+  private picture = 0; private due = 0; private open = false; private room = 0; private polite = 0;
   /** so many wait. What no picture has wanted for a second doesn't: he looks elsewhere, or it is gone */ get held(): number { const t = performance.now(); let n = 0; for (const w of this.waiting.values()) if (t - w.t < 1000) n++; return n; }
   /** does a part of whoever this is wait? */ lacks(person: THREE.Object3D): boolean { for (const o of this.waiting.keys()) if (within(o, person)) return true; return false; }
 
@@ -52,19 +63,22 @@ export class Gate {
   /** Is it drawn now? Asked for everything in every picture, before three.js looks at it */
   lets(o: THREE.Object3D, m: THREE.Material): boolean {
     if (this.through.has(o)) return true;
-    if (this.mode !== 'all' && !this.knows(o, m) && !(this.mode === 'over' && !top(o)) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
-      if (!this.open) { this.open = true; void Promise.resolve().then(() => this.ends()); }
+    if (this.mode !== 'all' && (!this.knows(o, m) || !this.fits(o)) && !(this.mode === 'over' && !top(o)) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
+      this.opens();
       const w = this.waiting.get(o), t = performance.now(); if (w) { w.last = this.picture; w.t = t; } else this.waiting.set(o, { m, last: this.picture, t }); return false;
     }
     this.goes(o, m); return true;
   }
+  private opens(): void { if (!this.open) { this.open = true; void Promise.resolve().then(() => this.ends()); } }
+  /** is there room for its shape in this picture? */
+  private fits(o: THREE.Object3D): boolean { if (this.mode !== 'slow') return true; const n = weighs(o); if (n && this.room && this.room + n > ROOM) return false; if (n) { this.room += n; this.opens(); } return true; }
   private knows(o: THREE.Object3D, m: THREE.Material): boolean { return !!this.known.get(m)?.has(make(o)); }
-  private goes(o: THREE.Object3D, m: THREE.Material): void { this.through.add(o); this.waiting.delete(o); let k = this.known.get(m); if (!k) this.known.set(m, (k = new Set())); k.add(make(o)); }
+  private goes(o: THREE.Object3D, m: THREE.Material): void { this.through.add(o); this.waiting.delete(o); const g = (o as THREE.Mesh).geometry; if (g) sent.add(g); let k = this.known.get(m); if (!k) this.known.set(m, (k = new Set())); k.add(make(o)); }
   /** a picture is drawn in one go, so this comes right after it: who is next? */
   private ends(): void {
-    this.open = false; const now = this.picture++; for (const [o, w] of this.waiting) if (now - w.last > 120) this.waiting.delete(o);
-    if (this.mode !== 'slow' || now < this.due) return; this.due = now + this.every; const at = new THREE.Vector3().setFromMatrixPosition(this.him()?.matrixWorld ?? new THREE.Matrix4());
-    let best: THREE.Object3D | null = null, least = Infinity; for (const [o, w] of this.waiting) if (w.last === now) { const r = rank(o, at); if (r < least) { least = r; best = o; } }
-    if (best) this.goes(best, this.waiting.get(best)!.m);
+    this.open = false; this.room = 0; const now = this.picture++; for (const [o, w] of this.waiting) if (now - w.last > 120) this.waiting.delete(o);
+    if (this.mode !== 'slow' || now < this.due) return; if (full() && this.polite++ < POLITE) return; this.polite = 0; this.due = now + this.every; const at = new THREE.Vector3().setFromMatrixPosition(this.him()?.matrixWorld ?? new THREE.Matrix4());
+    let best: THREE.Object3D | null = null, least = Infinity; for (const [o, w] of this.waiting) if (w.last === now && !this.knows(o, w.m)) { const r = rank(o, at); if (r < least) { least = r; best = o; } }
+    if (best) { this.goes(best, this.waiting.get(best)!.m); takes(); }
   }
 }

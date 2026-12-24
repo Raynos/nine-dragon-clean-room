@@ -1,5 +1,6 @@
 // A table where people play for coins: stools, a lamp over it, a dealer with a cup, and two who play. He sits on the fourth side. Under the cup are three
 // dice, or a heap of beads that is drawn off four at a time.
+import { turn } from '../core/breath';
 import * as THREE from 'three/webgpu';
 import type { Extra, Game } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
@@ -90,6 +91,7 @@ export class TableLook implements Extra {
     for (const name of ['coins-few', 'coins-pile', 'coins-heap'] as const) { const m = one((add) => add(name, 0, 0, 0)); m.position.set(0.36, TOP, 0.12); m.visible = false; look.stakes.push(m); look.group.add(m); }
     game.scene.add(look.group);
     for (const [i, f] of FOLK.entries()) {
+      /* (one a picture) */ if (i) await turn();
       const parts = heads[i], s = new Standing(game.scene, f.role, { ...placed(spot, f.x, 0, f.z), facing: f.facing + spot.turn }, parts ? { parts } : {}); s.st.mode = 'sit'; s.st.seat = STOOL; look.folk.push(s);
     }
     /* (he starts 62 m off, and their heads were 1.9 MB before his first picture) */ if (look.off < HEADED) void look.wears(); else finer(RANK.near, () => Promise.all(FOLK.map((f) => Worn.files(f.head))), () => Promise.resolve());

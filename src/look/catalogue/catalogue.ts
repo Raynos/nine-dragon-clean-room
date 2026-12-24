@@ -7,6 +7,7 @@
 //
 // A prop stands with the middle of its foot at the origin and its front to +z. One for the wall (`wall` in the table) has the middle of
 // its back there, at its lowest point, and one that hangs (`hang`) its top. `PROPS` says the size of each in metres, and its paints.
+import { turn } from '../../core/breath';
 import * as THREE from 'three/webgpu';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { Green } from '../green/green';
@@ -92,7 +93,7 @@ export function opener<K extends string>(facts: Readonly<Record<K, PropFacts>>, 
   const made = (its: Readonly<Record<K, PropFacts>>, bytes: Promise<Uint8Array>): Promise<Props<K>> => Promise.all([bytes, paged(), MeshoptDecoder.ready]).then(([b, p]) => new Props(its, b, p));
   const whole = (): Promise<Props<K>> => opened ??= made(facts, bytesOf(bin)).catch((e: Error) => { opened = null; throw e; });
   const part = (place: string): Promise<Props<K>> => { let is = some.get(place); if (!is) { const its = Object.fromEntries(Object.entries(FEW[place]![list]!).map(([name, at]) => { const f = facts[name as K]; return [name, { ...f, near: f.near.map((l, n) => ({ ...l, ...at[n] })) }]; })) as Record<K, PropFacts>; is = made(its, fewOf(place)); some.set(place, is); is.catch(() => some.delete(place)); } return is; };
-  return (...names: readonly K[]) => { const place = opened || !names.length ? undefined : Object.keys(FEW).find((p) => FEW[p]![list] && names.every((n) => n in FEW[p]![list]!)); return place ? part(place) : whole(); };
+  return async (...names: readonly K[]) => { const place = opened || !names.length ? undefined : Object.keys(FEW).find((p) => FEW[p]![list] && names.every((n) => n in FEW[p]![list]!)); const is = await (place ? part(place) : whole()); /* (it is laid out next, in one go) */ await turn(); return is; };
 }
 export const openProps = opener(PROPS, binUrl, pageUrl);
 
