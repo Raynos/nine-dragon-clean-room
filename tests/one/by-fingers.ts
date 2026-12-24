@@ -6,13 +6,13 @@ type Turns = (cam: { yaw: number; pitch: number }, yaw: number, pitch: number) =
 const DISC: Readonly<Record<string, string>> = { KeyC: 'attack', KeyV: 'attack', KeyX: 'parry', ShiftLeft: 'dodge', Space: 'jump', KeyQ: 'grapple' };
 /** px: how far the thumb pushes, a full run and no sprint */ const PUSH = 54;
 /** rad a px of his finger turns the lens (ui/thumbs.ts, LOOK), and the most a thumb goes in a sixtieth of a second */ const TURNS = 0.0048, FAST = 30;
-export interface Fingers { sends: Sends; turns: Turns; /** what he wanted to press and could not, and how often */ missed: Record<string, number> }
+export interface Fingers { sends: Sends; /** a finger on that very button of the page, for as long as `on` */ puts(name: string, e: Element | undefined, on: boolean): void; turns: Turns; /** what he wanted to press and could not, and how often */ missed: Record<string, number> }
 
 export function fingers(): Fingers {
   /* (one for the page: a mission's walk begins its hands anew for each beat) */ const missed = ((globalThis as { missedByFinger?: Record<string, number> }).missedByFinger ??= {}), walks = new Set<string>(), held = new Map<string, { id: number; x: number; y: number; on: Element }>(); let next = 20, base: { x: number; y: number } | null = null;
   const fires = (type: string, f: { id: number; x: number; y: number; on: Element }): void => { f.on.dispatchEvent(new PointerEvent(type, { pointerId: f.id, pointerType: 'touch', isPrimary: false, clientX: f.x, clientY: f.y, bubbles: true, cancelable: true })); };
   const middle = (e: Element | null | undefined): { x: number; y: number } | null => { const c = e?.getBoundingClientRect(); return c && c.width > 0 ? { x: c.x + c.width / 2, y: c.y + c.height / 2 } : null; };
-  const lands = (name: string, at: { x: number; y: number } | null): void => { const on = at && document.elementFromPoint(at.x, at.y); if (!at || !on) { missed[name] = (missed[name] ?? 0) + 1; return; } const f = { id: next++, ...at, on }; held.set(name, f); fires('pointerdown', f); };
+  const lands = (name: string, at: { x: number; y: number } | null): void => { const on = at && document.elementFromPoint(at.x, at.y); if (!at || !on) { missed[name] = (missed[name] ?? 0) + 1; return; } const f = { id: next++, ...at, on }; /* (the browser knows no such finger, and refuses a button that wants to keep it) */ if (on instanceof HTMLElement) on.setPointerCapture = () => undefined; held.set(name, f); fires('pointerdown', f); };
   const lifts = (name: string): void => { const f = held.get(name); if (!f) return; held.delete(name); fires('pointerup', f); /* (a short touch is a click as well, on what it landed on) */ if (f.on instanceof HTMLElement && f.on.closest('button')) f.on.closest('button')!.click(); };
   const stick = (): void => {
     const x = Number(walks.has('KeyD')) - Number(walks.has('KeyA')), y = Number(walks.has('KeyW')) - Number(walks.has('KeyS')), l = Math.hypot(x, y), f = held.get('stick'); if (!l) { lifts('stick'); base = null; return; }
@@ -31,7 +31,7 @@ export function fingers(): Fingers {
     if (!f) { lands('look', { x: x < 0 ? z.r - 4 : x > 0 ? z.l + 4 : (z.l + z.r) / 2, y: y < 0 ? z.b - 4 : z.t + 4 }); return; } f.x += x; f.y += y; fires('pointermove', f);
   };
   const box = (): Element | undefined => [...document.querySelectorAll('.hint-box.pressed-here')].find((e) => middle(e));
-  return { missed, turns, sends(code, on) {
+  return { missed, turns, puts(name, e, on) { if (on === held.has(name)) return; if (on) lands(name, middle(e)); else lifts(name); }, sends(code, on) {
     if (/^Key[WASD]$/.test(code)) { if (on) walks.add(code); else walks.delete(code); stick(); return; }
     if (code === 'KeyV') { if (!on && stays > 0) { late = true; return; } lifts('KeyC'); lifts('KeyV'); stays = on ? HEAVY : 0; longer = 0; late = false; } /* (it is one button: as long as the thumb is on it for the heavy blow, there is no light one) */ else if (code === 'KeyC' && on && held.has('KeyV')) return;
     if (!on) { lifts(code); return; }
