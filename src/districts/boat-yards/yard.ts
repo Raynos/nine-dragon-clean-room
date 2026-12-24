@@ -6,6 +6,7 @@ import { WARM, lantern, rail } from '../../look/parts/parts';
 import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { P } from '../../look/hall/paints';
+import { drawTower, towerSolids } from './turns';
 import { BOAT, BRIDGE, CRANE, SLIP, TOP, Y } from './where';
 
 const NEW: Paint = { scan: 'wood-planks', tint: [1.25, .86, .52], grime: .3, wet: .2 }, OLD: Paint = { scan: 'wood-dark', tint: [1, .74, .5], grime: .6, wet: .4 }, TAR: Paint = { scan: 'wood-dark', tint: [.2, .17, .15], grime: .5, wet: .9 }, STONE: Paint = { scan: 'concrete-stained', tint: [.7, .66, .58], grime: .9, wet: .6 };
@@ -52,26 +53,8 @@ function bridge(s: Shape): void {
     for (const k of [-1, 1]) rail(s, [[x, deck, z + k * (wide - .07)], [x + d * (steps - 1) * run, Y + .1, z + k * (wide - .07)]], { high: .95, paint: IRON }); s.lamp({ at: [x + d * .9, deck + 2.1, z], colour: WARM, power: 20, reach: 9, kind: 'lamp' });
   }
 }
-/** Its corners in turn, from the river's side round. Flight `i` runs along side i % 4 from one corner to the next, 2.2 m up */
-const SIDES = [[1, 1, 0, -1], [1, -1, -1, 0], [-1, -1, 0, 1], [-1, 1, 1, 0]] as const, MID = (CRANE.core + CRANE.out) / 2, HALF = (CRANE.out - CRANE.core) / 2;
-interface Step { x: number; z: number; top: number; hx: number; hz: number }
-function treads(): Step[] {
-  const { core, flights, risers, rise } = CRANE, all: Step[] = [], n = risers - 1, run = core * 2 / n;
-  for (let f = 0; f < flights; f++) { const [cx, cz, dx, dz] = SIDES[f % 4]!, low = Y + f * risers * rise; for (let i = 0; i < n; i++) { const along = HALF + (i + .5) * run; all.push({ x: CRANE.x + cx * MID + dx * along, z: CRANE.z + cz * MID + dz * along, top: low + (i + 1) * rise, hx: dx ? run / 2 + .02 : HALF, hz: dz ? run / 2 + .02 : HALF }); }
-    const [ex, ez] = SIDES[(f + 1) % 4]!; all.push({ x: CRANE.x + ex * MID, z: CRANE.z + ez * MID, top: low + risers * rise, hx: HALF, hz: HALF }); }
-  return all;
-}
-/** the deck on top: its core, and the strip along the side behind the last corner */
-const DECK = (() => { const [cx, cz, dx, dz] = SIDES[CRANE.flights % 4]!, { x, z, core, out } = CRANE; return { cx, cz, dx, dz, boxes: [[x - core, x + core, z - core, z + core], [Math.min(x + cx * core, x + (dx ? -cx * core : cx * out)), Math.max(x + cx * core, x + (dx ? -cx * core : cx * out)), Math.min(z + cz * core, z + (dz ? -cz * core : cz * out)), Math.max(z + cz * core, z + (dz ? -cz * core : cz * out))]] as const }; })();
-/** what one holds on to up there: x, z to x, z. Open only where the last step comes up */
-const HOLD = (() => { const { x, z, core: c, out: o } = CRANE; return [[x - c, z - o, x - o, z - o], [x - o, z - o, x - o, z + c], [x - o, z + c, x - c, z + c], [x - c, z + c, x + c, z + c], [x + c, z + c, x + c, z - c], [x + c, z - c, x - c, z - c]] as const; })();
 function crane(s: Shape): void {
-  const { x, z, core } = CRANE; for (const u of [-1, 1]) for (const v of [-1, 1]) { s.box([x + u * core - .13, Y, z + v * core - .13], [x + u * core + .13, TOP + 2.6, z + v * core + .13], ORANGE, { bevel: .02, skip: 'y' }); s.box([x + u * core - .3, Y, z + v * core - .3], [x + u * core + .3, Y + .3, z + v * core + .3], STONE, { bevel: .03, skip: 'y' }); }
-  for (let y = Y; y < TOP - 1; y += 3.3) for (const v of [-1, 1]) { s.tube([[x - core, y + .2, z + v * core], [x + core, y + 3.3, z + v * core]], .045, ORANGE, 5); s.tube([[x + v * core, y + 3.3, z - core], [x + v * core, y + .2, z + core]], .045, ORANGE, 5); for (const q of [[[-core, v * core], [core, v * core]], [[v * core, -core], [v * core, core]]] as const) s.tube(q.map(([a, b]) => [x + a!, y + 3.3, z + b!] as V3), .06, ORANGE, 5); }
-  for (const { x: a, z: b, top, hx, hz } of treads()) s.box([a - hx, top - .07, b - hz], [a + hx, top, b + hz], P.planks, { bevel: .01 });
-  // a stringer under each flight, and a lamp at every second corner
-  for (let f = 0; f < CRANE.flights; f++) { const [cx, cz] = SIDES[f % 4]!, [ex, ez] = SIDES[(f + 1) % 4]!, y = Y + f * CRANE.risers * CRANE.rise; for (const q of [CRANE.out - .08, core + .08]) { const p = (a: number, b: number, k: number): V3 => [x + a * (Math.sign(ex - cx) ? core * k : q), y, z + b * (Math.sign(ez - cz) ? core * k : q)], from = p(cx, cz, 1), to = p(ex, ez, 1); s.tube([[from[0], y + .02, from[2]], [to[0], y + CRANE.risers * CRANE.rise - .12, to[2]]], .06, OLD, 5); } if (f % 2) s.lamp({ at: [x + ex * (CRANE.out - .2), y + 4.2, z + ez * (CRANE.out - .2)], colour: WARM, power: 18, reach: 8, kind: 'lamp' }); }
-  for (const [x0, x1, z0, z1] of DECK.boxes) s.box([x0, TOP - .1, z0], [x1, TOP, z1], P.planks, { bevel: .02 }); for (const [ax, az, bx, bz] of HOLD) rail(s, [[ax, TOP, az], [bx, TOP, bz]], { high: 1.05, paint: ORANGE });
+  const { x, z, out } = CRANE; drawTower(s, CRANE, ORANGE, STONE, OLD, 2.6); for (const [k, up] of [[1, 3.6], [-1, 8], [1, 12.4]] as const) s.lamp({ at: [x + k * (out - .2), Y + up, z - k * (out - .2)], colour: WARM, power: 18, reach: 8, kind: 'lamp' });
   // the arm over the river, its stay and counterweight, and a stem post on the hook, on its way to the yard
   const y = TOP + 2.7, tip = x + 13.4; for (const k of [-.42, .42]) s.tube([[x - 4.6, y, z + k], [tip, y + 1.1, z + k * .4]], .1, ORANGE, 6); for (let i = 0; i < 12; i++) { const at = (q: number, k: number): V3 => [x - 4.6 + (tip - x + 4.6) * q / 12, y + 1.1 * q / 12, z + k * .42 * (1 - .6 * q / 12)]; s.tube([at(i, i % 2 ? 1 : -1), at(i + 1, i % 2 ? -1 : 1)], .04, ORANGE, 4); }
   s.tube([[x, y - .1, z], [x, y + 3.6, z]], .13, ORANGE, 8); s.tube([[x, y + 3.5, z], [tip - 1, y + 1.1, z]], .03, IRON, 4); s.tube([[x, y + 3.5, z], [x - 4.4, y + .1, z]], .03, IRON, 4); s.box([x - 5.2, y - 1.1, z - .7], [x - 4, y + .2, z + .7], STONE, { bevel: .06 });
@@ -86,14 +69,13 @@ const NETS = [[-80.7, -134.4, -76.2, -134.4], [-66.6, -194.8, -62, -194.4]] as c
 
 /** all of it that is solid */
 export function also(): Solid[] {
-  const { x, to, z, half, low } = SLIP, run = Math.hypot(to - x, Y - low), a = -Math.atan2(Y - low, to - x), thick = .3, B = BRIDGE, rise = (B.deck - Y) / B.steps, C = CRANE;
+  const { x, to, z, half, low } = SLIP, run = Math.hypot(to - x, Y - low), a = -Math.atan2(Y - low, to - x), thick = .3, B = BRIDGE, rise = (B.deck - Y) / B.steps;
   return [
     { tone: 'floor', x: (x + to) / 2 + Math.sin(a) * thick, y: (Y + low) / 2 - Math.cos(a) * thick, z, hx: run / 2, hy: thick, hz: half, rot: { x: 0, y: 0, z: Math.sin(a / 2), w: Math.cos(a / 2) } },
     wall(BOAT.x, Y, Y + 2.3, BOAT.z, BOAT.long / 2 * .92, BOAT.half * .8), ...TIMBER.map(([tx, tz]) => wall(tx, Y, Y + .5, tz, 2.1, .55)), wall(SAW[0], Y, Y + .85, SAW[1], 1.5, .3, 'wall', 20 * Math.PI / 180), wall(TARS[0], Y, Y + .74, TARS[1], .42, .42), wall(OVER[0], Y, Y + 1.7, OVER[1], .85, 2.7),
     ...[-1, 1].map((k) => wall((B.west + B.east) / 2, B.deck, B.deck + .9, B.z + k * (B.half - .14), (B.east - B.west) / 2, .14)),
     ...([[B.west, -1], [B.east, 1]] as const).flatMap(([bx, d]) => Array.from({ length: B.steps - 1 }, (_, i) => wall(bx + d * (i + .5) * B.run, Y - .05, B.deck - (i + 1) * rise, B.z, B.run / 2, B.wide, 'floor'))),
-    ...treads().map((t) => wall(t.x, t.top - .12, t.top, t.z, t.hx, t.hz, 'floor')), ...DECK.boxes.map(([x0, x1, z0, z1]) => wall((x0 + x1) / 2, TOP - .14, TOP, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2, 'floor')),
-    ...HOLD.map(([ax, az, bx, bz]) => wall((ax + bx) / 2, TOP, TOP + 1.05, (az + bz) / 2, Math.abs(bx - ax) / 2 + .05, Math.abs(bz - az) / 2 + .05)), ...[-1, 1].flatMap((u) => [-1, 1].map((v) => wall(C.x + u * C.core, Y, TOP + 2.6, C.z + v * C.core, .13, .13))),
+    ...towerSolids(CRANE, 2.6),
     ...NETS.flatMap(([ax, az, bx, bz]) => [[ax, az], [bx, bz]].map(([px, pz]) => wall(px!, Y, Y + 2.7, pz!, .06, .06))),
   ];
 }
