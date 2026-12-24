@@ -4,7 +4,7 @@
 export const save = 'after-mission-6', as = { level: 14, coins: 600 }, url = '?city=city&stories=all';
 const ID = 'four-ropes', Y = 395.1, STORE = [167, Y, -177.4];
 /** each rope: where he stands before it, a point behind the wall he climbs toward, and the board it brings him to */
-const ROPES = [[[163.33, -179], [163.33, -181.4], 402.9], [[163.33, -185], [163.33, -182.6], 410.7], [[163.33, -179.6], [163.33, -182], 418.6], [[163.33, -181.5], [163.33, -184.4], 426.2]];
+const ROPES = [[[163.33, -178.7], [163.33, -181.4], 402.9], [[163.33, -185.4], [163.33, -182.6], 410.7], [[163.33, -179.1], [163.33, -182], 418.6], [[163.33, -181.5], [163.33, -184.4], 426.2]];
 const now = (w) => w.p.evaluate((id) => {
   const o = window.one, q = o.visit.quests, r = document.querySelector('.talk-reply'), text = [...document.querySelectorAll('[class*=talk], [class*=caption]')].filter((x) => x.getBoundingClientRect().width).map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] ?? '';
   return { step: q.save.on[id] ?? null, done: q.done(id), chose: q.save.chose[`${id}.wing`] ?? null, talking: !!o.words?.talking, replies: !!r && r.getBoundingClientRect().width > 0, text: text.slice(0, 160), marks: o.mmo.marks.filter((m) => m.id === id).map((m) => `${m.kind} ${m.at.x.toFixed(1)} ${m.at.y.toFixed(1)} ${m.at.z.toFixed(1)}`) };
@@ -19,8 +19,13 @@ const talks = async (w, what, yes, answer = null) => {
 const goes = async (w, what, way, near = 0.45) => { for (const [i, [x, z]] of way.entries()) { const r = await w.e.walk(x, z, near, 14, { flat: true }); if (r.d >= near + 0.5) return w.check(`${what}: corner ${i + 1} of ${way.length}`, false, `${r.d.toFixed(1)} m off; ${w.text(await w.is())}`); } return w.check(what, true, w.text(await w.is())); };
 /** up one rope: he walks at the wall, and leaps again and again until he stands on the board over it */
 const climbs = async (w, n) => {
-  const [foot, wall, y] = ROPES[n]; if (!(await goes(w, `to the foot of rope ${n + 1}`, [foot], 0.35))) return false; let last = 0; const c = Date.now();
-  await w.e.walk(...wall, 0.2, 30, { flat: true, until: async () => { const v = await w.is(); if (v.st === 'move' && v.y > y - 0.15) return true; if (Date.now() - last > 700) { last = Date.now(); await w.key('Space', 90); } return false; } }); await w.wait(700); /* (he comes over the edge in a leap) */ const v = await w.is();
+  const [foot, wall, y] = ROPES[n], c = Date.now(); let v;
+  // (whoever turns round too close to a rope walks past it: he steps back and goes at it again)
+  for (let i = 0; i < 3; i++) {
+    if (!(await goes(w, `to the foot of rope ${n + 1}`, [foot], 0.3))) return false; let last = 0;
+    await w.e.walk(...wall, 0.2, 30, { flat: true, until: async () => { const q = await w.is(); if (q.st === 'move' && q.y > y - 0.15) return true; if (Date.now() - last > 700) { last = Date.now(); await w.key('Space', 90); } return false; } }); await w.wait(700); /* (he comes over the edge in a leap) */
+    v = await w.is(); if (Math.abs(v.y - y) < 0.4) break; w.say('   not yet:', w.text(v));
+  }
   return w.check(`rope ${n + 1} brings him to its board`, Math.abs(v.y - y) < 0.4 && v.hp > 0, `${((Date.now() - c) / 1000).toFixed(1)} s; ${w.text(v)}`);
 };
 const asks = async (w) => {
