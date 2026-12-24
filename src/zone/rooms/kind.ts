@@ -18,7 +18,7 @@ export interface Line<K extends string = string> {
 /** what a kind makes of it */
 export interface Plan { taste: Taste; finish?: number; sign: string; tall?: true; /** the lamp over its door, if it is not the room's own light */ lamp?: RGB; /** nobody is to find it who doesn't look: no sign, the door only ajar, and a chalk mark on it (front.ts) */ hidden?: true; /** which painted room one sees through its door */ room: number; hum?: RoomCard['hum']; lamps: readonly Bulb[]; pieces: readonly Piece[]; lives: readonly Lives[]; does: readonly Does[] }
 /** another thing for his hands, in the place of the plan's own */
-export interface Game { what: Hands; word: string; coins?: number }
+export interface Game { what: Hands; word: string; coins?: number; /** the plan has nothing for his hands, or keeps it: this one comes on top, and he stands `at` for it, its foot `on` */ adds?: { at: Does['at']; on: readonly [x: number, y: number, z: number] } }
 export interface Kind { /** the first is the plan's own, and only has its name here */ games?: Readonly<Record<string, Game | null>>; size: RoomCard['size']; plan(l: Line, w: number, d: number, h: number, pick: <T>(...of: readonly T[]) => T): Plan }
 
 /** what he says when he is spoken to: his name stands before it */

@@ -7,8 +7,8 @@
 //
 // A new kind: a function that gets the line and its size, and gives a `Plan`. x to the right, z to the door (card.ts). `faults` in the tests says what stands in what.
 import { banner, foot, rug, tube } from './own';
-import type { RGB, RoomCard } from './card';
-import { cool, find, on, talk, type Kind, type Line as Any, type Plan } from './kind';
+import type { Does, RGB, RoomCard } from './card';
+import { cool, find, on, talk, type Game, type Kind, type Line as Any, type Plan } from './kind';
 import { falses, grinds, lamp, lids, marked, stacks, tray } from './games';
 import { NINE } from './nine';
 import { crickets, drawers, pours, throws } from './things-to-do';
@@ -48,7 +48,7 @@ export const KINDS = {
     lives: [{ at: [-0.2, -z + 0.3], turn: 0, does: 'sit', seat: 0.45, voice: l.voice ?? 'tiles', seed: l.seed ?? 13 }, { at: [-0.95, -0.35], turn: 90, does: 'sit', seat: 0.45, voice: 'skewer', seed: (l.seed ?? 13) + 21 }, { at: [-x + 0.42, 0], turn: 60, does: 'stand', pose: 'proud', voice: 'porter', seed: (l.seed ?? 13) + 50, ...(l.guests && { hours: l.guests }) }],
     does: [{ id: 'do', at: [-0.2, 0.45], word: 'Throw the dice', hands: { what: throws, at: [-0.2, 0.755, -0.25] }, coins: 14 }, talk(l, [0.55, 0.35]), { id: 'sit', at: [0.55, -0.35], word: 'Sit in', sit: { up: 0.45, turn: -90 } }, find(l, [-x + 0.85, z - 0.5], 'Look in the crate')],
   }; } },
-  ...NINE, store: { ...NINE.store, games: { weighs: null, falses: { what: falses, word: 'Find the hollow weight' }, stacks: { what: stacks, word: 'Stack the crates' } } },
+  ...NINE, baths: { ...NINE.baths, games: { soak: null, tray: { what: tray, word: 'Carry tea to the steam', coins: 12, adds: { at: [0.1, 0.75], on: [-0.1, 1.0, -0.15] } } } }, store: { ...NINE.store, games: { weighs: null, falses: { what: falses, word: 'Find the hollow weight' }, stacks: { what: stacks, word: 'Stack the crates' } } },
 } satisfies Record<string, Kind>;
 export type KindId = keyof typeof KINDS;
 export type Line = Any<KindId>;
@@ -60,11 +60,12 @@ const flips = (p: Plan): Plan => { const at = ([x, z]: readonly [number, number]
 
 /** what there is for his hands in a room of this line */
 export function gameOf(l: Pick<Line, 'kind' | 'id' | 'game'>): string | undefined { const all = Object.keys((KINDS[l.kind] as Kind).games ?? {}); if (l.game && !all.includes(l.game)) throw new Error(`${l.id}: no game '${l.game}' in a ${l.kind}, only ${all.join(', ')}`); return l.game ?? all[[...l.id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % all.length]; }
+const adds = ({ what, word, coins = 12, adds: a }: Game): Does => ({ id: 'more', at: a!.at, word, hands: { what, at: a!.on }, coins });
 export function roomOf(l: Line): RoomCard {
   const k: Kind = KINDS[l.kind], size = l.size ?? k.size; let n = l.seed ?? l.id.length; const made = k.plan(l, ...size, (...of) => of[n++ % of.length]!), p = l.mirror ? flips(made) : made, game = gameOf(l), other = game ? k.games![game] : null;
   return {
     ...(l.shut && { shut: true as const }), id: l.id, name: l.name, only: l.only, door: l.door, up: l.up ?? 3.3, aside: l.aside ?? 0, behind: l.behind ?? 0.4, size, taste: p.taste, ...((l.finish ?? p.finish) !== undefined && { finish: l.finish ?? p.finish }),
-    front: { sign: l.sign ?? p.sign, ...(p.tall && !l.sign && { tall: true as const }), cloth: l.cloth, light: l.light, lamp: p.lamp ?? l.light, ...(p.hidden && !l.sign && { hidden: true as const }), room: p.room }, kit: { kind: l.kind, who: l.who, find: l.find, ...(game && { game, games: Object.keys(k.games!) }) }, ...(p.hum && { hum: p.hum }), lamps: p.lamps, pieces: p.pieces, lives: p.lives, does: other ? p.does.map((d) => (d.hands ? { ...d, word: other.word, coins: other.coins ?? d.coins, hands: { ...d.hands, what: other.what } } : d)) : p.does,
+    front: { sign: l.sign ?? p.sign, ...(p.tall && !l.sign && { tall: true as const }), cloth: l.cloth, light: l.light, lamp: p.lamp ?? l.light, ...(p.hidden && !l.sign && { hidden: true as const }), room: p.room }, kit: { kind: l.kind, who: l.who, find: l.find, ...(game && { game, games: Object.keys(k.games!) }) }, ...(p.hum && { hum: p.hum }), lamps: p.lamps, pieces: p.pieces, lives: p.lives, does: other?.adds ? [...p.does, ...(l.mirror ? flips({ ...made, does: [adds(other)] }).does : [adds(other)])] : other ? p.does.map((d) => (d.hands ? { ...d, word: other.word, coins: other.coins ?? d.coins, hands: { ...d.hands, what: other.what } } : d)) : p.does,
   };
 }
 export const roomsOf = (lines: readonly Line[]): readonly RoomCard[] => lines.map(roomOf);

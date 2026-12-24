@@ -88,7 +88,14 @@ export const lamp: Hands = {
       for (let k = 0; k + 1 < STITCHES * 2; k++) { const [a, b] = along(k / 2), [c, d] = along((k + 1) / 2), w = 0.0012 + Math.sin(((k + 0.5) / (STITCHES * 2 - 1)) * Math.PI) * 0.0036; s.tube([[a, 0.0412 - w, b], [c, 0.0412 - w, d]], w + 0.0016, dyed([0.34, 0.075, 0.055], { wet: 0.2 }), 10, true); s.tube([[a, 0.0434 - w, b], [c, 0.0434 - w, d]], w, dyed([0.1, 0.002, 0.003], { wet: 0.9 }), 10, true); }
     },
     ...Object.fromEntries(Array.from({ length: STITCHES }, (_, i) => [`stitch ${i}`, (s: Shape): void => { s.tube([[-0.004, 0, -0.011], [0, 0.003, 0], [0.004, 0, 0.011]], 0.0019, plain([0.85, 0.8, 0.68]), 6, true); }])),
-    needle: (s) => { s.tube([[0, 0, 0], [0.013, 0.024, 0.01], [0.034, 0.04, 0.022]], 0.0021, plain([0.72, 0.75, 0.8], { wet: 0.8 }), 8, true); s.tube([[0.034, 0.04, 0.022], [0.05, 0.03, 0.05], [0.045, 0.004, 0.08]], 0.0009, plain([0.85, 0.8, 0.68]), 5); },
+// (her hand holds it: she sits across from him, so her arm comes in over the far edge)
+    needle: (s) => {
+      const skin = dyed([0.5, 0.3, 0.2]), white = dyed([0.34, 0.42, 0.42]); s.tube([[0, 0, 0], [0.01, 0.022, -0.01], [0.028, 0.038, -0.03]], 0.0021, plain([0.72, 0.75, 0.8], { wet: 0.8 }), 8, true); s.tube([[0.028, 0.038, -0.03], [0.012, 0.012, -0.006], [-0.02, 0.0, 0.03]], 0.0009, plain([0.85, 0.8, 0.68]), 5);
+      s.tube([[0.05, 0.064, -0.078], [0.058, 0.074, -0.108], [0.066, 0.086, -0.15]], 0.0185, skin, 16, true); s.tube([[0.066, 0.064, -0.082], [0.07, 0.074, -0.108]], 0.0165, skin, 14, true);
+      s.tube([[0.047, 0.07, -0.072], [0.036, 0.07, -0.05], [0.0295, 0.046, -0.033]], 0.0078, skin, 10, true); s.tube([[0.044, 0.058, -0.092], [0.021, 0.056, -0.066], [0.024, 0.043, -0.037]], 0.0086, skin, 10, true);
+      for (let k = 0; k < 3; k++) s.tube([[0.056 + k * 0.0135, 0.068 - k * 0.002, -0.07], [0.052 + k * 0.014, 0.06 - k * 0.002, -0.044], [0.05 + k * 0.013, 0.042, -0.05]], 0.0076, skin, 10, true);
+      s.tube([[0.062, 0.08, -0.13], [0.078, 0.112, -0.215]], 0.0205, skin, 16, true); s.tube([[0.074, 0.105, -0.195], [0.1, 0.18, -0.4], [0.14, 0.36, -0.8], [0.16, 0.5, -1.1]], 0.036, white, 18, true); s.tube([[0.0735, 0.104, -0.192], [0.0775, 0.112, -0.214]], 0.0385, white, 18, true);
+    },
     ring: (s) => { turned(s, [0, 0, 0], [[0.047, 0], [0.044, 0.0009], [0.04, 0]], plain([1, 0.76, 0.4], { glow: 0.55 }), 40); },
     lamp: (s) => { turned(s, [0, 0, 0], [[0.03, 0], [0.032, 0.006], [0.014, 0.03], [0.01, 0.034], [0, 0.035]], BRASS, 24); turned(s, [0, -0.004, 0], [[0, -0.012], [0.014, -0.006], [0.02, 0.004]], plain([1, 0.78, 0.42], { glow: 1 }), 18); s.tube([[0, 0.034, 0], [0.012, 0.05, 0.012], [0.04, 0.066, 0.04]], 0.004, DARK, 8, true); },
   },
@@ -104,7 +111,7 @@ export const lamp: Hands = {
       wise(): Now { if (n >= STITCHES) return STILL; const [a, b] = along(n); return { ...STILL, x: clamp((a - x) * 22, -1, 1), y: clamp((y - b) * 22, -1, 1) }; },
       shows(part) {
         put(part('cloth'), 0, 0, 0); for (let i = 0; i < STITCHES; i++) { const [a, b] = along(i), o = put(part(`stitch ${i}`), a, 0.0445, b); o.visible = i < n; } const [a, b] = along(Math.min(n, STITCHES - 1)), dip = Math.sin(u * Math.PI);
-        const pin = put(part('needle'), a, 0.05 + (1 - dip) * 0.014, b + dip * 0.004); pin.visible = n < STITCHES; pin.rotation.z = dip * 0.4; put(part('ring'), x, 0.047, y); put(part('lamp'), x, 0.125, y - 0.03);
+        const pin = put(part('needle'), a, 0.05 + (1 - dip) * 0.014, b + dip * 0.004); pin.visible = n < STITCHES; pin.rotation.z = dip * 0.12; put(part('ring'), x, 0.047, y); put(part('lamp'), x, 0.125, y - 0.03);
       },
     };
   },
