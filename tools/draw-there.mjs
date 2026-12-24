@@ -10,14 +10,12 @@ import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
+import { Shut, asks, ended, known, open, runs, told } from './gh-runs.mjs';
 import privacy from './ship/checks/private.mjs';
 
-const MOST = 3, RUNS = 'repos/{owner}/{repo}/actions/runs', run = promisify(execFile), rest = (s) => new Promise((done) => { setTimeout(done, s * 1000); });
-const gh = async (...args) => (await run('gh', args, { cwd: resolve(import.meta.dirname, '..'), maxBuffer: 1 << 28 })).stdout.trim();
-/** GitHub may not answer once: that ends nothing. Nor does it that all of us together have asked too often: that is over within the hour */
-const asks = async (...args) => { for (let i = 0, full = 0; ; i++) try { return await gh(...args); } catch (e) { if (/rate limit/i.test(`${e.stderr ?? ''} ${e.message}`) && full++ < 40) { i--; await rest(90 + 30 * Math.random()); continue; } if (i === 4) throw e; await rest(15); } };
+const MOST = 3, run = promisify(execFile), rest = (s) => new Promise((done) => { setTimeout(done, s * 1000); });
 
 /** The wish as GitHub gets it, and where its pictures go here; or why it has to be taken here. Everybody can read it there: nothing of this Mac may be in it. `address`: its page's, whole, `port` that of the server for everybody, `js`: may a script of his own go */
 export function thereOf(wish, address, port, js = false) {
@@ -35,17 +33,17 @@ export const sealed = (wish) => { const text = JSON.stringify(wish); return { wi
 export const refusedThere = ({ wish = '', checked = '' }) => { if (checked !== seal(wish)) return 'This was not started by tools/draw-there.mjs, which looks through what everybody can read here. Use that.'; const { walk } = JSON.parse(wish); if (walk !== undefined && !WALK.test(walk)) return 'There is no walk of that name.'; const wrong = unfit(wish); return wrong.length ? `The wish ${wrong.join(', ')}.` : ''; };
 /** is there room for one more of ours? */
 export async function roomThere() {
-  const all = JSON.parse(await gh('api', `${RUNS}?per_page=60`, '--jq', '[.workflow_runs[] | select(.status != "completed") | {name, status}]'));
-  return all.filter((r) => r.name.startsWith('Draw')).length < MOST && !all.some((r) => r.status === 'queued' && !/^(Draw|Walk)/.test(r.name));
+  const all = await runs({ waits: false }); return open(all, 'Draw').length < MOST && !all.some((r) => r.status === 'queued' && !/^(Draw|Walk)/.test(r.name));
 }
 /** gives what the machine said, and puts the pictures where they were asked for */
 export async function drawsThere({ wish, files }, commit = 'main') {
-  const sha = await asks('api', `repos/{owner}/{repo}/commits/${commit}`, '--jq', '.sha'), is = sealed(wish), url = await gh('workflow', 'run', 'draw.yml', '-f', `wish=${is.wish}`, '-f', `checked=${is.checked}`, '-f', `commit=${sha}`), id = url.split('/').at(-1); if (!/^\d+$/.test(id)) throw new Error('gh does not say which run it is');
-  console.log(`GitHub draws it, from ${sha.slice(0, 8)} on main (what is not pushed is not in it): ${url}`); await rest(15);
-  let job; do { await rest(45); [job] = JSON.parse(await asks('api', `${RUNS}/${id}/jobs`)).jobs; } while (job?.status !== 'completed');
-  const said = (await asks('api', '--allow-escape-sequences', `repos/{owner}/{repo}/actions/jobs/${job.id}/logs`)).split('\n').map((l) => l.replace(/^\S+Z /, '')).filter((l) => /^ *\d+\.\d |^##\[error\](?!Process)/.test(l)); if (job.conclusion !== 'success') throw new Error(`GitHub did not manage it (${job.conclusion}): ${said.slice(-3).join(' | ') || 'it did not come to the pictures'}`);
+  const { sha } = await known(commit); if (!sha) throw new Error(`GitHub does not know the commit ${commit}: is it pushed?`);
+  const is = sealed(wish), url = await asks(['workflow', 'run', 'draw.yml', '-f', `wish=${is.wish}`, '-f', `checked=${is.checked}`, '-f', `commit=${sha}`], { tries: 1 }), id = url.split('/').at(-1); if (!/^\d+$/.test(id)) throw new Error('gh does not say which run it is');
+  console.log(`GitHub draws it, from ${sha.slice(0, 8)} on main (what is not pushed is not in it): ${url}`); await rest(60);
+  await ended(id, { every: 30 }); const { job, lines } = await told(id); if (!job) throw new Error('It has no job.');
+  const said = lines.filter((l) => /^ *\d+\.\d |^##\[error\](?!Process)/.test(l)); if (job.conclusion !== 'success') throw new Error(`GitHub did not manage it (${job.conclusion}): ${said.slice(-3).join(' | ') || 'it did not come to the pictures'}`);
   const box = mkdtempSync(join(tmpdir(), 'nine-dragon-drawn-')); try {
-    await asks('run', 'download', id, '-n', 'pictures', '-D', box);
+    await asks(['run', 'download', id, '-n', 'pictures', '-D', box]);
     for (const [i, file] of files.entries()) { mkdirSync(dirname(file), { recursive: true }); const from = join(box, `${i + 1}.png`); if (/\.png$/.test(file)) copyFileSync(from, file); else await run('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '88', from, '--out', file]); }
   } finally { rmSync(box, { recursive: true, force: true }); }
   return [...said, ...files];
@@ -59,7 +57,7 @@ if (import.meta.main && process.argv[2] === '--takes') {
   const words = process.argv.slice(2), commit = words.find((w) => w.startsWith('commit='))?.slice(7), walk = words.find((w) => w.startsWith('walk='))?.slice(5); let is, wish;
   try { wish = wishOf(words.filter((w) => !/^(commit|walk)=/.test(w))); is = thereOf(wish, addressOf(wish.page), port, true); if (is.no) throw new Error(is.no); if (walk !== undefined) { if (!WALK.test(walk) || !existsSync(join(import.meta.dirname, 'walks', `${walk}.mjs`))) throw new Error(`there is no walk ${walk}`); is.wish.walk = walk; } } catch (e) { console.error(e.message); process.exit(2); }
   for (let said = false; ; said = true) {
-    if (await roomThere().catch(() => false)) try { console.log((await drawsThere(is, commit)).join('\n')); noteThere(wish, 'asked', true); break; } catch (e) { /* (somebody else was quicker by a second) */ if (!/No room for this one/.test(e.message)) { noteThere(wish, 'asked', false, e.message); console.error(e.message); process.exit(1); } }
-    if (!said) console.log('GitHub is full with ours: this one waits for its turn.'); await rest(30 + 30 * Math.random());
+    let shut = ''; if (await roomThere().catch((e) => { if (e instanceof Shut) shut = e.message; return false; })) try { console.log((await drawsThere(is, commit)).join('\n')); noteThere(wish, 'asked', true); break; } catch (e) { /* (somebody else was quicker by a second) */ if (!/No room for this one/.test(e.message)) { noteThere(wish, 'asked', false, e.message); console.error(e.message); process.exit(1); } }
+    if (!said) console.log(shut || 'GitHub is full with ours: this one waits for its turn.'); await rest(30 + 30 * Math.random());
   }
 }
