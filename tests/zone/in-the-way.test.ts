@@ -52,7 +52,7 @@ const takes = (b: Body, { at, half = HALF }: Way): number => { let most = 0; for
 } return most; };
 const meets = (ways: readonly Way[]): string[] => bodies.flatMap((b) => { const hit = ways.map((w) => ({ w, m: takes(b, w) })).filter(({ m }) => m > .02).sort((a, c) => c.m - a.m); return hit.length ? [`${b.what} at ${[b.x, b.y - b.hy, b.z].map((v) => v.toFixed(1)).join(', ')} takes ${hit[0]!.m.toFixed(2)} m of ${hit[0]!.w.of}${hit.length > 1 ? ` and ${hit.length - 1} more` : ''}`] : []; });
 
-/** Known, and waiting for a walk of mission 3, which plays there: Red Door's post goes to [2, 1.7]. This list only gets shorter */ const KNOWN = ['the travel post red-door/stop'];
+/** Known, and waiting for its mend, by its name's beginning. This list only gets shorter */ const KNOWN: readonly string[] = [];
 it('nothing that only the page puts down stands in the way of a mission', async () => {
   const walks = import.meta.glob<unknown>('../../tools/walks/{the-burying,goodnight,the-gate,the-count,nobody-believes-a-screen,left-arm,supper,the-cut,quiet,the-last-day,both-hands,nine-oclock,one-more-cut,six-hundred-and-eleven,the-rent}.mjs'); for (const get of Object.values(walks)) await get();
   const { BEGINS } = (await import('../../tools/zone/mission-kit.mjs' as string)) as Kit, ways = [...own, ...Object.entries(BEGINS).flatMap(([id, all]) => chain(id, Object.values(all).flatMap(([, , at]) => (at ? [{ x: at[0], y: at[1], z: at[2] }] : []))))], bad = meets(ways);
