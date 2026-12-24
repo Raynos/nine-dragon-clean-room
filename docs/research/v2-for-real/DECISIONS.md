@@ -476,3 +476,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The words before the game on a phone:** "Still rough on a phone. It plays best on a computer.", with a button
   that goes on at once, since mission 1 was played through by finger on an upright screen. They go only when a
   real phone has held 30 pictures a second. That can't be measured on the build machines.
+- **The free yard under Red Door is the theatre's painters' yard** (decided for the owner by their stand-in): what
+  the theatre has played comes down there and is painted over. A stage with a painted sea, a painted palace over
+  the way in, a paper moon as its lamp. Nobody fights there, and no new story words.
