@@ -41,3 +41,11 @@ it('takes them out of the stored site too, as many as there are', async () => {
   const many = Object.fromEntries(Array.from({ length: 3200 }, (_, i) => [`part-${String(i).padStart(8, '0')}.js`, `${i}`])), last = build('last', many); live = ''; await keepOld(last, home, { now: 0 });
   const next = build('next', { 'part-NNNNNNNN.js': 'new' }); expect(await keepOld(next, last, { now: H })).toMatchObject({ kept: 3200, lost: 0, hours: 1 }); expect(readFileSync(join(next, 'next/assets/part-00003199.js'), 'utf8')).toBe('3199');
 });
+
+it('keeps the city of the build before, both files of it, and none of the films', async () => {
+  const films = (out: string, names: string[]): string => { mkdirSync(join(out, 'next/films'), { recursive: true }); for (const f of names) writeFileSync(join(out, 'next/films', f), f); return out; }, was = ['878defec-a805d49a.city.gz', '878defec-a805d49a.city.v1.gz'], is = '878defec-b805d49a.city.v1.gz';
+  const old = films(build('city-old', { 'one-AAAAAAAA.js': '1' }), [...was, 'walk-AAAAAAAA.mp4']); live = ''; await keepOld(old, home, { now: 0 }); live = old;
+  const online = films(build('city-online', { 'one-BBBBBBBB.js': '2' }), [is]); expect(await keepOld(online, home, { now: H })).toMatchObject({ kept: 3, lost: 0 });
+  const stored = build('city-stored', { 'one-BBBBBBBB.js': '2' }); expect(await keepOld(stored, old, { now: H })).toMatchObject({ kept: 3, lost: 0 });
+  for (const [out, there] of [[online, [...was, is]], [stored, was]] as const) expect([...was, is, 'walk-AAAAAAAA.mp4'].filter((f) => existsSync(join(out, 'next/films', f)))).toEqual(there);
+});
