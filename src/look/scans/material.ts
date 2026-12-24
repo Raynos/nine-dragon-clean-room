@@ -93,14 +93,15 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const free: N = own4.y;
   const grey = (c: N): N => dot(c, vec3(.2126, .7152, .0722));
 
+  const seen = { colour: scans.nodes?.colour ?? scans.colour, relief: scans.nodes?.relief ?? scans.relief };
   // patches of a shifted copy, torn along the scan's own height so that no seam shows
   const spread: N = texture(dirt.noise, st.mul(.137).add(.31)), other: N = st.add(vec2(.47, .39));
   // (joints and ribs are thin: read a step sharper, or they are gone at 20 m. The steady edges calm what then flickers)
   const near: N = smoothstep(3, 14, P.distance(cameraPosition)).oneMinus(), ribbed: N = afar4.x.mul(near.oneMinus());
   const sharp: N = free.sub(1).mul(1.1).add(ribbed.mul(1.5)), lift: N = own4.z;
-  const first: N = (texture(scans.colour, st) as N).depth(at).bias(sharp), second: N = (texture(scans.colour, other) as N).depth(at);
+  const first: N = (texture(seen.colour, st) as N).depth(at).bias(sharp), second: N = (texture(seen.colour, other) as N).depth(at);
   const torn: N = smoothstep(-.07, .07, spread.r.sub(.5).add(second.a.sub(first.a).mul(.22))).mul(free);
-  const colour: N = mix(first, second, torn), relief: N = mix((texture(scans.relief, st) as N).depth(at).bias(sharp), (texture(scans.relief, other) as N).depth(at), torn);
+  const colour: N = mix(first, second, torn), relief: N = mix((texture(seen.relief, st) as N).depth(at).bias(sharp), (texture(seen.relief, other) as N).depth(at), torn);
   // from across the street a scan's own blotches are what gives its repeats away: they fade, and the dirt takes over
   const far: N = smoothstep(7, 26, P.distance(cameraPosition)).mul(own4.w), usual: N = mean4.xyz;
   const away: N = near.oneMinus(), clearer: N = afar4.y.mul(away);
