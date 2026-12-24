@@ -4,7 +4,9 @@ const heals = (w) => w.p.evaluate(() => { const f = window.one.game.fight.fighte
 export const to = async (w, what, [x, y, z]) => {
   const way = await w.p.evaluate(([bx, by, bz]) => (window.one.game.fight.nav.far ?? window.one.game.fight.nav).path(window.one.game.hero.pos, { x: bx, y: by, z: bz }, 3_000_000)?.map((q) => [q.x, q.y, q.z]) ?? null, [x, y, z]); if (!way?.length) return w.check(`there is a way ${what}`, false, w.text(await w.is()));
   for (const [i, [cx, cy, cz]] of [...way, [x, y, z]].entries()) {
-    await heals(w); await w.e.walk(cx, cz, .8, 14, { flat: true }); const v = await w.is();
+    await heals(w); await w.e.walk(cx, cz, .8, 14, { flat: true }); let v = await w.is();
+    // (the way may step down over an open edge: then he is above that corner, just before the edge. On over it, and once he stands, to the corner)
+    if (v.y - cy > 1.6 && v.y - cy < 5 && Math.hypot(v.x - cx, v.z - cz) < 1.6) { await w.e.walk(cx, cz, .2, 4, { flat: true }); await w.wait(900); await w.e.walk(cx, cz, .8, 6, { flat: true }); v = await w.is(); }
     if (Math.hypot(v.x - cx, v.z - cz) > 1.6 || Math.abs(v.y - cy) > 1.6 || v.hp <= 0) return w.check(`${what}: corner ${i + 1} of ${way.length + 1}`, false, `meant ${cx.toFixed(1)}, ${cy.toFixed(1)}, ${cz.toFixed(1)}; is ${w.text(v)}`);
   } return w.check(what, true, w.text(await w.is()));
 };
