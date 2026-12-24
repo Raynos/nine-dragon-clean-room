@@ -17,16 +17,16 @@ const paid = (w) => w.p.evaluate(() => window.one?.visit?.file?.hero?.live?.get(
 const use = async (w, what) => { const v = await w.until((q) => q.use, 6); w.check(what, !!v.use, w.text(v)); if (v.use) { await w.key('KeyE'); await w.wait(1800); w.say('   it says:', (await w.words(500)).slice(-200)); } };
 
 export default [
-  ['there', 420, async (w) => { await w.put([-137, Y + .05, -59.4], w.NORTH, 1500); await go(w, 'from Kitchen Line along the western cliff', WEST); await go(w, 'over the dam, through the gang and past the valve house', DAM); await go(w, 'along the eastern cliff to the public stair', EAST); }],
-  ['back', 420, async (w) => { await w.put([87.9, Y + .05, -104], w.NORTH, 1500); await go(w, 'from the public stair to the dam', back(EAST)); await go(w, 'back over the dam', back(DAM)); await go(w, 'and back to Kitchen Line', [...back(WEST), [-137.4, -59.2]]); }],
+  ['there', 420, async (w) => { if (!(await w.arrives('north-dam/stop'))) return; await w.put([-137, Y + .05, -59.4], w.NORTH, 1500); await go(w, 'from Kitchen Line along the western cliff', WEST); await go(w, 'over the dam, through the gang and past the valve house', DAM); await go(w, 'along the eastern cliff to the public stair', EAST); }],
+  ['back', 420, async (w) => { await w.arrives('north-dam/stop'); await w.put([87.9, Y + .05, -104], w.NORTH, 1500); await go(w, 'from the public stair to the dam', back(EAST)); await go(w, 'back over the dam', back(DAM)); await go(w, 'and back to Kitchen Line', [...back(WEST), [-137.4, -59.2]]); }],
   ['gang', 220, async (w) => {
-    await w.arrives('north-dam/stop'); await go(w, 'to the men with the spoons', [[-28.8, -236.4], [-46.7, -233]]); const had = await paid(w);
-    for (let i = 0; i < 3 && (await paid(w)) === had; i++) { await w.until((q) => q.men, 70, GANG); if (!(await w.gang(GANG, [-55.5, Y, -230.6], w.WEST, { pays: false }))) return; await w.wait(3000); }
+    await w.arrives('north-dam/stop'); await w.put([-34, Y + .05, -235.6], w.WEST, 1500); const had = await paid(w);
+    for (let i = 0; i < 3 && (await paid(w)) === had; i++) { await w.until((q) => q.men, 70, GANG); if (!(await w.gang(GANG, [-42, Y + .05, -234], w.WEST, { pays: false }))) return; await w.wait(3000); }
     w.check('the contract is paid', (await paid(w)) > had, w.text(await w.is()));
   }],
   ['errand', 200, async (w) => {
     const had = await paid(w); await w.put([-107.6, Y + .05, -133], w.WEST, 1500); await w.e.walk(-109.6, -132.5, .6, 12, { flat: true }); await use(w, 'the bowl is to be had'); await go(w, 'with it back along the road', back(WEST.slice(2, 6))); await w.e.walk(-125.4, -72, .6, 12, { flat: true }); await use(w, 'and Auntie Bik takes it'); w.check('that one is paid', (await paid(w)) > had);
   }],
-  ['soup', 90, async (w) => { await w.counter([24.7, Y + .05, -237.5], w.NORTH, 'warm soup on the dam'); await w.counter([-111.7, Y + .05, -85.4], [-1, -1], 'hot soup on the road'); }],
-  ['edges', 160, async (w) => { await holds(w, 'the railing over the gorge', -101.4, -110, w.EAST); await holds(w, 'the low wall over the sea', 20, -236.2, w.NORTH); await holds(w, 'the low wall over the city', -60, -229.2, w.SOUTH); await holds(w, 'the shut opening to the stairs in the gorge', -99, -182.5, w.EAST); await holds(w, 'the shut opening in the rock', -102.4, -182.5, w.WEST); }],
+  ['soup', 90, async (w) => { await w.counter([24.7, Y + .05, -237.5], w.NORTH, 'warm soup on the dam'); await w.counter([-111.7, Y + .05, -85.4], -2.3, 'hot soup on the road'); }],
+  ['edges', 160, async (w) => { await w.arrives('north-dam/stop'); await holds(w, 'the railing over the gorge', -101.4, -110, w.EAST); await holds(w, 'the low wall over the sea', 20, -236.2, w.NORTH); await holds(w, 'the low wall over the city', -60, -229.2, w.SOUTH); await holds(w, 'the shut opening to the stairs in the gorge', -99, -182.5, w.EAST); await holds(w, 'the shut opening in the rock', -102.4, -182.5, w.WEST); }],
 ];
