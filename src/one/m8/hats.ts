@@ -80,7 +80,7 @@ export class Lofty implements Nav {
 
 /** The fight as a beat. The officer shouts, the noodle man answers him, and when the last guard has gone the place shows the helmet: show('hats helmet', 'lies') */
 export const hats: Beat = ({ game }) => {
-  const ground = groundOf(game.marks) ?? plain(game.marks.hats?.at.y ?? 0), party = new Party(game); let t = 0, hush: (() => void) | null = null, said = 0; game.put(ground.start);
+  const ground = groundOf(game.marks) ?? plain(game.marks.hats?.at.y ?? 0), party = new Party(game); let t = 0, /** s since the last of them has had enough: one sees him with his hands up before it goes on */ after = 0, hush: (() => void) | null = null, said = 0; game.put(ground.start);
   const street = new Street({ fight: game.fight, sends: (kind, m) => party.comes(kind, m.at, m.facing, undefined, kind === 'marksman' && !game.fight.nav.nearest(m.at, 1) ? new Lofty(game.fight, game.fight.nav, m.at) : undefined), puts: (m) => { game.put(m); }, through: () => { game.sound('door'); } }, ground);
   /* (up to the marksman leads the stair behind the second door, and no other way) */ const next = nearestOf(() => party.up, () => game.hero.pos), high = (): boolean => street.left === 1 && party.up.some((f) => f.pos.y > game.hero.pos.y + 3);
   return {
@@ -88,7 +88,7 @@ export const hats: Beat = ({ game }) => {
     use: () => { const d = street.door(); return d && { at: d.back ? d.door.out.at : d.door.at, word: d.back ? 'Go down again' : d.door.word, press: () => { street.goes(d); } }; },
     tick(dt) {
       t += dt; if (said === 0 && t > 0.6) { said = 1; hush = game.says('m8/hats.offence'); } if (said === 1 && t > 4.2) { said = 2; hush?.(); hush = game.says('m8/hats.funeral'); }
-      street.tick(dt); party.tick(dt); if (game.fight.fighter.down) return 'lost'; if (!street.over) return 'on'; game.show('hats helmet', 'lies'); return 'done';
+      street.tick(dt); party.tick(dt); if (game.fight.fighter.down) return 'lost'; if (!street.over || (after += dt) < 1.5) return 'on'; game.show('hats helmet', 'lies'); return 'done';
     },
     stop() { hush?.(); street.end(); party.clear(); },
   } as Waits;

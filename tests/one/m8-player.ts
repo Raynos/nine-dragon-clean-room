@@ -21,7 +21,7 @@ export function player(b: Plays, o: Who): () => void {
     if (o.only) { to(b, f.x, f.z, 1.3); if (b.t > next) { hand.tap('attack'); next = b.t + 0.22; } return; }
     if (w.wound) {
       if (bound < 0) { bound = b.t; times++; does = w.wound.met && (times > o.knows || rng.next() < (w.wraps_ ? (o.keeps ?? 0.75) : w.offer ? (o.shown ?? 0.8) : 0)); }
-      if (b.t - bound > o.late + 0.15) { if (does) hand.tap('heavy'); else if (w.stage === 1 || !w.wound.met) to(b, f.x, f.z, 0.3); else to(b, 2 * p.x - f.x, 2 * p.z - f.z, 0); } return;
+      if (b.t - bound > o.late + 0.15) { if (does) hand.tap('heavy'); else if (w.stage === 1 || w.learns || !w.wound.met) to(b, f.x, f.z, 0.3); else to(b, 2 * p.x - f.x, 2 * p.z - f.z, 0); } return;
     }
     bound = -1;
     if (act && !act.tell.struck) {

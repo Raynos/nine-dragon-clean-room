@@ -39,6 +39,8 @@ export const SHEK = {
   /** Once the pipe is cut, after so many throws for the blade he sweeps for the ankles and comes along behind the strap (m/s, for so long at most): jump, then dodge. Whoever is not there any more
    *  when his shoulder comes has him open for so long (s) */ comes: { after: 2, pace: 6.5, secs: 1.1, near: 1.7, past: 1.5 },
   /** the first Wrap: the game goes at this pace for so long (s) */ lesson: { k: 0.33, secs: 0.34 },
+  /** Nobody has shown him the Wrap before this yard, so the fight does. Until he has done it once a throw for the blade comes so much slower, winds round the sword whether it was up in time or not, holds it for so long (s)
+   *  and then lets go by itself; and he has to pull at it, or go with it, for so long before that counts (s) */ first: { wind: 1.7, holds: 4, moves: 1 },
   /** lost to him never, once, twice: so much of his blows is left, and so much longer is everything he has to read */ eases: [1, 0.72, 0.5], waits: [1, 1.12, 1.25],
 } as const;
 const THIRD = 1 / 3;
@@ -122,7 +124,7 @@ export class ShekMind implements Mind {
       b.step((h.x - f.pos.x) / d, (h.z - f.pos.z) / d, SHEK.comes.pace); if (this.runs <= 0) this.wait = 0.4; return true;
     }
     if (this.crowd > SHEK.crowd.secs && b.ask('shoulder')) { this.crowd = 0; return true; }
-    if (d > SHEK.strap - 0.5) { b.go(h, SHEK.pace); return true; }
+    if (d > SHEK.strap - 0.5) { /* (there are corners no way of the yard leads into: then straight at him, or whoever stands there is left alone for good) */ if (!b.go(h, SHEK.pace)) b.step((h.x - f.pos.x) / d, (h.z - f.pos.z) / d, SHEK.pace); return true; }
     if ((this.wait -= DT) > 0) return true;
     // (for the blade only while there is one; after two of a kind the other one comes)
     let high = w.stage > 1 ? w.less.armed || this.n++ % 2 === 0 : w.less.armed && this.next();
@@ -168,7 +170,7 @@ class Strap implements MoveLayer {
     // (a stick that was held back already when it came is no pull: he has to let go of it once, or go on for longer)
     if (to < -0.4) u.back += DT * (u.was ? 0.45 : 1); else { u.was = false; if (to > 0.4) u.with += DT; }
     const { thumb } = w.fight, heavy = thumb ? c.isHeld('attack') && c.heldFor('attack') >= THUMB && c.heldFor('attack') < u.t + THUMB : c.consume('heavy', 0.3);
-    if (heavy && u.met) w.wraps(this.own); else if (u.back > SHEK.pulls) w.tears(); else if (u.with > SHEK.goes) w.loosens();
+    if (heavy && u.met) w.wraps(this.own); else if (u.back > (w.learns ? SHEK.first.moves : SHEK.pulls)) w.tears(); else if (u.with > (w.learns ? SHEK.first.moves : SHEK.goes)) w.loosens();
     return { move: { x: c.move.x * 0.25, y: c.move.y * 0.25 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
   }
   after(look: Look): void { this.inner?.after(look); this.own.after(); }
@@ -196,11 +198,13 @@ export class ShekFight {
     this.foe.wake(); this.pipe.wake(); this.floor();
   }
   tell(e: ShekEvent): void { this.o.on?.(e); }
-  private blows(): Attack[] { const wind = pick(SHEK.wind, this.stage - 1); return [BLOWS.low, BLOWS.high, BLOWS.shoulder].map((a) => ({ ...a, mul: a.mul * this.ease, wind: (a.id === 'shoulder' ? a.wind : wind) * this.waits })); }
+  private blows(): Attack[] { const wind = pick(SHEK.wind, this.stage - 1); return [BLOWS.low, BLOWS.high, BLOWS.shoulder].map((a) => ({ ...a, mul: a.mul * this.ease, wind: (a.id === 'shoulder' ? a.wind : wind) * this.waits * (a.id === 'high' && this.learns ? SHEK.first.wind : 1) })); }
   /** what he keeps of his health in this part, whatever is done to him */
   private floor(): void { this.foe.change(this.blows(), SHEK.pace, Math.ceil(this.foe.maxHp * (1 - this.stage * THIRD)) || 1); }
   /** what to press, while it would do something and he has not learned it yet, or has forgotten it */
-  get offer(): { text: string; press: 'heavy' } | null { return this.wound?.met && this.stage > 1 && (this.wraps_ === 0 || this.missed >= 1) ? { text: 'Wrap', press: 'heavy' } : null; }
+  get offer(): { text: string; press: 'heavy' } | null { return this.wound?.met && (this.learns || (this.stage > 1 && this.missed >= 1)) ? { text: this.learns ? 'Wrap: turn with the strap' : 'Wrap', press: 'heavy' } : null; }
+  /** he has never done it in this fight: he is being taught (`SHEK.first`) */
+  get learns(): boolean { return this.wraps_ === 0; }
   /** cuts are over for this part: something else has to be done */
   get spent(): boolean { return this.dries || (this.stage === 3 && this.foe.hp <= 1); }
   /** the first part is over for him, and only the water still helps Shek */
@@ -209,15 +213,15 @@ export class ShekFight {
   // ---------------------------------------------------------------- the strap
   winds(met: boolean): void {
     const { fighter, hero } = this.fight; fighter.act = null; fighter.parrying = 0; fighter.counter = 0; hero.facing = Math.atan2(this.foe.pos.x - hero.pos.x, this.foe.pos.z - hero.pos.z);
-    this.wound = { met: met || (this.o.tries ?? 0) >= 2, t: (met ? SHEK.winds.met : SHEK.winds.taken) * this.waits, back: 0, with: 0, was: true }; this.fight.freeze(5, this.foe); this.tell({ type: 'wound' });
+    this.wound = { met: met || this.learns || (this.o.tries ?? 0) >= 2, t: this.learns ? SHEK.first.holds : (met ? SHEK.winds.met : SHEK.winds.taken) * this.waits, back: 0, with: 0, was: true }; this.fight.freeze(5, this.foe); this.tell({ type: 'wound' });
     if (this.offer) this.fight.slow(SHEK.lesson.k, SHEK.lesson.secs);
   }
   /** round once with it, and it is Shek who can't let go */
   wraps(own: Moves): void {
     const { fight, foe, mind } = this, h = fight.hero.pos;
-    this.wound = null; this.wraps_++; this.missed = 0; own.swing(WRAP, Math.atan2(foe.pos.x - h.x, foe.pos.z - h.z), 0); own.did('wrap', foe); fight.freeze(8, foe);
+    const first = this.learns; this.wound = null; this.wraps_++; this.missed = 0; own.swing(WRAP, Math.atan2(foe.pos.x - h.x, foe.pos.z - h.z), 0); own.did('wrap', foe); fight.freeze(8, foe);
     this.wrapped = SHEK.open; mind.frees(); mind.open = SHEK.open; foe.hp = Math.max(foe.hp - foe.maxHp * SHEK.wrench, Math.ceil(foe.maxHp * (1 - this.stage * THIRD)) || 1); this.tell({ type: 'wrapped' });
-    if (this.stage === 3) this.ends();
+    if (this.stage === 3) this.ends(); else if (first) this.floor(); /* (from now on they come as fast as he throws) */
   }
   /** out of his hand, to the place in the yard that is furthest from Shek and not at his own feet */
   tears(): void {
@@ -237,8 +241,8 @@ export class ShekFight {
     if (this.stage > 1 && !this.pipe.gone) fight.remove(this.pipe);
     // (the blow is over once it holds the sword: no sign asks for a parry any more, only for what comes next)
     if (this.wound && foe.act?.tell.struck) foe.act.tell.done = true;
-    // (in the first part nothing says yet what to do with a strap round the sword. Whoever turned it aside in time, as the sign asked, does not lose it for standing still)
-    if (this.wound && (this.wound.t -= DT) <= 0) { if (this.wound.met && this.stage === 1) this.loosens(); else this.tears(); }
+    // (whoever is being taught, or has turned it aside in the first part as the sign asked, does not lose it for standing still)
+    if (this.wound && (this.wound.t -= DT) <= 0) { if (this.learns || (this.wound.met && this.stage === 1)) this.loosens(); else this.tears(); }
     this.wrapped = Math.max(0, this.wrapped - DT);
     if (this.stage === 2 && this.wrapped <= 0 && foe.hp <= Math.ceil(foe.maxHp * THIRD)) { this.stage = 3; this.ash = true; this.floor(); mind.left = SHEK.soaks[2]; mind.dips = 0; this.tell({ type: 'cord' }); }
     if (fight.fighter.down || !fight.fighter.alive) this.state = 'lost';

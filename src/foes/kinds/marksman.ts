@@ -6,6 +6,7 @@ import { fieldOf, flat, way } from '../field';
 import { ledge, Ropes } from '../ropes';
 import type { Foe } from '../foe';
 import type { Vec } from '../../core/hook';
+import { M } from '../../metrics';
 import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from '../mind';
 
 /** how fast the line follows (rad/s), and up and down */
@@ -17,6 +18,7 @@ class Marksman implements Mind {
   private yaw: number | null = null;
   private pitch = 0;
   private found = false;
+  /** s that somebody has stood beside him: he needs a moment to believe it, and one sees him give up */ private near = 0;
   private readonly ropes: Ropes;
   get stays(): boolean { return this.ropes.busy || !!fieldOf(this.f.fight).perchOf(this.f); }
   constructor(private f: Foe, private b: Grip) { this.ropes = new Ropes(f, b); }
@@ -31,10 +33,11 @@ class Marksman implements Mind {
     b.face(h, 1.6);
     this.look.stance = 'prone';
     if (this.beside) {
-      if (f.stT < 0.5 || this.flees()) return true;
-      if (f.hp < f.maxHp * 0.7 || f.stT > 2.5) quits(f);
+      this.near += M.tick; if (f.stT < 0.5 || this.flees()) return true;
+      if (f.hp < f.maxHp * 0.7 || this.near > 1.3) quits(f);
       return true;
     }
+    this.near = 0;
     if (b.ask('shot')) return true;
     // cannot see him from here for long: elsewhere
     if (f.stT > 5 && !f.fight.clear(f.chest, { x: h.x, y: h.y + 1.2, z: h.z })) this.flees();
