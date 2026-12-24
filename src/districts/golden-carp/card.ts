@@ -7,7 +7,7 @@ import { BACK, city, DOWN, EAST, FRONT, KITCHEN, NET, NORTH, ROOF, TERRACE, UP, 
 const spot = (x: number, y: number, z: number, turn: number): Mark => ({ at: city(x, y + .05, z), facing: turn * Math.PI / 180 }), N = 180, S = 0, E = 90, W = -90;
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: city(x0, y0, z0), max: city(x1, y1, z1) }), { gap } = WALK;
 export const card: Card = {
-  id: 'golden-carp', partOf: 'hanging-village', number: 16, name: 'Hanging Village', stops: { stop: 'Golden Carp' },
+  id: 'golden-carp', partOf: 'hanging-village', number: 16, name: 'Hanging Village', open: true, stops: { stop: 'Golden Carp' },
   box: box(gap.x, NET.x1 + .4, -9.9, 20, gap.z0 - .1, TERRACE.z1 + .4),
   // (only the house, the terrace and the gangway: the village's gallery beside it is the village's)
   floor: ([[gap.x, gap.z0], [WALK.x1, gap.z0], [WALK.x1, NORTH], [EAST, NORTH], [EAST, TERRACE.z1], [WALK.x0, TERRACE.z1], [WALK.x0, gap.z1], [gap.x, gap.z1]] as const).map(([x, z]) => { const p = city(x, 0, z); return [p.x, p.z] as const; }),
