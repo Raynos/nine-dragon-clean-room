@@ -138,7 +138,7 @@ export class Dress {
   }
   private zone: string | null = null; private readonly near = new Beside();
   /** the grounds of all that have something near him, whichever he is in */
-  besides(p: Vec): Ground[] { return this.near.at(p, [...this.all.values()].flatMap((q) => (typeof q !== 'string' && q.looks.zone ? [{ card: q.card, zone: q.looks.zone }] : [])), FENCE ? undefined : () => false); }
+  besides(p: Vec): Ground[] { return this.near.at(p, [...this.all.values()].flatMap((q) => (typeof q !== 'string' && q.looks.zone ? [{ card: q.card, zone: q.looks.zone }] : [])), FENCE ? undefined : () => false, this.seconds); }
   /** One thing with a new material in each picture, and of the others as many as fit */
   private enters(q: In, e: Entering, all = false): void {
     if (all) e.all(); else if (!e.next(this.met)) return;

@@ -70,6 +70,12 @@ test('a neighbour counts from 12 m on and until 16 m, and never while it is shut
   const b = new Beside(), is = (x: number, c = card): number => b.at(at(x), [{ card: c, zone }]).length; expect([13, 11, 15, 17, 15].map((x) => is(x))).toEqual([0, 1, 1, 0, 0]); expect(is(1, { ...card, open: undefined })).toBe(0);
 });
 
+test('whoever walks to and fro over that line keeps the neighbour, and it goes 20 s after he has left it, or at once when he is far away', async () => {
+  const { Beside, BESIDE } = await import('../../src/zone/city/beside'), at = (x: number): Vec => ({ x, y: 0, z: 0 }), card = { id: 'a', number: 1, name: 'A', box: { min: at(0), max: at(1) }, spots: { door: { at: at(0), facing: 0 } }, open: true } as unknown as Card, zone = { id: 'a', name: 'A', levels: [1, 1], camps: [], jobs: [], rares: [] } as Ground;
+  const b = new Beside(), is = (x: number, t: number): number => b.at(at(x), [{ card, zone }], undefined, t).length; for (let t = 0; t < 120; t += 2) expect(is(t % 8 < 4 ? 10 : 24, t)).toBe(1);
+  expect(is(10, 120)).toBe(1); expect(is(24, 120 + BESIDE.stays)).toBe(1); expect(is(24, 121 + BESIDE.stays)).toBe(0); expect(is(14, 142)).toBe(0); expect(is(10, 143)).toBe(1); expect(is(BESIDE.gone + 1, 144)).toBe(0);
+});
+
 test('a part that may runs for the neighbour too, keeps running over the border, and the others wait for their own', async () => {
   const log: string[] = [], part = (id: string, beside?: true): Part => ({ id, ...(beside && { beside }), begin(o) { if (!o.inside) return; log.push(`+${id} ${o.place}`); o.marks([{ id: 'cook', kind: 'food', at: { x: 0, y: 0, z: 0 }, name: 'C' }]); return { tick() { if (id === 'finds') says.set(o.place, !!o.beside); }, end() { log.push(`-${id} ${o.place}`); } }; } }), says = new Map<string, boolean>();
   const { mmo, begin } = await world(), open = await begin({}, [part('finds', true), part('gangs')]), ground = (id: string): Ground => ({ id, name: id, levels: [1, 1], camps: [], jobs: [], rares: [] }), [a, b] = [ground('a'), ground('b')], goes = async (g: Ground | null, near: readonly Ground[]): Promise<void> => { log.length = 0; for (let i = 0; i < 5; i++) { open.enters(g, near); open.tick(1 / 60); await breath(); } };
