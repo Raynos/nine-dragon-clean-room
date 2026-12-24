@@ -106,7 +106,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (whole, and shut until the missions before it are in the city as well)
-  untried: true, quest: ID, giver: 'fong', roles: {}, before: act, places: { 'theatre-table': HOME.at, 'switch-gallery': STREET_DOOR, 'switch-gate': STREET_DOOR, 'red-door-steps': STEP, 'yun-parapet': PARAPET.to(-0.45, 0.05, -9) }, acts: { meter: act, gate: act, strip: act, tunnel: act, roof: act }, rests: ['red-door.patrol'],
+  quest: ID, giver: 'fong', roles: {}, before: act, places: { 'theatre-table': HOME.at, 'switch-gallery': STREET_DOOR, 'switch-gate': STREET_DOOR, 'red-door-steps': STEP, 'yun-parapet': PARAPET.to(-0.45, 0.05, -9) }, acts: { meter: act, gate: act, strip: act, tunnel: act, roof: act }, rests: ['red-door.patrol'],
   begin(t) {
     const { visit } = t.o, own = (scene: string): string => (scene.includes('/') ? scene : `${ID}/${scene}`), /* (its talks, its lines and what it keeps are this quest's, whatever mission the page itself was opened with) */ city = as(t.o.game, { talk: (id: string) => t.o.game.talk(own(id)), said: (scene: string, line?: string) => t.o.game.said(own(scene), line), chose: (name: string) => t.o.game.chose(own(name)), mark: (name: string, option: string) => visit.quests.mark(ID, name, option) });
     const home = new AtDoor(city, HOME, HOME_MARKS, { id: 'home' }), steps = new AtDoor(city, RED_DOOR, STEP_MARKS, { id: 'steps' }), roof = new AtDoor(city, PARAPET, ROOF_MARKS5, { id: 'roof' }), rooms = new Switch(t, city), things: Made = { table: [], hole: null, roof: [], lift: null }; rowsOf(rooms.at.game, city);
