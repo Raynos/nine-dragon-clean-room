@@ -49,7 +49,7 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
     shows(name, how) {
       if (name === 'other bank') { lights.answers(); return true; } if (name === 'his lamp') { where = how === 'down' || how === 'out' ? how : 'hand'; return true; } if (name === 'bay lamp') { lights.lanterns[BAY]!.much = how === 'dark' ? 0 : 1; return true; }
       const n = /^window (\d+|all)$/.exec(name)?.[1]; if (!n) return false;
-      for (let k = 1; k <= DOORS; k++) if (n === 'all' || Number(n) === k) lights.light(k, how !== 'dark', how === 'burning'); return true;
+      for (let k = 1; k <= DOORS; k++) if (n === 'all' || Number(n) === k) lights.light(k, how !== 'dark', how === 'burning', how === 'glimmers' ? 0.32 : 1); return true;
     },
     end() { lights.dispose(); },
   };

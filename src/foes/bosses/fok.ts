@@ -25,6 +25,7 @@ export const FOK = {
   /** s between two blows out of the dark, in each round; and so many of them before his lamp */
   rests: [1.5, 1.2, 2.3], blows: 2, windows: 5,
   eases: [0.82, 0.6, 0.38],
+  /** cuts in vain in the last round until he says why, and s until he says it again */ vain: 3, says: 15,
 } as const;
 /** by round: what brings him into a light */
 const DARK: readonly Weak[] = ['Put your lamp down and walk away from it: he comes to it.', 'Parry when the shutter squeaks: then he stands in his own light.', 'Light a window and walk away from it: he comes to it.'].map((line) => ({ word: 'Too dark', line: `In the dark your blade hardly finds him. ${line}` }));
@@ -37,7 +38,7 @@ export const FOK_BLOWS: Readonly<Record<'stave' | 'sweep' | 'glare', Attack>> = 
 /** a window that can be lit: where one stands to do it, and which it is */
 export interface Pane { id: string; at: Vec }
 export type FokEvent = /** the hero's lamp: he put it down, Fok turned it down, he took it up again */ { type: 'lamp'; how: 'down' | 'out' | 'up' } | /** he stands in the light of a lamp or a window, and leaves it */ { type: 'there' | 'gone' }
-  | { type: 'squeak' } | /** it is white; and it met nobody */ { type: 'blind' | 'missed' } | { type: 'tick'; at: Vec } | /** a window: lit by the hero, turned down by Fok, left burning */ { type: 'window'; id: string; how: 'lit' | 'out' | 'stays' } | { type: 'beaten' } | { type: 'round'; round: 2 | 3 };
+  | { type: 'squeak' } | /** it is white; and it met nobody */ { type: 'blind' | 'missed' } | { type: 'tick'; at: Vec } | /** a window: lit by the hero, turned down by Fok, left burning */ { type: 'window'; id: string; how: 'lit' | 'out' | 'stays' } | { type: 'beaten' } | { type: 'round'; round: 2 | 3 } | /** struck so often in the last round where nothing takes from him any more: not before a window burns */ { type: 'held' };
 export interface FokSetup { windows: readonly Pane[]; /** he looks away from him: the lens is turned */ turned?: () => boolean; /** the street is dry, and his boots don't splash: he need not go so far from the lamp */ dry?: boolean; tries?: number; on?: (e: FokEvent) => void }
 /** 'dark': out of the light. 'comes': on his way to a lamp. 'looks', 'bends': at it. 'glares': in his own light */
 export type FokState = 'dark' | 'comes' | 'looks' | 'bends' | 'glares';
@@ -47,7 +48,7 @@ export class Fok implements Mind {
   round: 1 | 2 | 3 = 1; state: FokState = 'dark'; /** the hero's lamp where he put it down; null: he carries it, or it is round three */ lamp: { at: Vec; burns: boolean } | null = null;
   /** the window that burns and that he has not seen to, and those that he left burning */ burning: Pane | null = null; readonly kept: Pane[] = [];
   /** s the hero sees nothing; s the tin still ticks */ blind = 0; hot = 0;
-  private t = 0; private wait = 1.4; private n = 0; private apart = 0; private side = 1; private turn = 3; private saw: Act | null = null; private heavy = false; private begun = false; private until = 0; private stuck = 0; private past: Vec | null = null;
+  private t = 0; private wait = 1.4; private n = 0; private apart = 0; private side = 1; private turn = 3; private saw: Act | null = null; private heavy = false; private begun = false; private until = 0; private stuck = 0; private past: Vec | null = null; private vain = 0; private mute = 0;
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: FokSetup) {}
   private get hero(): Vec { return this.f.fight.hero.pos; }
   private tell(e: FokEvent): void { this.o.on?.(e); }
@@ -61,11 +62,11 @@ export class Fok implements Mind {
   puts(): boolean { if (this.round > 2 || this.lamp || !this.f.alive || this.f.yielded) return false; this.lamp = { at: { ...this.f.fight.heroGround }, burns: true }; this.apart = 0; this.tell({ type: 'lamp', how: 'down' }); return true; }
   /** the panes he can light now: one at a time, and none that burns already */
   get panes(): readonly Pane[] { return this.round < 3 || this.burning || this.f.yielded ? [] : this.o.windows.filter((w) => !this.kept.includes(w)); }
-  lights(w: Pane): boolean { if (!this.panes.includes(w)) return false; this.burning = w; this.apart = 0; this.tell({ type: 'window', id: w.id, how: 'lit' }); return true; }
+  lights(w: Pane): boolean { if (!this.panes.includes(w)) return false; this.burning = w; this.apart = 0; this.vain = 0; this.tell({ type: 'window', id: w.id, how: 'lit' }); return true; }
 
   tick(): void {
     const { f, lamp } = this, { act } = f; if (!this.begun) { this.begun = true; this.begins(); }
-    this.t += DT; if (!act) this.wait = Math.max(0, this.wait - DT); this.blind = Math.max(0, this.blind - DT);
+    this.t += DT; if (!act) this.wait = Math.max(0, this.wait - DT); this.blind = Math.max(0, this.blind - DT); this.mute = Math.max(0, this.mute - DT);
     if (this.hot > 0) { const was = Math.ceil(this.hot / FOK.each); this.hot -= DT; if (Math.ceil(this.hot / FOK.each) < was) this.tell({ type: 'tick', at: { ...f.pos } }); }
     if (lamp && !lamp.burns && Math.hypot(this.hero.x - lamp.at.x, this.hero.z - lamp.at.z) < FOK.takes && !this.lit) { this.lamp = null; this.tell({ type: 'lamp', how: 'up' }); }
     const to = this.goal; if (to) { const d = Math.hypot(this.hero.x - to.x, this.hero.z - to.z); this.apart = d > FOK.alone * (this.o.dry ? FOK.dry : 1) ? this.apart + DT : 0; }
@@ -117,6 +118,7 @@ export class Fok implements Mind {
   }
   parried(): void { this.until = this.t + 1; if (this.f.st === 'stagger') this.b.enter('fight'); }
   blow(b: Blow) {
+    if (this.round === 3 && !this.burning && !this.f.yielded && this.f.hp <= this.floor + 1e-6 && ++this.vain >= FOK.vain && this.mute <= 0) { this.vain = 0; this.mute = FOK.says; this.tell({ type: 'held' }); }
     if (this.lit) { let more = 1; if (b.heavy && !this.heavy) { this.heavy = true; more = FOK.heavy; } return { amount: b.amount * FOK.tells * more, poise: 0, knock: 0 }; }
     const spent = this.state === 'dark' && this.t < this.until; return { amount: b.amount * (spent ? FOK.spent : FOK.dark), poise: 0, knock: 0, ...(spent ? {} : { blocked: true, weak: DARK[this.round - 1]! }) };
   }

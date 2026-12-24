@@ -68,6 +68,10 @@ describe('Fok', () => {
     one(WINDOWS[2]!, false); expect(says('window').map((e) => e.how)).toEqual(['lit', 'out']); expect(fok.kept.length).toBe(0);
     for (const [i, w] of WINDOWS.entries()) { expect(foe.yielded).toBe(false); one(w, true); expect(fok.kept.length).toBe(i + 1); } expect(foe.yielded).toBe(true); expect(says('beaten').length).toBe(1);
   });
+  it('says why, when he is struck in vain in the last round while every window is dark, and not again at once', async () => {
+    const { r, fok, whole, hit, says, to } = await street(); r.run(0.3, whole); to(3); hit(fok.f.maxHp * 9); const { hp } = fok.f; expect(says('held').length).toBe(0); hit(); hit(); hit(); expect(fok.f.hp).toBe(hp); expect(says('held').length).toBe(1);
+    for (let i = 0; i < 6; i++) hit(); expect(says('held').length).toBe(1); (/* (his clock stands still for a moment at each blow) */ r.run(FOK.says + 1, whole)); hit(); expect(says('held').length).toBe(2);
+  });
   it('is fought to the end by everybody, and no blow of his takes half of him', { timeout: 60_000 }, async () => {
     const out: Record<string, Awaited<ReturnType<typeof fights>>[]> = {};
     for (const [who, skill, tries, n, knows] of [['ordinary', ORDINARY, 0, 4, true], ['ordinary', ORDINARY, 2, 2, true], ['careless', CARELESS, 0, 1, false], ['careless', CARELESS, 2, 1, false]] as const) { const all: Awaited<ReturnType<typeof fights>>[] = out[`${who}, try ${tries + 1}`] = []; for (let s = 1; s <= n * Number(process.env.MANY ?? 1); s++) all.push(await fights(skill, s, tries, knows)); }

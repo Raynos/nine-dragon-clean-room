@@ -66,7 +66,7 @@ export class Lights {
     group.add(this.panes, this.over); for (const m of [this.glass, this.body, this.panes, this.over]) m.frustumCulled = false; group.name = 'lights of the black streets';
   }
   /** the door with that number, 1 to 40; `atOnce` without the flame catching, as when he comes back */
-  light(n: number, on = true, atOnce = false): void { const i = n - 1; if (!(i >= 0 && i < DOORS)) return; this.to[i] = on ? 1 : 0; if (atOnce) this.now[i] = this.to[i]!; this.fresh.add(i); }
+  light(n: number, on = true, atOnce = false, /** less: only a glimmer, that shows where */ much = 1): void { const i = n - 1; if (!(i >= 0 && i < DOORS)) return; this.to[i] = on ? much : 0; if (atOnce) this.now[i] = this.to[i]!; this.fresh.add(i); }
   /** the other bank answers: seven windows over there, one after the other */
   answers(): void { if (this.reply < 0) this.reply = 0; }
   private reply = -1; private readonly over: THREE.InstancedMesh; private readonly far: THREE.InstancedBufferAttribute;

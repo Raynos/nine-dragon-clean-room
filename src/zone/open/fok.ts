@@ -12,7 +12,7 @@ import { LampsHeld } from '../people';
 import { throwsUntil } from '../thrown';
 import { worldBoss } from '../world-boss';
 
-const ID = 'fok', LEVELS = [12, 14] as const, WORDS = { down: 'Put the lamp down', window: 'Light the lamp' } as const, /** s; m from one window of his to the next */ HOLD = 0.6, /** with a lamp standing filled in it */ FILLED = 0.15, /** s he bends already when his own lantern stands on the ground */ SETS = 0.3, APART = 1.8, /** and rather on the side he looks to: from there one comes */ AHEAD = 3;
+const ID = 'fok', LEVELS = [12, 14] as const, WORDS = { down: 'Put the lamp down', window: 'Light the lamp' } as const, /** s; m from one window of his to the next */ HOLD = 0.6, /** with a lamp standing filled in it */ FILLED = 0.15, /** s he bends already when his own lantern stands on the ground */ SETS = 0.3, /** s that a window glimmers, and s that it doesn't */ GLIMMER = 0.7, APART = 1.8, /** and rather on the side he looks to: from there one comes */ AHEAD = 3;
 const files = import.meta.glob<Windows>('../../districts/*/windows.ts', { import: 'windows' }) as Readonly<Record<string, (() => Promise<Windows>) | undefined>>;
 /** those of the street that are his, by the place: the nearest to there, not two beside each other */
 export function five(all: Windows['all'], at: { x: number; z: number }): Windows['all'] {
@@ -35,16 +35,22 @@ export default worldBoss({
   load: async (o) => { street = (await files[`../../districts/${o.place}/windows.ts`]?.())?.all ?? []; },
   stands({ o, mark, tries, level, parts, nav, beaten, presses }) {
     const has = (camp: string): boolean => o.visit.won.camps.includes(camp), hold = has(crews.fok.filled) ? FILLED : HOLD, { game, fight } = o, windows = five(street, { x: mark.at.x + Math.sin(mark.facing) * AHEAD, z: mark.at.z + Math.cos(mark.facing) * AHEAD }), show = new Map(windows.map((w) => [w.id, w.show])), panes = windows.map((w): Pane => ({ id: w.id, at: w.at })), lamp = new LampsHeld(game.scene), veil = new Veil(), look = new THREE.Vector3();
-    const lit = o.visit.file.mine.get(savePart).lit[o.place] ?? [], asSaved = (): void => { for (const w of windows) game.show(w.show, lit.includes(w.id) ? 'burning' : 'dark'); }; let fought = false;
+    const lit = o.visit.file.mine.get(savePart).lit[o.place] ?? [], asSaved = (): void => { for (const w of windows) game.show(w.show, lit.includes(w.id) ? 'burning' : 'dark'); }; let fought = false; /** the window that glimmers for him who strikes in vain */ let hush: (() => void) | null = null, calls: Pane | null = null, calling = false, t = 0;
+    const nearest = (): Pane | null => { const h = fight.hero.pos, d = (w: Pane): number => Math.hypot(w.at.x - h.x, w.at.z - h.z); return fok.panes.reduce<Pane | null>((a, b) => (a && d(a) <= d(b) ? a : b), null); };
+    const glimmers = (dt: number): void => {
+      const was = calls; t += dt; calls = calling ? nearest() : null; if (was && was !== calls && fok.burning !== was && !fok.kept.includes(was)) game.show(show.get(was.id)!, 'dark');
+      if (calls && (calls !== was || t > GLIMMER)) { t = 0; on = calls === was && !on; game.show(show.get(calls.id)!, on ? 'glimmers' : 'dark'); }
+    }; let on = false;
     const turned = (): boolean => { game.camera.getWorldDirection(look); return look.x * (foe.pos.x - fight.hero.pos.x) + look.z * (foe.pos.z - fight.hero.pos.z) < 0; };
     /** what he can do now, with the button that does it */
     const can = (): void => {
       if (fok.round < 3) { presses(fok.lamp ? [] : [{ id: 'lamp', at: fight.hero.pos, reach: 99, word: WORDS.down, press: () => { fok.puts(); } }]); return; }
-      presses(fok.panes.map((w) => ({ id: `fok-${w.id}`, at: w.at, reach: 1.5, hold, word: WORDS.window, press: () => { fok.lights(w); } })));
+      presses(fok.panes.map((w) => ({ id: `fok-${w.id}`, at: w.at, reach: 1.5, hold, word: WORDS.window, goal: 'Window', press: () => { fok.lights(w); } })));
     };
     const { foe, fok } = fokIn(fight, level, { ...mark.at }, mark.facing, { windows: panes, tries, turned, dry: has(crews.fok.dry), on: (e) => {
       if (e.type === 'lamp') { game.show('his lamp', e.how === 'up' ? 'hand' : e.how); game.sound(e.how === 'out' ? 'lantern_pop' : 'table_tap', fok.lamp?.at ?? fight.hero.pos); can(); }
-      else if (e.type === 'window') { game.show(show.get(e.id)!, e.how === 'out' ? 'dark' : 'lit'); game.sound(e.how === 'lit' ? 'seal_relight' : e.how === 'out' ? 'lantern_pop' : 'quest_step', foe.pos); can(); }
+      else if (e.type === 'held') { calling = true; hush?.(); hush = game.says('fok/held.windows'); }
+      else if (e.type === 'window') { calling = false; game.show(show.get(e.id)!, e.how === 'out' ? 'dark' : 'lit'); game.sound(e.how === 'lit' ? 'seal_relight' : e.how === 'out' ? 'lantern_pop' : 'quest_step', foe.pos); can(); }
       else if (e.type === 'squeak') game.sound('squeal', foe.pos); else if (e.type === 'blind') game.sound('lantern_pop', foe.pos); else if (e.type === 'tick') game.sound('pane_tap', e.at);
       else if (e.type === 'round') { if (e.round === 3) game.show('his lamp', 'out'); o.mmo.note({ type: 'say', text: e.round === 3 ? 'No lamp now. Light the five windows: each one he has to go and see.' : 'He has a lamp of his own. When the shutter squeaks, hold the parry before your eyes.' }); can(); } else if (e.type === 'beaten') { presses([]); game.show('his lamp', 'hand'); game.show('bay lamp', 'lit'); beaten(); }
     } }, { nav });
@@ -56,10 +62,11 @@ export default worldBoss({
       wears: { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); bends = fok.state === 'bends' ? bends + dt : 0; things.hangs(bends > SETS); open += ((fok.state === 'glares' ? 1 : 0) - open) * Math.min(1, dt * 14); things.opens(open); } },
       begins() { fought = true; game.show('bay lamp', 'dark'); for (const w of windows) game.show(w.show, 'dark'); can(); },
       tick(dt) { roofs.tick(dt); if (fok.state === 'glares') lamp.holds(`${o.place}/${ID}`, foe.pos, foe.facing); lamp.told(); },
-      draw(dt) { veil.draw(fok.blind); roofs.draw(dt); },
+      draw(dt) { if (fok.round === 3 && !fok.f.yielded) glimmers(dt); veil.draw(fok.blind); roofs.draw(dt); },
       count: () => (fok.round === 3 ? `${fok.kept.length} of ${FOK.windows} windows` : null),
+      todo() { if (fok.f.yielded) return null; if (fok.lit) return { text: 'Strike him now' }; if (fok.lamp?.burns || fok.burning) return { text: 'Walk away from the light' }; const w = nearest(); return w ? { text: 'Light a window', at: w.at } : null; },
       // (those that he left burning burn on until somebody comes back to him)
-      end() { roofs.end(); lamp.told(); veil.end(); if (fought) { game.show('his lamp', 'hand'); game.show('bay lamp', 'lit'); asSaved(); } },
+      end() { hush?.(); roofs.end(); lamp.told(); veil.end(); if (fought) { game.show('his lamp', 'hand'); game.show('bay lamp', 'lit'); asSaved(); } },
     };
   },
 });

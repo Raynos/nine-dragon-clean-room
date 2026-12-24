@@ -1,0 +1,9 @@
+{
+  "quest": "fok",
+  "from": "bosses-and-zone.md, Fok, the Black Streets",
+  "scenes": [
+    { "id": "held", "from": "Struck in vain, while every window is dark", "hears": "near", "lines": [
+      { "id": "windows", "who": "fok", "how": "shout", "text": "Not in the dark, son. One lit window, though, and I'd have to look.", "tone": "dry, a little too honest" }
+    ] }
+  ]
+}

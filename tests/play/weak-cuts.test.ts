@@ -8,6 +8,8 @@ function open() { let ear!: (e: FightEvent) => void; const w = new WeakCuts({ on
 it('says after the third weak cut in a row what to do, and not again at once', () => {
   const { w, cut } = open(); cut(WEAK); cut(WEAK); expect(w.now).toBeNull(); cut(WEAK); expect(w.now?.say).toBe('Wait.'); w.tick(STAYS + 0.1); expect(w.now).toBeNull();
   for (let i = 0; i < 3; i++) cut(WEAK); expect(w.now).toBeNull(); w.tick(AGAIN); for (let i = 0; i < 3; i++) cut(WEAK); expect(w.now?.say).toBe('Wait.');
+  // (whoever has read it twice is left alone twice as long)
+  w.tick(STAYS + 0.1); w.tick(AGAIN); for (let i = 0; i < 3; i++) cut(WEAK); expect(w.now).toBeNull(); w.tick(AGAIN); for (let i = 0; i < 3; i++) cut(WEAK); expect(w.now?.say).toBe('Wait.');
 });
 it('begins anew after one that told, and with another foe', () => { const { w, cut } = open(); cut(WEAK); cut(WEAK); cut(); cut(WEAK); cut(WEAK); expect(w.now).toBeNull(); cut(WEAK, other); cut(WEAK, other); expect(w.now).toBeNull(); });
 it('Yiu: bounced on a light floor, and not while she is open', () => {
