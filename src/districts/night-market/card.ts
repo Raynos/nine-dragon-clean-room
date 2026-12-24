@@ -7,7 +7,7 @@
 //   runs it    Pui's fire watch, but not here: that is a place of its own behind a gate
 //   only here  the heap he fell into, and Mrs Fong at her lamp post
 //   sounds     frying, tubes humming, talk
-//   danger     none in the halls: no camps
+//   danger     none for whoever is new; after the second mission three gangs, on the great floor and on the square (camps.ts)
 //   next to    Dragon Gate Square above
 import { LIES } from '../../kit/wreck-hall';
 import { SPOTS } from '../../night/spots';
@@ -48,6 +48,6 @@ export const card: Card = {
   joins: [{ at: { x: 60, y: 226, z: 78.6 }, to: 'tower-stair' }, /* and from the great floor's eastern edge down to the storey under it */ { at: { x: 32.2, y: 226, z: 98.7 }, to: 'dyers-hall' }],
   // (`rise`: where he gets up when he was beaten)
   spots: { ...moved, rise: moved.in }, stops: { stop: 'Night Market' },
-  // (when all is over the great sign has gone up out of it)
-  after: { mission: states.hung, card: {} },
+  // (its gangs come, and when all is over the great sign has gone up out of it)
+  after: { mission: states.gangs, card: {}, then: [{ mission: states.hung, card: {} }] },
 };

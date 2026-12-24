@@ -17,11 +17,11 @@ import { awningMaterial, awningSheets } from '../../look/green/leaf-material';
 import { goodsMaterial, goodsSheets } from '../../look/green/goods';
 import { marketBetween } from '../../look/market/market';
 import { CARDS } from '../../zone/city/district';
+import { withCamps } from './camps-look';
 import { card } from './card';
 import { colours, damp, hanging, lying } from './colours';
 import { isUp } from './shapes';
 import { Steam } from './steam';
-import { zone } from './zone';
 
 /** as the hall hangs them; the one half of the great sign that still burns is lit again here, for the worker sends names and places only */
 const painted = (all: readonly { name: string; at: Print['at'] }[]): Print[] => all.map(({ name, at }) => ({ name: name as PrintName, at, ...(name === 'market' ? { burns: 1 } : {}) }));
@@ -42,7 +42,7 @@ async function breaks(phone: boolean): Promise<Looks> {
     look: { ...look, lens: m.lens, damp: streaks(lying(LIES, phone), damp(phone)) }, things: [...things, steam.mesh, mesh(awnings.build(), blown.material, true), mesh(goods.build(), goodsMaterial(fruit, { plain: false }), false)], solids: [...m.solids, ...shade], at: LIES, ground: { solids: [...m.ground.solids, ...feet] },
     // (the last one over the lamp post, and only when every other light has gone)
     lamps: [...m.lamps, { at: m.bulb, colour: [1, .74, .42], power: 60, reach: 9, kind: 'lamp', spare: true }],
-    draw: (dt) => { steam.draw(dt); m.tick(dt); }, end: () => { steam.dispose(); }, zone,
+    draw: (dt) => { steam.draw(dt); m.tick(dt); }, end: () => { steam.dispose(); },
     shows(name, how) {
       if (name === 'market') { fight = how === 'fight'; peace(); if (fight) m.states.show('peace', 'gone'); lies(); folk?.sleeps?.(asleep); return true; }
       if (name === 'grille') { m.grille(how === 'down'); return true; } if (!m.states.names.includes(name)) return false; m.states.show(name, how); return true;
@@ -54,7 +54,7 @@ async function breaks(phone: boolean): Promise<Looks> {
     },
   };
 }
-export const load = async ({ phone, done }: Asked = { phone: false }): Promise<Looks> => {
+const market = async ({ phone, done }: Asked = { phone: false }): Promise<Looks> => {
   if (done && FOUGHT.some((f) => !done(f.mission) && (!f.after || done(f.after)))) return breaks(phone);
   // (the art and the signs are fetched while the worker draws)
   const drawn = shapesOf(card.id, { phone }), [{ look, lamps, solids, ground }, { things, feet, shade, kept }] = await Promise.all([drawn, laid(drawn.then((d) => painted(d.prints)))]), steam = new Steam(lamps, LIES);
@@ -62,6 +62,8 @@ export const load = async ({ phone, done }: Asked = { phone: false }): Promise<L
   for (const i of HALL.stalls.keys()) for (const how of ['whole', 'broken']) kept.show(`stall ${i + 1}: ${how}`, how === standsAs(i + 1));
   return {
     look: { ...look, damp: streaks(lying(LIES, phone), damp(phone)) }, things: [...things, steam.mesh], solids: [...solids, ...shade], lamps, at: LIES, ground: { solids: [...ground.solids, ...feet] },
-    draw: (dt) => { steam.draw(dt); }, end: () => { steam.dispose(); }, zone, begin: async (game) => { const all = await people(game, LIES), plays = band(game); return { ...all, draw(dt) { all.draw?.(dt); plays.draw(dt); }, sleeps(yes: boolean) { all.sleeps?.(yes); if (yes) plays.hush(); }, stop() { plays.end(); all.stop?.(); } }; },
+    draw: (dt) => { steam.draw(dt); }, end: () => { steam.dispose(); }, begin: async (game) => { const all = await people(game, LIES), plays = band(game); return { ...all, draw(dt) { all.draw?.(dt); plays.draw(dt); }, sleeps(yes: boolean) { all.sleeps?.(yes); if (yes) plays.hush(); }, stop() { plays.end(); all.stop?.(); } }; },
   };
 };
+/** and with what its gangs built there, once they have come (camps-look.ts) */
+export const load = async (o: Asked = { phone: false }): Promise<Looks> => withCamps(await market(o));

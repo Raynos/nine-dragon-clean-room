@@ -1,0 +1,5 @@
+[
+  { "place": "night-market", "camp": "night-market.water-post", "respawn": 75, "thing": "water-post", "beaten": "open", "full": "shut" },
+  { "place": "night-market", "camp": "night-market.lock-up", "respawn": 75, "thing": "lock-up", "beaten": "open", "full": "shut" },
+  { "place": "night-market", "camp": "night-market.company-gate", "respawn": 75, "thing": "company-gate", "beaten": "open", "full": "shut" }
+]
