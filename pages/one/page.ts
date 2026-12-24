@@ -213,7 +213,11 @@ async function boot(): Promise<void> {
   };
   /** "Unstuck" in the menu: under the dark to the nearest place where he would get up after a defeat. What he was at goes on from there, nothing is lost */
   let freed = false; const unstuck = (): void => {
-    if (freed || !game) return; freed = true; void covered(async () => { const [{ nearest, FIRST }, { comesTo }] = await Promise.all([import('../../src/zone/city/marks'), import('../../src/zone/city/now')]), g = game!, p = g.hero.pos, to = [p.x, p.y, p.z].every(Number.isFinite) ? nearest(p) : FIRST; g.hero.fly(false); await comesTo(to.at); if (g.lost || g.hero.dead) { g.clean(); g.fight.revive(to.at); } g.put(to); }).catch((e: unknown) => console.warn('not set free:', e)).finally(() => { freed = false; });
+    if (freed || !game) return; freed = true;
+    void (async () => {
+      const [{ nearest, FIRST }, { comesTo }] = await Promise.all([import('../../src/zone/city/marks'), import('../../src/zone/city/now')]), g = game!, p = g.hero.pos, to = [p.x, p.y, p.z].every(Number.isFinite) ? nearest(p) : FIRST;
+      /* (as a journey: nothing goes on where he is meanwhile, or the ground there and the ground here would send each other away) */ await covered(async () => { g.hero.fly(false); await comesTo(to.at); if (g.lost || g.hero.dead) { g.clean(); g.fight.revive(to.at); } g.put(to); }, { place: 'city', name: free?.where?.(to.at)?.name ?? free?.ground.name ?? '' });
+    })().catch((e: unknown) => console.warn('not set free:', e)).finally(() => { freed = false; });
   };
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
     const bed = (): void => one.at(f.sounds?.mission ?? mission.id, run.beats.at(-1)!.id, f.sounds?.place ?? f.place);
