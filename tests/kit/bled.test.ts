@@ -15,7 +15,7 @@ it('is written once, and asked for again it changes no material', () => {
   expect(bleeds(him)).toBe(blood); expect(versions(him.group)).toEqual(now);
 });
 it('is there before anything else of the first mission, and not for whoever has it behind him', () => {
-  // (only its first line is asked: what comes after it wants a whole city)
-  const begins = (done: boolean): boolean => { const him = body(), was = versions(him.group); try { void story.begin!({ o: { game: { him }, visit: { quests: { done: () => done } } } } as unknown as Tools); } catch { /* no city here */ } return versions(him.group).some((v, i) => v !== was[i]); };
+  // (only its first line is asked: what comes after it wants a whole city. And his own body is asked, not the shaders: two bodies share their materials, and the test above has written into them)
+  const begins = (done: boolean): boolean => { const him = body(); try { void story.begin!({ o: { game: { him }, visit: { quests: { done: () => done } } } } as unknown as Tools); } catch { /* no city here */ } let has = false; him.group.traverse((o) => { has ||= !!o.userData.blood; }); return has; };
   expect(begins(false)).toBe(true); expect(begins(true)).toBe(false);
 });
