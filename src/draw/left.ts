@@ -1,3 +1,4 @@
+// Nothing uses this file: what it does the city had already (Loose in src/zone/city/forgets.ts), and this would throw out the spare fighters too. It can go.
 // Bodies that were taken out of the scene and are kept for later (a mission's guards, made beforehand) stay on three's list of all it has ever drawn, each with some 14
 // entries. A mission that is over never asks for them again, and whoever plays several in one sitting had 2,504 on that list in the eighth and 2,693 in the nineteenth
 // (24 December 2026). Here they leave the list: only once it is long, and only those who were away already when a mission ended. The guards who stand ready for the one he plays now stay
