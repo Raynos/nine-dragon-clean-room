@@ -40,6 +40,8 @@ export const card: Card = {
   // From most of the square's deck one sees nothing of the hall, tried with the lens at 77 places: only in its north, where the deck ends, and by the
   // stair's hole. (A net lies over the square's opening. When that goes, this has to be looked at again.) On the roofs, higher up, it is drawn
   /* (where a new player starts, on the square: painted and counted, 24 December 2026, not one of its pixels is in his first view. Waited for, these two cost him 3 of 15 s at 20 Mbit) */ later: [{ min: { x: -5, y: 249, z: 86 }, max: { x: 0, y: 253, z: 91 } }], unseen: [box(-34, 36, 250.2, 253.4, 99, 158), box(-34, 4, 250.2, 253.4, 91.5, 103), /* the streets south of the square, up to their roofs, and the terraces beside them: the square's houses stand between */ box(-46, 46, 250.2, 263, 160, 250)],
+  // (24 December 2026, from 171 places in the hall and looking all round. The two with the most to draw, Radio Lane and Lantern Terrace, are seen from its western edge alone, so the box ends 11 m before that)
+  closed: { in: [box(-20, 32, 225, 236, 84, 147)], hides: ['radio-lane', 'lantern-terrace', 'shutter-street', 'lantern-hoist', 'under-market', 'gorge-lift', 'tower-lift'] },
   ways: [
     // (the square's card has the same door from its side)
     { at: { x: 13.6, y: 250, z: 90.7 }, facing: -Math.PI / 2, wide: 3.2, high: 3.4, to: 'dragon-gate' },

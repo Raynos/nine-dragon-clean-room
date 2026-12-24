@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { roomFor, SharedMeshes } from '../../src/draw/shared';
+import { empties } from '../../src/draw/uploaded';
 
 const at = (x: number) => new THREE.Matrix4().makeTranslation(x, 0, 0);
 const box = (wide: number, cuts = 1) => new THREE.BoxGeometry(wide, 1, 1, cuts, cuts, cuts);
@@ -75,4 +76,12 @@ it('knows where it lies from its pieces, so that three never goes through all it
 it('lets a piece that was put in unseen take the place of another in one go', () => {
   const s = new SharedMeshes(new THREE.MeshBasicMaterial()); s.add('a', box(2), at(0)); s.add('next a', box(6), at(0)); s.show('next a', false); const [mesh] = meshes(s); expect([mesh.getVisibleAt(0), mesh.getVisibleAt(1)]).toEqual([true, false]);
   s.become('next a', 'a'); expect(s.has('next a')).toBe(false); expect(s.stats).toMatchObject({ pieces: 1, holes: 1 }); expect(mesh.getVisibleAt(1)).toBe(true); expect(drawn(s, 1)).toEqual([-3, 3, 36]);
+});
+
+it('still knows where its pieces are, and moves, hides and drops them, once the page has given up its corners', () => {
+  const bare = (wide: number): THREE.BufferGeometry => { const g = box(wide); g.boundingBox = null; return g; }, s = new SharedMeshes(new THREE.MeshBasicMaterial()); s.add('a', bare(2), at(0)); s.add('b', bare(4), at(50));
+  const all = s.full(); expect(all).toHaveLength(1); for (const g of all) empties(g); expect(s.stats.bytes).toBeLessThan(100);
+  const [mesh] = meshes(s), b = new THREE.Box3(); expect(mesh.getBoundingBoxAt(mesh.getGeometryIdAt(1), b)!.max.x).toBe(2);
+  const back = s.without((x) => x.min.x > 40); expect([mesh.getVisibleAt(0), mesh.getVisibleAt(1)]).toEqual([true, false]); back(); expect(mesh.getVisibleAt(1)).toBe(true);
+  s.move('a', at(5)); s.part('b', 0, 6); s.remove('a'); expect(s.stats.pieces).toBe(1); s.dispose();
 });

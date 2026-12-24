@@ -44,6 +44,7 @@ import { gatesOf } from './gates';
 import { TILE, cutIn, drawnNow, forgetsShapes, hasShapes, shapesOf } from './shapes';
 import { Loose, forgets, undresses } from './forgets';
 import { Blocks } from './blocks';
+import { hallAt, tooMuch, weighs } from './held-back';
 import { Again, didNotCome } from './again';
 import { Entering, bodiesFor } from './entering';
 import { Stale } from './stale';
@@ -108,11 +109,11 @@ export class Dress {
 
   /** once a frame, before it is drawn */
   draw(eye: THREE.Vector3, dt: number): void {
-    this.seconds += dt; this.over.look(eye, this.city.camera.fov);
+    this.seconds += dt; this.over.look(eye, this.city.camera.fov); if (this.seconds >= this.asksAgain) { this.asksAgain = this.seconds + .25; this.heldBack(eye); }
     if (this.to && (Math.hypot(eye.x - this.to.x, eye.y - this.to.y, eye.z - this.to.z) < NEAR || this.seconds > this.till)) this.to = null;
     for (const card of this.cards) {
-      const d = this.far(eye, card); if (this.all.get(card.id) === 'broken' && this.again.now(card.id, this.seconds, d)) this.all.delete(card.id); if (d < NEAR && this.leaving.has(card.id)) this.finishes(card.id); const is = this.all.get(card.id);
-      if (is && typeof is !== 'string') { if (d > FAR) { if (this.city.covered()) this.goes(is); else void this.leaves(is); } else { if (is.entering) this.enters(is, is.entering); else if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const t of is.thin) t.part(...range(t.order, this.over.near(t.low, t.high))); for (const l of is.lots) this.forms(l); for (const to of is.moves) to(this.seconds); is.candles?.burn(this.air.power.candles(is.card.id)); is.looks.draw?.(dt, eye); if (is.first >= 0) { const { light } = this.air, { first } = is; is.looks.burns?.((l, r, g, b) => { light.near.tint(first + l, r, g, b); }); is.looks.carries?.({ carry: (l, x, y, z) => { light.carry(first + l, x, y, z); }, putDown: (l) => { light.putDown(first + l); }, level: (l, much, grids) => { light.level(first + l, much, grids); } }); } } }
+      const d = this.far(eye, card); if (this.all.get(card.id) === 'broken' && this.again.now(card.id, this.seconds, d)) this.all.delete(card.id); const out = this.away.has(card.id); if (d < NEAR && !out && this.leaving.has(card.id)) this.finishes(card.id); const is = this.all.get(card.id);
+      if (is && typeof is !== 'string') { if (d > FAR || (out && this.city.phone)) { if (this.city.covered()) this.goes(is); else void this.leaves(is); } else { if (is.entering) this.enters(is, is.entering); else if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const t of is.thin) t.part(...range(t.order, this.over.near(t.low, t.high))); for (const l of is.lots) this.forms(l); for (const to of is.moves) to(this.seconds); is.candles?.burn(this.air.power.candles(is.card.id)); is.looks.draw?.(dt, eye); if (is.first >= 0) { const { light } = this.air, { first } = is; is.looks.burns?.((l, r, g, b) => { light.near.tint(first + l, r, g, b); }); is.looks.carries?.({ carry: (l, x, y, z) => { light.carry(first + l, x, y, z); }, putDown: (l) => { light.putDown(first + l); }, level: (l, much, grids) => { light.level(first + l, much, grids); } }); } } }
     }
     if (this.seconds >= this.tended) { this.tended = this.seconds + 1; this.tends(eye); }
     if (!this.busy && !this.city.covered()) { const next = this.next(eye); if (next) void this.comes(next); }
@@ -126,10 +127,19 @@ export class Dress {
   /** Where he is being taken, until he is there: what stands there stays, though he still looks out from where he was. (It came in, went out again with the next picture and had to come once more: 23 December 2026) */
   private to: Vec | null = null; private till = 0;
   private far(eye: Vec, { box }: Card): number { return Math.min(away(eye, box), this.to ? away(this.to, box) : Infinity); }
+  /** Those near by that don't come in from here, or on a phone go again (held-back.ts): behind the walls of a closed hall, or too much for a phone. While he is being taken somewhere nobody is held back */
+  private away = new Set<string>(); private asksAgain = 0; private hall: string | null = null; private readonly bytes = new Map<string, number>();
+  private heldBack(eye: Vec): void {
+    const hall = this.to ? null : hallAt(this.cards, eye, this.hall); this.hall = hall?.id ?? null; const out = new Set(hall?.closed?.hides);
+    if (this.city.phone && !this.to) for (const id of tooMuch(this.cards.flatMap((c) => { const d = away(eye, c.box), q = this.all.get(c.id); if (out.has(c.id) || c.id === GATES || c.id === SKYLINE || d > (q ? FAR : NEAR)) return []; if (q && typeof q !== 'string' && !q.entering) this.weighed(c.id, q.group); return [{ id: c.id, d, in: !!q, bytes: this.bytes.get(c.id) }]; }))) out.add(id);
+    this.away = out;
+  }
+  /** (while its pieces change over it stands there twice, and would push others out for that: so the least it ever weighed counts. Each is asked again every 5 s) */
+  private weighed(id: string, group: THREE.Group): void { const at = this.weighedAt.get(id) ?? -Infinity; if (this.seconds - at < 5) return; this.weighedAt.set(id, this.seconds); this.bytes.set(id, Math.min(this.bytes.get(id) ?? Infinity, weighs(group))); } private readonly weighedAt = new Map<string, number>();
   /** who comes in next: the nearest, and before the lens rather than behind it */
   private next(eye: Vec): Card | undefined {
     const e = this.city.camera.matrixWorld.elements, far = (c: Card): number => { const { min, max } = c.box; let ahead = -Infinity; for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) ahead = Math.max(ahead, -(e[8]! * (x - eye.x) + e[9]! * (y - eye.y) + e[10]! * (z - eye.z))); return away(eye, c.box) + (ahead > 0 ? 0 : BEHIND); };
-    return this.cards.filter((c) => !this.all.has(c.id) && away(eye, c.box) < NEAR).map((c) => ({ c, d: far(c) })).sort((a, b) => a.d - b.d)[0]?.c;
+    return this.cards.filter((c) => !this.all.has(c.id) && !this.away.has(c.id) && away(eye, c.box) < NEAR).map((c) => ({ c, d: far(c) })).sort((a, b) => a.d - b.d)[0]?.c;
   }
   /** What the lens cannot see is not drawn. (It stays solid and lit, and in the pictures in which the sun's shadow is drawn anew it is there: a deck that is away would let the sun into the hall below) */
   private shows(q: In, eye: Vec, shadow: boolean): void {
@@ -160,7 +170,7 @@ export class Dress {
   /** What is kept, looked through once a second: what stands, the one he was in before this one, and what he may come to next. That is drawn in the worker while he is still on his way, one after the other */
   private tends(eye: Vec): void {
     const on = whose(eye, this.on)?.id; if (on && on !== this.on) { this.before = this.on; this.on = on; }
-    const near = new Set(this.cards.filter((c) => this.far(eye, c) < FAR + STAYS).map((c) => c.id)); for (const id of new Set([...looksNow(), ...drawnNow()])) if (!near.has(id) && !this.all.has(id) && id !== this.before) this.lets(id);
+    const near = new Set(this.cards.filter((c) => this.far(eye, c) < FAR + STAYS && !(this.city.phone && this.away.has(c.id))).map((c) => c.id)); for (const id of new Set([...looksNow(), ...drawnNow()])) if (!near.has(id) && !this.all.has(id) && id !== this.before) this.lets(id);
     this.sent.tick(); if (this.seconds >= this.swept) { this.swept = this.seconds + 5; this.loose.tick(this.city.renderer, this.city.scene, this.seconds, this.city.game()?.waiting?.()); } void this.ahead(eye);
   }
   private readonly loose = new Loose(); private swept = 0;
@@ -276,10 +286,12 @@ export class Dress {
     // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
     const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true, name = 'rest'): void => { for (const part of q) { did('streets'); const x = new THREE.Mesh(many ? whole(part) : part, by); x.castShadow = throws; x.receiveShadow = true; g.add(x);
       if (!many) this.sent.add(part); else tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); empties(part); this.sent.add(geometry); return (start, count) => { geometry.setDrawRange(start, count); }; } }); } };
-    for (const t of tiled) { const { id, part } = t; did('streets'); pieces.add(id, whole(part), one); tiles.push({ name: id, geometry: part, puts: ({ geometry }) => { thin.add(id, geometry, one); empties(geometry); pieces.remove(id); empties(part); late.delete(t); if (!late.size) { pieces.dispose(); tiled.length = 0; /* (or `opens` keeps every shape) */ this.sent.add(...thin.group.children.map((x) => (x as THREE.BatchedMesh).geometry)); } return (start, n) => { thin.part(id, start, n); }; } }); await breath(); }
+    for (const t of tiled) { const { id, part } = t; did('streets'); pieces.add(id, whole(part), one); tiles.push({ name: id, geometry: part, puts: ({ geometry }) => { thin.add(id, geometry, one); empties(geometry); pieces.remove(id); empties(part); late.delete(t); if (!late.size) { pieces.dispose(); tiled.length = 0; /* (or `opens` keeps every shape) */ this.sent.add(...thin.full()); } return (start, n) => { thin.part(id, start, n); }; } }); await breath(); }
+    this.sent.add(...pieces.full()); /* (on a slow phone the last tile is in order long after: until then the page held a district's walls twice, 66 and 81 MB for the Night Market, 24 December 2026) */
     if (movers.length) {
       const all = movers.map((v) => ({ v, part: whole(v.shape.build()) })), moving = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => count(all) }); g.add(moving.group); own.push(moving);
       for (const [i, { v, part }] of all.entries()) { const m = new THREE.Matrix4(); v.at(0, m); moving.add(`mover ${i}`, part, m); shapes.push(v.shape); moves.push((s) => { v.at(s, m); moving.move(`mover ${i}`, m); }); }
+      this.sent.add(...moving.full());
     }
     if (look.green?.triangles) { mesh(cutIn(look, 'green', TILE.rest), await this.thins('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 1 }))), MANY.leaves, false, 'green'); await breath(); }
     if (look.cloth?.triangles) { mesh(cutIn(look, 'cloth', TILE.rest), await this.thins('cloth', async () => this.wind(clothMaterial(await clothSheet()))), true, false, 'cloth'); await breath(); }

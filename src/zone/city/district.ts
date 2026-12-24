@@ -47,6 +47,8 @@ export interface Card {
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** Where the lens may be without seeing anything of it, such as the deck over a hall: there it is in, but not drawn, and its people rest. Boxes that
    *  touch have to overlap by more than 2 m */ unseen?: readonly Box[];
+  /** A hall one can't look out of everywhere: from inside `in`, which ends well before its doors, one sees nothing of the districts `hides`. They stay away until he is out of it (held-back.ts). Counted, not guessed:
+   *  each painted in one colour, and the pixels read from many places in there */ closed?: { readonly in: readonly Box[]; readonly hides: readonly string[] };
   /** Whoever is put down in one of these does not wait for it: nothing of it is in his first view, though it may be once he turns round. It comes as soon as the cover is gone, and the city's own front stands there till then */ later?: readonly Box[];
   /** Where a leap over a railing at a drop is meant, the railing inside these boxes: tests/zone/rails-hold.test.ts lets it be. Everywhere else an unseen edge holds him (`edge`) */ leaps?: readonly Box[];
   /** Where it runs on into another one without a gate between them, for the way on foot (road.ts) */ joins?: readonly { at: Vec; to: string; /** behind it no floor leads down on foot: so many m more to whatever lies lower there */ round?: number }[];

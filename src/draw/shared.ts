@@ -112,6 +112,9 @@ export class SharedMeshes {
     this.pieces.delete(id);
   }
 
+  /** Nothing comes in any more: its buffers, for whoever gives the page's own copy up (uploaded.ts). Pieces may still move, hide and go. (three works a piece's box out of its corners when it is first asked for, so that is done here) */
+  full(): THREE.BufferGeometry[] { const box = new THREE.Box3(); for (const p of this.pieces.values()) p.set.mesh.getBoundingBoxAt(p.geometry, box); return this.sets.map((s) => s.mesh.geometry); }
+
   dispose(): void { for (const s of this.sets) s.mesh.dispose(); this.sets.length = 0; this.pieces.clear(); this.group.clear(); }
 
   /** how full it is: sets of buffers, pieces, holes waiting for one, and the bytes held */
