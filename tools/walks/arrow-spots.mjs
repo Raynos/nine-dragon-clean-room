@@ -22,4 +22,7 @@ export default [
   ['under', 170, async (w) => { for (const at of [[-28, 211.1, 25], [-26.5, 211.1, 30.5], [-23.5, 211.1, 31], [-24.5, 211.1, 29.5]]) await after(w, `under The Well's terrace from ${at[0]}, ${at[2]}`, at, (v) => v.x > 0 && v.y < 212.5, { high: 213.5 }); }],
   // and from up there the way down began with a corner straight below him: he turned on the spot without end
   ['off', 120, async (w) => { for (const at of [[-12.5, 216.5, 39], [-9.5, 216.5, 37.7], [-15, 216.5, 36]]) await after(w, `down from The Well's terrace from ${at[0]}, ${at[2]}`, at, (v) => v.y < 212 && v.x > -6); }],
+  // The two ledges in Sparrow Town he fell on to in mission 19, behind a house: the arrow showed the stair on the other side of its wall, and he stood there. By the arrow alone down to the travel stop, wherever that takes him
+  ['ledge', 200, async (w) => { if (!(await w.arrives('sparrow-town/stop'))) return; const { x, y, z } = await w.is(); await after(w, 'off the ledge under Station Road', [201, 184.5, 183.8], (v) => Math.hypot(v.x - x, v.z - z) < 6 && Math.abs(v.y - y) < 3, { secs: 170, goal: { x, y, z } }); }],
+  ['roof', 200, async (w) => { if (!(await w.arrives('sparrow-town/stop'))) return; const { x, y, z } = await w.is(); await after(w, "off the shop's roof under it", [203.5, 133.5, 183.9], (v) => Math.hypot(v.x - x, v.z - z) < 6 && Math.abs(v.y - y) < 3, { secs: 170, goal: { x, y, z } }); }],
 ];
