@@ -5,7 +5,7 @@ import places from '../../../pages/city/places.json';
 import { builtCity, fetchCity, type Packed } from '../../page/city-file';
 import { awaited, begins, codeOf, EVERY } from './district';
 import { landAhead } from './land';
-import { folder, landFile, raisedIn, waysFile } from './files';
+import { folder, landFile, raisedIn } from './files';
 import { firstAt, MARKS } from './marks';
 import { roofsOf, standing, thingsOf, type RoofRow } from './roofs';
 import { hasShapes, shapesOf } from './shapes';
@@ -14,6 +14,7 @@ import { undress } from './undress';
 export interface Begun { file: Packed; built: ReturnType<typeof builtCity>; /** what stands on its roofs: in `built` as plain boxes, and roof-near.ts draws it for whoever is near */ roofs: readonly RoofRow[] }
 const rest = (): Promise<void> => new Promise((r) => setTimeout(r));
 let on: Promise<Begun> | null = null;
+/** Resolved when the first districts have their files. What the street is not built of (the surfaces' pictures, the walking floors: 6.5 MB) is asked for only then: on a slow line it shared the line with what the street waits for (24 December 2026. The city's own file before the districts' was tried too: 0.7 s sooner at 20 Mbit on a quiet Mac, no sooner at 50, and 2 s later on a busy one) */ let full = (): void => undefined; export const districtsIn = new Promise<void>((r) => { full = r; }); export const districtsHere = (): void => { full(); };
 const /** how much of the file is on the page, 0 to 1. The browser lists it only once all of it is here: the loading screen (pages/one/loading.ts) counts these bytes meanwhile */ tells = (k: number): void => { (globalThis as { coming?: number }).coming = k < 1 ? k * now.bytes : 0; };
 const fetches = async (): Promise<Begun> => {
   const roofs = roofsOf(now.city), file = await fetchCity(now, folder(), tells); undress(file); file.raised = raisedIn(now.city) ?? undefined; await rest(); const built = builtCity(file, places); /* (after its starting places are found, and no floor for enemies: those are felt without them) */ /* (`?roofs=0` on a development server: without them, to measure what they cost) */ const none = import.meta.env.DEV && new URLSearchParams(globalThis.location?.search).get('roofs') === '0', on = none ? [] : standing(await roofs, EVERY); for (const s of thingsOf(on, file.palette)) built.geo.solids.push(s); return { file, built, roofs: on };
@@ -29,17 +30,22 @@ function draws(told: Coming): void {
  *  rest itself, and nothing is made twice */
 async function lays({ phone, done, ...told }: Coming, city: Promise<Begun>): Promise<void> {
   const at = firstAt('start', told) ?? MARKS.start?.at, { built } = await city, late = async (): Promise<boolean> => { await rest(); return on !== city; }; if (await late()) return;
-  /* (its files side by side with all that follows) */ const face = import('../../faces/worn'); void face.then((m) => m.Worn.files('ren-tao')).catch(() => undefined);
   const [{ cellsAhead }, { hollows }, land] = await Promise.all([import('./stream'), import('./bodies'), landAhead(now.city)]); if (await late()) return;
   hollows(built.geo.solids); await cellsAhead(built, land); if (await late()) return; if (at) begins(at, { phone, done }); if (await late()) return;
-  const [{ heroParts }, { Worn }] = await Promise.all([import('../../yard/parts'), face]); if (await late()) return; void heroParts(); await Worn.ahead('ren-tao');
+  const [{ heroParts }, { Worn }] = await Promise.all([import('../../yard/parts'), import('../../faces/worn')]); if (await late()) return; void heroParts(); await Worn.ahead('ren-tao');
+}
+/** Small ones, but each was asked for only when all the rest stood, and the street waited for them one after the other: 1.5 s at 20 Mbit (24 December 2026). His own head (1.1 MB), and the letters of the painted signs */
+function small(): void {
+  void import('../../faces/worn').then((m) => m.Worn.files('ren-tao')).catch(() => undefined);
+  void import('../../look/letters/signs.css').then(() => document.fonts.load('700 176px "Nine Dragon Kai"', '龍')).catch(() => undefined);
 }
 export type Coming = Parameters<typeof firstAt>[1] & { phone: boolean; done?(mission: string): boolean };
-/** Once the cards are settled (district.ts): what the districts do without is taken out of it. `told`: by what name he comes, or where he stood */
-export function early(told?: Coming): void {
-  if (on) return; on = fetches(); on.catch(() => { on = null; }); if (told) { draws(told); lays(told, on).catch(() => undefined); } void import('./open').catch(() => undefined);
-  // (its floors and its land lie in the browser's own store when they are asked for)
-  for (const url of [waysFile(now.city), landFile(now.city)]) if (url) void fetch(url).then((a) => a.arrayBuffer()).catch(() => undefined);
+/** Once the cards are settled (district.ts): what the districts do without is taken out of it. `told`: by what name he comes, or where he stood. Ends when the first districts have their files */
+export function early(told?: Coming): Promise<void> {
+  if (on) return districtsIn; on = fetches(); on.catch(() => { on = null; }); if (told) { draws(told); small(); lays(told, on).catch(() => undefined); } void import('./open').catch(() => undefined);
+  // (it lies in the browser's own store when it is asked for. The walking floors come later: open.ts)
+  const land = landFile(now.city); if (land) void fetch(land).then((a) => a.arrayBuffer()).catch(() => undefined);
+  return districtsIn;
 }
 export async function takes(): Promise<Begun> {
   const is = on ?? fetches(); on = null; try { return await is; } catch { /* (the network, mostly: once more, and then whoever asked hears of it) */ return await fetches(); }

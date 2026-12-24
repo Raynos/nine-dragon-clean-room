@@ -19,7 +19,7 @@ import { waterOf } from '../../page/city-file';
 import { waterSheet } from '../../page/water';
 import { TIERS } from '../../render/tier';
 import { Ways } from '../../ways/bundle';
-import { begins, CARDS, away, laters, settle } from './district';
+import { begins, beginsNext, begunAll, CARDS, away, laters, settle } from './district';
 import { hollows } from './bodies';
 import { RoofNear } from './roof-near';
 import { Shower } from './shower';
@@ -33,7 +33,7 @@ import { firstAt, marksFor } from './marks';
 import { cityIs } from './now';
 import { CityGround } from './stream';
 import { waysFile } from './files';
-import { takes } from './early';
+import { districtsHere, districtsIn, takes } from './early';
 import { heroParts } from '../../yard/parts';
 import { landOf } from './land';
 
@@ -52,12 +52,13 @@ const sheetsAhead = (): void => { for (const f of [leafSheet, clothSheet, awning
 export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const screen = host.screen as unknown as Screen, { renderer, camera } = screen, tier = TIERS[host.told.phone ? 'phone' : 'desktop']; let t = performance.now(); const took = (what: string): void => { const n = performance.now(); TOOK[what] = Math.round(n - t); t = n; };
   /** over in the city, though not in the save (`anew`) */ const over = new Set<string>(), done = (id: string): boolean => over.has(id) || (host.told.done?.(id) ?? false);
-  /* (first the cards: the marks are made anew by it) */ settle(done); const { marks, mark } = marksFor(at, firstAt(at, host.told)), from = marks[mark]!.at; begins(from, { phone: host.told.phone, done }); void heroParts(); sheetsAhead();
-  const floors = waysOf(now.city), land = landOf(now.city), rails = edgesOf(now.city), { file, built, roofs } = await takes(); took('file'); hollows(built.geo.solids); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
+  /* (first the cards: the marks are made anew by it) */ settle(done); const { marks, mark } = marksFor(at, firstAt(at, host.told)), from = marks[mark]!.at; begins(from, { phone: host.told.phone, done }); void heroParts(); sheetsAhead(); void begunAll().then(districtsHere);
+  /* (1.2 MB that only whoever walks or fights needs: after the files the street is built of, and in before he himself is) */ const floors = districtsIn.then(() => waysOf(now.city)); floors.catch(() => undefined); /* (and then whoever comes in first after the cover) */ void Promise.all([floors, host.screen.wear.scans.all]).then(() => { beginsNext(from, { phone: host.told.phone, done }); }, () => undefined);
+  const land = landOf(now.city), rails = edgesOf(now.city), { file, built, roofs } = await takes(); took('file'); hollows(built.geo.solids); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
   const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
   if (clock > 8 && clock < 16) day.now = 'noon';
-  const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.lit)), { renderer, camera, tier, seen, ways: await floors, land: await land }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
+  const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.lit)), { renderer, camera, tier, seen, land: await land }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
   ground.phys.addStatic(await rails); /* (`air`: the page keeps its cover until the lamps are in. It asked for this and got nothing in the city: a place he came to for the first time stood there unlit for four seconds) */ const light: OneLight & { air: { readonly came: boolean } } = { dusk() {}, blackout() {}, back() {}, reset() {}, air: { get came() { return dress.air.came && dress.air.light.still; } } };
   let game: OneGame | null = null, added = 0;
   // (the flash of his steel stands there from the start: a lamp that comes in with him would have every shader written again)
@@ -80,7 +81,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   };
   looksThrough(camera); const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await near; took('round'); void onRoofs.hangs(roofs, () => dress['thins']('cloth', async () => dress['wind'](clothMaterial(await clothSheet())))).catch((e: unknown) => { console.warn('no washing on the roofs:', e); });
-  dress.settled(); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), /* (nobody is ever set back for leaving a district: the whole cube is his. The owner, 23 December 2026) */ tick: (h) => ground.tick(h) }, host.drift, host.input, host.told, mark); took('hero');
+  const ways = await floors; if (ways) await ground.guides(ways, from); took('ways'); dress.settled(); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), /* (nobody is ever set back for leaving a district: the whole cube is his. The owner, 23 December 2026) */ tick: (h) => ground.tick(h) }, host.drift, host.input, host.told, mark); took('hero');
   cityIs(ground, { where: (p) => dress.zoneAt(p), beside: (p) => dress.besides(p), round: (p) => { const own = dress.first(p); if (own && !dress.all.has(own.id)) ground.hides(own, true); return dress.round(p); }, stands: (id) => dress.stands(id), anew, phone: host.told.phone, weather: shower, power: (id, on, secs) => dress.power(id, on, secs), indoors: (lamps, sunless, air) => { dress.indoors.room = lamps; dress.indoors.sunless = sunless; dress.indoors.own = air; }, lends: (lamps) => { dress.lent.lamps = lamps; } }); Object.assign(window, { __city: { ground, day, built, dress, behind, took: TOOK } });
   return game;
 }

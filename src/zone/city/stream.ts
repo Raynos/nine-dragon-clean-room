@@ -34,7 +34,7 @@ const laid = new WeakMap<Built, Cells>();
 export async function cellsAhead(built: Built, land: Land | null): Promise<void> { if (!laid.has(built)) laid.set(built, new Cells(built, land)); await Physics.ready(); }
 
 export class CityGround {
-  readonly place: Place; readonly nav = new TileNav(); private readonly wide: Wide | null; readonly stream: CellStream; readonly far: FarView<Mesh>;
+  readonly place: Place; readonly nav = new TileNav(); private wide: Wide | null = null; readonly stream: CellStream; readonly far: FarView<Mesh>;
   /** boxes whose plain pieces are not drawn: a district has its own look there (dress.ts) */
   private readonly hidden = new Map<string, readonly Box[]>();
   /** Is a piece of this cell hidden? The boxes that touch the cell are picked out once: most cells touch none, and one has up to 5,000 pieces */
@@ -64,20 +64,26 @@ export class CityGround {
   /** is what stood there out of the city just now (`clears`)? For a district that has drawn something of its own on it */
   isOut(p: Vec): boolean { for (const all of this.clear.values()) for (const { min, max } of all) if (p.x >= min.x && p.x <= max.x && p.y >= min.y && p.y <= max.y && p.z >= min.z && p.z <= max.z) return true; return false; }
   /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
-  private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, ways: Ways | null) {
+  private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null) {
     this.cleared = new Cleared(phys, (boxes) => cells.ids.filter((id) => boxes.some((b) => meets(id, b))));
-    this.place = new Place(phys); this.wide = ways ? new Wide(this.nav.far = new TileNav(), ways) : null;
+    this.place = new Place(phys);
     this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => this.fresh(id) }, {
-      add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); const t = ways?.tile(id); if (t) this.nav.put(id, t); },
+      add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); const t = this.ways?.tile(id); if (t) this.nav.put(id, t); },
       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); },
     });
     const ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b))]));
     this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || bare(b)).mesh; } }, drawing.whole(rooms), seen);
-    for (const id of ways?.ids ?? []) this.nav.gates(id, ways!.gates(id));
   }
-  static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; ways: Ways | null; /** cut beforehand */ land?: Land | null }): Promise<CityGround> {
+  private ways: Ways | null = null;
+  /** The floors of whoever walks: they come after the ground, and must be in before anybody is put on it. The ground that is in gets its own at once, the rest with its cell. What was shut meanwhile is shut in them too (ways/nav.ts) */
+  async guides(ways: Ways, at: Vec): Promise<void> {
+    const { nav } = this, rests = async (): Promise<void> => { if (performance.now() - t < 8) return; await new Promise((r) => setTimeout(r)); t = performance.now(); }; let t = performance.now(); this.ways = ways; this.wide = new Wide(nav.widens(), ways);
+    for (const id of ways.ids) { nav.gates(id, ways.gates(id)); const tile = this.drawing.has(id) ? ways.tile(id) : null; if (tile) nav.put(id, tile); await rests(); }
+    /* (those further off too, before the arrow asks) */ while (!this.wide.tick(at)) await rests();
+  }
+  static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; /** cut beforehand */ land?: Land | null }): Promise<CityGround> {
     const drawing = new Drawing(o.renderer, o.tier, o.camera); await drawing.use(look, o.tier);
-    const cells = laid.get(built) ?? new Cells(built, o.land); laid.delete(built); return new CityGround(await Physics.create(), cells, drawing, o.seen, o.ways);
+    const cells = laid.get(built) ?? new Cells(built, o.land); laid.delete(built); return new CityGround(await Physics.create(), cells, drawing, o.seen);
   }
 
   /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */

@@ -39,7 +39,7 @@ export const card: Card = {
   unpainted: [box(-30.6, 32.7, 225.98, 233, 82.5, 145.6), box(-30.6, 10, 232.9, 242, 94.4, 145.6), box(10, 32.7, 232.9, 242, 94.4, 145.6)],
   // From most of the square's deck one sees nothing of the hall, tried with the lens at 77 places: only in its north, where the deck ends, and by the
   // stair's hole. (A net lies over the square's opening. When that goes, this has to be looked at again.) On the roofs, higher up, it is drawn
-  unseen: [box(-34, 36, 250.2, 253.4, 99, 158), box(-34, 4, 250.2, 253.4, 91.5, 103), /* the streets south of the square, up to their roofs, and the terraces beside them: the square's houses stand between */ box(-46, 46, 250.2, 263, 160, 250)],
+  /* (where a new player starts, on the square: painted and counted, 24 December 2026, not one of its pixels is in his first view. Waited for, these two cost him 3 of 15 s at 20 Mbit) */ later: [{ min: { x: -5, y: 249, z: 86 }, max: { x: 0, y: 253, z: 91 } }], unseen: [box(-34, 36, 250.2, 253.4, 99, 158), box(-34, 4, 250.2, 253.4, 91.5, 103), /* the streets south of the square, up to their roofs, and the terraces beside them: the square's houses stand between */ box(-46, 46, 250.2, 263, 160, 250)],
   ways: [
     // (the square's card has the same door from its side)
     { at: { x: 13.6, y: 250, z: 90.7 }, facing: -Math.PI / 2, wide: 3.2, high: 3.4, to: 'dragon-gate' },

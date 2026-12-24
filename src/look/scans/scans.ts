@@ -12,6 +12,7 @@ import { decoders, type Idle } from '../../draw/idle';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { texture } from 'three/tsl';
 import { whole } from '../../core/ktx-cut';
+import { fetched, mbit } from '../../core/line';
 import { asked } from '../plain';
 import { finer, good, laid, RANK, sends, slices } from '../finer';
 import list from './sets.json';
@@ -49,7 +50,18 @@ export function place(into: { data: Uint8Array }[], from: { data: ArrayLike<numb
 
 /** The files alone need no graphics chip: asked for while that is still starting, 1.4 to 2.1 s on a first visit in which nothing was fetched (24 December 2026). Each is handed on once */
 const sent = new Map<string, Promise<Uint8Array<ArrayBuffer>>>(), first = (url: string | [low: string, sharp: string]): string => (typeof url === 'string' ? url : url[0]);
-export function scansAhead(ids: readonly string[]): void { for (const id of ids) for (const kind of KINDS) { const url = urls[`./files/${id}.${kind}.ktx2`]; if (!url || sent.has(first(url))) continue; const p = got(first(url)); p.catch(() => undefined); sent.set(first(url), p); } }
+function asks(ids: readonly string[]): void { for (const id of ids) for (const kind of KINDS) { const url = urls[`./files/${id}.${kind}.ktx2`]; if (!url || sent.has(first(url))) continue; const p = got(first(url)); p.catch(() => undefined); sent.set(first(url), p); } }
+/** On a slow line only the first LEAD of them come at once. The street is built without the others, and their 4 MB went before what it is built of: 1 s of a first visit at 20 and at 50 Mbit. On a fast one they come while the page
+ *  has nothing to do; asked for later they cost a second there (24 December 2026). The first ones tell which it is. `SLOW`: Mbit a second */
+const LEAD = 8, SLOW = 55; let turn: Promise<unknown> = Promise.resolve(), others: Promise<unknown> = turn;
+/** is his line one of those? False until the first files have told */ let slow = false; export const slowLine = (): boolean => slow;
+/** what the others wait for on a slow line, though never longer than `MOST` ms */
+export function scansAfter(what: Promise<unknown>, MOST = 20_000): void { turn = Promise.race([what.catch(() => undefined), new Promise((r) => { setTimeout(r, MOST); })]); }
+export function scansAhead(ids: readonly string[]): void {
+  const lead = ids.slice(0, LEAD), rest = ids.slice(LEAD); asks(lead);
+  const urlsOf = lead.flatMap((id) => KINDS.map((kind) => urls[`./files/${id}.${kind}.ktx2`])).filter((u) => !!u).map((u) => first(u!));
+  others = Promise.allSettled(urlsOf.map((u) => sent.get(u))).then(() => ((slow = mbit(urlsOf.map(fetched)) < SLOW) ? turn : undefined)).then(() => { asks(rest); });
+}
 /** (one that did not come ahead is asked for again) */
 const takes = (url: string): Promise<Uint8Array<ArrayBuffer>> => { const p = sent.get(url); sent.delete(url); return p ? p.catch(() => got(url)) : got(url); };
 
@@ -84,7 +96,8 @@ export class Scans {
   async add(ids: readonly string[]): Promise<void> { await this.all; await this.brings(ids); }
   private async brings(ids: readonly string[], one?: () => void): Promise<void> {
     const fresh = [...new Set(ids)].filter((id) => !this.here.has(id));
-    await Promise.all(fresh.map(async (id) => {
+    await Promise.all(fresh.map(async (id, n) => {
+      if (one && n >= LEAD) await others;
       const layer = layerOf(id), [colour, relief] = await Promise.all(KINDS.map((kind) => this.fetch(id, kind)));
       this.put('colour', colour, layer); this.put('relief', relief, layer);
       this.here.add(id); one?.();

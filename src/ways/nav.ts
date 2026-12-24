@@ -37,6 +37,7 @@ export class TileNav implements Nav {
   changes = 0;
   readonly trips = new Trips();
   /** the same floors further round him (wide.ts): what shuts here shuts there as well */ far: TileNav | null = null;
+  /** begins those, and shuts in them all that was shut here before */ widens(): TileNav { const far = this.far = new TileNav(); for (const c of this.closed) far.close(c.min, c.max, c.by, c.on, c.core); return far; }
 
   private static slot(id: CellId): number { const [i, j, k] = id.split(',').map(Number); return (i * CELLS + j) * CELLS + k; }
   put(id: CellId, t: Tile): void {

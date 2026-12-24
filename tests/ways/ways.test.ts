@@ -61,6 +61,10 @@ describe('routes in tiles', () => {
     nav.close(...box, 'x'); expect(nav.nearest(p, .6)).toBeNull(); nav.drop(id); nav.put(id, baked.tiles.get(id)!); expect(nav.nearest(p, .6)).toBeNull(); nav.open('x'); expect(nav.nearest(p, .6)).not.toBeNull();
   });
 
+  it('what was shut before the wider floors came is shut in them too, and opens in both', () => {
+    const nav = full(), p = v(9, level(3), 14), id = cellOf(p.x, p.y, p.z), far = (): Vec | null => nav.far!.nearest(p, .6);
+    nav.close(v(8, level(3) - .5, 13), v(10, level(3) + .5, 15), 'x'); nav.widens().put(id, baked.tiles.get(id)!); expect(far()).toBeNull(); nav.open('x'); expect(far()).not.toBeNull();
+  });
   it('what has fallen is shut at once, he goes round it, and the tile felt anew takes its place', async () => {
     const nav = full(), a = v(-20, level(3), 14), b = v(20, level(3), 14), straight = long(a, nav.path(a, b)!);
     // a strip across the street falls, all but its far end

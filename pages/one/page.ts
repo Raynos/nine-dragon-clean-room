@@ -62,6 +62,7 @@ import { newerHere } from './newer';
 import { AMID, ANEW, arrived, FROM, NOW, Pause, paused, wipe, STAY, STOOD, WORLD } from './pause';
 import { verdict } from './rules';
 import { Spent } from './spent';
+import { scansAfter } from '../../src/look/scans/scans';
 import { Screen } from './stage';
 import { Steady } from '../../src/draw/steady';
 import { play } from '../../src/look/finer';
@@ -124,7 +125,7 @@ async function boot(): Promise<void> {
   const first: Goes = asked !== null ? { place: asked in PLACES ? asked : ARRIVES } : stays({ mission: q.has('m') ? `m${Number(q.get('m'))}` : q.has('at') || q.has('new') ? 'm1' : shelf?.getItem('mission') ?? 'm1', at: q.get('at') ?? undefined, fresh: q.has('new') || !!ask });
   /* (the district he comes into: by the name he travels by, else where he stood last, else the square) */ if (first.place === ARRIVES) { const at = document.getElementById('first'), by = partOf(ARRIVES, shelf?.getItem('spot')), own = stood?.place === ARRIVES ? whose(stood.at, null) : null, part = by !== ARRIVES ? by : own ? own.partOf ?? own.id : 'dragon-gate'; if (at) { at.dataset.place = part; at.firstElementChild!.textContent = placeName(part); document.title = `Nine Dragon: ${placeName(part)}`; } }
   // (both at once: the one waits for the graphics chip and the surfaces, the other for its files. The city's own file meanwhile as well)
-  /** the city's file and the shapes of the districts he comes into, side by side and before anything else is asked for */ const soon = (to: Goes): void => { if (to.place !== 'city') return; /* (a mission he has just finished may have opened a district) */ settle(done); void import('../../src/zone/city/early').then((m) => m.early({ phone: coarse, done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null })).catch(() => undefined); }; soon(first);
+  /** the city's file and the shapes of the districts he comes into, side by side and before anything else is asked for */ const soon = (to: Goes): void => { if (to.place !== 'city') return; /* (a mission he has just finished may have opened a district) */ settle(done); scansAfter(import('../../src/zone/city/early').then((m) => m.early({ phone: coarse, done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null }))); }; soon(first);
   const missionAt = (g: Goes): Promise<Mission> => missionOf(g.place !== undefined ? PLACES[g.place].mission : g.mission!), [screen] = await Promise.all([Screen.open(canvas, q), missionAt(first)]); step('screen');
   let now: Stay | null = null; const kept = new KeptPlaces(most(coarse), () => !(now?.game as OneGame | null | undefined)?.fight.fighting);
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), spoken = ctx?.createGain(), voices = ctx && new Voices(ctx, takesOf, spoken); if (spoken) { spoken.connect(ctx!.destination); onSettings((v) => { spoken.gain.value = v.speech * v.master; }); } if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { if (!pause.on) void ctx!.resume(); }); }

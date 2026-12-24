@@ -1,7 +1,7 @@
 // The page goes on with the first surface, and the cover waits for the last.
 import * as THREE from 'three/webgpu';
 import { expect, it, vi } from 'vitest';
-import { SCANS, Scans } from '../../src/look/scans/scans';
+import { SCANS, Scans, scansAfter, scansAhead } from '../../src/look/scans/scans';
 
 const ids = SCANS.map((s) => s.id), renderer = { isWebGPURenderer: true, hasFeature: () => false } as unknown as THREE.WebGPURenderer;
 const picture = (n: number): THREE.CompressedTexture => new THREE.CompressedTexture([{ data: new Uint8Array(4).fill(n), width: 2, height: 2 }] as never, 2, 2);
@@ -14,3 +14,9 @@ it('ends with the first surface, in a picture with room for all; each of the oth
 });
 it('whoever waits for all hears of one that never comes', async () => { const got = comes((id) => (id === ids[0] ? 1 : 20), ids[5]), s = await Scans.begin(renderer, ids); await expect(s.all).rejects.toThrow('did not come'); got.mockRestore(); });
 it('if none comes at all, so does whoever began it', async () => { const got = vi.spyOn(Scans.prototype as unknown as { fetch(): Promise<never> }, 'fetch').mockRejectedValue(new Error('no network')); await expect(Scans.begin(renderer, ids)).rejects.toThrow('no network'); got.mockRestore(); });
+it('on a slow line all but the first eight wait for what the street is built of, and are asked for once', async () => {
+  const asked: string[] = [], soon = () => new Promise((r) => { setTimeout(r, 20); }); let come = (): void => undefined;
+  vi.stubGlobal('location', { href: 'https://a.test/' }); vi.stubGlobal('fetch', async (u: string) => { asked.push(u); return { ok: true, arrayBuffer: async () => new ArrayBuffer(8) }; });
+  /* 16 files of 120 kB in 0.8 s: 19 Mbit */ const told = vi.spyOn(performance, 'getEntriesByName').mockReturnValue([{ responseStart: 100, responseEnd: 900, transferSize: 120_000 }] as never);
+  scansAfter(new Promise<void>((r) => { come = r; })); scansAhead(ids); await soon(); expect(asked).toHaveLength(16); come(); await soon(); expect(asked).toHaveLength(ids.length * 2); expect(new Set(asked).size).toBe(asked.length); told.mockRestore(); vi.unstubAllGlobals();
+});

@@ -47,6 +47,7 @@ export interface Card {
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** Where the lens may be without seeing anything of it, such as the deck over a hall: there it is in, but not drawn, and its people rest. Boxes that
    *  touch have to overlap by more than 2 m */ unseen?: readonly Box[];
+  /** Whoever is put down in one of these does not wait for it: nothing of it is in his first view, though it may be once he turns round. It comes as soon as the cover is gone, and the city's own front stands there till then */ later?: readonly Box[];
   /** Where a leap over a railing at a drop is meant, the railing inside these boxes: tests/zone/rails-hold.test.ts lets it be. Everywhere else an unseen edge holds him (`edge`) */ leaps?: readonly Box[];
   /** Where it runs on into another one without a gate between them, for the way on foot (road.ts) */ joins?: readonly { at: Vec; to: string; /** behind it no floor leads down on foot: so many m more to whatever lies lower there */ round?: number }[];
   /** Where he rides from one of its floors to another and nothing leads there on foot, a cage or a hoist: its two ends. The arrow leads him to the one on his side (../open/road.ts) */ rides?: readonly (readonly [Vec, Vec])[];
@@ -100,8 +101,9 @@ export const away = (p: Vec, { min, max }: Box): number => Math.hypot(Math.max(m
 
 /** Is it drawn, with the lens there? What is drawn goes only once the lens is 1 m deep in what hides it, so that it does not flicker at an edge */
 export const seen = ({ unseen = [] }: Pick<Card, 'unseen'>, { x, y, z }: Vec, was: boolean): boolean => !unseen.some(({ min, max }) => Math.min(x - min.x, max.x - x, y - min.y, max.y - y, z - min.z, max.z - z) > (was ? 1 : 0));
-/** Nothing of it is seen by whoever is put there, wherever the lens goes round him: 5 m each way, a little over his head. (What lies far under his feet he does wait for: the Well took 0.3 to 0.5 s of the first steps when it came after them, 24 December 2026) */
-export const hidden = (c: Pick<Card, 'unseen'>, { x, y, z }: Vec): boolean => [[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]].every(([a, b]) => !seen(c, { x: x + a!, y: y + 2, z: z + b! }, false));
+const comesLater = (c: Pick<Card, 'later'>, { x, y, z }: Vec): boolean => (c.later ?? []).some(({ min, max }) => x > min.x && x < max.x && y > min.y && y < max.y && z > min.z && z < max.z);
+/** Nothing of it is seen by whoever is put there, wherever the lens goes round him: 5 m each way, a little over his head. Or its card says that it may come after him (`later`) */
+export const hidden = (c: Pick<Card, 'unseen' | 'later'>, { x, y, z }: Vec): boolean => comesLater(c, { x, y, z }) || [[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]].every(([a, b]) => !seen(c, { x: x + a!, y: y + 2, z: z + b! }, false));
 
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });
 /** `?fence=0`, on a development server only: no district counts as open, nor after a mission (`after`). Then there is no border (edge.ts), for whoever builds */
@@ -127,6 +129,8 @@ export const whose = (p: Vec, was: string | null, all: readonly Card[] = CARDS):
 const kept = new Map<string, Looks>();
 /** looks begun before their city stood; each is handed on once */
 const begun = new Map<string, Promise<Looks>>();
+/** all that is begun now has come, or never will */
+export const begunAll = (): Promise<unknown> => Promise.allSettled([...begun.values()]);
 /** whom he waits for when he is put to a spot: the district he stands in, or else the nearest, and then whatever stands right beside it and can be seen from there (dress.ts) */
 export function awaited(at: Vec): Card[] {
   const open = CARDS.filter((c) => c.open), far = (c: Card): number => away(at, c.box), near = (a: Card, b: Card): number => far(a) - far(b), own = whose(at, null) ?? CARDS.filter((c) => far(c) < NEAR).sort(near)[0];
@@ -136,6 +140,10 @@ export function awaited(at: Vec): Card[] {
  *  the way to the server and back (24 December 2026). Once the cards are settled */
 export function begins(at: Vec, o: Asked): void {
   for (const { id } of awaited(at)) { if (kept.has(id) || begun.has(id)) continue; const look = looksOf(id, o); look.catch(() => {}); /* (whoever asks for it hears of it) */ begun.set(id, look); }
+}
+/** the nearest of those that come after him (`later`), once all he waits for is on the page and the line has nothing to do: at 20 Mbit it stood 3 s sooner */
+export function beginsNext(at: Vec, o: Asked): void {
+  const c = CARDS.filter((x) => x.open && comesLater(x, at)).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; if (!c || kept.has(c.id) || begun.has(c.id)) return; const look = looksOf(c.id, o); look.catch(() => {}); begun.set(c.id, look);
 }
 export const looksOf = async (id: string, o: Asked): Promise<Looks> => {
   const early = begun.get(id); if (early) { begun.delete(id); return early; }
