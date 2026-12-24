@@ -30,6 +30,9 @@ const ROWS: readonly Row[] = M17, nth = (id: string | undefined): number => ROWS
 /** by beat, where that isn't its place's own: where he is put, and where he goes on with it */
 const PUTS: Partial<Readonly<Record<M17Beat, string>>> = { coat: 'start', hold: 'asks', figure: 'asks', chorus: 'asks', chair: 'chair', stair: 'start', ho: 'table', doors: 'start', 'on-her-back': 'doors', 'long-cell': 'long', footbridge: 'bridge', before: 'over', cut: 'pool', draw: 'pool', break: 'pool', hers: 'pool', stamp: 'lawn', 'leave-it-off': 'lawn' };
 const ON_BRIDGE = nth('footbridge'), waits = (b: Row): Vec => (b.place !== 'garden' || nth(b.id) < ON_BRIDGE ? BACK_AT[b.place] : nth(b.id) === ON_BRIDGE ? BACK_AT.bridge : BACK_AT.lawn);
+/** Mission 16 leaves him on the high roof at the footbridge's end. Whoever comes back there later finds no way on foot: the roof lies 2 m under Cloud Gardens, whose balustrade holds him. So for him it
+ *  begins up there, over that roof */
+export const BALUSTRADE: Vec = { x: 207.2, y: 412.03, z: -137.6 }; const onRoof = (p: Vec): boolean => p.z < -140 && p.x < 205.9 && p.y > 408.5, UP_THERE = 'Go to the long balustrade in Cloud Gardens, over the footbridge\u2019s end';
 /** m: so far from there he has walked away; in a room of its own he can't */ const AWAY: Readonly<Record<Place, number>> = { ledge: 1e9, ballroom: 55, garden: 62, cells: 1e9 };
 const MARKS: Readonly<Record<Place, Readonly<Record<string, Mark>>>> = { ledge: LEDGE_MARKS, ballroom: HALL_MARKS, garden: GARDEN_MARKS, cells: CELL_MARKS };
 const START: Readonly<Record<M17Beat, Beat>> = { cloud, coat, hold, figure, chorus, chair, stair, ho, doors, 'on-her-back': onHerBackBeat, 'long-cell': longCell, footbridge: footbridgeBeat, before, cut, draw, break: breaks, hers, stamp, 'leave-it-off': leaveItOff };
@@ -85,10 +88,10 @@ function plays(t: Tools, it: Here): void {
 
 const SAYS: Readonly<Record<Place, string>> = { ledge: 'Go to the foot of the towers, where the footbridge ends', ballroom: 'Go back to the ballroom\u2019s door on the red bridge', garden: 'Go back into Cloud Gardens', cells: 'Go back to the iron door in Cloud Gardens' };
 function act(t: Tools): Act {
-  const it = all.get(t)!, { o } = t, row = (): Row => rowOf(o.visit.file.mine.get(beatPart).at[ID]), goes = (): void => { void (o.covered?.(() => { plays(t, it); }) ?? plays(t, it)); };
-  const offer = { id: 'the cut', get at() { return waits(row()); }, reach: 2.6, get word() { return row().place === 'ledge' ? 'Go up into the cloud' : 'Go on: The Cut'; }, press: goes };
+  const it = all.get(t)!, { o } = t, row = (): Row => rowOf(o.visit.file.mine.get(beatPart).at[ID]), begins = (): Vec => (row().place === 'ledge' && !onRoof(o.game.hero.pos) ? BALUSTRADE : waits(row())), goes = (): void => { void (o.covered?.(() => { plays(t, it); }) ?? plays(t, it)); };
+  const offer = { id: 'the cut', get at() { return begins(); }, reach: 2.6, get word() { return row().place === 'ledge' ? 'Go up into the cloud' : 'Go on: The Cut'; }, press: goes };
   return {
-    says: () => (it.beats ? null : SAYS[row().place]), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : waits(row())),
+    says: () => (it.beats ? null : begins() === BALUSTRADE ? UP_THERE : SAYS[row().place]), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : begins()),
     tick() { const { pos, dead } = o.game.hero, b = row(); if (far(pos, waits(b)) < MAKES) void makes(t, it, b.place); for (const r of Object.values(it.rooms)) r.tick(); if (it.beats || !o.calm || dead) return; if (it.again) { it.again = false; goes(); } },
   };
 }
