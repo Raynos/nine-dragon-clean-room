@@ -11,7 +11,7 @@
 // What a page does by the wall clock (it loads, a voice speaks, a film runs) is not held, and the walk never goes faster than that clock.
 //
 // A WALK exports its parts, [name, most seconds, async (w) => ...], as default. The first part opens the page, with w.open() or w.arrives('kite-roofs/stop'); one that fails or takes too long doesn't stop the next.
-//   export const save = 'after-mission-6'     a save of tools/saves (without it he is new), with   export const as = { level: 17, coins: 600 }
+//   export const save = 'after-mission-6'     a save of tools/saves (without it he is new), with   export const as = { level: 17, coins: 600, learned: ['slide'] }
 //   export const opens = ['kite-roofs']       districts that are still shut and are opened for this walk alone
 //   export const reads = [['src/districts/west-market/where.ts', 'SHUT: boolean = true', 'SHUT: boolean = false']]   and a smaller thing that is shut: there, one text for another
 //   export const sets = [['src/zone/open/x.ts', 'closed: true, ', '']]   words of the game that are others for this walk alone: for what is still shut in another way
@@ -90,8 +90,8 @@ const browser = await pw.chromium.launch({ executablePath, args: ['--use-mock-ke
 /** the save he begins with */
 let row = null, kept = { cookies: [], origins: [] };
 if (walk.save) {
-  const file = JSON.parse(readFileSync(join(HERE, 'saves', `${walk.save}.json`), 'utf8')), all = structuredClone(file.kept), { level, coins } = walk.as ?? {}; ({ row } = file);
-  for (const [k, v] of Object.entries(all)) if (/\.hero\.1(\.was)?$/.test(k)) { const { person, gear } = v.parts; if (level) { Object.assign(person, { level, told: level, xp: 0 }); for (const g of Object.values(gear?.worn ?? {})) g.level = level; } if (coins !== undefined) person.coins = coins; }
+  const file = JSON.parse(readFileSync(join(HERE, 'saves', `${walk.save}.json`), 'utf8')), all = structuredClone(file.kept), { level, coins, learned } = walk.as ?? {}; ({ row } = file);
+  for (const [k, v] of Object.entries(all)) if (/\.hero\.1(\.was)?$/.test(k)) { const { person, gear } = v.parts; if (level) { Object.assign(person, { level, told: level, xp: 0 }); for (const g of Object.values(gear?.worn ?? {})) g.level = level; } if (coins !== undefined) person.coins = coins; /* (what the bosses have taught him) */ if (learned) v.parts.moves.learned = learned; }
   kept.origins = [{ origin: new URL(ORIGIN).origin, localStorage: Object.entries(all).map(([name, v]) => ({ name, value: typeof v === 'string' ? v : JSON.stringify(v) })) }];
 }
 

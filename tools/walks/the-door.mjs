@@ -2,7 +2,8 @@ import { mission } from '../zone/mission-kit.mjs';
 // Mission 3, The Door, in the city by real keys, from the foot of the last flight but one under Red Door to the knock at the new door. Each part goes on where the one before it ended,
 // so the whole of it is one walk; in the middle the page is shut and opened again. tests/one/m3-keys.ts plays. No picture is drawn.
 const HANDS = 'tests/one/m3-keys.ts', M = mission({ id: 'm3', hands: HANDS, open: true }), { story, plays } = M;
-export const save = 'after-mission-2', url = M.page, brings = [HANDS];
+// (the save knows the Stop already, which nobody can after mission 2: with it Kang fell to these hands while no true player could beat him)
+export const save = 'after-mission-2', as = { learned: ['slide'] }, url = M.page, brings = [HANDS];
 export default M.parts([
   ['Yun', 150, async (w) => {
     if (!(await w.open(M.page))) return; const v = await w.until((q) => q.use === 'Talk to Yun', 60); if (!w.check('Yun waits on the stair', v.use === 'Talk to Yun', w.text(v))) return;
