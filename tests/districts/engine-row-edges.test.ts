@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { card } from '../../src/districts/engine-row/card';
-import { GANGWAY } from '../../src/districts/engine-row/edge';
+import { GANGWAY, bolted } from '../../src/districts/engine-row/edge';
 import { HOUSES } from '../../src/districts/engine-row/plan';
 import { shapes } from '../../src/districts/engine-row/shapes';
 import { BACK, ENGINES, LIP, ROAD, SHEDS, STAIR, by, type V2 } from '../../src/districts/engine-row/where';
@@ -35,7 +35,7 @@ function city(): Solid[] {
   return out;
 }
 let place: Place; const from = { x: -225.6, y: ROAD + .1, z: -146 };
-beforeAll(async () => { const s = shapes({ phone: false }); place = new Place(await Physics.create(), { solids: [...city(), /* (the stair's gate, as if it were shut: behind it is ../last-stair, which isn't here) */ ...card.ways!.filter((w) => w.to === 'last-stair').map(gateSolid), ...(process.env.NO_EDGES ? s.ground!.solids.filter((q) => !(q as Solid).edge) : s.ground!.solids), /* (the sky cable's landing, its gate shut) */ ...(SKY ? [...landing(), ...barred(0)] : [])], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries(); }, 60_000);
+beforeAll(async () => { const s = shapes({ phone: false }); place = new Place(await Physics.create(), { solids: [...city(), /* (the stair's gate, as if it were shut: behind it is ../last-stair, which isn't here) */ ...card.ways!.filter((w) => w.to === 'last-stair').map(gateSolid), ...(process.env.NO_EDGES ? s.ground!.solids.filter((q) => !(q as Solid).edge) : s.ground!.solids), ...bolted(), /* (the sky cable's landing, its gate shut) */ ...(SKY ? [...landing(), ...barred(0)] : [])], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries(); }, 60_000);
 
 type How = 'runs' | 'jumps' | 'twice' | 'sprints';
 /** from a place, `secs` long the same way (rad): how deep does he fall, and where is he then */
@@ -68,6 +68,13 @@ describe('the edge of Engine Row', () => {
   it('lets him leave with the umbrella open', () => { expect(Number(tries({ x: -225, y: ROAD + .1, z: -140 }, Math.PI / 2, 'jumps', 3, true).at.split(',')[0])).toBeGreaterThan(-221); }, 60_000);
 });
 
+it('the deck behind the sixth engine: he comes in where the gate was, and stays on it on all three sides', async () => {
+  const shut = place; place = new Place(await Physics.create(), { solids: [...city(), ...shapes({ phone: false }).ground!.solids], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries();
+  try {
+    const inside = tries({ x: -240, y: ROAD + .1, z: -106.4 }, -Math.PI / 2, 'runs', 2.4); expect(inside.fell).toBeLessThan(.3); expect(Number(inside.at.split(',')[0])).toBeLessThan(-243);
+    fell.length = 0; for (const [x, z, a] of [[-245, -106, 180], [-248, -106, 200], [-248, -90.6, 0], [-247, -90.4, 12], [-247.6, -98, -90], [-247.8, -103, -70], [-247.8, -92, -115]] as const) for (const how of HOWS) tell(`${x}, ${z}, ${a} deg, ${how}`, tries({ x, y: ROAD + .1, z }, a * Math.PI / 180, how)); expect(fell).toEqual([]);
+  } finally { place = shut; }
+}, 120_000);
 it('is open: every spot of it is inside, and one way leads out of it on foot, the stair out of the gorge', () => {
   const mine = () => CARDS.find((c) => c.id === card.id)!; expect(mine().open).toBe(true); const e = new Edge([mine()]);
   for (const [k, { at }] of Object.entries({ ...mine().spots, ...zone.spots })) expect(e.inside(at), k).toBe(true); expect(closed([mine()], () => true), 'no shutter').toEqual([]);

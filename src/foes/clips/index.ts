@@ -68,6 +68,8 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   siu: { rest: 'siu_closed', blows: { snap: 'siu_snap', back: 'siu_back', fall: 'siu_fall' }, stances: { hooks_closed: 'siu_closed', hooks_open: 'siu_open', opened: 'siu_opened', leaps: 'siu_leaps', on_post: 'siu_perches', crossed: 'siu_crossed' }, glances: ['string'], perched: ['on_post', 'leaps'], lies: 'done' },
   // (her rules: foes/bosses/yiu.ts; she falls and brakes in one blow)
   yiu: { rest: 'yiu_stands', blows: { hook: 'yiu_hook', butt: 'yiu_butt', weight: 'yiu_weight', brake: 'yiu_brake' }, stances: { lever: 'yiu_lever', falls: 'yiu_lever', open: 'yiu_open', sits: 'yiu_sits', done: 'yiu_done' }, heavy: { lever: 'yiu_heavy' } },
+  // (her rules: foes/bosses/fung.ts. The bar is as long as she is: she has the clips of those who hold the like)
+  fung: { rest: 'yiu_stands', blows: { bar: 'yiu_hook', claw: 'yip_long', heel: 'yiu_butt', round: 'fok_sweep' }, stances: { heaves: 'yiu_lever', open: 'yiu_open', listens: 'yiu_stands', done: 'yiu_done' }, heavy: { heaves: 'yiu_heavy' } },
   // (her rules: src/one/m14/lin.ts)
   lin: { rest: 'lin_stands', blows: { cut: 'lin_cut' }, stances: { stands: 'lin_stands', sees: 'lin_sees', comes: 'lin_sees', open: 'lin_open', met: 'lin_met', done: 'lin_done', jab: 'lin_jab' } },
   tollgun: { rest: 'toll_shot', calm: ['toll_leans'], blows: { toll: 'toll_shot', club: 'toll_club' } },
@@ -113,6 +115,7 @@ export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number
   fok: [{ id: 'stave', wind: 0.95, recover: 0.6, reach: 4.7 }, { id: 'sweep', wind: 1.1, recover: 0.6, reach: 4.7 }, { id: 'glare', wind: 1.25, recover: 0.3, reach: 8 }],
   siu: [{ id: 'snap', wind: 0.85, recover: 0.12, reach: 2.6, lunge: 0.7 }, { id: 'back', wind: 0.55, recover: 0.4, reach: 2.6, lunge: 0.7 }, { id: 'fall', wind: 1.25, recover: 0.4, reach: 1.7 }],
   yiu: [{ id: 'hook', wind: 1.05, recover: 0.5, reach: 2.7, lunge: 0.5 }, { id: 'butt', wind: 0.75, recover: 0.4, reach: 2, lunge: 0.3 }, { id: 'weight', wind: 1.9, recover: 0.2, reach: 8 }, { id: 'brake', wind: 2.4, recover: 0.2, reach: 12 }],
+  fung: [{ id: 'bar', wind: 1, recover: 0.7, reach: 2.8, lunge: 0.5 }, { id: 'claw', wind: 1.05, recover: 0.7, reach: 2.6, lunge: 2.6 }, { id: 'heel', wind: 0.72, recover: 0.7, reach: 2.5 }, { id: 'round', wind: 1.2, recover: 1, reach: 3.1 }],
   shek: [{ id: 'high', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'low', wind: 1.15, recover: 0.35, reach: 5 }, { id: 'shoulder', wind: 0.75, recover: 0.6, reach: 1.9 }],
 };
 

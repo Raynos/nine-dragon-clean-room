@@ -1,0 +1,10 @@
+{
+  "id": "fung/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Fung, Engine Row",
+  "hears": "near",
+  "steps": [
+    { "id": "ladder", "who": "fung", "text": "That's the way down.", "tone": "signed, no voice" }
+  ],
+  "skip": ""
+}

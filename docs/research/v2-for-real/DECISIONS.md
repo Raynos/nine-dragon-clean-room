@@ -570,3 +570,10 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   street itself, where there is no other way: up to level 17 they let him by until he strikes one of them. And a gang
   three levels or more above him lets him go after 25 m instead of 55, everywhere. Asked in every place that
   keeps its own level, of the ways of missions 2 to 10 and 14 to 20 as far as the arrow leads on foot: no other was met.
+- **Fung waits behind Engine Row's bolted gate** (the builder's own choice): an iron deck over the west cliff,
+  the drum she brakes the sixth wheel with, and three boxes to climb. The gate is
+  unbolted once the story has ended, and she can be fought from then on. The script's third camp, the drones, is not
+  there: nothing hovers in the row. So the company gate slows her wheel, and the students' yard makes the deck grip.
+  The script's net under the rail would hang outside the cube, so there is none: the rail holds him, as everywhere.
+  Beaten, she lets the sixth wheel turn, slowly; until then it stands. The other wheels go on as they are: what the row
+  is like after the ending isn't decided. She talks with her hands: her lines are written and have no voice.

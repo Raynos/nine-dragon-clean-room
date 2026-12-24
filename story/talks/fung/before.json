@@ -1,0 +1,13 @@
+{
+  "id": "fung/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Fung, Engine Row",
+  "hears": "near",
+  "steps": [
+    { "id": "never", "who": "fung", "text": "Twenty-six years. It never stopped once.", "tone": "signed, no voice" },
+    { "id": "had", "who": "tao", "text": "I had to.", "tone": "flat" },
+    { "id": "hat", "who": "fung", "text": "Take the hat off. I can't see your mouth.", "tone": "signed, no voice" },
+    { "id": "had-again", "who": "tao", "text": "I had to.", "tone": "slower, so that she can read it" }
+  ],
+  "skip": ""
+}

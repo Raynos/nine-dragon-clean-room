@@ -6,10 +6,12 @@ import type { Extra, Game } from '../../../pages/one/types';
 import { Ride, drawn } from '../../core/rides';
 import { Shape } from '../../look/parts/shape';
 import type { Belt } from '../../move/catches';
-import { HEARD, WIND, Wheel, passed } from './beat';
+import { HEARD, STEP, WIND, Wheel, passed } from './beat';
 import { IRON, OCHRE, RED, WOOD, wheel } from './engine';
 import { BEAM_AT, FALLS, PULLEY_AT, beam, lifted, pulley } from './forge';
-import { BEFORE, BRAKE, DECK, ENGINES, FIVE, GUST, HUB, LIFT, RADIUS, ROAD, by } from './where';
+import { SIX } from './plate';
+import { leaf } from './six';
+import { BEFORE, BRAKE, DECK, ENGINES, FIVE, GATE, GUST, HUB, LIFT, RADIUS, ROAD, SHELF, by } from './where';
 
 const RAD = Math.PI / 180, UP = new THREE.Vector3(0, 1, 0), OUT = new THREE.Vector3(0, 0, 1), SIDE = new THREE.Vector3(1, 0, 0);
 /** m/s of the board while its wheel turns freely */
@@ -17,7 +19,7 @@ const CLIMBS = 1.7;
 export interface Moving { movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; things: THREE.Object3D[]; draw(dt: number): void; begin(game: Game): Extra; brakes(on: boolean): boolean; readonly wheels: readonly Wheel[]; end(): void }
 
 /** `late`: mission 18 is done, and engine three has stopped for good */
-export function moving(late = false): Moving {
+export function moving(late = false, ended = false): Moving {
   const wheels = ENGINES.map((e, i) => new Wheel(e.id, e.stands || (late && e.id === 'three') ? 0 : 1, i * 1.7)), five = wheels[ENGINES.indexOf(FIVE)]!, foot = by(FIVE, LIFT.u, LIFT.v, ROAD + .12), q = new THREE.Quaternion(), r = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
   let ride: Ride | null = null, pulled = 0;
   const lever = new Shape(); lever.box([-.05, 0, -.05], [.05, 1.35, .05], IRON, { bevel: .01 }); lever.tube([[0, 1.3, 0], [0, 1.66, 0]], .055, RED, 10, true); lever.box([-.16, -.12, -.12], [.16, .12, .12], IRON, { bevel: .02 });
@@ -36,6 +38,8 @@ export function moving(late = false): Moving {
     movers: [
       ...ENGINES.map((e, i) => ({ shape: wheel(), at: (_: number, m: THREE.Matrix4): void => { q.setFromAxisAngle(UP, e.turn * RAD).multiply(r.setFromAxisAngle(OUT, -wheels[i]!.turned)); m.compose(p.set(...by(e, 0, BEFORE, HUB)), q, one); } })),
       { shape: lever, at: (_, m) => { q.setFromAxisAngle(UP, BRAKE.turn * RAD).multiply(r.setFromAxisAngle(new THREE.Vector3(1, 0, 0), (pulled - .5) * .9)); m.compose(p.set(BRAKE.x, ROAD + .55, BRAKE.z), q, one); } },
+      // the leaf of the gate to the sixth engine's deck: bolted, or turned back against the parapet
+      { shape: leaf(), at: (_, m) => { m.compose(p.set(GATE.x, SHELF, GATE.z + GATE.wide / 2), q.setFromAxisAngle(UP, ended ? 173 * RAD : 0), one); } },
       // the forge's hammer and its wheel, which engine five turns
       { shape: beam(), at: (_, m) => { m.compose(p.set(...BEAM_AT), q.setFromAxisAngle(SIDE, -lifted(five.beat, five.pace)), one); } }, { shape: pulley(), at: (_, m) => { m.compose(p.set(...PULLEY_AT), q.setFromAxisAngle(SIDE, five.turned * 5), one); } },
       { shape: gate, at: (_, m) => { m.compose(p.set(gateAt[0], gateAt[1] - sunk * 1.25, gateAt[2]), q.setFromAxisAngle(UP, FIVE.turn * RAD), one); } },
@@ -47,7 +51,7 @@ export function moving(late = false): Moving {
         const rises = i >= S - 4, life = rises ? 1.1 + (i % 3) * .3 : .32 + (i * 37 % 11) * .03, s = rises ? (coals + i * .77) % (life * 2.6) : since, a = i * 2.399 + (rises ? Math.floor((coals + i * .77) / (life * 2.6)) : blows) * 1.7, out = rises ? .12 : .6 + (i * 53 % 17) * .1, up = rises ? .75 : 1.1 + (i * 29 % 13) * .13, fall = rises ? .1 : 4.9, is = s < life;
         p.set(BEAM_AT[0] + (rises ? -.9 : 0) + Math.sin(a) * out * s, (rises ? ROAD + 1.02 : ROAD + .87) + up * s - fall * s * s, BEAM_AT[2] + (rises ? .24 : .9) + Math.cos(a) * out * s); way.set(Math.sin(a) * out, up - 2 * fall * s, Math.cos(a) * out).normalize(); sparks.setMatrixAt(i, at.compose(p, q.setFromUnitVectors(OUT, way), size.setScalar(is ? 1 - s / life * .7 : 0)));
       } sparks.instanceMatrix.needsUpdate = true;
-      for (const w of wheels) w.tick(dt); pulled += ((five.braked ? 1 : 0) - pulled) * Math.min(1, dt * 6); sunk += ((ride?.at === 1 ? 1 : 0) - sunk) * Math.min(1, dt * 8);
+      for (const w of wheels) if (w.id === 'six' && SIX.pace !== null) w.turned += STEP * SIX.pace * dt; else w.tick(dt); pulled += ((five.braked ? 1 : 0) - pulled) * Math.min(1, dt * 6); sunk += ((ride?.at === 1 ? 1 : 0) - sunk) * Math.min(1, dt * 8);
       const k = five.shadow, wind = five.gust; shade.visible = k !== null; if (k !== null) { shade.position.set(-231 + k * 9, ROAD + .035, -105); shade.rotation.y = (.5 - k) * .5; }
       for (let i = 0; i < N; i++) { flown[i] = (flown[i]! + dt * (.03 * five.pace + wind * .16 * (.7 + (i % 5) * .12))) % 1; const f = flown[i]!, up = .05 + (wind > .4 ? Math.abs(Math.sin(f * 19 + i)) * .8 : 0); q.setFromEuler(new THREE.Euler(f * 23 + i, i, f * 17)); chaff.setMatrixAt(i, at.compose(p.set(-224.6 - (i % 7) * .72, ROAD + up, -111 + f * 16), q, one)); } chaff.instanceMatrix.needsUpdate = true;
     },

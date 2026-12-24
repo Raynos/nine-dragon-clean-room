@@ -9,5 +9,6 @@
   "szeto": { "planks": "sparrow-town-below.patrol", "lamps": "sparrow-town-below.night", "rifle": "sparrow-town.strip" },
   "yeung": { "servants": "four-towers.names", "blade": "four-towers.blades" },
   "kwok": { "pass": "golden-carp.lodging", "cold": "golden-carp.gaming" },
-  "pui": { "after": "m2", "pump": "night-market.water-post", "roof": "night-market.lock-up", "joins": "night-market.company-gate" }
+  "pui": { "after": "m2", "pump": "night-market.water-post", "roof": "night-market.lock-up", "joins": "night-market.company-gate" },
+  "fung": { "after": "m20", "stiff": "engine-row.gate", "grips": "engine-row.yard" }
 }

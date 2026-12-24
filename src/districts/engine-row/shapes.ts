@@ -11,7 +11,8 @@ import { FIRE, ROOF, TABLE } from './head';
 import { END, KEPT, STAND } from './keepers';
 import { BARRELS_NORTH, HUT, JAR, POSTS, RACK, pavingNorth } from './north';
 import { PLAN } from './plan';
-import { BACK, BRAKE, DECK, DRUM, FIVE, GATE, LIP, MOUTH, ROAD, SHELF, STAIR, TEA, by, type V2 } from './where';
+import { deckSolids } from './six';
+import { BACK, BRAKE, DECK, DRUM, FIVE, LIP, MOUTH, ROAD, SHELF, STAIR, TEA, by, type V2 } from './where';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 const RAD = Math.PI / 180;
@@ -31,7 +32,7 @@ export function solidsOf(): Flat[] {
   out.push({ x: TEA.x, y: SHELF + .38, z: TEA.z, hx: .7, hy: .38, hz: .3, yaw: TEA.turn * RAD });
   for (const [x, z] of POSTS) out.push({ x, y: ROAD + .86, z, hx: .16, hy: .86, hz: .16, yaw: 0 }); for (const [x, z] of BARRELS_NORTH) out.push({ x, y: ROAD + .45, z, hx: .28, hy: .45, hz: .28, yaw: 0 });
   for (const a of ALLEYS) out.push(wall([a.x, a.z - a.half], [a.x, a.z + a.half], SHELF, 3.5, .3));
-  out.push(wall([GATE.x, GATE.z - GATE.wide / 2], [GATE.x, GATE.z + GATE.wide / 2], SHELF, 2.6, .2), { x: BRAKE.x, y: ROAD + .4, z: BRAKE.z, hx: .3, hy: .4, hz: .25, yaw: 0 });
+  /* (the bolted gate is solid until the story has ended: look.ts) */ out.push({ x: BRAKE.x, y: ROAD + .4, z: BRAKE.z, hx: .3, hy: .4, hz: .25, yaw: 0 });
   for (const [x, z] of BARRELS) out.push({ x, y: ROAD + .45, z, hx: .28, hy: .45, hz: .28, yaw: 0 }); for (const [x, z] of SAILS) out.push({ x, y: ROAD + 1, z, hx: .2, hy: 1, hz: 1, yaw: 0 });
   for (const z of [-156, -150.4, -136.4]) out.push({ x: -224, y: ROAD + .5, z, hx: .4, hy: .5, hz: 1.15, yaw: 0 });
   out.push({ x: DRUM.x, y: ROAD + .45, z: DRUM.z, hx: .28, hy: .45, hz: .28, yaw: 0 });
@@ -48,5 +49,5 @@ export const shapes: Shapes = () => {
   for (const l of lamps) if (l.kind !== 'lamp') l.power *= .25;
   // (and the dead shop's own cold ones, a hand's breadth over the tea stand's awning, only glow: the stand has two lanterns)
   for (const l of lamps) if (Math.abs(l.at[0] - STAND.x) < 1.6 && Math.abs(l.at[2] - STAND.z) < 1.8 && l.at[1] > ROAD + 2.4) { l.power *= .08; l.colour = [1, .46, .1]; }
-  return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...guards()] } };
+  return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...guards(), ...deckSolids()] } };
 };

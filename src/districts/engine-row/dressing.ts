@@ -14,6 +14,8 @@ import { END, STAND } from './keepers';
 import { head } from './head';
 import { north } from './north';
 import { HOUSES } from './plan';
+import { PLATE } from './plate';
+import { deck } from './six';
 import { BACK, BRAKE, DRUM, ENGINES, FIVE, GATE, MOUTH, ROAD, SHELF, type V2 } from './where';
 
 const STONE: Paint = { scan: 'concrete-stained', tint: [1, .93, .82], wet: .15, grime: .7 }, ROCK: Paint = { scan: 'paving-blocks', tint: [.92, .82, .7], wet: .15, grime: .6 }, BOARDS: Paint = { scan: 'wood-planks', tint: [1.32, 1.12, .9], wet: .28, grime: .3 }, BRICK: Paint = { scan: 'paving-blocks', tint: [1.1, .62, .46], wet: .15, grime: .8 };
@@ -24,7 +26,8 @@ export function paving(wet: Shape): void {
     const edge = z < -109 ? -222.8 : z < -104 ? -223.2 : z < -99.5 ? -223.7 : z < -95 ? -224.6 : z < -91 ? -225.8 : -229.2, x1 = Math.min(x + cell, edge), z1 = Math.min(z + cell, -88); if (x1 - x < .1 || z1 - z < .1) continue;
     const by = x > -228.6 ? BOARDS : ROCK, y = ROAD + .012, lay = (a: number, b: number, k: number): void => { if (b - a > .05) wet.quad([a, y, z1], [b, y, z1], [b, y, z], [a, y, z], { ...by, tint: [by.tint![0] * k, by.tint![1] * k, by.tint![2] * k] }, { u0: Math.floor(r() * 5), v0: Math.floor(r() * 5) }); }, k = .84 + r() * .3;
     // the boards are worn pale where everybody walks, and darken by and by towards the doors and the rail
-    if (by === ROCK) lay(x, x1, k); else for (const [a, b, worn] of [[-229, -228.1, 1.4], [-228.1, -227.2, 1.6], [-227.2, -226.5, 1.85], [-226.5, -225.1, 2.05], [-225.1, -224.4, 1.75], [-224.4, -223.6, 1.65], [-223.6, -222, 1.5]] as const) lay(Math.max(x, a), Math.min(x1, b), worn * (.92 + k * .1));
+    // (and none lies on the iron deck behind the sixth engine)
+    if (by === ROCK) lay(z1 > PLATE.z0 ? Math.max(x, PLATE.x1 + .08) : x, x1, k); else for (const [a, b, worn] of [[-229, -228.1, 1.4], [-228.1, -227.2, 1.6], [-227.2, -226.5, 1.85], [-226.5, -225.1, 2.05], [-225.1, -224.4, 1.75], [-224.4, -223.6, 1.65], [-223.6, -222, 1.5]] as const) lay(Math.max(x, a), Math.min(x1, b), worn * (.92 + k * .1));
   }
 }
 /** walls of stone, breast high, with a coping: round the yard and at the south end */
@@ -114,7 +117,8 @@ export function byHand(b: Block): void {
   // the barred gangway
   { const { x, north, south, high } = MOUTH; for (const z of [north, south]) s.box([x - .06, ROAD, z - .06], [x + .06, ROAD + high + .12, z + .06], RED, { bevel: .01 }); for (const y of [.12, 1.1, high]) s.box([x - .025, ROAD + y - .03, north], [x + .025, ROAD + y + .03, south], IRON); for (let z = north + .15; z < south - .05; z += .15) s.tube([[x, ROAD + .12, z], [x, ROAD + high + .1, z]], .014, IRON, 6); s.box([x - .09, ROAD + .98, -125.62], [x + .05, ROAD + 1.24, -125.38], OCHRE, { bevel: .015 }); }
   // the bolted gate to the deck behind the sixth engine: bars, and a bolt as thick as an arm
-  b.at([GATE.x, SHELF, GATE.z], 90, () => { const w = GATE.wide / 2; for (const e of [-w, w]) s.box([e - .14, 0, -.14], [e + .14, 2.7, .14], RED, { bevel: .03 }); for (let x = -w + .3; x < w - .1; x += .24) s.tube([[x, .1, 0], [x, 2.45, 0]], .028, IRON, 5); for (const h of [.14, 1.2, 2.45]) s.box([-w, h - .05, -.045], [w, h + .05, .045], IRON); s.tube([[-1.1, 1.36, .12], [1.1, 1.36, .12]], .07, OCHRE, 8, true); for (const x of [-.8, .8]) s.box([x - .1, 1.22, .02], [x + .1, 1.5, .22], IRON, { bevel: .02 }); });
+  // (its leaf turns: six.ts, moving.ts)
+  b.at([GATE.x, SHELF, GATE.z], 90, () => { const w = GATE.wide / 2; for (const e of [-w, w]) s.box([e - .14, 0, -.14], [e + .14, 2.7, .14], RED, { bevel: .03 }); }); deck(s);
   // where the brake's lever stands, and the cable to its engine
   b.at([BRAKE.x, ROAD, BRAKE.z], BRAKE.turn, () => { s.box([-.42, 0, -.3], [.42, .16, .3], STONE, { bevel: .02 }); for (const e of [-.2, .2]) s.box([e - .05, .16, -.22], [e + .05, .72, .22], IRON, { bevel: .02 }); });
   s.tube([[BRAKE.x, ROAD + .3, BRAKE.z], [FIVE.x + 1.6, ROAD + .24, FIVE.z - 1.2], [FIVE.x + .6, ROAD + .8, FIVE.z]], .035, IRON, 6);

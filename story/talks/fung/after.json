@@ -1,0 +1,10 @@
+{
+  "id": "fung/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Fung, Engine Row",
+  "hears": "near",
+  "steps": [
+    { "id": "first", "who": "fung", "text": "You're the first to come up and say it.", "tone": "signed, no voice" }
+  ],
+  "skip": ""
+}
