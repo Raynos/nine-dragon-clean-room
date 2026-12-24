@@ -15,8 +15,8 @@ export const people: People = {
     // at the hatch
     one('eats-1', 141.6, LANE.z0 + .75, 150, 'bowl', ROCK, { ...dry, voice: 'bun', role: 'customer' }), one('eats-2', 145.3, LANE.z0 + .75, 205, 'eat', ROCK, { ...dry, voice: 'porter', role: 'customer' }),
     one('cuts-tree', 130.3, -136.1, W, 'up', Y, { ...dry, voice: 'tiles' }), one('bird', 129.1, -133.2, E, 'cage', Y, { voice: 'granny', role: 'sitter', seat: .5 }),
-    one('washes', 140.8, LANE.z1 - .6, S + 180, 'wash', ROCK, { ...dry, voice: 'granny' }),
-    one('tells', 143.2, LANE.z1 - .5, 120, 'tells', ROCK, { ...dry, voice: 'skewer' }), one('hears', 144.2, LANE.z1 - .75, W, 'hears', ROCK, { ...dry, voice: 'bun' }),
+    one('washes', 140.2, LANE.z1 - .6, S + 180, 'wash', ROCK, { ...dry, voice: 'granny' }),
+    one('tells', 143.9, LANE.z1 - .5, 120, 'tells', ROCK, { ...dry, voice: 'skewer' }), one('hears', 144.9, LANE.z1 - .75, W, 'hears', ROCK, { ...dry, voice: 'bun' }),
     one('trader-keeper', SHOP.x, LANE.z1 - .34, N, 'sell', ROCK, { ...dry, voice: 'granny', role: 'vendor' }),
     // before the third and the fourth tower: a doorman each, somebody's nurse with nobody to look after, one at the shutters
     one('door-third', C_DOOR.x, C_DOOR.z, W, 'behind', RAFT, { ...dry, voice: 'porter' }), one('door-fourth', D_DOOR.x, D_DOOR.z, W + D.turn, 'behind', RAFT, { ...dry, voice: 'tiles' }), one('bench-north', 129.15, -190.2, E, 'cup', Y, { voice: 'bun', role: 'sitter', seat: .5, hours: [7, 20] }),

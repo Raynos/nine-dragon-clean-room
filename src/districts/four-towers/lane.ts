@@ -50,7 +50,7 @@ export function lane(b: Block): void {
   s.at([HOIST.lane, y, z0], 0, () => { const RED = { scan: 'metal-flaking', tint: [1.9, .34, .18], wet: .5, grime: .45 } as const; s.quad([-.7, 0, .012], [.7, 0, .012], [.7, 2.3, .012], [-.7, 2.3, .012], { scan: 'plain', tint: [.012, .011, .012], wet: .1 }); for (const e of [-1, 1]) { s.box([e * .72 - .07, 0, 0], [e * .72 + .07, 2.45, .13], RED, { bevel: .015 }); s.tube([[e * .3, 2.4, .1], [e * .3, high + .6, .1]], .018, { scan: 'plain', tint: [.3, .24, .15], grime: .5 }, 5); } for (const h of [.06, 1.15, 2.38]) s.box([-.72, h - .05, .02], [.72, h + .05, .11], RED, { bevel: .012 }); for (let i = 1; i < 9; i++) s.tube([[-.72 + i * .16, .05, .07], [-.72 + i * .16, 2.35, .07]], .013, RED, 5); });
   // pipes up the walls, and what is delivered in the morning
   for (const [x, seed] of [[139.4, 3], [146.6, 8], [155.2, 5], [160.4, 12]] as const) b.draw('pipes', [x, y + .1, z0 + .03], 0, { seed, high: 8.5 });
-  for (const [x, seed] of [[141.6, 6], [150.6, 9], [157.6, 2]] as const) b.draw('pipes', [x, y + .1, z1 - .03], 180, { seed, high: 8.8 });
+  for (const [x, seed] of [[139.7, 6], [150.6, 9], [157.6, 2]] as const) b.draw('pipes', [x, y + .1, z1 - .03], 180, { seed, high: 8.8 });
   for (const [x, z, part, seed] of [[138.3, z1 - .35, 'crates', 4], [139.1, z1 - .35, 'crates', 7], [153.4, z0 + .35, 'gas', 2], [153.8, z0 + .35, 'gas', 5]] as const) b.draw(part, [x, y, z], seed * 7 % 11 - 5, { seed });
   // by the wall a crate with a bowl on it, for dice (the carts of linen opposite are the art set's: things.ts)
   const linen = { scan: 'plain', tint: [.66, .64, .58], wet: .05, grime: .15 } as const;

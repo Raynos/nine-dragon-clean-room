@@ -1,0 +1,17 @@
+// The rooms of The Four Towers one can go into (src/zone/rooms/kinds.ts). Two lie behind the first tower's green stone, for the nine who live here; three belong to those who work for them: two
+// in the servants' lane, one in the plain house at the road.
+import { roomsOf, type Line } from '../../zone/rooms/kinds';
+import { A, HOUSES, LANE, RAFT, ROCK, Y } from './plan';
+
+/** in the south side of the first tower, between its columns; its own floor lies on the raft */ const court = (x: number): Line['door'] => ({ at: [x, RAFT + .02, A.z + 9.1], out: 0 });
+/** in the lane's south wall */ const lane = (x: number): Line['door'] => ({ at: [x, ROCK, LANE.z1 - .03], out: Math.PI });
+const VIOLET = [.17, .07, .3] as const, GOLD = [.48, .33, .04] as const, LIVERY = [.33, .06, .045] as const, SOAP = [.2, .32, .34] as const, LEDGER = [.16, .12, .06] as const;
+const ALABASTER = [1, .84, .6] as const, BULB = [1, .66, .34] as const;
+
+export const indoors = roomsOf([
+  { kind: 'clinic', id: 'never-ill', name: 'Never ill', only: 'A doctor for the nine who live here. Not one of them has ever come. The staff do, by the side of the house and after dark.', door: court(145.3), who: 'Doctor Tong', voice: 'bun', game: 'lamp', says: ['“They are never ill. They are only ever tired.”', '“The staff may not come in here. Hold the lamp, quickly: he is staff.”'], cloth: VIOLET, light: ALABASTER, taste: 'company', finish: 1, find: 'Under the bed the appointment book. Its pages are cut out, and coins lie in the hole.' },
+  { kind: 'radio', id: 'turned-low', name: 'Turned low', only: 'The ballroom is right above, so nothing in here may be louder than a cup being put down.', door: court(152.4), who: 'Hush Ko', voice: 'tiles', says: ['“Lower. Lower still. There: now only the two of us have heard it.”', '“Eleven years. They think up there that we don’t like music.”'], cloth: GOLD, light: ALABASTER, taste: 'neat', finish: 0, find: 'No tape on the reel at all: a rolled sock, with coins in its toe.' },
+  { kind: 'tailor', id: 'no-pockets', name: 'No pockets', only: 'She sews the coats of a hundred and forty servants, and every pocket on them is only a seam.', door: lane(142.5), who: 'Miss Au', voice: 'shop', says: ['“Go on, put your hand in. It is a drawing of a pocket.”', '“That way nobody carries anything out. That is the idea of it.”'], cloth: LIVERY, light: BULB, taste: 'neat', finish: 0, find: 'One coat with a real pocket, and coins in it.' },
+  { kind: 'store', id: 'weighed-twice', name: 'Weighed twice', only: 'All that is delivered is weighed at the gate and again in here. It has never been the same.', door: lane(137.3), who: 'Checker Lum', voice: 'skewer', game: 'falses', says: ['“Forty catties, says the gate. Thirty-six, say I. It was a long lane.”', '“I write both down. Nobody upstairs reads past the first.”'], cloth: LEDGER, light: BULB, taste: 'trade', finish: 2, find: 'In the crate the missing four catties of oranges, and coins under them.' },
+  { kind: 'baths', id: 'until-the-bell', name: 'Until the bell', only: 'When the bell on the wall rings, somebody upstairs runs a bath, and here the water goes cold.', door: { at: [HOUSES[0].x0 - .02, Y, HOUSES[0].z0 + 1.2], out: -Math.PI / 2 }, who: 'Granny Tub', voice: 'granny', says: ['“Get in. If it rings, get out.”', '“They have eleven baths for nine people. Somebody up there washes twice.”'], cloth: SOAP, light: BULB, taste: 'company', finish: 0, find: 'Under the towels a bath tap of gold, and coins with it.' },
+]);
