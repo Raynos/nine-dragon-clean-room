@@ -6,6 +6,7 @@ import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { Rides } from '../../src/core/rides';
 import { card } from '../../src/districts/lantern-hoist/card';
+import { card as lanternTerrace } from '../../src/districts/lantern-terrace/card';
 import { people } from '../../src/districts/lantern-hoist/people';
 import { lift } from '../../src/districts/lantern-hoist/ride';
 import { ground, shapes, stood } from '../../src/districts/lantern-hoist/shapes';
@@ -52,4 +53,8 @@ describe('the hoist to the lanterns', () => {
     expect([...people.stands.map((q) => [q.id, q.at] as const), ...Object.entries(card.spots).map(([n, q]) => [n, q.at] as const)].filter(([, p]) => !free(p, .22)).map(([n]) => n)).toEqual([]); expect(LOW - Y).toBeLessThan(.05); expect(HIGH - TOP).toBeLessThan(.05);
     const { look } = await shapes({ phone: false }); let n = 0; for (const s of [...Object.values(look!.shapes), look!.green, look!.cloth, look!.awnings, look!.goods, look!.wet]) n += s?.triangles ?? 0; console.log('triangles', n); expect(n).toBeLessThan(150_000);
   }, 60_000);
+});
+it('the terrace, the tower and the hoist know the same ways', () => {
+  const there = lanternTerrace.joins!.filter((j) => j.to === card.id), here = card.joins!.filter((j) => j.to === lanternTerrace.id); expect(there).toHaveLength(1); expect(here).toHaveLength(1);
+  expect(Math.hypot(there[0]!.at.x - here[0]!.at.x, there[0]!.at.y - here[0]!.at.y, there[0]!.at.z - here[0]!.at.z)).toBeLessThan(1); expect(card.joins!.map((j) => j.to).sort()).toEqual(['lantern-terrace', 'round-tower']);
 });
