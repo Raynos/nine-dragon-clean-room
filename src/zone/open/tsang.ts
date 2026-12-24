@@ -68,7 +68,7 @@ class Hall {
     // (one against one: the lens close to them and off the line between them, until it is over)
     // The count stands in the corner while he lies there: without it nobody knows what is being waited for
     const count = (): string | null => (this.counted > 0 ? `Count: ${this.counted}` : null);
-    this.o.plays({ hands: 'all', duel: true, tick: () => (this.fights && this.foe === foe ? 'on' : 'done'), stop() {}, get count() { return count(); } });
+    const rises = this.o.game.marks['tsang-in']; this.o.plays({ hands: 'all', duel: true, ...(rises && { rises }), tick: () => (this.fights && this.foe === foe ? 'on' : 'done'), stop() {}, get count() { return count(); } });
   }
   /** The body that shows empty hands takes over his own `update`: it is given back when the sword is. What it lays on a floor hangs here on the rope, point down */
   private shows(fists: Fists): void {

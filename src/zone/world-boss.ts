@@ -79,7 +79,7 @@ export class There implements Running {
   private talk(which: 'before' | 'again' | 'after'): Playing { const { is, o: { game }, h: { id } } = this, name = `${id}/${(which === 'after' && this.h.last?.(this.o)) || which}`; return is ? headTalk(game, name, is.foe, is.wears.group, which !== 'after') : game.talk(name); }
   private begins(): void {
     const { is, o } = this; if (!is || is.foe.gone || this.fights) return; this.spoke = this.fights = true; if (this.h.rule && !this.won) o.mmo.note({ type: 'say', text: this.h.rule }); is.begins?.(); this.offers(); is.foe.hold(0); is.foe.wake();
-    o.plays({ hands: 'all', duel: true, ...(this.h.shot ? { shot: this.h.shot } : {}), tick: () => (this.fights && this.is === is ? 'on' : 'done'), stop() {}, get count() { return is.count?.() ?? null; } }, undefined, 'offers');
+    const { way } = this; o.plays({ hands: 'all', duel: true, ...(way ? { rises: way } : {}), ...(this.h.shot ? { shot: this.h.shot } : {}), tick: () => (this.fights && this.is === is ? 'on' : 'done'), stop() {}, get count() { return is.count?.() ?? null; } }, undefined, 'offers');
   }
   private beaten(): void {
     const { o, h: { name }, lvl } = this, { earner } = o.visit; this.done = true; this.fights = false; this.offers();

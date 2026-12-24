@@ -33,6 +33,9 @@ describe('the open zone', () => {
     expect(haul.level).toBe(1); expect(mmo.marks.filter((m) => m.kind === 'camp').map((m) => m.level)).toEqual([1, 1, 1]); expect(mmo.marks.some((m) => m.kind === 'elite'), 'the hard ones stay away yet').toBe(false);
     expect(mmo.tasks.length).toBe(1); expect(mmo.zone).toBe('Stair street');
   });
+  it('knows where the loser of a fight gets up, and forgets it when he is beaten in the street the next time', async () => {
+    let o!: Zone; const { open, r } = await zone([{ id: 'a', begin(z) { o = z; } }]), rises = { at: { ...r.hero.pos }, facing: 1 }; o.plays({ hands: 'all', tick: () => 'on', stop() {}, rises }); open.falls(); expect(open.rises).toBe(rises); open.falls(); expect(open.rises).toBeNull();
+  });
   it('shows the nearest offer, lets it be held, and plays what a part asks for until that is over', async () => {
     const done: string[] = []; let o!: Zone, left = 3; const { open, r, hold } = await zone([{ id: 'a', begin(z) { o = z; } }]), at = { ...r.hero.pos }, p: Playing = { hands: 'none', tick: () => (--left ? 'on' : 'done'), stop: () => { done.push('stop'); } };
     o.offers([{ id: 'far', at: { ...at, x: at.x + 1.5 }, word: 'Far', press() {} }, { id: 'near', at, word: 'Near', press: () => { o.plays(p, (how) => done.push(how)); } }]);

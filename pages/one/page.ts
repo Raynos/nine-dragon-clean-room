@@ -241,7 +241,7 @@ async function boot(): Promise<void> {
   /** one tick of it. Beaten, he gets up where he came in; who is down stays down */
   const walks = (g: PlayedGame): void => {
     if (!town) return; if (free?.where) town.enters(free.where(g.hero.pos), free.beside?.(g.hero.pos)); town.tick(M.tick); playing = town.playing; if (!g.lost && (!g.hero.dead || playing.comesBack)) { lies = 0; return; } if (!lies) { town.falls(); playing = town.playing; } const was = lies; lies += M.tick; if (was < 1.8 && lies >= 1.8) dark(true); if (lies < 2.5) return;
-    lies = 0; const mark = free!.rise?.({ ...g.hero.pos }) ?? free!.mark; g.clean(); g.fight.revive(mark.at); g.put(mark); dark(false);
+    lies = 0; const mark = town.rises ?? free!.rise?.({ ...g.hero.pos }) ?? free!.mark; g.clean(); g.fight.revive(mark.at); g.put(mark); dark(false);
   };
 
   const hints = new WeakMap<PlayedGame, Hints>(), box = new HintBox(), more = new More(), shown = toldOn(shelf), use = Object.assign(document.createElement('div'), { className: 'hint-box' }); use.setAttribute('role', 'status'); use.hidden = true; document.body.append(use);

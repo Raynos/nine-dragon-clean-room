@@ -147,7 +147,8 @@ export class Open {
   draw(dt: number): void { this.each((r) => r.draw?.(dt)); }
   /** once a picture while the place is still covered (Running.early) */ early(): void { this.each((r) => r.early?.()); }
   /** he is beaten: what was played is over */
-  falls(): void { const { now } = this; if (!now) return; this.now = null; this.changed = true; now.p.stop(); now.then?.('lost'); }
+  /** where he gets up, if what he lost says so (Playing.rises) */ rises: NonNullable<Playing['rises']> | null = null;
+  falls(): void { const { now } = this; this.rises = now?.p.rises ?? null; if (!now) return; this.now = null; this.changed = true; now.p.stop(); now.then?.('lost'); }
   private over = false;
   /** He leaves the place. A part of a district that is only just starting ends as soon as it has begun, and the ones after it don't begin at all: else they would
    *  stay for good, and with them the whole city he has left (155 MB of heap and over 340 of buffers a visit, 22 December 2026) */
