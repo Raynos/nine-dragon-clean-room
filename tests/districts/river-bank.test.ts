@@ -51,7 +51,7 @@ test('nobody stands or walks in a thing or a wall', () => {
 test('he is on the bank all the way, though Riverside\'s box lies over its northern end', () => {
   const open = CARDS.map((c) => (c.id === card.id ? { ...c, open: true as const } : c)); for (const [x, z] of LINE.filter(([, z]) => z > -71.5)) expect(whose({ x, y: Y + .05, z }, null, open)?.id, `${x.toFixed(1)}, ${z.toFixed(1)}`).toBe(card.id);
 });
-test('it is drawn without a hole in its numbers, and with few lamps', () => { const { look, lamps } = shapes({ phone: false }); let n = 0; for (const q of [...Object.values(look.shapes), look.wet!]) n += q.triangles; expect(n).toBeGreaterThan(5000); expect(n).toBeLessThan(160_000); expect(lamps.length).toBeLessThan(13); });
+test('it is drawn without a hole in its numbers, and with few lamps', () => { const { look, lamps } = shapes({ phone: false }); let n = 0; for (const q of [...Object.values(look.shapes), look.wet!]) n += q.triangles; expect(n).toBeGreaterThan(5000); expect(n).toBeLessThan(160_000); /* (the street's eleven; the fishers' landing has a stove and five lanterns) */ expect(lamps.length).toBeLessThan(18); });
 test('from the square one comes on foot to Riverside, and by this bank to the Foundry', () => {
   const at = (id: string) => CARDS.find((c) => c.id === id)!.spots.stop!.at, open = CARDS.map((c) => (c.id === card.id ? { ...c, open: true as const } : c)), leads = (cards: typeof CARDS, to: string) => road(at('dragon-gate'), at(to), cards, doors(cards, () => false))?.map((d) => d.to);
   /* (by whichever way is shortest: more of them open all the time) */ expect(leads(CARDS, 'riverside')?.at(-1)).toBe('riverside'); expect(leads(open, 'foundry')?.slice(-2)).toEqual(['river-bank', 'foundry']);

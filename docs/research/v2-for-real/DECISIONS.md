@@ -520,7 +520,9 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   out, and behind them it is light again.
 - **The river bank has its night fishers** (the builder's own choice): three bamboo rafts with a basket fire and
   cormorants that dive, on the 60 m of water that lay black before it. They are not solid: whoever leaps for one
-  lands in the river, and gets out again as anywhere else there. They say nothing.
+  lands in the river, and gets out again as anywhere else there. They say nothing. Their landing lies on planks along
+  the kerb, with nets, fish on ice and a stove; on the far bank a lift net dips into the river. The stall there is
+  to look at, it sells nothing.
 - **Over the Hanging Village hangs its great wheel** (the builder's own choice): at the cliff's lip, 67 m over the
   first row, with paper lamps all the way up its ropes, so that one sees from Gold Street that something is up
   there. A basket rides up to it from the row's end; above are the rope makers' planks, the open sky and the whole

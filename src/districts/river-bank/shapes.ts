@@ -8,6 +8,7 @@ import { plain } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
 import { TALL, boards } from '../riverside/crossing';
 import { shade } from '../station-road/road';
+import { landing, landingSolids } from './landing';
 import { BACKS, FENCES, KERB, LAMPS, LEDGE, LINE, RAIL, RISE, STEPS, UNDER, WIDE, Y, down, pairs, solids } from './plan';
 
 const DEG = 180 / Math.PI, STONE: Paint = { scan: 'concrete-stained', tint: [.7, .66, .58], grime: .9, wet: .6 }, EARTH: Paint = { scan: 'concrete-dark', tint: [1.05, .88, .66], grime: .9, wet: .25 };
@@ -29,13 +30,13 @@ function way(wet: Shape): void {
 function lamp(s: Shape, x: number, z: number, turn: number): void {
   s.at([x, Y, z], turn, () => { s.box([-.13, 0, -.13], [.13, .14, .13], STONE, { bevel: .02, skip: 'y' }); s.tube([[0, .1, 0], [0, 2.95, 0], [0, 3.16, .16], [0, 3.2, .72]], .034, IRON, 8); s.tube([[0, 3.2, .7], [0, 3.02, .7]], .012, BLACK, 4); shade(s, [0, 2.74, .7], 46, 10); });
 }
-export const bankSolids = (): Solid[] => [...solids(TALL), ...LAMPS.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + 1.5, z, hx: .08, hy: 1.5, hz: .08 }))];
+export const bankSolids = (): Solid[] => [...solids(TALL), ...landingSolids(), ...LAMPS.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + 1.5, z, hx: .08, hy: 1.5, hz: .08 }))];
 export const shapes: Shapes = () => {
   const s = new Shape(), wet = new Shape(), r = dice(61), up = (h: number) => ([x, z]: readonly [number, number]): V3 => [x, Y + h, z]; way(wet);
   for (const [[ax, az], [bx, bz]] of pairs(KERB)) { const l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(l / 1.45)); s.at([ax, Y, az], Math.atan2(bx - ax, bz - az) * DEG, () => { for (let i = 0; i < n; i++) s.box([-.28, -.6, i * l / n + .01], [.28, .1 + r() * .06, (i + 1) * l / n - .01], STONE, { bevel: .03, skip: 'y' }); }); }
   rail(s, RAIL.map(up(0)), { paint: IRON, every: 1.7 }); rail(s, LEDGE.map(up(1)), { paint: IRON, every: 1.7 });
   for (const f of FENCES) boards(s, f, r); s.at([0, 1, 0], 0, () => { for (const f of pairs(BACKS)) boards(s, f, r); });
   const [fx, fz] = down(0); s.at([fx, Y, fz], STEPS.turn * DEG, () => { for (let i = 0; i < STEPS.n - 1; i++) s.box([-STEPS.half, -.05, i ? i * STEPS.run : -UNDER], [STEPS.half, (STEPS.n - 1 - i) * RISE, (i + 1) * STEPS.run + .02], STONE, { bevel: .02, skip: 'z' }); });
-  for (const [x, z, turn] of LAMPS) lamp(s, x, z, turn);
+  for (const [x, z, turn] of LAMPS) lamp(s, x, z, turn); landing(s);
   return { look: { shapes: { 'the bank': s }, wet }, prints: [], lamps: s.lamps, solids: [], ground: { solids: bankSolids() } };
 };

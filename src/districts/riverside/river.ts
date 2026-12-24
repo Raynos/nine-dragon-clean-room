@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import { attribute, cameraPosition, dot, float, mix, normalize, positionWorld, pow, sin, smoothstep, time, transformNormalToView, uniform, vec2, vec3 } from 'three/tsl';
 import type { Lamp } from '../../look/parts/shape';
 import { lampsIn } from '../../look/water';
-import { FIRES, WATER } from './fishers';
+import { FIRES, LANTERNS, WATER } from './fishers';
 import { LOW } from './tide';
 import { BANK, by, river } from './where';
 
@@ -30,7 +30,7 @@ export function riverSheet(lamps: readonly Lamp[], phone: boolean): River {
   const flat: N = pow(float(1).sub(normalize(off).y.clamp(0, 1)), 3); m.normalNode = normalize(transformNormalToView(up));
   m.colorNode = mix(mix(vec3(0.007, 0.011, 0.011), vec3(0.014, 0.017, 0.018), flat), vec3(0.5, 0.52, 0.5), foam); m.roughnessNode = mix(float(0.14), float(0.7), foam);
   // (the lamps on the bank lie in it as long broken bars: src/look/water.ts, by the swell as it leans in the world)
-  const lying = lampsIn(lamps, { phone, many: phone ? 14 : 44, big: 0.42, /* the night fishers' fires */ moving: FIRES }),
+  const lying = lampsIn([...lamps, ...LANTERNS], { phone, many: phone ? 14 : 44, big: 0.42, /* the night fishers' fires */ moving: FIRES }),
     // (small waves break every bar into thin strokes that wander: whole, they ran together into one bright band)
     stroke: N = sin(s.y.mul(11).add(sin(s.x.mul(0.9).add(t.mul(0.35))).mul(2.2)).sub(t.mul(0.9))).add(sin(s.x.mul(5.3).sub(t.mul(1.1)).add(s.y.mul(3.1))).mul(0.55)), broken: N = mix(float(0.55), smoothstep(-0.1, 0.75, stroke).mul(1.05).add(0.04), smoothstep(60, 14, off.length())); m.emissiveNode = lying.light(vec2(up.x.div(up.y), up.z.div(up.y)).mul(0.95)).mul(broken).add(vec3(0.005, 0.009, 0.012).mul(flat)).mul(float(1).sub(foam));
   const mesh = new THREE.Mesh(g, m); mesh.name = 'river'; mesh.onBeforeRender = lying.follow; mesh.receiveShadow = true; mesh.position.y = LOW; mesh.frustumCulled = false;
