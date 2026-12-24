@@ -57,7 +57,7 @@ function poles(s: Shape, [ax, az]: readonly [number, number], [bx, bz]: readonly
   for (let k = 0; k < n; k++) { const c = luck(id, k); if (c < .7) s.tube([at(k, 1.01), at(k + 1, .99)], .038, wood(.9 + c * .5), 6); else slack(s, at(k, 1.02), at(k + 1, 1.02), .07, .026); if (c < .8) s.tube([at(k, .52), at(k + 1, .54)], .026, OLD, 5); else slack(s, at(k, .56), at(k + 1, .56), .09, .02); }
 }
 /** the planks' rails, from there to there; the terrace is open to the west, where the city's own ground goes on */
-export const RAILS = [[[-183.6, z0 + .1], [x1 - .1, z0 + .1]], [[x1 - .1, z0 + .1], [x1 - .1, Z - h - .12]], [[x1 - .1, Z + h + .12], [x1 - .1, z1 - .1]], [[x1 - .1, z1 - .1], [-183.6, z1 - .1]]] as const;
+export const RAILS = [[[-183.6, z0 + .1], [x1 - .1, z0 + .1]], [[x1 - .1, z0 + .1], [x1 - .1, Z - h - .12]], [[x1 - .1, Z + h + .12], [x1 - .1, z1 - .1]], [[x1 - .1, z1 - .1], [/* (up to the crates: between them and the rail he ran out) */ -185.4, z1 - .1]]] as const;
 /** a reel of rope on its side: x, z, radius. (None between the shed and the rail in the north: there the way goes on to the wheel makers) */ const REELS = [[-182.75, -87.85, .62], [-182.3, -94.4, .5], [-184.2, -87.8, .68]] as const;
 export function more(b: Block): void {
   const s = b.walls; let n = 0;

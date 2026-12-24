@@ -11,7 +11,7 @@ type Put<K> = readonly [name: K, x: number, z: number, turn: number, /** half it
 const MID = (TEA.z0 + TEA.z1) / 2;
 export const SQUARE_PUTS: readonly Put<SquareName>[] = [['scholar-stone', 219.4, -119, 170, [.8, .4, 2.1]], ['scholar-stone', 210.9, -128.2, 60, [.55, .75, 2.1]], ['carp-bench', 208.1, -138, -90, [.34, .95, .5]], ['carp-bench', 208.1, -131.5, -90, [.34, .95, .5]], ['stone-planter', 226.2, -141.2, 0, [.4, .4, 1]], ['stone-planter', 208.2, -119.4, 0, [.4, .4, 1]], ['kumquat-jar', 226.2, MID - 2.9, -90, [.34, .34, .9]], ['kumquat-jar', 226.2, MID + 2.9, -90, [.34, .34, .9]]];
 export const FINDS_PUTS: readonly Put<FindsName>[] = [['lotus-bowl', 222.6, -121.7, 0, [.34, .34, .7]], ['telescope', 207.2, -134.8, -90, [.3, .3, 1.3]]];
-export const WORK_PUTS: readonly Put<HangingVillageName>[] = [['wheelbarrow', 227.6, -142.45, 10, [.6, .4, .55]], ['buckets', 226.2, -139.7, 0, [.17, .17, .35]], ['buckets', 213, -116.55, 25, [.17, .17, .35]], ['carry-basket', 207.35, -116.7, 40, [.28, .28, .5]]];
+export const WORK_PUTS: readonly Put<HangingVillageName>[] = [[/* (a metre off the balustrade: he ran up it and over) */ 'wheelbarrow', 229, -141.5, 10, [.6, .4, .55]], ['buckets', 226.2, -139.7, 0, [.17, .17, .35]], ['buckets', 213, -116.55, 25, [.17, .17, .35]], ['carry-basket', 207.35, -116.7, 40, [.28, .28, .5]]];
 /** the gardeners' own, each where somebody has just used it; `up`: how high over the garden it stands or hangs */
 export const GARDEN_PUTS: readonly (readonly [...put: Required<Put<GardenName>>, up: number] | readonly [GardenName, number, number, number, undefined, number])[] = [
   // round the smallest pine, at the long hedge, on the north lawn
