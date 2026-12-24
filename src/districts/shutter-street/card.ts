@@ -6,7 +6,7 @@ import { MID, ROOF, SOUTH, Y } from './plan';
 
 const spot = (x: number, z: number, facing: number, y = Y): Mark => ({ at: { x, y: y + .05, z }, facing: facing * Math.PI / 180 });
 export const card: Card = {
-  id: 'shutter-street', partOf: 'dragon-gate', number: 1, name: 'Dragon Gate Square', stops: {},
+  open: true, id: 'shutter-street', partOf: 'dragon-gate', number: 1, name: 'Dragon Gate Square', stops: {},
   box: { min: { x: ROOF.x0 - .1, y: 248, z: 151.9 }, max: { x: 10.4, y: 275, z: SOUTH + .3 } }, walk: [{ min: { x: ROOF.x0 - .1, y: 248, z: 151.9 }, max: { x: 8.4, y: 264, z: SOUTH + .2 } }],
   // the passage under the gate house: the square's card has the same place
   ways: [{ at: { x: 1, y: 250, z: 151.9 }, facing: Math.PI, wide: 5.4, high: 4.2, to: 'dragon-gate' }],
