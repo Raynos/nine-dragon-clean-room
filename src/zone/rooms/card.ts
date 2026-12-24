@@ -11,6 +11,7 @@ import type { Pose } from '../../crowd/poses';
 import type { BaseId, Grade } from '../../game/items';
 import type { Look, Taste } from '../../look/things/thing';
 import type { StreetVoiceId } from '../../town/lines';
+import type { Front } from './front';
 import type { Hands } from './hands';
 
 export type RGB = readonly [number, number, number];
@@ -32,6 +33,8 @@ export interface RoomCard {
   /** m: its floor over the door's foot; how far behind the front its door wall stands (1); and how far to the right of the door its middle lies */ up: number; behind?: number; aside?: number;
   size: readonly [wide: number, deep: number, high: number];
   /** what walls, floor and ceiling wear (src/look/things/room.ts, FINISHES) and which of that kind */ taste: Taste; finish?: number;
+  /** an open door with a sign and a lamp of its own (front.ts); without it only the small brass sign hangs there */ front?: Front;
+  /** what one hears in it now and then: a sound of the game (src/audio/types.ts), how loud, and about so many seconds from one to the next */ hum?: { id: string; volume?: number; every: number };
   lamps: readonly Bulb[]; pieces: readonly Piece[]; lives?: readonly Lives[]; does: readonly Does[];
 }
 

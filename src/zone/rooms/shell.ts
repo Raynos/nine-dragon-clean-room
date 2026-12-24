@@ -58,7 +58,7 @@ export function draws(c: RoomCard, s: Shape, part: Side | 'middle', on = ON): vo
 /** it stands on the floor, and he walks round it */
 export const stands = (p: Piece): boolean => !p.thin && !p.up;
 /** it is drawn by itself, so that it can go out of the lens's way: what stands, and a shelf that comes 0.3 m out of the wall */
-export const alone = (p: Piece): boolean => stands(p) || sizeOf(lookOf(p.it))[1] > 0.3;
+export const alone = (p: Piece): boolean => stands(p) || (!!p.up && sizeOf(lookOf(p.it))[1] > 0.3);
 export function thing(c: RoomCard, s: Shape, i: number): void { const p = c.pieces[i]!, l = lookOf(p.it); s.at([p.at[0], p.up ?? 0, p.at[1]], p.turn ?? 0, () => { l.draw(s, dice(p.seed ?? seedOf(`${c.id} ${i}`)), sizeOf(l)); }); }
 /** is that thing in the lens's face, or between it and him? Both in the room's own metres */
 export function before(p: Piece, eye: Vec, him: Vec): boolean {

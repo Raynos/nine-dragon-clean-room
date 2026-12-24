@@ -187,3 +187,38 @@ export const knocks: Hands = {
     };
   },
 };
+
+// ---- three dice under a cup: big or small, and whoever holds the cup shakes
+const DIE = 0.011, PIPS: readonly (readonly (readonly [number, number])[])[] = [[[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]], [[-1, -1], [1, -1], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]];
+/** how it lies with that many up */ const UP: readonly (readonly [number, number])[] = [[0, 0], [-Math.PI / 2, 0], [0, Math.PI / 2], [0, -Math.PI / 2], [Math.PI / 2, 0], [Math.PI, 0]];
+function die(s: Shape): void {
+  const D = DIE, w = plain([0.68, 0.66, 0.58], { wet: 0.8 }), e = D + 0.0006, q = 0.0018, a = D * 0.52; s.box([-D, -D, -D], [D, D, D], w, { bevel: 0.0025 });
+  const face = (n: number, at: (u: number, v: number) => V3): void => { const paint = plain(n === 0 || n === 3 ? [0.55, 0.03, 0.02] : [0.02, 0.02, 0.022]), r = n ? q : q * 1.7; for (const [u, v] of PIPS[n]!) { const c = at(u * a, v * a), k = c.map((x) => (Math.abs(x) > D ? 0.0002 : r)); s.box([c[0] - k[0]!, c[1] - k[1]!, c[2] - k[2]!], [c[0] + k[0]!, c[1] + k[1]!, c[2] + k[2]!], paint); } };
+  face(0, (u, v) => [u, e, v]); face(5, (u, v) => [u, -e, v]); face(1, (u, v) => [u, v, e]); face(4, (u, v) => [u, v, -e]); face(2, (u, v) => [e, u, v]); face(3, (u, v) => [-e, u, v]);
+}
+export const throws: Hands = {
+  from: [0, 0.4, 0.4], to: [0, 0.03, 0.01], fov: 38, half: 0.24, keys: 'Left small, right big. Hold to shake, let go', glass: 'Slide to small or big. Hold, and let go', holds: true,
+  parts: {
+    mat: (s) => { s.box([-0.22, 0, -0.13], [0.22, 0.006, 0.13], dyed([0.05, 0.16, 0.09]), { bevel: 0.003 }); for (const [x, c] of [[-0.15, [0.08, 0.12, 0.3]], [0.15, [0.42, 0.05, 0.03]]] as const) { s.box([x - 0.055, 0.006, 0.02], [x + 0.055, 0.0075, 0.11], plain(c)); /* (one short stroke for small, three long ones for big) */ if (x < 0) s.box([x - 0.012, 0.0075, 0.06], [x + 0.012, 0.0082, 0.068], PAPER); else for (let i = 0; i < 3; i++) s.box([x - 0.035, 0.0075, 0.045 + i * 0.018], [x + 0.035, 0.0082, 0.053 + i * 0.018], PAPER); } },
+    cup: (s) => { turned(s, [0, 0, 0], [[0.052, 0], [0.05, 0.01], [0.042, 0.085], [0.036, 0.09], [0, 0.091]], dyed([0.2, 0.07, 0.035], { wet: 0.5 }), 28); turned(s, [0, 0, 0], [[0.0525, 0.012], [0.0515, 0.018]], BRASS, 28); },
+    chip: (s) => { for (let i = 0; i < 3; i++) turned(s, [0.0015 * (i % 2), i * 0.005, 0], [[0.016, 0], [0.016, 0.0042], [0, 0.0043]], i % 2 ? CHINA : BRASS, 24); },
+    'die 0': die, 'die 1': die, 'die 2': die,
+  },
+  begins(r) {
+    let i = 0, call = 1, x = 0.15, shake = 0, open = 0, wins = 0, last = ''; let dice3 = [0, 0, 0].map(() => Math.floor(r() * 6)); const turns = [0.4, 1.9, 2.8];
+    return {
+      get done() { return i > 2 && open <= 0; }, get count() { return open > 0 ? last : `Throw ${Math.min(i + 1, 3)} of 3: ${call < 0 ? 'small, 10 or less' : 'big, 11 or more'}`; }, get word() { return open > 0 ? null : 'Shake'; }, get far() { return Math.min(1, shake / 0.9); },
+      get says() { return wins > 2 ? '“Three. Turn out your sleeves.” There is nothing in them.' : wins ? `“${wins === 1 ? 'One' : 'Two'} of three. Come back when you are poorer.”` : '“Nothing. The cup likes you, or it would have let you win once.”'; },
+      tick(dt, n) {
+        x = near(x, call * 0.15, dt, 9); if (open > 0) { open -= dt; return null; } if (i > 2) return null; if (n.x < -0.4) call = -1; else if (n.x > 0.4) call = 1;
+        if (n.held) { const was = shake; shake += dt; return Math.floor(was * 6) < Math.floor(shake * 6) ? 'rattle' : null; } if (shake < 0.6) { shake = 0; return null; }
+        shake = 0; dice3 = dice3.map(() => Math.floor(r() * 6)); const sum = dice3.reduce((a, b) => a + b + 1, 0), won = sum > 10 === call > 0; if (won) wins++; last = `${sum}: ${won ? 'yours' : 'the house'}`; i++; open = 1.7; return won ? 'coin' : 'thud';
+      },
+      wise: (): Now => ({ ...STILL, held: open <= 0 && i < 3 && shake < 0.95 }),
+      shows(part, t) {
+        put(part('mat'), 0, 0, 0); put(part('chip'), x, 0.0082, 0.092); const on = shake > 0, c = put(part('cup'), on ? Math.sin(t * 34) * 0.02 : open > 0 ? -0.13 : 0, on ? 0.012 + Math.abs(Math.sin(t * 27)) * 0.012 : 0.006, open > 0 ? -0.07 : -0.045); c.rotation.z = on ? Math.sin(t * 31) * 0.12 : 0;
+        dice3.forEach((v, k) => { const d = put(part(`die ${k}`), (k - 1) * 0.036 - 0.002, 0.006 + DIE, -0.045 + (k % 2) * 0.024); d.rotation.order = 'YXZ'; d.rotation.set(UP[v]![0], turns[k]!, UP[v]![1]); d.visible = open > 0 || i > 2; });
+      },
+    };
+  },
+};
