@@ -3,8 +3,8 @@
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import type { Block } from '../../look/kit/block';
-import { lanterns } from '../../look/doors/fronts';
-import { flatSolids, stove, wares } from './flats';
+import { line } from './ferry';
+import { flatSolids, paper, stove, wares } from './flats';
 import { WARM, lantern } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
@@ -66,9 +66,19 @@ function boat(s: Shape, name: BoatName, k: number): void {
     for (const [u, v] of [[-1, -1], [1, 1], [1, -1], [-1, 1]] as const) s.box([u * (wide - .2) - .07, DECK - .1, v * (half - .62) - .07], [u * (wide - .2) + .07, DECK + .34, v * (half - .62) + .07], OLD, { bevel: .015 });
   });
 }
-/** two masts and a cord of lanterns, low enough to lie in the water beside it */
-function cord(b: Block, ax: number, az: number, bx: number, bz: number, up: number, seed: number, count: number): void {
-  const s = b.walls; for (const [x, z] of [[ax, az], [bx, bz]] as const) s.tube([[x, WATER - .3, z], [x + .02, DECK + up + .12, z]], .04, OLD, 7, true); lanterns(s, [ax, DECK + up, az], [bx, DECK + up, bz], { seed, count });
+/** a cord of small lanterns between two masts: from, to, and how high over the deck. High beside the way, where the lens goes round him, and low over the boats */
+const CORDS: readonly (readonly [ax: number, az: number, bx: number, bz: number, up: number])[] = [
+  // (and the way in: from the foot of the bridge's stair, past the first house to the gap in the fence)
+  [-39.62, -73.4, -39.1, -75.1, 2.95], [-38.35, -77.5, -38.35, -79, 2.9], // (none at z -76: there the lens hangs when he comes by the travel stop)
+  [-8.95, -81.4, -8.95, -86, 2.85], [-8.95, -86, -8.95, -92.6, 2.85], [-6.65, -83.2, -6.65, -87.2, 2.85], [-9.4, -95.25, -13, -95.25, 2.85], [-15.45, -96.45, -15.45, -104.8, 2.85],
+  [-3.35, -91.2, -3.35, -85.2, 2], [-18.65, -103.6, -18.65, -97.2, 2], [-5.5, -83.5, -.2, -83.5, 2], [.5, -104, .5, -96.8, 2], [-32.4, CANAL.z0 + .3, -26.2, CANAL.z0 + .3, 2.5], [-26.2, CANAL.z0 + .3, -20, CANAL.z0 + .3, 2.5],
+];
+const PAPER = [[1, .42, .1], [1, .15, .05], [1, .34, .08], [1, .15, .05], [1, .5, .18]] as const;
+/** every lantern on the cords: each lies in the water by itself (water.ts) */
+export const hung = (): { at: V3; colour: readonly [number, number, number] }[] => CORDS.flatMap(([ax, az, bx, bz, up], k) => { const l = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(l / .85)); return Array.from({ length: n }, (_, i) => { const t = (i + .5) / n; return { at: [ax + (bx - ax) * t, DECK + up - Math.sin(t * Math.PI) * l * .06 - .2, az + (bz - az) * t] as V3, colour: PAPER[(i * 3 + k) % PAPER.length]! }; }); });
+function cords(b: Block): void {
+  const s = b.walls; for (const [ax, az, bx, bz, up] of CORDS) { for (const [x, z] of [[ax, az], [bx, bz]] as const) s.tube([[x, WATER - .3, z], [x + .02, DECK + up + .12, z]], .04, OLD, 7, true); const l = Math.hypot(bx - ax, bz - az); s.tube(Array.from({ length: 11 }, (_, i): V3 => { const t = i / 10; return [ax + (bx - ax) * t, DECK + up - Math.sin(t * Math.PI) * l * .06, az + (bz - az) * t]; }), .008, INK, 4); }
+  hung().forEach(({ at, colour }, i) => { s.at(at, 0, () => { paper(s, .12 + i % 3 * .015, colour); }); if (i % 2 === 0) s.lamp({ at: [at[0], at[1] - .15, at[2]], colour, power: 13, reach: 5, kind: 'lamp' }); });
 }
 const LOW = CANAL.z1 + .1, FAR = CANAL.z0 - .1;
 function hump(s: Shape): void {
@@ -100,10 +110,7 @@ export function drawn(b: Block): void {
   for (const [i, [x0, x1, z0, z1]] of PLANKS.entries()) { const along = x1 - x0 > z1 - z0, m = along ? (z0 + z1) / 2 : (x0 + x1) / 2; for (const k of [-.31, 0, .31]) s.box(along ? [x0, DECK + .005, m + k - .15] : [m + k - .15, DECK + .005, z0], along ? [x1, DECK + .05, m + k + .15] : [m + k + .15, DECK + .05, z1], plank(120 + i, Math.round(k * 9) + 4), { bevel: .008 }); }
   // the blocks that the ice lies on: slats round a zinc tray
   for (const [k, [, x, z, turn]] of TABLES.entries()) s.at([x, DECK, z], turn, () => { s.box([-.78, 0, -.43], [.78, .78, .43], plank(140 + k, 2), { bevel: .015 }); for (const u of [-.79, 0, .79]) s.box([u - .05, 0, .43], [u + .05, .8, .46], OLD); s.box([-.82, .78, -.47], [.82, .9, .47], { scan: 'metal-flaking', tint: [.9, .95, 1], wet: .9, grime: .4 }, { bevel: .015 }); s.lamp({ at: [0, 1.7, .5], colour: WARM, power: 15, reach: 6, kind: 'lamp' }); });
-  // the lamps hang low, over the boats and beside the way: what of them lies in the water is the market's picture
-  cord(b, -8.95, -81.4, -8.95, -86, 2.3, 301, 5); cord(b, -8.95, -86, -8.95, -92.6, 2.1, 302, 5); cord(b, -9.4, -95.25, -13, -95.25, 2.1, 303, 3); cord(b, -15.45, -96.45, -15.45, -104.8, 2.1, 304, 7);
-  cord(b, -3.35, -91.2, -3.35, -85.2, 1.75, 305, 5); cord(b, -18.65, -103.6, -18.65, -97.2, 1.75, 306, 5); cord(b, -5.5, -83.5, -.2, -83.5, 1.75, 307, 5); cord(b, .5, -104, .5, -96.8, 1.75, 308, 5);
-  cord(b, -32.4, C.z0 + .3, -26.2, C.z0 + .3, 1.9, 309, 5); cord(b, -26.2, C.z0 + .3, -20, C.z0 + .3, 1.9, 310, 5);
+  cords(b); line(s);
 }
 const box = (tone: Solid['tone'], x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: Math.abs(x1 - x0) / 2, hy: (y1 - y0) / 2, hz: Math.abs(z1 - z0) / 2 });
 /** what he stands on and what holds him */

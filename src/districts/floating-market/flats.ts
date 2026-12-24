@@ -3,7 +3,6 @@
 import type { Solid } from '../../core/place';
 import { hash2 } from '../../core/rng';
 import type { Block } from '../../look/kit/block';
-import { lantern } from '../../look/parts/parts';
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { basket, gasBottle, plasticCrate, type Goods } from '../../look/things/market';
 import { DECK, FLATS, ROOF, WATER, onFlat, type Flat } from './where';
@@ -11,13 +10,20 @@ import { DECK, FLATS, ROOF, WATER, onFlat, type Flat } from './where';
 const OLD: Paint = { scan: 'wood-dark', tint: [1, .74, .5], grime: .6, wet: .4 }, CANE: Paint = { scan: 'plain', tint: [.4, .27, .12], grime: .5, wet: .1 }, IRON: Paint = { scan: 'metal-flaking', tint: [.3, .29, .28], grime: .8, wet: .4 }, FIRE: Paint = { scan: 'plain', tint: [1, .3, .05], glow: 1.6 }, SOUP: Paint = { scan: 'plain', tint: [.5, .26, .08], wet: .9 }, CHINA: Paint = { scan: 'plain', tint: [.7, .74, .76], wet: .7 };
 const HULLS: readonly Paint['tint'][] = [[.42, 1.05, .95], [2, .46, .32], [.5, .74, 1.3], [1.5, 1, .36], [.62, 1.1, .5], [1.1, .8, .62]];
 /** a lantern's paper: gold, rose, or the green of a fish lamp */
-export const GLOW = { gold: [1, .5, .13], rose: [1, .2, .1], green: [.2, .95, .62] } as const;
+export const GLOW = { gold: [1, .42, .1], rose: [1, .15, .05], green: [.12, .85, .5] } as const;
 const colours = ([, , , , , , kind]: Flat, k: number): readonly [readonly [number, number, number], readonly [number, number, number]] => [kind === 'fish' || kind === 'eels' ? GLOW.green : GLOW.gold, k % 2 ? GLOW.rose : GLOW.gold];
 /** where its two lamps hang, across and along it and over the deck: at the mouth of the roof, and on the pole at the other end */
 const hangs = ([, , , long, wide, , , roof]: Flat): readonly [V3, V3] => [[0, 1.42, roof * (long / 2 - ROOF.long - .35) - roof * .12], [-wide / 2 + .1, 1.62, -roof * (long / 2 - .8)]];
 /** every lamp on these boats, in the city: for the light and for the water */
 export const lampsOfFlats = (): { at: V3; colour: readonly [number, number, number] }[] => FLATS.flatMap((f, k) => { const c = colours(f, k); return hangs(f).map(([u, y, v], i) => { const [x, z] = onFlat(f, u, v); return { at: [x, DECK + y - .16, z] as V3, colour: c[i]! }; }); });
 
+const TASSEL: Paint = { scan: 'plain', tint: [.42, .05, .03] };
+/** a small paper lantern about the origin, its hoops dark through the paper */
+export function paper(s: Shape, r: number, colour: readonly [number, number, number]): void {
+  const n = 14, m = 8, at = (j: number, k: number): V3 => { const f = j / m * Math.PI, w = r * (.45 + .55 * Math.sin(f)) + (j % 2 ? .006 : 0), a = k / n * 6.2832; return [Math.cos(a) * w, -Math.cos(f) * r * 1.05, Math.sin(a) * w]; };
+  for (let j = 0; j < m; j++) { const t = (j % 2 ? 1 : .6) * (.55 + .5 * Math.sin(j / m * 2.6 + .4)), p: Paint = { scan: 'plain', tint: [colour[0] * t, colour[1] * t, colour[2] * t], glow: .22 }; for (let k = 0; k < n; k++) s.quad(at(j, k + 1), at(j, k), at(j + 1, k), at(j + 1, k + 1), p); }
+  for (const e of [-1, 1]) s.tube([[0, e * r * 1.05 - .012, 0], [0, e * r * 1.05 + .012, 0]], r * .5, OLD, 8, true); s.tube([[0, r, 0], [0, .2, 0]], .004, IRON, 3); s.tube([[0, -r, 0], [0, -r - .16, 0]], .01, TASSEL, 4);
+}
 /** its hull with the roof and lamps, about its own middle and its deck: length along z */
 export function hull(f: Flat, k: number): Shape {
   const s = new Shape(), [, , , long, wide, , , roof] = f, half = long / 2, w = wide / 2, N = 10, paint: Paint = { scan: 'wood-dark', tint: HULLS[k % HULLS.length]!, grime: .6, wet: .55 }, inside: Paint = { ...paint, tint: [.5, .4, .3] };
@@ -34,7 +40,7 @@ export function hull(f: Flat, k: number): Shape {
   for (let j = 0; j < M; j++) { const [x0, y0] = on(j), [x1, y1] = on(j + 1), t = .75 + hash2(k, j) * .4, mat: Paint = { scan: 'wood-planks', tint: [.95 * t, .68 * t, .34 * t], grime: .5, wet: .1 }, lo = Math.min(near, far), hi = Math.max(near, far); s.quad([x0, y0, hi], [x0, y0, lo], [x1, y1, lo], [x1, y1, hi], mat); s.quad([x0, y0, lo], [x0, y0, hi], [x1, y1, hi], [x1, y1, lo], { ...mat, tint: [.5 * t, .36 * t, .2 * t] }); }
   for (let i = 0; i <= 4; i++) { const z = far + (near - far) * i / 4; s.tube(Array.from({ length: M + 1 }, (_, j): V3 => { const [x, y] = on(j, .012); return [x, y, z]; }), i % 4 ? .012 : .022, CANE, 5); }
   // the lamps
-  const [one, two] = hangs(f), [ca, cb] = colours(f, k); s.tube([[0, ROOF.high + .02, near + roof * .02], [0, ROOF.high - .02, one[2]]], .014, CANE, 5); s.at(one, 0, () => lantern(s, { size: .15, colour: ca })); s.tube([[two[0], -.1, two[2]], [two[0] + .02, 1.98, two[2]], [two[0] + .1, 2.02, two[2]]], .025, OLD, 6); s.at(two, 0, () => lantern(s, { size: .15, colour: cb }));
+  const [one, two] = hangs(f), [ca, cb] = colours(f, k); s.tube([[0, ROOF.high + .02, near + roof * .02], [0, ROOF.high - .02, one[2]]], .014, CANE, 5); s.at(one, 0, () => paper(s, .15, ca)); s.tube([[two[0], -.1, two[2]], [two[0] + .02, 1.98, two[2]], [two[0] + .1, 2.02, two[2]]], .025, OLD, 6); s.at(two, 0, () => paper(s, .15, cb));
   s.lamps.length = 0; return s;
 }
 const GOODS: Record<'fish' | 'fruit', readonly Goods[]> = { fish: ['fish', 'fish', 'limes', 'fish'], fruit: ['oranges', 'mangoes', 'greens', 'tomatoes'] };

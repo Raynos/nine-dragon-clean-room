@@ -1,5 +1,5 @@
 {
-  "post": { "low-road/stop": [-2, 1] },
+  "post": { "low-road/stop": [-2, 1], "floating-market/stop": [1.8, 0.9] },
   "number": 10,
   "name": "Riverside",
   "levels": [7, 9],

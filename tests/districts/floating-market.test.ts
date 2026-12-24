@@ -4,7 +4,7 @@ import { card } from '../../src/districts/floating-market/card';
 import { hull } from '../../src/districts/floating-market/flats';
 import { people } from '../../src/districts/floating-market/people';
 import { ground, shapes } from '../../src/districts/floating-market/shapes';
-import { BASIN, BED, CANAL, DECK, FLATS, onFlat, OUTS, Y } from '../../src/districts/floating-market/where';
+import { BASIN, BED, CANAL, DECK, FERRY, FLATS, onFlat, OUTS, Y } from '../../src/districts/floating-market/where';
 import { M } from '../../src/metrics';
 
 const ALL = ground(), near = (q: (typeof ALL)[number], x: number, z: number, r: number): boolean => Math.abs(x - q.x) < q.hx + r && Math.abs(z - q.z) < q.hz + r;
@@ -18,4 +18,5 @@ describe('the floating market', () => {
   test('his places are free', () => { for (const [name, { at }] of Object.entries(card.spots)) { expect(ALL.some((q) => q.tone === 'floor' && near(q, at.x, at.z, 0) && Math.abs(q.y + q.hy - at.y) < .2), name).toBe(true); expect(inside(at.x, at.z, at.y, .3), name).toBeUndefined(); } });
   test('out of the water one gets everywhere: by a jump onto any deck, and up five steps in the canal and the basin', () => { expect(Y - BED).toBeLessThan(M.designLedgeJump); expect(OUTS.length).toBeGreaterThan(3); for (const [x, z] of OUTS) expect([BASIN, CANAL].some((b) => x > b.x0 - .1 && x < b.x1 + .1 && z > b.z0 - .1 && z < b.z1 + .1)).toBe(true); });
   test('what it draws', () => { const { look, lamps } = shapes({ phone: false }); let n = FLATS.reduce((sum, f, k) => sum + hull(f, k).triangles, 0); for (const s of [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet]) n += s?.triangles ?? 0; console.log(n, 'triangles,', lamps.length, 'lamps'); expect(n).toBeLessThan(430_000); expect(lamps.length).toBeLessThan(180); });
+  test('the raft lies in open water at both landings, and between them', () => { for (let x = FERRY.west; x <= FERRY.east; x += .5) for (const q of ALL) if (Math.abs(q.x - x) < q.hx + FERRY.long / 2 && Math.abs(q.z - FERRY.z) < q.hz + FERRY.wide / 2 && q.y + q.hy > DECK - .3 && q.y - q.hy < DECK + 1.6) throw new Error(`at ${x.toFixed(1)}: ${q.x.toFixed(1)}, ${q.y.toFixed(1)}, ${q.z.toFixed(1)}`); });
 });
