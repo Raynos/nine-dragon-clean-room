@@ -10,18 +10,24 @@ const lead = (w) => w.p.evaluate(() => {
   const p = game.hero.pos, r = mmo.road(q.at), at = r?.at ?? q.at, far = (a) => Math.hypot(a.x - p.x, a.y - p.y, a.z - p.z);
   return { at: { x: at.x, y: at.y, z: at.z }, road: !!r, long: r ? Math.round(r.long) : null, name: r?.name ?? '', goal: [q.at.x, q.at.y, q.at.z].map((v) => +v.toFixed(1)), left: far(q.at), here: mmo.area?.name ?? '' };
 });
+/** the middle of the washers' cage at its upper stop (src/districts/kite-lift/where.ts) */ const CAGE = [170, 395.1, -83.6];
 /** the way there by the floors, from corner to corner, when straight on has brought him nowhere */
 const round = (w, to) => w.p.evaluate((q) => { const g = window.one.game, way = (g.fight.nav.far ?? g.fight.nav).path(g.hero.pos, q, 60_000) ?? []; return [...way.slice(0, 6).map((c) => ({ x: c.x, y: c.y, z: c.z })), ...(way.length > 6 ? [] : [q])]; }, to);
-/** After the arrow till its goal is no farther than a step. (Straight at what it points at; and if that has got him nowhere for 5 s he looks for the way
+/** After the arrow till its goal is no farther than a step. (Straight at what it points at; and if that has got him nowhere for 8 s he looks for the way
  *  round, as somebody does who sees the stair and its railing: he ran against the rail of the Foundry's stairhead, or past the foot of a flight on to the gallery beside it.) What it says each time another street begins */
 const follows = async (w, secs) => {
-  const end = Date.now() + secs * 1000; let l = await lead(w); for (let i = 0; i < 40 && !l?.road; i++) { await w.wait(250); l = await lead(w); } let been = '', was = await w.is(), still = Date.now(), lost = 0; /** the arrow's last corners, and where he was then */ const trail = []; /** where it has pointed, and since when */ let same = l.at, since = Date.now(), told = Date.now(); if (!w.check('the arrow has a way on foot', !!l?.road, `${JSON.stringify(l)}${l ? '' : await w.p.evaluate(() => JSON.stringify(window.one.mmo.quests.map((q) => [q.id, q.name, !!q.at])))}`)) return false; await pic(w, `the arrow in ${l.here}`);
+  const end = Date.now() + secs * 1000; let l = await lead(w); for (let i = 0; i < 40 && !l?.road; i++) { await w.wait(250); l = await lead(w); } let been = '', was = await w.is(), still = Date.now(), lost = 0; /** the arrow's last corners, and where he was then */ const trail = []; /** where it has pointed, and since when */ let same = l.at, told = Date.now(); /** the shortest way still to go so far, and since when */ let best = l.long, since = Date.now(); if (!w.check('the arrow has a way on foot', !!l?.road, `${JSON.stringify(l)}${l ? '' : await w.p.evaluate(() => JSON.stringify(window.one.mmo.quests.map((q) => [q.id, q.name, !!q.at])))}`)) return false; await pic(w, `the arrow in ${l.here}`);
   while (l && l.left > 1.2 && Date.now() < end) {
     if (!l.road && l.left > 12) lost++; if (l.here !== been) { been = l.here; w.say(`   ${l.here || 'nowhere'}: ${l.long} m on foot, by way of ${l.name || 'nothing more'}`, w.text(await w.is())); }
     const to = l.at, begun = Date.now(); { const { x, y, z, st } = await w.is(); trail.push(`${((Date.now() - end) / 1000 + secs).toFixed(0)} s: ${x.toFixed(1)} ${y.toFixed(1)} ${z.toFixed(1)} ${st}, to ${to.x.toFixed(1)} ${to.y.toFixed(1)} ${to.z.toFixed(1)}`); if (y < was.y - 8) w.say(`   he has fallen, or been led down: ${trail.slice(-14).join(' | ')}`); } if ((await w.is()).st === 'hang') { await w.key('ShiftLeft', 80); await w.wait(700); }
-    if (Math.hypot(to.x - same.x, to.y - same.y, to.z - same.z) > 0.6) { same = to; since = Date.now(); }
-    const by = Date.now() - since < 5000 ? [to] : await round(w, to);
-    for (const c of by) { await w.e.walk(c.x, c.z, 0.35, 4, { flat: true, until: async () => { const n = await lead(w); return !n || Math.hypot(n.at.x - to.x, n.at.y - to.y, n.at.z - to.z) > 0.6; } }); if (Date.now() - begun > 9000) break; }
+    if (Math.hypot(to.x - same.x, to.y - same.y, to.z - same.z) > 0.6) {
+      /* (before a flight right on to the corner at its foot: 20 cm beside its middle he slid past the end of the railing) */ const v = await w.is();
+      if (Math.abs(to.y - same.y) > 1 && Math.abs(v.y - same.y) < 1 && Math.hypot(v.x - same.x, v.z - same.z) < 2) await w.e.walk(same.x, same.z, 0.1, 2, { flat: true }); same = to;
+    }
+    if (l.long < best - 3) { best = l.long; since = Date.now(); }
+    /* (out of the washers' cage by its gate, and only then after the arrow: slantwise he ran into its corner, and rode down again) */ if (Math.hypot((await w.is()).x - CAGE[0], (await w.is()).z - CAGE[2]) < 1.3 && Math.abs((await w.is()).y - CAGE[1]) < 0.4) { await w.e.walk(CAGE[0], CAGE[2] - 3.4, 0.3, 4, { flat: true }); l = (await lead(w)) ?? l; continue; }
+    const lost8 = Date.now() - since > 8000, by = lost8 ? await round(w, to) : [to];
+    for (const c of by) { await w.e.walk(c.x, c.z, 0.15, 4, { flat: true, until: async () => { if (lost8) return false; const n = await lead(w); return !n || Math.hypot(n.at.x - to.x, n.at.y - to.y, n.at.z - to.z) > 0.6; } }); if (Date.now() - begun > 12_000) break; }
     if (Date.now() === begun) await w.wait(100); if (Date.now() - told > 30_000) { told = Date.now(); w.say(`   ${l.long} m still`, trail.at(-1)); }
     const v = await w.is(); if (Math.hypot(v.x - was.x, v.y - was.y, v.z - was.z) > 1.5) { was = v; still = Date.now(); } else if (Date.now() - still > 12_000) { await pic(w, 'he stands still'); return w.check('the arrow never leaves him standing', false, `${w.text(v)}; it points at ${to.x.toFixed(1)}, ${to.y.toFixed(1)}, ${to.z.toFixed(1)}; its goal ${l.goal}. Before that: ${trail.slice(-14).join(' | ')}`); }
     l = await lead(w);
