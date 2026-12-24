@@ -61,7 +61,7 @@ function hangs(s: Shape): void {
   }
 }
 /** the two flights of the iron stair, their landing, and the way off at its foot */
-const flights = (): readonly { a: V3; b: V3 }[] => [{ a: [IRON.x[0], HUTS.y, IRON.from], b: [IRON.x[0], IRON.mid, IRON.turn] }, { a: [IRON.x[1], IRON.mid, IRON.turn], b: [IRON.x[1], LOFTS.y, IRON.from] }];
+export const flights = (): readonly { a: V3; b: V3 }[] => [{ a: [IRON.x[0], HUTS.y, IRON.from], b: [IRON.x[0], IRON.mid, IRON.turn] }, { a: [IRON.x[1], IRON.mid, IRON.turn], b: [IRON.x[1], LOFTS.y, IRON.from] }];
 const plates = (): readonly (readonly [x0: number, x1: number, z0: number, z1: number, y: number])[] => [[IRON.x[0] - .8, on(HUTS, -5.4, 0)[0] + .35, IRON.from - .02, IRON.from + 1.5, HUTS.y], [IRON.x[1] - IRON.half, IRON.x[0] + IRON.half, IRON.far, IRON.turn + .02, IRON.mid], [on(LOFTS, 5.4, 0)[0] - .1, IRON.x[1] + IRON.half, IRON.from - .02, IRON.from + 1.5, LOFTS.y]];
 /** its railings: a to b */
 const stairRails = (): readonly (readonly [V3, V3])[] => { const h = IRON.half, [p, q] = IRON.x, [, L] = flights(); return [

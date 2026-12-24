@@ -8,7 +8,7 @@ import { FILM, HOIST, HUTS, LOFTS, MARKET, NEST, on, type Deck } from './plan';
 const spot = (d: Deck, x: number, z: number, facing: number): Mark => { const [X, Y, Z] = on(d, x, z, .05); return { at: { x: X, y: Y, z: Z }, facing: (facing + d.turn) * Math.PI / 180 }; };
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => ({ min: { x: x0, y: y0, z: z0 }, max: { x: x1, y: y1, z: z1 } });
 export const card: Card = {
-  id: 'mill-roofs', partOf: 'four-towers', number: 19, name: 'The Four Towers', stops: { stop: 'The Mill Roofs' },
+  id: 'mill-roofs', partOf: 'four-towers', number: 19, name: 'The Four Towers', open: true, stops: { stop: 'The Mill Roofs' },
   box: box(134.6, 165, 438, 482, -234, -143.4), walk: [box(142, 164.4, 452, 470, -163, -144), box(146, 163.8, 439, 468, -199, -162), box(134.8, 150.2, 439.4, 449, -199.2, -170), box(139, 162, 450.5, 464, -233.6, -197)],
   // what the city puts on these roofs: railings, tanks, planters, wires, and the braces between the mills' legs at the height of a man's head. (Their plinths and legs are longer than these boxes, and stay)
   gone: [box(141, 165.5, 453.55, 454.66, -164, -143), box(141, 165.5, 454.68, 457.4, -164, -143), box(141, 165.5, 453.5, 460, -164, -158), box(141, 165.5, 453.5, 460, -149, -143), box(158.2, 165.5, 453.5, 460, -164, -143),

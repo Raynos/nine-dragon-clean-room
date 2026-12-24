@@ -8,10 +8,12 @@ import { all as floors } from './follows';
 
 /** a hall behind one door of an open district, and the mission that opens this door: it waits by design, and is reached on foot after it */
 const WAITS: Readonly<Record<string, string>> = { 'first-station-wheels': 'm12' };
+/** a street over the roofs that has no gate, only a hoist, and the open district at whose door that stands (tools/walks/mill-roofs.mjs rides it up and down) */
+const HOIST: Readonly<Record<string, string>> = { 'mill-roofs': 'four-towers' };
 const open = CARDS.filter((c) => c.open), gates = doors(CARDS, () => false), spot = (id: string, name: string) => CARDS.find((c) => c.id === id)!.spots[name]!.at;
 const reached = (to: typeof gates): Set<string> => { const seen = new Set(['dragon-gate']), todo = [...seen]; while (todo.length) for (const w of to.get(todo.pop()!) ?? []) if (!seen.has(w.to)) { seen.add(w.to); todo.push(w.to); } return seen; };
 it('from the square he can walk to every open district but the one that waits for a mission', () => {
-  const seen = reached(gates), not = open.map((c) => c.id).filter((id) => !seen.has(id)).sort(), locked = open.flatMap((c) => (c.ways ?? []).filter((w) => w.until).map((w) => `${c.id} to ${w.to} after ${w.until}`));
+  const seen = reached(gates), not = open.map((c) => c.id).filter((id) => !seen.has(id) && !seen.has(HOIST[id] ?? '')).sort(), locked = open.flatMap((c) => (c.ways ?? []).filter((w) => w.until).map((w) => `${c.id} to ${w.to} after ${w.until}`));
   console.log(`ON FOOT ${seen.size} of ${open.length} open cards; not: ${not.join(', ')}\nlocked: ${locked.join('; ')}`); expect(not).toEqual(Object.keys(WAITS).sort());
   for (const [id, mission] of Object.entries(WAITS)) expect(reached(doors(CARDS, (m) => m === mission)).has(id), `${id} after ${mission}`).toBe(true);
 });

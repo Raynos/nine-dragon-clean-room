@@ -21,8 +21,9 @@ const BEHIND: Readonly<Record<string, string>> = { 'hum-street': 'stair' };
 const zones = import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../../src/districts/*/zone.ts'), open = CARDS.filter((c) => c.open && `../../src/districts/${c.id}/zone.ts` in zones);
 test('there are open districts to walk', () => { expect(open.length).toBeGreaterThan(1); });
 /** Gangs he climbs to over a stair on which the felt floors have a gap, though the stair holds: the real body goes up it in the real city.
- *  Hanging Village: the patrol on the second street's fourth floor (tests/districts/hanging-village-climb.test.ts) */
-const CLIMBED: readonly string[] = ['hanging-village.patrol'];
+ *  Hanging Village: the patrol on the second street's fourth floor (tests/districts/hanging-village-climb.test.ts)
+ *  The Mill Roofs: the lofts, down the iron stair between the slabs (tools/walks/mill-roofs.mjs, round and gang) */
+const CLIMBED: readonly string[] = ['hanging-village.patrol', 'mill-roofs.ropes'];
 for (const card of open) test(`${card.id}: he gets to each of its camps on foot`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;
   // (`roof`: a gang with ways of its own, where the felt ones don't reach. That he gets there is for the district's own test)
@@ -35,8 +36,9 @@ for (const card of open) test(`${card.id}: he gets to each of its camps on foot`
  *  Kite Roofs: the wind engine and the ridge, where one comes by the wind or an iron (tests/districts/kite-roofs.test.ts flies there from the street, kite-roofs-edges.test.ts walks on).
  *  Goodnight Bridge: the net under the edge, down four steps in the railing (tests/districts/goodnight-bridge.test.ts).
  *  Kite makers: the yard's roof, up over the boards beside it (tools/walks/kite-makers.mjs, climb).
+ *  The Mill Roofs: the pigeons' lofts, down the iron stair (tools/walks/mill-roofs.mjs, round).
  *  Engine Row: the deck, by the board lift (tests/districts/engine-row.test.ts, tools/walks/engine-row.mjs) */
-const LAID: readonly string[] = ['first-station.pipe, place 2', /* (tests/districts/letter-walk.test.ts) */ 'letter-walk.letter, place 1', 'letter-walk.letter, place 2', 'kite-roofs.kite, place 2', 'goodnight-bridge.robe, place 1', 'engine-row.pin, place 2', 'kite-makers.tail, place 2', ...Array.from({ length: 8 }, (_, i) => `kite-roofs.warning, place ${i + 1}`)];
+const LAID: readonly string[] = ['first-station.pipe, place 2', /* (tests/districts/letter-walk.test.ts) */ 'letter-walk.letter, place 1', 'letter-walk.letter, place 2', 'kite-roofs.kite, place 2', 'goodnight-bridge.robe, place 1', 'engine-row.pin, place 2', 'kite-makers.tail, place 2', 'mill-roofs.corn, place 2', ...Array.from({ length: 8 }, (_, i) => `kite-roofs.warning, place ${i + 1}`)];
 /** the districts he can be in: each place of a contract that is no fight is on the way too, and near enough to use */
 for (const card of open) test(`${card.id}: he gets to every place of its other contracts`, async () => {
   const made = await zones[`../../src/districts/${card.id}/zone.ts`]!(), zone = made.zone ?? made.zoneNow?.(), { spots } = card, from = (spots[BEHIND[card.id] ?? 'rise'] ?? spots.start ?? spots.stop ?? Object.values(spots)[0])!.at;
