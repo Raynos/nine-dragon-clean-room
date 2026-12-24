@@ -4,6 +4,7 @@ import { edge } from '../../zone/city/edges';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { HEMP, IRON, lashing, luck, slack } from './houses';
 import { rockAt } from './rock';
+import { STANDS as WHEEL } from '../village-wheel/where';
 import { FLIGHTS, HOUSES, LANDINGS, LOW, PATH, PLATES, ROPES, ROW, TURNS, floorOf, ropeAt } from './where';
 
 const RAD = Math.PI / 180, wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .35, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, STEEL: Paint = { scan: 'plain', tint: [.45, .46, .48], metal: 1, wet: .6 };
@@ -56,7 +57,9 @@ export const dropEdges = (second: Pick<Stair, 'flights' | 'landings' | 'turns' |
   return [...[{ flights: FLIGHTS, landings: LANDINGS, turns: TURNS, open: undefined }, second].flatMap(({ flights, landings, turns, open }) => [/* (over the last ones lies the next floor, whose own edges the tool lays) */ ...outer(flights).flatMap((f) => beside(f, turns, f === flights[8] ? 4.8 : 8)), ...outer(landings).filter((l) => l !== landings[open ?? -1]).map((l) => edge([l.x + l.deep / 2 + .06, l.y + 1, l.z, .8, 5, 90]))]),
     edge([FLIGHTS[8]!.x + TURNS.wide / 2 + .06, head.y + 1, head.z, .75, 4.8, 90]), edge([plate.front - .07, FIFTH + 1, (plate.from - 115.7) / 2, (-115.7 - plate.from) / 2, 4.8, 90])];
 };
+/** the short rail before that way out */ const BESIDE: readonly V3[] = [[-175.98, ROW, -93.5], [-176.2, ROW, -92.5]];
 export const plankRails = (): Solid[] => [
+  ...(WHEEL ? [between(BESIDE[0]!, BESIDE[1]!), edge([(BESIDE[0]![0] + BESIDE[1]![0]) / 2, ROW + 1.1, (BESIDE[0]![2] + BESIDE[1]![2]) / 2, .6, 4.8, 90])] : []),
   ...flightRail(),
   ...OURS.flatMap((line) => line.slice(1).map((b, i) => between(line[i]!, b))),
   // (between the houses of the first row the city has its rail before the stair and at the end alone)
@@ -65,7 +68,7 @@ export const plankRails = (): Solid[] => [
 export function planks(s: Shape): void {
   PLATES.forEach((p, k) => plate(s, p, k));
   // rails where there is no house: before the stair, before the rope makers' place, and at the end
-  poles(s, [[-174.42, ROW, -133], [-173.42, ROW, -133], [-173.42, ROW, -130.5]], 'before'); poles(s, [[-173.47, ROW, -123.2], [-173.47, ROW, -117.5]], 'after'); poles(s, [[-176.3, ROW, -92.4], [-176.35, ROW, -89.7]], 'end'); OURS.forEach((line, i) => poles(s, line, `ours${i}`));
+  poles(s, [[-174.42, ROW, -133], [-173.42, ROW, -133], [-173.42, ROW, -130.5]], 'before'); poles(s, [[-173.47, ROW, -123.2], [-173.47, ROW, -117.5]], 'after'); /* (the last one is the way out to the wheel's basket: ../village-wheel) */ poles(s, WHEEL ? BESIDE : [[-176.3, ROW, -92.4], [-176.35, ROW, -89.7]], 'end'); OURS.forEach((line, i) => poles(s, line, `ours${i}`));
   for (const p of PLATES) if (p.row || (p.from > -117 && p.from < -93)) { const x = p.front - .12, y = floorOf(p.row); s.tube([[x, y + 1, p.from - .1], [x, y + .98, p.to + .1]], .04, wood(1.1), 6); slack(s, [x, y + .55, p.from - .1], [x, y + .55, p.to + .1], .06, .02); }
 }
 /** the stair from row to row: treads on two stringers, a rope for the hand, landings of planks */

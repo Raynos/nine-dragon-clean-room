@@ -7,6 +7,7 @@ import { BELOW } from './below';
 import { SECOND, before } from './second';
 import { KITCHEN, MENDER } from './stall';
 import { HIDDEN } from './tops';
+import { ROW_END, STANDS as WHEEL } from '../village-wheel/where';
 import { DECK, GOLD, LANDINGS, ROW, floorOf } from './where';
 
 const spot = (x: number, y: number, z: number, degrees: number): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: y + .05, z }, facing: degrees * Math.PI / 180 });
@@ -20,6 +21,7 @@ export const card: Card = {
     // and down to the back yards, by the public stair to Kitchen Line
     { at: { x: YARDS.x, y: YARDS.y, z: YARDS.z }, facing: YARDS.facing + Math.PI, wide: YARDS.wide, high: 2.4, to: 'cliff-stair' }],
   // the three rows, their stair and the boards under them; and the second street, from its terrace to its stair. The yards below it wait (stall.ts)
+  ...(WHEEL ? { joins: [{ at: { x: ROW_END.x, y: ROW, z: (ROW_END.z0 + ROW_END.z1) / 2 }, to: 'village-wheel' }] } : {}),
   walk: [{ min: { x: -181.5, y: BELOW - .6, z: -133.2 }, max: { x: -172.6, y: 367, z: -88.6 } }, { min: { x: -181.5, y: 330.6, z: -163 }, max: { x: -172, y: 367, z: -133 } }],
   box: { min: { x: -182, y: GOLD - 2, z: -172 }, max: { x: -165.4, y: 371, z: -86 } },
   // two things the city hangs over the third row's roofs, solid and not drawn: a high jump met them
@@ -40,7 +42,7 @@ export const card: Card = {
     ...HIDDEN,
   ],
   // the city's railing across the north end of the second street's topmost gallery: the stair comes up there (upper.ts)
-  gone: [{ min: { x: -176.53, y: 362.45, z: -156.3 }, max: { x: -174.52, y: 364.5, z: -154 } },
+  gone: [/* and its rail at the first row's end, where the wheel's basket stops */ ...(WHEEL ? [{ min: { x: -177, y: ROW + .2, z: -93.4 }, max: { x: -175.4, y: ROW + 2.2, z: -89.4 } }] : []), { min: { x: -176.53, y: 362.45, z: -156.3 }, max: { x: -174.52, y: 364.5, z: -154 } },
     // and the plain hut on the terrace beside it, hidden and still solid, right before the deck
     { min: { x: -180.6, y: 362.45, z: -141 }, max: { x: -173.1, y: 365.8, z: -133.7 } }],
   spots: {
