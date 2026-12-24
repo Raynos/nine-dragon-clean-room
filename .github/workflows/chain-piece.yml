@@ -10,6 +10,7 @@ on:
       run: { type: string, default: '', description: 'The run that save lies in, if it is not this one' }
       commit: { type: string, default: '' }
       way: { type: string, default: '', description: 'cut, turn or hand: his choice in mission 20' }
+      strict: { type: boolean, default: false, description: 'The clean run: his tools from the same commit, one try, and more time for a slow machine' }
     outputs:
       over:
         description: yes, if the mission came to its end and its save is there
@@ -23,7 +24,7 @@ permissions:
 jobs:
   play:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: ${{ inputs.strict && 170 || 100 }}
     outputs:
       over: ${{ steps.play.outputs.over }}
     env:
@@ -37,7 +38,7 @@ jobs:
         with:
           path: tool
           # (the newest player and not the one of the run's beginning: a run takes hours, and what stopped him in mission 3 is mended by mission 4)
-          ref: main
+          ref: ${{ inputs.strict && inputs.commit || 'main' }}
           sparse-checkout: tools
       # Which commit is public just now: the newest one whose publishing has ended well. The hands are made from the same one.
       - id: live
@@ -101,13 +102,13 @@ jobs:
           path: tool/tools/saves
           run-id: ${{ inputs.run || github.run_id }}
           github-token: ${{ github.token }}
-      # Twice at most, from the same save: a slip of the player's own hands is no fault of the game. Both are in the log.
+      # Twice at most (strict: once), from the same save: a slip of the player's own hands is no fault of the game. Both are in the log.
       # He plays beside the steps that follow: nobody can read the log of a step that still runs, and at twice the mission's usual time the piece has to say where he is
       - if: steps.how.outputs.open == 'yes'
         name: He begins
         run: |
           cat > play.sh <<'PLAY'
-          for n in 1 2; do
+          for n in $TRIES; do
             echo "TRY $n of $MISSION, in $SHA"
             node tool/tools/walk.mjs the-chain "$WHERE" "$MISSION" && touch right || rm -f right
             if [ -e leaves/left.json ] || [ -e slow/ended ]; then break; fi
@@ -125,6 +126,8 @@ jobs:
           LEAVES: ${{ github.workspace }}/leaves
           SLOW: ${{ github.workspace }}/slow
           MADE_MOST: 700
+          TRIES: ${{ inputs.strict && '1' || '1 2' }}
+          STRICT: ${{ inputs.strict && 'yes' || '' }}
       - if: steps.how.outputs.open == 'yes'
         id: slow
         name: The mission, up to twice its usual time
