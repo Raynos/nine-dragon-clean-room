@@ -37,6 +37,8 @@ export function byKeys(who: Plays, where: Where = () => { const { run } = (windo
   };
   function step(): void {
     t += DT; const o = one(), g = o?.game, p = o?.playing; if (!g || !p || o.veiled || !where().on) { free(); return; }
+    // (the beat has its name before it is there: while its files come, `now` is null. Whoever began then found no fight, and stood beside Brother Shek for 200 s, going only where he was led. 24 December 2026)
+    if ('now' in p && (p as { now?: unknown }).now === null) { free(); return; }
     const { id } = where(); if (p !== was || id !== wasIn) { was = p; wasIn = id; free(); tries[id] = (tries[id] ?? 0) + 1; n = now(id, g, p, tries[id]! - 1, { yaw: g.cam.yaw, pitch: g.cam.pitch }); who.begins(n); }
     const m = n!; m.t += DT; took[m.id] = (took[m.id] ?? 0) + DT;
     // (a choice: the first answer, and he holds it, for some want that)
