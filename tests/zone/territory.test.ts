@@ -16,5 +16,10 @@ it('each travel stop stands on the ground of its own district', () => {
   const off = CARDS.filter((c) => c.open && c.number > 0).flatMap((c) => Object.keys(c.stops ?? {}).flatMap((s) => { const at = c.spots[s]!.at, is = groundOf(at); return is === (c.partOf ?? c.id) ? [] : [`${c.id}/${s} on ${is}`]; })); expect(off).toEqual([]);
 });
 it('between two dressed streets the name is that of the ground, and in a dressed one that of the street', () => {
-  expect(named({ x: 22, y: 250.1, z: 200 }, null)?.id).toBe('dragon-gate'); expect(named({ x: 0, y: 160.1, z: 120 }, null)?.id).toBe('night-market'); expect(named({ x: 1, y: 250.1, z: 100 }, null)?.id).toBe('dragon-gate'); expect(named({ x: 0, y: 490, z: 100 }, null)).toBe(null);
+  expect(named({ x: 22, y: 250.1, z: 200 }, null)?.id).toBe('dragon-gate'); expect(named({ x: 0, y: 160.1, z: 120 }, null)?.id).toBe('night-market'); expect(named({ x: 1, y: 250.1, z: 100 }, null)?.id).toBe('dragon-gate');
+});
+it('in the open air the name is that of the nearest ground, and it does not change to and fro', () => {
+  const at = (x: number, y: number, z: number, was: string | null = null): string | null => named({ x, y, z }, was)?.id ?? null;
+  expect(at(-60, 330, 120, 'four-towers')).toBe('dragon-gate'); expect(at(0, 490, 100, 'dragon-gate')).not.toBe('dragon-gate'); expect(at(235, 340, 60, 'dragon-gate')).toBe('station-road');
+  const way = Array.from({ length: 101 }, (_, i) => -100 + i * 2); let is: string | null = null, turns = 0; for (const x of [...way, ...[...way].reverse()]) { const now = at(x, 440, 100, is); expect(now).not.toBe(null); if (now !== is) turns++; is = now; } expect(turns).toBeLessThan(9);
 });

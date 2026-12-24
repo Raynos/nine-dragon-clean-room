@@ -1,6 +1,6 @@
 // The name of the district he stands in, for the round map, the big one and the large name on entering. A district is the box on its card
 // (zone/city/district.ts), height included, so two above each other are told apart; between its dressed streets the ground that is its own
-// (zone/city/territory.ts). In the open air over the gorge the last name stands until the next begins.
+// (zone/city/territory.ts), and in the open air that of the nearest ground.
 import type { Vec } from '../../core/hook';
 import { CARDS, type Card } from '../city/district';
 import { named } from '../city/territory';
