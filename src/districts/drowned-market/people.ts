@@ -61,6 +61,8 @@ export const people: People = {
     stand('looks-1', on(RING.y, -24, 25.15), -24, IN, 'rail', 'watcher'), stand('looks-2', on(RING.y, 100, 25.15), 100, IN, 'rail', 'watcher'),
     ...shops.slice(5, 9).map(seller), ...shops.slice(5, 7).map(buyer),
     stand('talk-1', on(RING.y, -62, 27.9), -62, 90, 'tells', 'watcher'), stand('talk-2', on(RING.y, -64.4, 27.9), -64.4, -90, 'hears', 'watcher'),
+    // the lit tanks before the shutters (ring-lit.ts): who sells stands beside, who buys before the glass
+    stand('tank-1', on(RING.y, 80, 28.8), 80, IN, 'calls', 'vendor', { wears: WET }), stand('tank-1-buys', on(RING.y, 82, 28.4), 82, OUT, 'over', 'customer'), stand('tank-2', on(RING.y, 43, 29.4), 43, IN, 'sell', 'vendor', { wears: WET }), stand('tank-2-buys', on(RING.y, 40.6, 28.5), 40.6, OUT, 'haggles', 'customer'),
     // the hall: three stalls that are kept, one at the noodle bar
     ...eels, stand('hall-eels-buys', on(HALL, bay(7), 28, -0.5), bay(7), OUT, 'over', 'customer', { hours: [5, 14] }),
     stand('hall-shells', on(HALL, bay(25), 28.1, 1.2), bay(25), IN, 'sell', 'vendor', { wears: WET }), stand('hall-shells-buys', on(HALL, bay(25), 28, -0.5), bay(25), OUT, 'haggles', 'customer'),
@@ -73,6 +75,7 @@ export const people: People = {
     goes('ring-round', side(27.4, true), 1.1, { stops: [{ at: 0, secs: 8 }, { at: 9, secs: 7, does: 'phone' }] }), goes('ring-back', side(26.3, false), 0.95, { carries: 'sack', stops: [{ at: 0, secs: 9, does: 'strap' }] }),
     goes('from-bridge', [on(RING.y, -5.625, 60), on(RING.y, -5.625, 46), on(RING.y, -5.625, 33), ...arc(RING.y, -8, -60, 28.2)], 1.15, { carries: 'pole', stops: [{ at: 0, secs: 6 }, { at: 10, secs: 14, does: 'strap' }] }),
     goes('yard', [on(RING.y, 16.9, 37), ...arc(RING.y, 16.9, 30, 27.9)], 1, { carries: 'crate', stops: [{ at: 0, secs: 12, does: 'fold' }, { at: 3, secs: 9 }] }),
+    goes('ice', arc(RING.y, 78, 118, 27.4), .95, { carries: 'pole', stops: [{ at: 0, secs: 10, does: 'strap' }, { at: 6, secs: 7, does: 'tells' }] }),
     goes('hall-round', arc(HALL, 40, 160, 18.4), 0.75, { carries: 'sack', wears: WET, stops: [{ at: 0, secs: 8 }, { at: 9, secs: 11, does: 'tells' }] }),
     goes('hall-carries', arc(HALL, bay(9), bay(12), 26), 0.8, { carries: 'crate', wears: WET, stops: [{ at: 0, secs: 10 }, { at: 5, secs: 16, does: 'up' }] }),
   ],

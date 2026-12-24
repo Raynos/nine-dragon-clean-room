@@ -7,6 +7,8 @@ import type { Paint } from '../../look/parts/shape';
 import type { Set4 } from '../../look/hall/build';
 import { P } from '../../look/hall/paints';
 import drum from './drum.json';
+import { TANKS } from './ring-lit';
+import { RING, round } from './where';
 import tanksUrl from './tanks.webp?url';
 
 type N = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -44,9 +46,10 @@ export async function tankGlass(): Promise<THREE.Mesh> {
   const picture = await new THREE.TextureLoader().loadAsync(tanksUrl); picture.colorSpace = THREE.SRGBColorSpace; picture.anisotropy = 4;
   const p: number[] = [], t: number[] = [], index: number[] = [];
   // (the small ones after the counters: one pane each)
-  [...COUNTERS, ...SMALL].forEach(({ x, z, deg }, i) => {
-    const small = i >= COUNTERS.length, a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), at = (u: number, y: number, d: number): readonly [number, number, number] => [x + u * c + d * s, y, z - u * s + d * c], eels = small ? undefined : EELS[Math.round(deg / 30) % 12];
-    const panes = small ? [{ mid: 0, wide: 1.48, low: .16, high: .66, d: .5 + OUT, cell: (i + 1) % 4 }] : [...PANES.map((mid, k) => ({ mid, wide: WIDE, low: LOW, high: HIGH, d: DEEP + OUT, cell: (i * 3 + k) % 4 })), ...(eels ? [{ ...eels, low: 1.47, high: 1.95, d: 1.29 - DEEP, cell: 3 }] : [])];
+  const over = TANKS.map((d) => { const [x, z] = round(d, 29.75); return { x, z, deg: d + 180, y: RING.y }; });
+  [...COUNTERS.map((c) => ({ ...c, y: 0 })), ...SMALL.map((c) => ({ ...c, y: 0 })), ...over].forEach(({ x, z, deg, y: floor }, i) => {
+    const small = i >= COUNTERS.length, a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), at = (u: number, y: number, d: number): readonly [number, number, number] => [x + u * c + d * s, floor + y, z - u * s + d * c], eels = small ? undefined : EELS[Math.round(deg / 30) % 12];
+    const panes = small ? [{ mid: 0, wide: floor ? 1.7 : 1.48, low: .16, high: .66, d: .5 + OUT, cell: (i + 1) % 4 }] : [...PANES.map((mid, k) => ({ mid, wide: WIDE, low: LOW, high: HIGH, d: DEEP + OUT, cell: (i * 3 + k) % 4 })), ...(eels ? [{ ...eels, low: 1.47, high: 1.95, d: 1.29 - DEEP, cell: 3 }] : [])];
     for (const { mid, wide, low, high, d, cell } of panes) { const u0 = (cell % 2) * .5 + .004, u1 = u0 + .492, v1 = 1 - Math.floor(cell / 2) * .5 - .03, v0 = v1 - .462, n = p.length / 3; for (const [u, y, tu, tv] of [[mid - wide / 2, low, u0, v0], [mid + wide / 2, low, u1, v0], [mid + wide / 2, high, u1, v1], [mid - wide / 2, high, u0, v1]] as const) { p.push(...at(u, y, d)); t.push(tu, tv); } index.push(n, n + 1, n + 2, n, n + 2, n + 3); }
   });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); g.setIndex(index);

@@ -17,6 +17,7 @@ import { hung } from './hung';
 import { lane, outside } from './lane';
 import { neon } from './neon';
 import { home, homes, ring } from './ring';
+import { lit } from './ring-lit';
 import { tankFrames } from './tanks';
 import { TURN, round } from './where';
 
@@ -87,7 +88,7 @@ const PARTS: readonly ((s: Set4) => void)[] = [
   furnish,
   (s) => { walls(s); shell(s); gates(s); }, (s) => { market(s, true); pillars(s); neon(s); heights(s); tankFrames(s); cloths(s); lights(s); }, trade, (s) => { ring(s); bridge(s); edges(s, drum.rails as unknown as number[][], SIDES); }, ...[0, 1, 2, 3].map((k) => (s: Set4) => homes(s, k)), climbs, hung,
   // (last, so that nothing before it changes its number)
-  lane, outside, head,
+  lane, outside, head, lit,
 ];
 export const shapes: Shapes = () => {
   const sets = PARTS.map((part) => { const s = new Set4(); s.shape.at([0, 0, 0], TURN, () => part(s)); return s; });
