@@ -8,12 +8,12 @@ import type { Fight } from '../combat/fight';
 export const BREATH = { /** of his full health */ share: 0.6, /** s that it takes */ secs: 2, /** how far his chest goes back (rad) */ chest: 0.13 } as const;
 type Beat = Pick<Playing, 'beat'>;
 export class Breath {
-  private p: Beat | null = null; private beat: string | null = null; /** he came into this beat with less, and nobody has stood against him in it yet */ private low = false;
+  private beat: string | null = null; /** he came into this beat with less, and nobody has stood against him in it yet */ private low = false;
   constructor(private readonly fight: Fight, private readonly game: Pick<Game, 'extras' | 'sound' | 'him'>) {}
   /** once a tick, with what is played just then */
   tick(p: Beat | undefined): void {
-    const { fighter, foes } = this.fight, beat = p?.beat ?? null; if (!p || !beat) { this.p = null; this.beat = null; this.low = false; return; }
-    if (p !== this.p || beat !== this.beat) { this.p = p; this.beat = beat; this.low = fighter.alive && fighter.hp < fighter.maxHp * BREATH.share; }
+    const { fighter, foes } = this.fight, beat = p?.beat; if (!beat) return;
+    /* (by its name: whoever drops off the roof in the middle of a fight begins the same beat again, and rose a second time, 13 s after the first) */ if (beat !== this.beat) { this.beat = beat; this.low = fighter.alive && fighter.hp < fighter.maxHp * BREATH.share; }
     /* (the gangs of the streets have a den; whoever has none is the mission's) */ if (this.low && fighter.alive && foes.some((f) => f.alive && f.awake && !f.den)) { this.low = false; this.takes(); }
   }
   private takes(): void {

@@ -14,6 +14,9 @@ it('lifts him to three fifths once somebody stands against him, bit by bit, and 
   const g = begin(10), p = { beat: 'dark' }; g.goes(p, 3); expect(g.fighter.hp, 'nobody is there yet').toBe(10); g.comes(); g.goes(p, BREATH.secs / 2); expect(g.fighter.hp).toBeGreaterThan(200); expect(g.fighter.hp).toBeLessThan(400);
   g.goes(p, 3); expect(g.fighter.hp).toBe(600); expect(g.heard).toEqual(['duel_breath']); g.fighter.hp = 50; g.comes(); g.goes(p, 5); expect(g.fighter.hp, 'the next wave of the same fight').toBe(50); p.beat = 'wheel'; g.goes(p, 5); expect(g.fighter.hp).toBe(600);
 });
+it('gives nothing a second time to whoever drops out of a beat and begins it again', () => {
+  const g = begin(100); g.comes(); g.goes({ beat: 'roofs' }, 4); expect(g.fighter.hp).toBe(600); g.fighter.hp = 90; g.goes(undefined, 1); g.goes({ beat: 'roofs' }, 4); expect(g.fighter.hp).toBe(90); g.goes({ beat: 'temple' }, 4); expect(g.fighter.hp).toBe(600);
+});
 it('leaves whoever has more, was hurt only in this beat, or walks about the open city', () => {
   const more = begin(700); more.comes(); more.goes({ beat: 'a' }, 4); expect(more.fighter.hp).toBe(700); const hurt = begin(900), p = { beat: 'a' }; hurt.goes(p, 1); hurt.fighter.hp = 100; hurt.comes(); hurt.goes(p, 4); expect(hurt.fighter.hp).toBe(100);
   const free = begin(100); free.comes(); free.goes(undefined, 4); free.goes({}, 4); expect(free.fighter.hp).toBe(100); const gang = begin(100); gang.comes('scrap-dogs'); gang.goes({ beat: 'a' }, 4); expect(gang.fighter.hp, 'a gang of the streets on his way').toBe(100);
