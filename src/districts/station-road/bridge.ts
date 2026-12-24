@@ -63,6 +63,9 @@ export function bridge(s: Shape): void {
 }
 
 const between = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, tone: 'floor' });
+/** those steps for whoever feels the floors: the slope he goes up on is steeper than they take for a way, and each step is no higher than one takes in passing. Down to the girders, or a floor would lie under them, and up against the platform: they feel for his feet beside him, and there is a hand's width between */
+export const backTreads = (): Solid[] => Array.from({ length: BACK.steps + 1 }, (_, i) => between(BACK.x - BACK.run * i, BACK.x - BACK.run * i + (i ? BACK.run : .25), BACK.foot - .3, BRIDGE.foot - BACK.rise * i, BACK.z0, BACK.z1));
+/** and which of the solids is that slope */ export const isBackSlope = (q: Solid): boolean => !!q.hull && Math.abs(q.z - (BACK.z0 + BACK.z1) / 2) < .01 && q.x > BACK.guard && q.x < BACK.x;
 /** what one stands on there, and the railings, higher than they are drawn: nobody is to fall off a stair while he looks for his way */
 export function bridgeSolids(): Solid[] {
   const w = X - W, e = X + W, T = .05, UP = 1.15, all: Solid[] = [between(LAND.x0, LAND.x1, F - .12, F, LAND.z0, LAND.z1), between(w, e, D - .3, D, Z0, Z1)], wall = (x0: number, x1: number, y: number, z0: number, z1: number): number => all.push({ ...between(x0, x1, y, y + UP, z0, z1), tone: 'wall' });
