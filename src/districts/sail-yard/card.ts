@@ -12,6 +12,8 @@ export const card: Card = {
   box: box(-25.4, 30.6, 62.5, 90, -191.8, -162.4),
   // (the washers' house and their paving lie in its corner)
   floor: [[-25.4, -179.8], [-21.8, -179.8], [-21.8, -191.8], [30.6, -191.8], [30.6, -162.4], [-25.4, -162.4]],
+  // what the city had painted on the bare earth (and nothing in the round tower, whose foot is a corner of this)
+  unpainted: [box(-25.4, 30.6, Y - .13, Y + 3.9, -191.8, -171.6), box(-25.4, -16.2, Y - .13, Y + 3.9, -171.6, -164), box(16.2, 30.6, Y - .13, Y + 3.9, -171.6, -162.4)],
   joins: [{ at: { x: -25.4, y: Y, z: -176 }, to: 'wash-steps' }],
   spots: { stop: spot(-20.8, -176, 90), /** where he gets up after he was beaten */ rise: spot(-17.4, -178.2, 90), winch: spot(WINCH.x - Math.sin(w) * .9, WINCH.z - Math.cos(w) * .9, WINCH.turn), sewn: spot(-11.6, -177.8, 0), camp: spot(23.6, -174.8, -90), 'find 1': spot(-18.6, -188.2, 180), 'find 2': spot(25.4, -164.2, 0), 'find 3': spot(3.6, -187, 180) },
 };

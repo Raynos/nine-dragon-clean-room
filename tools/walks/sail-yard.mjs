@@ -6,10 +6,12 @@ const go = async (w, what, way) => {
   return w.check(what, true, w.text(await w.is()));
 };
 const THROUGH = [[-32.4, -176.6], [-25, -176], [-20.4, -176.2], [-17.4, -178.4], [-5, -177.4], [1, -176.6], [6.4, -175.4], [12, -176.6]], END = [[18, -175], [24.4, -175], [25.4, -168.4], [25.4, -164.8]];
+/** (what has to be held is offered as a prompt) */
+const asks = async (w, words) => { let is = null; for (let i = 0; i < 40; i++) { is = await w.p.evaluate(() => { const p = window.one.playing?.prompt; return p?.hold ? p.text : null; }); if (words.test(is ?? '')) break; await w.wait(100); } return is; };
 export default [
   ['through', 170, async (w) => { if (!(await w.arrives('sail-yard/stop'))) return; await w.put([-34.4, Y, -176.6], Math.PI / 2, 2000); await go(w, 'in from the washers and through', THROUGH); await go(w, 'to its end', END); await go(w, 'back', [...END].reverse()); await go(w, 'and out again', [...THROUGH].reverse()); }],
   ['winch', 60, async (w) => {
-    await w.put([-14, Y, -179.8], Math.PI / 2, 1500); await go(w, 'to the winch', [[-12.4, -180.2], [-9.7, -180.9, .4]]); let n = await w.until((q) => /sail/i.test(q.use ?? ''), 4); w.check('the winch is there to turn', /hoist/i.test(n.use ?? ''), w.text(n)); await w.p.keyboard.down('KeyE'); await w.wait(2000); await w.p.keyboard.up('KeyE'); await w.wait(8000); n = await w.is(); w.check('the sail is up, and he can let it down', /down/i.test(n.use ?? ''), w.text(n));
+    await w.put([-14, Y, -179.8], Math.PI / 2, 1500); await go(w, 'to the winch', [[-12.4, -180.2], [-9.7, -180.9, .4]]); let says = await asks(w, /hoist/i); w.check('the winch is there to turn', /hoist/i.test(says ?? ''), String(says)); await w.p.keyboard.down('KeyE'); await w.wait(2000); await w.p.keyboard.up('KeyE'); await w.wait(8000); says = await asks(w, /down/i); w.check('the sail is up, and he can let it down', /down/i.test(says ?? ''), String(says));
   }],
   ['work', 120, async (w) => {
     await w.put([-17.8, Y, -176.2], 0, 1500); const v = await w.until((q) => /work/i.test(q.use ?? ''), 6); w.check('there is work to be had', /work/i.test(v.use ?? ''), w.text(v)); if (!v.use) return; await w.key('KeyE'); await w.wait(900); w.check('he takes "Out of thread"', await w.press('Out of thread'), (await w.words(900)).slice(0, 200)); await w.wait(700);

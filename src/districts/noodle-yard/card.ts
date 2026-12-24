@@ -11,6 +11,8 @@ export const card: Card = {
   box: box(8, 64.2, 62.5, 90, -118.6, -61.4),
   // (the shadow players' yards lie in its corner)
   floor: [[8, -118.6], [64.2, -118.6], [64.2, -61.4], [47, -61.4], [47, -68.4], [36.8, -68.4], [38.7, -71.2], [37, -79.4], [39.4, -84.9], [35.3, -89], [34.6, -91.4], [29.7, -95.6], [17.9, -96.1], [13.3, -95.2], [8, -95.2]],
+  // what the city had painted on the bare earth (and nothing in the round tower, whose foot is a corner of this)
+  unpainted: [box(22.5, 64.2, Y - .13, Y + 3.9, -118.6, -61.4), box(8, 22.5, Y - .13, Y + 3.9, -109, -95)],
   joins: [{ at: { x: 8, y: Y, z: -101.6 }, to: 'floating-market' }, { at: { x: 35, y: Y, z: -90.3 }, to: 'shadow-yard' }, { at: { x: 37.3, y: Y, z: -69 }, to: 'shadow-yard' }, { at: { x: 51.8, y: Y, z: -61.4 }, to: 'carousel-yard' }],
   spots: { stop: spot(41.2, -101.4, 90), /** where he gets up after he was beaten */ rise: spot(37.6, -101.5, 90), pots: spot(51.4, -95.6, 90), curtains: spot(49.4, -105.4, 90), camp: spot(52.2, -73.6, 180), 'find 1': spot(33.8, -114.4, -90), 'find 2': spot(59.4, -83.4, -90), 'find 3': spot(36.6, -90.4, 90) },
 };

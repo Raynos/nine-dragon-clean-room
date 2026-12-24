@@ -31,7 +31,7 @@ export default [
     await way(w, 'between the curtains', [[42.4, -105.4, .4], [48.2, -105.4, .4], [54.3, -105.4, .45], [54, -101.8]]); await way(w, 'past the pots and out to the carousel', [[51.6, -101.2], [52.05, -99.6, .4], [52, -96], [51.4, -93.7], [50.6, -91.4], [46.4, -88.8], [44.9, -84.6], [44.9, -78.4], [49.6, -76.4, 1], [52, -70, 1], [51.8, -63.6], [51.8, -58.4]]);
   }],
   ['sails', 240, async (w) => {
-    if (!(await w.arrives('sail-yard/stop'))) return; await w.put([-34.4, Y, -176.6], Math.PI / 2, 2000); await way(w, 'in from the washers', [[-25, -176], [-20.4, -176.2], [-17.4, -178.4], [-12.4, -180.2], [-9.7, -180.9, .4]]);
+    /* (one of the flour thieves may still be after him: then no travel stop takes him) */ await w.put([-34.4, Y, -176.6], Math.PI / 2, 6000); await way(w, 'in from the washers', [[-25, -176], [-20.4, -176.2], [-17.4, -178.4], [-12.4, -180.2], [-9.7, -180.9, .4]]);
     let v = await w.until((q) => /sail/i.test(q.use ?? ''), 5); const at = await word(w, 'Hoist the sail'); if (w.check('the screen says "Hoist the sail"', !!at, w.text(v))) { await w.finger.down(2, ...at); await w.wait(2200); await w.finger.up(2); await w.wait(8000); w.check('it is up, and he may let it down', !!(await word(w, 'Let the sail down')), w.text(await w.is())); }
     await way(w, 'and on to the end', [[-12, -180.4], [-5, -177.4], [1, -176.6], [6.4, -175.4], [12, -176.6], [18, -175, 1], [24.4, -175, 1], [25.4, -168.4], [25.4, -165]]);
   }],
