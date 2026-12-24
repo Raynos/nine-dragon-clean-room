@@ -2,7 +2,7 @@
 // left "Eat" alone, but each step still ended there before it began. A walk's clock goes on only while it waits, so it stood still, and with it every limit that counts by it: 44 minutes without a word.)
 
 /** m from the arrow's point, where he presses what is offered */ export const REACH = 3.2;
-/** what takes him on; all else (food, seats, shops, side jobs, travel stops) he leaves alone on his way and presses only where the arrow ends */ const ON = /^(Go|Get|Ride|Step|Climb|Jump|Call|Take the lift|Open|Let|Cross|Swing|Slide)\b/;
+/** what takes him on; all else (a room's "Go in", where he stood for good in the tailor's shop; food, seats, shops, side jobs, travel stops) he leaves alone on his way and presses only where the arrow ends */ const ON = /^(Go(?! in\b)|Get|Ride|Step|Climb|Jump|Call|Take the lift|Open|Let|Cross|Swing|Slide)\b/;
 const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 /** The word he presses where he is now, or null. The step he takes ends for the same word and for no other: both ask here. `near`: so near the arrow's point */
 export function presses(s, near = REACH) {
