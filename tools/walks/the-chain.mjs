@@ -78,9 +78,10 @@ let last = 'he has not begun';
 /** Whoever goes round and round finds something new for ever: at twice the mission's usual time the log says so, with place and step, and so does the file slow.txt in SLOW (chain-piece.yml hands it out
  *  while he plays on). At three times it ends. By the wall clock: in a walk Date.now() is the page's time, and that stands still in a circle */
 function clock(w) {
+  /* (away from GitHub nobody pays by the minute, and a busy Mac plays at a third of its pace: from 15 on 150 minutes there. Who stands still is ended by STUCK and BEAT all the same) */ const ends = !process.env.GITHUB_ACTIONS && +ID.slice(1) >= 15 ? 150 * 60_000 : 3 * usual(ID) * 1000;
   const begun = performance.now(), most = usual(ID) * 1000, says = (word) => { const line = `NOT SO FAST: ${ID} ${word} after ${((performance.now() - begun) / 60_000).toFixed(0)} min, usual are ${(most / 60_000).toFixed(0)}: ${last}`; console.log(`   ${line}`); if (SLOW) { mkdirSync(SLOW, { recursive: true }); writeFileSync(join(SLOW, 'slow.txt'), `${line}\n`); } };
   const looks = setInterval(async () => {
-    const t = performance.now() - begun; if (t > 3 * most) { says('is ended'); if (SLOW) writeFileSync(join(SLOW, 'ended'), ''); process.exit(1); }
+    const t = performance.now() - begun; if (t > ends) { says('is ended'); if (SLOW) writeFileSync(join(SLOW, 'ended'), ''); process.exit(1); }
     if (t < 2 * most || clock.said) return; clock.said = true; if (SLOW) { mkdirSync(SLOW, { recursive: true }); await Promise.race([w.p.screenshot({ path: join(SLOW, 'slow.jpg'), type: 'jpeg', quality: 70 }).catch(() => {}), new Promise((r) => { setTimeout(r, 20_000); })]); } says('still plays');
   }, 5000); looks.unref?.(); return () => clearInterval(looks);
 }
