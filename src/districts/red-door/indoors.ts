@@ -1,18 +1,9 @@
-// The rooms of Red Door one can go into (src/zone/rooms/kinds.ts): one in the tall house at the terrace's north end, three in the kitchens' lane, one at the steps in the south. All keep out of
-// the gangs' ground (zone.ts), away from what lies hidden (finds.ts) and from under the heap. What is said in them is true before the theatre fell and after.
-import { turnOf } from '../../look/street/plan';
-import { roomsOf, type Line } from '../../zone/rooms/kinds';
-import { LANE_PLAN, ROOF_BRIDGE, SOUTH_STEPS } from './plans';
-
-const HOUSES = [LANE_PLAN, ROOF_BRIDGE, SOUTH_STEPS].flatMap((p) => p.fronts);
-/** a door in a house's front, so many metres from its left end */
-const inFront = (id: string, along: number): Line['door'] => { const f = HOUSES.find((h) => h.id === id)!, turn = turnOf(f) * Math.PI / 180; return { at: [f.left[0] + Math.cos(turn) * along + Math.sin(turn) * .02, f.foot[0], f.left[1] - Math.sin(turn) * along + Math.cos(turn) * .02], out: turn }; };
-const JADE = [.03, .26, .17] as const, INK = [.06, .07, .2] as const, PLUM = [.24, .05, .2] as const, FOOTLIGHT = [1, .68, .36] as const;
+// The room of Red Door one can go into (src/zone/rooms/kinds.ts), at the steps in the south: clear of the gangs (zone.ts), of what lies hidden (finds.ts) and of the heap. What is said in it is true before
+// the theatre fell and after. Four more are before the northern gate (../stair-to-red-door/indoors.ts): the kitchens' lane is furnished from end to end, and the wall in the north is the tower gang's.
+import { roomsOf } from '../../zone/rooms/kinds';
+import { inFront } from '../station-road/indoors';
+import { SOUTH_STEPS } from './plans';
 
 export const indoors = roomsOf([
-  { shut: true, kind: 'baths', id: 'paint-comes-off', name: 'Paint comes off', only: 'Actors wash their faces off here, and by the colour of the water she knows who played the villain.', door: inFront('15.652', 2.8), aside: 1.2, behind: 2.6, who: 'Mother Lau', voice: 'granny', says: ['“White water is a villain. Red water is a general. Clear water has not paid.”', '“Sit until it is off. Some of them never get it off.”'], cloth: JADE, light: FOOTLIGHT, taste: 'neat', finish: 1, find: 'In a jar of face powder, under the powder: coins, very white.' },
-  { shut: true, kind: 'gym', id: 'miss-by-a-finger', name: 'Miss by a finger', only: 'Stage fighters train here, and whoever touches the other one has lost.', door: inFront('15.442', 9.5), behind: 2.6, who: 'Spear Kit', voice: 'skewer', says: ['“Hitting is easy. Miss him by a finger, and make the last row scream.”', '“You really hit people? With an edge on it? How rude.”'], cloth: INK, light: FOOTLIGHT, taste: 'trade', finish: 1, mirror: true, find: 'Inside a hollow wooden sword: somebody’s wages, rolled up tight.' },
-  { shut: true, kind: 'clinic', id: 'lost-voices', name: 'Lost voices', only: 'She treats throats and nothing else, and whoever waits has to keep silent.', door: inFront('15.443', 3.6), aside: -.8, behind: 1.4, who: 'Doctor Yiu', voice: 'shop', says: ['“Don’t tell me what hurts. Write it down.”', '“Three days without a word. The married ones thank me.”'], cloth: PLUM, light: FOOTLIGHT, taste: 'old', finish: 0, game: 'drawers', find: 'A box of throat sweets that rattles like money, because it is.' },
-  { shut: true, kind: 'den', id: 'second-cast', name: 'The second cast', only: 'Those who only step in when somebody falls ill play here for whose turn it is.', door: inFront('15.443', 7.2), aside: .6, behind: 1.4, who: 'Second Fung', voice: 'tiles', says: ['“Eleven years I know every line. Nobody ever catches cold.”', '“Throw. The winner sends soup to the leading man. Bad soup.”'], cloth: INK, light: FOOTLIGHT, taste: 'company', finish: 1, game: 'throws', find: 'A crown of gilded paper, and in its lining something that is not paper.' },
-  { shut: true, kind: 'teahouse', id: 'how-it-ends', name: 'How it ends', only: 'She has seen every play there is, and tells you the end before you have ordered.', door: inFront('15.460', 4.9), aside: -1.2, behind: 2.6, who: 'Auntie Sze', voice: 'bun', says: ['“They both die. Green or black?”', '“People come for the tea. They stay away for the rest.”'], cloth: INK, light: FOOTLIGHT, taste: 'poor', finish: 1, game: 'tray', find: 'Under a pile of old programmes: the takings of a very bad evening.' },
+  { kind: 'teahouse', id: 'how-it-ends', name: 'How it ends', only: 'She has seen every play there is, and tells you the end before you have ordered.', door: inFront(SOUTH_STEPS.fronts.find((f) => f.id === '15.460')!, 4.9), aside: -1.2, behind: 2.6, who: 'Auntie Sze', voice: 'bun', says: ['“They both die. Green or black?”', '“People come for the tea. They stay away for the rest.”'], cloth: [.06, .07, .2], light: [1, .68, .36], taste: 'poor', finish: 1, game: 'tray', find: 'Under a pile of old programmes: the takings of a very bad evening.' },
 ]);
