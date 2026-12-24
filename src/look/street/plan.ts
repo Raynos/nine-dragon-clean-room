@@ -54,6 +54,8 @@ export interface Front {
   walked?: true;
   /** false: its roof is not drawn, for whoever gives the plan draws one with a hatch in it */
   lid?: false;
+  /** the end wall of a house that doesn't stand square to the way: it looks along the way and a little off it, and is seen by whoever comes from there */
+  end?: true;
   /** false: no side walls either, where one can walk behind it (they reach 2.6 m back) */
   sides?: false;
   /** fronts of the same house stand beside this one: its body begins over the shops, or it would brick up their windows, and no shed stands on its roof */
@@ -118,7 +120,7 @@ export function faults(plan: StreetPlan): string[] {
   });
   for (const f of plan.fronts) {
     once(f.id); const long = longOf(f), low = Math.max(...f.foot), t = turnOf(f) * Math.PI / 180, middle: V2 = [(f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2], here = onWay(plan.way, ...middle), out2 = onWay(plan.way, middle[0] + Math.sin(t) * .5, middle[1] + Math.cos(t) * .5);
-    if (long < 1) { out.push(`${f.id}: a front of ${long.toFixed(1)} m`); continue; } if ((f.kind ?? 'house') === 'house' ? f.top < low + 3 : f.kind === 'rock' && f.top < low + .5) out.push(`${f.id}: ${f.kind === 'rock' ? 'rock less than half a metre high' : 'its roof is less than 3 m above the ground'}`); if (out2.off > here.off) out.push(`${f.id}: it turns its back to the way: are left and right the wrong way round?`);
+    if (long < 1) { out.push(`${f.id}: a front of ${long.toFixed(1)} m`); continue; } if ((f.kind ?? 'house') === 'house' ? f.top < low + 3 : f.kind === 'rock' && f.top < low + .5) out.push(`${f.id}: ${f.kind === 'rock' ? 'rock less than half a metre high' : 'its roof is less than 3 m above the ground'}`); if (out2.off > here.off && !f.end) out.push(`${f.id}: it turns its back to the way: are left and right the wrong way round?`);
     for (let x = 0; x <= long; x += .5) { const q = onWay(plan.way, f.left[0] + (f.right[0] - f.left[0]) * x / long, f.left[1] + (f.right[1] - f.left[1]) * x / long); if (q.off < q.free / 2 - .01) { out.push(`${f.id}: it stands ${(q.free / 2 - q.off).toFixed(2)} m in the free way, ${x} m from its left end`); break; } }
     if (f.kind && f.kind !== 'house' && f.doors.length) out.push(`${f.id}: ${f.kind} has no doors`);
     const doors = [...f.doors].sort((a, b) => a.at - b.at);
