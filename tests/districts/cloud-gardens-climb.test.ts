@@ -45,3 +45,12 @@ it('nobody is wedged under the lowest flight: he runs in there from every side a
   }
   expect(stuck).toEqual([]);
 }, 60_000);
+// (24 December 2026: by the arrow up the uppermost flight he went over its low rail at 202.6, 407.3, -138.3 and fell 12 m)
+it('running along a rail, up or down, straight or in a dodge, he stays on the flight', () => {
+  const over: string[] = [];
+  for (const [i, { x, from, to, y0, y1 }] of FLIGHTS.entries()) for (const up of [true, false]) for (const side of [-1, 1]) for (const lean of [.2, .5, .9, 2, 5]) for (const dodge of ['', 'dodging', 'running'] as const) for (const x0 of [-.25, 0, .25]) {
+    const a = up ? from : to, dz = Math.sign(to - from) * (up ? 1 : -1), l = Math.hypot(lean, 1), dx = side * lean / l, look = { yaw: Math.atan2(dx, dz / l) + Math.PI, pitch: 0 }, h = new Climber(place, { x: x + x0, y: (up ? y0 : y1) + .06, z: a + dz * .3 }, 0), pad = new CodePad();
+    for (let t = 0, n = 0; t < 2.2; t += M.tick, n++) { pad.now += M.tick; pad.world(dx, dz / l, look); if (dodge && n % 45 === 12) pad.press('dodge'); else if (dodge !== 'running' && n % 45 === 20) pad.release('dodge'); h.tick(pad, look); place.phys.step(); const k = (h.pos.z - from) / (to - from); if (k < 0 || k > 1) break; if (Math.abs(h.pos.x - x) > .75) { over.push(`flight ${i} ${up ? 'up' : 'down'}, side ${side}, lean ${lean}${dodge && `, ${dodge}`}: ${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}`); break; } }
+  }
+  expect(over).toEqual([]);
+}, 60_000);

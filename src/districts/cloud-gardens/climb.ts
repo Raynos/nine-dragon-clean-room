@@ -48,11 +48,14 @@ export function climbSolids(): Solid[] {
   for (const { x, from, to, y0, y1 } of FLIGHTS) { const run = Math.abs(to - from), long = Math.hypot(run, y1 - y0), a = Math.atan2(y1 - y0, run) * (to > from ? -1 : 1) / 2, cos = run / long; out.push({ tone: 'floor', x, y: (y0 + y1) / 2 - .08 / cos, z: (from + to) / 2, hx: HALF, hy: .08, hz: long / 2, rot: { x: Math.sin(a), y: 0, z: 0, w: Math.cos(a) } }); }
   for (const [[ax, az], [bx, bz], y0, y1, side] of EDGES) {
     const long = side === 'west' || side === 'east', many = y0 === y1 ? 1 : 6;
-    // (a sloping railing in six upright pieces: each holds from its lower end to a leap over its upper one)
+    // a railing leans as its flight does: in upright pieces it was a hand high at the upper end of each, and he stepped on to it
+    const run = Math.hypot(bx - ax, bz - az), a = Math.atan2(y1 - y0, bz - az) / -2, cos = run / Math.hypot(run, y1 - y0), high = HIGH + .1;
+    if (many > 1) out.push({ tone: 'wall', x: ax, y: (y0 + y1) / 2 - .1 + high / 2, z: (az + bz) / 2, hx: .04, hy: high / 2 * cos, hz: run / cos / 2, rot: { x: Math.sin(a), y: 0, z: 0, w: Math.cos(a) } });
+    // (over it an unseen edge, in six upright pieces: each holds from its lower end to a leap over its upper one)
     for (let i = 0; i < many; i++) {
       const t0 = i / many, t1 = (i + 1) / many, lo = y0 + (y1 - y0) * t0, hi = y0 + (y1 - y0) * t1, x = ax + (bx - ax) * (t0 + t1) / 2, z = az + (bz - az) * (t0 + t1) / 2, half = Math.hypot(bx - ax, bz - az) / many / 2, foot = Math.min(lo, hi) - .1, top = Math.max(lo, hi) + HIGH;
       const wall = (b: number, t: number, thick: number): Solid => ({ tone: 'wall', x, y: (b + t) / 2, z, hx: half, hy: (t - b) / 2, hz: thick, rot: { x: 0, y: long ? quarter : 0, z: 0, w: long ? quarter : 1 } });
-      out.push({ ...wall(foot, Math.min(lo, hi) + HIGH, .04) }, { ...wall(Math.min(lo, hi) + HIGH, top + HOLDS, .04), edge: side === 'east' || side === 'north' ? 1 : -1 });
+      if (many === 1) out.push(wall(foot, lo + HIGH, .04)); out.push({ ...wall(Math.min(lo, hi) + HIGH, top + HOLDS, .04), edge: side === 'east' || side === 'north' ? 1 : -1 });
     }
   }
   const { z0, z1 } = SCREEN, n = 5, d = (z1 - z0) / n; for (let i = 0; i < n; i++) { const a = z0 + d * i, top = under(a); out.push({ tone: 'wall', x: OUTER, y: (LANE + top) / 2, z: a + d / 2, hx: HALF, hy: (top - LANE) / 2, hz: d / 2 }); }
