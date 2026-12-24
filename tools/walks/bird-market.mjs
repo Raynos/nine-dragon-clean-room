@@ -24,7 +24,7 @@ export default [
   ['market', 300, async (w) => {
     if (!(await w.arrives('sparrow-town/stop'))) return; await w.put([189.6, 104.05, 183], Math.PI / 2, 3000);
     if (!(await go(w, 'up the stair from the first street onto the long roof', LOW, 2))) return; if (!(await go(w, 'down the bird market to its southern rail', STREET))) return;
-    if (await go(w, 'up to the ledge and along it', STAIR)) await go(w, 'and down again', back(STAIR)); await go(w, 'back to the public stair', back(STREET)); await go(w, 'and down to the first street', back(LOW), 2);
+    if (await go(w, 'up to the ledge and along it', STAIR)) await go(w, 'and down again', back(STAIR)); await go(w, 'back to the public stair', back(STREET)); await go(w, 'and down to the first street', [[193.6, 124, 178.6], ...back(LOW)], 2);
   }],
   ['stair', 400, async (w) => { await w.put([194.6, 124.05, 179], Math.PI / 2, 3000); if (await go(w, 'up the whole stair to the ring road', CLIMB, 2)) await go(w, 'and down it to the market', back(CLIMB), 2); }],
   ['walk', 300, async (w) => {

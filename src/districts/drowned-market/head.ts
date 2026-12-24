@@ -17,6 +17,9 @@ const LINES: readonly { on: At; line: readonly At[] }[] = [
 ];
 /** the first flight has rails of the city's: only the edge over them */
 const FLIGHT: readonly { on: At; line: readonly [At, At] }[] = [{ on: [196, 150], line: [[194.78, 148.0], [195.42, 152.5]] }, { on: [196, 150], line: [[196.82, 147.6], [197.42, 152.2]] }];
+/** Between the two landings the city's slabs leave a finger's breadth open, 0.15 m at the rail: whoever walks steps over it, but the felt floors ended there, and the arrow led round by the gorge.
+ *  An iron sheet lies over it; from, to, in the city's metres */
+export const SHEET = { min: [196.3, 156.25], max: [198.6, 156.9], thick: .02 } as const;
 const RAD = Math.PI / 180, HIGH = 1.1, HOLDS = 8;
 const hall = ([x, z]: At): readonly [number, number] => [140 - z, x - 120];
 
@@ -32,5 +35,6 @@ export function head(s: Set4): void {
     s.solids.push(upright(x, z, yaw, long / 2 + 0.05, y - 0.3, y + HIGH), edge(x, z, yaw, long / 2 + 0.25, y + HIGH, y + HOLDS));
   }
   for (const { on, line } of FLIGHT) for (const { x, z, yaw, long } of pieces(line, on)) s.solids.push(edge(x, z, yaw, long / 2, y + HIGH + 0.2, y + HOLDS));
+  { const [ax, az] = hall([SHEET.min[0], SHEET.max[1]]), [bx, bz] = hall([SHEET.max[0], SHEET.min[1]]), top = y + .02 + SHEET.thick; shape.box([ax, y - .05, az], [bx, top, bz], P.iron, { bevel: .008 }); s.solids.push({ tone: 'floor', x: (ax + bx) / 2, y: top - .04, z: (az + bz) / 2, hx: (bx - ax) / 2, hy: .04, hz: (bz - az) / 2 }); }
   for (const [at, deg, colour] of [[[190.5, 142.0], -90, WARM], [[198.4, 144.6], 180, COLD]] as const) { const [x, z] = hall(at); shape.at([x, y, z], deg, () => post(s, colour, 26, 13)); }
 }

@@ -55,7 +55,7 @@ export function solids(): Solid[] {
   const { x0, x1, a, b, y } = OVER, up = y - Y;
   return [
     ...FLIGHTS.map(({ from, to }): Solid => { const long = Math.abs(to - from), t = Math.atan2(up, long) * Math.sign(from - to), k = .1; return { tone: 'floor', x: (x0 + x1) / 2, y: (y + Y) / 2 - k / Math.cos(t), z: (from + to) / 2, hx: (x1 - x0) / 2, hy: k, hz: Math.hypot(long, up) / 2, rot: { x: Math.sin(t / 2), y: 0, z: 0, w: Math.cos(t / 2) } }; }),
-    box(x0, x1, y - .2, y, b, a, 'floor'), ...[x0, x1].map((x) => box(x - .05, x + .05, y, y + 1.05, b, a)),
+    /* (a hair over both flights: exactly on the seam, z 130, the felt floors had a hole) */ box(x0, x1, y - .2, y, b - .02, a + .02, 'floor'), ...[x0, x1].map((x) => box(x - .05, x + .05, y, y + 1.05, b, a)),
     ...FLIGHTS.flatMap(({ from, to }) => [x0, x1].flatMap((x) => Array.from({ length: 6 }, (_, i) => { const p = from + (to - from) * i / 6, q = from + (to - from) * (i + 1) / 6; return box(x - .05, x + .05, Y + up * i / 6 - .1, Y + up * (i + 1) / 6 + 1.05, Math.min(p, q), Math.max(p, q)); }))),
   ];
 }
