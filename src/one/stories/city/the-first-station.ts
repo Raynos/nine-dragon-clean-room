@@ -77,7 +77,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (whole and walked, and shut until missions 2 to 11 are in the city as well)
-  untried: true, quest: ID, giver: 'yip', roles: {}, before: act, places: { 'back-door': KNOCK, 'high-water-gate': city({ x: GANTRY.x, y: GANTRY.y, z: GANTRY.mine }) },
+  quest: ID, giver: 'yip', roles: {}, before: act, places: { 'back-door': KNOCK, 'high-water-gate': city({ x: GANTRY.x, y: GANTRY.y, z: GANTRY.mine }) },
   acts: { past: act, gate: act, yun: act, wen: act, lamps: act, cable: act },
   // (its beats stand where these gangs do)
   rests: zone.camps.map((c) => c.id),

@@ -10,11 +10,11 @@ export const HERE: readonly string[] = Object.keys(files).sort((a, b) => nth(a) 
 export const SEEN: readonly string[] = ['m3', 'm6'];
 /** The missions that play inside the city, on its own floors. Only these are offered there: the others still open a small level of their own, and the owner wants one world (23 December 2026).
  *  One is put in here in the same commit that brings it into the city and takes its old level away */
-export const INSIDE: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
+export const INSIDE: readonly string[] = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13'];
 /** those whose look is finished too. Over every other one stands "Rough version. Not finished." */
 export const FINISHED: readonly string[] = [];
 /** as the story calls them. index.html has them once more: it shows the name before any script is there */
-export const TITLES: Readonly<Record<string, string>> = { m1: 'One Hand', m2: 'The Rent', m3: 'The Door', m4: 'The Show', m5: 'Nine O’Clock', m6: 'One More Cut', m7: 'Six Hundred and Eleven', m8: 'The Burying', m9: 'Goodnight', m10: 'The Gate', m11: 'The Count', m12: 'The First Station', m13: 'Nobody Believes a Screen', m14: 'Left Arm' };
+export const TITLES: Readonly<Record<string, string>> = { m1: 'One Hand', m2: 'The Rent', m3: 'The Door', m4: 'The Show', m5: 'Nine O’Clock', m6: 'One More Cut', m7: 'Six Hundred and Eleven', m8: 'The Burying', m9: 'Goodnight', m10: 'The Gate', m11: 'The Count', m12: 'The First Station', m13: 'Nobody Believes a Screen', m14: 'Left Arm', m15: 'Supper', m16: 'Their Windows', m17: 'The Cut', m18: 'Quiet', m19: 'The Last Day', m20: 'Both Hands' };
 /** The one place there is: the whole city. Its people, its hud and its first words come with mission 3's page (`mission`), its ground is a file of its own */
 export const PLACES: Readonly<Record<string, { mission: string; get: () => Promise<{ free: Free }> }>> = { city: { mission: 'm3', get: () => import('../../src/zone/places/city') } };
 /** the missions that begin and end in the city, by the small files they bring */

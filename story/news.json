@@ -2,8 +2,8 @@
   "note": "What people say about him (src/news). The words after a mission are the mission's own (story/lines, scene street-after): here stands only which of them can be said anywhere, and which only where it happened. A list in a list is an exchange. All the other lines are new, are said by whoever passes, and have no voice yet. {what}: the name of the thing or of the head; without a name the line is not said. before: the missions that begin away from a street. Their scene street-before is said by people in the open city (src/news/before.ts). names: the heads of the districts, as people call them.",
   "count": 40,
   "before": {
-    "m8": ["trains", "key", "chair", "lights"], "m10": ["gloves", "bench", "noon", "purple"], "m11": ["push", "warm", "key", "comes"], "m12": ["stove", "drowned", ["walls", "let"]],
-    "m13": ["sit", "whale", "week", "dog"], "m16": ["stir", "price", "cousin", "storm"], "m17": ["dancing", "straight", "carry", "lamp-girl"], "m19": ["nine", "hour", "bag", "storm"], "m20": [["tank", "even"], "nine", "hour", "clock"]
+    
+    "m16": ["stir", "price", "cousin", "storm"], "m17": ["dancing", "straight", "carry", "lamp-girl"], "m19": ["nine", "hour", "bag", "storm"], "m20": [["tank", "even"], "nine", "hour", "clock"]
   },
   "names": { "luk": "Luk", "yiu": "Mrs Yiu", "tsang": "Tsang", "szeto": "Szeto" },
   "guesses": {

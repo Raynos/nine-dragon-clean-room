@@ -122,7 +122,7 @@ function act(t: Tools): Act {
 const HIGH = (p: Vec, by: number): Vec => ({ ...p, y: p.y + by });
 export const story: Story = {
   // (whole, and shut until mission 12 and all before it are in the city as well)
-  untried: true, quest: ID, giver: 'old-man', roles: {}, before: act,
+  quest: ID, giver: 'old-man', roles: {}, before: act,
   /* (a step is over with its beat, and not for whoever strolls by: so what is only to be reached lies over his head) */ places: { 'relay-gantry': SHOW_AT.to(5.4, 0, 0), 'shing-studio': LANDS[0]!, 'red-door-frame': HIGH(FRAMED.to(FRAME.x, 0, FRAME.z), 14), 'fong-valve-hall': HIGH(FRAMED.to(FRAME.x, 0, FRAME.z), 14), 'clinic-ring': HIGH(RING.start!.at, 9) },
   acts: { front: act, guards: act, tea: act, ask: act, window: act, fong: act, clinics: act },
   begin(t) {

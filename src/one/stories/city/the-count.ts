@@ -76,7 +76,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (whole, and shut until the missions before it are in the city as well: pages/one/missions.ts, INSIDE)
-  untried: true, quest: ID, giver: 'mrs-au', roles: {}, before: act, /* (his act says where to go, step by step; where only the flame shows the way there is no mark, and none of the city's either) */ places: {}, acts: { hatch: act, pit: act, ahead: act, rings: act, 'one-short': act },
+  quest: ID, giver: 'mrs-au', roles: {}, before: act, /* (his act says where to go, step by step; where only the flame shows the way there is no mark, and none of the city's either) */ places: {}, acts: { hatch: act, pit: act, ahead: act, rings: act, 'one-short': act },
   begin(t) {
     const { visit } = t.o, own = (scene: string): string => (scene.includes('/') ? scene : `${ID}/${scene}`), /* (its talks, its lines and what it keeps are this quest's, whatever mission the page itself was opened with) */ city = as(t.o.game, { talk: (id: string) => t.o.game.talk(own(id)), said: (scene: string, line?: string) => t.o.game.said(own(scene), line), chose: (name: string) => t.o.game.chose(own(name)), mark: (name: string, option: string) => visit.quests.mark(ID, name, option) });
     all.set(t, { city, road: road(t, city), drains: drains(t, city), beats: null, made: null, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), out: false, tries: 0 });

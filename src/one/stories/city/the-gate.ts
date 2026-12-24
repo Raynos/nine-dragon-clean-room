@@ -102,7 +102,7 @@ function act(t: Tools): Act {
 
 export const story: Story = {
   // (whole, and shut until the missions before it are in the city as well)
-  untried: true, quest: ID, giver: 'lo', roles: {}, before: act, places: { 'lo-bench': DOOR.at, 'gate-yard': BEFORE, 'foundry-gate': card.spots.gate!.at }, acts: { find: act, bench: act, lo: act, yard: act, wall: act, pump: act, cheek: act, under: act },
+  quest: ID, giver: 'lo', roles: {}, before: act, places: { 'lo-bench': DOOR.at, 'gate-yard': BEFORE, 'foundry-gate': card.spots.gate!.at }, acts: { find: act, bench: act, lo: act, yard: act, wall: act, pump: act, cheek: act, under: act },
   // (the hall is theirs otherwise)
   rests: ['foundry.bar-thieves'],
   begin(t) {

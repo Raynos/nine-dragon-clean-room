@@ -102,7 +102,7 @@ function act(t: Tools): Act {
 }
 
 export const story: Story = {
-  untried: true, quest: ID, giver: 'shek', roles: {}, before: act, places: { 'burial-wall': GATHERS.at, 'white-flowers': GATHERS.at, 'temple-courtyard': GATE.at, 'shek-stair-wall': GATE.at }, acts: { carry: act, flowers: act, sit: act, hats: act, temple: act, shek: act, lamp: act }, rests: ['temple-street.robbers', 'temple-street.coffins', 'temple-street.papers'],
+  quest: ID, giver: 'shek', roles: {}, before: act, places: { 'burial-wall': GATHERS.at, 'white-flowers': GATHERS.at, 'temple-courtyard': GATE.at, 'shek-stair-wall': GATE.at }, acts: { carry: act, flowers: act, sit: act, hats: act, temple: act, shek: act, lamp: act }, rests: ['temple-street.robbers', 'temple-street.coffins', 'temple-street.papers'],
   begin(t) {
     const { visit } = t.o, own = (scene: string): string => (scene.includes('/') ? scene : `${ID}/${scene}`), city = as(t.o.game, { talk: (id: string) => t.o.game.talk(own(id)), said: (scene: string, line?: string) => t.o.game.said(own(scene), line), chose: (name: string) => t.o.game.chose(own(name)), mark: (name: string, option: string) => visit.quests.mark(ID, name, option) });
     const leg = new AtDoor(city, LEG, LEG_MARKS, { id: 'ledge' }), at = new AtDoor(city, WALL, {}, { id: 'wall' }), front = new AtDoor(city, NOON, NOON_MARKS, { id: 'noon' }), helmet = { visible: false };
