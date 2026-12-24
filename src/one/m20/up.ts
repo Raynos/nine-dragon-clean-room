@@ -5,13 +5,10 @@
 //
 // She stands before the lit valley (-x), and he before the dark (+x), all night long.
 import * as THREE from 'three/webgpu';
-import type { BuildPlace, Mark } from '../../../pages/one/types';
+import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
-import type { Piece } from '../../look/towers/clothe';
-import { ROOF, roof } from '../roof/roof';
-import { block, dice, hueOf } from '../roof/town';
-import { hillside, type Hill } from './hill';
-import { WEATHER } from './stairs';
+import { ROOF } from '../roof/roof';
+import type { Hill } from './hill';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), { house: H, lever: L } = ROOF;
 export const UP = {
@@ -24,11 +21,6 @@ const made = new Map<string, Top>();
 export const topOf = (id: string): Top => { const t = made.get(id); if (!t) throw new Error(`${id} is not the tower's roof`); return t; };
 /** what the beats up there mean by it: in the city that is the city (city.ts) */ export const setsTop = (id: string, t: Top): void => { made.set(id, t); };
 
-/** the next cities: slope over slope beyond the edge of this valley, and nobody has switched anything off there */
-function beyond(): Piece[] {
-  const all: Piece[] = [], die = dice(23); for (let row = 0; row < 9; row++) for (let z = -330 + 14 * die(); z < 330;) { const w = 7 + 7 * die(), r = 310 + row * 34 + 14 * die(), high = -34 + row * 13 + 22 * die(), mid = z + w; z += 2 * w + 2 + 5 * die(); all.push(block(-r - 14, -r, -141, high, mid - w, mid + w, hueOf(die))); }
-  return all;
-}
 /** ruled, with a thin upright line for every second: the top line falls off a cliff, the bottom one climbs over two of them, and then there is a stain */
 export function paper(): THREE.Mesh {
   const c = document.createElement('canvas'), g = c.getContext('2d')!; c.width = 1240; c.height = 800; g.fillStyle = '#d9cda9'; g.fillRect(0, 0, 1240, 800); const step = 78, fall = 5 * step + 60; g.lineWidth = 2; g.strokeStyle = 'rgba(70,52,30,.34)';
@@ -45,15 +37,3 @@ export const onPaper = (u: number, v: number): Vec => ({ x: UP.paper.x - 0.03, y
 const mark = (x: number, z: number, facing: number): Mark => ({ at: V(x, 0.02, z), facing }), EAST = Math.PI / 2;
 export const TOP_MARKS: Readonly<Record<string, Mark>> = { lamp: mark(H.x0 - 0.9, H.door.z + 0.9, EAST), inside: mark(H.x1 - 1.25, H.door.z, EAST), begins: mark(3.4, 0, -EAST), hers: mark(-1.6, 0, EAST) };
 /** its white light, that sets and goes red */ export const sunColour = ((): ((warm: number, into: THREE.Color) => THREE.Color) => { const white = new THREE.Color(1, 0.97, 0.9), low = new THREE.Color(1, 0.55, 0.12), red = new THREE.Color(0.9, 0.12, 0.03); return (warm, into) => (warm < 0.5 ? into.lerpColors(white, low, warm * 2) : into.lerpColors(low, red, warm * 2 - 1)); })();
-export const top = (id: 'top' | 'dark'): BuildPlace => (drift) => {
-  const lit = id === 'top', built = roof({ clock: WEATHER.clock, water: UP.water, upper: [0.5, 0], lower: [0, 0], candles: 0, lamps: lit ? 1 : 0, open: true, beyond: beyond(), lights: WEATHER, marks: TOP_MARKS }, id)(drift) as Awaited<ReturnType<BuildPlace>> & { things: THREE.Object3D[]; lamps: object[]; draw?(dt: number): void };
-  const seen = typeof document !== 'undefined', hill = hillside(V(0, 0, 0)), sun = { power: 1, warm: 0 }, own: Top = { hill, sun, paper: null, dawn: 0 }; made.set(id, own); hill.lit.gone.value = 1.1; if (!lit) { for (const t of hill.towers) t.gone.value = 1.1; sun.power = 0; }
-  // (its light on them: not a lamp of the house, so nothing turns it off)
-  for (const z of [-7, 0, 7]) built.lamps.push({ at: [-15.5, 5.5, z], colour: [1, 0.66, 0.36], power: lit ? 26 : 46, reach: 30, kind: 'lamp' }); if (!seen) return built;
-  /* (whole storeys down: town.ts) */ for (const t of hill.things) { t.position.set(0, -33, 0); t.rotation.y = EAST; }
-  const glare = new THREE.MeshBasicNodeMaterial({ color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), hot = new THREE.MeshBasicNodeMaterial({ color: 0xffffff }), hole = new THREE.Mesh(new THREE.CircleGeometry(9, 40), hot), beam = new THREE.Mesh(new THREE.ConeGeometry(46, 130, 40, 1, true).translate(0, -65, 0).rotateX(-Math.PI / 2), glare); hole.position.set(UP.sun.x, UP.sun.y, UP.sun.z); beam.position.copy(hole.position); hole.name = 'the small sun'; beam.name = 'its light across the rain'; beam.frustumCulled = false; glare.side = THREE.DoubleSide;
-  const now = new THREE.Color(), clock = built.things.find((t) => t.name === 'the company clock'); if (clock) clock.visible = false; const sheet = (own.paper = paper()), was = built.draw?.bind(built);
-  built.things.push(...hill.things, hole, beam, sheet);
-  built.draw = (dt: number): void => { was?.(dt); const { power, warm } = sun; sunColour(warm, now); hot.color.copy(now).multiplyScalar(4 * power); glare.color.copy(now).multiplyScalar(0.05 * power); hole.visible = beam.visible = power > 0.002; };
-  return built;
-};

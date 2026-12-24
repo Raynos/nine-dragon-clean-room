@@ -388,8 +388,9 @@ whole run comes after it is open. This replaces "one clean whole run first".
   phone and by one window that lights up. Shing keeps the general face.
 - **Mission 20 (23 December):** the three ways are held, not pressed: keys 1, 2 and 3, a finger
   on the words, or looking at one and holding the use key. The city's answer has three small
-  places that hang before the tower. The evening is on the terrace by the red door, on mission
-  8's stage; the show, the walk through the door and the count last as long in all three. After
+  places that hang before the tower. The evening is before the red door on a floor of boards,
+  laid out over the gorge from the terrace's rail: behind the door itself there are only 1.3 m to
+  the next house. The show, the walk through the door and the count last as long in all three. After
   the title he stands on the kite ridge, and the city is his.
 - **Under the Last Roof stands in the tower with the highest roof** (23 December): Engine Row has no engine
   house. Nine floors with twelve rooms, three gangs and the Governor, a winch master, for no machine has a

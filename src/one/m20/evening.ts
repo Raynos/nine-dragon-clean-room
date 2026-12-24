@@ -128,7 +128,6 @@ export function carriesWater(c: Evening, k: number): void {
 /** and later the same evening: she has put the cans down on that stair, and looks up */
 export function looksUp(c: Evening): void { const x = 0.3, y = SET.y + climbs(x), { zhen } = c; zhen.hide(false); zhen.put(SET.x + x, SET.z + 0.1, 0.35); zhen.pos.y = y; zhen.st.contact = undefined; zhen.bears = null; zhen.looks = () => V(SET.x + 4, SET.y + 60, SET.z + 14); c.things.pole.visible = false; [c.things.can0, c.things.can1].forEach((o, i) => { o.visible = true; o.position.set(SET.x + x + (i ? 0.42 : -0.5), SET.y + climbs(x + (i ? 0.42 : -0.5)) + 0.17, SET.z + (i ? 0.25 : 0.05)); }); }
 /** from very high up: a small figure on a stair */ export const fromAbove = (k: number, aspect: number): Lens => shot(V(SET.x + 2, SET.y + 74, SET.z + 9), V(SET.x + 0.2, SET.y + 2.4, SET.z), 5 - 0.16 * k, aspect);
-/** and what burns over her then, or nobody finds her from up there */ export const OVER_HER: Vec = V(SET.x + 0.9, SET.y + climbs(0.3) + 3.4, SET.z + 1.5);
 /** what burns there while it is seen */ export const STAIR_LAMPS: readonly Vec[] = [-2.6, 1.7].map((x) => V(SET.x + x, SET.y + climbs(x) + 2.5, SET.z - 0.7));
 
 /** "Goodnight, miss.": the script has Tao say it once, for both ways in which he stands at the door */ export const MISS: Readonly<Record<Chose, string>> = { cut: 'm20/home-cut.miss', turn: 'm20/home-cut.miss', hand: 'm20/home-hand.miss' };

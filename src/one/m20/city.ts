@@ -19,7 +19,7 @@ import { deck, moves } from '../roof/roof';
 import { noon, noonSolids } from '../m8/bury';
 import { DOOR, parts as shows8, STAGE } from '../m8/show';
 import { drawn, PLACES } from './answers';
-import { boards, boardSolids, DOOR_MARKS, EVE, FLOOR, OVER_HER, porch, porchSolids, SET, STAIR_LAMPS, TABLE, waterStair } from './evening';
+import { boards, boardSolids, DOOR_MARKS, EVE, FLOOR, porch, porchSolids, SET, STAIR_LAMPS, TABLE, waterStair } from './evening';
 import type { Hill } from './hill';
 import { flights, setsHill, STAIR, STAIR_MARKS, WIDE } from './stairs';
 import { setsStreet, STREET } from './street';
@@ -27,7 +27,7 @@ import { paper, setsTop, sunColour, TOP_MARKS, UP, type Answers, type Top } from
 import { CLEARED, LANE, LAST, STAIRS, SUN, TOP, TOWERS } from './where';
 
 const IRON: Paint = { scan: 'plain', tint: [0.14, 0.13, 0.12], metal: 0.6, wet: 0.5, grime: 0.3 }, HOT: Paint = { scan: 'plain', tint: [1, 0.7, 0.4], glow: 1 };
-const hill = (): Hill => ({ lit: new Lit(), towers: [0, 1, 2, 3].map(() => new Lit()), things: [], houses: [] });
+const hill = (): Hill => ({ lit: new Lit(), towers: [0, 1, 2, 3].map(() => new Lit()), things: [] });
 
 /** The districts' own switches, the lowest first, at `k` of the way. The four towers go last, when their beat says so. (Only what is near enough to stand there has a switch: the windows far
  *  off stay lit until the city can do that itself, zone/city/now.ts) */
@@ -50,7 +50,7 @@ export class OwnWays implements Nav {
   lineClear(from: Vec, to: Vec): boolean { return this.grid.lineClear(this.at.from(from), this.at.from(to)); }
 }
 /** what burns by the red door that evening: over the door, over Kang's table, on the stage, and over the street; and on the stair by the river */
-const burn = (p: Vec, power: number): Lends => { const q = EVE.to(p.x, p.y, p.z); return { at: [q.x, q.y, q.z], colour: [1, 0.72, 0.42], power }; }, EVENING: Lends[] = [burn({ x: 0.5, y: 2.9, z: DOOR.z + 1 }, 26), burn({ x: TABLE.x, y: 2.5, z: TABLE.z }, 18), burn({ x: 0, y: STAGE.y + 1.5, z: STAGE.table + 0.6 }, 16), burn({ x: 2.2, y: 2.8, z: 7.4 }, 20)], RIVER: Lends[] = STAIR_LAMPS.flatMap((p) => [burn({ ...p, z: p.z + 0.5 }, 30), burn({ x: p.x + 0.6, y: p.y + 0.6, z: p.z + 3.2 }, 14)]), FROM_ABOVE: Lends[] = [...STAIR_LAMPS.map((p) => burn({ ...p, z: p.z + 0.5 }, 24)), burn(OVER_HER, 90)];
+const burn = (p: Vec, power: number): Lends => { const q = EVE.to(p.x, p.y, p.z); return { at: [q.x, q.y, q.z], colour: [1, 0.72, 0.42], power }; }, EVENING: Lends[] = [burn({ x: 0.5, y: 2.9, z: DOOR.z + 1 }, 26), burn({ x: TABLE.x, y: 2.5, z: TABLE.z }, 18), burn({ x: 0, y: STAGE.y + 1.5, z: STAGE.table + 0.6 }, 16), burn({ x: 2.2, y: 2.8, z: 7.4 }, 20)], RIVER: Lends[] = STAIR_LAMPS.flatMap((p) => [burn({ ...p, z: p.z + 0.5 }, 30), burn({ x: p.x + 0.6, y: p.y + 0.6, z: p.z + 3.2 }, 14)]);
 /** m: so far under the floor he was last on he has fallen off it */ const FELL = 5;
 const solidsAt = (d: Doorway, all: readonly Solid[]): BoxCol[] => all.map(({ x, y, z, hx, hy, hz }) => ({ ...d.to(x, y, z), hx, hy, hz, rot: turn('y', d.out) }));
 export type Where20 = 'street' | 'stairs' | 'top' | 'door' | 'ridge';
@@ -86,7 +86,7 @@ export class Places {
   /** that place is there, drawn and solid, and no other */
   goes(at: Where20 | null): void { if (at === this.at) return; if (at === 'top' || this.at === 'top') cityNow()?.clears('Both Hands', at === 'top' ? [CLEARED] : null); this.at = at; /* (and their finer shapes, zone/city/roof-near.ts, which are drawn over the plain ones and know nothing of `clears`: from up here only this roof's own are near enough) */ const near = this.t.o.game.scene.getObjectByName('roofs, near'); if (near) near.visible = at !== 'top'; const { phys } = this.t.o.fight; if (this.body) phys.removeBody(this.body); this.body = null; for (const [k, all] of Object.entries(this.shown)) for (const o of all) o.visible = k === at; if (at && this.boxes[at].length) this.body = phys.addStatic(this.boxes[at]); if (at === 'street') setsStreet(LANE, this.street); }
   /** What burns there of its own: the four nearest. On the roof only the glow of the next valley, once the last lamp is out */
-  get burns(): Lends[] | null { const { at } = this; if (!at || at === 'street') return null; if (at === 'door' || at === 'ridge') return this.flows ? (at === 'ridge' ? FROM_ABOVE : RIVER) : at === 'door' ? EVENING : null; if (at === 'top' && this.up.lends) return this.up.lends.map(({ at: p, colour, power: w }) => { const q = TOP.to(p.x, p.y, p.z); return { at: [q.x, q.y, q.z], colour, power: w }; }); const glow = [-7, 0, 7].map((z): Lends => { const q = TOP.to(-10.5, 4.5, z); return { at: [q.x, q.y, q.z], colour: [1, 0.66, 0.36], power: this.lamp ? 26 : 46 }; }); return at === 'stairs' ? this.lamps.stairs! : [...(this.lamp ? this.lamps.top! : []), ...glow]; }
+  get burns(): Lends[] | null { const { at } = this; if (!at || at === 'street') return null; if (at === 'door' || at === 'ridge') return this.flows ? RIVER : at === 'door' ? EVENING : null; if (at === 'top' && this.up.lends) return this.up.lends.map(({ at: p, colour, power: w }) => { const q = TOP.to(p.x, p.y, p.z); return { at: [q.x, q.y, q.z], colour, power: w }; }); const glow = [-7, 0, 7].map((z): Lends => { const q = TOP.to(-10.5, 4.5, z); return { at: [q.x, q.y, q.z], colour: [1, 0.66, 0.36], power: this.lamp ? 26 : 46 }; }); return at === 'stairs' ? this.lamps.stairs! : [...(this.lamp ? this.lamps.top! : []), ...glow]; }
   /** Asked every tick: he has leapt over the low wall of the stair or of the roof, or off the boards of the evening. Then he is back where he last stood well inside it */
   fallen(p: Vec, grounded: boolean): Vec | null {
     const { at } = this; if (at !== 'stairs' && at !== 'top' && at !== 'door') { this.last = null; return null; } const d = at === 'stairs' ? STAIRS : at === 'top' ? TOP : EVE, q = d.from(p), inside = at === 'door' ? Math.abs(q.x) < FLOOR.side - 0.3 && q.z < FLOOR.till - 0.3 && q.z > FLOOR.back + 0.3 : at === 'stairs' ? Math.abs(q.x) < 1.6 && q.z < 5.6 && q.z > -51.6 : Math.abs(q.x) < 10.6 && Math.abs(q.z) < 7.6;

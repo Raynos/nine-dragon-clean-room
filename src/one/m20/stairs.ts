@@ -4,11 +4,11 @@
 //   flight, window, flight, FIRST landing (two seniors), flight, window, flight, SECOND landing (nine students), and the door to the roof
 //
 // It goes up towards -z; the valley is on +x. A place of this mission's own.
-import type { BuildPlace, Mark } from '../../../pages/one/types';
+import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Paint } from '../../look/parts/shape';
 import { Set4 } from '../../look/hall/build';
-import { hillside, type Hill } from './hill';
+import type { Hill } from './hill';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 const STEP = { n: 16, rise: 0.17, run: 0.3 } as const, UP = STEP.n * STEP.rise, LONG = STEP.n * STEP.run;
@@ -21,8 +21,6 @@ export const looks = (l: Level): Vec => V(WIDE.window - 0.8, l.y, (l.z0 + l.z1) 
 /** the water on the first landing: an inch of rain (m) */
 export const WATER = 0.025;
 const STONE: Paint = { scan: 'concrete-plain', tint: [0.46, 0.45, 0.43], wet: 0.55, grime: 0.35 }, WALL: Paint = { scan: 'concrete-plain', tint: [0.55, 0.52, 0.47], wet: 0.25, grime: 0.3 }, RAIL: Paint = { scan: 'plain', tint: [0.2, 0.14, 0.08], metal: 0.7, wet: 0.5, grime: 0.3 }, WARM = [1, 0.72, 0.42] as const;
-/** Rain, but the cloud over it is not the violet one of a lit city: this one is switching itself off. And thin air, or the haze hides the hill he has come up here to see */
-export const WEATHER = { clock: 23.9, rain: 0.45, open: 0.1, faces: 0.8 } as const;
 const made: { hill: Hill | null } = { hill: null };
 export const hillOf = (): Hill => made.hill!;
 /** what the beats of the stair mean by it: in the city that is the city (city.ts) */ export const setsHill = (h: Hill): void => { made.hill = h; };
@@ -47,11 +45,3 @@ export function flights(s: Set4): void {
 }
 const mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y + 0.02, z), facing });
 export const STAIR_MARKS: Readonly<Record<string, Mark>> = ((): Record<string, Mark> => { const { foot, first, landing, second, top } = STAIR; return { start: mark(0, foot.y, foot.z0 - 1.2), window: mark(looks(first).x, first.y, looks(first).z, Math.PI / 2), landing: mark(0, landing.y, landing.z0 - 1), 'landing-end': mark(0, landing.y, landing.z1 + 1), window2: mark(looks(second).x, second.y, looks(second).z, Math.PI / 2), top: mark(0, top.y, top.z0 - 1), door: mark(0, top.y, top.z1 + 1) }; })();
-export const stairs: BuildPlace = () => {
-  const s = new Set4(), { foot, landing, top } = STAIR; flights(s); const hill = (made.hill = hillside(V(0, 0, STAIR.landing.z0 + 4)));
-  return {
-    look: { shapes: { all: s.shape } }, ground: { solids: s.solids }, solids: s.light, lamps: s.shape.lamps, wet: landing.y + WATER, things: hill.things, lights: WEATHER, gone: -9,
-    marks: { ...STAIR_MARKS },
-    box: { min: V(-6, -1, top.z1), max: V(6, top.y + 2, foot.z0) },
-  };
-};

@@ -8,10 +8,13 @@ import { STAGES } from '../../src/duel/both';
 import type { Foe } from '../../src/foes/foe';
 import { tagsNow } from '../../src/one/m20/tags';
 import { STAIRS, TOP } from '../../src/one/m20/where';
+import { ROOF } from '../../src/one/roof/roof';
 import { BothBot } from '../duel/both-bot';
 import { byKeys, type Now, type Plays, type Where } from './by-keys';
-import { door } from './m20-hands';
 
+const { house: H } = ROOF;
+/** in at the door, or out of it, by its middle */
+function door(p: Vec, to: Vec): Vec { const x = H.x0 + 0.1, isIn = p.x > x, goes = to.x > x; if (isIn === goes) return to; const z = H.door.z, out = { x: H.x0 - 0.8, y: 0, z }, inner = { x: H.x0 + 0.9, y: 0, z }; if (Math.abs(p.z - z) > 0.3) return isIn ? inner : out; return isIn ? out : inner; }
 const flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z), bots = new WeakMap<object, Bot | BothBot>(), of = new WeakMap<object, Foe>();
 /** the beats of one mission are played as one thing (src/zone/stories/beats.ts), so he looks for her each time anew */
 const her = (n: Now): Foe | undefined => (n.p as { foe?: Foe }).foe ?? n.g.fight.foes.find((f) => f.alive && !!(f.mind as unknown as { phase?: string }).phase);

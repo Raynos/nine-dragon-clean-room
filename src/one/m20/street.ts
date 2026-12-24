@@ -1,19 +1,15 @@
 // Mission 20, the last street before the tower: twelve front doors, all lit, and one big screen at its end. Nobody believes the screen; then somebody asks it a
 // question that only a sister can answer. After that it needs two people who switch off together, and a click.
-import * as THREE from 'three/webgpu';
-import type { Beat, BuildPlace, Game, Playing } from '../../../pages/one/types';
+import type { Beat, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { clamp } from '../../core/rng';
 import type { GangRole } from '../../hero/gang';
-import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { once } from '../m2/talks';
-import { Set4 } from '../../look/hall/build';
 import { PUBLIC } from '../m4/folk';
 import type { Goes } from '../plain';
 import { Lit } from '../roof/lit';
 import { Standing } from '../standing';
-import { hillside, type Hill } from './hill';
-import { WEATHER } from './stairs';
+import type { Hill } from './hill';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 export const STREET = {
@@ -21,7 +17,6 @@ export const STREET = {
   /** the dark goes from the first pair to the last in so long (s), and it stays so long before he goes on */ runs: 9, stays: 3,
 } as const;
 const doorZ = (i: number): number => STREET.first - i * STREET.apart, END = doorZ(STREET.pairs - 1) - 7;
-const PAVE: Paint = { scan: 'paving-granite', tint: [0.55, 0.54, 0.52], wet: 0.8, grime: 0.3 }, WALL: Paint = { scan: 'concrete-plain', tint: [0.5, 0.46, 0.4], wet: 0.4, grime: 0.35 }, WOOD: Paint = { scan: 'wood-planks', tint: [0.4, 0.2, 0.13], wet: 0.4, grime: 0.3 }, IRON: Paint = { scan: 'plain', tint: [0.14, 0.13, 0.12], metal: 0.6, wet: 0.5, grime: 0.3 }, HOT: Paint = { scan: 'plain', tint: [1, 0.7, 0.4], glow: 1 };
 interface Made { doors: Lit; screen: Lit; hill: Hill }
 const made: { now: Made | null } = { now: null };
 /** Where its doors and its end are: pair by pair from the first, and which way along z it goes on is no matter. The old level's, until a story says the city's (city.ts) */
@@ -29,23 +24,6 @@ export interface Lane { readonly doors: readonly (readonly [west: Vec, east: Vec
 const OLD: Lane = { doors: Array.from({ length: STREET.pairs }, (_, i) => [V(-STREET.half, 0, doorZ(i)), V(STREET.half, 0, doorZ(i))] as const), end: V(0, 0, END) }; let lane = OLD;
 export const setsStreet = (l: Lane | null, m: Made): void => { lane = l ?? OLD; made.now = m; };
 /** the middle between that pair's doors */ const between = (i: number): Vec => { const [w, e] = lane.doors[i]!; return V((w.x + e.x) / 2, 0, (w.z + e.z) / 2); };
-export const street: BuildPlace = () => {
-  const s = new Set4(), panes = new Shape(), face = new Shape(), doors = new Lit(), screen = new Lit(), { half, pairs, apart } = STREET, z0 = 11, nn = (n: number): readonly (readonly [number, number])[] => [[n, n], [n, n], [n, n], [n, n]];
-  s.floor(-half - 1, half + 1, 0, END, z0, PAVE, 0.5, { wet: true }); s.box(-half, half, 0, 4, z0, z0 + 0.4, WALL);
-  for (let i = 0; i < pairs; i++) for (const e of [-1, 1]) {
-    const z = doorZ(i), a = z - apart / 2, b = z + apart / 2, x = e * half, high = 6.2 + ((i * 3 + (e > 0 ? 1 : 0)) % 3) * 1.3, wall = (q0: number, q1: number, y0: number, y1: number): void => s.box(Math.min(x, x + e * 1), Math.max(x, x + e * 1), y0, y1, q0, q1, WALL); wall(a, z - 0.55, 0, high); wall(z + 0.55, b, 0, high); wall(z - 0.55, z + 0.55, 2.25, high); s.box(Math.min(x + e * 0.12, x + e * 0.22), Math.max(x + e * 0.12, x + e * 0.22), 0, 2.25, z - 0.55, z + 0.55, WOOD);
-    // (its windows go out together, and the lamp over the door with them)
-    const n = (i + 0.5) / pairs, at = (q: number, y: number, w: number, h: number): void => { const X = x - e * 0.02, c: [V3, V3, V3, V3] = e < 0 ? [[X, y, q + w], [X, y, q - w], [X, y + h, q - w], [X, y + h, q + w]] : [[X, y, q - w], [X, y, q + w], [X, y + h, q + w], [X, y + h, q - w]]; panes.quad(...c, HOT, { uv: nn(n) }); };
-    at(z - 1.75, 1.05, 0.55, 1.15); at(z + 1.75, 1.05, 0.55, 1.15); at(z, 2.42, 0.34, 0.3); for (const q of [-1.6, 0.2, 1.9]) at(z + q, 3.5, 0.42, 1.2); s.shape.box([Math.min(x, x - e * 0.5), 2.86, z - 0.8], [Math.max(x, x - e * 0.5), 2.94, z + 0.8], IRON); if (e < 0 === (i % 2 === 0)) s.lamp([x - e * 0.3, 2.7, z], [1, 0.72, 0.42], 17, 8);
-  }
-  // the screen over the end of the street, and the way through under it to the tower's stair
-  s.box(-half - 1, -1.5, 0, 9.5, END - 0.8, END, WALL); s.box(1.5, half + 1, 0, 9.5, END - 0.8, END, WALL); s.box(-1.5, 1.5, 3, 9.5, END - 0.8, END, WALL); s.shape.box([-3.3, 4, END], [3.3, 8.1, END + 0.14], IRON); face.quad([-3.1, 4.15, END + 0.16], [3.1, 4.15, END + 0.16], [3.1, 7.95, END + 0.16], [-3.1, 7.95, END + 0.16], HOT);
-  s.shape.lamp({ at: [0, 5.6, END + 1.6], colour: [0.6, 0.8, 1], power: 34, reach: 14, kind: 'lamp' }); const hill = hillside(V(6, 15, -10)); made.now = { doors, screen, hill };
-  return {
-    look: { shapes: { all: s.shape } }, ground: { solids: s.solids }, solids: s.light, lamps: s.shape.lamps, wet: 0.005, things: typeof document === 'undefined' ? [] : [doors.mesh(panes, [1.5, 0.95, 0.46], 'the lit windows', true), screen.mesh(face, [0.75, 1.05, 1.3], 'the screen'), ...hill.things], lights: WEATHER, gone: -8,
-    marks: { start: { at: V(0, 0.02, 9), facing: Math.PI }, door: { at: V(-half + 1.5, 0.02, doorZ(0)), facing: -Math.PI / 2 }, end: { at: V(0, 0.02, END + 1.5), facing: Math.PI } }, box: { min: V(-half, -1, END), max: V(half, 3, z0) },
-  };
-};
 /** who stands before the doors: two by two */
 export const people = once((game: Game) => Array.from({ length: STREET.pairs * 2 }, (_, i) => { const e = i % 2 ? 1 : -1, r = PUBLIC[(i * 5 + 2) % PUBLIC.length]!, at = lane.doors[i >> 1]![i % 2]!, s = new Standing(game.scene, { ...r, seed: 2010 + i } as GangRole, { x: at.x - e * 0.55, z: at.z + 0.75 * (i % 4 < 2 ? 1 : -1) * e, facing: (-e * Math.PI) / 2 }); s.idle = game.camera; game.extras.add(s); return s; }));
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
