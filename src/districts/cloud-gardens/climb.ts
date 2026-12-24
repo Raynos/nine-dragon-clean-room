@@ -23,6 +23,8 @@ export const LANDINGS: readonly { x0: number; x1: number; z0: number; z1: number
 ];
 /** the arcades' face beside it, and the ledge between their two storeys */
 const WALL = { x: 205.88, shelf: 403 } as const;
+/** That ledge, the city's own, stood out so far that his head met it on the second flight, and there he stuck. The card takes it away, and here it is again without the piece the stair needs */
+export const SHELF = { x0: 205.25, x1: 206.15, y0: 402.455, y1: WALL.shelf + .005, runs: [[-143.92, SOUTH - DEEP - .15], [NORTH + DEEP + .15, -115.12]] } as const;
 /** where one steps off it on to the lane */
 export const FOOT = { x: OUTER, y: LANE, z: SOUTH - .2 } as const;
 const HIGH = 1.05, /** so high over a railing he is held */ HOLDS = 5, WOOD: Paint = { scan: 'wood-planks', tint: [1.35, 1.2, 1], wet: .3, grime: .35 }, CANE = plain([.5, .4, .17], { wet: .35, grime: .4 }), TIE = plain([.2, .13, .06], { wet: .1 }), LIME = painted([.72, .7, .62], { wet: .3, grime: .35 });
@@ -39,6 +41,7 @@ export const EDGES: readonly Edge[] = [
 const quarter = Math.SQRT1_2;
 /** what one walks on, the railings, and over each an unseen edge that holds him alone, on foot (rails.ts says why) */
 export function climbSolids(): Solid[] {
+  const S = SHELF, shelf = S.runs.map(([z0, z1]): Solid => ({ tone: 'floor', x: (S.x0 + S.x1) / 2, y: (S.y0 + S.y1) / 2, z: (z0 + z1) / 2, hx: (S.x1 - S.x0) / 2, hy: (S.y1 - S.y0) / 2, hz: (z1 - z0) / 2 }));
   const out: Solid[] = LANDINGS.map(({ x0, x1, z0, z1, y }) => ({ tone: 'floor', x: (x0 + x1) / 2, y: y - .08, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: .08, hz: (z1 - z0) / 2 }));
   for (const { x, from, to, y0, y1 } of FLIGHTS) { const run = Math.abs(to - from), long = Math.hypot(run, y1 - y0), a = Math.atan2(y1 - y0, run) * (to > from ? -1 : 1) / 2, cos = run / long; out.push({ tone: 'floor', x, y: (y0 + y1) / 2 - .08 / cos, z: (from + to) / 2, hx: HALF, hy: .08, hz: long / 2, rot: { x: Math.sin(a), y: 0, z: 0, w: Math.cos(a) } }); }
   for (const [[ax, az], [bx, bz], y0, y1, side] of EDGES) {
@@ -50,7 +53,7 @@ export function climbSolids(): Solid[] {
       out.push({ ...wall(foot, Math.min(lo, hi) + HIGH, .04) }, { ...wall(Math.min(lo, hi) + HIGH, top + HOLDS, .04), edge: side === 'east' || side === 'north' ? 1 : -1 });
     }
   }
-  return out;
+  return [...out, ...shelf];
 }
 
 const pole = (s: Shape, a: V3, b: V3, r = .045): void => { s.tube([a, b], r, CANE, 6); };
@@ -70,6 +73,7 @@ export function climb(s: Shape, g: Green): void {
     for (const e of [-1, 1]) pole(s, [x + e * (HALF - .06), y0 - .13, from], [x + e * (HALF - .06), y1 - .13, to], .06);
   }
   for (const { x0, x1, z0, z1, y } of LANDINGS) { const n = Math.round((x1 - x0) / .19), w = (x1 - x0) / n; for (let i = 0; i < n; i++) s.box([x0 + i * w + .004, y - .05, z0], [x0 + (i + 1) * w - .004, y, z1], WOOD, { bevel: .005 }); for (const z of [z0 + .1, z1 - .1]) pole(s, [x0 - .15, y - .1, z], [x1, y - .1, z], .055); }
+  for (const [z0, z1] of SHELF.runs) s.box([SHELF.x0, SHELF.y0, z0], [SHELF.x1, SHELF.y1, z1], { scan: 'concrete-cast', tint: [1.1, 1.05, .95], wet: .3, grime: .5 }, { bevel: .03 });
   for (const e of EDGES) railing(s, e);
   // the poles that carry it: at both ends and in the middle of the run, outside and between the files, tied where they cross, with long braces outside
   const MID = (OUTER + INNER) / 2, zs = [SOUTH - DEEP + .08, SOUTH, (SOUTH + NORTH) / 2, NORTH, NORTH + DEEP - .08];
