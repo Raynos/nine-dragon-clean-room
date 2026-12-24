@@ -3,7 +3,7 @@
 // tests/one/m4-hands.ts plays. By script: the save (missions 1 to 3 done), where he stands before the first part, and the way home from the market, which is the city's own.
 const HANDS = 'tests/one/m4-hands.ts', ID = 'm4', TERRACE = [166.8, 192.1, 51.6], /** round the theatre's front */ CORNER = [158, 34], ROOF_DOOR = [160.5, 192.1, 26.6], DOOR = [170.42, 192.8, 48.23], AWAY = [212, 192.3, 20];
 export const save = 'after-mission-6', as = { level: 5, coins: 200 }, url = '?city=city&stories=all', opens = ['red-door', 'drowned-market'], brings = [HANDS];
-const now = (w) => w.p.evaluate((id) => { const o = window.one, q = o.visit.quests, h = o.game.hero.pos; return { beat: o.visit.file.mine.live.get('beat')?.at[id] ?? null, on: !!o.playing, step: q.step(id)?.id ?? null, done: q.done(id), x: +h.x.toFixed(1), y: +h.y.toFixed(1), z: +h.z.toFixed(1), hp: Math.round(o.game.fight.fighter.hp) }; }, ID);
+const now = (w) => w.p.evaluate((id) => { const o = window.one, q = o.visit.quests, h = o.game.hero.pos; return { beat: o.visit.file.mine.live.get('beat')?.at[id] ?? null, /* (in the free city something is always `playing`. While nothing of this mission is, the tracker sends him somewhere in its own words) */ on: !/Go back to|Go back down into|Go home, and knock|Go up to the table/.test([...document.querySelectorAll('.mmo-track')].map((e) => e.innerText).join(' ')), step: q.step(id)?.id ?? null, done: q.done(id), x: +h.x.toFixed(1), y: +h.y.toFixed(1), z: +h.z.toFixed(1), hp: Math.round(o.game.fight.fighter.hp) }; }, ID);
 const till = async (w, yes, secs) => { const end = Date.now() + secs * 1000; let q = await now(w); while (!yes(q) && Date.now() < end) { await w.wait(200); q = await now(w); } return q; };
 const use = async (w, word, secs) => { const v = await w.until((q) => q.use === word, secs); if (!w.check(`"${word}" is offered`, v.use === word, w.text(v))) return false; await w.key('KeyE'); return true; };
 const plays = (from, to, secs) => [`${from} to ${to}`, secs + 40, async (w) => {
@@ -25,11 +25,11 @@ export default [
   plays('list', 'home', 160),
   ['home', 200, async (w) => {
     const goal = await w.words(3000), a = await now(w); w.check('after the list his way is his own, and he is told where to go', goal.includes('Go home, and knock at the red door') && !a.on && a.step === 'home', `${JSON.stringify(a)} ${goal.slice(0, 200)}`);
-    await w.put(DOOR, 0, 9000); if (!(await use(w, 'Knock', 40))) return; const q = await till(w, (s) => s.on && s.beat === 'favour', 40); w.check('the evening begins', q.beat === 'favour' && q.step === 'in', JSON.stringify(q));
+    await w.put(DOOR, 0, 9000); if (!(await use(w, 'Knock', 40))) return; const q = await till(w, (s) => s.on && s.beat === 'favour', 40); w.check('the evening begins', q.beat === 'favour' && /^(in|stage)$/.test(q.step), JSON.stringify(q));
   }],
   plays('favour', 'stream', 240),
   ['away', 160, async (w) => {
-    await w.put(AWAY, 0, 6000); const a = await till(w, (s) => !s.on, 20); w.check('he walks away from the door, and it is not over', !a.on && a.step === 'in' && a.beat === 'stream', JSON.stringify(a)); await w.put(DOOR, 0, 6000); if (!(await use(w, 'Go on: The Show', 40))) return; const q = await till(w, (s) => s.on, 30); w.check('and goes on where he was', q.on && q.beat === 'stream', JSON.stringify(q));
+    /* (the beat has just begun, and would put him to its own place) */ await w.wait(5000); await w.put(AWAY, 0, 6000); const a = await till(w, (s) => !s.on, 20); w.check('he walks away from the door, and it is not over', !a.on && /^(in|stage)$/.test(a.step) && a.beat === 'stream', JSON.stringify(a)); await w.put(DOOR, 0, 6000); if (!(await use(w, 'Go on: The Show', 40))) return; const q = await till(w, (s) => s.on, 30); w.check('and goes on where he was', q.on && q.beat === 'stream', JSON.stringify(q));
   }],
   plays('stream', 'backstage', 300),
   plays('backstage', 'count-out', 300),

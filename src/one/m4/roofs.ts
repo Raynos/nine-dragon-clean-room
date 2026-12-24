@@ -77,12 +77,14 @@ export function queue(game: Game): Crowd4 {
 export function noQueueThere(game: Game): void { const q = queues.get(game); if (!q) return; q.stop(); game.extras.delete(q); queues.delete(game); }
 /** on the stair, or right at its head, a fight treads off the chalk; so long of it, and the queue has lost its places (s) */
 const TRODDEN = 5;
+/** He has gone by the men, or never met them: he fell off the ring, or came down under the umbrella. After so long in the hall they are down the stair too, and nothing of it holds him up there any more (s) */
+const PAST = 3;
 /** at the head of the stair, or on it (the hall's metres) */
 const on = (p: Vec): boolean => p.y < STAIR.head.y - 0.5 || (Math.hypot(p.x - STAIR.head.x, p.z - STAIR.head.z) < 2.4);
 /** Four of them come along the ring. Then down the stair, past the queue, into the hall's middle */
 export const stairs: Beat = ({ game, fresh }) => {
   const { hero } = game; if (fresh) game.put('ward'); queue(game);
-  const party = new Party(game, HALL_DOOR), { head, foot } = STAIR; let came = false, trod = 0, done = false, t = 0;
+  const party = new Party(game, HALL_DOOR), { head, foot } = STAIR; let came = false, trod = 0, done = false, t = 0, past = 0;
   const playing: Goes = {
     get to() { const p = hero.pos; return party.up.length ? null : /* (in at the gap of the ring's railing, and round on to the first step) */ !came || (p.y > head.y - 0.6 && p.z > 23.2) ? { ...STAIR.gap } : p.y > 1.2 ? { .../* (from landing to landing: seventeen flights) */ (FLIGHTS.find((f) => f.from.y < p.y - 0.45)?.from ?? foot) } : /* (round the noodle bar) */ p.z < -11.6 ? (p.x > 3.7 ? { x: 4.3, y: 0, z: -10.8 } : { x: 4.3, y: 0, z: -15 }) : game.marks.mid!.at; },
     tick(dt) {
@@ -90,6 +92,7 @@ export const stairs: Beat = ({ game, fresh }) => {
       if (!came && h.y > head.y - 2 && (Math.hypot(h.x - head.x, h.z - head.z) < 8 || t > 40)) { came = true; for (const [i, k] of ['shield', 'baton', 'shield', 'baton'].entries()) { const a = -0.86 - 0.05 * i, r = 26 + 1.2 * (i % 2); party.comes(k, { x: Math.sin(a) * r, y: head.y, z: Math.cos(a) * r }, a + PI / 2, k === 'baton' ? CREW[i] : undefined); } }
       party.tick(dt); const { up } = party, at = up.map((f) => HALL_DOOR.from(f.pos));
       if (at.some((p) => Math.hypot(p.x - h.x, p.z - h.z) < 4) && (on(h) || at.some(on))) trod += dt;
+      past = !done && h.y < 1.5 ? past + dt : 0; if (past > PAST) { came = done = true; party.clear(); game.mark('stair', 'lost'); }
       if (came && !done && !up.length) { done = true; game.mark('stair', trod > TRODDEN ? 'lost' : 'kept'); }
       return done && h.y < 1 && Math.hypot(h.x, h.z - 9.4) < 4 ? 'done' : 'on';
     },
