@@ -7,5 +7,6 @@ body:has(.mmo-target.boss:not([hidden])) .hint-box { margin-top: 26px; }
 .hint-box kbd { padding: 1px 9px 2px; font: 700 17px/1.4 system-ui, sans-serif; color: #0b0d10; background: #f6f2e8; border-radius: 5px; }
 .hint-box kbd.sign { display: grid; place-items: center; padding: 3px 6px; }
 .hint-box kbd.sign svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.hint-box span { margin-left: 4px; }
+.hint-box kbd.sign .deed { --body: #10171a; --light: #b3261a; display: block; width: 24px; height: 24px; margin: -1px 0; }
+.hint-box span { margin-left: 4px; } .hint-box span + kbd { margin-left: 14px; }
 @media (max-height: 500px) { .hint-box { top: calc(env(safe-area-inset-top, 0px) + 58px); font-size: 16px; } }
