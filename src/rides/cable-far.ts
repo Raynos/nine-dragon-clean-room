@@ -5,6 +5,7 @@
 import * as THREE from 'three/webgpu';
 import { Shape } from '../look/parts/shape';
 import type { Vec } from '../core/hook';
+import { CUBE_HALF } from '../core/space';
 import { drawn, type Ride } from '../core/rides';
 import { HANDLE, PLANK } from '../move/gap';
 import { CABLE_CAR } from '../move/cars';
@@ -26,7 +27,7 @@ export function farCar(look: CableLook): FarCarView {
   const group = new THREE.Group(), car = look.car({ hatch: true, seed: 5, number: 5, bracket: 'far', brake: { at: [HANDLE.x, CABLE_CAR.roof, HANDLE.z], turn: 0 } }); let wood: THREE.Mesh | null = null, long = 0; const a = new THREE.Vector3(), b = new THREE.Vector3();
   group.add(car);
   return { group, update(ride, cars, k = 1) {
-    const { pose } = ride.cars[0], at = drawn(ride.cars[0], k); car.position.set(at.x, at.y, at.z); car.quaternion.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w); car.visible = Math.abs(at.z) < 330;
+    const { pose } = ride.cars[0], at = drawn(ride.cars[0], k); car.position.set(at.x, at.y, at.z); car.quaternion.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w); car.visible = Math.abs(at.z) < CUBE_HALF - 7; /* (it is 12 m long: past the city's side nothing is drawn) */
     if (car.lever) car.lever.rotation.x = (BRAKE.off + (BRAKE.on - BRAKE.off) * cars.pulled) * Math.PI / 180;
     if (!cars.plank) { if (wood) wood.visible = false; return; }
     a.set(cars.plank.a.x, cars.plank.a.y, cars.plank.a.z); b.set(cars.plank.b.x, cars.plank.b.y, cars.plank.b.z); const l = a.distanceTo(b);

@@ -24,7 +24,7 @@ export const PLAN: StreetPlan = {
     ...TOWERS.map((t, i): Front => ({ id: t.id, ...wallOf(t), foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: doorsOf(DOORS, t.id), sells: SELLS[i]! })),
     // the cliff beside the hall, as real rock before the city's plain one
     { id: 'rock south', kind: 'rock', left: [-241.1, 193], right: [-240.9, 186.1], foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: [-240.7, 171.5], right: [-240.1, 161.6], foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] },
-    { id: 'rock end', kind: 'rock', left: [-236.7, 251.2], right: [-236.1, 239.7], foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] },
+    { id: 'rock end', kind: 'rock', left: [-236.7, 249.9], right: [-236.1, 239.7], foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] },
     ...rails(FROM + .2, sOf(DOWN.z + DOWN.wide / 2)), ...rails(sOf(DOWN.z - DOWN.wide / 2), TO),
   ],
 };

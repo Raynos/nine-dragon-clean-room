@@ -28,7 +28,7 @@ function back({ walls: s, ...b }: Block, all: Block): void {
 export const streetSolids = (): Solid[] => [...edge.solids(), ...LAMPS.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + 1.6, z, hx: .12, hy: 1.6, hz: .12 }))];
 export const shapes: Shapes = () => {
   const { look, solids, lamps, prints } = streetShapes(PLAN, (b) => {
-    back(b, b); edge.kerb(b.walls); /* (outside the railing the city's plain ground goes on for 4 m, and shows through the bars) */ b.walls.box([WEST - .6, Y - .5, SOUTH + .7], [EAST + .6, Y - .03, SOUTH + 4.2], STONE); for (const [x, z, turn] of LAMPS) b.walls.at([x, Y, z], turn, () => yardLamp(b.walls));
+    back(b, b); edge.kerb(b.walls); /* (outside the railing the city's plain ground goes on for 4 m, and shows through the bars) */ b.walls.box([WEST - .6, Y - .5, SOUTH + .7], [EAST + .6, Y - .03, SOUTH + 4.05], STONE); for (const [x, z, turn] of LAMPS) b.walls.at([x, Y, z], turn, () => yardLamp(b.walls));
     b.draw('stall', [CORN[0], Y, CORN[1]], CORN[2], { seed: 23, wide: CORN[3], out: .9 }); b.walls.lamp({ at: [CORN[0] - .3, Y + 2.3, CORN[1]], colour: WARM, power: 22, reach: 6, kind: 'lamp' });
     for (const [i, z] of LINES.entries()) lanterns(b.walls, [WEST + .1, Y + 5.2, z], [EAST - .1, Y + 5.4, z + 1.2], { seed: 60 + i, count: 7 });
   });
