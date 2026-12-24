@@ -1,0 +1,43 @@
+# Where does one railing end and the next one begin, over a drop of more than 6 m, so that he walks or dodges out between them (tests/zone/rails-hold.test.ts with GAPS=1)?
+# On this machine: node tools/zone/rails.mjs --gaps <id>,<id>. All open districts take more than an hour there, and some ten minutes here, in six parts. The lists are in each part's log.
+name: Gaps
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Districts, with commas between them. Empty means all that are open
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gaps-${{ github.run_id }}
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/films.mjs .vite/films --city
+      - env:
+          ASKED: ${{ inputs.only }}
+          PART: ${{ matrix.part }}
+        run: |
+          IDS=${ASKED:-$(grep -lE "^ *open: true|[{,] open: true" src/districts/*/card.ts | cut -d/ -f3 | paste -sd, -)}
+          MINE=$(echo "$IDS" | tr ',' '\n' | awk -v p="$PART" 'NR % 6 == p' | paste -sd, -); [ -n "$MINE" ] || exit 0
+          node tools/zone/rails.mjs --gaps "$MINE" | grep -E "^GAP|FAIL|Error|Tests|passed|failed"
