@@ -9,7 +9,7 @@ interface Body { readonly pos: Vec; readonly vel: Vec; readonly grounded: boolea
 /** one tick of it; `t` in s. In the place's own metres: in the city `door` is where it lies there */
 export function climbs19(o: { hero: Body; hand: Hands; look: { yaw: number } }, door: Doorway | null = null): (p: Climbs, t: number) => void {
   let left = -9, second = false, asked = -9; return (p, t) => {
-    const { hero, hand, look } = o, h = door ? { pos: door.from(hero.pos), vel: hero.vel, grounded: hero.grounded } : hero, turn = door?.out ?? 0, { to, by } = WAY[p.leg]!, dx = to.x - h.pos.x, dz = to.z - h.pos.z, d = Math.hypot(dx, dz); hand.move.x = hand.move.y = 0;
+    const { hero, hand, look } = o, h = door ? { pos: door.from(hero.pos), vel: hero.vel, grounded: hero.grounded } : hero, turn = door?.out ?? 0, { to, by: goes } = WAY[p.leg]!, /* (off the pipe: up on it again) */ by = goes === 'run' && h.pos.y < to.y - 0.8 ? 'leap' : goes, dx = to.x - h.pos.x, dz = to.z - h.pos.z, d = Math.hypot(dx, dz); hand.move.x = hand.move.y = 0;
     if (p.use?.()) { if (t - asked > 0.6) { asked = t; hand.tap('interact'); } return; } if (d > 0.05) look.yaw = Math.atan2(-dx, -dz) + turn;
     if (by === 'climb') { hand.move.y = 1; if (hand.isHeld('jump')) hand.release('jump'); return; }
     // (before a mouth that knocks or blows he stands still: it lies across his way, not two steps before him)

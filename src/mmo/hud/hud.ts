@@ -38,6 +38,7 @@ import './hud.css';
 export interface Seen { readonly fight: Fight; readonly hero: Carrier; readonly cam: SpringCamera; readonly camera: THREE.PerspectiveCamera; readonly kit: Kit; readonly deck?: unknown; readonly drift?: { gone: number; end?: number | null } }
 export interface Now {
   /** the screen is his: no film, no talk, no black */ show: boolean;
+  /** a film is on, not only a talk */ film?: boolean;
   /** what his hands may do here */ hands: 'all' | 'walk' | 'none';
   /** where he has to go now, if the beat says so */ to: Vec | null;
   /** where the next enemies come from, as long as they are not there yet */ comes?: Vec | null;
@@ -94,7 +95,7 @@ export class Hud {
     if (!this.heard.has(g.fight)) { this.heard.add(g.fight); g.fight.on((e) => { if (this.fight === g.fight) this.hears(e, g); }); }
     if (this.fight !== g.fight) { this.fight = g.fight; this.over.clear(); this.target.clear(); }
     if (now.show !== this.shown) { this.shown = now.show; this.root.classList.toggle('on', now.show); document.body.classList.toggle('mmo-on', now.show); if (!now.show) { this.over.clear(); this.signs.clear(); } this.map.shut(); }
-    const maps = this.input.consumeUi('map'), bags = [this.input.consumeUi('bag'), this.input.consumeUi('character')].some((x) => x), logs = this.input.consumeUi('log'); if (!now.show) return; if (logs) { this.map.shut(); this.quests.turn(true); } if (this.mmo.shop && !this.shop.on) { this.map.shut(); this.shop.turn(true); } if (maps) this.map.turn(); if (bags) { this.map.shut(); this.bag.turn(true); }
+    if (now.film) this.entering.film(); const maps = this.input.consumeUi('map'), bags = [this.input.consumeUi('bag'), this.input.consumeUi('character')].some((x) => x), logs = this.input.consumeUi('log'); if (!now.show) return; if (logs) { this.map.shut(); this.quests.turn(true); } if (this.mmo.shop && !this.shop.on) { this.map.shut(); this.shop.turn(true); } if (maps) this.map.turn(); if (bags) { this.map.shut(); this.bag.turn(true); }
     const { area } = this.mmo; if (this.entering.tells(area?.id ?? null, g.hero.pos, dt) && area) { /* (what he found where he comes from is no news here) */ const old = (n: Note): boolean => (n.type === 'zone' || n.type === 'found') && this.clock - (this.since.get(n) ?? 0) > 0.5; this.toasts = this.toasts.filter((n) => !old(n)); if (/ (zone|found)$/.test(this.toast.className) || (/ task$/.test(this.toast.className) && this.toastLeft < 2)) this.toastLeft = Math.min(this.toastLeft, 0); if (!this.toasts.some((t) => t.type === 'zone' && t.name === area.name)) { const name: Note = { type: 'zone', name: area.name, ...(area.under ? { under: area.under } : {}), ...((levels) => (levels ? { levels } : {}))(levelsOf(area.id, (q) => !!this.mmo.city?.done(q)) ?? area.levels), foes: foesOf(area.id, (q) => !!this.mmo.city?.done(q), this.mmo.level) }; this.news.names(name, area.id); this.toasts.push(name); } }
     this.calm = g.fight.fighting ? 0 : this.calm + dt;
     const { fight, hero } = g, f = fight.fighter, low = f.hp > 0 && f.hp < f.maxHp * 0.3;

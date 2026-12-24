@@ -17,7 +17,7 @@ import { AtDoor, type Doorway } from '../m3/where';
 export interface Mover { draw: (l: Shape) => void; /** where it is now, in the place's metres */ at(o: THREE.Matrix4): void }
 export interface ClosedOf {
   id: string; at: Doorway; marks: Readonly<Record<string, Mark>>; /** draws the place; what comes back hangs in it by itself */ builds(s: Set4): readonly THREE.Object3D[]; movers?: readonly Mover[];
-  /** that point, in its own metres, is in it */ holds(q: Vec): boolean; air?: InsideOf['air']; /** its lamps, against what they are drawn with */ burns: number; /** its people, before he is there */ folk?(game: Game): void; turned?(on: boolean): void;
+  /** that point, in its own metres, is in it */ holds(q: Vec): boolean; air?: InsideOf['air']; /** its lamps, against what they are drawn with */ burns: number; /** from where its lamps are counted, nearest first, when the lens is there; its own place without it */ counts?(eye: Vec): Vec; /** the lamp nearest to this burns as well, wherever the lens is: something there is seen from far away */ keeps?(eye: Vec): Vec | null; /** a soft light on a face, from no lamp one sees: it burns before the nearest three */ soft?(): { at: V3; colour: [number, number, number]; power: number } | null; /** its people, before he is there */ folk?(game: Game): void; turned?(on: boolean): void;
 }
 /** Its boxes in the city. A place may stand at a quarter turn, and a box lies along the city's axes: its two sides change places then */
 export const placed = (solids: readonly BoxCol[], door: Doorway): BoxCol[] => { const side = Math.abs(Math.sin(door.out)) > 0.5; return solids.map((b) => ({ ...b, ...door.to(b.x, b.y, b.z), ...(side ? { hx: b.hz, hz: b.hx } : {}) })); };
@@ -34,7 +34,9 @@ export class Closed {
       holds: (p) => of.holds(door.from(p)), ...(of.air ? { air: of.air } : {}), ...(of.turned ? { turned: (on: boolean) => { of.turned!(on); } } : {}),
     });
   }
-  private burns(): Lamp[] { const { position: e } = this.city.camera, far = ({ at }: Lamp): number => Math.hypot(at[0] - e.x, at[1] - e.y, at[2] - e.z); return [...this.bulbs].sort((a, b) => far(a) - far(b)).slice(0, 4); }
+  private burns(): Lamp[] { const { position: p0 } = this.city.camera, { door } = this.at, own = this.of.counts?.(door.from(p0)), e = own ? door.to(own.x, own.y, own.z) : p0, far = ({ at }: Lamp): number => Math.hypot(at[0] - e.x, at[1] - e.y, at[2] - e.z); const soft = this.of.soft?.() ?? null, all = [...this.bulbs].sort((a, b) => far(a) - far(b)); const first: Lamp[] = [], put = (l: Lamp): void => { first.push(l); }; if (soft) { const p = door.to(...soft.at); put({ at: [p.x, p.y, p.z], colour: soft.colour, power: soft.power }); }
+    const k = this.of.keeps?.(door.from(p0)); if (k) { const q = door.to(k.x, k.y, k.z), off = ({ at }: Lamp): number => Math.hypot(at[0] - q.x, at[1] - q.y, at[2] - q.z); put(all.reduce((a, b) => (off(b) < off(a) ? b : a))); } return [...first, ...all.filter((l) => !first.includes(l))].slice(0, 4);
+  }
   draw(): void { this.at.follow(); if (this.room.on) for (const { at, mesh } of this.moving) { at(mesh.matrix); mesh.matrixWorldNeedsUpdate = true; } }
   /** its people and its shaders, before he is there */
   readies(): Promise<void> { return (this.made ??= (async () => { this.of.folk?.(this.at.game); await this.t.props.makes(this.at.group); })()); }

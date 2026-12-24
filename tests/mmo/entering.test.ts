@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { Entering, STAYED } from '../../src/mmo/hud/entering';
+import { Entering, QUIET, STAYED } from '../../src/mmo/hud/entering';
 
 const DT = 1 / 10;
 /** the names told, one after the other, while he is in each of these for so long (s) */
@@ -16,4 +16,7 @@ test('who has really been elsewhere reads it again', () => {
 });
 test('after a journey the name comes at once', () => {
   const e = new Entering(); told(e, [['square', 20], ['road', 20]]); expect(e.tells('square', { x: 200, y: 0, z: 0 }, DT)).toBe(true);
+});
+test('after a film no name bursts in, and it comes when it has been quiet for a while', () => {
+  const e = new Entering(); told(e, [['square', 20]]); e.film(); expect(told(e, [['road', QUIET - 1]], 200)).toEqual([]); expect(told(e, [['road', 3]], 200)).toEqual(['road']);
 });

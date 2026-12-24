@@ -23,8 +23,13 @@ export const hands19: Plays = {
     // (while his hands are on a wheel nobody pulls them off it but a hit)
     if (p.prompt?.hold && !men.some((f) => Math.hypot(f.pos.x - h.x, f.pos.z - h.z) < 2.6)) { plain(n); return; }
     if (men.length && (near || SEEKS.includes(n.id) || !(p as { to?: unknown }).to)) { let b = bots.get(n); if (!b) bots.set(n, (b = fights(n, 'm19'))); if (n.hand.isHeld('interact')) n.hand.release('interact'); b(); return; }
-    plain(n, true);
+    if (n.id === 'three') onward(n); else plain(n, true);
   },
 };
+/** the oldest cards are looked at once, and then he goes to the lift */ const saw = new WeakMap<Now, { t: number; n: Now }>();
+function onward(n: Now): void {
+  const u = n.p.use?.(), k = saw.get(n); if (!u || !/cards/.test(u.word)) { plain(k && !u ? k.n : n, true); return; }
+  if (!k) { const blind = Object.create(n, { p: { get: () => Object.create(n.p, { use: { value: () => null } }) as Now['p'] } }) as Now; saw.set(n, { t: n.t, n: blind }); } if (!k || n.t - k.t < 1) plain(n, true); else plain(k.n, true);
+}
 /** in the page */
 export const plays = () => byKeys(hands19, where);

@@ -9,6 +9,7 @@ import { clamp } from '../../core/rng';
 import { once } from '../m2/talks';
 
 import { bodyOf, Hers } from '../m18/her';
+import { dusty } from './dust';
 import type { Goes } from '../plain';
 import { shot } from '../standing';
 import { ELSEWHERE, hallOf, seatY, STAGE } from './stage19';
@@ -16,12 +17,14 @@ import { ELSEWHERE, hallOf, seatY, STAGE } from './stage19';
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z }), { shing: HIM, her: HER, tao: TAO, lift: LIFT } = STAGE, TO_HIM = Math.atan2(HIM.x - HER.x, HIM.z - HER.z), TO_HER = TO_HIM + PI;
 export const C5 = {
   /** when each picture ends (s) */ ends: [3, 6, 11, 13, 14, 17, 18], /** in the second: she has stopped, and asks; in the third: he looks at them, at his tea, opens his mouth, and says it */ asks: 1.7, them: 0.2, tea: 1.4, opens: 2.4, says: 2.9,
-  /** in the fifth: her sword is in him */ cut: 0.4, /** each of the three other places (s) */ each: 1,
+  /** in the fifth: her sword goes through him at the height of his chest, while he stands; so much later his knees go */ cut: 0.35, sinks: 0.27, /** each of the three other places (s) */ each: 1,
 } as const;
 /** which picture it is at `t`, and how far into it (s) */
 export const c5At = (t: number): { n: number; k: number } => { const n = Math.min(C5.ends.length - 1, C5.ends.filter((e) => e <= t).length); return { n: n + 1, k: t - (n ? C5.ends[n - 1]! : 0) }; };
+/** how far her blow is (0 to 1 of `zhen across`): quick up to him, through him, and then it stands out beyond him, level, for as long as the picture lasts */
+export const cutAt = (k: number): number => (k < C5.cut ? 0.08 + 0.27 * (k / C5.cut) : 0.35 + 0.04 * Math.min(1, (k - C5.cut) / C5.sinks) + 0.11 * clamp((k - C5.cut - C5.sinks) / 0.38, 0, 1));
 /** her body, for both beats: she stays where the film left her */
-const made = once((game: Game) => new Hers(game, HER, TO_HIM)), herIn = (game: Game): Hers => { const her = made(game), b = bodyOf(game); game.extras.add(her); if (b) b.group.visible = true; return her; };
+const made = once((game: Game) => new Hers(game, HER, TO_HIM)), herIn = (game: Game): Hers => { const her = made(game), b = bodyOf(game); game.extras.add(her); if (b) { b.group.visible = true; dusty(b); } return her; };
 
 export const everyScreen: Beat = ({ game }) => {
   const h = hallOf(game), her = herIn(game), { shing } = h, heard = new Set<string>(); let t = 0, out = false, was = 0, word: (() => void) | null = null;
@@ -34,9 +37,9 @@ export const everyScreen: Beat = ({ game }) => {
     if (n === 2) { once1('stops', () => { her.put(V(0.06, 0, 3.5), PI); her.goes([HER], TO_HIM, 1.75); shing.put(HIM.x, HIM.z, TO_HER); h.mood = 'sit'; }); shing.looks = () => her.pos; her.looks = () => shing.pos; if (k > C5.asks) once1('asks', () => says('where', 'her')); }
     if (n === 3) { once1('turns', () => { her.put(HER, TO_HIM); shing.put(HIM.x, HIM.z, 0.12); }); shing.looks = k > C5.says ? () => her.pos : k > C5.opens ? () => V(-0.5, 0, 9) : k > C5.tea ? () => V(HIM.x - 0.17, -0.55, HIM.z + 0.5) : () => V(k * 2 - 2, 0, 12); if (k > C5.says) once1('says', () => says('beds', 'him')); }
     if (n === 4) { h.mood = 'laugh'; shing.looks = () => V(0, 0.4, 14); }
-    if (n === 5) { once1('ready', () => { her.put(HER, TO_HIM); shing.put(HIM.x, HIM.z, TO_HER); shing.looks = () => her.pos; game.sound('jian_swing', HER); }); her.clipAt('zhen across', clamp((k + 0.12) / 0.95, 0, 1)); if (k > C5.cut) once1('cut', () => { game.sound('jian_hit', HIM); h.mood = 'still'; h.fell = 0; shing.st.contact = undefined; shing.st.mode = 'down'; shing.st.down = { t: 0, crumples: true }; shing.looks = null; }); }
+    if (n === 5) { once1('ready', () => { her.put(HER, TO_HIM); shing.put(HIM.x, HIM.z, TO_HER); shing.looks = () => her.pos; game.sound('jian_swing', HER); }); her.clipAt('zhen across', cutAt(k)); if (k > C5.cut) once1('cut', () => { game.sound('jian_hit', HIM); h.mood = 'still'; h.fell = 0; shing.st.contact = undefined; shing.st.action = { name: 'hit', t: 0 }; shing.looks = null; }); if (k > C5.cut + C5.sinks) once1('sinks', () => { shing.st.action = null; shing.st.mode = 'down'; shing.st.down = { t: 0, crumples: true }; }); }
     if (n >= 6) { once1('chair', () => { h.aim = 'chair'; her.clipAt(null); her.put(HER, PI / 2 * -1); game.sound('duel_touch', STAGE.chair); }); her.looks = n === 7 ? () => TAO : null; }
-    if (shing.st.down) shing.st.down.t += t - was;
+    if (shing.st.action) shing.st.action.t += t - was; if (shing.st.down) shing.st.down.t += t - was;
   };
   const lenses = (): Lens => {
     const { n, k } = c5At(t), a = game.camera.aspect, tall = a < 1;
@@ -52,7 +55,7 @@ export const everyScreen: Beat = ({ game }) => {
   const playing: Playing & { readonly picture: number } = {
     film: true, hands: 'none', get picture() { return c5At(t).n; }, skip() { out = true; }, lens: lenses,
     tick(dt) { was = t; t += dt; step(); return out || t >= C5.ends.at(-1)! ? 'done' : 'on'; },
-    stop() { word?.(); shing.speaks = her.speaks = null; /* (whoever skips it comes out where it ends) */ if (h.fell < 0) { h.fell = 9; h.mood = 'still'; } h.aim = 'chair'; shing.st.contact = undefined; shing.st.mode = 'down'; shing.st.down = { t: Math.max(3, shing.st.down?.t ?? 0), crumples: true }; shing.looks = null; her.clipAt(null); her.put(HER, -PI / 2); her.looks = () => TAO; },
+    stop() { word?.(); shing.speaks = her.speaks = null; shing.st.action = null; /* (whoever skips it comes out where it ends) */ if (h.fell < 0) { h.fell = 9; h.mood = 'still'; } h.aim = 'chair'; shing.st.contact = undefined; shing.st.mode = 'down'; shing.st.down = { t: Math.max(3, shing.st.down?.t ?? 0), crumples: true }; shing.looks = null; her.clipAt(null); her.put(HER, -PI / 2); her.looks = () => TAO; },
   };
   step(); return playing;
 };

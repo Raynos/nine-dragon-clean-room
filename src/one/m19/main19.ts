@@ -39,7 +39,7 @@ export const WAY: readonly Leg[] = [
 ];
 const mark = (x: number, y: number, z: number, facing = PI): Mark => ({ at: V(x, y + 0.05, z), facing });
 /** the start, and each landing: where he is put after a fall */
-export const MAIN_MARKS: Readonly<Record<string, Mark>> = { start: mark(0, 2, 0), l1: mark(0.5, 9.5, -24.6, PI / 2), l2: mark(3.4, 18, -24.2, -PI / 2), l3: mark(-3.3, 18, -24.4), l4: mark(-3.2, 26.5, -28.9, 0), l5: mark(1.4, 30.6, -25.2, PI / 2) };
+export const MAIN_MARKS: Readonly<Record<string, Mark>> = { start: mark(0, 2, 0), /* the pipe's end, before the first leap */ l0: mark(0.3, 2, -22.6), l1: mark(0.5, 9.5, -24.6, PI / 2), l2: mark(3.4, 18, -24.2, -PI / 2), l3: mark(-3.3, 18, -24.4), l4: mark(-3.2, 26.5, -28.9, 0), l5: mark(1.4, 30.6, -25.2, PI / 2) };
 const PUTS = ['l1', 'l2', 'l3', 'l4', 'l5'] as const;
 /** 1 while it is full and shakes */ export const PIPE = { shakes: 1, t: 0 };
 
@@ -112,6 +112,8 @@ export const waterMain = (main: Pick<WaterMain, 'steam'>): Beat => ({ game }) =>
       if (fight.fighter.down || hero.dead) return 'lost'; main.steam.tick(dt, [heroOf(fight)]); const p = hero.pos, on = hero.grounded ? landing(p) : -1;
       if (on > best) { best = on; if (said < 1) { said = 1; says('pang'); } else if (said < 2 && on >= 2) { said = 2; says('doors'); } else if (said < 3 && on >= 3) { said = 3; says('goodnight'); } }
       if (best >= 0 && p.y < MAIN.landings[best]!.y - MAIN.falls) { game.put(PUTS[best]!); leg = [5, 7, 9, 11, 13][best]!; return 'on'; }
+      // (before the first landing as well: under the brackets it is dark, and there is no way up from there but back over the pipe)
+      if (best < 0 && leg >= 1 && hero.grounded && p.y < 0.6) { game.put('l0'); leg = 1; return 'on'; }
       // (the leg after the farthest one whose end he has come to, but never one beyond a landing he has not stood on)
       for (let i = WAY.length - 2; i >= leg; i--) { const { to } = WAY[i]!; if (hero.grounded && Math.abs(p.y - to.y) < 0.5 && Math.hypot(p.x - to.x, p.z - to.z) < 0.75) { leg = i + 1; break; } }
       if (best === 4) { if (shut < 0) { shut = 0; game.sound('groan'); game.sound('wall_fall'); } shut += dt; PIPE.shakes = Math.max(0, 1 - shut / 1.2); }

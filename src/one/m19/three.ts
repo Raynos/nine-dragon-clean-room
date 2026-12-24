@@ -11,6 +11,7 @@ import type { HeroState } from '../../hero/state';
 import { once } from '../m2/talks';
 import { ROOM, STUDIO } from '../m13/studio';
 import { bodyOf, Hers, herself } from '../m18/her';
+import { dusty } from './dust';
 import { chat } from '../m7/talk';
 import type { Goes } from '../plain';
 import { shot, type Standing } from '../standing';
@@ -52,7 +53,7 @@ export class Three19 implements Extra {
     put(this.nine, new THREE.BoxGeometry(0.2, 0.06, 0.2), mat(0x23262b), 0, 0.05, 0); put(this.nine, new THREE.SphereGeometry(0.032, 14, 10), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.5, 2.6, 2.2) }), 0, 0.045, 0.1); for (const x of [-1, 1]) for (const z of [-1, 1]) { put(this.nine, new THREE.CylinderGeometry(0.008, 0.008, 0.13, 6).rotateZ(PI / 2).rotateY(x * z * PI / 4), steel, x * 0.13, 0.07, z * 0.13); put(this.nine, new THREE.CylinderGeometry(0.075, 0.075, 0.006, 20), mat(0x9aa2aa, { transparent: true, opacity: 0.35 }), x * 0.17, 0.095, z * 0.17); } this.nine.visible = false; this.nine.name = 'drone nine';
     this.group.add(this.horn, this.nine); this.group.name = 'the last talk'; game.scene.add(this.group); game.extras.add(this); this.her = new Hers(game, THREE_LEFT.her, 0);
   }
-  begins(): void { this.game.extras.add(this.her); const b = bodyOf(this.game); if (b) b.group.visible = true; this.t = 0; this.held = true; this.lands = -1; this.nine.visible = false; this.cards(false); for (const e of this.engines) { e.off = -1; e.hub.visible = true; e.blades.visible = true; e.blades.position.set(0, 0, 0); e.fire.visible = false; } this.theirs = null; this.game.scene.traverse((o) => { if (o.name === 'the receiver') this.theirs = o; }); }
+  begins(): void { this.game.extras.add(this.her); const b = bodyOf(this.game); if (b) { b.group.visible = true; dusty(b); } this.t = 0; this.held = true; this.lands = -1; this.nine.visible = false; this.cards(false); for (const e of this.engines) { e.off = -1; e.hub.visible = true; e.blades.visible = true; e.blades.position.set(0, 0, 0); e.fire.visible = false; } this.theirs = null; this.game.scene.traverse((o) => { if (o.name === 'the receiver') this.theirs = o; }); }
   cards(on: boolean): void { for (const o of this.group.children) if (o.name.startsWith('card ')) o.visible = on; }
   /** how many of the seven still turn and are joined to something */
   get left(): number { return this.engines.filter((_, i) => i > 3 || this.t < THREE_LEFT.burns[i]!).length; }

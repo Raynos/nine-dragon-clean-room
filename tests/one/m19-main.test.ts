@@ -33,6 +33,7 @@ it('is climbed to its hatch with the stick and the jump, and Shing says his thre
 });
 it('sets him back on the last landing he stood on when he falls', { timeout: 60_000 }, async () => {
   const a = await stands(), hand = new Hand(), run = (secs: number): void => { for (let i = 0; i < secs / M.tick; i++) { hand.now += M.tick; a.fight.tick(hand, { yaw: 0, pitch: 0 }); a.play.tick(M.tick); } };
+  /* (before the first landing too: back to the pipe's end) */ a.hero.teleport({ ...WAY[0]!.to, y: 2.05 }, 0); run(0.5); expect(a.play.leg).toBe(1); a.hero.teleport({ x: 3.2, y: 0.05, z: -26.6 }, 0); run(1); expect(a.puts.splice(0)).toEqual(['l0']); expect(a.hero.pos.y).toBeCloseTo(2, 0); expect(a.play.leg).toBe(1);
   a.hero.teleport(MAIN_MARKS.l3!.at, 0); run(0.5); a.hero.teleport({ x: 0, y: 17, z: -25 }, 0); run(3); expect(a.puts).toEqual(['l3']); expect(a.hero.pos.y).toBeCloseTo(18, 0); expect(WAY[a.play.leg]!.by).toBe('run');
 });
 it('lies in the city as it is drawn: every landing has its floor there, and nothing stands in the way at its hatch', () => {
