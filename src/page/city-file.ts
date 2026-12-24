@@ -17,8 +17,10 @@ export async function fetchCity(now: { file: string; bytes: number }, from: stri
   const [peek, all] = answer.body.pipeThrough(count).tee(), first = (await peek.getReader().read()).value, packed = first?.[0] === 0x1f && first[1] === 0x8b;
   const file = new Uint8Array(await new Response(packed ? all.pipeThrough(new DecompressionStream('gzip')) : all).arrayBuffer()); return isPacked(file) ? unpackCity(file) : JSON.parse(new TextDecoder().decode(file)) as Packed;
 }
-/** its waters, as the file has them */
-export const waterOf = (file: Packed): CityWater[] => (file.city.land as { water?: CityWater[] }).water ?? [];
+/** The lake behind the northern dam is one straight strip in the file, and the dam bends away from it at both ends: there its water ended in the air, and whoever swam out of it fell 120 m. These two fill it up to the wall */
+const LAKE = { top: 246, half: 165 } as const, CORNERS: readonly CityWater[] = [-1, 1].map((k) => ({ c: [k * 73.2, 244, -229.4], half: [28, 2, 11], yaw: -24.1 * k, top: LAKE.top, area: 900, depth: 124 }));
+/** its waters, as the file has them, and those two */
+export const waterOf = (file: Packed): CityWater[] => { const all = (file.city.land as { water?: CityWater[] }).water ?? []; return all.some((w) => w.top === LAKE.top && w.half[0] === LAKE.half) ? [...all, ...CORNERS] : all; };
 /** the ground, with these places to start from */
 export function builtCity(file: Packed, places: readonly Spot[]): CityBuilt {
   file.city.spots = places.map(({ id, name, at: [x, y, z], facing }) => ({ id, name, at: { x, y: y + 0.05, z }, facing: (facing * Math.PI) / 180 }));
