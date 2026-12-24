@@ -91,11 +91,22 @@ function cut(rooms: readonly Room[], out: Room): Solid[] {
   return solids;
 }
 
-export function buildDrains(): Built {
+/** what is left of a piece of rock that lies no further than `rind` from a room: the rest nobody ever sees, and in the city something else may stand there */
+function near(b: Solid, rooms: readonly Room[], rind: number): Solid[] {
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const r of rooms) {
+    const a = [Math.max(b.x - b.hx, r.x0 - rind), Math.max(b.y - b.hy, r.floor - rind), Math.max(b.z - b.hz, r.z0 - rind)], c = [Math.min(b.x + b.hx, r.x1 + rind), Math.min(b.y + b.hy, r.ceil + rind), Math.min(b.z + b.hz, r.z1 + rind)];
+    if (a.every((v, i) => v < c[i]! - 0.001)) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i]!, a[i]!); hi[i] = Math.max(hi[i]!, c[i]!); }
+  }
+  return lo[0]! < hi[0]! ? [{ ...b, x: (lo[0]! + hi[0]!) / 2, y: (lo[1]! + hi[1]!) / 2, z: (lo[2]! + hi[2]!) / 2, hx: (hi[0]! - lo[0]!) / 2, hy: (hi[1]! - lo[1]!) / 2, hz: (hi[2]! - lo[2]!) / 2 }] : [];
+}
+
+/** `rind`: only so much rock round the rooms (m); without it all of it, a block of 100 x 60 x 108 m */
+export function buildDrains(rind?: number): Built {
   const steps = Array.from({ length: STEPS }, (_, i) => room(EDGE - (i + 1) * TREAD, EDGE - i * TREAD, 49.5, 52.5, TOP - (i + 1) * RISE));
   // (the first that holds a spot is it: the sump before the shaft)
   const sump: Room = { x0: SUMP.x0, x1: SUMP.x1, z0: SUMP.z0, z1: SUMP.z1, floor: SUMP.floor, ceil: ROOMS.shaft.ceil };
-  const solids = cut([sump, ...Object.values(ROOMS), ...steps], { x0: -36, x1: 64, z0: -17, z1: 91, floor: 0, ceil: 0 });
+  const all = [sump, ...Object.values(ROOMS), ...steps], rock = cut(all, { x0: -36, x1: 64, z0: -17, z1: 91, floor: 0, ceil: 0 }), solids = rind === undefined ? rock : rock.flatMap((b) => near(b, all, rind));
   for (const { y, z0, z1 } of LEDGES) solids.push({ tone: 'floor', x: SHAFT.x0 + 1.4, y: y - 0.2, z: (z0 + z1) / 2, hx: 1.4, hy: 0.2, hz: (z1 - z0) / 2 });
   const anchors: Anchor[] = RINGS.map((r, i) => ({ id: `drain-${i}`, x: r.at.x + 0.5, y: r.stand.y + 4, z: r.at.z, land: { ...r.stand, x: r.stand.x + 0.2 } }) as Anchor);
   const holds: HoldFace[] = [LADDER];

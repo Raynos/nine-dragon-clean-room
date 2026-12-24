@@ -53,7 +53,7 @@ const TOE = 0.04, toe = new RAPIER.Ball(TOE);
 
 export class Catches {
   readonly holds: HoldFace[];
-  readonly waters: readonly Water[];
+  waters: readonly Water[];
   readonly belts: readonly Belt[];
   readonly softs: { s: Soft; body: RAPIER.RigidBody; broken: boolean }[];
   private readonly byBody = new Map<number, { s: Soft; body: RAPIER.RigidBody; broken: boolean }>();
@@ -70,6 +70,9 @@ export class Catches {
   private readonly named = new Map<string, { s: Soft; body: RAPIER.RigidBody; broken: boolean }[]>(); private readonly gripped = new Map<string, readonly HoldFace[]>();
   /** Marked holds that come with a district or a story, by a name of their own: `loose` takes them out again. Whoever hangs on one then falls (Climber) */
   grips(name: string, faces: readonly HoldFace[]): void { this.loose(name); this.gripped.set(name, faces); this.holds.push(...faces); }
+  /** Water that a room brings with it, as long as he is in there: it takes a fall as any other. An empty list takes it out again */
+  floods(name: string, waters: readonly Water[]): void { const had = this.flooded.get(name) ?? []; this.waters = [...this.waters.filter((w) => !had.includes(w)), ...waters]; if (waters.length) this.flooded.set(name, waters); else this.flooded.delete(name); }
+  private readonly flooded = new Map<string, readonly Water[]>();
   loose(name: string): void { for (const h of this.gripped.get(name) ?? []) this.holds.splice(this.holds.indexOf(h), 1); this.gripped.delete(name); }
   /** What a district brings with it catches him too, as long as that is there; `drop` takes it out again by the same name */
   add(name: string, softs: readonly Soft[]): void {

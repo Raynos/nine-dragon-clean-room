@@ -1,19 +1,22 @@
 // The way down of The Count (src/one/m11): its place has a floor for every foot, and the iron door's nine metres, where the number is the clock.
 import { describe, expect, it } from 'vitest';
-import type { Drift } from '../../pages/one/types';
 import { Hand } from '../../src/combat/bot';
 import { BOTTOM, DOOR, RINGS } from '../../src/drains/ground';
+import { laid, PERCHES, SHELVES, STAIR } from '../../src/drains/look';
 import { GridNav } from '../../src/foes/nav';
 import { open, type Bout } from '../../src/kit/bout';
+import { Set4 } from '../../src/look/hall/build';
+import { Shape } from '../../src/look/hall/paints';
 import { M } from '../../src/metrics';
 import { COUNT, DoorFight } from '../../src/one/m11/door';
-import { drains, PERCHES, SHELVES, STAIR } from '../../src/one/m11/drains';
 import { THIEVES } from '../../src/one/m11/line';
 import { V } from '../../src/one/m11/river';
 
 const flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
+/** what is solid in it, in its own metres; and the box round all of it, for whoever walks there */
+const built = (() => { const set = new Set4(new Shape()); laid(set); const box = { min: { x: 1e9, y: 1e9, z: 1e9 }, max: { x: -1e9, y: -1e9, z: -1e9 } }; for (const { x, y, z, hx, hy, hz } of set.solids) for (const [k, v, h] of [['x', x, hx], ['y', y, hy], ['z', z, hz]] as const) { box.min[k] = Math.min(box.min[k], v - h); box.max[k] = Math.max(box.max[k], v + h); } return { solids: set.solids, box }; })();
 async function foot(seed: number) {
-  const parts = await drains({} as Drift), room = { id: 'door', level: 11, yard: () => ({ solids: parts.ground.solids, spawn: V(54.5, BOTTOM + 0.05, 50.5), facing: -Math.PI / 2 }) } as unknown as Bout, s = await open(room, seed); return { s, parts, hand: new Hand(), look: { yaw: 0, pitch: 0 } };
+  const parts = built, room = { id: 'door', level: 11, yard: () => ({ solids: parts.solids, spawn: V(54.5, BOTTOM + 0.05, 50.5), facing: -Math.PI / 2 }) } as unknown as Bout, s = await open(room, seed); return { s, parts, hand: new Hand(), look: { yaw: 0, pitch: 0 } };
 }
 /** He stops what he sees, cuts who is near, and goes where he fights best: `aside`: out into the shaft, beside their way; else he stands in the middle of it */
 async function plays(seed: number, how: { aside: boolean; stops: number }, secs = 240) {
@@ -32,9 +35,9 @@ async function plays(seed: number, how: { aside: boolean; stops: number }, secs 
 
 describe('the drains of The Count', () => {
   it('have a floor for every foot in the box the page is given', async () => {
-    const { s, parts } = await foot(1), nav = new GridNav(s.place.phys, parts.box); for (const at of [...THIEVES.dark, ...SHELVES.map((p) => p.foot), ...PERCHES.map((p) => p.at), V(56, BOTTOM, 50.5), V(49.5, BOTTOM, 46.6), V(83, STAIR.y, STAIR.z)]) expect(nav.nearest(at, 0.9), JSON.stringify(at)).toBeTruthy(); expect(RINGS).toHaveLength(4);
+    const { s, parts } = await foot(1), nav = new GridNav(s.place.phys, parts.box); for (const at of [...THIEVES.dark, ...SHELVES.map((p) => p.foot), ...PERCHES.map((p) => p.at), V(56, BOTTOM, 50.5), V(49.5, BOTTOM, 46.6), V(68.6, STAIR.y, STAIR.z)]) expect(nav.nearest(at, 0.9), JSON.stringify(at)).toBeTruthy(); expect(RINGS).toHaveLength(4);
     // (a dropper sits on her pipe and never walks on it: it only has to carry her)
-    for (const { at } of SHELVES) expect(parts.ground.solids.some((b) => Math.abs(b.y + b.hy - at.y) < 0.02 && Math.abs(b.x - at.x) < b.hx && Math.abs(b.z - at.z) < b.hz), JSON.stringify(at)).toBe(true);
+    for (const { at } of SHELVES) expect(parts.solids.some((b) => Math.abs(b.y + b.hy - at.y) < 0.02 && Math.abs(b.x - at.x) < b.hx && Math.abs(b.z - at.z) < b.hz), JSON.stringify(at)).toBe(true);
   });
   it('count everybody through when nobody is in their way, one click for each, and stop at one short', async () => {
     const { s } = await foot(1), clicks: number[] = [], f = new DoorFight(s.fight, { click: (n) => clicks.push(n) }); (f as unknown as { wait: number }).wait = 1e9; let t = 0; for (; t < 200 && !f.over; t += M.tick) f.tick(M.tick);

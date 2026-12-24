@@ -1,9 +1,9 @@
 // What is seen through the storm grating over the second fork: the whole big shaft, four hundred metres of it, on its evening. Lit windows, bridges, neon, and very
 // small, going up, a lift full of people who wave. It is a picture and no place: nobody ever stands there, so it has no solids, no lamps and no shadows.
 import * as THREE from 'three/webgpu';
-import type { Extra } from '../../../pages/one/types';
-import { ROOMS, TOP } from '../../drains/ground';
-import { dice } from '../../look/stand/street';
+import type { Extra } from '../../pages/one/types';
+import { ROOMS, TOP } from './ground';
+import { dice } from '../look/stand/street';
 
 /** the grating: its middle and half its width; how thick the rock is over it, how wide the big shaft and how high (m) */
 export const GRATING = { x: 8, z: 51, half: 1.8, y: TOP + 5, rock: 1.2, wide: 34, high: 400 } as const;

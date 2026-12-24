@@ -22,7 +22,6 @@ const LAMPS: Readonly<Record<string, number | { late: number }>> = {
   'src/look/light/hour-light.ts': 1,
   'src/look/light/one.ts': 1,
   'src/look/stand/light.ts': 4,
-  'src/one/m11/drains.ts': 1, // dark: from the first picture
   'src/one/m16/beach.ts': 2, // the lamp of that room and what it throws everywhere: burning from the first picture, and only turned down
   'src/one/m18/eye.ts': 1, // the watcher's: dark from the first picture, made with the place
   'src/one/m19/hall.ts': 1, // the dials': dark from the first picture, made with the place

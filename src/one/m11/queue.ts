@@ -51,7 +51,7 @@ export const dark: Beat = ({ game, fresh }) => {
 };
 /** Mrs Au writes him down: a hundred and ninety-two */
 export const queue: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('queue'); const c = carried(game), q = queued(game); c.lamp.light(); q.stands(); let number = false;
+  /* (he may have walked right up to her: then the lens would stand in her hat) */ if (fresh || [RIVER.au, RIVER.kit].some((p) => flat(game.hero.pos, p) < 2)) game.put('queue'); const c = carried(game), q = queued(game); c.lamp.light(); q.stands(); let number = false;
   const talk = among(game, 'queue', q.talk, { first: 'mrs-au', line(l) { if (l === 'name') number = true; }, lens: (l) => (l === 'day' ? shot(V(-4.6, 1.7, 7.4), V(-9.5, 0.9, 5), 50) : l === 'washing' || l === 'air' ? shot(V(-0.6, 1.2, 2.6), V(-3.4, 1.15, 6), 50) : null) });
   return Object.assign(Object.create(null, Object.getOwnPropertyDescriptors(talk)) as Playing, { get count() { return number ? '192' : null; } });
 };

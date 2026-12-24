@@ -2,20 +2,23 @@
 // bath of bad air that ends at the rim.
 import { describe, expect, it } from 'vitest';
 import { Hand } from '../../src/combat/bot';
-import type { Drift } from '../../pages/one/types';
 import { Air as Flame } from '../../src/drains/air';
 import { GridNav } from '../../src/foes/nav';
 import type { Foe } from '../../src/foes/foe';
 import { Rng } from '../../src/core/rng';
 import { open, type Bout } from '../../src/kit/bout';
+import { Set4 } from '../../src/look/hall/build';
+import { Shape } from '../../src/look/hall/paints';
 import { M } from '../../src/metrics';
 import { PIT, PitFight } from '../../src/one/m11/pit';
 import { PLACES } from '../../src/one/m11/queue';
-import { BATH, RIVER, river, riverAir, V } from '../../src/one/m11/river';
+import { BATH, HOOKS, RIVER, river, riverAir, V } from '../../src/one/m11/river';
 
 const flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z), { hatch } = RIVER;
+/** what is solid in it, in its own metres; and the box round all of it, for whoever walks there */
+const built = (() => { const set = new Set4(new Shape()); river(set); const box = { min: { x: 1e9, y: 1e9, z: 1e9 }, max: { x: -1e9, y: -1e9, z: -1e9 } }; for (const { x, y, z, hx, hy, hz } of set.solids) for (const [k, v, h] of [['x', x, hx], ['y', y, hy], ['z', z, hz]] as const) { box.min[k] = Math.min(box.min[k], v - h); box.max[k] = Math.max(box.max[k], v + h); } return { solids: set.solids, box }; })();
 async function down(seed: number) {
-  const parts = await river({} as Drift), room = { id: 'pit', level: 11, yard: () => ({ solids: parts.ground.solids, anchors: parts.ground.anchors, spawn: V(1.2, 0.05, -14.4), facing: Math.PI }) } as unknown as Bout;
+  const room = { id: 'pit', level: 11, yard: () => ({ solids: built.solids, anchors: HOOKS, spawn: V(1.2, 0.05, -14.4), facing: Math.PI }) } as unknown as Bout;
   const s = await open(room, seed), hand = new Hand(), look = { yaw: 0, pitch: 0 }, f = new PitFight(s.fight, 11); return { s, hand, look, f };
 }
 /** He cuts, stops what he sees coming a fifth of a second after it begins, and goes up the steps when his breath runs low. `mask`: takes one when he can; `up`: comes up at all */
@@ -47,7 +50,7 @@ describe('the riverside', () => {
   });
   it('sets everybody of the queue on the road, in rows, with his way beside them free', () => { for (const p of PLACES) { expect(Math.abs(p.at.x)).toBeLessThan(RIVER.hx); expect(p.at.x).toBeLessThan(-2.5); expect(p.at.z).toBeGreaterThan(RIVER.pit.z1 + 1); expect(p.at.z).toBeLessThan(RIVER.door); } });
   it('lets feet find the floor of the pit and its steps in the box the page is given', async () => {
-    const parts = await river({} as Drift), room = { id: 'pit', level: 11, yard: () => ({ solids: parts.ground.solids, spawn: V(0, 0.05, -14.4), facing: 0 }) } as unknown as Bout, { place } = (await open(room, 1)), nav = new GridNav(place.phys, parts.box);
+    const room = { id: 'pit', level: 11, yard: () => ({ solids: built.solids, spawn: V(0, 0.05, -14.4), facing: 0 }) } as unknown as Bout, { place } = (await open(room, 1)), nav = new GridNav(place.phys, built.box);
     for (const at of [hatch, V(-5, -3, -27), V(3, -3, -17), V(5.2, -1.5, -17), RIVER.au, V(0, 0, -14.5)]) expect(nav.nearest(at, 0.9), JSON.stringify(at)).toBeTruthy();
   });
   it('is won by who comes up for air, with masks and without, and then the hatch opens', async () => {

@@ -17,7 +17,7 @@ export default [
     await w.put(START, 0, 9000); const goal = await w.words(3000); w.check('he is told to climb on to the roofs', goal.includes('Climb on to the roofs'), goal.slice(0, 300)); if (!(await use(w, 'Go after the lift', 40))) return; const q = await till(w, (s) => s.beat === 'ridge', 30); w.check('it begins where he stands, and nothing was loaded', q.beat === 'ridge' && q.step === 'lift', JSON.stringify(q));
   }],
   plays('ridge', 'siu', 260),
-  ['again', 150, async (w) => { await w.again('the page is opened again before Siu'); const q = await till(w, (s) => s.beat === 'siu' && s.y > 422, 60); w.check('he goes on where he was, on the ridge', q.beat === 'siu' && q.y > 422, JSON.stringify(q)); }],
+  ['again', 150, async (w) => { /* (Siu is after him while the page loads, and may push him: so the same roof, and not the same half metre) */ const was = await w.is(); if (!(await w.open())) return; const q = await till(w, (s) => s.beat === 'siu' && s.y > 422, 60), is = await w.is(); w.check('the page is opened again before Siu: he goes on where he was, on the ridge, alive', q.beat === 'siu' && q.y > 422 && is.hp > 0 && Math.hypot(is.x - was.x, is.z - was.z) < 8, `${JSON.stringify(q)} was ${w.text(was)} is ${w.text(is)}`); w.check('level, coins and experience are his', is.level === was.level && is.coins === was.coins && is.xp === was.xp, `${was.level} ${was.coins} ${was.xp}, now ${is.level} ${is.coins} ${is.xp}`); }],
   plays('siu', 'cable', 260),
   plays('cable', 'beach', 260),
   plays('beach', 'count', 200),

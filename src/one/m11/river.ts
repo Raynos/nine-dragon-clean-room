@@ -1,19 +1,16 @@
 // Behind the gate, for the eleventh mission: a short tunnel with one pump left on its rollers, the black road along the riverside with the queue on it, and the
-// pump pit at its end, where fourteen men sit on a hatch. A place of its own till The Riverside has it.
+// pump pit at its end, where fourteen men sit on a hatch. It runs under the riverside, shut in on every side: that is why its air goes bad (where.ts, road.ts).
 //
 // Metres, y up. He comes from +z and looks to -z. The queue sits on his left, the flood doors are on his right.
 import * as THREE from 'three/webgpu';
-import type { BuildPlace, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
-import { LampView } from '../../drains/flame';
 import type { AirPlan } from '../../drains/air';
 import { dice } from '../../look/stand/street';
-import { Set4 } from '../../look/hall/build';
+import type { Set4 } from '../../look/hall/build';
 import { P, type Paint } from '../../look/hall/paints';
 import { signs } from './signs';
 
 export const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
-const mark = (x: number, y: number, z: number, facing = Math.PI): Mark => ({ at: V(x, y, z), facing });
 export const RIVER = {
   /** half the road's width, how high it is; the tunnel's mouth, its far end, half its width */ hx: 7, high: 6.5, mouth: 14, start: 27, tunnel: 2.6,
   /** the pit: half its width, its two ends, its floor. Round it runs a ledge */ pit: { hx: 6, z0: -29, z1: -15, floor: -3 }, back: -31, ledge: 8,
@@ -21,7 +18,7 @@ export const RIVER = {
   au: V(-4.4, 0, 5), kit: V(-3.5, 0, 5.5), /** the door they have sat before */ door: 5, /** where the first row sits, and how far apart they are */ rows: { z: 3, step: 0.95, n: 17, x: [-6.2, -5.2, -4.2, -3.2] },
   /** he hangs the lamp up here before he drops in */ hook: V(1.2, 1.7, -14.7),
 } as const;
-export const LAMP = 'the lamp he carries', FANS = 'the dead fans', LID = 'the hatch';
+export const FANS = 'the dead fans', LID = 'the hatch';
 /** mouths under this height have no good air */
 export const BATH = -0.7;
 /** how the flame is blown: out of the pit, up the road and away through the tunnel; and out of the kerb. `open`: the hatch is */
@@ -30,8 +27,9 @@ export const riverAir = (open: boolean): AirPlan => ({
   draught: [V(3, 1, -15), V(3, 1, -2), V(1, 1, 11), V(0, 1, 27)], vents: [{ at: V(RIVER.grate.x, 0.8, RIVER.grate.z), x: -1, z: 0, reach: 1.7 }],
 });
 
-export const river: BuildPlace = async () => {
-  const s = new Set4(), { shape } = s, r = dice(1107), { hx, high, mouth, start, tunnel: t, pit, back, ledge } = RIVER, COLD = [0.62, 0.8, 1] as const;
+/** all of it, into that set; and what moves in it */
+export function river(s: Set4): readonly THREE.Object3D[] {
+  const { shape } = s, r = dice(1107), { hx, high, mouth, start, tunnel: t, pit, back, ledge } = RIVER, COLD = [0.62, 0.8, 1] as const;
   const ROCK: Paint = { ...P.stone, tint: [0.3, 0.32, 0.33] }, ROAD: Paint = { ...P.wetPaving, tint: [0.33, 0.35, 0.37] }, IRON: Paint = { ...P.iron, tint: [0.2, 0.21, 0.23] }, STEEL: Paint = { scan: 'metal-sheet', tint: [0.3, 0.32, 0.35], wet: 0.4, grime: 0.7 };
   const BRIGHT: Paint = { scan: 'metal-sheet', tint: [0.75, 0.77, 0.8], wet: 0.5, grime: 0 }, CLEAN: Paint = { ...P.paving, tint: [0.72, 0.72, 0.69], grime: 0 }, WHITE: Paint = { scan: 'plain', tint: [0.8, 0.8, 0.76], wet: 0 }, WATER: Paint = { scan: 'plain', tint: [0.01, 0.016, 0.018], wet: 1 }, BLACK: Paint = { ...P.dark, tint: [0.09, 0.09, 0.09] };
   // the tunnel with the rollers, a pump still on them, and the steel door that somebody left open in a hurry
@@ -77,12 +75,7 @@ export const river: BuildPlace = async () => {
   for (const x of [-0.3, 0.3]) { const o = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.014, 6, 14), blade); o.position.set(x, 0.1, 2 * k - 0.2); lid.add(o); } lid.name = LID; lid.position.set(h.x, floor, h.z - k);
   // the men in the pit have three small cold lamps; nobody else has any
   for (const [x, z] of [[-5.7, -20.5], [3.2, -28.7], [5.7, -24]]) s.lamp([x, -1.3, z], COLD, 8, 8);
-  // his own is there, dark, from the first picture on
-  const view = new LampView(); view.group.name = LAMP; view.group.userData.view = view;
-  return {
-    look: { shapes: { all: shape }, wet: s.wet },
-    ground: { solids: s.solids, anchors: [V(-7.6, 2.7, -19), V(-7.6, 2.7, -25.5), V(-2.4, 2.7, -30.6), V(3.4, 2.7, -30.6), V(7.6, 2.7, -26)].map((a, i) => ({ id: `pit-${i}`, ...a, land: V(Math.max(-7, Math.min(7, a.x)), 0, Math.max(-30, a.z)) })) },
-    solids: s.light, lamps: shape.lamps, things: [all, lid, view.group, ...signs()], lights: { clock: 23.5, open: 0, faces: 0.5 },
-    marks: { start: mark(0, 0, 22.4), queue: mark(-3.6, 0, 7.6), rim: mark(1.2, 0, -14.5), hatch: mark(0, -3, -20.2) }, /* (it reaches under the pit's floor, or no foot finds that) */ box: { min: V(-ledge, floor - 0.6, back), max: V(ledge, 2, start) },
-  };
-};
+  return [all, lid, ...signs()];
+}
+/** what he hooks out of the pit by */
+export const HOOKS = [V(-7.6, 2.7, -19), V(-7.6, 2.7, -25.5), V(-2.4, 2.7, -30.6), V(3.4, 2.7, -30.6), V(7.6, 2.7, -26)].map((a, i) => ({ id: `pit-${i}`, ...a, land: V(Math.max(-7, Math.min(7, a.x)), 0, Math.max(-30, a.z)) }));
