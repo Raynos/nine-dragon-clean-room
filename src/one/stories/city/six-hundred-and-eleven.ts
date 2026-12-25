@@ -63,7 +63,7 @@ export const parts = (t: Tools, it: Here): BeatPart[] => ROWS.map(({ id, step, p
   if (id in SCENES) t.scene(SCENES[id]!); await makes(t, it); it.now = null; const cue = (game: Game, anew = fresh): Cue => ({ game, place: game, other: () => null, tries: 0, fresh: anew }), beat = START(it)[id]; shows(t, it, id);
   const tells = async (at: AtDoor, anew = fresh): Promise<Playing> => { const p = await at.tells(beat)(cue(at.game, anew)); await Cast.ready(); return (it.now = p); };
   switch (place) {
-    case 'gap': if (id === 'roll-call') { await puts(it, spot(LINE, LINE_MARKS.start!)); return tells(it.line); } if (id === 'good-news') return tells(it.line); if (id === 'book' && fresh) await puts(it, spot(HEAP, HEAP_MARKS.start!)); return tells(it.heap);
+    case 'gap': if (id === 'roll-call') { await puts(it, spot(LINE, LINE_MARKS.start!)); return tells(it.line); } if (id === 'good-news') return tells(it.line); /* (whoever opens it on the hill from somewhere else waits for its boards: they were not there yet, and he fell through it down to the paving) */ if (fresh) await puts(it, spot(HEAP, HEAP_MARKS[id === 'book' ? 'start' : 'talk']!)); return tells(it.heap);
     case 'heap': if (!it.under.room.on) await it.under.goes(id === 'sill' ? 'sill' : 'start'); return tells(it.under.at);
     case 'lift': { const p = await beat(cue(it.lift.at.game)); return (it.now = await it.lift.at.tells(() => p)(cue(it.lift.at.game))); }
     case 'room': await it.room.readies(); await it.room.goes('start'); return tells(it.room.at);
