@@ -46,6 +46,14 @@ it('opens at a travel stop where the main quest goes on now, with the stop neare
   expect(opens(true, 285).goal, 'nobody knows that spot: where the mission began').toEqual(['Main quest: The Rent']);
 });
 
+it('opens where the side story goes on that he follows, before the main quest, and says that the stop nearest to it comes first', () => {
+  const stop = (id: string, district: string, x: number, here = false) => ({ id, name: id, district, at: { x, z: 0 }, ...(here ? { here } : {}) }), mmo = new Mmo(), map = new BigMap(mmo, 'm1', () => {}), el = map.root as unknown as El;
+  mmo.city = { open: ['station-road', 'night-market', 'riverside'], done: () => false, him: { x: 0, z: 0, floor: 1, facing: 0, district: 'station-road' }, goal: { district: 'station-road', name: 'One Hand' }, find: (at) => (at.y < 100 ? 'riverside' : 'night-market'), go: () => {}, not: null, stops: [stop('own', 'station-road', 0, true), stop('boats', 'riverside', 90), stop('steps', 'riverside', -80), stop('quay', 'riverside', 40)] };
+  const opens = (): string[] => { map.draw(0, {} as Parameters<BigMap['draw']>[1], null); map.turn(); map.wide(true); const is = [...el.all('p').map((p) => p.textContent).filter((t) => t.startsWith('Nearest')), ...el.all('button').map((b) => b.textContent).filter((t) => t.startsWith('Travel: '))]; map.wide(false); map.turn(); return is; };
+  mmo.log('t', [{ id: 'the-wall', name: 'The Wall', kind: 'side', state: 'new', at: { x: 50, y: 64, z: 0 }, lines: [] }]); expect(opens(), 'nothing followed: as ever').toEqual([]);
+  mmo.followed = 'the-wall'; expect(opens()).toEqual(['Nearest to The Wall first', 'Travel: quay', 'Travel: boats', 'Travel: steps']);
+});
+
 it('opens as the map of the whole city at a travel stop, for there he can go, and as the map of his street everywhere else', () => {
   const mmo = new Mmo(), map = new BigMap(mmo, 'm2', () => {}), opens = (here: boolean, not: string | null): boolean => {
     mmo.city = { open: ['dragon-gate'], done: () => false, him: { x: 0, z: 0, floor: 1, facing: 0, district: 'dragon-gate' }, goal: null, go: () => {}, not, stops: [{ id: 'a', name: 'A', district: 'dragon-gate', at: { x: 0, z: 0 }, ...(here ? { here } : {}) }] } satisfies City;

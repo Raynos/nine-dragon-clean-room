@@ -128,11 +128,13 @@ export class CityMap {
   /** where the main quest goes on now. (Its diamond stood where the mission began: on Station Road, while Mrs Fong sat 8 m before him in the Night Market) */
   private get goal(): City['goal'] { const { city, to } = this, { goal } = city, id = goal && to && city.find?.(to); return id && SHEETS[id] ? { ...goal, district: id, at: { x: to!.x, z: to!.z } } : goal; }
   private get tales(): readonly Tale[] { return talesOf(this.mmo); }
+  /** where he wants to go: the side story he follows, or else the main quest. (He had asked the way to The Wall, and the map opened on the square, and then named eleven stops in Riverside by the alphabet) */
+  private get leads(): City['goal'] { const { mmo, city } = this, q = mmo.quests.find((x) => x.id === mmo.followed && x.kind === 'side' && !x.rests && x.at), id = q && city.find?.(q.at!); return q && id && SHEETS[id] ? { district: id, name: q.name, at: { x: q.at!.x, z: q.at!.z } } : this.goal; }
   /** those he knows of */ private get bosses(): readonly Mark[] { return this.mmo.pins.filter((m) => m.kind === 'boss' && m.district); }
   /** the floor that lies open: that of the one he has chosen. (Not of the one under the mouse: the floors moved away under it, and he clicked on a neighbour) */
   private get floor(): number { return SHEETS[this.at]?.floor ?? 1; }
   /** It opens at the district he is in, but at a travel stop where the main quest goes on, if a stop lies there: "open the map here", says the tracker */
-  opens(): void { const { stops, him, go } = this.city, goal = this.goal?.district; this.at = (go && goal && stops.some((t) => t.here) && stops.some((t) => t.district === goal && !t.here) ? goal : him?.district) ?? goal ?? Object.keys(SHEETS)[0]!; this.over = ''; this.cardIs = ''; this.parts = [0, 1, 2, 3].map((i) => (i === this.floor ? 2 : 1)); this.fill(); }
+  opens(): void { const { stops, him, go } = this.city, goal = this.leads?.district; this.at = (go && goal && stops.some((t) => t.here) && stops.some((t) => t.district === goal && !t.here) ? goal : him?.district) ?? goal ?? Object.keys(SHEETS)[0]!; this.over = ''; this.cardIs = ''; this.parts = [0, 1, 2, 3].map((i) => (i === this.floor ? 2 : 1)); this.fill(); }
   /** the district there, in the paper's own dots; a strip that is not open yet gives any district of its floor */
   private find(x: number, y: number): string | null { const said = this.said(x, y); if (said) return said; for (const { id, path } of [...this.paths].reverse()) if (this.g?.isPointInPath(path, x, y)) return id; return null; }
   /** a name he points at, else a travel stop with a finger's width round it: these go before the ground they lie on, which may be a neighbour's */
@@ -162,8 +164,8 @@ export class CityMap {
 
   /** the card: what he has chosen, and where he can go from here */
   private fill(): void {
-    const id = this.at, s = SHEETS[id]!, { open, him, stops, go, not } = this.city, { goal } = this, far = ({ at }: (typeof stops)[number]): number => (goal?.at ? Math.hypot(at.x - goal.at.x, at.z - goal.at.z) : 0), free = open.includes(id), /* (the one nearest to where the quest goes on first) */ mine = stops.filter((t) => t.district === id).sort((a, b) => (goal?.district === id ? far(a) - far(b) : 0)), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id), tales = this.tales.filter((t) => t.district === id).map((t) => t.name);
-    const is = JSON.stringify([id, this.mmo.level, free, goal, him?.district, mine, not, area?.found, bosses.map((b) => [b.name, b.level, b.done, b.pale]), tales]); if (is === this.cardIs) return; this.cardIs = is;
+    const id = this.at, s = SHEETS[id]!, { open, him, stops, go, not } = this.city, { goal, leads } = this, /* (of a story he hasn't asked the way to nobody knows the spot) */ aim = [leads, goal].find((x) => x?.district === id && x.at) ?? null, far = ({ at }: (typeof stops)[number]): number => (aim?.at ? Math.hypot(at.x - aim.at.x, at.z - aim.at.z) : 0), free = open.includes(id), /* (the one nearest to where the quest goes on first) */ mine = stops.filter((t) => t.district === id).sort((a, b) => far(a) - far(b)), part = this.part(id), area = this.mmo.area, bosses = this.bosses.filter((m) => m.district === id), tales = this.tales.filter((t) => t.district === id).map((t) => t.name);
+    const is = JSON.stringify([id, this.mmo.level, free, goal, aim, him?.district, mine, not, area?.found, bosses.map((b) => [b.name, b.level, b.done, b.pale]), tales]); if (is === this.cardIs) return; this.cardIs = is;
     this.card.replaceChildren(h('strong', '', s.name), h('span', '', `${FLOORS[s.floor]![0]}, `, h('b', warns(this.foes(id)) ? 'above' : '', `level ${this.levels(id)}`)), ...((is) => (is && warns(is) ? [h('p', 'above', SAYS[is])] : is && free ? [h('p', 'dim', SAYS[is])] : []))(this.foes(id)),
       ...(him?.district === id ? [h('p', 'him', 'You are here')] : []), ...(goal?.district === id ? [h('p', 'goal', `Main quest: ${goal.name}`)] : []), ...(free ? part ? [h('p', 'dim', part)] : [] : [h('p', 'dim', 'Still closed')]),
       ...(not && mine.some((t) => t.train && !t.here) ? [h('p', 'dim', 'By train from any stop')] : []),
@@ -171,6 +173,7 @@ export class CityMap {
       ...bosses.map((b) => h('p', b.done || b.pale ? 'dim' : 'boss', tellsBoss(b))),
       ...(area?.id === id ? area.found.map((f) => h('p', 'dim', `${f.word} ${f.have}/${f.of}`)) : []),
       /* (as long as he can't go, one line says why: it stood on a button for each stop, the same words twice, and which stop was which nobody could tell) */ ...(go && not && mine.some((t) => !t.here) ? [h('p', 'dim', `Travel stops: ${mine.filter((t) => !t.here).map((t) => t.name).join(', ')}`), h('p', '', not)] : []),
+      ...(go && !not && aim?.at && mine.filter((t) => !t.here).length > 1 ? [h('p', 'dim', `Nearest to ${aim.name} first`)] : []),
       ...(go && !not ? mine.filter((t) => !t.here).map((t) => { const b = h('button', '', `${t.train ? 'By train' : 'Travel'}: ${t.name}`); b.type = 'button'; b.addEventListener('click', (e) => { e.stopPropagation(); this.leaving(); go(t.id); }); return b; }) : []));
   }
 
