@@ -91,7 +91,7 @@ const heap = (s: Shape): void => { for (let i = 0; i < 26; i++) { const a = i * 
 export interface Moves { wall: THREE.Group; /** the rows of the way out, from the top one down */ rows: readonly THREE.Group[]; /** the first two bricks, on their way to the table */ first: readonly THREE.Group[]; heap: THREE.Group; inside: THREE.Group; hand: THREE.Group; bowl: THREE.Group; coat: THREE.Group; pan: THREE.Group }
 /** m, their feet from its floor */ const PIECES = 6;
 export const HOME: Home = {
-  card: FLAT, outside: OUTSIDE, own: { back, left, door }, alone: ['back'],
+  card: FLAT, outside: OUTSIDE, way: [-.35, 2.45], own: { back, left, door }, alone: ['back'],
   blocks: [[TABLE.x0, TABLE.x1, TABLE.y, TABLE.z0, TABLE.z1], [-W, WALL.x0, H, WALL.z - .06, WALL.z + .06], [WALL.x1, W, H, WALL.z - .06, WALL.z + .06], [WALL.x0, WALL.x1, H, WALL.z - .06, WALL.z + .06, WALL.high], [STAIR.x0, STAIR.x1, 1.1, STAIR.z0, STAIR.z1]],
 };
 export function furnishes(room: StoryRoom): Moves {

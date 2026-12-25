@@ -282,7 +282,7 @@ export const story: Story = {
       solid: t.o.fight.phys.addStatic([{ ...on(0, 0.31, 3), hx: 0.38, hy: 3, hz: 0.31, rot: turn('y', A) }]),
     };
     it.leaf.visible = true; things.set(t, it);
-    it.room = new Inside(t, { solids, shows: [shell, view, great, ...wheels, ...inner], holds, turned: () => { const { quests } = t.o.visit; if (!it.room.on) it.told = false; lights(it, it.lit); dress(t, quests.on(ID) ? quests.step(ID)?.id ?? null : null); }, lamp: () => ({ at: at(0.6, -0.4, 3.6), power: 60, reach: 24 }),
+    it.room = new Inside(t, { door: HATCH, solids, shows: [shell, view, great, ...wheels, ...inner], holds, turned: () => { const { quests } = t.o.visit; if (!it.room.on) it.told = false; lights(it, it.lit); dress(t, quests.on(ID) ? quests.step(ID)?.id ?? null : null); }, lamp: () => ({ at: at(0.6, -0.4, 3.6), power: 60, reach: 24 }),
       burns: () => [burn(at(0.6, -0.4, 3.6), 34), burn(at(-2.4, 1.7, 2.7), 13), burn(at(it.lit === 'upper' ? 2.7 : -2.7, 7.6, 3), 42), burn(at(2.4, -2.9, 2.5), 11)] });
     const { quests } = t.o.visit; let near = false, spoke = false;
     const keep = {

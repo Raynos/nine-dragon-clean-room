@@ -7,6 +7,7 @@ import type { Vec } from '../../core/hook';
 import { type BoxCol, G_WORLD, groups } from '../../core/physics';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { indoors } from '../city/now';
+import type { InRoom } from '../../mmo/state';
 import type { Zone } from '../open';
 import type { Props } from '../stories/props';
 import { type Bulb, comesIn, holds, hull, into, type Piece, placeIn, type RoomCard, type Side } from './card';
@@ -18,14 +19,16 @@ export type Block = readonly [x0: number, x1: number, y1: number, z0: number, z1
 export interface Home {
   card: RoomCard; blocks: readonly Block[];
   /** drawn with that wall, or always; `alone`: the wall itself as well, for there is a hole in it */ own: Readonly<Partial<Record<Side | 'middle', (s: Shape) => void>>>; alone?: readonly Side[];
+  /** the spot in it where he goes out, if that isn't at the middle of its door side */ way?: readonly [x: number, z: number];
   /** where he stands outside when he has left it */ outside: { readonly at: Vec; readonly facing: number };
 }
 export class StoryRoom {
   /** he is on his way in or out */ busy = false; readonly all = new THREE.Group();
   private readonly sides = new Map<Side | 'middle', THREE.Object3D>(); private readonly stands: (readonly [Piece, Side | null, THREE.Object3D])[] = []; private readonly black: THREE.Mesh; private readonly lens: RoomLens;
+  /** for the arrow: out by its door first (zone/open/road.ts) */ private readonly within: InRoom;
   private body: RAPIER.RigidBody | null = null; private readonly off = new Set<number>(); private wait = 0; private was: ((at: Vec) => boolean) | null = null; private readonly quiet = (): boolean => true;
   constructor(private readonly o: Zone, private readonly props: Props, readonly home: Home, private readonly dressed: (on: boolean) => void) {
-    const { card } = home, at = placeIn(card, 0, 0), { all } = this; this.lens = new RoomLens(o.game.cam); all.position.set(at.x, at.y, at.z); all.rotation.y = card.door.out; all.visible = false; props.group.add(all);
+    const { card } = home, at = placeIn(card, 0, 0), { all } = this; this.lens = new RoomLens(o.game.cam); const [x, z] = home.way ?? [0, card.size[1] / 2 - 0.3]; this.within = { door: placeIn(card, x, z), holds: (p) => holds(card, p, 0.5) }; all.position.set(at.x, at.y, at.z); all.rotation.y = card.door.out; all.visible = false; props.group.add(all);
     for (const side of ['middle', ...SIDES] as const) this.sides.set(side, this.put((s) => { if (!home.alone?.includes(side as Side)) draws(card, s, side, 0); home.own[side]?.(s); }));
     // (what stands on its floor is drawn piece by piece, so that it can go out of the lens's way)
     card.pieces.forEach((p, i) => { if (alone(p)) this.stands.push([p, sideOf(card, p), this.put((s) => { thing(card, s, i); })]); });
@@ -61,6 +64,7 @@ export class StoryRoom {
       for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); } this.off.clear(); world.removeRigidBody(this.body!); phys.platforms.delete(this.body!); this.body = null;
       indoors(null); if (dens.quiet === this.quiet) dens.quiet = this.was; this.lens.update(0, null);
     }
+    const { mmo } = this.o; if (on) mmo.within = this.within; else if (mmo.within === this.within) mmo.within = null;
     this.all.visible = on; this.dressed(on);
   }
   /** (he fell and stood up elsewhere, or a journey has taken him) */

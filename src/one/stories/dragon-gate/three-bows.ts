@@ -247,7 +247,7 @@ export const story: Story = {
   async begin(t) {
     const { props } = t, { extras } = t.o.game, shell = props.add(house, O), it = { leaf: props.add(leaf, at(-GAP + 0.01, N)), shoes: props.add(shoes, O), ribbon: props.add(ribbon, O), blood: props.add(blood, O), seat: props.add((s) => chair(s), O), chair: props.add((s) => chair(s), WEEK), dish: props.add(dish, WEEK), plates: props.add(plates, WEEK), week: false, helmet: props.add(helmet, O), bare: null, throws: null, ajar: 0, wants: 0, now: 'before', bows: 0, nav: null, leads: [], led: null, told: false } as unknown as Things; things.set(t, it);
     // (while the door is open its candles count for more than the lamp)
-    it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0, 1.4 - 5.2 * it.ajar, 2.2 + 0.1 * it.ajar), power: 7, reach: 11 }),
+    it.room = new Inside(t, { door: DOWN, solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0, 1.4 - 5.2 * it.ajar, 2.2 + 0.1 * it.ajar), power: 7, reach: 11 }),
       // (nothing stops a lamp in here: the candles behind the door count as far as it stands open)
       burns: () => [...LAMPS.map((z) => ({ at: spot(0, z, 2.25), colour: [1, 0.8, 0.52] as const, power: 34 })), { at: spot(0, ROOM.z + 1.5, 1.9), colour: [1, 0.62, 0.36] as const, power: 26 * it.ajar }] });
     it.side = await Side.make(t, { game: `${ID}/door`, at: O, near: 6, keeps: true, sends: (f, as) => sends(t, f, as), answers: (option, foes) => answers(t, option, foes) });

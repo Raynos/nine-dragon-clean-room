@@ -279,7 +279,7 @@ export const story: Story = {
       his: add((s) => s.at(chair, 90, () => seat(s))), jacket: add((s) => s.at(chair, 90, () => jacket(s))), screens: [add(screen), add(screen)], trolley: add(trolley), moved: add(seat), case: add(small), paper: add(paper), ticket: add(ticket), flask: add(flask), torn: add(torn),
       her: add((s) => s.at(bed, 180, () => { sleeps(s, 2, HAIRS[1], true); slippers(s, 2, true); })), other: add((s) => s.at(bed, 180, () => { sleeps(s, 3, HAIRS[0]); slippers(s, 8); })), nav: null, body: null, foe: null, now: 'waits', rolled: 0, beaten: false, last: null, gone: false, bows: 0, heard: false,
     } as unknown as Things; things.set(t, it);
-    it.room = new Inside(t, { solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0.4, 0, 2.95), power: 6, reach: 12 }),
+    it.room = new Inside(t, { door: GOES, solids, shows: [shell], holds, turned: () => dress(t), lamp: () => ({ at: at(0.4, 0, 2.95), power: 6, reach: 12 }),
       // the tubes before his chair, by the door, before the pay window, and in the ward behind the glass: colder there
       burns: () => [[-1.9, -1.5, 64, HALL], [0.6, 4.5, 50, HALL], [1.6, -5.6, 44, HALL], [9.1, -1.2, 50, WARD]].map(([x, z, power, colour]) => ({ at: [O.x + (x as number), O.y + 2.85, O.z + (z as number)] as const, colour: colour as RGB, power: power as number })) });
     // (its first word and its last are said by this file, for more comes before and after them than the fight)
