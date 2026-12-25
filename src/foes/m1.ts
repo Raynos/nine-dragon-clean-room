@@ -182,8 +182,9 @@ export class Crew {
     for (const m of this.men) if (m.alive && m.line && !m.line.held && m.st !== 'air' && Math.abs(toCar(this.deck.pose, m.pos).x) > this.deck.hx + 0.3) m.hurl(0, 0, LINES.lift);
     // (whoever is on his feet has both of them on the roof: at the very edge, half of him would be over the drop)
     for (const m of this.men) if (m.alive && m.st === 'fight' && m.line && !m.line.held) {
-      const l = toCar(this.deck.pose, m.pos), over = Math.abs(l.x) - (this.deck.hx - ROOF.edge); if (over <= 0 || this.wood() !== null && l.x > 0 && Math.abs(l.z - this.wood()!) < CLEAR) continue;
-      const to = this.deck.point(l.x - Math.sign(l.x) * Math.min(over, (0.8 + over * 26) * DT), l.z), x = to.x - m.pos.x, z = to.z - m.pos.z; m.carry((p) => ({ x: p.x + x, y: p.y, z: p.z + z }), 0);
+      const l = toCar(this.deck.pose, m.pos), wood = this.wood(), beside = wood !== null && l.x > 0 && Math.abs(l.z - wood) < CLEAR, over = beside ? 0 : Math.abs(l.x) - (this.deck.hx - ROOF.edge), beyond = Math.abs(l.z) - this.deck.hz, end = beyond < 0.8 && m.pos.y > this.deck.point(l.x, l.z).y - 0.8 ? beyond + ROOF.edge : 0; if (over <= 0 && end <= 0) continue;
+      // (at the car's two ends too, since a railing holds the hero there: a man stood outside it, half a metre further out than he can go)
+      const in_ = (much: number): number => much <= 0 ? 0 : Math.min(much, (0.8 + much * 26) * DT), to = this.deck.point(l.x - Math.sign(l.x) * in_(over), l.z - Math.sign(l.z) * in_(end)), x = to.x - m.pos.x, z = to.z - m.pos.z; m.carry((p) => ({ x: p.x + x, y: p.y, z: p.z + z }), 0);
       // (nor does he run on the spot there)
       const d = Math.hypot(x, z) || 1, off = (m.vel.x * x + m.vel.z * z) / d; if (off < 0) { m.vel.x -= (off * x) / d; m.vel.z -= (off * z) / d; }
     }

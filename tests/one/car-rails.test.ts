@@ -24,7 +24,7 @@ async function up(speed: number, more: readonly object[] = []) {
   const tick = (): void => { fight.fighter.hp = fight.fighter.maxHp; ring.tick(); };
   const put = (x: number, z: number): void => { const p = pose(); Object.assign(hand.move, { x: 0, y: 0 }); hero.teleport({ x: p.x + x, y: p.y + roof + .04, z: p.z + z }, 0); for (let i = 0; i < 40; i++) tick(); };
   /** the car brakes until it stands; and on it goes */ const rests = (): void => { pace = 0; for (let i = 0; i < 300 && car.v > .001; i++) tick(); }, goes = (): void => { pace = speed; };
-  return { hero, hand, rails, car, at, tick, put, rests, goes };
+  return { ring, fight, hero, hand, rails, car, at, tick, put, rests, goes };
 }
 const EDGE: [number, number][] = [...[-6.2, -3, 0, 1.4, 2.6, 3.6, 6.4].flatMap((z): [number, number][] => [[hx - .7, z], [.7 - hx, z]]), ...[-1.6, 0, 1.6].flatMap((x): [number, number][] => [[x, hz - .7], [x, .7 - hz]])];
 it.each([['going', 2.5], ['hanging still', 0]])('holds him there on a car that is %s, whichever way he goes', async (_, speed) => {
@@ -58,6 +58,10 @@ it('keeps no hold of him who comes down in the middle of it, nor where the looko
   }
   expect(held).toEqual([]);
 }, 120_000);
+it('lets his blade over it: whoever stands right behind it is hit', async () => {
+  const c = await up(0); c.put(0, 7.05); const man = c.fight.spawn('toll_shooter', 1, { x: 0, y: roof + .02, z: hz + .3 }); man.wake(); let hits = 0; c.fight.on((e) => { if (e.type === 'hit' && e.hit.foe === man && e.hit.amount > 0) hits++; });
+  for (let i = 0; i < 90; i++) { Object.assign(man.pos, { x: 0, y: roof + .02, z: hz + .3 }); Object.assign(c.hand.move, { x: 0, y: 1 }); if (i % 20 === 0) c.hand.tap('attack'); c.tick(); } expect(hits).toBeGreaterThan(0);
+});
 it('lets him leap over it', async () => {
   const c = await up(0); c.put(hx - 1.4, -2); Object.assign(c.hand.move, { x: -1, y: 0 }); c.hand.press('jump'); for (let t = 0; t < 1.2; t += M.tick) c.tick(); expect(Math.abs(c.at().x)).toBeGreaterThan(hx);
 });

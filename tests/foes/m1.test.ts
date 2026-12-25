@@ -67,9 +67,19 @@ it('who is off the roof and never comes back counts as beaten, and who climbs up
 it('nobody of the ten stands with half of him over the edge', async () => {
   const r = await roof(4); r.ring.play(); const long = new Map<unknown, number>(), hung = new Map<unknown, number>(); let worst = 0;
   // (whoever has just come back up his line is still climbing over it)
-  await r.play(ten, 40, (t) => { r.whole(); for (const f of r.fight.foes) { if (f.line?.held) hung.set(f, t); const n = t - (hung.get(f) ?? -9) > 2 && f.alive && f.st === 'fight' && f.line && !f.line.held && Math.abs(r.local(f).x) > r.deck.hx - 0.35 ? (long.get(f) ?? 0) + M.tick : 0; long.set(f, n); worst = Math.max(worst, n); } });
+  await r.play(ten, 40, (t) => { r.whole(); for (const f of r.fight.foes) { if (f.line?.held) hung.set(f, t); const n = t - (hung.get(f) ?? -9) > 2 && f.alive && f.st === 'fight' && f.line && !f.line.held && (Math.abs(r.local(f).x) > r.deck.hx - 0.35 || Math.abs(r.local(f).z) > r.deck.hz - 0.35) ? (long.get(f) ?? 0) + M.tick : 0; long.set(f, n); worst = Math.max(worst, n); } });
   if (process.env.SAY) console.log('EDGE', worst.toFixed(2));
   expect(worst).toBeLessThan(0.5);
+}, 60_000);
+// (a railing holds the hero at the car's ends, and a man stood outside it: 24 December 2026)
+it.each([1, -1])('whoever stands outside the railing at an end of the car is back inside within a second, end %s', async (end) => {
+  const r = await roof(4); let man: (typeof r.fight.foes)[number] | null = null, t0 = -1, back = -1;
+  await r.play(ten, 16, (t) => {
+    r.whole(); if (t < 5 || back >= 0) return;
+    if (!man) { man = r.fight.foes.find((f) => f.st === 'fight' && !!f.line && !f.line.held && f.grounded) ?? null; if (!man) return; t0 = t; const to = r.deck.point(0.3, end * (r.deck.hz - 0.05)), { y } = man.pos; man.carry(() => ({ ...to, y }), 0); return; }
+    if (Math.abs(r.local(man).z) < r.deck.hz - 0.35) back = t - t0;
+  });
+  expect(back).toBeGreaterThan(0); expect(back).toBeLessThan(1);
 }, 60_000);
 it('one of the three climbs back up his line, once', async () => {
   const r = await roof(2); let up = 0, was = false; r.ring.play();
