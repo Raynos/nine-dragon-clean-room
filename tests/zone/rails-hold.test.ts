@@ -35,6 +35,7 @@ import { drawnOf, piecesOf, railDrawn, rowOf, type Drawn, type SeenOnly, lies, t
 import { RIM as YARD_RIM } from '../../src/districts/edge-gate-yard/where';
 import { CORNER, D, HALF } from '../../src/districts/wire-bridge/where';
 import { drawnFloors, floorsIn, spotsOf, type Hole } from '../../tools/zone/find-floors';
+import { stoppedIn } from '../../tools/zone/find-steps';
 import { areasOf, bareIn, gapsIn, railsIn, type Bare, type Gap, type Rail } from '../../tools/zone/find-rails';
 
 vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
@@ -68,7 +69,7 @@ const isOpen = (c: Card): boolean => !!(c.open || laters(c).some((l) => l.card.o
 const meet = (a: Box, b: Box): boolean => (['x', 'y', 'z'] as const).every((k) => a.min[k] - ROUND < b.max[k] && b.min[k] < a.max[k] + ROUND);
 const round = (card: Card): Card[] => CARDS.filter((c) => c === card || (isOpen(c) && areasOf(card).some((a) => areasOf(c).some((b) => meet(a, b)))));
 /** Here a district is tried again only when its own files, its edges, or those of an open neighbour have changed since it last passed on this machine: to load them all takes two minutes. On the server all are, every time */
-const KEPT = '.vite/rails-passed.json', asked = !!(env.ALL || env.BAKE || env.BARE || env.LIST || env.FLOORS || env.DROPS || env.DRAWN || only), always = asked || !!env.CI, kept: Record<string, string> = !always && existsSync(KEPT) ? JSON.parse(readFileSync(KEPT, 'utf8')) as Record<string, string> : {};
+const KEPT = '.vite/rails-passed.json', asked = !!(env.ALL || env.BAKE || env.BARE || env.LIST || env.FLOORS || env.DROPS || env.DRAWN || env.STEPS || only), always = asked || !!env.CI, kept: Record<string, string> = !always && existsSync(KEPT) ? JSON.parse(readFileSync(KEPT, 'utf8')) as Record<string, string> : {};
 const filesIn = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir, { recursive: true }) as string[] : []).filter((f) => /\.(ts|json)$/.test(f)).sort().map((f) => `${dir}/${f}`), text = new Map<string, string>(), printOf = (files: readonly string[]): string => { const h = createHash('sha256'); for (const f of files) { let t = text.get(f); if (t === undefined) text.set(f, t = existsSync(f) ? readFileSync(f, 'utf8') : ''); h.update(f).update(t); } return h.digest('hex').slice(0, 16); };
 const prints = new Map(tried.map((c) => [c.id, printOf(['pages/city/now.json', 'tests/zone/rails-hold.test.ts', 'tools/zone/find-rails.ts', 'tools/zone/find-floors.ts', 'src/zone/city/edges.ts', 'src/core/physics.ts', ...round(c).flatMap(({ id }) => [...filesIn(`src/districts/${id}`), `${DIR}/${id}.json`])])])), due = (c: Card): boolean => always || kept[c.id] !== prints.get(c.id);
 const passes = (c: Card): void => { if (always) return; const now = existsSync(KEPT) ? JSON.parse(readFileSync(KEPT, 'utf8')) as Record<string, string> : {}; mkdirSync('.vite', { recursive: true }); writeFileSync(KEPT, JSON.stringify({ ...now, [c.id]: prints.get(c.id) }, null, 1)); };
@@ -89,7 +90,7 @@ beforeAll(() => {
 /** all that a district draws, for the railings one only sees */ const seenOf = new Map<string, Drawn>();
 /** what a district has set into the city */
 async function solidsOf({ id }: Card): Promise<Solid[]> {
-  const had = own.get(id); if (had) return had; const looks = await looksOf(id, { phone: false, done: () => true }), { at = { x: 0, y: 0, z: 0 }, ground } = looks; if (env.DRAWN) { if (tried.some((c) => c.id === id)) seenOf.set(id, drawnOf(looks)); } else if (!env.DROPS && !env.GAPS && tried.some((c) => c.id === id && due(c))) drawn.set(id, drawnFloors(looks));
+  const had = own.get(id); if (had) return had; const looks = await looksOf(id, { phone: false, done: () => true }), { at = { x: 0, y: 0, z: 0 }, ground } = looks; if (env.DRAWN) { if (tried.some((c) => c.id === id)) seenOf.set(id, drawnOf(looks)); } else if (!env.DROPS && !env.GAPS && !env.STEPS && tried.some((c) => c.id === id && due(c))) drawn.set(id, drawnFloors(looks));
   softs.set(id, (ground?.softs ?? []).map((b) => { const { hx, hy, hz } = spread(b); return { min: { x: b.x + at.x - hx, y: b.y + at.y - hy, z: b.z + at.z - hz }, max: { x: b.x + at.x + hx, y: b.y + at.y + hy, z: b.z + at.z + hz } }; }));
   const all = (ground?.solids ?? []).map((b): Solid => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z })); own.set(id, all); return all;
 }
@@ -187,7 +188,7 @@ function floorsOf(card: Card, place: Place): string[] {
   const points = drawn.get(card.id) ?? new Float32Array(), { level, away, holes } = floorsIn(points, place, nav, spotsOf(card), areasOf(card)), told = holes.filter((h) => sinks(place, h.at) && !OUTSIDE[card.id]?.[0](h.at)).map(({ size, at, wide, deep }) => `${size.toFixed(1)} m2 round ${at.x.toFixed(1)}, ${at.y.toFixed(2)}, ${at.z.toFixed(1)}, ${wide.toFixed(1)} by ${deep.toFixed(1)} m`);
   if (env.SAYS || env.FLOORS) { console.log(`FLOORS ${card.id}: ${level ? told.length || 'none' : 'NOT JUDGED, nothing it draws lies level with a floor he walks on'} (${points.length / 3} points drawn, ${level} by a floor${away ? `, ${away.toFixed(1)} m2 more where he does not get to on foot` : ''})`); for (const t of told) console.log(`HOLE ${card.id}: ${t}`); } return told;
 }
-for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.DROPS || !!env.RUNS || !!env.GAPS || !!env.DRAWN || !!env.WALKIN || !due(card))(`${card.id}: a leap at a railing does not take him over it, and there is a floor where one is drawn`, async () => {
+for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.DROPS || !!env.RUNS || !!env.GAPS || !!env.DRAWN || !!env.STEPS || !!env.WALKIN || !due(card))(`${card.id}: a leap at a railing does not take him over it, and there is a floor where one is drawn`, async () => {
   // (the railings are found before the file's edges stand: which of them need one is then its own question)
   const { place, all } = await placeOf(card), floors = env.BAKE || env.BARE ? null : floorsOf(card, place); if (env.FLOORS) { thickOf(card, place, all); return; } const rails = railsIn(card, all, place, nav); if (env.BAKE) rows[card.id] = rails.filter((r) => !r.held).map((r) => r.edge);
   const laid = Object.values(rows).flat().map(edge).filter((b) => near(b, areasOf(card)));
@@ -274,6 +275,10 @@ async function openGaps(card: Card, place: Place, all: readonly Solid[]): Promis
   const gaps = gapsIn(card, all, place, nav), open: Open[] = []; for (const g of gaps) { const how = goesOut(place, g); if (how) open.push({ ...g, how, gang: await toGang(card, g), way: toWay(card, g.mid) }); } return { asked: gaps.length, open };
 }
 const atOf = (v: Vec): string => [v.x, v.y, v.z].map((n) => n.toFixed(1)).join(', '), counts = (g: Open): boolean => g.gang <= BY_GANG || g.way <= BY_WAY;
+for (const card of tried) test.skipIf(!existsSync(path) || !env.STEPS)(`${card.id}: the arrow's ways against what is solid`, async () => {
+  const { place, all } = await placeOf(card), { floors, stopped } = stoppedIn([card.box], all, place, nav), v = (q: number): string => q.toFixed(1);
+  for (const { n, x, y, z, to, by } of stopped) console.log(`STOPPED ${card.id}: ${n} floors, ${v(x)} ${v(y)} ${v(z)} to ${v(to.x)} ${v(to.z)}, by ${by}`); console.log(`STEPS ${card.id}: ${floors} floors, ${stopped.reduce((n, q) => n + q.n, 0)} stopped in ${stopped.length} places`);
+}, 1_200_000);
 for (const card of tried) test.skipIf(!existsSync(path) || !env.GAPS)(`${card.id}: between two railings`, async () => {
   const { place, all } = await placeOf(card), { asked: n, open } = await openGaps(card, place, all), end = (v: readonly number[]): string => v.map((q) => q.toFixed(2)).join(' ');
   console.log(`GAPS ${card.id}: ${n} asked, ${open.length} open, ${open.filter(counts).length} of them by a gang or on a way`); for (const g of open) console.log(`GAP ${card.id} | ${counts(g) ? 'COUNTS' : 'far'} | ${atOf(g.mid)} | ${g.wide.toFixed(1)} m, ${end(g.a)} to ${end(g.b)} | gang ${g.gang.toFixed(0)} m, way ${g.way.toFixed(0)} m | ${g.how}`);

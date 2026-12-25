@@ -70,8 +70,8 @@ export function cutTiles(d: FlatData, i: number, k: number): Map<CellId, Tile> {
   if (Math.abs(ORIGIN + I0 * PITCH - d.min.x) > 1e-6 || Math.abs(ORIGIN + K0 * PITCH - d.min.z) > 1e-6) throw new Error('felt off the lattice');
   const col = new Uint32Array(d.y.length); for (let c = 0; c < d.nx * d.nz; c++) col.fill(c, d.first[c], d.first[c + 1]);
   const side = sides(d, col), level = (n: number): number => Math.min(CELLS - 1, Math.floor(Math.round(d.y[n] * 100) / (s * 100)));
-  // which column of the tile a floor is in; -1: in the margin
-  const own = (n: number): number => { const x = I0 + (col[n] % d.nx) - i * SIDE, z = K0 + Math.floor(col[n] / d.nx) - k * SIDE; return x < 0 || z < 0 || x >= SIDE || z >= SIDE ? -1 : z * SIDE + x; };
+  // which column of the tile a floor is in; -1: in the margin, or under the lowest cell (what a district sets in may reach below 0 m)
+  const own = (n: number): number => { if (level(n) < 0) return -1; const x = I0 + (col[n] % d.nx) - i * SIDE, z = K0 + Math.floor(col[n] / d.nx) - k * SIDE; return x < 0 || z < 0 || x >= SIDE || z >= SIDE ? -1 : z * SIDE + x; };
   const dropsOf = new Map<number, number[]>(); for (let a = 0; a < d.drops.length; a += 2) { const l = dropsOf.get(d.drops[a]); if (l) l.push(d.drops[a + 1]); else dropsOf.set(d.drops[a], [d.drops[a + 1]]); }
   const piece = new Int32Array(d.y.length).fill(-1), mine: number[][] = Array.from({ length: CELLS }, () => []);
   for (let n = 0; n < d.y.length; n++) if (own(n) >= 0) mine[level(n)].push(n);

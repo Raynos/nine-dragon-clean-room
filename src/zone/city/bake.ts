@@ -57,6 +57,11 @@ export async function feel(file: Packed, open: readonly Column[]): Promise<Uint8
   for (const { i, k, lo, hi } of open) for (const [id, t] of bakeColumn(phys, i, k, lo, hi, LANES)) tiles.set(id, t);
   return packWays({ tiles, gates: new Map() });
 }
+/** of a finished file only the floors of these columns: so a whole feeling goes out in portions */
+export function only(file: Uint8Array<ArrayBuffer>, open: readonly Column[]): Uint8Array<ArrayBuffer> {
+  const ways = new Ways(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength)), tiles = new Map<CellId, Tile>(); for (const id of ways.ids) { const [i, , k] = id.split(',').map(Number), t = ways.tile(id); if (t && open.some((c) => c.i === i && c.k === k)) tiles.set(id, t); }
+  return packWays({ tiles, gates: new Map() });
+}
 /** all parts in one file, with the gates from cell to cell */
 export function join(parts: readonly Uint8Array<ArrayBuffer>[]): { file: Uint8Array<ArrayBuffer>; tiles: number; floors: number; gates: number } {
   const tiles = new Map<CellId, Tile>(), gates = new Map<CellId, Gates>(), nav = new TileNav();

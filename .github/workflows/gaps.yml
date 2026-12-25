@@ -10,9 +10,9 @@ on:
         default: ''
 
       what:
-        description: gaps, or drawn, or runs (over which railing he gets on foot, by a step or a thing beside it), or lay (drawn, and long bodies along what lets him through, one file a part)
+        description: gaps, or drawn, or runs (over which railing he gets on foot, by a step or a thing beside it), or lay (drawn, and long bodies along what lets him through, one file a part), or steps (where the arrow leads into something solid), or feel (the whole city's ways anew, and the arrow's trips on the old ones and the new)
         type: choice
-        options: [gaps, drawn, runs, lay]
+        options: [gaps, drawn, runs, lay, steps, feel]
         default: gaps
 
 permissions:
@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
   count:
+    if: inputs.what != 'feel'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -53,7 +54,7 @@ jobs:
           IDS=${ASKED:-$(grep -lE "^ *open: true|[{,] open: true" src/districts/*/card.ts | cut -d/ -f3 | paste -sd, -)}
           MINE=$(echo "$IDS" | tr ',' '\n' | awk -v p="$PART" 'NR % 8 == p' | paste -sd, -); [ -n "$MINE" ] || exit 0
           [ "$WHAT" = lay ] && export LAY=1 WHAT=drawn
-          node tools/zone/rails.mjs "--$WHAT" "$MINE" | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^GAP|^RUN|^DRAWN|^SEENONLY|^BODIES|FAIL|rror|Tests|FATAL"
+          node tools/zone/rails.mjs "--$WHAT" "$MINE" | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^GAP|^RUN|^DRAWN|^SEENONLY|^STOPPED|^STEPS|^BODIES|FAIL|rror|Tests|FATAL"
           # (each district that was asked has to have answered)
           echo "asked: $MINE"
       - if: inputs.what == 'lay'
@@ -99,3 +100,50 @@ jobs:
           name: all-laid
           path: .laid
           include-hidden-files: true
+
+  # The floors of the whole city felt anew (tools/zone/ways.mjs), and what the arrow leads him against before and after; the file is the artifact `ways`. Nothing is pushed from here.
+  feel:
+    if: inputs.what == 'feel'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/films.mjs .vite/films --city
+      - name: The old ways
+        env:
+          HELD: 1
+          PAIRS: old-pairs.json
+          NODE_OPTIONS: --max-old-space-size=12000
+        run: node_modules/.bin/vitest run tests/zone/arrow-held.test.ts --disable-console-intercept | grep -E "HELD|Tests|rror"
+      - name: Feel
+        env:
+          MANY: 2
+          NODE_OPTIONS: --max-old-space-size=6500
+        run: node tools/zone/ways.mjs .vite/films/*.city.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ways
+          path: src/zone/city/ways
+      - name: The old places on the new ways
+        env:
+          HELD: 1
+          AGAIN: old-pairs.json
+          NODE_OPTIONS: --max-old-space-size=12000
+        run: node_modules/.bin/vitest run tests/zone/arrow-held.test.ts --disable-console-intercept | grep -E "HELD|Tests|rror"
+      - name: The new ways' own places
+        env:
+          HELD: 1
+          NODE_OPTIONS: --max-old-space-size=12000
+        run: node_modules/.bin/vitest run tests/zone/arrow-held.test.ts --disable-console-intercept | grep -E "HELD|Tests|rror"
+      - name: Is every way, camp, hook and climb still reached?
+        env:
+          NODE_OPTIONS: --max-old-space-size=12000
+        run: node_modules/.bin/vitest run --reporter=dot tests/zone/{trips,arrow-knows,road,camps-reached,district-camps,street-camps,climbs,hooks,levers,ways,ways-out,way-out,on-foot,gates-asked,hidden,streets-whole-1,streets-whole-2,streets-whole-3,tight-places,in-the-way,edges-across,reach,land,race-hoops,works,folds,quicker}.test.ts tests/districts
