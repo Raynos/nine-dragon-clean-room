@@ -73,7 +73,7 @@ export const loudTalk: Beat = ({ game, fresh, tries }) => {
   hero.teleport(along(d), facing(d, 'on')); let talk: Playing | null = game.talk('loud-men'), t = 0, out = 0; const who = (): 'zhen' | 'man' | null => (game.line === null ? null : /never|pays|dont/.test(game.line) ? 'zhen' : 'man'); her.looks = () => (game.line === 'dont' ? hero.pos : foe.pos); her.speaks = () => who() === 'zhen';
   return {
     duel: true, hands: 'none', skip() { if (talk) talk.skip?.(); else out = 9; },
-    lens(dt): Lens { const at_ = who() === 'man' ? foe.pos : her.pos, own = talk?.lens?.(dt); if (own) return own; const e = who() === 'man' ? at(d + 1.5, RING.wall - 0.5, 1.5) : at(d + 0.8, RING.rail + 0.35, 1.55); return shot(out ? at(d - 3, RING.mid + 0.2, 1.75) : e, { x: at_.x, y: over(out ? 1.4 : who() === 'man' ? 0.95 : 1.5), z: at_.z }, out ? 46 : 34, game.camera.aspect); },
+    lens(dt): Lens { const at_ = who() === 'man' ? foe.pos : her.pos, own = talk?.lens?.(dt); if (own) return own; const e = who() === 'man' ? at(d + 1.5, RING.wall - 0.5, 1.5) : at(d + 0.8, RING.rail + 0.35, 1.55); return shot(out ? at(d - 3, RING.mid + 0.2, 1.75) : e, { x: at_.x, y: over(out ? 1.4 : 1.5), z: at_.z }, out ? 46 : 34, game.camera.aspect); },
     draw(dt, b) { talk?.draw?.(dt, b); },
     tick(dt) { t += dt; if (talk) { if (talk.tick(dt) === 'done') { talk.stop(); talk = null; her.looks = null; her.goes([along(d + 14, RING.mid), along(d + 32, RING.mid)], facing(d + 32, 'on'), 3.4); } return 'on'; } return (out += dt) > 2.8 ? 'done' : 'on'; },
     stop() { talk?.stop(); her.stop(); if (!foe.gone) game.fight.remove(foe); },
