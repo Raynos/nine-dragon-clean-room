@@ -4,9 +4,11 @@ import { along, to } from '../zone/by-the-floors.mjs';
 
 /** from a place he runs and dashes that way (degrees, 0 to +z, 90 to +x) for two seconds and stands */
 async function at(w, what, [x, y, z], deg, least) {
-  await w.put([x, y + .1, z], deg * Math.PI / 180, 900); let low = Infinity, v = {}; await w.p.keyboard.down('KeyW'); await w.wait(250); await w.p.keyboard.down('ShiftLeft');
-  for (let i = 0; i < 14; i++) { await w.wait(140); v = await w.is(); low = Math.min(low, v.y); } await w.p.keyboard.up('ShiftLeft'); await w.p.keyboard.up('KeyW'); await w.wait(1500); v = await w.is(); low = Math.min(low, v.y);
-  w.check(`${what}, at ${deg} degrees: holds him`, low > least, `lowest ${low.toFixed(1)}, ${w.text(v)}`);
+  await w.put([x, y + .1, z], deg * Math.PI / 180, 900); let low = Infinity, v = {};
+  // (on a flight the view swings round by itself, and W took him up when he was to go down: a hand on the mouse holds it)
+  const aim = () => w.p.evaluate((yaw) => { window.one.game.cam.yaw = yaw; }, deg * Math.PI / 180 + Math.PI); await aim(); await w.p.keyboard.down('KeyW'); await w.wait(250); await w.p.keyboard.down('ShiftLeft');
+  for (let i = 0; i < 28; i++) { await aim(); await w.wait(70); v = await w.is(); low = Math.min(low, v.y); } await w.p.keyboard.up('ShiftLeft'); await w.p.keyboard.up('KeyW'); await w.wait(1500); v = await w.is(); low = Math.min(low, v.y);
+  w.check(`${what}, at ${deg} degrees: holds him`, low > least, `from ${x.toFixed(1)}, ${z.toFixed(1)}, y ${y.toFixed(1)}; lowest ${low.toFixed(1)}, ${w.text(v)}`);
 }
 /** At each railing: the side he can walk to, by the floors the arrow goes by, then there by the W key, and at the railing straight and aslant. Its middle, the floor's height, and its turn as its body has it */
 async function rails(w, from, list) {
@@ -50,7 +52,7 @@ export default [
     if (!(await w.arrives('drowned-market/stop'))) return; await w.wait(1200); const hall = (deg, r, y) => { const a = deg * Math.PI / 180; return [MARKET.x + Math.cos(a) * r, y, MARKET.z - Math.sin(a) * r]; };
     // (down each stair as far as the water, along its middle; then at both its railings, at its top and 4.6 m down, outwards, inwards and aslant. He slides on down the steps along a railing, so 10 m lower is no fall yet: the water is 39 m under the ring)
     for (const [name, h] of [['the eastern stair', -12.2], ['the western stair', 167.8]]) {
-      await along(w, [[`${name}, its head`, hall(h, 25.6, MARKET.y)], ...[1, 2, 3].map((k) => [`${name}, ${4.6 * k} m down`, hall(h + 1 + k * 22.5, 22.6, MARKET.y - 4.6 * k)])]);
+      await along(w, [[`${name}, its head`, hall(h, 25.6, MARKET.y)], ...[1, 2, 3].map((k) => [`${name}, ${(4.6 * k).toFixed(1)} m down`, hall(h + 1 + k * 22.5, 22.6, MARKET.y - 4.6 * k)])]);
       for (const k of [0, 1]) for (const turn of [0, 45, 180, 135]) { const a = h + 1 + k * 22.5; await at(w, `${name}, ${k ? '4.6 m down' : 'the top'}`, hall(a, 22.6, MARKET.y + .3 - 4.6 * k), a + 90 + turn, MARKET.y - 4.6 * k - 10); }
     }
   }],
