@@ -21,6 +21,8 @@ export interface ThumbKit {
   names?: Partial<Record<ThumbAction, string>>;
   lit?: readonly ThumbAction[];
   skills?: readonly TechniqueButton[];
+  /** the bow's disc is his skills' alone: a tap strikes the one that is on it, a hold or a slide picks another, and that one stays on it */
+  arts?: boolean;
 }
 
 /** the safe area as the style sheet has it (--safe-*: the phone's own insets) */
@@ -50,7 +52,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   };
   const ring = disc('ring'), far = disc('ring far'), knob = disc('knob');
   const buttons = (Object.keys(NAMES) as ThumbAction[]).map((a) => ({ a, el: disc(`button ${a}`) }));
-  let skills: readonly TechniqueButton[] = [], gesture: TechniqueGesture | null = null;
+  let skills: readonly TechniqueButton[] = [], gesture: TechniqueGesture | null = null, arts = false, /** the skill on the disc itself */ main: SkillId = 'rise', pictured: SkillId | null = null;
   const wheel = (Object.keys(ICON) as SkillId[]).map((id) => {
     const el = disc('button technique');
     el.innerHTML = deed(ICON[id]) + '<i></i><b></b>';
@@ -115,8 +117,8 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
     gesture = null;
     if (end !== 'pointerup' || input.blocked) return;
     hand.move(e.clientX, e.clientY);
-    if (!hand.open(performance.now())) return input.tap('holster');
-    const pick = skills[hand.selected];
+    /* (a slow tap on the skills' disc is a tap; whoever wants none of them slides away from it) */ const taps = !hand.open(performance.now()) || arts && hand.home; if (taps && !arts) return input.tap('holster');
+    const pick = taps ? skills.find((s) => s.id === main) ?? skills[0] : skills[hand.selected]; if (pick && !taps) main = pick.id;
     if (pick && pick.wait <= 0) input.tap(pick.id);
   });
   // When a menu or the system takes control, an old finger must lift before it can claim a new action.
@@ -130,6 +132,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
     if (shown !== thumbs.shown) thumbs.show(shown);
     if (!document.body.classList.contains('touch')) return;
     skills = shown.includes('holster') ? kit?.skills ?? [] : [];
+    arts = !!kit?.arts && skills.length > 0; document.body.classList.toggle('arts', arts);
     if (!skills.length || input.blocked) gesture = null;
     const open = gesture?.open(performance.now()), pick = gesture?.selected ?? -1;
     for (let i = 0; i < wheel.length; i++) {
@@ -157,10 +160,14 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
       const there = shown.includes(a) && (!open || a === 'holster'), name = kit?.names?.[a] ?? NAMES[a];
       el.style.display = there ? '' : 'none';
       if (!there) continue;
-      if (el.dataset.name !== name) { el.dataset.name = name; el.setAttribute('aria-label', name); el.innerHTML = deed(NAMED[name]); }
+      if (a === 'holster' && arts) {
+        const s = skills.find((x) => x.id === main) ?? skills[0]!;
+        if (pictured !== s.id) { pictured = s.id; el.dataset.name = s.name; el.setAttribute('aria-label', s.name); el.innerHTML = deed(ICON[s.id]) + '<i></i><b></b>'; }
+        el.style.setProperty('--wait', String(s.wait)); el.querySelector('b')!.textContent = s.count;
+      } else if (el.dataset.name !== name) { if (a === 'holster') pictured = null; el.dataset.name = name; el.setAttribute('aria-label', name); el.innerHTML = deed(NAMED[name]); }
       el.classList.toggle('on', thumbs.uses(a) || !!kit?.lit?.includes(a) || (a === 'holster' && !!gesture));
       if (a === 'holster') {
-        el.classList.toggle('techniques', skills.length > 0);
+        el.classList.toggle('technique', arts); el.classList.toggle('techniques', skills.length > (arts ? 1 : 0));
         el.classList.toggle('charged', skills.some((s) => s.id === 'ultimate' && s.wait === 0));
       }
       if (a === 'grapple') el.classList.toggle('ready', marked);

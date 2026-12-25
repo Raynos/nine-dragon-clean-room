@@ -46,9 +46,10 @@ export class TechniqueGesture {
     if (Math.hypot(x - this.x0, y - this.y0) >= 21) this.moving = true;
   }
   open(now: number): boolean { return this.moving || now - this.start >= 190; }
+  /** the finger is on the disc it began on */
+  get home(): boolean { const b = this.layout.buttons.holster; return Math.hypot(this.x - b.x, this.y - b.y) <= b.r + 8; }
   get selected(): number {
-    const b = this.layout.buttons.holster;
-    if (Math.hypot(this.x - b.x, this.y - b.y) <= b.r + 8) return -1;
+    if (this.home) return -1;
     let index = -1, distance = 43;
     this.discs.forEach((d, i) => {
       const away = Math.hypot(d.x - this.x, d.y - this.y);

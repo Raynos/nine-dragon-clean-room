@@ -9,7 +9,7 @@ const BLADE = list('attack', 'parry'), BLADE_BOW = list('attack', 'parry', 'hols
 const RANGE = list('fire', 'aim', 'holster', 'nextRanged');
 
 export class Kit {
-  /** `blade`: he never draws a bow here, whatever his level: no buttons for one */
+  /** `blade`: he never draws a bow here, whatever his level: no button for one. Its place is his skills', as soon as he has one (they hang on that disc, and in the whole city nobody could use one by thumb) */
   constructor(private readonly fight: Fight, private readonly blade = false) {}
   now(): ThumbKit {
     const f = this.fight.fighter;
@@ -22,7 +22,8 @@ export class Kit {
     if (cut) lit.push('attack');
     if (grab) lit.push('grapple');
     return {
-      shown: this.blade ? BLADE : f.has('butterfly') ? BLADES_BOW : f.has('crossbow') ? BLADE_BOW : BLADE,
+      ...(this.blade && skills.length ? { arts: true } : {}),
+      shown: this.blade ? (skills.length ? BLADE_BOW : BLADE) : f.has('butterfly') ? BLADES_BOW : f.has('crossbow') ? BLADE_BOW : BLADE,
       names: { holster: f.ranged === 'crossbow' ? 'Bow' : 'Ranged', nextMelee: 'Swap', attack: cut ?? 'Cut', grapple: grab ? 'Throw' : 'Hook' },
       lit, skills,
     };

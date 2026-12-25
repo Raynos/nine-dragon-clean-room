@@ -29,3 +29,5 @@ body.left #touch .button.techniques::after { left: auto; right: -5px; }
 #game .slot:is([data-slot=rise], [data-slot=reversal], [data-slot=sweep]) .deed { --light: var(--neon); }
 #game .slot[data-slot=ultimate]::after { background: radial-gradient(circle at 50% 25%, #8e2417, #2a0906 80%); }
 #game .slot[data-slot=ultimate].lit::after { background: radial-gradient(circle at 50% 25%, #fccc67, #93231e); }
+/* (upright, what is there to use comes up where the skills' disc is: one storey higher then) */
+@media (pointer: coarse) and (orientation: portrait) { body.mmo-on.arts .hint-box:is(.pressed-here, .by-finger.mute) { bottom: calc(env(safe-area-inset-bottom, 0px) + 288px); } }

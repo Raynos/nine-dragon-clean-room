@@ -42,3 +42,8 @@ it('offers the same techniques from either weapon with no more than seven contro
     r.hand.tap('holster'); r.tick();
   }
 });
+
+it('has a disc for his skills where he draws no bow, too: in the city nobody could use one by thumb', async () => {
+  const r = await ring(), kit = new Kit(r.fight, true); r.fighter.grow(1, 1); expect(kit.now().shown).not.toContain('holster'); expect(kit.now().arts).toBeUndefined();
+  for (let level = 2; level <= 6; level++) { r.fighter.grow(level, 1); const now = kit.now(); expect(now.shown).toContain('holster'); expect(now.arts).toBe(true); expect(now.skills).toHaveLength(Math.min(level - 1, 4)); expect(now.shown.length).toBeLessThanOrEqual(MOST); }
+});
