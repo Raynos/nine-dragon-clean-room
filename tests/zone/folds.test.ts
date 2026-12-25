@@ -60,6 +60,12 @@ it('whoever stands on a landing is shown the next flight, and not the spot under
   const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: () => true } } } as never))!, shown = new Set<string>(); for (let t = 0; t < 20; t += 1 / 60) { round.tick(hero.pos); run.tick!(1 / 60); const at = mmo.roads[0]?.at; if (at && t > 3) shown.add(`${at.x.toFixed(2)} ${at.y.toFixed(2)} ${at.z.toFixed(2)}`); }
   expect([...shown]).toEqual(['-179.77 400.06 -164.92']);
 }, 60_000);
+it('whoever runs past the foot of the next flight is shown the foot again, till he is on its line, and never the flight he came up by', async () => {
+  const [head, foot, top] = [SECOND[9]!, SECOND[10]!, SECOND[11]!], hero = { pos: { ...head }, grounded: true }, mmo = new Mmo(); for (const id of ways.ids) all.gates(id, ways.gates(id)); for (const id of nav.loaded) nav.drop(id); mmo.log('test', [{ id: 'm15', name: 'Q', kind: 'main', state: 'running', lines: [], at: { x: -175.6, y: 362.55, z: -154.2 } }]); const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos));
+  const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: nav, trips: all.trips } }, visit: { quests: { done: () => true } } } as never))!, shows = (p: V3, secs = 0.5): V3 => { hero.pos = { ...p }; for (let t = 0; t < secs; t += 1 / 60) { round.tick(hero.pos); run.tick!(1 / 60); } return mmo.roads[0]!.at; };
+  shows(head, 3); /* (mission 15 on 25 December 2026: at the one end the arrow pointed down the way he had come, at the other back to the first, for 150 s) */
+  for (let k = 0; k < 3; k++) { expect(gap(shows(foot), top)).toBeLessThan(0.6); for (const x of [foot.x - 0.9, foot.x + 0.9, foot.x + 1.5]) expect(gap(shows({ ...foot, x }), foot), `${k} ${x}`).toBeLessThan(0.6); }
+}, 60_000);
 it.each([['the yard stair', 2], ['the gardeners\' stair', 3]] as const)('and %s, up and down', async (_, k) => {
   const f = ALL[k]!, foot = f[0]!, head = f.at(-1)!, middle = f[f.length >> 1]!, far = (p: V3): V3 => { const q = all.nearest(p, 3); if (!q) throw new Error(`no floor at ${JSON.stringify(p)}`); return q; }; const up = await goes(middle, far(head), (p) => p.y > head.y - 1, 40), down = await goes(middle, far(foot), (p) => p.y < foot.y + 1, 40); expect(up.at.y, JSON.stringify(up)).toBeGreaterThan(head.y - 1.1); expect(down.at.y, JSON.stringify(down)).toBeLessThan(foot.y + 1.1);
 }, 90_000);
