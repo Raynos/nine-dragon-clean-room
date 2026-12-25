@@ -22,11 +22,20 @@ function meal(s: Shape): void {
   // the teapot
   s.at([0.02, 0, 0.27], 40, () => { turned(s, [0, 0, 0], [[0.05, 0], [0.078, 0.03], [0.082, 0.065], [0.055, 0.105], [0.05, 0.11], [0.02, 0.122], [0.009, 0.126], [0.014, 0.14], [0, 0.146]], clay, 18); s.tube([[0.07, 0.05, 0], [0.108, 0.07, 0], [0.128, 0.108, 0]], 0.0105, clay, 8, true); s.tube([[-0.066, 0.095, 0], [-0.112, 0.092, 0], [-0.118, 0.055, 0], [-0.076, 0.038, 0]], 0.007, clay, 7); });
 }
+/** Their lamp, between the two who sit at its end: an oil lamp under a frosted globe. The yard's light comes from behind them all, and old Mrs Fong had no face. `FLAME`: its middle, in the table's metres */
+const LAMP = { x: 0.6, z: 0.42 } as const;
+export const FLAME = { x: LAMP.x, y: TOP.high + 0.215, z: LAMP.z } as const, FLAME_LIGHT = { colour: [1, 0.72, 0.4], power: 4.5 } as const;
+function lamp(s: Shape): void {
+  const brass = flat([0.42, 0.25, 0.08], { wet: 0.8 }), oil = flat([0.1, 0.13, 0.05], { wet: 0.9 }), glass: Paint = { scan: 'plain', tint: [1, 0.7, 0.38], glow: 0.14 };
+  turned(s, [LAMP.x, 0, LAMP.z], [[0.055, 0], [0.058, 0.008], [0.03, 0.022], [0.018, 0.04], [0.02, 0.05]], brass, 20); turned(s, [LAMP.x, 0.05, LAMP.z], [[0.02, 0], [0.046, 0.016], [0.05, 0.036], [0.036, 0.056], [0.022, 0.064]], oil, 20);
+  turned(s, [LAMP.x, 0.114, LAMP.z], [[0.022, 0], [0.03, 0.006], [0.03, 0.022], [0.024, 0.028]], brass, 20); turned(s, [LAMP.x, 0.142, LAMP.z], [[0.024, 0], [0.038, 0.008], [0.05, 0.022], [0.058, 0.04], [0.061, 0.06], [0.058, 0.08], [0.05, 0.098], [0.038, 0.114], [0.027, 0.126], [0.023, 0.14], [0.022, 0.185]], glass, 32);
+  s.tube([[LAMP.x + 0.03, 0.126, LAMP.z], [LAMP.x + 0.058, 0.126, LAMP.z]], 0.0035, brass, 6); turned(s, [LAMP.x + 0.06, 0.119, LAMP.z], [[0.004, 0], [0.011, 0.002], [0.011, 0.012], [0, 0.014]], brass, 10);
+}
 /** the table, and all that is drawn on it */
-export function laid(s: Shape): void { worn(s, [-TOP.x, TOP.high - 0.05, -TOP.z], [TOP.x, TOP.high, TOP.z], WOOD, BARE, 0.014); legs(s, TOP.x * 1.9, TOP.z * 1.84, TOP.high - 0.05, 0.065, WOOD, { rungs: 0.14 }); s.at([0, TOP.high, 0], 0, () => meal(s)); }
+export function laid(s: Shape): void { worn(s, [-TOP.x, TOP.high - 0.05, -TOP.z], [TOP.x, TOP.high, TOP.z], WOOD, BARE, 0.014); legs(s, TOP.x * 1.9, TOP.z * 1.84, TOP.high - 0.05, 0.065, WOOD, { rungs: 0.14 }); s.at([0, TOP.high, 0], 0, () => { meal(s); lamp(s); }); }
 /** the stools of those `sits`, one that waits for him, and the steamers. Without a page there is none of it; if they do not come, the table stands without them */
 export async function about(sits: readonly { readonly x: number; readonly z: number }[]): Promise<THREE.Object3D[]> {
   const homes = await household((put) => { put('newspapers', [0.8, TOP.high, -0.36], 24); put('rice-cooker', [-0.78, TOP.high, 0.38], 160); for (const [i, { x, z }] of sits.entries()) put('wood-stool', [x, 0, z], i * 40); put('wood-stool', [-0.95, 0, -1.05], 20); }); if (typeof document === 'undefined') return homes;
-  try { const props = await openProps(), g = new Green(), put = (name: 'steamer' | 'pears', at: V3, turn: number): void => { g.at(at, turn, () => { props.put(g, name, { near: 2 }); }); }; put('steamer', [0.05, TOP.high, 0.02], 180); put('steamer', [-0.2, TOP.high, -0.08], 150); put('steamer', [0.62, TOP.high, -0.32], 210); put('pears', [0.72, TOP.high, 0.34], 190); return [...homes, props.mesh(g)]; }
+  try { const props = await openProps(), g = new Green(), put = (name: 'steamer' | 'pears', at: V3, turn: number): void => { g.at(at, turn, () => { props.put(g, name, { near: 2 }); }); }; put('steamer', [0.05, TOP.high, 0.02], 180); put('steamer', [-0.2, TOP.high, -0.08], 150); put('steamer', [0.62, TOP.high, -0.32], 210); put('pears', [0.88, TOP.high, 0.37], 190); return [...homes, props.mesh(g)]; }
   catch (e) { console.warn('the table stands without its steamers:', e); return homes; }
 }

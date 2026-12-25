@@ -1,6 +1,9 @@
 // What is played for each beat of mission 3, The Door (missions/m01-m05.md, M3), but the two fights that have files of their own: kang.ts and mat.ts.
 import type { Beat, Cue, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
+import { type Filmed, films } from '../../game/talk-view';
+import type { Lends } from '../../zone/city/lent';
+import { lends } from '../../zone/city/now';
 import { send } from '../../foes/kinds';
 import type { Foe } from '../../foes/foe';
 import { Brought, Cart } from '../../kit/brought';
@@ -33,10 +36,13 @@ export function wardrobe(game: Game, x: number, y: number, z: number, yaw: numbe
 /** Kang has taught him by now. (In the city the school knows; this is for a door that stands by itself) */
 const stops = (game: Game): void => { knows(game.fight, () => new Moves(game.fight, { does: (id) => id === 'stop' })); };
 
+/** a lamp in the place's own metres */
+export interface Edge extends Pick<Lends, 'colour' | 'power'> { at: Vec }
 /** A talk of the script, seen from beside the two who have it */
-export const told = (id: string, o: { sets?(c: Cue): void | Promise<void>; lens?(c: Cue): Lens | null; then?(game: Game): void; line?(game: Game, line: string | null): void }): Beat => async (c) => {
-  await o.sets?.(c); const folk = Folk.of(c.game), talk = c.game.talk(id); folk.talks(id);
-  return { hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), ...(o.lens ? { lens: () => o.lens!(c) } : {}), tick(dt) { const is = talk.tick(dt); o.line?.(c.game, c.game.line); if (is === 'done') o.then?.(c.game); return is; }, stop() { folk.talks(null); talk.stop(); } };
+export const told = (id: string, o: { sets?(c: Cue): void | Promise<void>; lens?(c: Cue): Lens | null; then?(game: Game): void; line?(game: Game, line: string | null): void; /** the small lamp for the faces of this talk (zone/city/key-light.ts) */ light?(c: Cue): Omit<Filmed, 'eye'>; /** and one behind them, for an edge that a lit town behind them would leave */ edge?(c: Cue, eye: Vec): Edge }): Beat => async (c) => {
+  await o.sets?.(c); const folk = Folk.of(c.game), talk = c.game.talk(id); folk.talks(id); let edged = false;
+  const lens = (): Lens | null => { const l = o.lens!(c); if (!l) return l; if (o.light) films({ eye: l.eye, ...o.light(c) }, c.game); if (o.edge && !edged) { edged = true; const e = o.edge(c, l.eye), at = c.game.cityOf?.(e.at) ?? e.at; lends([{ at: [at.x, at.y, at.z], colour: e.colour, power: e.power }]); } return l; };
+  return { hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), ...(o.lens ? { lens } : {}), tick(dt) { const is = talk.tick(dt); o.line?.(c.game, c.game.line); if (is === 'done') o.then?.(c.game); return is; }, stop() { folk.talks(null); talk.stop(); if (o.light) films(null); if (edged) lends(null); } };
 };
 
 // ---------------------------------------------------------------- 1. the stair street
@@ -143,7 +149,7 @@ export const familyGoes: Beat = ({ game, fresh }) => {
   if (fresh) game.put('foot'); const folk = atGate(game); family(folk); let t = 0, left = false, went = 0; const all = ['boy', 'mother', 'father'] as const; for (const w of all) folk.get(w).looks = () => folk.get('yun').pos;
   return { hands: 'walk', tick(dt) { t += dt; while (went < 3 && t > 9.5 + went * 0.8) { const w = all[went++]; folk.get(w).goes(-1 + went * 0.35, GATE.foot + 6.6, 0, 1.5); } return left || t > 16 ? 'done' : 'on'; }, skip() { left = true; }, stop() { folk.only('yun'); } };
 };
-export const blueDoor: Beat = told('blue-door', { sets({ game }) { const folk = atGate(game); folk.only('yun'); folk.put('yun', WAITS.x, WAITS.z, 0.6); game.put('foot'); }, lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { aspect: game.camera.aspect, side: 1, off: 1.8, high: 1.5, fov: 52 }) });
+export const blueDoor: Beat = told('blue-door', { sets({ game }) { const folk = atGate(game); folk.only('yun'); folk.put('yun', WAITS.x, WAITS.z, 0.6); game.put('foot'); }, lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { aspect: game.camera.aspect, side: 1, off: 1.8, high: 1.5, fov: 52 }), light: ({ game }) => { const p = Folk.of(game).get('yun').pos; return { faces: [{ x: p.x, y: p.y + 1.5, z: p.z }], much: 0.35 }; } });
 /** the paper under the tape on her wrist */
 export const slip: Beat = ({ game, fresh }) => {
   if (fresh) game.put('foot'); const y = atGate(game).get('yun').pos, p = [y.x + 0.34, 1.22, y.z + 0.3] as const, paper = sign('slip', p, 0.6, 0.5); game.scene.add(paper); let t = 0, left = false; /* (upright its first and last letters lay outside the picture: as far off as the whole paper needs) */ const far = (): number => (0.2 - 0.03 * ease(t / 4)) * Math.max(1, 0.8 / game.camera.aspect);

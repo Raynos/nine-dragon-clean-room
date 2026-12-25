@@ -19,10 +19,10 @@ const out = (x: number, z: number): Vec => LO_ROOM.to(x, 0, z), here = (p: Vec):
 /** somebody in a talk */
 export interface Talks { readonly pos: Vec; looks: (() => Vec | null) | null; speaks: (() => boolean) | null }
 /** a talk with one person, who has the word named `name` in it: whoever speaks is seen */
-export function talkOf(game: Game, id: string, them: Talks, name: string, line?: (now: string | null) => void): Playing {
+export function talkOf(game: Game, id: string, them: Talks, name: string, /** how much of the talk's lamp he has, from below, under his hat, and how much whoever faces him: the room by the fire and the gate have light enough for one of them, or for both */ lamp: { his: number; theirs: number }, line?: (now: string | null) => void): Playing {
   const talk = game.talk(id), view = new TalkView(game), quest = `m10/${id}`, /* (one and the same all through: the lens takes another for somebody new, and begins again) */ seen = { pos: them.pos, eyes: 1.46 }; let last = name, was: string | null = null; them.looks = () => game.hero.pos; them.speaks = () => last === name && !!game.line;
   return {
-    hands: 'none', skip: () => talk.skip?.(), draw: (dt, k) => talk.draw?.(dt, k), lens: (dt) => view.lens(dt, { who: seen, speaks: last === 'tao' ? 'hero' : 'who' }),
+    hands: 'none', skip: () => talk.skip?.(), draw: (dt, k) => talk.draw?.(dt, k), lens: (dt) => view.lens(dt, { who: seen, speaks: last === 'tao' ? 'hero' : 'who', light: last === 'tao' ? { much: lamp.his, up: -0.15 } : { much: lamp.theirs } }),
     tick(dt) { last = says(quest, game.line) ?? last; if (game.line !== was) line?.(was = game.line); const h = game.hero, off = angDiff(h.facing, Math.atan2(them.pos.x - h.pos.x, them.pos.z - h.pos.z)); h.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); return talk.tick(dt); },
     stop() { view.stop(); talk.stop(); them.looks = them.speaks = null; },
   };
@@ -37,7 +37,7 @@ export const bench: Beat = ({ game, fresh }) => {
   if (fresh) game.put('start'); const k = smith(game); k.waits(); let talk: Playing | null = null; k.s.looks = () => (flat(game.hero.pos, k.s.pos) < 5 ? game.hero.pos : null);
   return {
     get hands() { return talk ? 'none' as const : 'walk' as const; }, to: ROOM.bench, skip() { talk?.skip?.(); }, draw: (dt, b) => talk?.draw?.(dt, b), lens: (dt) => talk?.lens?.(dt) ?? null,
-    tick(dt) { if (talk) return talk.tick(dt); if (flat(game.hero.pos, k.s.pos) < 2.2 && game.hero.grounded) { talk = talkOf(game, 'bench', k.s, 'lo'); game.sound('table_tap', k.s.pos); } return 'on'; }, stop() { talk?.stop(); },
+    tick(dt) { if (talk) return talk.tick(dt); if (flat(game.hero.pos, k.s.pos) < 2.2 && game.hero.grounded) { talk = talkOf(game, 'bench', k.s, 'lo', { his: 0.15, theirs: 0 }); game.sound('table_tap', k.s.pos); } return 'on'; }, stop() { talk?.stop(); },
   } as Playing;
 };
 

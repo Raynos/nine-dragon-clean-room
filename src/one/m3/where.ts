@@ -26,6 +26,7 @@ export class AtDoor {
     const him = as(hero as unknown as Game, { get pos() { return door.from(hero.pos); }, get vel() { const v = hero.vel, d = door.from({ x: v.x + door.at.x, y: door.at.y, z: v.z + door.at.z }); return { x: d.x, y: v.y, z: d.z }; }, get facing() { return hero.facing - door.out; }, set facing(yaw: number) { hero.facing = yaw + door.out; }, carry: (to: Vec, turn: number) => { hero.carry(door.to(to.x, to.y, to.z), turn); }, teleport: (to: Vec, yaw?: number) => { hero.teleport(door.to(to.x, to.y, to.z), yaw === undefined ? undefined : yaw + door.out); } });
     this.game = as(of, {
       scene: group as unknown as THREE.Scene, camera: eye, hero: him as unknown as Game['hero'], marks, id: 'door', ...own,
+      cityOf: (p: Vec) => { const q = door.to(p.x, p.y, p.z); return of.cityOf?.(q) ?? q; },
       put: (m: string | Mark) => { const k = typeof m === 'string' ? marks[m] : m; if (!k) throw new Error(`no such place at the door: ${String(m)}`); of.put({ ...k, at: door.to(k.at.x, k.at.y, k.at.z), facing: k.facing + door.out }); },
       sound: (id: string, at?: Vec) => { of.sound(id, at && door.to(at.x, at.y, at.z)); },
     });

@@ -59,13 +59,13 @@ export const yard: Beat = ({ game, fresh }) => {
 /** Out from behind it and up to her. He holds out the page; she looks at it once, and then at the gate, until he puts his arm down */
 export const before: Beat = ({ game, fresh }) => {
   if (fresh || flat(game.hero.pos, YARD.at) < 1.6 || flat(game.hero.pos, YARD.at) > 4) game.put('before'); const w = works(game); w.yard.runs = false; if (w.yard.comes) w.yard.pump = null; const her = new Stands(game, YARD.at), page = new Shown(game, her.pos), gate = V(YARD.at.x + 1.5, 0.4, -4); game.extras.add(page); let seen = 0;
-  const p = talkOf(game, 'before', her, 'zhen', (now) => { if (now === 'log') page.out = true; else if (now) page.out = false; if (now === 'log') game.sound('rustle', game.hero.pos); }); her.looks = () => (page.out && seen > 1.1 ? gate : game.hero.pos);
+  const p = talkOf(game, 'before', her, 'zhen', { his: 0.8, theirs: 0 }, (now) => { if (now === 'log') page.out = true; else if (now) page.out = false; if (now === 'log') game.sound('rustle', game.hero.pos); }); her.looks = () => (page.out && seen > 1.1 ? gate : game.hero.pos);
   return { ...p, tick(dt) { if (page.out) seen += dt; return p.tick(dt); }, stop() { p.stop(); page.stop(); game.extras.delete(page); her.stop(); w.yard.runs = true; w.yard.next = 9; } };
 };
 /** The foreman's whistle. She lets her sword sink, and so does he, by himself; and they talk while it goes by */
 export const pump: Beat = ({ game }) => {
   const w = works(game); game.put('pump'); w.yard.sends(3 + YARD.pump.hz); w.yard.runs = false; w.yard.drum = null; game.sound('bell', V(0, 3, 6)); const her = new Stands(game, YARD.aside, Math.PI / 2); her.looks = () => game.hero.pos; let talk: Playing | null = null, t = 0;
-  return { hands: 'none', skip() { t = 99; talk?.skip?.(); }, draw: (dt, b) => talk?.draw?.(dt, b), lens: (dt) => talk?.lens?.(dt) ?? shot(V(6.6, 2.2, 8.2), V(0, 1.3, 2.6), 46), stop() { talk?.stop(); her.stop(); w.yard.runs = true; }, tick(dt) { t += dt; if (!talk && (w.yard.pump === null || w.yard.pump + YARD.pump.hz < 1.2 || t > 90)) talk = talkOf(game, 'the-pump', her, 'zhen'); return talk ? talk.tick(dt) : 'on'; } } as Playing;
+  return { hands: 'none', skip() { t = 99; talk?.skip?.(); }, draw: (dt, b) => talk?.draw?.(dt, b), lens: (dt) => talk?.lens?.(dt) ?? shot(V(6.6, 2.2, 8.2), V(0, 1.3, 2.6), 46), stop() { talk?.stop(); her.stop(); w.yard.runs = true; }, tick(dt) { t += dt; if (!talk && (w.yard.pump === null || w.yard.pump + YARD.pump.hz < 1.2 || t > 90)) talk = talkOf(game, 'the-pump', her, 'zhen', { his: 0.3, theirs: 0.35 }); return talk ? talk.tick(dt) : 'on'; } } as Playing;
 };
 
 type Part = 'wall' | 'comes' | 'last';

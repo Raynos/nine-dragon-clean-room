@@ -13,7 +13,7 @@ import { stock, TAKEN } from '../../../look/hall/stock';
 import { dice } from '../../../look/stand/street';
 import { door as leaf, DOORWAY } from '../../../look/terrace/leaves';
 import beatPart from '../../../zone/parts/beat';
-import { comesTo } from '../../../zone/city/now';
+import { comesTo, lends } from '../../../zone/city/now';
 import { as } from '../../../zone/stories/as';
 import { Beats, type BeatPart, stillOf } from '../../../zone/stories/beats';
 import type { Act, Story, Tools } from '../../../zone/stories/story';
@@ -27,7 +27,7 @@ import { leaves, leftBoot, theList } from '../../m4/hall';
 import { rain } from '../../m4/rain';
 import { Behind } from '../../m4/rooms';
 import { boards, boardSolids, glide, noQueueThere, stairs, table, talkAtTable } from '../../m4/roofs';
-import { about, laid, TOP } from '../../m4/table';
+import { about, FLAME, FLAME_LIGHT, laid, TOP } from '../../m4/table';
 import { DOOR, DOOR_MARKS, DOWN, HALL_DOOR, HALL_MARKS, LOW, ROOF_MARKS, SEATS, STAIR, TABLE } from '../../m4/where';
 
 const ID = 'm4', /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm4 amid', /** m: so near he comes before anybody is made for it */ MAKES = 60;
@@ -135,8 +135,9 @@ export const story: Story = {
   begin(t) {
     const { visit } = t.o, own = (scene: string): string => (scene.includes('/') ? scene : `${ID}/${scene}`), /* (its talks, its lines and what it keeps are this quest's, whatever mission the page itself was opened with) */ g = as(t.o.game, { talk: (id: string) => t.o.game.talk(own(id)), said: (scene: string, line?: string) => t.o.game.said(own(scene), line), chose: (name: string) => t.o.game.chose(own(name)), mark: (name: string, option: string) => visit.quests.mark(ID, name, option) }), inCity = (d: typeof HALL_DOOR, m: Mark): Mark => ({ at: d.to(m.at.x, m.at.y, m.at.z), facing: m.facing + d.out }), marks = Object.fromEntries(Object.entries(HALL_MARKS).map(([k, m]) => [k, inCity(HALL_DOOR, m)]));
     const city = as(g, { id: 'market', marks: { ...g.marks, ...marks }, put: (m: string | Mark) => g.put(typeof m === 'string' ? marks[m] ?? m : m) }), roof = new AtDoor(g, TABLE, ROOF_MARKS, { id: 'roof' }), hall = new AtDoor(g, HALL_DOOR, HALL_MARKS, { id: 'hall' }), door = new AtDoor(g, RED_DOOR, DOOR_MARKS), house = new Behind(t, 'house'), store = new Behind(t, 'store');
-    const follows = { draw() { for (const at of [roof, hall, door, house.at, store.at]) at.follow(); }, stop: () => undefined }; g.extras.add(follows); const { quests, file } = visit;
-    all.set(t, { city, roof, hall, door, house, store, beats: null, made: null, again: !!file.mine.get(beatPart).at[AMID] && !!quests.on(ID), things: { roof: [], door: [], open: null, solid: null }, waits: false, undo: () => { g.extras.delete(follows); } });
+    const f = TABLE.to(FLAME.x, FLAME.y, FLAME.z), flame = [{ at: [f.x, f.y, f.z] as const, ...FLAME_LIGHT }]; let burns = false;
+    const follows = { draw() { for (const at of [roof, hall, door, house.at, store.at]) at.follow(); /* (the lamp on their table burns as long as it stands there: said in each picture, for another story that is put away takes back all that was lent) */ const on = !!all.get(t)?.things.roof[0]?.visible; if (on || burns) lends(on ? flame : null); burns = on; }, stop: () => undefined }; g.extras.add(follows); const { quests, file } = visit;
+    all.set(t, { city, roof, hall, door, house, store, beats: null, made: null, again: !!file.mine.get(beatPart).at[AMID] && !!quests.on(ID), things: { roof: [], door: [], open: null, solid: null }, waits: false, undo: () => { g.extras.delete(follows); if (burns) lends(null); } });
   },
   sets() { /* (its people are its own) */ },
   end(t) { const it = all.get(t); if (!it) return; hides(it); noQueueThere(it.hall.game); shows(t, it, null); if (it.things.open?.visible) opens(it, false); it.house.stop(); it.store.stop(); for (const at of [it.roof, it.hall, it.door]) { Cast.in(at.game).stop(); at.stop(); } it.undo(); all.delete(t); },

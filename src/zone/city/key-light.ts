@@ -12,16 +12,16 @@ export const KEY: Source = { at: [12, AWAY, 0], colour: WARM, power: POWER, reac
 const FREE = new Float32Array(TEXELS).fill(REACH);
 
 /** where it hangs for these faces, seen from there: a good step before them, over the lens's line and to its left, so that a nose still throws its shade */
-export function keyAt(eye: Vec, faces: readonly Vec[]): [number, number, number] {
+export function keyAt(eye: Vec, faces: readonly Vec[], up = 0.4): [number, number, number] {
   const n = faces.length || 1, m = faces.reduce((a, f) => ({ x: a.x + f.x / n, y: a.y + f.y / n, z: a.z + f.z / n }), { x: 0, y: 0, z: 0 }), dx = eye.x - m.x, dz = eye.z - m.z, l = Math.hypot(dx, dz) || 1, out = Math.min(1.15, l * 0.8);
-  return [m.x + (dx / l) * out - (dz / l) * 0.5, m.y + 0.4, m.z + (dz / l) * out + (dx / l) * 0.5];
+  return [m.x + (dx / l) * out - (dz / l) * 0.5, m.y + up, m.z + (dz / l) * out + (dx / l) * 0.5];
 }
 
 export class KeyLight {
   private much = 0; private at: [number, number, number] | null = null;
   /** once a picture. `lamp`: its place in the list; `talk`: the picture of the talk there is, or none (game/talk-view.ts) */
-  draw(dt: number, light: Pick<CityLight, 'near' | 'carry' | 'fill'>, lamp: number, talk: { eye: Vec; faces: readonly Vec[]; /** 1 if it is left out */ much?: number } | null): void {
-    if (lamp < 0 || (!talk && !this.much)) return; const to = talk ? talk.much ?? 1 : 0; this.much += Math.sign(to - this.much) * Math.min(Math.abs(to - this.much), dt / FADES); if (talk) this.at = keyAt(talk.eye, talk.faces);
+  draw(dt: number, light: Pick<CityLight, 'near' | 'carry' | 'fill'>, lamp: number, talk: { eye: Vec; faces: readonly Vec[]; /** 1 if it is left out */ much?: number; /** over their eyes (m) */ up?: number } | null): void {
+    if (lamp < 0 || (!talk && !this.much)) return; const to = talk ? talk.much ?? 1 : 0; this.much += Math.sign(to - this.much) * Math.min(Math.abs(to - this.much), dt / FADES); if (talk) this.at = keyAt(talk.eye, talk.faces, talk.up);
     const k = this.much * POWER * (1 - DAY * (light.fill.value as number)), [x, y, z] = this.much && this.at ? this.at : KEY.at; light.near.shade(lamp, FREE); light.carry(lamp, x, y, z); light.near.tint(lamp, WARM[0] * k, WARM[1] * k, WARM[2] * k);
   }
 }

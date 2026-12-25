@@ -66,6 +66,7 @@ export interface Game extends Place, Story {
   /** ground that a beat moves: called once a tick before the world's step, and whether he is on it now. Whoever sets them clears them */ moves: (() => void) | null; aboard: (() => boolean) | null;
   /** where feet find their way; null on a roof that rides. Ground has changed: ways.look(box) */ readonly ways: Ways | null;
   /** as its mission calls the place */ readonly id: string; readonly scene: THREE.Scene; readonly camera: THREE.PerspectiveCamera;
+  /** a place that counts in metres of its own: where in the city a point of it lies, for whatever is the city's, like its lamps. Left out: they are the city's metres already */ cityOf?(p: Vec): Vec;
   readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly drift: Drift; readonly light: OneLight;
   /** his buttons, as the fight's tick had them: a beat's own tick runs right after it */ readonly hand: FightControls;
   /** the roof he fights on; null in the market */ readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;

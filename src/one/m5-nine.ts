@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game, Lens, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { clamp } from '../core/rng';
+import { films } from '../game/talk-view';
 import { M } from '../metrics';
 import { shot } from './m2/talks';
 import { Cast } from './m4/cast';
@@ -21,6 +22,8 @@ export const NINE = {
   /** how long he may still look (s) */ stays: 4.5,
 } as const;
 
+/** how much of the talk's lamp they have before them at the wall, and how high it hangs: he wears the hat */
+const FACES = { tao: { much: 0.6, up: 0 }, fei: { much: 0.6 } } as const;
 const COLS = Math.ceil(TOWER.wide / 4);
 
 /** low behind the three of them, who are dark before the lit tower: she on the left of it, the two others on the right */
@@ -92,20 +95,24 @@ class Nine implements Extra {
     fei.st.action = thumb >= 0 && thumb < 0.7 ? { name: 'nod', t: thumb } : null; if (this.waves < 0 && this.show.over) this.waves = 0; yun.st.action = this.waves >= 0 && this.waves < 3 ? { name: 'beckon', t: this.waves % 1.5 } : null;
   }
   /** Low behind them, with the tower over them; her face; Fei with the phone; and the one window, very near */
-  lens(line: string | null): Lens { return this.shows(line); }
+  lens(line: string | null): Lens {
+    const l = this.shows(line), who = says('m5/sixth-window', line), p = who === 'fei' ? this.game.marks.fei.at : this.game.hero.pos;
+    /* (the tower's light is behind whoever turns to the others: some of it comes back to them off the wall they stand at) */ films((who === 'tao' || who === 'fei') && this.near ? { eye: l.eye, faces: [{ x: p.x, y: p.y + 1.45, z: p.z }], ...FACES[who] } : null, this.game); return l;
+  }
+  /** the picture is one of a face */ private near = false;
   private shows(line: string | null): Lens {
     const { show, game } = this, { marks } = game, yun = marks.yun.at, tao = game.hero.pos, fei = marks.fei.at, w = this.window, who = says('m5/sixth-window', line);
-    const wide = (): Lens => behind(), her = (): Lens => shot({ x: yun.x + 1.35, y: yun.y + 1.25, z: yun.z - 1.15 }, { x: yun.x, y: yun.y + 1.1, z: yun.z }, 38);
+    const wide = (): Lens => behind(), her = (): Lens => shot({ x: yun.x + 1.35, y: yun.y + 1.25, z: yun.z - 1.15 }, { x: yun.x, y: yun.y + 1.1, z: yun.z }, 38); this.near = false;
     if (show.lit >= 0 && show.lit < 1.7) return shot({ x: 2.6, y: 2, z: -12 }, w, 9 + 1.2 * show.lit);
     if (show.thumb >= 0 && show.lit < 0) { const q = this.phone.position; return shot({ x: q.x - 0.1, y: q.y + 0.36, z: q.z + 0.4 }, { x: q.x, y: q.y, z: q.z }, 30); }
     if (show.out >= 0 && !show.dark) return wide();
     if (line === 'brother' || line === 'watch') return line === 'watch' && show.out < 0 ? her() : wide();
-    if (who === 'tao') return shot({ x: tao.x + 0.5, y: tao.y + 1.42, z: tao.z - 1.5 }, { x: tao.x, y: tao.y + 1.52, z: tao.z }, 36);
-    if (who === 'fei') return shot({ x: fei.x - 1.1, y: fei.y + 1.45, z: fei.z - 1.25 }, { x: fei.x, y: fei.y + 1.36, z: fei.z }, 34);
+    this.near = true; if (who === 'tao') return shot({ x: tao.x + 0.5, y: tao.y + 1.42, z: tao.z - 1.5 }, { x: tao.x, y: tao.y + 1.52, z: tao.z }, 36);
+    if (who === 'fei') return shot({ x: fei.x - 1.1, y: fei.y + 1.45, z: fei.z - 1.25 }, { x: fei.x, y: fei.y + 1.36, z: fei.z }, 34); this.near = false;
     if (line === 'ten-past' || line === 'there' || (show.dark && show.thumb < 0)) return her();
     return wide();
   }
-  stop(): void { this.game.extras.delete(this); Nine.all.delete(this.game); this.phone.removeFromParent(); this.windows.mesh.removeFromParent(); }
+  stop(): void { films(null); this.game.extras.delete(this); Nine.all.delete(this.game); this.phone.removeFromParent(); this.windows.mesh.removeFromParent(); }
 }
 export const nineOf = (game: Game, city?: Game): Nine => Nine.of(game, city);
 

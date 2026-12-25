@@ -57,6 +57,9 @@ export const oneStair: Beat = told('one-stair', {
     // (while they talk, the bodies of the fight and of the climb are made: all in one picture they are a jolt)
     const gang: Record<string, number> = {}; for (const [k] of GANG) gang[k] = (gang[k] ?? 0) + 1; void (async () => { await game.readies?.(gang); await folks(game).readies('big', 'left', 'right'); })().catch((e: unknown) => { console.warn('not made beforehand:', e); }); },
   lens: ({ game }) => beside(game.hero.pos, folks(game).get('yun').pos, { aspect: game.camera.aspect, side: -1, off: 2.3 }),
+  // (the whole lit town is behind her, and nothing before her: she was a black shape in it. A little of the town's light along her cheek, and a soft one before her)
+  light: ({ game }) => { const p = folks(game).get('yun').pos; return { faces: [{ x: p.x, y: p.y + 1.5, z: p.z }], much: 0.5 }; },
+  edge: ({ game }, eye) => { const p = folks(game).get('yun').pos, x = p.x - eye.x, z = p.z - eye.z, l = Math.hypot(x, z) || 1, h = game.hero.pos, off = Math.sign((h.x - p.x) * -z + (h.z - p.z) * x) || 1; return { at: { x: p.x + (x / l) * 0.8 + (z / l) * off * 0.5, y: p.y + 1.9, z: p.z + (z / l) * 0.8 - (x / l) * off * 0.5 }, colour: [1, 0.7, 0.38], power: 1.5 }; },
   then: (game) => folks(game).after('yun', 2.4, -1.2),
 });
 
