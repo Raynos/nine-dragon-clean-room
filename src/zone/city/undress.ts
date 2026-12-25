@@ -81,6 +81,11 @@ export function carve(p: CityPiece, { min, max }: Box): CityPiece[] | null {
 
 /** Water of the plan that lies bare, in no district: a basin whose rim nobody ever drew. The court far below Red Door, 5 cm deep under the washing */
 const DRY: readonly Box[] = [{ min: { x: 119, y: 67.9, z: -28 }, max: { x: 121, y: 68.2, z: -26 } }];
+/** The upright block that holds this point begins only at that height; any other stays as it is */
+export function raise(p: CityPiece, at: { x: number; y: number; z: number }, to: number): CityPiece {
+  const [x, y, z] = p.c, [l, h, w] = p.size, top = y + h / 2; if ((p.shape !== 'box' && p.shape !== 'homes') || p.steps || p.ends || Math.abs(at.y - y) > h / 2 || to >= top - .5) return p; const a = p.yaw * Math.PI / 180, dx = at.x - x, dz = at.z - z;
+  if (Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) > l / 2 || Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) > w / 2) return p; return { ...p, c: [x, (to + top) / 2, z], size: [l, top - to, w] };
+}
 
 export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS): void {
   const land = city.land as { water?: CityWater[]; rooms?: Room[] }, cut = cards.flatMap((k) => k.rooms ?? []), gone = cards.flatMap((k) => k.gone ?? []), goes = finder(gone), plain = finder([...gone, ...cards.flatMap((k) => k.unpainted ?? [])]), bare = bodiless(drawn, cards);
@@ -88,6 +93,7 @@ export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS)
   if (cut.length) land.rooms = [...(land.rooms ?? []), ...cut];
   // (a piece takes the room it really has as it is turned: measured by its half diagonal, a long bridge or wall never fitted into the box drawn round it, and stood there unseen)
   if (gone.length) city.pieces = city.pieces.filter(({ c, size, yaw }) => { const q = goes.within(c[0], c[1], c[2]); if (!q) return true; const a = yaw * Math.PI / 180, u = Math.abs(Math.cos(a)), v = Math.abs(Math.sin(a)); return !q.boxes.some((b) => inside({ x: c[0], y: c[1], z: c[2], hx: (size[0] * u + size[2] * v) / 2, hy: size[1] / 2, hz: (size[0] * v + size[2] * u) / 2 }, b)); });
+  for (const b of cards.flatMap((k) => k.raised ?? [])) city.pieces = city.pieces.map((p) => raise(p, b.at, b.to));
   for (const b of cards.flatMap((k) => k.carved ?? [])) city.pieces = city.pieces.flatMap((p) => carve(p, b) ?? [p]);
   const off = (x: number, y: number, z: number): boolean => !!plain.within(x, y, z);
   drawn.rows = drawn.rows.filter((r, i) => !bare.rows.has(i) && !off(r[0]!, r[1]!, r[2]!)); drawn.bars = drawn.bars.filter((r, i) => !bare.bars.has(i) && !off((r[0]! + r[3]!) / 2, (r[1]! + r[4]!) / 2, (r[2]! + r[5]!) / 2));

@@ -14,7 +14,7 @@ const HOUSES: readonly (readonly [deg: number, high: number, sells: readonly Tra
   [180, 12, ['roast', 'noodles']], [-157.5, 9, ['fruit'], -H, 4], [-112.5, 9, ['tea', 'herbs']], [-90, 12, ['noodles', 'cakes']], [-67.5, 9, null], [-45, 9, ['tailor', 'electric']], [-22.5, 9, ['hardware', 'fruit']],
 ];
 const FRONTS: readonly Front[] = HOUSES.map(([deg, high, sells, from = -H, to = H]) => ({
-  id: `ring ${deg}`, ...wall(deg, from, to), foot: [Y, Y] as const, top: Y + high, deep: 3, corner: true as const, ground: sells ? 'shops' as const : 'homes' as const, ...(sells ? { sells } : {}), doors: [{ id: `door ${deg}`, at: 1.1, y: Y + .03, wide: 1.2, high: 2.5, open: false }],
+  id: `ring ${deg}`, ...wall(deg, from, to), foot: [Y, Y] as const, top: Y + high, deep: 3, corner: true as const, dark: true as const, ground: sells ? 'shops' as const : 'homes' as const, ...(sells ? { sells } : {}), doors: [{ id: `door ${deg}`, at: 1.1, y: Y + .03, wide: 1.2, high: 2.5, open: false }],
 }));
 /** the round floor in slices, each between two lines that follow its edge */
 const edge = (side: 1 | -1) => (z: number): number => MID.x + side * Math.sqrt(Math.max(0, (R.front + .12) ** 2 - (z - MID.z) ** 2)), CUTS = [-29.4, -28.8, -27.6, -25.6, -22.5, -18, -12, -6, 0, 6, 12, 18, 22.5, 25.6, 27.6, 28.8, 29.4];

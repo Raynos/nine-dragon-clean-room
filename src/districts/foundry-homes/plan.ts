@@ -6,7 +6,7 @@ import { BRICKS, CANTEEN, COUNTER, SLAG, WAY, Y } from './where';
 import { own, solids } from './yard';
 
 type XZ = readonly [x: number, z: number];
-const front = (id: string, left: XZ, right: XZ, high: number, door: number, sells?: readonly Trade[]): Front => ({ ...(id === 'canteen' ? { walked: true as const } : {}), id, left, right, foot: [Y, Y], top: Y + high, deep: id === 'canteen' ? CANTEEN.deep : 1.4, corner: true, ground: sells ? 'shops' : 'homes', ...(sells ? { sells } : {}), doors: [{ id: `${id} door`, at: door, y: Y, wide: 1.1, high: 2.4, open: false }] });
+const front = (id: string, left: XZ, right: XZ, high: number, door: number, sells?: readonly Trade[]): Front => ({ ...(id === 'canteen' ? { walked: true as const, open: true as const } : {}), id, left, right, foot: [Y, Y], top: Y + high, deep: id === 'canteen' ? CANTEEN.deep : 1.4, corner: true, ground: sells ? 'shops' : 'homes', ...(sells ? { sells } : {}), doors: [{ id: `${id} door`, at: door, y: Y, wide: 1.1, high: 2.4, open: false }] });
 export const BENCHES: Quarter['benches'] = [[-162.4, 112, -90], [-162.2, 131.4, -90], [-167.2, 160.6, 172], [-139.4, 164.6, 90], [-133.4, 158.4, 0]];
 export const QUARTER: Quarter = {
   plan: { id: 'foundry-homes', seed: 1111, bare: true, way: WAY.map(([x, z]) => ({ at: [x, Y, z], free: 1.3 })), yard: 4, fronts: [

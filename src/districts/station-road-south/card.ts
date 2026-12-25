@@ -11,6 +11,8 @@ export const card: Card = {
   covers: [{ min: { x: 190, y: 249.1, z: 55.5 }, max: { x: 220, y: 250.15, z: 129 } }, { min: { x: 203, y: 249.9, z: 61 }, max: { x: 225, y: 259.6, z: 83 } }, { min: { x: 210, y: 249.9, z: 90.5 }, max: { x: 233, y: 259.6, z: 115 } }],
   // two rows of small rooms that the city has in the houses: hidden, and yet he ran into their walls where they reach out of the dressed fronts
   gone: [{ min: { x: 213, y: 250, z: 96 }, max: { x: 223, y: 254.4, z: 112 } }, { min: { x: 205.5, y: 250, z: 68 }, max: { x: 215, y: 254.4, z: 80.5 } }],
+  // the two towers' ground storeys are open behind the shops: one walks through under them to the terrace
+  raised: [{ at: { x: 221.8, y: Y + 1, z: 102.6 }, to: Y + 3 }, { at: { x: 214.3, y: Y + 1, z: 72.3 }, to: Y + 3 }],
   ways: [{ at: { x: 198.1, y: Y, z: 57 }, facing: 0.29 - Math.PI, wide: 13.8, high: 4, over: 4, to: 'station-road' }, { at: { x: 213.3, y: Y, z: 124.3 }, facing: 0.2, wide: 9, high: 4, over: 4, to: 'station-road-bridge' }],
   spots: { /** where he gets up after he was beaten */ rise: spot(205, 90, 2.9), view: spot(202, 88, -1.3) },
 };

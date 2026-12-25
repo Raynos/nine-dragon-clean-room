@@ -29,7 +29,7 @@ export interface Roof { front: string; at: V3; turn: number; wide: number; deep:
 export interface Dressed { pieces: Piece[]; solids: Turned[] }
 
 type Dice = () => number;
-interface Bay { x0: number; x1: number; base: number; low: number; kind: 'door' | 'shop' | 'shut' | 'home' | 'blank'; door?: FrontDoor; seed: number }
+interface Bay { x0: number; x1: number; base: number; low: number; kind: 'door' | 'shop' | 'shut' | 'home' | 'blank' | /* one walks through under the house */ 'free'; door?: FrontDoor; seed: number }
 interface House { front: Front; at: V3; turn: number; wide: number; low: number; ground: number; top: number; deep: number; storey: number; floors: number; bays: Bay[]; /** metres between the wall and the free way */ room: number; /** and across to the free way's far side */ over: number; seed: number }
 
 export const PIECE = 35, GROUND = 3.7;
@@ -54,7 +54,8 @@ function houses(plan: StreetPlan, f: Front): House[] {
     const bay = (a: number, b: number, kind: Bay['kind'], door?: FrontDoor): void => { const g = [footAt(f, x0 + a), footAt(f, x0 + b)]; h.bays.push({ x0: a, x1: b, low: Math.min(...g) - .4, base: door ? door.y : Math.max(...g) + .04, kind, door, seed: own + h.bays.length * 7 }); };
     const fill = (a: number, b: number): void => {
       const w = b - a; if (w < .02) return; const shops = (f.ground ?? 'shops') === 'shops', n = shops ? Math.max(1, Math.round(w / 3.9)) : Math.max(1, Math.round(w / 3));
-      for (let k = 0; k < n; k++) bay(a + w * k / n, a + w * (k + 1) / n, w / n < 2.3 || f.ground === 'blank' ? 'blank' : !shops ? 'home' : d() < .8 ? 'shop' : 'shut');
+      /* (open at its front: no shop goes for the way through, they stand closer together, and where they would get too narrow there is none) */ if (f.open === 'through' && !shops) { bay(a, b, 'free'); return; } const free = f.open === 'through' && (w - WAYS) / n >= 2.4, all = free ? w - WAYS : w;
+      for (let k = 0; k < n; k++) bay(a + all * k / n, a + all * (k + 1) / n, w / n < 2.3 || f.ground === 'blank' ? 'blank' : !shops ? 'home' : d() < .8 ? 'shop' : 'shut'); if (free) bay(b - WAYS, b, 'free');
     };
     let done = 0; for (const q of doors) { const a = Math.max(done, q.at - q.wide / 2 - .45), b = Math.min(wide, q.at + q.wide / 2 + .45); fill(done, a); bay(a, b, 'door', q); done = b; } fill(done, wide);
     return h;
@@ -140,12 +141,74 @@ const windowIn = (s: Shape, o: Opening): void => {
   if (o.who !== undefined) { const dark: Paint = { scan: 'plain', tint: [.03, .025, .022] }, x = o.x + .25 + (o.w - .5) * o.who, h = Math.min(.95, o.h * .8), Z = z + .02; s.quad([x - .24, o.y, Z], [x + .24, o.y, Z], [x + .17, o.y + h * .62, Z], [x - .17, o.y + h * .62, Z], dark); s.tube([[x, o.y + h * .6, Z], [x, o.y + h, Z]], .085, dark, 7, true); }
   const m = o.x + o.w * .5; s.box([m - .03, o.y, z + .01], [m + .03, o.y + o.h, z + .06], trim, { skip: 'yYz' }); s.box([o.x, o.y + o.h * .66, z + .01], [o.x + o.w, o.y + o.h * .66 + .05, z + .055], trim, { skip: 'xXz' });
 };
-function drawHouse(s: Shape, h: House, u: Upper): Roof {
+/** how far behind its front a shop reaches back (m) */ const SHOP = 1.6;
+/** does this place lie in that house, and how far behind its front? */
+const within = (h: House, x: number, z: number): number | null => { const t = h.turn * Math.PI / 180, dx = x - h.at[0], dz = z - h.at[2], a = Math.cos(t) * dx - Math.sin(t) * dz, b = Math.sin(t) * dx + Math.cos(t) * dz; return a > 0 && a < h.wide && b < 0 && b > -h.deep ? -b : null; };
+/** so far within the solid house its walls lie (m): where the city has drawn that wall already, the city's is the one that is seen, and the two don't flicker */ const IN = .03;
+/** Under a house whose ground storey is open (Front.open), m: how thick the wall behind its shops is, how thick its posts are and how far apart at most, and how far its floor hangs below the first storey */
+const BACK = .2, POST = .5, APART = 6, HANGS = .8;
+/** where one walks through between its shops (Front.open, 'through'), m wide */ const WAYS = 2.2;
+/** is it open air there, `ox`, `oz` out of this house's wall, and does no other front look out where the wall is? */
+type Bare = (x: number, z: number, ox: number, oz: number) => boolean;
+const bareOf = (h: House, all: readonly House[]): Bare => {
+  const mine = all.indexOf(h), others = all.filter((o) => o !== h && Math.abs(o.ground - h.ground) < 2);
+  return (x, z, ox, oz) => { const [ax, , az] = from(h, x + ox * .12, 0, z + oz * .12), [ix, , iz] = from(h, x - ox * .3, 0, z - oz * .3); return others.every((o) => { if (within(o, ax, az) !== null) return false; const deep = within(o, ix, iz); return deep === null || (deep > SHOP && all.indexOf(o) > mine); }); };
+};
+/** Where the posts of an open house stand: at its corners, and between them so that none is more than 6 m from the next. In a row of houses, even one that is a step out of line, each has only the one on its left */
+function postsOf(h: House, all: readonly House[]): (readonly [x: number, z: number])[] {
+  const bare = bareOf(h, all), W = h.wide, D = h.deep, e = POST / 2 + .05, between = (a: number, b: number): number[] => { const n = Math.ceil(Math.abs(b - a) / APART); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => a + (b - a) * (i + 1) / n); };
+  const left = (z: number): boolean => bare(0, z, -1, 0), right = (z: number): boolean => bare(W, z, 1, 0), back = (x: number): boolean => bare(x, -D, 0, -1), rows = between(-D, -SHOP - BACK);
+  // (a post at the corner of two fronts is the second one's)
+  const [cx, cz] = h.front.right, corner = all.some((o) => o.front !== h.front && o.front.open === 'through' && Math.hypot(o.front.left[0] - cx, o.front.left[1] - cz) < 1), mine = all.indexOf(h), first = all[mine - 1]?.front !== h.front, last = all[mine + 1]?.front !== h.front, front = h.bays.flatMap((b) => (b.kind !== 'free' ? [] : [...(b.x0 < .01 && first ? [e] : []), ...between(b.x0, b.x1), ...(b.x1 > W - .01 && last && !corner ? [W - e] : [])]));
+  return [...front.map((x) => [x, -e] as const), ...(back(e) || left(e - D) ? [[e, e - D] as const] : []), ...(right(e - D) && bare(W + .6, e - D, 1, 0) ? [[W - e, e - D] as const] : []), ...between(0, W).filter(back).map((x) => [x, e - D] as const), ...rows.filter(left).map((z) => [e, z] as const), ...rows.filter(right).map((z) => [W - e, z] as const)];
+}
+/** what stands under a house that is open at its front too, from x to x: its shops, and what is behind a door of it. And how thick the shops' side walls are */
+const SIDE = .15, stalls = (h: House): (readonly [number, number])[] => h.bays.filter((b) => b.kind !== 'free').map((b) => [b.x0, b.x1] as const);
+/** What is solid under an open house: the wall behind its shops (a front of homes is one with it), and its posts */
+function under(h: House, all: readonly House[]): Turned[] {
+  const top = h.ground - HANGS, shops = (h.front.ground ?? 'shops') === 'shops', through = h.front.open === 'through'; return [...(through ? stalls(h).flatMap(([a, b]) => !shops ? [boxOf(h, a, b, h.low, top, -SHOP - BACK, -.1)] : [boxOf(h, a, b, h.low, top, -SHOP - BACK, -SHOP), boxOf(h, a, a + SIDE, h.low, top, -SHOP, 0), boxOf(h, b - SIDE, b, h.low, top, -SHOP, 0)]) : [boxOf(h, 0, h.wide, h.low, top, -SHOP - BACK, shops ? -SHOP : -.1)]), ...postsOf(h, all).map(([x, z]) => boxOf(h, x - POST / 2, x + POST / 2, h.low, top, z - POST / 2, z + POST / 2))];
+}
+/** The same for a whole street, where the houses' own bodies are the city's */
+export const arcades = (plan: StreetPlan): Turned[] => { const all = plan.fronts.filter((f) => (f.kind ?? 'house') === 'house').flatMap((f) => houses(plan, f)); return all.filter((h) => h.front.open).flatMap((h) => under(h, all)); };
+/** The back or the side of a house, where nobody sells anything: barred windows, a shutter, a back door, bills, and a lamp if it is long. In its own metres: along x from 0, and +z is outside */
+function backWall(s: Shape, long: number, low: number, base: number, top: number, paint: Paint, seed: number, /** with a lamp on it */ lit = true): void {
+  const r = dice(seed), n = Math.max(1, Math.round(long / 2.7)), w = long / n, first = Math.floor(r() * 4), kinds = Array.from({ length: n }, (_, i) => (w < 1.3 ? 'blank' as const : (['window', 'door', 'window', 'shutter'] as const)[(first + i) % 4]!));
+  const holes = kinds.map((k, i): Hole | null => { const m = (i + .5) * w, half = k === 'door' ? .5 : k === 'window' ? Math.min(.62, w * .3) : Math.min(1.05, w * .4); return k === 'blank' ? null : k === 'window' ? [m - half, base + 1.1, m + half, base + 2.2] : [m - half, base, m + half, base + 2.25]; });
+  wallWith(s, [0, low, long, top], holes.filter((q) => q !== null), paint, .16);
+  for (const [i, q] of holes.entries()) {
+    if (q) { const [x0, y0, x1, y1] = q, leaf: Paint = { scan: 'metal-flaking', tint: pick(r, FRAMES), wet: .7, grime: .85 };
+      if (kinds[i] === 'window') { windowIn(s, { x: x0, y: y0, w: x1 - x0, h: y1 - y0, z: 0, lit: r() < .55 ? .7 + r() * .7 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame: pick(r, FRAMES) }); for (let k = 1; k < 5; k++) s.tube([[x0 + (x1 - x0) * k / 5, y0, .02], [x0 + (x1 - x0) * k / 5, y1, .02]], .012, IRON, 4); s.box([x0 - .07, y0 - .08, 0], [x1 + .07, y0, .1], SLAB, { skip: 'z' }); }
+      else { s.box([x0, y0, -.15], [x1, y1, -.09], leaf, { skip: 'z' }); if (kinds[i] === 'door') { s.box([x0 + .12, y0 + .2, -.09], [x1 - .12, y0 + .95, -.07], leaf, { skip: 'z' }); s.box([x0 + .12, y0 + 1.1, -.09], [x1 - .12, y1 - .2, -.07], leaf, { skip: 'z' }); s.box([x1 - .13, y0 + .98, -.09], [x1 - .07, y0 + 1.1, -.03], IRON, { skip: 'z' }); } else for (let y = y0 + .14; y < y1; y += .19) s.box([x0, y, -.09], [x1, y + .05, -.06], leaf, { skip: 'xz' }); } }
+    if (r() < .5 || !q) s.bill(Math.floor(r() * 12), [Math.min(long - .25, Math.max(.25, i * w + .2)), base + 1.35 + r() * .4, .008], .32 + r() * .08);
+  }
+  if (lit && long > 3.2) { const x = Math.floor(n / 2) * w, y = base + 2.52; s.tube([[x, y + .12, 0], [x, y + .2, .3], [x, y + .05, .48]], .014, IRON, 5); s.tube([[x, y - .06, .48], [x, y + .06, .48]], .11, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 8, true); s.tube([[x, y - .1, .48], [x, y - .05, .48]], .05, { scan: 'plain', tint: [1, .72, .4], glow: .8 }, 6, true); s.lamp({ at: [x, y - .25, .55], colour: WARM, power: 16, reach: 6.5, kind: 'lamp' }); }
+}
+/** The ground floor of a corner house behind its shops: its sides and its back. Where it is solid it has a wall there, and where it is open posts, a ceiling, and the back wall of its shops. Left out
+ *  where another front of the same house looks out, where a neighbour stands against it, and where one of the two would draw the same wall once more */
+function groundFloor(s: Shape, h: House, u: Upper, all: readonly House[]): void {
+  const bare = bareOf(h, all), D = h.deep, W = h.wide, { open } = h.front, y = h.ground - HANGS, base = h.low + .44, Z = open ? -SHOP - BACK : -SHOP;
+  for (const [x0, z0, x1, z1, ox, oz] of [[0, -D, 0, Z, -1, 0], [W, Z, W, -D, 1, 0], [W, -D, 0, -D, 0, -1]] as const) {
+    const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / .25)), at = (k: number): readonly [number, number] => [x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n]; let since = -1;
+    for (let k = 0; k <= n; k++) {
+      const free = k < n && bare(...at(k + .5), ox, oz); if (free && since < 0) since = k; if (free || since < 0) continue; const [ax, az] = at(since), [bx, bz] = at(k), long = Math.hypot(bx - ax, bz - az), seed = h.seed + 83 + since * 7 + (ox + 2 * oz) * 31; since = -1;
+      s.at([ax - ox * IN, 0, az - oz * IN], Math.atan2(ox, oz) * 180 / Math.PI, () => { if (open) s.quad([0, y, 0], [long, y, 0], [long, h.ground, 0], [0, h.ground, 0], u.lower); else backWall(s, long, h.low, base, h.ground, u.lower, seed, !h.front.dark); });
+    }
+  }
+  if (!open) return; const stone: Paint = { ...SLAB, tint: [.85, .84, .82] }; const through = open === 'through', pale: Paint = through ? { ...stone, tint: [1.5, 1.42, 1.28] } : stone, under = y - all.indexOf(h) * .004;
+  // (two fronts of one house each have a ceiling: a few millimetres apart, or they flicker)
+  s.quad([0, under, -D], [W, under, -D], [W, under, through ? 0 : Z], [0, under, through ? 0 : Z], pale);
+  for (const [a, b] of through ? stalls(h) : [[0, W] as const]) { s.box([a, h.low, Z], [b, y, -SHOP], u.lower, { skip: 'yYzZ' }); s.at([b, 0, Z], 180, () => { backWall(s, b - a, h.low, base, y, u.lower, h.seed + 89); }); if (through) for (const x of [a, b - SIDE]) s.box([x, h.low, -SHOP], [x + SIDE, y, -.02], u.lower, { skip: 'yYz' }); }
+  if (through) { for (const b of h.bays) if (b.kind === 'free') s.box([b.x0, y, -.3], [b.x1, h.ground, 0], u.lower, { skip: 'Y' }); const x = W / 2, z = (Z - D) / 2; s.tube([[x, y, z], [x, y - .3, z]], .014, IRON, 5); s.tube([[x, y - .42, z], [x, y - .3, z]], .2, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 10, true); s.tube([[x, y - .47, z], [x, y - .42, z]], .1, { scan: 'plain', tint: [1, .8, .5], glow: .9 }, 8, true); s.lamp({ at: [x, y - .6, z], colour: WARM, power: 26, reach: 10, kind: 'lamp' }); }
+  for (const [x, z] of postsOf(h, all)) { const p = POST / 2; s.box([x - p, h.low, z - p], [x + p, y, z + p], stone, { bevel: .03, skip: 'yY' }); s.box([x - p - .05, h.low, z - p - .05], [x + p + .05, base + .22, z + p + .05], SLAB, { bevel: .02, skip: 'y' }); s.box([x - p - .06, y - .18, z - p - .06], [x + p + .06, y, z + p + .06], stone, { skip: 'Y' }); }
+}
+function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h]): Roof {
   const roof: Roof = { front: h.front.id, at: [h.at[0], h.top, h.at[2]], turn: h.turn, wide: h.wide, deep: h.deep, y: h.top, edge: .45, shed: null }, r = dice(h.seed + 21), W = h.wide, roofed = (x0: number, x1: number, y: number, z: number): void => s.box([x0 - .1, y, 0], [x1 + .1, y + .06, z + .22], TIN, { skip: 'z' });
   s.at(h.at, h.turn, () => {
     // the body: sides, back and roof. What stands higher than its neighbour shows them
     s.box([0, h.front.corner ? h.ground : h.low, -h.deep], [W, h.top, 0], u.paint, { skip: (h.front.doors.some((q) => q.through) ? 'yzZ' : 'yZ') + (h.front.lid === false ? 'Y' : '') + (h.front.sides === false ? 'xX' : '') });
+    if (h.front.corner) groundFloor(s, h, u, all);
     for (const b of h.bays) {
+      if (b.kind === 'free') continue;
       const mid = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, hole: Hole | null = b.door ? [b.door.at - b.door.wide / 2, b.door.y, b.door.at + b.door.wide / 2, b.door.y + b.door.high] : b.kind === 'shop' || b.kind === 'shut' ? [mid - wide / 2 + .25, b.base, mid + wide / 2 - .25, b.base + 2.6] : b.kind === 'home' ? [mid - .75, b.base + 1.1, mid + .75, b.base + 2.4] : null;
       wallWith(s, [b.x0, b.low, b.x1, h.ground], hole ? [hole] : [], u.lower, .3);
       if (b.kind === 'home' && hole) windowIn(s, { x: hole[0], y: hole[1], w: 1.5, h: 1.3, z: 0, lit: r() < .75 ? 1.2 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame: pick(r, FRAMES), ...(r() < .25 ? { who: .2 + r() * .6 } : {}) });
@@ -166,7 +229,7 @@ function drawHouse(s: Shape, h: House, u: Upper): Roof {
     roof.edge = .45 + r() * .5; s.box([-.02, h.top, -.22], [W + .02, h.top + roof.edge, .06], u.paint, { skip: 'y' }); if (r() < .5 && !h.front.corner && !h.front.walked) { const x = r() * W * .4, scan = pick(r, ['metal-sheet', 'roof-tin', 'concrete-dark']); /* (4 m behind the front ends on the far side of a shallow house, over the way there) */ if (h.deep >= 4) { roof.shed = [x, x + W * .45, 2.2]; s.box([x, h.top, -4], [x + W * .45, h.top + 2.2, -1.2], { scan, tint: [.9, .9, .9], wet: .9, grime: .8 }, { skip: 'y' }); } }
     for (const b of h.bays) if (b.kind === 'shop') s.lamp({ at: [(b.x0 + b.x1) / 2, b.base + 2.45, 1.15], colour: b.seed % 5 === 0 ? PINK : WARM, power: 32, reach: 8, kind: 'room' });
     // where nothing is open, somebody has hung a lamp: no stretch of a street is black from end to end
-    for (const b of h.bays) if (b.kind !== 'shop' && b.kind !== 'door' && b.x1 - b.x0 > 1.6) { const x = (b.x0 + b.x1) / 2, y = b.base + 2.82; s.tube([[x, y + .12, 0], [x, y + .2, .3], [x, y + .05, .48]], .014, IRON, 5); s.tube([[x, y - .06, .48], [x, y + .06, .48]], .11, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 8, true); s.tube([[x, y - .1, .48], [x, y - .05, .48]], .05, { scan: 'plain', tint: [1, .72, .4], glow: .8 }, 6, true); s.lamp({ at: [x, y - .25, .55], colour: b.seed % 4 === 0 ? [.75, .95, 1] : WARM, power: 20, reach: 7, kind: 'lamp' }); }
+    for (const b of h.bays) if (b.kind !== 'shop' && b.kind !== 'door' && b.kind !== 'free' && b.x1 - b.x0 > 1.6) { const x = (b.x0 + b.x1) / 2, y = b.base + 2.82; s.tube([[x, y + .12, 0], [x, y + .2, .3], [x, y + .05, .48]], .014, IRON, 5); s.tube([[x, y - .06, .48], [x, y + .06, .48]], .11, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 8, true); s.tube([[x, y - .1, .48], [x, y - .05, .48]], .05, { scan: 'plain', tint: [1, .72, .4], glow: .8 }, 6, true); s.lamp({ at: [x, y - .25, .55], colour: b.seed % 4 === 0 ? [.75, .95, 1] : WARM, power: 20, reach: 7, kind: 'lamp' }); }
   });
   return roof;
 }
@@ -181,10 +244,11 @@ export function facade(b: Block, o: { left: readonly [number, number]; right: re
   }
   return out;
 }
-function solidsOf(h: House, u: Upper): Turned[] {
-  const half = h.turn * Math.PI / 360, rot = { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) }, box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Turned => { const [x, y, z] = from(h, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return { x, y, z, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, rot }; };
+const boxOf = (h: House, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Turned => { const [x, y, z] = from(h, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), half = h.turn * Math.PI / 360; return { x, y, z, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, rot: { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) } }; };
+function solidsOf(h: House, u: Upper, all: readonly House[] = [h]): Turned[] {
+  const box = (...at: [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number]): Turned => boxOf(h, ...at);
   // (a shop stands back behind its front, so that its light gets out)
-  const low = h.deep > 1.7 ? [box(0, h.wide, h.low, h.ground - .8, -h.deep, -1.6)] : h.bays.filter((b) => !b.door && b.kind !== 'shop').map((b) => box(b.x0, b.x1, h.low, h.ground - .8, -h.deep, -.1)); return [...low, box(0, h.wide, h.ground - .8, h.top, -h.deep, 0), ...h.bays.filter((b) => b.kind === 'shop').map((b) => box(b.x0, b.x1, b.base + 2.75, b.base + 2.95, 0, .9)), ...u.storeys.flatMap((f) => f.rooms.filter((q) => q.out > .6).map((q) => box(q.x0, q.x1, q.y0, q.y1, 0, q.out)))];
+  const low = h.front.open ? under(h, all) : h.deep > 1.7 ? [box(0, h.wide, h.low, h.ground - HANGS, -h.deep, -SHOP)] : h.bays.filter((b) => !b.door && b.kind !== 'shop').map((b) => box(b.x0, b.x1, h.low, h.ground - .8, -h.deep, -.1)); return [...low, box(0, h.wide, h.ground - .8, h.top, -h.deep, 0), ...h.bays.filter((b) => b.kind === 'shop').map((b) => box(b.x0, b.x1, b.base + 2.75, b.base + 2.95, 0, .9)), ...u.storeys.flatMap((f) => f.rooms.filter((q) => q.out > .6).map((q) => box(q.x0, q.x1, q.y0, q.y1, 0, q.out)))];
 }
 
 /** Across the way at one of its points: the direction that halves the bend, as long as it must be there for a strip of even width. */
@@ -272,8 +336,8 @@ export function dress(told: StreetPlan, o: { piece?: number } = {}): Dressed {
     for (const b of (plan.bridges ?? []).filter((q) => of(onWay(plan.way, (q.from[0] + q.to[0]) / 2, (q.from[2] + q.to[2]) / 2).along) === i)) hung.push(over(b));
     for (const q of ways) wires(plan, q, hung);
     lines(plan, drawn, hung);
-    const solids = [...drawn.flatMap(({ h, u }) => solidsOf(h, u)), ...edges.flatMap(rockBox), ...ways.flatMap(floorBox), ...hung.filter((q) => q.part === 'bridge').map(bridgeBox)], ends = drawn.flatMap(({ h }) => [from(h, 0, h.ground, 0), from(h, h.wide, h.ground, 0), from(h, 0, h.ground, -h.deep), from(h, h.wide, h.ground, -h.deep)]).concat(ways.flatMap((q) => [q.a.at, q.b.at]), edges.flatMap((q) => [onStretch(q, 0, q.low, 0), onStretch(q, q.wide, q.top, 0)])), low = (k: 0 | 1 | 2): number => Math.min(...ends.map((p) => p[k])), high = (k: 0 | 1 | 2): number => Math.max(...ends.map((p) => p[k])), middle: V3 = ends.length ? [(low(0) + high(0)) / 2, (low(1) + high(1)) / 2, (low(2) + high(2)) / 2] : [0, 0, 0];
-    const roofs: Roof[] = []; pieces.push({ roofs, id: `${plan.id} ${i}`, from: size * i, to: size * (i + 1), middle, reach: Math.max(0, ...ends.map((p) => Math.hypot(p[0] - middle[0], p[2] - middle[2]))), hung, solids, draw: (s, ground) => { roofs.length = 0; for (const { h, u } of drawn) roofs.push(drawHouse(s, h, u)); for (const q of edges) drawStretch(s, plan, q); for (const q of ways) for (const e of q.a.over === undefined ? finer(plan, q) : [q]) drawStrip(s, ground, e, plan.seed, winding(plan)); } });
+    const solids = [...drawn.flatMap(({ h, u }) => solidsOf(h, u, all)), ...edges.flatMap(rockBox), ...ways.flatMap(floorBox), ...hung.filter((q) => q.part === 'bridge').map(bridgeBox)], ends = drawn.flatMap(({ h }) => [from(h, 0, h.ground, 0), from(h, h.wide, h.ground, 0), from(h, 0, h.ground, -h.deep), from(h, h.wide, h.ground, -h.deep)]).concat(ways.flatMap((q) => [q.a.at, q.b.at]), edges.flatMap((q) => [onStretch(q, 0, q.low, 0), onStretch(q, q.wide, q.top, 0)])), low = (k: 0 | 1 | 2): number => Math.min(...ends.map((p) => p[k])), high = (k: 0 | 1 | 2): number => Math.max(...ends.map((p) => p[k])), middle: V3 = ends.length ? [(low(0) + high(0)) / 2, (low(1) + high(1)) / 2, (low(2) + high(2)) / 2] : [0, 0, 0];
+    const roofs: Roof[] = []; pieces.push({ roofs, id: `${plan.id} ${i}`, from: size * i, to: size * (i + 1), middle, reach: Math.max(0, ...ends.map((p) => Math.hypot(p[0] - middle[0], p[2] - middle[2]))), hung, solids, draw: (s, ground) => { roofs.length = 0; for (const { h, u } of drawn) roofs.push(drawHouse(s, h, u, all)); for (const q of edges) drawStretch(s, plan, q); for (const q of ways) for (const e of q.a.over === undefined ? finer(plan, q) : [q]) drawStrip(s, ground, e, plan.seed, winding(plan)); } });
   }
   return { pieces, solids: pieces.flatMap((p) => p.solids) };
 }

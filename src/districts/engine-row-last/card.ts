@@ -7,7 +7,7 @@
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
 import { GAP } from '../last-stair/where';
-import { BENCH, ROAD } from './where';
+import { BENCH, HOUSES, ROAD, faceAt } from './where';
 
 const RAD = Math.PI / 180, mark = (x: number, z: number, degrees: number): Mark => ({ at: { x, y: ROAD + .05, z }, facing: degrees * RAD });
 export const card: Card = {
@@ -19,6 +19,8 @@ export const card: Card = {
   // the city's six houses, which are drawn here anew
   // (what hangs on them goes only if all of it is in the box: their bays, signs and posts stand a metre out over the ledge)
   covers: [{ min: { x: -199.5, y: 399.5, z: -195.4 }, max: { x: -187.6, y: 414, z: -164.6 } }],
+  // their ground storeys are open: one walks through under them, from the ledge to the rock behind
+  raised: HOUSES.map((h) => ({ at: { x: faceAt((h.north + h.south) / 2) - 3.5, y: ROAD + 1, z: (h.north + h.south) / 2 }, to: ROAD + 3 })),
   // and what lay about on its ledge: stools without seats, posts without an awning, washing on air
   gone: [{ min: { x: -189, y: 400, z: -199.4 }, max: { x: -181.8, y: 414, z: -158 } }, /* (two seats before the third door) */ { min: { x: -190.4, y: 400, z: -186 }, max: { x: -181.8, y: 402, z: -178 } }],
   // the posts before their fronts reach from the street below through ours: no box of `covers` holds one whole

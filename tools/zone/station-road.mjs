@@ -9,6 +9,8 @@ const file = process.argv[2]; if (!file) throw new Error('which city? node tools
 const root = fileURLToPath(new URL('../..', import.meta.url)), server = await createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] } });
 try {
   const told = JSON.parse(gunzipSync(readFileSync(file))), city = { pieces: told.city.pieces, rows: told.drawn.rows, bars: told.drawn.bars, palette: told.palette };
+  // (houses whose ground storey a district has opened begin a storey higher here as well)
+  const { raise } = await server.ssrLoadModule('/src/zone/city/undress.ts'), { CARDS } = await server.ssrLoadModule('/src/zone/city/district.ts'); for (const { at, to } of CARDS.flatMap((c) => c.raised ?? [])) city.pieces = city.pieces.map((p) => raise(p, at, to));
   for (const part of process.argv[3] ? [process.argv[3]] : ['station-road', 'station-road-north', 'hum-stair', 'temple-stair']) {
   const { bake } = await server.ssrLoadModule(`/src/districts/${part}/bake.ts`), { bytes, list, covers, stair, blocks, houses } = bake(city), zipped = gzipSync(bytes, { level: 9 });
   const put = (name, what) => { const to = `${root}/src/districts/${part}/${name}`; writeFileSync(`${to}.new`, what); renameSync(`${to}.new`, to); };

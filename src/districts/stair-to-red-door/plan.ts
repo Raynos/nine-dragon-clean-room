@@ -28,7 +28,7 @@ export const GROUND = [
   { z0: -20, z1: -43.4, west: (z: number): number => (z > -38.4 ? west(z) : 118.4 + (-38.4 - z) * 1.05), east: lineAt([[138, -20], [136, -36.2], [133, -36.2001], [126, -43.4]]) },
 ] as const;
 /** the houses: three before the cliff, whose doors look over the ledge to the west, and three in the south-east with shops under them */
-const front = (id: string, left: Flat, right: Flat, ground: 'shops' | 'homes', high: number, door?: number): Front => ({ id, left, right, deep: 5, ground, foot: [Y, Y], top: Y + high, corner: true, doors: door === undefined ? [] : [{ id: `${id} door`, at: door, y: Y, wide: 1.2, high: 2.5, open: false }] });
+const front = (id: string, left: Flat, right: Flat, ground: 'shops' | 'homes', high: number, door?: number): Front => ({ id, left, right, deep: 5, ground, foot: [Y, Y], top: Y + high, corner: true, open: true, doors: door === undefined ? [] : [{ id: `${id} door`, at: door, y: Y, wide: 1.2, high: 2.5, open: false }] });
 export const FRONTS: readonly Front[] = [
   front('by the stair', [134.4, -36.1], [135.5, -30.9], 'homes', 9.4, 1.7), front('the middle one', [135.8, -30.7], [136.5, -25.6], 'shops', 12.6), front('at the corner', [136.7, -25.4], [137.4, -20.2], 'homes', 15.8, 3.4),
   front('west of the shops', [138, -19.4], [144.4, -19], 'shops', 19), front('the tall one', [144.7, -18.9], [150.5, -18.5], 'shops', 19), front('before the rock', [150.8, -18.3], [156.3, -17.7], 'homes', 12.6, 2),

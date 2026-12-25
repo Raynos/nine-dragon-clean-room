@@ -15,7 +15,7 @@ type XZ = readonly [number, number];
 const HOUSES: readonly { id: string; at: readonly [XZ, XZ, XZ]; deep: number }[] = [
   { id: 'north', at: [[206.36, 71.21], [211.69, 79.79], [222.14, 73.3]], deep: 11.5 }, { id: 'south', at: [[213.68, 98.32], [218.29, 111.12], [229.86, 106.95]], deep: 11.5 },
 ];
-const front = (id: string, left: XZ, right: XZ, deep: number, ground: 'shops' | 'homes', door?: number): Front => ({ id, left, right, deep, ground, foot: [Y, Y], top: EAVES, corner: true, doors: door === undefined ? [] : [{ id: `${id} door`, at: door, y: Y, wide: 1.2, high: 2.5, open: false }] });
+const front = (id: string, left: XZ, right: XZ, deep: number, ground: 'shops' | 'homes', door?: number): Front => ({ id, left, right, deep, ground, foot: [Y, Y], top: EAVES, corner: true, open: 'through', doors: door === undefined ? [] : [{ id: `${id} door`, at: door, y: Y, wide: 1.2, high: 2.5, open: false }] });
 export const FRONTS: readonly Front[] = HOUSES.flatMap(({ id, at: [a, b, c], deep }) => [front(`${id} house`, a, b, deep, 'shops'), { ...front(`${id} house, south`, b, c, 9, 'homes', 5.2), end: true as const }]);
 export const PLAN: StreetPlan = { id: 'station-road-south', seed: 24075, bare: true, way: [...WAY].map(([x, z]) => ({ at: [x, Y, z], free: 7.4 })), fronts: FRONTS };
 /** what lies between two places measured along the street, at the same distance from its middle: one straight piece for each bend */

@@ -57,7 +57,7 @@ export function own(b: Block): void {
 }
 const box = (x: number, z: number, hx: number, hz: number, high: number, y = Y): Solid => ({ tone: 'wall', x, y: y + high / 2, z, hx, hy: high / 2, hz });
 export const solids = (): Solid[] => [
-  box(CANTEEN.left[0] - CANTEEN.deep / 2 - .2, (CANTEEN.left[1] + CANTEEN.right[1]) / 2, CANTEEN.deep / 2, (CANTEEN.left[1] - CANTEEN.right[1]) / 2, CANTEEN.high), box((RANGE.x0 + RANGE.x1) / 2, (RANGE.z0 + RANGE.z1) / 2, (RANGE.x1 - RANGE.x0) / 2, (RANGE.z1 - RANGE.z0) / 2, RANGE.high),
+  box(CANTEEN.left[0] - CANTEEN.deep / 2 - .2, (CANTEEN.left[1] + CANTEEN.right[1]) / 2, CANTEEN.deep / 2, (CANTEEN.left[1] - CANTEEN.right[1]) / 2, CANTEEN.high - 2.9, /* (its ground storey is open behind the kitchens: plan.ts) */ Y + 2.9), box((RANGE.x0 + RANGE.x1) / 2, (RANGE.z0 + RANGE.z1) / 2, (RANGE.x1 - RANGE.x0) / 2, (RANGE.z1 - RANGE.z0) / 2, RANGE.high),
   ...TUBS.at.map((z) => box(TUBS.x + .1, z, TUBS.wide + .1, TUBS.deep, TUBS.high)), ...POTS.map(([x, , z]) => box(x, z, .5, .5, .95)), box(CARDS.at[0], CARDS.at[1], .45, .45, .74),
   ...TABLES.map(([x, z]) => box(x, z, LONG, .4, .76)), ...TABLES.flatMap(([x, z]) => [-1, 1].map((e) => box(x, z + e * .82, LONG, .15, .47))),
   box(GATE.x, (GATE.z0 + GATE.z - GATE.half) / 2, .3, (GATE.z - GATE.half - GATE.z0) / 2, GATE.high), box(GATE.x, (GATE.z1 + GATE.z + GATE.half) / 2, .3, (GATE.z1 - GATE.half - GATE.z) / 2, GATE.high), ...iron(), ...corners(),

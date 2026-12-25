@@ -39,7 +39,7 @@ const FRONTS: readonly Front[] = [
   front('lip 0', side(BLOCK[0], 'west'), 409.6, ['tailor', 'hardware'], 6.9), front('lip 1', side(BLOCK[1], 'west'), 409.6, ['hardware'], 1.1),
   front('yard 0', side(BLOCK[0], 'east'), 406.6, null, 1.4), front('yard 1', side(BLOCK[1], 'east'), 406.6, null, 6.2),
   ...EAST.map((h, i) => front(`east ${i}`, side(h, 'west'), SELLS[i]![0], SELLS[i]![1], i % 2 ? h.wide - 1.2 : 1.2)),
-  front('last west', side(LAST, 'west'), 406.6, null, 1.4), front('last east', side(LAST, 'east'), 406.6, null, 3.8), front('last north', side(LAST, 'north'), 409.6, ['tea', 'tailor'], 5, { corner: true }),
+  front('last west', side(LAST, 'west'), 406.6, null, 1.4), front('last east', side(LAST, 'east'), 406.6, null, 3.8), front('last north', side(LAST, 'north'), 409.6, ['tea', 'tailor'], 5, { corner: true, /* (the house is no deeper: with 9 m a body that nobody saw stood out behind it) */ deep: LAST.wide }),
 ];
 /** the feet of the houses beyond the yard, from the south to the north */
 const FEET: readonly XZ[] = EAST.flatMap((h) => { const { left, right } = side(h, 'west'); return [right, left]; }), feet = lineOf(FEET);

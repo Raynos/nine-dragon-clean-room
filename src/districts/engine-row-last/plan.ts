@@ -16,7 +16,7 @@ export const PLAN: StreetPlan = {
   id: 'engine-row-last', seed: 4302, bare: true,
   way: WAY.map(([x, z]) => ({ at: [x, ROAD, z], free: 3.6 })),
   fronts: [
-    ...HOUSES.map((h, i): Front => ({ id: `west ${NAMES[i]}`, left: [faceAt(h.south), h.south], right: [faceAt(h.north), h.north], foot: [ROAD, ROAD], top: h.top, deep: 7, ground: 'homes', corner: true, doors: door(`west ${NAMES[i]}`, h, h.south) })),
+    ...HOUSES.map((h, i): Front => ({ id: `west ${NAMES[i]}`, left: [faceAt(h.south), h.south], right: [faceAt(h.north), h.north], foot: [ROAD, ROAD], top: h.top, deep: 7, ground: 'homes', corner: true, open: true, doors: door(`west ${NAMES[i]}`, h, h.south) })),
     ...FRONTS.map((h, i): Front => ({ id: `east ${i + 1}`, left: [frontAt(h.north), h.north], right: [frontAt(h.south), h.south], foot: [ROAD, ROAD], top: h.top, deep: 1, ground: 'homes', sides: false, doors: door(`east ${i + 1}`, h, h.north) })),
     ...RAILS.map(([a, b], i) => rail(`gorge ${i + 1}`, a, b)), ...WEST.map(([a, b], i) => rail(`west edge ${i + 1}`, b, a)), rail('south', SOUTH[1], SOUTH[0]), rail('north', NORTH[0], NORTH[1]), rail('behind', BEHIND[0], BEHIND[1]),
   ],

@@ -60,6 +60,10 @@ export interface Front {
   sides?: false;
   /** fronts of the same house stand beside this one: its body begins over the shops, or it would brick up their windows, and no shed stands on its roof */
   corner?: true;
+  /** its ground storey is open behind its shops: whoever comes from behind walks under the house, between its posts, up to the shops' back wall. 'through': its front is open as well, but for its shops, and each of them leaves a way through beside it */
+  open?: true | 'through';
+  /** a corner house without lamps on the walls behind its shops: the district has as many as it may */
+  dark?: true;
   /** how far the house goes back from the street: for light and shade alone */
   deep: number;
   doors: readonly FrontDoor[];

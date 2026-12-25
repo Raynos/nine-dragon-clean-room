@@ -6,7 +6,7 @@ import { expect, test } from 'vitest';
 import now from '../../pages/city/now.json';
 import type { Packed } from '../../src/page/city-file';
 import { CARDS, EVERY, type Box, type Card } from '../../src/zone/city/district';
-import { bodiless, undress } from '../../src/zone/city/undress';
+import { bodiless, raise, undress } from '../../src/zone/city/undress';
 
 const row = (x: number, y: number, z: number, l: number, h: number, w: number) => [x, y, z, l, h, w, 0, 0, 0, 1], size = ({ min, max }: Box): number => (max.x - min.x) * (max.z - min.z);
 /** round a place: what goes, and what stays */
@@ -39,6 +39,15 @@ test('a long piece goes when it lies in the box as it is turned, and stays when 
 test("the bare water in the court under Red Door is gone, and the river's stays", () => {
   const land = { water: [{ c: [120, 68, -27.1] }, { c: [-46, 62.4, -191] }] }; undress({ city: { pieces: [], land, counts: { pieces: 0 } }, drawn: { rows: [], bars: [], counts: { rows: 0, bars: 0 } } } as never, []);
   expect(land.water.map(({ c }) => c[0])).toEqual([-46]);
+});
+test('a house that a district opens below keeps its roof and its walls above that height, and no other one is touched', () => {
+  const house = { id: 'house', shape: 'box', c: [10, 6, 0], size: [8, 12, 4], yaw: 90 } as unknown as Parameters<typeof raise>[0];
+  expect(raise(house, { x: 10, y: 1, z: 3 }, 3)).toMatchObject({ c: [10, 7.5, 0], size: [8, 9, 4] }); expect(raise(house, { x: 13, y: 1, z: 0 }, 3), 'as it is turned, that lies beside it').toBe(house); expect(raise(house, { x: 10, y: 14, z: 0 }, 3), 'over it').toBe(house); expect(raise(house, { x: 10, y: 1, z: 0 }, 11.8), 'nothing would be left').toBe(house);
+});
+const RAISED = `.vite/films/${now.file.split('/').pop()!}`;
+test.skipIf(!existsSync(RAISED))('each point where a card opens a house lies in a block of the city, which then begins at that height', () => {
+  const { city } = JSON.parse(gunzipSync(readFileSync(RAISED)).toString()) as Packed; let n = 0; for (const c of EVERY) for (const b of c.raised ?? []) { n++; const got = city.pieces.map((p) => [p, raise(p, b.at, b.to)] as const).filter(([p, q]) => p !== q); expect(got.length, `${c.id} at ${b.at.x} ${b.at.y} ${b.at.z}`).toBeGreaterThan(0); for (const [, q] of got) expect(q.c[1] - q.size[1] / 2).toBeCloseTo(b.to, 2); }
+  expect(n).toBeGreaterThan(5);
 });
 const FILE = `.vite/films/${now.file.split('/').pop()!}`;
 test.skipIf(!existsSync(FILE))('in the real city nothing stays that lies in such a box with all its corners, and nothing else goes', () => {
