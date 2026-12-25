@@ -1,5 +1,6 @@
 // The way on foot as the arrow shows it: somebody who only ever goes straight at the next corner comes from the square to Red Door and back, over the floors the enemies walk on.
 import { expect, it } from 'vitest';
+import type { Vec } from '../../src/core/hook';
 import { CARDS } from '../../src/zone/city/district';
 import { Mmo } from '../../src/mmo/state';
 import { Wide } from '../../src/ways/wide';
@@ -67,3 +68,18 @@ it('leads past the hoist on The Well\'s street, not into it', () => {
     let last: { x: number; z: number } = { x, z }; for (const b of way) { for (let k = 0; k <= 20; k++) expect(Math.hypot(last.x + (b.x - last.x) * k / 20 - CRADLE.x, last.z + (b.z - last.z) * k / 20 - CRADLE.z), JSON.stringify(b)).toBeGreaterThan(1); last = b; }
   }
 });
+// (the floors answer after seconds, and till then the arrow knew only the next piece of ground: from Mrs Yiu's platform it lay over the rope of the crooked bridge, and from her gangway beyond the open shaft. He fell twice, 25 December 2026)
+it('never sends him over an edge while the floors haven\'t answered', async () => {
+  for (const id of ways.ids) nav.gates(id, ways.gates(id)); const bridge = { x: 2, y: 211.02, z: 1.3 }, goals = [spot('the-well', 'contract'), spot('dragon-gate', 'stop'), spot('red-door', 'stop'), spot('coffin-row', 'stop')], over: string[] = [], ground = (x: number, y: number, z: number): Vec | null => all.nearest({ x, y, z }, 0.6); let came = 0;
+  for (const goal of goals) {
+    const hero = { pos: { ...bridge }, grounded: true }, mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]); const round = new Wide(nav, ways); while (!round.tick(hero.pos));
+    const phys = { cast: (x: number, y: number, z: number, _x: number, down: number, _z: number, max: number) => { if (!down) return null; const on = ground(x, y - 0.9, z); return on && y - on.y <= max ? { t: y - on.y } : null; } };
+    const run = await part.begin({ game: { hero }, mmo, fight: { nav, phys }, visit: { quests: { done: () => false } } } as never);
+    for (let k = 0; k < 160; k++) {
+      while (!round.tick(hero.pos)); run!.tick!(0.25); /* (nav.work is never called: no answer) */ const at = mmo.roads[0]?.at ?? hero.pos, d = Math.hypot(at.x - hero.pos.x, at.z - hero.pos.z); if (d < 0.3) continue;
+      const go = Math.min(d, 1), on = ground(hero.pos.x + (at.x - hero.pos.x) / d * go, hero.pos.y, hero.pos.z + (at.z - hero.pos.z) / d * go); if (!on) { over.push(`to ${goal.x} ${goal.y} ${goal.z}: at ${JSON.stringify(hero.pos)} the arrow lies at ${JSON.stringify(at)}`); break; } hero.pos = { ...on }; came = Math.max(came, gap(on, bridge));
+    }
+    run!.end?.(); for (const id of nav.loaded) nav.drop(id);
+  }
+  expect(over).toEqual([]); /* (and it still leads him off the platform) */ expect(came).toBeGreaterThan(12);
+}, 60_000);

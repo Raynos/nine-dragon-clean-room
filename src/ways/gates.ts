@@ -76,12 +76,13 @@ export class Trips {
   dropRide(id: string): void { for (let i = this.rides.length; i--;) { const r = this.rides[i]; if (r.id !== id) continue; const l = this.out.get(r.from); if (l?.includes(r.edge)) { l.splice(l.indexOf(r.edge), 1); this.size--; } this.rides.splice(i, 1); } }
 
   /** From a point on one piece to a point on another. Null: no way at all. */
-  plan(from: Vec, fromKey: string, to: Vec, toKey: string): Leg[] | null {
+  plan(from: Vec, fromKey: string, to: Vec, toKey: string, /** never down off an edge */ walks = false): Leg[] | null {
     if (fromKey === toKey) return [{ at: to }];
     const run = ++this.run, heap = new FloorHeap(), met: Edge[] = [];
     let end: Edge | null = null, least = Infinity;
     const leave = (key: string, at: Vec, g: number, last: Edge | null): void => {
       for (const e of this.out.get(key) ?? []) {
+        if (walks && e.by === 'drop') continue;
         const cost = g + far(at, e.a) * BENDS + e.cost; if (e.run === run && (e.done || e.g <= cost)) continue;
         e.run = run; e.g = cost; e.last = last; e.done = false; met.push(e); heap.push(cost + far(e.b, to), met.length - 1);
       }

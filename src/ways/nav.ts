@@ -134,7 +134,7 @@ export class TileNav implements Nav {
   /** how many floors the last search looked at */
   get looked(): number { return this.now.looked; }
   /** At once. `most`: floors looked at before it gives up, so that a wish can never hold a frame. For the long way, `ask` */
-  path(a: Vec, b: Vec, most = 20_000): Found { this.now.begin(a, b, most); return this.now.step(Infinity) as Found; }
+  path(a: Vec, b: Vec, most = 20_000, /** never down off an edge */ walks = false): Found { this.now.begin(a, b, most, walks); return this.now.step(Infinity) as Found; }
   /** The same, but a few floors a tick, one asking after another. `done` is called from work() */
   ask(a: Vec, b: Vec, done: (way: Found, /** no way: the floor it got to that lies nearest to where he wants to go */ near?: Vec) => void, /** on his feet all the way: never down off an edge */ walks = false, /** floors looked at before it gives up: it holds up whoever asks after it */ most = Infinity): void { this.queue.push({ a: { ...a }, b: { ...b }, done, walks, most }); }
   get waiting(): number { return this.queue.length; }

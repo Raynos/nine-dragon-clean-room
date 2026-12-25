@@ -9,7 +9,7 @@ import { feel } from '../../src/ground/feel';
 import { FlatNav } from '../../src/ground/flat-nav';
 import { grounds } from '../../src/page/grounds/levels';
 import { bakeColumn, bakeWays, type Baked } from '../../src/ways/bake';
-import { cellsRound, gatesOf } from '../../src/ways/gates';
+import { cellsRound, gatesOf, Trips, type Gate } from '../../src/ways/gates';
 import { TileNav } from '../../src/ways/nav';
 import { packTile, unpackTile } from '../../src/ways/tiles';
 
@@ -102,6 +102,12 @@ describe('trips', () => {
     expect(nav.trips.addRide({ id: 'lift', from: v(12, level(0), 12), to: v(12, level(9), 12), cost: 20 }, (p) => nav.pieceAt(p))).toBe(true);
     const ride = nav.trip(a, b)!; expect(ride.map((l) => l.by).filter(Boolean)).toEqual(['lift']); expect(ride.length).toBeLessThan(walk.length);
     nav.trips.dropRide('lift'); expect(nav.trip(a, b)).toEqual(walk);
+  });
+  it('goes round on foot, however much shorter the leap is, when it is asked to; and says so when only the leap is left', () => {
+    const t = new Trips(), id = '4,4,4' as CellId, there = '4,4,5' as CellId, a = v(0, 9, 0), b = v(0, 9, 20), gate = (o: Partial<Gate>): Gate => ({ a: v(0, 9, 5), from: 0, cell: there, b: v(0, 9, 6), to: 0, cost: 1, ...o });
+    const leap = gate({ b: v(0, 0, 6), cost: 11, drop: true }), round = gate({ a: v(80, 9, 5), b: v(80, 9, 6) }); t.set(id, { out: [leap, round] });
+    expect(t.plan(a, `${id}/0`, b, `${there}/0`)![0]).toEqual({ at: leap.a, then: leap.b, by: 'drop' }); expect(t.plan(a, `${id}/0`, b, `${there}/0`, true)![0]).toEqual({ at: round.b });
+    t.set(id, { out: [leap] }); expect(t.plan(a, `${id}/0`, b, `${there}/0`, true)).toBeNull(); expect(t.plan(a, `${id}/0`, b, `${there}/0`)).not.toBeNull();
   });
   it('says so when there is no way', () => { const nav = full(); for (const id of nav.loaded) nav.gates(id, null); expect(nav.trip(v(10, level(0), 10), v(10, level(9), 10))).toBeNull(); });
 });
