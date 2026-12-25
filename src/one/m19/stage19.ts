@@ -18,7 +18,7 @@ import { Channel, Live } from '../../screens/channel';
 import { glassPictures, type Screen, Screens } from '../../screens/screens';
 import type { Tools } from '../../zone/stories/story';
 import { Doorway } from '../m3/where';
-import { once } from '../m2/talks';
+import { stays } from './stays';
 import { Crowd4, type Sits } from '../m4/crowd';
 import { PUBLIC } from '../m4/folk';
 import { chat } from '../m7/talk';
@@ -140,7 +140,7 @@ export class Hall19 implements Extra {
   stop(): void { this.shing.stop(); this.brings.stop(); this.crowd.stop(); this.channel?.dispose(); this.screens?.dispose(); for (const o of [this.many, this.seats]) { o.geometry.dispose(); o.removeFromParent(); } this.cup.removeFromParent(); this.chair.removeFromParent(); this.night.geometry.dispose(); this.night.removeFromParent(); }
 }
 const top = (o: THREE.Object3D): THREE.Object3D => (o.parent ? top(o.parent) : o);
-export const hallOf = once((game: Game) => new Hall19(game));
+export const hallOf = stays((game: Game) => new Hall19(game));
 /** the hall in the city; everybody in it is made before he is there */
 export class StageRoom extends Closed {
   constructor(t: Tools, city: Game) {
@@ -150,7 +150,8 @@ export class StageRoom extends Closed {
   private filled: Promise<void> | null = null;
   /** (nobody in it costs anything while he is elsewhere) */
   override draw(): void { super.draw(); if (this.filled) hallOf(this.at.game).on = this.room.on; }
-  override stop(): void { if (this.filled) { const h = hallOf(this.at.game); this.at.game.extras.delete(h); h.stop(); } super.stop(); }
+  /** its people go, with its screens */ override empties(): void { this.filled = null; hallOf.goes(this.at.game); super.empties(); }
+  override stop(): void { this.empties(); super.stop(); }
 }
 export { builds as stageBuilds };
 

@@ -93,5 +93,6 @@ export class Rooms19 {
     const k = secs * 0.05, [eye, at, fov] = which === 0 ? [V(WARD - 2.9 + k, 1.75, 1.7), V(WARD + 0.1, 1.05, -0.7), 46] as const : which === 1 ? [V(LINE + 0.5 - k, 1.35, -1.55 - k), V(LINE + 0.05, 1.22, -2.97), 36] as const : which === 2 ? [V(FORGE - 1.5 + k, 1.5, 0.6), V(FORGE + 0.5, 1.1, -2), 44] as const : [V(DYE + 1.7 - k, 1.55, -1), V(DYE + 0.2, 1.35, -2.5), 42] as const;
     const city = (p: Vec): Vec => VALVES_AT.to(p.x, p.y, p.z); return shot(from(city(eye)), from(city(at)), fov);
   }
-  stop(): void { this.shows(-1); Cast.in(this.at.game).stop(); this.at.stop(); }
+  /** they have no part any more */ empties(): void { this.shows(-1); this.folk = null; this.made = null; Cast.in(this.at.game).stop(); }
+  stop(): void { this.empties(); this.at.stop(); }
 }

@@ -14,7 +14,7 @@ import { P, type Paint, type Shape } from '../../look/hall/paints';
 import { dice } from '../../look/stand/street';
 import type { Tools } from '../../zone/stories/story';
 import { RAIL_KING } from '../m2/folk';
-import { once } from '../m2/talks';
+import { stays } from './stays';
 import { Crowd4 } from '../m4/crowd';
 import { LATE, MOTHER, PUBLIC } from '../m4/folk';
 import { WU_ROLE } from '../m5-folk';
@@ -111,9 +111,9 @@ class Folk implements Extra {
     for (const s of this.all) s.draw(dt); const at = (o: THREE.Object3D, s: Standing, k: 'gripL' | 'gripR', drop: number): void => { const n = s.body.sockets[k]; n.updateWorldMatrix(true, false); o.position.setFromMatrixPosition(n.matrixWorld); o.position.y += drop; o.rotation.set(0, s.facing, 0); };
     at(this.rings, bell, 'gripR', this.ringing ? -0.09 : -0.02); this.rings.rotation.z = swing * 6; at(this.ticket, girl, 'gripR', 0.04); at(this.watch, king, 'gripL', 0.03); this.watch.rotation.x = 0.9; this.watch.visible = this.looking; at(this.bag, king, 'gripR', -0.14); this.bag.visible = this.carries;
   }
-  stop(): void { for (const s of this.all) s.stop(); for (const o of [this.rings, this.ticket, this.bag, this.watch]) this.game.scene.remove(o); }
+  stop(): void { for (const s of this.all) s.stop(); this.game.extras.delete(this.inside); this.inside.stop(); for (const o of [this.rings, this.ticket, this.bag, this.watch]) this.game.scene.remove(o); }
 }
-const folkOf = once((game: Game) => new Folk(game));
+const folkOf = stays((game: Game) => new Folk(game));
 
 export const hour: Beat = ({ game, fresh }) => {
   void fresh; game.put('start'); const c = folkOf(game), { girl, mother, bell, king, wu, waits } = c; let t = 0, word: (() => void) | null = null, said = 0, hit = false, gone = false, left = false; const { family: f, door } = HOUR, talks = (id: string): void => { word?.(); word = game.says(`m19/by-the-hour.${id}`); };
@@ -141,6 +141,6 @@ export const hour: Beat = ({ game, fresh }) => {
 
 /** the place itself (closed.ts) */
 export const gateRoom = (t: Tools, city: Game): Closed => new Closed(t, city, {
-  id: 'by the hour', at: VALVES_AT, marks: GATE_MARKS, builds, movers: MOVERS, burns: BURNS, folk: folkOf, air: () => ({ sky: [0.085, 0.08, 0.085], ground: [0.055, 0.045, 0.04] }),
+  id: 'by the hour', at: VALVES_AT, marks: GATE_MARKS, builds, movers: MOVERS, burns: BURNS, folk: folkOf, empties: folkOf.goes, air: () => ({ sky: [0.085, 0.08, 0.085], ground: [0.055, 0.045, 0.04] }),
   holds: (q) => q.x > HOUR.left - 1.5 && q.x < HOUR.right + 1.5 && q.z > HOUR.end - 3.5 && q.z < HOUR.mouth + 1 && q.y > -2 && q.y < 5,
 });

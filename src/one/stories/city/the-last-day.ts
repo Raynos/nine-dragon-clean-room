@@ -25,7 +25,7 @@ import { pairs } from '../../m19/hall';
 import { WaterMain, waterMain } from '../../m19/main19';
 import { studioRoom } from '../../m13/studio';
 import { lightsOut, relit } from '../../m19/lights-out';
-import { lastWheel, sixth } from '../../m19/last';
+import { lastWheel, sixth, streetsOf } from '../../m19/last';
 import { before, blades, folkOf, marketIn, peopled, SEATS, tea } from '../../m19/market';
 import { Gift, GIFT_STANDS, plan, PLAN_MARKS } from '../../m19/plan';
 import { ValveRoom } from '../../m19/room';
@@ -63,7 +63,7 @@ const FIRST = ROWS[0]!, rowOf = (id: string | undefined): Row => ROWS.find((r) =
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 type Body = ReturnType<Game['fight']['phys']['addStatic']>;
-interface Here { readonly city: Game; readonly market: AtDoor; readonly hall: ValveRoom; readonly gate: Closed; readonly main: WaterMain; readonly stage: StageRoom; readonly studio: Closed; readonly ride: Downhill; readonly door: AtDoor; readonly gift: Gift; readonly rooms: Rooms19; /** Kang's door with its table is there, and is solid */ readonly framed: THREE.Object3D[]; stands: Body | null; table: Body | null; beats: Beats | null; made: Promise<void> | null; /** the last talk's things are made */ last: boolean; again: boolean; tries: number; undo(): void }
+interface Here { readonly city: Game; readonly market: AtDoor; readonly hall: ValveRoom; readonly gate: Closed; readonly main: WaterMain; readonly stage: StageRoom; readonly studio: Closed; readonly ride: Downhill; readonly door: AtDoor; readonly gift: Gift; readonly rooms: Rooms19; /** Kang's door with its table is there, and is solid */ readonly framed: THREE.Object3D[]; stands: Body | null; table: Body | null; beats: Beats | null; readonly made: Map<'market' | 'hall', Promise<void>>; /** the last talk's things are made */ last: boolean; again: boolean; tries: number; undo(): void }
 const all = new WeakMap<Tools, Here>(), /** by the game of the door */ here = new WeakMap<Game, Here>();
 
 /** the market is his to break and has her people in it, or it is as people live in it. (What he broke stays so while he is in her hall) */
@@ -77,12 +77,23 @@ function framed(t: Tools, it: Here, on: boolean): void {
   if (on) it.stands = phys.addStatic([...STANDS, SHUT, GIFT_STANDS].map(({ x, y, z, hx, hy, hz }) => ({ ...FRAMED.to(x, y, z), hx, hy, hz, rot: turn('y', FRAMED.out) }))); else { phys.removeBody(it.stands!); it.stands = null; Cast.in(it.door.game).clear(); it.rooms.shows(-1); }
   const lamp = (x: number, y: number, z: number, power: number): Lends => { const p = FRAMED.to(x, y, z); return { at: [p.x, p.y, p.z], colour: [1, 0.66, 0.38], power }; }; lends(on ? [lamp(FRAME.x, FRAME.high + 0.1, FRAME.z + 0.7, 34), lamp(TABLE.x + 0.7, TABLE.high + 0.75, TABLE.z + 0.1, 22)] : null);
 }
+/** a beat in that place is on, or still to come, for whoever is at `from` */
+const wants = (place: Row['in'], from: Row): boolean => ROWS.slice(ROWS.indexOf(from)).some((r) => r.in === place);
 /** her people and the market's, and hers in the hall: before he is there */
-const makes = (t: Tools, it: Here): Promise<void> => (it.made ??= (async () => { await peopled(it.market.game); await t.props.makes(it.market.group); await it.hall.readies(); })().catch((e: unknown) => { console.warn('not made beforehand:', e); }));
+async function makes(t: Tools, it: Here, from: Row): Promise<void> {
+  const once = (place: 'market' | 'hall', make: () => Promise<void>): Promise<void> => { let p = it.made.get(place); if (!p) it.made.set(place, (p = make().catch((e: unknown) => { console.warn('not made beforehand:', e); }))); return p; };
+  if (wants('market', from)) await once('market', async () => { await peopled(it.market.game); await t.props.makes(it.market.group); }); if (wants('hall', from)) await once('hall', () => it.hall.readies());
+}
+/** Up to 60 bodies stood hidden in the places behind him until the mission was over, and three drew up its lists with them (25 December 2026). Whose place no beat has any more goes, under the dark in which he is brought to the next */
+function empties(it: Here, from: Row): void {
+  if (!wants('door', from)) it.rooms.empties(); if (!wants('gate', from)) it.gate.empties(); if (!wants('hall', from)) streetsOf.goes(it.hall.at.game); if (!wants('stage', from)) it.stage.empties();
+  if (!wants('market', from)) { it.made.delete('market'); folkOf.goes(it.market.game); }
+}
 
 /** its beats, each in its place */
-export const parts = (t: Tools, it: Here): BeatPart[] => ROWS.map((r): BeatPart => ({ id: r.id, ...(r.step ? { step: r.step } : {}), ...(r.dark ? { dark: true as const } : {}), async start(fresh) {
-  t.scene(null); it.city.armed = !!r.armed; if (r.in === 'market' || r.in === 'hall') await makes(t, it); const { room, at } = it.hall, cue = (game: Game): Cue => ({ game, place: game, other: () => null, tries: it.tries, fresh });
+export const parts = (t: Tools, it: Here): BeatPart[] => ROWS.map((r): BeatPart => ({ id: r.id, ...(r.step ? { step: r.step } : {}), ...(r.dark ? { dark: true as const } : {}), async start(fresh) { const p = await starts(t, it, r, fresh); if (r.dark) empties(it, r); return p; } }));
+async function starts(t: Tools, it: Here, r: Row, fresh: boolean): Promise<Playing> {
+  t.scene(null); it.city.armed = !!r.armed; if (r.in === 'market' || r.in === 'hall') await makes(t, it, r); const { room, at } = it.hall, cue = (game: Game): Cue => ({ game, place: game, other: () => null, tries: it.tries, fresh });
   if (r.in === 'hall') { framed(t, it, false); if (!room.on) await it.hall.goes(r.mark!); return at.tells(r.play)(cue(at.game)); }
   if (r.in === 'door') { await comesTo(FRAMED.at); await it.rooms.readies(); framed(t, it, true); return it.door.tells(r.play)(cue(it.door.game)); } framed(t, it, false);
   if (r.in === 'train') { await it.ride.begins(); return r.play(cue(it.city)); } it.ride.ends();
@@ -92,7 +103,7 @@ export const parts = (t: Tools, it: Here): BeatPart[] => ROWS.map((r): BeatPart 
   if (r.in === 'studio') { await it.studio.readies(); await threeMade(it.studio.at.game); it.last = true; if (!it.studio.room.on) await it.studio.goes('room'); return it.studio.at.tells(r.play)(cue(it.studio.at.game)); }
   if (r.in === 'out') { await comesTo(ROW); if (it.studio.room.on) await it.studio.leaves({ at: ROW, facing: PI }); return r.play(cue(it.city)); }
   await comesTo(LIES); if (it.gate.room.on) await it.gate.leaves({ at: STAIR, facing: -PI / 2 }); if (room.on) await it.hall.leaves({ at: MARKET.to(SEATS.fong.x, 0.05, 11.2), facing: PI }); sets(t, it, true); /* (nobody fights in it any more: its stalls are solid as they stand. While he was in the hall the district went and came back like that by itself, and opened anew at this beat it did not) */ if (r.id === 'lights-out') fights(it.city, false); return it.market.tells(r.play)(cue(it.market.game));
-} }));
+}
 
 function plays(t: Tools, it: Here): void {
   const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at, { game } = t.o, armed = game.armed; let gone = false;
@@ -116,7 +127,7 @@ function act(t: Tools): Act {
   return {
     count: () => stillOf(it.beats), says: () => (it.beats ? stillOf(it.beats)?.text ?? null : ({ door: "Go to Kang's door, on Red Door's terrace", train: "Go to Kang's door, on Red Door's terrace", gate: "Go to Kang's door, on Red Door's terrace", hall: 'Go back to the hall behind the Night Market', main: 'Go back to the hall behind the Night Market', stage: 'Go back to the hall behind the Night Market', studio: 'Go back to the hall behind the Night Market', out: 'Go back to the hall behind the Night Market', market: 'Go to the Night Market' })[rowOf(beat()).in]), offers: () => (it.beats ? [] : [offer]),
     to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()),
-    tick() { it.hall.room.tick(); it.gate.room.tick(); it.main.room.tick(); it.stage.room.tick(); it.studio.room.tick(); lightsUp(t, it); if (far(o.game.hero.pos, at()) < MAKES) void (rowOf(beat()).in === 'door' ? it.rooms.readies() : makes(t, it)); if (it.again && !it.beats && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } },
+    tick() { it.hall.room.tick(); it.gate.room.tick(); it.main.room.tick(); it.stage.room.tick(); it.studio.room.tick(); lightsUp(t, it); if (far(o.game.hero.pos, at()) < MAKES) void (rowOf(beat()).in === 'door' ? it.rooms.readies() : makes(t, it, rowOf(beat()))); if (it.again && !it.beats && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } },
   };
 }
 
@@ -127,8 +138,8 @@ export const story: Story = {
     const market = new AtDoor(city, MARKET, MARKS, { id: 'market' }), hall = new ValveRoom(t, city), gate = gateRoom(t, city), main = new WaterMain(t, city), stageRoom = new StageRoom(t, city), studio = studioRoom(t, city), ride = new Downhill(t), door = new AtDoor(city, FRAMED, PLAN_MARKS, { id: 'kang-door' }), rooms = new Rooms19(t, city), gift = new Gift(); marketIn.set(market.game, MARKET); market.group.visible = false; market.group.add(tea());
     const leaf = t.props.add(drawLeaf), kang = t.props.add(frameUp, FRAMED.at, FRAMED.out); leaf.position.set(HINGE.x, 0, HINGE.z); leaf.visible = true; kang.visible = door.group.visible = false; door.group.add(gift.group, leaf);
     const follows = { draw(dt: number) { market.follow(); door.follow(); hall.draw(dt); gate.draw(); main.draw(); stageRoom.draw(); studio.draw(); if (it.last) threeOf(studio.at.game).on = studio.room.on; }, stop: () => undefined }; city.extras.add(follows);
-    const it: Here = { city, market, hall, gate, main, stage: stageRoom, studio, ride, door, gift, rooms, framed: [kang], stands: null, table: null, beats: null, made: null, last: false, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), tries: 0, undo: () => { city.extras.delete(follows); } }; all.set(t, it); here.set(door.game, it); here.set(city, it); here.set(main.at.game, it);
+    const it: Here = { city, market, hall, gate, main, stage: stageRoom, studio, ride, door, gift, rooms, framed: [kang], stands: null, table: null, beats: null, made: new Map(), last: false, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), tries: 0, undo: () => { city.extras.delete(follows); } }; all.set(t, it); here.set(door.game, it); here.set(city, it); here.set(main.at.game, it);
   },
   sets() { /* (its people are its own) */ },
-  end(t) { const it = all.get(t); if (!it) return; if (it.made) { relit(it.market.game); folkOf(it.market.game).stop(); } sets(t, it, false); framed(t, it, false); it.rooms.stop(); it.door.stop(); it.ride.ends(); it.gate.stop(); it.main.stop(); it.stage.stop(); if (it.last) threeOf(it.studio.at.game).stop(); it.studio.stop(); it.hall.stop(); it.market.stop(); it.undo(); all.delete(t); },
+  end(t) { const it = all.get(t); if (!it) return; if (it.made.size) relit(it.market.game); folkOf.goes(it.market.game); streetsOf.goes(it.hall.at.game); sets(t, it, false); framed(t, it, false); it.rooms.stop(); it.door.stop(); it.ride.ends(); it.gate.stop(); it.main.stop(); it.stage.stop(); if (it.last) threeOf(it.studio.at.game).stop(); it.studio.stop(); it.hall.stop(); it.market.stop(); it.undo(); all.delete(t); },
 };

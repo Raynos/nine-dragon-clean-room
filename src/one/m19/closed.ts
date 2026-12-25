@@ -17,7 +17,7 @@ import { AtDoor, type Doorway } from '../m3/where';
 export interface Mover { draw: (l: Shape) => void; /** where it is now, in the place's metres */ at(o: THREE.Matrix4): void }
 export interface ClosedOf {
   id: string; at: Doorway; marks: Readonly<Record<string, Mark>>; /** draws the place; what comes back hangs in it by itself */ builds(s: Set4): readonly THREE.Object3D[]; movers?: readonly Mover[];
-  /** that point, in its own metres, is in it */ holds(q: Vec): boolean; air?: InsideOf['air']; /** its lamps, against what they are drawn with */ burns: number; /** from where its lamps are counted, nearest first, when the lens is there; its own place without it */ counts?(eye: Vec): Vec; /** the lamp nearest to this burns as well, wherever the lens is: something there is seen from far away */ keeps?(eye: Vec): Vec | null; /** a soft light on a face, from no lamp one sees: it burns before the nearest three */ soft?(): { at: V3; colour: [number, number, number]; power: number } | null; /** its people, before he is there */ folk?(game: Game): void; turned?(on: boolean): void;
+  /** that point, in its own metres, is in it */ holds(q: Vec): boolean; air?: InsideOf['air']; /** its lamps, against what they are drawn with */ burns: number; /** from where its lamps are counted, nearest first, when the lens is there; its own place without it */ counts?(eye: Vec): Vec; /** the lamp nearest to this burns as well, wherever the lens is: something there is seen from far away */ keeps?(eye: Vec): Vec | null; /** a soft light on a face, from no lamp one sees: it burns before the nearest three */ soft?(): { at: V3; colour: [number, number, number]; power: number } | null; /** its people, before he is there */ folk?(game: Game): void; /** they go again */ empties?(game: Game): void; turned?(on: boolean): void;
 }
 /** Its boxes in the city. A place may stand at a quarter turn, and a box lies along the city's axes: its two sides change places then */
 export const placed = (solids: readonly BoxCol[], door: Doorway): BoxCol[] => { const side = Math.abs(Math.sin(door.out)) > 0.5; return solids.map((b) => ({ ...b, ...door.to(b.x, b.y, b.z), ...(side ? { hx: b.hz, hz: b.hx } : {}) })); };
@@ -42,5 +42,6 @@ export class Closed {
   readies(): Promise<void> { return (this.made ??= (async () => { this.of.folk?.(this.at.game); await this.t.props.makes(this.at.group); })()); }
   goes(to: string): Promise<void> { const { door, marks } = this.at, k = marks[to]!; return new Promise((yes) => { this.room.moves({ at: door.to(k.at.x, k.at.y, k.at.z), facing: k.facing + door.out }, yes); }); }
   leaves(to: { at: Vec; facing: number }): Promise<void> { return new Promise((yes) => { this.room.leaves(to, yes); }); }
-  stop(): void { this.room.stop(); this.at.stop(); }
+  /** nobody comes back here: its people go. Readied once more, it has them anew */ empties(): void { this.made = null; this.of.empties?.(this.at.game); }
+  stop(): void { this.empties(); this.room.stop(); this.at.stop(); }
 }

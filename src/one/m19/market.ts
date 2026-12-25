@@ -10,7 +10,8 @@ import { HALL as PLAN } from '../../kit/wreck-hall';
 import { among } from '../among';
 import { marketCrowd, type Market } from '../crowds';
 import { FONG } from '../folk';
-import { flat, once } from '../m2/talks';
+import { flat } from '../m2/talks';
+import { stays } from './stays';
 import { PUBLIC } from '../m4/folk';
 import type { Doorway } from '../m3/where';
 import type { Goes } from '../plain';
@@ -55,11 +56,11 @@ class Folk implements Extra {
   over(): void { for (const s of this.six) { s.back = 0; s.hide(true); } this.fish.st.contact = undefined; }
   tick(dt: number): void { for (const s of this.all) s.tick(dt); for (const s of this.six) if (s.back && s.pos.z >= SEATS.gone) { s.back = 0; s.hide(true); } }
   draw(dt: number): void { for (const s of this.all) s.draw(dt); this.smash.draw(dt); }
-  stop(): void { for (const s of this.all) s.stop(); }
+  stop(): void { for (const s of this.all) s.stop(); this.smash.clear(); this.game.scene.remove(this.smash.group); if (this.crowd) { this.game.extras.delete(this.crowd); this.crowd.stop(); } }
 }
-export const folkOf = once((game: Game) => new Folk(game));
+export const folkOf = stays((game: Game) => new Folk(game));
 /** the market's people, less the few who would stand where her six do */
-export async function peopled(game: Game): Promise<void> { const f = folkOf(game); if (f.crowd) return; f.crowd = await marketCrowd(game); for (const p of f.crowd.people) if (p.pos.x > 2.6 && p.pos.x < 6.4 && p.pos.z > 6.9) p.pos.y = -40; game.extras.add(f.crowd); }
+export async function peopled(game: Game): Promise<void> { const f = folkOf(game); if (f.crowd) return; const crowd = await marketCrowd(game); /* (sent away while they were being made) */ if (!folkOf.has(game) || folkOf(game) !== f) { crowd.stop(); return; } f.crowd = crowd; for (const p of f.crowd.people) if (p.pos.x > 2.6 && p.pos.x < 6.4 && p.pos.z > 6.9) p.pos.y = -40; game.extras.add(f.crowd); }
 /** the tank is whole at the end: he gives Tao a nod, and that is all */
 const nods = (game: Game): void => { const { fish } = folkOf(game); fish.st.action = { name: 'nod', t: 0 } as never; };
 

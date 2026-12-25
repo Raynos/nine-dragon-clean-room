@@ -9,11 +9,12 @@ import type { Beat, Extra, Game, Lens, Playing } from '../../../pages/one/types'
 import type { Vec } from '../../core/hook';
 import type { ContactPoint, HeroState } from '../../hero/state';
 import { M } from '../../metrics';
-import { flat, once } from '../m2/talks';
+import { flat } from '../m2/talks';
 import { PUBLIC } from '../m4/folk';
 import type { Goes } from '../plain';
 import { shot, Standing } from '../standing';
 import { CAT, HALL_AT, hallOf, KEYS, TAG, TURN } from './hall';
+import { stays } from './stays';
 import { HALL, VALVES } from './valves';
 
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z }), X = HALL.wheels[5], WALL = HALL.z0;
@@ -48,7 +49,7 @@ class Streets implements Extra {
   }
   stop(): void { for (const s of this.people) s.stop(); this.game.scene.remove(this.cans); CAT.y = -40; }
 }
-export const streetsOf = once((game: Game) => new Streets(game));
+export const streetsOf = stays((game: Game) => new Streets(game));
 
 const still = (game: Game, more: Partial<HeroState>): HeroState => ({ pos: { ...game.hero.pos, y: game.hero.pos.y - M.bodySkin }, facing: game.hero.facing, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: null, ...more });
 const turnsTo = (game: Game, at: Vec, dt: number): void => { const { hero } = game, to = Math.atan2(at.x - hero.pos.x, at.z - hero.pos.z), off = Math.atan2(Math.sin(to - hero.facing), Math.cos(to - hero.facing)); hero.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); };
