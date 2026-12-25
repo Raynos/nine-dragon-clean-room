@@ -44,6 +44,8 @@ for (const n of [7, 20]) test(`after mission ${n}, everything to be had in an op
     // (its gangs are not asked for here, and nobody else's test is to fail for them)
     if (zone) all.push({ card, zone: { ...zone, camps: [], rares: [], people: undefined } });
   }
+  // (the half mocked counter comes in by itself first: four parts that ask for it at the same moment got it half filled, as soon as every file was ready at once)
+  await import('../../src/zone/shops/stand');
   const parts = await Promise.all([import('../../src/zone/open/explore'), import('../../src/zone/open/shops'), import('../../src/zone/open/food'), import('../../src/zone/open/clothes')]).then((x) => x.map((m) => m.default as Part));
   // (The board hangs on the part of the gangs, which runs in its own district only, until two gangs' parts can share a fight: here it is asked for as that part
   //  offers it. So a board in a neighbour's box is found here.
