@@ -82,24 +82,27 @@ export function stair(s: Shape, { flights, landings, turns, id, open, gap }: Sta
     const up = k % 2 === 0, at = (i: number, off: number, lift: number): V3 => [x + off, y + rise * i / steps + lift, up ? south - run * i : north + run * i];
     for (let i = 1; i <= steps; i++) { const [, py, pz] = at(i, 0, 0), back = pz + (up ? run : -run), c = luck(`${id}tread`, k * 20 + i); s.box([x - h, py - .05, Math.min(pz, back) - .02], [x + h, py + .01, Math.max(pz, back) + .02], wood(.8 + c * .5), { bevel: .008 }); }
     for (const e of [-1, 1]) s.tube([at(0, e * (h - .08), -.12), at(steps, e * (h - .08), -.12)], .07, OLD, 6, true);
-    for (const i of [1, steps / 2, steps - 1]) { const [px, py, pz] = at(i, h - .04, 0); s.tube([[px, py - .1, pz], [px, py + 1.05, pz]], .035, wood(1), 6); lashing(s, [px, py + .92, pz], .05, 2); }
+    for (const i of [1, steps / 2, steps - 1]) { const [px, py, pz] = at(i, h - .04, 0); s.tube([[px, py - .1, pz], [px, py + 1.05, pz]], .035, wood(1), 6); lashing(s, [px, py + .95, pz], .05, 1); }
     slack(s, at(1, h - .04, .98), at(steps / 2, h - .04, .98), .06, .026); slack(s, at(steps / 2, h - .04, .98), at(steps - 1, h - .04, .98), .06, .026);
+    // (and on the rock's side, where the city's own handrail stands, solid, and was not drawn: he stopped at the landing's edge against nothing. Plainer, for the village is at its limit of triangles)
+    for (const i of [1, steps / 2, steps - 1]) s.tube([at(i, .04 - h, -.1), at(i, .04 - h, 1.05)], .035, wood(1), 5);
+    for (const [a, b] of [[1, steps / 2], [steps / 2, steps - 1]] as const) slack(s, at(a, .04 - h, .98), at(b, .04 - h, .98), .06, .026, HEMP, 4);
   });
   landings.forEach(({ x, z, y, deep }, k) => {
-    const n = 18, w = deep / n, e = k % 2 ? 1 : -1, out = x + deep / 2 - .1;
+    const n = 18, w = deep / n, e = k % 2 ? 1 : -1, out = x + deep / 2 - .1, end = x - deep / 2 + .06;
     for (let i = 0; i < n; i++) { const c = luck(`${id}land`, k * 30 + i); s.box([x - deep / 2 + i * w + .005, y - .05, z - .75], [x - deep / 2 + (i + 1) * w - .005, y + .025, z + .75 + (c - .5) * .06], { ...wood(.8 + c * .5), turn: true }); }
     for (const q of [-.55, .55]) s.box([x - deep / 2, y - .3, z + q - .08], [x + deep / 2 + .1, y - .05, z + q + .08], OLD);
     // (the side away from the flights is open where a row of houses begins: every second landing)
-    if (k === open && gap) { poles(s, [[out, y, z - .68], [gap[1], y, z - .68]], `${id}land${k}`); poles(s, [[gap[0], y, z - .68], [x - deep / 2 + 1.1, y, z - .68]], `${id}land${k}`); } else poles(s, k % 2 ? [[out, y, z - .68], [out, y, z + .68]] : [...(k === open ? [] : [[out, y, z + .68] as V3]), [out, y, z - .68], [x - deep / 2 + 1.1, y, z + e * .68]], `${id}land${k}`);
+    if (k === open && gap) { poles(s, [[out, y, z - .68], [gap[1], y, z - .68]], `${id}land${k}`); /* (on round the boards' end, where no rock holds him, and back to the flight that arrives: he ran out there and fell 24 m) */ poles(s, [[gap[0], y, z - .68], [end, y, z - .68], [end, y, z + .68], [flights[k]!.x - h - .06, y, z + .68]], `${id}land${k}`); } else poles(s, k % 2 ? [[out, y, z - .68], [out, y, z + .68]] : [...(k === open ? [] : [[out, y, z + .68] as V3]), [out, y, z - .68], [x - deep / 2 + 1.1, y, z + e * .68]], `${id}land${k}`);
     // (the lowest of the first street stands on two posts: its brace ran across his head as he arrived)
     if (!id && !k) for (const q of [-.6, .6]) s.tube([[out - .1, ROW, z + q], [out - .1, y - .28, z + q]], .07, OLD, 7);
-    else s.tube([[out - .2, y - .25, z], [rockAt(y - 2, z) + .1, y - 2, z]], .08, OLD, 7);
+    else s.tube([[out - .2, y - .25, z], [rockAt(y - 2, z) + .1, y - 2, z]], .08, OLD, 6);
   });
 }
 /** What he bumps into at the stair's landings: their rails, as they are drawn above. The city has none there, and he ran out through the drawn one */
-export const landingRails = ({ landings, open, gap }: Pick<Stair, 'landings' | 'open' | 'gap'>): Solid[] => landings.flatMap(({ x, z, y, deep }, k): Solid[] => {
+export const landingRails = ({ flights, turns, landings, open, gap }: Pick<Stair, 'landings' | 'open' | 'gap'> & Partial<Pick<Stair, 'flights' | 'turns'>>): Solid[] => landings.flatMap(({ x, z, y, deep }, k): Solid[] => {
   const out = x + deep / 2 - .1, inner = x - deep / 2 + 1.1, e = k % 2 ? 1 : -1, high = .54, box = (cx: number, cz: number, hx: number, hz: number): Solid => ({ x: cx, y: y + high, z: cz, hx, hy: high, hz, tone: 'wall' });
-  if (k === open && gap) return [[gap[1], out], [inner, gap[0]]].map(([a, b]) => box((a! + b!) / 2, z + e * .68, (b! - a!) / 2, .04));
+  if (k === open && gap) { const end = x - deep / 2 + .06, along = (a: number, b: number, side: number): Solid => box((a + b) / 2, z + side * .68, (b - a) / 2, .04); return [along(gap[1], out, e), along(end, gap[0], e), box(end, z, .04, .68), ...(flights && turns ? [along(end, flights[k]!.x - turns.wide / 2 - .06, -e)] : [])]; }
   return [...(k === open ? [] : [box(out, z, .04, .7)]), ...(k % 2 ? [] : [box((out + inner) / 2, z + e * .68, (out - inner) / 2, .04)])];
 });
 /** A great rope: three strands as thick as a thigh laid round each other, each of them ridged with yarns, bound in red every few metres, tied off below the first row round a log with stones on it */

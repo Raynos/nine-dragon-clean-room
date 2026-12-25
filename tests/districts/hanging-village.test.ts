@@ -1,5 +1,10 @@
 // The Hanging Village's first street: the way along the row stays free, its people and irons stand right, and it stays within what a district may cost.
 import { expect, test } from 'vitest';
+import { Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
+import { M } from '../../src/metrics';
+import { CodePad } from '../../src/move/climb-bot';
+import { Climber } from '../../src/move/climber';
 import { SHEDS, WALLS, YARD } from '../../src/districts/hanging-village/across';
 import { BELOW, BOARDS } from '../../src/districts/hanging-village/below';
 import { card } from '../../src/districts/hanging-village/card';
@@ -156,3 +161,10 @@ test('the broken stone beside the arrival stays out of the way, and sinks into t
   const { y: [y0, y1], z: [z0, z1] } = BEDS; for (let y = y0; y <= y1; y += .05) for (let z = z0; z <= z1; z += .05) expect(bedAt(y, z)).toBeLessThan(z < -131.4 ? .14 : NEAR);
   for (let z = z0; z <= z1; z += .1) expect(bedAt(y1, z)).toBeLessThan(0); for (let y = y0; y <= y1; y += .1) for (const z of [z0, z1]) expect(bedAt(y, z)).toBeLessThan(0);
 });
+// (from the ledge with the steel door one comes round the end of its rail and has to turn sharply on to the stair. Whoever ran on fell 24 m: mission 16, 24 December 2026)
+test('nobody runs out over the topmost landing beside the stair, and the stair itself is free', async () => {
+  const top = STAIR.landings[STAIR.open]!, flight = STAIR.flights[STAIR.open]!, boards = { x: top.x, y: top.y - .1, z: top.z, hx: top.deep / 2, hy: .1, hz: .75, tone: 'floor' as const }, place = new Place(await Physics.create(), { solids: [boards, ...shapes({ phone: false }).ground.solids], anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }); place.phys.step(); place.phys.refreshQueries();
+  /** he runs from the gap in the rail towards the flights' side, a little aslant as well */ const runs = (x: number, aside: number): number => { const h = new Climber(place, { x, y: top.y + .05, z: top.z - .1 }, 0), pad = new CodePad(); h.roams = true; for (let t = 0; t < 1.5; t += M.tick) { pad.now += M.tick; const look = { yaw: Math.atan2(aside, 1) + Math.PI, pitch: 0 }; pad.world(aside / Math.hypot(aside, 1), 1 / Math.hypot(aside, 1), look); h.tick(pad, look); place.phys.step(); } return h.pos.y; };
+  for (const x of [-178.9, -178.4, -177.9, -177.3, -176.9, -176.5, -176.1]) for (const aside of [-.4, 0]) expect(runs(x, aside), `from ${x}, aslant ${aside}`).toBeGreaterThan(top.y - .1);
+  expect(runs(flight.x, 0)).toBeLessThan(top.y - .5);
+}, 60_000);

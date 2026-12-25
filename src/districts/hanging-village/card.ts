@@ -4,7 +4,7 @@ import type { Card } from '../../zone/city/district';
 import { YARDS } from '../cliff-stair/where';
 import { HANGS } from '../last-stair/where';
 import { BELOW } from './below';
-import { SECOND, before } from './second';
+import { SECOND, STAIR, before } from './second';
 import { KITCHEN, MENDER } from './stall';
 import { HIDDEN } from './tops';
 import { ROW_END, STANDS as WHEEL } from '../village-wheel/where';
@@ -43,6 +43,8 @@ export const card: Card = {
   ],
   // the city's railing across the north end of the second street's topmost gallery: the stair comes up there (upper.ts)
   gone: [/* and its rail at the first row's end, where the wheel's basket stops */ ...(WHEEL ? [{ min: { x: -177, y: ROW + .2, z: -93.4 }, max: { x: -175.4, y: ROW + 2.2, z: -89.4 } }] : []), { min: { x: -176.53, y: 362.45, z: -156.3 }, max: { x: -174.52, y: 364.5, z: -154 } },
+    // the plain city's awnings over every third landing of both stairs, hidden and still solid: the arrow took them for floor, and he ran out over the end of one, down 24 m
+    ...[LANDINGS, STAIR.landings].flatMap((all) => all.filter((_, k) => k % 3 === 0).map(({ x, y, z }) => ({ min: { x: x - 1.95, y: y + 2.4, z: z - 1.1 }, max: { x: x + 1.95, y: y + 2.7, z: z + 1.1 } }))),
     // and the plain hut on the terrace beside it, hidden and still solid, right before the deck
     { min: { x: -180.6, y: 362.45, z: -141 }, max: { x: -173.1, y: 365.8, z: -133.7 } }],
   spots: {
