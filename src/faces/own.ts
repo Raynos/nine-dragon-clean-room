@@ -33,43 +33,60 @@ export class Pictures {
 
 /** as many moves as any face has, in fours */
 const MOST = 24;
-export interface Moves { /** made anew if the shape was given back and is drawn once more */ readonly picture: THREE.DataArrayTexture; count: number; wide: number; /** how far each is made */ much: Float32Array; /** how the head is turned: a shadow is thrown by the moved face as well */ skull: THREE.Matrix4 }
-const packed = new WeakMap<THREE.BufferGeometry, THREE.DataArrayTexture>();
-/** Functions of their own, and never one made in `pack`: that would hold the array beside it for as long as somebody listens. One did, and 443 of the 1,270 MB in the page's arrays after a
- *  walk through six districts were such arrays, though nobody could read them any more (23 December 2026) */
-const sent = (p: THREE.Texture): void => { p.onUpdate = null; (p.image as { data: unknown }).data = null; }, gone = ({ target: g }: { target: THREE.BufferGeometry }): void => { packed.get(g)?.dispose(); packed.delete(g); g.removeEventListener('dispose', gone); };
-/** All moves of a shape side by side, up to 23 MB for a head of hair: half floats, a move of 3 cm to within 0.02 mm (as in render/half-shapes.ts, which does it for three's own). Once they
- *  lie on the graphics card the page's copy goes. The moves themselves stay, packed (few.ts), for whoever is drawn again after his shape was given back */
-function pack(g: THREE.BufferGeometry, by: readonly THREE.BufferAttribute[], turn: readonly THREE.BufferAttribute[] | null, wide: number, high: number): THREE.DataArrayTexture {
-  const each = wide * high * 4, to = new Uint16Array(each * Math.max(1, by.length)), half = THREE.DataUtils.toHalfFloat, put = (all: THREE.BufferAttribute, from: number): void => {
-    const one = (i: number, x: number, y: number, z: number): void => { const at = from + i * 8; to[at] = half(x); to[at + 1] = half(y); to[at + 2] = half(z); };
-    if (all instanceof Few) all.each(one); else for (let i = 0; i < all.count; i++) one(i, all.getX(i), all.getY(i), all.getZ(i));
-  };
-  by.forEach((one, k) => { put(one, k * each); const n = turn?.[k]; if (n) put(n, k * each + 4); });
-  const picture = new THREE.DataArrayTexture(to, wide, high, Math.max(1, by.length)); picture.type = THREE.HalfFloatType; picture.needsUpdate = true; picture.onUpdate = sent; packed.set(g, picture); g.addEventListener('dispose', gone); return picture;
+export interface Moves { /** made anew if the shape was given back and is drawn once more */ readonly picture: THREE.DataTexture; count: number; /** how far each is made */ much: Float32Array; /** how the head is turned: a shadow is thrown by the moved face as well */ skull: THREE.Matrix4 }
+/** points in a row of the picture, and what a half float counts up to exactly, with room */
+const WIDE = 512, STEP = 1024;
+/** less than this nobody sees: a hundredth of a millimetre, and a twentieth of a degree of a normal's turn */
+export const LEAST = 1e-5, TURNS = 1e-3;
+interface Listed { data: Uint16Array<ArrayBuffer>; high: number; count: number }
+/** All moves of a shape as one list, point by point: first for every point where its own begin and how many there are, then those, each two texels: how far the point goes and by which move, and how its
+ *  normal turns. A point of the chin knows two or three of the twenty, one at the back of the head none. (As twenty whole tables side by side, nearly all of it zeros, they were 80 MB of a phone's graphics
+ *  chip round West Market and 90 of its page: 24 December 2026.) Half floats: a move of 3 cm to within 0.02 mm */
+function lists(by: readonly THREE.BufferAttribute[], turn: readonly THREE.BufferAttribute[] | null, points: number): Listed {
+  const who: number[] = [], how: number[] = [], much: number[] = [], many = new Uint16Array(points), at = new Int32Array(points), half = THREE.DataUtils.toHalfFloat;
+  by.forEach((one, k) => {
+    at.fill(-1);
+    const put = (all: THREE.BufferAttribute, from: number, least: number): void => {
+      const tell = (i: number, x: number, y: number, z: number): void => {
+        if (Math.abs(x) < least && Math.abs(y) < least && Math.abs(z) < least) return;
+        let e = at[i]!; if (e < 0) { e = at[i] = who.length; who.push(i); how.push(k); much.push(0, 0, 0, 0, 0, 0); many[i]!++; } much[e * 6 + from] = x; much[e * 6 + from + 1] = y; much[e * 6 + from + 2] = z;
+      };
+      if (all instanceof Few) all.each(tell); else for (let i = 0; i < all.count; i++) tell(i, all.getX(i), all.getY(i), all.getZ(i));
+    };
+    put(one, 0, LEAST); const n = turn?.[k]; if (n) put(n, 3, TURNS);
+  });
+  const all = points + who.length * 2, high = Math.max(1, Math.ceil(all / WIDE)), data = new Uint16Array(WIDE * high * 4), next = new Int32Array(points); let from = points;
+  if (all > STEP * 2048) throw new Error(`a shape with ${who.length} moved points: too many for its list`);
+  for (let i = 0; i < points; i++) { next[i] = from; data[i * 4] = half(from % STEP); data[i * 4 + 1] = half(Math.floor(from / STEP)); data[i * 4 + 2] = half(many[i]!); from += many[i]! * 2; }
+  who.forEach((i, e) => { const to = next[i]! * 4; next[i]! += 2; for (let c = 0; c < 3; c++) { data[to + c] = half(much[e * 6 + c]!); data[to + 4 + c] = half(much[e * 6 + 3 + c]!); } data[to + 3] = half(how[e]!); });
+  return { data, high, count: by.length };
+}
+const pictures = new WeakMap<THREE.BufferGeometry, THREE.DataTexture>();
+const gone = ({ target: g }: { target: THREE.BufferGeometry }): void => { pictures.get(g)?.dispose(); pictures.delete(g); g.removeEventListener('dispose', gone); };
+function pictureOf(g: THREE.BufferGeometry, { data, high }: Listed): THREE.DataTexture {
+  const had = pictures.get(g); if (had) return had;
+  const p = new THREE.DataTexture(data, WIDE, high, THREE.RGBAFormat, THREE.HalfFloatType); p.name = 'the moves of a face'; p.needsUpdate = true; pictures.set(g, p); g.addEventListener('dispose', gone); return p;
 }
 /** the moves of a shape as a picture, and the shape without them */
 export function movesOf(g: THREE.BufferGeometry, skull: THREE.Matrix4): Moves {
-  const by = (g.userData.by ??= g.morphAttributes.position ?? []) as THREE.BufferAttribute[], turn = (g.userData.turn ??= g.morphAttributes.normal ?? null) as THREE.BufferAttribute[] | null, points = g.attributes.position.count, wide = Math.min(4096, points * 2), high = Math.ceil(points * 2 / wide);
-  if (by.length > MOST) throw new Error(`a face with ${by.length} moves: at most ${MOST}`);
-  g.morphAttributes = {}; const get = (): THREE.DataArrayTexture => packed.get(g) ?? pack(g, by, turn, wide, high); get();
-  return { get picture() { return get(); }, count: by.length, wide, much: new Float32Array(MOST), skull };
+  const { position, normal } = g.morphAttributes; if ((position?.length ?? 0) > MOST) throw new Error(`a face with ${position!.length} moves: at most ${MOST}`);
+  /* (several can wear one shape: the first of them lists its moves) */ const all = (g.userData.listed ??= lists((position ?? []) as THREE.BufferAttribute[], (normal ?? null) as THREE.BufferAttribute[] | null, g.attributes.position.count)) as Listed;
+  g.morphAttributes = {}; pictureOf(g, all); return { get picture() { return pictureOf(g, all); }, count: all.count, much: new Float32Array(MOST), skull };
 }
 
-const LIKE = new THREE.DataArrayTexture(new Uint16Array(4), 1, 1, 1); LIKE.type = THREE.HalfFloatType; LIKE.needsUpdate = true;
+/** (nothing moves) */
+const LIKE = new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAFormat, THREE.HalfFloatType); LIKE.needsUpdate = true;
 const table = t.texture(LIKE); table.mergeable = false;
 const moves = (o: Drawn): Moves | undefined => o.object?.userData.moves as Moves | undefined;
-const count = t.uniform(0, 'int').onObjectUpdate((o: Drawn) => moves(o)?.count ?? 0), wide = t.uniform(1, 'int').onObjectUpdate((o: Drawn) => moves(o)?.wide ?? 1), skull = t.uniform(new THREE.Matrix4()).onObjectUpdate((o: Drawn) => moves(o)?.skull);
+const skull = t.uniform(new THREE.Matrix4()).onObjectUpdate((o: Drawn) => moves(o)?.skull);
 /** how far this point goes with the face, and how its normal turns */
 function moved(): { by: N; turn: N } {
-  const { int, ivec2 } = t, much = t.referenceBuffer('userData.moves.much', 'vec4', MOST / 4), by = t.vec3(0).toVar(), turn = t.vec3(0).toVar();
-  t.OnObjectUpdate((o: Drawn) => { const m = moves(o); if (m) table.value = m.picture; });
-  t.Loop({ start: int(0), end: count, type: 'int', condition: '<' }, ({ i }: { i: N }) => {
-    const w = much.element(i.div(4)).element(i.mod(4)).toVar();
-    t.If(w.notEqual(0), () => {
-      const read = (k: number): N => { const at = int(t.vertexIndex).mul(2).add(k), y = at.div(wide); return table.load(ivec2(at.sub(y.mul(wide)), y)).depth(i).xyz.mul(w); };
-      by.addAssign(read(0)); turn.addAssign(read(1));
-    });
+  const { int, ivec2 } = t, much = t.referenceBuffer('userData.moves.much', 'vec4', MOST / 4), by = t.vec3(0).toVar(), turn = t.vec3(0).toVar(), read = (i: N): N => table.load(ivec2(i.mod(WIDE), i.div(WIDE)));
+  t.OnObjectUpdate((o: Drawn) => { table.value = moves(o)?.picture ?? LIKE; });
+  const own = read(int(t.vertexIndex)).toVar(), from = int(own.x).add(int(own.y).mul(STEP)).toVar();
+  t.Loop({ start: int(0), end: int(own.z), type: 'int', condition: '<' }, ({ i }: { i: N }) => {
+    const at = from.add(i.mul(2)).toVar(), go = read(at).toVar(), k = int(go.w).toVar(), w = much.element(k.div(4)).element(k.mod(4)).toVar();
+    t.If(w.notEqual(0), () => { by.addAssign(go.xyz.mul(w)); turn.addAssign(read(at.add(1)).xyz.mul(w)); });
   });
   return { by, turn };
 }

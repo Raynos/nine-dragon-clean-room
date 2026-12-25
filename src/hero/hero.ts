@@ -13,12 +13,13 @@ import { bareArm, bareLeg } from './bare';
 import { bareChest } from './chest';
 import { ClothGeo, ClothGPU } from './cloth';
 import { ClothSim, type Capsule, type Frame } from './clothsim';
+import { tableOf } from '../faces/few';
 import { movesOf } from '../faces/own';
 import { heroMaterial, shadeMaterial, type HeroUniforms } from './materials';
 import { Animator } from './anim/animator';
 import { idleState, type GroundProbe, type HeroState } from './state';
 import { umbrellaGeo } from './props';
-import { buildHead, MORPHS, type HeadBuild, type HeadMarks } from './head';
+import { buildHead, MORPHS, type HeadMarks, type HeadWorn } from './head';
 import { faceTexture } from './facetex';
 import { gangWork } from './gang';
 import { mask } from './opera';
@@ -214,11 +215,11 @@ export class Hero {
     this.lastMs = performance.now() - t0;
   }
 
-  addSkinned(geo: Geo, material: THREE.Material, name: string, morphs?: Float32Array[], morphNormals?: Float32Array[] | null): THREE.SkinnedMesh {
+  addSkinned(geo: Geo, material: THREE.Material, name: string, morphs?: HeadWorn['morphs'], morphNormals?: HeadWorn['morphNormals']): THREE.SkinnedMesh {
     const bg = geo.toGeometry();
     if (morphs) {
-      bg.morphAttributes.position = morphs.map((m) => new THREE.Float32BufferAttribute(m, 3));
-      if (morphNormals) bg.morphAttributes.normal = morphNormals.map((m) => new THREE.Float32BufferAttribute(m, 3));
+      bg.morphAttributes.position = morphs.map(tableOf);
+      if (morphNormals) bg.morphAttributes.normal = morphNormals.map(tableOf);
       bg.morphTargetsRelative = true;
     }
     const mesh = new THREE.SkinnedMesh(bg, material);
@@ -250,7 +251,7 @@ export interface CreateOptions {
    * marks (sdf, uvOf, uvAt, hairline), which only the face's paint calls: so `head` from a worker needs `face` as well.
    * Its `geo` and `shade` must be `Geo` objects again by then (their arrays cross as they are; their methods do not).
    */
-  head?: HeadBuild;
+  head?: HeadWorn;
 }
 
 /**

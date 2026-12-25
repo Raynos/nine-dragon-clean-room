@@ -9,16 +9,18 @@ import { did } from '../core/works';
 import * as THREE from 'three/webgpu';
 import { COURIER_OUTFIT } from '../hero/garments';
 import type { GangRole } from '../hero/gang';
-import type { HeadBuild } from '../hero/head';
+import type { HeadWorn } from '../hero/head';
 import { HIM } from '../hero/him';
 import type { Tier } from '../hero/params';
+import { Few } from '../faces/few';
+import { LEAST, TURNS } from '../faces/own';
 import { headOf } from '../town/shared';
 import type { Made, Order } from '../town/tailor';
 import { Tailoring } from '../town/tailoring';
 
 export type Whose = Pick<GangRole, 'params' | 'seed' | 'outfit'>;
 /** as create() takes them */
-export interface Parts { head: HeadBuild; face: THREE.Texture }
+export interface Parts { head: HeadWorn; face: THREE.Texture }
 
 /** what the worker is asked for. `covered`: he gets a finished head (src/faces) over this one, so its face is only painted in case that never comes */
 export function orderOf({ params, seed, outfit }: Whose, tier: Tier, covered = false): Order {
@@ -29,7 +31,9 @@ export function orderOf({ params, seed, outfit }: Whose, tier: Tier, covered = f
 }
 
 let hands: Tailoring[] | null = null, turn = 0;
-const made = new Map<string, Promise<{ m: Made; face: THREE.Texture } | undefined>>();
+/** (his moves are held as what they are, some points that go somewhere: whole tables of every point were 46 MB of the page round West Market, and each man had a copy of his own besides, 24 December 2026) */
+interface Kept { m: Made; face: THREE.Texture; morphs: Few[]; normals: Few[] | null }
+const made = new Map<string, Promise<Kept | undefined>>();
 /** Undefined: there is no worker here, or it could not. create() then makes them itself, as it always has */
 export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): Promise<Parts | undefined> {
   if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') return undefined;
@@ -40,13 +44,14 @@ export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): 
       did('people');
       if (!m.face) return undefined;
       const face = new THREE.Texture(m.face as unknown as HTMLImageElement); face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = true;
-      return { m, face };
+      const few = (all: readonly Float32Array[], least: number): Few[] => all.map((x) => new Few(x, least)), { head } = m, morphs = few(head.morphs, LEAST), normals = head.normals ? few(head.normals, TURNS) : null; head.morphs = []; head.normals = null;
+      return { m, face, morphs, normals };
     }).catch((e: unknown) => { console.warn('a head is made on the page, not in a worker:', e); return undefined; }));
   }
   const all = await had; if (!all) return undefined; /* (his body is made of them next, in one go: 15 to 40 ms) */ await free();
   // (two men of one role share the painted face, and each has his own head)
-  const { head } = all.m, cut = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, (v as number[]).slice()])) as T;
-  return { face: all.face, head: headOf({ ...all.m, head: { ...head, geo: cut(head.geo), shade: head.shade && cut(head.shade), morphs: head.morphs.map((x) => x.slice()), normals: head.normals?.map((x) => x.slice()), marks: { ...head.marks } } }) };
+  const { m: { head }, morphs, normals } = all, cut = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, (v as number[]).slice()])) as T;
+  return { face: all.face, head: { ...headOf({ ...all.m, head: { ...head, geo: cut(head.geo), shade: head.shade && cut(head.shade), marks: { ...head.marks } } }), /* (nobody changes these) */ morphs, morphNormals: normals } };
 }
 /** the hero's own. `covered`: he gets his finished head afterwards */
 export const heroParts = (tier: Tier = 'hero', covered = true): Promise<Parts | undefined> => partsOf(HIM, tier, covered);

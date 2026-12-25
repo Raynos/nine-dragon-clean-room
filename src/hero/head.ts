@@ -10,6 +10,7 @@
 import { growHair, isCut, rootsOf } from './cuts';
 import { Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin } from './geo';
+import type { Few } from '../faces/few';
 import type { Body } from './body';
 import type { Outfit } from './garments';
 import type { BodyParams } from './params';
@@ -58,6 +59,8 @@ export interface HeadMarks {
   /** 0 a full head of hair .. 1 thin with age: the scalp shows through. */
   thin: number;
 }
+/** as a body wears it: of a move, x, y and z of every point, or only of those that go somewhere */
+export type HeadWorn = Omit<HeadBuild, 'morphs' | 'morphNormals'> & { morphs: readonly (Float32Array | Few)[]; morphNormals: readonly (Float32Array | Few)[] | null };
 export interface HeadBuild { geo: Geo; morphs: Float32Array[]; morphNormals: Float32Array[] | null; marks: HeadMarks; verts: number;
   /** The lids' shade on the eyes, for the close tiers: black, with its strength in the colour's alpha. Draw it see-through. */
   shade: Geo | null }
