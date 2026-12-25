@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { story as book } from '../../src/zone/book';
 import { Mmo } from '../../src/mmo/state';
 import { tracked } from '../../src/mmo/hud/quests';
-import { begun, early, fits, goesOn, inRoom, listed, NEXT, nextOf, offered, placeOf, waitsFor } from '../../src/zone/open/later';
+import { begun, early, fits, goesOn, inRoom, listed, waiting, NEXT, nextOf, offered, placeOf, waitsFor } from '../../src/zone/open/later';
 import { shownLevel } from '../../src/zone/quest';
 import { newStory, Quests, readStory } from '../../src/zone/quests';
 import { lies } from '../../src/zone/stories/lies';
@@ -50,6 +50,10 @@ describe('the side stories without the main quest', () => {
   it('the log lists what waits, once he has the level or has asked, and never one that he can have or has had', () => {
     expect(listed(at(1))).toEqual([]); const q = at(8); expect(listed(q).map((x) => x.id)).toEqual(['he-never-used-to-write', 'the-eleventh-guard']); expect(listed(q).every((x) => x.state === 'later' && !x.at)).toBe(true);
     q.raise('asked.the-polite-man'); expect(listed(q).map((x) => x.id)).toContain('the-polite-man'); q.save.over.push({ id: 'm1', how: 'done' }); expect(listed(q).map((x) => x.id)).not.toContain('the-eleventh-guard');
+  });
+  it('and it lists what he has begun, while its next part waits for the main quest', () => {
+    const q = at(5); expect(waiting(q)).toEqual([]); const id = 'the-odds', quest = q.book.get(id)!; expect(q.start(id)).toBe(true); expect(waiting(q), 'he can go on with it').toEqual([]); const i = quest.steps.findIndex((s) => s.waits); expect(i).toBeGreaterThan(0);
+    q.save.on[id] = quest.steps[i]!.id; expect(waiting(q).map((x) => [x.id, x.state, x.at])).toEqual([[id, 'later', null]]); expect(begun(q).map((x) => x.id)).not.toContain(id); q.save.over.push({ id: 'm6', how: 'done' }); expect(waiting(q)).toEqual([]); expect(begun(q).map((x) => x.id)).toContain(id);
   });
   it('what he had chosen comes back when a story that began on his way is over or rests, also once the page has been opened again', () => {
     const chosen = 'the-long-hour', other = 'the-windows-still-dark', sets = (): Quests => { const q = at(2); q.track(chosen); expect(q.start(other)).toBe(true); q.turns(other); expect(q.save.tracked).toBe(other); return q; };
