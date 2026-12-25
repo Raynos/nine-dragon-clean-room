@@ -18,7 +18,8 @@ import { asks } from '../chain/streets.mjs';
 
 const ID = process.env.MISSION ?? process.argv.find((x) => /^m\d+$/.test(x)) ?? 'm1', LEFT = join(import.meta.dirname, '../saves/left.json'), had = existsSync(LEFT) ? JSON.parse(readFileSync(LEFT, 'utf8')) : null, { HANDS_DIR, LEAVES, SLOW, WAY } = process.env;
 /** (tools/walk.mjs looks into the save's parts: they lie open in the file, and it writes them as the page does) */ const opened = (v) => { try { const o = JSON.parse(v); return JSON.stringify(o) === v ? o : v; } catch { return v; } };
-if (had) writeFileSync(LEFT, JSON.stringify({ ...had, kept: Object.fromEntries(Object.entries(had.kept).map(([k, v]) => [k, typeof v === 'string' ? opened(v) : v])) }));
+/* (whoever begins at the title gets this mark, and the title wipes a save without it: one from before there was one city. A mission in a build of its own is opened past the title, so its save has none, and mission 20 at the public address began at level 1. 25 December 2026) */ const WORLD = { 'test-one.world': 2 };
+if (had) writeFileSync(LEFT, JSON.stringify({ ...had, kept: { ...WORLD, ...Object.fromEntries(Object.entries(had.kept).map(([k, v]) => [k, typeof v === 'string' ? opened(v) : v])) } }));
 export const save = had ? 'left' : undefined, url = process.env.COMMIT ? '?stories=all' : '';
 /** hands that ask the running game's own modules come with a build of the same commit; the others lie beside the public game and are fetched into it */
 export const brings = process.env.COMMIT || BUILT.includes(ID) ? [HANDS_OF[ID][0]] : [];
