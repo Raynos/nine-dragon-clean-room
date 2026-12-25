@@ -147,3 +147,12 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=12000
         run: node_modules/.bin/vitest run --reporter=dot tests/zone/{trips,arrow-knows,road,camps-reached,district-camps,street-camps,climbs,hooks,levers,ways,ways-out,way-out,on-foot,gates-asked,hidden,streets-whole-1,streets-whole-2,streets-whole-3,tight-places,in-the-way,edges-across,reach,land,race-hoops,works,folds,quicker}.test.ts tests/districts
+      # (every floor of every column, and whoever does only what the arrow says: over the floors, down the stairs, and with his real body)
+      - name: Does the arrow lead there, and does every floor carry him?
+        if: always()
+        env:
+          WHOLE: 1
+          LEADS: 1
+          LOUD: 1
+          NODE_OPTIONS: --max-old-space-size=12000
+        run: node_modules/.bin/vitest run --maxWorkers=2 --disableConsoleIntercept --reporter=dot --testTimeout=1500000 tests/ground tests/zone/{floors-carry,arrow-leads,road-all,ledge-walk,arrow-down-1,arrow-down-2,arrow-down-3,room-arrow,story-the-wall,stories-way}.test.ts

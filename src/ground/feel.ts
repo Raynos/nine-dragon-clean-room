@@ -8,6 +8,8 @@ import { M } from '../metrics';
 import { DIRS, floorAt, MAX_FALL, PITCH, sides, STEP, type FlatData } from './flat-nav';
 
 const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
+/** m: how wide a crack between two floors may be that he walks over without noticing, his foot being round; and how much higher or lower its other side may lie */
+const CRACK = 0.36, LEVEL = 0.12, ACROSS = [[1, 0], [0, 1], [Math.SQRT1_2, Math.SQRT1_2], [Math.SQRT1_2, -Math.SQRT1_2]] as const;
 
 /** A flight of stairs so narrow that he only fits on its middle, where that lies between two lines of the grid: inside this box the floors are felt so far beside their line (m, less than half its pitch) */
 export interface Lane { min: Vec; max: Vec; dx: number; dz: number }
@@ -28,7 +30,13 @@ export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonl
   // room to stand: from a step's height up, so the next stair is not a wall
   const room = (x: number, y: number, z: number): boolean => !phys.world.intersectionWithShape({ x, y: y + M.stepHeight + 0.62, z }, NO_TURN, body, undefined, solid);
   // floor all round the feet: the very edge of a deck is no place to send anybody
-  const footing = (x: number, y: number, z: number): boolean => [[0.22, 0], [-0.22, 0], [0, 0.22], [0, -0.22]].every(([a, b]) => !!(phys.cast(x + a, y + M.stepHeight + 0.1, z + b, 0, -1, 0, 2 * M.stepHeight + 0.2) ?? phys.below(x + a, y + M.stepHeight + 0.1, z + b, 2 * M.stepHeight + 0.2)));
+  // (or a crack, and the floor goes on behind it. Between the main tower's stair and the streets round The Well one runs at the foot and at the head: the stair was an island, and on it the arrow lay 9 m under him, 25 December 2026)
+  const ground = (x: number, y: number, z: number): number | null => { const h = phys.cast(x, y + M.stepHeight + 0.1, z, 0, -1, 0, 2 * M.stepHeight + 0.2) ?? phys.below(x, y + M.stepHeight + 0.1, z, 2 * M.stepHeight + 0.2); return h ? y + M.stepHeight + 0.1 - h.t : null; };
+  const level = (x: number, y: number, z: number): boolean => { const g = ground(x, y, z); return g !== null && Math.abs(g - y) <= LEVEL; };
+  /** it lies in a crack: on two sides of it, right across from each other, the floor goes on */
+  const edge = (x: number, y: number, z: number, a: number, b: number): number => { for (let d = 0.02; d < CRACK; d += 0.03) if (level(x + a * d, y, z + b * d)) return d; return Infinity; };
+  const bridged = (x: number, y: number, z: number): boolean => ACROSS.some(([a, b]) => { const d = edge(x, y, z, a, b); return d < CRACK && d + edge(x, y, z, -a, -b) <= CRACK; });
+  const footing = (x: number, y: number, z: number): boolean => [[0.22, 0], [-0.22, 0], [0, 0.22], [0, -0.22]].every(([a, b]) => ground(x + a, y, z + b) !== null || bridged(x + a, y, z + b));
   // columns that stand on the side of an upright box, where a ray can fall between it and the next (Physics.below). Only they look twice
   const onSide = new Uint8Array(nx * nz), line = (v: number, from: number): number => { const i = Math.round((v - from) / PITCH); return Math.abs(from + i * PITCH - v) < 0.002 ? i : -1; };
   phys.world.forEachCollider((c) => {
@@ -38,7 +46,7 @@ export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonl
     for (const i of [line(p.x - e.x, min.x), line(p.x + e.x, min.x)]) if (i >= 0 && i < nx) for (let k = k0; k <= k1; k++) onSide[k * nx + i] = 1;
     for (const k of [line(p.z - e.z, min.z), line(p.z + e.z, min.z)]) if (k >= 0 && k < nz) for (let i = i0; i <= i1; i++) onSide[k * nx + i] = 1;
   });
-  const first = new Uint32Array(nx * nz + 1), ys: number[] = [], col: number[] = [];
+  const first = new Uint32Array(nx * nz + 1); let ys: number[] = [], col: number[] = [];
   for (let c = 0; c < nx * nz; c++) {
     const x = min.x + (c % nx) * PITCH, z = min.z + Math.floor(c / nx) * PITCH;
     for (let y = max.y; y > min.y;) {
@@ -54,6 +62,22 @@ export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonl
       for (const y of own.sort((a, b) => b - a)) { ys.push(y); col.push(c); }
     }
     first[c + 1] = ys.length;
+  }
+  // columns whose own ray falls into such a crack: their floor is that of its two sides
+  const over = new Map<number, number[]>();
+  for (let c = 0; c < nx * nz; c++) {
+    const i = c % nx, k = Math.floor(c / nx); if (!i || !k || i === nx - 1 || k === nz - 1) continue; const x = min.x + i * PITCH, z = min.z + k * PITCH, own = ys.slice(first[c], first[c + 1]);
+    for (const [dx, dz] of [[1, 0], [0, 1], [1, 1], [1, -1]] as const) {
+      const a = c - dx - dz * nx, b = c + dx + dz * nx;
+      for (let m = first[a]; m < first[a + 1]; m++) for (let n = first[b]; n < first[b + 1]; n++) {
+        if (Math.abs(ys[m] - ys[n]) > LEVEL) continue; const y = (ys[m] + ys[n]) / 2; if (own.some((q) => Math.abs(q - y) < 0.3)) continue;
+        if (bridged(x, y, z) && room(x, y, z) && footing(x, y, z)) { own.push(y); const its = over.get(c); if (its) its.push(y); else over.set(c, [y]); }
+      }
+    }
+  }
+  if (over.size) {
+    const was = ys, from = first.slice(); ys = []; col = [];
+    for (let c = 0; c < nx * nz; c++) { const more = over.get(c), its = was.slice(from[c], from[c + 1]); for (const y of more ? [...its, ...more].sort((a, b) => b - a) : its) { ys.push(y); col.push(c); } first[c + 1] = ys.length; }
   }
   const all: FlatData = { min, nx, nz, first, y: Float32Array.from(ys), drops: new Uint32Array(0) }, n = ys.length, side = sides(all, Uint32Array.from(col));
   const drops: number[] = [];
