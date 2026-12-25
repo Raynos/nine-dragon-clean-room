@@ -37,7 +37,7 @@ const urls = import.meta.glob('./files/*.ktx2', { query: '?url', import: 'defaul
 const KINDS = ['colour', 'relief'] as const, NONE = new Uint8Array(0);
 type Kind = (typeof KINDS)[number];
 type Steps = { data: Uint8Array; width: number; height: number }[];
-const got = async (url: string): Promise<Uint8Array<ArrayBuffer>> => { const r = await fetch(url); if (!r.ok) throw new Error(`a scanned surface: ${r.status}`); return new Uint8Array(await r.arrayBuffer()); };
+const got = async (url: string): Promise<Uint8Array<ArrayBuffer>> => { const r = await fetch(url); if (!r.ok) throw new Error(`a scanned surface did not come: ${r.status} for ${url}`); return new Uint8Array(await r.arrayBuffer()); };
 
 /** One picture's layers joined into one, step by step from the sharpest. Exported for its test. */
 export function place(into: { data: Uint8Array }[], from: { data: ArrayLike<number> }[], layer: number): void {
@@ -62,8 +62,16 @@ export function scansAhead(ids: readonly string[]): void {
   const urlsOf = lead.flatMap((id) => KINDS.map((kind) => urls[`./files/${id}.${kind}.ktx2`])).filter((u) => !!u).map((u) => first(u!));
   others = Promise.allSettled(urlsOf.map((u) => sent.get(u))).then(() => ((slow = mbit(urlsOf.map(fetched)) < SLOW) ? turn : undefined)).then(() => { asks(rest); });
 }
-/** (one that did not come ahead is asked for again) */
-const takes = (url: string): Promise<Uint8Array<ArrayBuffer>> => { const p = sent.get(url); sent.delete(url); return p ? p.catch(() => got(url)) : got(url); };
+/** (each has been asked for four times by then: pages/one/index.html) */
+const takes = (url: string): Promise<Uint8Array<ArrayBuffer>> => { const p = sent.get(url); sent.delete(url); return p ?? got(url); };
+/** One busy answer for one wall ended the whole start with "This page could not start" (24 December 2026). So up to MOST of them may be missing: the likest one that is here stands in for each, and it is asked for again after
+ *  these ms, the last of them over and over. With more missing it is the line, and the page opens anew */
+const MOST = 6, LATER: readonly number[] = [5000, 15000, 30000, 60000];
+/** the surface most like it among those that are here: of its own kind if there is one, then by colour */
+export function likest(id: string, here: ReadonlySet<string>): string | undefined {
+  const it = SCANS[layerOf(id)]!, far = (s: ScanSet): number => (s.kind === it.kind ? 0 : 10) + (!!s.grid === !!it.grid ? 0 : 1) + Math.hypot(...s.mean.map((c, i) => Math.sqrt(c) - Math.sqrt(it.mean[i]!)));
+  return SCANS.filter((s) => s.id !== id && here.has(s.id)).sort((a, b) => far(a) - far(b))[0]?.id;
+}
 
 export class Scans {
   readonly colour!: THREE.CompressedArrayTexture;
@@ -96,12 +104,29 @@ export class Scans {
   async add(ids: readonly string[]): Promise<void> { await this.all; await this.brings(ids); }
   private async brings(ids: readonly string[], one?: () => void): Promise<void> {
     const fresh = [...new Set(ids)].filter((id) => !this.here.has(id));
+    const late: { id: string; e: unknown }[] = [];
     await Promise.all(fresh.map(async (id, n) => {
       if (one && n >= LEAD) await others;
-      const layer = layerOf(id), [colour, relief] = await Promise.all(KINDS.map((kind) => this.fetch(id, kind)));
-      this.put('colour', colour, layer); this.put('relief', relief, layer);
-      this.here.add(id); one?.();
+      try { await this.takesIn(id); } catch (e) { late.push({ id, e }); return; } one?.();
     }));
+    if (!late.length) return; if (!this.here.size || late.length > MOST) throw late[0]!.e;
+    for (const { id, e } of late) { const as = likest(id, this.here)!; console.warn(`${id} is drawn as ${as} until it comes`, e); this.stands(id, as); void this.comesLate(id); }
+  }
+  private async takesIn(id: string): Promise<void> {
+    const layer = layerOf(id), [colour, relief] = await Promise.all(KINDS.map((kind) => this.fetch(id, kind)));
+    this.put('colour', colour, layer); this.put('relief', relief, layer); this.here.add(id);
+  }
+  /** `as` is drawn in its place. (The page's own copy of all layers stays until the last one is in) */
+  private stands(id: string, as: string): void {
+    const to = layerOf(id), from = layerOf(as);
+    for (const kind of KINDS) {
+      const into = this[kind], steps = into.mipmaps as unknown as Steps; for (const { data } of steps) { const size = data.length / SCANS.length; data.copyWithin(to * size, from * size, (from + 1) * size); }
+      if (this.sent.has(kind)) into.addLayerUpdate(to); into.needsUpdate = true;
+    }
+  }
+  private async comesLate(id: string): Promise<void> {
+    for (let n = 0; ; n++) { await new Promise((r) => { setTimeout(r, LATER[Math.min(n, LATER.length - 1)]); }); try { await this.takesIn(id); break; } catch { /* once more, later */ } }
+    /* (nobody could begin with the sharpest step while one was missing) */ this.sharpen();
   }
 
   private async fetch(id: string, kind: Kind): Promise<THREE.CompressedTexture> {

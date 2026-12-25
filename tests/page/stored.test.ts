@@ -29,7 +29,7 @@ it('does not keep an answer that was no file, and says so when the file is reall
   const q = page([404, 404]); expect((await q.fetch(HAIR)).status).toBe(404); expect(q.gone).toEqual(['filegone']);
 });
 it('waits and asks again while the server is busy, and keeps what the caller said', async () => {
-  const p = page([503, 200]), r = p.fetch(HAIR, { headers: { a: 'b' } }); await vi.advanceTimersByTimeAsync(1000); expect((await r).status).toBe(200); expect(p.asked.map((a) => a.cache)).toEqual(['force-cache', 'force-cache']); expect(p.asked[0]!.how!.headers).toEqual({ a: 'b' });
+  const p = page([503, 200]), r = p.fetch(HAIR, { headers: { a: 'b' } }); await vi.advanceTimersByTimeAsync(1000); expect((await r).status).toBe(200); expect(p.asked.map((a) => a.cache)).toEqual(['force-cache', 'reload']); expect(p.asked[0]!.how!.headers).toEqual({ a: 'b' });
 });
 it('asks four times for a file that is refused (503, 429) or breaks off, after 1, 3 and 8 s, and once for one that comes or is not there', async () => {
   for (const no of [503, 429, 0]) { const p = page([no, no, no, 200]), r = p.fetch(HAIR); for (const [ms, asked] of [[0, 1], [1000, 2], [2900, 2], [100, 3], [7900, 3], [100, 4]] as const) { await vi.advanceTimersByTimeAsync(ms); expect(p.asked, `${no}`).toHaveLength(asked); } expect((await r).status).toBe(200); }
