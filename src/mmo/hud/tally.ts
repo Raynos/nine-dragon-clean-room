@@ -10,6 +10,7 @@ export function tells({ from, men, xp, coins }: Tally): { who: string; xp: strin
 }
 
 /** what stands over the name of a job, a side story or a mission when it begins or ends */
-export function titled(n: { what: 'new' | 'done' | 'failed'; of?: 'mission' | 'story' }): string {
+export function titled(n: { what: 'new' | 'done' | 'failed' | 'rests'; of?: 'mission' | 'story' }): string {
+  /* (its next part waits for a mission: "Story done" stood over it, and it had only begun) */ if (n.what === 'rests') return 'Goes on later';
   const word = n.of === 'mission' ? 'Mission' : n.of === 'story' ? 'Story' : 'Contract'; return n.what === 'new' ? `New ${word.toLowerCase()}` : `${word} ${n.what}`;
 }

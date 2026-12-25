@@ -68,7 +68,7 @@ export type Note =
   | { type: 'loot'; name: string; count?: number; quality: Quality; picture?: PictureId }
   | { type: 'level'; level: number; /** what he can do now that he could not before: 'Rising Cut' */ gives: readonly string[] }
   | { type: 'zone'; name: string; under?: string; /** the levels of its foes */ levels?: readonly [number, number]; /** far above him, a few levels above him, or cut down to one above him or to his own level (hud/city-map.ts, `foesOf`) */ foes?: 'far' | 'above' | 'bites' | 'meets' | null }
-  | { type: 'task'; name: string; what: 'new' | 'done' | 'failed'; /** left out: a job from the board */ of?: 'mission' | 'story' }
+  | { type: 'task'; name: string; what: 'new' | 'done' | 'failed' | /** a side story whose next part comes only after a mission */ 'rests'; /** left out: a job from the board */ of?: 'mission' | 'story' }
   | { type: 'found'; name: string; /** 'Viewpoint', and how many of them he has now */ word: string; have?: number; of?: number }
   | { type: 'say'; text: string }
   /** he was down in the free city, and stands again */

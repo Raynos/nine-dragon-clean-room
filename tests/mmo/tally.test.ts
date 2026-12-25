@@ -17,6 +17,6 @@ it('tells the whole way on foot, in tens when it is far, and straight there with
   mmo.roads = [{ goal, at, long: 41.6 }]; expect(mmo.metres(goal, him)).toBe(42); mmo.roads = [{ goal, at, long: 1853 }]; expect(mmo.metres(goal, him)).toBe(1850); expect(mmo.metres({ x: 0, y: 0, z: 12 }, him)).toBe(12);
 });
 it('calls a mission a mission, a side story a story, and only a job from the board a contract', () => {
-  expect(titled({ what: 'done', of: 'mission' })).toBe('Mission done'); expect(titled({ what: 'done', of: 'story' })).toBe('Story done');
+  expect(titled({ what: 'done', of: 'mission' })).toBe('Mission done'); expect(titled({ what: 'done', of: 'story' })).toBe('Story done'); expect(titled({ what: 'rests', of: 'story' })).toBe('Goes on later');
   expect(titled({ what: 'new' })).toBe('New contract'); expect(titled({ what: 'failed' })).toBe('Contract failed');
 });
