@@ -7,7 +7,8 @@ import { Ride, drawn } from '../../core/rides';
 import { hash2 } from '../../core/rng';
 import { Shape, type Lamp, type Paint, type V3 } from '../../look/parts/shape';
 import { paper } from './flats';
-import { DECK, FERRY, WATER } from './where';
+import { baths } from '../../play/bath';
+import { BASIN, CANAL, DECK, FERRY, WATER } from './where';
 
 const { west, east, z: LANE, long, wide } = FERRY, half = long / 2, w = wide / 2, OLD: Paint = { scan: 'wood-dark', tint: [1, .74, .5], grime: .6, wet: .4 }, TAR: Paint = { scan: 'wood-dark', tint: [.34, .28, .24], grime: .7, wet: .8 }, BLUE: Paint = { scan: 'wood-dark', tint: [.42, 1.05, .95], grime: .6, wet: .55 }, ROPE: Paint = { scan: 'plain', tint: [.34, .26, .16], grime: .4 };
 /** m/s with somebody on it, and empty */ const PACE = 1.5, EMPTY = 3;
@@ -48,6 +49,8 @@ export function before(ride: Ride, p: { x: number; y: number; z: number }, ahead
 export function yields(ride: Ride, p: { x: number; y: number; z: number }, was: number, dt: number): number {
   if (!before(ride, p, TOUCHES)) return 0; if (was + dt < TURNS) return was + dt; if (ride.aboard === null) ride.place(ride.s, 1 - ride.to!); return 0;
 }
+/** he stands in the basin or the canal */
+export const wet = (p: { x: number; y: number; z: number }): boolean => p.y < DECK - .3 && p.y > WATER - 3 && [BASIN, CANAL].some((b) => p.x > b.x0 && p.x < b.x1 && p.z > b.z0 && p.z < b.z1);
 /** calls it to the landing he waits at; false: he waits at none, or it is there */
 export function calls(ride: Ride, p: { x: number; y: number; z: number }): boolean { if (ride.aboard !== null) return false; const i = [west, east].findIndex((x) => Math.abs(p.x - x) < WAITS && p.z > LANE + w - .3 && p.z < LANE + w + 3.4 && Math.abs(p.y - DECK) < 1.2); return i >= 0 && ride.at !== i && ride.send(ride.spec.stops[i]!.id); }
 export function ferry(): { /** the lantern on its bow post, where it is now */ lantern: Lamp; movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; begin(game: Game): Extra } {
@@ -56,10 +59,10 @@ export function ferry(): { /** the lantern on its bow post, where it is now */ l
   return {
     lantern, movers: [{ shape: raft(), at: (_, m) => { const { x, y, z } = at(); m.makeTranslation(x, y, z); hangs[0] = x + LANTERN[0]; hangs[1] = y + LANTERN[1]; hangs[2] = z + LANTERN[2]; } }],
     begin(game) {
-      const { phys } = game.fight, own: Ride = make(phys, game.hero.pos.x > (west + east) / 2 ? 1 : 0, (): boolean => own.aboard !== null, () => before(own, game.hero.pos)); ride = own; game.rides.rides.push(own); let went = false, stood = 0;
+      const { phys } = game.fight, own: Ride = make(phys, game.hero.pos.x > (west + east) / 2 ? 1 : 0, (): boolean => own.aboard !== null, () => before(own, game.hero.pos)); ride = own; game.rides.rides.push(own); let went = false, stood = 0; baths.add(wet);
       return {
         tick(dt = 1 / 60) { stood = yields(own, game.hero.pos, stood, dt); if (game.hero.grounded) calls(own, game.hero.pos); const goes = own.at === null; if (goes !== went && Math.hypot(game.hero.pos.x - at().x, game.hero.pos.z - LANE) < 25) game.sound(goes ? 'lever' : 'land_heavy', at()); went = goes; },
-        stop() { game.rides.rides.splice(game.rides.rides.indexOf(own), 1); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; },
+        stop() { baths.delete(wet); game.rides.rides.splice(game.rides.rides.indexOf(own), 1); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; },
       };
     },
   };

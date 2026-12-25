@@ -3,9 +3,10 @@
 import { expect, it } from 'vitest';
 import type { Mover } from '../../src/actors/mover';
 import type { Ride } from '../../src/core/rides';
-import { before, make, yields } from '../../src/districts/floating-market/ferry';
+import { before, make, wet, yields } from '../../src/districts/floating-market/ferry';
 import { ground } from '../../src/districts/floating-market/shapes';
 import { BASIN, BED, CANAL, DECK, FERRY } from '../../src/districts/floating-market/where';
+import { banked } from '../../src/play/bath';
 import { box, Hands, yard } from '../move/hands';
 
 /** He stands in the water and the raft comes from the other landing. `heeds`: 'always', 'late' (only once it has come up against him) or 'never'. Then he tries every way by himself */
@@ -24,3 +25,7 @@ it('it stands two metres short of whoever is in the water at its landing, he get
 }, 90_000);
 it('it goes back from whoever it has come up against', async () => { for (const [x, z] of BERTHS) expect((await out(x, z, 'late')).high, `${x}, ${z}`).toBeGreaterThan(DECK - .1); }, 90_000);
 it('and even from one that heeds nobody he gets out', async () => { const held: string[] = []; for (const [x, z] of BERTHS) if ((await out(x, z, 'never')).high < DECK - .1) held.push(`${x}, ${z}`); expect(held).toEqual([]); }, 90_000);
+it('whoever stands in the water has the bank before him at its wall, and none in the middle or on the quay', async () => {
+  const place = await yard([...ground(), box(-15, BED - .5, -90, 40, .5, 40)]), at = (x: number, y: number, z: number): [boolean, boolean] => { const p = { x, y, z }; return [wet(p), banked(place.phys, p)]; };
+  for (const [x, z] of BERTHS) expect(at(x, BED + .03, z > -79.9 ? z : -79.45), `${x}, ${z}`).toEqual([true, true]); expect(at(-11, BED + .03, -88)).toEqual([true, false]); expect(at(-12, DECK + .03, -77)[0]).toBe(false);
+});

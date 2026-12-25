@@ -16,6 +16,7 @@ import { apart } from '../../src/life/shelf';
 import { M } from '../../src/metrics';
 import { firstHints, lesson } from '../../src/play/first-hints';
 import { HintBox } from '../../src/play/hint-box';
+import { banked, bathed } from '../../src/play/bath';
 import { Stuck } from '../../src/play/hemmed';
 import { WeakCuts } from '../../src/play/weak-cuts';
 import { Hints, toldOn } from '../../src/play/hints';
@@ -328,7 +329,7 @@ async function boot(): Promise<void> {
     spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live() || veiled && !!amid);
     /* (not behind the big map: he sees no door there) */ const u = live() && !round.hud.map.on ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game); spent.tick(words.talking, playing);
-    if (game && live()) { hintsOf(game).tick(M.tick / game.hero.pace); weakOf(game).tick(M.tick); stuckOf(game).tick(M.tick, game.hero, !game.fight.fighting && !words.talking && !filmed, /* (only there the menu has "Unstuck") */ !!where && goes.place === 'city', !words.talking && !filmed, input.isHeld('attack') || input.isHeld('heavy') || input.isHeld('fire')); } if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
+    if (game && live()) { hintsOf(game).tick(M.tick / game.hero.pace); weakOf(game).tick(M.tick); stuckOf(game).tick(M.tick, game.hero, !game.fight.fighting && !words.talking && !filmed, /* (only there the menu has "Unstuck") */ !!where && goes.place === 'city', !words.talking && !filmed, input.isHeld('attack') || input.isHeld('heavy') || input.isHeld('fire'), bathed(game.hero.pos) ? () => banked(game!.fight.phys, game!.hero.pos) : null); } if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
   };
   let opening = 0, filmed = false;
   const frame = (dt: number): void => {

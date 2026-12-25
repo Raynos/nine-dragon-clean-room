@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { AGAIN, HANGS, STAYS, Stuck, TRIES, type Hemmed } from '../../src/play/hemmed';
+import { AGAIN, BATHES, HANGS, STAYS, Stuck, TRIES, type Hemmed } from '../../src/play/hemmed';
 
 const DT = 1 / 60;
 function open() {
@@ -29,3 +29,9 @@ it('says so in a fight, at once if he strikes there, and never in a scene or a t
 });
 it('says nothing of the menu where it has no such line', () => { const s = new Stuck(), h: Hemmed = { pos: { x: 0, y: 0, z: 0 }, st: 'move', push: { x: 0, z: 1 }, jumps: 0 }; for (let i = 0; i < 1800; i++) { h.push = { x: 0, z: i % 200 < 100 ? 1 : -1 }; s.tick(DT, h, true, false); } expect(s.now).toBeNull(); });
 it('is still in a fight, and on a rope or under the umbrella', () => { const a = open(); a.goes(TRIES, 0, false); a.goes(TRIES, 180, false); expect(a.s.now).toBeNull(); const b = open(); b.h.st = 'glide'; b.goes(TRIES, 0); b.goes(TRIES, 180); expect(b.s.now).toBeNull(); });
+it('tells whoever stands in the water under a bank how he gets out: once there is an edge before him, until he is out, in a fight as well', () => {
+  const { s, h } = open(); let edge = false; const bathes = (secs: number, wet = true, calm = true): void => { for (let t = 0; t < secs; t += DT) s.tick(DT, h, calm, true, true, false, wet ? () => edge : null); };
+  bathes(BATHES + 2); expect(s.now, 'far from every edge').toBeNull(); edge = true; bathes(.3); expect(s.now).toEqual({ id: 'bath', way: 'jump', say: 'Climb out' });
+  h.pos = { x: 9, y: 184, z: 0 }; edge = false; bathes(30, true, false); expect(s.now?.id, 'it stays while he is in it').toBe('bath'); bathes(DT, false); expect(s.now).toBeNull();
+  edge = true; bathes(BATHES - .1); expect(s.now, 'the next bath').toBeNull(); bathes(.2); expect(s.now?.id).toBe('bath');
+});
