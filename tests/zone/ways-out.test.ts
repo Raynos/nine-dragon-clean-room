@@ -14,3 +14,7 @@ it.each(CARDS.filter((c) => c.open && from(c.spots) && !NOT[c.id]).map((c) => c.
   const { at } = from(CARDS.find((c) => c.id === id)!.spots)!, a = all.nearest(at, 2.5); expect(a, 'a floor under him').not.toBeNull();
   /* (the nearest first. A way longer than the usual limit is still one) */ const way = [...ENDS].sort((p, q) => gap(a!, p) - gap(a!, q)).some((end) => { const w = all.path(a!, end, Infinity); return !!w && gap(w.at(-1) ?? a!, end) < 1; }); expect(way, `no way out from ${JSON.stringify(at)}`).toBe(true);
 }, 120_000);
+// The city's own stairs up its towers: on some a spot of floor was missing where the stair meets its gallery, too narrow for the felt grid, and the arrow led nobody down (25 December 2026)
+it.each([['Yard Stair', -97, 32, 175], ['Yard Stair, inside its gate', -98.5, 22, 185], ['Yard Stair, the second flight', -112, 32, 207.5], ['Scrap Yard', -74, 22, 172]] as const)('the landing at %s', (_, x, y, z) => {
+  const a = all.nearest({ x, y, z }, 1.5); expect(a, 'a floor under him').not.toBeNull(); expect([...ENDS].sort((p, q) => gap(a!, p) - gap(a!, q)).some((end) => { const w = all.path(a!, end, Infinity); return !!w && gap(w.at(-1) ?? a!, end) < 1; })).toBe(true);
+}, 120_000);
