@@ -14,6 +14,7 @@ import { offLedge, presses, REACH, rounds } from '../chain/rounds.mjs';
 import { counts } from '../chain/tumbles.mjs';
 import { watches } from '../chain/stands.mjs';
 import { watchesDrawn } from '../chain/drawn.mjs';
+import { asks } from '../chain/streets.mjs';
 
 const ID = process.env.MISSION ?? process.argv.find((x) => /^m\d+$/.test(x)) ?? 'm1', LEFT = join(import.meta.dirname, '../saves/left.json'), had = existsSync(LEFT) ? JSON.parse(readFileSync(LEFT, 'utf8')) : null, { HANDS_DIR, LEAVES, SLOW, WAY } = process.env;
 /** (tools/walk.mjs looks into the save's parts: they lie open in the file, and it writes them as the page does) */ const opened = (v) => { try { const o = JSON.parse(v); return JSON.stringify(o) === v ? o : v; } catch { return v; } };
@@ -108,13 +109,15 @@ function clock(w) {
   }, 5000); looks.unref?.(); return () => clearInterval(looks);
 }
 
+/** what stands in the streets because of what he did, beside what his story asks for (tools/chain/streets.mjs) */
+const street = async (w, when) => { const q = await w.p.evaluate(asks).catch(() => null); if (!q) return; w.say(`   in the streets because of him (${when}): ${q.stands.length} places${q.stands.length ? `: ${q.stands.join('; ').slice(0, 600)}` : ''}`); for (const x of q.unlike) w.say(`   NOT AS HIS STORY SAYS (${when}): ${x}`); };
 /** s without anything new until he gives up: he has gone nowhere, no beat and no step has come */
 const STUCK = 75, /** s: the same inside a beat. One lasts 150 s for whoever only stands there (the roof of mission 6), and was ended 2 s too soon */ BEAT = 200;
 const plays = [ID, 3000, async (w) => {
   const rings = clock(w); try { await played(w); } finally { rings(); }
 }];
 async function played(w) {
-  const [at, name] = await handsIn(w); await w.p.evaluate(counts); await w.p.evaluate(watches); await w.p.evaluate(watchesDrawn); let told = 0, misdrawn = 0, hung = null, ledge = null, stood = null, health = 100, played = 0, fell = 0, him = false, was = null, still = Date.now(), log = 0, falls = 0, drops = 0, tumbled = 0, caught = 0, looked = 0, waits = 0, waited = -1e9, downs = false, knows = 0, dropped = 0, rose = 0, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1, foes = 0, hint = null, through = { k: '', n: 0 }, freed = 0, nears = 0, leaves = 0, hands = null; const trail = [], looks = [], begun = Date.now(), turns = rounds();
+  const [at, name] = await handsIn(w); await w.p.evaluate(counts); await w.p.evaluate(watches); await w.p.evaluate(watchesDrawn); await street(w, 'he begins'); let told = 0, misdrawn = 0, hung = null, ledge = null, stood = null, health = 100, played = 0, fell = 0, him = false, was = null, still = Date.now(), log = 0, falls = 0, drops = 0, tumbled = 0, caught = 0, looked = 0, waits = 0, waited = -1e9, downs = false, knows = 0, dropped = 0, rose = 0, pressed = { word: '', at: -1e9, n: 0 }, been = '', deeds = '', off = 0, corner = null, moved = Date.now(), backs = 0, sides = 1, foes = 0, hint = null, through = { k: '', n: 0 }, freed = 0, nears = 0, leaves = 0, hands = null; const trail = [], looks = [], begun = Date.now(), turns = rounds();
   const starts = async () => { if (him) return; him = true; await w.p.evaluate(async ([a, n]) => { window.him = (await import(a))[n](); }, [at, name]); }, stops = async () => { if (!him) return; him = false; await w.p.evaluate(() => { window.him?.stop(); window.him = null; }); };
   const news = () => { still = Date.now(); };
   /* (to and fro over one corner is no headway: in mission 8 he did it for 2,300 s and nothing said so. A place counts as new until he has come to it four times within two minutes. 24 December 2026) */ const seen = new Map(), fresh = (q) => { const k = [q.x, q.y, q.z].map((v) => Math.round(v / 3)).join(), t = Date.now(), all = (seen.get(k) ?? []).filter((x) => t - x < 120_000); all.push(t); seen.set(k, all); return all.length < 4; };
@@ -201,6 +204,7 @@ async function played(w) {
   }
   { const d = await reads(w, () => window.hisDrawn && { ...window.hisDrawn }); if (d) w.say(`   drawn where they stand: ${d.looks} looks, ${d.all} places, of which ${d.moved} had moved since the look before; ${d.wrong.length ? `${d.wrong.length} THINGS DRAWN ELSEWHERE` : 'none drawn elsewhere'}`); }
   await stops(); const s = await reads(w, IS, ID); if (!w.check(`${ID} is over`, !!s?.done, `${((Date.now() - begun) / 1000).toFixed(0)} s, beaten ${falls} times, fallen ${tumbled} times${caught ? `, caught himself ${caught} times` : ''}${drops ? ` (set back ${drops} times)` : ''}; ${text(s)}`)) return;
+  await street(w, 'it is over; where he is near a place keeps its old face');
   // the film after it, and a word or two: then he is free
   for (const end = Date.now() + 90_000; Date.now() < end;) { const q = await reads(w, IS, ID); if (q?.roams && !q.talks && !q.veiled && !q.black && !q.down) break; if (q?.asks) await w.key('Digit1', 1800); else if (q?.talks) await w.key('KeyE'); await w.wait(500); }
   let n = await reads(w, IS, ID); w.check('and he is free', !!n?.roams, text(n)); for (const end = Date.now() + 15_000; Date.now() < end && !n?.mains.length;) { await w.wait(500); n = await reads(w, IS, ID); } w.check('the next goal is named within 15 s', !!n?.mains.length, n?.mains.join('; ') || 'nothing'); await w.wait(5000);
