@@ -399,7 +399,7 @@ export class Climber extends Mover {
   private stepsIn(speed: number): boolean {
     const p = this.pos, floor = (x: number, z: number): boolean => { const f = this.place.phys.cast(p.x + x, p.y + 0.3, p.z + z, 0, -1, 0, 0.3 + M.stepHeight); return !!f && f.t > 1e-3 && f.ny > 0.7; };
     if (speed > M.walkSpeed * 1.3 || floor(0, 0)) { this.leans = 0; return false; }
-    if ((this.leans += DT) < 0.12) return false;
+    /* (a wall stands where he would step: on the rim of a home in the east wall it pushed him against it for ever, and no key moved him) */ if ((this.leans += DT) < 0.12 || this.leans > 0.6) return false;
     let x = 0, z = 0;
     for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8, u = Math.sin(a), w = Math.cos(a); if (floor(u * 0.42, w * 0.42)) { x += u; z += w; } }
     const l = Math.hypot(x, z);

@@ -56,4 +56,9 @@ describe('nobody stands on air', () => {
     expect(stays(0, high + 0.05, 0)).toBeLessThan(0.05); expect(stays(0, high + 0.05, 20)).toBeLessThan(0.05); for (let i = 0; i < 9; i++) expect(stays(-20, 0.18 * (i + 1) + 0.1, i * 0.3 + 0.1)).toBeLessThan(0.1);
     const h = new Hands(place, { x: 20, y: 1.05, z: 0 }, {}, 0); h.stick(0.4, 0); expect(h.run(9, () => h.hero.pos.y < 0.2)).toBe(true); h.remove();
   });
+  it('but where a wall stands so that he can never step back, he walks off by his keys', async () => {
+    // (the rim of a home, 24 cm wide before its wall: 24 December 2026)
+    const place = await bare([floor(0), box(0, high / 2, 0, 3, high / 2, 3), box(0, high + 1.5, 0, 3, 1.5, 2.76)]), h = new Hands(place, { x: 0, y: high + 0.03, z: 3.12 }, {}, 0), { hero } = h; hero.roams = true; h.run(1);
+    expect(hero.pos.y).toBeGreaterThan(high - 0.1); h.stick(1, 0); expect(h.run(4, () => hero.pos.x > 1 || hero.pos.y < high - 1)).toBe(true); h.remove();
+  });
 });
