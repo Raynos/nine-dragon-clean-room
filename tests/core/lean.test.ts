@@ -1,6 +1,6 @@
 // He walks beside a wall on ground that leans, 3 to 30%, and never sticks, never goes into the wall and never leaves the ground (B6).
 import { describe, expect, it } from 'vitest';
-import type { BoxCol } from '../../src/core/physics';
+import { Physics, type BoxCol } from '../../src/core/physics';
 import { Bot, box, rig } from '../bot';
 import { leaning, walk } from './lean';
 
@@ -71,4 +71,9 @@ describe('along a wall', () => {
       expect(b.run(12, () => b.hero.pos.y > 52.8), `stick ${push} at ${hard}, got to ${b.hero.pos.y}`).toBe(true);
     }
   });
+});
+it('passes a solid\'s switch on only when it changes: told again, the library goes through the whole city', async () => {
+  const p = await Physics.create(), body = p.addStatic([{ x: 0, y: 0, z: 0, hx: 1, hy: 1, hz: 1 }]), c = body.collider(0), raw = (c as unknown as { colliderSet: { raw: object } }).colliderSet.raw; let n = 0;
+  const heard = new Proxy(raw, { get: (o, k) => { const v = Reflect.get(o, k) as unknown; if (k === 'coSetEnabled') n++; return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(o) : v; } }); (c as unknown as { colliderSet: { raw: object } }).colliderSet.raw = heard;
+  c.setEnabled(true); expect([n, c.isEnabled()]).toEqual([0, true]); c.setEnabled(false); c.setEnabled(false); expect([n, c.isEnabled()]).toEqual([1, false]); c.setEnabled(true); expect([n, c.isEnabled()]).toEqual([2, true]);
 });

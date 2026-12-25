@@ -39,6 +39,14 @@ const NO_TURN: Quat = { x: 0, y: 0, z: 0, w: 1 };
 /** a capsule this much thinner than the body feels its way about, so what the body brushes does not count; and it is lifted this far off the ground */
 const THIN = 0.02, LIFT = 0.1, /** under a ceiling lower than this over his head no step is taken (m) */ LOW = 0.1;
 
+/** Told once more what it is already, a solid or a body still counts as changed, and in the next step the library goes through all there are: 0.8 ms with the city's 55,000, in every step in
+ *  which a ride said again that its gate is open. Here only what changes is passed on */
+let once = false;
+function onlyOnce(): void {
+  if (once) return; once = true;
+  for (const p of [RAPIER.Collider.prototype, RAPIER.RigidBody.prototype] as { setEnabled(on: boolean): void; isEnabled(): boolean }[]) { const was = p.setEnabled; p.setEnabled = function (on) { if (this.isEnabled() !== on) was.call(this, on); }; }
+}
+
 // Concurrent init calls can each install a different Wasm instance. Objects
 // allocated in the first instance must never be freed through the second.
 let ready: ReturnType<typeof RAPIER.init> | undefined;
@@ -62,7 +70,7 @@ export class Physics {
   private readonly floors = new WeakMap<RAPIER.Collider, Floor>();
 
   /** its engine is there, without a world yet */
-  static async ready(): Promise<void> { await (ready ??= RAPIER.init().catch(error => { ready = undefined; throw error; })); }
+  static async ready(): Promise<void> { await (ready ??= RAPIER.init().then(onlyOnce).catch(error => { ready = undefined; throw error; })); }
   static async create(): Promise<Physics> {
     await Physics.ready();
     const p = new Physics();
