@@ -9,7 +9,7 @@ import { bayOf, fence, railsOf } from './fronts';
 import { stops } from './put';
 import { STANDS } from './rooms';
 import { block, shaft, shaftSolids } from './shaft';
-import { BAYS, CEILING, DEEP, FENCE, HOUSES, LATE, NEXT, RAIL, ROOMS_AT, SKIN, on, tradeOf, turnOf } from './where';
+import { AT, BAYS, CEILING, DEEP, FENCE, HOUSES, LATE, NEXT, RAIL, ROOMS_AT, SKIN, on, tradeOf, turnOf } from './where';
 
 /** the street's own: fronts, rooms, the rail */
 function street(): Solid[] {
@@ -26,5 +26,5 @@ export const solids = (): Solid[] => [...street(), ...shaftSolids()];
 export const shapes: Shapes = ({ phone }) => {
   const parts = { cloth: new Shape(), wire: new Shape(), glass: new Shape() }, cloth = new Shape(), light: Turned[] = []; for (const bay of BAYS) bayOf(parts[tradeOf(bay)], bay); fence(parts.glass); shaft(parts, cloth, phone);
   for (const bay of BAYS) { const a = turnOf(bay) * RAD, wall = (y0: number, y1: number, z: number): void => { const [x, y, q] = on(bay, 0, (y0 + y1) / 2, z); light.push({ x, y, z: q, hx: HALF, hy: (y1 - y0) / 2, hz: .12, yaw: a }); }; if (ROOMS_AT[bay]) { wall(CEILING, NEXT, -.15); const [x, y, z] = on(bay, 0, CEILING + .1, -3); light.push({ x, y, z, hx: 2.4, hy: .12, hz: 2.9, yaw: a }); } else wall(0, Math.min(HOUSES[bay]![0], NEXT), -.15); }
-  return { look: { shapes: { 'spiral-cloth': parts.cloth, 'spiral-wire': parts.wire, 'spiral-glass': parts.glass, 'spiral-hung': cloth } }, lamps: [parts.cloth, parts.wire, parts.glass].flatMap((s) => s.lamps), solids: light, ground: { solids: solids() }, prints: [] };
+  return { look: { shapes: { 'spiral-cloth': parts.cloth, 'spiral-wire': parts.wire, 'spiral-glass': parts.glass, 'spiral-hung': cloth } }, lamps: [parts.cloth, parts.wire, parts.glass].flatMap((s) => s.lamps), solids: light, at: AT, ground: { solids: solids() }, prints: [] };
 };

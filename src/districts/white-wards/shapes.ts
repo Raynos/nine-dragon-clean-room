@@ -10,7 +10,7 @@ import { BELOW, STANDING, WITHIN } from './below';
 import { FRONTS, farFronts, front, mouth, type Front, type Kit } from './front';
 import { rises } from '../ring-rail';
 import { RAIL, TOP, clothe, rail, porch, porchSolids } from './tower';
-import { HALF, RAD, aside, on, turnOf } from './where';
+import { AT, HALF, RAD, aside, on, turnOf } from './where';
 
 /** a solid box in a bay's own metres */
 function block(bay: number, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, more: Partial<Solid> = {}, turn = 0): Solid {
@@ -49,5 +49,5 @@ export const shapes = (({ phone, first = false }: { readonly phone: boolean; rea
   for (const [i, [a, b, y, w]] of ([[2, 11, 6.4, 8.2], [5, 16, 7.6, 5.4], [-1, 8, 8.6, 7], [10, 19, 6.8, 5.2], [-8, 3, 6, 4.6], [-16, -5, 7, 7]] as const).entries()) line(cloth, street, up(a, y), up(b, w), { seed: 20 + i, near: 0, only: ['linen', 'sheet', 'blouse', 'linen', 'towel', 'dress'], smooth: 0.6 });
   if (!phone) for (const bay of [0, 4, 10, 13, 15, 18, 21].filter((q) => q <= to)) { const at = on(bay, 0, bay === 4 ? 6.75 : 6.7, 0.05), t = turnOf(bay), s = bay <= 13 ? street : far; cloth.at(at, t, () => s.at(at, t, () => poles(cloth, s, { seed: bay + 5, near: 0, wide: 3.6, out: 1.0, rows: 1, only: 'whites' }))); }
   for (const f of first ? FRONTS : [...BELOW, ...FRONTS]) { const a = turnOf(f.bay) * RAD, h = mouth(f)!, wall = (x0: number, x1: number, y0: number, y1: number, zz = -0.15): void => { const [x, y, z] = on(f.bay, (x0 + x1) / 2, (y0 + y1) / 2, zz); light.push({ x, y, z, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: 0.12, yaw: a }); }; wall(-HALF, HALF, h[3], TOP); if (h[1] > 0) wall(-HALF, HALF, 0, h[1]); if (h[2] < HALF - 1) wall(h[2], HALF, 0, h[3]); if (f.kind === 'open') { const [x, y, z] = on(f.bay, 0, 3.6, -3); light.push({ x, y, z, hx: aside(-3), hy: 0.12, hz: 2.9, yaw: a }); } }
-  return { look: { shapes: { 'wards-tower': tower, 'wards-street': street, 'wards-rooms': rooms, 'wards-far': far, 'wards-air': glow.air, 'wards-cold': glow.cold, 'wards-tooth': glow.tooth, 'wards-eye': glow.eye, 'wards-foot': glow.foot }, cloth }, lamps: [tower, street, rooms, far].flatMap((s) => s.lamps), solids: light, ground: { solids: solids(first) }, prints: [] };
+  return { look: { shapes: { 'wards-tower': tower, 'wards-street': street, 'wards-rooms': rooms, 'wards-far': far, 'wards-air': glow.air, 'wards-cold': glow.cold, 'wards-tooth': glow.tooth, 'wards-eye': glow.eye, 'wards-foot': glow.foot }, cloth }, lamps: [tower, street, rooms, far].flatMap((s) => s.lamps), solids: light, at: AT, ground: { solids: solids(first) }, prints: [] };
 }) satisfies Shapes;

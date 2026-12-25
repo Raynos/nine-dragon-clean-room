@@ -6,7 +6,7 @@ import { ball, hung, plain, turned } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
 import { BRASS, COATS, DARK, DYES, IRON, OLD, TUBES, WOOD } from '../ring-foot/paint';
 import { block, rail } from '../ring-foot/shaft';
-import { on, turnOf } from '../ring-foot/where';
+import { AT, on, turnOf } from '../ring-foot/where';
 import { BAY, FAR, HALF, POSTS, ROOFED, STALL, TOP, TRUSS, WINCH } from './where';
 
 const PAPER = [[1, .3, .1], [1, .55, .16], [.95, .8, .5]] as const, OPEN = [[TRUSS, ROOFED[1]], [ROOFED[0], FAR]] as const;
@@ -29,4 +29,4 @@ export const solids = (): Solid[] => [
   block(BAY, -HALF - .1, HALF + .1, -.1, TOP, FAR, TRUSS, 'floor'), ...OPEN.flatMap(([a, b]) => [-HALF, HALF].map((x) => block(BAY, x - .05, x + .05, -.1, TOP + 1.13, b, a))), ...[-HALF, HALF].map((x) => block(BAY, x - .08, x + .08, -.1, 3.1, ROOFED[0], ROOFED[1])),
   block(BAY, -HALF - .5, HALF + .5, 3.35, 3.5, ROOFED[0], ROOFED[1]), block(BAY, STALL.x0 - .08, STALL.x1 + .04, 0, STALL.high + .05, STALL.z0 - .06, STALL.z1 + .06), block(BAY, WINCH.x0, WINCH.x1, 0, WINCH.high, WINCH.z0, WINCH.z1),
 ];
-export const shapes: Shapes = () => { const s = new Shape(); s.at(on(BAY, 0, 0, 0), turnOf(BAY), () => draw(s)); return { look: { shapes: { 'lamp-bridge': s } }, lamps: s.lamps, solids: [], ground: { solids: solids() }, prints: [] }; };
+export const shapes: Shapes = () => { const s = new Shape(); s.at(on(BAY, 0, 0, 0), turnOf(BAY), () => draw(s)); return { look: { shapes: { 'lamp-bridge': s } }, lamps: s.lamps, solids: [], at: AT, ground: { solids: solids() }, prints: [] }; };

@@ -13,7 +13,7 @@ export const STALLS: readonly { id: 'noodles' | 'tea' | 'bench'; road: Road; z: 
 /** the front of a counter lies so far from the road's middle (m) */
 const FRONT = .35, WOOD: Paint = { scan: 'wood-dark', tint: [1.9, 1.45, 1.1], wet: .15, grime: .4 }, TIN: Paint = { scan: 'roof-tin', tint: [1.1, .8, .62], wet: .5, grime: .45 }, UNDER: Paint = { scan: 'wood-planks', tint: [1.5, 1.2, .95], wet: 0, grime: .3 };
 /** the two wide counters stand this much to the north of their gap's middle (m): south of them the road turns in, and he has to get round the corner */
-const ASIDE = { noodles: .2, tea: 0, bench: .3 } as const;
+const ASIDE = { noodles: .3, tea: 0, bench: .3 } as const;
 /** half of a counter: along the road and across it (m), as it is drawn */
 const HALVES = { noodles: [1.13, .42], tea: [.62, .4], bench: [.95, .33] } as const;
 type Put = readonly [name: string, at: V3, turn?: number];

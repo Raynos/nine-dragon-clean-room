@@ -8,7 +8,7 @@ import { mouth } from '../white-wards/front';
 import { rises } from '../ring-rail';
 import { RAIL, TOP as SKIN } from '../white-wards/tower';
 import { BOILERS, LINEN, POSTS, UP, crown, runs, type Run } from './crown';
-import { CRATES, CROWN, FIRST, FOOT, H, HALF, IN, LANDING, LAST, LEG, LEGS, RAD, STEP, STILTS, TOP, half, on, outOf, turnOf } from './where';
+import { AT, CRATES, CROWN, FIRST, FOOT, H, HALF, IN, LANDING, LAST, LEG, LEGS, RAD, STEP, STILTS, TOP, half, on, outOf, turnOf } from './where';
 import { bodies } from './props';
 import { FRONTS, LOW, ROOM_STANDS, street } from './street';
 
@@ -53,6 +53,6 @@ export const shapes: Shapes = () => {
   street({ s: wards, glow }); crown(b);
   const stands = (bay: number, x: number, y0: number, y1: number, z0: number, z1: number): void => { const [px, y, pz] = on(bay, 0, (y0 + y1) / 2, (z0 + z1) / 2); light.push({ x: px, y, z: pz, hx: x, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, yaw: turnOf(bay) * RAD }); };
   for (const f of FRONTS) { stands(f.bay, HALF, mouth(f)![3], SKIN, -.3, 0); if (f.kind !== 'yard') stands(f.bay, HALF, 0, mouth(f)![3], -.3, 0); } for (const bay of LOW) stands(bay, HALF, 4.7, SKIN + .1, -6.1, -.3); for (const bay of CROWN) { stands(bay, half(-9), H - .3, H, outOf(bay), IN); if (STILTS[bay]) stands(bay, 3.74, FOOT, FOOT + STILTS[bay], -10.1, -5.7); }
-  return { look: { shapes: { 'ring-above': wards, 'ring-crown': b.walls, 'ring-air': glow.air, 'ring-cold': glow.cold }, cloth: b.washing, goods: b.goods, green: b.leaves }, lamps: [...wards.lamps, ...b.walls.lamps], solids: light, ground: { solids: solids() }, prints: [] };
+  return { look: { shapes: { 'ring-above': wards, 'ring-crown': b.walls, 'ring-air': glow.air, 'ring-cold': glow.cold }, cloth: b.washing, goods: b.goods, green: b.leaves }, lamps: [...wards.lamps, ...b.walls.lamps], solids: light, at: AT, ground: { solids: solids() }, prints: [] };
 };
 export { FIRST };

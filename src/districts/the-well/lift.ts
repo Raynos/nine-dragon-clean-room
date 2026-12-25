@@ -4,6 +4,7 @@ import type { Solid } from '../../core/place';
 import { WARM, lantern, rail } from '../../look/parts/parts';
 import { P, type Paint, type V3 } from '../../look/hall/paints';
 import type { Set4 } from './own';
+import { CROOKED } from './where';
 
 type At = readonly [x: number, z: number];
 /** half the platform; how thick it is; the gangway from the bridge's middle line to the platform's side, and half its width; from the bridge's middle line to its edge */
@@ -20,12 +21,16 @@ export const DROPS: readonly { a: At; b: At; out: At; /** nothing stands there: 
   ...SIDES, { a: [-half, half], b: [LAND[0], half], out: [0, 1] }, { a: [LAND[1], half], b: [half, half], out: [0, 1] },
   { a: [-half, -half], b: [half, -half], out: [0, -1] }, { a: [half, -half], b: [half, half], out: [1, 0] }, { a: [-half, -half], b: [-half, half], out: [-1, 0], open: true },
 ];
+/** An iron plate over the joint at each end of the crooked bridge. The city leaves a gap there as wide as a foot: he steps over it, but no way on foot led across, and from here the arrow went down the shaft */
+export const JOINT = { back: 1.3, on: 0.9, wide: 1.1, thick: 0.03, top: 0.014 } as const;
+const JOINTS = ([[0, 1], [-1, -2]] as const).map(([i, k]) => { const a = CROOKED.at(i)!, b = CROOKED.at(k)!; return { at: a, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]) }; });
 const turned = (yaw: number) => ({ x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) });
 /** a thin box over that line, whose own +z is the drop's side */
 const over = ({ a, b, out }: (typeof DROPS)[number], low: number, high: number, thin: number): Omit<Solid, 'tone'> => ({ x: (a[0] + b[0]) / 2, y: (low + high) / 2, z: (a[1] + b[1]) / 2, hx: Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 + 0.05, hy: (high - low) / 2, hz: thin, rot: turned(Math.atan2(out[0], out[1])) });
 export function liftSolids(): Solid[] {
-  const deck = PLATFORM.bridge - 0.1, end = (SIDES[0]!.b[1] - from[1]) / ALONG[1] + 0.9, mid = way((deck + end) / 2, 0);
+  const deck = PLATFORM.bridge - 0.1, end = (SIDES[0]!.b[1] - from[1]) / ALONG[1] + 0.9, mid = way((deck + end) / 2, 0), { back, on, wide: broad, thick: thin, top } = JOINT, mean = (on - back) / 2;
   return [
+    ...JOINTS.map(({ at, yaw }): Solid => ({ x: at[0] + Math.sin(yaw) * mean, y: top - thin / 2, z: at[1] + Math.cos(yaw) * mean, hx: broad, hy: thin / 2, hz: (on + back) / 2, rot: turned(yaw), tone: 'floor', floor: 'metal' })),
     { x: 0, y: -thick / 2, z: 0, hx: half, hy: thick / 2, hz: half, tone: 'floor', floor: 'wood' }, { x: mid[0], y: -0.075, z: mid[1], hx: wide, hy: 0.07, hz: (end - deck) / 2, rot: turned(TURN), tone: 'floor', floor: 'wood' },
     // (a rail or a chain he can stand at; and over it what nobody sees, so that a jump does not end in the depth)
     ...DROPS.flatMap((d): Solid[] => [...(d.open ? [] : [{ ...over(d, 0, PLATFORM.high, 0.05), tone: 'wall' } as Solid]), { ...over(d, d.open ? 0 : PLATFORM.high, OVER, 0.06), tone: 'wall', edge: 1 }]),
@@ -45,6 +50,7 @@ export function lift(s: Set4): void {
   const high = (p: At, y = 0): V3 => [p[0], y, p[1]], end = (SIDES[0]!.b[1] - from[1]) / ALONG[1], deg = (TURN * 180) / Math.PI;
   shape.at([from[0], 0, from[1]], deg, () => { for (const x of [-0.7, 0.7]) shape.box([x - 0.06, -0.24, PLATFORM.bridge - 0.2], [x + 0.06, -0.06, end - 0.1], IRON); const m = Math.floor((end - 0.4 - PLATFORM.bridge) / 0.24); for (let k = 0; k < m; k++) { const z = PLATFORM.bridge - 0.1 + k * 0.24; shape.box([-wide, -0.06, z], [wide, -0.004, z + 0.225], k % 5 === 2 ? WORN : BOARDS, { bevel: 0.005 }); } });
   shape.box([LAND[0] + 0.05, -0.02, half - 0.25], [LAND[1] - 0.05, 0.014, half + 0.42], IRON, { bevel: 0.006 });
+  for (const { at, yaw } of JOINTS) shape.at([at[0], 0, at[1]], (yaw * 180) / Math.PI, () => { shape.box([-JOINT.wide, JOINT.top - JOINT.thick, -JOINT.back], [JOINT.wide, JOINT.top, JOINT.on], IRON, { bevel: 0.006 }); });
   for (const { a, b } of SIDES) rail(shape, [high(a), high(b)]);
   const [lx, lz] = way(PLATFORM.bridge + 0.1, wide + 0.12); shape.tube([[lx, 0, lz], [lx, 2.3, lz], [lx + 0.3, 2.45, lz]], 0.03, IRON, 6); shape.at([lx + 0.3, 2.12, lz], 0, () => { lantern(shape, { size: 0.26, colour: [1, 0.42, 0.14] }); }); shape.lamp({ at: [lx + 0.3, 1.95, lz], colour: WARM, power: 14, reach: 7, kind: 'lamp' });
   // a work lamp on the corner post of the open side, turned to where the counterweight comes past: he has to see it come

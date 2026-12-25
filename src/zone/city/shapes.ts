@@ -8,6 +8,7 @@
 //
 // The same function runs in both: in the worker if there is one, else here. What comes back is only to be looked at: nobody can draw on it any more.
 import * as THREE from 'three/webgpu';
+import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
 import { finely } from '../../draw/tiles';
 import { drawn, plain, type Plain } from '../../look/far/cells';
@@ -18,7 +19,7 @@ import { didNotCome } from './again';
 import { CARDS, FENCE, foughtIn, settle, settledBy, type Looks } from './district';
 import type { RoofRow } from './roofs';
 
-export interface Drawn extends Pick<Looks, 'solids' | 'lamps'> { look: Omit<NonNullable<Looks['look']>, 'movers'>; ground: { solids: Solid[] }; /** the street's painted signs, for streetThings */ prints: StreetPrint[];
+export interface Drawn extends Pick<Looks, 'solids' | 'lamps'> { look: Omit<NonNullable<Looks['look']>, 'movers'>; /** where its zero lies in the city, if not at 0, 0, 0: the same as its look's (district.ts, Looks.at). The walking floors are felt from here (bake.ts) */ at?: Vec; ground: { solids: Solid[] }; /** the street's painted signs, for streetThings */ prints: StreetPrint[];
   /** What can move or change while he is there, each by its name: it is not cut into tiles, and stays the look's own */ loose?: { name: string; shape: Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> & { build(): THREE.BufferGeometry } }[];
   /** goods and cloth of which parts come and go (Kept.of) */ kept?: Record<string, Parted>; /** how all that stands */ standing?: [name: string, look: string][] }
 /** `breaks`: a mission is fought there that he has before him (`fought` on its card), so what it changes has to come loose */

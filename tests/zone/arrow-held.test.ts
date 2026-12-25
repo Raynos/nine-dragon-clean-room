@@ -2,6 +2,7 @@
 // along those ways, and wherever it touches something the real body runs over it, by nothing but the arrow: straight at it, never a step aside. (24 December 2026: 405 places, 53 of them for good)
 //   HELD=1 npx vitest run tests/zone/arrow-held.test.ts
 //   WAYS=<file> other floors than the game's; PAIRS=<file> writes from where to where he ran; AGAIN=<file> has him run those of an earlier list instead of finding places
+import { placed } from '../../src/zone/city/bake';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import RAPIER from '@dimforge/rapier3d-compat';
@@ -39,7 +40,7 @@ it.skipIf(!env.HELD || !existsSync(path))('the arrow leads him against nothing s
   const nav = new TileNav(), ways = new Ways(zipped(env.WAYS ?? `src/zone/city/ways/${now.city}.ways`)); for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
   // everything that is solid: the city's blocks, what each open district sets in, and the land
   const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file, EVERY); const set: Solid[] = [], all = [...builtCity(file, places as never).geo.solids] as Solid[], add = (more: readonly Solid[]): void => { for (const b of more) if (!b.edge) all.push(b); };
-  for (const { id, open } of EVERY) if (open) { const its = ((await SHAPES[`../../src/districts/${id}/shapes.ts`]?.())?.({ phone: false }).ground.solids ?? []).filter((b) => !b.edge); set.push(...its); add(its); } for (const get of Object.values(FLOORS)) add((await get()).floors()); for (const [f, get] of Object.entries(BODIES)) if (f.includes(`/${now.city}/`)) add((await get()).map(bodyOf));
+  for (const { id, open } of EVERY) if (open) { const made = (await SHAPES[`../../src/districts/${id}/shapes.ts`]?.())?.({ phone: false }), its = made ? placed(made) : []; set.push(...its); add(its); } for (const get of Object.values(FLOORS)) add((await get()).floors()); for (const [f, get] of Object.entries(BODIES)) if (f.includes(`/${now.city}/`)) add((await get()).map(bodyOf));
   /* (and the low walls beside the theatre's steps, which only the page puts up) */ all.push(...STOOP.map((b) => ({ ...inCity(b), tone: 'wall' }) as Solid)); const place = new Place(await Physics.create(), { solids: all, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }), { phys } = place; for (const [, tris] of unpackLand(zipped(`src/zone/city/land/${now.city}.land`))) phys.addStatic([], tris); phys.step(); phys.refreshQueries();
   const body = new RAPIER.Capsule(0.32, M.bodyRadius - 0.02), solid = groups(0xffff, G_WORLD | G_PLATFORM), none = { x: 0, y: 0, z: 0, w: 1 }, up = M.stepHeight + .62, inside = (p: Vec): boolean => !!phys.world.intersectionWithShape({ x: p.x, y: p.y + up, z: p.z }, none, body, undefined, solid);
   for (const id of ways.ids) nav.gates(id, ways.gates(id));
@@ -63,8 +64,9 @@ it.skipIf(!env.HELD || !existsSync(path))('the arrow leads him against nothing s
     }
     console.log(`HELD ${trips.length} trips, ${steps} steps, ${touched} touch something, at ${pairs.length} places`); if (env.PAIRS) writeFileSync(env.PAIRS, JSON.stringify(pairs));
   }
-  let never = 0, stood = 0, long = 0;
+  let shut = 0, never = 0, stood = 0, long = 0;
   for (const { at, from, to: goal, trip } of pairs) {
+    /* (nobody can stand within a wall, and no run from or to there says anything) */ if (inside(from) || inside(goal)) { shut++; console.log(`HELD INSIDE ${inside(from) ? 'start' : 'goal'} ${says(from)} to ${says(goal)}; ${trip}`); continue; }
     const hero = new Climber(place, { ...from, y: from.y + .05 }, 0), pad = new CodePad(), mmo = new Mmo(); hero.roams = true; mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
     for (const id of own.loaded) own.drop(id); const round = new Wide(own, ways, 90); while (!round.tick(hero.pos)); const run = await part.begin({ game: { hero }, mmo, /* (the bodies and the pieces of ground too, as in the game: without them it sees no wall and no way out) */ fight: { nav: { far: own, trips: nav.trips }, phys: place.phys }, visit: { quests: { done: () => true } } } as never); let was = { ...hero.pos }, still = 0, most = 0, t = 0, where = '', there = false;
     for (let k = 0; t < TRIES; t += M.tick, k++) {

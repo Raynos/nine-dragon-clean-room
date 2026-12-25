@@ -16,7 +16,7 @@ import type { Tile } from '../../ways/tiles';
 import type { Lane } from '../../ground/feel';
 import { bodyOf, type Row } from './bodies';
 import { EVERY, type Box, type Card } from './district';
-import type { Shapes } from './shapes';
+import type { Drawn, Shapes } from './shapes';
 import { undress } from './undress';
 
 type Column = { i: number; k: number; lo: number; hi: number };
@@ -41,8 +41,10 @@ const BODIES = Object.entries(import.meta.glob<readonly Row[]>('./bodies/*/*.jso
 /** And all else that an open district sets in for good, as its drawing gives it to the game (shapes.ts): 18 of them had no floors.ts, and the arrow led along inside their railings and through their houses.
  *  Not the unseen edges, that let him through from one side and hold him only in a mission */
 const SHAPES = import.meta.glob<Shapes>('../../districts/*/shapes.ts', { eager: true, import: 'shapes' });
+/** in the city's metres. (Ten districts reckon in their own, and all their houses, railings and boards lay in a heap at 0, 0, 0: from Mrs Yiu's platform the arrow led down the shaft, 24 December) */
+export const placed = ({ at = { x: 0, y: 0, z: 0 }, ground }: Pick<Drawn, 'at' | 'ground'>): Solid[] => ground.solids.filter((b) => !b.edge).map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }));
 let drawn: Solid[] | undefined;
-const setIn = (): Solid[] => drawn ??= EVERY.filter((c) => c.open).flatMap(({ id }) => SHAPES[`../../districts/${id}/shapes.ts`]?.({ phone: false }).ground.solids.filter((b) => !b.edge) ?? []);
+const setIn = (): Solid[] => drawn ??= EVERY.filter((c) => c.open).flatMap(({ id }) => { const s = SHAPES[`../../districts/${id}/shapes.ts`]?.({ phone: false }); return s ? placed(s) : []; });
 /** what is baked: the first part, and every district that has a card, whether open, closed or still waiting */
 export const OPEN: readonly Column[] = columns([...FIRST, ...EVERY.flatMap(wide)]);
 

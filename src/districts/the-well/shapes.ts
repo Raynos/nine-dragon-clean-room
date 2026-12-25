@@ -12,7 +12,7 @@ import { Set4 } from './own';
 import { booms } from './ropes';
 import { KITCHEN, LOADS, WEST } from './stands';
 import { FEET, HOUSES, street } from './street';
-import { RAD, RING, on, round } from './where';
+import { AT, RAD, RING, on, round } from './where';
 
 /** What he bumps into: half its width, its height, half its depth. All else is small, or lies against a wall */
 const HARD: Partial<Record<string, V3>> = { 'crate-sling': [0.5, 1, 0.45], hoist: [0.62, 1.3, 0.24], 'loading-basket': [0.5, 0.75, 0.38], 'platform-scale': [0.3, 0.95, 0.22], 'sling-stand': [0.72, 1.2, 0.28], 'tea-counter': [1.03, 1.05, 0.37], 'round-table': [0.38, 0.72, 0.38], 'rice-jar': [0.2, 0.6, 0.2] };
@@ -40,5 +40,5 @@ function overhead(): Veil[] {
 }
 export const shapes: Shapes = () => {
   const s = new Set4(); s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); lift(s); hall(s); stairwell(s); booms(s.shape); }); const lens = [...POCKETS, ...hard(s), ...overhead()];
-  return { look: { shapes: { 'the-well': s.shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens }, lamps: s.shape.lamps, prints: [], solids: s.light as Drawn['solids'], ground: { solids: s.solids } };
+  return { look: { shapes: { 'the-well': s.shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens }, lamps: s.shape.lamps, prints: [], solids: s.light as Drawn['solids'], at: AT, ground: { solids: s.solids } };
 };

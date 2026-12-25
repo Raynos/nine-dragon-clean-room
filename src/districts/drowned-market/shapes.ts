@@ -19,7 +19,7 @@ import { neon } from './neon';
 import { home, homes, ring } from './ring';
 import { lit } from './ring-lit';
 import { tankFrames } from './tanks';
-import { TURN, round } from './where';
+import { AT, TURN, round } from './where';
 
 type Row = readonly (number | readonly number[])[];
 const RAD = Math.PI / 180;
@@ -97,6 +97,6 @@ export const shapes: Shapes = () => {
   const sets = PARTS.map((part) => { const s = new Set4(); s.shape.at([0, 0, 0], TURN, () => part(s)); return s; });
   return {
     look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, lamps: sets.flatMap((s) => s.shape.lamps), prints: [],
-    solids: sets.flatMap((s) => s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD }))), ground: { solids: sets.flatMap((s) => s.solids.map(turned)) },
+    solids: sets.flatMap((s) => s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD }))), at: AT, ground: { solids: sets.flatMap((s) => s.solids.map(turned)) },
   };
 };

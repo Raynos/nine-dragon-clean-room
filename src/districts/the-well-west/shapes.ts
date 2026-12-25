@@ -9,7 +9,7 @@ import type { Drawn, Shapes } from '../../zone/city/shapes';
 import { Set4 } from '../the-well/own';
 import { sail } from '../the-well/middle';
 import { shade } from '../the-well/street';
-import { RAD } from '../the-well/where';
+import { AT, RAD } from '../the-well/where';
 import { HARD, STOOD } from './stands';
 import { BEND, DECK, LEGS, LONG, MITRE, STAIR, TRESTLES, along, onLeg, wireAt } from './where';
 
@@ -62,5 +62,5 @@ export const shapes: Shapes = () => {
     for (const q of [-1, 1]) { const [x, , z] = along(BEND, q * DECK.aside); shape.tube([[x, DECK.wire + 0.06, z], [x, DECK.wire + 0.18, z]], 0.22, P.iron, 16, true); shape.tube([[x, DECK.wire + 0.1, z], [x, DECK.wire + 0.44, z]], 0.02, rope, 5); }
   });
   for (const [name, m, by, turn, y = 0] of STOOD) { const h = HARD[name]; if (!h || y) continue; const [x, , z] = along(m, by), l = LEGS[m <= BEND ? 0 : 1]!; s.solids.push({ x, y: h[1] / 2, z, hx: h[0], hy: h[1] / 2, hz: h[2], rot: turned(l.turn + turn), tone: 'wall' } as Solid); }
-  return { look: { shapes: { 'the-well-west': shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens: [] }, lamps: shape.lamps, prints: [], solids: s.light as Drawn['solids'], ground: { solids: s.solids } };
+  return { look: { shapes: { 'the-well-west': shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens: [] }, lamps: shape.lamps, prints: [], solids: s.light as Drawn['solids'], at: AT, ground: { solids: s.solids } };
 };

@@ -11,7 +11,7 @@ import { RAIL, bayOf } from './fronts';
 import { DARK } from './paint';
 import { stops } from './put';
 import { STANDS, bunch } from './rooms';
-import { BAYS, CEILING, DEEP, FIRST, HOUSES, LAST, NEXT, ROOMS_AT, SKIN, on, tradeOf, turnOf } from './where';
+import { AT, BAYS, CEILING, DEEP, FIRST, HOUSES, LAST, NEXT, ROOMS_AT, SKIN, on, tradeOf, turnOf } from './where';
 
 /** a solid box in a bay's own metres */
 export function block(bay: number, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid {
@@ -35,6 +35,6 @@ export const shapes: Shapes = ({ phone }) => {
   const up = (bay: number, y: number): V3 => on(bay, 0, y, 4.2); for (const [i, [a, b, y, w]] of OVER.entries()) if (!phone || i < 2) line(cloth, parts.wash, up(a, y), up(b, w), { seed: 60 + i, near: 0, only: ['linen', 'sheet', 'linen', 'blouse', 'linen', 'towel'], smooth: .6 }); for (const [i, [a, b, y, w]] of TOWELS.entries()) if (!phone || i < 2) line(cloth, parts.hair, up(a, y), up(b, w), { seed: 80 + i, near: 0, only: ['towel', 'towel', 'vest', 'towel'], smooth: .5 });
   for (const [k, [a, b, y, w]] of BUNCHES.entries()) { const s = parts.herb, p = up(a, y), q = up(b, w), n = 15, at = (t: number): V3 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t - Math.sin(t * Math.PI) * 1.1, p[2] + (q[2] - p[2]) * t]; s.tube(Array.from({ length: 13 }, (_, i) => at(i / 12)), .014, DARK, 4); for (let i = 1; i < n; i++) { const [x, h, z] = at(i / n), long = .5 + (i * 7 + k) % 5 * .13; bunch(s, [x, h, z], long + .1, .15, i + k * 2); } }
   for (const bay of BAYS) { const a = turnOf(bay) * RAD, wall = (y0: number, y1: number, z: number): void => { const [x, y, q] = on(bay, 0, (y0 + y1) / 2, z); light.push({ x, y, z: q, hx: HALF, hy: (y1 - y0) / 2, hz: .12, yaw: a }); }; if (ROOMS_AT[bay]) { wall(CEILING, NEXT, -.15); const [x, y, z] = on(bay, 0, CEILING + .1, -3); light.push({ x, y, z, hx: 2.4, hy: .12, hz: 2.9, yaw: a }); } else wall(0, Math.min(HOUSES[bay]![0], NEXT), -.15); }
-  return { look: { shapes: { 'ring-wash': parts.wash, 'ring-herb': parts.herb, 'ring-hair': parts.hair }, cloth }, lamps: Object.values(parts).flatMap((s) => s.lamps), solids: light, ground: { solids: solids() }, prints: [] };
+  return { look: { shapes: { 'ring-wash': parts.wash, 'ring-herb': parts.herb, 'ring-hair': parts.hair }, cloth }, lamps: Object.values(parts).flatMap((s) => s.lamps), solids: light, at: AT, ground: { solids: solids() }, prints: [] };
 };
 export { FIRST, LAST };
