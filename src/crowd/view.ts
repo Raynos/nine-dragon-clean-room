@@ -36,6 +36,9 @@ const CLOSE = 22;
 const KEEP = 0.8, ANY = 12;
 /** bodies farther off than these move on every second frame, and on every third (m) */
 const HALF = 9, THIRD = 17;
+/** Whoever stands or sits gets a pose only once in so many seconds, near, farther than HALF and farther than THIRD, and goes from one to the next in the pictures between (Body.glides). Whose hands
+ * are quick just then (Body.quick) is posed as often as whoever walks. In a slow picture that is every one, as it was; and bodies farther off go smoothly, where they went by every second or third picture */
+const POSED = [0.042, 0.06, 0.09] as const, MOST = 8;
 /** m: one of many has a body only this near (Live.many) */
 const MANY = 15;
 /** how many are cut finer at most: the budget's six */
@@ -77,7 +80,7 @@ export class CrowdView {
   /** `tall`: his own size among others of his look, `beat`: how far into a step he begins */ private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number; tall: number; beat: number }>();
   private readonly shown = new Map<string, Shown>();
   private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
-  private frame = 0; private skin: THREE.Material | null = null; private light: THREE.Material | null = null; private press: THREE.Material | null = null;
+  private frame = 0; /** s a picture takes, over the last ten or so */ private pace = 1 / 60; private skin: THREE.Material | null = null; private light: THREE.Material | null = null; private press: THREE.Material | null = null;
 
   private readonly bodies: number; private readonly most: number; private readonly palm = new THREE.Vector3();
   constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly o: ViewOptions = {}) {
@@ -136,12 +139,12 @@ export class CrowdView {
   /** Once a frame. `eye`: where nearness is counted from */
   draw(dt: number, seconds: number, eye: Vec, street: Iterable<Live>, ground: GroundProbe | null = null): void {
     const from = performance.now(), { pool, seen } = this;
-    this.frame++; this.bones.turnOver();
+    this.frame++; this.bones.turnOver(); this.pace += (Math.min(0.1, dt) - this.pace) * 0.1;
     this.shapes?.frame(seconds);
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
     const zoom = (this.camera.projectionMatrix.elements[5] * (globalThis.innerHeight || 941)) / COMMON, has = new Set(pool.map((b) => b.who)), all: One[] = [];
     for (const a of street) {
-      const far = Math.hypot(a.pos.x - eye.x, a.pos.y - eye.y, a.pos.z - eye.z);
+      const ox = a.pos.x - eye.x, oy = a.pos.y - eye.y, oz = a.pos.z - eye.z, far = Math.sqrt(ox * ox + oy * oy + oz * oz); // (of a market's 700, for every picture: Math.hypot takes several times as long)
       if (far > FAR) continue;
       // (4 m round them: a long evening shadow comes into the picture before its owner does)
       const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4), near = far / zoom, had = has.has(a.who.id);
@@ -192,7 +195,8 @@ export class CrowdView {
     const got = new Map<string, Body>(), free = new Set(this.pool), named = new Set(this.pool.map((b) => b.key));
     // (a body that is somebody's own is nobody else's)
     for (const b of this.pool) if (OWN.has(b.key)) free.delete(b);
-    for (const x of want) { const b = this.pool.find((k) => k.who === x.key); if (b) { got.set(x.key, b); free.delete(b); } }
+    const whose = new Map<string, Body>(); for (const b of this.pool) if (b.who && !whose.has(b.who)) whose.set(b.who, b);
+    for (const x of want) { const b = whose.get(x.key); if (b) { got.set(x.key, b); free.delete(b); } }
     const give = (x: One, b: Body): void => { free.delete(b); b.give(x.key, x.a.job, x.dye); got.set(x.key, b); };
     for (const x of want) if (x.a.body && named.has(x.a.body)) { OWN.add(x.a.body); const b = this.pool.find((k) => k.key === x.a.body)!; if (b.who !== x.key) give(x, b); else got.set(x.key, b); free.delete(b); }
     for (const x of want) {
@@ -243,16 +247,19 @@ export class CrowdView {
     return s;
   }
   private move(b: Body, s: Shown, a: Live, dt: number, far: number, inSight: boolean, ground: GroundProbe | null): void {
-    const { st } = b, pace = Math.hypot(a.vel.x, a.vel.z), walks = pace > 0.2 && !b.fresh, every = !inSight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
-    b.due += dt;
+    const { st } = b, pace = Math.hypot(a.vel.x, a.vel.z), walks = pace > 0.2 && !b.fresh, usual = !inSight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
+    // (a finished head has hair that swings: it goes with every picture)
+    const glides = inSight && !b.head && !b.fresh && pace < 0.05, every = glides && !b.quick ? Math.min(MOST, Math.max(1, Math.round(POSED[far > THIRD ? 2 : far > HALF ? 1 : 0] / Math.max(1e-3, this.pace)))) : usual;
+    b.due += dt; b.waits--;
     b.put(s.x, s.y, s.z, s.facing); b.group.scale.setScalar(a.tall ?? 1);
-    if (!b.fresh && (this.frame + b.row) % every) return;
+    if (!b.fresh && (glides ? b.waits > 0 : (this.frame + b.row) % every)) { b.glides(); return; }
     st.pos.x = s.x; st.pos.y = s.y; st.pos.z = s.z; st.facing = s.facing;
     st.vel.x = walks ? s.vx : 0; st.vel.z = walks ? s.vz : 0;
     st.lookAt = a.look; st.stare = a.stare ?? 0; st.gaze = a.stare ? a.look : null; st.action = a.act; st.seat = a.seat;
     b.pose = a.pose ?? null;
     b.job = pace > 2.6 ? (a.job === 'parcel' ? 'parcel' : null) : pace > 0.25 && a.job !== 'carry' && a.job !== 'parcel' ? null : a.job;
-    b.update(Math.min(0.1, b.due), ground);
+    // (whoever is new begins in turn, so that not all of them come in the same picture)
+    b.waits = b.fresh ? 1 + (b.row % 3) : every; b.update(Math.min(0.1, b.due), ground, glides ? every : 1);
     b.due = 0;
   }
 }

@@ -16,12 +16,25 @@ const _q = new Quaternion(), _a = new Vector3(), _b = new Vector3();
 export class Doll {
   readonly q: Quaternion[]; readonly hips = new Vector3();
   readonly wq: Quaternion[]; readonly wp: Vector3[];
-  constructor(readonly rig: Rig) { const n = rig.names.length; this.q = Array.from({ length: n }, () => new Quaternion()); this.wq = Array.from({ length: n }, () => new Quaternion()); this.wp = Array.from({ length: n }, () => new Vector3()); }
+  constructor(readonly rig: Rig) { const n = rig.names.length; this.q = Array.from({ length: n }, () => new Quaternion()); this.wq = Array.from({ length: n }, () => new Quaternion()); this.wp = Array.from({ length: n }, () => new Vector3()); this.of = new Float64Array(n * 4).fill(NaN); this.nth = new Float64Array(n); this.over = new Float64Array(n).fill(-1); }
   set(q: readonly Quaternion[], hips: Vector3): void { q.forEach((x, i) => { if (i < this.q.length) this.q[i].copy(x); }); this.hips.copy(hips); }
-  solve(): void { for (let i = 0; i < this.q.length; i++) this.one(i); }
+  /** What each bone was worked out from: its turn, and which working-out of the bone it hangs on. A pose is some ten small turns with a solve() after each, and each changes a few bones:
+   * what hangs on none of those is there already, to the last bit */
+  private readonly of: Float64Array; private readonly nth: Float64Array; private readonly over: Float64Array; private count = 0; private readonly low = new Vector3(NaN, NaN, NaN);
+  /** somebody else has written where the bones are (body.ts, between two poses): all of them have to be worked out again */
+  stale(): void { this.of.fill(NaN); this.low.x = NaN; }
+  solve(): void {
+    const { q, of, nth, over, hips, low } = this, { parent } = this.rig;
+    for (let i = 0, n = q.length, k = 0; i < n; i++, k += 4) {
+      const a = q[i], p = parent[i];
+      if (a.x !== of[k] || a.y !== of[k + 1] || a.z !== of[k + 2] || a.w !== of[k + 3] || (p < 0 ? hips.x !== low.x || hips.y !== low.y || hips.z !== low.z : nth[p] !== over[i])) this.one(i);
+    }
+  }
   private one(i: number): void {
-    const p = this.rig.parent[i];
-    if (p < 0) { this.wq[i].copy(this.q[i]); this.wp[i].copy(this.hips); return; }
+    const p = this.rig.parent[i], a = this.q[i], { of } = this, k = i * 4;
+    of[k] = a.x; of[k + 1] = a.y; of[k + 2] = a.z; of[k + 3] = a.w; this.nth[i] = ++this.count;
+    if (p < 0) { this.wq[i].copy(a); this.wp[i].copy(this.hips); this.low.copy(this.hips); return; }
+    this.over[i] = this.nth[p];
     this.wq[i].copy(this.wq[p]).multiply(this.q[i]);
     this.wp[i].copy(this.rig.localPos[i]).applyQuaternion(this.wq[p]).add(this.wp[p]);
   }

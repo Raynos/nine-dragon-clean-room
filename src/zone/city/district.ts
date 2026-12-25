@@ -100,7 +100,7 @@ export function spread({ x, y, z, hx, hy, hz, rot, yaw = 0 }: Piece): { x: numbe
   return { x, y, z, hx: of(1 - 2 * (j * j + k * k), 2 * (i * j - k * w), 2 * (i * k + j * w)), hy: of(2 * (i * j + k * w), 1 - 2 * (i * i + k * k), 2 * (j * k - i * w)), hz: of(2 * (i * k - j * w), 2 * (j * k + i * w), 1 - 2 * (i * i + j * j)) };
 }
 interface Piece { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number }; yaw?: number }
-export const away = (p: Vec, { min, max }: Box): number => Math.hypot(Math.max(min.x - p.x, 0, p.x - max.x), Math.max(min.y - p.y, 0, p.y - max.y), Math.max(min.z - p.z, 0, p.z - max.z));
+export const away = (p: Vec, { min, max }: Box): number => { const x = Math.max(min.x - p.x, 0, p.x - max.x), y = Math.max(min.y - p.y, 0, p.y - max.y), z = Math.max(min.z - p.z, 0, p.z - max.z); return Math.sqrt(x * x + y * y + z * z); /* (Math.hypot takes several times as long, and this is asked of every district for every picture) */ };
 
 /** Is it drawn, with the lens there? What is drawn goes only once the lens is 1 m deep in what hides it, so that it does not flicker at an edge */
 export const seen = ({ unseen = [] }: Pick<Card, 'unseen'>, { x, y, z }: Vec, was: boolean): boolean => !unseen.some(({ min, max }) => Math.min(x - min.x, max.x - x, y - min.y, max.y - y, z - min.z, max.z - z) > (was ? 1 : 0));

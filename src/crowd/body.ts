@@ -30,6 +30,8 @@ export const THIN = { from: Infinity };
 /** from so near on somebody has the light shader, if there is one (as metres before a common lens: view.ts) */
 const PLAIN = 6;
 const TURN = 0.45;
+/** what moves farthest in a pose; faster than so many m/s it is quick; and s until somebody counts as calm again */
+const ENDS = ['handL', 'handR', 'head'] as const, QUICK = 0.5, CALMS = 0.6;
 
 /** the bones of everybody who has a body: three texels a bone, a row a person; and below them all once more, as they were a frame ago (before.ts) */
 export class Bones {
@@ -97,7 +99,7 @@ export class Body {
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' };
   who: string | null = null;
   /** seconds since they were last moved */
-  due = 0;
+  due = 0; /** pictures until their next pose, while they stand */ waits = 0; /** s that they still count as quick: a hand or the head went faster than QUICK (m/s) from one pose to the next */ quick = 0;
   job: Job | null = null;
   fresh = true;
   readonly look: LookId;
@@ -181,9 +183,32 @@ export class Body {
   put(x: number, y: number, z: number, facing: number): void { this.group.position.set(x, y, z); this.group.rotation.y = facing; }
 
   /** from the pose before: how they stood when it changed, and how far they are from it (0 to 1) */ private was: Pose | Bend | null = null; private last: THREE.Quaternion[] | null = null; private turns = 0; private readonly lastHips = new THREE.Vector3(); private readonly drawnHips = new THREE.Vector3(); private readonly drawn: THREE.Quaternion[] = [];
-  /** a step of their pose, and its bones into the picture */
-  update(dt: number, ground: GroundProbe | null): void {
+  /** Between two poses: where each bone was in the last picture, and where the pose has it, seven numbers a bone; and in how many pictures it is there (0: it is) */
+  private readonly ends = ENDS.map(() => new THREE.Vector3()); private from: Float32Array | null = null; private to: Float32Array | null = null; private steps = 0; private step = 0;
+  /** one picture further on the way to their pose. Whatever they hold hangs on the same bones (things.ts) */
+  glides(): void {
+    if (!this.steps) return; const { doll: { wq, wp }, from, to } = this, k = ++this.step / this.steps, last = this.step >= this.steps;
+    for (let i = 0, n = wq.length, o = 0; i < n; i++, o += 7) {
+      const a = from!, b = to!, near = last || a[o] * b[o] + a[o + 1] * b[o + 1] + a[o + 2] * b[o + 2] + a[o + 3] * b[o + 3] >= 0 ? 1 : -1, w = last ? 0 : 1 - k, e = last ? 1 : k * near;
+      wq[i].set(a[o] * w + b[o] * e, a[o + 1] * w + b[o + 1] * e, a[o + 2] * w + b[o + 2] * e, a[o + 3] * w + b[o + 3] * e).normalize(); wp[i].set(a[o + 4] * w + b[o + 4] * (1 - w), a[o + 5] * w + b[o + 5] * (1 - w), a[o + 6] * w + b[o + 6] * (1 - w));
+    }
+    if (last) this.steps = 0; this.lays();
+  }
+  private keeps(to: Float32Array): void { const { wq, wp } = this.doll; for (let i = 0, o = 0; i < wq.length; i++, o += 7) { const q = wq[i], p = wp[i]; to[o] = q.x; to[o + 1] = q.y; to[o + 2] = q.z; to[o + 3] = q.w; to[o + 4] = p.x; to[o + 5] = p.y; to[o + 6] = p.z; } }
+  /** the bones into the picture */
+  private lays(): void {
+    const { doll, rig, bones, row } = this;
+    for (let i = 0; i < doll.wq.length; i++) {
+      _q.copy(doll.wq[i]).multiply(this.inverse[i]);
+      _v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]);
+      bones.set(row, i, _q, _v.x, _v.y, _v.z);
+    }
+  }
+  /** A step of their pose, and its bones into the picture. `steps`: they get there in so many pictures, this one and the next (glides) */
+  update(dt: number, ground: GroundProbe | null, steps = 1): void {
     const { st, anim, doll, rig, bones, row } = this, anew = this.fresh;
+    if (steps > 1 && !anew) this.keeps(this.from ??= new Float32Array(doll.wq.length * 7));
+    if (this.to) doll.stale();
     st.mode = modeOf(this.job);
     // (whoever is handed a body stands, walks or sits there already: nobody settles down as they come into sight)
     if (this.fresh) { for (let i = 0; i < 12; i++) anim.update(0.05, st, ground); this.fresh = false; }
@@ -209,12 +234,9 @@ export class Body {
     if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t); }
     if (this.last) { this.turns += dt / OVER; if (this.turns >= 1) this.last = null; else { const k = this.turns * this.turns * (3 - 2 * this.turns); for (let i = 0; i < doll.q.length; i++) doll.q[i].copy(_q.copy(this.last[i]).slerp(doll.q[i], k)); doll.hips.copy(_v.copy(this.lastHips).lerp(doll.hips, k)); } }
     if (this.own) { doll.q.forEach((q, i) => { (this.drawn[i] ??= new THREE.Quaternion()).copy(q); }); this.drawnHips.copy(doll.hips); }
-    doll.solve();
-    for (let i = 0; i < doll.wq.length; i++) {
-      _q.copy(doll.wq[i]).multiply(this.inverse[i]);
-      _v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]);
-      bones.set(row, i, _q, _v.x, _v.y, _v.z);
-    }
+    doll.solve(); this.steps = this.step = 0;
+    this.quick = Math.max(0, this.quick - dt); for (const [k, b] of ENDS.entries()) { const p = doll.wp[rig.id[b]], w = this.ends[k]; if (!anew && dt > 0 && p.distanceTo(w) > QUICK * dt) this.quick = CALMS; w.copy(p); }
+    if (steps > 1 && !anew) { this.keeps(this.to ??= new Float32Array(doll.wq.length * 7)); this.steps = steps; this.glides(); } else this.lays();
     if (anew) bones.anew(row);
     this.head?.follow(dt);
   }

@@ -17,3 +17,16 @@ it('leaves out whoever is behind the lens, and has him where he is as soon as it
   turns(1); draws(1); expect(x()).toBe(3); /* (at once, and not on the way from 0) */
   a.pos.x = 4; draws(1); expect(x()).toBeGreaterThan(3); expect(x()).toBeLessThan(4); draws(200); expect(x()).toBe(4); /* (in the picture he goes there, and then he is there) */
 });
+
+it.each([['sell', 0.02, 330], ['sit', 0.02, 330], ['drum', 0.06, 900]] as const)('poses whoever stands only now and then and lets them glide between, near one who is posed for every picture; but quick hands every time (%s)', async (job, off, most) => {
+  const camera = new THREE.PerspectiveCamera(60, 1.6, 0.1, 900); camera.position.set(0, 1.6, 0); camera.lookAt(0, 1.6, 1); camera.updateMatrixWorld();
+  interface Drawn { waits: number; head: unknown; doll: { wp: THREE.Vector3[] } }
+  const make = async (): Promise<{ view: CrowdView; body: Drawn }> => { const view = new CrowdView(new THREE.Scene(), camera, { bodies: 1, roster: nightRoster(24).filter((o) => o.look === lookOf('shop')).slice(0, 1), most: 8, dye: nightDye, night: true }); await view.make(); return { view, body: (view as unknown as { pool: Drawn[] }).pool[0]! }; };
+  const [now, was] = [await make(), await make()], eye = { x: 0, y: 1.6, z: 0 }, a = { ...somebody('a', 0, 4), job } as Live; /* (whoever has a finished head is posed for every picture) */ was.body.head = { follow: () => undefined };
+  let far = 0, poses = 0;
+  for (let i = 0; i < 900; i++) {
+    const waits = now.body.waits; for (const { view } of [now, was]) view.draw(1 / 70, i / 70, eye, [a]); if (now.body.waits >= waits) poses++;
+    now.body.doll.wp.forEach((p, k) => { if (i > 60) far = Math.max(far, p.distanceTo(was.body.doll.wp[k]!)); });
+  }
+  expect(poses).toBeLessThanOrEqual(most); if (job === 'drum') expect(poses).toBeGreaterThan(700); expect(far).toBeLessThan(off);
+}, 60000);

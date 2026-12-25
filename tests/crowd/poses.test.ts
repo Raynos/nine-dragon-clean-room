@@ -35,3 +35,14 @@ it('pastes: the hands are on the wall before them most of the time, and never th
   const all = does('pastes'), z = all.flatMap((at) => [at('handL').z, at('handR').z]); expect(Math.max(...z)).toBeLessThan(0.58); expect(z.filter((v) => v > 0.42).length / z.length).toBeGreaterThan(0.55);
   const y = all.map((at) => at('handR').y); expect(Math.max(...y) - Math.min(...y)).toBeGreaterThan(0.2); for (const at of all) for (const s of ['L', 'R']) expect(at(`foot${s}`).y).toBeLessThan(0.16);
 });
+
+it('works out only the bones that changed, and gets what all of them give: turned, bent at the joints, moved by the hips, in any order', () => {
+  const rig = buildRig(resolveParams({ height: 1.68, sex: 0, age: 40 } as Parameters<typeof resolveParams>[0], 5), 0.02, false), doll = new Doll(rig), n = rig.names.length; let k = 11;
+  const dice = (): number => { k = (Math.imul(k, 1103515245) + 12345) >>> 0; return (k >>> 8) / 2 ** 24; }; doll.set(rig.localQ, rig.localPos[0]!);
+  for (let turn = 0; turn < 3000; turn++) {
+    for (let j = Math.floor(dice() * 3); j > 0; j--) doll.q[Math.floor(dice() * n)]!.set(dice() - 0.5, dice() - 0.5, dice() - 0.5, dice() + 0.1).normalize();
+    if (dice() < 0.1) doll.hips.x += dice() - 0.5; if (dice() < 0.2) doll.arm(dice() < 0.5 ? 'L' : 'R', [dice(), -1, dice()], [dice(), -1, dice()]); if (dice() < 0.05) doll.set(rig.localQ, rig.localPos[0]!);
+    doll.solve(); const all = new Doll(rig); all.set(doll.q, doll.hips); all.solve();
+    expect(doll.wq.map((q) => q.toArray()), `turn ${turn}`).toEqual(all.wq.map((q) => q.toArray())); expect(doll.wp.map((p) => p.toArray())).toEqual(all.wp.map((p) => p.toArray()));
+  }
+});
