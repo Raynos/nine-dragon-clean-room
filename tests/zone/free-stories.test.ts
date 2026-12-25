@@ -1,7 +1,9 @@
 // Which side stories somebody meets who doesn't follow the main quest, and which wait for it (the lead, 24 December 2026).
 import { describe, expect, it } from 'vitest';
 import { story as book } from '../../src/zone/book';
-import { early, fits, inRoom, listed, NEXT, nextOf, offered, placeOf, waitsFor } from '../../src/zone/open/later';
+import { Mmo } from '../../src/mmo/state';
+import { tracked } from '../../src/mmo/hud/quests';
+import { begun, early, fits, goesOn, inRoom, listed, NEXT, nextOf, offered, placeOf, waitsFor } from '../../src/zone/open/later';
 import { shownLevel } from '../../src/zone/quest';
 import { newStory, Quests, readStory } from '../../src/zone/quests';
 import { lies } from '../../src/zone/stories/lies';
@@ -95,4 +97,19 @@ it('begins where its giver stands, if he is in the closed room with her', () => 
 it('the next story goes by the level the screen shows, not by what it pays', () => {
   const duck = book().get('the-goddess-wants-duck')!, bows = book().get('three-bows')!; expect(duck.level).toBeGreaterThan(4); expect(fits(duck, 'three-bows', 4)).toBe(true); expect(fits(duck, 'three-bows', 4, ['the-goddess-wants-duck'])).toBe(false); expect(fits(bows, 'three-bows', 20)).toBe(false);
   expect(fits(book().get('m2')!, 'three-bows', 20)).toBe(false); expect(sides.filter((q) => fits(q, '', 3)).every((q) => shownLevel(q) <= 3)).toBe(true); expect(sides.some((q) => !fits(q, '', 3))).toBe(true);
+});
+// (24 December 2026: one street under The Goddess Wants Duck, which he had begun and chosen, it was gone from the log, the tracker and the arrow)
+describe('what he has begun', () => {
+  const files = import.meta.glob<{ story: Story }>('../../src/one/stories/*/*.ts');
+  it('has a place to go on at every step, from its own file', async () => {
+    let n = 0; const none: string[] = [];
+    for (const q of sides) { const get = Object.entries(files).find(([path]) => path.endsWith(`/${q.id}.ts`))?.[1]; if (!get) { none.push(q.id); continue; } const { story } = await get(); for (const s of q.steps) { n++; if (!goesOn(story, q, s)) none.push(`${q.id}.${s.id}`); } }
+    expect(n).toBeGreaterThan(40); expect(none.join(' ')).toBe('');
+  }, 60_000);
+  it('stands in the log wherever he is, and in the tracker and on the arrow if he follows it', () => {
+    const q = at(4), here = { x: 5, y: 256, z: 146 }; expect(q.start('the-goddess-wants-duck')).toBe(true); const step = q.step('the-goddess-wants-duck')!, all = begun(q, { [`the-goddess-wants-duck.${step.id}`]: here });
+    expect(all.map((x) => [x.id, x.state, x.away, x.at])).toEqual([['the-goddess-wants-duck', 'running', true, here]]); expect(all[0]!.lines[0]!.text.length).toBeGreaterThan(5);
+    const mmo = new Mmo(); mmo.log('later', all); mmo.log('stories city', [{ id: 'm1', name: 'One Hand', kind: 'main', state: 'running', lines: [], at: here }]); expect(tracked(mmo).map((x) => x.id)).toEqual(['m1']);
+    mmo.followed = 'the-goddess-wants-duck'; expect(tracked(mmo).map((x) => x.id)).toEqual(['the-goddess-wants-duck', 'm1']);
+  });
 });

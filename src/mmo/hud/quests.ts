@@ -19,7 +19,7 @@ const jobOf = (mmo: Mmo): Quest | null => { const all = mmo.tasks.filter((x) => 
  *  (`Mmo.leads`). Without a choice the second is the first that is ready or runs, or his contract. The way on foot is looked for to these two, and to no others (zone/open/road.ts) */
 export function tracked(mmo: Mmo): readonly Quest[] {
   const open = mmo.quests.filter((q) => q.state === 'running' || q.state === 'ready' || /* (one he can begin, and asked the way to) */ (q.state === 'new' && q.id === mmo.followed && !!q.at)), main = open.find((q) => q.kind === 'main'), rest = open.filter((q) => q !== main), job = jobOf(mmo);
-  const his = (job?.id === mmo.job ? job : null) ?? rest.find((q) => q.id === mmo.followed && !q.rests) ?? null, one = his ?? rest.find((q) => q.state === 'ready') ?? rest.find((q) => q.state !== 'new') ?? job ?? undefined;
+  const his = (job?.id === mmo.job ? job : null) ?? rest.find((q) => q.id === mmo.followed && !q.rests) ?? null, one = his ?? rest.find((q) => q.state === 'ready') ?? rest.find((q) => q.state !== 'new' && !q.away) ?? job ?? undefined;
   return (his && !mmo.leads ? [one, main] : [main, one]).filter((q) => q !== undefined);
 }
 /** the one the arrow leads to: the first of those */

@@ -25,7 +25,7 @@ export interface Mark {
 export type QuestState = 'new' | 'running' | 'ready' | 'done' | /** it waits for the main quest */ 'later';
 /** One quest in the log (key J). `main`: the story's own; there is one at a time, and it stands first, in the tracker too */
 export interface Quest {
-  id: string; name: string; kind: 'main' | 'side' | 'contract' | 'activity' | 'event'; state: QuestState; /** a mission is played on its ground: it is not to be followed until that is over */ rests?: boolean; /** who gave it, and where */ from?: string; area?: string;
+  id: string; name: string; kind: 'main' | 'side' | 'contract' | 'activity' | 'event'; state: QuestState; /** a mission is played on its ground: it is not to be followed until that is over */ rests?: boolean; /** begun, and it goes on in another district: in the log, and in the tracker only if he follows it */ away?: true; /** who gave it, and where */ from?: string; area?: string;
   /** what it is about, in the story's own words */ about?: string; lines: Task['lines']; /** where he has to go now */ at?: Vec | null; level?: number;
   pays?: { xp?: number; coins?: number; thing?: { name: string; quality: Quality; picture: PictureId } };
   /** he gives it up. Left out: he can't */ drop?(): void;

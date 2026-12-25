@@ -5,7 +5,7 @@ import type { Vec } from '../../core/hook';
 import type { Mmo, Quest as Logged } from '../../mmo/state';
 import { comes } from '../comes';
 import type { Part } from '../open';
-import { type Quest, shownLevel } from '../quest';
+import { type Quest, shownLevel, type Step } from '../quest';
 import type { Quests } from '../quests';
 import { Cast } from '../stories/cast';
 import { lies, nearest } from '../stories/lies';
@@ -24,6 +24,10 @@ export const early = (quests: Quests, q: Quest): boolean => q.kind === 'side' &&
 export const listed = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.book.quests.filter((q) => early(quests, q) && (quests.flag(asked(q.id)) || quests.level() >= q.level)).map((q) => entry(q, 'later', 'Not yet. Go on with the main quest first', at[q.id]));
 /** Those he can begin now, wherever in the city they are to be had: with an ! on the map (mmo/hud/city-map.ts). Of what they are about nothing is said */
 export const offered = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.offers().filter((q) => q.kind === 'side').map((q) => entry(q, 'new', 'Somebody there has work for you', at[q.id]));
+/** Those he has begun, for wherever nobody near tells them: a story's own file is only there in its district. (One street under The Goddess Wants Duck it was gone from the log, the tracker and the arrow, though he had chosen it) */
+export const begun = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.live().filter(({ quest }) => quest.kind === 'side').map(({ quest: q, step }) => ({ ...entry(q, 'running', step.text || q.steps.slice(0, q.steps.indexOf(step)).reverse().find((s) => s.text && quests.past(q.id, s.id))?.text || 'Go back to where it began', at[`${q.id}.${step.id}`]), away: true as const }));
+/** where a step of it goes on: the place its goal names, or else where it began, or where he stands in its first talk */
+export const goesOn = (story: Story, quest: Quest, step: Step): Vec | null => { const { goal } = step, to = 'to' in goal ? goal.to : 'at' in goal ? goal.at : null, spot = typeof to === 'string' ? story.places[to] : undefined; return spot?.y !== undefined ? { x: spot.x, y: spot.y, z: spot.z } : placeOf(story, quest) ?? Object.values(story.stands ?? {})[0]?.at ?? null; };
 /** where whoever has it to give stands, for those that no district's folder tells: by quest */ type Spots = Readonly<Record<string, Vec>>;
 /** Whoever gives it stands in the closed room he is in: there it begins, and no more at the door in the street. (On the landing of Three Bows, with her before him, the tracker sent him out again: "Go out first") */
 export const inRoom = ({ within, pins }: Pick<Mmo, 'within' | 'pins'>, at: Spots): Spots => { const all = within ? pins.filter((m) => m.kind === 'giver' && at[m.id] && within.holds(m.at)) : []; return all.length ? { ...at, ...Object.fromEntries(all.map((m) => [m.id, { x: m.at.x, y: m.at.y, z: m.at.z }])) } : at; };
@@ -41,7 +45,7 @@ export function nextOf(him: Vec, all: readonly { id: string; at: Vec }[], foot: 
   for (const [{ id, at }, d] of all.map((x) => [x, Math.hypot(x.at.x - him.x, x.at.y - him.y, x.at.z - him.z)] as const).sort((a, b) => a[1] - b[1])) { if (d > (best?.far ?? NEXT)) break; const far = foot(him, at); if (far !== null && far <= NEXT && far < (best?.far ?? Infinity)) best = { id, far }; }
   return best?.id ?? null;
 }
-const entry = (q: Quest, state: 'later' | 'new', text: string, at?: Vec): Logged => { const id = lies(q.id) ?? (at ? nearest(at) : null), area = id ? SHEETS[id]!.name : undefined; return { id: q.id, name: q.name, kind: 'side', state, level: shownLevel(q), at: at ?? null, ...(area ? { area } : {}), lines: [{ text }] }; };
+const entry = (q: Quest, state: 'later' | 'new' | 'running', text: string, at?: Vec): Logged => { const id = lies(q.id) ?? (at ? nearest(at) : null), area = id ? SHEETS[id]!.name : undefined; return { id: q.id, name: q.name, kind: 'side', state, level: shownLevel(q), at: at ?? null, ...(area ? { area } : {}), lines: [{ text }] }; };
 
 export default {
   id: 'later', beside: 'whole',
@@ -57,6 +61,10 @@ export default {
     /** He wants to be shown the way to one he can begin: only then is its file asked where that is (they lie in all districts, and nobody needs them all) */ const sought = new Set<string>(), finds = async (id: string | null): Promise<void> => {
       if (!id || at[id] || sought.has(id) || !quests.offers().some((q) => q.id === id)) return; sought.add(id); const get = Object.entries(files).find(([path]) => path.endsWith(`/${id}.ts`))?.[1]; if (!get) return;
       try { const { story } = await comes(get), spot = placeOf(story, quests.book.get(id)); if (spot && !over) at[id] = spot; } catch (e) { sought.delete(id); console.warn(`${id}: nobody says where it begins:`, e); }
+    };
+    /** the same for those he has begun: where their step goes on */ const goes = async ({ quest, step }: { quest: Quest; step: Step }): Promise<void> => {
+      const key = `${quest.id}.${step.id}`; if (sought.has(key)) return; sought.add(key); const get = Object.entries(files).find(([path]) => path.endsWith(`/${quest.id}.ts`))?.[1]; if (!get) return;
+      try { const { story } = await comes(get), spot = goesOn(story, quest, step); if (spot && !over) at[key] = spot; } catch (e) { sought.delete(key); console.warn(`${key}: nobody says where it goes on:`, e); }
     };
     /** Where the arrow goes on to after a side story he had chosen: one he can begin or is in the middle of, of his level, that he hasn't turned away from */ let near: ((not: string) => string | null) | null = null;
     if (city) void Promise.all([import('../city/district'), import('../city/road')]).then(([{ CARDS }, { doors, long, road }]) => {
@@ -76,7 +84,8 @@ export default {
         o.offers(here.filter((x) => x.on).map((x) => ({ id: `early-${x.quest.id}`, at: cast.get(x.story.giver).pos, reach: 2.3, word: 'Talk', shut: 'Not while they\'re after you', press: () => { quests.raise(asked(x.quest.id)); o.mmo.note({ type: 'say', text: x.story.early!.says }); o.soon(); } })));
         if (city) void finds(quests.save.tracked);
         /* (while he plays one he has chosen the others are asked where they begin, one at a time, so that it is known when this one is over) */ if (city && quests.save.his) { const q = quests.offers().find((x) => x.kind === 'side' && !at[x.id] && !sought.has(x.id)); if (q) void finds(q.id); }
-        if (!city) return; /* (what somebody in the district he is in says of his own story stands there already) */ const spots = inRoom(o.mmo, at), all = [...offered(quests, spots).filter((q) => !o.mmo.quests.some((x) => x.id === q.id && x.lines[0]?.text !== q.lines[0]!.text)), ...listed(quests, at)], is = all.map((q) => q.id + q.state + q.area + (q.at ? `${Math.round(q.at.x)} ${Math.round(q.at.y)} ${Math.round(q.at.z)}` : '')).join(); if (is !== said) { said = is; o.mmo.log('later', all); }
+        if (!city) return; /* (what somebody in the district he is in says of his own story stands there already) */ const spots = inRoom(o.mmo, at), told = new Set(o.mmo.quests.flatMap((x) => (x.state === 'running' && !x.away ? [x.id] : []))), left = begun(quests, at).filter((q) => !told.has(q.id)); for (const l of quests.live()) if (left.some((q) => q.id === l.quest.id && !q.at)) void goes(l);
+        const all = [...left, ...offered(quests, spots).filter((q) => !o.mmo.quests.some((x) => x.id === q.id && x.lines[0]?.text !== q.lines[0]!.text)), ...listed(quests, at)], is = all.map((q) => q.id + q.state + q.area + q.lines[0]!.text + (q.at ? `${Math.round(q.at.x)} ${Math.round(q.at.y)} ${Math.round(q.at.z)}` : '')).join(); if (is !== said) { said = is; o.mmo.log('later', all); }
       },
       end() { over = true; if (near && quests.near === near) quests.near = null; cast.stop(); props.stop(); if (city) o.mmo.log('later', []); },
     };
