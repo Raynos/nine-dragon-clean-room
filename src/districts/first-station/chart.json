@@ -1,5 +1,5 @@
 {
-  "post": { "first-station/stop": [1.5, 3.3] },
+  "post": { "first-station/stop": [2.9, 0] },
   "number": 13,
   "name": "First Station",
   "levels": [10, 12],

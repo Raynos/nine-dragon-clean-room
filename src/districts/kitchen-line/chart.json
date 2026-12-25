@@ -1,5 +1,5 @@
 {
-  "post": { "north-dam/stop": [1.5, 3], "kitchen-line/stop": [1.5, 3.2] },
+  "post": { "north-dam/stop": [2.9, 0], "kitchen-line/stop": [2.9, 0] },
   "number": 3,
   "name": "Kitchen Line",
   "levels": [1, 3],
