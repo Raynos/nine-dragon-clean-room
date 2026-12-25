@@ -23,6 +23,9 @@ export const MAT = {
   /** Kang's bar alone */ bar: 0.34, /** ... and it gives him so much of his own back: both have a moment to breathe */ gives: 0.08, /** health: a cut takes less of it, and the push the same share */ tough: 1.8,
   /** half of them are gone: nobody comes for so long (s) */ breath: 3,
   /** he waits no longer than this for Kang's man (s) */ waits: 1.5,
+  /** Nobody keeps the fight waiting from up on the rail: so far over the ground (m), he tumbles down after so long (s); and whoever lies on the steps is not shoved up there: further to the side than this (m), up to
+   *  the rail's end (m), he slides no further out. One had been, held the place before Tao and dared not come down: no sign came for 370 s (25 December 2026) */
+  rail: { high: 0.35, after: 1, side: 0.85, ends: 3.1 },
   /** "Stay on the mat": from here on (m) he strikes nobody, and goes back to it in so many seconds */ leaves: 0.55, home: 0.28, /** ... and so far over on Kang's half (x): there he would leave his own open */ over: -0.05,
 } as const;
 
@@ -103,6 +106,13 @@ export const matAt = (door: Doorway, high: (z: number) => number, from: number):
     men.add(f); f.wake(); sent++;
   };
   /** whoever is on his feet and nearest to an empty place has it. (Two others nearer than he: they send him to the ranks, so his place is theirs. Kang's man back there is never ready, and no push would ever come) */
+  const up = new Map<Foe, number>(), rail = (dt: number): void => {
+    for (const f of here()) {
+      const { out, side } = stand.rel(f.pos), to = Math.sign(side || 1), t = f.st === 'fight' && !f.act && door.from(f.pos).y - high(out) > MAT.rail.high ? (up.get(f) ?? 0) + dt : 0; up.set(f, t);
+      if (t > MAT.rail.after) { up.set(f, 0); const d = door.dir(-to * 3.8, 0.4); f.hurl(d.x, d.z, 2.6); continue; }
+      const d = door.dir(to, 0), v = f.vel.x * d.x + f.vel.z * d.z; if (f.st === 'down' && Math.abs(side) > MAT.rail.side && out < MAT.rail.ends && v > 0) { f.vel.x -= d.x * v; f.vel.z -= d.z * v; }
+    }
+  };
   const places = (): void => {
     const free = (f: Foe | null): boolean => !f || !f.alive || !f.open || f.st === 'air' || f.st === 'down' || stand.rel(f.pos).out > 3.6 || (!f.act && stand.place(f) > 1);
     if (free(gap.mine)) gap.mine = null; if (free(gap.kangs)) gap.kangs = null;
@@ -123,7 +133,7 @@ export const matAt = (door: Doorway, high: (z: number) => number, from: number):
   return {
     hands: 'all', /** (for a bot) */ stand, get count() { return `${sent - here().length - inside} of ${MAT.all}`; },
     tick(dt) {
-      stand.tick(); places(); if (gap.mine && !gap.mine.act) waited += dt;
+      stand.tick(); rail(dt); places(); if (gap.mine && !gap.mine.act) waited += dt;
       const near = Math.hypot(hero.pos.x - kangs.x, hero.pos.z - kangs.z) < 2.2; /* (in the fight: said just before it, the line would wait for it to be over) */ beside = near && fight.fighting ? beside + dt : 0; if (!told && beside > 0.25) { told = true; game.cue('beside-kang'); }
       const n = here().length; next -= dt;
       if (next <= 0 && sent < MAT.all && n < MAT.up && !(sent === MAT.all / 2 && n)) { send(); next = sent === MAT.all / 2 ? MAT.breath : MAT.every; }
