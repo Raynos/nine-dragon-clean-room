@@ -34,6 +34,7 @@ export async function follows(from: Vec, goal: Vec, /** where he stops, if not a
     each(hero.pos); const to = r?.at ?? goal, d = Math.hypot(to.x - hero.pos.x, to.z - hero.pos.z) || 1, go = Math.min(d, .5), p = { x: hero.pos.x + (to.x - hero.pos.x) / d * go, y: hero.pos.y + (to.y - hero.pos.y) / d * go, z: hero.pos.z + (to.z - hero.pos.z) / d * go };
     // (he stands on what is under him there: within a step or two of where he was)
     let on = all.nearest(p, 1.2) ?? all.nearest(p, 2.2); /* (down a steep stair with the arrow far ahead and level, where he stands is a centimetre nearer than the step below: he stood there for ever) */ if (on && gap(on, hero.pos) < .1 && d > .5) on = all.nearest({ ...p, y: p.y - .4 }, 1.2) ?? on;
+    /* (and up a step of half a metre, as he takes it: over the corner of a lamp's plinth on Dragon Gate Square, whose top the floors know since 25 December 2026) */ if (on && gap(on, hero.pos) < .1 && d > .5) { const up = all.nearest({ ...p, y: p.y + .45 }, .5); if (up && up.y - hero.pos.y <= .51 && gap(up, hero.pos) > .1) on = up; }
     /* (a corner of the way itself half a metre on he may always take: on the turn of a steep stair the straight line across is none; and so with the next step, where a centimetre in the floors' file decides whether that line is clear) */ if (on && (all.lineClear(hero.pos, on) || (gap(on, to) < .1 && gap(hero.pos, on) < 1) || (gap(hero.pos, on) < 1.2 && (all.path(hero.pos, on)?.length ?? 9) <= 2))) hero.pos = on;
   }
   for (const id of nav.loaded) nav.drop(id);

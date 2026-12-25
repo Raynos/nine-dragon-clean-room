@@ -48,14 +48,18 @@ const setIn = (): Solid[] => drawn ??= EVERY.filter((c) => c.open).flatMap(({ id
 /** what is baked: the first part, and every district that has a card, whether open, closed or still waiting */
 export const OPEN: readonly Column[] = columns([...FIRST, ...EVERY.flatMap(wide)]);
 
-/** The floors of these columns, without the gates between them: several processes can each feel some */
-export async function feel(file: Packed, open: readonly Column[]): Promise<Uint8Array<ArrayBuffer>> {
-  undress(file, EVERY); const cells = new Cells(builtCity(file, places)), phys = await Physics.create(), place = new Place(phys), tiles = new Map<CellId, Tile>();
+/** All that stands in and round these columns, as he meets it in the game */
+export async function standing(file: Packed, open: readonly Column[]): Promise<Physics> {
+  undress(file, EVERY); const cells = new Cells(builtCity(file, places)), phys = await Physics.create(), place = new Place(phys);
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));
   for (const own of OWN) phys.addStatic(own.floors()); for (const rows of BODIES) phys.addStatic(rows); phys.addStatic(setIn());
-  phys.refreshQueries();
+  phys.refreshQueries(); return phys;
+}
+/** The floors of these columns, without the gates between them: several processes can each feel some */
+export async function feel(file: Packed, open: readonly Column[]): Promise<Uint8Array<ArrayBuffer>> {
+  const phys = await standing(file, open), tiles = new Map<CellId, Tile>();
   for (const { i, k, lo, hi } of open) for (const [id, t] of bakeColumn(phys, i, k, lo, hi, LANES)) tiles.set(id, t);
   return packWays({ tiles, gates: new Map() });
 }

@@ -19,7 +19,7 @@ if (!from && !path?.includes(city)) { console.error(`Give the file of the city t
 const bake = (await runnerImport(join(ROOT, 'src/zone/city/bake.ts'), { configFile: false, root: ROOT, logLevel: 'error' })).module, t = performance.now();
 if (at > 0) {
   const want = bake.columns(args.slice(at + 1).map((p) => { const [x, z] = p.split(',').map(Number); return { min: { x, y: 0, z }, max: { x, y: 0, z } }; })), open = bake.OPEN.filter((c) => want.some((w) => w.i === c.i && w.k === c.k)); if (!want.length || open.length !== want.length) { console.error('One of these places lies in no column that is felt'); process.exit(1); }
-  const file = join(ROOT, 'src/zone/city/ways', `${city}.ways`), old = new Uint8Array(gunzipSync(readFileSync(file))), b = bake.join([old, from ? bake.only(new Uint8Array(gunzipSync(readFileSync(from))), open) : await bake.feel(JSON.parse(gunzipSync(readFileSync(path)).toString()), open)]);
+  const file = join(ROOT, 'src/zone/city/ways', `${city}.ways`), old = new Uint8Array(gunzipSync(readFileSync(file))), /* (what these columns had goes first: a cell without any floor today gives no tile, and its old one stayed in the file) */ b = bake.join([bake.only(old, bake.OPEN.filter((c) => !open.includes(c))), from ? bake.only(new Uint8Array(gunzipSync(readFileSync(from))), open) : await bake.feel(JSON.parse(gunzipSync(readFileSync(path)).toString()), open)]);
   writeFileSync(file, gzipSync(b.file, { level: 9 })); console.log(`${city}: ${open.length} columns anew, ${b.floors} floors, ${b.gates} gates, in ${((performance.now() - t) / 1000).toFixed(1)} s`);
 } else if (part !== undefined) {
   writeFileSync(out, await bake.feel(JSON.parse(gunzipSync(readFileSync(path)).toString()), bake.OPEN.filter((_, i) => i % MANY === Number(part))));
