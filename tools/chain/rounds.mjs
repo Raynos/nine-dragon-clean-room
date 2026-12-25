@@ -21,3 +21,13 @@ export function offLedge(last, s, now) {
 /** Counts them. `clock`: the walk's own time at the head of a round, compared with that at the beginning of the one before (`begins`, told after whatever the counter's owner waits himself:
  *  otherwise his own wait would hide the circle); true: it is one */
 export const rounds = (most = MOST) => { let was = null, n = 0; return { get n() { return n; }, round(clock) { n = clock === was ? n + 1 : 0; return n >= most; }, begins(clock) { was = clock; } }; };
+
+// His way to the arrow, on stairs that fold back. (All three from mission 3, where the third strict run ended through him: Sparrow Town, 24 December 2026)
+/** He has been at that corner, on the step he is on now: it is behind him, even if he runs a metre too far. (He turned back to it, came round it the wrong way and went up the flight he had just come down, three times) */
+export const passed = (at, corner) => flat(at, corner) < 0.7 && Math.abs(at.y - corner.y) < 1.5;
+/** The corner he goes to now: the old one until he has been there, for the arrow goes on a little before he is round it, and straight on he stood under the stair. `to`: the arrow, `id`: the mission, `now`: ms */
+export const cornerOf = (corner, s, to, id, now) => (!corner || corner.id !== id || corner.past || passed(s, corner) || Math.abs(corner.y - s.y) > 1.5 || now - corner.t > 5000 || Math.hypot(corner.x - to.x, corner.y - to.y, corner.z - to.z) < 0.6 ? { x: to.x, y: to.y, z: to.z, id, t: now } : corner);
+/** Whether he leaps now, having not got on for so many ms. `backs`: so often he has gone back some steps; `leapt`: where he leapt last, or null.
+ *  At once only where the arrow lies more down than on, from a ledge or a roof no way leads on foot. (The next landing of a stair, 3.2 m down and 6 m on, is no such place: he leapt from it over the side, 68 m down.)
+ *  And once in every place, however late: his step before can take him past the four seconds. (On a bar 12 cm wide, where walking does nothing and a leap frees him, he never leapt) */
+export const leaps = (s, to, { backs, ms, leapt }) => (backs >= 2 || s.y - to.y > Math.max(3, flat(s, to))) && ms > 5000 && (ms < 9000 || !leapt || flat(leapt, s) > 2 || Math.abs(leapt.y - s.y) > 2);
