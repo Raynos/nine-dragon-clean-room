@@ -34,10 +34,20 @@ export function line(s: Shape): void {
   s.tube(Array.from({ length: 13 }, (_, i): V3 => { const t = i / 12; return [from + (to - from) * t, DECK + up - .03 * Math.sin(t * Math.PI), z]; }), .016, ROPE, 5);
 }
 const col = (x: number, y: number, z: number, hx: number, hy: number, hz: number): BoxCol => ({ x, y, z, hx, hy, hz });
-export const make = (phys: Physics, start = 0, rides: () => boolean = () => true): Ride => new Ride(phys, {
-  id: 'floating-market', kind: 'lift', corners: [{ x: west, y: DECK, z: LANE }, { x: east, y: DECK, z: LANE }], stops: [{ id: 'west', at: { x: west, y: DECK, z: LANE } }, { id: 'east', at: { x: east, y: DECK, z: LANE } }], yaw: 0, speed: () => (rides() ? PACE : EMPTY),
+export const make = (phys: Physics, start = 0, rides: () => boolean = () => true, /** somebody is in the water before it: it waits */ waits: () => boolean = () => false): Ride => new Ride(phys, {
+  id: 'floating-market', kind: 'lift', corners: [{ x: west, y: DECK, z: LANE }, { x: east, y: DECK, z: LANE }], stops: [{ id: 'west', at: { x: west, y: DECK, z: LANE } }, { id: 'east', at: { x: east, y: DECK, z: LANE } }], yaw: 0, speed: () => (waits() ? STILL : rides() ? PACE : EMPTY),
   car: { boxes: [col(0, -.12, 0, half, .12, w), col(0, .5, -w + .06, half, .5, .05), ...[-1, 1].map((e) => col(e * (half - .1), .5, -.25, .05, .5, w - .25))], doors: [], hx: half, hz: w },
 }, start);
+/** (not nothing: how long a ride still takes is counted by it) */ const STILL = 1e-6, /** m before its bow: it runs on for 1.5, and stands 2 short of him */ AHEAD = 3.5, /** m: it has come up against him, and s until it turns round */ TOUCHES = .3, TURNS = 1.5;
+/** He stands or swims in its lane, before the end that goes first: it waits until he is out. It came in over whoever was in the corner at its landing, and he did not get out again */
+export function before(ride: Ride, p: { x: number; y: number; z: number }, ahead = AHEAD): boolean {
+  if (ride.to === null || p.y > DECK - .3 || Math.abs(p.z - LANE) > w + .5) return false;
+  const { x } = ride.cars[0]!.pose, off = (p.x - x) * Math.sign([west, east][ride.to]! - x) - half; return off > -.4 && off < ahead;
+}
+/** Once a tick: whoever leapt in right before its bow has it against him before it stands, and maybe a wall behind him: then it goes back where it came from. `was`: s it has stood so; the new time is given back */
+export function yields(ride: Ride, p: { x: number; y: number; z: number }, was: number, dt: number): number {
+  if (!before(ride, p, TOUCHES)) return 0; if (was + dt < TURNS) return was + dt; if (ride.aboard === null) ride.place(ride.s, 1 - ride.to!); return 0;
+}
 /** calls it to the landing he waits at; false: he waits at none, or it is there */
 export function calls(ride: Ride, p: { x: number; y: number; z: number }): boolean { if (ride.aboard !== null) return false; const i = [west, east].findIndex((x) => Math.abs(p.x - x) < WAITS && p.z > LANE + w - .3 && p.z < LANE + w + 3.4 && Math.abs(p.y - DECK) < 1.2); return i >= 0 && ride.at !== i && ride.send(ride.spec.stops[i]!.id); }
 export function ferry(): { /** the lantern on its bow post, where it is now */ lantern: Lamp; movers: { shape: Shape; at(s: number, m: THREE.Matrix4): void }[]; begin(game: Game): Extra } {
@@ -46,9 +56,9 @@ export function ferry(): { /** the lantern on its bow post, where it is now */ l
   return {
     lantern, movers: [{ shape: raft(), at: (_, m) => { const { x, y, z } = at(); m.makeTranslation(x, y, z); hangs[0] = x + LANTERN[0]; hangs[1] = y + LANTERN[1]; hangs[2] = z + LANTERN[2]; } }],
     begin(game) {
-      const { phys } = game.fight, own: Ride = make(phys, game.hero.pos.x > (west + east) / 2 ? 1 : 0, (): boolean => own.aboard !== null); ride = own; game.rides.rides.push(own); let went = false;
+      const { phys } = game.fight, own: Ride = make(phys, game.hero.pos.x > (west + east) / 2 ? 1 : 0, (): boolean => own.aboard !== null, () => before(own, game.hero.pos)); ride = own; game.rides.rides.push(own); let went = false, stood = 0;
       return {
-        tick() { if (game.hero.grounded) calls(own, game.hero.pos); const goes = own.at === null; if (goes !== went && Math.hypot(game.hero.pos.x - at().x, game.hero.pos.z - LANE) < 25) game.sound(goes ? 'lever' : 'land_heavy', at()); went = goes; },
+        tick(dt = 1 / 60) { stood = yields(own, game.hero.pos, stood, dt); if (game.hero.grounded) calls(own, game.hero.pos); const goes = own.at === null; if (goes !== went && Math.hypot(game.hero.pos.x - at().x, game.hero.pos.z - LANE) < 25) game.sound(goes ? 'lever' : 'land_heavy', at()); went = goes; },
         stop() { game.rides.rides.splice(game.rides.rides.indexOf(own), 1); for (const c of own.cars) { phys.platforms.delete(c.body); phys.world.removeRigidBody(c.body); } if (ride === own) ride = null; },
       };
     },

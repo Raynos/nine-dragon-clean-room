@@ -22,7 +22,7 @@ export const PLANKS: readonly Deck[] = [[-6.9, -5.9, -88.6, -87.4], [-6.9, -5.7,
 /** steps out of the water: where, how wide, and the way they climb (degrees, 0 to the south) */
 export const OUTS: readonly (readonly [x: number, z: number, wide: number, turn: number])[] = [[-2.2, -79, 1.8, 0], [-20.3, -85.1, 1.6, 180], [-10.2, -105.5, 1.6, 180], [2.5, -97, 1.6, 90]];
 export const RISERS = 6, TREAD = .3;
-/** the ferry: where it lands, the lane between, and how big its deck is */ export const FERRY = { west: -30.6, east: -11.6, z: -80.55, long: 5, wide: 2.1 } as const;
+/** the ferry: where it lands, the lane between, and how big its deck is. It lies right at the quay's wall: between the two there was half a metre, and whoever got in there stayed */ export const FERRY = { west: -30.6, east: -11.6, z: -80.22, long: 5, wide: 2.1 } as const;
 /** what is sold on the boats lies on blocks .9 m high, 1.6 by .9: what, where, and the way it looks (degrees) */
 export const TABLES = [['ice-fish', -3.95, -90.2, -90], ['ice-shells', -3.95, -86.4, -90], ['ice-fish', -4.9, -82.95, 180], ['ice-shells', -1.2, -82.95, 180], ['ice-fish', -.1, -98.2, -90]] as const;
 /** what stands on a deck and is in his way: what, where, turn, and half its width, half its depth and its height */
