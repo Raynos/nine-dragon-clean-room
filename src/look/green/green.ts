@@ -31,6 +31,9 @@ export interface Leaf {
 }
 
 interface Done { p: Float32Array; n: Int8Array; t: Uint16Array; c: Uint8Array; w: Uint8Array; index: Uint16Array | Uint32Array }
+/** the corners of a thing that is copied whole (catalogue.ts): where, which way, on its page, and what its paint needs */
+export interface Corners { readonly place: Float32Array; readonly normal: Float32Array; readonly at: Float32Array; readonly mat: Uint8Array; readonly rough: Uint8Array; readonly open: Uint8Array; readonly metal: Uint8Array; readonly edge: Uint8Array; readonly own: Float32Array }
+
 export class Green {
   /** The finished mesh instead of the lists, as with Shape: a district keeps what it has drawn for as long as it stands, and the lists take six times as much. Whoever draws on after `build()` gets them back */
   private done: Done | null = null;
@@ -54,6 +57,17 @@ export class Green {
     this.t.push(u, v); this.c.push(tint[0] / 2, tint[1] / 2, tint[2] / 2, open); this.w.push(sway, beat - Math.floor(beat), round, gloss); return this.p.length / 3 - 1;
   }
 
+  /** A finished thing's corners, copied to where it stands, and its triangles: the same numbers as from `point` and `tri` one by one, without a list for each corner. Returns its first corner */
+  copies(q: Corners, dirt: number, shift: (mat: number) => number): number {
+    if (this.done) this.opens(); const { p, n, t, c, w } = this, e = this.m.elements, first = p.length / 3, { place, normal, at, own, mat } = q, count = mat.length;
+    const [a0, a1, a2, , b0, b1, b2, , c0, c1, c2, , d0, d1, d2] = e as unknown as number[] as [number, number, number, number, number, number, number, number, number, number, number, number, number, number, number];
+    for (let i = 0, k = 0, u = 0; i < count; i++, k += 3, u += 2) {
+      const x = place[k]!, y = place[k + 1]!, z = place[k + 2]!, nx = normal[k]!, ny = normal[k + 1]!, nz = normal[k + 2]!; p.push(a0 * x + b0 * y + c0 * z + d0, a1 * x + b1 * y + c1 * z + d1, a2 * x + b2 * y + c2 * z + d2);
+      const X = a0 * nx + b0 * ny + c0 * nz, Y = a1 * nx + b1 * ny + c1 * nz, Z = a2 * nx + b2 * ny + c2 * nz, l = 1 / (Math.sqrt(X * X + Y * Y + Z * Z) || 1); n.push(X * l, Y * l, Z * l);
+      const beat = q.metal[i]! / 256; t.push(at[u]! + shift(mat[i]!), at[u + 1]!); c.push(dirt, q.edge[i]! / 127.5 / 2, own[k]!, q.open[i]! / 255); w.push(q.rough[i]! / 255, beat - Math.floor(beat), own[k + 1]!, own[k + 2]!);
+    }
+    return first;
+  }
   tri(a: number, b: number, c: number): void { if (this.done) this.opens(); this.index.push(a, b, c); }
   /** all of it in a darker or another colour: old cloth in a dim street */
   dyed(by: RGB): void { if (this.done) this.opens(); const { c } = this; for (let i = 0; i < c.length; i += 4) for (let k = 0; k < 3; k++) c[i + k]! *= by[k]!; }

@@ -64,3 +64,13 @@ describe('what has been built', () => {
   });
   it('gives each geometry arrays of its own', () => { const g = new Green(); plant(g); const a = g.build(), was = a.index!.array[5]!; a.index!.array[5] = was + 1; expect(g.build().index!.array[5]).toBe(was); });
 });
+
+it('copies a finished thing with the same numbers as corner by corner', () => {
+  const n = 40, r = (k: number): number => { const v = Math.sin(k * 12.9898) * 43758.5453; return v - Math.floor(v); }, floats = (c: number, by: number): Float32Array => Float32Array.from({ length: n * c }, (_, i) => (r(i + by) - .5) * 2), bytes = (by: number): Uint8Array => Uint8Array.from({ length: n }, (_, i) => Math.floor(r(i + by) * 256));
+  const q = { place: floats(3, 1), normal: floats(3, 500), at: floats(2, 900), own: floats(3, 1300), mat: bytes(2).map((m) => m % 3), rough: bytes(3), open: bytes(4), metal: bytes(5), edge: bytes(6) }, steps = [0, .25, .5], dirt = .6; q.normal.set([0, 0, 0], 9); // (one without a direction)
+  const lay = (whole: boolean): Green => { const g = new Green(); for (const turn of [0, 37]) g.at([1, 2, 3], turn, () => {
+    if (whole) { g.copies(q, dirt, (m) => steps[m]!); return; }
+    for (let i = 0; i < n; i++) { const a = i * 3, b = i * 2; g.point([q.place[a]!, q.place[a + 1]!, q.place[a + 2]!], [q.normal[a]!, q.normal[a + 1]!, q.normal[a + 2]!], q.at[b]! + steps[q.mat[i]!]!, q.at[b + 1]!, [dirt * 2, q.edge[i]! / 127.5, q.own[a]! * 2], q.open[i]! / 255, q.rough[i]! / 255, q.metal[i]! / 256, q.own[a + 1]!, q.own[a + 2]!); }
+  }); for (let i = 0; i + 2 < 2 * n; i++) g.tri(i, i + 1, i + 2); return g; }, one = lay(false).build(), all = lay(true).build();
+  for (const [name, a] of Object.entries(one.attributes)) expect(all.getAttribute(name).array, name).toEqual(a.array);
+});

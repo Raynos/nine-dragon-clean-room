@@ -54,12 +54,7 @@ export class Props<K extends string = PropName> {
     return q.index.length / 3;
   }
   private points(g: Green, p: PropFacts, q: Read, way: number, dirt: number): number {
-    const n = q.mat.length; let first = 0;
-    for (let i = 0; i < n; i++) {
-      const a = i * 3, b = i * 2, id = g.point([q.place[a]!, q.place[a + 1]!, q.place[a + 2]!], [q.normal[a]!, q.normal[a + 1]!, q.normal[a + 2]!], q.at[b]! + way * p.steps[q.mat[i]!]!, q.at[b + 1]!, [dirt * 2, q.edge[i]! / 127.5, q.own[a]! * 2], q.open[i]! / 255, q.rough[i]! / 255, q.metal[i]! / 256, q.own[a + 1]!, q.own[a + 2]!);
-      if (!i) first = id;
-    }
-    return first;
+    return g.copies(q, dirt, (mat) => way * p.steps[mat]!);
   }
   /**
    * One prop by itself, for whoever draws many of it with a material of their own: position, normal, uv and `paint`. Multiply the page's
