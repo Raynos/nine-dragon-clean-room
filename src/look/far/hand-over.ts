@@ -170,3 +170,45 @@ export function thinning<M extends THREE.MeshStandardNodeMaterial>(mat: M, over:
   const scale: N = many ? left.mul(never.select(1, max(1, min(away.div(many.from), 6)).sub(1).mul(over.on).add(1))).sub(1).mul(many.size) : left.sub(1).mul(shows.div(SHOWS));
   (mat as N).positionNode = at.add(a.xyz.mul(scale)); return mat;
 }
+/** two ways that differ by less than this (the cosine) are one; two flat sides no farther apart than this lie in one plane (m) */ const SAME = .985, PLANE = .03;
+type V3 = readonly [number, number, number];
+/** a triangle of a flat side as it was before: its corners, the way it looks, and how far along that way it lies */ interface Flat { v: readonly number[]; way: V3; off: number }
+/** For a phone, which never gets the finest form: from `d` metres on the same as `cut`, and nearer than that it may be looked at closely all the same. What is thin is there as on a computer: sticks of incense, railings,
+ *  wires, cords (left out they saved 9 MB in five districts, and pots stood empty before him). And a flat side keeps its pattern: with fewer triangles its corners are those of other sides, look half round the edge and
+ *  carry another side's pattern, and it was smeared across the wall (2,400 m2 of Temple Street instead of 700). So each new triangle of a flat side takes all but its place from one that lay there before */
+export function lighter(o: Ordered, d: number, thin = LEAST): Ordered {
+  const first = levelAt(o, d), fine = o.levels[0]!; if (first === fine) return cut(o, d);
+  const g = o.geometry, was = g.index!.array, at = g.attributes.position!, n = g.attributes.normal!, N = at.count, far = byteOf(d), near = byteOf(thin), lists: number[] = [], P = at.array as Float32Array, spread = (['uv', 'aRun'] as const).flatMap((k) => g.attributes[k] as THREE.BufferAttribute | undefined ?? []), whole = Object.entries(g.attributes).filter(([k]) => !['position', 'normal', 'aFar', 'uv', 'aRun'].includes(k)).map(([, a]) => a as THREE.BufferAttribute);
+  /** the corners that no old one is good enough for: where one lies, and the triangle it takes the rest from */ const more: { v: number; like: number; way: V3; says: number[][] }[] = [];
+  // what hangs together, and its flat sides
+  const root = new Int32Array(N).map((_, i) => i), find = (i: number): number => { while (root[i] !== i) i = root[i] = root[root[i]!]!; return i; }, join = (a: number, b: number): void => { a = find(a); b = find(b); if (a !== b) root[Math.max(a, b)] = Math.min(a, b); }, end = fine.start + fine.counts[far]!;
+  spotsOf(P).forEach((k, i) => { join(i, k); }); for (let t = fine.start; t < end; t += 3) { join(was[t]!, was[t + 1]!); join(was[t]!, was[t + 2]!); }
+  const less = (a: number, b: number): V3 => [P[a * 3]! - P[b * 3]!, P[a * 3 + 1]! - P[b * 3 + 1]!, P[a * 3 + 2]! - P[b * 3 + 2]!], dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], turned = (e: V3, f: V3): V3 => [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], place = (i: number): V3 => [P[i * 3]!, P[i * 3 + 1]!, P[i * 3 + 2]!];
+  const wayOf = (v: readonly number[]): V3 | null => { const w = turned(less(v[1]!, v[0]!), less(v[2]!, v[0]!)), l = Math.hypot(...w); return l > 1e-9 ? [w[0] / l, w[1] / l, w[2] / l] : null; }, looks = (v: number, w: V3): number => (n.getX(v) * w[0] + n.getY(v) * w[1] + n.getZ(v) * w[2]) / Math.max(1e-6, Math.hypot(n.getX(v), n.getY(v), n.getZ(v)));
+  /* (a splinter says nothing of how the pattern goes on: it has to be 5 mm high) */ const flat = new Map<number, Flat[]>(); for (let t = fine.start; t < end; t += 3) { const v = [was[t]!, was[t + 1]!, was[t + 2]!], way = wayOf(v); if (!way || v.some((i) => looks(i, way) < .999)) continue; const e = less(v[1]!, v[0]!), f = less(v[2]!, v[0]!), h = less(v[2]!, v[1]!), area = Math.hypot(...turned(e, f)), long = Math.max(Math.hypot(...e), Math.hypot(...f), Math.hypot(...h)); if (area < long * .005) continue; const r = find(v[0]!), l = flat.get(r), one: Flat = { v, way, off: dot(way, place(v[0]!)) }; if (l) l.push(one); else flat.set(r, [one]); }
+  /** the shares of a triangle's three corners in a point of its plane; a point beyond it has some below 0 */
+  const shares = (v: readonly number[], p: V3): V3 => { const e = less(v[1]!, v[0]!), f = less(v[2]!, v[0]!), a = place(v[0]!), q: V3 = [p[0] - a[0], p[1] - a[1], p[2] - a[2]], ee = dot(e, e), ef = dot(e, f), ff = dot(f, f), qe = dot(q, e), qf = dot(q, f), k = ee * ff - ef * ef, y = (ff * qe - ef * qf) / k, z = (ee * qf - ef * qe) / k; return [1 - y - z, y, z]; };
+  const tints = g.attributes.aTint as THREE.BufferAttribute | undefined, sameTint = (a: number, b: number): boolean => !tints || Math.abs(tints.getX(a) - tints.getX(b)) + Math.abs(tints.getY(a) - tints.getY(b)) + Math.abs(tints.getZ(a) - tints.getZ(b)) < OTHER;
+  /** of the flat sides that lay there, the triangle its middle is on, or else the nearest to it. Of its own colour, for no two are ever joined (`bareOf`), and of two that lie over each other the nearer: a board on a wall took the wall's paint */
+  const beneath = (v: readonly number[], way: V3): Flat | null => {
+    const m = [0, 1, 2].map((k) => (place(v[0]!)[k]! + place(v[1]!)[k]! + place(v[2]!)[k]!) / 3) as unknown as V3; let best: Flat | null = null, by = Infinity;
+    for (const q of flat.get(find(v[0]!)) ?? []) {
+      const apart = Math.abs(dot(q.way, m) - q.off); if (apart > PLANE || dot(q.way, way) < SAME || !sameTint(q.v[0]!, v[0]!)) continue; const s = shares(q.v, m), out = Math.max(0, -Math.min(...s)), c = [0, 1, 2].map((k) => (place(q.v[0]!)[k]! + place(q.v[1]!)[k]! + place(q.v[2]!)[k]!) / 3 - m[k]!);
+      const l = apart * 4 + (out ? Math.hypot(...c) * Math.min(1, out) : 0); if (l < by) { by = l; best = q; } }
+    return best; };
+  const own = new Map<string, number>(), corner = (i: number, q: Flat): number => {
+    const s = shares(q.v, place(i)), says = spread.map((a) => Array.from({ length: a.itemSize }, (_, k) => s[0] * a.getComponent(q.v[0]!, k) + s[1] * a.getComponent(q.v[1]!, k) + s[2] * a.getComponent(q.v[2]!, k))), like = q.v[s.indexOf(Math.max(...s))]!;
+    if (looks(i, q.way) > SAME && spread.every((a, j) => says[j]!.every((x, k) => Math.abs(x - a.getComponent(i, k)) < .01)) && whole.every((a) => { for (let k = 0; k < a.itemSize; k++) if (Math.abs(a.getComponent(i, k) - a.getComponent(like, k)) > .02) return false; return true; })) return i;
+    const key = `${i} ${like} ${q.way.map((x) => x.toFixed(2)).join()} ${says.flat().map((x) => x.toFixed(2)).join()}`; let j = own.get(key); if (j === undefined) own.set(key, j = N + more.push({ v: i, like, way: q.way, says }) - 1); return j; };
+  const levels = o.levels.filter((q) => q.from >= first.from).map((q) => {
+    const count = q.counts[byteOf(Math.max(d, q.from, LEAST))]!, start = lists.length; let counts = q.counts.map((c) => Math.min(c, count));
+    if (q !== first) { for (let i = q.start; i < q.start + count; i++) lists.push(was[i]!); return { from: q.from, start, counts }; }
+    for (let t = q.start; t < q.start + count; t += 3) { const v = [was[t]!, was[t + 1]!, was[t + 2]!], w = flat.has(find(v[0]!)) ? wayOf(v) : null, f = w && beneath(v, w); for (const i of v) lists.push(f ? corner(i, f) : i); }
+    const from = fine.counts[far]!, to = Math.max(from, fine.counts[near]!); for (let i = fine.start + from; i < fine.start + to; i++) lists.push(was[i]!);
+    counts = counts.map((c, b) => (b < far ? count + Math.min(fine.counts[b]!, to) - from : c)); return { from: q.from, start, counts };
+  });
+  const to = new Map<number, number>(); for (let i = 0; i < lists.length; i++) { const v = lists[i]!; let k = to.get(v); if (k === undefined) to.set(v, k = to.size); lists[i] = k; }
+  const geometry = new THREE.BufferGeometry(), ids = [...to.keys()], from = ids.map((v) => (v < N ? v : more[v - N]!.v)), rest = ids.map((v) => (v < N ? v : more[v - N]!.like)); for (const [name, a] of Object.entries(g.attributes) as [string, THREE.BufferAttribute][]) geometry.setAttribute(name, new THREE.BufferAttribute(some(a, whole.includes(a) ? rest : from), a.itemSize, a.normalized));
+  const { normal, uv, aRun } = geometry.attributes as Record<string, THREE.BufferAttribute | undefined>, spreads = [uv, aRun].filter((a) => !!a); ids.forEach((v, i) => { if (v < N) return; const { way, says } = more[v - N]!; normal!.setXYZ(i, ...(way as [number, number, number])); spreads.forEach((a, j) => { says[j]!.forEach((x, k) => { a.setComponent(i, k, x); }); }); });
+  geometry.setIndex(new THREE.BufferAttribute(from.length > 65535 ? Uint32Array.from(lists) : Uint16Array.from(lists), 1)); geometry.boundingBox = g.boundingBox!.clone(); geometry.boundingSphere = g.boundingSphere!.clone(); return { geometry, levels };
+}

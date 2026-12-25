@@ -14,7 +14,7 @@ import type { Level, Many, Ordered } from './hand-over';
 
 export interface Attr { name: string; array: THREE.TypedArray; size: number; normalized: boolean }
 export interface Plain { attrs: Attr[]; index: Uint16Array | Uint32Array; /** how far it reaches: worked out where there is time for it */ bounds?: Bounds }
-export interface Order extends Plain { id: number; many?: Many; /** m: it is only ever drawn as from this far off or farther, and the rest is left out (`cut`) */ least?: number }
+export interface Order extends Plain { id: number; many?: Many; /** m: it is only ever drawn as from this far off or farther, and the rest is left out (`lighter`) */ least?: number }
 export interface Answer { id: number; made?: Plain & { levels: Level[]; low: number[]; high: number[] }; wrong?: string }
 
 export const plain = (g: THREE.BufferGeometry): Plain => ({ attrs: Object.entries(g.attributes).map(([name, a]) => ({ name, array: a.array as THREE.TypedArray, size: a.itemSize, normalized: a.normalized })), index: g.index!.array as Uint32Array, ...(g.attributes.position?.array instanceof Float32Array && g.attributes.position.itemSize === 3 && { bounds: boundsOf(g.attributes.position.array) }) });
