@@ -58,7 +58,7 @@ export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
   // the terrace before the theatre. What stands on its second deck breaks through with it in mission 6
   [TERRACE]: [
     // tonight's play: a stand by the steps, bills, the drum, and robes that air under the canopy's edge
-    { name: 'poster-stand', at: spot(13.55, 1.35), turn: IN + 14 }, { name: 'opera-poster', at: spot(12.5, .02, 1.25), turn: IN, small: true }, { name: 'opera-poster', at: spot(9.2, .02, 1.3), turn: IN, small: true }, { name: 'opera-poster', at: spot(19.9, .02, 1.3), turn: IN, small: true },
+    /* (0.8 m clear of the steps' low wall: whoever came down off the wall's base between the two hung there, and mission 4 begins beside it) */ { name: 'poster-stand', at: spot(12.75, 1.35), turn: IN + 8 }, { name: 'opera-poster', at: spot(13.75, .02, 1.25), turn: IN, small: true }, { name: 'opera-poster', at: spot(9.2, .02, 1.3), turn: IN, small: true }, { name: 'opera-poster', at: spot(19.9, .02, 1.3), turn: IN, small: true },
     { name: 'drum', at: spot(19.1, 1.15), turn: IN - 24 }, { name: 'costume-rail', at: spot(11.2, 1.2), turn: IN + 6 }, { name: 'red-robe', at: spot(10.85, 1.2, .72), turn: IN + 60, small: true }, { name: 'blue-robe', at: spot(11.5, 1.2, .72), turn: IN + 74, small: true },
     // noodles at the railing, and something to sit on
     { name: 'noodle-cart', at: spot(10.4, 6.95), turn: OUT }, { name: 'soup-boiler', at: spot(11.05, 6.97, 1), turn: OUT + 10, small: true }, { name: 'stool', at: spot(9.9, 5.75), turn: 20, small: true }, { name: 'stool', at: spot(10.8, 5.6), turn: -35, small: true }, { name: 'stool', at: spot(11.7, 5.85), turn: 60, small: true },
