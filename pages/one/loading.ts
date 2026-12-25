@@ -65,7 +65,7 @@ class Load {
     this.el('.l-lore b').textContent = tip ? 'Tip' : 'Heard in the street'; this.el('.l-lore span').textContent = tip ? tip.say : `“${line.say}”`; const box = this.el('.l-lore'); box.classList.remove('new'); void box.offsetWidth; box.classList.add('new'); this.turned = performance.now();
   }
   private draw(done = false): void {
-    const t = performance.now(), titled = body.classList.contains('titled'), ready = root.dataset.shown === 'yes', step = root.dataset.step ?? ''; /* (while the title waits for him nothing loads) */ if (!(titled && ready)) this.ms += t - this.then; this.then = t;
+    const t = performance.now(), titled = body.classList.contains('titled'), ready = root.dataset.shown === 'yes', step = root.dataset.step ?? ''; /* (while the title waits for him nothing loads: all is there, or on a phone nothing has begun) */ if (!(titled && (ready || step === 'waits'))) this.ms += t - this.then; this.then = t;
     const now = counts(), n = this.most; for (const p of PARTS) n[p] = Math.max(n[p], now[p] - this.was[p]); const { of, curve } = this.last, sum = share(n, of); this.seen.push([this.ms, sum]);
     this.far = done ? 1 : Math.max(this.far, Math.min(.98, timeOf(sum, curve))); const [, on, there] = this.road ? [, n.shaders < of.shaders * .5 && n.streets < of.streets ? 'streets' : 'shaders', []] as const : AT.find(([by]) => by.test(step)) ?? [, 'streets', []] as const;
     this.at.dataset.far = String(this.far); this.at.style.setProperty('--far', String(this.far)); this.el('.l-num').firstChild!.textContent = String(Math.floor(this.far * 100)); this.el('.l-bar').setAttribute('aria-valuenow', String(Math.floor(this.far * 100))); this.el('.l-now').textContent = done ? 'Ready' : NOW[on as Part];

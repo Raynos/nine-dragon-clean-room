@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { Row } from '../../src/menu/data';
 import { ARRIVES, PLACES, ZONES } from '../../pages/one/missions';
-import { title, wasAt } from '../../pages/one/title';
+import { loadsAtPlay, title, wasAt } from '../../pages/one/title';
 
 const rows = (been: boolean, play = (): void => {}): Row[] => title({ been, place: ARRIVES, called: 'Night Market', play }).rows() as Row[];
 // (the owner, 23 December 2026: it is an MMO zone. One button, no saves, and no choice between the city and the story)
@@ -35,4 +36,15 @@ it('names every way by the district it leads to, as the cards and the first page
   for (const c of CARDS) expect(placeName(partOf('city', `${c.id}/stop`)), c.id).toBe(c.name);
   expect([partOf('city'), partOf('city', 'night-market/in')]).toEqual(['city', 'night-market']);
   const { readFileSync } = await import('node:fs'), page = readFileSync(new URL('../../pages/one/index.html', import.meta.url), 'utf8'); for (const [id, name] of Object.entries(CALLED)) expect(page).toContain(`'${id}': '${name}'`);
+});
+
+it('loads nothing on a phone before he has pressed Play, and does not keep a computer waiting', async () => {
+  let play = (): void => undefined; const chosen = new Promise<void>((r) => { play = r; }), steps: string[] = []; let on = false;
+  const phone = loadsAtPlay(true, chosen, (s) => steps.push(s)).then(() => { on = true; }); await new Promise((r) => setTimeout(r)); expect([on, steps]).toEqual([false, ['waits']]);
+  await loadsAtPlay(false, chosen, (s) => steps.push(s)); /* (on his way from one place to the next there is no title) */ await loadsAtPlay(true, null, (s) => steps.push(s)); expect(steps).toEqual(['waits']);
+  play(); await phone; expect(steps).toEqual(['waits', 'begins']);
+});
+it('has the sound ready for his tap on Play, and calls for the city and the graphics card only after it', () => {
+  const page = readFileSync(new URL('../../pages/one/page.ts', import.meta.url), 'utf8'), at = (s: string): number => { const i = page.indexOf(s); expect(i, s).toBeGreaterThan(0); return i; }, waits = at('await loadsAtPlay(coarse');
+  for (const s of ['? choose({', 'new AudioEngine(', 'new Quiet(']) expect(at(s), s).toBeLessThan(waits); for (const s of ['soon(first);', 'Screen.open(']) expect(at(s), s).toBeGreaterThan(waits);
 });

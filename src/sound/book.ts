@@ -9,7 +9,7 @@ export const loopNames = (): string[] => Object.keys(LOOPS).map((p) => p.split('
 export async function loopClips(ctx: BaseAudioContext, name: string): Promise<{ loop: Loop; clips: ReadonlyMap<string, AudioBuffer> }> {
   const loop = LOOPS[`./files/loops/${name}.json`];
   if (!loop) throw new Error(`there is no loop called ${name}`);
-  return { loop, clips: new Map(await Promise.all(loop.layers.map(async (l) => [l, await clip(ctx, URLS[`./files/loops/${name}.${l}.m4a`])] as const))) };
+  return { loop, clips: new Map(await Promise.all(loop.layers.map(async (l) => [l, await clip(ctx, URLS[`./files/loops/${name}.${l}.m4a`], true)] as const))) };
 }
 export async function openLoop(ctx: AudioContext, name: string, out: AudioNode): Promise<Loops> {
   const { loop, clips } = await loopClips(ctx, name);

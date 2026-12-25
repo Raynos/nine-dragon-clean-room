@@ -1,7 +1,9 @@
 // Every setting there is, over the store the game already reads (ui/settings.ts).
 import { DEEDS, keyName, rebind, taken, type Deed } from '../../core/keys';
 import { change, settings, type Settings } from '../../ui/settings';
+import { PHONE } from '../../ui/phone-check';
 import type { Page, Row } from '../data';
+import { phoneCheck } from './phone-check';
 
 type Level = 'master' | 'speech' | 'sfx' | 'ambience' | 'music' | 'turn' | 'shake';
 const slide = (k: Level, name: string, lo = 0, hi = 1): Row => ({ slide: name, lo, hi, step: 0.05, get: () => settings[k], set: (v: number) => change({ [k]: v }) });
@@ -20,6 +22,7 @@ export const settingsPage = (): Page => ({
     { head: 'Screen' },
     flag('mini', 'Small map'), flag('fps', 'FPS counter'), flag('left', 'Touch buttons', 'On the right', 'On the left'),
     { pick: 'Picture', note: 'From the next start', of: [['auto', 'By device'], ['phone', 'Lighter'], ['desktop', 'Fuller']], get: () => settings.picture, set: (v: string) => change({ picture: v as Settings['picture'] }) },
+    ...(PHONE.visits ? [{ go: 'Phone check', note: 'How the game runs on this phone', open: phoneCheck } satisfies Row] : []),
     { head: 'Keyboard' },
     { go: 'Change the keys', open: keysPage },
     { act: 'Set everything back', hold: 1, do: () => change('usual') },

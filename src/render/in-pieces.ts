@@ -6,6 +6,8 @@
 //
 // Only on a phone: on a computer the renderer's own way stays as it is.
 
+import { frees } from '../core/frees';
+
 export const /** bytes in one go */ PIECE = 1 << 20, /** bytes: what is smaller goes three's own way */ SMALL = 1 << 18;
 const /** GPUBufferUsage.COPY_DST: only such a buffer can be written into */ WRITTEN = 8;
 
@@ -21,7 +23,7 @@ export function inPieces(renderer: { backend: unknown }, phone: boolean): void {
     // (three clears what it asked with right afterwards, so its size is noted down here)
     const { size } = o, b = was({ size, usage: o.usage, mappedAtCreation: false, ...(o.label && { label: o.label }) }), page = new ArrayBuffer(size);
     b.getMappedRange = () => page;
-    b.unmap = () => { for (let at = 0; at < size; at += PIECE) device.queue.writeBuffer(b, at, page, at, Math.min(PIECE, size - at)); Reflect.deleteProperty(b, 'getMappedRange'); Reflect.deleteProperty(b, 'unmap'); };
+    b.unmap = () => { for (let at = 0; at < size; at += PIECE) device.queue.writeBuffer(b, at, page, at, Math.min(PIECE, size - at)); Reflect.deleteProperty(b, 'getMappedRange'); Reflect.deleteProperty(b, 'unmap'); frees(page); };
     return b;
   };
 }

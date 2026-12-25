@@ -5,6 +5,7 @@
 // Tools read window.one.
 import '../../src/talk/caption.css';
 import * as THREE from 'three/webgpu';
+import { FREES } from '../../src/core/frees';
 import { listenToPage, wantsSilence, AudioEngine } from '../../src/audio/engine';
 import { EASE, type EaseId } from '../../src/combat/ease';
 import { picturesCome } from '../../src/look/plain';
@@ -68,15 +69,17 @@ import { verdict } from './rules';
 import { Spent } from './spent';
 import { scansAfter } from '../../src/look/scans/scans';
 import { Screen } from './stage';
+import { minds, PHONE } from '../../src/ui/phone-check';
+import { SPARE } from '../../src/sound/loops';
 import { Steady } from '../../src/draw/steady';
 import { play } from '../../src/look/finer';
-import { choose, goes, wasAt, stands, still, titled } from './title';
+import { choose, goes, loadsAtPlay, wasAt, stands, still, titled } from './title';
 import type { Cue, Drift, Free, Game, Mission, PlayedGame, Playing } from './types';
 import { keyOf, LoadAgain, loadsAgain } from './load-again';
 import { amidst, awake, Breaks, inIt, DARK, lacking, LONGEST, UntilThere, type Coming } from './until-there';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
-const coarse = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
+const coarse = FREES.phone = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
 /** Mission 1 can be played through by finger on an upright screen (tools/walks/one-hand-touch.mjs), but nobody has timed it on a real phone: it says so before anything is loaded, and the button goes on at once. Take it out when a real phone has held 30 pictures a second */
 const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((go) => {
   // (asked once a visit, and not again at every mission)
@@ -87,7 +90,8 @@ const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((
 /** how far it has come: index.html watches it, and opens the page once more when nothing moves for 20 s */
 /** `work`, or after `ms` whatever `late` gives. The clock ends with the work: left running, it held on to the whole place he had left, for 40 s (23 December 2026) */
 const atMost = (work: Promise<unknown>, ms: number, late: () => unknown = () => undefined): Promise<unknown> => { let over = false; return Promise.race([work, awake(ms, () => over).then(() => (over ? undefined : late()))]).finally(() => { over = true; }); };
-const step = (name: string): void => { document.documentElement.dataset.step = name; };
+const step = (name: string): void => { document.documentElement.dataset.step = name; PHONE.visits?.at(name); };
+/* (how far this visit gets, for the settings' page "Phone check") */ if (coarse) minds(document, window);
 /** (both made with the page, so that they last through every change of place) */ const fps = new Fps(); let flyPress = (): void => undefined; const flySign = new FlySign(() => flyPress());
 /** a file that did not come: the page opens once more, if it has not done so already. True: it does */
 /** a picture that does not come says so with a bare event, and only its element knows which */
@@ -124,18 +128,22 @@ async function boot(): Promise<void> {
   if (from) { sets(visit, from); if (from.at) shelf?.setItem(STOOD, JSON.stringify({ place: ARRIVES, at: from.at, facing: 0 } satisfies Stood)); keeper.now(); const to = new URL(location.href); for (const k of ['from', 'stand']) to.searchParams.delete(k); history.replaceState(history.state, '', to); }
   // (what is done is not opened again behind the title: he stands in the city, where that mission left him)
   settle(done); let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); /* (by the place itself: between two districts his save says no name) */ const by = stood?.place === ARRIVES ? nearest(stood.at) : null, home = by && (by.partOf ?? by.id); const was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: home ? placeName(home) : stood?.name }); let moves: ((to: Goes) => boolean) | null = null;
-  const chosen = titled() ? choose({ ...was, level: visit.earner.person.level, far: farNow }) : null;
+  const chosen = titled() ? choose({ ...was, level: visit.earner.person.level, far: coarse ? undefined : farNow }) : null;
   // (the city: `?city`, or he was in it last. Its place comes with the mission that is played there: missions.ts, PLACES)
   const bare = !ask && !q.has('at') && !q.has('new') && !q.has('m'), asked = q.has('city') ? q.get('city') || (shelf?.getItem(STAY) ?? ARRIVES) : bare ? (titled() ? was.place : shelf?.getItem(STAY) ?? null) : null;
   /** (a mission that plays in the city has no page of its own: the city it is) */ const stays = (to: Goes & { mission: string }): Goes => (INSIDE.includes(to.mission) ? { place: ARRIVES } : to);
   const first: Goes = asked !== null ? { place: asked in PLACES ? asked : ARRIVES } : stays({ mission: q.has('m') ? `m${Number(q.get('m'))}` : q.has('at') || q.has('new') ? 'm1' : shelf?.getItem('mission') ?? 'm1', at: q.get('at') ?? undefined, fresh: q.has('new') || !!ask });
   /* (the district he comes into: by the name he travels by, else where he stood last, else the square) */ if (first.place === ARRIVES) { const at = document.getElementById('first'), to = partOf(ARRIVES, shelf?.getItem('spot')), part = to !== ARRIVES ? to : home ?? 'dragon-gate'; if (at) { at.dataset.place = part; at.firstElementChild!.textContent = placeName(part); document.title = `Nine Dragon: ${placeName(part)}`; } }
-  // (both at once: the one waits for the graphics chip and the surfaces, the other for its files. The city's own file meanwhile as well)
-  /** the city's file and the shapes of the districts he comes into, side by side and before anything else is asked for */ const soon = (to: Goes): void => { if (to.place !== 'city') return; /* (a mission he has just finished may have opened a district) */ settle(done); scansAfter(import('../../src/zone/city/early').then((m) => m.early({ phone: coarse, done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null }))); }; soon(first);
-  const missionAt = (g: Goes): Promise<Mission> => missionOf(g.place !== undefined ? PLACES[g.place].mission : g.mission!), [screen] = await Promise.all([Screen.open(canvas, q), missionAt(first)]); step('screen');
-  let now: Stay | null = null; const kept = new KeptPlaces(most(coarse), () => !(now?.game as OneGame | null | undefined)?.fight.fighting);
+  // (the sound's two lines before anything loads: his tap on Play is the touch that a browser asks for, and on a phone the long loading comes after it)
+  let now: Stay | null = null; SPARE.phone = coarse;
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), spoken = ctx?.createGain(), voices = ctx && new Voices(ctx, takesOf, spoken); if (spoken) { spoken.connect(ctx!.destination); onSettings((v) => { spoken.gain.value = v.speech * v.master; }); } if (silent) audio.setMuted(true); else listenToPage(audio, document, window);
   /* (after the engine's own ear for the page) */ const quiet = new Quiet(audio, ctx, () => !!now?.speaks, document, window);
+  /* (a page that makes no sound says nothing about it) */ if (!silent) void Promise.resolve(chosen).then(() => { quiet.plays(); });
+  await loadsAtPlay(coarse, chosen, step);
+  // (both at once: the one waits for the graphics chip and the surfaces, the other for its files. The city's own file meanwhile as well)
+  /** the city's file and the shapes of the districts he comes into, side by side and before anything else is asked for */ const soon = (to: Goes): void => { if (to.place !== 'city') return; /* (a mission he has just finished may have opened a district) */ settle(done); scansAfter(import('../../src/zone/city/early').then((m) => m.early({ phone: coarse, done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null }))); }; soon(first);
+  const missionAt = (g: Goes): Promise<Mission> => missionOf(g.place !== undefined ? PLACES[g.place].mission : g.mission!), [screen] = await Promise.all([Screen.open(canvas, q), missionAt(first)]); PHONE.draws = screen.renderer as unknown as typeof PHONE.draws; step('screen');
+  const kept = new KeptPlaces(most(coarse), () => !(now?.game as OneGame | null | undefined)?.fight.fighting);
   if (q.has('new') || q.has('at') || ask) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
   const one = new OneSound(audio);
   screen.renderer.info.autoReset = false; visit.onEase((id) => now?.ease(id));
@@ -387,7 +395,7 @@ async function boot(): Promise<void> {
   };
   await comesIn(first, chosen);
   flyPress = () => { input.set('fly', true); input.set('fly', false); };
-  let last = 0; const loop = (at: number): void => { const dt = last ? Math.min(0.1, (at - last) / 1000) : 0; last = at; const on = !!now && !pause.holds(); if (on) now!.frame(dt); fps.shown(at, on && now!.there); };
+  let last = 0; const loop = (at: number): void => { const dt = last ? Math.min(0.1, (at - last) / 1000) : 0; last = at; const on = !!now && !pause.holds(); if (on) now!.frame(dt); fps.shown(at, on && now!.there); if (coarse) PHONE.minute.shown(at, on && now!.there); };
   if (!q.has('still')) await screen.renderer.setAnimationLoop(loop);
   /* (the last of the walls' pictures: if one does not come, whoever called this hears of it) */ await screen.wear.scans.all;
 }

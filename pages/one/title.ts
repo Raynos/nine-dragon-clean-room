@@ -38,6 +38,10 @@ export const title = (o: TitleDoes): Page => ({
 
 /** Shows it. Done when he has pressed Play; the menu is gone then */
 export const choose = (o: Omit<TitleDoes, 'play'>): Promise<true> => new Promise((done) => {
+  /* (nothing is getting ready behind it: a phone) */ if (!o.far) document.querySelector('.t-far')?.remove();
   const at = document.querySelector<HTMLElement>('.t-far'), says = (): void => { const k = o.far?.() ?? 0; if (!at) return; at.style.setProperty('--far', String(k)); at.lastElementChild!.textContent = k < 1 ? `The city is getting ready: ${Math.floor(k * 100)}%` : 'The city is ready'; }, clock = setInterval(says, 200); says();
   const menu = new Menu(title({ ...o, play: () => { clearInterval(clock); menu.shut(); document.body.classList.remove('titled'); done(true); } }), { look: 'title' });
 });
+/** A phone loads nothing behind the title: the still picture stands there alone, and with Play the loading begins, under its own screen. Whoever only reads it costs his phone next to nothing then, and the memory is still
+ *  free when the city needs the most of it. A computer goes on loading while he reads. (`waits` is the step that index.html doesn't hurry) */
+export async function loadsAtPlay(phone: boolean, chosen: Promise<unknown> | null, step: (name: string) => void): Promise<void> { if (!phone || !chosen) return; step('waits'); await chosen; step('begins'); }

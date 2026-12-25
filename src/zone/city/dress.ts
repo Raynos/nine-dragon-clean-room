@@ -325,7 +325,7 @@ export class Dress {
     if (look.wet?.triangles) { const { damp } = look, by = damp ? this.lit(thinning(scanMaterial(this.city.wear.scans, dirt, now, { damp }), this.over)) : this.skin; if (damp) { by.name = 'Damp ground'; own.push(by); } mesh(cutIn(look, 'wet', TILE.rest).map(whole), by); }
     const props = new Set<THREE.BufferGeometry>(); /* (what stands about: nobody asks for its corners, and whoever comes back has it made anew. `changes`: something of it still breaks, and is written again then) */
     for (const t of things) { t.traverse((o) => { const { material, geometry } = o as THREE.Mesh; for (const m of [material ?? []].flat()) this.borrows(m); if (material && !Array.isArray(material) && material.name === 'props' && !geometry.userData.changes) props.add(geometry); }); g.add(t); }
-    this.sent.add(...props);
+    this.sent.shares(...props);
     return g;
   }
   dispose(): void {
