@@ -7,6 +7,7 @@
 // The city keeps the ground: what he walks on and bumps into is the city's, and what a district adds to it is in `ground`.
 import { bodiesOf } from './bodies';
 import type { Climb } from './climb';
+import type { Cover } from './lid';
 import type { Soft } from '../../move/catches';
 import type * as THREE from 'three/webgpu';
 import type { Extra, Game, Mark, PlaceParts } from '../../../pages/one/types';
@@ -47,6 +48,7 @@ export interface Card {
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** Where the lens may be without seeing anything of it, such as the deck over a hall: there it is in, but not drawn, and its people rest. Boxes that
    *  touch have to overlap by more than 2 m */ unseen?: readonly Box[];
+  /** Its floor hides what is on its other side, but for these openings (lid.ts) */ lid?: Cover;
   /** A hall one can't look out of everywhere: from inside `in`, which ends well before its doors, one sees nothing of the districts `hides`. They stay away until he is out of it (held-back.ts). Counted, not guessed:
    *  each painted in one colour, and the pixels read from many places in there */ closed?: { readonly in: readonly Box[]; readonly hides: readonly string[] };
   /** Whoever is put down in one of these does not wait for it: nothing of it is in his first view, though it may be once he turns round. It comes as soon as the cover is gone, and the city's own front stands there till then */ later?: readonly Box[];

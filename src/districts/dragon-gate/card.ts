@@ -10,7 +10,7 @@
 //   danger     none: no camps, no head
 //   next to    West Market below and south-west, Station Road, Kitchen Line
 import type { Card } from '../../zone/city/district';
-import { DECK, FLOOR, RING } from './plan';
+import { DECK, FLOOR, RING, STAIR, WELL } from './plan';
 
 const RAD = Math.PI / 180;
 /** `turn` in degrees: 0 looks south to the temple, 90 east */
@@ -47,6 +47,8 @@ export const card: Card = {
     { min: { x: 11.2, y: 246.4, z: 85.05 }, max: { x: 20.9, y: 251.3, z: 94.5 } },
     // and in the opening: its ring of beams and its four columns, which opening.ts draws
     { min: { x: -14.1, y: 247.1, z: 102.4 }, max: { x: 16.1, y: 249.1, z: 125.6 } }, ...([[-9, 114], [11, 114], [1, 104], [1, 124]] as const).map(([x, z]) => ({ min: { x: x - .7, y: 225.9, z: z - .7 }, max: { x: x + .7, y: 250.1, z: z + .7 } }))],
+  // (the paving is one closed sheet: whoever stands on it sees the Night Market only down the opening and the stair, or past the edge)
+  lid: { y: FLOOR, thick: .05, floor: DECK, openings: [WELL, STAIR] },
   // start: where every new player first stands. The temple is in the middle, through the gap between two stalls, under the lanterns
   // the first travel stop, 4 m from where a new player starts, so that he knows it at once; its post stands 1.2 m at his right. On the other side stands the work (work.ts)
   stops: { stop: 'Dragon Gate Square' },
