@@ -137,7 +137,7 @@ export const story: Story = {
   quest: ID, giver: 'yun', before: act, places: { 'east-station': ROADSIDE.at },
   roles: ROLES,
   stands: { 'm2/rent': { at: BY_HER, facing: faces(BY_HER, HER) }, 'm2/footbridge': { at: BY_FEI, facing: faces(BY_FEI, FEI_AT) }, 'm2/late-fee': { at: { x: SEAT.x - 1.6, y: SEAT.y, z: SEAT.z }, facing: PI / 2 } }, ways: { tea: TO_TEA, footbridge: TO_FEI, train: TO_FEI },
-  acts: { climb: act, tea, footbridge: bridge, train: ride, king: ride, bag: ride },
+  acts: { climb: act, tea, footbridge: bridge, train: ride, king: ride, bag: ride }, /* (he has last met her on the station's road, and she sits at her stall again) */ whys: { 'carried-home': 'At the Night Market' },
   begin(t) {
     const cliff = new Cliff(t.o.game, (id) => { t.scene(id); }), hall = new AtDoor(t.o.game, WAITS); HANGS.set(cliff.game, { door: FRONT, city: t.o.game, tower: TOWER, dark: DARK, view: VIEW });
     const follows = { draw() { cliff.at.follow(); hall.follow(); }, stop: () => undefined }; t.o.game.extras.add(follows);

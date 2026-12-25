@@ -92,20 +92,20 @@ const next = (id: keyof typeof FROM, hero: { readonly pos: Vec; readonly grounde
 /** a piece of the wall on her back, or the last one without her */
 export const climbs = (id: keyof typeof FROM): Beat => ({ game, fresh }) => {
   const climb = climbOf(game), { hero } = game; if (fresh) { game.put(climb.from(id)); if (id === 'alone' || climb.parted) climb.apart(); else climb.begins(); }
-  let far = false, hangs = 0, below = 0, off = 0, lit = 0;
+  let far = false, hangs = 0, below = 0, off = 0, lit = 0, foot = 0;
   return {
     // (a deadly fall: from the highest ledge again, with Yun and her load, and not where he lies)
     hands: 'walk', fallLoses: true, get to() { return next(id, hero, game.marks[TO[id]].at); }, get offer() { return climb.pair.offer ? { press: 'attack' as const, text: 'Cut the washing line' } : null; },
     // (the first holds end where the next are to the right of them: whoever only pushes up hangs there)
     // (and from the burnt ledge no hold goes on, only his hook: whoever did not think of it by himself stood there for good)
     // (and in a torch's light he is shot at and slips down again: nobody knew why)
-    get prompt() { return lit > 0 && !climb.pair.offer ? { press: 'walk' as const, text: 'Get out of the torchlight' } : hangs > 1.5 ? { press: 'walk' as const, text: 'Climb right' } : below > 2.5 ? hero.hook ? { press: 'grapple' as const, text: 'Hook up to the next ledge' } : below > 5 && !hero.zip ? { press: 'walk' as const, text: 'Look up for a place to hook' } : null : null; }, body: (dt) => climb.carried(dt),
+    get prompt() { return lit > 0 && !climb.pair.offer ? { press: 'walk' as const, text: 'Get out of the torchlight' } : hangs > 1.5 ? { press: 'walk' as const, text: 'Climb right' } : below > 2.5 ? hero.hook ? { press: 'grapple' as const, text: 'Hook up to the next ledge' } : below > 5 && !hero.zip ? { press: 'walk' as const, text: 'Look up for a place to hook' } : null : /* (before the pipes the arrow is gone, and forward alone only pushes him against the wall) */ foot > 2 ? { press: 'jump' as const, text: 'Jump at the pipes, then forward' } : null; }, body: (dt) => climb.carried(dt),
     tick(dt) {
       const { pair } = climb; pair.tick(game.hand, game.cam); if (pair.yun) climb.parted = true; if (pair.ended === 'failed') return 'lost';
       // (down from the ledges he may live, on some roof beside the wall or by his hands at its edge, with the arrow round the whole ledge: that is lost as well)
       off = id !== 'carried' && hero.st !== 'climb' && hero.pos.y < (id === 'alone' ? game.marks.ledge.at.y : UP.carried) - 5 ? off + dt : 0; if (off > 1.6) return 'lost';
       lit = pair.torches.lit && !pair.yun ? 1.2 : lit - dt; climb.stands(); hangs = !pair.yun && hero.st === 'climb' && hero.hold?.id === 'b' && hero.pos.y > hero.hold.y1 - 2.2 ? hangs + dt : 0;
-      below = id === 'burnt' && !pair.yun && hero.grounded && hero.pos.y > UP.carried ? below + dt : 0; climb.words.tick(dt, id);
+      foot = id !== 'burnt' && hero.grounded && hero.pos.y < PIPES[id].high && Math.hypot(hero.pos.x - PIPES[id].x, hero.pos.z - PIPES[id].z) < 1.8 ? foot + dt : 0; below = id === 'burnt' && !pair.yun && hero.grounded && hero.pos.y > UP.carried ? below + dt : 0; climb.words.tick(dt, id);
       if (id === 'fair') { if (pair.yun) { if (!far) climb.down(); far = climb.parted = true; } return far ? 'done' : 'on'; }
       if (id === 'alone') return pair.ended === 'done' && climb.words.ready(dt) ? 'done' : 'on';
       return pair.yun || (hero.grounded && hero.pos.y > UP[id]) ? 'done' : 'on';

@@ -24,12 +24,12 @@ export function quicker(him: Vec, goal: Vec, long: number, stops: readonly Vec[]
 export const saysOf = (far: number): string => (far <= HERE ? 'Quicker: open the map here' : `Quicker: travel stop, ${far < 10 ? Math.ceil(far) : Math.round(far / 10) * 10} m`);
 
 /** One for each goal: the line or nothing, asked as often as one likes. Which stop it is stands for KEPT seconds, the metres to it are his own each time. `clock` in s; none while a beat plays */
-export function keeps(stops: readonly Vec[], foot: OnFoot): (him: Vec, goal: Vec, long: number, clock: number, played: boolean) => string | undefined {
+export function keeps(stops: readonly Vec[], foot: OnFoot): ((him: Vec, goal: Vec, long: number, clock: number, played: boolean) => string | undefined) & { /** the stop the line speaks of, while it stands there */ at: Vec | null } {
   let was: { goal: Vec; stop: Vec | null; asked: number; long: number } | null = null;
-  return (him, goal, long, clock, played) => {
-    if (played) { was = null; return undefined; }
+  const says = (him: Vec, goal: Vec, long: number, clock: number, played: boolean): string | undefined => {
+    it.at = null; if (played) { was = null; return undefined; }
     // (he has just travelled: the way is suddenly less than half as long. 'Quicker: travel stop, 870 m' stood there for some seconds, over a goal 50 m off)
     if (!was || gap(was.goal, goal) > 0.5 || clock - was.asked >= KEPT || long < was.long / 2) was = { goal: { ...goal }, stop: quicker(him, goal, long, stops, foot)?.stop ?? null, asked: clock, long };
-    const far = was.stop && foot(him, was.stop); return far === null ? undefined : saysOf(far);
-  };
+    const far = was.stop && foot(him, was.stop); if (far === null) return undefined; it.at = was.stop; return saysOf(far);
+  }, it = Object.assign(says, { at: null as Vec | null }); return it;
 }

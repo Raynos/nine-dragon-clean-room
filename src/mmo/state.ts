@@ -86,13 +86,15 @@ export interface City {
 }
 
 /** The way on foot to a goal: `at` is the next gate or corner on it, `long` about how far it is (m), `name` the next district by its name, or 'a travel stop': nobody can walk there, and `at` and `long` are the stop's */
-export interface Road { goal: Vec; at: Vec; long: number; name?: string; /** in place of 'By way of' that name */ says?: string }
+export interface Road { goal: Vec; at: Vec; long: number; name?: string; /** in place of 'By way of' that name */ says?: string; /** the travel stop that the line speaks of */ quick?: Vec }
 /** the room he is in (zone/open/rooms.ts): the inside of its door, and what lies in it */
 export interface InRoom { door: Vec; holds(p: Vec): boolean }
 /** m on foot from which the tracker says that it means the way */ export const FAR = 60;
 /** m from him to the arrow in the picture at least, as long as it shows him a corner */ export const SHOWN = 3;
 export class Mmo {
   /** the ways to what the tracker shows (zone/open/road.ts); none for what lies before him or can't be reached on foot */ roads: readonly Road[] = []; within: InRoom | null = null;
+  /** the travel stop that the tracker speaks of: its post stands some steps beside the spot where he gets up. (The line named a stop 90 m off, and nothing showed which) */
+  meant(m: Mark): boolean { return m.kind === 'stop' && this.roads.some(({ quick: q }) => !!q && Math.hypot(q.x - m.at.x, q.y - m.at.y, q.z - m.at.z) < 8); }
   road(goal: Vec | null | undefined): Road | null { return (goal && this.roads.find((r) => Math.hypot(r.goal.x - goal.x, r.goal.y - goal.y, r.goal.z - goal.z) < 0.5)) || null; }
   /** m to it, as the tracker and the arrow in the picture both tell them: the whole way on foot, far off in tens; without a way, straight there. (The arrow told the metres to the next corner: 7 m beside the tracker's 15) */
   metres(goal: Vec, from: Vec): number { const w = this.road(goal); return w ? (w.long > FAR ? Math.round(w.long / 10) * 10 : Math.round(w.long)) : Math.round(Math.hypot(goal.x - from.x, goal.y - from.y, goal.z - from.z)); }

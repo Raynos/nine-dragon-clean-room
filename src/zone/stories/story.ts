@@ -23,6 +23,7 @@ export interface Tools {
 export interface Story {
   /** nobody has played it through on the page yet: only whoever says `?stories=all` in the address meets it. (A mission's needs none: it opens with its place in INSIDE, pages/one/missions.ts) */ untried?: true;
   quest: string;
+  /** a second line under a step's words: where it is, or why */ whys?: Readonly<Record<string, string>>;
   /** whoever has it to give: a name in `roles` */ giver: string;
   roles: Readonly<Record<string, Role>>;
   /** It waits for the main quest: so long whoever has it to give stands here, and says this when he is asked (open/later.ts). Plain words that give nothing away. Left out: he can't stand there yet */ early?: { readonly at: Spot; readonly says: string };
