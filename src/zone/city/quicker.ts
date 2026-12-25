@@ -3,7 +3,7 @@
 import type { Vec } from '../../core/hook';
 
 /** m on foot under which nobody needs telling; of that way, what the two short ones to a stop and from a stop may take together; s the answer stands, so that the line doesn't flicker */
-export const LONG = 600, SHARE = 0.5, KEPT = 5;
+export const LONG = 300, SHARE = 0.5, KEPT = 5;
 /** m: so near he stands at it, and the map opens the way (NEAR of ../open/city-chart.ts) */ const HERE = 4;
 /** m on foot from one place to another; null if nobody can walk there */
 export type OnFoot = (a: Vec, b: Vec) => number | null;

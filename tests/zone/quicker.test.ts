@@ -15,13 +15,14 @@ it('names the stop he can walk to soonest, with the metres on foot', () => {
   expect(quicker(him, goal, 1000, [at(60), at(90), at(950)], (a, b) => (b.x === 60 ? null : gap(a, b)))).toEqual({ stop: at(90), far: 90 });
 });
 it('says nothing on a short way, nor when it saves less than half, nor when the same stop is next to both', () => {
-  expect(quicker(him, at(600), 600, stops, flat)).toBeNull(); expect(quicker(him, goal, 1000, [at(300), at(700)], flat)).toBeNull();
+  /* (480 m from the Station Road down to Seven Doors were a minute and a half, 58 m of it a bare stairwell, with a stop beside him) */ expect(quicker(him, at(480), 480, [at(40), at(470)], flat)).toEqual({ stop: at(40), far: 40 });
+  expect(quicker(him, at(300), 300, [at(10), at(290)], flat)).toBeNull(); expect(quicker(him, goal, 1000, [at(300), at(700)], flat)).toBeNull();
   expect(quicker(him, at(100), 1000, [at(50)], flat)).toBeNull(); expect(quicker(him, goal, 1000, [], flat)).toBeNull(); expect(quicker(him, goal, 1000, stops, () => null)).toBeNull(); expect(quicker(him, goal, Infinity, stops, flat)).toBeNull();
 });
 it('holds its choice for some seconds, tells the metres as he walks, and is silent while a beat plays', () => {
   const foot = vi.fn(flat), says = keeps(stops, foot); expect(says(him, goal, 1000, 0, false)).toBe('Quicker: travel stop, 60 m');
   const asked = foot.mock.calls.length; expect(says(at(30), goal, 970, 1, false)).toBe('Quicker: travel stop, 30 m'); expect(foot.mock.calls.length).toBe(asked + 1);
-  expect(says(at(58), goal, 942, 2, false)).toBe('Quicker: open the map here'); expect(says(at(450), goal, 590, 3, false)).toBeDefined(); expect(says(at(450), goal, 590, KEPT, false)).toBeUndefined();
+  expect(says(at(58), goal, 942, 2, false)).toBe('Quicker: open the map here'); const near = keeps([at(40), at(470)], flat), end = at(480); expect(near(him, end, 480, 0, false)).toBeDefined(); expect(near(at(200), end, 280, 1, false)).toBeDefined(); expect(near(at(200), end, 280, KEPT, false)).toBeUndefined();
   expect(says(him, goal, 1000, 20, true)).toBeUndefined(); expect(says(him, goal, 1000, 20, false)).toBe('Quicker: travel stop, 60 m');
 });
 it('forgets its choice at once when he has travelled, and the way is suddenly short', () => { const says = keeps(stops, flat); expect(says(him, goal, 1000, 0, false)).toBeDefined(); expect(says(at(950), goal, 50, 1, false)).toBeUndefined(); });
