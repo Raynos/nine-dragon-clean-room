@@ -1,9 +1,12 @@
-/* The first page: the city at night, moving a little, the game's logo and one large button (title.ts; the buttons themselves are src/menu). What moves here is moved by the
-   browser's own drawing (transform and opacity only), so it goes on smoothly while the city is being built behind it, and costs that nothing. It stands before any script does. */
+/* The first page: the city at night, the game's logo and one large button (title.ts; the buttons themselves are src/menu). A sharp picture of the square, there before any script
+   is, with drawn rain over it. What moves over the picture is moved by the browser's own drawing
+   (transform and opacity only), so it goes on smoothly while the city is being built behind it, and costs that nothing. */
 .t-still, .t-alive, .t-logo, .t-far { position: absolute; }
-.t-still { inset: -4%; background: #07090d url(./first/title.webp) center / cover no-repeat; animation: t-drift 46s ease-in-out infinite alternate; transition: opacity .9s; will-change: transform; }
-@keyframes t-drift { from { transform: translate3d(-1.2%, 1%, 0) scale(1.015); } to { transform: translate3d(1.6%, -1.2%, 0) scale(1.07); } }
-.t-alive { inset: 0; overflow: hidden; transition: opacity .5s; }
+/* (never scaled or moved: that made it soft. As large as the screen can show, and no larger) */
+.t-still { inset: 0; background: #07090d url(./first/title-1600.avif) center / cover no-repeat; }
+@media (min-width: 1601px), (min-width: 860px) and (min-resolution: 1.5dppx) { .t-still { background-image: url(./first/title-2560.avif); } }
+@media (min-width: 2700px), (min-width: 1500px) and (min-resolution: 1.8dppx) { .t-still { background-image: url(./first/title-3840.avif); } }
+.t-alive { inset: 0; overflow: hidden; }
 /* rain, near and far: two sheets of drawn strokes that fall for ever */
 .t-rain { position: absolute; left: -10%; right: -10%; top: -420px; bottom: 0; background: url(./first/rain.svg) 0 0 / 420px 420px; opacity: .5; animation: t-rain .62s linear infinite; will-change: transform; }
 .t-rain.far { background-size: 210px 210px; top: -210px; opacity: .3; animation-duration: .5s; } @keyframes t-rain { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-36px, 420px, 0); } } .t-rain.far { animation-name: t-rain-far; } @keyframes t-rain-far { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-18px, 210px, 0); } }
@@ -15,7 +18,10 @@
 .t-far { left: calc(clamp(28px, 6vw, 120px) + 4px); bottom: calc(26px + var(--safe-bottom)); margin: 0; display: flex; align-items: center; gap: 12px; font: 500 16px/1.2 "Avenir Next Condensed", "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #f3eee3; text-shadow: 0 1px 4px #000, 0 0 8px #000; transition: opacity .35s; }
 .t-far i { width: 120px; height: 4px; background: #ffffff40; overflow: hidden; } .t-far i::before { content: ''; display: block; height: 100%; background: #f0c878; transform-origin: 0 50%; transform: scaleX(var(--far, 0)); transition: transform .3s; }
 /* on another page of the menu, and once he has pressed Play */
-body:has(.menu.title:not([data-page=title])) :is(.t-logo, .t-far), body:not(.titled) :is(.t-logo, .t-far, .t-still, .t-alive) { opacity: 0; }
+body:has(.menu.title:not([data-page=title])) :is(.t-logo, .t-far), body:not(.titled) :is(.t-logo, .t-far) { opacity: 0; } .t-alive::after { transition: opacity .5s; } body:not(.titled) .t-alive::after { opacity: 0; }
+/* Play before the city stands (`data-shown`, page.ts): this picture goes, and that of the place he comes to is there, with the loading screen. Once the city stands it stays, and goes over into the game together with
+   all of #first. (Coming back would take it an hour: what has gone stays gone when the city stands a moment later) */
+:is(.t-still, .t-alive) { transition: opacity 3600s linear; } /* (before the page's first script `titled` isn't there yet: from that it is there at once, and not in an hour) */ .titled :is(.t-still, .t-alive) { opacity: 1; transition: none; } :root:not([data-shown=yes]) body:not(.titled) :is(.t-still, .t-alive) { opacity: 0; transition: opacity .5s; }
 /* the buttons */
 /* (their shade lies under the logo, and not over it) */ .titled .menu.title[data-page=title] { background: none; } .t-alive::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #05070ae0, #05070a8c 34%, #05070a00 66%), linear-gradient(0deg, #05070ab8, #05070a00 34%); }
 .titled .menu.title[data-page=title] .menu-box { box-sizing: border-box; width: min(100%, 520px); margin-left: calc(clamp(28px, 6vw, 120px) - 24px); padding-bottom: calc(62px + var(--b)); }
@@ -30,14 +36,14 @@ body:has(.menu.title:not([data-page=title])) :is(.t-logo, .t-far), body:not(.tit
 .titled .menu.title[data-page=title] .menu-row:first-child.on { background: linear-gradient(180deg, #ff5a3e, #c92813 62%, #9c190c); border-color: #fff0c8; box-shadow: inset 0 1px 0 #ffd9a899, 0 0 0 4px #0b0705b3, 0 0 0 5px #f4cd7e99, 0 0 54px #ff4a2a80; }
 @media (hover: none) { .titled .menu.title[data-page=title]:not(.led) .menu-row:first-child.on { background: linear-gradient(180deg, #e8432c, #b3200f 62%, #8d150a); border-color: #f4cd7e; } }
 @media (orientation: portrait) {
-  .t-still { background-image: url(./first/title-tall.webp); } .t-logo { left: 8vw; right: 8vw; top: calc(7vh + var(--safe-top)); width: 84vw; max-width: 560px; margin: 0 auto; } .t-far { left: 18px; right: 18px; bottom: calc(16px + var(--safe-bottom)); justify-content: center; }
+  .t-still { background-image: url(./first/title-tall.avif); } .t-logo { left: 8vw; right: 8vw; top: calc(7vh + var(--safe-top)); width: 84vw; max-width: 560px; margin: 0 auto; } .t-far { left: 18px; right: 18px; bottom: calc(16px + var(--safe-bottom)); justify-content: center; }
   .t-alive::after { background: linear-gradient(0deg, #05070af2, #05070a99 26%, #05070a00 50%), linear-gradient(180deg, #05070aa6, #05070a00 36%); }
   .titled .menu.title[data-page=title] .menu-box { width: 100%; max-width: 620px; margin: 0 auto; padding: 0 18px calc(48px + var(--b)); }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  .t-logo { left: calc(24px + var(--safe-left)); top: 0; bottom: 0; margin: auto 0; width: 44vw; } .t-far { left: auto; right: calc(26px + var(--safe-right)); bottom: calc(14px + var(--safe-bottom)); }
-  .t-alive::after { background: linear-gradient(270deg, #05070ae6, #05070a8c 44%, #05070a4d); }
-  .titled .menu.title[data-page=title] .menu-box { grid-template-rows: auto auto auto; align-content: center; width: 45vw; margin-left: auto; padding: 8px calc(24px + var(--r)) calc(34px + var(--b)) 0; } .titled .menu.title[data-page=title] .menu-row:first-child { min-height: 74px; } .titled .menu.title[data-page=title] .menu-row:first-child > span { font-size: 32px; } .titled .menu.title[data-page=title] .menu-row:first-child small { font-size: 16px; }
+  .t-logo { left: calc(24px + var(--safe-left)); top: calc(12px + var(--safe-top)); height: calc(100vh - 212px); width: 40vw; object-fit: contain; object-position: 0 50%; } .t-far { left: calc(26px + var(--safe-left)); bottom: calc(10px + var(--safe-bottom)); }
+  /* (he stands at the right: name and buttons at the left) */ .titled .menu.title[data-page=title] .menu-box { grid-template-rows: auto auto auto; align-content: end; width: 44vw; margin: 0; padding: 0 0 calc(38px + var(--b)) calc(24px + var(--safe-left)); }
+  .titled .menu.title[data-page=title] .menu-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; } .titled .menu.title[data-page=title] .menu-row:first-child { grid-column: 1 / -1; min-height: 74px; margin-bottom: 10px; } .titled .menu.title[data-page=title] .menu-row:first-child > span { font-size: 32px; } .titled .menu.title[data-page=title] .menu-row:first-child small { font-size: 16px; }
   .titled .menu.title[data-page=title] .menu-rows { overflow: visible; }
 }
-@media (prefers-reduced-motion: reduce) { .t-still, .t-rain, .t-mist, .t-glow, .t-logo, .menu.title .menu-row:first-child::after { animation: none; } .t-mist { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .t-rain, .t-mist, .t-glow, .t-logo, .menu.title .menu-row:first-child::after { animation: none; } .t-mist { opacity: .5; } }
