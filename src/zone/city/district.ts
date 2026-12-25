@@ -47,6 +47,7 @@ export interface Card {
    *  anew, and until then the rock is as solid as it was */ rooms?: readonly Room[];
   /** What is painted on the city (stalls, signs, crates) with its middle in one of these is not there at all, neither seen nor solid. Under
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
+  /** A painted slab with its middle in here ends so many metres sooner, at the end its own long side points to (a minus: at the other one): a roof that reached over a stair at the height of his head */ shortened?: readonly { in: Box; by: number }[];
   /** Where the lens may be without seeing anything of it, such as the deck over a hall: there it is in, but not drawn, and its people rest. Boxes that
    *  touch have to overlap by more than 2 m */ unseen?: readonly Box[];
   /** Its floor hides what is on its other side, but for these openings (lid.ts) */ lid?: Cover;

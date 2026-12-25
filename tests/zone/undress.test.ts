@@ -59,3 +59,10 @@ test.skipIf(!existsSync(FILE))('in the real city nothing stays that lies in such
   }
   expect(gone).toBeGreaterThan(20);
 }, 60_000);
+/** (at the Foundry the roofs of ten passages reached over the flight beside them, 1.7 m above its third step: he stood under them for good. 25 December 2026) */
+test.skipIf(!existsSync(FILE))('a roof that is shortened ends sooner on that one side, and is as it was everywhere else', () => {
+  const plain = JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed, cut = JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed, cards = EVERY.filter((c) => c.shortened).map((c) => ({ id: c.id, box: c.box, spots: {}, shortened: c.shortened }) as unknown as typeof c); undress(plain, []); undress(cut, cards);
+  const ends = (r: readonly number[]): [number, number][] => [1, -1].map((s) => [r[0]! + s * Math.sin(r[6]! * Math.PI / 180) * r[5]! / 2, r[2]! + s * Math.cos(r[6]! * Math.PI / 180) * r[5]! / 2]); let n = 0;
+  cut.drawn.rows.forEach((r, i) => { const was = plain.drawn.rows[i]!; if (r[5] === was[5]) { expect(r).toEqual(was); return; } n++; const [a, b] = ends(was), [c, d] = ends(r); expect([r[1], r[3], r[4], r[6]]).toEqual([was[1], was[3], was[4], was[6]]); expect(Math.hypot(b![0] - d![0], b![1] - d![1]), 'the other end').toBeLessThan(.001); expect(Math.hypot(a![0] - c![0], a![1] - c![1])).toBeCloseTo(.42, 3); expect(c![0], 'clear of the flight, whose edge lies at -215.87').toBeGreaterThan(-215.9); });
+  expect(n).toBe(10);
+}, 60_000);

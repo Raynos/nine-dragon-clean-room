@@ -97,6 +97,7 @@ export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS)
   for (const b of cards.flatMap((k) => k.carved ?? [])) city.pieces = city.pieces.flatMap((p) => carve(p, b) ?? [p]);
   const off = (x: number, y: number, z: number): boolean => !!plain.within(x, y, z);
   drawn.rows = drawn.rows.filter((r, i) => !bare.rows.has(i) && !off(r[0]!, r[1]!, r[2]!)); drawn.bars = drawn.bars.filter((r, i) => !bare.bars.has(i) && !off((r[0]! + r[3]!) / 2, (r[1]! + r[4]!) / 2, (r[2]! + r[5]!) / 2));
+  for (const { in: b, by } of cards.flatMap((k) => k.shortened ?? [])) drawn.rows = drawn.rows.map((r) => { if (!inside(point(r[0]!, r[1]!, r[2]!), b)) return r; const a = r[6]! * Math.PI / 180, q = [...r]; q[0]! -= Math.sin(a) * by / 2; q[2]! -= Math.cos(a) * by / 2; q[5]! -= Math.abs(by); return q; });
   // (both files say how many they hold, and the city does not open if that is wrong)
   city.counts.pieces = city.pieces.length; drawn.counts = { rows: drawn.rows.length, bars: drawn.bars.length };
 }
