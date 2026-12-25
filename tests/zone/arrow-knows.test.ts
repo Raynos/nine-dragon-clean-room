@@ -11,7 +11,7 @@ import type { Solid } from '../../src/core/place';
 import { shuts } from '../../src/zone/city/edge';
 import { Mmo } from '../../src/mmo/state';
 import part, { CLIMBS, LEAP } from '../../src/zone/open/road';
-import { FOOT, MARKS, toHer, upTo } from '../../src/one/m16/ridge';
+import { FOOT, MARKS, ONTO, toHer, upTo } from '../../src/one/m16/ridge';
 import { SPAN } from '../../src/districts/kite-roofs/ridge';
 import { Wide, WIDE } from '../../src/ways/wide';
 import { ROOF_DOWN } from '../../src/districts/red-door/roof-homes';
@@ -96,7 +96,7 @@ it.each([['at the gap', [-8.9, 251.9, 25]], ['beside the brake', [6, 251.9, 21.3
   const brake = { x: 7.2, y: 253.2, z: 22.5 }, r = await runs({ x, y, z }, brake, 2); expect(r.at).toEqual(brake); expect(r.long).toBeCloseTo(gap({ x, y, z }, brake), 1);
 });
 it.each([['the stair up the cliff', [159, 330, -103]], ['the landing where he hung', [171.6, 386.9, -107.7]], ['the travel stop', [172.5, 395.1, -163.5]]] as const)('leads under the iron to the roofs in mission 16, from %s', async (_, [x, y, z]) => {
-  const roof = MARKS.start!.at, under = upTo({ x, y, z }, roof); expect(gap(under, roof)).toBeGreaterThan(8); const r = await runs({ x, y, z }, under, 110); expect(gap(r.pos, under), JSON.stringify(r)).toBeLessThan(2.5); expect(upTo(r.pos, roof)).toBe(roof); expect(upTo({ ...roof }, roof)).toBe(roof);
+  const roof = MARKS.start!.at, under = upTo({ x, y, z }, roof); expect(gap(under, roof)).toBeGreaterThan(8); const r = await runs({ x, y, z }, under, 110); expect(gap(r.pos, under), JSON.stringify(r)).toBeLessThan(2.5); expect(upTo(r.pos, roof)).toBe(ONTO); expect(upTo({ ...roof }, roof)).toBe(roof);
 }, 90_000);
 it.each([[105], [113], [119], [123]])('from the ditch round the opening of the first square it points at the deck, far enough off to be seen, at z %f', async (z) => {
   const from = { x: 10.7, y: 249, z }, r = await runs(from, { x: 173.5, y: 192, z: 61.9 }, 3), on = all.nearest(r.at, 1)!; expect(on, JSON.stringify(r)).toBeTruthy(); expect(on.y).toBeCloseTo(250, 0); /* (by the iron steps he may be up there by then) */ if (r.pos.y < 249.8) expect(gap(r.pos, r.at)).toBeGreaterThan(2.6); expect(gap(r.pos, r.at)).toBeLessThan(8);
