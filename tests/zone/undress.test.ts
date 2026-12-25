@@ -36,6 +36,10 @@ test('a long piece goes when it lies in the box as it is turned, and stays when 
   const beam = (id: string, long: number, yaw: number): object => ({ id, c: [0, 3, 0], size: [long, 6, 1], yaw });
   expect(left([beam('straight', 40, 0), beam('turned a little', 40, 7.5), beam('too long', 43, 7.5), beam('across', 40, 90), beam('turned too far', 40, 15)], [without({})])).toEqual(['too long', 'across', 'turned too far']);
 });
+test("the bare water in the court under Red Door is gone, and the river's stays", () => {
+  const land = { water: [{ c: [120, 68, -27.1] }, { c: [-46, 62.4, -191] }] }; undress({ city: { pieces: [], land, counts: { pieces: 0 } }, drawn: { rows: [], bars: [], counts: { rows: 0, bars: 0 } } } as never, []);
+  expect(land.water.map(({ c }) => c[0])).toEqual([-46]);
+});
 const FILE = `.vite/films/${now.file.split('/').pop()!}`;
 test.skipIf(!existsSync(FILE))('in the real city nothing stays that lies in such a box with all its corners, and nothing else goes', () => {
   const { pieces } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).city, stays = new Set(left(pieces, EVERY.map((c) => ({ ...c, rooms: [], /* (a carved block goes on purpose: its walls take its place) */ carved: [] })))), boxes = EVERY.flatMap((c) => c.gone ?? []); let gone = 0;

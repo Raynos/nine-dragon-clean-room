@@ -79,9 +79,12 @@ export function carve(p: CityPiece, { min, max }: Box): CityPiece[] | null {
   piece(c[0]!, d[0]!, c[1]!, d[1]!, a[2]!, c[2]!); piece(c[0]!, d[0]!, c[1]!, d[1]!, d[2]!, b[2]!); return out;
 }
 
+/** Water of the plan that lies bare, in no district: a basin whose rim nobody ever drew. The court far below Red Door, 5 cm deep under the washing */
+const DRY: readonly Box[] = [{ min: { x: 119, y: 67.9, z: -28 }, max: { x: 121, y: 68.2, z: -26 } }];
+
 export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS): void {
   const land = city.land as { water?: CityWater[]; rooms?: Room[] }, cut = cards.flatMap((k) => k.rooms ?? []), gone = cards.flatMap((k) => k.gone ?? []), goes = finder(gone), plain = finder([...gone, ...cards.flatMap((k) => k.unpainted ?? [])]), bare = bodiless(drawn, cards);
-  land.water = land.water?.filter(({ c }) => !cards.some((k) => k.covers?.some((b) => inside(point(...c), b))));
+  land.water = land.water?.filter(({ c }) => !DRY.some((b) => inside(point(...c), b)) && !cards.some((k) => k.covers?.some((b) => inside(point(...c), b))));
   if (cut.length) land.rooms = [...(land.rooms ?? []), ...cut];
   // (a piece takes the room it really has as it is turned: measured by its half diagonal, a long bridge or wall never fitted into the box drawn round it, and stood there unseen)
   if (gone.length) city.pieces = city.pieces.filter(({ c, size, yaw }) => { const q = goes.within(c[0], c[1], c[2]); if (!q) return true; const a = yaw * Math.PI / 180, u = Math.abs(Math.cos(a)), v = Math.abs(Math.sin(a)); return !q.boxes.some((b) => inside({ x: c[0], y: c[1], z: c[2], hx: (size[0] * u + size[2] * v) / 2, hy: size[1] / 2, hz: (size[0] * v + size[2] * u) / 2 }, b)); });
