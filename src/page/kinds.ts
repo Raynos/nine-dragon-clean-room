@@ -19,9 +19,11 @@ export const OWNERS = {
   step: 'surfaces', 'step edge': 'surfaces', 'stair side': 'surfaces', rail: 'surfaces', 'rail post': 'surfaces', floor: 'surfaces', wall: 'surfaces', parapet: 'surfaces', column: 'surfaces', cornice: 'surfaces', door: 'surfaces', shutter: 'surfaces',
   // rooms
   'room floor': 'rooms', 'room wall': 'rooms', 'room lid': 'rooms', shelf: 'rooms', 'lit panel': 'rooms',
+  // moving
+  'lift car': 'moving',
   // nobody's
   girder: null, glass: null, arm: null, other: null,
-} as const satisfies Record<string, 'things' | 'fronts' | 'surfaces' | 'rooms' | null>;
+} as const satisfies Record<string, 'things' | 'fronts' | 'surfaces' | 'rooms' | 'moving' | null>;
 export type Kind = keyof typeof OWNERS;
 export const KINDS = Object.keys(OWNERS) as readonly Kind[];
 const NO = Object.fromEntries(KINDS.map((k, i) => [k, i])) as Record<Kind, number>;
@@ -60,7 +62,7 @@ function single(rows: readonly Row[], i: number): Kind {
     case 8: return 'shop';
     case 9: return 'glass';
     case 11: return among(h, 1, 1.4) && short < .3 ? 'window' : h > 1.9 && short < .3 ? 'door' : 'crate';
-    case 13: return near(l, .5) && near(h, .75) ? 'lantern' : near(h, .06) ? 'light strip' : 'lit panel';
+    case 13: return near(l, 1.9) && near(h, 3) && near(w, 1.9) ? 'lift car' : near(l, .5) && near(h, .75) ? 'lantern' : near(h, .06) ? 'light strip' : 'lit panel';
     case 14: return near(l, .5) && near(w, .05) ? 'washing' : near(l, .44) && near(w, .03) ? 'pennant' : near(h, .08) && w > .9 && l > 1.5 ? 'porch cloth' : 'cloth';
     case 22: return 'girder';
   }

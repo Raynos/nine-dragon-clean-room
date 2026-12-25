@@ -15,8 +15,8 @@ export const AHEAD = ((CARS - 1) / 2) * PITCH;
 export const AT_PLATFORM = 189.3 - AHEAD;
 /** the middles of its cars there (x), the first one first */
 export const standing: readonly number[] = Array.from({ length: CARS }, (_, i) => AT_PLATFORM + AHEAD - i * PITCH);
-/** It is on its way: then no other picture of it is drawn, neither the one at the platform nor the one that passes far off */
-export const line = { taken: false };
+/** It is on its way: then no other picture of it is drawn, neither the one at the platform nor the one that passes far off. `out`: that one is on its way (moving/train-line.ts). `wanted`: a mission may take the line next, so that one stays in the rock (zone/open/passing-train.ts) */
+export const line = { taken: false, out: false, wanted: false };
 
 const FLOOR = TRACK.y + CAR.rails;
 /** the line goes on so far into the rock at both ends: all of it can be in there (m) */
