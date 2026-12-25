@@ -9,10 +9,10 @@ export const save = 'new-player', url = '?city=city';
 
 const part = (list, name) => list.find(([is]) => is === name), state = (w, id) => w.p.evaluate((id) => { const { quests: q, earner } = window.one.visit; return { step: q.save.on[id] ?? null, past: q.save.past[id] ?? [], done: q.done(id), level: earner.person.level }; }, id);
 /** the story rests at `step` by itself; then the missions up to `n` are done, and the page is opened again */
-const missions = (id, step, n, level) => [`${id}: missions 1 to ${n} are done`, 90, async (w) => {
+const missions = (id, step, n, level, off = null) => [`${id}: missions 1 to ${n} are done`, 90, async (w) => {
   if (!(await w.open())) return; const was = await state(w, id); if (!w.check(`it has come to "${step}" by itself`, was.step === step && !was.done, JSON.stringify(was))) return;
   await w.p.evaluate(([n, level]) => { const { visit } = window.one, s = visit.quests.save, { person } = visit.earner; s.over = s.over.filter((q) => !/^m\d+$/.test(q.id)); for (let i = 1; i <= n; i++) s.over.push({ id: `m${i}`, how: 'done' }); Object.assign(person, { level, told: level, xp: 0 }); for (const g of Object.values(visit.gear.worn)) if (g) g.level = level; visit.keep(); }, [n, level]);
-  await w.again(`missions 1 to ${n} are done`); const is = await state(w, id); w.check('it is where it was', is.step === step && is.level === level && is.past.length === was.past.length, JSON.stringify(is));
+  /* (set down farther away: what is called to him at the place itself would be over before the next part listens) */ if (off) await w.put(off, 0, 2500); if (!(await w.open())) return; await w.wait(1500); const is = await state(w, id); w.check('it is where it was', is.step === step && is.level === level && is.past.length === was.past.length, JSON.stringify(is));
 }];
 const ends = (id) => [`${id}: to its end`, 60, async (w) => { await w.wait(1500); const is = await state(w, id); w.check('it is played to its end', is.done && !is.step, JSON.stringify(is)); }];
 
@@ -30,5 +30,5 @@ export default [
   missions('the-windows-still-dark', 'book', 9, 9), book,
   missions('the-windows-still-dark', 'round', 20, 20), round, ['meter', 150, meter], ['bulb', 170, bulb], ['chair', 150, chair], ['on', 150, answers('on', 1)], ends('the-windows-still-dark'),
   ...free({ id: 'the-wall', level: 7, parts: yard, only: ['yard', 'roof', 'ledge'], ends: 'ming' }),
-  missions('the-wall', 'ming', 8, 9), part(flat, 'stall'), part(flat, 'crew'), part(flat, 'told'), ends('the-wall'),
+  missions('the-wall', 'ming', 8, 9, [-37, 64.05, -74]), part(flat, 'stall'), part(flat, 'crew'), part(flat, 'told'), ends('the-wall'),
 ];
