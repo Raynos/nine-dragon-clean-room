@@ -6,7 +6,7 @@ import { INSIDE } from '../../pages/one/missions';
 import { floorsOf } from '../../src/districts/new-tower/plan';
 import { RED_DOOR } from '../../src/districts/red-door/doorway';
 import { M5 } from '../../src/one/m5';
-import { LANDS, TOWER, Windows } from '../../src/one/m5-roof';
+import { LANDS, TOWER, Windows, flight, high } from '../../src/one/m5-roof';
 import { HOLE, HOME, HOME_MARKS, PARAPET, ROOF_MARKS5, STEP_MARKS, STREET_DOOR, SWITCH } from '../../src/one/m5-where';
 import { parts, story } from '../../src/one/stories/city/nine-oclock';
 import { finishes } from '../../src/zone/stories/ticks';
@@ -40,3 +40,15 @@ it('lays its panes on fronts of the New Tower that are as high, and all of them 
   for (const w of [1, TOWER.his, TOWER.wide]) { const p = Windows.at(TOWER.storeys - 1, w); expect((p.x - 120) * (eye.x - 120) + (p.z - 140) * (eye.z - 140), `window ${w}`).toBeGreaterThan(0); }
 });
 it('is shut until the missions before it play in the city', () => { if (!['m2', 'm3', 'm4'].every((m) => INSIDE.includes(m))) { expect(story.untried).toBe(true); expect(INSIDE).not.toContain(ID); } });
+it('brings him home by umbrella when he follows nothing but the arrow, and never on foot', () => {
+  /* (he looks for it after so many seconds, and turns so many degrees in one) */ for (const [looks, turns] of [[0.6, 140], [1.2, 110], [2, 140], [0.8, 70]] as const) {
+    const at = HOLE.to(0, 0, 3.4), hero = { pos: { ...at, y: at.y + 2 }, vel: { x: 0, y: 0, z: 0 }, st: 'glide', grounded: false, umbrella: false, stamina: 100, fold() {} }, put: unknown[] = [], city = { hero, aboard: null, put: (m: unknown) => put.push(m) };
+    const f = flight(city as never, () => Promise.resolve(), (work) => { work(); })() as Playing & { to: P & { sees?: true } }; let way = HOLE.out, is: unknown = 'on', t = 0;
+    for (; is === 'on' && t < 40; t += 1 / 60) {
+      const { pos, vel } = hero, to = f.to, want = Math.atan2(to.x - pos.x, to.z - pos.z), e = Math.atan2(Math.sin(want - way), Math.cos(want - way)); expect(to.sees, 'it is before his eyes').toBe(true); if (t > looks) way += Math.sign(e) * Math.min(Math.abs(e), (turns * Math.PI) / 180 / 60);
+      const k = 1 - Math.exp(-2 / 60); vel.x += (Math.sin(way) * 11.5 - vel.x) * k; vel.z += (Math.cos(way) * 11.5 - vel.z) * k; pos.x += vel.x / 60; pos.y += vel.y / 60; pos.z += vel.z / 60; if (high(pos) && pos.x > 88) expect(pos.y, 'over the high roof').toBeGreaterThan(251); if (pos.y <= LANDS.y) { pos.y = LANDS.y; hero.grounded = true; hero.st = 'move'; }
+      is = f.tick(1 / 60);
+    }
+    expect(put, `looks after ${looks} s`).toEqual([]); expect(is).toBe('done'); expect(t).toBeLessThan(26);
+  }
+});

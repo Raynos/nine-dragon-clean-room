@@ -90,7 +90,7 @@ export const glide = (city: Game, /** the place there is made */ comes: (at: Vec
   /** (whoever has something over him, nobody sees from above) */ const under = (p: Vec): boolean => { const hit = phys.cast(p.x, p.y + 2.2, p.z, 0, 1, 0, 16); return !!hit; };
   const stands = (): number => (hero.grounded ? LANDS.findIndex((l) => Math.abs(hero.pos.y - l.y) < 1.8 && flat(hero.pos, l) < l.r) : -1);
   /** on foot he is led to the edge he jumps from, in the air to the next lamp */
-  const next = (): Vec => { if (on > LAST) return door; const l = LANDS[on - 1]!; return led < on && hero.grounded && Math.abs(hero.pos.y - l.y) < 1.8 && flat(hero.pos, l) < l.r + 3 ? EDGES[on - 1]! : LANDS[on]!; };
+  const next = (): Vec => { if (on > LAST) return door; const l = LANDS[on - 1]!; return led < on && hero.grounded && Math.abs(hero.pos.y - l.y) < 1.8 && flat(hero.pos, l) < l.r + 3 ? EDGES[on - 1]! : /* (he flies there: the arrow showed the way on foot) */ { ...LANDS[on]!, sees: true } as Vec; };
   const playing = {
     hunt, get again() { return again; }, get on() { return on; }, hands: 'walk' as const, get to() { return next(); },
     get todo() { return on > LAST ? { text: 'Go to the door frame', at: { ...door, y: door.y + 1.8 } } : { text: hero.st === 'glide' ? 'Steer for the next lamp' : 'Jump, and open the umbrella', at: { x: LANDS[on]!.x, y: LANDS[on]!.y + 3, z: LANDS[on]!.z } }; },

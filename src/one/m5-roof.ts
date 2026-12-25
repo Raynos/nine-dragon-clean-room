@@ -49,17 +49,26 @@ export const holeSolids = (): BoxCol[] => { const turn = { x: 0, y: Math.sin(HOL
 /** where he comes down: before the theatre's steps */ export const LANDS = RED_DOOR.to(0, LOW, 6);
 const level = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
 /** the terrace before the red door, under his feet */ const there = (p: Vec): boolean => { const q = RED_DOOR.from(p); return Math.abs(q.y - LOW) < 1.2 && Math.abs(q.x) < 12 && q.z > -1 && q.z < 12; };
+/** The straight way home runs into a brace of the New Tower, the high roof beside the hole and the cliff over the terrace: so he is led by these, each in sight of the one before it, and comes down along the terrace. All in free air */
+export const AIR: readonly Vec[] = [{ x: 94, y: 255, z: -78 }, { x: 112, y: 245, z: -40 }, { x: 136, y: 216, z: 16 }, LANDS];
+/** how many of them he is by, when he was by `n`: near it, or past it as seen from the one before */ export const passed = (p: Vec, n: number): number => { const at = AIR[n]!, was = AIR[n - 1]; return n < AIR.length - 1 && (level(p, at) < 7 || /* (the first one: by the brace on its right side, or far beyond it) */ (was ? (p.x - at.x) * (at.x - was.x) + (p.z - at.z) * (at.z - was.z) > 0 : (p.x > 88 && p.z > at.z - 1) || p.z > -46)) ? n + 1 : n; };
+/** m/s */ const SLOW = 5.5;
+/** m he still has to go, when he is by `n` of them */ export const left = (p: Vec, n: number): number => AIR.slice(n).reduce((m, q, i) => m + level(i ? AIR[n + i - 1]! : p, q), 0);
+/** the high roof lies under him, or its edge is beside him */ export const high = (p: Vec): boolean => p.z < -30 && p.x - p.z > 157;
+/** m/s up or down: the warm draught out of the tunnel holds him over that roof, however late he opened the umbrella */ export const draught = (y: number): number => Math.max(-1, Math.min(4, (256 - y) * 0.8));
 /** Out of the hole with a run, and down over the whole valley under the umbrella. The wind takes him down as fast as the way asks for, so that nobody hangs over the terrace, and nobody falls
- *  short of it. Whoever does all the same stands in the hole again. `city`: all of it is in the city's metres */
+ *  short of it. Whoever does all the same stands at the hole's edge again. `city`: all of it is in the city's metres */
 export const flight = (city: Game, /** the place under it is there */ comes: (at: Vec) => Promise<void>, dark: (work: () => unknown) => void): (() => Playing) => () => {
-  const { hero } = city, rides = city.aboard, from = HOLE.to(0, 0, 3.2); city.aboard = () => true; hero.umbrella = true; let air = 0, off = false, back = false; void comes(LANDS);
+  const { hero } = city, rides = city.aboard, from = HOLE.to(0, 0, 3.2); city.aboard = () => true; hero.umbrella = true; let air = 0, off = false, back = false, by = 0, low = 0; void comes(LANDS);
   const playing: Goes = {
-    get to() { const p = hero.pos; /* (at the edge it points down to the terrace) */ return !off && hero.grounded && p.y > HOLE.at.y - 1 && level(p, from) > 0.7 ? { ...from } : { ...LANDS }; }, hands: 'walk',
+    get to() { const p = hero.pos; /* (at the edge it points down to the terrace) */ return !off && hero.grounded && p.y > HOLE.at.y - 1 && level(p, from) > 0.7 ? { ...from } : /* (straight there: he flies. The arrow led him by the roads, down on to the next roof, and from there he was put back into the hole, time and again) */ { ...AIR[by]!, sees: true } as Vec; }, hands: 'walk',
     tick(dt) {
-      const { pos, vel } = hero, long = Math.max(2, level(pos, LANDS) - 3), v = Math.max(5, Math.hypot(vel.x, vel.z)), drop = pos.y - LANDS.y;
-      if (hero.st === 'glide' && drop > 0.2) { const sink = Math.min(9, Math.max(0.7, drop * v / long)), most = 26 * dt; vel.y += Math.max(-most, Math.min(most, -sink - vel.y)); }
+      const { pos, vel } = hero, long = Math.max(2, left(pos, by) - 3), v = Math.max(5, Math.hypot(vel.x, vel.z)), drop = pos.y - LANDS.y;
+      if (hero.st === 'glide') by = passed(pos, by); /* (the wind stands against him till he is by the first of them: at full pace he was in the brace before he had looked where to go) */ if (hero.st === 'glide' && !by && v > SLOW) { vel.x *= SLOW / v; vel.z *= SLOW / v; }
+      if (hero.st === 'glide' && drop > 0.2) { const goes = !by || high(pos) ? draught(pos.y) : -Math.min(9, Math.max(0.7, drop * v / long)), most = 26 * dt; vel.y += Math.max(-most, Math.min(most, goes - vel.y)); /* (his strength lasts for 20 s under it, and whoever turned late fell out of the air before the terrace) */ hero.stamina = Math.max(hero.stamina, 30); }
       air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; if (hero.st === 'glide') off = true; if (hero.grounded && there(pos)) return 'done';
-      if (!back && (drop < -6 || (off && hero.grounded))) { back = true; dark(() => { const m = HOLE_MARKS.start!; city.put({ at: HOLE.to(m.at.x, m.at.y, m.at.z), facing: HOLE.out }); off = false; air = 0; back = false; }); }
+      /* (before the hole the draught bears him a little without the umbrella too: a second late, and he hung on the ledge 14 m below, for good) */ if (!off && !hero.grounded && pos.y > HOLE.at.y - 11 && vel.y < -4) vel.y = -4; low = !off && pos.y < HOLE.at.y - 3 && (hero.grounded || hero.st === 'hang') ? low + dt : 0;
+      if (!back && (drop < -6 || (off && hero.grounded) || low > 1)) { back = true; dark(() => { const m = HOLE_MARKS.start!; /* (at its edge, for the next leap) */ city.put({ at: HOLE.to(m.at.x, m.at.y, 2.8), facing: HOLE.out }); off = false; air = by = low = 0; back = false; }); }
       return 'on';
     },
     get prompt() { return air > 0.25 ? { press: 'jump' as const, text: 'Hold: the umbrella' } : !off && hero.grounded && hero.pos.y > HOLE.at.y - 1 ? { press: 'jump' as const, text: 'Jump, and hold: the umbrella' } : null; }, stop() { city.aboard = rides; hero.umbrella = false; hero.fold(); },
