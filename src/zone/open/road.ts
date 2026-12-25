@@ -1,6 +1,7 @@
 // The way on foot to what his quests ask of him: gate by gate (../city/road.ts), and between two gates corner by corner over the enemies' floors. The arrow, the rim of the map and the metres in the
 // tracker follow it (Mmo.roads), so that nothing points through the rock. Where no way on foot leads there but a travel stop does, they lead to the nearest stop he can walk to; and where that
 // doesn't help either, they point straight at it.
+import { OVER, outOfDitch } from '../../districts/dragon-gate/ditch';
 import type { Vec } from '../../core/hook';
 import { tracked } from '../../mmo/hud/quests';
 import type { Road } from '../../mmo/state';
@@ -194,9 +195,11 @@ export default {
       const p = hero.pos, card = CARDS.find((c) => c.open && c.rides?.some(([a, b]) => { const l = gap(a, b), k = ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y) + (p.z - a.z) * (b.z - a.z)) / (l * l); return k * l > ABOARD[0] && (1 - k) * l > ABOARD[0] && gap(p, { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k }) < ABOARD[1]; })); if (!card || nav.nearest(p, 1)) return null;
       const ends = card.rides!.flatMap(([a, b]) => [a, b]).map((end) => { const way = road(end, goal, CARDS, gates, card.id); return { of: card.id, end, long: gap(p, end) + (way ? long(end, way, goal) : Infinity) }; }).sort((a, b) => a.long - b.long); return Number.isFinite(ends[0]!.long) ? ends[0]! : null;
     };
+    /** where he was led up out of that ditch, and when he last stood in it */ let ditch: { at: Vec; when: number } | null = null;
     const to = (goal: Vec, id: string): Road | null => {
       me = mine.get(id) ?? none(); mine.set(id, me);
       /* (out of a room first: in Tailor Siu's the arrow pointed through the wall at a corner of the street) */ const { within } = mmo; if (within) return within.holds(goal) ? null : { goal, at: within.door, long: gap(hero.pos, within.door) + gap(within.door, goal), says: 'Go out first' };
+      /* (in the ditch round Dragon Gate Square's opening: up over the railing, and not down through the opening) */ const up = o.played ? null : hero.grounded || hero.st === 'hang' ? outOfDitch(hero.pos) : /* (and on the leap itself: there it turned round, and he with it, over the edge) */ ditch && clock - ditch.when < 3 && hero.pos.y > ditch.at.y - 2 ? ditch.at : null; ditch = up && { at: up, when: hero.grounded ? clock : ditch?.when ?? clock }; if (up) return { goal, at: up, long: gap(hero.pos, up) + gap(up, goal), says: OVER };
       /* (from one thing that hangs over the city to another, and no floor under either: straight there. In mission 1 the arrow led the new player off the car's roof to the Night Market, 370 m, while the brake he was sent to lay 2 m from him) */ if (gap(hero.pos, goal) < BYE && !nav.nearest(goal, HANGING) && !nav.nearest(hero.pos, HANGING)) return { goal, at: goal, long: gap(hero.pos, goal) };
       /* (the story says that he has it before his eyes) */ if ((goal as { sees?: true }).sees || (o.played && meant(o.asks, hero, goal)) || plain(goal)) return { goal, at: goal, long: gap(hero.pos, goal) };
       /* (he stands in a lift's shaft and the cage is away: out by its gate first, or he waits there under a cage that can't come down on him) */ const cell = (o.game.rides as typeof o.game.rides | undefined)?.rides.find((r) => r.wayOut)?.wayOut; if (cell) return { goal, at: cell, long: gap(hero.pos, cell) + gap(cell, goal) };
