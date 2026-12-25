@@ -95,7 +95,7 @@ function strings(b: Block): void {
 export type Stop = readonly [s: number, q: number, up: number, along: number, high: number, out: number, more?: number];
 export const STOPS: readonly Stop[] = [
   ...RAIL_STALLS.map(([a, w]): Stop => [a, HALF - .85 - BEHIND, 0, w / 2, .5, .5]), ...YARD_STALLS.map(([a, q, w, , out]): Stop => [a, q + (out ? .55 : -.55), 0, w / 2, .5, .5]),
-  ...NORTH_STALLS.map(([a, w]): Stop => [a, HALF - .85 - BEHIND, 0, w / 2, .5, .5]), ...[-1, 1].map((k): Stop => [NORTH_GATE.s, k * NORTH_GATE.half, 0, .7, 2.2, .14]), [44, -15.9, 0, 1.2, .55, .5], [54.2, -15.9, 0, 1.2, .65, .5], [91.3, -7.8, 0, .8, .55, .5, 4], [-30.2, -8, 0, .8, .25, .5],
+  ...NORTH_STALLS.map(([a, w]): Stop => [a, HALF - .85 - BEHIND, 0, w / 2, .5, .5]), ...[-1, 1].map((k): Stop => [NORTH_GATE.s, k * NORTH_GATE.half, 0, NORTH_GATE.post, 2.2, NORTH_GATE.post]), [44, -15.9, 0, 1.2, .55, .5], [54.2, -15.9, 0, 1.2, .65, .5], [91.3, -7.8, 0, .8, .55, .5, 4], [-30.2, -8, 0, .8, .25, .5],
   ...[[-1.7, 1.8], [-11.7, 1.3], [4.4, 1]].map(([a, l]): Stop => [a!, -12.5, 0, l!, .25, .3]),
   [-1.2, -11.7, 0, 1.2, .55, .5, 4], [-5.6, -11.8, 0, .8, .45, .5, -8], [6.9, -12.1, 0, 1.2, .65, .5], [28.6, -7.1, 0, .8, .45, .5], [-3.4, -8.6, 0, .85, .65, .55, 8],
 ];

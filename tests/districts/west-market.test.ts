@@ -1,5 +1,6 @@
 // West Market's streets on the cliff: their plan is sound, nothing stands in the way through it or on its named places, the hoist keeps to its
 // tower, and it stays within what one street may cost.
+import { NORTH_GATE } from '../../src/districts/west-market/stalls';
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/west-market/card';
 import { WEST, bridgeRails } from '../../src/districts/west-market/bridge';
@@ -23,8 +24,8 @@ const gap = (b: Flat, x: number, y: number, z: number): number => { if (b.y - b.
 let built: ReturnType<typeof streetLook> | undefined; const street = (): ReturnType<typeof streetLook> => (built ??= streetLook(PLAN, byHand));
 test('the plan has no faults', () => { expect(faults(PLAN)).toEqual([]); });
 test('a place is where its s and q say, there and back', () => { for (const s of [-30, -4, 0, 12.5, 39]) { const [x, , z] = spot(s, -9), q = outOf(x, z); expect(q.s).toBeCloseTo(s, 0); expect(q.q).toBeCloseTo(-9, 0); } });
-test('the way through is free, 1.8 m to each side, from end to end', () => {
-  const all = solidsOf(); for (let s = FROM; s <= TO; s += .5) { const r = road(s), near = Math.min(...all.map((b) => gap(b, r.x, ROAD, r.z))); expect(near, `${s} m from the bridge`).toBeGreaterThan(1.8); }
+test('the way through is free, 1.8 m to each side, from end to end, and between the posts of the painted gate 1.2 m', () => {
+  const all = solidsOf(); for (let s = FROM; s <= TO; s += .5) { const r = road(s), near = Math.min(...all.map((b) => gap(b, r.x, ROAD, r.z))); expect(near, `${s} m from the bridge`).toBeGreaterThan(Math.abs(s - NORTH_GATE.s) < 2 ? 1.2 : 1.8); }
 });
 test('nobody is put into something solid at a named place', () => { const all = solidsOf(); for (const [name, { at }] of Object.entries(card.spots)) /* (the foot of the radio on its desk: nobody stands there) */ if (name !== 'radio-set') expect(Math.min(...all.map((b) => gap(b, at.x, at.y, at.z))), name).toBeGreaterThan(.45); });
 /** by the hour: is he there, and are two of them ever there at once? */

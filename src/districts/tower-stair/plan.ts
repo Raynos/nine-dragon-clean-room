@@ -20,7 +20,7 @@ export type Terrace = keyof typeof TERRACES;
 export const levelOf = (t: Terrace): number => LOW + TERRACES[t].on * RISE; export const landing = (n: number): readonly [number, number] => [from(n - 1) + RUN, from(n)];
 /** the tea counter and the kite maker's bench: x, z, and which way whoever stands behind it looks (degrees) */ export const TEA = [53.4, 92.6, 90] as const, KITES = [77, 103.8, -90] as const;
 /** low tables with their stools */ export const TABLES: readonly (readonly [x: number, z: number])[] = [[56.4, 89.4], [59.6, 89.6], [56.6, 95.4], [60, 95.2]];
-/** what is in the way in the yard: stacks of crates, x, z, half as wide */ export const STACKS: readonly (readonly [x: number, z: number, half: number, high: number])[] = [[51.6, 114, 0.9, 1.6], [51.4, 122.8, 0.8, 1.2], [60.8, 123.4, 0.8, 1.2]];
+/** what is in the way in the yard: stacks of crates, x, z, and how far out the carton stands beside them */ export const STACKS: readonly (readonly [x: number, z: number, half: number, high: number])[] = [[51.6, 114, 0.9, 1.6], [51.4, 122.8, 0.8, 1.2], [60.8, 123.4, 0.8, 1.2]];
 /** m: its parapet, and how thick a floor is */ export const RAIL = 1.05, THICK = 0.35;
 
 /** its railings, each from one place to the next: x, y, z */
@@ -46,7 +46,9 @@ export function solids(): Solid[] {
   });
   const tea = levelOf('tea'), kites = levelOf('kites'), yard = levelOf('yard');
   out.push(box(TEA[0] - 0.45, TEA[0] + 0.45, tea, tea + 1.05, TEA[1] - 1.9, TEA[1] + 1.9), box(KITES[0] - 0.45, KITES[0] + 0.45, kites, kites + 1, KITES[1] - 1.8, KITES[1] + 1.8));
-  for (const [x, z] of TABLES) out.push(box(x - 0.4, x + 0.4, tea, tea + 0.72, z - 0.4, z + 0.4)); for (const [x, z, h, up] of STACKS) out.push(box(x - h, x + h, yard, yard + up, z - h, z + h));
+  for (const [x, z] of TABLES) out.push(box(x - 0.4, x + 0.4, tea, tea + 0.72, z - 0.4, z + 0.4)); 
+  // (the crates, and the carton that leans on them: each as wide as it is drawn, shapes.ts)
+  for (const [x, z, h, up] of STACKS) { const [a, b] = x < 55 ? [[-0.3, 0.3], [-0.6, 0.65]] as const : [[-0.7, 0.05], [-0.35, 0.25]] as const, cx = x + h * 0.5, cz = z + h * 0.6; out.push(box(x + a[0], x + a[1], yard, yard + up, z + b[0], z + b[1]), box(cx - 0.33, cx + 0.33, yard, yard + 0.6, cz - 0.33, cz + 0.33)); }
   // the red posts of the gate below and of the tea house's roof
   for (const x of [X0 + 0.3, X1 - 0.3]) out.push(box(x - 0.2, x + 0.2, LOW, LOW + 4.6, FOOT.z1 - 0.5, FOOT.z1 - 0.1)); for (const x of [52, 61.6]) for (const z of [88, 97]) out.push(box(x - 0.13, x + 0.13, tea, tea + 3, z - 0.13, z + 0.13));
   return out;
