@@ -83,6 +83,7 @@ function perturb(N: any, st: any, mapXY: any, strength: any) {
 /** the darkest a cloth or a wool is, as the share of light it sends back: materials' own floor, whatever colour a garment asks
  * for, down to half of this (below that it is raised to twice what it asked) */
 export const CLOTH_FLOOR = 0.04;
+/** and of straw, in its own warm colour */ const STRAW_FLOOR = .085;
 /** how far the map of an arm goes from its lowest to its highest (m), and how dark a hair is */
 const ARM = { high: 0.012, hair: 0.5 } as const;
 /** cloth's nap, seen along the surface: this much of its own colour more (of a cloth at the floor; less of a brighter one),
@@ -132,6 +133,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
     N = normalize(transformNormalToView(sheet.normalNode));
     Nw = normalize(modelWorldMatrix.mul(vec4(sheet.normalNode, 0)).xyz);
   }
+  // (for the light along his outline, look/light/light.ts: it goes by the body's roundness. A sheet of cloth keeps its own)
+  if (o.cloth) (m as unknown as { smoothNode: unknown }).smoothNode = N;
   // Noise rides the body as it was built, so it does not swim when a limb bends.
   const P0: any = positionGeometry;
   const blotch = mx_noise_float(P0.mul(9)).mul(0.5).add(0.5);
@@ -183,6 +186,11 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   {
     const luma: any = dot(base, vec3(0.2126, 0.7152, 0.0722)).max(1e-4);
     base = mix(base, base.mul(max(float(1), float(CLOTH_FLOOR).div(luma)).min(2)), isCloth);
+  }
+  // Straw too: the gaps of its weave went down to nothing, and the hat was a black disc wherever no lamp stood over it. They stay the darkest of it, and are dark straw
+  {
+    const isStraw: any = smoothstep(.5, .1, matF.sub(3).abs()), luma: any = dot(base, vec3(0.2126, 0.7152, 0.0722));
+    base = mix(base, max(base, mix(vec3(STRAW_FLOOR).mul(vec3(1.25, .98, .55)), base, smoothstep(STRAW_FLOOR * 2, STRAW_FLOOR * 6, luma).mul(.5))), isStraw);
   }
   let lip: any = float(0);
   if (o.face) {

@@ -22,8 +22,12 @@ import { Ways } from '../../ways/bundle';
 import { begins, beginsNext, begunAll, CARDS, away, laters, settle } from './district';
 import { hollows } from './bodies';
 import { RoofNear } from './roof-near';
+import { lightAt, stairLamps } from './stair-lamps';
+import { StairBodies } from './stair-bodies';
+import { Pools } from './pools';
 import { Shower } from './shower';
 import { Dress } from './dress';
+import { Soles } from '../../look/light/soles';
 import { Contact } from '../../yard/contact';
 import { closed, shuts } from './edge';
 import { forgetsScene } from './forgets';
@@ -61,17 +65,21 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
   if (clock > 8 && clock < 16) day.now = 'noon';
+  const climbs = stairLamps(file.city.pieces, CARDS.flatMap((c) => c.covers ?? [])), hung = climbs.map((l) => lightAt(l)); if (hung.length) day.pools = new Pools([{ lamps: hung }]);
   const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.lit, Object.values(CLOSE)[0]?.(screen.wear))), { renderer, camera, tier, seen, land: await land }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
-  ground.phys.addStatic(await rails); /* (`air`: the page keeps its cover until the lamps are in. It asked for this and got nothing in the city: a place he came to for the first time stood there unlit for four seconds) */ const light: OneLight & { air: { readonly came: boolean } } = { dusk() {}, blackout() {}, back() {}, reset() {}, air: { get came() { return dress.air.came && dress.air.light.still; } } };
+  ground.phys.addStatic(await rails); /* (`air`: the page keeps its cover until the lamps are in. It asked for this and got nothing in the city: a place he came to for the first time stood there unlit for four seconds) */ /* (the dark under everybody's feet: without it he hung over the floor in every street. There was none in the city until 25 December 2026) */ const soles = new Soles({ far: 12, ray: (x, y, z, _x, _y, _z, far) => ground.phys.below(x, y, z, far)?.t ?? far, inside: () => false }); day.dark?.clear(soles.shade.material); scene.add(soles.mesh);
+  const light: OneLight & { air: { readonly came: boolean } } = { edge: { on: (body) => { soles.on(body); } }, dusk() {}, blackout() {}, back() {}, reset() {}, air: { get came() { return dress.air.came && dress.air.light.still; } } };
   let game: OneGame | null = null, added = 0;
   // (the flash of his steel stands there from the start: a lamp that comes in with him would have every shader written again)
   const flash = Contact.lamp(); scene.add(flash);
   // (its things glow as the hour has it, like the city's own windows)
   const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), clock, wear: host.screen.wear, phone: host.told.phone, done, hides: (c, yes) => ground.hides(c, yes), hiding: (c, yes) => ground.hiding(c, yes), unready: (c) => ground.unready(c), veils: (boxes) => { const body = ground.phys.addVeils(boxes); return { dispose: () => ground.phys.world.removeRigidBody(body) }; }, solid: (boxes) => { const body = ground.phys.addStatic(boxes), by = `district ${++added}`; for (const b of boxes) { if (b.edge) continue; const { min, max, on, core } = shuts(b); if (max.y > min.y) ground.nav.close(min, max, by, on, core); } return { *removing() { ground.phys.removeBody(body); yield; yield* ground.nav.opening(by); } }; }, game: () => game as Game | null, cells: () => ground.drawing.triangles, covered: () => document.documentElement.dataset.shown !== 'yes' || document.body.classList.contains('loading') }, closed(CARDS, done));
+  dress.air.light.plain = day;
   const anew = async (mission: string): Promise<void> => { if (done(mission)) return; over.add(mission); settle(done); for (const c of CARDS) if (laters(c).some((l) => l.mission === mission)) { if (c.gone?.length) ground.clears(`${c.id} after ${mission}`, c.gone); await rest(); await dress.remakes(c); } };
   // (in the districts' own material and light: private to dress.ts, and nobody else asks for them)
   /* (who draws some of its parts in place of the plain boxes: painted.ts) */ await ground.paints(file, built.geo.solids, { scene, renderer, camera, phone: host.told.phone, wear: screen.wear, skin: dress['skin'], plain: ground.drawing.material, lit: (m) => dress['lit'](m) }); took('painted');
   const onRoofs = new RoofNear(dress['skin'], roofs, { phone: host.told.phone }); scene.add(onRoofs.group);
+  const bodies = new StairBodies(scene, dress['skin'], climbs, host.told.phone); dress.beside = hung.map((l) => ({ ...l, circuit: 0 }));
   const shower = new Shower(scene, dress.air, day.dark, host.told.phone);
   /* (Before anything was ever shown: an empty picture, for the shaders of what lies over every picture. They need nothing of the street, and the page and the graphics chip have time while its files come in. With all the others they were asked for only when the street stood, 24 December 2026) */
   if (document.documentElement.dataset.shown !== 'yes') try { camera.position.set(from.x, from.y + 1.9, from.z); ground.drawing.light(from); screen.shaders.gate.as('over', () => { ground.drawing.draw(); }); } catch (e) { console.warn('no shaders before the street:', e); }
@@ -80,12 +88,12 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   let drawn = 0; const ahead = aheadOf(screen, scene, camera, () => day.dark?.scenePass, () => drawn), behind = new Behind(renderer, camera, () => day.dark?.scenePass);
   const view: Scenery = {
     flash, scene, light, dark: day.dark, ready: true, makes: ahead.makes, anew: () => { day.set(day.now); /* (and the shade of the districts' own sun: without it the evening sun shone through the houses, orange, for the first second) */ atOnce(dress.air.hours.sun); },
-    draw(dt) { dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); ground.painted?.draw(camera.position, dt); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
-    stop() { looksThrough(null); behind.dispose(); forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
+    draw(dt) { dress.film = !!light.film; dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); ground.painted?.draw(camera.position, dt); bodies.draw(camera.position); soles.frame(scene, camera.position); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
+    stop() { looksThrough(null); behind.dispose(); forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); bodies.end(); scene.remove(soles.mesh); soles.dispose(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };
   looksThrough(camera); const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await near; took('round'); void onRoofs.hangs(roofs, () => dress['thins']('cloth', async () => dress['wind'](clothMaterial(await clothSheet())))).catch((e: unknown) => { console.warn('no washing on the roofs:', e); });
   const ways = await floors; if (ways) await ground.guides(ways, from); took('ways'); dress.settled(); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), /* (nobody is ever set back for leaving a district: the whole cube is his. The owner, 23 December 2026) */ tick: (h) => ground.tick(h) }, host.drift, host.input, host.told, mark); took('hero');
-  cityIs(ground, { where: (p) => dress.zoneAt(p), beside: (p) => dress.besides(p), round: (p) => { const own = dress.first(p); if (own && !dress.all.has(own.id)) ground.hides(own, true); return dress.round(p); }, stands: (id) => dress.stands(id), anew, phone: host.told.phone, weather: shower, power: (id, on, secs) => dress.power(id, on, secs), indoors: (lamps, sunless, air) => { dress.indoors.room = lamps; dress.indoors.sunless = sunless; dress.indoors.own = air; }, lends: (lamps) => { dress.lent.lamps = lamps; } }); Object.assign(window, { __city: { ground, day, built, dress, behind, took: TOOK } });
+  cityIs(ground, { where: (p) => dress.zoneAt(p), beside: (p) => dress.besides(p), round: (p) => { const own = dress.first(p); if (own && !dress.all.has(own.id)) ground.hides(own, true); return dress.round(p); }, stands: (id) => dress.stands(id), anew, phone: host.told.phone, weather: shower, power: (id, on, secs) => dress.power(id, on, secs), indoors: (lamps, sunless, air) => { dress.indoors.room = lamps; dress.indoors.sunless = sunless; dress.indoors.own = air; }, lends: (lamps) => { dress.lent.lamps = lamps; } }); Object.assign(window, { __city: { ground, day, built, dress, behind, soles, took: TOOK } });
   return game;
 }

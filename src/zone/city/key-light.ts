@@ -6,8 +6,9 @@ import type { CityLight, Source } from '../../look/light/light';
 import { TEXELS } from '../../look/light/round';
 import type { Vec } from '../../core/hook';
 
-const AWAY = -900, REACH = 3.2, /** its colour times its power: about what a street lamp leaves on a face a few steps off */ POWER = 2.6, WARM = [1, 0.86, 0.7] as const, /** how much less of it in full day */ DAY = 0.5, /** s until it is there, and gone */ FADES = 0.35;
-/** the last of every list of lamps */
+/** s until it is there, and gone */ export const FADES = 0.35;
+const AWAY = -900, REACH = 3.2, /** its colour times its power: about what a street lamp leaves on a face a few steps off */ POWER = 2.6, WARM = [1, 0.86, 0.7] as const, /** how much less of it in full day */ DAY = 0.5;
+/** after the four of the rooms in every list of lamps */
 export const KEY: Source = { at: [12, AWAY, 0], colour: WARM, power: POWER, reach: REACH, circuit: 0, inside: true };
 const FREE = new Float32Array(TEXELS).fill(REACH);
 

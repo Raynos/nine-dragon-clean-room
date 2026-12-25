@@ -11,7 +11,7 @@ import { weather, type Extra, type Weather } from '../scans/material';
 import { CityAir, type AirPart } from './air';
 import { Boxes, upright, type Turned } from './boxes';
 import type { Source } from './light';
-import { Soles } from './soles';
+import { floorsOf, Soles } from './soles';
 import { WEATHER } from './storm';
 
 type P3 = readonly [number, number, number];
@@ -54,7 +54,7 @@ export class OneLight {
     if (o.gorge) for (let i = 0; i < 2; i++) { const l = new THREE.PointLight(0xffffff, 0, 34, 1.6); l.castShadow = false; scene.add(l); this.sweep.push(l); }
     if (o.bulb) { const m = new THREE.MeshBasicNodeMaterial(); m.color.setRGB(9, 6, 3); this.globe = new THREE.Mesh(new THREE.SphereGeometry(.055, 12, 8), m); this.globe.position.set(...o.bulb); this.globe.visible = false; scene.add(this.globe); }
     this.dark = darkPicture(renderer, scene, camera, { phone: o.phone, haze: haze?.apply }); air.dress(this.dark, true); air.adapts = false; /* (close by, the thin line became a drawn outline) */ this.edge.close.value = .15; if (o.faces !== undefined) this.edge.softHue.value.set(1, .74, .5); this.reset();
-    this.soles = new Soles(new Boxes(upright(o.solids))); const lit = this.edge.on.bind(this.edge); this.edge.on = (body, more) => { lit(body, more); this.soles.on(body); }; this.dark.clear(this.soles.shade.material); scene.add(this.soles.mesh);
+    this.soles = new Soles(floorsOf(new Boxes(upright(o.solids)))); const lit = this.edge.on.bind(this.edge); this.edge.on = (body, more) => { lit(body, more); this.soles.on(body); }; this.dark.clear(this.soles.shade.material); scene.add(this.soles.mesh);
   }
   /** The thin cold edge of a body against the dark: `light.edge.on(group)` for everybody who stands in the place, him too. How bright it is follows the evening, and the market's lamps. */
   readonly edge = new EdgeLight();

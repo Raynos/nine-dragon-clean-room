@@ -42,7 +42,7 @@ export class Near {
   private readonly live = new Map<number, [number, number, number]>();
   /** lamps that somebody carries: where each was when its place was last told to the worker, and when the nearest were last picked */
   private readonly carried = new Map<number, { told: THREE.Vector3; picked: THREE.Vector3; /** a question is out: the next one waits for its answer, so that they never pile up */ asked: boolean }>(); private stir = false;
-  constructor(private lamps: Float32Array, private readonly ask: (lamps: number[]) => void, readonly most = NEAREST) {
+  constructor(private list8: Float32Array, private readonly ask: (lamps: number[]) => void, readonly most = NEAREST) {
     this.slots = Array.from({ length: most }, () => null);
     for (const t of [this.list]) { t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; }
     this.round.minFilter = this.round.magFilter = THREE.LinearFilter; this.round.needsUpdate = true; this.list.name = 'Light • who is where'; this.round.name = 'Light • what they see';
@@ -52,11 +52,12 @@ export class Near {
   set(lamps: Float32Array): void {
     const old = this.lamps, spot = (l: Float32Array, n: number): string => `${l[n * LAMP]} ${l[n * LAMP + 1]} ${l[n * LAMP + 2]} ${l[n * LAMP + 3]}`, now = new Map<string, number>(); for (let n = 0; n < lamps.length / LAMP; n++) { const k = spot(lamps, n); if (!now.has(k)) now.set(k, n); }
     this.place.clear(); this.slots.forEach((s, i) => { const n = s && !this.carried.has(s.lamp) ? now.get(spot(old, s.lamp)) : undefined; if (!s || n === undefined || this.place.has(n)) { this.slots[i] = null; return; } s.lamp = n; this.place.set(n, i); this.kept.push(n); });
-    this.lamps = lamps; this.live.clear(); this.carried.clear(); this.own.clear(); this.from.setScalar(1e9);
+    this.list8 = lamps; this.live.clear(); this.carried.clear(); this.own.clear(); this.from.setScalar(1e9);
   }
   /** those that burn on: what stands round them may be new, so they are asked for again */ private readonly kept: number[] = [];
   /** The colour a lamp burns with from now on. Its place in the list still goes by the colour it was listed with, and so do the grids: list it with its usual one. */
   tint(lamp: number, r: number, g: number, b: number): void { const c = this.live.get(lamp); if (c) { c[0] = r; c[1] = g; c[2] = b; } else this.live.set(lamp, [r, g, b]); }
+  /** all it picks from, as `pack` lays them out: for whoever looks for lamps too (wet-shine.ts) */ get lamps(): Float32Array { return this.list8; }
   /** where a lamp is now */
   at(lamp: number): [number, number, number] { const o = lamp * LAMP; return [this.lamps[o], this.lamps[o + 1], this.lamps[o + 2]]; }
   /** A lamp in somebody's hand is here now. Its light is there at once; its shade follows in steps (`stepAt`), one question at a time. The grids don't know where it went: CityLight.carry keeps it out of them */

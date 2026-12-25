@@ -10,6 +10,8 @@
 // Each district stands there whole at first. A worker then puts its tiles in order, and one after the other they get thinner with the distance
 // (src/look/far/cells.ts): a square of 827,000 triangles is 239,000 from 60 m off. `over.on.value = 0` shows it without.
 import * as THREE from 'three/webgpu';
+import type { Source } from '../../look/light/light';
+import { shines } from '../../look/light/wet-shine';
 import { lights } from 'three/tsl';
 import type { Wear } from '../../../pages/one/stage';
 import type { Vec } from '../../core/hook';
@@ -53,7 +55,7 @@ import { Stale } from './stale';
 import { lidsFor, type Lid } from './lid';
 import { talkShown } from '../../game/talk-view';
 import { Indoors, SPARE } from './indoors';
-import { KEY, KeyLight } from './key-light';
+import { KEY, FADES, KeyLight } from './key-light';
 import { Lent } from './lent';
 import type { Ground } from '../grounds';
 import type { Extra, Game } from '../../../pages/one/types';
@@ -77,6 +79,10 @@ const /** so much longer is the list of a tile in order; where that isn't enough
 /** the darkest that anything in the city looks: slate blue, where a white wall under a lamp gives back about 1 (CityLight.shade) */ const SHADE = [.09, .108, .138] as const;
 /** (what still breaks is written anew then, all of it: it keeps its full forms) */
 const lotsOf = (things: readonly THREE.Object3D[]): Lot[] => { const all: Lot[] = []; for (const t of things) t.traverse((o) => { const mesh = o as THREE.Mesh & { isInstancedMesh?: boolean }, forms = mesh.isMesh && !mesh.isInstancedMesh ? mesh.geometry.userData.forms as Forms | undefined : undefined; if (forms && mesh.geometry.boundingBox && !mesh.geometry.userData.changes) all.push({ mesh, forms, light: false, low: [], high: [], at: null }); }); return all; };
+/** Is it somebody or something that has come in, and is lit as such (light.ts, FOLK)? What has its light already belongs to a district. Its floors and walls pass here too as they come in: until 25 December 2026 they
+ *  were taken for people, and with the light that people got then The Well's wet paving turned pale, or not, by whether its shader was made before or after */
+export const comesIn = (o: THREE.Object3D, m: THREE.Material): boolean => !!(o as THREE.SkinnedMesh).isSkinnedMesh || !(m as THREE.Material & { lightsNode?: unknown }).lightsNode;
+
 export class Dress {
   readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
   private readonly cards: readonly Card[]; /** where the eye is, for all that gets thinner */ readonly over = new HandOver(); private readonly tiles: Waits[] = []; private orders = false; /** the floors that hide something, and those of them that are there now */ private readonly lidsOf: { id: string; lid: Lid }[]; private lids: Lid[] = []; private ended = false;
@@ -109,7 +115,7 @@ export class Dress {
   greets(o: THREE.Object3D): void {
     if (!this.guests) return;
     const by = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
-    if (by) for (const m of Array.isArray(by) ? by : [by]) if (!this.looked.has(m)) { this.looked.add(m); if (!this.plain.has(m)) { m.userData.guest = true; this.borrows(m); } }
+    if (by) for (const m of Array.isArray(by) ? by : [by]) if (!this.looked.has(m)) { this.looked.add(m); if (this.plain.has(m)) continue; if (comesIn(o, m)) m.userData.guest = true; this.borrows(m); }
   }
 
   /** once a frame, before it is drawn */
@@ -123,14 +129,15 @@ export class Dress {
     }
     if (this.seconds >= this.tended) { this.tended = this.seconds + 1; this.tends(eye); }
     if (!this.busy && !this.city.covered()) { const next = this.next(eye); if (next) void this.comes(next); }
-    for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
+    for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); shines.phone = this.city.phone; shines.follow(eye, this.air.light.near.lamps, this.city.camera, (this.city.game() as { feet?: Vec } | null)?.feet?.y, dt); this.holds.updateMatrixWorld();
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) inTurns(sun);
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye);
     const { shade } = this.air.hours; if (shade) shade.around = this.shades;
     this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.lent.draw(eye, this.air.light, this.spare, !!this.indoors.room); this.key.draw(dt, this.air.light, this.spare < 0 ? -1 : this.spare + SPARE.length, talkShown());
+    const film = this.film || talkShown() ? 1 : 0; if (film !== this.filmed) { this.filmed += Math.sign(film - this.filmed) * Math.min(Math.abs(film - this.filmed), dt / FADES); this.air.light.filmed(this.filmed); }
   }
-  /** he is in a room of a house (indoors.ts), and where its lamps are in the list */ readonly indoors = new Indoors(); /** the same lamps, for what a story puts up outside */ readonly lent = new Lent(); private spare = -1; private readonly key = new KeyLight();
+  /** he is in a room of a house (indoors.ts), and where its lamps are in the list */ readonly indoors = new Indoors(); /** the same lamps, for what a story puts up outside */ readonly lent = new Lent(); private spare = -1; private readonly key = new KeyLight(); /** a scene holds the lens: its faces were lit by hand, and what lights people in the streets keeps out of it */ film = false; private filmed = 0;
   /** Where he is being taken, until he is there: what stands there stays, though he still looks out from where he was. (It came in, went out again with the next picture and had to come once more: 23 December 2026) */
   private to: Vec | null = null; private till = 0;
   private far(eye: Vec, { box }: Card): number { return Math.min(away(eye, box), this.to ? away(this.to, box) : Infinity); }
@@ -287,12 +294,13 @@ export class Dress {
     for (const x of this.all.values()) if (typeof x !== 'string' && x.streets && (x === q || (['x', 'y', 'z'] as const).every((k) => Math.min(max[k], x.card.box.max[k]) - Math.max(min[k], x.card.box.min[k]) > 1))) power.turn(x.card.id, on, secs ?? (on ? 1.5 : 5));
     if (!on) this.air.adapts = true; return true;
   }
+  /** lamps that hang in the plain city itself (stair-lamps.ts), for whoever goes by: its walls have them in their own light. Set before the first district comes */ beside: readonly Source[] = [];
   private relit(): void {
     const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 }; let first = 0;
     for (const q of all) { q.first = first; first += q.looks.lamps.length + (q.looks.candles?.length ?? 0); }
     for (const q of all) if (!q.streets) this.air.power.joins(q.streets = streetsOf(q.card, slot(all.flatMap((x) => x.streets?.streets[0]?.circuit ?? []))));
     /* (a district's candles come after its own lamps, whose places it knows) */ const lamps = all.flatMap(({ looks, streets }) => [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const a = of(looks), at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length && !l.spare ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside }; })), solids = all.flatMap(({ looks }) => looks.solids.map((q) => placed(q, of(looks))));
-    const bare = new Set(all.flatMap(({ card }) => this.bareOf(card))); this.air.light.relit([...(bare.size ? this.city.stands.filter((b) => !bare.has(b)) : this.city.stands), ...solids], [...lamps, ...SPARE, KEY]); this.spare = lamps.length; this.stale.now();
+    const bare = new Set(all.flatMap(({ card }) => this.bareOf(card))); this.air.light.relit([...(bare.size ? this.city.stands.filter((b) => !bare.has(b)) : this.city.stands), ...solids], [...lamps, ...SPARE, KEY, ...this.beside]); this.spare = lamps.length; this.stale.now();
   }
 
   private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves'], tiles: Tile[]): Promise<THREE.Group> {

@@ -28,6 +28,7 @@ const colour = (): N => common(new THREE.Color());
 
 export class Day {
   now: keyof typeof HOURS = 'evening'; dark: Dark | null = null;
+  /** lamps that stand still, drawn as pools in its walls (src/zone/city/pools.ts). Set before its look is made */ pools: { falls(p: N, n: N): N; follow(feet: { x: number; y: number; z: number }): void; dispose(): void } | null = null;
   /** for the walls (look.ts): how strongly windows, signs and lanterns shine */
   readonly lit = common(1);
   private readonly sunColour = colour(); private readonly sky = colour(); private readonly ground = colour(); private readonly zenith = colour(); private readonly skyline = colour(); private readonly glow = colour(); private readonly strip = colour(); private readonly under = colour();
@@ -44,7 +45,7 @@ export class Day {
   /** TSL: a place in the two pictures */
   private where(p: N): N { const { low, n, cell } = this.file; return p.sub(vec3(...low)).div(vec3(...n).mul(cell)); }
   /** TSL: the light of lamps in the air there, and the share of open sky */
-  private air(p: N): { lamps: N; open: N } { const c: N = (texture3D(this.light, this.where(p)) as N).level(0).toVar(); const l: N = c.rgb.mul(c.rgb).mul(SUNS.most).toVar(); /* (right before a shop no more than the eye can take) */ return { lamps: l.div(max(l.r, max(l.g, l.b)).mul(0.35).add(1)), open: c.a }; }
+  air(p: N): { lamps: N; open: N } { const c: N = (texture3D(this.light, this.where(p)) as N).level(0).toVar(); const l: N = c.rgb.mul(c.rgb).mul(SUNS.most).toVar(); /* (right before a shop no more than the eye can take) */ return { lamps: l.div(max(l.r, max(l.g, l.b)).mul(0.35).add(1)), open: c.a }; }
 
   /** TSL: the sky along a way, as the first mission has it (src/look/light/hour-light.ts) */
   private behind(d: N): N {
@@ -60,6 +61,14 @@ export class Day {
     return vec4(mix(air, output.rgb, exp(max(long.sub(20), 0).mul(thick).negate())), output.a);
   }
 
+  /** TSL: what falls on a face that looks along `n`, but for the sun, in this `air`. The walls ask it at every dot, and everybody who stands before them with the air at their corners (src/look/light/light.ts, `plain`) */
+  falls({ lamps, open }: { lamps: N; open: N }, n: N): N {
+    const to: N = positionWorld.sub(this.he), d: N = length(to);
+    // (and a weak warm light that goes with him: it falls from the eye's side, a little from above, and is gone after 9 m)
+    const mine: N = vec3(1, 0.8, 0.6).mul(this.own).mul(smoothstep(9, 0, d)).mul(max(dot(n, normalize(cameraPosition.sub(positionWorld).add(vec3(0, 1.5, 0)))), 0).mul(0.75).add(0.25));
+    return mix(this.ground, this.sky, n.y.mul(0.5).add(0.5)).mul(mix(this.least, 1, open)).add(lamps.mul(this.thrown)).add(mine);
+  }
+
   /** the city's look in this light, for Page.open */
   readonly look = (material: THREE.Material) => (renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier): Look => {
     renderer.toneMapping = THREE.NoToneMapping; scene.background = null; scene.fog = null;
@@ -67,19 +76,16 @@ export class Day {
     s.castShadow = !this.without.has('sun'); s.shadow.mapSize.setScalar(tier.shadowMap); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 320 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; (s.shadow as N).filterNode = softShade(!phone); s.shadow.autoUpdate = false; (s.shadow as N).shadowNode = new ShadeInTurns(s);
     // (a place is read half a cell off the wall, so that no wall reads its own inside)
     const off: N = positionWorld.add(normalWorld.mul(this.file.cell * 0.6));
-    (all as N).colorNode = Fn(() => { const { lamps, open } = this.air(off), to: N = positionWorld.sub(this.he), d: N = length(to);
-      // (and a weak warm light that goes with him: it falls from the eye's side, a little from above, and is gone after 9 m)
-      const mine: N = vec3(1, 0.8, 0.6).mul(this.own).mul(smoothstep(9, 0, d)).mul(max(dot(normalWorld, normalize(cameraPosition.sub(positionWorld).add(vec3(0, 1.5, 0)))), 0).mul(0.75).add(0.25));
-      return mix(this.ground, this.sky, normalWorld.y.mul(0.5).add(0.5)).mul(mix(this.least, 1, open)).add(lamps.mul(this.thrown)).add(mine); })();
+    (all as N).colorNode = Fn(() => { const all: N = this.falls(this.air(off), normalWorld); return this.pools ? all.add(this.pools.falls(positionWorld, normalWorld)) : all; })();
     (s as N).colorNode = Fn(() => { const two: N = (texture3D(this.suns, this.where(off)) as N).level(0); return this.sunColour.mul(smoothstep(0.08, 0.7, mix(two.r, two.g, this.which))); })();
     scene.add(all, s, s.target); (scene as N).backgroundNode = Fn(() => this.behind(positionWorldDirection))(); (scene as N).fogNode = Fn(() => this.veil())();
     this.dark = darkPicture(renderer, scene, camera, { phone, shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
     this.set(this.now);
-    return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.follow(feet); }, draw: () => this.dark!.render() };
+    return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.pools?.follow(feet); this.follow(feet); }, draw: () => this.dark!.render() };
   };
 
   /** the city is left: its pictures and passes go */
-  dispose(): void { this.light.dispose(); this.suns.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
+  dispose(): void { this.pools?.dispose(); this.light.dispose(); this.suns.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
 
   set(name: keyof typeof HOURS): void {
     const h = HOURS[name]; this.now = name; const put = (u: N, v: readonly number[]): void => { (u.value as THREE.Color).setRGB(v[0]!, v[1]!, v[2]!); };

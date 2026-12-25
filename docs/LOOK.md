@@ -7,6 +7,25 @@ Dragon Gate Square in a page of its own, `tools/look/`. Nothing is downloaded bu
 the two CJK fonts already in `package.json`. One render path: `WebGPURenderer`,
 whose WebGL2 backend is the fallback.
 
+
+## People in the city's light (receipt, 25 December 2026)
+
+Entry of the bible | what is used here | starting values
+
+- `§2.4 | Soles over the city's floors | level 1.0 and one wide .72;
+  on steps x .85, a wide one for each foot on its own step; gone at 12 m`
+- `§2.5 | CityLight.plain.falls, the walls' own fill, on bodies |
+  FOLK.fill .6`
+- `§2.6c | folkAt, a floor that is never black | FOLK.floor .8, in talks
+  and films .3`
+- `§2.7 | Pools, a field of 1 m cells round lamps that stand still, in the
+  plain walls | x 1.8, two places at a time, on a phone too`
+- `§2.8 | lightOf, the landings' lamps in the baked field | .07 of 11`
+- `§2.10 | dye, dark cloth keeps a part of the light | DYES .18, straw's
+  darkest .085`
+- Rim (2.11 is for props): each lamp behind a body burns along its edge in
+  its own colour, all together at most .2, faded from 5 to 20 m.
+
 ## Open the proof page
 
 ```

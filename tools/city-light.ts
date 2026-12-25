@@ -8,6 +8,8 @@ import { Boxes, upright } from '../src/look/light/boxes';
 import { drawnOf, type DrawnFile } from '../src/page/drawn';
 import { cityOf, type CityFile } from '../src/page/pieces';
 import type { Solid } from '../src/core/place';
+import { CARDS } from '../src/zone/city/district';
+import { BAKED, lightAt, stairLamps } from '../src/zone/city/stair-lamps';
 import { SUNS, type CityLightFile } from '../pages/city/hours';
 
 export const BLOCK: Block = { cell: 4, nx: 128, ny: 128, nz: 128 };
@@ -30,7 +32,7 @@ export function lampsOf(solids: readonly Solid[]): Float32Array {
 }
 
 export function lightOf(city: CityFile, drawn: DrawnFile, block = BLOCK): CityLightFile & { cells: string } {
-  const { nx, ny, nz, cell } = block, n = nx * ny * nz, low: [number, number, number] = [-nx / 2, 0, -nz / 2], solids = [...cityOf(city).geo.solids, ...drawnOf(drawn).solids], lamps = lampsOf(solids);
+  const { nx, ny, nz, cell } = block, n = nx * ny * nz, low: [number, number, number] = [-nx / 2, 0, -nz / 2], solids = [...cityOf(city).geo.solids, ...drawnOf(drawn).solids], lamps = Float32Array.from([...lampsOf(solids), ...stairLamps(city.pieces, CARDS.flatMap((c) => c.covers ?? [])).flatMap((l) => { const { at, colour, power, reach } = lightAt(l); return [...at, reach, ...colour.map((c) => c * power * BAKED), 0]; })]);
   const baker = new Baker(block, new Boxes(upright(solids)), new Map()), power = new Float32Array(256).fill(1), cells = new Uint8Array(n * 6);
   // (in steps, each picture for itself: so it packs to a third)
   const put = (picture: number, v: number, value: number, step: number): void => { cells[picture * n + v] = Math.min(255, Math.round((Math.max(0, value) * 255) / step) * step); };

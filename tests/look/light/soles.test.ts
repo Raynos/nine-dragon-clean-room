@@ -2,7 +2,7 @@
 import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { Boxes, upright } from '../../../src/look/light/boxes';
-import { Soles } from '../../../src/look/light/soles';
+import { floorsOf, Soles } from '../../../src/look/light/soles';
 
 const EYE = new THREE.Vector3(0, 1.6, 5);
 /** two legs, ankles 0.1 m over the feet's own floor */
@@ -13,7 +13,7 @@ function person(): THREE.Group {
 }
 /** every dark place that is drawn: how high, and how dark */
 function drawn(s: Soles): { y: number; dark: number }[] { const g = s.mesh.geometry as THREE.InstancedBufferGeometry, at = g.getAttribute('iAt') as unknown as THREE.InterleavedBufferAttribute; return s.mesh.visible ? Array.from({ length: g.instanceCount }, (_, i) => ({ y: at.getY(i), dark: at.getW(i) })) : []; }
-const floor = (): Soles => new Soles(new Boxes(upright([{ x: 0, y: 1.5, z: 0, hx: 6, hy: 0.5, hz: 6 }])));
+const floor = (): Soles => new Soles(floorsOf(new Boxes(upright([{ x: 0, y: 1.5, z: 0, hx: 6, hy: 0.5, hz: 6 }]))));
 const stand = (s: Soles, y: number, who = person()): { y: number; dark: number }[] => { const scene = new THREE.Scene(); scene.add(who); who.position.y = y; scene.updateMatrixWorld(true); s.on(who); s.frame(scene, EYE); return drawn(s); };
 
 describe('soles', () => {
@@ -23,6 +23,11 @@ describe('soles', () => {
   });
   it('fades as the foot lifts, and is none in a jump', () => {
     expect(stand(floor(), 2.06)[0]!.dark).toBeLessThan(0.6); expect(stand(floor(), 3.2).length).toBe(0);
+  });
+  it('lays one round each foot where they stand on two steps, each on its own', () => {
+    const steps = new Soles({ ray: (x, y, _z, _dx, _dy, _dz, far) => Math.min(far, y - (x < 0 ? 2 : 1.83)), inside: () => false }), all = stand(steps, 2);
+    // (this body holds both feet level: the lower one hangs 17 cm over its step, and has only the soft one, fainter)
+    expect(all.map((d) => +d.y.toFixed(1)).sort()).toEqual([1.8, 2, 2]); expect(all.find((d) => d.y < 1.9)!.dark).toBeLessThan(0.9 * Math.min(...all.filter((d) => d.y > 1.9).map((d) => d.dark)));
   });
   it('draws nobody who has left the scene, and again when he is back', () => {
     const s = floor(), who = person(); expect(stand(s, 2, who).length).toBe(3); who.removeFromParent(); s.frame(new THREE.Scene(), EYE); expect(drawn(s).length).toBe(0); expect(stand(s, 2, who).length).toBe(3);

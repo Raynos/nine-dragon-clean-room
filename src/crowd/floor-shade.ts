@@ -46,7 +46,7 @@ export class FloorShade {
       if (_v.y > LOW) this.lamps.push({ x: _v.x, y: _v.y, z: _v.z, power: l.intensity * (r * 0.21 + g * 0.72 + b * 0.07), reach: l.distance || 30 });
     });
   }
-  begin(scene: THREE.Object3D): void { this.n = 0; if (this.frame++ % 90 === 0) this.look(scene); }
+  /** `scene`: whoever only lays down places of their own (light/soles.ts) needs no lamps looked for */ begin(scene?: THREE.Object3D): void { this.n = 0; if (this.frame++ % 90 === 0 && scene) this.look(scene); }
   /** somebody `tall`, standing there, `far` from the lens */
   add(key: string, x: number, y: number, z: number, tall: number, far: number): void {
     this.put(x, y, z, 0, 1, -0.5, 0.62 * Math.min(1, Math.max(0, (60 - far) / 30)));
