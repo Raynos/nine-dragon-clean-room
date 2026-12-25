@@ -1,5 +1,5 @@
 // The light's own thread: it holds the boxes and the lamps, bakes the two grids and works out what each lamp can see.
-import { Baker, type Block, type Sun } from './bake';
+import { Baker, type Block, type Steps, type Sun } from './bake';
 import { Boxes } from './boxes';
 import { lookRound } from './round';
 import { roofsRound } from './roofs';
@@ -13,22 +13,27 @@ export type Ask =
   | { do: 'round'; lamps: number[]; /** where each is now, x, y, z after x, y, z: somebody may have carried it on */ at: number[] }
   /** a carried lamp was put down here: it is in the grids again from the next bake on */
   | { do: 'set'; lamp: number; at: readonly [number, number, number] }
+  /** he sees the game (or a cover again): from now on this thread rests between pieces of its work, or does not */
+  | { do: 'rests'; on: boolean }
   | { do: 'roofs'; at: [number, number, number]; lean: [number, number] };
 
 let age = 0, boxes: Boxes, lamps: Float32Array, fine: Baker | null = null, coarse: Baker | null = null;
 const round = new Map<number, Float32Array>();
+/** ms of work, and of sleep after it, while he plays. Without a rest this thread was busy through nearly all of his first lap in the Night Market, and the page made 68 pictures a second there and not 72 (24 December 2026, the middle of three laps each) */
+const WORKS = 4, SLEEPS = 12; let rests = false, since = 0;
+const goes = async <T>(work: Steps<T>): Promise<T> => { since = performance.now(); for (;;) { const r = work.next(); if (r.done) return r.value; if (rests && performance.now() - since > WORKS) { await new Promise((done) => { setTimeout(done, SLEEPS); }); since = performance.now(); } } };
 let walls: Float32Array;
-/* (on the dev server the script's name says nothing about what is in it) */ const first = new First(import.meta.env.PROD ? shelf() : null, self.location.href);
+/* (on the dev server the script's name says nothing about what is in it) */ const first = new First(import.meta.env.PROD ? shelf() : null, self.location.href, undefined, goes);
 const send = (m: unknown, give: Transferable[] = []): void => (postMessage as (m: unknown, t: Transferable[]) => void)(m, give);
 
 /** what is asked is done in its order, also while the store is being asked */
 let line: Promise<void> | null = null;
-onmessage = ({ data: q }: MessageEvent<Ask>): void => { if (line || q.do === 'bake') { const mine: Promise<void> = (line ?? Promise.resolve()).then(() => does(q)).catch(breaks).then(() => { if (line === mine) line = null; }); line = mine; } else does(q).catch(breaks); };
+onmessage = ({ data: q }: MessageEvent<Ask>): void => { /* (heard at once, in the middle of a bake too) */ if (q.do === 'rests') { rests = q.on; return; } if (line || q.do === 'bake') { const mine: Promise<void> = (line ?? Promise.resolve()).then(() => does(q)).catch(breaks).then(() => { if (line === mine) line = null; }); line = mine; } else does(q).catch(breaks); };
 /** (a fault shows as the thread's own, and what was asked after it still gets its turn) */
 const breaks = (e: unknown): void => { setTimeout(() => { throw e; }); };
 
 async function does(q: Ask): Promise<void> {
-  if (q.do === 'open') { age = q.age; boxes = new Boxes(q.boxes); walls = q.boxes; lamps = q.lamps; round.clear(); if (q.quick) return; coarse = new Baker(q.coarse, boxes, round); fine = new Baker(q.fine, boxes, round, coarse); }
+  if (q.do === 'open') { age = q.age; boxes = new Boxes(q.boxes); walls = q.boxes; lamps = q.lamps; round.clear(); if (q.quick) return; /* (the wide grid of the list before stays: the near one is made first and takes its sky from it) */ if (coarse && fine) { coarse.stand(boxes); fine.stand(boxes); } else { coarse = new Baker(q.coarse, boxes, round); fine = new Baker(q.fine, boxes, round, coarse); } }
   else if (q.do === 'boxes') {
     boxes = new Boxes(q.boxes); walls = q.boxes; fine?.stand(boxes); coarse?.stand(boxes); const w = q.where;
     for (const n of [...round.keys()]) { const o = n * LAMP, r = lamps[o + 3]; if ([0, 1, 2].every((a) => lamps[o + a] + r >= w[a] && lamps[o + a] - r <= w[a + 3])) round.delete(n); }

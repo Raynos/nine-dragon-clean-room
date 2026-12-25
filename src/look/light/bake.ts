@@ -40,6 +40,10 @@ export function half(v: number): number {
   const b = u32[0]; return (((b >>> 23) - 112) << 10) | ((b >>> 13) & 1023);
 }
 const mod = (a: number, n: number): number => ((a % n) + n) % n;
+/** a piece of work that can stop at each `yield`, a fraction of a millisecond apart */
+export type Steps<T> = Generator<undefined, T, undefined>;
+/** all of it in one go */
+export const atOnce = <T>(work: Steps<T>): T => { for (;;) { const r = work.next(); if (r.done) return r.value; } };
 
 export class Baker {
   readonly n: number;
@@ -73,13 +77,13 @@ export class Baker {
     for (let v = 0; v < this.n; v++) { if (bx[v] > 1) bx[v] = 1; if (by[v] > 1) by[v] = 1; if (bz[v] > 1) bz[v] = 1; if (full[v] > 1) full[v] = 1; }
   }
 
-  private lamps(lamps: Float32Array, power: Float32Array, burns?: Float32Array): void {
+  private *lamps(lamps: Float32Array, power: Float32Array, burns?: Float32Array): Steps<void> {
     const { cell: c, nx, ny, nz } = this.block, [lx, ly, lz] = this.low, { lit, way, full } = this, x0 = (lx + 0.5) * c, y0 = (ly + 0.5) * c, z0 = (lz + 0.5) * c, near = (0.6 * c) ** 2;
     lit.fill(0); way.fill(0);
     for (let q = 0; q < lamps.length / LAMP; q++) {
       const o = q * LAMP, x = lamps[o], y = lamps[o + 1], z = lamps[o + 2], reach = lamps[o + 3], on = (power[lamps[o + 7]] ?? 1) * (burns?.[q] ?? 1);
       const i0 = Math.max(0, Math.ceil((x - reach - x0) / c)), i1 = Math.min(nx - 1, Math.floor((x + reach - x0) / c)), j0 = Math.max(0, Math.ceil((y - reach - y0) / c)), j1 = Math.min(ny - 1, Math.floor((y + reach - y0) / c)), k0 = Math.max(0, Math.ceil((z - reach - z0) / c)), k1 = Math.min(nz - 1, Math.floor((z + reach - z0) / c));
-      if (i0 > i1 || j0 > j1 || k0 > k1 || on < 0.004) continue;
+      if (i0 > i1 || j0 > j1 || k0 > k1 || on < 0.004) continue; yield;
       let map = this.round.get(q); if (!map) this.round.set(q, (map = lookRound(this.boxes, x, y, z, reach)));
       const r = lamps[o + 4] * on, g = lamps[o + 5] * on, b = lamps[o + 6] * on, grey = r * 0.3 + g * 0.55 + b * 0.15;
       for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
@@ -96,7 +100,7 @@ export class Baker {
    * Carry something through the block along one way, layer by layer. `edge` says what comes in at a cell beside the block, `at`
    * takes what arrives in each cell. Channels: red, green, blue thrown by walls (when `walls`), and one that walls only stop.
    */
-  private carry(d: readonly [number, number, number], walls: boolean, edge: (i: number, j: number, k: number, out: Float32Array) => void, at: (v: number, r: number, g: number, b: number, s: number) => void): void {
+  private *carry(d: readonly [number, number, number], walls: boolean, edge: (i: number, j: number, k: number, out: Float32Array) => void, at: (v: number, r: number, g: number, b: number, s: number) => void): Steps<void> {
     const { nx, ny, nz } = this.block, n = [nx, ny, nz], step = [1, nx, nx * ny], { bx, by, bz, thrown } = this, stop = [bx, by, bz];
     const ax = [Math.abs(d[0]), Math.abs(d[1]), Math.abs(d[2])], a = ax[0] >= ax[1] && ax[0] >= ax[2] ? 0 : ax[1] >= ax[2] ? 1 : 2, u = a === 0 ? 1 : 0, w = a === 2 ? 1 : 2;
     const nu = n[u], nw = n[w], wide = nu + 2, su = step[u], sw = step[w], sa = step[a], du = -d[u] / ax[a], dw = -d[w] / ax[a], ku = ax[u] / ax[a], kw = ax[w] / ax[a], Ba = stop[a], Bu = stop[u], Bw = stop[w];
@@ -119,7 +123,7 @@ export class Baker {
         }
       }
       rim(s, now, false);
-      const t = was; was = now; now = t;
+      const t = was; was = now; now = t; yield;
     }
   }
 
@@ -129,18 +133,18 @@ export class Baker {
     return (f(k, this.low[2], o.low[2], b.nz) * b.ny + f(j, this.low[1], o.low[1], b.ny)) * b.nx + f(i, this.low[0], o.low[0], b.nx);
   }
 
-  private carried(sun: Sun): void {
+  private *carried(sun: Sun): Steps<void> {
     const { n, lit, thrown, back, sky, zenith, way } = this, seen = this.sun, { ny } = this.block, o = this.outer;
     // the sun first: what it falls on throws it back too. (By the sides it comes in: more city stands there, but lower than the sun)
-    if (sun.dir[1] > 0.02) this.carry([-sun.dir[0], -sun.dir[1], -sun.dir[2]], false, (i, j, k, e) => { e[3] = o ? o.sun[this.around(i, j, k)] : 1; }, (v, _r, _g, _b, s) => { seen[v] = s; }); else seen.fill(0);
+    if (sun.dir[1] > 0.02) yield* this.carry([-sun.dir[0], -sun.dir[1], -sun.dir[2]], false, (i, j, k, e) => { e[3] = o ? o.sun[this.around(i, j, k)] : 1; }, (v, _r, _g, _b, s) => { seen[v] = s; }); else seen.fill(0);
     const k = (WALLS / Math.PI) * 0.5;
     for (let v = 0; v < n; v++) for (let c = 0; c < 3; c++) thrown[v * 3 + c] = (lit[v * 3 + c] + seen[v] * sun.colour[c]) * k;
-    this.carry([0.06, -0.99, 0.04], false, (i, j, q, e) => { e[3] = o ? o.zenith[this.around(i, j, q)] : j >= ny ? 1 : 0; }, (v, _r, _g, _b, s) => { zenith[v] = s; });
+    yield* this.carry([0.06, -0.99, 0.04], false, (i, j, q, e) => { e[3] = o ? o.zenith[this.around(i, j, q)] : j >= ny ? 1 : 0; }, (v, _r, _g, _b, s) => { zenith[v] = s; });
     back.fill(0); sky.fill(0);
     let up = 0; for (const d of WAYS) up += Math.max(0, d[1]);
     for (let w = 0; w < WAYS.length; w++) {
       const d = WAYS[w], share = Math.max(0, d[1]) / up, keep = this.ways?.[w], part = Math.PI / WAYS.length;
-      this.carry([-d[0], -d[1], -d[2]], true, (i, j, q, e) => {
+      yield* this.carry([-d[0], -d[1], -d[2]], true, (i, j, q, e) => {
         if (o) { const v = this.around(i, j, q); e[0] = o.back[v * 3] / Math.PI; e[1] = o.back[v * 3 + 1] / Math.PI; e[2] = o.back[v * 3 + 2] / Math.PI; e[3] = d[1] > 0 ? o.ways![w][v] / 255 : 0; }
         // at the sides of the whole zone the city goes on, and hides the low sky
         else { e[0] = e[1] = e[2] = 0; e[3] = d[1] <= 0 ? 0 : j >= ny ? 1 : Math.min(1, Math.max(0, d[1] * 1.6 - 0.25)); }
@@ -164,9 +168,10 @@ export class Baker {
    * How much sky stands open round each cell: the mean of the air in the three by three cells about it and those above, 0 to 255.
    * Whoever stands in a covered walk beside a wide drop looks out into the daylight all the same, and his eye goes by it.
    */
-  airy(): Uint8Array<ArrayBuffer> {
+  airy(): Uint8Array<ArrayBuffer> { return atOnce(this.airing()); }
+  *airing(): Steps<Uint8Array<ArrayBuffer>> {
     const { nx, ny, nz } = this.block, { sky, full } = this, to = new Uint8Array(this.n);
-    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    for (let k = 0; k < nz; k++, yield) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
       let sum = 0, n = 0; for (let c = Math.max(0, k - 1); c <= Math.min(nz - 1, k + 1); c++) for (let b = j; b <= Math.min(ny - 1, j + 1); b++) for (let a = Math.max(0, i - 1); a <= Math.min(nx - 1, i + 1); a++) { const v = (c * ny + b) * nx + a; if (full[v] <= 0.6) { sum += sky[v]; n++; } }
       if (n) to[(k * ny + j) * nx + i] = Math.min(255, Math.round((sum / n) * 255));
     }
@@ -174,13 +179,15 @@ export class Baker {
   }
 
   /** The block with its lowest cell at `low`. The same place, lamps and hour always give the same numbers. */
-  bake(low: [number, number, number], lamps: Float32Array, power: Float32Array, sun: Sun, burns?: Float32Array): Baked {
+  bake(low: [number, number, number], lamps: Float32Array, power: Float32Array, sun: Sun, burns?: Float32Array): Baked { return atOnce(this.baking(low, lamps, power, sun, burns)); }
+  /** the same, a little at a time. Nobody may ask anything else of it in between */
+  *baking(low: [number, number, number], lamps: Float32Array, power: Float32Array, sun: Sun, burns?: Float32Array): Steps<Baked> {
     const t = performance.now(), { nx, ny, nz } = this.block, { n, full, lit, back, sky, zenith, way } = this, seen = this.sun;
-    if (!this.ready || low.some((v, i) => v !== this.low[i])) { this.low = [...low]; this.fill(); this.ready = true; }
-    this.lamps(lamps, power, burns); this.carried(sun);
+    if (!this.ready || low.some((v, i) => v !== this.low[i])) { this.low = [...low]; this.fill(); this.ready = true; yield; }
+    yield* this.lamps(lamps, power, burns); yield* this.carried(sun);
     const A = new Uint16Array(n * 4), B = new Uint16Array(n * 4), C = new Uint8Array(n * 4), mean = new Float32Array(12), beside = [-1, 1, -nx, nx, -nx * ny, nx * ny];
     const take = (v: number, k: number): void => { mean[0] += lit[v * 3] * k; mean[1] += lit[v * 3 + 1] * k; mean[2] += lit[v * 3 + 2] * k; mean[3] += seen[v] * k; mean[4] += back[v * 3] * k; mean[5] += back[v * 3 + 1] * k; mean[6] += back[v * 3 + 2] * k; mean[7] += sky[v] * k; const m = way[v * 4 + 3]; if (m > 1e-7) { mean[8] += (way[v * 4] / m) * k; mean[9] += (way[v * 4 + 1] / m) * k; mean[10] += (way[v * 4 + 2] / m) * k; } mean[11] += zenith[v] * k; };
-    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    for (let k = 0; k < nz; k++, yield) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
       const v = (k * ny + j) * nx + i; mean.fill(0);
       // inside a wall: what the air beside it has, so that a read between the two is the air's
       if (full[v] > 0.6) { let sum = 0; for (let q = 0; q < 6; q++) { const at = q >> 1; if (at === 0 ? (q ? i === nx - 1 : i === 0) : at === 1 ? (q & 1 ? j === ny - 1 : j === 0) : (q & 1 ? k === nz - 1 : k === 0)) continue; const u = v + beside[q], air = 1 - full[u]; if (air > 0.3) { take(u, air); sum += air; } } if (sum > 0) for (let q = 0; q < 12; q++) mean[q] /= sum; }

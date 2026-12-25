@@ -1,10 +1,10 @@
 // The first light of a visit, out of the visit before. The cover waits for the two grids, and the light's thread works on them for two to three seconds; yet where
 // he begins they come out the same number for number each time, for the same walls, lamps, hour and place always give the same light (bake.ts). So the first
 // answers are kept in the browser, by a sum over all that goes into them: one lamp more, another hour or a new build, and it is worked out as ever.
-import type { Baker, Sun } from './bake';
+import { atOnce, type Baker, type Steps, type Sun } from './bake';
 
 export interface Asked { which: 'fine' | 'coarse'; low: [number, number, number]; power: Float32Array; sun: Sun; burns: Float32Array }
-export interface Lit { low: [number, number, number]; lamps: Uint16Array<ArrayBuffer>; bounce: Uint16Array<ArrayBuffer>; way: Uint8Array<ArrayBuffer>; /** of the wide grid alone */ open: Float32Array<ArrayBuffer> | null; airy: Uint8Array<ArrayBuffer> | null; ms: number }
+export interface Lit { low: [number, number, number]; lamps: Uint16Array<ArrayBuffer>; bounce: Uint16Array<ArrayBuffer>; way: Uint8Array<ArrayBuffer>; /** out of the store: this thread's own wide grid is empty */ kept?: boolean; /** of the wide grid alone */ open: Float32Array<ArrayBuffer> | null; airy: Uint8Array<ArrayBuffer> | null; ms: number }
 export interface Row { key: string; /** when it was written, ms */ at: number; low: [number, number, number]; /** bytes of each part, in the order of `Lit` */ long: number[]; /** all parts, one after the other, packed small */ all: ArrayBuffer }
 export interface Shelf { get(key: string): Promise<Row | undefined>; put(row: Row): Promise<void> }
 
@@ -20,15 +20,15 @@ export class First {
   /** the wide grid came out of the store, so its baker knows nothing yet: a fine one that has to be worked out needs it first */
   private owed: [number, number, number] | null = null;
   /** `build`: the thread's own script, whose name goes with what is in it */
-  constructor(private readonly shelf: Shelf | null, private readonly build: string, private readonly later: (go: () => void) => void = (go) => { setTimeout(go, LATER); }) {}
+  constructor(private readonly shelf: Shelf | null, private readonly build: string, private readonly later: (go: () => void) => void = (go) => { setTimeout(go, LATER); }, /** how a bake is gone through: with rests (worker.ts), or in one go */ private readonly goes: <T>(work: Steps<T>) => T | Promise<T> = atOnce) {}
 
   async of(q: Asked, age: number, boxes: Float32Array, lamps: Float32Array, coarse: Baker, fine: Baker): Promise<Lit> {
     // (a district has come in since: from now on it goes by the order they come in)
     this.age ??= age; if (age !== this.age) this.left = 0;
     const b = q.which === 'fine' ? fine : coarse, key = this.shelf && this.left-- > 0 ? await this.key(q, b, boxes, lamps).catch(() => null) : null, had = key && (await this.had(key, b.n, q.which));
-    if (had) { if (q.which === 'coarse') this.owed = q.low; return had; }
-    if (q.which === 'fine' && this.owed) coarse.bake(this.owed, lamps, q.power, q.sun, q.burns); this.owed = null;
-    const lit: Lit = { ...b.bake(q.low, lamps, q.power, q.sun, q.burns), open: q.which === 'coarse' ? (coarse.open(lamps) as Float32Array<ArrayBuffer>) : null, airy: q.which === 'coarse' ? coarse.airy() : null };
+    if (had) { if (q.which === 'coarse') this.owed = q.low; return { ...had, kept: true }; }
+    if (q.which === 'fine' && this.owed) await this.goes(coarse.baking(this.owed, lamps, q.power, q.sun, q.burns)); this.owed = null;
+    const lit: Lit = { ...await this.goes(b.baking(q.low, lamps, q.power, q.sun, q.burns)), open: q.which === 'coarse' ? (coarse.open(lamps) as Float32Array<ArrayBuffer>) : null, airy: q.which === 'coarse' ? await this.goes(coarse.airing()) : null };
     if (key) { const { low } = lit, parts = [lit.lamps, lit.bounce, lit.way, ...(lit.open && lit.airy ? [lit.open, lit.airy] : [])].map(bytes), long = parts.map((p) => p.length), all = run(parts); /* (a copy and its lengths now: the parts themselves are given to the page) */ this.later(() => { void through(all, new CompressionStream('gzip')).then((small) => this.shelf!.put({ key, at: Date.now(), low, long, all: small })).catch(() => undefined); }); }
     return lit;
   }

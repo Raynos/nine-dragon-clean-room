@@ -9,11 +9,11 @@ const ask = (which: 'fine' | 'coarse', burns = [1, 1]): Asked => ({ which, low: 
 /** a visit: its own thread, with a store that may be the one of the visit before */
 function visit(store: Shelf | null, build = 'a.js') {
   const round = new Map<number, Float32Array>(), b = new Boxes(walls), coarse = new Baker(WIDE, b, round), fine = new Baker(NEAR, b, round, coarse); let bakes = 0; const kept: (() => void)[] = [];
-  for (const k of [coarse, fine]) { const does = k.bake.bind(k); k.bake = (...a) => { bakes++; return does(...a); }; }
+  for (const k of [coarse, fine]) { const does = k.baking.bind(k); k.baking = (...a) => { bakes++; return does(...a); }; }
   const first = new First(store, build, (go) => { kept.push(go); }); /* (the thread gives the parts away with its answer) */ return { of: async (q: Asked, age = 4, l = lamps) => { const b = await first.of(q, age, walls, l, coarse, fine); return structuredClone(b, { transfer: [b.lamps.buffer, b.bounce.buffer, b.way.buffer] }); }, get bakes() { return bakes; }, writes: () => { for (const go of kept.splice(0)) go(); } };
 }
 function disk(): Shelf & { rows: Map<string, Row> } { const rows = new Map<string, Row>(); return { rows, get: async (k) => rows.get(k), put: async (r) => { rows.set(r.key, structuredClone(r)); } }; }
-const plain = (l: Lit): unknown => ({ ...l, ms: 0 });
+const plain = (l: Lit): unknown => ({ ...l, kept: undefined, ms: 0 });
 async function kept(): Promise<ReturnType<typeof disk>> { const d = disk(), one = visit(d); await one.of(ask('coarse')); await one.of(ask('fine')); one.writes(); await expect.poll(() => d.rows.size).toBe(2); return d; }
 
 test('the second visit has the same numbers and works nothing out', async () => {

@@ -51,6 +51,8 @@ const cameraView = (): N => cameraViewMatrix;
 
 /** cells: so far from the fine grid's middle it still stays. It reaches 7 cells farther than it is read (Grid.follow), so nothing is lost by it */
 const STAYS = 4.2;
+/** he sees the game, and no cover is over it: only then does the slow thread rest */
+const seen = (): boolean => typeof document !== 'undefined' && document.documentElement.dataset.shown === 'yes' && !document.body.classList.contains('loading');
 
 export interface LightOpts { phone?: boolean; /** the height of the wide grid's middle, m: 0 without it */ middle?: number; most?: number; parts?: Partial<Record<'grid' | 'near', boolean>> }
 
@@ -99,7 +101,7 @@ export class CityLight extends THREE.Light {
   readonly took = { fine: 0, coarse: 0, write: 0, bakes: 0 };
   /** which list of lamps this is: an answer says which one it is about */
   private age = 0;
-  private readonly mid: number; private busy = false; private stale = { fine: true, coarse: true }; /** The worker holds a wide grid that was never worked out, since the lamps are others. The fine one takes its sky from it: made first, all of it was black, and stayed so until he had gone 9 m */ private blank = true; private want: [number, number, number] = [0, 0, 0]; private waiting: (() => void)[] = [];
+  private readonly mid: number; private busy = false; private stale = { fine: true, coarse: true }; /** The worker holds a wide grid that was never worked out, since the lamps are others. The fine one takes its sky from it: made first, all of it was black, and stayed so until he had gone 9 m */ private blank = true; /** the same is so of the wide grid the thread has now: it came out of the store */ private bare = true; /** which one comes first when both have to be made */ private turn: 'fine' | 'coarse' = 'coarse'; private want: [number, number, number] = [0, 0, 0]; private waiting: (() => void)[] = [];
 
   constructor(renderer: THREE.WebGPURenderer, solids: readonly Turned[], public lamps: readonly Source[], o: LightOpts = {}) {
     super(0xffffff, 1);
@@ -114,7 +116,7 @@ export class CityLight extends THREE.Light {
       const old = data.age !== this.age; if (old && data.did === 'round') return;
       if (data.did === 'roofs') this.roofed?.(data);
       else if (data.did === 'round') { did('lamps'); this.near.saw(data.lamp, data.map); }
-      else { this.busy = false; this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.airy) this.airy = { sky: data.airy, low: data.low }; if (data.open && !old) { this.open = data.open; this.settle(); } }
+      else { this.busy = false; if (data.which === 'coarse') { this.put = 0; this.bare = !!data.kept; /* (the near one was made from the wide one before) */ if (this.early) { this.early = false; this.stale.fine = true; } } this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.airy) this.airy = { sky: data.airy, low: data.low }; if (data.open && !old) { this.open = data.open; this.settle(); } }
     };
     const boxes = upright(solids); this.worker.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list, quick: true } satisfies Ask);
   }
@@ -138,8 +140,9 @@ export class CityLight extends THREE.Light {
   private hands(): void {
     const { next, age, grids: { fine: { block: fine }, coarse: { block: coarse } } } = this; if (!next) return;
     if (!next.boxes) { next.boxes = upright(next.solids); /* (a plain copy, given away: a message that copies 10 MB cost a picture 14 to 21 ms, each time a street came or went) */ const boxes = next.boxes.slice(); this.quick.postMessage({ do: 'open', age, fine, coarse, boxes, lamps: next.list, quick: true } satisfies Ask, [boxes.buffer]); return; }
-    if (!this.busy) { this.next = null; this.worker.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list } satisfies Ask, [next.boxes.buffer]); this.blank = true; this.again(); }
+    if (!this.busy) { this.next = null; this.worker.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list } satisfies Ask, [next.boxes.buffer]); /* (while he plays the near one comes first, with the sky of the wide one before: the wide one takes the resting thread 7 to 10 s. Under a cover nobody sees it, and two bakes are fewer than three) */ this.early = this.rests && !this.bare && this.put < 3; this.put = this.early ? this.put + 1 : 0; this.blank = !this.early; this.turn = this.early ? 'fine' : 'coarse'; this.again(); }
   }
+  /** the near one was asked for before the wide one it belongs to, and is made once more after that */ private early = false; /** so many lists in a row have put the wide one off: at most three, or on a long run it never came */ private put = 0;
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
   rebuilt(solids: readonly Turned[], where: readonly number[]): void { const { next } = this, boxes = upright(solids); this.send({ do: 'boxes', boxes, where }); if (next) { next.solids = solids; if (next.boxes) next.boxes = boxes.slice(); /* (its own: it is given away, and the quick thread may have to be told again) */ } this.near.forget(where); this.again(); }
 
@@ -152,11 +155,13 @@ export class CityLight extends THREE.Light {
     // the fine grid's middle, in whole steps of six cells. It stays till the eye is well past the half way: whoever went to and fro there had it made anew each time, and as he begins the lens slides back over such a line
     const snap = (v: number, n: number, was: number): number => (Math.abs(v / f.cell - n / 2 - was) <= STAYS ? was : Math.round(v / f.cell / 6) * 6 - n / 2), [x, y, z] = this.want, low: [number, number, number] = [snap(eye.x, f.nx, x), snap(eye.y, f.ny, y), snap(eye.z, f.nz, z)];
     if (low.some((v, i) => v !== this.want[i])) { this.want = low; this.stale.fine = true; }
+    const plays = seen(); if (plays !== this.rests) { this.rests = plays; this.worker.postMessage({ do: 'rests', on: plays } satisfies Ask); }
     if (this.busy || this.next) return; /* (the slow thread still has the old list: these lamps' numbers mean others there) */
-    const which = this.stale.coarse && !coarse.busy && (this.blank || !this.stale.fine || this.took.bakes % 2) ? 'coarse' : this.stale.fine && !this.blank && !fine.busy ? 'fine' : null; if (!which) return;
-    this.stale[which] = false; this.busy = true; if (which === 'coarse') this.blank = false;
+    const which = this.stale.coarse && !coarse.busy && (this.blank || !this.stale.fine || this.turn === 'coarse') ? 'coarse' : this.stale.fine && !this.blank && !fine.busy ? 'fine' : null; if (!which) return;
+    this.stale[which] = false; this.busy = true; this.turn = which === 'coarse' ? 'fine' : 'coarse'; if (which === 'coarse') this.blank = false;
     this.send({ do: 'bake', which, low: which === 'fine' ? this.want : [-c.nx / 2, this.mid - c.ny / 2, -c.nz / 2], power: this.power.slice(), sun: this.sun, burns: this.burns.map((b, i) => (this.held[i] ? 0 : b * this.levels[i])) });
   }
+  /** the slow thread was told that he plays */ private rests = false;
   private airy: { sky: Uint8Array; low: readonly number[] } | null = null;
   /** how much sky stands open round a place, 0 to 1 (`Baker.airy`): 0.6 in a sunny street, 0.2 in a covered walk high over a drop, 0.07 at its bottom. 0 before the grids are in */
   opens(p: { x: number; y: number; z: number }): number {
