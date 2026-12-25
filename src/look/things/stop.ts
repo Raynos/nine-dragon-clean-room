@@ -9,6 +9,7 @@ import * as THREE from 'three/webgpu';
 import { attribute, texture, uv, vec3 } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import '../letters/signs.css';
+import { paintedOnce, SHARE } from '../painted-once';
 
 export interface StopPost { at: readonly [number, number, number]; /** degrees */ turn: number; name: string; /** a line of signs under it, if src/look/letters has them */ signs?: string }
 const DISC = 256, WIDE = 512, HIGH = 208, RED = '#8c1c12', CREAM = '#f3dfb4', LACQUER = '#1c100c', GOLD = '#b98a42';
@@ -20,7 +21,7 @@ export function sheetOf(n: number): { wide: number; high: number; at: (i: number
 
 function picture(posts: readonly StopPost[], canvas: HTMLCanvasElement): void {
   const { at } = sheetOf(posts.length);
-  const g = canvas.getContext('2d')!; g.fillStyle = '#17171a'; g.fillRect(0, 0, canvas.width, canvas.height); g.textAlign = 'center'; g.textBaseline = 'middle';
+  const g = canvas.getContext('2d')!; /* (the places are those of the whole sheet, however large it is painted) */ g.scale(SHARE, SHARE); g.fillStyle = '#17171a'; g.fillRect(0, 0, canvas.width / SHARE, canvas.height / SHARE); g.textAlign = 'center'; g.textBaseline = 'middle';
   const c = DISC / 2; for (const [r, colour] of [[c, RED], [c * .8, CREAM]] as const) { g.fillStyle = colour; g.beginPath(); g.arc(c, c, r, 0, 7); g.fill(); }
   g.fillStyle = RED; g.font = `900 ${DISC * .56}px "Nine Dragon Song", "Songti TC", "Noto Serif CJK TC", serif`; g.fillText('站', c, c * 1.02);
   posts.forEach(({ name, signs }, i) => {
@@ -39,9 +40,9 @@ function wears(g: THREE.BufferGeometry, glow: number, at?: (x: number, y: number
 const DISC_AT = 2.34, R = .27, BOARD_AT = 1.72, HALF = [.46, .187] as const;
 
 export async function travelStop(posts: readonly StopPost[]): Promise<THREE.Mesh> {
-  const canvas = document.createElement('canvas'), sheet = sheetOf(posts.length), W = canvas.width = sheet.wide, H = canvas.height = sheet.high;
+  const canvas = document.createElement('canvas'), sheet = sheetOf(posts.length), W = sheet.wide, H = sheet.high; canvas.width = W * SHARE; canvas.height = H * SHARE;
   await Promise.race([document.fonts.load(`900 100px "Nine Dragon Song"`, `站${posts.map((p) => p.signs ?? '').join('')}`).catch(() => null), new Promise((r) => setTimeout(r, 2000))]);
-  picture(posts, canvas); const page = new THREE.CanvasTexture(canvas); page.colorSpace = THREE.SRGBColorSpace; page.anisotropy = 4; page.flipY = false;
+  picture(posts, canvas); const page = paintedOnce(new THREE.CanvasTexture(canvas)); page.colorSpace = THREE.SRGBColorSpace; page.anisotropy = 4; page.flipY = false;
   const parts: THREE.BufferGeometry[] = []; posts.forEach(({ at, turn }, i) => {
     const m = new THREE.Matrix4().makeRotationY(turn * Math.PI / 180).setPosition(...at), one: THREE.BufferGeometry[] = [];
     const foot = new THREE.LatheGeometry(([[.25, 0], [.25, .05], [.1, .1], [.055, .22], [.04, .3]] as const).map(([r, y]) => new THREE.Vector2(r, y)), 14), pole = new THREE.CylinderGeometry(.034, .04, DISC_AT - R - .28, 9, 1, true).translate(0, (DISC_AT - R + .28) / 2, 0);

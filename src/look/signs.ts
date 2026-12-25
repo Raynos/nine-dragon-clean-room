@@ -225,19 +225,6 @@ export class SignAtlas {
     this.texture.minFilter = THREE.LinearMipmapLinearFilter;
   }
 
-  /** The painted sheet can be released once the renderer owns its pixels. */
-  releaseCanvasAfterUpload(): void {
-    this.texture.onUpdate = () => {
-      const uploaded = this.texture.version;
-      queueMicrotask(() => {
-        // Finish the renderer's upload bookkeeping before shrinking the
-        // source. A newer paint must still reach the renderer in full.
-        if (this.texture.version !== uploaded) return;
-        this.canvas.width = this.canvas.height = 0;
-      });
-    };
-  }
-
   /** Load the font slices the words need, then draw every sign. */
   async load(specs: SignSpec[] = SIGNS): Promise<void> {
     const t0 = performance.now();

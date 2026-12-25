@@ -23,14 +23,16 @@ import { Doll, holdUp, JOBS, LOOP, modeOf, work, type Job } from './jobs';
 import { PROPS, usedBy, type Prop } from './props';
 
 /** who it is: what create() is given */
-export interface Order { key: string; params: NonNullable<Parameters<typeof resolveParams>[0]>; variation?: number; seed: number; tier: Tier; outfit: wear.Outfit; /** the hero's own head (hero/hero.ts) */ courier?: boolean; /** another head goes over this one: its face is painted small */ covered?: boolean; /** the file its head is in (heads/): fetched before it is made */ heads?: string; /** a figure too, with these in hand now and then */ figure?: readonly Prop[] }
+export interface Order { key: string; params: NonNullable<Parameters<typeof resolveParams>[0]>; variation?: number; seed: number; tier: Tier; outfit: wear.Outfit; /** the hero's own head (hero/hero.ts) */ courier?: boolean; /** another head goes over this one: its face is painted small */ covered?: boolean; /** the file its head is in (heads/): fetched before it is made */ heads?: string; /** a figure too, with these in hand now and then */ figure?: readonly Prop[]; /** px: their face is painted no larger than this */ face?: number }
+/** px along a side of the painted face */
+export const faceSize = (o: Pick<Order, 'covered' | 'face' | 'tier'>): number => Math.min(o.face ?? Infinity, o.covered ? 256 : TIERS[o.tier].faceTex);
 /** the head as numbers; `marks` without its functions, which do not cross from a worker */
 export interface Made { key: string; head: { geo: Cut; shade: Cut | null; morphs: Float32Array[]; normals?: Float32Array[] | null; marks: Partial<HeadMarks>; verts: number }; face: ImageBitmap | null; figure: Figure | null }
 type Cut = Record<'pos' | 'nrm' | 'uv' | 'uv1' | 'col' | 'si' | 'sw' | 'mat' | 'idx', number[]>;
 
 export function tailor(o: Order): Made {
   const p = resolveParams(o.params, o.seed), T = TIERS[o.tier], rig = buildRig(p, o.outfit.boots.sole, T.fingers), kept = headFor(o as Who), h = kept ?? buildHead(makeBody(rig, p, T.q), { normals: T.fingers, hair: hairUnder(o.outfit), courier: o.courier });
-  const tex = faceTexture(kept || (T.fingers && !o.covered) ? h.marks : quick(h.marks), p, o.outfit.hair, o.covered ? 256 : T.faceTex, o.seed, o.courier, /* (nobody in the street looks as if they had just been crying) */ isCut(o.outfit.hair.cut) ? 0.0022 : undefined), cv = tex?.image as OffscreenCanvas | undefined;
+  const tex = faceTexture(kept || (T.fingers && !o.covered) ? h.marks : quick(h.marks), p, o.outfit.hair, faceSize(o), o.seed, o.courier, /* (nobody in the street looks as if they had just been crying) */ isCut(o.outfit.hair.cut) ? 0.0022 : undefined), cv = tex?.image as OffscreenCanvas | undefined;
   const marks = Object.fromEntries(Object.entries(h.marks).filter(([, v]) => typeof v !== 'function')) as Partial<HeadMarks>;
   return { key: o.key, head: { geo: cutOf(h.geo), shade: h.shade && cutOf(h.shade), morphs: h.morphs, normals: h.morphNormals, marks, verts: h.verts }, face: cv?.transferToImageBitmap?.() ?? null, figure: o.figure ? cutFigure(p, rig, o, h.marks.lidClose) : null };
 }

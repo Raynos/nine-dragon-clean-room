@@ -64,3 +64,8 @@ test('who has left for good says so himself: his shape is given back and three t
   for (const [name, o] of Object.entries({ coat, stone })) { o.geometry.addEventListener('dispose', () => { said.push(`${name}'s shape`); }); (o as unknown as THREE.EventDispatcher<{ dispose: object }>).addEventListener('dispose', () => { said.push(name); }); }
   ends(body); expect(said).toEqual(["coat's shape", 'coat', 'stone']);
 });
+test('a district that leaves takes its own pictures with it, but none that somebody still wears, nor one that could not be sent again', async () => {
+  const { undresses } = await import('../../src/zone/city/forgets'), gone: string[] = [], pic = (name: string, width: number): THREE.Texture => { const t = new THREE.Texture({ width, height: width } as unknown as HTMLImageElement); t.name = name; t.addEventListener('dispose', () => { gone.push(name); }); return t; };
+  const wears = (map: THREE.Texture, emissiveMap: THREE.Texture | null = null): THREE.Mesh => new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardNodeMaterial({ map, emissiveMap })), scene = new THREE.Scene(), shared = pic('shared', 64), own = pic('own', 2048), sheet = pic('its canvas was given up', 0), small = new THREE.CompressedTexture([], 64, 64); small.addEventListener('dispose', () => { gone.push('compressed'); });
+  scene.add(wears(shared)); const all = [wears(own, own), wears(shared), wears(sheet), wears(small)]; expect(undresses(all, scene)).toHaveLength(4); expect([...new Set(gone)]).toEqual(['own']);
+});

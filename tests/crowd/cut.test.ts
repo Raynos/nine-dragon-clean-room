@@ -3,6 +3,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import { make, MOST, ROSTER, wanted } from '../../src/crowd/cut';
 import { Things } from '../../src/crowd/things';
 import { CLIPS, START } from '../../src/town/clips';
+import { faceSize } from '../../src/town/tailor';
 
 describe('a resident in one piece', async () => {
   // (one of each look: the first seven)
@@ -39,4 +40,8 @@ describe('a resident in one piece', async () => {
       }
     }
   });
+});
+
+it('paints a face as large as it is asked for, and never larger than its kind of body has', () => {
+  const { tier } = wanted(0), whole = faceSize({ tier }); expect(whole).toBeGreaterThan(256); expect(faceSize({ tier, face: 256 })).toBe(256); expect(faceSize({ tier, face: 4096 })).toBe(whole); expect(faceSize({ tier, covered: true, face: 128 })).toBe(128);
 });

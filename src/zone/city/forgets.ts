@@ -2,6 +2,7 @@
 // stands beside it. Giving back a shape's buffers doesn't take the thing off that list, only its material's end does, and most materials here are everybody's. So
 // each district he had walked away from stayed in memory whole, and so did each city he had left (23 December 2026).
 import type * as THREE from 'three/webgpu';
+import { isOnce } from '../../look/painted-once';
 
 interface Kept { readonly object: THREE.Object3D; readonly scene: unknown; dispose(): void }
 const keptBy = (renderer: unknown): ReadonlySet<Kept> => (renderer as { _objects?: { _renderObjects?: Set<Kept> } })._objects?._renderObjects ?? new Set();
@@ -30,9 +31,14 @@ export class Loose {
   }
 }
 
+/** Can it go off the chip? A sheet painted once can: who comes back has a new one painted (src/look/painted-once.ts). Not one whose canvas somebody else gave up, nor a compressed one: those have ways of their own (src/look/let-go.ts) */
+const again = (t: THREE.Texture): boolean => isOnce(t) || !(t as THREE.CompressedTexture).isCompressedTexture && !(t as THREE.DataTexture).isDataTexture && ((t.image as { width?: number } | null)?.width ?? 0) > 0;
 /** The materials of these things that nothing else in the scene wears are given back, and their pictures go with them. One that is everybody's and just isn't worn here
  *  is made anew when it comes back */
 export function undresses(things: readonly THREE.Object3D[], scene: THREE.Scene): THREE.Material[] {
   const by = (o: THREE.Object3D): THREE.Material[] => [(o as THREE.Mesh).material ?? []].flat(), worn = new Set<THREE.Material>(); for (const t of things) t.traverse((o) => { for (const m of by(o)) worn.add(m); });
-  scene.traverse((o) => { for (const m of by(o)) worn.delete(m); }); for (const m of worn) m.dispose(); return [...worn];
+  const still = new Set<unknown>(), of = (m: THREE.Material): THREE.Texture[] => Object.values(m).filter((x): x is THREE.Texture => !!(x as THREE.Texture | null)?.isTexture);
+  scene.traverse((o) => { for (const m of by(o)) { worn.delete(m); for (const t of of(m)) still.add(t); } });
+  /* (three keeps a material's pictures when the material goes. East Cliff's sheet of signs, 22 MB, was made anew at each visit and the old one stayed until the page next cleared up) */
+  for (const m of worn) { m.dispose(); for (const t of of(m)) if (!still.has(t) && again(t)) t.dispose(); } return [...worn];
 }

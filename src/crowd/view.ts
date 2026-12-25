@@ -42,6 +42,8 @@ const MANY = 15;
 const FINEST = 6;
 const SOLES = ['footL', 'footR'] as const;
 /** what only fingers can hold: a figure far off, whose arms hang, goes without */
+/** px of a painted face on a phone, where a head two metres off is some 86 pixels tall: forty-nine of twice that were 68 MB of its graphics chip in the Night Market (24 December 2026) */
+const FACE = 256, PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle']);
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
@@ -105,7 +107,7 @@ export class CrowdView {
   async make(workers = 2): Promise<void> {
     // (with no bodies wanted, the first of each look is cut all the same: the figures are made from them)
     const n = Math.max(this.bodies, 7), all = this.o.roster ?? Array.from({ length: n }, (_, i) => wanted(i)), night = !!this.o.night, heads: Promise<void>[] = [];
-    await cast(all.slice(0, n), (c, i) => {
+    await cast(all.slice(0, n).map((o) => (PHONE ? { ...o, face: FACE } : o)), (c, i) => {
       const from = performance.now(), o = all[i];
       this.cut += c.ms;
       if (c.figure) { const f = new Figures(c.figure, this.most, !night); f.mesh.receiveShadow = true; if (!this.figures.size) { if (night) skyLight(f.mesh.material as THREE.Material); else if (this.o.sun) dayAir(f.mesh.material as THREE.Material); } this.figures.set(o.look, f); this.heads.set(o.look, o.outfit); this.group.add(f.mesh); const { sun } = this.o; if (sun) sun.add(f.mesh, (this.press ??= figureMaterial(f.mesh.userData.pic as THREE.DataTexture, (p) => pressed(p, sun.way)))); }

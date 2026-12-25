@@ -2,6 +2,7 @@
 import * as THREE from 'three/webgpu';
 import { sheet } from '../sheet';
 import { attribute, float, mix, positionWorld, smoothstep, texture, uv, vec2 } from '../tsl';
+import { paintedOnce } from '../painted-once';
 import { SIGNS, SignAtlas } from '../signs';
 import type { Weather } from '../scans/material';
 import type { Board } from './shape';
@@ -12,7 +13,7 @@ type N = any;
 
 /** `size`: px of its sheet; 512 do for one sign over one door */
 export async function boardAtlas(boards: readonly Board[], size = 1024): Promise<SignAtlas> {
-  const ids = new Set(boards.map((b) => b.id)), atlas = new SignAtlas(size);
+  const ids = new Set(boards.map((b) => b.id)), atlas = new SignAtlas(size); paintedOnce(atlas.texture);
   await atlas.load(SIGNS.filter((w) => ids.has(w.id)));
   return atlas;
 }
