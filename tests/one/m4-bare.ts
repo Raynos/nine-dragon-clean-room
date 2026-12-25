@@ -29,7 +29,7 @@ export class Bare {
   }
   put(m: string | Mark): void { const at = typeof m === 'string' ? this.marks[m] : m; if (!at) throw new Error(`no mark ${String(m)}`); if (this.hero.dead || this.fight.fighter.down) { this.hero.revive(at.at, at.facing, this.fight.fighter.maxHp); this.fight.fighter.revive(); } this.hero.teleport(at.at, at.facing); this.back.placed(); this.cam.yaw = at.facing + Math.PI; }
   talk(): Playing { let t = 0; return { hands: 'none', tick: () => ((t += DT) > 0.5 ? 'done' : 'on'), stop() {} }; }
-  cue(n: string): void { this.cues.push(n); } says(): () => void { return () => {}; } said(): boolean { return true; } sound(n: string): void { this.sounds.push(n); } show(): boolean { return false; } wears(): void {}
+  cue(n: string): void { this.cues.push(n); } says: (id?: string) => () => void = () => () => {}; said(): boolean { return true; } sound(n: string): void { this.sounds.push(n); } show(): boolean { return false; } wears(): void {}
   moves: (() => void) | null = null; aboard: (() => boolean) | null = null; count(): number { return 0; } click(): number { return 0; } enter(): void {} mark(n: string, o: string): boolean { this.told.set(n, o); return true; } chose(n: string): string | null { return this.told.get(n) ?? null; }
   clean(): void { for (const f of [...this.fight.foes]) this.fight.remove(f); const at = { ...this.hero.pos }; this.fight.revive(at); this.hero.revive(at, this.hero.facing, this.fight.fighter.maxHp); this.fight.fighter.revive(); }
   get lost(): boolean { return this.fight.fighter.down && !this.hero.dead; }
