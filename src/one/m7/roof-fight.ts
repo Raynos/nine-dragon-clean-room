@@ -14,6 +14,8 @@ export interface Wave { bridge: 1 | 2 | 3 | 4; says: string; men: readonly Comer
 export const LEVEL = 7;
 /** never more on the roof at once than so many men, and so many machines: whoever is due waits at the edge until there is room */
 export const MOST = { men: 4, drones: 1 } as const;
+/** s: with nobody left on the roof the next one comes no later than that. (He stood there for seven seconds with nothing to do) */
+export const SOON = 1.5;
 export const waves: readonly Wave[] = [
   { bridge: 1, says: 'the red rag, and the hook that pulls its own man off', men: [{ kind: 'hookman', from: 'walk-left', after: 1.5 }, { kind: 'hookman', from: 'walk-right', after: 7 }] },
   { bridge: 2, says: 'a light that must not stay on him', men: [{ kind: 'watcher', from: 'open', after: 1 }, { kind: 'hookman', from: 'walk-left', after: 12 }] },
@@ -33,6 +35,10 @@ export class Roof {
   get out(): boolean { return !this.due.length && this.left.every((c) => c.braked && this.since < 0); }
   tick(dt: number, now: { men: number; drones: number; braked: boolean }): Comer[] {
     this.t += dt; if (now.braked) this.since = this.since < 0 ? 0 : this.since + dt;
+    if (!now.men && !now.drones && !this.due.length) {
+      const still = this.left.filter((c) => !c.braked), comes = still.filter((c) => !c.marked || this.marked); /* (whom only the drone's mark would bring is not waited for) */
+      if (still.length) this.t = Math.max(this.t, comes.length ? Math.min(...comes.map((c) => c.after)) - SOON : Math.max(...still.map((c) => c.after)));
+    }
     this.left = this.left.filter((c) => {
       if ((c.braked ? this.since : this.t) < c.after) return true;
       if (!c.marked || this.marked) this.due.push(c); return false;

@@ -12,7 +12,7 @@ import type { HookMan } from '../../src/foes/kinds/hookman';
 import type { Winchman } from '../../src/foes/kinds/winchman';
 import { GridNav } from '../../src/foes/nav';
 import { FOREMAN } from '../../src/one/m7/ride';
-import { LEVEL, MOST, Roof, WALK, waves, type Side, type Wave } from '../../src/one/m7/roof-fight';
+import { LEVEL, MOST, Roof, SOON, WALK, waves, type Side, type Wave } from '../../src/one/m7/roof-fight';
 import { box } from '../bot';
 import { Ring } from '../combat/ring';
 
@@ -45,6 +45,11 @@ describe('the roof of the lift', () => {
     for (const marked of [false, true]) { const p = new Roof(); p.at(3); p.marked = marked; let n = 0; for (let i = 0; i < 1200; i++) n += p.tick(1 / 60, { men: n, drones: 0, braked: false }).length; expect(n).toBe(marked ? 4 : 2); expect(p.out).toBe(true); }
     const full = new Roof(); full.at(1); for (let i = 0; i < 1200; i++) expect(full.tick(1 / 60, { men: MOST.men, drones: 0, braked: false })).toEqual([]); expect(full.out).toBe(false); expect(full.tick(1 / 60, { men: 2, drones: 0, braked: false })).toHaveLength(2);
     const last = new Roof(); last.at(4); let n = 0; for (let i = 0; i < 600; i++) n += last.tick(1 / 60, { men: n, drones: 0, braked: i > 300 }).length; expect(n).toBe(3);
+  });
+  it('with nobody left up there the next one comes soon, and not by the clock', () => {
+    const waits = (n: Wave['bridge'], left: number): number => { const p = new Roof(); p.at(n); let sent = 0, empty = 0, most = 0; for (let i = 0; i < 2400 && !p.out; i++) { const on = i % 60 < left ? 1 : 0, is = p.tick(1 / 60, { men: on, drones: 0, braked: false }).length; sent += is; empty = on || is ? 0 : empty + 1; most = Math.max(most, empty / 60); } expect(sent).toBeGreaterThan(0); return most; };
+    for (const n of [1, 2, 3, 4] as const) expect(waits(n, 0), `bridge ${n}`).toBeLessThanOrEqual(SOON + 0.05);
+    /* (and as long as somebody is up there it goes by the clock as before) */ const p = new Roof(); p.at(2); let t = 0; const at: number[] = []; for (; t < 14; t += 1 / 60) for (const _ of p.tick(1 / 60, { men: 0, drones: 1, braked: false })) at.push(t); expect(at.at(-1)).toBeGreaterThan(11.9);
   });
   it('a hook man on his walkway: step aside, and the winch pulls him over the gap and onto the roof', async () => {
     const r = await roof(3), f = send(r.fight, 'hookman', LEVEL, { ...FROM['walk-left'] }), m = f.mind as HookMan; m.across = true; f.wake();

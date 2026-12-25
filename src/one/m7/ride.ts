@@ -29,7 +29,7 @@ const DT = 1 / 60;
 /** where the stretch of each of the four begins and ends (m up from the foot): from bridge to bridge, and the last is the lift's own head */
 export const LEGS = [[STOPS[0], STOPS[1]], [STOPS[1], STOPS[2]], [STOPS[2], STOPS[3]], [STOPS[3], STOPS[4]]] as const;
 /** m/s between the bridges, and past one of them; how near it (m) the bell rings and the car slows; how near a face he counts it (m) */
-export const RIDE = { fast: 1.7, slow: 0.55, bell: 7, past: 3, sees: 1.35, /** s after he is up there, if he counts nobody, till they find him */ finds: 26, all: 40, /** s for each one that he gets by himself, up there and looking down */ alone: 0.7, /** s: so long the drone stays if nobody gets it down */ eye: 45 } as const;
+export const RIDE = { fast: 1.7, /** with nobody up there any more: he only waits for the next bridge */ free: 4.5, slow: 0.55, /** past a bridge with nobody up there: time for what is said there, and no longer */ passes: 1, bell: 7, past: 3, sees: 1.35, /** s after he is up there, if he counts nobody, till they find him */ finds: 26, all: 40, /** s for each one that he gets by himself, up there and looking down */ alone: 0.7, /** s: so long the drone stays if nobody gets it down */ eye: 45 } as const;
 
 /** Where the forty stand, on the car's floor: eight threes and eight twos, turned to each other, on a loose grid of sixteen. At a bridge they all turn to the glass (`out`) */
 export const STAND: readonly { at: readonly [number, number]; facing: number; out: number }[] = Array.from({ length: 16 }, (_, g) => {
@@ -96,7 +96,7 @@ export class Ride implements Extra {
       this.watched = drones ? this.watched + DT : 0; if (this.watched > RIDE.eye) { const f = live.find((o) => (o.kind.id as string) === 'watcher')!; if (Math.hypot(here(f).x - p.x, here(f).z - p.z) > 7) { roof.marked = true; fight.remove(f); this.up.splice(this.up.indexOf(f), 1); } }
     }
     // up: quick between the bridges, slow past one; and it does not leave the next one behind while somebody is still at him
-    const left = this.next - this.high, busy = !this.sent || !roof.out || live.length > 0, want = left < 0.05 || (this.boss?.braked && live.length) ? 0 : left < RIDE.bell ? (busy && left < 1 ? 0.04 : RIDE.slow) : RIDE.fast; this.speed += Math.max(-0.8 * DT, Math.min(0.8 * DT, want - this.speed)); lift.rises = Math.min(this.speed * DT, Math.max(0, left));
+    const left = this.next - this.high, busy = !this.sent || !roof.out || live.length > 0, slow = busy ? RIDE.slow : RIDE.passes, want = left < 0.05 || (this.boss?.braked && live.length) ? 0 : left < RIDE.bell ? (busy && left < 1 ? 0.04 : slow) : busy ? RIDE.fast : Math.min(RIDE.free, Math.sqrt(slow ** 2 + 2 * 1.6 * (left - RIDE.bell))), by = (busy ? 0.8 : 2) * DT; this.speed += Math.max(-by, Math.min(by, want - this.speed)); lift.rises = Math.min(this.speed * DT, Math.max(0, left));
     if (this.rang && left > RIDE.bell && this.high > LEGS[this.wave - 1]![0] + RIDE.past) this.rang = false;
     if (left < RIDE.bell && !this.rang) { this.rang = true; game.sound('duel_point', { x: 0, y: -1, z: 0 }); game.cue('every-bell'); }
     this.beam(busy);
@@ -134,6 +134,8 @@ let last: Ride | null = null; /** the ride that is on now, whoever asks */ expor
 
 /** what a beat on the lift says and asks (`todo`: said beside the quest's step), in the car's metres */
 type OnLift = Goes & { /** for whoever plays it by keys (tests/one/m7-keys.ts) */ readonly ride: Ride; readonly todo: { text: string; at?: Vec } | null };
+/** what one of the two with their hooks asks of him, as long as one is up (tests/one/m7-roof.test.ts: the winch pulls its own man over, and his line can be cut) */
+const hooks = (ride: Ride): { text: string } | null => (ride.up.some((f) => (f.kind.id as string) === 'hookman' && f.alive && !f.yielded) ? { text: 'Step aside from the hook, or cut its line' } : null);
 /** The first stretch: up the plank, over from it on to the roof, the counting, and the two with their hooks, up to the second bridge. As long as he is not on it the rail's unseen edge is
  *  open there: whoever misses the roof is caught by aboard.ts */
 export const faces = (lift: Lift): Beat => ({ fresh }) => {
@@ -142,7 +144,7 @@ export const faces = (lift: Lift): Beat => ({ fresh }) => {
   const playing: OnLift = {
     ride,
     /* (up the steps first, and over the rail: straight at the roof the rail is in his way) */ get to() { if (ride.aboard) return null; const p = HEAP.from(lift.city.hero.pos), by = Math.abs(p.x - PLANK.x) < PLANK.half + 0.2; return p.z > PLANK.z1 - 0.2 && p.y > PLANK.high - 0.4 ? { x: 2.6, y: 0, z: -1.4 } : by && p.z > PLANK.z0 - 0.7 ? local(PLANK.x, PLANK.high, PLANK.z1 + 0.4) : local(PLANK.x, 0, PLANK.z0 - 0.4); },
-    get count() { return ride.aboard ? `Faces ${ride.seen.size} / ${RIDE.all}` : null; }, get todo() { return !ride.aboard ? { text: 'Jump on the lift' } : ride.seen.size < RIDE.all && !ride.up.length ? { text: 'Walk over the glass' } : null; },
+    get count() { return ride.aboard ? `Faces ${ride.seen.size} / ${RIDE.all}` : null; }, get todo() { return !ride.aboard ? { text: 'Jump on the lift' } : ride.seen.size < RIDE.all && !ride.up.length ? { text: 'Walk over the glass' } : hooks(ride) ?? { text: 'Ride up to the next bridge' }; },
     tick() { ride.play(); if (ride.aboard) shuts(); return ride.done ? 'done' : 'on'; }, draw(_dt, k) { lift.shares(k); }, skip() { ride.skip(); }, stop() { shuts(); },
   };
   return playing;
@@ -156,7 +158,9 @@ const stretch = (n: 2 | 3 | 4, kind: string, text: string) => (lift: Lift): Beat
     ride,
     // (the drone hangs 3.9 m up and 5.5 m off: just over the upper edge of the picture, unless the lens looks up a little)
     get shot() { return n === 2 && eye() ? (ride.game.camera.aspect < 1 ? { tilt: 0.16, boom: 1.35 } : { tilt: 0.12 }) : undefined; },
-    get todo() { if (n === 3 && ride.arm.danger) return { text: 'Slide under the beam' }; const f = eye(); return f ? { text, at: lift.at.door.from(f.pos) } : null; },
+    /* (the task alone named no key, and he was knocked down by it twice) */ get prompt() { return n === 3 && ride.arm.danger ? { press: 'dodge' as const, text: 'Slide' } : null; },
+    /* (over "Beat Winchman" the city shows a count, and no task) */ get count() { return n === 4 && eye() ? text : null; },
+    get todo() { if (n === 3 && ride.arm.danger) return { text: 'Slide under the beam' }; const f = eye() ?? (n === 3 ? ride.up.find((o) => o.alive && !o.yielded) : undefined); return f ? { text, at: lift.at.door.from(f.pos) } : hooks(ride) ?? (ride.up.some((o) => o.alive && !o.yielded) ? null : { text: n === 4 ? 'Ride up to the top' : 'Ride up to the next bridge' }); },
     tick() { ride.play(); return ride.done ? 'done' : 'on'; }, draw(_dt, k) { lift.shares(k); }, skip() { ride.skip(); }, stop() {},
   };
   return playing;

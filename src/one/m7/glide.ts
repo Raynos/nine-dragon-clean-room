@@ -25,7 +25,7 @@ export const glide = (city: Game, /** the place there is made */ comes: (at: Vec
   if (fresh || flat(hero.pos, FROM[0]!) > 3) begins(0); else void comes(ROOFS[0]!); void comes(ROOFS[1]!);
   const stands = (): number => (hero.grounded ? ROOFS.findIndex((r) => hero.pos.y > r.y - 1.2 && hero.pos.y < r.y + r.over && flat(hero.pos, r) < r.r) : -1);
   const playing: Goes & { readonly todo: { text: string; at?: Vec } | null } = {
-    hands: 'walk', get to() { return on < 3 ? ROOFS[on]! : HUT_FRONT; },
+    hands: 'walk', /* (he flies there: by the streets it was 1,080 m, and more with every metre he steered right) */ get to() { return on < 3 ? { ...ROOFS[on]!, sees: true as const } : HUT_FRONT; },
     get todo() { return on === 3 ? { text: 'Go to the door', at: { ...HUT_FRONT, y: HUT_FRONT.y + 1.8 } } : { text: hero.st === 'glide' ? 'Steer for the red lamp' : 'Jump, and open the umbrella', at: LAMPS[on]! }; },
     /** (before he leaps, not when he is already falling) */
     get prompt() { return air > 0.25 ? { press: 'jump' as const, text: 'Hold: the umbrella' } : on < 3 && hero.grounded && (on ? stands() === on - 1 : flat(hero.pos, FROM[0]!) < 6) ? { press: 'jump' as const, text: 'Jump, and hold: the umbrella' } : null; },
