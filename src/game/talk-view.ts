@@ -21,8 +21,12 @@ const eyes = (p: Vec, to: Vec, up: number): Vec => { const d = Math.hypot(to.x -
 
 /** the picture of the talk there is now: from where, and the faces in it */
 let shown: { eye: Vec; faces: readonly Vec[] } | null = null;
+/** the same of a scene that holds its own lens: it says so in each picture, and says null when it is over. `much`: so much of the lamp, 1 is a talk's */
+export interface Filmed { eye: Vec; faces: readonly Vec[]; much?: number }
+let filmed: Filmed | null = null;
+export function films(now: Filmed | null): void { filmed = now; }
 /** for the light on them (zone/city/key-light.ts); null: nobody talks */
-export const talkShown = (): { eye: Vec; faces: readonly Vec[] } | null => shown;
+export const talkShown = (): Filmed | null => shown ?? filmed;
 /** Does somebody of the crowd at `p` stand before a face of the talk that is on the screen, or in its lens? With an umbrella they take more room, and more
  *  height. A crowd that does not walk asks this and leaves them out of the picture; the lens itself knows only of those it is told about (`others`) */
 export function beforeTalk(p: Vec, umbrella = false): boolean {

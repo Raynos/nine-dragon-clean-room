@@ -20,8 +20,8 @@ export function keyAt(eye: Vec, faces: readonly Vec[]): [number, number, number]
 export class KeyLight {
   private much = 0; private at: [number, number, number] | null = null;
   /** once a picture. `lamp`: its place in the list; `talk`: the picture of the talk there is, or none (game/talk-view.ts) */
-  draw(dt: number, light: Pick<CityLight, 'near' | 'carry' | 'fill'>, lamp: number, talk: { eye: Vec; faces: readonly Vec[] } | null): void {
-    if (lamp < 0 || (!talk && !this.much)) return; this.much = Math.min(1, Math.max(0, this.much + (talk ? dt : -dt) / FADES)); if (talk) this.at = keyAt(talk.eye, talk.faces);
+  draw(dt: number, light: Pick<CityLight, 'near' | 'carry' | 'fill'>, lamp: number, talk: { eye: Vec; faces: readonly Vec[]; /** 1 if it is left out */ much?: number } | null): void {
+    if (lamp < 0 || (!talk && !this.much)) return; const to = talk ? talk.much ?? 1 : 0; this.much += Math.sign(to - this.much) * Math.min(Math.abs(to - this.much), dt / FADES); if (talk) this.at = keyAt(talk.eye, talk.faces);
     const k = this.much * POWER * (1 - DAY * (light.fill.value as number)), [x, y, z] = this.much && this.at ? this.at : KEY.at; light.near.shade(lamp, FREE); light.carry(lamp, x, y, z); light.near.tint(lamp, WARM[0] * k, WARM[1] * k, WARM[2] * k);
   }
 }

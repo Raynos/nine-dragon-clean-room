@@ -10,6 +10,7 @@ import { KNEE } from '../hero/anim/animator';
 import type { HeroState } from '../hero/state';
 import { limps } from '../kit/limp';
 import { lay, stairPlaces } from '../kit/wreck-hall';
+import { films } from '../game/talk-view';
 import { Frame } from '../zone/stories/as';
 import { NOTHING } from '../look/light/one';
 import { says } from './cabin';
@@ -24,6 +25,8 @@ export const END = {
 } as const;
 /** the lamps have done with fluttering (s after they are back): from here on a cut may take a new exposure */
 const LIT = 1.2;
+/** The one bulb hangs behind her, and so do the lamps of her stall: her face was black in her own talk. So much of the talk's lamp (zone/city/key-light.ts) hangs before whoever is seen, by the bulb and once the lamps are back */
+const FACES = { bulb: 1.2, lamps: 0.8 } as const;
 const flat = (a: Vec, b: Vec) => { const x = b.x - a.x, z = b.z - a.z, d = Math.hypot(x, z) || 1; return { x: x / d, z: z / d, d }; };
 
 const markets = new WeakMap<Game, Promise<Market>>();
@@ -106,6 +109,10 @@ class End implements Extra {
   }
   /** Pictures cut hard: him with his back to the pillar, until the light is gone; her; the stair behind its grille; him; and the two of them, with him on his knee */
   lens(line: string | null): Lens {
+    const l = this.picture(line), { turns, seen, game, fong } = this, up = ({ x, y, z }: Vec, eyes = 1.5): Vec => ({ x, y: y + eyes, z }), him = up(game.hero.pos, turns.knee === null ? 1.5 : 1.05);
+    films(turns.out < END.bulb || seen === 'stair' ? null : { eye: l.eye, faces: seen === 'tao' ? [him] : seen === 'both' ? [him, up(fong.pos)] : [up(fong.pos)], much: turns.lit < 0 ? FACES.bulb : FACES.lamps }); return l;
+  }
+  private picture(line: string | null): Lens {
     const { turns, game } = this, a = game.camera.aspect, p = game.hero.pos, f = this.fong.pos, to = flat(f, p), mid = { x: (p.x + f.x) / 2, y: p.y, z: (p.z + f.z) / 2 }, { at: stair, facing } = game.marks.stair;
     // `side`: square to the line between them, where the hall is open: towards the stair
     const s = flat(mid, stair), k = s.x * to.x + s.z * to.z, l = Math.hypot(s.x - to.x * k, s.z - to.z * k) || 1, side = { x: (s.x - to.x * k) / l, z: (s.z - to.z * k) / l }, by = (o: Vec, on: number, off: number, y: number): Vec => ({ x: o.x + to.x * on + side.x * off, y: p.y + y, z: o.z + to.z * on + side.z * off });
@@ -131,7 +138,7 @@ export const dark: Beat = withEnd((end, game) => {
   return {
     hands: 'none',
     tick(dt) { t += dt; game.fight.fighter.parrying = 0.1; if (t >= END.stands || left) end.lightsOut(); end.turns.tick(dt, null); end.world(); return left || end.turns.seen ? 'done' : 'on'; },
-    skip() { left = true; }, lens: () => end.lens(null), stop() {},
+    skip() { left = true; }, lens: () => end.lens(null), stop() { films(null); },
   };
 });
 /** Her talk, the lamps, the grille, his step and his knee */
@@ -144,6 +151,6 @@ export const fong: Beat = withEnd((end, game) => {
       if (!over && !talk && end.turns.seen) talk = game.talk('wreck'); if (talk && !over && talk.tick(dt) !== 'on') over = true;
       end.goes(dt, over ? null : game.line, over); return over && end.turns.over ? 'done' : 'on';
     },
-    skip() { if (talk) talk.skip?.(); else over = true; }, draw(dt, between) { if (!over) talk?.draw?.(dt, between); }, lens: () => end.lens(game.line), body: () => end.body(), stop() { talk?.stop(); if (over) end.hands(); },
+    skip() { if (talk) talk.skip?.(); else over = true; }, draw(dt, between) { if (!over) talk?.draw?.(dt, between); }, lens: () => end.lens(game.line), body: () => end.body(), stop() { talk?.stop(); if (over) end.hands(); films(null); },
   };
 });
