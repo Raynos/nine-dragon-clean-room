@@ -41,3 +41,25 @@ it('takes whatever has its matrix written by hand for moved: a set of walls that
   const late = thing(0); late.matrixAutoUpdate = false; walls.add(late); scene.updateMatrixWorld(); expect(at(late)).toBe(211);
   head.matrixAutoUpdate = false; skin.add(head); scene.updateMatrixWorld(); head.matrix.setPosition(3, 0, 0); scene.updateMatrixWorld(); expect(at(head)).toBe(8);
 });
+/** Every visible thing whose drawn place isn't the one worked out from nothing, down from the scene */
+function wrong(scene: THREE.Scene): string[] {
+  const out: string[] = [], down = (o: THREE.Object3D, over: THREE.Matrix4): void => {
+    if (!o.visible) return; const own = o.matrixAutoUpdate ? new THREE.Matrix4().compose(o.position, o.quaternion, o.scale) : o.matrix, at = new THREE.Matrix4().multiplyMatrices(over, own);
+    if (o.matrixWorld.elements.some((v, i) => Math.abs(v - at.elements[i]!) > 1e-6 * Math.max(1, Math.abs(v)))) out.push(o.name); for (const c of o.children) down(c, at);
+  }; down(scene, new THREE.Matrix4()); return out;
+}
+it('draws everything where it stands, whatever comes, goes, moves, hides, hangs elsewhere or has its matrix written by hand', () => {
+  for (let seed = 1; seed <= 12; seed++) {
+    let n = seed * 7919; const dice = (many: number): number => { n = (Math.imul(n, 1103515245) + 12345) >>> 0; return (n >>> 12) % many; }, scene = new THREE.Scene(), all: THREE.Object3D[] = [], homes = (): THREE.Object3D => (all.length && dice(4) ? all[dice(all.length)]! : scene);
+    const under = (o: THREE.Object3D, maybe: THREE.Object3D): boolean => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === maybe) return true; return false; }, hung = (o: THREE.Object3D, to: THREE.Object3D): void => { if (!under(to, o)) to.add(o); };
+    walksSeen(scene); for (let picture = 0; picture < 220; picture++) {
+      for (let k = dice(4); k > 0; k--) {
+        const o = all[dice(Math.max(1, all.length))], what = dice(9);
+        if (!o || (what === 0 && all.length < 60)) { const q = dice(6) ? new THREE.Group() : new THREE.PerspectiveCamera(); q.name = `${seed}.${all.length}`; q.matrixAutoUpdate = dice(3) > 0; q.position.set(dice(50), dice(50), dice(50)); if (!q.matrixAutoUpdate) q.matrix.setPosition(dice(90), 0, 0); homes().add(q); all.push(q); continue; }
+        if (what === 1) o.position.x += 1 + dice(9); else if (what === 2) o.rotation.y += 0.3; else if (what === 3) o.scale.setScalar(1 + dice(3)); else if (what === 4) o.visible = !o.visible; else if (what === 5) hung(o, homes()); else if (what === 6) o.parent?.remove(o); else if (what === 7) { if (!o.matrixAutoUpdate) o.matrix.setPosition(dice(90), dice(9), 0); }
+        else { /* somebody asks where it would be, and puts it back */ const { x } = o.position; o.position.x = x + 40; o.updateMatrixWorld(true); o.position.x = x; if (!o.matrixAutoUpdate) o.updateMatrixWorld(true); }
+      }
+      scene.updateMatrixWorld(); expect(wrong(scene), `seed ${seed}, picture ${picture}`).toEqual([]);
+    }
+  }
+});
