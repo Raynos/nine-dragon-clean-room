@@ -38,7 +38,7 @@
       if (reason) why = reason; const at = /https?:\/\/\S+/.exec(reason ?? '')?.[0]; if (at) missing.add(at); if (on) return true; on = true;
       const say = (text) => { const w = document.getElementById('wait'); if (w) w.textContent = text; };
       /* (without a network the page would not come either: it waits for that, however long) */ const line = async () => { while (!navigator.onLine) { say('No connection. The game goes on when it is back.'); await rest(1000); } say(''); };
-      if (had < 2) { say(''); void rest(300).then(line).then(() => Promise.all([...missing].map(comes))).then(line).then(() => { try { sessionStorage.setItem(KEY, String(had + 1)); } catch { /* then without */ } location.reload(); }); return true; }
+      if (had < 2) { say(''); void rest(300).then(line).then(() => Promise.all([...missing].map(comes))).then(line).then(() => { try { sessionStorage.setItem(KEY, String(had + 1)); /* (he has not pressed Play yet: then the title stands there again, and he isn't dropped into the city) */ if (document.body?.classList.contains('titled')) sessionStorage.setItem(`${KEY}.title`, '1'); else sessionStorage.removeItem(`${KEY}.title`); } catch { /* then without */ } location.reload(); }); return true; }
       document.getElementById('first')?.remove(); document.getElementById('black')?.classList.add('on'); say(`The game does not load. Check your connection and try again. Your save is safe.${why ? `\n${why}` : ''}`); document.getElementById('wait')?.append(Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: () => location.reload() })); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return true;
     };
     addEventListener('error', (e) => { const t = e.target, at = t?.src || t?.href; if (root.dataset.shown !== 'yes' && at && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel !== 'modulepreload'))) window.openAgain(`This file did not come: ${at}`); }, true);
@@ -79,7 +79,7 @@
 <script>
   // The title, or on the way from one place to the next: then the last picture of the place he left goes over into the first of this one (title.ts)
   (() => {
-    let on, last, again; try { on = sessionStorage.getItem('nine-dragon on'); last = sessionStorage.getItem('nine-dragon last'); again = Number(sessionStorage.getItem('one.again')) > 0; for (const k of ['on', 'last']) sessionStorage.removeItem(`nine-dragon ${k}`); } catch { /* then the title */ }
+    let on, last, again; try { on = sessionStorage.getItem('nine-dragon on'); last = sessionStorage.getItem('nine-dragon last'); again = Number(sessionStorage.getItem('one.again')) > 0 && !sessionStorage.getItem('one.again.title'); sessionStorage.removeItem('one.again.title'); for (const k of ['on', 'last']) sessionStorage.removeItem(`nine-dragon ${k}`); } catch { /* then the title */ }
     /* (only the game's own words go past the title: ?fbclid=, ?utm_source= and whatever else hangs on a shared link is none of them) */ if (!on && !again && ![...new URLSearchParams(location.search).keys()].some((k) => ['city', 'm', 'at', 'new', 'stories', 'still', 'load'].includes(k))) document.body.classList.add('titled'); else for (const at of document.querySelectorAll('[class^=t-]')) at.remove(); /* (title.css) */
     if (last) { const at = document.createElement('div'); at.id = 'last'; at.style.backgroundImage = `url(${last})`; at.addEventListener('animationend', () => at.remove()); document.body.append(at); }
   })();

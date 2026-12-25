@@ -77,6 +77,7 @@ import { play } from '../../src/look/finer';
 import { choose, goes, loadsAtPlay, wasAt, stands, still, titled } from './title';
 import type { Cue, Drift, Free, Game, Mission, PlayedGame, Playing } from './types';
 import { keyOf, LoadAgain, loadsAgain } from './load-again';
+import { Living, looksOut, shotFor } from './living';
 import { amidst, awake, Breaks, inIt, DARK, lacking, LONGEST, UntilThere, type Coming } from './until-there';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
@@ -129,7 +130,7 @@ async function boot(): Promise<void> {
   if (from) { sets(visit, from); if (from.at) shelf?.setItem(STOOD, JSON.stringify({ place: ARRIVES, at: from.at, facing: 0 } satisfies Stood)); keeper.now(); const to = new URL(location.href); for (const k of ['from', 'stand']) to.searchParams.delete(k); history.replaceState(history.state, '', to); }
   // (what is done is not opened again behind the title: he stands in the city, where that mission left him)
   settle(done); let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); /* (by the place itself: between two districts his save says no name) */ const by = stood?.place === ARRIVES ? nearest(stood.at) : null, home = by && (by.partOf ?? by.id); const was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: home ? placeName(home) : stood?.name }); let moves: ((to: Goes) => boolean) | null = null;
-  const chosen = titled() ? choose({ ...was, level: visit.earner.person.level, far: coarse ? undefined : farNow }) : null;
+  let heardAt: ((what: 'move' | 'pick' | 'back') => void) | null = null; const chosen = titled() ? choose({ ...was, level: visit.earner.person.level, far: coarse ? undefined : farNow, tell: (what) => { heardAt?.(what); } }) : null;
   // (the city: `?city`, or he was in it last. Its place comes with the mission that is played there: missions.ts, PLACES)
   const bare = !ask && !q.has('at') && !q.has('new') && !q.has('m'), asked = q.has('city') ? q.get('city') || (shelf?.getItem(STAY) ?? ARRIVES) : bare ? (titled() ? was.place : shelf?.getItem(STAY) ?? null) : null;
   /** (a mission that plays in the city has no page of its own: the city it is) */ const stays = (to: Goes & { mission: string }): Goes => (INSIDE.includes(to.mission) ? { place: ARRIVES } : to);
@@ -140,6 +141,7 @@ async function boot(): Promise<void> {
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), spoken = ctx?.createGain(), voices = ctx && new Voices(ctx, takesOf, spoken); if (spoken) { spoken.connect(ctx!.destination); onSettings((v) => { spoken.gain.value = v.speech * v.master; }); } if (silent) audio.setMuted(true); else listenToPage(audio, document, window);
   /* (after the engine's own ear for the page) */ const quiet = new Quiet(audio, ctx, () => !!now?.speaks, document, window);
   /* (a page that makes no sound says nothing about it) */ if (!silent) void Promise.resolve(chosen).then(() => { quiet.plays(); });
+  /* (the title stands before the sound does) */ heardAt = (what) => { if (audio.unlocked) audio.play(what === 'pick' ? 'ui_confirm' : what === 'back' ? 'ui_close' : 'ui_tap'); };
   await loadsAtPlay(coarse, chosen, step);
   // (both at once: the one waits for the graphics chip and the surfaces, the other for its files. The city's own file meanwhile as well)
   /** the city's file and the shapes of the districts he comes into, side by side and before anything else is asked for */ const soon = (to: Goes): void => { if (to.place !== 'city') return; /* (a mission he has just finished may have opened a district) */ settle(done); scansAfter(import('../../src/zone/city/early').then((m) => m.early({ phone: coarse, done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null }))); }; soon(first);
@@ -302,15 +304,26 @@ async function boot(): Promise<void> {
     const was = input.blocked; input.blocked = true; let n = 0; const says = setInterval(() => { step(`beat ${++n}`); }, 5000); step('beat 0'); rehearses = Infinity;
     try { /* (given up: some ticks to be rid of it) */ rehearses = await until.under() ? 0 : 24; } finally { clearInterval(says); amid = null; input.blocked = was; }
   };
+  /** The city behind the title (living.ts): his place seen through the title's lens, and from Play on that lens going over into his own. Null: he is in the middle of a mission or in a narrow room, and the first picture stays until he has pressed Play */
+  let living: Living | null = null; let sky: typeof import('../../src/zone/city/now') | null = null; const rains = (secs: number): void => { void import('../../src/zone/city/now').then((m) => { sky = m; if (!gone) m.weather()?.begins(secs, 1); }).catch(() => { /* (then without) */ }); };
+  const lives = (): void => {
+    if (/* (a phone keeps the picture: no city behind it) */ coarse || !chosen || !free || goes.place !== 'city' || !(game instanceof OneGame) || amid || amidst(visit) || !town?.calm) return; const g = game, { pos: { x, y, z }, facing } = g.hero, feet = { x, y, z }, aspect = (): number => g.camera.aspect;
+    const way = looksOut((...a) => g.phys.cast(...a), feet, facing, shotFor(aspect())); if (way === null) return; if (Math.abs(way - facing) > .01) g.put({ at: feet, facing: way }); living = new Living(g, feet, way, aspect); rains(1e6);
+  };
+  /** it stands whole: the first picture goes, and the living one is behind the name and the buttons */
+  const shows = async (): Promise<void> => {
+    if (!living) return; turns('all'); await atMost(screen.shaders.all(() => screen.pictures), 9000); await looks(); if (gone || !veiled || !titled()) return;
+    black.style.transition = 'none'; dark(false); void black.offsetWidth; black.style.transition = ''; document.body.classList.remove('loading'); document.body.classList.add('lives'); living.comes(); rehearses = Infinity; /* (the large craft begins its crossing now: src/moving) */ (window as { __city?: { moving?: { greets?(): void } | null } }).__city?.moving?.greets?.();
+  };
   /** what is farther off has come in: its shade too */
   const followed = (): void => { if (free && goes.place === 'city' && (screen.shaders.here < screen.shaders.asked || screen.shaders.gate.held)) void screen.shaders.all(() => screen.pictures).then(() => { if (!gone && !veiled) (game as OneGame | null)?.view?.anew(); }); };
   const cover = (): void => {
-    veiled = true; dark(true); turns('first'); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; step('warm'); const walls = screen.wear.scans.all.catch(() => new Promise<void>(() => { /* (one never came: boot says so, and the cover stays) */ })); /* (with the first pictures and not after them: what these ticks ask for comes with all the rest) */ if (free) { if (chosen) input.blocked = true; rehearses = 24; void drawsMarks().catch(() => { /* (then they are drawn when the map needs them) */ }); } await firstPictures({ arrived: () => Promise.all([(game as OneGame | null)?.arrived?.(), /* (what mission 1 changes on him, before his first picture) */ free && goes.place === 'city' && !done('m1') && game ? stained((game as OneGame).him).catch((e: unknown) => { console.warn(e); }) : null, amid ? goesOn() : null, walls]), shaders: { all: (n) => stands40(n) }, light: shines, anew: () => (game as OneGame | null)?.view?.anew(), pictures: () => screen.pictures, step }); };
+    lives(); veiled = true; dark(true); turns('first'); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; step('warm'); const walls = screen.wear.scans.all.catch(() => new Promise<void>(() => { /* (one never came: boot says so, and the cover stays) */ })); /* (with the first pictures and not after them: what these ticks ask for comes with all the rest) */ if (free) { if (chosen) input.blocked = true; rehearses = 24; void drawsMarks().catch(() => { /* (then they are drawn when the map needs them) */ }); } await firstPictures({ arrived: () => Promise.all([(game as OneGame | null)?.arrived?.(), /* (what mission 1 changes on him, before his first picture) */ free && goes.place === 'city' && !done('m1') && game ? stained((game as OneGame).him).catch((e: unknown) => { console.warn(e); }) : null, amid ? goesOn() : null, walls]), shaders: { all: (n) => stands40(n) }, light: shines, anew: () => (game as OneGame | null)?.view?.anew(), pictures: () => screen.pictures, step }); };
     void atMost(whole(), /* (only so that nobody waits for ever: what is not ready then is missing from the picture. But never he himself: when this was 15 s, he stood there twice as a hat and a face) */ amid ? LONGEST + 35000 : 40000, () => { const him = (game as OneGame | null)?.him?.group; return him && !gone ? screen.shaders.stands(him, () => screen.pictures) : undefined; }).then(async () => {
       if (gone) return; if (chosen) input.blocked = true;
       /* (the first ticks ask for more: a shader of his own, whoever is near. Without them he was missing from the first two pictures. Before he may come in, and not after: whoever had read the title for a minute still waited half a second to two and a half for it when he pressed Play, 23 December 2026) */
       if (free) { rehearses = 0; const him = (game as OneGame | null)?.him?.group; if (him) await atMost(Promise.all([screen.shaders.stands(him, () => screen.pictures), stands40(() => screen.pictures)]), 2500); if (gone) return; }
-      /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; turns('slow'); if (chosen) { wait.textContent = ''; if (!await chosen || gone) return; input.blocked = false; }
+      /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; turns('slow'); if (chosen) { wait.textContent = ''; void shows().catch((e: unknown) => { console.warn('the title keeps its first picture:', e); }); if (!await chosen || gone) return; input.blocked = false; turns('slow'); rehearses = 0; living?.leaves(); if (living) { rains(24); /* (the place's name first, then his bars and the map: title.css) */ document.body.classList.add('arrives'); setTimeout(() => { document.body.classList.remove('arrives'); }, 8000); } }
       veiled = false; if (free) shelf?.removeItem('spot'); /* (not before he is seen standing there: who shut the page while the street was loading stood somewhere else the next time) */
       /* (his camera begins in the wall behind him, and comes out of it under the cover) */ document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
       lifts(); followed();
@@ -339,10 +352,10 @@ async function boot(): Promise<void> {
 
   const tick = (): void => {
     time += M.tick; input.update(time); const ends = drift.end === undefined ? Infinity : Math.max(0.15, (drift.end - drift.gone) / 20); drift.speed += Math.max(-2.2 * M.tick, Math.min(1.2 * M.tick, Math.min(drift.to, ends) - drift.speed)); drift.gone += drift.speed * M.tick;
-    spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live() || veiled && !!amid); if (town && breaks.tick(time, town.broke, inIt(town.playing)) && amidst(visit)) gives();
+    spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live() || veiled && !!(amid || living)); if (town && breaks.tick(time, town.broke, inIt(town.playing)) && amidst(visit)) gives();
     /* (not behind the big map: he sees no door there) */ const u = live() && !round.hud.map.on ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game); spent.tick(words.talking, playing);
-    if (game && live()) { hintsOf(game).tick(M.tick / game.hero.pace); weakOf(game).tick(M.tick); stuckOf(game).tick(M.tick, game.hero, !game.fight.fighting && !words.talking && !filmed, /* (only there the menu has "Unstuck") */ !!where && goes.place === 'city', !words.talking && !filmed, input.isHeld('attack') || input.isHeld('heavy') || input.isHeld('fire'), bathed(game.hero.pos) ? () => banked(game!.fight.phys, game!.hero.pos) : null); } if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
+    if (game && live() && !veiled) { hintsOf(game).tick(M.tick / game.hero.pace); weakOf(game).tick(M.tick); stuckOf(game).tick(M.tick, game.hero, !game.fight.fighting && !words.talking && !filmed, /* (only there the menu has "Unstuck") */ !!where && goes.place === 'city', !words.talking && !filmed, input.isHeld('attack') || input.isHeld('heavy') || input.isHeld('fire'), bathed(game.hero.pos) ? () => banked(game!.fight.phys, game!.hero.pos) : null); } if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
   };
   let opening = 0, filmed = false;
   const frame = (dt: number): void => {
@@ -354,7 +367,7 @@ async function boot(): Promise<void> {
     const now = game!, p = playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = !live() && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
     // (from one film to the next its last picture stands until the next one is there: no flash of the game's own lens in between)
-    renderInfo(); play.fights = now.fight.fighting; if (run.phase !== 'opens' || !now.filmed) { steady.draws(() => now.draw(dt, clock.between, p)); beforeLens(now.camera, now.filmed ? null : now.hero.pos); fadeBodies(now.scene, now.him.group, now.fight.foes.filter((x) => x.alive && !x.yielded && !x.gone).map((x) => x.pos)); } one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && (free.sounds || (town && goes.place === 'city')) ? { apart: goes.place !== 'city', at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null); const heard = spoken?.gain.value ? voices?.sounds : null; audio.yields(!heard ? 0 : !words.talking && !words.saying && (words.passing || ASIDES.includes(heard.split('/')[0]!)) ? 1 : 2);
+    renderInfo(); play.fights = now.fight.fighting; if (run.phase !== 'opens' || !now.filmed) { if (living && !veiled && (input.move.x || input.move.y)) living.hurries(); steady.draws(() => now.draw(dt, clock.between, living ? living.through(p) : p)); if (living) { now.him.anim.onLeg = living.waits ? 1 : null; sky?.mist(living.mist); if (living.over && !living.mist) living = null; } beforeLens(now.camera, now.filmed ? null : now.hero.pos); fadeBodies(now.scene, now.him.group, now.fight.foes.filter((x) => x.alive && !x.yielded && !x.gone).map((x) => x.pos)); } one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && (free.sounds || (town && goes.place === 'city')) ? { apart: goes.place !== 'city', at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null); const heard = spoken?.gain.value ? voices?.sounds : null; audio.yields(!heard ? 0 : !words.talking && !words.saying && (words.passing || ASIDES.includes(heard.split('/')[0]!)) ? 1 : 2);
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
     // (a beat that follows in the same place opens for a picture or two: that is no film, and nobody's line is cut off by it)
     opening = run.phase === 'opens' ? opening + dt : 0; const film = live() ? now.filmed ?? !!p?.lens : run.phase === 'opens' && !veiled && !behind && run.beat.place === seen && opening < 0.3 ? filmed : run.phase !== 'over'; filmed = film;
@@ -370,7 +383,8 @@ async function boot(): Promise<void> {
     flySign.shows(!!town && !veiled && (now.hero.flies || !film && !words.talking && !!now.mayFly?.(p, !live())), now.hero.flies, input.device, now.hero.grounded, now.hero.pos.y);
     treads(); if (town && !veiled && (wrote += dt) > 3) { wrote = 0; marksIt(); }
     if (town && newer.tick(dt, live() && !veiled && !film && !words.talking && town.calm && now.hero.grounded && !now.hero.dead)) { covers++; renews(); }
-    town?.draw(dt); round.draw(dt, now, p, live() && !film && !words.talking && !behind && !veiled);
+    town?.draw(dt); /* (no light over finds and views while the title is up: the zone lights them anew at every picture) */ if (living && veiled) for (const x of now.scene.children) if (x.name === 'finds') x.visible = false;
+    round.draw(dt, now, p, live() && !film && !words.talking && !behind && !veiled);
   };
   let draws = { calls: 0, triangles: 0 }; const renderInfo = (): void => { const { render } = screen.renderer.info; draws = { calls: render.drawCalls, triangles: render.triangles }; screen.renderer.info.reset(); };
 
@@ -388,7 +402,7 @@ async function boot(): Promise<void> {
       town?.end(); if (words.talking) words.close(); words.enter(null); words.street(null); words.remove(); voices?.stop(); run.stop(); if (free) { if (stay && stand && game) kept.puts(stay, stand); else game?.stop(); } round.stop();
       for (const e of [...document.body.children]) if (!lasts.has(e) && e.id !== 'first') e.remove(); document.body.classList.remove('over', 'behind', 'watches', 'hurt', 'loading');
     },
-    one: { goes: changes, run, visit, haul, mmo, get town() { return town; }, words, drift, screen, get veiled() { return veiled; }, said, events, mission, plain: mission.plain ?? [], hud: round.hud, input, THREE, get game() { return game; }, get playing() { return playing; }, get draws() { return draws; }, frame,
+    one: { goes: changes, run, visit, haul, mmo, get town() { return town; }, get living() { return living; }, words, drift, screen, get veiled() { return veiled; }, said, events, mission, plain: mission.plain ?? [], hud: round.hud, input, THREE, get game() { return game; }, get playing() { return playing; }, get draws() { return draws; }, frame,
       async go(secs: number, fps = 60) { for (let i = 0; i < secs * fps; i++) { frame(1 / fps); if (i % 4 === 3) await new Promise((r) => setTimeout(r)); } } },
   };
   Object.assign(window, { one: now.one });

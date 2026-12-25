@@ -49,8 +49,8 @@ test('a hall is not drawn from the deck over it, but is from the edge of a hole 
   expect(seen({}, at(5), true)).toBe(true); expect(seen(card, at(5), true)).toBe(false); expect(seen(card, at(-1), false)).toBe(true); expect(seen(card, at(5, 9), false)).toBe(true);
   expect(seen(card, at(0.5), true)).toBe(true); expect(seen(card, at(0.5), false)).toBe(false); expect(seen(card, at(8.7), true), 'where two boxes meet').toBe(false);
 });
-test('whoever comes into the city for the first time stands at the square\'s start, not where one gets up there after a defeat', () => {
-  const square = CARDS.find((c) => c.id === 'dragon-gate')!; expect(square.open).toBe(true); expect(FIRST.at).toEqual(square.spots.start!.at); expect(FIRST.at).not.toEqual(square.spots.rise!.at);
+test('whoever comes into the city for the first time stands at the square\'s first place, not where one gets up there after a defeat', () => {
+  const square = CARDS.find((c) => c.id === 'dragon-gate')!; expect(square.open).toBe(true); expect(FIRST.at).toEqual(square.spots.first!.at); expect(FIRST.at).not.toEqual(square.spots.rise!.at);
 });
 test('at the edge of a district he is still in it for a few steps, but not up on the roof that is the next one\'s ground', () => {
   const at = (id: string, min: Box['min'], max: Box['max']): Card => ({ id, number: 1, name: '', open: true, box: { min, max }, spots: {} }), hall = at('hall', { x: 0, y: 0, z: 0 }, { x: 10, y: 5, z: 10 }), square = at('square', { x: -20, y: 5, z: -20 }, { x: 30, y: 20, z: 30 }), all = [hall, square];

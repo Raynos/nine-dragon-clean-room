@@ -5,7 +5,7 @@ import { CARDS, SPOTS, settles, whose } from './district';
 
 const RAD = Math.PI / 180;
 /** where one can start in the city */ const STARTS: Readonly<Record<string, Mark>> = Object.fromEntries(places.map(({ id, at: [x, y, z], facing }) => [id, { at: { x, y: y + 0.05, z }, facing: facing * RAD }]));
-/** where everybody comes into the city the first time, once its square is there */ const HOME = SPOTS['dragon-gate/start'] ?? STARTS.start!;
+/** where everybody comes into the city the first time, once its square is there */ const HOME = SPOTS['dragon-gate/first'] ?? SPOTS['dragon-gate/start'] ?? STARTS.start!;
 export const MARKS: Readonly<Record<string, Mark>> = {};
 settles(() => { const all = MARKS as Record<string, Mark>, { stood } = all; for (const k of Object.keys(all)) delete all[k]; Object.assign(all, STARTS, SPOTS, { start: HOME }, /* (the game he is in may have begun there) */ stood && { stood }); });
 /** The city's marks as its game gets them, and the one he begins at: that name, or the spot where he stood when he was last here. It has to be this one list:
@@ -41,4 +41,4 @@ export function nearest(at: { x: number; y: number; z: number }): Mark {
   const far = ({ at: b }: Mark): number => Math.hypot(b.x - at.x, (b.y - at.y) * 2, b.z - at.z) + (Math.abs(b.y - at.y) > FLOOR ? OTHER : 0); return up.reduce((a, b) => (far(b) < far(a) ? b : a));
 }
 /** where he comes in: there, once the square is open, or else at the nearest place to get up. (Never asked of `nearest` alone: it knows only the places after a defeat) */
-export const FIRST: Mark = openSpots['dragon-gate/start'] ?? (some ? nearest(HOME.at) : HOME);
+export const FIRST: Mark = openSpots['dragon-gate/first'] ?? (some ? nearest(HOME.at) : HOME);

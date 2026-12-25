@@ -16,7 +16,7 @@ export class Shower {
     for (const m of this.rain.meshes) dark?.clear(m.material as THREE.Material); this.rain.dress();
   }
   /** it begins, and in so many seconds it is over */
-  begins(secs: number): void { this.left = secs; this.air.storm.turn({ rain: HARD, wind: 4.5, from: WEATHER.rain.from }); }
+  begins(secs: number, hard = HARD): void { this.left = secs; this.air.storm.turn({ rain: hard, wind: 4.5, from: WEATHER.rain.from }); }
   /** 0 none, 1 a wet evening and more */
   get now(): number { const { rain } = this.air.storm.now; return rain < NONE ? 0 : rain; }
   dry(p: Vec): boolean { return this.rain.dry(p); }

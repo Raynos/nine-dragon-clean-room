@@ -1,8 +1,8 @@
-/* The first page: the city at night, the game's logo and one large button (title.ts; the buttons themselves are src/menu). A sharp picture of the square, there before any script
-   is, with drawn rain over it. What moves over the picture is moved by the browser's own drawing
+/* The first page: the city at night, the game's logo and one large button (title.ts; the buttons themselves are src/menu). First a sharp picture of the square, there before any script
+   is, with drawn rain over it; then the city itself, seen through the same lens (living.ts, `body.lives`). What moves over the picture is moved by the browser's own drawing
    (transform and opacity only), so it goes on smoothly while the city is being built behind it, and costs that nothing. */
 .t-still, .t-alive, .t-logo, .t-far { position: absolute; }
-/* (never scaled or moved: that made it soft. As large as the screen can show, and no larger) */
+/* (never scaled or moved: that made it soft, and the living picture has to lie on it to the pixel. As large as the screen can show, and no larger) */
 .t-still { inset: 0; background: #07090d url(./first/title-1600.avif) center / cover no-repeat; }
 @media (min-width: 1601px), (min-width: 860px) and (min-resolution: 1.5dppx) { .t-still { background-image: url(./first/title-2560.avif); } }
 @media (min-width: 2700px), (min-width: 1500px) and (min-resolution: 1.8dppx) { .t-still { background-image: url(./first/title-3840.avif); } }
@@ -14,7 +14,7 @@
 .t-mist { position: absolute; width: 46vmax; height: 26vmax; left: var(--x); top: var(--y); background: radial-gradient(closest-side, #ffd9a833, #ffd9a800); animation: t-mist var(--s) linear infinite; animation-delay: var(--d); opacity: 0; will-change: transform, opacity; } @keyframes t-mist { 0% { transform: translate3d(0, 12%, 0) scale(.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate3d(16%, -46%, 0) scale(1.35); opacity: 0; } }
 /* the light of the lanterns, breathing */
 .t-glow { position: absolute; inset: 0; background: radial-gradient(38% 34% at 62% 46%, #ff9a4a3d, #ff9a4a00), radial-gradient(22% 26% at 86% 30%, #ff5a4a2e, #ff5a4a00); mix-blend-mode: screen; animation: t-glow 5.2s ease-in-out infinite; } @keyframes t-glow { 0%, 100% { opacity: .5; } 38% { opacity: 1; } 52% { opacity: .72; } 70% { opacity: .95; } }
-.t-logo { left: clamp(28px, 6vw, 120px); top: 9vh; width: min(600px, 42vw, 74vh); filter: drop-shadow(0 6px 26px #000d); animation: t-logo 1.1s ease-out; transition: opacity .35s; } @keyframes t-logo { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.t-logo { left: clamp(28px, 6vw, 120px); top: 9vh; width: min(600px, 42vw, 74vh); filter: drop-shadow(0 6px 26px #000d); animation: t-logo 1.1s ease-out; /* (gone before the game's own bars begin to come, .3 s after Play: src/mmo/hud/hud.css) */ transition: opacity .2s; } @keyframes t-logo { from { opacity: 0; transform: translateY(14px) scale(.97); } }
 .t-far { left: calc(clamp(28px, 6vw, 120px) + 4px); bottom: calc(26px + var(--safe-bottom)); margin: 0; display: flex; align-items: center; gap: 12px; font: 500 16px/1.2 "Avenir Next Condensed", "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #f3eee3; text-shadow: 0 1px 4px #000, 0 0 8px #000; transition: opacity .35s; }
 .t-far i { width: 120px; height: 4px; background: #ffffff40; overflow: hidden; } .t-far i::before { content: ''; display: block; height: 100%; background: #f0c878; transform-origin: 0 50%; transform: scaleX(var(--far, 0)); transition: transform .3s; }
 /* on another page of the menu, and once he has pressed Play */
@@ -22,8 +22,11 @@ body:has(.menu.title:not([data-page=title])) :is(.t-logo, .t-far), body:not(.tit
 /* Play before the city stands (`data-shown`, page.ts): this picture goes, and that of the place he comes to is there, with the loading screen. Once the city stands it stays, and goes over into the game together with
    all of #first. (Coming back would take it an hour: what has gone stays gone when the city stands a moment later) */
 :is(.t-still, .t-alive) { transition: opacity 3600s linear; } /* (before the page's first script `titled` isn't there yet: from that it is there at once, and not in an hour) */ .titled :is(.t-still, .t-alive) { opacity: 1; transition: none; } :root:not([data-shown=yes]) body:not(.titled) :is(.t-still, .t-alive) { opacity: 0; transition: opacity .5s; }
+/* The city itself has come: the picture goes, and the drawn rain with it, for now it rains there. The shade under the words stays. (Only this cover: a loading screen that comes later has a picture of its own.
+   Three times #first, for page.css names it twice with every district's picture) */
+.lives #first#first#first:has(.t-still) { background: none; } .lives .t-still { opacity: 0; transition: opacity 1.6s ease-in-out; } .lives .t-alive i { opacity: 0; animation: none; transition: opacity 1.2s; } .lives .t-far { opacity: 0; transition: opacity .8s 2.5s; }
 /* the buttons */
-/* (their shade lies under the logo, and not over it) */ .titled .menu.title[data-page=title] { background: none; } .t-alive::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #05070ae0, #05070a8c 34%, #05070a00 66%), linear-gradient(0deg, #05070ab8, #05070a00 34%); }
+/* (their shade lies under the logo, and not over it) */ .titled .menu.title[data-page=title] { background: none; } .t-alive::after { content: ''; position: absolute; inset: 0; /* (two soft patches, behind the name and behind the buttons: the lit awning and the red windows beside them stay as bright as they are) */ background: radial-gradient(25% 30% at 25% 30%, #05070a70, #05070a4d 45%, #05070a00), radial-gradient(26% 32% at 21% 84%, #05070a70, #05070a4d 50%, #05070a00); }
 .titled .menu.title[data-page=title] .menu-box { box-sizing: border-box; width: min(100%, 520px); margin-left: calc(clamp(28px, 6vw, 120px) - 24px); padding-bottom: calc(62px + var(--b)); }
 /* (the logo says it) */ .titled .menu.title[data-page=title] header { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .titled .menu.title[data-page=title] .menu-news { min-height: 0; padding: 0; } .titled .menu.title[data-page=title] .menu-rows { padding: 3px; margin: 0 -3px; }
@@ -47,3 +50,4 @@ body:has(.menu.title:not([data-page=title])) :is(.t-logo, .t-far), body:not(.tit
   .titled .menu.title[data-page=title] .menu-rows { overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) { .t-rain, .t-mist, .t-glow, .t-logo, .menu.title .menu-row:first-child::after { animation: none; } .t-mist { opacity: .5; } }
+/* out of the title into the game: the place's name first, and half a second later his bars, the map and the keys */ .arrives .mmo.on { transition: opacity .25s; } .arrives .mmo.on > :not(.mmo-toast) { animation: t-hud .3s .5s backwards; } @keyframes t-hud { from { opacity: 0; } }

@@ -51,6 +51,9 @@ class Lights {
   end(): void { this.group.removeFromParent(); for (const m of [this.ring, this.shaft, this.glint]) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); } }
 }
 
+/** He has that mission before him and has not begun it: he is at its first step still */
+export const unbegun = (q: { done(id: string): boolean; step(id: string): { id: string } | null; book: { get(id: string): { steps: readonly { id: string }[] } | undefined } }, id: string): boolean => { const now = q.step(id); return !!now && !q.done(id) && now.id === q.book.get(id)?.steps[0]?.id; };
+
 /** the lens swings round behind him while he looks out */
 function looks(v: View, at: Vec): Playing {
   let t = 0; const lens = (dt: number): Lens => {
@@ -93,6 +96,7 @@ export default {
     const near = (a: Vec, b: Vec, r: number): boolean => Math.hypot(a.x - b.x, a.z - b.z) <= r;
     const count = (what: 'view' | 'find'): { have: number; of: number } => { const l = what === 'view' ? posts.map((p) => p.v) : all.map((x) => x.h); return { have: l.filter((x) => has(what, x.id)).length, of: l.length }; };
     const district = CARDS.find((c) => c.id === place)?.partOf ?? place, written = district !== place && !!SHEETS[district]?.fixed;
+    const dim = (v: View): boolean => !!v.unlit && unbegun(visit.quests, v.unlit), dims = (): number => posts.filter((p) => dim(p.v)).length; let was = 0;
     const tells = (): void => {
       const open = posts.filter((p) => has('view', p.v.id));
       const pins: Mark[] = [
@@ -101,7 +105,7 @@ export default {
       ];
       mmo.pin(`explore ${place}`, pins);
       const area = { id: place, name: o.ground.name, ...(written || (district !== place && !o.ground.fixed && o.ground.camps.length) ? { in: district } : {}), ...(o.ground.fixed && !written && !SHEETS[place] ? { fixed: true as const } : {}), levels: /* (a place for itself says what he meets in it. But in a district that keeps its levels it says its own, in red, as the street before its door does: 'level 4' over a tower for level 20 called a beginner in) */ o.ground.closed && o.ground.fixed && !written ? o.ground.levels.map((l) => metAt(l, o.haul.level)) as [number, number] : o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside ? !o.beside : !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];
-      lights.show((i) => (i < all.length ? !has('find', all[i]!.h.id) : !has('view', posts[i - all.length]!.v.id)));
+      lights.show((i) => (i < all.length ? !has('find', all[i]!.h.id) : !has('view', posts[i - all.length]!.v.id) && !dim(posts[i - all.length]!.v))); was = dims();
       o.offers([
         ...all.filter((x) => !has('find', x.h.id)).map((x): Offer => ({ id: `find ${x.h.id}`, at: x.at, reach: 1.5, word: 'Open', press: () => opens(x.h, x.at) })),
         ...posts.map(({ v, at }): Offer => ({ id: `view ${v.id}`, at, reach: 1.4, word: 'Look out', press: () => out(v, at) })),
@@ -119,6 +123,6 @@ export default {
       });
     };
     tells(); let next = o.beside;
-    return { /* (he has gone over the border: its name comes, or goes) */ tick(dt) { laid?.tick(dt); if (next === o.beside) return; next = o.beside; if (!next) tells(); else if (mmo.area?.id === place) mmo.area = null; }, draw(dt) { lights.group.visible = !o.film; lights.draw(dt, game.camera); }, end() { lights.end(); laid?.end(); bags?.removeFromParent(); bags?.geometry.dispose(); mmo.pin(`explore ${place}`, []); if (mmo.area?.id === place) mmo.area = null; } };
+    return { /* (he has gone over the border: its name comes, or goes) */ tick(dt) { laid?.tick(dt); /* (the mission has begun: its light comes) */ if (was && dims() !== was) tells(); if (next === o.beside) return; next = o.beside; if (!next) tells(); else if (mmo.area?.id === place) mmo.area = null; }, draw(dt) { lights.group.visible = !o.film; lights.draw(dt, game.camera); }, end() { lights.end(); laid?.end(); bags?.removeFromParent(); bags?.geometry.dispose(); mmo.pin(`explore ${place}`, []); if (mmo.area?.id === place) mmo.area = null; } };
   },
 } satisfies Part;

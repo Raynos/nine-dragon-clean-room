@@ -212,7 +212,7 @@ export class Animator {
   private blow: { clip: Blow; name: string; u: number; out: number; pace: number; /** how far forward his hips were last shown (m) */ ahead: number } | null = null;
   /** the pose last shown, the pose a change began from, and how long that has to go (s) */
   private wasInBlow = false; private cut = 0;
-  private support = 1; private supportT = 4; private shift = 0;
+  private support = 1; private supportT = 4; private shift = 0; /** set: standing, he rests on this leg (1 or -1) and changes it only seconds after it is null again. Null for everybody but him behind the title, whose first picture shows him so */ onLeg: 1 | -1 | null = null;
   private lookYaw = 0; private lookPitch = 0; private glanceYaw = 0; private glancePitch = 0; private glanceT = 1;
   private blinkT = 2; private flip = 0;
   private holds: Record<string, { k: number; y: number; from: number; u: number }> = {};
@@ -389,6 +389,7 @@ export class Animator {
     // (in a talk sooner and further: somebody who listens does not stand evenly on two feet for a minute)
     if (this.cv > 0.5 && this.supportT > 3.4) this.supportT = 1.4 + this.r() * 2;
     if (this.supportT < 0 && !moving) { this.support = -this.support; this.supportT = 4 + this.r() * 7; }
+    if (this.onLeg && !moving) { this.shift = this.support = this.onLeg; this.supportT = 5; }
     this.shift = damp(this.shift, moving ? 0 : this.support, 1.6, dt);
     const manner = this.street, ownTime = manner ? this.t * manner.pace + manner.phase : this.t;
     const steady = st.contact?.steady ? st.contact.weight * st.contact.steady : 0;

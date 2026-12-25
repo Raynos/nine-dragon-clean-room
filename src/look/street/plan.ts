@@ -64,6 +64,8 @@ export interface Front {
   open?: true | 'through';
   /** a corner house without lamps on the walls behind its shops: the district has as many as it may */
   dark?: true;
+  /** so many of the windows over its shops that the dice left dark are lit as well, spread over its storeys */
+  wakes?: number;
   /** how far the house goes back from the street: for light and shade alone */
   deep: number;
   doors: readonly FrontDoor[];

@@ -7,7 +7,7 @@ import { FLOOR, HOUSES } from './plan';
 const on = (x: number, y: number, z: number, turn: number): { on: { at: { x: number; y: number; z: number }; facing: number } } => ({ on: { at: { x, y: y + .05, z }, facing: turn * Math.PI / 180 } }), [UP, DOWN] = GALLERIES;
 export const finds: Finds = {
   views: [
-    { id: 'opening', name: 'The opening', ...on(-9.65, FLOOR, 117.6, 90), from: 2.6, to: 0.7, shows: 34, down: .42 },
+    /* (3 m before a new player as he begins, beside his first arrow) */ { id: 'opening', name: 'The opening', unlit: 'm1', ...on(-9.65, FLOOR, 117.6, 90), from: 2.6, to: 0.7, shows: 34, down: .42 },
     // from the terrace's corner by the bridge: the New Tower, and round to the sea and the hills (not in the lane before it: that is 1.7 m wide, and the telescope closed half of it)
     { id: 'south-edge', name: 'South edge', ...on(33, FLOOR, 146.5, 95), from: 1.9, to: .85, shows: 90, down: .05 },
     // (on its south-east corner: further north the lens hung over the roof of the shed up here, and that was half of the picture)

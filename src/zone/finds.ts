@@ -8,7 +8,7 @@ import type { BaseId, Grade } from '../game/items';
 /** where it is, if the place has no mark of its name: where he stands, and how he faces it */
 interface Lies { on?: { at: Vec; facing: number } }
 
-export interface View extends Lies { id: string; /** its name on the map */ name: string; /** where the lens begins and ends: 0 looks along +z, a quarter turn along +x (rad) */ from: number; to: number; /** hidden things as near as this are on the map from then on (m) */ shows: number; /** the lens looks down by so much (rad) */ down?: number }
+export interface View extends Lies { /** no light stands over it before he has begun that mission: it would outshine the first arrow */ unlit?: string; id: string; /** its name on the map */ name: string; /** where the lens begins and ends: 0 looks along +z, a quarter turn along +x (rad) */ from: number; to: number; /** hidden things as near as this are on the map from then on (m) */ shows: number; /** the lens looks down by so much (rad) */ down?: number }
 export interface Hidden extends Lies { id: string; look: LuggageName | FindsName; /** of the luggage */ paint?: string; /** what is in it: a thing to wear, or coins, in pockets of a man of his level */ holds: { base: BaseId; grade: Grade } | { pockets: number } }
 export interface Finds { views: readonly View[]; hidden: readonly Hidden[] }
 

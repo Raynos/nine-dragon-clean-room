@@ -4,11 +4,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 /** the script in the head of the page, as it is, in a browser of paper */
 const START = /<script>\s*([\s\S]*?)<\/script>/.exec(readFileSync(resolve(import.meta.dirname, '../../pages/one/index.html'), 'utf8'))![1];
-const page = (kept: Record<string, string> = {}, fetch: () => Promise<unknown> = () => new Promise(() => {})) => {
+const page = (kept: Record<string, string> = {}, fetch: () => Promise<unknown> = () => new Promise(() => {}), titled = false) => {
   const root = { dataset: {} as Record<string, string> }, wait = { textContent: '', kids: 0, querySelector() { return this.kids ? {} : null; }, append() { this.kids++; } }, log = { reloads: 0 }; let fails: (e: { target: unknown }) => void = () => {}, file: (n: number) => void = () => {};
   const shelf = { getItem: (k: string) => kept[k] ?? null, setItem: (k: string, v: string) => { kept[k] = v; }, removeItem: (k: string) => { delete kept[k]; } }, window: Record<string, unknown> = { fetch };
   class Watch { constructor(f: (l: { getEntries(): unknown[] }) => void) { file = (n) => f({ getEntries: () => Array(n).fill(0) }); } observe(): void {} }
-  new Function('window', 'document', 'sessionStorage', 'navigator', 'location', 'addEventListener', 'PerformanceObserver', START)(window, { documentElement: root, getElementById: (id: string) => (id === 'wait' ? wait : null), createElement: () => ({}), hidden: false }, shelf, { onLine: true }, { reload: () => log.reloads++ }, (type: string, f: typeof fails) => { if (type === 'error') fails = f; }, Watch);
+  new Function('window', 'document', 'sessionStorage', 'navigator', 'location', 'addEventListener', 'PerformanceObserver', START)(window, { documentElement: root, body: { classList: { contains: (c: string) => c === 'titled' && titled } }, getElementById: (id: string) => (id === 'wait' ? wait : null), createElement: () => ({}), hidden: false }, shelf, { onLine: true }, { reload: () => log.reloads++ }, (type: string, f: typeof fails) => { if (type === 'error') fails = f; }, Watch);
   return { root, window, wait, log, kept, fails: (target: unknown) => { fails({ target }); }, file: (n = 1) => file(n) };
 };
 const s = (n: number) => vi.advanceTimersByTimeAsync(n * 1000);
@@ -32,4 +32,11 @@ it('forgets it a minute after he has seen the game', async () => {
 it('opens it anew for a script or a sheet of its own that did not come, not for one that was only fetched ahead', async () => {
   const p = page(); for (let i = 0; i < 60; i++) p.fails({ tagName: 'LINK', rel: 'modulepreload', href: `https://x.y/assets/lamps-${i}.js` }); await s(20); expect(p.log.reloads).toBe(0);
   for (const own of [{ tagName: 'SCRIPT', src: 'https://x.y/assets/one-a.js' }, { tagName: 'LINK', rel: 'stylesheet', href: 'https://x.y/assets/one-a.css' }]) { const q = page({}, async () => ({ ok: true, status: 200 })); q.fails(own); await s(20); expect(q.log.reloads).toBe(1); }
+});
+/** which of the page's two beginnings the last script chooses: the title, or straight into the game */
+const DECIDES = /(let on, last, again; try \{.*?\} catch \{[^}]*\})/.exec(readFileSync(resolve(import.meta.dirname, '../../pages/one/index.html'), 'utf8'))![1];
+const straightIn = (kept: Record<string, string>): boolean => new Function('sessionStorage', `${DECIDES} return again;`)({ getItem: (k: string) => kept[k] ?? null, removeItem: (k: string) => { delete kept[k]; } }) as boolean;
+it('shows the title again if it opened itself anew before he pressed Play, and goes straight in if he had', async () => {
+  const before = page({}, undefined, true); await s(45); expect(before.log.reloads).toBe(1); expect(straightIn(before.kept)).toBe(false); expect(before.kept['one.again.title']).toBeUndefined();
+  const after = page({}, undefined, false); await s(45); expect(after.log.reloads).toBe(1); expect(straightIn(after.kept)).toBe(true);
 });

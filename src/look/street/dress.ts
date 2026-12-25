@@ -86,6 +86,7 @@ function upper(h: House, hung: Hung[]): Upper {
     }
     out.storeys.push(row);
   }
+  /* (no dice here: all else on the house stays as it was) */ const dim = out.storeys.flatMap((q) => [...q.holes, ...q.rooms.flatMap((m) => m.holes)]).filter((q) => !q.lit), wakes = Math.min(h.front.wakes ?? 0, dim.length); for (let i = 0; i < wakes; i++) Object.assign(dim[Math.floor((i + .5) * dim.length / wakes)]!, { lit: 1.5, colour: WARM });
   if (r() < .5 && !h.front.walked) put(r() < .5 ? 'cistern' : 'aerial', h.wide * (.25 + r() * .5), h.top, -1.6);
   return out;
 }
