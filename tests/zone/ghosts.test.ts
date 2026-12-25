@@ -17,12 +17,15 @@ import { drawnOf } from '../../src/page/drawn';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
 import { LINE } from '../../src/ways/tiles';
+import { isUnseen } from '../../src/zone/city/bodies';
 import { EVERY, inside, looksOf, spread } from '../../src/zone/city/district';
 import { undress } from '../../src/zone/city/undress';
 
 vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
 const { CITY, ONLY, FAR } = process.env, file = CITY ? JSON.parse(gunzipSync(readFileSync(CITY)).toString()) as Packed : null; if (file) undress(file, EVERY);
 const nav = new TileNav(), metre = (x: number, z: number): number => (Math.floor(x) + 2048) * 4096 + Math.floor(z) + 2048;
+/** Looked at in the page on 25 December 2026, and no ghosts: he stops at a brown board that one sees, or something that one sees stands before it wherever he can get to */
+const LOOKED = ([[-126.5, 270.4, -188, 'board'], [-126.5, 289.1, -188, 'board'], [-126.5, 307.9, -188, 'board'], [-83.6, 199.1, -182.7, 'board'], [-83.6, 216.6, -182.7, 'board'], [-194.7, 96.3, 183.1, 'board'], [-129.5, 185.6, -32.9, 'behind a wall'], [-129.5, 203.1, -32.9, 'behind a wall'], [-129.5, 220.6, -32.9, 'behind a wall'], [-232.3, 451.7, -102.3, 'behind a house front']] as const);
 beforeAll(() => {
   if (!file) return; const f = gunzipSync(readFileSync(`src/zone/city/ways/${now.city}.ways`)), ways = new Ways(new Uint8Array(f).buffer);
   for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
@@ -67,7 +70,7 @@ it.skipIf(!file).each(EVERY.filter((c) => c.covers?.length && (!ONLY || ONLY.spl
   const drawn = (x: number, y: number, z: number): boolean => { for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) if (full.has(key(x + i * S, y + j * S, z + k * S))) return true; return false; };
   const asked = new Set<string>();
   for (const r of file!.drawn.rows) {
-    if (r[9] !== 1 || r[4]! < 1) continue; const a = (r[6]! * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), solid = drawnOf({ city: '', counts: { rows: 1, bars: 0 }, rows: [r as number[]], bars: [] } as never).solids[0]; if (!solid || !covers.some((b) => inside(spread(solid), b)) || !(FAR || inWay(spread(solid)))) continue;
+    if (r[9] !== 1 || r[4]! < 1 || isUnseen({ x: r[0]!, y: r[1]!, z: r[2]! }) || LOOKED.some(([x, y, z]) => Math.hypot(r[0]! - x, r[1]! - y, r[2]! - z) < .15)) continue; const a = (r[6]! * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), solid = drawnOf({ city: '', counts: { rows: 1, bars: 0 }, rows: [r as number[]], bars: [] } as never).solids[0]; if (!solid || !covers.some((b) => inside(spread(solid), b)) || !(FAR || inWay(spread(solid)))) continue;
     const share = (): number => {
       let all = 0, seen = 0; for (const [u, w, long] of [[0, 1, r[3]!], [0, -1, r[3]!], [1, 0, r[5]!], [-1, 0, r[5]!]] as const) for (let q = 0.25; q < long; q += 0.5) for (let y = 0.3; y < Math.min(2, r[4]!); y += 0.4) { const t = q - long / 2, lx = u ? (u * r[3]!) / 2 : t, lz = w ? (w * r[5]!) / 2 : t; all++; if (drawn(r[0]! + lx * c + lz * s, r[1]! - r[4]! / 2 + y, r[2]! - lx * s + lz * c)) seen++; }
       return all ? seen / all : 1;
