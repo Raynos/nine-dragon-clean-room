@@ -39,6 +39,8 @@ function together(points: readonly (readonly [number, number, number])[]): Hole[
     if (!left.delete(k)) continue; const one = [first], next = [first];
     while (next.length) { const [x, y, z] = next.pop()!; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const n = key(x + a * STEP, y, z + b * STEP), q = left.get(n); if (q) { left.delete(n); one.push(q); next.push(q); } } }
     const size = one.length * STEP * STEP; if (size < LEAST) continue; const mid = (i: number): number => one.reduce((n, q) => n + q[i]!, 0) / one.length, off = (q: readonly number[]): number => Math.hypot(q[0]! - mid(0), q[2]! - mid(2)), near = one.reduce((a, b) => (off(b) < off(a) ? b : a)), side = (i: number): number => Math.max(...one.map((q) => q[i]!)) - Math.min(...one.map((q) => q[i]!)) + STEP;
+    // (a strip one step wide is no floor: a rope of 3 cm that lay on the grid's line, z -166, was told as a floor of 0.3 m2 on the Kite Roofs)
+    if (Math.min(side(0), side(2)) <= STEP) continue;
     out.push({ size, at: { x: near[0], y: near[1], z: near[2] }, wide: side(0), deep: side(2) });
   }
   return out.sort((a, b) => b.size - a.size);
