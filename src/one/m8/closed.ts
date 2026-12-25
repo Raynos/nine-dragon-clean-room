@@ -18,7 +18,7 @@ import { AtDoor, type Doorway } from '../m3/where';
 /** a light that is turned up and down by whoever plays there, as a point light would be */
 export class Glow extends THREE.Object3D { intensity = 0; constructor(name: string, readonly colour: readonly [number, number, number]) { super(); this.name = name; } }
 export interface Built { /** its things, in its own metres */ things: THREE.Object3D[]; /** and those whose shaders know the city's metres: they are made with `out` */ city?: THREE.Object3D[]; lamps: readonly Lit[]; draw?(dt: number): void }
-export interface ClosedOf { id: string; door: Doorway; marks: Readonly<Record<string, Mark>>; /** `out`: a point of it in the city */ build(s: Set4, out: (x: number, y: number, z: number) => [number, number, number]): Built; box: { min: Vec; max: Vec }; /** where those who fight in there walk: the city knows no floor there */ ways: { min: Vec; max: Vec }; /** what falls from over it on everything, and its sun */ air: Air; /** the sky over it: at the horizon where the sun is, away from it, and overhead */ sky?: readonly (readonly [number, number, number])[]; /** how strong its lamps are against those of a place that has the page to itself */ lit?: number }
+export interface ClosedOf { id: string; door: Doorway; /** in the city: the street it belongs to (InsideOf.told) */ told?: Vec; marks: Readonly<Record<string, Mark>>; /** `out`: a point of it in the city */ build(s: Set4, out: (x: number, y: number, z: number) => [number, number, number]): Built; box: { min: Vec; max: Vec }; /** where those who fight in there walk: the city knows no floor there */ ways: { min: Vec; max: Vec }; /** what falls from over it on everything, and its sun */ air: Air; /** the sky over it: at the horizon where the sun is, away from it, and overhead */ sky?: readonly (readonly [number, number, number])[]; /** how strong its lamps are against those of a place that has the page to itself */ lit?: number }
 
 const MANY = 4;
 /** a sky for whoever looks over a wall: the city's own isn't drawn while he is in there */
@@ -35,7 +35,7 @@ export class Closed {
     const out = (x: number, y: number, z: number): [number, number, number] => { const p = door.to(x, y, z); return [p.x, p.y, p.z]; }, shell = t.props.add((s: Shape) => { set = new Set4(s); built = of.build(set, out); }, door.at, door.out), floor = t.props.add((s) => { Object.assign(s, set.wet); }, door.at, door.out);
     group.add(...built.things, ...(of.sky ? [dome(of.sky, of.air.sun?.way ? [...Object.values(door.from({ x: door.at.x + of.air.sun.way[0], y: door.at.y + of.air.sun.way[1], z: door.at.z + of.air.sun.way[2] }))] as [number, number, number] : [0, 0, 1])] : [])); const city = built.city ?? []; for (const o of city) { o.visible = false; game.scene.add(o); }
     const { lamps } = built, half = door.out / 2, rot = { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) }, glows: Glow[] = []; group.traverse((o) => { if (o instanceof Glow) glows.push(o); }); this.draws = built.draw; const lit = of.lit ?? 1;
-    this.room = new Inside(t, {
+    this.room = new Inside(t, { ...(of.told ? { told: of.told } : {}),
       sunless: true, shows: [group, shell, floor, ...city], air: () => of.air, solids: (): BoxCol[] => set.solids.map((b) => ({ ...b, ...door.to(b.x, b.y, b.z), rot })),
       holds: (p) => { const q = door.from(p); return q.x > min.x - 1 && q.x < max.x + 1 && q.z > min.z - 1 && q.z < max.z + 1 && q.y > min.y - 1 && q.y < max.y; }, lamp: () => ({ at: door.at, power: 0, reach: 1 }),
       burns: () => {

@@ -88,7 +88,7 @@ export const wall: Beat = ({ game }) => {
   const her = c.put('plum', PLUM, { x: HIGH.x, y: HIGH.y, z: HIGH.z, facing: Math.atan2(FROM.x - HIGH.x, FROM.z - HIGH.z) }); her.body.group.visible = false; her.hide(true);
   // (the five who stand nearest, by turns on both sides of him; home: where each stood)
   const five = all.people.map((p, i) => ({ p, i })).sort((a, b) => b.p.pos.x - a.p.pos.x).slice(0, WALLED.people).map(({ p }, i) => ({ p, home: { ...p.pos }, face: p.facing, pose: p.pose, side: p.pos.z > MID ? 1 : -1, at: i * WALLED.every, left: false })), card = ticket(), eye = new THREE.Vector3();
-  let stage: 'comes' | 'five' | 'rain' | 'his' | 'pocket' | 'talk' | 'robe' = 'comes', t = 0, stood = 0, taps = 0, talk: Playing | null = null, thrown = -1; const last = { ...hero.pos }; quiet(true);
+  let stage: 'comes' | 'five' | 'rain' | 'his' | 'pocket' | 'talk' | 'robe' = 'comes', t = 0, stood = 0, taps = 0, talk: Playing | null = null, thrown = -1; const last = { ...hero.pos }; /* (until he stands there he is told where to: nothing on the screen said so) */ quiet(false);
   const on = (to: typeof stage): void => { stage = to; t = 0; }, tap = (): void => { game.sound('pane_tap', V(BIER.x - 0.5, TOP + 1.1, BIER.z)); }, puts = (): void => { scene.keys.lie(scene.keys.many + 1); tap(); };
   /** one of the five: up beside him, bends, and back. Backwards nobody walks */
   const walks = (o: (typeof five)[number], dt: number): boolean => {
@@ -104,7 +104,7 @@ export const wall: Beat = ({ game }) => {
   } }); };
   const robe = (): void => { talk?.stop(); talk = null; quiet(true); on('robe'); her.hide(false); her.pos.y = HIGH.y; her.body.group.visible = true; };
   const playing: Goes = {
-    get hands() { return stage === 'comes' || stage === 'his' ? 'walk' as const : 'none' as const; }, draw(dt, k) { talk?.draw?.(dt, k); if (thrown >= 0 && thrown < 2) { thrown += dt; scene.bunch.position.x -= 4.2 * dt; scene.bunch.position.y += (2.4 - 9.8 * thrown) * dt; scene.bunch.rotation.z += 7 * dt; if (thrown >= 1.1) { thrown = 2; scene.bunch.visible = false; } } },
+    get to() { return stage === 'comes' ? foot : null; }, get hands() { return stage === 'comes' || stage === 'his' ? 'walk' as const : 'none' as const; }, draw(dt, k) { talk?.draw?.(dt, k); if (thrown >= 0 && thrown < 2) { thrown += dt; scene.bunch.position.x -= 4.2 * dt; scene.bunch.position.y += (2.4 - 9.8 * thrown) * dt; scene.bunch.rotation.z += 7 * dt; if (thrown >= 1.1) { thrown = 2; scene.bunch.visible = false; } } },
     skip() { if (talk) talk.skip?.(); else if (stage === 'robe') t = 99; else speaks(); }, shot: { boom: 0.8, tilt: 0.06 },
     use: () => (stage === 'his' && flat(hero.pos, foot) < 2.2 ? { at: V(BIER.x - 0.9, TOP + 1.1, BIER.z), word: 'Leave a key', press: () => { puts(); on('pocket'); game.him.sockets.gripL.add(card); card.position.set(0, -0.03, 0.03); game.sound('cloth', hero.pos); } } : null),
     lens(dt) {
@@ -114,7 +114,7 @@ export const wall: Beat = ({ game }) => {
     },
     /* (by how far he comes, not by his keys: whoever leans on against the lane's end stands there too) */ tick(dt) {
       t += dt; if (talk) { if (talk.tick(dt) !== 'done') return 'on'; robe(); return 'on'; }
-      if (stage === 'comes') { if (flat(hero.pos, foot) < 1.1 && flat(hero.pos, last) < 0.4 * dt) stood += dt; last.x = hero.pos.x; last.z = hero.pos.z; if (stood < WALLED.stands) return 'on'; if (!ANSWERS.speaks) return stood > 9 ? 'done' : 'on'; on('five'); }
+      if (stage === 'comes') { if (flat(hero.pos, foot) < 1.1 && flat(hero.pos, last) < 0.4 * dt) stood += dt; last.x = hero.pos.x; last.z = hero.pos.z; if (stood < WALLED.stands) return 'on'; if (!ANSWERS.speaks) return stood > 9 ? 'done' : 'on'; quiet(true); on('five'); }
       else if (stage === 'five') { if (five.map((o) => walks(o, dt)).every(Boolean) || t > WALLED.people * WALLED.every + 7) { settles(); on('rain'); } }
       // (all the others, one after the other: it sounds like rain on a tin roof)
       else if (stage === 'rain') { const k = Math.min(1, t / WALLED.rains), n = WALLED.people + (MANY - WALLED.people - 1) * k * k; if (n > scene.keys.many) scene.keys.lie(n); if ((taps -= dt) < 0) { taps = (0.4 - 0.34 * Math.min(1, k * 1.6)) * (0.5 + Math.random()); tap(); } if (t > WALLED.rains + 0.8) on('his'); }

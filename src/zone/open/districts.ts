@@ -5,6 +5,7 @@ import type { Vec } from '../../core/hook';
 import { CARDS, type Card } from '../city/district';
 import { named } from '../city/territory';
 import type { Part } from '../open';
+import { toldAt } from '../stories/inside';
 
 /** s between two looks */
 const EVERY = 0.3;
@@ -16,7 +17,7 @@ export default {
   begin({ game, mmo }) {
     let is: Card | null = null, next: Card | null = null, wait = 0, last: typeof mmo.area = null;
     const looks = (): void => {
-      const now = districtAt(game.hero.pos, is) ?? is; if (now === is) { next = null; return; }
+      const now = districtAt(toldAt() ?? game.hero.pos, is) ?? is; if (now === is) { next = null; return; }
       /* (whoever only cuts a corner of the neighbour's keeps the name: it has to hold for two looks) */ if (is && now !== next) { next = now; return; } next = null;
       const whole = now?.partOf ?? now?.id, was = is?.partOf ?? is?.id; is = now; if (whole === was) return;
       // (his finds are counted there already when that district had something near him before he crossed over: explore.ts says it once, and an empty list over it stayed for good. A part that has finds of its own, as the Letter Walk, comes before the whole)

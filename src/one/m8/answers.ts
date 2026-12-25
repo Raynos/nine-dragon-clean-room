@@ -21,7 +21,7 @@ export type Who = keyof typeof MOURNERS;
 /** the three who carry with him, as the script names them: the front right corner, then the two behind (front left is his) */
 export const BEARERS = ['yun', 'king', 'cook'] as const satisfies readonly Who[];
 /** whose finished head it is, for whoever is made without the cast of mission 4 */
-export const HEADS: Partial<Record<Who, string>> = { yun: 'yun', cook: HEAD };
+export const HEADS: Partial<Record<Who, string>> = { yun: 'yun', king: 'rail-king', cook: HEAD };
 
 export interface Answers {
   /** which flowers lie at the wall, and their colour */ flower: keyof typeof FLOWERS; colour: keyof typeof COLOURS;

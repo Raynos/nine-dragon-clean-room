@@ -8,7 +8,8 @@ import { Coffin, COFFIN_SHOT } from '../../kit/coffin';
 import { K } from '../../kit/numbers';
 import type { Controls, MoveAction } from '../../actors/mover';
 import { chat } from '../m7/talk';
-import { headed, Standing } from '../standing';
+import { says } from '../cabin';
+import { headed, shot, Standing } from '../standing';
 import { BEARERS, HEADS, MOURNERS } from './answers';
 import { Cortege } from './cortege';
 import { Line } from './guards';
@@ -50,12 +51,18 @@ export const carry = (city: Game): Beat => ({ game, fresh }) => {
   const line = new Line(game, here); game.extras.add(line); const with_ = new Cortege(game, here, line); game.extras.add(with_);
   // (talk 8.1, before the first step: Shek gives them the work)
   line.shek.put(line.shek.pos.x, line.shek.pos.z, -Math.PI / 2); let talk: Playing | null = fresh ? chat(game, 'corner', { in: 'm8', who: { shek: line.shek, yun: others[0]!, 'rail-king': others[1]! } }) : null;
+  /** Yun and the Rail King stand at the box: the talk's own lens knows nothing of that, and saw its underside, or a pole across her eyes. So it stands outside, before whoever of them has the word */
+  const beside = (): ReturnType<typeof shot> | null => {
+    const who = says('m8/corner', game.line), s = who === 'yun' ? others[0]! : who === 'rail-king' ? others[1]! : null; if (!s) return null;
+    const mid = here(), a = coffin.yaw - LEG.out, f = { x: Math.sin(a), z: Math.cos(a) }, king = who === 'rail-king' ? 0.38 : 0, out = Math.sign((s.pos.x - mid.x) * f.z - (s.pos.z - mid.z) * f.x) || 1, tall = game.camera.aspect < 1;
+    return shot({ x: s.pos.x + f.z * out * 0.6 + f.x * (1.6 + king), y: s.pos.y + 1.5 + king, z: s.pos.z - f.x * out * 0.6 + f.z * (1.6 + king) }, { x: s.pos.x, y: s.pos.y + (tall ? 1.2 : 1.32) + king, z: s.pos.z }, 38, game.camera.aspect);
+  };
   hero.corner = { how: 'corner', heavy: 0.35, tired: 0 }; let slipped = false, lifted = false, up = 0; const was = city.armed; city.armed = false; hero.facing = coffin.yaw; city.cam.yaw = coffin.yaw + Math.PI;
   coffin.onEvent = (e) => { if (e.type === 'slip') { with_.sings = false; city.sound('violin-holds'); city.sound('step_wood', coffin.bearers[3]!.at); } else if (e.type === 'planted') city.sound('block', hero.pos); else if (e.type === 'steady') { with_.sings = true; city.sound('violin-goes-on'); } else if (e.type === 'knock') city.sound('hit_wood', hero.pos); else if (e.type === 'down') { with_.sings = false; city.sound('violin-holds'); city.sound('block_fall', hero.pos); } else if (e.type === 'up') { with_.sings = true; city.sound('violin-goes-on'); } };
   const under = (): boolean => { const { x } = here(); return Math.abs(x - (LANE.beam - 1.2)) < 2.6 && x < LANE.beam + 0.2; }, /** m past the corner */ past = (): number => { const p = here(); return p.x > CORNER - 3 ? p.z - MID : 0; };
   return {
     /** for whoever looks at one place of the way (stills), or carries it in a walk; `fight` is the name that the city passes on */ coffin, line, fight: coffin,
-    get hands() { return talk ? 'none' as const : 'all' as const; }, skip() { talk?.skip?.(); }, lens: (dt) => talk?.lens?.(dt) ?? null, /* (upright, whoever speaks stands behind his own words: the lens looks up, till the line is behind them) */ get shot() { return { boom: COFFIN_SHOT.boom, tilt: COFFIN_SHOT.tilt + 0.3 * up, rise: COFFIN_SHOT.rise }; },
+    get hands() { return talk ? 'none' as const : 'all' as const; }, skip() { talk?.skip?.(); }, lens: (dt) => (talk ? beside() ?? talk.lens?.(dt) ?? null : null), /* (upright, whoever speaks stands behind his own words: the lens looks up, till the line is behind them) */ get shot() { return { boom: COFFIN_SHOT.boom, tilt: COFFIN_SHOT.tilt + 0.3 * up, rise: COFFIN_SHOT.rise }; },
     /** the corner, and then the door */ get to() { return here().x < CORNER - 4 ? { x: CORNER, y: UP, z: MID } : { x: CORNER, y: UP, z: MID + LANE.end + 2 }; },
     get prompt() { return talk ? null : coffin.wait ? { press: 'interact' as const, text: 'Lift together' } : under() ? { press: 'interact' as const, text: 'Let it down', hold: 1, far: coffin.low } : null; },
     tick(dt) {

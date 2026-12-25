@@ -13,18 +13,20 @@ import type { Tools } from './story';
 
 /** (nothing in a story's room stops its lamps: the city's own sum would, for the room lies in a solid house) */ let open: Float32Array | null = null;
 /** the one he is in: whoever goes from one straight into another leaves the first */ let last: Inside | null = null;
+/** where the closed place he is in belongs, if it lies elsewhere (over Temple Street's roofs he read The Foundry) */ export const toldAt = (): Vec | null => last?.told ?? null;
 export type Lamp = Omit<Burns, 'shade'>;
 export interface InsideOf {
   solids: () => readonly BoxCol[]; /** what is drawn of it */ shows: readonly THREE.Object3D[]; /** that point is in it */ holds: (at: Vec) => boolean;
   /** the one lamp in it: where, how strong and how far (m) */ lamp: () => { at: Vec; power: number; reach: number; };
   /** In the city: four lamps at most that burn in here, lamp by lamp as in every room of a house (city/indoors.ts), 8 m far; the city itself isn't drawn then. The first one hangs within 15 m of every
    *  lens in here. Asked every tick. A room of 3 by 4 m has 7 in its middle */ burns?: () => readonly Lamp[]; /** the room lies in the open air, not in a house: the sun is put out in it, or it would shine through the walls */ sunless?: boolean; /** with `burns`: a sky and a sun of its own, for a hall that four lamps don't fill (city/indoors.ts) */ air?: () => Air;
+  /** it lies somewhere in the city's box, and not where the story tells it: a spot in the street it belongs to, for the district's name */ told?: Vec;
   /** he has just come in, or gone: under the dark still */ turned?: (on: boolean) => void;
 }
 export class Inside {
   private body: ReturnType<Tools['o']['fight']['phys']['addStatic']> | null = null; /** he is on his way in or out */ busy = false; private readonly undo: () => void;
   constructor(private readonly t: Tools, private readonly of: InsideOf) { this.undo = this.lights(); }
-  get on(): boolean { return this.body !== null; }
+  get on(): boolean { return this.body !== null; } get told(): Vec | null { return this.of.told ?? null; }
   moves(to: { at: Vec; facing: number }, then?: () => void): void { this.goes(true, to, then); }
   leaves(to: { at: Vec; facing: number }, then?: () => void): void { this.goes(false, to, then); }
   private goes(on: boolean, to: { at: Vec; facing: number }, then?: () => void): void {
