@@ -16,6 +16,7 @@ import { Line } from './guards';
 import { LAMPS, LANE } from './lane';
 import { CORNER, LEG, MID, UP } from './where';
 
+/** the Rail King is a head taller, and the pole is at his chest: so far down from a shoulder he has it, 0 to 1 (hero/anim/loads.ts), and so far out he walks beside it (m) */ const TALL = 0.3, BESIDE = 0.3;
 type Hand = Controls & { isHeld(a: MoveAction | 'interact'): boolean };
 const QUIET = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false } as unknown as Hand;
 
@@ -73,7 +74,7 @@ export const carry = (city: Game): Beat => ({ game, fresh }) => {
     },
     draw(dt, k) {
       talk?.draw?.(dt, k); const b = coffin.box, at = LEG.from(b); box.position.set(at.x, at.y, at.z); box.rotation.set(-b.along, b.yaw - LEG.out, -b.across);
-      others.forEach((s, i) => { const m = coffin.bearers[i + 1]!, p = LEG.from(m.at), f = m.facing - LEG.out; s.put(p.x, p.z, f); s.pos.y = p.y; s.st.vel = { x: Math.sin(f) * m.pace, y: 0, z: Math.cos(f) * m.pace }; s.st.load = { how: 'corner', heavy: m.heavy, tired: 0, brace: m.brace, low: m.low, left: i % 2 === 0 }; });
+      others.forEach((s, i) => { const m = coffin.bearers[i + 1]!, p = LEG.from(m.at), f = m.facing - LEG.out, king = BEARERS[i] === 'king', out = king ? BESIDE * (Math.sign((p.x - at.x) * Math.cos(f) - (p.z - at.z) * Math.sin(f)) || 1) : 0; s.put(p.x + Math.cos(f) * out, p.z - Math.sin(f) * out, f); s.pos.y = p.y; s.st.vel = { x: Math.sin(f) * m.pace, y: 0, z: Math.cos(f) * m.pace }; s.st.load = { how: 'corner', heavy: m.heavy, tired: 0, brace: m.brace, low: king ? TALL + (1 - TALL) * m.low : m.low, left: i % 2 === 0 }; });
     },
     stop() { talk?.stop(); with_.stop(); line.stop(); hero.corner = null; hero.rooted = false; city.armed = was; scene.remove(box); for (const s of others) { game.extras.delete(s); s.stop(); } game.extras.delete(lights); lights.stop(); },
   } as Playing;
