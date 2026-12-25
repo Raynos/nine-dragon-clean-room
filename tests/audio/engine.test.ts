@@ -371,12 +371,12 @@ describe('speech', () => {
     run(0.2, 1 / 30, () => e.speech([{ key: 's', buf, t: (t += 1 / 30), at: here, main: false }]));
     expect(gains.musicUnder.gain.target).toBe(0.5);
     run(0.2, 1 / 30, () => e.speech([{ key: 'm', buf, t: (t += 1 / 30), at: here, main: true }]));
-    expect(gains.musicUnder.gain.target).toBe(0.6);
+    expect(gains.musicUnder.gain.target).toBe(0.5);
     expect(gains.ambUnder.gain.target).toBe(0.6);
-    expect(gains.sfxUnder.gain.target).toBe(0.28);
+    expect(gains.sfxUnder.gain.target).toBe(0.2);
     // it waits a moment, so the music does not pump between two lines
     run(0.4, 1 / 30, () => e.speech([]));
-    expect(gains.musicUnder.gain.target).toBe(0.6);
+    expect(gains.musicUnder.gain.target).toBe(0.5);
     run(0.5, 1 / 30, () => e.speech([]));
     expect(gains.musicUnder.gain.target).toBe(1);
   });
@@ -395,14 +395,14 @@ describe('speech', () => {
     const speak = (t: number) => e.speech([{ key, buf, main, t, at: here }]);
     const before = ctx.started.length;
     speak(0);
-    expect(mix.musicUnder.gain.target).toBe(.6);
+    expect(mix.musicUnder.gain.target).toBe(.5);
     e.setVolumes({ speech: 0 });
     run(.25, 1 / 60, speak);
     expect([mix.musicUnder.gain.target, mix.ambUnder.gain.target, mix.sfxUnder.gain.target]).toEqual([1, 1, 1]);
     e.setVolumes({ speech: 1 });
     run(.25, 1 / 60, speak);
     expect(ctx.started.length - before).toBe(1);
-    expect(mix.musicUnder.gain.target).toBe(.6);
+    expect(mix.musicUnder.gain.target).toBe(.5);
   });
 
   it('a phone speaks three lines at once, the story first, then the nearest', async () => {

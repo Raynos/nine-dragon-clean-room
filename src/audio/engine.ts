@@ -30,7 +30,7 @@ const LIMITS = { phone: { sfx: 16, ambience: 8, speech: 3, reverb: 1.4 }, deskto
 /** how far the rest steps back: nobody speaks, street talk, the story speaks */
 /** (By measure in the running game, 24 December 2026: a line of the story stood 0.1 dB over the blows of the last duel, and has to stand 8 over everything. For the story the
  *  city's bed and its calm music go down by 8 dB of themselves, one/sound.ts, but not for the street) */
-const UNDER = { music: [1, 0.5, 0.6], amb: [1, 0.5, 0.6], sfx: [1, 0.7, 0.28], /** a blow announced: he has to hear it all the same */ warn: [1, 1, 0.6] } as const;
+const UNDER = { music: [1, 0.5, 0.5], amb: [1, 0.5, 0.6], sfx: [1, 0.7, 0.2], /** a blow announced: he has to hear it all the same */ warn: [1, 1, 0.6] } as const;
 /** it stays back this long (s) after a line, so it does not pump between two */
 const UNDER_HOLD = 0.6;
 const RATE_LIMIT = 0.03;
