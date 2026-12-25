@@ -25,14 +25,16 @@ function offChip(gone: readonly THREE.Object3D[], still: ReadonlySet<Kept>): voi
 }
 /** s: what has hung nowhere in the scene for so long doesn't come back. (If it does, three lists it again) */ export const LOOSE = 30;
 /** s: and so long when three's list is longer than CROWD already */ export const HASTE = 8, CROWD = 1800, /** so many of those who wait stay listed then, the last to have come. (In mission 19, of 2,618 things 537 were the 24 bodies kept for the next man of their kind, 24 December 2026.
- *  They are kept all the same: only what three knows of them goes, and is made anew when one of them gets up) */ READY = 8;
+ *  They are kept all the same: only what three knows of them goes, and is made anew when one of them gets up) */ READY = 8, /** s between two looks at the list, and while it is longer than CROWD */ SELDOM = 5, OFTEN = 1;
 /** The same while he walks about, for everybody who takes something out and says no more about it (whoever knows that it is for good says so: src/draw/ends.ts). Ask now and then */
 export class Loose {
-  private since = new Map<THREE.Object3D, number>();
+  private since = new Map<THREE.Object3D, number>(); private last = -Infinity;
+  /** Is it time to look again? With 1,600 things listed, one step onto Dragon Gate Square brought 900 more in 7 s, and a look every 5 s came too late (mission 15, 25 December 2026) */
+  due(renderer: unknown, now: number): boolean { if (now - this.last < (keptBy(renderer).size > CROWD ? OFTEN : SELDOM)) return false; this.last = now; return true; }
   tick(renderer: unknown, scene: THREE.Scene, now: number, /** wait outside the scene for their turn */ waits: Iterable<THREE.Object3D> = [], /** a phone: their shapes leave the chip as well */ phone = false): void {
     /* (the sky: three draws it by itself, so it hangs nowhere, and thrown out it was black for two pictures while its shader was made again) */ const sky = (renderer as { _background?: { get(scene: THREE.Scene): { backgroundMesh?: THREE.Object3D } } })._background?.get(scene).backgroundMesh;
     const all = keptBy(renderer), full = all.size > CROWD, wait = full ? HASTE : LOOSE, ready = full ? [...waits].slice(-READY) : waits, stay = new Set(sky ? [...ready, sky] : ready), had = this.since, next = new Map<THREE.Object3D, number>(), gone: Kept[] = [];
-    for (const k of all) { if (k.scene !== scene) continue; let top = k.object; while (top.parent && !stay.has(top)) top = top.parent; if (top === (scene as THREE.Object3D) || stay.has(top)) continue; const t = had.get(top) ?? now; next.set(top, t); if (now - t >= wait) gone.push(k); }
+    for (const k of all) { if (k.scene !== scene) continue; let top = k.object; while (top.parent && !stay.has(top)) top = top.parent; if (top === (scene as THREE.Object3D) || top === sky) continue; const t = had.get(top) ?? now; next.set(top, t); /* (for those who wait their time counts too: once the list is full, whoever has waited long goes at once) */ if (now - t >= wait && !stay.has(top)) gone.push(k); }
     for (const k of gone) k.dispose(); this.since = next; if (phone && gone.length) offChip(gone.map((k) => k.object), all);
   }
 }

@@ -57,11 +57,16 @@ const makes = (t: Tools, it: Here, place: Place15): Promise<void> => { let p = i
   if (place === 'square') await folk.ahead(game); else if (place === 'path') sits(game); else if (place === 'anchor') { sits(game).hide(true); saws(game); } else if (place === 'palace') { await cast.ahead(game); litter(game); }
   await t.props.makes(group); await t.props.readies();
 })().catch((e: unknown) => { console.warn(`${place} is not made beforehand:`, e); }))); return p; };
+/** The crowds of the square and of the hall, 80 bodies, stood there unseen until the mission was over, and three drew up its lists with them (25 December 2026). Once no beat that is still to come has their place, they go */
+function empties(it: Here, place: Place15, from: string | undefined): void {
+  if (from === undefined || ROWS.slice(Math.max(0, nth(from))).some((b) => b.place === place)) return; const many = place === 'square' ? folk : place === 'palace' ? cast : null; if (!many) return;
+  it.made.delete(place); void many.goes(it.at[place].game);
+}
 /** what is drawn and solid now: one place of it at a time. The palace is a room, and is so by itself */
 function shows(t: Tools, it: Here, place: Place15 | null): void {
   if (place === it.now) return; const { phys } = t.o.fight, was = it.now; it.now = place;
   for (const [id, a] of Object.entries(it.at) as [Place15, AtDoor][]) a.group.visible = id === place; for (const [id, b] of Object.entries(it.built) as [Place15, Built][]) if (id !== 'palace') b.shell.visible = id === place;
-  if (was) { const b = it.body.get(was); if (b) { phys.removeBody(b); it.body.delete(was); } if (was === 'path') it.laid.path.clears(); if (was === 'palace') it.laid.palace.clears(); }
+  if (was) { const b = it.body.get(was); if (b) { phys.removeBody(b); it.body.delete(was); } if (was === 'path') it.laid.path.clears(); if (was === 'palace') it.laid.palace.clears(); empties(it, was, t.o.visit.file.mine.get(beatPart).at[ID]); }
   const b = place && place !== 'palace' ? it.built[place] : undefined; if (place && b?.s.solids.length) it.body.set(place, phys.addStatic(solids(DOORS[place], b.s))); if (place === 'path') for (const p of planks) it.laid.path.puts(p.of, [p]);
 }
 const solids = (d: Doorway, s: Set4): BoxCol[] => s.solids.map((b) => ({ ...b, ...d.to(b.x, b.y, b.z), rot: { x: 0, y: Math.sin(d.out / 2), z: 0, w: Math.cos(d.out / 2) } }));
@@ -139,5 +144,5 @@ export const story: Story = {
     all.set(t, { city, mine, at, built, door, hall, laid: { path: new Laid(phys, PATH_AT), palace: new Laid(phys, PALACE_AT) }, navs: {}, beats: null, made: new Map(), body: new Map(), now: null, again: !!visit.file.mine.get(beatPart).at[AMID] && !!visit.quests.on(ID), lost: null, tries: 0, undo() { for (const e of [...mine]) mine.delete(e); } });
   },
   sets() { /* (its people are its own) */ },
-  end(t) { const it = all.get(t); if (!it) return; shows(t, it, null); it.hall.stop(); it.door.visible = false; for (const p of Object.values(it.at)) p.stop(); it.undo(); all.delete(t); },
+  end(t) { const it = all.get(t); if (!it) return; shows(t, it, null); it.hall.stop(); it.door.visible = false; void folk.goes(it.at.square.game); void cast.goes(it.at.palace.game); for (const p of Object.values(it.at)) p.stop(); it.undo(); all.delete(t); },
 };
