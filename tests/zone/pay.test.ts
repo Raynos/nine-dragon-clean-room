@@ -4,7 +4,7 @@ import { Rng } from '../../src/core/rng';
 import { asks, drop, newGear, worth, type Item } from '../../src/game/items';
 import { Earner } from '../../src/zone/earn';
 import personPart from '../../src/zone/parts/person';
-import { foePay, foePays, foesWorth, levelAt, mission, storyPiece, toNext, type Rank } from '../../src/zone/pay';
+import { errand, firstPart, foePay, foePays, foesWorth, levelAt, MAX_LEVEL, mission, storyPiece, toNext, type Rank } from '../../src/zone/pay';
 import bosses from '../../docs/research/v2-for-real/story-v2/bosses-and-zone.md?raw';
 import zone from '../../docs/research/v2-for-real/plan/zone.md?raw';
 import { BANDS, COUNTS, IN_CAMP, IN_GROUP } from '../../src/zone/plan';
@@ -154,4 +154,7 @@ it('nothing is paid twice: a purse half spent when the page closes goes on from 
   expect(back.person.purse).toEqual({ xp: {}, coins: {} });
   for (let n = 0; n < 50; n++) back.missionFoe({ ...q, id: 'again' });
   expect(back.total - whole.total, 'more foes than the purse was meant for').toBe(mission(5).purse.xp);
+});
+it('pays the first part of a side story like a street fight, up to 200, and never less than what happens in the street', () => {
+  expect(firstPart(3).xp).toBe(198); expect(firstPart(4).xp).toBe(200); for (let l = 1; l <= MAX_LEVEL; l++) { const was = errand('event', l), now = firstPart(l); expect(now.xp).toBeGreaterThanOrEqual(was.xp); expect(now.xp - was.xp, `level ${l}`).toBeLessThanOrEqual(200); expect(now.coins).toBe(was.coins); }
 });

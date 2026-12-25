@@ -1,3 +1,5 @@
+import { zone as lanterns } from '../../src/districts/lantern-terrace/zone';
+import { zone as shutters } from '../../src/districts/shutter-street/zone';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { OWN } from '../../src/foes/kinds';
 import { quits } from '../../src/foes/mind';
@@ -319,6 +321,15 @@ describe('the street once its mission is over', () => {
     Object.assign(visit.earner.person, { level: 3, told: 3 }); const step = (n = 30): void => { for (let i = 0; i < n; i++) g.tick(1 / 60); }, fells = (): void => { r.fight.emit({ type: 'kill', foe: { den: 'g.camp', rank: 'common', place: -1 } as never, cause: 'hero', credited: true, xp: 0 }); step(); }, on = (): string | undefined => mmo.tasks[0]?.id;
     step(); const first = on(); fells(); const next = on(); expect([first, next].sort()).toEqual(['one', 'two']); fells(); expect(mmo.tasks[0]).toMatchObject({ name: 'Contracts', lines: [{ text: 'New work in 10 min' }] }); expect(g.job).toBeNull(); const was = visit.earner.total; fells(); expect(visit.earner.total, 'no contract is paid twice').toBe(was);
     visit.keep(); expect(Object.keys(new Visit(new City(s), s).file.hero.get(jobsPart).paid).sort()).toEqual(['one', 'two']); visit.city.tick(590); step(); expect(mmo.tasks[0]!.lines[0]!.text).toBe('New work in 1 min'); visit.city.tick(15); step(); expect(['one', 'two']).toContain(on());
+  });
+  it('two streets beside each other never rest both: the last contract paid in one brings back the first of the other, and one may come again sooner', async () => {
+    const s = shelf(), visit = new Visit(new City(s), s), r = await ring({ level: 3 }), p = { ...r.hero.pos }, G = at(p), job = (id: string) => ({ id, name: id, text: 'Beat them', of: 1, counts: () => true, at: p }), paid = visit.file.hero.get(jobsPart).paid, left = (id: string): number => Math.round((paid[id] ?? 0) - visit.city.clock.now);
+    Object.assign(visit.earner.person, { level: 3, told: 3 }); const g = new Grounds({ ...G, board: undefined, rares: [], again: 240, beside: ['b1', 'b2'], jobs: [job('a1'), job('a2')] } as never, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), new Mmo()), step = (): void => { for (let i = 0; i < 30; i++) g.tick(1 / 60); }, fells = (): void => { r.fight.emit({ type: 'kill', foe: { den: 'g.camp', rank: 'common', place: -1 } as never, cause: 'hero', credited: true, xp: 0 }); step(); };
+    paid.b1 = visit.city.clock.now + 500; paid.b2 = visit.city.clock.now + 300; step(); fells(); expect(left('b2'), 'here is still one').toBeGreaterThan(290); expect(Math.max(left('a1'), left('a2'))).toBeLessThanOrEqual(240); expect(Math.max(left('a1'), left('a2'))).toBeGreaterThan(230);
+    fells(); expect(left('b2')).toBeLessThanOrEqual(0); expect(left('b1'), 'only one of them').toBeGreaterThan(490); expect(g.job).toBeNull();
+  });
+  it('the two streets by the square name each other\'s contracts, all of them', () => {
+    const [a, b] = [shutters, lanterns]; expect([...a.beside!].sort()).toEqual(b.jobs.map((j) => j.id).sort()); expect([...b.beside!].sort()).toEqual(a.jobs.map((j) => j.id).sort()); expect([a.again, b.again]).toEqual([undefined, 240]);
   });
   it('the board says when there is work again', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), p = { ...r.hero.pos }, G = at(p), mmo = new Mmo(); Object.assign(visit.earner.person, { level: 3, told: 3 }); const g = new Grounds({ ...G, board: p, rares: [], jobs: [{ id: 'one', name: 'One', text: 'Beat them', of: 1, counts: () => true, at: p }] } as never, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo), step = (): void => { for (let i = 0; i < 30; i++) g.tick(1 / 60); };

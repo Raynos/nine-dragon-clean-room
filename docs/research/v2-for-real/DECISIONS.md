@@ -658,3 +658,16 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   (110 on a phone) circle round his feet wherever he wades in it, also while he fights. They hurt nobody and light nothing.
 - **Beaten in the free city, he gets up on the floor where he fell** (the builder's own choice): the nearest place still
   counts, but one more than 5 m higher or lower counts 60 m more. In the Night Market he had got up a street below.
+- **After a side story the arrow goes on to the next one** (decided by the lead, 24 December), if he had chosen or
+  followed that one himself: to the nearest he can begin or go on with, of his level, within 200 m on foot, and to none
+  he turned away from when the arrow led him there. The line under "Story done" says both ("Next: The Odds, 90 m. Main
+  quest: J"). After three in a row, or if none is so near, it is the main quest's turn again. If a story only began on
+  his way, what he had chosen comes back. (The builder's own choice: the story he chose counts as the first of the
+  three, and choosing anything in the log begins a new row.)
+- **The first part of a side story that waits for a mission pays up to 200 XP** (decided by the lead): 8% of his level,
+  about a street fight. It had been 74 at level 3. No story's whole pay grows by more than 200. (The builder's own
+  choice: for all four that rest halfway, not only The Man in the Tank and The Odds; from about level 6 on nothing
+  changes, for there the old pay is as high.)
+- **The two streets by the square never rest both** (decided by the lead): Shutter Street's contracts come again after ten
+  minutes, Lantern Terrace's after four, and when the last one of both is paid, one of the other street's hangs there
+  at once.

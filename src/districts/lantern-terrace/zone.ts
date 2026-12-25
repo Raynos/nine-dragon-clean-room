@@ -9,7 +9,7 @@ import { LANE } from './plan';
 const COATS = 'lantern-terrace.coats', M = card.spots.camp!.at, by = (id: string) => people.stands.find((p) => p.id === id)!.at;
 const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: M.x + x, y: M.y, z: M.z + z }, facing: Math.PI });
 export const zone: Ground = {
-  id: card.id, name: card.name, levels: [1, 3], rares: [], spots: card.spots, people, keepers: ['tea'], quiet: [card.spots.tea!.at],
+  id: card.id, name: card.name, levels: [1, 3], again: 240, beside: ['shutter-street.locks', 'shutter-street.key'], rares: [], spots: card.spots, people, keepers: ['tea'], quiet: [card.spots.tea!.at],
   finds: {
     views: [{ id: 'gorge', name: 'Over the gorge', on: card.spots.gorge!, from: -2.5, to: -.5, shows: 90, down: .2 }, { id: 'sea', name: 'The corner over the sea', on: card.spots.sea!, from: -1.2, to: .9, shows: 80, down: .15 }],
     hidden: [{ id: 'yard', look: 'satchel', on: card.spots['find 1']!, holds: { pockets: 4 } }, { id: 'lane', look: 'bundle', on: card.spots['find 2']!, holds: { pockets: 4 } }, { id: 'corner', look: 'suitcase', on: card.spots['find 3']!, holds: { pockets: 6 } }],

@@ -45,6 +45,10 @@ export function errand(kind: keyof typeof SHARE | 'contract', hero: number): Pay
   return { xp: kind === 'contract' ? foePays(hero) * CONTRACT : Math.round(toNext(hero) * SHARE[kind]), coins: Math.round((40 + 20 * hero) * guesses.coins[kind]) };
 }
 
+/** The first part of a side story that then waits for a mission: about a street fight's worth, and never less than what happens in the street. (Three minutes on a roof paid 74 XP, and a man who set upon him on the way there 208) */
+export const PART = { share: 0.08, most: 200 } as const;
+export function firstPart(hero: number): Pay { const { xp, coins } = errand('event', hero); return { xp: Math.max(xp, Math.min(PART.most, Math.round(toNext(hero) * PART.share))), coins }; }
+
 /** Every second mission gives a piece: each slot twice, Fine to level 8 and Master after */
 export function storyPiece(level: number): { slot: Slot; grade: Grade; level: number } | null {
   if (level % 2) return null;

@@ -21,7 +21,13 @@ export interface StorySave {
   tracked: string | null;
   /** the side story he had chosen before another one began on his way */
   before?: string;
+  /** The side story he chose himself, in the log or on the map. After that one the arrow may go on to the next */
+  his?: string;
+  /** the one the arrow went on to by itself; how many are over in this row; and those he turned away from when it led him there */
+  led?: string; row?: number; aside?: string[];
 }
+/** so many side stories in a row, and it is the main quest's turn again */
+export const ROW = 3;
 export const newStory = (): StorySave => ({ on: {}, over: [], past: {}, chose: {}, flags: [], carry: [], tracked: null });
 
 export type QuestEvent =
@@ -111,11 +117,21 @@ export class Quests implements Known {
     const now = this.tracked()?.step.text || null;
     return { standing: this.standing().map((l) => l.step.text).filter((x) => x !== now), now };
   }
-  track(id: string | null): void { this.save.tracked = id; delete this.save.before; }
+  /** He chooses it himself. What the arrow had led him to, and he doesn't want, it leads him to no more */
+  track(id: string | null): void {
+    const { save } = this, { led } = save; if (led && led !== id && save.tracked === led) save.aside = [...(save.aside ?? []).filter((x) => x !== led), led]; if (id && save.aside?.includes(id)) save.aside = save.aside.filter((x) => x !== id);
+    this.sets(id); delete save.led; delete save.row; if (id && this.book.get(id)?.kind === 'side') save.his = id; else delete save.his;
+  }
+  private sets(id: string | null): void { this.save.tracked = id; delete this.save.before; }
+  /** The nearest side story he can go on with, but not this one: whoever knows where they all lie says so (open/later.ts) */ near: ((not: string) => string | null) | null = null;
   /** a side story has just begun: he follows it now, and what he had chosen waits. (On the way to The Long Hour another one began at a railing; when that was over the arrow led to the main quest) */
-  turns(id: string): void { const { save } = this, was = save.tracked; if (was === id) return; this.track(id); if (was && this.book.get(was)?.kind === 'side') save.before = was; }
-  /** that one is over, or waits for a mission: back to what he had chosen, if there is still something to do */
-  returns(id: string): void { const { save } = this, { before } = save; if (save.tracked !== id) return; const q = before && before !== id ? this.book.get(before) : null; this.track(q && !this.done(q.id) && !this.late(q.id) && (save.on[q.id] ? this.ready(this.step(q.id)!) : this.open(q)) ? q.id : null); }
+  turns(id: string): void { const { save } = this, was = save.tracked; if (was === id) return; this.sets(id); if (was && this.book.get(was)?.kind === 'side') save.before = was; }
+  /** That one is over, or waits for a mission: back to what he had chosen, if there is still something to do. If he had chosen this one himself, on to the nearest other one, and after ROW of them back to
+   *  the main quest. (After each the arrow led to the cable car, though the next one was 6 m from him) */
+  returns(id: string): void {
+    const { save } = this, { before } = save; if (save.tracked !== id) return; const q = before && before !== id ? this.book.get(before) : null; if (q && !this.done(q.id) && !this.late(q.id) && (save.on[q.id] ? this.ready(this.step(q.id)!) : this.open(q))) return this.sets(q.id);
+    const row = (save.row ?? 0) + 1, next = save.his === id && row < ROW ? this.near?.(id) ?? null : null; this.sets(next); if (next) { save.his = save.led = next; save.row = row; } else { delete save.his; delete save.led; delete save.row; }
+  }
 
   // ---------------------------------------------------------------- moving on
   start(id: string): boolean {
@@ -223,6 +239,7 @@ export function readStory(raw: unknown, book: Book): StorySave {
   out.flags = strings(o.flags);
   out.carry = strings(o.carry);
   out.tracked = typeof o.tracked === 'string' ? o.tracked : null; if (typeof o.before === 'string') out.before = o.before;
+  if (typeof o.his === 'string') out.his = o.his; if (typeof o.led === 'string') out.led = o.led; if (typeof o.row === 'number' && o.row > 0) out.row = Math.floor(o.row); if (Array.isArray(o.aside)) out.aside = strings(o.aside);
   for (const [id, step] of Object.entries(bag(o.on))) {
     if (typeof step !== 'string' || out.over.some((y) => y.id === id)) continue;
     const q = book.get(id);

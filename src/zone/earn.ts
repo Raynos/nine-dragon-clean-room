@@ -2,7 +2,7 @@
 // the same camp each have the whole of it.
 import { Rng } from '../core/rng';
 import type { Person } from './parts/person';
-import { errand, foePay, levelAt, MAX_LEVEL, mission, pocket, toNext, WORTH, type Pay, type Rank } from './pay';
+import { errand, firstPart, foePay, levelAt, MAX_LEVEL, mission, pocket, toNext, WORTH, type Pay, type Rank } from './pay';
 import type { Quest } from './quest';
 
 export type Earned = Pay & { levels: number };
@@ -48,6 +48,8 @@ export class Earner {
   }
   /** something as long as a side story, a job or an event, that is no quest */
   errand(kind: 'side' | 'job' | 'event' | 'contract', /** as much as so many of them */ times = 1): Earned { const { xp, coins } = errand(kind, this.person.level); return this.take({ xp: xp * times, coins: coins * times }); }
+  /** the first part of a side story, which then waits for a mission */
+  part(): Earned { return this.take(firstPart(this.person.level)); }
   /** the end of a quest. For a main mission, with whatever its foes still had */
   over(q: Quest): Earned {
     if (q.kind !== 'main') return this.errand(q.kind);

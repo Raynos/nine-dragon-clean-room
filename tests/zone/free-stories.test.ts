@@ -1,7 +1,7 @@
 // Which side stories somebody meets who doesn't follow the main quest, and which wait for it (the lead, 24 December 2026).
 import { describe, expect, it } from 'vitest';
 import { story as book } from '../../src/zone/book';
-import { early, listed, offered, placeOf, waitsFor } from '../../src/zone/open/later';
+import { early, listed, NEXT, nextOf, offered, placeOf, waitsFor } from '../../src/zone/open/later';
 import { shownLevel } from '../../src/zone/quest';
 import { newStory, Quests, readStory } from '../../src/zone/quests';
 import { lies } from '../../src/zone/stories/lies';
@@ -56,6 +56,20 @@ describe('the side stories without the main quest', () => {
     const his = sets(); his.track(null); his.returns(other); expect(his.save.tracked, 'he has chosen anew: that counts').toBe(null);
     const past = sets(); past.save.over.push({ id: chosen, how: 'done' }); past.returns(other); expect(past.save.tracked, 'nothing left to do there').toBe(null);
     const plain = at(2); plain.start(other); plain.turns(other); plain.returns(other); expect(plain.save.tracked).toBe(null);
+  });
+  it('after one he chose himself the arrow goes on to the nearest other one, three in a row at most, and to none he has turned away from', () => {
+    const [a, b, c, d] = ['seven-doors', 'the-odds', 'the-long-hour', 'the-goddess-wants-duck'] as const, over = (q: Quests, id: string): void => { q.save.over.push({ id, how: 'done' }); q.returns(id); }, asked: string[] = [];
+    const sets = (order: readonly string[]): Quests => { const q = at(2); q.near = (not) => { asked.push(not); return order.find((x) => x !== not && !q.done(x) && !q.save.aside?.includes(x)) ?? null; }; return q; };
+    const q = sets([b, c, d]); q.track(a); over(q, a); expect(q.save.tracked).toBe(b); q.turns(b); over(q, b); expect(q.save.tracked).toBe(c); over(q, c); expect(q.save.tracked, 'the main quest again').toBeNull(); expect(asked).toEqual([a, b]); expect([q.save.his, q.save.led, q.save.row]).toEqual([undefined, undefined, undefined]);
+    q.track(d); over(q, d); expect(asked.at(-1), 'chosen anew: a new row').toBe(d);
+    const met = sets([b]); met.turns(a); over(met, a); expect(met.save.tracked, 'it only began on his way').toBeNull();
+    const back = sets([d]); back.track(a); back.turns(b); over(back, b); expect(back.save.tracked, 'what he had chosen goes before the nearest').toBe(a); over(back, a); expect(back.save.tracked).toBe(d);
+    const not = sets([b, c]); not.track(a); over(not, a); expect(not.save.tracked).toBe(b); not.track(null); expect(not.save.aside).toEqual([b]); not.track(d); over(not, d); expect(not.save.tracked, 'not the one he turned away from').toBe(c); not.track(b); expect(not.save.aside, 'he wants it after all').toEqual([c]);
+    const kept = readStory(JSON.parse(JSON.stringify(not.save)), book()); expect([kept.his, kept.aside]).toEqual([b, [c]]); const none = at(2); none.track(a); over(none, a); expect(none.save.tracked, 'nobody knows where they lie').toBeNull();
+  });
+  it('the nearest is the nearest on foot, within two hundred metres', () => {
+    const p = (x: number) => ({ x, y: 0, z: 0 }), him = p(0), all = [{ id: 'behind a wall', at: p(20) }, { id: 'near', at: p(60) }, { id: 'far', at: p(150) }], walk = (_: unknown, b: { x: number }): number | null => (b.x === 20 ? 190 : b.x);
+    expect(nextOf(him, all, walk)).toBe('near'); expect(nextOf(him, all.slice(0, 1), walk)).toBe('behind a wall'); expect(nextOf(him, [{ id: 'too far', at: p(NEXT + 1) }], walk)).toBeNull(); expect(nextOf(him, all, () => null)).toBeNull(); expect(nextOf(him, all, () => NEXT + 1)).toBeNull(); expect(nextOf(him, [], walk)).toBeNull();
   });
   it('each of them can say where it begins, so that the log can show him the way there, and lies in a file of its name', () => {
     for (const id of Object.keys(FREE)) { const s = Object.entries(files).find(([p]) => p.endsWith(`/${id}.ts`))?.[1].story; expect(s?.quest, id).toBe(id); expect(placeOf(s!, book().get(id)), id).toMatchObject({ x: expect.any(Number), y: expect.any(Number), z: expect.any(Number) }); }

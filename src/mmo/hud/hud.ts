@@ -176,7 +176,14 @@ export class Hud {
       if (n.type === 'task') for (let i = this.toasts.length; i--; ) { const t = this.toasts[i]!; if (t.type === 'task' && t.name === n.name) this.toasts.splice(i, 1); }
       if (small) return; this.since.set(n, this.clock); this.news.tells(n, this.clock, this.mmo.area?.id ?? null); this.toasts.push(n); }
   }
+  /** what is left to do after a side story, and the text itself while it stands there: its metres are those of the tracker, and the way on foot is known a moment later */
+  private under: HTMLElement | null = null;
+  private after(n: Note): string | null {
+    if (n.type !== 'task') return null; const { mmo, fight } = this, q = mmo.quests.find((x) => x.id === mmo.followed && x.kind === 'side' && x.state !== 'done' && x.state !== 'later' && !x.rests && x.name !== n.name), him = fight?.hero.pos;
+    return others(n, mmo.quests, this.input.device === 'touch' ? '' : press('log', this.input.device, settings.keys).caps.at(-1) ?? '', q?.at && him ? { name: q.name, far: mmo.metres(q.at, him) } : null);
+  }
   private drawLog(dt: number): void {
+    if (this.under && this.stands) { const text = this.after(this.stands); if (text) say(this.under, text); }
     this.clock += dt; const old = (n: Note): boolean => this.news.gone(n, this.clock, this.mmo.area?.id ?? null, this.mmo.tasks); this.toasts = this.toasts.filter((n) => !old(n)); if (this.stands && old(this.stands)) this.toastLeft = Math.min(this.toastLeft, 0);
     // (on glass there is no room for it to stay)
     const glass = this.input.device === 'touch'; this.log.classList.toggle('has', !glass && this.lines.length > 0); for (const l of [...this.lines]) { l.left -= dt; l.el.classList.toggle('old', l.left < 0); l.el.classList.toggle('goes', glass && l.left < 1); if (glass && l.left <= 0) { l.el.remove(); this.lines.splice(this.lines.indexOf(l), 1); } }
@@ -187,7 +194,7 @@ export class Hud {
       : n.type === 'zone' ? [h('strong', warns(n.foes) ? 'above' : '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', warns(n.foes) ? 'above' : '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`), ...(n.foes ? [h('small', warns(n.foes) ? 'above' : '', SAYS[n.foes])] : [])] : [])]
         : n.type === 'found' ? [h('small', '', n.word), h('strong', '', n.name), ...(n.of ? [h('span', '', `${n.have ?? 0} of ${n.of} found`)] : [])]
         : n.type === 'beaten' ? [h('strong', '', 'Beaten'), h('span', '', 'You keep your coins and your things')]
-          : n.type === 'task' ? [h('small', '', titled(n)), h('strong', '', n.name), ...[others(n, this.mmo.quests, this.input.device === 'touch' ? '' : press('log', this.input.device, settings.keys).caps.at(-1) ?? '')].flatMap((x) => (x ? [h('span', '', x)] : []))] : [];
-    this.stands = n; this.mmo.banner = true; this.toast.className = `mmo-toast on ${n.type}`; this.toast.replaceChildren(...rows); this.toastLeft = n.type === 'level' ? 3.4 : 2.8;
+          : n.type === 'task' ? [h('small', '', titled(n)), h('strong', '', n.name), ...[this.after(n)].flatMap((x) => (x ? [h('span', '', x)] : []))] : [];
+    this.stands = n; this.mmo.banner = true; this.toast.className = `mmo-toast on ${n.type}`; this.toast.replaceChildren(...rows); this.under = n.type === 'task' ? this.toast.querySelector('span') : null; this.toastLeft = n.type === 'level' ? 3.4 : 2.8;
   }
 }

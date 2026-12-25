@@ -64,6 +64,7 @@ export interface Ground {
   /** counters where nobody of the place stands: the shops bring a keeper of their own to `<id>-keeper` (src/zone/shops/stand.ts) */ keepers?: readonly string[];
   /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them (while the story doesn't lead that high: reach.ts). A part does as its district says on the map (tests/zone/titles.test.ts) */ fixed?: true;
   /** A dungeon: each gang keeps to its own part and hears nothing of the next one's fight, and whoever is beaten stays away until he comes another time */ closed?: true;
+  /** s until a contract of it hangs there again; AGAIN if it doesn't say */ again?: number; /** The contracts of the street beside it: the two never rest both. When the last of all is paid here, the one there that would come first is there at once */ beside?: readonly string[];
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[]; /** where work hangs out: after the first contract, which comes by itself, he chooses the next one here. Left out: they all come by themselves */ board?: Vec;
   /** Middles of more quiet ground: within ten metres nobody waits for him, and nobody follows him in. Its stops and counters are quiet by themselves (`quietOf`) */ quiet?: readonly Vec[]; /** where its smith buys and sells */ smith?: Vec;
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
@@ -289,7 +290,9 @@ export class Grounds {
     const { save: s } = this, on = this.on(job); if (!on) return; on.have = Math.min(job.of, on.have + n); this.soon(); if (on.have < job.of) return; delete s.on[this.key(job)]; this.pays(job);
   }
   private pays(job: Job): void {
-    const { visit, save: s } = this; s.done++; s.paid[job.id] = visit.city.clock.now + AGAIN; this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('contract', job.pays), `Contract: ${job.name}`); if (s.done % PRIZE === 0) this.haul.prize(); if (job.chain?.reward) this.haul.reward(job.chain.reward);
+    const { visit, save: s } = this; s.done++; const { now } = visit.city.clock, { jobs, again = AGAIN, beside } = this.ground, due = (id: string): number => (s.paid[id] ?? 0) - now; s.paid[job.id] = now + again;
+    /* (two contracts there and three here, and after five minutes both streets by the square had nothing for ten) */ if (beside && [...jobs.map((j) => j.id), ...beside].every((id) => due(id) > 0)) s.paid[[...beside].sort((a, b) => due(a) - due(b))[0]!] = now;
+    this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('contract', job.pays), `Contract: ${job.name}`); if (s.done % PRIZE === 0) this.haul.prize(); if (job.chain?.reward) this.haul.reward(job.chain.reward);
   }
   /** a rare is there while the city says so. Whoever is fighting it goes on fighting it */
   private rounds(): void { for (const r of this.ground.rares) this.round(r); }

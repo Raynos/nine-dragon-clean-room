@@ -22,6 +22,7 @@ it('calls a mission a mission, a side story a story, and only a job from the boa
 });
 it('says under a side story that is over or rests how many others he could begin, and nothing under anything else', () => {
   const at = { x: 0, y: 0, z: 0 }, all = [{ kind: 'side', state: 'new', at }, { kind: 'side', state: 'new', at }, { kind: 'side', state: 'later', at }, { kind: 'side', state: 'new' }, { kind: 'main', state: 'new', at }];
-  expect(others({ what: 'rests', of: 'story' }, all, 'J')).toBe('2 more stories in the log: J'); expect(others({ what: 'done', of: 'story' }, all.slice(1), '')).toBe('1 more story in the log'); expect(others({ what: 'done', of: 'story' }, [], 'J')).toBeNull();
+  expect(others({ what: 'rests', of: 'story' }, all, 'J'), 'also one of which nobody knows yet where it begins').toBe('3 more stories in the log: J'); expect(others({ what: 'done', of: 'story' }, all.slice(2), '')).toBe('1 more story in the log');
+  expect(others({ what: 'done', of: 'story' }, all, 'J', { name: 'The Odds', far: 90 })).toBe('Next: The Odds, 90 m. Main quest: J'); expect(others({ what: 'done', of: 'story' }, all, '', { name: 'The Odds', far: 90 })).toBe('Next: The Odds, 90 m. Main quest in the log'); expect(others({ what: 'done', of: 'mission' }, all, 'J', { name: 'The Odds', far: 90 })).toBeNull(); expect(others({ what: 'done', of: 'story' }, [], 'J')).toBeNull();
   for (const n of [{ what: 'new', of: 'story' }, { what: 'done', of: 'mission' }, { what: 'done' }]) expect(others(n, all, 'J')).toBeNull();
 });
