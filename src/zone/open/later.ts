@@ -2,7 +2,7 @@
 // who goes his own way thinks that there is nothing here for him. Those he can begin stand under "To be had", with their district. What the story is about is said nowhere. (Those that wait for nothing but his level have nobody there yet, and stand on no list.)
 import { SHEETS } from '../../mmo/hud/city-map';
 import type { Vec } from '../../core/hook';
-import type { Quest as Logged } from '../../mmo/state';
+import type { Mmo, Quest as Logged } from '../../mmo/state';
 import { comes } from '../comes';
 import type { Part } from '../open';
 import { type Quest, shownLevel } from '../quest';
@@ -25,6 +25,8 @@ export const listed = (quests: Quests, at: Spots = {}): readonly Logged[] => que
 /** Those he can begin now, wherever in the city they are to be had: with an ! on the map (mmo/hud/city-map.ts). Of what they are about nothing is said */
 export const offered = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.offers().filter((q) => q.kind === 'side').map((q) => entry(q, 'new', 'Somebody there has work for you', at[q.id]));
 /** where whoever has it to give stands, for those that no district's folder tells: by quest */ type Spots = Readonly<Record<string, Vec>>;
+/** Whoever gives it stands in the closed room he is in: there it begins, and no more at the door in the street. (On the landing of Three Bows, with her before him, the tracker sent him out again: "Go out first") */
+export const inRoom = ({ within, pins }: Pick<Mmo, 'within' | 'pins'>, at: Spots): Spots => { const all = within ? pins.filter((m) => m.kind === 'giver' && at[m.id] && within.holds(m.at)) : []; return all.length ? { ...at, ...Object.fromEntries(all.map((m) => [m.id, { x: m.at.x, y: m.at.y, z: m.at.z }])) } : at; };
 /** where a side story begins: its own word for it, its place, or that of its first goal */
 export const placeOf = (story: Story, quest: Quest | undefined): Vec | null => {
   if (quest?.kind !== 'side') return null; const { early, starts, places } = story, goal = quest.steps[0]!.goal, first = 'to' in goal ? goal.to : 'at' in goal ? goal.at : null, spot = early?.at ?? starts ?? places[quest.place] ?? (typeof first === 'string' ? places[first] : undefined);
@@ -72,7 +74,7 @@ export default {
         o.offers(here.filter((x) => x.on).map((x) => ({ id: `early-${x.quest.id}`, at: cast.get(x.story.giver).pos, reach: 2.3, word: 'Talk', shut: 'Not while they\'re after you', press: () => { quests.raise(asked(x.quest.id)); o.mmo.note({ type: 'say', text: x.story.early!.says }); o.soon(); } })));
         if (city) void finds(quests.save.tracked);
         /* (while he plays one he has chosen the others are asked where they begin, one at a time, so that it is known when this one is over) */ if (city && quests.save.his) { const q = quests.offers().find((x) => x.kind === 'side' && !at[x.id] && !sought.has(x.id)); if (q) void finds(q.id); }
-        if (!city) return; /* (what somebody in the district he is in says of his own story stands there already) */ const all = [...offered(quests, at).filter((q) => !o.mmo.quests.some((x) => x.id === q.id && x.lines[0]?.text !== q.lines[0]!.text)), ...listed(quests, at)], is = all.map((q) => q.id + q.state + q.area + !!q.at).join(); if (is !== said) { said = is; o.mmo.log('later', all); }
+        if (!city) return; /* (what somebody in the district he is in says of his own story stands there already) */ const spots = inRoom(o.mmo, at), all = [...offered(quests, spots).filter((q) => !o.mmo.quests.some((x) => x.id === q.id && x.lines[0]?.text !== q.lines[0]!.text)), ...listed(quests, at)], is = all.map((q) => q.id + q.state + q.area + (q.at ? `${Math.round(q.at.x)} ${Math.round(q.at.y)} ${Math.round(q.at.z)}` : '')).join(); if (is !== said) { said = is; o.mmo.log('later', all); }
       },
       end() { over = true; if (near && quests.near === near) quests.near = null; cast.stop(); props.stop(); if (city) o.mmo.log('later', []); },
     };

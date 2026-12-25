@@ -1,7 +1,7 @@
 // Which side stories somebody meets who doesn't follow the main quest, and which wait for it (the lead, 24 December 2026).
 import { describe, expect, it } from 'vitest';
 import { story as book } from '../../src/zone/book';
-import { early, listed, NEXT, nextOf, offered, placeOf, waitsFor } from '../../src/zone/open/later';
+import { early, inRoom, listed, NEXT, nextOf, offered, placeOf, waitsFor } from '../../src/zone/open/later';
 import { shownLevel } from '../../src/zone/quest';
 import { newStory, Quests, readStory } from '../../src/zone/quests';
 import { lies } from '../../src/zone/stories/lies';
@@ -84,4 +84,10 @@ describe('the side stories without the main quest', () => {
     expect(offered(at(1)).map((x) => x.id).sort()).toEqual(Object.keys(FREE).filter((id) => FREE[id]! <= 1).sort()); expect(lies('the-odds')).toBe('station-road'); expect(lies('the-dark-tour')).toBe('sparrow-town'); expect(sides.filter((s) => !lies(s.id)).map((s) => s.id).sort()).toEqual(['complaint-number-one', 'twelve-a-minute']);
     expect(q.start('the-odds')).toBe(true); expect(offered(q).some((x) => x.id === 'the-odds')).toBe(false);
   });
+});
+// (24 December 2026: on the landing of Three Bows, with the bride's mother before him, the tracker sent him out again, for the story still began at the door in the street)
+it('begins where its giver stands, if he is in the closed room with her', () => {
+  const door = { x: -17.5, y: 250.1, z: 125.7 }, her = { x: 1.9, y: 268.5, z: 108.6 }, within = { door: { x: 1, y: 268.5, z: 116 }, holds: (p: { y: number }) => p.y > 266 }, at = { 'three-bows': door, 'the-odds': door }, mark = (where: typeof door, kind: 'giver' | 'goal' = 'giver') => ({ id: 'three-bows', kind, at: where, name: '' });
+  expect(inRoom({ within, pins: [mark(her)] }, at)).toEqual({ 'three-bows': her, 'the-odds': door }); expect(inRoom({ within: null, pins: [mark(her)] }, at)).toBe(at);
+  expect(inRoom({ within, pins: [mark(door)] }, at), 'a mark outside the room').toBe(at); expect(inRoom({ within, pins: [mark(her, 'goal')] }, at)).toBe(at); expect(inRoom({ within, pins: [{ ...mark(her), id: 'else' }] }, at)).toBe(at);
 });
