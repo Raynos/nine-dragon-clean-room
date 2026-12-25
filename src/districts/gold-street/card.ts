@@ -17,6 +17,7 @@ export const card: Card = {
   covers: stair,
   // plain counters, slats and cloths at the foot of the walls, where stalls and shops stand now
   gone: [{ min: { x: -148.6, y: Y - .06, z: -193.9 }, max: { x: -143.4, y: HEAD + 4.6, z: -109 } }, { min: { x: -156.4, y: Y - .06, z: -192 }, max: { x: -151.4, y: HEAD + 4.6, z: -109 } }],
+  /* the city's awnings over the stair at x -135, one on every storey, 1.8 m above its lower steps: he stopped under each of them and got no further down */ unpainted: [{ min: { x: -137.7, y: 266.3, z: -173 }, max: { x: -134, y: 323, z: -172.8 } }],
   ways: [{ at: { x: ROAD.x, y: ROAD.y, z: ROAD.z }, facing: ROAD.facing, wide: ROAD.wide, high: 3.2, over: 4, to: 'north-road' }, { at: { x: YARDS.x, y: YARDS.y, z: YARDS.z }, facing: YARDS.facing, wide: YARDS.wide, high: 2.6, over: 3, to: 'cliff-stair' }],
   open: true, stops: { stop: 'Gold Street' },
   spots: {
