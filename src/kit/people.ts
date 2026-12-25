@@ -3,7 +3,7 @@
 //
 // Cost: all the bodies of a K7 room together, Ren Tao and four to six others, 1.0 to 1.4 ms in the middle and 2.1 ms one picture in
 // twenty (desktop, 22 December, under the timing lock, with other work on the machine); 0.7 ms on the phone tier. 2 to 4 draws a pass each.
-import { type BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Matrix4, Mesh, MeshStandardNodeMaterial, Quaternion, Vector3 } from 'three/webgpu';
+import { type BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Matrix4, Mesh, MeshStandardNodeMaterial, type Object3D, Quaternion, Vector3 } from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import { SEAT, type RideHow } from '../hero/anim/loads';
 import { COURIER_OUTFIT, type Outfit, type RGB } from '../hero/garments';
@@ -70,8 +70,11 @@ export function setDown(who: Hero, at: Vec, facing: number): void {
 const GRIPS: Record<RideHow, readonly [readonly number[], readonly number[]]> = {
   onBack: [[-0.05, 0.27, 0.19], [0.05, 0.31, 0.17]], onArmL: [[0.14, 0.12, 0.17], [-0.06, 0.36, -0.13]], onArmR: [[0.06, 0.36, -0.13], [-0.14, 0.12, 0.17]], across: [[0.02, 0.14, 0.2], [-0.1, 0.36, -0.12]],
 };
+const _none = new Matrix4(), _looks = new Vector3();
 /** Puts a carried body on whoever carries it, after that one was drawn. `reach`: the free hand goes out, 0 to 1 */
 export function seat(who: Hero, on: Hero, how: RideHow, facing: number, dt: number, reach = 0, wind: Vec | null = null): void {
+  // (all this is reckoned in the city's metres. Whoever hangs in a place that lies in the city somewhere else, or turned, is put down in the city for it and hung back: else they were moved once more so far, and sat on nobody)
+  const own = who.group?.parent; if (own?.parent) { own.updateWorldMatrix(true, false); if (!own.matrixWorld.equals(_none)) { let all: Object3D = own; while (all.parent) all = all.parent; all.add(who.group); own.getWorldDirection(_looks); seat(who, on, how, facing + Math.atan2(_looks.x, _looks.z), dt, reach, wind); own.attach(who.group); return; } }
   on.bones[on.rig.id.chest].matrixWorld.decompose(_p, _q, _s);
   const at = SEAT[how].at, k = on.rig.m.H / 1.75;
   // (a smaller body sits nearer: its own hips and thighs are thinner)
