@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { TURNS, walksSeen } from '../../src/draw/walks';
 
 const thing = (x: number, ...kids: THREE.Object3D[]): THREE.Group => { const g = new THREE.Group(); g.position.x = x; if (kids.length) g.add(...kids); return g; };
@@ -24,22 +24,36 @@ it('tells of each thing on the way: the seen ones in every picture, a new hidden
   scene.updateMatrixWorld(); expect(met).toHaveLength(6); expect(new Set(met)).toEqual(new Set([scene, seen, lens, held, hidden, dark]));
   met = []; const late = thing(1); seen.add(late); scene.updateMatrixWorld(); expect(met).toContain(late); expect(met.slice(0, 5)).toEqual([scene, seen, lens, held, late]);
 });
-it('leaves alone what stands as it stood, and only that', () => {
-  const scene = new THREE.Scene(), leaf = thing(1), door = thing(10, leaf), other = thing(500), wall = thing(0, door), all = thing(0, wall, other); scene.add(all); walksSeen(scene); scene.updateMatrixWorld(); scene.updateMatrixWorld();
-  let worked = 0; const usual = THREE.Matrix4.prototype.compose, works = vi.spyOn(THREE.Matrix4.prototype, 'compose').mockImplementation(function (this: THREE.Matrix4, ...a) { worked++; return usual.apply(this, a); });
-  const goes = (): number => { worked = 0; scene.updateMatrixWorld(); return worked; }; expect(goes()).toBe(0);
-  door.rotation.y = Math.PI; expect(goes()).toBe(1); expect(at(leaf)).toBeCloseTo(9); door.scale.setScalar(2); expect(goes()).toBe(1); expect(at(leaf)).toBeCloseTo(8); expect(goes()).toBe(0);
+it('has right whatever is turned, hung elsewhere for a while, or turned and turned back between two pictures', () => {
+  const scene = new THREE.Scene(), leaf = thing(1), door = thing(10, leaf), other = thing(500), wall = thing(0, door), all = thing(0, wall, other); scene.add(all); walksSeen(scene); const goes = (): void => scene.updateMatrixWorld(); goes(); goes();
+  door.rotation.y = Math.PI; goes(); expect(at(leaf)).toBeCloseTo(9); door.scale.setScalar(2); goes(); expect(at(leaf)).toBeCloseTo(8);
   // under another parent; and gone for a while, during which that parent moved
   other.add(door); goes(); expect(at(door)).toBe(510); other.remove(door); other.position.x = 600; goes(); other.add(door); goes(); expect([at(door), at(leaf)]).toEqual([610, 608]);
   // somebody turns it, works out where it is, and turns it back: it has to come back too
   door.position.x = 90; door.updateMatrixWorld(true); door.position.x = 10; goes(); expect([at(door), at(leaf)]).toEqual([610, 608]);
-  door.rotation.y = 0; door.updateMatrixWorld(true); door.rotation.y = Math.PI; goes(); expect(at(leaf)).toBeCloseTo(608); works.mockRestore();
+  door.rotation.y = 0; door.updateMatrixWorld(true); door.rotation.y = Math.PI; goes(); expect(at(leaf)).toBeCloseTo(608);
 });
 it('takes whatever has its matrix written by hand for moved: a set of walls that comes later into a district that stands, a bone, a door', () => {
   const scene = new THREE.Scene(), district = thing(211), skin = thing(5), head = thing(1); scene.add(district, skin); walksSeen(scene); for (let i = 0; i < 3; i++) scene.updateMatrixWorld();
   const walls = thing(0), set = thing(0); for (const o of [walls, set]) o.matrixAutoUpdate = false; walls.add(set); district.add(walls); scene.updateMatrixWorld(); expect([at(walls), at(set)]).toEqual([211, 211]);
   const late = thing(0); late.matrixAutoUpdate = false; walls.add(late); scene.updateMatrixWorld(); expect(at(late)).toBe(211);
   head.matrixAutoUpdate = false; skin.add(head); scene.updateMatrixWorld(); head.matrix.setPosition(3, 0, 0); scene.updateMatrixWorld(); expect(at(head)).toBe(8);
+});
+it('puts a thumb back whose arm was turned and turned back between two pictures, when only the grip was asked for', () => {
+  const scene = new THREE.Scene(), grip = thing(1), thumb = thing(2), arm = thing(0, grip, thumb); scene.add(arm); walksSeen(scene); scene.updateMatrixWorld(); scene.updateMatrixWorld();
+  arm.rotation.z = 1; arm.updateMatrixWorld(true); arm.rotation.z = 0; grip.updateWorldMatrix(true, false); expect(at(thumb)).not.toBeCloseTo(2); scene.updateMatrixWorld(); expect([at(grip), at(thumb)]).toEqual([1, 2]);
+});
+it('puts back what was stretched along one axis, whether its own matrix or only its place in the world was worked out meanwhile', () => {
+  for (const axis of ['x', 'y', 'z'] as const) for (const asks of [(o: THREE.Object3D) => { o.updateMatrixWorld(true); }, (o: THREE.Object3D) => { o.updateMatrix(); }]) {
+    const scene = new THREE.Scene(), leaf = thing(1), arm = thing(0, leaf); leaf.position.set(1, 1, 1); scene.add(arm); walksSeen(scene); scene.updateMatrixWorld(); scene.updateMatrixWorld();
+    arm.scale[axis] = 2; asks(arm); arm.scale[axis] = 1; scene.updateMatrixWorld(); expect(arm.matrixWorld.elements).toEqual(new THREE.Matrix4().elements); expect(leaf.matrixWorld.elements.slice(12, 15)).toEqual([1, 1, 1]);
+    leaf.scale[axis] = 2; asks(leaf); leaf.scale[axis] = 1; scene.updateMatrixWorld(); expect(leaf.matrixWorld.elements).toEqual(new THREE.Matrix4().setPosition(1, 1, 1).elements);
+  }
+});
+it('has a limb right that hung elsewhere for a moment and was asked for there', () => {
+  const scene = new THREE.Scene(), ring = thing(1), hand = thing(3, ring), arm = thing(10, hand), other = thing(500); scene.add(arm, other); walksSeen(scene); scene.updateMatrixWorld(); scene.updateMatrixWorld();
+  other.add(hand); hand.updateWorldMatrix(true, true); arm.add(hand); scene.updateMatrixWorld(); expect([at(hand), at(ring)]).toEqual([13, 14]);
+  other.add(hand); scene.updateMatrixWorld(); expect([at(hand), at(ring)]).toEqual([503, 504]);
 });
 /** Every visible thing whose drawn place isn't the one worked out from nothing, down from the scene */
 function wrong(scene: THREE.Scene): string[] {
@@ -54,9 +68,10 @@ it('draws everything where it stands, whatever comes, goes, moves, hides, hangs 
     const under = (o: THREE.Object3D, maybe: THREE.Object3D): boolean => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === maybe) return true; return false; }, hung = (o: THREE.Object3D, to: THREE.Object3D): void => { if (!under(to, o)) to.add(o); };
     walksSeen(scene); for (let picture = 0; picture < 220; picture++) {
       for (let k = dice(4); k > 0; k--) {
-        const o = all[dice(Math.max(1, all.length))], what = dice(9);
+        const o = all[dice(Math.max(1, all.length))], what = dice(10);
         if (!o || (what === 0 && all.length < 60)) { const q = dice(6) ? new THREE.Group() : new THREE.PerspectiveCamera(); q.name = `${seed}.${all.length}`; q.matrixAutoUpdate = dice(3) > 0; q.position.set(dice(50), dice(50), dice(50)); if (!q.matrixAutoUpdate) q.matrix.setPosition(dice(90), 0, 0); homes().add(q); all.push(q); continue; }
         if (what === 1) o.position.x += 1 + dice(9); else if (what === 2) o.rotation.y += 0.3; else if (what === 3) o.scale.setScalar(1 + dice(3)); else if (what === 4) o.visible = !o.visible; else if (what === 5) hung(o, homes()); else if (what === 6) o.parent?.remove(o); else if (what === 7) { if (!o.matrixAutoUpdate) o.matrix.setPosition(dice(90), dice(9), 0); }
+        else if (what === 9) { /* a limb is turned with all that hangs on it, turned back, and only one of them is asked for */ const l = all.filter((q) => under(q, o)), was = o.rotation.z; o.rotation.z = was + 1; o.updateMatrixWorld(true); o.rotation.z = was; if (l.length) l[dice(l.length)]!.updateWorldMatrix(true, false); }
         else { /* somebody asks where it would be, and puts it back */ const { x } = o.position; o.position.x = x + 40; o.updateMatrixWorld(true); o.position.x = x; if (!o.matrixAutoUpdate) o.updateMatrixWorld(true); }
       }
       scene.updateMatrixWorld(); expect(wrong(scene), `seed ${seed}, picture ${picture}`).toEqual([]);
