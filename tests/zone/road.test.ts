@@ -83,3 +83,13 @@ it('never sends him over an edge while the floors haven\'t answered', async () =
   }
   expect(over).toEqual([]); /* (and it still leads him off the platform) */ expect(came).toBeGreaterThan(12);
 }, 60_000);
+// (on the main tower's stair, in nobody's box: 590 m in one load and 720 m by way of The Well in the next, 25 December 2026)
+it('tells the same way from the same place, wherever he was before', async () => {
+  const stair = { x: -18.7, y: 129.05, z: 27.5 }, goal = { x: -8.9, y: 249.05, z: 74.7 }, said = new Set<string>(); let least = Infinity;
+  for (const was of [null, spot('dragon-gate', 'stop'), spot('low-bridge', 'stop'), spot('kitchen-line', 'stop')]) {
+    const pos = { ...(was ?? stair) }, mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
+    const run = await part.begin({ game: { hero: { pos, grounded: true } }, mmo, fight: { nav }, visit: { quests: { done: () => false } } } as never);
+    run!.tick!(1); Object.assign(pos, stair); run!.tick!(1); const [r] = mmo.roads; least = r!.long; said.add(`${Math.round(r!.long)} ${r!.name}`); run!.end?.();
+  }
+  expect([...said]).toEqual([`${Math.round(least)} The Well`]); expect(least).toBeLessThan(700);
+});
