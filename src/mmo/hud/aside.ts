@@ -16,6 +16,11 @@ export function aside(x: number, y: number, box: Frame | null, mid: { x: number;
   if (!stands || !may) return stands || !may ? o : at(back, -1);
   return out - (was === 1 ? KEEPS : 0) <= back - (was === -1 ? KEEPS : 0) ? o : at(back, -1);
 }
+/** Out from under a large title: straight over it or under it, whichever is nearer. On an upright phone it is nearly as wide as the picture, and along the line from the middle a mark went to the edge of it */
+export function clearOfTitle(x: number, y: number, box: Frame, was: -1 | 0 | 1 = 0): Moved {
+  const t = box.top - TALL - AIR, b = box.bottom + TALL + AIR; if (x <= box.left - HALF || x >= box.right + HALF || y <= t || y >= b) return { x, y, way: 0 };
+  return y - t - (was === -1 ? KEEPS : 0) <= b - y - (was === 1 ? KEEPS : 0) ? { x, y: t, way: -1 } : { x, y: b, way: 1 };
+}
 
 /** where a sign stands beside a boss: left or right of him at his shoulder, or lower, on that side of the hero */ export type Beside = 'left' | 'right' | 'low left' | 'low right';
 /** Upright on a phone a sign over a boss's head lay on that head and on the arm he has raised, which is just what is to be read. There it stands beside him, its upper edge at his shoulder: on the side

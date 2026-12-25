@@ -1,6 +1,6 @@
 // The mark over the goal gives way to a caption, and only to one that is open.
 import { expect, it } from 'vitest';
-import { aside, besideHim } from '../../src/mmo/hud/aside';
+import { aside, besideHim, clearOfTitle } from '../../src/mmo/hud/aside';
 
 // an upright phone, 390 x 844, with the caption where it was measured
 const box = { left: 40, right: 350, top: 317, bottom: 376 }, mid = { x: 195, y: 435 }, room = { left: 26, right: 364, top: 83, bottom: 789 };
@@ -25,6 +25,11 @@ it('does not jump to and fro over the middle of the box', () => {
 it('goes outwards where the caption stands over the middle itself, and stays in the picture where there is no room outside', () => {
   const over = { left: 40, right: 350, top: 400, bottom: 470 }; expect(aside(195, 420, over, mid, room).way).toBe(1);
   const low = { left: 16, right: 374, top: 700, bottom: 780 }; expect(aside(195, 770, low, mid, room)).toMatchObject({ way: -1, y: 670 });
+});
+it('goes straight over or under a large title, never sideways, and keeps the side it took', () => {
+  const title = { left: 34, right: 357, top: 338, bottom: 409 };
+  for (let x = 26; x <= 364; x += 13) for (let y = 300; y <= 450; y += 5) { const p = clearOfTitle(x, y, title); expect(p.x).toBe(x); expect(p.y + 26 <= title.top || p.y - 26 >= title.bottom, `${x} ${y}`).toBe(true); expect(Math.abs(p.y - y)).toBeLessThanOrEqual(66); }
+  expect(clearOfTitle(195, 370, title, 1).way).toBe(1); expect(clearOfTitle(195, 377, title, -1).way).toBe(-1); expect(clearOfTitle(195, 500, title).way).toBe(0);
 });
 
 it('stands beside a boss on an upright phone, never on his head or on the hero, and stays there for the whole blow', () => {

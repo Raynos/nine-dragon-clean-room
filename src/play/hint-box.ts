@@ -23,7 +23,7 @@ export class HintBox {
   /** `signs`: on glass the buttons' own signs stand there, not their names */
   private words(way: WayId | undefined, say: string, p: ReturnType<typeof press> | null, on: Device, signs: boolean): (Node | string)[] {
     // (on glass the menu's button has no word on it, only its three bars)
-    const sign = on !== 'touch' ? null : way === 'menu' ? icon('menu') : signs && (way === 'jump' || way === 'dodge') ? deed(way) : null;
+    const sign = on !== 'touch' ? null : way === 'menu' ? icon('menu') : (signs || /* ("Jump", "Jump twice, then forward": the word stood there twice) */ say.startsWith(`${p?.caps[0]} `)) && (way === 'jump' || way === 'dodge') ? deed(way) : null;
     const caps = (p?.caps ?? []).map((c) => { const k = document.createElement('kbd'); if (sign) { k.className = 'sign'; k.innerHTML = sign; k.setAttribute('aria-label', c); } else k.textContent = c; return k; });
     // ("Hold the lamp" says it itself; and on glass the button's own word may be all there is to say)
     return [...(p?.hold && !/^hold /i.test(say) ? ['Hold'] : []), ...caps, ...(p?.caps.length === 1 && p.caps[0] === say ? [] : [Object.assign(document.createElement('span'), { textContent: say })])];

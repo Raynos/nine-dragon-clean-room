@@ -7,7 +7,7 @@ import type { Foe } from '../../foes/foe';
 import { h, put, say } from './dom';
 import type { Seen } from './hud';
 import { teaches, type Learned } from './answers';
-import { aside, besideHim, type Beside, type Frame } from './aside';
+import { aside, besideHim, clearOfTitle, type Beside, type Frame } from './aside';
 import { deed } from '../../ui/icons';
 import { answer, breathless, comesIn, endless, fights, holdsOnce, known, named, pressNow, skull, threat } from './target';
 
@@ -59,9 +59,9 @@ export class Over {
     else if (e.type === 'parry') this.number(e.at, e.precise ? 'Perfect parry' : 'Parried', 'word good'); else if (e.type === 'evade' && e.slip) this.number({ x: g.hero.pos.x, y: g.hero.pos.y + 1.7, z: g.hero.pos.z }, 'Dodged', 'word good'); else if (e.type === 'broken') this.number(over(e.foe), 'Staggered', 'word big');
   }
 
-  /** the boxes of what is being said and of what he can press (its words were under the arrow's metres), and how far (px) each of the goal's marks stands from its place because of it: it slides there, and back when nobody speaks */ private said: Frame[] = []; /** the box with his tasks */ private tasks: DOMRect | null = null; private readonly off = new Map<string, { x: number; y: number; way: -1 | 0 | 1 }>(); private dt = 0;
+  /** the boxes of what is being said and of what he can press (its words were under the arrow's metres), and how far (px) each of the goal's marks stands from its place because of it: it slides there, and back when nobody speaks */ private said: Frame[] = []; /** and that of a large title ("Mission done") */ private title: Frame | null = null; /** the box with his tasks */ private tasks: DOMRect | null = null; private readonly off = new Map<string, { x: number; y: number; way: -1 | 0 | 1 }>(); private dt = 0;
   private yields(s: { x: number; y: number }, cls: string): void {
-    const w = innerWidth, h = innerHeight, [l, r, t, b] = Math.min(w, h) < 500 ? SMALL : LARGE, o = this.off.get(cls) ?? { x: 0, y: 0, way: 0 as const }, ways = this.said.map((box) => aside(s.x, s.y, box, { x: w / 2, y: (t + h - b) / 2 }, { left: l, right: w - r, top: t * 0.7, bottom: h - b * 0.6 }, o.way)), to = ways.find((q) => q.way) ?? { x: s.x, y: s.y, way: 0 as const }, k = Math.min(1, this.dt * 14);
+    const w = innerWidth, h = innerHeight, [l, r, t, b] = Math.min(w, h) < 500 ? SMALL : LARGE, o = this.off.get(cls) ?? { x: 0, y: 0, way: 0 as const }, ways = this.said.map((box) => aside(s.x, s.y, box, { x: w / 2, y: (t + h - b) / 2 }, { left: l, right: w - r, top: t * 0.7, bottom: h - b * 0.6 }, o.way)), to = ways.find((q) => q.way) ?? (this.title ? clearOfTitle(s.x, s.y, this.title, o.way) : { x: s.x, y: s.y, way: 0 as const }), k = Math.min(1, this.dt * 14);
     this.off.set(cls, { x: o.x + (to.x - s.x - o.x) * k, y: o.y + (to.y - s.y - o.y) * k, way: to.way }); const n = this.off.get(cls)!; s.x += n.x; s.y += n.y;
   }
   /** where on the screen it is; `out`: not in the picture, and then it is the place at the edge on the way to it, and `turn` the way there (rad) */
@@ -122,7 +122,7 @@ export class Over {
   /** `under`: what lies on top of the picture and has to be read, such as the frame of whom he fights. No name stands on it or behind it, nor on a prompt */
   draw(dt: number, g: Seen, under: readonly HTMLElement[] = []): void {
     // (at once when a frame or a prompt comes, or says something else: it is often there for a moment only. The strip under the big bar, with a boss's blow on it, is one of them, and so is what is said)
-    this.dt = dt; const asks = [...document.querySelectorAll('.hint-box:not([hidden]), .mmo-cast.on, .caption.on, #count:not([hidden])')], is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; const box = document.querySelector('.mmo-track')?.getBoundingClientRect(); this.tasks = box && box.height > 4 ? box : null; this.said = [...document.querySelectorAll('.caption.on, .hint-box:not([hidden])')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); this.frames = [...[...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0), /* (on a phone held across the goals' box stands outside the round map's frame: a sign's name lay behind it) */ ...(this.tasks ? [this.tasks] : [])]; }
+    this.dt = dt; const asks = [...document.querySelectorAll('.hint-box:not([hidden]), .mmo-cast.on, .caption.on, #count:not([hidden])')], is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; const box = document.querySelector('.mmo-track')?.getBoundingClientRect(); this.tasks = box && box.height > 4 ? box : null; this.title = document.querySelector('.mmo-toast.on')?.getBoundingClientRect() ?? null; this.said = [...document.querySelectorAll('.caption.on, .hint-box:not([hidden])')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); this.frames = [...[...under, ...asks].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0), /* (on a phone held across the goals' box stands outside the round map's frame: a sign's name lay behind it) */ ...(this.tasks ? [this.tasks] : [])]; }
     // (as the camera stands now, not as it stood in the last picture)
     g.camera.updateMatrixWorld();
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };
