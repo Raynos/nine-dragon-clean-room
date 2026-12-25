@@ -40,6 +40,14 @@ describe('the village\'s wheel', () => {
     him.waits(1.2); const out = him.to(-178, -91); expect(out, JSON.stringify([him.hero.pos, ride().at, ride().doorAt, ride().aboard])).toBe(true); expect(him.to(-183.5, -89.4)).toBe(true); expect(him.to(-189.8, -88.6)).toBe(true); expect(him.to(-194, -88.4)).toBe(true); expect(him.y).toBeCloseTo(HIGH, 1); expect(ride().aboard).toBe(null);
   });
   it('comes for whoever waits at the other landing, and takes him down again', () => { const low = new Him(-178, LOW + .1, -91); expect(goes(low, 0)).toBeLessThan(12); const him = new Him(-178, HIGH + .1, -91); expect(goes(him, 1)).toBeLessThan(12); him.waits(1.2); expect(him.to(HEAD.x, HEAD.z)).toBe(true); goes(him, 0); expect(ride().at).toBe(0); him.waits(1.2); expect(him.to(-178, -91)).toBe(true); expect(him.y).toBeCloseTo(LOW, 1); });
+  it('keeps whoever it has brought down, however long he stands in it, and goes up again only when he has stepped out and in', () => {
+    const him = new Him(-178, HIGH + .1, -91); goes(him, 1); him.waits(1.2); expect(ride().stepOut, 'nobody has been brought').toBe(null); expect(him.to(HEAD.x, HEAD.z)).toBe(true); goes(him, 0); expect(ride().at).toBe(0);
+    const out = ride().stepOut!; expect(out.x, 'the way out is over the planks').toBeLessThan(ROW_END.x + .2); expect(out.y).toBeCloseTo(LOW, 1); him.waits(20); expect(ride().at).toBe(0); expect(ride().aboard).toBe(0);
+    him.leaps(0, 0, 3); him.waits(10); expect(ride().at, 'nor after a leap on the spot').toBe(0); expect(him.to(out.x, out.z)).toBe(true); him.waits(.5); expect(ride().stepOut).toBe(null); expect(him.to(FOOT.x, FOOT.z)).toBe(true); expect(goes(him, 1)).toBeLessThan(22); expect(ride().at).toBe(1);
+  });
+  it('does not set off while somebody is at his throat, and does when that is over', () => {
+    const him = new Him(-178, LOW + .1, -91); goes(him, 0); him.waits(1.2); rides.pressed = () => true; expect(him.to(FOOT.x, FOOT.z)).toBe(true); him.waits(12); expect(ride().at).toBe(0); rides.pressed = () => false; expect(goes(him, 1)).toBeLessThan(24); expect(ride().at).toBe(1);
+  });
   it('goes by itself when nobody waits: the wheel turns for whoever looks up', () => { const him = new Him(-184, HIGH + .1, -90.4), was = ride().at; expect(was).not.toBe(null); let t = 0; for (; t < 60 && ride().at === was; t += M.tick) him.step(); expect(t).toBeLessThan(45); });
   it('lets nobody fall: from the planks, from the first row\'s end, out of the basket on its way', () => {
     for (const [ax, az] of [[-176.6, -94.4], [-176.6, -87.6], [-177, -91], [-181, -94.4], [-181.4, -87.9]] as const) for (const [x, z] of [[1, 0], [0, 1], [0, -1], [.7, .7], [.7, -.7]] as const) { const him = new Him(ax, HIGH + .1, az); him.leaps(x, z, 1.8); expect(him.y, `the planks at ${ax}, ${az}, ${x}, ${z}`).toBeGreaterThan(HIGH - 1); }

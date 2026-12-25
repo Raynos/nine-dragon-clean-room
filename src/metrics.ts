@@ -107,7 +107,7 @@ export const METRICS = {
   liftSpeed: start(8, 'm/s', 'a fast city lift; the whole Throat Lift, 425 m, in about a minute'),
   liftAccel: start(3, 'm/s2', 'inference: twice a real one, for a game'),
   liftWait: start(1.5, 's', 'inference: stand in the cage this long and it goes'),
-  liftStay: start(6, 's', 'inference: time to get off before it goes on'),
+  liftStay: start(6, 's', 'inference: time to get off before it goes on to a stop further along; back it takes nobody'),
   railSpeed: start(20, 'm/s', 'V1 had 23; with a sprint down the train this stays under topSpeed'),
   railAccel: start(2.5, 'm/s2', 'V1 braked at 4.2; a hero stands in it'),
   railDwell: start(9, 's', 'V1'),

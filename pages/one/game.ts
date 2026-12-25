@@ -75,6 +75,8 @@ export class OneGame implements PlayedGame {
     let all: DeckFight | null = null;
     this.fight = new Fight({ place: this.place, hero: this.hero, level: told.level, seed: `one ${id}`, nav: (comes?.nav ?? this.deck ?? this.ways) as Nav, ready: comes && ((p) => comes.ready(p)), aboard: () => !!all?.aboard || !!this.aboard?.(), moved: () => { this.moves?.(); this.cam.ease(this.rides.tick(this.hero)); all?.moved(); this.hooks.moved(); this.way.tick(); } });
     this.way.fight = this.fight;
+    // (whoever is after him from far off, or from another floor, holds no lift up: with one who cannot get to him it would never go)
+    this.rides.pressed = () => { const { x, y, z } = this.hero.pos; return this.fight.foes.some((f) => f.alive && f.awake && Math.hypot(f.pos.x - x, f.pos.z - z) < 9 && Math.abs(f.pos.y - y) < 3); };
     if (this.deck) all = new DeckFight(this.fight, this.deck);
     this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
     const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';

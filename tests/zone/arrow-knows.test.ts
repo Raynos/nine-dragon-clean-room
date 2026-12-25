@@ -218,3 +218,9 @@ it.each([[164.3, 390.5, -127], [162.5, 390.5, -127.5], [163.9, 390.5, -127.8], [
 it.each([['round-hall', 2, 4.1, 21], ['black-streets', -49, 26, 121], ['kite-roofs', 175, 395.1, -109.5], ['last-stair', -208, 400, -186]] as const)('from any floor in %s it leads to mission 19 in Red Door: %f, %f, %f', async (_, x, y, z) => {
   const goal = { x: 170.1, y: 192.1, z: 61.7 }, r = await follows({ x, y, z }, goal); expect(gap(r.at, goal), JSON.stringify(r)).toBeLessThan(3.1);
 }, 60_000);
+// (mission 15, 25 December 2026: he stood in the village wheel's basket, which had brought him down, and it took him up again)
+it('leads out of a lift that has brought him and goes no further, before anything else', async () => {
+  const at = spot('village-wheel', 'lift'), out = { x: -176.9, y: 333.5, z: -91 }, lift = { wayOut: null, stepOut: out as { x: number; y: number; z: number } | null }, hero = { pos: { x: -174, y: 333.5, z: -90.6 }, grounded: true }, mmo = new Mmo(); mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at }]);
+  for (const id of nav.loaded) nav.drop(id); const round = new Wide(nav, ways, WIDE.reach); while (!round.tick(hero.pos)); const run = (await part.begin({ game: { hero, rides: { rides: [lift] } }, mmo, fight: { nav }, visit: { quests: { done: M8 } } } as never))!, looks = (): void => { for (let i = 0; i < 8; i++) { run.tick!(.25); nav.work(1e6); } };
+  looks(); expect(mmo.roads[0]!.at).toEqual(out); lift.stepOut = null; looks(); expect(gap(mmo.roads[0]!.at, out)).toBeGreaterThan(1); run.end!();
+}, 60_000);

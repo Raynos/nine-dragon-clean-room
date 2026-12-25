@@ -167,8 +167,11 @@ export class Ride {
   private wait = 0;
   /** it goes only because a rider stood in it: if they step off before it does, it stays */
   private unasked = false;
-  /** the hero rode in: give them time to get off before going on */
+  /** The hero rode in and has not been out of the car since. A lift goes on with them to a stop further along, after some time to get off, but it does not take them back: for that they step out and in again.
+   *  (The Hanging Village's basket took whoever was held up at its foot 60 m up again after 6 s, five times over, 25 December 2026) */
   private stayed = false;
+  /** Is somebody at the hero's throat? Then no lift sets off only because they stand in it. Whoever runs the fight says so (Rides) */
+  pressed: () => boolean = () => false;
   /** how the car under the hero moved in the last tick (m/s) */
   private readonly drift: Vec = { x: 0, y: 0, z: 0 };
 
@@ -360,7 +363,7 @@ export class Ride {
   /** out of the shaft he stands in: a place before the gate, on the floor of that stop. Null: he stands in none, or the car has no door there */
   get wayOut(): Vec | null {
     const i = this.inShaft, { car, stops } = this.spec, d = i === null ? undefined : car.doors[stops[i]!.doors?.[0] ?? 0]; if (i === null || !d) return null;
-    const l = Math.hypot(d.x, d.z) || 1; return fromCar(this.poseOf(0, this.stopS[i]!), { x: d.x / l * (car.hx + 2), y: 0, z: d.z / l * (car.hz + 2) });
+    return this.before(i, d);
   }
   /** a roof is solid under who is over it, and stays so until they are well down beside it */
   private lids(h: Mover, near: boolean): void {
@@ -375,14 +378,14 @@ export class Ride {
   private think(h: Mover): void {
     if (this.at === null || this.jammed) return;
     const on = this.aboard !== null;
-    if (!on && this.unasked) { this.to = null; this.unasked = false; }
+    if (this.unasked && (!on || this.pressed())) { this.to = null; this.unasked = false; this.wait = 0; }
     if (this.off !== null && this.off !== this.at && !this.track.loop && this.spec.kind === 'rail' && (on || this.waits(h.pos))) { this.dir = this.off > this.at ? 1 : -1; this.sight = this.dir; }
     if (this.to === null) {
       this.wait += DT;
       if (this.spec.kind === 'rail') { if (this.wait >= M.railDwell) this.to = this.next(); }
-      else if (on) { if (this.wait >= (this.choices.length > 1 ? CHOOSE : this.stayed ? M.liftStay : M.liftWait)) { this.to = this.next(); this.unasked = this.to !== null; } }
+      else if (on) { if (this.pressed()) this.wait = 0; else if (this.wait >= (this.choices.length > 1 ? CHOOSE : this.stayed ? M.liftStay : M.liftWait)) { this.to = this.stayed ? this.onward() : this.next(); this.unasked = this.to !== null; } }
       else {
-        this.wait = 0; this.stayed = false;
+        this.wait = 0; if (this.stayed && !this.holds(h.pos)) this.stayed = false;
         if (h.grounded) this.to = this.callFrom(h.pos);
       }
     }
@@ -393,6 +396,17 @@ export class Ride {
   private waits(p: Vec): boolean { const { at } = this.spec.stops[this.at!]; return Math.abs(p.y - at.y) < 2 && Math.hypot(p.x - at.x, p.z - at.z) < PLATFORM; }
   /** does it take its rider away from where they are to go? */
   get astray(): boolean { return this.aboard !== null && this.at === null && this.to !== null && this.off !== null && !this.track.loop && (this.stopS[this.to] > this.s) !== (this.stopS[this.off] > this.s); }
+  /** the next open stop the way it came, or null: whoever has just been brought is not taken back */
+  private onward(): number | null { if (this.track.loop) return this.next(); for (let k = this.at! + this.dir; k >= 0 && k < this.spec.stops.length; k += this.dir) if (this.isOpen(k)) return k; return null; }
+  /** is that place in one of its cars, whatever the hero does there: in a leap, or thrown on their back? */
+  private holds(p: Vec): boolean { const { hx, hz, lid, roof = 0 } = this.spec.car; return this.cars.some((c) => { const l = toCar(c.pose, p); return Math.abs(l.x) < hx && Math.abs(l.z) < hz && l.y > -0.5 && l.y < CABIN + (lid?.y ?? roof); }); }
+  /** Where one gets off a lift that has brought the hero and goes no further with them: a place before its door. Null: it goes on, they are not in it, or it has no door */
+  get stepOut(): Vec | null {
+    const { kind, car, stops } = this.spec; if (kind !== 'lift' || this.at === null || !this.stayed || this.to !== null || this.onward() !== null) return null;
+    const d = car.doors[stops[this.at]!.doors?.[0] ?? 0]; return d ? this.before(this.at, d) : null;
+  }
+  /** a place before that door of the car, as it stands at that stop: on the floor there */
+  private before(i: number, d: BoxCol): Vec { const { hx, hz } = this.spec.car, l = Math.hypot(d.x, d.z) || 1; return fromCar(this.poseOf(0, this.stopS[i]!), { x: d.x / l * (hx + 2), y: 0, z: d.z / l * (hz + 2) }); }
   /** the next open stop this way, then the other */
   private next(): number | null {
     const n = this.spec.stops.length, i = this.at!;
@@ -436,7 +450,7 @@ export class Ride {
     this.put();
     if (this.held <= 0 && d - go < 1e-4) {
       this.s = goal; this.at = this.to; this.to = null; this.v = 0; this.wait = 0;
-      this.stayed = this.aboard !== null;
+      this.stayed = this.aboard !== null || (near && this.holds(h.pos)); if (this.stayed) this.dir = way;
     }
     return turned;
   }
@@ -626,6 +640,8 @@ export class Rides {
     if (this.rides.length) phys.step(); // (not refreshQueries: see there)
   }
   get(id: string): Ride { return this.rides.find((r) => r.spec.id === id)!; }
+  /** is somebody at the hero's throat? (Ride.pressed) */
+  pressed: () => boolean = () => false;
   /** no time passes this tick: nothing is drawn on the move */
   still(): void { for (const r of this.rides) for (const c of r.cars) c.prev = c.pose; }
   get carrying(): Ride | null { return this.rides.find((r) => r.aboard !== null) ?? null; }
@@ -634,7 +650,7 @@ export class Rides {
   tick(h: Mover): number {
     let turned = 0;
     for (const r of this.rides) {
-      const known = r.reached.size;
+      const known = r.reached.size; r.pressed = this.pressed;
       turned += r.tick(h);
       if (r.reached.size > known) this.news = [...r.reached].pop()!;
     }
