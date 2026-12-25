@@ -27,3 +27,10 @@ export function whoStands(foes: readonly Foe[], him: Vec, most: number): readonl
   if (!said) { said = true; const by: Record<string, number> = {}; for (const { den, kind } of foes) { const k = `${den || 'no gang'}, ${kind.id}`; by[k] = (by[k] ?? 0) + 1; } console.error(`too many enemies at once: ${foes.length}, and only the nearest ${most} are drawn. The most of them: ${Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${n} of ${k}`).join('; ')}`); }
   const far = (f: Foe): number => Math.hypot(f.pos.x - him.x, f.pos.y - him.y, f.pos.z - him.z) + (f.alive ? 0 : 1e6); return [...foes].sort((a, b) => far(a) - far(b)).slice(0, most);
 }
+/** m from him: so far off a man may be missing for a moment; and so far where he flies */ export const FAR_OFF = 25, FLOWN = 10;
+/** May he be missing for a moment, until his body is made in pieces? Made whole it stops the picture for 50 to 190 ms. Whoever strikes or was struck is seen at once, however far off.
+ *  In the free city a man who hasn't noticed him and whom he can't see may wait as well: over a border a gang came to stand 22 m under him, near on the map, and was made in one picture */
+export function mayWait(f: Pick<Foe, 'pos' | 'act' | 'struck' | 'awake'>, him: Vec, he: { readonly roams?: boolean; readonly flies?: boolean }, sees: (p: Vec) => boolean): boolean {
+  if (f.act || f.struck) return false; const far = Math.hypot(f.pos.x - him.x, f.pos.y - him.y, f.pos.z - him.z);
+  return far > (he.roams && he.flies ? FLOWN : FAR_OFF) || (!!he.roams && !f.awake && !sees(f.pos));
+}

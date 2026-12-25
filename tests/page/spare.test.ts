@@ -2,7 +2,7 @@
 import { expect, it, vi } from 'vitest';
 import type { Foe } from '../../src/foes/foe';
 import type { FoeBody } from '../../src/yard/bodies';
-import { EACH, MOST, MOST_PHONE, oneTooMany, STAND, whoStands, worn } from '../../src/yard/spare';
+import { EACH, FAR_OFF, FLOWN, mayWait, MOST, MOST_PHONE, oneTooMany, STAND, whoStands, worn } from '../../src/yard/spare';
 
 const body = (id: string, look?: string): FoeBody => ({ foe: { kind: { id, ...(look && { look }) } } }) as unknown as FoeBody;
 const sheds = (spare: FoeBody[], most: number): FoeBody[] => { const gone: FoeBody[] = []; for (let b = oneTooMany(spare, most); b && gone.length < 999; b = oneTooMany(spare, most)) gone.push(b); return gone; };
@@ -24,4 +24,15 @@ it('gives a body to everybody, and of far too many to the nearest who live; the 
   const few = [man(9), man(1)]; expect(whoStands(few, him, STAND)).toBe(few); expect(said).not.toHaveBeenCalled();
   const dead = Array.from({ length: 300 }, () => man(1, false)), live = Array.from({ length: STAND + 5 }, (_, i) => man(100 - i)), got = whoStands([...dead, ...live], him, STAND); expect(new Set(got)).toEqual(new Set(live.slice(5))); whoStands([...dead, ...live], him, STAND);
   expect(said).toHaveBeenCalledTimes(1); expect(said.mock.calls[0]![0]).toContain(`${300 + STAND + 5} of some-men, cleaver`); said.mockRestore();
+});
+it('lets a man wait for his body only where nobody misses him', () => {
+  const him = { x: 0, y: 0, z: 0 }, man = (x: number, y: number, more: object = {}): Foe => ({ pos: { x, y, z: 0 }, act: null, struck: null, awake: false, ...more }) as unknown as Foe, seen = (): boolean => true, unseen = (): boolean => false;
+  const plays = {}, walks = { roams: true, flies: false }, flies = { roams: true, flies: true };
+  // far off he may, and far below too; whoever strikes or was struck never
+  expect(mayWait(man(FAR_OFF + 1, 0), him, plays, seen)).toBe(true); expect(mayWait(man(3, -FAR_OFF), him, plays, seen)).toBe(true);
+  for (const he of [plays, walks, flies]) for (const more of [{ act: {} }, { struck: {} }]) expect(mayWait(man(99, 0, more), him, he, unseen)).toBe(false);
+  // near him he may only in the free city, unseen and with no notion of him: in a mission's film another lens may look at him
+  expect(mayWait(man(12, 0), him, plays, unseen)).toBe(false); expect(mayWait(man(12, 0), him, walks, unseen)).toBe(true); expect(mayWait(man(12, 0), him, walks, seen)).toBe(false); expect(mayWait(man(12, 0, { awake: true }), him, walks, unseen)).toBe(false);
+  // who flies over a gang does not miss it
+  expect(mayWait(man(9, -22), him, flies, seen)).toBe(true); expect(mayWait(man(FLOWN - 1, 0), him, flies, seen)).toBe(false);
 });

@@ -29,7 +29,7 @@ import { Worn } from '../../src/faces/worn';
 import * as THREE from 'three/webgpu';
 import { MovesBody, movesOf, register } from '../../src/moves/page/body';
 import { FoeBody, HeroBody, lookIn, roleOf } from '../../src/yard/bodies';
-import { MOST, MOST_PHONE, oneTooMany, STAND, STAND_PHONE, whoStands, worn } from '../../src/yard/spare';
+import { FAR_OFF, mayWait, MOST, MOST_PHONE, oneTooMany, STAND, STAND_PHONE, whoStands, worn } from '../../src/yard/spare';
 import { between, Slowly } from '../../src/core/breath';
 import { ends } from '../../src/draw/ends';
 import { heroParts, partsOf, type Parts } from '../../src/yard/parts';
@@ -54,7 +54,6 @@ const walks = (c: FightControls): FightControls => ({ get move() { return c.move
 export interface Comes { place: Place; nav: Nav; /** is the ground there in yet? */ ready(p: Vec): boolean; /** before each tick. False: what he could touch in it is not in yet, and time stands still */ tick(hero: Carrier): boolean }
 
 export interface Solid { readonly from: Physics; readonly which: readonly ReturnType<Physics['platform']>[] }
-/** m from him: so far off a man may be missing for a moment */ const FAR_OFF = 25;
 /** pictures from one pose to the next of a man so far off who neither strikes nor was struck: as he goes, and as he stands. (The crowd's do the same, crowd/view.ts) */ const SELDOM = { goes: 2, stands: 3 } as const;
 export class OneGame implements PlayedGame {
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
@@ -206,7 +205,7 @@ export class OneGame implements PlayedGame {
   private bodies(world: number): void {
     const { fight, foes, spare, feet, scene, shown } = this, stand = whoStands(fight.foes, feet, this.told.phone ? STAND_PHONE : STAND), now = new Set(stand);
     // (whoever comes into sight far off stands there a moment later, once his head is painted beside the page, and one in each picture: a body made here stops it for 50 to 200 ms)
-    let made = false; /* (whoever strikes, or has been struck, is seen at once, however far off) */ const off = (f: Foe): boolean => !f.act && !f.struck && Math.hypot(f.pos.x - feet.x, f.pos.z - feet.z) > FAR_OFF;
+    let made = false; const off = (f: Foe): boolean => mayWait(f, feet, this.hero, (p) => fight.seesAt(p));
     /* s that he waits for since his last pose; null: not in this picture */ const { x: lx, z: lz } = this.camera.position, due = (f: Foe, dt: number): number | null => { const all = (this.unposed.get(f) ?? 0) + dt; if (!f.act && !f.struck && f.grounded && Math.hypot(f.pos.x - lx, f.pos.z - lz) > FAR_OFF && (this.pose + f.id) % (Math.hypot(f.vel.x, f.vel.z) > 0.2 ? SELDOM.goes : SELDOM.stands)) { this.unposed.set(f, all); return null; } if (all > dt) this.unposed.delete(f); return all; }; this.pose++;
     if (this.early && ++this.drawnEarly > 200) this.early = false; /* (nobody covered this place: then he is made at once, as in a fight) */
     for (const f of stand) {
