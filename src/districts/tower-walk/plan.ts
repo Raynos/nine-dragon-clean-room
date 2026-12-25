@@ -1,6 +1,6 @@
 // The maintenance walk round the outside of the New Tower's foot, on its south side: from the bridge to Station Road round to the bridge to the square, so
 // that one may walk from one to the other while the tower itself is shut. The city has a ledge there, 45 to 46.2 m from the tower's middle; the walk's
-// grating lies on it and goes on out to 47.5 m. In two places a fan house stands in the way: one walks round it, or jumps from landing to landing.
+// grating lies on it and goes on out to 47.5 m. In two places a fan house stands in the way, and one walks round it.
 //
 // Everything is measured by slices, as the tower is: slice n looks out at (n + 1/2) * 11.25 degrees, from the east over the south. In a slice, x runs
 // along its face and z is how far one is out from the 45 m of the wall.
@@ -25,10 +25,11 @@ export function floors(n: number): (readonly [number, number, number, number])[]
   const h = half(WIDE), all: (readonly [number, number, number, number])[] = [[n === LAST ? END : -h, h, 0, WIDE]]; if (!(FANS as readonly number[]).includes(n)) return all;
   return [...all, [-ARM.to, -ARM.from, WIDE, OUT.to], [ARM.from, ARM.to, WIDE, OUT.to], [-ARM.from, ARM.from, OUT.from, OUT.to]];
 }
-/** its railings in slice n, each from one place (x, z) to the next. None where one jumps */
+/** Its railings in slice n, each from one place (x, z) to the next. Round the hole before a fan house as well: whoever ran along the wall bumped into the house, turned out along it, and past its corner
+ *  he was over the hole's open side, 72 m above Sparrow Town (mission 18, twice in five walks; 24 December 2026) */
 export function rails(n: number): (readonly (readonly [number, number])[])[] {
   const z = WIDE - .06, h = half(z); if (n === LAST) return [[[END, z], [h, z]]]; if (!(FANS as readonly number[]).includes(n)) return [[[-h, z], [h, z]]];
-  const a = ARM.to - .06, o = OUT.to - .06; return [[[-h, z], [-a, z], [-a, o], [a, o], [a, z], [h, z]], [[-ARM.from, OUT.from + .06], [ARM.from, OUT.from + .06]]];
+  const a = ARM.to - .06, o = OUT.to - .06, i = ARM.from + .06, b = OUT.from + .06; return [[[-h, z], [-a, z], [-a, o], [a, o], [a, z], [h, z]], [[-i, HOUSE.z], [-i, b], [i, b], [i, HOUSE.z]]];
 }
 /** m: so high over the railing he is held on foot */ const HOLDS = 8;
 export function solids(): Solid[] {
@@ -39,7 +40,7 @@ export function solids(): Solid[] {
     // over each railing an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): a leap at a run took him over. The drop lies outside; at the hole before a fan house, inside
     rails(n).forEach((line, k) => line.slice(1).forEach((q, i) => {
       const p = line[i]!, y = RAIL + HOLDS / 2, x = (p[0] + q[0]) / 2, z = (p[1] + q[1]) / 2, long = Math.hypot(q[0] - p[0], q[1] - p[1]) / 2 + .08, flat = p[1] === q[1], [cx, cy, cz] = on(n, x, z, y), t = (frame(n).turn + (flat ? 0 : 90)) * RAD / 2;
-      out.push({ tone: 'wall', x: cx, y: cy, z: cz, hx: long, hy: HOLDS / 2 + .05, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, edge: k === 1 ? -1 : flat || x > 0 ? 1 : -1 });
+      out.push({ tone: 'wall', x: cx, y: cy, z: cz, hx: long, hy: HOLDS / 2 + .05, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, edge: (flat || x > 0) === (k === 1) ? -1 : 1 });
     }));
     if ((FANS as readonly number[]).includes(n)) add(n, 'wall', -HOUSE.x, HOUSE.x, 0, HOUSE.high, -.5, HOUSE.z);
   }

@@ -2,9 +2,9 @@
 import { Shape, type Paint } from '../../look/parts/shape';
 import { painted } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
-import { ARM, FANS, FIRST, floors, frame, half, HOUSE, LAST, OUT, RAIL, rails, solids, WIDE } from './plan';
+import { FANS, FIRST, floors, frame, half, HOUSE, LAST, OUT, RAIL, rails, solids, WIDE } from './plan';
 
-const PLATE: Paint = { scan: 'metal-sheet', tint: [1.05, 1.08, 1.04], metal: .25, wet: .55, grime: .5 }, EDGE = painted([.42, .27, .03], { wet: .5 }), STEEL: Paint = { scan: 'metal-green', tint: [.5, .55, .5], wet: .5, grime: .8 };
+const PLATE: Paint = { scan: 'metal-sheet', tint: [1.05, 1.08, 1.04], metal: .25, wet: .55, grime: .5 }, STEEL: Paint = { scan: 'metal-green', tint: [.5, .55, .5], wet: .5, grime: .8 };
 const BAR = painted([.05, .1, .09], { wet: .5 }), DARK: Paint = { scan: 'plain', tint: [.03, .035, .035], wet: .5, grime: .5 }, HOOD: Paint = { scan: 'metal-flaking', tint: [.55, .58, .54], wet: .4, grime: .9 }, GLASS: Paint = { scan: 'plain', tint: [1, .72, .42], glow: .5 };
 /** m between the posts of the railing, at most */
 const POSTS = 2.3;
@@ -25,8 +25,6 @@ function house(s: Shape): void {
   const { x, z, high } = HOUSE; s.box([-x, 0, -.4], [x, high, z], HOOD, { skip: 'yz', bevel: .02 }); s.box([-x - .08, high - .06, -.4], [x + .08, high + .06, z + .1], STEEL, { bevel: .015 });
   for (const e of [-1, 1]) { s.box([Math.min(e * x, e * (x + .02)), .5, .5], [Math.max(e * x, e * (x + .02)), 2.2, 2.1], DARK); for (let y = .6; y < 2.15; y += .17) s.quad([e * (x + .02), y + .1, e > 0 ? 2.1 : .5], [e * (x + .02), y + .1, e > 0 ? .5 : 2.1], [e * (x + .09), y, e > 0 ? .5 : 2.1], [e * (x + .09), y, e > 0 ? 2.1 : .5], STEEL); }
   s.tube([[0, 1.4, z], [0, 1.4, z + .05]], .98, STEEL, 24, true); s.tube([[0, 1.4, z + .05], [0, 1.4, z + .055]], .88, DARK, 24, true); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + .3; s.tube([[0, 1.4, z + .07], [Math.cos(a) * .84, 1.4 + Math.sin(a) * .84, z + .07]], .05, PLATE, 5); } for (const y of [-.6, -.3, 0, .3, .6]) { const w = Math.sqrt(.88 ** 2 - y * y); s.tube([[-w, 1.4 + y, z + .13], [w, 1.4 + y, z + .13]], .012, BAR, 5); }
-  // a line of yellow on the landings' edges, where one jumps
-  for (const e of [-1, 1]) { const a = e * ARM.from, b = e * (ARM.from + .14); s.box([Math.min(a, b), 0, WIDE + .15], [Math.max(a, b), .012, OUT.from], EDGE, { skip: 'y' }); }
 }
 export const shapes: Shapes = () => {
   const s = new Shape(), wet = new Shape();

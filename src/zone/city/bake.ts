@@ -16,6 +16,7 @@ import type { Tile } from '../../ways/tiles';
 import type { Lane } from '../../ground/feel';
 import { bodyOf, type Row } from './bodies';
 import { EVERY, type Box, type Card } from './district';
+import type { Shapes } from './shapes';
 import { undress } from './undress';
 
 type Column = { i: number; k: number; lo: number; hi: number };
@@ -37,6 +38,11 @@ export function columns(boxes: readonly Box[]): Column[] {
 const OWN = Object.values(import.meta.glob<{ floors(): Solid[]; /** its stairs that are too narrow for the grid (../../ground/feel.ts) */ lanes?: readonly Lane[] }>('../../districts/*/floors.ts', { eager: true })), LANES = OWN.flatMap((d) => d.lanes ?? []);
 /** and what it draws and only a tool gave a body: shop tables, stalls, railings (./bodies.ts). They hold him, so a way through one is none */
 const BODIES = Object.entries(import.meta.glob<readonly Row[]>('./bodies/*/*.json', { eager: true, import: 'default' })).filter(([f]) => f.includes(`/${now.city}/`)).map(([, rows]) => rows.map(bodyOf));
+/** And all else that an open district sets in for good, as its drawing gives it to the game (shapes.ts): 18 of them had no floors.ts, and the arrow led along inside their railings and through their houses.
+ *  Not the unseen edges, that let him through from one side and hold him only in a mission */
+const SHAPES = import.meta.glob<Shapes>('../../districts/*/shapes.ts', { eager: true, import: 'shapes' });
+let drawn: Solid[] | undefined;
+const setIn = (): Solid[] => drawn ??= EVERY.filter((c) => c.open).flatMap(({ id }) => SHAPES[`../../districts/${id}/shapes.ts`]?.({ phone: false }).ground.solids.filter((b) => !b.edge) ?? []);
 /** what is baked: the first part, and every district that has a card, whether open, closed or still waiting */
 export const OPEN: readonly Column[] = columns([...FIRST, ...EVERY.flatMap(wide)]);
 
@@ -46,7 +52,7 @@ export async function feel(file: Packed, open: readonly Column[]): Promise<Uint8
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));
-  for (const own of OWN) phys.addStatic(own.floors()); for (const rows of BODIES) phys.addStatic(rows);
+  for (const own of OWN) phys.addStatic(own.floors()); for (const rows of BODIES) phys.addStatic(rows); phys.addStatic(setIn());
   phys.refreshQueries();
   for (const { i, k, lo, hi } of open) for (const [id, t] of bakeColumn(phys, i, k, lo, hi, LANES)) tiles.set(id, t);
   return packWays({ tiles, gates: new Map() });
