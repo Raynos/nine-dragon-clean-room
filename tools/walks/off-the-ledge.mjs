@@ -1,7 +1,7 @@
 // Does a person get off a spot where the chain's player stood for good? He is put there and tries by keys, each of eight ways from the same spot: walking, leaping, a dash. The log says where each try brought him, and first
 // what his body touches there. In Sparrow Town, 68 m under the folded stair he had come over, he stood for 76 s with the arrow 40 m straight below him, and the strict run was over at mission 3 (24 December 2026).
 //   node tools/walk-there.mjs off-the-ledge <commit>
-const PLACES = { 'on the ledge in Sparrow Town': [197.4, 164.4, 186.3] }, WAYS = 8, /** m along the ground, or down: so far off he is away */ AWAY = 4;
+const PLACES = { 'on the ledge in Sparrow Town': [197.4, 164.4, 186.3], /* (and by the noodle counter under the red door, where mission 4 begins: 75 s, something at knee height nearly all round him) */ 'by the counter in Red Door': [169.1, 192, 46.4] }, WAYS = 8, /** m along the ground, or down: so far off he is away */ AWAY = 1.5;
 /** (in the page) every solid body within 2.5 m of his middle: how near, its kind (the group's bits), shape, middle, half its size */
 const ROUND = () => {
   const { hero, fight } = window.one.game, { x, y, z } = hero.pos, me = { x, y: y + 0.9, z }, f = (v) => +v.toFixed(2), all = []; fight.phys.world.forEachCollider((c) => {
