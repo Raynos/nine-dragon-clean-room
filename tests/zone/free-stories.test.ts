@@ -103,7 +103,7 @@ describe('what he has begun', () => {
   const files = import.meta.glob<{ story: Story }>('../../src/one/stories/*/*.ts');
   it('has a place to go on at every step, from its own file', async () => {
     let n = 0; const none: string[] = [];
-    for (const q of sides) { const get = Object.entries(files).find(([path]) => path.endsWith(`/${q.id}.ts`))?.[1]; if (!get) { none.push(q.id); continue; } const { story } = await get(); for (const s of q.steps) { n++; if (!goesOn(story, q, s)) none.push(`${q.id}.${s.id}`); } }
+    for (const q of sides) { const get = Object.entries(files).find(([path]) => path.endsWith(`/${q.id}.ts`))?.[1]; if (!get) { none.push(q.id); continue; } const { story } = await get(); for (const s of q.steps) { n++; const p = goesOn(story, q, s); if (!p || p.y < 0 || p.y > 500 || Math.abs(p.x) > 300 || Math.abs(p.z) > 300) none.push(`${q.id}.${s.id}`); } }
     expect(n).toBeGreaterThan(40); expect(none.join(' ')).toBe('');
   }, 60_000);
   it('stands in the log wherever he is, and in the tracker and on the arrow if he follows it', () => {

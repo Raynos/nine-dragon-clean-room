@@ -125,6 +125,8 @@ function hangs(t: Tools, there: boolean): void {
 // ---------------------------------------------------------------- up there
 /** Where the quest looks whether he is up there. Out of reach until he has been heard or has looked behind the door: passing through the air below, he has seen nobody yet */
 const SEEN: Vec = on(0, -1e4);
+/** the next hold on the way up there, from the lane or a cage; null: he is up */
+export const rises = (p: Vec): (Vec & { sees?: true }) | null => (p.y > C.y - 0.3 ? null : p.y > CAGES[0].y - 0.3 ? { ...(p.y > CAGES[1].y - 0.3 ? IN : CAGES[1]), sees: true } : CAGES[0]);
 /** Steps on small things are heard: at the first the whole queue looks up, after the third the seven know */
 function climb(t: Tools): Act {
   const { o } = t, { hero } = o.game; let heard = 0, rest = 0, was = false;
@@ -135,7 +137,7 @@ function climb(t: Tools): Act {
       const p = hero.pos, up = p.y > C.y - 0.3 && Math.abs(p.x - C.x) < HX && Math.abs(p.z - C.z) < HZ; rest -= dt; if (!up && Math.hypot(p.x - KEEPER.x, p.z - KEEPER.z) < 7) t.cue('walking-past-the-queue');
       const loud = up && hero.grounded && TALKS.some((f) => over(p, f)) && Math.hypot(hero.vel.x, hero.vel.z) > 0.6; if (loud && !was && rest <= 0) { rest = 1.6; heard++; o.game.sound('plank', p); o.game.sound('hit_metal', p); t.scene('noise'); if (heard === 1) t.cue('first-noise'); if (heard === 2) for (const who of SEVEN) if (t.cast.has(who)) t.cast.get(who).looks = () => hero.pos; if (heard === 3) over_('heard'); } was = loud;
     },
-    offers: () => (hero.pos.y > C.y - 0.3 ? [look] : []), to: () => (hero.pos.y > CAGES[0].y - 0.3 ? { ...(hero.pos.y > C.y - 0.3 ? CHOI : hero.pos.y > CAGES[1].y - 0.3 ? IN : CAGES[1]), sees: true } : CAGES[0]),
+    offers: () => (hero.pos.y > C.y - 0.3 ? [look] : []), to: () => rises(hero.pos) ?? { ...CHOI, sees: true },
   };
 }
 /** One of the last two leaves the fight to his friend and goes from corner to corner with a knife, until somebody has hit him twice */
@@ -173,7 +175,7 @@ function fight(t: Tools): Act {
       for (const m of band.men) if (m?.alive && !m.yielded && m.pos.y < C.y - 1.6) quits(m);
       over = band.left.length ? 0 : over + dt; if (over > 1.4) t.done();
     },
-    to: () => band.to ?? on(0, 0), count: () => band.count, end: () => band.end(), offers: () => [],
+    /* (whoever fell off finds the way up again: the arrow lay straight through the square's opening, and he fell into the market) */ to: () => rises(game.hero.pos) ?? { ...(band.to ?? on(0, 0)), sees: true }, count: () => band.count, end: () => band.end(), offers: () => [],
   };
 }
 /** Thirty keys come down on the queue; then the two of them go down as well: over the edge on a wire, and he has said it himself */
@@ -205,11 +207,12 @@ function waiting(t: Tools, step: string | null): void {
   const { cast, o: { visit: { quests } } } = t; if (!(step === null ? quests.open(t.quest) : step === 'queue' || step === 'climb' || step === 'choi' || (step === 'fight' && quests.chose(ID, 'noise') !== 'heard'))) return;
   for (const [who, dx, dz, turn, bears] of BACK) if (cast.made(who)) { const m = cast.put(who, { x: KEEPER.x + dx, y: KEEPER.y, z: KEEPER.z + dz, facing: turn }); m.looks = null; m.bears = bears; }
 }
+const LANE: readonly Vec[] = [ASKS, { x: -9, y: ASKS.y, z: 132 }, { x: -8.6, y: ASKS.y, z: 147.8 }], /** and on, over the cages to Choi */ UP: readonly Vec[] = [...LANE, ...CAGES, IN, CHOI];
 export const story: Story = {
   quest: ID, giver: 'keeper-yee', roles: ROLES,
   places: { 'net-temple': KEEPER, 'temple-net': SEEN },
   stands: { [`${ID}/queue`]: { at: ASKS, facing: 0 }, [`${ID}/keeper`]: { at: ASKS, facing: 0 }, [`${ID}/choi`]: { at: on(4, 1.45), facing: PI }, [`${ID}/quiet`]: { at: on(4, 1.45), facing: PI }, [`${ID}/down`]: { at: { x: -2.6, y: G + 0.05, z: 127 }, facing: 0.35 } },
-  follows: ['choi', 'choi-after', 'thief'], acts: { climb, fight, down }, /* (round the temple by its west side, to the lane behind it) */ ways: { climb: [ASKS, { x: -9, y: ASKS.y, z: 132 }, { x: -8.6, y: ASKS.y, z: 147.8 }] },
+  follows: ['choi', 'choi-after', 'thief'], acts: { climb, fight, down }, /* (round the temple by its west side, to the lane behind it) */ ways: { climb: LANE, fight: LANE, choi: UP, 'choi-after': UP, thief: UP },
   begin(t) {
     const { props } = t; things.set(t, {
       quarters: ([[1, -1], [-1, -1], [-1, 1], [1, 1]] as const).map(([a, b]) => props.add((s) => quarter(s, a, b), C)), litter: props.add(litter, C), lair: props.add(lair, C), box: props.add(box), funnel: props.add(funnel), cages: props.add((s) => { for (const [i, c] of CAGES.entries()) s.at([c.x, c.y, c.z], 0, () => cage(s, i)); }),
