@@ -33,6 +33,8 @@ const PLAN: StreetPlan = { id: 'the-arches', seed: 1110, bare: true, way, yard: 
 export const HEAPS: readonly { x: number; z: number; r: number; high: number; of: 'copper' | 'iron' | 'tin'; seed: number }[] = [{ x: -190.3, z: 201.4, r: 1.5, high: 1.5, of: 'copper', seed: 3 }, { x: -190.2, z: 206.4, r: 1.7, high: 1.9, of: 'iron', seed: 8 }, { x: -203.3, z: 218.6, r: 1.4, high: 1.4, of: 'tin', seed: 12 }, { x: -190.4, z: 217.4, r: 1.3, high: 1.3, of: 'copper', seed: 17 }];
 /** the drums in which it is melted, with their fire: x, z */ export const DRUMS: readonly (readonly [x: number, z: number])[] = [[-193.4, 203.6], [-201.6, 221], [-191, 212.2]];
 /** two legs of the porters' road, the city's own */ export const LEGS = [{ x: -192.52, z: 196.36 }, { x: -193.76, z: 221.95 }] as const, THICK = 2.5;
+/** Boards from the square's edge to under the two houses that hang before it: the gap there was a man wide, and between the two houses it held whoever got in */
+export const LID = { x0: -205.2, x1: -199.1, z0: 194.55, z1: 195.5 } as const;
 /** benches (x, z, turn: he who sits looks along +z of it) */
 export const BENCHES: readonly (readonly [x: number, z: number, turn: number])[] = [[-189.05, 198.6, 90], [-188.95, 209.6, 90], [-196.2, 200.4, 30], [-190.1, 183.2, 90]];
 const GOODS: Quarter['goods'] = [
@@ -56,7 +58,7 @@ export const QUARTER: Quarter = {
   lamps: [[-189.75, 181.6, -90], [rimAt(203.9) - .45, 203.9, -90], [rimAt(214.2) - .45, 214.2, -90], [-204.8, 213.45, 90], [-199.6, 222, 180], [-194.6, 194, 200]],
   alone: true,
   lines: [[BACK + .1, 199.4, LEGS[0].x - 1.3, 196.6, 4.7], [BACK + .1, 212.2, rimAt(214.2) - .5, 214.2, 4.5], [BACK + .1, 218, LEGS[1].x - 1.3, 221.8, 4.7]],
-  also: () => [...heaps(), ...DRUMS.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + .5, z, hx: .32, hy: .5, hz: .32 })), ...LEGS.map(({ x, z }): Solid => ({ tone: 'wall', x, y: Y + 10, z, hx: THICK / 2, hy: 10, hz: THICK / 2 }))],
+  also: () => [...heaps(), { tone: 'floor', x: (LID.x0 + LID.x1) / 2, y: Y - .08, z: (LID.z0 + LID.z1) / 2, hx: (LID.x1 - LID.x0) / 2, hy: .08, hz: (LID.z1 - LID.z0) / 2 }, ...DRUMS.map(([x, z]): Solid => ({ tone: 'wall', x, y: Y + .5, z, hx: .32, hy: .5, hz: .32 })), ...LEGS.map(({ x, z }): Solid => ({ tone: 'wall', x, y: Y + 10, z, hx: THICK / 2, hy: 10, hz: THICK / 2 }))],
 };
 const upright = ([ax, ay, az, bx, , bz]: Bar): Solid => ({ tone: 'wall', x: (ax + bx) / 2, y: ay, z: (az + bz) / 2, hx: Math.hypot(bx - ax, bz - az) / 2 + .04, hy: HIGH / 2, hz: .05, rot: turned(Math.atan2(-(bz - az), bx - ax) / RAD) });
 export const block = ([w, h, d]: readonly number[], level: Level, a: number, b: number, turn: number): Solid => { const [x, z] = on(a, b); return { tone: 'wall', x, y: LEVELS[level] + h! / 2, z, hx: w! * .46, hy: h! / 2, hz: d! * .46, rot: turned(turn) }; };

@@ -23,6 +23,8 @@ export const DOWNSTAIRS: Board = { x0: 162.55, x1: 164.45, z0: -196.05, z1: -190
 /** the tower's own balcony beside the highest board, and boards from there round the corner to the dark side */
 export const BALCONY: Board = { x0: 162.55, x1: 164.45, z0: -196.05, z1: -191.05, y: 426.2 };
 export const ROUND: readonly [corner: Board, dark: Board] = [{ x0: 162.95, x1: 164.4, z0: -199.4, z1: -196, y: 426.2 }, { x0: 158.8, x1: 162.95, z0: -199.4, z1: -197.75, y: 426.2 }];
+/** Boards over the chimney between the rock and the pillar below the street's south end, on the eaves beside it: whoever leapt over the railing there fell 26 m into it and did not get out again */
+export const LID: Board = { x0: 188, x1: 189.9, z0: -97.5, z1: -95.7, y: 390.1 };
 /** where a rope hangs: before which end of the board it leads to, and which way that end looks (1: south) */
 const HANGS = [[1, 1], [2, -1], [3, 1], [4, 1]] as const, MID = (IN + OUT) / 2;
 /** wet: each gives a hand's width under him before it holds */
@@ -31,7 +33,7 @@ export const ROPES: readonly HoldFace[] = HANGS.map(([n, way]) => { const b = BO
 export const RINGS: readonly Vec[] = HANGS.slice(0, 3).map(([n, way]) => { const b = BOARDS[n]; return { x: IN + .22, y: b.y + 1.5, z: (way > 0 ? b.z1 : b.z0) - way * .9 }; });
 
 const slab = (b: Board): Solid => ({ tone: 'floor', x: (b.x0 + b.x1) / 2, y: b.y - .1, z: (b.z0 + b.z1) / 2, hx: (b.x1 - b.x0) / 2, hy: .1, hz: (b.z1 - b.z0) / 2 });
-export const riggersSolids = (): Solid[] => [...BOARDS, ...ROUND].map(slab);
+export const riggersSolids = (): Solid[] => [...BOARDS, ...ROUND, LID].map(slab);
 type Rail = readonly [x: number, z: number, long: number, y: number, out: number];
 const NORTH = 180, SOUTH = 0, EAST = 90, WEST = 270;
 /** the drawn rail along a drop has a body as high as its posts, and nothing unseen stands over it; `out`: which way the drop is, in degrees as a facing. Where a rope comes up it is open */
@@ -56,7 +58,7 @@ function rail(s: Shape, [cx, y, cz]: V3, long: number, out: number): void {
   for (let i = 0; i <= posts; i++) { const [x, , z] = at(i); s.tube([[x, y - .1, z], [x, y + 1.05, z]], .04, RED, 6, true); if (i < posts) for (const up of [.55, .98]) { const [p, , q] = at(i + 1); slack(s, [x, y + up, z], [p, y + up, q], .06, .018, ROPE, 5); } }
 }
 export function riggers(s: Shape): void {
-  [...BOARDS, ...ROUND].forEach((b, i) => board(s, b, i)); for (const [x, z, long, y, out] of RAILS) rail(s, [x, y, z], long, out);
+  [...BOARDS, ...ROUND, LID].forEach((b, i) => board(s, b, i)); for (const [x, z, long, y, out] of RAILS) rail(s, [x, y, z], long, out);
   // the ropes: a pair to hold and to stand in, tied together every half metre, over a beam that stands out of the wall
   for (const [i, h] of ROPES.entries()) {
     const top = h.y1 + 2.5, z = h.z + h.nz * .06, low = h.y0 - .15; s.tube([[IN - .1, top, z], [OUT + .1, top + .06, z]], .055, CANE, 7, true); s.tube([[IN - .1, top - .9, z], [MID + .3, top - .02, z]], .04, CANE, 6);
