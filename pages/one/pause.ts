@@ -26,6 +26,10 @@ export const FROM = 'from';
 
 /** which world his save is of. An older one, or none: it is wiped once (page.ts) */
 export const WORLD = 'world', NOW = '2';
+/** whether his save is from before there was one city (23 December 2026, 10:55 in New York). Whoever came by an address with something behind it saw no title, and his save got no `world`: at his second visit,
+ *  by the plain address, everything he had was wiped. So the save's own time counts, and not whether the word stands there */
+export const older = (shelf: Shelf): boolean => { if (shelf.getItem(WORLD) === NOW) return false; try { return !((JSON.parse(shelf.getItem('both-hands.hero.1') ?? '{}') as { at?: number }).at! >= ONE_CITY); } catch { return true; } };
+const ONE_CITY = Date.UTC(2026, 11, 23, 15, 55);
 
 export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** out of the mission he is in, back to where he stood in the city */ leaves?: () => void; /** he can't get on where he is: on his feet at the nearest safe place. Only in the city */ unstuck?: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void }
 /** No list of missions or places, and no new game: it is one world. He travels by its map, and takes a mission up where its mark stands */

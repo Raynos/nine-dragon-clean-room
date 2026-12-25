@@ -62,7 +62,7 @@ import { stained } from '../../src/kit/bled';
 import { beforeLens, fadeBodies } from '../../src/town/clearing';
 import { More } from './more';
 import { newerHere } from './newer';
-import { AMID, ANEW, arrived, FROM, NOW, Pause, paused, wipe, STAY, STOOD, WORLD } from './pause';
+import { AMID, ANEW, arrived, FROM, NOW, older, Pause, paused, wipe, STAY, STOOD, WORLD } from './pause';
 import { Quiet } from './quiet';
 import { verdict } from './rules';
 import { Spent } from './spent';
@@ -114,7 +114,7 @@ async function boot(): Promise<void> {
   document.body.classList.add('loading');
   const shelf = await apart('one'), ask = shelf?.getItem(ANEW); if (ask) { shelf!.removeItem(ANEW); if (ask === 'all') wipe(shelf); }
   // (once, 23 December 2026: every save from before there was one city goes, for they led into levels that are no part of it. All begin on the square)
-  if (titled() && shelf && shelf.getItem(WORLD) !== NOW) { wipe(shelf); shelf.setItem(WORLD, NOW); }
+  if (shelf && shelf.getItem(WORLD) !== NOW) { const old = older(shelf); if (old && titled()) wipe(shelf); if (!old || titled()) shelf.setItem(WORLD, NOW); }
   // (the title stands over the first picture while the place of the city he was in last loads behind it: Play sets him down there, whatever mission he was in)
   const city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), done = (id: string): boolean => visit.quests.done(id);
   // (a side story waits for no mission that isn't played in the city yet: it opens at that mission's level)
