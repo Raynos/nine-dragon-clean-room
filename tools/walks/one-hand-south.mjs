@@ -3,6 +3,7 @@
 //   node tools/walk-there.mjs one-hand-south <commit>
 import before, { brings } from './one-hand.mjs';
 export { brings };
+/** s on one spot, from which on the railing holds him. Free he stood and fought there for 5.6 s at most (three walks with the mend 63d77f2e, 22 times there); without it (ee5f6d70) he was caught in three walks of three, and not free again after 12 s, when this walk ends it */ const HELD = 9;
 const HANDS = brings[0], X = -8.9, /** m: the roof's southern railing while the car hangs at the lookout */ END = 73.8, /** m: up on the roof, above that */ ROOF = 251.5;
 /** (in the page) picture by picture, from now on. `held`: s in which he came no 0.4 m away from where he was, close to the railing, up and with his hands free */
 const watches = (at) => { if (window.south) return; const s = window.south = { near: 0, held: 0, most: 0, where: '', from: null, was: performance.now() }; const looks = (t) => {
@@ -31,6 +32,6 @@ export default [
       await sets(true); for (let i = 0; i < 35 && await looks(); i++) await w.wait(200);
     }
     await sets(false); const s = await says(w); w.say(`   he went there ${times} times, and was beaten ${beaten} times`); w.check('he was at the southern railing for 20 s or more', s.near >= 20, `${s.near.toFixed(1)} s`);
-    w.check('and it never held him for 5 s', s.most < 5, `${s.most.toFixed(1)} s ${s.where}`); w.check('the ten are over', v.beat !== 'ten', `beat ${v.beat}, ${v.up} up`);
+    w.check(`and it never held him for ${HELD} s`, s.most < HELD, `${s.most.toFixed(1)} s ${s.where}`); w.check('the ten are over', v.beat !== 'ten', `beat ${v.beat}, ${v.up} up`);
   }],
 ];
