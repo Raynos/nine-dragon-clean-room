@@ -25,7 +25,7 @@ export function walksSeen(scene: THREE.Scene, meets: (o: THREE.Object3D) => void
   const met = new WeakSet<THREE.Object3D>(); let picture = 0, nth = 0;
   const others = (o: THREE.Object3D, force: boolean): void => { o.updateMatrixWorld(force); o.traverse(meets); };
   const walk = (o: THREE.Object3D, force: boolean): void => {
-    if (o.matrixAutoUpdate && !stands(o, picture)) { o.updateMatrix(); keeps(o); }
+    /* (whose matrix is written by hand may have been written, or hung in here, since: it always counts as moved. A set of shared walls that came later stood 211 m off) */ if (!o.matrixAutoUpdate) force = true; else if (!stands(o, picture)) { o.updateMatrix(); keeps(o); }
     if (o.matrixWorldNeedsUpdate || force) {
       if (o.matrixWorldAutoUpdate) { if (o.parent) o.matrixWorld.multiplyMatrices(o.parent.matrixWorld, o.matrix); else o.matrixWorld.copy(o.matrix); }
       o.matrixWorldNeedsUpdate = false; force = true;
@@ -33,9 +33,9 @@ export function walksSeen(scene: THREE.Scene, meets: (o: THREE.Object3D) => void
     meets(o); const all = o.children;
     for (let i = 0, n = all.length; i < n; i++) {
       const c = all[i];
-      if (c.visible) { if (c.updateMatrixWorld === usual) walk(c, force); else others(c, force); /* (a skin, a lens: they have more to do) */ continue; }
+      if (c.visible) { if (c.updateMatrixWorld === usual) walk(c, force); else others(c, force || !c.matrixAutoUpdate); /* (a skin, a lens: they have more to do) */ continue; }
       if (met.has(c) && (nth++ + picture) % TURNS) { /* (its turn or its show comes later, and then all of it has to follow what moved meanwhile) */ if (force) c.matrixWorldNeedsUpdate = true; continue; }
-      met.add(c); others(c, force);
+      met.add(c); others(c, force || !c.matrixAutoUpdate);
     }
   };
   scene.updateMatrixWorld = (force = false) => { picture++; nth = 0; walk(scene, force); };

@@ -35,3 +35,9 @@ it('leaves alone what stands as it stood, and only that', () => {
   door.position.x = 90; door.updateMatrixWorld(true); door.position.x = 10; goes(); expect([at(door), at(leaf)]).toEqual([610, 608]);
   door.rotation.y = 0; door.updateMatrixWorld(true); door.rotation.y = Math.PI; goes(); expect(at(leaf)).toBeCloseTo(608); works.mockRestore();
 });
+it('takes whatever has its matrix written by hand for moved: a set of walls that comes later into a district that stands, a bone, a door', () => {
+  const scene = new THREE.Scene(), district = thing(211), skin = thing(5), head = thing(1); scene.add(district, skin); walksSeen(scene); for (let i = 0; i < 3; i++) scene.updateMatrixWorld();
+  const walls = thing(0), set = thing(0); for (const o of [walls, set]) o.matrixAutoUpdate = false; walls.add(set); district.add(walls); scene.updateMatrixWorld(); expect([at(walls), at(set)]).toEqual([211, 211]);
+  const late = thing(0); late.matrixAutoUpdate = false; walls.add(late); scene.updateMatrixWorld(); expect(at(late)).toBe(211);
+  head.matrixAutoUpdate = false; skin.add(head); scene.updateMatrixWorld(); head.matrix.setPosition(3, 0, 0); scene.updateMatrixWorld(); expect(at(head)).toBe(8);
+});
