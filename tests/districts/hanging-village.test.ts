@@ -168,3 +168,11 @@ test('nobody runs out over the topmost landing beside the stair, and the stair i
   for (const x of [-178.9, -178.4, -177.9, -177.3, -176.9, -176.5, -176.1]) for (const aside of [-.4, 0]) expect(runs(x, aside), `from ${x}, aslant ${aside}`).toBeGreaterThan(top.y - .1);
   expect(runs(flight.x, 0)).toBeLessThan(top.y - .5);
 }, 60_000);
+// (after the fight with the rope thieves he ran on to the south, over the corner that no rail closed, and fell 14 m: mission 16, 25 December 2026)
+test('nobody runs out over the corner at the second row\'s south end, and the way past it stays free', async () => {
+  const y = floorOf(1), board = (x0: number, x1: number, z0: number, z1: number) => ({ x: (x0 + x1) / 2, y: y - .15, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: .15, hz: (z1 - z0) / 2, tone: 'floor' as const });
+  const place = new Place(await Physics.create(), { solids: [board(-180.17, -175.77, -98, -93.57), board(-182.5, -177, -94.8, -86), /* (the city's own rail along the boards' outer side) */ { x: -175.72, y: y + .55, z: -95.8, hx: .05, hy: .55, hz: 2.2, tone: 'wall' as const }, ...shapes({ phone: false }).ground.solids], anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }); place.phys.step(); place.phys.refreshQueries();
+  const runs = (x: number, z: number, aside: number): { y: number; z: number } => { const h = new Climber(place, { x, y: y + .05, z }, 0), pad = new CodePad(), l = Math.hypot(aside, 1); h.roams = true; for (let t = 0; t < 1.5; t += M.tick) { pad.now += M.tick; const look = { yaw: Math.atan2(aside, 1) + Math.PI, pitch: 0 }; pad.world(aside / l, 1 / l, look); h.tick(pad, look); place.phys.step(); } return h.pos; };
+  for (const [x, z] of [[-176.3, -95.6], [-177.2, -97.6], [-176.6, -94.5], [-176.7, -95]] as const) for (const aside of [0, .15, .4]) expect(runs(x, z, aside).y, `from ${x} ${z}, aslant ${aside}`).toBeGreaterThan(y - .1);
+  for (const x of [-177.5, -178.2]) { const at = runs(x, -95.6, 0); expect(at.y, `past it at ${x}`).toBeGreaterThan(y - .1); expect(at.z, `past it at ${x}`).toBeGreaterThan(-91); }
+}, 60_000);

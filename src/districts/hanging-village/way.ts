@@ -40,10 +40,13 @@ export function path(s: Shape): void {
 }
 /** Rails that stand nowhere in the city, so they are solid here too: beside the foot of the stair, across the first row's end and the step before it, across the
  *  landing of the fourth row, which nobody lives on, and at three corners of the fifth */
+const CORNER: readonly V3[] = [[-175.74, floorOf(1), -93.6], [-176.97, floorOf(1), -93.6], [-176.99, floorOf(1), -92.4]];
 const FIFTH = floorOf(4), OURS: readonly (readonly V3[])[] = [
   [[-173.45, ROW, -124.6], [-173.45, ROW, -123.2]], [[-176.38, ROW, -89.65], [-178.7, ROW, -89.65]], [[-174.95, ROW, -94.45], [-175.7, ROW, -94.45]],
   [[LANDINGS[5]!.x + LANDINGS[5]!.deep / 2 - .1, LANDINGS[5]!.y, LANDINGS[5]!.z + .68], [LANDINGS[5]!.x - LANDINGS[5]!.deep / 2 + .3, LANDINGS[5]!.y, LANDINGS[5]!.z + .68]],
   [[-174.95, FIFTH, -114.2], [-174.95, FIFTH, -112.2], [-175.35, FIFTH, -112.2]], [[-175.66, FIFTH, -107.3], [-175.66, FIFTH, -105.9]], [[-175.66, FIFTH, -102.4], [-175.66, FIFTH, -100.4], [-176.2, FIFTH, -100.4]],
+  // (the second row's south end, where its boards step back by a metre: the city's rail ends before that corner, and whoever ran on fell 14 m. Mission 16, 25 December 2026)
+  CORNER,
 ];
 /** a rail from there to there, for him to run against */
 const between = (a: V3, b: V3): Solid => ({ x: (a[0] + b[0]) / 2, y: a[1] + .53, z: (a[2] + b[2]) / 2, hx: Math.max(.045, Math.abs(a[0] - b[0]) / 2), hy: .53, hz: Math.max(.045, Math.abs(a[2] - b[2]) / 2), tone: 'wall' });

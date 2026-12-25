@@ -45,6 +45,8 @@ export const card: Card = {
   gone: [/* and its rail at the first row's end, where the wheel's basket stops */ ...(WHEEL ? [{ min: { x: -177, y: ROW + .2, z: -93.4 }, max: { x: -175.4, y: ROW + 2.2, z: -89.4 } }] : []), { min: { x: -176.53, y: 362.45, z: -156.3 }, max: { x: -174.52, y: 364.5, z: -154 } },
     // the plain city's awnings over every third landing of both stairs, hidden and still solid: the arrow took them for floor, and he ran out over the end of one, down 24 m
     ...[LANDINGS, STAIR.landings].flatMap((all) => all.filter((_, k) => k % 3 === 0).map(({ x, y, z }) => ({ min: { x: x - 1.95, y: y + 2.4, z: z - 1.1 }, max: { x: x + 1.95, y: y + 2.7, z: z + 1.1 } }))),
+    // and three of its slabs over the back yards of the second street, hidden and still solid, 2.4 m over the ground (their middles)
+    ...[[-174.24, 327.67, -142.49], [-172.22, 327.35, -147.61], [-172.01, 327.35, -152.74]].map(([x, y, z]) => ({ min: { x: x! - .2, y: y! - .2, z: z! - .2 }, max: { x: x! + .2, y: y! + .2, z: z! + .2 } })),
     // and the plain hut on the terrace beside it, hidden and still solid, right before the deck
     { min: { x: -180.6, y: 362.45, z: -141 }, max: { x: -173.1, y: 365.8, z: -133.7 } }],
   spots: {
