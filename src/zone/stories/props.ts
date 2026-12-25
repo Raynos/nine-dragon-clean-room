@@ -11,18 +11,19 @@ import { scanMaterial, weather, type Weather } from '../../look/scans/material';
 /** what the page's own games have, and a test's have not */
 interface Dressed { screen?: { wear?: Wear }; view?: { makes?(o: THREE.Object3D): Promise<void> }; light?: { now?: Weather } }
 
+/** the weather of whoever has none: one for all, so that their shaders are written once (look/one-text.ts) */ const STILL = weather();
 export class Props {
   /** its signs: painted a moment later */ private readonly boards: Promise<void>[] = []; private readonly drawn: { dispose(): void }[] = []; private over = false;
   readonly group = new THREE.Group(); private readonly skin: THREE.Material; private readonly glass: THREE.Material | null; private readonly game: Dressed;
   constructor(game: Game) {
-    this.game = game as unknown as Dressed; const wear = this.game.screen?.wear, now = this.game.light?.now ?? weather(); game.scene.add(this.group);
+    this.game = game as unknown as Dressed; const wear = this.game.screen?.wear, now = this.game.light?.now ?? STILL; game.scene.add(this.group);
     this.skin = wear ? scanMaterial(wear.scans, wear.dirt, now) : new THREE.MeshStandardNodeMaterial(); this.glass = wear ? paneMaterial(wear.rooms, wear.dirt.noise, now) : null;
   }
   /** it stands at `at`, turned by `yaw` (0 faces +z); not to be seen until `show` says so */
   add(draw: (s: Shape) => void, at: Vec = { x: 0, y: 0, z: 0 }, yaw = 0): THREE.Group {
     const s = new Shape(), g = new THREE.Group(); draw(s); const m = new THREE.Mesh(s.build(), this.skin); m.castShadow = m.receiveShadow = true; g.add(m);
     if (s.panes.length && this.glass) g.add(new THREE.Mesh(paneMesh(s.panes), this.glass));
-    const { wear } = this.game.screen ?? {}; if (s.boards.length && wear) this.boards.push(boardAtlas(s.boards, 512).then((atlas) => { if (this.over) { atlas.texture.dispose(); return; } this.drawn.push(atlas.texture); const mat = boardMaterial(atlas, wear.dirt.noise, this.game.light?.now ?? weather()); this.drawn.push(mat); g.add(new THREE.Mesh(boardMesh(s.boards, atlas), mat)); }).catch((e: unknown) => { console.warn('a sign:', e); }));
+    const { wear } = this.game.screen ?? {}; if (s.boards.length && wear) this.boards.push(boardAtlas(s.boards, 512).then((atlas) => { if (this.over) { atlas.texture.dispose(); return; } this.drawn.push(atlas.texture); const mat = boardMaterial(atlas, wear.dirt.noise, this.game.light?.now ?? STILL); this.drawn.push(mat); g.add(new THREE.Mesh(boardMesh(s.boards, atlas), mat)); }).catch((e: unknown) => { console.warn('a sign:', e); }));
     g.position.set(at.x, at.y, at.z); g.rotation.y = yaw; g.visible = false; this.group.add(g); return g;
   }
   /** its shaders now, and not in the picture it is first seen in */

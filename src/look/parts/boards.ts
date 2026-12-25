@@ -1,6 +1,7 @@
 // The faces of boards that wear words. The words are set in type from src/look/signs.ts, never painted by a model.
 import * as THREE from 'three/webgpu';
 import { sheet } from '../sheet';
+import { once, ownPicture } from '../one-text';
 import { attribute, float, mix, positionWorld, smoothstep, texture, uv, vec2 } from '../tsl';
 import { paintedOnce } from '../painted-once';
 import { SIGNS, SignAtlas } from '../signs';
@@ -36,13 +37,13 @@ function faces(boards: readonly Board[], cell: (id: string) => Cell): THREE.Buff
 }
 
 export function boardMaterial(atlas: SignAtlas, noise: THREE.Texture, sky: Weather): THREE.MeshStandardNodeMaterial {
-  const mat = new THREE.MeshStandardNodeMaterial(), P: N = positionWorld, glow: N = attribute('aGlow', 'vec2');
-  mat.name = 'Boards';
-  const word: N = texture(atlas.texture, uv()).rgb, run: N = texture(noise, vec2(P.x.add(P.z).mul(.9), P.y.mul(.11))).b, spot: N = texture(noise, vec2(P.x.add(P.z), P.y).mul(.8)).r;
+  const mat = new THREE.MeshStandardNodeMaterial(); mat.name = 'Boards'; mat.userData.picture = atlas.texture; return Object.assign(mat, once([boardMaterial, noise, sky], () => boardNodes(atlas.texture, noise, sky)));
+}
+function boardNodes(like: THREE.Texture, noise: THREE.Texture, sky: Weather): Pick<THREE.MeshStandardNodeMaterial, 'colorNode' | 'roughnessNode' | 'metalnessNode' | 'emissiveNode'> {
+  const P: N = positionWorld, glow: N = attribute('aGlow', 'vec2');
+  const word: N = ownPicture(like).rgb, run: N = texture(noise, vec2(P.x.add(P.z).mul(.9), P.y.mul(.11))).b, spot: N = texture(noise, vec2(P.x.add(P.z), P.y).mul(.8)).r;
   const dirt: N = mix(float(1), float(.32), smoothstep(.35, .85, run.mul(.7).add(spot.mul(.5)))).mul(sky.dirt).add(float(1).sub(sky.dirt));
-  mat.colorNode = word.mul(dirt).mul(.8); mat.roughnessNode = mix(float(.22), float(.6), spot); mat.metalnessNode = float(0);
-  mat.emissiveNode = word.mul(word.mul(.6).add(.4)).mul(dirt.mul(.6).add(.4)).mul(glow.x).mul(1.7).mul(sky.power);
-  return mat;
+  return { colorNode: word.mul(dirt).mul(.8), roughnessNode: mix(float(.22), float(.6), spot), metalnessNode: float(0), emissiveNode: word.mul(word.mul(.6).add(.4)).mul(dirt.mul(.6).add(.4)).mul(glow.x).mul(1.7).mul(sky.power) };
 }
 
 export async function billMaterial(noise: THREE.Texture, sky: Weather): Promise<THREE.MeshStandardNodeMaterial> {

@@ -2,6 +2,7 @@
 // box behind the pane, so the room shifts as you walk past. Its back wall is one of eight painted rooms or six painted
 // shops, its side walls are that picture again, mirrored and darker, and floor and ceiling carry on from its edge. All panes of a place are one mesh.
 import * as THREE from 'three/webgpu';
+import { twin } from '../one-text';
 import { Fn, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, luminance, max, min, mix, normalize, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3 } from '../tsl';
 import { grad } from './grad';
 import type { Pane } from './shape';
@@ -41,6 +42,9 @@ export function paneMesh(panes: readonly Pane[]): THREE.BufferGeometry {
 
 /** `day`, by day alone: the sky a pane mirrors, for the way it looks (read inside an Fn) */
 export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise: THREE.Texture, sky: Weather, day?: (way: N) => N): THREE.MeshStandardNodeMaterial {
+  return day ? glazed(pictures, noise, sky, day) : twin([paneMaterial, pictures, noise, sky], () => glazed(pictures, noise, sky));
+}
+function glazed(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise: THREE.Texture, sky: Weather, day?: (way: N) => N): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   mat.name = 'Panes';
   const pane: N = attribute('aPane', 'vec4'), tint: N = attribute('aTint', 'vec3'), at: N = uv(), W: N = pane.x, H: N = pane.y, which: N = floor(pane.z.add(.5)), shop: N = step(7.5, which);

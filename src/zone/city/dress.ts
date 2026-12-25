@@ -31,6 +31,7 @@ import { bounded } from '../../draw/bounds';
 import { dearest, ordered, rest, whole } from '../../look/far/cells';
 import { HandOver, range, thinning, type Many, type Ordered } from '../../look/far/hand-over';
 import { MANY } from '../../look/kit/blocks';
+import { once } from '../../look/one-text';
 import { CityAir } from '../../look/light/air';
 import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
@@ -97,7 +98,7 @@ export class Dress {
    *  was still coming in would leave its dead light on them, the next city takes them for lit, and no picture can be drawn with a light that has gone */
   private readonly borrowed = new Set<THREE.Material & { lightsNode?: unknown }>(); /** what shone by itself before it hung on a street's power, and on nobody's when he has left the city */ private readonly hung = new Map<THREE.MeshStandardNodeMaterial, THREE.Node | null>();
   /** Painted signs and paper lanterns shine without a lamp: they say so (`userData.hangs`), and go out with their street. All of it before the first picture with them */
-  private hangs(m: THREE.Material): void { const by = m as THREE.MeshStandardNodeMaterial; if (!by.userData.hangs || !by.emissiveNode || this.hung.has(by)) return; this.hung.set(by, by.emissiveNode); by.emissiveNode = (by.emissiveNode as unknown as { mul(n: unknown): THREE.Node }).mul(this.now.cut) as typeof by.emissiveNode; by.needsUpdate = true; }
+  private hangs(m: THREE.Material): void { const by = m as THREE.MeshStandardNodeMaterial; if (!by.userData.hangs || !by.emissiveNode || this.hung.has(by)) return; this.hung.set(by, by.emissiveNode); const own = by.emissiveNode as unknown as { mul(n: unknown): THREE.Node }; by.emissiveNode = once([Dress, own, this.now.cut], () => own.mul(this.now.cut)) as typeof by.emissiveNode; by.needsUpdate = true; }
   private borrows(m: THREE.Material & { isMeshStandardNodeMaterial?: boolean; lightsNode?: unknown }): void { if (this.ended || !m.isMeshStandardNodeMaterial || m.lightsNode) return; this.hangs(m); this.lit(m); m.needsUpdate = true; this.borrowed.add(m); }
 
   /** Whoever comes into the city stands in the districts' lamps like the walls round him: the hero, the people, who fights, what they carry and what lies about. They all

@@ -27,12 +27,13 @@ async function paints(urls: readonly string[]): Promise<Sheet> {
   const map = paintedOnce(new THREE.CanvasTexture(sheet)), at = new Map(urls.map((u, i) => [u, [...spots[i]!, art[i]!.width, art[i]!.height] as const])); for (const a of art) a.close(); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.generateMipmaps = true; map.minFilter = THREE.LinearMipmapLinearFilter; return { map, W, H, at };
 }
 
+/** one for all, so that their shader is written once (one-text.ts) */ const SHINE = attribute('aShine', 'float');
 export async function prints(list: readonly Print[]): Promise<THREE.Mesh> {
   const sheet = await paints([...new Set(list.map((q) => q.url))]), { map, W, H } = sheet;
   const p: number[] = [], n: number[] = [], t: number[] = [], shine: number[] = [], index: number[] = [];
   list.forEach((q) => { const a = (q.turn ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), [u, v, w, h] = sheet.at.get(q.url)!, k = p.length / 3; for (const [X, Y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { p.push(q.at[0] + c * X * q.wide / 2, q.at[1] + Y * q.tall / 2, q.at[2] - s * X * q.wide / 2); n.push(s, 0, c); t.push((u + (X + 1) / 2 * w) / W, 1 - (v + (1 - Y) / 2 * h) / H); shine.push(q.paper ? .92 : .36); } index.push(k, k + 1, k + 2, k, k + 2, k + 3); });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); g.setAttribute('aShine', new THREE.Float32BufferAttribute(shine, 1)); g.setIndex(index);
-  const m = new THREE.MeshStandardNodeMaterial({ map, alphaTest: .5, metalness: 0 }); m.name = 'prints'; m.roughnessNode = attribute('aShine', 'float'); const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.name = 'prints'; return mesh;
+  const m = new THREE.MeshStandardNodeMaterial({ map, alphaTest: .5, metalness: 0 }); m.name = 'prints'; m.roughnessNode = SHINE; const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.name = 'prints'; return mesh;
 }
 /** What hangs in the cabin, in the car's own frame. `reward`: the bill that hangs there only after mission 1 */
 export const cabinPrints = (o: { car: 3 | 5; reward?: boolean }): Promise<THREE.Mesh> => prints([{ url: blades, ...CABIN.prints.blades }, { url: line, ...CABIN.prints.line }, { url: o.car === 3 ? three : five, ...CABIN.prints.number }, { url: rail, ...CABIN.prints.rail }, ...(o.reward ? [{ url: reward, ...CABIN.prints.reward, paper: true }] : [])]);

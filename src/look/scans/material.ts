@@ -11,6 +11,7 @@
 // Bible 1.3 (one node material), 4.5 (little mirror on dry stone), 4.6 (wet: darker, glossier, puddles), 4.12 (wear with a cause).
 import { common, commonList } from '../common';
 import * as THREE from 'three/webgpu';
+import { twin } from '../one-text';
 import {
   Fn, attribute, cameraPosition, clamp, dFdx, dFdy, dot, exp, float, max, min, mix, normalize, normalWorldGeometry, pow, positionWorld, smoothstep,
   sqrt, step, texture, uv, vec2, vec3,
@@ -76,7 +77,10 @@ export const RIBBED: Record<string, number> = { 'metal-sheet': 1, 'roof-tin': 1 
  *  large dull patches of rust: how much of the scan's own colour the zinc takes over */
 export const ZINC: Record<string, number> = { 'roof-tin': .8 };
 
-export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Texture }, sky: Weather, extra: Extra = {}): THREE.MeshStandardNodeMaterial {
+export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Texture }, sky: Weather, extra?: Extra): THREE.MeshStandardNodeMaterial {
+  return extra && Object.keys(extra).length ? scanned(scans, dirt, sky, extra) : twin([scanMaterial, scans, dirt, sky], () => scanned(scans, dirt, sky, {}));
+}
+function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Texture }, sky: Weather, extra: Extra): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   mat.name = 'Scanned surfaces';
   const surf: N = attribute('aSurf', 'vec4'), paint: N = attribute('aTint', 'vec4'), run: N = attribute('aRun', 'vec2').max(0); // (at a triangle's rim the card may guess it below 0, and exp of that runs away)

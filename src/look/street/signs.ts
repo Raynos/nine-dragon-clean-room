@@ -5,6 +5,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, float, texture, uv } from '../tsl';
 import type { Trade } from '../doors/fronts';
+import { once } from '../one-text';
 import { compressed } from '../pictures';
 import sheetFile from './signs.ktx2?url';
 import tubesFile from './tubes.ktx2?url';
@@ -43,8 +44,9 @@ function pages(): Promise<readonly [THREE.Texture, THREE.Texture]> {
   sheets = new WeakRef(both); none = false; return both;
 }
 
+const FULL: N = float(1), NONE: N = float(0);
 /** `power`: how much of the street's light is on, 0 to 1 */
-export async function streetPrints(prints: readonly StreetPrint[], power: N = float(1)): Promise<THREE.Mesh> {
+export async function streetPrints(prints: readonly StreetPrint[], power: N = FULL): Promise<THREE.Mesh> {
   const lit = prints.some((q) => (CUT[q.name] as Cut).tubes), wears = pages(), [sheet, mask] = await wears, p: number[] = [], n: number[] = [], t: number[] = [], look: number[] = [], index: number[] = [], v = new THREE.Vector3();
   prints.forEach((q, i) => {
     const c: Cut = CUT[q.name], [w, h] = c.size, out = new THREE.Vector3(0, 0, 1).transformDirection(q.at);
@@ -52,9 +54,8 @@ export async function streetPrints(prints: readonly StreetPrint[], power: N = fl
     index.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
   });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(t, 2)); g.setAttribute('aLook', new THREE.Float32BufferAttribute(look, 2)); g.setIndex(index);
-  const mat = new THREE.MeshStandardNodeMaterial({ alphaTest: .5 }), picture: N = texture(sheet, uv()), how: N = attribute('aLook', 'vec2'); mat.name = 'StreetPrints'; mat.userData.wears = wears; mat.userData.hangs = true;
-  mat.colorNode = picture.rgb.mul(.72); mat.opacityNode = picture.a; mat.roughnessNode = how.x; mat.metalnessNode = float(0);
-  if (lit) mat.emissiveNode = picture.rgb.mul(texture(mask, uv()).r).mul(how.y).mul(power).mul(2.4);
+  const mat = new THREE.MeshStandardNodeMaterial({ alphaTest: .5 }), { picture, how, light } = once([streetPrints, sheet, mask, power], () => { const seen: N = texture(sheet, uv()), look2: N = attribute('aLook', 'vec2'); return { picture: { colour: seen.rgb.mul(.72), whole: seen.a }, how: look2.x, light: seen.rgb.mul(texture(mask, uv()).r).mul(look2.y).mul(power).mul(2.4) }; }); mat.name = 'StreetPrints'; mat.userData.wears = wears; mat.userData.hangs = true;
+  mat.colorNode = picture.colour; mat.opacityNode = picture.whole; mat.roughnessNode = how; mat.metalnessNode = NONE; if (lit) mat.emissiveNode = light;
   const m = new THREE.Mesh(g, mat); m.name = 'StreetPrints'; m.receiveShadow = true; m.castShadow = false; m.frustumCulled = false; return m;
 }
 /** The same for whoever can't wait */
