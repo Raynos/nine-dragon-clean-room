@@ -21,7 +21,7 @@ const book = ['book', 200, async (w) => {
   const id = 'the-windows-still-dark'; await w.put([65, 232.1, 93], 0, 4000); await w.e.walk(66, 105.6, 0.6, 12, { flat: true }); let v = await w.is(); if (!w.check('up the stair to their landing', Math.abs(v.y - 238.05) < 0.6, w.text(v))) return;
   await pic(w, 'five men on the terrace'); await w.e.walk(71.1, 105.4, 2.2, 8, { flat: true });
   let lost = 0; for (let i = 0; i < 16 && (await state(w, id)).step === 'book'; i++) { const r = await w.e.fight(10, () => false); if (r.down) lost++; w.say(`   ${(i + 1) * 10} s: ${r.blows} blows, ${r.low} of ${r.max} left${r.down ? ', LOST' : ''}`); await w.wait(500); if (r.down) await w.wait(6000); if (r.down || !r.blows) await w.e.walk(71.1, 105.4, 2.2, 10, { flat: true }); }
-  if (!w.check('they are beaten', (await state(w, id)).step !== 'book', `lost ${lost} times`)) return; await talks(w, 'he counts the pages', (q) => q.step === 'round' && !q.talking); await pic(w, 'he has counted them'); w.say('  ', short(await now(w)));
+  if (!w.check('they are beaten', (await state(w, id)).step !== 'book', `lost ${lost} times`)) return; /* (from farther away he doesn't speak by himself: his mark stands there, and one goes to him) */ if (!(await now(w)).talking) await w.e.walk(71.1, 106.8, 0.6, 8, { flat: true, until: async () => (await now(w)).talking }); await talks(w, 'he counts the pages', (q) => q.step === 'round' && !q.talking); await pic(w, 'he has counted them'); w.say('  ', short(await now(w)));
 }];
 const round = part(doors, 'round');
 
