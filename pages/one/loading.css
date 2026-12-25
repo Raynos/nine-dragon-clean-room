@@ -46,3 +46,8 @@
 }
 @media (orientation: portrait) and (max-height: 700px) { .l-lore { display: none; } .l-levels { bottom: calc(350px + var(--safe-bottom)); } #first:has(.load) h1 { bottom: calc(392px + var(--safe-bottom)); } }
 @media (prefers-reduced-motion: reduce) { .l-lore.new > *, .load li.done i { animation: none; } .l-bar i, .load li u::before { transition: none; } }
+/* On a phone it stands there while memory is shortest, and each of these is a picture of its own over a good part of the glass: no blurred shadows, no letters cut out of a gradient. The bars move as ever */
+@media (pointer: coarse) {
+  #first:has(.load) h1 { filter: none; background: none; -webkit-text-fill-color: currentColor; color: #f6d79c; text-shadow: 0 2px 0 #000c; }
+  .load, .load :is(p, b, span, div) { text-shadow: none; } .l-lore, .l-levels, .l-num { text-shadow: none; } .l-box, .l-levels:not(:empty)::before, .load li.now i { box-shadow: none; }
+}

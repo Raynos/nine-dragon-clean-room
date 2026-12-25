@@ -1,4 +1,5 @@
 // Asks the workers for the crowd's people. Where there are none, or one fails, they are cut here: slower, and still right.
+import { HANDS, RANKS } from '../core/hands';
 import { SureWorker } from '../core/sure-worker';
 import { did } from '../core/works';
 import type { Cast, Wanted } from './cut';
@@ -23,8 +24,8 @@ export async function cast(list: readonly Wanted[], have: (c: Cast, n: number) =
 async function cuts(list: readonly Wanted[], have: (c: Cast, n: number) => void, workers: number): Promise<void> {
   const here = async (o: Wanted): Promise<Cast> => (await import('./cut')).make(o);
   let next = 0;
-  await Promise.all(Array.from({ length: Math.min(workers, list.length) }, async () => {
-    let w = typeof Worker === 'undefined' ? null : new SureWorker(() => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }));
+  await Promise.all(Array.from({ length: Math.min(HANDS.phone ? 1 : workers, list.length) }, async () => {
+    let w = typeof Worker === 'undefined' ? null : new SureWorker(() => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), RANKS.people);
     while (next < list.length) {
       const n = next++;
       const c = w ? await new Promise<Cast | null>((done) => { w!.onmessage = (e: MessageEvent<Cast>) => done(e.data); w!.onerror = (e) => { console.warn(`the crowd is cut without a worker: ${e.message}`); done(null); }; w!.postMessage(list[n]); }) : null;

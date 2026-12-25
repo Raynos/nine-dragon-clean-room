@@ -20,10 +20,12 @@ export function hallAt(cards: readonly Card[], at: Vec, was: string | null): Car
 }
 /** a district near by, how far it is, whether it is in, and what it weighed when it last was */
 export interface Near { id: string; d: number; in: boolean; bytes?: number }
+/** On a phone: so many districts at the most, and none that is further off than this (m). Whatever is nearer than BESIDE comes all the same, or he would run into the plain city's front (25 December 2026: ten stood round the first square, 250 of the 643 MB on its chip) */
+export const MOST = 2, REACH = 60, BESIDE = 12;
 /** those that don't fit any more, the farthest first */
 export function tooMuch(near: readonly Near[], room = ROOM): Set<string> {
-  let left = room; const out = new Set<string>(), by = (n: Near): number => n.d - (n.in ? STAYS : 0);
-  for (const n of [...near].sort((a, b) => by(a) - by(b))) { left -= n.bytes ?? USUAL; if (left < 0 && n.d >= FIRST) out.add(n.id); }
+  let left = room, place = 0; const out = new Set<string>(), by = (n: Near): number => n.d - (n.in ? STAYS : 0);
+  for (const n of [...near].sort((a, b) => by(a) - by(b))) { left -= n.bytes ?? USUAL; place++; if ((left < 0 && n.d >= FIRST) || (place > MOST && n.d >= BESIDE) || by(n) > REACH) out.add(n.id); }
   return out;
 }
 /** bytes: its shapes, also those whose corners the page has given up (src/draw/uploaded.ts), and OWN for the pictures painted for it alone */

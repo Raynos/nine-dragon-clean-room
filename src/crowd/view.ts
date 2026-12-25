@@ -15,7 +15,8 @@ import { Figures, clipOf, material as figureMaterial } from '../town/figures';
 import { LOOP, SEAT } from '../town/jobs';
 import { like, lookOf, type LookId } from '../town/looks';
 import { ornaments } from '../town/portrait';
-import { Body, Bones, skinOf } from './body';
+import { FOLK } from '../render/behind';
+import { Body, Bones, skinOf, THIN } from './body';
 import { ROSTER, wanted, type Wanted } from './cut';
 import { cast } from './making';
 import type { FloorShade } from './floor-shade';
@@ -47,6 +48,8 @@ const SOLES = ['footL', 'footR'] as const;
 /** what only fingers can hold: a figure far off, whose arms hang, goes without */
 /** px of a painted face on a phone, where a head two metres off is some 86 pixels tall: forty-nine of twice that were 68 MB of its graphics chip in the Night Market (24 December 2026) */
 const FACE = 256, PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+/** On a phone: bodies move from this near on in the plainer form (m before a common lens), figures are drawn no farther off than this (m), and no more of them than this. The Night Market's 256 lay under the first square and were drawn there, 237,000 triangles of 1.6 million (25 December 2026) */
+const PLAIN = 8, NEARER = 70, FEWER = 25, /** m: nearer than this somebody is there, whatever stands before them; and so many pictures in a row behind something until they are left out */ CLEAR = 10, SURE = 12; if (PHONE) THIN.from = PLAIN;
 const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle']);
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
@@ -77,7 +80,7 @@ export class CrowdView {
   private readonly pool: Body[] = []; private readonly faces: THREE.Texture[] = []; private stopped = false;
   private readonly figures = new Map<LookId, Figures>();
   /** what the figures of a look have on */ private readonly heads = new Map<LookId, Outfit>();
-  /** `tall`: his own size among others of his look, `beat`: how far into a step he begins */ private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number; tall: number; beat: number }>();
+  /** `tall`: his own size among others of his look, `beat`: how far into a step he begins */ private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number; tall: number; beat: number; row: number }>();
   private readonly shown = new Map<string, Shown>();
   private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
   private frame = 0; /** s a picture takes, over the last ten or so */ private pace = 1 / 60; private skin: THREE.Material | null = null; private light: THREE.Material | null = null; private press: THREE.Material | null = null;
@@ -129,9 +132,9 @@ export class CrowdView {
   }
   fill(list: readonly Shape[]): void { if (this.shapes) { this.group.remove(this.shapes.mesh); this.shapes.mesh.geometry.dispose(); } this.shapes = new Shapes(list); if (this.o.night) skyLight(this.shapes.mesh.material as THREE.Material); this.group.add(this.shapes.mesh); }
 
-  private is(a: Live): { look: LookId; dye: Dye; seed: number; tall: number; beat: number } {
+  private is(a: Live): { look: LookId; dye: Dye; seed: number; tall: number; beat: number; /** pictures in a row in which they were behind something */ row: number } {
     let w = this.who.get(a.who.id);
-    if (!w) this.who.set(a.who.id, (w = { look: lookOf(a.who.voice, a.who.kind), dye: a.wears ?? (this.o.dye ?? (dyeOf as (seed: number, kind: string) => Dye))(a.who.seed, a.who.kind ?? a.who.voice ?? 'shop'), seed: a.who.seed, tall: 0.97 + 0.06 * hash2(a.who.seed, 5), beat: hash2(a.who.seed, 8) }));
+    if (!w) this.who.set(a.who.id, (w = { look: lookOf(a.who.voice, a.who.kind), dye: a.wears ?? (this.o.dye ?? (dyeOf as (seed: number, kind: string) => Dye))(a.who.seed, a.who.kind ?? a.who.voice ?? 'shop'), seed: a.who.seed, tall: 0.97 + 0.06 * hash2(a.who.seed, 5), beat: hash2(a.who.seed, 8), row: 0 }));
     return w;
   }
   private inSight(x: number, y: number, z: number, r: number): boolean { this.ball.center.set(x, y + 0.9, z); this.ball.radius = r; return this.frustum.intersectsSphere(this.ball); }
@@ -145,12 +148,13 @@ export class CrowdView {
     const zoom = (this.camera.projectionMatrix.elements[5] * (globalThis.innerHeight || 941)) / COMMON, has = new Set(pool.map((b) => b.who)), all: One[] = [];
     for (const a of street) {
       const ox = a.pos.x - eye.x, oy = a.pos.y - eye.y, oz = a.pos.z - eye.z, far = Math.sqrt(ox * ox + oy * oy + oz * oz); // (of a market's 700, for every picture: Math.hypot takes several times as long)
-      if (far > FAR) continue;
+      if (far > (PHONE ? NEARER : FAR)) continue;
       // (4 m round them: a long evening shadow comes into the picture before its owner does)
       const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4), near = far / zoom, had = has.has(a.who.id);
       // (whoever is neither in the picture nor near enough for a body is not reckoned at all: in the market that is most of its 700)
       if (!inSight && !had && ((near >= REACH && far >= FINE) || (a.many && near > MANY))) continue;
-      const seen = inSight && this.inSight(a.pos.x, a.pos.y, a.pos.z, 1), { look, dye, tall, beat } = this.is(a);
+      const is = this.is(a), { look, dye, tall, beat } = is; if (PHONE && far > CLEAR && FOLK.hides) { is.row = FOLK.hides(a.pos.x, a.pos.y, a.pos.z) ? is.row + 1 : 0; if (is.row >= SURE) continue; }
+      const seen = inSight && this.inSight(a.pos.x, a.pos.y, a.pos.z, 1);
       all.push({ a, key: a.who.id, look, dye, tall, beat, far, near, seen, inSight, rank: near * (had ? KEEP : 1) + (seen ? 0 : inSight ? CLOSE : REACH + 10) });   // (whoever is in the picture comes first)
     }
     all.sort((p, q) => p.rank - q.rank);
@@ -166,7 +170,7 @@ export class CrowdView {
       s.round += run ? (pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       if (shade && a.job !== 'sit') shade.add(x.key, s.x, s.y, s.z, (kit?.tall ?? 1.7) * tall, x.far);
       if (b) {
-        const close = x.seen && x.near < FINE && fine < FINEST;
+        const close = x.seen && x.near < (PHONE ? PLAIN : FINE) && fine < FINEST;
         b.group.visible = x.inSight;
         this.move(b, s, a, dt, x.near, x.inSight, ground);
         b.close(close, x.near); b.shaded(a.holds?.includes('umbrella') ?? false);
@@ -177,7 +181,7 @@ export class CrowdView {
           for (const f of SOLES) { const p = wp[rig.id[f]], z = p.z + 0.045; shade.sole(s.x + p.x * c + z * n, s.y, s.z + z * c - p.x * n, s.facing, p.y - rig.restPos[rig.id[f]].y); }
         }
       }
-      if (!x.inSight || !kit) continue;
+      if (!x.inSight || !kit || (PHONE && (b ? !!this.o.night : figures >= FEWER))) continue; /* (by night a body's own figure throws no shadow, and is only there for mirrors: a phone has none) */
       kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + x.beat, x.dye, !!b);
       if (!b) figures++;
       if (things) for (const t of a.holds ?? []) if (onHead(t)) { if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + x.beat, tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || t !== 'bag' ? undefined : kit.hand(clip, s.round + x.beat, tall, this.palm));

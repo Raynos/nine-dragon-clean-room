@@ -12,7 +12,7 @@ import { cellMid, cellOf, type CellId } from '../../core/space';
 import { CellStream } from '../../core/stream';
 import { did } from '../../core/works';
 import { inOrder } from '../../draw/whole';
-import { FarView, showsFar } from '../../far/far';
+import { FarView, showsFar, THIN_PHONE } from '../../far/far';
 import type { Seen } from '../../far/seen';
 import { Cells, type Mesh, type PageCell } from '../../page/cells';
 import { Drawing, type MakeLook } from '../../page/draw';
@@ -87,15 +87,15 @@ export class CityGround {
   /** is what stood there out of the city just now (`clears`)? For a district that has drawn something of its own on it */
   isOut(p: Vec): boolean { for (const all of this.clear.values()) for (const { min, max } of all) if (p.x >= min.x && p.x <= max.x && p.y >= min.y && p.y <= max.y && p.z >= min.z && p.z <= max.z) return true; return false; }
   /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
-  private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null) {
+  private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, phone: boolean) {
     this.cleared = new Cleared(phys, (boxes) => cells.ids.filter((id) => boxes.some((b) => meets(id, b))));
     this.place = new Place(phys);
     this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => this.fresh(id) }, {
       add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); this.painted?.near(id, true); const t = this.ways?.tile(id); if (t) this.nav.put(id, t); },
       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.painted?.near(id, false); this.nav.drop(id); },
     });
-    const ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b))]));
-    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || bare(b) || !!this.painted?.takes(b as Solid, true)).mesh; } }, drawing.whole(rooms), seen);
+    const thin = phone ? THIN_PHONE : undefined, ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b, thin))]));
+    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b, thin) || bare(b) || !!this.painted?.takes(b as Solid, true)).mesh; } }, drawing.whole(rooms), seen);
   }
   private ways: Ways | null = null;
   /** The floors of whoever walks: they come after the ground, and must be in before anybody is put on it. The ground that is in gets its own at once, the rest with its cell. What was shut meanwhile is shut in them too (ways/nav.ts) */
@@ -106,7 +106,7 @@ export class CityGround {
   }
   static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; /** cut beforehand */ land?: Land | null }): Promise<CityGround> {
     const drawing = new Drawing(o.renderer, o.tier, o.camera); await drawing.use(look, o.tier);
-    const cells = laid.get(built) ?? new Cells(built, o.land); laid.delete(built); return new CityGround(await Physics.create(), cells, drawing, o.seen);
+    const cells = laid.get(built) ?? new Cells(built, o.land); laid.delete(built); return new CityGround(await Physics.create(), cells, drawing, o.seen, o.tier.name === 'phone');
   }
 
   /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */

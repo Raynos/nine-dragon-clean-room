@@ -54,8 +54,13 @@ function picture(path: string, colour: boolean): Promise<THREE.Texture> {
 const skinOf = (name: string, what: string): string => (urls[`./heads/${name}/${what}.webp`] ? `${name}/${what}.webp` : `${name}/${what}.ktx2`);
 /** Nobody is on the screen (he goes to another place): the heads' pictures leave the graphics card, for each person with a close head some 8 MB on Macs and phones and 17 on most PCs, for everybody else a quarter of that. The next body that wears them has them fetched again (let-go.ts) */
 export function headsRest(): void { for (const p of pictures.values()) void p.then((t) => t.dispose()).catch(() => { /* (it never came) */ }); }
+/** The hair's sheets and the teeth lie uncompressed: with half the edge they are 5 MB of a phone's graphics chip instead of 21. (Its alpha is how thick the hair is, so the colours are not multiplied by it.) Where it can't be done the picture stays as it is */
+export async function halved(t: THREE.Texture): Promise<THREE.Texture> {
+  const i = t.image as HTMLImageElement; if (typeof createImageBitmap !== 'function' || !(i.width > 1)) return t;
+  try { t.image = await createImageBitmap(i, { resizeWidth: i.width >> 1, resizeHeight: i.height >> 1, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); t.needsUpdate = true; } catch { /* (as it came) */ } return t;
+}
 async function fetched(path: string, colour: boolean): Promise<THREE.Texture> {
-  const p = await (path.endsWith('.ktx2') ? faceAt(url(path), !path.includes('-half.')) : new THREE.TextureLoader().loadAsync(url(path)));
+  const p = await (path.endsWith('.ktx2') ? faceAt(url(path), !path.includes('-half.')) : new THREE.TextureLoader().loadAsync(url(path)).then((t) => (PHONE ? halved(t) : t)));
   p.flipY = false; p.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; p.anisotropy = 8;
   return p;
 }

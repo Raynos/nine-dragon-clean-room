@@ -5,7 +5,6 @@
 // Tools read window.one.
 import '../../src/talk/caption.css';
 import * as THREE from 'three/webgpu';
-import { FREES } from '../../src/core/frees';
 import { listenToPage, wantsSilence, AudioEngine } from '../../src/audio/engine';
 import { EASE, type EaseId } from '../../src/combat/ease';
 import { picturesCome } from '../../src/look/plain';
@@ -69,6 +68,8 @@ import { verdict } from './rules';
 import { Spent } from './spent';
 import { scansAfter } from '../../src/look/scans/scans';
 import { Screen } from './stage';
+import { FREES } from '../../src/core/frees';
+import { HANDS } from '../../src/core/hands';
 import { minds, PHONE } from '../../src/ui/phone-check';
 import { SPARE } from '../../src/sound/loops';
 import { Steady } from '../../src/draw/steady';
@@ -79,7 +80,7 @@ import { keyOf, LoadAgain, loadsAgain } from './load-again';
 import { amidst, awake, Breaks, inIt, DARK, lacking, LONGEST, UntilThere, type Coming } from './until-there';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
-const coarse = FREES.phone = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
+const coarse = HANDS.phone = FREES.phone = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
 /** Mission 1 can be played through by finger on an upright screen (tools/walks/one-hand-touch.mjs), but nobody has timed it on a real phone: it says so before anything is loaded, and the button goes on at once. Take it out when a real phone has held 30 pictures a second */
 const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((go) => {
   // (asked once a visit, and not again at every mission)

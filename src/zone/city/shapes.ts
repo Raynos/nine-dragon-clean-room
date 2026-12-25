@@ -15,6 +15,7 @@ import { drawn, plain, type Plain } from '../../look/far/cells';
 import type { Parted } from '../../look/market/states';
 import type { Shape } from '../../look/parts/shape';
 import type { StreetPrint } from '../../look/street/signs';
+import { RANKS } from '../../core/hands';
 import { SureWorker } from '../../core/sure-worker';
 import { comes } from '../comes';
 import { didNotCome } from './again';
@@ -81,7 +82,7 @@ const most = (phone: boolean): number => (phone ? 1 : Math.max(1, Math.min(3, Ma
 /** once nobody waits for it, a worker and its memory go */
 const ends = (h: Hand, e?: Error): void => { if (e) { for (const w of h.waits.values()) w.no(e); h.waits.clear(); } if (h.waits.size) return; h.worker.terminate(); const i = hands.indexOf(h); if (i >= 0) hands.splice(i, 1); };
 function begins(): Hand {
-  const h: Hand = { worker: new SureWorker(() => new Worker(new URL('./shapes-worker.ts', import.meta.url), { type: 'module' })), waits: new Map() }; hands.push(h);
+  const h: Hand = { worker: new SureWorker(() => new Worker(new URL('./shapes-worker.ts', import.meta.url), { type: 'module' }), RANKS.shapes), waits: new Map() }; hands.push(h);
   h.worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = h.waits.get(data.n); h.waits.delete(data.n); if (data.wrong === undefined) w?.yes(data); else w?.no(new Error(data.wrong)); ends(h); }; h.worker.onerror = (e) => { ends(h, new Error(e.message || 'the worker for shapes did not start')); }; return h;
 }
 /** (the script of a district that a worker asks for can break off too: then it is asked for again, by another worker if this one has gone meanwhile) */

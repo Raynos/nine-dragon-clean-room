@@ -16,7 +16,8 @@ import { Few } from '../faces/few';
 import { LEAST, TURNS } from '../faces/own';
 import { headOf } from '../town/shared';
 import type { Made, Order } from '../town/tailor';
-import { Tailoring } from '../town/tailoring';
+import { Tailoring, tailoring } from '../town/tailoring';
+import { HANDS } from '../core/hands';
 
 export type Whose = Pick<GangRole, 'params' | 'seed' | 'outfit'>;
 /** as create() takes them */
@@ -39,7 +40,7 @@ export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): 
   if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') return undefined;
   const o = orderOf(who, tier, covered); let had = made.get(o.key);
   if (!had) {
-    hands ??= Array.from({ length: (navigator.hardwareConcurrency || 4) > 6 ? 3 : 2 }, () => new Tailoring());
+    hands ??= HANDS.phone ? [tailoring()] : Array.from({ length: (navigator.hardwareConcurrency || 4) > 6 ? 3 : 2 }, () => new Tailoring());
     made.set(o.key, had = hands[turn++ % hands.length].make(o).then((m) => {
       did('people');
       if (!m.face) return undefined;

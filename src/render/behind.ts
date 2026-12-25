@@ -14,9 +14,10 @@ const W = 160, H = 90, /** cells of the coarse one along a side of one */ BY = 4
 const /** answers in a row until it goes */ SURE = 6, /** what is seen is asked again every so many answers */ TURNS = 5, /** pictures it was drawn in before it may go */ MET = 4, /** boxes worked out in one answer at the most */ BOXES = 3;
 const /** m round every box */ ROUND = 0.2, /** m from the lens to the corner past which something comes into sight, and more of it for who flies fast */ CORNER = 3, OPEN = 15, /** cells more round a box, at the most */ MOST = 20, /** pictures an answer is old, at the most */ OLD = 4, /** m the lens may go in a picture */ JUMP = 1.5, /** radians it may have turned till one asks what has come in at the side */ TURN = 0.004, /** and at the most */ SWUNG = 0.6, /** m: a box is halved down to this */ PART = 3, /** halves of one box, at the most */ PARTS = 700;
 
+const /** GPUTextureUsage.TEXTURE_BINDING: only such a depth can be read */ READ = 4;
 const /** GPUBufferUsage and GPUMapMode, whose names the types don't know */ USE = { read: 1, from: 4, to: 8, storage: 128 };
-const CODE = /* wgsl */ `
-@group(0) @binding(0) var deep: texture_depth_2d;
+/** `many`: that depth has several samples in a pixel, as on a phone: the first one says enough, for a cell looks at some fifty of them */ const CODE = (many: boolean): string => /* wgsl */ `
+@group(0) @binding(0) var deep: ${many ? 'texture_depth_multisampled_2d' : 'texture_depth_2d'};
 @group(0) @binding(1) var<storage, read_write> far: array<f32>;
 @compute @workgroup_size(8, 8) fn main(@builtin(global_invocation_id) id: vec3u) {
   if (id.x >= ${W}u || id.y >= ${H}u) { return; }
@@ -79,6 +80,10 @@ function corners(e: ArrayLike<number>, ax: number, ay: number, az: number, bx: n
   RECT[0] = x0; RECT[1] = y0; RECT[2] = x1; RECT[3] = y1; RECT[4] = near; RECT[5] = before; if (left === 8 || right === 8 || under === 8 || over === 8) RECT[5] = 0; return RECT[5] === 0 || before === 8;
 }
 
+/** Is somebody who stands there (feet, m) behind something? For a crowd: three draws all who look alike as one thing, however far apart they are. Asked by a phone (crowd/view.ts); nobody: it can't be told here */
+export const FOLK: { hides: ((x: number, y: number, z: number) => boolean) | null } = { hides: null };
+const /** m to either side of somebody, and over the ground: an umbrella, or a load on a pole */ ARMS = 0.7, TALL = 2.4, /** radians a picture: whoever turns faster than this is told nothing */ FAST = 0.02;
+
 type Draws = (object: THREE.Object3D, scene: unknown, camera: unknown, geometry: unknown, material: THREE.Material, ...rest: unknown[]) => void;
 interface Inner { renderObject: Draws; _compilationPromises: unknown; getRenderTarget(): unknown; backend: { isWebGPUBackend?: boolean; device?: GPUDevice; get(t: unknown): { texture?: GPUTexture } } }
 
@@ -87,32 +92,38 @@ export class Behind {
   /** what the last picture asked for and what of it was hidden */ readonly told = { asked: 0, hidden: 0, pieces: 0, ms: 0, /** ms of the last tests that had a new answer */ last: 0 };
   private readonly things = new Map<THREE.Object3D, Thing>(); private readonly seen = new Seen(); private has = false; private fresh = false; private tested = false; /** something was asked for this picture, so it is drawn */ private drew = false; private turn = 0; private picture = 0; private jumped = true; /** m from where the last answer was taken: further on it says nothing */ private holds = 0; private speed = 0; private swing = 0; private readonly way = new THREE.Vector3(); private readonly lens = new THREE.Matrix4(); private readonly before = new THREE.Vector3();
   private readonly undo: () => void; private readonly batches = new Set<Batch>(); private ended = false;
-  private gpu: { device: GPUDevice; pipeline: GPUComputePipeline; out: GPUBuffer; of: GPUTexture | null; group: GPUBindGroup | null; free: { buffer: GPUBuffer; lens: THREE.Matrix4; eye: THREE.Vector3; ahead: THREE.Vector3 }[] } | null = null;
+  private gpu: { device: GPUDevice; pipelines: [one: GPUComputePipeline | null, many: GPUComputePipeline | null]; out: GPUBuffer; of: GPUTexture | null; group: GPUBindGroup | null; free: { buffer: GPUBuffer; lens: THREE.Matrix4; eye: THREE.Vector3; ahead: THREE.Vector3 }[] } | null = null;
 
   constructor(renderer: THREE.WebGPURenderer, private readonly camera: THREE.PerspectiveCamera, /** the pass whose depth is read, and in which things are left out */ private readonly pass: () => { renderTarget: THREE.RenderTarget } | null | undefined) {
     const r = this.r = renderer as unknown as Inner, was = r.renderObject, { device } = r.backend; this.undo = () => { r.renderObject = was; };
     if (!r.backend.isWebGPUBackend || !device) { this.ended = true; return; }
     const size = W * H * 4;
-    this.gpu = { device, pipeline: device.createComputePipeline({ label: 'behind', layout: 'auto', compute: { module: device.createShaderModule({ label: 'behind', code: CODE }), entryPoint: 'main' } }), out: device.createBuffer({ label: 'behind', size, usage: USE.storage | USE.from }), of: null, group: null,
+    this.gpu = { device, pipelines: [null, null], out: device.createBuffer({ label: 'behind', size, usage: USE.storage | USE.from }), of: null, group: null,
       free: [0, 1, 2].map((i) => ({ buffer: device.createBuffer({ label: `behind ${i}`, size, usage: USE.read | USE.to }), lens: new THREE.Matrix4(), eye: new THREE.Vector3(), ahead: new THREE.Vector3() })) };
+    FOLK.hides = this.folk;
     const own = this; r.renderObject = function (object, scene, camera, geometry, material, ...rest) { if (camera === own.camera && (object as THREE.Mesh).isMesh && own.hides(object as THREE.Mesh, material)) return; was.call(this, object, scene, camera, geometry, material, ...rest); };
   }
-  private readonly r: Inner;
+  private readonly r: Inner; /** cells round a box, as the last answer was judged */ private round = 1; private readonly body = new Float64Array(6);
+  private readonly folk = (x: number, y: number, z: number): boolean => {
+    if (!this.has || this.off || this.ended || this.jumped || this.swing > FAST) return false; const { body, camera } = this; body[0] = x - ARMS; body[1] = y; body[2] = z - ARMS; body[3] = x + ARMS; body[4] = y + TALL; body[5] = z + ARMS;
+    return this.seen.hides(body, this.round + 1, this.lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements, 1.2);
+  };
 
   /** once a picture, after it was drawn: how far one saw in it is worked out and sent for */
   looks(): void {
     /* (stills and tools take several steps of the game for one picture that is drawn. In the others the depth is still that of an older lens, and nothing is asked: they don't count) */ const { drew } = this; this.drew = this.tested = false; if (!drew) return;
-    if (++this.picture % 300 === 0) this.forgets(); const { gpu, camera } = this, target = this.pass()?.renderTarget; if (this.ended || !gpu || !target?.depthTexture || target.samples > 1) return;
-    const from = gpu.free.pop(); if (!from) return; const { texture } = this.r.backend.get(target.depthTexture); if (!texture || texture.sampleCount > 1) { gpu.free.push(from); return; }
-    if (gpu.of !== texture) { gpu.of = texture; gpu.group = gpu.device.createBindGroup({ layout: gpu.pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: texture.createView({ aspect: 'depth-only' }) }, { binding: 1, resource: { buffer: gpu.out } }] }); }
+    if (++this.picture % 300 === 0) this.forgets(); const { gpu, camera } = this, target = this.pass()?.renderTarget; if (this.ended || !gpu || !target?.depthTexture) return;
+    const from = gpu.free.pop(); if (!from) return; const { texture } = this.r.backend.get(target.depthTexture); if (!texture || !(texture.usage & READ)) { gpu.free.push(from); return; }
+    const many = texture.sampleCount > 1, pipeline = gpu.pipelines[many ? 1 : 0] ??= gpu.device.createComputePipeline({ label: 'behind', layout: 'auto', compute: { module: gpu.device.createShaderModule({ label: 'behind', code: CODE(many) }), entryPoint: 'main' } });
+    if (gpu.of !== texture) { gpu.of = texture; gpu.group = gpu.device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: texture.createView({ aspect: 'depth-only' }) }, { binding: 1, resource: { buffer: gpu.out } }] }); }
     from.lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); from.eye.setFromMatrixPosition(camera.matrixWorld); camera.getWorldDirection(from.ahead);
-    const to = gpu.device.createCommandEncoder({ label: 'behind' }), pass = to.beginComputePass({ label: 'behind' }); pass.setPipeline(gpu.pipeline); pass.setBindGroup(0, gpu.group); pass.dispatchWorkgroups(Math.ceil(W / 8), Math.ceil(H / 8)); pass.end(); to.copyBufferToBuffer(gpu.out, 0, from.buffer, 0, W * H * 4); gpu.device.queue.submit([to.finish()]);
+    const to = gpu.device.createCommandEncoder({ label: 'behind' }), pass = to.beginComputePass({ label: 'behind' }); pass.setPipeline(pipeline); pass.setBindGroup(0, gpu.group); pass.dispatchWorkgroups(Math.ceil(W / 8), Math.ceil(H / 8)); pass.end(); to.copyBufferToBuffer(gpu.out, 0, from.buffer, 0, W * H * 4); gpu.device.queue.submit([to.finish()]);
     from.buffer.mapAsync(USE.read).then(() => { if (this.ended) return; this.seen.takes(new Float32Array(from.buffer.getMappedRange())); from.buffer.unmap(); this.seen.lens.copy(from.lens); this.seen.eye.copy(from.eye); this.seen.ahead.copy(from.ahead); this.has = this.fresh = true; gpu.free.push(from); }, () => { /* (the card was lost, or it has ended) */ });
   }
 
   /** is it left out of the picture that is being drawn */
   private hides(o: THREE.Mesh, material: THREE.Material): boolean {
-    const { r } = this; if (r._compilationPromises || r.getRenderTarget() !== this.pass()?.renderTarget) return false; this.drew = true; /* (without a first answer nothing is hidden, so nothing is noted either: on a phone, whose depth has several samples, none ever comes) */ if (!this.has || this.off) return false;
+    const { r } = this; if (r._compilationPromises || r.getRenderTarget() !== this.pass()?.renderTarget) return false; this.drew = true; /* (without a first answer nothing is hidden, so nothing is noted either) */ if (!this.has || this.off) return false;
     if (!this.tested) try { this.tests(); } catch (e) { /* (better all of it drawn than no picture) */ console.error('what is hidden is drawn from now on:', e); this.off = true; return false; }
     let t = this.things.get(o); if (!t) { if (!this.may(o, material)) return false; this.things.set(o, t = { ...asked(), o, material, version: material.version, drawn: 0, last: 0, places: -1, lively: 0, pieces: (o as unknown as Batch).isBatchedMesh ? [] : null }); if (t.pieces) this.wraps(o as unknown as Batch, t.pieces); }
     t.last = this.picture; if (t.material !== material || t.version !== material.version) { t.material = material; t.version = material.version; t.drawn = 0; }
@@ -139,7 +150,7 @@ export class Behind {
     this.speed = Math.max(this.speed * 0.85, eye.distanceTo(this.before)); this.before.copy(eye); const ahead = camera.getWorldDirection(A), turned = ahead.angleTo(seen.ahead); this.swing = Math.max(this.swing * 0.8, ahead.angleTo(this.way)); this.way.copy(ahead); const gone = eye.distanceTo(seen.eye), cells = (H / 2) * camera.projectionMatrix.elements[5]! / (CORNER + this.speed * OPEN), late = (): boolean => !this.has || gone > this.holds || this.speed > JUMP || turned > SWUNG;
     /* (the more he moves the more is looked at round a box, and so far that answer holds) */ if (this.fresh) this.holds = Math.max(0.025, Math.min(this.speed * OLD, MOST / cells)); this.jumped = late();
     if (this.fresh && !this.jumped) {
-      this.fresh = false; this.turn = (this.turn + 1) % TURNS; let left = BOXES, n = 0; const round = Math.max(1, Math.ceil(this.holds * cells)), now = turned > TURN || this.swing > TURN ? this.lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements : null, wide = 1 + this.swing * 2.5 * camera.projectionMatrix.elements[5]!;
+      this.fresh = false; this.turn = (this.turn + 1) % TURNS; let left = BOXES, n = 0; const round = Math.max(1, Math.ceil(this.holds * cells)), now = turned > TURN || this.swing > TURN ? this.lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements : null, wide = 1 + this.swing * 2.5 * camera.projectionMatrix.elements[5]!; this.round = round;
       /* (as long as the lens stands still, what is hidden is asked every other time) */ const still = this.speed < 0.002 && this.swing < 0.0005 && this.turn % 2 === 1, judge = (q: Asked): void => { if (q.ready && seen.hides(q.box, round, now, wide, q.by)) { if (++q.row >= SURE) q.hidden = true; } else { q.row = 0; q.hidden = false; } };
       for (const t of this.things.values()) {
         /* (it isn't in the scene just now) */ if (t.last < this.picture - 2) continue; const { o, pieces } = t; if (pieces && !(o as unknown as Batch)._matricesTexture) { /* its buffers were given up */ this.things.delete(o); this.unwraps(o); continue; }
@@ -175,7 +186,7 @@ export class Behind {
     const is = b.getBoundingBoxAt(geometry, BOX); info.start = start; info.count = count; p.of = info.boundingBox; p.by.fill(0); p.row = 0; p.hidden = false; keep(p.at, M.elements); p.ready = !!is && put(p.box, BOX.applyMatrix4(M)); return known ? 0 : 1;
   }
 
-  dispose(): void { if (this.ended && !this.gpu) return; this.ended = true; this.undo(); for (const b of [...this.batches]) this.unwraps(b); this.things.clear(); const { gpu } = this; if (gpu) { gpu.out.destroy(); for (const f of gpu.free) f.buffer.destroy(); } this.gpu = null; }
+  dispose(): void { if (FOLK.hides === this.folk) FOLK.hides = null; if (this.ended && !this.gpu) return; this.ended = true; this.undo(); for (const b of [...this.batches]) this.unwraps(b); this.things.clear(); const { gpu } = this; if (gpu) { gpu.out.destroy(); for (const f of gpu.free) f.buffer.destroy(); } this.gpu = null; }
 }
 
 /** Many of one shape that are always on their way and never leave this room (in the mesh's own space): it is asked for as a whole, by three's own test and here */

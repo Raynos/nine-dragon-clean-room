@@ -4,6 +4,7 @@ import type { AudioEngine } from '../audio/engine';
 import type { Want } from './deck';
 import { Ear } from './ear';
 import { made, type render } from './made';
+import { HANDS, RANKS } from '../core/hands';
 import { SureWorker } from '../core/sure-worker';
 import { Music } from './music';
 import { FIGHT, PIECES } from './score';
@@ -48,9 +49,11 @@ export class CityEar {
 }
 
 type Layer = ReturnType<typeof render>;
+const opens = (): Worker => new Worker(new URL('./made-worker.ts', import.meta.url), { type: 'module' });
 /** every layer of the list, asked for at once. Without a worker there is no music: computed here, it would stop the picture */
 function ahead(): (name: string, layer: string) => Promise<Layer> {
-  const waiting = new Map<string, { done(x: Layer): void; fails(e: unknown): void }>(), coming = new Map<string, Promise<Layer>>(), w = new SureWorker(() => new Worker(new URL('./made-worker.ts', import.meta.url), { type: 'module' }));
+  /* (on a phone each when it is wanted, by a worker of its own, so that whoever is needed more gets in between) */ if (HANDS.phone) return (name, layer) => new Promise((done, fails) => { const w = new SureWorker(opens, RANKS.music); w.onmessage = ({ data }: MessageEvent<{ x: Layer }>) => { w.terminate(); done(data.x); }; w.onerror = (e) => { w.terminate(); fails(new Error(e.message)); }; w.postMessage([name, layer]); });
+  const waiting = new Map<string, { done(x: Layer): void; fails(e: unknown): void }>(), coming = new Map<string, Promise<Layer>>(), w = new SureWorker(opens);
   w.onmessage = ({ data: { id, x } }: MessageEvent<{ id: string; x: Layer }>) => { waiting.get(id)?.done(x); waiting.delete(id); if (!waiting.size) w.terminate(); };
   w.onerror = (e) => { w.terminate(); for (const x of waiting.values()) x.fails(new Error(e.message)); waiting.clear(); };
   for (const p of PIECES) if (p.startsWith('made:')) for (const layer of made(p.slice(5)).layers) {
@@ -65,7 +68,7 @@ export class CityMusic {
   constructor(private readonly engine: Pick<AudioEngine, 'into'>) {}
   /** once a picture; null: he is in a mission, or somewhere else */
   update(s: Street | null, dt: number): void {
-    if (!this.music) { const to = this.make && this.engine.into('music'); if (!to) return; const m = this.music = new Music(to.ctx, to.to, this.make!); m.out.gain.value = LEVEL; void m.ready().then(() => { this.ready = true; }); }
+    if (!this.music) { const to = this.make && this.engine.into('music'); if (!to) return; const m = this.music = new Music(to.ctx, to.to, this.make!, HANDS.phone); m.out.gain.value = LEVEL; void m.ready().then(() => { this.ready = true; }); }
     if (!this.ready) return;
     const want = s && this.ear.hear({ ...s, tune: Math.max(streetTune.loud, streetTune.band) > 0.02 }, dt); this.music.wants(want, !s || s.quiet ? SOON : SOFT);
     /* (with none wanted as it was: it still fades) */ if (want) this.fight = want.play === FIGHT.play; const loud = (s?.said ? UNDER : 1) * (this.fight ? FIGHTS : 1); if (loud !== this.loud) { const down = loud < this.loud; this.loud = loud; this.music.out.gain.setTargetAtTime(LEVEL * loud, this.music.out.context.currentTime, down ? 0.1 : 0.6); }

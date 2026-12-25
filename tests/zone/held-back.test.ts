@@ -9,7 +9,11 @@ const MB = 1e6, near = (id: string, d: number, mb?: number, here = false): Param
 
 test('the farthest go first, and what is right beside him never does', () => {
   expect([...tooMuch([near('far', 80, 50), near('own', 0, 150), near('next', 40, 100), near('beside', 10, 90)], 300 * MB)]).toEqual(['next', 'far']);
-  expect([...tooMuch([near('own', 0, 900), near('beside', FIRST - 1, 900)], 300 * MB)]).toEqual([]); expect(tooMuch([near('own', 0, 100), near('far', 80, 100)], 300 * MB).size).toBe(0);
+  expect([...tooMuch([near('own', 0, 900), near('beside', FIRST - 1, 900)], 300 * MB)]).toEqual([]); expect(tooMuch([near('own', 0, 100), near('next', 50, 100)], 300 * MB).size).toBe(0);
+});
+test('a phone holds the two nearest, whoever is right beside him, and nobody far off', () => {
+  expect([...tooMuch([near('own', 0, 40), near('a', 5, 40), near('b', 9, 40), near('c', 30, 40), near('d', 45, 40)], 900 * MB)]).toEqual(['c', 'd']);
+  expect([...tooMuch([near('own', 0, 40), near('gone', 61, 40)], 900 * MB)]).toEqual(['gone']); expect([...tooMuch([near('own', 0, 40), near('leaves', 70, 40, true)], 900 * MB)]).toEqual([]);
 });
 test('two that are equally far do not take turns: the one that is in stays', () => {
   const at = (here: string): string[] => [...tooMuch([near('own', 0, 200), near('a', 60, 90, here === 'a'), near('b', 58, 90, here === 'b')], 300 * MB)]; expect(at('a')).toEqual(['b']); expect(at('b')).toEqual(['a']);

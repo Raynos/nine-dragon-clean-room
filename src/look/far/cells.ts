@@ -8,12 +8,13 @@
 // Dragon Gate Square in tiles of 32 m, 827,000 triangles: 712,000 from its start, 359,000 from 30 m off, 239,000 from 60 m, 169,000 from 90 m.
 import * as THREE from 'three/webgpu';
 import { bounded, boundsOf, type Bounds } from '../../draw/bounds';
+import { HANDS, isWanted, RANKS, takesTurn } from '../../core/hands';
 import { Idle } from '../../draw/idle';
 import type { Level, Many, Ordered } from './hand-over';
 
 export interface Attr { name: string; array: THREE.TypedArray; size: number; normalized: boolean }
 export interface Plain { attrs: Attr[]; index: Uint16Array | Uint32Array; /** how far it reaches: worked out where there is time for it */ bounds?: Bounds }
-export interface Order extends Plain { id: number; many?: Many }
+export interface Order extends Plain { id: number; many?: Many; /** m: it is only ever drawn as from this far off or farther, and the rest is left out (`cut`) */ least?: number }
 export interface Answer { id: number; made?: Plain & { levels: Level[]; low: number[]; high: number[] }; wrong?: string }
 
 export const plain = (g: THREE.BufferGeometry): Plain => ({ attrs: Object.entries(g.attributes).map(([name, a]) => ({ name, array: a.array as THREE.TypedArray, size: a.itemSize, normalized: a.normalized })), index: g.index!.array as Uint32Array, ...(g.attributes.position?.array instanceof Float32Array && g.attributes.position.itemSize === 3 && { bounds: boundsOf(g.attributes.position.array) }) });
@@ -28,16 +29,19 @@ export function whole(g: THREE.BufferGeometry): THREE.BufferGeometry {
 /** its script did not come: the browser drops whatever is under way when the network changes, and then says nothing of why (seen on the live address, 23 December 2026). ms before each new try */
 class NotHere extends Error {} const TRIES = [300, 1500] as const;
 let worker: Worker | null = null, last = 0; const waits = new Map<number, { yes(m: NonNullable<Answer['made']>): void; no(e: Error): void }>();
-const breaks = (e: Error): void => { for (const w of waits.values()) w.no(e); waits.clear(); worker?.terminate(); worker = null; }, idle = new Idle(() => { if (!waits.size) { worker?.terminate(); worker = null; } });
+let gives: (() => void) | null = null; const goes = (): void => { worker?.terminate(); worker = null; gives?.(); gives = null; };
+/** on a phone he takes his turn with the others, and lets whoever is needed more go before the next tile */
+const comes = async (): Promise<void> => { if (!HANDS.phone || waits.size) return; if (gives && isWanted(RANKS.tiles)) goes(); if (!gives) await new Promise<void>((r) => { gives = takesTurn(RANKS.tiles, r); }); };
+const breaks = (e: Error): void => { for (const w of waits.values()) w.no(e); waits.clear(); goes(); }, idle = new Idle(() => { if (!waits.size) goes(); });
 /** The same thing in order. The worker gets copies: what is drawn meanwhile stays as it is. Ask for one after the other, or all the copies are there at once */
-export async function ordered(g: THREE.BufferGeometry, many?: Many): Promise<Ordered> {
-  for (const ms of TRIES) { try { return await asks(g, many); } catch (e) { if (!(e instanceof NotHere)) throw e; } await new Promise((r) => { setTimeout(r, ms); }); } return asks(g, many);
+export async function ordered(g: THREE.BufferGeometry, many?: Many, least?: number): Promise<Ordered> {
+  for (const ms of TRIES) { try { return await asks(g, many, least); } catch (e) { if (!(e instanceof NotHere)) throw e; } await new Promise((r) => { setTimeout(r, ms); }); } return asks(g, many, least);
 }
-async function asks(g: THREE.BufferGeometry, many?: Many): Promise<Ordered> {
-  idle.works();
+async function asks(g: THREE.BufferGeometry, many?: Many, least?: number): Promise<Ordered> {
+  idle.works(); await comes();
   if (!worker) { worker = new Worker(new URL('./cells-worker.ts', import.meta.url), { type: 'module' });
-    worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = waits.get(data.id); waits.delete(data.id); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); if (!waits.size) idle.rests(); }; worker.onerror = (e) => { breaks(e.message ? new Error(e.message) : new NotHere('the worker that puts things in order did not come')); }; }
-  const { attrs, index } = plain(g), id = ++last, order: Order = { id, many, index: index.slice(), attrs: attrs.filter((a) => a.name !== 'aFar').map((a) => ({ ...a, array: a.array.slice() as THREE.TypedArray })) };
+    worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = waits.get(data.id); waits.delete(data.id); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); if (!waits.size) { if (gives && isWanted(Infinity)) goes(); else idle.rests(); } }; worker.onerror = (e) => { breaks(e.message ? new Error(e.message) : new NotHere('the worker that puts things in order did not come')); }; }
+  const { attrs, index } = plain(g), id = ++last, order: Order = { id, many, least, index: index.slice(), attrs: attrs.filter((a) => a.name !== 'aFar').map((a) => ({ ...a, array: a.array.slice() as THREE.TypedArray })) };
   const { levels, low, high, ...made } = await new Promise<NonNullable<Answer['made']>>((yes, no) => { waits.set(id, { yes, no }); worker!.postMessage(order, [order.index.buffer, ...order.attrs.map((a) => a.array.buffer)] as ArrayBuffer[]); });
   const geometry = drawn(made); geometry.boundingBox = new THREE.Box3(new THREE.Vector3(...low as [number, number, number]), new THREE.Vector3(...high as [number, number, number])); geometry.boundingSphere = geometry.boundingBox.getBoundingSphere(new THREE.Sphere()); return { geometry, levels };
 }
