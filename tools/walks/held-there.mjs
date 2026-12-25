@@ -1,7 +1,8 @@
 // Can a person get away from a place where the chain's player was held? He is stood there, and tries by keys what a person tries: walking each of eight ways, leaping that way, a dash, the hook. Every try begins
 // from the same spot, and the log says how far it brought him. First it says what his body touches there. Seen on 24 December 2026: 87 s on one spot in Riverside, and with that the strict run was over.
 //   node tools/walk-there.mjs held-there <commit>
-const HELD = [-9.2, 62.5, -79.4], /** where he stood 3 s before that, up on the quay, and what the arrow then pointed at */ FROM = [-14.1, 64.5, -77.3], ARROW = [-6, 64, -78.5], WAYS = 8, /** m: so far from the spot he is away */ AWAY = 4;
+/** the slit between the quay and the raft; and the corner at the quay's eastern end, where whoever walks straight on falls in */ const PLACES = { 'by the raft': [-9.2, 62.5, -79.4], 'in the corner': [1.1, 62.5, -80.9] };
+const /** where he stood 3 s before that, up on the quay, and what the arrow then pointed at */ FROM = [-14.1, 64.5, -77.3], ARROW = [-6, 64, -78.5], WAYS = 8, /** m: so far from the spot he is away */ AWAY = 4;
 /** (in the page) every solid body within 2.5 m of him: how near it is to his middle, which kind (the group's bits), its shape, middle and half its size */
 const ROUND = () => {
   const { hero, fight } = window.one.game, { x, y, z } = hero.pos, me = { x, y: y + 0.9, z }, all = []; fight.phys.world.forEachCollider((c) => {
@@ -24,10 +25,10 @@ export default [
     await w.put(FROM, w.SOUTH, 1500); let v = await him(w); w.say(`   from ${says(v)}`); await looks(w, Math.atan2(v.x - ARROW[0], v.z - ARROW[2])); await w.p.keyboard.down('KeyW');
     for (let i = 0; i < 24; i++) { await w.wait(250); v = await him(w); if (i % 2) w.say(`      ${says(v)}`); } await lets(w); for (const b of await w.p.evaluate(ROUND)) w.say(`      ${JSON.stringify(b)}`);
   }],
-  ...Object.entries(TRIES).map(([name, tries]) => [`he ${name} each way`, 200, async (w) => {
+  ...Object.entries(PLACES).flatMap(([where, HELD]) => Object.entries(TRIES).map(([name, tries]) => [`${where} he ${name} each way`, 200, async (w) => {
     await from(w, HELD); let free = 0; for (let i = 0; i < WAYS; i++) {
       await w.put(HELD, w.SOUTH, 700); const a = await him(w), yaw = (i * Math.PI * 2) / WAYS; await looks(w, yaw); await w.wait(150); await tries(w); const b = await him(w); await lets(w); await w.wait(600); const c = await him(w), far = Math.max(off(b, a), off(c, a)); if (far > AWAY || c.y > 63.7) free++;
       w.say(`   ${name}, looking to x ${(-Math.sin(yaw)).toFixed(1)}, z ${(-Math.cos(yaw)).toFixed(1)}: ${far.toFixed(1)} m, from ${says(a)} to ${says(c)}`);
-    } w.check(`he gets away when he ${name}`, free > 0, `${free} of ${WAYS} ways`);
-  }]),
+    } w.check(`${where} he gets away when he ${name}`, free > 0, `${free} of ${WAYS} ways`);
+  }])),
 ];
