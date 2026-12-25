@@ -88,7 +88,7 @@ function bricks(t: Tools): Act {
 }
 
 export const story: Story = {
-  quest: ID, giver: 'leung', roles: ROLES, places: { 'mings-stall': up.MING }, stands: up.stands, before, acts: { wire, bricks, ming: up.ming, flat: up.flat, crew: up.crew, arm: up.arm, leung: up.leung, kept: up.kept }, after: up.after, shot: up.shot,
+  quest: ID, giver: 'leung', roles: ROLES, starts: YARD, places: { 'mings-stall': up.MING }, stands: up.stands, before, acts: { wire, bricks, ming: up.ming, flat: up.flat, crew: up.crew, arm: up.arm, leung: up.leung, kept: up.kept }, after: up.after, shot: up.shot,
   async begin(t) {
     const { o } = t, { quests } = o.visit, { extras } = o.game, radio = new Radio(t), puts = up.makes(t), extra = { tick: () => radio.tick(!quests.chose(ID, 'leung')), stop() {} }, it: Things = { side: null, found: false, stop() { extras.delete(extra); radio.stop(); it.side?.stop(); puts(); } }; things.set(t, it); extras.add(extra);
     if (quests.done(ID) || quests.past(ID, 'wire') || quests.late(ID)) return;

@@ -18,8 +18,8 @@ const jobOf = (mmo: Mmo): Quest | null => { const all = mmo.tasks.filter((x) => 
 /** What the tracker shows: first what he has taken last or chosen in the log, and the main quest under it. That one is first if he has chosen nothing, if it is played, or where it goes on
  *  (`Mmo.leads`). Without a choice the second is the first that is ready or runs, or his contract. The way on foot is looked for to these two, and to no others (zone/open/road.ts) */
 export function tracked(mmo: Mmo): readonly Quest[] {
-  const open = mmo.quests.filter((q) => q.state === 'running' || q.state === 'ready'), main = open.find((q) => q.kind === 'main'), rest = open.filter((q) => q !== main), job = jobOf(mmo);
-  const his = (job?.id === mmo.job ? job : null) ?? rest.find((q) => q.id === mmo.followed && !q.rests) ?? null, one = his ?? rest.find((q) => q.state === 'ready') ?? rest[0] ?? job ?? undefined;
+  const open = mmo.quests.filter((q) => q.state === 'running' || q.state === 'ready' || /* (one he can begin, and asked the way to) */ (q.state === 'new' && q.id === mmo.followed && !!q.at)), main = open.find((q) => q.kind === 'main'), rest = open.filter((q) => q !== main), job = jobOf(mmo);
+  const his = (job?.id === mmo.job ? job : null) ?? rest.find((q) => q.id === mmo.followed && !q.rests) ?? null, one = his ?? rest.find((q) => q.state === 'ready') ?? rest.find((q) => q.state !== 'new') ?? job ?? undefined;
   return (his && !mmo.leads ? [one, main] : [main, one]).filter((q) => q !== undefined);
 }
 /** the one the arrow leads to: the first of those */
@@ -50,7 +50,7 @@ export class QuestPane extends Pane {
     const pays = [...(q.pays?.xp ? [h('span', 'mmo-price xp', `${q.pays.xp.toLocaleString('en')} XP`)] : []), ...(q.pays?.coins ? [h('span', 'mmo-price', coin, q.pays.coins.toLocaleString('en'))] : []), ...(thing ? [h('span', `mmo-price q${thing.quality}`, art, thing.name)] : [])];
     return {
       el: [h('strong', '', q.name), h('small', '', [KIND[q.kind], q.from ? `from ${q.from}` : '', this.where(q) ?? ''].filter(Boolean).join(', ')), ...(q.about ? [h('p', '', q.about)] : []), h('ul', '', ...(q.state === 'ready' ? asTask(q).lines : q.lines).map((l) => h('li', l.done ? 'done' : '', l.text, ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : [])))), ...(pays.length ? [h('div', 'mmo-pays', ...pays)] : [])],
-      acts: open && (!this.told(id) || (q.kind === 'contract' && q.at)) ? [{ word: 'Follow', not: on ? 'You follow this' : null, does: () => { if (this.told(id)) { mmo.job = id; return; } mmo.job = null; mmo.followed = id; mmo.follows?.(id); } }, ...(q.drop ? [{ word: 'Give up', does: () => { q.drop!(); mmo.fresh?.(); } }] : [])] : [],
+      acts: q.state === 'new' ? q.rests ? [] : [{ word: 'Show the way', not: mmo.followed === id && !mmo.job && q.at ? 'The arrow leads there' : null, does: () => { mmo.job = null; mmo.followed = id; mmo.follows?.(id); } }] : open && (!this.told(id) || (q.kind === 'contract' && q.at)) ? [{ word: 'Follow', not: on ? 'You follow this' : null, does: () => { if (this.told(id)) { mmo.job = id; return; } mmo.job = null; mmo.followed = id; mmo.follows?.(id); } }, ...(q.drop ? [{ word: 'Give up', does: () => { q.drop!(); mmo.fresh?.(); } }] : [])] : [],
     };
   }
 }

@@ -25,6 +25,11 @@ export const listed = (quests: Quests, at: Spots = {}): readonly Logged[] => que
 /** Those he can begin now, wherever in the city they are to be had: with an ! on the map (mmo/hud/city-map.ts). Of what they are about nothing is said */
 export const offered = (quests: Quests, at: Spots = {}): readonly Logged[] => quests.offers().filter((q) => q.kind === 'side').map((q) => entry(q, 'new', 'Somebody there has work for you', at[q.id]));
 /** where whoever has it to give stands, for those that no district's folder tells: by quest */ type Spots = Readonly<Record<string, Vec>>;
+/** where a side story begins: its own word for it, its place, or that of its first goal */
+export const placeOf = (story: Story, quest: Quest | undefined): Vec | null => {
+  if (quest?.kind !== 'side') return null; const { early, starts, places } = story, goal = quest.steps[0]!.goal, first = 'to' in goal ? goal.to : 'at' in goal ? goal.at : null, spot = early?.at ?? starts ?? places[quest.place] ?? (typeof first === 'string' ? places[first] : undefined);
+  return spot?.y !== undefined ? { x: spot.x, y: spot.y, z: spot.z } : null;
+};
 const entry = (q: Quest, state: 'later' | 'new', text: string, at?: Vec): Logged => { const id = lies(q.id) ?? (at ? nearest(at) : null), area = id ? SHEETS[id]!.name : undefined; return { id: q.id, name: q.name, kind: 'side', state, level: shownLevel(q), at: at ?? null, ...(area ? { area } : {}), lines: [{ text }] }; };
 
 export default {
@@ -33,11 +38,15 @@ export default {
     const { quests } = o.visit, city = o.place === 'city', cast = new Cast(o.game), props = new Props(o.game), here: { story: Story; quest: Quest; made: 'no' | 'soon' | 'yes'; on: boolean }[] = [], at: Record<string, Vec> = {}; let wait = 0, over = false, said = '';
     void (async () => {
       for (const [path, get] of Object.entries(files)) {
-        if (path.split('/').at(-2) !== o.place) continue; const { story } = await comes(get), quest = quests.book.get(story.quest); if (over) return; /* (only where he really stands. The first of its places lay in another district, and so did the ! on the map) */ const spot = quest?.kind === 'side' ? story.early?.at ?? story.places[quest.place] : undefined; if (quest && spot?.y !== undefined) at[quest.id] = { x: spot.x, y: spot.y, z: spot.z };
+        if (path.split('/').at(-2) !== o.place) continue; const { story } = await comes(get), quest = quests.book.get(story.quest); if (over) return; /* (only where he really stands. The first of its places lay in another district, and so did the ! on the map) */ const spot = placeOf(story, quest); if (quest && spot) at[quest.id] = spot;
         if (story.early && quest && (story.inside === undefined || story.inside === !!o.inside)) here.push({ story, quest, made: 'no', on: false });
       }
     })().catch((e: unknown) => { console.warn('nobody says that it is too early:', e); });
     const makes = async (x: (typeof here)[number]): Promise<void> => { x.made = 'soon'; const { giver, roles } = x.story; await cast.makes(giver, roles[giver]!, (g) => props.makes(g)); if (!over) x.made = 'yes'; };
+    /** He wants to be shown the way to one he can begin: only then is its file asked where that is (they lie in all districts, and nobody needs them all) */ const sought = new Set<string>(), finds = async (id: string | null): Promise<void> => {
+      if (!id || at[id] || sought.has(id) || !quests.offers().some((q) => q.id === id)) return; sought.add(id); const get = Object.entries(files).find(([path]) => path.endsWith(`/${id}.ts`))?.[1]; if (!get) return;
+      try { const { story } = await comes(get), spot = placeOf(story, quests.book.get(id)); if (spot && !over) at[id] = spot; } catch (e) { sought.delete(id); console.warn(`${id}: nobody says where it begins:`, e); }
+    };
     return {
       tick(dt) {
         if ((wait -= dt) > 0) return; wait = EVERY; const h = o.game.hero.pos;
@@ -46,7 +55,8 @@ export default {
           if (x.made !== 'yes' || on === x.on) continue; x.on = on; if (on) cast.put(x.story.giver, at); else cast.hide(x.story.giver);
         }
         o.offers(here.filter((x) => x.on).map((x) => ({ id: `early-${x.quest.id}`, at: cast.get(x.story.giver).pos, reach: 2.3, word: 'Talk', shut: 'Not while they\'re after you', press: () => { quests.raise(asked(x.quest.id)); o.mmo.note({ type: 'say', text: x.story.early!.says }); o.soon(); } })));
-        if (!city) return; /* (what somebody in the district he is in says of his own story stands there already) */ const all = [...offered(quests, at).filter((q) => !o.mmo.quests.some((x) => x.id === q.id && x.lines[0]?.text !== q.lines[0]!.text)), ...listed(quests, at)], is = all.map((q) => q.id + q.state + q.area).join(); if (is !== said) { said = is; o.mmo.log('later', all); }
+        if (city) void finds(quests.save.tracked);
+        if (!city) return; /* (what somebody in the district he is in says of his own story stands there already) */ const all = [...offered(quests, at).filter((q) => !o.mmo.quests.some((x) => x.id === q.id && x.lines[0]?.text !== q.lines[0]!.text)), ...listed(quests, at)], is = all.map((q) => q.id + q.state + q.area + !!q.at).join(); if (is !== said) { said = is; o.mmo.log('later', all); }
       },
       end() { over = true; cast.stop(); props.stop(); if (city) o.mmo.log('later', []); },
     };

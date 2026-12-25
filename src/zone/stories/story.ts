@@ -26,6 +26,7 @@ export interface Story {
   /** whoever has it to give: a name in `roles` */ giver: string;
   roles: Readonly<Record<string, Role>>;
   /** It waits for the main quest: so long whoever has it to give stands here, and says this when he is asked (open/later.ts). Plain words that give nothing away. Left out: he can't stand there yet */ early?: { readonly at: Spot; readonly says: string };
+  /** Where it begins, for the way there that the quest log shows (open/later.ts), if that is none of the places below */ starts?: Vec;
   /** the places the goals speak of */ places: Readonly<Record<string, Vec>>;
   /** those of them that only a beat ends: they lie in the air, so that nobody is done with the step by strolling past. While a beat names no goal of its own the arrow shows nothing, never such a point over his head */ told?: readonly string[];
   /** by talk or step: where he stands while they speak, and the way he faces */ stands?: Readonly<Record<string, { at: Vec; facing: number }>>;

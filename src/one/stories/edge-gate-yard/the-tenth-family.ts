@@ -201,7 +201,7 @@ function reads(t: Tools): Offer[] {
 
 export const story: Story = {
   quest: ID, giver: YIM, roles: ROLES,
-  places: {}, stands: { [`${ID}/box`]: { at: HIS, facing: HIS_WAY }, [`${ID}/brake`]: { at: HIS, facing: HIS_WAY } },
+  starts: HERS, places: {}, stands: { [`${ID}/box`]: { at: HIS, facing: HIS_WAY }, [`${ID}/brake`]: { at: HIS, facing: HIS_WAY } },
   ways: { giver: [FOOT, HEAD], back: [FOOT, HEAD], train: [FOOT, HEAD], lamp: [FOOT, HEAD] },
   acts: { yard, back, train, lamp },
   /** under the low roof of the signal box the lens stays inside */ shot: (t) => (t.o.game.hero.pos.y > F - .6 && t.o.near(p3((BOX.west + BOX.east) / 2, F, (BOX.north + BOX.south) / 2), 3.4) ? { boom: .38 } : undefined),

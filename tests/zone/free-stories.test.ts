@@ -1,7 +1,7 @@
 // Which side stories somebody meets who doesn't follow the main quest, and which wait for it (the lead, 24 December 2026).
 import { describe, expect, it } from 'vitest';
 import { story as book } from '../../src/zone/book';
-import { early, listed, offered, waitsFor } from '../../src/zone/open/later';
+import { early, listed, offered, placeOf, waitsFor } from '../../src/zone/open/later';
 import { shownLevel } from '../../src/zone/quest';
 import { newStory, Quests, readStory } from '../../src/zone/quests';
 import { lies } from '../../src/zone/stories/lies';
@@ -48,6 +48,9 @@ describe('the side stories without the main quest', () => {
   it('the log lists what waits, once he has the level or has asked, and never one that he can have or has had', () => {
     expect(listed(at(1))).toEqual([]); const q = at(8); expect(listed(q).map((x) => x.id)).toEqual(['he-never-used-to-write', 'the-eleventh-guard']); expect(listed(q).every((x) => x.state === 'later' && !x.at)).toBe(true);
     q.raise('asked.the-polite-man'); expect(listed(q).map((x) => x.id)).toContain('the-polite-man'); q.save.over.push({ id: 'm1', how: 'done' }); expect(listed(q).map((x) => x.id)).not.toContain('the-eleventh-guard');
+  });
+  it('each of them can say where it begins, so that the log can show him the way there, and lies in a file of its name', () => {
+    for (const id of Object.keys(FREE)) { const s = Object.entries(files).find(([p]) => p.endsWith(`/${id}.ts`))?.[1].story; expect(s?.quest, id).toBe(id); expect(placeOf(s!, book().get(id)), id).toMatchObject({ x: expect.any(Number), y: expect.any(Number), z: expect.any(Number) }); }
   });
   it('an older save in which stories are over, late or begun means the same as before', () => {
     const raw = { on: { 'the-odds': 'friday', 'the-wall': 'ming' }, over: [{ id: 'seven-doors', how: 'done' }, { id: 'a-place-in-the-queue', how: 'late' }, { id: 'm1', how: 'done' }], past: { 'the-odds': ['cup', 'coin'], 'the-wall': ['wire', 'bricks'] }, chose: { 'seven-doors.bolt': 'open' }, flags: [], carry: [], tracked: null }, q = at(9, readStory(raw, book()));

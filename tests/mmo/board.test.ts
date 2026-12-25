@@ -33,6 +33,10 @@ describe('the board', () => {
     // (with nothing else to do the way to it is shown all the same, and the board itself is no goal)
     mmo.job = null; mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }]); mmo.tasks = [job]; expect(ids()).toEqual(['m1', 'doors']); expect(followed(mmo)?.id).toBe('m1'); mmo.tasks = [{ ...job, id: 'board' }]; expect(ids()).toEqual(['m1']);
   });
+  it('shows him the way to a story he can begin, if he asks for it and its place is known; nobody else does', () => {
+    const mmo = new Mmo(), ids = (): string[] => tracked(mmo).map((q) => q.id), main: Quest = { ...quest('m1', 'running'), kind: 'main' }; mmo.log('city', [main]); mmo.log('later', [quest('hour', 'new')]); expect(ids()).toEqual(['m1']); mmo.followed = 'hour'; expect(ids()).toEqual(['m1']);
+    mmo.log('later', [{ ...quest('hour', 'new'), at }, { ...quest('odds', 'new'), at }]); expect(ids()).toEqual(['hour', 'm1']); expect(followed(mmo)?.at).toBe(at); mmo.followed = null; expect(ids()).toEqual(['m1']);
+  });
   it('says where to go back to when all is done', () => { expect(asTask(quest('back', 'ready', 'Mrs Ho')).lines).toEqual([{ text: 'Go back to Mrs Ho' }]); expect(asTask(quest('run', 'running')).lines[0].of).toBe(3); });
   it('has the right sign for somebody with work', () => {
     const giver = (q: Mark['quest']): Mark => ({ ...mark('g', 'giver'), quest: q }); expect([glyph(giver('new')), glyph(giver('running')), glyph(giver('ready')), glyph(giver('done')), glyph(mark('s'))]).toEqual(['!', '?', '?', null, null]);
