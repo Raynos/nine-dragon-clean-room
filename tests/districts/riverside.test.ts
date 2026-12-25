@@ -10,7 +10,9 @@ import { flight } from '../../src/districts/riverside/bridges';
 import { caughtBlocks } from '../../src/districts/riverside/catch';
 import { tradeBlocks } from '../../src/districts/riverside/trade';
 import { blocks } from '../../src/districts/riverside/things';
-import { HOUSE, STREET, by } from '../../src/districts/riverside/where';
+import { backBlocks } from '../../src/districts/riverside/back';
+import { shapes } from '../../src/districts/riverside/shapes';
+import { HOUSE, STREET, arcade, by } from '../../src/districts/riverside/where';
 import { zone } from '../../src/districts/riverside/zone';
 import { quietOf } from '../../src/zone/grounds';
 
@@ -47,4 +49,13 @@ it('nothing stands in the way of whoever walks a round there to be fought, and n
     if (p.x > HOUSE.x0 - 0.4 && p.x < HOUSE.x1 + 0.4 && p.z > HOUSE.z0 - 0.4 && p.z < HOUSE.z1 + 0.4) bad.push(`${c.id} in the house at ${p.z.toFixed(1)}`);
     for (const s of [...people.stands.map((q) => q.at), ...people.rounds.flatMap((r) => r.along)]) if (Math.hypot(s.x - p.x, s.z - p.z) < 1.2) bad.push(`${c.id}: somebody at ${s.x.toFixed(1)}, ${s.z.toFixed(1)}`); }
   expect([...new Set(bad)]).toEqual([]);
+});
+
+it('behind the shops the posts and the shops\' back walls are solid, and the way between them stays free', () => {
+  const all = shapes({ phone: false }).ground.solids, far = (b: (typeof all)[number], x: number, z: number): number => { const { y = 0, w = 1 } = b.rot ?? {}, a = 2 * Math.atan2(y, w), dx = x - b.x, dz = z - b.z; return Math.hypot(Math.max(0, Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) - b.hx), Math.max(0, Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) - b.hz)); };
+  const high = all.filter((b) => b.y + b.hy > STREET + 0.4 && b.y - b.hy < STREET + 2), at = (z: number, q: number): boolean => { const [x, w] = arcade(z, q); return high.some((b) => far(b, x, w) < 0.01); };
+  for (const z of [-78.9, -88.25, -97.7, -109.55, -121.7]) expect(at(z, 7.85), `post ${z}`).toBe(true);
+  for (const z of [-76, -82, -88, -95, -105, -113, -122]) expect(at(z, 4.06), `wall ${z}`).toBe(true);
+  for (let z = -73.5; z > -125.5; z -= 0.25) for (const q of [4.7, 5.9, 7.1]) expect(at(z, q), `${z} ${q}`).toBe(false);
+  expect(backBlocks().length).toBeGreaterThan(8);
 });

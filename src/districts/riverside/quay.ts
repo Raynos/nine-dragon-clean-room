@@ -16,7 +16,7 @@ const HOUSES: readonly (readonly [z0: number, z1: number, sells: Front['sells']]
 const WALK = 0.03, line = (z: number): WayPoint => { const [x, y] = arcade(z, -0.1); return { at: [x, STREET, y], free: 3, over: 5.1 }; };
 export const PLAN: StreetPlan = {
   id: 'riverside-quay', seed: 1009, bare: true, way: [SOUTH - 1.5, -82, -88.5, -95, -105, -113.4, NORTH + 1].map(line), yard: 14,
-  fronts: HOUSES.map(([a, b, sells], i): Front => ({ id: `quay ${i}`, left: arcade(a, SHOPS), right: arcade(b, SHOPS), foot: [STREET, STREET], top: STREET + 5.1, deep: 5.8, doors: DOORS[i] === undefined ? [] : [{ id: `quay ${i} door`, at: DOORS[i], y: STREET + WALK, wide: 1.2, high: 2.5, open: false }], lid: false, corner: true, sells })),
+  fronts: HOUSES.map(([a, b, sells], i): Front => ({ id: `quay ${i}`, left: arcade(a, SHOPS), right: arcade(b, SHOPS), foot: [STREET, STREET], top: STREET + 5.1, deep: 5.8, doors: DOORS[i] === undefined ? [] : [{ id: `quay ${i} door`, at: DOORS[i], y: STREET + WALK, wide: 1.2, high: 2.5, open: false }], lid: false, corner: true, open: true, dark: true, sells })),
 };
 const SLABS: Paint = { scan: 'paving-granite', tint: [1.85, 1.36, 0.98], wet: 0.8, grime: 0.6 }, JOINT: Paint = { scan: 'plain', tint: [0.012, 0.01, 0.009], wet: 0.5 };
 /** from the shops to the bank, in worn brown stones of 0.9 by 0.7 m, each a little other than the next, over the dark earth of their joints: a hair over the bare ground */
@@ -37,13 +37,17 @@ function post(s: Shape, z: number, pink: boolean): void {
     s.at([0, 3.7, 1.45], 0, () => lantern(s, { size: 0.2, colour: hue })); s.lamp({ at: [0, 3.2, 1.45], colour: hue, power: 40, reach: 14, kind: 'lamp' });
   });
 }
+/** a net over a line, 2.35 m up, which hangs a little in the middle; it looks along +z */
+export function netting(s: Shape, wide: number, seed: number, of: Paint = NET, r = dice(seed)): void {
+  const h = wide / 2, sag = (x: number): number => 2.35 - 0.22 * (1 - (x / h) ** 2);
+  s.tube(Array.from({ length: 9 }, (_, i): V3 => { const x = -h + (wide * i) / 8; return [x, sag(x), 0]; }), 0.012, ROPE, 4);
+  for (let i = 0; i <= 16; i++) { const x = -h + 0.12 + ((wide - 0.24) * i) / 16, low = 0.55 + 0.35 * Math.abs(Math.sin(i * 0.9 + seed)) + r() * 0.1; s.tube([[x, sag(x), 0], [x + 0.03, (sag(x) + low) / 2, 0.09], [x - 0.02, low, 0.05]], 0.006, of, 3); }
+  for (let k = 1; k < 9; k++) s.tube(Array.from({ length: 9 }, (_, i): V3 => { const x = -h + 0.12 + ((wide - 0.24) * i) / 8; return [x, sag(x) - k * 0.19 + 0.03 * Math.sin(i * 1.7 + k), 0.05 + 0.03 * Math.sin(i + k)]; }), 0.005, of, 3);
+}
 /** two poles with a net over the line between them */
 function drying(s: Shape, z: number, out: number, wide: number, seed: number): void {
   const p = by(z, out), r = dice(seed); s.at([p.x, STREET, p.z], over(z) * RAD + 86, () => {
-    const h = wide / 2, sag = (x: number): number => 2.35 - 0.22 * (1 - (x / h) ** 2); for (const k of [-h, h]) s.tube([[k, 0, 0], [k, 2.45, 0]], 0.045, P.wood, 7);
-    s.tube(Array.from({ length: 9 }, (_, i): V3 => { const x = -h + (wide * i) / 8; return [x, sag(x), 0]; }), 0.012, ROPE, 4);
-    for (let i = 0; i <= 16; i++) { const x = -h + 0.12 + ((wide - 0.24) * i) / 16, low = 0.55 + 0.35 * Math.abs(Math.sin(i * 0.9 + seed)) + r() * 0.1; s.tube([[x, sag(x), 0], [x + 0.03, (sag(x) + low) / 2, 0.09], [x - 0.02, low, 0.05]], 0.006, NET, 3); }
-    for (let k = 1; k < 9; k++) s.tube(Array.from({ length: 9 }, (_, i): V3 => { const x = -h + 0.12 + ((wide - 0.24) * i) / 8; return [x, sag(x) - k * 0.19 + 0.03 * Math.sin(i * 1.7 + k), 0.05 + 0.03 * Math.sin(i + k)]; }), 0.005, NET, 3);
+    const h = wide / 2; for (const k of [-h, h]) s.tube([[k, 0, 0], [k, 2.45, 0]], 0.045, P.wood, 7); netting(s, wide, seed, NET, r);
   });
 }
 /** the arcade's pillars: where the city has its own, which are hidden (card.ts) and stay solid */

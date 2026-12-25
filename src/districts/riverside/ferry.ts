@@ -37,7 +37,7 @@ export const FAR: readonly { at: V3; hue: V3 }[] = [{ at: on([FISH[0], FISH[1] +
   ...([[-79, 0], [-85, 1], [-106, 0], [-119, 1]] as const).map(([z, rose]): { at: V3; hue: V3 } => { const p = by(z, -BANK); return { at: [p.x, STREET + 0.5, p.z], hue: rose ? [1, 0.14, 0.3] : [1, 0.55, 0.2] }; }), ...[-3.4, 1.6].map((x, i): { at: V3; hue: V3 } => { const p = on([x, 0, FERRY_FRONT]); return { at: [p[0], STREET + 0.5, p[2]], hue: i ? [1, 0.58, 0.22] : [0.5, 0.75, 1] }; })];
 /** what of it stands in his way */
 export function stuff(): { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }[] {
-  return [{ x: AT[0], y: FLOOR + 3, z: AT[2], hx: 4.9, hy: 4, hz: 2.6, yaw: TURN / RAD }, ...QUAY.filter(([n]) => !n.startsWith('rope')).map(([name, z, out, turn]) => { const p = by(z, out), [w, h, d] = FERRY[name].size; return { x: p.x, y: STREET + h! / 2, z: p.z, hx: w! / 2, hy: h! / 2, hz: d! / 2, yaw: over(z) + turn / RAD }; })];
+  return [{ x: AT[0], y: FLOOR + 3, z: AT[2], hx: 4.9, hy: 4, hz: 2.6, yaw: TURN / RAD }, ...QUAY.filter(([n]) => !n.startsWith('rope')).map(([name, z, out, turn]) => { const p = by(z, out), [w, h, d] = FERRY[name].size; /* (to a finger over what is drawn: at 0.62 m the arrow's look for a free way, 0.6 over his feet, passed over the tea table, and he stood at it) */ const top = h! + 0.05; return { x: p.x, y: STREET + top / 2, z: p.z, hx: w! / 2, hy: top / 2, hz: d! / 2, yaw: over(z) + turn / RAD }; })];
 }
 /** The sheds: the tin roof, the boards under it and the planks along the water. From the end of the roofed bridge one steps on to the northern one's roof, and sank into it */
 export function shedSolids(): Solid[] {

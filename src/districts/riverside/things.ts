@@ -5,6 +5,7 @@ import { RIVERSIDE, openRiverside, type RiversideName } from '../../look/catalog
 import { openDrownedMarket, type DrownedMarketName } from '../../look/catalogue/drowned-market';
 import { Green } from '../../look/green/green';
 import type { Paint, Shape } from '../../look/parts/shape';
+import { KEPT, before, outwards } from './back';
 import { lies } from './bar';
 import { BANK, SHOPS, STREET, arcade, by, over } from './where';
 
@@ -31,6 +32,7 @@ export async function things(): Promise<THREE.Object3D[]> {
   for (const [name, z, out, turn] of QUAY) { const p = by(z, out); g.at([p.x, STREET + 0.03, p.z], over(z) * RAD + turn, () => set.put(g, name, { dirt: 0.6 })); }
   for (const [name, z, turn, paint] of BAGS) { const [x, w] = arcade(z, SHOPS - 0.42); g.at([x, STREET + 0.03, w], over(z) * RAD + turn, () => set.put(g, name, { dirt: 0.4, paint })); }
   for (const [name, z, out, turn] of LEFT) { const p = by(z, out); g.at([p.x, lies(z, out) - 0.05, p.z], over(z) * RAD + turn, () => set.put(g, name, { dirt: 1 })); }
+  for (const [name, z, off, turn] of KEPT) { const [x, w] = before(z, off); g.at([x, STREET + 0.03, w], outwards(z) * RAD + turn, () => set.put(g, name, { dirt: 0.7 })); }
   const sea = await openDrownedMarket(), wet = new Green(); for (const [name, z, out, turn, up] of FISH) { const p = by(z, out); wet.at([p.x, STREET + 0.03 + up, p.z], over(z) * RAD + turn, () => sea.put(wet, name, { dirt: 0.25 }), name.startsWith('ice') ? LEAN : undefined); }
   return [set.mesh(g), sea.mesh(wet)];
 }

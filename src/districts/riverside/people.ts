@@ -37,6 +37,8 @@ export const people: People = {
     under('bag-1', -79.6, SHOPS - 0.6, RIVER, undefined, 'sitter'), under('bag-3', -124.3, SHOPS - 0.6, RIVER - 15, 'bowl', 'sitter'),
     // under the arcade, at the shops
     under('shop-1', -76, SHOPS - 1.1, HOUSES, 'over', 'customer'), under('shop-2', -88, SHOPS - 1.1, HOUSES, 'haggles', 'customer'), under('talk-1', -94.6, 0.7, SOUTHWARD, 'tells', 'watcher'), under('talk-2', -93.5, 0.7, NORTHWARD, 'hears', 'watcher'), under('shop-3', -106, SHOPS - 1.1, HOUSES, 'over', 'customer'), under('shop-4', -121, SHOPS - 1.1, HOUSES, 'over', 'customer'),
+    // behind the shops, by the rock: one at his net, and one who rests
+    under('back-net', -90.2, 9.1, RIVER + 10, undefined, 'sitter', { voice: 'tiles' }), under('back-rests', -111.1, 9.7, RIVER - 12, undefined, 'sitter', { voice: 'granny' }),
     // three who wait for the ferry, with all they have
     open('ferry-1', -96.6, BANK + 1.6, RIVER + 12, 'bag', 'watcher', { dye: coat(0.1, 0.16, 0.13) }), open('ferry-2', -88.7, BANK + 1.75, RIVER - 6, 'sack', 'watcher', { voice: 'granny', dye: coat(0.27, 0.05, 0.045) }), open('ferry-3', -87.6, BANK + 1.55, RIVER - 14, 'crate', 'watcher', { dye: coat(0.3, 0.2, 0.11) }),
     open('forge', -123.4, BANK + 4, RIVER + 30, 'watch', 'watcher'),
