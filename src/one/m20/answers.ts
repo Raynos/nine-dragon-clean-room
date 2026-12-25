@@ -19,8 +19,9 @@ import type { HeroState } from '../../hero/state';
 import type { Paint, Shape } from '../../look/parts/shape';
 import { once } from '../m2/talks';
 import { WU_ROLE } from '../m5-folk';
+import { wuHead } from '../m5-hall';
 import { ROOF, roofOf } from '../roof/roof';
-import { headed, shot, Standing } from '../standing';
+import { shot, Standing } from '../standing';
 import { AT, hand, stands } from './both-hands';
 import { leaves, LIES, SHE, zhen, type Chose } from './end';
 import { his, pen, PULL } from './lever';
@@ -67,7 +68,7 @@ export const film = once((game: Game) => {
   const root = (which: Answers): THREE.Group => { const g = new THREE.Group(), p = PLACES[which]; g.position.set(p.x, p.y, p.z); g.visible = false; g.name = `the city answers: ${which}`; game.scene.add(g); return g; }, all = { handles: root('handles'), quay: root('quay'), market: root('market') };
   // ---- the handles, and who pulls them
   const red = plain(0x7a1a10, 0.45), steel = plain(0x4a4a4c, 0.4, 0.8), handles = Array.from({ length: HANDLES }, (_, i) => { const g = new THREE.Group(), bar = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, LONG, 10).translate(0, LONG / 2, 0), steel), knob = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.15, 12).rotateZ(PI / 2).translate(0, LONG, 0), red); g.add(bar, knob); g.position.set(handleX(i), AXLE, 0.12); all.handles.add(g); return g; });
-  const signs = [plate(said('first'), 0.62, 0.28, '#e9e6d6', '#1d3a68'), plate(said('second'), 1.1, 0.28, '#e9e6d6', '#1d3a68')]; signs[0]!.position.set(-1.35, 1.78, 0.085); signs[1]!.position.set(-0.05, 1.78, 0.085); all.handles.add(...signs); const wu = new Standing(all.handles, WU_ROLE, { x: handleX(1) - 0.1, z: 0.72, facing: PI }); void headed(wu.body, 'wu'); wu.hide(true); game.extras.add(wu);
+  const signs = [plate(said('first'), 0.62, 0.28, '#e9e6d6', '#1d3a68'), plate(said('second'), 1.1, 0.28, '#e9e6d6', '#1d3a68')]; signs[0]!.position.set(-1.35, 1.78, 0.085); signs[1]!.position.set(-0.05, 1.78, 0.085); all.handles.add(...signs); const wu = new Standing(all.handles, WU_ROLE, { x: handleX(1) - 0.1, z: 0.72, facing: PI }); void wuHead(wu.body); wu.hide(true); game.extras.add(wu);
   // ---- the quay: five doors, the washing, ten bulbs and each of them again in the water
   const doors = Array.from({ length: 6 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(3.6, 3.15, 0.08), plain(0x3c4a4a, 0.55, 0.6)); m.position.set(-9.42 + i * 3.75, 1.58, 0.92); m.castShadow = true; for (let r = -1; r <= 1; r++) { const b = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.08, 0.05), plain(0x2b3434, 0.6, 0.6)); b.position.set(0, r, 0.06); m.add(b); } all.quay.add(m); return m; });
   const cloths = [0x9a3a2a, 0xc9c0a8, 0x35566a, 0xb98a3a, 0x6a7a5a, 0xc9c0a8, 0x7a3a52].map((c, i) => { const h = 0.75 + 0.3 * ((i * 7) % 3) / 2, g = new THREE.PlaneGeometry(0.72, h, 6, 10).translate(0, -h / 2, 0), m = new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ color: c, roughness: 0.95, side: THREE.DoubleSide })); m.position.set(-6.2 + i * 1.02, 2.38, -1.14); m.castShadow = true; m.userData.rest = Float32Array.from(g.getAttribute('position').array as Float32Array); all.quay.add(m); return m; });
@@ -85,7 +86,7 @@ export const film = once((game: Game) => {
   for (const o of [...Object.values(all), sash]) o.traverse((x) => { x.frustumCulled = false; });
   return {
     all, wu, sash, next, /** the first street that is lit, so far along it, 0 to 1 */ street(k: number): void { thread.visible = k > 0; thread.count = Math.max(1, Math.ceil(k * THREAD)); }, shows(which: Answers | null): void { for (const [k, g] of Object.entries(all)) g.visible = k === which; wu.hide(which !== 'handles'); },
-    pulls(i: number, k: number): Vec { const a = lerp(-0.5, 1.75, k), h = handles[i]!; h.rotation.x = a; return V(h.position.x, AXLE + Math.cos(a) * LONG, 0.12 + Math.sin(a) * LONG); },
+    pulls(i: number, k: number): Vec { /* (upright like the others, before it is pulled: leaning back it was in the wall, and he took hold of nothing) */ const a = lerp(0, 1.75, k), h = handles[i]!; h.rotation.x = a; return V(h.position.x, AXLE + Math.cos(a) * LONG, 0.12 + Math.sin(a) * LONG); },
     lifts(k: number, t: number): void { for (const [i, d] of doors.entries()) d.position.y = 1.58 + 3.25 * ease(k * 1.25 - i * 0.05); const w = ease((k - 0.45) * 2.2); for (const [i, m] of cloths.entries()) { const p = m.geometry.getAttribute('position') as THREE.BufferAttribute, rest = m.userData.rest as Float32Array; for (let j = 0; j < p.count; j++) { const y = rest[j * 3 + 1]!, d = -y; p.setXYZ(j, rest[j * 3]! + 0.05 * w * d * Math.sin(t * 3 + i), y * (1 - 0.42 * w * d), -d * w * (0.75 + 0.22 * Math.sin(t * 4.2 - d * 5 + i * 1.3))); } p.needsUpdate = true; m.geometry.computeVertexNormals(); } },
     lamp(i: number, k: number): void { const b = bulbs[i]!; b.up.set(k); b.low.set(k); b.w.scale.x = 0.9 + 0.3 * Math.sin(i * 2.1 + k * 9); }, kettle: (on: boolean): void => { light.set(on ? 1 : 0); },
     burns(k: number): void { burn.color.setRGB(0.03 + 3.4 * k, 0.02 + 0.32 * k, 0.02 + 0.14 * k); }, wheel(a: number): void { wheel.rotation.y = a; },
