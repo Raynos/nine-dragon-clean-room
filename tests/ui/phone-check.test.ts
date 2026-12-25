@@ -1,7 +1,7 @@
 // The page of numbers in the settings of a phone: what it says of the visit before, and of this one.
 import { afterEach, expect, it } from 'vitest';
 import { settingsPage } from '../../src/menu/pages/settings';
-import { called, lastSays, lines, Minute, PHONE, Visits } from '../../src/ui/phone-check';
+import { called, lastSays, lines, minds, Minute, PHONE, Visits } from '../../src/ui/phone-check';
 
 const store = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
 afterEach(() => { PHONE.visits = null; PHONE.draws = null; PHONE.minute = new Minute(); });
@@ -14,6 +14,11 @@ it('knows a visit that was cut off from one he left, and how far each got', () =
   t = 40; second.at('light'); t = 45; second.goesOn(5, true); t = 165; second.goesOn(120, true); second.seen(false);
   const third = opens(); expect(lastSays(third.last)).toEqual({ text: 'Left as it should be: 2:05 of play, 2:45 after opening, 640 MB of graphics counted.', bad: false });
   /* (put away and taken up again is not left) */ third.seen(false); third.seen(true); expect(lastSays(opens().last).bad).toBe(true);
+});
+it('waits for the store of the saves, and then writes at once, also as the page is taken away', async () => {
+  const kept = store(), hears = new Map<string, () => void>(), on = { addEventListener: (e: string, f: () => void) => { hears.set(e, f); } }, doc = { ...on, visibilityState: 'visible', documentElement: { dataset: {} }, body: { classList: { contains: () => false } } }; const before = new Visits(kept, () => 9); before.at('light');
+  let comes = (_: typeof kept): void => undefined; const v = minds(doc as never, on as never, new Promise<typeof kept>((done) => { comes = done; })), text = kept.getItem('nine-dragon last visit'); v.at('begins'); expect(kept.getItem('nine-dragon last visit')).toBe(text);
+  comes(kept); await Promise.resolve(); await Promise.resolve(); expect(lastSays(v.last).text).toContain('lighting the lamps'); expect(kept.getItem('nine-dragon last visit')).toContain('begins'); hears.get('pagehide')!(); expect(kept.getItem('nine-dragon last visit')).toContain('"is":"away"');
 });
 it('is not upset by a phone that keeps nothing, or by a note that cannot be read', () => {
   const none = { getItem: () => { throw new Error('no'); }, setItem: () => { throw new Error('no'); } }; expect(() => { const v = new Visits(none, () => 1); v.at('begins'); v.seen(false); expect(v.last).toBe(null); }).not.toThrow();

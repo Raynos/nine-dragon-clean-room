@@ -1,6 +1,8 @@
 // What a phone can tell about how the game runs on it, for the page "Phone check" in the settings: pictures a second, what draws, memory as far as it can be counted, and how far the
 // last visit got. A phone closes a page that takes too much without a word, so the page writes down where it is while it goes along, and wipes nothing: whoever left by himself has said goodbye,
 // and a visit without a goodbye was cut off. All of it stays on his phone.
+import { browser } from '../zone/saves';
+
 const KEPT = 'nine-dragon last visit', /** ms between two notes while he plays */ OFTEN = 5000;
 
 export interface Note { /** how far: a step of the loading (page.ts), or `plays` */ step: string; /** s since the page was opened */ secs: number; /** s of them he played */ played: number; /** MB on the graphics chip, by three's own count */ chip: number; /** `on`: he sees it, `away`: he has put it away or left */ is: 'on' | 'away' }
@@ -15,8 +17,10 @@ const time = (s: number): string => `${Math.floor(s / 60)}:${String(Math.floor(s
 
 /** Writes down where this visit is, and knows how the one before it ended */
 export class Visits {
-  /** the visit before this one, or null at the first */ readonly last: Note | null; readonly now: Note = { step: 'waits', secs: 0, played: 0, chip: 0, is: 'on' };
-  constructor(private readonly keeps: Keeps | null, private readonly clock: () => number, /** MB */ private readonly chip: () => number = () => 0) { this.last = this.reads(); this.writes(); }
+  /** the visit before this one, or null at the first */ last: Note | null = null; private keeps: Keeps | null = null; readonly now: Note = { step: 'waits', secs: 0, played: 0, chip: 0, is: 'on' };
+  constructor(keeps: Keeps | null, private readonly clock: () => number, /** MB */ private readonly chip: () => number = () => 0) { this.takes(keeps); }
+  /** the store is there: what stood in it is the visit before, and from now on every note goes there at once, also the one as the page is taken away */
+  takes(keeps: Keeps | null): void { if (!keeps) return; this.keeps = keeps; this.last = this.reads(); this.writes(); }
   private reads(): Note | null { try { const n = JSON.parse(this.keeps?.getItem(KEPT) ?? 'null') as Note | null; return n && typeof n.step === 'string' ? n : null; } catch { return null; } }
   private writes(): void { this.now.secs = this.clock(); this.now.chip = Math.round(this.chip()); try { this.keeps?.setItem(KEPT, JSON.stringify(this.now)); } catch { /* a phone that keeps nothing */ } }
   /** it has come to this step */ at(step: string): void { this.now.step = step; this.writes(); }
@@ -47,11 +51,11 @@ interface Draws { readonly backend?: { isWebGPUBackend?: boolean }; readonly dom
 export const PHONE: { visits: Visits | null; minute: Minute; draws: Draws | null } = { visits: null, minute: new Minute(), draws: null };
 const chipMB = (): number => ((PHONE.draws?.info.memory as { total?: number } | undefined)?.total ?? 0) / 1e6;
 
-/** once, as the page opens on a phone */
-export function minds(doc: Document, win: Window): Visits {
-  let kept: Storage | null = null; try { kept = win.localStorage; } catch { /* then this visit is not written down */ }
-  const v = (PHONE.visits = new Visits(kept, () => performance.now() / 1000, chipMB)), seen = (): void => { v.seen(doc.visibilityState !== 'hidden'); };
+/** once, as the page opens on a phone. `store`: the way all saves go (zone/saves.ts), which first puts back what the browser has lost: a note written before that could stand in a save's way. Until then, 1.5 s at the most, the notes wait in the page */
+export function minds(doc: Document, win: Window, store: Promise<Keeps | null> = browser()): Visits {
+  const v = (PHONE.visits = new Visits(null, () => performance.now() / 1000, chipMB)), seen = (): void => { v.seen(doc.visibilityState !== 'hidden'); };
   doc.addEventListener('visibilitychange', seen); win.addEventListener('pageshow', seen); win.addEventListener('pagehide', () => { v.seen(false); });
+  void store.then((s) => { v.takes(s); });
   setInterval(() => { if (doc.visibilityState !== 'hidden') v.goesOn(OFTEN / 1000, doc.documentElement.dataset.shown === 'yes' && !doc.body.classList.contains('loading') && !doc.body.classList.contains('titled')); }, OFTEN); return v;
 }
 
