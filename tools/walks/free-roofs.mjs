@@ -6,6 +6,7 @@ import yard from './the-wall.mjs';
 export const save = 'new-player', url = '?city=city';
 export default free(
   { id: 'four-families-one-grandmother', level: 3, parts: families, only: ['stair', 'asks', 'race', 'one'] },
-  { id: 'the-wall', level: 7, parts: yard, only: ['yard', 'roof', 'ledge'], ends: 'ming' },
   { id: 'the-red-scarf', level: 8, parts: scarf, only: ['hidden'] },
+  // (last: from the ledge no travel stop is near)
+  { id: 'the-wall', level: 7, parts: yard, only: ['yard', 'roof', 'ledge'], ends: 'ming' },
 );
