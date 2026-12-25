@@ -5,6 +5,7 @@ import { angDiff } from '../../src/core/rng';
 import { box } from '../bot';
 import { yard } from './yard';
 import { cut, lesson, watch } from './lessons';
+import type { Watcher } from '../../src/foes/kinds/watcher';
 
 /** the floor ends 9 m in front of the hero, there is nothing for 9 m, and then there is a roof with foes on it */
 const FAR = -45;
@@ -37,6 +38,13 @@ lesson({ id: 'watcher', level: 8, says: 'its light marks a man who stands, never
   return low && f.pos.y > 52.5; // and up it goes again
 } });
 
+it('watcher: told to leave, it is out of his reach in a few seconds, though he stands still, before a wide picture and a narrow one', async () => {
+  for (const narrow of [false, true]) {
+    const y = await yard({ level: 8 }), f = y.add('watcher', 0, -9, 53), m = f.mind as Watcher; if (narrow) m.ahead = () => Math.PI;
+    watch(y, 8); expect(y.at(f), 'it stays by him').toBeLessThan(7); watch(y, 20); expect(y.at(f), 'and does not go by itself').toBeLessThan(7);
+    m.leaves = true; watch(y, 3); expect(y.at(f)).toBeGreaterThan(7); expect(m.look.spot).toBeNull();
+  }
+});
 lesson({ id: 'gundrone', level: 8, says: 'it holds its fire until the watcher has marked you, and comes by at shoulder height', play: (y) => {
   const f = y.add('gundrone', 0, -9, 53), w = y.add('watcher', 6, -12, 53);
   w.hp = 1e6;

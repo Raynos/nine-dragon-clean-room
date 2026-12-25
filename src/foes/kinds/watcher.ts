@@ -18,6 +18,8 @@ export class Watcher implements Mind {
   /** where a narrow picture looks (the way round him, rad): it hangs there and sways, for going all round him it would be out of the picture most of the time */
   ahead: (() => number | null) | null = null;
   private told = -9;
+  /** it has seen enough: it puts its light out and flies off, away from him and up */
+  leaves = false;
   readonly stays = true;
   constructor(private f: Foe, private b: Grip) { this.flight = new Flight(f, b, 6.5); this.round = f.id * 2.4; }
   tick(): void {
@@ -28,6 +30,7 @@ export class Watcher implements Mind {
   fight(): boolean {
     const { f, b, look, flight } = this, { fight } = f, h = fight.hero.pos;
     // round you, never over you: from straight above there would be no light to run out of
+    if (this.leaves) { const x = f.pos.x - h.x, z = f.pos.z - h.z, d = Math.hypot(x, z) || 1; look.spot = null; look.hot = 0; flight.want(over(f, h.x + (x / d) * 16, h.z + (z / d) * 16, HIGH + 4)); return true; }
     this.round += DT * 0.45;
     const front = this.ahead?.() ?? null, at = front === null ? this.round : front + Math.sin(this.round * 2) * 0.28;
     flight.want(over(f, h.x + Math.sin(at) * 5.5, h.z + Math.cos(at) * 5.5, front === null ? HIGH : LOW));

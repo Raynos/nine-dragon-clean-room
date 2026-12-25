@@ -29,7 +29,7 @@ const DT = 1 / 60;
 /** where the stretch of each of the four begins and ends (m up from the foot): from bridge to bridge, and the last is the lift's own head */
 export const LEGS = [[STOPS[0], STOPS[1]], [STOPS[1], STOPS[2]], [STOPS[2], STOPS[3]], [STOPS[3], STOPS[4]]] as const;
 /** m/s between the bridges, and past one of them; how near it (m) the bell rings and the car slows; how near a face he counts it (m) */
-export const RIDE = { fast: 1.7, /** with nobody up there any more: he only waits for the next bridge */ free: 4.5, slow: 0.55, /** past a bridge with nobody up there: time for what is said there, and no longer */ passes: 1, bell: 7, past: 3, sees: 1.35, /** s after he is up there, if he counts nobody, till they find him */ finds: 26, all: 40, /** s for each one that he gets by himself, up there and looking down */ alone: 0.7, /** s: so long the drone stays if nobody gets it down */ eye: 45 } as const;
+export const RIDE = { fast: 1.7, /** with nobody up there any more: he only waits for the next bridge */ free: 4.5, slow: 0.55, /** past a bridge with nobody up there: time for what is said there, and no longer */ passes: 1, bell: 7, past: 3, sees: 1.35, /** s after he is up there, if he counts nobody, till they find him */ finds: 26, all: 40, /** s for each one that he gets by himself, up there and looking down */ alone: 0.7, /** s: so long the drone stays if nobody gets it down */ eye: 45, /** and so long it has for flying off */ off: 6 } as const;
 
 /** Where the forty stand, on the car's floor: eight threes and eight twos, turned to each other, on a loose grid of sixteen. At a bridge they all turn to the glass (`out`) */
 export const STAND: readonly { at: readonly [number, number]; facing: number; out: number }[] = Array.from({ length: 16 }, (_, g) => {
@@ -92,8 +92,8 @@ export class Ride implements Extra {
       if (fight.markedBy) roof.marked = true; const drones = live.filter((f) => (f.kind.id as string) === 'watcher').length;
       for (const c of roof.tick(DT, { men: live.length - drones, drones, braked: !!this.boss?.braked })) { const { x, y, z } = FROM[c.from], from = door.to(x, y, z), nav = lift.ways!, f = c.kind === 'winchman' ? fight.spawn('cleaver_boy', LEVEL, from, { own: FOREMAN, nav }) : send(fight, c.kind, LEVEL, from, { nav }); f.wake(); this.up.push(f); if (c.kind === 'watcher') { (f.mind as Watcher).ahead = () => (game.camera.aspect < 1 ? game.cam.yaw + Math.PI : null); if (painted()) game.wears(f, eyeBody(f)); } if (c.from.startsWith('walk-')) (f.mind as HookMan).across = true; if (c.kind === 'winchman') { this.boss = f.mind as Winchman; } }
       if (this.boss) this.boss.brake = door.to(3.4, 0, 0); for (const f of this.up) if (f.alive && here(f).y < -3) f.overboard();
-      // (who can't get the drone down is not held up by it for ever: it has seen enough, and is gone the next time it is well away from him)
-      this.watched = drones ? this.watched + DT : 0; if (this.watched > RIDE.eye) { const f = live.find((o) => (o.kind.id as string) === 'watcher')!; if (Math.hypot(here(f).x - p.x, here(f).z - p.z) > 7) { roof.marked = true; fight.remove(f); this.up.splice(this.up.indexOf(f), 1); } }
+      // (who can't get the drone down is not held up by it for ever: it has seen enough and flies off. It used to wait till it was 7 m from him by chance, but it hangs 5.5 m off, so whoever stood still had it there for good: 25 December 2026)
+      this.watched = drones ? this.watched + DT : 0; if (this.watched > RIDE.eye) { const f = live.find((o) => (o.kind.id as string) === 'watcher')!; (f.mind as Watcher).leaves = true; if (this.watched > RIDE.eye + RIDE.off || Math.hypot(here(f).x - p.x, here(f).z - p.z) > 7) { roof.marked = true; fight.remove(f); this.up.splice(this.up.indexOf(f), 1); } }
     }
     // up: quick between the bridges, slow past one; and it does not leave the next one behind while somebody is still at him
     const left = this.next - this.high, busy = !this.sent || !roof.out || live.length > 0, slow = busy ? RIDE.slow : RIDE.passes, want = left < 0.05 || (this.boss?.braked && live.length) ? 0 : left < RIDE.bell ? (busy && left < 1 ? 0.04 : slow) : busy ? RIDE.fast : Math.min(RIDE.free, Math.sqrt(slow ** 2 + 2 * 1.6 * (left - RIDE.bell))), by = (busy ? 0.8 : 2) * DT; this.speed += Math.max(-by, Math.min(by, want - this.speed)); lift.rises = Math.min(this.speed * DT, Math.max(0, left));
@@ -166,7 +166,7 @@ const stretch = (n: 2 | 3 | 4, kind: string, text: string) => (lift: Lift): Beat
   return playing;
 };
 /** From the second bridge to the third: the drone whose light must not stay on him, and one more with a hook */
-export const drone = stretch(2, 'watcher', 'Throw at the drone, or hook it down');
+export const drone = stretch(2, 'watcher', 'Hook the drone down');
 /** over the third bridge: two guards, or four if the light has held him */
 export const guards = stretch(3, 'shield', 'Fight round the winch');
 /** up to the lift's head: the winchman, who is after the brake */
