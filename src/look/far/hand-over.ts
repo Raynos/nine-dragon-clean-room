@@ -43,7 +43,7 @@ export const ready = (): Promise<void> => MeshoptSimplifier.ready;
 interface Piece { shows: number; first: number; /** m */ wide: number }
 
 /** Puts a drawn mesh in order. Its corners stay as they are, with `aFar` beside them: the way to the piece's own middle line, and how far off it shows */
-export function inOrder(g: THREE.BufferGeometry, many?: Many): Ordered {
+export function inOrder(g: THREE.BufferGeometry, many?: Many, /** the first one is 0, or what is nearer is never drawn (`cut`) */ steps: readonly number[] = LEVELS): Ordered {
   const at = g.attributes.position!.array as Float32Array, idx = g.index!.array, n = at.length / 3, root = new Int32Array(n).map((_, i) => i), find = (i: number): number => { while (root[i] !== i) i = root[i] = root[root[i]!]!; return i; }, join = (a: number, b: number): void => { a = find(a); b = find(b); if (a !== b) root[Math.max(a, b)] = Math.min(a, b); };
   // (a box has its own corners on every side: two sides are one piece where they share an edge. Where more than two triangles meet at an
   // edge, two things only touch there, such as the bars of a window frame, and each gets thin by itself)
@@ -73,7 +73,7 @@ export function inOrder(g: THREE.BufferGeometry, many?: Many): Ordered {
   for (const p of pieces) for (const t of p.tris) for (let k = 0; k < 3; k++) { const i = idx[t + k]!; if (to[i]! < 0) { to[i] = from.length; from.push(i); } }
   const before = new Map<(typeof pieces)[number], ArrayLike<number>>(), bare = new Map<(typeof pieces)[number], Bare>(), local = new Int32Array(n).fill(-1), cutUp = pieces.some((p) => p.tris.length > 12);
   const bared = (p: (typeof pieces)[number], list: number[]): Bare => { let b = bare.get(p); if (!b) bare.set(p, b = bareOf(g, list, spot, local)); return b; };
-  for (const level of LEVELS) { if (level && many && !cutUp) break; const start = lists.length, counts = new Uint32Array(KEEPS + 1);
+  for (const level of steps) { if (level && many && !cutUp) break; const start = lists.length, counts = new Uint32Array(KEEPS + 1);
     for (const p of pieces) { if (metres(p.shows) <= level) break; const list = p.tris.flatMap((t) => [idx[t]!, idx[t + 1]!, idx[t + 2]!]), was = before.get(p) ?? list, wide = many ? p.wide / Math.max(1, level / many.from) : metres(p.shows) / SHOWS, now = level && p.tris.length > 12 ? coarser(g, list, bared(p, list), Math.min(level / SHOWS / (many ? Math.max(1, level / many.from) : 1), wide * .3)) : list, best = now.length < was.length ? now : was; before.set(p, best); for (let i = 0; i < best.length; i++) lists.push(to[best[i]!]!); const sum = lists.length - start; for (let b = 0; b < p.shows; b++) counts[b] = sum; if (p.shows >= KEEPS) counts[KEEPS] = sum; }
     levels.push({ from: level, start, counts }); }
   const order = Int32Array.from(from); return { geometry: placed(g, order, some(new THREE.BufferAttribute(far, 4, true), order) as unknown as Int8Array, n > 65535 ? Uint32Array.from(lists) : Uint16Array.from(lists)), levels, from: order };
@@ -96,6 +96,8 @@ export function cut(o: Ordered, d: number): Ordered {
 /** the numbers of some corners only */
 function some(a: THREE.BufferAttribute, from: ArrayLike<number>): Float32Array { const s = a.itemSize, was = a.array as Float32Array, now = new (was.constructor as Float32ArrayConstructor)(from.length * s); for (let j = 0; j < from.length; j++) { const i = from[j]!; for (let k = 0; k < s; k++) now[j * s + k] = was[i * s + k]!; } return now; }
 
+/** two colours that differ by this much, all three parts together, are two (0 to 3) */
+const OTHER = .12;
 /** a piece without its paint, one corner a spot: the same for every step */
 interface Bare { /** the painted corners that lie in each spot */ here: number[][]; /** its triangles, by spots */ bare: number[]; pos: Float32Array; tint: Float32Array }
 /** spread over all its bits, for a table */
@@ -109,9 +111,15 @@ function spotsOf(at: Float32Array): Int32Array {
 }
 /** `local`: -1 for every corner, and again so afterwards */
 function bareOf(g: THREE.BufferGeometry, list: number[], spot: Int32Array, local: Int32Array): Bare {
-  const at = g.attributes.position!, c = g.attributes.aTint, here: number[][] = [], bare: number[] = [], met = new Set<number>();
-  for (const v of list) { if (met.has(v)) continue; met.add(v); const k = spot[v]!; let s = local[k]!; if (s < 0) { local[k] = s = here.length; here.push([]); } here[s]!.push(v); }
-  for (let t = 0; t < list.length; t += 3) { const x = local[spot[list[t]!]!]!, y = local[spot[list[t + 1]!]!]!, z = local[spot[list[t + 2]!]!]!; if (x !== y && y !== z && z !== x) bare.push(x, y, z); }
+  const at = g.attributes.position!, c = g.attributes.aTint, here: number[][] = [], bare: number[] = [], met = new Map<number, number>(), more = new Map<number, number[]>();
+  /* (where two colours meet, a striped awning's cloths, each side has the spot to itself: with one for both every stripe took its neighbour's colour, and the whole awning was dark from 24 m on) */
+  const alike = (v: number, w: number): boolean => !c || Math.abs(c.getX(v) - c.getX(w)) + Math.abs(c.getY(v) - c.getY(w)) + Math.abs(c.getZ(v) - c.getZ(w)) < OTHER;
+  for (const v of list) {
+    if (met.has(v)) continue; const k = spot[v]!; let s = local[k]!; if (s < 0) { local[k] = s = here.length; here.push([]); }
+    else if (!alike(v, here[s]![0]!)) { const others = more.get(k) ?? []; s = others.find((q) => alike(v, here[q]![0]!)) ?? -1; if (s < 0) { s = here.length; here.push([]); more.set(k, [...others, s]); } }
+    here[s]!.push(v); met.set(v, s);
+  }
+  for (let t = 0; t < list.length; t += 3) { const x = met.get(list[t]!)!, y = met.get(list[t + 1]!)!, z = met.get(list[t + 2]!)!; if (x !== y && y !== z && z !== x) bare.push(x, y, z); }
   for (const l of here) local[spot[l[0]!]!] = -1;
   // a box with soft edges has a small open triangle at each corner, and nothing moves round an opening: they are shut
   const N = here.length, open = new Map<number, number>(), pairs = new Set<number>(); for (let t = 0; t < bare.length; t += 3) for (let k = 0; k < 3; k++) pairs.add(bare[t + k]! * N + bare[t + (k + 1) % 3]!); for (const e of pairs) { const x = Math.floor(e / N), y = e % N; if (!pairs.has(y * N + x)) open.set(x, y); }

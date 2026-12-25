@@ -67,3 +67,12 @@ it('a thing that has shrunk to nothing, such as a hidden piece of goods, goes al
   all.setAttribute('position', new THREE.BufferAttribute(pos, 3)); all.setAttribute('normal', new THREE.BufferAttribute(new Float32Array([...g.attributes.normal!.array, ...g.attributes.normal!.array]), 3)); all.setIndex([...g.index!.array, ...[...g.index!.array].map((i) => i + n)]);
   const { levels } = inOrder(all, { from: 45, size: .3 }); expect(levels.length).toBeGreaterThan(1); expect(levels[0]!.counts[0]).toBe(own * 2);
 });
+
+it('a striped cloth keeps both its colours from far off', async () => {
+  await ready(); const at: number[] = [], tint: number[] = [], idx: number[] = [], wide = .3; // (eight stripes, hanging side by side, each cut into six along its way down)
+  for (let s = 0; s < 8; s++) for (let k = 0; k < 6; k++) { const v = at.length / 3; for (const [x, y] of [[0, 0], [1, 0], [1, 1], [0, 1]] as const) { at.push((s + x) * wide, (k + y) * .2, 0); tint.push(...(s % 2 ? [.1, .3, .2] : [.7, .8, .6])); } idx.push(v, v + 1, v + 2, v, v + 2, v + 3); }
+  const g = new THREE.BufferGeometry(), n = at.length / 3; g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Array.from({ length: n }, () => [0, 0, 1]).flat(), 3)); g.setAttribute('aTint', new THREE.Float32BufferAttribute(tint, 3)); g.setIndex(idx);
+  const o = cut(inOrder(g), 24), far = o.geometry, p = far.attributes.position!, c = far.attributes.aTint!, [from, many] = range(o, 24), list = [...far.index!.array].slice(from, from + many), area = { dark: 0, pale: 0 }; expect(list.length).toBeLessThan(idx.length / 2);
+  for (let t = 0; t < list.length; t += 3) { const [a, b, d] = [list[t]!, list[t + 1]!, list[t + 2]!], size = Math.abs((p.getX(b) - p.getX(a)) * (p.getY(d) - p.getY(a)) - (p.getX(d) - p.getX(a)) * (p.getY(b) - p.getY(a))) / 2; expect(c.getX(a)).toBe(c.getX(b)); expect(c.getX(a)).toBe(c.getX(d)); area[c.getX(a) < .4 ? 'dark' : 'pale'] += size; }
+  expect(area.dark).toBeCloseTo(1.44, 2); expect(area.pale).toBeCloseTo(1.44, 2);
+});
