@@ -36,17 +36,17 @@ class Lights {
     a.colorNode = gold.mul(smoothstep(0.06, 0.02, r.sub(0.7).abs()).mul(0.7).add(smoothstep(1, 0, r).pow(2).mul(0.4))).mul(beat); b.colorNode = gold.mul(smoothstep(1, 0, x).pow(3)).mul(smoothstep(1, 0.1, h)).mul(smoothstep(0, 0.06, h)).mul(beat).mul(float(0.55)).mul(through);
     const c = free(), y = uv().y.sub(0.5).abs().mul(2), ray = (along: typeof x, across: typeof x) => smoothstep(1, 0, along).pow(2).mul(smoothstep(0.09, 0, across)); c.colorNode = vec3(1.9, 1.35, 0.7).mul(smoothstep(0.42, 0, r).pow(2.4).mul(1.3).add(ray(x, y)).add(ray(y, x))).mul(through).mul(float(SEEN.far).sub(positionWorld.distance(cameraPosition)).div(SEEN.far - SEEN.fades).clamp(0, 1));
     const wide = new THREE.PlaneGeometry(0.26, 1).translate(0, 0.5, 0); this.ring = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.5, 1.5).rotateX(-Math.PI / 2), a, at.length); this.shaft = new THREE.InstancedMesh(wide, b, at.length * 2); this.glint = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), c, at.length); this.on = at.map(() => true);
-    for (const m of [this.ring, this.shaft, this.glint]) { m.renderOrder = 4; m.castShadow = m.receiveShadow = false; m.frustumCulled = false; this.group.add(m); } this.group.name = 'finds';
+    for (const m of [this.ring, this.shaft, this.glint]) { m.renderOrder = 4; m.castShadow = m.receiveShadow = false; this.group.add(m); } this.glint.frustumCulled = false; this.group.name = 'finds';
   }
   show(on: (i: number) => boolean): void {
     this.at.forEach((p, i) => { const k = (this.on[i] = on(i)) ? 1 : 0, tall = this.tall(i), high = tall ? SEEN.beam : 2.3, thick = tall ? 2.2 : 1; this.ring.setMatrixAt(i, this.m.makeScale(k, k, k).setPosition(p.x, p.y + 0.03, p.z)); for (const t of [0, 1]) this.shaft.setMatrixAt(i * 2 + t, this.m.makeRotationY(t * Math.PI / 2).scale(this.k.set(k * thick, k * high, k * thick)).setPosition(p.x, p.y, p.z)); });
-    this.ring.instanceMatrix.needsUpdate = this.shaft.instanceMatrix.needsUpdate = true;
+    for (const m of [this.ring, this.shaft]) { m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere(); m.computeBoundingBox(); }
   }
   draw(dt: number, camera: THREE.Camera): void {
-    this.t += dt; this.at.forEach((p, i) => {
-      const y = p.y + (this.tall(i) ? 2.6 : SEEN.over), d = Math.hypot(p.x - camera.position.x, y - camera.position.y, p.z - camera.position.z), beat = 0.55 + 0.45 * Math.max(0, Math.sin(this.t * 2.3 + i * 1.7)) ** 3, near = Math.min(1, Math.max(0, (d - 1.5) / 2.5)), k = this.on[i] ? glintAt(d).wide * beat * near : 0;
+    this.t += dt; let any = false; this.at.forEach((p, i) => {
+      const y = p.y + (this.tall(i) ? 2.6 : SEEN.over), d = Math.hypot(p.x - camera.position.x, y - camera.position.y, p.z - camera.position.z), beat = 0.55 + 0.45 * Math.max(0, Math.sin(this.t * 2.3 + i * 1.7)) ** 3, near = Math.min(1, Math.max(0, (d - 1.5) / 2.5)), k = this.on[i] ? glintAt(d).wide * beat * near : 0; if (k > 0) any = true;
       this.glint.setMatrixAt(i, this.m.compose(this.v.set(p.x, y, p.z), camera.quaternion, this.k.set(k, k, k)));
-    }); this.glint.instanceMatrix.needsUpdate = true;
+    }); /* (from the start until it was drawn, so that its shader is there) */ if (this.t > 2) this.glint.visible = any; this.glint.instanceMatrix.needsUpdate = true;
   }
   end(): void { this.group.removeFromParent(); for (const m of [this.ring, this.shaft, this.glint]) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); } }
 }

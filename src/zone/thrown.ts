@@ -31,20 +31,20 @@ export class Thrown {
   }
 }
 
-/** m over the straight way at its highest */ const ARC = 1.6, /** s that what lies there stays */ LIES = 1.6;
+/** m over the straight way at its highest */ const ARC = 1.6, /** s that what lies there stays */ LIES = 1.6, /** pictures until it is surely made ready */ MET = 120;
 export class ThrownView {
-  readonly group = new THREE.Group(); private readonly ring: THREE.Mesh; private readonly fill: THREE.Mesh; private readonly line: THREE.Mesh; private readonly thing: THREE.Mesh; private readonly of: THREE.Material[]; private was: Flying | null = null; private lies = 0;
+  readonly group = new THREE.Group(); private readonly ring: THREE.Mesh; private readonly fill: THREE.Mesh; private readonly line: THREE.Mesh; private readonly thing: THREE.Mesh; private readonly of: THREE.Material[]; private was: Flying | null = null; private lies = 0; /** pictures it was drawn in with nothing thrown */ private idle = 0;
   constructor(private readonly it: Thrown) {
     const sign = (much: number): THREE.MeshBasicNodeMaterial => { const m = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(1.6 * much, 0.34 * much, 0.1 * much), transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide }); return m; }, edge = sign(1), inner = sign(0.6), stuff = new THREE.MeshStandardNodeMaterial(it.o.straight ? { color: 0x8d8f92, metalness: 0.8, roughness: 0.35 } : { color: 0x8a7450, roughness: 0.95 }); inner.opacity = 0.32; this.of = [edge, inner, stuff];
     this.ring = new THREE.Mesh(new THREE.RingGeometry(THROWN.round - 0.07, THROWN.round, 40).rotateX(-Math.PI / 2), edge); this.fill = new THREE.Mesh(new THREE.CircleGeometry(THROWN.round, 40).rotateX(-Math.PI / 2), inner); this.line = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.012, 1), edge);
     this.thing = new THREE.Mesh(it.o.straight ? new THREE.CylinderGeometry(0.012, 0.016, 0.42, 6).rotateX(Math.PI / 2) : new THREE.SphereGeometry(0.24, 10, 8).scale(1, 0.78, 1.25), stuff); this.thing.castShadow = true;
-    // (drawn from the start, and too small to see: so nothing has to be made ready in the middle of a fight)
+    // (drawn from the start, and too small to see: so nothing has to be made ready in the middle of a fight. Once that is done it leaves the list until somebody throws)
     this.group.name = 'thrown'; this.group.add(this.ring, this.fill, this.line, this.thing); for (const m of this.group.children) { m.frustumCulled = false; m.scale.setScalar(1e-4); }
   }
   draw(dt: number): void {
     const { now, o: { straight } } = this.it, hides = (m: THREE.Object3D): void => { m.scale.setScalar(1e-4); };
-    if (!now) { hides(this.ring); hides(this.fill); hides(this.line); if (this.was) { this.was = null; this.lies = straight ? 0 : LIES; } if ((this.lies -= dt) <= 0) hides(this.thing); return; }
-    this.was = now; const u = Math.min(1, now.t / THROWN.warns), { from, to } = now;
+    if (!now) { hides(this.ring); hides(this.fill); hides(this.line); if (this.was) { this.was = null; this.lies = straight ? 0 : LIES; } if ((this.lies -= dt) <= 0) { hides(this.thing); if (++this.idle > MET) this.group.visible = false; } return; }
+    this.was = now; this.idle = 0; this.group.visible = true; const u = Math.min(1, now.t / THROWN.warns), { from, to } = now;
     if (straight) {
       const yaw = Math.atan2(to.x - from.x, to.z - from.z), l = Math.hypot(to.x - from.x, to.z - from.z), high = from.y; this.line.position.set((from.x + to.x) / 2, high, (from.z + to.z) / 2); this.line.rotation.y = yaw; this.line.scale.set(1 + 1.2 * u, 1 + 2 * u, l);
       // (it is loosed in the last tenth of a second, and stands in its door until then)

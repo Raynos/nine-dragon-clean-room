@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { describe, expect, it, vi } from 'vitest';
-import { Behind, bounds, Seen } from '../../src/render/behind';
+import { Behind, bounds, Seen, staysIn } from '../../src/render/behind';
 
 const W = 160, H = 90;
 const lens = (eye: THREE.Vector3, yaw = 0): THREE.Matrix4 => { const c = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 900); c.coordinateSystem = THREE.WebGPUCoordinateSystem; c.updateProjectionMatrix(); c.position.copy(eye); c.rotation.y = yaw; c.updateMatrixWorld(); return new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); };
@@ -50,4 +50,12 @@ describe('what stands behind something', () => {
     expect(await goes(20)).toBe(20); now.far = 0; await goes(20); expect(await goes(10)).toBe(0); now.far = 1; expect(await goes(20)).toBeGreaterThan(15);
   });
   it('lets go what was not drawn for long', async () => { const { picture, held } = drawn(1), o = box(), other = box(); for (let i = 0; i < 20; i++) await picture(o); expect(held()).toBe(1); for (let i = 0; i < 1000; i++) await picture(other); expect(held()).toBe(1); });
+  it('hides what is always on its way in a room of its own, and shows it again', async () => {
+    const run = async (roomy: boolean): Promise<[hidden: number, back: number]> => {
+      const { it: now, picture } = drawn(1), o = new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial(), 3); if (roomy) staysIn(o, new THREE.Box3(new THREE.Vector3(-2, -2, -14), new THREE.Vector3(2, 2, -8))); let t = 0;
+      const goes = async (n: number): Promise<number> => { const was = now.drawn; for (let i = 0; i < n; i++) { o.setMatrixAt(0, new THREE.Matrix4().makeTranslation(0, Math.sin(t++), -10)); o.instanceMatrix.needsUpdate = true; await picture(o); } return now.drawn - was; };
+      await goes(20); now.far = 0; await goes(40); const hidden = await goes(10); now.far = 1; return [hidden, await goes(20)];
+    };
+    expect((await run(false))[0]).toBe(10); const [hidden, back] = await run(true); expect(hidden).toBe(0); expect(back).toBeGreaterThan(15);
+  });
 });

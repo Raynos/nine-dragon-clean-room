@@ -55,6 +55,7 @@ export interface Comes { place: Place; nav: Nav; /** is the ground there in yet?
 
 export interface Solid { readonly from: Physics; readonly which: readonly ReturnType<Physics['platform']>[] }
 /** m from him: so far off a man may be missing for a moment */ const FAR_OFF = 25;
+/** pictures from one pose to the next of a man so far off who neither strikes nor was struck: as he goes, and as he stands. (The crowd's do the same, crowd/view.ts) */ const SELDOM = { goes: 2, stands: 3 } as const;
 export class OneGame implements PlayedGame {
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
@@ -199,15 +200,17 @@ export class OneGame implements PlayedGame {
     }));
   }
   waiting(): THREE.Object3D[] { return this.spare.map((b) => b.body.group); }
+  private pose = 0; private readonly unposed = new WeakMap<Foe, number>();
   private bodies(world: number): void {
     const { fight, foes, spare, feet, scene, shown } = this, stand = whoStands(fight.foes, feet, this.told.phone ? STAND_PHONE : STAND), now = new Set(stand);
     // (whoever comes into sight far off stands there a moment later, once his head is painted beside the page, and one in each picture: a body made here stops it for 50 to 200 ms)
     let made = false; /* (whoever strikes, or has been struck, is seen at once, however far off) */ const off = (f: Foe): boolean => !f.act && !f.struck && Math.hypot(f.pos.x - feet.x, f.pos.z - feet.z) > FAR_OFF;
+    /* s that he waits for since his last pose; null: not in this picture */ const { x: lx, z: lz } = this.camera.position, due = (f: Foe, dt: number): number | null => { const all = (this.unposed.get(f) ?? 0) + dt; if (!f.act && !f.struck && f.grounded && Math.hypot(f.pos.x - lx, f.pos.z - lz) > FAR_OFF && (this.pose + f.id) % (Math.hypot(f.vel.x, f.vel.z) > 0.2 ? SELDOM.goes : SELDOM.stands)) { this.unposed.set(f, all); return null; } if (all > dt) this.unposed.delete(f); return all; }; this.pose++;
     if (this.early && ++this.drawnEarly > 200) this.early = false; /* (nobody covered this place: then he is made at once, as in a fight) */
     for (const f of stand) {
       const own = this.worn.get(f), dt = fight.holds(f) ? 0 : world;
-      if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); this.light.edge?.on(own.group); } own.draw(dt, feet); continue; }
-      let b = foes.get(f); if (!b) { const s = this.slowly.get(f), i = s?.is ? -1 : spare.findIndex((x) => x.foe.kind.id === f.kind.id && lookIn(x.foe) === lookIn(f)); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (!this.heads.has(f) && (this.early || off(f))) { void this.headed(f); continue; } else if ((made || (s && !s.is)) && off(f)) continue; else { made = true; b = s?.now() ?? new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); worn(b); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
+      if (own) { const is = shown.has(own); if (!is) { shown.add(own); scene.add(own.group); this.light.edge?.on(own.group); } const since = is ? due(f, dt) : dt; if (since !== null) own.draw(since, feet); continue; }
+      let b = foes.get(f); const is = !!b; if (!b) { const s = this.slowly.get(f), i = s?.is ? -1 : spare.findIndex((x) => x.foe.kind.id === f.kind.id && lookIn(x.foe) === lookIn(f)); if (i >= 0) b = spare.splice(i, 1)[0].takes(f); else if (!this.heads.has(f) && (this.early || off(f))) { void this.headed(f); continue; } else if ((made || (s && !s.is)) && off(f)) continue; else { made = true; b = s?.now() ?? new FoeBody(f, 'npc', undefined, this.heads.get(f)); this.light.edge?.on(b.body.group); } foes.set(f, b); worn(b); scene.add(b.body.group); } const since = is ? due(f, dt) : dt; if (since !== null) b.draw(since, feet, fight.fighter.act?.move.id ?? '');
     }
     for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); spare.push(b); }
     /* (one in each picture, so that ten who go at once don't stop it) */ const gone = oneTooMany(spare, this.told.phone ? MOST_PHONE : MOST); if (gone) ends(gone.body.group);

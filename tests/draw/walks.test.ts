@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { TURNS, walksSeen } from '../../src/draw/walks';
 
 const thing = (x: number, ...kids: THREE.Object3D[]): THREE.Group => { const g = new THREE.Group(); g.position.x = x; if (kids.length) g.add(...kids); return g; };
@@ -23,4 +23,15 @@ it('tells of each thing on the way: the seen ones in every picture, a new hidden
   const scene = new THREE.Scene(), lens = new THREE.PerspectiveCamera(), held = thing(1), seen = thing(1, lens), dark = thing(1), hidden = thing(1, dark); lens.add(held); hidden.visible = false; scene.add(seen, hidden); let met: THREE.Object3D[] = []; walksSeen(scene, (o) => met.push(o));
   scene.updateMatrixWorld(); expect(met).toHaveLength(6); expect(new Set(met)).toEqual(new Set([scene, seen, lens, held, hidden, dark]));
   met = []; const late = thing(1); seen.add(late); scene.updateMatrixWorld(); expect(met).toContain(late); expect(met.slice(0, 5)).toEqual([scene, seen, lens, held, late]);
+});
+it('leaves alone what stands as it stood, and only that', () => {
+  const scene = new THREE.Scene(), leaf = thing(1), door = thing(10, leaf), other = thing(500), wall = thing(0, door), all = thing(0, wall, other); scene.add(all); walksSeen(scene); scene.updateMatrixWorld(); scene.updateMatrixWorld();
+  let worked = 0; const usual = THREE.Matrix4.prototype.compose, works = vi.spyOn(THREE.Matrix4.prototype, 'compose').mockImplementation(function (this: THREE.Matrix4, ...a) { worked++; return usual.apply(this, a); });
+  const goes = (): number => { worked = 0; scene.updateMatrixWorld(); return worked; }; expect(goes()).toBe(0);
+  door.rotation.y = Math.PI; expect(goes()).toBe(1); expect(at(leaf)).toBeCloseTo(9); door.scale.setScalar(2); expect(goes()).toBe(1); expect(at(leaf)).toBeCloseTo(8); expect(goes()).toBe(0);
+  // under another parent; and gone for a while, during which that parent moved
+  other.add(door); goes(); expect(at(door)).toBe(510); other.remove(door); other.position.x = 600; goes(); other.add(door); goes(); expect([at(door), at(leaf)]).toEqual([610, 608]);
+  // somebody turns it, works out where it is, and turns it back: it has to come back too
+  door.position.x = 90; door.updateMatrixWorld(true); door.position.x = 10; goes(); expect([at(door), at(leaf)]).toEqual([610, 608]);
+  door.rotation.y = 0; door.updateMatrixWorld(true); door.rotation.y = Math.PI; goes(); expect(at(leaf)).toBeCloseTo(608); works.mockRestore();
 });

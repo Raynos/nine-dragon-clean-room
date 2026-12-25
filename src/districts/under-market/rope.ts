@@ -2,6 +2,7 @@
 // Every kind of thing is one draw, however many of it are on their way.
 import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { staysIn } from '../../render/behind';
 import { inChute } from './things';
 import { CHUTE, LOOPS, ROPE, type Loop } from './where';
 
@@ -27,9 +28,12 @@ export function onRope(far: number): { side: number; y: number; up: boolean } {
   const q = ((far % LONG) + LONG) % LONG, arc = Math.PI * ROPE.r; if (q < H) return { side: -ROPE.r, y: ROPE.low + q, up: true }; if (q < H + arc) { const a = (q - H) / ROPE.r; return { side: -ROPE.r * Math.cos(a), y: ROPE.high + ROPE.r * Math.sin(a), up: a < Math.PI / 2 }; }
   if (q < 2 * H + arc) return { side: ROPE.r, y: ROPE.high - (q - H - arc), up: false }; const a = (q - 2 * H - arc) / ROPE.r; return { side: ROPE.r * Math.cos(a), y: ROPE.low - ROPE.r * Math.sin(a), up: a > Math.PI / 2 };
 }
+/** all that a loop's trays and wheels ever fill */
+export const roomOf = ({ x, z }: Loop): THREE.Box3 => new THREE.Box3(new THREE.Vector3(x - ROPE.r - .8, ROPE.low - ROPE.r - 1.4, z - ROPE.r - .8), new THREE.Vector3(x + ROPE.r + .8, ROPE.high + ROPE.r + .6, z + ROPE.r + .8));
 export function moving(): { group: THREE.Group; draw(dt: number): void; end(): void } {
-  const group = new THREE.Group(), paint = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: .5 }), gone: { dispose(): void }[] = [paint], many = (g: THREE.BufferGeometry, n: number): THREE.InstancedMesh => { const m = new THREE.InstancedMesh(g, paint, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; gone.push(g, m); group.add(m); return m; };
-  const trays = many(tray(), MANY * LOOPS.length), wheels = many(wheel(), 2 * LOOPS.length), slides = many(joined([[bowls(0, 0, 1), 0xd2d6d6]]), 9), loads = LOOPS.map((l) => ({ l, up: many(LOADS[l.up](), MANY), down: many(LOADS[l.down](), MANY) }));
+  const group = new THREE.Group(), paint = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: .5 }), gone: { dispose(): void }[] = [paint], many = (g: THREE.BufferGeometry, n: number, room: THREE.Box3): THREE.InstancedMesh => { const m = new THREE.InstancedMesh(g, paint, n); m.castShadow = m.receiveShadow = true; staysIn(m, room); gone.push(g, m); group.add(m); return m; };
+  const rooms = LOOPS.map(roomOf), both = rooms.reduce((a, b) => a.clone().union(b)), { x, z, r, top, foot } = CHUTE, chute = new THREE.Box3(new THREE.Vector3(x - r[1] - .3, foot - 1, z - r[1] - .3), new THREE.Vector3(x + r[1] + .3, top + 1, z + r[1] + .3));
+  const trays = many(tray(), MANY * LOOPS.length, both), wheels = many(wheel(), 2 * LOOPS.length, both), slides = many(joined([[bowls(0, 0, 1), 0xd2d6d6]]), 9, chute), loads = LOOPS.map((l, i) => ({ l, up: many(LOADS[l.up](), MANY, rooms[i]!), down: many(LOADS[l.down](), MANY, rooms[i]!) }));
   const m = new THREE.Matrix4(), at = new THREE.Vector3(), turn = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), none = new THREE.Vector3(1e-4, 1e-4, 1e-4), e = new THREE.Euler(); let t = 0;
   const draw = (dt: number): void => {
     t += dt; loads.forEach(({ l, up, down }, k) => {

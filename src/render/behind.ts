@@ -7,7 +7,7 @@
 // - round a box more is looked at the faster he goes, for past a near corner much comes into sight at once; after a jump of the lens nothing is hidden;
 // - what lies outside that older picture comes back as soon as the lens turns to it.
 // What moves, bends or keeps itself out of three's own test (frustumCulled false: smoke, cloth, people) is always drawn, and so is everything in the sun's shadow,
-// in mirrors, and while shaders are made. A thing is drawn before it is ever hidden, so its shader is there when it comes back.
+// in mirrors, and while shaders are made. What moves but never leaves its place (trays on an endless rope) can say so: `staysIn`. A thing is drawn before it is ever hidden, so its shader is there when it comes back.
 import * as THREE from 'three/webgpu';
 
 const W = 160, H = 90, /** cells of the coarse one along a side of one */ BY = 4, CW = W / BY, CH = Math.ceil(H / BY);
@@ -160,6 +160,7 @@ export class Behind {
   private unwraps(o: THREE.Object3D): void { const b = o as unknown as Batch; if (this.batches.delete(b)) delete (b as { _updateDrawParameters?: unknown })._updateDrawParameters; }
   /** Its box, if it isn't known or no longer right; 1 if that took work. What was moved since is seen for now */
   private stands(t: Thing): number {
+    const room = t.o.userData.room as THREE.Box3 | undefined; if (room) { if (!t.ready) t.ready = put(t.box, BOX.copy(room).applyMatrix4(t.o.matrixWorld)); return 0; }
     const { o, at } = t, g = o.geometry, m = o as THREE.InstancedMesh, places = m.isInstancedMesh ? m.count * 1e6 + m.instanceMatrix.version : 0;
     if (t.ready && t.places === places && same(at, o.matrixWorld.elements)) return 0;
     if (t.ready && t.places !== places && ++t.lively > 8) { t.ready = false; t.places = places; return 0; } if (t.lively > 8) { t.ready = false; return 0; }
@@ -176,6 +177,9 @@ export class Behind {
 
   dispose(): void { if (this.ended && !this.gpu) return; this.ended = true; this.undo(); for (const b of [...this.batches]) this.unwraps(b); this.things.clear(); const { gpu } = this; if (gpu) { gpu.out.destroy(); for (const f of gpu.free) f.buffer.destroy(); } this.gpu = null; }
 }
+
+/** Many of one shape that are always on their way and never leave this room (in the mesh's own space): it is asked for as a whole, by three's own test and here */
+export function staysIn(mesh: THREE.InstancedMesh, room: THREE.Box3): void { mesh.userData.room = mesh.boundingBox = room; mesh.boundingSphere = room.getBoundingSphere(new THREE.Sphere()); mesh.frustumCulled = true; }
 
 const V = new THREE.Vector3(), A = new THREE.Vector3(), M = new THREE.Matrix4(), BOX = new THREE.Box3();
 /** shapes of which nothing can be said, so they are always drawn */

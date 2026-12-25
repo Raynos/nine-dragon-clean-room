@@ -1,6 +1,7 @@
 // The Well lives up and down: what always moves on its ropes. Goods, a chicken in its basket, a school bag, somebody's dinner go up before the houses
 // and out over the edge, wait, and come down again; the wheel in the winch house turns, and the hand on the dial follows Mrs Yiu's lift.
 import * as THREE from 'three/webgpu';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { hash2 } from '../../core/rng';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { P, type Paint } from '../../look/hall/paints';
@@ -54,8 +55,9 @@ export function moving(loads: Readonly<Record<Load, THREE.Object3D>>): { group: 
   const group = new THREE.Group(), all = ROPES.map((r) => { const g = new THREE.Group(), one = loads[r.load]; g.add(one.parent ? one.clone() : one); g.position.set(r.at[0], r.low, r.at[2]); g.rotation.y = Math.atan2(-r.at[0], -r.at[2]); group.add(g); return { r, g, swing: hash2(r.from, 3) * 6 }; }), gone: { dispose(): void }[] = [];
   const iron = new THREE.MeshStandardNodeMaterial({ color: 0x3a3d3c, roughness: 0.55, metalness: 0.7 }), red = new THREE.MeshStandardNodeMaterial({ color: 0x7a1d12, roughness: 0.5 }), hemp = new THREE.MeshStandardNodeMaterial({ color: 0x8a6c42, roughness: 0.95 }); gone.push(iron, red, hemp);
   const wheel = new THREE.Group(), add = (g: THREE.BufferGeometry, m: THREE.Material, into: THREE.Object3D = wheel): void => { const q = new THREE.Mesh(g, m); q.castShadow = q.receiveShadow = true; into.add(q); gone.push(g); };
-  add(new THREE.TorusGeometry(1.32, 0.075, 8, 44), red); add(new THREE.TorusGeometry(1.32, 0.05, 6, 44).translate(0, 0, -0.16), hemp); add(new THREE.CylinderGeometry(0.2, 0.2, 1.5, 16).rotateX(Math.PI / 2).translate(0, 0, -0.35), iron); add(new THREE.CylinderGeometry(0.42, 0.42, 0.75, 20).rotateX(Math.PI / 2).translate(0, 0, -0.7), hemp);
-  for (let k = 0; k < 8; k++) add(new THREE.BoxGeometry(0.07, 2.56, 0.05).rotateZ((k * Math.PI) / 8), red);
+  /* (a draw for each paint, and not for each spoke) */ const one = (...parts: THREE.BufferGeometry[]): THREE.BufferGeometry => { const all = mergeGeometries(parts)!; for (const p of parts) p.dispose(); return all; };
+  add(one(new THREE.TorusGeometry(1.32, 0.075, 8, 44), ...Array.from({ length: 8 }, (_, k) => new THREE.BoxGeometry(0.07, 2.56, 0.05).rotateZ((k * Math.PI) / 8))), red); add(new THREE.CylinderGeometry(0.2, 0.2, 1.5, 16).rotateX(Math.PI / 2).translate(0, 0, -0.35), iron);
+  add(one(new THREE.TorusGeometry(1.32, 0.05, 6, 44).translate(0, 0, -0.16), new THREE.CylinderGeometry(0.42, 0.42, 0.75, 20).rotateX(Math.PI / 2).translate(0, 0, -0.7)), hemp);
   const [x, z] = round(WINCH.deg, RING.front), house = new THREE.Group(); house.position.set(x, 0, z); house.rotation.y = (WINCH.deg + 180) * RAD; wheel.position.set(-1, 1.72, -1.42); house.add(wheel);
   const hand = new THREE.Group(); add(new THREE.BoxGeometry(0.03, DIAL.size * 0.86, 0.012).translate(0, DIAL.size * 0.34, 0), red, hand); hand.position.set(1.75, 3.05, 0.18); house.add(hand); group.add(house); let t = 0;
   const draw = (dt: number): void => { t += dt; let runs = 0; for (const { r, g, swing } of all) { const y = heightOf(r, t), was = g.position.y; if (Math.abs(y - was) > 1e-5) runs = Math.sign(y - was); g.position.y = y; g.rotation.x = Math.sin(t * 1.1 + swing) * 0.035; g.rotation.z = Math.cos(t * 0.8 + swing) * 0.03; } wheel.rotation.z -= runs * dt * 0.9; hand.rotation.z = Math.PI / 2 - (landingAt(t) / 7) * Math.PI; }; draw(0);

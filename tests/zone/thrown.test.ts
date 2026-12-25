@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import crews from '../../story/crews.json';
-import { THROWN, Thrown, type Throws } from '../../src/zone/thrown';
+import { THROWN, Thrown, ThrownView, type Throws } from '../../src/zone/thrown';
 import { yard } from '../foes/yard';
 
 const Y = 50;
@@ -21,6 +21,10 @@ describe('what is thrown into a fight', () => {
   it('never takes the last of his health, and stops when the head is beaten', async () => {
     const a = await under(); a.r.fighter.hp = 3; a.goes(40, () => { a.r.fighter.hp = Math.min(a.r.fighter.hp, 3); }); expect(a.r.fighter.alive).toBe(true); expect(a.r.fighter.hp).toBeGreaterThan(0);
     const n = a.said.length; (a.foe as { yielded: boolean }).yielded = true; a.goes(20); expect(a.said.length).toBe(n);
+  });
+  it('is drawn at first, so that its shaders are there, leaves the list while nothing flies, and is back with the next', async () => {
+    const a = await under(), view = new ThrownView(a.it); view.draw(1 / 60); expect(view.group.visible).toBe(true); for (let i = 0; i < 200; i++) view.draw(1 / 60); expect(view.group.visible).toBe(false);
+    a.goes(THROWN.first + 0.1); expect(a.said).toHaveLength(1); view.draw(1 / 60); expect(view.group.visible).toBe(true); view.end();
   });
   it('every camp that helps against a head is one of the city', () => {
     const all = readdirSync('src/districts').flatMap((d) => [`src/districts/${d}/zone.ts`, `src/districts/${d}/camps.ts`]).filter((f) => existsSync(f)).map((f) => readFileSync(f, 'utf8')).join('\n');

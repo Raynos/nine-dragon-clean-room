@@ -18,6 +18,8 @@ function iron(part: 'edge' | 'hung' | 'chain'): THREE.BufferGeometry {
 }
 /** m he may be from an iron when the place behind it is felt; and its room: how wide and how high */
 const FEEL = 22, ROOM = 0.42, HIGH = 1.6;
+/** m from the lens up to which irons are drawn; and how far it goes until they are picked anew */
+const SEEN = 160, MOVED = 8;
 /** /s: how fast the lens comes round to the way on when an iron has set him down; s: so long it takes at most; s: so old is the arrow's point at most, which counts four times a second; m: a point nearer than this is no way to look; rad: so near it is there */
 const ROUND = 9, WITHIN = 0.7, ASKED = 0.3, NEAR = 3, THERE = 0.02;
 type Lens = { yaw: number; readonly handsOff: number; leads(dyaw: number): void };
@@ -41,8 +43,9 @@ export default {
     const { hero } = game, was = hero.moreHooks, index = new AnchorIndex(), holds = new Map<Anchor, boolean>(); index.add(all);
     const by = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.2 }), m = new THREE.Matrix4(), at = new THREE.Vector3(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), long = new THREE.Vector3(1, 1, 1), meshes = (['edge', 'hung', 'chain'] as const).flatMap((part) => {
       const some = all.filter((a) => !hangs(a) === (part === 'edge')); if (!some.length) return []; const mesh = new THREE.InstancedMesh(iron(part), by, some.length); mesh.name = 'irons'; mesh.castShadow = false;
-      some.forEach((a, i) => mesh.setMatrixAt(i, m.compose(at.set(a.x, a.y, a.z), turn.setFromAxisAngle(up, Math.atan2(a.land.x - a.x, a.land.z - a.z)), long.set(1, part === 'chain' ? hangs(a) : 1, 1)))); mesh.computeBoundingSphere(); game.scene.add(mesh); return [mesh];
+      const put = (a: Anchor, i: number): void => void mesh.setMatrixAt(i, m.compose(at.set(a.x, a.y, a.z), turn.setFromAxisAngle(up, Math.atan2(a.land.x - a.x, a.land.z - a.z)), long.set(1, part === 'chain' ? hangs(a) : 1, 1))); game.scene.add(mesh); return [{ mesh, some, put }];
     });
+    /* (those of the whole city are 130,000 triangles in every picture: a hand's breadth of iron is not to be seen from the other end) */ const eye = new THREE.Vector3(Infinity), lists = (): void => { const { position: p } = game.camera; if (eye.distanceTo(p) < MOVED) return; eye.copy(p); for (const { mesh, some, put } of meshes) { let n = 0; for (const a of some) if (Math.hypot(a.x - p.x, a.y - p.y, a.z - p.z) < SEEN) put(a, n++); mesh.count = n; mesh.visible = n > 0; mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); } }; lists();
     const free = (a: Anchor): boolean => {
       const { x, y, z } = a.land, { phys } = fight.place, at = y + 0.5, down = phys.below(x, y + 0.6, z, 1); if (!down || Math.abs(0.6 - down.t) > 0.25 || phys.cast(x, y + 0.2, z, 0, 1, 0, HIGH)) return false;
       return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).every(([u, v]) => !phys.cast(x, at + 0.4, z, u, 0, v, ROOM));
@@ -51,7 +54,8 @@ export default {
     return {
       // (felt again while he is about: what a district brings comes a little after he does)
       tick(dt) { looks(dt, o.calm); if ((wait -= dt) > 0) return; wait = 1; for (const a of index.near(hero.pos, FEEL)) holds.set(a, free(a)); },
-      end() { hero.moreHooks = was; for (const mesh of meshes) { mesh.removeFromParent(); mesh.geometry.dispose(); mesh.dispose(); } by.dispose(); },
+      draw: lists,
+      end() { hero.moreHooks = was; for (const { mesh } of meshes) { mesh.removeFromParent(); mesh.geometry.dispose(); mesh.dispose(); } by.dispose(); },
     };
   },
 } satisfies Part;
