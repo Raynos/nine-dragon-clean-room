@@ -4,7 +4,7 @@
 //   a tap       the next line, on the press
 //   a hold      skips to the end, or to the next choice that changes the story
 //   a silence   that the scene asks for (`quiet`) passes by itself, after a tap: presses are deaf until it is over
-//   mashing     never picks a reply: see `may`
+//   mashing     never picks a reply: see `heardFrom`
 import { holds, type Known } from '../zone/when.ts';
 import { isChoice, isLine, isPress, questOf, type Choice, type Chosen, type Line, type Reply, type Step, type TalkData } from './data.ts';
 
@@ -102,27 +102,30 @@ export class Talk {
     if (n) this.lit = this.lit < 0 ? (by > 0 ? 0 : n - 1) : (this.lit + by + n) % n;
   }
 
-  /** A press on a reply, by finger, mouse, its number or the lit one. One that changes the story starts to fill. */
+  /** A press on a reply, by finger, mouse, its number or the lit one. One that changes the story starts to fill: at once, or if he has only just pressed, as soon as the quiet is over and he still holds it.
+   *  (Whoever taps it reads "Hold" and presses there again at once. That press was thrown away, and he held on for nothing, 25 December 2026) */
   pick(i: number, now: number, spot: Spot | null = null): boolean {
     const reply = this.choice?.replies[i];
-    const may = !!reply && this.may(now, spot);
+    const from = this.heardFrom(spot);
     this.pressedAt = now;
     this.pressedSpot = spot;
-    if (!may) return false;
-    if (this.choice!.changes) { this.holding = { reply: i, at: now }; return true; }
+    if (!reply) return false;
+    if (this.choice!.changes) { this.holding = { reply: i, at: Math.max(now, from) }; return true; }
+    if (now < from) return false;
     this.answer(reply, now);
     return true;
   }
-  private may(now: number, spot: Spot | null): boolean {
+  /** when a press there is heard again (s): some quiet after the last one */
+  private heardFrom(spot: Spot | null): number {
     const last = this.pressedSpot, here = !!spot && !!last && Math.hypot(spot.x - last.x, spot.y - last.y) < HERE;
-    return now - this.pressedAt >= (here ? QUIET_HERE : QUIET);
+    return this.pressedAt + (here ? QUIET_HERE : QUIET);
   }
 
   tick(now: number): void {
     const { holding, choice } = this, lost = Math.max(0, now - this.ticked - STEP);
     this.ticked = now;
     // (what began during the stutter began no earlier than it could have)
-    if (holding) holding.at = Math.min(now, holding.at + lost);
+    if (holding && holding.at < now) holding.at = Math.min(now, holding.at + lost);
     if (this.heldAt !== null) this.heldAt = Math.min(now, this.heldAt + lost);
     if (holding && choice?.changes && now - holding.at >= choice.changes) { this.holding = null; this.answer(choice.replies[holding.reply], now); }
     else if (this.heldAt !== null && !choice && now - this.heldAt >= SKIP) { this.heldAt = null; this.skip(); }
@@ -130,7 +133,7 @@ export class Talk {
   }
 
   /** 0 to 1: how far the held reply has filled, and the skip */
-  filled(i: number, now: number): number { return this.holding?.reply === i && this.choice?.changes ? Math.min(1, (now - this.holding.at) / this.choice.changes) : 0; }
+  filled(i: number, now: number): number { return this.holding?.reply === i && this.choice?.changes ? Math.max(0, Math.min(1, (now - this.holding.at) / this.choice.changes)) : 0; }
   skipFilled(now: number): number { return this.heldAt === null || this.choice ? 0 : Math.min(1, (now - this.heldAt) / SKIP); }
   /** a choice that changes the story is the one thing that cannot be skipped */
   get canSkip(): boolean { return !this.over && !this.choice?.changes; }

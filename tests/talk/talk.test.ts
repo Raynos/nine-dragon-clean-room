@@ -141,7 +141,7 @@ describe('mashing never picks a reply', () => {
     // the broken one: a talk box that takes any press on a reply
     const h = had(pump);
     toReplies(h);
-    (h.talk as unknown as { may: () => boolean }).may = () => true;
+    (h.talk as unknown as { heardFrom: () => number }).heardFrom = () => 0;
     h.talk.pick(1, h.now(), under); h.talk.pick(1, h.now(), under);
     expect(h.talk.choice).toBeNull();
   });
@@ -157,6 +157,27 @@ describe('a reply that changes the story', () => {
     h.talk.pick(1, h.now()); h.wait(1.55);
     expect(h.talk.line?.id).toBe('much');
     expect(h.talk.chosen).toEqual({ 'mrs-fong': 'can' });
+  });
+  // (a finger and the mouse say where they press, a key does not: so its quiet is the shorter one)
+  for (const [by, spot, quiet] of [['a finger or the mouse', { x: 700, y: 600 }, QUIET_HERE], ['a key', null, QUIET]] as const) for (const after of [0.1, 0.3, 1.1]) {
+    it(`is made by ${by} that taps and holds ${after} s later, from the end of the quiet on`, () => {
+      const h = had(wheel); toReplies(h);
+      h.talk.pick(1, h.now(), spot); h.wait(0.05); h.talk.release(); h.wait(after - 0.05);
+      h.talk.pick(1, h.now(), spot);
+      const left = Math.max(0, quiet - after);
+      h.wait(left + 1.4); expect(h.talk.choice).not.toBeNull(); expect(h.talk.filled(1, h.now())).toBeLessThan(1);
+      h.wait(0.2); expect(h.talk.chosen).toEqual({ 'mrs-fong': 'can' });
+    });
+    it(`is not made by ${by} that only taps again ${after} s later`, () => {
+      const h = had(wheel); toReplies(h);
+      for (let i = 0; i < 2; i++) { h.talk.pick(1, h.now(), spot); h.wait(0.05); expect(h.talk.filled(1, h.now())).toBeGreaterThanOrEqual(0); h.talk.release(); h.wait(after - 0.05); }
+      h.wait(4); expect(h.talk.choice).not.toBeNull(); expect(h.talk.chosen).toEqual({});
+    });
+  }
+  it('is not made by a stutter while the quiet lasts', () => {
+    const h = had(wheel), spot: Spot = { x: 700, y: 600 }; toReplies(h);
+    h.talk.pick(1, h.now(), spot); h.talk.release(); h.wait(0.3); h.talk.pick(1, h.now(), spot); h.talk.tick(h.now() + 9);
+    expect(h.talk.chosen).toEqual({});
   });
 });
 
