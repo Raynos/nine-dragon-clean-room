@@ -6,6 +6,7 @@ import type { Vec } from '../core/hook';
 import type { Fight } from '../combat/fight';
 import type { Shot } from '../combat/shots';
 import { layLuggage } from '../look/catalogue/luggage';
+import { sends } from './sends';
 
 export type Look = 'shot' | 'spark' | 'bolt' | 'line' | 'bag';
 /** how a thing that flies looks, by the blow it is */
@@ -55,7 +56,7 @@ export class Flying {
     }
     if (seen.size) for (const s of seen) if (!live.includes(s)) seen.delete(s);
     this.flash.count = 0; for (let i = fires.length - 1; i >= 0; i--) { const f = fires[i]; if (f.t >= FLASH) { fires.splice(i, 1); continue; } const k = 1 - f.t / FLASH, w = 0.05 + 0.07 * k, l = 0.1 + 0.26 * k; this.d.set(f.d.x, f.d.y, f.d.z); this.flash.setMatrixAt(this.flash.count++, this.m.compose(this.p.set(f.at.x, f.at.y, f.at.z).addScaledVector(this.d, l * 0.8), this.q.setFromUnitVectors(UP, this.d), this.s.set(w, l, w))); f.t += dt; }
-    for (const r of [...Object.values(this.rods), this.flash]) r.instanceMatrix.needsUpdate = true;
+    for (const r of [...Object.values(this.rods), this.flash]) sends(r.count, r.instanceMatrix);
     this.falls(dt);
   }
   private throws(s: Shot): void {
@@ -71,6 +72,6 @@ export class Flying {
       else { if (s) { b.v.set(s.d.x, 0, s.d.z).multiplyScalar(1.4); b.shot = null; b.spin = 4; } b.v.y -= G * dt; b.at.addScaledVector(b.v, dt); if (b.at.y < b.floor + SIZE * 0.3) { b.at.y = b.floor + SIZE * 0.3; b.lies = true; b.turn.setFromAxisAngle(b.about.set(b.about.x, 0, b.about.z).normalize(), Math.PI / 2); continue; } }
       b.turn.premultiply(this.q.setFromAxisAngle(b.about, b.spin * dt));
     }
-    const { bags } = this; if (!bags) return; bags.count = this.all.length; this.all.forEach((b, i) => bags.setMatrixAt(i, this.m.compose(b.at, b.turn, this.s.set(1, 1, 1)))); bags.instanceMatrix.needsUpdate = true;
+    const { bags } = this; if (!bags) return; bags.count = this.all.length; this.all.forEach((b, i) => bags.setMatrixAt(i, this.m.compose(b.at, b.turn, this.s.set(1, 1, 1)))); sends(bags.count, bags.instanceMatrix);
   }
 }

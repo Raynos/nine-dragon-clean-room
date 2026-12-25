@@ -11,6 +11,7 @@ import type { Foe } from '../foes/foe';
 import type { Shown } from '../foes/mind';
 import * as TSL from 'three/tsl';
 import { attribute, cameraPosition, clamp, float, length, mix, normalize, positionGeometry, smoothstep, texture, uv, vec2, vec3 } from '../look/tsl';
+import { sends } from './sends';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -52,7 +53,7 @@ function laid(): THREE.MeshBasicNodeMaterial {
 const quad = (): THREE.InstancedBufferGeometry => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = 0; return g; };
 /** the same card in many pieces along its length: how wide it has to be goes by how far each of them is from the lens, and one that passes him has its end behind it */
 const ribbon = (n = 40): THREE.InstancedBufferGeometry => { const g = quad(), at: number[] = [], to: number[] = [], i: number[] = []; for (let k = 0; k <= n; k++) { at.push(-0.5, k / n - 0.5, 0, 0.5, k / n - 0.5, 0); to.push(0, k / n, 1, k / n); if (k < n) i.push(k * 2, k * 2 + 1, k * 2 + 3, k * 2, k * 2 + 3, k * 2 + 2); } g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(to, 2)); g.setIndex(i); return g; };
-const row = (g: THREE.InstancedBufferGeometry, name: string, many: number, size: number): THREE.InstancedBufferAttribute => { const a = new THREE.InstancedBufferAttribute(new Float32Array(many * size), size); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(name, a); return a; };
+const row = (g: THREE.InstancedBufferGeometry, name: string, many: number, size: number): THREE.InstancedBufferAttribute => { const a = new THREE.InstancedBufferAttribute(new Float32Array(many * size), size); g.setAttribute(name, a); return a; };
 const put = (g: THREE.InstancedBufferGeometry, m: THREE.Material, order: number): THREE.Mesh => { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = order; return mesh; };
 
 /** red at its edge and dying, white where it is hottest */
@@ -159,7 +160,7 @@ export class Fire {
       const g = (f.mind as unknown as { ball?: Ball | null }).ball; if (g && f.act && f.alive && tins < TINS && this.tin(f, g, tins, dt)) tins++;
     }
     for (let i = this.bursts.length - 1; i >= 0; i--) { const b = this.bursts[i]; if ((b.t += dt) > GLOWS) this.bursts.splice(i, 1); else this.lit(b.at, 7 * b.k * (1 - b.t / GLOWS) ** 1.5); }
-    this.ribbons.instanceCount = lines; this.from.needsUpdate = this.to.needsUpdate = true; this.tins.count = this.rounds.instanceCount = tins; this.tins.instanceMatrix.needsUpdate = this.spot.needsUpdate = this.glow.needsUpdate = true;
+    this.ribbons.instanceCount = lines; sends(lines, this.from, this.to); this.tins.count = this.rounds.instanceCount = tins; sends(tins, this.tins.instanceMatrix, this.spot, this.glow);
     let n = 0;
     // (what covers first, then what shines)
     for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.t += dt; if (b.t > b.span) { bits.splice(i, 1); continue; } this.goes(b, dt); }
@@ -174,7 +175,7 @@ export class Fire {
       if (b.kind === 'pilot') { const k = 1 - u; this.hue.setXYZW(n++, 0.9 * k, 1.9 * k, 4.2 * k, 1.0011 + 0.5 * u); continue; }
       heat(b.kind === 'ball' ? 0.14 + 0.86 * u : u, c); const bright = b.kind === 'flame' ? 0.42 : 1; this.hue.setXYZW(n++, c.r * bright, c.g * bright, c.b * bright, 1.0011 + (b.kind === 'ball' ? u : u * u) * 0.95);
     }
-    this.puffs.instanceCount = n; this.at.needsUpdate = this.way.needsUpdate = this.hue.needsUpdate = true;
+    this.puffs.instanceCount = n; sends(n, this.at, this.way, this.hue);
   }
   private goes(b: Bit, dt: number): void {
     const slow = b.kind === 'flame' ? FLAME.slows : b.kind === 'ball' ? 6 : b.kind === 'smoke' ? 2.6 : b.kind === 'dust' ? 3.8 : b.kind === 'spark' ? 0.8 : 0, k = Math.exp(-slow * dt); b.vx *= k; b.vz *= k; b.vy *= k;

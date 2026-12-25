@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, float, smoothstep, uv } from 'three/tsl';
 import type { Vec } from '../core/hook';
+import { sends } from './sends';
 
 const KEPT = 12, SMOOTH = 4, SEGS = (KEPT - 1) * SMOOTH, LASTS = 0.085;
 /** The blur behind the blade: where its outer half has been in the last few hundredths of a second. */
@@ -57,7 +58,7 @@ const MAX = 260;
 export class Bits {
   readonly mesh: THREE.InstancedMesh;
   private readonly all: Bit[] = [];
-  private readonly tint = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4).setUsage(THREE.DynamicDrawUsage) as THREE.InstancedBufferAttribute;
+  private readonly tint = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4);
   private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly sc = new THREE.Vector3(); private readonly dir = new THREE.Vector3();
   private seed = 1;
   constructor() {
@@ -65,7 +66,7 @@ export class Bits {
     g.setAttribute('aTint', this.tint);
     const c = attribute('aTint', 'vec4') as unknown as { xyz: never; w: never };
     mat.colorNode = c.xyz; mat.opacityNode = c.w;
-    this.mesh = new THREE.InstancedMesh(g, mat, MAX); this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.mesh.frustumCulled = false; this.mesh.count = 0;
+    this.mesh = new THREE.InstancedMesh(g, mat, MAX); this.mesh.frustumCulled = false; this.mesh.count = 0;
   }
   private dice(a: number, b: number): number { this.seed = (this.seed * 16807) % 2147483647; return a + (b - a) * (this.seed / 2147483647); }
   private add(kind: Kind, at: Vec, vx: number, vy: number, vz: number, span: number, size: number, floor: number): void {
@@ -104,6 +105,6 @@ export class Bits {
       const hues = HUES[b.kind], c = hues[i % hues.length], a = b.kind === 'dust' ? 0.13 * (1 - u) : b.kind === 'spark' ? 1 : b.down ? Math.min(0.85, (1 - u) * 3) : 0.95;
       this.tint.setXYZW(i, c.r, c.g, c.b, a);
     });
-    this.mesh.instanceMatrix.needsUpdate = this.tint.needsUpdate = true;
+    sends(all.length, this.mesh.instanceMatrix, this.tint);
   }
 }
