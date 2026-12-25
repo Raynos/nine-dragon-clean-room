@@ -25,7 +25,7 @@ export function mission({ id, hands, begins = {}, open = false }) {
   const from = async (w, name) => {
     const [step, beat, at] = begins[name]; w.say(`   begins from a save of its own: step ${step}, beat ${beat ?? 'none'}`);
     if (!(await w.open(`${CITY}${ALL}&from=${id}.${step}${beat ? `.${beat}` : ''}${at ? `&stand=${at.join(',')}` : ''}`))) return false;
-    const s = await story(w); return w.check(`the story is at ${step}`, s.step === step && (!beat || s.beat === beat || s.plays), JSON.stringify(s));
+    /* (a step that only asks him to be there is done as the page opens, for he stands there: what goes on is the beat) */ const s = await story(w); return w.check(`the story is at ${beat ?? step}`, beat ? s.beat === beat || (s.step === step && s.plays) : s.step === step, JSON.stringify(s));
   };
   /** nothing is black for longer than 40 s, and that is looked at all the while */
   const watch = () => { let off = 0, lost = '', dark = 0, most = 0, was = Date.now(); return { async look(w, beat) { const { far } = await body(w), { black } = await story(w), now = Date.now(); off = far > APART ? off + 1 : 0; if (off === 3) lost ||= `${far.toFixed(1)} m off in ${beat}`; dark = black ? dark + (now - was) / 1000 : 0; was = now; most = Math.max(most, dark); }, says(w) { w.check('his body is drawn where he is', !lost, lost || 'all the way'); w.check('nobody sits in the dark for more than 40 s', most < 40, `${most.toFixed(1)} s at most`); } }; };
