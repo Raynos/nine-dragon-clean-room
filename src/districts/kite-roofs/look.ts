@@ -8,7 +8,7 @@ import { card, RIDGE_LAMPS } from './card';
 import { great } from './great';
 import { POSTS, ridgeRims, ridgeSofts, ridgeSolids } from './ridge';
 import { lights } from './ridge-lights';
-import { rimsOf, softsOf } from './solid';
+import { rimsOf, softsOf, upperRopes } from './solid';
 import { silk } from './silk';
 import { SixOClock } from './six';
 import { riggersRims, riggersSolids, ROPES } from './riggers';
@@ -21,7 +21,7 @@ export async function load({ phone, done }: Pick<Asked, 'phone' | 'done'>): Prom
   for (const t of things) t.castShadow = false;
   /** which of its lamps are the ridge's, and whose post's */ const posts = (drawn.lamps ?? []).flatMap((l, i) => { const post = POSTS.findIndex((p) => l.at[1] > p.top - 2 && Math.hypot(l.at[0] - p.x - .7, l.at[2] - p.z) < .1); return post < 0 ? [] : [{ i, post, l }]; });
   return {
-    ...drawn, zone, ground: { ...drawn.ground, solids: [...drawn.ground?.solids ?? [], ...bodies(), ...rimsOf(), ...ridgeSolids(), ...ridgeRims(), ...riggersSolids(), ...riggersRims()], softs: [...softsOf(), ...ridgeSofts()] }, things: wind && sail && kites && high ? [wind.group, sail.group, kites.group, high.group, ...things] : [], draw(dt) { wind?.draw(dt); kites?.draw(dt); high?.draw(dt); set?.draw(dt); sail?.draw(dt, flier?.() ?? null); }, end: () => { wind?.end(); sail?.end(); kites?.end(); high?.end(); },
+    ...drawn, zone, ground: { ...drawn.ground, solids: [...drawn.ground?.solids ?? [], ...bodies(), ...rimsOf(), ...upperRopes(), ...ridgeSolids(), ...ridgeRims(), ...riggersSolids(), ...riggersRims()], softs: [...softsOf(), ...ridgeSofts()] }, things: wind && sail && kites && high ? [wind.group, sail.group, kites.group, high.group, ...things] : [], draw(dt) { wind?.draw(dt); kites?.draw(dt); high?.draw(dt); set?.draw(dt); sail?.draw(dt, flier?.() ?? null); }, end: () => { wind?.end(); sail?.end(); kites?.end(); high?.end(); },
     burns(tint) { for (const { i, post, l: { colour: [r, g, b], power } } of posts) { const k = power * (high?.level(post) ?? 1); tint(i, r * k, g * k, b * k); } },
     begin(game) { const stops = blows(game.fight.place as unknown as Takes), { fight, hero: { catches } } = game; catches.grips('riggers', ROPES); flier = () => { for (const f of fight.foes) if (f.mind instanceof SixOClock && f.alive) return { six: f.mind, pos: f.pos, facing: f.facing }; return null; }; return { stop: () => { flier = null; catches.loose('riggers'); stops(); } }; },
   };

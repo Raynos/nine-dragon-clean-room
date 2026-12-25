@@ -2,7 +2,7 @@
 // lantern each and flags of paper between them, two chimneys, and the nets on canes under the eaves with boards back up. Every row is drawn, for he walks on them.
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { luck, slack } from '../hanging-village/houses';
-import { CHIMNEYS, CLAMP, DOWN, EAVES, FOOTBRIDGE, GANGWAYS, GUARD, NETTED, POSTS, RAMP, REACH, RIDGE_NETS, RIM, ROOFS, SPAN, STAY, STEEP, STEP, TOP, WALK, type Roof, PERCH } from './ridge';
+import { CHIMNEYS, CLAMP, DOWN, EAVES, FOOTBRIDGE, GANGWAYS, GUARD, held, NETTED, POSTS, RAMP, REACH, RIDGE_NETS, RIM, ROOFS, SPAN, STAY, STEEP, STEP, TOP, WALK, type Roof, PERCH } from './ridge';
 import * as THREE from 'three/webgpu';
 
 type RGB = readonly [number, number, number];
@@ -56,7 +56,7 @@ function footbridge(s: Shape): void {
   const w = FOOTBRIDGE.wide / 2;
   SPAN.forEach((a, i) => {
     const b = SPAN[i + 1], c = b ?? SPAN[i - 1]!, k = b ? 1 : -1, long = Math.hypot(c.x - a.x, c.z - a.z), ox = -(c.z - a.z) / long * k, oz = (c.x - a.x) / long * k, at = (t: number, e: number, up: number): V3 => [a.x + ((b ?? a).x - a.x) * t + ox * w * e, a.y + ((b ?? a).y - a.y) * t + up, a.z + ((b ?? a).z - a.z) * t + oz * w * e];
-    for (const e of [-1, 1]) { s.tube([at(0, e, -.16), at(0, e, 1.12)], .05, RED, 7, true); if (b) { s.tube([at(0, e * .94, -.12), at(1, e * .94, -.12)], .045, ROPE, 6); for (const up of [.55, 1.02]) slack(s, at(0, e, up), at(1, e, up), .08, .02, ROPE, 5); } }
+    for (const e of [-1, 1]) { s.tube([at(0, e, -.16), at(0, e, 1.12)], .05, RED, 7, true); if (b) { s.tube([at(0, e * .94, -.12), at(1, e * .94, -.12)], .045, ROPE, 6); for (const [from, to] of held(i, e === 1 ? 1 : -1)) { /* (a post on either side of the opening) */ for (const t of [from, to]) if (t > 0 && t < 1) s.tube([at(t, e, -.16), at(t, e, 1.12)], .05, RED, 7, true); for (const up of [.55, 1.02]) slack(s, at(from, e, up), at(to, e, up), .08 * (to - from), .02, ROPE, 5); } } }
     if (b) for (let n = Math.round(long / .3), j = 0; j < n; j++) { const t = j / n, u = t + .27 / long, d = luck('span', i * 20 + j) * .05, l = .8 + luck('span', i * 20 + j + 300) * .4, p: Paint = { ...CANE, tint: [1.45 * l, 1.1 * l, .68 * l] }; s.quad(at(t, -1 + d, .006), at(t, 1 - d, .006), at(u, 1 - d, .006), at(u, -1 + d, .006), p, { normal: [0, 1, 0] }); s.quad(at(t, 1 - d, -.04), at(t, -1 + d, -.04), at(u, -1 + d, -.04), at(u, 1 - d, -.04), DARK); s.quad(at(u, -1 + d, -.04), at(u, 1 - d, -.04), at(u, 1 - d, .006), at(u, -1 + d, .006), DARK); }
   });
 }
