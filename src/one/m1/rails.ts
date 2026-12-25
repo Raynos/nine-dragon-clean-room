@@ -48,7 +48,7 @@ export class Rails {
     this.body.setTranslation(at, false);
     // (where the car hangs at its lookout, two edges over the lookout's railings reach a metre in over the roof's southern end, a storey over their own floor. With the railing they made a corner there which his body did not come out of again, and the men beat him in it)
     const up = him.y > roof - .3 && Math.abs(him.x) < hx + .4 && Math.abs(him.z) < hz + .4, { lets } = this;
-    if (lets && (!up || Math.hypot(at.x - lets.x, at.z - lets.z) > 1)) { lets.end(); this.lets = null; } if (up && !this.lets) this.lets = { x: at.x, z: at.z, end: this.phys.opens({ x: at.x, y: at.y + roof + 1, z: at.z }, hz + 4) };
+    if (lets && (!up || Math.hypot(at.x - lets.x, at.z - lets.z) > 1)) { lets.end(); this.lets = null; } if (up && !this.lets) this.lets = { x: at.x, z: at.z, end: this.phys.opens({ x: at.x, y: at.y + roof + 1, z: at.z }, hz + 4, true) };
     for (const x of this.sides) { const { s } = x, inside = (him.x - s.x) * s.nx + (him.z - s.z) * s.nz < 0, on = inside && !(s.leaf !== undefined && (this.open[s.leaf] || this.folded[s.leaf] > .5)); if (on !== x.on) { x.on = on; x.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); } }
     if (!up || him.y > roof + RAIL.high - .1) return null; let x = 0, z = 0;
     for (const { s, on } of this.sides) { if (!on || Math.abs((him.x - s.x) * s.nz - (him.z - s.z) * s.nx) > Math.max(s.hx, s.hz)) continue; const deep = (him.x - s.x) * s.nx + (him.z - s.z) * s.nz + T + M.bodyRadius + .005; if (deep > .02) { x -= s.nx * Math.min(deep, OUT); z -= s.nz * Math.min(deep, OUT); } }

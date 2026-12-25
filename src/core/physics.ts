@@ -100,30 +100,30 @@ export class Physics {
     const c = this.world.createCollider(d, body); this.like(c, b.floor);
     if (b.edge) { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }; this.edges.push({ c, body, x: b.x, z: b.z, nx: 2 * (q.x * q.z + q.w * q.y) * b.edge, nz: (1 - 2 * (q.x * q.x + q.y * q.y)) * b.edge, r: Math.hypot(b.hx, b.hz), half: b.hx, low: b.y - b.hy, top: b.y + b.hy, on: true }); }
   }
-  private edges: { c: RAPIER.Collider; body: RAPIER.RigidBody; x: number; z: number; nx: number; nz: number; r: number; half: number; low: number; top: number; on: boolean }[] = [];
+  private edges: { c: RAPIER.Collider; body: RAPIER.RigidBody; x: number; z: number; nx: number; nz: number; r: number; half: number; low: number; top: number; on: boolean; /** it was opened with `eases`, and has not closed since */ eases?: boolean }[] = [];
   /** so many railings ride along with something, and hold him alone too. Who made them says when (src/one/m1/rails.ts) */ riding = 0;
   /** what holds a hero on foot at `p`: walls, floors and the unseen edges over rails. An edge that has him on the side of its drop lets him in */
   edgesFor(p: { x: number; z: number }): number {
     if (!this.edges.length && !this.riding) return G_WORLD | G_PLATFORM;
     for (const e of this.edges) {
-      const x = p.x - e.x, z = p.z - e.z; if (Math.hypot(x, z) > e.r + 3) continue;
-      // (it closes only once he is clear of it: closing on him, who came round its end or down on it out of a leap, it held him fast in the middle of it)
+      const x = p.x - e.x, z = p.z - e.z; if (Math.hypot(x, z) > e.r + 3) { e.eases = false; continue; }
+      // (one that the roof of mission 1 had opened closes only once he is clear of it: closing on him, it held him fast in the middle of it. All others close at once: on a narrow ledge he is never clear of them, and went over)
       const in_ = -(x * e.nx + z * e.nz), clear = in_ > 0.4 || Math.abs(x * e.nz - z * e.nx) > e.half + 0.35;
-      const on = !this.isOpen(e) && in_ > 0 && (e.on || clear); if (on !== e.on) { e.on = on; e.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); }
+      const gap = this.gapAt(e); if (gap?.eases) e.eases = true; const on = !gap && in_ > 0 && (!e.eases || clear); if (on) e.eases = false; if (on !== e.on) { e.on = on; e.c.setCollisionGroups(groups(on ? G_EDGE : 0, 0xffff)); }
     }
     return G_WORLD | G_PLATFORM | G_EDGE;
   }
-  private readonly gaps = new Set<{ x: number; y: number; z: number; r: number }>();
-  /** every edge that comes within `r` m of that point, the whole of it, lets him through on foot, until what this gives back is called: for a leap that a story asks for */
-  opens({ x, y, z }: { x: number; y: number; z: number }, r: number): () => void { const gap = { x, y, z, r }; this.gaps.add(gap); return () => { this.gaps.delete(gap); }; }
-  private isOpen(e: (typeof this.edges)[number]): boolean {
-    for (const g of this.gaps) { const x = g.x - e.x, z = g.z - e.z, along = Math.max(0, Math.abs(x * e.nz - z * e.nx) - e.half), up = Math.max(0, e.low - g.y, g.y - e.top); if (Math.hypot(along, x * e.nx + z * e.nz, up) < g.r) return true; }
-    return false;
+  private readonly gaps = new Set<{ x: number; y: number; z: number; r: number; eases: boolean }>();
+  /** every edge that comes within `r` m of that point, the whole of it, lets him through on foot, until what this gives back is called: for a leap that a story asks for. `eases`: it doesn't close on him afterwards, only once he is clear of it */
+  opens({ x, y, z }: { x: number; y: number; z: number }, r: number, eases = false): () => void { const gap = { x, y, z, r, eases }; this.gaps.add(gap); return () => { this.gaps.delete(gap); }; }
+  private gapAt(e: (typeof this.edges)[number]): { eases: boolean } | null {
+    for (const g of this.gaps) { const x = g.x - e.x, z = g.z - e.z, along = Math.max(0, Math.abs(x * e.nz - z * e.nx) - e.half), up = Math.max(0, e.low - g.y, g.y - e.top); if (Math.hypot(along, x * e.nx + z * e.nz, up) < g.r) return g; }
+    return null;
   }
   /** does the way from `a` to a place to stand at `b` lead over such an edge, from its floor to its drop? (Whoever pulls himself up on a wall's top is not moved but put there: no edge would stop him) */
   overEdge(a: { x: number; z: number }, b: { x: number; y: number; z: number }): boolean {
     return this.edges.some((e) => {
-      if (this.isOpen(e)) return false;
+      if (this.gapAt(e)) return false;
       const from = (a.x - e.x) * e.nx + (a.z - e.z) * e.nz, to = (b.x - e.x) * e.nx + (b.z - e.z) * e.nz; if (from >= 0 || to < 0 || b.y > e.top || b.y + 1.7 < e.low) return false;
       const k = from / (from - to), x = a.x + (b.x - a.x) * k - e.x, z = a.z + (b.z - a.z) * k - e.z; return Math.abs(x * e.nz - z * e.nx) < e.half;
     });
