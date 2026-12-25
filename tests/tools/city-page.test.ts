@@ -40,7 +40,7 @@ it('carries every colour to the corners of the mesh, and the windows of homes wi
   expect([at >> 16, (at >> 8) & 255, at & 255].map((v) => (v / 255) ** 2)).toEqual([expect.closeTo(0.25, 1), expect.closeTo(0.09, 1), expect.closeTo(0.04, 1)]);
   // its bottom is at 85.5 m and its first storey at 86: 2 m over a whole number of threes, eight twelfths
   expect(box.paint!.as).toBe(64 + 8);
-  const mesh = joinMesh([box], undefined, [0, 0, 0]), kinds = new Set(Array.from({ length: 24 }, (_, i) => mesh.nrm[i * 4 + 3])), windows = Array.from({ length: 24 }, (_, i) => mesh.paint![i * 3 + 1]);
+  const mesh = joinMesh([box], undefined, [0, 0, 0]), /* (its highest bit says at which end of its face a corner lies) */ kinds = new Set(Array.from({ length: 24 }, (_, i) => mesh.nrm[i * 4 + 3]! & 127)), windows = Array.from({ length: 24 }, (_, i) => mesh.paint![i * 3 + 1]);
   expect([...kinds]).toEqual([72]); expect(Math.max(...windows)).toBe(4); expect(Math.min(...windows)).toBe(0);
   // without colours nothing changes
   expect(joinMesh([{ ...box, paint: undefined }], undefined, [0, 0, 0]).paint).toBeUndefined();

@@ -4,7 +4,7 @@
 //
 // Cost: no draw and no triangle; reckoned only where a front is, by arithmetic alone (what needs neighbouring dots or a picture comes in from outside).
 import type * as THREE from 'three/webgpu';
-import { Fn, If, abs, cameraPosition, dot, float, floor, fract, hash, max, min, mix, normalWorld, normalize, positionWorld, select, smoothstep, step, vec3, vec4 } from 'three/tsl';
+import { Fn, If, abs, cameraPosition, dot, float, floor, fract, hash, max, min, mix, normalWorldGeometry, normalize, positionWorld, select, smoothstep, step, vec3, vec4 } from 'three/tsl';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
@@ -43,7 +43,7 @@ export function shopFront(o: Front, bay: ReturnType<typeof bayOf>, paint: N, ink
         const said: N = mix(metal, vec3(0.42, 0.39, 0.31), ink.mul(0.75).mul(eaten.mul(0.8).oneMinus())), bar: N = step(y, 0.13);
         out.assign(vec4(mix(said.mul(slats), vec3(0.05, 0.048, 0.045), bar).mul(dirt.mul(0.45).oneMinus()), 0));
       }).Else(() => {
-        const n: N = normalWorld, d: N = normalize(positionWorld.sub(cameraPosition)), right: N = vec3(n.z, 0, n.x.negate()), dx: N = dot(d, right), dy: N = d.y, dz: N = max(dot(d, n).negate(), 0.06), deep: N = hash(id.add(12)).add(2.1);
+        const n: N = normalWorldGeometry, d: N = normalize(positionWorld.sub(cameraPosition)), right: N = vec3(n.z, 0, n.x.negate()), dx: N = dot(d, right), dy: N = d.y, dz: N = max(dot(d, n).negate(), 0.06), deep: N = hash(id.add(12)).add(2.1);
         const back: N = deep.div(dz), side: N = select(dx.greaterThan(0), wide.sub(POST).sub(x), x.sub(POST)).div(max(abs(dx), 1e-3)), lid: N = select(dy.greaterThan(0), float(OPEN).sub(y), y).div(max(abs(dy), 1e-3)), t: N = min(back, min(side, lid));
         const q: N = vec3(x.add(dx.mul(t)), y.add(dy.mul(t)), dz.mul(t)), lamp: N = vec3(wide.mul(hash(id.add(15)).mul(0.4).add(0.3)), 2.3, deep.mul(0.55));
         // the back wall: boards every 42 cm, and on them jars, tins and parcels, three or four of a kind side by side

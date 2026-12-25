@@ -11,6 +11,7 @@ export interface Solid extends BoxCol {
   tone: Tone;
   /** its number in the city's file (page/pieces.ts) */ piece?: number;
   /** seen and met only near by: left out of the far picture (page/drawn.ts) */ near?: true;
+  /** its number among all of the city's parts, by which its kind is known (page/kinds.ts) */ nth?: number;
   /** what it is painted with, for a look that shows it (page/cells.ts, Mesh.paint) */ paint?: Paint;
 }
 /** `as`: how it is drawn, 8 to 127, whatever the look makes of it; `tint`: the number of its colour, 0 to 255; `pitch`: metres from window to window, on walls that have them; `board`: something is written on it, or it is a shop's front, so its corners say where on it a dot lies (src/page/cells.ts, `onBoard`) */

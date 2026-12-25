@@ -7,7 +7,7 @@ import type * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import { atOnce } from '../../core/breath';
 import { Physics, type BoxCol } from '../../core/physics';
-import { Place } from '../../core/place';
+import { Place, type Solid } from '../../core/place';
 import { cellMid, cellOf, type CellId } from '../../core/space';
 import { CellStream } from '../../core/stream';
 import { did } from '../../core/works';
@@ -25,6 +25,7 @@ import { Wide } from '../../ways/wide';
 import { Cleared } from './cleared';
 import { inside, spread, type Box, type Card } from './district';
 import type { Land } from './land';
+import { Painted, signed, type Site } from './painted';
 
 const meets = (id: CellId, { min, max }: Box, more = 0): boolean => { const c = cellMid(id), h = M.cellSize / 2 + more; return (['x', 'y', 'z'] as const).every((a) => c[a] - h < max[a] && c[a] + h > min[a]); };
 /** ticks */ const AWAITED = 90 * 60;
@@ -47,7 +48,17 @@ export class CityGround {
    *  district came meanwhile, it would be drawn with the plain pieces under the district's own */
   private turns = 0; private readonly madeAt = new Map<CellId, number>();
   private fresh(id: CellId): PageCell { did('streets'); this.madeAt.set(id, this.turns); return this.made(id, this.bareIn(id)); }
-  private made(id: CellId, bare: (b: BoxCol) => boolean): PageCell { return this.cells.make(id, (b) => this.phys.absent(b) || bare(b)); }
+  private made(id: CellId, bare: (b: BoxCol) => boolean): PageCell { return this.cells.make(id, (b) => this.phys.absent(b) || bare(b) || !!this.painted?.takes(b as Solid)); }
+  /** who draws some kinds of the city's parts in place of its plain boxes (painted.ts). What one bumps into is the same with it and without */
+  painted: Painted | null = null;
+  /** Asked once, before the first cells are in. A painter that is ready later has them made anew */
+  async paints(city: ConstructorParameters<typeof Painted>[0], solids: readonly Solid[], site: Site): Promise<void> {
+    const all = await signed(); if (!all.length) return;
+    this.painted = new Painted(city, solids, {
+      there: (id) => { const bare = this.bareIn(id); return (b) => !this.phys.absent(b) && !bare(b); },
+      again: (cells, far) => { this.turns++; for (const id of cells) { if (!this.cells.has(id)) continue; this.changed.set(id, this.turns); if (far) this.far.again(id); if (this.drawing.has(id)) this.drawing.again(id, this.fresh(id)); } },
+    }, all); await this.painted.opens(site);
+  }
   hides(card: Card, yes: boolean): void { atOnce(this.hiding(card, yes))(); }
   /** The same in two steps: cell by cell (core/breath.ts) all is made and put in unseen, and what this gives back then shows it in one picture, so that the city's houses never stand inside the
    *  district's. In one go, a dozen cells of a large district took a picture 24 to 52 ms */
@@ -58,7 +69,7 @@ export class CityGround {
     return () => {
       if (yes === this.hidden.has(by)) { this.unready(card); return; } this.turns++; if (yes) this.hidden.set(by, covers); else this.hidden.delete(by);
       // (a cell that came in meanwhile, or in which something else has changed, is made now)
-      for (const id of its) { this.far.again(id); if (this.drawing.has(id) && ((this.changed.get(id) ?? 0) > at || !this.drawing.shows(id, by))) this.drawing.again(id, this.fresh(id)); this.changed.set(id, this.turns); } this.unready(card);
+      for (const id of its) { this.far.again(id); if (this.drawing.has(id) && ((this.changed.get(id) ?? 0) > at || !this.drawing.shows(id, by))) this.drawing.again(id, this.fresh(id)); this.changed.set(id, this.turns); this.painted?.again(id); } this.unready(card);
     };
   }
   /** what was made for that and is not shown goes again */ unready(card: Card): void { this.drawing.unreadies(card.id); }
@@ -70,7 +81,7 @@ export class CityGround {
   clears(id: string, boxes: readonly Box[] | null): void {
     const was = this.clear.get(id), by = `cleared ${id}`; if (!was && !boxes) return; const all = [...was ?? [], ...boxes ?? []]; this.turns++; if (was) this.nav.open(by);
     if (boxes) { this.clear.set(id, boxes); this.hidden.set(by, boxes); for (const { min, max } of boxes) this.nav.close(min, max, by); } else { this.clear.delete(id); this.hidden.delete(by); }
-    for (const c of this.cells.ids) if (all.some((b) => meets(c, b))) { this.changed.set(c, this.turns); this.far.again(c); if (this.drawing.has(c)) this.drawing.again(c, this.fresh(c)); }
+    for (const c of this.cells.ids) if (all.some((b) => meets(c, b))) { this.changed.set(c, this.turns); this.far.again(c); if (this.drawing.has(c)) this.drawing.again(c, this.fresh(c)); this.painted?.again(c); }
     this.cleared.set(id, boxes); this.phys.refreshQueries();
   }
   /** is what stood there out of the city just now (`clears`)? For a district that has drawn something of its own on it */
@@ -80,11 +91,11 @@ export class CityGround {
     this.cleared = new Cleared(phys, (boxes) => cells.ids.filter((id) => boxes.some((b) => meets(id, b))));
     this.place = new Place(phys);
     this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => this.fresh(id) }, {
-      add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); const t = this.ways?.tile(id); if (t) this.nav.put(id, t); },
-      remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); },
+      add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); this.painted?.near(id, true); const t = this.ways?.tile(id); if (t) this.nav.put(id, t); },
+      remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.painted?.near(id, false); this.nav.drop(id); },
     });
     const ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b))]));
-    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || bare(b)).mesh; } }, drawing.whole(rooms), seen);
+    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || bare(b) || !!this.painted?.takes(b as Solid, true)).mesh; } }, drawing.whole(rooms), seen);
   }
   private ways: Ways | null = null;
   /** The floors of whoever walks: they come after the ground, and must be in before anybody is put on it. The ground that is in gets its own at once, the rest with its cell. What was shut meanwhile is shut in them too (ways/nav.ts) */
@@ -108,7 +119,7 @@ export class CityGround {
   private him: Vec | null = null; private readonly spots = new Map<Vec, number>();
   private turn(h: Him): boolean { this.stream.tick(h.pos, h.vel, h); this.cleared.tick(); this.nav.work(); this.wide?.tick(h.pos); this.drawing.tick(); return !this.stream.holds(h.pos, h.vel); }
   /** he has left the city: its ground and all that is drawn of it go. It can't be opened again after that */
-  end(): void { this.drawing.dispose(); this.phys.world.free(); }
+  end(): void { this.painted?.end(); this.drawing.dispose(); this.phys.world.free(); }
   /** is the ground there in? */
   ready(p: Vec): boolean { return this.stream.ready(cellOf(p.x, p.y, p.z)); }
   /** Everything worth having round a spot, before he is put there. `s`: longer than that nobody waits. The game goes on meanwhile and asks for the ground he still stands on: each keeps

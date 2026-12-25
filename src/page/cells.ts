@@ -13,7 +13,7 @@ import { landTris, type Tri } from './land';
 /** a joined mesh: positions (m, from the cell's own middle, so that they stay exact far from 0), and four bytes a corner: the normal, and the tone */
 export interface Mesh {
   pos: Float32Array; nrm: Int8Array; idx: Uint32Array; at: [number, number, number];
-  /** only where boxes are painted (core/place.ts, Paint): three bytes a corner. Its colour's number; which window along the wall, 0 at its left edge and a whole number at its right; and a number of its own, 0 to 255 */ paint?: Uint8Array;
+  /** only where boxes are painted (core/place.ts, Paint): three bytes a corner (and the kind's byte in `nrm` has its highest bit set, 128 and more, on the corners at the far end of their face, `farEnd`). Its colour's number; which window along the wall, 0 at its left edge and a whole number at its right; and a number of its own, 0 to 255 */ paint?: Uint8Array;
 }
 export interface PageCell extends CellData { mesh: Mesh }
 
@@ -63,6 +63,9 @@ const FACES = ([[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]] as const).map
 /** the same corners in one row: the six faces, four corners each, three numbers a corner */
 const CORNERS = Float64Array.from(FACES.flatMap((f) => f.c.flat()));
 
+/** Does this corner lie at the high end of its face? Up on an upright one, along z on a level one: the way across the other one, which `paint` tells (0 to so many windows). With both a shader
+ *  knows how far a dot is from each edge of its face. In the highest bit of the kind's byte: it has to be split off a corner at a time, before anything is blended across the face (pages/city/look.ts) */
+const farEnd = (axis: number, y: number, z: number): number => ((axis === 1 ? z : y) > 0 ? 128 : 0);
 /** a hull's corner on this side of its middle (each -1 or 1) */
 const corner = (hull: readonly number[], [x, y, z]: readonly number[]): readonly number[] => { const i = ((x > 0 ? 1 : 0) + (y > 0 ? 2 : 0) + (z > 0 ? 4 : 0)) * 3; return [hull[i], hull[i + 1], hull[i + 2]]; };
 
@@ -88,7 +91,7 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
         const side = m[0] ? 2 : 0, many = paint && b.paint ? (b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? b.hz : b.hx)) / b.paint.pitch))) : 1) : 0;
         for (let i = 0; i < 4; i++) {
           const p = c[i], o = (v + i) * 3, q = (v + i) * 4; pos[o] = cx + p[0] * b.hx; pos[o + 1] = cy + p[1] * b.hy; pos[o + 2] = cz + p[2] * b.hz;
-          nrm[q] = m[0] * 127; nrm[q + 1] = m[1] * 127; nrm[q + 2] = m[2] * 127; nrm[q + 3] = kind;
+          nrm[q] = m[0] * 127; nrm[q + 1] = m[1] * 127; nrm[q + 2] = m[2] * 127; nrm[q + 3] = paint && b.paint ? kind + farEnd(m[1] ? 1 : 0, p[1], p[2]) : kind;
           if (paint && b.paint) { paint[o] = b.paint.tint; paint[o + 1] = p[side] > 0 ? many : 0; paint[o + 2] = own; if (b.paint.board) [paint[o + 1], paint[o + 2]] = onBoard(m, p, b.hx, b.hy, b.hz, own); }
         }
         idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
@@ -110,7 +113,7 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
         const k = first + i * 3, p0 = CORNERS[k], p1 = CORNERS[k + 1], p2 = CORNERS[k + 2], o = (v + i) * 3, q = (v + i) * 4; let x = p0 * hx, y = p1 * hy, z = p2 * hz;
         if (hull) { const h = ((p0 > 0 ? 1 : 0) + (p1 > 0 ? 2 : 0) + (p2 > 0 ? 4 : 0)) * 3; x = hull[h]; y = hull[h + 1]; z = hull[h + 2]; }
         pos[o] = bx + x * a0 + y * a3 + z * a6 - mx; pos[o + 1] = by + x * a1 + y * a4 + z * a7 - my; pos[o + 2] = bz + x * a2 + y * a5 + z * a8 - mz;
-        nrm[q] = nx; nrm[q + 1] = ny; nrm[q + 2] = nz; nrm[q + 3] = kind;
+        nrm[q] = nx; nrm[q + 1] = ny; nrm[q + 2] = nz; nrm[q + 3] = dye ? kind + farEnd(axis, p1, p2) : kind;
         if (dye) { paint[o] = dye.tint; paint[o + 1] = (side ? p2 : p0) > 0 ? many : 0; paint[o + 2] = own; if (dye.board) [paint[o + 1], paint[o + 2]] = onBoard(FACES[f].n, FACES[f].c[i], hx, hy, hz, own); }
       }
       idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
