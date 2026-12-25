@@ -34,4 +34,4 @@ export const EDGES: readonly Vec[] = [{ x: 1, y: 357.3, z: -50.6 }, { x: 66.6, y
 /** half the boards of the first landing: there is nothing of the city's to stand on */
 export const BOARDS = { hx: 4, hz: 3.4 } as const;
 /** beside Kang's door frame, in its own metres (src/one/m7/set.ts, FRAME) */
-export const FRAME_MARKS: Readonly<Record<string, Mark>> = { door: mark(0.2, 0, 25.8, PI) };
+export const FRAME_MARKS: Readonly<Record<string, Mark>> = { /* (on the free paving: further in the heap's foot lies, and he was pushed into the rubble) */ door: mark(2.1, 0, 25.6, PI) };

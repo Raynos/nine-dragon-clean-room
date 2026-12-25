@@ -112,7 +112,7 @@ export const glide = (city: Game, /** the place there is made */ comes: (at: Vec
 };
 
 /** Yun and Fei by the door frame, in its metres */
-export const waiting = (game: Game): { yun: Standing; fei: Standing } => { const c = Cast.in(game), put = (id: string, role: typeof YUN, x: number, z: number, facing: number): Standing => { const was = c.has(id); if (was) return was; const w = c.put(id, role, { x, z, facing }); w.looks = () => game.hero.pos; return w; }; return { yun: put('yun', YUN, FRAME.x + 2.1, FRAME.z + 2.6, -1.6), fei: put('fei', FEI, FRAME.x - 1.7, FRAME.z + 2.2, 1.6) }; };
+export const waiting = (game: Game): { yun: Standing; fei: Standing } => { const c = Cast.in(game), put = (id: string, role: typeof YUN, x: number, z: number, facing: number): Standing => { const was = c.has(id); if (was) return was; const w = c.put(id, role, { x, z, facing }); w.looks = () => game.hero.pos; return w; }; return { /* (beside the door, not in the rubble left of it) */ yun: put('yun', YUN, FRAME.x + 2.95, FRAME.z + 1.1, -0.4), fei: put('fei', FEI, FRAME.x + 1.1, FRAME.z + 0.75, 0.4) }; };
 /** Ten past nine: her phone, and one window far off lights up */
 export const TEN = { do: 1.4, never: 7, lit: 11, over: 13.5 } as const;
 const bo = once((game: Game) => farLamp(game));
