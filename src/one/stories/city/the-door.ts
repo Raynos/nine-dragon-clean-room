@@ -7,6 +7,7 @@ import { film } from '../../../../pages/one/film';
 import type { Vec } from '../../../core/hook';
 import type { BoxCol } from '../../../core/physics';
 import { RED_DOOR } from '../../../districts/red-door/doorway';
+import { comesTo } from '../../../zone/city/now';
 import { Shape } from '../../../look/parts/shape';
 import { sign } from '../../../look/terrace/signs';
 import { loaded } from '../../../look/terrace/stair';
@@ -57,7 +58,7 @@ function below(t: Tools, lamp: Here['lamp']): { at: AtDoor; room: Inside; draw(d
 export function parts(t: Tools, it: Here): BeatPart[] {
   const city = t.o.game, cue = (fresh: boolean, tries = 0): Cue => ({ game: city, place: city, other: () => null, tries, fresh });
   type More = { step?: string; back?: string; scene?: string | null };
-  const part = (id: string, beat: Beat, o: More & { tries?: true } = {}): BeatPart => ({ id, ...(o.step ? { step: o.step } : {}), ...(o.back ? { back: o.back } : {}), async start(fresh) { if (o.scene !== undefined) t.scene(o.scene); if (fresh) await terrace(it); return beat(cue(fresh, o.tries ? it.tries : 0)); } });
+  const part = (id: string, beat: Beat, o: More & { tries?: true } = {}): BeatPart => ({ id, ...(o.step ? { step: o.step } : {}), ...(o.back ? { back: o.back } : {}), async start(fresh) { if (o.scene !== undefined) t.scene(o.scene); if (fresh) { await comesTo(RED_DOOR.at); await terrace(it); } return beat(cue(fresh, o.tries ? it.tries : 0)); } });
   const at = (id: string, beat: Beat, o: More = {}): BeatPart => part(id, it.door.tells(beat), o);
   /** down there. He comes in under the dark, whichever of them he begins with */
   const gate = (id: string, beat: Beat, o: More = {}): BeatPart => ({ ...part(id, beat, o), ...(id === BELOW[0] ? { dark: true as const } : {}), async start(fresh) {
@@ -97,7 +98,7 @@ function plays(t: Tools, it: Here): void {
 /** he begins, or goes on in the middle of it: then the door and the people change in the dark */
 function goes(t: Tools, it: Here): void {
   const { o } = t, kept = o.visit.file.mine.get(beatPart).at[ID]; if (it.beats || it.comes) return; if (!kept || !o.covered) { plays(t, it); return; }
-  it.comes = true; void o.covered(async () => { await terrace(it); plays(t, it); }).catch((e: unknown) => { console.warn('The Door does not go on:', e); }).finally(() => { it.comes = false; });
+  it.comes = true; void o.covered(async () => { /* (the page opened in it: Red Door did not stand yet, its door was told to lie on the floor and nobody heard it. Kang's whole talk was spoken before a shut door, 25 December 2026) */ await comesTo(RED_DOOR.at); await terrace(it); plays(t, it); }).catch((e: unknown) => { console.warn('The Door does not go on:', e); }).finally(() => { it.comes = false; });
 }
 function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], door = RED_DOOR.to(0, onTerrace(2.6) + 0.9, 2.6), foot = L.LANDING.to(L.WAITS.x, 0.9 - L.FLIGHT.rise, L.WAITS.z), low = (): boolean => { const b = beat(); return !b || UNDER.includes(b); }, where = (): Vec => (low() ? foot : door);

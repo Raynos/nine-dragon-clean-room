@@ -48,7 +48,7 @@ const into = (id: RoomId): Mark => { if (id === 'long') return ON.start!; const 
 
 export const parts = (t: Tools, it: Here): BeatPart[] => M14.map(({ id, step }: { id: M14Beat; step?: string }): BeatPart => ({ id, ...(step ? { step } : {}), ...(BACK[id] ? { back: BACK[id] } : {}), ...(DARK.includes(id) ? { dark: true as const } : {}), async start(fresh) {
   if (id in SCENES) t.scene(SCENES[id]!); await makes(it); const at = placeOf(id), { rooms, ring } = it, tries = it.lost === id ? it.tries : 0; roof(ring).hide(id !== 'yes');
-  if (at === 'ring') { if (rooms.now) await rooms.leaves(id === 'round' ? MARKS.dark! : id === 'yes' ? MARKS.watch! : MARKS.bench!); return START[id]({ game: ring, place: ring, other: () => null, tries, fresh } satisfies Cue); }
+  if (at === 'ring') { /* (the page opened in it: before White Wards stands nobody hears that its signs go out) */ if (fresh) await comesTo(MARKS.dark!.at); if (rooms.now) await rooms.leaves(id === 'round' ? MARKS.dark! : id === 'yes' ? MARKS.watch! : MARKS.bench!); return START[id]({ game: ring, place: ring, other: () => null, tries, fresh } satisfies Cue); }
   if (rooms.now !== at) { const m = into(at); await comesTo(m.at); await rooms.enters(at, m); }
   const { game } = at === 'long' ? { game: ring } : rooms[at], cue: Cue = { game, place: game, other: () => null, tries, fresh }; return at === 'long' ? START[id](cue) : rooms[at].tells(START[id])(cue);
 } }));

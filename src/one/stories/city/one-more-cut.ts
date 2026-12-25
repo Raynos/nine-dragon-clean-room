@@ -82,6 +82,7 @@ export const parts = (t: Tools, it: Here): BeatPart[] => ROWS.map(({ id, step, p
   // (he comes out of the dark before the heap: until then the theatre has stood there all the while)
   if (place === 'street') { it.top.stands(false); await anew(ID); const m = HEAP_MARKS.start!, at = { at: HEAP_AT.to(m.at.x, m.at.y, m.at.z), facing: m.facing + HEAP_AT.out }, r = it.rooms.find((x) => x.room.on); for (const x of it.rooms) Laden.of(x.game)?.stop(); await comesTo(at.at); if (r) await new Promise<void>((yes) => { r.room.leaves(at, yes); }); it.saved.visible = true; return it.heap.tells(beat)(cue(it.heap.game)); }
   { const r = it.rooms.find((x) => x.room.on); if (r) { await comesTo(RED_DOOR.at); await new Promise<void>((yes) => { r.room.leaves(TERRACE.start!, yes); }); } }
+  /* (as in missions 3 and 4: before Red Door stands nobody hears that its leaves are open) */ if (nth(id) <= nth('supper')) await comesTo(RED_DOOR.at);
   it.top.stands(true); opens(it, nth(id) <= nth('supper')); it.table?.show(nth(id) >= nth('his-play') ? 'out' : 'none'); aboard(it, place === 'block');
   if (id === 'exchange') void theirs(t, it).catch(() => undefined);
   return place === 'terrace' ? beat(cue(it.terrace)) : it.roof.tells((c) => knows(id, it.roof.game, beat(c)))(cue(it.roof.game));
