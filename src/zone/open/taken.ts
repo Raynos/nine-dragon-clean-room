@@ -19,7 +19,7 @@ export function goalOf(job: Job, { camps }: Pick<Ground, 'camps'>, him: Vec): Ve
 export default {
   id: 'taken', places: ['city'],
   async begin(o) {
-    const { CARDS } = await import('../city/district'), grounds = new Map<string, Ground | null>(); let mine: Task | null = null, was = '';
+    const { CARDS } = await import('../city/district'), grounds = new Map<string, Ground | null>(); let mine: Task | null = null, was = '', his: string | null = null;
     /** the place it is done in; undefined: it is still being fetched */
     const groundOf = (id: string): Ground | null | undefined => { if (!grounds.has(id)) { const file = files[`../../districts/${id}/zone.ts`]; grounds.set(id, null); if (file) void file().then((m) => { grounds.set(id, m.zoneNow?.() ?? m.zone ?? null); }, (e: unknown) => { console.warn(`the contract of ${id} is not shown from afar:`, e); }); } return grounds.get(id); };
     const task = (): Task | null => {
@@ -28,9 +28,10 @@ export default {
       const ground = groundOf(place), job = ground?.jobs.find((j) => j.id === id); if (!ground || !job) return null; const pay = errand('contract', haul.level), times = job.pays ?? 1;
       return { id, kind: 'contract', name: job.name, at: goalOf(job, ground, game.hero.pos), lines: [{ text: job.text, have: on.have, of: job.of }, { text: `At ${CARDS.find((c) => c.id === place)?.name ?? ground.name}` }], pays: { xp: Math.round(pay.xp * times), coins: Math.round(pay.coins * times) } };
     };
-    /* (nobody saves which one he had chosen: opened again it is the one he took last, unless he follows a story) */ if (!o.visit.quests.save.tracked) o.mmo.job ??= Object.values(o.visit.file.hero.get(jobsPart).on).at(-1)?.id ?? null;
+    /* (the one he had chosen. Whoever follows a story since then has none. It was the last of all that were on, and every district he walks through puts one on: opened again the arrow led him to a contract he had never taken, away from the main quest) */ { const { on, mine: kept } = o.visit.file.hero.get(jobsPart); if (kept && Object.values(on).some((x) => x.id === kept)) o.mmo.job ??= kept; }
     return {
       tick(): void {
+        const { mmo } = o, kept = o.visit.file.hero.get(jobsPart); /* (paid or given up, his choice is over: minutes later the district puts the same one on again, and it would lead without him) */ if (mmo.job && Object.values(kept.on).some((x) => x.id === mmo.job)) his = mmo.job; else if (his) { if (mmo.job === his) mmo.job = null; his = null; } if (kept.mine !== mmo.job) { kept.mine = mmo.job; o.soon(); }
         const t = task(), is = t ? JSON.stringify(t) : ''; if (is === was) return; was = is; mine = t; o.tasks(t ? [t] : []);
         o.mmo.pin('contract taken', t?.at ? [{ id: `${t.id}.goal`, kind: 'goal', at: t.at, name: t.name, rim: true, over: null }] : []);
       },
