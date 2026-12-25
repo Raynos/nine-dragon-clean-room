@@ -95,6 +95,8 @@ export class YipMind implements Mind {
     b.face(h, 7);
     // (her breath goes on while he stumbles: else whoever strikes without a pause never sees the thrust he is to turn)
     this.wait -= DT; if (w.riding > 0) return true;
+    // (part two is over but for the child: she thrusts at once, however near he stands. Whoever stayed close to her struck at a third of her health for forty seconds)
+    if (w.waitsForChild && this.wait <= 0 && b.ask('thrust', { far: true })) { this.n++; return true; }
     if (this.crowd > YIP.crowd && b.ask('shaft')) { this.crowd = 0; return true; }
     // she holds him at the pike's end; from the second part on she comes after him
     const pace = pick(YIP.pace, w.stage - 1), keep = w.stage === 1 ? YIP.keep : YIP.keep - 0.4;
@@ -104,7 +106,7 @@ export class YipMind implements Mind {
     if (d < keep - 1.2) this.crowd += DT;
     return true;
   }
-  during(act: Act): void { if (this.told) return; this.told = true; if (act.a.id === 'long') this.w.tell({ type: 'push' }); if (this.w.stage === 2 && !this.w.child && act.a.id === 'thrust' && ++this.w.thrusts >= YIP.wide) { this.w.child = true; this.w.drags = true; this.w.tell({ type: 'child' }); } }
+  during(act: Act): void { if (this.told) return; this.told = true; if (act.a.id === 'long') this.w.tell({ type: 'push' }); if (this.w.stage === 2 && !this.w.child && act.a.id === 'thrust' && (++this.w.thrusts >= YIP.wide || this.w.waitsForChild)) { this.w.child = true; this.w.drags = true; this.w.tell({ type: 'child' }); } }
   /** the child is behind him: the point goes past them both, and nobody holds the shaft in between */
   strike(): boolean { if (!this.w.drags) return false; this.w.drags = false; this.open = YIP.open.child * this.w.waits; return true; }
   parried(near: boolean): void {
@@ -148,7 +150,7 @@ export class YipFight {
   /** she goes round on her own thrust */ round: { t: number; from: number; by: number } | null = null;
   /** s he still stumbles for */ riding = 0; /** rides and Turns so far */ rode = 0; turned = 0;
   /** the ball: s left of it */ ball = 0; /** and on her way to the doors before it, at most (s) */ homes = 0; private kicked = false;
-  child = false; drags = false; thrusts = 0;
+  child = false; drags = false; thrusts = 0; /** cuts are over in part two, and only the child is still to come */ get waitsForChild(): boolean { return this.stage === 2 && !this.child && this.foe.hp <= Math.ceil(this.foe.maxHp * THIRD); }
   readonly waits: number; private readonly ease: number; private readonly lean: Lean; private readonly before: MoveLayer | null; private missed = 0;
   constructor(readonly fight: Fight, readonly o: YipSetup) {
     const n = o.tries ?? 0; this.ease = pick(YIP.eases, n); this.waits = pick(YIP.waits, n);

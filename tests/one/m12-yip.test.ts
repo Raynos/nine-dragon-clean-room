@@ -68,5 +68,11 @@ describe('Captain Yip', () => {
       expect(dodged, `gap ${g.at.z}, ${side}`).toBe(true); expect(b.by.wheel, `gap ${g.at.z}, ${side}`).toBeUndefined(); expect(b.w.cleared).toBe(1); b.w.stop();
     }
   }, 60_000);
+  it('lets the child come in when her health is down to a third, also for whoever stands right before her', async () => {
+    const b = await bout(7), third = Math.ceil(b.w.foe.maxHp / 3); for (const part of [2 / 3, 1 / 3]) { b.w.foe.hp = Math.ceil(b.w.foe.maxHp * part); b.step(); } expect(b.w.stage).toBe(2); expect(b.w.foe.hp).toBe(third); const t0 = b.t;
+    // (the thumb on the page: near her, and a cut every 0.44 s, whatever comes)
+    let cut = 0; while (!b.w.child && b.t < t0 + 30) { const p = b.hero.pos, f = b.w.foe.pos; b.look.yaw = Math.atan2(p.x - f.x, p.z - f.z); b.hand.move.y = Math.hypot(p.x - f.x, p.z - f.z) > 1.2 ? 1 : 0; b.fight.fighter.hp = b.fight.fighter.maxHp; if ((cut += M.tick) > 0.44) { cut = 0; b.hand.tap('attack'); } b.step(); }
+    expect(b.w.child).toBe(true); expect(b.t - t0).toBeLessThan(6);
+  }, 60_000);
   it('leaves nothing of itself behind', async () => { const b = await bout(1), was = b.fight.moves; expect(was).not.toBeNull(); b.w.stop(); expect(b.fight.moves).toBeNull(); expect(b.fight.foes).toHaveLength(0); }, 60_000);
 });
