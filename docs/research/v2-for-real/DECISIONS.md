@@ -671,3 +671,6 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **The two streets by the square never rest both** (decided by the lead): Shutter Street's contracts come again after ten
   minutes, Lantern Terrace's after four, and when the last one of both is paid, one of the other street's hangs there
   at once.
+- **Zhen as a wall says how to get past her** (asked for by the lead; how, the builder's own choice): after two blocked
+  cuts, or 15 seconds without getting through while there is something to hide behind, one line stands there until his
+  cut lands. And out from behind a pump she looks the wrong way for 1.6 s, not 0.9: he has right across to her left.

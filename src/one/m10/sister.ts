@@ -19,6 +19,7 @@ import { YARD } from './gate';
 import { GATE_YARD as HERE, cityOf } from './where';
 import { cutOn, Shown } from './shown';
 import { talkOf, type Talks } from './staged';
+import { PastHer } from './tip';
 import { Works } from './works';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), DT = 1 / 60;
@@ -74,7 +75,8 @@ const duel = (part: Part, o: { mark: string; done?(one: OneOnOne): Playing | nul
   const was = fight.moves, arts = (fight.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) })), floor = new THREE.Group(); city.add(floor); let over = 0, held = 0, said = 0, talks: (() => void) | null = null, end: Playing | null = null;
   const LINES = ['m10/locked.elbow', 'm10/locked.dropped'], starts = part === 'wall' ? YARD.at : V(0, 0, 3.4), rim = (at: Vec): number => { const p = HERE.from(at); return Math.min(YARD.hx - 0.7 - Math.abs(p.x), p.z - 0.6, 21 - p.z); }, chest = (): Vec => HERE.from(one.foe.chest);
   /** she is moved by so much, told in the yard's metres */ const moves = (x: number, z: number): void => { const d = HERE.dir(x, z); one.foe.carry((p) => ({ x: p.x + d.x, y: p.y, z: p.z + d.z }), 0); };
-  const hears = (e: DuelEvent | { type: 'opens' }): void => { if (e.type === 'lifts') game.sound('duel_point', chest()); else if (e.type === 'pulls') game.sound('rustle', chest()); else if (e.type === 'cut') { game.sound('jian_hit', chest()); if (part === 'wall') w.yard.rolls = true; if (part === 'comes' && e.left === 1) held = 0.01; } };
+  const past = new PastHer(), deaf = part === 'wall' ? fight.on((e) => { if (e.type === 'hit' && e.hit.foe === one.foe && e.hit.blocked) past.met(); }) : null;
+  const hears = (e: DuelEvent | { type: 'opens' }): void => { if (e.type === 'lifts') game.sound('duel_point', chest()); else if (e.type === 'pulls') game.sound('rustle', chest()); else if (e.type === 'cut') { game.sound('jian_hit', chest()); if (part === 'wall') { w.yard.rolls = true; past.through(); } if (part === 'comes' && e.left === 1) held = 0.01; } };
   const one: OneOnOne = new OneOnOne(fight, part, { start: () => ({ at: HERE.to(starts.x, 0.03, starts.z), facing: HERE.out }), floor, y: HERE.at.y, spare: rim, middle: () => HERE.to(0, 0, 7), edge: (him, her) => Math.atan2(him.x - her.x, him.z - her.z) }, hears, game.him, bodies.get(game)), her: OneHand = one.her;
   her.veiled = () => w.yard.veiled; w.her = () => HERE.from(one.foe.pos); if (part === 'wall') { her.gives = her.walks = () => { /* she doesn't leave the line */ }; } game.wears(one.foe, { group: new THREE.Group(), draw: () => { /* `one` draws her */ } }); city.add(one.group); if (one.body.body) one.body.body.group.visible = true;
   /** a wall makes room for iron, and for nothing else */
@@ -84,12 +86,12 @@ const duel = (part: Part, o: { mark: string; done?(one: OneOnOne): Playing | nul
     get prompt() { return part === 'last' && !end && arts.arts.find((a) => a.id === 'break')?.chance?.() ? { text: 'Go through', press: 'heavy' as const } : null; },
     draw(dt, between) { one.draw(dt, between); end?.draw?.(dt, between); },
     tick(dt) {
-      if (end) return end.tick(dt); one.tick(); if (part === 'wall') aside(); else { const p = HERE.from(one.foe.pos), by = w.yard.out(p, 0.5); if (by || p.z < 0.7) moves(by?.x ?? 0, Math.max(0.7, p.z + (by?.z ?? 0)) - p.z); }
+      if (end) return end.tick(dt); one.tick(); if (part === 'wall') { aside(); fight.tip = one.over ? null : past.tick(dt, w.yard.drum !== null && !w.yard.rolls, w.yard.comes); } else { const p = HERE.from(one.foe.pos), by = w.yard.out(p, 0.5); if (by || p.z < 0.7) moves(by?.x ?? 0, Math.max(0.7, p.z + (by?.z ?? 0)) - p.z); }
       // (they lock, and she teaches him out of habit)
       if (held > 0 && said < LINES.length) { held += dt; if (held > 0.5 + said * 3.4) talks = game.says(LINES[said++]); }
       if (fight.fighter.down || !fight.fighter.alive) return 'lost'; if (!one.over) return 'on'; over += dt; if (over < 0.7) return 'on'; end = o.done?.(one) ?? null; if (part === 'last') cheekOf(game, true); return end ? 'on' : 'done';
     },
-    stop() { talks?.(); end?.stop(); one.end(); if (one.foe && !one.foe.gone) fight.remove(one.foe); city.remove(floor); fight.moves = was; w.her = null; const b = bodies.get(game); if (b) { scene.add(b.group); b.group.visible = false; } },
+    stop() { talks?.(); end?.stop(); deaf?.(); fight.tip = null; one.end(); if (one.foe && !one.foe.gone) fight.remove(one.foe); city.remove(floor); fight.moves = was; w.her = null; const b = bodies.get(game); if (b) { scene.add(b.group); b.group.visible = false; } },
   };
   return Object.assign(playing, { fight: { one, works: w } });
 };

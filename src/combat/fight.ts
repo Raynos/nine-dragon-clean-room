@@ -15,7 +15,7 @@ import { M } from '../metrics';
 import { expectedTier, foeXp } from './balance';
 import { Boss, PRESSES } from './boss';
 import { EASE, eased, type Ease } from './ease';
-import { tellLive, type Cause, type FightEvent, type Tell } from './events';
+import { tellLive, type Cause, type FightEvent, type Tell, type Tip } from './events';
 import { Fighter, type FightControls } from './fighter';
 import { Hold } from './hurt';
 import { Pace } from './pace';
@@ -78,6 +78,7 @@ export class Fight {
   readonly boss: Boss;
   /** what the bosses have taught him (src/moves/); none: he fights as he always did */
   moves: MoveLayer | null = null;
+  /** what he is told to do now, as long as it stands here. Whoever sets it takes it away again */ tip: Tip | null = null;
   foes: Foe[] = [];
   readonly clouds: { at: Vec; r: number; until: number }[] = [];
   /** who has marked the courier, and until when */

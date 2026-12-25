@@ -7,8 +7,8 @@ import { RUNS, rests } from '../../districts/foundry/runs';
 import { YARD } from './gate';
 
 const DT = 1 / 60;
-/** s from one pump to the next, and to the first; its pace (m/s); where it comes in and where it is gone; how fast the third roller goes (m/s); s the leaf takes; s she still looks the wrong way once he is out from behind something */
-export const WORKS = { every: 40, first: 9, pace: 2, from: 28, to: -15, drum: 2.6, shuts: 12, late: 0.9 } as const;
+/** s from one pump to the next, and to the first; its pace (m/s); where it comes in and where it is gone; how fast the third roller goes (m/s); s the leaf takes; s she still looks the wrong way once he is out from behind something, and out from behind a pump: from there he has twice as far to her left side */
+export const WORKS = { every: 40, first: 9, pace: 2, from: 28, to: -15, drum: 2.6, shuts: 12, late: 0.9, past: 1.6 } as const;
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 /** does the straight line from a to b go through it? */
 export function hides(r: Rect, a: Vec, b: Vec): boolean {
@@ -19,7 +19,7 @@ export function hides(r: Rect, a: Vec, b: Vec): boolean {
 export class Yard {
   /** where the pump's middle is; null: none here */ pump: number | null = null; next: number = WORKS.first; /** pumps come by themselves */ runs = true;
   /** the third roller, until its crew take it in */ drum: number | null = YARD.drum.z; rolls = false;
-  /** 0 open, 1 shut */ shut = 0; falls = false; private seenAt = -9; private t = 0;
+  /** 0 open, 1 shut */ shut = 0; falls = false; private seenAt = -9; private t = 0; /** s she looks the wrong way after what hid him last */ private late: number = WORKS.late;
   get rects(): Rect[] { const { pump: p, drum: d } = YARD, all: Rect[] = []; if (this.pump !== null) all.push({ x0: -p.hx, x1: p.hx, z0: this.pump - p.hz, z1: this.pump + p.hz }); if (this.drum !== null) all.push({ x0: d.x - d.hx, x1: d.x + d.hx, z0: this.drum - d.r, z1: this.drum + d.r }); return all; }
   /** a pump comes up the yard now, or is near her already: she makes room for it */
   get comes(): boolean { return this.pump !== null && this.pump - YARD.pump.hz < 9 && this.pump + YARD.pump.hz > -0.5; }
@@ -27,9 +27,9 @@ export class Yard {
   tick(him?: Vec, her?: Vec): void {
     this.t += DT; if (this.pump !== null) { this.pump -= WORKS.pace * DT; if (this.pump < WORKS.to) this.pump = null; } if (this.runs && (this.next -= DT) <= 0) this.sends();
     if (this.rolls && this.drum !== null && (this.drum -= WORKS.drum * DT) < -8) this.drum = null; if (this.falls) this.shut = Math.min(1, this.shut + DT / WORKS.shuts);
-    if (him && her && this.rects.some((r) => hides(r, her, him))) this.seenAt = this.t;
+    if (him && her) { const by = this.rects.findIndex((r) => hides(r, her, him)); if (by >= 0) { this.seenAt = this.t; this.late = by === 0 && this.pump !== null ? WORKS.past : WORKS.late; } }
   }
-  /** she can't see him, or couldn't a moment ago */ get veiled(): boolean { return this.t - this.seenAt < WORKS.late; }
+  /** she can't see him, or couldn't a moment ago */ get veiled(): boolean { return this.t - this.seenAt < this.late; }
   /** how far somebody of that radius has to be moved to stand in none of them (m); null: nothing touches him */
   out(p: Vec, r = 0.42): { x: number; z: number } | null {
     const all = this.rects, inside = (q: Rect, x: number, z: number): boolean => x > q.x0 - r && x < q.x1 + r && z > q.z0 - r && z < q.z1 + r, hit = all.filter((q) => inside(q, p.x, p.z)); if (!hit.length) return null;

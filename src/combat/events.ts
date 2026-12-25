@@ -1,6 +1,7 @@
 // What a fight tells the rest of the game: sound, captions, screen shake, quests and the tests listen here.
 import type { BossCue } from './boss';
 import type { Vec } from '../core/hook';
+import type { WayId } from '../core/sheet';
 import type { Foe } from '../foes/foe';
 import type { Attack } from '../foes/data';
 import type { Reaction } from './hurt';
@@ -39,6 +40,8 @@ export const tellLive = (t: Tell): boolean => !t.done || t.flying > 0 || t.linge
 export type Cause = 'hero' | 'fall' | 'talisman' | 'lost' | 'gave_up';
 /** Why a cut hardly did anything: a short word for the number, and what to do instead */
 export interface Weak { word: string; line: string }
+/** what the box on the screen says while a beat of the story wants it, and the button that goes with it (src/play/weak-cuts.ts) */
+export interface Tip { id: string; say: string; way: WayId }
 export interface Hit {
   /** it met him at the wrong moment */ weak?: Weak;
   foe: Foe; weapon: WeaponId | 'drop' | 'hook'; move: Move['id']; amount: number;

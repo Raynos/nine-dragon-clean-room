@@ -16,3 +16,6 @@ it('Yiu: bounced on a light floor, and not while she is open', () => {
   const blow = { amount: 100, poise: 1, knock: 1, heavy: false, dx: 0, dz: -1 }, she = { phase: 'light', open: 0, grace: 1, sat: true }, does = (o: object) => Yiu.prototype.blow.call({ ...she, ...o } as never, blow) as { amount: number; weak?: Weak };
   expect(does({}).weak?.word).toBe('Bounced'); expect(does({ phase: 'heavy' }).weak).toBeUndefined(); expect(does({ open: 1 })).toMatchObject({ amount: 140 }); expect(does({ open: 1 }).weak).toBeUndefined();
 });
+it('what the beat itself has to say goes first, with its button, for as long as it stands', () => {
+  const tip = { id: 'a', say: 'Hide.', way: 'attack' } as const, fight: { on(f: (e: FightEvent) => void): void; tip: typeof tip | null } = { on: () => { /* nobody strikes */ }, tip: null }, w = new WeakCuts(fight); expect(w.now).toBeNull(); fight.tip = tip; expect(w.now).toBe(tip); w.tick(STAYS * 3); expect(w.now).toBe(tip); fight.tip = null; expect(w.now).toBeNull();
+});
