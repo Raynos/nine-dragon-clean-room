@@ -32,14 +32,16 @@ function rides(n: Now): () => void {
       if (p.y < 0.2 && (Math.abs(p.x - PLANK.x) > 0.3 || p.z > PLANK.z0)) { plain(n, true); return; } if (goes(n, p.z < PLANK.z2 - 0.5 ? at(PLANK.x, p.z + 1.2) : RAILS.at, 0.1) && p.y > PLANK.high - 0.3 && p.z > PLANK.z2 - 0.6 && n.t - n.pressed > 0.6) { n.pressed = n.t; n.hand.tap('jump'); } return;
     }
     if (!ride.up.some((f) => f.alive && !f.yielded)) { n.hand = own; rests(n); const q = ride.lift.at.door.from(h), next = STAND.map((s, i) => ({ at: s.at, i })).filter(({ i }) => !ride.seen.has(i)).sort((a, b) => Math.hypot(a.at[0] - q.x, a.at[1] - q.z) - Math.hypot(b.at[0] - q.x, b.at[1] - q.z))[0]; if (next) goes(n, ride.lift.at.door.to(next.at[0] * 0.8, 0, next.at[1] * 0.7), 0.4); return; }
-    bot ??= new Bot(n.g.fight, ORDINARY, 5 + n.tries, { ranged: true, hook: true, heavy: true }); n.hand = bot.hand as unknown as Now['hand']; bot.think(); n.look.yaw = bot.look.yaw; n.look.pitch = bot.look.pitch;
+    bot ??= new Bot(n.g.fight, ORDINARY, 5 + n.tries, /* (no bow: these hands have no key for one, and on a phone the city has no button for it. He asked for it sixty times a second and stood before the drone for 230 s. 25 December 2026) */ { ranged: false, hook: true, heavy: true }); n.hand = bot.hand as unknown as Now['hand']; bot.think(); n.look.yaw = bot.look.yaw; n.look.pitch = bot.look.pitch;
   };
 }
 /** off the edge towards the next roof, and the umbrella held open until his feet are on it */
 function flies(n: Now): () => void {
-  let stood = 0; return () => {
+  let stood = 0, hung = false; return () => {
     rests(n); const { hero } = n.g, to = (n.p as { to?: Vec | null }).to; if (!to) return; const d = goes(n, to, 0.4), rests2 = hero.grounded && Math.hypot(hero.vel.x, hero.vel.z) < 1; stood = rests2 ? stood + DT : 0;
-    /* (down on the last roof he goes round by the ground's own ways) */ if (hero.grounded && Math.abs(hero.pos.y - to.y) < 2) { if (n.hand.isHeld('jump')) n.hand.release('jump'); n.hand.now -= DT; plain(n, true); return; }
+    /* (a leap before the last door has ended with his hands on an edge: the game says Jump, so he does, and from then on he leaps no more. He hung there for 200 s. 25 December 2026) */
+    if (hero.st === 'hang') { hung = true; if (n.hand.isHeld('jump')) n.hand.release('jump'); else if (n.t - n.pressed > 0.6) { n.pressed = n.t; n.hand.tap('jump'); } return; }
+    /* (down on the last roof he goes round by the ground's own ways) */ if (hero.grounded && Math.abs(hero.pos.y - to.y) < 2) { if (n.hand.isHeld('jump')) n.hand.release('jump'); n.hand.now -= DT; plain(n, !hung); return; }
     if (d > 1 && hero.st === 'move' && (hero.grounded ? stood > 0.3 || edge(hero.pos) : hero.vel.y < 1)) n.hand.press('jump'); else if (hero.st !== 'glide') n.hand.release('jump');
   };
 }

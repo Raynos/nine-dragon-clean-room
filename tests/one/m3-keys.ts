@@ -31,6 +31,8 @@ export const hands3: Plays = {
     }
     if (id === 'kang') {
       const f = fight.foes.filter((q) => q.alive).sort((a, b) => Math.hypot(a.pos.x - h.x, a.pos.z - h.z) - Math.hypot(b.pos.x - h.x, b.pos.z - h.z))[0]; if (!f) return; const a = f.act, d = Math.hypot(f.pos.x - h.x, f.pos.z - h.z); n.look.yaw = Math.atan2(h.x - f.pos.x, h.z - f.pos.z); n.look.pitch = -0.12;
+      // (his own dodges had put him outside the stair's rail, beside the box: straight at Kang he walked against it for 200 s. So he goes round by the foot of the steps, as anybody would who sees it. 25 December 2026)
+      const r = RED_DOOR.from(h); if (Math.abs(r.x) > (r.z < 3 ? 1.75 : 1.1) && r.z < 6) { hand.release('parry'); goes(n, r.z < 3.2 ? RED_DOOR.to(r.x + Math.sign(r.x) * 0.5, 0, 3.6) : RED_DOOR.to(0, 0, 3.6), 0.1); return; }
       ways.get(n)!({ hand, t: n.t, n: Math.round(n.t / DT), d, left: a && !a.tell.struck && !a.tell.attack.feint ? a.tell.strikeAt - fight.time : Infinity, told: !!p.prompt, breathes: !!a?.tell.attack.feint, tick: Math.round(n.t / DT) }); return;
     }
     if (id === 'mat') {
