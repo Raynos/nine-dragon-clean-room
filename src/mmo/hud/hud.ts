@@ -16,7 +16,7 @@ import { portrait } from '../../talk/book';
 import { deed, icon, NAMED, picture, type DeedId } from '../../ui/icons';
 import { settings } from '../../ui/settings';
 import type { Mmo, Note } from '../state';
-import { adds, APART, tells, titled, type Tally } from './tally';
+import { adds, APART, tells, others, titled, type Tally } from './tally';
 import type { AnswersSave } from '../../zone/parts/answers';
 import { Learned } from './answers';
 import { followed, QuestPane } from './quests';
@@ -187,7 +187,7 @@ export class Hud {
       : n.type === 'zone' ? [h('strong', warns(n.foes) ? 'above' : '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', warns(n.foes) ? 'above' : '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`), ...(n.foes ? [h('small', warns(n.foes) ? 'above' : '', SAYS[n.foes])] : [])] : [])]
         : n.type === 'found' ? [h('small', '', n.word), h('strong', '', n.name), ...(n.of ? [h('span', '', `${n.have ?? 0} of ${n.of} found`)] : [])]
         : n.type === 'beaten' ? [h('strong', '', 'Beaten'), h('span', '', 'You keep your coins and your things')]
-          : n.type === 'task' ? [h('small', '', titled(n)), h('strong', '', n.name)] : [];
+          : n.type === 'task' ? [h('small', '', titled(n)), h('strong', '', n.name), ...[others(n, this.mmo.quests, this.input.device === 'touch' ? '' : press('log', this.input.device, settings.keys).caps.at(-1) ?? '')].flatMap((x) => (x ? [h('span', '', x)] : []))] : [];
     this.stands = n; this.mmo.banner = true; this.toast.className = `mmo-toast on ${n.type}`; this.toast.replaceChildren(...rows); this.toastLeft = n.type === 'level' ? 3.4 : 2.8;
   }
 }

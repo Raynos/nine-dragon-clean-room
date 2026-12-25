@@ -1,7 +1,7 @@
 // What a stranger reads in the first hour: one line for men of one name, and one number for one goal, on the arrow as in the tracker.
 import { expect, it } from 'vitest';
 import { Mmo } from '../../src/mmo/state';
-import { adds, tells, titled } from '../../src/mmo/hud/tally';
+import { adds, others, tells, titled } from '../../src/mmo/hud/tally';
 
 it('tells one man as before, and several in one line by their name', () => {
   expect(tells({ from: 'Baton guard', men: 1, xp: 20, coins: 3 })).toEqual({ who: 'Baton guard', xp: '+20 experience', coins: '+3 coins', first: false });
@@ -19,4 +19,9 @@ it('tells the whole way on foot, in tens when it is far, and straight there with
 it('calls a mission a mission, a side story a story, and only a job from the board a contract', () => {
   expect(titled({ what: 'done', of: 'mission' })).toBe('Mission done'); expect(titled({ what: 'done', of: 'story' })).toBe('Story done'); expect(titled({ what: 'rests', of: 'story' })).toBe('Goes on later');
   expect(titled({ what: 'new' })).toBe('New contract'); expect(titled({ what: 'failed' })).toBe('Contract failed');
+});
+it('says under a side story that is over or rests how many others he could begin, and nothing under anything else', () => {
+  const at = { x: 0, y: 0, z: 0 }, all = [{ kind: 'side', state: 'new', at }, { kind: 'side', state: 'new', at }, { kind: 'side', state: 'later', at }, { kind: 'side', state: 'new' }, { kind: 'main', state: 'new', at }];
+  expect(others({ what: 'rests', of: 'story' }, all, 'J')).toBe('2 more stories in the log: J'); expect(others({ what: 'done', of: 'story' }, all.slice(1), '')).toBe('1 more story in the log'); expect(others({ what: 'done', of: 'story' }, [], 'J')).toBeNull();
+  for (const n of [{ what: 'new', of: 'story' }, { what: 'done', of: 'mission' }, { what: 'done' }]) expect(others(n, all, 'J')).toBeNull();
 });

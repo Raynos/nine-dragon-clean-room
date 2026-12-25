@@ -14,3 +14,8 @@ export function titled(n: { what: 'new' | 'done' | 'failed' | 'rests'; of?: 'mis
   /* (its next part waits for a mission: "Story done" stood over it, and it had only begun) */ if (n.what === 'rests') return 'Goes on later';
   const word = n.of === 'mission' ? 'Mission' : n.of === 'story' ? 'Story' : 'Contract'; return n.what === 'new' ? `New ${word.toLowerCase()}` : `${word} ${n.what}`;
 }
+/** Under the name of a side story that is over, or rests: how many he could begin now. (After each one only the main quest was left in the tracker, and that others waited stood in the log alone) */
+export function others(n: { what: string; of?: string }, quests: readonly { kind: string; state: string; at?: unknown }[], key: string): string | null {
+  if (n.of !== 'story' || (n.what !== 'done' && n.what !== 'rests')) return null; const all = quests.filter((q) => q.kind === 'side' && q.state === 'new' && q.at).length;
+  return all ? `${all} more ${all === 1 ? 'story' : 'stories'} in the log${key ? `: ${key}` : ''}` : null;
+}
