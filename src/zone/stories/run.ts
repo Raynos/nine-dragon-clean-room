@@ -20,7 +20,7 @@ import { type Corner, Way } from './way';
 const whom = (talk: string): string | null => { const s = TALKS[talk]?.steps.find((x) => isLine(x) && x.who !== 'tao'); return s && isLine(s) ? s.who : null; };
 const talkOf = (s: Step): string | null => (typeof s.goal.talk === 'string' ? s.goal.talk : null);
 /** m: so near he is still with them, and the next talk goes on by itself; he may speak to somebody from here; out of this nobody moves */
-const WITH = 4.5, SPEAKS = 2.3;
+const WITH = 4.5, SPEAKS = 2.3, /** m from the next place, over which a step without words says so */ FAR = 8;
 
 /** what belongs to a step he is at goes before all else he could press there */
 const before = (all: readonly Offer[]): readonly Offer[] => { for (const o of all) o.first = true; return all; };
@@ -141,7 +141,14 @@ export class Run implements Tools {
     const h = this.o.game.hero.pos, close = person && this.o.calm && Math.hypot(at.x - h.x, at.z - h.z) < SPEAKS + 0.3;
     return { id: quest.id, kind: person ? 'giver' : 'goal', at, name: close ? '' : quest.name, level: shownLevel(quest), rim: running || quest.kind === 'main' || undefined, ...(person ? { quest: running ? 'running' as const : 'new' as const } : {}) };
   }
-  private get lines(): Logged['lines'] { const s = this.quests.step(this.quest.id), n = this.act?.count?.(), /* (one without words of its own keeps the last he had: not those of a step that his answer left out) */ text = this.act?.says?.() ?? (s?.text || this.quest.steps.slice(0, s ? this.quest.steps.indexOf(s) : 0).reverse().find((x) => x.text && this.quests.past(this.quest.id, x.id))?.text); const why = s && this.story.whys?.[s.id]; return text ? [{ text, ...(n ? { have: n.have, of: n.of } : {}) }, ...(why ? [{ text: why, why: true as const }] : [])] : []; }
+  /** the last words he had on his way here (not those of a step that his answer left out) */
+  private get before(): Step | undefined { const { quest, quests } = this, s = quests.step(quest.id); return quest.steps.slice(0, s ? quest.steps.indexOf(s) : 0).reverse().find((x) => x.text && quests.past(quest.id, x.id)); }
+  /** A step without words of its own, and its place is some way off: the words before it name what he has already done, unless they send him to the same place */
+  private silent(): string | undefined {
+    const s = this.quests.step(this.quest.id), to = s && !s.text ? this.to : null, h = this.o.game.hero.pos; if (!s || !to || Math.hypot(to.x - h.x, to.y - h.y, to.z - h.z) <= FAR) return undefined;
+    const where = (x: Step | undefined): string => String(x?.goal.at ?? x?.goal.to ?? ''); return where(s) && where(s) === where(this.before) ? undefined : 'Go to its marker';
+  }
+  private get lines(): Logged['lines'] { const s = this.quests.step(this.quest.id), n = this.act?.count?.(), /* (one without words of its own keeps the last he had) */ text = this.act?.says?.() ?? this.silent() ?? (s?.text || this.before?.text); const why = s && this.story.whys?.[s.id]; return text ? [{ text, ...(n ? { have: n.have, of: n.of } : {}) }, ...(why ? [{ text: why, why: true as const }] : [])] : []; }
   /** (kept back by another story: the giver is away, and the log says why) */ private get kept(): Logged | null { const { quest, story, quests } = this; return story.kept && !this.open && quests.open(quest) ? { id: quest.id, name: quest.name, kind: 'side', state: 'new', rests: true, area: this.o.ground.name, lines: [{ text: story.kept }], at: null, level: shownLevel(quest) } : null; }
   /** (the main quest needs nobody who gives it: it stands there from when it is his turn, with its first step and the way to it) */
   get log(): Logged | null {

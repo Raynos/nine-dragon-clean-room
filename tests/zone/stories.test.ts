@@ -50,6 +50,10 @@ describe('a side story in the free street', () => {
     quests.save.on.m3 = 'climb'; plays = true; it.go(); expect(it.step()).toBe('stair'); expect(run.mark).toBe(null); expect(run.offers()).toEqual([]); expect(run.log).toMatchObject({ state: 'running', lines: [{ text: 'Rests until the mission here is over' }], at: null }); expect(run.cast.has('gallery-neighbour')).toBe(false); expect(run.props.group.visible).toBe(false);
     plays = false; it.go(); expect(it.step()).toBe('stair'); expect(run.log!.lines[0]!.text).toBe(says); expect(run.cast.has('gallery-neighbour')).toBe(true); expect(run.props.group.visible).toBe(true); it.press(); expect(it.step()).toBe('door');
   });
+  it('sends him to the marker where a step without words waits further off, and names no work he has done', async () => {
+    const it = await open(shelf(), 'bolted'), { run } = it, h = (run as unknown as { o: Base }).o.game.hero.pos; it.press(); it.press(); it.press(); it.press(); expect(it.step()).toBe('hang');
+    it.quests.save.on['seven-doors'] = 'bolt'; it.go(1); expect(it.step()).toBe('bolt'); expect(run.log!.lines[0]!.text, 'close to her').not.toContain('marker'); run.cast.get('miss-fu').pos.x = h.x + 30; expect(run.log!.lines).toEqual([{ text: 'Go to its marker' }]);
+  });
   it('ends otherwise when the bolt is left off, and keeps its step over a new visit', async () => {
     const s = shelf(), one = await open(s, 'open'); one.press(); one.press(); expect(one.step()).toBe('door'); one.visit.keep();
     const two = await open(s, 'open'); two.go(); expect(two.step()).toBe('door'); expect(two.run.log).not.toBe(null); two.press(); two.press(); two.press(); two.go(20); expect(two.step()).toBe('ribbon'); two.press(); expect(two.quests.done('seven-doors')).toBe(true); expect(two.heard).not.toContain('seven-doors/goodnight');
