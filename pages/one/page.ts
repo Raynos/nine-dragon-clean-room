@@ -72,7 +72,8 @@ import { Steady } from '../../src/draw/steady';
 import { play } from '../../src/look/finer';
 import { choose, goes, wasAt, stands, still, titled } from './title';
 import type { Cue, Drift, Free, Game, Mission, PlayedGame, Playing } from './types';
-import { amidst, DARK, lacking, LONGEST, UntilThere, type Coming } from './until-there';
+import { keyOf, LoadAgain, loadsAgain } from './load-again';
+import { amidst, awake, Breaks, inIt, DARK, lacking, LONGEST, UntilThere, type Coming } from './until-there';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
 const coarse = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
@@ -85,7 +86,7 @@ const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((
 });
 /** how far it has come: index.html watches it, and opens the page once more when nothing moves for 20 s */
 /** `work`, or after `ms` whatever `late` gives. The clock ends with the work: left running, it held on to the whole place he had left, for 40 s (23 December 2026) */
-const atMost = (work: Promise<unknown>, ms: number, late: () => unknown = () => undefined): Promise<unknown> => { let clock = 0; return Promise.race([work, new Promise((done) => { clock = window.setTimeout(() => done(late()), ms); })]).finally(() => clearTimeout(clock)); };
+const atMost = (work: Promise<unknown>, ms: number, late: () => unknown = () => undefined): Promise<unknown> => { let over = false; return Promise.race([work, awake(ms, () => over).then(() => (over ? undefined : late()))]).finally(() => { over = true; }); };
 const step = (name: string): void => { document.documentElement.dataset.step = name; };
 /** (both made with the page, so that they last through every change of place) */ const fps = new Fps(); let flyPress = (): void => undefined; const flySign = new FlySign(() => flyPress());
 /** a file that did not come: the page opens once more, if it has not done so already. True: it does */
@@ -224,14 +225,17 @@ async function boot(): Promise<void> {
   /** `to`: it is a way to another part of the same place, a journey by the map. Then that part's first picture stands there meanwhile, as at a door, and goes when what is seen of it is whole */
   /** a mission's name */ const called = (id: string | null): string | undefined => visit.quests.book.quests.find((x) => x.id === id)?.name;
   /** the loading screen over the dark, with the picture of the district he is in, or in a room of its own the mission's name. Not over words that stand on the black */ const loads = (): void => { if (gone || veiled || !game || typeof town?.playing.black === 'string' || document.body.classList.contains('loading')) return; const at = free?.where?.(game.hero.pos), first = stands({ place: goes.place ?? ARRIVES, name: at?.name ?? called(amidst(visit)) }, false); if (at) first.dataset.place = at.id; else first.dataset.inside = ''; wait.textContent = ''; document.body.classList.add('loading'); };
+  /** takes the button away that opens the page again */ let offers: (() => void) | null = null;
   const until = new UntilThere({
     lacks: () => lacking(town?.playing ?? null, !!amid), gone: () => gone, shows: loads,
     async whole() { turns('first'); (game as OneGame | null)?.view?.anew(); await stands40(() => screen.pictures); await looks(); followed(); },
-    gives() {
-      const p = town?.playing as Coming | undefined, id = amidst(visit) ?? '', name = called(id) ?? 'the mission'; amid = null; waived = performance.now() + 3000; const why = `a beat of ${id} is not there after 40 s: ${(p as { beat?: string } | undefined)?.beat ?? 'it has not begun'}`; console.warn(why); if (p?.coming) p.breaks?.(new Error(why)); for (const stops of [...working]) stops();
-      const says = `The next part of ${name} did not load. The city is open meanwhile. To go on with it, open the page again.`; /* (over the city, once the cover is off) */ const tells = setInterval(() => { if (gone) { clearInterval(tells); return; } if (veiled || covers || document.body.classList.contains('loading')) return; clearInterval(tells); wait.textContent = says; wait.classList.add('told'); setTimeout(() => { wait.classList.remove('told'); if (wait.textContent === says) wait.textContent = ''; }, 10000); }, 200);
-    },
+    gives: () => { gives(); },
   });
+  /** the mission's next part does not come: he has the city, and a button */ const gives = (): void => {
+      const p = town?.playing as Coming | undefined, id = amidst(visit) ?? '', name = called(id) ?? 'the mission'; amid = null; waived = performance.now() + 3000; const why = `a beat of ${id} does not come: ${(p as { beat?: string } | undefined)?.beat ?? 'it has not begun'}`; console.warn(why); if (p?.coming) p.breaks?.(new Error(why)); for (const stops of [...working]) stops();
+      /* (it stands until the mission goes on, or he opens the page again with it) */ offers?.(); offers = loadsAgain(new LoadAgain(name, { waits: () => !gone && amidst(visit) === id, free: () => !(veiled || covers || pause.on || words.talking || filmed || round.hud.map.on || document.body.classList.contains('loading')) && (!playing || !!playing.roams) && !game?.fight.fighting, answers: () => navigator.onLine ? fetch(location.pathname, { cache: 'no-store', signal: AbortSignal.timeout(8000) }).then((r) => r.ok) : Promise.resolve(false), opens: () => { input.letGo(); input.blocked = true; now?.saves(); again(); } }), coarse ? null : keyOf(settings.keys));
+  };
+  /* (a refusal is quick, and only a slow line needs the 40 s) */ const breaks = new Breaks(20);
   /** The cover goes; but if a beat is still on its way, only when its first picture is there */
   const lightens = async (): Promise<void> => {
     if (until.on) return; await until.waits(); if (gone || covers || veiled) return;
@@ -239,8 +243,8 @@ async function boot(): Promise<void> {
   };
   let away = false; const covered = async (work: () => Promise<void> | void, to?: { place: string; spot?: string; name: string }): Promise<void> => {
     if (!to && performance.now() < waived) { waived = 0; return; }
-    const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)), stops = (): void => { if (!working.delete(stops)) return; covers--; if (!gone && !covers && !veiled) void lightens(); }; working.add(stops); covers++; dark(true); /* (work that takes its time) */ const slow = to ? 0 : window.setTimeout(loads, 200 + DARK); turns(to ? 'first' : 'all'); if (to) { stands(to, false); wait.textContent = ''; document.body.classList.add('loading'); }
-    try { await rest(200); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) { (game as OneGame | null)?.view?.anew(); await atMost(stands40(() => screen.pictures), /* (as at a door) */ 40000); await looks(); followed(); } }
+    const rest = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)), stops = (): void => { if (!working.delete(stops)) return; covers--; if (!gone && !covers && !veiled) void lightens(); }; working.add(stops); covers++; dark(true); /* (work that takes its time) */ const slow = to ? 0 : window.setTimeout(loads, /* (another try: no black in between) */ breaks.tries(time) ? 0 : 200 + DARK); turns(to ? 'first' : 'all'); if (to) { stands(to, false); wait.textContent = ''; document.body.classList.add('loading'); }
+    try { await rest(200); /* (nothing goes on where he leaves: its ticks called for the ground there while `work` called for the ground here, and each sent the other's away again) */ away = !!to; try { if (!gone) await work(); } catch (e) { if (!to && !gone && amidst(visit)) gives(); throw e; } finally { away = false; } const t = time; while (!gone && time === t) await rest(16); if (to && !gone) { (game as OneGame | null)?.view?.anew(); await atMost(stands40(() => screen.pictures), /* (as at a door) */ 40000); await looks(); followed(); } }
     finally { clearTimeout(slow); stops(); }
   };
   /** "Unstuck" in the menu: under the dark to the nearest place where he would get up after a defeat. What he was at goes on from there, nothing is lost */
@@ -326,7 +330,7 @@ async function boot(): Promise<void> {
 
   const tick = (): void => {
     time += M.tick; input.update(time); const ends = drift.end === undefined ? Infinity : Math.max(0.15, (drift.end - drift.gone) / 20); drift.speed += Math.max(-2.2 * M.tick, Math.min(1.2 * M.tick, Math.min(drift.to, ends) - drift.speed)); drift.gone += drift.speed * M.tick;
-    spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live() || veiled && !!amid);
+    spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live() || veiled && !!amid); if (town && breaks.tick(time, town.broke, inIt(town.playing)) && amidst(visit)) gives();
     /* (not behind the big map: he sees no door there) */ const u = live() && !round.hud.map.on ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game); spent.tick(words.talking, playing);
     if (game && live()) { hintsOf(game).tick(M.tick / game.hero.pace); weakOf(game).tick(M.tick); stuckOf(game).tick(M.tick, game.hero, !game.fight.fighting && !words.talking && !filmed, /* (only there the menu has "Unstuck") */ !!where && goes.place === 'city', !words.talking && !filmed, input.isHeld('attack') || input.isHeld('heavy') || input.isHeld('fire'), bathed(game.hero.pos) ? () => banked(game!.fight.phys, game!.hero.pos) : null); } if (game) { haul.tick(M.tick, words.talking || filmed || !live(), input.heldFor('parry')); tells(); } keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
