@@ -29,6 +29,7 @@ export const pack = (all: readonly Source[]): Float32Array => Float32Array.from(
  *  there is no light at all; `rim`: so much of the light behind him runs along his outline; `least`: and so many times the shade's floor along it, where nothing shines behind him */
 export const FOLK = { fill: .6, floor: .8, rim: 4, least: .8 } as const;
 /** and in a talk or a film, whose faces were each lit by hand: as good as nothing but the old floor */ export const FILMED = { fill: 0, floor: .3, rim: 0, least: 0 } as const;
+/** so much light of the lamps near a body, and its fill and floor begin to give way; so much, and they are gone. In a talk or a film (`filmed`, the third number) the floor stays: its faces were lit by hand, floor and all */ export const YIELDS = [4, 16] as const;
 /** fill, floor, rim, least: 0 in a street, 1 in a talk or a film */ export const folkAt = (much: number): [number, number, number, number] => (['fill', 'floor', 'rim', 'least'] as const).map((k) => FOLK[k] + (FILMED[k] - FOLK[k]) * much) as [number, number, number, number];
 /** (by its strongest colour: by its brightness navy counts as next to nothing, and shone like paint) cloth this dark still shows half of that light, so a black hat has a shape and white linen gets hardly more */ const DYED = .06; /** and this part of what falls on them, for the darkest cloth (none where there is no fill: in talks and films) */ const DYES = .18;
 /** what is left of the light from everywhere on the side turned away from the lamp beside him */ const AWAY = .35;
@@ -42,16 +43,16 @@ const cornerAir = (plain: NonNullable<CityLight['plain']>, p: N, /** a body of f
 class CityLightNode extends (THREE as N).AnalyticLightNode {
   static get type(): string { return 'CityLightNode'; }
   setup(builder: N): void {
-    let outline: N = null, even: N = null, extra: N = null; const from: N = vec4(0).toVar(), burns: N = vec3(0).toVar(), guest = !!builder.material?.userData.guest, { plain } = (this as N).light as CityLight; const { grids, near, sky, ground, gain, thrown, round, shine, lift, fill, wide, shade, parts, mirrored, folk } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
+    let outline: N = null, even: N = null, extra: N = null, filled: N = null; const from: N = vec4(0).toVar(), burns: N = vec3(0).toVar(), guest = !!builder.material?.userData.guest, { plain } = (this as N).light as CityLight; const { grids, near, sky, ground, gain, thrown, round, shine, lift, fill, wide, shade, parts, mirrored, folk } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
     context.reflectedLight.directDiffuse.toStack(); context.reflectedLight.directSpecular.toStack();
     if (parts.grid) {
       const g = grids.read(p, n), up: N = n.y.mul(0.5).add(0.5), all: N = mix(ground, sky, up).mul(mix(g.sky, sqrt(max(g.sky, 0)), (fill as N).mul(.5)).mul((lift as N).x).add((lift as N).y).add((fill as N).mul(.05)));
       const here: N = g.lamps.mul(near.rest(p)).mul(gain).add(g.bounce.mul(thrown)).add(g.back.mul(round)).add(all);
       // (between two districts the walls stand in the plain city's own light, and only in that. Whoever stands before them gets as much of it as they do: he had none, and was a black hole before a pale wall)
-      const side4: N = guest && plain ? cornerAir(plain, p, !!builder.isFlatShading()) : null, comes: N = guest && plain ? here.add(max(plain.falls({ lamps: side4.xyz, open: side4.w }, n).mul((folk as N).x).mul(clamp((sky as N).b.mul(4), 0, 1)).sub(here), 0)).toVar() : here;
+      const side4: N = guest && plain ? cornerAir(plain, p, !!builder.isFlatShading()) : null, more: N = guest && plain ? max(plain.falls({ lamps: side4.xyz, open: side4.w }, n).mul((folk as N).x).mul(clamp((sky as N).b.mul(4), 0, 1)).sub(here), 0).toVar() : null, comes: N = more ? here.add(more).toVar() : here;
       // (the darkest a thing may look, whatever its colour and whatever falls on it: cool, a little less from below and on every second side, or a corner has no edge. In a room the sky is 0, and this with it)
       const grey: N = vec3(.3, .55, .15), own: N = dot((diffuseColor as N).rgb, grey), none: N = smoothstep(0, DARKEST, dot(comes, grey).mul(own)).oneMinus(), outside: N = clamp((sky as N).b.mul(4), 0, 1), side: N = n.y.mul(.2).add(n.x.mul(.16)).add(n.z.mul(.09)).add(.8);
-      if (guest) even = comes; else context.irradiance.addAssign(comes);
+      if (guest) { even = more ? here : comes; filled = more; } else context.irradiance.addAssign(comes);
       // (laid on as if a lamp threw it: soaked ground lets hardly any of the sky in, and stayed black)
       if (!guest) context.reflectedLight.directDiffuse.addAssign((shade as N).mul(none).mul(outside).mul(side).div(own.add(.03)).mul((diffuseColor as N).rgb).div(Math.PI));
       // what a wet face mirrors when no true mirror is there: the light of the air along the way it looks, soft
@@ -78,7 +79,9 @@ class CityLightNode extends (THREE as N).AnalyticLightNode {
     //  lamps all round, nothing changes)
     if (even) {
       const long: N = length(from.xyz), one: N = long.div(from.w.add(1e-3)).mul(smoothstep(.05, .6, from.w)), lit: N = mix(float(1), mix(float(AWAY), 1, smoothstep(-.55, .5, dot(n, from.xyz.div(long.add(1e-3))))), one).toVar();
-      context.irradiance.addAssign(even.mul(lit)); if (extra) context.reflectedLight.directDiffuse.addAssign(extra.mul(lit));
+      // (and what he is given against the dark gives way to the lamps that really stand by him: laid on top of them he was pale in the middle of a lit market, 25 December 2026)
+      const y: N = (this as N).light.yields, gives: N = smoothstep(y.x, y.y, from.w).oneMinus().toVar();
+      context.irradiance.addAssign((filled ? even.add(filled.mul(gives)) : even).mul(lit)); if (extra) context.reflectedLight.directDiffuse.addAssign(extra.mul(max(gives, y.z)).mul(lit));
     }
     // (among twenty lamps their edges burnt white: together they give no more than MOST. And a small figure is all edge)
     if (outline) context.reflectedLight.directSpecular.addAssign(burns.div(max(max(burns.r, burns.g), burns.b).div(MOST).add(1)).mul(smoothstep(20, 5, length(p.sub(cameraPosition))).mul(.88).add(.12)));
@@ -109,7 +112,8 @@ export class CityLight extends THREE.Light {
    *  `falls`: what of it falls on a face that looks along `n`. Bodies read it once a corner, a step out along their own roundness, so that each side has the light of its side */
   plain: { air(p: N): { lamps: N; open: N }; falls(air: { lamps: N; open: N }, n: N): N } | null = null;
   /** what falls on people beside the lamps, wherever they stand (FOLK): fill, floor, rim, least rim */ readonly folk = common(new THREE.Vector4(...folkAt(0)));
-  /** 0: a street; 1: a talk or a film (FILMED) */ filmed(much: number): void { (this.folk.value as THREE.Vector4).set(...folkAt(much)); }
+  /** when they give way to the lamps beside somebody (YIELDS) */ readonly yields = common(new THREE.Vector3(...YIELDS, 0));
+  /** 0: a street; 1: a talk or a film (FILMED) */ filmed(much: number): void { (this.folk.value as THREE.Vector4).set(...folkAt(much)); (this.yields.value as THREE.Vector3).z = much; }
   /** at least so much of the sky at this hour (hour-light.ts), whatever the eye is used to */
   least = 0;
   /** 0 by evening and night, 1 in full day: more sky gets in where only a little of it is seen, as under an awning or in the front of a shop. The open ground gains nothing.
