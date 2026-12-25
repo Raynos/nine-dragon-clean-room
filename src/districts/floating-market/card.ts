@@ -18,6 +18,6 @@ export const card: Card = {
   unpainted: [box(-38.2, 9, STREET - .1, STREET + 3.9, -112, -70.8), box(-37.4, -18.6, STREET - .1, 80, -85.6, -78.6), box(-11.6, -2.2, STREET - .1, 80, -96.2, -78.6), box(-20.6, -10.6, STREET - .1, 80, -105, -91.4)],
   joins: [{ at: { x: -38.3, y: Y, z: -77 }, to: 'riverside' }],
   spots: {
-    stop: spot(-36.2, -76.2, 90), /** where he gets up after he was beaten */ rise: spot(-33.6, -76.4, 90), door: spot(-34.4, -82.1, -90, Y + 1.15), way: spot(-7.8, -80.4, 180, DECK), north: spot(-17.4, -107.4, 180), kitchen: spot(-16.8, -99.2, -90, DECK), 'find 1': spot(6.4, -99.8, 90), 'find 2': spot(-1.4, -102.6, 180, DECK),
+    stop: spot(-34.2, -76.7, 90), /** where he gets up after he was beaten */ rise: spot(-33.6, -76.4, 90), door: spot(-34.4, -82.1, -90, Y + 1.15), way: spot(-7.8, -80.4, 180, DECK), north: spot(-17.4, -107.4, 180), kitchen: spot(-16.8, -99.2, -90, DECK), 'find 1': spot(6.4, -99.8, 90), 'find 2': spot(-1.4, -102.6, 180, DECK),
   },
 };

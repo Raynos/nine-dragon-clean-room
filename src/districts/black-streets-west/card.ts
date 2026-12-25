@@ -12,7 +12,7 @@ export const card: Card = {
   id: 'black-streets-west', partOf: 'black-streets', number: 12, name: 'Black Streets', open: true, stops: { stop: 'Lamp Bank' },
   box: BANK, walk: [BANK, SPAN], joins: [{ at: { x: BRIDGE.east + .3, y: Y, z: (BRIDGE.z0 + BRIDGE.z1) / 2 }, to: 'black-streets' }],
   spots: {
-    stop: spot(9, 3.6, 2.2, 180), /** where he gets up after he was beaten */ rise: spot(10, 3.6, 2.4, 90), contract: spot(10, 1, 2.2, -90),
+    stop: spot(9, 3.6, 2.2, 105), /** where he gets up after he was beaten */ rise: spot(10, 3.6, 2.4, 90), contract: spot(10, 1, 2.2, -90),
     tea: spot(12, 6.7, 3.6, 0), 'tea-keeper': spot(12, 6.7, 5.7, 180), trader: spot(8, 4.6, 3.5, 0), 'trader-keeper': spot(8, 4.6, 5.6, 180),
     camp: spot(5, 4.4, 2.8, -90), river: spot(13, 6.4, 7.7, 0), down: spot(9, 2.6, 5.6, -60), 'find 1': spot(5, 3.4, 5.3, 180), 'find 2': spot(14, 1.6, 7, 180), 'find 3': spot(5, 2, 2.5, 90),
   },

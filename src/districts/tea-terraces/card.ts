@@ -13,7 +13,7 @@ export const card: Card = {
   box: { min: { x: 205, y: FLOOR[4] - 1.5, z: -28.6 }, max: { x: 250, y: NEST.y + 5, z: 30 } }, walk: [{ min: { x: 205, y: FLOOR[4] - 1.5, z: -28.6 }, max: { x: 250, y: NEST.y + 5, z: 30 } }],
   ways: [], joins: [{ at: { x: gate[0], y: gate[1], z: gate[2] }, to: 'cloud-gardens' }],
   spots: {
-    stop: spot(deck(0, 5), 0, 1.6, 0), rise: spot(deck(0, 5), 0, 1.6, 0), board: spot(deck(0, 6), 1.2, 1, 0),
+    /* (along the terrace: straight out, its own balustrade hid him from the waist down) */ stop: spot(deck(0, 5), 0, 1.6, 60), rise: spot(deck(0, 5), 0, 1.6, 0), board: spot(deck(0, 6), 1.2, 1, 0),
     tea: spot(room(7), .3, -1.35, 180), 'tea-keeper': spot(room(7), .3, -2.72, 0), noodles: spot(room(5), .3, -1.35, 180), 'noodles-keeper': spot(room(5), .3, -2.72, 0), smith: spot(room(6), .3, -1.35, 180), 'smith-keeper': spot(room(6), .3, -2.72, 0),
     taste: spot(room(0), .3, -1.35, 180), camp: spot(deck(2, 6), 0, 2, -90), foreman: spot(deck(3, 5), 1.2, 2.4, -90), sun: spot(at(97, R[4] - .8, FLOOR[4]), 0, 0, 180), nest: spot(NEST, -.35, -.95, 90), pond: spot(at(WATER, R[4] - POND.out - 4, FLOOR[4]), 0, 0, 180),
     'find 1': spot(room(0), -1.1, -2.8, 90), 'find 2': spot(NEST, .7, -.7, 0), 'find 3': spot(deck(1, MANY[1] - 1), 1.7, 2.6, -90), 'find 4': spot(PLACE, 3.5, 8.6, 0), 'find 5': spot(deck(0, MANY[0] - 1), 1.7, 2.6, -90), loft: spot(LOFT, 0, 0, 0),

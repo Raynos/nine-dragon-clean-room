@@ -9,5 +9,5 @@ export const card: Card = {
   ...(STANDS ? { open: true } : { waits: true }), id: 'low-road', partOf: 'riverside', number: 10, name: 'Riverside', stops: { stop: 'The Tower\'s Foot' },
   box: { min: { x: BANK.x, y: Y - 1.5, z: 43.6 }, max: { x: EAST.x, y: Y + 9, z: 71 } }, walk: [{ min: { x: BANK.x - .4, y: Y - 1.5, z: 43 }, max: { x: EAST.x + .4, y: Y + 9, z: 72 } }],
   ways: [{ at: { x: BANK.x, y: Y, z: BANK.z }, facing: -Math.PI / 2, wide: BANK.wide, high: 3.4, over: 5, to: 'river-bank' }, { at: { x: EAST.x, y: Y, z: EAST.z }, facing: Math.PI / 2, wide: EAST.wide, high: 3.4, over: 5, to: 'drowned-market' }],
-  spots: { /** where he gets up after he was beaten */ rise: spot(-36, 48.8, 90), stop: spot(-29, 50.6, 80), middle: spot(4, 59, 90), camp: spot(CAMP.x, CAMP.z, 180), view: spot(-13.6, 63.4, 172), 'find 1': spot(-9.8, 68, 0), 'find 2': spot(79.6, 47.4, 0) },
+  spots: { /** where he gets up after he was beaten */ rise: spot(-36, 48.8, 90), stop: spot(-27, 50.9, 90), middle: spot(4, 59, 90), camp: spot(CAMP.x, CAMP.z, 180), view: spot(-13.6, 63.4, 172), 'find 1': spot(-9.8, 68, 0), 'find 2': spot(79.6, 47.4, 0) },
 };

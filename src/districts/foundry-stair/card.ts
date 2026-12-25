@@ -13,7 +13,7 @@ export const card: Card = {
   covers: stair,
   ways: [{ at: { x: -199.9, y: 109.6, z: 190.4 }, facing: TO.east * RAD, wide: 2.8, high: 2.6, over: 2, to: 'the-arches' }, { at: { x: GATE.x, y: Y, z: (GATE.z0 + GATE.z1) / 2 }, facing: 90 * RAD, wide: 3.8, high: 2.6, over: 3, to: 'yard-stair' }],
   spots: {
-    stop: spot(-186.4, 196.6, 0), /** where he gets up after he was beaten */ rise: spot(-187, 187, 0), camp: spot(-179.6, 214.6, -90), valley: up(0, 13, -2.6, TO.east), 'find 1': spot(-171, 207.4, 135), 'find 2': up(1, 9.6, 6.2, TO.north), 'find 3': spot(-183.4, 181.6, 45), fires: up(1, 13, 3, TO.east),
+    /* (past the wall's great pillar, which took a third of what he saw as he arrived) */ stop: spot(-186.4, 201.6, 0), /** where he gets up after he was beaten */ rise: spot(-187, 187, 0), camp: spot(-179.6, 214.6, -90), valley: up(0, 13, -2.6, TO.east), 'find 1': spot(-171, 207.4, 135), 'find 2': up(1, 9.6, 6.2, TO.north), 'find 3': spot(-183.4, 181.6, 45), fires: up(1, 13, 3, TO.east),
     noodles: spot(westAt(200) + 3, 200, -90), 'noodles-keeper': spot(westAt(200) + .7, 200, 90),
   },
 };

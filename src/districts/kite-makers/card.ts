@@ -12,6 +12,8 @@ export const card: Card = {
   box: box(164.5, 204.8, 388, 415.5, -242.2, -178.4), walk: [box(165.5, 204.6, 389.5, 415, -241.8, -178.4)],
   // the shed at the street's corner, and the roof on posts beyond it: there the flying ground is
   gone: [box(177.5, 187, 394.8, 400.8, -236.4, -224.8), box(184.9, 209, 394.5, 402, -242.3, -228.1)],
+  // (a basin of the plan, whose rim nobody ever drew: its water lay bare on the flying ground)
+  covers: [box(194, 194.5, 395.2, 395.3, -235.3, -234.7)],
   // walls between shops that nobody has moved into, lamps, kerbs and crates
   unpainted: [box(166.9, 204, 395.2, 400.6, -228, -178.7)],
   floor: [...RIM, [204.6, GROUND.z0], [204.6, -222], [203, -217], [197.2, -178.4], [185, -178.4], [175, -178.6]],
