@@ -11,7 +11,7 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), mark = (x: nu
 export const SPOTS = { ladder: V(HALL.x0 + BUNKS.deep + 0.75, F, BUNKS.z0 + 3 * BUNKS.wide), top: 0.3 + (BUNKS.levels - 1) * BUNKS.high, handle: V(HALL.x1 - 0.2, F + 1.35, BOARD.z1 - 2.75), phone: V(PHONE.x, F, PHONE.z - 0.75), chair: V(CABLE.x + 1.6, F, CABLE.z + 2.4) } as const;
 
 /** where he stands in this hall when a beat begins */
-export const MARKS: Readonly<Record<string, Mark>> = { doors: mark(-64, -56, 0), phone: mark(-54.5, -51, Math.PI / 2), talk: mark(-57.5, -49.5, 0), bunks: mark(-70.8, -31, 0), ladder: mark(SPOTS.ladder.x + 1.3, SPOTS.ladder.z, -Math.PI / 2), board: mark(-58.3, SPOTS.handle.z, Math.PI / 2), cable: mark(-75.4, -37.4, Math.PI) };
+export const MARKS: Readonly<Record<string, Mark>> = { doors: mark(-64, -56, 0), phone: mark(-54.5, -51, Math.PI / 2), talk: mark(-57.5, -49.5, 0), bunks: mark(-70.8, -31, 0), ladder: mark(SPOTS.ladder.x + 1.3, SPOTS.ladder.z, -Math.PI / 2), board: mark(-58.3, SPOTS.handle.z, Math.PI / 2), /* (beside the board: nobody of the hall stands or walks there) */ asks: mark(-58.2, -26.4, 0.47), cable: mark(-75.4, -37.4, Math.PI) };
 
 /** The station's white light, 0 (only the bulbs) to 1: it comes and goes in so many seconds (first-station/look.ts turns the lamps) */
 export class White implements Extra {

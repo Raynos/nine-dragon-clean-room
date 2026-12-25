@@ -87,7 +87,7 @@ export const warm: Beat = ({ game }) => {
   return {
     get hands() { return talk ? 'none' as const : 'walk' as const; }, count: String(COUNT.all), get to() { return talk ? null : STAIR.wall; }, skip() { if (talk) talk.skip?.(); else t = 9; }, draw: (dt, k) => talk?.draw?.(dt, k), lens: (dt) => talk?.lens?.(dt) ?? null,
     tick(dt) {
-      if (done) return 'done'; t += dt; if (!talk) { if (t > 4) { c.rules = false; c.lamp.out(); game.sound('lantern_pop', game.hero.pos); talk = among(game, 'warm-wall', { 'mrs-au': voice(au, 1.42) }, { first: 'mrs-au', lens: (l) => (l === 'no' ? shot(V(STAIR.wall.x - 1.6, STAIR.y + 1.5, STAIR.z + 1.1), V(game.hero.pos.x + 0.2, STAIR.y + 1.3, STAIR.wall.z + 0.5), 46) : null) }); } return 'on'; }
+      if (done) return 'done'; t += dt; if (!talk) { if (t > 4) { c.rules = false; c.lamp.out(); game.sound('lantern_pop', game.hero.pos); talk = among(game, 'warm-wall', { 'mrs-au': voice(au, 1.42) }, { first: 'mrs-au', lens: (l) => (l === 'no' ? shot(V(STAIR.wall.x - 1.6, STAIR.y + 1.5, STAIR.z + 1.1), V(game.hero.pos.x + 0.2, STAIR.y + 1.3, STAIR.wall.z + 0.5), 46) : null), /* (what is left of the day down the stair, low, so that it comes in under his hat) */ light: (_, who) => (who === 'tao' ? { much: 0.3, up: -0.15 } : null) }); } return 'on'; }
       const r = talk.tick(dt); if (r !== 'on') done = true; return r;
     }, stop() { talk?.stop(); game.extras.delete(au); au.stop(); },
   } as Playing;

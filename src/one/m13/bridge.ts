@@ -96,7 +96,7 @@ export const relay: Beat = ({ game, fresh }) => {
   return { hands: 'walk', to, skip() { game.put('relay'); }, tick() { falls(game, 'start'); return flat(game.hero.pos, to) < 1.3 ? 'done' : 'on'; }, stop() { w.looks = null; } } as Playing;
 };
 /** She needs two minutes */
-export const ten: Beat = ({ game, fresh }) => { if (fresh) game.put('relay'); film(game); return among(game, 'm13/ten', { 'foreman-wu': wu(game) }, 'foreman-wu'); };
+export const ten: Beat = ({ game, fresh }) => { if (fresh) game.put('relay'); film(game); return among(game, 'm13/ten', { 'foreman-wu': wu(game) }, 'foreman-wu', 'tao', /* (he stands against the sky; what the great screen beside him throws back lies on his face, from the front and low) */ (who) => (who === 'tao' ? { much: 1.1, up: -0.12 } : null)); };
 const LINE: Readonly<Record<Side, string>> = { left: 'left', behind: 'behind', head: 'head' };
 /** Two minutes for Wu, in the projector's light */
 export const beam: Beat = ({ game, fresh, tries }) => {

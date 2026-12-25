@@ -3,6 +3,7 @@
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { hash2 } from '../../core/rng';
+import { films } from '../../game/talk-view';
 import { says } from '../cabin';
 import { Crowd4, type Sits } from '../m4/crowd';
 import { flat, once, shot } from '../m2/talks';
@@ -14,9 +15,10 @@ import { RIVER, V } from './river';
 /** somebody in a talk of several */
 export interface Voice { readonly pos: Vec; /** how high his eyes are over his feet (m) */ eyes: number; looks?: (() => Vec | null) | null; speaks?: (() => boolean) | null }
 /** A talk of several: whoever has the word is in the picture, from beside the one he speaks to. `them`: by their names in the talk */
-export function among(game: Game, id: string, them: Readonly<Record<string, Voice>>, o: { /** the one he turns to when nobody else has spoken yet */ first: string; /** another picture for that line */ lens?(line: string): Lens | null; line?(now: string): void }): Playing {
+export function among(game: Game, id: string, them: Readonly<Record<string, Voice>>, o: { /** the one he turns to when nobody else has spoken yet */ first: string; /** another picture for that line */ lens?(line: string): Lens | null; line?(now: string): void; /** how much of the talk's lamp there is in that line, and how high over their eyes it hangs; `on`: somebody else's face than the speaker's */ light?(line: string | null, who: string): { much: number; up?: number; on?: string } | null }): Playing {
   const talk = game.talk(`m11/${id}`), quest = `m11/${id}`, his: Voice = { pos: game.hero.pos, eyes: 1.6 }; let last = o.first, other = o.first, was: string | null = null;
   for (const [name, v] of Object.entries(them)) { v.looks = () => (last === name ? game.hero.pos : (them[last] ?? his).pos); v.speaks = () => last === name && !!game.line; }
+  const lit = (l: Lens): Lens => { if (!o.light) return l; const k = o.light(was, last), a = them[k?.on ?? last] ?? { ...his, pos: game.hero.pos }; films(k && { eye: l.eye, faces: [{ x: a.pos.x, y: a.pos.y + a.eyes, z: a.pos.z }], much: k.much, ...(k.up === undefined ? {} : { up: k.up }) }, game); return l; };
   return {
     hands: 'none', skip: () => talk.skip?.(), draw: (dt, k) => talk.draw?.(dt, k),
     tick(dt) {
@@ -24,10 +26,10 @@ export function among(game: Game, id: string, them: Readonly<Record<string, Voic
       const h = game.hero, p = them[other].pos, to = Math.atan2(p.x - h.pos.x, p.z - h.pos.z), off = Math.atan2(Math.sin(to - h.facing), Math.cos(to - h.facing)); h.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); return talk.tick(dt);
     },
     lens() {
-      const own = was ? o.lens?.(was) : null; if (own) return own; const a = them[last] ?? his, b = a === his ? them[other] : his, d = Math.max(0.8, flat(a.pos, b.pos)), x = (b.pos.x - a.pos.x) / d, z = (b.pos.z - a.pos.z) / d, far = Math.max(1.5, Math.min(2.1, d * 0.85));
-      return shot(V(a.pos.x + x * far + z * 0.6, a.pos.y + a.eyes + 0.1, a.pos.z + z * far - x * 0.6), V(a.pos.x, a.pos.y + a.eyes - 0.1, a.pos.z), game.camera.aspect < 1 ? 48 : 40);
+      const own = was ? o.lens?.(was) : null; if (own) return lit(own); const a = them[last] ?? his, b = a === his ? them[other] : his, d = Math.max(0.8, flat(a.pos, b.pos)), x = (b.pos.x - a.pos.x) / d, z = (b.pos.z - a.pos.z) / d, far = Math.max(1.5, Math.min(2.1, d * 0.85));
+      return lit(shot(V(a.pos.x + x * far + z * 0.6, a.pos.y + a.eyes + 0.1, a.pos.z + z * far - x * 0.6), V(a.pos.x, a.pos.y + a.eyes - 0.1, a.pos.z), game.camera.aspect < 1 ? 48 : 40));
     },
-    stop() { talk.stop(); for (const v of Object.values(them)) v.looks = v.speaks = null; },
+    stop() { if (o.light) films(null); talk.stop(); for (const v of Object.values(them)) v.looks = v.speaks = null; },
   };
 }
 export const voice = (s: Standing, eyes: number): Voice => ({ pos: s.pos, eyes, set looks(f: Voice['looks']) { s.looks = f ?? null; }, get looks() { return s.looks; }, set speaks(f: Voice['speaks']) { s.speaks = f ?? null; }, get speaks() { return s.speaks; } });

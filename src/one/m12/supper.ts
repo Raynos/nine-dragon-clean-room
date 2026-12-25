@@ -7,6 +7,7 @@ import { FLOOR as F, TABLE } from '../../districts/first-station/where';
 import { YIP_BODY, yipThings } from '../../foes/bosses/yip-body';
 import type { GangRole } from '../../hero/gang';
 import { partsOf } from '../../yard/parts';
+import { films } from '../../game/talk-view';
 import { says } from '../cabin';
 import { flat, once, shot } from '../m2/talks';
 import { FEI, YUN } from '../m4/folk';
@@ -39,14 +40,14 @@ export const cast = once((game: Game) => {
 const turns = (game: Game, to: Vec, dt: number): void => { const { hero } = game, off = angDiff(hero.facing, Math.atan2(to.x - hero.pos.x, to.z - hero.pos.z)); hero.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); };
 
 /** A talk of several: whoever has the word is in the picture, seen from beside the one who had it before him */
-export function among(game: Game, id: string, first: Who, folk?: Partial<Record<Who, Standing>>, /** whom the first of them speaks to */ second: Who | 'tao' = 'tao'): Playing {
+export function among(game: Game, id: string, first: Who, folk?: Partial<Record<Who, Standing>>, /** whom the first of them speaks to */ second: Who | 'tao' = 'tao', o: { /** how much of the talk's lamp whoever has the word needs here, and how high over their eyes it hangs */ light?(who: Who | 'tao'): { much: number; up?: number } | null; /** seen from the other side in these lines: somebody stands where the lens would */ other?: readonly string[] } = {}): Playing {
   const talk = game.talk(`m12/${id}`), quest = `m12/${id}`, c = (folk ?? cast(game)) as Record<Who, Standing>, here = Object.entries(NAMES).filter(([, w]) => c[w]); let now: Who | 'tao' = first, before: Who | 'tao' = second;
   const at = (w: Who | 'tao'): Vec => (w === 'tao' ? game.hero.pos : c[w].pos), eyes = (w: Who | 'tao'): number => (w === 'tao' ? 1.55 : c[w].eyes);
   for (const [name, w] of here) { c[w].speaks = () => says(quest, game.line) === name; c[w].looks = () => at(now === w ? before : now); }
   return {
-    hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), draw: (dt, k) => talk.draw?.(dt, k), stop() { for (const [, w] of here) c[w].speaks = c[w].looks = null; talk.stop(); },
+    hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), draw: (dt, k) => talk.draw?.(dt, k), stop() { for (const [, w] of here) c[w].speaks = c[w].looks = null; if (o.light) films(null); talk.stop(); },
     tick(dt) { const word = says(quest, game.line), w = word === 'tao' ? 'tao' : word ? NAMES[word] : undefined; if (w && w !== now) { before = now; now = w; } turns(game, at(now === 'tao' ? before : now), dt); return talk.tick(dt); },
-    lens(): Lens { const a = at(now), b = at(before), d = Math.max(0.6, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, /* (two who sit close: from the side, or the one's back is all there is of the other) */ close = d < 1.3, far = close ? 0.55 : Math.max(1.05, Math.min(1.9, d * 0.75)), side = close ? 1.15 : 0.5, y = a.y + eyes(now); return shot({ x: a.x + x * far + z * side, y: y + 0.08, z: a.z + z * far - x * side }, { x: a.x, y: y - 0.06, z: a.z }, 40); },
+    lens(): Lens { const a = at(now), b = at(before), d = Math.max(0.6, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, /* (two who sit close: from the side, or the one's back is all there is of the other) */ close = d < 1.3, far = close ? 0.55 : Math.max(1.05, Math.min(1.9, d * 0.75)), side = (close ? 1.15 : 0.5) * (game.line && o.other?.includes(game.line) ? -1 : 1), y = a.y + eyes(now), l = shot({ x: a.x + x * far + z * side, y: y + 0.08, z: a.z + z * far - x * side }, { x: a.x, y: y - 0.06, z: a.z }, 40), lit = o.light?.(now); if (o.light) films(lit ? { eye: l.eye, faces: [{ x: a.x, y, z: a.z }], ...lit } : null, game); return l; },
   };
 }
 /** A talk beside what the beat wants, for whoever walks up to it and presses: nothing waits for it, the arrow doesn't show it, and it is there once */
@@ -69,7 +70,7 @@ export const STAY = { wen: { x: SPOTS.chair.x + 0.9, y: F, z: SPOTS.chair.z + 0.
 export const BY = { wen: { at: V(SPOTS.chair.x + 0.8, F + 0.03, SPOTS.chair.z + 2), facing: P }, yip: { at: V(TABLE.rows[1] - 0.3, F + 0.03, TABLE.lengths[0][0] - 0.8), facing: 0 } } as const satisfies Record<string, Mark>;
 
 /** a talk by itself, with these people in these places */
-const scene = (id: string, first: Who, mark: string, at: Parameters<ReturnType<typeof cast>['only']>[0], more: { k?: number; second?: Who; begins?(game: Game): void } = {}): Beat => ({ game }) => { game.put(mark); game.light.reset(); white(game).put(more.k ?? 1); cast(game).only(at); more.begins?.(game); return among(game, id, first, undefined, more.second); };
+const scene = (id: string, first: Who, mark: string, at: Parameters<ReturnType<typeof cast>['only']>[0], more: { k?: number; second?: Who; begins?(game: Game): void; light?(who: Who | 'tao'): { much: number; up?: number } | null } = {}): Beat => ({ game }) => { game.put(mark); game.light.reset(); white(game).put(more.k ?? 1); cast(game).only(at); more.begins?.(game); return among(game, id, first, undefined, more.second, more.light ? { light: more.light } : {}); };
 /** he walks there, and then they talk */
 function goesTo(game: Game, to: Vec, near: number, then: () => Playing, o: { word?: string; pressed?(): void } = {}): Playing & { to: Vec } {
   let talk: Playing | null = null; const here = (): boolean => flat(game.hero.pos, to) < near && Math.abs(game.hero.pos.y - to.y) < 1.5, go = (): void => { if (talk) return; o.pressed?.(); talk = then(); };
@@ -84,7 +85,7 @@ export const doors: Beat = ({ game }) => {
     get hands() { return talk || t < 5 ? 'none' as const : 'walk' as const; }, skip() { if (talk) talk.skip?.(); else { t = Math.max(t, 15); } }, draw: (dt, k) => talk?.draw?.(dt, k),
     tick(dt) {
       if (talk) return talk.tick(dt); t += dt; const h = game.hero.pos; if (!up && t > 5 && (t > 15 || flat(h, from) > 0.4)) { up = true; c.bowl.visible = true; c.woman.looks = () => h; c.woman.goes(h.x + 0.35, h.z + 1.05, P, 1.6); }
-      if (up) { const w = c.woman, s = Math.sin(w.facing), k = Math.cos(w.facing); c.bowl.position.set(w.pos.x + s * 0.34, F + 1.02, w.pos.z + k * 0.34); if (!w.walking) { c.kit.put(h.x - 0.85, h.z - 0.75, 0); talk = among(game, 'soup', 'woman'); } } return 'on';
+      if (up) { const w = c.woman, s = Math.sin(w.facing), k = Math.cos(w.facing); c.bowl.position.set(w.pos.x + s * 0.34, F + 1.02, w.pos.z + k * 0.34); if (!w.walking) { c.kit.put(h.x - 0.85, h.z - 0.75, 0); talk = among(game, 'soup', 'woman', undefined, 'tao', { /* (Kit stands behind him: from this side it looked through his scarf) */ other: ['what'] }); } } return 'on';
     },
     lens(dt) { if (talk) return talk.lens?.(dt) ?? null; if (t >= 5) return null; const k = Math.min(1, t / 4.2), e = k * k * (3 - 2 * k); /* (out between the piers, and up over the first tables) */ return shot(V(-64.5 - 3 * e, F + 1.8 + 2.7 * e, -58 + 11.5 * e), V(-66 - 1.5 * e, F + 1.2, -40 + 12 * e), 50 + 8 * e); },
     stop() { talk?.stop(); c.bowl.visible = false; },
@@ -113,7 +114,7 @@ export const telephone: Beat = ({ game }) => {
     stop() { end?.(); },
   };
 };
-export const oneMan = scene('one-man', 'yip', 'talk', { yip: [-55.9, -49.4, -P / 2], kit: [-58.3, -50.3, 0.6], 'mrs-au': [-58.6, -48.1, 1.5], woman: [-57.2, -47.6, P], wen: [-56.2, -47.9, -2.4] }, { k: 0 });
+export const oneMan = scene('one-man', 'yip', 'talk', { yip: [-55.9, -49.4, -P / 2], kit: [-58.3, -50.3, 0.6], 'mrs-au': [-58.6, -48.1, 1.5], woman: [-57.2, -47.6, P], wen: [-56.2, -47.9, -2.4] }, { k: 0, /* one lamp for the whole talk, from the tables beside them */ light: (who) => (who === 'tao' ? null : { much: 0.3, up: 0.1 }) });
 
 /** C9, the two shots that belong here. The white light comes, pier by pier, over the tables; and somewhere else a needle that has always lain at nothing goes round and stops at ten */
 export const LIGHT = { dial: 4.4, lifts: 5.1, ten: 7, turns: 6.2, over: 8.6 } as const;
@@ -130,7 +131,7 @@ export const light: Beat = ({ game }) => {
   } as Playing;
 };
 /** Wen in the new light, with the doors behind him open to the wheels */
-export const running = scene('running', 'wen', 'doors', { wen: [-64.55, -54.5, P] });
+export const running = scene('running', 'wen', 'doors', { wen: [-64.55, -54.5, P] }, { /* the new light, thrown back by the tables */ light: (who) => (who === 'wen' ? { much: 0.35, up: 0 } : null) });
 /** Right at the top one small lamp is on. She has climbed everything in this city, and she isn't climbing this */
 export const bunks: Beat = ({ game, fresh }) => {
   if (fresh) game.put('bunks'); game.light.reset(); white(game).put(1); const c = cast(game), { ladder, top } = SPOTS; c.only({ yun: [ladder.x, ladder.z, -P / 2], bo: [ladder.x - 1.25, ladder.z + 0.35, P / 2, top] }); c.yun.looks = () => V(ladder.x - 0.7, F + top, ladder.z); c.bo.st.mode = 'sit'; c.bo.st.seat = 0.1; let climbs = -1;
@@ -144,7 +145,7 @@ export const bunks: Beat = ({ game, fresh }) => {
 export const tookAges = scene('took-ages', 'bo', 'ladder', { yun: [SPOTS.ladder.x - 0.5, SPOTS.ladder.z, -P / 2, SPOTS.top - 0.75], bo: [SPOTS.ladder.x - 1.25, SPOTS.ladder.z + 0.35, P / 2, SPOTS.top], fei: [SPOTS.ladder.x + 0.7, SPOTS.ladder.z + 1.1, P] }, { second: 'yun', begins(game) { const { bo } = cast(game); bo.st.mode = 'sit'; bo.st.seat = 0.1; } });
 
 const WEN = [SPOTS.handle.x - 1.15, SPOTS.handle.z - 1.35, 0.6] as const;
-export const wen: Beat = ({ game, fresh }) => { if (fresh) game.put('ladder'); game.light.reset(); white(game).put(1); const b = board(game); b.lamps = 1; b.down = b.pilot = 0; cast(game).only({ wen: WEN }); return goesTo(game, V(SPOTS.handle.x - 2, F, SPOTS.handle.z), 2.2, () => among(game, 'one-ward', 'wen')); };
+export const wen: Beat = ({ game, fresh }) => { if (fresh) game.put('ladder'); game.light.reset(); white(game).put(1); const b = board(game); b.lamps = 1; b.down = b.pilot = 0; cast(game).only({ wen: WEN }); return goesTo(game, V(SPOTS.handle.x - 2, F, SPOTS.handle.z), 2.2, () => { /* (wherever he came to a stop, a pillar or a reader of the notices could stand between) */ game.put('asks'); return among(game, 'one-ward', 'wen'); }); };
 /** The handle is his, and nobody explains. First with all forty on it: she throws it back at him. Then with nothing on it, held down till she has leant into it */
 export const HOLDS = 5;
 export const lamps: Beat = ({ game, fresh }) => {
@@ -166,7 +167,7 @@ export const lamps: Beat = ({ game, fresh }) => {
 };
 export const fiveSeconds = scene('five-seconds', 'wen', 'board', { wen: WEN }, { begins(game) { const b = board(game); b.lamps = b.pilot = b.down = 1; } });
 /** the foot of the cable, and the chair */
-export const cable: Beat = ({ game, fresh }) => { if (fresh) game.put('board'); game.light.reset(); white(game).put(1); const { chair } = SPOTS; cast(game).only({ wen: [chair.x + 0.9, chair.z + 0.5, 0.2], fei: [chair.x + 2.4, chair.z + 1.9, -2.2], yun: [chair.x + 3.3, chair.z + 0.5, -1.8] }); return goesTo(game, V(chair.x + 0.8, F, chair.z + 2), 2, () => {
+export const cable: Beat = ({ game, fresh }) => { if (fresh) game.put('board'); game.light.reset(); white(game).put(1); const { chair } = SPOTS; cast(game).only({ wen: [chair.x + 0.9, chair.z + 0.5, 0.2], fei: [chair.x + 2.4, chair.z + 1.9, -2.2], /* (on the open side: by the pier the coats hung before her) */ yun: [chair.x + 1.3, chair.z + 3.3, -2.9] }); return goesTo(game, V(chair.x + 0.8, F, chair.z + 2), 2, () => {
   // (what he speaks of is in the picture: the chair and the dial, and then the cable, up until the light stops)
   game.put('cable'); const talk = among(game, 'cable', 'wen'), { x, z } = chair, show: Readonly<Record<string, Lens>> = { bowls: shot(V(x + 2.7, F + 1.45, z + 1.8), V(x - 1.9, F + 1.1, z - 0.3), 44), switch: shot(V(x + 1.4, F + 1.5, z + 1.2), V(x - 1.6, F + 13, z - 2.4), 62) };
   return { ...talk, skip: () => talk.skip?.(), lens: (dt) => show[game.line ?? ''] ?? talk.lens?.(dt) ?? null };
