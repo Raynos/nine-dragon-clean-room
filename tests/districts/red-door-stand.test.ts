@@ -1,11 +1,11 @@
-// Between the playbill stand and the theatre's steps lay a gap one body wide, and the arrow pointed through the stand's end: whoever came down off the wall's base there hung for 75 s, at mission 4's very beginning
+// Between a playbill stand and the theatre's steps lay a gap one body wide, and the arrow pointed through the stand's end: whoever came down off the wall's base there hung for 75 s, at mission 4's very beginning. The stand is gone, and this holds the corner free
 // (24 December 2026). With the city's own solids, wherever the city's file is there.
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, it } from 'vitest';
 import now from '../../pages/city/now.json';
 import places from '../../pages/city/places.json';
-import { inCity, STOOP } from '../../src/districts/red-door/doorway';
+import { besideSteps, inCity, STOOP } from '../../src/districts/red-door/doorway';
 import { shapes } from '../../src/districts/red-door/shapes';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
@@ -13,12 +13,18 @@ import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
 import { builtCity, type Packed } from '../../src/page/city-file';
+import { Mmo } from '../../src/mmo/state';
+import { Ways } from '../../src/ways/bundle';
+import { TileNav } from '../../src/ways/nav';
+import { Wide } from '../../src/ways/wide';
 import { EVERY } from '../../src/zone/city/district';
+import { shuts } from '../../src/zone/city/edge';
 import { unpackLand } from '../../src/zone/city/land';
 import { undress } from '../../src/zone/city/undress';
+import part from '../../src/zone/open/road';
 
 const path = `.vite/films/${now.file.split('/').pop()!}`;
-it.skipIf(!existsSync(path))('whoever comes down between the playbill stand and the steps walks away towards the street', async () => {
+it.skipIf(!existsSync(path))('whoever comes down in the corner beside the theatre\'s steps walks away towards the street', async () => {
   const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file, EVERY); const near = (b: Solid): boolean => Math.hypot(b.x - 168.5, b.z - 46.5) < Math.hypot(b.hx, b.hz) + 6 && b.y + b.hy > 190 && b.y - b.hy < 197;
   const solids = [...(builtCity(file, places as never).geo.solids as Solid[]), ...shapes({ phone: false }).ground.solids, ...STOOP.map((b) => ({ ...inCity(b), tone: 'wall' }) as Solid)].filter((b) => !b.edge && near(b)), place = new Place(await Physics.create(), { solids, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 192, z: 0 } });
   for (const [, tris] of unpackLand(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/land/${now.city}.land`))).buffer)) place.phys.addStatic([], tris); place.phys.step(); place.phys.refreshQueries(); const held: string[] = []; let spots = 0;
@@ -27,4 +33,19 @@ it.skipIf(!existsSync(path))('whoever comes down between the playbill stand and 
     const hero = new Climber(place, { x, y: 192.9, z }, 0); runs(hero, null, .8); const at = { ...hero.pos }; if (at.y > 192.3) continue; spots++; if (!runs(hero, STREET, 4)) held.push(`${at.x.toFixed(2)} ${at.z.toFixed(2)}, stands at ${hero.pos.x.toFixed(2)} ${hero.pos.z.toFixed(2)}`);
   }
   expect(spots).toBeGreaterThan(10); expect(held, `${held.length} of ${spots}`).toEqual([]);
+}, 120_000);
+// (and by nothing but the arrow: it pointed through the low wall from his very first spot, and on the way home through the other one)
+it.skipIf(!existsSync(path))('the arrow leads him round the steps\' low walls and out of the corner beside them', async () => {
+  const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file, EVERY); const near = (b: Solid): boolean => Math.hypot(b.x - 166, b.z - 42) < Math.hypot(b.hx, b.hz) + 22 && b.y + b.hy > 190 && b.y - b.hy < 197, set = shapes({ phone: false }).ground.solids.filter((b) => !b.edge && near(b));
+  const solids = [...(builtCity(file, places as never).geo.solids as Solid[]).filter((b) => !b.edge && near(b)), ...set, ...STOOP.map((b) => ({ ...inCity(b), tone: 'wall' }) as Solid)], place = new Place(await Physics.create(), { solids, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 192, z: 0 } }), { phys } = place;
+  for (const [, tris] of unpackLand(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/land/${now.city}.land`))).buffer)) phys.addStatic([], tris); phys.step(); phys.refreshQueries();
+  const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${now.city}.ways`))).buffer), all = new TileNav(), own = new TileNav(); for (const id of ways.ids) { const t = ways.tile(id); if (t) all.put(id, t); all.gates(id, ways.gates(id)); }
+  for (const b of set) { const { min, max, on, core } = shuts(b); if (max.y > min.y) own.close(min, max, '', on, core); } besideSteps(own); const HOME = [169.7, 192.4, 48.8] as const, UP = [160.5, 192.1, 26.6] as const, held: string[] = [];
+  for (const [from, to] of [[HOME, UP], [[171.4, 192.05, 50.4], HOME], [[172.5, 192.05, 51.6], HOME], ...[[168.2, 45.3], [168.4, 45.1], [168.9, 45.1], [169.5, 45.4], [168.7, 46]].map(([x, z]) => [[x!, 192.05, z!], UP] as const)] as const) {
+    const [x, y, z] = to, goal = { x, y, z }, hero = new Climber(place, { x: from[0]!, y: from[1]!, z: from[2]! }, 0), pad = new CodePad(), mmo = new Mmo(); hero.roams = true; mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
+    for (const id of own.loaded) own.drop(id); const wide = new Wide(own, ways, 90); while (!wide.tick(hero.pos)); const run = (await part.begin({ game: { hero }, mmo, fight: { nav: { far: own, trips: all.trips }, phys }, visit: { quests: { done: () => true } } } as never))!; let t = 0;
+    for (let k = 0; t < 15 && Math.hypot(hero.pos.x - x, hero.pos.z - z) > 1.2; t += M.tick, k++) { pad.now += M.tick; if (k % 15 === 0) { while (!wide.tick(hero.pos)); run.tick!(.25); own.work(1e6); } const at = mmo.roads[0]?.at ?? goal, a = Math.atan2(at.x - hero.pos.x, at.z - hero.pos.z), look = { yaw: a + Math.PI, pitch: 0 }; if (k > 3) pad.world(Math.sin(a), Math.cos(a), look); hero.tick(pad, look); phys.step(); }
+    if (t >= 15) held.push(`${from.join(' ')}, stands at ${hero.pos.x.toFixed(1)} ${hero.pos.z.toFixed(1)}`);
+  }
+  expect(held).toEqual([]);
 }, 120_000);

@@ -11,6 +11,8 @@ import { DOORWAY, Leaves } from '../../look/terrace/leaves';
 import { turnOf } from '../../look/street/plan';
 import { Doorway } from '../../one/m3/where';
 import { TERRACE_PLAN } from './shapes';
+import { shuts } from '../../zone/city/edge';
+import type { TileNav } from '../../ways/nav';
 import states from './states.json';
 
 /** the mission in which the new leaves are hung */ export const HUNG = states.hung;
@@ -27,9 +29,10 @@ type Collider = ReturnType<Physics['addStatic']> extends { collider(i: number): 
 
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, more: Partial<BoxCol> = {}): BoxCol => ({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, ...more });
 const { half, high } = DOORWAY, { left, right, back, wall, over, box: tickets, columns } = HALL;
+/** the low wall on either side of it */ const LOW: readonly BoxCol[] = [-1, 1].map((a) => box(Math.min(a * 1.6, a * 1.9), Math.max(a * 1.6, a * 1.9), -.8, .37, .02, 2.72));
 /** The stoop as it is drawn (theatreOf in src/look/street/terrace.ts): a landing and four steps, a low wall on either side, the door's posts and the canopy */
-export const STOOP: readonly BoxCol[] = [
-  ...Array.from({ length: 5 }, (_, i) => box(-1.6, 1.6, -.8, -.14 * i - .004, 0, 1.16 + .36 * i)), ...[-1, 1].flatMap((a) => [box(Math.min(a * 1.6, a * 1.9), Math.max(a * 1.6, a * 1.9), -.8, .37, .02, 2.72), box(Math.min(a * half, a * 1.37), Math.max(a * half, a * 1.37), 0, high + .2, 0, .16)]), box(-1.47, 1.47, high, high + .26, 0, .2), box(-3.1, 3.1, 3.72, 3.9, .02, 2.5),
+export const STOOP: readonly BoxCol[] = [...LOW,
+  ...Array.from({ length: 5 }, (_, i) => box(-1.6, 1.6, -.8, -.14 * i - .004, 0, 1.16 + .36 * i)), ...[-1, 1].flatMap((a) => [box(Math.min(a * half, a * 1.37), Math.max(a * half, a * 1.37), 0, high + .2, 0, .16)]), box(-1.47, 1.47, high, high + .26, 0, .2), box(-3.1, 3.1, 3.72, 3.9, .02, 2.5),
 ];
 /** the leaves in their frame */ export const SHUT: readonly BoxCol[] = [box(-half, half, 0, high, -.09, .035)];
 /** What stands there once the wall is out of the way: the rest of it, the hall's back wall and lid, and the ticket box. (Its floor, its side walls and its columns are the city's) */
@@ -38,6 +41,9 @@ export const OPEN: readonly BoxCol[] = [box(WALL.from, -half, 0, over, wall, 0),
 const Y = new THREE.Vector3(0, 1, 0), turn = (): THREE.Quaternion => new THREE.Quaternion().setFromAxisAngle(Y, RED_DOOR.out);
 /** a box of the doorway's, in the city */
 export const inCity = (b: BoxCol): BoxCol => { const q = turn(), p = RED_DOOR.to(b.x, b.y, b.z); return { ...b, ...p, rot: { x: q.x, y: q.y, z: q.z, w: q.w } }; };
+/** The floors were felt without those two low walls, and what a district sets in later nobody tells them: the arrow pointed straight through both, at the beginning of mission 4 and on the way back to the door
+ *  (24 December 2026). `by`: to open them again */
+export const besideSteps = (nav: Pick<TileNav, 'close'>, by = 'red-door steps'): void => { for (const b of LOW) { const { min, max, on, core } = shuts({ ...inCity(b), tone: 'wall' }); nav.close(min, max, by, on, core); } };
 /** how the door is when nobody plays */ const rests = (hung: boolean): readonly (readonly [string, string])[] => (hung ? [['door', 'gone'], ['new door', '1']] : [['door', 'up'], ['new door', 'none']]);
 
 export class RedDoor {
@@ -47,7 +53,7 @@ export class RedDoor {
   private rests(): void { for (const [name, how] of rests(this.hung)) this.leaves.show(name, how); }
   shows(name: string, how: string): boolean { if (name === 'door' && how === 'rests') { this.rests(); return true; } return this.leaves.show(name, how); }
   begin(game: Game): Extra {
-    const { phys } = game.fight, { world } = phys, at = RED_DOOR.to(0, 0, 0), add = (all: readonly BoxCol[]): ReturnType<Physics['addStatic']> => phys.addStatic(all.map(inCity)), stoop = add(STOOP); let own: ReturnType<Physics['addStatic']> | null = null, was: boolean | null = null, since = Infinity; const off = new Set<Collider>();
+    const { phys } = game.fight, { world } = phys, at = RED_DOOR.to(0, 0, 0), add = (all: readonly BoxCol[]): ReturnType<Physics['addStatic']> => phys.addStatic(all.map(inCity)), stoop = add(STOOP), floors = game.fight.nav as unknown as Partial<TileNav> | undefined, told = floors?.close ? floors as TileNav : null; if (told) besideSteps(told); let own: ReturnType<Physics['addStatic']> | null = null, was: boolean | null = null, since = Infinity; const off = new Set<Collider>();
     /** Pieces of the city's by where they lie. The city comes and goes by the cell, so they are looked for again now and then */
     const plain = (all: readonly (readonly [number, number, number])[]): void => { for (const [x, y, z] of all) {
       const p = RED_DOOR.to(x, y, z), found: Collider[] = []; world.intersectionsWithPoint(p, (c) => { const q = c.translation(); if (Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z) < .06) found.push(c); return true; });
@@ -60,7 +66,7 @@ export class RedDoor {
         plain(PLAIN); if (!shut) plain(middle); else for (const c of [...off]) if (c.isValid() && Math.abs((c.halfExtents()?.x ?? 0) - (WALL.to - WALL.from) / 2) < .1) { c.setEnabled(true); off.delete(c); }
         if (shut !== was) { if (own) phys.removeBody(own); own = add(shut ? SHUT : OPEN); was = shut; }
       },
-      stop: () => { for (const c of off) if (c.isValid()) c.setEnabled(true); off.clear(); phys.removeBody(stoop); if (own) phys.removeBody(own); own = null; },
+      stop: () => { for (const c of off) if (c.isValid()) c.setEnabled(true); off.clear(); told?.open('red-door steps'); phys.removeBody(stoop); if (own) phys.removeBody(own); own = null; },
     };
   }
 }

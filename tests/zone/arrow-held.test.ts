@@ -25,6 +25,8 @@ import { unpackLand } from '../../src/zone/city/land';
 import type { Shapes } from '../../src/zone/city/shapes';
 import { undress } from '../../src/zone/city/undress';
 import part from '../../src/zone/open/road';
+import { besideSteps, inCity, STOOP } from '../../src/districts/red-door/doorway';
+import { shuts } from '../../src/zone/city/edge';
 import type { Story } from '../../src/zone/stories/story';
 
 interface Pair { at: Vec; from: Vec; to: Vec; trip: string }
@@ -36,10 +38,13 @@ const gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b
 it.skipIf(!env.HELD || !existsSync(path))('the arrow leads him against nothing solid', async () => {
   const nav = new TileNav(), ways = new Ways(zipped(env.WAYS ?? `src/zone/city/ways/${now.city}.ways`)); for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
   // everything that is solid: the city's blocks, what each open district sets in, and the land
-  const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file, EVERY); const all = [...builtCity(file, places as never).geo.solids] as Solid[], add = (more: readonly Solid[]): void => { for (const b of more) if (!b.edge) all.push(b); };
-  for (const { id, open } of EVERY) if (open) add((await SHAPES[`../../src/districts/${id}/shapes.ts`]?.())?.({ phone: false }).ground.solids ?? []); for (const get of Object.values(FLOORS)) add((await get()).floors()); for (const [f, get] of Object.entries(BODIES)) if (f.includes(`/${now.city}/`)) add((await get()).map(bodyOf));
-  const place = new Place(await Physics.create(), { solids: all, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }), { phys } = place; for (const [, tris] of unpackLand(zipped(`src/zone/city/land/${now.city}.land`))) phys.addStatic([], tris); phys.step(); phys.refreshQueries();
+  const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file, EVERY); const set: Solid[] = [], all = [...builtCity(file, places as never).geo.solids] as Solid[], add = (more: readonly Solid[]): void => { for (const b of more) if (!b.edge) all.push(b); };
+  for (const { id, open } of EVERY) if (open) { const its = ((await SHAPES[`../../src/districts/${id}/shapes.ts`]?.())?.({ phone: false }).ground.solids ?? []).filter((b) => !b.edge); set.push(...its); add(its); } for (const get of Object.values(FLOORS)) add((await get()).floors()); for (const [f, get] of Object.entries(BODIES)) if (f.includes(`/${now.city}/`)) add((await get()).map(bodyOf));
+  /* (and the low walls beside the theatre's steps, which only the page puts up) */ all.push(...STOOP.map((b) => ({ ...inCity(b), tone: 'wall' }) as Solid)); const place = new Place(await Physics.create(), { solids: all, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }), { phys } = place; for (const [, tris] of unpackLand(zipped(`src/zone/city/land/${now.city}.land`))) phys.addStatic([], tris); phys.step(); phys.refreshQueries();
   const body = new RAPIER.Capsule(0.32, M.bodyRadius - 0.02), solid = groups(0xffff, G_WORLD | G_PLATFORM), none = { x: 0, y: 0, z: 0, w: 1 }, up = M.stepHeight + .62, inside = (p: Vec): boolean => !!phys.world.intersectionWithShape({ x: p.x, y: p.y + up, z: p.z }, none, body, undefined, solid);
+  for (const id of ways.ids) nav.gates(id, ways.gates(id));
+  // (what a district sets in shuts the floors round it, as in the page: src/zone/city/open.ts)
+  const own = new TileNav(); for (const b of set) { const { min, max, on, core } = shuts(b); if (max.y > min.y) for (const n of [nav, own]) n.close(min, max, '', on, core); } if (!env.BARE) for (const n of [nav, own]) besideSteps(n);
   const pairs: Pair[] = env.AGAIN ? JSON.parse(readFileSync(env.AGAIN, 'utf8')) as Pair[] : [];
   if (!env.AGAIN) {
     const stops = EVERY.filter((c) => c.open).flatMap((c) => Object.keys(c.stops ?? {}).filter((k) => c.spots[k]).map((k) => ({ name: `${c.id}/${k}`, at: c.spots[k]!.at as Vec }))), by = (p: Vec): typeof stops => [...stops].sort((a, b) => gap(a.at, p) - gap(b.at, p)), trips: { name: string; a: Vec; b: Vec }[] = [];
@@ -48,7 +53,7 @@ it.skipIf(!env.HELD || !existsSync(path))('the arrow leads him against nothing s
     let steps = 0, touched = 0; const seen = new Set<string>();
     for (const { name, a, b } of trips) {
       const from = nav.nearest(a, 3), to = nav.nearest(b, 3), way = from && to && nav.path(from, to, 400_000); if (!from || !way || !way.length) continue; const line: (Vec & { drop?: unknown })[] = [from, ...way], fine: Vec[] = [from];
-      for (let i = 1; i < line.length; i++) { const p = line[i - 1]!, q = line[i]!, n = Math.max(1, Math.round(gap(p, q) / .5)); if (q.drop || Math.abs(q.y - p.y) > Math.hypot(q.x - p.x, q.z - p.z) * 1.6 + .5) { fine.push(q); continue; } for (let k = 1; k < n; k++) { const w = { x: p.x + (q.x - p.x) * k / n, y: p.y + (q.y - p.y) * k / n, z: p.z + (q.z - p.z) * k / n }; fine.push({ ...w, y: nav.nearest(w, 1.1)?.y ?? w.y }); } fine.push(q); }
+      for (let i = 1; i < line.length; i++) { const p = line[i - 1]!, q = line[i]!, n = Math.max(1, Math.round(gap(p, q) / .5)); if (q.drop || Math.abs(q.y - p.y) > Math.hypot(q.x - p.x, q.z - p.z) * 1.6 + .5) { fine.push(q); continue; } /* (over a hump the floor lies metres off the line from end to end: from step to step) */ let { y } = p; for (let k = 1; k < n; k++) { const w = { x: p.x + (q.x - p.x) * k / n, y, z: p.z + (q.z - p.z) * k / n }; y = nav.nearest(w, .8)?.y ?? y; fine.push({ ...w, y }); } fine.push(q); }
       for (let i = 1; i < fine.length; i++) {
         const p = fine[i - 1]!, q = fine[i]!, key = `${says(p)} ${says(q)}`; if (gap(p, q) > 1.4 || Math.abs(p.y - q.y) > .55 || seen.has(key)) continue; seen.add(key); steps++;
         if (!phys.world.castShape({ x: p.x, y: p.y + up, z: p.z }, none, { x: q.x - p.x, y: q.y - p.y, z: q.z - p.z }, body, 0, 1, true, undefined, solid)) continue; touched++; if (pairs.some((o) => gap(o.at, p) < 3)) continue;
@@ -58,10 +63,10 @@ it.skipIf(!env.HELD || !existsSync(path))('the arrow leads him against nothing s
     }
     console.log(`HELD ${trips.length} trips, ${steps} steps, ${touched} touch something, at ${pairs.length} places`); if (env.PAIRS) writeFileSync(env.PAIRS, JSON.stringify(pairs));
   }
-  const own = new TileNav(); let never = 0, stood = 0, long = 0;
+  let never = 0, stood = 0, long = 0;
   for (const { at, from, to: goal, trip } of pairs) {
     const hero = new Climber(place, { ...from, y: from.y + .05 }, 0), pad = new CodePad(), mmo = new Mmo(); hero.roams = true; mmo.log('test', [{ id: 'q', name: 'Q', kind: 'main', state: 'running', lines: [], at: goal }]);
-    for (const id of own.loaded) own.drop(id); const round = new Wide(own, ways, 90); while (!round.tick(hero.pos)); const run = await part.begin({ game: { hero }, mmo, fight: { nav: own }, visit: { quests: { done: () => true } } } as never); let was = { ...hero.pos }, still = 0, most = 0, t = 0, where = '', there = false;
+    for (const id of own.loaded) own.drop(id); const round = new Wide(own, ways, 90); while (!round.tick(hero.pos)); const run = await part.begin({ game: { hero }, mmo, /* (the bodies and the pieces of ground too, as in the game: without them it sees no wall and no way out) */ fight: { nav: { far: own, trips: nav.trips }, phys: place.phys }, visit: { quests: { done: () => true } } } as never); let was = { ...hero.pos }, still = 0, most = 0, t = 0, where = '', there = false;
     for (let k = 0; t < TRIES; t += M.tick, k++) {
       pad.now += M.tick; if (k % 15 === 0) { while (!round.tick(hero.pos)); run!.tick!(.25); own.work(1e6); } const to = mmo.roads[0]?.at ?? goal, a = Math.atan2(to.x - hero.pos.x, to.z - hero.pos.z), look = { yaw: a + Math.PI, pitch: 0 }; if (k > 3) pad.world(Math.sin(a), Math.cos(a), look); hero.tick(pad, look); place.phys.step(); if (there = gap(hero.pos, goal) < 1.2) break;
       if (k % 30 === 29) { still = gap(was, hero.pos) < .35 ? still + .5 : 0; if (still > most) { most = still; where = `${says(hero.pos)}, arrow ${says(to)}`; } was = { ...hero.pos }; }
