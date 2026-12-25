@@ -26,6 +26,7 @@ import { Run, type Starts } from '../../src/one/run';
 import { takesOf } from '../../src/talk/clips';
 import { Log } from '../../src/talk/log';
 import { Words } from '../../src/talk/mission';
+import { ASIDES } from '../../src/talk/asides';
 import { Voices } from '../../src/talk/voice';
 import { farNow } from './loading';
 import { FlySign } from '../../src/ui/fly';
@@ -339,7 +340,7 @@ async function boot(): Promise<void> {
     const now = game!, p = playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = !live() && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
     // (from one film to the next its last picture stands until the next one is there: no flash of the game's own lens in between)
-    renderInfo(); play.fights = now.fight.fighting; if (run.phase !== 'opens' || !now.filmed) { steady.draws(() => now.draw(dt, clock.between, p)); beforeLens(now.camera, now.filmed ? null : now.hero.pos); fadeBodies(now.scene, now.him.group, now.fight.foes.filter((x) => x.alive && !x.yielded && !x.gone).map((x) => x.pos)); } one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && (free.sounds || (town && goes.place === 'city')) ? { apart: goes.place !== 'city', at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null);
+    renderInfo(); play.fights = now.fight.fighting; if (run.phase !== 'opens' || !now.filmed) { steady.draws(() => now.draw(dt, clock.between, p)); beforeLens(now.camera, now.filmed ? null : now.hero.pos); fadeBodies(now.scene, now.him.group, now.fight.foes.filter((x) => x.alive && !x.yielded && !x.gone).map((x) => x.pos)); } one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && (free.sounds || (town && goes.place === 'city')) ? { apart: goes.place !== 'city', at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null); const heard = spoken?.gain.value ? voices?.sounds : null; audio.yields(!heard ? 0 : !words.talking && !words.saying && (words.passing || ASIDES.includes(heard.split('/')[0]!)) ? 1 : 2);
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
     // (a beat that follows in the same place opens for a picture or two: that is no film, and nobody's line is cut off by it)
     opening = run.phase === 'opens' ? opening + dt : 0; const film = live() ? now.filmed ?? !!p?.lens : run.phase === 'opens' && !veiled && !behind && run.beat.place === seen && opening < 0.3 ? filmed : run.phase !== 'over'; filmed = film;

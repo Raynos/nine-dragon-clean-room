@@ -3,6 +3,7 @@
 //
 //   effects  -> sfxVol -> under -+-> master -> glue comp -> limiter -> out
 //                                +-> send -> reverb -> master
+//   warnings -> warnVol ----------> master (and reverb): a blow announced steps back far less
 //   ui       -> uiVol ------------> master
 //   music    -> musicVol -> duck -> under -> master (and a little reverb)
 //   ambience -> ambVol -> duck -> under -> master (and reverb)
@@ -27,7 +28,9 @@ export type { SfxId, LoopId, MusicMood, PlayOpts, AudioStats, Vec3, Speaking, St
 /** what plays at once, and how long the reverb is: a phone has less to spend */
 const LIMITS = { phone: { sfx: 16, ambience: 8, speech: 3, reverb: 1.4 }, desktop: { sfx: 24, ambience: 14, speech: 6, reverb: 2.4 } } as const;
 /** how far the rest steps back: nobody speaks, street talk, the story speaks */
-const UNDER = { music: [1, 0.85, 0.35], amb: [1, 0.9, 0.5], sfx: [1, 1, 0.65] } as const;
+/** (By measure in the running game, 24 December 2026: a line of the story stood 0.1 dB over the blows of the last duel, and has to stand 8 over everything. For the story the
+ *  city's bed and its calm music go down by 8 dB of themselves, one/sound.ts, but not for the street) */
+const UNDER = { music: [1, 0.5, 0.6], amb: [1, 0.5, 0.6], sfx: [1, 0.7, 0.28], /** a blow announced: he has to hear it all the same */ warn: [1, 1, 0.6] } as const;
 /** it stays back this long (s) after a line, so it does not pump between two */
 const UNDER_HOLD = 0.6;
 const RATE_LIMIT = 0.03;
@@ -71,6 +74,8 @@ export class AudioEngine {
   private sfxWorld!: GainNode;
   private sfxVol!: GainNode;
   private uiVol!: GainNode;
+  private warnVol!: GainNode;
+  private warnUnder!: GainNode;
   private musicVol!: GainNode;
   private musicDuck!: GainNode;
   private ambVol!: GainNode;
@@ -214,6 +219,9 @@ export class AudioEngine {
     this.sfxWorld = gain(1, this.sfxVol);
     this.sfxSend = gain(this.reverb, verb);
     this.sfxUnder.connect(this.sfxSend);
+    this.warnUnder = gain(1, this.master);
+    this.warnUnder.connect(this.sfxSend);
+    this.warnVol = gain(this.vol.sfx, this.warnUnder);
     this.uiVol = gain(this.vol.sfx, this.master);
 
     this.musicVol = gain(this.vol.music);
@@ -311,7 +319,7 @@ export class AudioEngine {
         head.connect(p);
         head = p;
       }
-      head.connect(rec.ui ? this.uiVol : this.sfxWorld);
+      head.connect(rec.ui ? this.uiVol : id.startsWith('tell_') ? this.warnVol : this.sfxWorld);
       if (!this.recorded?.play(id, v, t, pitch)) rec.fn(new S(ctx, this.bank!, v, t, pitch));
       if (rec.duck) this.duck(rec.duck * clamp(gain, 0, 1), t);
       if (opts?.hush) this.hush(opts.hush, t);
@@ -354,15 +362,27 @@ export class AudioEngine {
       const now = ctx.currentTime;
       this.desk.frame(list, running, now);
       const is = this.vol.speech > 0 ? this.desk.speaking : 0;
-      if (is) this.spokeAt = now;
-      const under = this.vol.speech === 0 || is >= this.under || now - this.spokeAt > UNDER_HOLD ? is : this.under;
-      if (under === this.under) return;
-      const tc = under > this.under ? 0.07 : 0.45;
-      this.under = under;
-      for (const [g, v] of [[this.musicUnder, UNDER.music], [this.ambUnder, UNDER.amb], [this.sfxUnder, UNDER.sfx]] as const) g.gain.setTargetAtTime(v[under], now, tc);
+      this.steps(this.vol.speech === 0 ? 0 : is, now, this.vol.speech === 0);
     } catch (e) {
       report(e);
     }
+  }
+  /** Once a frame, for voices that have a sound line of their own (the page's, talk/voice.ts): 2 while the story speaks, 1 while somebody in the street does, else 0. All the rest steps back for them, and comes back softly */
+  yields(to: 0 | 1 | 2): void {
+    try {
+      const ctx = this.ready();
+      if (ctx && !this.userSuspended && (ctx.state as string) === 'running') this.steps(to, ctx.currentTime);
+    } catch (e) {
+      report(e);
+    }
+  }
+  private steps(is: 0 | 1 | 2, now: number, atOnce = false): void {
+    if (is) this.spokeAt = now;
+    const under = atOnce || is >= this.under || now - this.spokeAt > UNDER_HOLD ? is : this.under;
+    if (under === this.under) return;
+    const tc = under > this.under ? 0.07 : 0.45;
+    this.under = under;
+    for (const [g, v] of [[this.musicUnder, UNDER.music], [this.ambUnder, UNDER.amb], [this.sfxUnder, UNDER.sfx], [this.warnUnder, UNDER.warn]] as const) g.gain.setTargetAtTime(v[under], now, tc);
   }
   /** seconds from the graph's clock to the ear, where the browser says: lips wait for it (a Bluetooth headset is far behind) */
   get latency(): number {
@@ -552,6 +572,7 @@ export class AudioEngine {
       this.master.gain.setTargetAtTime(this.muted ? 0 : this.vol.master, now, tc);
       this.sfxVol.gain.setTargetAtTime(this.vol.sfx, now, tc);
       this.uiVol.gain.setTargetAtTime(this.vol.sfx, now, tc);
+      this.warnVol.gain.setTargetAtTime(this.vol.sfx, now, tc);
       this.musicVol.gain.setTargetAtTime(this.vol.music, now, tc);
       this.ambVol.gain.setTargetAtTime(this.vol.ambience, now, tc);
       this.speechVol.gain.setTargetAtTime(this.vol.speech, now, tc);

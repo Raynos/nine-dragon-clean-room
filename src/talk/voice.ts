@@ -1,6 +1,8 @@
 // The voice of a talk: one line at a time. A tap fades it out in under a tenth of a second, and the next begins.
 // The words never wait for it: a clip that is late, missing or switched off leaves the talk as it is.
 
+import { evens } from './even';
+
 /** a voice is gone this long after the tap (s) */
 export const FADE = 0.08;
 /** between his reply and the answer to it (s) */
@@ -9,11 +11,14 @@ const BREATH = 0.12;
 export class Voices {
   private readonly clips = new Map<string, Promise<AudioBuffer | null>>();
   private now: { gain: GainNode; sources: AudioBufferSourceNode[] } | null = null;
-  private turn = 0;
+  private turn = 0; private ends = 0; private last = ''; private readonly even = new WeakMap<AudioBuffer, number>();
   private readonly takes = new Map<string, number>();
 
   /** `find`: where the takes of a voice are, best first. `out`: the speech bus of whoever mixes */
   constructor(private readonly ctx: AudioContext, private readonly find: (voice: string) => readonly string[] | Promise<readonly string[]>, private readonly out: AudioNode = ctx.destination) {}
+
+  /** the name of what is heard now, and null in silence. While a voice is heard everything else steps back (audio/engine.ts, `yields`) */
+  get sounds(): string | null { return this.now && this.ctx.currentTime < this.ends ? this.last : null; }
 
   /** have them ready before they are wanted */
   warm(voices: readonly string[]): void { for (const v of voices) void this.warms(v); }
@@ -38,12 +43,12 @@ export class Voices {
       if (!clip) continue;
       const source = this.ctx.createBufferSource();
       source.buffer = clip;
-      source.connect(gain);
+      const level = this.ctx.createGain(); level.gain.value = this.even.get(clip) ?? 1; source.connect(level); level.connect(gain);
       source.start(at);
       at += clip.duration + BREATH;
       sources.push(source);
     }
-    if (sources.length) this.now = { gain, sources }; else gain.disconnect();
+    if (sources.length) { this.now = { gain, sources }; this.ends = at - BREATH; this.last = voices[0]!; } else gain.disconnect();
     sources.at(-1)?.addEventListener('ended', () => gain.disconnect());
     return sources.length ? at - BREATH - from : 0;
   }
@@ -61,7 +66,7 @@ export class Voices {
   private clip(url: string): Promise<AudioBuffer | null> {
     let clip = this.clips.get(url);
     if (!clip) {
-      clip = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => this.ctx.decodeAudioData(b)).catch(() => { this.clips.delete(url); return null; });
+      clip = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => this.ctx.decodeAudioData(b)).then((b) => { this.even.set(b, evens(b.getChannelData(0), b.sampleRate)); return b; }).catch(() => { this.clips.delete(url); return null; });
       this.clips.set(url, clip);
     }
     return clip;

@@ -363,22 +363,29 @@ describe('speech', () => {
     e.play('tell_leap', { hush: 0.5 });
     expect(said).toEqual(['musicDuck down at 0.0, there in 0.04', 'musicDuck up at 0.5, there in 0.30']);
   });
-  it('music, ambience and effects step back for the story, hardly for the street, and come back', async () => {
+  it('music, ambience and effects step back for the story and for the street, and come back', async () => {
     const { e, run } = await freshEngine();
     const gains = e as unknown as Record<'musicUnder' | 'ambUnder' | 'sfxUnder', { gain: { target: number | null } }>;
     const buf = clip(9);
     let t = 0;
     run(0.2, 1 / 30, () => e.speech([{ key: 's', buf, t: (t += 1 / 30), at: here, main: false }]));
-    expect(gains.musicUnder.gain.target).toBe(0.85);
+    expect(gains.musicUnder.gain.target).toBe(0.5);
     run(0.2, 1 / 30, () => e.speech([{ key: 'm', buf, t: (t += 1 / 30), at: here, main: true }]));
-    expect(gains.musicUnder.gain.target).toBe(0.35);
-    expect(gains.ambUnder.gain.target).toBe(0.5);
-    expect(gains.sfxUnder.gain.target).toBe(0.65);
+    expect(gains.musicUnder.gain.target).toBe(0.6);
+    expect(gains.ambUnder.gain.target).toBe(0.6);
+    expect(gains.sfxUnder.gain.target).toBe(0.28);
     // it waits a moment, so the music does not pump between two lines
     run(0.4, 1 / 30, () => e.speech([]));
-    expect(gains.musicUnder.gain.target).toBe(0.35);
+    expect(gains.musicUnder.gain.target).toBe(0.6);
     run(0.5, 1 / 30, () => e.speech([]));
     expect(gains.musicUnder.gain.target).toBe(1);
+  });
+
+  it('does the same for voices with a sound line of their own, and a blow announced steps back far less', async () => {
+    const { e, run } = await freshEngine(), gains = e as unknown as Record<'musicUnder' | 'ambUnder' | 'sfxUnder', { gain: { target: number | null } }>, all = () => [gains.musicUnder.gain.target, gains.ambUnder.gain.target, gains.sfxUnder.gain.target];
+    run(0.2, 1 / 30, () => e.yields(1)); const street = all(); run(0.2, 1 / 30, () => e.yields(2)); const story = all(); expect(story[2]).toBeLessThan(street[2]!); for (const v of [...street, ...story]) expect(v).toBeLessThan(1);
+    run(0.4, 1 / 30, () => e.yields(0)); expect(all()).toEqual(story); run(0.5, 1 / 30, () => e.yields(0)); expect(all()).toEqual([1, 1, 1]);
+    const { warnUnder } = e as unknown as { warnUnder: { gain: { target: number | null } } }; run(0.2, 1 / 30, () => e.yields(2)); expect(warnUnder.gain.target).toBeGreaterThan(2 * all()[2]!);
   });
 
   it('releases the other buses when the player mutes speech while keeping the line in sync', async () => {
@@ -388,14 +395,14 @@ describe('speech', () => {
     const speak = (t: number) => e.speech([{ key, buf, main, t, at: here }]);
     const before = ctx.started.length;
     speak(0);
-    expect(mix.musicUnder.gain.target).toBe(.35);
+    expect(mix.musicUnder.gain.target).toBe(.6);
     e.setVolumes({ speech: 0 });
     run(.25, 1 / 60, speak);
     expect([mix.musicUnder.gain.target, mix.ambUnder.gain.target, mix.sfxUnder.gain.target]).toEqual([1, 1, 1]);
     e.setVolumes({ speech: 1 });
     run(.25, 1 / 60, speak);
     expect(ctx.started.length - before).toBe(1);
-    expect(mix.musicUnder.gain.target).toBe(.35);
+    expect(mix.musicUnder.gain.target).toBe(.6);
   });
 
   it('a phone speaks three lines at once, the story first, then the nearest', async () => {
