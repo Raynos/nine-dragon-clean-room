@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import * as THREE from 'three/webgpu';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import now from '../../pages/city/now.json';
 import places from '../../pages/city/places.json';
 import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
@@ -13,6 +13,7 @@ import { type BoxCol, Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { Carrier } from '../../src/kit/carry';
 import { KitPad } from '../../src/kit/pad';
+import { Ways } from '../../src/kit/ways';
 import { M } from '../../src/metrics';
 import { solids as gateSolids } from '../../src/districts/new-tower/foot';
 import { M18, type M18Beat } from '../../src/one/m18/beats';
@@ -91,6 +92,13 @@ describe('on its landings, in the city\'s metres', () => {
   it('Zhen is fought outside the sixth door, and whoever goes over the rail is dead and not lost in the hollow', async () => {
     const g = await Bare.open(NEAR(AT.forty), { at: { ...AT.forty, y: AT.forty.y + 0.1 }, facing: 0 }), land = await tower(g); await land.goes('forty'); const r = await plays(g, 'softly', async (n) => softly(cue(land.game, n)), 120, 5, () => land.tick()); expect(r.is).toBe('done');
     g.hero.teleport({ x: AT.forty.x, y: AT.forty.y + 1, z: AT.forty.z }, 0); for (let i = 0; i < 240 && !g.hero.dead; i++) { g.fight.tick(NONE as never, g.look); land.tick(); } expect(g.hero.dead).toBe(true); expect(land.on).toBe(true); land.stop();
+  }, 110_000);
+  it('and she stays when the ground of floor forty was felt before anybody could see it', async () => {
+    // (24 December 2026: one time in six its floors came out empty. She touched down, counted as lost and was gone, and he stood there alone for 200 s)
+    const g = await Bare.open(NEAR(AT.forty), { at: { ...AT.forty, y: AT.forty.y + 0.1 }, facing: 0 }), land = await tower(g), { phys } = g.fight, feels = Ways.prototype.look; let blind = 0;
+    const spy = vi.spyOn(Ways.prototype, 'look').mockImplementation(function (this: Ways, box) { const none = [vi.spyOn(phys, 'cast').mockReturnValue(null), vi.spyOn(phys, 'below').mockReturnValue(null)]; feels.call(this, box); blind++; for (const n of none) n.mockRestore(); });
+    await land.goes('forty'); spy.mockRestore(); expect(blind).toBeGreaterThan(0); const lost: string[] = []; g.fight.on((e) => { if (e.type === 'kill' && !e.credited) lost.push(`${e.foe.name}: ${e.cause}`); });
+    const r = await plays(g, 'softly', async (n) => softly(cue(land.game, n)), 120, 5, () => land.tick()); expect(lost).toEqual([]); expect(r.is).toBe('done'); land.stop();
   }, 110_000);
   it('a door is shut until it opens, and shut again for whoever begins anew', async () => {
     const g = await Bare.open(NEAR(AT.forty), { at: { ...AT.forty, y: AT.forty.y + 0.1 }, facing: 0 }), land = await tower(g); await land.goes('forty'); const { swings } = await import('../../src/one/m18/landings'), through = (): boolean => { const a = beside(doorAt(6), 0, -0.8, 1), b = beside(doorAt(6), 0, 1, 1), d = Math.hypot(b.x - a.x, b.z - a.z); /* (what has just come in is felt from the next step on) */ for (let i = 0; i < 2; i++) g.fight.phys.step(); return !g.fight.phys.cast(a.x, a.y, a.z, (b.x - a.x) / d, 0, (b.z - a.z) / d, d); };

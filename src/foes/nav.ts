@@ -62,6 +62,7 @@ export class Heap {
 }
 
 const PITCH = 0.5;
+/** a floor steeper than this is none (its upright part) */ const FLAT = Math.cos(((M.slopeClimb - 8) * Math.PI) / 180);
 const STEP = M.stepHeight + 0.02;
 /** the furthest a foe steps down off an edge on its own */
 export const MAX_FALL = 5;
@@ -87,7 +88,7 @@ export class GridNav implements Nav {
   private seen = new Uint32Array(0);
   private from = new Int32Array(0);
   private byDrop = new Uint8Array(0);
-  private run = 0;
+  private run = 0; /** so often it is felt anew where it lacks a floor (`late`) */ private agains = 2;
 
   constructor(private phys: Physics, private box: Box3, /** builds() comes piece by piece (making) */ later = false) {
     this.nx = Math.floor((box.max.x - box.min.x) / PITCH) + 1;
@@ -116,14 +117,13 @@ export class GridNav implements Nav {
   }
   private feel(i: number, k: number): number[] {
     const x = this.box.min.x + i * PITCH, z = this.box.min.z + k * PITCH, out: number[] = [];
-    const flat = Math.cos(((M.slopeClimb - 8) * Math.PI) / 180);
     let n = 0; for (let y = this.box.max.y; y > this.box.min.y;) {
       if (++n > DEEP) { endless('the floors under one spot', DEEP); break; }
       const h = this.phys.cast(x, y, z, 0, -1, 0, y - this.box.min.y);
       if (!h) break;
       if (h.t > 1e-4) {
         const f = y - h.t;
-        if (h.ny >= flat && this.room(x, f, z) && this.footing(x, f, z)) { out.push(this.pos.length); this.pos.push({ x, y: f, z }); }
+        if (h.ny >= FLAT && this.room(x, f, z) && this.footing(x, f, z)) { out.push(this.pos.length); this.pos.push({ x, y: f, z }); }
         y = f;
       }
       y -= 0.2; // on down through what was hit
@@ -190,7 +190,18 @@ export class GridNav implements Nav {
     }
     return best;
   }
-  nearest(p: Vec, r = 2): Vec | null { const n = this.nearestId(p, r); return n < 0 ? null : { ...this.pos[n] }; }
+  /** One can stand there, and the grid has nothing at that spot: it was felt before that floor was there for a query. (Ground that has just been put in is now and then not seen yet, whatever was
+   *  refreshed before. In mission 18 Zhen touched down so on floor forty, counted as lost and was gone, and he stood in his duel alone for ever; 24 December 2026) */
+  private late(p: Vec): boolean {
+    const { min, max } = this.box, i = this.at(p.x, min.x), k = this.at(p.z, min.z); if (this.agains <= 0 || i < 0 || k < 0 || i >= this.nx || k >= this.nz || p.y < min.y || p.y > max.y) return false;
+    const x = min.x + i * PITCH, z = min.z + k * PITCH, h = this.phys.cast(x, p.y + 0.6, z, 0, -1, 0, 1.6); if (!h || h.t <= 1e-4 || h.ny < FLAT) return false;
+    const y = p.y + 0.6 - h.t; return y > min.y && this.on(i, k, y, 0.1) < 0 && this.room(x, y, z) && this.footing(x, y, z);
+  }
+  private near(p: Vec, r: number): number {
+    const n = this.nearestId(p, r); if (n >= 0 || !real(p, 'a room\'s floors') || !this.late(p)) return n; this.agains--;
+    for (const a of [this.cols, this.pos, this.links, this.piece, this.gets]) a.length = 0; this.run = 0; atOnce(this.builds()); return this.nearestId(p, r);
+  }
+  nearest(p: Vec, r = 2): Vec | null { const n = this.near(p, r); return n < 0 ? null : { ...this.pos[n] }; }
 
   lineClear(a: Vec, b: Vec): boolean {
     const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (PITCH / 2)));
@@ -205,7 +216,7 @@ export class GridNav implements Nav {
   }
 
   path(a: Vec, b: Vec): Way[] | null {
-    const s = this.nearestId(a, 2.5), e = this.nearestId(b, 2.5);
+    const s = this.near(a, 2.5), e = this.near(b, 2.5);
     if (s < 0 || e < 0 || !this.gets[this.piece[s]].has(this.piece[e])) return null;
     const run = ++this.run, { g, seen, from, byDrop, pos } = this, goal = pos[e];
     const heap = new Heap();
