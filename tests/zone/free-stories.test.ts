@@ -8,7 +8,7 @@ import { lies } from '../../src/zone/stories/lies';
 import type { Story } from '../../src/zone/stories/story';
 
 const files = import.meta.glob<{ story?: Story }>('../../src/one/stories/*/*.ts', { eager: true }), stories = Object.entries(files).flatMap(([p, f]) => (f.story ? [{ place: p.split('/').at(-2)!, s: f.story }] : [])), main = (id: string): boolean => /^m\d+$/.test(id);
-const at = (level: number, save = newStory()): Quests => { const q = new Quests(book(), save); q.tick({ level, near: () => false } as never); return q; }, sides = book().quests.filter((q) => q.kind === 'side');
+const at = (level: number, save = newStory()): Quests => { const q = new Quests(book(), save); q.tick({ level, near: () => false, beaten: () => false } as never); return q; }, sides = book().quests.filter((q) => q.kind === 'side');
 /** by the level they come at, for somebody who has done nothing of the main quest */
 const FREE: Readonly<Record<string, number>> = {
   'seven-doors': 1, 'the-long-hour': 1, 'the-man-in-the-tank': 1, 'the-goddess-wants-duck': 1, 'the-odds': 1, 'the-windows-still-dark': 2, 'a-place-in-the-queue': 2, 'four-families-one-grandmother': 3, 'three-bows': 3, 'whos-on-the-stairs': 4,
