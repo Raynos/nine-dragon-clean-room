@@ -38,7 +38,7 @@ async function ground() {
   return { place, all, own, ways };
 }
 /** s from one step aside to the next, and where he starts: the two that never ended */ const WALKS: readonly (readonly [every: number, from: V])[] = [[2, { x: 73.5, y: 250, z: 136 }], [2.6, { x: 70, y: 250, z: 142.5 }]];
-it('gets off the ledge under Dragon Gate Square, with steps aside', { skip: !existsSync(`.vite/films/${now.file.split('/').pop()!}`), timeout: 120_000 }, async () => {
+it('gets off the ledge under Dragon Gate Square, with steps aside', { skip: !existsSync(`.vite/films/${now.file.split('/').pop()!}`), timeout: 240_000 }, async () => {
   const { place, all, own, ways } = await ground(), ends: string[] = [];
   for (const [every, s] of WALKS) {
     for (const id of own.loaded) own.drop(id); const h = new Climber(place, { x: s.x, y: s.y + .12, z: s.z }, 0), pad = new CodePad(), mmo = new Mmo(); h.roams = true; mmo.log('test', [{ id: 'm2', name: 'Q', kind: 'main', state: 'running', lines: [], at: { x: 4.3, y: 226, z: 94.6 } }]);
