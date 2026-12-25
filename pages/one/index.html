@@ -27,7 +27,7 @@
     window.fetch = async (what, how) => {
       let again = false;
       for (const ms of [1000, 3000, 8000]) {
-        try { const r = await asks(what, how, again); /* (a new version went out while he plays, and took it away) */ if (r.status === 404 && /\/assets\//.test(r.url)) { window.fileGone = r.url; dispatchEvent(new Event('filegone')); /* (newer.ts) */ } if ((r.status < 500 && r.status !== 429) || (how?.method ?? what?.method ?? 'GET') !== 'GET') return r; } catch (e) { if (how?.signal?.aborted || e?.name === 'AbortError' || (how?.method ?? what?.method ?? 'GET') !== 'GET') throw e; }
+        try { let r = await asks(what, how, again); /* (all of it, and not only its beginning: when the line broke in the middle, whoever read it got half a file and nobody asked again) */ if (r.ok && r.status !== 206 && /\/assets\//.test(r.url)) { const { url, status, headers } = r; r = Object.defineProperty(new Response(await r.blob(), { status, headers }), 'url', { value: url }); } /* (a new version went out while he plays, and took it away) */ if (r.status === 404 && /\/assets\//.test(r.url)) { window.fileGone = r.url; dispatchEvent(new Event('filegone')); /* (newer.ts) */ } if ((r.status < 500 && r.status !== 429) || (how?.method ?? what?.method ?? 'GET') !== 'GET') return r; } catch (e) { if (how?.signal?.aborted || e?.name === 'AbortError' || (how?.method ?? what?.method ?? 'GET') !== 'GET') throw e; }
         again = true; await rest(ms);
       }
       return asks(what, how, true);

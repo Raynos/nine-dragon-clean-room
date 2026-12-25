@@ -2,6 +2,7 @@
 // next part, so a picture is there with its first word. No sound: the voices are the captions'.
 import * as THREE from 'three/webgpu';
 import type { Source } from '../../screens/channel';
+import { comesAgain } from '../../screens/again';
 
 /** where a part lies in the film (s), and what comes after it by itself. `then` its own name: it goes round */
 export interface Part { at: number; lasts: number; then?: string; /** what is most likely wanted next */ next: string }
@@ -12,7 +13,7 @@ interface Side { video: Player; picture: THREE.Texture; part: string }
 const SHORT = 0.06;
 
 function player(url: string): { video: HTMLVideoElement; picture: THREE.Texture } {
-  const video = document.createElement('video'); video.muted = true; video.playsInline = true; video.preload = 'auto'; video.crossOrigin = 'anonymous'; video.src = url;
+  const video = document.createElement('video'); video.muted = true; video.playsInline = true; video.preload = 'auto'; video.crossOrigin = 'anonymous'; video.src = url; /* (whoever is on asks it to play with every picture) */ comesAgain(video, () => false);
   const picture = new THREE.VideoTexture(video); picture.colorSpace = THREE.SRGBColorSpace; picture.name = 'Screens • the station'; return { video, picture };
 }
 export class Reel implements Source {

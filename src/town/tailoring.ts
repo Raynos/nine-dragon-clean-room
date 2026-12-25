@@ -1,4 +1,5 @@
 // Asks the worker for people's parts. Where there is no worker, or it fails, they are made here: slower, and still right.
+import { SureWorker } from '../core/sure-worker';
 import { Idle } from '../draw/idle';
 import { portrait } from './portrait';
 import { fetchHeads } from '../heads/heads';
@@ -32,12 +33,12 @@ export const tailoring = (): Tailoring => (one ??= new Tailoring());
 
 export class Tailoring {
   private readonly waiting = new Map<string, { o: Order; done(m: Made): void }>();
-  private worker: Worker | null = null; private broke = typeof Worker === 'undefined';
+  private worker: SureWorker | null = null; private broke = typeof Worker === 'undefined';
   private readonly idle = new Idle(() => { if (this.waiting.size) return; this.worker?.terminate(); this.worker = null; });
   constructor() { this.hires(); }
   private hires(): void {
     if (this.broke || this.worker) return;
-    const w = (this.worker = new Worker(new URL('./tailor-worker.ts', import.meta.url), { type: 'module' }));
+    const w = (this.worker = new SureWorker(() => new Worker(new URL('./tailor-worker.ts', import.meta.url), { type: 'module' })));
     w.onmessage = ({ data }: MessageEvent<Made>) => { const x = this.waiting.get(data.key); this.waiting.delete(data.key); if (!this.waiting.size) this.idle.rests(); x?.done(data); };
     w.onerror = (e) => {
       console.warn(`the street's people are made without a worker: ${e.message}`);

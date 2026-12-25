@@ -33,7 +33,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = '
 function shows(side: HTMLElement, url: string | null): void {
   const here = (): void => { side.style.backgroundImage = `url("${url!}")`; side.classList.add('here'); };
   wanted.set(side, url); if (url && loaded.has(url)) { here(); return; } side.classList.remove('here'); if (!url) return;
-  const img = new Image(); img.onload = () => { loaded.add(url); if (wanted.get(side) === url) here(); }; img.src = url;
+  const asks = (rests: readonly number[]): void => { const img = new Image(); img.onload = () => { loaded.add(url); if (wanted.get(side) === url) here(); }; /* (the line broke: once more, as long as whoever it is still speaks) */ img.onerror = () => { if (rests.length) setTimeout(() => { if (wanted.get(side) === url) asks(rests.slice(1)); }, rests[0]); }; img.src = url; }; asks([500, 2000, 5000]);
 }
 
 export class TalkBox {

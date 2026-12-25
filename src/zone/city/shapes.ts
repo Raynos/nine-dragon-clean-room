@@ -15,6 +15,8 @@ import { drawn, plain, type Plain } from '../../look/far/cells';
 import type { Parted } from '../../look/market/states';
 import type { Shape } from '../../look/parts/shape';
 import type { StreetPrint } from '../../look/street/signs';
+import { SureWorker } from '../../core/sure-worker';
+import { comes } from '../comes';
 import { didNotCome } from './again';
 import { CARDS, FENCE, foughtIn, settle, settledBy, type Looks } from './district';
 import type { RoofRow } from './roofs';
@@ -71,7 +73,7 @@ export interface RoofWish { n: number; roofs: readonly RoofRow[]; what: 'things'
 export interface Answer { n: number; made?: Packed; roofs?: Plain; wrong?: string }
 
 interface Waits { yes(a: Answer): void; no(e: Error): void }
-/** one worker, and who waits for it */ interface Hand { worker: Worker; waits: Map<number, Waits> }
+/** one worker, and who waits for it */ interface Hand { worker: SureWorker; waits: Map<number, Waits> }
 /** Those at work. Where he comes in up to four districts are waited for, and one worker drew them one after the other: 2.2 s at the square, of which its own shapes are 1.4 (23 December 2026) */
 const hands: Hand[] = [], made = new Map<string, Promise<Drawn>>(); let last = 0;
 /** so many at once: each has a script and lists of its own, which a phone has no room for */
@@ -79,10 +81,12 @@ const most = (phone: boolean): number => (phone ? 1 : Math.max(1, Math.min(3, Ma
 /** once nobody waits for it, a worker and its memory go */
 const ends = (h: Hand, e?: Error): void => { if (e) { for (const w of h.waits.values()) w.no(e); h.waits.clear(); } if (h.waits.size) return; h.worker.terminate(); const i = hands.indexOf(h); if (i >= 0) hands.splice(i, 1); };
 function begins(): Hand {
-  const h: Hand = { worker: new Worker(new URL('./shapes-worker.ts', import.meta.url), { type: 'module' }), waits: new Map() }; hands.push(h);
+  const h: Hand = { worker: new SureWorker(() => new Worker(new URL('./shapes-worker.ts', import.meta.url), { type: 'module' })), waits: new Map() }; hands.push(h);
   h.worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = h.waits.get(data.n); h.waits.delete(data.n); if (data.wrong === undefined) w?.yes(data); else w?.no(new Error(data.wrong)); ends(h); }; h.worker.onerror = (e) => { ends(h, new Error(e.message || 'the worker for shapes did not start')); }; return h;
 }
-function sends(wish: (n: number) => Wish | RoofWish, phone: boolean): Promise<Answer> {
+/** (the script of a district that a worker asks for can break off too: then it is asked for again, by another worker if this one has gone meanwhile) */
+const sends = (wish: (n: number) => Wish | RoofWish, phone: boolean): Promise<Answer> => comes(() => sendsOnce(wish, phone), [500, 2000, 5000]);
+function sendsOnce(wish: (n: number) => Wish | RoofWish, phone: boolean): Promise<Answer> {
   if (typeof Worker === 'undefined') return Promise.reject(new Error('no workers here'));
   /* (whoever is at work already is taken only when there may be no more) */ const h = hands.length < most(phone) ? begins() : hands.reduce((a, b) => (b.waits.size < a.waits.size ? b : a));
   return new Promise((yes, no) => { const n = ++last; h.waits.set(n, { yes, no }); h.worker.postMessage(wish(n)); });
