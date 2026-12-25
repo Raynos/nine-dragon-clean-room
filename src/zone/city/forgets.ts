@@ -17,17 +17,23 @@ export function forgetsScene(renderer: unknown, scene: THREE.Scene): void { for 
  *  waits outside the scene, such as a fighter's body, gets its shaders anew when it comes back: name those in `keeps` */
 export function forgetsLoose(renderer: unknown, scene: THREE.Scene, keeps: Iterable<THREE.Object3D> = []): void { const but = [...keeps]; for (const k of [...keptBy(renderer)]) if (k.scene === scene && !under(k.object, scene) && !but.some((b) => under(k.object, b))) k.dispose(); }
 
+/** three gives up a thing without giving up its shape. At Red Door 59 MB of shapes of 45 people who stood in no scene still lay on a phone's chip, and their painted faces with them: those of mission 1,
+ *  those of its films, and enemies kept for later (measured in a simulated phone, 25 December 2026). Whoever gets up again is sent once more. Not a shape that somebody still wears, nor one whose corners the page has given up (src/draw/uploaded.ts) */
+function offChip(gone: readonly THREE.Object3D[], still: ReadonlySet<Kept>): void {
+  const of = (o: THREE.Object3D): THREE.BufferGeometry | undefined => (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined, worn = new Set([...still].map((k) => of(k.object)));
+  for (const g of new Set(gone.map(of))) if (g && !worn.has(g) && [g.index, ...Object.values(g.attributes)].every((a) => !a || !a.array || a.array.length)) g.dispose();
+}
 /** s: what has hung nowhere in the scene for so long doesn't come back. (If it does, three lists it again) */ export const LOOSE = 30;
 /** s: and so long when three's list is longer than CROWD already */ export const HASTE = 8, CROWD = 1800, /** so many of those who wait stay listed then, the last to have come. (In mission 19, of 2,618 things 537 were the 24 bodies kept for the next man of their kind, 24 December 2026.
  *  They are kept all the same: only what three knows of them goes, and is made anew when one of them gets up) */ READY = 8;
 /** The same while he walks about, for everybody who takes something out and says no more about it (whoever knows that it is for good says so: src/draw/ends.ts). Ask now and then */
 export class Loose {
   private since = new Map<THREE.Object3D, number>();
-  tick(renderer: unknown, scene: THREE.Scene, now: number, /** wait outside the scene for their turn */ waits: Iterable<THREE.Object3D> = []): void {
+  tick(renderer: unknown, scene: THREE.Scene, now: number, /** wait outside the scene for their turn */ waits: Iterable<THREE.Object3D> = [], /** a phone: their shapes leave the chip as well */ phone = false): void {
     /* (the sky: three draws it by itself, so it hangs nowhere, and thrown out it was black for two pictures while its shader was made again) */ const sky = (renderer as { _background?: { get(scene: THREE.Scene): { backgroundMesh?: THREE.Object3D } } })._background?.get(scene).backgroundMesh;
     const all = keptBy(renderer), full = all.size > CROWD, wait = full ? HASTE : LOOSE, ready = full ? [...waits].slice(-READY) : waits, stay = new Set(sky ? [...ready, sky] : ready), had = this.since, next = new Map<THREE.Object3D, number>(), gone: Kept[] = [];
     for (const k of all) { if (k.scene !== scene) continue; let top = k.object; while (top.parent && !stay.has(top)) top = top.parent; if (top === (scene as THREE.Object3D) || stay.has(top)) continue; const t = had.get(top) ?? now; next.set(top, t); if (now - t >= wait) gone.push(k); }
-    for (const k of gone) k.dispose(); this.since = next;
+    for (const k of gone) k.dispose(); this.since = next; if (phone && gone.length) offChip(gone.map((k) => k.object), all);
   }
 }
 

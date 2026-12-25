@@ -190,7 +190,7 @@ export class Dress {
   private tends(eye: Vec): void {
     const on = whose(eye, this.on)?.id; if (on && on !== this.on) { this.before = this.on; this.on = on; }
     const near = new Set(this.cards.filter((c) => this.far(eye, c) < FAR + STAYS && !(this.city.phone && this.away.has(c.id))).map((c) => c.id)); for (const id of new Set([...looksNow(), ...drawnNow()])) if (!near.has(id) && !this.all.has(id) && id !== this.before) this.lets(id);
-    this.sent.tick(); if (this.seconds >= this.swept) { this.swept = this.seconds + 5; this.loose.tick(this.city.renderer, this.city.scene, this.seconds, this.city.game()?.waiting?.()); } void this.ahead(eye);
+    this.sent.tick(); if (this.seconds >= this.swept) { this.swept = this.seconds + 5; this.loose.tick(this.city.renderer, this.city.scene, this.seconds, this.city.game()?.waiting?.(), this.city.phone); } void this.ahead(eye);
   }
   private readonly loose = new Loose(); private swept = 0;
   private readonly sent: Uploaded; private tended = 0; private on: string | null = null; private before: string | null = null; private asks = false; /** what was drawn ahead or could not be, until he has been far from it */ private readonly asked = new Set<string>();

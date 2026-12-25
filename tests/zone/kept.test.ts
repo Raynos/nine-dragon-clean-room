@@ -43,6 +43,16 @@ test('whoever is taken out of the city and hangs nowhere is let go after half a 
   at(0); at(LOOSE - 5); expect(left()).toHaveLength(4); scene.add(back); at(LOOSE - 1); scene.remove(back); at(LOOSE); expect(left()).toEqual([wall, arm, back]); at(2 * LOOSE); expect(left()).toEqual([wall, arm]);
 });
 
+test('on a phone the shape of whoever is let go leaves the chip too; not one that somebody still wears, nor one that could not be sent again; and on a computer none', async () => {
+  const { LOOSE, Loose } = await import('../../src/zone/city/forgets'), left = (phone: boolean): string[] => {
+    const scene = new THREE.Scene(), gone: string[] = [], shape = (name: string): THREE.BufferGeometry => { const g = new THREE.BoxGeometry(); g.addEventListener('dispose', () => { gone.push(name); }); return g; }, own = shape('own'), shared = shape('shared'), given = shape('given up'), waits = shape('waits');
+    (given.attributes.position as { array: Float32Array }).array = new Float32Array(0); const all = new Set<{ object: THREE.Object3D; scene: THREE.Scene; dispose(): void }>(), loose = new Loose(), spare = new THREE.Mesh(waits), wall = new THREE.Mesh(shared); scene.add(wall);
+    for (const object of [wall, spare, new THREE.Mesh(own), new THREE.Mesh(shared), new THREE.Mesh(given)]) { const k = { object, scene, dispose: () => { all.delete(k); } }; all.add(k); }
+    for (const s of [0, LOOSE, 2 * LOOSE]) loose.tick({ _objects: { _renderObjects: all } }, scene, s, [spare], phone); expect(all.size).toBe(2); return gone;
+  };
+  expect(left(true)).toEqual(['own']); expect(left(false)).toEqual([]);
+});
+
 test('when the list is crowded, nobody waits half a minute: but whoever has only just gone, or waits for his turn, still stays', async () => {
   const { CROWD, HASTE, LOOSE, Loose } = await import('../../src/zone/city/forgets'), scene = new THREE.Scene(), wall = new THREE.Object3D(), man = new THREE.Object3D(), spare = new THREE.Object3D(), loose = new Loose(); scene.add(wall);
   const all = new Set<{ object: THREE.Object3D; scene: THREE.Scene; dispose(): void }>(), list = (o: THREE.Object3D): void => { const k = { object: o, scene, dispose: () => { all.delete(k); } }; all.add(k); }, at = (s: number): void => loose.tick({ _objects: { _renderObjects: all } }, scene, s, [spare]), has = (o: THREE.Object3D): boolean => [...all].some((k) => k.object === o);
