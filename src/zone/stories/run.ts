@@ -67,14 +67,14 @@ export class Run implements Tools {
     this.later = !!s && (this.resting || !(this.told(s.id) && this.quests.ready(s))); this.alone(!!s && !this.later);
     this.act = (this.later || this.resting ? null : s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) && this.told(null) ? this.story.after?.(this, fresh) : this.waits ? this.story.before?.(this) : null) ?? null;
     // (its next part comes many missions later: what he has done so far is paid now)
-    if (s && fresh && !this.quests.ready(s) && this.told(was)) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'rests', of: this.quest.kind === 'main' ? 'mission' : 'story' }); this.counts(); this.o.soon(); }
+    if (s && fresh && !this.quests.ready(s) && this.told(was)) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'rests', of: this.quest.kind === 'main' ? 'mission' : 'story' }); this.quests.returns(this.quest.id); this.counts(); this.o.soon(); }
   }
   /** The gangs whose ground it needs keep off it while it runs. Whoever stands there goes at once: it begins with a talk, and the lens has just gone beside the two (later, he looks at them all the
    *  while, and they would stand in the middle of it). Also those who are after him already: he opened the game in the middle of it, and they were there before the story was */
   private alone(on: boolean): void { const { dens } = this.o.fight, { rests } = dens; for (const id of this.story.rests ?? []) if (!on) rests.delete(id); else if (!rests.has(id)) { rests.add(id); dens.leaves(id, 0); } }
   /** the step he is at waits for a later mission: nobody speaks of it until then */ private later = false;
   // ---------------------------------------------------------------- what an act may ask for
-  begins(): void { const { quests, quest, o } = this; if (!quests.start(quest.id)) return; quests.track(quest.id); /* (what he takes last goes before the contract he took before it) */ o.mmo.job = null; o.mmo.note({ type: 'task', name: quest.name, what: 'new', of: quest.kind === 'main' ? 'mission' : 'story' }); this.enters(false); o.soon(); }
+  begins(): void { const { quests, quest, o } = this; if (!quests.start(quest.id)) return; quests.turns(quest.id); /* (what he takes last goes before the contract he took before it) */ o.mmo.job = null; o.mmo.note({ type: 'task', name: quest.name, what: 'new', of: quest.kind === 'main' ? 'mission' : 'story' }); this.enters(false); o.soon(); }
   done(): void {
     const s = this.quests.step(this.quest.id); if (!s || s.id !== this.step) return;
     // (a goal that holds by itself is not told that it is done: what it looks at is made true)

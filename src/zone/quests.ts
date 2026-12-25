@@ -19,6 +19,8 @@ export interface StorySave {
   carry: string[];
   /** the one on the screen */
   tracked: string | null;
+  /** the side story he had chosen before another one began on his way */
+  before?: string;
 }
 export const newStory = (): StorySave => ({ on: {}, over: [], past: {}, chose: {}, flags: [], carry: [], tracked: null });
 
@@ -109,7 +111,11 @@ export class Quests implements Known {
     const now = this.tracked()?.step.text || null;
     return { standing: this.standing().map((l) => l.step.text).filter((x) => x !== now), now };
   }
-  track(id: string | null): void { this.save.tracked = id; }
+  track(id: string | null): void { this.save.tracked = id; delete this.save.before; }
+  /** a side story has just begun: he follows it now, and what he had chosen waits. (On the way to The Long Hour another one began at a railing; when that was over the arrow led to the main quest) */
+  turns(id: string): void { const { save } = this, was = save.tracked; if (was === id) return; this.track(id); if (was && this.book.get(was)?.kind === 'side') save.before = was; }
+  /** that one is over, or waits for a mission: back to what he had chosen, if there is still something to do */
+  returns(id: string): void { const { save } = this, { before } = save; if (save.tracked !== id) return; const q = before && before !== id ? this.book.get(before) : null; this.track(q && !this.done(q.id) && !this.late(q.id) && (save.on[q.id] ? this.ready(this.step(q.id)!) : this.open(q)) ? q.id : null); }
 
   // ---------------------------------------------------------------- moving on
   start(id: string): boolean {
@@ -131,7 +137,7 @@ export class Quests implements Known {
   private end(q: Quest, how: 'done' | 'late'): void {
     delete this.save.on[q.id];
     this.save.over.push({ id: q.id, how });
-    if (this.save.tracked === q.id) this.save.tracked = null;
+    this.returns(q.id);
     // (nothing of a story that came to nothing stays in his hands)
     if (how === 'late') this.save.carry = this.save.carry.filter((x) => !q.steps.some((s) => s.gives === x));
     this.emit({ type: 'over', quest: q, how });
@@ -216,7 +222,7 @@ export function readStory(raw: unknown, book: Book): StorySave {
   for (const [key, option] of Object.entries(bag(o.chose))) if (typeof option === 'string') out.chose[key] = option;
   out.flags = strings(o.flags);
   out.carry = strings(o.carry);
-  out.tracked = typeof o.tracked === 'string' ? o.tracked : null;
+  out.tracked = typeof o.tracked === 'string' ? o.tracked : null; if (typeof o.before === 'string') out.before = o.before;
   for (const [id, step] of Object.entries(bag(o.on))) {
     if (typeof step !== 'string' || out.over.some((y) => y.id === id)) continue;
     const q = book.get(id);

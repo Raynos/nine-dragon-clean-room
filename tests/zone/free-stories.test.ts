@@ -49,6 +49,14 @@ describe('the side stories without the main quest', () => {
     expect(listed(at(1))).toEqual([]); const q = at(8); expect(listed(q).map((x) => x.id)).toEqual(['he-never-used-to-write', 'the-eleventh-guard']); expect(listed(q).every((x) => x.state === 'later' && !x.at)).toBe(true);
     q.raise('asked.the-polite-man'); expect(listed(q).map((x) => x.id)).toContain('the-polite-man'); q.save.over.push({ id: 'm1', how: 'done' }); expect(listed(q).map((x) => x.id)).not.toContain('the-eleventh-guard');
   });
+  it('what he had chosen comes back when a story that began on his way is over or rests, also once the page has been opened again', () => {
+    const chosen = 'the-long-hour', other = 'the-windows-still-dark', sets = (): Quests => { const q = at(2); q.track(chosen); expect(q.start(other)).toBe(true); q.turns(other); expect(q.save.tracked).toBe(other); return q; };
+    const q = sets(); q.returns(other); expect(q.save.tracked).toBe(chosen); expect(q.save.before).toBeUndefined();
+    const kept = at(2, readStory(JSON.parse(JSON.stringify(sets().save)), book())); kept.returns(other); expect(kept.save.tracked).toBe(chosen);
+    const his = sets(); his.track(null); his.returns(other); expect(his.save.tracked, 'he has chosen anew: that counts').toBe(null);
+    const past = sets(); past.save.over.push({ id: chosen, how: 'done' }); past.returns(other); expect(past.save.tracked, 'nothing left to do there').toBe(null);
+    const plain = at(2); plain.start(other); plain.turns(other); plain.returns(other); expect(plain.save.tracked).toBe(null);
+  });
   it('each of them can say where it begins, so that the log can show him the way there, and lies in a file of its name', () => {
     for (const id of Object.keys(FREE)) { const s = Object.entries(files).find(([p]) => p.endsWith(`/${id}.ts`))?.[1].story; expect(s?.quest, id).toBe(id); expect(placeOf(s!, book().get(id)), id).toMatchObject({ x: expect.any(Number), y: expect.any(Number), z: expect.any(Number) }); }
   });
