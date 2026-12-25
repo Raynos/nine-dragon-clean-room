@@ -306,6 +306,7 @@ export class Physics {
     }
     // Come to rest on the edge of a step it may say "in the air" for ever: what stops a fall and can be stood on is ground
     else if (dy < 0 && out.y > dy * 0.5) on = true;
+    if (dy === 0 && out.y > 0.08 && this.tooHigh(c, t, out, mask)) { out.x = out.y = out.z = 0; on = true; }
     // It also ends inside a wall now and then, by a hand's width. Then only as far as the wall.
     if (!mine && Math.hypot(out.x, out.z) > 1e-5 && this.inside(t.x + out.x, t.y + out.y, t.z + out.z, mask) && !this.inside(t.x, t.y, t.z, mask)) {
       const l = Math.hypot(out.x, out.z), hit = this.sweepThin(t.x, t.y, t.z, out.x / l, 0, out.z / l, l, mask), n = hit?.normal1,
@@ -428,11 +429,24 @@ export class Physics {
     }
     const x = dx * M.stepDepth, z = dz * M.stepDepth;
     // (the thin capsule's foot is 2 cm up inside the real one)
-    const rise = lift - (this.sweepThin(t.x + x, t.y + lift, t.z + z, 0, -1, 0, lift, filter)?.time_of_impact ?? lift) + THIN;
-    if (rise < 0.05) return false;
-    out.x = off.x + x; out.y = rise; out.z = off.z + z;
+    // (at a corner the look ahead can slip by: then he hangs in the thing already, and nothing lies under him that he could step on)
+    const down = this.sweepThin(t.x + x, t.y + lift, t.z + z, 0, -1, 0, lift, filter)?.time_of_impact ?? lift; if (down < 0.002) return false;
+    const rise = lift - down + THIN; if (rise < 0.05) return false;
+    const to = { x: off.x + x, y: rise, z: off.z + z }; if (this.tooHigh(c, at, to, filter)) return false;
+    out.x = to.x; out.y = to.y; out.z = to.z;
     this.aim(c, out);
     return true;
+  }
+  /**
+   * Would he stand on something higher than a step? His foot is round: at a corner, or in the gap between two posts, it finds hold on
+   * an edge up to 0.3 m above its lowest point, so he came up less than a step and rested on a thing twice as high; the next step
+   * took him onto it. What counts is how high the thing is that carries him, seen from where his feet were.
+   */
+  private tooHigh(c: Capsule, from: { x: number; y: number; z: number }, by: { x: number; y: number; z: number }, filter: number): boolean {
+    const x = from.x + by.x, y = from.y + by.y - c.halfH, z = from.z + by.z, feet = from.y - c.halfH - c.radius, up = M.stepHeight;
+    // (nothing right under him: then it is an edge beside him that he hangs on, and the wide ball of held() finds it)
+    const under = this.ballDown(c.radius - THIN, x, y, z, 0.15, filter) ?? this.ballDown(c.radius + M.bodySkin + 0.02, x, y + up, z, up + 0.2, filter);
+    return !!under && (under.time_of_impact < 1e-4 ? by.y > up : under.witness1.y - feet > up + 0.05);
   }
   /** how far he has to be moved, level, to stand beside a wall or a rail and not a little in it: mostly not at all. Null: there is no such place near */
   private beside(p: { x: number; y: number; z: number }, filter: number): { x: number; z: number } | null {

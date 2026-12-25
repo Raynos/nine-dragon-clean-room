@@ -68,10 +68,10 @@ const stands = async (u: number, v: number, y: number): Promise<{ h: Climber; go
 };
 const says = (what: string, h: Climber): string => { const { u, v } = own(h); return `${what}: ${h.st}, y ${h.pos.y.toFixed(2)} at u ${u.toFixed(1)}, v ${v.toFixed(1)}`; };
 it('whoever walks or runs off the roof over the balcony comes down in its cage, and not in the yard', async () => {
-  const bad: string[] = [];
+  const bad: string[] = [], FROM = -3.2; /* (before the box on the roof, or he goes round it and leaves the roof somewhere else) */
   for (const u of [3.4, 4.2, 5, 5.6, 6]) for (const slant of [-0.35, 0, 0.35]) for (const slow of [1, 0.4]) {
-    const off = u + Math.tan(slant) * 6.5; if (off < 3.3 || off > 6.3) continue; /* (past the balcony's ends the roof ends over the ledge, or over the yard) */
-    const { h, goes, letsGo } = await stands(u, -5, ROOF); goes(ALONG + slant, 4, slow); if (h.st === 'hang' && h.pos.y < ROOF - 0.5) letsGo(); /* (he catches the bars from inside, and is told how to let go) */
+    const off = u + Math.tan(slant) * (0.5 - FROM); if (off < 3.3 || off > 6.3) continue; /* (past the balcony's ends the roof ends over the ledge, or over the yard) */
+    const { h, goes, letsGo } = await stands(u, FROM, ROOF); goes(ALONG + slant, 4, slow); if (h.st === 'hang' && h.pos.y < ROOF - 0.5) letsGo(); /* (he catches the bars from inside, and is told how to let go) */
     if (h.pos.y > ROOF - 0.1) continue; /* (at a walk he may stop at the roof's edge, or hang from it and climb up again) */
     if (Math.abs(h.pos.y - LEDGE) > 0.35 && Math.abs(h.pos.y - 76.4) > 0.1) bad.push(says(`from u ${u}, ${slant}, ${slow}`, h)); /* (76.4: the sheet of tin over half the cage; beside it is the way down) */
   }
