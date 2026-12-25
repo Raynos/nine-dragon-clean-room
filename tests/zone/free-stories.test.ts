@@ -1,7 +1,7 @@
 // Which side stories somebody meets who doesn't follow the main quest, and which wait for it (the lead, 24 December 2026).
 import { describe, expect, it } from 'vitest';
 import { story as book } from '../../src/zone/book';
-import { early, inRoom, listed, NEXT, nextOf, offered, placeOf, waitsFor } from '../../src/zone/open/later';
+import { early, fits, inRoom, listed, NEXT, nextOf, offered, placeOf, waitsFor } from '../../src/zone/open/later';
 import { shownLevel } from '../../src/zone/quest';
 import { newStory, Quests, readStory } from '../../src/zone/quests';
 import { lies } from '../../src/zone/stories/lies';
@@ -90,4 +90,9 @@ it('begins where its giver stands, if he is in the closed room with her', () => 
   const door = { x: -17.5, y: 250.1, z: 125.7 }, her = { x: 1.9, y: 268.5, z: 108.6 }, within = { door: { x: 1, y: 268.5, z: 116 }, holds: (p: { y: number }) => p.y > 266 }, at = { 'three-bows': door, 'the-odds': door }, mark = (where: typeof door, kind: 'giver' | 'goal' = 'giver') => ({ id: 'three-bows', kind, at: where, name: '' });
   expect(inRoom({ within, pins: [mark(her)] }, at)).toEqual({ 'three-bows': her, 'the-odds': door }); expect(inRoom({ within: null, pins: [mark(her)] }, at)).toBe(at);
   expect(inRoom({ within, pins: [mark(door)] }, at), 'a mark outside the room').toBe(at); expect(inRoom({ within, pins: [mark(her, 'goal')] }, at)).toBe(at); expect(inRoom({ within, pins: [{ ...mark(her), id: 'else' }] }, at)).toBe(at);
+});
+// (24 December 2026: after Three Bows the arrow went back to the main quest, though he was in the middle of The Goddess Wants Duck, 35 m off)
+it('the next story goes by the level the screen shows, not by what it pays', () => {
+  const duck = book().get('the-goddess-wants-duck')!, bows = book().get('three-bows')!; expect(duck.level).toBeGreaterThan(4); expect(fits(duck, 'three-bows', 4)).toBe(true); expect(fits(duck, 'three-bows', 4, ['the-goddess-wants-duck'])).toBe(false); expect(fits(bows, 'three-bows', 20)).toBe(false);
+  expect(fits(book().get('m2')!, 'three-bows', 20)).toBe(false); expect(sides.filter((q) => fits(q, '', 3)).every((q) => shownLevel(q) <= 3)).toBe(true); expect(sides.some((q) => !fits(q, '', 3))).toBe(true);
 });

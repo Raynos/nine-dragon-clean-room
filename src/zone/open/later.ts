@@ -33,6 +33,8 @@ export const placeOf = (story: Story, quest: Quest | undefined): Vec | null => {
   return spot?.y !== undefined ? { x: spot.x, y: spot.y, z: spot.z } : null;
 };
 /** m on foot: so near the next side story may lie for the arrow to go on to it by itself (the lead, 24 December 2026) */ export const NEXT = 200;
+/** That one may be the next: of his level as the screen shows it. (Its `level` is what it pays by: after Three Bows The Goddess Wants Duck, 35 m off and begun, was left out as level 5, and beside it stood level 1) */
+export const fits = (q: Quest, not: string, level: number, aside: readonly string[] = []): boolean => q.kind === 'side' && q.id !== not && shownLevel(q) <= level && !aside.includes(q.id);
 /** the nearest of them on foot, if one lies within NEXT. No way is shorter than the straight line, so most are never asked about */
 export function nextOf(him: Vec, all: readonly { id: string; at: Vec }[], foot: (a: Vec, b: Vec) => number | null): string | null {
   let best: { id: string; far: number } | null = null;
@@ -60,7 +62,7 @@ export default {
     if (city) void Promise.all([import('../city/district'), import('../city/road')]).then(([{ CARDS }, { doors, long, road }]) => {
       if (over) return; quests.near = near = (not) => {
         const gates = doors(CARDS, (id) => quests.done(id)), level = quests.level(), runs = quests.live().flatMap(({ quest }) => { const p = o.mmo.quests.find((x) => x.id === quest.id && x.state !== 'new' && !x.rests)?.at; return p ? [{ quest, at: p }] : []; });
-        const all = [...quests.offers().flatMap((quest) => (at[quest.id] ? [{ quest, at: at[quest.id]! }] : [])), ...runs].filter(({ quest: q }) => q.kind === 'side' && q.id !== not && q.level <= level && !quests.save.aside?.includes(q.id));
+        const all = [...quests.offers().flatMap((quest) => (at[quest.id] ? [{ quest, at: at[quest.id]! }] : [])), ...runs].filter(({ quest: q }) => fits(q, not, level, quests.save.aside));
         return nextOf(o.game.hero.pos, all.map((x) => ({ id: x.quest.id, at: x.at })), (a, b) => { const way = road(a, b, CARDS, gates); return way && long(a, way, b); });
       };
     }).catch((e: unknown) => { console.warn('nobody says which side story is next:', e); });
