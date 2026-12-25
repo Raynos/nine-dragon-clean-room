@@ -116,4 +116,8 @@ describe('what he has begun', () => {
     const mmo = new Mmo(); mmo.log('later', all); mmo.log('stories city', [{ id: 'm1', name: 'One Hand', kind: 'main', state: 'running', lines: [], at: here }]); expect(tracked(mmo).map((x) => x.id)).toEqual(['m1']);
     mmo.followed = 'the-goddess-wants-duck'; expect(tracked(mmo).map((x) => x.id)).toEqual(['the-goddess-wants-duck', 'm1']);
   });
+  it('far from its district, a step without words of its own sends him to its marker, and not back to what he has done', () => {
+    const q = at(8), id = 'he-never-used-to-write'; q.save.on[id] = 'tell'; q.save.past[id] = ['landing', 'round', 'hui']; expect(begun(q).find((x) => x.id === id)!.lines).toEqual([{ text: 'Go to its marker' }]);
+    q.save.on[id] = 'round'; q.save.past[id] = ['landing']; expect(begun(q).find((x) => x.id === id)!.lines).toEqual([{ text: 'Keep up with the postman for one round' }]);
+  });
 });
