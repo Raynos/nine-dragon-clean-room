@@ -166,6 +166,8 @@ export class CityLight extends THREE.Light {
   }
   /** the rain's map: ask for it, and who takes it (rain.ts) */
   roofed?: (r: Roofs) => void;
+  /** roofs that only the rain has to know of: low x, y, z and high x, y, z of each */
+  covers(boxes: Float32Array): void { this.quick.postMessage({ do: 'covers', boxes } satisfies Ask); }
   roofs(x: number, y: number, z: number, lean: [number, number]): void { this.send({ do: 'roofs', at: [x, y, z], lean }); }
   /** (a thread that is still to get the new list gets with it what is told here) */
   private send(q: Ask): void { if (q.do === 'round' && this.next && !this.next.boxes) this.hands(); /* (it asks by the new list's numbers) */ const told = q.do === 'boxes' || q.do === 'set'; if (q.do !== 'round' && q.do !== 'roofs' && !(told && this.next)) this.worker.postMessage(q); if (q.do !== 'bake' && !(told && this.next && !this.next.boxes)) this.quick.postMessage(q); }

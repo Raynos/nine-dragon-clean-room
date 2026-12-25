@@ -21,11 +21,11 @@ export interface Roofs {
 }
 
 /** `lean`: metres the rain goes along x and z for each metre it falls, against the wind's way: 0, 0 is straight down. */
-export function roofsRound(boxes: Boxes, x: number, y: number, z: number, lean: readonly [number, number], side = SIDE, step = STEP): Roofs {
+export function roofsRound(boxes: Boxes | readonly Boxes[], x: number, y: number, z: number, lean: readonly [number, number], side = SIDE, step = STEP): Roofs {
   const t = performance.now(), snap = (v: number): number => Math.round(v / step / 8) * step * 8, wide = side * step, x0 = snap(x) - wide / 2 + step / 2, z0 = snap(z) - wide / 2 + step / 2, base = Math.round(y / 4) * 4, top = base + SHELTER;
-  const land = new Float32Array(side * side).fill(NOTHING), under = new Float32Array(side * side).fill(NOTHING), [lx, lz] = lean, slope = Math.max(Math.abs(lx), Math.abs(lz)), a = boxes.at, reach = slope * 260;
-  for (const n of boxes.near(x0 - reach, base - 260, z0 - reach, x0 + wide + reach, top, z0 + wide + reach)) {
-    const o = n * 6, hi = a[o + 4], lo = a[o + 1]; if (lo > top) continue;
+  const land = new Float32Array(side * side).fill(NOTHING), under = new Float32Array(side * side).fill(NOTHING), [lx, lz] = lean, slope = Math.max(Math.abs(lx), Math.abs(lz)), reach = slope * 260;
+  for (const some of 'near' in boxes ? [boxes] : boxes) for (const n of some.near(x0 - reach, base - 260, z0 - reach, x0 + wide + reach, top, z0 + wide + reach)) {
+    const a = some.at, o = n * 6, hi = a[o + 4], lo = a[o + 1]; if (lo > top) continue;
     // a drop that passes the texel's middle at `base` is at x - lx * (y - base) at height y
     const s = [lx * (lo - base), lx * (hi - base)], q = [lz * (lo - base), lz * (hi - base)];
     const i0 = Math.max(0, Math.ceil((a[o] + Math.min(...s) - x0) / step)), i1 = Math.min(side - 1, Math.floor((a[o + 3] + Math.max(...s) - x0) / step)), k0 = Math.max(0, Math.ceil((a[o + 2] + Math.min(...q) - z0) / step)), k1 = Math.min(side - 1, Math.floor((a[o + 5] + Math.max(...q) - z0) / step));

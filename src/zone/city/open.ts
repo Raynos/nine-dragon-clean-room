@@ -33,6 +33,7 @@ import { closed, shuts } from './edge';
 import { forgetsScene } from './forgets';
 import { atOnce } from '../../draw/shade-turns';
 import { walksSeen } from '../../draw/walks';
+import { coversOf } from './covers';
 import { edgesOf } from './edges';
 import { firstAt, marksFor } from './marks';
 import { cityIs } from './now';
@@ -80,7 +81,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   /* (who draws some of its parts in place of the plain boxes: painted.ts) */ await ground.paints(file, built.geo.solids, { scene, renderer, camera, phone: host.told.phone, wear: screen.wear, skin: dress['skin'], plain: ground.drawing.material, lit: (m) => dress['lit'](m) }); took('painted');
   const onRoofs = new RoofNear(dress['skin'], roofs, { phone: host.told.phone }); scene.add(onRoofs.group);
   const bodies = new StairBodies(scene, dress['skin'], climbs, host.told.phone); dress.beside = hung.map((l) => ({ ...l, circuit: 0 }));
-  const shower = new Shower(scene, dress.air, day.dark, host.told.phone);
+  const shower = new Shower(scene, dress.air, day.dark, host.told.phone); void coversOf(now.city).then((b) => { if (b) dress.air.light.covers(b); });
   /* (Before anything was ever shown: an empty picture, for the shaders of what lies over every picture. They need nothing of the street, and the page and the graphics chip have time while its files come in. With all the others they were asked for only when the street stood, 24 December 2026) */
   if (document.documentElement.dataset.shown !== 'yes') try { camera.position.set(from.x, from.y + 1.9, from.z); ground.drawing.light(from); screen.shaders.gate.as('over', () => { ground.drawing.draw(); }); } catch (e) { console.warn('no shaders before the street:', e); }
   /* (both at once: while the district waits for its files, the ground by him is made, without what that district covers: else those cells would be made twice) */ const own = dress.first(from); if (own) ground.hides(own, true); const near = ground.round(from); near.catch(() => undefined); await dress.round(from); took('dress');

@@ -15,9 +15,11 @@ export type Ask =
   | { do: 'set'; lamp: number; at: readonly [number, number, number] }
   /** he sees the game (or a cover again): from now on this thread rests between pieces of its work, or does not */
   | { do: 'rests'; on: boolean }
+  /** what keeps the rain off and is no wall to the light: roofs of cloth and tin that are only drawn */
+  | { do: 'covers'; boxes: Float32Array }
   | { do: 'roofs'; at: [number, number, number]; lean: [number, number] };
 
-let age = 0, boxes: Boxes, lamps: Float32Array, fine: Baker | null = null, coarse: Baker | null = null;
+let age = 0, covers: Boxes | null = null, boxes: Boxes, lamps: Float32Array, fine: Baker | null = null, coarse: Baker | null = null;
 const round = new Map<number, Float32Array>();
 /** ms of work, and of sleep after it, while he plays. Without a rest this thread was busy through nearly all of his first lap in the Night Market, and the page made 68 pictures a second there and not 72 (24 December 2026, the middle of three laps each) */
 const WORKS = 4, SLEEPS = 12; let rests = false, since = 0;
@@ -38,7 +40,8 @@ async function does(q: Ask): Promise<void> {
     boxes = new Boxes(q.boxes); walls = q.boxes; fine?.stand(boxes); coarse?.stand(boxes); const w = q.where;
     for (const n of [...round.keys()]) { const o = n * LAMP, r = lamps[o + 3]; if ([0, 1, 2].every((a) => lamps[o + a] + r >= w[a] && lamps[o + a] - r <= w[a + 3])) round.delete(n); }
   } else if (q.do === 'bake') { const b = await first.of(q, age, walls, lamps, coarse!, fine!); send({ did: 'bake', age, which: q.which, ...b }, [b.lamps.buffer, b.bounce.buffer, b.way.buffer]); }
-  else if (q.do === 'roofs') { const m = roofsRound(boxes, ...q.at, q.lean); send({ did: 'roofs', ...m }, [m.land.buffer, m.spare.buffer, m.drips.buffer]); }
+  else if (q.do === 'roofs') { const m = roofsRound(covers ? [boxes, covers] : boxes, ...q.at, q.lean); send({ did: 'roofs', ...m }, [m.land.buffer, m.spare.buffer, m.drips.buffer]); }
+  else if (q.do === 'covers') covers = new Boxes(q.boxes);
   else if (q.do === 'set') { lamps.set(q.at, q.lamp * LAMP); round.delete(q.lamp); }
   else if (q.do === 'round') for (const [i, n] of q.lamps.entries()) {
     const o = n * LAMP; if ([0, 1, 2].some((a) => Math.abs(lamps[o + a] - q.at[i * 3 + a]) > 1e-3)) { lamps.set(q.at.slice(i * 3, i * 3 + 3), o); round.delete(n); } let map = round.get(n); if (!map) round.set(n, (map = lookRound(boxes, lamps[o], lamps[o + 1], lamps[o + 2], lamps[o + 3]))); send({ did: 'round', age, lamp: n, map: map.slice() });
