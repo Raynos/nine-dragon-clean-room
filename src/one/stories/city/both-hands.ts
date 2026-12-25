@@ -38,7 +38,7 @@ import { nine, students } from '../../m20/students';
 import { TOP_MARKS, topOf } from '../../m20/up';
 import { waterOf } from '../../m20/water';
 import { LAST, LAST_MARKS, STAIRS, TOP } from '../../m20/where';
-import { stairsOne, stairsTwo } from '../../m20/windows';
+import { stairsOne, stairsTwo, yunAtFoot } from '../../m20/windows';
 
 const ID = 'm20', ROOF_ID = 'm20 top', /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm20 amid', /** m: so near he comes before anything is made for it, and so far he walks away from it */ MAKES = 60, AWAY = 60;
 type Row = { readonly id: M20Beat; readonly place: Where20; readonly step?: string };
@@ -64,7 +64,7 @@ export const parts = (t: Tools, it: Here, first?: string): BeatPart[] => ROWS.ma
 } }));
 
 async function furnishes({ places, at }: Here): Promise<void> {
-  await herself(at.top.game); await places.makes(ROOF_ID, at.top.group, at.street.group, at.door.group); if (typeof document === 'undefined') return; people(at.street.game); await whole(at.door.game); tower(at.ridge.game); nine(at.stairs.game); waterOf(at.stairs.game); waterOf(at.top.game); blades(at.top.game); lendsStair(at.top.game, at.stairs.game); topOf(ROOF_ID).stairs = (yes) => { places.alsoStairs(yes); at.stairs.group.visible = yes || places.at === 'stairs'; };
+  await herself(at.top.game); await places.makes(ROOF_ID, at.top.group, at.street.group, at.door.group); if (typeof document === 'undefined') return; people(at.street.game); await whole(at.door.game); tower(at.ridge.game); nine(at.stairs.game); yunAtFoot(at.stairs.game); waterOf(at.stairs.game); waterOf(at.top.game); blades(at.top.game); lendsStair(at.top.game, at.stairs.game); topOf(ROOF_ID).stairs = (yes) => { places.alsoStairs(yes); at.stairs.group.visible = yes || places.at === 'stairs'; };
 }
 const makes = (it: Here): Promise<void> => (it.made ??= furnishes(it).catch((e: unknown) => { console.warn('not made beforehand:', e); }));
 /** what of it is there in that beat, and who. null: nothing, and the street has its own people again */

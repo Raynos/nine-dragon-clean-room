@@ -6,6 +6,7 @@ import type { Vec } from '../../../core/hook';
 import { RUNS } from '../../../districts/first-station-wheels/runs';
 import { city, DRAIN, faces, GANTRY, WALK } from '../../../districts/first-station-wheels/where';
 import { LIGHT } from '../../../districts/first-station/now';
+import { TABLE } from '../../../districts/first-station/where';
 import { zone } from '../../../districts/first-station/zone';
 import { comesTo } from '../../../zone/city/now';
 import beatPart from '../../../zone/parts/beat';
@@ -16,15 +17,15 @@ import type { Act, Story, Tools } from '../../../zone/stories/story';
 import { M12, type M12Beat } from '../../m12/beats';
 import { helmets, knock, people, yip } from '../../m12/captain';
 import { c9, gate, rim } from '../../m12/gate';
-import { board, MARKS as HALL, white } from '../../m12/hall';
-import { bunks, cable, cast, doors, fiveSeconds, lamps, light, oneMan, running, telephone, tookAges, wen } from '../../m12/supper';
+import { board, MARKS as HALL, SPOTS, white } from '../../m12/hall';
+import { among, beside, BY, bunks, cable, cast, doors, fiveSeconds, lamps, light, oneMan, running, STAY, stay, telephone, tookAges, wen } from '../../m12/supper';
 
 const ID = 'm12', /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm12 amid', /** m: so far from where a beat plays he has walked away */ AWAY = 60;
 const at = (x: number, y: number, z: number, yaw: number): Mark => ({ at: city({ x, y: y + 0.05, z }), facing: faces(yaw) });
 /** where he stands among the wheels when a beat begins */
 const WHEELS: Readonly<Record<string, Mark>> = { helmets: at(0, 0, WALK.near - 5.4, Math.PI), after: at(0.8, 0, WALK.far + 1.6, 0), gantry: at(GANTRY.x + 0.9, GANTRY.y, WALK.gaps[2]!.at.z, Math.PI) };
 const MARKS: Readonly<Record<string, Mark>> = { ...HALL, ...WHEELS }, KNOCK = city(DRAIN.knock);
-const START: Readonly<Record<M12Beat, Beat>> = { knock, helmets, yip, doors, telephone, 'one-man': oneMan, rim, gate, c9, light, running, bunks, 'took-ages': tookAges, wen, lamps, 'five-seconds': fiveSeconds, cable };
+const START: Readonly<Record<M12Beat, Beat>> = { knock, helmets, yip, doors, telephone, 'one-man': oneMan, /* (the red doors stand open behind him: whoever goes back in to the telephone finds Wen there) */ rim: beside(rim, { id: 'rings-only', first: 'wen', at: SPOTS.phone, word: 'Look at the telephone', from: { at: { ...SPOTS.phone, y: SPOTS.phone.y + 0.03, z: SPOTS.phone.z - 1.3 }, facing: -0.9 }, there: { wen: [SPOTS.phone.x - 1.4, SPOTS.phone.z - 0.4, 2.1] } }), gate, c9, light, running, bunks, 'took-ages': tookAges, wen, lamps, 'five-seconds': fiveSeconds, cable };
 /** whose lines may be said, from that beat on; and where he is put somewhere else, so that nothing is to be seen until it is there */
 const SCENES: Partial<Readonly<Record<M12Beat, string | null>>> = { knock: 'wall', yip: 'walkway', doors: null, telephone: 'telephone', 'one-man': null, c9: null, lamps: 'board' }, DARK: readonly M12Beat[] = ['knock', 'doors', 'rim', 'light'];
 /** beaten there, or come back to it, he begins at that earlier one: the talk with her is not played twice, the gate is not turned for the film alone */
@@ -77,10 +78,23 @@ function act(t: Tools): Act {
   };
 }
 
+/** Afterwards, until mission 13 is over (then he knows more of Yip's twelve than she does): Wen still stands by the chair, and Yip sits at her table. Whoever goes to one of them hears it, and nobody has to */
+function stays(t: Tools): Act {
+  const it = all.get(t)!, { o } = t, here = (): boolean => !o.visit.quests.done('m13') && o.near(HALL.doors!.at, AWAY); let who: Awaited<ReturnType<typeof stay>> | null = null, asked = false, shown = false, talks = false, gone = false;
+  const shows = (yes: boolean): void => { if (!who || yes === shown) return; shown = yes; for (const k of ['wen', 'yip'] as const) { const s = who[k], p = STAY[k]; s.put(p.x, p.z, p.facing); s.pos.y = p.y; s.st.stance = null; s.st.mode = k === 'yip' ? 'sit' : 'move'; s.st.seat = k === 'yip' ? TABLE.seat : undefined; s.hide(!yes); } };
+  const talk = (id: string, k: 'wen' | 'yip') => (): void => { const was = o.game.armed; if (talks || !who || !o.calm) return; it.game.put(BY[k]); if (o.plays(among(it.game, id, k, who), () => { talks = false; o.game.armed = was; })) { talks = true; o.game.armed = false; } };
+  const wens = { id: 'wen again', at: { ...STAY.wen, y: STAY.wen.y + 1.3 }, reach: 2.2, word: 'Talk to Wen', press: talk('first-switch', 'wen') }, yips = { id: "yip's table", at: { ...STAY.yip, y: STAY.yip.y + 1.1 }, reach: 2.2, word: 'Talk to Yip', press: talk('yips-table', 'yip') };
+  return {
+    offers: () => (shown && !talks ? [wens, yips] : []), to: () => null, end() { gone = true; shows(false); },
+    tick() { const is = here(); if (is && !asked) { asked = true; void stay(it.game).then((two) => { who = two; }, (e: unknown) => { console.warn('nobody stays in the hall:', e); }); } if (!gone) shows(is); },
+  };
+}
+
 export const story: Story = {
   // (whole and walked, and shut until missions 2 to 11 are in the city as well)
   quest: ID, giver: 'yip', roles: {}, before: act, places: { 'back-door': KNOCK, 'high-water-gate': city({ x: GANTRY.x, y: GANTRY.y, z: GANTRY.mine }) },
   acts: { past: act, gate: act, yun: act, wen: act, lamps: act, cable: act },
+  after: stays,
   // (its beats stand where these gangs do)
   rests: zone.camps.map((c) => c.id),
   begin(t) {

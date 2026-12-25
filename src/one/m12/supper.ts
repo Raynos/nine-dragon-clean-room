@@ -1,11 +1,12 @@
 // Mission 12 in the hall: nine thousand people at supper, a bowl of soup, the telephone, one lamp in the top bunk, the old board, and the foot of the cable.
 import * as THREE from 'three/webgpu';
-import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
+import type { Beat, Game, Lens, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { angDiff } from '../../core/rng';
 import { FLOOR as F, TABLE } from '../../districts/first-station/where';
 import { YIP_BODY, yipThings } from '../../foes/bosses/yip-body';
 import type { GangRole } from '../../hero/gang';
+import { partsOf } from '../../yard/parts';
 import { says } from '../cabin';
 import { flat, once, shot } from '../m2/talks';
 import { FEI, YUN } from '../m4/folk';
@@ -48,6 +49,25 @@ export function among(game: Game, id: string, first: Who, folk?: Partial<Record<
     lens(): Lens { const a = at(now), b = at(before), d = Math.max(0.6, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, /* (two who sit close: from the side, or the one's back is all there is of the other) */ close = d < 1.3, far = close ? 0.55 : Math.max(1.05, Math.min(1.9, d * 0.75)), side = close ? 1.15 : 0.5, y = a.y + eyes(now); return shot({ x: a.x + x * far + z * side, y: y + 0.08, z: a.z + z * far - x * side }, { x: a.x, y: y - 0.06, z: a.z }, 40); },
   };
 }
+/** A talk beside what the beat wants, for whoever walks up to it and presses: nothing waits for it, the arrow doesn't show it, and it is there once */
+export const beside = (main: Beat, side: { id: string; first: Who; at: Vec; word: string; /** where he stands for it, so that the lens has both */ from: Mark; there: Parameters<ReturnType<typeof cast>['only']>[0] }): Beat => (cue) => {
+  const { game } = cue, own = main(cue) as Playing & { to?: Vec | null }, { at } = side, near = (): boolean => flat(game.hero.pos, at) < 2.4 && Math.abs(game.hero.pos.y - at.y) < 1.5; let talk: Playing | null = null, over = false; cast(game).only(side.there);
+  const offer = { at: { ...at, y: at.y + 1.3 }, word: side.word, press: () => { if (talk) return; game.put(side.from); talk = among(game, side.id, side.first); } }, on = (): Playing => talk ?? own;
+  return {
+    get hands() { return on().hands; }, get to() { return talk ? null : own.to; }, get prompt() { return talk ? null : own.prompt; }, use: () => (talk ? null : own.use?.() ?? (!over && near() ? offer : null)), skip() { on().skip?.(); }, lens: (dt) => on().lens?.(dt) ?? null, draw: (dt, k) => on().draw?.(dt, k),
+    tick(dt) { if (!talk) return own.tick(dt); if (talk.tick(dt) !== 'on') { talk.stop(); talk = null; over = true; } return 'on'; }, stop() { talk?.stop(); own.stop(); cast(game).only({}); },
+  } as Playing;
+};
+/** Who is still in the hall when the mission is over: Wen by the chair, and Yip at her table. In a page that hasn't played it they are made by themselves, their heads and faces beforehand */
+export const stay = once(async (game: Game) => {
+  const [wen_, yip] = await Promise.all((['wen', 'yip'] as const).map(async (w) => { const s = new Standing(game.scene, CAST[w], { x: -64, y: F, z: -50, facing: 0 }, { parts: await partsOf(CAST[w]) }); s.hide(true); game.extras.add(s); game.light.edge?.on(s.body.group); return s; })) as [Standing, Standing];
+  if (typeof document !== 'undefined') void headed(yip.body, 'yip'); yipThings(yip.body).cut.visible = true; return { wen: wen_, yip };
+});
+/** where they are then */
+export const STAY = { wen: { x: SPOTS.chair.x + 0.9, y: F, z: SPOTS.chair.z + 0.5, facing: 0.2 }, yip: { x: TABLE.rows[1] - TABLE.bench, y: F, z: TABLE.lengths[0][0] + 0.8, facing: P / 2 } } as const;
+/** where he stands while they speak, so that the lens has both: Wen before him, and not over her shoulder but at the end of the table */
+export const BY = { wen: { at: V(SPOTS.chair.x + 0.8, F + 0.03, SPOTS.chair.z + 2), facing: P }, yip: { at: V(TABLE.rows[1] - 0.3, F + 0.03, TABLE.lengths[0][0] - 0.8), facing: 0 } } as const satisfies Record<string, Mark>;
+
 /** a talk by itself, with these people in these places */
 const scene = (id: string, first: Who, mark: string, at: Parameters<ReturnType<typeof cast>['only']>[0], more: { k?: number; second?: Who; begins?(game: Game): void } = {}): Beat => ({ game }) => { game.put(mark); game.light.reset(); white(game).put(more.k ?? 1); cast(game).only(at); more.begins?.(game); return among(game, id, first, undefined, more.second); };
 /** he walks there, and then they talk */
