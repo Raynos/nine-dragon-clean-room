@@ -7,6 +7,7 @@ import type { Road } from '../../mmo/state';
 import type { Part } from '../open';
 import type { Trips } from '../../ways/gates';
 import type { TileNav } from '../../ways/nav';
+import { meant } from '../city/meant';
 import { HOUSE_STAIRS, onRoof } from '../city/road';
 import { Way } from '../stories/way';
 import { ends, enters, folded, next, on as along, onFold, type On } from '../folds';
@@ -197,7 +198,7 @@ export default {
       me = mine.get(id) ?? none(); mine.set(id, me);
       /* (out of a room first: in Tailor Siu's the arrow pointed through the wall at a corner of the street) */ const { within } = mmo; if (within) return within.holds(goal) ? null : { goal, at: within.door, long: gap(hero.pos, within.door) + gap(within.door, goal), says: 'Go out first' };
       /* (from one thing that hangs over the city to another, and no floor under either: straight there. In mission 1 the arrow led the new player off the car's roof to the Night Market, 370 m, while the brake he was sent to lay 2 m from him) */ if (gap(hero.pos, goal) < BYE && !nav.nearest(goal, HANGING) && !nav.nearest(hero.pos, HANGING)) return { goal, at: goal, long: gap(hero.pos, goal) };
-      /* (the story says that he has it before his eyes) */ if ((goal as { sees?: true }).sees || plain(goal)) return { goal, at: goal, long: gap(hero.pos, goal) };
+      /* (the story says that he has it before his eyes) */ if ((goal as { sees?: true }).sees || (o.played && meant(o.asks, hero, goal)) || plain(goal)) return { goal, at: goal, long: gap(hero.pos, goal) };
       /* (he stands in a lift's shaft and the cage is away: out by its gate first, or he waits there under a cage that can't come down on him) */ const cell = (o.game.rides as typeof o.game.rides | undefined)?.rides.find((r) => r.wayOut)?.wayOut; if (cell) return { goal, at: cell, long: gap(hero.pos, cell) + gap(cell, goal) };
       const lift = aboard(goal); if (lift) { if (last !== lift.of) { before = last; last = lift.of; } return { goal, at: lift.end, long: lift.long }; }
       const on = whose(hero.pos, null)?.id; if (on && on !== last && !(on === before && stood && gap(hero.pos, stood) < BACK)) { before = last; last = on; } if (on === last) stood = { ...hero.pos }; if (last === undefined) last = nearby(hero.pos); const is = last; /* (on a long stair between two he is in neither, however far down, and a terrace may go on beside the next one's road: he has turned round only if he is further from where the way goes than the gate) */ if (me.past && (is !== me.past.from || (on && gap(hero.pos, me.past.at) > BEHIND && gap(hero.pos, me.past.next) > gap(me.past.at, me.past.next)))) me.past = null;

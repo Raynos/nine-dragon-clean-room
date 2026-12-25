@@ -79,18 +79,20 @@ export const starts = (i: number): Mark => { const { x, y, z } = LANDS[i]!, to =
 /** how it goes just now: whoever plays it by keys asks (tests/one/m13-hands.ts) */
 export interface Flight { readonly hunt: Hunt; readonly on: number; readonly again: number; readonly to: Vec }
 let way: Flight | null = null; export const flight = (): Flight | null => way;
+type Seen = Vec & { readonly sees: true };
 /** s he may stand on something else on the way before he is set back */ const LOST = 5;
+/** on his third go a mast stands before the bridge (117.5, -50), and he slid down it: first out over the street, and then along it */ const ROUND = { on: 3, by: { x: 111, y: 240, z: -56 } } as const;
 /** Four goes. Whoever falls, or is shot down, begins again at the last landing he stood on */
 export const glide = (city: Game, /** the place there is made */ comes: (at: Vec) => Promise<void>): Beat => () => {
   const { hero, fight } = city, { fighter, phys } = fight; hero.umbrella = true; pack(city); quiet(); SKY.reds = HUNT.reds; watching(city);
-  let on = 1, air = 0, open = 0, shut = false, again = 0, lost = 0, /** the edge he has been led to, and from there on it is the next lamp */ led = 0, word: (() => void) | null = null, asked = false, night = 0, dark = false; const door = FRAMED.to(FRAME.x, 0, FRAME.z + 2);
+  let on = 1, air = 0, open = 0, shut = false, clear = false, again = 0, lost = 0, /** the edge he has been led to, and from there on it is the next lamp */ led = 0, word: (() => void) | null = null, asked = false, night = 0, dark = false; const door = FRAMED.to(FRAME.x, 0, FRAME.z + 2);
   const hunt = new Hunt((what) => { if (what === 'found') city.sound('dry_fire', hero.pos); if (what === 'hit' || what === 'missed') { SKY.fires = 0.5; city.sound('hit_metal', hero.pos); if (what === 'hit') city.cam.shake?.(0.25); } });
-  const says = (id: string): void => { word?.(); word = city.says(`m13/glide.${id}`); }, begins = (i: number): void => { hero.fold(); city.put(starts(i)); city.cam.pitch = /* (the first lies 69 m below, and only 60 m off) */ i ? -0.36 : -0.62; air = open = lost = led = 0; shut = false; hunt.loses(HUNT.calm); if (LANDS[i + 1]) void comes(LANDS[i + 1]!); }, back = (): void => { again++; begins(on - 1); };
+  const says = (id: string): void => { word?.(); word = city.says(`m13/glide.${id}`); }, begins = (i: number): void => { hero.fold(); city.put(starts(i)); city.cam.pitch = /* (the first lies 69 m below, and only 60 m off) */ i ? -0.36 : -0.62; air = open = lost = led = 0; shut = clear = false; hunt.loses(HUNT.calm); if (LANDS[i + 1]) void comes(LANDS[i + 1]!); }, back = (): void => { again++; begins(on - 1); };
   begins(0); void comes(LANDS[2]!);
   /** (whoever has something over him, nobody sees from above) */ const under = (p: Vec): boolean => { const hit = phys.cast(p.x, p.y + 2.2, p.z, 0, 1, 0, 16); return !!hit; };
   const stands = (): number => (hero.grounded ? LANDS.findIndex((l) => Math.abs(hero.pos.y - l.y) < 1.8 && flat(hero.pos, l) < l.r) : -1);
   /** on foot he is led to the edge he jumps from, in the air to the next lamp */
-  const next = (): Vec => { if (on > LAST) return door; const l = LANDS[on - 1]!; return led < on && hero.grounded && Math.abs(hero.pos.y - l.y) < 1.8 && flat(hero.pos, l) < l.r + 3 ? EDGES[on - 1]! : /* (he flies there: the arrow showed the way on foot) */ { ...LANDS[on]!, sees: true } as Vec; };
+  const next = (): Vec => { if (on > LAST) return door; const l = LANDS[on - 1]!; const e = EDGES[on - 1]!; return (led < on || /* (he has walked away from it again) */ flat(hero.pos, e) > 4) && hero.grounded && Math.abs(hero.pos.y - l.y) < 1.8 && flat(hero.pos, l) < l.r + 4 ? e : /* (he flies there: the arrow showed the way on foot) */ { ...(on === ROUND.on && !clear ? ROUND.by : LANDS[on]!), sees: true } as Seen; };
   const playing = {
     hunt, get again() { return again; }, get on() { return on; }, hands: 'walk' as const, get to() { return next(); },
     get todo() { return on > LAST ? { text: 'Go to the door frame', at: { ...door, y: door.y + 1.8 } } : { text: hero.st === 'glide' ? 'Steer for the next lamp' : 'Jump, and open the umbrella', at: { x: LANDS[on]!.x, y: LANDS[on]!.y + 3, z: LANDS[on]!.z } }; },
@@ -98,12 +100,13 @@ export const glide = (city: Game, /** the place there is made */ comes: (at: Vec
     get prompt() { return air > 0.25 ? { press: 'jump' as const, text: 'Hold: the umbrella' } : on <= LAST && hero.grounded && stands() === on - 1 ? { press: 'jump' as const, text: 'Jump, and hold: the umbrella' } : null; },
     tick(dt: number) {
       const { pos, vel } = hero, gliding = hero.st === 'glide', at = stands(); air = hero.grounded || gliding ? 0 : air + dt; if (led < on && on <= LAST && flat(pos, EDGES[on - 1]!) < 2 && Math.abs(pos.y - EDGES[on - 1]!.y) < 1.8) led = on; if (at >= on) { on = at + 1; hunt.loses(0.8); if (LANDS[on]) void comes(LANDS[on]!); }
+      if (on === ROUND.on && (pos.x < ROUND.by.x + 3 || pos.z > ROUND.by.z + 14)) clear = true;
       // (as in mission 7: it carries him level at first, then goes down with him as steeply as the next landing asks for)
       if (gliding && on <= LAST) { const l = LANDS[on]!, { down, on: ahead } = gives(pos.y - l.y, flat(pos, l), (open += dt)); vel.y = -down; if (ahead < 1) { vel.x *= ahead ** 0.12; vel.z *= ahead ** 0.12; } if (!shut && open > 0.5 && down > 5) { shut = true; city.sound('umbrella_close', pos); } } else if (!gliding) { open = 0; shut = false; }
       if (on <= LAST) { const cost = hunt.tick(dt, { pos, vel, grounded: hero.grounded, under: !!hunt.spot && under(pos) }); if (cost) fighter.hp = Math.max(0.01 * fighter.maxHp, fighter.hp - cost * fighter.maxHp); if (cost && fighter.hp <= 0.011 * fighter.maxHp) { fighter.hp = fighter.maxHp * 0.6; back(); } } else hunt.loses();
       SKY.spot = hunt.spot; SKY.hot = hunt.hot; SKY.line = hunt.aim?.at ?? null; SKY.reds = on > LAST ? 0 : HUNT.reds;
       if (on >= 2 && !asked) { asked = true; says('asked'); } if (on >= LAST) { if (!night) says('goodnight'); if (!dark) { dark = true; power('new-tower', false, 9); } const was = night; night += dt; if (was < 3 && night >= 3) says('all'); }
-      const other = hero.grounded && on <= LAST && at < 0 && flat(pos, LANDS[on - 1]!) > LANDS[on - 1]!.r + 4; lost = other ? lost + dt : 0; if ((on <= LAST && pos.y < LANDS[on]!.y - 7) || (on > LAST && pos.y < LANDS[LAST]!.y - 8) || hero.dead || lost > LOST) { if (on > LAST) { hero.fold(); city.put(starts(LAST)); } else back(); } return on > LAST && hero.grounded && flat(pos, door) < 2 ? 'done' : 'on';
+      const other = /* (or he hangs by his hands somewhere on the way, and nothing says how he gets off) */ (hero.grounded || hero.st === 'hang') && on <= LAST && at < 0 && flat(pos, LANDS[on - 1]!) > LANDS[on - 1]!.r + 4; lost = other ? lost + dt : 0; if ((on <= LAST && pos.y < LANDS[on]!.y - 7) || (on > LAST && pos.y < LANDS[LAST]!.y - 8) || hero.dead || lost > LOST) { if (on > LAST) { hero.fold(); city.put(starts(LAST)); } else back(); } return on > LAST && hero.grounded && flat(pos, door) < 2 ? 'done' : 'on';
     },
     skip() { hero.fold(); if (on < LAST) begins(on++); else { on = LAST + 1; const { at, facing } = FRAME_MARKS.door!; city.put({ at: FRAMED.to(at.x, at.y, at.z), facing: facing + FRAMED.out }); } },
     stop() { way = null; word?.(); hero.umbrella = false; hero.fold(); quiet(); if (dark) power('new-tower', true, 4); },

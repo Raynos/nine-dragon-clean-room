@@ -44,7 +44,7 @@ export const hands18: Plays = {
     }
     if (id === 'lift') { // he waits for it at the gap in the rail
       const { weight } = own<{ weight?: { y: number; up: boolean } }>(p); if (!weight) return; const s = gives.get(n)!, edge = at(CLIMB.weight.deg, RING.rail + 0.25), mid = at(CLIMB.weight.deg, CLIMB.weight.r), top = RING.storey * (1 + CLIMB.floors), jump = (): void => { if (g.hero.grounded && n.t - n.pressed > 0.6) { n.pressed = n.t; hand.press('jump'); } }; if (n.t - n.pressed > 0.2) hand.release('jump');
-      if (weight.up) { if (weight.y < top - 0.05) { go(mid, 0.3); return; } if (rOf(h) < RING.rail - 0.4) { go(at(CLIMB.weight.deg, RING.mid)); jump(); } else go(at(CLIMB.weight.deg, RING.mid)); return; } if (rOf(h) > RING.rail - 0.3 && h.y < up(RING.storey + 0.5)) { if (s.up) { go(mid); return; } if (!go(round(h, edge), 0.2) || press !== 'jump') return; s.up = 1; jump(); go(mid); return; } go(mid, 0.3); return;
+      if (weight.up) { if (weight.y < top - 0.05) { go(mid, 0.3); return; } if (rOf(h) < RING.rail - 0.4) { go(at(CLIMB.weight.deg, RING.mid)); jump(); } else go(at(CLIMB.weight.deg, RING.mid)); return; } if (rOf(h) > RING.rail - 0.3 && h.y < up(RING.storey + 0.5)) { if (s.up) { go(mid); return; } if (!go(round(h, edge), 0.2) || press !== 'walk') return; s.up = 1; jump(); go(mid); return; } go(mid, 0.3); return;
     }
     if (id === 'loud') {
       const { soft, word, spear } = own<{ soft?: Soft; word: boolean; spear: boolean }>(p), bot = bots.get(n); if (!soft || !bot || p.hands === 'none') return; const sway = [...soft.sway.keys()].sort((a, b) => flat(a.pos, h) - flat(b.pos, h))[0]; if (soft.offer) { tap(0.3); return; } if (sway && flat(sway.pos, h) < 6) { go(sway.pos, 1); return; }

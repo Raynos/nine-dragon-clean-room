@@ -14,7 +14,7 @@ import type { Goes } from '../plain';
 import { Lit } from '../roof/lit';
 import { Eye } from './eye';
 import { Round } from './tower';
-import { at, beside, DOOR, doorAt, mark, on, plain, RAD, RING, up as over } from './where';
+import { at, beside, degOf, DOOR, doorAt, mark, on, plain, RAD, RING, up as over } from './where';
 
 const { storey } = RING;
 export const CLIMB = {
@@ -50,24 +50,35 @@ export const well: BuildPlace = () => plain(() => {
 const named = (m: THREE.Mesh): THREE.Mesh => { m.name = 'the counterweight'; m.castShadow = m.receiveShadow = true; m.rotation.y = Math.PI / 2 - CLIMB.weight.deg * RAD; const w = at(CLIMB.weight.deg, CLIMB.weight.r, storey); m.position.set(w.x, w.y, w.z); return m; };
 const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 
+/** From crate to crate, and from the highest over the hole's edge. (The arrow stood on the middle one the whole time, and then in the hole over it: whoever followed it went to and fro on the lower two) */
+export const overCrates = (): readonly Vec[] => [...CLIMB.steps.map((h, i) => beside(CLIMB.crates, [1.19, 0.07, -1.12][i]!, -0.88, h)), beside(CLIMB.crates, -2.6, -0.9, storey)];
+/** the crate he goes to next, and whether the hint asks for a leap there (also while he hangs by his hands on one: it stood there no longer, and he hung) */
+const crates = (hero: { readonly pos: Vec; readonly grounded: boolean; readonly st: string }): { /** true once he has stood behind them for a while: from there nothing leads out, they fill the landing, and their back is under the floor */ tick(dt: number): boolean; readonly now: Vec; readonly leap: boolean } => {
+  /* (asked here: only now is it known where this place stands) */ const ALL = overCrates(); let n = 0, shut = 0;
+  return { tick(dt) { if (hero.grounded) n = CLIMB.steps.filter((h) => hero.pos.y > over(h - 0.15)).length; shut = hero.pos.y < over(1.5) && degOf(hero.pos) > CLIMB.crates + BEHIND ? shut + dt : 0; return shut > 1.5; }, get now() { return ALL[n]!; }, get leap() { return hero.st === 'hang' || (hero.grounded && flat(hero.pos, ALL[n]!) < 2.4 && ALL[n]!.y > hero.pos.y + 0.5); } };
+};
+/** degrees past their middle where he is behind them */ const BEHIND = 4.4;
+const JUMP = { press: 'jump' as const, text: 'Jump' };
 /** Past ten doors that are all the same, and up through the floor that was never laid */
 export const climb: Beat = ({ game }) => {
-  game.put('start'); game.light.reset(); const to = at(CLIMB.crates, RING.mid - 0.2), { hero } = game; let t = 0, coughs = 6;
-  const playing: Goes = { hands: 'walk', get to() { return { ...to, y: over(hero.pos.y > over(2) ? storey : 0) }; }, skip() { t = 999; }, tick(dt) { t += dt; if ((coughs -= dt) <= 0) { coughs = 40; game.sound('rustle', at(256, 26, 1)); } return t >= 999 || (hero.grounded && hero.pos.y > over(storey - 0.1)) ? 'done' : 'on'; }, stop() { /* nothing */ } };
+  game.put('start'); game.light.reset(); const { hero } = game, up = crates(hero); let t = 0, coughs = 6;
+  const playing: Goes = { hands: 'walk', get to() { return up.now; }, /* (it is what the arrow shows then) */ get prompt() { return up.leap ? JUMP : null; }, skip() { t = 999; }, tick(dt) { t += dt; if (up.tick(dt)) return 'lost'; if ((coughs -= dt) <= 0) { coughs = 40; game.sound('rustle', at(256, 26, 1)); } return t >= 999 || (hero.grounded && hero.pos.y > over(storey - 0.1)) ? 'done' : 'on'; }, stop() { /* nothing */ } };
   return playing;
 };
 /** The weight comes by and waits; whoever is on it goes up */
 export const lift: Beat = ({ game, fresh, tries }) => {
-  if (fresh || tries) game.put('upper'); game.light.reset(); const { hero } = game, ride = game.rides.get('weight'), mesh = game.scene.getObjectByName('the counterweight'), stop = at(CLIMB.weight.deg, RING.mid, storey), off = at(CLIMB.weight.deg, RING.mid, top); let t = 0, up = false, out = false, was = 0, caught = 0; const eye = new Eye(game, storey); const said = new Set<string>(), cue = (n: string): void => { if (!said.has(n)) { said.add(n); game.cue(n); } };
+  if (fresh || tries) game.put('upper'); game.light.reset(); const { hero } = game, ride = game.rides.get('weight'), mesh = game.scene.getObjectByName('the counterweight'), stop = at(CLIMB.weight.deg, RING.mid, storey), deck = at(CLIMB.weight.deg, CLIMB.weight.r, storey), off = at(CLIMB.weight.deg, RING.mid, top); let t = 0, up = false, out = false, was = 0, there = true, caught = 0; const eye = new Eye(game, storey); /* (fallen back on to the landing below: up over the crates again. The arrow stood over his head there) */ const back = crates(hero), below = (): boolean => !up && hero.pos.y < over(storey - 0.8); const said = new Set<string>(), cue = (n: string): void => { if (!said.has(n)) { said.add(n); game.cue(n); } };
   ride.load({ reached: ['low', 'landing', 'high'], shut: [], at: 'landing' });
   const deckY = (): number => ride.cars[0]!.pose.y - over(), aboard = (): boolean => ride.aboard !== null;
   const playing: Goes & Playing & { readonly weight: { y: number; up: boolean }; eye: Eye } = {
-    eye, hands: 'walk', fallLoses: true, get weight() { return { y: deckY(), up }; }, get to() { return up ? off : stop; }, skip() { out = true; },
-    get prompt() { return !up && ride.at === 1 && !aboard() && flat(hero.pos, stop) < 2.6 ? { press: 'jump' as const, text: 'On to the weight' } : null; },
+    eye, hands: 'walk', fallLoses: true, get weight() { return { y: deckY(), up }; }, /* (while it stands there the arrow lies on it: it lay on the landing before it, and whoever followed that never got on. Not in its last second: he would step into the gap; nor from afar: over the rail) */ get to() { return below() ? back.now : up ? (ride.at === 2 || !aboard() ? off : /* (on the way up: at his feet, and not at the landing far over him, or he walks off it) */ { ...deck, y: over(deckY()) }) : ride.at === 1 && (aboard() || (t - was < CLIMB.waits - 1 && flat(hero.pos, stop) < 2.6)) ? deck : stop; }, skip() { out = true; },
+    get prompt() { return below() ? (back.leap ? JUMP : null) : !up && ride.at === 1 && !aboard() && flat(hero.pos, stop) < 2.6 ? { press: /* (a step, and no jump: that took him up on the railing beside it) */ 'walk' as const, text: 'On to the weight' } : null; },
     draw() { if (mesh) mesh.position.y = deckY(); },
     tick(dt) {
-      t += dt; if (eye.found && !up) return (caught += dt) > 0.9 ? 'lost' : 'on'; if (Math.abs(hero.pos.y - over(storey)) < 1 && flat(hero.pos, at(CLIMB.sheet, RING.mid)) < 2.5) cue('a-landing');
+      t += dt; if (back.tick(dt) && !up) return 'lost'; /* (up on the far side of the hole he had it before him, and fell on to the crates again, time after time: he goes on from the near one) */ if (!up && hero.grounded && hero.pos.y > over(storey - 0.1) && degOf(hero.pos) > CLIMB.crates) game.put('upper'); if (eye.found && !up) return (caught += dt) > 0.9 ? 'lost' : 'on'; if (Math.abs(hero.pos.y - over(storey)) < 1 && flat(hero.pos, at(CLIMB.sheet, RING.mid)) < 2.5) cue('a-landing');
+      /* (its five seconds from when it stands there: they ran from its setting out below, and it stood for three) */ if (ride.at === 1 && !there) was = t; there = ride.at === 1;
       if (!up && aboard() && hero.grounded && ride.at === 1) { up = true; was = t; ride.send('high'); game.sound('lever', hero.pos); cue('lower-landings'); }
+      /* (stepped off again as it left: it comes back for him. It stayed up there, and he stood on the landing for good) */ else if (up && !aboard() && ride.at === 2 && hero.grounded && hero.pos.y < over(storey + 1)) { up = false; was = t; ride.send('landing'); }
       else if (!up && !aboard()) { // it goes down out of reach for a moment, and comes back
         if (ride.at === 1 && t - was > CLIMB.waits) { was = t; ride.send('low'); game.sound('lift', stop); } else if (ride.at === 0 && t - was > CLIMB.away) { was = t; ride.send('landing'); }
       }
