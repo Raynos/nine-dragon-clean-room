@@ -10,6 +10,8 @@ const ROUND = () => {
     const t = c.translation(), h = c.shape.halfExtents, r = c.rotation(), f = (v) => +v.toFixed(2); all.push({ d: f(d), inside: p.isInside, bits: (c.collisionGroups() >>> 16).toString(16), shape: c.shape.type, at: [t.x, t.y, t.z].map(f), ...(h && { half: [h.x, h.y, h.z].map(f), yaw: Math.round(2 * Math.atan2(r.y, r.w) * 57.3) }), near: [p.point.x, p.point.y, p.point.z].map(f) });
   }); return all.sort((a, b) => a.d - b.d).slice(0, 14);
 };
+/** the canal's raft: he calls it from the eastern landing while it lies at the western one, and lets himself down into its empty berth, at three places, as it comes. That is how he was held (mended in 1af9e42b) */
+const RAFT = { west: [-30.6, 64.1, -78], east: [-11.6, 64.1, -78], drops: [-9.7, -11.6, -13.6], z: -80.3 }, raft = (w) => w.p.evaluate(() => window.one.game.rides.rides.find((r) => r.spec.id === 'floating-market')?.cars[0]?.pose.x ?? null);
 const him = (w) => w.p.evaluate(() => { const h = window.one.game.hero; return { x: h.pos.x, y: h.pos.y, z: h.pos.z, st: h.st, on: !!h.grounded }; }), says = (v) => `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.z.toFixed(2)} ${v.st}${v.on ? '' : ', in the air'}`, off = (v, a) => Math.hypot(v.x - a.x, v.z - a.z);
 const looks = (w, yaw) => w.p.evaluate((a) => { const { cam } = window.one.game; cam.yaw = a; cam.pitch = 0.1; }, yaw), lets = async (w) => { for (const k of ['KeyW', 'ShiftLeft', 'Space', 'KeyQ']) await w.p.keyboard.up(k); };
 const TRIES = {
@@ -25,6 +27,15 @@ export default [
     await w.put(FROM, w.SOUTH, 1500); let v = await him(w); w.say(`   from ${says(v)}`); await looks(w, Math.atan2(v.x - ARROW[0], v.z - ARROW[2])); await w.p.keyboard.down('KeyW');
     for (let i = 0; i < 24; i++) { await w.wait(250); v = await him(w); if (i % 2) w.say(`      ${says(v)}`); } await lets(w); for (const b of await w.p.evaluate(ROUND)) w.say(`      ${JSON.stringify(b)}`);
   }],
+  ...Object.entries(TRIES).map(([name, tries]) => [`under the coming raft he ${name}`, 260, async (w) => {
+    for (const x of RAFT.drops) {
+      await lets(w); await w.put(RAFT.west, w.SOUTH, 800); let r = await raft(w); for (let i = 0; i < 40 && r !== null && r > RAFT.west[0] + 0.3; i++) { await w.wait(500); r = await raft(w); } if (!w.check('the raft lies in the west', r !== null && r < RAFT.west[0] + 0.3, `at x ${r}`)) return;
+      await w.put(RAFT.east, w.SOUTH, 1500); const come = await raft(w); await w.put([x, 62.6, RAFT.z], w.SOUTH, 400); let v = await him(w); w.say(`   called from the landing it is at x ${come?.toFixed(1)}; he drops into its berth and stands at ${says(v)}`);
+      for (let i = 0; i < 6; i++) { await w.wait(1500); v = await him(w); w.say(`      the raft at x ${(await raft(w))?.toFixed(1)}, he at ${says(v)}`); }
+      let out = v.y > 63.7 ? 0 : null; for (let i = 0; i < WAYS && out === null; i++) { await looks(w, (i * Math.PI * 2) / WAYS); await w.wait(150); await tries(w); await lets(w); await w.wait(600); v = await him(w); w.say(`      ${name}, way ${i + 1}: he at ${says(v)}, the raft at x ${(await raft(w))?.toFixed(1)}`); if (v.y > 63.7) out = i + 1; }
+      w.check(`from x ${x} he gets out when he ${name}`, out !== null, out === null ? `8 ways, and he is at ${says(v)}` : `after ${out} ways`);
+    }
+  }]),
   ...Object.entries(PLACES).flatMap(([where, HELD]) => Object.entries(TRIES).map(([name, tries]) => [`${where} he ${name} each way`, 200, async (w) => {
     await from(w, HELD); let free = 0; for (let i = 0; i < WAYS; i++) {
       await w.put(HELD, w.SOUTH, 700); const a = await him(w), yaw = (i * Math.PI * 2) / WAYS; await looks(w, yaw); await w.wait(150); await tries(w); const b = await him(w); await lets(w); await w.wait(600); const c = await him(w), far = Math.max(off(b, a), off(c, a)); if (far > AWAY || c.y > 63.7) free++;
