@@ -3,10 +3,10 @@ import { quits } from '../../src/foes/mind';
 import { describe, expect, it } from 'vitest';
 import type { Foe } from '../../src/foes/foe';
 import { send } from '../../src/foes/kinds';
-import { BASES, canDiscard, newGear, reward, SLOTS, stow, wear, wornOf } from '../../src/game/items';
+import { BASES, canDiscard, newGear, reward, ROOM, SLOTS, stow, wear, wornOf } from '../../src/game/items';
 import { Mmo, type Note } from '../../src/mmo/state';
 import { Haul, type HaulEvent } from '../../src/zone/haul';
-import { board } from '../../src/zone/haul-board';
+import { board, FULL } from '../../src/zone/haul-board';
 import type { Shelf } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';
 import { toNext } from '../../src/zone/pay';
@@ -50,6 +50,12 @@ describe('what a mission brings him', () => {
     const worn = log.find((e) => e.type === 'took')!; expect(worn).toMatchObject({ how: 'worn' }); expect(SLOTS.flatMap((x) => visit.gear.worn[x] ?? []).length).toBeGreaterThan(0); falls(stays);
     visit.keep(); const again = await open('m1', s); expect(again.visit.gear).toEqual(visit.gear); expect(again.haul.xp).toEqual(haul.xp);
     expect(again.r.fighter.worn).toEqual(r.fighter.worn);
+  });
+  it('names the smith the first time the bag is full, and after that only that it is', async () => {
+    const { visit, haul, notes, r, run } = await open(), { gear } = visit; gear.worn.coat = { id: 80, base: 'post-coat', grade: 0, level: 1 };
+    for (let i = 0; i < ROOM; i++) gear.bag.push({ id: 100 + i, base: 'post-coat', grade: 0, level: 1 });
+    for (const id of [201, 202]) { haul.finds({ id, base: 'post-coat', grade: 0, level: 1 }, r.hero.pos); run(8); }
+    expect(notes.flatMap((n) => (n.type === 'say' && n.text.startsWith('Bag full') ? [n.text] : []))).toEqual([FULL, 'Bag full. Taken apart']);
   });
   it('shows him his bag, says what is better, and lets him put it on and take the rest apart', async () => {
     const { visit, mmo, r, run } = await open(), { gear } = visit; gear.worn.coat = { id: 91, base: 'post-coat', grade: 0, level: 1 }; gear.bag.push({ id: 92, base: 'plate-coat', grade: 2, level: 1 }, { id: 93, base: 'post-coat', grade: 0, level: 1 }); run(0.1);

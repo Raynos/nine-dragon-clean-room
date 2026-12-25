@@ -16,6 +16,7 @@ import { SPAN } from '../../src/districts/kite-roofs/ridge';
 import { Wide, WIDE } from '../../src/ways/wide';
 import { ROOF_DOWN } from '../../src/districts/red-door/roof-homes';
 import { OUT } from '../../src/one/m4/where';
+import { long } from '../../src/zone/city/road';
 import { all, follows, gap, nav, spot, ways } from './follows';
 
 it.each([['The Cut, from the stair up the cliff', { x: 171.9, y: 392.3, z: -107.7 }, BALUSTRADE], ['The Cut, from the travel stop', spot('kite-roofs', 'stop'), BALUSTRADE],
@@ -26,6 +27,11 @@ it.each([['The Cut, from the stair up the cliff', { x: 171.9, y: 392.3, z: -107.
 it.each([['the red door', 'door'], ['the travel stop', 'stop']])('to the table on the roof beside the theatre it leads by the stair\'s door, from %s', async (_, from) => {
   const table = { x: 158.4, y: 223.1, z: 16.2 }, door = spot('red-door', 'roof-door'), r = await follows(all.nearest(spot('red-door', from), 3)!, table, door); expect(gap(r.at, door), JSON.stringify(r)).toBeLessThan(3.1); expect(gap(table, spot('red-door', 'roof'))).toBeLessThan(45);
 }, 60_000);
+// (at the stair's own door the tracker said "160 m on foot": 31 m up counted as a stair he climbs)
+it('and it counts that stair from door to door, up and down', () => {
+  const table = { x: 158.4, y: 223.1, z: 16.2 }, door = spot('red-door', 'roof-door'), stop = spot('red-door', 'stop'); expect(long(door, [], table)).toBeLessThan(30); expect(long(table, [], door)).toBeLessThan(45);
+  expect(long(stop, [], table)).toBeLessThan(long(stop, [], door) + 30); /* (what lies as high and is not that roof is counted as before) */ const stair = { x: 131.4, y: 224.4, z: -36.4 }; expect(long(stop, [], stair)).toBeGreaterThan(100);
+});
 it('and from up there to the door that leads down again, not over the edge', async () => {
   expect(gap(CLIMBS[0]![3], ROOF_DOWN)).toBeLessThan(0.01); const r = await runs({ x: 157.6, y: 223, z: 10.3 }, spot('hum-street', 'stop'), 12); expect(gap(r.pos, ROOF_DOWN), JSON.stringify(r)).toBeLessThan(2); expect(gap(r.at, ROOF_DOWN)).toBeLessThan(1);
 }, 60_000);

@@ -1,7 +1,7 @@
 // The road on foot from one place of the city to another: through which gates he comes there. It is read off the cards (`ways`, `joins`), and leads only where he may go today: never through a
 // gate that is shut or locked, and never through a district that is not open. What lies between two gates is for the enemies' floors (../open/road.ts).
 import type { Vec } from '../../core/hook';
-import { whose, type Card, type Way } from './district';
+import { CARDS, whose, type Card, type Way } from './district';
 import { closed, locked } from './edge';
 import { endless } from '../../core/ends';
 
@@ -44,5 +44,19 @@ export function road(a: Vec, b: Vec, cards: readonly Card[], gates: ReadonlyMap<
   }
   if (!end) return null; const all: Door[] = []; for (let s: Step | null = end; s && all.length <= DOORS; s = s.last) all.unshift(s.door); if (all.length > DOORS) { endless('the gates of a road', DOORS); return null; } return all;
 }
+/** The doors to a stair up inside a district, which nobody walks: he is set down at its other end (`within` of ./ways.ts). Whose, its door and where one comes out, by the names of the card's spots, and the
+ *  door up there that leads down again. (From the roof the arrow lay on the street 31 m under him, and in mission 5 he stood there until he fell.
+ *  Not in the middle of a beat: in mission 4 he flies from that very roof) */
+export const HOUSE_STAIRS: readonly (readonly [of: string, door: string, out: string, down: Vec])[] = [['red-door', 'roof-door', 'roof', { x: 152.3410334094153, y: 223.05, z: -0.008555012324561684 }]];
+/** m: so far from where a stair comes out, wide and high, a place still lies on the same roof */ const ROOF = [45, 5] as const;
+export const onRoof = (q: Vec, up: Vec): boolean => Math.hypot(q.x - up.x, q.z - up.z) < ROOF[0] && Math.abs(q.y - up.y) < ROOF[1];
+/** m on foot from one place to another in one district. Up or down a stair inside a house he only presses a key at its door: then to that door, and on from the other. (At the door to the roof homes stood "160 m on foot") */
+const walked = (a: Vec, b: Vec): number => {
+  for (const [id, door, out, back] of HOUSE_STAIRS) {
+    const s = CARDS.find((c) => c.id === id)?.spots, up = s?.[out]?.at, down = s?.[door]?.at; if (!up || !down || onRoof(a, up) === onRoof(b, up)) continue; const rises = onRoof(b, up), [low, high] = rises ? [a, b] : [b, a];
+    if (whose(high, null)?.id === id) return Math.min(on(a, b), on(low, down) + on(rises ? up : back, high));
+  }
+  return on(a, b);
+};
 /** m on foot over those gates, about */
-export const long = (a: Vec, gates: readonly Door[], b: Vec): number => { let l = 0, at = a; for (const p of [...gates.map((d) => d.at), b]) { l += on(at, p); at = p; } return l; };
+export const long = (a: Vec, gates: readonly Door[], b: Vec): number => { let l = 0, at = a; for (const p of [...gates.map((d) => d.at), b]) { l += walked(at, p); at = p; } return l; };

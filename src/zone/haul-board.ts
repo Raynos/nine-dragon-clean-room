@@ -13,13 +13,15 @@ function bagOf(haul: Haul, mmo: Mmo): void {
   mmo.worn = Object.fromEntries(SLOTS.flatMap((s) => { const i = gear.worn[s]; return i ? [[s, as(i)]] : []; })); mmo.room = ROOM; mmo.parts = gear.parts;
   mmo.bag = gear.bag.map((i) => { const d = better(i, gear, level); return { ...as(i), better: Math.sign(d) as -1 | 0 | 1, than: d ? does(i, level, d) : 'The same' }; });
 }
+/** The first time in each place it says what helps. (After 26 minutes a new player had 1,900 coins and a full bag, and nobody had told him of the smith) */ export const FULL = 'Bag full, so it was taken apart. A smith buys and improves gear';
 /** gives back what is to be called after every tick */
 export function board(haul: Haul, mmo: Mmo): () => void {
+  let full = false;
   haul.on((e) => {
     switch (e.type) {
       case 'paid': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: e.foe, ...(e.at ? { at: e.at } : {}) }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: e.foe }); break;
       case 'end': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: 'Mission' }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: 'Mission' }); break;
-      case 'took': mmo.note({ type: 'loot', ...thing(e.item) }); if (e.how === 'worn') mmo.note({ type: 'say', text: `${pictureOf(e.item).endsWith('-hat') ? 'Your hat' : WORN[slotOf(e.item)]} now: ${titleOf(e.item)}` }); else if (e.how === 'parts') mmo.note({ type: 'say', text: 'Bag full. Taken apart' }); break;
+      case 'took': mmo.note({ type: 'loot', ...thing(e.item) }); if (e.how === 'worn') mmo.note({ type: 'say', text: `${pictureOf(e.item).endsWith('-hat') ? 'Your hat' : WORN[slotOf(e.item)]} now: ${titleOf(e.item)}` }); else if (e.how === 'parts') { mmo.note({ type: 'say', text: full ? 'Bag full. Taken apart' : FULL }); full = true; } break;
       // (a lent level may be gone again: nobody congratulates him on it)
       case 'level': if (haul.lent) mmo.note({ type: 'say', text: `Level ${e.level} for this mission` }); else mmo.note({ type: 'level', level: e.level, gives: e.learns }); break;
       case 'keeps': mmo.note({ type: 'say', text: `Level ${e.level} is yours now` }); break;
