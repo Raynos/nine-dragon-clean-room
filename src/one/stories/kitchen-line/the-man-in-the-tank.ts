@@ -137,6 +137,8 @@ function page(t: Tools): Act {
   const take = { id: `${ID} shoe`, at: SHOE_AT, reach: 1.9, word: 'Take the shoe', press: () => { taken = true; it.shoe.visible = false; it.pond.splash(SHOE_AT, 0.05); t.scene('tank'); } };
   return {
     offers: () => (taken ? [] : [take]), to: () => (after >= 0 ? null : taken ? band.to ?? C : SHOE_AT), count: () => (taken && after < 0 ? band.count : null), draw: (dt) => floats(t, dt),
+    // (the lid lay beside it, and the tracker still said "open the lid": he walked round and round the tank)
+    says: () => (after >= 0 ? 'Hear them out' : taken ? 'Beat the guards in the tank' : Math.hypot(hero.pos.x - C.x, hero.pos.z - C.z) < R && hero.pos.y > C.y - 1 ? 'Take the shoe' : 'Jump over the rim, into the tank'),
     tick(dt) {
       wet(t, dt); it.nav ??= floorRound(fight.phys, C, R, 2); if (!taken || !it.nav) return;
       if (after < 0) { band.tick(); if (!told) { told = true; t.cue('drops-into-the-water'); game.sound('land_heavy', C); } if (!band.left.length) { after = 0; ups(t); } return; }

@@ -110,7 +110,7 @@ export class Run implements Tools {
   private readonly offered = new Map<string, Offer>();
   offers(): readonly Offer[] { if (this.story.traces || this.resting) return []; const more = this.talking || !this.on ? [] : [...(this.story.beside?.(this) ?? []), ...this.hooks()]; return more.length ? [...this.main(), ...more] : this.main(); }
   /** the mark goes up here, and only the hook does */
-  private hooks(): Offer[] { const { hero } = this.o.game, c = this.step !== null && !this.later && hero.grounded && this.goal ? this.way?.hooks(hero.pos) : null; if (!c) return []; let of = this.offered.get(`hook ${c.x} ${c.z}`); if (!of) this.offered.set(`hook ${c.x} ${c.z}`, (of = { id: `${this.quest.id} hook`, at: c, reach: 4, by: 'grapple', word: c.hook!, press() {} })); return [of]; }
+  private hooks(): Offer[] { const { hero } = this.o.game, c = this.step !== null && !this.later && hero.grounded && this.goal ? this.way?.hooks(hero.pos) : null; if (!c) return []; /* (looking elsewhere the line finds nothing: the key did nothing, five times out of eight) */ const word = hero.hook ? c.hook! : `${c.hook!}: look at the arrow`, id = `${word} ${c.x} ${c.z}`; let of = this.offered.get(id); if (!of) this.offered.set(id, (of = { id: `${this.quest.id} hook`, at: c, reach: 4, by: 'grapple', word, press() {} })); return [of]; }
   private main(): readonly Offer[] {
     const { quests, quest, story, cast, act } = this, s = quests.on(quest.id) ? quests.step(quest.id) : null;
     if (this.later) return []; if (act?.offers) return (s ? before(act.offers()) : act.offers()); if (this.talking) return [];
