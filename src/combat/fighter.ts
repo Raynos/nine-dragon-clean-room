@@ -833,12 +833,13 @@ export class Fighter {
   /**
    * What a blow that lands does to him (combat/hurt.ts): by how much of his health it takes he flinches, and goes on with
    * what he is doing; staggers; or goes down. `how`: whatever it takes, only that. Off the ground, or with his hands full
-   * of rope or ledge, the most it does is stagger him; and lying down he is not knocked down again.
+   * of rope or ledge, the most it does is stagger him; and lying down he is not knocked down again. And once Nine Dragons has
+   * begun, a blow costs him health and neither stops nor moves him: the whole charge is spent with its first tick.
    */
   take(tell: Tell, mul: number, d: Vec, knock: number, how?: Reaction): void {
     const { element } = tell.attack, h = this.hero, near = tell.attack.strike !== 'shot' && Math.hypot(tell.foe.pos.x - h.pos.x, tell.foe.pos.z - h.pos.z) < 6;
     const resist = element === 'heat' && this.hasPerk('blue-rupture') ? PERKS['blue-rupture'].damage : element === 'shock' && this.hasPerk('switch-house') ? PERKS['switch-house'].damage : 1;
-    const made = foeHit(tell.foe.level, this.level, mul * resist), costs = this.fight.costs(tell, made, fullFor(this.maxHp, tell.foe.level, this.level)), amount = tell.attack.kills ? costs : spared(costs, this.hp, this.maxHp), o = this.suffer(amount, d, knock, how ?? reactionTo(made / bite(tell.foe.level), this.maxHp));
+    const made = foeHit(tell.foe.level, this.level, mul * resist), costs = this.fight.costs(tell, made, fullFor(this.maxHp, tell.foe.level, this.level)), amount = tell.attack.kills ? costs : spared(costs, this.hp, this.maxHp), through = this.act?.move === SKILLS.ultimate.move, o = this.suffer(amount, d, through ? 0 : knock, through ? 'flinch' : how ?? reactionTo(made / bite(tell.foe.level), this.maxHp));
     this.fight.freeze(HURT.stop[o.how], near ? tell.foe : undefined);
     this.fight.emit({ type: 'hurt', tell, amount, hp: Math.max(0, this.hp), ...o });
     this.falls(tell);

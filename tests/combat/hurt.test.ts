@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Tell } from '../../src/combat/events';
 import { fallWay, HURT, reactionTo } from '../../src/combat/hurt';
+import type { Techniques } from '../../src/combat/skills';
 import type { Foe } from '../../src/foes/foe';
 import { M } from '../../src/metrics';
 import { ring, type Ring } from './ring';
@@ -14,6 +15,7 @@ const strike = (r: Ring, f: Foe, share: number, knock = 0): boolean => {
   return r.fighter.hurt(tellOf(r, f), (share * r.fighter.maxHp) / (100 / 6), { x: x / l, y: 0, z: z / l }, knock, false);
 };
 const how = (r: Ring) => r.of('hurt').at(-1)!.how;
+/** Nine Dragons is charged */ const full = (r: Ring): void => { (r.fighter as unknown as { arts: Techniques }).arts.charge = 1; };
 
 describe('three reactions', () => {
   it('goes by the share of his full health: under 9.5%, from there on, from 22% on', () => {
@@ -47,6 +49,21 @@ describe('three reactions', () => {
     const t = r.fight.time; r.hand.press('attack');
     expect(r.run(0.6, () => r.fighter.act !== null)).toBe(true);
     expect(r.fight.time - t).toBeGreaterThan(HURT.stagger - 0.03); expect(r.fight.time - t).toBeLessThan(HURT.stagger + 0.05);
+  });
+
+  it('once Nine Dragons has begun, no blow stops or moves him: it costs its health, and the shockwave goes out', async () => {
+    for (const [share, after] of [[0.06, 0.05], [0.15, 0.05], [0.15, 0.3], [0.3, 0.05], [0.3, 0.3]] as const) {
+      const r = await ring({ level: 5 }), f = stands(r, 0, -1.8), { x, z } = r.hero.pos; full(r);
+      r.hand.tap('ultimate'); r.run(after); const { act, hp } = r.fighter; expect(act?.move.id).toBe('nine dragons');
+      expect(strike(r, f, share, 9)).toBe(true); expect(r.fighter.hp).toBeLessThan(hp); expect(how(r)).toBe('flinch'); expect(r.fighter.act).toBe(act); expect(r.fighter.floored).toBeNull();
+      expect(r.run(0.6, () => r.of('hit').some((e) => e.hit.move === 'nine dragons'))).toBe(true); expect(Math.hypot(r.hero.pos.x - x, r.hero.pos.z - z)).toBeLessThan(0.3);
+      /* (and as soon as it is over, a blow is a blow again) */ expect(r.run(2, () => !r.fighter.act)).toBe(true); r.run(0.6); strike(r, f, 0.3); expect(how(r)).toBe('down');
+    }
+  });
+
+  it('a blow that kills him ends Nine Dragons too', async () => {
+    const r = await ring({ level: 5 }), f = stands(r, 0, -1.8); full(r); r.hand.tap('ultimate'); r.run(0.05); r.fighter.hp = 1;
+    strike(r, f, 0.3); expect(r.fighter.alive).toBe(false); r.run(0.8); expect(r.of('hit')).toHaveLength(0);
   });
 
   it('from 22% on he is on his back for 1.2 s, and nothing he presses changes that but the roll', async () => {
