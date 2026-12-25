@@ -187,6 +187,8 @@ export class Grounds {
   /** His contract still needs men of this gang: the next ones come to him too, or he would stand there with three of four. One he has not begun yet brings them only to
    *  whoever stands in their camp, and to a beginner only after a rest */
   private called(c: Camp): boolean { const job = this.ground.jobs.find((j) => this.on(j)), { min, max } = c.box, { x, y, z } = this.fight.hero.pos, within = x > min.x && x < max.x && y > min.y && y < max.y && z > min.z && z < max.z; return !!job && (this.on(job)!.have > 0 || (within && (!this.fresh || this.calm > IDLE))) && !job.work && !job.in && !job.deed && !(c.hard && this.fresh) && c.bands.some((b) => b.some((f) => job.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe))); }
+  /** he has begun on them and still needs some: these don't let him wait in an empty place. (Whoever became level 2 between a beginner's first two men and the third stood there for 25 s) */
+  private partly(c: Camp): boolean { const job = this.ground.jobs.find((j) => this.on(j)); return !!job && this.on(job)!.have > 0 && this.called(c); }
   /** his contract is on this gang's leader and nobody else: then he comes with the very next of them, at every level: from level 4 on one had to beat two gangs without him first. To a beginner he comes with one plain man. (Every district is open from the first minute: whoever took this one at level 1 waited for him in vain) */
   private led(c: Camp): boolean { const job = this.ground.jobs.find((j) => this.on(j)), counts = (rank: string): boolean => !!job!.counts({ den: c.id, rank } as unknown as Foe); return !!job && !job.work && !job.in && !job.deed && counts('elite') && !counts('common'); }
   private band(c: Camp, level: number): DenFoe[] {
@@ -302,7 +304,7 @@ export class Grounds {
   }
   /** once he has emptied it, the next band makes ready; and while nobody stands there it grows with him */
   private camps(d: Den, c: Camp): void {
-    const { visit, fight, save, empty } = this, is = visit.city.campBack(c.id, c.respawn) > 0; if (is && !empty.get(c.id)) { const n = save.bands[c.id] = (save.bands[c.id] ?? 0) + 1; if (this.ground.closed) this.gone.add(c.id); if (!c.hard && !this.ground.fixed && this.haul.level <= SOON.level) visit.city.hurry(c.id, this.fresh && n % 2 ? NEW.next : SOON.secs, c.respawn); this.soon(); } empty.set(c.id, is);
+    const { visit, fight, save, empty } = this, is = visit.city.campBack(c.id, c.respawn) > 0; if (is && !empty.get(c.id)) { const n = save.bands[c.id] = (save.bands[c.id] ?? 0) + 1; if (this.ground.closed) this.gone.add(c.id); if (!c.hard && !this.ground.fixed && this.haul.level <= SOON.level) visit.city.hurry(c.id, (this.fresh && n % 2) || this.partly(c) ? NEW.next : SOON.secs, c.respawn); this.soon(); } empty.set(c.id, is);
     fight.dens.sweeps(c.id, this.late(c)); if (fight.dens.of(c.id).length || visit.city.thinned(c.id).down.length) return; const level = this.stand(c); Object.assign(d, { level, foes: this.band(c, level), late: this.late(c) });
   }
   /** somebody is always there or on his way. (A crew over his head is not: whoever stays below walks from one empty place to the next) */

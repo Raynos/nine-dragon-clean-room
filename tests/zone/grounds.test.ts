@@ -245,6 +245,14 @@ describe('the street once its mission is over', () => {
     expect(run(8, () => men().length > 0), 'he has not moved').toBe(true); const [third] = men(), h = r.hero.pos; expect(men().length).toBe(1); expect(Math.hypot(third!.pos.x - h.x, third!.pos.z - h.z), 'not beside him').toBeGreaterThan(6);
     run(6); expect(Math.hypot(men()[0]!.pos.x - h.x, men()[0]!.pos.z - h.z), 'he has come to him').toBeLessThan(5); fells(men()[0]!); run(40); expect(men().length, 'the next whole gang waits until he moves on').toBe(0); expect(mmo.tasks[0]!.lines.at(-1)!.text).toBe('They wait until you move on'); expect(run(40, () => men().length > 0), 'he only stands there: they come after a rest').toBe(true); g.end();
   });
+  it('whoever becomes level 2 between the first two men and the third waits no longer for the third than a beginner', async () => {
+    const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), haul = new Haul(visit, visit.quests.book.get('m1')!), g = new Grounds(GROUND, r.fight, visit, haul, new Mmo()), id = 'stair-street.landing', step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); }, back = (): number => visit.city.campBack(id, 40);
+    const { on } = visit.file.hero.get(jobsPart); on[GROUND.id] = { id: 'stair-street.toll', have: 0 }; Object.assign(r.hero.pos, GROUND.camps[0].mark); step(); Object.assign(visit.earner.person, { level: 2, told: 2 }); Object.assign(haul, { shown: 2 }); on[GROUND.id]!.have = 2; visit.city.beat(id); step(); expect(back()).toBeGreaterThan(0); expect(back()).toBeLessThanOrEqual(8); g.end();
+  });
+  it('and with nothing begun a whole gang still takes its 25 s at level 2', async () => {
+    const visit = new Visit(new City(null), null), r = await ring({ level: 2 }), haul = new Haul(visit, visit.quests.book.get('m1')!); Object.assign(visit.earner.person, { level: 2, told: 2 }); Object.assign(haul, { shown: 2 }); const g = new Grounds(GROUND, r.fight, visit, haul, new Mmo()), id = 'stair-street.landing', step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); };
+    visit.file.hero.get(jobsPart).on[GROUND.id] = { id: 'stair-street.toll', have: 0 }; Object.assign(r.hero.pos, GROUND.camps[0].mark); step(); visit.city.beat(id); step(); expect(visit.city.campBack(id, 40)).toBeGreaterThan(15); g.end();
+  });
   it.each([[1, 2], [2, 4]])('at level %i two gangs side by side: never more than %i awake on him, and below level 2 never two gangs', async (level, most) => {
     // (both see him from where he stands. A test player of ordinary skill fights them all)
     const p = { x: 0, y: 50, z: 0 }, two = (id: string, x: number) => ({ ...at(p).camps[0]!, id, level, mark: { x, y: 50, z: -8 }, box: { min: { x: -14, y: 49, z: -14 }, max: { x: 14, y: 53, z: 14 } }, bands: [[man(x, -6), man(x + 1.5, -6.5)].map((f) => ({ ...f, at: { ...f.at, y: 50.05 } }))] });
