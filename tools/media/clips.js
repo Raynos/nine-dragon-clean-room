@@ -2,6 +2,7 @@
 // and the helpers of trailer/stage.js (STAGE: moving lenses, steered walks, fights). Silent, 30 fps, 10 s at most.
 // Views: p portrait phone, l landscape phone, d desktop. `hud: false` leaves the city alone in the picture.
 const PI = Math.PI, W = -PI / 2, E = PI / 2, N = PI, D = PI / 180;
+// `lead`: simulation frames (60 a second) that go by between the start of the stunt and the first frame of the film
 const CLIP = (name, o) => ({ id: 'clips/' + name, secs: 8, views: ['d'], hud: false, crf: 29, still: 20, ...o, async act(M, A) { await o.act?.call(this, M, A); } });
 /** what every one begins with: a clean stage, him at `to` and the city round him standing */
 const at = async (M, A, to, o = {}) => { const S = window.STAGE; S.loud(); S.clear(); A.press('jump', false); S.steer(null); M.camFree(); const m = await A.go(to, M, { most: 75, ...o }); A.clear(90); S.quiet(); return m; };
@@ -26,7 +27,7 @@ const MEDIA_CLIPS = [
     act(M, A) { const S = STAGE; A.stay(null); A.g.hero.fly(false); S.steer((t) => (t < 2.05 ? N : t < 2.7 ? 0 : null)); S.play([[0.15, () => A.press('jump', true)]]); },
   }),
   CLIP('hook-chain', {
-    title: 'From hook to hook', secs: 2.8, poster: 0.5,
+    title: 'From hook to hook', secs: 2.2, lead: 18, poster: 0.45,
     what: 'He throws the hook three times in a row and flies from roof edge to roof edge beside Dragon Gate Square, the lanterns of the street far under him.',
     where: 'The east side of Dragon Gate Square', why: 'The hook is the quickest way up, and every balcony holds it.',
     async setup(M, A) { const S = STAGE; await at(M, A, [19.6, 256.6, 97.6, 45], { flies: true }); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 3.7, p[1] + 2.5, p[2] + 0.72], at: [p[0], p[1] + 1.15, p[2]], fov: 50 }; }, { live: true, quick: 0.22 }); },
@@ -104,13 +105,6 @@ const MEDIA_CLIPS = [
     async setup(M, A) { const S = STAGE; await at(M, A, [189.1, 410.1, -167, 0]); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 1.8, p[1] + 1.3, p[2] + 5.4], at: [p[0], p[1] + 1.3, p[2]], fov: 50 }; }, { live: true, quick: 0.16 }); },
     act(M, A) { const S = STAGE; S.path([[189.2, -158], [189.6, -148], [190.7, -138], [192, -128], [193.4, -119], [195, -106], [196.6, -101]]); A.press('sprint', true); S.when([[(p) => p.z > -161.6, () => S.tap('jump', 0.12)], [(p) => p.z > -150.9, () => S.tap('jump', 0.14)], [(p) => p.z > -146.6, () => S.tap('dodge')], [(p) => p.z > -131.2, () => S.tap('jump', 0.14)], [(p) => p.z > -126.8, () => S.tap('dodge')], [(p) => p.z > -114.4, () => S.tap('jump', 0.14)]]); },
   }),
-  CLIP('wind-column', {
-    title: 'Up on the wind', secs: 4.5, poster: 0.6, views: ['p'],
-    what: 'The wind that rises before the Kite Roofs has him under his umbrella and carries him up past the wind engine, paper scraps and kites round him.',
-    where: 'Kite Roofs, over the lip', why: 'Up here an umbrella also goes up.',
-    async setup(M, A) { const S = STAGE; await at(M, A, [164.6, 409, -158, -90], { flies: true }); S.rig(M, (t) => { const p = S.feet, k = S.ease(t / 7); return { pos: [p[0] - S.mix(3.4, 2.5, k), p[1] + S.mix(1.2, 0.7, k), p[2] + S.mix(1.8, 2.3, k)], at: [p[0], p[1] + 1.4, p[2]], fov: 68 }; }, { live: true, quick: 0.16 }); },
-    act(M, A) { A.stay(null); A.g.hero.fly(false); STAGE.play([[0.02, () => A.press('jump', true)]]); },
-  }),
   CLIP('lantern-sweep', {
     title: 'Lantern Sweep and Nine Dragons', secs: 5.3, poster: 0.05,
     what: 'Four men close round him before the carousel: Lantern Sweep clears the ground, and as they come again he raises the blade and brings it down for Nine Dragons.',
@@ -123,7 +117,7 @@ const MEDIA_CLIPS = [
     act(M, A) { const S = STAGE, F = A.g.fight.fighter; this.lens.go(); S.play([[0.4, () => this.f.forEach((f, i) => S.strike(f, '', 1.3 + i * 0.2))], [1.05, () => F.useSkill('sweep')], [2.2, () => this.f.forEach((f) => f.hold(0))], [3.9, () => { F.arts.charge = 1; F.useSkill('ultimate'); }]]); },
   }),
   CLIP('the-dive', {
-    title: 'Head first', secs: 4.6, poster: 0.35,
+    title: 'Head first', secs: 4.2, lead: 28, poster: 0.35,
     what: 'He lets himself fall between the towers, head first, past the Night Market and on towards the lights of the bottom streets, and opens the umbrella.',
     where: 'Beside the Night Market', why: 'The city goes 400 m down, and no fall ends the game: the umbrella catches it.',
     async setup(M, A) {

@@ -227,6 +227,12 @@ async function one(P, job, wk) {
   }
 }
 
+/** MEDIA_CAMERAS=<file>: the lens of every still, one entry to an id and view, the newest stays */
+function keepCamera(file, entry) {
+  let all = []; try { all = JSON.parse(readFileSync(file, 'utf8')); } catch { /* the first one */ }
+  writeFileSync(file, '[\n' + [...all.filter((x) => x.id !== entry.id || x.view !== entry.view), entry].map((x) => JSON.stringify(x)).join(',\n') + '\n]\n');
+}
+
 /** one take of job.item in view v; reframe: from the still staged by the take before (sameStage) */
 async function take(P, job, v, wk, reframe) {
   const { item, views } = job;
@@ -277,6 +283,7 @@ async function take(P, job, v, wk, reframe) {
     const t = Date.now();
     const scale = item.detail ? 1 : 1 / dpr;
     writeFileSync(join(OUT, name + '.jpg'), await P.shot(w, h, scale, item.quality ?? 80));
+    if (process.env.MEDIA_CAMERAS) keepCamera(process.env.MEDIA_CAMERAS, { id: item.id, view: v, size: [w, h], pixelRatio: dpr, picture: scale === 1 ? [w * dpr, h * dpr] : [w, h], hud: item.hud !== false, ...(await P.eval('MEDIA_ADAPTER.cameraNow()').catch(() => null)) });
     B.shot = secs(Date.now() - t);
     // what the view costs, once its picture is taken (adapter.measure): <out>/<section>/measures.json at the end
     if (item.measure) measured.push({ id: item.id, view: v, ...(await P.eval('MEDIA_ADAPTER.measure()', 120000)) });
@@ -291,6 +298,7 @@ async function take(P, job, v, wk, reframe) {
   const len = Math.min(10, item.secs || 8);
   const frames = Math.round(len * 30);
   await P.eval('MEDIA.act()');
+  if (item.lead) await P.eval(`MEDIA.step(${item.lead})`); // so many simulation frames of the act go by unfilmed
   for (let f = 0; f < frames; f++) {
     await P.eval('MEDIA.step(2)');
     writeFileSync(join(tmp, String(f).padStart(4, '0') + '.jpg'), await P.shot(w, h, dpr === 1 ? 1 : 0.75, 90));

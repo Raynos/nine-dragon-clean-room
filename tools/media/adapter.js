@@ -85,7 +85,7 @@ window.MEDIA_ADAPTER = {
   async freshStart(item, view, M) {
     this._calm = item.calm !== false;
     this._god = item.god !== false;
-    this._hold = null; this._stay = null;
+    this._hold = null; this._stay = null; this._clear = false;
     this.patch();
     this.bare(item.hud === false);
     this.g.fight.dens.quiet = this._calm ? () => true : null;
@@ -135,9 +135,19 @@ window.MEDIA_ADAPTER = {
     // the rings on what his hook would catch belong to the HUD: gone with it, and under a fixed lens
     const sight = g.sight, sees = sight.update.bind(sight);
     sight.update = (...a) => { const r = sees(...a); if (document.body.classList.contains('media-bare') || (A._hold && A._hold.pos && !A._hold.rings)) sight.group.visible = false; return r; };
+    // nobody of the street stands between the lens and him, for a picture that asks for it (_clear)
+    const clears = () => {
+      const c = g.camera.position, h = g.hero.pos, dx = h.x - c.x, dz = h.z - c.z, d = Math.hypot(dx, dz); if (d < 1) return;
+      for (const o of g.scene.children) if (o.isGroup) for (const b of o.children) if (b.isGroup && b.visible && Math.abs(b.position.y - h.y) < 1.5) {
+        const x = b.position.x - c.x, z = b.position.z - c.z, along = (x * dx + z * dz) / d, off = Math.abs(x * dz - z * dx) / d;
+        if (along > -0.5 && along < d - 0.1 && off < 0.75) b.visible = false;
+      }
+    };
+    // the rings and shafts of light over lookouts and hidden things lead the player: without the HUD they are gone too
+    const lights = (o) => o.isGroup && o.children.length === 3 && o.children.every((m) => m.isInstancedMesh && m.renderOrder === 4);
     // an open city seen from outside is longer than the lens reaches (900 m): a hold may say how far
     const draw = g.draw.bind(g);
-    g.draw = (...a) => { const c = g.camera, far = (A._hold && A._hold.far) || 900; if (c.far !== far) { c.far = far; c.updateProjectionMatrix(); } return draw(...a); };
+    g.draw = (...a) => { const bare = document.body.classList.contains('media-bare'); for (const o of g.scene.children) if (lights(o)) o.visible = !bare; if (A._clear) clears(); const c = g.camera, far = (A._hold && A._hold.far) || 900; if (c.far !== far) { c.far = far; c.updateProjectionMatrix(); } return draw(...a); };
   },
 
   /** no HUD at all: the city's canvas alone. A.bare(false) puts it back */
@@ -166,6 +176,16 @@ window.MEDIA_ADAPTER = {
   // ----------------------------------------------------------- camera
   camera(hold, snap) { this._hold = hold; if (snap && this.g) this.g.cam.cut(); },
   cameraFree() { this._hold = null; },
+
+  /** the lens and he, as they stand in this frame: for whoever wants the same view from another renderer (shoot.mjs, MEDIA_CAMERAS) */
+  cameraNow() {
+    const g = this.g, c = g && g.camera, n = (v) => Math.round(v * 1e5) / 1e5, xyz = (v) => ({ x: n(v.x), y: n(v.y), z: n(v.z) }), item = window.MEDIA.cur || {}, at = this._hold && this._hold.at;
+    if (!c) return null;
+    const e = c.matrixWorld.elements;
+    return { position: { x: n(e[12]), y: n(e[13]), z: n(e[14]) }, quaternion: { ...xyz(c.quaternion), w: n(c.quaternion.w) }, ...(at && at.x !== undefined ? { target: xyz(at) } : {}),
+      fovVertical: n(c.fov), aspect: n(c.aspect), near: c.near, far: c.far, projection: c.projectionMatrix.elements.map(n), ...(c.view && c.view.enabled ? { offset: { ...c.view } } : {}),
+      hour: Number(new URLSearchParams(location.search).get('clock') ?? 18.64), weather: this._rain ? 'rain' : item.weather || this.defaults.weather, hero: { ...xyz(g.hero.pos), facing: n(g.hero.facing) } };
+  },
 
   pre() {
     const g = this.g;
@@ -312,11 +332,12 @@ window.MEDIA_ADAPTER = {
     cards: {
       title: {
         html: '<div class="nd-card"><div class="nd-name">Nine Dragon</div><div class="nd-han">九龍</div></div>',
-        css: '.tcard{align-items:flex-start;justify-content:flex-end;background:linear-gradient(75deg,#05070ad0,#05070a70 34%,#05070a00 62%)}'
-          + '.nd-card{margin:0 0 9vh 5.2vw}.nd-name{font:900 172px/1.04 "Nine Dragon Title","Songti TC",Georgia,serif;letter-spacing:0;color:#f0c878;background:linear-gradient(#fff3d6 18%,#f0c878 58%,#b9782f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 16px #000c);transform-origin:0 100%;animation:nd-in .42s cubic-bezier(.16,1.1,.3,1) both}'
-          + '.nd-han{font:700 92px/1.1 "Nine Dragon Kai","Songti TC",serif;letter-spacing:.32em;color:#e8432c;margin:14px 0 0 10px;text-shadow:0 3px 14px #000b;animation:nd-fade .7s .42s both}'
+        css: 'body.media-bare .tcard,body.media-bare .tcard *{visibility:visible!important}.tcard{align-items:flex-start;justify-content:flex-end;background:linear-gradient(75deg,#05070ad0,#05070a70 34%,#05070a00 62%)}'
+          + '.nd-card{margin:0 0 6vh 5.2vw}.nd-name{padding:0 0 .16em;font:900 150px/1.04 "Nine Dragon Title","Songti TC",Georgia,serif;letter-spacing:0;color:#f0c878;background:linear-gradient(#fff3d6 18%,#f0c878 58%,#b9782f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 16px #000c);transform-origin:0 100%;animation:nd-in .42s cubic-bezier(.16,1.1,.3,1) both}'
+          + '.nd-han{font:700 76px/1.1 "Nine Dragon Kai","Songti TC",serif;letter-spacing:.32em;color:#e8432c;margin:-6px 0 0 8px;text-shadow:0 3px 14px #000b;animation:nd-fade .7s .42s both}'
           + '@keyframes nd-in{0%{transform:scale(1.22);opacity:0}30%{opacity:1}100%{transform:scale(1);opacity:1}}@keyframes nd-fade{0%{opacity:0;transform:translateX(-18px)}100%{opacity:1;transform:none}}',
         async scene(M, A) {
+          await Promise.all([document.fonts.load('900 150px "Nine Dragon Title"', 'Nine Dragon'), document.fonts.load('700 76px "Nine Dragon Kai"', '九龍')]).catch(() => null);
           const S = window.STAGE; await A.go([10, 256.5, 132, 202], M, { most: 75, stays: true }); A.clear(90); S.quiet();
           const lens = S.move(M, [{ pos: [14.9, 261.1, 143.6], at: [3.2, 258, 124], fov: 52 }, { pos: [13.6, 260.6, 141], at: [3, 258, 124], fov: 52 }], 9); await M.secs(1); lens.go();
         },

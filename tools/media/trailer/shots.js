@@ -85,11 +85,11 @@
   shot({
     name: 't30-ring', dur: 3.4,
     async setup(M, A, _T, c) {
-      const S = window.STAGE; await at(M, A, [-148.2, 372.05, -127.6, -90]); S.learned(5); const h = A.g.hero.pos;
-      c.f = [[-1.2, 1.9, 'cleaver_boy'], [-0.6, -2, 'cleaver_boy'], [2.1, 0.9, 'painted_knife'], [1.6, 3.4, 'cleaver_boy'], [1.4, -3.3, 'runner'], [2.6, -1.4, 'cleaver_boy']].map(([x, z, k]) => S.foe(k, [h.x + x, h.y + 0.05, h.z + z], { face: Math.atan2(-x, -z), level: 6, hold: 1e9 }));
-      c.lens = S.move(M, [{ pos: [-152.6, 372.95, -126.4], at: [-148.2, 373.35, -127.6], fov: 54 }, { pos: [-152.6, 373.2, -129], at: [-148.2, 373.35, -127.6], fov: 54 }], 3.6); await M.secs(0.6);
+      const S = window.STAGE; await at(M, A, [30.5, 64.05, -45.5, 20]); S.learned(5); const h = A.g.hero.pos;
+      c.f = [[1.9, 0.7, 'cleaver_boy'], [-1.9, 0.5, 'cleaver_boy'], [-0.9, -1.4, 'painted_knife'], [3.4, -0.6, 'cleaver_boy'], [-3.5, -0.3, 'runner'], [1.5, -1.5, 'cleaver_boy']].map(([x, z, k]) => S.foe(k, [h.x + x, h.y + 0.05, h.z + z], { face: Math.atan2(-x, -z), level: 6, hold: 1e9 }));
+      c.lens = S.move(M, [{ pos: [32.2, 64.8, -42.1], at: [30.5, 65.1, -45.9], fov: 60 }, { pos: [30, 64.9, -42.1], at: [30.5, 65.1, -45.9], fov: 58 }], 3.4); await M.secs(0.6);
     },
-    action(M, A, _T, c) { const S = window.STAGE, F = A.g.fight.fighter; c.lens.go(); S.play([[0.2, () => c.f.slice(0, 3).forEach((f, i) => S.strike(f, '', 1.4 + i * 0.2))], [0.5, () => F.useSkill('sweep')], [1, () => c.f.slice(3).forEach((f) => { if (f.alive) S.strike(f, '', 1.5); })], [1.42, () => { F.arts.charge = 1; F.useSkill('ultimate'); }]]); },
+    action(M, A, _T, c) { const S = window.STAGE, F = A.g.fight.fighter; c.lens.go(); S.play([[0.2, () => c.f.slice(0, 3).forEach((f, i) => S.strike(f, '', 1.4 + i * 0.2))], [0.5, () => F.useSkill('sweep')], [0.85, () => c.f.slice(3).forEach((f) => { if (f.alive) S.strike(f, '', 1.5); })], [1.15, () => { F.arts.charge = 1; F.useSkill('ultimate'); }]]); },
   });
 
   shot({
