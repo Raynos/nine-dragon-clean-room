@@ -17,8 +17,11 @@ export const WORDS: readonly (readonly [Face, string])[][] = [
   [['song', '雲吞麵'], ['song', '麻雀館'], ['song', '萬興隆'], ['song', '茶餐廳']],
   [['song', '粥粉麵飯'], ['song', '電器維修'], ['song', '鑲牙補牙'], ['song', '無痛脫牙'], ['kai', '福龍酒家'], ['kai', '燒臘麵館'], ['kai', '香燭紙紮'], ['kai', '龍門茶館'], ['kai', '長福餅店'], ['kai', '大城鞋店'], ['kai', '九龍魚市'], ['kai', '百福藥舖']],
 ];
+/** Boards that say what is really behind them, by number. (Not among the words above: one more there, and every other board would say something else) */
+export const TELLS: ReadonlyMap<number, readonly [Face, string]> = new Map([[/* the open shop on the ring street with sacks and jars: dry goods */ 2_000_600, ['song', '南北雜貨']]]);
+const ALL = [...WORDS.flat(), ...TELLS.values()];
 /** every letter in its face, once: its number is its cell */
-const CELLS: readonly string[] = [...new Set(WORDS.flat().flatMap(([face, word]) => [...word].map((c) => face + c)))];
+const CELLS: readonly string[] = [...new Set(ALL.flatMap(([face, word]) => [...word].map((c) => face + c)))];
 const CELL = 96, COLS = 10, ROWS = Math.ceil(CELLS.length / COLS);
 
 export type Style = 'neon' | 'box' | 'paint';
@@ -27,7 +30,7 @@ const dice = (no: number, by: number): number => { let h = Math.imul(no + 1, 0x9
 export interface Says { style: Style; /** it burns: a painted board never does, and of the others one in twelve is broken */ on: boolean; seed: number; cells: readonly number[] }
 /** what the sign with this number is, for a board of this length and height (m). The same on every visit */
 export function saysAt(no: number, l: number, h: number): Says {
-  const d = dice(no, 11), style: Style = d < 0.52 ? 'neon' : d < 0.8 ? 'box' : 'paint', count = Math.min(4, Math.max(1, Math.round(Math.max(l, h) / Math.min(l, h) * 0.95))), of = WORDS[count - 1]!, [face, word] = of[Math.floor(dice(no, 13) * of.length)]!;
+  const d = dice(no, 11), style: Style = d < 0.52 ? 'neon' : d < 0.8 ? 'box' : 'paint', count = Math.min(4, Math.max(1, Math.round(Math.max(l, h) / Math.min(l, h) * 0.95))), of = WORDS[count - 1]!, [face, word] = TELLS.get(no) ?? of[Math.floor(dice(no, 13) * of.length)]!;
   return { style, on: style !== 'paint' && dice(no, 17) > 1 / 12, seed: dice(no, 19), cells: [...word].map((c) => CELLS.indexOf(face + c)) };
 }
 
@@ -42,7 +45,7 @@ export function letterSheet(): THREE.CanvasTexture {
     }); t.needsUpdate = true;
   };
   t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.colorSpace = THREE.NoColorSpace; t.name = 'letters of the city’s signs';
-  void import('../look/letters/signs.css').then(() => signLetters(WORDS.flat().map(([font, text]) => ({ font, text })), (font, text) => document.fonts.load(font, text).catch(() => faceAgain(font)), paint)).catch(paint); return t;
+  void import('../look/letters/signs.css').then(() => signLetters(ALL.map(([font, text]) => ({ font, text })), (font, text) => document.fonts.load(font, text).catch(() => faceAgain(font)), paint)).catch(paint); return t;
 }
 
 /** m, on a board .9 m wide; a smaller one has less of each: the tray's rim, how deep the board lies in it, and where the border's tube runs */
