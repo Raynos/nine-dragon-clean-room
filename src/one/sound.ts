@@ -74,11 +74,12 @@ export class OneSound {
   readonly want: Record<Layer, number>;
   /** begun once, and then only louder or softer: a silent loop costs a computer next to nothing */ private readonly level = new Map<Layer, GainNode>(); /** those out of a file: how each ends, and how long it has been silent (s) */ private readonly loops = new Map<Layer, { ends(): void; still: number }>(); private secs = 0.6; private once: Sounds | null = null; private eye: Ear | null = null; /** what is cut to a film and still sounds */ private film: { fade: GainNode; source: AudioBufferSourceNode }[] = []; private scene = 0;
   /** until they talk again (s) */ private quiet = Infinity;
-  /** computed while he is still on the first page: the drums take half a second */ private readonly ahead = new MadeAhead((Object.keys(MADE) as MadeId[]).filter((l) => !loopNames().includes(`one-${l}`)));
+  /** computed before he hears them (`near`): the drums take half a second */ private readonly ahead = new MadeAhead((Object.keys(MADE) as MadeId[]).filter((l) => !loopNames().includes(`one-${l}`)));
   private place: Mix = {}; private low = false; private next: number = TRAINS.first; private trains: Sounds | null = null;
   private city: CityMusic | null = null; private readonly bed = new CityBed();
   constructor(private readonly engine: Engine) { PAGE.audio = engine; onSettings((s) => engine.setVolumes?.({ master: FULL.master * s.master, music: FULL.music * s.music, sfx: FULL.sfx * s.sfx, ambience: FULL.ambience * s.ambience })); this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
 
+  /** that mission is on its way: what has to be computed for it is begun */ near(mission: string): void { if (mission === 'm1') this.ahead.begins(); }
   beat(id: M1Beat): void { this.cut(); this.bed.out(); const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
   /** when a beat of any mission begins: what that beat sounds like, or else its place */
   at(mission: string, beat: string, place: string): void {

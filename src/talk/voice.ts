@@ -1,18 +1,21 @@
 // The voice of a talk: one line at a time. A tap fades it out in under a tenth of a second, and the next begins.
 // The words never wait for it: a clip that is late, missing or switched off leaves the talk as it is.
 
+import { SPARE, unpacks } from '../sound/loops';
 import { evens } from './even';
 
 /** a voice is gone this long after the tap (s) */
 export const FADE = 0.08;
 /** between his reply and the answer to it (s) */
 const BREATH = 0.12;
+/** so many lines that have been said a phone keeps, for whoever hears one again. The older ones go: a mission has hundreds, and they stayed until the page was closed */
+export const KEPT = 10;
 
 export class Voices {
   private readonly clips = new Map<string, Promise<AudioBuffer | null>>();
   private now: { gain: GainNode; sources: AudioBufferSourceNode[] } | null = null;
   private turn = 0; private ends = 0; private last = ''; private readonly even = new WeakMap<AudioBuffer, number>();
-  private readonly takes = new Map<string, number>();
+  private readonly takes = new Map<string, number>(); /** said already, the last one at the end */ private said: string[] = [];
 
   /** `find`: where the takes of a voice are, best first. `out`: the speech bus of whoever mixes */
   constructor(private readonly ctx: AudioContext, private readonly find: (voice: string) => readonly string[] | Promise<readonly string[]>, private readonly out: AudioNode = ctx.destination) {}
@@ -32,8 +35,9 @@ export class Voices {
     const clips = await Promise.all(voices.map(async (v) => {
       const n = this.takes.get(v) ?? 0; this.takes.set(v, n + 1);
       const takes = await this.find(v), url = takes[n % takes.length];
-      return url ? this.clip(url) : null;
+      if (!url) return null; const clip = this.clip(url); /* (what is only ready, and not said yet, isn't counted) */ this.said = [...this.said.filter((u) => u !== url), url]; return clip;
     }));
+    if (SPARE.phone) for (const u of this.said.splice(0, Math.max(0, this.said.length - Math.max(KEPT, voices.length)))) this.clips.delete(u);
     if (turn !== this.turn) return 0;
     const gain = this.ctx.createGain(), sources: AudioBufferSourceNode[] = [];
     gain.connect(this.out);
@@ -66,7 +70,7 @@ export class Voices {
   private clip(url: string): Promise<AudioBuffer | null> {
     let clip = this.clips.get(url);
     if (!clip) {
-      clip = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => this.ctx.decodeAudioData(b)).then((b) => { this.even.set(b, evens(b.getChannelData(0), b.sampleRate)); return b; }).catch(() => { this.clips.delete(url); return null; });
+      clip = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => unpacks(this.ctx, b)).then((b) => { this.even.set(b, evens(b.getChannelData(0), b.sampleRate)); return b; }).catch(() => { this.clips.delete(url); return null; });
       this.clips.set(url, clip);
     }
     return clip;

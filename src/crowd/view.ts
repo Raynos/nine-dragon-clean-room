@@ -1,6 +1,7 @@
 // Draws a street full of people in three rings: whoever is near in a body of their own, one draw each; everybody else out to
 // 140 m as a figure, one draw for all who look alike; and shapes in the windows and on the bridges, one draw for all of them.
 // The shadows of all of them, those with a body too, are the figures'. Who they are and what they do is town/crowd.ts's.
+import { FREES, frees } from '../core/frees';
 import * as THREE from 'three/webgpu';
 import { angDiff, hash2 } from '../core/rng';
 import { ends } from '../draw/ends';
@@ -134,11 +135,12 @@ export class CrowdView {
         const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face, hour)), LITE.on ? (this.light ??= skinOf(this.bones, face, hour, true)) : undefined);
         if (this.o.layer) b.group.traverse((x) => x.layers.set(this.o.layer!));
         this.pool.push(b); this.group.add(b.group);
+        /* (a phone's body has smaller lists of its own, body.ts: nobody reads these again) */ if (FREES.phone) for (const x of [c.body.nrm, c.body.weights, c.body.bones, ...(c.body.mat.length < 65536 ? [c.body.idx, c.body.far, c.body.small] : [])]) frees(x);
         const head = this.o.heads?.[o.key]; if (head) heads.push(import('./true-head').then(async ({ TrueHead }) => { b.head = await TrueHead.on(b, head); }));
       }
       this.slowest = Math.max(this.slowest, performance.now() - from);
     }, workers);
-    await Promise.all(heads);
+    await Promise.all(heads); for (const b of this.pool) b.settles();
   }
   fill(list: readonly Shape[]): void { if (this.shapes) { this.group.remove(this.shapes.mesh); this.shapes.mesh.geometry.dispose(); } this.shapes = new Shapes(list); if (this.o.night) skyLight(this.shapes.mesh.material as THREE.Material); this.group.add(this.shapes.mesh); }
 

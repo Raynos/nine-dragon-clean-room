@@ -1,6 +1,8 @@
 // Somebody near by, whole, in one draw. The hero kit's animator moves them and the street's jobs bend their arms (town/jobs.ts);
 // every bone of everybody goes into one picture, a row each, which one shader reads. Cheaper than a skeleton of three.js's
 // own: nothing is walked through and nothing is uploaded one by one.
+import { FREES } from '../core/frees';
+import { gives } from '../draw/uploaded';
 import * as THREE from 'three/webgpu';
 import { attribute, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, smoothstep, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
 import { Animator } from '../hero/anim/animator';
@@ -85,13 +87,22 @@ export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day'
   return givesWay(m, 'body');
 }
 
-function geometry(c: Cut, idx: THREE.BufferAttribute, colour: THREE.BufferAttribute, parts: Record<string, THREE.BufferAttribute>): THREE.BufferGeometry {
+function geometry(idx: THREE.BufferAttribute, colour: THREE.BufferAttribute, parts: Record<string, THREE.BufferAttribute>): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   for (const [name, a] of Object.entries(parts)) g.setAttribute(name, a);
   g.setAttribute('color', colour); g.setIndex(idx);
   // (arms out, and somebody sitting on a low wall)
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 1.3);
   return g;
+}
+
+/** A body's lists as a phone keeps them, in the page and on its chip: which way a point looks and how much each bone has of it in a byte each, which bones in a byte, and the triangles in two. A third less of each
+ *  body, and a pool of them waits by the square whom nobody has seen yet (25 December 2026). The colours stay as they are: a dye can be brighter than 1 */
+export function small(b: Pick<Cut, 'nrm' | 'weights' | 'bones' | 'mat' | 'idx' | 'far' | 'small'>): { normal: THREE.BufferAttribute; aWeights: THREE.BufferAttribute; aBones: THREE.BufferAttribute; tris(idx: Uint32Array): THREE.BufferAttribute } {
+  const n = b.mat.length, way = new Int8Array(n * 4), of = new Uint8Array(n * 4), few = n < 65536; for (let v = 0; v < n; v++) for (let k = 0; k < 3; k++) way[v * 4 + k] = Math.round(b.nrm[v * 3 + k]! * 127);
+  /* (what rounding takes goes to the heaviest: together they stay 1, or the body shrinks towards the ground) */ for (let v = 0; v < n; v++) { let left = 255, most = 0; for (let k = 0; k < 4; k++) { const w = Math.round(b.weights[v * 4 + k]! * 255); of[v * 4 + k] = w; left -= w; if (w > of[v * 4 + most]!) most = k; } of[v * 4 + most]! += left; }
+  const out = { normal: new THREE.BufferAttribute(way, 4, true), aWeights: new THREE.BufferAttribute(of, 4, true), aBones: new THREE.BufferAttribute(Uint8Array.from(b.bones), 4), tris: (idx: Uint32Array) => new THREE.BufferAttribute(few ? Uint16Array.from(idx) : idx, 1) };
+  return out;
 }
 
 export class Body {
@@ -123,11 +134,11 @@ export class Body {
     this.anim.armOut = armRoom(o.outfit) * (o.arms ?? 1); this.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26)); this.anim.street = mannerOf(o.seed, p.age);
     this.skull = b.head; this.colour = new THREE.BufferAttribute(b.col, 4); this.dyes = b.dye;
     const f = (a: Float32Array | Uint16Array, n: number): THREE.BufferAttribute => new THREE.BufferAttribute(a, n);
-    const parts = { position: f(b.pos, 3), normal: f(b.nrm, 3), uv: f(b.uv, 2), uv1: f(b.uv1, 2), mat: f(b.mat, 1), aBones: f(b.bones, 4), aWeights: f(b.weights, 4) };
+    const few = FREES.phone ? small(b) : null, parts = { position: f(b.pos, 3), normal: few?.normal ?? f(b.nrm, 3), uv: f(b.uv, 2), uv1: f(b.uv1, 2), mat: f(b.mat, 1), aBones: few?.aBones ?? f(b.bones, 4), aWeights: few?.aWeights ?? f(b.weights, 4) };
     const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row, under: new THREE.Vector2() };
     this.shaded = (umbrella) => { const tall = rig.m.H; if (umbrella) mine.under.set(0.56, 0.66 * tall); else if (o.outfit.hat) mine.under.set(0.5, 0.84 * tall); else mine.under.set(0, 9); };
     const mesh = (idx: Uint32Array, name: string, material: THREE.Material): THREE.Mesh => {
-      const m = new THREE.Mesh(geometry(b, new THREE.BufferAttribute(idx, 1), this.colour, parts), material);
+      const m = new THREE.Mesh(geometry(few?.tris(idx) ?? new THREE.BufferAttribute(idx, 1), this.colour, parts), material);
       m.userData.mine = mine; m.name = name; m.receiveShadow = true; this.group.add(m);
       return m;
     };
@@ -135,6 +146,12 @@ export class Body {
     this.group.visible = false;
   }
   /** under a sunshade, or not */ readonly shaded: (umbrella: boolean) => void;
+  /** Whoever wanted something of its corners has had it (`bare`, `mottle`): on a phone the page gives up its own copy of them, each list once it has been drawn from. Its colours are written again for the next one
+   *  who has this body, and `tone` reads where its skin is: those stay */
+  settles(): void {
+    if (!FREES.phone) return; const { position, normal, uv, uv1, aBones, aWeights } = this.near.geometry.attributes; let six = [position, normal, uv, uv1, aBones, aWeights] as THREE.BufferAttribute[];
+    for (const m of [this.near, this.far, this.small]) { const was = m.onAfterRender; m.onAfterRender = (r) => { six = gives(r, six); if (!gives(r, [m.geometry.index!]).length && !six.length) m.onAfterRender = was; }; }
+  }
   /** without their own head, hair, and all that hangs on it: somebody's finished one takes its place */
   bare(): void {
     const [from, end] = this.skull, { aBones, aWeights } = this.near.geometry.attributes, own = (v: number): boolean => { if (v >= from && v < end) return true; for (let k = 0; k < 4; k++) if (aBones.getComponent(v, k) === this.rig.id.head && aWeights.getComponent(v, k) > 0.5) return true; return false; };

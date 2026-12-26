@@ -20,7 +20,7 @@ it('until the new list is whole every lamp stays as it was, and then all of it c
   const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
   const light = new CityLight(renderer, walls(3), lamps(3), { phone: true }), burns = light.burns, near = vi.spyOn(light.near, 'set'), work = light.relisted(walls(20_000), lamps(8)); burns.set([.25, .5, .75]); let r = work.next(), n = 1; while (!r.done) { expect(light.burns).toBe(burns); expect(near).not.toHaveBeenCalled(); r = work.next(); n++; }
   expect(n).toBeGreaterThan(5); expect(light.burns).toBe(burns); r.value(); expect(light.burns).toHaveLength(8); expect([...light.burns.slice(0, 3)]).toEqual([.25, .5, .75]); expect(near).toHaveBeenCalledTimes(1);
-  const asked = (Still.all as [Still, Still])[1].asked; light.follow(new THREE.Vector3(), .016); expect(asked.filter((q) => q.do === 'open').at(-1)!.boxes).toEqual(upright(walls(20_000)));
+  /* (on a phone one thread works both lists, and gets the walls once) */ light.follow(new THREE.Vector3(), .016); expect(Still.all).toHaveLength(1); expect(Still.all.flatMap((w) => w.asked).filter((q) => q.do === 'open' && q.boxes?.length).at(-1)!.boxes).toEqual(upright(walls(20_000)));
 });
 /** as much of the dress as listing needs */
 const dressed = (): { dress: { relit(): void }; all: Map<string, { first: number }>; listed: number[]; comes(id: string, n: number): void; goes(id: string): void } => {

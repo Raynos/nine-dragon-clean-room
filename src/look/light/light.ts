@@ -24,7 +24,6 @@ export interface Source { at: readonly [number, number, number]; colour: readonl
 export const burnsAt = (lamps: readonly Source[], open: ArrayLike<number>, day: number): Float32Array => Float32Array.from(open, (o, i) => (lamps[i]?.inside ? 1 : burning(o, day)));
 export function pack(all: readonly Source[]): Float32Array { const out = new Float32Array(all.length * 8); for (const [i, { at, reach, colour, power, circuit = 0 }] of all.entries()) out.set([at[0], at[1], at[2], reach, colour[0] * power, colour[1] * power, colour[2] * power, circuit], i * 8); return out; }
 /** what stands in the lamps' way as boxes, and a copy to give away: a message that copies 10 MB cost a picture 14 to 21 ms */ interface Ready { boxes: Float32Array; copy: Float32Array }
-const twice = (boxes: Float32Array): Ready => ({ boxes, copy: boxes.slice() });
 /** a lamp's name is its place. Written once for each: there are thousands, and nearly all of them are in the next list too */ const spots = new WeakMap<Source, string>(), spot = (l: Source): string => { let s = spots.get(l); if (s === undefined) spots.set(l, (s = l.at.join())); return s; };
 
 /** what a thing gives back (what falls on it times its colour) from which on it needs no help */ const DARKEST = .2;
@@ -101,11 +100,12 @@ const STAYS = 4.2;
 const seen = (): boolean => typeof document !== 'undefined' && document.documentElement.dataset.shown === 'yes' && !document.body.classList.contains('loading');
 
 export interface LightOpts { phone?: boolean; /** the height of the wide grid's middle, m: 0 without it */ middle?: number; most?: number; parts?: Partial<Record<'grid' | 'near', boolean>> }
+/** walls that the thread has already */ const GONE = new Float32Array(0);
 
 export class CityLight extends THREE.Light {
   readonly grids: Grids; readonly near: Near; private readonly worker: SureWorker;
   /** a second worker for what cannot wait two seconds behind a bake: what a new lamp sees, and where the rain lands */
-  private readonly quick: SureWorker;
+  /** shade maps and rain, which can't wait for a bake: a thread of its own on a computer, the same one on a phone (worker.ts, `aside`) */ private readonly quick: Pick<SureWorker, 'postMessage' | 'terminate'>;
   /** the sky's light on a face turned up, and what comes from below; the grids' and the soft mirror's gain */
   readonly sky = common(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = common(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = common(0.4); /** the same for light that walls throw back, from one side and from all round: more by day (hours.ts) */ readonly thrown = common(0.4); readonly round = common(new THREE.Color(0, 0, 0)); readonly shine = common(0.4);
   /** the open sky's part on every face: times this, and at least so much of it, so that no wall sinks to black */
@@ -161,8 +161,7 @@ export class CityLight extends THREE.Light {
     const size = o.phone ? PHONE : { fine: FINE, coarse: COARSE }, list = pack(lamps); this.burns = new Float32Array(lamps.length).fill(1); this.levels = new Float32Array(lamps.length).fill(1); this.held = new Uint8Array(lamps.length); this.grids = new Grids(renderer, size.fine, size.coarse);
     this.mid = Math.round((o.middle ?? 0) / size.coarse.cell); this.near = new Near(list, (l) => this.send({ do: 'round', lamps: l, at: l.flatMap((n) => this.near.at(n)) }), o.most ?? (o.phone ? 12 : NEAREST));
     this.worker = new SureWorker(() => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }));
-    this.quick = new SureWorker(() => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }));
-    this.worker.onmessage = this.quick.onmessage = ({ data }) => {
+    const hears = ({ data }: MessageEvent): void => {
       // (worked out for the lamps before these: it would leave some of them without a number, and what they light black)
       // (but the grids go by the place and not by a lamp's number: those worked out for the list before are far better than none)
       const old = data.age !== this.age; if (old && data.did === 'round') return;
@@ -170,15 +169,18 @@ export class CityLight extends THREE.Light {
       else if (data.did === 'round') { did('lamps'); this.near.saw(data.lamp, data.map); }
       else { this.busy = false; if (data.which === 'coarse') { this.put = 0; this.bare = !!data.kept; /* (the near one was made from the wide one before) */ if (this.early) { this.early = false; this.stale.fine = true; } } this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.airy) this.airy = { sky: data.airy, low: data.low }; if (data.open && !old) { this.open = data.open; this.settle(); } }
     };
-    const boxes = upright(solids); this.worker.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list, quick: true } satisfies Ask);
+    const { worker } = this; worker.onmessage = hears; if (o.phone) this.quick = { postMessage: (m, gives) => { worker.postMessage({ ...m as Ask, aside: true } satisfies Ask, gives); }, terminate: () => undefined };
+    else { const quick = new SureWorker(() => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })); quick.onmessage = hears; this.quick = quick; }
+    const boxes = upright(solids), open = { do: 'open', age: this.age, ...size, lamps: list } as const; this.phone = !!o.phone; if (o.phone) { this.quick.postMessage({ ...open, boxes, quick: true } satisfies Ask, [boxes.buffer]); worker.postMessage(open satisfies Ask); } else { worker.postMessage({ ...open, boxes } satisfies Ask); this.quick.postMessage({ ...open, boxes, quick: true } satisfies Ask); }
   }
+  /** one thread for everything: its walls are sent aside only (worker.ts) */ private readonly phone: boolean;
   /** the rain's map: ask for it, and who takes it (rain.ts) */
   roofed?: (r: Roofs) => void;
   /** roofs that only the rain has to know of: low x, y, z and high x, y, z of each */
   covers(boxes: Float32Array): void { this.quick.postMessage({ do: 'covers', boxes } satisfies Ask); }
   roofs(x: number, y: number, z: number, lean: [number, number]): void { this.send({ do: 'roofs', at: [x, y, z], lean }); }
   /** (a thread that is still to get the new list gets with it what is told here) */
-  private send(q: Ask): void { if (q.do === 'round' && this.next && !this.next.boxes) this.hands(); /* (it asks by the new list's numbers) */ const told = q.do === 'boxes' || q.do === 'set'; if (q.do !== 'round' && q.do !== 'roofs' && !(told && this.next)) this.worker.postMessage(q); if (q.do !== 'bake' && !(told && this.next && !this.next.boxes)) this.quick.postMessage(q); }
+  private send(q: Ask): void { if (q.do === 'round' && this.next && !this.next.boxes) this.hands(); /* (it asks by the new list's numbers) */ const told = q.do === 'boxes' || q.do === 'set'; if (q.do !== 'round' && q.do !== 'roofs' && !(told && this.next)) this.worker.postMessage(this.phone && q.do === 'boxes' ? { do: 'boxes', where: q.where } satisfies Ask : q); if (q.do !== 'bake' && !(told && this.next && !this.next.boxes)) this.quick.postMessage(q); }
   /** the hour, the power or the walls changed: both grids are made again, one after the other */
   again(): void { this.stale = { fine: true, coarse: true }; }
   /** Other lamps, and other things in their way: a part of the city has come in or gone. Both grids are made again. The threads get the list with the next picture, and the slow one not before it has answered: on the way
@@ -187,7 +189,7 @@ export class CityLight extends THREE.Light {
   /** The same in steps (core/breath.ts). Nothing changes until what this gives back is called: then all of it does, at once. With 60,000 walls and the lamps of ten districts it took 12 to 17 ms of one picture, each time a district came or went */
   *relisted(solids: readonly Turned[], lamps: readonly Source[]): Generator<undefined, () => void> {
     const list = pack(lamps), before = this.lamps; yield; const places = (): Int32Array => { const was = new Map(this.lamps.map((l, i) => [spot(l), i])); return Int32Array.from(lamps, (l) => was.get(spot(l)) ?? -1); }, from = places(); yield;
-    const boxes = yield* uprights(solids); yield; const copy = boxes.slice(); yield; return () => { this.lists(solids, lamps, list, this.lamps === before ? from : places(), { boxes, copy }); };
+    const boxes = yield* uprights(solids); yield; const ready = this.twice(boxes); yield; return () => { this.lists(solids, lamps, list, this.lamps === before ? from : places(), ready); };
   }
   private lists(solids: readonly Turned[], lamps: readonly Source[], list: Float32Array, from: Int32Array, ready: Ready): void {
     const { burns, levels } = this, day = this.day.value as number;
@@ -196,15 +198,16 @@ export class CityLight extends THREE.Light {
     this.levels = Float32Array.from(from, (i) => levels[i] ?? 1); this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.near.few = lamps.flatMap((l, i) => (l.few ? [i] : [])); this.next = { solids, list, boxes: null, ready };
   }
   private next: { solids: readonly Turned[]; list: Float32Array; /** worked out already, for these solids */ ready?: Ready | undefined; /** once the quick thread has it */ boxes: Float32Array | null } | null = null;
+  /** (on a phone no copy: one thread gets them, once) */ private twice(boxes: Float32Array): Ready { return { boxes, copy: this.phone ? boxes : boxes.slice() }; }
   /** the list goes to the threads: once a picture, before anything is asked of them */
   private hands(): void {
     const { next, age, grids: { fine: { block: fine }, coarse: { block: coarse } } } = this; if (!next) return;
-    if (!next.boxes) { const { boxes: is, copy: boxes } = next.ready ?? twice(upright(next.solids)); next.ready = undefined; next.boxes = is; /* (a plain copy, given away: a message that copies 10 MB cost a picture 14 to 21 ms, each time a street came or went) */ this.quick.postMessage({ do: 'open', age, fine, coarse, boxes, lamps: next.list, quick: true } satisfies Ask, [boxes.buffer]); return; }
-    if (!this.busy) { this.next = null; this.worker.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list } satisfies Ask, [next.boxes.buffer]); /* (while he plays the near one comes first, with the sky of the wide one before: the wide one takes the resting thread 7 to 10 s. Under a cover nobody sees it, and two bakes are fewer than three) */ this.early = this.rests && !this.bare && this.put < 3; this.put = this.early ? this.put + 1 : 0; this.blank = !this.early; this.turn = this.early ? 'fine' : 'coarse'; this.again(); }
+    if (!next.boxes) { const { boxes: is, copy: boxes } = next.ready ?? this.twice(upright(next.solids)); next.ready = undefined; next.boxes = this.phone ? GONE : is; /* (a plain copy, given away: a message that copies 10 MB cost a picture 14 to 21 ms, each time a street came or went) */ this.quick.postMessage({ do: 'open', age, fine, coarse, boxes, lamps: next.list, quick: true } satisfies Ask, [boxes.buffer]); return; }
+    if (!this.busy) { this.next = null; if (this.phone) this.worker.postMessage({ do: 'open', age, fine, coarse, lamps: next.list } satisfies Ask); else this.worker.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list } satisfies Ask, [next.boxes.buffer]); /* (while he plays the near one comes first, with the sky of the wide one before: the wide one takes the resting thread 7 to 10 s. Under a cover nobody sees it, and two bakes are fewer than three) */ this.early = this.rests && !this.bare && this.put < 3; this.put = this.early ? this.put + 1 : 0; this.blank = !this.early; this.turn = this.early ? 'fine' : 'coarse'; this.again(); }
   }
   /** the near one was asked for before the wide one it belongs to, and is made once more after that */ private early = false; /** so many lists in a row have put the wide one off: at most three, or on a long run it never came */ private put = 0;
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
-  rebuilt(solids: readonly Turned[], where: readonly number[]): void { const { next } = this, boxes = upright(solids); this.send({ do: 'boxes', boxes, where }); if (next) { next.solids = solids; next.ready = undefined; if (next.boxes) next.boxes = boxes.slice(); /* (its own: it is given away, and the quick thread may have to be told again) */ } this.near.forget(where); this.again(); }
+  rebuilt(solids: readonly Turned[], where: readonly number[]): void { const { next } = this, boxes = upright(solids); this.send({ do: 'boxes', boxes, where }); if (next) { next.solids = solids; next.ready = undefined; if (next.boxes && !this.phone) next.boxes = boxes.slice(); /* (its own: it is given away, and the quick thread may have to be told again) */ } this.near.forget(where); this.again(); }
 
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3, dt: number, flicker?: (lamp: number) => number): void {

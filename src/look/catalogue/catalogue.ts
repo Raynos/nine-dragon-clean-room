@@ -40,6 +40,7 @@ interface Read { place: Float32Array; normal: Float32Array; at: Float32Array; ma
 /** the triangles of the light forms, for each lot of props that is being drawn, and how many numbers its full ones are */
 const lights = new WeakMap<Green, { far: number[]; full: number }>();
 
+/** ms: how long what was unpacked for a place is kept */ const TIDY = 8000;
 /** the props of one list */
 export class Props<K extends string = PropName> {
   private readonly read = new Map<string, Read>();
@@ -74,8 +75,9 @@ export class Props<K extends string = PropName> {
   }
   material(): THREE.MeshStandardNodeMaterial { return this.paint ??= propsMaterial(this.page); }
 
+  /** (while a place is laid out the same thing is asked for many times; afterwards nobody needs its loose numbers, and whoever does has them unpacked again) */ private tidies: ReturnType<typeof setTimeout> | undefined;
   private level(name: K, near: 0 | 1 | 2): Read {
-    const key = `${name} ${near}`, had = this.read.get(key); if (had) return had;
+    const key = `${name} ${near}`, had = this.read.get(key); if (!this.tidies) this.tidies = setTimeout(() => { this.tidies = undefined; this.read.clear(); }, TIDY); if (had) return had;
     const p = this.facts[name], { corners: n, triangles, v, i } = p.near[near === 2 ? p.near.length - 1 : Math.min(near, p.near.length - 1)]!, raw = new Uint8Array(n * 20), index = new Uint32Array(triangles * 3), look = new DataView(raw.buffer), k = p.reach / 32767;
     MeshoptDecoder.decodeVertexBuffer(raw, n, 20, this.bytes.subarray(v[0]!, v[0]! + v[1]!)); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(index.buffer), index.length, 4, this.bytes.subarray(i[0]!, i[0]! + i[1]!));
     const r: Read = { place: new Float32Array(n * 3), normal: new Float32Array(n * 3), at: new Float32Array(n * 2), mat: new Uint8Array(n), rough: new Uint8Array(n), open: new Uint8Array(n), metal: new Uint8Array(n), edge: new Uint8Array(n), own: new Float32Array(n * 3), index };

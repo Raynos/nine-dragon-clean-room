@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { LETS_GO, OneSound } from '../../src/one/sound';
 import { clip, LOW, SPARE } from '../../src/sound/loops';
+import { KEPT, Voices } from '../../src/talk/voice';
 
 class Unpacked {
   private readonly ears: Float32Array[]; readonly length: number; readonly numberOfChannels: number; readonly sampleRate: number;
@@ -11,7 +12,7 @@ class Unpacked {
 /** the file has two ears, 0.5 in the left one and 0.1 in the right one, and is one second long */
 const both = (rate: number): Unpacked => { const b = new Unpacked({ length: rate, numberOfChannels: 2, sampleRate: rate }); b.getChannelData(0).fill(.5); b.getChannelData(1).fill(.1); return b; };
 class Offline { constructor(_ears: number, _length: number, private readonly rate: number) {} async decodeAudioData(): Promise<Unpacked> { return both(this.rate); } }
-const param = () => ({ value: 0, cancelScheduledValues() {}, setTargetAtTime() {}, setValueAtTime() {} });
+const param = () => ({ value: 0, cancelScheduledValues() {}, setTargetAtTime() {}, setValueAtTime() {}, linearRampToValueAtTime() {} });
 function desk() {
   const now = { started: 0, stopped: 0, gone: 0 }, node = (more: object = {}) => { const n = { gain: param(), frequency: param(), connect: () => n, disconnect() { now.gone++; }, ...more }; return n; };
   return { now, ctx: { currentTime: 0, sampleRate: 48_000, decodeAudioData: async () => both(48_000), createBuffer: (n: number, length: number, sampleRate: number) => ({ ...new Unpacked({ length, numberOfChannels: n, sampleRate }), copyToChannel() {} }),
@@ -38,5 +39,16 @@ it('lets a silent loop go on a phone, and fetches it anew when it is wanted agai
     wait(LETS_GO * 2); expect(now.stopped, 'whatever is heard stays').toBe(0);
     one.beat('dark'); wait(LETS_GO - 2); expect(now.stopped).toBe(0); wait(4); expect(now.stopped > 0, phone ? 'a phone lets go' : 'a computer does not').toBe(phone);
     const was = now.started; one.beat('bucket'); wait(1); await settled(); expect(now.started > was, 'again').toBe(phone); asked = [];
+  }
+});
+it('a spoken line is as small as any other clip there', async () => {
+  const { ctx } = desk(), played: { length: number }[] = [], source = { set buffer(b: { length: number }) { played.push(b); }, connect() {}, start() {}, stop() {}, addEventListener() {} };
+  const voices = new Voices({ ...ctx, createBufferSource: () => source } as never, () => ['line.m4a'], { connect() {} } as never); SPARE.phone = true; await voices.say('q/t.l'); expect(played.map((b) => b.length)).toEqual([LOW]);
+});
+it('a phone keeps the last lines that were said, and what is ready for later; a computer keeps all', async () => {
+  const { ctx } = desk(), source = { connect() {}, start() {}, stop() {}, addEventListener() {} }, made = (): Voices => new Voices({ ...ctx, createBufferSource: () => ({ ...source }) } as never, (id) => [`${id}.m4a`], { connect() {} } as never), lines = Array.from({ length: KEPT + 2 }, (_, i) => `l${i}`);
+  for (const phone of [true, false]) {
+    SPARE.phone = phone; const v = made(); v.warm(['later']); for (const l of lines) await v.say(l); asked = [];
+    await v.say('later'); await v.say(lines.at(-1)!); expect(asked).toEqual([]); await v.say(lines[0]!); expect(asked).toEqual(phone ? ['l0.m4a'] : []);
   }
 });

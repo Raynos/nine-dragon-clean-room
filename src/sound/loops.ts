@@ -74,7 +74,7 @@ export class Loops {
  *  unpacked at LOW Hz and for one ear, a quarter of that, and a loop is held only by whoever plays it. The page says so once, before the first sound */
 export const SPARE = { phone: false };
 export const /** Hz: what sounds up to 12 kHz stays */ LOW = 24_000;
-async function unpacks(ctx: BaseAudioContext, bytes: ArrayBuffer): Promise<AudioBuffer> {
+/** (whoever keeps his clips himself, such as the spoken lines, unpacks them here too) */ export async function unpacks(ctx: BaseAudioContext, bytes: ArrayBuffer): Promise<AudioBuffer> {
   if (!SPARE.phone || typeof OfflineAudioContext === 'undefined') return ctx.decodeAudioData(bytes);
   // (what a context unpacks comes at its own rate; one for a recording can have any, and is gone right after)
   const both = await new OfflineAudioContext(1, 1, LOW).decodeAudioData(bytes), n = both.numberOfChannels; if (n < 2) return both;

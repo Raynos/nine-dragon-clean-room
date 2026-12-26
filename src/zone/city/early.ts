@@ -24,9 +24,9 @@ const fetches = async (): Promise<Begun> => {
 };
 /** What stands round him when he comes in: his own district first, then whoever else is waited for (dress.ts). Their shapes are drawn in a worker, which needs no graphics
  *  chip, and it was what he waited for longest: 3.3 of 9 s */
-function draws(told: Coming): void {
+function draws(told: Coming, city: Promise<unknown>): void {
   const at = firstAt('start', told) ?? MARKS.start?.at; if (!at) return; 
-  for (const { id } of awaited(at).filter((c) => c.open)) { void codeOf(id).catch(() => undefined); if (hasShapes(id)) void shapesOf(id, { phone: told.phone }).catch(() => undefined); /* (whoever needs them asks again, and hears of it) */ }
+  for (const { id } of awaited(at).filter((c) => c.open)) { void codeOf(id).catch(() => undefined); const shapes = (): unknown => shapesOf(id, { phone: told.phone }).catch(() => undefined); /* (on a phone the city is unpacked first: both at once were the first of its two peaks, 25 December 2026) */ if (hasShapes(id)) void (told.phone ? city.then(shapes, shapes) : shapes()); /* (whoever needs them asks again, and hears of it) */ }
 }
 /** What needs no graphics chip either, one after the other: his own head, the things of the district he comes into, the city's cells. On a first visit the page had nothing to do for 1.4 s, while the pictures of the walls
  *  came in, and began all this only then (24 December 2026). Whoever needs it asks again, and hears of what went wrong. Once the city is being opened (`takes`) that does the
@@ -45,7 +45,7 @@ function small(): void {
 export type Coming = Parameters<typeof firstAt>[1] & { phone: boolean; done?(mission: string): boolean };
 /** Once the cards are settled (district.ts): what the districts do without is taken out of it. `told`: by what name he comes, or where he stood. Ends when the first districts have their files */
 export function early(told?: Coming): Promise<void> {
-  if (on) return districtsIn; on = fetches(); on.catch(() => { on = null; }); if (told) { draws(told); small(); lays(told, on).catch(() => undefined); } void import('./open').catch(() => undefined);
+  if (on) return districtsIn; on = fetches(); on.catch(() => { on = null; }); if (told) { draws(told, on); small(); lays(told, on).catch(() => undefined); } void import('./open').catch(() => undefined);
   // (it lies in the browser's own store when it is asked for. The walking floors come later: open.ts)
   const land = landFile(now.city); if (land) void fetch(land).then((a) => a.arrayBuffer()).catch(() => undefined);
   return districtsIn;

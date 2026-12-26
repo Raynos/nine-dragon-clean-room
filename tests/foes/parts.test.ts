@@ -6,7 +6,7 @@ import { HIM } from '../../src/hero/him';
 import type { Tier } from '../../src/hero/params';
 import { headOf } from '../../src/town/shared';
 import { tailor } from '../../src/town/tailor';
-import { orderOf, partsOf, type Whose } from '../../src/yard/parts';
+import { large, orderOf, partsOf, small, type Whose } from '../../src/yard/parts';
 import * as THREE from 'three/webgpu';
 
 const meshes = (h: Hero): [string, number[]][] => (h.meshes as THREE.Mesh[]).filter((m) => m.name === 'head' || m.name === 'eyeShade').map((m) => [m.name, Array.from(m.geometry.attributes.position.array as Float32Array)]);
@@ -21,6 +21,11 @@ describe('a head made beforehand', () => {
   });
   it("the hero's is his own, and no townsman's with his numbers", () => {
     const o = orderOf(HIM, 'heroPhone'); expect(o.courier).toBe(true); expect(tailor({ ...o, courier: false }).head.geo.pos).not.toEqual(tailor(o).head.geo.pos);
+  });
+  it('waits as numbers of four bytes, and comes out as lists again: the same ones, but for what the chip rounds away as well', () => {
+    const g = { pos: [0.1, -1.75, 3], idx: [0, 70000, 2], si: [] as number[] }, kept = small(g), back = large(kept);
+    expect(kept.idx).toBeInstanceOf(Int32Array); expect(kept.pos).toBeInstanceOf(Float32Array); expect(Array.isArray(back.pos)).toBe(true);
+    expect(back.idx).toEqual(g.idx); expect(back.si).toEqual([]); expect(back.pos).toEqual(g.pos.map(Math.fround)); back.pos.push(1); expect(kept.pos.length).toBe(3);
   });
   it('without a worker there are none, and the body makes its own', async () => { expect(await partsOf(CREW[0])).toBeUndefined(); });
 });

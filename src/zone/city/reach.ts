@@ -2,7 +2,7 @@
 // so it was never missed. A phone holds two or three, the nearest: and measured by its box the district whose stair he stood on was the fourth, and he fell through it, 14 m (the Foundry's stair to Black Streets,
 // 26 December 2026; also the boards at the top of the lantern hoist and of the tower lift). So a phone measures to these boxes too:
 //
-//   reach/<city>.json   the floors that only this district holds up and that lie outside its box, as small boxes. Out of the net of ways, by BAKE=1 in tests/zone/floors-on-phones.test.ts, which fails when one is missing
+//   reach/<city>.json   the floors that only this district holds up and where he counts as in another one, or in none, as small boxes: most of them outside its box, some where two boxes lie over each other. Out of the net of ways, by BAKE=1 in tests/zone/floors-on-phones.test.ts, which fails when one is missing
 //   its `rides`         the way of a cage, from end to end: whoever rides stands on it all the way
 import now from '../../../pages/city/now.json';
 import type { Vec } from '../../core/hook';

@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { bounded } from '../../draw/bounds';
 import { SCANS, layerOf } from '../scans/scans';
+import { Corners, Triangles } from './rows';
 
 export type V3 = readonly [number, number, number];
 
@@ -36,12 +37,11 @@ const unit = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l,
 export interface Board { id: string; at: V3; right: V3; up: V3; wide: number; tall: number; glow: number }
 
 interface Done { p: Float32Array; n: Int8Array; t: Float32Array; c: Uint8Array; s: Uint8Array; r: Float32Array; index: Uint16Array | Uint32Array }
-const bytes = (from: readonly number[], times: number): Uint8Array => { const to = new Uint8Array(from.length); for (let i = 0; i < to.length; i++) to[i] = Math.min(255, Math.max(0, Math.round(from[i]! * times))); return to; };
+const byte = (v: number): number => Math.min(255, Math.max(0, Math.round(v)));
 
 export class Shape {
-  private p: number[] = []; private n: number[] = []; private t: number[] = []; private c: number[] = []; private s: number[] = []; private r: number[] = [];
-  private index: number[] = [];
-  /** The finished mesh, instead of the lists above: they take four times its memory, and a place keeps its shapes for as long as it stands. Whoever draws on after `build()` gets the lists back */
+  private readonly all = new Corners(); private readonly index = new Triangles();
+  /** The finished mesh, instead of the blocks above. Whoever draws on after `build()` gets them back */
   private done: Done | null = null;
   readonly lamps: Lamp[] = [];
   readonly panes: Pane[] = [];
@@ -80,22 +80,25 @@ export class Shape {
     if (this.done) this.opens();
     const plain = paint.scan === 'plain', layer = plain ? 255 : layerOf(paint.scan), size = plain ? 1 : SCANS[layer].metres;
     const [x, y, z] = this.move(at), [a, b, c] = this.turn(normal), [r, g, bl] = paint.tint ?? [1, 1, 1];
-    if (Number.isFinite(x + y + z)) this.p.push(x, y, z); else this.broken(at, paint); this.n.push(a, b, c);
-    if (paint.turn) this.t.push(v / size, u / size); else this.t.push(u / size, v / size);
+    const { all } = this, q = all.room(), k = all.takes(), i = k * 3, j = k * 4, l = k * 2;
+    if (Number.isFinite(x + y + z)) { q.p[i] = x; q.p[i + 1] = y; q.p[i + 2] = z; } else this.broken(at, paint);
+    q.n[j] = Math.round(a * 127); q.n[j + 1] = Math.round(b * 127); q.n[j + 2] = Math.round(c * 127);
+    q.t[l] = (paint.turn ? v : u) / size; q.t[l + 1] = (paint.turn ? u : v) / size;
     // (tints go to 2, so that a scan can be made lighter as well as darker)
-    this.c.push(r / 2, g / 2, bl / 2, paint.wet ?? 0);
-    this.s.push(layer, (paint.grime ?? .5) * 255, (this.dead ? 0 : paint.glow ?? 0) * 255, (paint.metal ?? 0) * 255);
-    this.r.push(Math.min(FAR, Math.max(0, top)), Math.min(FAR, Math.max(0, base)));
-    return this.p.length / 3 - 1;
+    q.tint[i] = r / 2; q.tint[i + 1] = g / 2; q.tint[i + 2] = bl / 2; q.c[j] = byte(r / 2 * 255); q.c[j + 1] = byte(g / 2 * 255); q.c[j + 2] = byte(bl / 2 * 255); q.c[j + 3] = byte((paint.wet ?? 0) * 255);
+    q.s[j] = layer; q.s[j + 1] = byte((paint.grime ?? .5) * 255); q.s[j + 2] = byte((this.dead ? 0 : paint.glow ?? 0) * 255); q.s[j + 3] = byte((paint.metal ?? 0) * 255);
+    q.r[l] = Math.min(FAR, Math.max(0, top)); q.r[l + 1] = Math.min(FAR, Math.max(0, base));
+    return all.length - 1;
   }
+  private corners(a: number, b: number, c: number, d?: number, e?: number, f?: number): void { this.index.add(a, b, c); if (d !== undefined) this.index.add(d, e!, f!); }
   /** One point without a place spoils the bounds of everything it is merged with, and then whole streets vanish at the picture's edge. So a test stops at the part that made it; on the
    *  page the part is named once and the point falls on the one before it, so that nothing is drawn of it */
   private broken(at: V3, paint: Paint): void {
     const e = new Error(`a part in ${paint.scan} has a point without a place (${at.join(', ')}): look for a 0/0 or a missing number in its size`); if (typeof document === 'undefined') throw e; if (!this.told) console.error(e); this.told = true;
-    const n = this.p.length; this.p.push(this.p[n - 3] ?? 0, this.p[n - 2] ?? 0, this.p[n - 1] ?? 0);
+    const { all } = this, n = all.length - 1; if (!n) return; const was = all.of(n - 1).p, i = (n - 1 - all.from) * 3, now = [was[i]!, was[i + 1]!, was[i + 2]!], b = all.of(n); b.p.set(now, (n - all.from) * 3);
   }
   private told = false;
-  tri(a: number, b: number, c: number): void { if (this.done) this.opens(); this.index.push(a, b, c); }
+  tri(a: number, b: number, c: number): void { if (this.done) this.opens(); this.corners(a, b, c); }
 
   /** Four corners, anticlockwise from outside, from the lower left. `u0, v0` in metres say where the picture starts. */
   quad(a: V3, b: V3, c: V3, d: V3, paint: Paint, o: { u0?: number; v0?: number; top?: number; base?: number; normal?: V3; /** where each corner lies on the picture (metres), instead of u0 and v0 */ uv?: readonly (readonly [number, number])[] } = {}): void {
@@ -104,7 +107,7 @@ export class Shape {
     const [A, B, C, D] = o.uv ?? [[u, v], [u + w, v], [u + w, v + h], [u, v + h]];
     const i = this.point(a, n, A![0], A![1], paint, top + h, base), j = this.point(b, n, B![0], B![1], paint, top + h, base);
     const k = this.point(c, n, C![0], C![1], paint, top, base + h), l = this.point(d, n, D![0], D![1], paint, top, base + h);
-    this.index.push(i, j, k, i, k, l);
+    this.corners(i, j, k, i, k, l);
   }
 
   /**
@@ -128,7 +131,7 @@ export class Shape {
       const w = (q: V3, v: number): V3 => { const r = [...q] as [number, number, number]; r[axis] = v; return r; };
       const i = f(...w(a, from), na), j = f(...w(a, to), na), k = f(...w(c, to), nc), l = f(...w(c, from), nc);
       const face = cross(sub(w(a, to), w(a, from)), sub(w(c, to), w(a, from))), out: V3 = [na[0] + nc[0], na[1] + nc[1], na[2] + nc[2]];
-      if (face[0] * out[0] + face[1] * out[1] + face[2] * out[2] > 0) this.index.push(i, j, k, i, k, l); else this.index.push(i, k, j, i, l, k);
+      if (face[0] * out[0] + face[1] * out[1] + face[2] * out[2] > 0) this.corners(i, j, k, i, k, l); else this.corners(i, k, j, i, l, k);
     };
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) band([0, sy < 0 ? y + b : Y - b, 0].map((v, i) => i === 0 ? (sx < 0 ? x : X) : v) as unknown as V3, [sx < 0 ? x + b : X - b, sy < 0 ? y : Y, 0], [sx, 0, 0], [0, sy, 0], 2, z + b, Z - b);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) band([sx < 0 ? x : X, 0, sz < 0 ? z + b : Z - b], [sx < 0 ? x + b : X - b, 0, sz < 0 ? z : Z], [sx, 0, 0], [0, 0, sz], 1, y + b, Y - b);
@@ -137,7 +140,7 @@ export class Shape {
     if (b >= .02) for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
       if (+skip.includes(sx < 0 ? 'x' : 'X') + +skip.includes(sy < 0 ? 'y' : 'Y') + +skip.includes(sz < 0 ? 'z' : 'Z') > 1) continue;
       const px = sx < 0 ? x + b : X - b, py = sy < 0 ? y + b : Y - b, pz = sz < 0 ? z + b : Z - b, i = f(sx < 0 ? x : X, py, pz, [sx, 0, 0]), j = f(px, sy < 0 ? y : Y, pz, [0, sy, 0]), k = f(px, py, sz < 0 ? z : Z, [0, 0, sz]);
-      if (sx * sy * sz > 0) this.index.push(i, j, k); else this.index.push(i, k, j);
+      if (sx * sy * sz > 0) this.corners(i, j, k); else this.corners(i, k, j);
     }
   }
 
@@ -179,7 +182,7 @@ export class Shape {
         const e = edge(j), mean = (p: [number, number], q: [number, number]): [number, number] => { const l = Math.hypot(p[0] + q[0], p[1] + q[1]) || 1; return [(p[0] + q[0]) / l, (p[1] + q[1]) / l]; };
         const ea = o.soft ? mean(edge(j - 1), e) : e, eb = o.soft ? mean(e, edge(j + 1)) : e;
         const p = put(i, j, ea, run, round, high - a[1]), q = put(next, j, ea, run + long, round, high - a[1]), r = put(next, j + 1, eb, run + long, round + w, high - b[1]), s = put(i, j + 1, eb, run, round + w, high - b[1]);
-        if (side > 0) this.index.push(p, q, r, p, r, s); else this.index.push(p, r, q, p, s, r);
+        if (side > 0) this.corners(p, q, r, p, r, s); else this.corners(p, r, q, p, s, r);
         round += w;
       }
       run += long;
@@ -187,7 +190,7 @@ export class Shape {
     if (o.ends && closed && !o.loop) for (const [i, way] of [[0, -1], [n - 1, 1]] as const) {
       const { out, up } = frames[i], dir = unit(cross(up, out)), base = section.map((q) => { const c = line[i];
         return this.point([c[0] + out[0] * q[0] + up[0] * q[1], c[1] + out[1] * q[0] + up[1] * q[1], c[2] + out[2] * q[0] + up[2] * q[1]], [dir[0] * way, dir[1] * way, dir[2] * way], q[0], q[1], paint); });
-      for (let j = 1; j < m - 1; j++) if ((way > 0) === (side > 0)) this.index.push(base[0], base[j + 1], base[j]); else this.index.push(base[0], base[j], base[j + 1]);
+      for (let j = 1; j < m - 1; j++) if ((way > 0) === (side > 0)) this.corners(base[0], base[j + 1], base[j]); else this.corners(base[0], base[j], base[j + 1]);
     }
   }
 
@@ -201,15 +204,15 @@ export class Shape {
   repaint(from: number, how: (scan: string, tint: readonly [number, number, number], at: V3) => { scan?: string; tint?: readonly [number, number, number]; grime?: number; wet?: number } | null): void {
     if (this.done) this.opens();
     for (let i = from; i < this.points; i++) {
-      const layer = this.s[i * 4]!, old = layer === 255 ? 'plain' : SCANS[layer]!.id, q = how(old, [this.c[i * 4]! * 2, this.c[i * 4 + 1]! * 2, this.c[i * 4 + 2]! * 2], [this.p[i * 3]!, this.p[i * 3 + 1]!, this.p[i * 3 + 2]!]); if (!q) continue;
-      if (q.scan && q.scan !== old && layer !== 255) { const to = layerOf(q.scan), k = SCANS[layer]!.metres / SCANS[to]!.metres; this.s[i * 4] = to; this.t[i * 2]! *= k; this.t[i * 2 + 1]! *= k; }
-      if (q.tint) for (let c = 0; c < 3; c++) this.c[i * 4 + c] = q.tint[c]! / 2;
-      if (q.wet !== undefined) this.c[i * 4 + 3] = q.wet; if (q.grime !== undefined) this.s[i * 4 + 1] = q.grime * 255;
+      const { all } = this, b = all.of(i), at = i - all.from, x = at * 3, y = at * 4, z = at * 2, layer = b.s[y]!, old = layer === 255 ? 'plain' : SCANS[layer]!.id, q = how(old, [b.tint[x]! * 2, b.tint[x + 1]! * 2, b.tint[x + 2]! * 2], [b.p[x]!, b.p[x + 1]!, b.p[x + 2]!]); if (!q) continue;
+      if (q.scan && q.scan !== old && layer !== 255) { const to = layerOf(q.scan), k = SCANS[layer]!.metres / SCANS[to]!.metres; b.s[y] = to; b.t[z]! *= k; b.t[z + 1]! *= k; }
+      if (q.tint) for (let c = 0; c < 3; c++) { b.c[y + c] = byte(q.tint[c]! / 2 * 255); b.tint[x + c] = q.tint[c]! / 2; }
+      if (q.wet !== undefined) b.c[y + 3] = byte(q.wet * 255); if (q.grime !== undefined) b.s[y + 1] = byte(q.grime * 255);
     }
   }
   /** every triangle there is, by its corners */
-  each(f: (a: V3, b: V3, c: V3) => void): void { const p: ArrayLike<number> = this.done ? this.done.p : this.p, index: ArrayLike<number> = this.done ? this.done.index : this.index, at = (i: number): V3 => [p[i * 3]!, p[i * 3 + 1]!, p[i * 3 + 2]!]; for (let i = 0; i < index.length; i += 3) f(at(index[i]!), at(index[i + 1]!), at(index[i + 2]!)); }
-  get points(): number { return (this.done ? this.done.p : this.p).length / 3; }
+  each(f: (a: V3, b: V3, c: V3) => void): void { const { done, all, index } = this, of = (i: number): number => (done ? done.index[i]! : index.at(i)), at = (i: number): V3 => (done ? [done.p[i * 3]!, done.p[i * 3 + 1]!, done.p[i * 3 + 2]!] : ((b, k): V3 => [b.p[k]!, b.p[k + 1]!, b.p[k + 2]!])(all.of(i), (i - all.from) * 3)), n = (done ? done.index : index).length; for (let i = 0; i < n; i += 3) f(at(of(i)), at(of(i + 1)), at(of(i + 2))); }
+  get points(): number { return this.done ? this.done.p.length / 3 : this.all.length; }
 
   /** The first geometry shares its arrays with the shape, a later one gets copies: so whoever changes a geometry builds its shape only once */
   build(): THREE.BufferGeometry {
@@ -226,13 +229,12 @@ export class Shape {
     return g;
   }
   private closes(): Done {
-    const { p, t, c, s, r, index } = this, count = p.length / 3, n = new Int8Array(count * 4); for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) n[i * 4 + k] = Math.round(this.n[i * 3 + k]! * 127);
-    const d: Done = { p: Float32Array.from(p), n, t: Float32Array.from(t), c: bytes(c, 255), s: bytes(s, 1), r: Float32Array.from(r), index: count > 65535 ? Uint32Array.from(index) : Uint16Array.from(index) };
-    this.p = []; this.n = []; this.t = []; this.c = []; this.s = []; this.r = []; this.index = []; return d;
+    const { all, index } = this, n = all.length, d: Done = { p: all.joins('p', new Float32Array(n * 3)), n: all.joins('n', new Int8Array(n * 4)), t: all.joins('t', new Float32Array(n * 2)), c: all.joins('c', new Uint8Array(n * 4)), s: all.joins('s', new Uint8Array(n * 4)), r: all.joins('r', new Float32Array(n * 2)), index: index.joins(n > 65535 ? new Uint32Array(index.length) : new Uint16Array(index.length)) };
+    all.clears(); return d;
   }
   private opens(): void {
-    const d = this.done!, count = d.p.length / 3; this.done = null;
-    this.p = Array.from(d.p); this.t = Array.from(d.t); this.r = Array.from(d.r); this.s = Array.from(d.s); this.c = Array.from(d.c, (v) => v / 255); this.index = Array.from(d.index);
-    this.n = []; for (let i = 0; i < count; i++) this.n.push(d.n[i * 4]! / 127, d.n[i * 4 + 1]! / 127, d.n[i * 4 + 2]! / 127);
+    const d = this.done!, { all, index } = this, n = d.p.length / 3; this.done = null;
+    for (let k = 0; k < n; k++) { const b = all.room(), i = all.takes(); b.p.set(d.p.subarray(k * 3, k * 3 + 3), i * 3); b.n.set(d.n.subarray(k * 4, k * 4 + 4), i * 4); b.t.set(d.t.subarray(k * 2, k * 2 + 2), i * 2); b.c.set(d.c.subarray(k * 4, k * 4 + 4), i * 4); b.s.set(d.s.subarray(k * 4, k * 4 + 4), i * 4); b.r.set(d.r.subarray(k * 2, k * 2 + 2), i * 2); for (let c = 0; c < 3; c++) b.tint[i * 3 + c] = d.c[k * 4 + c]! / 255; }
+    for (let i = 0; i < d.index.length; i += 3) index.add(d.index[i]!, d.index[i + 1]!, d.index[i + 2]!);
   }
 }

@@ -1,0 +1,421 @@
+{
+ "bell-round": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "bird-market": [
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "black-streets": [
+  "backs.bin",
+  "backs.ktx2",
+  "black.bin",
+  "black.ktx2",
+  "home.bin",
+  "kitchen-street.bin",
+  "kitchen-street.ktx2",
+  "lane.bin",
+  "lane.ktx2",
+  "left.bin",
+  "left.ktx2",
+  "new-tower.bin",
+  "red-door-homes.bin"
+ ],
+ "black-streets-west": [
+  "drowned-market.bin",
+  "drowned-market.ktx2",
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "boat-yards": [
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "carousel-yard": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "casting-floor": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "chess-yard": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "cloud-gardens": [
+  "finds.bin",
+  "fronts.bin",
+  "garden.bin",
+  "garden.ktx2",
+  "hanging-village.bin",
+  "hanging-village.ktx2",
+  "pond.bin",
+  "pond.ktx2",
+  "square.bin"
+ ],
+ "coffin-river": [
+  "mourning.bin",
+  "station-road.bin",
+  "station-road.ktx2",
+  "temple-street.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "coffin-row": [
+  "coffin-row.bin",
+  "coffin-row.ktx2",
+  "market.bin",
+  "market.ktx2",
+  "workshop.bin",
+  "workshop.ktx2"
+ ],
+ "coffin-wall": [
+  "mourning.bin",
+  "station-road.bin",
+  "station-road.ktx2",
+  "temple-street.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "dam-gardens": [
+  "garden.bin",
+  "garden.ktx2",
+  "hanging-village.bin",
+  "hanging-village.ktx2",
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "dam-meadow": [
+  "drowned-market.bin",
+  "drowned-market.ktx2",
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "door-room": [
+  "new-tower.bin"
+ ],
+ "dragon-gate": [
+  "few/square-roofs.bin",
+  "few/square.bin",
+  "finds.ktx2",
+  "fronts.ktx2",
+  "games.bin",
+  "games.ktx2",
+  "home.ktx2",
+  "luggage.bin",
+  "luggage.ktx2",
+  "new-tower.ktx2",
+  "red-door-homes.ktx2",
+  "roofs.ktx2",
+  "square.ktx2"
+ ],
+ "drowned-market": [
+  "drowned-market.bin",
+  "drowned-market.ktx2",
+  "red-door-theatre.bin",
+  "red-door-theatre.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "east-bridge": [
+  "garden.bin",
+  "garden.ktx2",
+  "white-wards.bin",
+  "white-wards.ktx2"
+ ],
+ "east-stairs": [
+  "landing.bin",
+  "landing.ktx2"
+ ],
+ "engine-row": [
+  "keeper.bin",
+  "keeper.ktx2"
+ ],
+ "first-station": [
+  "first-station.bin",
+  "first-station.ktx2",
+  "kitchen-street.bin",
+  "kitchen-street.ktx2",
+  "store.bin",
+  "store.ktx2"
+ ],
+ "floating-market": [
+  "drowned-market.bin",
+  "drowned-market.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "foundry": [
+  "foundry.bin",
+  "foundry.ktx2",
+  "slag.bin",
+  "slag.ktx2"
+ ],
+ "foundry-homes": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "foundry-stair": [
+  "landing.bin",
+  "landing.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "four-towers": [
+  "ballroom.bin",
+  "ballroom.ktx2"
+ ],
+ "gold-street": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "goodnight-bridge": [
+  "bridge.bin",
+  "bridge.ktx2",
+  "hanging-village.bin",
+  "hanging-village.ktx2",
+  "home.bin",
+  "lane.bin",
+  "lane.ktx2",
+  "market.bin",
+  "market.ktx2",
+  "posters.bin",
+  "posters.ktx2",
+  "red-door-street.bin",
+  "red-door-street.ktx2",
+  "red-door-theatre.bin",
+  "red-door-theatre.ktx2",
+  "stage.bin",
+  "stage.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "goodnight-bridge-east": [
+  "bridge.bin",
+  "bridge.ktx2",
+  "hanging-village.bin",
+  "hanging-village.ktx2",
+  "lane.bin",
+  "lane.ktx2",
+  "posters.bin",
+  "posters.ktx2",
+  "red-door-theatre.bin",
+  "red-door-theatre.ktx2",
+  "stage.bin",
+  "stage.ktx2"
+ ],
+ "goodnight-bridge-end": [
+  "bridge.bin",
+  "bridge.ktx2",
+  "hanging-village.bin",
+  "hanging-village.ktx2",
+  "lane.bin",
+  "lane.ktx2",
+  "market.bin",
+  "market.ktx2",
+  "red-door-street.bin",
+  "red-door-street.ktx2",
+  "red-door-theatre.bin",
+  "red-door-theatre.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "goodnight-bridge-west": [
+  "bridge.bin",
+  "bridge.ktx2",
+  "hanging-village.bin",
+  "hanging-village.ktx2",
+  "lane.bin",
+  "lane.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "gorge-lift": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "hanging-galleries": [
+  "moving.bin",
+  "moving.ktx2"
+ ],
+ "hanging-village": [
+  "hanging-village.bin",
+  "hanging-village.ktx2"
+ ],
+ "hum-stair": [
+  "station-road.bin",
+  "station-road.ktx2",
+  "station.bin",
+  "station.ktx2"
+ ],
+ "hum-street": [
+  "hum-street.bin",
+  "hum-street.ktx2",
+  "roofs.bin",
+  "workshop.bin",
+  "workshop.ktx2"
+ ],
+ "ice-yard": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "kitchen-line": [
+  "fronts.bin",
+  "kitchen-line.bin",
+  "kitchen-line.ktx2",
+  "kitchen-street.bin",
+  "kitchen-street.ktx2",
+  "posters.bin",
+  "posters.ktx2",
+  "station.bin",
+  "station.ktx2"
+ ],
+ "kitchen-line-arm": [
+  "kitchen-line.bin",
+  "kitchen-line.ktx2",
+  "market.bin",
+  "market.ktx2",
+  "red-door-street.bin",
+  "red-door-street.ktx2",
+  "station.bin",
+  "station.ktx2"
+ ],
+ "kite-fall": [
+  "kite-roofs.bin",
+  "kite-roofs.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "kite-lift": [
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "kite-makers": [
+  "kite-roofs.bin",
+  "kite-roofs.ktx2",
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "kite-roofs": [
+  "hanging-village.bin",
+  "hanging-village.ktx2",
+  "kite-roofs.bin",
+  "kite-roofs.ktx2",
+  "posters.bin",
+  "posters.ktx2",
+  "roofs.bin"
+ ],
+ "lantern-hoist": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "lantern-terrace": [
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "lantern-yard": [
+  "kite-roofs.bin",
+  "kite-roofs.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "last-roof": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "letter-walk": [
+  "moving.bin",
+  "moving.ktx2"
+ ],
+ "low-bridge": [
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "low-road": [
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "night-market": [
+  "few/hall.bin",
+  "lane.ktx2",
+  "market.bin",
+  "market.ktx2",
+  "night-market.ktx2"
+ ],
+ "radio-lane": [
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "red-door": [
+  "lane.bin",
+  "lane.ktx2",
+  "market.bin",
+  "market.ktx2",
+  "posters.bin",
+  "posters.ktx2",
+  "red-door-homes.bin",
+  "red-door-street.bin",
+  "red-door-street.ktx2",
+  "red-door-theatre.bin",
+  "red-door-theatre.ktx2"
+ ],
+ "shutter-street": [
+  "lane.bin",
+  "lane.ktx2",
+  "station-road.bin",
+  "station-road.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "temple-street": [
+  "temple-street.bin",
+  "temple-street.ktx2",
+  "yard.bin",
+  "yard.ktx2"
+ ],
+ "the-well": [
+  "few/well.bin",
+  "kitchen-street.ktx2",
+  "night-market.ktx2",
+  "well.bin",
+  "well.ktx2",
+  "west-market.bin",
+  "west-market.ktx2"
+ ],
+ "west-market": [
+  "home.bin",
+  "lane.bin",
+  "lane.ktx2",
+  "market.bin",
+  "market.ktx2",
+  "new-tower.bin",
+  "red-door-street.bin",
+  "red-door-street.ktx2",
+  "west-market.bin",
+  "west-market.ktx2",
+  "workshop.bin",
+  "workshop.ktx2"
+ ]
+}

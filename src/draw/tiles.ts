@@ -16,22 +16,24 @@ export function tilesOf(geometry: THREE.BufferGeometry, size: number): THREE.Buf
     if (x < min[0]!) min[0] = x; if (x > max[0]!) max[0] = x; if (z < min[1]!) min[1] = z; if (z > max[1]!) max[1] = z;
   }
   const [wide, deep] = [0, 1].map((k) => Math.max(1, Math.round((max[k]! - min[k]!) / size)) || 1) as [number, number]; if (wide * deep === 1) return [geometry];
-  const at = (v: number, k: 0 | 1, of: number): number => Math.min(of - 1, Math.max(0, Math.floor((v - min[k]!) / (max[k]! - min[k]! || 1) * of))) || 0, tiles = new Map<number, number[]>();
-  for (let t = 0; t < n; t++) { const key = at(xs[t]!, 0, wide) * deep + at(zs[t]!, 1, deep), mine = tiles.get(key), i = t * 3; if (mine) mine.push(index[i]!, index[i + 1]!, index[i + 2]!); else tiles.set(key, [index[i]!, index[i + 1]!, index[i + 2]!]); }
-  return parted(geometry, [...tiles.values()]);
+  const at = (v: number, k: 0 | 1, of: number): number => Math.min(of - 1, Math.max(0, Math.floor((v - min[k]!) / (max[k]! - min[k]! || 1) * of))) || 0, key = (t: number): number => at(xs[t]!, 0, wide) * deep + at(zs[t]!, 1, deep), full = new Map<number, number>();
+  /* (counted first: lists that grow took more room than the geometry itself) */ for (let t = 0; t < n; t++) { const k = key(t); full.set(k, (full.get(k) ?? 0) + 3); } if (full.size < 2) return [geometry];
+  const tiles = new Map([...full].map(([k, many]) => [k, { corners: new Uint32Array(many), used: 0 }])); for (let t = 0; t < n; t++) { const mine = tiles.get(key(t))!; for (let k = 0; k < 3; k++) mine.corners[mine.used++] = index[t * 3 + k]!; }
+  return parted(geometry, [...tiles.values()].map((t) => t.corners));
 }
-/** One geometry as several: for each list the triangles it names, by their corners. All of it in one list: the geometry as it is */
-export function parted(geometry: THREE.BufferGeometry, lists: readonly number[][]): THREE.BufferGeometry[] {
+/** One geometry as several: for each list the triangles it names, by their corners. All of it in one list: the geometry as it is. (A list of numbers of its own, a Uint32Array, is used up) */
+export function parted(geometry: THREE.BufferGeometry, lists: readonly (readonly number[] | Uint32Array)[]): THREE.BufferGeometry[] {
   if (lists.length < 2) return [geometry];
-  const own = new Int32Array(geometry.attributes.position!.count);
+  const place = geometry.attributes.position!, own = new Int32Array(place.count), old = new Uint32Array(place.count);
   return lists.map((corners) => {
-    own.fill(-1); const old: number[] = [], next = corners.map((v) => { if (own[v]! < 0) { own[v] = old.length; old.push(v); } return own[v]!; }), out = new THREE.BufferGeometry();
+    const next = corners instanceof Uint32Array ? corners : Uint32Array.from(corners);
+    own.fill(-1); let many = 0; for (let i = 0; i < next.length; i++) { const v = next[i]!; if (own[v]! < 0) { own[v] = many; old[many++] = v; } next[i] = own[v]!; } const out = new THREE.BufferGeometry();
     for (const [name, attribute] of Object.entries(geometry.attributes)) {
-      const from = attribute as THREE.BufferAttribute, n = from.itemSize, was = from.array, now = new (was.constructor as new (length: number) => typeof was)(old.length * n);
-      old.forEach((v, i) => { for (let k = 0; k < n; k++) now[i * n + k] = was[v * n + k]!; });
+      const from = attribute as THREE.BufferAttribute, n = from.itemSize, was = from.array, now = new (was.constructor as new (length: number) => typeof was)(many * n);
+      for (let i = 0; i < many; i++) for (let k = 0; k < n; k++) now[i * n + k] = was[old[i]! * n + k]!;
       out.setAttribute(name, new THREE.BufferAttribute(now, n, from.normalized));
     }
-    out.setIndex(new THREE.BufferAttribute(old.length > 65535 ? new Uint32Array(next) : new Uint16Array(next), 1)); return out;
+    out.setIndex(new THREE.BufferAttribute(many > 65535 ? next : new Uint16Array(next), 1)); return out;
   });
 }
 /** Cut by storeys, each from one of these heights up to the next, so that a square of the one below is not drawn for whoever walks over it */

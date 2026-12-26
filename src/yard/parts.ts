@@ -33,7 +33,11 @@ export function orderOf({ params, seed, outfit }: Whose, tier: Tier, covered = f
 
 let hands: Tailoring[] | null = null, turn = 0;
 /** (his moves are held as what they are, some points that go somewhere: whole tables of every point were 46 MB of the page round West Market, and each man had a copy of his own besides, 24 December 2026) */
-interface Kept { m: Made; face: THREE.Texture; morphs: Few[]; normals: Few[] | null }
+interface Kept { /** its head's lists are `few` bytes here: see `small` */ m: Made; face: THREE.Texture; morphs: Few[]; normals: Few[] | null }
+/** A head as it waits for the next man of its role: four bytes a number, which is what it has on the chip. As a list out of a worker each took 16, some 15 MB at the square (25 December 2026) */
+export const small = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, (v as number[]).every((n) => Number.isInteger(n) && Math.abs(n) < 2 ** 31) ? Int32Array.from(v as number[]) : Float32Array.from(v as number[])])) as T;
+/** and as lists again, his own: create() goes on writing into them */
+export const large = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, Array.from(v as ArrayLike<number>)])) as T;
 const made = new Map<string, Promise<Kept | undefined>>();
 /** Undefined: there is no worker here, or it could not. create() then makes them itself, as it always has */
 export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): Promise<Parts | undefined> {
@@ -45,14 +49,14 @@ export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): 
       did('people');
       if (!m.face) return undefined;
       const face = new THREE.Texture(m.face as unknown as HTMLImageElement); face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = true;
-      const few = (all: readonly Float32Array[], least: number): Few[] => all.map((x) => new Few(x, least)), { head } = m, morphs = few(head.morphs, LEAST), normals = head.normals ? few(head.normals, TURNS) : null; head.morphs = []; head.normals = null;
+      const few = (all: readonly Float32Array[], least: number): Few[] => all.map((x) => new Few(x, least)), { head } = m, morphs = few(head.morphs, LEAST), normals = head.normals ? few(head.normals, TURNS) : null; head.morphs = []; head.normals = null; head.geo = small(head.geo); if (head.shade) head.shade = small(head.shade);
       return { m, face, morphs, normals };
     }).catch((e: unknown) => { console.warn('a head is made on the page, not in a worker:', e); return undefined; }));
   }
   const all = await had; if (!all) return undefined; /* (his body is made of them next, in one go: 15 to 40 ms) */ await free();
   // (two men of one role share the painted face, and each has his own head)
-  const { m: { head }, morphs, normals } = all, cut = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, (v as number[]).slice()])) as T;
-  return { face: all.face, head: { ...headOf({ ...all.m, head: { ...head, geo: cut(head.geo), shade: head.shade && cut(head.shade), marks: { ...head.marks } } }), /* (nobody changes these) */ morphs, morphNormals: normals } };
+  const { m: { head }, morphs, normals } = all;
+  return { face: all.face, head: { ...headOf({ ...all.m, head: { ...head, geo: large(head.geo), shade: head.shade && large(head.shade), marks: { ...head.marks } } }), /* (nobody changes these) */ morphs, morphNormals: normals } };
 }
 /** the hero's own. `covered`: he gets his finished head afterwards */
 export const heroParts = (tier: Tier = 'hero', covered = true): Promise<Parts | undefined> => partsOf(HIM, tier, covered);

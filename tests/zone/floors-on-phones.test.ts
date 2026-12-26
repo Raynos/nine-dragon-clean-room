@@ -16,9 +16,9 @@ import { builtCity, type Packed } from '../../src/page/city-file';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
 import { bodiesOf, hollows } from '../../src/zone/city/bodies';
-import { away, CARDS, EVERY, FIRST, NEAR, settle, spread, type Asked, type Box, type Card } from '../../src/zone/city/district';
+import { away, CARDS, EVERY, FIRST, NEAR, settle, spread, whose, type Asked, type Box, type Card } from '../../src/zone/city/district';
 import { Dress } from '../../src/zone/city/dress';
-import { hallAt, tooMuch } from '../../src/zone/city/held-back';
+import { hallAt, Held, onFoot } from '../../src/zone/city/held-back';
 import { unpackLand } from '../../src/zone/city/land';
 import { carried, Needs, needs, off } from '../../src/zone/city/reach';
 import { roofSolids, type RoofRow } from '../../src/zone/city/roofs';
@@ -64,21 +64,20 @@ beforeAll(async () => {
 }, 900_000);
 
 const eyeOf = (p: Vec): Vec => ({ x: p.x, y: p.y + 1.7, z: p.z }), volume = ({ min, max }: Box): number => (max.x - min.x + 1) * (max.y - min.y + 1) * (max.z - min.z + 1), round = (a: Box, b: Box): Box => ({ min: { x: Math.min(a.min.x, b.min.x), y: Math.min(a.min.y, b.min.y), z: Math.min(a.min.z, b.min.z) }, max: { x: Math.max(a.max.x, b.max.x), y: Math.max(a.max.y, b.max.y), z: Math.max(a.max.z, b.max.z) } });
-/** m out of its box from which on a floor is written down: what is nearer comes by the box */ const OUT = 4;
 /** as few boxes as hold these floors without much empty air: of a stair one for each few metres */
 function boxes(at: readonly Vec[]): Box[] {
   const by = new Map<string, Box>(); for (const p of at) { const k = [p.x, p.y, p.z].map((v) => Math.floor(v / 4)).join(), one = { min: { ...p }, max: { ...p } }, was = by.get(k); by.set(k, was ? round(was, one) : one); }
   const l = [...by.values()]; for (let more = true; more;) { more = false; for (let i = 0; i < l.length; i++) for (let k = l.length - 1; k > i; k--) { const both = round(l[i]!, l[k]!); if (volume(both) <= 1.25 * (volume(l[i]!) + volume(l[k]!))) { l[i] = both; l.splice(k, 1); more = true; } } } return l;
 }
 test.runIf(process.env.BAKE)('which floors a district lays down outside its box', () => {
-  const by = new Map<string, Vec[]>(); holds.forEach((h, n) => { if (city[n]) return; const p = floor(n), far = [...h].filter((id) => away(eyeOf(p), CARDS.find((c) => c.id === id)!.box) > OUT); if (far.length === h.size) for (const id of far) by.set(id, [...by.get(id) ?? [], p]); });
+  const by = new Map<string, Vec[]>(); holds.forEach((h, n) => { if (city[n]) return; const p = floor(n), own = whose(p, null)?.id; if (own !== undefined && h.has(own)) return; for (const id of h) { const l = by.get(id); if (l) l.push(p); else by.set(id, [p]); } });
   const f = (v: number): number => Math.floor(v * 10) / 10, c = (v: number): number => Math.ceil(v * 10) / 10, rows = [...by].sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, l]) => `  "${id}": [${boxes(l).map(({ min, max }) => JSON.stringify([f(min.x), f(min.y), f(min.z), c(max.x), c(max.y + 2), c(max.z)])).join(', ')}]`);
   writeFileSync(`src/zone/city/reach/${now.city}.json`, `{\n${rows.join(',\n')}\n}\n`);
 });
 
 /** Who doesn't stand there on a phone. `full`: all the others round him are in already, as when he comes on foot, and count as nearer for it; or else nobody is in yet, as when he is put there */
 function missing(eye: Vec, his: ReadonlySet<string>, full: boolean): Set<string> {
-  const hall = new Set(hallAt(CARDS, eye, null)?.closed?.hides), now_ = needs(CARDS, { ...eye, y: eye.y - 1.7 }, null), l = CARDS.flatMap((c) => { const d = now_.has(c.id) ? 0 : off(eye, c); return hall.has(c.id) || d > NEAR ? [] : [{ id: c.id, d, in: full && !his.has(c.id) }]; }), o = tooMuch(l); for (const c of CARDS) if (!l.some((n) => n.id === c.id)) o.add(c.id); return o;
+  const hall = new Set(hallAt(CARDS, eye, null)?.closed?.hides), now_ = needs(CARDS, { ...eye, y: eye.y - 1.7 }, null), l = CARDS.flatMap((c) => { const d = now_.has(c.id) ? 0 : off(eye, c); return hall.has(c.id) || d > NEAR ? [] : [{ id: c.id, d, t: onFoot(c, eye).d / 4, own: now_.has(c.id), in: full && !his.has(c.id) }]; }), o = new Held().out(l, 0); for (const c of CARDS) if (!l.some((n) => n.id === c.id)) o.add(c.id); return o;
 }
 test.skipIf(process.env.BAKE)('on a phone every floor that only a district holds up is there when he stands on it', () => {
   const bad = new Map<string, { n: number; at: Vec }>();
@@ -97,7 +96,7 @@ test('whoever rides keeps the district whose cage it is until he is off, whereve
   expect(n.now(CARDS, foot, null, c.id).has(c.id)).toBe(true); expect(n.now(CARDS, far, null, c.id).has(c.id)).toBe(true); expect(n.now(CARDS, far, null, null).has(c.id)).toBe(false);
 });
 /** as much of the dress as is needed to ask who is held back */
-const dressed = (o: object): { to: Vec | null; seconds: number; away: Set<string>; heldBack(e: Vec): void; arrives(e: Vec): void } => Object.assign(Object.create(Dress.prototype) as object, { cards: CARDS, all: new Map(), needs: new Set(), under: new Needs(), hall: null, away: new Set(), bytes: new Map(), weighedAt: new Map(), seconds: 5, till: 60, dark: false, to: null, busy: true, ...o }) as never;
+const dressed = (o: object): { to: Vec | null; seconds: number; away: Set<string>; heldBack(e: Vec): void; arrives(e: Vec): void } => Object.assign(Object.create(Dress.prototype) as object, { cards: CARDS, all: new Map(), needs: new Set(), under: new Needs(), hall: null, away: new Set(), bytes: new Map(), weighedAt: new Map(), held: new Held(), files: { tick() {} }, heads: { x: 0, z: 0 }, stood: null, on: null, seconds: 5, till: 60, dark: false, to: null, busy: true, ...o }) as never;
 const TOP = { x: -42, y: 250.1, z: 155.5 }, BESIDE_IT = { x: -42, y: 251.7, z: 142.5 }, city_ = (phone: boolean, covered = (): boolean => false): object => ({ phone, covered, camera: new THREE.PerspectiveCamera(), game: () => null });
 test('put somewhere near on a phone, whoever carries that floor stays until he is there', () => {
   const d = dressed({ to: TOP, all: new Map([['lantern-hoist', 'comes']]), city: city_(true) }); d.arrives(BESIDE_IT); expect(d.to, '13 m off').toBe(TOP); d.heldBack(BESIDE_IT); expect(d.away.has('lantern-hoist')).toBe(false); expect(CARDS.filter((c) => !d.away.has(c.id) && off(BESIDE_IT, c) < NEAR && !/gates|skyline/.test(c.id)).length, 'and not everybody else comes').toBeLessThan(6);

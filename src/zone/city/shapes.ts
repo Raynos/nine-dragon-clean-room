@@ -63,11 +63,12 @@ export function apart(look: Drawn['look']): { walls: THREE.BufferGeometry; name:
   const [name, first] = Object.entries(look.shapes)[0] ?? []; if (!look.near?.triangles || !first?.triangles) return null; const near = look.near.build(), { stay, go } = lasting(near, NEAR); if (!stay.length || !go.length) return null;
   const [large, small] = parted(near, [stay, go]) as [THREE.BufferGeometry, THREE.BufferGeometry], walls = mergeGeometries([first.build(), large]); return walls ? { walls, name: name!, small } : null;
 }
-/** what the worker sends: arrays only */
+/** what the worker sends: arrays only. One shape after the other, and what is packed is let go before the next is: `look` has none of them left afterwards */
 export function pack({ look, prints, loose = [], kept = {}, ...rest }: Drawn): Packed {
   const two = apart(look), made = (kind: Kind, name: string, s: Shape): THREE.BufferGeometry => (two && kind === 'near' ? two.small : two && kind === 'shapes' && name === two.name ? two.walls : s.build());
   const one = (kind: Kind, name: string, s: Shape): Cut => ({ kind, name, triangles: two && (kind === 'near' || (kind === 'shapes' && name === two.name)) ? made(kind, name, s).index!.count / 3 : s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, tiles: s.triangles ? (kind === 'near' ? smalls(made(kind, name, s), rest.floors) : tiled(made(kind, name, s), sizeOf(kind))).map(plain) : [] });
-  return { cut: [...Object.entries(look.shapes).map(([name, s]) => one('shapes', name, s)), ...REST.flatMap((k) => (look[k] ? [one(k, k, look[k] as Shape)] : []))], rest, lens: look.lens, prints: prints.map(({ name, at }) => ({ name, at: at.toArray() })),
+  const takes = (from: object, name: string): Shape => { const all = from as Record<string, Shape>, s = all[name]!; delete all[name]; return s; };
+  return { cut: [...Object.keys(look.shapes).map((name) => one('shapes', name, takes(look.shapes, name))), ...REST.flatMap((k) => (look[k] ? [one(k, k, takes(look, k))] : []))], rest, lens: look.lens, prints: prints.map(({ name, at }) => ({ name, at: at.toArray() })),
     loose: loose.map(({ name, shape: s }) => ({ name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, g: plain(s.build()) })), kept: Object.entries(kept).map(([name, { g, parts }]) => ({ name, g: plain(g), parts })) };
 }
 /** the buffers in it, which change hands instead of being copied */

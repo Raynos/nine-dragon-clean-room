@@ -6,8 +6,8 @@ import { CityLight, type Source } from '../../../src/look/light/light';
 import { stepAt } from '../../../src/look/light/near';
 import { TEXELS } from '../../../src/look/light/round';
 
-interface Ask { do: string; which?: 'fine' | 'coarse'; burns?: Float32Array; lamps?: Float32Array; age?: number }
-class Still { static all: Still[] = []; asked: Ask[] = []; onmessage: ((e: { data: unknown }) => void) | null = null; constructor() { Still.all.push(this); } postMessage(q: Ask): void { this.asked.push(structuredClone(q)); } terminate(): void { /* nothing runs */ } }
+interface Ask { do: string; aside?: boolean; which?: 'fine' | 'coarse'; burns?: Float32Array; lamps?: Float32Array; age?: number }
+class Still { static all: Still[] = []; asked: Ask[] = []; onmessage: ((e: { data: unknown }) => void) | null = null; constructor() { Still.all.push(this); } /** (on a phone one thread does both: what is marked as an aside is put down as the second one's, which is what it is there) */ postMessage(q: Ask): void { const { aside, ...plain } = structuredClone(q); if (!aside) { this.asked.push(plain); return; } const second = Still.all[1] ?? new Still(); second.onmessage = this.onmessage; second.asked.push(plain); } terminate(): void { /* nothing runs */ } }
 beforeEach(() => { Still.all = []; vi.stubGlobal('Worker', Still); }); afterEach(() => { vi.unstubAllGlobals(); });
 
 const lamps = (n: number): Source[] => Array.from({ length: n }, (_, i) => ({ at: [i, 2, 0], colour: [1, .8, .6], power: 20, reach: 8 }));

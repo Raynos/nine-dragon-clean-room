@@ -32,10 +32,11 @@ const decoded: Get = async (url, all = true) => {
   return parsed(sharp ? await Promise.all([file(at), file(sharp)]).then(([a, b]) => whole(new Uint8Array(a), new Uint8Array(b)).buffer) : await file(at), at);
 };
 async function parsed(bytes: ArrayBuffer, url: string): Promise<THREE.Texture> {
-  const mine = loader ??= readable().then((hasFeature) => new KTX2Loader().detectSupport({ isWebGPURenderer: true, hasFeature } as unknown as THREE.WebGPURenderer));
+  /* (its threads are counted from the start: said only after the first picture, a phone opened four for the first ones, each with a decoder of its own, just when all else was largest) */
+  const mine = loader ??= readable().then((hasFeature) => { const by = new KTX2Loader().detectSupport({ isWebGPURenderer: true, hasFeature } as unknown as THREE.WebGPURenderer); idle.set(by, decoders(by)); return by; });
   let bell: ReturnType<typeof setTimeout> | undefined;
   try {
-    const by = await mine; return await new Promise<THREE.Texture>((done, no) => { bell = setTimeout(() => no(new Error(`the decoder says nothing: ${url}`)), SILENT); by.parse(bytes, done, no); }).finally(() => { let i = idle.get(by); if (!i) idle.set(by, i = decoders(by)); i.rests(); });
+    const by = await mine; return await new Promise<THREE.Texture>((done, no) => { bell = setTimeout(() => no(new Error(`the decoder says nothing: ${url}`)), SILENT); by.parse(bytes, done, no); }).finally(() => { idle.get(by)?.rests(); });
   } catch (e) { /* (a decoder that did not come whole fails for ever: the next try gets a new one) */ if (loader === mine) loader = null; throw e; } finally { clearTimeout(bell); }
 }
 /** A picture out of a .ktx2 file, all its smaller sizes with it. It can't be drawn on or read back, and its bytes leave the page once it is up (let-go.ts). If it never comes, or can't be read, a plain one stands in its place, as for all others (plain.ts) */

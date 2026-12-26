@@ -47,14 +47,18 @@ describe('the sounds computed for it', () => {
 describe('what is computed ahead', () => {
   class Fake { onmessage: ((e: { data: unknown }) => void) | null = null; onerror: ((e: { message: string }) => void) | null = null; asked: string[] = []; ended = 0; postMessage(id: string): void { this.asked.push(id); } terminate(): void { this.ended++; } }
   it('comes from the worker, which ends when all of it is there', async () => {
-    const w = new Fake(), a = new MadeAhead(['hum', 'drums'], () => w as unknown as Worker), x = new Float32Array(3);
+    const w = new Fake(), a = new MadeAhead(['hum', 'drums'], () => w as unknown as Worker), x = new Float32Array(3); expect(w.asked).toEqual([]); a.begins(); a.begins();
     expect(w.asked).toEqual(['hum', 'drums']);
     const got = a.take('drums'); w.onmessage!({ data: { id: 'drums', x } }); expect(await got).toBe(x); expect(w.ended).toBe(0);
     w.onmessage!({ data: { id: 'hum', x } }); expect(w.ended).toBe(1);
   });
   it('is computed here when the worker fails, asked for before or after', async () => {
-    const w = new Fake(), a = new MadeAhead(['hum', 'below'], () => w as unknown as Worker), before = a.take('hum');
+    const w = new Fake(), a = new MadeAhead(['hum', 'below'], () => w as unknown as Worker), before = (a.begins(), a.take('hum'));
     w.onerror!({ message: 'on purpose' }); expect((await before).length).toBe(8 * RATE); expect((await a.take('below')).length).toBe(16 * RATE);
+  });
+  it('is made in a worker as well for a place that wants one of them out of its mission, that one alone and each time', async () => {
+    const all: Fake[] = [], a = new MadeAhead(['hum', 'drums'], () => { const w = new Fake(); all.push(w); return w as unknown as Worker; }), x = new Float32Array(3);
+    for (const n of [1, 2]) { const got = a.take('hum'); expect(all).toHaveLength(n); expect(all.at(-1)!.asked).toEqual(['hum']); all.at(-1)!.onmessage!({ data: { id: 'hum', x } }); expect(await got).toBe(x); expect(all.at(-1)!.ended).toBe(1); }
   });
   it('is computed here when there is no worker at all', async () => { expect((await new MadeAhead(['hum'], null).take('hum')).length).toBe(8 * RATE); });
 });

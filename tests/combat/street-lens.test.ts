@@ -16,7 +16,7 @@ const FROM = 1, TO = 45, STEP = 4;
 it.each([['wide', 1.6], ['upright', 0.462]] as const)('sees him wherever he fights in the stair street (%s)', async (_, ASPECT) => {
   const parts = await stair({ gone: 0, speed: 0, to: 0 }), phys = await Physics.create(), place = new Place(phys, { solids: parts.ground.solids, veils: parts.lens ?? [], anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0.05, z: 2 } });
   const drawn = new RAPIER.World({ x: 0, y: 0, z: 0 }); 
-  for (const s of Object.values(parts.look!.shapes)) { const { p, index } = s as unknown as { p: number[]; index: number[] }; if (!index.length) continue; drawn.createCollider(RAPIER.ColliderDesc.trimesh(new Float32Array(p), new Uint32Array(index))); }
+  for (const s of Object.values(parts.look!.shapes)) { const g = s.build(), p = [...g.attributes.position!.array], index = [...g.index!.array]; if (!index.length) continue; drawn.createCollider(RAPIER.ColliderDesc.trimesh(new Float32Array(p), new Uint32Array(index))); }
   drawn.step();
   const hit = (e: number[], d: number[], far: number, from = 0): number => { if (far <= from) return Infinity; const h = drawn.castRay(new RAPIER.Ray({ x: e[0] + d[0] * from, y: e[1] + d[1] * from, z: e[2] + d[2] * from }, { x: d[0], y: d[1], z: d[2] }), far - from, false); return h ? h.timeOfImpact + from : Infinity; };
   const out: string[] = []; let n = 0, bad = 0;
