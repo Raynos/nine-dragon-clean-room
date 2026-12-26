@@ -77,22 +77,29 @@ export function onBoard(n: readonly number[], p: readonly number[], hx: number, 
   return [(own % 64) * 4 + (right > 0 ? 3 : 1), shape * 4 + (p[1] > 0 ? 3 : 1)];
 }
 
+/** Which window a corner of a wall stands at: 0 at its left end, `many` at its right. A piece of a block that rooms are cut out of (`was`) counts along the whole of it, or every window on that house would change with the shop below */
+function windowAt(b: BoxCol, side: 0 | 2, high: boolean, many: number): number {
+  const { was: w } = b; if (!w) return high ? many : 0; const { x, y, z, w: q } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }, dx = b.x - w.x, dy = b.y - w.y, dz = b.z - w.z;
+  const from = side ? dx * 2 * (x * z + q * y) + dy * 2 * (y * z - q * x) + dz * (1 - 2 * (x * x + y * y)) : dx * (1 - 2 * (y * y + z * z)) + dy * 2 * (x * y + q * z) + dz * 2 * (x * z - q * y), half = side ? w.hz : w.hx;
+  return Math.min(many, Math.max(0, Math.round(((from + (high ? 1 : -1) * (side ? b.hz : b.hx) + half) / (2 * half)) * many)));
+}
+
 /** boxes and land as one mesh about `at` */
 export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 'paint'>>)[], land: TriCol | undefined, at: [number, number, number]): Mesh {
   const lv = land ? land.idx.length : 0, n = boxes.length * 24 + lv, pos = new Float32Array(n * 3), nrm = new Int8Array(n * 4), idx = new Uint32Array(boxes.length * 36 + lv);
   const paint = boxes.some((b) => b.paint) ? new Uint8Array(n * 3) : undefined;
   let v = 0, t = 0;
   for (const b of boxes) {
-    const kind = b.paint?.as ?? Math.max(0, TONES.indexOf(b.tone ?? 'wall')), own = (Math.abs(Math.round(b.x * 7.3 + b.y * 13.7 + b.z * 5.9)) * 37) % 256, { x: qx, y: qy, z: qz, w: qw } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 };
+    const kind = b.paint?.as ?? Math.max(0, TONES.indexOf(b.tone ?? 'wall')), mid = b.was ?? b, own = (Math.abs(Math.round(mid.x * 7.3 + mid.y * 13.7 + mid.z * 5.9)) * 37) % 256, { x: qx, y: qy, z: qz, w: qw } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 };
     // (most stand upright and square: the same corners, without turning each one)
     if (!b.rot && !b.hull) {
       const cx = b.x - at[0], cy = b.y - at[1], cz = b.z - at[2];
       for (const { n: m, c } of FACES) {
-        const side = m[0] ? 2 : 0, many = paint && b.paint ? (b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? b.hz : b.hx)) / b.paint.pitch))) : 1) : 0;
+        const side = m[0] ? 2 : 0, many = paint && b.paint ? (b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? mid.hz : mid.hx)) / b.paint.pitch))) : 1) : 0;
         for (let i = 0; i < 4; i++) {
           const p = c[i], o = (v + i) * 3, q = (v + i) * 4; pos[o] = cx + p[0] * b.hx; pos[o + 1] = cy + p[1] * b.hy; pos[o + 2] = cz + p[2] * b.hz;
           nrm[q] = m[0] * 127; nrm[q + 1] = m[1] * 127; nrm[q + 2] = m[2] * 127; nrm[q + 3] = paint && b.paint ? kind + farEnd(m[1] ? 1 : 0, p[1], p[2]) : kind;
-          if (paint && b.paint) { paint[o] = b.paint.tint; paint[o + 1] = p[side] > 0 ? many : 0; paint[o + 2] = own; if (b.paint.board) [paint[o + 1], paint[o + 2]] = onBoard(m, p, b.hx, b.hy, b.hz, own); }
+          if (paint && b.paint) { paint[o] = b.paint.tint; paint[o + 1] = b.was ? windowAt(b, side, p[side] > 0, many) : p[side] > 0 ? many : 0; paint[o + 2] = own; if (b.paint.board) [paint[o + 1], paint[o + 2]] = onBoard(m, p, b.hx, b.hy, b.hz, own); }
         }
         idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
       }
@@ -108,13 +115,13 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
         if (l > 1e-9) { n0 = c[0] / l; n1 = c[1] / l; n2 = c[2] / l; }
       }
       const nx = Math.round((n0 * a0 + n1 * a3 + n2 * a6) * 127), ny = Math.round((n0 * a1 + n1 * a4 + n2 * a7) * 127), nz = Math.round((n0 * a2 + n1 * a5 + n2 * a8) * 127);
-      const side = axis === 0 ? 2 : 0, many = !dye ? 0 : dye.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? hz : hx)) / dye.pitch))) : 1;
+      const side = axis === 0 ? 2 : 0, many = !dye ? 0 : dye.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? mid.hz : mid.hx)) / dye.pitch))) : 1;
       for (let i = 0; i < 4; i++) {
         const k = first + i * 3, p0 = CORNERS[k], p1 = CORNERS[k + 1], p2 = CORNERS[k + 2], o = (v + i) * 3, q = (v + i) * 4; let x = p0 * hx, y = p1 * hy, z = p2 * hz;
         if (hull) { const h = ((p0 > 0 ? 1 : 0) + (p1 > 0 ? 2 : 0) + (p2 > 0 ? 4 : 0)) * 3; x = hull[h]; y = hull[h + 1]; z = hull[h + 2]; }
         pos[o] = bx + x * a0 + y * a3 + z * a6 - mx; pos[o + 1] = by + x * a1 + y * a4 + z * a7 - my; pos[o + 2] = bz + x * a2 + y * a5 + z * a8 - mz;
         nrm[q] = nx; nrm[q + 1] = ny; nrm[q + 2] = nz; nrm[q + 3] = dye ? kind + farEnd(axis, p1, p2) : kind;
-        if (dye) { paint[o] = dye.tint; paint[o + 1] = (side ? p2 : p0) > 0 ? many : 0; paint[o + 2] = own; if (dye.board) [paint[o + 1], paint[o + 2]] = onBoard(FACES[f].n, FACES[f].c[i], hx, hy, hz, own); }
+        if (dye) { paint[o] = dye.tint; paint[o + 1] = b.was ? windowAt(b, side, (side ? p2 : p0) > 0, many) : (side ? p2 : p0) > 0 ? many : 0; paint[o + 2] = own; if (dye.board) [paint[o + 1], paint[o + 2]] = onBoard(FACES[f].n, FACES[f].c[i], hx, hy, hz, own); }
       }
       idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
     }

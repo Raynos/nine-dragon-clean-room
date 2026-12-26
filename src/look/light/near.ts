@@ -17,6 +17,12 @@ export const NEAREST = 128;
 /** no nearer than this does a lamp grow brighter (m²): at a hand's breadth it had 25 times its strength, and leaves, awnings and the wall beside the lens burnt out to white */
 const CLOSE = 1.3;
 const ACROSS = 16;
+/** Of lamps that hang in a long row, one or more before every shop, so many burn as real ones: 51 pairs of bulbs round The Well drew the circle of the 128 in to 40 m (counted 25 December 2026). The others have
+ *  their glowing glass and what the grids carry on from them. m: so much nearer than the first one left out, and one is there in full. As he goes along the row that is half as long a way, and none ever jumps:
+ *  where two change places both are at nothing */
+export const FEW = 4, SOFT = 5;
+/** how much of each of them burns, the nearest first: `d` their ways to the lens, in order */
+export const shares = (d: readonly number[]): number[] => d.map((v, i) => (d.length <= FEW ? 1 : i >= FEW ? 0 : Math.min(1, (d[FEW]! - v) / SOFT)));
 /** cells of the list, m, and how many lamps one can name */
 const CELL = 4, NX = 28, NY = 18, NZ = 28, NAMES = 24, WIDE = 224;
 
@@ -36,6 +42,12 @@ export class Near {
   private order: { n: number; d: number }[] = []; private readonly from = new THREE.Vector3(1e9, 0, 0); private radius = 0;
   /** only for the check that must fail: the lamps then come and go at once */
   sudden = false;
+  /** the lamps of long rows (FEW), by their places in the list; and how much of each burns in this picture */ few: readonly number[] = []; private readonly share = new Map<number, number>(); private readonly told = new THREE.Vector3(1e9, 0, 0); private toldOf: readonly number[] = [];
+  private rows(eye: THREE.Vector3): void {
+    /* (while he stands still nothing is reckoned) */ if (this.toldOf === this.few && eye.distanceToSquared(this.told) < 0.0025) return; this.told.copy(eye); this.toldOf = this.few;
+    this.share.clear(); if (!this.few.length) return; const l = this.lamps, all = this.few.map((n) => ({ n, d: Math.hypot(l[n * LAMP]! - eye.x, l[n * LAMP + 1]! - eye.y, l[n * LAMP + 2]! - eye.z) })).sort((a, b) => a.d - b.d), much = shares(all.map((q) => q.d));
+    /* (two more have their place already, with nothing: what they see is known before they are wanted) */ all.forEach(({ n }, i) => { this.share.set(n, i < FEW + 2 ? much[i]! : -1); });
+  }
   /** lamps a cell had no room for, at the last look: 0 is well */
   dropped = 0;
   /** lamps whose colour changes as they burn, such as a screen's: linear colour times power, as in the list */
@@ -52,7 +64,7 @@ export class Near {
   set(lamps: Float32Array): void {
     const old = this.lamps, spot = (l: Float32Array, n: number): string => `${l[n * LAMP]} ${l[n * LAMP + 1]} ${l[n * LAMP + 2]} ${l[n * LAMP + 3]}`, now = new Map<string, number>(); for (let n = 0; n < lamps.length / LAMP; n++) { const k = spot(lamps, n); if (!now.has(k)) now.set(k, n); }
     this.place.clear(); this.slots.forEach((s, i) => { const n = s && !this.carried.has(s.lamp) ? now.get(spot(old, s.lamp)) : undefined; if (!s || n === undefined || this.place.has(n)) { this.slots[i] = null; return; } s.lamp = n; this.place.set(n, i); this.kept.push(n); });
-    this.list8 = lamps; this.live.clear(); this.carried.clear(); this.own.clear(); this.from.setScalar(1e9);
+    this.list8 = lamps; this.live.clear(); this.carried.clear(); this.own.clear(); this.from.setScalar(1e9); /* (the rows' shares go by places in the old list) */ this.share.clear(); this.told.setScalar(1e9);
   }
   /** those that burn on: what stands round them may be new, so they are asked for again */ private readonly kept: number[] = [];
   /** The colour a lamp burns with from now on. Its place in the list still goes by the colour it was listed with, and so do the grids: list it with its usual one. */
@@ -86,10 +98,10 @@ export class Near {
   /** Once a frame. About 0.1 ms, and 0.5 when he has gone a metre and the nearest are picked again. */
   follow(eye: THREE.Vector3, dt: number, power: Float32Array, flicker?: (lamp: number) => number): void {
     const l = this.lamps, { slots, place, data } = this; (this.eye.value as THREE.Vector3).copy(eye);
-    let moved = false; const first = this.from.x === 1e9;
+    let moved = false; const first = this.from.x === 1e9; this.rows(eye);
     if (this.stir || eye.distanceToSquared(this.from) > 1) {
       moved = true; this.stir = false; for (const [n, c] of this.carried) c.picked.fromArray(l, n * LAMP); this.from.copy(eye); this.order.length = 0;
-      for (let n = 0; n < l.length / LAMP; n++) { const o = n * LAMP, d = Math.hypot(l[o] - eye.x, l[o + 1] - eye.y, l[o + 2] - eye.z); if (d < 72) this.order.push({ n, d }); }
+      for (let n = 0; n < l.length / LAMP; n++) { const o = n * LAMP, d = Math.hypot(l[o] - eye.x, l[o + 1] - eye.y, l[o + 2] - eye.z); if (d < 72 && !(this.share.get(n)! < 0)) this.order.push({ n, d }); }
       this.order.sort((a, b) => a.d - b.d);
       this.radius = Math.min(56, this.order[this.most]?.d ?? 56); this.order.length = Math.min(this.order.length, this.most);
       const now = new Set(this.order.map((q) => q.n)), want = this.kept.splice(0).filter((n) => now.has(n));
@@ -103,7 +115,7 @@ export class Near {
     slots.forEach((s, i) => {
       if (!s) { data[NEAREST + i].set(0, 0, 0, i); return; }
       const q = s.lamp * LAMP, d = Math.hypot(l[q] - eye.x, l[q + 1] - eye.y, l[q + 2] - eye.z); if (s.map) s.on = this.sudden ? 1 : Math.min(1, s.on + dt * 2);
-      const k = s.on * (this.sudden ? 1 : fade(d, far)) * (power[l[q + 7]] ?? 1) * (flicker?.(s.lamp) ?? 1);
+      const k = s.on * (this.sudden ? 1 : fade(d, far)) * (power[l[q + 7]] ?? 1) * (flicker?.(s.lamp) ?? 1) * Math.max(0, this.share.get(s.lamp) ?? 1);
       data[i].set(l[q], l[q + 1], l[q + 2], l[q + 3]); const c = this.live.get(s.lamp); data[NEAREST + i].set((c ? c[0] : l[q + 4]) * k, (c ? c[1] : l[q + 5]) * k, (c ? c[2] : l[q + 6]) * k, i);
     });
     if (moved) this.write(eye);

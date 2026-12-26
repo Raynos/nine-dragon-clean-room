@@ -30,6 +30,7 @@ import type { ChaseAt } from '../life/chase';
 import type { LampsAt } from '../life/lamps';
 import type { SortingAt } from '../life/sorting';
 import type { SeatAt } from './open/seats';
+import type { InsideAt } from './rooms/open/inside';
 import type { Gambling } from '../life/table-look';
 import type { Visit } from './visit';
 import { AWAITED, ENOUGH, WARDENS, fits, levelOf, standsAt, towards, wardenJob, wardenOf, type Warden } from './wardens';
@@ -69,6 +70,7 @@ export interface Ground {
   /** Middles of more quiet ground: within ten metres nobody waits for him, and nobody follows him in. Its stops and counters are quiet by themselves (`quietOf`) */ quiet?: readonly Vec[]; /** where its smith buys and sells */ smith?: Vec;
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
+  /** its open rooms, with what one does in them (src/zone/open/open-rooms.ts) */ inside?: readonly InsideAt[];
   /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** its rounds: a row of rivets, the bad one found by ear (src/zone/open/rounds.ts) */ rounds?: readonly RoundAt[]; /** trays on a rope, pulled up to somebody's window (src/zone/open/hoists.ts) */ hoists?: readonly HoistAt[]; /** kites flown against each other, line over line (src/zone/open/kite-fights.ts) */ kiteFights?: readonly KiteFightAt[]; /** a bed whose machine has stopped: he breathes for whoever lies there, by hand and on the beat (src/zone/open/breaths.ts) */ breaths?: readonly BreathAt[]; /** lamps he lights against the clock, in any order (src/zone/open/lamps.ts) */ lamps?: readonly LampsAt[]; /** post that he sorts into nine boxes against the clock (src/zone/open/sorting.ts) */ sorting?: readonly SortingAt[]; /** races against a rival who goes beside him (src/zone/open/chases.ts) */ chases?: readonly ChaseAt[]; /** where they fight for money (src/zone/open/arena.ts) */ arena?: ArenaAt; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[]; /** where he may simply sit (src/zone/open/seats.ts) */ seats?: readonly SeatAt[];
   /** what he pulls and lets go again, by a hold (src/zone/open/levers.ts); `show`: the name its own look knows it by, `on` and `off` */ levers?: readonly { id: string; at: Vec; /** m */ reach?: number; /** s */ hold?: number; /** the word that pulls it */ on: string; /** the word that lets it go */ off: string; show: string }[];
   /** who says something when he asks, a line at a time (src/zone/open/talkers.ts) */ talkers?: readonly TalkerAt[];

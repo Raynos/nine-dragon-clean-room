@@ -1,6 +1,7 @@
 // The whole planned city as a place of the one game: its file is fetched and made into ground, its light and colours are those of
 // pages/city, and in it stands the same hero with the same fight as in a mission (pages/one/game.ts).
 import { looksThrough } from '../../hero/sight';
+import { shut } from './cut';
 import { Moving, airAt, blowing, rowsOf } from '../../moving/moving';
 import { Behind } from '../../render/behind';
 import { bytesOf } from '../../core/base64';
@@ -77,11 +78,11 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   // (the flash of his steel stands there from the start: a lamp that comes in with him would have every shader written again)
   const flash = Contact.lamp(); scene.add(flash);
   // (its things glow as the hour has it, like the city's own windows)
-  const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), clock, wear: host.screen.wear, phone: host.told.phone, done, hides: (c, yes) => ground.hides(c, yes), hiding: (c, yes) => ground.hiding(c, yes), unready: (c) => ground.unready(c), veils: (boxes) => { const body = ground.phys.addVeils(boxes); return { dispose: () => ground.phys.world.removeRigidBody(body) }; }, solid: (boxes) => { const body = ground.phys.addStatic(boxes), by = `district ${++added}`; for (const b of boxes) { if (b.edge) continue; const { min, max, on, core } = shuts(b); if (max.y > min.y) ground.nav.close(min, max, by, on, core); } return { *removing() { ground.phys.removeBody(body); yield; yield* ground.nav.opening(by); } }; }, game: () => game as Game | null, cells: () => ground.drawing.triangles, covered: () => document.documentElement.dataset.shown !== 'yes' || document.body.classList.contains('loading') }, closed(CARDS, done));
+  const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), there: (b) => !ground.phys.absent(b), clock, wear: host.screen.wear, phone: host.told.phone, done, hides: (c, yes) => ground.hides(c, yes), hiding: (c, yes) => ground.hiding(c, yes), unready: (c) => ground.unready(c), veils: (boxes) => { const body = ground.phys.addVeils(boxes); return { dispose: () => ground.phys.world.removeRigidBody(body) }; }, solid: (boxes) => { const body = ground.phys.addStatic(boxes), by = `district ${++added}`; for (const b of boxes) { if (b.edge) continue; const { min, max, on, core } = shuts(b); if (max.y > min.y) ground.nav.close(min, max, by, on, core); } return { *removing() { ground.phys.removeBody(body); yield; yield* ground.nav.opening(by); } }; }, game: () => game as Game | null, cells: () => ground.drawing.triangles, covered: () => document.documentElement.dataset.shown !== 'yes' || document.body.classList.contains('loading') }, closed(CARDS, done));
   dress.air.light.plain = day;
   const anew = async (mission: string): Promise<void> => { if (done(mission)) return; over.add(mission); settle(done); for (const c of CARDS) if (laters(c).some((l) => l.mission === mission)) { if (c.gone?.length) ground.clears(`${c.id} after ${mission}`, c.gone); await rest(); await dress.remakes(c); } };
   // (in the districts' own material and light: private to dress.ts, and nobody else asks for them)
-  /* (who draws some of its parts in place of the plain boxes: painted.ts) */ await ground.paints(file, built.geo.solids, { scene, renderer, camera, phone: host.told.phone, wear: screen.wear, skin: dress['skin'], plain: ground.drawing.material, palette: file.palette, lit: (m) => dress['lit'](m) }); took('painted');
+  /* (who draws some of its parts in place of the plain boxes: painted.ts) */ await ground.paints(file, shut(built.geo.solids), { scene, renderer, camera, phone: host.told.phone, wear: screen.wear, skin: dress['skin'], plain: ground.drawing.material, palette: file.palette, lit: (m) => dress['lit'](m) }); took('painted');
   const onRoofs = new RoofNear(dress['skin'], roofs, { phone: host.told.phone }); scene.add(onRoofs.group);
   const bodies = new StairBodies(scene, dress['skin'], climbs, host.told.phone); dress.beside = hung.map((l) => ({ ...l, circuit: 0 }));
   const shower = new Shower(scene, dress.air, day.dark, host.told.phone); void coversOf(now.city).then((b) => { if (b) dress.air.light.covers(b); });

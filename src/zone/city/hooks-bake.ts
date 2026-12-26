@@ -5,6 +5,7 @@ import places from '../../../pages/city/places.json';
 import { builtCity, type Packed } from '../../page/city-file';
 import { hookOf, rowOf, type Hook, type Row } from '../hooks';
 import { EVERY, type Box } from './district';
+import { hollowed } from './cuts-now';
 import { undress } from './undress';
 
 export interface Block { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number } }
@@ -69,7 +70,7 @@ export function findHooks(blocks: readonly Block[], boxes: readonly Box[], more:
 }
 /** those of every district that has a card, only where he may walk there */
 export function bakeHooks(file: Packed): { rows: Row[]; each: Record<string, number> } {
-  undress(file, EVERY); const { solids } = builtCity(file, places).geo, rows: Row[] = [], each: Record<string, number> = {};
+  undress(file, EVERY); const solids = hollowed(builtCity(file, places).geo.solids), rows: Row[] = [], each: Record<string, number> = {};
   for (const { id, walk, box } of EVERY) { const found = findHooks(solids, walk ?? [box], [], rows.map(hookOf)); each[id] = found.length; rows.push(...found.map(rowOf)); }
   return { rows, each };
 }

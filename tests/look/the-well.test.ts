@@ -2,21 +2,27 @@ import { describe, expect, it } from 'vitest';
 import { card } from '../../src/districts/the-well/card';
 import { load } from '../../src/districts/the-well/look';
 import { people } from '../../src/districts/the-well/people';
+import { ringRooms } from '../../src/districts/the-well/rooms-open';
 import { ROPES, heightOf, landingAt } from '../../src/districts/the-well/ropes';
 import well from '../../src/districts/the-well/well.json';
 import { AT, LIFT, RAD, braced } from '../../src/districts/the-well/where';
 import { zone } from '../../src/districts/the-well/zone';
-import { inside } from '../../src/zone/city/district';
+import rows from '../../src/zone/city/cuts/878defec.json';
+import { roomOfRow, type Row } from '../../src/zone/city/cuts';
+import { inside, withRooms } from '../../src/zone/city/district';
 
 const looks = await load({ phone: false });
 interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number } }
 // (with the city's own walls, which the street's list doesn't hold)
-const solids: readonly Box[] = [...(looks.ground!.solids as readonly Box[]), ...(well.boxes as unknown as number[][]).filter((b) => b.length === 7 && b[1]! + b[4]! / 2 > 0.21).map(([x, y, z, l, h, w, deg]) => ({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, rot: { y: Math.sin((deg! * RAD) / 2), w: Math.cos((deg! * RAD) / 2) } }))];
+const whole: readonly Box[] = [...(looks.ground!.solids as readonly Box[]), ...(well.boxes as unknown as number[][]).filter((b) => b.length === 7 && b[1]! + b[4]! / 2 > 0.21).map(([x, y, z, l, h, w, deg]) => ({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, rot: { y: Math.sin((deg! * RAD) / 2), w: Math.cos((deg! * RAD) / 2) } }))];
+// (with its rooms open, as the game has it)
+const solids: readonly Box[] = (withRooms({ solids: [], ground: { solids: whole }, at: AT } as never, (rows as unknown as Row[]).map(roomOfRow).filter((r) => r.group === 'the-well')) as unknown as { ground: { solids: readonly Box[] } }).ground.solids;
 // and its slanting legs and struts: is a man there closer to one than `r`, anywhere between knee and head?
 const bars = (well.rails as number[][]).filter((b) => Math.min(b[6]!, b[7]!) > 0.2 && !braced(b));
 const leans = (at: { x: number; y: number; z: number }, r: number): number[] | undefined => bars.find(([ax, ay, az, bx, by, bz, t]) => { const d = [bx! - ax!, by! - ay!, bz! - az!], l = d[0]! ** 2 + d[1]! ** 2 + d[2]! ** 2; for (let h = 0.35; h < 1.5; h += 0.1) { const p = [at.x - AT.x - ax!, at.y - AT.y + h - ay!, at.z - AT.z - az!], k = Math.max(0, Math.min(1, (p[0]! * d[0]! + p[1]! * d[1]! + p[2]! * d[2]!) / l)); if (Math.hypot(p[0]! - k * d[0]!, p[1]! - k * d[1]!, p[2]! - k * d[2]!) < r + t! / 2) return true; } return false; });
 /** how deep a man of .3 m stands in a solid at that point, city metres; 0: free */
-const blocked = (at: { x: number; y: number; z: number }, r = 0.28): Box | number[] | undefined => leans(at, r) ?? solids.find((b) => {
+const blocked = (at: { x: number; y: number; z: number }, r = 0.28, /** they sit: what they sit on, in an open room, is solid too */ sits = false): Box | number[] | undefined => leans(at, r) ?? solids.find((b) => {
+  if (sits && (b as { inside?: true }).inside) return false;
   const x = at.x - AT.x - b.x, y = at.y - AT.y + 0.9 - b.y, z = at.z - AT.z - b.z, a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, u = x * Math.cos(a) - z * Math.sin(a), w = x * Math.sin(a) + z * Math.cos(a);
   return Math.hypot(Math.max(0, Math.abs(u) - b.hx), Math.max(0, Math.abs(w) - b.hz)) < r && Math.abs(y) < b.hy + 0.85;
 });
@@ -25,7 +31,7 @@ describe('The Well', () => {
   it('has every named spot and everybody of its people free of walls', () => {
     for (const [name, m] of Object.entries(card.spots)) if (!name.endsWith('-keeper')) expect.soft([name, blocked(m.at)]).toEqual([name, undefined]);
     for (const c of zone.camps) for (const f of c.bands.flat()) expect.soft([c.id, blocked(f.at, 0.4)]).toEqual([c.id, undefined]);
-    for (const p of people.stands) expect.soft([p.id, blocked(p.at, 0.15)]).toEqual([p.id, undefined]);
+    for (const p of people.stands) expect.soft([p.id, blocked(p.at, 0.15, 'seat' in p && !!p.seat)]).toEqual([p.id, undefined]);
     for (const p of people.rounds) for (const q of p.stops ?? []) expect.soft([p.id, q.at < p.along.length]).toEqual([p.id, true]);
     for (const p of people.rounds) p.along.forEach((q, i) => { const o = p.along[i + 1] ?? q; for (let k = 0; k <= 10; k++) expect.soft([p.id, i, k, blocked({ x: q.x + ((o.x - q.x) * k) / 10, y: q.y + ((o.y - q.y) * k) / 10, z: q.z + ((o.z - q.z) * k) / 10 }, 0.2)]).toEqual([p.id, i, k, undefined]); });
   });
@@ -46,7 +52,7 @@ describe('The Well', () => {
     for (let d = 0; d <= 4; d += 0.5) expect.soft([d, blocked({ ...at, z: at.z + d }, 0.5)]).toEqual([d, undefined]);
   });
   it('keeps the lens out of what hangs over the street, but leaves it room behind him', () => {
-    const lens = looks.look!.lens!; expect(lens.length).toBeLessThan(80);
+    const lens = looks.look!.lens!; /* (one more for each open room of the rings, its tin or cloth; and what hangs before rope-burn's door, read from the drawing: 45) */ expect(lens.length).toBeLessThan(80 + ringRooms().length + 50); expect(looks.look!.lens!.length).toBeGreaterThan(ringRooms().length);
     // nowhere along the street's middle is it shut in at the height it stands at behind him, 1.9 m
     for (let deg = 4; deg > -100; deg -= 2) { const r = deg > -70 ? 36.4 : 39, x = r * Math.sin(deg * RAD), z = r * Math.cos(deg * RAD); expect.soft([deg, lens.find((b) => { const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, X = x - b.x, Z = z - b.z; return Math.abs(X * Math.cos(a) - Z * Math.sin(a)) < b.hx + 0.25 && Math.abs(X * Math.sin(a) + Z * Math.cos(a)) < b.hz + 0.25 && Math.abs(1.9 - b.y) < b.hy + 0.2; })]).toEqual([deg, undefined]); }
   });

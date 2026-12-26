@@ -2,6 +2,8 @@
 // once it is out. Everybody has something to do with a rope, or waits for the lift.
 import type { Vec } from '../../core/hook';
 import type { Does, Goes, People, Stands } from '../../zone/people';
+import { peopleOf } from '../../zone/rooms/open/inside';
+import { indoors } from './indoors';
 import { RAD, on, toCity } from './where';
 
 const at = (deg: number, r: number, by = 0, y = 0.03): Vec => toCity(...on(deg, r, y, by));
@@ -36,6 +38,8 @@ export const people: People = {
     { id: 'hall-cook', at: toCity(1.3, 0.03, 90.75), facing: Math.PI, does: 'cook', role: 'vendor', dry: true }, { id: 'hall-eats', at: toCity(2, 0.03, 88.95), facing: 0, does: 'eat', role: 'customer', dry: true }, { id: 'hall-pots', at: toCity(0.15, 0.03, 82.6), facing: 90 * RAD, does: 'pot', role: 'vendor', dry: true },
     // on the terrace, over everybody's heads
     { id: 'terrace-cook', at: toCity(...on(-31, 34.7, 5.44, -3.6)), facing: -31 * RAD, does: 'pot', role: 'watcher', dry: true, ...COOK, hours: [10, 21] }, { id: 'terrace-pulls', at: toCity(...on(-31, 30.3, 5.44, 0.4)), facing: (-31 + 180) * RAD, does: 'up', role: 'watcher', dry: true },
+    // Rope burn (rooms-open.ts): the doctor, and whoever holds out their hands
+    ...peopleOf(indoors.find((c) => c.id === 'rope-burn')!),
   ],
   // who else is out: two pairs along the edge between the round table and the winch, one coming, one going; and by the noodle shop three who come toward whoever gets out at the stop
   crowd: { places: [{ does: 'walks', along: arc(-22.5, -36, 35.4), many: 2 }, { does: 'walks', along: arc(-37, -23, 34.9), many: 2 }, { does: 'walks', along: arc(-23, -3, 36.3), many: 3 }, { does: 'walks', along: arc(-3, -21, 36.85), many: 1 },

@@ -18,6 +18,7 @@ import { bodyOf, type Row } from '../../src/zone/city/bodies';
 import { CARDS, laters } from '../../src/zone/city/district';
 import { unpackLand } from '../../src/zone/city/land';
 import { undress } from '../../src/zone/city/undress';
+import { hollowed } from '../../src/zone/city/cuts-now';
 
 /** m: so much lower counts as a fall; so far out from the edge he is thrown; between two places that are asked; what he leaps over at the edge */
 const LOW = 1.5, FAR = [.5, .8, 1.1, 1.5, 2, 2.6, 3.3, 4.1, 5] as const, GRID = .5, OVER = 1.9;
@@ -29,7 +30,7 @@ const CELL = 64, MID = 4, OWN = import.meta.glob<{ floors(): Parameters<Physics[
 export interface Ledge { /** where his body comes to lie when he falls there from the edge itself, and how, if he does not get off */ lies?: Vec & { how: string }; /** where he comes to lie */ at: Vec; /** the floor he fell from */ from: Vec; /** places of half a metre by half a metre */ size: number; /** he got off, and how; or null */ out: string | null }
 
 export function city(file: Packed, ways: ArrayBuffer, land: ArrayBuffer) {
-  undress(file); const rock = unpackLand(land), cells = new Cells(builtCity(file, places as never), rock), all = new Ways(ways), nav = new TileNav(); for (const id of all.ids) { const t = all.tile(id); if (t) nav.put(id, t); }
+  undress(file); const rock = unpackLand(land), built = builtCity(file, places as never), cells = new Cells({ ...built, geo: { ...built.geo, solids: hollowed(built.geo.solids) } }, rock), all = new Ways(ways), nav = new TileNav(); for (const id of all.ids) { const t = all.tile(id); if (t) nav.put(id, t); }
   const open = CARDS.filter((c) => c.open || laters(c).some((l) => l.card.open)), walked = new Set<number>(), todo: number[] = [];
   for (const c of open) for (const { at } of [...Object.values(c.spots), ...c.ways ?? [], ...c.joins ?? []]) { const f = nav.nearestId(at, 1.5); if (f >= 0 && !walked.has(f)) { walked.add(f); todo.push(f); } }
   while (todo.length) for (const g of [...nav.beside(todo.pop()!)]) if (g >= 0 && !walked.has(g)) { walked.add(g); todo.push(g); }

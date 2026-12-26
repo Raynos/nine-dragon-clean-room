@@ -2,6 +2,8 @@
 // galleries down the opening. From where a new player first stands the line to the temple stays free of anybody who stands. src/zone/people.ts says how it is read.
 import type { Goes, People, Stands } from '../../zone/people';
 import type { Dye } from '../../town/clothes';
+import { peopleOf } from '../../zone/rooms/open/inside';
+import { indoors } from './indoors';
 import { GALLERIES } from './opening';
 import { FLOOR, KIOSKS } from './plan';
 import { PLACED, TREE } from './props';
@@ -45,6 +47,8 @@ export const people: People = {
     one('incense', 3.5, 128.6, 8, 'fold', { voice: 'granny' }),
     // the upper gallery and the lower
     { ...one('gallery-1', 9.95, 116.6, W, 'rail', { voice: 'shop', dry: true }), at: { x: 9.95, y: UP, z: 116.6 } },
+    // Black eyes (rooms-open.ts): the doctor, and whoever waits for a patch
+    ...peopleOf(indoors.find((c) => c.id === 'black-eyes')!),
   ],
   rounds: [
     // over the big floor before the start, clear of the map board (4.6, 93.5) and the two benches (2.4, 97.2; -5.9, 96.8): a porter to the stair, a woman home from the stalls, a child

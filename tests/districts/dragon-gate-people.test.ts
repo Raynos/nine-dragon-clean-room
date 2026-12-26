@@ -5,11 +5,14 @@ import { people } from '../../src/districts/dragon-gate/people';
 import { card } from '../../src/districts/dragon-gate/card';
 import { DECK, FLOOR, HOUSES, isHole, KIOSKS, TEMPLE } from '../../src/districts/dragon-gate/plan';
 import { stops } from '../../src/districts/dragon-gate/square';
+import { openStops } from '../../src/districts/dragon-gate/rooms-open';
 
 interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number; x: number; z: number } }
 const all: Box[] = [...(propStops() as Box[]), ...(artStops() as Box[]), ...(stops() as Box[]).filter((b) => (b as { tone?: string }).tone !== 'floor'), ...KIOSKS.map(([x, z, t]) => { const a = t * Math.PI / 360; return { x, y: FLOOR + 1.3, z, hx: 1.5, hy: 1.3, hz: 1, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; }),
   ...Object.values(HOUSES).map(([x0, x1, z0, z1, top]) => ({ x: (x0 + x1) / 2, y: (FLOOR + top) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (top - FLOOR) / 2, hz: (z1 - z0) / 2 })), { x: TEMPLE.x, y: FLOOR + 3, z: TEMPLE.z, hx: TEMPLE.hall[0], hy: 3, hz: TEMPLE.hall[1] }];
-const room = (p: { x: number; y: number; z: number }): number => Math.min(...all.filter((b) => b.y - b.hy < p.y + 1.7 && b.y + b.hy > p.y + 0.1).map((b) => { const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, x = p.x - b.x, z = p.z - b.z, u = Math.abs(x * Math.cos(a) - z * Math.sin(a)) - b.hx, v = Math.abs(x * Math.sin(a) + z * Math.cos(a)) - b.hz; return u < 0 && v < 0 ? Math.max(u, v) : Math.hypot(Math.max(u, 0), Math.max(v, 0)); }));
+/** the room in a house that one walks into: whoever is in it has its walls and its furniture round them, and not the house */
+const own: Box[] = openStops(), [EYES] = own, inside = (p: { x: number; z: number }): boolean => Math.abs(p.x - EYES!.x) < EYES!.hz && Math.abs(p.z - EYES!.z) < EYES!.hx;
+const room = (p: { x: number; y: number; z: number }): number => Math.min(...(inside(p) ? own : all).filter((b) => b.y - b.hy < p.y + 1.7 && b.y + b.hy > p.y + 0.1).map((b) => { const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, x = p.x - b.x, z = p.z - b.z, u = Math.abs(x * Math.cos(a) - z * Math.sin(a)) - b.hx, v = Math.abs(x * Math.sin(a) + z * Math.cos(a)) - b.hz; return u < 0 && v < 0 ? Math.max(u, v) : Math.hypot(Math.max(u, 0), Math.max(v, 0)); }));
 /** whoever sits is over the bench: there it is the place before their knees that has to be free */
 const before = (s: (typeof people.stands)[number]): typeof s.at => (s.role === 'sitter' ? { ...s.at, x: s.at.x + Math.sin(s.facing) * 0.75, z: s.at.z + Math.cos(s.facing) * 0.75 } : s.at);
 const feet = [...people.stands.map((s) => ({ id: s.id, p: before(s) })), ...people.rounds.flatMap((r) => r.along.map((p, i) => ({ id: `${r.id} ${i}`, p })))];

@@ -27,7 +27,7 @@ interface Somebody {
   /** a lamp in their left hand, or at their belt if both hands are full. Its light is the district's to make: `lampsOf` says where it hangs */ lamp?: true;
   /** the colours they wear; left out: by their place in the list */ dye?: Dye; /** one of the many: a figure as soon as they are 15 m off */ crowd?: true;
 }
-export interface Stands extends Somebody { at: Vec; /** in a small room: they keep their place when he comes by */ snug?: true; /** 0 looks along +z, a quarter turn along +x (rad) */ facing: number; does?: Does; role?: 'vendor' | 'customer' | 'sitter' | 'watcher'; /** the height of their seat (m); a sitter's is a stool's */ seat?: number; /** where they run to from a fight, there and back; left out: they crouch where they are */ away?: readonly Vec[] }
+export interface Stands extends Somebody { at: Vec; /** not there on a phone, which has no room for them to be in */ desk?: true; /** in a small room: they keep their place when he comes by */ snug?: true; /** 0 looks along +z, a quarter turn along +x (rad) */ facing: number; does?: Does; role?: 'vendor' | 'customer' | 'sitter' | 'watcher'; /** the height of their seat (m); a sitter's is a stool's */ seat?: number; /** where they run to from a fight, there and back; left out: they crouch where they are */ away?: readonly Vec[] }
 export interface Stop { /** the number of the point where they stop */ at: number; secs: number; does?: Does; facing?: number; seat?: number; /** they go in at a door there: nobody sees them while they stop */ inside?: true }
 export interface Goes extends Somebody { /** there and back; or round, if `round` */ along: readonly Vec[]; round?: boolean; pace?: number; carries?: Does; stops?: readonly Stop[] }
 export interface People {
@@ -75,7 +75,7 @@ export function planOf(people: People, place: string, o: { rain?: boolean; /** f
     const walks = wanted.map((s, k) => { const to = wanted[(k + 1) % wanted.length]!.at, pts = [all[s.at]!]; for (let q = (s.at + 1) % m, left = m; left > 0; q = (q + 1) % m, left--) { pts.push(all[q]!); if (q === to) break; } return walk(pts); });
     const way = wet(p, p.carries, i); adds(p, p.carries ? 'porter' : 'stroller', i, stops, walks, p.pace ?? 1.15, wanted.map((s) => (s.inside ? { ...way, inside: true as const } : s.does ? handsOf(s.does) : way)), way);
   };
-  people.stands.forEach(standing); people.rounds.forEach((p, n) => { going(p, n + people.stands.length); });
+  /* (by their place in the whole list, so that nobody else changes) */ people.stands.forEach((s, i) => { if (!o.phone || !s.desk) standing(s, i); }); people.rounds.forEach((p, n) => { going(p, n + people.stands.length); });
   // (numbers of their own, so that nobody of the list changes when a place is added)
   if (people.crowd) { const { stands, rounds } = gather(people, people.crowd, o.phone); stands.forEach((s, i) => { standing(s, 500 + i); }); rounds.forEach((p, i) => { going(p, 700 + i); });
     // (who stands and who walks, by turns: so that some of both are left)

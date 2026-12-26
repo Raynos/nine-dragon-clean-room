@@ -26,6 +26,7 @@ export interface Does { id: string; at: readonly [x: number, z: number]; word: s
 export interface Lives { at: readonly [x: number, z: number]; turn: number; does: 'stand' | 'sit'; seat?: number; seed: number; child?: true; /** which of the street's people it is, and so the body (src/town/looks.ts): 'granny', 'bun' a woman of fifty, 'shop' a young one, 'skewer' and 'porter' younger men; without it an old man in a straw hat */ voice?: StreetVoiceId; pose?: Pose; /** hours of the city's day when they are in; always without it */ hours?: readonly [number, number] }
 export interface RoomCard {
   /** Nobody finds it yet: its door isn't there, or nobody has been through it by keys. On the dev server `&rooms=1` opens it, and a walk takes the word out (`sets`) */ shut?: true;
+  /** it stands open at street level (open/card-room.ts): one walks in, and it is no room of zone/open/rooms.ts */ street?: true;
   /** never changes once it is out: the save goes by it */ id: string;
   /** what stands at the top when he comes in */ name: string;
   /** the one thing that is true of this room and of no other. For us, and for the check that no two are alike */ only: string;

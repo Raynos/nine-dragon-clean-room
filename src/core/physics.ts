@@ -22,7 +22,7 @@ export const groups = (member: number, filter: number) => ((member << 16) | filt
 export type Floor = 'stone' | 'wood' | 'metal' | 'tile' | 'wet' | 'dirt';
 export interface Quat { x: number; y: number; z: number; w: number }
 /** a solid box: its middle, its half sizes, and any turn (none: upright) */
-export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; floor?: Floor; /** not a wall but what stands unseen over a rail at a deadly drop: he on foot is held by it, and nobody and nothing else: no rope, no umbrella, no lens, no shot. On which side of its own z the drop is; from there he comes through */ edge?: 1 | -1; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** drawn from afar, and in nobody's way: a district hides it and draws nothing there */ hollow?: true; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
+export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; floor?: Floor; /** not a wall but what stands unseen over a rail at a deadly drop: he on foot is held by it, and nobody and nothing else: no rope, no umbrella, no lens, no shot. On which side of its own z the drop is; from there he comes through */ edge?: 1 | -1; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** drawn from afar, and in nobody's way: a district hides it and draws nothing there */ hollow?: true; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts), or the rooms that are cut out of it (zone/city/cut.ts) */ room?: string; /** the other way round: it is there only once that room is open */ since?: true; /** the whole block it is a piece of: the windows on its wall are counted along that, and a district hides both or neither */ was?: Pick<BoxCol, 'x' | 'y' | 'z' | 'hx' | 'hy' | 'hz' | 'rot'> }
 /** solid triangles, wound counter-clockwise seen from outside */
 export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number>; floor?: Floor }
 export interface Veil extends BoxCol { fixed?: boolean }
@@ -36,6 +36,7 @@ export interface Capsule { body: RAPIER.RigidBody; collider: RAPIER.Collider; ha
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const NO_TURN: Quat = { x: 0, y: 0, z: 0, w: 1 };
+/** the body of a building in a cell, or of what one of its rooms opens or shuts */ const SINCE = '+', keyOf = (of: string, room?: string, since?: true): string => (room ? `${of}#${room}${since ? SINCE : ''}` : of);
 /** a capsule this much thinner than the body feels its way about, so what the body brushes does not count; and it is lifted this far off the ground */
 const THIN = 0.02, LIFT = 0.1, /** under a ceiling lower than this over his head no step is taken (m) */ LOW = 0.1;
 
@@ -46,6 +47,10 @@ function onlyOnce(): void {
   if (once) return; once = true;
   for (const p of [RAPIER.Collider.prototype, RAPIER.RigidBody.prototype] as { setEnabled(on: boolean): void; isEnabled(): boolean }[]) { const was = p.setEnabled; p.setEnabled = function (on) { if (this.isEnabled() !== on) was.call(this, on); }; }
 }
+
+/** A solid put on a body that has been off since before the last step is there all the same: the library switches off only those the body has at that moment. So a cell that came in over several
+ *  pictures after its rooms had opened kept the uncut wall before them, unseen. Said once more, it goes for all of them */
+function keepsOff(bodies: Iterable<RAPIER.RigidBody>): void { for (const b of bodies) if (!b.isEnabled()) { b.setEnabled(true); b.setEnabled(false); } }
 
 // Concurrent init calls can each install a different Wasm instance. Objects
 // allocated in the first instance must never be freed through the second.
@@ -183,13 +188,13 @@ export class Physics {
     if (this.cells.has(id)) return;
     if (this.coming.has(id)) this.removeCell(id);
     const bodies = new Map<string, RAPIER.RigidBody>(), g = groups(G_WORLD, 0xffff);
-    const bodyOf = (of = '', room?: string) => { const key = room ? `${of}#${room}` : of; let b = bodies.get(key); if (!b) { bodies.set(key, (b = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()))); if (room && this.open.has(room)) b.setEnabled(false); } return b; };
+    const bodyOf = (of = '', room?: string, since?: true) => { const key = keyOf(of, room, since); let b = bodies.get(key); if (!b) { bodies.set(key, (b = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()))); if (room && this.open.has(room) === !since) b.setEnabled(false); } return b; };
     this.coming.set(id, bodies);
     let n = 0;
-    for (const b of geo.boxes) { if (b.of && this.gone.has(b.of)) continue; this.addBox(bodyOf(b.of, b.room), b, g); if (++n % step === 0) { yield; if (this.coming.get(id) !== bodies) return; } }
+    for (const b of geo.boxes) { if (b.of && this.gone.has(b.of)) continue; this.addBox(bodyOf(b.of, b.room, b.since), b, g); if (++n % step === 0) { keepsOff(bodies.values()); yield; if (this.coming.get(id) !== bodies) return; } }
     // (all the land of a cell is one collider: 2,000 triangles take about 1.6 ms, and cannot be cut up without edges to trip on)
     if (geo.tris) { if (n && step !== Infinity) { yield; if (this.coming.get(id) !== bodies) return; } this.addTris(bodyOf(), geo.tris); }
-    bodyOf();
+    bodyOf(); keepsOff(bodies.values());
     this.coming.delete(id);
     this.cells.set(id, bodies);
     // a cell is generated from its id and the seed (never from the hero or the save), so its stamp is the
@@ -231,18 +236,19 @@ export class Physics {
   addBuilding(id: CellId, of: string, boxes: readonly BoxCol[]) {
     const bodies = this.cells.get(id); if (!bodies) return;
     for (const b of boxes) if (b.of === of) {
-      const key = b.room ? `${of}#${b.room}` : of; let body = bodies.get(key);
-      if (!body) { bodies.set(key, (body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()))); if (b.room && this.open.has(b.room)) body.setEnabled(false); }
+      const key = keyOf(of, b.room, b.since); let body = bodies.get(key);
+      if (!body) { bodies.set(key, (body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()))); if (b.room && this.open.has(b.room) === !b.since) body.setEnabled(false); }
       this.addBox(body, b, groups(G_WORLD, 0xffff));
     }
+    keepsOff(bodies.values());
   }
-  /** the plain blocks a room's storey stands in for: out of the way while it is in */
+  /** the plain blocks a room's storey stands in for: out of the way while it is in. And what is left of a block that rooms are cut out of (`since`): there from now on */
   openRoom(room: string, open: boolean) {
     if (open) this.open.add(room); else this.open.delete(room);
-    for (const from of [this.cells, this.coming]) for (const bodies of from.values()) for (const [key, body] of bodies) if (key.endsWith(`#${room}`)) body.setEnabled(!open);
+    for (const from of [this.cells, this.coming]) for (const bodies of from.values()) for (const [key, body] of bodies) if (key.endsWith(`#${room}`)) body.setEnabled(!open); else if (key.endsWith(`#${room}${SINCE}`)) body.setEnabled(open);
   }
   /** is this block not there now? What is drawn asks the same */
-  absent(b: BoxCol): boolean { return (!!b.of && this.gone.has(b.of)) || (!!b.room && this.open.has(b.room)); }
+  absent(b: BoxCol): boolean { return (!!b.of && this.gone.has(b.of)) || (!!b.room && this.open.has(b.room) === !b.since); }
   /** what is left in the physics of all that was ever put in: for tests and the page's corner */
   get counts(): { cells: number; bodies: number; solids: number; leaving: number } {
     let bodies = 0; for (const c of this.cells.values()) bodies += c.size;

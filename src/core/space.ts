@@ -47,6 +47,10 @@ function spans(c: number, h: number, origin: number): [number, number][] {
   return out;
 }
 
+/** that part of an upright box that lies in the same cell as this point: a block and the pieces of it (BoxCol.was) are cut at the borders alike */
+function within(w: NonNullable<BoxCol['was']>, x: number, y: number, z: number): NonNullable<BoxCol['was']> {
+  const one = (c: number, h: number, origin: number, at: number): [number, number] => spans(c, h, origin).find(([m, k]) => Math.abs(at - m) <= k) ?? [c, h], [wx, hx] = one(w.x, w.hx, ORIGIN_XZ, x), [wy, hy] = one(w.y, w.hy, 0, y), [wz, hz] = one(w.z, w.hz, ORIGIN_XZ, z); return { x: wx, y: wy, z: wz, hx, hy, hz };
+}
 /**
  * Boxes sorted into their cells. An upright box is cut at the cell borders, so no cell's ground hangs on
  * its neighbour being loaded; a turned box, or one with a shape of its own (hull), goes whole to the cell its
@@ -60,7 +64,7 @@ export function boxesByCell<B extends BoxCol>(boxes: readonly B[]): Map<CellId, 
   };
   for (const b of boxes) {
     if (b.rot || b.hull) { put(b); continue; }
-    for (const [x, hx] of spans(b.x, b.hx, ORIGIN_XZ)) for (const [y, hy] of spans(b.y, b.hy, 0)) for (const [z, hz] of spans(b.z, b.hz, ORIGIN_XZ)) put({ ...b, x, hx, y, hy, z, hz });
+    for (const [x, hx] of spans(b.x, b.hx, ORIGIN_XZ)) for (const [y, hy] of spans(b.y, b.hy, 0)) for (const [z, hz] of spans(b.z, b.hz, ORIGIN_XZ)) put({ ...b, x, hx, y, hy, z, hz, ...(b.was && { was: within(b.was, x, y, z) }) });
   }
   return cells;
 }

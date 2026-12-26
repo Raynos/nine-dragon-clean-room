@@ -4,6 +4,9 @@ import now from '../../../pages/city/now.json';
 import places from '../../../pages/city/places.json';
 import { builtCity, fetchCity, type Packed } from '../../page/city-file';
 import { awaited, begins, codeOf, EVERY } from './district';
+import { hollows } from './bodies';
+import { cutRooms } from './cut';
+import { roomsOf } from './cuts';
 import { landAhead } from './land';
 import { folder, landFile, raisedIn } from './files';
 import { firstAt, MARKS } from './marks';
@@ -17,7 +20,7 @@ let on: Promise<Begun> | null = null;
 /** Resolved when the first districts have their files. What the street is not built of (the surfaces' pictures, the walking floors: 6.5 MB) is asked for only then: on a slow line it shared the line with what the street waits for (24 December 2026. The city's own file before the districts' was tried too: 0.7 s sooner at 20 Mbit on a quiet Mac, no sooner at 50, and 2 s later on a busy one) */ let full = (): void => undefined; export const districtsIn = new Promise<void>((r) => { full = r; }); export const districtsHere = (): void => { full(); };
 const /** how much of the file is on the page, 0 to 1. The browser lists it only once all of it is here: the loading screen (pages/one/loading.ts) counts these bytes meanwhile */ tells = (k: number): void => { (globalThis as { coming?: number }).coming = k < 1 ? k * now.bytes : 0; };
 const fetches = async (): Promise<Begun> => {
-  const roofs = roofsOf(now.city), file = await fetchCity(now, folder(), tells); undress(file); file.raised = raisedIn(now.city) ?? undefined; await rest(); const built = builtCity(file, places); /* (after its starting places are found, and no floor for enemies: those are felt without them) */ /* (`?roofs=0` on a development server: without them, to measure what they cost) */ const none = import.meta.env.DEV && new URLSearchParams(globalThis.location?.search).get('roofs') === '0', on = none ? [] : standing(await roofs, EVERY); for (const s of thingsOf(on, file.palette)) built.geo.solids.push(s); return { file, built, roofs: on };
+  const roofs = roofsOf(now.city), rooms = roomsOf(now.city), file = await fetchCity(now, folder(), tells); undress(file); file.raised = raisedIn(now.city) ?? undefined; await rest(); const built = builtCity(file, places); /* (which pieces nobody sees has to be known before they are cut) */ hollows(built.geo.solids); const told = cutRooms(built.geo.solids, await rooms); if (told.left.length) console.warn(`${told.left.length} blocks of the city could not be cut for a room: node tools/zone/cuts.mjs`, told.left.slice(0, 5)); /* (after its starting places are found, and no floor for enemies: those are felt without them) */ /* (`?roofs=0` on a development server: without them, to measure what they cost) */ const none = import.meta.env.DEV && new URLSearchParams(globalThis.location?.search).get('roofs') === '0', on = none ? [] : standing(await roofs, EVERY); for (const s of thingsOf(on, file.palette)) built.geo.solids.push(s); return { file, built, roofs: on };
 };
 /** What stands round him when he comes in: his own district first, then whoever else is waited for (dress.ts). Their shapes are drawn in a worker, which needs no graphics
  *  chip, and it was what he waited for longest: 3.3 of 9 s */

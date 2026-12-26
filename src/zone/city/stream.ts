@@ -25,6 +25,7 @@ import { Wide } from '../../ways/wide';
 import { Cleared } from './cleared';
 import { inside, spread, type Box, type Card } from './district';
 import type { Land } from './land';
+import { roomOf } from './cut';
 import { Painted, signed, type Site } from './painted';
 
 const meets = (id: CellId, { min, max }: Box, more = 0): boolean => { const c = cellMid(id), h = M.cellSize / 2 + more; return (['x', 'y', 'z'] as const).every((a) => c[a] - h < max[a] && c[a] + h > min[a]); };
@@ -42,20 +43,20 @@ export class CityGround {
   /** Is a piece of this cell hidden? The boxes that touch the cell are picked out once: most cells touch none, and one has up to 5,000 pieces */
   private bareIn(id: CellId, hidden: ReadonlyMap<string, readonly Box[]> = this.hidden): (b: BoxCol) => boolean {
     const l: Box[] = []; for (const all of hidden.values()) for (const box of all) if (meets(id, box, 0.01)) l.push(box); if (!l.length) return () => false;
-    return (b) => { let s: ReturnType<typeof spread> | null = null; for (const box of l) { const { min, max } = box; if (b.x >= min.x && b.x <= max.x && b.y >= min.y && b.y <= max.y && b.z >= min.z && b.z <= max.z && inside(s ??= spread(b), box)) return true; } return false; };
+    return (is) => { const b = is.was ?? is; let s: ReturnType<typeof spread> | null = null; for (const box of l) { const { min, max } = box; if (b.x >= min.x && b.x <= max.x && b.y >= min.y && b.y <= max.y && b.z >= min.z && b.z <= max.z && inside(s ??= spread(b), box)) return true; } return false; };
   }
   /** How often that has changed, and what it was when a cell was made. A cell waits some ticks between being made and being put in: if a
    *  district came meanwhile, it would be drawn with the plain pieces under the district's own */
   private turns = 0; private readonly madeAt = new Map<CellId, number>();
   private fresh(id: CellId): PageCell { did('streets'); this.madeAt.set(id, this.turns); return this.made(id, this.bareIn(id)); }
-  private made(id: CellId, bare: (b: BoxCol) => boolean): PageCell { return this.cells.make(id, (b) => this.phys.absent(b) || bare(b) || !!this.painted?.takes(b as Solid)); }
+  private made(id: CellId, bare: (b: BoxCol) => boolean, /** as it will be once these rooms are open, or shut */ then?: { room: string; open: boolean }): PageCell { return this.cells.make(id, (b) => (then && b.room === then.room ? then.open === !b.since : this.phys.absent(b)) || bare(b) || !!this.painted?.takes(b as Solid)); }
   /** who draws some kinds of the city's parts in place of its plain boxes (painted.ts). What one bumps into is the same with it and without */
   painted: Painted | null = null;
   /** Asked once, before the first cells are in. A painter that is ready later has them made anew */
   async paints(city: ConstructorParameters<typeof Painted>[0], solids: readonly Solid[], site: Site): Promise<void> {
     const all = await signed(); if (!all.length) return;
     this.painted = new Painted(city, solids, {
-      there: (id) => { const bare = this.bareIn(id); return (b) => !this.phys.absent(b) && !bare(b); },
+      there: (id) => { const bare = this.bareIn(id); return (b) => (b.was || b.room?.startsWith('cut ') ? !b.since : !this.phys.absent(b)) && !bare(b); /* (a house with an open shop in it still stands) */ },
       again: (cells, far) => { this.turns++; for (const id of cells) { if (!this.cells.has(id)) continue; this.changed.set(id, this.turns); if (far) this.far.again(id); if (this.drawing.has(id)) this.drawing.again(id, this.fresh(id)); } },
     }, all); await this.painted.opens(site);
   }
@@ -63,13 +64,18 @@ export class CityGround {
   /** The same in two steps: cell by cell (core/breath.ts) all is made and put in unseen, and what this gives back then shows it in one picture, so that the city's houses never stand inside the
    *  district's. In one go, a dozen cells of a large district took a picture 24 to 52 ms */
   *hiding(card: Card, yes: boolean): Generator<undefined, () => void> {
-    const { covers, id: by } = card; if (!covers?.length || yes === this.hidden.has(by)) return () => { /* it is so already */ };
-    const at = this.turns, then = new Map(this.hidden), its = this.cells.ids.filter((id) => covers.some((b) => meets(id, b))); if (yes) then.set(by, covers); else then.delete(by); yield;
-    for (const id of its) if (this.drawing.has(id)) { did('streets'); this.drawing.readies(id, by, this.made(id, this.bareIn(id, then))); yield; }
+    return yield* this.changing(card.id, card.covers ?? [], yes);
+  }
+  /** The rooms of a cell of the plain city are open from now on, or shut (cut.ts): whoever draws them says so when they stand. In the same two steps; a district's own change with its walls. Never while he is near one: he would stand in the house */
+  *opening(group: string, yes: boolean): Generator<undefined, () => void> { return yield* this.changing(group, [], yes); }
+  private *changing(by: string, covers: readonly Box[], yes: boolean): Generator<undefined, () => void> {
+    const room = roomOf(by), cut = new Set(this.cells.holding('room', room)); if ((!covers.length && !cut.size) || yes === this.hidden.has(by)) return () => { /* it is so already */ };
+    const at = this.turns, then = new Map(this.hidden), its = this.cells.ids.filter((id) => cut.has(id) || covers.some((b) => meets(id, b))); if (yes) then.set(by, covers); else then.delete(by); yield;
+    for (const id of its) if (this.drawing.has(id)) { did('streets'); this.drawing.readies(id, by, this.made(id, this.bareIn(id, then), { room, open: yes })); yield; }
     return () => {
-      if (yes === this.hidden.has(by)) { this.unready(card); return; } this.turns++; if (yes) this.hidden.set(by, covers); else this.hidden.delete(by);
+      if (yes === this.hidden.has(by)) { this.drawing.unreadies(by); return; } this.turns++; if (cut.size) this.phys.openRoom(room, yes); if (yes) this.hidden.set(by, covers); else this.hidden.delete(by);
       // (a cell that came in meanwhile, or in which something else has changed, is made now)
-      for (const id of its) { this.far.again(id); if (this.drawing.has(id) && ((this.changed.get(id) ?? 0) > at || !this.drawing.shows(id, by))) this.drawing.again(id, this.fresh(id)); this.changed.set(id, this.turns); this.painted?.again(id); } this.unready(card);
+      for (const id of its) { this.far.again(id); if (this.drawing.has(id) && ((this.changed.get(id) ?? 0) > at || !this.drawing.shows(id, by))) this.drawing.again(id, this.fresh(id)); this.changed.set(id, this.turns); this.painted?.again(id); } this.drawing.unreadies(by);
     };
   }
   /** what was made for that and is not shown goes again */ unready(card: Card): void { this.drawing.unreadies(card.id); }

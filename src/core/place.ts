@@ -10,6 +10,7 @@ export type Tone = 'floor' | 'wall' | 'pass' | 'fail';
 export interface Solid extends BoxCol {
   tone: Tone;
   /** its number in the city's file (page/pieces.ts) */ piece?: number;
+  /** it stands in a room that is cut out of a house, or is its wall: the cut leaves it alone (zone/city/cut.ts) */ inside?: true;
   /** seen and met only near by: left out of the far picture (page/drawn.ts) */ near?: true;
   /** its number among all of the city's parts, by which its kind is known (page/kinds.ts) */ nth?: number;
   /** what it is painted with, for a look that shows it (page/cells.ts, Mesh.paint) */ paint?: Paint;

@@ -15,7 +15,8 @@ import { shines } from '../../look/light/wet-shine';
 import { lights } from 'three/tsl';
 import type { Wear } from '../../../pages/one/stage';
 import type { Vec } from '../../core/hook';
-import type { Veil } from '../../core/physics';
+import type { BoxCol, Veil } from '../../core/physics';
+import { roomOf } from './cut';
 import type { Solid } from '../../core/place';
 import { did } from '../../core/works';
 import { SharedMeshes } from '../../draw/shared';
@@ -33,6 +34,7 @@ import { bounded } from '../../draw/bounds';
 import { dearest, ordered, rest, whole } from '../../look/far/cells';
 import { HandOver, range, thinning, type Many, type Ordered } from '../../look/far/hand-over';
 import { MANY } from '../../look/kit/blocks';
+import { NEAR as SMALL } from '../rooms/open/near';
 import { once } from '../../look/one-text';
 import { CityAir } from '../../look/light/air';
 import type { Turned } from '../../look/light/boxes';
@@ -82,7 +84,7 @@ export const COARSE = 24;
 export function lotsOfWalls<T extends { part: THREE.BufferGeometry }>(all: readonly T[], most: number): T[][] {
   const out: T[][] = []; let n = 0; for (const t of all) { const k = t.part.attributes.position!.count; if (!out.length || n + k > most) { out.push([]); n = 0; } out.at(-1)!.push(t); n += k; } return out;
 }
-export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** nothing is seen yet: whatever comes in now would only keep the cover closed (it waits for every shader that is asked for) */ covered(): boolean; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** the same made ready cell by cell; what it gives back shows it, in one picture */ hiding(card: Card, yes: boolean): Generator<undefined, () => void>; /** what was made ready for that and isn't shown goes */ unready(card: Card): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { removing(): Generator<undefined, void> }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null; /** a number that changes when cells of the city come or go */ cells(): number }
+export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** is it there now? A house with rooms in it is there whole or in pieces (cut.ts) */ there(b: Turned): boolean; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** nothing is seen yet: whatever comes in now would only keep the cover closed (it waits for every shader that is asked for) */ covered(): boolean; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** the same made ready cell by cell; what it gives back shows it, in one picture */ hiding(card: Card, yes: boolean): Generator<undefined, () => void>; /** what was made ready for that and isn't shown goes */ unready(card: Card): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { removing(): Generator<undefined, void> }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null; /** a number that changes when cells of the city come or go */ cells(): number }
 
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
 
@@ -102,14 +104,14 @@ export class Dress {
   constructor(private readonly city: City, /** closed (edge.ts) */ private readonly ways: readonly Way[] = [], cards: readonly Card[] = CARDS) {
     this.sent = new Uploaded(city.renderer); this.cards = [...cards, ...(ways.length ? [gatesCard(ways)] : []), ...(cards === CARDS && skylineOf() ? [skylineCard] : [])]; this.lidsOf = lidsFor(cards, city.phone);
     // (its lights stand in a scene of their own that nobody draws: in the city's they would light the plain city as well)
-    this.air = new CityAir(city.renderer, this.holds, { solids: city.stands, lamps: [], clock: city.clock, phone: city.phone, middle: 250, without: new Set(['haze', 'rain', 'mirror']) }); this.air.adapts = false; (this.air.light.shade.value as THREE.Color).setRGB(...SHADE);
+    this.air = new CityAir(city.renderer, this.holds, { solids: city.stands.filter(city.there), lamps: [], clock: city.clock, phone: city.phone, middle: 250, without: new Set(['haze', 'rain', 'mirror']) }); this.air.adapts = false; (this.air.light.shade.value as THREE.Color).setRGB(...SHADE);
     this.now = Object.assign(weather(), this.air.weather()); this.own = lights([this.air.light, this.air.hours.sun]) as unknown as THREE.Node; this.skin = this.lit(thinning(scanMaterial(city.wear.scans, city.wear.dirt, this.now), this.over));
   }
   /** made when the first district needs it, and kept */
   private readonly made = new Map<string, Promise<THREE.Material>>(); private readonly blown: Leaves[] = [];
   private kit(name: string, make: () => Promise<THREE.Material>): Promise<THREE.Material> { let m = this.made.get(name); if (!m) this.made.set(name, (m = make().then((x) => this.lit(x)))); return m; }
   /** the same for what gets thinner */
-  private thins(name: 'leaves' | 'cloth' | 'awnings' | 'goods' | 'rock', make: () => Promise<THREE.Material>): Promise<THREE.Material> { return this.kit(name, async () => thinning(await make() as THREE.MeshStandardNodeMaterial, this.over, name === 'cloth' ? undefined : MANY[name])); }
+  private thins(name: 'leaves' | 'cloth' | 'awnings' | 'goods' | 'near' | 'rock', make: () => Promise<THREE.Material>): Promise<THREE.Material> { return this.kit(name, async () => thinning(await make() as THREE.MeshStandardNodeMaterial, this.over, name === 'cloth' ? undefined : name === 'near' ? SMALL : MANY[name])); }
   private wind(l: Leaves): THREE.Material { this.blown.push(l); return l.material; }
   private lit<M extends THREE.Material>(m: M): M { (m as unknown as { lightsNode: THREE.Node }).lightsNode = this.own; return m; }
 
@@ -317,7 +319,7 @@ export class Dress {
   /** What of the city this district hides: it stands in the light's way no longer, or walls that nobody sees would shade its shops */
   private bareOf(card: Card): readonly Turned[] {
     let is = this.bare.get(card.id); if (is) return is; const covers = [...card.covers ?? [], ...card.gone ?? []], near = (this.blocks ??= new Blocks(this.city.stands)).near(card.box, 60);
-    is = near.filter((b) => { const s = spread(b); return covers.some((k) => inside(s, k)); }); this.bare.set(card.id, is); return is;
+    is = near.filter((b) => { const s = spread((b as BoxCol).was ?? b); return covers.some((k) => inside(s, k)); }); this.bare.set(card.id, is); return is;
   }
   private readonly bare = new Map<string, readonly Turned[]>(); private blocks: Blocks | null = null;
   /** The power of one district goes, street after street, or comes back. False while the day is so bright in it that a third of its lamps are out anyway (in the deep streets they burn at noon) */
@@ -342,9 +344,10 @@ export class Dress {
     /* (whoever has just come and has no streets yet asks for a list of its own in a picture or two: `relit`. Until then it stays dark) */ const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.streets), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 }, firsts: number[] = [], lamps: Source[] = [], solids: Turned[] = [], bare = new Set<Turned>();
     for (const q of all) {
       const { looks, streets } = q, a = of(looks); firsts.push(lamps.length);
-      /* (a district's candles come after its own lamps, whose places it knows) */ lamps.push(...(q.lights ??= [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length && !l.spare ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside }; }))); yield; for (const s of looks.solids) solids.push(placed(s, a)); yield; for (const b of this.bareOf(q.card)) bare.add(b); yield;
+      /* (a district's candles come after its own lamps, whose places it knows) */ lamps.push(...(q.lights ??= [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length && !l.spare ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside, few: 'few' in l ? l.few : undefined }; }))); yield; for (const s of looks.solids) solids.push(placed(s, a)); yield; for (const b of this.bareOf(q.card)) bare.add(b); yield;
     }
-    const { stands } = this.city, list: Turned[] = []; for (let i = 0; i < stands.length; i++) { if (i % 8000 === 7999) yield; if (!bare.has(stands[i]!)) list.push(stands[i]!); } for (const s of solids) list.push(s); yield;
+    /* (its rooms are open as soon as it is on this list, as its walls are gone: the light is reckoned a moment before both change in the picture) */ const rooms = new Set(all.map(({ card }) => roomOf(card.id))), there = (b: BoxCol): boolean => (b.room && rooms.has(b.room) ? !!b.since : this.city.there(b));
+    const { stands } = this.city, list: Turned[] = []; for (let i = 0; i < stands.length; i++) { if (i % 8000 === 7999) yield; if (!bare.has(stands[i]!) && there(stands[i]!)) list.push(stands[i]!); } for (const s of solids) list.push(s); yield;
     const changes = yield* this.air.light.relisted(list, [...lamps, ...SPARE, KEY, ...this.beside]); return () => { for (const [i, q] of all.entries()) { q.first = firsts[i]!; q.dark = false; } changes(); this.spare = lamps.length; this.stale.now(); };
   }
 
@@ -361,7 +364,7 @@ export class Dress {
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
     // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
     const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true, name = 'rest'): void => { for (const part of q) { did('streets'); const x = new THREE.Mesh(many ? whole(part) : part, by); x.userData.still = many ? 'tile' : 'own'; x.castShadow = throws; x.receiveShadow = true; g.add(x);
-      if (!many) this.sent.add(part); else tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); empties(part); this.sent.add(geometry); return (start, count) => { geometry.setDrawRange(start, count); }; } }); } };
+      if (!many) this.sent.add(part); else tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); empties(part); this.sent.add(geometry); return (start, count) => { geometry.setDrawRange(start, count); /* (an empty one is a draw all the same: the shops' goods are cut small, and most squares are too far off) */ if (many === SMALL) x.visible = count > 0; }; } }); } };
     for (const { all, late, pieces, thin, made } of walls) for (const t of [...all]) { const { id, part } = t; did('streets'); pieces.add(id, whole(part), one); tiles.push({ name: id, geometry: part, lot: pieces, hides: (yes) => { pieces.show(id, !yes); }, puts: ({ geometry }) => { empties(part); late.delete(t);
       /* (a phone waits until all of a lot is there: only then is it known how much room it needs, and it changes places in one go) */ if (this.city.phone) { made.set(id, geometry); pieces.show(id, true); /* (no floor asks for the old one any more) */ if (!late.size) { for (const [k, g] of made) { thin.add(k, g, one); empties(g); } made.clear(); } } else { thin.add(id, geometry, one); empties(geometry); pieces.remove(id); }
       if (!late.size) { pieces.dispose(); tiled.length = all.length = 0; /* (or `opens` keeps every shape) */ this.sent.add(...thin.full()); } return (start, n) => { if (!made.has(id)) thin.part(id, start, n); }; } }); await breath(); }
@@ -376,6 +379,7 @@ export class Dress {
     if (look.awnings?.triangles) { mesh(cutIn(look, 'awnings', TILE.rest), await this.thins('awnings', async () => this.wind(awningMaterial(await awningSheets(), { plain: false }))), true, true, 'awnings'); await breath(); }
     if (look.sails?.triangles) { mesh(cutIn(look, 'sails', TILE.whole), await this.thins('awnings', async () => this.wind(awningMaterial(await awningSheets(), { plain: false }))), true, false, 'sails'); await breath(); }
     if (look.goods?.triangles) { mesh(cutIn(look, 'goods', TILE.rest), await this.thins('goods', async () => goodsMaterial(await goodsSheets(), { plain: false })), MANY.goods, false, 'goods'); await breath(); }
+    if (look.near?.triangles) { mesh(cutIn(look, 'near', TILE.near), await this.thins('near', async () => scanMaterial(this.city.wear.scans, dirt, now)), SMALL, false, 'near'); await breath(); }
     if (look.rock?.triangles) { mesh(cutIn(look, 'rock', TILE.rest), await this.thins('rock', async () => rockMaterial(await rockSheets())), true, true, 'rock'); await breath(); }
     const panes = shapes.flatMap((s) => s.panes), boards = shapes.flatMap((s) => s.boards), bills = shapes.flatMap((s) => s.bills);
     if (panes.length) mesh(tilesOf(paneMesh(panes), TILE.rest), await this.kit('panes', async () => paneMaterial(rooms, dirt.noise, now))); await breath();

@@ -31,7 +31,7 @@ export const FROM = .78;
 const LEAST = 4, STEPS = 9, KEEPS = 127;
 const byteOf = (d: number): number => d >= LEAST * 2 ** STEPS ? KEEPS : Math.max(0, Math.min(KEEPS - 1, Math.floor(Math.log2(Math.max(d, LEAST) / LEAST) / STEPS * KEEPS))), metres = (b: number): number => b >= KEEPS ? Infinity : LEAST * 2 ** (b / KEEPS * STEPS);
 
-export interface Many { /** how far off the first one goes (m) */ from: number; /** a piece reaches no farther than this from its middle (m) */ size: number }
+export interface Many { /** how far off the first one goes (m) */ from: number; /** a piece reaches no farther than this from its middle (m) */ size: number; /** they do not grow: one after the other shrinks away, and from so far off none is there (m) */ until?: number; /** with `until`: what reaches no farther than `size` from its middle is gone sooner */ tiny?: { size: number; until: number } }
 /** from how far off each coarser list of triangles is good enough (m) */
 export const LEVELS = [0, 24, 64, 128, 256] as const;
 export interface Level { from: number; /** where it begins in the index */ start: number; /** for each step of the byte: how many of its numbers belong to pieces that show from farther off than that step */ counts: Uint32Array }
@@ -60,7 +60,7 @@ export function inOrder(g: THREE.BufferGeometry, many?: Many, /** the first one 
     const looks = [0, 0, 0]; for (const t of list) { const [a, b, c] = [0, 1, 2].map((q) => [0, 1, 2].map((k) => at[idx[t + q]! * 3 + k]!)) as [number[], number[], number[]], e = b.map((v, k) => v - a[k]!), f = c.map((v, k) => v - a[k]!), w = [e[1]! * f[2]! - e[2]! * f[1]!, e[2]! * f[0]! - e[0]! * f[2]!, e[0]! * f[1]! - e[1]! * f[0]!]; area += Math.hypot(...w) / 2; w.forEach((v, k) => { looks[k]! += v / 2; }); }
     if (many && reach > many.size) { ids.forEach((i) => { far[i * 4 + 3] = KEEPS; }); pieces.push({ shows: KEEPS, first, wide, tris: list }); continue; }
     if (many) { // one after the other: how many are left falls with the square of the distance, as each of them grows
-      seed = (seed * 48271) % 2147483647; const byte = Math.min(KEEPS - 1, byteOf(many.from / Math.sqrt(Math.max(1e-6, seed / 2147483647))));
+      seed = (seed * 48271) % 2147483647; const by = seed / 2147483647, byte = Math.min(KEEPS - 1, byteOf(many.until ? (many.tiny && reach <= many.tiny.size ? many.tiny.until : many.until) * (.8 + .2 * by) : many.from / Math.sqrt(Math.max(1e-6, by))));
       ids.forEach((i) => { for (let k = 0; k < 3; k++) far[i * 4 + k] = Math.round(Math.max(-1, Math.min(1, (at[i * 3 + k]! - m[k]!) / many.size)) * 127); far[i * 4 + 3] = byte; }); pieces.push({ shows: byte, first, wide, tris: list }); continue;
     }
     // a wire that hangs in a bow is no wider for it: what counts is the skin it has for its length. It thins towards itself, not towards the straight line
@@ -157,6 +157,14 @@ function longWay(at: Float32Array, ids: number[], m: number[]): number[] {
   const l = Math.hypot(...v); return v.map((x) => x / l);
 }
 
+/** What `many` never lets go, being too large to shrink, and the rest: corners of triangles, for whoever puts the first with things that stay */
+export function lasting(g: THREE.BufferGeometry, many: Many): { stay: number[]; go: number[] } {
+  const at = g.attributes.position!.array as Float32Array, idx = g.index!.array, n = at.length / 3, spot = spotsOf(at), root = new Int32Array(n).map((_, i) => i), find = (i: number): number => { while (root[i] !== i) i = root[i] = root[root[i]!]!; return i; }, join = (a: number, b: number): void => { a = find(a); b = find(b); if (a !== b) root[Math.max(a, b)] = Math.min(a, b); };
+  /* (all that shares a corner is one here: a little more than what `inOrder` takes for one piece, and a tenth of its work) */ const first = new Map<number, number>(); for (let i = 0; i < n; i++) { const f = first.get(spot[i]!); if (f === undefined) first.set(spot[i]!, i); else join(f, i); } for (let t = 0; t < idx.length; t += 3) { join(idx[t]!, idx[t + 1]!); join(idx[t]!, idx[t + 2]!); }
+  const low = new Float32Array(n * 3).fill(Infinity), high = new Float32Array(n * 3).fill(-Infinity); for (let i = 0; i < n; i++) { const r = find(i); for (let k = 0; k < 3; k++) { const v = at[i * 3 + k]!; if (v < low[r * 3 + k]!) low[r * 3 + k] = v; if (v > high[r * 3 + k]!) high[r * 3 + k] = v; } }
+  const large = (r: number): boolean => [0, 1, 2].some((k) => (high[r * 3 + k]! - low[r * 3 + k]!) / 2 > many.size), is = new Int8Array(n), stay: number[] = [], go: number[] = [];
+  for (let t = 0; t < idx.length; t += 3) { const r = find(idx[t]!); if (!is[r]) is[r] = large(r) ? 1 : 2; (is[r] === 1 ? stay : go).push(idx[t]!, idx[t + 1]!, idx[t + 2]!); } return { stay, go };
+}
 /** Where the eye is, for all materials at once. (Not the camera's own place: in the shade's picture that is the sun's) */
 export class HandOver {
   readonly eye: N = common(new THREE.Vector3()); /** how much nearer the lens brings things than 60 degrees do */ readonly lens: N = common(1); /** 0: nothing gets thin, to see what that does */ readonly on: N = common(1);
@@ -170,7 +178,7 @@ export class HandOver {
 /** Lets a material's pieces get thin with the distance. After whatever else moves its corners */
 export function thinning<M extends THREE.MeshStandardNodeMaterial>(mat: M, over: HandOver, many?: Many): M {
   const a: N = attribute('aFar', 'vec4'), at: N = (mat as N).positionNode ?? positionLocal, away: N = length((modelWorldMatrix as N).mul(vec4(positionLocal, 1)).xyz.sub(over.eye)).div(over.lens), shows: N = float(2).pow(a.w.mul(STEPS)).mul(LEAST), never: N = a.w.greaterThan(.996), left: N = max(float(1).sub(smoothstep(shows.mul(FROM), shows, away)), max(never.select(1, 0), float(1).sub(over.on)));
-  const scale: N = many ? left.mul(never.select(1, max(1, min(away.div(many.from), 6)).sub(1).mul(over.on).add(1))).sub(1).mul(many.size) : left.sub(1).mul(shows.div(SHOWS));
+  const scale: N = many ? left.mul(many.until ? 1 : never.select(1, max(1, min(away.div(many.from), 6)).sub(1).mul(over.on).add(1))).sub(1).mul(many.size) : left.sub(1).mul(shows.div(SHOWS));
   (mat as N).positionNode = at.add(a.xyz.mul(scale)); return mat;
 }
 /** two ways that differ by less than this (the cosine) are one; two flat sides no farther apart than this lie in one plane (m) */ const SAME = .985, PLANE = .03;

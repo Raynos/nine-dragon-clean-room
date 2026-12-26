@@ -19,7 +19,7 @@ import { upright, uprights, type Turned } from './boxes';
 type N = any;
 
 /** a lamp, a sign or a lit room, as src/look/parts/shape.ts lists them. `circuit` is the street whose power it hangs on. */
-export interface Source { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number; reach: number; circuit?: number; /** It hangs in a room that no daylight reaches, and burns by day too. Left out: the baker goes by the sky round it, in cells of 5 m, and takes a deep room for the street before it. Not for making a street prettier at noon */ inside?: true }
+export interface Source { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number; reach: number; circuit?: number; /** It hangs in a room that no daylight reaches, and burns by day too. Left out: the baker goes by the sky round it, in cells of 5 m, and takes a deep room for the street before it. Not for making a street prettier at noon */ inside?: true; /** only the four nearest of these burn as real lamps (near.ts, FEW) */ few?: true }
 /** how much of its power each lamp has at this hour: `open` is the sky round it (Baker.open), `day` the day's brightness */
 export const burnsAt = (lamps: readonly Source[], open: ArrayLike<number>, day: number): Float32Array => Float32Array.from(open, (o, i) => (lamps[i]?.inside ? 1 : burning(o, day)));
 export function pack(all: readonly Source[]): Float32Array { const out = new Float32Array(all.length * 8); for (const [i, { at, reach, colour, power, circuit = 0 }] of all.entries()) out.set([at[0], at[1], at[2], reach, colour[0] * power, colour[1] * power, colour[2] * power, circuit], i * 8); return out; }
@@ -193,7 +193,7 @@ export class CityLight extends THREE.Light {
     const { burns, levels } = this, day = this.day.value as number;
     // (as bright as it was a moment ago; and a lamp nobody had yet goes by the sky that stood open there before. All of them burned here, at noon too, until the slow thread had answered)
     this.burns = Float32Array.from(lamps, (l, k) => { const i = from[k]!; return i >= 0 ? burns[i]! : l.inside || !this.airy ? 1 : burning(this.opens({ x: l.at[0], y: l.at[1], z: l.at[2] }), day); });
-    this.levels = Float32Array.from(from, (i) => levels[i] ?? 1); this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.next = { solids, list, boxes: null, ready };
+    this.levels = Float32Array.from(from, (i) => levels[i] ?? 1); this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.near.few = lamps.flatMap((l, i) => (l.few ? [i] : [])); this.next = { solids, list, boxes: null, ready };
   }
   private next: { solids: readonly Turned[]; list: Float32Array; /** worked out already, for these solids */ ready?: Ready | undefined; /** once the quick thread has it */ boxes: Float32Array | null } | null = null;
   /** the list goes to the threads: once a picture, before anything is asked of them */

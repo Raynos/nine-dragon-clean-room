@@ -38,13 +38,19 @@ const shops = (id: string, looks: Side, sells: readonly Trade[], ...doors: Front
 const rail = (id: string, left: readonly [number, number], right: readonly [number, number]): Front => ({ id, kind: 'rail', left, right, foot: [y, y], top: y, deep: 0, doors: [] });
 const [wx0, wx1, wz0, wz1] = WELL, E = .1;
 
+/** Black eyes (rooms-open.ts): the hole it stands open with, and the counters beside it: m along the front from its middle, and how wide their holes are */
+export const WAY_IN = { wide: 3.74, high: 2.3 } as const;
+export const COUNTERS = [{ off: -3.41, wide: 1.28, kind: 'herbs' }, { off: 3.41, wide: 1.28, kind: 'fish' }] as const;
+/** holes in the front of e4: what is behind them is drawn there. The room's own is the first */
+const holes = [{ off: 0, wide: WAY_IN.wide }, ...COUNTERS].map(({ off, wide }, i): FrontDoor => ({ id: i ? `e4 counter ${i}` : 'e4 door', at: 4.5 + off, y, wide, high: WAY_IN.high, open: false, through: true }));
+
 export const PLAN: StreetPlan = {
   id: 'dragon-gate', seed: 138, bare: true,
   // in by the gate, past the tea house, and round the opening between its railing and the kiosks
   way: ([[-9.2, 83.6, 5], [-4, 90, 5], [-4, 97.4, 5], [-11.55, 100.4, 3.2], [-11.55, 126.8, 4], [13.6, 126.8, 4], [13.6, 105, 4]] as const).map(([x, z, free]) => ({ at: [x, y, z] as const, free })),
   fronts: [
     shops('w1', 'e', ['cakes'], door('w1', 7.6, false)), shops('w2', 'e', ['noodles', 'roast'], door('w2', 4.5, true)), { ...shops('w3', 'e', ['herbs', 'fruit'], door('w3', 1.3, false)), wakes: 4 }, { ...shops('w4', 'e', ['tailor'], door('w4', 6.8, true, 2.4)), wakes: 4 }, shops('w5', 'e', ['tea', 'cakes'], door('w5', 7.8, false)), shops('w6', 'e', ['hardware'], door('w6', 1.4, true)),
-    shops('e1', 'w', ['electric'], door('e1', 1.4, false)), shops('e2', 'w', ['tea', 'noodles'], door('e2', 7.7, true)), shops('e3', 'w', ['roast', 'fruit'], door('e3', 1.3, false)), shops('e4', 'w', ['herbs', 'fish'], door('e4', 4.5, true)), /* (nothing stands before the smith: he trades there) */ { ...shops('e5', 'w', ['smith'], door('e5', 2, true, 2.4)), tidy: true }, shops('e6', 'w', ['coats', 'cakes'], door('e6', 7.7, false)),
+    shops('e1', 'w', ['electric'], door('e1', 1.4, false)), shops('e2', 'w', ['tea', 'noodles'], door('e2', 7.7, true)), shops('e3', 'w', ['roast', 'fruit'], door('e3', 1.3, false)), shops('e4', 'w', ['herbs', 'fish'], ...holes), /* (nothing stands before the smith: he trades there) */ { ...shops('e5', 'w', ['smith'], door('e5', 2, true, 2.4)), tidy: true }, shops('e6', 'w', ['coats', 'cakes'], door('e6', 7.7, false)),
     // the tea house stands free: its shop looks at the square, its other sides are homes
     shops('tea', 'e', ['tea'], door('tea e', 5.3, false)), shops('tea', 's', ['cakes'], door('tea', 6.2, true)), shops('tea', 'n', ['tea', 'noodles']), shops('corner', 's', ['noodles'], door('corner', 1.2, true)),
     rail('well w', [wx0 - E, wz0 - E], [wx0 - E, wz1 + E]), rail('well s', [wx0 - E, wz1 + E], [wx1 + E, wz1 + E]), rail('well e', [wx1 + E, wz1 + E], [wx1 + E, wz0 - E]), rail('well n', [7.85, wz0 - E], [wx0 - E, wz0 - E]),

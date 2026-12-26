@@ -377,7 +377,7 @@ export function lantern(s: Shape, o: { size?: number; colour?: RGB } = {}): void
 }
 
 /** A run of pipes up a wall with their clamps. */
-export function pipes(s: Shape, o: { from: number; to: number; count?: number; radius?: number; paint?: Paint }): void {
+export function pipes(s: Shape, o: { from: number; to: number; count?: number; radius?: number; paint?: Paint; /** where its brackets go, if not into `s` */ small?: Shape }): void {
   const r = o.radius ?? .06, n = o.count ?? 2, paint = o.paint ?? p('metal-flaking', [.9, .85, .8], { wet: .9, grime: .7 });
-  for (let i = 0; i < n; i++) { const x = i * r * 3.2, q = r * (1 - (i % 3) * .18); s.tube([[x, o.from, r + .05], [x, o.to, r + .05]], q, paint, 10, true); for (let y = o.from + .8; y < o.to; y += 2.1) s.box([x - q - .02, y, 0], [x + q + .02, y + .05, r * 2 + .07], STEEL, { bevel: .008 }); }
+  for (let i = 0; i < n; i++) { const x = i * r * 3.2, q = r * (1 - (i % 3) * .18); s.tube([[x, o.from, r + .05], [x, o.to, r + .05]], q, paint, 10, true); for (let y = o.from + .8; y < o.to; y += 2.1) (o.small ?? s).box([x - q - .02, y, 0], [x + q + .02, y + .05, r * 2 + .07], STEEL, { bevel: .008 }); }
 }

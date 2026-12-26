@@ -6,7 +6,7 @@ import type { Card } from '../../src/zone/city/district';
 const box = (x: number): { min: { x: number; y: number; z: number }; max: { x: number; y: number; z: number } } => ({ min: { x, y: 1, z: 1 }, max: { x: x + 160, y: 9, z: 9 } });
 const ground = (): { g: CityGround; log: string[] } => {
   const log: string[] = [], ready = new Set<string>(), g = Object.create(CityGround.prototype) as CityGround;
-  Object.assign(g, { turns: 0, hidden: new Map(), clear: new Map(), changed: new Map(), madeAt: new Map(), phys: { absent: () => false }, far: { again() { /* */ } }, cells: { ids: Array.from({ length: 1000 }, (_, i) => `${Math.floor(i / 100)},${Math.floor(i / 10) % 10},${i % 10}`), make: (id: string) => ({ id }) },
+  Object.assign(g, { turns: 0, hidden: new Map(), clear: new Map(), changed: new Map(), madeAt: new Map(), phys: { absent: () => false }, far: { again() { /* */ } }, cells: { ids: Array.from({ length: 1000 }, (_, i) => `${Math.floor(i / 100)},${Math.floor(i / 10) % 10},${i % 10}`), make: (id: string) => ({ id }), holding: () => [] },
     drawing: { has: () => true, readies: (id: string, by: string) => { log.push('ready'); ready.add(`${by} ${id}`); }, shows: (id: string, by: string) => { const is = ready.delete(`${by} ${id}`); if (is) log.push('shown'); return is; }, again: () => { log.push('again'); }, unreadies: (by: string) => { for (const n of ready) if (n.startsWith(by)) { ready.delete(n); log.push('dropped'); } } } });
   return { g, log };
 };

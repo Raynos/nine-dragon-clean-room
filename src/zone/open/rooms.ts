@@ -55,7 +55,7 @@ interface Door { of: string; card: RoomCard; sign: THREE.Object3D; /** its open 
 const COMES = 9, GOES = 16, BURNS = 30;
 
 /** What his hands can do in a room, as it stands there: its pieces, and the round that is played now or was the last. */
-class Table {
+export class Table {
   readonly place: Place; round: Round; private readonly pieces = new Map<string, THREE.Object3D>(); private t = 0; private readonly part = (n: string): THREE.Object3D => this.pieces.get(n)!;
   constructor(card: RoomCard, readonly does: Does, props: Props, private readonly seed: () => number) {
     const { what, at, turn = 0 } = does.hands!; this.place = { at: placeIn(card, at[0], at[2], at[1]), turn: card.door.out + turn * Math.PI / 180 }; const root = new THREE.Group(); root.name = `for his hands: ${does.id}`; root.position.set(this.place.at.x, this.place.at.y, this.place.at.z); root.rotation.y = this.place.turn; props.group.add(root); /* (for walks: what a good hand would do now) */ root.userData.round = () => this.round;
@@ -114,7 +114,7 @@ export class Within {
 }
 
 /** one cricket, once: three short strokes of a very high tone */
-function chirps(audio: Zone['audio']): void {
+export function chirps(audio: Zone['audio']): void {
   const bus = audio?.into('sfx'); if (!bus) return; const { ctx } = bus; for (let i = 0; i < 3; i++) { const at = ctx.currentTime + i * 0.075, s = ctx.createOscillator(), g = ctx.createGain(); s.frequency.value = 4350 + i * 40; g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(0.05, at + 0.012); g.gain.exponentialRampToValueAtTime(0.0002, at + 0.06); s.connect(g).connect(bus.to); s.start(at); s.stop(at + 0.07); }
 }
 /** what is drawn of it casts nothing: its lamps have their own shade (shadeOf) */
@@ -163,7 +163,7 @@ export default {
       o.offers([{ id: 'out of the room', at: placeIn(c, 0, c.size[1] / 2 - 0.3), reach: 1.2, word: 'Go out', always: true, press: () => { out(c); } }, /* (whoever stands at the door wants out: the scales beside it took his E) */ ...left.map((d): Offer => ({ id: `room ${d.id}`, at: placeIn(c, ...d.at), reach: Math.max(0.6, Math.min(1.2, Math.hypot(d.at[0], c.size[1] / 2 - 0.3 - d.at[1]) - 0.75)), word: d.word, press: () => { does(w, d); } }))]);
     };
     /** the rooms of a district he comes near to */
-    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) { const c = coming[i]!; if (away(hero.pos, c.box) > NEAR) continue; coming.splice(i, 1); void again(files[`../../districts/${c.id}/indoors.ts`]!).then((all) => { if (over) return; for (const card of all) { if (card.shut && !BUILDERS) continue; const { at: [x, y, z], out: turn } = card.door; doors.push({ of: c.id, card, sign: signs.add(sign, { x: x + Math.sin(turn) * 0.05 + Math.cos(turn) * BESIDE, y: y + 1.35, z: z + Math.cos(turn) * 0.05 - Math.sin(turn) * BESIDE }, turn), front: card.front ? signs.add((s) => { front(s, card.front!); }, { x, y, z }, turn) : null }); } if (!room) offers(); }).catch((e: unknown) => { console.warn(`no rooms in ${c.id}:`, e); }); } };
+    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) { const c = coming[i]!; if (away(hero.pos, c.box) > NEAR) continue; coming.splice(i, 1); void again(files[`../../districts/${c.id}/indoors.ts`]!).then((all) => { if (over) return; for (const card of all) { if (card.street || (card.shut && !BUILDERS)) continue; const { at: [x, y, z], out: turn } = card.door; doors.push({ of: c.id, card, sign: signs.add(sign, { x: x + Math.sin(turn) * 0.05 + Math.cos(turn) * BESIDE, y: y + 1.35, z: z + Math.cos(turn) * 0.05 - Math.sin(turn) * BESIDE }, turn), front: card.front ? signs.add((s) => { front(s, card.front!); }, { x, y, z }, turn) : null }); } if (!room) offers(); }).catch((e: unknown) => { console.warn(`no rooms in ${c.id}:`, e); }); } };
     const run: Running = {
       tick(dt) {
         /* (he fell, stood up elsewhere, or a journey has taken him) */ if (room && !busy && !holds(room.card, hero.pos, 0.6)) { leaves(); offers(); }

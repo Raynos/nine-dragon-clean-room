@@ -20,9 +20,9 @@ const STEP = 0.25, BESIDE = 1.5, LEVEL = 0.15, FALL = 0.6, BODY = 0.3;
 const LEAST = 0.25;
 
 const server = await createServer({ configFile: false, root: ROOT, logLevel: 'error', server: { middlewareMode: true, hmr: false, watch: null } }), load = (path) => server.ssrLoadModule(join(ROOT, path));
-const [{ Physics }, { Place }, { cellOf }, { Cells }, { builtCity }, { undress }, { CARDS, EVERY }, { Ways }, { TileNav }] = await Promise.all(['src/core/physics.ts', 'src/core/place.ts', 'src/core/space.ts', 'src/page/cells.ts', 'src/page/city-file.ts', 'src/zone/city/undress.ts', 'src/zone/city/district.ts', 'src/ways/bundle.ts', 'src/ways/nav.ts'].map(load));
+const [{ Physics }, { Place }, { cellOf }, { Cells }, { builtCity }, { undress }, { CARDS, EVERY }, { Ways }, { TileNav }, { hollowed }] = await Promise.all(['src/core/physics.ts', 'src/core/place.ts', 'src/core/space.ts', 'src/page/cells.ts', 'src/page/city-file.ts', 'src/zone/city/undress.ts', 'src/zone/city/district.ts', 'src/ways/bundle.ts', 'src/ways/nav.ts', 'src/zone/city/cuts-now.ts'].map(load));
 const packed = JSON.parse(gunzipSync(readFileSync(film)).toString()), places = JSON.parse(readFileSync(join(ROOT, 'pages/city/places.json'), 'utf8')); undress(packed, EVERY);
-const cells = new Cells(builtCity(packed, places)), ways = new Ways(new Uint8Array(gunzipSync(readFileSync(join(ROOT, `src/zone/city/ways/${city}.ways`)))).buffer), nav = new TileNav();
+const built = builtCity(packed, places); built.geo.solids = hollowed(built.geo.solids); const cells = new Cells(built), ways = new Ways(new Uint8Array(gunzipSync(readFileSync(join(ROOT, `src/zone/city/ways/${city}.ways`)))).buffer), nav = new TileNav();
 for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
 const has = (id, file) => existsSync(join(ROOT, 'src/districts', id, file)), ids = wanted ?? CARDS.filter((c) => c.open).map((c) => c.id);
 

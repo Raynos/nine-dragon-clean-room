@@ -64,7 +64,7 @@ const adds = ({ what, word, coins = 12, adds: a }: Game): Does => ({ id: 'more',
 export function roomOf(l: Line): RoomCard {
   const k: Kind = KINDS[l.kind], size = l.size ?? k.size; let n = l.seed ?? l.id.length; const made = k.plan(l, ...size, (...of) => of[n++ % of.length]!), p = l.mirror ? flips(made) : made, game = gameOf(l), other = game ? k.games![game] : null;
   return {
-    ...(l.shut && { shut: true as const }), id: l.id, name: l.name, only: l.only, door: l.door, up: l.up ?? 3.3, aside: l.aside ?? 0, behind: l.behind ?? 0.4, size, taste: p.taste, ...((l.finish ?? p.finish) !== undefined && { finish: l.finish ?? p.finish }),
+    ...(l.shut && { shut: true as const }), ...(l.street && { street: true as const }), id: l.id, name: l.name, only: l.only, door: l.door, up: l.up ?? 3.3, aside: l.aside ?? 0, behind: l.behind ?? 0.4, size, taste: p.taste, ...((l.finish ?? p.finish) !== undefined && { finish: l.finish ?? p.finish }),
     front: { sign: l.sign ?? p.sign, ...(p.tall && !l.sign && { tall: true as const }), cloth: l.cloth, light: l.light, lamp: p.lamp ?? l.light, ...(p.hidden && !l.sign && { hidden: true as const }), room: p.room }, kit: { kind: l.kind, who: l.who, find: l.find, ...(game && { game, games: Object.keys(k.games!) }) }, ...(p.hum && { hum: p.hum }), lamps: p.lamps, pieces: l.with ? [...p.pieces, ...l.with] : p.pieces, lives: p.lives, does: other?.adds ? [...p.does, ...(l.mirror ? flips({ ...made, does: [adds(other)] }).does : [adds(other)])] : other ? p.does.map((d) => (d.hands ? { ...d, word: other.word, coins: other.coins ?? d.coins, hands: { ...d.hands, what: other.what } } : d)) : p.does,
   };
 }

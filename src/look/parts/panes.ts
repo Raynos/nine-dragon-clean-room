@@ -16,6 +16,8 @@ type N = any;
 
 /** `room` of a pane: 0 to 7 are the painted rooms, 8 to 13 the painted shops */
 export const ROOMS = { kitchen: 0, living: 1, workshop: 2, bedroom: 3, noodles: 4, herbs: 5, corridor: 6, mahjong: 7, roast: 8, goods: 9, tea: 10, repairs: 11, tailor: 12, noodleShop: 13 } as const;
+/** added to `room` of a home: close by a net curtain hangs in its window. (Not in others: the temple's windows over the market are looked through from the title) */
+export const NETTED = 16;
 
 export async function roomPictures(): Promise<{ rooms: THREE.Texture; shops: THREE.Texture }> {
   const [rooms, shops] = await Promise.all([pictureAt(roomsUrl), pictureAt(shopsUrl)]);
@@ -47,7 +49,7 @@ export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Text
 function glazed(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise: THREE.Texture, sky: Weather, day?: (way: N) => N): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   mat.name = 'Panes';
-  const pane: N = attribute('aPane', 'vec4'), tint: N = attribute('aTint', 'vec3'), at: N = uv(), W: N = pane.x, H: N = pane.y, which: N = floor(pane.z.add(.5)), shop: N = step(7.5, which);
+  const pane: N = attribute('aPane', 'vec4'), tint: N = attribute('aTint', 'vec3'), at: N = uv(), W: N = pane.x, H: N = pane.y, code: N = floor(pane.z.add(.5)), /* 16 and more: a home that wants a net curtain close by (NETTED) */ netted: N = step(15.5, code), which: N = code.sub(netted.mul(16)), shop: N = step(7.5, which);
   const n: N = normalWorldGeometry, across: N = normalize(vec3(n.z, 0, n.x.negate()).add(vec3(1e-5, 0, 0))), eye: N = normalize(positionWorld.sub(cameraPosition));
   const seed: N = fract(pane.w.mul(97.31)), h1: N = hash(seed.mul(9173).add(1)), h2: N = hash(seed.mul(5501).add(2)), h3: N = hash(seed.mul(3307).add(3));
   // the room behind: a little wider and taller than the pane, 2.2 to 3.4 m deep (a shop 2.6)
@@ -74,6 +76,9 @@ function glazed(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise:
   const blind: N = step(3.5, kind).mul(shop.oneMinus()).mul(step(h1.mul(.7).add(.1), at.y)), slat: N = smoothstep(.12, .3, fract(at.y.mul(H).mul(16)));
   let seen: N = mix(room, dye.mul(folds).mul(.5), cloth);
   seen = mix(seen, vec3(.5, .4, .26).mul(slat).mul(.5), blind);
+  // (nobody stands before a home and looks into a room that is only a picture: from some 13 m on a net curtain takes over, thin at first and whole at 9. What is behind it still moves a little)
+  const net: N = netted.mul(smoothstep(13, 9, positionWorld.sub(cameraPosition).length())).mul(shop.oneMinus()).mul(max(cloth, blind).oneMinus()), weave: N = sin(at.x.mul(W).mul(29).add(sin(at.y.mul(3)).mul(1.1))).mul(.16).add(.84);
+  seen = mix(seen, vec3(.62, .43, .24).mul(weave).mul(at.y.mul(-.35).add(1)).mul(.42), net.mul(.86));
   const dust: N = texture(noise, vec2(at.x.mul(W).mul(.7), at.y.mul(H).mul(.2)).add(seed)).r, film: N = clamp(dust.mul(.5).add(smoothstep(.0, .3, at.y).oneMinus().mul(.35)), 0, .8).mul(mix(float(1), float(.3), shop));
   // lit is 0 for a dark flat; the rest are dimmer or brighter by it
   // (and only so many homes are awake at this hour; a shop keeps its light)

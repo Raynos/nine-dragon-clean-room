@@ -16,6 +16,8 @@ export const TOP = { min: { x: -50, y: 176.5, z: -48 }, max: { x: 54, y: 223, z:
 export const SOUTH = { min: { x: 2.4, y: 205, z: 53 }, max: { x: 11.6, y: 218, z: 84 } } as const;
 /** the hall at the deck's far end and the stairwell beside it, up to the Night Market's floor at y 226: that one is the market's */
 export const THROAT = { min: { x: 0.9, y: 209, z: 82.5 }, max: { x: 22.4, y: 225.95, z: 95.4 } } as const;
+/** One house of the ring is half a metre higher than TOP: the city drew it as well, its shut front in the middle of the open barber's. `bay`: which of the ring's it is (middle.ts); `high`: m */
+export const TALL = { bay: -14, high: 12.5, min: { x: -21.2, y: 210.9, z: -35.3 }, max: { x: -13, y: 223.6, z: -28.2 } } as const;
 /** and its topmost flight, which ends in that floor */
 export const CLIMB = { min: { x: 11.8, y: 220.4, z: 89 }, max: { x: 20.2, y: 227.4, z: 92.2 } } as const;
 /** Two thin braces under the terrace that cross the street at a man's height; whoever came along got stuck. The city takes a piece out only if it lies

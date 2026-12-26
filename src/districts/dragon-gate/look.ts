@@ -5,6 +5,7 @@ import type { Vec } from '../../core/hook';
 import type { Asked, Looks } from '../../zone/city/district';
 import { shapesOf } from '../../zone/city/shapes';
 import type { Ground } from '../../zone/grounds';
+import { insides } from './rooms-open';
 import { artThings } from './art';
 import { card } from './card';
 import { Dragon, Moves } from './dragon';
@@ -23,7 +24,7 @@ import { STONE } from './square';
 import { shines } from './slabs';
 
 /** a place of peace: no camps, no head. Its work leads elsewhere (work.ts). Shops, food and contracts begin where there is a zone (src/zone/open) */
-const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs, board, rares: [], spots: card.spots, finds, keepers: ['smith', 'noodles', 'tea', 'tailor'],
+const ZONE: Ground = { id: card.id, name: card.name, inside: insides(), levels: [1, 3], camps: [], jobs, board, rares: [], spots: card.spots, finds, keepers: ['smith', 'noodles', 'tea', 'tailor'],
   // (until the market's hall stands in the city under the opening, its door is another place: a word at the head of the stair)
   ways: hallStands() ? [] : [{ id: 'to-night-market', from: 'stair', name: 'Night Market', to: 'night-market', spot: 'stair' }], trouble,
   tables: [{ spot: DICE, game: 'dice', name: 'Dice table', word: 'Sit down and play dice', hat: 'opera-hat' },

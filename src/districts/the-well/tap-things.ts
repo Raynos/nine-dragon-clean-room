@@ -16,6 +16,7 @@ export function can(s: Shape, tint: RGB, grip = true): void {
 export const canTint = (side: Side, k: number): RGB => TINTS[side]![Math.floor(hash2(k + side * 300, 8) * 4)]!;
 /** One street's hundred, two wide and three high, the front of the row first and the topmost before what it stands on: so a row grows shorter from its
  *  front by leaving out the first ones, and it is one draw. Drawn round the tower's middle, so that turning it moves it up along the street */
+/* BEFORE THE EVENT OPENS (event.ts, `shut`): the first row runs from -63.3 to -57.5 degrees, right across the open door of the doctor's room (-65.2 to -58.6 with a metre on either side) */
 const ROWS = [{ first: -63.3, way: 1, r: [37.38, 37.63] }, { first: -67.1, way: -1, r: [33.72, 33.47] }] as const;
 export function row(side: Side): (s: Shape) => void {
   const { first, way, r } = ROWS[side]; return (s) => { for (let k = 0; k < CANS; k++) { const n = Math.floor(k / SLICE), up = 2 - Math.floor((k % SLICE) / 2), deg = first + way * STEP * n, j = (q: number): number => hash2(k + side * 211, q) - 0.5; s.at(on(deg, r[k % 2]! + j(1) * 0.02, 0.05 + up * 0.357), deg + j(2) * 9 + (up ? 0 : j(3) * 6), () => { can(s, canTint(side, k)); }); } };

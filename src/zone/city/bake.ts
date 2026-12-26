@@ -15,7 +15,8 @@ import { TileNav } from '../../ways/nav';
 import type { Tile } from '../../ways/tiles';
 import type { Lane } from '../../ground/feel';
 import { bodyOf, type Row } from './bodies';
-import { EVERY, type Box, type Card } from './district';
+import { hollowed, ROOMS } from './cuts-now';
+import { EVERY, withRooms, type Box, type Card } from './district';
 import type { Drawn, Shapes } from './shapes';
 import { undress } from './undress';
 
@@ -40,21 +41,21 @@ const OWN = Object.values(import.meta.glob<{ floors(): Solid[]; /** its stairs t
 const BODIES = Object.entries(import.meta.glob<readonly Row[]>('./bodies/*/*.json', { eager: true, import: 'default' })).filter(([f]) => f.includes(`/${now.city}/`)).map(([, rows]) => rows.map(bodyOf));
 /** And all else that an open district sets in for good, as its drawing gives it to the game (shapes.ts): 18 of them had no floors.ts, and the arrow led along inside their railings and through their houses.
  *  Not the unseen edges, that let him through from one side and hold him only in a mission */
-const SHAPES = import.meta.glob<Shapes>('../../districts/*/shapes.ts', { eager: true, import: 'shapes' });
+export const SHAPES = import.meta.glob<Shapes>('../../districts/*/shapes.ts', { eager: true, import: 'shapes' });
 /** in the city's metres. (Ten districts reckon in their own, and all their houses, railings and boards lay in a heap at 0, 0, 0: from Mrs Yiu's platform the arrow led down the shaft, 24 December) */
 export const placed = ({ at = { x: 0, y: 0, z: 0 }, ground }: Pick<Drawn, 'at' | 'ground'>): Solid[] => ground.solids.filter((b) => !b.edge).map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }));
 let drawn: Solid[] | undefined;
-const setIn = (): Solid[] => drawn ??= EVERY.filter((c) => c.open).flatMap(({ id }) => { const s = SHAPES[`../../districts/${id}/shapes.ts`]?.({ phone: false }); return s ? placed(s) : []; });
+const setIn = (): Solid[] => drawn ??= EVERY.filter((c) => c.open).flatMap(({ id }) => { const s = SHAPES[`../../districts/${id}/shapes.ts`]?.({ phone: false }); return s ? placed(withRooms(s, ROOMS.filter((r) => r.group === id))) : []; });
 /** what is baked: the first part, and every district that has a card, whether open, closed or still waiting */
 export const OPEN: readonly Column[] = columns([...FIRST, ...EVERY.flatMap(wide)]);
 
 /** All that stands in and round these columns, as he meets it in the game */
 export async function standing(file: Packed, open: readonly Column[]): Promise<Physics> {
-  undress(file, EVERY); const cells = new Cells(builtCity(file, places)), phys = await Physics.create(), place = new Place(phys);
+  undress(file, EVERY); const built = builtCity(file, places); /* (with every room open: until its floor is felt nobody but he comes into one) */ built.geo.solids = hollowed(built.geo.solids); const cells = new Cells(built), phys = await Physics.create(), place = new Place(phys);
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));
-  for (const own of OWN) phys.addStatic(own.floors()); for (const rows of BODIES) phys.addStatic(rows); phys.addStatic(setIn());
+  for (const own of OWN) phys.addStatic(hollowed(own.floors())); for (const rows of BODIES) phys.addStatic(hollowed(rows)); phys.addStatic(setIn());
   phys.refreshQueries(); return phys;
 }
 /** The floors of these columns, without the gates between them: several processes can each feel some */

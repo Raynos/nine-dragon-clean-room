@@ -14,7 +14,7 @@ export interface Line<K extends string = string> {
   /** what lies hidden there, in one sentence, and how many coins (12) */ find: string; coins?: number; /** hours of the day when a guest sits there too */ guests?: readonly [number, number];
   /** which of the kind's things there is for his hands (`games` below). Left out: by the room's name */ game?: string;
   /** things that stand here and in no other room of its kind, in the room's own metres (`mirror` doesn't turn them) */ with?: readonly Piece[];
-  shut?: true;
+  shut?: true; /** open at street level: put `...STREET` in the line (open/card-room.ts) */ street?: true;
 }
 /** what a kind makes of it */
 export interface Plan { taste: Taste; finish?: number; sign: string; tall?: true; /** the lamp over its door, if it is not the room's own light */ lamp?: RGB; /** nobody is to find it who doesn't look: no sign, the door only ajar, and a chalk mark on it (front.ts) */ hidden?: true; /** which painted room one sees through its door */ room: number; hum?: RoomCard['hum']; lamps: readonly Bulb[]; pieces: readonly Piece[]; lives: readonly Lives[]; does: readonly Does[] }

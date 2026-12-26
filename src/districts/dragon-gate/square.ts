@@ -55,7 +55,7 @@ export function houses(b: Block): void {
     // (its own walls a hand's breadth in, for where a taller house looks over a lower one)
     const core: Paint = { scan: 'concrete-stained', tint: [.82, .78, .72], wet: .8, grime: .85 }; s.box([x0 + .06, FLOOR + 3.1, z0 + .06], [x1 - .06, top - .02, z1 - .06], core, { skip: 'Y' });
     // (on the ground a shop goes 1.35 m into its house: the core stays behind that wherever a shop front is)
-    const has = (side: string): number => (PLAN.fronts.some((f) => f.id === `${id(i)} ${side}`) ? 1.5 : .06); s.box([x0 + has('w'), FLOOR, z0 + has('n')], [x1 - has('e'), FLOOR + 3.1, z1 - has('s')], core, { skip: 'yY' });
+    const has = (side: string): number => (PLAN.fronts.some((f) => f.id === `${id(i)} ${side}`) ? 1.5 : .06); const front = x0 + has('w'), end = x1 - has('e'); /* (behind the room in e4 it begins where the room ends: rooms-open.ts) */ if (id(i) === 'e4') { const [a, c] = [mz - 2.32, mz + 2.32]; for (const [p, q] of [[z0 + has('n'), a], [c, z1 - has('s')]] as const) s.box([front, FLOOR, p], [end, FLOOR + 3.1, q], core, { skip: 'yY' }); s.box([x0 + 3.55, FLOOR, a], [end, FLOOR + 3.1, c], core, { skip: 'yYxXzZ' }); return; } s.box([front, FLOOR, z0 + has('n')], [end, FLOOR + 3.1, z1 - has('s')], core, { skip: 'yY' });
   }); b.distant = false;
 }
 const id = (i: number): string => Object.keys(HOUSES)[i]!;

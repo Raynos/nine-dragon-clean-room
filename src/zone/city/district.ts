@@ -5,7 +5,10 @@
 //
 // Everything is in the city's own metres (the start square's floor is y 250), or about `at` if the parts have a zero of their own.
 // The city keeps the ground: what he walks on and bumps into is the city's, and what a district adds to it is in `ground`.
+import now from '../../../pages/city/now.json';
 import { bodiesOf } from './bodies';
+import { cutRooms, opened, overlap, type Room as Hollow } from './cut';
+import { roomsOf } from './cuts';
 import type { Climb } from './climb';
 import type { Cover } from './lid';
 import type { Soft } from '../../move/catches';
@@ -14,7 +17,7 @@ import type { Extra, Game, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Green } from '../../look/green/green';
 import type { Extra as ScanExtra } from '../../look/scans/material';
-import type { Veil } from '../../core/physics';
+import type { BoxCol, Veil } from '../../core/physics';
 import type { Room } from '../../page/rock';
 import type { Ground } from '../grounds';
 
@@ -77,7 +80,7 @@ export interface Asked { readonly phone: boolean;
 export interface Hands { carry(lamp: number, x: number, y: number, z: number): void; /** where it was carried last */ putDown(lamp: number): void; level(lamp: number, much: number, grids?: boolean): void }
 /** what a mission's place is made of (pages/one/types.ts), as streetLook and nightMarket give it */
 export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | 'lamps'> {
-  /** `lens`: what only the lens keeps out of, or it stands inside awnings and roofs. streetLook puts it there; a street drawn otherwise asks overWay (src/look/street/over-way.ts) */ look?: PlaceParts['look'] & { lens?: readonly Veil[]; /** great sheets of canvas over one place (src/look/green/canvas.ts): the awnings' stuff, but one mesh that is never cut and throws no shadow */ sails?: Green; /** its `wet` ground stays damp under any roof and in any weather (Extra, src/look/scans/material.ts) */ damp?: ScanExtra['damp'] };
+  /** `lens`: what only the lens keeps out of, or it stands inside awnings and roofs. streetLook puts it there; a street drawn otherwise asks overWay (src/look/street/over-way.ts) */ look?: PlaceParts['look'] & { /** small goods of the open rooms, gone 20 m off (rooms/open/near.ts) */ near?: import('../../look/parts/shape').Shape; lens?: readonly Veil[]; /** great sheets of canvas over one place (src/look/green/canvas.ts): the awnings' stuff, but one mesh that is never cut and throws no shadow */ sails?: Green; /** its `wet` ground stays damp under any roof and in any weather (Extra, src/look/scans/material.ts) */ damp?: ScanExtra['damp'] };
   /** where its zero lies in the city; left out: 0, 0, 0 */ at?: Vec;
   /** Where people have a candle at hand, on what it stands on; only for a district whose power `fails` (look/things/candles.ts) */ candles?: readonly (readonly [number, number, number])[];
   /** solid things of its own, such as stalls; `softs`: nets that take any fall, awnings that break one (src/move/catches.ts) */ ground?: Pick<PlaceParts['ground'], 'solids'> & { softs?: readonly Soft[] };
@@ -158,11 +161,23 @@ export function begins(at: Vec, o: Asked): void {
 export function beginsNext(at: Vec, o: Asked): void {
   const c = CARDS.filter((x) => x.open && comesLater(x, at)).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; if (!c || kept.has(c.id) || begun.has(c.id)) return; const look = looksOf(c.id, o); look.catch(() => {}); begun.set(c.id, look);
 }
+/** the solids without what lies in these rooms; `at`: where their own zero is in the city */
+const open = <T extends BoxCol>(solids: readonly T[], rooms: readonly Hollow[], at: Vec = { x: 0, y: 0, z: 0 }): T[] => {
+  if (!rooms.length) return [...solids]; const all = solids.map((b) => ({ ...b })); cutRooms(all, rooms.map((r) => ({ ...r, box: { ...r.box, x: r.box.x - at.x, y: r.box.y - at.y, z: r.box.z - at.z } }))); return opened(all);
+};
+/** Rooms go through what a district has set in itself as well, for whoever bumps into it and for its light. What stands in a room says so (`inside`), and stays */
+export function withRooms<L extends Pick<Looks, 'ground' | 'solids' | 'at'> & { look?: { lens?: readonly BoxCol[] } }>(look: L, rooms: readonly Hollow[]): L {
+  if (!rooms.length) return look; type Mine = BoxCol & { inside?: true; /** as the light has it, for a box without `rot` */ yaw?: number };
+  const cut = <T extends Mine>(l: readonly T[]): T[] => [...open(l.filter((b) => !b.inside).map((b) => (b.yaw && !b.rot ? { ...b, yaw: undefined, rot: { x: 0, y: Math.sin(b.yaw / 2), z: 0, w: Math.cos(b.yaw / 2) } } : b)), rooms, look.at), ...l.filter((b) => b.inside)];
+  /* (and through what only the lens keeps out of: he stood inside such a box, and was never in the picture. What can't be cut there goes as a whole) */
+  const o = look.at ?? { x: 0, y: 0, z: 0 }, inner = rooms.map(({ box: b }) => ({ ...b, x: b.x - o.x, y: b.y - o.y, z: b.z - o.z, hx: b.hx - 0.1, hy: b.hy - 0.1, hz: b.hz - 0.1 })), lens = look.look?.lens?.length ? cut(look.look.lens).filter((b) => !inner.some((r) => overlap(r, b))) : null;
+  return { ...look, ...(lens && { look: { ...look.look, lens } }), solids: cut(look.solids), ...(look.ground && { ground: { ...look.ground, solids: cut(look.ground.solids) } }) };
+}
 export const looksOf = async (id: string, o: Asked): Promise<Looks> => {
   const early = begun.get(id); if (early) { begun.delete(id); return early; }
   const was = kept.get(id), get = looks[`../../districts/${id}/look.ts`]; if (was) return was; if (!get) throw new Error(`src/districts/${id} has no look.ts`);
-  const [look, bodies] = await Promise.all([get().then((f) => f(o)), get().then(() => bodiesOf(id))]), { x, y, z } = look.at ?? { x: 0, y: 0, z: 0 };
-  /* (what it draws and gave no body: bodies.ts) */ const made: Looks = bodies.length ? { ...look, ground: { ...look.ground, solids: [...look.ground?.solids ?? [], ...bodies.map((b) => ({ ...b, x: b.x - x, y: b.y - y, z: b.z - z }))] } } : look; if (!made.end) kept.set(id, made); return made;
+  const [is, bodies, rooms] = await Promise.all([get().then((f) => f(o)), get().then(() => bodiesOf(id)), roomsOf(now.city)]), { x, y, z } = is.at ?? { x: 0, y: 0, z: 0 }, look = withRooms(is, rooms.filter((r) => r.group === id));
+  /* (what it draws and gave no body: bodies.ts) */ const made: Looks = bodies.length ? { ...look, ground: { ...look.ground, solids: [...look.ground?.solids ?? [], ...open(bodies.map((b) => ({ ...b, x: b.x - x, y: b.y - y, z: b.z - z })), rooms.filter((r) => r.group === id), look.at)] } } : look; if (!made.end) kept.set(id, made); return made;
 };
 /** the districts whose looks are here, though they may not stand */
 export const looksNow = (): string[] => [...kept.keys()];

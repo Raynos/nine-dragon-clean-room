@@ -19,6 +19,9 @@ import { STAND, house, jib, openOf, type House } from './house';
 import { AT, CROOKED, ENDS, RAD, RING, TERRACE, on, round } from './where';
 import { SHRINE, nook, piers } from './piers';
 import { tap } from './tap';
+import { opens, standsOpen, wayOf } from './open-house';
+import { ROPE_BURN, roomAt } from './rooms-open';
+import { drawRoom, shadeIn, solidIn } from '../../zone/rooms/open/room';
 
 const CLOTH = { blue: [0.1, 0.2, 0.3], red: [0.5, 0.14, 0.09], ochre: [0.5, 0.34, 0.12], green: [0.12, 0.26, 0.17] } as const;
 /** the houses of the street, by the angle of their middle */
@@ -28,7 +31,7 @@ export const HOUSES: readonly (House & { deg: number })[] = [
   // the rope chandler; then two narrow ones behind the terrace, their upper doors onto it
   { deg: -15.7, wide: 5.8, high: 7.1, deep: 5.2, seed: 2, below: 'rope', cloth: CLOTH.blue },
   { deg: -26, wide: 3.4, high: 13.2, deep: 5.2, seed: 3, below: 'shop', room: ROOMS.tea, word: '茶', upper: TERRACE.y }, { deg: -30.95, wide: 3.2, high: 10.1, deep: 5.2, seed: 4, below: 'door' },
-  { deg: -52.75, wide: 3.3, high: 10.2, deep: 4.4, seed: 6, below: 'shop', room: ROOMS.repairs, cloth: CLOTH.green }, { deg: -61.9, wide: 6.76, high: 8, deep: 7.9, seed: 7, below: 'shut', word: '酒', tint: [0.72, 0.82, 0.78] },
+  { deg: -52.75, wide: 3.3, high: 10.2, deep: 4.4, seed: 6, below: 'shop', room: ROOMS.repairs, cloth: CLOTH.green }, { deg: -61.9, wide: 6.76, high: 8, deep: 7.9, seed: 7, below: 'room', way: [-1.063, 2.3, 2.3], word: '酒', tint: [0.72, 0.82, 0.78] },
 ];
 /** the winch house: open to the street, with the great wheel that everybody's ropes run over */
 export const WINCH = { deg: -39.6, wide: 5.4, deep: 3.9, high: 4.4 } as const;
@@ -41,11 +44,13 @@ export function block(s: Set4, deg: number, r: number, by: number, y0: number, [
   const [x, , z] = on(deg, r, 0, by), y = y0 + high / 2; s.solids.push({ x, y, z, hx: wide / 2, hy: high / 2, hz: deep / 2, rot: half(deg + turn), tone: 'wall' } as Solid); if (light) s.light.push({ x, y, z, hx: wide / 2, hy: high / 2, hz: deep / 2, yaw: (deg + turn) * RAD });
 }
 /** a lamp under a black shade, on an arm from a wall or hung from above */
-export function shade(s: Set4, colour: typeof WARM, power = 10): void { const { shape } = s; shape.box([-0.2, 0, -0.2], [0.2, 0.05, 0.2], P.black); shape.box([-0.075, -0.15, -0.075], [0.075, 0, 0.075], { scan: 'plain', tint: colour, glow: 0.75 }, { bevel: 0.03 }); shape.lamp({ at: [0, -0.25, 0], colour, power, reach: 8.5, kind: 'lamp' }); }
+export function shade(s: Set4, colour: typeof WARM, power = 10): void { const { shape } = s; shape.box([-0.2, 0, -0.2], [0.2, 0.05, 0.2], P.black); /* (a glass in a cage: as a cube it was a glowing blob) */ shape.tube([[0, -0.03, 0], [0, -0.17, 0]], 0.036, { scan: 'plain', tint: colour, glow: 0.7 }, 6, true); for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) shape.tube([[x * 0.062, 0, z * 0.062], [x * 0.062, -0.17, z * 0.062], [0, -0.215, 0]], 0.006, P.black, 3); shape.tube([[0, 0, 0], [0, -0.035, 0]], 0.05, P.black, 6); shape.lamp({ at: [0, -0.25, 0], colour, power, reach: 8.5, kind: 'lamp' }); }
 
 function houses(s: Set4): void {
-  for (const h of HOUSES) {
-    const [x, z] = round(h.deg, RING.front); s.shape.at([x, 0, z], h.deg + 180, () => { house(s.shape, h); if (h.high > 9) jib(s.shape, h.wide / 2 - 1.1, h.high + 0.75, 1.5); });
+  for (const q of HOUSES) {
+    const open = opens(s, roomAt(q.deg, 0)), h = open ? { ...q, below: 'room' as const, way: wayOf(open) } : q;
+    const [x, z] = round(h.deg, RING.front); s.shape.at([x, 0, z], h.deg + 180, () => { house(s.shape, h); if (open) standsOpen(s, open); if (h.high > 9) jib(s.shape, h.wide / 2 - 1.1, h.high + 0.75, 1.5); });
+    if (q.below === 'room') { const { made, foot, turn } = ROPE_BURN; s.shape.at([...foot], turn, () => { drawRoom(s.shape, made, s.phone, s.near); }); s.solids.push(...solidIn(made, foot, turn)); s.light.push(...shadeIn(made, foot, turn)); }
     const back = h.below === 'serves' || h.below === 'rope' ? STAND + 0.55 : 0.02, jamb = (h.wide - openOf(h.wide)) / 2; block(s, h.deg, RING.front + (back + h.deep) / 2, 0, 0, [h.wide, h.high, h.deep - back], true);
     if (back > 1) { block(s, h.deg, RING.front + back / 2, 0, 2.75, [h.wide, h.high - 2.75, back], true); block(s, h.deg, RING.front + 0.18, 0.45, 0, [3.75, 0.97, 0.62]); for (const q of [-1, 1]) block(s, h.deg, RING.front + back / 2, q * (h.wide / 2 - jamb / 2), 0, [jamb, 2.75, back]); }
   }

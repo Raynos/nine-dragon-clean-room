@@ -10,7 +10,9 @@
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import type { Solid } from '../../core/place';
-import { finely } from '../../draw/tiles';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { finely, parted, storeys, tilesOf } from '../../draw/tiles';
+import { lasting } from '../../look/far/hand-over';
 import { drawn, plain, type Plain } from '../../look/far/cells';
 import type { Parted } from '../../look/market/states';
 import type { Shape } from '../../look/parts/shape';
@@ -18,23 +20,27 @@ import type { StreetPrint } from '../../look/street/signs';
 import { RANKS } from '../../core/hands';
 import { SureWorker } from '../../core/sure-worker';
 import { comes } from '../comes';
+import now from '../../../pages/city/now.json';
 import { didNotCome } from './again';
+import { NEAR, SQUARE } from '../rooms/open/near';
+import { beforeDoors } from './before-doors';
+import { roomsOf } from './cuts';
 import { CARDS, FENCE, foughtIn, settle, settledBy, type Looks } from './district';
 import type { RoofRow } from './roofs';
 
 export interface Drawn extends Pick<Looks, 'solids' | 'lamps'> { look: Omit<NonNullable<Looks['look']>, 'movers'>; /** where its zero lies in the city, if not at 0, 0, 0: the same as its look's (district.ts, Looks.at). The walking floors are felt from here (bake.ts) */ at?: Vec; ground: { solids: Solid[] }; /** the street's painted signs, for streetThings */ prints: StreetPrint[];
   /** What can move or change while he is there, each by its name: it is not cut into tiles, and stays the look's own */ loose?: { name: string; shape: Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> & { build(): THREE.BufferGeometry } }[];
-  /** goods and cloth of which parts come and go (Kept.of) */ kept?: Record<string, Parted>; /** how all that stands */ standing?: [name: string, look: string][] }
+  /** goods and cloth of which parts come and go (Kept.of) */ kept?: Record<string, Parted>; /** how all that stands */ standing?: [name: string, look: string][]; /** open rooms (cuts.ts) whose district tells the lens itself what hangs before their doors: nobody reads it out of the drawing (before-doors.ts) */ veiled?: readonly string[]; /** the heights its open rooms stand on, in its own metres: their goods are cut by these (`near`) */ floors?: readonly number[] }
 /** `breaks`: a mission is fought there that he has before him (`fought` on its card), so what it changes has to come loose */
 export interface For { readonly phone: boolean; readonly breaks?: boolean }
 export type Shapes = (o: For) => Drawn;
 
 /** m, the tiles in which a shape is drawn: its walls, and all the rest. `whole`: sails, a few great sheets over one place. They are never cut, however many triangles they have */
-export const TILE = { walls: 32, rest: 80, whole: Infinity };
+export const TILE = { walls: 32, rest: 80, whole: Infinity, near: SQUARE };
 /** what has more triangles than this in one of them is cut finer, m */
 const DENSE = { most: 25_000, fine: 24 };
-type Kind = 'shapes' | 'green' | 'cloth' | 'awnings' | 'sails' | 'goods' | 'rock' | 'wet';
-const REST = ['green', 'cloth', 'awnings', 'sails', 'goods', 'rock', 'wet'] as const, sizeOf = (kind: Kind): number => (kind === 'shapes' ? TILE.walls : kind === 'sails' ? TILE.whole : TILE.rest);
+type Kind = 'shapes' | 'green' | 'cloth' | 'awnings' | 'sails' | 'goods' | 'near' | 'rock' | 'wet';
+const REST = ['green', 'cloth', 'awnings', 'sails', 'goods', 'near', 'rock', 'wet'] as const, sizeOf = (kind: Kind): number => (kind === 'shapes' ? TILE.walls : kind === 'sails' ? TILE.whole : TILE.rest);
 interface Cut extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { kind: Kind; name: string; tiles: Plain[] }
 export interface Packed { cut: Cut[]; rest: Omit<Drawn, 'look' | 'prints' | 'loose' | 'kept'>; lens: NonNullable<Looks['look']>['lens']; prints: { name: StreetPrint['name']; at: number[] }[]; loose: Loose[]; kept: { name: string; g: Plain; parts: Parted['parts'] }[] }
 interface Loose extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { name: string; g: Plain }
@@ -50,9 +56,17 @@ export function cutIn(all: object, name: string, size: number): THREE.BufferGeom
 /** Damp ground lies 3 mm over where it is drawn: nearly everywhere a dry floor runs on under it at the same height, and the two fought for every pixel */
 const over = (tiles: THREE.BufferGeometry[]): THREE.BufferGeometry[] => { for (const g of tiles) if (!g.userData.over) { g.translate(0, .003, 0); g.userData.over = true; } return tiles; };
 
+/** the small goods of the open rooms: by storeys, and then into small squares */
+export const smalls = (g: THREE.BufferGeometry, floors: readonly number[] = []): THREE.BufferGeometry[] => storeys(g, floors.map((y) => y - .5)).flatMap((q) => tilesOf(q, TILE.near));
+/** What is large among them (tables, shelves) stays at any distance, and so did a draw for every square it stood in, 38 in one picture: it goes with the walls */
+export function apart(look: Drawn['look']): { walls: THREE.BufferGeometry; name: string; small: THREE.BufferGeometry } | null {
+  const [name, first] = Object.entries(look.shapes)[0] ?? []; if (!look.near?.triangles || !first?.triangles) return null; const near = look.near.build(), { stay, go } = lasting(near, NEAR); if (!stay.length || !go.length) return null;
+  const [large, small] = parted(near, [stay, go]) as [THREE.BufferGeometry, THREE.BufferGeometry], walls = mergeGeometries([first.build(), large]); return walls ? { walls, name: name!, small } : null;
+}
 /** what the worker sends: arrays only */
 export function pack({ look, prints, loose = [], kept = {}, ...rest }: Drawn): Packed {
-  const one = (kind: Kind, name: string, s: Shape): Cut => ({ kind, name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, tiles: s.triangles ? tiled(s.build(), sizeOf(kind)).map(plain) : [] });
+  const two = apart(look), made = (kind: Kind, name: string, s: Shape): THREE.BufferGeometry => (two && kind === 'near' ? two.small : two && kind === 'shapes' && name === two.name ? two.walls : s.build());
+  const one = (kind: Kind, name: string, s: Shape): Cut => ({ kind, name, triangles: two && (kind === 'near' || (kind === 'shapes' && name === two.name)) ? made(kind, name, s).index!.count / 3 : s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, tiles: s.triangles ? (kind === 'near' ? smalls(made(kind, name, s), rest.floors) : tiled(made(kind, name, s), sizeOf(kind))).map(plain) : [] });
   return { cut: [...Object.entries(look.shapes).map(([name, s]) => one('shapes', name, s)), ...REST.flatMap((k) => (look[k] ? [one(k, k, look[k] as Shape)] : []))], rest, lens: look.lens, prints: prints.map(({ name, at }) => ({ name, at: at.toArray() })),
     loose: loose.map(({ name, shape: s }) => ({ name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, g: plain(s.build()) })), kept: Object.entries(kept).map(([name, { g, parts }]) => ({ name, g: plain(g), parts })) };
 }
@@ -103,6 +117,6 @@ export const forgetsShapes = (id: string): void => { for (const k of made.keys()
 /** The shapes of a district: made once, and kept until `forgetsShapes`. Ask a little early (dress.ts), and they are there when he comes */
 export function shapesOf(id: string, { phone, breaks = foughtIn(id) }: For): Promise<Drawn> {
   const key = [id, phone, ...(breaks ? ['breaks'] : []), ...settledBy()].join(' '); let p = made.get(key); if (p) return p; forgetsShapes(id); /* (as they were before a mission changed the cards) */
-  p = asks(id, { phone, breaks }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); if (didNotCome(e)) dispatchEvent(new Event('filegone')); /* (the page can't see what a worker missed: pages/one/newer.ts) */ return (await here[path(id)]!())({ phone, breaks }); });
+  p = asks(id, { phone, breaks }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); if (didNotCome(e)) dispatchEvent(new Event('filegone')); /* (the page can't see what a worker missed: pages/one/newer.ts) */ const [draws, rooms] = await Promise.all([here[path(id)]!(), roomsOf(now.city)]); return beforeDoors(draws({ phone, breaks }), rooms, id); });
   made.set(key, p); p.catch(() => { made.delete(key); }); return p;
 }
