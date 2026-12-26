@@ -52,10 +52,11 @@ export function words(value, found = new Set()) {
 }
 const OWN = new Set([...KINDS, 'box', 'homes', 'arch', 'bar', 'steel', 'lattice', 'timber', 'N', 'E', 'S', 'W', 'NE', 'NW', 'SE', 'SW']);
 
-/** What works out a city's light beforehand (tools/city-light.ts), for `pack` */
+/** What works out a city's light beforehand (tools/city-light.ts), for `pack`: from its plan, its painted parts and its colours, with the lamps of its signs and stalls (tools/city-lamps.ts) */
 export async function lighter() {
-  const { runnerImport } = await import('vite'), { module } = await runnerImport(resolve(import.meta.dirname, 'city-light.ts'), { configFile: false, root: resolve(import.meta.dirname, '..'), logLevel: 'error' });
-  return module.lightOf;
+  const { runnerImport } = await import('vite'), of = async (file) => (await runnerImport(resolve(import.meta.dirname, file), { configFile: false, root: resolve(import.meta.dirname, '..'), logLevel: 'error' })).module;
+  const { lightOf } = await of('city-light.ts'), { cityLamps } = await of('city-lamps.ts');
+  return (city, drawn, palette) => { const { signs, stalls } = cityLamps({ city, drawn, palette }); console.log(`${signs.length} signs that burn, ${stalls.length} open stalls`); return lightOf(city, drawn, undefined, [...signs, ...stalls]); };
 }
 
 /** The public file of a city, from the join's own two: its bytes, its name, and what pages/city/now.json says of it */
@@ -63,7 +64,7 @@ export function pack(one, two, { seen = null, coloured = false, light = null } =
   const is = plain(JSON.parse(readFileSync(one, 'utf8')), JSON.parse(readFileSync(two, 'utf8')), coloured), id = is.city.city;
   if (!/^[0-9a-f]{8}$/.test(id)) throw new Error(`a city is called by its print, not "${id}"`);
   const left = words({ ...is, city: { ...is.city, city: '' }, drawn: { ...is.drawn, city: '' } }); if (left.size) throw new Error(`words of the plan are left in it: ${[...left].slice(0, 8).join(', ')}`);
-  const bytes = gzipSync(JSON.stringify({ ...is, seen: seen ? readFileSync(seen).toString('base64') : null, ...(light ? { light: light(is.city, is.drawn) } : {}) }), { level: 9 }), name = `${id}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.city.gz`;
+  const bytes = gzipSync(JSON.stringify({ ...is, seen: seen ? readFileSync(seen).toString('base64') : null, ...(light ? { light: light(is.city, is.drawn, is.palette) } : {}) }), { level: 9 }), name = `${id}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.city.gz`;
   return { id, name, bytes, is, city: is.city, drawn: is.drawn, now: { city: id, file: `https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/${name}`, bytes: bytes.length, pieces: is.city.pieces.length } };
 }
 

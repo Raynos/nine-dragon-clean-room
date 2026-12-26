@@ -15,7 +15,8 @@ import { SUNS, type CityLightFile } from '../pages/city/hours';
 export const BLOCK: Block = { cell: 4, nx: 128, ny: 128, nz: 128 };
 /** what gives light, by the number of its surface: its colour, how strong a lamp every few metres of it is, and how far it reaches, m */
 const LAMPS: Record<number, { colour: readonly [number, number, number]; power: number; reach: number }> = {
-  8: { colour: [1, 0.62, 0.32], power: 11, reach: 16 }, 13: { colour: [1, 0.55, 0.26], power: 5, reach: 11 }, 4: { colour: [0.9, 0.5, 0.42], power: 4, reach: 10 },
+  8: { colour: [1, 0.62, 0.32], power: 11, reach: 16 }, 13: { colour: [1, 0.55, 0.26], power: 5, reach: 11 },
+  // (4, the signs: each in its own colour, tools/city-lamps.ts)
 };
 const half = (h: number): number => { const s = h & 0x8000 ? -1 : 1, e = (h >> 10) & 31, m = h & 1023; return s * (e ? 2 ** (e - 15) * (1 + m / 1024) : 2 ** -14 * (m / 1024)); };
 
@@ -31,8 +32,8 @@ export function lampsOf(solids: readonly Solid[]): Float32Array {
   return Float32Array.from(out);
 }
 
-export function lightOf(city: CityFile, drawn: DrawnFile, block = BLOCK): CityLightFile & { cells: string } {
-  const { nx, ny, nz, cell } = block, n = nx * ny * nz, low: [number, number, number] = [-nx / 2, 0, -nz / 2], solids = [...cityOf(city).geo.solids, ...drawnOf(drawn).solids], lamps = Float32Array.from([...lampsOf(solids), ...stairLamps(city.pieces, CARDS.flatMap((c) => c.covers ?? [])).flatMap((l) => { const { at, colour, power, reach } = lightAt(l); return [...at, reach, ...colour.map((c) => c * power * BAKED), 0]; })]);
+export function lightOf(city: CityFile, drawn: DrawnFile, block = BLOCK, more: readonly { at: readonly number[]; colour: readonly number[]; power: number; reach: number }[] = []): CityLightFile & { cells: string } {
+  const { nx, ny, nz, cell } = block, n = nx * ny * nz, low: [number, number, number] = [-nx / 2, 0, -nz / 2], solids = [...cityOf(city).geo.solids, ...drawnOf(drawn).solids], lamps = Float32Array.from([...lampsOf(solids), ...stairLamps(city.pieces, CARDS.flatMap((c) => c.covers ?? [])).flatMap((l) => { const { at, colour, power, reach } = lightAt(l); return [...at, reach, ...colour.map((c) => c * power * BAKED), 0]; }), ...more.flatMap((l) => [...l.at, l.reach, ...l.colour.map((c) => c * l.power), 0])]);
   const baker = new Baker(block, new Boxes(upright(solids)), new Map()), power = new Float32Array(256).fill(1), cells = new Uint8Array(n * 6);
   // (in steps, each picture for itself: so it packs to a third)
   const put = (picture: number, v: number, value: number, step: number): void => { cells[picture * n + v] = Math.min(255, Math.round((Math.max(0, value) * 255) / step) * step); };

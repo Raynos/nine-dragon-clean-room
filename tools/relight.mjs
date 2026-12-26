@@ -11,6 +11,6 @@ import { lighter } from './city-page.mjs';
 
 const root = resolve(import.meta.dirname, '..'), at = process.argv.indexOf('--out'), out = at < 0 ? join(root, '.vite/films') : resolve(process.argv[at + 1]), page = join(root, 'pages/city/now.json');
 const now = JSON.parse(readFileSync(page, 'utf8')), was = JSON.parse(gunzipSync(readFileSync(join(root, '.vite/films', now.file.split('/').pop()))).toString()), t = performance.now();
-const light = (await lighter())(was.city, was.drawn), bytes = gzipSync(JSON.stringify({ ...was, light }), { level: 9 }), name = `${now.city}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.city.gz`;
+const light = (await lighter())(was.city, was.drawn, was.palette), bytes = gzipSync(JSON.stringify({ ...was, light }), { level: 9 }), name = `${now.city}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.city.gz`;
 mkdirSync(out, { recursive: true }); writeFileSync(join(out, name), bytes); writeFileSync(page, `${JSON.stringify({ ...now, file: now.file.replace(/[^/]+$/, name), bytes: bytes.length }, null, 2)}\n`);
 console.log(`${name}: ${(bytes.length / 1e6).toFixed(2)} MB (it was ${(now.bytes / 1e6).toFixed(2)}), ${was.light?.lamps} lamps before, ${light.lamps} now, ${((performance.now() - t) / 1000).toFixed(0)} s`);
