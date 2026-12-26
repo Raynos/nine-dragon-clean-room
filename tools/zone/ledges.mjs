@@ -37,11 +37,16 @@ if (ask) {
   console.log('DONE'); process.exit(0);
 }
 // (the fullest columns first and dealt out in turn, so that no part has them all)
+/** Meant: places he can't leave on foot, each with its reason: [x, y, z, why]. Any other within 3 m of none of them makes the run red (on 25 December 2026 there was none) */
+const MEANT = [];
 const names = mine([...city.columns].sort((a, b) => b[1].length - a[1].length).map(([n]) => n));
-console.log(`${city.walked.size} floors walked, ${city.columns.size} columns, ${names.length} of them here`); let shut = 0;
+console.log(`${city.walked.size} floors walked, ${city.columns.size} columns, ${names.length} of them here`); let shut = 0, bad = 0;
 for (const name of names) {
-  const t = Date.now(), { ledges, edges } = await m.ledgesIn(city, name), bad = ledges.filter((l) => !l.out); shut += bad.length;
-  console.log(`COLUMN ${name} | edges ${edges} | ledges ${ledges.length} | shut in ${bad.length} | ${((Date.now() - t) / 1000).toFixed(0)} s`);
-  for (const l of bad) console.log(`SHUTIN | ${f(l.at)} | ${l.size} places | from ${f(l.from)} | he lies at ${f(l.lies)} ${l.lies.how}`);
+  const t = Date.now(), { ledges, edges } = await m.ledgesIn(city, name), held = ledges.filter((l) => !l.out); shut += held.length;
+  console.log(`COLUMN ${name} | edges ${edges} | ledges ${ledges.length} | shut in ${held.length} | ${((Date.now() - t) / 1000).toFixed(0)} s`);
+  for (const l of held) {
+    const why = MEANT.find(([x, y, z]) => Math.hypot(l.at.x - x, l.at.y - y, l.at.z - z) < 3)?.[3]; if (!why) bad++;
+    console.log(`SHUTIN | ${f(l.at)} | ${l.size} places | from ${f(l.from)} | he lies at ${f(l.lies)} ${l.lies.how}${why ? ` | meant: ${why}` : ''}`);
+  }
 }
-console.log(`DONE ${names.length} columns, ${shut} shut in`); process.exit(0);
+console.log(`DONE ${names.length} columns, ${shut} shut in, ${bad} of them not meant`); process.exit(bad ? 1 : 0);
