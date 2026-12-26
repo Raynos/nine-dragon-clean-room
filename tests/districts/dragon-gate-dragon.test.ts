@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import type { Solid } from '../../src/core/place';
-import { ALL, CLEAR, Dragon, high, LONG, Moves, onRing, PACE, stage } from '../../src/districts/dragon-gate/dragon';
+import { ALL, CLEAR, Dragon, high, LONG, Moves, onRing, PACE, RISE, rises, stage } from '../../src/districts/dragon-gate/dragon';
 import { PIECE, RIB, RIBS } from '../../src/districts/dragon-gate/dragon-look';
 import { people } from '../../src/districts/dragon-gate/people';
 import { FLOOR, HOUSES, KIOSKS, STAIR, TEMPLE, WELL } from '../../src/districts/dragon-gate/plan';
@@ -21,6 +21,14 @@ it('leads its people through nothing solid and past everybody who stands', () =>
   const wrong = new Set<string>(); for (let s = 0; s < LONG; s += .2) { const p = onRing(s), w = into(p.x, p.z, .35); if (w) wrong.add(`${w} at ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`); for (const q of people.stands) if (Math.abs(q.at.y - FLOOR) < 1 && Math.hypot(q.at.x - p.x, q.at.z - p.z) < .6) wrong.add(q.id); } expect([...wrong]).toEqual([]);
 });
 it('hangs over his head, whatever it does', () => { for (let t = 0; t < 12; t += .1) for (let back = 0; back < RIBS * RIB; back += .3) for (const up of [0, .5, 1]) { const y = high(back, t, up); expect(y - .42).toBeGreaterThan(1.76); expect(y).toBeLessThan(3.5); } });
+it('leaves 3.2 m free over the terrace behind the temple, where the way from the south comes in, and there its poles still reach the hands', () => {
+  const m = new Moves(), to = new THREE.Matrix4(); let low = 9, seen = 0;
+  for (let t = 0; t < ALL; t += .25) { m.puts(t, .25, 0); for (let i = 0; i < RIBS; i++) { m.movers[PIECE.ribs + i]!.at(0, to); const [y, z] = [to.elements[13]!, to.elements[14]!]; if (z > 143) { seen++; low = Math.min(low, y - .46 - FLOOR); } }
+    for (let i = PIECE.ribs + RIBS; i < m.movers.length; i++) { m.movers[i]!.at(0, to); const foot = to.elements[13]! - 1.9 * to.elements[5]! - FLOOR; expect(foot).toBeGreaterThan(-.1); /* (the lower hand holds it at 1.32 at most) */ expect(foot).toBeLessThan(1.1); } }
+  console.log(`free under its body: ${low.toFixed(2)} m`); expect(seen).toBeGreaterThan(1000); expect(low).toBeGreaterThan(3.2);
+  // (and out on the square it is as low as ever)
+  expect(rises(130)).toBe(0); expect(rises(146.6)).toBe(RISE);
+});
 it('stays in one piece, goes no faster than people walk, and comes home where it set off', () => {
   const m = new Moves(), v = new THREE.Vector3(), to = new THREE.Matrix4(), at = (i: number): THREE.Vector3 => { m.movers[i]!.at(0, to); return new THREE.Vector3().setFromMatrixPosition(to); };
   for (let t = 0; t < ALL; t += 1 / 30) { m.puts(t, 1 / 30, 0); if (Math.round(t * 30) % 9) continue; for (let i = 1; i < RIBS; i++) { const d = at(PIECE.ribs + i).distanceTo(at(PIECE.ribs + i - 1)); expect(d).toBeLessThan(RIB * 1.25); expect(d).toBeGreaterThan(RIB * .8); } for (const { a } of m.all) { expect(Math.hypot(a.vel.x, a.vel.z)).toBeLessThan(1.7); expect(Number.isFinite(a.pos.x + a.facing)).toBe(true); } }
@@ -28,7 +36,7 @@ it('stays in one piece, goes no faster than people walk, and comes home where it
 });
 it('goes round the lens, not through it: no piece is drawn that near, and all the others are', () => {
   const m = new Moves(), to = new THREE.Matrix4(), big = (i: number): number => { m.movers[i]!.at(0, to); return to.getMaxScaleOnAxis(); }, where = (i: number): THREE.Vector3 => { m.movers[i]!.at(0, to); return new THREE.Vector3().setFromMatrixPosition(to); };
-  m.puts(100, 1 / 60, 0); const eye = where(PIECE.ribs + 9), spots = m.movers.map((_, i) => where(i)); m.puts(100, 0, 0, false, null, eye); for (const [i, p] of spots.entries()) if (p.distanceTo(eye) < CLEAR - .1) expect(big(i)).toBeLessThan(.001); else if (p.distanceTo(eye) > CLEAR + .1) expect(big(i)).toBeGreaterThan(.99);
+  m.puts(100, 1 / 60, 0); const eye = where(PIECE.ribs + 9), spots = m.movers.map((_, i) => where(i)); m.puts(100, 0, 0, false, null, eye); for (const [i, p] of spots.entries()) if (p.distanceTo(eye) < CLEAR - .1) expect(big(i)).toBeLessThan(.001); else if (/* (its body reaches up to 1.1 m from its middle, and over .4 m it comes back) */ p.distanceTo(eye) > CLEAR + 1.5) expect(big(i)).toBeGreaterThan(.99);
   m.puts(100, 0, 0); expect(big(PIECE.ribs + 9)).toBeGreaterThan(.99);
 });
 it('bows to him by lowering its head and nothing else', () => { const m = new Moves(), to = new THREE.Matrix4(), y = (i: number): number => { m.movers[i]!.at(0, to); return to.elements[13]!; }; m.puts(100, 0, 0); const head = y(PIECE.head), back = y(PIECE.ribs + 12); for (let i = 0; i < 90; i++) m.puts(100, 1 / 60, 1, true); expect(head - y(PIECE.head)).toBeGreaterThan(.2); expect(Math.abs(back - y(PIECE.ribs + 12))).toBeLessThan(.7); expect(m.all.every(({ a }) => a.doing === 'stand')).toBe(true); });

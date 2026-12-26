@@ -1,7 +1,7 @@
 import { mission } from '../zone/mission-kit.mjs';
 // Mission 8, The Burying, in the city by real keys: Kang is carried along the ledge, under the beam, past the guards and round the corner; the keys, the flowers; noon, the knock and
 // the question; back in Temple Street the men with the hats, the roofs, the yard, Brother Shek and his lamp. He loses once in the street and once to Shek; the page is opened again at the wall.
-const HANDS = 'tests/one/m8-keys.ts', HEAD = [-103.64, 110.05, -20.62], BESIDE = [-125.07, 110.05, 13.05], NOON = [174.53, 192.05, 64], BACK = [-148.04, 110.05, 39.22];
+const HANDS = 'tests/one/m8-keys.ts', HEAD = [-103.64, 110.05, -20.62], BESIDE = [-125.07, 110.05, 13.05], NOON = [174.53, 192.05, 64], BACK = [-146.84, 110.05, 39.95];
 const M = mission({ id: 'm8', hands: HANDS, begins: {
   'only forward': ['temple', 'roofs', BACK], 'carry to flowers': ['carry', 'carry', HEAD], 'at the wall again': ['flowers', 'flowers', HEAD], 'flowers to sit': ['flowers', 'flowers', HEAD], 'sit to hats': ['sit', 'sit', NOON], 'beaten in the street': ['hats', 'hats', BESIDE], 'hats to roofs': ['hats', 'hats', BESIDE],
   'roofs to temple': ['temple', 'roofs', BACK], 'temple to shek': ['temple', 'temple', BACK], 'beaten by Shek': ['shek', 'shek', BACK], 'shek to lamp': ['shek', 'shek', BACK], 'lamp to end': ['lamp', 'lamp', BACK],

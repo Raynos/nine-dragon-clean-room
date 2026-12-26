@@ -9,6 +9,7 @@ const RED: Paint = { scan: 'plaster-pink', tint: [1.25, .25, .15], wet: .75, gri
 const GOLD: Paint = { scan: 'plain', tint: [.78, .5, .16], metal: .9, wet: .7, grime: .35 }, STONE: Paint = { scan: 'paving-granite', tint: [.82, .8, .76], wet: .8, grime: .6 }, UNDER: Paint = { scan: 'wood-dark', tint: [.62, .3, .22], wet: .2, grime: .6 }, JADE: Paint = { scan: 'plain', tint: [.05, .28, .22], wet: .5, grime: .4 };
 /** the upper storey glows a little by itself: it is the first red one sees of the square, from 45 m */
 const LIT: Paint = { ...RED, tint: [1.5, .2, .11], glow: .012 };
+const IRONWORK: Paint = { scan: 'metal-flaking', tint: [.34, .33, .34], wet: .6, grime: .7 };
 const WARM = [1, .6, .28] as const;
 
 /** A roof with four slopes about `at`: from half sizes `eave` (x, z) at height 0 up to half sizes `top` at `high`, hollow as such roofs are, its four corners `lift` metres higher than the middle of its edge */
@@ -40,6 +41,30 @@ function lattice(s: Shape, x: number, y: number, z: number, wide: number, high: 
     for (const a of [-w, w]) s.box([a - .07, 0, -.02], [a + .07, high, .1], WOOD, { skip: 'z' }); s.box([-w, high - .06, -.02], [w, high + .1, .1], WOOD, { skip: 'z' });
   });
 }
+/** black behind the crack */
+function darkBehind(s: Shape, half: number, z: number): void {
+  const back = z - .15;
+  s.box([-half, 0, back - .06], [half, 3.5, back - .04], { scan: 'plain', tint: [.01, .008, .008] }, { skip: 'xXyYz' });
+}
+/** one leaf, shut: `e` -1 the left one, 1 the right one; its outer face at z = 0 */
+function leafOf(s: Shape, e: number, half: number, plank: number, low: number, high: number): void {
+  const back = -.08, face = 0;
+  for (let i = 0; i < 5; i++) { const x0 = e * (.014 + i * plank), x1 = e * (.014 + (i + 1) * plank - .007), k = ((i * 37 + (e > 0 ? 11 : 0)) % 10) / 10, dull = .72 + k * .5, top = high - (i * 13 % 3) * .012; s.box([Math.min(x0, x1), low + .02 + k * .015, back], [Math.max(x0, x1), top, face], { scan: 'wood-dark', tint: [1.5 * dull, .42 * dull, .26 * dull], wet: .4, grime: .55 + k * .3 }, { bevel: .006, skip: 'z' }); }
+  for (const y of [.5, 1.72, 3.05]) { s.box([Math.min(e * .05, e * (half - .05)), y - .075, face], [Math.max(e * .05, e * (half - .05)), y + .075, face + .035], UNDER, { bevel: .008, skip: 'z' }); for (let i = 0; i < 5; i++) { const x = e * (.014 + (i + .5) * plank); s.box([x - .024, y - .024, face + .035], [x + .024, y + .024, face + .055], GOLD, { bevel: .01, skip: 'z' }); } }
+  // a plate with a ring, at a man's hand
+  const x = e * .27; s.tube([[x, 1.45, face], [x, 1.45, face + .03]], .085, GOLD, 10, true); s.tube([[x, 1.47, face + .02], [x, 1.47, face + .075]], .022, GOLD, 6, true); s.tube(Array.from({ length: 11 }, (_, i): V3 => { const a = i * Math.PI / 5; return [x + Math.sin(a) * .095, 1.375 + Math.cos(a) * .095, face + .062]; }), .012, GOLD, 5);
+  // the iron the bar lies in
+  const at = e * .82; s.box([at - .035, 1.02, face], [at + .035, 1.26, face + .025], IRONWORK, { skip: 'z' }); s.box([at - .035, 1.02, face + .025], [at + .035, 1.05, face + .16], IRONWORK, { skip: 'z' }); s.box([at - .035, 1.05, face + .135], [at + .035, 1.23, face + .16], IRONWORK);
+}
+/** The temple's back door, `half` metres to either side of its middle, facing +z at z: two leaves of old planks behind three battens with gold studs, ring handles, a bar across with a padlock, and black behind the crack. `open`: degrees each leaf is turned out on its hinge (then no bar lies across): for the day the hall behind it is a real room */
+function shutDoor(s: Shape, half: number, z: number, open = 0): void {
+  const low = .17, high = 3.46, plank = (half - .02) / 5; if (!open) darkBehind(s, half, z);
+  for (const e of [-1, 1]) s.at([e * half, 0, z - .07], e * open, () => s.at([-e * half, 0, 0], 0, () => leafOf(s, e, half, plank, low, high)));
+  if (open) return; const face = z - .07;
+  s.box([-1.08, 1.05, face + .03], [1.1, 1.18, face + .13], { ...WOOD, tint: [1.05, .5, .3], grime: .75 }, { bevel: .014 });
+  // the lock on the bar, in the middle, over the crack
+  s.box([-.055, .9, face + .1], [.055, 1.02, face + .145], GOLD, { bevel: .01 }); s.tube([[-.034, 1.01, face + .122], [-.034, 1.13, face + .15], [0, 1.16, face + .15], [.034, 1.13, face + .15], [.034, 1.01, face + .122]], .01, IRONWORK, 5);
+}
 export function temple(b: Block): void {
   const s = b.walls, { x, z, hall: [hx, hz], upper: [ux, uz], pillars, low, floor, high } = TEMPLE, y = FLOOR;
   // the stone it stands on, a hand high, and the hall
@@ -47,8 +72,8 @@ export function temple(b: Block): void {
   for (const k of [0, 180]) s.at([x, y, z], k, () => { // its two long sides are alike: five bays, the middle one a door
     const w = hx * 2 / 5; for (let i = 0; i < 5; i++) if (i !== 2) lattice(s, -hx + w * (i + .5), 0, hz, w - .3, 3.5, .7);
     s.box([-hx, 3.6, hz - .1], [hx, low - y, hz + .02], RED, { skip: 'z' }); s.box([-hx, 3.55, hz - .05], [hx, 3.8, hz + .12], GOLD, { skip: 'z' }); for (let i = 0; i <= 5; i++) { const a = -hx + w * i; s.box([a - .15, 0, hz - .1], [a + .15, 3.6, hz + .06], RED, { skip: 'z' }); }
-    // the door: open, with the altar's red light in it
-    s.pane({ at: [-w / 2 + .15, 0, hz - .3], wide: w - .3, tall: 3.5, room: 6, lit: 1.5, colour: [1, .42, .18] }); for (const e of [-1, 1]) s.at([e * (w / 2 - .15), 0, hz], e * 72, () => s.box([e > 0 ? -1.25 : 0, 0, -.03], [e > 0 ? 0 : 1.25, 3.45, .03], WOOD)); s.box([-w / 2 + .1, 0, hz - .1], [w / 2 - .1, .16, hz + .2], STONE, { skip: 'y' });
+    // the door: to the square open, with the altar's red light in it; the back one is shut (it stood open before a painted room, and he ran against the pillar there)
+    if (k === 0) shutDoor(s, w / 2 - .15, hz); else { s.pane({ at: [-w / 2 + .15, 0, hz - .3], wide: w - .3, tall: 3.5, room: 6, lit: 1.5, colour: [1, .42, .18] }); for (const e of [-1, 1]) s.at([e * (w / 2 - .15), 0, hz], e * 72, () => s.box([e > 0 ? -1.25 : 0, 0, -.03], [e > 0 ? 0 : 1.25, 3.45, .03], WOOD)); } s.box([-w / 2 + .1, 0, hz - .1], [w / 2 - .1, .16, hz + .2], STONE, { skip: 'y' });
     s.lamp({ at: [0, 2.2, hz + .9], colour: WARM, power: 120, reach: 12, kind: 'room' }); for (const e of [-1, 1]) s.lamp({ at: [e * 5, 2.2, hz + .8], colour: WARM, power: 70, reach: 9, kind: 'room' });
   });
   for (const [px, pz] of pillars) pillar(s, px, pz, y, low); for (const e of [-1, 1]) { const at = z + e * 5.2; s.box([x - 9.1, low - .62, at - .16], [x + 9.1, low - .16, at + .16], WOOD); s.box([x - 9.1, low - .7, at - .19], [x + 9.1, low - .62, at + .19], JADE); } for (const e of [-1, 1]) s.box([x + e * 8.7 - .16, low - .6, z - 5.2], [x + e * 8.7 + .16, low - .18, z + 5.2], WOOD);

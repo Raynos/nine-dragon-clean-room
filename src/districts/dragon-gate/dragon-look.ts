@@ -65,8 +65,8 @@ function tail(): Shape {
 }
 /** a pole: its top at 0, 1.9 m down */
 function pole(): Shape { const s = new Shape(); s.tube([[0, 0, 0], [0, -1.9, 0]], .021, CANE, 7, true); s.tube([[-.02, -.1, 0], [-.02, -.24, 0]], .03, RED, 7, true); return s; }
-/** the pearl it is after, in a wreath of flames */
-function pearl(): Shape { const s = new Shape(); ball(s, [0, 0, 0], .19, lit([1, .86, .55], .55), 14); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; flame(s, [Math.cos(a) * .19, Math.sin(a) * .19, 0], [Math.cos(a) * .2, Math.sin(a) * .2, 0], [-Math.sin(a) * .16, Math.cos(a) * .16, 0], [-Math.sin(a) * .12, Math.cos(a) * .12, 0], FLAMES[i % 2]!); } s.tube([[0, -.18, 0], [0, -1.95, 0]], .019, CANE, 7, true); return s; }
+/** the pearl it is after, in a wreath of flames (its pole is one like the others: longer where they lift it higher) */
+function pearl(): Shape { const s = new Shape(); ball(s, [0, 0, 0], .19, lit([1, .86, .55], .55), 14); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; flame(s, [Math.cos(a) * .19, Math.sin(a) * .19, 0], [Math.cos(a) * .2, Math.sin(a) * .2, 0], [-Math.sin(a) * .16, Math.cos(a) * .16, 0], [-Math.sin(a) * .12, Math.cos(a) * .12, 0], FLAMES[i % 2]!); } return s; }
 function drum(): Shape { const s = new Shape(); turned(s, [0, -.17, 0], [[.2, 0], [.25, .1], [.25, .24], [.2, .34]], RED, 18); for (const y of [-.17, .17]) turned(s, [0, y - .01, 0], [[0, 0], [.2, 0], [.2, .02], [0, .02]], IVORY, 18); for (const y of [-.13, .1]) turned(s, [0, y, 0], [[.235, 0], [.255, .015], [.235, .03]], GOLD, 18); return s; }
 function brass(): Shape { const s = new Shape(); s.tube([[0, 0, -.006], [0, 0, .006]], .15, BRASS, 16, true); ball(s, [0, 0, 0], .05, BRASS, 8); return s; }
 
