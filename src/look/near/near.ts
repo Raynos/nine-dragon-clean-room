@@ -43,7 +43,7 @@ export interface Near {
   /** which of ORDER, a whole number; below 0: this face stays as it is (glass, signs, cloth) */ made: N;
   /** what it looks like from afar */ colour: N; rough: N; metal: N;
   /** a number of the piece's own, the same all over it */ own: N;
-  /** where on its face this dot lies, -1 to 1 both ways; left out, no edge is worn */ corner?: N;
+  /** where on its face this dot lies, -1 to 1 both ways; left out, no edge is worn */ corner?: N; /** what `edges` says of it, for a caller who has asked already: then nobody reckons it twice */ edges?: Edges;
   /** `is` 1: here lie slabs that the caller draws. Their own number, where their joints are, and which way (x and z) their worn edge falls off */ slab?: { is: N; own: N; joint: N; lean: N };
   /** rain and age, 0 to 1: broad stains, paint that has come off, where water runs down a wall */ stain?: N; patch?: N; runs?: N;
 }
@@ -59,7 +59,8 @@ const odd = (v: N): N => fract(sin(dot(v, vec2(12.9898, 78.233))).mul(43758.5453
  * How far a dot is from the two nearest edges of its face (m), and which way each lies (city, length 1). A corner's -1 and 1 run evenly over a flat face, so
  * how fast they change beside the place itself is all that is needed: no size is stored anywhere, and a turned or leaning box comes out right as well.
  */
-export function edges(corner: N, face: N): { off: N; toU: N; toV: N; /** m from the face's middle, and half its size */ along: N; half: N; alongU: N; alongV: N } {
+export interface Edges { off: N; toU: N; toV: N; /** m from the face's middle, and half its size */ along: N; half: N; alongU: N; alongV: N }
+export function edges(corner: N, face: N): Edges {
   // (out of the eye's own coordinates: the city's are some hundred metres, and what is left of their last digits between two dots was a tenth of a metre along a brace of twenty)
   const own = (d: N): N => (cameraWorldMatrix as N).mul(vec4(d, 0)).xyz, px: N = own(dFdx(positionView)), py: N = own(dFdy(positionView)), r1: N = py.cross(face), r2: N = face.cross(px), det: N = px.dot(r1), whole: N = det.sign().div(max(abs(det), 1e-12));
   const way = (c: N): N => r1.mul(dFdx(c)).add(r2.mul(dFdy(c))).mul(whole), u: N = way(corner.x), v: N = way(corner.y), lu: N = max(u.length(), 1e-5), lv: N = max(v.length(), 1e-5);
@@ -87,15 +88,17 @@ export function nearSurface(o: Near): { colour: N; normal: N; /** the same in th
     const P: N = positionWorld, face: N = normalize(normalWorldGeometry).toVar(), far: N = P.distance(cameraPosition).toVar(), level: N = step(0.6, abs(face.y)).toVar(), close: N = smoothstep(mix(float(IN), float(LOW_IN), level), mix(float(OUT), float(LOW_OUT), level), far).oneMinus().mul(step(-0.5, o.made)).toVar();
     const laid: N = float(o.slab?.is ?? 0).toVar(), stone: N = float(o.slab?.own ?? 0).toVar(), joint: N = float(o.slab?.joint ?? 0).mul(laid).toVar(), lean: N = vec2(o.slab?.lean ?? vec2(0)).mul(laid).toVar(), right: N = mix(normalize(vec3(face.z, 0, face.x.negate()).add(vec3(1e-5, 0, 0))), vec3(1, 0, 0), level).toVar(), up: N = face.cross(right).toVar(), at: N = vec2(dot(P, right), dot(P, up)).toVar(), dx: N = dFdx(at).toVar(), dy: N = dFdy(at).toVar();
     const colour: N = vec3(o.colour).toVar(), n: N = vec3(face).toVar(), rough: N = float(o.rough).toVar(), metal: N = float(o.metal).toVar(), high: N = float(0.5).toVar(), stain: N = float(o.stain ?? 0).toVar(), patch: N = float(o.patch ?? 0).toVar(), runs: N = float(o.runs ?? 0).toVar(), own: N = float(o.own).toVar();
-    const e = o.corner ? edges(o.corner, face) : null, off: N = (e ? e.off : vec2(9)).toVar(), toU: N = (e ? e.toU : vec3(0)).toVar(), toV: N = (e ? e.toV : vec3(0)).toVar(), dot1: N = dx.length().add(dy.length()).mul(0.5).toVar(), plates = e ? { off, toU, toV, along: e.along.toVar(), half: e.half.toVar(), alongU: e.alongU.toVar(), alongV: e.alongV.toVar() } : null;
+    const e = o.edges ?? (o.corner ? edges(o.corner, face) : null), off: N = (e ? e.off : vec2(9)).toVar(), toU: N = (e ? e.toU : vec3(0)).toVar(), toV: N = (e ? e.toV : vec3(0)).toVar(), dot1: N = dx.length().add(dy.length()).mul(0.5).toVar(), plates = e ? { off, toU, toV, along: e.along.toVar(), half: e.half.toVar(), alongU: e.alongU.toVar(), alongV: e.alongV.toVar() } : null;
     If(close.greaterThan(0.004), () => {
       const made: N = o.made.add(0.5).floor().max(0), pick: N = picks.element(made.mul(laid.oneMinus()).add(level.mul(ORDER.length)).toInt()).toVar(), piece: N = mix(own, stone.mul(977), laid).toVar(), which: N = floor(odd(vec2(piece, 3)).mul(pick.w)), layer: N = mix(pick.x, mix(pick.y, pick.z, step(1.5, which)), step(0.5, which)).add(0.5).floor().toInt().toVar();
       const size: N = sizes.element(layer).toVar(), iron: N = step(0.1, wears.element(made.toInt()).y).toVar(), /* (what rusts, rusts in spots of 2 to 10 cm: the scan is laid finer there) */ metres: N = size.x.mul(mix(float(1), float(0.55), iron)).toVar(), mean: N = means.element(layer).xyz.toVar(), rows: N = size.y.mul(laid.oneMinus()).toVar(), wear: N = wears.element(made.toInt()).toVar(), gx: N = dx.div(metres), gy: N = dy.div(metres);
       // no two pieces begin at the same place of the scan. One with rows keeps its rows, and each repeat of them is pushed along by its own bit; one without is torn into a shifted copy of itself
       const st: N = at.div(metres).add(mix(vec2(odd(vec2(piece, 11)), odd(vec2(piece, 17))), vec2(0), rows)).toVar(); st.x.addAssign(odd(vec2(floor(st.y), 29)).mul(rows));
-      const read = (of: N, uv: N): N => (texture(of, uv) as N).depth(layer).grad(gx, gy), other: N = st.add(vec2(0.47, 0.39)), c: N = read(seen.colour, st).toVar(), r: N = read(seen.relief, st).toVar();
+      const read = (of: N, uv: N): N => (texture(of, uv) as N).depth(layer).grad(gx, gy), other: N = st.add(vec2(0.47, 0.39)), c: N = read(seen.colour, st).toVar(), r: N = vec4(0).toVar(), torn: N = float(0).toVar();
       // (what lies in rows or in slabs is never torn: there the second copy isn't read at all)
-      If(max(rows, laid).lessThan(0.5), () => { const c2: N = read(seen.colour, other).toVar(), torn: N = smoothstep(-0.07, 0.07, stain.sub(0.5).mul(0.5).add(c2.a.sub(c.a).mul(0.22))).toVar(); c.assign(mix(c, c2, torn)); r.assign(mix(r, read(seen.relief, other), torn)); });
+      If(max(rows, laid).lessThan(0.5), () => { const c2: N = read(seen.colour, other).toVar(); torn.assign(smoothstep(-0.07, 0.07, stain.sub(0.5).mul(0.5).add(c2.a.sub(c.a).mul(0.22)))); c.assign(mix(c, c2, torn)); });
+      // (its slopes are read from both copies only in the narrow band where one goes over into the other)
+      If(torn.lessThan(1), () => { r.assign(read(seen.relief, st)); }); If(torn.greaterThan(0), () => { r.assign(mix(r, read(seen.relief, other), torn)); });
       c.w.assign(mix(c.w, 0.03, joint)); r.w.assign(mix(r.w, 0.1, joint));
       const grain: N = mix(vec3(1), clamp(c.rgb.div(max(mean, 0.004)), 0.12, 2.6), wear.z), grey: N = dot(grain, vec3(0.3, 0.55, 0.15));
       // (mostly its light and dark: the colour is the piece's own paint)
@@ -108,7 +111,9 @@ export function nearSurface(o: Near): { colour: N; normal: N; /** the same in th
       // dirt has a cause: it lies in the low parts, and at the foot of what stands
       const low: N = c.a.oneMinus(), /* (which of the two runs upwards differs from side to side of a box) */ foot: N = max(exp(off.y.mul(-9)).mul(step(toV.y, -0.5)), exp(off.x.mul(-9)).mul(step(toU.y, -0.5))).mul(level.oneMinus()), dirt: N = clamp(low.mul(0.45).mul(stain.mul(0.7).add(0.5)).add(foot.mul(0.45)), 0, 0.8);
       // rust begins at rivets, seams and edges and runs down from there; between them wide areas of paint are whole
-      const work = plates ? riveted(plates, own) : null, seen1: N = smoothstep(0.02, 0.006, dot1).mul(iron), sore: N = work ? work.sore.mul(seen1) : float(0), by: N = exp(min(off.x, off.y).mul(-6)), old: N = smoothstep(0.5, 0.68, stain.mul(0.55).add(patch.mul(0.45)));
+      const work = plates ? { bend: vec3(0).toVar(), sore: float(0).toVar(), seam: float(0).toVar(), heads: float(0).toVar() } : null, seen1: N = smoothstep(0.02, 0.006, dot1).mul(iron).toVar();
+      /* (concrete has no rivets, and nobody reckons them there) */ if (work && plates) If(seen1.greaterThan(0), () => { const w = riveted(plates, own); work.bend.assign(w.bend); work.sore.assign(w.sore); work.seam.assign(w.seam); work.heads.assign(w.heads); });
+      const sore: N = work ? work.sore.mul(seen1) : float(0), by: N = exp(min(off.x, off.y).mul(-6)), old: N = smoothstep(0.5, 0.68, stain.mul(0.55).add(patch.mul(0.45)));
       const bare: N = smoothstep(0.56, 0.74, low.mul(0.42).add(old.mul(0.24)).add(rim.mul(0.32)).add(sore.mul(0.3)).add(runs.mul(by.mul(0.7).add(0.15)).mul(0.4))).mul(iron).toVar(); if (work) relief.addAssign(work.bend.mul(seen1).mul(1.35));
       let q: N = skin.mul(mix(vec3(1), vec3(0.4, 0.36, 0.31), dirt)).mul(mix(float(0.55), float(1), r.a)).mul(1.24); // (dirt and shade take a fifth of the light: near by it has to stay as bright as from afar)
       q = q.mul(iron.mul(0.34).add(1)); q = mix(q, mix(colour.mul(1.35).add(0.02), colour.mul(1.5).add(vec3(0.085, 0.066, 0.052)), iron), broken.mul(mix(float(0.55), float(0.85), iron))); q = mix(q, vec3(0.19, 0.075, 0.032).mul(grey.mul(0.7).add(0.4)), bare.mul(0.72)).mul(film.mul(0.26).oneMinus()); if (work) q = q.mul(work.seam.mul(seen1).mul(0.55).oneMinus()).mul(work.heads.mul(seen1).mul(0.5).add(1)).add(work.heads.mul(seen1).mul(0.012));

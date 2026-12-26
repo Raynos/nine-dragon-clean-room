@@ -13,7 +13,7 @@ import { common, commonList } from '../common';
 import * as THREE from 'three/webgpu';
 import { twin } from '../one-text';
 import {
-  Fn, attribute, cameraPosition, clamp, dFdx, dFdy, dot, exp, float, max, min, mix, normalize, normalWorldGeometry, pow, positionWorld, smoothstep,
+  Fn, attribute, cameraPosition, clamp, dFdx, dFdy, dot, exp, float, fwidth, max, min, mix, normalize, normalWorldGeometry, pow, positionWorld, smoothstep,
   sqrt, step, texture, uv, vec2, vec3,
 } from '../tsl';
 import { normalMap } from 'three/tsl';
@@ -80,6 +80,10 @@ export const RIBBED: Record<string, number> = { 'metal-sheet': 1, 'roof-tin': 1 
  *  large dull patches of rust: how much of the scan's own colour the zinc takes over */
 export const ZINC: Record<string, number> = { 'roof-tin': .8 };
 
+/** Paint without a scan ('plain') borrows its grain from this one: it is read for such a dot anyway. In the page `paintMuch.value` 0 or 1 */
+const PLASTER = SCANS.findIndex((s) => s.id === 'concrete-plain'), coats = common(1); if (typeof window !== 'undefined') Object.assign(window, { paintMuch: coats });
+/** The darkest of the cast concretes was nearly black beside a lamp: so many times lighter */ const DARKEST = SCANS.findIndex((s) => s.id === 'concrete-dark'), LIFTED = 1.8;
+
 export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Texture }, sky: Weather, extra?: Extra): THREE.MeshStandardNodeMaterial {
   return extra && Object.keys(extra).length ? scanned(scans, dirt, sky, extra) : twin([scanMaterial, scans, dirt, sky], () => scanned(scans, dirt, sky, {}));
 }
@@ -87,7 +91,7 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   const mat = new THREE.MeshStandardNodeMaterial();
   mat.name = 'Scanned surfaces';
   const surf: N = attribute('aSurf', 'vec4'), paint: N = attribute('aTint', 'vec4'), run: N = attribute('aRun', 'vec2').max(0); // (at a triangle's rim the card may guess it below 0, and exp of that runs away)
-  const layer: N = surf.x.mul(255).add(.5).floor(), plain: N = step(254.5, layer), at: N = min(layer, SCANS.length - 1).toInt();
+  const layer: N = surf.x.mul(255).add(.5).floor(), plain: N = step(254.5, layer), at: N = mix(min(layer, SCANS.length - 1), float(extra.through ? SCANS.length - 1 : PLASTER), plain).toInt();
   // What is known of each scan. Every table is a uniform buffer of its own, and a chip may allow no more than 12 in one shader,
   // the lights' among them: so all of it goes into four tables of four numbers, and new numbers find room in these.
   const table = (row: (s: (typeof SCANS)[number]) => readonly [number, number, number, number]): N => commonList(SCANS.map((s) => new THREE.Vector4(...row(s)))).element(at);
@@ -95,7 +99,7 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   const mean4: N = table((s) => [...(s.mean as [number, number, number]), s.rusts ? 1 : 0]);
   const afar4: N = table((s) => [RIBBED[s.id] ?? 0, CLEARER[s.id] ?? 0, PIECES[s.id]?.holes ? 1 : 0, ZINC[s.id] ?? 0]);
   const metres: N = own4.x;
-  const st: N = uv(), P: N = positionWorld, up: N = normalWorldGeometry.y;
+  const st: N = uv().div(mix(float(1), float(SCANS[PLASTER]!.metres), plain)), P: N = positionWorld, up: N = normalWorldGeometry.y;
   const level: N = smoothstep(.7, .9, up), upright: N = smoothstep(.3, .55, up.abs()).oneMinus();
   const free: N = own4.y;
   const grey = (c: N): N => dot(c, vec3(.2126, .7152, .0722));
@@ -156,6 +160,7 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   base = mix(base.mul(float(1).sub(stainRun.mul(.6))), mix(vec3(.05, .018, .01), vec3(.32, .13, .05), smoothstep(.3, .7, n3.r.mul(.6).add(n2.g.mul(.4)))).mul(grey(skin).mul(1.5).add(.6).min(1.3)), rust.mul(.9));
   base = mix(base, stain, grime.mul(.86));
   base = base.mul(float(1).add(own1.sub(.45).mul(piece.z).mul(2).mul(made))).mul(max(seam.mul(float(.3).add(n2.g.mul(.5))), hole.mul(.75)).oneMinus());
+  base = base.mul(mix(float(1), float(LIFTED), step(layer.sub(DARKEST).abs(), .25)));
   // joints and cracks hold dirt and shade: seen from afar they are most of what is left of a floor
   base = base.mul(smoothstep(-.05, .5, deep).mul(level.mul(.72)).add(float(1).sub(level.mul(.72))));
   // (a porous wall soaks up water and goes dark; glazed tile hardly changes)
@@ -169,9 +174,19 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   const wetness: N = smoothstep(.15, .6, paint.a), soak: N = extra.damp?.stone ? wetness : float(1);
   if (kept) base = base.mul(soaked ? soaked().mul(.34) : mix(float(.95), float(.42), wetness)).mul(extra.damp!.stone ? mix(float(.6), float(extra.damp!.stone), clamp(sky.power, 0, 1).mul(sky.day ? sky.day.oneMinus() : float(1))) : /* (paints are tuned by lamplight: in the noon sun they were plain white, joints and all) */ sky.day ? mix(float(1), float(.7), sky.day) : float(1));
   const ribs: N = ribbed.mul(rust.oneMinus());
+  // Paint without a scan was one colour from edge to edge, and whole walls and doors wear it. From .4 m up it is quiet plaster on what is higher or lower than a door, and gloss paint on doors and wood, darker at its rim and foot and where hands push it. A piece tells its
+  // height (`run`: metres to its top and to its foot); what gives light, is metal, lies level or is bent has none of this
+  const high: N = run.x.add(run.y), still: N = step(fwidth(normalWorldGeometry).length(), .0005).mul(step(up.abs(), .02)), coat: N = plain.mul(step(surf.z, .01)).mul(step(surf.w, .01)).mul(smoothstep(.38, .46, high)).mul(step(high, 59)).mul(upright).mul(coats), most: N = max(tint.x, max(tint.y, tint.z)), wall: N = max(max(smoothstep(2.25, 2.5, high), smoothstep(1.75, 1.6, high)), smoothstep(.45, .33, most.sub(min(tint.x, min(tint.y, tint.z))).div(max(most, .001))).mul(smoothstep(.1, .16, grey(tint))));
+  // (where a piece stands and where its picture begins: the same all over it, and another for its neighbour)
+  const stands: N = vec2(P.y.sub(run.y), along.sub(uv().x)).mul(4).add(.37).floor(), odd1: N = mix(float(.5), odd(stands), still), odd2: N = mix(float(.5), odd(stands.add(17)), still);
+  const pores: N = clamp(grey(colour.rgb).div(max(grey(usual), .001)), .5, 1.6), hand: N = exp(run.y.sub(1.03).div(.17).pow2().negate()).mul(step(1.8, high)), rim: N = max(exp(run.x.mul(-24)), exp(run.y.mul(-13)));
+  const worn: N = smoothstep(.645, .7, n3.r.mul(.42).add(n2.g.mul(.3)).add(rim.mul(.27)).add(hand.mul(.07)).add(odd2.mul(.06))), soiled: N = clamp(exp(run.y.mul(-4.5)).mul(n2.g.add(.25)).mul(.5).add(hand.mul(smoothstep(.4, .7, n2.r)).mul(.22)).add(streak.mul(wall).mul(.22)), 0, .6).mul(surf.y.add(.4)).mul(sky.dirt);
+  let painted: N = tint.mul(odd1.sub(.5).mul(.16).add(1)).mul(mix(vec3(1.025, 1, .965), vec3(.975, 1, 1.03), odd2)).mul(mix(float(1), pores, mix(float(.24), float(.55), wall))).mul(n2.r.sub(.5).mul(mix(float(.1), float(.24), wall)).add(1));
+  // (what comes out from under it: filler on a wall, dark wood on a door)
+  painted = mix(painted, mix(vec3(grey(tint)).mul(.42), mix(vec3(grey(tint)), tint, .75).mul(1.28).add(.012), wall).mul(pores), worn.mul(.7)); painted = mix(painted, stain.add(tint.mul(.25)), soiled).mul(max(exp(run.x.mul(-11)).mul(.3), exp(run.y.mul(-6)).mul(.42)).add(hand.mul(n2.r).mul(.22)).mul(wall.oneMinus()).oneMinus());
   // (wet stone glitters: its film follows the grain, finer than the scan holds)
   const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22).mul(rained);
-  const bent: N = relief.rg.mul(2).sub(1).mul(ribs.mul(1.5).add(1)).add(grain).mul(float(1).sub(pool.mul(kept ? .6 : .86))).mul(float(1).sub(plain)), slope: N = kept ? bent.mul(.32) : bent;
+  const bent: N = relief.rg.mul(2).sub(1).mul(ribs.mul(1.5).add(1)).add(grain).mul(float(1).sub(pool.mul(kept ? .6 : .86))).mul(mix(float(1), coat.mul(mix(float(.12), float(.42), wall)), plain)), slope: N = kept ? bent.mul(.32) : bent;
   const flat: N = float(1).sub(relief.a).mul(.85).oneMinus();
   let rough: N = mix(mix(relief.b, float(.95), grime.mul(.75)), float(.92), rust);
   rough = mix(rough, float(.62), bare);
@@ -184,8 +199,8 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   // a tube is coloured glass round a hot core: nearly white where one looks straight into it, deep colour at its edge
   const into: N = clamp(dot(normalWorldGeometry, cameraPosition.sub(P).normalize()), 0, 1), core: N = into.mul(into).mul(into).mul(step(.35, surf.z));
   const own: N = mix(tint, mix(tint, vec3(1), .07), core).mul(mix(float(1), float(.62).add(core.mul(.5)), step(.35, surf.z))).mul(surf.z).mul(BRIGHTEST).mul(sky.power);
-  mat.colorNode = mix(base, tint.mul(float(1).sub(step(.01, surf.z).mul(.85))), plain);
-  mat.roughnessNode = mix(rough, mix(float(.75), float(.2), paint.a), plain);
+  mat.colorNode = mix(base, mix(tint.mul(float(1).sub(step(.01, surf.z).mul(.85))), painted, coat), plain);
+  mat.roughnessNode = mix(rough, mix(float(.75), float(.2), paint.a).add(coat.mul(wall.oneMinus().mul(-.2).add(worn.mul(.2).add(soiled.mul(.25))))).clamp(.05, 1), plain);
   mat.metalnessNode = max(surf.w, ribs.mul(.28).mul(grime.mul(.7).oneMinus()));
   mat.aoNode = mix(kept ? flat.mul(mix(float(1), sky.day ? mix(float(.16), float(1), sky.day) : float(.16), soak)) : flat, float(1), plain);
   mat.normalNode = normalMap(vec3(slope.mul(.5).add(.5), sqrt(clamp(float(1).sub(dot(slope, slope)), .05, 1)).mul(.5).add(.5)) as N);
