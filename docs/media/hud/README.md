@@ -6,12 +6,8 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Contents
 
-- [Out in the streets](#out-in-the-streets)
 - [The way to the mission](#the-way-to-the-mission)
 - [In a fight](#in-a-fight)
-- [Taking aim](#taking-aim)
-- [Under the umbrella](#under-the-umbrella)
-- [On the hook](#on-the-hook)
 - [In a talk](#in-a-talk)
 - [The first page](#the-first-page)
 - [Credits](#credits)
@@ -30,22 +26,8 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 - [At the tailor's](#at-the-tailors)
 - [At the noodle stall](#at-the-noodle-stall)
 - [Work](#work)
-- [A travel stop](#a-travel-stop)
 - [What a fight brings](#what-a-fight-brings)
-- [When he falls](#when-he-falls)
 - [While it loads](#while-it-loads)
-- [The phone check](#the-phone-check)
-- [Four strokes under one thumb](#four-strokes-under-one-thumb)
-
-## Out in the streets
-
-<a href="walking-p.jpg"><img src="walking-p.jpg" height="180" alt="Out in the streets, portrait 402x874"></a> <a href="walking-l.jpg"><img src="walking-l.jpg" height="180" alt="Out in the streets, landscape 874x402"></a> <a href="walking-d.jpg"><img src="walking-d.jpg" height="180" alt="Out in the streets, desktop 1440x900"></a>
-
-(portrait 402x874; landscape 874x402; desktop 1440x900)
-
-- **What:** His health and breath, the round map with the district and its levels, the mission he is on and the work he has taken.
-- **Where:** West Market.
-- **Why:** The plain screen: nothing on it that is not used all the time.
 
 ## The way to the mission
 
@@ -67,36 +49,6 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 - **Where:** Red Door.
 - **Why:** Blue is parried, orange is dodged. There is nothing else one has to know to win.
 
-## Taking aim
-
-<a href="aiming-p.jpg"><img src="aiming-p.jpg" height="180" alt="Taking aim, portrait 402x874"></a> <a href="aiming-l.jpg"><img src="aiming-l.jpg" height="180" alt="Taking aim, landscape 874x402"></a> <a href="aiming-d.jpg"><img src="aiming-d.jpg" height="180" alt="Taking aim, desktop 1440x900"></a>
-
-(portrait 402x874; landscape 874x402; desktop 1440x900)
-
-- **What:** The crossbow at his eye, with the sight and the bolts that are left.
-- **Where:** The East Stairs.
-- **Why:** The one moment in which one sees with his eyes.
-
-## Under the umbrella
-
-<a href="gliding-p.jpg"><img src="gliding-p.jpg" height="180" alt="Under the umbrella, portrait 402x874"></a> <a href="gliding-l.jpg"><img src="gliding-l.jpg" height="180" alt="Under the umbrella, landscape 874x402"></a> <a href="gliding-d.jpg"><img src="gliding-d.jpg" height="180" alt="Under the umbrella, desktop 1440x900"></a>
-
-(portrait 402x874; landscape 874x402; desktop 1440x900)
-
-- **What:** He hangs from his umbrella over the gorge.
-- **Where:** Over Dragon Gate Square.
-- **Why:** The umbrella turns every fall into a way.
-
-## On the hook
-
-<a href="hooking-p.jpg"><img src="hooking-p.jpg" height="180" alt="On the hook, portrait 402x874"></a> <a href="hooking-l.jpg"><img src="hooking-l.jpg" height="180" alt="On the hook, landscape 874x402"></a> <a href="hooking-d.jpg"><img src="hooking-d.jpg" height="180" alt="On the hook, desktop 1440x900"></a>
-
-(portrait 402x874; landscape 874x402; desktop 1440x900)
-
-- **What:** A ring marks what his hook would catch, and the line is out.
-- **Where:** The east side of Dragon Gate Square.
-- **Why:** Everything one can hang from has the same green ring.
-
 ## In a talk
 
 <a href="talking-p.jpg"><img src="talking-p.jpg" height="180" alt="In a talk, portrait 402x874"></a> <a href="talking-l.jpg"><img src="talking-l.jpg" height="180" alt="In a talk, landscape 874x402"></a> <a href="talking-d.jpg"><img src="talking-d.jpg" height="180" alt="In a talk, desktop 1440x900"></a>
@@ -113,9 +65,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The name over the city at dusk, and one button.
+- **What:** The name in red over a wet market street, Ren Tao with his back to us, and a tram that hangs from its cables in the rain.
 - **Where:** The first page.
-- **Why:** There is nothing to choose: Play sets him down where he stood last.
+- **Why:** Play sets him down where he stood last; there is nothing else to choose.
 
 ## Credits
 
@@ -123,7 +75,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Who and what the game was made with.
+- **What:** Who and what made the voices, the music, the sounds and the chess pieces.
 - **Where:** The first page.
 - **Why:** Everything in the city is named here.
 
@@ -233,7 +185,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The lower half of the settings.
+- **What:** Camera speed and shake, the small map, which hand the touch buttons are for, a lighter or a fuller picture, and the keys.
 - **Where:** The pause.
 - **Why:** Everything that can make somebody sick or tired can be turned down or off.
 
@@ -263,7 +215,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The dishes and what each one does for him.
+- **What:** Four dishes with a price each, and beside them how much more health the beef noodles give and for how long.
 - **Where:** Dragon Gate Square.
 - **Why:** A meal mends him and helps for some minutes.
 
@@ -273,19 +225,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The contracts of the district: whom to beat, what to carry, what it pays.
-- **Where:** The board in The Well.
+- **What:** The contracts that hang out: whom to beat, what to carry, what it pays.
+- **Where:** The playbills on Dragon Gate Square.
 - **Why:** Each district has its own board, and its last contract is about its head.
-
-## A travel stop
-
-<a href="travel-stop-p.jpg"><img src="travel-stop-p.jpg" height="180" alt="A travel stop, portrait 402x874"></a> <a href="travel-stop-l.jpg"><img src="travel-stop-l.jpg" height="180" alt="A travel stop, landscape 874x402"></a> <a href="travel-stop-d.jpg"><img src="travel-stop-d.jpg" height="180" alt="A travel stop, desktop 1440x900"></a>
-
-(portrait 402x874; landscape 874x402; desktop 1440x900)
-
-- **What:** The round sign of a stop, and the button that asks where to.
-- **Where:** Station Road.
-- **Why:** There is one in almost every street, and each has to be found on foot once.
 
 ## What a fight brings
 
@@ -293,19 +235,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Experience and coins run up at the side, and something lies there for him.
+- **What:** Two men are gone: the coins and the experience run up at the side, and a green light stands over what one of them left.
 - **Where:** Red Door.
 - **Why:** Only what is better than his own is said out loud.
-
-## When he falls
-
-<a href="defeat-p.jpg"><img src="defeat-p.jpg" height="180" alt="When he falls, portrait 402x874"></a> <a href="defeat-l.jpg"><img src="defeat-l.jpg" height="180" alt="When he falls, landscape 874x402"></a> <a href="defeat-d.jpg"><img src="defeat-d.jpg" height="180" alt="When he falls, desktop 1440x900"></a>
-
-(portrait 402x874; landscape 874x402; desktop 1440x900)
-
-- **What:** He lies there, and the page says what he may do.
-- **Where:** Red Door.
-- **Why:** Nothing is lost but the way back.
 
 ## While it loads
 
@@ -313,26 +245,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The city's name, how far the loading is, and a line about the place he will stand in.
+- **What:** The street he will stand in, how many files have come, and a line that somebody says there.
 - **Where:** After Play, on a slow line.
-- **Why:** The first load is long, so the page says what it is doing.
+- **Why:** The first load is long, so the page tells him what it is doing and where he will be.
 
-## The phone check
-
-<a href="phone-check-p.jpg"><img src="phone-check-p.jpg" height="180" alt="The phone check, portrait 402x874"></a> <a href="phone-check-l.jpg"><img src="phone-check-l.jpg" height="180" alt="The phone check, landscape 874x402"></a>
-
-(portrait 402x874; landscape 874x402. Single view: The page is there only on a phone.)
-
-- **What:** Pictures a second, memory, and how the last visit ended.
-- **Where:** The settings, on a phone.
-- **Why:** A phone closes a page that takes too much without a word: here one can read out what happened.
-
-## Four strokes under one thumb
-
-<a href="techniques-p.jpg"><img src="techniques-p.jpg" height="180" alt="Four strokes under one thumb, portrait 402x874"></a> <a href="techniques-l.jpg"><img src="techniques-l.jpg" height="180" alt="Four strokes under one thumb, landscape 874x402"></a>
-
-(portrait 402x874; landscape 874x402. Single view: On a computer each technique has a key of its own: the row of keys is in every desktop picture.)
-
-- **What:** The thumb rests on the button, and the four techniques lie round it.
-- **Where:** Dragon Gate Square.
-- **Why:** The same direction is always the same stroke, however many he has learned.

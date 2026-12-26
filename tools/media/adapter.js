@@ -294,6 +294,7 @@ window.MEDIA_ADAPTER = {
 
   /** the runner's last step before it freezes: the city stands where the lens looks, and the rain falls if it was asked for */
   async afterSetup(item, view, M) {
+    if (!this.g) return; // (the first page)
     if (window.__media.frozen) { this.hideClutter(); return; }
     this.rain(!!this._rain || item.weather === 'rain');
     await this.stand(M, { still: item.still ?? 30, most: item.most });

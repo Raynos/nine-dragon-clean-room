@@ -16,9 +16,9 @@ const story = (from, o = {}) => ({ from, setup: async (M, A) => {
 const S = (id, title, from, o, what, where, why, x = {}) => { const s = story(from, o); MEDIA_SHOTS.push({ id: 'features/' + id, title, from: s.from, still: 10, most: 25, ...x, setup: s.setup, what, where, why }); };
 
 // ---- ways and rides
-F('hook', 'From hold to hold', (M, A) => MS.zips(M, A, [19.6, 263, 107, 45], [25.6, 273, 114.2], 0.3, { zoom: 1.5, pitch: -4 }), 'The line is out and pulls him up to the next hold.', 'Kite Roofs.', 'One press throws it, another lets go: whole streets are crossed so, without touching the ground.');
-F('umbrella', 'Over the gorge', (M, A) => MS.glide(M, A, [-52, 262, 62, 180], 1.6, { zoom: 1.6, pitch: -22 }), 'He hangs from his umbrella with a street far under his feet.', 'Over the gorge, between Dragon Gate Square and the main tower.', 'Whoever has an umbrella never has to fear a fall here.');
-F('wind', 'A rising wind', async (M, A) => { M.cam({ yaw: A.deg(250), pitch: -0.12, zoom: 1.5, p: { zoom: 1.2 } }); await A.go('kite-roofs/lip', M, { still: 20 }); await A.tap('jump', M, 6); await M.secs(0.35); A.press('jump', true); await M.secs(2.4); }, 'The wind at the edge of the roofs carries him up under the umbrella.', 'The lip of Kite Roofs, on the east cliff.', 'Where kites stand still in the air, an umbrella goes up.');
+F('hook', 'From hold to hold', (M, A) => MS.zips(M, A, [19.6, 263, 107, 45], [25.6, 273, 114.2], 0.3, { zoom: 1.5, pitch: -4 }), 'The line is out and pulls him up to the next hold.', 'Kite Roofs.', 'One press throws it, another lets go: whole streets are crossed so, without touching the ground.', { holds: true });
+F('umbrella', 'Over the gorge', (M, A) => MS.glide(M, A, [-52, 262, 62, 180], 1.6, { zoom: 1.6, pitch: -22 }), 'He hangs from his umbrella with a street far under his feet.', 'Over the gorge, between Dragon Gate Square and the main tower.', 'Whoever has an umbrella never has to fear a fall here.', { holds: true });
+F('wind', 'A rising wind', async (M, A) => { M.cam({ yaw: A.deg(250), pitch: -0.12, zoom: 1.5, p: { zoom: 1.2 } }); await A.go('kite-roofs/lip', M, { still: 20 }); await A.tap('jump', M, 6); await M.secs(0.35); A.press('jump', true); await MS.still(M, 2.4); M.note('he is ' + A.g.hero.st); }, 'The wind at the edge of the roofs carries him up under the umbrella.', 'The lip of Kite Roofs, on the east cliff.', 'Where kites stand still in the air, an umbrella goes up.', { holds: true });
 F('tower-lift', 'The lift out of the deep', at('tower-lift/lift', { secs: 1.5 }), 'The iron cage that goes from the hall under the river up to the riverside.', 'The round tower by First Station.', 'There are 300 steps beside it for whoever doesn\'t trust it.');
 F('gorge-lift', 'The bale lift', at('gorge-lift/lift', { secs: 1.5 }), 'The open platform on which the dyers send their bales up the wall of the gorge.', 'The Gorge Lift, between the river and the Dyers\' Hall.', 'He rides with the cloth, 147 m high.');
 F('kite-lift', 'The kite lift', at('kite-lift/lift', { secs: 1.5 }), 'The lift that brings people and paper up to the roofs.', 'The east cliff under Kite Roofs.', 'The quick way from the ring road into the wind.');
@@ -77,13 +77,13 @@ F('bench', 'Sitting down', at('rain-garden/listen', { look: 315, words: /Sit/i, 
 
 // ---- the rest of it
 F('iron-flower', 'The iron flower', async (M, A) => {
-  await A.go([-162.2, 64.05, 228.4, 220], M, { most: 60 }); M.cam({ pos: [-165.6, 64.9, 233], at: [-161, 67.1, 225.4], fov: 60, p: { fov: 74 } }); const f = await STAGE.flower(M); await M.secs(1); f.next(1.2); await M.secs(2.6);
-}, 'A founder flings a ladle of melted iron up, and it comes down over the yard as sparks.', 'The yard under the iron stair, in the Foundry.', 'Whoever brings the founders old pans sees it five times in a row.');
+  await A.go([-162.2, 64.05, 228.4, 220], M, { most: 60 }); M.cam({ pos: [-165.6, 64.9, 233], at: [-161, 67.1, 225.4], fov: 60, p: { fov: 74 } }); const f = await STAGE.flower(M); await M.secs(1); f.next(1.2); await MS.still(M, 2.6);
+}, 'A founder flings a ladle of melted iron up, and it comes down over the yard as sparks.', 'The yard under the iron stair, in the Foundry.', 'Whoever brings the founders old pans sees it five times in a row.', { holds: true });
 F('dive', 'Head first', async (M, A) => {
-  M.cam({ yaw: A.deg(200), pitch: -0.5, zoom: 1.5, p: { zoom: 1.2 } }); await A.go([-52, 264, 62, 180], M, { flies: true, still: 25 }); A.stay(null); A.g.hero.fly(false); STAGE.drop('dive', 8); await M.secs(1.3);
-}, 'He falls head first between the towers, with the lit streets far under him.', 'The western gorge, from the height of the start square.', 'It is the quickest way down, and the umbrella opens at the end of it.');
+  M.cam({ yaw: A.deg(200), pitch: -0.5, zoom: 1.5, p: { zoom: 1.2 } }); await A.go([-52, 264, 62, 180], M, { flies: true, still: 25 }); A.stay(null); A.g.hero.fly(false); STAGE.drop('dive', 8); await MS.still(M, 1.3); M.note('he is ' + A.g.hero.st);
+}, 'He falls head first between the towers, with the lit streets far under him.', 'The western gorge, from the height of the start square.', 'It is the quickest way down, and the umbrella opens at the end of it.', { holds: true });
 F('wall-run', 'Up the wall', async (M, A) => {
   await MS.behind(M, A, 'west-market/stop', { look: 180, pitch: 0, zoom: 1.4 }); MS.steer(A, 0, 1); A.press('sprint', true); await M.until(() => Math.hypot(A.g.hero.vel.x, A.g.hero.vel.z) < 0.6 && A.g.hero.st !== 'idle', 150); await M.frames(4);
-  A.press('jump', true); await M.until(() => A.g.hero.st === 'wallrun', 90); if (A.g.hero.st !== 'wallrun') M.note('he does not run: ' + A.g.hero.st); await M.secs(0.25);
-}, 'He runs straight up a wall for as long as his breath lasts.', 'West Market.', 'Up a wall, or along it: with the hook and the umbrella it makes a way of every house.');
+  A.press('jump', true); await M.until(() => A.g.hero.st === 'wallrun', 90); if (A.g.hero.st !== 'wallrun') M.note('he does not run: ' + A.g.hero.st); await MS.still(M, 0.25);
+}, 'He runs straight up a wall for as long as his breath lasts.', 'West Market.', 'Up a wall, or along it: with the hook and the umbrella it makes a way of every house.', { holds: true });
 F('find', 'Something hidden', at('kite-makers/find 1', { words: /Open/i, free: true, him: { level: 16 }, secs: 1.2 }), 'A chest that nobody has opened, on a roof that no stair leads to.', 'Over the kite makers\' yard, 401 m up.', 'A lookout shows the hidden things round it on the map: getting there is his affair.');
