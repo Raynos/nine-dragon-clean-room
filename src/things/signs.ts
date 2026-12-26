@@ -17,9 +17,25 @@ export const WORDS: readonly (readonly [Face, string])[][] = [
   [['song', '雲吞麵'], ['song', '麻雀館'], ['song', '萬興隆'], ['song', '茶餐廳']],
   [['song', '粥粉麵飯'], ['song', '電器維修'], ['song', '鑲牙補牙'], ['song', '無痛脫牙'], ['kai', '福龍酒家'], ['kai', '燒臘麵館'], ['kai', '香燭紙紮'], ['kai', '龍門茶館'], ['kai', '長福餅店'], ['kai', '大城鞋店'], ['kai', '九龍魚市'], ['kai', '百福藥舖']],
 ];
-/** Boards that say what is really behind them, by number. (Not among the words above: one more there, and every other board would say something else) */
-export const TELLS: ReadonlyMap<number, readonly [Face, string]> = new Map([[/* the open shop on the ring street with sacks and jars: dry goods */ 2_000_600, ['song', '南北雜貨']]]);
-const ALL = [...WORDS.flat(), ...TELLS.values()];
+/** Boards right over a shop's opening that say what is really sold there, by number, for their dice would say something else: the trade's words, longest first, and the boards.
+ *  (Not among the words above: one more there, and every other board in the city would change) */
+const TRADES: readonly (readonly [readonly string[], readonly number[]])[] = [
+  [['龍門茶館', '茶餐廳', '茶館', '茶'], [9260, 9396, 12477, 23519, 27837, 87717]],
+  [['粥粉麵飯', '雲吞麵', '麵'], [9979, 25907, 58543]],
+  [['燒臘麵館', '燒臘'], [6729, 21384, 180959, 181067, 181862]],
+  [['百福藥舖', '藥房'], [11333, 27769, 41633, 88260, 171999]],
+  [['電器維修', '電器'], [45616, 88698, 182285]],
+  [['九龍魚市', '海鮮'], [11460, 89895, 181834, 182194]],
+  [['長福餅店', '餅家'], [10970, 37145, 43863, 51935, 71140, 81975, 179763]],
+  [['南北雜貨', '士多'], [29736, 82004, 85300, 90003, 2_000_600]],
+  [['洋服'], [22032, 91260, 180260]],
+  [['五金'], [11560, 40012, 72261, 83131, 88749, 179894, 180448, 181916]],
+  [['萬興隆'], [180674, 180974]], /* over two shops at once */
+];
+/** the board with this number, and its words, longest first */
+export const TELLS: ReadonlyMap<number, readonly string[]> = new Map(TRADES.flatMap(([words, boards]) => boards.map((no) => [no, words] as const)));
+/** its longest word that has room */ const tells = (no: number, count: number): readonly [Face, string] | undefined => { const words = TELLS.get(no); return words && ['song', words.find((w) => w.length <= count) ?? words[words.length - 1]!]; };
+const ALL: readonly (readonly [Face, string])[] = [...WORDS.flat(), ...TRADES.flatMap(([words]) => words.map((w) => ['song', w] as const))];
 /** every letter in its face, once: its number is its cell */
 const CELLS: readonly string[] = [...new Set(ALL.flatMap(([face, word]) => [...word].map((c) => face + c)))];
 const CELL = 96, COLS = 10, ROWS = Math.ceil(CELLS.length / COLS);
@@ -30,7 +46,7 @@ const dice = (no: number, by: number): number => { let h = Math.imul(no + 1, 0x9
 export interface Says { style: Style; /** it burns: a painted board never does, and of the others one in twelve is broken */ on: boolean; seed: number; cells: readonly number[] }
 /** what the sign with this number is, for a board of this length and height (m). The same on every visit */
 export function saysAt(no: number, l: number, h: number): Says {
-  const d = dice(no, 11), style: Style = d < 0.52 ? 'neon' : d < 0.8 ? 'box' : 'paint', count = Math.min(4, Math.max(1, Math.round(Math.max(l, h) / Math.min(l, h) * 0.95))), of = WORDS[count - 1]!, [face, word] = TELLS.get(no) ?? of[Math.floor(dice(no, 13) * of.length)]!;
+  const d = dice(no, 11), style: Style = d < 0.52 ? 'neon' : d < 0.8 ? 'box' : 'paint', count = Math.min(4, Math.max(1, Math.round(Math.max(l, h) / Math.min(l, h) * 0.95))), of = WORDS[count - 1]!, [face, word] = tells(no, count) ?? of[Math.floor(dice(no, 13) * of.length)]!;
   return { style, on: style !== 'paint' && dice(no, 17) > 1 / 12, seed: dice(no, 19), cells: [...word].map((c) => CELLS.indexOf(face + c)) };
 }
 
