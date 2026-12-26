@@ -79,8 +79,14 @@ export class Folk implements Extra {
   private readonly things = new Map<string, THREE.Object3D>();
   /** that in his right hand, or in his left; null: nothing */
   holds(who: Who, what: Held | null, hand: 'gripR' | 'gripL' = 'gripR'): void {
-    const key = `${who} ${hand}`, was = this.things.get(key); if (was?.name === (what ?? '')) return; was?.removeFromParent(); this.things.delete(key); if (!what) return;
-    const { body } = this.get(who), o = HOLDS[what](); o.name = what; o.scale.setScalar(body.body.s); body.sockets[hand].add(o); this.things.set(key, o);
+    /* (made first: Kang comes with his bar in it) */ const { body } = this.get(who), key = `${who} ${hand}`, was = this.things.get(key); if ((was?.userData.what ?? null) === what) return; was?.removeFromParent(); this.things.delete(key); if (!what) return;
+    const o = HOLDS[what](); o.userData.what = what; /* (what is called so has a fist round it: hero/anim/pose.ts, emptyHands. A ticket lies between his fingers) */ o.name = what === 'ticket' ? what : 'held'; o.scale.setScalar(body.body.s); body.sockets[hand].add(o); this.things.set(key, o);
+  }
+  private stick: THREE.Object3D | null = null;
+  /** Kang's bar stands against the wall there, for as long as he wants both hands: its foot at `x`, `z`, its head on the wall `back` m behind. Null: he has it again */
+  leans(at: { x: number; z: number; back: number } | null): void {
+    this.stick?.removeFromParent(); this.stick = null; this.holds('kang', at ? null : 'bar'); if (!at) return;
+    const o = new THREE.Group(), bar = HOLDS.bar(), long = 1.16; bar.position.y = long / 2; o.add(bar); o.position.set(at.x, this.high(at.z, at.x), at.z); o.rotation.set(-Math.asin(Math.min(0.9, at.back / long)), 0, 0); this.game.scene.add(o); this.stick = o;
   }
   /** he stands there now */
   put(who: Who, x: number, z: number, facing: number, y = this.high(z, x)): Standing { const s = this.get(who); s.put(x, z, facing); s.pos.y = y; s.body.group.visible = true; this.shown.add(who); if (this.follows?.s === s) this.follows = null; return s; }
@@ -90,7 +96,7 @@ export class Folk implements Extra {
   /** walks after him, so far behind and so far to the side (m). Null: stays where he is */
   after(who: Who | null, far = 1.8, side = 0.8): void { this.follows = who && { s: this.get(who), far, side }; }
   /** whose hands and mouths go with which talk */
-  talks(id: string | null): void { this.talk = id === null ? null : `m3/${id}`; }
+  talks(id: string | null): void { /* (a talk that is broken off leaves him his bar) */ if (id === null && this.stick) this.leans(null); this.talk = id === null ? null : `m3/${id}`; }
   /** his bar comes up, and something meets it */
   stops(who: Who): void { this.parry = 0; const s = this.get(who); s.st.armed = false; }
   tick(dt: number): void {
@@ -110,7 +116,7 @@ export class Folk implements Extra {
     // (beside him in the doorway the lens has a wall at its back and comes so near to Kang that his cap fills the foot of the picture: then he is not drawn)
     if (this.shown.has('kang')) { const { pos, body } = this.get('kang'), e = this.game.camera.position; body.group.visible = !this.game.fight.fighting || Math.hypot(pos.x - e.x, pos.y + 1.75 - e.y, pos.z - e.z) > 1.15; }
     for (const who of this.shown) { const s = this.all.get(who)!; if (who === 'kang') s.st.action = this.parry >= 0 ? { name: 'parry', t: this.parry } : null; s.draw(dt); } }
-  stop(): void { for (const s of this.all.values()) s.stop(); folks.delete(this.game); this.game.extras.delete(this); }
+  stop(): void { this.stick?.removeFromParent(); for (const s of this.all.values()) s.stop(); folks.delete(this.game); this.game.extras.delete(this); }
 }
 const folks = new WeakMap<Game, Folk>();
 

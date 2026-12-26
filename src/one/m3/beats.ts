@@ -196,12 +196,14 @@ export const queue: Beat = async ({ game, fresh }) => {
   if (fresh || dist(game.hero.pos, at(0.5, 1)) > 2) game.put('sill'); stops(game); door(game, 'lies'); (await street(game)).gone(false); const folk = Folk.of(game); folk.only('kang'); folk.put('kang', -0.7, 0.9, 0.2, 0); let t = 0, left = false;
   return { hands: 'walk', tick(dt) { t += dt; return left || t > 6 ? 'done' : 'on'; }, skip() { left = true; }, lens: () => ({ eye: at(0.2, -2.6, 1.75), look: { yaw: PI, pitch: -0.16 }, fov: 50, near: 0.08 }), stop() {} };
 };
+/** where his bar stands meanwhile: by the frame, out of the way */
+const BAR = { x: -1.5, z: 0.34, back: 0.27 } as const;
 export const uniform: Beat = told('uniform', {
-  async sets({ game, fresh }) { if (fresh || dist(game.hero.pos, at(0.5, 1)) > 2) game.put('sill'); stops(game); door(game, 'lies'); await street(game); const folk = Folk.of(game); folk.only('kang'); folk.put('kang', -0.7, 0.9, PI / 2, 0).looks = () => game.hero.pos; },
+  async sets({ game, fresh }) { if (fresh || dist(game.hero.pos, at(0.5, 1)) > 2) game.put('sill'); stops(game); door(game, 'lies'); await street(game); const folk = Folk.of(game); folk.only('kang'); folk.put('kang', -0.7, 0.9, PI / 2, 0).looks = () => game.hero.pos; /* ("May I, sir?": he has both hands free for the cap) */ folk.leans(BAR); },
   lens: ({ game }) => beside(game.hero.pos, at(-0.7, 0.9), { aspect: game.camera.aspect, off: 2.2, side: -1, high: 1.35, look: 1.35 }),
   // his ticket, and somebody's umbrella
   line(game, line) { const folk = Folk.of(game); folk.holds('kang', line === 'sword' ? 'ticket' : null, 'gripL'); if (line === 'lost') folk.holds('kang', 'umbrella'); if (line === 'still') folk.holds('kang', null); },
-  then: (game) => { Folk.of(game).holds('kang', null, 'gripL'); Folk.of(game).holds('kang', 'bar'); },
+  then: (game) => { Folk.of(game).holds('kang', null, 'gripL'); Folk.of(game).leans(null); },
 });
 /** He holds the button, and the weight; Kang drives the pins */
 const LIFT = 2.6;
