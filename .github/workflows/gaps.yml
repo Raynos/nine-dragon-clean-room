@@ -3,6 +3,10 @@
 name: Gaps
 
 on:
+  # (a push asks for gaps only in the districts it touches, on one machine: a gap on a way that is not in tests/zone/meant-gaps.json makes it red. Publishing doesn't wait for it)
+  push:
+    branches: [main]
+    paths: ['src/districts/**', 'src/zone/city/bodies/**', 'src/zone/city/edges/**', 'src/zone/city/side-rails/**', 'tests/zone/meant-gaps.json']
   workflow_dispatch:
     inputs:
       only:
@@ -10,9 +14,9 @@ on:
         default: ''
 
       what:
-        description: gaps, or drawn, or runs (over which railing he gets on foot, by a step or a thing beside it), or lay (drawn, and long bodies along what lets him through, one file a part), or steps (where the arrow leads into something solid), or feel (the whole city's ways anew, and the arrow's trips on the old ones and the new)
+        description: gaps, or drawn, or runs (over which railing he gets on foot, by a step or a thing beside it), or lay (drawn, and long bodies along what lets him through, one file a part), or steps (where the arrow leads into something solid), or drops (a leap at every edge of a floor, and what becomes of him; in 24 parts), or feel (the whole city's ways anew, and the arrow's trips on the old ones and the new)
         type: choice
-        options: [gaps, drawn, runs, lay, steps, feel]
+        options: [gaps, drawn, runs, lay, steps, drops, feel]
         default: gaps
 
 permissions:
@@ -31,9 +35,13 @@ jobs:
       # (never more: the walks of the missions need machines too)
       max-parallel: 4
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7]
+        # (the leaps take up to 4 minutes a district)
+        part: ${{ fromJSON(github.event_name == 'push' && '[0]' || inputs.what == 'drops' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]' || '[0,1,2,3,4,5,6,7]') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # (as texts: a bare 0 counts as false here, and a push would never get the history that touched.ts needs)
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -46,17 +54,27 @@ jobs:
       - env:
           ASKED: ${{ inputs.only }}
           PART: ${{ matrix.part }}
-          WHAT: ${{ inputs.what }}
+          WHAT: ${{ inputs.what || 'gaps' }}
+          BEFORE: ${{ github.event.before }}
           # (the pieces of twenty districts are more than a run may hold by itself)
           NODE_OPTIONS: --max-old-space-size=12000
         run: |
-          set -o pipefail
+          set -o pipefail; PARTS=8; [ "$WHAT" = drops ] && PARTS=24
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            # (only the open ones; and when touched.ts fails, this is red and not silent)
+            PARTS=1; TOUCHED=$(node tools/zone/touched.ts "$BEFORE" "$GITHUB_SHA"); echo "touched: $TOUCHED"
+            ASKED=$(for id in ${TOUCHED//,/ }; do if grep -qsE "^ *open: true|[{,] open: true" "src/districts/$id/card.ts"; then echo "$id"; fi; done | paste -sd, -)
+            if [ -z "$ASKED" ]; then echo 'no open district touched'; exit 0; fi
+          fi
           IDS=${ASKED:-$(grep -lE "^ *open: true|[{,] open: true" src/districts/*/card.ts | cut -d/ -f3 | paste -sd, -)}
-          MINE=$(echo "$IDS" | tr ',' '\n' | awk -v p="$PART" 'NR % 8 == p' | paste -sd, -); [ -n "$MINE" ] || exit 0
+          MINE=$(echo "$IDS" | tr ',' '\n' | awk -v p="$PART" -v n="$PARTS" 'NR % n == p'); [ -n "$MINE" ] || exit 0
           [ "$WHAT" = lay ] && export LAY=1 WHAT=drawn
-          node tools/zone/rails.mjs "--$WHAT" "$MINE" | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^GAP|^RUN|^DRAWN|^SEENONLY|^STOPPED|^STEPS|^BODIES|FAIL|rror|Tests|FATAL"
+          # (sixteen at a time: more than twenty are too much for one run; one that is red does not keep the others from being asked)
+          bad=0; for some in $(echo "$MINE" | paste -d, - - - - - - - - - - - - - - - - | sed 's/,*$//'); do
+            node tools/zone/rails.mjs "--$WHAT" "$some" | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^GAP|^RUN|^DRAWN|^SEENONLY|^STOPPED|^STEPS|^BODIES|^DROPS|^DIES|^FALLS ON|^SHUT IN|^KNOWN|^MENDED|^ +(\+|-) |falls through|FAIL|rror|Tests|FATAL" || bad=1
+          done
           # (each district that was asked has to have answered)
-          echo "asked: $MINE"
+          echo "asked: $(echo "$MINE" | paste -sd, -)"; exit $bad
       - if: inputs.what == 'lay'
         run: mkdir -p .laid && git ls-files -mo --exclude-standard src/zone/city/bodies | xargs -r cp -t .laid
       - if: inputs.what == 'lay'

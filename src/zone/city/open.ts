@@ -36,6 +36,8 @@ import { atOnce } from '../../draw/shade-turns';
 import { walksSeen } from '../../draw/walks';
 import { coversOf } from './covers';
 import { edgesOf } from './edges';
+import { bodiesOf } from './bodies';
+import { NOBODYS } from './side-rails';
 import { firstAt, marksFor } from './marks';
 import { cityIs } from './now';
 import { CityGround } from './stream';
@@ -69,7 +71,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   if (clock > 8 && clock < 16) day.now = 'noon';
   const climbs = stairLamps(file.city.pieces, CARDS.flatMap((c) => c.covers ?? [])), hung = climbs.map((l) => lightAt(l)); if (hung.length) day.pools = new Pools([{ lamps: hung }]);
   const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.shines, Object.values(CLOSE)[0]?.(screen.wear))), { renderer, camera, tier, seen, land: await land }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
-  ground.phys.addStatic(await rails); /* (`air`: the page keeps its cover until the lamps are in. It asked for this and got nothing in the city: a place he came to for the first time stood there unlit for four seconds) */ /* (the dark under everybody's feet: without it he hung over the floor in every street. There was none in the city until 25 December 2026) */ const soles = new Soles({ far: 12, ray: (x, y, z, _x, _y, _z, far) => ground.phys.below(x, y, z, far)?.t ?? far, inside: () => false }); day.dark?.clear(soles.shade.material); scene.add(soles.mesh);
+  ground.phys.addStatic(await rails); /* (railings on the city's own ground, where no district is: side-rails.ts) */ ground.phys.addStatic(await bodiesOf(NOBODYS)); /* (`air`: the page keeps its cover until the lamps are in. It asked for this and got nothing in the city: a place he came to for the first time stood there unlit for four seconds) */ /* (the dark under everybody's feet: without it he hung over the floor in every street. There was none in the city until 25 December 2026) */ const soles = new Soles({ far: 12, ray: (x, y, z, _x, _y, _z, far) => ground.phys.below(x, y, z, far)?.t ?? far, inside: () => false }); day.dark?.clear(soles.shade.material); scene.add(soles.mesh);
   const light: OneLight & { air: { readonly came: boolean } } = { edge: { on: (body) => { soles.on(body); } }, dusk() {}, blackout() {}, back() {}, reset() {}, air: { get came() { return dress.air.came && dress.air.light.still; } } };
   let game: OneGame | null = null, added = 0, stopped = false;
   // (the flash of his steel stands there from the start: a lamp that comes in with him would have every shader written again)

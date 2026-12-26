@@ -36,6 +36,8 @@ import { RIM as YARD_RIM } from '../../src/districts/edge-gate-yard/where';
 import { CORNER, D, HALF } from '../../src/districts/wire-bridge/where';
 import { drawnFloors, floorsIn, spotsOf, type Hole } from '../../tools/zone/find-floors';
 import { stoppedIn } from '../../tools/zone/find-steps';
+import { NOBODYS } from '../../src/zone/city/side-rails';
+import { touched } from '../../tools/zone/touched.ts';
 import { areasOf, bareIn, gapsIn, railsIn, type Bare, type Gap, type Rail } from '../../tools/zone/find-rails';
 
 vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
@@ -103,6 +105,7 @@ const RULE: Readonly<Record<string, (h: Climber) => Promise<{ tick(s: number): v
 async function placeOf(card: Card): Promise<{ place: Place; all: Solid[] }> {
   const areas = areasOf(card), s = M.cellSize / 2, all = solids.filter((b) => near(b, areas));
   for (const c of round(card)) all.push(...[...await solidsOf(c), ...await LATER[c.id]?.() ?? []].filter((b) => near(b, areas)));
+  all.push(...(await bodiesOf(NOBODYS)).filter((b) => near(b, areas)));
   const place = new Place(await Physics.create(), { solids: all, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } });
   for (const [id, tris] of land) { const { x, y, z } = cellMid(id); if (areas.some((a) => meet(a, { min: { x: x - s, y: y - s, z: z - s }, max: { x: x + s, y: y + s, z: z + s } }))) place.phys.addStatic([], tris); }
   place.phys.step(); place.phys.refreshQueries(); return { place, all };
@@ -243,7 +246,7 @@ for (const card of tried) test.skipIf(!existsSync(path) || !env.RUNS)(`${card.id
 function goesOut(place: Place, { mid, out, a, b, wide }: Gap): string {
   const ux = (b[0] - a[0]) / wide, uz = (b[2] - a[2]) / wide;
   for (const along of [0, -.25, .25]) for (const turn of [0, -.5, .5]) for (const dodge of [false, true]) {
-    const c = Math.cos(turn), s = Math.sin(turn), dx = out[0] * c - out[1] * s, dz = out[0] * s + out[1] * c, x = mid.x + ux * wide * along - out[0] * 1.1, z = mid.z + uz * wide * along - out[1] * 1.1, d = place.phys.cast(x, mid.y + .9, z, 0, -1, 0, 1.6)?.t; if (d === undefined) continue;
+    const c = Math.cos(turn), s = Math.sin(turn), dx = out[0] * c - out[1] * s, dz = out[0] * s + out[1] * c, x = mid.x + ux * wide * along - out[0] * 1.1, z = mid.z + uz * wide * along - out[1] * 1.1, d = place.phys.cast(x, mid.y + .9, z, 0, -1, 0, 1.6)?.t; if (d === undefined || /* (he goes from the floor: on 25 December 2026 it set him on top of a new railing, from which he fell on the other side) */ d < .6) continue;
     const h = new Climber(place, { x, y: mid.y + .95 - d, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; const from = h.pos.y; let stood = from, across = false, /* m from the gap where he stood last: further on it is another place */ off = 0;
     for (let t = 0, n = 0; t < 2.2; t += M.tick, n++) { pad.now += M.tick; if (n > 8 && (!dodge || n < 16)) pad.world(dx, dz, look); else pad.world(0, 0, look); if (dodge && n === 10) pad.press('dodge'); if (n === 15) pad.release('dodge'); h.tick(pad, look); place.phys.step(); const px = h.pos.x - mid.x, pz = h.pos.z - mid.z; if (Math.abs(px * ux + pz * uz) < wide / 2 + .3 && px * out[0] + pz * out[1] > .1 && h.pos.y > from - 1) across = true; if (h.grounded) { stood = h.pos.y; off = Math.hypot(px, pz); } if (h.pos.y < stood - 6) { if (across && off < wide / 2 + 1) return `${dodge ? 'a dodge' : 'a walk'}, turned ${turn}`; break; } }
   }
@@ -270,18 +273,25 @@ function toWay(card: Card, p: Vec): number {
   }
   let least = Infinity; for (const l of lines) for (let i = 1; i < l.length; i++) { const a = l[i - 1]!, b = l[i]!, dx = b.x - a.x, dz = b.z - a.z, k = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / (dx * dx + dz * dz || 1))); if (Math.abs(a.y + (b.y - a.y) * k - p.y) < 2.5) least = Math.min(least, Math.hypot(a.x + dx * k - p.x, a.z + dz * k - p.z)); } return least;
 }
-interface Open extends Gap { gang: number; way: number; how: string }
+interface Open extends Gap { gang: number; way: number; how: string; /** m down behind it */ deep: number }
 async function openGaps(card: Card, place: Place, all: readonly Solid[]): Promise<{ asked: number; open: Open[] }> {
-  const gaps = gapsIn(card, all, place, nav), open: Open[] = []; for (const g of gaps) { const how = goesOut(place, g); if (how) open.push({ ...g, how, gang: await toGang(card, g), way: toWay(card, g.mid) }); } return { asked: gaps.length, open };
+  const gaps = gapsIn(card, all, place, nav), open: Open[] = []; for (const g of gaps) { const how = goesOut(place, g), { mid: m, out: [ox, oz] } = g, deep = Math.max(...[1.3, 2].map((k) => (place.phys.cast(m.x + ox * k, m.y + .5, m.z + oz * k, 0, -1, 0, 262)?.t ?? 262) - .5)); if (how) open.push({ ...g, how, deep, gang: await toGang(card, g), way: toWay(card, g.mid) }); } return { asked: gaps.length, open };
 }
 const atOf = (v: Vec): string => [v.x, v.y, v.z].map((n) => n.toFixed(1)).join(', '), counts = (g: Open): boolean => g.gang <= BY_GANG || g.way <= BY_WAY;
 for (const card of tried) test.skipIf(!existsSync(path) || !env.STEPS)(`${card.id}: the arrow's ways against what is solid`, async () => {
   const { place, all } = await placeOf(card), { floors, stopped } = stoppedIn([card.box], all, place, nav), v = (q: number): string => q.toFixed(1);
   for (const { n, x, y, z, to, by } of stopped) console.log(`STOPPED ${card.id}: ${n} floors, ${v(x)} ${v(y)} ${v(z)} to ${v(to.x)} ${v(to.z)}, by ${by}`); console.log(`STEPS ${card.id}: ${floors} floors, ${stopped.reduce((n, q) => n + q.n, 0)} stopped in ${stopped.length} places`);
 }, 1_200_000);
-for (const card of tried) test.skipIf(!existsSync(path) || !env.GAPS)(`${card.id}: between two railings`, async () => {
+/** Gaps on a way that are meant: a ladder, a jump, a way out, a lift, a boat. Each says why. What is not here is a fault: close it (src/zone/city/side-rails.ts), or write here what it is for */
+const MEANT = JSON.parse(readFileSync('tests/zone/meant-gaps.json', 'utf8')) as { of: string; at: [number, number, number]; /** a fault that is known and not closed yet: said in every run, and nobody may add one */ open?: true; why: string }[], meant = (g: Open): (typeof MEANT)[number] | undefined => MEANT.find(({ at: [x, y, z] }) => Math.hypot(g.mid.x - x, g.mid.y - y, g.mid.z - z) < 1.5);
+/** in the everyday run only the districts that the change here touches are asked, half a minute each; on the server gaps.yml asks those of every push */ const mine = new Set(env.CI || env.GAPS ? [] : touched());
+// (on 24 December 2026 the list of a run showed a hole of 11 m beside a stair, and nobody read it: a list that is only printed holds nobody)
+for (const card of tried) test.skipIf(!existsSync(path) || (!env.GAPS && (!!only || !!env.LIST || !!env.DROPS || !!env.RUNS || !!env.DRAWN || !!env.STEPS || !!env.WALKIN || !!env.BAKE || !!env.BARE || !!env.FLOORS || !!env.CI || !mine.has(card.id))))(`${card.id}: between two railings`, async () => {
   const { place, all } = await placeOf(card), { asked: n, open } = await openGaps(card, place, all), end = (v: readonly number[]): string => v.map((q) => q.toFixed(2)).join(' ');
-  console.log(`GAPS ${card.id}: ${n} asked, ${open.length} open, ${open.filter(counts).length} of them by a gang or on a way`); for (const g of open) console.log(`GAP ${card.id} | ${counts(g) ? 'COUNTS' : 'far'} | ${atOf(g.mid)} | ${g.wide.toFixed(1)} m, ${end(g.a)} to ${end(g.b)} | gang ${g.gang.toFixed(0)} m, way ${g.way.toFixed(0)} m | ${g.how}`);
+  const bad = open.filter((g) => g.way <= BY_WAY && !meant(g)).map((g) => `${atOf(g.mid)}: ${g.deep.toFixed(0)} m deep, ${g.wide.toFixed(1)} m wide, ${g.how}`);
+  if (env.GAPS) { console.log(`GAPS ${card.id}: ${n} asked, ${open.length} open, ${open.filter(counts).length} of them by a gang or on a way`); for (const g of open.sort((q, r) => Number(counts(r)) - Number(counts(q)) || r.deep - q.deep)) console.log(`GAP ${card.id} | ${counts(g) ? 'COUNTS' : 'far'}${meant(g)?.open ? ', KNOWN' : meant(g) ? ', meant' : ''} | ${g.deep.toFixed(0)} m deep | ${atOf(g.mid)} | ${g.wide.toFixed(1)} m, ${end(g.a)} to ${end(g.b)} | gang ${g.gang.toFixed(0)} m, way ${g.way.toFixed(0)} m | ${g.how}`); }
+  for (const g of open) { const m = meant(g); if (m?.open && g.way <= BY_WAY) console.warn(`KNOWN ${card.id}: he still falls through at ${atOf(g.mid)}, ${g.deep.toFixed(0)} m deep`); }
+  expect(bad, 'he falls through beside a way: close it (src/zone/city/side-rails.ts), or say in tests/zone/meant-gaps.json what it is for').toEqual([]);
 }, 600_000);
 /** he goes over that edge on foot, straight or aslant, at a walk or in a dodge: how many metres he falls, or 0 */
 function passes3(place: Place, p: Vec, [ox, oz]: readonly [number, number], /** m out from p that the railing stands: he comes from before it */ rail = 0, /** is the railing drawn at that place, over whoever's feet are so high? (Else he flew over it in a dash, and that is a leap of his own) */ there: (at: Vec) => boolean = () => true, tell?: (how: string) => void): number {
