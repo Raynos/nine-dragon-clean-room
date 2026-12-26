@@ -34,7 +34,7 @@ export const ROOF_BRIDGE: StreetPlan = {
 /** the steps at the south end, past the shops of the tall house, 11 m */
 export const SOUTH_STEPS: StreetPlan = {
   id: '15.s464', seed: 74741,
-  way: [{ at: [177.63, 192.6, 63.57], free: 2.48 }, { at: [182.36, 192.08, 69.41], steps: 3, free: 2.48 }, { at: [184.4, 192.6, 71.61], free: 2.9 }],
+  way: [/* (its height had been measured on the house's foot: the paving hung up to 60 cm over the terrace, through table and coats) */ { at: [177.63, 192, 63.57], free: 2.48 }, { at: [182.36, 192.08, 69.41], steps: 3, free: 2.48 }, { at: [184.4, 192.6, 71.61], free: 2.9 }],
   fronts: [
     { id: '15.460', kind: 'house', left: [178.84, 62.45], right: [183.6, 67.59], foot: [192.6, 192.08], top: 248.5, deep: 12, doors: [{ id: '15.460.door0', at: 3.5, y: 192.34, wide: 1.2, high: 2.5, open: false }], ground: 'shops' },
     { id: '15.461', kind: 'house', left: [183.94, 67.95], right: [185.98, 70.15], foot: [192.08, 192.6], top: 248.5, deep: 12, doors: [], ground: 'shops' },
