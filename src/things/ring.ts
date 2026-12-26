@@ -12,7 +12,7 @@ import { AT, RAD } from '../districts/the-well/where';
 import well from '../districts/the-well/well.json';
 
 /** kinds of things that only this list has */
-export type Own = 'crate stack' | 'line';
+export type Own = 'crate stack' | 'line' | 'open stall';
 export interface Placed extends Part { /** drawn as this, whatever its kind */ own?: Own }
 
 const DYES = [0xa23f36, 0x365175, 0x997e36, 0x489999, 0xc66c87, 0x639963, 0xbdbdab, 0xcfb451] as const, NEON = [0xfc63bd, 0xfc5163, 0x3ff3e1, 0xfca251, 0xbd75fc, 0x51ea99] as const;

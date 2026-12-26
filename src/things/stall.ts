@@ -9,7 +9,7 @@ import { dressBack, spot } from './back';
 import { laysOut, type Shown } from './goods';
 
 /** `l`, `w`, `h` and `foot` are the counter's, `off`: so far along z it stands from the middle; `roof`: how long, how deep and how high over the counter's middle its cloth is; `fringe`: how far its edges hang; `flat`: no ridge */
-export interface Stall { l: number; w: number; h: number; foot: number; roof: V3; fringe: number; flat?: boolean; off?: number; /** a cloth hangs behind its goods, from the roof's edge to the counter */ back?: boolean; striped?: boolean; /** m its counter's cloth ends over the ground. The city's street stalls hang .35 m over the street and .23 over the kerb, so their feet go down to the street and the cloth ends over the kerb */ hem?: number }
+export interface Stall { l: number; w: number; h: number; foot: number; roof: V3; fringe: number; flat?: boolean; off?: number; /** a cloth hangs behind its goods, from the roof's edge to the counter */ back?: boolean; /** goods hang behind the counter without a cloth, on a bar between its poles */ hung?: boolean; /** a thin cloth, straight down close behind them */ thin?: boolean; striped?: boolean; /** m its counter's cloth ends over the ground. The city's street stalls hang .35 m over the street and .23 over the kerb, so their feet go down to the street and the cloth ends over the kerb */ hem?: number }
 /** how much of a bulb's light falls so far from it: all of it within half a metre, then less and less, as light does */
 const glow = (a: V3, b: V3): number => { const d = ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2) / 0.2; return 1 / (1 + d * d / (1 + d)); };
 const ROOF = (l: number, h: number, w: number): V3 => [l * 1.2, w * 1.3, h / 2 + 0.3];
@@ -35,6 +35,10 @@ export function stall(o: Stall, seed: number, level: Level, sells?: Shown): Form
     cloth.lit = { inner: true, clean: 0.45, hue: [0.95, 0.78, 0.58] }; /* (whoever sells stands between it and the counter) */ const z0 = W / 2 - 0.03, z1 = W / 2 + 0.28, y0 = high - 0.08, y1 = foot + 0.12;
     cloth.sheet([14, 6, 4][level]!, [8, 4, 2][level]!, (u, s) => { const e = (u - 0.5) * (l + 0.3), fold = rough * 0.03 * Math.sin(u * 23 + way), at: V3 = [e, y0 + (y1 - y0) * s, z0 + (z1 - z0) * s + fold * s]; return { at, u: u * l, v: s * (y0 - y1), shade: 0.78 + 0.2 * Math.sin(u * 23 + way) ** 2, wet: 0.2, loose: s * 0.2, lamp: sells ? spot(at[0] - x, at[1] - bulb[1] + 0.25, l) : 0 }; });
   }
+  if (o.thin) {
+    cloth.lit = { inner: true, clean: 0.45, hue: [0.95, 0.78, 0.58] }; const z = W / 2 - 0.02, y0 = high - 0.08, y1 = foot + 0.12;
+    cloth.sheet([12, 5, 3][level]!, [6, 3, 2][level]!, (u, s) => { const e = (u - 0.5) * (L - 0.16), at: V3 = [e, y0 + (y1 - y0) * s, z + rough * 0.01 * Math.sin(u * 23 + way) * s]; return { at, u: u * l, v: s * (y0 - y1), shade: 0.78 + 0.2 * Math.sin(u * 23 + way) ** 2, wet: 0.2, loose: s * 0.1, lamp: sells ? spot(at[0] - x, at[1] - bulb[1] + 0.25, l) : 0 }; });
+  }
   if (level < 2) {
     for (const z of [-1, 1]) {
       bar(frame, [-L / 2, high - 0.06, z * (W / 2 - 0.05)], [L / 2, high - 0.06, z * (W / 2 - 0.05)], 0.014, WOOD, n);
@@ -48,7 +52,8 @@ export function stall(o: Stall, seed: number, level: Level, sells?: Shown): Form
     return { cloth, goods, frame };
   }
   laysOut(goods, sells, { l, w, table: table + 0.03, high: high - 0.1, bright: o.flat ? 0.73 : 1 }, seed, level); goods.moves(off);
-  if (o.back && level < 2) dressBack(goods, sells, { l: l + 0.2, rod: [high - 0.2, W / 2 - 0.09], shelf: [table + 0.2, off + deep - 0.12, 0.2] }, seed, level as 0 | 1);
+  if (o.hung && level < 2) bar(frame, [-L / 2 + 0.1, high - 0.2, W / 2 - 0.07], [L / 2 - 0.1, high - 0.2, W / 2 - 0.07], 0.012, WOOD, n);
+  if ((o.back || o.hung) && level < 2) dressBack(goods, sells, { l: l + 0.2, rod: [high - 0.2, W / 2 - 0.09], shelf: [table + 0.2, off + deep - 0.12, 0.2] }, seed, level as 0 | 1);
   const by = pick(r, [-1, 1]) * (half - 0.3), paint = dyed(pick(r, CRATES), { wet: 0.4, grime: 0.8 });
   goods.lit = { is: 'goods', bulb: 1 }; goods.box([x - 0.035, top - drop - 0.08, -0.035], [x + 0.035, top - drop, 0.035]);
   if (level < 2) { goods.lit = { is: 'goods', plain: true, hue: [0.03, 0.03, 0.03] }; goods.box([x - 0.005, top - drop, -0.005], [x + 0.005, top, 0.005]); for (let k = 0; k < 2; k++) frame.box([by - 0.2, foot + k * 0.2, off + deep + 0.1], [by + 0.2, foot + 0.18 + k * 0.2, off + deep + 0.36], paint, level ? { skip: 'y' } : { bevel: 0.012 }); }

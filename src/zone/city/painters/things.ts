@@ -20,6 +20,7 @@ import { sellsAt, shinesThrough } from '../../../things/lamps';
 import { Layers } from '../../../things/layers';
 import { joined, Near } from '../../../things/near';
 import { RINGS, ringThings, type Own, type Placed } from '../../../things/ring';
+import { OPEN_BACK, THIN_BACK } from '../../../things/turned';
 import { airBox, crates, drum, flag, line, washing } from '../../../things/small';
 import { booth, stall } from '../../../things/stall';
 import { paints, type Painter, type Part, type Site } from '../painted';
@@ -31,14 +32,16 @@ const ENDS = [15, 46, 170] as const, PHONE = 0.6, /** m he goes until they are c
 /** the share of their strength with which lamps burn in the evening (pages/city/hours.ts); by noon next to none */ const BURNS = 0.75;
 /** the lengths and widths each kind is drawn in; whatever stands in the city takes the nearest and is stretched to its own. `near`: m, its near form ends sooner than the others' (a stall's goods are thousands of triangles) */
 interface Cut { /** m, it is drawn no farther */ far?: number; /** m: when all that sell the same are farther off, their middle form is the one of all trades */ alike?: number; /** m: its form is drawn this high and fitted to each one's own height. Without it a form has one height */ h?: number; /** how many variants near by, and farther off (else 3 and 1) */ many?: readonly [number, number]; near?: number; /** from afar it is a box of tin or a flat piece of cloth like all the others: one form for all of them */ far2?: 'box' | 'slab' | 'flat'; /** its middle form is this kind's */ like?: Kind; /** its paint is so much paler than its dye */ bright?: number; /** m, and its middle form goes on for longer: tents and stalls are looked down on from the stairs */ middle?: number; l: readonly number[]; w: readonly number[]; form(l: number, w: number, seed: number, level: Level, sells?: Shown): Form }
+const STREET = (back: boolean): Cut => ({ near: 10, alike: 30, middle: 50, l: [1.77], w: [0.72], form: (l, w, seed, level, sells) => stall({ l, w, h: 0.9, foot: -0.625, hem: 0.14, roof: [l + 0.5, 1.35, 1.58], fringe: 0.22, back, hung: !back, thin: !back && THIN_BACK }, seed, level, sells) });
 const OWN: Record<Own, Cut> = {
+  /* (nothing hangs at its back: turned.ts) */ 'open stall': STREET(false),
   'crate stack': { far2: 'box', bright: 0.35, near: 9, middle: 34, far: 90, h: 0.84, l: [0.48], w: [0.4], form: (l, w, seed, level) => crates(l, 0.84, w, seed, level) },
   line: { far2: 'box', near: 8, middle: 8, far: 60, h: 0.02, many: [1, 1], l: [4], w: [0.02], form: (l, w, _, level) => line(l, 0.02, w, level) },
 };
 const CUTS: Partial<Record<Kind, Cut>> = {
   awning: { l: [1.5, 2.4, 3.6, 5.3], w: [1.05], form: (l, w, seed, level) => awning(l, w, seed, level, { fringe: 0.24, drop: 0.26 }) },
   'porch cloth': { l: [2.5, 3.3, 4.8], w: [1.55], form: (l, w, seed, level) => tarp(l, w, seed + 40, level, 0.17) },
-  'street stall': { near: 10, alike: 30, middle: 50, l: [1.77], w: [0.72], form: (l, w, seed, level, sells) => stall({ l, w, h: 0.9, foot: -0.625, hem: 0.14, roof: [l + 0.5, 1.35, 1.58], fringe: 0.22, back: true }, seed, level, sells) },
+  'street stall': STREET(true),
   'market stall': { near: 9, middle: 32, l: [2.4], w: [1.5], form: (l, w, seed, level, sells) => stall({ l, w: w * 0.95, h: 0.8, foot: -0.55, roof: [2.8, 2.3, 2], fringe: 0.2, flat: true, striped: true }, seed + 7, level, sells) },
   tent: { near: 10, alike: 45, middle: 95, l: [3.2], w: [2.4], form: (l, w, seed, level, sells) => booth(l, 2.6, w, seed + 3, level, sells) },
   'lean-to': { far2: 'slab', h: 0.13, l: [1.9, 2.8, 4.2], w: [1.4, 2.4, 4.2], form: (l, w, seed, level) => tin(l, 0.13, w, seed, level) },
@@ -51,9 +54,9 @@ const CUTS: Partial<Record<Kind, Cut>> = {
   drum: { far2: 'box', near: 9, middle: 34, far: 100, h: 0.3, many: [2, 1], l: [0.6], w: [0.3], form: (l, w, seed, level) => drum(l, 0.3, w, seed, level, 2) },
   tank: { far2: 'box', near: 14, middle: 60, far: 170, h: 1.5, many: [2, 1], l: [1.8], w: [1.5], form: (l, w, seed, level) => drum(l, 1.5, w, seed + 5, level, 4) },
 };
-/** (a loose cloth that lies is a small tarpaulin) */ const cutOf = (p: Placed): [Kind | Own, Cut] => { if (p.own) return [p.own, OWN[p.own]]; const kind = p.kind === 'cloth' && (p.h < 0.12 || p.w > 0.3) ? 'porch cloth' : p.kind; return [kind, CUTS[kind]!]; };
+/** (a loose cloth that lies is a small tarpaulin) */ const cutOf = (p: Placed): [Kind | Own, Cut] => { const own = p.own ?? (p.kind === 'street stall' && OPEN_BACK.has(p.no) ? 'open stall' : undefined); if (own) return [own, OWN[own]]; const kind = p.kind === 'cloth' && (p.h < 0.12 || p.w > 0.3) ? 'porch cloth' : p.kind; return [kind, CUTS[kind]!]; };
 /** kinds whose cloth has no depth of its own: what stands in the city as a thin board */ const THIN = new Set<Kind | Own>(['washing', 'pennant', 'cloth']);
-const SELLS = new Set<Kind | Own>(['street stall', 'market stall', 'tent']);
+const SELLS = new Set<Kind | Own>(['street stall', 'open stall', 'market stall', 'tent']);
 /** a form as it stands in the city: cloth with its goods and poles, or tin. -1: it has none of that */ interface Made { cloth: number; solid: number }
 /** a near form */ interface Close { cloth: THREE.BufferGeometry | null; solid: THREE.BufferGeometry | null; /** so many of the solid's corners, its first, wear its paint: the rest are poles */ tin: number }
 const NONE: Made = { cloth: -1, solid: -1 }, boxed = (skip?: string): Cut => ({ h: 1, l: [1], w: [1], form: () => { const tin = new Shape(); tin.box([-0.5, -0.5, -0.5], [0.5, 0.5, 0.5], paint('metal-sheet', [1, 1, 1], { grime: 0.85, turn: false }), skip ? { skip } : {}); return { tin }; } }), BOX = boxed(), /* (a roof of tin from afar: its two short ends are no wider than a dot) */ SLAB = boxed('xX');
@@ -70,7 +73,7 @@ const WHITE = new THREE.Color(1, 1, 1);
 interface Thing { p: Placed; x: number; y: number; z: number; near: number; alike: number; middle: number; far: number; at: THREE.Matrix4; cloth: number; solid: number; forms: [Made, Made]; /** its middle form from `alike` on */ plain: Made; is: number; there: boolean; dyes: { cloth: THREE.Vector4; goods: THREE.Vector4; tin: THREE.Vector4 }; size: readonly [cloth: number, solid: number] | null }
 
 /** corners and indices there is room for: `all`, the middle and far forms of the city; `near`, what stands right beside him, half of it on a phone */
-export const ROOM = { all: { cloth: [44_000, 130_000], solid: [6_000, 14_000] }, near: { cloth: [36_000, 150_000], solid: [100_000, 215_000] } };
+export const ROOM = { all: { cloth: [48_000, 130_000], solid: [6_000, 14_000] }, near: { cloth: [36_000, 150_000], solid: [100_000, 215_000] } };
 /** near forms that are kept for the next one of their kind */ const KEPT = 48;
 /** writes the thing's colours at its corners, in 256 steps of their root. A corner of its goods has its trade's */
 const onCloth = (g: THREE.BufferGeometry, from: number, many: number, [dye, goods]: readonly THREE.Vector4[]): void => { const lit = g.getAttribute('aLit').array, own = g.getAttribute('aOwn') as THREE.BufferAttribute, root = (v: number): number => Math.sqrt(Math.min(1, v)); for (let k = from; k < from + many; k++) { const c = (lit[k * 4 + 1]! > 127 ? goods : dye)!; own.setXYZW(k, root(c.x), root(c.y), root(c.z), c.w / 2); } };
@@ -106,7 +109,7 @@ export class Things implements Painter {
   private puts(p: Placed): void {
     const [kind, cut] = cutOf(p), far = this.formOf(p, 2), first = this.formOf(p, 1), middle = first === NONE ? far : first, same = cut.alike ? this.formOf(p, 1, true) : middle, at = new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y, p.z), p.rot ? new THREE.Quaternion(p.rot.x, p.rot.y, p.rot.z, p.rot.w) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.yaw), new THREE.Vector3(p.l, cut.h ? p.h : 1, THIN.has(kind) ? 1 : p.w));
     // (a stall's own box is its counter, and its roof has a paint of its own)
-    /* Of a striped one, cream and a dye, the dye */ const roofs = p.dyes.filter((_, i) => p.boxes[i]!.paint?.as === 30 && p.boxes[i]!.hy < 0.1), strong = (hex: number): number => { const c = [hex >> 16, (hex >> 8) & 255, hex & 255]; return Math.max(...c) - Math.min(...c); }, over = roofs.reduce((a, b) => (strong(b) > strong(a) ? b : a), roofs[0] ?? p.tint), own = (p.no * 37) % 41 / 100, shade = 0.8 + own, sells = SELLS.has(p.kind) ? sellsAt(p.no, p.kind) : undefined, burns = !sells ? 0 : shinesThrough(p.no, p.kind) ? THROUGH : 0.8 + own, dye = faded(dyeOf(over, shade * 1.15)), tin = dyeOf(p.tint, shade * 5 * (cut.bright ?? 1)), /* (more than twice its scan no corner can say: near.ts) */ most = Math.max(1, Math.max(tin.r, tin.g, tin.b) / 1.6), sold = sells ? TRADES[sells] : dye.toArray();
+    /* Of a striped one, cream and a dye, the dye */ const roofs = p.dyes.filter((_, i) => p.boxes[i]!.paint?.as === 30 && p.boxes[i]!.hy < 0.1), strong = (hex: number): number => { const c = [hex >> 16, (hex >> 8) & 255, hex & 255]; return Math.max(...c) - Math.min(...c); }, over = roofs.reduce((a, b) => (strong(b) > strong(a) ? b : a), roofs[0] ?? p.tint), own = (p.no * 37) % 41 / 100, shade = 0.8 + own, sells = SELLS.has(p.kind) ? sellsAt(p.no, p.kind) : undefined, burns = !sells ? 0 : shinesThrough(p.no, p.kind) || (THIN_BACK && p.kind === 'street stall' && OPEN_BACK.has(p.no)) ? THROUGH : 0.8 + own, dye = faded(dyeOf(over, shade * 1.15)), tin = dyeOf(p.tint, shade * 5 * (cut.bright ?? 1)), /* (more than twice its scan no corner can say: near.ts) */ most = Math.max(1, Math.max(tin.r, tin.g, tin.b) / 1.6), sold = sells ? TRADES[sells] : dye.toArray();
     for (const k of ['r', 'g', 'b'] as const) { dye[k] = stepped(dye[k]); tin[k] /= most; } const is = middle.cloth >= 0 || far.cloth >= 0;
     const t: Thing = { p, x: p.x, y: p.y, z: p.z, near: cut.near ?? ENDS[0], alike: cut.alike ?? Infinity, middle: cut.middle ?? ENDS[1], far: cut.far ?? ENDS[2], at, cloth: is ? this.cloth.stand(at, dye, says(burns, sells ? NAMES.indexOf(sells) + 1 : 0)) : -1, solid: is ? -1 : this.solid.stand(at, tin), forms: [middle, far], plain: same === NONE ? middle : same, is: -1, there: false, dyes: { cloth: new THREE.Vector4(dye.r, dye.g, dye.b, burns), goods: new THREE.Vector4(sold[0], sold[1], sold[2], burns), tin: new THREE.Vector4(tin.r, tin.g, tin.b, 0) }, size: null }, sq = this.square(p.x, p.z), l = this.squares.get(sq); this.by.set(p.no, t); if (l) l.push(t); else this.squares.set(sq, [t]);
   }

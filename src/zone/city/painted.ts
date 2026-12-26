@@ -20,6 +20,7 @@ import { cellOf, type CellId } from '../../core/space';
 import type { DrawnFile } from '../../page/drawn';
 import { kindAt, KINDS, numberOf, sortCity, type Kind } from '../../page/kinds';
 import { INDOORS } from '../../page/pieces';
+import { TURNED } from '../../things/turned';
 
 /** One thing. Its place, size and turn are those of its largest box: the counter of a stall, the top of a table. A bar lies along its own x */
 export interface Part {
@@ -45,7 +46,7 @@ export async function signed(): Promise<Signed[]> {
 
 const partOf = (kind: Kind, no: number, boxes: Solid[], palette: readonly number[]): Part => {
   const b = boxes.sort((p, q) => q.hx * q.hy * q.hz - p.hx * p.hy * p.hz)[0]!, q = b.rot, as = b.paint?.as ?? 16, dye = (s: Solid): number => palette[s.paint?.tint ?? 0] ?? 0x999999;
-  return { no, kind, cell: cellOf(b.x, b.y, b.z), x: b.x, y: b.y, z: b.z, l: b.hx * 2, h: b.hy * 2, w: b.hz * 2, yaw: q ? Math.atan2(2 * (q.x * q.z + q.w * q.y), 1 - 2 * (q.x * q.x + q.y * q.y)) : 0, ...(q && Math.abs(q.x) + Math.abs(q.z) > 1e-6 ? { rot: q } : {}), tint: dye(b), surface: as >= 64 ? 1 : Math.max(0, as - 16) % INDOORS, boxes, dyes: boxes.map(dye) };
+  return { no, kind, cell: cellOf(b.x, b.y, b.z), x: b.x, y: b.y, z: b.z, l: b.hx * 2, h: b.hy * 2, w: b.hz * 2, yaw: (q ? Math.atan2(2 * (q.x * q.z + q.w * q.y), 1 - 2 * (q.x * q.x + q.y * q.y)) : 0) + (TURNED.has(no) ? Math.PI : 0), ...(q && Math.abs(q.x) + Math.abs(q.z) > 1e-6 ? { rot: q } : {}), tint: dye(b), surface: as >= 64 ? 1 : Math.max(0, as - 16) % INDOORS, boxes, dyes: boxes.map(dye) };
 };
 type City = { drawn: Pick<DrawnFile, 'rows' | 'bars' | 'was'>; palette?: readonly number[] };
 /** what the ground (stream.ts) lends: is this part there now, and make these cells anew */
