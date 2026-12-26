@@ -35,3 +35,8 @@ it('behind a cover it is done at once, also when he had it in the works', async 
   const { all: on, listed, comes } = dressed(); page.documentElement.dataset.shown = undefined; comes('a', 3); expect(listed).toHaveLength(1); expect(on.get('a')!.first).toBe(0); page.documentElement.dataset.shown = 'yes'; comes('b', 4); await picture(); page.documentElement.dataset.shown = undefined; comes('c', 5); expect(on.get('c')!.first).toBe(7); const most = listed.at(-1);
   for (let i = 0; i < 60; i++) await picture(); expect(listed.at(-1)).toBe(most); expect(on.get('c')!.first).toBe(7);
 });
+it('a district shows nothing of itself before its lamps are listed, however soon it is asked to, and comes in without them if that fails', async () => {
+  const { all: on, comes, dress } = dressed(), next = vi.fn(() => false), enters = (q: object): void => { (dress as unknown as { enters(q: object, e: object): void }).enters(q, { next }); }; const early = { first: -1, dark: true, card: { id: 'x' } }; enters(early); expect(next, 'nobody has begun with the list yet').not.toHaveBeenCalled();
+  comes('a', 3); const q = Object.assign(on.get('a')!, { dark: true }); for (let i = 0; i < 60 && q.first < 0; i++) { enters(q); expect(next).not.toHaveBeenCalled(); await picture(); } enters(q); expect(next).toHaveBeenCalledTimes(1);
+  const said = vi.spyOn(console, 'warn').mockImplementation(() => undefined), b = { first: -1, dark: true, card: null, looks: null, streets: {} }; on.set('b', b as never); dress.relit(); for (let i = 0; i < 60 && b.dark; i++) await picture(); expect(said).toHaveBeenCalled(); expect(b.dark).toBe(false); said.mockRestore();
+});
