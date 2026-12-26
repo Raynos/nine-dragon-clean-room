@@ -1,0 +1,32 @@
+// golden/: the most beautiful views, each a fixed frame without the HUD.
+// (Lenses not yet looked through; each is settled by its picture at the shoot.)
+MEDIA_SECTIONS.golden = ['Golden frames', 'No HUD, a chosen place and a chosen lens.'];
+const G = (id, title, setup, what, where, why, o = {}) => MEDIA_SHOTS.push({ id: 'golden/' + id, title, hud: false, detail: true, quality: 88, ...o, setup, what, where, why });
+/** he stands in it, the lens behind him; lens is what MS.behind takes */
+const him = (at, lens = {}) => (M, A) => MS.behind(M, A, at, { pitch: -6, zoom: 1.7, p: { zoom: 1.3 }, ...lens });
+/** the lens alone */
+const from = (pos, at, o = {}) => (M, A) => MS.lens(M, A, pos, at, { fov: 50, p: { fov: 68 }, ...o });
+
+G('whole-city', 'The whole cube', from([520, 330, 560], [0, 235, 0], { fov: 46, p: { fov: 74 }, far: 2400 }), 'The whole city in one frame: a cube of steel and concrete, 500 m a side, with its lights on.', 'From the air, outside its south-east corner.', 'Everything in this library happens inside this one block.');
+G('from-the-temple', 'Over Dragon Gate Square', (M, A) => MS.lens(M, A, [14.1, 260.8, 142.1], MS.along([14.1, 260.8, 142.1], 212, -5.6), { him: [10, 256.5, 132, 202], stays: true, fov: 52, p: { fov: 60 } }), 'The square with its lanterns, the opening down to the market, and the gate, past the temple\'s eaves.', 'The temple\'s lower roof, 256 m up.', 'The view that the title page shows.', { hour: 18.9 });
+G('square-from-above', 'The square from above', from([20, 338, 10], [0, 250, 100]), 'Dragon Gate Square as a lit floor in the middle of the dark city.', 'Beside Goodnight Bridge, 88 m over it.', 'One sees how much of the city lies above the square, and how much below.');
+G('wind-engines', 'Under the wheels', him('engine-row/gust', { look: 200, pitch: 8 }), 'He stands on the boards while a wheel 21 m across goes round over him.', 'Engine Row, 450 m up.', 'The city\'s air and light are made on this street.');
+G('edge-of-the-city', 'The far side of the dam', him('north-dam/sea', { pitch: -4 }), 'The open evening before him, and the city behind.', 'The dam on the north road, 250 m up.', 'On one side of this road lies the whole city, and on the other nothing at all.');
+G('own-window', 'The city from the dam', him('north-dam/city', { pitch: 6 }), 'The towers and bridges of the northern half, stacked over one another.', 'The dam on the north road, looking in.', 'People come here to look for their own window from outside.');
+G('mills', 'Mills over the towers', him('mill-roofs/gorge', { look: -110 }), 'The red wind mills against the sky, and the gorge under them.', 'The Four Towers\' roofs, 466 m up.', 'Whoever lives up here sees the whole city from the door.');
+G('moon-gate', 'The round gate', him('cloud-gardens/gate', { look: 90, pitch: -2 }), 'The round red gate in the white wall, with the garden in it.', 'Cloud Gardens, 412 m up.', 'The way from the red bridge into the quietest place of the city.');
+G('tea-hill', 'Tea in the evening', him('tea-terraces/stop', { look: -90, pitch: -4 }), 'Rows of tea that run towards the light in the west.', 'The Tea Terraces, 422 m up.', 'The whole hill looks into the sun.');
+G('kites', 'A sky of kites', him('kite-roofs/top', { look: 250, pitch: 10 }), 'Kites over the saw of roofs, one over every rising wind.', 'Kite Roofs, 421 m up.', 'They show whoever flies here where the air carries.');
+G('hanging-houses', 'Houses on four ropes', from([-120, 352, -95], [-172, 345, -128]), 'The wooden village on its cliff, with its lights on and nothing under it.', 'From the air over the western gorge.', 'Only from outside does one see what holds it up.');
+G('carp-on-cables', 'The Golden Carp', from([-100, 392, -80], [-150, 378, -122]), 'The gilded house on its four cables, lit from within.', 'Beside the Hanging Village, 372 m up.', 'The house itself swings when a cable is let go.');
+G('bridges', 'Canyon of bridges', from([-60, 262, 40], [-10, 215, -140]), 'Bridges one over another across the gorge, and windows down to the dark.', 'Between the western cliff and the northern tower.', 'The districts are one place: he can walk from any of them into the next.');
+G('spiral-down', 'Down the hollow tower', from([6, 262, -122], [0, 215, -142], { fov: 62, p: { fov: 76 } }), 'The street that winds down round the inside of the tower, with its line of light over every front.', 'The Spiral, from the last turn under the White Wards.', 'From any rail one sees the turns over and under, and who is on them.');
+G('red-front', 'The red front', him('red-door/south', { look: 215, pitch: 2 }), 'The theatre\'s red front on its terrace.', 'Red Door, 192 m up.', 'Kang\'s house until mission 6.');
+G('masks', 'Masks over the gorge', him('mask-yard/gorge'), 'A great paper mask, and beyond the rail the gorge.', 'The mask yard of Red Door, 192 m up.', 'The players\' stage under the open sky.');
+G('swallows', 'Three hundred swallows', him('swallow-walk/gorge', { look: 180, pitch: 8 }), 'Paper swallows over the cliff path.', 'The swallow walk, 192 m up.', 'All of them fly the same way: to Red Door.');
+G('coils', 'A hundred coils', him('temple-street/lookout', { look: 240, pitch: 6 }), 'Incense coils under the rock\'s roof, red at their ends.', 'Temple Street, 110 m up.', 'From over the gorge this street is a slit of embers.');
+G('nine-hundred-lamps', 'Nine hundred lamps', from([-38, 172, -95], [-96, 158, -100]), 'The plank roads of Coffin Row, one small lamp to a home.', 'Across the gorge from Coffin Row.', 'Every home here is the size of a bed.');
+G('river', 'The river in the evening', him('riverside/stop', { look: 180, pitch: -2 }), 'Pink and gold on black water, and boats with their lamps lit.', 'The west quay, 64 m up.', 'The bottom of the gorge, where the sky is a strip.');
+G('white-curtains', 'White curtains', him('noodle-yard/curtains', { zoom: 1.4 }), 'Rows of drying noodles with the lamps behind them.', 'The Noodle Yard at Riverside.', 'The way to the makers leads between them.');
+G('neon-in-the-water', 'The broken sign', him('drowned-market/view', { pitch: -4 }), 'Turquoise and pink tubes over black water.', 'The Drowned Market, in the flooded round tower.', 'The landmark of a hall that is nearly dark.');
+G('one-table', 'One long table', him('first-station/view', { pitch: -6 }), 'Amber bulbs, a table for a whole town, and stone piers that go up into the dark.', 'First Station, under the river.', 'The light belongs to nobody here: the river turns it.');

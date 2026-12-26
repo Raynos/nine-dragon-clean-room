@@ -1,0 +1,69 @@
+{
+  "about": "The trailer's edit as data, read by trailer/edit.mjs, cut.mjs and audio.ts. PLANNED: no shot is recorded yet, so every `in` is 0 until its take exists. bpm 108 is the tempo of the game's fight music (made:fight, src/sound/made.ts); the calm pieces run at 72, two thirds of it, and all are in A. Lengths are in beats (0.556 s). The card starts at beat 47.5, frame 792, 26.4 s. `music` names pieces of src/sound/made.ts; `cues` name files of src/sound/files/effects without their number. Storyboard: docs/media/trailer/TRAILER-30.md.",
+  "fps": 30,
+  "bpm": 108,
+  "name": "nine-dragon-stack",
+  "edits": {
+    "trailer-30": {
+      "file": "nine-dragon-stack-30s",
+      "bpm": 108,
+      "beats": 54,
+      "crf": 17,
+      "maxrate": "10M",
+      "bufsize": "20M",
+      "poster": 0,
+      "grid": true,
+      "fade": 0.3,
+      "shots": [
+        { "shot": "t30-city", "in": 0, "beats": 4 },
+        { "shot": "t30-dragon", "in": 0, "beats": 4 },
+        { "shot": "t30-market", "in": 0, "beats": 4 },
+        { "shot": "t30-glide", "in": 0, "beats": 3 },
+        { "shot": "t30-hook", "in": 0, "beats": 3 },
+        { "shot": "t30-train", "in": 0, "beats": 3 },
+        { "shot": "t30-roofs", "in": 0, "beats": 3 },
+        { "shot": "t30-jian", "in": 0, "beats": 3 },
+        { "shot": "t30-iron", "in": 0, "beats": 4 },
+        { "shot": "t30-ring", "in": 0, "beats": 3 },
+        { "shot": "t30-dive", "in": 0, "beats": 3 },
+        { "shot": "t30-szeto", "in": 0, "beats": 2 },
+        { "shot": "t30-tsui", "in": 0, "beats": 2 },
+        { "shot": "t30-tsang", "in": 0, "beats": 2 },
+        { "shot": "t30-kwok", "in": 0, "beats": 3 },
+        { "shot": "t30-zhen", "in": 0, "beats": 1.5 },
+        { "card": "title", "beats": "rest" }
+      ],
+      "music": [
+        { "at": 0, "state": "high" },
+        { "at": 12, "state": "fight", "layers": ["drums", "bass"] },
+        { "at": 24, "state": "fight", "layers": ["drums", "bass", "tune"] },
+        { "at": 47.5, "state": "high" }
+      ],
+      "cues": [
+        { "at": 8, "sfx": "hawker-fish-balls", "gain": 0.5 },
+        { "at": 9, "sfx": "step-stone", "gain": 0.5 },
+        { "at": 12, "sfx": "umbrella-open", "gain": 1 },
+        { "at": 12.5, "sfx": "umbrella-glide", "gain": 0.7 },
+        { "at": 15, "sfx": "hook-throw", "gain": 0.8 },
+        { "at": 15.5, "sfx": "hook-bite", "gain": 0.9 },
+        { "at": 16.5, "sfx": "hook-bite", "gain": 0.9 },
+        { "at": 17.5, "sfx": "hook-bite", "gain": 0.9 },
+        { "at": 18, "sfx": "train-pass", "gain": 0.8 },
+        { "at": 19, "sfx": "sword-clash", "gain": 0.9 },
+        { "at": 20, "sfx": "sword-hit", "gain": 0.9 },
+        { "at": 21, "sfx": "step-tile", "gain": 0.6 },
+        { "at": 23, "sfx": "land-stone", "gain": 0.7 },
+        { "at": 24, "sfx": "sword-draw", "gain": 0.8 },
+        { "at": 25, "sfx": "sword-clash", "gain": 0.9 },
+        { "at": 26, "sfx": "sword-hit", "gain": 1 },
+        { "at": 31.5, "sfx": "sword-swing", "gain": 0.8 },
+        { "at": 33, "sfx": "sword-hit", "gain": 1 },
+        { "at": 38, "sfx": "sword-clash", "gain": 0.9 },
+        { "at": 42, "sfx": "sword-swing", "gain": 0.8 },
+        { "at": 43, "sfx": "wall-crack", "gain": 0.8 },
+        { "at": 44.5, "sfx": "sword-clash", "gain": 0.9 },
+        { "at": 46, "sfx": "sword-clash", "gain": 1 }
+      ]
+    }
+  }
+}
