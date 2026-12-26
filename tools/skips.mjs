@@ -8,6 +8,7 @@ export const MAY = {
   'tests/one/again.test.ts': HAND, 'tests/zone/in-the-worker.test.ts': HAND,
   'tests/zone/rails-hold.test.ts': [/: leaps at every edge of a floor$|^the edges are written$|: where a floor ends over a drop and nothing stands there$|^the city is here to be tried$|: nobody runs over a railing$|: the arrow's ways against what is solid$|: between two railings$|: railings one only sees$|: he walks into its fronts$/, `${HAND}, or gaps.yml does`],
   'tests/zone/arrow-held.test.ts': `${HAND}, or gaps.yml does: it runs for minutes over the whole city`,
+  'tests/zone/arrow-leads.test.ts': 'gaps.yml does it, with LEADS=1, till the floors of the whole city are felt anew',
   'tests/zone/ghosts.test.ts': 'it has a run of its own: ghosts.yml',
   'tests/districts/kite-roofs-edges.test.ts': [/^the kite ridge |^the edges of the Kite Roofs /, SLOW], 'tests/districts/kite-roofs-six.test.ts': [/^flies his whole round between all that stands there/, SLOW], 'tests/districts/kite-roofs.test.ts': [/^on foot /, SLOW],
   'tests/air/plan.test.ts': 'STILL MISSING: a Python with the planner\'s packages',
