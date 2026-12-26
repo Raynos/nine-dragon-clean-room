@@ -318,7 +318,7 @@ export class Dress {
     try { while (r.again && !this.ended) { r.again = r.old = false; const changes = await between(this.relists()); if (!this.ended && !r.old) changes(); } } catch (e) { console.warn('the lamps stay as they were listed before:', e); /* (whoever waits for them comes in without) */ for (const q of this.all.values()) if (typeof q !== 'string') q.dark = false; } finally { this.relisting = null; }
   }
   private *relists(): Generator<undefined, () => void> {
-    const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 }, firsts: number[] = [], lamps: Source[] = [], solids: Turned[] = [], bare = new Set<Turned>();
+    /* (whoever has just come and has no streets yet asks for a list of its own in a picture or two: `relit`. Until then it stays dark) */ const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.streets), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 }, firsts: number[] = [], lamps: Source[] = [], solids: Turned[] = [], bare = new Set<Turned>();
     for (const q of all) {
       const { looks, streets } = q, a = of(looks); firsts.push(lamps.length);
       /* (a district's candles come after its own lamps, whose places it knows) */ lamps.push(...(q.lights ??= [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length && !l.spare ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside }; }))); yield; for (const s of looks.solids) solids.push(placed(s, a)); yield; for (const b of this.bareOf(q.card)) bare.add(b); yield;

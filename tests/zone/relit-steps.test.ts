@@ -40,3 +40,11 @@ it('a district shows nothing of itself before its lamps are listed, however soon
   comes('a', 3); const q = Object.assign(on.get('a')!, { dark: true }); for (let i = 0; i < 60 && q.first < 0; i++) { enters(q); expect(next).not.toHaveBeenCalled(); await picture(); } enters(q); expect(next).toHaveBeenCalledTimes(1);
   const said = vi.spyOn(console, 'warn').mockImplementation(() => undefined), b = { first: -1, dark: true, card: null, looks: null, streets: {} }; on.set('b', b as never); dress.relit(); for (let i = 0; i < 60 && b.dark; i++) await picture(); expect(said).toHaveBeenCalled(); expect(b.dark).toBe(false); said.mockRestore();
 });
+it('a district that comes just as the list begins does not break it off: it stays dark until a list of its own has its lamps', async () => {
+  const { all: on, listed, comes, dress } = dressed(), said = vi.spyOn(console, 'warn').mockImplementation(() => undefined); comes('a', 3); const a = Object.assign(on.get('a')!, { dark: true });
+  // (b is there and has not asked yet: src/zone/city/dress.ts waits a picture between the two)
+  const like = (id: string, n: number): never => ({ first: -1, dark: true, card: { id, box: { min: { x: -1, y: -1, z: -1 }, max: { x: 1, y: 1, z: 1 } } }, looks: { lamps: lamps(n).map((l) => ({ ...l, kind: 'lamp' })), solids: walls(5) } }) as never;
+  on.set('b', like('b', 4)); const b = on.get('b')! as { first: number; dark?: boolean }; let n = 0; while (a.dark && n < 60) { await picture(); n++; }
+  expect(said).not.toHaveBeenCalled(); expect(listed).toHaveLength(1); expect(a.first, 'its lamps are there when it shows itself').toBe(0); expect([b.first, b.dark]).toEqual([-1, true]);
+  dress.relit(); for (n = 0; b.dark && n < 60; n++) await picture(); expect([a.first, b.first, b.dark]).toEqual([0, 3, false]); expect(said).not.toHaveBeenCalled(); said.mockRestore();
+});
