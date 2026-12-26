@@ -4,7 +4,7 @@
 export const SAYS = 'THE LAST 10 S';
 /** (in the page: nothing from outside but `says` and `most`) */
 export const lately = ({ says, most }) => {
-  const EACH = 0.25, KEEPS = 10, FALLS = 6, HANGS = 20, FIGHTS = 90, NEAR = 1, down = new Set(), looks = []; let t = 0, last = performance.now(), next = 0, off = null, spot = null, stood = 0, hung = false, fought = 0, told = false, n = 0;
+  const EACH = 0.25, KEEPS = 10, FALLS = 6, HANGS = 20, FIGHTS = 90, NEAR = 1, /* (stuck, he goes back a few steps and tries again: 57 s in Sparrow Town on 25 December 2026, and never 20 s within 1 m) */ TRIES = 40, ROUND = 5, down = new Set(), looks = []; let t = 0, last = performance.now(), next = 0, off = null, spot = null, stood = 0, hung = false, about = null, tried = 0, lost = false, fought = 0, told = false, n = 0;
   for (const [kind, on] of [['keydown', true], ['keyup', false]]) addEventListener(kind, (e) => { if (on) down.add(e.code); else down.delete(e.code); }, true);
   const r = (v) => Math.round(v * 10) / 10, deg = (a) => Math.round((Math.atan2(Math.sin(a), Math.cos(a)) * 180) / Math.PI), at = (p) => `${r(p.x)} ${r(p.y)} ${r(p.z)}`;
   const speaks = (why) => { if (n++ >= most) return; console.info(`${says}: ${why}: ${looks.map((l) => l.says).join(' | ')}`); };
@@ -21,7 +21,9 @@ export const lately = ({ says, most }) => {
     // a fall: so far under where he left the ground, and nothing carries him
     if (hero.grounded || rides || busy || hero.st === 'glide' || hero.hook || hero.st === 'hang' || hero.st === 'climb') off = null; else { off ??= { y: h.y, told: false }; off.y = Math.max(off.y, h.y); if (!off.told && off.y - h.y > FALLS) { off.told = true; speaks(`a fall, ${r(off.y - h.y)} m down so far`); } }
     const near = spot && Math.hypot(spot.x - h.x, spot.y - h.y, spot.z - h.z) < NEAR; if (!near || busy || rides) { spot = { x: h.x, y: h.y, z: h.z }; stood = 0; hung = false; } else stood += dt;
+    if (!about || busy || rides || f?.fighting || Math.hypot(about.x - h.x, about.y - h.y, about.z - h.z) > ROUND) { about = { x: h.x, y: h.y, z: h.z }; tried = 0; lost = false; } else tried += dt;
     if (f?.fighting && !busy) { fought += dt; stood = 0; if (fought > FIGHTS && !told) { told = true; speaks(`a fight of ${FIGHTS} s without an end`); } } else if (!f?.fighting) { fought = 0; told = false; }
-    if (stood > HANGS && !hung) { hung = true; speaks(`he stands within ${NEAR} m for ${HANGS} s`); }
+    if (stood > HANGS && !hung) { hung = lost = true; speaks(`he stands within ${NEAR} m for ${HANGS} s`); }
+    if (tried > TRIES && !lost) { lost = true; speaks(`he gets no more than ${ROUND} m away for ${TRIES} s`); }
   }; look();
 };

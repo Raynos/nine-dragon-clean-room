@@ -25,6 +25,10 @@ it('tells of a fall while he is still falling: where from, the keys, the arrow a
 it('of a hang once, and not while somebody talks', () => {
   words.talking = true; runs(40); expect(said).toEqual([]); words.talking = false; runs(19); expect(said).toEqual([]); runs(30); expect(said).toHaveLength(1); expect(said[0]).toContain('he stands within 1 m for 20 s');
 });
+it('and once when he goes back a few steps and tries again, and never 20 s within a metre', () => {
+  let t = 0; const tries = (): void => { t += 1 / 60; hero.pos.z = t % 12 < 1 ? 3 * (t % 12) : t % 12 < 2 ? 3 * (2 - (t % 12)) : 0; };
+  runs(39, tries); expect(said).toEqual([]); runs(30, tries); expect(said).toHaveLength(1); expect(said[0]).toContain('he gets no more than 5 m away for 40 s');
+});
 it('of a fight without an end, and who is in it', () => {
   fight.fighting = true; fight.foes = [thief]; runs(89); expect(said).toEqual([]); runs(60); expect(said).toHaveLength(1); expect(said[0]).toContain('a fight of 90 s'); expect(said[0]).toContain('after him Runner fight 1.4 m, 0 up');
 });
