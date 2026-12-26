@@ -31,7 +31,8 @@ permissions:
 jobs:
   walk:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ endsWith(inputs.walk, '-touch') && 60 || 25 }}
+    # (all-districts plays five pieces of the way through the city, and its third took 24.5 of 25 minutes)
+    timeout-minutes: ${{ endsWith(inputs.walk, '-touch') && 60 || inputs.walk == 'all-districts' && 35 || 25 }}
     env:
       WALK: ${{ inputs.walk }}
       PARTS: ${{ inputs.parts }}
