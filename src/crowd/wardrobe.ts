@@ -84,11 +84,11 @@ const STRAW = hex(0x6a5636), HAT = { col: STRAW, radius: 0.29, height: 0.15 };
 type Shape = Partial<Pick<Wanted['params'] & object, 'height' | 'build' | 'muscle' | 'age'>> & { hair?: Outfit['hair']['style']; cut?: Outfit['hair']['cut']; wear?: Wear };
 const SHAPE: Readonly<Record<number, Shape>> = {
   0: { height: 1.81, build: 0.35, muscle: 0.7 }, 1: { height: 1.61, build: -0.1, hair: 'bun', wear: { scarf: { col: RUST, tail: 0.3 } } }, 2: { height: 1.5, build: 0.55 },
-  3: { height: 1.66, build: 0.95, wear: { hat: HAT } }, 4: { height: 1.57, build: 0.8 }, 5: { height: 1.74, build: 0.25, muscle: 0.6 }, 6: { height: 1.16 }, 7: { height: 1.71, build: -0.35, hair: 'long' },
+  3: { height: 1.66, build: 0.95, wear: { hat: HAT } }, /* (the two cooks and the man with the skewers: heavier than this, coat and apron together stood out like a balloon) */ 4: { height: 1.57, build: 0.4 }, 5: { height: 1.74, build: 0.25, muscle: 0.6 }, 6: { height: 1.16 }, 7: { height: 1.71, build: -0.35, hair: 'long' },
   8: { height: 1.69, build: -0.5, wear: { cap: { col: ASH, band: INK, peak: INK } } }, 9: { height: 1.34 }, 10: { height: 1.55, build: -0.4, wear: { scarf: { col: ASH, tail: 0.25 } } }, 11: { height: 1.75, build: -0.3, wear: { cap: { col: MOSS, band: INK, peak: INK } } },
-  12: { height: 1.65, build: 0.5, hair: 'short', cut: 'parted' }, 13: { height: 1.87, build: 0.1, muscle: 0.5, wear: { scarf: { col: OCHRE, tail: 0.3 } } }, 15: { height: 1.68, build: 1 },
+  12: { height: 1.65, build: 0.5, hair: 'short', cut: 'parted' }, 13: { height: 1.87, build: 0.1, muscle: 0.5, wear: { scarf: { col: OCHRE, tail: 0.3 } } }, 15: { height: 1.68, build: 0.45 },
   16: { height: 1.58, build: 0.15, hair: 'bun', cut: 'brushed' }, 17: { height: 1.77, build: -0.25, cut: 'parted' }, 18: { height: 1.7, build: 0.45, wear: { hat: { ...HAT, radius: 0.265 } } },
-  19: { height: 1.75, build: -0.45, hair: 'long', wear: { scarf: { col: MOSS, tail: 0.35 } } }, 20: { height: 1.63, build: 0.75 }, 21: { height: 1.63, build: 0 }, 22: { height: 1.47, build: 0.75, wear: { hat: { ...HAT, radius: 0.25 } } }, 23: { height: 1.8, build: -0.35, cut: 'brushed' },
+  19: { height: 1.75, build: -0.45, hair: 'long', wear: { scarf: { col: MOSS, tail: 0.35 } } }, 20: { height: 1.63, build: 0.4 }, 21: { height: 1.63, build: 0 }, 22: { height: 1.47, build: 0.75, wear: { hat: { ...HAT, radius: 0.25 } } }, 23: { height: 1.8, build: -0.35, cut: 'brushed' },
 };
 function shaped(o: Wanted, slot: number): Wanted {
   const { hair, cut, wear, ...body } = SHAPE[slot] ?? {}, { coat, ...rest } = wear ?? {};
@@ -111,6 +111,10 @@ export function nightRoster(n = 24): Wanted[] {
     return { ...dress({ ...her, params: { ...her.params, age: 27, height: 1.73, build: -0.55, legRatio: 0.35 } }, HER_WEAR), key: HER, look: 'shop', variation: 9, hers: true, loose: undefined, pleats: 1 };
   });
 }
+
+/** The people of the city: the same, but the young women go in a jacket and a skirt. In dark cloth and from afar a street of long coats is a street of one person */
+const SKIRTS: Readonly<Record<number, number>> = { 1: 0.42, 7: 0.46, 12: 0.37, 16: 0.44, 19: 0.4 };
+export const cityRoster = (): Wanted[] => nightRoster(24).map((o, i): Wanted => (SKIRTS[i] ? { ...o, skirted: true, outfit: { ...o.outfit, coat: { ...o.outfit.coat, hem: SKIRTS[i], flare: 0.05 } } } : o)).filter((o) => o.key !== HER);
 
 /** Up in the sun: shirts and blouses, vests, thin trousers, cloth shoes; washed out and light, a check or a flower here and there */
 const SHIRT = [0xcfc9ba, 0xb3aea3, 0xdedad1, 0xb8ab92, 0xb9c6cd, 0xa9a89f, 0xa6b8ab, 0xb0c2d0, 0x8fa5bc, 0xccbf9a, 0xdad7cc, 0xc9a7a2].map(hex), SLACKS = [0x6a6e74, 0x57606c, 0x7c7466, 0x8a8272, 0x4f565e, 0x9a9282].map(hex), LIGHT_TRIM = [0x7f95a0, 0x6a8f9a, 0xa89a72, 0x8a9a86].map(hex);

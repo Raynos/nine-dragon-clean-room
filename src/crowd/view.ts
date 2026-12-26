@@ -22,14 +22,17 @@ import { cast } from './making';
 import type { FloorShade } from './floor-shade';
 import type { Bend, Pose } from './poses';
 import { Shapes, type Shape } from './shapes';
+import { Specks } from './specks';
 import { dayAir, skyLight } from './sky';
 import { pressed, type SunShade } from './sun-shade';
-import { onHead, type Thing, type Things } from './things';
+import { hung, onHead, type Thing, type Things } from './things';
 
 /** What counts is how tall somebody is in the picture, not how far off they are: a close-up through a long lens brings the whole street near. So nearness is
  * counted in metres before a common lens (46 degrees, 941 pixels high), where somebody is 1900 pixels tall at one metre. Below 60 pixels they are figures,
  * above 190 they are cut finer; and nobody is seen beyond the last (that one in real metres) */
 export const REACH = 32, FINE = 10, FAR = 140;
+/** With `far` (ViewOptions): from so near on (counted as REACH is: some 29 pixels tall) they are specks, all of them one draw; how far they are seen (m); and how many at most */
+export const SPECK = 65, AFAR = 260, SPECKS = 1500;
 const COMMON = 941 / Math.tan((23 * Math.PI) / 180);
 /** in the picture and nearer than this, somebody has a body whoever's it is: a figure so tall is a doll */
 const CLOSE = 22;
@@ -39,7 +42,7 @@ const KEEP = 0.8, ANY = 12;
 const HALF = 9, THIRD = 17;
 /** Whoever stands or sits gets a pose only once in so many seconds, near, farther than HALF and farther than THIRD, and goes from one to the next in the pictures between (Body.glides). Whose hands
  * are quick just then (Body.quick) is posed as often as whoever walks. In a slow picture that is every one, as it was; and bodies farther off go smoothly, where they went by every second or third picture */
-const POSED = [0.042, 0.06, 0.09] as const, MOST = 8;
+const POSED = [0.042, 0.085, 0.13] as const, MOST = 8;
 /** m: one of many has a body only this near (Live.many) */
 const MANY = 15;
 /** how many are cut finer at most: the budget's six */
@@ -62,6 +65,7 @@ export interface ViewOptions {
   /** dark cloth, and no shadows in the lamps' own pictures: the floor's shade does that */ night?: boolean;
   shade?: FloorShade; things?: Things; /** hard shadows, where a sun shines */ sun?: SunShade;
   /** a mirror shows the figures and not the bodies: those are on this layer, and the lens has to see it */ layer?: number;
+  /** whoever is farther off than FAR is drawn too, and whoever is small is a speck (specks.ts) */ far?: boolean;
 }
 /** a hat goes on nobody who has something on their head */
 const covered = (o: Outfit | undefined): boolean => !o || !!(o.hat || o.cap);
@@ -72,10 +76,10 @@ interface Shown { x: number; y: number; z: number; facing: number; vx: number; v
 export class CrowdView {
   readonly group = new THREE.Group();
   /** what the last frame drew, and ms it took to say so */
-  readonly seen = { bodies: 0, fine: 0, figures: 0, shapes: 0, ms: 0 };
+  readonly seen = { bodies: 0, fine: 0, figures: 0, specks: 0, shapes: 0, ms: 0 };
   /** ms the longest of the bodies took to put together here, once cut; and how long the workers cut (ms) */
   slowest = 0; cut = 0;
-  shapes: Shapes | null = null;
+  shapes: Shapes | null = null; private readonly specks: Specks | null = null;
   private readonly bones: Bones;
   private readonly pool: Body[] = []; private readonly faces: THREE.Texture[] = []; private stopped = false;
   private readonly figures = new Map<LookId, Figures>();
@@ -93,12 +97,13 @@ export class CrowdView {
     if (o.shade) this.group.add(o.shade.mesh);
     if (o.sun) { const { sun } = o; this.group.add(sun.mesh); if (o.things) { const flat = o.things.flat((p) => pressed(p, sun.way)); for (const m of o.things.meshes) sun.add(m, flat); } }
     if (o.things) { this.group.add(o.things.mesh); if (o.night) skyLight(o.things.material); }
+    if (o.far) { const s = this.specks = new Specks(SPECKS); if (o.night) skyLight(s.mesh.material as THREE.Material); else if (o.sun) dayAir(s.mesh.material as THREE.Material); this.group.add(s.mesh); }
     scene.add(this.group);
   }
   /** They go with their place. Whoever only takes the group out of the scene leaves the faces, bones and bodies on the graphics card. (A true head's own pictures belong to its file and stay) */
   stop(): void {
     this.stopped = true; this.scene.remove(this.group); ends(this.group); for (const f of this.faces) f.dispose(); this.bones.picture.dispose();
-    const own = new Set<THREE.Material | null>([this.skin, this.light, this.press, this.shapes?.mesh.material as THREE.Material ?? null]); for (const f of this.figures.values()) f.stop(); for (const m of own) m?.dispose();
+    const own = new Set<THREE.Material | null>([this.skin, this.light, this.press, this.shapes?.mesh.material as THREE.Material ?? null]); for (const f of this.figures.values()) f.stop(); this.specks?.stop(); for (const m of own) m?.dispose();
   }
   /** for measuring what each part costs: hides these after the frame's own work, so that all else stays as it was */
   hide(parts: ReadonlySet<string>): void {
@@ -107,6 +112,7 @@ export class CrowdView {
     if (parts.has('things') && this.o.things) this.o.things.mesh.visible = false;
     if (parts.has('shade') && this.o.shade) this.o.shade.mesh.visible = false;
     if (parts.has('sun') && this.o.sun) this.o.sun.mesh.visible = false;
+    if (parts.has('specks') && this.specks) this.specks.mesh.visible = false;
     if (parts.has('shapes') && this.shapes) this.shapes.mesh.visible = false;
   }
   /** cuts everybody. The figures come from the first of each look, so there is somebody to see before all bodies are there */
@@ -137,18 +143,33 @@ export class CrowdView {
     if (!w) this.who.set(a.who.id, (w = { look: lookOf(a.who.voice, a.who.kind), dye: a.wears ?? (this.o.dye ?? (dyeOf as (seed: number, kind: string) => Dye))(a.who.seed, a.who.kind ?? a.who.voice ?? 'shop'), seed: a.who.seed, tall: 0.97 + 0.06 * hash2(a.who.seed, 5), beat: hash2(a.who.seed, 8), row: 0 }));
     return w;
   }
+  /** is any of that ball in the picture that is being drawn? For whoever hands over the street while `draw` goes through it */ readonly sees = (x: number, y: number, z: number, r: number): boolean => this.inSight(x, y, z, r);
   private inSight(x: number, y: number, z: number, r: number): boolean { this.ball.center.set(x, y + 0.9, z); this.ball.radius = r; return this.frustum.intersectsSphere(this.ball); }
 
-  /** Once a frame. `eye`: where nearness is counted from */
-  draw(dt: number, seconds: number, eye: Vec, street: Iterable<Live>, ground: GroundProbe | null = null): void {
+  /** m: from so far on people are specks in the lens as it is now */ get small(): number { return SPECK * this.zoom; }
+  private get zoom(): number { return (this.camera.projectionMatrix.elements[5] * (globalThis.innerHeight || 941)) / COMMON; }
+  private speck(a: Live, seconds: number): void {
+    const { look, dye, tall, beat } = this.is(a), sits = a.job === 'sit' || (a.seat !== undefined && a.doing === 'sit');
+    this.specks!.add({ x: a.pos.x, y: a.pos.y, z: a.pos.z, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z), beat, tall: (a.tall ?? 1) * tall * (this.figures.get(look)?.tall ?? 1.7) / 1.76, seat: sits ? a.seat ?? SEAT : null, busy: (!!a.job && a.job !== 'sit') || (!!a.pose && a.pose !== 'umbrella' && a.pose !== 'bag'), dye, brolly: a.holds?.includes('umbrella') ? a.own ?? WORN : null }, seconds);
+  }
+  /** Once a frame. `eye`: where nearness is counted from. `tiny`: with `far` (ViewOptions), whoever is beyond `small` and not in `street`; null as long as they stay where they were given last */
+  draw(dt: number, seconds: number, eye: Vec, street: Iterable<Live>, ground: GroundProbe | null = null, tiny?: () => Iterable<Live> | null): void {
     const from = performance.now(), { pool, seen } = this;
     this.frame++; this.bones.turnOver(); this.pace += (Math.min(0.1, dt) - this.pace) * 0.1;
     this.shapes?.frame(seconds);
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
-    const zoom = (this.camera.projectionMatrix.elements[5] * (globalThis.innerHeight || 941)) / COMMON, has = new Set(pool.map((b) => b.who)), all: One[] = [];
+    const { zoom, specks } = this, has = new Set(pool.map((b) => b.who)), all: One[] = [], reach = specks ? AFAR : PHONE ? NEARER : FAR;
+    if (specks) {
+      const given = tiny?.(); if (given === null) specks.again(seconds); else specks.begin(seconds);
+      // (they stay for a few pictures: as many round it as may come into it until then)
+      if (given) { for (const a of given) if (this.inSight(a.pos.x, a.pos.y, a.pos.z, 2 + Math.hypot(a.pos.x - eye.x, a.pos.y - eye.y, a.pos.z - eye.z) * 0.105)) this.speck(a, seconds); specks.keeps(); }
+    }
     for (const a of street) {
       const ox = a.pos.x - eye.x, oy = a.pos.y - eye.y, oz = a.pos.z - eye.z, far = Math.sqrt(ox * ox + oy * oy + oz * oz); // (of a market's 700, for every picture: Math.hypot takes several times as long)
-      if (far > (PHONE ? NEARER : FAR)) continue;
+      if (far > reach) continue;
+      if (specks && far / zoom > SPECK && !has.has(a.who.id)) {
+        if (this.inSight(a.pos.x, a.pos.y, a.pos.z, 1)) this.speck(a, seconds); continue;
+      }
       // (4 m round them: a long evening shadow comes into the picture before its owner does)
       const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4), near = far / zoom, had = has.has(a.who.id);
       // (whoever is neither in the picture nor near enough for a body is not reckoned at all: in the market that is most of its 700)
@@ -184,14 +205,14 @@ export class CrowdView {
       if (!x.inSight || !kit || (PHONE && (b ? !!this.o.night : figures >= FEWER))) continue; /* (by night a body's own figure throws no shadow, and is only there for mirrors: a phone has none) */
       kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + x.beat, x.dye, !!b);
       if (!b) figures++;
-      if (things) for (const t of a.holds ?? []) if (onHead(t)) { if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + x.beat, tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || t !== 'bag' ? undefined : kit.hand(clip, s.round + x.beat, tall, this.palm));
+      if (things) for (const t of a.holds ?? []) if (onHead(t)) { if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + x.beat, tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || !hung(t) ? undefined : kit.hand(clip, s.round + x.beat, tall, this.palm));
     }
     for (const f of this.figures.values()) f.end();
-    shade?.end(); things?.end(); this.o.sun?.draw();
+    specks?.end(); shade?.end(); things?.end(); this.o.sun?.draw();
     for (const b of pool) if (!b.who) b.group.visible = false;
     if (bodies) this.bones.picture.needsUpdate = true;
     if (!(this.frame % 120)) for (const [k, s] of this.shown) if (this.frame - s.frame > 60) this.shown.delete(k);
-    Object.assign(seen, { bodies, fine, figures, shapes: this.shapes?.mesh.visible ? this.shapes.count : 0, ms: performance.now() - from });
+    Object.assign(seen, { bodies, fine, figures, specks: specks?.count ?? 0, shapes: this.shapes?.mesh.visible ? this.shapes.count : 0, ms: performance.now() - from });
   }
 
   /** Who gets which body: whoever has one keeps it, then the nearest first. Those left over go to people who are nearly right for them (town/looks.ts, like) */
@@ -256,7 +277,7 @@ export class CrowdView {
     const glides = inSight && !b.head && !b.fresh && pace < 0.05, every = glides && !b.quick ? Math.min(MOST, Math.max(1, Math.round(POSED[far > THIRD ? 2 : far > HALF ? 1 : 0] / Math.max(1e-3, this.pace)))) : usual;
     b.due += dt; b.waits--;
     b.put(s.x, s.y, s.z, s.facing); b.group.scale.setScalar(a.tall ?? 1);
-    if (!b.fresh && (glides ? b.waits > 0 : (this.frame + b.row) % every)) { b.glides(); return; }
+    if (!b.fresh && (glides ? b.waits > 0 : (this.frame + b.row) % every)) { b.glides(far > HALF); return; }
     st.pos.x = s.x; st.pos.y = s.y; st.pos.z = s.z; st.facing = s.facing;
     st.vel.x = walks ? s.vx : 0; st.vel.z = walks ? s.vz : 0;
     st.lookAt = a.look; st.stare = a.stare ?? 0; st.gaze = a.stare ? a.look : null; st.action = a.act; st.seat = a.seat;

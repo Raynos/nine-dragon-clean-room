@@ -186,8 +186,8 @@ export class Body {
   /** Between two poses: where each bone was in the last picture, and where the pose has it, seven numbers a bone; and in how many pictures it is there (0: it is) */
   private readonly ends = ENDS.map(() => new THREE.Vector3()); private from: Float32Array | null = null; private to: Float32Array | null = null; private steps = 0; private step = 0;
   /** one picture further on the way to their pose. Whatever they hold hangs on the same bones (things.ts) */
-  glides(): void {
-    if (!this.steps) return; const { doll: { wq, wp }, from, to } = this, k = ++this.step / this.steps, last = this.step >= this.steps;
+  glides(/** every second step between is enough: they are far off */ rare = false): void {
+    if (!this.steps) return; const { doll: { wq, wp }, from, to } = this, k = ++this.step / this.steps, last = this.step >= this.steps; if (rare && !last && this.step & 1) return;
     for (let i = 0, n = wq.length, o = 0; i < n; i++, o += 7) {
       const a = from!, b = to!, near = last || a[o] * b[o] + a[o + 1] * b[o + 1] + a[o + 2] * b[o + 2] + a[o + 3] * b[o + 3] >= 0 ? 1 : -1, w = last ? 0 : 1 - k, e = last ? 1 : k * near;
       wq[i].set(a[o] * w + b[o] * e, a[o + 1] * w + b[o + 1] * e, a[o + 2] * w + b[o + 2] * e, a[o + 3] * w + b[o + 3] * e).normalize(); wp[i].set(a[o + 4] * w + b[o + 4] * (1 - w), a[o + 5] * w + b[o + 5] * (1 - w), a[o + 6] * w + b[o + 6] * (1 - w));

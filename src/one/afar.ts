@@ -1,4 +1,4 @@
-// A story's people far off, on a phone. Each has a whole body of four draws, however small he is in the picture: at the square, 24 December 2026, eighteen of them 40 to 63 m away were 72 of 310 draws.
+// A story's people far off. Each has a whole body of four draws, however small he is in the picture: at the square, 24 December 2026, eighteen of them 40 to 63 m away were 72 of 310 draws.
 // The street's crowd draws whoever is small as a figure, all of one look in a single draw (src/crowd/view.ts). Farther off than FROM these are among them, in the colours of their own clothes.
 import type { Game } from '../../pages/one/types';
 import type { Live } from '../crowd/view';
@@ -7,7 +7,7 @@ import { likest, LOOKS } from '../town/looks';
 import type { Standing } from './standing';
 
 /** the crowd's own (REACH in crowd/view.ts, which is fetched only with the crowd) */ export const LIMIT = 32;
-const PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches, /** So much farther than the crowd's own limit, some 40 pixels tall: a figure of the street is the same person near and far, but these change into the likest one. And back a little nearer, so that nobody goes to and fro */ FROM = LIMIT * 1.5, BACK = LIMIT * 1.3, COMMON = 941 / Math.tan((23 * Math.PI) / 180);
+const /** So much farther than the crowd's own limit, some 40 pixels tall: a figure of the street is the same person near and far, but these change into the likest one. And back a little nearer, so that nobody goes to and fro */ FROM = LIMIT * 1.5, BACK = LIMIT * 1.3, COMMON = 941 / Math.tan((23 * Math.PI) / 180);
 /** pictures in which he is drawn both ways: the crowd hears of him a tick before it draws him */ const BOTH = 2;
 interface One { a: { -readonly [K in keyof Live]: Live[K] }; n: number }
 const crowds = new WeakMap<object, Set<Live>>();
@@ -22,10 +22,10 @@ export function asLive(id: string, { params, seed, outfit }: Pick<GangRole, 'par
 
 export class Afar {
   private readonly all = new Map<Standing, One>(); private in: Set<Live> | null = null;
-  constructor(private readonly game: Pick<Game, 'scene' | 'camera' | 'light' | 'line'>, private readonly phone = PHONE) {}
+  constructor(private readonly game: Pick<Game, 'scene' | 'camera' | 'light' | 'line'>) {}
   /** Once a picture: is he one of the crowd now? Then he needs no drawing of his own. Never in a film or a talk, where the lens may be at his face in the next picture */
   takes(id: string, s: Standing, role: Pick<GangRole, 'params' | 'seed' | 'outfit'>): boolean {
-    const { game } = this, crowd = this.phone && !game.light.film && game.line === null ? crowds.get(game.scene) : undefined; if (!crowd) { this.back(s); return false; }
+    const { game } = this, crowd = !game.light.film && game.line === null ? crowds.get(game.scene) : undefined; if (!crowd) { this.back(s); return false; }
     const { pos: p } = s, c = game.camera, e = c.matrixWorld.elements, near = Math.hypot(p.x - e[12]!, p.y - e[13]!, p.z - e[14]!) * COMMON / (c.projectionMatrix.elements[5]! * (globalThis.innerHeight || 941)); let o = this.all.get(s);
     if (near < (o ? BACK : FROM)) { this.back(s); return false; }
     if (!o) { this.all.set(s, (o = { a: asLive(id, role), n: 0 })); }

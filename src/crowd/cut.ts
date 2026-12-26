@@ -25,7 +25,7 @@ import { drawIn, looseTrousers, overSeam } from './loose';
 import { INNER, plainClothes, tiedApron, type Plain } from './near';
 
 /** who it is: town/tailor.ts's order, and which of the street's looks it is */
-export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** loose trousers over their own (loose.ts): how loose */ loose?: number; /** how deep the skirt's pleats are, 1 as the hero's: a shirt has next to none */ pleats?: number; /** a shirt, blouse or singlet in place of the kit's coat, and an apron tied behind (near.ts) */ plain?: Plain; tied?: boolean; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
+export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** loose trousers over their own (loose.ts): how loose */ loose?: number; /** how deep the skirt's pleats are, 1 as the hero's: a shirt has next to none */ pleats?: number; /** a shirt, blouse or singlet in place of the kit's coat, and an apron tied behind (near.ts) */ plain?: Plain; tied?: boolean; /** what hangs from the belt has the trousers' colour: a jacket and a skirt */ skirted?: boolean; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
 /** how many triangles each may have: close by, past ten metres, and small in the picture (not in use until it is measured: body.ts, THIN) */
 export const MOST = { hers: 26_000, near: 12_000, far: 6_000, small: 2_800 } as const;
 /** one mesh. `idx` close by, `far` past ten metres, `small` under some 300 pixels. `dye`: vertex, coat, trim and legs, for every vertex that is dyed for whoever wears it */
@@ -74,7 +74,7 @@ function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   put(g); put(head); put(s);
   // (a head's own colours are never dyed, whatever they are)
   const dye: number[] = [];
-  for (let k = 0; k < all; k++) if (k < n[0] || k >= n[0] + n[1]) { const d = dyed(out.col[k * 4], out.col[k * 4 + 1], out.col[k * 4 + 2]); if (d) dye.push(k, ...d); }
+  for (let k = 0; k < all; k++) if (k < n[0] || k >= n[0] + n[1]) { const d = dyed(out.col[k * 4], out.col[k * 4 + 1], out.col[k * 4 + 2]); if (d) dye.push(k, ...(o.skirted && k >= n[0] + n[1] ? [0, 0, Math.max(...d)] : d)); }
   out.dye = new Float32Array(dye);
   valleys(out, n[0], n[0] + n[1], o.plain ? 0.3 : 0.62);
   return out;

@@ -9,7 +9,7 @@ import type { Job } from './jobs';
 import type { Resident, Spot, TownPlan, Walk } from './plan';
 
 /** metres from the hero where they wake, and where they sleep again */
-export const WAKE = 62, SLEEP = 74;
+export const WAKE = 62, SLEEP = 74; /** so much farther than they woke they fall asleep again */ const DOZE = 8;
 /** they run from a danger nearer than this, and stop this far off (m); it is over after this long (s) */
 const SCARED = 13, SAFE = 24, CALM = 7;
 /** who is about to sit stands so far in front of the seat (m; a child nearer), and it takes so long to get there from it and back (s) */
@@ -41,6 +41,10 @@ const STAGE = 4, WATCH = 9;
 const HAIL = 24, FRIENDLY = 0.8, WAVES = 3.2, SOON = 50, NEXT = 2.5, HELLOS = 3;
 /** nearer than this they think every tick, farther every fourth (m) */
 const FINE = 26;
+/** From SHOWN metres on nobody is drawn who stands in the dark: far off they are seen by nobody, and cost as much as those before a lit shop. The darker, the nearer it begins, up to so many metres later; from `lit` on they are always drawn */
+const SHOWN = 45, DIM = { lit: 0.6, more: 20 }, until = ({ lit }: Resident): number => (lit === undefined || lit >= DIM.lit ? Infinity : SHOWN + DIM.more * lit / DIM.lit);
+/** while there is no fight: farther than this (m) only every so many ticks, each at a turn of their own. Until then they go on as they went */
+const EASY = 20, SELDOM = 15; /** s: whoever sleeps and was not drawn for so long is looked up at once */ const LATE = 0.12;
 
 export interface Ball { x: number; y: number; z: number; r: number }
 /** what a step to the side needs to know: the height of the ground there, or null where there is none or a wall is in between */
@@ -110,6 +114,9 @@ class Person implements Live {
   want = { x: 0, z: 0 };
   /** how far in front of their seat they are, and which way that is */
   fore = { m: 0, x: 0, z: 0 };
+  /** it is their turn in this tick; if not, they only go on as they went */ turn = true; /** whoever draws them has found them there, or not, at their last turn (zone/open/people.ts) */ there: boolean | null = null;
+  /** s since they last thought, where they were then, and how fast they went up or down (m/s) */
+  due = 0; last: Vec = { x: 0, y: 0, z: 0 }; climb = 0; /** asleep: when they were drawn last, and when looked up in their day */ asOf = -Infinity; known = -Infinity;
   scared: 0 | 1 | -1 = 0;
   /** down on their heels until then, before they dare to run */
   frozen = -Infinity;
@@ -126,8 +133,10 @@ class Person implements Live {
   asked = { x: NaN, z: NaN };
   /** the dry place they have run to, how long they have been out in the wet, and when they look for one again */
   haven: { x: number; z: number } | null = null; soaked = 0; looks = 0; /** ... which is a post */ posted = false;
-  readonly day: number;
-  constructor(readonly who: Resident) { this.day = who.walks.length ? who.stops.reduce((n, s, i) => n + s.secs + who.walks[i].length / who.pace, 0) : Infinity; }
+  readonly day: number; private wide = -1; /** m: farther off they are not drawn while they sleep */ readonly shown: number;
+  /** m: no point of their round is farther from their first stop */
+  get round(): number { if (this.wide < 0) { const h = this.who.stops[0].spot; this.wide = 0; for (const { pts: p } of this.who.walks) for (let i = 0; i < p.length; i += 4) this.wide = Math.max(this.wide, Math.hypot(p[i] - h.x, p[i + 1] - h.y, p[i + 2] - h.z)); } return this.wide; }
+  constructor(readonly who: Resident) { this.shown = until(who); this.day = who.walks.length ? who.stops.reduce((n, s, i) => n + s.secs + who.walks[i].length / who.pace, 0) : Infinity; }
   get begun(): number { return this.who.from ?? hash2(this.who.seed, 3) * this.day; }
   /** whose legs go first when a fight breaks out: one in three, and of the old and the small two */
   get freezes(): boolean { const { who } = this; return who.role !== 'runner' && !who.carries && hash2(who.seed, 33) < (who.kind === 'child' || who.voice === 'granny' ? 0.66 : 0.36); }
@@ -173,6 +182,22 @@ export function along(w: Walk, s: number, out: Vec, way?: { x: number; z: number
   return out;
 }
 
+/** is anything of that ball in the picture? */ type Sees = (x: number, y: number, z: number, r: number) => boolean;
+/** a camera's matrixWorld, how far it is zoomed in, and from how many metres on people are tiny in it */ interface Lens { readonly at: ArrayLike<number>; readonly zoom: number; readonly small?: number }
+/** So far (m, and radians: 3 degrees) a lens may move and turn before those in its picture are picked anew */ const MOVED = 0.5, TURNED = 0.0524, SAME = 1 + 2 * Math.cos(TURNED);
+/** Has a lens gone farther than that? Of two matrixWorlds: what their axes have in common says how far one is turned from the other */
+const moved = (a: ArrayLike<number>, b: ArrayLike<number>): boolean => { let same = 0; for (let i = 0; i < 11; i++) if (i % 4 < 3) same += a[i]! * b[i]!; return same < SAME || Math.hypot(a[12]! - b[12]!, a[13]! - b[13]!, a[14]! - b[14]!) > MOVED; };
+
+/** those who live near each other, in a ball that holds all of their rounds */
+interface Block { x: number; y: number; z: number; r: number; people: Person[] }
+/** m: how wide a block is, and how high */ const BLOCK = 24, STOREY = 12;
+function blocksOf(all: readonly Person[]): Block[] {
+  const by = new Map<string, Person[]>(), at = (a: Person): Spot => a.who.stops[0].spot;
+  // (whoever goes far has a block alone, or all the others in it would be asked for along with them)
+  all.forEach((a, i) => { const { x, y, z } = at(a), k = a.round > BLOCK ? `${i}` : `${Math.floor(x / BLOCK)} ${Math.floor(y / STOREY)} ${Math.floor(z / BLOCK)}`, l = by.get(k); if (l) l.push(a); else by.set(k, [a]); });
+  return [...by.values()].map((people) => { const mid = (of: (s: Spot) => number): number => { let low = Infinity, high = -Infinity; for (const a of people) { const v = of(at(a)); low = Math.min(low, v); high = Math.max(high, v); } return (low + high) / 2; }, x = mid((s) => s.x), y = mid((s) => s.y), z = mid((s) => s.z); return { x, y, z, r: Math.max(...people.map((a) => Math.hypot(at(a).x - x, at(a).y - y, at(a).z - z) + a.round)), people }; });
+}
+
 export class Crowd {
   private readonly all: Person[] = [];
   private readonly up = new Set<Person>();
@@ -182,7 +207,7 @@ export class Crowd {
   /** how many people the last tick thought about, for the readings */
   thought = 0;
 
-  add(plan: TownPlan): void { for (const r of plan.residents) this.all.push(new Person(r)); }
+  add(plan: TownPlan): void { for (const r of plan.residents) this.all.push(new Person(r)); this.blocks = null; }
   get awake(): Iterable<Live> { return this.up; }
   get size(): number { return this.up.size; }
   get people(): number { return this.all.length; }
@@ -229,19 +254,26 @@ export class Crowd {
     this.n++;
     this.thought = 0;
     this.wake(w);
+    const calm = !w.danger.length;
     for (const a of this.up) {
+      // (most of them, most of the time: not even their distance is asked)
+      a.turn = !calm || a.scared !== 0 || a.far < EASY || (this.n + a.who.seed) % SELDOM === 0;
+      if (!a.turn) { a.due += dt; a.pos.x += a.vel.x * dt; a.pos.y += a.climb * dt; a.pos.z += a.vel.z * dt; continue; }
       a.far = Math.hypot(a.pos.x - w.hero.x, a.pos.y - w.hero.y, a.pos.z - w.hero.z);
-      if (a.far > SLEEP || !w.ready(a.pos)) { this.sleep(a); continue; }
-      const fine = a.far < FINE || a.scared !== 0;
-      if (!fine && (this.n + a.who.seed) % 4) continue;
+      if (a.far > (a.who.wakes === undefined ? SLEEP : a.who.wakes + DOZE) || !w.ready(a.pos)) { this.sleep(a); continue; }
+      a.due += dt;
+      if (!calm && !a.scared && a.far >= FINE && (this.n + a.who.seed) % 4) { a.pos.x += a.vel.x * dt; a.pos.y += a.climb * dt; a.pos.z += a.vel.z * dt; continue; }
       this.thought++;
-      this.live(a, fine ? dt : dt * 4, w);
+      const { due } = a; a.due = 0; this.live(a, due, w);
     }
   }
+  /** how many there were when the sleepers were last gone through */ private looked = 0;
   /** a few of the sleepers each tick */
   private wake(w: World): void {
     const p = { x: 0, y: 0, z: 0 };
-    for (let k = Math.min(this.all.length, Math.ceil(this.all.length / 20)); k > 0; k--) {
+    // (whoever has just been added is looked at at once: they have to stand there before he sees the place, and a long list took a third of a second)
+    const many = this.looked < this.all.length ? this.all.length : Math.ceil(this.all.length / 20); this.looked = this.all.length;
+    for (let k = many; k > 0; k--) {
       const a = this.all[this.turn = (this.turn + 1) % this.all.length];
       if (a.awake) continue;
       const home = a.spot;
@@ -249,34 +281,65 @@ export class Crowd {
       if (Math.hypot(home.x - w.hero.x, home.y - w.hero.y, home.z - w.hero.z) > WAKE + 60) continue;
       a.by(this.clock);
       this.place(a, p);
-      if (Math.hypot(p.x - w.hero.x, p.y - w.hero.y, p.z - w.hero.z) > WAKE || !w.ready(p)) continue;
-      Object.assign(a, { awake: true, scared: 0, calm: 0, startled: null, look: null, off: { x: 0, z: 0 }, want: { x: 0, z: 0 }, fore: { m: 0, x: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, pos: { ...p }, facing: a.walk ? a.facing : a.spot.face });
-      this.up.add(a);
+      if (Math.hypot(p.x - w.hero.x, p.y - w.hero.y, p.z - w.hero.z) > (a.who.wakes ?? WAKE) || !w.ready(p)) continue;
+      Object.assign(a, { awake: true, turn: true, there: null, far: Math.hypot(p.x - w.hero.x, p.y - w.hero.y, p.z - w.hero.z), due: 0, scared: 0, calm: 0, startled: null, look: null, off: { x: 0, z: 0 }, want: { x: 0, z: 0 }, fore: { m: 0, x: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, pos: { ...p }, last: { ...p }, climb: 0, facing: a.walk ? a.facing : a.spot.face });
+      this.up.add(a); this.stays = 0;
     }
   }
-  /** Everybody within `reach` who is not awake, where the clock has them just now: to be seen from far off, not to be met. Nobody is thought about */
-  *dozing(eye: Vec, reach: number): Generator<Live> {
-    for (const a of this.all) {
+  /** Everybody within `reach` who is not awake, where the clock has them just now: to be seen from far off, not to be met. Nobody is thought about.
+   *  `sees`: is anything of that ball in the picture? Asked about all of somebody's round, before it is worked out where on it they are */
+  private blocks: readonly Block[] | null = null;
+  /** who of them all may be in the picture (`small`: who stands beyond Lens.small, `near`: the others), and the lens they were picked for */ private picked: readonly Person[] = []; private readonly near: Person[] = []; private readonly small: Person[] = []; private from: number[] | null = null;
+  dozing(eye: Vec, reach: number, sees?: Sees, /** if it is given, they are picked anew only once it has turned or moved a little; without those who are given by `tiny` */ lens?: Lens): Generator<Live> { this.looks(eye, reach, sees, lens); this.asked++; return this.now(this.near, eye, reach, !!lens); }
+  private asked = 0;
+  /** in how many ticks `tiny` has to give them again */ private stays = 0;
+  /** Those of them who are beyond `lens.small`. A step of theirs is less than a pixel or two: they are given every third time, and at once when others are in the picture or somebody has woken or fallen asleep. Null: they stand where they were given last */
+  tiny(eye: Vec, reach: number, sees: Sees, lens: Lens): Generator<Live> | null { const anew = this.looks(eye, reach, sees, lens); if (!anew && this.stays-- > 0) return null; this.stays = 2; if (!anew) this.split(eye, lens); return this.now(this.small, eye, reach); }
+  /** true: they were picked anew */
+  private looks(eye: Vec, reach: number, sees: Sees | undefined, lens: Lens | undefined): boolean {
+    if (this.blocks && lens && this.from && this.from[16] === lens.zoom && !moved(this.from, lens.at)) return false;
+    this.picked = this.pick(eye, reach, sees, !!lens); this.from = lens ? [...Array.from(lens.at), lens.zoom] : null; this.stays = 0; this.split(eye, lens); return true;
+  }
+  /** who of them is so far off just now that they are tiny */
+  private split(eye: Vec, lens: Lens | undefined): void {
+    const { near, small } = this, from = lens?.small ?? Infinity, p = this.on; near.length = small.length = 0;
+    for (const a of this.picked) { if (from === Infinity || a.awake) { near.push(a); continue; } a.by(this.clock); this.place(a, p); (Math.hypot(p.x - eye.x, p.y - eye.y, p.z - eye.z) > from ? small : near).push(a); }
+  }
+  /** `turns`: they are looked up in their day by turns, every fourth time, and go on evenly until then */
+  private *now(all: readonly Person[], eye: Vec, reach: number, turns = false): Generator<Live> {
+    for (const a of all) {
       if (a.awake) continue;
-      const { who } = a, way = this.way, home = a.spot;
-      if (Math.hypot(home.x - eye.x, home.z - eye.z) > reach + 60) continue;
+      const since = this.clock - a.asOf; a.asOf = this.clock;
+      if (!(a.turn = !turns || since > LATE || (this.asked + a.who.seed) % 4 === 0)) { a.pos.x += a.vel.x * since; a.pos.y += a.climb * since; a.pos.z += a.vel.z * since; if (a.far <= Math.min(reach, a.shown)) yield a; continue; }
+      const { y } = a.pos, gone = this.clock - a.known; a.known = this.clock;
+      const { who } = a, way = this.way;
       a.by(this.clock);
       this.place(a, a.pos, way);
-      if ((a.far = Math.hypot(a.pos.x - eye.x, a.pos.y - eye.y, a.pos.z - eye.z)) > reach) continue;
+      if ((a.far = Math.hypot(a.pos.x - eye.x, a.pos.y - eye.y, a.pos.z - eye.z)) > Math.min(reach, a.shown)) continue;
       const on = !!a.walk;
       a.facing = on ? Math.atan2(way.x, way.z) : a.spot.face;
-      a.vel.x = on ? way.x * who.pace : 0; a.vel.z = on ? way.z * who.pace : 0;
+      a.vel.x = on ? way.x * who.pace : 0; a.vel.z = on ? way.z * who.pace : 0; a.climb = on && turns && gone > 0 && gone < LATE * 2 ? clamp(a.climb + (a.pos.y - y) / gone, -1.5, 1.5) : 0;
       a.job = on ? who.carries ?? null : a.spot.job ?? (a.spot.kind === 'sit' ? 'sit' : null);
       a.doing = on ? 'walk' : a.spot.kind === 'sit' ? 'sit' : 'stand';
       yield a;
     }
   }
+  /** `more`: those just beside the picture too, as many as may come into it before they are picked again */
+  private pick(eye: Vec, reach: number, sees: Sees | undefined, more: boolean): Person[] {
+    const picked: Person[] = [], beside = (far: number): number => (more ? MOVED + far * TURNED : 0), off = (p: Vec): number => Math.hypot(p.x - eye.x, p.y - eye.y, p.z - eye.z);
+    // (a whole block of the city first: whoever is in none that is in the picture is not touched)
+    for (const b of this.blocks ??= blocksOf(this.all)) {
+      const d = off(b), wide = b.r + beside(d + b.r); if (d > reach + wide || (sees && !sees(b.x, b.y, b.z, wide + 1))) continue;
+      for (const a of b.people) { const home = a.who.stops[0].spot, d = off(home), r = a.round + beside(d + a.round); if (d <= Math.min(reach, a.shown) + r && (!sees || sees(home.x, home.y, home.z, r + 1))) picked.push(a); }
+    }
+    return picked;
+  }
   private sleep(a: Person): void {
-    this.up.delete(a);
-    a.awake = false;
+    this.up.delete(a); this.stays = 0;
+    a.awake = false; a.asOf = a.known = -Infinity; a.there = null;
     if (!Number.isFinite(a.day)) return;
-    // the day goes on from here
-    a.lag = (this.clock + a.begun - a.hour()) % a.day;
+    // the day goes on from here, and from now: not from when they last thought
+    a.lag = (this.clock - a.due + a.begun - a.hour()) % a.day;
   }
   private place(a: Person, out: Vec, way?: { x: number; z: number }): void {
     if (a.walk) along(a.walk, a.s, out, way); else { const s = a.spot; out.x = s.x; out.y = s.y; out.z = s.z; }
@@ -368,11 +431,12 @@ export class Crowd {
     const gox = a.fore.x * a.fore.m - fx, goz = a.fore.z * a.fore.m - fz, x = on.x + a.off.x + fx + gox, z = on.z + a.off.z + fz + goz, moved = Math.abs(a.off.x) + Math.abs(a.off.z) > 0.15;
     // (from where they are, a foot on; else all the way from their round. With no ground there they come back to it)
     const ground = moved ? (w.feel(a.pos, x, z) ?? w.feel(on, x, z)) : on.y, y = ground ?? on.y;
-    if (ground === null) { a.off.x *= 1 - 4 * dt; a.off.z *= 1 - 4 * dt; }
+    if (ground === null) { const k = Math.max(0, 1 - 4 * dt); a.off.x *= k; a.off.z *= k; }
     // (the sitting down and the getting up are no steps)
-    const vx = (x - a.pos.x - (a.walk ? 0 : gox)) / dt, vz = (z - a.pos.z - (a.walk ? 0 : goz)) / dt, e = 1 - Math.exp(-12 * dt);
+    const { last } = a, vx = (x - last.x - (a.walk ? 0 : gox)) / dt, vz = (z - last.z - (a.walk ? 0 : goz)) / dt, e = 1 - Math.exp(-12 * dt);
     a.vel.x += (vx - a.vel.x) * e; a.vel.z += (vz - a.vel.z) * e;
-    a.pos.x = x; a.pos.y = y; a.pos.z = z;
+    a.climb = a.walk && Math.abs(y - last.y) < dt * 1.5 ? (y - last.y) / dt : 0;
+    a.pos.x = last.x = x; a.pos.y = last.y = y; a.pos.z = last.z = z;
 
     const speed = Math.hypot(a.vel.x, a.vel.z), still = speed < 0.25 && pace === 0;
     // whoever is far enough off, or high enough up, watches; a runner only looks back
@@ -479,7 +543,7 @@ export class Crowd {
   /** Where to stand instead, off the round: out of the hero's way, out of what is kept free, past who comes the other way. */
   private aside(a: Person, on: Vec, way: { x: number; z: number }, pace: number, w: World): void {
     const berth = w.berth ?? ASIDE; let x = 0, z = 0, most = 1.5, round: [number, number] | null = null;
-    for (const h of w.runs ? [{ pos: w.hero, vel: w.vel }, w.runs] : [{ pos: w.hero, vel: w.vel }]) {
+    for (const h of a.spot.snug && !a.walk ? [] : w.runs ? [{ pos: w.hero, vel: w.vel }, w.runs] : [{ pos: w.hero, vel: w.vel }]) {
       if (Math.abs(h.pos.y - on.y) >= 2 || Math.hypot(a.pos.x - h.pos.x, a.pos.y - h.pos.y, a.pos.z - h.pos.z) >= 9) continue;
       const speed = Math.hypot(h.vel.x, h.vel.z);
       // the nearest they come in the next second, each going on as they are; who is quick looks farther ahead

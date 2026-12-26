@@ -7,8 +7,9 @@ import { fruit, greens } from './produce';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod', 'ice', 'block', 'half', 'chips', 'lion', 'cart'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod', 'broom', 'smoke', 'furled', 'ice', 'block', 'half', 'chips', 'lion', 'cart'] as const;
 export type Thing = (typeof THINGS)[number];
+/** it hangs from the left hand */ export const hung = (t: Thing): boolean => t === 'bag' || t === 'furled';
 export const onHead = (t: Thing): boolean => t === 'cut hat' || t === 'helmet';
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
@@ -48,6 +49,8 @@ function lion(): Bit[] {
   for (let j = 0; j < 7; j++) { const z0 = 0.3 - j * 0.3, z1 = z0 - 0.3, pos: number[] = []; for (let k = 0; k < N; k++) pos.push(...at(z0, k), ...at(z0, k + 1), ...at(z1, k), ...at(z0, k + 1), ...at(z1, k + 1), ...at(z1, k)); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); out.push(j % 2 ? { g, c: GILT, rough: 0.5 } : { g, c: [1, 1, 1], own: 1, rough: 0.7 }); for (const k of [0, N]) for (const z of [z0 - 0.08, z0 - 0.22]) { const [x, y] = at(z, k); out.push({ g: tuft(x!, y! + 0.02, z, Math.sign(x!) * 0.2, -1, 0, 0.2, 0.06), c: FUR, rough: 0.95 }); } }
   out.push({ g: tuft(0, 1.34, -1.78, 0, 1, -0.9, 0.46, 0.1), c: FUR, rough: 0.95 }); return out;
 }
+/** m, half of how thick a rope is by which something hangs: real ones are thinner, but at 10 m a dot of the picture is 1 cm wide, and baskets on ropes of 8 mm floated */
+const ROPE = 0.012;
 /** A porter's cart, loaded for the market: its bar before whoever pushes it (pose `push`), its front 2.7 m ahead of the ground between his feet, a paper lantern on a cane over it */
 function cart(): Bit[] {
   const PLANK = [hex(0x8a6238), hex(0x6f4c2b), hex(0x94703f)], out: Bit[] = [], box = (x: number, y: number, z: number, at: readonly [number, number, number]): THREE.BufferGeometry => new THREE.BoxGeometry(x, y, z).translate(...at);
@@ -61,7 +64,7 @@ function cart(): Bit[] {
   // sacks behind, baskets of greens and oranges before them
   out.push({ g: sack(0.23, 0.17, 0.3).translate(-0.24, 0.86, 1.3), c: hex(0xb8a27a), rough: 0.95 }, { g: sack(0.23, 0.17, 0.3).translate(0.25, 0.86, 1.32), c: hex(0xa48c62), rough: 0.95 }, { g: sack(0.24, 0.16, 0.29).translate(0.02, 1.15, 1.31), c: hex(0xc4b088), rough: 0.95 });
   for (const [x, z, what] of [[-0.25, 1.88, 0], [0.25, 1.9, 1], [-0.24, 2.38, 1], [0.25, 2.38, 0]] as const) out.push({ g: new THREE.CylinderGeometry(0.225, 0.17, 0.26, 14, 1).translate(x, 0.815, z), c: hex(0xa07a44) }, ...(what ? laid(fruit('orange', 7, 0.21, 0.045, 2), x, 0.97, z) : [[0, 0], [0.12, 0.03], [-0.05, 0.12], [-0.12, -0.04], [0.04, -0.12]].flatMap(([a, b], i) => laid(greens(i + 21, 0.13), x + a!, i ? 0.95 : 0.99, z + b!, 0.8))));
-  out.push({ g: rod(0.014, 0.5, 0.7, 2.6, 0.5, 1.95, 2.72, 5), c: POLE }, { g: rod(0.004, 0.5, 1.95, 2.72, 0.5, 1.84, 2.78, 3), c: IRON }, { g: new THREE.SphereGeometry(0.15, 14, 9).scale(1, 0.95, 1).translate(0.5, 1.7, 2.78), c: hex(0xff7a30), glow: 0.9 });
+  out.push({ g: rod(0.014, 0.5, 0.7, 2.6, 0.5, 1.95, 2.72, 5), c: POLE }, { g: rod(ROPE, 0.5, 1.95, 2.72, 0.5, 1.84, 2.78, 4), c: IRON }, { g: new THREE.SphereGeometry(0.15, 14, 9).scale(1, 0.95, 1).translate(0.5, 1.7, 2.78), c: hex(0xff7a30), glow: 0.9 });
   return out;
 }
 /** a full soft bag: a ball pressed towards a box */
@@ -120,7 +123,7 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   pole: () => [
     ...[-3, -2, -1, 0, 1, 2].map((i): Bit => ({ g: rod(0.017, 0, -0.012 * (i / 3) ** 2 * 3, i * 0.26, 0, -0.012 * ((i + 1) / 3) ** 2 * 3, (i + 1) * 0.26, 6), c: POLE })),
     ...[-0.74, 0.74].flatMap((z): Bit[] => [
-      ...[0, 1, 2].map((i): Bit => { const a = (i / 3) * Math.PI * 2 + 0.4; return { g: rod(0.004, 0, -0.03, z, Math.sin(a) * 0.2, -0.72, z + Math.cos(a) * 0.2, 3), c: hex(0x5c4a30) }; }),
+      ...[0, 1, 2].map((i): Bit => { const a = (i / 3) * Math.PI * 2 + 0.4; return { g: rod(ROPE, 0, -0.03, z, Math.sin(a) * 0.2, -0.72, z + Math.cos(a) * 0.2, 4), c: hex(0x33281a) }; }),
       { g: new THREE.CylinderGeometry(0.215, 0.15, 0.2, 14, 1).translate(0, -0.8, z), c: hex(0xa07a44) }, { g: new THREE.TorusGeometry(0.213, 0.014, 5, 16).rotateX(Math.PI / 2).translate(0, -0.7, z), c: hex(0x8a6436) },
       { g: new THREE.CircleGeometry(0.205, 14).rotateX(-Math.PI / 2).translate(0, -0.696, z), c: hex(z > 0 ? 0x1c2a12 : 0x3a1c08) },
       ...(z > 0 ? [[0, 0], [0.12, 0.03], [-0.05, 0.12], [-0.12, -0.03], [0.04, -0.12]].flatMap(([x, d], i) => laid(greens(i + 1, 0.115), x!, i ? -0.725 : -0.69, z + d!, 0.8)) : laid(fruit('orange', 2, 0.205, 0.042), 0, -0.71, z)),
@@ -131,7 +134,7 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
     ...Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2; return { g: rod(0.0072, Math.sin(a) * 0.17, -0.5, Math.cos(a) * 0.17, Math.sin(a) * 0.17, -0.22, Math.cos(a) * 0.17, 3), c: BAR }; }),
     ...Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2; return { g: rod(0.0072, Math.sin(a) * 0.17, -0.22, Math.cos(a) * 0.17, Math.sin(a) * 0.035, -0.1, Math.cos(a) * 0.035, 3), c: BAR }; }),
     ...[-0.5, -0.36, -0.22].map((y) => ({ g: new THREE.TorusGeometry(0.172, 0.008, 4, 20).rotateX(Math.PI / 2).translate(0, y, 0), c: BAR })),
-    { g: new THREE.CylinderGeometry(0.174, 0.174, 0.034, 20).translate(0, -0.512, 0), c: BAR }, { g: rod(0.005, 0, -0.11, 0, 0, 0, 0, 4), c: IRON }, { g: rod(0.005, -0.16, -0.39, 0, 0.16, -0.39, 0, 4), c: BAR },
+    { g: new THREE.CylinderGeometry(0.174, 0.174, 0.034, 20).translate(0, -0.512, 0), c: BAR }, { g: rod(0.01, 0, -0.11, 0, 0, 0, 0, 4), c: IRON }, { g: rod(0.005, -0.16, -0.39, 0, 0.16, -0.39, 0, 4), c: BAR },
     { g: new THREE.SphereGeometry(0.036, 8, 6).scale(0.8, 1.3, 0.9).translate(0, -0.345, 0), c: hex(0xd9c61c) }, { g: new THREE.SphereGeometry(0.022, 7, 5).translate(0, -0.297, 0.01), c: hex(0xb8cc3a) },
   ],
   crate: () => [...slats(), ...load()],
@@ -143,6 +146,11 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   sack: () => [{ g: sack(0.145, 0.105, 0.31), c: hex(0xa08a62), rough: 0.95 }, { g: sack(0.148, 0.107, 0.055), c: hex(0x8c3b2a), rough: 0.95 }, { g: sack(0.05, 0.035, 0.05).translate(0.02, 0.01, 0.33), c: hex(0x8d7850), rough: 0.95 }],
   // a founder's iron, 2.2 m of it, held through both palms: the hind hand is at 0, a flat blade across its end
   rod: () => [{ g: rod(0.0125, 0, 0, -0.42, 0, 0, 1.76, 6), c: IRON, rough: 0.55 }, { g: new THREE.BoxGeometry(0.13, 0.05, 0.014).translate(0, -0.012, 1.765), c: IRON, rough: 0.7 }, { g: new THREE.TorusGeometry(0.03, 0.009, 4, 10).rotateY(Math.PI / 2).translate(0, 0, -0.448), c: IRON, rough: 0.55 }],
+  // an umbrella that is shut: the cloth wound round its stick, a strap round that, and its tip a hand over the ground
+  furled: () => [{ g: new THREE.CylinderGeometry(0.034, 0.014, 0.5, 8).translate(0, -0.33, 0), c: [0.8, 0.8, 0.8], own: 1, rough: 0.8 }, { g: new THREE.CylinderGeometry(0.036, 0.036, 0.03, 8).translate(0, -0.2, 0), c: [0.5, 0.5, 0.5], own: 1 }, { g: rod(0.007, 0, -0.66, 0, 0, -0.58, 0), c: IRON }, { g: rod(0.008, 0, -0.1, 0, 0, 0, 0), c: IRON }, { g: rod(0.015, 0, -0.03, 0, 0, 0.07, 0, 6), c: WOOD }],
+  // a broom of twigs on a stick: it lies as the rod does, from the upper hand down past the lower one
+  broom: () => [{ g: rod(0.013, 0, 0, -0.12, 0, 0, 0.92, 6), c: WOOD }, { g: new THREE.CylinderGeometry(0.03, 0.12, 0.4, 9).scale(1, 1, 0.55).rotateX(-Math.PI / 2).translate(0, 0, 1.1), c: hex(0x9a7c46), rough: 1 }, { g: new THREE.TorusGeometry(0.032, 0.008, 4, 10).translate(0, 0, 0.93), c: hex(0x7a2f24) }],
+  smoke: () => [{ g: rod(0.0045, 0, 0, 0, 0, 0, 0.07, 5), c: [0.8, 0.78, 0.72] }, { g: rod(0.005, 0, 0, 0.07, 0, 0, 0.079, 5), c: hex(0xff6a24), glow: 1 }],
   // ice: a block on a board before the belly, wrapped in jute below; the same on the floor before whoever breaks it, whole and half; and a small tub full of pieces
   ice: () => [{ g: new THREE.BoxGeometry(0.5, 0.022, 0.3), c: hex(0x76522e) }, ...jagged(0.44, 0.22, 0.25, 0.012), { g: sack(0.235, 0.05, 0.14).translate(0, 0.045, 0), c: hex(0x8f7c58), rough: 0.95 }],
   block: () => [...jagged(0.46, 0.3, 0.3, 0, 1.35), ...bits(9, 1.35, 0.42)],
@@ -176,7 +184,7 @@ export class Things {
   /** `most`: of one kind */
   constructor(private readonly most = 60) {
     this.kinds = THINGS.map((name) => {
-      const data = new Float32Array(most * STRIDE), buf = new THREE.InstancedInterleavedBuffer(data, STRIDE, 1).setUsage(THREE.DynamicDrawUsage) as THREE.InstancedInterleavedBuffer, geo = geometry(name);
+      /* (not marked DynamicDrawUsage: three then sends all of it, empty seats too, again in each pass; `end` says what changed) */ const data = new Float32Array(most * STRIDE), buf = new THREE.InstancedInterleavedBuffer(data, STRIDE, 1), geo = geometry(name);
       ['iX', 'iY', 'iZ', 'iOwn'].forEach((at, i) => geo.setAttribute(at, new THREE.InterleavedBufferAttribute(buf, 4, i * 4))); geo.instanceCount = 0;
       return { data, buf, geo, n: 0 };
     });
@@ -208,7 +216,7 @@ export class Things {
   }
   /** in the hands of somebody whose pose is known (their feet at x, y, z), or of somebody far off, where the hands are as good as guessed */
   held(t: Thing, doll: Doll | null, x: number, y: number, z: number, facing: number, tall: number, own: RGB, /** of somebody far off: where the left hand is, or the crown of the head */ hand?: THREE.Vector3): void {
-    place(t, doll, tall, _p, _q); if (hand && (t === 'bag' || onHead(t))) _p.copy(hand);
+    place(t, doll, tall, _p, _q); if (hand && (hung(t) || onHead(t))) _p.copy(hand);
     _p.applyAxisAngle(Y, facing); _p.x += x; _p.y += y; _p.z += z;
     // (a small person's umbrella is a little smaller, and no higher over the head)
     this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, t === 'umbrella' ? Math.min(1, tall / 1.7) : 1);
@@ -237,11 +245,13 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
     case 'pole': p.copy(w('armR', -0.19, 1.36, 0)); p.x += 0.025; p.y += 0.075; q.setFromEuler(_e.set(-0.04, 0.05, 0)); return;
     case 'cage': p.copy(w('handL', 0.36, 0.8, 0.1)); p.y -= 0.07; p.x += 0.05; return;
     case 'bag': p.copy(w('handL', 0.24, 0.76, 0.03)); p.y -= 0.06; return;
+    case 'furled': p.copy(w('handL', 0.24, 0.76, 0.03)); p.y -= 0.03; q.setFromEuler(_e.set(-0.2, 0, 0.05)); return;
     case 'fan': p.copy(w('handR', -0.1, 1.2, 0.27)); if (d) p.addScaledVector(along('R'), 0.07); q.setFromEuler(_e.set(-0.35, 0.3, 0.5)); return;
     case 'phone': p.copy(w('handR', -0.06, 1.16, 0.3)); p.y += 0.07; p.z += 0.03; q.setFromEuler(_e.set(0.45, 0, 0)); return;
     case 'sword': p.copy(w('hips', 0, 0.98, 0)); p.x += 0.19 * k; p.y += 0.03; p.z += 0.02; q.setFromEuler(_e.set(-0.98, 0.1, 0)); return;
     case 'crate': case 'ice': case 'chips': p.copy(w('handL', 0.2, 0.93, 0.3)); if (d) p.add(d.wp[d.rig.id.handR]).multiplyScalar(0.5); else p.x = 0; p.y += 0.01; p.z += 0.07; return;
-    case 'rod': { const to = _far.copy(w('handL', 0.03, 0.86, 0.52)); if (d) to.addScaledVector(along('L'), 0.07); p.copy(w('handR', -0.17, 1.05, 0.1)); if (d) p.addScaledVector(along('R'), 0.07); q.setFromUnitVectors(Z, to.sub(p).normalize()); return; }
+    case 'smoke': p.copy(w('handR', -0.2, 1.02, 0.17)); if (d) p.addScaledVector(along('R'), 0.085); p.z += 0.015; q.setFromEuler(_e.set(-0.25, 0.25, 0)); return;
+    case 'rod': case 'broom': { const to = _far.copy(w('handL', 0.03, 0.86, 0.52)); if (d) to.addScaledVector(along('L'), 0.07); p.copy(w('handR', -0.17, 1.05, 0.1)); if (d) p.addScaledVector(along('R'), 0.07); q.setFromUnitVectors(Z, to.sub(p).normalize()); return; }
     case 'tub': case 'stand': case 'block': case 'half': case 'lion': case 'cart': p.set(0, 0, 0); return;
     // (as high over the head's joint as the street's own hats: hero/garments.ts, hat)
     case 'cut hat': case 'helmet': {

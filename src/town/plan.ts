@@ -9,7 +9,7 @@ import type { Flock, Kite, Lane } from './spots';
 import type { Piece } from './props';
 
 export interface Sound { id: SfxId; every: number; volume: number; pitch?: number; reach: number; /** struck so many times in a row, s apart */ beat?: readonly number[] }
-export interface Spot { x: number; y: number; z: number; /** waves to the hero as soon as he is in sight */ greets?: boolean; /** forward is (sin, cos), as the hero's */ face: number; kind: 'vendor' | 'customer' | 'sit' | 'stand'; /** what they sit on, over the floor (m; 0.46 if it does not say) */ seat?: number; dry: boolean; /** something to look at from here, always */ see?: Vec; /** what is done here, if anything */ act?: { name: HeroActionName; every: number }; /** and what the hands are at */ job?: Job }
+export interface Spot { x: number; y: number; z: number; /** waves to the hero as soon as he is in sight */ greets?: boolean; /** in a small room: they keep their place when he comes by, for there is no other */ snug?: true; /** forward is (sin, cos), as the hero's */ face: number; kind: 'vendor' | 'customer' | 'sit' | 'stand'; /** what they sit on, over the floor (m; 0.46 if it does not say) */ seat?: number; dry: boolean; /** something to look at from here, always */ see?: Vec; /** what is done here, if anything */ act?: { name: HeroActionName; every: number }; /** and what the hands are at */ job?: Job }
 export interface Stall { x: number; y: number; z: number; /** out from the back */ face: number; seed: number }
 /** a way somebody walks: x, y, z and the metres walked so far, for every point */
 export interface Walk { pts: Float32Array; length: number }
@@ -20,6 +20,10 @@ export interface Resident {
   kind?: Kind;
   /** in their hands on the way */
   carries?: Job;
+  /** m: thinks and steps aside only so near him; farther off the clock alone moves them, as it does everybody beyond the crowd's own reach */
+  wakes?: number;
+  /** 0 to 1: how much lamplight falls where they stand or walk; left out: enough. Whoever is far off in the dark is not drawn (crowd.ts, LIT) */
+  lit?: number;
   /** s into their day when it begins; else it is anywhere */
   from?: number;
   /** m/s on an ordinary day */

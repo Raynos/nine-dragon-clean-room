@@ -36,7 +36,7 @@ export function farFigure(rig: Rig, o: Wanted): ReturnType<typeof partsOf> {
   const apron = o.tied ? [0.6, 0.57, 0.5] : out.apron?.col, ys = [hem, hem + 0.028 * s, ...(hem < hip - 0.2 * s ? [mix(hem, hip, 0.5)] : []), Math.max(hip, hem + 0.06 * s), yb, B.chestY, M.shY - 0.03 * s, M.shY + 0.03 * s, top];
   g.tube(ys.map(at), 12, {
     mat: MAT.cloth, skin: trunk,
-    col: (r, i, a, to) => { const c: RGB = apron && Math.cos(a) > 0.45 && r.c.y < B.chestY + 0.02 ? apron : i === 0 && !plain ? coat.trim : coat.col, k = i === 0 ? 0.8 : 1; to[0] = c[0] * k; to[1] = c[1] * k; to[2] = c[2] * k; },
+    col: (r, i, a, to) => { const c: RGB = apron && Math.cos(a) > 0.45 && r.c.y < B.chestY + 0.02 ? apron : o.skirted && r.c.y < yb - 0.01 * s ? out.trousers : i === 0 && !plain ? coat.trim : coat.col, k = i === 0 ? 0.8 : 1; to[0] = c[0] * k; to[1] = c[1] * k; to[2] = c[2] * k; },
   });
   if (coat.belt && !plain) g.tube([-0.03, 0.03].map((y) => coatRing(B, yb + y * s, 0.024 * s)), 10, { mat: MAT.leather, skin: trunk, col: paint(coat.belt) });
   // (under a short shirt the trousers' seat shows)

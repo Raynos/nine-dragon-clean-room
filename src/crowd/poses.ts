@@ -5,7 +5,7 @@ import type { Doll } from '../town/jobs';
 
 /** proud: the cage, the chin up and the eyes on what goes on at the side. over: far across a counter for the thing at the back. leads, led: a woman's left hand and a child's right.
  * pole: two baskets on a shoulder pole. tells, hears: two who talk as they walk, she on his right. eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. fan: the left hand on the hip. behind: the hands clasped behind the back. shades: a hand over the eyes. points: at something on the counter. listen and talk: two who have stopped */
-export type Pose = /** walks behind a loaded cart (things.ts), both hands on its bar */ 'cart' | /** puts a paper on a wall 0.65 m ahead: holds it with the left, strokes it flat with the right, twice, and looks whether it stays */ 'pastes' | /** laughs: throws the head back, a hand on the belly, and bends over it */ 'laughs' | /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
+export type Pose = /** sweeps the ground before the feet from side to side (thing `broom`) */ 'sweeps' | /** a cigarette in the right hand: to the mouth now and then, the head goes back a little after it (thing `smoke`) */ 'smokes' | /** walks behind a loaded cart (things.ts), both hands on its bar */ 'cart' | /** puts a paper on a wall 0.65 m ahead: holds it with the left, strokes it flat with the right, twice, and looks whether it stays */ 'pastes' | /** laughs: throws the head back, a hand on the belly, and bends over it */ 'laughs' | /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
 
 const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
@@ -47,7 +47,7 @@ function roll(d: Doll, bone: string, by: number): void {
 }
 /** Whoever stands has their weight on one leg, and now and then changes it; between the two they stand on both for a moment. Before carry().
  * Some poses have a stance of their own */
-const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'wash', 'push', 'over', 'points', 'pressed', 'winds', 'startled', 'grips', 'shields', 'plays', 'sill', 'chats', 'sack', 'scolds', 'flings', 'scolds under', 'rakes', 'laughs', 'pastes']);
+const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'wash', 'push', 'over', 'points', 'pressed', 'winds', 'startled', 'grips', 'shields', 'plays', 'sill', 'chats', 'sack', 'scolds', 'flings', 'scolds under', 'rakes', 'laughs', 'pastes', 'sweeps', 'smokes']);
 export function stance(d: Doll, habit: number, t: number, pose: Pose | Bend | null): void {
   if (typeof pose === 'function' || (pose && STANDS.has(pose))) return;
   const w = Math.max(-1, Math.min(1, 2.6 * Math.sin(t * (0.19 + 0.1 * habit) + habit * 40))), much = 0.7 + 0.45 * ((habit * 5.1) % 1);
@@ -221,7 +221,7 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     case 'cage': d.arm('L', [0.4, -1, 0.05 + 0.02 * s(t * 1.9)], [0.3, -1, 0.3 + 0.02 * s(t * 1.9)]); return;
     // a crate on the forearms, held against the belly: the back leans away from it
     case 'cart': tip(d, 'spine', 0.24); d.solve(); tip(d, 'chest', 0.1); d.solve(); tip(d, 'neck', -0.14); d.solve(); tip(d, 'head', -0.1, 0.18 * s(t * 0.4)); d.solve(); hand(d, 'L', 0.21, 0.97, 0.6, 0.6); hand(d, 'R', -0.21, 0.97, 0.6, 0.6); return;
-    case 'crate': tip(d, 'spine', -0.06); d.solve(); tip(d, 'chest', -0.03); d.solve(); tip(d, 'neck', 0.12); d.solve(); hand(d, 'L', 0.2, 0.93 * tall, 0.3, 0.5, 0.6); hand(d, 'R', -0.2, 0.93 * tall, 0.3, 0.5, 0.6); return;
+    case 'crate': tip(d, 'spine', -0.06); d.solve(); tip(d, 'chest', -0.03); d.solve(); tip(d, 'neck', 0.12); d.solve(); hand(d, 'L', 0.2, 0.81 * tall, 0.3, 0.5, 0.6); hand(d, 'R', -0.2, 0.81 * tall, 0.3, 0.5, 0.6); return;
     // back against a wall, as far as it goes: the shoulders up, both hands before the chest, the head drawn in
     case 'pressed': {
       const breath = s(t * 1.7) * 0.012, id = rig.id; d.hips.z -= 0.07; d.hips.y -= 0.02 * tall; d.solve(); tip(d, 'spine', -0.09); d.solve(); tip(d, 'chest', 0.05 + breath); d.solve(); roll(d, 'clavL', 0.16); roll(d, 'clavR', -0.16); d.solve(); tip(d, 'neck', 0.12); d.solve(); tip(d, 'head', -0.1, 0.08 * s(t * 0.5)); d.solve();
@@ -284,6 +284,17 @@ export function bend(d: Doll, pose: Pose, t: number): void {
       d.hips.y -= 0.05 * tall; d.hips.z += 0.02 + 0.09 * out; d.solve(); feet(d, { L: [0.12, 0, 0.3 * tall, 0], R: [-0.14, 0.02, -0.24 * tall, 0.2 + 0.15 * out] });
       tip(d, 'spine', 0.2 + 0.1 * out, -0.16); d.solve(); tip(d, 'chest', 0.12, -0.1); d.solve(); tip(d, 'neck', 0.05, 0.1); d.solve(); tip(d, 'head', 0.03, 0.14 + side); d.solve();
       hand(d, 'R', -0.17, (1.03 - 0.4 * go) * tall, 0.05 + go, 0.8, 0.8); hand(d, 'L', 0.0 + side, (0.86 - 0.4 * go) * tall, 0.44 + go, 0.5); return;
+    }
+    case 'sweeps': {
+      // (three or four strokes to the left, each a little farther, then a look at what is left; never twice in the same time)
+      const go = s(t * 2.3) * (0.55 + 0.45 * s(t * 0.41)), rest = ease((s(t * 0.23) - 0.72) / 0.15), k = go * (1 - rest);
+      tip(d, 'spine', 0.2, 0.16 * k); d.solve(); tip(d, 'chest', 0.12, 0.12 * k); d.solve(); tip(d, 'neck', 0.08); d.solve(); tip(d, 'head', 0.12 - 0.2 * rest, 0.1 * k); d.solve();
+      hand(d, 'R', -0.12 + 0.07 * k, 1.1 * tall, 0.2, 0.8, 0.6); hand(d, 'L', 0.05 + 0.2 * k, 0.86 * tall, 0.36, 0.6); return;
+    }
+    case 'smokes': {
+      const u = t % 7.3, up = ease((u - 0.4) / 0.7) * (1 - ease((u - 2.3) / 0.8)), out = ease((u - 2.7) / 0.5) * (1 - ease((u - 4.4) / 0.9));
+      lean(d, 'L', 0.9, 0.14); tip(d, 'chest', 0.02 - 0.04 * out); d.solve(); tip(d, 'head', 0.03 - 0.17 * out, 0.12 * s(t * 0.31)); d.solve();
+      hand(d, 'R', -0.21 + 0.17 * up, (1.02 + 0.47 * up) * tall, 0.17 - 0.02 * up, 1, 0.5); hand(d, 'L', 0.02, 1.07 * tall, 0.17, 1, 0.4); return;
     }
     case 'laughs': {
       // (back with the head, then down over the hand, and the shoulders shake all the time; once in a while he gets his breath)
