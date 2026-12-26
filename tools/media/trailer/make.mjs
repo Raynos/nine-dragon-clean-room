@@ -23,7 +23,7 @@
 //   <file>.mp4         the master: 1080p, sound
 //   <file>-poster.jpg  the master's poster (the edit's `poster` beat)
 //   <file>-web.mp4     1080p, sound, small enough for a website
-//   <file>-loop.mp4    720p, silent, the shots before the title card only
+//   <file>-loop.mp4    720p, silent, the shots before the title card only (as long as floors.json says)
 // The size caps are floors.json's (trailers.files, `maxMB`).
 //
 // Nothing in --out changes until the review passes and every file is under
@@ -99,7 +99,8 @@ const copies = (master) => {
   });
   console.log('\n== the web copy and the loop');
   copy(WEB, E.secs, E.total, '', ['-map', '0:a:0', '-c:a', 'copy'], 260e3);
-  copy(LOOP, E.card, E.cardFrame, 'scale=1280:720:flags=lanczos', ['-an'], 0);
+  const loop = Math.min(E.card, FILES[LOOP]?.secs ?? E.card);
+  copy(LOOP, loop, Math.round(loop * E.fps), 'scale=1280:720:flags=lanczos', ['-an'], 0);
 };
 /** move the finished files into --out: all of them, or none */
 const publish = (names) => {
