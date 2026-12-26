@@ -22,7 +22,8 @@ import { joined, Near } from '../../../things/near';
 import { RINGS, ringThings, type Own, type Placed } from '../../../things/ring';
 import { OPEN_BACK, THIN_BACK } from '../../../things/turned';
 import { airBox, crates, drum, flag, line, washing } from '../../../things/small';
-import { booth, stall } from '../../../things/stall';
+import { booth, stall, tentDye } from '../../../things/stall';
+import { HIGH, laid, LEFT, left, SORTS, tableTops } from '../../../things/tabletop';
 import { paints, type Painter, type Part, type Site } from '../painted';
 
 /** m from the eye: up to here the near form, the middle one, the far one. A phone sees each this much sooner end */
@@ -36,6 +37,9 @@ const STREET = (back: boolean): Cut => ({ near: 10, alike: 30, middle: 50, l: [1
 const OWN: Record<Own, Cut> = {
   /* (nothing hangs at its back: turned.ts) */ 'open stall': STREET(false),
   'crate stack': { far2: 'box', bright: 0.35, near: 9, middle: 34, far: 90, h: 0.84, l: [0.48], w: [0.4], form: (l, w, seed, level) => crates(l, 0.84, w, seed, level) },
+  // (only in the mesh of what is beside him, so none of it is a draw: farther off the tables are bare. White stays white)
+  'on a table': { bright: 0.235, near: 12, middle: 12, far: 12, h: HIGH, many: [SORTS, 1], l: [0.58, 0.78], w: [0.7], form: (_, w, seed, level) => laid(w, seed, level) },
+  'left on a table': { bright: 0.235, near: 12, middle: 12, far: 12, h: HIGH, many: [LEFT, 1], l: [0.58, 0.78], w: [0.7], form: (_, __, seed, level) => left(seed, level) },
   line: { far2: 'box', near: 8, middle: 8, far: 60, h: 0.02, many: [1, 1], l: [4], w: [0.02], form: (l, w, _, level) => line(l, 0.02, w, level) },
 };
 const CUTS: Partial<Record<Kind, Cut>> = {
@@ -111,7 +115,7 @@ export class Things implements Painter {
   private puts(p: Placed): void {
     const [kind, cut] = cutOf(p), far = this.formOf(p, 2), first = this.formOf(p, 1), middle = first === NONE ? far : first, same = cut.alike ? this.formOf(p, 1, true) : middle, at = new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y, p.z), p.rot ? new THREE.Quaternion(p.rot.x, p.rot.y, p.rot.z, p.rot.w) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.yaw), new THREE.Vector3(p.l, cut.h ? p.h : 1, THIN.has(kind) ? 1 : p.w));
     // (a stall's own box is its counter, and its roof has a paint of its own)
-    /* Of a striped one, cream and a dye, the dye */ const roofs = p.dyes.filter((_, i) => p.boxes[i]!.paint?.as === 30 && p.boxes[i]!.hy < 0.1), strong = (hex: number): number => { const c = [hex >> 16, (hex >> 8) & 255, hex & 255]; return Math.max(...c) - Math.min(...c); }, over = roofs.reduce((a, b) => (strong(b) > strong(a) ? b : a), roofs[0] ?? p.tint), own = (p.no * 37) % 41 / 100, shade = 0.8 + own, sells = SELLS.has(p.kind) ? sellsAt(p.no, p.kind) : undefined, burns = !sells ? 0 : shinesThrough(p.no, p.kind) || (THIN_BACK && p.kind === 'street stall' && OPEN_BACK.has(p.no)) ? THROUGH : 0.8 + own, dye = faded(dyeOf(over, shade * 1.15)), tin = dyeOf(p.tint, shade * 5 * (cut.bright ?? 1)), /* (more than twice its scan no corner can say: near.ts) */ most = Math.max(1, Math.max(tin.r, tin.g, tin.b) / 1.6), sold = sells ? TRADES[sells] : dye.toArray();
+    /* Of a striped one, cream and a dye, the dye */ const roofs = p.dyes.filter((_, i) => p.boxes[i]!.paint?.as === 30 && p.boxes[i]!.hy < 0.1), strong = (hex: number): number => { const c = [hex >> 16, (hex >> 8) & 255, hex & 255]; return Math.max(...c) - Math.min(...c); }, over = roofs.reduce((a, b) => (strong(b) > strong(a) ? b : a), roofs[0] ?? p.tint), cloth = p.kind === 'tent' ? tentDye(p.no, over) : over, own = (p.no * 37) % 41 / 100, shade = 0.8 + own, sells = SELLS.has(p.kind) ? sellsAt(p.no, p.kind) : undefined, burns = !sells ? 0 : shinesThrough(p.no, p.kind) || (THIN_BACK && p.kind === 'street stall' && OPEN_BACK.has(p.no)) ? THROUGH : 0.8 + own, dye = faded(dyeOf(cloth, shade * 1.15)), tin = dyeOf(p.tint, shade * 5 * (cut.bright ?? 1)), /* (more than twice its scan no corner can say: near.ts) */ most = Math.max(1, Math.max(tin.r, tin.g, tin.b) / 1.6), sold = sells ? TRADES[sells] : dye.toArray();
     for (const k of ['r', 'g', 'b'] as const) { dye[k] = stepped(dye[k]); tin[k] /= most; } const is = middle.cloth >= 0 || far.cloth >= 0;
     const t: Thing = { p, x: p.x, y: p.y, z: p.z, near: cut.near ?? ENDS[0], alike: cut.alike ?? Infinity, middle: cut.middle ?? ENDS[1], far: cut.far ?? ENDS[2], at, cloth: is ? this.cloth.stand(at, dye, says(burns, sells ? NAMES.indexOf(sells) + 1 : 0)) : -1, solid: is ? -1 : this.solid.stand(at, tin), forms: [middle, far], plain: same === NONE ? middle : same, is: -1, there: false, dyes: { cloth: new THREE.Vector4(dye.r, dye.g, dye.b, burns), goods: new THREE.Vector4(sold[0], sold[1], sold[2], burns), tin: new THREE.Vector4(tin.r, tin.g, tin.b, 0) }, size: null }, sq = this.square(p.x, p.z), l = this.squares.get(sq); this.by.set(p.no, t); if (l) l.push(t); else this.squares.set(sq, [t]);
   }
@@ -175,5 +179,5 @@ export class Things implements Painter {
 export default paints({
   kinds: Object.keys(CUTS) as Kind[],
   // (no phone gets any of it yet: its tab has no memory to spare. There the plain boxes stay)
-  opens: async (site) => { if (site.phone) throw new Error('not for a phone yet'); const sheets = await awningSheets(), burns = uniform(BURNS), trades = NAMES.map((t) => TRADES[t]), tin = scanMaterial(site.wear.scans, site.wear.dirt, weather()), close = scanMaterial(site.wear.scans, site.wear.dirt, weather(), { mirror: undefined }), things = new Things(site, { cloth: clothSkin(sheets, burns, trades), solid: tin, nearCloth: clothSkin(sheets, burns, trades, true), nearSolid: close }); givesWay(close); things.stands(RINGS, ringThings().filter((p) => p.kind !== 'sign')); return things; },
+  opens: async (site) => { if (site.phone) throw new Error('not for a phone yet'); const sheets = await awningSheets(), burns = uniform(BURNS), trades = NAMES.map((t) => TRADES[t]), tin = scanMaterial(site.wear.scans, site.wear.dirt, weather()), close = scanMaterial(site.wear.scans, site.wear.dirt, weather(), { mirror: undefined }), things = new Things(site, { cloth: clothSkin(sheets, burns, trades), solid: tin, nearCloth: clothSkin(sheets, burns, trades, true), nearSolid: close }); givesWay(close); things.stands(RINGS, [...ringThings().filter((p) => p.kind !== 'sign'), ...tableTops()]); return things; },
 });
