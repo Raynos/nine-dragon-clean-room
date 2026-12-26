@@ -8,6 +8,7 @@ import { angDiff, Rng, TAU } from '../core/rng';
 import { FOES, type KindId } from '../foes/data';
 import { PERKS } from '../game/items';
 import { Dens, type Den } from '../foes/dens';
+import { Reach } from '../foes/reach';
 import { Foe } from '../foes/foe';
 import type { Nav } from '../foes/nav';
 import type { MoveLayer } from '../moves/layer';
@@ -74,6 +75,7 @@ export class Fight {
   readonly train = new TrainFight(this);
   readonly shots: Shots;
   readonly dens: Dens;
+  /** whoever was sent and finds no way to him */ private readonly reach = new Reach(this);
   /** whoever in it has a name */
   readonly boss: Boss;
   /** what the bosses have taught him (src/moves/); none: he fights as he always did */
@@ -154,6 +156,7 @@ export class Fight {
 
     this.dens.tick();
     for (const f of [...this.foes]) if (!this.hold.waits(f)) f.tick();
+    this.reach.tick();
     if (!this.shield) this.director.grant(this.time, this.fighter.level, (foe, a, at) => foe.begin(a, at), (foe) => !!foe.kind.hops || this.inView(foe)); // (who hops on the beat cannot wait for anybody)
     this.boss.tick(() => PRESSES.some((a) => c.consume(a, 0.1)));
     this.shots.tick();

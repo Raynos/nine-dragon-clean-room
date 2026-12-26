@@ -308,6 +308,21 @@ export class Foe {
   }
   /** looks up there, its guard down: the first blow tells */
   gaping: { at: Vec; left: number } | null = null;
+  // what reach.ts asks of a man who finds no way to the hero, and does with him
+  /** he was sent to fight by hand and foot, and nobody needs him in particular: no boss, nobody with a name */
+  get comesAfter(): boolean { return this.committed && this.awake && this.open && !this.gone && !this.raid && !this.perched && !this.post && !this.line && this.rank === 'common' && !this.waitsForGround; }
+  /** what he is about: he knows no way to the hero; he has one and is on it; he is at him, or strikes; or he can do nothing just now */
+  get seeks(): 'none' | 'goes' | 'there' | 'busy' {
+    const { st } = this, h = this.fight.heroGround; if (st !== 'attack' && st !== 'fight') return 'busy'; if (st === 'fight' && this.noWay > 0) return 'none'; if (st === 'fight' && this.way) return 'goes';
+    /* (a man on the floor above struck down at him for a minute, three metres over his head: that is not being there) */ return (Math.abs(h.y - this.pos.y) < 1.5 && (st === 'fight' ? /* (he stands off because he means to: another's turn, his own plan) */ true : flat(this.pos, h) < 3 || this.walkable)) || (this.throws(h) && this.sees()) ? 'there' : 'none';
+  }
+  /** how much of his way there is still before him (m); without one: no end */
+  get wayLeft(): number { return this.way ? pathLength(this.pos, this.way) : Infinity; }
+  /** he stands there now, with the health he has */
+  stands(at: Vec): void { this.cancelRoute(); this.cancel('fight'); this.stays(at); this.home = { ...at }; this.wayTo = null; this.wayT = this.noWay = 0; }
+  /** he has run off: nobody beat him, and the fight goes on without him */
+  runsOff(): void { this.ran = true; this.die('lost', false); this.fight.remove(this); }
+  private ran = false;
   /** off to there, out of it */
   leave(to: Vec): void { this.sparWith(null); this.home = { ...to }; this.awake = false; this.way = null; this.enter('home'); }
   private tickSpar(s: { with: Foe; rest: number }): void {
@@ -1078,7 +1093,7 @@ export class Foe {
   /** he is not there yet: his ground isn't */ get waitsForGround(): boolean { return this.early >= 0; }
   /** A mission's man (sent for this fight, of no gang) whom the ground let fall before anybody struck him: a page opened straight in his fight puts him in before the floor or the ways are there.
    *  He counted as lost, and the fight had no end: Brother Shek, 24 December 2026. A side story's men have a gang and their own rule (zone/stories/band.ts) */
-  private get tooEarly(): boolean { return this.committed && !this.den && !this.boss && !this.raid && !this.thrown && this.hurtAt === -Infinity; }
+  private get tooEarly(): boolean { return !this.ran && this.committed && !this.den && !this.boss && !this.raid && !this.thrown && this.hurtAt === -Infinity; }
   private stays(at: Vec): void {
     Object.assign(this.pos, at); this.vel.x = this.vel.y = this.vel.z = 0; this.want.speed = 0; this.grounded = false; this.peak = at.y; this.way = null; this.fight.phys.teleport(this.cap, at.x, at.y + BODY_C, at.z);
   }
