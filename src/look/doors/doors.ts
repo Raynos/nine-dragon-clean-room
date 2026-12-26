@@ -31,6 +31,10 @@ export function doorPlan(seed: number, open: boolean): DoorPlan {
   return { open, frame: at(FRAMES, 3), leaf: at(LEAVES, 5), veil: at(VEILS, 2), bar: at(BARS, 3), lamp: at(LAMPS, 3), hood: at(HOODS, 5), step: at(STEPS, 4), mend: at(MENDS, 3), odd: at(ODDS, 7), paint: at(PAINTS, 4), under: at(PAINTS, 7), light: pick(r, LIGHTS), left: r() < .5, number: 1 + Math.floor(r() * 98) };
 }
 const tilted = (s: Shape, where: V3, degrees: number, draw: () => void): void => s.at(where, 0, draw, new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), degrees * Math.PI / 180));
+/** what leans on the wall behind it: turned sideways, and back by eight degrees, so that from .14 m out its head at .7 to .9 m touches the wall */
+const leaning = (s: Shape, where: V3, degrees: number, draw: () => void): void => s.at(where, 0, draw, new THREE.Quaternion().setFromEuler(new THREE.Euler(-8 * Math.PI / 180, 0, degrees * Math.PI / 180)));
+/** (a pale umbrella by a dark wall reads as a spindle) */
+const DEEP = CLOTHS.filter((c) => Math.max(...c) - Math.min(...c) > .12 && c[2] < .2 || c[2] > c[0]);
 const small = (s: Shape): boolean => least(s) > .1;
 
 /** Where a swinging piece stands: hung from its upper edge, never still, never far. */
@@ -153,7 +157,7 @@ function mend(s: Shape, k: DoorPlan, r: Dice, w: number, h: number): void {
 function odd(s: Shape, k: DoorPlan, r: Dice, w: number, h: number): void {
   if (small(s)) return; const a = k.left ? -1 : 1, x = a * (w + .34), z = .2, dead = !k.open && (k.odd === 'radio' || k.odd === 'incense'); // (nothing glows at a shut door)
   switch (dead ? 'letters' : k.odd) {
-    case 'umbrella': tilted(s, [x, 0, .14], a * 9, () => { turned(s, [0, .08, 0], [[.006, 0], [.03, .3], [.045, .6], [.01, .68]], dyed(pick(r, CLOTHS), { wet: .8 }), 8); s.tube([[0, .7, 0], [0, .86, 0], [.03, .9, 0], [.055, .86, 0]], .011, WOOD, 6); s.tube([[0, 0, 0], [0, .1, 0]], .006, INOX, 4); }); break;
+    case 'umbrella': leaning(s, [x, 0, .14], a * 9, () => { turned(s, [0, .08, 0], [[.006, 0], [.03, .3], [.045, .6], [.01, .68]], dyed(pick(r, DEEP), { wet: .8 }), 8); s.tube([[0, .7, 0], [0, .86, 0], [.03, .9, 0], [.055, .86, 0]], .011, WOOD, 6); s.tube([[0, 0, 0], [0, .1, 0]], .006, INOX, 4); }); break;
     case 'shoes': shoe(s, [x, .002, .26], dyed([.05, .03, .02], { wet: .5 }), 80, true); shoe(s, [x + a * .24, .002, .22], dyed([.35, .04, .05]), 100, true); break;
     case 'bird cage': { const X = a * (w + .3), y = 1.95; s.tube([[X, y + .5, 0], [X, y + .52, .22]], .01, DARK, 5); s.at([X, y, .24], 0, () => { can(s, [0, 0, 0], .13, .02, PALE, 14); for (let i = 0; i < 12; i++) { const q = i / 12 * 6.283; s.tube([[Math.cos(q) * .125, .02, Math.sin(q) * .125], [Math.cos(q) * .125, .24, Math.sin(q) * .125], [Math.cos(q) * .07, .34, Math.sin(q) * .07], [0, .37, 0]], .003, PALE, 3); } soft(s, [.01, .1, 0], [.11, .07, .06], plain([.6, .42, .04]), 1, 8); s.tube([[-.12, .1, 0], [.12, .1, 0]], .004, WOOD, 4); s.tube([[0, .37, 0], [0, .52, -.02]], .004, DARK, 4); }); break; }
     case 'broom': tilted(s, [x, 0, .12], a * 7, () => { s.tube([[0, .3, 0], [0, 1.45, 0]], .013, PALE, 6, true); turned(s, [0, .02, 0], [[.13, 0], [.09, .16], [.03, .3]], dyed([.3, .2, .08]), 9); }); break;

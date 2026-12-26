@@ -43,4 +43,11 @@ describe('doorways', () => {
     for (const n of seeds) for (const d of [1, 2, 3]) expect(same(doorPlan(n, true), doorPlan(n + d, true)), `${n} and ${n + d}`).toBeLessThan(4);
     expect(same(doorPlan(5, true), doorPlan(5, true))).toBe(10); // the measure does see a copy
   });
+  it('leans the umbrella on the wall, not in it and not free of it', () => {
+    const of = (odd: DoorPlan['odd']): number[] => { const s = new Shape(); doorway(s, { seed: 5, open: false, wide: 1.2, plan: { odd, mend: 'patch', left: false, lamp: 'bulb' } }); return [...s.build().getAttribute('position').array]; };
+    const all = of('umbrella'), bare = new Set<string>(), key = (q: number[]): string => q.map((v) => v.toFixed(4)).join(); const other = of('cat'); for (let i = 0; i < other.length; i += 3) bare.add(key(other.slice(i, i + 3)));
+    const own: number[][] = []; for (let i = 0; i < all.length; i += 3) { const q = all.slice(i, i + 3); if (!bare.has(key(q))) own.push(q); }
+    const high = own.filter((q) => q[1]! > .6), low = own.filter((q) => q[1]! < .08); expect(high.length).toBeGreaterThan(8); expect(low.length).toBeGreaterThan(2);
+    const back = Math.min(...high.map((q) => q[2]!)); expect(back).toBeGreaterThan(-.006); expect(back).toBeLessThan(.012); for (const q of low) expect(q[2]).toBeGreaterThan(.1);
+  });
 });
