@@ -23,6 +23,10 @@ import { RINGS, ringThings, type Own, type Placed } from '../../../things/ring';
 import { OPEN_BACK, THIN_BACK } from '../../../things/turned';
 import { airBox, crates, drum, flag, line, washing } from '../../../things/small';
 import { booth, stall, tentDye } from '../../../things/stall';
+import type { Field } from '../../../things/wall';
+import { Walls } from '../../../things/walls';
+import { Prints, printSheet, printSkin } from '../../../things/prints';
+import FIELDS from '../../../things/walls.json';
 import { HIGH, laid, LEFT, left, SORTS, tableTops } from '../../../things/tabletop';
 import { paints, type Painter, type Part, type Site } from '../painted';
 
@@ -77,7 +81,7 @@ const WHITE = new THREE.Color(1, 1, 1);
 interface Thing { p: Placed; x: number; y: number; z: number; near: number; alike: number; middle: number; far: number; at: THREE.Matrix4; cloth: number; solid: number; forms: [Made, Made]; /** its middle form from `alike` on */ plain: Made; is: number; there: boolean; dyes: { cloth: THREE.Vector4; goods: THREE.Vector4; tin: THREE.Vector4 }; size: readonly [cloth: number, solid: number] | null }
 
 /** corners and indices there is room for: `all`, the middle and far forms of the city; `near`, what stands right beside him, half of it on a phone */
-export const ROOM = { all: { cloth: [48_000, 130_000], solid: [6_000, 14_000] }, near: { cloth: [36_000, 150_000], solid: [100_000, 215_000] } };
+export const ROOM = { all: { cloth: [48_000, 130_000], solid: [6_000, 14_000] }, near: { cloth: [36_000, 150_000], solid: [100_000, 215_000] }, /** and beside that for the dressed walls */ walls: { cloth: [8_000, 30_000], solid: [70_000, 160_000], prints: [9_000, 40_000] } };
 /** near forms that are kept for the next one of their kind */ const KEPT = 48;
 /** writes the thing's colours at its corners, in 256 steps of their root. A corner of its goods has its trade's */
 const onCloth = (g: THREE.BufferGeometry, from: number, many: number, [dye, goods]: readonly THREE.Vector4[]): void => { const lit = g.getAttribute('aLit').array, own = g.getAttribute('aOwn') as THREE.BufferAttribute, root = (v: number): number => Math.sqrt(Math.min(1, v)); for (let k = from; k < from + many; k++) { const c = (lit[k * 4 + 1]! > 127 ? goods : dye)!; own.setXYZW(k, root(c.x), root(c.y), root(c.z), c.w / 2); } };
@@ -85,17 +89,17 @@ const onCloth = (g: THREE.BufferGeometry, from: number, many: number, [dye, good
 const onSolid = (g: THREE.BufferGeometry, from: number, many: number, [tin]: readonly THREE.Vector4[]): void => { const t = g.getAttribute('aTint').array, c = [tin!.x, tin!.y, tin!.z]; for (let k = from; k < from + Math.min(many, tin!.w); k++) for (let i = 0; i < 3; i++) t[k * 4 + i] = Math.min(255, t[k * 4 + i]! * c[i]!); };
 
 export class Things implements Painter {
-  private readonly cloth: Layers; private readonly solid: Layers; private readonly nears: { cloth: Near; solid: Near }; private readonly forms = new Map<string, Made>(); private readonly close = new Map<string, Close>();
+  private readonly cloth: Layers; private readonly solid: Layers; private readonly nears: { cloth: Near; solid: Near }; /** what is flat on the dressed walls */ private readonly papers: Near; private readonly walls: Walls; private readonly forms = new Map<string, Made>(); private readonly close = new Map<string, Close>();
   private readonly by = new Map<number, Thing>(); private readonly squares = new Map<number, Thing[]>(); private readonly cells = new Map<CellId, readonly Part[]>(); private readonly was = new THREE.Vector3(1e9, 0, 0);
   /** forms and things that found no room */ full = 0; /** what is written into the near ones */ private readonly written = new Set<Thing>(); /** middle forms that were not worth a draw when it was last chosen */ private readonly lone = new Set<Made>();
   /** squares where everything stands far off or out of sight: what of it is shown in its far form, and how far he may go from there before anything in it can change */
   private readonly quiet = new Map<readonly Thing[], { eye: THREE.Vector3; room: number; far: readonly Thing[] }>(); /** how often somebody has told what stands there: what was read before that no longer counts */ private told = 0;
   private stale = true; private ended = false; /** cells that somebody has told of and that are not laid yet */ private readonly due = new Set<CellId>(); private lays: Promise<void> | null = null; /** things that are to be written into the near ones, the nearest first */ private wants: Thing[] = []; private draws: Promise<void> | null = null; private chooses: Promise<void> | null = null; /** a fault in one of the works between two pictures: said at the next one, so that the plain boxes come back (painted.ts) */ private broke: Error | null = null;
-  constructor(private readonly site: Pick<Site, 'scene' | 'phone'>, skins: { cloth: THREE.Material; solid: THREE.Material; nearCloth: THREE.Material; nearSolid: THREE.Material }) {
-    const room = ([vertices, indices]: number[], k = 1): { vertices: number; indices: number } => ({ vertices: vertices! * k, indices: indices! * k }), { all, near } = ROOM, k = site.phone ? 0.5 : 1;
+  constructor(private readonly site: Pick<Site, 'scene' | 'phone'>, skins: { cloth: THREE.Material; solid: THREE.Material; nearCloth: THREE.Material; nearSolid: THREE.Material; papers: THREE.Material }) {
+    const room = ([vertices, indices]: number[], k = 1): { vertices: number; indices: number } => ({ vertices: vertices! * k, indices: indices! * k }), { all, near, walls } = ROOM, k = site.phone ? 0.5 : 1, more = (a: number[], b: number[]): number[] => a.map((v, i) => v * k + b[i]!);
     this.cloth = new Layers(skins.cloth, 24_000, room(all.cloth)); this.solid = new Layers(skins.solid, 24_000, room(all.solid)); this.cloth.name = 'tarpaulins and stalls of the city'; this.solid.name = 'tin of the city';
     const c = new Cloth(); c.box([0, 0, 0], [1, 1, 1]); const like = c.build(), own = like.getAttribute('position').count; like.setAttribute('aOwn', new THREE.BufferAttribute(new Uint8Array(own * 4), 4, true)); const s = BOX.form(1, 1, 0, 2).tin!.build();
-    this.nears = { cloth: new Near(skins.nearCloth, room(near.cloth, k), like, onCloth), solid: new Near(skins.nearSolid, room(near.solid, k), s, onSolid) }; this.nears.cloth.name = 'stalls right beside him'; this.nears.solid.name = 'tin and poles right beside him';
+    this.nears = { cloth: new Near(skins.nearCloth, room(more(near.cloth, walls.cloth)), like, onCloth), solid: new Near(skins.nearSolid, room(more(near.solid, walls.solid)), s, onSolid) }; const flat = new Prints(); flat.puts('white', [0, 0, 0], 1, 1, 0); this.papers = new Near(skins.papers, room(walls.prints), flat.build(), () => undefined); this.papers.name = 'papers on the walls'; this.papers.receiveShadow = true; site.scene.add(this.papers); this.walls = new Walls(this.nears.cloth, this.nears.solid, this.papers, FIELDS as unknown as Field[]); this.nears.cloth.name = 'stalls right beside him'; this.nears.solid.name = 'tin and poles right beside him';
     for (const m of [this.cloth, this.solid, this.nears.cloth, this.nears.solid]) { m.castShadow = m.receiveShadow = true; site.scene.add(m); }
   }
   /** what it is from farther off, drawn when the first thing asks for it, brought to a length and width of 1 m so that it can be stretched to any. Each that is in view is a draw of its own: so there are few */
@@ -139,7 +143,7 @@ export class Things implements Painter {
   }
   near(): void { /* it is seen from afar as well, where the plain city shows none of it */ }
   draw(eye: THREE.Vector3): void {
-    if (this.broke) throw this.broke; if (this.chooses || (!this.stale && eye.distanceToSquared(this.was) < STEP * STEP)) return; this.was.copy(eye); this.stale = false;
+    if (this.broke) throw this.broke; this.walls.draw(eye); if (this.chooses || (!this.stale && eye.distanceToSquared(this.was) < STEP * STEP)) return; this.was.copy(eye); this.stale = false;
     this.chooses = between(this.choosing(eye.clone())).catch((e: unknown) => { this.broke = e as Error; }).finally(() => { this.chooses = null; });
   }
   /** which are shown and in which form: some thousands in each picture. What was chosen last is drawn until this is done */
@@ -174,10 +178,10 @@ export class Things implements Painter {
   get stats(): { objects: number; calls: number; triangles: number; things: number; near: number; middle: number; far: number; forms: number } {
     const n = [0, 0, 0]; for (const t of this.by.values()) if (t.there && t.is >= 0) n[t.is]!++; const both = [this.cloth, this.solid], nears = [this.nears.cloth, this.nears.solid]; return { objects: both.filter((m) => m.visible).length + 2, calls: this.cloth.draws + this.solid.draws + 2, triangles: [...both, ...nears].reduce((n, m) => n + m.triangles, 0), things: this.by.size, near: n[0]!, middle: n[1]!, far: n[2]!, forms: this.forms.size };
   }
-  end(): void { this.ended = true; for (const m of [this.cloth, this.solid]) { m.removeFromParent(); m.dispose(); (m.material as THREE.Material).dispose(); } for (const m of [this.nears.cloth, this.nears.solid]) { m.removeFromParent(); m.geometry.dispose(); } this.nears.cloth.material.dispose(); if (this.nears.solid.material !== this.solid.material) this.nears.solid.material.dispose(); for (const f of this.close.values()) { f.cloth?.dispose(); f.solid?.dispose(); } }
+  end(): void { this.ended = true; this.walls.end(); for (const m of [this.cloth, this.solid]) { m.removeFromParent(); m.dispose(); (m.material as THREE.Material).dispose(); } for (const m of [this.nears.cloth, this.nears.solid]) { m.removeFromParent(); m.geometry.dispose(); } this.nears.cloth.material.dispose(); this.papers.removeFromParent(); this.papers.geometry.dispose(); this.papers.material.dispose(); if (this.nears.solid.material !== this.solid.material) this.nears.solid.material.dispose(); for (const f of this.close.values()) { f.cloth?.dispose(); f.solid?.dispose(); } }
 }
 export default paints({
   kinds: Object.keys(CUTS) as Kind[],
   // (no phone gets any of it yet: its tab has no memory to spare. There the plain boxes stay)
-  opens: async (site) => { if (site.phone) throw new Error('not for a phone yet'); const sheets = await awningSheets(), burns = uniform(BURNS), trades = NAMES.map((t) => TRADES[t]), tin = scanMaterial(site.wear.scans, site.wear.dirt, weather()), close = scanMaterial(site.wear.scans, site.wear.dirt, weather(), { mirror: undefined }), things = new Things(site, { cloth: clothSkin(sheets, burns, trades), solid: tin, nearCloth: clothSkin(sheets, burns, trades, true), nearSolid: close }); givesWay(close); things.stands(RINGS, [...ringThings().filter((p) => p.kind !== 'sign'), ...tableTops()]); return things; },
+  opens: async (site) => { if (site.phone) throw new Error('not for a phone yet'); const [sheets, papers] = await Promise.all([awningSheets(), printSheet()]), burns = uniform(BURNS), trades = NAMES.map((t) => TRADES[t]), tin = scanMaterial(site.wear.scans, site.wear.dirt, weather()), close = scanMaterial(site.wear.scans, site.wear.dirt, weather(), { mirror: undefined }), things = new Things(site, { cloth: clothSkin(sheets, burns, trades), solid: tin, nearCloth: clothSkin(sheets, burns, trades, true), nearSolid: close, papers: printSkin(papers, site.wear.dirt.noise) }); givesWay(close); things.stands(RINGS, [...ringThings().filter((p) => p.kind !== 'sign'), ...tableTops()]); return things; },
 });

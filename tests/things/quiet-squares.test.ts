@@ -8,7 +8,7 @@ import { Things } from '../../src/zone/city/painters/things';
 const plain = (): THREE.Material => new THREE.MeshBasicMaterial();
 interface Inside { choosing(eye: THREE.Vector3): Generator; laying(): Generator; lay(): Promise<void>; cloth: { picks: number[]; forms: number[] }; solid: { picks: number[]; forms: number[] }; wants: unknown[]; drawing(): Promise<void>; quiet: Map<object, unknown>; by: Map<number, { is: number }> }
 const all = (g: Generator): void => { while (!g.next().done) { /* on */ } };
-const things = (): Inside & { stands(id: string, parts: readonly Part[]): void } => { const t = new Things({ scene: new THREE.Scene(), phone: false }, { cloth: plain(), solid: plain(), nearCloth: plain(), nearSolid: plain() }) as unknown as ReturnType<typeof things>; t.drawing = async () => { /* no near forms */ }; t.lay = async () => { /* by hand */ }; return t; };
+const things = (): Inside & { stands(id: string, parts: readonly Part[]): void } => { const t = new Things({ scene: new THREE.Scene(), phone: false }, { cloth: plain(), solid: plain(), nearCloth: plain(), nearSolid: plain(), papers: plain() }) as unknown as ReturnType<typeof things>; t.drawing = async () => { /* no near forms */ }; t.lay = async () => { /* by hand */ }; return t; };
 // (the rings' own things, three times over, so that some are always beyond the end)
 const rings = ringThings().filter((p) => p.kind !== 'sign'), parts = [-190, 0, 190].flatMap((x, k) => rings.map((p) => ({ ...p, no: p.no + k * 1e6, x: p.x + x }))) as unknown as Part[];
 

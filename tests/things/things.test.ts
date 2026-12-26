@@ -78,7 +78,7 @@ describe('nothing is chosen anew', () => {
     s.stands(RINGS, []); s.draw(eye); expect(s.stats.near + s.stats.far).toBe(0);
   });
   it('for the things', async () => {
-    const t = new Things(site(), { cloth: plain(), solid: plain(), nearCloth: plain(), nearSolid: plain() }), mine = all.filter((p) => p.kind !== 'sign'); t.stands(RINGS, mine);
+    const t = new Things(site(), { cloth: plain(), solid: plain(), nearCloth: plain(), nearSolid: plain(), papers: plain() }), mine = all.filter((p) => p.kind !== 'sign'); t.stands(RINGS, mine);
     const goes = vi.spyOn(t as unknown as { choosing(e: THREE.Vector3): Generator }, 'choosing'); await vi.waitFor(() => { t.draw(eye); expect(t.stats.near).toBeGreaterThan(0); expect(t.stats.things).toBe(mine.length); });
     let before = -1; await vi.waitFor(() => { const now = goes.mock.calls.length, still = now === before; before = now; t.draw(eye); expect(still).toBe(true); }, { interval: 60 });
     const n = goes.mock.calls.length; t.stands(RINGS, [...mine]); for (let i = 0; i < 5; i++) { t.draw(eye); await new Promise((r) => { setTimeout(r, 5); }); } expect(goes.mock.calls.length).toBe(n); t.end();

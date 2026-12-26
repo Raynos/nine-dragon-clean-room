@@ -22,7 +22,7 @@ export interface Close { /** m from the middle of the body to what is drawn, 9 i
 export class DrawnThings {
   private readonly squares = new Map<string, Placed[]>(); private readonly made = new Map<number, Float32Array>(); private readonly forms = new Map<string, { at: Float32Array; index: ArrayLike<number> }[]>(); private readonly things: Things;
   readonly file: Packed; count = 0;
-  private constructor(file: Packed) { this.file = file; const plain = (): THREE.Material => new THREE.MeshBasicMaterial(); this.things = new Things({ scene: new THREE.Scene(), phone: false }, { cloth: plain(), solid: plain(), nearCloth: plain(), nearSolid: plain() }); }
+  private constructor(file: Packed) { this.file = file; const plain = (): THREE.Material => new THREE.MeshBasicMaterial(); this.things = new Things({ scene: new THREE.Scene(), phone: false }, { cloth: plain(), solid: plain(), nearCloth: plain(), nearSolid: plain(), papers: plain() }); }
   static async of(path = FILE): Promise<DrawnThings> {
     const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file, EVERY); const all: Placed[] = [], is = new DrawnThings(file);
     await new Painted({ drawn: file.drawn, palette: file.palette }, drawnOf(file.drawn).solids, { there: () => () => true, again() { /* nobody draws the rest */ } }, [paints({ kinds: [...painter.kinds, 'sign'], opens: () => ({ stands: (_, l) => { all.push(...l); }, near() { /* nor from near by */ } }) })]).opens({} as Site);
