@@ -12,6 +12,7 @@ import type { Part } from '../open';
 import type { Trips } from '../../ways/gates';
 import type { TileNav } from '../../ways/nav';
 import { meant } from '../city/meant';
+import { arrow } from '../city/reach';
 import { HOUSE_STAIRS, onRoof } from '../city/road';
 import { Way } from '../stories/way';
 import { ends, enters, folded, next, on as along, onFold, type On } from '../folds';
@@ -255,6 +256,6 @@ export default {
       /* (he stands in a lift that has brought him: out by its door first, wherever his way goes from there. It goes again when he steps in anew) */ const off = (o.game.rides as typeof o.game.rides | undefined)?.rides.map((r) => r.stepOut).find((q) => q); return { goal, at: off ?? at, long: l, ...(says ? { says } : {}), ...(says && says !== LEAP && me.quicker?.at ? { quick: me.quicker.at } : {}), ...(stop ? { name: 'a travel stop' } : name && name !== here ? { name } : {}) };
     };
     /** the floor he stood on last */ let floor: number | null = null; const falls = (): void => { if (!hero.grounded) return; const { y } = hero.pos; if (floor !== null && floor - y > FELL) { ways.clear(); for (const m of mine.values()) m.good = null; } floor = y; };
-    return { tick(dt) { clock += dt; falls(); reached(); if ((t += dt) < EVERY) return; t = 0; const on = tracked(mmo); for (const [id, m] of mine) if (!on.some((q) => q.id === id)) { if (m.loop?.struck) nav.open?.(`the arrow's loop, ${id}`); mine.delete(id); } mmo.roads = on.flatMap((q) => { const r = q.at && to(q.at, q.id); if (r) loops(r.goal, q.id, r.at); return r ? [r] : []; }); }, end() { mmo.roads = []; for (const [id, m] of mine) if (m.loop?.struck) nav.open?.(`the arrow's loop, ${id}`); } };
+    return { tick(dt) { clock += dt; falls(); reached(); if ((t += dt) < EVERY) return; t = 0; const on = tracked(mmo); for (const [id, m] of mine) if (!on.some((q) => q.id === id)) { if (m.loop?.struck) nav.open?.(`the arrow's loop, ${id}`); mine.delete(id); } mmo.roads = on.flatMap((q) => { const r = q.at && to(q.at, q.id); if (r) loops(r.goal, q.id, r.at); return r ? [r] : []; }); arrow.at = mmo.roads[0]?.at ?? null; }, end() { mmo.roads = []; arrow.at = null; for (const [id, m] of mine) if (m.loop?.struck) nav.open?.(`the arrow's loop, ${id}`); } };
   },
 } satisfies Part;

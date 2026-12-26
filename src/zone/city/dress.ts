@@ -48,6 +48,7 @@ import { TILE, cutIn, drawnNow, forgetsShapes, hasShapes, shapesOf } from './sha
 import { Loose, forgets, undresses } from './forgets';
 import { Blocks } from './blocks';
 import { hallAt, tooMuch, weighs } from './held-back';
+import { arrow, Needs, needs, off } from './reach';
 import { Again, didNotCome } from './again';
 import { Entering, bodiesFor } from './entering';
 import { inTurns } from '../../draw/shade-turns';
@@ -85,7 +86,7 @@ export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; came
 
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
 
-const /** so much longer is the list of a tile in order; where that isn't enough a second set takes the rest */ LONGER = 2.6, /** m past FAR in which what is drawn already stays, so that nothing is drawn over and over for somebody who walks to and fro */ STAYS = 30, FRESH = 3, WHOLE = 30, /** s. (With 5, and one district after the other, up to nine still stood past FAR as he flew, all of them drawn: 62 FPS instead of 72) */ WAITS = 1, /** m: so much further off it counts when all of it lies behind the lens */ BEHIND = 40;
+const /** m: on a phone he stands where he was to be put */ PUT = 10, /** so much longer is the list of a tile in order; where that isn't enough a second set takes the rest */ LONGER = 2.6, /** m past FAR in which what is drawn already stays, so that nothing is drawn over and over for somebody who walks to and fro */ STAYS = 30, FRESH = 3, WHOLE = 30, /** s. (With 5, and one district after the other, up to nine still stood past FAR as he flew, all of them drawn: 62 FPS instead of 72) */ WAITS = 1, /** m: so much further off it counts when all of it lies behind the lens */ BEHIND = 40;
 /** m: how far off a tile counts while the sun's shadow is drawn. What is left out there is small, and its shadow with it. (Drawn as finely as the picture, one shadow in the Night Market had three times the triangles of the picture itself, 24 December 2026) */ const inShade = (d: number): number => Math.max(25, d * 2);
 /** the next turn of the page: a picture may come between */ const turn = (): Promise<void> => new Promise((r) => { setTimeout(r, 16); });
 /** the darkest that anything in the city looks: slate blue, where a white wall under a lamp gives back about 1 (CityLight.shade) */ const SHADE = [.09, .108, .138] as const;
@@ -134,13 +135,13 @@ export class Dress {
   draw(eye: THREE.Vector3, dt: number): void {
     this.seconds += dt; this.over.look(eye, this.city.camera.fov); if (this.seconds >= this.asksAgain) { this.asksAgain = this.seconds + .25; this.heldBack(eye); }
     this.lids = this.lidsOf.flatMap(({ id, lid }) => { const q = this.all.get(id); if (!q || typeof q === 'string' || q.entering || !q.group.visible) return []; lid.look(this.city.camera); return [lid]; });
-    if (this.to && (Math.hypot(eye.x - this.to.x, eye.y - this.to.y, eye.z - this.to.z) < NEAR || this.seconds > this.till)) this.to = null;
+    this.arrives(eye);
     for (const card of this.cards) {
       const d = this.far(eye, card); if (this.all.get(card.id) === 'broken' && this.again.now(card.id, this.seconds, d)) this.all.delete(card.id); const out = this.away.has(card.id); if (d < NEAR && !out && this.leaving.has(card.id)) this.finishes(card.id); const is = this.all.get(card.id);
       if (is && typeof is !== 'string') { if (d > FAR || (out && this.city.phone)) { if (this.city.covered()) this.goes(is); else void this.leaves(is); } else { if (is.entering) this.enters(is, is.entering); else if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); this.measures(is); if (this.lidsOf.length) this.lidded(is); else for (const t of is.thin) t.part(...t.stretch!); for (const to of is.moves) to(this.seconds); is.candles?.burn(this.air.power.candles(is.card.id)); is.looks.draw?.(dt, eye); if (is.first >= 0) { const { light } = this.air, { first } = is; is.looks.burns?.((l, r, g, b) => { light.near.tint(first + l, r, g, b); }); is.looks.carries?.({ carry: (l, x, y, z) => { light.carry(first + l, x, y, z); }, putDown: (l) => { light.putDown(first + l); }, level: (l, much, grids) => { light.level(first + l, much, grids); } }); } } }
     }
     if (this.seconds >= this.tended) { this.tended = this.seconds + 1; this.tends(eye); }
-    if (!this.busy && !this.city.covered()) { const next = this.next(eye); /* (on a phone one after the other: until all of a district is in order it stands there twice in parts. Whoever is nearly in the next one gets it all the same) */ if (next && (!this.city.phone || !(this.orders || this.tiles.length) || away(eye, next.box) < FIRST)) void this.comes(next); }
+    if (!this.busy && !this.city.covered()) { const next = this.next(eye); /* (on a phone one after the other: until all of a district is in order it stands there twice in parts. Whoever is nearly in the next one gets it all the same) */ if (next && (!this.city.phone || !(this.orders || this.tiles.length) || this.needs.has(next.id) || this.off(eye, next) < FIRST)) void this.comes(next); }
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); shines.phone = this.city.phone; shines.follow(eye, this.air.light.near.lamps, this.city.camera, (this.city.game() as { feet?: Vec } | null)?.feet?.y, dt); this.holds.updateMatrixWorld();
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) inTurns(sun);
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
@@ -152,20 +153,32 @@ export class Dress {
   /** he is in a room of a house (indoors.ts), and where its lamps are in the list */ readonly indoors = new Indoors(); /** the same lamps, for what a story puts up outside */ readonly lent = new Lent(); private spare = -1; private readonly key = new KeyLight(); /** a scene holds the lens: its faces were lit by hand, and what lights people in the streets keeps out of it */ film = false; private filmed = 0;
   /** Where he is being taken, until he is there: what stands there stays, though he still looks out from where he was. (It came in, went out again with the next picture and had to come once more: 23 December 2026) */
   private to: Vec | null = null; private till = 0;
-  private far(eye: Vec, { box }: Card): number { return Math.min(away(eye, box), this.to ? away(this.to, box) : Infinity); }
+  private dark = false;
+  /** He is there. A phone holds so few that near isn't there: put 13 m from where he stood to the top of the hoist, its boards had come, went again because he wasn't among them yet, and he fell 60 m. There he has arrived where he is put, or else once the cover has gone */
+  private arrives(eye: Vec): void {
+    const { to } = this; if (!to) return; const { phone } = this.city, dark = this.city.covered(), shown = this.dark && !dark; this.dark = dark;
+    if (Math.hypot(eye.x - to.x, eye.y - to.y, eye.z - to.z) < (phone ? PUT : NEAR) || (phone && shown) || this.seconds > this.till) this.to = null;
+  }
+  private far(eye: Vec, c: Card): number { return Math.min(this.off(eye, c), this.to ? this.off(this.to, c) : Infinity); }
+  /** m from a district. A phone, which holds only the nearest, measures to whatever it carries outside its box as well (reach.ts) */
+  private off(p: Vec, c: Card): number { return this.city.phone ? off(p, c) : away(p, c.box); }
+  /** on a phone: whose floors he stands on, or where the arrow leads him next */ private needs = new Set<string>(); private readonly under = new Needs();
   /** Those near by that don't come in from here, or on a phone go again (held-back.ts): behind the walls of a closed hall, or too much for a phone. While he is being taken somewhere nobody is held back */
   private away = new Set<string>(); private asksAgain = 0; private hall: string | null = null; private readonly bytes = new Map<string, number>();
   private heldBack(eye: Vec): void {
     const hall = this.to ? null : hallAt(this.cards, eye, this.hall); this.hall = hall?.id ?? null; const out = new Set(hall?.closed?.hides);
-    if (this.city.phone && !this.to) for (const id of tooMuch(this.cards.flatMap((c) => { const d = away(eye, c.box), q = this.all.get(c.id); if (out.has(c.id) || c.id === GATES || c.id === SKYLINE || d > (q ? FAR : NEAR)) return []; if (q && typeof q !== 'string' && !q.entering) this.weighed(c.id, q.group); return [{ id: c.id, d, in: !!q, bytes: this.bytes.get(c.id) }]; }))) out.add(id);
+    if (this.city.phone) { const game = this.city.game() as (Game & { feet?: Vec }) | null, lift = game?.rides?.rides.find((r) => r.aboard !== null && r.spec.kind === 'lift')?.spec.id ?? null; this.needs = this.under.now(this.cards, this.to ?? game?.feet ?? { x: eye.x, y: eye.y - 1.7, z: eye.z }, this.to ? null : arrow.at, this.to ? null : lift); }
+    /* (while he is being put somewhere it is asked for there, and whoever isn't among them doesn't come in; what stands already stays until he has gone) */ const { to } = this, at = to ? { x: to.x, y: to.y + 1.7, z: to.z } : eye;
+    if (this.city.phone && to) for (const c of this.cards) if (c.id !== GATES && c.id !== SKYLINE && !this.all.has(c.id) && !this.needs.has(c.id) && this.off(at, c) > NEAR) out.add(c.id);
+    if (this.city.phone) for (const id of tooMuch(this.cards.flatMap((c) => { const d = this.needs.has(c.id) ? 0 : this.off(at, c), q = this.all.get(c.id); if (out.has(c.id) || c.id === GATES || c.id === SKYLINE || d > (q ? FAR : NEAR)) return []; if (q && typeof q !== 'string' && !q.entering) this.weighed(c.id, q.group); return [{ id: c.id, d, in: !!q, bytes: this.bytes.get(c.id) }]; }))) if (!to || !this.all.has(id)) out.add(id);
     this.away = out;
   }
   /** (while its pieces change over it stands there twice, and would push others out for that: so the least it ever weighed counts. Each is asked again every 5 s) */
   private weighed(id: string, group: THREE.Group): void { const at = this.weighedAt.get(id) ?? -Infinity; if (this.seconds - at < 5) return; this.weighedAt.set(id, this.seconds); this.bytes.set(id, Math.min(this.bytes.get(id) ?? Infinity, weighs(group))); } private readonly weighedAt = new Map<string, number>();
   /** who comes in next: the nearest, and before the lens rather than behind it */
   private next(eye: Vec): Card | undefined {
-    const e = this.city.camera.matrixWorld.elements, far = (c: Card): number => { const { min, max } = c.box; let ahead = -Infinity; for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) ahead = Math.max(ahead, -(e[8]! * (x - eye.x) + e[9]! * (y - eye.y) + e[10]! * (z - eye.z))); return away(eye, c.box) + (ahead > 0 ? 0 : BEHIND); };
-    return this.cards.filter((c) => !this.all.has(c.id) && !this.away.has(c.id) && away(eye, c.box) < NEAR).map((c) => ({ c, d: far(c) })).sort((a, b) => a.d - b.d)[0]?.c;
+    const e = this.city.camera.matrixWorld.elements, far = (c: Card): number => { const { min, max } = c.box; let ahead = -Infinity; for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) ahead = Math.max(ahead, -(e[8]! * (x - eye.x) + e[9]! * (y - eye.y) + e[10]! * (z - eye.z))); return this.city.phone && this.needs.has(c.id) ? -1 : this.off(eye, c) + (ahead > 0 ? 0 : BEHIND); };
+    return this.cards.filter((c) => !this.all.has(c.id) && !this.away.has(c.id) && this.off(eye, c) < NEAR).map((c) => ({ c, d: far(c) })).sort((a, b) => a.d - b.d)[0]?.c;
   }
   /** What the lens cannot see is not drawn. (It stays solid and lit, and while the sun's shadow is drawn anew it is there: a deck that is away would let the sun into the hall below) */
   /** What a floor hides isn't drawn. Its shadow is (`shades`). From the first picture on: the graphics driver keeps room for the most triangles that ever were in one, and at the start those were 3.1 million */
@@ -222,11 +235,11 @@ export class Dress {
     this.asks = true; this.asked.add(c.id); try { await codeOf(c.id); if (!this.ended && hasShapes(c.id)) await shapesOf(c.id, { phone: false }); } catch (e) { console.warn(`${c.id} was not drawn ahead:`, e); } finally { this.asks = false; }
   }
   /** the one he waits for when he is put there: the district he stands in, or else the nearest */
-  first(at: Vec): Card | undefined { const own = whose(at, null, CARDS); return own && this.cards.includes(own) ? own : this.cards.filter((c) => c.id !== GATES && c.id !== SKYLINE && away(at, c.box) < NEAR).sort((a, b) => away(at, a.box) - away(at, b.box))[0]; }
+  first(at: Vec): Card | undefined { const own = whose(at, null, CARDS); return own && this.cards.includes(own) ? own : this.cards.filter((c) => c.id !== GATES && c.id !== SKYLINE && this.off(at, c) < NEAR).sort((a, b) => this.off(at, a) - this.off(at, b))[0]; }
   /** Before he is put to a spot: the district he stands in is in, and whatever stands right beside it and can be seen from there by its card's `unseen` (from most of the square the hall under it can't; from the spot where a new player starts it counts as seen, so there he waits for it). The rest come once the cover has gone, as they do on foot, the nearest first: till then the city's own front stands there */
   async round(at: Vec): Promise<void> {
-    this.to = { x: at.x, y: at.y, z: at.z }; this.till = this.seconds + 60;
-    const far = (c: Card): number => away(at, c.box), near = this.cards.filter((c) => far(c) < NEAR).sort((a, b) => far(a) - far(b)), first = this.first(at), waits = (c: Card): boolean => c === first || (far(c) < FIRST && !hidden(c, at));
+    this.to = { x: at.x, y: at.y, z: at.z }; this.till = this.seconds + 60; this.dark = false; /* (who may stand there is asked anew before the next picture) */ this.asksAgain = 0;
+    const far = (c: Card): number => this.off(at, c), near = this.cards.filter((c) => far(c) < NEAR).sort((a, b) => far(a) - far(b)), first = this.first(at), under = this.city.phone ? needs(this.cards, at, null) : null, waits = (c: Card): boolean => c === first || !!under?.has(c.id) || (far(c) < FIRST && !hidden(c, at));
     /* (their shapes all at once, each in a worker: put in they still are one after the other) */ for (const c of near) if (waits(c) && !this.all.has(c.id) && hasShapes(c.id)) void shapesOf(c.id, { phone: this.city.phone }).catch(() => undefined);
     for (const c of near) if (c.id === GATES || waits(c)) { this.finishes(c.id); await this.coming.get(c.id); const is = this.all.get(c.id); if (!is || (is === 'broken' && this.again.waits(c.id))) await this.comes(c, false); else if (typeof is !== 'string' && is.entering) this.enters(is, is.entering, true); }
   }
