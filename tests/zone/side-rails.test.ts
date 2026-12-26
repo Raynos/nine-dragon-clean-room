@@ -19,9 +19,10 @@ import { CARDS, EVERY, spread } from '../../src/zone/city/district';
 import { unpackLand } from '../../src/zone/city/land';
 import type { Shapes } from '../../src/zone/city/shapes';
 import { undress } from '../../src/zone/city/undress';
+import { solids as foot, walks } from '../../src/districts/new-tower/foot';
 import { drawn, together } from '../../src/zone/city/painters/side-rails';
 import { folk } from '../../src/zone/folk/folk';
-import { bodiesOfRail, HIGH, NOBODYS, sideRails, type SideRail, type V3 } from '../../src/zone/city/side-rails';
+import { bodiesOfRail, HIGH, NOBODYS, seenOf, sideRails, type SideRail, type V3 } from '../../src/zone/city/side-rails';
 
 const LISTS = [`src/zone/city/side-rails/${now.city}.json`, 'tests/zone/meant-gaps.json'], DIR = '.vite/films', film = existsSync(DIR) ? readdirSync(DIR).find((f) => f.startsWith(`${now.city}-`) && f.endsWith('.city.gz')) : undefined, LIST = await sideRails(), nameOf = ({ of, line }: SideRail): string => `${of} ${line[0]!.join(' ')}`;
 const BODIES = import.meta.glob<readonly Row[]>('../../src/zone/city/bodies/*/*.json', { eager: true, import: 'default' });
@@ -39,7 +40,7 @@ test('a change that lays, moves or takes out a railing, or a line of the gaps th
   expect(rowsOf(['--- a/tests/zone/meant-gaps.json', '+++ b/tests/zone/meant-gaps.json', '@@ -2 +1,0 @@', '-{"of":"red-door","at":[1,2,3],"why":"x"},', '+{"of":"ring-foot","line":[]}', ' {"of":"the-well"}'])).toEqual(['red-door', 'ring-foot']);
 });
 test('one sees every one of them, as high as it is solid, and all of them are few triangles', () => {
-  let n = 0; for (const some of together(LIST)) { const g = drawn(some).build(); g.computeBoundingBox(); const { min, max } = g.boundingBox!, ys = some.flatMap((r) => r.line.map((p) => p[1])); expect(max.y - Math.max(...ys)).toBeGreaterThan(HIGH - .1); expect(min.y).toBeLessThan(Math.min(...ys) + .05); n += (g.index?.count ?? g.attributes.position!.count) / 3; } expect(n / LIST.length).toBeLessThan(900);
+  let n = 0; for (const some of together(LIST)) { const g = drawn(some).build(); g.computeBoundingBox(); const { min, max } = g.boundingBox!, ys = some.flatMap((r) => seenOf(r).flat().map((p) => p[1])); expect(max.y - Math.max(...ys)).toBeGreaterThan(HIGH - .1); expect(min.y).toBeLessThan(Math.min(...ys) + .05); n += (g.index?.count ?? g.attributes.position!.count) / 3; } expect(n / LIST.length).toBeLessThan(900);
 });
 
 test('nobody of the city\'s people stands in a railing or walks through one', () => {
@@ -64,10 +65,11 @@ function runs({ line, on }: SideRail): Run[] {
 /** can he get there from his side, or does something stand between, or on that very place? (the next railing's own body threw him out over the edge) */
 function free({ phys }: Place, [ox, oz]: SideRail['on'], [x, y, z]: V3): boolean { const far = Math.hypot(x - ox, z - oz), dx = (x - ox) / (far || 1), dz = (z - oz) / (far || 1); return !phys.cast(ox, y + .8, oz, dx, 0, dz, far) && [0, 1, 2, 3, 4, 5, 6, 7].every((k) => !phys.cast(x, y + .8, z, Math.cos(k * Math.PI / 4), 0, Math.sin(k * Math.PI / 4), .2)); }
 /** how far below the place he last stood on he gets, or null: there is no floor to run from. He roams, as in the open game: nothing unseen holds him then, only what stands there */
-function falls(place: Place, on: SideRail['on'], { from: [x, y, z], dx, dz }: Run, dodge: boolean): number | null {
+function falls(place: Place, { on, ledge }: SideRail, { from: [x, y, z], dx, dz }: Run, dodge: boolean): number | null {
   const down = place.phys.cast(x, y + .9, z, 0, -1, 0, 2.2)?.t; if (down === undefined || !free(place, on, [x, y, z])) return null;
   const foot = y + .9 - down; /* (he runs from the floor: whoever has jumped onto a table beside it may go over) */ if (foot - y > .2) return null; const h = new Climber(place, { x, y: foot + .05, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; let low = 0, stood = foot, off = 0;
   for (let t = 0, n = 0; t < 1.7; t += M.tick, n++) { pad.now += M.tick; if (n > 8) pad.world(dx, dz, look); if (dodge && n === 10) pad.press('dodge'); if (n === 15) pad.release('dodge'); h.tick(pad, look); place.phys.step(); if (h.grounded) { stood = h.pos.y; off = Math.hypot(h.pos.x - x, h.pos.z - z); } low = Math.max(low, stood - h.pos.y); if (low > 3) { /* (a dodge down a flight of steps is none, and where he last stood 5 m on it is another railing's) */ if (off > 5 || place.phys.cast(h.pos.x, h.pos.y, h.pos.z, 0, -1, 0, 5)) low = 0; break; } }
+  /* (out on the ledge counts as fallen) */ if (ledge && h.pos.y > y - .6 && h.pos.x > ledge[0] && h.pos.x < ledge[2] && h.pos.z > ledge[1] && h.pos.z < ledge[3]) low = Math.max(low, 9);
   place.phys.removeCapsule(h.cap); place.phys.step(); return low;
 }
 describe.skipIf(!film)('with his real body', () => {
@@ -76,17 +78,17 @@ describe.skipIf(!film)('with his real body', () => {
   beforeAll(async () => {
     const file = JSON.parse(gunzipSync(readFileSync(`${DIR}/${film}`)).toString()) as Packed; undress(file, EVERY); all = [...builtCity(file, places as never).geo.solids as Solid[], ...Object.entries(BODIES).filter(([f]) => f.includes(`/${now.city}/`)).flatMap(([, rows]) => rows.filter((b) => !rails.has(JSON.stringify(b))).map(bodyOf))];
     /* (only the districts within 40 m of a railing: all of them took over two minutes on a full machine) */ const near = (b: { min: { x: number; y: number; z: number }; max: { x: number; y: number; z: number } }): boolean => LIST.some((r) => r.line.some(([x, y, z]) => x > b.min.x - 40 && x < b.max.x + 40 && y > b.min.y - 40 && y < b.max.y + 40 && z > b.min.z - 40 && z < b.max.z + 40));
-    for (const { id, open, box } of EVERY) if (open && near(box)) { const made = (await SHAPES[`../../src/districts/${id}/shapes.ts`]?.())?.({ phone: false }); all.push(...(await FLOORS[`../../src/districts/${id}/floors.ts`]?.())?.floors() ?? [], ...made ? placed(made) : []); }
+    for (const { id, open, box } of EVERY) if (open && near(box)) { const made = (await SHAPES[`../../src/districts/${id}/shapes.ts`]?.())?.({ phone: false }); all.push(.../* (it has no floors.ts, and without its railings he walked off the bridge beside the Sunken Court) */ id === 'new-tower' ? foot(true, walks()).filter((b) => !b.edge) : [], ...(await FLOORS[`../../src/districts/${id}/floors.ts`]?.())?.floors() ?? [], ...made ? placed(made) : []); }
   }, 300_000);
   for (const some of together(LIST).filter((l) => !only || l.some((r) => r.of === only))) it(`${[...new Set(some.map((r) => r.of))].join(', ')} at ${some[0]!.line[0]!.join(' ')}`, async () => {
     const pts = some.flatMap((r) => r.line), close = (x: number, y: number, z: number, hx = 0, hy = 0, hz = 0): boolean => pts.some((p) => Math.abs(p[0] - x) < hx + AWAY && Math.abs(p[1] - y) < hy + AWAY && Math.abs(p[2] - z) < hz + AWAY);
     const place = new Place(await Physics.create(), { solids: all.filter((b) => { const { hx, hy, hz } = spread(b); return close(b.x, b.y, b.z, hx, hy, hz); }), anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } }), { phys } = place, out: string[] = [], never: string[] = [], half = M.cellSize / 2; for (const [id, tris] of land) { const { x, y, z } = cellMid(id); if (close(x, y, z, half, half, half)) phys.addStatic([], tris); }
     /** each railing's own bodies, in hand, so that it can be taken away alone */ const bodies = new Map(some.map((r) => [r, phys.addStatic(bodiesOfRail(r).map(bodyOf))])); phys.step(); phys.refreshQueries();
     for (const r of some) {
-      const all = runs(r), tried = all.flatMap((q) => [false, true].map((dodge) => ({ q, dodge, low: falls(place, r.on, q, dodge) }))); expect(tried.filter((t) => t.low !== null).length, `${nameOf(r)}: no floor to run from`).toBeGreaterThan(2);
+      const all = runs(r), tried = all.flatMap((q) => [false, true].map((dodge) => ({ q, dodge, low: falls(place, r, q, dodge) }))); expect(tried.filter((t) => t.low !== null).length, `${nameOf(r)}: no floor to run from`).toBeGreaterThan(2);
       for (const { q, dodge, low } of tried) if (low !== null && low > 2) out.push(`${nameOf(r)}: from ${q.from.map((v) => v.toFixed(2)).join(' ')}${dodge ? ', a dodge' : ''}, ${low.toFixed(1)} m`);
       // (and without it)
-      const own = bodies.get(r)!; own.setEnabled(false); phys.step(); phys.refreshQueries(); if (!all.some((q) => [false, true].some((dodge) => (falls(place, r.on, q, dodge) ?? 0) > 2))) never.push(`${nameOf(r)}: he does not fall without it either`); own.setEnabled(true); phys.step(); phys.refreshQueries();
+      const own = bodies.get(r)!; own.setEnabled(false); phys.step(); phys.refreshQueries(); if (!all.some((q) => [false, true].some((dodge) => (falls(place, r, q, dodge) ?? 0) > 2))) never.push(`${nameOf(r)}: he does not fall without it either`); own.setEnabled(true); phys.step(); phys.refreshQueries();
     }
     expect(out).toEqual([]); expect(never).toEqual([]);
   }, 300_000);
