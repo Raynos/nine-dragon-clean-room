@@ -225,6 +225,8 @@ export type GroundProbe = ((x: number, z: number, yHint: number) => number) & {
   rise?: () => number;
   /** How far a sole there is turned down at the toes (rad), looking along `yaw`: from the floor's own slope, if it is known. */
   tilt?: (x: number, z: number, yaw: number) => number;
+  /** The floor under a foot in its stride there, if it is known. */
+  under?: (x: number, z: number, y: number, near?: number) => number | null;
 };
 
 export function idleState(): HeroState {

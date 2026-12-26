@@ -7,6 +7,7 @@ import { onTreads, RAYS, type Treads } from '../../src/hero/treads';
 import { M } from '../../src/metrics';
 import { box, floor, Hands, yard } from '../move/hands';
 import boxes from './well-stair.json';
+import whole from './whole-stair.json';
 
 // The main tower's stair, third flight, cut out of the city as it stands (19 treads, 17.5 cm each): there one foot hung 28 cm over its tread.
 interface Slab { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number } }
@@ -96,6 +97,21 @@ describe('his feet on a stair', () => {
       expect(gone, 'he came to its end').toBeGreaterThan(5);
     }
   }, 60000);
+  // (his boot was inside the stair in half of all pictures on the way up, and jumped 39 cm in one. Beside his own climb a foot goes up or down 12 cm in a picture on a level floor too)
+  it('go over the edges, not through them, and jump nowhere', () => {
+    for (const up of [true, false]) for (const speed of [0.5, 0.6, 0.7, 0.8, 0.9, 1]) { let all = 0, inside = 0;
+      for (const back of [0, 0.2, 0.5]) {
+        const yaw = up ? UP : UP + Math.PI, ux = Math.sin(yaw), uz = Math.cos(yaw), from = up ? { x: -15.7 - ux * back, y: 126.95, z: 30.1 - uz * back } : { x: -19.9 - ux * back, y: 130.3, z: 26.7 - uz * back };
+        hands.pad.push(0, 0); hands.hero.teleport({ ...from }, yaw); hands.run(0.4); const h = person(); onTreads(h, hands.place.phys, () => true); let gone = 0; const ys: number[] = [], was = [NaN, NaN];
+        for (let i = -30; i < 240 && gone < 5.3 + back; i++) {
+          if (i >= 0) hands.stick(ux * speed, uz * speed); hands.tick(); const st = { ...stateOf(hands.hero), armed: true }; gone = (st.pos.x - from.x) * ux + (st.pos.z - from.z) * uz; h.update(1 / 60, st);
+          const gap = gaps(h, st.pos.y + 0.35); ys.push(st.pos.y); const own = ys.length > 8 ? (ys[ys.length - 1] - ys[ys.length - 9]) / 8 : 0; all++; if (Math.min(...gap) < -0.04) inside++;
+          (['toeL', 'toeR'] as const).forEach((n, k) => { const y = joint(h, n).y, d = Math.abs(y - was[k] - own); was[k] = y; if (i > 0) expect(d, `${n} ${up ? 'up' : 'down'} at ${speed}, from ${back} m before it, picture ${i}`).toBeLessThan(0.15); });
+        }
+      }
+      expect(inside / all, `boot in the stair, ${up ? 'up' : 'down'} at ${speed}`).toBeLessThanOrEqual(0.01);
+    }
+  }, 60000);
   it('fold no shin up level on a slow way down', () => {
     strides(false, 0.35, (h, i) => { if (i < 25) return; for (const sd of ['L', 'R'] as const) { if (h.anim.feet[sd].planted) continue; const k = joint(h, 'shin' + sd), a = joint(h, 'foot' + sd); expect(Math.atan2(Math.hypot(k.x - a.x, k.z - a.z), k.y - a.y) * 180 / Math.PI, `picture ${i}`).toBeLessThan(85); } });
   });
@@ -113,6 +129,37 @@ describe('his feet on a stair', () => {
     may = true; h.update(1 / 60, st); expect(t.on).toBeLessThan(0.2);
     for (const no of [{ mode: 'climb' }, { grounded: false }, { action: { name: 'parry', t: 0 } }, { clip: { name: 'cut', u: 0 } }, { blow: { from: 0, t: 0, power: 1 } }]) { for (let n = 0; n < 30; n++) h.update(1 / 60, st); for (let n = 0; n < 9; n++) h.update(1 / 60, { ...st, ...no } as HeroState); expect(h.ground, JSON.stringify(no)).toBeNull(); }
   });
+});
+
+// (the walks above end short of a landing. Over the whole stair, three flights and two landings, his boot went through each landing's edge at a run, coming and going)
+describe('over the landings of a whole stair', () => {
+  const WAY = [[-15.4, 126.6, 30.3], [-16.25, 127.1, 29.7], [-18, 128.7, 28.3], [-19.65, 130, 26.95], [-20.9, 130.4, 25.7], [-22.3, 131.8, 24], [-23.6, 133.2, 22.4], [-24.3, 133.5, 21.4], [-25.2, 134.4, 20], [-26.2, 135.5, 18.5], [-26.9, 136.6, 17]];
+  let hands: Hands;
+  beforeAll(async () => { hands = new Hands(await yard((whole as number[][]).map(([x, y, z, hx, hy, hz, a, b, c, d]) => ({ ...box(x, y, z, hx, hy, hz), ...(d === undefined ? {} : { rot: { x: a, y: b, z: c, w: d } }) }))), { x: -16.25, y: 127.3, z: 29.73 }); });
+  for (const up of [true, false]) it(`his boot goes ${up ? 'up' : 'down'} over the edges and jumps nowhere`, () => {
+    for (const speed of [0.5, 0.6, 0.7, 0.8, 0.9, 1]) { let all = 0, inside = 0;
+      for (const on of [0, 0.15, 0.3, 0.45, 0.6]) {
+        const way = up ? WAY : [...WAY].reverse(), [a, b] = way, n = Math.hypot(b[0] - a[0], b[2] - a[2]), ux = (b[0] - a[0]) / n, uz = (b[2] - a[2]) / n;
+        hands.pad.push(0, 0); hands.hero.teleport({ x: a[0] + ux * on, y: a[1] + 0.45, z: a[2] + uz * on }, Math.atan2(ux, uz)); hands.run(0.5); const h = person(); onTreads(h, hands.place.phys, () => true);
+        let k = 1, air = 0; const ys: number[] = [], was = [NaN, NaN];
+        for (let i = -30; i < 700; i++) {
+          const q = hands.hero.pos; while (k < way.length && Math.hypot(way[k][0] - q.x, way[k][2] - q.z) < 0.35) k++; if (k >= way.length) break;
+          const dx = way[k][0] - q.x, dz = way[k][2] - q.z, l = Math.hypot(dx, dz); if (i >= 0) hands.stick(dx / l * speed, dz / l * speed); hands.tick(); const st = { ...stateOf(hands.hero), armed: true }; h.update(1 / 60, st); h.group.updateMatrixWorld(true);
+          ys.push(st.pos.y); const own = ys.length > 8 ? (ys[ys.length - 1] - ys[ys.length - 9]) / 8 : 0, at = `${up ? 'up' : 'down'} at ${speed}, from ${on} m, picture ${i}`;
+          const gap = (['toeL', 'toeR'] as const).map((n, m) => {
+            const p = new Vector3().setFromMatrixPosition(h.bones[h.rig.id[n]].matrixWorld), r = hands.place.phys.cast(p.x, p.y + 0.35, p.z, 0, -1, 0, 1.6), d = Math.abs(p.y - was[m] - own); was[m] = p.y;
+            if (i > 1) expect(d, `${n} ${at}`).toBeLessThan(0.15); return r ? p.y - h.rig.restPos[h.rig.id[n]].y - (p.y + 0.35 - r.t) : 0;
+          });
+          if (i < 1) continue; all++; if (Math.min(...gap) < -0.04) inside++;
+          // (Why eleven here and nine on the flight above: his first step off a landing up the next flight has ten or eleven now and then, at 0.55 to 0.7. The landing is level, the foot he
+          // stands on stays down there while the stair takes him up, and it no longer bears him before the other one is on its tread. Hurried, that one threw the steps after it out of their beat)
+          air = Math.min(...gap) < 0.05 ? 0 : air + 1; expect(air, `both soles off, ${at}`).toBeLessThanOrEqual(11);
+        }
+        expect(k, 'he came to its end').toBe(way.length);
+      }
+      expect(inside / all, `boot in the stair, ${up ? 'up' : 'down'} at ${speed}`).toBeLessThanOrEqual(0.01);
+    }
+  }, 60000);
 });
 
 it('on a lift he stands on its floor, up and down, and takes it for no stair', async () => {

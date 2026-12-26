@@ -132,8 +132,8 @@ export class Flow {
   /** he is somewhere else, or nobody has looked for a while: start from the next pose as it is */
   reset(): void { this.fresh = true; }
 
-  /** before the solve: the hips and the feet, of somebody who stands at (x, y, z). `stands`: which feet hold the floor. `trust`: his feet and hands keep to something in the world, and go with it as fast as it goes */
-  lower(p: Pose, dt: number, x: number, y: number, z: number, facing: number, stands: Record<Side, boolean>, trust = false, quick = false, drops: Record<Side, boolean> | null = null): void {
+  /** before the solve: the hips and the feet, of somebody who stands at (x, y, z). `stands`: which feet hold the floor. `trust`: his feet and hands keep to something in the world, and go with it as fast as it goes. `same`: may a foot stay so far from where it was meant to come down? */
+  lower(p: Pose, dt: number, x: number, y: number, z: number, facing: number, stands: Record<Side, boolean>, trust = false, quick = false, drops: Record<Side, boolean> | null = null, same: ((sd: Side, x: number, z: number) => boolean) | null = null): void {
     const s = Math.sin(facing), c = Math.cos(facing), { v, at, k, fresh } = this, room = Math.max(1, dt * 60), anew = this.lowNew, held = !dt && !anew, how: How = { fresh, anew, trust, k, dt };
     const one = (r: Carry, sure = trust): Vector3 => {
       if (fresh) { r.rest(v); return v; }
@@ -167,7 +167,7 @@ export class Flow {
       else {
         if (anew) { foot.take(v); if (rolls) foot.speed.set(0, 0, 0); } else foot.watch(v, room, trust || rolls, quick);
         // (a foot that comes down stands where it was seen to come down, it does not go on over the floor to where it was meant)
-        if (holds && !this.stood[sd]) { set.set(foot.off.x, 0, foot.off.z); v.add(set); foot.raw.add(set); foot.off.sub(set); foot.speed.set(0, 0, 0); }
+        if (holds && !this.stood[sd] && (!same || same(sd, foot.off.x, foot.off.z))) { set.set(foot.off.x, 0, foot.off.z); v.add(set); foot.raw.add(set); foot.off.sub(set); foot.speed.set(0, 0, 0); }
         foot.ease(k * STEPS, dt);
         if (!holds && drops?.[sd]) { const fall = Math.exp(-DROPS * dt); foot.off.y *= fall; foot.speed.y *= fall; }
         if (holds) { const down = Math.exp(-LANDS * dt); foot.off.y *= down; foot.speed.y *= down; toe.off.multiplyScalar(down); toe.speed.multiplyScalar(down); }
