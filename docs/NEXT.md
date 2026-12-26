@@ -10,6 +10,22 @@ Nothing is running and nothing is half pushed. Start here if work goes on.
 - **Rules for helpers:** [HELPERS.md](../project/HELPERS.md). Push only with
   `node tools/ship.mjs`.
 
+## Look at this first: checks still open on 26 December, 13:25
+
+- **The walk `engine-row` is red on `63243e3c0`** (run 51988696406). Two leaps
+  over a railing end in a fall at five places: (-216.5, -145), (-216.3, -158),
+  (-213.5, -175.8), (-218.3, -228.8), (-220.5, -214.1). The fitter also hardly
+  walks his round. Is it new? The same walk runs on `2d2c9a1e1`, before the
+  afternoon (51989281736), and on `decae1c87`, before the paving (51989284876).
+  If both are red too, it is old. If only the newest is, look at `842a4d942`
+  and `63243e3c0`. `rails-hold` for Engine Row: 4 passed, 9 skipped.
+- **Full tests on `63243e3c0`:** run 51987302718, parts 1 and 2 passed, the
+  rest not through yet.
+- **Walks on `63243e3c0`:** mission 2 (51988689897) and mission 3
+  (51988693278), both by finger, not through yet.
+
+`gh run view <number>` shows each result.
+
 ## If work goes on, most visible first
 
 There are no saved patches: on 26 December every leftover was finished or
