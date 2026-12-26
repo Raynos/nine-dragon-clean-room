@@ -73,8 +73,9 @@ export const PLAN: StreetPlan = {
     low('north row', at(outOf(...north.right).s + .6, -8.6), at(FIRST - .4, -10), 4.6, ['fruit', 'herbs', 'tea', 'hardware']),
     // the porters' lodge, the back of Luk's yard: a house to live in, with nothing before it that would stand in a fight
     { id: 'porters lodge', left: at(39.4, -16.3), right: at(56.2, -16.3), foot: [SHELF, SHELF], top: SHELF + 10.4, deep: 2.6, doors: [], ground: 'homes', tidy: true },
-    // the cliff itself, as real rock before the city's plain one; the homes that hang on it stand out through it
-    { id: 'rock yard', kind: 'rock', left: at(YARD.from - 2, -21.6), right: at(YARD.to + 2, -20.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] }, { id: 'rock north', kind: 'rock', left: at(26.9, -17.4), right: at(TO - 9, -17.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [], /* (behind the lodge and our houses, where nobody sees it) */ clear: [12.6, 67.1] },
+    // the cliff behind the yard, as real rock before the city's; the homes that hang on it stand out through it. (North of it stands the city's own cliff alone, 0 to 3 m behind where a second sheet, 68 m long, stood
+    // before it: without light up there, it was a bare black wall for whoever flew by. 25 December 2026)
+    { id: 'rock yard', kind: 'rock', left: at(YARD.from - 2, -21.6), right: at(YARD.to + 2, -20.4), foot: [SHELF, SHELF], top: SHELF + 32, deep: 2, doors: [] },
     ...[...rails(FROM, -4.9), ...northRails(gapsTo(terrace)), ...CORNERS].map((f): Front => (ours(f) ? { ...f, clear: [0, 9] } : f)),
     // on the shelf, houses of our own, each of another height, and the two old ones at the end
     ...HOUSES.map((h, i): Front => ({ id: h.id, left: at(h.from, h.q), right: at(h.to, h.q + .3), foot: [SHELF, SHELF], top: SHELF + h.top, deep: h.deep, doors: doorsOf(DOORS, h.id), walked: true, /* (the clock of The Long Hour hangs on the rope house) */ ...(i ? {} : { plain: [4, 12.6] as const }), sells: ([['hardware', 'tailor'], ['tea', 'cakes'], ['herbs', 'noodles'], ['hardware', 'cakes']] as const)[i]! })),

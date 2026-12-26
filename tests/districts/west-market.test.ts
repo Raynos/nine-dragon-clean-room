@@ -79,3 +79,7 @@ test('the railing goes round both corners between the road and the bridge from t
   }
   expect(open).toEqual([]);
 });
+test('north of the yard no bare sheet of its own stands before the city\'s cliff', () => {
+  // (68 m long and 32 m high, it had no light up there: a black wall for whoever flew by, 25 December 2026)
+  const rocks = PLAN.fronts.filter((f) => f.kind === 'rock'); expect(rocks.map((f) => f.id)).toEqual(['rock yard']); for (const { left, right } of rocks) for (const [x, z] of [left, right]) expect(outOf(x, z).s).toBeLessThan(15);
+});

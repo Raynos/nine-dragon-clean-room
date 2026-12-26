@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { uniform } from 'three/tsl';
 import { hourAt } from '../../look/light/hours';
 import { HOMES, clothe, type P3, type Piece } from '../../look/towers/clothe';
+import { hazed } from '../../look/towers/hazed';
 import { KIT_TOP, TOWERS, type Tower } from './plan';
 import { road } from './where';
 
@@ -17,5 +18,5 @@ export function homesAbove(towers: readonly Tower[] = TOWERS, seed = 'west marke
 /** `clock`: whose sky lights them. Empty without a browser */
 export async function above(clock = 18.6, towers: readonly Tower[] = TOWERS, seed = 'west market'): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return []; const { towers: mesh } = await import('../../look/towers/mesh'), { line, all } = homesAbove(towers, seed), h = hourAt(clock), k = 2 / Math.PI, v = (c: readonly number[], by: number) => uniform(new THREE.Vector3(c[0]! * by, c[1]! * by, c[2]! * by));
-  const m = mesh(all, { line, place: (at, own) => own.add(at.xyz), far: (c) => c, air: { lit: uniform(.46), power: uniform(1), sky: v(h.sky, k), ground: v([1, .6, .34], .07), sun: v([0, 0, 0], 1), way: v([0, 1, 0], 1), rim: uniform(1e4) } }); m.name = `homes over ${seed}`; return [m];
+  const m = hazed(mesh(all, { line, place: (at, own) => own.add(at.xyz), far: (c) => c, air: { lit: uniform(.46), power: uniform(1), sky: v(h.sky, k), ground: v([1, .6, .34], .07), sun: v([0, 0, 0], 1), way: v([0, 1, 0], 1), rim: uniform(1e4) } })); m.name = `homes over ${seed}`; return [m];
 }

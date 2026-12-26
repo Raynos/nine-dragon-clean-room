@@ -154,7 +154,7 @@ export const CHEST = sizeOf(looksOf('wardrobe')[0]);
 /** the street as a plan says, and what its houses are like from above */
 export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<StreetLook, 'roofs' | 'hung'>> {
   // (the city over the roofs: city-bake.ts)
-  const beyond = await behind(bin, list, { awake: [1.1, 1], asleep: [0.08, 0.5] }, 18.95, 1.6);
+  const beyond = await behind(bin, list, { awake: [1.1, 1], asleep: [0.08, 0.5] }, 18.95, 1.6, false);
   const { look, solids, lamps, things: signs, lens, roofs: tops, hung } = streetLook(plan, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
   const state = { wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[], cart: [1.7, middle.y, 19.3, 0, 0] as number[] | null }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
   const leaves = new Leaves({ x: side - 0.4, z: -4 }), [old, fresh] = leaves.movers;
