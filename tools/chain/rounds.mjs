@@ -31,3 +31,8 @@ export const cornerOf = (corner, s, to, id, now) => (!corner || corner.id !== id
  *  At once only where the arrow lies more down than on, from a ledge or a roof no way leads on foot. (The next landing of a stair, 3.2 m down and 6 m on, is no such place: he leapt from it over the side, 68 m down.)
  *  And once in every place, however late: his step before can take him past the four seconds. (On a bar 12 cm wide, where walking does nothing and a leap frees him, he never leapt) */
 export const leaps = (s, to, { backs, ms, leapt }) => (backs >= 2 || s.y - to.y > Math.max(3, flat(s, to))) && ms > 5000 && (ms < 9000 || !leapt || flat(leapt, s) > 2 || Math.abs(leapt.y - s.y) > 2);
+/** ms in fights, one after the other on one spot, in which nobody has landed a blow: then whoever plays walks on, for they don't reach each other.
+ *  (Red Thread stood 0.7 m under his floor before Red Door's stop, and something low between them: nine such fights in a row, and he hung there till the walk was over. Mission 3 by finger, 25 December 2026) */
+export const VAIN = 20_000;
+/** That time after one more fight, or null as soon as a blow has landed on either. `was`: what this gave after the fight before; `q`: where he stands, how long it was in ms, whether he was hurt, and their health before and after it */
+export const vain = (was, { at, ms, hurt, before, after }) => (hurt || after < before ? null : was && flat(was, at) < 2 && Math.abs(was.y - at.y) < 1.5 ? { ...was, ms: was.ms + ms } : { x: at.x, y: at.y, z: at.z, ms });

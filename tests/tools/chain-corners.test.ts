@@ -3,8 +3,9 @@ import { expect, it } from 'vitest';
 
 interface At { x: number; y: number; z: number }
 interface Corner extends At { id: string; t: number; past?: boolean }
-const { cornerOf, leaps, passed } = (await import('../../tools/chain/rounds.mjs' as string)) as {
+const { cornerOf, leaps, passed, VAIN, vain } = (await import('../../tools/chain/rounds.mjs' as string)) as {
   cornerOf(corner: Corner | null, s: At, to: At, id: string, now: number): Corner; passed(at: At, corner: At): boolean; leaps(s: At, to: At, q: { backs: number; ms: number; leapt: At | null }): boolean;
+  VAIN: number; vain(was: (At & { ms: number }) | null, q: { at: At; ms: number; hurt: boolean; before: number; after: number }): (At & { ms: number }) | null;
 };
 const p = (x: number, y: number, z: number): At => ({ x, y, z });
 /** the landing's corner, the arrow behind it on the next flight, and where he was, a second each: before it, 1 m past it */
@@ -27,3 +28,7 @@ it('from a perch he leaps, once in every place however late, and does not go on 
   expect(leaps(bar, below, { ...q, ms: 10_300, leapt: bar })).toBe(false); expect(leaps(bar, below, { ...q, ms: 10_300, leapt: p(208.5, 233.7, 179.7) })).toBe(true);
 });
 it('on his own floor he leaps only when going back has not helped twice', () => { const s = p(10, 250, 10), to = p(14, 250, 10), q = { ms: 6000, leapt: null }; expect(leaps(s, to, { ...q, backs: 1 })).toBe(false); expect(leaps(s, to, { ...q, backs: 2 })).toBe(true); });
+it('and out of fights in which nobody lands a blow, once they have lasted 20 s on one spot: Red Thread, 0.7 m under his floor at Red Door', () => {
+  const at = p(178.3, 192, 65.7), q = { at, ms: 8900, hurt: false, before: 300, after: 300 }; let n = vain(null, q); n = vain(n, q); expect(n!.ms).toBeLessThan(VAIN); n = vain(n, q); expect(n!.ms).toBeGreaterThan(VAIN);
+  /* (a blow of his or of theirs, and it begins anew; and on another spot too) */ expect(vain(n, { ...q, after: 260 })).toBeNull(); expect(vain(n, { ...q, hurt: true })).toBeNull(); expect(vain(n, { ...q, at: p(182, 192, 65.7) })!.ms).toBe(8900);
+});
