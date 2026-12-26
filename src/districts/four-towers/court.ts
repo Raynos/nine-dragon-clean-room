@@ -6,7 +6,7 @@ import { turned } from '../../look/things/make';
 import { cloudPine } from '../cloud-gardens/plants';
 import { bridgeEnd } from '../goodnight-bridge-end/open';
 import { kiteStair } from '../kite-stair/open';
-import { COURT, Y, east } from './plan';
+import { COURT, ROCK, Y, east } from './plan';
 import { ALABASTER, BAND, BRONZE, COVE, PALE, WALL, WARM, dense } from './stone';
 
 const { x1, z0, z1, pine: [px, pz], ring, gap } = COURT, FROM = 137.4;
@@ -20,8 +20,8 @@ export const GATES: readonly (readonly [x0: number, z0: number, x1: number, z1: 
 /** Behind the gate to the lifts: the sill over to the stair that climbs the cliff to the Kite Roofs, whose lowest landing begins at x 156.4. A low wall on each side of it, with a rail */
 export const SILL = { x0: x1 - .2, x1: 156.6, z0: gap[0], z1: gap[1], high: 1.05 } as const;
 export function courtFloor(wet: Shape): void {
-  const y = Y + .018, step = 2.4, flat = (a: number, b: number, c: number, d: number, A: number, by: typeof PALE, up = 0): void => wet.quad([a, y + up, d], [b, y + up, d], [b, y + up, c], [A, y + up, c], by, { uv: [[a, -d], [b, -d], [b, -c], [A, -c]] });
-  flat(SILL.x0, SILL.x1, SILL.z0, SILL.z1, SILL.x0, PALE, -.01); flat(x1 + .34, x1 + .5, SILL.z0, SILL.z1, x1 + .34, BAND, -.004);
+  /* (the court lies on the rock, 10 cm below the road: drawn as high as the road it took his feet) */ const y = ROCK + .018, sill = Y - ROCK, step = 2.4, flat = (a: number, b: number, c: number, d: number, A: number, by: typeof PALE, up = 0): void => wet.quad([a, y + up, d], [b, y + up, d], [b, y + up, c], [A, y + up, c], by, { uv: [[a, -d], [b, -d], [b, -c], [A, -c]] });
+  flat(SILL.x0, SILL.x1, SILL.z0, SILL.z1, SILL.x0, PALE, sill - .01); flat(x1 + .34, x1 + .5, SILL.z0, SILL.z1, x1 + .34, BAND, sill - .004);
   // behind the bare wall, up to the first tower's foot
   flat(FROM - .6, x1 + .3, z0 - 1.9, z0 - .2, FROM - .6, PALE, -.012);
   const n = Math.round((z1 - z0) / 1.7);
@@ -44,7 +44,7 @@ export function court(b: Block): void {
   s.box([SILL.x0, Y - .45, SILL.z0 - .2], [SILL.x1, Y, SILL.z1 + .2], WALL, { bevel: .02 });
   for (const z of [SILL.z0 - .12, SILL.z1 + .12]) { s.box([x1 + .3, Y, z - .11], [SILL.x1 - .02, Y + .7, z + .11], WALL, { skip: 'y', bevel: .015 }); s.box([x1 + .3, Y + SILL.high - .06, z - .04], [SILL.x1 - .02, Y + SILL.high, z + .04], BRONZE, { bevel: .01 }); for (const x of [x1 + .5, SILL.x1 - .16]) s.box([x - .02, Y + .7, z - .02], [x + .02, Y + SILL.high - .06, z + .02], BRONZE, { skip: 'yY' }); }
   // the ring one may sit on, gravel raked in circles, and the pine leaning out towards the gorge
-  turned(s, [px, Y, pz], [[ring, 0], [ring, .4], [ring - .04, .45], [ring - .46, .45], [ring - .5, .4], [ring - .5, .18]], WALL, 40); turned(s, [px, Y, pz], [[ring + .012, .33], [ring + .012, .36]], COVE, 40);
+  turned(s, [px, Y, pz], [[ring, ROCK - Y], [ring, .4], [ring - .04, .45], [ring - .46, .45], [ring - .5, .4], [ring - .5, .18]], WALL, 40); turned(s, [px, Y, pz], [[ring + .012, .33], [ring + .012, .36]], COVE, 40);
   turned(s, [px, Y + .2, pz], Array.from({ length: 19 }, (_, i): [number, number] => [(ring - .5) * (1 - i / 18), i % 2 ? .025 : 0]), { scan: 'plain', tint: [.3, .28, .25], wet: .3, grime: .1 }, 32);
   cloudPine(b.leaves, s, 5, [px, pz], Y + .2, 5.4, 195, .4); for (const t of [.9, 3.4]) s.lamp({ at: [px + Math.cos(t) * 1.5, Y + .5, pz + Math.sin(t) * 1.5], colour: WARM, power: 5, reach: 5, kind: 'lamp' });
 }

@@ -43,7 +43,7 @@ export const shapes: Shapes = () => {
   for (const l of lamps) if (l.kind !== 'lamp') l.power *= .38;
   pave(look.wet, { on, LONG }, EDGE, KERB); const back: Solid[] = terrace(look.wet, look.shapes[PLAN.id]!, { on, LONG }, KERB, BACK);
   // the stair's head: tiles over the bare slab, from the road to its roof house
-  const [x0, x1, z0, z1, y] = [71.6, 84.3, -110.3, -104.35, 250.075]; look.wet.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], TILE, { uv: [[x0, -z1], [x1, -z1], [x1, -z0], [x0, -z0]] });
+  const [x0, x1, z0, z1, y] = [71.6, 84.3, -110.3, -104.35, 250.015]; look.wet.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], TILE, { uv: [[x0, -z1], [x1, -z1], [x1, -z0], [x0, -z0]] });
   look.shapes['the stair to Hum Street'] = climb;
   return { look, prints, solids, lamps: [...lamps, ...climb.lamps], ground: { solids: [...back, ...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...EDGES.solids(), ...wallSolids(WALLS), ...climbSolids()] } };
 };
