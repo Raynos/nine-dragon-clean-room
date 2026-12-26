@@ -13,7 +13,8 @@ import { Climber } from '../../src/move/climber';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { hollows } from '../../src/zone/city/bodies';
 import { CARDS, EVERY, type Box, type Card } from '../../src/zone/city/district';
-import { bodiless, raise, undress } from '../../src/zone/city/undress';
+import { bodiless, moved, raise, undress } from '../../src/zone/city/undress';
+import { folk } from '../../src/zone/folk/folk';
 
 const row = (x: number, y: number, z: number, l: number, h: number, w: number) => [x, y, z, l, h, w, 0, 0, 0, 1], size = ({ min, max }: Box): number => (max.x - min.x) * (max.z - min.z);
 /** round a place: what goes, and what stays */
@@ -94,3 +95,17 @@ test.skipIf(!existsSync(FILE))('in no district does the top of a hidden stall ke
     const was = await gets([...near, plate]), is = await gets(near); console.log(`${x} ${y} ${z}: ${was.toFixed(2)} m with the plate, ${is.toFixed(2)} m without`); expect(was, `${x} ${z}: the plate held him`).toBeLessThan(1.2); expect(is, `${x} ${z}: free`).toBeGreaterThan(3.4);
   }
 }, 120_000);
+/** (eleven drums stood right behind the railing of the ring at 120 m: he stepped onto them and over it. 26 December 2026) */
+test.skipIf(!existsSync(FILE))('the eleven drums along the railing of the ring at 120 m stand 0.6 m nearer to the houses, whole, and nothing else has moved', () => {
+  const { bars } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).drawn, was = bars.map((b) => [...b]); moved(bars); const far = bars.flatMap((b, i) => (b.some((v, k) => v !== was[i]![k]) ? [[i, b, was[i]!] as const] : [])); expect(far.map(([i]) => i)).toEqual([89965, 90011, 90092, 90130, 90165, 90238, 90297, 90308, 90342, 90522, 90523]);
+  for (const [i, b, a] of far) { const d = [0, 1, 2, 3, 4, 5].map((k) => b[k]! - a[k]!); expect(Math.hypot(d[0]!, d[2]!), `${i}`).toBeCloseTo(.6, 1); expect(d[3]).toBeCloseTo(d[0]!, 6); expect(d[5]).toBeCloseTo(d[2]!, 6); expect([d[1], d[4]]).toEqual([0, 0]); expect(b.slice(6)).toEqual(a.slice(6)); expect(Math.hypot(b[0]!, b[2]!), `${i} from the middle`).toBeGreaterThan(Math.hypot(a[0]!, a[2]!) + .4); }
+  const again = bars.map((b) => [...b]); moved(bars); expect(bars).toEqual(again);
+}, 60_000);
+/** (tests/zone/folk-clear.test.ts looks only at what is painted. So whoever is near these bars is measured here) */
+test.skipIf(!existsSync(FILE))('nobody stands or walks in what was moved on the ring', () => {
+  const { bars } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).drawn, was = bars.map((b) => [...b]); moved(bars); const those = bars.flatMap((b, i) => (b[0] !== was[i]![0] ? [[i, b] as const] : [])); expect(those.length).toBe(11);
+  /** m from the middle of a body to a bar: its shoulder and a hand's breadth */ const FREE = .35, gap = (x: number, z: number, b: readonly number[]): number => { const u = b[3]! - b[0]!, w = b[5]! - b[2]!, l = u * u + w * w, t = l ? Math.max(0, Math.min(1, ((x - b[0]!) * u + (z - b[2]!) * w) / l)) : 0; return Math.hypot(x - b[0]! - t * u, z - b[2]! - t * w); };
+  const { stands, rounds = [] } = folk(), said = new Map<string, string>(), looks = (id: string, x: number, y: number, z: number): void => { for (const [i, b] of those) if (Math.abs(y - 120) < 1.5 && gap(x, z, b) < FREE && !said.has(id)) said.set(id, `${id} at ${x.toFixed(2)}, ${z.toFixed(2)} is ${gap(x, z, b).toFixed(2)} m from bar ${i}`); };
+  for (const s of stands) looks(s.id, s.at.x, s.at.y, s.at.z); for (const r of rounds) r.along.forEach((a, i) => { const b = r.along[i + 1] ?? a, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / .1)); for (let k = 0; k <= n; k++) looks(r.id, a.x + (b.x - a.x) * k / n, a.y + (b.y - a.y) * k / n, a.z + (b.z - a.z) * k / n); });
+  expect([...said.values()]).toEqual([]);
+}, 60_000);

@@ -93,7 +93,16 @@ export function raise(p: CityPiece, at: { x: number; y: number; z: number }, to:
   if (Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) > l / 2 || Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) > w / 2) return p; return { ...p, c: [x, (to + top) / 2, z], size: [l, top - to, w] };
 }
 
+/** The drums of the ring at 120 m stood right behind where its railing is now: he stepped up onto one and over it. Each goes 0.6 m to the houses, with its body: its bar in the file, where that begins (x, z),
+ *  and how far it goes. A bar that isn't there is left alone, for another city has other numbers. (The bicycles and tables there stay, and have a closed body: bodies/878defec/city.json) */
+const MOVED: readonly (readonly [bar: number, x: number, z: number, dx: number, dz: number])[] = [
+  /* drums */ [89965, 35.36, 5.62, .6, .03], [90011, 32.58, 17.56, .55, .24], [90092, 12.78, 35.59, .19, .57], [90130, -.63, 37.26, -.05, .6], [90165, -16.06, 32.17, -.32, .51], [90238, -27.4, 19.77, -.53, .28], [90297, -31.4, 2.72, -.6, -.02], [90308, -29.15, -8.22, -.56, -.22], [90342, -22.11, -19.21, -.43, -.42], [90522, 29.47, -15.11, .49, -.34], [90523, 28.24, -16.61, .47, -.37],
+];
+/** the same bars, with those that were moved in their new places */
+export const moved = (bars: readonly Row[]): void => { for (const [n, x, z, dx, dz] of MOVED) { const b = bars[n]; if (b && Math.abs(b[0]! - x) < .02 && Math.abs(b[2]! - z) < .02) (bars as Row[])[n] = b.map((v, i) => v + (i === 0 || i === 3 ? dx : i === 2 || i === 5 ? dz : 0)); } };
+
 export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS): void {
+  moved(drawn.bars);
   const land = city.land as { water?: CityWater[]; rooms?: Room[] }, cut = cards.flatMap((k) => k.rooms ?? []), gone = cards.flatMap((k) => k.gone ?? []), goes = finder(gone), plain = finder([...gone, ...cards.flatMap((k) => k.unpainted ?? [])]), bare = bodiless(drawn, cards);
   land.water = land.water?.filter(({ c }) => !DRY.some((b) => inside(point(...c), b)) && !cards.some((k) => k.covers?.some((b) => inside(point(...c), b))));
   if (cut.length) land.rooms = [...(land.rooms ?? []), ...cut];
