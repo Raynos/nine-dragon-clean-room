@@ -26,11 +26,11 @@ const MEDIA_CLIPS = [
     act(M, A) { const S = STAGE; A.stay(null); A.g.hero.fly(false); S.steer((t) => (t < 2.05 ? N : t < 2.7 ? 0 : null)); S.play([[0.15, () => A.press('jump', true)]]); },
   }),
   CLIP('hook-chain', {
-    title: 'From hook to hook', secs: 3.4, poster: 0.5,
-    what: 'He throws the hook four times in a row and swings up from ledge to ledge beside Dragon Gate Square, the lanterns of the street under him.',
+    title: 'From hook to hook', secs: 2.8, poster: 0.5,
+    what: 'He throws the hook three times in a row and flies from roof edge to roof edge beside Dragon Gate Square, the lanterns of the street far under him.',
     where: 'The east side of Dragon Gate Square', why: 'The hook is the quickest way up, and every balcony holds it.',
-    async setup(M, A) { const S = STAGE; await at(M, A, [12, 250.1, 90, 45]); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 3.7, p[1] + 2.5, p[2] + 0.72], at: [p[0], p[1] + 1.15, p[2]], fov: 50 }; }, { live: true, quick: 0.22 }); },
-    act(M, A) { STAGE.hooks([[20.5, 258, 98.4], [25.6, 267, 104.2], [25.6, 273, 114.2], [25.6, 272.9, 124.1]]); },
+    async setup(M, A) { const S = STAGE; await at(M, A, [19.6, 256.6, 97.6, 45], { flies: true }); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 3.7, p[1] + 2.5, p[2] + 0.72], at: [p[0], p[1] + 1.15, p[2]], fov: 50 }; }, { live: true, quick: 0.22 }); },
+    act() { STAGE.drop('move', 0); STAGE.hooks([[25.6, 267, 104.2], [25.6, 273, 114.2], [25.6, 272.9, 124.1]]); },
   }),
   // ============================================================ fighting
   CLIP('the-jian', {
@@ -105,15 +105,15 @@ const MEDIA_CLIPS = [
     act(M, A) { const S = STAGE; S.path([[189.2, -158], [189.6, -148], [190.7, -138], [192, -128], [193.4, -119], [195, -106], [196.6, -101]]); A.press('sprint', true); S.when([[(p) => p.z > -161.6, () => S.tap('jump', 0.12)], [(p) => p.z > -150.9, () => S.tap('jump', 0.14)], [(p) => p.z > -146.6, () => S.tap('dodge')], [(p) => p.z > -131.2, () => S.tap('jump', 0.14)], [(p) => p.z > -126.8, () => S.tap('dodge')], [(p) => p.z > -114.4, () => S.tap('jump', 0.14)]]); },
   }),
   CLIP('wind-column', {
-    title: 'Up on the wind', secs: 4.6, poster: 0.6, views: ['p'],
-    what: 'He leaps from the lip into the rising wind, opens the umbrella and is carried up past the kites.',
-    where: 'Kite Roofs, the lip', why: 'Up here an umbrella also goes up.',
-    async setup(M, A) { const S = STAGE; await at(M, A, [169.6, 395.1, -157.6, -90]); S.rig(M, (t) => { const p = S.feet, k = S.ease(t / 7); return { pos: [p[0] - S.mix(3.4, 2.5, k), p[1] + S.mix(1.2, 0.7, k), p[2] + S.mix(1.8, 2.3, k)], at: [p[0], p[1] + 1.4, p[2]], fov: 68 }; }, { live: true, quick: 0.16 }); },
-    act(M, A) { const S = STAGE; S.path([[164.8, -158]], { near: 1.2 }); S.play([[0.35, () => S.tap('jump')], [0.8, () => A.press('jump', true)]]); },
+    title: 'Up on the wind', secs: 4.5, poster: 0.6, views: ['p'],
+    what: 'The wind that rises before the Kite Roofs has him under his umbrella and carries him up past the wind engine, paper scraps and kites round him.',
+    where: 'Kite Roofs, over the lip', why: 'Up here an umbrella also goes up.',
+    async setup(M, A) { const S = STAGE; await at(M, A, [164.6, 409, -158, -90], { flies: true }); S.rig(M, (t) => { const p = S.feet, k = S.ease(t / 7); return { pos: [p[0] - S.mix(3.4, 2.5, k), p[1] + S.mix(1.2, 0.7, k), p[2] + S.mix(1.8, 2.3, k)], at: [p[0], p[1] + 1.4, p[2]], fov: 68 }; }, { live: true, quick: 0.16 }); },
+    act(M, A) { A.stay(null); A.g.hero.fly(false); STAGE.play([[0.02, () => A.press('jump', true)]]); },
   }),
   CLIP('lantern-sweep', {
-    title: 'Lantern Sweep and Nine Dragons', secs: 6.5, poster: 0.6,
-    what: 'Four men close round him before the carousel: the sweep throws them back, and as they come again the shockwave of Nine Dragons takes them off their feet.',
+    title: 'Lantern Sweep and Nine Dragons', secs: 5.3, poster: 0.05,
+    what: 'Four men close round him before the carousel: Lantern Sweep clears the ground, and as they come again he raises the blade and brings it down for Nine Dragons.',
     where: 'Carousel Yard', why: 'Techniques come with his level, and the last one has to be earned blow by blow.',
     async setup(M, A) {
       const S = STAGE; await at(M, A, [30.5, 64.05, -46.2, 20]); S.learned(5); const h = A.g.hero.pos;
@@ -127,7 +127,7 @@ const MEDIA_CLIPS = [
     what: 'He lets himself fall between the towers, head first, past the Night Market and on towards the lights of the bottom streets, and opens the umbrella.',
     where: 'Beside the Night Market', why: 'The city goes 400 m down, and no fall ends the game: the umbrella catches it.',
     async setup(M, A) {
-      const S = STAGE; await at(M, A, [-52, 284, 62, 180], { flies: true, still: 30 });
+      const S = STAGE; await at(M, A, [-52, 264, 62, 180], { flies: true, still: 30 });
       S.rig(M, (t) => { const p = S.feet, k = S.ease(t / 5), o = [p[0] + 0.7, p[1] + S.mix(4.2, 3.4, k), p[2] + 1.3]; return { pos: o, at: [o[0] - 2.4, o[1] - 30, o[2] - 9.4], fov: 68, roll: S.mix(-0.1, 0.3, k) }; }, { live: true, quick: 0.6, far: 2400 });
     },
     act(M, A) { const S = STAGE; S.drop('dive', 10); S.play([[3.7, () => A.press('jump', true)]]); },
@@ -146,16 +146,16 @@ const MEDIA_CLIPS = [
     act() { STAGE.pace = 0.4; STAGE.path([[-62, -112]]); },
   }),
   CLIP('cloud-gardens', {
-    title: 'The gardens on top', secs: 6, poster: 0.5,
-    what: 'He walks along the balustrade of the Cloud Gardens; behind it the towers stand in the evening light, and kites fly between them.',
+    title: 'The gardens on top', secs: 4.4, poster: 0.5,
+    what: 'He walks past the moon gate of the Cloud Gardens; through it and beside it stand the lit towers under the evening sky.',
     where: 'Cloud Gardens', why: 'Open sky and bright windows at the top, where the streets below never see either.',
-    async setup(M, A) { const S = STAGE; await at(M, A, [208.6, 412.1, -129.5, 0]); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 3.4, p[1] + 1.4, p[2] + 3.2], at: [p[0], p[1] + 1.35, p[2]], fov: 46 }; }, { live: true, quick: 0.08 }); await M.secs(1); },
+    async setup(M, A) { const S = STAGE; await at(M, A, [208.6, 412.1, -127.6, 0]); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 3.4, p[1] + 1.4, p[2] + 3.2], at: [p[0], p[1] + 1.35, p[2]], fov: 46 }; }, { live: true, quick: 0.08 }); await M.secs(1); },
     act() { STAGE.pace = 0.4; STAGE.path([[208.6, -112]]); },
   }),
   // ============================================================ the story's own rides
   CLIP('train-roof', {
     title: 'On the roof of the 6:10', secs: 8, poster: 0.35, from: 'm2.king.king', stand: [187, 285.05, -3.4],
-    what: 'On the roof of a running train the Rail King comes at him with his staff, the city streaming past on both sides.',
+    what: 'On the roof of a running train the Rail King swings a length of steel at him; behind them the lit walls of the city and its signs stream past.',
     where: 'Mission 2, the 6:10', why: 'The train is a road too, and somebody else\'s.',
     async setup(M, A) { const S = STAGE; S.loud(); S.clear(); this.f = () => A.g.fight.foes.filter((f) => f.alive).sort((a, b) => b.maxHp - a.maxHp)[0]; if (!await M.until(this.f, 1800)) throw new Error('nobody on the roof'); S.duel(M, this.f, { side: 1, far: 4.1, up: 1.7 }); await M.secs(1); S.fights({ who: this.f }); await M.secs(1); },
   }),
@@ -168,14 +168,14 @@ const MEDIA_CLIPS = [
   // ============================================================ on the phone
   CLIP('phone-upright', {
     title: 'Played upright', secs: 10, views: ['p'], hud: true, poster: 0.5, crf: 30,
-    what: 'Upright on a phone, both thumbs shown: he runs to the edge of the square, leaps, opens the umbrella and sails down.',
+    what: 'Upright on a phone, with the thumbs shown: he runs to the edge of the square, leaps the rail, opens the umbrella and sails down between the pillars of The Well.',
     where: 'Dragon Gate Square', why: 'The whole game under two thumbs.',
     async setup(M, A) { await at(M, A, [-3, 250.05, 98, 180]); M.cam({ yaw: PI, pitch: -0.12 }); await M.secs(0.6); },
     act(M, A) { const S = STAGE; M.camFree(); S.play([[0.3, () => S.stick(0, 1)], [2.6, () => S.touch('jump', 0.12)], [3.2, () => S.touch('jump', 5.5)], [4.5, () => S.stick(0.5, 0.85)], [6.5, () => S.stick(0, 1)], [9.2, () => S.stick(null)]]); },
   }),
   CLIP('phone-wide', {
     title: 'Played wide', secs: 10, views: ['l'], hud: true, poster: 0.35, crf: 30,
-    what: 'Held wide, both thumbs shown: two men come at him on the ring street, he parries, cuts and dodges.',
+    what: 'Held wide, with the thumbs shown: two men come at him on the ring street, he parries each and cuts back until both are down.',
     where: 'Drowned Market, the ring', why: 'The same city and the same fights on a phone.',
     async setup(M, A) {
       const S = STAGE; await at(M, A, [124, 103.05, 113.9, 90]); S.loud(); this.a = S.foe('cleaver_boy', [129.5, 103.05, 113.6], { face: W, level: 1 }); this.b = S.foe('cleaver_boy', [132.5, 103.05, 113], { face: W, level: 1 }); M.cam({ yaw: E, pitch: -0.1 }); await M.secs(0.3);
