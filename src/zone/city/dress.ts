@@ -28,7 +28,7 @@ import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '..
 import { paneMaterial, paneMesh } from '../../look/parts/panes';
 import { wearsLight, type Forms } from '../../look/catalogue/forms';
 import { placed } from './placed';
-import { atOnce, between, Slowly, turn as share } from '../../core/breath';
+import { atOnce, between, seen as plays, Slowly, turn as share } from '../../core/breath';
 import { bounded } from '../../draw/bounds';
 import { dearest, ordered, rest, whole } from '../../look/far/cells';
 import { HandOver, range, thinning, type Many, type Ordered } from '../../look/far/hand-over';
@@ -69,7 +69,8 @@ interface Waits { q: In; tile: Tile; low: number[]; high: number[]; triangles: n
 interface Lot { mesh: THREE.Mesh; forms: Forms; light: boolean; low: number[]; high: number[]; /** where it stood when that was worked out */ at: THREE.Matrix4 | null }
 interface Thin { order: Ordered; low: number[]; high: number[]; /** m from the eye, as the lens sees it */ d?: number; /** a floor hides it (lid.ts) */ out?: boolean; part(start: number, count: number): void }
 /** a mesh of its own that never moves, as large as this (`userData.still`: a district's own things say so themselves) */ interface Lone { mesh: THREE.Mesh; low: number[]; high: number[]; /** a floor hides it (lid.ts) */ out: boolean; /** what is drawn of it otherwise, while only a hint of it is */ all: { start: number; count: number } | null }
-interface In { lones: Lone[]; /** its walls that are not in order yet */ whole: Waits[]; /** pictures it has been drawn in since it came: at first all of it is, so that nothing is made ready only when he turns */ pictures: number; /** the streets that its lamps hang on (streets.ts) */ streets?: District; /** burning while its power is gone */ candles?: Candles; /** the place of its first lamp among all of them; -1 until it is lit */ first: number; /** its tiles in order, more and more of them */ thin: Thin[]; lots: Lot[]; card: Card; looks: Looks; group: THREE.Group; body: { /** in pieces (core/breath.ts) */ removing(): Generator<undefined, void> } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes'; /** its nets are the hero's too */ nets?: true; /** does the lens see it (Card.unseen)? Its people rest when not */ seen: boolean; awake: boolean; /** pictures that it is still drawn in whole, seen or not: so its shaders are there before he sees it */ fresh: number; /** and what is culled again after these */ culled: THREE.Object3D[]; /** he came near on foot: what of it isn't in the picture yet (entering.ts) */ entering: Entering | null; /** the city without what it stands over, made ready while it enters */ cover?: Slowly<() => void> }
+interface Relisting { /** somebody has come or gone meanwhile */ again: boolean; /** and it was listed at once, behind a cover */ old: boolean }
+interface In { lones: Lone[]; /** its walls that are not in order yet */ whole: Waits[]; /** pictures it has been drawn in since it came: at first all of it is, so that nothing is made ready only when he turns */ pictures: number; /** the streets that its lamps hang on (streets.ts) */ streets?: District; /** burning while its power is gone */ candles?: Candles; /** the place of its first lamp among all of them; -1 until it is lit */ first: number; /** its lamps and candles in the city's metres, each on its street's circuit */ lights?: Source[]; /** its tiles in order, more and more of them */ thin: Thin[]; lots: Lot[]; card: Card; looks: Looks; group: THREE.Group; body: { /** in pieces (core/breath.ts) */ removing(): Generator<undefined, void> } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes'; /** its nets are the hero's too */ nets?: true; /** does the lens see it (Card.unseen)? Its people rest when not */ seen: boolean; awake: boolean; /** pictures that it is still drawn in whole, seen or not: so its shaders are there before he sees it */ fresh: number; /** and what is culled again after these */ culled: THREE.Object3D[]; /** he came near on foot: what of it isn't in the picture yet (entering.ts) */ entering: Entering | null; /** the city without what it stands over, made ready while it enters */ cover?: Slowly<() => void> }
 /** corners of a lot of walls, on a phone: about 2 MB of them, and 6 of the lists that say what to draw of it */
 const LOT = 90_000;
 /** m: nothing of a district is drawn finer on a phone than it is from here on a computer: nowhere more than 14 mm beside where it is, and what is thinner than that comes only when he is near (`lighter`). Round the first square that is half
@@ -200,7 +201,7 @@ export class Dress {
   besides(p: Vec): Ground[] { return this.near.at(p, [...this.all.values()].flatMap((q) => (typeof q !== 'string' && q.looks.zone ? [{ card: q.card, zone: q.looks.zone }] : [])), FENCE ? undefined : () => false, this.seconds); }
   /** One thing with a new material in each picture, and of the others as many as fit */
   private enters(q: In, e: Entering, all = false): void {
-    if (all) e.all(); else if (!e.next(this.met)) return;
+    if (all) e.all(); else if ((q.first < 0 && this.relisting) /* (its lamps are being listed: it would stand there dark) */ || !e.next(this.met)) return;
     q.entering = null; if (q.cover) q.cover.now()(); else this.city.hides(q.card, true); this.stale.now(); const game = this.city.game(), need = bodiesFor(q.looks.zone); if (game && need) void game.readies?.(need).catch((x: unknown) => { console.warn(`district ${q.card.id}: its fighters`, x); });
   }
   /** every material that has been in a picture */ private readonly met = new WeakSet<THREE.Material>();
@@ -306,12 +307,24 @@ export class Dress {
     if (!on) this.air.adapts = true; return true;
   }
   /** lamps that hang in the plain city itself (stair-lamps.ts), for whoever goes by: its walls have them in their own light. Set before the first district comes */ beside: readonly Source[] = [];
+  /** Lamps and what stands in their way, listed anew: a district has come or gone. While he plays that takes some pictures (core/breath.ts): the old list stays until the new one is whole, and then all of it changes in one */
   private relit(): void {
-    const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 }; let first = 0;
-    for (const q of all) { q.first = first; first += q.looks.lamps.length + (q.looks.candles?.length ?? 0); }
-    for (const q of all) if (!q.streets) this.air.power.joins(q.streets = streetsOf(q.card, slot(all.flatMap((x) => x.streets?.streets[0]?.circuit ?? []))));
-    /* (a district's candles come after its own lamps, whose places it knows) */ const lamps = all.flatMap(({ looks, streets }) => [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const a = of(looks), at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length && !l.spare ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside }; })), solids = all.flatMap(({ looks }) => looks.solids.map((q) => placed(q, of(looks))));
-    const bare = new Set(all.flatMap(({ card }) => this.bareOf(card))); this.air.light.relit([...(bare.size ? this.city.stands.filter((b) => !bare.has(b)) : this.city.stands), ...solids], [...lamps, ...SPARE, KEY, ...this.beside]); this.spare = lamps.length; this.stale.now();
+    const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), r = this.relisting; for (const q of all) if (!q.streets) this.air.power.joins(q.streets = streetsOf(q.card, slot(all.flatMap((x) => x.streets?.streets[0]?.circuit ?? []))));
+    if (r) r.again = true; if (plays()) { if (!r) void this.lists(); return; } if (r) r.old = true; atOnce(this.relists())();
+  }
+  /** while it is being listed */ private relisting: Relisting | null = null;
+  private async lists(): Promise<void> {
+    const r: Relisting = { again: true, old: false }; this.relisting = r;
+    try { while (r.again && !this.ended) { r.again = r.old = false; const changes = await between(this.relists()); if (!this.ended && !r.old) changes(); } } catch (e) { console.warn('the lamps stay as they were listed before:', e); } finally { this.relisting = null; }
+  }
+  private *relists(): Generator<undefined, () => void> {
+    const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 }, firsts: number[] = [], lamps: Source[] = [], solids: Turned[] = [], bare = new Set<Turned>();
+    for (const q of all) {
+      const { looks, streets } = q, a = of(looks); firsts.push(lamps.length);
+      /* (a district's candles come after its own lamps, whose places it knows) */ lamps.push(...(q.lights ??= [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length && !l.spare ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside }; }))); yield; for (const s of looks.solids) solids.push(placed(s, a)); yield; for (const b of this.bareOf(q.card)) bare.add(b); yield;
+    }
+    const { stands } = this.city, list: Turned[] = []; for (let i = 0; i < stands.length; i++) { if (i % 8000 === 7999) yield; if (!bare.has(stands[i]!)) list.push(stands[i]!); } for (const s of solids) list.push(s); yield;
+    const changes = yield* this.air.light.relisted(list, [...lamps, ...SPARE, KEY, ...this.beside]); return () => { for (const [i, q] of all.entries()) q.first = firsts[i]!; changes(); this.spare = lamps.length; this.stale.now(); };
   }
 
   private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves'], tiles: Tile[]): Promise<THREE.Group> {

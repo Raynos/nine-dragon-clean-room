@@ -1,5 +1,7 @@
 // What stands in the way of light and rain: plain upright boxes in one flat array, and a coarse index to find those near a
 // place. A turned box is cut into short upright ones, so that everything after this may forget about turning.
+import { atOnce } from '../../core/breath';
+
 export interface Turned { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number }; /** or only turned in the plan, as three.js turns about y; `rot` goes before it */ yaw?: number }
 
 /** m: the side of one square of the index */
@@ -83,9 +85,13 @@ let before: { solids: readonly Turned[]; where: readonly Known[] } = { solids: [
 /** so often a call looks through all of the last list for where it goes on */
 const LOOKS = 40;
 /** Solids of any turn as upright boxes, six numbers each. A solid that has been here must not be changed afterwards: make another */
-export function upright(solids: readonly Turned[]): Float32Array {
+export const upright = (solids: readonly Turned[]): Float32Array => atOnce(uprights(solids));
+/** so many solids are looked up in one step */ const LOOKED = 8000;
+/** the same in steps, while he plays (core/breath.ts) */
+export function* uprights(solids: readonly Turned[]): Generator<undefined, Float32Array> {
   const where: Known[] = new Array<Known>(solids.length), fresh: number[] = [], { solids: was, where: had } = before; let n = 0, looks = LOOKS;
   for (let i = 0, j = 0; i < solids.length; i++) {
+    if (i % LOOKED === LOOKED - 1) yield;
     const s = solids[i]!; let is: Known | undefined;
     if (s === was[j]) is = had[j++];
     else if ((is = known.get(s)) && looks > 0) { looks--; const k = was.indexOf(s, j); if (k >= 0) j = k + 1; }
@@ -94,14 +100,14 @@ export function upright(solids: readonly Turned[]): Float32Array {
   for (let i = 0; i < fresh.length; i += TOGETHER) {
     const some = fresh.slice(i, i + TOGETHER), from = new Uint32Array(some.length + 1), all: number[] = [], of: Kept = { at: new Float32Array(0), from };
     some.forEach((at, no) => { const s = solids[at]!, is = { of, no }; cut(s, all); from[no + 1] = all.length; known.set(s, is); where[at] = is; });
-    of.at = new Float32Array(all);
+    of.at = new Float32Array(all); yield;
   }
   for (const { of, no } of where) n += of.from[no + 1]! - of.from[no]!;
-  const out = new Float32Array(n);
+  yield; const out = new Float32Array(n); let runs = 0;
   // (those that came together lie together: copied in one go as far as they follow each other)
   for (let i = 0, to = 0; i < where.length;) {
     const { of, no } = where[i]!; let last = no; while (++i < where.length && where[i]!.of === of && where[i]!.no === last + 1) last++;
-    const some = of.at.subarray(of.from[no], of.from[last + 1]); out.set(some, to); to += some.length;
+    const some = of.at.subarray(of.from[no], of.from[last + 1]); out.set(some, to); to += some.length; if (++runs % 2000 === 0) yield;
   }
   before = { solids, where }; return out;
 }

@@ -21,6 +21,7 @@ import { aheadOf } from '../../src/look/ahead';
 import { forgetsLoose } from '../../src/zone/city/forgets';
 import type { OneLight, PlaceParts } from './types';
 import { halfShapes } from '../../src/render/half-shapes';
+import { oneWrite } from '../../src/draw/one-write';
 import { inPieces } from '../../src/render/in-pieces';
 import { onePass } from '../../src/render/one-pass';
 import { fits } from '../../src/draw/fits';
@@ -39,7 +40,7 @@ export class Screen {
   static async open(canvas: HTMLCanvasElement, ask: URLSearchParams): Promise<Screen> {
     const all = SCANS.map((s) => s.id), others = Promise.all([dirtPictures(), roomPictures()]); others.catch(() => undefined); /* (whoever waits below hears of it) */ scansAhead(all);
     const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
-    renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; thinShadows(); halfShapes(); await renderer.init(); const phone = matchMedia('(pointer: coarse)').matches; inPieces(renderer, phone); onePass(renderer); plainShadows(renderer); fits(renderer); const shaders = inBackground(renderer);
+    renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; thinShadows(); halfShapes(); await renderer.init(); const phone = matchMedia('(pointer: coarse)').matches; inPieces(renderer, phone); onePass(renderer); plainShadows(renderer); fits(renderer); oneWrite(renderer); const shaders = inBackground(renderer);
     const [scans, [dirt, rooms]] = await Promise.all([Scans.begin(renderer, all, phone), others]);
     const screen = new Screen(renderer, ask, shaders, { scans, dirt, rooms }); sendsWith(renderer, screen.camera); /* (whoever shows a picture waits for the last of them: page.ts) */ void scans.all.then(() => { scans.sharpen(); }, () => undefined); return screen;
   }

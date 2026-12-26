@@ -12,7 +12,8 @@ import { linesBurn, linesFollow } from './lines';
 import { Near, NEAREST } from './near';
 import type { Ask } from './worker';
 import type { Roofs } from './roofs';
-import { upright, type Turned } from './boxes';
+import { atOnce } from '../../core/breath';
+import { upright, uprights, type Turned } from './boxes';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -21,7 +22,10 @@ type N = any;
 export interface Source { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number; reach: number; circuit?: number; /** It hangs in a room that no daylight reaches, and burns by day too. Left out: the baker goes by the sky round it, in cells of 5 m, and takes a deep room for the street before it. Not for making a street prettier at noon */ inside?: true }
 /** how much of its power each lamp has at this hour: `open` is the sky round it (Baker.open), `day` the day's brightness */
 export const burnsAt = (lamps: readonly Source[], open: ArrayLike<number>, day: number): Float32Array => Float32Array.from(open, (o, i) => (lamps[i]?.inside ? 1 : burning(o, day)));
-export const pack = (all: readonly Source[]): Float32Array => Float32Array.from(all.flatMap((s) => [...s.at, s.reach, ...s.colour.map((c) => c * s.power), s.circuit ?? 0]));
+export function pack(all: readonly Source[]): Float32Array { const out = new Float32Array(all.length * 8); for (const [i, { at, reach, colour, power, circuit = 0 }] of all.entries()) out.set([at[0], at[1], at[2], reach, colour[0] * power, colour[1] * power, colour[2] * power, circuit], i * 8); return out; }
+/** what stands in the lamps' way as boxes, and a copy to give away: a message that copies 10 MB cost a picture 14 to 21 ms */ interface Ready { boxes: Float32Array; copy: Float32Array }
+const twice = (boxes: Float32Array): Ready => ({ boxes, copy: boxes.slice() });
+/** a lamp's name is its place. Written once for each: there are thousands, and nearly all of them are in the next list too */ const spots = new WeakMap<Source, string>(), spot = (l: Source): string => { let s = spots.get(l); if (s === undefined) spots.set(l, (s = l.at.join())); return s; };
 
 /** what a thing gives back (what falls on it times its colour) from which on it needs no help */ const DARKEST = .2;
 /** Whoever has come into the place (`userData.guest`) is never a black shape, wherever he stands. Until 25 December 2026 people got .36 of the shade's floor and nothing else: on every stair and way between
@@ -179,22 +183,28 @@ export class CityLight extends THREE.Light {
   again(): void { this.stale = { fine: true, coarse: true }; }
   /** Other lamps, and other things in their way: a part of the city has come in or gone. Both grids are made again. The threads get the list with the next picture, and the slow one not before it has answered: on the way
    *  into a district six lists came in ten seconds, each threw away what was being worked out for the one before, and he stood in the wrong light all that time */
-  relit(solids: readonly Turned[], lamps: readonly Source[]): void {
-    const list = pack(lamps), spot = (l: Source): string => l.at.join(), was = new Map(this.lamps.map((l, i) => [spot(l), i])), { burns, levels } = this, day = this.day.value as number;
-    // (as bright as it was a moment ago; and a lamp nobody had yet goes by the sky that stood open there before. All of them burned here, at noon too, until the slow thread had answered)
-    this.burns = Float32Array.from(lamps, (l) => { const i = was.get(spot(l)); return i !== undefined ? burns[i]! : l.inside || !this.airy ? 1 : burning(this.opens({ x: l.at[0], y: l.at[1], z: l.at[2] }), day); });
-    this.levels = Float32Array.from(lamps, (l) => levels[was.get(spot(l)) ?? -1] ?? 1); this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.next = { solids, list, boxes: null };
+  relit(solids: readonly Turned[], lamps: readonly Source[]): void { atOnce(this.relisted(solids, lamps))(); }
+  /** The same in steps (core/breath.ts). Nothing changes until what this gives back is called: then all of it does, at once. With 60,000 walls and the lamps of ten districts it took 12 to 17 ms of one picture, each time a district came or went */
+  *relisted(solids: readonly Turned[], lamps: readonly Source[]): Generator<undefined, () => void> {
+    const list = pack(lamps), before = this.lamps; yield; const places = (): Int32Array => { const was = new Map(this.lamps.map((l, i) => [spot(l), i])); return Int32Array.from(lamps, (l) => was.get(spot(l)) ?? -1); }, from = places(); yield;
+    const boxes = yield* uprights(solids); yield; const copy = boxes.slice(); yield; return () => { this.lists(solids, lamps, list, this.lamps === before ? from : places(), { boxes, copy }); };
   }
-  private next: { solids: readonly Turned[]; list: Float32Array; /** once the quick thread has it */ boxes: Float32Array | null } | null = null;
+  private lists(solids: readonly Turned[], lamps: readonly Source[], list: Float32Array, from: Int32Array, ready: Ready): void {
+    const { burns, levels } = this, day = this.day.value as number;
+    // (as bright as it was a moment ago; and a lamp nobody had yet goes by the sky that stood open there before. All of them burned here, at noon too, until the slow thread had answered)
+    this.burns = Float32Array.from(lamps, (l, k) => { const i = from[k]!; return i >= 0 ? burns[i]! : l.inside || !this.airy ? 1 : burning(this.opens({ x: l.at[0], y: l.at[1], z: l.at[2] }), day); });
+    this.levels = Float32Array.from(from, (i) => levels[i] ?? 1); this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.next = { solids, list, boxes: null, ready };
+  }
+  private next: { solids: readonly Turned[]; list: Float32Array; /** worked out already, for these solids */ ready?: Ready | undefined; /** once the quick thread has it */ boxes: Float32Array | null } | null = null;
   /** the list goes to the threads: once a picture, before anything is asked of them */
   private hands(): void {
     const { next, age, grids: { fine: { block: fine }, coarse: { block: coarse } } } = this; if (!next) return;
-    if (!next.boxes) { next.boxes = upright(next.solids); /* (a plain copy, given away: a message that copies 10 MB cost a picture 14 to 21 ms, each time a street came or went) */ const boxes = next.boxes.slice(); this.quick.postMessage({ do: 'open', age, fine, coarse, boxes, lamps: next.list, quick: true } satisfies Ask, [boxes.buffer]); return; }
+    if (!next.boxes) { const { boxes: is, copy: boxes } = next.ready ?? twice(upright(next.solids)); next.ready = undefined; next.boxes = is; /* (a plain copy, given away: a message that copies 10 MB cost a picture 14 to 21 ms, each time a street came or went) */ this.quick.postMessage({ do: 'open', age, fine, coarse, boxes, lamps: next.list, quick: true } satisfies Ask, [boxes.buffer]); return; }
     if (!this.busy) { this.next = null; this.worker.postMessage({ do: 'open', age, fine, coarse, boxes: next.boxes, lamps: next.list } satisfies Ask, [next.boxes.buffer]); /* (while he plays the near one comes first, with the sky of the wide one before: the wide one takes the resting thread 7 to 10 s. Under a cover nobody sees it, and two bakes are fewer than three) */ this.early = this.rests && !this.bare && this.put < 3; this.put = this.early ? this.put + 1 : 0; this.blank = !this.early; this.turn = this.early ? 'fine' : 'coarse'; this.again(); }
   }
   /** the near one was asked for before the wide one it belongs to, and is made once more after that */ private early = false; /** so many lists in a row have put the wide one off: at most three, or on a long run it never came */ private put = 0;
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
-  rebuilt(solids: readonly Turned[], where: readonly number[]): void { const { next } = this, boxes = upright(solids); this.send({ do: 'boxes', boxes, where }); if (next) { next.solids = solids; if (next.boxes) next.boxes = boxes.slice(); /* (its own: it is given away, and the quick thread may have to be told again) */ } this.near.forget(where); this.again(); }
+  rebuilt(solids: readonly Turned[], where: readonly number[]): void { const { next } = this, boxes = upright(solids); this.send({ do: 'boxes', boxes, where }); if (next) { next.solids = solids; next.ready = undefined; if (next.boxes) next.boxes = boxes.slice(); /* (its own: it is given away, and the quick thread may have to be told again) */ } this.near.forget(where); this.again(); }
 
   /** Once a frame, before it is drawn. */
   follow(eye: THREE.Vector3, dt: number, flicker?: (lamp: number) => number): void {

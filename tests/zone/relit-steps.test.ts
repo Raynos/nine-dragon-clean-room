@@ -1,0 +1,37 @@
+// A district comes or goes, and all lamps and walls are listed anew (src/zone/city/dress.ts `relit`, src/look/light/light.ts `relisted`): piece by piece while he plays, and he never sees half a list.
+import * as THREE from 'three/webgpu';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { upright, uprights, type Turned } from '../../src/look/light/boxes';
+import { CityLight, type Source } from '../../src/look/light/light';
+import { Dress } from '../../src/zone/city/dress';
+
+interface Ask { do: string; boxes?: Float32Array }
+class Still { static all: Still[] = []; asked: Ask[] = []; onmessage: unknown = null; constructor() { Still.all.push(this); } postMessage(q: Ask): void { this.asked.push(structuredClone(q)); } terminate(): void { /* nothing runs */ } }
+let waits: (() => void)[] = []; const page = { documentElement: { dataset: { shown: 'yes' as string | undefined } }, body: { classList: { contains: () => false } } };
+beforeEach(() => { waits = []; Still.all = []; page.documentElement.dataset.shown = 'yes'; vi.stubGlobal('Worker', Still); vi.stubGlobal('document', page); vi.stubGlobal('requestAnimationFrame', (f: () => void) => waits.push(f)); }); afterEach(() => { vi.unstubAllGlobals(); });
+const picture = async (): Promise<void> => { for (const f of waits.splice(0)) f(); for (let i = 0; i < 8; i++) await new Promise((r) => { setImmediate(r); }); };
+const walls = (n: number, x = 0): Turned[] => Array.from({ length: n }, (_, i) => ({ x: x + i, y: 1, z: 0, hx: .4, hy: 1, hz: .4 })), lamps = (n: number, z = 0): Source[] => Array.from({ length: n }, (_, i) => ({ at: [i, 2, z], colour: [1, .8, .6], power: 20, reach: 8 }));
+const all = <T>(work: Generator<undefined, T>): { is: T; steps: number } => { let r = work.next(), steps = 1; while (!r.done) { r = work.next(); steps++; } return { is: r.value, steps }; };
+
+it('sixty thousand walls take many steps, and give the same boxes as in one go', () => {
+  const some = walls(60_000), { is, steps } = all(uprights(some)); expect(steps).toBeGreaterThan(20); expect(is.length).toBe(360_000); expect(is).toEqual(upright(some)); const more = [...some.slice(0, 30_000), ...walls(700, 1e5), ...some.slice(31_000)]; expect(all(uprights(more)).is).toEqual(upright(more.map((q) => ({ ...q }))));
+});
+it('until the new list is whole every lamp stays as it was, and then all of it changes at once', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
+  const light = new CityLight(renderer, walls(3), lamps(3), { phone: true }), burns = light.burns, near = vi.spyOn(light.near, 'set'), work = light.relisted(walls(20_000), lamps(8)); burns.set([.25, .5, .75]); let r = work.next(), n = 1; while (!r.done) { expect(light.burns).toBe(burns); expect(near).not.toHaveBeenCalled(); r = work.next(); n++; }
+  expect(n).toBeGreaterThan(5); expect(light.burns).toBe(burns); r.value(); expect(light.burns).toHaveLength(8); expect([...light.burns.slice(0, 3)]).toEqual([.25, .5, .75]); expect(near).toHaveBeenCalledTimes(1);
+  const asked = (Still.all as [Still, Still])[1].asked; light.follow(new THREE.Vector3(), .016); expect(asked.filter((q) => q.do === 'open').at(-1)!.boxes).toEqual(upright(walls(20_000)));
+});
+/** as much of the dress as listing needs */
+const dressed = (): { dress: { relit(): void }; all: Map<string, { first: number }>; listed: number[]; comes(id: string, n: number): void; goes(id: string): void } => {
+  const listed: number[] = [], on = new Map<string, { first: number }>(), stands = walls(30_000), dress = Object.assign(Object.create(Dress.prototype) as object, { all: on, bare: new Map(), beside: [], spare: 0, relisting: null, ended: false, stale: { now() {} }, city: { stands }, air: { power: { joins() {} }, light: { *relisted(solids: Turned[], l: Source[]) { yield; const n = l.length; expect(solids.length).toBeGreaterThan(29_000); return () => { listed.push(n); }; } } } }) as unknown as { relit(): void };
+  const card = (id: string): object => ({ id, box: { min: { x: -1, y: -1, z: -1 }, max: { x: 1, y: 1, z: 1 } } }); return { dress, all: on, listed, comes(id, n) { on.set(id, { first: -1, card: card(id), looks: { lamps: lamps(n).map((l) => ({ ...l, kind: 'lamp' })), solids: walls(5) } } as never); dress.relit(); }, goes(id) { on.delete(id); dress.relit(); } };
+};
+it('while he plays nothing of it falls into the picture in which the district came, and its own lamps have their numbers only with the list', async () => {
+  const { all: on, listed, comes, goes } = dressed(); comes('a', 3); comes('b', 4); expect(listed).toEqual([]); expect(on.get('a')!.first).toBe(-1); for (let i = 0; i < 60 && listed.length < 1; i++) { expect(on.get('a')!.first).toBe(-1); await picture(); }
+  expect(on.get('a')!.first).toBe(0); expect(on.get('b')!.first).toBe(3); for (let i = 0; i < 60 && waits.length; i++) await picture(); const n = listed.length, last = listed.at(-1)!; goes('a'); expect(listed).toHaveLength(n); for (let i = 0; i < 60 && listed.length === n; i++) await picture(); expect(listed.at(-1)).toBe(last - 3); expect(on.get('b')!.first).toBe(0);
+});
+it('behind a cover it is done at once, also when he had it in the works', async () => {
+  const { all: on, listed, comes } = dressed(); page.documentElement.dataset.shown = undefined; comes('a', 3); expect(listed).toHaveLength(1); expect(on.get('a')!.first).toBe(0); page.documentElement.dataset.shown = 'yes'; comes('b', 4); await picture(); page.documentElement.dataset.shown = undefined; comes('c', 5); expect(on.get('c')!.first).toBe(7); const most = listed.at(-1);
+  for (let i = 0; i < 60; i++) await picture(); expect(listed.at(-1)).toBe(most); expect(on.get('c')!.first).toBe(7);
+});
