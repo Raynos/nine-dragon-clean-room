@@ -9,6 +9,7 @@
 //                              game that settles its looks as it loads
 //   seed       (default 0x2f6e2b1) the first Math.random seed
 //   fresh      (default true)  clear localStorage and sessionStorage
+//   databases  (default none)  names of IndexedDB databases to delete, for a game that keeps its save there too
 //   session    (default none)  { key: value } put into sessionStorage
 //   virtualNow (default false) make performance.now() and Date.now() follow
 //                              the fixed clock too (timers still do not)
@@ -60,6 +61,7 @@
   if (O.fresh) {
     try { localStorage.clear(); } catch (e) { /* storage unavailable */ }
     try { sessionStorage.clear(); } catch (e) { /* storage unavailable */ }
+    for (const name of O.databases || []) try { indexedDB.deleteDatabase(name); } catch (e) { /* storage unavailable */ }
   }
 
   if (O.session) try { for (const [k, v] of Object.entries(O.session)) sessionStorage.setItem(k, v); } catch (e) { /* storage unavailable */ }

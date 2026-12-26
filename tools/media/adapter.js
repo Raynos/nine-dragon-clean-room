@@ -42,7 +42,8 @@ window.MEDIA_ADAPTER = {
 
   // small: a phone only where the window is one, so desktop keeps the desktop's looks.
   // session: the phone's note before the game ("Play anyway") counts as read
-  init: { touch: 'small', session: { 'nine-dragon anyway': 'yes' } },
+  // databases: where the save lies a second time; else a story step's save goes on in the next page
+  init: { touch: 'small', databases: ['both-hands'], session: { 'nine-dragon anyway': 'yes' } },
 
   // one load for portrait and landscape: both are the phone's page. Desktop is another page (reframes)
   sameStage: { frames: 12 },
@@ -51,7 +52,8 @@ window.MEDIA_ADAPTER = {
   // never: the city, its shaders and its people come in by the wall clock
   fastPump: false,
 
-  inject: [],
+  // (moving lenses, steered walks and staged fights, for clips.js and trailer/shots.js)
+  inject: [{ file: 'tools/media/trailer/stage.js' }],
 
   // ====================================================== page side (verbs)
 
@@ -143,7 +145,11 @@ window.MEDIA_ADAPTER = {
 
   /** p and l are the phone's page, d the desktop's: that is settled when the page loads. Here only the size changes */
   layout(view) { this._view = view; window.dispatchEvent(new Event('resize')); },
-  reframe() { /* the page follows its window by itself */ },
+  /** the page follows its window by itself. `holds` on a shot: its moment stands still meanwhile (a blow in the air is over 0.2 s later), as the frames of the new layout take no time */
+  reframe(view, M) {
+    const H = window.__media; if (!(M && M.cur && M.cur.holds)) return;
+    H.t0 = H.now() - H.frame * 0.001; H.step = 0.001;
+  },
 
   // ----------------------------------------------------------- weather
   /** 'dry', or 'rain': the game's own shower, as long as the picture needs it */
@@ -219,10 +225,12 @@ window.MEDIA_ADAPTER = {
   },
   /** frames go by until everything has stood for a second and nothing new was asked for; o.most in wall-clock seconds */
   async stand(M, o = {}) {
-    const by = performance.now() + (o.most ?? 90) * 1000, S = this.one.screen.shaders; let still = 0, asked = -1, why = [];
+    const by = performance.now() + (o.most ?? 90) * 1000, S = this.one.screen.shaders; let still = 0, asked = -1, why = [], lit = 0;
     while (still < (o.still ?? 45) && performance.now() < by) {
       await M.frames(1);
       why = this.lacks();
+      // (where a lamp of the place always moves they are never still: once nothing else is missing, 4 s of them are enough)
+      if (why.length === 1 && why[0] === 'lamps') { if (++lit > 240) why = []; } else if (why.length) lit = 0;
       if (S.asked !== asked) { asked = S.asked; still = 0; } else still = why.length ? 0 : still + 1;
     }
     if (still < (o.still ?? 45)) M.note('not all of it stood: ' + why.join(', '));
@@ -267,7 +275,7 @@ window.MEDIA_ADAPTER = {
   async afterSetup(item, view, M) {
     if (window.__media.frozen) { this.hideClutter(); return; }
     this.rain(!!this._rain || item.weather === 'rain');
-    await this.stand(M, { still: item.still ?? 30 });
+    await this.stand(M, { still: item.still ?? 30, most: item.most });
     if (this._rain) await M.secs(2);
     if (item.clip) this.clock();
     this.hideClutter();
@@ -300,5 +308,19 @@ window.MEDIA_ADAPTER = {
     canvas() { return document.getElementById('gl'); },
     hud(on) { window.MEDIA_ADAPTER.bare(!on); },
     reset() { const A = window.MEDIA_ADAPTER; if (A.g) { A.cameraFree(); A._stay = null; } },
+    // the card at the end: the game's name in the letters of its own title, over Dragon Gate Square as the title screen has it
+    cards: {
+      title: {
+        html: '<div class="nd-card"><div class="nd-name">Nine Dragon</div><div class="nd-han">九龍</div></div>',
+        css: '.tcard{align-items:flex-start;justify-content:flex-end;background:linear-gradient(75deg,#05070ad0,#05070a70 34%,#05070a00 62%)}'
+          + '.nd-card{margin:0 0 9vh 5.2vw}.nd-name{font:900 172px/1.04 "Nine Dragon Title","Songti TC",Georgia,serif;letter-spacing:0;color:#f0c878;background:linear-gradient(#fff3d6 18%,#f0c878 58%,#b9782f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 16px #000c);transform-origin:0 100%;animation:nd-in .42s cubic-bezier(.16,1.1,.3,1) both}'
+          + '.nd-han{font:700 92px/1.1 "Nine Dragon Kai","Songti TC",serif;letter-spacing:.32em;color:#e8432c;margin:14px 0 0 10px;text-shadow:0 3px 14px #000b;animation:nd-fade .7s .42s both}'
+          + '@keyframes nd-in{0%{transform:scale(1.22);opacity:0}30%{opacity:1}100%{transform:scale(1);opacity:1}}@keyframes nd-fade{0%{opacity:0;transform:translateX(-18px)}100%{opacity:1;transform:none}}',
+        async scene(M, A) {
+          const S = window.STAGE; await A.go([10, 256.5, 132, 202], M, { most: 75, stays: true }); A.clear(90); S.quiet();
+          const lens = S.move(M, [{ pos: [14.9, 261.1, 143.6], at: [3.2, 258, 124], fov: 52 }, { pos: [13.6, 260.6, 141], at: [3, 258, 124], fov: 52 }], 9); await M.secs(1); lens.go();
+        },
+      },
+    },
   },
 };
