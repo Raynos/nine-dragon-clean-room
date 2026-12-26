@@ -41,6 +41,7 @@ const COMMON = 941 / Math.tan((23 * Math.PI) / 180);
 const CLOSE = 22;
 /** who has a body counts as nearer than they are, so that it does not go to and fro; and nobody nearer than that is a figure, if anybody farther off has a body like them (m) */
 const KEEP = 0.8, ANY = 12;
+/** m: whoever is in the picture and nearer than this keeps the body they have, whoever comes: else they turn into somebody else before one's eyes */ const HELD = 12;
 /** bodies farther off than these move on every second frame, and on every third (m) */
 const HALF = 9, THIRD = 17;
 /** Whoever stands or sits gets a pose only once in so many seconds, near, farther than HALF and farther than THIRD, and goes from one to the next in the pictures between (Body.glides). Whose hands
@@ -225,19 +226,20 @@ export class CrowdView {
     for (const b of this.pool) if (OWN.has(b.key)) free.delete(b);
     const whose = new Map<string, Body>(); for (const b of this.pool) if (b.who && !whose.has(b.who)) whose.set(b.who, b);
     for (const x of want) { const b = whose.get(x.key); if (b) { got.set(x.key, b); free.delete(b); } }
+    const held = (x: One): boolean => x.seen && Math.min(x.near, x.far) < HELD;
     const give = (x: One, b: Body): void => { free.delete(b); b.give(x.key, x.a.job, x.dye); got.set(x.key, b); };
     for (const x of want) if (x.a.body && named.has(x.a.body)) { OWN.add(x.a.body); const b = this.pool.find((k) => k.key === x.a.body)!; if (b.who !== x.key) give(x, b); else got.set(x.key, b); free.delete(b); }
     for (const x of want) {
       if (got.has(x.key)) continue;
       let b = [...free].find((k) => k.look === x.look);
-      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h?.look === x.look && !OWN.has(h.key)) { b = h; got.delete(want[i].key); break; } }
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h?.look === x.look && !OWN.has(h.key) && !held(want[i])) { b = h; got.delete(want[i].key); break; } }
       if (b) give(x, b);
     }
     for (const x of want) {
       if (got.has(x.key)) continue;
       let b = [...free].find((k) => like(k.look, x.look));
       // (whoever is behind the camera can do without)
-      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && like(h.look, x.look) && (x.near < ANY || (x.seen && !want[i].seen))) { b = h; got.delete(want[i].key); break; } }
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && !held(want[i]) && like(h.look, x.look) && (x.near < ANY || (x.seen && !want[i].seen))) { b = h; got.delete(want[i].key); break; } }
       if (b) give(x, b);
     }
     // (whoever is close in the picture and still has none takes any that is their size, from somebody farther off if need be)
@@ -245,7 +247,7 @@ export class CrowdView {
       if (got.has(x.key) || !x.seen || x.near > CLOSE) continue;
       const fits = (b: Body): boolean => (b.look === 'child') === (x.look === 'child');
       let b = [...free].find((k) => !OWN.has(k.key) && fits(k));
-      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && fits(h)) { b = h; got.delete(want[i].key); break; } }
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && !held(want[i]) && fits(h)) { b = h; got.delete(want[i].key); break; } }
       if (b) give(x, b);
     }
     for (const b of free) b.who = null;

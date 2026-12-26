@@ -24,6 +24,7 @@ const RUN = 4.3;
 /** ... on a bicycle; and how far apart two stop, one behind the other (m) */
 const RACE = 5.6, QUEUE = 2.6;
 /** how near the hero's way may come to somebody before they give way (m) */
+/** m/s: slower than this he stands, and people go round him */ const STANDS = 0.8;
 const ASIDE = 1.2;
 /** more rain than this and people stop nowhere wet, and hurry */
 export const SHELTER = 0.35;
@@ -423,7 +424,8 @@ export class Crowd {
     if (a.back) { way.x = -way.x; way.z = -way.z; }
     if (a.haven && !a.scared) { a.want.x = a.haven.x - on.x; a.want.z = a.haven.z - on.z; if (post) this.parts(a, post, w); } else this.aside(a, on, way, pace, w);
     if (wonder && a.bold && !a.greets && !a.spot.job && a.doing !== 'sit') this.nearer(a, on, wonder);
-    const quick = Math.hypot(w.vel.x, w.vel.z) > 5 || a.scared || (a.haven && !post) ? 4.2 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
+    // (who walks by goes round whoever stands there at a walk: twice as fast sideways, and their feet come a metre apart)
+    const his = Math.hypot(w.vel.x, w.vel.z), quick = his > 5 || a.scared || (a.haven && !post) ? 4.2 : pace && his < STANDS ? 1 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
     a.off.x += gx * k; a.off.z += gz * k;
 
     const fx = a.fore.x * a.fore.m, fz = a.fore.z * a.fore.m;
@@ -548,13 +550,13 @@ export class Crowd {
       const speed = Math.hypot(h.vel.x, h.vel.z);
       // the nearest they come in the next second, each going on as they are; who is quick looks farther ahead
       const rx = on.x - h.pos.x, rz = on.z - h.pos.z, vx = way.x * pace - h.vel.x, vz = way.z * pace - h.vel.z, v2 = vx * vx + vz * vz;
-      const t = v2 > 0.01 ? clamp(-(rx * vx + rz * vz) / v2, 0, pace > 2.5 ? 2 : 1) : 0, cx = rx + vx * t, cz = rz + vz * t, d = Math.hypot(cx, cz);
+      const t = v2 > 0.01 ? clamp(-(rx * vx + rz * vz) / v2, 0, pace > 2.5 || (pace && speed < STANDS) ? 2 : 1) : 0, cx = rx + vx * t, cz = rz + vz * t, d = Math.hypot(cx, cz);
       if (d < berth) {
         // to the side they have begun on, or are already on; dead ahead, to the side they always take
         let nx = cx / (d || 1), nz = cz / (d || 1), go = berth - d + 0.15;
         // (across the way the hero goes; round one who stands, across their own)
-        if (speed > 0.8 || pace) {
-          const hx = speed > 0.8 ? -h.vel.z / speed : -way.z, hz = speed > 0.8 ? h.vel.x / speed : way.x, side = cx * hx + cz * hz, gone = a.off.x * hx + a.off.z * hz, s = Math.abs(gone) > 0.2 ? Math.sign(gone) : Math.abs(side) > 0.15 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
+        if (speed > STANDS || pace) {
+          const hx = speed > STANDS ? -h.vel.z / speed : -way.z, hz = speed > STANDS ? h.vel.x / speed : way.x, side = cx * hx + cz * hz, gone = a.off.x * hx + a.off.z * hz, s = Math.abs(gone) > 0.2 ? Math.sign(gone) : Math.abs(side) > 0.15 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
           // (from the side they would pass on to the side they are to pass on: past him, and not onto him)
           nx = hx * s; nz = hz * s; go = berth + 0.15 - side * s; most = Math.max(most, Math.min(1.9, go));
           // (and if there is no room on that side: past him on the other)
