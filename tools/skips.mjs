@@ -10,6 +10,7 @@ export const MAY = {
   'tests/zone/arrow-held.test.ts': `${HAND}, or gaps.yml does: it runs for minutes over the whole city`,
   'tests/zone/arrow-leads.test.ts': 'gaps.yml does it, with LEADS=1, till the floors of the whole city are felt anew',
   'tests/zone/ghosts.test.ts': 'it has a run of its own: ghosts.yml',
+  'tests/zone/floors-on-phones.test.ts': [/^which floors a district lays down outside its box$/, `${HAND}, with BAKE=1: it writes the list of those floors`],
   'tests/districts/kite-roofs-edges.test.ts': [/^the kite ridge |^the edges of the Kite Roofs /, SLOW], 'tests/districts/kite-roofs-six.test.ts': [/^flies his whole round between all that stands there/, SLOW], 'tests/districts/kite-roofs.test.ts': [/^on foot /, SLOW],
   'tests/air/plan.test.ts': 'STILL MISSING: a Python with the planner\'s packages',
 };
