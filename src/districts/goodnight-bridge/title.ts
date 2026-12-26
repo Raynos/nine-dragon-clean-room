@@ -7,9 +7,9 @@ import { MID } from './where';
 /** the board's middle and its size: it stands just before the porch, and looks to the west, where one arrives */
 export const TITLE = { x: -40.62, y: 343.98, q: -1.8, wide: 2.96, high: 1.56 } as const;
 /** Good night, as the show writes it: each stroke of the two characters in a square of one, from its lower left corner */
-const LATE = [
+export const LATE = [
   [[.06, .16], [.06, .8], [.31, .8], [.31, .16], [.06, .16]], [[.06, .48], [.31, .48]], [[.58, .98], [.42, .72]], [[.55, .86], [.8, .86], [.7, .69]], [[.46, .67], [.94, .67], [.94, .43], [.46, .43], [.46, .67]], [[.68, .67], [.64, .38], [.54, .2], [.38, .05]], [[.74, .42], [.74, .13], [.8, .06], [.97, .06], [.98, .22]],
-] as const, REST = [
+] as const; export const REST = [
   [[.5, .99], [.5, .87]], [[.07, .66], [.07, .83], [.93, .83], [.93, .66]], [[.45, .74], [.24, .33], [.78, .05]], [[.72, .5], [.6, .28], [.42, .13], [.16, .03]], [[.05, .49], [.95, .49]],
 ] as const;
 

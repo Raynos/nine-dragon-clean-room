@@ -6,8 +6,9 @@ import { streetShapes } from '../../look/street/look';
 import { p, painted, plain } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
 import { bars, plates, rail, railings } from '../goodnight-bridge/deck';
-import { gateHouse } from '../goodnight-bridge/gate';
+import { gateGreens, gateHouse } from '../goodnight-bridge/gate';
 import { handStops } from '../goodnight-bridge/hands';
+import { GATES } from '../goodnight-bridge/high';
 import { backs } from '../goodnight-bridge/west';
 import { DECK, MID } from '../goodnight-bridge/where';
 import { yardLamp } from '../station-road/along';
@@ -58,15 +59,16 @@ function stile(s: Shape): void {
 }
 const CHALK_RED = plain([.42, .05, .03], { wet: .4, grime: .7 }), CHALK_BLUE = plain([.05, .1, .3], { wet: .4, grime: .7 });
 /** lines on the court's floor: the middle, a circle, and a box before each end; the pipe lies where it likes */
-function lines(wet: Shape): void {
-  const t = -60 * Math.PI / 180, c: Flat = [170, -85], y = COURT.y + .012, at = (u: number, v: number): V3 => [c[0] + Math.cos(t) * -u + Math.sin(t) * -v, y, c[1] - Math.sin(t) * -u + Math.cos(t) * -v], bit = (u0: number, u1: number, v0: number, v1: number): void => { const q: [V3, V3, V3, V3] = [at(u0, v1), at(u1, v1), at(u1, v0), at(u0, v0)]; wet.quad(...q, u0 * u1 < 0 ? CHALK_RED : CHALK_BLUE, { normal: [0, 1, 0] }); };
+export function lines(wet: Shape): void {
+  const t = 60 * Math.PI / 180, c: Flat = [170, -85], y = COURT.y + .012, at = (u: number, v: number): V3 => [c[0] + Math.cos(t) * -u + Math.sin(t) * -v, y, c[1] - Math.sin(t) * -u + Math.cos(t) * -v], bit = (u0: number, u1: number, v0: number, v1: number): void => { const q: [V3, V3, V3, V3] = [at(u0, v1), at(u1, v1), at(u1, v0), at(u0, v0)]; wet.quad(...q, u0 * u1 < 0 ? CHALK_RED : CHALK_BLUE, { normal: [0, 1, 0] }); };
   bit(-.05, .05, -6.4, 6.4); for (const k of [-1, 1]) { bit(k * 8 - .05, k * 8 + .05, -3, 3); for (const v of [-3, 3]) bit(Math.min(k * 8, k * 11.3), Math.max(k * 8, k * 11.3), v - .05, v + .05); }
   for (let i = 0; i < 32; i++) { const a = i / 32 * 6.2832, b = (i + 1) / 32 * 6.2832; wet.quad(at(Math.cos(a) * 2.1, Math.sin(a) * 2.1), at(Math.cos(b) * 2.1, Math.sin(b) * 2.1), at(Math.cos(b) * 2, Math.sin(b) * 2), at(Math.cos(a) * 2, Math.sin(a) * 2), CHALK_RED, { normal: [0, 1, 0] }); }
 }
 /** tall lamps on the rock: x, z, and the turn of their arm */
 const LAMPS: readonly (readonly [number, number, number])[] = [[183.8, -77.4, -120], [163.2, -91, 60], [160.4, -98.2, -60], [143.6, -92.2, 180]];
-export function byHand(b: Block): void {
-  const s = b.walls; bars(s, FROM, TO, []); railings(b, RAILS, []); backs(b, HOMES, 667); gateHouse(b, OVER, 433, p('wood-planks', [.3, .56, .5], { grime: .6, wet: .35 })); sides(b); lanterns(b);
+/** `phone`: the gate house is drawn here too, for what is always there of it is only a light one (goodnight-bridge/tall.ts) */
+export function byHand(b: Block, phone = false): void {
+  const s = b.walls; bars(s, FROM, TO, []); railings(b, RAILS, []); backs(b, HOMES, 667); (phone ? gateHouse : gateGreens)(b, OVER, GATES.end.seed, GATES.end.paint); sides(b); lanterns(b);
   ENDS.forEach(({ from: [a, c], to: [d, e], out }, i) => b.at([(a + d) / 2, DECK, (c + e) / 2], out, () => rail(s, Math.hypot(d - a, e - c), 70 + i)));
   const cord = cords(s); for (const [a, c, y] of [[118.6, 121.6, 5.6], [130.4, 128, 5.4], [139, 142, 5.4]] as const) cord([a, DECK + y, MID + 3.1], [c, DECK + y, MID - 3.1], 4, .6, 2);
   // the annex has plates of its own, and a lamp over the stair's head
@@ -76,8 +78,8 @@ export function byHand(b: Block): void {
   // two floodlights on the city's posts
   for (const [[x, z], [tx, tz]] of [[COURT.ne, west(12)], [COURT.sw, [176, -84]]] as const) { s.box([x - .2, NET - .1, z - .2], [x + .2, NET + .25, z + .2], IRON, { bevel: .03 }); const l = Math.hypot(tx - x, tz - z); s.lamp({ at: [x + (tx - x) / l * 1.2, NET - .2, z + (tz - z) / l * 1.2], colour: [1, .86, .66], power: 170, reach: 20, kind: 'lamp' }); }
 }
-export const shapes: Shapes = () => {
-  const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); plates(look.wet, FROM, TO); lines(look.wet);
+export const shapes: Shapes = ({ phone }) => {
+  const { look, lamps, prints, solids } = streetShapes(PLAN, (b) => { byHand(b, phone); }), own = solidsOf(); plates(look.wet, FROM, TO); lines(look.wet);
   look.wet.quad([ANNEX.x0, DECK + .012, ANNEX.z1], [ANNEX.x1, DECK + .012, ANNEX.z1], [ANNEX.x1, DECK + .012, ANNEX.z0], [ANNEX.x0, DECK + .012, ANNEX.z0], DARK, { u0: 0, v0: 0 });
   const put = handStops(PUT).map(({ at: [x, y, z], half: [hx, hy, hz], turn }) => ({ x, y: y + hy, z, hx, hy, hz, yaw: turn * Math.PI / 180 })), brick = wallSolids(WALLS).map((q) => ({ ...q, y: q.y + LOW - THEIRS }));
   return { look, lamps, prints, solids: [...solids, ...put.filter((q) => q.hx * q.hz > .2 && q.hy > .2)], ground: { solids: [...own, ...brick, ...put.map(({ yaw, ...q }) => ({ ...q, tone: 'wall' as const, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }))] } };

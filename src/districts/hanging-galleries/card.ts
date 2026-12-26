@@ -2,7 +2,7 @@
 // phone holds only the part he is in.) What is true only here: everybody works for ten thousand people whom nobody has seen yet, and nobody looks in at a window for long.
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
-import { TOP } from '../new-tower/plan';
+import { SILL } from '../new-tower/plan';
 import { CRANE, FIRST, FLOORS, LAST, NEST, OUT, SLICES, UP, deck, half, on, type Deck } from './plan';
 
 /** `turn` 0 looks out over the drop, 180 at the windows, 90 to the storey's beginning, -90 to its end */
@@ -13,7 +13,7 @@ export const card: Card = {
   open: true, id: 'hanging-galleries', partOf: 'new-tower', number: 21, name: 'The New Tower', stops: { stop: 'The Hanging Galleries' },
   box: { min: { x: Math.min(...walk.map((b) => b.min.x)), y: LOW, z: Math.min(...walk.map((b) => b.min.z)) }, max: { x: Math.max(...walk.map((b) => b.max.x)), y: HIGH, z: Math.max(...walk.map((b) => b.max.z)) } }, walk: all,
   // what the city hangs on the tower's face where the galleries are now: it was only hidden, and would stand in his way unseen. (The tower's walls are longer than such a box, and stay)
-  gone: SLICES.map((n) => { const [x, , z] = on(deck(0, n), 0, 1.7); return { min: { x: x - 6.3, y: UP + 4.5, z: z - 6.3 }, max: { x: x + 6.3, y: NEST.y + 4, z: z + 6.3 } }; }), covers: SLICES.map((n) => { const [x, , z] = on(deck(0, n), 0, 1.7); return { min: { x: x - 6.3, y: UP + 4.5, z: z - 6.3 }, max: { x: x + 6.3, y: TOP + .5, z: z + 6.3 } }; }),
+  gone: SLICES.map((n) => { const [x, , z] = on(deck(0, n), 0, 1.7); return { min: { x: x - 6.3, y: UP + 4.5, z: z - 6.3 }, max: { x: x + 6.3, y: NEST.y + 4, z: z + 6.3 } }; }), covers: SLICES.map((n) => { const [x, , z] = on(deck(0, n), 0, 1.7); return { min: { x: x - 6.3, y: UP + 4.5, z: z - 6.3 }, max: { x: x + 6.3, y: SILL[1] + .6, z: z + 6.3 } }; }),
   ways: [], joins: [{ at: (([x, y, z]) => ({ x, y, z }))(on(deck(0, 26), 3.9, 3.35)), to: 'letter-walk' }],
   spots: {
     stop: spot(deck(0, 25), 3.4, 2.2, 90), rise: spot(deck(0, 25), 3.4, 2.2, 90), board: spot(deck(0, 25), -3.7, .75, 0),

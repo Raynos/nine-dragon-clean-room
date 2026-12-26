@@ -15,8 +15,6 @@ export const BRONZE: Paint = { scan: 'plain', tint: [.27, .19, .11], metal: .85,
 const HONEY: Paint = { scan: 'plain', tint: [1, .6, .2], glow: .05 }, ROOF: Paint = { scan: 'plain', tint: [.05, .042, .036], metal: .5, wet: .4, grime: .3 };
 export const BRASS: Paint = { scan: 'plain', tint: [.5, .31, .11], metal: .9, wet: .6, grime: .15 }, IVORY: Paint = { scan: 'plain', tint: [1, .72, .4], glow: .1 }, SLIT: Paint = { scan: 'plain', tint: [1, .66, .34], glow: .16 }, DARK: Paint = { scan: 'plain', tint: [.1, .11, .12], wet: .9, grime: .1 };
 const WARM = [1, .64, .32] as const, RAD = Math.PI / 180;
-/** story floors 1 to 40 of 70 are lit, those above stand furnished and dark */
-export const LIT = Math.round(FLOORS * 40 / 70);
 
 /** a railing along +x from 0 to `long`, its face to +z: a kerb, posts, thin bars, a broad handrail */
 export function railing(s: Shape, long: number): void {
@@ -163,18 +161,12 @@ export function gate(s: Shape, wet: Shape): void {
   const [px, pz, w] = GATE.post; s.box([px - w / 2 - .06, Y, pz - w / 2 - .06], [px + w / 2 + .06, Y + 5, pz + w / 2 + .06], PALE, { skip: 'yY' }); s.box([px - w / 2 - .12, Y, pz - w / 2 - .12], [px + w / 2 + .12, Y + .6, pz + w / 2 + .12], FOOT, { skip: 'y', bevel: .02 });
 }
 
-/** the tower's face, all the way round: a pale skin over the city's plain wall, one bronze-framed frosted window like the next, up to the top. The glass itself is in glass.ts: it knows the hour */
+/** the wall over the street's walls, all the way round, under the homes: those are the city's own (card.ts) */
 export function front(s: Shape): void {
-  for (const n of ALL) { const { at, turn } = face(n, .1), plain = afar(n); s.at(at, turn, () => {
-    const h = WIDE / 2 + .03, lo = SILL[0] - Y, hi = SILL[1] - Y, floors = floorsOf(n), top = hi + floors * STOREY;
-    // the wall over the street's walls: a slab with a slit of light under its cornice
+  for (const n of ALL) { const { at, turn } = face(n, .1); s.at(at, turn, () => {
+    const h = WIDE / 2 + .03, lo = SILL[0] - Y, hi = SILL[1] - Y;
+    // a slab with a slit of light under its cornice
     s.box([-h, lo, 0], [h, hi, .12], PALE, { skip: 'z' }); s.box([-h, lo - .02, 0], [h, lo + .3, .3], BRONZE, { skip: 'z' }); s.box([-h, hi - .2, 0], [h, hi + .18, .55], PALE, { skip: 'z', bevel: .03 }); s.quad([-h, hi - .34, .13], [h, hi - .34, .13], [h, hi - .24, .13], [-h, hi - .24, .13], SLIT);
-    s.quad([-h, hi, 0], [h, hi, 0], [h, top, 0], [-h, top, 0], PALE); s.box([-.16 - h, hi, 0], [.16 - h, top, .34], PALE, { skip: 'zy' });
-    for (let f = 0; f < floors; f++) { const y = hi + f * STOREY, near = f < 7 && !plain; if (f) if (near) s.box([-h, y - .1, 0], [h, y + .1, .16], PALE, { skip: 'z' }); else s.quad([-h, y - .1, .05], [h, y - .1, .05], [h, y + .1, .05], [-h, y + .1, .05], { ...PALE, tint: [.8, .76, .68] });
-      for (let k = 0; k < 3; k++) { const x = (k - 1) * WIDE / 3 + (k - 1) * -.06, w = .72, a = y + .95, b = y + 3.05;
-        if (near) { for (const e of [-1, 1]) s.box([x + e * w - .05, a, 0], [x + e * w + .05, b, .13], BRONZE, { skip: 'z' }); s.box([x - w - .05, b - .03, 0], [x + w + .05, b + .06, .13], BRONZE, { skip: 'z' }); s.box([x - w - .14, a - .1, 0], [x + w + .14, a, .24], PALE, { skip: 'z' }); s.box([x - .02, a, .02], [x + .02, b, .08], BRONZE, { skip: 'zyY' }); }
-        else s.quad([x - w - .08, a - .08, .06], [x + w + .08, a - .08, .06], [x + w + .08, b + .08, .06], [x - w - .08, b + .08, .06], BRONZE);
-      } }
   }); }
 }
 
@@ -184,15 +176,30 @@ let only: number | null | undefined; export const lit = (floor?: number | null):
 export const storeyOf = (floor: number): number => Math.max(0, Math.min(FLOORS - 1, Math.round(floor) - 11));
 /** so many storeys stand all the way round; the higher ones only in the north-west, where the ring's top climbs */
 export const ROUND = Math.min(...ALL.map(floorsOf));
-/** one ring of windows, `out` before the glass that is there */
-const ring = (s: Shape, f: number, out: number, by: Paint): void => { for (const n of ALL) if (f < floorsOf(n)) { const { at, turn } = face(n, .1), y = SILL[1] - Y + f * STOREY; s.at(at, turn, () => { for (let k = 0; k < 3; k++) { const x = (k - 1) * WIDE / 3 + (k - 1) * -.06, w = .72, a = y + .95, b = y + 3.05, z = (f < 7 && !afar(n) ? .03 : .1) + out; s.quad([x - w, a, z], [x + w, a, z], [x + w, b, z], [x - w, b, z], by); } }); } };
-/** dark glass over every window that is lit on other evenings, and over the slits under the cornices */
-export function black(s: Shape): void {
-  for (let f = 0; f < LIT; f++) ring(s, f, .012, DARK);
-  for (const n of ALL) { const { at, turn } = face(n, .1), h = WIDE / 2 + .03, hi = SILL[1] - Y; s.at(at, turn, () => s.quad([-h, hi - .35, .142], [h, hi - .35, .142], [h, hi - .23, .142], [-h, hi - .23, .142], DARK)); }
+const dull = (r: number, g: number, b: number, wet = .2): Paint => ({ scan: 'plain', tint: [r, g, b], wet }), NIGHT: Paint = { scan: 'concrete-stained', tint: [.12, .11, .115], grime: .7 }, SLAB: Paint = { scan: 'concrete-stained', tint: [.06, .055, .06], grime: .8 }, SILLS: Paint = { scan: 'concrete-stained', tint: [.21, .195, .19], grime: .6 };
+const FRAME = dull(.055, .045, .038), GLASS = dull(.006, .007, .01, .9), BLINDS = [dull(.055, .045, .036), dull(.036, .04, .046), dull(.065, .034, .026), dull(.075, .066, .052)] as const;
+/** one ring of windows, `out` before the glass that is there: the middle, half the width, foot and head of each, and how far before the wall */
+const windows = (f: number, draw: (s: { n: number; k: number; x: number; w: number; a: number; b: number; z: number }) => void, around: (n: number, all: () => void) => void): void => { for (const n of ALL) if (f < floorsOf(n)) { const y = SILL[1] - Y + f * STOREY; around(n, () => { for (let k = 0; k < 3; k++) draw({ n, k, x: (k - 1) * WIDE / 3 + (k - 1) * -.06, w: .72, a: y + .95, b: y + 3.05, z: f < 7 && !afar(n) ? .03 : .1 }); }); } };
+const turned = (s: Shape) => (n: number, all: () => void): void => { const { at, turn } = face(n, .1); s.at(at, turn, all); }, flat = (s: Shape, x0: number, y0: number, x1: number, y1: number, z: number, by: Paint): void => s.quad([x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], by);
+/** how far before the wall it lies: before the balconies and the washing of the homes, whose lamps are the city's and know nothing of a mission */ const VEIL = 1.5;
+/** The tower without power, the last picture of the story: a stained wall before the homes, a slab and a line of sills at every storey, and windows in frames, darker than the wall, with a blind here and there, no two alike.
+ *  Where he stands then is the bridge before the gate, in the west: what only shows from near is on that side and up to 24 storeys, and a phone does without it */
+const seen = (n: number): boolean => Math.cos((n + .5) * 2 * Math.PI / TOWER.slices) < .2;
+export function black(s: Shape, phone = false): void {
+  const by = turned(s), half = (out: number): number => (TOWER.outer + VEIL + .15 + out) * Math.tan(Math.PI / TOWER.slices) + .02;
+  for (const n of ALL) { const hi = SILL[1] - Y, top = hi + floorsOf(n) * STOREY, h = half(0); by(n, () => {
+    flat(s, -h, hi, h, top + .4, VEIL, NIGHT); s.quad([-h, hi, 0], [h, hi, 0], [h, hi, VEIL], [-h, hi, VEIL], NIGHT); s.quad([-h, top + .4, VEIL], [h, top + .4, VEIL], [h, top + .4, 0], [-h, top + .4, 0], NIGHT); flat(s, -h, hi - .35, h, hi - .23, .142, DARK);
+    for (let y = hi, f = 0; f < floorsOf(n); f++, y += STOREY) { const out = half(.22); const near = !phone && seen(n) && f < 24; if (f && near) flat(s, -h, y - .16, h, y + .1, VEIL + .03, SLAB); /* (from below one sees the sills' undersides, in the shade) */ flat(s, -out, y + .78, out, y + .92, VEIL + .22, SILLS); if (near) s.quad([-h, y + .78, VEIL], [h, y + .78, VEIL], [out, y + .78, VEIL + .22], [-out, y + .78, VEIL + .22], SLAB); }
+  }); }
+  for (let f = 0; f < FLOORS; f++) windows(f, ({ n, k, x, w, a, b, z: z0 }) => {
+    const z = z0 + VEIL, dice = (n * 7 + f * 13 + k * 29 + n * f * 3 + k * f) % 11, cloth = BLINDS[(n * 3 + f + k * 2) % 4]!, head = b - .06;
+    const near = !phone && seen(n); if (near && f < 24) flat(s, x - w - .1, a - .06, x + w + .1, b + .1, z, FRAME); flat(s, x - w, a, x + w, b, z + .03, GLASS);
+    if (dice < 5 && seen(n)) { const down = [1, .4, .55, .72, 1][dice]!, right = dice === 4 ? x - w * .1 : x + w - .04; flat(s, x - w + .04, head - (head - a) * down, right, head, z + .06, cloth); }
+    if (near && f < 14) flat(s, x - .035, a, x + .035, b, z + .09, FRAME);
+  }, by);
 }
 /** The one floor that is lit then, that storey counted from 0. Those under ROUND are all alike: one is enough, moved up or down */
-export const oneFloor = (s: Shape, storey = 8): void => { ring(s, storey, .024, { scan: 'plain', tint: [1, .6, .3], glow: .09 }); };
+export const oneFloor = (s: Shape, storey = 8): void => { windows(storey, ({ x, w, a, b, z }) => { flat(s, x - w, a, x + w, b, z + VEIL + .12, { scan: 'plain', tint: [1, .6, .3], glow: .09 }); }, turned(s)); };
 /** Over each railing stands an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): with a run and a second jump he went over. The north line
  *  has the drop behind it, the south line before it, as they run from the square to the tower */
 export const edges = (walk: boolean): Solid[] => runs(walk).map(({ at: [x, , z], turn, long, line }): Solid => ({ x: x + Math.cos(turn * RAD) * long / 2, y: Y + 5.1, z: z - Math.sin(turn * RAD) * long / 2, hx: long / 2 + .08, hy: 4.05, hz: .05, rot: { x: 0, y: Math.sin(turn * RAD / 2), z: 0, w: Math.cos(turn * RAD / 2) }, tone: 'wall', edge: line ? 1 : -1 }));

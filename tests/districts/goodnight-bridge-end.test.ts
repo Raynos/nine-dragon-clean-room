@@ -1,10 +1,12 @@
 // The eastern end of Goodnight Bridge: no edge without a house or a railing, the street and the way over the court free, the stile's steps no higher than a stair's, and nobody stands in anything.
 import { expect, test } from 'vitest';
 import { people } from '../../src/districts/goodnight-bridge-end/people';
+import { lines } from '../../src/districts/goodnight-bridge-end/shapes';
 import { PLAN, SILLS, solidsOf, TREADS, WALLS } from '../../src/districts/goodnight-bridge-end/plan';
 import { COURT, ENDS, FROM, HOMES, LOW, OVER, RAILS, STILE, TO } from '../../src/districts/goodnight-bridge-end/where';
 import { DECK, MID } from '../../src/districts/goodnight-bridge/where';
 import { wallSolids } from '../../src/districts/station-road/walls';
+import { Shape } from '../../src/look/parts/shape';
 import { faults } from '../../src/look/street/plan';
 
 const houses = [...HOMES, ...([1, -1] as const).map((side) => ({ x0: OVER.x - OVER.half, x1: OVER.x + OVER.half, side, from: OVER.from, to: OVER.to }))];
@@ -31,3 +33,7 @@ test('the stile is a stair one can go up, and so are the sills', () => {
   const ys = [COURT.y, ...TREADS.filter((t) => t.b0 > 0).map((t) => t.y).sort((a, b) => a - b), STILE.top]; for (let i = 1; i < ys.length; i++) expect(ys[i]! - ys[i - 1]!).toBeLessThan(.31); expect(SILLS.length).toBe(2);
 });
 test('nobody stands in a wall', () => { for (const { id, at } of people.stands) expect(clear(at.x, at.y, at.z), id).toBeGreaterThan(id === 'looks-on' || id === 'at-the-end' || id === 'calls-the-score' ? .18 : .25); for (const { id, along } of people.rounds) for (const { x, y, z } of along) expect(clear(x, y, z), id).toBeGreaterThan(.45); });
+test('the chalk lines lie on the court, and none hangs over the landing beside it', () => {
+  const s = new Shape(); lines(s); const at = s.build().getAttribute('position'), [x0, z0] = COURT.ne, side = (to: readonly [number, number]) => { const x = to[0] - x0, z = to[1] - z0, l = Math.hypot(x, z); return { x: x / l, z: z / l, l }; }, sides = [side(COURT.se), side(COURT.nw)]; expect(at.count).toBeGreaterThan(100);
+  for (let i = 0; i < at.count; i++) for (const q of sides) { const m = (at.getX(i) - x0) * q.x + (at.getZ(i) - z0) * q.z; expect(m).toBeGreaterThan(0); expect(m).toBeLessThan(q.l); }
+});

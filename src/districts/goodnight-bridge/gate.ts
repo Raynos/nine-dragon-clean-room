@@ -1,7 +1,7 @@
 // The red gate house over the street: two storeys of homes on four feet, a lantern house on its roof. It is the first shelter from the wind, and the frame
 // through which one sees the gap and the lit studio.
 import type { Block } from '../../look/kit/block';
-import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { p, plain } from '../../look/things/make';
 import { facade } from '../../look/street/dress';
 import { cords } from '../west-market/dressing';
@@ -17,7 +17,7 @@ function tiled(s: Shape, x: number, y: number, hx: number, hz: number, high: num
     for (let z = -hz; z <= hz + .01; z += .62) s.tube(Array.from({ length: 6 }, (_, i): V3 => { const t = i / 5; return [x + k * hx * (1 - t), y + .04 + high * Math.pow(t, 1.35) + .34 * (1 - t) ** 3, MID + z]; }), .05, TILE, 4); }
   s.box([x - .16, y + high - .08, MID - hz - .2], [x + .16, y + high + .26, MID + hz + .2], GOLD, { bevel: .05 }); for (const e of [-1, 1]) for (const k of [-1, 1]) { const z = MID + e * hz; s.quad(...(e * k > 0 ? [[x, y, z], [x + k * hx * .92, y, z], [x, y + high, z], [x, y + high, z]] : [[x + k * hx * .92, y, z], [x, y, z], [x, y + high, z], [x, y + high, z]]) as [V3, V3, V3, V3], RED); }
 }
-interface House { x: number; half: number; from: number; to: number; ceiling: number; over: number; roof: number; /** of the lantern house on its roof. Left out: none */ top?: number }
+export interface House { x: number; half: number; from: number; to: number; ceiling: number; over: number; roof: number; /** of the lantern house on its roof. Left out: none */ top?: number }
 /** `RED` is the one at the gap; the one at the west end is painted `paint` and has a flat roof ridge and nothing on it */
 export function gateHouse(b: Block, house: House = GATE, seed = 311, RED: Paint = REDDISH, /** its floor and the storey on it are drawn elsewhere (loft.ts) */ hollow = false): void {
   const s = b.walls, { x, half, from, ceiling, over, roof, top } = house;
@@ -35,6 +35,8 @@ export function gateHouse(b: Block, house: House = GATE, seed = 311, RED: Paint 
   // big lanterns under the arch, on the side of the gap
   for (const q of [-2.1, 0, 2.1]) { lamp(s, [x + half + .8, ceiling - 1.55 + Math.abs(q) * .12, MID + q], .42); s.tube([[x + half + .8, ceiling - .75, MID + q], [x + half + .3, ceiling + .1, MID + q]], .02, DARK, 5); } s.lamp({ at: [x + half + .8, ceiling - 2.2, MID], colour: [1, .4, .16], power: 90, reach: 12, kind: 'lamp' }); s.lamp({ at: [x, ceiling - 1, MID], colour: [1, .7, .4], power: 70, reach: 11, kind: 'lamp' });
 }
+/** What the street's own look keeps of such a house, which is drawn in the look that is always there (tall.ts): its plants, its washing and its lamps */
+export function gateGreens(b: Block, house?: House, seed?: number, RED?: Paint): void { const aside = new Shape(); gateHouse(Object.create(b, { walls: { value: aside } }) as Block, house, seed, RED); b.walls.lamps.push(...aside.lamps); }
 /** what one sees of the homes beside the gap from the gap itself and from the edge, and the cords across it */
 export function homesAround(b: Block): void {
   const s0 = b.walls;

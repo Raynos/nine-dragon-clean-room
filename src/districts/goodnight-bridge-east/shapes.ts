@@ -8,8 +8,9 @@ import { p } from '../../look/things/make';
 import type { Shapes } from '../../zone/city/shapes';
 import { bars, deckStops, plates, railings } from '../goodnight-bridge/deck';
 import { overRails, type Edge } from '../goodnight-bridge/edges';
-import { gateHouse } from '../goodnight-bridge/gate';
+import { gateGreens, gateHouse } from '../goodnight-bridge/gate';
 import { handStops } from '../goodnight-bridge/hands';
+import { GATES } from '../goodnight-bridge/high';
 import { backs } from '../goodnight-bridge/west';
 import { DECK, MID } from '../goodnight-bridge/where';
 import { cords } from '../west-market/dressing';
@@ -29,8 +30,9 @@ function sides(b: Block): void {
   wall('east s3', true, DECK + .1, 701); wall('east s2', true, by('east s3').top, 703); wall('east n6', true, DECK + .1, 705); wall('east n7', false, DECK + .1, 707); wall('east n3', false, by('east n2').top, 709);
   for (const [id, east, seed] of [['east s1', true, 711], ['east s2', false, 713], ['east s4', true, 715], ['east s5', false, 717], ['east n1', true, 719], ['east n2', false, 721], ['east n3', true, 723], ['east n4', false, 725], ['east s4', false, 727], ['east s5', true, 729], ['east s6', false, 731]] as const) wall(id, east, DECK + .1, seed);
 }
-export function byHand(b: Block): void {
-  const s = b.walls; bars(s, FROM, TO, [[45, 3.05], [59, 3.05], [59.4, -3.05]]); railings(b, RAILS, []); backs(b, EASTERN, 641); gateHouse(b, OVER, 421, OCHRE); sides(b);
+/** `phone`: the gate house is drawn here too, for what is always there of it is only a light one (goodnight-bridge/tall.ts) */
+export function byHand(b: Block, phone = false): void {
+  const s = b.walls; bars(s, FROM, TO, [[45, 3.05], [59, 3.05], [59.4, -3.05]]); railings(b, RAILS, []); backs(b, EASTERN, 641); (phone ? gateHouse : gateGreens)(b, OVER, GATES.east.seed, GATES.east.paint); sides(b);
   // the seats for the show, and one lamp turned low, not to spoil it
   for (const [q, up] of ROWS) b.at([ROW_X, DECK, MID + q], 0, () => { s.box([-LONG, up - .05, -.15], [LONG, up, .15], PLANK, { bevel: .01 }); for (const e of [-1, 1]) s.box([e * (LONG - .3) - .2, 0, -.14], [e * (LONG - .3) + .2, up - .05, .14], OCHRE, { bevel: .015 }); s.box([-.7, up, -.16], [-.25, up + .035, .16], CLOTH, { bevel: .012 }); });
   s.lamp({ at: [SLOT.x1 - .5, DECK + 2.4, MID + 4.2], colour: [1, .66, .34], power: 22, reach: 6, kind: 'lamp' });
@@ -47,4 +49,4 @@ export const solidsOf = (): Flat[] => [
 ];
 export const edges = (): Edge[] => overRails(RAILS, []);
 export const solid = ({ yaw = 0, ...q }: Flat): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
-export const shapes: Shapes = () => { const { look, lamps, prints, solids } = streetShapes(PLAN, byHand), own = solidsOf(); plates(look.wet, FROM, TO); return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2 && q.hy > .2).map((q) => ({ ...q, yaw: q.yaw ?? 0 }))], ground: { solids: [...own.map(solid), ...edges().map(solid)] } }; };
+export const shapes: Shapes = ({ phone }) => { const { look, lamps, prints, solids } = streetShapes(PLAN, (b) => { byHand(b, phone); }), own = solidsOf(); plates(look.wet, FROM, TO); return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hx * q.hz > .2 && q.hy > .2).map((q) => ({ ...q, yaw: q.yaw ?? 0 }))], ground: { solids: [...own.map(solid), ...edges().map(solid)] } }; };

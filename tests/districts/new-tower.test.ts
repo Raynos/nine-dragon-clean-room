@@ -4,13 +4,12 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/new-tower/card';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
-import { comesOn, isOn } from '../../src/districts/new-tower/glass';
-import { LIT, north, ROUND, edges, lit, solids, storeyOf } from '../../src/districts/new-tower/foot';
+import { north, ROUND, edges, lit, solids, storeyOf } from '../../src/districts/new-tower/foot';
 import { makSolids } from '../../src/districts/new-tower/mak';
 import { load } from '../../src/districts/new-tower/look';
 import { shapes } from '../../src/districts/new-tower/shapes';
 import { people } from '../../src/districts/new-tower/people';
-import { BRIDGE, FLOORS, LETTERS, OUT, RAILS, SILL, STOREY, TOWER } from '../../src/districts/new-tower/plan';
+import { BRIDGE, FLOORS, LETTERS, OUT, RAILS, SILL, STOREY, TOWER, Y } from '../../src/districts/new-tower/plan';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -20,7 +19,7 @@ test('the bridge stays free from its middle to 3 m on both sides, and no spot st
   const mid = (BRIDGE.z[0] + BRIDGE.z[1]) / 2; for (const q of solids(false)) if (q.x > 51 && q.x < 73 && q.y > 250) expect(Math.abs(q.z - mid) - q.hz).toBeGreaterThan(3);
   for (const [name, { at }] of Object.entries(card.spots)) expect(solids(true).some((q) => !q.rot && q.y > 250 && Math.abs(at.x - q.x) < q.hx + .4 && Math.abs(at.z - q.z) < q.hz + .4), name).toBe(false);
 });
-test('what it hides is hung on the tower: none of its boxes could hold a wall of the tower, or reaches down into the gate', () => { for (const { min, max } of card.covers!) { expect(max.x - min.x).toBeLessThan(21); expect(min.y).toBeGreaterThan(BRIDGE.x.length + 250); expect(max.x).toBeLessThan(TOWER.x + TOWER.outer + 8.1); } });
+test('it hides nothing of the homes on the tower, only the strip of light under them: near by they are the ones one sees from afar', () => { for (const { min, max } of card.covers!) { expect(min.y).toBeGreaterThan(Y + 4); expect(max.y).toBeLessThan(SILL[1] + 1); } });
 test('it costs no more than 75,000 triangles and 24 lamps', async () => { const { look, lamps } = await load(), n = look!.shapes['new-tower']!.triangles + look!.shapes['new-tower-gate']!.triangles + look!.wet!.triangles; console.log(n, 'triangles,', lamps!.length, 'lamps'); expect(n).toBeLessThan(/* (with the letter walk open six more slices are near) */ 75_000); expect(lamps!.length).toBeLessThanOrEqual(24); });
 test('shut, nobody gets past a gate or in under the tower anywhere round its foot; open, both passages are free', () => {
   // along a circle just inside the outer wall: every place is a foot, a window or a gate. The east gate is the west one after half a turn, .7 m further out: Mak's room is behind it
@@ -75,11 +74,4 @@ test('for a mission the tower goes black but for one floor, which moves up by on
   lit(61); expect(size(floor)).toBe(0); expect(above.map((a) => size(a)).filter(Boolean)).toHaveLength(1); expect(above[storeyOf(61) - ROUND]!.shape.triangles).toBeGreaterThan(0); expect(above[storeyOf(61) - ROUND]!.shape.triangles).toBeLessThan(floor!.shape.triangles);
   // floor 40 lies at the landing's own height, y 369.85
   lit(40); expect(SILL[1] + storeyOf(40) * STOREY).toBeCloseTo(369.85, 0); lit(); expect([size(night), size(floor)]).toEqual([0, 0]);
-});
-test('its windows are dark by day, light up floor by floor towards evening, and those over the last lit floor never do', () => {
-  const lit = (clock: number): number => Array.from({ length: FLOORS }, (_, f) => f).filter((f) => isOn(f, clock)).length;
-  expect([lit(9), lit(12), lit(16.5)]).toEqual([0, 0, 0]); expect(lit(18)).toBeGreaterThan(3); expect(lit(18.64)).toBeGreaterThan(lit(18)); expect(lit(18.64)).toBeLessThan(LIT); expect(lit(20.5)).toBe(LIT); expect(lit(3)).toBe(LIT);
-  // never many at once
-  const times = Array.from({ length: LIT }, (_, f) => comesOn(f)!).sort((a, b) => a - b); for (let i = 0; i + 4 < times.length; i++) if (times[i]! > times[0]! && times[i + 4]! < times.at(-1)!) expect(times[i + 4]! - times[i]!).toBeGreaterThan(.02);
-  expect(comesOn(LIT)).toBeNull();
 });

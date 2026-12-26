@@ -7,7 +7,7 @@ import { dice } from '../look/stand/street';
 import { ROOMS } from '../look/parts/panes';
 import { SELLS, signShape, type Trade } from '../look/doors/fronts';
 import { SIGNS } from '../look/signs';
-import { hash, washOf } from './plain';
+import { hash, ofTower, washOf } from './plain';
 import { inCity, type Bay, type Behind, type Front, type Home, type Hung } from './form';
 
 /** what a corner's first byte says. `wall`: by is its colour, last byte its shade; tone is the wall's kind, how far along its window a corner lies, that window's number, and the wall's own. `glass`: at is where on the pane, last byte its light; by is its size in fortieths of a metre, its room (and 16 if somebody is in it), and its lamp's colour times 8 with its curtain.
@@ -71,7 +71,7 @@ export class Middle {
 
   /** one bay with its wall, its hole and what hangs on it. `rgb`: the colour its designer gave the house, 0xrrggbb */
   bay(f: Front, b: Bay, rgb: number, phone: boolean): void {
-    this.f = f; const h = b.hole, wash: RGB = b.dice ? washOf(b.dice.house, f.at[1] + b.y, rgb) : [.2, .17, .13], dye = pick(GAY, b.seed * 7 + 61), q = b.fill, x0 = b.x, x1 = b.x + b.wide, y0 = b.y, y1 = b.y + b.high; this.wall(b, wash, x0, y0, x1, y1, 0, 1, 1, q.is === 'shop' ? 1 : q.is === 'window' || q.is === 'balcony' ? q.behind.lit * (b.walk ? 1 : .8) * (q.behind.hue[0] < .9 ? .4 : 1) : q.is === 'door' ? q.lit : q.is === 'shutter' ? .5 : 0);
+    this.f = f; const h = b.hole, wash: RGB = b.dice ? washOf(b.dice.house, f.at[1] + b.y, rgb, ofTower(f.at[0], f.at[1] + b.y, f.at[2])) : [.2, .17, .13], dye = pick(GAY, b.seed * 7 + 61), q = b.fill, x0 = b.x, x1 = b.x + b.wide, y0 = b.y, y1 = b.y + b.high; this.wall(b, wash, x0, y0, x1, y1, 0, 1, 1, q.is === 'shop' ? 1 : q.is === 'window' || q.is === 'balcony' ? q.behind.lit * (b.walk ? 1 : .8) * (q.behind.hue[0] < .9 ? .4 : 1) : q.is === 'door' ? q.lit : q.is === 'shutter' ? .5 : 0);
     // (every other piece of wall is a shade over this one)
     if (h) {
       const x = b.x + h.x, y = b.y + h.y, w = h.wide, t = h.high, mid = x + w / 2, o = f.before;

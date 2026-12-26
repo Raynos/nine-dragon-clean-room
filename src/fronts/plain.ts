@@ -25,11 +25,14 @@ const shiftOf = (own: number): number => Math.floor(Math.fround(own * Math.froun
 /** whose house it is: four windows wide on most walls and seven storeys high, then another begins (facade.ts, H) */
 const houseAt = (no: number, storey: number, own: number): number => hash(Math.floor((no + shiftOf(own)) / 4) * 13 + Math.floor((storey + own * 3) / 7) * 71 + own * 29 + 1700);
 const WASH = [[1.02, .72, .36], [.5, .82, .66], [1, .6, .54], [.52, .72, .96], [1.02, .94, .74], [.86, .42, .32], [.36, .68, .7], [.84, .84, .82]] as const;
+/** The New Tower's homes over its gate (src/districts/new-tower/plan.ts; its ring stands 24 to 45 m from its middle, and nothing else up there within 50): one sees them from the start square and from all over the gorge, and walks up to them. So near by they keep
+ *  the colours they have from afar, and whoever is up there is still up here: no window goes dark as he comes nearer */
+export const ofTower = (x: number, y: number, z: number): boolean => y > 259 && Math.abs(Math.hypot(x - 120, z - 140) - 35) < 15;
 /** the colour of that house's wall (as light), out of what its designer painted it, 0xrrggbb: as facade.ts mixes it */
-export function washOf(H: number, y: number, rgb: number): [number, number, number] {
+export function washOf(H: number, y: number, rgb: number, tower = false): [number, number, number] {
   const base = [16, 8, 0].map((n) => Math.min(.85, (((rgb >> n) & 255) / 255) ** 2 * 1.2)), grey = Math.max(.16, base[0]! * .3 + base[1]! * .55 + base[2]! * .15), wash = WASH[Math.min(7, Math.floor(more(H, 7) * 8))]!, up = upOf(y) * .6 + .32;
   // (quieter than there: the houses lie closer to each other in tone, and what makes the wall a city is its light)
-  const c = base.map((v, i) => { const a = v * (more(H, 19) * .35 + .62), b = grey * wash[i]! * (more(H, 23) * .5 + .95); return a + (b - a) * up; }), mean = c[0]! * .3 + c[1]! * .55 + c[2]! * .15, dull = mean * .45 + .1; return c.map((v, i) => (v * .27 + dull * [.93, .99, 1.1][i]! * .73) * .66) as [number, number, number];
+  const c = base.map((v, i) => { const a = v * (more(H, 19) * .35 + .62), b = grey * wash[i]! * (more(H, 23) * .5 + .95); return a + (b - a) * up; }), mean = c[0]! * .3 + c[1]! * .55 + c[2]! * .15, dull = mean * .45 + .1; if (tower) return c.map((v, i) => (v * .85 + dull * [.93, .99, 1.1][i]! * .15) * .85) as [number, number, number]; return c.map((v, i) => (v * .27 + dull * [.93, .99, 1.1][i]! * .73) * .66) as [number, number, number];
 }
 export function thrown(no: number, storey: number, own: number, y: number): Thrown {
   const shift = shiftOf(own), H = houseAt(no, storey, own), C = hash(no * 3 + storey * 127 + own * 31 + 500), h = (k: number): number => more(H, k), c = (k: number): number => more(C, k);
@@ -41,7 +44,8 @@ export function thrown(no: number, storey: number, own: number, y: number): Thro
 }
 /** Low over a street or a deck people are still up, high over it they sleep: so the light gathers where the stalls are. And it gathers by houses: in some nearly everybody is at home, others are dark, so that the wall is no
  *  salt and pepper. Nearly all of it is amber. `over`: m from the nearest floor below it; `house`, `storey`: whose window it is */
-function wakes(t: Thrown, over: number, house: number, storey: number): Behind {
+export function wakes(t: Thrown, over: number, house: number, storey: number, tower = false): Behind {
+  /* (those that are lit from afar, and a few more: .45 of all) */ if (tower) return { ...t.behind, lit: t.behind.lit || t.lamp >= .55 ? Math.max(.6, t.bright) : 0, ...(t.figure && t.lamp >= .55 && { somebody: true as const }) };
   const { somebody: _, ...b } = t.behind, most = over < 4 ? .82 : over < 8 ? .6 : over < 14 ? .48 : .4, share = Math.min(.92, most * (hash(Math.round(house * 1e6) + Math.floor(storey / 2) * 17) < .4 ? .3 : 1.47)), lit = t.lamp >= 1 - share ? Math.max(.3, t.bright) : 0;
   const odd = b.hue[0] < .9 ? (b.hue[2] > .9 ? .5 : .3) : b.hue[1] < .3 ? .3 : 1, hue: Behind['hue'] = more(t.lamp, 331) < odd ? b.hue : [1, .56, .24]; return { ...b, hue, lit, ...(lit > 0 && t.figure && { somebody: true as const }) };
 }
@@ -119,7 +123,7 @@ export function frontsOf(b: House, w?: Eyes): Front[] {
           continue;
         }
         const open = w ? w.seen(side, x, low, bay, high - low) : 2; if (!open) continue;
-        const t = thrown(no, s, own, y0), behind = w ? wakes(t, Math.min(...floors.map((q) => (q.y < low + 1 ? low - q.y : Infinity)), 99), dice.house, s) : t.behind, [l, r] = forward ? [t.x0, t.x1] : [1 - t.x1, 1 - t.x0], view = !w || open === 2 ? 2 : w.seen(side, x + l * bay, y0 + t.y0, (r - l) * bay, t.y1 - t.y0), clear = view === 2, whole = clear && y0 + t.y0 >= foot + .02 && y0 + t.y1 <= top - .05 && !narrow, hung: Hung[] = [];
+        const t = thrown(no, s, own, y0), behind = w ? wakes(t, Math.min(...floors.map((q) => (q.y < low + 1 ? low - q.y : Infinity)), 99), dice.house, s, ofTower(b.x, y0, b.z)) : t.behind, [l, r] = forward ? [t.x0, t.x1] : [1 - t.x1, 1 - t.x0], view = !w || open === 2 ? 2 : w.seen(side, x + l * bay, y0 + t.y0, (r - l) * bay, t.y1 - t.y0), clear = view === 2, whole = clear && y0 + t.y0 >= foot + .02 && y0 + t.y1 <= top - .05 && !narrow, hung: Hung[] = [];
         const stands = t.kind === 'balcony' && (!w || w.seen(side, x + .1 * bay, y0 + .15, bay * .8, 1.6, STANDS) === 2);
         // (what is partly covered, or cut by a floor, has a plain window with nothing before it: without those half of such a wall was blank)
         const y1 = Math.max(y0 + t.y0, low + .25, foot + .12), y2 = Math.min(y0 + t.y1, high - .1, top - .1), some = !whole && view > 0 && !narrow && t.kind !== 'none' && y2 - y1 >= .7;

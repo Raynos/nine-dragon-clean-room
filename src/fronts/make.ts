@@ -16,7 +16,7 @@ import { p } from '../look/things/make';
 import './kit';
 import { fillerOf, hangerOf, inCity, jointOf, THICK, type Bay, type Front, type Gives, type Here, type Stand } from './form';
 import { Middle, type Stuck } from './middle';
-import { CityFronts, hash, keyOf, washOf } from './plain';
+import { CityFronts, hash, keyOf, ofTower, washOf } from './plain';
 
 /** m: the edges of a tile seen from some way off, and of one right before him */
 export const COARSE = 16, FINE = 8;
@@ -89,7 +89,7 @@ export class Maker {
 
   /** one bay with its wall, its hole, what fills it and what hangs on it */
   private bay(block: Block, { f, b, rgb }: Placed, level: 0 | 1): Stand[] {
-    const wall = f.wall ?? (b.dice ? coat(WALLS[Math.floor(hash(Math.round(b.dice.house * 1e6)) * WALLS.length)]!, washOf(b.dice.house, f.at[1] + b.y, rgb)) : BOARDS), h = b.hole, hole = h && ([b.x + h.x, b.y + h.y, b.x + h.x + h.wide, b.y + h.y + h.high] as const), stands: Stand[] = [];
+    const wall = f.wall ?? (b.dice ? coat(WALLS[Math.floor(hash(Math.round(b.dice.house * 1e6)) * WALLS.length)]!, washOf(b.dice.house, f.at[1] + b.y, rgb, ofTower(f.at[0], f.at[1] + b.y, f.at[2]))) : BOARDS), h = b.hole, hole = h && ([b.x + h.x, b.y + h.y, b.x + h.x + h.wide, b.y + h.y + h.high] as const), stands: Stand[] = [];
     const o = f.before ?? 0; if (!o) wallWith(block.walls, [b.x, b.y, b.x + b.wide, b.y + b.high], hole ? [hole] : [], wall, level ? .14 : THICK);
     // (floors are laid by eye: a wall that ends exactly at one lets the sky through under it)
     if (!o && (b.walk || b.y < .01)) block.walls.quad([b.x, b.y - .12, 0], [b.x + b.wide, b.y - .12, 0], [b.x + b.wide, b.y, 0], [b.x, b.y, 0], wall);

@@ -4,7 +4,7 @@
 // ../new-tower/foot.ts reads `open` here for the gap in the north railing and for the two bays that stand open.
 import type { Mark } from '../../../pages/one/types';
 import type { Card } from '../../zone/city/district';
-import { TOP } from '../new-tower/plan';
+import { SILL } from '../new-tower/plan';
 import { LAST, PAPER, ROOM, SLICES, TEA, TEA_AT, UP, WIDE, YARD, at, frame, on, side } from './plan';
 
 const RAD = Math.PI / 180;
@@ -16,7 +16,7 @@ const rim = (z: number): (readonly [number, number])[] => SLICES.flatMap((n) => 
 export const card: Card = {
   id: 'letter-walk', partOf: 'new-tower', number: 21, name: 'The New Tower',
   box: { min: { x: Math.min(...walk.map((b) => b.min.x)), y: UP - 6, z: Math.min(...walk.map((b) => b.min.z)) }, max: { x: Math.max(...walk.map((b) => b.max.x)), y: UP + 12, z: Math.max(...walk.map((b) => b.max.z)) } },
-  walk, /* (the city's signs and washing on the tower's face, as in ../new-tower/card.ts: that box doesn't reach round to the east) */ covers: SLICES.map((n) => { const [x, , z] = on(n, 0, 1.7); return { min: { x: x - 6.3, y: UP + 4.5, z: z - 6.3 }, max: { x: x + 6.3, y: TOP + .5, z: z + 6.3 } }; }),
+  walk, /* (the city's signs and washing on the tower's face, as in ../new-tower/card.ts: that box doesn't reach round to the east) */ covers: SLICES.map((n) => { const [x, , z] = on(n, 0, 1.7); return { min: { x: x - 6.3, y: UP + 4.5, z: z - 6.3 }, max: { x: x + 6.3, y: SILL[1] + .6, z: z + 6.3 } }; }),
   floor: [...rim(WIDE + .2), ...rim(-5).reverse()], ways: [], joins: [{ at: { x: 72, y: UP, z: 138.5 }, to: 'new-tower' }, { at: { x: 69.6, y: UP, z: 134.2 }, to: 'tower-stair' }, { at: { x: 168, y: UP, z: 137 }, to: 'station-road-bridge' }, /* (the scaffold stair) */ { at: at(26, 4.6, 4.65, .05), to: 'hanging-galleries' }], open: true, stops: { stop: 'The letter walk' },
   spots: {
     rise: spot(17, 1, 3, -90), stop: spot(17, -2.2, 3.3, -90), view: spot(21, -.6, 5.2, 0), yard: spot(YARD, 1, 3, 90), east: spot(LAST - 1, 0, 3, 90),

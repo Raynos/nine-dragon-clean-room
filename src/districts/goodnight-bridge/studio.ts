@@ -1,10 +1,11 @@
 // The studio on Goodnight Bridge as one sees it from the street: the thirteen steel frames that carry it, the low ceiling of the hall under it with its rows
 // of show bulbs, the lit walls over the gap, and the round office on its roof. It is shut: nothing here has a door that opens.
 import type { Block } from '../../look/kit/block';
-import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { Shape as Drawn, type Paint, type Shape, type V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
-import { p, plain } from '../../look/things/make';
+import { dyed, p, plain } from '../../look/things/make';
 import { fromBelow } from './deck';
+import { LATE, REST } from './title';
 import { DECK, FIN, FRAMES, HATCHES, MID, STUDIO, WINDOW } from './where';
 
 const STEEL: Paint = p('metal-flaking', [.36, .64, .56], { wet: .35, grime: .6 }), FOOT: Paint = p('metal-flaking', [.86, .8, .64], { wet: .35, grime: .75 }), EDGE: Paint = p('metal-flaking', [.3, .5, .45], { grime: .7 }), BOARDS: Paint = p('wood-planks', [.62, .42, .3], { grime: .6, wet: .1 }), RUST: Paint = p('metal-flaking', [.62, .2, .1], { grime: .6, wet: .3 }), GOLD: Paint = p('metal-flaking', [1.2, .82, .34], { grime: .4 }), SHEET: Paint = p('metal-sheet', [.72, .52, .36], { grime: .7, wet: .3 }), ROOF: Paint = p('roof-tin', [.4, .62, .58], { grime: .6 });
@@ -58,7 +59,23 @@ function office(s: Shape): void {
 }
 /** what the giant screen throws up over both edges: blue on railings, nets and the bellies of the stalls */
 function below(s: Shape): void { for (let x = -46; x <= 34; x += 8) for (const k of [1, -1]) { const near = fromBelow(x) * (k > 0 ? 1 : .45); if (near > .14 && !HATCHES.some((h) => h.side === k && Math.abs(h.x - x) < 1)) s.lamp({ at: [x, DECK - 1.8, MID + k * 13.4], colour: [.3, .66, 1], power: 210 * near, reach: 17, kind: 'sign' }); } for (const x of WINDOW) s.lamp({ at: [x, 340.6, MID + 9.3], colour: [.36, .68, 1], power: 60, reach: 9, kind: 'sign' }); }
-export function studio(b: Block): void { const s = b.walls; hall(s); hallAbove(s); office(s); below(s); }
+/** On its roof: the show's name in tubes as high as two storeys, on a frame of iron (from the square 200 m off one reads it), and on the other side of the office what a house up here needs: tanks, coolers, aerials and a line of washing */
+function onRoof(s: Shape): void {
+  const y = STUDIO.roof, z = MID + STUDIO.half - .6, H = 7.6, DARK = plain([.05, .02, .02]);
+  s.at([-21.4, y + 1.1, z], 0, () => {
+    for (const x of [-8.6, -4.3, 0, 4.3, 8.6]) { s.box([x - .09, -1.1, -.3], [x + .09, H + .3, -.12], RUST, { skip: 'y' }); s.tube([[x, H * .8, -.3], [x, -1.1, -3.4]], .07, RUST, 5); } for (const h of [-.2, H * .5, H + .2]) s.box([-8.8, h - .08, -.24], [8.8, h + .08, -.08], RUST);
+    for (const [u0, strokes] of [[-8.2, LATE], [.6, REST]] as const) for (const line of strokes) { const on = (d: number): V3[] => line.map(([u, v]) => [u0 + u * H, v * H, d]); s.tube(on(.1), .15, RED, 6); s.tube(on(-.02), .24, DARK, 5); }
+  });
+  for (const [x, q, r, h] of [[15.2, -4.6, 1.35, 2.7], [18.6, -5, 1.1, 2.2], [27.4, 3.6, 1.5, 3]] as const) { for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) s.box([x + a * r * .65 - .07, y, MID + q + b * r * .65 - .07], [x + a * r * .65 + .07, y + 1.5, MID + q + b * r * .65 + .07], RUST, { skip: 'y' }); s.tube([[x, y + 1.5, MID + q], [x, y + 1.5 + h, MID + q]], r, EDGE, 14, true); s.tube([[x, y + 1.5 + h, MID + q], [x, y + 1.8 + h, MID + q]], r * .55, ROOF, 12, true); for (const k of [.25, .75]) s.tube([[x, y + 1.46 + h * k, MID + q], [x, y + 1.54 + h * k, MID + q]], r + .04, RUST, 14, true); }
+  for (const [x, q, h] of [[13.4, 5.8, 6.4], [23.2, -6.2, 8.2], [30.8, -2, 5.2], [-12.4, -6.4, 7]] as const) { s.tube([[x, y, MID + q], [x, y + h, MID + q]], .05, EDGE, 5); for (const [k, w] of [[.97, .9], [.88, 1.2], [.79, 1.5], [.7, 1.1]] as const) s.box([x - w / 2, y + h * k - .025, MID + q - .025], [x + w / 2, y + h * k + .025, MID + q + .025], EDGE); }
+  for (const x of [20.6, 22.4, 24.2]) { s.box([x - .7, y, MID + 1.2], [x + .7, y + 1.1, MID + 2.4], SHEET, { bevel: .03, skip: 'y' }); s.tube([[x, y + 1.1, MID + 1.8], [x, y + 1.2, MID + 1.8]], .45, EDGE, 12, true); }
+  // the washing of whoever works late, towards the square
+  const r = dice(31), from = 13.6, to = 25.8, l = MID + 7; for (const x of [from, to]) s.tube([[x, y, l], [x, y + 2.5, l]], .05, RUST, 5); s.tube([[from, y + 2.4, l], [(from + to) / 2, y + 2.2, l], [to, y + 2.4, l]], .015, EDGE, 4);
+  for (let x = from + .5; x < to - 1; x += 1.05 + r() * .5) { const w = .6 + r() * .4, h = .8 + r() * .8, c = ([[.72, .7, .62], [.55, .12, .08], [.1, .34, .36], [.68, .48, .16], [.2, .26, .42]] as const)[Math.floor(r() * 5)]!, t = dyed(c, { grime: .2 }); s.quad([x, y + 2.25 - h, l + .02], [x + w, y + 2.25 - h, l + .02], [x + w, y + 2.25, l], [x, y + 2.25, l], t); s.quad([x + w, y + 2.25 - h, l + .02], [x, y + 2.25 - h, l + .02], [x, y + 2.25, l], [x + w, y + 2.25, l], t); }
+}
+/** All of it over the hall: one sees it from all over the city, so it is in the look that is always there (tall.ts), and the bridge's own has only its lamps */
+export function overHall(s: Shape): void { hallAbove(s); office(s); onRoof(s); }
+export function studio(b: Block, whole = false): void { const s = b.walls, high = whole ? s : new Drawn(); overHall(high); if (!whole) s.lamps.push(...high.lamps); hall(s); below(s); }
 interface Stop { x: number; y: number; z: number; hx: number; hy: number; hz: number }
 /** the frames' fins; and the whole wall over the gap: his jumps take him up to the stair's porch, and the studio is shut */
 export const studioStops = (): Stop[] => [{ x: STUDIO.x0 + .15, y: (STUDIO.from + STUDIO.to) / 2, z: MID, hx: .15, hy: (STUDIO.to - STUDIO.from) / 2, hz: STUDIO.half }, ...FRAMES.flatMap((x) => [-1, 1].map((k) => ({ x, y: (DECK + FIN.beam) / 2, z: MID + k * (FIN.from + FIN.to) / 2, hx: .2, hy: (FIN.beam - DECK) / 2, hz: (FIN.to - FIN.from) / 2 + .04 })))];
