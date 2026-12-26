@@ -2,7 +2,7 @@
 # well: one sheet of signs was too high for the graphics chip. That fault stops a publish now (pages.yml, `shaders`); this finds black that comes without an error.
 # The publish doesn't wait for it, for one such picture takes minutes. It is about the newest publish only: a newer one ends it, and there is never more than one.
 # It also counts the street's people in the moment the cover goes: that morning the square stood empty then, and they came seconds later (tools/first-folk.mjs).
-# Red: the picture was black, or the square empty. It lies with the run, and the run's name has the commit. No picture at all is only a warning: the software chip goes out at times.
+# Red: the picture was black, or the square empty. It lies with the run, and the run's name has the commit. No picture at all is tried once more, and then it is red too: nobody has seen the city.
 name: Light
 run-name: Light of ${{ github.event.workflow_run.head_sha || inputs.run }}
 
@@ -29,7 +29,7 @@ jobs:
   light:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       RUN: ${{ github.event.workflow_run.id || inputs.run }}
       GH_TOKEN: ${{ github.token }}
@@ -70,6 +70,15 @@ jobs:
           npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
           echo '{"page":"/one/?city=city&hud=0","first":true,"view":"640x460","steps":[["go",1],["shot","1"]]}' > wish.json
           node tool/tools/draw.mjs site wish.json out
+        env:
+          MADE_MOST: 700
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
+      # (a slow machine may not get it done: once more, and then a picture that is missing is red, for nobody has seen the city)
+      - if: steps.new.outputs.is != '0'
+        name: Once more, if there is none
+        continue-on-error: true
+        timeout-minutes: 10
+        run: '[ -s out/1.png ] || node tool/tools/draw.mjs site wish.json out'
         env:
           MADE_MOST: 700
           PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core

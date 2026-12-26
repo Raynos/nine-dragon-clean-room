@@ -4,7 +4,7 @@
 //   node tools/light.mjs out/1.png [least]      the mean light of its middle, 0 to 255. Under `least` (20) it ends with 1. Dragon Gate Square has about 80, the black city had 3
 //
 // Is `first.json` beside it (tools/first-folk.mjs), it is asked as well whether the street's people were there when the cover went. Under FOLK of them, or with somebody made and not drawn, it ends with 1.
-// No picture at all is no answer: it says so as a warning and ends with 0, for the software chip on GitHub's machines goes out at times.
+// No picture at all ends with 1 as well: light.yml has tried twice by then, and nobody has seen whether the city is black.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { inflateSync } from 'node:zlib';
@@ -38,7 +38,7 @@ export function lightOf(png) {
 if (process.argv[1] && import.meta.filename === process.argv[1]) {
   const [, , file, least = '20'] = process.argv; if (!file) { console.error('usage: node tools/light.mjs <picture.png> [least]'); process.exit(2); }
   const list = join(dirname(file), 'first.json'), folk = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')) : null, empty = missesFolk(folk); console.log(`people in the first picture: ${folk ? JSON.stringify(folk) : 'nobody has counted'}`); if (empty) { console.log(`::error title=The square is empty::${empty}`); process.exitCode = 1; }
-  if (!existsSync(file)) { console.log(`::warning title=No first picture::${file} was not drawn, so nobody has seen whether the city is black`); process.exit(); }
+  if (!existsSync(file)) { console.log(`::error title=No first picture::${file} was not drawn, not at the second try either, so nobody has seen whether the city is black`); process.exit(1); }
   const light = lightOf(readFileSync(file)); console.log(`the mean light of the first picture: ${light.toFixed(1)}, and ${least} is the least`);
   if (light < Number(least)) { console.log('::error title=The city is black::The first picture of the game is as good as black, and it is public'); process.exit(1); }
 }
