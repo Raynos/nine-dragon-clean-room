@@ -53,7 +53,7 @@ class CityLightNode extends (THREE as N).AnalyticLightNode {
       const g = grids.read(p, n), up: N = n.y.mul(0.5).add(0.5), all: N = mix(ground, sky, up).mul(mix(g.sky, sqrt(max(g.sky, 0)), (fill as N).mul(.5)).mul((lift as N).x).add((lift as N).y).add((fill as N).mul(.05)));
       const here: N = g.lamps.mul(near.rest(p)).mul(gain).add(g.bounce.mul(thrown)).add(g.back.mul(round)).add(all);
       // (between two districts the walls stand in the plain city's own light, and only in that. Whoever stands before them gets as much of it as they do: he had none, and was a black hole before a pale wall)
-      const side4: N = guest && plain ? cornerAir(plain, p, !!builder.isFlatShading()) : null, more: N = guest && plain ? max(plain.falls({ lamps: side4.xyz, open: side4.w }, n).mul((folk as N).x).mul(clamp((sky as N).b.mul(4), 0, 1)).sub(here), 0).toVar() : null, comes: N = more ? here.add(more).toVar() : here;
+      const side4: N = guest && plain ? cornerAir(plain, p, !!builder.isFlatShading()) : null, more: N = guest && plain ? max(plain.falls({ lamps: side4.xyz, open: side4.w }, n, true).mul((folk as N).x).mul(clamp((sky as N).b.mul(4), 0, 1)).sub(here), 0).toVar() : null, comes: N = more ? here.add(more).toVar() : here;
       // (the darkest a thing may look, whatever its colour and whatever falls on it: cool, a little less from below and on every second side, or a corner has no edge. In a room the sky is 0, and this with it)
       const grey: N = vec3(.3, .55, .15), own: N = dot((diffuseColor as N).rgb, grey), none: N = smoothstep(0, DARKEST, dot(comes, grey).mul(own)).oneMinus(), outside: N = clamp((sky as N).b.mul(4), 0, 1), side: N = n.y.mul(.2).add(n.x.mul(.16)).add(n.z.mul(.09)).add(.8);
       if (guest) { even = more ? here : comes; filled = more; } else context.irradiance.addAssign(comes);
@@ -114,7 +114,7 @@ export class CityLight extends THREE.Light {
   readonly shade = common(new THREE.Color(0, 0, 0));
   /** The plain city's own light (pages/city/day.ts), set before anybody is drawn; null: there is no plain city round this place. TSL. `air`: the lamps' light and the share of open sky at a place, one read;
    *  `falls`: what of it falls on a face that looks along `n`. Bodies read it once a corner, a step out along their own roundness, so that each side has the light of its side */
-  plain: { air(p: N): { lamps: N; open: N }; falls(air: { lamps: N; open: N }, n: N): N } | null = null;
+  plain: { air(p: N): { lamps: N; open: N }; falls(air: { lamps: N; open: N }, n: N, somebody?: boolean): N } | null = null;
   /** what falls on people beside the lamps, wherever they stand (FOLK): fill, floor, rim, least rim */ readonly folk = common(new THREE.Vector4(...folkAt(0)));
   /** when they give way to the lamps beside somebody (YIELDS) */ readonly yields = common(new THREE.Vector3(...YIELDS, 0));
   /** 0: a street; 1: a talk or a film (FILMED) */ filmed(much: number): void { (this.folk.value as THREE.Vector4).set(...folkAt(much)); (this.yields.value as THREE.Vector3).z = much; }
