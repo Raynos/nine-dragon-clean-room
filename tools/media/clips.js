@@ -21,7 +21,7 @@ const MEDIA_CLIPS = [
   // ============================================================ moving
   CLIP('umbrella-glide', {
     title: 'Under the umbrella, down to the Night Market', secs: 3.9, poster: 0.3,
-    what: 'Ren Tao steps off the roofs over Dragon Gate Square, opens the umbrella, sinks past the rim and the cable cars and comes down over the Night Market.',
+    what: 'Ren Tao hangs under the umbrella over Dragon Gate Square, sinks past its gate, its rim and a cable car, and comes down on the wet floor of the Night Market.',
     where: 'Dragon Gate Square to the Night Market', why: 'Every ledge is a way down.',
     async setup(M, A) { const S = STAGE; await at(M, A, [-2, 268, 86, 180], { flies: true }); S.rig(M, (t) => { const p = S.feet, k = S.ease(t / 4); return { pos: [p[0] + 1.6 * k, p[1] + S.mix(0.9, 1.9, k), p[2] - S.mix(6.4, 4.6, k)], at: [p[0], p[1] + 1.45, p[2]], fov: 50 }; }, { live: true, quick: 0.2 }); },
     act(M, A) { const S = STAGE; A.stay(null); A.g.hero.fly(false); S.steer((t) => (t < 2.05 ? N : t < 2.7 ? 0 : null)); S.play([[0.15, () => A.press('jump', true)]]); },
@@ -78,10 +78,10 @@ const MEDIA_CLIPS = [
     act() { STAGE.pace = 0.4; STAGE.path([[-14, 88.6]], {}); },
   }),
   CLIP('paper-dragon', {
-    title: 'The paper dragon on the square', secs: 8, poster: 0.4, crf: 31,
+    title: 'The paper dragon on the square', secs: 4.6, poster: 0.5, crf: 30,
     what: 'Twenty metres of lit paper on nine poles go round Dragon Gate Square after the pearl, over the heads of the people who stopped to look.',
     where: 'Dragon Gate Square', why: 'The gate and the square are named after it.',
-    async setup(M, A) { const S = STAGE; await at(M, A, [13.6, 250.05, 108, 200]); S.dragon.t = 51 + 50 / 1.02; S.rig(M, (t) => { const p = S.dragon.head.pos, k = S.even(t / 11); return { pos: [p.x + S.mix(5.2, 3.6, k), S.mix(251.4, 251.9, k), p.z - S.mix(2.6, 2.4, k)], at: [p.x - 0.6, 252.1, p.z], fov: 50 }; }, { live: true, quick: 0.1 }); await M.secs(2); },
+    async setup(M, A) { const S = STAGE; await at(M, A, [13.6, 250.05, 108, 200]); S.dragon.t = 51 + 54 / 1.02; S.rig(M, (t) => { const p = S.dragon.head.pos, k = S.even(t / 8); return { pos: [p.x + S.mix(5.2, 2.5, k), S.mix(251.3, 251.8, k), p.z - S.mix(2.7, 1.5, k)], at: [p.x - 0.6, 252.1, p.z], fov: 50 }; }, { live: true, quick: 0.1 }); await M.secs(2); },
   }),
   CLIP('iron-flower', {
     title: 'The iron flower', secs: 8, poster: 0.55, crf: 30,

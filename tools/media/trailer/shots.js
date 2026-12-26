@@ -60,7 +60,7 @@
   shot({
     name: 't30-roofs', dur: 4,
     async setup(M, A) {
-      const S = window.STAGE; await at(M, A, [189.1, 410.1, -167, 0]); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 1.6, p[1] + 1.1, p[2] + 4.7], at: [p[0], p[1] + 1.3, p[2]], fov: 52 }; }, { live: true, quick: 0.18 });
+      const S = window.STAGE; await at(M, A, [189.1, 410.1, -167, 0]); S.rig(M, () => { const p = S.feet; return { pos: [p[0] + 1.5, p[1] + 0.9, p[2] + 3.5], at: [p[0] - 0.1, p[1] + 1.35, p[2]], fov: 52 }; }, { live: true, quick: 0.18 });
     },
     action(M, A) { const S = window.STAGE; S.path([[189.2, -158], [189.6, -148], [190.7, -138], [192, -128], [193.4, -119], [195, -106], [196.6, -101]]); A.press('sprint', true); S.when([[(p) => p.z > -161.6, () => S.tap('jump', 0.12)], [(p) => p.z > -150.9, () => S.tap('jump', 0.14)], [(p) => p.z > -146.6, () => S.tap('dodge')], [(p) => p.z > -131.2, () => S.tap('jump', 0.14)], [(p) => p.z > -126.8, () => S.tap('dodge')], [(p) => p.z > -114.4, () => S.tap('jump', 0.14)]]); },
     after(M, A) { A.press('sprint', false); },
