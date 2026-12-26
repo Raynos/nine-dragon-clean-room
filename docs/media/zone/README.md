@@ -1,0 +1,383 @@
+# The city, from top to bottom
+
+One cube, 500 m a side, that holds 24 districts one over the other. These go through it from the wind engines at 450 m down to the power station under the river: half of them above the start square, half below it.
+
+Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live in `tools/media/shots.js`; regenerate this file with `node tools/media/readme.mjs`.
+
+## Contents
+
+- [Engine Row](#engine-row)
+- [Cloud Gardens](#cloud-gardens)
+- [The still pool](#the-still-pool)
+- [White Wards](#white-wards)
+- [The Hanging Village](#the-hanging-village)
+- [The Golden Carp](#the-golden-carp)
+- [Gold Street](#gold-street)
+- [Goodnight Bridge](#goodnight-bridge)
+- [Where the rope is made](#where-the-rope-is-made)
+- [The Four Towers](#the-four-towers)
+- [Where the kites come down](#where-the-kites-come-down)
+- [Dragon Gate Square](#dragon-gate-square)
+- [West Market](#west-market)
+- [Kitchen Line](#kitchen-line)
+- [Station Road](#station-road)
+- [The Night Market](#the-night-market)
+- [The Dyers' Hall](#the-dyers-hall)
+- [The Spiral](#the-spiral)
+- [The Well](#the-well)
+- [The Long Line](#the-long-line)
+- [The mask yard](#the-mask-yard)
+- [The swallow walk](#the-swallow-walk)
+- [The coffin makers' street](#the-coffin-makers-street)
+- [The Low Bridge](#the-low-bridge)
+- [Coffin Row](#coffin-row)
+- [The bird market](#the-bird-market)
+- [Sparrow Town](#sparrow-town)
+- [Temple Street](#temple-street)
+- [The Foundry](#the-foundry)
+- [The scrap yard](#the-scrap-yard)
+- [The floating market](#the-floating-market)
+- [The Sail Yard](#the-sail-yard)
+- [The Noodle Yard](#the-noodle-yard)
+- [The Drowned Market](#the-drowned-market)
+
+## Engine Row
+
+<a href="engine-row-p.jpg"><img src="engine-row-p.jpg" height="180" alt="Engine Row, portrait 402x874"></a> <a href="engine-row-l.jpg"><img src="engine-row-l.jpg" height="180" alt="Engine Row, landscape 874x402"></a> <a href="engine-row-d.jpg"><img src="engine-row-d.jpg" height="180" alt="Engine Row, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A food stall, a red engine house, and the bladed rim of a wind engine turning over the end of the street.
+- **Where:** Engine Row, on top of the west cliff at 450 m.
+- **Why:** The city's air and light are made here. One sees these wheels from far below, and one day walks under them.
+
+## Cloud Gardens
+
+<a href="cloud-gardens-p.jpg"><img src="cloud-gardens-p.jpg" height="180" alt="Cloud Gardens, portrait 402x874"></a> <a href="cloud-gardens-l.jpg"><img src="cloud-gardens-l.jpg" height="180" alt="Cloud Gardens, landscape 874x402"></a> <a href="cloud-gardens-d.jpg"><img src="cloud-gardens-d.jpg" height="180" alt="Cloud Gardens, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A lawn with trimmed pines and bamboo, and behind it the tea house with its round windows lit.
+- **Where:** Cloud Gardens, 412 m up.
+- **Why:** The greenest place in the city: the ground is grass, and one hears the shears.
+
+## The still pool
+
+<a href="still-pool-p.jpg"><img src="still-pool-p.jpg" height="180" alt="The still pool, portrait 402x874"></a> <a href="still-pool-l.jpg"><img src="still-pool-l.jpg" height="180" alt="The still pool, landscape 874x402"></a> <a href="still-pool-d.jpg"><img src="still-pool-d.jpg" height="180" alt="The still pool, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The pool with the evening in it, lanterns on the lawn, and the towers beyond the wall.
+- **Where:** Cloud Gardens, over the narrow footbridge.
+- **Why:** After so much steel and neon, a place where nothing has to be climbed.
+
+## White Wards
+
+<a href="white-wards-p.jpg"><img src="white-wards-p.jpg" height="180" alt="White Wards, portrait 402x874"></a> <a href="white-wards-l.jpg"><img src="white-wards-l.jpg" height="180" alt="White Wards, landscape 874x402"></a> <a href="white-wards-d.jpg"><img src="white-wards-d.jpg" height="180" alt="White Wards, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** White tiles, pale green light, and stairs that climb round the inside of the tower past the counters where people queue.
+- **Where:** White Wards, about 340 m up in the northern tower.
+- **Why:** The clinic's district, clean and cold against everything around it.
+
+## The Hanging Village
+
+<a href="hanging-village-p.jpg"><img src="hanging-village-p.jpg" height="180" alt="The Hanging Village, portrait 402x874"></a> <a href="hanging-village-l.jpg"><img src="hanging-village-l.jpg" height="180" alt="The Hanging Village, landscape 874x402"></a> <a href="hanging-village-d.jpg"><img src="hanging-village-d.jpg" height="180" alt="The Hanging Village, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Planks, ropes and wooden houses before a bare cliff, a ring of lanterns to fly through, and the city across the gorge.
+- **Where:** The Hanging Village on the west cliff, 358 m up.
+- **Why:** There is no street, only planks before the doors, and under the floors a second village.
+
+## The Golden Carp
+
+<a href="golden-carp-p.jpg"><img src="golden-carp-p.jpg" height="180" alt="The Golden Carp, portrait 402x874"></a> <a href="golden-carp-l.jpg"><img src="golden-carp-l.jpg" height="180" alt="The Golden Carp, landscape 874x402"></a> <a href="golden-carp-d.jpg"><img src="golden-carp-d.jpg" height="180" alt="The Golden Carp, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A long red house with rows of lit paper windows, and the drop under its gangway.
+- **Where:** The Hanging Village's topmost gallery, 372 m up.
+- **Why:** A restaurant that hangs from cables, with a gang on every floor.
+
+## Gold Street
+
+<a href="gold-street-p.jpg"><img src="gold-street-p.jpg" height="180" alt="Gold Street, portrait 402x874"></a> <a href="gold-street-l.jpg"><img src="gold-street-l.jpg" height="180" alt="Gold Street, landscape 874x402"></a> <a href="gold-street-d.jpg"><img src="gold-street-d.jpg" height="180" alt="Gold Street, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A narrow street of dark fronts, yellow windows and stacked neon signs, with a fruit stall in the middle.
+- **Where:** On the ledge under the wooden houses, 325 m up.
+- **Why:** Where the money goes to eat, right under the people who weave rope.
+
+## Goodnight Bridge
+
+<a href="goodnight-bridge-p.jpg"><img src="goodnight-bridge-p.jpg" height="180" alt="Goodnight Bridge, portrait 402x874"></a> <a href="goodnight-bridge-l.jpg"><img src="goodnight-bridge-l.jpg" height="180" alt="Goodnight Bridge, landscape 874x402"></a> <a href="goodnight-bridge-d.jpg"><img src="goodnight-bridge-d.jpg" height="180" alt="Goodnight Bridge, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A painted mountain backdrop, a blackboard with a fight drawn out in stick men, and strips of blue light in the deck.
+- **Where:** Goodnight Bridge, 88 m over the start square.
+- **Why:** Half of the furniture here is balsa and half is oak: this is where every fight of the show is planned.
+
+## Where the rope is made
+
+<a href="rope-walk-p.jpg"><img src="rope-walk-p.jpg" height="180" alt="Where the rope is made, portrait 402x874"></a> <a href="rope-walk-l.jpg"><img src="rope-walk-l.jpg" height="180" alt="Where the rope is made, landscape 874x402"></a> <a href="rope-walk-d.jpg"><img src="rope-walk-d.jpg" height="180" alt="Where the rope is made, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The great wheel, its coloured strands running off over the street, and the rope makers at their tables.
+- **Where:** The western third of Goodnight Bridge, 338 m up.
+- **Why:** The longest straight floor up here, so all of the city's rope is twisted on it.
+
+## The Four Towers
+
+<a href="four-towers-p.jpg"><img src="four-towers-p.jpg" height="180" alt="The Four Towers, portrait 402x874"></a> <a href="four-towers-l.jpg"><img src="four-towers-l.jpg" height="180" alt="The Four Towers, landscape 874x402"></a> <a href="four-towers-d.jpg"><img src="four-towers-d.jpg" height="180" alt="The Four Towers, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** One straight road of polished stone before dark green fronts edged in gold, with lit steps and clipped trees.
+- **Where:** The Four Towers, 330 m up over the gorge.
+- **Why:** Nine people live here and a hundred and forty look after them. Empty room is what costs the most.
+
+## Where the kites come down
+
+<a href="kite-fall-p.jpg"><img src="kite-fall-p.jpg" height="180" alt="Where the kites come down, portrait 402x874"></a> <a href="kite-fall-l.jpg"><img src="kite-fall-l.jpg" height="180" alt="Where the kites come down, landscape 874x402"></a> <a href="kite-fall-d.jpg"><img src="kite-fall-d.jpg" height="180" alt="Where the kites come down, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A mender bends over a torn kite on his table; finished ones hang on the wall behind.
+- **Where:** Under Kite Roofs, 330 m up.
+- **Why:** All evening one comes down, somebody mends it, and it is let go again.
+
+## Dragon Gate Square
+
+<a href="dragon-gate-p.jpg"><img src="dragon-gate-p.jpg" height="180" alt="Dragon Gate Square, portrait 402x874"></a> <a href="dragon-gate-l.jpg"><img src="dragon-gate-l.jpg" height="180" alt="Dragon Gate Square, landscape 874x402"></a> <a href="dragon-gate-d.jpg"><img src="dragon-gate-d.jpg" height="180" alt="Dragon Gate Square, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Wet stone, stalls and hundreds of lanterns, with the temple hall across the square.
+- **Where:** Dragon Gate Square, 250 m up, in the middle of the city.
+- **Why:** Home. The game begins here, with as much of the city above as below.
+
+## West Market
+
+<a href="west-market-p.jpg"><img src="west-market-p.jpg" height="180" alt="West Market, portrait 402x874"></a> <a href="west-market-l.jpg"><img src="west-market-l.jpg" height="180" alt="West Market, landscape 874x402"></a> <a href="west-market-d.jpg"><img src="west-market-d.jpg" height="180" alt="West Market, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Striped awnings over fruit, jars and herbs, rice sacks in stacks, and a stone lion at the corner.
+- **Where:** West Market, 250 m up.
+- **Why:** Everything the city eats comes through here on somebody's back, and somebody takes a toll for it.
+
+## Kitchen Line
+
+<a href="kitchen-line-p.jpg"><img src="kitchen-line-p.jpg" height="180" alt="Kitchen Line, portrait 402x874"></a> <a href="kitchen-line-l.jpg"><img src="kitchen-line-l.jpg" height="180" alt="Kitchen Line, landscape 874x402"></a> <a href="kitchen-line-d.jpg"><img src="kitchen-line-d.jpg" height="180" alt="Kitchen Line, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Stove light from the open kitchens on wet stone, with cooks at their counters.
+- **Where:** Kitchen Line, 250 m up on the west side.
+- **Why:** The street that cooks for everybody, up to a train that has stopped on its bridge.
+
+## Station Road
+
+<a href="station-road-p.jpg"><img src="station-road-p.jpg" height="180" alt="Station Road, portrait 402x874"></a> <a href="station-road-l.jpg"><img src="station-road-l.jpg" height="180" alt="Station Road, landscape 874x402"></a> <a href="station-road-d.jpg"><img src="station-road-d.jpg" height="180" alt="Station Road, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A paved road with lane lines on a ledge, plastered shop fronts with red signs on one side, a railing and the drop on the other.
+- **Where:** Station Road, on the eastern side, 250 m up.
+- **Why:** The road that ties the square, the New Tower and the stairs down the east wall together.
+
+## The Night Market
+
+<a href="night-market-p.jpg"><img src="night-market-p.jpg" height="180" alt="The Night Market, portrait 402x874"></a> <a href="night-market-l.jpg"><img src="night-market-l.jpg" height="180" alt="The Night Market, landscape 874x402"></a> <a href="night-market-d.jpg"><img src="night-market-d.jpg" height="180" alt="The Night Market, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A crowded lane between fruit and fish stalls, strings of bulbs overhead, neon on the wet floor.
+- **Where:** The halls under Dragon Gate Square, 226 m up.
+- **Why:** He falls through the square's opening into this market in the first mission.
+
+## The Dyers' Hall
+
+<a href="dyers-hall-p.jpg"><img src="dyers-hall-p.jpg" height="180" alt="The Dyers' Hall, portrait 402x874"></a> <a href="dyers-hall-l.jpg"><img src="dyers-hall-l.jpg" height="180" alt="The Dyers' Hall, landscape 874x402"></a> <a href="dyers-hall-d.jpg"><img src="dyers-hall-d.jpg" height="180" alt="The Dyers' Hall, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A vat of green dye steaming under long hanging cloths in every colour.
+- **Where:** The storey under the Night Market, 211 m up.
+- **Why:** The city's cloth is dyed here: lanterns, banners, the opera's robes.
+
+## The Spiral
+
+<a href="spiral-p.jpg"><img src="spiral-p.jpg" height="180" alt="The Spiral, portrait 402x874"></a> <a href="spiral-l.jpg"><img src="spiral-l.jpg" height="180" alt="The Spiral, landscape 874x402"></a> <a href="spiral-d.jpg"><img src="spiral-d.jpg" height="180" alt="The Spiral, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Turquoise shop fronts and yellow-edged steps that wind up round the inside of a hollow tower.
+- **Where:** Under the White Wards, 228 m up.
+- **Why:** From any rail one looks down into the hollow, and across to the turns above and below.
+
+## The Well
+
+<a href="the-well-p.jpg"><img src="the-well-p.jpg" height="180" alt="The Well, portrait 402x874"></a> <a href="the-well-l.jpg"><img src="the-well-l.jpg" height="180" alt="The Well, landscape 874x402"></a> <a href="the-well-d.jpg"><img src="the-well-d.jpg" height="180" alt="The Well, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A noodle counter on the ring street, with planters, thick red pipes and green light on the paving.
+- **Where:** The Well, 39 m under the square.
+- **Why:** Whatever this street needs hangs on ropes and passes the window.
+
+## The Long Line
+
+<a href="long-line-p.jpg"><img src="long-line-p.jpg" height="180" alt="The Long Line, portrait 402x874"></a> <a href="long-line-l.jpg"><img src="long-line-l.jpg" height="180" alt="The Long Line, landscape 874x402"></a> <a href="long-line-d.jpg"><img src="long-line-d.jpg" height="180" alt="The Long Line, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Bamboo trestles with awnings and lanterns, and a line of baskets that runs over everybody's heads.
+- **Where:** The Well's western deck, 109 m long, 211 m up.
+- **Why:** What is cooked in Kitchen Line comes to The Well on this wire.
+
+## The mask yard
+
+<a href="mask-yard-p.jpg"><img src="mask-yard-p.jpg" height="180" alt="The mask yard, portrait 402x874"></a> <a href="mask-yard-l.jpg"><img src="mask-yard-l.jpg" height="180" alt="The mask yard, landscape 874x402"></a> <a href="mask-yard-d.jpg"><img src="mask-yard-d.jpg" height="180" alt="The mask yard, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Two players on the open stage before a painted sun, with great paper masks over it and people on the benches.
+- **Where:** Red Door, on the ledge under Station Road's stair.
+- **Why:** When the wrong people take this stage, the audience stays seated.
+
+## The swallow walk
+
+<a href="swallow-walk-p.jpg"><img src="swallow-walk-p.jpg" height="180" alt="The swallow walk, portrait 402x874"></a> <a href="swallow-walk-l.jpg"><img src="swallow-walk-l.jpg" height="180" alt="The swallow walk, landscape 874x402"></a> <a href="swallow-walk-d.jpg"><img src="swallow-walk-d.jpg" height="180" alt="The swallow walk, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** White paper swallows over a cliff path, a draper's shop open to the street, and the city beyond the rail.
+- **Where:** Between Sparrow Town and Red Door, 192 m up.
+- **Why:** By the way they fly one knows where Red Door is.
+
+## The coffin makers' street
+
+<a href="coffin-makers-p.jpg"><img src="coffin-makers-p.jpg" height="180" alt="The coffin makers' street, portrait 402x874"></a> <a href="coffin-makers-l.jpg"><img src="coffin-makers-l.jpg" height="180" alt="The coffin makers' street, landscape 874x402"></a> <a href="coffin-makers-d.jpg"><img src="coffin-makers-d.jpg" height="180" alt="The coffin makers' street, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Warm open shops in a row, a red shop front with the sign for long life, and a wooden post crane.
+- **Where:** Long Life Street, 207 m up in the gorge's west wall.
+- **Why:** What is made here is for the last journey, and whoever makes it hums at it.
+
+## The Low Bridge
+
+<a href="low-bridge-p.jpg"><img src="low-bridge-p.jpg" height="180" alt="The Low Bridge, portrait 402x874"></a> <a href="low-bridge-l.jpg"><img src="low-bridge-l.jpg" height="180" alt="The Low Bridge, landscape 874x402"></a> <a href="low-bridge-d.jpg"><img src="low-bridge-d.jpg" height="180" alt="The Low Bridge, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Paper wind wheels in every colour on the rails and arches of a bridge that leads into the main tower.
+- **Where:** Over the gorge, 160 m up.
+- **Why:** The draught out of the tower turns them all the same way.
+
+## Coffin Row
+
+<a href="coffin-row-p.jpg"><img src="coffin-row-p.jpg" height="180" alt="Coffin Row, portrait 402x874"></a> <a href="coffin-row-l.jpg"><img src="coffin-row-l.jpg" height="180" alt="Coffin Row, landscape 874x402"></a> <a href="coffin-row-d.jpg"><img src="coffin-row-d.jpg" height="180" alt="Coffin Row, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Homes the size of a bed, stacked four high with curtains for doors, and a plank road before them.
+- **Where:** Coffin Row, 159 m up over the river.
+- **Why:** Nine hundred bunks. The way up leads through people's homes, and everybody has something to say about it.
+
+## The bird market
+
+<a href="bird-market-p.jpg"><img src="bird-market-p.jpg" height="180" alt="The bird market, portrait 402x874"></a> <a href="bird-market-l.jpg"><img src="bird-market-l.jpg" height="180" alt="The bird market, landscape 874x402"></a> <a href="bird-market-d.jpg"><img src="bird-market-d.jpg" height="180" alt="The bird market, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Birdcages that serve as lamps, hung over bird and seed stalls.
+- **Where:** Sparrow Town, 124 m up on the east wall.
+- **Why:** One hears this street before one sees it.
+
+## Sparrow Town
+
+<a href="sparrow-town-p.jpg"><img src="sparrow-town-p.jpg" height="180" alt="Sparrow Town, portrait 402x874"></a> <a href="sparrow-town-l.jpg"><img src="sparrow-town-l.jpg" height="180" alt="Sparrow Town, landscape 874x402"></a> <a href="sparrow-town-d.jpg"><img src="sparrow-town-d.jpg" height="180" alt="Sparrow Town, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A street of steel plates, a bath house with a red lamp, and a row of workers who eat their supper on a beam.
+- **Where:** Sparrow Town, 103 m up.
+- **Why:** The gangs that built the New Tower live here, and no lamp has burned in their street since the riverside closed.
+
+## Temple Street
+
+<a href="temple-street-p.jpg"><img src="temple-street-p.jpg" height="180" alt="Temple Street, portrait 402x874"></a> <a href="temple-street-l.jpg"><img src="temple-street-l.jpg" height="180" alt="Temple Street, landscape 874x402"></a> <a href="temple-street-d.jpg"><img src="temple-street-d.jpg" height="180" alt="Temple Street, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Incense coils that glow overhead, soot-dark pillars with small red altars, and people about on the pale paving.
+- **Where:** Temple Street, in a hollow of the rock, 110 m up.
+- **Why:** Here the living make what the dead are given. Ash falls like snow.
+
+## The Foundry
+
+<a href="foundry-p.jpg"><img src="foundry-p.jpg" height="180" alt="The Foundry, portrait 402x874"></a> <a href="foundry-l.jpg"><img src="foundry-l.jpg" height="180" alt="The Foundry, landscape 874x402"></a> <a href="foundry-d.jpg"><img src="foundry-d.jpg" height="180" alt="The Foundry, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The melt runs down its channel in the street and throws sparks, with the pourers beside it.
+- **Where:** The Foundry, 65 m up over the river hall.
+- **Why:** Every three minutes the melt runs through the street, and then all of it darkens with the iron.
+
+## The scrap yard
+
+<a href="scrap-yard-p.jpg"><img src="scrap-yard-p.jpg" height="180" alt="The scrap yard, portrait 402x874"></a> <a href="scrap-yard-l.jpg"><img src="scrap-yard-l.jpg" height="180" alt="The scrap yard, landscape 874x402"></a> <a href="scrap-yard-d.jpg"><img src="scrap-yard-d.jpg" height="180" alt="The scrap yard, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He stands on top of the scrap, before an old winding wheel, with rings of windows all round the court.
+- **Where:** Inside the Foundry's round tower, 74 m up.
+- **Why:** The hill can be climbed, and the hooks go on from its top.
+
+## The floating market
+
+<a href="floating-market-p.jpg"><img src="floating-market-p.jpg" height="180" alt="The floating market, portrait 402x874"></a> <a href="floating-market-l.jpg"><img src="floating-market-l.jpg" height="180" alt="The floating market, landscape 874x402"></a> <a href="floating-market-d.jpg"><img src="floating-market-d.jpg" height="180" alt="The floating market, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Awned boats under rows of lanterns behind the landing steps, with the travel sign and a melon stall on the quay.
+- **Where:** Riverside, behind the flood door.
+- **Why:** The ground here is boats: one shops from deck to deck.
+
+## The Sail Yard
+
+<a href="sail-yard-p.jpg"><img src="sail-yard-p.jpg" height="180" alt="The Sail Yard, portrait 402x874"></a> <a href="sail-yard-l.jpg"><img src="sail-yard-l.jpg" height="180" alt="The Sail Yard, landscape 874x402"></a> <a href="sail-yard-d.jpg"><img src="sail-yard-d.jpg" height="180" alt="The Sail Yard, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Junk sails as high as a house, red and yellow, glowing at the end of the yard.
+- **Where:** Riverside, 64 m up.
+- **Why:** He may hoist the largest one himself.
+
+## The Noodle Yard
+
+<a href="noodle-yard-p.jpg"><img src="noodle-yard-p.jpg" height="180" alt="The Noodle Yard, portrait 402x874"></a> <a href="noodle-yard-l.jpg"><img src="noodle-yard-l.jpg" height="180" alt="The Noodle Yard, landscape 874x402"></a> <a href="noodle-yard-d.jpg"><img src="noodle-yard-d.jpg" height="180" alt="The Noodle Yard, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Noodles hung to dry on frames like white curtains, with the lit kitchen behind.
+- **Where:** Riverside, 64 m up.
+- **Why:** The way to the makers leads between them.
+
+## The Drowned Market
+
+<a href="drowned-market-p.jpg"><img src="drowned-market-p.jpg" height="180" alt="The Drowned Market, portrait 402x874"></a> <a href="drowned-market-l.jpg"><img src="drowned-market-l.jpg" height="180" alt="The Drowned Market, landscape 874x402"></a> <a href="drowned-market-d.jpg"><img src="drowned-market-d.jpg" height="180" alt="The Drowned Market, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He stands ankle-deep in black water; round the hall burn a few signs, a red fish, ice, a pink one.
+- **Where:** In the flooded round tower at the gorge's foot.
+- **Why:** Madam Rain's hall. The company cut the light, and she stayed.
+
