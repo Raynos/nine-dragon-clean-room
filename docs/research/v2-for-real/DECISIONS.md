@@ -595,6 +595,10 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
   scene, it stops or the voices change. A voice that is late or missing holds nobody up: the words go on without it.
 - **Mandarin lines stay with subtitles until a Chinese speaker has heard the takes** (the lead's decision, 24 December).
 - For the owner to judge: Yun's and Fei's final voices.
+- **The short lines get voices too** (the lead's decision, 24 December): who serves at a counter, who gives and gets in
+  a contract, who is asked, the keepers of the rooms, and the gangs' calls (eight throats, six moments, three calls
+  each). Their words are in the code, matched to the body on the screen, with no facts of the story. Never over a line of
+  the story, never a district ahead. All voices together stay under 70 MB. Passers-by stay silent.
 - **Gangs are matched to his level everywhere, except in four places** (decided by the lead, 24 December): the Four Towers,
   Goodnight Bridge, Engine Row and the Golden Carp, with every part of them, keep high levels,
   so that there are places one comes back to stronger. The map and the banner on arrival say so in red. Whoever only
@@ -674,3 +678,28 @@ Decided by the owner's stand-in for the owner. The owner may overrule any of the
 - **Zhen as a wall says how to get past her** (asked for by the lead; how, the builder's own choice): after two blocked
   cuts, or 15 seconds without getting through while there is something to hide behind, one line stands there until his
   cut lands. And out from behind a pump she looks the wrong way for 1.6 s, not 0.9: he has right across to her left.
+- **The phoenix in the sign menders' yard can leave its glass** (the builder's own choice, 24 December). One feather is
+  really dark until the red tube is brought. Then it fills with light, the wings beat, and the light flies a round over
+  the yard, down the lane and out over the bay, and comes home; again every two minutes while he is about. The glass
+  stays on the scaffold, dark. The two lamps before it stay lit meanwhile.
+- **The painted sea in the painters' yard comes alive** (the builder's own choice, 24 December) when its painter has her
+  red: it runs out of the sun over the cloth, the sun rises, waves roll, birds and a junk go by. It stays a painting, in
+  the theatre's flat colours, and goes on until the yard is left.
+- **Moths come to the lamp bridge** (the builder's own choice, 24 December) when Widow Mok has her lamp. Each lamp there
+  is for one who went over and did not come back; pale moths rise out of the gorge on both sides, first at her end, and
+  find their lamps. Nobody says what they are.
+- **The wire bridge has bulbs overhead, dead for want of one fuse** (the builder's own choice, 24 December). Bringing it
+  lights them one after the other over 68 m. And on the gorge stairs a bowl of soup has to be up seven storeys within a
+  minute: that street had nothing to do.
+- **The roof of mission 1's cable car has a railing** (asked for by the lead, 24 December; its look is the builder's own
+  choice). In the fight with the ten he went over the edge in most of the runs read. The railing holds him alone: a leap, the hook and the umbrella go over
+  it, and the men come up and go over the side as before. One leaf on either side folds down for the plank and the films.
+  Whoever leaves the roof all the same is set back on it, 16 m under it, never on a ledge he touched on his way down.
+  The men stay inside it as he does, at both ends too. Whoever is thrown over the side hangs on his line, and each of the
+  ten climbs back up it once before he counts as beaten (decided by the lead, 24 December): it's a good moment.
+- **Railings are 1.10 m high** (decided by the lead, 25 December): nobody gets over or through one by walking or by a
+  plain dodge from the floor. Jumping over on purpose stays allowed. The ring at 120 m gets one along its inner edge,
+  open at the four stair landings.
+- **The walk round the ring pays its debt before new content comes** (decided by the lead, 25 December): the real house
+  fronts and the people made it dearer, 8.3 ms of the game's own time a picture against 5.9. Mends of faults go out
+  freely. More people, crates and wall dressing wait until it is at 7.3.

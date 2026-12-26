@@ -1,6 +1,8 @@
 # Nine Dragon City plans
 
-**[The open zone](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-open-zone-PLAN.md) is the plan being built now.** One city of 24 districts to walk, with the main quest in it. Start there. [Both Hands](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md) came before it and stays as the reference for its rows, budgets and numbers. The rest of this page is kept for the old game, Dead Drop.
+**[V3, the city alive](NINE-DRAGON-CITY-SAGA/2026-12-25-opus-v3-remaster-PLAN.md) is the plan being built now.** The remaster: light, house fronts, rooms to walk into, people everywhere. Start there.
+
+**[The open zone](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-open-zone-PLAN.md) is V2, and it is proven.** One city of 24 districts to walk, with the main quest in it. [Both Hands](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md) came before it and stays as the reference for its rows, budgets and numbers. The rest of this page is kept for the old game, Dead Drop.
 
 ## The old city's plans
 
