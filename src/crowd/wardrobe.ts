@@ -114,7 +114,9 @@ export function nightRoster(n = 24): Wanted[] {
 
 /** The people of the city: the same, but the young women go in a jacket and a skirt. In dark cloth and from afar a street of long coats is a street of one person */
 const SKIRTS: Readonly<Record<number, number>> = { 1: 0.42, 7: 0.46, 12: 0.37, 16: 0.44, 19: 0.4 };
-export const cityRoster = (): Wanted[] => nightRoster(24).map((o, i): Wanted => (SKIRTS[i] ? { ...o, skirted: true, outfit: { ...o.outfit, coat: { ...o.outfit.coat, hem: SKIRTS[i], flare: 0.05 } } } : o)).filter((o) => o.key !== HER);
+/** and two more of the first twelve wear an apron: whoever sells is given one of these when both cooks are taken (view.ts, hand) */
+const APRON: Readonly<Record<number, NonNullable<Wear['apron']>>> = { 7: { col: ASH, edge: RUST }, 8: { col: hex(0x6e6858), edge: OCHRE } };
+export const cityRoster = (): Wanted[] => nightRoster(24).map((o, i): Wanted => (SKIRTS[i] ? { ...o, skirted: true, outfit: { ...o.outfit, coat: { ...o.outfit.coat, hem: SKIRTS[i], flare: 0.05 } } } : o)).map((o, i): Wanted => (APRON[i] ? { ...o, outfit: { ...o.outfit, satchel: null, hat: null, cap: null, apron: APRON[i] } } : o)).filter((o) => o.key !== HER);
 
 /** Up in the sun: shirts and blouses, vests, thin trousers, cloth shoes; washed out and light, a check or a flower here and there */
 const SHIRT = [0xcfc9ba, 0xb3aea3, 0xdedad1, 0xb8ab92, 0xb9c6cd, 0xa9a89f, 0xa6b8ab, 0xb0c2d0, 0x8fa5bc, 0xccbf9a, 0xdad7cc, 0xc9a7a2].map(hex), SLACKS = [0x6a6e74, 0x57606c, 0x7c7466, 0x8a8272, 0x4f565e, 0x9a9282].map(hex), LIGHT_TRIM = [0x7f95a0, 0x6a8f9a, 0xa89a72, 0x8a9a86].map(hex);
