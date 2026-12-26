@@ -33,6 +33,9 @@ import { hung, onHead, type Thing, type Things } from './things';
 export const REACH = 32, FINE = 10, FAR = 140;
 /** With `far` (ViewOptions): from so near on (counted as REACH is: some 29 pixels tall) they are specks, all of them one draw; how far they are seen (m); and how many at most */
 export const SPECK = 65, AFAR = 260, SPECKS = 1500;
+/** m: and never nearer than this, however low the window is. The page waits under its cover for whatever is within 40 m of him: in a window 58 pixels high (tools/draw.mjs) everybody from 4 m on was a speck,
+ * no figure's shader was asked for, and when the window grew the square stood empty (25 December 2026) */
+export const NEVER = 40;
 const COMMON = 941 / Math.tan((23 * Math.PI) / 180);
 /** in the picture and nearer than this, somebody has a body whoever's it is: a figure so tall is a doll */
 const CLOSE = 22;
@@ -146,7 +149,7 @@ export class CrowdView {
   /** is any of that ball in the picture that is being drawn? For whoever hands over the street while `draw` goes through it */ readonly sees = (x: number, y: number, z: number, r: number): boolean => this.inSight(x, y, z, r);
   private inSight(x: number, y: number, z: number, r: number): boolean { this.ball.center.set(x, y + 0.9, z); this.ball.radius = r; return this.frustum.intersectsSphere(this.ball); }
 
-  /** m: from so far on people are specks in the lens as it is now */ get small(): number { return SPECK * this.zoom; }
+  /** m: from so far on people are specks in the lens as it is now */ get small(): number { return Math.max(NEVER, SPECK * this.zoom); }
   private get zoom(): number { return (this.camera.projectionMatrix.elements[5] * (globalThis.innerHeight || 941)) / COMMON; }
   private speck(a: Live, seconds: number): void {
     const { look, dye, tall, beat } = this.is(a), sits = a.job === 'sit' || (a.seat !== undefined && a.doing === 'sit');
@@ -158,7 +161,7 @@ export class CrowdView {
     this.frame++; this.bones.turnOver(); this.pace += (Math.min(0.1, dt) - this.pace) * 0.1;
     this.shapes?.frame(seconds);
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
-    const { zoom, specks } = this, has = new Set(pool.map((b) => b.who)), all: One[] = [], reach = specks ? AFAR : PHONE ? NEARER : FAR;
+    const { zoom, small, specks } = this, has = new Set(pool.map((b) => b.who)), all: One[] = [], reach = specks ? AFAR : PHONE ? NEARER : FAR;
     if (specks) {
       const given = tiny?.(); if (given === null) specks.again(seconds); else specks.begin(seconds);
       // (they stay for a few pictures: as many round it as may come into it until then)
@@ -167,7 +170,7 @@ export class CrowdView {
     for (const a of street) {
       const ox = a.pos.x - eye.x, oy = a.pos.y - eye.y, oz = a.pos.z - eye.z, far = Math.sqrt(ox * ox + oy * oy + oz * oz); // (of a market's 700, for every picture: Math.hypot takes several times as long)
       if (far > reach) continue;
-      if (specks && far / zoom > SPECK && !has.has(a.who.id)) {
+      if (specks && far > small && !has.has(a.who.id)) {
         if (this.inSight(a.pos.x, a.pos.y, a.pos.z, 1)) this.speck(a, seconds); continue;
       }
       // (4 m round them: a long evening shadow comes into the picture before its owner does)
