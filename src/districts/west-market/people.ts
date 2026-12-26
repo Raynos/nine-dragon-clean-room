@@ -33,7 +33,7 @@ const north = NORTH_STALLS.flatMap(([s], i) => [stand(`north-${i}`, s + .2, HALF
 
 /** more people, 8 to 30 m from him wherever he stands; the middle of the road stays free, and so do the toll, the loads and Luk's yard, where he fights */
 const face = (s: number, turn: number): number => (east(s) + turn) * Math.PI / 180;
-const crowd: Gathering = { most: 24, phone: 7, places: [
+const crowd: Gathering = { most: 24, phone: 7, /* (event.ts brings six neighbours, or four, and up to seven of the gang) */ during: { 'on-the-cart': [8, 3] }, places: [
   // north of the painted gate, where the street was empty: before the houses' shops, at the railing's stalls, on two benches, and on their way along the houses
   { does: 'stands', along: way(57.5, 68, -7.3), facing: face(63, ROCK), many: 3 }, { does: 'stands', along: way(82, 88.7, -6.7), facing: face(86, ROCK), many: 3 },
   { does: 'stands', along: way(83.9, 91, 1.45), facing: face(87, OUT), many: 3 }, /* (beside the patrol's lane, which goes from q -3.4 to q -1.9) */ { does: 'walks', along: way(57, 70, -5.5), many: 2 }, { does: 'walks', along: way(73, 98, .35), many: 3 },

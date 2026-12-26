@@ -4,7 +4,7 @@
 //   Moving     along the edge, up by stairs and bamboo, down through a gate into a house that hangs below the street.
 //   Light      late sun across the gorge on the rock; after dark paper lanterns and bulbs, little neon.
 //   Landmark   the hoist, 20 m of bamboo with 市 on top. One sees it from the bridge and from over the gorge.
-//   Trade      what is weighed and carried: rice, tea, rope, baskets, fruit, dried fish. No cart can climb here.
+//   Trade      what is weighed and carried: rice, tea, rope, baskets, fruit, dried fish. No cart climbs up here; one did once (event.ts).
 //   Runs it    Luk, head stair porter, 52, and his thirty porters. Paid when a load is sold.
 //   People     porters in rubber shoes with a towel on one shoulder, shopkeepers, whoever lives in the homes on the rock.
 //   Trouble    a toll on the stair, a gang that empties loads, water cans held back (Luk's three camps).
