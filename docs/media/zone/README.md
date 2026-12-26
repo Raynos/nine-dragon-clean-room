@@ -25,6 +25,7 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - [The Four Towers](#the-four-towers)
 - [Where the kites come down](#where-the-kites-come-down)
 - [Dragon Gate Square](#dragon-gate-square)
+- [The Lantern Terrace](#the-lantern-terrace)
 - [West Market](#west-market)
 - [Kitchen Line](#kitchen-line)
 - [Station Road](#station-road)
@@ -241,6 +242,16 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **What:** Wet stone, stalls and hundreds of lanterns, with the temple hall across the square.
 - **Where:** Dragon Gate Square, 250 m up, in the middle of the city.
 - **Why:** Home. The game begins here, with as much of the city above as below.
+
+## The Lantern Terrace
+
+<a href="lantern-terrace-p.jpg"><img src="lantern-terrace-p.jpg" height="180" alt="The Lantern Terrace, portrait 402x874"></a> <a href="lantern-terrace-l.jpg"><img src="lantern-terrace-l.jpg" height="180" alt="The Lantern Terrace, landscape 874x402"></a> <a href="lantern-terrace-d.jpg"><img src="lantern-terrace-d.jpg" height="180" alt="The Lantern Terrace, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A terrace along the edge of the city: stalls and lanterns before a lit house front, a rail, and the bay with its lights on the other side.
+- **Where:** South-west of Dragon Gate Square, 250 m up.
+- **Why:** From this rail one sees the gorge down and up at once.
 
 ## West Market
 

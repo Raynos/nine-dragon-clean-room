@@ -25,6 +25,7 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 - [Masks over the gorge](#masks-over-the-gorge)
 - [Three hundred swallows](#three-hundred-swallows)
 - [Under the coils](#under-the-coils)
+- [Arches on the quay](#arches-on-the-quay)
 - [White curtains](#white-curtains)
 - [Neon over black water](#neon-over-black-water)
 - [One long table](#one-long-table)
@@ -218,6 +219,16 @@ Re-shoot: `node tools/media/shoot.mjs golden/` (see `../README.md`). Captions li
 - **What:** He walks under coils of incense that hang from the rock's roof, red at their ends, past little altars.
 - **Where:** Temple Street, 110 m up.
 - **Why:** From over the gorge this street is a slit of embers.
+
+## Arches on the quay
+
+<a href="river-p.jpg"><img src="river-p.jpg" height="180" alt="Arches on the quay, portrait 402x874"></a> <a href="river-l.jpg"><img src="river-l.jpg" height="180" alt="Arches on the quay, landscape 874x402"></a> <a href="river-d.jpg"><img src="river-d.jpg" height="180" alt="Arches on the quay, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Stone arches with a lit shop under each, a fruit stall under an awning, and lamplight down the dark paving.
+- **Where:** Riverside, 64 m up.
+- **Why:** The bottom of the gorge, where the sky is a strip and the shops never close.
 
 ## White curtains
 
