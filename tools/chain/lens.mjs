@@ -28,11 +28,20 @@ export function lens(S) {
 /** one of them in words; `all`: also when there is nothing to complain of */
 export const says = (n) => `${n.secs.toFixed(0)} s at ${[n.at.x, n.at.y, n.at.z].map((v) => v.toFixed(1)).join(' ')} (${n.room}): a striking man out of the picture ${n.unseen.toFixed(1)} s, ${n.blind} of ${n.blows} blows from out of it${n.by.length ? ` (${n.by.join(', ')})` : ''}, something between lens and him ${n.between.toFixed(1)} s${n.where ? `, at most ${n.longest.toFixed(1)} s on end at ${[n.where.x, n.where.y, n.where.z].map((v) => v.toFixed(1)).join(' ')}` : ''}, not drawn himself ${n.gone.toFixed(1)} s, nearest ${n.nearest === Infinity || n.nearest === null ? '?' : n.nearest.toFixed(1)} m`;
 
+/** (it goes into the page as text) Is a man who stands there in the picture that is drawn: his belt, his head or his knees? `cam`: the camera itself (position, quaternion, fov, aspect).
+ *  (The fight's own inView is an angle before HIM, from where he looks: for the first walk with this log it called all 17 of Zhen's blows unseen, and nobody could say whether the picture did. 26 December 2026) */
+export function inPicture(cam, p) {
+  const { x: qx, y: qy, z: qz, w } = cam.quaternion, up = Math.tan((cam.fov * Math.PI) / 360), out = up * cam.aspect;
+  return [1, 1.6, 0.4].some((high) => {
+    const x = p.x - cam.position.x, y = p.y + high - cam.position.y, z = p.z - cam.position.z, tx = 2 * (qz * y - qy * z), ty = 2 * (qx * z - qz * x), tz = 2 * (qy * x - qx * y); // (turned back by the camera's own turn)
+    const a = x + w * tx + (qz * ty - qy * tz), b = y + w * ty + (qx * tz - qz * tx), c = z + w * tz + (qy * tx - qx * ty); return c < 0 && Math.abs(a) < -c * out && Math.abs(b) < -c * up;
+  });
+}
 /** (in the page) from now on, in every picture: window.hisLens { fights, rooms, ends } */
-export const watchesLens = `(() => { if (window.hisLens) return; const S = ${JSON.stringify(LENS)}, l = window.hisLens = (${lens})(S); let heard = null, t = 0, next = 0;
+export const watchesLens = `(() => { if (window.hisLens) return; const S = ${JSON.stringify(LENS)}, l = window.hisLens = (${lens})(S), inPicture = ${inPicture}; let heard = null, t = 0, next = 0;
   const looks = (ms) => { requestAnimationFrame(looks); t = ms / 1000; const o = window.one, g = o?.game, f = g?.fight, c = g?.cam, h = g?.hero?.pos; if (!h || !f || !c?.hub) return;
-    if (heard !== f) { heard = f; f.on((e) => { if (e.type === 'hurt' && e.tell?.foe) l.blow({ t, seen: f.inView(e.tell.foe), by: String(e.tell.foe.name ?? e.tell.foe.kind?.name ?? '?') }); }); }
+    if (heard !== f) { heard = f; f.on((e) => { if (e.type === 'hurt' && e.tell?.foe) l.blow({ t, seen: inPicture(window.one.game.camera, e.tell.foe.pos), by: String(e.tell.foe.name ?? e.tell.foe.kind?.name ?? '?') }); }); }
     if (g.filmed || o.veiled || o.words?.talking || f.fighter.down) return;
     let between; if (t >= next) { next = t + 1 / S.asks; const a = c.hub, b = c.eye, x = b.x - a.x, y = b.y - a.y, z = b.z - a.z, d = Math.hypot(x, y, z), hit = d > 0.05 && g.phys.cast(a.x, a.y, a.z, x / d, y / d, z / d, d); between = !!hit && hit.t < d - S.near; }
-    l.sees({ t, fights: !!f.fighting, room: String(o.mmo?.area?.name ?? '?'), at: { x: h.x, y: h.y, z: h.z }, shown: c.heroShown !== false, arm: c.arm, between, unseen: f.director.tells.some((q) => !q.struck && !q.cancelled && q.foe.alive && !f.inView(q.foe)) }); };
+    l.sees({ t, fights: !!f.fighting, room: String(o.mmo?.area?.name ?? '?'), at: { x: h.x, y: h.y, z: h.z }, shown: c.heroShown !== false, arm: c.arm, between, unseen: f.director.tells.some((q) => !q.struck && !q.cancelled && q.foe.alive && !inPicture(g.camera, q.foe.pos)) }); };
   requestAnimationFrame(looks); })()`;

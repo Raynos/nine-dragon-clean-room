@@ -1,7 +1,9 @@
 // What the walks' logs say of the picture in a fight: tools/chain/lens.mjs
 import { expect, it } from 'vitest';
 // @ts-expect-error a tool without types
-import { LENS, lens, says, watchesLens } from '../../tools/chain/lens.mjs';
+import { inPicture, LENS, lens, says, watchesLens } from '../../tools/chain/lens.mjs';
+import { PerspectiveCamera, Vector3 } from 'three';
+import { Rng } from '../../src/core/rng';
 
 interface Sum { from: number; secs: number; unseen: number; between: number; longest: number; where: { x: number } | null; gone: number; nearest: number; blows: number; blind: number; by: string[]; room: string }
 interface Lens { fights: Sum[]; rooms(): Sum[]; ends(): void; sees(q: object): void; blow(b: object): void }
@@ -20,8 +22,18 @@ it('takes a blow that lands in the first picture of a fight for its own, and nam
 });
 it('counts what is outside of fights by the place', () => { const r = plays(20, (t) => ({ room: t < 10 ? 'Red Door' : 'The Well', shown: t < 12 })).rooms(); expect(r.map((x) => x.room)).toEqual(['Red Door', 'The Well']); expect(r[1]!.gone).toBeCloseTo(8, 0); });
 it('reads it in the page itself, from its pictures', () => {
-  const asked: ((now: number) => void)[] = [], ears: ((e: object) => void)[] = [], foe = { alive: true, name: 'Kang' }, hidden = { is: false }, fight = { fighting: true, fighter: { down: false }, director: { tells: [{ foe, struck: false, cancelled: false }] }, inView: () => !hidden.is, on: (f: (e: object) => void) => { ears.push(f); } };
-  const page: { one: object; hisLens?: Lens } = { one: { game: { hero: { pos: at }, fight, cam: { hub: { x: 0, y: 0, z: 0 }, eye: { x: 0, y: 0, z: 3 }, arm: 3, heroShown: true }, phys: { cast: () => (hidden.is ? { t: 1 } : null) } } } };
-  new Function('window', 'requestAnimationFrame', watchesLens)(page, (f: (now: number) => void) => asked.push(f)); for (let t = 0; t < 10; t += 1 / 60) { hidden.is = t > 4 && t < 6; if (Math.abs(t - 5) < 1 / 120) ears[0]!({ type: 'hurt', tell: { foe } }); asked.shift()!(t * 1000); }
+  const asked: ((now: number) => void)[] = [], ears: ((e: object) => void)[] = [], foe = { alive: true, name: 'Kang', pos: { x: 0, y: 0, z: -3 } }, hidden = { is: false }, camera = new PerspectiveCamera(60, 1.6), fight = { fighting: true, fighter: { down: false }, director: { tells: [{ foe, struck: false, cancelled: false }] }, on: (f: (e: object) => void) => { ears.push(f); } };
+  const page: { one: object; hisLens?: Lens } = { one: { game: { hero: { pos: at }, camera, fight, cam: { hub: { x: 0, y: 0, z: 0 }, eye: { x: 0, y: 0, z: 3 }, arm: 3, heroShown: true }, phys: { cast: () => (hidden.is ? { t: 1 } : null) } } } };
+  new Function('window', 'requestAnimationFrame', watchesLens)(page, (f: (now: number) => void) => asked.push(f)); for (let t = 0; t < 10; t += 1 / 60) { hidden.is = t > 4 && t < 6; foe.pos.z = hidden.is ? 9 : -3; if (Math.abs(t - 5) < 1 / 120) ears[0]!({ type: 'hurt', tell: { foe } }); asked.shift()!(t * 1000); }
   page.hisLens!.ends(); const [f] = page.hisLens!.fights; expect(ears).toHaveLength(1); expect(f!.unseen).toBeCloseTo(2, 0); expect(f!.between).toBeCloseTo(2, 0); expect([f!.blows, f!.blind]).toEqual([1, 1]);
+});
+it('holds a man for seen where the camera itself has him on the screen, however it is turned, upright phones too', () => {
+  const rng = new Rng('lens'), v = new Vector3(); let seen = 0, many = 0;
+  for (let i = 0; i < 4000; i++) {
+    const cam = new PerspectiveCamera(rng.range(40, 75), rng.range(0.45, 2.2), 0.1, 100); cam.position.set(rng.range(-5, 5), rng.range(0, 5), rng.range(-5, 5)); cam.rotation.set(rng.range(-1.2, 1), rng.range(-3, 3), rng.range(-0.3, 0.3), 'YXZ'); cam.updateMatrixWorld();
+    const p = { x: rng.range(-9, 9), y: rng.range(-2, 2), z: rng.range(-9, 9) };
+    const is = [1, 1.6, 0.4].some((high) => { v.set(p.x, p.y + high, p.z).applyMatrix4(cam.matrixWorldInverse); if (v.z >= 0) return false; v.applyMatrix4(cam.projectionMatrix); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1; });
+    expect(inPicture(cam, p), `${i}`).toBe(is); many++; if (is) seen++;
+  }
+  expect(seen / many).toBeGreaterThan(0.05); expect(seen / many).toBeLessThan(0.6);
 });
